@@ -18,7 +18,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: false
     cli: half
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.1
-  scored_at: '2026-12-12'
+  score: 20.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: OpenPlanr provides a schema-driven planning API documented at the reference spec page.
@@ -192,7 +196,7 @@ overview: 'OpenPlanr is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   OpenPlanr''s developer surface includes pricing, CLI, changelog, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
-random_paper: 23
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 63
@@ -208,20 +212,20 @@ rules:
   slug: openplanr-dev-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.4
       weight: 0.15
     base: 32.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.64
+    uncapped: 33.78
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
@@ -241,7 +245,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.4
+  previous_composite: 33.6
   provenance:
     conformance: derived
     contracts:
@@ -255,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

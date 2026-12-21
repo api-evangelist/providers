@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public, read-only, unauthenticated JSON API for the Loomly status page, exposing overall system state, the four service components (Publishing, Analytics, Interactions, Website) and paginated incident
@@ -136,6 +140,11 @@ common:
   title: ''
   type: Conventions
   url: conventions/loomly-conventions.yml
+- group: build
+  href: https://artifacts.apis.io/loomly/integrations/loomly-zapier.yml
+  title: ''
+  type: Integrations
+  url: integrations/loomly-zapier.yml
 - group: auth
   href: https://artifacts.apis.io/loomly/security/loomly-vulnerability-disclosure.yml
   title: ''
@@ -244,7 +253,7 @@ network: true
 overview: 'Loomly is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Social Media, Content Calendar, Scheduling, Approval Workflows, and Analytics.
 
 
-  Loomly''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 26 more developer resources.'
+  Loomly''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 27 more developer resources.'
 plans:
 - name: Loomly Plans Pricing
   plan_count: 5
@@ -252,25 +261,25 @@ plans:
 - name: Loomly Price Estimates
   plan_count: 0
   slug: loomly-price-estimates
-random_paper: 24
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: Loomly Rate Limits
   slug: loomly-rate-limits
 score:
   band: developing
-  composite: 46.0
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     base: 42.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.01
+    uncapped: 46.22
   coverage:
     artifact_dirs: 27
     catalog_earned: 55.0
@@ -278,7 +287,7 @@ score:
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
@@ -286,7 +295,7 @@ score:
     developer_ergonomics: 39.5
     discoverability: 57.1
     operational_transparency: 61.9
-  previous_composite: 46.2
+  previous_composite: 46.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -295,9 +304,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

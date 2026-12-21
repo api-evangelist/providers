@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-12-12'
+  score: 44.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://app.dadan.io
@@ -247,7 +251,7 @@ common:
   type: PrivacyPolicy
   url: https://www.dadan.io/privacy-policy
 - group: agent
-  title: ''
+  title: Dadan MCP (product page)
   type: MCPServer
   url: https://www.dadan.io/dadan-mcp
 - group: operate
@@ -287,11 +291,11 @@ common:
   type: DataLicense
   url: data-license/dadan-io-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://dadan.io/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.dadan.io/.well-known/agent-skills/index.json
 created: '2026-11-05'
@@ -334,7 +338,7 @@ plans:
 - name: Dadan Plans Pricing
   plan_count: 4
   slug: dadan-io-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Dadan Rate Limits
@@ -359,18 +363,18 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 51.4
+  composite: 51.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.6
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 39.1
       weight: 0.15
     base: 47.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.41
+    uncapped: 51.25
   coverage:
     artifact_dirs: 39
     catalog_earned: 68.2
@@ -386,7 +390,7 @@ score:
     developer_ergonomics: 48.3
     discoverability: 85.0
     operational_transparency: 45.2
-  previous_composite: 51.6
+  previous_composite: 51.4
   provenance:
     conformance: first-party
     contracts:
@@ -401,9 +405,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -417,7 +421,7 @@ security:
 - kind: domain-security
   name: Dadan Domain Security
   slug: dadan-io-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Dadan Vulnerability Disclosure
   slug: dadan-io-vulnerability-disclosure

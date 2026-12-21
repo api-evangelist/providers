@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Augmentt Discover provides SaaS discovery and Shadow IT detection capabilities for MSPs, identifying all cloud applications used across managed client environments.
@@ -59,18 +63,60 @@ apis:
   baseurl_source: declared
   description: Companies (tenants) configured under Configuration > Companies in the Augmentt portal.
   name: Augmentt Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List active customers
+    question: Which companies are active under my organization?
+  - id: getCustomer
+    intent: Get one customer
+    question: What are the details of a single company?
+  phrasing_ops: 2
   slug: augmentt-customers-api
 - baseURL: https://api.augmentt.com
   baseurl_source: declared
   description: Augmentt module license consumption and Microsoft 365 licensing reports.
   name: Augmentt Licensing API
+  phrasing_intents:
+  - id: listCustomerLicenses
+    intent: List Augmentt module seat consumption per customer
+    question: How many Secure, Engage and Discover seats am I consuming across all my customers?
+  - id: getCustomerLicenses
+    intent: Get Augmentt module seat consumption for one customer
+    question: How many Augmentt seats does a specific customer have?
+  - id: getMicrosoftLicenseReportAllCompanies
+    intent: Get the Microsoft 365 license report across all companies
+    question: What is the Microsoft 365 license roll-up across all my customers?
+  - id: getMicrosoftLicenseReport
+    intent: Get the Microsoft 365 license report for one company
+    question: What Microsoft 365 licenses does one customer have, and when do their subscriptions renew?
+  phrasing_ops: 4
   slug: augmentt-licensing-api
 - baseURL: https://api.augmentt.com
   baseurl_source: declared
   description: MFA, security posture, threat and summary reporting for managed tenants.
   name: Augmentt Security Reports API
+  phrasing_intents:
+  - id: getMfaReportAllCompanies
+    intent: Get the MFA report for all companies
+    question: What MFA configuration mix do all my customers have?
+  - id: getMfaReport
+    intent: Get the MFA report for one company
+    question: Which employees at a single customer are registered for MFA?
+  - id: getPostureReportAllCompanies
+    intent: Get the security posture report for all companies
+    question: What is the overall security posture across all my customers?
+  - id: getPostureReport
+    intent: Get the security posture report for one company
+    question: What posture recommendations does one customer have?
+  - id: getThreatReport
+    intent: Get the threat report for one company
+    question: How many risk detections did one customer have in the last 90 days?
+  - id: getSummaryReport
+    intent: Get the summary report for one company
+    question: How many prevented incidents did one customer have?
+  phrasing_ops: 6
   slug: augmentt-security-reports-api
-artifact_total: 31
+artifact_total: 35
 common:
 - group: commercial
   href: https://artifacts.apis.io/augmentt/finops/augmentt-finops.yml
@@ -115,6 +161,10 @@ common:
   title: ''
   type: Pricing
   url: https://www.augmentt.com/pricing/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.augmentt.com/integrations/
 - group: docs
   title: ''
   type: Documentation
@@ -294,6 +344,15 @@ finops:
   slug: augmentt-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/augmentt.png
+integrations:
+- description: Native integration with ConnectWise PSA for automated ticketing and billing based on SaaS discovery and license data.
+  name: ConnectWise
+- description: Integration with N-able RMM for combined endpoint and SaaS management visibility for MSPs.
+  name: N-able
+- description: Deep integration with Microsoft 365 tenant data for SaaS license, usage, and security policy management.
+  name: Microsoft 365
+- description: Augmentt data surfaced in CloudRadial customer portal for self-service SaaS app visibility.
+  name: CloudRadial
 layout: provider
 mcp_servers:
 - description: Augmentt ships no MCP server. Searched the company site, the customer knowledge base, npm, PyPI and the public MCP registries on 2026-09-14 and found nothing first-party; the GitHub account github.com
@@ -309,7 +368,7 @@ overview: 'Augmentt publishes 1 API contract, indexed on the [APIs.io](https://a
   The Augmentt catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Augmentt''s developer surface includes engineering blog, pricing, documentation, API reference, getting-started guide, support, signup flow, and 37 more developer resources.'
+  Augmentt''s developer surface includes engineering blog, pricing, documentation, API reference, getting-started guide, support, signup flow, and 38 more developer resources.'
 plans:
 - name: Augmentt Plans Pricing
   plan_count: 6
@@ -317,7 +376,7 @@ plans:
 - name: Augmentt Price Estimates
   plan_count: 0
   slug: augmentt-price-estimates
-random_paper: 1
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: Augmentt Rate Limits
@@ -336,19 +395,19 @@ rules:
     warn: 1
   slug: augmentt-rules
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 54.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     base: 51.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.17
+    uncapped: 54.38
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -356,7 +415,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 100.0
     contract_governance: 13.6
@@ -369,7 +428,7 @@ score:
     countries:
     - canada
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 54.4
+  previous_composite: 54.2
   provenance:
     conformance: first-party
     contracts:
@@ -381,12 +440,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -401,7 +464,7 @@ security:
 - kind: domain-security
   name: Augmentt Domain Security
   slug: augmentt-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Augmentt Vulnerability Disclosure
   slug: augmentt-vulnerability-disclosure

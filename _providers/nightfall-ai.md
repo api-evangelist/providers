@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -127,79 +131,87 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/nightfall-ai
 - group: start
-  title: ''
+  title: Quickstart
   type: GettingStarted
   url: https://help.nightfall.ai/firewall-for-ai/introduction/quickstart
+- group: other
+  title: Use Cases
+  type: UseCases
+  url: https://help.nightfall.ai/firewall-for-ai/introduction/use-cases
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://help.nightfall.ai/firewall-for-ai/introduction/pricing
 - group: design
-  title: ''
+  title: Errors
   type: ErrorCodes
   url: https://help.nightfall.ai/firewall-for-ai/key-concepts/errors
 - group: operate
-  title: ''
+  title: FAQs
   type: FAQ
   url: https://help.nightfall.ai/firewall-for-ai/faqs
 - group: commercial
-  title: ''
+  title: Terms
   type: TermsOfService
   url: https://www.nightfall.ai/terms
 - group: commercial
-  title: ''
+  title: Privacy
   type: PrivacyPolicy
   url: https://www.nightfall.ai/privacy
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.nightfall.ai/blog
 - group: docs
-  title: ''
+  title: Guides
   type: Guide
   url: https://www.nightfall.ai/guides
 - group: company
-  title: ''
+  title: Partners
   type: Partners
   url: https://www.nightfall.ai/partners
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://auth.nightfall.ai/login
 - group: start
-  title: ''
+  title: Quickstart | Firewall for AI
   type: GettingStarted
   url: https://help.nightfall.ai/firewall-for-ai/introduction/quickstart
+- group: other
+  title: Use Cases | Firewall for AI
+  type: UseCases
+  url: https://help.nightfall.ai/firewall-for-ai/introduction/use-cases
 - group: commercial
-  title: ''
+  title: Pricing | Firewall for AI
   type: Pricing
   url: https://help.nightfall.ai/firewall-for-ai/introduction/pricing
 - group: design
-  title: ''
+  title: Errors | Firewall for AI
   type: ErrorCodes
   url: https://help.nightfall.ai/firewall-for-ai/key-concepts/errors
 - group: operate
-  title: ''
+  title: FAQs | Firewall for AI
   type: FAQ
   url: https://help.nightfall.ai/firewall-for-ai/faqs
 - group: commercial
-  title: ''
+  title: Terms | Nightfall AI
   type: TermsOfService
   url: https://www.nightfall.ai/terms
 - group: commercial
-  title: ''
+  title: Privacy | Nightfall AI
   type: PrivacyPolicy
   url: https://www.nightfall.ai/privacy
 - group: company
-  title: ''
+  title: Nightfall Blog and Resources | Nightfall AI
   type: Blog
   url: https://www.nightfall.ai/blog
 - group: docs
-  title: ''
+  title: Data Leak Prevention (DLP) Guides | Nightfall AI
   type: Guide
   url: https://www.nightfall.ai/guides
 - group: company
-  title: ''
+  title: Partner with the Leader in Cloud DLP | Nightfall AI
   type: Partners
   url: https://www.nightfall.ai/partners
 - group: commercial
@@ -249,12 +261,12 @@ overview: 'Nightfall AI publishes 1 API contract indexed on the [APIs.io](https:
   The Nightfall AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nightfall AI''s developer surface includes authentication, getting-started guide, pricing, FAQ, engineering blog, and 30 more developer resources.'
+  Nightfall AI''s developer surface includes authentication, getting-started guide, pricing, FAQ, engineering blog, and 32 more developer resources.'
 plans:
 - name: Nightfall AI Plans Pricing
   plan_count: 3
   slug: nightfall-ai-plans-pricing
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Nightfall AI Rate Limits
@@ -278,10 +290,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 1.91
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 27.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -291,7 +303,7 @@ score:
       weight: 0.1
     base: 41.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.03
+    uncapped: 42.97
   coverage:
     artifact_dirs: 24
     catalog_earned: 37.5
@@ -299,7 +311,7 @@ score:
     catalog_gap: 77.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 13.6
@@ -307,7 +319,7 @@ score:
     developer_ergonomics: 25.6
     discoverability: 55.4
     operational_transparency: 21.4
-  previous_composite: 43.2
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     contracts:
@@ -320,9 +332,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

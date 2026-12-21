@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: A production remote MCP server that exposes the OK Capsule platform — catalog, product intelligence, pack builder, recommendation validation, consumers, orders and fulfillments — as OAuth 2.1 scoped t
@@ -946,7 +950,7 @@ artifact_total: 54
 common:
 - group: other
   href: https://artifacts.apis.io/ok-capsule/capabilities/ok-capsule-capability-edges.yml
-  title: ''
+  title: OK Capsule Business Capability Map
   type: CapabilityMap
   url: capabilities/ok-capsule-capability-edges.yml
 - group: other
@@ -1007,7 +1011,7 @@ common:
   type: PrivacyPolicy
   url: https://okcapsule.com/privacy-policy
 - group: agent
-  title: ''
+  title: OK Capsule MCP Server
   type: MCPServer
   url: https://storefront.okcapsule.app/mcp
 - group: build
@@ -1156,7 +1160,7 @@ plans:
 - name: OK Capsule Plans Pricing
   plan_count: 3
   slug: ok-capsule-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: OK Capsule Rate Limits
@@ -1181,14 +1185,14 @@ scopes:
   summary_line: 16 scopes · authorization_code/refresh_token
 score:
   band: strong
-  composite: 57.7
+  composite: 56.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.57
+      contribution: 2.4
       facet: regulatory
       mean: 12.1
-      score: 35.9
+      score: 28.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1196,9 +1200,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.87
+    base: 54.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.74
+    uncapped: 56.59
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -1206,15 +1210,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: -1.1
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 59.0
+    contract_quality: 59.1
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 11.9
-  previous_composite: 60.1
+  previous_composite: 57.7
   provenance:
     conformance: first-party
     contracts:
@@ -1229,9 +1233,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 35.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.8
-  scored_at: '2026-12-12'
+  score: 60.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 163
   human_in_the_loop: 3
@@ -1415,7 +1419,7 @@ common:
   url: authentication/chronosphere-authentication.yml
 - group: other
   href: https://artifacts.apis.io/chronosphere/capabilities/chronosphere-capability-edges.yml
-  title: ''
+  title: Chronosphere Business Capability Map
   type: CapabilityMap
   url: capabilities/chronosphere-capability-edges.yml
 - group: agent
@@ -1449,6 +1453,10 @@ common:
   title: ''
   type: Documentation
   url: https://docs.chronosphere.io
+- group: build
+  title: ''
+  type: Integrations
+  url: https://chronosphere.io/integrations/
 - group: agent
   title: ''
   type: LlmsText
@@ -1459,7 +1467,7 @@ common:
   url: https://chronosphere.io/blog/
 - group: build
   href: https://artifacts.apis.io/chronosphere/packages/chronosphere-packages.yml
-  title: ''
+  title: Chronosphere first-party packages and SDK currency
   type: Packages
   url: packages/chronosphere-packages.yml
 - group: build
@@ -1469,7 +1477,7 @@ common:
   url: packages/chronosphere-packages.yml
 - group: build
   href: https://artifacts.apis.io/chronosphere/cli/chronosphere-cli.yml
-  title: ''
+  title: Chronoctl
   type: CLI
   url: cli/chronosphere-cli.yml
 - group: agent
@@ -1479,7 +1487,7 @@ common:
   url: well-known/chronosphere-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/chronosphere/mcp/chronosphere-mcp.yml
-  title: ''
+  title: Chronosphere MCP server
   type: MCPServer
   url: mcp/chronosphere-mcp.yml
 - group: build
@@ -1554,7 +1562,7 @@ common:
   url: data-model/chronosphere-data-model.yml
 - group: docs
   href: https://artifacts.apis.io/chronosphere/json-schema/chronosphere-dashboard-schema.json
-  title: ''
+  title: Standard Dashboard Configuration schema
   type: JSONSchema
   url: json-schema/chronosphere-dashboard-schema.json
 - group: commercial
@@ -1613,11 +1621,11 @@ common:
   type: Contact
   url: mailto:support@chronosphere.io
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.chronosphere.io/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.chronosphere.io/.well-known/skills/index.json
 created: '2026-03-27'
@@ -2375,12 +2383,12 @@ overview: 'Chronosphere publishes 4 API contracts, indexed on the [APIs.io](http
   The Chronosphere catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Chronosphere''s developer surface includes authentication, documentation, engineering blog, CLI, changelog, API reference, getting-started guide, and 52 more developer resources.'
+  Chronosphere''s developer surface includes authentication, documentation, engineering blog, CLI, changelog, API reference, getting-started guide, and 53 more developer resources.'
 plans:
 - name: Chronosphere Plans Pricing
   plan_count: 0
   slug: chronosphere-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Chronosphere Rate Limits
@@ -2400,14 +2408,14 @@ rules:
   slug: chronosphere-rules
 score:
   band: strong
-  composite: 59.6
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.07
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 28.9
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -2415,11 +2423,11 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 57.07
+    base: 57.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.62
+    uncapped: 59.67
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
@@ -2429,11 +2437,11 @@ score:
   facets:
     access_clarity: 21.3
     contract_governance: 35.6
-    contract_quality: 72.0
+    contract_quality: 72.5
     developer_ergonomics: 69.8
     discoverability: 66.7
     operational_transparency: 76.2
-  previous_composite: 59.5
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2449,9 +2457,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

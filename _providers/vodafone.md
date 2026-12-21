@@ -1,22 +1,26 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Self-serve signup
+  onboarding: self-serve
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -27,23 +31,27 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-12'
-api_count: 27
+  score: 18.1
+  scored_at: '2026-12-20'
+api_count: 28
 apis:
 - description: Frictionless mobile-number verification that confirms ownership of the MSISDN currently in use on the device, using the operator network rather than SMS one-time-passcodes. Implements the CAMARA Numbe
   name: Number Verification 2.0 (CAMARA)
@@ -126,8 +134,81 @@ apis:
 - description: TM Forum TMF931 Onboarding And Ordering Open API exposed as part of the GSMA Open Gateway Operate APIs, so that aggregators and channel partners can onboard and order CAMARA APIs across Vodafone's foo
   name: TMF931 — Onboarding And Ordering
   slug: tmf931-onboarding-ordering
-artifact_total: 28
+- description: Vodafone API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-13); not the provider's own document.
+  name: Vodafone API
+  slug: vodafone-api
+artifact_total: 38
 common:
+- group: design
+  href: https://artifacts.apis.io/vodafone/rules/vodafone-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vodafone-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vodafone/json-ld/vodafone-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/vodafone-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/vodafone/vocabulary/vodafone-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/vodafone-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/vodafone/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/vodafone/data-model/vodafone-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/vodafone-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/vodafone/conformance/vodafone-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/vodafone-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/vodafone/authentication/vodafone-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/vodafone-authentication.yml
+- group: other
+  href: https://artifacts.apis.io/vodafone/hosts/vodafone-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vodafone-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/vodafone/integrations/vodafone-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/vodafone-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/vodafone/vendors/vodafone-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vodafone-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.vodafone.com/news/newsroom/trust
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.vodafone.com/site-services/terms-and-condition
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.vodafone.com/site-services/privacy-and-cookies
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.vodafone.com/our-company/leadership
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.vodafone.com/
 - group: auth
   href: https://artifacts.apis.io/vodafone/security/vodafone-domain-security.yml
   title: ''
@@ -149,14 +230,6 @@ common:
   title: ''
   type: GettingStarted
   url: https://developer.vodafone.com/docs/getting-started
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://api-sandbox.vf-dmp.engineering.vodafone.com
-- group: other
-  title: ''
-  type: Production
-  url: https://api.vf-dmp.engineering.vodafone.com
 - group: build
   title: ''
   type: Postman
@@ -213,48 +286,96 @@ common:
   title: ''
   type: Blog
   url: https://www.vodafone.com/news
+coverage:
+  checked: '2026-12-12'
+  detail: Developer portal provides HTML documentation but no machine‑readable OpenAPI/AsyncAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://developer.vodafone.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: Vodafone Group plc is a UK-headquartered (Newbury, England) multinational telecommunications company and one of the world's largest mobile and fixed network operators, with operations in 15 country markets and partner-market agreements covering 40+ additional countries across Europe and Africa. The group serves 279 million mobile customers, 5 million business customers, and manages 215+ million IoT connections through its Vodafone IoT platform. Beyond mobile and broadband connectivity, Vodafone operates one of the largest IoT/M2M businesses in the industry, invests in 70+ subsea cables, and runs financial services like M-PESA (Africa) and Vodapay. Through Vodafone Business it sells connectivity, cloud, security, and managed-mobility services to enterprises, and through the GSMA Open Gateway and CAMARA initiative it exposes a growing portfolio of standardised network APIs (Number Verify, SIM Swap, Quality on Demand, Device Location, Match, MVNO Discovery, and more) via the Vodafone
   Developer Marketplace (developer.vodafone.com), which publishes 27+ commercial and CAMARA APIs across Identity, Mobile, Analytics, Boost/QoS, and Partner categories. The Marketplace exposes sandbox and live endpoints under api-sandbox.vf-dmp.engineering.vodafone.com and api.vf-dmp.engineering.vodafone.com, with OAuth2 (Consumer Key / Consumer Secret) authentication and Postman collections for every product. Vodafone is a premier member of the CAMARA alliance hosted at the Linux Foundation, a founding participant in the GSMA Open Gateway, and one of the principal telco operators driving network-as-an-API adoption globally.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/vodafone.png
+json_schemas:
+- name: GetV1TokenResponse
+  property_count: 4
+  slug: vodafone-get-v1-token-response
+- name: PostOpenidconnectcibaV1TokenRequest
+  property_count: 1
+  slug: vodafone-post-openidconnectciba-v1-token-request
+- name: PostOpenidconnectcibaV1TokenResponse
+  property_count: 4
+  slug: vodafone-post-openidconnectciba-v1-token-response
+- name: PostV1BcAuthorizeResponse
+  property_count: 4
+  slug: vodafone-post-v1-bc-authorize-response
+- name: PostV1TokenRequest
+  property_count: 2
+  slug: vodafone-post-v1-token-request
+- name: PostV1TokenResponse
+  property_count: 4
+  slug: vodafone-post-v1-token-response
+jsonld:
+- class_count: 6
+  name: Vodafone Context
+  property_count: 7
+  slug: vodafone-context
 layout: provider
 modified: '2026-05-25'
 name: Vodafone
 nav: Providers
 network: true
-overview: 'Vodafone is listed with 27 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Telecommunications, Mobile Network Operator, 5G, 4G, and Connectivity.
+overview: 'Vodafone is listed with 28 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Telecommunications, Mobile Network Operator, 5G, 4G, and Connectivity.
 
 
-  Vodafone''s developer surface includes getting-started guide, sandbox, GitHub presence, YouTube channel, engineering blog, and 16 more developer resources.'
+  The Vodafone catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Vodafone''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, YouTube channel, engineering blog, and 28 more developer resources.'
 random_paper: 10
+rules:
+- authorship: generated
+  effective_rule_count: 84
+  extends:
+  - spectral:oas
+  name: Vodafone API Rules
+  rule_count: 43
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 3
+    warn: 1
+  slug: vodafone-rules
 score:
-  band: emerging
-  composite: 13.1
+  band: thin
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -3.06
+      contribution: 0.22
       facet: regulatory
       mean: 20.4
-      score: 0.0
+      score: 21.9
       weight: 0.15
-    base: 16.15
+    base: 33.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.09
+    uncapped: 33.76
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 35.0
+    artifact_dirs: 23
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 80.0
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 20.7
   facets:
-    access_clarity: 10.6
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 34.9
-    discoverability: 64.3
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 25.2
+    developer_ergonomics: 52.8
+    discoverability: 66.1
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -265,23 +386,35 @@ score:
     - africa
     - europe
     - united-kingdom-ireland
-  previous_composite: 13.3
-  provenance: null
+  previous_composite: 13.1
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/vodafone/vodafone-2026-06-20T201126.png
 security:
+- kind: authentication
+  name: Vodafone Authentication
+  slug: vodafone-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Vodafone Domain Security
   slug: vodafone-domain-security

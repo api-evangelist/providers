@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -415,7 +419,7 @@ apis:
     question: Can I load many work items into a queue from a spreadsheet?
   phrasing_ops: 2
   slug: automation-anywhere-work-items-api
-artifact_total: 169
+artifact_total: 174
 asyncapis:
 - description: ''
   name: Automation Anywhere Webhooks
@@ -508,7 +512,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/automation-anywhere/capabilities/automation-anywhere-capability-edges.yml
-  title: ''
+  title: Automation Anywhere Business Capability Map
   type: CapabilityMap
   url: capabilities/automation-anywhere-capability-edges.yml
 - group: other
@@ -693,7 +697,7 @@ common:
   url: llms/automation-anywhere-llms.txt
 - group: agent
   href: https://artifacts.apis.io/automation-anywhere/llms/automation-anywhere-ekb-llms.txt
-  title: ''
+  title: llms.txt (Enterprise Knowledge docs)
   type: LLMsTxt
   url: llms/automation-anywhere-ekb-llms.txt
 - group: agent
@@ -771,6 +775,10 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/automation-anywhere-work-item-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.automationanywhere.com/integrations
 - group: commercial
   href: https://artifacts.apis.io/automation-anywhere/terms/automation-anywhere-terms-of-service.yml
   title: ''
@@ -828,6 +836,17 @@ finops:
   slug: automation-anywhere-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/automation-anywhere.png
+integrations:
+- description: Pre-built SAP integration package for Automation 360 enabling bots to interact with SAP GUI, SAP BAPIs, and S/4HANA REST APIs.
+  name: SAP
+- description: Automation Anywhere connector for Salesforce CRM enabling bots to create, update, and query Salesforce records via REST APIs.
+  name: Salesforce
+- description: Integration with ServiceNow for IT service automation including incident creation, ticket routing, and CMDB updates from RPA bots.
+  name: ServiceNow
+- description: Action packages for interacting with Microsoft 365 services including Outlook, SharePoint, Teams, and Excel via Microsoft Graph API.
+  name: Microsoft Office 365
+- description: Migration APIs for moving automations from other RPA platforms to Automation 360 with bot conversion and compatibility tooling.
+  name: Blue Prism and UiPath
 json_schemas:
 - name: AccessDetailsRequest
   property_count: 1
@@ -1135,12 +1154,12 @@ overview: 'Automation Anywhere publishes 7 API contracts, indexed on the [APIs.i
   The Automation Anywhere catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Automation Anywhere''s developer surface includes signup flow, getting-started guide, API reference, sandbox, changelog, authentication, developer portal, and 57 more developer resources.'
+  Automation Anywhere''s developer surface includes signup flow, getting-started guide, API reference, sandbox, changelog, authentication, developer portal, and 58 more developer resources.'
 plans:
 - name: Automation Anywhere Plans Pricing
   plan_count: 4
   slug: automation-anywhere-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Automation Anywhere Rate Limits
@@ -1168,10 +1187,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1181,7 +1200,7 @@ score:
       weight: 0.1
     base: 71.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.55
+    uncapped: 77.5
   coverage:
     artifact_dirs: 49
     catalog_earned: 75.8
@@ -1189,7 +1208,7 @@ score:
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 41.7
@@ -1202,7 +1221,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.2
+  previous_composite: 77.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1218,9 +1237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

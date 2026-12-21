@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.7
-  scored_at: '2026-12-12'
+  score: 60.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 277
   human_in_the_loop: 0
@@ -2497,7 +2501,7 @@ common:
   url: overlays/stripe-revenue-recognition-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/stripe/capabilities/stripe-capability-edges.yml
-  title: ''
+  title: Stripe Business Capability Map
   type: CapabilityMap
   url: capabilities/stripe-capability-edges.yml
 - group: agent
@@ -2575,7 +2579,7 @@ common:
   type: DeclineCodes
   url: errors/stripe-decline-codes.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://mcp.stripe.com
 - group: build
@@ -2584,157 +2588,157 @@ common:
   url: https://www.postman.com/kinlaneapi/stripe/overview
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-add-and-scale-subscription-item-workflow.yml
-  title: ''
+  title: Stripe Add and Scale Subscription Item
   type: Arazzo
   url: arazzo/stripe-add-and-scale-subscription-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-attach-payment-method-workflow.yml
-  title: ''
+  title: Stripe Attach Payment Method
   type: Arazzo
   url: arazzo/stripe-attach-payment-method-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-authorize-and-capture-payment-workflow.yml
-  title: ''
+  title: Stripe Authorize and Capture Payment
   type: Arazzo
   url: arazzo/stripe-authorize-and-capture-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-cancel-subscription-workflow.yml
-  title: ''
+  title: Stripe Cancel Subscription
   type: Arazzo
   url: arazzo/stripe-cancel-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-cancel-uncaptured-payment-workflow.yml
-  title: ''
+  title: Stripe Cancel Uncaptured Payment
   type: Arazzo
   url: arazzo/stripe-cancel-uncaptured-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-capture-and-partial-refund-workflow.yml
-  title: ''
+  title: Stripe Capture and Partial Refund
   type: Arazzo
   url: arazzo/stripe-capture-and-partial-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-charge-and-refund-workflow.yml
-  title: ''
+  title: Stripe Charge and Refund
   type: Arazzo
   url: arazzo/stripe-charge-and-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-checkout-session-and-lineitems-workflow.yml
-  title: ''
+  title: Stripe Checkout Session and Line Items
   type: Arazzo
   url: arazzo/stripe-checkout-session-and-lineitems-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-create-and-cancel-payout-workflow.yml
-  title: ''
+  title: Stripe Create and Cancel Payout
   type: Arazzo
   url: arazzo/stripe-create-and-cancel-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-create-and-finalize-invoice-workflow.yml
-  title: ''
+  title: Stripe Create and Finalize Invoice
   type: Arazzo
   url: arazzo/stripe-create-and-finalize-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-create-customer-and-pay-workflow.yml
-  title: ''
+  title: Stripe Create Customer and Pay
   type: Arazzo
   url: arazzo/stripe-create-customer-and-pay-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-create-product-and-price-workflow.yml
-  title: ''
+  title: Stripe Create Product and Price
   type: Arazzo
   url: arazzo/stripe-create-product-and-price-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-expire-checkout-session-workflow.yml
-  title: ''
+  title: Stripe Expire Checkout Session
   type: Arazzo
   url: arazzo/stripe-expire-checkout-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-invoice-and-collect-workflow.yml
-  title: ''
+  title: Stripe Invoice and Collect
   type: Arazzo
   url: arazzo/stripe-invoice-and-collect-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-launch-subscription-workflow.yml
-  title: ''
+  title: Stripe Launch Subscription
   type: Arazzo
   url: arazzo/stripe-launch-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-onboard-customer-to-plan-workflow.yml
-  title: ''
+  title: Stripe Onboard Customer to Plan
   type: Arazzo
   url: arazzo/stripe-onboard-customer-to-plan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-pause-and-resume-subscription-workflow.yml
-  title: ''
+  title: Stripe Pause and Resume Subscription
   type: Arazzo
   url: arazzo/stripe-pause-and-resume-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-refund-payment-intent-workflow.yml
-  title: ''
+  title: Stripe Refund Payment Intent
   type: Arazzo
   url: arazzo/stripe-refund-payment-intent-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-reverse-payout-workflow.yml
-  title: ''
+  title: Stripe Reverse Payout
   type: Arazzo
   url: arazzo/stripe-reverse-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-save-card-and-charge-workflow.yml
-  title: ''
+  title: Stripe Save Card and Charge
   type: Arazzo
   url: arazzo/stripe-save-card-and-charge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-send-invoice-workflow.yml
-  title: ''
+  title: Stripe Send Invoice
   type: Arazzo
   url: arazzo/stripe-send-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-subscribe-existing-customer-workflow.yml
-  title: ''
+  title: Stripe Subscribe Existing Customer
   type: Arazzo
   url: arazzo/stripe-subscribe-existing-customer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-void-invoice-workflow.yml
-  title: ''
+  title: Stripe Void Invoice
   type: Arazzo
   url: arazzo/stripe-void-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-write-off-invoice-workflow.yml
-  title: ''
+  title: Stripe Write Off Invoice
   type: Arazzo
   url: arazzo/stripe-write-off-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-connect-onboard-account-workflow.yml
-  title: ''
+  title: Stripe Connect Onboard Account
   type: Arazzo
   url: arazzo/stripe-connect-onboard-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-issue-card-to-cardholder-workflow.yml
-  title: ''
+  title: Stripe Issue Card to Cardholder
   type: Arazzo
   url: arazzo/stripe-issue-card-to-cardholder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-verify-identity-workflow.yml
-  title: ''
+  title: Stripe Verify Identity
   type: Arazzo
   url: arazzo/stripe-verify-identity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-link-financial-account-workflow.yml
-  title: ''
+  title: Stripe Link Financial Account
   type: Arazzo
   url: arazzo/stripe-link-financial-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-setup-future-payment-workflow.yml
-  title: ''
+  title: Stripe Set Up Future Payment
   type: Arazzo
   url: arazzo/stripe-setup-future-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-calculate-and-settle-tax-workflow.yml
-  title: ''
+  title: Stripe Calculate and Settle Tax
   type: Arazzo
   url: arazzo/stripe-calculate-and-settle-tax-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stripe/arazzo/stripe-quote-to-paid-invoice-workflow.yml
-  title: ''
+  title: Stripe Quote to Paid Invoice
   type: Arazzo
   url: arazzo/stripe-quote-to-paid-invoice-workflow.yml
 - group: company
@@ -3023,6 +3027,15 @@ common:
   title: ''
   type: Examples
   url: examples/stripe-create-customer-example.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://stripe.com/apps
+- group: build
+  href: https://artifacts.apis.io/stripe/integrations/_index.yml
+  title: Stripe integrations as forkable Arazzo workflows
+  type: Integrations
+  url: integrations/_index.yml
 - group: agent
   title: ''
   type: LlmsText
@@ -3044,7 +3057,7 @@ common:
   url: well-known/stripe-security.txt
 - group: agent
   href: https://artifacts.apis.io/stripe/mcp/stripe-mcp.yml
-  title: ''
+  title: Stripe MCP Server manifest
   type: MCPServer
   url: mcp/stripe-mcp.yml
 - group: agent
@@ -3082,7 +3095,7 @@ common:
   url: https://docs.stripe.com/security
 - group: agent
   href: https://artifacts.apis.io/stripe/skills/_index.yml
-  title: ''
+  title: Stripe Agent Skills
   type: AgentSkills
   url: skills/_index.yml
 - group: commercial
@@ -3121,19 +3134,19 @@ common:
   type: DataLicense
   url: data-license/stripe-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stripe/ai
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stripe/link-cli
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://stripe.com/.well-known/skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.stripe.com/.well-known/skills/index.json
 created: 2024/04/14
@@ -3768,7 +3781,7 @@ overview: 'Stripe publishes 47 API contracts, indexed on the [APIs.io](https://a
   The Stripe catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Stripe''s developer surface includes pricing, authentication, sandbox, changelog, CLI, signup flow, developer portal, and 152 more developer resources.'
+  Stripe''s developer surface includes pricing, authentication, sandbox, changelog, CLI, signup flow, developer portal, and 154 more developer resources.'
 plans:
 - name: Stripe Plans Pricing
   plan_count: 48
@@ -3776,7 +3789,7 @@ plans:
 - name: Stripe Price Estimates
   plan_count: 0
   slug: stripe-price-estimates
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 16
   name: Stripe Rate Limits
@@ -3824,14 +3837,14 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 82.1
+  composite: 82.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.12
+      contribution: 5.01
       facet: regulatory
       mean: 19.5
-      score: 53.6
+      score: 52.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -3841,7 +3854,7 @@ score:
       weight: 0.1
     base: 77.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.08
+    uncapped: 81.98
   coverage:
     artifact_dirs: 56
     catalog_earned: 71.8
@@ -3849,7 +3862,7 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 100.0
     contract_governance: 22.0
@@ -3862,7 +3875,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 82.0
+  previous_composite: 82.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3882,9 +3895,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 53.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 52.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

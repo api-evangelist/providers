@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The OAuth 2.0 authorization server that fronts the SiFive Cloud Services (SCS) portal at scs.sifive.com, where SiFive Core Designer and the rest of the SiFive development tooling are delivered. It pub
@@ -230,7 +234,7 @@ overview: 'SiFive is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   SiFive''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, authentication, CLI, and 27 more developer resources.'
-random_paper: 2
+random_paper: 6
 scopes:
 - name: SiFive Scopes
   scope_count: 3
@@ -238,18 +242,18 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 35.4
+  composite: 35.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     base: 31.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.39
+    uncapped: 35.55
   coverage:
     artifact_dirs: 24
     catalog_earned: 37.0
@@ -265,7 +269,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 65.0
     operational_transparency: 14.3
-  previous_composite: 35.2
+  previous_composite: 35.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -274,9 +278,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

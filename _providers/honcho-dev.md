@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -98,7 +102,7 @@ artifact_total: 23
 common:
 - group: other
   href: https://artifacts.apis.io/honcho-dev/capabilities/honcho-dev-capability-edges.yml
-  title: ''
+  title: Honcho Business Capability Map
   type: CapabilityMap
   url: capabilities/honcho-dev-capability-edges.yml
 - group: agent
@@ -223,15 +227,15 @@ common:
   type: GettingStarted
   url: https://honcho.dev/docs/v3/documentation/introduction/quickstart.md
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://honcho.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.honcho.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.honcho.dev/.well-known/skills/index.json
 created: '2026-11-11'
@@ -273,7 +277,7 @@ overview: 'Honcho publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Honcho''s developer surface includes CLI, changelog, authentication, engineering blog, documentation, API reference, getting-started guide, and 23 more developer resources.'
-random_paper: 23
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -289,14 +293,14 @@ rules:
   slug: honcho-dev-rules
 score:
   band: developing
-  composite: 46.5
+  composite: 46.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -306,9 +310,9 @@ score:
       weight: 0.1
     base: 46.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.5
+    uncapped: 46.67
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -328,7 +332,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.3
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -344,9 +348,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

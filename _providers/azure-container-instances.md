@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -54,7 +58,7 @@ agentic_access:
   operation_count: 46
   slug: azure-container-instances-agentic-access
   summary_line: 46 operations · 25 acting · 2 human-in-the-loop
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -71,12 +75,7 @@ apis:
   description: The SandboxGroups API from Azure Container Instances — 4 operation(s) for sandboxgroups.
   name: Azure Container Instances Sandbox Groups API
   slug: azure-container-instances-sandboxgroups-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Container Groups operations
-  name: Azure Container Instances Container Groups API
-  slug: azure-container-instances-container-groups-api
-artifact_total: 115
+artifact_total: 114
 collections:
 - collection_type: open
   name: ContainerInstanceManagementClient Operations API
@@ -213,7 +212,7 @@ common:
   url: finops/azure-container-instances-finops.yml
 - group: other
   href: https://artifacts.apis.io/azure-container-instances/capabilities/azure-container-instances-capability-edges.yml
-  title: ''
+  title: Azure Container Instances Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-container-instances-capability-edges.yml
 - group: start
@@ -623,7 +622,7 @@ modified: '2026-05-19'
 name: Azure Container Instances
 nav: Providers
 network: true
-overview: 'Azure Container Instances publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Operations API, Subscriptions API, Sandbox Groups API, and 1 more. Tagged areas include Microsoft Azure, Cloud, Container Instances, Containers, and Microsoft.
+overview: 'Azure Container Instances publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Operations API, Subscriptions API, and Sandbox Groups API. Tagged areas include Microsoft Azure, Cloud, Container Instances, Containers, and Microsoft.
 
 
   The Azure Container Instances catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -634,7 +633,7 @@ plans:
 - name: Azure Container Instances Plans Pricing
   plan_count: 0
   slug: azure-container-instances-plans-pricing
-random_paper: 24
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Azure Container Instances Rate Limits
@@ -682,14 +681,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 64.9
+  composite: 65.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -697,11 +696,11 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 58.53
+    base: 58.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.92
+    uncapped: 65.23
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
@@ -711,19 +710,19 @@ score:
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 61.2
+    contract_quality: 61.8
     developer_ergonomics: 66.9
     discoverability: 83.9
     operational_transparency: 57.1
-  previous_composite: 64.6
+  previous_composite: 64.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 25.0
-      total: 4
+      marker_coverage: 33.3
+      total: 3
     mcp: derived
     skills: derived
   regulatory:
@@ -731,9 +730,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-12-12'
+  score: 27.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -125,7 +129,7 @@ common:
   type: ContributionGuide
   url: https://github.com/volcano-sh/volcano/blob/master/contributing.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/volcano-sh/volcano/blob/master/LICENSE
 - group: agent
@@ -206,7 +210,7 @@ common:
   type: DataLicense
   url: data-license/volcano-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/volcano-sh/kthena
 created: '2026-03-16'
@@ -259,7 +263,7 @@ plans:
 - name: Volcano Plans Pricing
   plan_count: 1
   slug: volcano-plans-pricing
-random_paper: 26
+random_paper: 34
 rate_limits:
 - limit_count: 2
   name: Volcano Rate Limits
@@ -290,17 +294,17 @@ rules:
   slug: volcano-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 45.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.53
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 11.6
       weight: 0.15
     - against: base
-      contribution: 5.99
+      contribution: 5.96
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -310,9 +314,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.07
+    base: 40.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.59
+    uncapped: 45.17
   coverage:
     artifact_dirs: 24
     catalog_earned: 58.4
@@ -320,18 +324,18 @@ score:
     catalog_gap: 56.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.6
   facets:
     access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 63.4
+    contract_quality: 64.9
     developer_ergonomics: 41.2
     discoverability: 62.5
     operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 43.6
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     contracts:
@@ -344,9 +348,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

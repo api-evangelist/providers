@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -143,7 +147,7 @@ overview: 'thinking.town is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   thinking.town''s developer surface includes documentation, API reference, and 12 more developer resources.'
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -159,18 +163,18 @@ rules:
   slug: thinking-town-rules
 score:
   band: emerging
-  composite: 13.7
+  composite: 13.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -1.02
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 8.3
       weight: 0.15
     base: 14.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.71
+    uncapped: 13.63
   coverage:
     artifact_dirs: 13
     catalog_earned: 39.5
@@ -192,7 +196,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 13.8
+  previous_composite: 13.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -203,9 +207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

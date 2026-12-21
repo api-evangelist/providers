@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2425
   human_in_the_loop: 49
@@ -1748,6 +1752,32 @@ apis:
   baseurl_source: declared
   description: The Compliance/Inform API from Orion Advisor Solutions — 141 operation(s) for compliance/inform.
   name: Orion Advisor Solutions Compliance/Inform API
+  phrasing_intents:
+  - id: Inform_DeleteConnectionWithNoAccountsAsync
+    intent: Delete an Inform connection
+    question: How do I disconnect an account from Inform when it has no accounts?
+  - id: Inform_AccessPersonsActive
+    intent: Activate or deactivate an access person
+    question: How do I activate an access person record?
+  - id: Inform_NewAccessPersons
+    intent: Create access person records
+    question: How do I create new access person records with a status?
+  - id: Inform_GetAccessPerson
+    intent: Get an access person record
+    question: What are the details of a specific access person?
+  - id: Inform_UpdateAccessPerson
+    intent: Update an access person record
+    question: How do I change an access person's job title or email?
+  - id: Inform_CloseAllAccessPersonAsync
+    intent: Close all access persons at once
+    question: How do I revoke all access for a person across the system in one call?
+  - id: Inform_CloseAllAccessPersonPreclearancesAsync
+    intent: Close all access person preclearances
+    question: How do I close all preclearances for an access person?
+  - id: Inform_InformBrokenConnectionEmailsAsync
+    intent: Email broken connection notices
+    question: How do I send email notices about broken connections?
+  phrasing_ops: 162
   slug: orion-advisor-solutions-compliance-inform-api
 - baseURL: https://api.orionadvisor.com/api/v1
   baseurl_source: declared
@@ -1865,6 +1895,11 @@ apis:
   baseurl_source: declared
   description: The Confirm/AccountRestore API from Orion Advisor Solutions — 1 operation(s) for confirm/accountrestore.
   name: Orion Advisor Solutions Confirm/Account Restore API
+  phrasing_intents:
+  - id: AccountRestore_GetRestoreAccountSimpleAsync
+    intent: Look up account restore data by account number
+    question: How do I get account restore data for a list of account numbers in Orion Connect?
+  phrasing_ops: 1
   slug: orion-advisor-solutions-confirm-accountrestore-api
 - baseURL: https://api.orionadvisor.com/api/v1
   baseurl_source: declared
@@ -2539,6 +2574,32 @@ apis:
   baseurl_source: declared
   description: The Confirm/Overview API from Orion Advisor Solutions — 52 operation(s) for confirm/overview.
   name: Orion Advisor Solutions Confirm/Overview API
+  phrasing_intents:
+  - id: ConfirmOverview_Get
+    intent: List confirm overview records
+    question: Which confirm overview records can I see?
+  - id: ConfirmOverviewDashboardAccountsNotInFiles_GetAllItems
+    intent: List accounts missing from files
+    question: Which accounts are missing from the files I uploaded?
+  - id: ConfirmOverviewDashboardAccountsNotInFiles_RefreshData
+    intent: Refresh accounts not in file data
+    question: How do I refresh the accounts not in file dashboard?
+  - id: ConfirmOverviewDashboardAccountsNotInFiles_SignOff
+    intent: Sign off the accounts-not-in-file dashboard
+    question: How do I sign off the dashboard for accounts not in the files?
+  - id: ConfirmOverview_ActionDeleteAsync
+    intent: Delete confirm overview records
+    question: How do I delete confirm overview records?
+  - id: ConfirmOverview_FixShares005Async
+    intent: Confirm the shares 005 fix for a date
+    question: How do I fix the shares 005 rule for a specific date?
+  - id: ConfirmOverview_ActionReConfirmAsync
+    intent: Re-confirm the overview
+    question: How do I re-confirm the overview after fixing errors?
+  - id: ConfirmOverview_RefreshDataAsync
+    intent: Refresh the overview data
+    question: How do I refresh the Confirm overview data?
+  phrasing_ops: 56
   slug: orion-advisor-solutions-confirm-overview-api
 - baseURL: https://api.orionadvisor.com/api/v1
   baseurl_source: declared
@@ -6120,6 +6181,32 @@ apis:
   baseurl_source: declared
   description: The Portfolio/Accounts API from Orion Advisor Solutions — 139 operation(s) for portfolio/accounts.
   name: Orion Advisor Solutions Portfolio/Accounts API
+  phrasing_intents:
+  - id: Accounts_GetAccountsAsync
+    intent: List portfolio accounts
+    question: Which accounts does a client hold across Orion?
+  - id: Accounts_DeleteAccountChanges
+    intent: Delete pending changes to an account
+    question: How do I clear pending changes on an account before saving?
+  - id: Accounts_GetDailyAnnuityValue
+    intent: Get an account's annuity value
+    question: What is the annuity value of an account on a given date?
+  - id: Accounts_AssignAggregateModelToAccountAsync
+    intent: Assign a model aggregate to an account
+    question: How do I assign a model aggregate to a client account?
+  - id: Accounts_ModelTolerance
+    intent: Compare an account to its model targets
+    question: How much is an account drifting from its assigned model targets?
+  - id: Accounts_UpdateSystematicBeneficiarySSN
+    intent: Update a systematic's beneficiary SSN
+    question: How do I correct a beneficiary's Social Security number on a systematic?
+  - id: Accounts_GetTaxLotExportByAccount
+    intent: Export tax lots for an account
+    question: Can I export the tax lot history for an account?
+  - id: Accounts_GetEntityByAccountNumberAsync
+    intent: Look up an account by custodial account number
+    question: How do I find an account when I only have its custodial account number?
+  phrasing_ops: 150
   slug: orion-advisor-solutions-portfolio-accounts-api
 - baseURL: https://api.orionadvisor.com/api/v1
   baseurl_source: declared
@@ -7496,6 +7583,32 @@ apis:
   baseurl_source: declared
   description: The Portfolio/SecurityClassification API from Orion Advisor Solutions — 64 operation(s) for portfolio/securityclassification.
   name: Orion Advisor Solutions Portfolio/Security Classification API
+  phrasing_intents:
+  - id: SecurityClassificationAssignmentGlobal_GetListAsync
+    intent: List global security class assignments
+    question: Which securities are assigned a global security classification method?
+  - id: SecurityClassificationAssignmentGlobal_GetListBySymbolAsync
+    intent: Get global class assignments for a download symbol
+    question: How do I see which global security classes a download symbol is assigned to?
+  - id: DerivationsGlobal_GetAllAsync
+    intent: List global security class derivations
+    question: What global security class derivations exist?
+  - id: DerivationsGlobal_CreateAsync
+    intent: Create a global security class derivation
+    question: How do I derive a new security class from an existing one?
+  - id: DerivationsGlobal_GetByKeyAsync
+    intent: Get one global security class derivation
+    question: What derivation rule links a specific base class to a derived class?
+  - id: DerivationsGlobal_DeleteAsync
+    intent: Delete a global security class derivation
+    question: How do I remove a derivation rule between two security classes?
+  - id: MethodAlClientsGlobal_GetAllAsync
+    intent: List global method-to-client mappings
+    question: Which advisors have access to a given security classification method globally?
+  - id: MethodAlClientsGlobal_CreateAsync
+    intent: Add a global method-to-client mapping
+    question: How do I give an advisor access to a security classification method globally?
+  phrasing_ops: 97
   slug: orion-advisor-solutions-portfolio-securityclassification-api
 - baseURL: https://api.orionadvisor.com/api/v1
   baseurl_source: declared
@@ -8591,6 +8704,32 @@ apis:
   baseurl_source: declared
   description: The Reporting/Envision API from Orion Advisor Solutions — 97 operation(s) for reporting/envision.
   name: Orion Advisor Solutions Reporting/Envision API
+  phrasing_intents:
+  - id: EnvisionCoverPage_GetCoverPagesAsync
+    intent: List Envision cover pages
+    question: Which Envision cover pages can I edit or delete?
+  - id: EnvisionCoverPage_GetByKeyAsync
+    intent: Get an Envision cover page
+    question: How do I fetch one Envision cover page by its key?
+  - id: EnvisionCoverPage_GetSimple
+    intent: List Envision cover pages
+    question: What Envision cover pages does my user have access to?
+  - id: EnvisionCoverPage_GetVerboseAsync
+    intent: Get Envision cover pages with expanded details
+    question: Can I get Envision cover pages with their related items expanded?
+  - id: EnvisionCoverPage_CreateAsync
+    intent: Create an Envision cover page
+    question: How do I create a new Envision cover page?
+  - id: EnvisionCoverPage_GetV1ReportingEnvisionCoverPagesVerboseByKey
+    intent: Get an Envision cover page with expanded details
+    question: Can I fetch one Envision cover page with its related items expanded?
+  - id: EnvisionCoverPage_UpdateAsync
+    intent: Update an Envision cover page
+    question: How do I rename an existing Envision cover page?
+  - id: EnvisionCoverPage_DeleteAsync
+    intent: Delete an Envision cover page
+    question: How do I delete an Envision cover page?
+  phrasing_ops: 124
   slug: orion-advisor-solutions-reporting-envision-api
 - baseURL: https://api.orionadvisor.com/api/v1
   baseurl_source: declared
@@ -11793,7 +11932,7 @@ common:
   url: packages/orion-advisor-solutions-packages.yml
 - group: other
   href: https://artifacts.apis.io/orion-advisor-solutions/capabilities/orion-advisor-solutions-capability-edges.yml
-  title: ''
+  title: Orion Advisor Solutions Business Capability Map
   type: CapabilityMap
   url: capabilities/orion-advisor-solutions-capability-edges.yml
 - group: auth
@@ -12675,7 +12814,7 @@ plans:
 - name: Orion Advisor Solutions Price Estimates
   plan_count: 0
   slug: orion-advisor-solutions-price-estimates
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Orion Advisor Solutions Rate Limits
@@ -12695,24 +12834,24 @@ rules:
   slug: orion-advisor-solutions-rules
 score:
   band: exemplar
-  composite: 71.4
+  composite: 69.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 64.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.43
+    uncapped: 68.96
   coverage:
     artifact_dirs: 45
     catalog_earned: 77.8
@@ -12720,7 +12859,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -2.4
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
@@ -12728,7 +12867,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 76.7
     operational_transparency: 40.5
-  previous_composite: 71.8
+  previous_composite: 71.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -12744,13 +12883,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/orion-advisor-solutions/orion-advisor-solutions-2026-10-11T112208.png
 security:
 - kind: authentication

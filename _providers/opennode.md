@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -139,7 +143,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/opennode/capabilities/opennode-capability-edges.yml
-  title: ''
+  title: OpenNode Business Capability Map
   type: CapabilityMap
   url: capabilities/opennode-capability-edges.yml
 - group: agent
@@ -291,14 +295,14 @@ rules:
   slug: opennode-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.8
+  composite: 35.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.21
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 11.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -306,9 +310,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.95
+    base: 37.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.78
+    uncapped: 35.07
   coverage:
     artifact_dirs: 21
     catalog_earned: 57.3
@@ -316,15 +320,15 @@ score:
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 62.5
+    contract_quality: 62.7
     developer_ergonomics: 41.9
     discoverability: 66.1
     operational_transparency: 29.8
-  previous_composite: 35.0
+  previous_composite: 34.8
   provenance:
     agentic_access: derived
     contracts:
@@ -337,9 +341,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

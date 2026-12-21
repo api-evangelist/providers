@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Mock Service Worker (MSW) is an open-source library for mocking REST, GraphQL, WebSocket, and Server-Sent Events APIs at the network level. It provides setupWorker for browser environments and setupSe
@@ -173,6 +177,10 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/mock-service-worker-handler-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://mswjs.io/ecosystem
 - group: company
   title: ''
   type: Blog
@@ -228,12 +236,12 @@ overview: 'Mock Service Worker is listed with 2 APIs on the [APIs.io](https://ap
   The Mock Service Worker catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Mock Service Worker''s developer surface includes changelog, authentication, documentation, getting-started guide, GitHub presence, code examples, engineering blog, and 20 more developer resources.'
+  Mock Service Worker''s developer surface includes changelog, authentication, documentation, getting-started guide, GitHub presence, code examples, engineering blog, and 21 more developer resources.'
 plans:
 - name: Mock Service Worker Plans Pricing
   plan_count: 3
   slug: mock-service-worker-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Mock Service Worker Rate Limits
@@ -263,19 +271,19 @@ rules:
     warn: 1
   slug: mock-service-worker-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 26.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 26.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.11
+    uncapped: 26.35
   coverage:
     artifact_dirs: 26
     catalog_earned: 54.2
@@ -283,7 +291,7 @@ score:
     catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.9
+  delta: 0.3
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
@@ -291,7 +299,7 @@ score:
     developer_ergonomics: 39.5
     discoverability: 57.1
     operational_transparency: 26.2
-  previous_composite: 18.2
+  previous_composite: 26.1
   provenance:
     conformance: derived
     contracts:
@@ -305,10 +313,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

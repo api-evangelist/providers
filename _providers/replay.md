@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: GraphQL API for retrieving workspace and user metadata — replays/recordings, team members, and comments on a replay. POST queries to the endpoint with a Replay API key as a bearer token.
@@ -231,19 +235,19 @@ common:
   type: DataLicense
   url: data-license/replay-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replayio/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replayio/plugins
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.replay.io/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://replay.io/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -277,21 +281,21 @@ plans:
 - name: Replay Price Estimates
   plan_count: 0
   slug: replay-price-estimates
-random_paper: 9
+random_paper: 13
 score:
   band: developing
-  composite: 52.8
+  composite: 52.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.55
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 32.1
       weight: 0.15
     base: 50.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.79
+    uncapped: 52.69
   coverage:
     artifact_dirs: 28
     catalog_earned: 52.0
@@ -299,7 +303,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
@@ -307,7 +311,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 35.7
-  previous_composite: 52.7
+  previous_composite: 52.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -317,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

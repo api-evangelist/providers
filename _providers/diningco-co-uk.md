@@ -142,7 +142,7 @@ overview: 'diningco-co-uk is listed with 1 API on the [APIs.io](https://apis.io/
 
 
   diningco-co-uk''s developer surface includes documentation, authentication, and 19 more developer resources.'
-random_paper: 23
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 58

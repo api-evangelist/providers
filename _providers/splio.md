@@ -13,38 +13,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-12-12'
+  score: 49.7
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Referral coupon API published as a public Postman collection. Checks and burns coupons for a referrer or a newly referred prospect, authenticated by a SHA-256 hash of the coupon code concatenated with
@@ -375,7 +380,7 @@ common:
   url: https://splio.com/feed/
 - group: other
   href: https://artifacts.apis.io/splio/capabilities/splio-capability-edges.yml
-  title: ''
+  title: Splio Business Capability Map
   type: CapabilityMap
   url: capabilities/splio-capability-edges.yml
 - group: other
@@ -618,7 +623,7 @@ plans:
 - name: Splio Plans Pricing
   plan_count: 0
   slug: splio-plans-pricing
-random_paper: 19
+random_paper: 31
 rate_limits:
 - limit_count: 4
   name: Splio Rate Limits
@@ -638,24 +643,24 @@ rules:
   slug: splio-rules
 score:
   band: strong
-  composite: 62.2
+  composite: 58.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.81
+      contribution: 0.22
       facet: regulatory
       mean: 20.4
-      score: 25.8
+      score: 21.9
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 59.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.23
+    uncapped: 58.87
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -663,7 +668,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -3.3
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
@@ -679,7 +684,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 62.6
+  previous_composite: 62.2
   provenance:
     conformance: first-party
     contracts:
@@ -691,20 +696,16 @@ score:
     skills: derived
   regulatory:
     applies: true
-    jurisdictions:
-    - jurisdiction: EU
-      standard: gdpr
-    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/splio/splio-2026-09-02T160514.png
 security:
 - kind: authentication

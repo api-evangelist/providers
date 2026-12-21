@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for Ottic platform providing AI agent capabilities. Documentation at the API Reference page.
@@ -131,6 +135,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://ottic.ai/docs/basics/giving-your-agent-context/
+- group: other
+  title: ''
+  type: Features
+  url: https://ottic.ai/docs/features/
 coverage:
   checked: '2026-10-21'
   detail: Documentation is served as a JavaScript shell, preventing machine‑readable contract extraction.
@@ -158,8 +166,8 @@ overview: 'Ottic publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Ottic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ottic''s developer surface includes documentation, API reference, getting-started guide, and 14 more developer resources.'
-random_paper: 15
+  Ottic''s developer surface includes documentation, API reference, getting-started guide, and 15 more developer resources.'
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -175,14 +183,14 @@ rules:
   slug: ottic-rules
 score:
   band: emerging
-  composite: 17.4
+  composite: 17.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.59
+      contribution: -1.62
       facet: regulatory
       mean: 15.1
-      score: 4.5
+      score: 4.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -192,7 +200,7 @@ score:
       weight: 0.1
     base: 19.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.36
+    uncapped: 17.33
   coverage:
     artifact_dirs: 19
     catalog_earned: 42.8
@@ -208,7 +216,7 @@ score:
     developer_ergonomics: 34.9
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 17.5
+  previous_composite: 17.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -217,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -229,7 +237,7 @@ security:
 - kind: domain-security
   name: Ottic Domain Security
   slug: ottic-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: ottic
 tags:
 - Artificial Intelligence

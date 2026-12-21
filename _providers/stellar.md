@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-12-12'
+  score: 32.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 2
@@ -350,7 +354,7 @@ common:
   url: https://www.stellar.org/
 - group: other
   href: https://artifacts.apis.io/stellar/capabilities/stellar-capability-edges.yml
-  title: ''
+  title: Stellar Business Capability Map
   type: CapabilityMap
   url: capabilities/stellar-capability-edges.yml
 - group: operate
@@ -366,7 +370,7 @@ common:
   type: ContributionGuide
   url: https://github.com/stellar/go/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/stellar/go/blob/master/LICENSE
 - group: agent
@@ -439,11 +443,11 @@ common:
   type: Vocabulary
   url: vocabulary/stellar-vocabulary.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stellar/stellar-dev-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stellar/stellar-core
 created: '2026-06-14'
@@ -1002,7 +1006,7 @@ plans:
 - name: Stellar Plans Pricing
   plan_count: 3
   slug: stellar-plans-pricing
-random_paper: 3
+random_paper: 39
 rate_limits:
 - limit_count: 2
   name: Stellar Rate Limits
@@ -1021,19 +1025,19 @@ rules:
   slug: stellar-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.21
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 11.4
       weight: 0.15
     - against: base
-      contribution: 0.03
+      contribution: 1.57
       facet: open_source
-      score: 40.0
+      score: 55.4
       weight: 0.1
     - against: peer mean
       contribution: 4.29
@@ -1043,15 +1047,15 @@ score:
       weight: 0.1
     base: 39.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.57
+    uncapped: 44.35
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 1.8
   facets:
     access_clarity: 6.4
     contract_governance: 23.5
@@ -1061,8 +1065,8 @@ score:
     operational_transparency: 23.8
   open_source:
     applies: true
-    score: 40.0
-  previous_composite: 41.6
+    score: 55.4
+  previous_composite: 42.6
   provenance:
     agentic_access: derived
     contracts:
@@ -1075,9 +1079,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

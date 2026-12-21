@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: MCP provides a server delivering TypeScript type signatures, documentation, and code examples for npm packages via a Model Context Protocol.
@@ -217,7 +221,7 @@ overview: 'augments-dev is listed with 4 APIs on the [APIs.io](https://apis.io/)
 
 
   augments-dev''s developer surface includes CLI, authentication, getting-started guide, documentation, engineering blog, and 19 more developer resources.'
-random_paper: 0
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -233,18 +237,18 @@ rules:
   slug: augments-dev-rules
 score:
   band: thin
-  composite: 30.2
+  composite: 30.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.06
+      contribution: 0.24
       facet: regulatory
       mean: 15.1
-      score: 15.5
+      score: 16.7
       weight: 0.15
     base: 30.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.2
+    uncapped: 30.38
   coverage:
     artifact_dirs: 25
     catalog_earned: 51.2
@@ -266,7 +270,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.0
+  previous_composite: 30.2
   provenance:
     conformance: derived
     contracts:
@@ -280,9 +284,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -297,7 +301,7 @@ security:
 - kind: domain-security
   name: augments-dev Domain Security
   slug: augments-dev-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: augments-dev
 tags:
 - Company

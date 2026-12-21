@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -602,7 +606,7 @@ common:
   url: security/dust-tt-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/dust-tt/capabilities/dust-tt-capability-edges.yml
-  title: ''
+  title: Dust Business Capability Map
   type: CapabilityMap
   url: capabilities/dust-tt-capability-edges.yml
 - group: company
@@ -630,62 +634,62 @@ common:
   url: https://www.postman.com/kinlaneapi/dust/overview
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-approve-agent-action-workflow.yml
-  title: ''
+  title: Dust Approve a Pending Agent Tool Action
   type: Arazzo
   url: arazzo/dust-tt-approve-agent-action-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-attach-file-and-ask-workflow.yml
-  title: ''
+  title: Dust Attach a File and Ask an Agent
   type: Arazzo
   url: arazzo/dust-tt-attach-file-and-ask-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-converse-with-agent-workflow.yml
-  title: ''
+  title: Dust Converse with an Agent
   type: Arazzo
   url: arazzo/dust-tt-converse-with-agent-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-create-table-and-upsert-rows-workflow.yml
-  title: ''
+  title: Dust Create a Table and Upsert Rows
   type: Arazzo
   url: arazzo/dust-tt-create-table-and-upsert-rows-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-discover-spaces-and-data-sources-workflow.yml
-  title: ''
+  title: Dust Discover Spaces and Data Sources
   type: Arazzo
   url: arazzo/dust-tt-discover-spaces-and-data-sources-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-find-agent-and-start-conversation-workflow.yml
-  title: ''
+  title: Dust Find Agent and Start a Conversation
   type: Arazzo
   url: arazzo/dust-tt-find-agent-and-start-conversation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-import-agent-and-converse-workflow.yml
-  title: ''
+  title: Dust Import an Agent and Start a Conversation
   type: Arazzo
   url: arazzo/dust-tt-import-agent-and-converse-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-message-and-submit-feedback-workflow.yml
-  title: ''
+  title: Dust Message an Agent and Submit Feedback
   type: Arazzo
   url: arazzo/dust-tt-message-and-submit-feedback-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-post-message-and-poll-workflow.yml
-  title: ''
+  title: Dust Post Follow-up Message and Poll
   type: Arazzo
   url: arazzo/dust-tt-post-message-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-run-app-and-poll-workflow.yml
-  title: ''
+  title: Dust Run an App and Poll for Completion
   type: Arazzo
   url: arazzo/dust-tt-run-app-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-suggest-mention-and-converse-workflow.yml
-  title: ''
+  title: Dust Suggest a Mention and Start a Conversation
   type: Arazzo
   url: arazzo/dust-tt-suggest-mention-and-converse-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dust-tt/arazzo/dust-tt-upsert-document-and-search-workflow.yml
-  title: ''
+  title: Dust Upsert a Document and Search the Data Source
   type: Arazzo
   url: arazzo/dust-tt-upsert-document-and-search-workflow.yml
 - group: start
@@ -697,7 +701,7 @@ common:
   type: Documentation
   url: https://docs.dust.tt
 - group: docs
-  title: ''
+  title: Dust API Reference
   type: APIReference
   url: https://docs.dust.tt/reference
 - group: start
@@ -705,7 +709,7 @@ common:
   type: GettingStarted
   url: https://docs.dust.tt/docs/intro
 - group: start
-  title: ''
+  title: Programmatic Usage Guide
   type: GettingStarted
   url: https://docs.dust.tt/docs/programmatic-usage
 - group: commercial
@@ -717,7 +721,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/dust-tt
 - group: operate
-  title: ''
+  title: Dust Latest Updates
   type: ChangeLog
   url: https://docs.dust.tt/changelog
 - group: start
@@ -745,55 +749,55 @@ common:
   type: PrivacyPolicy
   url: https://dust.tt/website-privacy
 - group: auth
-  title: ''
+  title: SOC 2 Type II, GDPR, HIPAA-ready
   type: Compliance
   url: https://dust.tt/home/security
 - group: build
-  title: ''
+  title: Dust JavaScript / TypeScript SDK
   type: SDKs
   url: https://github.com/dust-tt/dust-sdk-js
 - group: build
-  title: ''
+  title: JavaScript SDK reference
   type: SDKs
   url: https://docs.dust.tt/reference/javascript-sdk
 - group: build
-  title: ''
+  title: Dust CLI
   type: CLI
   url: https://docs.dust.tt/reference/cli
 - group: build
-  title: ''
+  title: dust-labs (experimental Dust API scripts)
   type: Tools
   url: https://github.com/dust-tt/dust-labs
 - group: build
-  title: ''
+  title: dust-github-action (push data to Dust from CI)
   type: Tools
   url: https://github.com/dust-tt/dust-github-action
 - group: build
-  title: ''
+  title: Dust n8n node
   type: Tools
   url: https://github.com/dust-tt/dust-n8n-node
 - group: build
-  title: ''
+  title: Dust Raycast extension
   type: Tools
   url: https://github.com/dust-tt/raycast-extension
 - group: build
-  title: ''
+  title: browse (agentic browser-use CLI)
   type: Tools
   url: https://github.com/dust-tt/browse
 - group: build
-  title: ''
+  title: srchd (research agents harness)
   type: Tools
   url: https://github.com/dust-tt/srchd
 - group: build
-  title: ''
+  title: Dust Chrome Extension
   type: BrowserExtension
   url: https://dust.tt/home/chrome-extension
 - group: build
-  title: ''
+  title: Dust Postman collection
   type: Postman
   url: https://app.getpostman.com/run-collection/34241185-c7e0fdbe-b2c5-47d5-a923-8244d45cd95e
 - group: learn
-  title: ''
+  title: Dust Academy
   type: AcademyMode
   url: https://dust.tt/academy
 - group: company
@@ -801,35 +805,115 @@ common:
   type: Blog
   url: https://blog.dust.tt
 - group: operate
-  title: ''
+  title: Dust Community (Slack)
   type: Forums
   url: https://dust-community.tightknit.community/join
 - group: operate
   title: ''
   type: StatusPage
   url: https://status.dust.tt
+- group: build
+  title: Dust integrations directory
+  type: Integrations
+  url: https://dust.tt/integrations
+- group: build
+  title: Slack
+  type: Integrations
+  url: https://docs.dust.tt/docs/slack
+- group: build
+  title: Notion (MCP)
+  type: Integrations
+  url: https://docs.dust.tt/docs/notion-mcp
+- group: build
+  title: GitHub
+  type: Integrations
+  url: https://docs.dust.tt/docs/github-connection
+- group: build
+  title: Google Drive
+  type: Integrations
+  url: https://docs.dust.tt/docs/google-drive-connection
+- group: build
+  title: Confluence
+  type: Integrations
+  url: https://docs.dust.tt/docs/confluence-connection
+- group: build
+  title: Salesforce
+  type: Integrations
+  url: https://docs.dust.tt/docs/salesforce
+- group: build
+  title: HubSpot
+  type: Integrations
+  url: https://docs.dust.tt/docs/hubspot
+- group: build
+  title: Zendesk
+  type: Integrations
+  url: https://docs.dust.tt/docs/zendesk
+- group: build
+  title: Jira
+  type: Integrations
+  url: https://docs.dust.tt/docs/jira
+- group: build
+  title: BigQuery
+  type: Integrations
+  url: https://docs.dust.tt/docs/bigquery
+- group: other
+  title: Sales
+  type: Solutions
+  url: https://dust.tt/home/solutions/sales
+- group: other
+  title: Customer Support
+  type: Solutions
+  url: https://dust.tt/home/solutions/customer-support
+- group: other
+  title: Marketing
+  type: Solutions
+  url: https://dust.tt/home/solutions/marketing
+- group: other
+  title: Engineering
+  type: Solutions
+  url: https://dust.tt/home/solutions/engineering
+- group: other
+  title: Data & Analytics
+  type: Solutions
+  url: https://dust.tt/home/solutions/data-analytics
+- group: other
+  title: Knowledge
+  type: Solutions
+  url: https://dust.tt/home/solutions/knowledge
+- group: other
+  title: IT
+  type: Solutions
+  url: https://dust.tt/home/solutions/it
+- group: other
+  title: Legal
+  type: Solutions
+  url: https://dust.tt/home/solutions/legal
+- group: other
+  title: Recruiting & People
+  type: Solutions
+  url: https://dust.tt/home/solutions/recruiting-people
 - group: start
-  title: ''
+  title: B2B SaaS
   type: Industry
   url: https://dust.tt/home/industry/b2b-saas
 - group: start
-  title: ''
+  title: Financial Services
   type: Industry
   url: https://dust.tt/home/industry/financial-services
 - group: start
-  title: ''
+  title: Consulting
   type: Industry
   url: https://dust.tt/home/industry/consulting
 - group: start
-  title: ''
+  title: Insurance
   type: Industry
   url: https://dust.tt/home/industry/insurance
 - group: start
-  title: ''
+  title: Marketplace
   type: Industry
   url: https://dust.tt/home/industry/marketplace
 - group: start
-  title: ''
+  title: Retail & E-commerce
   type: Industry
   url: https://dust.tt/home/industry/retail-ecommerce
 - group: company
@@ -842,17 +926,17 @@ common:
   url: https://twitter.com/dust4ai
 - group: commercial
   href: https://artifacts.apis.io/dust-tt/plans/dust-plans-pricing.yml
-  title: ''
+  title: Plans (API Commons)
   type: Plans
   url: plans/dust-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/dust-tt/rate-limits/dust-rate-limits.yml
-  title: ''
+  title: Rate Limits (API Commons)
   type: RateLimits
   url: rate-limits/dust-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/dust-tt/finops/dust-finops.yml
-  title: ''
+  title: FinOps (FOCUS mapping)
   type: FinOps
   url: finops/dust-finops.yml
 - group: other
@@ -928,7 +1012,7 @@ overview: 'Dust publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Dust catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Dust''s developer surface includes changelog, support, signup flow, authentication, developer portal, documentation, API reference, and 82 more developer resources.'
+  Dust''s developer surface includes changelog, support, signup flow, authentication, developer portal, documentation, API reference, and 102 more developer resources.'
 plans:
 - name: Dust Plans Pricing
   plan_count: 7
@@ -939,7 +1023,7 @@ plans:
 - name: Dust Price Estimates
   plan_count: 0
   slug: dust-tt-price-estimates
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Dust Rate Limits
@@ -973,14 +1057,14 @@ rules:
   slug: dust-tt-rules
 score:
   band: exemplar
-  composite: 76.2
+  composite: 76.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -988,9 +1072,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 68.99
+    base: 69.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.23
+    uncapped: 76.88
   coverage:
     artifact_dirs: 42
     catalog_earned: 80.8
@@ -998,11 +1082,11 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.7
+  delta: 0.7
   facets:
     access_clarity: 81.9
     contract_governance: 22.0
-    contract_quality: 73.4
+    contract_quality: 74.4
     developer_ergonomics: 78.5
     discoverability: 85.0
     operational_transparency: 57.1
@@ -1014,7 +1098,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 70.5
+  previous_composite: 76.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1030,10 +1114,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: 'The core Lucky Cart API. POST /cart/ticket submits a validated shopping cart — cart identifier, shopper identifier, gross and net amounts, and product lines — and Lucky Cart determines whether a game '
@@ -193,25 +197,25 @@ plans:
 - name: Lucky Cart Plans Pricing
   plan_count: 0
   slug: lucky-cart-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Lucky Cart Rate Limits
   slug: lucky-cart-rate-limits
 score:
   band: thin
-  composite: 28.0
+  composite: 27.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.23
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 23.3
       weight: 0.15
     base: 26.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.97
+    uncapped: 27.94
   coverage:
     artifact_dirs: 20
     catalog_earned: 40.0
@@ -235,7 +239,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 28.1
+  previous_composite: 28.0
   provenance:
     conformance: first-party
   regulatory:
@@ -243,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

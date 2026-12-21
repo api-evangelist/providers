@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for accessing Medicaid eligibility criteria and related resources.
@@ -153,7 +157,7 @@ overview: 'Eldercare Resource Planning is listed with 2 APIs on the [APIs.io](ht
 
 
   Eldercare Resource Planning''s developer surface includes documentation and 13 more developer resources.'
-random_paper: 11
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -173,14 +177,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.29
+      contribution: -0.22
       facet: regulatory
       mean: 12.1
-      score: 10.2
+      score: 10.6
       weight: 0.15
     base: 20.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.37
+    uncapped: 20.43
   coverage:
     artifact_dirs: 16
     catalog_earned: 54.8
@@ -216,9 +220,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

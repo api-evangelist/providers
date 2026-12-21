@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-12-12'
+  score: 40.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
@@ -111,66 +115,266 @@ apis:
   baseurl_source: contract
   description: The Contestations API from Pagar.me — 1 operation(s) for contestations.
   name: Pagar.me Contestations API
+  phrasing_intents:
+  - id: retornando-contestacoes
+    intent: List chargeback contestations
+    question: Which chargeback contestations have I opened?
+  - id: contestando-um-contrato-v5
+    intent: Open a chargeback contestation
+    question: How do I contest a chargeback?
+  phrasing_ops: 2
   slug: pagar-me-contestations-api
 - baseURL: https://api.pagar.me/core/v5
   baseurl_source: declared
   description: The Customers API from Pagar.me — 2 operation(s) for customers.
   name: Pagar.me Customers API
+  phrasing_intents:
+  - id: criar-cliente-1
+    intent: Create a customer
+    question: How do I add a new customer to my store?
+  - id: listar-clientes-1
+    intent: List my store's customers
+    question: Who are my customers, and which are companies versus individuals?
+  - id: obter-cliente-1
+    intent: Get a customer
+    question: What details are stored for one customer?
+  - id: editar-cliente-1
+    intent: Update a customer
+    question: Can I change a customer's email or phone number?
+  phrasing_ops: 4
   slug: pagar-me-customers-api
 - baseURL: https://api.stone.com.br
   baseurl_source: contract
   description: Operações relacionadas à busca de disputas de chargeback. Aqui é possível ver o estado atual da disputa, histórico de eventos daquela disputa, dentre outras informações relevantes.
   name: Pagar.me Disputas API
+  phrasing_intents:
+  - id: getV1Disputes
+    intent: List chargeback disputes
+    question: Which chargeback disputes have I opened recently?
+  - id: getV1DisputesByDisputeId
+    intent: Get one chargeback dispute
+    question: What are the details of a specific chargeback dispute?
+  - id: postV1DisputesByDisputeIdEvidences
+    intent: Submit evidence for a chargeback dispute
+    question: How do I submit proof documents to fight a chargeback?
+  phrasing_ops: 3
   slug: pagar-me-disputas-api
 - baseURL: https://api.pagar.me/core/v5
   baseurl_source: declared
   description: The Hooks API from Pagar.me — 3 operation(s) for hooks.
   name: Pagar.me Hooks API
+  phrasing_intents:
+  - id: listar-webhooks
+    intent: List webhooks
+    question: Which webhooks have failed to deliver?
+  - id: obter-webhook
+    intent: Get a webhook
+    question: What URL and events does a given webhook listen to?
+  - id: enviar-webhook
+    intent: Retry a failed webhook
+    question: How do I resend a webhook that failed?
+  phrasing_ops: 3
   slug: pagar-me-hooks-api
 - baseURL: https://api.pagar.me/core/v5
   baseurl_source: declared
   description: The Invoices API from Pagar.me — 3 operation(s) for invoices.
   name: Pagar.me Invoices API
+  phrasing_intents:
+  - id: listar-faturas-1
+    intent: List invoices
+    question: Which of a customer's invoices are still pending payment?
+  - id: obter-fatura-1
+    intent: Get an invoice
+    question: How do I look up one invoice by its ID?
+  - id: cancelar-fatura-1
+    intent: Cancel an invoice
+    question: How do I cancel an invoice that hasn't been paid yet?
+  - id: editar-metadados-da-fatura-1
+    intent: Update an invoice's metadata
+    question: Can I attach custom metadata to an invoice?
+  phrasing_ops: 4
   slug: pagar-me-invoices-api
 - baseURL: https://api.pagar.me/core/v5
   baseurl_source: declared
   description: The Orders API from Pagar.me — 5 operation(s) for orders.
   name: Pagar.me Orders API
+  phrasing_intents:
+  - id: criar-pedido-com-split-1
+    intent: Create an order with split payments
+    question: How do I create an order that splits payments between several recipients?
+  - id: listar-pedidos
+    intent: List orders
+    question: Which of my orders have been paid or failed?
+  - id: obter-pedido
+    intent: Get an order
+    question: What are the details of a specific order?
+  - id: fechar-um-pedido
+    intent: Close an open order
+    question: How do I close an order so no more charges can be added?
+  - id: incluir-item
+    intent: Add an item to an open order
+    question: How do I add a new item to an order that hasn't been closed yet?
+  - id: remover-todos-os-itens
+    intent: Remove all items from an open order
+    question: How do I clear every item from an open order?
+  - id: editar-item-do-pedido
+    intent: Edit an item in an open order
+    question: How do I change the quantity of an item already in an open order?
+  - id: deletar-item
+    intent: Delete an item from an open order
+    question: How do I remove one item from an open order?
+  phrasing_ops: 9
   slug: pagar-me-orders-api
 - baseURL: https://api.pagar.me/core/v5
   baseurl_source: declared
   description: The Paymentlinks API from Pagar.me — 4 operation(s) for paymentlinks.
   name: Pagar.me Paymentlinks API
+  phrasing_intents:
+  - id: criar-link
+    intent: Create a payment link
+    question: How do I create a payment link for a customer?
+  - id: obter-links
+    intent: List payment links
+    question: Which payment links have I created?
+  - id: obter-link
+    intent: Get a payment link
+    question: What are the settings of one payment link?
+  - id: cancelar-um-link-de-pagamento
+    intent: Cancel a payment link
+    question: How do I cancel a payment link so no more payments go through?
+  - id: create-link
+    intent: Create a payment link (legacy endpoint)
+    question: Is there an older create-link endpoint for payment links?
+  phrasing_ops: 5
   slug: pagar-me-paymentlinks-api
 - baseURL: https://api.pagar.me/core/v5
   baseurl_source: declared
   description: The Plans API from Pagar.me — 5 operation(s) for plans.
   name: Pagar.me Plans API
+  phrasing_intents:
+  - id: criar-plano-1
+    intent: Criar um plano de assinatura
+    question: Como crio um plano de assinatura para minhas assinaturas?
+  - id: listar-planos-1
+    intent: Listar planos de assinatura
+    question: Quais planos de assinatura eu tenho cadastrados?
+  - id: editar-plano-1
+    intent: Editar um plano de assinatura
+    question: Como altero o nome, intervalo ou status de um plano existente?
+  - id: obter-plano-1
+    intent: Obter um plano de assinatura
+    question: Quais detalhes estão cadastrados para um plano de assinatura?
+  - id: excluir-plano-1
+    intent: Excluir um plano de assinatura
+    question: Como elimino um plano de assinatura que não uso mais?
+  - id: incluir-item-2
+    intent: Adicionar um item a um plano
+    question: Como adiciono um produto ou serviço como item dentro de um plano de assinatura?
+  - id: editar-item-1
+    intent: Editar um item de um plano
+    question: Como altero o nome ou status de um item já dentro de um plano?
+  - id: remover-item-1
+    intent: Remover um item de um plano
+    question: Como removo um produto ou serviço de um plano de assinatura?
+  phrasing_ops: 9
   slug: pagar-me-plans-api
 - baseURL: https://api.pagar.me/core/v5
   baseurl_source: declared
   description: The Recipients API from Pagar.me — 7 operation(s) for recipients.
   name: Pagar.me Recipients API
+  phrasing_intents:
+  - id: criar-recebedor-1
+    intent: Create a recipient
+    question: How do I set up a recipient with a bank account for payouts?
+  - id: listar-recebedores-1
+    intent: List recipients
+    question: Which recipients have I set up to receive payouts?
+  - id: retornando-pagamentos-por-recebedor
+    intent: List a recipient's settlements
+    question: Which payments has a recipient received?
+  - id: retornando-urs-de-um-recebedor-v5
+    intent: List a recipient's receivable units
+    question: Which receivable units (URs) does a recipient have in a given period?
+  - id: editar-recebedor-1
+    intent: Update a recipient
+    question: How do I change a recipient's bank account?
+  - id: obter-recebedor-1
+    intent: Get a recipient
+    question: What are the details of one recipient?
+  - id: obter-saldo
+    intent: Get a recipient's balance
+    question: How much money is in a recipient's account?
+  - id: atualizar-code-de-recebedor
+    intent: Rename a recipient
+    question: Can I change a recipient's reference code?
+  phrasing_ops: 9
   slug: pagar-me-recipients-api
 - baseURL: https://api.pagar.me/register/v5
   baseurl_source: contract
   description: The Settlement Obligations API from Pagar.me — 2 operation(s) for settlement obligations.
   name: Pagar.me Settlement Obligations API
+  phrasing_intents:
+  - id: retornando-efeitos-de-contratos-v5
+    intent: List settlement obligations
+    question: Which settlement obligations are expected between two dates?
+  - id: retornando-efeitos-de-contratos-copy
+    intent: List settlement contracts
+    question: What settlement contracts are expected between two dates?
+  phrasing_ops: 2
   slug: pagar-me-settlement-obligations-api
 - baseURL: https://api.pagar.me/core/v5
   baseurl_source: declared
   description: The Settlements API from Pagar.me — 2 operation(s) for settlements.
   name: Pagar.me Settlements API
+  phrasing_intents:
+  - id: retornando-pagamentos
+    intent: List a merchant's settlements
+    question: Which settlements did my merchant receive in a given date range?
+  - id: retornando-um-pagamento
+    intent: Get a settlement
+    question: What details are included in one settlement?
+  phrasing_ops: 2
   slug: pagar-me-settlements-api
 - baseURL: https://api.pagar.me/core/v5
   baseurl_source: declared
   description: The Subscriptions API from Pagar.me — 17 operation(s) for subscriptions.
   name: Pagar.me Subscriptions API
+  phrasing_intents:
+  - id: criar-assinatura-de-plano-1
+    intent: Criar uma assinatura de plano
+    question: Como inscrever um cliente em um plano recorrente com cartão de crédito?
+  - id: listar-assinaturas-1
+    intent: Listar assinaturas de plano
+    question: Quais assinaturas de plano estão ativas, canceladas ou futuras?
+  - id: obter-assinatura-split
+    intent: Obter uma assinatura com Split
+    question: Como vejo os detalhes de uma assinatura com Split?
+  - id: cancelar-assinatura-1
+    intent: Cancelar uma assinatura
+    question: Como cancelo uma assinatura recorrente?
+  - id: renovar-ciclo-1
+    intent: Renovar o próximo ciclo de uma assinatura
+    question: Como forço a cobrança do próximo ciclo de uma assinatura?
+  - id: listar-ciclos-1
+    intent: Listar ciclos de uma assinatura
+    question: Quais ciclos de cobrança já foram cobrados ou ainda não foram cobrados?
+  - id: obter-ciclo-1
+    intent: Obter um ciclo de uma assinatura
+    question: Como vejo os detalhes de um ciclo específico de uma assinatura?
+  - id: criar-fatura-1
+    intent: Criar uma fatura para um ciclo
+    question: Como gero uma fatura manualmente para um ciclo de assinatura?
+  phrasing_ops: 27
   slug: pagar-me-subscriptions-api
 - baseURL: https://api.pagar.me/core/v5
   baseurl_source: declared
   description: The Tokens API from Pagar.me — 1 operation(s) for tokens.
   name: Pagar.me Tokens API
+  phrasing_intents:
+  - id: criar-token-cartão-1
+    intent: Create a card token
+    question: How do I tokenize a card number so I can charge it later?
+  phrasing_ops: 1
   slug: pagar-me-tokens-api
 artifact_total: 81
 asyncapis:
@@ -204,7 +408,7 @@ common:
   url: https://www.pagar.me/documentos/termos-de-uso.pdf
 - group: other
   href: https://artifacts.apis.io/pagar-me/capabilities/pagar-me-capability-edges.yml
-  title: ''
+  title: Pagar.me Business Capability Map
   type: CapabilityMap
   url: capabilities/pagar-me-capability-edges.yml
 - group: design
@@ -296,107 +500,119 @@ common:
   type: DomainSecurity
   url: security/pagar-me-domain-security.yml
 - group: start
-  title: ''
+  title: Pagar.me
   type: Portal
   url: https://pagar.me
 - group: docs
-  title: ''
+  title: Pagar.me Documentation
   type: Documentation
   url: https://docs.pagar.me
 - group: docs
-  title: ''
+  title: Pagar.me API Reference
   type: APIReference
   url: https://docs.pagar.me/reference
 - group: start
-  title: ''
+  title: Pagar.me Getting Started
   type: GettingStarted
   url: https://docs.pagar.me/reference/getting-started-with-your-api
 - group: start
-  title: ''
+  title: Pagar.me Quickstart
   type: GettingStarted
   url: https://docs.pagar.me/reference/getting-started-with-your-api
 - group: auth
-  title: ''
+  title: Pagar.me Access Keys
   type: Authentication
   url: https://docs.pagar.me/docs/chaves-de-acesso
 - group: operate
-  title: ''
+  title: Pagar.me Rate Limits
   type: RateLimits
   url: https://docs.pagar.me/reference/rate-limit
 - group: docs
-  title: ''
+  title: Pagar.me Security and PCI
   type: Documentation
   url: https://docs.pagar.me/reference/segurança-1
 - group: docs
-  title: ''
+  title: Pagar.me IP Allowlist
   type: Documentation
   url: https://docs.pagar.me/docs/ip-allowlist
 - group: docs
-  title: ''
+  title: Pagar.me llms.txt (AI Agent Index)
   type: Documentation
   url: https://docs.pagar.me/llms.txt
 - group: start
-  title: ''
+  title: Pagar.me Sign In
   type: Console
   url: https://id.pagar.me/signin
 - group: start
-  title: ''
+  title: Pagar.me Sign Up
   type: Signup
   url: https://www.pagar.me/ofertas
 - group: commercial
-  title: ''
+  title: Pagar.me Pricing and Offers
   type: Pricing
   url: https://www.pagar.me/ofertas
 - group: operate
-  title: ''
+  title: Pagar.me Help Center
   type: Support
   url: https://pagarme.helpjuice.com/
 - group: company
-  title: ''
+  title: Pagar.me Blog
   type: Blog
   url: https://pagar.me/blog
 - group: build
-  title: ''
+  title: pagarme on GitHub
   type: GitHubOrganization
   url: https://github.com/pagarme
 - group: build
-  title: ''
+  title: pagarme-nodejs-sdk (Node.js / TypeScript)
   type: SDKs
   url: https://github.com/pagarme/pagarme-nodejs-sdk
 - group: build
-  title: ''
+  title: pagarme-python-sdk (Python)
   type: SDKs
   url: https://github.com/pagarme/pagarme-python-sdk
 - group: build
-  title: ''
+  title: pagarme-php-sdk (PHP)
   type: SDKs
   url: https://github.com/pagarme/pagarme-php-sdk
 - group: build
-  title: ''
+  title: pagarme-ruby-sdk (Ruby)
   type: SDKs
   url: https://github.com/pagarme/pagarme-ruby-sdk
 - group: build
-  title: ''
+  title: pagarme-java-sdk (Java)
   type: SDKs
   url: https://github.com/pagarme/pagarme-java-sdk
 - group: build
-  title: ''
+  title: pagarme-net-standard-sdk (.NET Standard)
   type: SDKs
   url: https://github.com/pagarme/pagarme-net-standard-sdk
 - group: build
-  title: ''
+  title: pagarme-core-api-go (Go)
   type: SDKs
   url: https://github.com/pagarme/pagarme-core-api-go
 - group: build
-  title: ''
+  title: WooCommerce Module for Pagar.me
+  type: Integrations
+  url: https://github.com/pagarme/woocommerce
+- group: build
+  title: Magento 2 / Adobe Commerce Module for Pagar.me
+  type: Integrations
+  url: https://github.com/pagarme/magento2
+- group: build
+  title: Pagar.me E-commerce Module Core (PHP)
+  type: Integrations
+  url: https://github.com/pagarme/ecommerce-module-core
+- group: build
+  title: node-boleto (Boleto generator in Node.js)
   type: SDKs
   url: https://github.com/pagarme/node-boleto
 - group: start
-  title: ''
+  title: Pagar.me Integration Guides
   type: GettingStarted
   url: https://docs.pagar.me/page/guias-pagarme
 - group: docs
-  title: ''
+  title: 3DS 2.0 Authentication Manual
   type: Documentation
   url: https://docs.pagar.me/docs/autenticação-via-3ds
 created: '2026-05-25'
@@ -481,7 +697,7 @@ overview: 'Pagar.me publishes 5 API contracts, indexed on the [APIs.io](https://
   The Pagar.me catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Pagar.me''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, developer console, signup flow, and 43 more developer resources.'
+  Pagar.me''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, developer console, signup flow, and 46 more developer resources.'
 plans:
 - name: Pagar.me Plans Pricing
   plan_count: 5
@@ -489,7 +705,7 @@ plans:
 - name: Pagar.me Price Estimates
   plan_count: 0
   slug: pagar-me-price-estimates
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Pagar.me Rate Limits
@@ -509,14 +725,14 @@ rules:
   slug: pagar-me-rules
 score:
   band: strong
-  composite: 61.7
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.91
+      contribution: -0.72
       facet: regulatory
       mean: 19.5
-      score: 13.4
+      score: 14.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -526,15 +742,15 @@ score:
       weight: 0.1
     base: 63.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.66
+    uncapped: 61.86
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 85.2
     catalog_earned_first_party: 20.0
     catalog_gap: 29.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.9
+  delta: 0.2
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
@@ -555,7 +771,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.8
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -571,10 +787,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 13.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 14.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

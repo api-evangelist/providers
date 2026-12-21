@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -81,7 +85,7 @@ common:
   type: FinOps
   url: finops/techcrunch-finops.yml
 - group: other
-  title: ''
+  title: AOL
   type: ParentCompany
   url: https://apis.io/providers/aol/
 - group: agent
@@ -99,51 +103,51 @@ common:
   type: GitHubOrganization
   url: https://github.com/techcrunch
 - group: company
-  title: ''
+  title: TechCrunch
   type: Website
   url: https://techcrunch.com/
 - group: company
-  title: ''
+  title: About TechCrunch
   type: About
   url: https://techcrunch.com/about-techcrunch/
 - group: company
-  title: ''
+  title: TechCrunch Newsletters
   type: Newsletter
   url: https://techcrunch.com/newsletters/
 - group: other
-  title: ''
+  title: TechCrunch RSS Feed
   type: RSSFeeds
   url: https://techcrunch.com/feed/
 - group: other
-  title: ''
+  title: Advertise with TechCrunch
   type: Advertising
   url: https://techcrunch.com/advertise/
 - group: operate
-  title: ''
+  title: Contact TechCrunch
   type: Contact
   url: https://techcrunch.com/contact-us/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://techcrunch.com/terms-of-service/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://techcrunch.com/privacy-policy/
 - group: other
-  title: ''
+  title: TechCrunch on X
   type: X
   url: https://x.com/TechCrunch
 - group: company
-  title: ''
+  title: TechCrunch on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/techcrunch/
 - group: company
-  title: ''
+  title: TechCrunch on Facebook
   type: Facebook
   url: https://www.facebook.com/techcrunch/
 - group: company
-  title: ''
+  title: TechCrunch on Instagram
   type: Instagram
   url: https://www.instagram.com/techcrunch/
 - group: design
@@ -154,6 +158,10 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/techcrunch/refs/heads/main/json-ld/techcrunch-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://techcrunch.com/category/apps/
 - group: docs
   title: ''
   type: JSONSchema
@@ -234,7 +242,7 @@ plans:
 - name: TechCrunch Plans Pricing
   plan_count: 3
   slug: techcrunch-plans-pricing
-random_paper: 27
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: TechCrunch Rate Limits
@@ -265,18 +273,18 @@ rules:
   slug: techcrunch-wordpress-rules
 score:
   band: emerging
-  composite: 20.3
+  composite: 20.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 0.05
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 15.4
       weight: 0.15
     base: 20.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.33
+    uncapped: 20.74
   coverage:
     artifact_dirs: 24
     catalog_earned: 45.5
@@ -284,7 +292,7 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.4
   facets:
     access_clarity: 38.3
     contract_governance: 13.6
@@ -292,7 +300,7 @@ score:
     developer_ergonomics: 9.3
     discoverability: 48.2
     operational_transparency: 11.9
-  previous_composite: 22.0
+  previous_composite: 20.3
   provenance:
     agentic_access: derived
   regulatory:
@@ -300,9 +308,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

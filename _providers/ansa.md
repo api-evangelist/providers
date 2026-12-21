@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -58,36 +62,143 @@ apis:
   baseurl_source: declared
   description: The Add Incentive API from Ansa — 1 operation(s) for add incentive.
   name: Ansa Add Incentive API
+  phrasing_intents:
+  - id: post_v1fund-customer-balance-1
+    intent: Add incentive funds to a customer balance
+    question: How do I top up a customer's wallet with incentive funds?
+  phrasing_ops: 1
   slug: ansa-add-incentive-api
 - baseURL: https://api.getansa.com
   baseurl_source: declared
   description: The Customer Segments API from Ansa — 3 operation(s) for customer segments.
   name: Ansa Customer Segments API
+  phrasing_intents:
+  - id: add-customers-to-segment
+    intent: Add customers to a segment
+    question: How do I add several customers to a segment at once?
+  - id: remove-user-from-segment
+    intent: Remove customers from a segment
+    question: How do I take users out of a segment?
+  - id: create-customer-segment
+    intent: Create a customer segment
+    question: How do I create a new segment for customers?
+  - id: list-segments
+    intent: List customer segments
+    question: What customer segments exist?
+  - id: delete-customer-segments
+    intent: Delete a customer segment
+    question: How do I delete a segment?
+  - id: list-customers-in-segment
+    intent: List customers in a segment
+    question: Which customers belong to a segment?
+  - id: update-segment
+    intent: Rename a customer segment
+    question: How do I rename an existing segment?
+  phrasing_ops: 7
   slug: ansa-customer-segments-api
 - baseURL: https://api.getansa.com
   baseurl_source: declared
   description: The Customers API from Ansa — 19 operation(s) for customers.
   name: Ansa Customers API
+  phrasing_intents:
+  - id: add-balance
+    intent: Add balance to a customer's wallet
+    question: How do I top up a customer's wallet balance with a card?
+  - id: claim-user-referral
+    intent: Claim a customer referral code
+    question: How do I claim a friend's referral code?
+  - id: get-user-referrals
+    intent: List a customer's referrals
+    question: Which customers has a user referred?
+  - id: configure-auto-reload
+    intent: Turn on auto reload for a customer's wallet
+    question: Can a customer's wallet top up automatically when the balance gets low?
+  - id: get-auto-reload-configuration
+    intent: Get a customer's auto reload settings
+    question: What auto reload threshold and amount are set for a customer?
+  - id: create-customer
+    intent: Create a customer
+    question: How do I create a new customer with a billing address?
+  - id: create-payment-method
+    intent: Add a payment method to a customer
+    question: How do I save a card token to a customer?
+  - id: list-payment-methods
+    intent: List a customer's payment methods
+    question: Which cards are on a customer's wallet?
+  phrasing_ops: 25
   slug: ansa-customers-api
 - baseURL: https://api.getansa.com
   baseurl_source: declared
   description: The Initialize Payment Session API from Ansa — 1 operation(s) for initialize payment session.
   name: Ansa Initialize Payment Session API
+  phrasing_intents:
+  - id: initialize-payment-session
+    intent: Start a payment session for a customer
+    question: How do I start a payment session so a customer can pay?
+  phrasing_ops: 1
   slug: ansa-initialize-payment-session-api
 - baseURL: https://api.getansa.com
   baseurl_source: declared
   description: The Merchants API from Ansa — 10 operation(s) for merchants.
   name: Ansa Merchants API
+  phrasing_intents:
+  - id: calculate-settlement
+    intent: Calculate a merchant's settlement
+    question: How much will a merchant settle out to in a given currency?
+  - id: create-incentive
+    intent: Create an incentive campaign
+    question: How do I launch a cashback campaign for my customers?
+  - id: list-incentive-campaigns
+    intent: List a merchant's incentive campaigns
+    question: Which loyalty campaigns are running for my merchant?
+  - id: create-promotional-account
+    intent: Create a promotional account
+    question: How do I create a promotional account for a gift card program?
+  - id: get-promotional-accounts
+    intent: List a merchant's promotional accounts
+    question: What promotional accounts does my merchant have?
+  - id: fund-promotional-account
+    intent: Fund a promotional account
+    question: How do I load money into a promotional account?
+  - id: fund-wallet-hold-account
+    intent: Fund the wallet funding hold account
+    question: How do I move money from my reserve into the wallet funding hold account?
+  - id: get-campaign
+    intent: Get an incentive campaign
+    question: What are the settings of a specific campaign?
+  phrasing_ops: 13
   slug: ansa-merchants-api
 - baseURL: https://api.getansa.com
   baseurl_source: declared
   description: The Refunds API from Ansa — 3 operation(s) for refunds.
   name: Ansa Refunds API
+  phrasing_intents:
+  - id: get-refund
+    intent: Get a refund
+    question: What is the status of a refund I issued?
+  - id: refund-to-balance
+    intent: Refund a transaction to the customer's balance
+    question: How do I put a refunded amount back onto a customer's wallet balance?
+  - id: refund-to-payment-method
+    intent: Refund a transaction to the customer's payment method
+    question: How do I send a refund back to the card a customer used to add balance?
+  phrasing_ops: 3
   slug: ansa-refunds-api
 - baseURL: https://api.getansa.com
   baseurl_source: declared
   description: The Transactions API from Ansa — 3 operation(s) for transactions.
   name: Ansa Transactions API
+  phrasing_intents:
+  - id: get_v1-transactions-transactionid-refunds
+    intent: List refunds on a transaction
+    question: Which refunds were issued against a particular transaction?
+  - id: list-transactions-1
+    intent: List transactions
+    question: What transactions have been made on my wallet?
+  - id: update-transaction-metadata
+    intent: Update a transaction's label and metadata
+    question: Can I change the label on a transaction?
+  phrasing_ops: 3
   slug: ansa-transactions-api
 artifact_total: 24
 asyncapis:
@@ -119,7 +230,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/ansa/capabilities/ansa-capability-edges.yml
-  title: ''
+  title: Ansa Business Capability Map
   type: CapabilityMap
   url: capabilities/ansa-capability-edges.yml
 - group: start
@@ -305,7 +416,7 @@ overview: 'Ansa publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Ansa''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 30 more developer resources.'
-random_paper: 27
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -321,14 +432,14 @@ rules:
   slug: ansa-rules
 score:
   band: strong
-  composite: 54.4
+  composite: 54.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.37
+      contribution: 1.45
       facet: regulatory
       mean: 19.5
-      score: 28.6
+      score: 29.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -338,7 +449,7 @@ score:
       weight: 0.1
     base: 53.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.44
+    uncapped: 54.53
   coverage:
     artifact_dirs: 33
     catalog_earned: 41.5
@@ -346,7 +457,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
@@ -354,7 +465,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 54.8
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -370,9 +481,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 28.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

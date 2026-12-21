@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -213,7 +217,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/backpack/capabilities/backpack-capability-edges.yml
-  title: ''
+  title: Backpack Business Capability Map
   type: CapabilityMap
   url: capabilities/backpack-capability-edges.yml
 - group: company
@@ -233,7 +237,7 @@ common:
   type: SecurityPolicy
   url: https://github.com/coral-xyz/backpack/blob/master/SECURITY.md
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/coral-xyz/backpack/blob/master/LICENSE
 - group: agent
@@ -252,42 +256,42 @@ common:
   url: https://www.postman.com/kinlaneapi/backpack/overview
 - group: design
   href: https://artifacts.apis.io/backpack/arazzo/backpack-balance-checked-market-buy-workflow.yml
-  title: ''
+  title: Backpack Balance-Checked Market Buy
   type: Arazzo
   url: arazzo/backpack-balance-checked-market-buy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backpack/arazzo/backpack-balance-checked-withdrawal-workflow.yml
-  title: ''
+  title: Backpack Balance-Checked Withdrawal
   type: Arazzo
   url: arazzo/backpack-balance-checked-withdrawal-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backpack/arazzo/backpack-cancel-replace-order-workflow.yml
-  title: ''
+  title: Backpack Cancel and Replace an Order
   type: Arazzo
   url: arazzo/backpack-cancel-replace-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backpack/arazzo/backpack-deposit-address-and-history-workflow.yml
-  title: ''
+  title: Backpack Get Deposit Address and Reconcile History
   type: Arazzo
   url: arazzo/backpack-deposit-address-and-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backpack/arazzo/backpack-flatten-market-orders-workflow.yml
-  title: ''
+  title: Backpack Flatten Open Orders on a Market
   type: Arazzo
   url: arazzo/backpack-flatten-market-orders-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backpack/arazzo/backpack-market-trade-analytics-workflow.yml
-  title: ''
+  title: Backpack Market and Trade Analytics
   type: Arazzo
   url: arazzo/backpack-market-trade-analytics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backpack/arazzo/backpack-place-limit-order-workflow.yml
-  title: ''
+  title: Backpack Place a Limit Order
   type: Arazzo
   url: arazzo/backpack-place-limit-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backpack/arazzo/backpack-position-take-profit-workflow.yml
-  title: ''
+  title: Backpack Add a Take-Profit to a Position
   type: Arazzo
   url: arazzo/backpack-position-take-profit-workflow.yml
 - group: start
@@ -315,23 +319,23 @@ common:
   type: GitHubOrganization
   url: https://github.com/coral-xyz
 - group: build
-  title: ''
+  title: Backpack Wallet (open source)
   type: GitHubRepository
   url: https://github.com/coral-xyz/backpack
 - group: build
-  title: ''
+  title: Anchor framework for Solana
   type: GitHubRepository
   url: https://github.com/coral-xyz/anchor
 - group: build
-  title: ''
+  title: xNFT Executable NFT Protocol
   type: GitHubRepository
   url: https://github.com/coral-xyz/xnft
 - group: build
-  title: ''
+  title: Squads-compatible multisig
   type: GitHubRepository
   url: https://github.com/coral-xyz/multisig
 - group: build
-  title: ''
+  title: Solana program security exploits library
   type: GitHubRepository
   url: https://github.com/coral-xyz/sealevel-attacks
 - group: operate
@@ -347,7 +351,7 @@ common:
   type: Twitter
   url: https://twitter.com/Backpack
 - group: operate
-  title: ''
+  title: Discord
   type: Forums
   url: https://discord.gg/backpack
 - group: company
@@ -371,7 +375,7 @@ common:
   type: PrivacyPolicy
   url: https://backpack.exchange/privacy
 - group: auth
-  title: ''
+  title: ED25519 Signed Requests
   type: Authentication
   url: https://docs.backpack.exchange/#section/Authentication
 - group: design
@@ -404,7 +408,7 @@ common:
   type: ChangeLog
   url: https://docs.backpack.exchange/#section/Changelog
 - group: start
-  title: ''
+  title: API Key Management
   type: Signup
   url: https://backpack.exchange/refer/api
 created: '2026-05-24'
@@ -504,7 +508,7 @@ plans:
 - name: Backpack Plans Pricing
   plan_count: 5
   slug: backpack-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Backpack Rate Limits
@@ -547,14 +551,14 @@ rules:
   slug: backpack-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.1
+      contribution: 0.36
       facet: regulatory
       mean: 19.5
-      score: 18.8
+      score: 21.9
       weight: 0.15
     - against: base
       contribution: 1.63
@@ -569,7 +573,7 @@ score:
       weight: 0.1
     base: 43.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.51
+    uncapped: 44.97
   coverage:
     artifact_dirs: 26
     catalog_earned: 67.0
@@ -577,7 +581,7 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.5
   facets:
     access_clarity: 25.5
     contract_governance: 27.3
@@ -588,7 +592,7 @@ score:
   open_source:
     applies: true
     score: 60.0
-  previous_composite: 44.7
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     contracts:
@@ -601,9 +605,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

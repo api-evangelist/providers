@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for Pylon SEO platform providing site audit and SEO data.
@@ -58,7 +62,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/pylonseo-io/capabilities/pylonseo-io-capability-edges.yml
-  title: ''
+  title: Pylon SEO Business Capability Map
   type: CapabilityMap
   url: capabilities/pylonseo-io-capability-edges.yml
 - group: commercial
@@ -173,7 +177,7 @@ plans:
 - name: Pylon SEO Plans Pricing
   plan_count: 3
   slug: pylonseo-io-plans-pricing
-random_paper: 2
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -193,14 +197,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     base: 32.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.56
+    uncapped: 32.57
   coverage:
     artifact_dirs: 19
     catalog_earned: 68.8
@@ -240,9 +244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

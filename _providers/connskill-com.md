@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.5
-  scored_at: '2026-12-12'
+  score: 43.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 0
@@ -373,7 +377,7 @@ artifact_total: 29
 common:
 - group: other
   href: https://artifacts.apis.io/connskill-com/capabilities/connskill-com-capability-edges.yml
-  title: ''
+  title: CONNSKILL Business Capability Map
   type: CapabilityMap
   url: capabilities/connskill-com-capability-edges.yml
 - group: agent
@@ -391,7 +395,7 @@ common:
   type: Website
   url: https://connskill.com/
 - group: start
-  title: ''
+  title: CONNSKILL Growth Services — the agent-facing catalogue, prices, status and specification
   type: DeveloperPortal
   url: https://agent.connskill.com/
 - group: docs
@@ -403,15 +407,15 @@ common:
   type: APIReference
   url: https://agent.connskill.com/pricing
 - group: start
-  title: ''
+  title: Agent task templates (copyable, free; JSON at /prompts.json)
   type: GettingStarted
   url: https://agent.connskill.com/prompts
 - group: operate
-  title: ''
+  title: Wallet support (free, Sign-In-With-X proof of the settled payer)
   type: Support
   url: https://agent.connskill.com/support
 - group: company
-  title: ''
+  title: AI agent and x402 news (JSON at /news.json, RSS at /news.xml)
   type: Blog
   url: https://agent.connskill.com/news
 - group: company
@@ -427,7 +431,7 @@ common:
   type: Pricing
   url: https://agent.connskill.com/pricing
 - group: commercial
-  title: ''
+  title: AGB (German); the agent API's terms of service field points at /pricing and /disclaimer
   type: TermsOfService
   url: https://connskill.com/agb/
 - group: commercial
@@ -435,7 +439,7 @@ common:
   type: PrivacyPolicy
   url: https://agent.connskill.com/privacy
 - group: operate
-  title: ''
+  title: Service status (machine-readable at /status.json)
   type: StatusPage
   url: https://agent.connskill.com/status
 - group: operate
@@ -444,7 +448,7 @@ common:
   type: ChangeLog
   url: changelog/connskill-com-changelog.yml
 - group: operate
-  title: ''
+  title: Dated news feed with an 'updates' category; no versioned API changelog
   type: ChangeLog
   url: https://agent.connskill.com/news
 - group: design
@@ -452,11 +456,6 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/connskill-com-lifecycle.yml
-- group: docs
-  href: https://artifacts.apis.io/connskill-com/openapi/connskill-com-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/connskill-com-openapi.yml
 - group: other
   href: https://artifacts.apis.io/connskill-com/overlays/connskill-com-openapi-overlay.yaml
   title: ''
@@ -509,7 +508,7 @@ common:
   url: packages/connskill-com-packages.yml
 - group: build
   href: https://artifacts.apis.io/connskill-com/packages/connskill-com-packages.yml
-  title: ''
+  title: 'JavaScript: @connskill/mcp-growth-services (MCP server + x402 call scripts, MIT, npm 0.3.0 published 2026-09-18)'
   type: SDKs
   url: packages/connskill-com-packages.yml
 - group: build
@@ -544,16 +543,16 @@ common:
   url: llms/connskill-com-llms.txt
 - group: agent
   href: https://artifacts.apis.io/connskill-com/well-known/connskill-com-well-known.yml
-  title: ''
+  title: agent.connskill.com serves ai-plugin.json, the x402 discovery document, the A2A card and llms.txt; no security.txt or OAuth metadata anywhere
   type: WellKnown
   url: well-known/connskill-com-well-known.yml
 - group: other
   href: https://artifacts.apis.io/connskill-com/regulatory/connskill-com-regulatory-posture.yml
-  title: ''
+  title: Gateway, EU AI lane, inboxes and analytics processed in Germany (Mittwald); SEO/SMS/social lanes forward to third-country providers
   type: DataResidency
   url: regulatory/connskill-com-regulatory-posture.yml
 - group: other
-  title: ''
+  title: Privacy policy rights section with the controller's enquiry address (no portal/API)
   type: DataSubjectRequest
   url: https://agent.connskill.com/privacy
 - group: other
@@ -577,7 +576,7 @@ common:
   type: Eligibility
   url: eligibility/connskill-com-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/conn-skill/connskill-growth-mcp
 created: '2026-09-19'
@@ -607,12 +606,12 @@ overview: 'CONNSKILL publishes 2 API contracts, indexed on the [APIs.io](https:/
   The CONNSKILL catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CONNSKILL''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 38 more developer resources.'
+  CONNSKILL''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 37 more developer resources.'
 plans:
 - name: CONNSKILL Plans Pricing
   plan_count: 17
   slug: connskill-com-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: CONNSKILL Rate Limits
@@ -632,14 +631,14 @@ rules:
   slug: connskill-com-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.45
+      contribution: 0.57
       facet: regulatory
       mean: 19.5
-      score: 22.5
+      score: 23.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -649,7 +648,7 @@ score:
       weight: 0.1
     base: 60.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.56
+    uncapped: 60.68
   coverage:
     artifact_dirs: 38
     catalog_earned: 64.5
@@ -673,7 +672,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 60.5
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -689,9 +688,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

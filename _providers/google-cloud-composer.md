@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -56,14 +60,55 @@ agentic_access:
   operation_count: 31
   slug: google-cloud-composer-agentic-access
   summary_line: 31 operations · 20 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 4
 apis:
 - baseURL: https://composer.googleapis.com
   baseurl_source: declared
   description: The Cloud Composer Projects API from Google Cloud Composer — 21 operation(s) for cloud composer projects.
   name: Google Cloud Composer Cloud Composer Projects API
+  phrasing_intents:
+  - id: composer.projects.locations.operations.get
+    intent: Get a long-running operation
+    question: How do I check the status of a long-running operation?
+  - id: composer.projects.locations.operations.delete
+    intent: Delete a long-running operation
+    question: How do I delete an operation record I'm no longer interested in?
+  - id: composer.projects.locations.operations.list
+    intent: List long-running operations
+    question: Which long-running operations have run in my project?
+  - id: composer.projects.locations.environments.stopAirflowCommand
+    intent: Stop an Airflow command execution
+    question: How do I stop a running Airflow CLI command?
+  - id: composer.projects.locations.environments.restartWebServer
+    intent: Restart an Airflow web server
+    question: How do I restart the Airflow web server in an environment?
+  - id: composer.projects.locations.environments.fetchDatabaseProperties
+    intent: Fetch an environment's database properties
+    question: What database properties does my Composer environment use?
+  - id: composer.projects.locations.environments.checkUpgrade
+    intent: Check an environment upgrade
+    question: Will upgrading my Composer environment succeed?
+  - id: composer.projects.locations.environments.saveSnapshot
+    intent: Save a snapshot of an environment
+    question: How do I back up my Composer environment state?
+  phrasing_ops: 31
   slug: google-cloud-composer-projects-api
-artifact_total: 27
+- baseURL: https://composer.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for managing Composer environments
+  name: Google Cloud Composer Environments API
+  slug: google-cloud-composer-environments-api
+- baseURL: https://composer.googleapis.com/v1
+  baseurl_source: declared
+  description: Long-running operation management
+  name: Google Cloud Composer Operations API
+  slug: google-cloud-composer-operations-api
+- baseURL: https://composer.googleapis.com/v1
+  baseurl_source: declared
+  description: Operations for listing available image versions
+  name: Google Cloud Composer image versions API
+  slug: google-cloud-composer-image-versions-api
+artifact_total: 31
 collections:
 - collection_type: postman
   name: Google Cloud Composer Environments API
@@ -87,6 +132,32 @@ collections:
   name: Google Cloud Composer API
   slug: open-google-cloud-composer
 common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://cloud.google.com/compliance
+- group: other
+  href: https://artifacts.apis.io/google-cloud-composer/overlays/google-cloud-composer-projects-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-cloud-composer-projects-api-phrasing-overlay.yaml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://cloud.google.com/products/management
+- group: company
+  title: ''
+  type: Blog
+  url: https://cloud.google.com/blog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.cloud.google.com/sdk/gcloud/reference
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-composer/security/google-cloud-composer-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/google-cloud-composer-trust-center.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-composer/rules/google-cloud-composer-rules.yml
   title: ''
@@ -155,7 +226,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/google-cloud-composer/hosts/google-cloud-composer-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/google-cloud-composer-hosts.yml
 - group: build
   href: https://artifacts.apis.io/google-cloud-composer/packages/google-cloud-composer-packages.yml
@@ -196,8 +267,8 @@ common:
   url: finops/google-cloud-composer-finops.yml
 - group: other
   href: https://artifacts.apis.io/google-cloud-composer/capabilities/google-cloud-composer-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Google Cloud Composer Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/google-cloud-composer-capability-edges.yml
 - group: company
   title: ''
@@ -277,6 +348,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-composer-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-composer/terms/google-cloud-composer-terms-of-service.yml
   title: ''
@@ -337,18 +412,18 @@ modified: '2026-05-19'
 name: Google Cloud Composer
 nav: Providers
 network: true
-overview: 'Google Cloud Composer is listed with 1 API on the [APIs.io](https://apis.io/) network: Cloud Composer Projects API. Tagged areas include Apache Airflow, Data Pipeline, Google Cloud, Workflow Orchestration, and Managed Airflow.
+overview: 'Google Cloud Composer is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Cloud Composer Projects API, Environments API, Operations API, and 1 more. Tagged areas include Apache Airflow, Data Pipeline, Google Cloud, Workflow Orchestration, and Managed Airflow.
 
 
   The Google Cloud Composer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Composer''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 38 more developer resources.'
+  Google Cloud Composer''s developer surface includes engineering blog, API reference, CLI, changelog, sandbox, authentication, developer portal, and 45 more developer resources.'
 plans:
 - name: Google Cloud Composer Plans Pricing
   plan_count: 17
   slug: google-cloud-composer-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 9
   name: Google Cloud Composer Rate Limits
@@ -366,16 +441,16 @@ rules:
     warn: 3
   slug: google-cloud-composer-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Google Cloud Composer API Rules
-  rule_count: 64
+  rule_count: 66
   severity_counts:
-    error: 60
+    error: 58
     hint: 0
-    info: 1
-    warn: 3
+    info: 2
+    warn: 6
   slug: google-cloud-composer-rules
 scopes:
 - name: Google Cloud Composer Scopes
@@ -384,14 +459,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 72.8
+  composite: 77.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -399,33 +474,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.7
+    base: 73.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.76
+    uncapped: 77.48
   coverage:
-    artifact_dirs: 44
-    catalog_earned: 86.8
+    artifact_dirs: 46
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 4.7
   facets:
-    access_clarity: 78.7
+    access_clarity: 91.5
     contract_governance: 22.0
-    contract_quality: 80.7
-    developer_ergonomics: 72.7
-    discoverability: 73.2
+    contract_quality: 75.6
+    developer_ergonomics: 82.0
+    discoverability: 80.4
     operational_transparency: 71.4
-  previous_composite: 71.3
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 1
+      marker_coverage: 25.0
+      total: 4
     mcp: derived
     skills: derived
   regulatory:
@@ -433,9 +508,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -454,6 +529,10 @@ security:
   name: Google Cloud Composer Vulnerability Disclosure
   slug: google-cloud-composer-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Google Cloud Composer Trust Center
+  slug: google-cloud-composer-trust-center
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 skill_count: 2
 skills:
 - name: run-airflow-command

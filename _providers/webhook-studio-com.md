@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-12-12'
+  score: 27.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -102,7 +106,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/webhook-studio-com/capabilities/webhook-studio-com-capability-edges.yml
-  title: ''
+  title: Webhook Studio Business Capability Map
   type: CapabilityMap
   url: capabilities/webhook-studio-com-capability-edges.yml
 - group: agent
@@ -227,7 +231,7 @@ plans:
 - name: Webhook Studio Plans Pricing
   plan_count: 3
   slug: webhook-studio-com-plans-pricing
-random_paper: 4
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -243,14 +247,14 @@ rules:
   slug: webhook-studio-com-rules
 score:
   band: thin
-  composite: 38.8
+  composite: 39.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -260,7 +264,7 @@ score:
       weight: 0.1
     base: 40.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.82
+    uncapped: 39.06
   coverage:
     artifact_dirs: 21
     catalog_earned: 57.8
@@ -282,7 +286,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.5
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,9 +301,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -312,7 +316,7 @@ security:
 - kind: domain-security
   name: Webhook Studio Domain Security
   slug: webhook-studio-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: webhook-studio-com
 tags:
 - Webhook

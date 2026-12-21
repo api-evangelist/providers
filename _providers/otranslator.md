@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,29 +25,74 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-12-12'
-api_count: 0
-artifact_total: 3
+  score: 22.1
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- baseURL: https://otranslator.com/api
+  baseurl_source: declared
+  description: O.Translator Document Translation API for uploading PDF, DOCX, PPTX and other files as translation tasks, polling task status and cost, downloading or revising translated text, synchronous text transl
+  name: O.Translator Document Translation API
+  slug: otranslator-api
+artifact_total: 7
 common:
+- group: design
+  href: https://artifacts.apis.io/otranslator/rules/otranslator-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/otranslator-rules.yml
+- group: design
+  href: https://artifacts.apis.io/otranslator/json-ld/otranslator-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/otranslator-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/otranslator/vocabulary/otranslator-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/otranslator-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/otranslator/data-model/otranslator-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/otranslator-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/otranslator/conventions/otranslator-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/otranslator-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/otranslator/errors/otranslator-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/otranslator-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/otranslator/conformance/otranslator-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/otranslator-conformance.yml
 - group: commercial
   href: https://artifacts.apis.io/otranslator/plans/otranslator-plans-pricing.yml
   title: ''
@@ -105,58 +150,76 @@ common:
   title: ''
   type: Contact
   url: https://otranslator.com/en/contact-business
-coverage:
-  checked: '2026-12-05'
-  detail: Documentation pages are HTML without machine‑readable OpenAPI or other contract files.
-  evidence:
-  - status: 200
-    url: https://otranslator.com/en/developer/v1
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-12-05'
-description: O.Translator provides an online document translation service that preserves the original layout of PDFs, Word documents, PowerPoint presentations, EPUBs, and over 40 other file formats. Users can upload files for translation, define custom terminology, and retrieve translated outputs via a RESTful API. The platform supports professional scenarios such as academic paper translation, comic book conversion, video subtitle generation, and audio transcription, offering AI‑enhanced quality and flexible rule‑based customization.
+description: O.Translator provides an online document translation service that preserves the original layout of PDFs, Word documents, PowerPoint presentations, EPUBs, and over 40 other file formats. Users can upload files for translation, define custom terminology, and retrieve translated outputs via its Document Translation API (base https://otranslator.com/api, API key in the Authorization header), which also covers task status polling with optional webhook callbacks, synchronous text translation, glossaries and capability discovery. The platform supports professional scenarios such as academic paper translation, comic book conversion, video subtitle generation, and audio transcription, offering AI‑enhanced quality and flexible rule‑based customization.
 image: https://otranslator.com/images/og-o-translator.png
+jsonld:
+- class_count: 25
+  name: Otranslator Context
+  property_count: 38
+  slug: otranslator-context
 layout: provider
-modified: '2026-12-05'
+modified: '2026-12-16'
 name: O.Translator
 nav: Providers
 network: true
-overview: 'O.Translator is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Document Translation, PDF Translation, Academic Translation, Comic Translation, and Subtitle Translation.
+overview: 'O.Translator is listed with 1 API on the [APIs.io](https://apis.io/) network: Document Translation API. Tagged areas include Document Translation, PDF Translation, Academic Translation, Comic Translation, and Subtitle Translation.
 
 
-  O.Translator''s developer surface includes authentication, documentation, pricing, engineering blog, and 9 more developer resources.'
+  The O.Translator catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  O.Translator''s developer surface includes authentication, documentation, pricing, engineering blog, and 16 more developer resources.'
 plans:
 - name: O.Translator Plans Pricing
   plan_count: 3
   slug: otranslator-plans-pricing
-random_paper: 5
+random_paper: 9
+rate_limits:
+- limit_count: 0
+  name: O.Translator Rate Limits
+  slug: otranslator-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 81
+  extends:
+  - spectral:oas
+  name: O.Translator API Rules
+  rule_count: 40
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 1
+    warn: 1
+  slug: otranslator-rules
 score:
-  band: emerging
-  composite: 21.6
+  band: thin
+  composite: 32.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.7
+      contribution: 0.05
       facet: regulatory
       mean: 18.4
-      score: 13.7
+      score: 18.7
       weight: 0.15
-    base: 22.28
+    base: 32.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.58
+    uncapped: 32.17
   coverage:
-    artifact_dirs: 11
-    catalog_earned: 39.0
+    artifact_dirs: 21
+    catalog_earned: 65.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 76.0
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 10.6
   facets:
     access_clarity: 51.1
-    contract_governance: 0.0
-    contract_quality: 0.0
+    contract_governance: 22.0
+    contract_quality: 21.7
     developer_ergonomics: 32.6
-    discoverability: 55.4
+    discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -164,16 +227,24 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 21.6
   provenance:
-    mcp: unknown
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

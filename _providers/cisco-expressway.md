@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -325,11 +329,11 @@ common:
   url: finops/cisco-expressway-finops.yml
 - group: other
   href: https://artifacts.apis.io/cisco-expressway/capabilities/cisco-expressway-capability-edges.yml
-  title: ''
+  title: Cisco Expressway Business Capability Map
   type: CapabilityMap
   url: capabilities/cisco-expressway-capability-edges.yml
 - group: other
-  title: ''
+  title: Webex
   type: ParentCompany
   url: https://apis.io/providers/webex/
 - group: agent
@@ -358,77 +362,77 @@ common:
   url: https://www.postman.com/kinlaneapi/cisco-expressway/overview
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-active-call-troubleshooting-workflow.yml
-  title: ''
+  title: Cisco Expressway Active Call Troubleshooting
   type: Arazzo
   url: arazzo/cisco-expressway-active-call-troubleshooting-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-capacity-registrations-audit-workflow.yml
-  title: ''
+  title: Cisco Expressway Capacity and Registrations Audit
   type: Arazzo
   url: arazzo/cisco-expressway-capacity-registrations-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-create-dial-plan-transform-workflow.yml
-  title: ''
+  title: Cisco Expressway Create Dial Plan Transform
   type: Arazzo
   url: arazzo/cisco-expressway-create-dial-plan-transform-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-create-dns-zone-routing-workflow.yml
-  title: ''
+  title: Cisco Expressway Create DNS Zone Routing
   type: Arazzo
   url: arazzo/cisco-expressway-create-dns-zone-routing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-licensing-compliance-check-workflow.yml
-  title: ''
+  title: Cisco Expressway Licensing Compliance Check
   type: Arazzo
   url: arazzo/cisco-expressway-licensing-compliance-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-onboard-neighbor-zone-routing-workflow.yml
-  title: ''
+  title: Cisco Expressway Onboard Neighbor Zone Routing
   type: Arazzo
   url: arazzo/cisco-expressway-onboard-neighbor-zone-routing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-pre-upgrade-health-check-workflow.yml
-  title: ''
+  title: Cisco Expressway Pre-Upgrade Health Check
   type: Arazzo
   url: arazzo/cisco-expressway-pre-upgrade-health-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-provision-dns-server-workflow.yml
-  title: ''
+  title: Cisco Expressway Provision DNS Server
   type: Arazzo
   url: arazzo/cisco-expressway-provision-dns-server-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-provision-ntp-server-workflow.yml
-  title: ''
+  title: Cisco Expressway Provision NTP Server
   type: Arazzo
   url: arazzo/cisco-expressway-provision-ntp-server-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-rotate-admin-password-workflow.yml
-  title: ''
+  title: Cisco Expressway Rotate Admin Password
   type: Arazzo
   url: arazzo/cisco-expressway-rotate-admin-password-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-setup-traversal-pair-workflow.yml
-  title: ''
+  title: Cisco Expressway Set Up Firewall Traversal Pair
   type: Arazzo
   url: arazzo/cisco-expressway-setup-traversal-pair-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-system-upgrade-workflow.yml
-  title: ''
+  title: Cisco Expressway System Upgrade
   type: Arazzo
   url: arazzo/cisco-expressway-system-upgrade-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-update-sip-configuration-workflow.yml
-  title: ''
+  title: Cisco Expressway Update SIP Configuration
   type: Arazzo
   url: arazzo/cisco-expressway-update-sip-configuration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-upgrade-progress-monitor-workflow.yml
-  title: ''
+  title: Cisco Expressway Upgrade Progress Monitor
   type: Arazzo
   url: arazzo/cisco-expressway-upgrade-progress-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco-expressway/arazzo/cisco-expressway-zone-health-investigation-workflow.yml
-  title: ''
+  title: Cisco Expressway Zone Health Investigation
   type: Arazzo
   url: arazzo/cisco-expressway-zone-health-investigation-workflow.yml
 - group: start
@@ -614,14 +618,14 @@ rules:
   slug: cisco-expressway-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -629,25 +633,25 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 56.1
+    base: 56.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.8
+    uncapped: 59.24
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 72.5
+    contract_quality: 73.3
     developer_ergonomics: 57.0
     discoverability: 83.9
     operational_transparency: 47.6
-  previous_composite: 59.1
+  previous_composite: 58.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -662,9 +666,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -678,7 +682,7 @@ security:
 - kind: domain-security
   name: Cisco Expressway Domain Security
   slug: cisco-expressway-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Cisco Expressway Vulnerability Disclosure
   slug: cisco-expressway-vulnerability-disclosure

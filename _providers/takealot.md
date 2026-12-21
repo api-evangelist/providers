@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -225,7 +229,7 @@ common:
   url: vendors/takealot-vendors.yml
 - group: other
   href: https://artifacts.apis.io/takealot/capabilities/takealot-capability-edges.yml
-  title: ''
+  title: Takealot Business Capability Map
   type: CapabilityMap
   url: capabilities/takealot-capability-edges.yml
 - group: agent
@@ -323,6 +327,18 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/takealot
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://sellers.takealot.com
+coverage:
+  checked: '2026-12-12'
+  detail: Documentation at https://seller-api.takealot.com/api-docs/ returns a JavaScript‑rendered Swagger UI with no machine‑readable OpenAPI file.
+  evidence:
+  - status: 200
+    url: https://seller-api.takealot.com/api-docs/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-24'
 description: Takealot is South Africa's largest online retailer and the flagship brand of the Takealot Group, a Cape Town-headquartered e-commerce holding company that is majority-owned (approximately 96%) by Naspers through its consumer-internet arm Prosus. The Group operates a connected ecosystem of consumer brands — Takealot.com (general merchandise marketplace), Mr D (on-demand food and grocery delivery), Superbalist.com (fashion and homeware, divested in September 2024 to a South African consortium led by Blank Canvas Capital but historically associated with the Group), and TFS (Takealot Fulfilment Services, the Group's first- and last-mile logistics arm) — and employs more than 7,300 people across South Africa. Takealot.com itself is a 1P-plus-3P hybrid marketplace where Takealot Retail sells its own inventory alongside thousands of third-party Marketplace sellers; sellers list, price, fulfil, and analyse their offers through the Seller Portal at seller.takealot.com and programmatically
   via the public Takealot Seller API. The Seller API is the company's primary external developer surface — a Swagger 2.0 / OpenAPI REST API at seller-api.takealot.com that exposes offer management (single and 10,000-item batch create / update / patch), stock-health and storage-fee diagnostics, and sales / order / customer-invoice reporting, authenticated with per-seller API keys minted from the Seller Portal and governed by per-key rate-limit headers (x-RateLimit-Limit / Remaining / Reset). There is no public buyer-side / catalog / consumer-facing API, no published OAuth flow, no webhook surface, no SDKs, no CLI, and no developer Slack / forum; the Group's GitHub presence (TAKEALOT org) is a small set of archived infrastructure forks (Diamond, statsite, kafka-connect-bigquery, protoc-gen-bq-schema, Newtonsoft.Json, Lithium) rather than a maintained developer platform. The Seller API is the integration point that powers South Africa's marketplace-listing tool ecosystem (Stock2Shop, Wherehouse,
@@ -378,31 +394,31 @@ overview: 'Takealot publishes 1 API contract, indexed on the [APIs.io](https://a
   The Takealot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Takealot''s developer surface includes GitHub presence and 37 more developer resources.'
+  Takealot''s developer surface includes GitHub presence and 38 more developer resources.'
 random_paper: 13
 rules:
 - authorship: generated
-  effective_rule_count: 87
+  effective_rule_count: 91
   extends:
   - spectral:oas
   name: Takealot API Rules
-  rule_count: 46
+  rule_count: 50
   severity_counts:
-    error: 42
+    error: 47
     hint: 0
     info: 1
-    warn: 3
+    warn: 2
   slug: takealot-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.82
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 27.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -410,9 +426,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.59
+    base: 36.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.59
+    uncapped: 37.56
   coverage:
     artifact_dirs: 23
     catalog_earned: 62.8
@@ -420,12 +436,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.4
+  delta: 2.0
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 65.4
-    developer_ergonomics: 20.9
+    developer_ergonomics: 30.2
     discoverability: 78.6
     operational_transparency: 14.3
   jurisdiction:
@@ -435,7 +451,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 29.2
+  previous_composite: 35.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -450,10 +466,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -461,7 +477,7 @@ security:
 - kind: domain-security
   name: Takealot Domain Security
   slug: takealot-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Takealot Vulnerability Disclosure
   slug: takealot-vulnerability-disclosure

@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -26,28 +26,32 @@ agent_readiness:
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: na
+    dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: na
+    idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: verified
-    operation_distinctiveness: distinct
+    openapi_examples: partial
+    operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-12-12'
+  score: 25.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 6
   slug: vehicle-databases-agentic-access
   summary_line: 6 operations
-api_count: 5
+api_count: 1
 apis:
 - baseURL: https://api.vehicledatabases.com/v1
   baseurl_source: spec
@@ -82,7 +86,319 @@ apis:
   description: Vehicle lookup and VIN decoding
   name: Vehicle Databases Vehicles API
   slug: vehicle-databases-vehicles-api
-artifact_total: 49
+- description: The Advanced VIN Decode API from Vehicle Databases, for advanced vin decode.
+  name: Vehicle Databases Advanced VIN Decode API
+  slug: vehicle-databases-advanced-vin-decode-api
+- description: The Advanced VIN Decode v2 Option API from Vehicle Databases, for advanced vin decode v2 option.
+  name: Vehicle Databases Advanced VIN Decode v2 Option API
+  slug: vehicle-databases-advanced-vin-decode-v2-option-api
+- description: The Advanced VIN Decoder API from Vehicle Databases, for advanced vin decoder.
+  name: Vehicle Databases Advanced VIN Decoder API
+  slug: vehicle-databases-advanced-vin-decoder-api
+- description: The Advanced VIN Decoder v2 Option API from Vehicle Databases, for advanced vin decoder v2 option.
+  name: Vehicle Databases Advanced VIN Decoder v2 Option API
+  slug: vehicle-databases-advanced-vin-decoder-v2-option-api
+- description: The API Management System API from Vehicle Databases, for api management system.
+  name: Vehicle Databases API Management System API
+  slug: vehicle-databases-api-management-system-api
+- description: The apis API from Vehicle Databases, for apis.
+  name: Vehicle Databases APIs API
+  slug: vehicle-databases-apis-api
+- description: The Auction API from Vehicle Databases, for auction.
+  name: Vehicle Databases Auction API
+  slug: vehicle-databases-auction-api
+- description: The auth API from Vehicle Databases, for auth.
+  name: Vehicle Databases Auth API
+  slug: vehicle-databases-auth-api
+- description: The AVC Decode API from Vehicle Databases, for avc decode.
+  name: Vehicle Databases AVC Decode API
+  slug: vehicle-databases-avc-decode-api
+- description: The AVC Report API from Vehicle Databases, for avc report.
+  name: Vehicle Databases AVC Report API
+  slug: vehicle-databases-avc-report-api
+- description: The Basic VIN Decode API from Vehicle Databases, for basic vin decode.
+  name: Vehicle Databases Basic VIN Decode API
+  slug: vehicle-databases-basic-vin-decode-api
+- description: The Basic VIN Decoder API from Vehicle Databases, for basic vin decoder.
+  name: Vehicle Databases Basic VIN Decoder API
+  slug: vehicle-databases-basic-vin-decoder-api
+- description: The Build Sheet API from Vehicle Databases, for build sheet.
+  name: Vehicle Databases Build Sheet API
+  slug: vehicle-databases-build-sheet-api
+- description: The Classic VIN Decoder API from Vehicle Databases, for classic vin decoder.
+  name: Vehicle Databases Classic VIN Decoder API
+  slug: vehicle-databases-classic-vin-decoder-api
+- description: The Credits API from Vehicle Databases, for credits.
+  name: Vehicle Databases Credits API
+  slug: vehicle-databases-credits-api
+- description: The Decode Specifications API from Vehicle Databases, for decode specifications.
+  name: Vehicle Databases Decode Specifications API
+  slug: vehicle-databases-decode-specifications-api
+- description: The Electric Vehicle Specifications API from Vehicle Databases, for electric vehicle specifications.
+  name: Vehicle Databases Electric Vehicle Specifications API
+  slug: vehicle-databases-electric-vehicle-specifications-api
+- description: The Electric Vehicle v2 Option API from Vehicle Databases, for electric vehicle v2 option.
+  name: Vehicle Databases Electric Vehicle v2 Option API
+  slug: vehicle-databases-electric-vehicle-v2-option-api
+- description: The Engine Oil Lookup API from Vehicle Databases, for engine oil lookup.
+  name: Vehicle Databases Engine Oil Lookup API
+  slug: vehicle-databases-engine-oil-lookup-api
+- description: The Europe VIN Decode API from Vehicle Databases, for europe vin decode.
+  name: Vehicle Databases Europe VIN Decode API
+  slug: vehicle-databases-europe-vin-decode-api
+- description: The Europe VIN Decoder API from Vehicle Databases, for europe vin decoder.
+  name: Vehicle Databases Europe VIN Decoder API
+  slug: vehicle-databases-europe-vin-decoder-api
+- description: The Headlight Assembly Lookup API from Vehicle Databases, for headlight assembly lookup.
+  name: Vehicle Databases Headlight Assembly Lookup API
+  slug: vehicle-databases-headlight-assembly-lookup-api
+- description: The Headlight Assembly Option API from Vehicle Databases, for headlight assembly option.
+  name: Vehicle Databases Headlight Assembly Option API
+  slug: vehicle-databases-headlight-assembly-option-api
+- description: The Health API from Vehicle Databases, for health.
+  name: Vehicle Databases Health API
+  slug: vehicle-databases-health-api
+- description: The identity API from Vehicle Databases, for identity.
+  name: Vehicle Databases Identity API
+  slug: vehicle-databases-identity-api
+- description: The License Plate Decode API from Vehicle Databases, for license plate decode.
+  name: Vehicle Databases License Plate Decode API
+  slug: vehicle-databases-license-plate-decode-api
+- description: The License Plate OCR API from Vehicle Databases, for license plate ocr.
+  name: Vehicle Databases License Plate OCR API
+  slug: vehicle-databases-license-plate-ocr-api
+- description: The Lien Lookup API from Vehicle Databases, for lien lookup.
+  name: Vehicle Databases Lien Lookup API
+  slug: vehicle-databases-lien-lookup-api
+- description: The Market Valuation API from Vehicle Databases, for market valuation.
+  name: Vehicle Databases Market Valuation API
+  slug: vehicle-databases-market-valuation-api
+- description: The Market Valuation Option API from Vehicle Databases, for market valuation option.
+  name: Vehicle Databases Market Valuation Option API
+  slug: vehicle-databases-market-valuation-option-api
+- description: The Market Value by VIN & YMM API from Vehicle Databases, for market value by vin & ymm.
+  name: Vehicle Databases Market Value by VIN & YMM API
+  slug: vehicle-databases-market-value-by-vin-ymm-api
+- description: The Market Value v3 Option API from Vehicle Databases, for market value v3 option.
+  name: Vehicle Databases Market Value v3 Option API
+  slug: vehicle-databases-market-value-v3-option-api
+- description: The Market Value v4 Option API from Vehicle Databases, for market value v4 option.
+  name: Vehicle Databases Market Value v4 Option API
+  slug: vehicle-databases-market-value-v4-option-api
+- description: The Motorcycle Decode by VIN & YMMT API from Vehicle Databases, for motorcycle decode by vin & ymmt.
+  name: Vehicle Databases Motorcycle Decode by VIN & YMMT API
+  slug: vehicle-databases-motorcycle-decode-by-vin-ymmt-api
+- description: The Motorcycle Option API from Vehicle Databases, for motorcycle option.
+  name: Vehicle Databases Motorcycle Option API
+  slug: vehicle-databases-motorcycle-option-api
+- description: The OEM Parts API from Vehicle Databases, for oem parts.
+  name: Vehicle Databases OEM Parts API
+  slug: vehicle-databases-oem-parts-api
+- description: The OEM Parts Option API from Vehicle Databases, for oem parts option.
+  name: Vehicle Databases OEM Parts Option API
+  slug: vehicle-databases-oem-parts-option-api
+- description: The OEM VIN Decode API from Vehicle Databases, for oem vin decode.
+  name: Vehicle Databases OEM VIN Decode API
+  slug: vehicle-databases-oem-vin-decode-api
+- description: The Open Recall Lookup API from Vehicle Databases, for open recall lookup.
+  name: Vehicle Databases Open Recall Lookup API
+  slug: vehicle-databases-open-recall-lookup-api
+- description: The Owner's Manual by VIN & YMM API from Vehicle Databases, for owner's manual by vin & ymm.
+  name: Vehicle Databases Owner's Manual by VIN & YMM API
+  slug: vehicle-databases-owner-s-manual-by-vin-ymm-api
+- description: The Owner's Manual Option API from Vehicle Databases, for owner's manual option.
+  name: Vehicle Databases Owner's Manual Option API
+  slug: vehicle-databases-owner-s-manual-option-api
+- description: The Plate Decode API from Vehicle Databases, for plate decode.
+  name: Vehicle Databases Plate Decode API
+  slug: vehicle-databases-plate-decode-api
+- description: The Premium History Report API from Vehicle Databases, for premium history report.
+  name: Vehicle Databases Premium History Report API
+  slug: vehicle-databases-premium-history-report-api
+- description: The Premium VIN Decode API from Vehicle Databases, for premium vin decode.
+  name: Vehicle Databases Premium VIN Decode API
+  slug: vehicle-databases-premium-vin-decode-api
+- description: The products API from Vehicle Databases, for products.
+  name: Vehicle Databases Products API
+  slug: vehicle-databases-products-api
+- description: The reports API from Vehicle Databases, for reports.
+  name: Vehicle Databases Reports API
+  slug: vehicle-databases-reports-api
+- description: The Sales History API from Vehicle Databases, for sales history.
+  name: Vehicle Databases Sales History API
+  slug: vehicle-databases-sales-history-api
+- description: The Stolen Check API from Vehicle Databases, for stolen check.
+  name: Vehicle Databases Stolen Check API
+  slug: vehicle-databases-stolen-check-api
+- description: The subscriptions API from Vehicle Databases, for subscriptions.
+  name: Vehicle Databases Subscriptions API
+  slug: vehicle-databases-subscriptions-api
+- description: The Title Check API from Vehicle Databases, for title check.
+  name: Vehicle Databases Title Check API
+  slug: vehicle-databases-title-check-api
+- description: The Track and Wheelbase Dimensions API from Vehicle Databases, for track and wheelbase dimensions.
+  name: Vehicle Databases Track and Wheelbase Dimensions API
+  slug: vehicle-databases-track-and-wheelbase-dimensions-api
+- description: The Track and Wheelbase Dimensions Option API from Vehicle Databases, for track and wheelbase dimensions option.
+  name: Vehicle Databases Track and Wheelbase Dimensions Option API
+  slug: vehicle-databases-track-and-wheelbase-dimensions-option-api
+- description: The UK Registration Decode API from Vehicle Databases, for uk registration decode.
+  name: Vehicle Databases UK Registration Decode API
+  slug: vehicle-databases-uk-registration-decode-api
+- description: The US Plate Decode API from Vehicle Databases, for us plate decode.
+  name: Vehicle Databases US Plate Decode API
+  slug: vehicle-databases-us-plate-decode-api
+- description: The US Plate Decoder API from Vehicle Databases, for us plate decoder.
+  name: Vehicle Databases US Plate Decoder API
+  slug: vehicle-databases-us-plate-decoder-api
+- description: The US Truck Plate Decode API from Vehicle Databases, for us truck plate decode.
+  name: Vehicle Databases US Truck Plate Decode API
+  slug: vehicle-databases-us-truck-plate-decode-api
+- description: The users API from Vehicle Databases, for users.
+  name: Vehicle Databases Users API
+  slug: vehicle-databases-users-api
+- description: The Vehicle Colors API from Vehicle Databases, for vehicle colors.
+  name: Vehicle Databases Vehicle Colors API
+  slug: vehicle-databases-vehicle-colors-api
+- description: The Vehicle Colors Options API from Vehicle Databases, for vehicle colors options.
+  name: Vehicle Databases Vehicle Colors Options API
+  slug: vehicle-databases-vehicle-colors-options-api
+- description: The Vehicle Engine API from Vehicle Databases, for vehicle engine.
+  name: Vehicle Databases Vehicle Engine API
+  slug: vehicle-databases-vehicle-engine-api
+- description: The Vehicle Engine Options API from Vehicle Databases, for vehicle engine options.
+  name: Vehicle Databases Vehicle Engine Options API
+  slug: vehicle-databases-vehicle-engine-options-api
+- description: The Vehicle Fluids & Capacities API API from Vehicle Databases, for vehicle fluids & capacities api.
+  name: Vehicle Databases Vehicle Fluids & Capacities API
+  slug: vehicle-databases-vehicle-fluids-capacities-api-api
+- description: The Vehicle Fluids & Capacities Options API from Vehicle Databases, for vehicle fluids & capacities options.
+  name: Vehicle Databases Vehicle Fluids & Capacities Options API
+  slug: vehicle-databases-vehicle-fluids-capacities-options-api
+- description: The Vehicle History API from Vehicle Databases, for vehicle history.
+  name: Vehicle Databases Vehicle History API
+  slug: vehicle-databases-vehicle-history-api
+- description: The Vehicle History Report API from Vehicle Databases, for vehicle history report.
+  name: Vehicle Databases Vehicle History Report API
+  slug: vehicle-databases-vehicle-history-report-api
+- description: The Vehicle History Report HTML API from Vehicle Databases, for vehicle history report html.
+  name: Vehicle Databases Vehicle History Report HTML API
+  slug: vehicle-databases-vehicle-history-report-html-api
+- description: The Vehicle History Report with Auction and Market Value HTML API from Vehicle Databases, for vehicle history report with auction and market value html.
+  name: Vehicle Databases Vehicle History Report with Auction and Market Value HTML API
+  slug: vehicle-databases-vehicle-history-report-with-auction-and-market-value-html-api
+- description: The Vehicle Images API from Vehicle Databases, for vehicle images.
+  name: Vehicle Databases Vehicle Images API
+  slug: vehicle-databases-vehicle-images-api
+- description: The Vehicle Images Option API from Vehicle Databases, for vehicle images option.
+  name: Vehicle Databases Vehicle Images Option API
+  slug: vehicle-databases-vehicle-images-option-api
+- description: The Vehicle Maintenance by VIN API from Vehicle Databases, for vehicle maintenance by vin.
+  name: Vehicle Databases Vehicle Maintenance by VIN API
+  slug: vehicle-databases-vehicle-maintenance-by-vin-api
+- description: The Vehicle Maintenance by VIN & YMMT API from Vehicle Databases, for vehicle maintenance by vin & ymmt.
+  name: Vehicle Databases Vehicle Maintenance by VIN & YMMT API
+  slug: vehicle-databases-vehicle-maintenance-by-vin-ymmt-api
+- description: The Vehicle Maintenance by VIN & YMMT ( French ) API from Vehicle Databases, for vehicle maintenance by vin & ymmt ( french ).
+  name: Vehicle Databases Vehicle Maintenance by VIN & YMMT ( French ) API
+  slug: vehicle-databases-vehicle-maintenance-by-vin-ymmt-french-api
+- description: The Vehicle Maintenance v2 Option API from Vehicle Databases, for vehicle maintenance v2 option.
+  name: Vehicle Databases Vehicle Maintenance v2 Option API
+  slug: vehicle-databases-vehicle-maintenance-v2-option-api
+- description: The Vehicle Media API from Vehicle Databases, for vehicle media.
+  name: Vehicle Databases Vehicle Media API
+  slug: vehicle-databases-vehicle-media-api
+- description: The Vehicle Media v3 Option API from Vehicle Databases, for vehicle media v3 option.
+  name: Vehicle Databases Vehicle Media v3 Option API
+  slug: vehicle-databases-vehicle-media-v3-option-api
+- description: The Vehicle MSRP API from Vehicle Databases, for vehicle msrp.
+  name: Vehicle Databases Vehicle MSRP API
+  slug: vehicle-databases-vehicle-msrp-api
+- description: The Vehicle MSRP Options API from Vehicle Databases, for vehicle msrp options.
+  name: Vehicle Databases Vehicle MSRP Options API
+  slug: vehicle-databases-vehicle-msrp-options-api
+- description: The Vehicle Recalls by VIN & YMM API from Vehicle Databases, for vehicle recalls by vin & ymm.
+  name: Vehicle Databases Vehicle Recalls by VIN & YMM API
+  slug: vehicle-databases-vehicle-recalls-by-vin-ymm-api
+- description: The Vehicle Recalls v2 Option API from Vehicle Databases, for vehicle recalls v2 option.
+  name: Vehicle Databases Vehicle Recalls v2 Option API
+  slug: vehicle-databases-vehicle-recalls-v2-option-api
+- description: The Vehicle Repair Estimates by VIN & YMMT API from Vehicle Databases, for vehicle repair estimates by vin & ymmt.
+  name: Vehicle Databases Vehicle Repair Estimates by VIN & YMMT API
+  slug: vehicle-databases-vehicle-repair-estimates-by-vin-ymmt-api
+- description: The Vehicle Repair Estimates by VIN & YMMT ( CAD ) API from Vehicle Databases, for vehicle repair estimates by vin & ymmt ( cad ).
+  name: Vehicle Databases Vehicle Repair Estimates by VIN & YMMT ( CAD ) API
+  slug: vehicle-databases-vehicle-repair-estimates-by-vin-ymmt-cad-api
+- description: The Vehicle Repair Estimates by VIN & YMMT ( French ) API from Vehicle Databases, for vehicle repair estimates by vin & ymmt ( french ).
+  name: Vehicle Databases Vehicle Repair Estimates by VIN & YMMT ( French ) API
+  slug: vehicle-databases-vehicle-repair-estimates-by-vin-ymmt-french-api
+- description: The Vehicle Repair Estimates Option API from Vehicle Databases, for vehicle repair estimates option.
+  name: Vehicle Databases Vehicle Repair Estimates Option API
+  slug: vehicle-databases-vehicle-repair-estimates-option-api
+- description: The Vehicle Repairs by VIN API from Vehicle Databases, for vehicle repairs by vin.
+  name: Vehicle Databases Vehicle Repairs by VIN API
+  slug: vehicle-databases-vehicle-repairs-by-vin-api
+- description: The Vehicle Repairs by VIN & YMM API from Vehicle Databases, for vehicle repairs by vin & ymm.
+  name: Vehicle Databases Vehicle Repairs by VIN & YMM API
+  slug: vehicle-databases-vehicle-repairs-by-vin-ymm-api
+- description: The Vehicle Repairs v2 Option API from Vehicle Databases, for vehicle repairs v2 option.
+  name: Vehicle Databases Vehicle Repairs v2 Option API
+  slug: vehicle-databases-vehicle-repairs-v2-option-api
+- description: The Vehicle Transmission API from Vehicle Databases, for vehicle transmission.
+  name: Vehicle Databases Vehicle Transmission API
+  slug: vehicle-databases-vehicle-transmission-api
+- description: The Vehicle Transmission Options API from Vehicle Databases, for vehicle transmission options.
+  name: Vehicle Databases Vehicle Transmission Options API
+  slug: vehicle-databases-vehicle-transmission-options-api
+- description: The Vehicle Warranty API from Vehicle Databases, for vehicle warranty.
+  name: Vehicle Databases Vehicle Warranty API
+  slug: vehicle-databases-vehicle-warranty-api
+- description: The Vehicle Warranty v2 Option API from Vehicle Databases, for vehicle warranty v2 option.
+  name: Vehicle Databases Vehicle Warranty v2 Option API
+  slug: vehicle-databases-vehicle-warranty-v2-option-api
+- description: The VIN OCR API from Vehicle Databases, for vin ocr.
+  name: Vehicle Databases VIN OCR API
+  slug: vehicle-databases-vin-ocr-api
+- description: The VIN Report API from Vehicle Databases, for vin report.
+  name: Vehicle Databases VIN Report API
+  slug: vehicle-databases-vin-report-api
+- description: The VIN Report With Auction API from Vehicle Databases, for vin report with auction.
+  name: Vehicle Databases VIN Report With Auction API
+  slug: vehicle-databases-vin-report-with-auction-api
+- description: The VIN Report With Auction HTML API from Vehicle Databases, for vin report with auction html.
+  name: Vehicle Databases VIN Report With Auction HTML API
+  slug: vehicle-databases-vin-report-with-auction-html-api
+- description: The VIN Suggestion API from Vehicle Databases, for vin suggestion.
+  name: Vehicle Databases VIN Suggestion API
+  slug: vehicle-databases-vin-suggestion-api
+- description: The .well Known API from Vehicle Databases, for .well known.
+  name: Vehicle Databases .well Known API
+  slug: vehicle-databases-well-known-api
+- description: The Window Sticker Decode API from Vehicle Databases, for window sticker decode.
+  name: Vehicle Databases Window Sticker Decode API
+  slug: vehicle-databases-window-sticker-decode-api
+- description: The Window Sticker Generation API from Vehicle Databases, for window sticker generation.
+  name: Vehicle Databases Window Sticker Generation API
+  slug: vehicle-databases-window-sticker-generation-api
+- description: The Windshield Lookup API from Vehicle Databases, for windshield lookup.
+  name: Vehicle Databases Windshield Lookup API
+  slug: vehicle-databases-windshield-lookup-api
+- description: The Windshield Lookups API from Vehicle Databases, for windshield lookups.
+  name: Vehicle Databases Windshield Lookups API
+  slug: vehicle-databases-windshield-lookups-api
+- description: The Windshield Option API from Vehicle Databases, for windshield option.
+  name: Vehicle Databases Windshield Option API
+  slug: vehicle-databases-windshield-option-api
+- description: The YMMT Specifications API from Vehicle Databases, for ymmt specifications.
+  name: Vehicle Databases YMMT Specifications API
+  slug: vehicle-databases-ymmt-specifications-api
+- description: The YMMT Specifications v2 Option API from Vehicle Databases, for ymmt specifications v2 option.
+  name: Vehicle Databases YMMT Specifications v2 Option API
+  slug: vehicle-databases-ymmt-specifications-v2-option-api
+- description: The YMMT Specifications v3 Option API from Vehicle Databases, for ymmt specifications v3 option.
+  name: Vehicle Databases YMMT Specifications v3 Option API
+  slug: vehicle-databases-ymmt-specifications-v3-option-api
+artifact_total: 158
 collections:
 - collection_type: open
   name: Vehicle Databases Maintenance API
@@ -103,6 +419,73 @@ collections:
   name: Vehicle Databases Maintenance API
   slug: open-vehicle-databases
 common:
+- group: agent
+  href: https://artifacts.apis.io/vehicle-databases/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/vehicle-databases/rules/vehicle-databases-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vehicle-databases-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vehicle-databases/rules/vehicle-databases-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vehicle-databases-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vehicle-databases/rules/vehicle-databases-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vehicle-databases-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vehicle-databases/json-ld/vehicle-databases-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/vehicle-databases-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/vehicle-databases/data-model/vehicle-databases-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/vehicle-databases-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/vehicle-databases/changelog/vehicle-databases-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/vehicle-databases-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/vehicle-databases/errors/vehicle-databases-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/vehicle-databases-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/vehicle-databases/conformance/vehicle-databases-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/vehicle-databases-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/vehicle-databases/hosts/vehicle-databases-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vehicle-databases-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/vehicle-databases/vendors/vehicle-databases-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vehicle-databases-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://vehicledatabases.com/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://vehicledatabases.com/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://vehicledatabases.com/portal/login
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -255,23 +638,28 @@ json_structures:
 - name: Vehicle Databases Vehicle Detail Structure
   property_count: 12
   slug: vehicle-databases-vehicle-detail-structure
+jsonld:
+- class_count: 10
+  name: Vehicle Databases Context
+  property_count: 43
+  slug: vehicle-databases-context
 layout: provider
 modified: '2026-05-19'
 name: Vehicle Databases
 nav: Providers
 network: true
-overview: 'Vehicle Databases is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Maintenance API, Recalls API, Services API, and 2 more. Tagged areas include Automotive, Fleet Management, Maintenance, Recalls, and Vehicles.
+overview: 'Vehicle Databases publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 109 APIs, including Maintenance API, Recalls API, Services API, and 106 more. Tagged areas include Automotive, Fleet Management, Maintenance, Recalls, and Vehicles.
 
 
-  The Vehicle Databases catalog on APIs.io includes 2 Spectral governance rulesets.
+  The Vehicle Databases catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Vehicle Databases'' developer surface includes authentication, developer portal, documentation, pricing, engineering blog, and 9 more developer resources.'
+  Vehicle Databases'' developer surface includes changelog, authentication, developer portal, documentation, pricing, engineering blog, and 22 more developer resources.'
 plans:
 - name: Vehicle Databases Plans Pricing
   plan_count: 3
   slug: vehicle-databases-plans-pricing
-random_paper: 9
+random_paper: 37
 rate_limits:
 - limit_count: 5
   name: Vehicle Databases Rate Limits
@@ -289,6 +677,18 @@ rules:
     warn: 3
   slug: vehicle-databases-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Vehicle Databases API Rules
+  rule_count: 68
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 5
+    warn: 15
+  slug: vehicle-databases-rules
+- authorship: generated
   effective_rule_count: 68
   extends:
   - spectral:oas
@@ -301,55 +701,67 @@ rules:
     warn: 15
   slug: vehicle-databases-spectral-rules
 score:
-  band: thin
-  composite: 26.4
+  band: developing
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 18.7
       weight: 0.15
-    base: 27.02
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.37
+    uncapped: 45.46
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 59.0
+    artifact_dirs: 31
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 19.1
   facets:
-    access_clarity: 14.9
-    contract_governance: 27.3
-    contract_quality: 27.4
-    developer_ergonomics: 33.7
-    discoverability: 62.5
-    operational_transparency: 7.1
-  previous_composite: 26.5
+    access_clarity: 42.6
+    contract_governance: 45.5
+    contract_quality: 64.2
+    developer_ergonomics: 35.5
+    discoverability: 57.1
+    operational_transparency: 21.4
+  previous_composite: 26.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 5.5
       derived: 6
-      marker_coverage: 100.0
-      total: 6
+      marker_coverage: 5.5
+      total: 110
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/vehicle-databases/vehicle-databases-2026-06-20T200859.png
 security:
 - kind: authentication
@@ -359,7 +771,15 @@ security:
 - kind: domain-security
   name: Vehicle Databases Domain Security
   slug: vehicle-databases-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
+skill_count: 3
+skills:
+- name: vehicle-databases-create-and-retrieve-api
+  slug: vehicle-databases-create-and-retrieve-api
+- name: vehicle-databases-create-and-retrieve-user
+  slug: vehicle-databases-create-and-retrieve-user
+- name: vehicle-databases-manage-subscription
+  slug: vehicle-databases-manage-subscription
 slug: vehicle-databases
 tags:
 - Automotive

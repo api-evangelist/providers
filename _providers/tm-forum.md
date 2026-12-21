@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-12-12'
+  score: 29.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 255
   human_in_the_loop: 0
@@ -98,26 +102,11 @@ apis:
   description: Operations for Customer Resource
   name: TM Forum Customer API
   slug: tm-forum-customer-api
-- baseURL: https://serverRoot/productCatalogManagement/v5/
-  baseurl_source: spec
-  description: Endpoints to register and terminate an Event Listener
-  name: TM Forum events subscription API
-  slug: tm-forum-events-subscription-api
 - baseURL: https://serverRoot/partyManagement/v5/
   baseurl_source: spec
   description: Operations for Individual Resource
   name: TM Forum Individual API
   slug: tm-forum-individual-api
-- baseURL: https://serverRoot/productCatalogManagement/v5/
-  baseurl_source: spec
-  description: Notifications for Resource Lifecycle and event notifications
-  name: TM Forum notification listener API
-  slug: tm-forum-notification-listener-api
-- baseURL: https://serverRoot/tmf-api/serviceCatalogManagement/v4/
-  baseurl_source: spec
-  description: The notification listeners (client side) API from TM Forum — 62 operation(s) for notification listeners (client side).
-  name: TM Forum notification listeners (client side) API
-  slug: tm-forum-notification-listeners-client-side-api
 - baseURL: https://serverRoot/partyManagement/v5/
   baseurl_source: spec
   description: Operations for Organization Resource
@@ -189,61 +178,76 @@ apis:
   name: TM Forum Trouble Ticket Specification API
   slug: tm-forum-troubleticketspecification-api
 - baseURL: https://serverRoot/tmf-api/accountManagement/v4/
-  baseurl_source: spec
-  description: The Billing Account API from TM Forum — 2 operation(s) for billing account.
+  baseurl_source: declared
+  description: The Billing Account API from TM Forum, for billing account.
   name: TM Forum Billing Account API
   slug: tm-forum-billing-account-api
+- baseURL: https://serverRoot/tmf-api/accountManagement/v4/
+  baseurl_source: declared
+  description: Endpoints to register and terminate an Event Listener
+  name: TM Forum events subscription API
+  slug: tm-forum-events-subscription-api
 - baseURL: https://serverRoot/productCatalogManagement/v5/
-  baseurl_source: spec
+  baseurl_source: declared
   description: Operations for ExportJob Resource
   name: TM Forum Export Job API
   slug: tm-forum-export-job-api
 - baseURL: https://serverRoot/tmf-api/accountManagement/v4/
-  baseurl_source: spec
-  description: The Financial Account API from TM Forum — 2 operation(s) for financial account.
+  baseurl_source: declared
+  description: The Financial Account API from TM Forum, for financial account.
   name: TM Forum Financial Account API
   slug: tm-forum-financial-account-api
 - baseURL: https://serverRoot/productCatalogManagement/v5/
-  baseurl_source: spec
+  baseurl_source: declared
   description: Operations for ImportJob Resource
   name: TM Forum Import Job API
   slug: tm-forum-import-job-api
+- baseURL: https://serverRoot/tmf-api/accountManagement/v4/
+  baseurl_source: declared
+  description: Notifications for Resource Lifecycle and event notifications
+  name: TM Forum notification listener API
+  slug: tm-forum-notification-listener-api
+- baseURL: https://serverRoot/tmf-api/accountManagement/v4/
+  baseurl_source: declared
+  description: The notification listeners (client side) API from TM Forum, for notification listeners (client side).
+  name: TM Forum notification listeners (client side) API
+  slug: tm-forum-notification-listeners-client-side-api
 - baseURL: https://serverRoot/productCatalogManagement/v5/
-  baseurl_source: spec
+  baseurl_source: declared
   description: Operations for ProductCatalog Resource
   name: TM Forum Product Catalog API
   slug: tm-forum-product-catalog-api
 - baseURL: https://serverRoot/productCatalogManagement/v5/
-  baseurl_source: spec
+  baseurl_source: declared
   description: Operations for ProductSpecification Resource
   name: TM Forum Product Specification API
   slug: tm-forum-product-specification-api
 - baseURL: https://serverRoot/tmf-api/serviceCatalogManagement/v4/
-  baseurl_source: spec
-  description: The Service Catalog API from TM Forum — 2 operation(s) for service catalog.
+  baseurl_source: declared
+  description: The Service Catalog API from TM Forum, for service catalog.
   name: TM Forum Service Catalog API
   slug: tm-forum-service-catalog-api
 - baseURL: https://serverRoot/tmf-api/serviceCatalogManagement/v4/
-  baseurl_source: spec
-  description: The Service Category API from TM Forum — 2 operation(s) for service category.
+  baseurl_source: declared
+  description: The Service Category API from TM Forum, for service category.
   name: TM Forum Service Category API
   slug: tm-forum-service-category-api
 - baseURL: https://serverRoot/tmf-api/serviceOrdering/v4
-  baseurl_source: spec
-  description: The Service Order API from TM Forum — 2 operation(s) for service order.
+  baseurl_source: declared
+  description: The Service Order API from TM Forum, for service order.
   name: TM Forum Service Order API
   slug: tm-forum-service-order-api
 - baseURL: https://serverRoot/tmf-api/serviceCatalogManagement/v4/
-  baseurl_source: spec
-  description: The Service Specification API from TM Forum — 2 operation(s) for service specification.
+  baseurl_source: declared
+  description: The Service Specification API from TM Forum, for service specification.
   name: TM Forum Service Specification API
   slug: tm-forum-service-specification-api
-- baseURL_template: '{apiRoot}/tmf-api/troubleTicket/v5/'
-  baseurl_source: spec_template
+- baseURL: https://serverRoot/tmf-api/accountManagement/v4/
+  baseurl_source: declared
   description: Operations for TroubleTicket Resource
   name: TM Forum Trouble Ticket API
   slug: tm-forum-trouble-ticket-api
-artifact_total: 1601
+artifact_total: 1671
 collections:
 - collection_type: open
   name: Product Catalog Management agreement API
@@ -378,6 +382,101 @@ collections:
   name: Product Catalog Management agreement troubleTicketSpecification API
   slug: open-tm-forum-troubleticketspecification-api
 common:
+- group: design
+  href: https://artifacts.apis.io/tm-forum/rules/tm-forum-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tm-forum-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tm-forum/rules/tm-forum-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tm-forum-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tm-forum/rules/tm-forum-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tm-forum-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tm-forum/json-ld/tm-forum-tmf637-product-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tm-forum-tmf637-product-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tm-forum/json-ld/tm-forum-tmf632-party-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tm-forum-tmf632-party-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tm-forum/json-ld/tm-forum-tmf629-customer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tm-forum-tmf629-customer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tm-forum/json-ld/tm-forum-tmf622-product-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tm-forum-tmf622-product-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tm-forum/json-ld/tm-forum-tmf621-trouble-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tm-forum-tmf621-trouble-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tm-forum/json-ld/tm-forum-tmf620-product-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tm-forum-tmf620-product-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tm-forum/json-ld/tm-forum-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tm-forum-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tm-forum/vocabulary/tm-forum-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tm-forum-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tm-forum/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tm-forum/data-model/tm-forum-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tm-forum-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tm-forum/errors/tm-forum-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tm-forum-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tm-forum/conformance/tm-forum-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tm-forum-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tm-forum/hosts/tm-forum-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tm-forum-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tm-forum/vendors/tm-forum-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tm-forum-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tm-forum/packages/tm-forum-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/tm-forum-packages.yml
+- group: build
+  href: https://artifacts.apis.io/tm-forum/packages/tm-forum-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tm-forum-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/tm-forum/plans/tm-forum-plans-pricing.yml
   title: ''
@@ -395,7 +494,7 @@ common:
   url: finops/tm-forum-finops.yml
 - group: other
   href: https://artifacts.apis.io/tm-forum/capabilities/tm-forum-capability-edges.yml
-  title: ''
+  title: TM Forum Business Capability Map
   type: CapabilityMap
   url: capabilities/tm-forum-capability-edges.yml
 - group: agent
@@ -447,7 +546,7 @@ common:
   type: Blog
   url: https://inform.tmforum.org/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tmforum-oda/oda-agent-skills-marketplace
 created: '2024-11-27'
@@ -798,6 +897,42 @@ json_schemas:
 - name: Addressable
   property_count: 2
   slug: tm-forum-addressable
+- name: AgreementCreateEvent
+  property_count: 12
+  slug: tm-forum-agreement-create-event
+- name: Agreement_Create
+  property_count: 19
+  slug: tm-forum-agreement-create
+- name: AgreementDeleteEvent
+  property_count: 12
+  slug: tm-forum-agreement-delete-event
+- name: Agreement
+  property_count: 21
+  slug: tm-forum-agreement
+- name: AgreementSpecificationCreateEvent
+  property_count: 12
+  slug: tm-forum-agreement-specification-create-event
+- name: AgreementSpecification_Create
+  property_count: 15
+  slug: tm-forum-agreement-specification-create
+- name: AgreementSpecificationDeleteEvent
+  property_count: 12
+  slug: tm-forum-agreement-specification-delete-event
+- name: AgreementSpecification
+  property_count: 17
+  slug: tm-forum-agreement-specification
+- name: AgreementSpecificationStateChangeEvent
+  property_count: 12
+  slug: tm-forum-agreement-specification-state-change-event
+- name: AgreementSpecification_Update
+  property_count: 15
+  slug: tm-forum-agreement-specification-update
+- name: AgreementStateChangeEvent
+  property_count: 12
+  slug: tm-forum-agreement-state-change-event
+- name: Agreement_Update
+  property_count: 18
+  slug: tm-forum-agreement-update
 - name: AgreementItemRef_FVO
   property_count: 5
   slug: tm-forum-agreementitemref-fvo
@@ -870,6 +1005,42 @@ json_schemas:
 - name: BaseEvent
   property_count: 10
   slug: tm-forum-baseevent
+- name: BillFormat_Create
+  property_count: 5
+  slug: tm-forum-bill-format-create
+- name: BillFormat
+  property_count: 7
+  slug: tm-forum-bill-format
+- name: BillFormat_Update
+  property_count: 5
+  slug: tm-forum-bill-format-update
+- name: BillPresentationMedia_Create
+  property_count: 5
+  slug: tm-forum-bill-presentation-media-create
+- name: BillPresentationMedia
+  property_count: 7
+  slug: tm-forum-bill-presentation-media
+- name: BillPresentationMedia_Update
+  property_count: 5
+  slug: tm-forum-bill-presentation-media-update
+- name: BillingAccount_Create
+  property_count: 19
+  slug: tm-forum-billing-account-create
+- name: BillingAccount
+  property_count: 21
+  slug: tm-forum-billing-account
+- name: BillingAccount_Update
+  property_count: 18
+  slug: tm-forum-billing-account-update
+- name: BillingCycleSpecification_Create
+  property_count: 13
+  slug: tm-forum-billing-cycle-specification-create
+- name: BillingCycleSpecification
+  property_count: 15
+  slug: tm-forum-billing-cycle-specification
+- name: BillingCycleSpecification_Update
+  property_count: 13
+  slug: tm-forum-billing-cycle-specification-update
 - name: BillingAccountRef_FVO
   property_count: 1
   slug: tm-forum-billingaccountref-fvo
@@ -987,6 +1158,12 @@ json_schemas:
 - name: CalendarPeriod
   property_count: 4
   slug: tm-forum-calendarperiod
+- name: CancelServiceOrder_Create
+  property_count: 6
+  slug: tm-forum-cancel-service-order-create
+- name: CancelServiceOrder
+  property_count: 12
+  slug: tm-forum-cancel-service-order
 - name: CancelProductOrder_FVO
   property_count: 3
   slug: tm-forum-cancelproductorder-fvo
@@ -1251,6 +1428,12 @@ json_schemas:
 - name: Event
   property_count: 16
   slug: tm-forum-event
+- name: EventSubscriptionInput
+  property_count: 2
+  slug: tm-forum-event-subscription-input
+- name: EventSubscription
+  property_count: 3
+  slug: tm-forum-event-subscription
 - name: ExportJob_FVO
   property_count: 9
   slug: tm-forum-exportjob-fvo
@@ -1311,6 +1494,15 @@ json_schemas:
 - name: FaxContactMedium
   property_count: 1
   slug: tm-forum-faxcontactmedium
+- name: FinancialAccount_Create
+  property_count: 14
+  slug: tm-forum-financial-account-create
+- name: FinancialAccount
+  property_count: 16
+  slug: tm-forum-financial-account
+- name: FinancialAccount_Update
+  property_count: 13
+  slug: tm-forum-financial-account-update
 - name: FloatArrayCharacteristic_FVO
   property_count: 1
   slug: tm-forum-floatarraycharacteristic-fvo
@@ -1857,6 +2049,15 @@ json_schemas:
 - name: OtherNameOrganization
   property_count: 4
   slug: tm-forum-othernameorganization
+- name: PartyAccount_Create
+  property_count: 19
+  slug: tm-forum-party-account-create
+- name: PartyAccount
+  property_count: 21
+  slug: tm-forum-party-account
+- name: PartyAccount_Update
+  property_count: 18
+  slug: tm-forum-party-account-update
 - name: Party_FVO
   property_count: 6
   slug: tm-forum-party-fvo
@@ -2472,6 +2673,15 @@ json_schemas:
 - name: Quantity
   property_count: 2
   slug: tm-forum-quantity
+- name: Quote_Create
+  property_count: 19
+  slug: tm-forum-quote-create
+- name: Quote
+  property_count: 26
+  slug: tm-forum-quote
+- name: Quote_Update
+  property_count: 23
+  slug: tm-forum-quote-update
 - name: QuoteItemRef_FVO
   property_count: 4
   slug: tm-forum-quoteitemref-fvo
@@ -2544,6 +2754,42 @@ json_schemas:
 - name: RelatedPlaceRefOrValue
   property_count: 2
   slug: tm-forum-relatedplacereforvalue
+- name: ResourceCandidate_Create
+  property_count: 11
+  slug: tm-forum-resource-candidate-create
+- name: ResourceCandidate
+  property_count: 13
+  slug: tm-forum-resource-candidate
+- name: ResourceCandidate_Update
+  property_count: 11
+  slug: tm-forum-resource-candidate-update
+- name: ResourceCatalog_Create
+  property_count: 11
+  slug: tm-forum-resource-catalog-create
+- name: ResourceCatalog
+  property_count: 13
+  slug: tm-forum-resource-catalog
+- name: ResourceCatalog_Update
+  property_count: 11
+  slug: tm-forum-resource-catalog-update
+- name: ResourceCategory_Create
+  property_count: 14
+  slug: tm-forum-resource-category-create
+- name: ResourceCategory
+  property_count: 16
+  slug: tm-forum-resource-category
+- name: ResourceCategory_Update
+  property_count: 14
+  slug: tm-forum-resource-category-update
+- name: ResourceSpecification_Create
+  property_count: 17
+  slug: tm-forum-resource-specification-create
+- name: ResourceSpecification
+  property_count: 19
+  slug: tm-forum-resource-specification
+- name: ResourceSpecification_Update
+  property_count: 17
+  slug: tm-forum-resource-specification-update
 - name: ResourceCandidateRef_FVO
   property_count: 1
   slug: tm-forum-resourcecandidateref-fvo
@@ -2571,6 +2817,45 @@ json_schemas:
 - name: ResourceSpecificationRef
   property_count: 1
   slug: tm-forum-resourcespecificationref
+- name: ServiceCandidate_Create
+  property_count: 11
+  slug: tm-forum-service-candidate-create
+- name: ServiceCandidate
+  property_count: 13
+  slug: tm-forum-service-candidate
+- name: ServiceCandidate_Update
+  property_count: 10
+  slug: tm-forum-service-candidate-update
+- name: ServiceCatalog_Create
+  property_count: 11
+  slug: tm-forum-service-catalog-create
+- name: ServiceCatalog
+  property_count: 13
+  slug: tm-forum-service-catalog
+- name: ServiceCatalog_Update
+  property_count: 10
+  slug: tm-forum-service-catalog-update
+- name: ServiceCategory_Create
+  property_count: 13
+  slug: tm-forum-service-category-create
+- name: ServiceCategory
+  property_count: 15
+  slug: tm-forum-service-category
+- name: ServiceCategory_Update
+  property_count: 12
+  slug: tm-forum-service-category-update
+- name: ServiceOrder
+  property_count: 27
+  slug: tm-forum-service-order
+- name: ServiceSpecification_Create
+  property_count: 20
+  slug: tm-forum-service-specification-create
+- name: ServiceSpecification
+  property_count: 22
+  slug: tm-forum-service-specification
+- name: ServiceSpecification_Update
+  property_count: 19
+  slug: tm-forum-service-specification-update
 - name: ServiceCandidateRef_FVO
   property_count: 1
   slug: tm-forum-servicecandidateref-fvo
@@ -2598,6 +2883,15 @@ json_schemas:
 - name: ServiceSpecificationRef
   property_count: 1
   slug: tm-forum-servicespecificationref
+- name: SettlementAccount_Create
+  property_count: 19
+  slug: tm-forum-settlement-account-create
+- name: SettlementAccount
+  property_count: 21
+  slug: tm-forum-settlement-account
+- name: SettlementAccount_Update
+  property_count: 18
+  slug: tm-forum-settlement-account-update
 - name: Skill
   property_count: 5
   slug: tm-forum-skill
@@ -4955,6 +5249,10 @@ json_structures:
   property_count: 2
   slug: tmf637-product-inventory-time-period-structure
 jsonld:
+- class_count: 120
+  name: Tm Forum Context
+  property_count: 154
+  slug: tm-forum-context
 - class_count: 9
   name: Tm Forum Tmf620 Product Context
   property_count: 110
@@ -4987,15 +5285,15 @@ network: true
 overview: 'TM Forum publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Agreement API, Agreement Specification API, Bill Format API, and 35 more. Tagged areas include Telecommunications, BSS, OSS, Open APIs, and Standards.
 
 
-  The TM Forum catalog on APIs.io includes 6 JSON-LD contexts and 2 Spectral governance rulesets.
+  The TM Forum catalog on APIs.io includes 7 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  TM Forum''s developer surface includes documentation, developer portal, engineering blog, and 13 more developer resources.'
+  TM Forum''s developer surface includes documentation, developer portal, engineering blog, and 32 more developer resources.'
 plans:
 - name: TM Forum Plans Pricing
   plan_count: 1
   slug: tm-forum-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: TM Forum Rate Limits
@@ -5013,6 +5311,18 @@ rules:
     warn: 3
   slug: tm-forum-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: TM Forum API Rules
+  rule_count: 50
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 2
+    warn: 8
+  slug: tm-forum-rules
+- authorship: generated
   effective_rule_count: 79
   extends:
   - spectral:oas
@@ -5026,65 +5336,76 @@ rules:
   slug: tm-forum-spectral-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 31.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.43
+      contribution: -2.18
       facet: regulatory
       mean: 20.4
-      score: 4.2
+      score: 5.9
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 31.31
+    base: 34.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.96
+    uncapped: 31.22
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 59.0
+    artifact_dirs: 34
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.0
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 4.3
-    contract_governance: 27.3
-    contract_quality: 57.0
-    developer_ergonomics: 27.2
+    contract_governance: 31.8
+    contract_quality: 64.0
+    developer_ergonomics: 29.7
     discoverability: 62.5
     operational_transparency: 9.5
-  previous_composite: 29.8
+  previous_composite: 31.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 38
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 4.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/tm-forum/tm-forum-2026-06-20T195425.png
 security:
 - kind: domain-security
   name: TM Forum Domain Security
   slug: tm-forum-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 3
+skills:
+- name: tm-forum-customer-lifecycle
+  slug: tm-forum-customer-lifecycle
+- name: tm-forum-events-subscription
+  slug: tm-forum-events-subscription
+- name: tm-forum-settlement-account-lifecycle
+  slug: tm-forum-settlement-account-lifecycle
 slug: tm-forum
 tags:
 - Telecommunications

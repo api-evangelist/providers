@@ -15,13 +15,13 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: negotiable
+    agentic_commerce: self
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: documented
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-12-12'
+  score: 31.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -203,7 +207,7 @@ apis:
     question: How do I delete a workout I no longer need?
   phrasing_ops: 5
   slug: wahoo-workouts-api
-artifact_total: 33
+artifact_total: 38
 asyncapis:
 - description: Wahoo Cloud delivers `workout_summary` webhook events to a callback URL registered against a developer application. Webhooks require the `offline_data` OAuth scope. Failed deliveries (non-200) are ret
   name: Wahoo Cloud Webhooks
@@ -237,9 +241,101 @@ collections:
   name: Wahoo Cloud Permissions Workouts API
   slug: open-wahoo-workouts-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/wahoo/llms/wahoo-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/wahoo-llms.txt
+- group: design
+  href: https://artifacts.apis.io/wahoo/rules/wahoo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wahoo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wahoo/rules/wahoo-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wahoo-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wahoo/rules/wahoo-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wahoo-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/wahoo/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/wahoo/asyncapi/wahoo-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/wahoo-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/wahoo/data-model/wahoo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/wahoo-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/wahoo/conformance/wahoo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/wahoo-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/wahoo/overlays/wahoo-permissions-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/wahoo-permissions-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/wahoo/well-known/wahoo-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wahoo-developers-security.txt
+- group: auth
+  href: https://artifacts.apis.io/wahoo/well-known/wahoo-api-wahooligan-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wahoo-api-wahooligan-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/wahoo/well-known/wahoo-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wahoo-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/wahoo/well-known/wahoo-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wahoo-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/wahoo/hosts/wahoo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wahoo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/wahoo/integrations/wahoo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/wahoo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/wahoo/vendors/wahoo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wahoo-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.wahoofitness.com/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.wahoofitness.com/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://www.wahoofitness.com/customer/account/login
 - group: other
   href: https://artifacts.apis.io/wahoo/capabilities/wahoo-capability-edges.yml
-  title: ''
+  title: Wahoo Fitness Business Capability Map
   type: CapabilityMap
   url: capabilities/wahoo-capability-edges.yml
 - group: commercial
@@ -296,10 +392,6 @@ common:
   title: ''
   type: Support
   url: https://support.wahoofitness.com/
-- group: learn
-  title: ''
-  type: TrainingApp
-  url: https://www.wahoofitness.com/devices/training-app
 - group: other
   title: ''
   type: WahooX
@@ -344,6 +436,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/wahoo-data-license.yml
+coverage:
+  checked: '2026-12-13'
+  detail: Developer portal pages are rendered via JavaScript, preventing machine-readable spec extraction.
+  evidence:
+  - status: 200
+    url: https://developers.wahooligan.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
 description: 'Wahoo Fitness is an Atlanta, Georgia endurance-training hardware and software company building cycling and run-training products: the ELEMNT family of GPS bike computers (ACE, ROAM, BOLT), the KICKR family of smart trainers and bikes (KICKR BIKE PRO/SHIFT, KICKR MOVE, KICKR CORE, KICKR ROLLR, KICKR RUN treadmill), TICKR and TRACKR heart-rate monitors and sensors (including TRACKR RADAR rear-facing radar), and SPEEDPLAY road and power pedals. Wahoo publishes a public Cloud API at api.wahooligan.com that allows third-party applications to authenticate Wahoo users via OAuth 2.0 and read/write user profiles, workouts, workout summaries, FIT-file uploads, structured workout plans, GPS routes, and cycling power zones. The Cloud API delivers workout_summary webhook events when the offline_data scope is granted. Companion AppleHealth / native iOS and Android APIs round out the developer surface; access is gated by the Wahoo API Agreement and an app-approval workflow that promotes integrations
   from sandbox to production.'
@@ -375,15 +475,15 @@ network: true
 overview: 'Wahoo Fitness publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Permissions API, Plans API, Power Zones API, and 7 more. Tagged areas include Fitness, Cycling, Endurance Training, Bike Computers, and Smart Trainers.
 
 
-  The Wahoo Fitness catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Wahoo Fitness catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Wahoo Fitness'' developer surface includes authentication, API reference, GitHub presence, support, engineering blog, YouTube channel, and 18 more developer resources.'
+  Wahoo Fitness'' developer surface includes authentication, API reference, GitHub presence, support, engineering blog, YouTube channel, and 36 more developer resources.'
 plans:
 - name: Wahoo Fitness Plans Pricing
   plan_count: 2
   slug: wahoo-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 6
   name: Wahoo Fitness Rate Limits
@@ -412,6 +512,18 @@ rules:
     info: 1
     warn: 4
   slug: wahoo-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Wahoo Fitness API Rules
+  rule_count: 69
+  severity_counts:
+    error: 66
+    hint: 0
+    info: 1
+    warn: 2
+  slug: wahoo-rules
 scopes:
 - name: Wahoo Fitness Scopes
   scope_count: 12
@@ -419,59 +531,62 @@ scopes:
   summary_line: 12 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.4
+  composite: 49.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.95
+      contribution: 2.4
       facet: regulatory
       mean: 13.2
-      score: 26.2
+      score: 29.2
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 42.38
+    base: 48.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.41
+    uncapped: 49.7
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 42
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 3.3
   facets:
-    access_clarity: 34.0
-    contract_governance: 27.3
+    access_clarity: 42.6
+    contract_governance: 31.8
     contract_quality: 67.6
-    developer_ergonomics: 38.4
-    discoverability: 57.1
-    operational_transparency: 15.5
-  previous_composite: 46.6
+    developer_ergonomics: 40.1
+    discoverability: 75.0
+    operational_transparency: 25.0
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 26.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/wahoo/wahoo-2026-06-20T201201.png
 security:
 - kind: authentication
@@ -482,6 +597,16 @@ security:
   name: Wahoo Fitness Domain Security
   slug: wahoo-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: wahoo-create-and-retrieve-plan
+  slug: wahoo-create-and-retrieve-plan
+- name: wahoo-manage-route
+  slug: wahoo-manage-route
+- name: wahoo-workout-file-upload
+  slug: wahoo-workout-file-upload
+- name: wahoo-workout-management
+  slug: wahoo-workout-management
 slug: wahoo
 tags:
 - Fitness

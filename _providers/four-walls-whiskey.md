@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: GraphQL API for Four Walls Whiskey providing product and brand data.
@@ -120,23 +124,23 @@ overview: 'Four Walls Whiskey is listed with 1 API on the [APIs.io](https://apis
 
 
   Four Walls Whiskey''s developer surface includes engineering blog, documentation, support, and 10 more developer resources.'
-random_paper: 5
+random_paper: 13
 score:
   band: emerging
   composite: 14.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.19
+      contribution: -1.13
       facet: regulatory
       mean: 19.5
-      score: 11.6
+      score: 12.0
       weight: 0.15
     base: 15.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.27
+    uncapped: 14.33
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -171,9 +175,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 11.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -184,7 +188,7 @@ security:
 - kind: domain-security
   name: Four Walls Whiskey Domain Security
   slug: four-walls-whiskey-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: four-walls-whiskey
 tags:
 - Whiskey

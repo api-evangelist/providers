@@ -24,7 +24,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
     dry_run_mode: na
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.8
-  scored_at: '2026-12-12'
+  score: 60.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -92,7 +96,7 @@ artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/leakdata-io/capabilities/leakdata-io-capability-edges.yml
-  title: ''
+  title: LeakData Business Capability Map
   type: CapabilityMap
   url: capabilities/leakdata-io-capability-edges.yml
 - group: commercial
@@ -209,7 +213,7 @@ common:
   type: PrivacyPolicy
   url: https://leakdata.io/privacy
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://leakdata.io/.well-known/agent-skills/index.json
 created: '2026-11-15'
@@ -256,7 +260,7 @@ plans:
 - name: LeakData Plans Pricing
   plan_count: 4
   slug: leakdata-io-plans-pricing
-random_paper: 20
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -272,26 +276,26 @@ rules:
   slug: leakdata-io-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     base: 47.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.89
+    uncapped: 50.13
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -299,7 +303,7 @@ score:
     developer_ergonomics: 29.5
     discoverability: 78.3
     operational_transparency: 9.5
-  previous_composite: 48.8
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -315,9 +319,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

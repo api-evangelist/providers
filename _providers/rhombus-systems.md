@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 66.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: wss://ws.rhombussystems.com:8443/websocket
@@ -58,6 +62,32 @@ apis:
   baseurl_source: declared
   description: The Access Control Integrations Webservice API from Rhombus Systems — 101 operation(s) for access control integrations webservice.
   name: Rhombus Systems Access Control Integrations Webservice API
+  phrasing_intents:
+  - id: connectHoneywellElements
+    intent: Connect Honeywell Elements access control
+    question: How do I connect my Honeywell Elements access control system to Rhombus?
+  - id: connectHoneywellNetBox
+    intent: Activate Honeywell NetBox access control
+    question: How do I activate the Honeywell NetBox integration for my doors?
+  - id: createOrUpdateHoneywellNetBoxIntegration
+    intent: Create or update the on-prem NetBox integration
+    question: How does the on-prem NetBox connector activate its integration?
+  - id: createOrUpdateHoneywellOnGuardIntegration
+    intent: Create or update the Honeywell OnGuard integration
+    question: How do I activate Honeywell OnGuard access control from the OnGuard side?
+  - id: deleteAmtIntegration
+    intent: Delete the AMT badge integration
+    question: How do I delete the AMT badge integration from Rhombus?
+  - id: deleteAvigilonAltaIntegrationV2
+    intent: Delete the Avigilon Alta badge integration (V2)
+    question: How do I delete the Avigilon Alta badge integration with the V2 endpoint?
+  - id: deleteBoulevardIntegration
+    intent: Delete the Boulevard integration
+    question: Can I delete my Boulevard integration settings?
+  - id: deleteBrivoIntegration
+    intent: Delete the Brivo badge integration
+    question: How do I delete a Brivo badge integration?
+  phrasing_ops: 101
   slug: rhombus-systems-access-control-integrations-webservice-api
 - baseURL: https://api2.rhombussystems.com/api
   baseurl_source: declared
@@ -727,6 +757,32 @@ apis:
   baseurl_source: declared
   description: The Incident Management Integrations Webservice API from Rhombus Systems — 34 operation(s) for incident management integrations webservice.
   name: Rhombus Systems Incident Management Integrations Webservice API
+  phrasing_intents:
+  - id: deleteDiceIntegration
+    intent: Delete a Dice integration
+    question: How do I stop Dice from being used with my incidents?
+  - id: deleteEmailIntegration
+    intent: Delete an email alert integration
+    question: Can I stop email alerts going out to our inbox?
+  - id: deleteInformacastIntegration
+    intent: Delete an Informacast integration
+    question: How do I stop Informacast from being triggered by my incidents?
+  - id: deleteLumeoIntegration
+    intent: Delete a Lumeo integration
+    question: How do I stop Lumeo from getting incident alerts?
+  - id: deleteMattermostIntegration
+    intent: Delete a Mattermost alert integration
+    question: Can I stop Mattermost from receiving incident alerts?
+  - id: deleteMicrosoftTeamsIntegrationV2
+    intent: Delete the Microsoft Teams v2 alert integration
+    question: Can I delete the v2 Microsoft Teams alert integration?
+  - id: deleteMicrosoftTeamsUser
+    intent: Delete a Microsoft Teams user's configuration
+    question: How do I remove the configuration for a Microsoft Teams user?
+  - id: deleteOpenAIIntegration
+    intent: Delete an OpenAI integration
+    question: How do I stop OpenAI from being used with my incidents?
+  phrasing_ops: 34
   slug: rhombus-systems-incident-management-integrations-webservice-api
 - baseURL: https://api2.rhombussystems.com/api
   baseurl_source: declared
@@ -1610,7 +1666,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/rhombus-systems/capabilities/rhombus-systems-capability-edges.yml
-  title: ''
+  title: Rhombus Systems Business Capability Map
   type: CapabilityMap
   url: capabilities/rhombus-systems-capability-edges.yml
 - group: other
@@ -1830,15 +1886,15 @@ common:
   type: Attestations
   url: compliance/rhombus-systems-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/rhombussystems/claude-code-plugins
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.rhombus.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://rhombus.com/.well-known/agent-skills/index.json
 created: '2026-08-26'
@@ -1873,7 +1929,7 @@ plans:
 - name: Rhombus Systems Plans Pricing
   plan_count: 12
   slug: rhombus-systems-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Rhombus Systems Rate Limits
@@ -1893,14 +1949,14 @@ rules:
   slug: rhombus-systems-rules
 score:
   band: strong
-  composite: 63.6
+  composite: 63.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1910,7 +1966,7 @@ score:
       weight: 0.1
     base: 58.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.65
+    uncapped: 63.85
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -1918,7 +1974,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: 0.3
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
@@ -1926,7 +1982,7 @@ score:
     developer_ergonomics: 37.2
     discoverability: 75.0
     operational_transparency: 50.0
-  previous_composite: 68.1
+  previous_composite: 63.6
   provenance:
     conformance: first-party
     contracts:
@@ -1941,9 +1997,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

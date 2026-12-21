@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.5
-  scored_at: '2026-12-12'
+  score: 62.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 586
   human_in_the_loop: 16
@@ -558,7 +562,7 @@ common:
   url: plans/infobip-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/infobip/capabilities/infobip-capability-edges.yml
-  title: ''
+  title: Infobip Business Capability Map
   type: CapabilityMap
   url: capabilities/infobip-capability-edges.yml
 - group: other
@@ -1028,42 +1032,42 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-send-sms-and-confirm-delivery.md
-  title: ''
+  title: Send an SMS and confirm delivery
   type: AgentSkill
   url: skills/infobip-send-sms-and-confirm-delivery.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-send-whatsapp-template-message.md
-  title: ''
+  title: Send a WhatsApp template message and handle the session
   type: AgentSkill
   url: skills/infobip-send-whatsapp-template-message.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-two-factor-authentication.md
-  title: ''
+  title: Run a 2FA PIN verification flow
   type: AgentSkill
   url: skills/infobip-two-factor-authentication.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-verify-identity-with-network-apis.md
-  title: ''
+  title: Verify identity with CAMARA network APIs
   type: AgentSkill
   url: skills/infobip-verify-identity-with-network-apis.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-send-email-and-manage-deliverability.md
-  title: ''
+  title: Send email and manage deliverability
   type: AgentSkill
   url: skills/infobip-send-email-and-manage-deliverability.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-manage-people-profiles.md
-  title: ''
+  title: Manage customer profiles in People
   type: AgentSkill
   url: skills/infobip-manage-people-profiles.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-provision-numbers-and-webhooks.md
-  title: ''
+  title: Provision a number and wire up its webhooks
   type: AgentSkill
   url: skills/infobip-provision-numbers-and-webhooks.md
 - group: agent
   href: https://artifacts.apis.io/infobip/skills/infobip-omnichannel-send-with-failover.md
-  title: ''
+  title: Send omnichannel with failover
   type: AgentSkill
   url: skills/infobip-omnichannel-send-with-failover.md
 - group: start
@@ -1144,19 +1148,19 @@ common:
   type: DataLicense
   url: data-license/infobip-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/infobip/agentic-development-workflow
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/infobip-community/demystifying-evals-talk
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://infobip.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.infobip.com/.well-known/agent-skills/index.json
 created: '2026-07-25'
@@ -1291,7 +1295,7 @@ plans:
 - name: Infobip Plans Pricing
   plan_count: 4
   slug: infobip-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 37
   name: Infobip Rate Limits
@@ -1316,14 +1320,14 @@ scopes:
   summary_line: 159 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 87.1
+  composite: 86.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 7.82
+      contribution: 6.89
       facet: regulatory
       mean: 20.4
-      score: 72.5
+      score: 66.3
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1333,7 +1337,7 @@ score:
       weight: 0.1
     base: 73.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 87.07
+    uncapped: 86.14
   coverage:
     artifact_dirs: 48
     catalog_earned: 83.8
@@ -1341,7 +1345,7 @@ score:
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -1.0
   facets:
     access_clarity: 97.9
     contract_governance: 35.6
@@ -1357,7 +1361,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 87.4
+  previous_composite: 87.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1377,9 +1381,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 72.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 66.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

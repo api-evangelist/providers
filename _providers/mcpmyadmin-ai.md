@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: OrionBI provides an OAuth‑protected Model Context Protocol (MCP) server for AI clients to access databases, data sets, and GitHub with audit trails. The docs describe connecting via a custom remote MC
@@ -105,21 +109,21 @@ overview: 'OrionBI is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   OrionBI''s developer surface includes documentation and 7 more developer resources.'
-random_paper: 2
+random_paper: 38
 score:
   band: emerging
   composite: 13.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.3
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 14.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.65
+    uncapped: 13.71
   coverage:
     artifact_dirs: 9
     catalog_earned: 37.0
@@ -143,9 +147,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,23 +32,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-12-12'
+  score: 55.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -391,7 +395,7 @@ apis:
     question: Has my cross-chain buy or sweep transaction gone through?
   phrasing_ops: 1
   slug: opensea-transaction-endpoints-api
-artifact_total: 412
+artifact_total: 413
 collections:
 - collection_type: open
   name: OpenSea Account Endpoints API
@@ -442,6 +446,20 @@ collections:
   name: OpenSea Account Endpoints Transaction Endpoints API
   slug: open-opensea-transaction-endpoints-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/opensea/mcp/opensea-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/opensea-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/opensea/packages/opensea-packages.yml
+  title: ''
+  type: Packages
+  url: packages/opensea-packages.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.opensea.io/changelog
 - group: design
   href: https://artifacts.apis.io/opensea/rules/opensea-rules.yml
   title: ''
@@ -549,7 +567,7 @@ common:
   url: https://www.postman.com/kinlaneapi/opensea/overview
 - group: other
   href: https://artifacts.apis.io/opensea/capabilities/opensea-capability-edges.yml
-  title: ''
+  title: OpenSea Business Capability Map
   type: CapabilityMap
   url: capabilities/opensea-capability-edges.yml
 - group: company
@@ -558,7 +576,7 @@ common:
   url: https://www.opensea.io/
 - group: other
   href: https://artifacts.apis.io/opensea/a2a/opensea-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/opensea-a2a.yml
 - group: agent
@@ -661,18 +679,6 @@ common:
   title: ''
   type: DataLicense
   url: data-license/opensea-data-license.yml
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/projectopensea/opensea-skill
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/projectopensea/tool-sdk
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://opensea.io/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: OpenSea is the world's largest NFT marketplace, offering a REST API for querying NFT collections, listings, offers, orders, and events, and for managing programmatic NFT trading across 27+ blockchain chains including Ethereum, Polygon, Base, Solana, Arbitrum, and more.
 examples:
@@ -1785,6 +1791,10 @@ jsonld:
   property_count: 0
   slug: opensea
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.opensea.io over HTTP; 1 tool listed.
+  name: OpenSea Data API
+  slug: opensea-data-api
 modified: '2026-06-13'
 name: OpenSea
 nav: Providers
@@ -1795,12 +1805,12 @@ overview: 'OpenSea publishes 1 API contract, indexed on the [APIs.io](https://ap
   The OpenSea catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  OpenSea''s developer surface includes CLI, getting-started guide, API reference, authentication, support, engineering blog, and 44 more developer resources.'
+  OpenSea''s developer surface includes changelog, CLI, getting-started guide, API reference, authentication, support, engineering blog, and 43 more developer resources.'
 plans:
 - name: OpenSea Plans
   plan_count: 2
   slug: opensea-plans
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: OpenSea Rate Limits
@@ -1831,14 +1841,14 @@ rules:
   slug: opensea-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.05
+      contribution: 2.1
       facet: regulatory
       mean: 20.6
-      score: 34.3
+      score: 34.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1846,25 +1856,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.29
+    base: 58.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.64
+    uncapped: 59.75
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 67.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.8
+  delta: 2.1
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 73.5
+    contract_quality: 73.9
     developer_ergonomics: 75.0
-    discoverability: 83.9
-    operational_transparency: 35.7
-  previous_composite: 44.8
+    discoverability: 85.0
+    operational_transparency: 50.0
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1873,17 +1883,17 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 16
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 34.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

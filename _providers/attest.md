@@ -13,38 +13,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: platform
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-12-12'
+  score: 49.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.askattest.com
@@ -206,7 +211,7 @@ plans:
 - name: Attest Plans Pricing
   plan_count: 4
   slug: attest-plans-pricing
-random_paper: 17
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -222,18 +227,18 @@ rules:
   slug: attest-rules
 score:
   band: thin
-  composite: 37.7
+  composite: 37.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.28
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 23.6
       weight: 0.15
     base: 36.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.73
+    uncapped: 37.86
   coverage:
     artifact_dirs: 18
     catalog_earned: 53.5
@@ -241,7 +246,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.2
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
@@ -249,7 +254,7 @@ score:
     developer_ergonomics: 47.7
     discoverability: 86.7
     operational_transparency: 9.5
-  previous_composite: 39.6
+  previous_composite: 37.7
   provenance:
     conformance: derived
     contracts:
@@ -263,9 +268,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -264,7 +268,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/vectara/capabilities/vectara-capability-edges.yml
-  title: ''
+  title: Vectara Business Capability Map
   type: CapabilityMap
   url: capabilities/vectara-capability-edges.yml
 - group: build
@@ -313,75 +317,75 @@ common:
   type: OpenAPI
   url: https://docs.vectara.com/vectara-oas-v2.yaml
 - group: build
-  title: ''
+  title: Vectara Python SDK
   type: SDKs
   url: https://github.com/vectara/python-sdk
 - group: build
-  title: ''
+  title: Vectara TypeScript SDK
   type: SDKs
   url: https://github.com/vectara/typescript-sdk
 - group: build
-  title: ''
+  title: Vectara Agentic (Python)
   type: SDKs
   url: https://github.com/vectara/py-vectara-agentic
 - group: build
-  title: ''
+  title: LangChain Vectara
   type: SDKs
   url: https://github.com/vectara/langchain-vectara
 - group: build
-  title: ''
+  title: Vectara MCP Server
   type: Tools
   url: https://github.com/vectara/vectara-mcp
 - group: build
-  title: ''
+  title: Vectara Ingest
   type: Tools
   url: https://github.com/vectara/vectara-ingest
 - group: build
-  title: ''
+  title: Vectara UI
   type: Tools
   url: https://github.com/vectara/vectara-ui
 - group: build
-  title: ''
+  title: React Search Widget
   type: Tools
   url: https://github.com/vectara/react-search
 - group: build
-  title: ''
+  title: React Chatbot Widget
   type: Tools
   url: https://github.com/vectara/react-chatbot
 - group: build
-  title: ''
+  title: Stream Query Client
   type: Tools
   url: https://github.com/vectara/stream-query-client
 - group: build
-  title: ''
+  title: Create UI Generator
   type: Tools
   url: https://github.com/vectara/create-ui
 - group: build
-  title: ''
+  title: Vectara Answer Reference App
   type: Tools
   url: https://github.com/vectara/vectara-answer
 - group: build
-  title: ''
+  title: Open RAG Evaluation
   type: Tools
   url: https://github.com/vectara/open-rag-eval
 - group: build
-  title: ''
+  title: Hallucination Leaderboard (HHEM)
   type: Tools
   url: https://github.com/vectara/hallucination-leaderboard
 - group: build
-  title: ''
+  title: Vectara Agent Skills
   type: Tools
   url: https://github.com/vectara/agent-skills
 - group: build
-  title: ''
+  title: Getting Started Examples
   type: Examples
   url: https://github.com/vectara/getting-started
 - group: build
-  title: ''
+  title: Example Notebooks
   type: Examples
   url: https://github.com/vectara/example-notebooks
 - group: build
-  title: ''
+  title: Design Patterns
   type: Examples
   url: https://github.com/vectara/design-patterns
 - group: build
@@ -420,6 +424,10 @@ common:
   title: ''
   type: ChangeLog
   url: https://docs.vectara.com/docs/release-notes
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.vectara.com/docs/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -526,7 +534,7 @@ overview: 'Vectara publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Vectara catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Vectara''s developer surface includes authentication, documentation, tooling, code examples, GitHub presence, engineering blog, pricing, and 41 more developer resources.'
+  Vectara''s developer surface includes authentication, documentation, tooling, code examples, GitHub presence, engineering blog, pricing, and 42 more developer resources.'
 plans:
 - name: Vectara Plans Pricing
   plan_count: 4
@@ -534,7 +542,7 @@ plans:
 - name: Vectara Price Estimates
   plan_count: 0
   slug: vectara-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Vectara Rate Limits
@@ -570,14 +578,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.5
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.95
+      contribution: 2.18
       facet: regulatory
       mean: 17.9
-      score: 30.9
+      score: 32.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -587,7 +595,7 @@ score:
       weight: 0.1
     base: 56.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.48
+    uncapped: 57.7
   coverage:
     artifact_dirs: 33
     catalog_earned: 80.0
@@ -595,7 +603,7 @@ score:
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 27.3
@@ -610,7 +618,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.3
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     contracts:
@@ -623,9 +631,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 30.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

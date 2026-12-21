@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -163,7 +167,7 @@ common:
   url: finops/secure-code-warrior-finops.yml
 - group: other
   href: https://artifacts.apis.io/secure-code-warrior/capabilities/secure-code-warrior-capability-edges.yml
-  title: ''
+  title: Secure Code Warrior Business Capability Map
   type: CapabilityMap
   url: capabilities/secure-code-warrior-capability-edges.yml
 - group: agent
@@ -187,31 +191,31 @@ common:
   type: Authentication
   url: authentication/secure-code-warrior-authentication.yml
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.securecodewarrior.com
 - group: docs
-  title: ''
+  title: Portal API Documentation
   type: Documentation
   url: https://portal-api.securecodewarrior.com/api/docs/v2/
 - group: docs
-  title: ''
+  title: Help Center API Section
   type: Documentation
   url: https://help.securecodewarrior.com/hc/en-us/sections/360006026452-API
 - group: docs
-  title: ''
+  title: Direct Linking API
   type: Documentation
   url: https://help.securecodewarrior.com/hc/en-us/articles/900005309583-Direct-Linking-API-Documentation
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/SecureCodeWarrior
 - group: build
-  title: ''
+  title: GitHub App
   type: GitHubApp
   url: https://github.com/marketplace/secure-code-warrior-for-github
 - group: start
-  title: ''
+  title: How to Enable API Access
   type: GettingStarted
   url: https://help.securecodewarrior.com/hc/en-us/articles/360036036512-How-to-enable-API-access
 - group: docs
@@ -244,6 +248,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/secure-code-warrior-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.securecodewarrior.com/product/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -296,12 +304,12 @@ overview: 'Secure Code Warrior publishes 1 API contract, indexed on the [APIs.io
   The Secure Code Warrior catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Secure Code Warrior''s developer surface includes authentication, documentation, getting-started guide, code examples, engineering blog, and 19 more developer resources.'
+  Secure Code Warrior''s developer surface includes authentication, documentation, getting-started guide, code examples, engineering blog, and 20 more developer resources.'
 plans:
 - name: Secure Code Warrior Plans Pricing
   plan_count: 3
   slug: secure-code-warrior-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Secure Code Warrior Rate Limits
@@ -332,14 +340,14 @@ rules:
   slug: secure-code-warrior-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.4
+      contribution: 0.3
       facet: regulatory
       mean: 18.4
-      score: 15.7
+      score: 20.4
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -349,7 +357,7 @@ score:
       weight: 0.1
     base: 38.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.73
+    uncapped: 40.43
   coverage:
     artifact_dirs: 26
     catalog_earned: 55.0
@@ -357,7 +365,7 @@ score:
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.7
   facets:
     access_clarity: 17.0
     contract_governance: 27.3
@@ -365,7 +373,7 @@ score:
     developer_ergonomics: 34.9
     discoverability: 64.3
     operational_transparency: 11.9
-  previous_composite: 39.9
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     contracts:
@@ -378,9 +386,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

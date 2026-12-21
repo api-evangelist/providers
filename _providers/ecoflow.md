@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -71,7 +75,7 @@ apis:
   description: Read device property (quota) values and send device function commands
   name: EcoFlow Quota API
   slug: ecoflow-quota-api
-artifact_total: 22
+artifact_total: 23
 asyncapis:
 - description: 'Real-time streaming and command channel for the EcoFlow IoT Open Platform. After obtaining a certificate from the HTTP `getMqttCertification` endpoint, a developer connects to the EcoFlow MQTT broker '
   name: EcoFlow IoT Open Platform MQTT API
@@ -225,9 +229,11 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 coverage:
-  checked: '2026-12-09'
-  detail: Developer portal pages return HTML shells with no machine-readable specs, preventing contract extraction.
+  checked: '2026-12-12'
+  detail: GraphQL endpoint returned JSON but schema belongs to Shopify, not EcoFlow, indicating no owned contract; developer portal pages return HTML shells with no machine-readable specs.
   evidence:
+  - status: 200
+    url: https://us.ecoflow.com:443/api/graphql
   - status: 200
     url: https://developer.ecoflow.com/asyncapi.yaml
   reason: js-rendered-docs
@@ -271,7 +277,7 @@ overview: 'EcoFlow publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   EcoFlow''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 24 more developer resources.'
-random_paper: 23
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -287,14 +293,14 @@ rules:
   slug: ecoflow-rules
 score:
   band: thin
-  composite: 35.5
+  composite: 35.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 0.53
       facet: regulatory
       mean: 13.2
-      score: 15.6
+      score: 16.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -304,15 +310,15 @@ score:
       weight: 0.1
     base: 35.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.48
+    uncapped: 35.64
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 32
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.0
+  delta: 0.1
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
@@ -320,7 +326,7 @@ score:
     developer_ergonomics: 20.2
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 26.5
+  previous_composite: 35.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -336,10 +342,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 16.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -353,12 +359,14 @@ security:
   name: EcoFlow Domain Security
   slug: ecoflow-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
-skill_count: 4
+skill_count: 5
 skills:
 - name: turn-an-ecoflow-device-ac-output-on-or-off
   slug: ecoflow-control-ac-output
 - name: list-devices
   slug: ecoflow-list-devices
+- name: list-devices
+  slug: ecoflow-list_devices
 - name: read-ecoflow-device-status
   slug: ecoflow-read-device-status
 - name: stream-ecoflow-device-telemetry-over-mqtt

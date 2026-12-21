@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -178,7 +182,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/6sense/capabilities/6sense-capability-edges.yml
-  title: ''
+  title: 6sense Business Capability Map
   type: CapabilityMap
   url: capabilities/6sense-capability-edges.yml
 - group: start
@@ -223,27 +227,27 @@ common:
   type: Website
   url: https://6sense.com
 - group: docs
-  title: ''
+  title: Revenue AI Platform
   type: Documentation
   url: https://6sense.com/platform
 - group: start
-  title: ''
+  title: 6sense API Portal
   type: Portal
   url: https://api.6sense.com/docs/
 - group: docs
-  title: ''
+  title: API Overview
   type: Documentation
   url: https://support.6sense.com/docs/6sense-api-overview
 - group: operate
-  title: ''
+  title: Knowledge Base
   type: Support
   url: https://support.6sense.com
 - group: other
-  title: ''
+  title: Customers
   type: CaseStudies
   url: https://6sense.com/customers
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://6sense.com/blog
 - group: company
@@ -251,147 +255,147 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/6sense
 - group: build
-  title: ''
+  title: 6si GitHub Org
   type: Github
   url: https://github.com/6si
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://6sense.com/pricing
 - group: commercial
   href: https://artifacts.apis.io/6sense/plans/6sense-plans-pricing.yml
-  title: ''
+  title: API Commons Plans
   type: Plans
   url: plans/6sense-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/6sense/rate-limits/6sense-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/6sense-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/6sense/finops/6sense-finops.yml
-  title: ''
+  title: FinOps Definition
   type: FinOps
   url: finops/6sense-finops.yml
 - group: design
   href: https://artifacts.apis.io/6sense/vocabulary/6sense-vocabulary.yml
-  title: ''
+  title: Vocabulary
   type: Vocabulary
   url: vocabulary/6sense-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/6sense/json-ld/6sense-context.jsonld
-  title: ''
+  title: JSON-LD Context
   type: JSONLD
   url: json-ld/6sense-context.jsonld
 - group: agent
   href: https://artifacts.apis.io/6sense/mcp/6sense-mcp.yml
-  title: ''
+  title: 6sense MCP Server
   type: MCPServer
   url: mcp/6sense-mcp.yml
 - group: build
   href: https://artifacts.apis.io/6sense/mcp/6sense-tool-crosswalk.yml
-  title: ''
+  title: MCP to REST Tool Crosswalk
   type: ToolCrosswalk
   url: mcp/6sense-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/6sense/well-known/6sense-well-known.yml
-  title: ''
+  title: Well-Known Discovery Probe
   type: WellKnown
   url: well-known/6sense-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/6sense/scopes/6sense-scopes.yml
-  title: ''
+  title: OAuth Scopes
   type: OAuthScopes
   url: scopes/6sense-scopes.yml
 - group: agent
   href: https://artifacts.apis.io/6sense/llms/6sense-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/6sense-llms.txt
 - group: design
   href: https://artifacts.apis.io/6sense/conventions/6sense-conventions.yml
-  title: ''
+  title: API Conventions
   type: Conventions
   url: conventions/6sense-conventions.yml
 - group: design
   href: https://artifacts.apis.io/6sense/errors/6sense-problem-types.yml
-  title: ''
+  title: Error Catalog
   type: ErrorCatalog
   url: errors/6sense-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/6sense/lifecycle/6sense-lifecycle.yml
-  title: ''
+  title: API Lifecycle
   type: Lifecycle
   url: lifecycle/6sense-lifecycle.yml
 - group: operate
-  title: ''
+  title: 6sense Status
   type: StatusPage
   url: https://status.6sense.com/
 - group: operate
-  title: ''
+  title: Versioning and Deprecation Policy
   type: Deprecation
   url: https://api.6sense.com/docs/
 - group: operate
   href: https://artifacts.apis.io/6sense/changelog/6sense-changelog.yml
-  title: ''
+  title: Change Log
   type: ChangeLog
   url: changelog/6sense-changelog.yml
 - group: operate
-  title: ''
+  title: Product Release Notes
   type: ChangeLog
   url: https://support.6sense.com/docs/product-release-notes
 - group: design
   href: https://artifacts.apis.io/6sense/conformance/6sense-conformance.yml
-  title: ''
+  title: Standards Conformance
   type: Conformance
   url: conformance/6sense-conformance.yml
 - group: auth
-  title: ''
+  title: Compliance and Certifications
   type: Compliance
   url: https://trust.6sense.com/
 - group: design
   href: https://artifacts.apis.io/6sense/asyncapi/6sense-ai-email-webhooks.yml
-  title: ''
+  title: AI Email Webhooks
   type: Webhooks
   url: asyncapi/6sense-ai-email-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/6sense/skills/_index.yml
-  title: ''
+  title: Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/6sense/data-model/6sense-data-model.yml
-  title: ''
+  title: Data Model
   type: DataModel
   url: data-model/6sense-data-model.yml
 - group: design
   href: https://artifacts.apis.io/6sense/components/6sense-components.yml
-  title: ''
+  title: Embeddable Components
   type: Components
   url: components/6sense-components.yml
 - group: build
   href: https://artifacts.apis.io/6sense/packages/6sense-packages.yml
-  title: ''
+  title: Packages and SDK Survey
   type: Packages
   url: packages/6sense-packages.yml
 - group: docs
-  title: ''
+  title: 6sense API Reference
   type: APIReference
   url: https://api.6sense.com/docs/
 - group: start
-  title: ''
+  title: Credits and Tokens for APIs
   type: GettingStarted
   url: https://support.6sense.com/docs/api-credits-api-tokens
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://6sense.com/terms-of-use/
 - group: start
-  title: ''
+  title: 6sense Login
   type: Login
   url: https://login.6sense.com/
 - group: build
-  title: ''
+  title: 6si GitHub Organization
   type: GitHubOrganization
   url: https://github.com/6si
 - group: commercial
@@ -460,7 +464,7 @@ plans:
 - name: 6sense Plans Pricing
   plan_count: 4
   slug: 6sense-plans-pricing
-random_paper: 8
+random_paper: 36
 rate_limits:
 - limit_count: 6
   name: 6sense Rate Limits
@@ -484,14 +488,14 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 68.9
+  composite: 69.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.74
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 33.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -501,7 +505,7 @@ score:
       weight: 0.1
     base: 67.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.94
+    uncapped: 69.31
   coverage:
     artifact_dirs: 43
     catalog_earned: 85.8
@@ -509,7 +513,7 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 85.1
     contract_governance: 41.7
@@ -517,7 +521,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 80.0
     operational_transparency: 81.0
-  previous_composite: 69.2
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -533,9 +537,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -549,7 +553,7 @@ security:
 - kind: domain-security
   name: 6sense Domain Security
   slug: 6sense-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: 6sense Trust Center
   slug: 6sense-trust-center

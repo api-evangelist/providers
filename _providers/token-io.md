@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 3
@@ -1156,7 +1160,7 @@ common:
   url: https://token.io/press
 - group: other
   href: https://artifacts.apis.io/token-io/capabilities/token-io-capability-edges.yml
-  title: ''
+  title: Token.io Business Capability Map
   type: CapabilityMap
   url: capabilities/token-io-capability-edges.yml
 - group: company
@@ -1203,7 +1207,7 @@ common:
   type: Support
   url: https://support.token.io
 - group: start
-  title: ''
+  title: Sandbox Dashboard
   type: Sandbox
   url: https://dashboard.sandbox.token.io/signin
 - group: build
@@ -1223,7 +1227,7 @@ common:
   type: FAQ
   url: https://token.io/faq
 - group: commercial
-  title: ''
+  title: UK Open Banking Regulated Provider Registration
   type: License
   url: https://www.openbanking.org.uk/regulated-providers/token/
 - group: commercial
@@ -1253,7 +1257,7 @@ common:
   url: packages/token-io-packages.yml
 - group: agent
   href: https://artifacts.apis.io/token-io/mcp/token-io-mcp.yml
-  title: ''
+  title: Token.io Documentation MCP Server (https://docs.token.io/mcp)
   type: MCPServer
   url: mcp/token-io-mcp.yml
 - group: build
@@ -1273,7 +1277,7 @@ common:
   url: overlays/token-io-openapi-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/token-io/grpc/token-io-token.proto
-  title: ''
+  title: Token.io platform protobuf definitions (21 .proto files in grpc/)
   type: Protobuf
   url: grpc/token-io-token.proto
 - group: design
@@ -1283,7 +1287,7 @@ common:
   url: conformance/token-io-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/token-io/conformance/token-io-conformance.yml
-  title: ''
+  title: ISO 27001:2022, PCI DSS Level 1, PSD2, FCA 795904
   type: Compliance
   url: conformance/token-io-conformance.yml
 - group: design
@@ -1303,7 +1307,7 @@ common:
   url: lifecycle/token-io-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/token-io/lifecycle/token-io-lifecycle.yml
-  title: ''
+  title: Backward-compatibility policy and Technical Bulletin advance notice
   type: Deprecation
   url: lifecycle/token-io-lifecycle.yml
 - group: operate
@@ -1312,7 +1316,7 @@ common:
   type: ChangeLog
   url: changelog/token-io-changelog.yml
 - group: operate
-  title: ''
+  title: Technical Bulletins (latest TB-1638, 2026-09-08)
   type: ReleaseNotes
   url: https://docs.token.io/products/tpp/tech-bulletins/tb-1638
 - group: design
@@ -1322,7 +1326,7 @@ common:
   url: conventions/token-io-conventions.yml
 - group: start
   href: https://artifacts.apis.io/token-io/sandbox/token-io-sandbox.yml
-  title: ''
+  title: Sandbox environment, mock bank and test values
   type: Sandbox
   url: sandbox/token-io-sandbox.yml
 - group: design
@@ -1354,7 +1358,7 @@ common:
   type: PrivacyPolicy
   url: https://token.io/privacy-policy
 - group: start
-  title: ''
+  title: Token Dashboard (production)
   type: Login
   url: https://dashboard.token.io
 - group: commercial
@@ -1707,7 +1711,7 @@ plans:
 - name: Token.io Plans Pricing
   plan_count: 4
   slug: token-io-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Token.io Rate Limits
@@ -1738,14 +1742,14 @@ rules:
   slug: token-io-rules
 score:
   band: exemplar
-  composite: 67.6
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 2.31
       facet: regulatory
       mean: 20.4
-      score: 22.0
+      score: 35.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1753,9 +1757,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.09
+    base: 68.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.62
+    uncapped: 69.74
   coverage:
     artifact_dirs: 45
     catalog_earned: 78.8
@@ -1763,15 +1767,15 @@ score:
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 2.1
   facets:
     access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 65.2
+    contract_quality: 65.4
     developer_ergonomics: 82.0
     discoverability: 73.3
     operational_transparency: 61.9
-  previous_composite: 68.0
+  previous_composite: 67.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1784,12 +1788,22 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: eidas
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: EU
+      standard: psd2
+    - jurisdiction: UK
+      standard: uk-open-banking
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 22.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -15,39 +15,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-12-12'
+  score: 28.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -87,7 +91,27 @@ apis:
   description: Webhook subscription management.
   name: Coterie Insurance Webhooks API
   slug: coterie-webhooks-api
-artifact_total: 21
+- baseURL: https://api.coterieinsurance.com/v1
+  baseurl_source: declared
+  description: The Authentication API from Coterie Insurance, for authentication.
+  name: Coterie Insurance Authentication API
+  slug: coterie-authentication-api
+- baseURL: https://api.coterieinsurance.com/v1
+  baseurl_source: declared
+  description: The Health Monitoring API from Coterie Insurance, for health monitoring.
+  name: Coterie Insurance Health Monitoring API
+  slug: coterie-health-monitoring-api
+- baseURL: https://api.coterieinsurance.com/v1
+  baseurl_source: declared
+  description: The Policy API from Coterie Insurance, for policy.
+  name: Coterie Insurance Policy API
+  slug: coterie-policy-api
+- baseURL: https://api.coterieinsurance.com/v1
+  baseurl_source: declared
+  description: The Quote API from Coterie Insurance, for quote.
+  name: Coterie Insurance Quote API
+  slug: coterie-quote-api
+artifact_total: 40
 collections:
 - collection_type: open
   name: Coterie Commercial Insurance Applications API
@@ -111,10 +135,88 @@ collections:
   name: Coterie Commercial Insurance API
   slug: open-coterie
 common:
+- group: design
+  href: https://artifacts.apis.io/coterie/rules/coterie-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coterie-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coterie/json-ld/coterie-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/coterie-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/coterie/vocabulary/coterie-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/coterie-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/coterie/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/coterie/data-model/coterie-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/coterie-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/coterie/errors/coterie-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/coterie-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/coterie/conformance/coterie-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/coterie-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/coterie/well-known/coterie-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/coterie-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/coterie/hosts/coterie-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/coterie-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/coterie/vendors/coterie-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/coterie-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://coterieinsurance.com/terms-conditions/
+- group: operate
+  title: ''
+  type: Support
+  url: https://coterieinsurance.com/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.coterieinsurance.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://coterieinsurance.com/legal/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://coterieinsurance.com/newsroom/
+- group: start
+  title: ''
+  type: Login
+  url: https://dashboard.coterieinsurance.com/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.coterieinsurance.com/distribution-api
 - group: other
   href: https://artifacts.apis.io/coterie/capabilities/coterie-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Coterie Insurance Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/coterie-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/coterie/agentic-access/coterie-agentic-access.yml
@@ -131,11 +233,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/coterie-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/coterie/scopes/coterie-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/coterie-scopes.yml
 - group: build
   title: ''
   type: GitHubOrganization
@@ -182,39 +279,75 @@ finops:
   slug: coterie-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/coterie.png
+json_schemas:
+- name: ApplicationResponse
+  property_count: 10
+  slug: coterie-application-response
+- name: Application
+  property_count: 8
+  slug: coterie-application
+- name: BindRequest
+  property_count: 4
+  slug: coterie-bind-request
+- name: Document
+  property_count: 4
+  slug: coterie-document
+- name: IndustryClassification
+  property_count: 4
+  slug: coterie-industry-classification
+- name: PolicyResponse
+  property_count: 7
+  slug: coterie-policy-response
+- name: QuoteRequest
+  property_count: 2
+  slug: coterie-quote-request
+- name: QuoteResponse
+  property_count: 6
+  slug: coterie-quote-response
+- name: UnderwritingQuestion
+  property_count: 4
+  slug: coterie-underwriting-question
+- name: Webhook
+  property_count: 4
+  slug: coterie-webhook
+jsonld:
+- class_count: 105
+  name: Coterie Context
+  property_count: 208
+  slug: coterie-context
 layout: provider
 modified: '2026-06-25'
 name: Coterie Insurance
 nav: Providers
 network: true
-overview: 'Coterie Insurance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Applications API, Documents API, Industry API, and 3 more. Tagged areas include Insurance, Commercial Insurance, Small Business, Embedded Insurance, and Insurtech.
+overview: 'Coterie Insurance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Applications API, Documents API, Industry API, and 7 more. Tagged areas include Insurance, Commercial Insurance, Small Business, Embedded Insurance, and Insurtech.
 
 
-  The Coterie Insurance catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Coterie Insurance catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Coterie Insurance''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  Coterie Insurance''s developer surface includes support, API reference, authentication, documentation, engineering blog, and 24 more developer resources.'
 plans:
 - name: Coterie Insurance Plans Pricing
   plan_count: 2
   slug: coterie-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: Coterie Insurance Rate Limits
   slug: coterie-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: Coterie Insurance API Rules
-  rule_count: 63
+  rule_count: 62
   severity_counts:
-    error: 60
+    error: 50
     hint: 0
-    info: 1
-    warn: 2
+    info: 5
+    warn: 7
   slug: coterie-rules
 scopes:
 - name: Coterie Insurance Scopes
@@ -222,15 +355,15 @@ scopes:
   slug: coterie-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 26.7
+  band: developing
+  composite: 42.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.54
+      contribution: 1.44
       facet: regulatory
       mean: 16.6
-      score: 20.2
+      score: 26.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -238,41 +371,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.89
+    base: 41.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.73
+    uncapped: 42.4
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 45.5
+    artifact_dirs: 30
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 15.7
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 46.7
-    developer_ergonomics: 24.4
-    discoverability: 66.1
-    operational_transparency: 9.5
-  previous_composite: 26.8
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 60.8
+    developer_ergonomics: 37.8
+    discoverability: 67.9
+    operational_transparency: 23.8
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 100.0
+      callable: 60.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 20.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 26.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -285,7 +421,17 @@ security:
 - kind: domain-security
   name: Coterie Insurance Domain Security
   slug: coterie-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: coterie-bind-and-retrieve-policy
+  slug: coterie-bind-and-retrieve-policy
+- name: coterie-manage-application
+  slug: coterie-manage-application
+- name: coterie-manage-webhooks
+  slug: coterie-manage-webhooks
+- name: coterie-quotes-workflow
+  slug: coterie-quotes-workflow
 slug: coterie
 tags:
 - Insurance

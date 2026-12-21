@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://manage-api.ensighten.com
@@ -167,7 +171,7 @@ common:
   url: https://cheq.ai/trust/
 - group: auth
   href: https://artifacts.apis.io/ensighten/security/ensighten-trust-center.yml
-  title: ''
+  title: Ensighten Trust Center (artifact)
   type: TrustCenter
   url: security/ensighten-trust-center.yml
 - group: auth
@@ -176,7 +180,7 @@ common:
   type: DomainSecurity
   url: security/ensighten-domain-security.yml
 - group: docs
-  title: ''
+  title: Ensighten Manage API reference
   type: Documentation
   url: https://manageexternalapi.docs.apiary.io/
 - group: docs
@@ -198,7 +202,7 @@ common:
   url: packages/ensighten-packages.yml
 - group: build
   href: https://artifacts.apis.io/ensighten/packages/ensighten-packages.yml
-  title: ''
+  title: First-party npm packages (React Native bridges to the native mobile SDKs)
   type: SDKs
   url: packages/ensighten-packages.yml
 - group: design
@@ -213,7 +217,7 @@ common:
   url: lifecycle/ensighten-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/ensighten/lifecycle/ensighten-lifecycle.yml
-  title: ''
+  title: Bootstrap Version Support Policy (V1-V8 deprecated)
   type: Deprecation
   url: lifecycle/ensighten-lifecycle.yml
 - group: commercial
@@ -294,7 +298,7 @@ plans:
 - name: Ensighten Plans Pricing
   plan_count: 0
   slug: ensighten-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Ensighten Rate Limits
@@ -314,14 +318,14 @@ rules:
   slug: ensighten-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 44.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.98
+      contribution: 1.29
       facet: regulatory
       mean: 15.1
-      score: 21.6
+      score: 23.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -331,7 +335,7 @@ score:
       weight: 0.1
     base: 43.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.75
+    uncapped: 44.06
   coverage:
     artifact_dirs: 35
     catalog_earned: 49.5
@@ -339,7 +343,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.4
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
@@ -347,7 +351,7 @@ score:
     developer_ergonomics: 54.1
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 45.1
+  previous_composite: 43.7
   provenance:
     conformance: first-party
     contracts:
@@ -359,12 +363,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

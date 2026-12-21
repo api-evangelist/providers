@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Consumer comparison platform pulling real-time quotes from 120+ carriers, with AI-powered declaration page scanning for policy upload and real-time price-drop alerts. No public API; carrier connectivi
@@ -96,7 +100,7 @@ common:
   type: Blog
   url: https://insurify.com/sitemap-insights.xml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://insurify.com/.well-known/agent-skills/index.json
 created: '2026-05-23'
@@ -123,25 +127,25 @@ plans:
 - name: Insurify Plans Pricing
   plan_count: 1
   slug: insurify-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Insurify Rate Limits
   slug: insurify-rate-limits
 score:
   band: minimal
-  composite: 7.1
+  composite: 7.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.49
+      contribution: -2.04
       facet: regulatory
       mean: 16.6
-      score: 0.0
+      score: 3.0
       weight: 0.15
     base: 9.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.14
+    uncapped: 7.59
   coverage:
     artifact_dirs: 7
     catalog_earned: 36.0
@@ -149,7 +153,7 @@ score:
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.5
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
@@ -157,16 +161,16 @@ score:
     developer_ergonomics: 8.6
     discoverability: 64.3
     operational_transparency: 4.8
-  previous_composite: 5.9
+  previous_composite: 7.1
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -156,7 +160,7 @@ artifact_total: 36
 common:
 - group: other
   href: https://artifacts.apis.io/ecmwf/capabilities/ecmwf-capability-edges.yml
-  title: ''
+  title: ECMWF Business Capability Map
   type: CapabilityMap
   url: capabilities/ecmwf-capability-edges.yml
 - group: agent
@@ -262,7 +266,7 @@ common:
   type: APIReference
   url: https://www.ecmwf.int/en/computing/software/ecmwf-web-api
 - group: docs
-  title: ''
+  title: ECMWF Web API (Confluence)
   type: Documentation
   url: https://confluence.ecmwf.int/display/WEBAPI
 - group: other
@@ -286,7 +290,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/ecmwf
 - group: commercial
-  title: ''
+  title: Licences available
   type: Pricing
   url: https://www.ecmwf.int/en/forecasts/accessing-forecasts/licences-available
 - group: start
@@ -330,15 +334,15 @@ common:
   type: DataLicense
   url: data-license/ecmwf-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ecmwf/ecmwf-weather-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ecmwf/codex
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ecmwf/ecmwf-multi-agents
 created: '2026-10-18'
@@ -428,7 +432,7 @@ plans:
 - name: ECMWF Plans Pricing
   plan_count: 0
   slug: ecmwf-plans-pricing
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: ECMWF Rate Limits
@@ -448,14 +452,14 @@ rules:
   slug: ecmwf-rules
 score:
   band: developing
-  composite: 50.5
+  composite: 50.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.8
+      contribution: 0.98
       facet: regulatory
       mean: 13.3
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -463,9 +467,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.44
+    base: 50.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.53
+    uncapped: 50.83
   coverage:
     artifact_dirs: 43
     catalog_earned: 65.8
@@ -473,11 +477,11 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.3
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 71.5
+    contract_quality: 72.0
     developer_ergonomics: 43.6
     discoverability: 73.2
     operational_transparency: 19.0
@@ -487,7 +491,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.2
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -503,9 +507,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -519,7 +523,7 @@ security:
 - kind: domain-security
   name: ECMWF Domain Security
   slug: ecmwf-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 6
 skills:
 - name: ecmwf-accept-dataset-licences

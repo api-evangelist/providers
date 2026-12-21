@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 2
@@ -487,7 +491,7 @@ common:
   url: https://blog.portone.io/rss.xml
 - group: other
   href: https://artifacts.apis.io/portone/capabilities/portone-capability-edges.yml
-  title: ''
+  title: PortOne Business Capability Map
   type: CapabilityMap
   url: capabilities/portone-capability-edges.yml
 - group: build
@@ -703,7 +707,7 @@ plans:
 - name: PortOne Plans Pricing
   plan_count: 5
   slug: portone-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: PortOne Rate Limits
@@ -723,14 +727,14 @@ rules:
   slug: portone-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.95
       facet: regulatory
       mean: 19.5
-      score: 25.0
+      score: 25.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -740,7 +744,7 @@ score:
       weight: 0.1
     base: 56.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.57
+    uncapped: 56.69
   coverage:
     artifact_dirs: 38
     catalog_earned: 59.5
@@ -763,7 +767,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 56.5
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -779,9 +783,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -795,7 +799,7 @@ security:
 - kind: domain-security
   name: PortOne Domain Security
   slug: portone-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: PortOne Vulnerability Disclosure
   slug: portone-vulnerability-disclosure

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -141,7 +145,7 @@ common:
   url: plans/brandtrack-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/brandtrack/capabilities/brandtrack-capability-edges.yml
-  title: ''
+  title: Brandtrack Business Capability Map
   type: CapabilityMap
   url: capabilities/brandtrack-capability-edges.yml
 - group: other
@@ -313,7 +317,7 @@ plans:
 - name: Brandtrack Price Estimates
   plan_count: 0
   slug: brandtrack-price-estimates
-random_paper: 16
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -334,14 +338,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 49.3
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.77
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 26.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -351,7 +355,7 @@ score:
       weight: 0.1
     base: 47.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.28
+    uncapped: 49.05
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -367,7 +371,7 @@ score:
     developer_ergonomics: 47.1
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 49.5
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -383,9 +387,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

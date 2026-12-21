@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -442,7 +446,7 @@ common:
   url: https://www.originenergy.com.au/blog/feed/
 - group: other
   href: https://artifacts.apis.io/origin-energy/capabilities/origin-energy-capability-edges.yml
-  title: ''
+  title: Origin Energy Business Capability Map
   type: CapabilityMap
   url: capabilities/origin-energy-capability-edges.yml
 - group: other
@@ -562,7 +566,7 @@ common:
   url: https://developer.origin-kraken.energy/graphql/guides/basics/
 - group: operate
   href: https://artifacts.apis.io/origin-energy/changelog/origin-energy-changelog.yml
-  title: ''
+  title: Origin Energy Kraken changelog artifact
   type: ChangeLog
   url: changelog/origin-energy-changelog.yml
 - group: design
@@ -572,7 +576,7 @@ common:
   url: conventions/origin-energy-conventions.yml
 - group: design
   href: https://artifacts.apis.io/origin-energy/conventions/origin-energy-conventions.yml
-  title: ''
+  title: Kraken GraphQL idempotencyKey contract across 17 mutation inputs (KT-CT-9221 on reuse)
   type: Idempotency
   url: conventions/origin-energy-conventions.yml
 - group: operate
@@ -582,12 +586,12 @@ common:
   url: rate-limits/origin-energy-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/origin-energy/errors/origin-energy-error-codes.yml
-  title: ''
+  title: 878 Kraken KT-XX-NNNNN error codes
   type: ErrorCatalog
   url: errors/origin-energy-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/origin-energy/errors/origin-energy-problem-types.yml
-  title: ''
+  title: Error envelopes across the CDR and Kraken surfaces
   type: ErrorCatalog
   url: errors/origin-energy-problem-types.yml
 - group: design
@@ -596,16 +600,16 @@ common:
   type: Lifecycle
   url: lifecycle/origin-energy-lifecycle.yml
 - group: operate
-  title: ''
+  title: Consumer Data Standards Get Status endpoint — the only operational status surface Origin publishes
   type: StatusPage
   url: https://public.mydata.cdr.originenergy.com.au/cds-au/v1/discovery/status
 - group: operate
-  title: ''
+  title: Dated deprecation announcements; deprecated fields state a removal-on-or-after date
   type: Deprecation
   url: https://developer.origin-kraken.energy/announcements/
 - group: auth
   href: https://artifacts.apis.io/origin-energy/scopes/origin-energy-scopes.yml
-  title: ''
+  title: 113 Kraken OpenID Connect scopes
   type: OAuthScopes
   url: scopes/origin-energy-scopes.yml
 - group: design
@@ -614,7 +618,7 @@ common:
   type: Conformance
   url: conformance/origin-energy-conformance.yml
 - group: auth
-  title: ''
+  title: Origin Energy vulnerability disclosure program, managed by Bugcrowd
   type: Security
   url: https://bugcrowd.com/engagements/originenergy-og1
 - group: auth
@@ -624,17 +628,17 @@ common:
   url: well-known/origin-energy-security.txt
 - group: agent
   href: https://artifacts.apis.io/origin-energy/well-known/origin-energy-well-known.yml
-  title: ''
+  title: 'Searched result: no first-party client library exists in any public registry'
   type: WellKnown
   url: well-known/origin-energy-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/origin-energy/llms/origin-energy-llms.txt
-  title: ''
+  title: Origin Energy's own published llms.txt, saved verbatim
   type: LLMsTxt
   url: llms/origin-energy-llms.txt
 - group: agent
   href: https://artifacts.apis.io/origin-energy/llms/origin-energy-api-llms.txt
-  title: ''
+  title: API Evangelist generated API-surface llms.txt
   type: LLMsTxt
   url: llms/origin-energy-api-llms.txt
 - group: design
@@ -644,12 +648,12 @@ common:
   url: data-model/origin-energy-data-model.yml
 - group: design
   href: https://artifacts.apis.io/origin-energy/asyncapi/origin-energy-kraken-external-events.yml
-  title: ''
+  title: Kraken External Events catalogue — 440+ versioned event types emitted to AWS EventBridge
   type: Webhooks
   url: asyncapi/origin-energy-kraken-external-events.yml
 - group: agent
   href: https://artifacts.apis.io/origin-energy/skills/_index.yml
-  title: ''
+  title: Five packaged agent skills grounded in verified operation names
   type: AgentSkill
   url: skills/_index.yml
 - group: operate
@@ -818,7 +822,7 @@ plans:
 - name: Origin Energy Plans Pricing
   plan_count: 0
   slug: origin-energy-plans-pricing
-random_paper: 27
+random_paper: 23
 rate_limits:
 - limit_count: 7
   name: Origin Energy Rate Limits
@@ -843,14 +847,14 @@ scopes:
   summary_line: 113 scopes
 score:
   band: strong
-  composite: 61.3
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.91
+      contribution: 3.14
       facet: regulatory
       mean: 13.2
-      score: 39.3
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -860,7 +864,7 @@ score:
       weight: 0.1
     base: 53.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.31
+    uncapped: 60.53
   coverage:
     artifact_dirs: 40
     catalog_earned: 77.8
@@ -868,7 +872,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.8
   facets:
     access_clarity: 10.6
     contract_governance: 35.6
@@ -883,7 +887,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 61.6
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -899,9 +903,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 39.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -482,7 +486,7 @@ overview: 'Swisscom publishes 2 API contracts, indexed on the [APIs.io](https://
 
 
   Swisscom''s developer surface includes engineering blog, CLI, changelog, sandbox, API reference, getting-started guide, support, and 49 more developer resources.'
-random_paper: 20
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -503,14 +507,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: strong
-  composite: 63.8
+  composite: 61.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.97
+      contribution: 1.91
       facet: regulatory
       mean: 20.4
-      score: 46.9
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -520,7 +524,7 @@ score:
       weight: 0.1
     base: 60.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.79
+    uncapped: 61.72
   coverage:
     artifact_dirs: 39
     catalog_earned: 62.8
@@ -528,7 +532,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: -2.1
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
@@ -550,7 +554,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.7
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -570,9 +574,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 46.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -594,7 +598,7 @@ security:
 - kind: trust-center
   name: Swisscom Trust Center
   slug: swisscom-trust-center
-  summary_line: Qualified certification service provider under ZertES, Qualified trust service provider under eIDAS, Remote signature issuance conformity under ZertES
+  summary_line: 'Qualified certification service provider under ZertES (ZertES): Certificate of conformity as a qualified certification service provider from the supervisory authority KPMG (PDF), Qualified trust service provider under eIDAS (eIDAS (EU Regulation 910/2014)): Certificate of conformity as a qualified trust service provider from the supervisory authority KPMG (PDF), Remote signature issuance conformity under ZertES (ZertES): Certificate on the conformity of the remote signature from the supervisory authority KPMG (PDF)'
 skill_count: 4
 skills:
 - name: create-an-ades-signature-with-the-swisscom-all-in-signing-servic

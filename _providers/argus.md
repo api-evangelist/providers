@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: true
+    spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.5
-  scored_at: '2026-12-12'
+  score: 8.8
+  scored_at: '2026-12-20'
 api_count: 17
 apis:
 - description: The ARGUS API is a cloud-based integration gateway that provides programmatic access to data in ARGUS Enterprise and other cloud-enabled ARGUS solutions. It enables users to extract and ingest data, t
@@ -293,7 +297,7 @@ modified: '2026-09-14'
 name: ARGUS
 nav: Providers
 network: true
-overview: 'ARGUS is listed with 17 APIs on the [APIs.io](https://apis.io/) network, including Enterprise Authentication API, Enterprise Cash Flows API, Enterprise Events API, and 14 more. Tagged areas include Altus Group, Asset Management, Commercial Real Estate, Fund Management, and Portfolio Management.
+overview: 'ARGUS is listed with 17 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Altus Group, Asset Management, Commercial Real Estate, Fund Management, and Portfolio Management.
 
 
   ARGUS''s developer surface includes engineering blog, documentation, getting-started guide, developer portal, support, training material, release notes, and 24 more developer resources.'
@@ -301,53 +305,57 @@ plans:
 - name: ARGUS Plans Pricing
   plan_count: 0
   slug: argus-plans-pricing
-random_paper: 14
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: ARGUS Rate Limits
   slug: argus-rate-limits
 score:
   band: thin
-  composite: 39.0
+  composite: 28.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.29
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 17.0
       weight: 0.15
-    base: 38.89
+    base: 28.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.98
+    uncapped: 28.45
   coverage:
     artifact_dirs: 22
-    catalog_earned: 44.0
+    catalog_earned: 35.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 71.0
+    catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.2
+  delta: -10.6
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 42.9
+    contract_quality: 0.0
     developer_ergonomics: 48.8
     discoverability: 64.3
     operational_transparency: 26.2
-  previous_composite: 30.8
+  previous_composite: 39.0
   provenance:
     conformance: first-party
     mcp: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

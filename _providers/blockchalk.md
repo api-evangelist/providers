@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: http://blockchalk.com/api
@@ -113,7 +117,7 @@ overview: 'BlockChalk publishes 1 API contract indexed on the [APIs.io](https://
 
 
   BlockChalk''s developer surface includes documentation, API reference, and 6 more developer resources.'
-random_paper: 2
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -159,9 +163,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -176,7 +180,7 @@ security:
 - kind: domain-security
   name: BlockChalk Domain Security
   slug: blockchalk-domain-security
-  summary_line: HSTS
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: blockchalk
 tags:
 - Company

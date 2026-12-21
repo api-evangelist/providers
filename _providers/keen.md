@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -58,31 +62,115 @@ apis:
   baseurl_source: spec
   description: The Keen Cached Queries API allows developers to create, manage, and retrieve pre-defined queries that are automatically refreshed on a schedule. Cached queries improve performance for frequently acce
   name: Keen Cached Queries API
+  phrasing_intents:
+  - id: listCachedQueries
+    intent: List cached queries
+    question: Which cached queries are defined in my Keen project?
+  - id: getCachedQuery
+    intent: Get a cached query definition
+    question: What underlying query does a named cached query run?
+  - id: createOrUpdateCachedQuery
+    intent: Create or update a cached query
+    question: How do I define a cached query that refreshes on a schedule?
+  - id: deleteCachedQuery
+    intent: Delete a cached query
+    question: How do I remove a cached query from my project?
+  - id: getCachedQueryResult
+    intent: Get the latest cached query result
+    question: What is the most recent result of a cached query?
+  phrasing_ops: 5
   slug: cached-queries-api
 - baseURL: https://api.keen.io/3.0
   baseurl_source: spec
   description: The Keen Saved Queries API enables developers to create and manage reusable query definitions. Saved queries store query parameters as named resources that can be retrieved and executed later, enablin
   name: Keen Saved Queries API
+  phrasing_intents:
+  - id: listSavedQueries
+    intent: List saved queries in a project
+    question: Which saved queries have I defined in my Keen project?
+  - id: getSavedQuery
+    intent: Get a saved query definition
+    question: What underlying query does a saved query run?
+  - id: createOrUpdateSavedQuery
+    intent: Create or update a saved query
+    question: How do I save a frequently run query as a cached query?
+  - id: deleteSavedQuery
+    intent: Delete a saved query
+    question: Can I remove a saved query I no longer need?
+  - id: runSavedQuery
+    intent: Run a saved query and return its result
+    question: How do I get the current result of a saved query?
+  phrasing_ops: 5
   slug: saved-queries-api
 - baseURL: https://api.keen.io/3.0
   baseurl_source: spec
   description: Inspect event collection schemas and properties for a project.
   name: Keen Collections API
+  phrasing_intents:
+  - id: inspectCollection
+    intent: Inspect the schema of an event collection
+    question: What data types have been seen in my events collection?
+  - id: listCollections
+    intent: List event collections in a project
+    question: Which event collections exist in my Keen project?
+  - id: inspectProperty
+    intent: Inspect a single property in an event collection
+    question: What data type is a particular property in my collection?
+  phrasing_ops: 3
   slug: keen-collections-api
 - baseURL: https://api.keen.io/3.0
   baseurl_source: spec
   description: Record and inspect events stored in Keen event collections.
   name: Keen Events API
+  phrasing_intents:
+  - id: recordEvent
+    intent: Record one event into a collection
+    question: How do I send a single event into a Keen collection?
+  - id: recordEvents
+    intent: Record many events across collections
+    question: Can I send several events into different collections in one request?
+  phrasing_ops: 2
   slug: keen-events-api
 - baseURL: https://api.keen.io/3.0
   baseurl_source: spec
   description: Extract raw event data from Keen event collections.
   name: Keen Extractions API
+  phrasing_intents:
+  - id: extractEvents
+    intent: Extract raw events from a collection
+    question: How do I pull the raw events from an event collection that match a filter?
+  phrasing_ops: 1
   slug: keen-extractions-api
 - baseURL: https://api.keen.io/3.0
   baseurl_source: spec
   description: Run analytical queries against Keen event collections.
   name: Keen Queries API
+  phrasing_intents:
+  - id: queryCount
+    intent: Count events matching a timeframe
+    question: How many events did my users trigger against a collection in the last 24 hours?
+  - id: queryCountUnique
+    intent: Count distinct values of a property
+    question: How many unique users showed up in an event collection during a time period?
+  - id: querySum
+    intent: Sum numeric values of a property
+    question: How much money was spent during a time window?
+  - id: queryAverage
+    intent: Compute the average of a numeric property
+    question: What is the average value of a property over a time frame?
+  - id: queryMinimum
+    intent: Find the lowest value of a property
+    question: What is the smallest value of a property in a given timeframe?
+  - id: queryMaximum
+    intent: Find the highest value of a property
+    question: What is the largest value of a property in a given timeframe?
+  - id: queryMedian
+    intent: Compute the median of a numeric property
+    question: What is the median value of a property over a time frame?
+  - id: queryPercentile
+    intent: Get a percentile value of a property
+    question: What is the 95th percentile of a property in a given time window?
+  phrasing_ops: 11
   slug: keen-queries-api
 artifact_total: 35
 collections:
@@ -149,7 +237,7 @@ common:
   url: finops/keen-finops.yml
 - group: other
   href: https://artifacts.apis.io/keen/capabilities/keen-capability-edges.yml
-  title: ''
+  title: Keen Business Capability Map
   type: CapabilityMap
   url: capabilities/keen-capability-edges.yml
 - group: build
@@ -290,7 +378,7 @@ plans:
 - name: Keen Price Estimates
   plan_count: 0
   slug: keen-price-estimates
-random_paper: 27
+random_paper: 19
 rate_limits:
 - limit_count: 13
   name: Keen Rate Limits
@@ -309,14 +397,14 @@ rules:
   slug: keen-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 53.6
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.54
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 11.5
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -326,15 +414,15 @@ score:
       weight: 0.1
     base: 49.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.64
+    uncapped: 53.9
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 56.3
     catalog_earned_first_party: 12.0
     catalog_gap: 58.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 63.8
     contract_governance: 9.8
@@ -342,7 +430,7 @@ score:
     developer_ergonomics: 54.7
     discoverability: 62.5
     operational_transparency: 26.2
-  previous_composite: 53.9
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     contracts:
@@ -355,9 +443,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -371,7 +459,7 @@ security:
 - kind: domain-security
   name: Keen Domain Security
   slug: keen-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: keen
 tags:
 - Analytics

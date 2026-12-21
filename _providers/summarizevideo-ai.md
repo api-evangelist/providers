@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Video summarization API providing endpoints to submit video URLs and retrieve concise summaries.
@@ -109,21 +113,21 @@ plans:
 - name: SummarizeVideo.ai Plans Pricing
   plan_count: 2
   slug: summarizevideo-ai-plans-pricing
-random_paper: 7
+random_paper: 11
 score:
-  band: emerging
+  band: minimal
   composite: 11.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.22
+      contribution: -2.25
       facet: regulatory
       mean: 18.4
-      score: 3.6
+      score: 3.4
       weight: 0.15
     base: 13.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.01
+    uncapped: 10.98
   coverage:
     artifact_dirs: 9
     catalog_earned: 40.0
@@ -147,9 +151,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 3.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

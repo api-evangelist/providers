@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.7
-  scored_at: '2026-12-12'
+  score: 61.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 63
   slug: appcharge-agentic-access
   summary_line: 63 operations · 43 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
@@ -229,6 +233,11 @@ apis:
   baseurl_source: declared
   description: The Personalization API from Appcharge — 1 operation(s) for personalization.
   name: Appcharge Personalization API
+  phrasing_intents:
+  - id: personalize-webstore
+    intent: Sync player data to personalize the web store
+    question: How does Appcharge notify my server to personalize the web store for a logged-in player?
+  phrasing_ops: 1
   slug: appcharge-personalization-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
@@ -511,7 +520,7 @@ common:
   url: rate-limits/appcharge-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/appcharge/capabilities/appcharge-capability-edges.yml
-  title: ''
+  title: Appcharge Business Capability Map
   type: CapabilityMap
   url: capabilities/appcharge-capability-edges.yml
 - group: build
@@ -710,15 +719,15 @@ common:
   type: AgenticAccess
   url: agentic-access/appcharge-agentic-access.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/appcharge/appcharge-skills
 coverage:
-  checked: '2026-12-08'
-  detail: Documentation pages exist but no OpenAPI/AsyncAPI/GraphQL spec was found despite probing common spec URLs.
+  checked: '2026-12-13'
+  detail: Provider documentation is public but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec could be found.
   evidence:
   - status: 200
-    url: https://docs.appcharge.com/api-reference/introduction
+    url: https://docs.appcharge.com/
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-07-17'
@@ -907,14 +916,14 @@ modified: '2026-07-18'
 name: Appcharge
 nav: Providers
 network: true
-overview: 'Appcharge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Assets API, Authentication API, Badges API, and 14 more. Tagged areas include Company, Payments, Monetization, Merchant of Record, and Mobile Games.
+overview: 'Appcharge publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Assets API, Authentication API, Badges API, and 14 more. Tagged areas include Company, Payments, Monetization, Merchant of Record, and Mobile Games.
 
 
   The Appcharge catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Appcharge''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, signup flow, authentication, and 47 more developer resources.'
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Appcharge Rate Limits
@@ -927,10 +936,10 @@ rules:
   name: Appcharge API Rules
   rule_count: 60
   severity_counts:
-    error: 48
+    error: 45
     hint: 0
     info: 6
-    warn: 6
+    warn: 9
   slug: appcharge-rules
 scopes:
 - name: Appcharge Scopes
@@ -939,14 +948,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.0
+  composite: 72.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.24
+      contribution: 4.1
       facet: regulatory
       mean: 19.5
-      score: 41.1
+      score: 46.8
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -954,25 +963,25 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 64.42
+    base: 64.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.95
+    uncapped: 72.88
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.9
+  delta: 0.9
   facets:
     access_clarity: 38.3
     contract_governance: 35.6
-    contract_quality: 80.5
+    contract_quality: 80.8
     developer_ergonomics: 77.9
     discoverability: 75.0
     operational_transparency: 71.4
-  previous_composite: 66.1
+  previous_composite: 72.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -988,10 +997,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 41.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 46.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 50.0

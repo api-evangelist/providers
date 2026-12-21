@@ -12,38 +12,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-12-12'
+  score: 43.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -219,10 +224,10 @@ apis:
   slug: patient-health-api-fhir
 - baseURL: https://api.va.gov/services/appeals/v2
   baseurl_source: declared
-  description: The Direct Deposit API from Department of Veterans Affairs (VA Lighthouse) — 1 operation(s) for direct deposit.
+  description: The Direct Deposit API from Department of Veterans Affairs (VA Lighthouse), for direct deposit.
   name: Department of Veterans Affairs (VA Lighthouse) Direct Deposit API
   slug: va-gov-direct-deposit-api
-artifact_total: 116
+artifact_total: 174
 collections:
 - collection_type: open
   name: Address Validation 5103 Waiver API
@@ -381,13 +386,90 @@ collections:
   name: Veteran Service History and Eligibility API
   slug: open-va-gov-veteran-verification-v2
 common:
+- group: design
+  href: https://artifacts.apis.io/va-gov/rules/va-gov-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/va-gov-rules.yml
+- group: design
+  href: https://artifacts.apis.io/va-gov/json-ld/va-gov-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/va-gov-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/va-gov/vocabulary/va-gov-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/va-gov-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/va-gov/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/va-gov/data-model/va-gov-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/va-gov-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://digital.va.gov/vulnerability-disclosure-policy/
+- group: design
+  href: https://artifacts.apis.io/va-gov/errors/va-gov-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/va-gov-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/va-gov/conformance/va-gov-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/va-gov-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/va-gov/llms/va-gov-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/va-gov-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/va-gov/well-known/va-gov-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/va-gov-security.txt
+- group: auth
+  href: https://artifacts.apis.io/va-gov/well-known/va-gov-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/va-gov-dev-security.txt
+- group: agent
+  href: https://artifacts.apis.io/va-gov/well-known/va-gov-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/va-gov-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/va-gov/hosts/va-gov-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/va-gov-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/va-gov/vendors/va-gov-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/va-gov-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.va.gov/sign-in/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.va.gov/boise-health-care/about-us/leadership/
 - group: company
   title: ''
   type: Website
   url: https://www.va.gov/
 - group: other
   href: https://artifacts.apis.io/va-gov/capabilities/va-gov-capability-edges.yml
-  title: ''
+  title: VA Lighthouse Business Capability Map
   type: CapabilityMap
   url: capabilities/va-gov-capability-edges.yml
 - group: agent
@@ -416,15 +498,15 @@ common:
   type: OAuthScopes
   url: scopes/va-gov-scopes.yml
 - group: start
-  title: ''
+  title: VA API Platform (Lighthouse)
   type: Portal
   url: https://developer.va.gov
 - group: start
-  title: ''
+  title: api.va.gov
   type: Portal
   url: https://api.va.gov
 - group: docs
-  title: ''
+  title: Explore VA APIs
   type: Documentation
   url: https://developer.va.gov/explore
 - group: start
@@ -432,35 +514,35 @@ common:
   type: GettingStarted
   url: https://developer.va.gov/onboarding
 - group: start
-  title: ''
+  title: Request Sandbox Access
   type: Signup
   url: https://developer.va.gov/onboarding/request-sandbox-access
 - group: auth
-  title: ''
+  title: Authorization Code Grant (OAuth)
   type: Authentication
   url: https://developer.va.gov/explore/api/authorization-code
 - group: auth
-  title: ''
+  title: Client Credentials Grant (OAuth)
   type: Authentication
   url: https://developer.va.gov/explore/api/client-credentials
 - group: docs
-  title: ''
+  title: Path to Production
   type: Documentation
   url: https://developer.va.gov/onboarding/request-production-access
 - group: docs
-  title: ''
+  title: API Publishing (for VA teams)
   type: Documentation
   url: https://developer.va.gov/api-publishing
 - group: operate
-  title: ''
+  title: Developer Support
   type: Support
   url: https://developer.va.gov/support
 - group: operate
-  title: ''
+  title: API Support — api@va.gov
   type: ContactEmail
   url: mailto:api@va.gov
 - group: operate
-  title: ''
+  title: VA Lighthouse Status
   type: StatusPage
   url: https://valighthouse.statuspage.io/
 - group: commercial
@@ -471,90 +553,38 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.va.gov/privacy-policy/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://www.va.gov/accessibility/
 - group: company
-  title: ''
+  title: VA News
   type: Blog
   url: https://news.va.gov/
 - group: build
-  title: ''
+  title: Department of Veterans Affairs on GitHub
   type: GitHubOrganization
   url: https://github.com/department-of-veterans-affairs
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/department-of-veterans-affairs/vets-api
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/department-of-veterans-affairs/vets-website
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/department-of-veterans-affairs/vets-api-clients
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/department-of-veterans-affairs/lighthouse-fhir-apis-consumer-docs
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/department-of-veterans-affairs/health-apis-bulk-fhir
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/department-of-veterans-affairs/health-apis-clinical-fhir
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/department-of-veterans-affairs/lighthouse-oas-tests
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/department-of-veterans-affairs/VHA-Facilities
 - group: docs
-  title: ''
+  title: API Publishing — Getting Started (internal API teams)
   type: Documentation
   url: https://developer.va.gov/api-publishing/getting-started
 - group: docs
-  title: ''
+  title: Working with Lighthouse APIs
   type: Documentation
   url: https://developer.va.gov/onboarding/working-with-lighthouse-apis
 - group: start
-  title: ''
+  title: Lighthouse Sandbox (sandbox-api.va.gov)
   type: Sandbox
   url: https://sandbox-api.va.gov
 - group: auth
-  title: ''
+  title: OAuth2 Authorize endpoint
   type: Authentication
   url: https://api.va.gov/oauth2/authorization
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://api.va.gov/oauth2/token
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://api.va.gov/oauth2/revoke
 - group: docs
-  title: ''
+  title: SMART-on-FHIR (used by Patient Health and Clinical Health APIs)
   type: Documentation
   url: http://docs.smarthealthit.org/
 - group: docs
-  title: ''
+  title: HL7 FHIR US Core profiles
   type: Documentation
   url: https://hl7.org/fhir/us/core/
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/us-veteransaffairs/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.va.gov/policy-and-compliance/notice-of-privacy-practices/
 - group: commercial
   href: https://artifacts.apis.io/va-gov/terms/va-gov-terms-of-service.yml
   title: ''
@@ -601,6 +631,178 @@ features:
 - VA Lighthouse OAuth flow supports PKCE and SMART-on-FHIR scopes (patient/*, user/*, system/*)
 - Free at point of use for accredited consumers — no per-call pricing for approved third parties
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/va-gov.png
+json_schemas:
+- name: AcaCoverageResponse
+  property_count: 1
+  slug: va-gov-aca-coverage-response
+- name: AddressValidationRequest
+  property_count: 1
+  slug: va-gov-address-validation-request
+- name: AddressValidationResponse
+  property_count: 3
+  slug: va-gov-address-validation-response
+- name: appealableIssues
+  property_count: 1
+  slug: va-gov-appealable-issues
+- name: Appeals
+  property_count: 0
+  slug: va-gov-appeals
+- name: CandidateAddressRequest
+  property_count: 1
+  slug: va-gov-candidate-address-request
+- name: CandidateAddressResponse
+  property_count: 3
+  slug: va-gov-candidate-address-response
+- name: CityStateAddressV3Response
+  property_count: 4
+  slug: va-gov-city-state-address-v3-response
+- name: CommunityCareEligibilityResponse
+  property_count: 11
+  slug: va-gov-community-care-eligibility-response
+- name: ContentionTypesResponse
+  property_count: 4
+  slug: va-gov-contention-types-response
+- name: CountriesResponse
+  property_count: 4
+  slug: va-gov-countries-response
+- name: DetailedServicesResponse
+  property_count: 3
+  slug: va-gov-detailed-services-response
+- name: DirectDepositResponse
+  property_count: 3
+  slug: va-gov-direct-deposit-response
+- name: DisabilityRatingResponseV2
+  property_count: 1
+  slug: va-gov-disability-rating-response-v2
+- name: DisabilityRating
+  property_count: 3
+  slug: va-gov-disability-rating
+- name: DisabilityRatingSummaryResponseV2
+  property_count: 1
+  slug: va-gov-disability-rating-summary-response-v2
+- name: DisabilityRatingToken
+  property_count: 0
+  slug: va-gov-disability-rating-token
+- name: DocumentUploadPath
+  property_count: 3
+  slug: va-gov-document-upload-path
+- name: DocumentUploadStatusGuidList
+  property_count: 1
+  slug: va-gov-document-upload-status-guid-list
+- name: DocumentUploadStatusReport
+  property_count: 0
+  slug: va-gov-document-upload-status-report
+- name: DocumentUploadStatus
+  property_count: 3
+  slug: va-gov-document-upload-status
+- name: DownloadClaimLetterDocumentRequestV1
+  property_count: 1
+  slug: va-gov-download-claim-letter-document-request-v1
+- name: EligibilityFlashesResponse
+  property_count: 1
+  slug: va-gov-eligibility-flashes-response
+- name: FacilitiesIdsResponse
+  property_count: 1
+  slug: va-gov-facilities-ids-response
+- name: FacilitiesResponse
+  property_count: 3
+  slug: va-gov-facilities-response
+- name: FederalVeteranAttributes
+  property_count: 18
+  slug: va-gov-federal-veteran-attributes
+- name: FindClaimLetterDocumentsRequestV1
+  property_count: 1
+  slug: va-gov-find-claim-letter-documents-request-v1
+- name: FormShow
+  property_count: 3
+  slug: va-gov-form-show
+- name: FormsIndex
+  property_count: 3
+  slug: va-gov-forms-index
+- name: GeoFacilitiesResponse
+  property_count: 2
+  slug: va-gov-geo-facilities-response
+- name: GeoFacilityReadResponse
+  property_count: 3
+  slug: va-gov-geo-facility-read-response
+- name: JWKKeyset
+  property_count: 1
+  slug: va-gov-jwkkeyset
+- name: legacyAppeals
+  property_count: 1
+  slug: va-gov-legacy-appeals
+- name: LetterContentsResponse
+  property_count: 2
+  slug: va-gov-letter-contents-response
+- name: LettersResponse
+  property_count: 5
+  slug: va-gov-letters-response
+- name: LoanReviewAdditionalDocsRequest
+  property_count: 4
+  slug: va-gov-loan-review-additional-docs-request
+- name: LoanReviewTransmitDocsRequest
+  property_count: 5
+  slug: va-gov-loan-review-transmit-docs-request
+- name: LoanReviewTransmitDocsResponse
+  property_count: 1
+  slug: va-gov-loan-review-transmit-docs-response
+- name: MilitaryPayTypesResponse
+  property_count: 4
+  slug: va-gov-military-pay-types-response
+- name: NearbyResponse
+  property_count: 2
+  slug: va-gov-nearby-response
+- name: PermanentAndTotalDisabilityResponseV2
+  property_count: 1
+  slug: va-gov-permanent-and-total-disability-response-v2
+- name: ServiceHistoryEpisode
+  property_count: 3
+  slug: va-gov-service-history-episode
+- name: ServiceHistoryResponse
+  property_count: 2
+  slug: va-gov-service-history-response
+- name: ServiceHistoryToken
+  property_count: 0
+  slug: va-gov-service-history-token
+- name: SpecialCircumstancesResponse
+  property_count: 4
+  slug: va-gov-special-circumstances-response
+- name: StatesResponse
+  property_count: 4
+  slug: va-gov-states-response
+- name: TreatmentCentersResponse
+  property_count: 4
+  slug: va-gov-treatment-centers-response
+- name: UpdateRequest
+  property_count: 1
+  slug: va-gov-update-request
+- name: UploadRequestAsyncProcessingStatusBulkRequestV1
+  property_count: 1
+  slug: va-gov-upload-request-async-processing-status-bulk-request-v1
+- name: UploadRequestAsyncProcessingStatusBulkResponseV1
+  property_count: 1
+  slug: va-gov-upload-request-async-processing-status-bulk-response-v1
+- name: VbmsSearchDocumentsRequestV1
+  property_count: 2
+  slug: va-gov-vbms-search-documents-request-v1
+- name: VbmsSearchDocumentsResponseV1
+  property_count: 2
+  slug: va-gov-vbms-search-documents-response-v1
+- name: VeteranAttributes
+  property_count: 17
+  slug: va-gov-veteran-attributes
+- name: VeteranEnrolledBenefitsConfirmation
+  property_count: 1
+  slug: va-gov-veteran-enrolled-benefits-confirmation
+- name: VeteranSsnAttributes
+  property_count: 6
+  slug: va-gov-veteran-ssn-attributes
+- name: VeteranStatusConfirmation
+  property_count: 3
+  slug: va-gov-veteran-status-confirmation
+- name: VeteranStatusResponseV2
+  property_count: 1
+  slug: va-gov-veteran-status-response-v2
 jsonld:
 - class_count: 2
   name: Va Gov Context
@@ -617,8 +819,8 @@ overview: 'Department of Veterans Affairs (VA Lighthouse) publishes 22 API contr
   The Department of Veterans Affairs (VA Lighthouse) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Department of Veterans Affairs (VA Lighthouse)''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, support, engineering blog, and 39 more developer resources.'
-random_paper: 4
+  Department of Veterans Affairs (VA Lighthouse)''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, support, engineering blog, and 42 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -639,14 +841,14 @@ scopes:
   summary_line: 35 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 46.4
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.34
+      contribution: 3.54
       facet: regulatory
       mean: 12.1
-      score: 34.4
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -654,46 +856,49 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 41.56
+    base: 46.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.42
+    uncapped: 51.63
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 52.5
+    artifact_dirs: 36
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 5.2
   facets:
     access_clarity: 31.9
-    contract_governance: 13.6
-    contract_quality: 66.6
-    developer_ergonomics: 30.2
-    discoverability: 71.4
+    contract_governance: 22.0
+    contract_quality: 73.3
+    developer_ergonomics: 32.0
+    discoverability: 91.1
     operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.5
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 10.3
       total: 29
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 34.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -711,6 +916,10 @@ security:
   name: Department of Veterans Affairs (VA Lighthouse) Vulnerability Disclosure
   slug: va-gov-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
+skill_count: 1
+skills:
+- name: va-gov-service-history-retrieve
+  slug: va-gov-service-history-retrieve
 slug: va-gov
 tags:
 - Government

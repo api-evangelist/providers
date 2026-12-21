@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 173
   human_in_the_loop: 3
@@ -788,7 +792,7 @@ common:
   url: finops/keycloak-finops.yml
 - group: other
   href: https://artifacts.apis.io/keycloak/capabilities/keycloak-capability-edges.yml
-  title: ''
+  title: Keycloak Business Capability Map
   type: CapabilityMap
   url: capabilities/keycloak-capability-edges.yml
 - group: other
@@ -808,67 +812,67 @@ common:
   url: overlays/keycloak-admin-rest-api-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-onboard-user-workflow.yml
-  title: ''
+  title: Keycloak Onboard a User
   type: Arazzo
   url: arazzo/keycloak-onboard-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-offboard-user-workflow.yml
-  title: ''
+  title: Keycloak Offboard a User
   type: Arazzo
   url: arazzo/keycloak-offboard-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-audit-user-access-workflow.yml
-  title: ''
+  title: Keycloak Audit a User's Effective Access
   type: Arazzo
   url: arazzo/keycloak-audit-user-access-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-register-oidc-client-workflow.yml
-  title: ''
+  title: Keycloak Register a Confidential OIDC Client
   type: Arazzo
   url: arazzo/keycloak-register-oidc-client-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-rotate-client-secret-workflow.yml
-  title: ''
+  title: Keycloak Rotate a Client Secret
   type: Arazzo
   url: arazzo/keycloak-rotate-client-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-decommission-client-workflow.yml
-  title: ''
+  title: Keycloak Decommission a Client
   type: Arazzo
   url: arazzo/keycloak-decommission-client-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-upsert-realm-role-workflow.yml
-  title: ''
+  title: Keycloak Upsert a Realm Role
   type: Arazzo
   url: arazzo/keycloak-upsert-realm-role-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-provision-group-hierarchy-workflow.yml
-  title: ''
+  title: Keycloak Provision a Group Hierarchy
   type: Arazzo
   url: arazzo/keycloak-provision-group-hierarchy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-assign-user-to-group-workflow.yml
-  title: ''
+  title: Keycloak Assign a User to a Group
   type: Arazzo
   url: arazzo/keycloak-assign-user-to-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-audit-group-membership-workflow.yml
-  title: ''
+  title: Keycloak Audit Group Membership
   type: Arazzo
   url: arazzo/keycloak-audit-group-membership-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-federate-identity-provider-workflow.yml
-  title: ''
+  title: Keycloak Federate an Identity Provider
   type: Arazzo
   url: arazzo/keycloak-federate-identity-provider-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-harden-realm-workflow.yml
-  title: ''
+  title: Keycloak Apply a Realm Security Baseline
   type: Arazzo
   url: arazzo/keycloak-harden-realm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/keycloak/arazzo/keycloak-inventory-realm-workflow.yml
-  title: ''
+  title: Keycloak Inventory a Realm
   type: Arazzo
   url: arazzo/keycloak-inventory-realm-workflow.yml
 - group: agent
@@ -1021,14 +1025,14 @@ rules:
   slug: keycloak-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1038,7 +1042,7 @@ score:
       weight: 0.1
     base: 45.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.13
+    uncapped: 48.28
   coverage:
     artifact_dirs: 38
     catalog_earned: 66.8
@@ -1046,7 +1050,7 @@ score:
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.8
+  delta: 0.2
   facets:
     access_clarity: 6.4
     contract_governance: 35.6
@@ -1060,7 +1064,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.3
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1076,10 +1080,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

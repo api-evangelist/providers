@@ -10,10 +10,10 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
@@ -23,26 +23,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: documented
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-12-12'
+  score: 29.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -82,7 +86,7 @@ apis:
   description: Valid value enumerations used by the search engine.
   name: YGOPRODeck Reference Data API
   slug: yu-gi-oh-reference-data-api
-artifact_total: 61
+artifact_total: 69
 collections:
 - collection_type: open
   name: YGOPRODeck Yu-Gi-Oh! Card Database Archetypes API
@@ -103,6 +107,89 @@ collections:
   name: YGOPRODeck Yu-Gi-Oh! Card Database API
   slug: open-yu-gi-oh-ygoprodeck
 common:
+- group: agent
+  href: https://artifacts.apis.io/yu-gi-oh/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/yu-gi-oh/packages/yu-gi-oh-packages.yml
+  title: ''
+  type: Packages
+  url: packages/yu-gi-oh-packages.yml
+- group: design
+  href: https://artifacts.apis.io/yu-gi-oh/rules/yu-gi-oh-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/yu-gi-oh-rules.yml
+- group: design
+  href: https://artifacts.apis.io/yu-gi-oh/rules/yu-gi-oh-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/yu-gi-oh-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/yu-gi-oh/json-ld/yu-gi-oh-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/yu-gi-oh-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/yu-gi-oh/data-model/yu-gi-oh-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/yu-gi-oh-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/yu-gi-oh/errors/yu-gi-oh-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/yu-gi-oh-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/yu-gi-oh/conformance/yu-gi-oh-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/yu-gi-oh-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/yu-gi-oh/hosts/yu-gi-oh-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/yu-gi-oh-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/yu-gi-oh/integrations/yu-gi-oh-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/yu-gi-oh-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/yu-gi-oh/vendors/yu-gi-oh-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/yu-gi-oh-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://ygoprodeck.com/help/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.ygoprodeck.com/status/ygoprodeck
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://ygoprodeck.com/category/format-article/news
+- group: start
+  title: ''
+  type: Login
+  url: https://ygoprodeck.com/login/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://portal.ygoprodeck.com/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://ygoprodeck.com/changelog/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/YGOPRODeck
 - group: company
   title: ''
   type: Blog
@@ -121,6 +208,10 @@ common:
   title: ''
   type: Website
   url: https://ygoprodeck.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://ygoprodeck.com/privacy-policy/
 - group: docs
   title: ''
   type: Documentation
@@ -275,6 +366,27 @@ json_schemas:
 - name: SearchMeta
   property_count: 7
   slug: ygoprodeck-api-search-meta
+- name: Archetype
+  property_count: 1
+  slug: yu-gi-oh-archetype
+- name: Card
+  property_count: 21
+  slug: yu-gi-oh-card
+- name: CardSearchResponse
+  property_count: 2
+  slug: yu-gi-oh-card-search-response
+- name: CardSetPrint
+  property_count: 6
+  slug: yu-gi-oh-card-set-print
+- name: CardSet
+  property_count: 5
+  slug: yu-gi-oh-card-set
+- name: CardValues
+  property_count: 5
+  slug: yu-gi-oh-card-values
+- name: DatabaseVersion
+  property_count: 2
+  slug: yu-gi-oh-database-version
 json_structures:
 - name: Ygoprodeck Api Archetype Structure
   property_count: 1
@@ -322,6 +434,10 @@ json_structures:
   property_count: 7
   slug: ygoprodeck-api-search-meta-structure
 jsonld:
+- class_count: 16
+  name: Yu Gi Oh Context
+  property_count: 74
+  slug: yu-gi-oh-context
 - class_count: 15
   name: Yu Gi Oh Ygoprodeck Context
   property_count: 73
@@ -334,11 +450,11 @@ network: true
 overview: 'YGOPRODeck is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Archetypes API, Card Sets API, Cards API, and 2 more. Tagged areas include Games, Trading Card Games, Yu Gi Oh, Card Database, and Open Data.
 
 
-  The YGOPRODeck catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The YGOPRODeck catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  YGOPRODeck''s developer surface includes engineering blog, documentation, pricing, tooling, and 14 more developer resources.'
-random_paper: 23
+  YGOPRODeck''s developer surface includes support, changelog, engineering blog, documentation, pricing, tooling, and 31 more developer resources.'
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -364,51 +480,54 @@ rules:
     warn: 16
   slug: yu-gi-oh-rules
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 38.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.26
+      contribution: -0.41
       facet: regulatory
       mean: 13.3
-      score: 4.9
+      score: 10.6
       weight: 0.15
-    base: 26.91
+    base: 39.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.65
+    uncapped: 38.83
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 60.0
+    artifact_dirs: 28
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 13.1
   facets:
-    access_clarity: 19.1
-    contract_governance: 27.3
-    contract_quality: 24.7
-    developer_ergonomics: 27.9
-    discoverability: 71.4
-    operational_transparency: 7.1
-  previous_composite: 25.8
+    access_clarity: 27.7
+    contract_governance: 31.8
+    contract_quality: 30.7
+    developer_ergonomics: 48.1
+    discoverability: 73.2
+    operational_transparency: 40.5
+  previous_composite: 25.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 6
       marker_coverage: 100.0
       total: 6
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

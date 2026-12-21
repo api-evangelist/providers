@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Authenticated WebSocket feed delivering a full account-balance snapshot on subscribe followed by incremental balance-updated events, plus RFQ liquidity bid/ask price levels per subscribed symbol. Ever
@@ -180,6 +184,32 @@ apis:
   baseurl_source: declared
   description: Create deposit addressed and monitor deposits to accounts
   name: Zero Hash Deposits API
+  phrasing_intents:
+  - id: getDepositsCrypto
+    intent: List crypto deposits
+    question: Which crypto deposits have been made to my platform?
+  - id: getDepositsCryptoByDepositId
+    intent: Get a crypto deposit
+    question: What is the status of a specific crypto deposit?
+  - id: postDepositsDigitalAssetAddresses
+    intent: Create a deposit address
+    question: How do I get a new deposit address for an asset?
+  - id: getDepositsDigitalAssetAddresses
+    intent: List deposit addresses
+    question: What deposit addresses does my platform hold?
+  - id: patchDepositsDigitalAssetAddresses
+    intent: Reassign a deposit address
+    question: Can I transfer a deposit address to another participant?
+  - id: postDepositsBolt11
+    intent: Create a Lightning deposit invoice
+    question: How do I receive a Lightning deposit into my participant account?
+  - id: postDepositsBolt11TestPayment
+    intent: Simulate a Lightning payment
+    question: Can I simulate a payment to a BOLT11 invoice for testing?
+  - id: postDepositsFund
+    intent: Fund a fiat account (CERT)
+    question: How do I fund a fiat account for testing?
+  phrasing_ops: 13
   slug: zero-hash-deposits-api
 - baseURL: https://api.zerohash.com
   baseurl_source: declared
@@ -726,7 +756,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/zero-hash/capabilities/zero-hash-capability-edges.yml
-  title: ''
+  title: Zero Hash Business Capability Map
   type: CapabilityMap
   url: capabilities/zero-hash-capability-edges.yml
 - group: agent
@@ -959,7 +989,7 @@ overview: 'Zero Hash publishes 2 API contracts, indexed on the [APIs.io](https:/
 
 
   Zero Hash''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
-random_paper: 17
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -980,14 +1010,14 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 61.6
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.97
+      contribution: 3.28
       facet: regulatory
       mean: 19.5
-      score: 39.3
+      score: 41.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -997,7 +1027,7 @@ score:
       weight: 0.1
     base: 59.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.59
+    uncapped: 61.91
   coverage:
     artifact_dirs: 38
     catalog_earned: 41.5
@@ -1005,7 +1035,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -1013,7 +1043,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 73.2
     operational_transparency: 50.0
-  previous_composite: 61.9
+  previous_composite: 61.6
   provenance:
     conformance: first-party
     contracts:
@@ -1028,9 +1058,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 39.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

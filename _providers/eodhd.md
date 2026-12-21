@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -578,7 +582,7 @@ common:
   url: https://eodhd.com
 - group: other
   href: https://artifacts.apis.io/eodhd/capabilities/eodhd-capability-edges.yml
-  title: ''
+  title: EODHD Business Capability Map
   type: CapabilityMap
   url: capabilities/eodhd-capability-edges.yml
 - group: commercial
@@ -699,89 +703,93 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/eodhd-apis
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://eodhd.com/
 - group: start
-  title: ''
+  title: Developer Portal
   type: DeveloperPortal
   url: https://eodhd.com/financial-apis/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://eodhd.com/financial-apis/
 - group: docs
-  title: ''
+  title: Interactive API Reference (Swagger UI)
   type: APIReference
   url: https://eodhd.com/docs
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://eodhd.com/financial-apis
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://eodhd.com/pricing
 - group: start
-  title: ''
+  title: Register / Get API Key
   type: SignUp
   url: https://eodhd.com/register
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://eodhd.com/login
 - group: operate
-  title: ''
+  title: Financial Data Forum
   type: Support
   url: https://forum.eodhd.com/
 - group: other
-  title: ''
+  title: Marketplace for the Global Financial Data APIs
   type: Marketplace
   url: https://eodhd.com/marketplace
 - group: company
-  title: ''
+  title: Financial Blog | EODHD APIs
   type: Blog
   url: https://eodhd.com/financial-apis-blog/
 - group: operate
-  title: ''
+  title: Financial Data Forum
   type: Forums
   url: https://forum.eodhd.com/
 - group: learn
-  title: ''
+  title: EODHD Academy (200+ tutorials)
   type: Training
   url: https://eodhd.com/financial-academy
 - group: build
-  title: ''
+  title: EODHD Postman Workspace
   type: Postman
   url: https://www.postman.com/eodhd
 - group: other
-  title: ''
+  title: EODHD Affiliate Program
   type: Affiliate
   url: https://eodhd.com/financial-apis/eodhd-affiliate-program
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://eodhd.com/financial-apis/privacy-policy
 - group: commercial
-  title: ''
+  title: Terms and Conditions
   type: TermsOfService
   url: https://eodhd.com/financial-apis/terms-conditions
+- group: build
+  title: ''
+  type: Integrations
+  url: https://eodhd.com/marketplace
 - group: agent
   href: https://artifacts.apis.io/eodhd/mcp/eodhd-mcp.yml
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: mcp/eodhd-mcp.yml
 - group: agent
-  title: ''
+  title: MCP Server announcement
   type: MCPServer
   url: https://eodhd.com/financial-apis-blog/eodhd-mcp-server-update-75-tools-oauth-and-api-versioning
 - group: agent
   href: https://artifacts.apis.io/eodhd/skills/_index.yml
-  title: ''
+  title: Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: Agent Skills announcement
   type: AgentSkills
   url: https://eodhd.com/financial-apis-blog/announcing-eodhd-claude-skills-teach-your-ai-the-entire-financial-api
 - group: agent
@@ -853,7 +861,7 @@ overview: 'EODHD publishes 3 API contracts, indexed on the [APIs.io](https://api
   The EODHD catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  EODHD''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, pricing, and 53 more developer resources.'
+  EODHD''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, pricing, and 54 more developer resources.'
 plans:
 - name: EODHD Plans Pricing
   plan_count: 23
@@ -861,7 +869,7 @@ plans:
 - name: EODHD Price Estimates
   plan_count: 0
   slug: eodhd-price-estimates
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 3
   name: EODHD Rate Limits
@@ -897,18 +905,18 @@ scopes:
   summary_line: 12 scopes · authorizationCode
 score:
   band: strong
-  composite: 64.7
+  composite: 64.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.77
+      contribution: 1.68
       facet: regulatory
       mean: 20.6
-      score: 32.4
+      score: 31.8
       weight: 0.15
     base: 62.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.65
+    uncapped: 64.56
   coverage:
     artifact_dirs: 51
     catalog_earned: 74.2
@@ -916,7 +924,7 @@ score:
     catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: -0.1
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
@@ -924,7 +932,7 @@ score:
     developer_ergonomics: 81.4
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 61.9
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -940,9 +948,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

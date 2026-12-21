@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: quarter
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -231,7 +235,7 @@ common:
   type: LLMsTxt
   url: llms/fashionbyu-com-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://fashionbyu.com/llms.txt
 - group: other
@@ -316,7 +320,7 @@ plans:
 - name: IRIZ Platform Plans Pricing
   plan_count: 0
   slug: fashionbyu-com-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: IRIZ Platform Rate Limits
@@ -336,14 +340,14 @@ rules:
   slug: fashionbyu-com-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 27.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.21
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 11.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -353,7 +357,7 @@ score:
       weight: 0.1
     base: 29.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.06
+    uncapped: 27.3
   coverage:
     artifact_dirs: 24
     catalog_earned: 39.5
@@ -361,7 +365,7 @@ score:
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
@@ -369,7 +373,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 71.7
     operational_transparency: 11.9
-  previous_composite: 27.2
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -385,9 +389,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

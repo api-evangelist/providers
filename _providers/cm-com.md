@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 68.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 540
   human_in_the_loop: 16
@@ -992,6 +996,32 @@ apis:
   baseurl_source: declared
   description: Event management and configuration
   name: CM.com Events API
+  phrasing_intents:
+  - id: EventsController_create_v1.0
+    intent: Create an event in the older v1.0 entrance API
+    question: How do I create an event through the v1.0 entrance API?
+  - id: EventsController_findAllByOrganisation_v1.0
+    intent: List events in the older v1.0 entrance API
+    question: How do I list events for an organisation using the v1.0 entrance API?
+  - id: EventsController_findEventProducts_v1.0
+    intent: List products for an event in the older v1.0 entrance API
+    question: How do I see the ticket products sold for an event in the v1.0 entrance API?
+  - id: EventsController_findEventEntrancePlans_v1.0
+    intent: List an event's entrance plans
+    question: What entrance plans are set up for an event?
+  - id: EventsController_findOne_v1.0
+    intent: Get an event in the older v1.0 entrance API
+    question: How do I look up one event by ID in the v1.0 entrance API?
+  - id: EventsController_patch_v1.0
+    intent: Update an event in the older v1.0 entrance API
+    question: How do I change an event's start time in the v1.0 entrance API?
+  - id: EventsController_remove_v1.0
+    intent: Delete an event in the older v1.0 entrance API
+    question: How do I delete an event through the v1.0 entrance API?
+  - id: EventsController_addDefaultPlanToEvent_v1.0
+    intent: Add the default entrance plan to an event
+    question: How do I set the default entrance plan for an event?
+  phrasing_ops: 53
   slug: cm-com-events-api
 - baseURL: https://api.cm.com
   baseurl_source: declared
@@ -3390,7 +3420,7 @@ common:
   url: plans/cm-com-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/cm-com/capabilities/cm-com-capability-edges.yml
-  title: ''
+  title: CM.com Business Capability Map
   type: CapabilityMap
   url: capabilities/cm-com-capability-edges.yml
 - group: auth
@@ -3618,15 +3648,15 @@ common:
   type: Attestations
   url: compliance/cm-com-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://cm.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.cm.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.cm.com/.well-known/agent-skills/index.json
 created: '2026-10-13'
@@ -4298,14 +4328,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 60.6
+  composite: 60.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.57
+      contribution: 2.99
       facet: regulatory
       mean: 20.4
-      score: 44.2
+      score: 40.3
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -4313,21 +4343,21 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 54.96
+    base: 55.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.6
+    uncapped: 60.06
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: -0.5
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 73.2
+    contract_quality: 73.4
     developer_ergonomics: 52.8
     discoverability: 88.3
     operational_transparency: 40.5
@@ -4342,7 +4372,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.7
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4357,9 +4387,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

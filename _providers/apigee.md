@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -33,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-12-12'
+  score: 39.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 261
   human_in_the_loop: 7
@@ -451,7 +456,7 @@ common:
   url: https://www.youtube.com/@googlecloudtech
 - group: other
   href: https://artifacts.apis.io/apigee/capabilities/apigee-capability-edges.yml
-  title: ''
+  title: Apigee Business Capability Map
   type: CapabilityMap
   url: capabilities/apigee-capability-edges.yml
 - group: operate
@@ -509,127 +514,127 @@ common:
   url: https://www.postman.com/kinlaneapi/apigee/overview
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-analytics-datastore-setup-workflow.yml
-  title: ''
+  title: Apigee Set Up Analytics Export and Read Stats
   type: Arazzo
   url: arazzo/apigee-analytics-datastore-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-app-group-onboarding-workflow.yml
-  title: ''
+  title: Apigee Onboard an App Group
   type: Arazzo
   url: arazzo/apigee-app-group-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-catalog-api-hub-workflow.yml
-  title: ''
+  title: Apigee API Hub Catalog and Lint
   type: Arazzo
   url: arazzo/apigee-catalog-api-hub-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-decommission-proxy-workflow.yml
-  title: ''
+  title: Apigee Decommission an API Proxy
   type: Arazzo
   url: arazzo/apigee-decommission-proxy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-discover-and-search-hub-workflow.yml
-  title: ''
+  title: Apigee API Hub Discover and Search
   type: Arazzo
   url: arazzo/apigee-discover-and-search-hub-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-environment-teardown-workflow.yml
-  title: ''
+  title: Apigee Tear Down an Environment
   type: Arazzo
   url: arazzo/apigee-environment-teardown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-grant-app-product-access-workflow.yml
-  title: ''
+  title: Apigee Grant an App Access to a New Product
   type: Arazzo
   url: arazzo/apigee-grant-app-product-access-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-integration-auth-setup-workflow.yml
-  title: ''
+  title: Apigee Integration Auth Setup
   type: Arazzo
   url: arazzo/apigee-integration-auth-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-integration-execution-monitor-workflow.yml
-  title: ''
+  title: Apigee Integration Execution Monitor
   type: Arazzo
   url: arazzo/apigee-integration-execution-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-integration-publish-and-execute-workflow.yml
-  title: ''
+  title: Apigee Publish and Execute an Integration
   type: Arazzo
   url: arazzo/apigee-integration-publish-and-execute-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-onboard-developer-app-workflow.yml
-  title: ''
+  title: Apigee Onboard a Developer App
   type: Arazzo
   url: arazzo/apigee-onboard-developer-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-promote-proxy-revision-workflow.yml
-  title: ''
+  title: Apigee Promote a New Proxy Revision
   type: Arazzo
   url: arazzo/apigee-promote-proxy-revision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-provision-environment-workflow.yml
-  title: ''
+  title: Apigee Provision an Environment
   type: Arazzo
   url: arazzo/apigee-provision-environment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-provision-runtime-instance-workflow.yml
-  title: ''
+  title: Apigee Provision a Runtime Instance
   type: Arazzo
   url: arazzo/apigee-provision-runtime-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-proxy-import-and-deploy-workflow.yml
-  title: ''
+  title: Apigee Import and Deploy an API Proxy
   type: Arazzo
   url: arazzo/apigee-proxy-import-and-deploy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-publish-api-product-workflow.yml
-  title: ''
+  title: Apigee Publish an API Proxy as a Product
   type: Arazzo
   url: arazzo/apigee-publish-api-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-register-deployment-dependency-workflow.yml
-  title: ''
+  title: Apigee API Hub Deployment and Dependency
   type: Arazzo
   url: arazzo/apigee-register-deployment-dependency-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-register-external-api-workflow.yml
-  title: ''
+  title: Apigee API Hub Register External API
   type: Arazzo
   url: arazzo/apigee-register-external-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-registry-catalog-version-workflow.yml
-  title: ''
+  title: Apigee Registry Catalog an API Version
   type: Arazzo
   url: arazzo/apigee-registry-catalog-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-registry-spec-rollback-workflow.yml
-  title: ''
+  title: Apigee Registry Spec Revision Rollback
   type: Arazzo
   url: arazzo/apigee-registry-spec-rollback-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-rotate-app-key-workflow.yml
-  title: ''
+  title: Apigee Rotate a Developer App Key
   type: Arazzo
   url: arazzo/apigee-rotate-app-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-shadow-api-discovery-workflow.yml
-  title: ''
+  title: Apigee Shadow API Discovery
   type: Arazzo
   url: arazzo/apigee-shadow-api-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-shared-flow-catalog-workflow.yml
-  title: ''
+  title: Apigee Catalog a Shared Flow
   type: Arazzo
   url: arazzo/apigee-shared-flow-catalog-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-target-server-rollout-workflow.yml
-  title: ''
+  title: Apigee Roll Out a Target Server Change
   type: Arazzo
   url: arazzo/apigee-target-server-rollout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apigee/arazzo/apigee-update-product-quota-workflow.yml
-  title: ''
+  title: Apigee Update an API Product Quota
   type: Arazzo
   url: arazzo/apigee-update-product-quota-workflow.yml
 - group: company
@@ -744,6 +749,10 @@ common:
   title: ''
   type: Advanced API Security
   url: https://cloud.google.com/apigee/docs/api-security
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: other
   title: ''
   type: ModelContextProtocol
@@ -1220,7 +1229,7 @@ overview: 'Apigee publishes 4 API contracts, indexed on the [APIs.io](https://ap
   The Apigee catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Apigee''s developer surface includes CLI, API reference, developer console, Stack Overflow tag, YouTube channel, authentication, documentation, and 101 more developer resources.'
+  Apigee''s developer surface includes CLI, API reference, developer console, Stack Overflow tag, YouTube channel, authentication, documentation, and 102 more developer resources.'
 plans:
 - name: Apigee Plans Pricing
   plan_count: 11
@@ -1228,7 +1237,7 @@ plans:
 - name: Apigee Price Estimates
   plan_count: 0
   slug: apigee-price-estimates
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Apigee Rate Limits
@@ -1276,14 +1285,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 71.5
+  composite: 71.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.58
+      contribution: 3.73
       facet: regulatory
       mean: 17.9
-      score: 41.8
+      score: 42.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1293,7 +1302,7 @@ score:
       weight: 0.1
     base: 67.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.53
+    uncapped: 71.68
   coverage:
     artifact_dirs: 54
     catalog_earned: 72.4
@@ -1301,7 +1310,7 @@ score:
     catalog_gap: 42.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
@@ -1309,7 +1318,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 69.6
     operational_transparency: 54.8
-  previous_composite: 69.9
+  previous_composite: 71.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1325,9 +1334,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

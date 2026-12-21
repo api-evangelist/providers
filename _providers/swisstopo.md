@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -77,7 +81,7 @@ artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/swisstopo/capabilities/swisstopo-capability-edges.yml
-  title: ''
+  title: swisstopo Business Capability Map
   type: CapabilityMap
   url: capabilities/swisstopo-capability-edges.yml
 - group: agent
@@ -268,7 +272,7 @@ overview: 'swisstopo publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   swisstopo''s developer surface includes authentication, documentation, support, engineering blog, and 27 more developer resources.'
-random_paper: 11
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -284,14 +288,14 @@ rules:
   slug: swisstopo-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 42.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.81
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -301,7 +305,7 @@ score:
       weight: 0.1
     base: 39.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.76
+    uncapped: 42.0
   coverage:
     artifact_dirs: 27
     catalog_earned: 60.8
@@ -309,7 +313,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
@@ -331,7 +335,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.8
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,9 +350,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

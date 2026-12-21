@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-12-12'
+  score: 40.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 103
   human_in_the_loop: 3
@@ -883,7 +887,7 @@ common:
   url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: other
   href: https://artifacts.apis.io/amazon-q/capabilities/amazon-q-capability-edges.yml
-  title: ''
+  title: Amazon Q Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-q-capability-edges.yml
 - group: operate
@@ -922,7 +926,7 @@ common:
   type: ContributionGuide
   url: https://github.com/aws/amazon-q-connectjs/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/aws/amazon-q-connectjs/blob/main/LICENSE
 - group: build
@@ -1125,6 +1129,10 @@ common:
   title: ''
   type: OpenAPI
   url: openapi/_superseded/amazon-q-openapi.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-q/terms/amazon-q-terms-of-service.yml
   title: ''
@@ -1825,7 +1833,7 @@ overview: 'Amazon Q is listed with 34 APIs on the [APIs.io](https://apis.io/) ne
   The Amazon Q catalog on APIs.io includes 6 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Q''s developer surface includes signup flow, sandbox, authentication, developer portal, getting-started guide, documentation, FAQ, and 75 more developer resources.'
+  Amazon Q''s developer surface includes signup flow, sandbox, authentication, developer portal, getting-started guide, documentation, FAQ, and 76 more developer resources.'
 plans:
 - name: Amazon Q Plans Pricing
   plan_count: 6
@@ -1833,7 +1841,7 @@ plans:
 - name: Amazon Q Price Estimates
   plan_count: 0
   slug: amazon-q-price-estimates
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Amazon Q Rate Limits
@@ -1876,14 +1884,14 @@ rules:
   slug: amazon-q-spectral-rules
 score:
   band: exemplar
-  composite: 77.2
+  composite: 77.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.22
+      contribution: 2.28
       facet: regulatory
       mean: 17.9
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: base
       contribution: -1.07
@@ -1898,7 +1906,7 @@ score:
       weight: 0.1
     base: 75.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.21
+    uncapped: 77.27
   coverage:
     artifact_dirs: 44
     catalog_earned: 87.0
@@ -1922,7 +1930,7 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 77.1
+  previous_composite: 77.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1937,9 +1945,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

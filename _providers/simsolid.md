@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://eu.buildingx.siemens.com
@@ -249,7 +253,7 @@ overview: 'Simcenter Simsolid is listed with 1 API on the [APIs.io](https://apis
 
 
   Simcenter Simsolid''s developer surface includes changelog, authentication, pricing, engineering blog, getting-started guide, documentation, and 26 more developer resources.'
-random_paper: 0
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -265,18 +269,18 @@ rules:
   slug: simsolid-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 37.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 33.1
       weight: 0.15
     base: 34.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.67
+    uncapped: 37.08
   coverage:
     artifact_dirs: 23
     catalog_earned: 57.8
@@ -284,7 +288,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.4
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
@@ -292,7 +296,7 @@ score:
     developer_ergonomics: 20.9
     discoverability: 76.8
     operational_transparency: 42.9
-  previous_composite: 41.1
+  previous_composite: 36.7
   provenance:
     conformance: derived
     contracts:
@@ -306,9 +310,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

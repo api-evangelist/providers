@@ -40,7 +40,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/comparevetsoftware-com/capabilities/comparevetsoftware-com-capability-edges.yml
-  title: ''
+  title: Compare Vet Software Business Capability Map
   type: CapabilityMap
   url: capabilities/comparevetsoftware-com-capability-edges.yml
 - group: agent
@@ -200,7 +200,7 @@ plans:
 - name: Compare Vet Software Plans Pricing
   plan_count: 0
   slug: comparevetsoftware-com-plans-pricing
-random_paper: 21
+random_paper: 37
 rate_limits:
 - limit_count: 1
   name: Compare Vet Software Rate Limits

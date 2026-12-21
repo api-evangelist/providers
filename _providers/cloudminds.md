@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The gRPC surface a HARIX skill application uses to drive a CloudMinds cloud robot and to consume HARIX cloud AI. Five robotSkillApi services cover control (move/rotate/stop/emergency-stop, RCU reboot/
@@ -63,91 +67,91 @@ common:
   type: DomainSecurity
   url: security/cloudminds-domain-security.yml
 - group: company
-  title: ''
+  title: Dataa Robotics (formerly CloudMinds)
   type: Website
   url: https://www.dataarobotics.com/en
 - group: start
-  title: ''
+  title: HARIX RDK Developer Portal
   type: DeveloperPortal
   url: https://harix.dataarobotics.com/#/index/community/home
 - group: company
-  title: ''
+  title: Dataa Robotics News
   type: Blog
   url: https://www.dataarobotics.com/en/blog/index
 - group: build
-  title: ''
+  title: HarixRDK
   type: GitHubOrganization
   url: https://github.com/HarixRDK
 - group: build
-  title: ''
+  title: Cloudminds Robot Inc
   type: GitHubOrganization
   url: https://github.com/CloudmindsRobot
 - group: operate
-  title: ''
+  title: Robot Support
   type: Support
   url: mailto:robotsupport@dataarobotics.com
 - group: commercial
-  title: ''
+  title: 达闼官网隐私政策 (Privacy Policy, PDF, Chinese only)
   type: PrivacyPolicy
   url: https://www.dataarobotics.com/zh/Uploads/contact/%E8%BE%BE%E9%97%BC%E5%AE%98%E7%BD%91%E9%9A%90%E7%A7%81%E6%94%BF%E7%AD%96.pdf
 - group: build
   href: https://artifacts.apis.io/cloudminds/packages/cloudminds-packages.yml
-  title: ''
+  title: CloudMinds Packages
   type: Packages
   url: packages/cloudminds-packages.yml
 - group: build
   href: https://artifacts.apis.io/cloudminds/packages/cloudminds-packages.yml
-  title: ''
+  title: HARIX Skill Robot SDK (Python)
   type: SDKs
   url: packages/cloudminds-packages.yml
 - group: other
   href: https://artifacts.apis.io/cloudminds/grpc/cloudminds-grpc-index.yml
-  title: ''
+  title: HARIX gRPC / protobuf3 contract
   type: Protobuf
   url: grpc/cloudminds-grpc-index.yml
 - group: design
   href: https://artifacts.apis.io/cloudminds/conventions/cloudminds-conventions.yml
-  title: ''
+  title: HARIX gRPC conventions
   type: Conventions
   url: conventions/cloudminds-conventions.yml
 - group: auth
   href: https://artifacts.apis.io/cloudminds/authentication/cloudminds-authentication.yml
-  title: ''
+  title: HARIX authentication profile
   type: Authentication
   url: authentication/cloudminds-authentication.yml
 - group: design
   href: https://artifacts.apis.io/cloudminds/data-model/cloudminds-data-model.yml
-  title: ''
+  title: HARIX protobuf data model
   type: DataModel
   url: data-model/cloudminds-data-model.yml
 - group: design
   href: https://artifacts.apis.io/cloudminds/conformance/cloudminds-conformance.yml
-  title: ''
+  title: Standards conformance
   type: Conformance
   url: conformance/cloudminds-conformance.yml
 - group: design
   href: https://artifacts.apis.io/cloudminds/lifecycle/cloudminds-lifecycle.yml
-  title: ''
+  title: Versioning and lifecycle
   type: Lifecycle
   url: lifecycle/cloudminds-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/cloudminds/asyncapi/cloudminds-harix-events.yml
-  title: ''
+  title: HARIX push/callback event catalog
   type: Webhooks
   url: asyncapi/cloudminds-harix-events.yml
 - group: commercial
   href: https://artifacts.apis.io/cloudminds/plans/cloudminds-plans-pricing.yml
-  title: ''
+  title: Plans and pricing
   type: Plans
   url: plans/cloudminds-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/cloudminds/rate-limits/cloudminds-rate-limits.yml
-  title: ''
+  title: Rate limits
   type: RateLimits
   url: rate-limits/cloudminds-rate-limits.yml
 - group: agent
   href: https://artifacts.apis.io/cloudminds/llms/cloudminds-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/cloudminds-llms.txt
 - group: other
@@ -175,25 +179,25 @@ plans:
 - name: CloudMinds Plans Pricing
   plan_count: 0
   slug: cloudminds-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: CloudMinds Rate Limits
   slug: cloudminds-rate-limits
 score:
   band: thin
-  composite: 26.6
+  composite: 26.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 15.0
       weight: 0.15
     base: 26.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.64
+    uncapped: 26.85
   coverage:
     artifact_dirs: 18
     catalog_earned: 32.0
@@ -201,7 +205,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 12.8
     contract_governance: 4.5
@@ -209,7 +213,7 @@ score:
     developer_ergonomics: 30.2
     discoverability: 64.3
     operational_transparency: 11.9
-  previous_composite: 26.8
+  previous_composite: 26.6
   provenance:
     conformance: derived
   regulatory:
@@ -217,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

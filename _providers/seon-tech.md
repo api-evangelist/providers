@@ -27,26 +27,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: documented
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-12-12'
+  score: 50.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -72,36 +76,71 @@ apis:
   baseurl_source: declared
   description: The AML API from SEON — 1 operation(s) for aml.
   name: SEON AML API
+  phrasing_intents:
+  - id: submitAmlCheck
+    intent: Screen a user against PEP and sanctions lists
+    question: How do I screen a customer against Politically Exposed Persons and sanctions lists?
+  phrasing_ops: 1
   slug: seon-tech-aml-api
 - baseURL: https://api.seon.io/SeonRestService/fraud-api/v2/
   baseurl_source: declared
   description: The BIN API from SEON — 1 operation(s) for bin.
   name: SEON BIN API
+  phrasing_intents:
+  - id: lookupBin
+    intent: Look up a card's bank and country from its BIN
+    question: Which bank issued a card starting with a given BIN?
+  phrasing_ops: 1
   slug: seon-tech-bin-api
 - baseURL: https://api.seon.io/SeonRestService/fraud-api/v2/
   baseurl_source: declared
   description: The Email API from SEON — 1 operation(s) for email.
   name: SEON Email API
+  phrasing_intents:
+  - id: enrichEmail
+    intent: Get insights about an email address
+    question: What is the digital footprint of an email address?
+  phrasing_ops: 1
   slug: seon-tech-email-api
 - baseURL: https://api.seon.io/SeonRestService/fraud-api/v2/
   baseurl_source: declared
   description: The Fraud API from SEON — 1 operation(s) for fraud.
   name: SEON Fraud API
+  phrasing_intents:
+  - id: submitFraudCheck
+    intent: Evaluate a transaction for fraud
+    question: Can I get a fraud risk score for a transaction in one call?
+  phrasing_ops: 1
   slug: seon-tech-fraud-api
 - baseURL: https://api.seon.io/SeonRestService/fraud-api/v2/
   baseurl_source: declared
   description: The IP API from SEON — 1 operation(s) for ip.
   name: SEON IP API
+  phrasing_intents:
+  - id: lookupIp
+    intent: Get intelligence on an IP address
+    question: What flags and history does a given IP address have?
+  phrasing_ops: 1
   slug: seon-tech-ip-api
 - baseURL: https://api.seon.io/SeonRestService/fraud-api/v2/
   baseurl_source: declared
   description: The Phone API from SEON — 1 operation(s) for phone.
   name: SEON Phone API
+  phrasing_intents:
+  - id: enrichPhone
+    intent: Get phone number intelligence
+    question: How risky is a phone number?
+  phrasing_ops: 1
   slug: seon-tech-phone-api
 - baseURL: https://api.seon.io/SeonRestService/fraud-api/v2/
   baseurl_source: declared
   description: Transaction outcome labeling for machine-learning feedback.
   name: SEON Labels API
+  phrasing_intents:
+  - id: labelTransactions
+    intent: Label scored transactions with fraud outcomes
+    question: How do I tell SEON which of my scored transactions were actually fraudulent?
+  phrasing_ops: 1
   slug: seon-tech-labels-api
 artifact_total: 36
 asyncapis:
@@ -137,6 +176,11 @@ collections:
   name: SEON REST API
   slug: open-seon
 common:
+- group: agent
+  href: https://artifacts.apis.io/seon-tech/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: commercial
   title: ''
   type: TermsOfService
@@ -156,11 +200,6 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/seon-tech-vocabulary.yml
-- group: agent
-  href: https://artifacts.apis.io/seon-tech/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/seon-tech/asyncapi/seon-tech-webhooks.yml
   title: ''
@@ -236,7 +275,7 @@ common:
   url: https://www.postman.com/kinlaneapi/seon/overview
 - group: other
   href: https://artifacts.apis.io/seon-tech/capabilities/seon-tech-capability-edges.yml
-  title: ''
+  title: SEON Business Capability Map
   type: CapabilityMap
   url: capabilities/seon-tech-capability-edges.yml
 - group: agent
@@ -323,6 +362,10 @@ common:
   title: ''
   type: Crunchbase
   url: https://www.crunchbase.com/organization/seon-technologies
+- group: build
+  title: ''
+  type: Integrations
+  url: https://seon.io/partners/
 - group: company
   title: ''
   type: Careers
@@ -330,6 +373,10 @@ common:
 - group: operate
   title: ''
   type: ContactUs
+  url: https://seon.io/contact-us/
+- group: operate
+  title: ''
+  type: Support
   url: https://seon.io/contact-us/
 - group: agent
   title: ''
@@ -409,7 +456,7 @@ overview: 'SEON is listed with 11 APIs on the [APIs.io](https://apis.io/) networ
   The SEON catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SEON''s developer surface includes changelog, sandbox, authentication, developer portal, documentation, getting-started guide, pricing, and 42 more developer resources.'
+  SEON''s developer surface includes changelog, sandbox, authentication, developer portal, documentation, getting-started guide, pricing, and 44 more developer resources.'
 plans:
 - name: SEON Plans Pricing
   plan_count: 2
@@ -417,7 +464,7 @@ plans:
 - name: SEON Price Estimates
   plan_count: 0
   slug: seon-tech-price-estimates
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: SEON Rate Limits
@@ -437,14 +484,14 @@ rules:
   slug: seon-tech-rules
 score:
   band: strong
-  composite: 61.9
+  composite: 64.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.02
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 21.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -452,22 +499,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.96
+    base: 63.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.93
+    uncapped: 64.12
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 68.8
     catalog_earned_first_party: 8.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.6
+  delta: 2.2
   facets:
     access_clarity: 66.0
     contract_governance: 35.6
     contract_quality: 68.9
-    developer_ergonomics: 70.3
+    developer_ergonomics: 79.5
     discoverability: 73.3
     operational_transparency: 45.2
   jurisdiction:
@@ -478,7 +525,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 53.3
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -488,7 +535,7 @@ score:
       marker_coverage: 0.0
       total: 8
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -498,10 +545,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

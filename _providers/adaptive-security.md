@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -194,7 +198,7 @@ common:
   url: rate-limits/adaptive-security-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/adaptive-security/capabilities/adaptive-security-capability-edges.yml
-  title: ''
+  title: Adaptive Security Business Capability Map
   type: CapabilityMap
   url: capabilities/adaptive-security-capability-edges.yml
 - group: start
@@ -291,6 +295,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/adaptivesecurity
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.adaptivesecurity.com/integrations
 - group: company
   title: ''
   type: LinkedIn
@@ -392,12 +400,12 @@ overview: 'Adaptive Security publishes 1 API contract, indexed on the [APIs.io](
   The Adaptive Security catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Adaptive Security''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 33 more developer resources.'
+  Adaptive Security''s developer surface includes changelog, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 34 more developer resources.'
 plans:
 - name: Adaptive Security Plans Pricing
   plan_count: 2
   slug: adaptive-security-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Adaptive Security Rate Limits
@@ -417,14 +425,14 @@ rules:
   slug: adaptive-security-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -434,7 +442,7 @@ score:
       weight: 0.1
     base: 48.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.92
+    uncapped: 49.05
   coverage:
     artifact_dirs: 36
     catalog_earned: 49.5
@@ -442,7 +450,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
@@ -450,7 +458,7 @@ score:
     developer_ergonomics: 20.3
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 48.4
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -472,9 +480,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

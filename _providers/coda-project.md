@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 60.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 101
   human_in_the_loop: 4
@@ -915,7 +919,7 @@ common:
   url: https://coda.io
 - group: other
   href: https://artifacts.apis.io/coda-project/capabilities/coda-project-capability-edges.yml
-  title: ''
+  title: Coda Project Business Capability Map
   type: CapabilityMap
   url: capabilities/coda-project-capability-edges.yml
 - group: other
@@ -1095,17 +1099,17 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/coda-project/arazzo/coda-project-list-and-read-rows.yml
-  title: ''
+  title: List and read doc rows
   type: Arazzo
   url: arazzo/coda-project-list-and-read-rows.yml
 - group: design
   href: https://artifacts.apis.io/coda-project/arazzo/coda-project-create-doc-and-populate.yml
-  title: ''
+  title: Create a doc and populate a table
   type: Arazzo
   url: arazzo/coda-project-create-doc-and-populate.yml
 - group: design
   href: https://artifacts.apis.io/coda-project/arazzo/coda-project-upsert-rows.yml
-  title: ''
+  title: Upsert and reconcile rows
   type: Arazzo
   url: arazzo/coda-project-upsert-rows.yml
 - group: other
@@ -1152,7 +1156,7 @@ plans:
 - name: Coda Project Price Estimates
   plan_count: 0
   slug: coda-project-price-estimates
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Coda Project Rate Limits
@@ -1177,14 +1181,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 72.9
+  composite: 73.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.15
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 42.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1194,7 +1198,7 @@ score:
       weight: 0.1
     base: 67.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.88
+    uncapped: 73.03
   coverage:
     artifact_dirs: 37
     catalog_earned: 68.5
@@ -1210,7 +1214,7 @@ score:
     developer_ergonomics: 76.2
     discoverability: 75.0
     operational_transparency: 64.3
-  previous_composite: 72.8
+  previous_composite: 72.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1232,9 +1236,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

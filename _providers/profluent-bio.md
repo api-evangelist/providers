@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -92,43 +96,43 @@ common:
   type: GitHubOrganization
   url: https://github.com/Profluent-AI
 - group: build
-  title: ''
+  title: OpenCRISPR
   type: SourceCode
   url: https://github.com/Profluent-AI/OpenCRISPR
 - group: build
-  title: ''
+  title: ProGen3
   type: SourceCode
   url: https://github.com/Profluent-AI/progen3
 - group: build
-  title: ''
+  title: ProseLM
   type: SourceCode
   url: https://github.com/Profluent-AI/proseLM-public
 - group: build
-  title: ''
+  title: E1 Protein Encoder Models
   type: SourceCode
   url: https://github.com/Profluent-AI/E1
 - group: build
-  title: ''
+  title: Protein2PAM
   type: SourceCode
   url: https://github.com/Profluent-AI/Protein2PAM
 - group: build
-  title: ''
+  title: CRISPR-Cas Atlas
   type: SourceCode
   url: https://github.com/Profluent-AI/CRISPR-Cas-Atlas
 - group: other
-  title: ''
+  title: Design of highly functional genome editors by modelling CRISPR-Cas sequences (Nature, 2025)
   type: Publication
   url: https://www.nature.com/articles/s41586-025-09298-z
 - group: other
-  title: ''
+  title: Designing Proteins with Language Models (Nature Biotechnology, 2024)
   type: Publication
   url: https://www.nature.com/articles/s41587-024-02123-4
 - group: other
-  title: ''
+  title: Large Language Models Generate Functional Protein Sequences Across Diverse Families (Nature Biotechnology, 2023)
   type: Publication
   url: https://www.nature.com/articles/s41587-022-01618-2
 - group: other
-  title: ''
+  title: Scaling Unlocks Broader Generation and Deeper Functional Understanding of Proteins (bioRxiv)
   type: Publication
   url: https://www.biorxiv.org/content/10.1101/2025.04.15.649055v2
 - group: company
@@ -205,21 +209,21 @@ overview: 'Profluent is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   Profluent''s developer surface includes sandbox, YouTube channel, engineering blog, and 32 more developer resources.'
-random_paper: 6
+random_paper: 30
 score:
   band: emerging
-  composite: 12.3
+  composite: 12.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.59
+      contribution: -1.33
       facet: regulatory
       mean: 17.9
-      score: 7.3
+      score: 9.0
       weight: 0.15
     base: 13.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.27
+    uncapped: 12.53
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -227,7 +231,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
@@ -242,9 +246,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Server-to-server REST API for Sunbit partners and SaaS platforms. Covers pre-qualification links, "As Low As" payment estimation, Text to Pay-Over-Time SMS links, checkout transaction initialization a
@@ -107,6 +111,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.sunbit.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://sunbit.com/integration-partners/
 - group: auth
   href: https://artifacts.apis.io/sunbit/authentication/sunbit-authentication.yml
   title: ''
@@ -230,22 +238,22 @@ overview: 'Sunbit is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Sunbit catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Sunbit''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 27 more developer resources.'
-random_paper: 17
+  Sunbit''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 28 more developer resources.'
+random_paper: 21
 score:
   band: developing
-  composite: 44.5
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.23
+      contribution: 1.47
       facet: regulatory
       mean: 19.5
-      score: 27.7
+      score: 29.3
       weight: 0.15
     base: 43.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.47
+    uncapped: 44.71
   coverage:
     artifact_dirs: 25
     catalog_earned: 37.0
@@ -253,7 +261,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 48.9
     contract_governance: 4.5
@@ -261,7 +269,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 44.8
+  previous_composite: 44.5
   provenance:
     conformance: derived
     skills: derived
@@ -274,9 +282,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

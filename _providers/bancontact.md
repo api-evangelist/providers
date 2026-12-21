@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://merchant.api.bancontact.net
@@ -141,7 +145,7 @@ apis:
     question: Which IBAN should I transfer a refund to for a successful payment?
   phrasing_ops: 1
   slug: bancontact-refunds-api
-artifact_total: 33
+artifact_total: 39
 asyncapis:
 - description: ''
   name: Bancontact Callbacks Webhooks
@@ -149,7 +153,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/bancontact/capabilities/bancontact-capability-edges.yml
-  title: ''
+  title: Bancontact Business Capability Map
   type: CapabilityMap
   url: capabilities/bancontact-capability-edges.yml
 - group: other
@@ -182,11 +186,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/bancontactcompany/
 - group: company
-  title: ''
+  title: Bancontact
   type: Website
   url: https://www.bancontact.com/
 - group: docs
-  title: ''
+  title: Bancontact Pro Developer Portal
   type: Documentation
   url: https://docs.bancontactpro.com/
 - group: design
@@ -204,8 +208,12 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/bancontact-context.jsonld
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.bancontact.com/partners
+- group: agent
+  title: Provider-published llms.txt
   type: LLMsTxt
   url: https://docs.bancontactpro.com/llms.txt
 - group: start
@@ -221,27 +229,27 @@ common:
   type: GettingStarted
   url: https://docs.bancontactpro.com/guides/general/gettingstarted052025v4
 - group: operate
-  title: ''
+  title: Developer FAQ
   type: FAQ
   url: https://docs.bancontactpro.com/guides/general/faq
 - group: operate
-  title: ''
+  title: Professional contact (+32 2 793 01 43); dev support devsupport@bancontact.com
   type: Support
   url: https://www.bancontact.com/en/professional/contact
 - group: operate
-  title: ''
+  title: Merchant FAQ
   type: HelpCenter
   url: https://www.bancontact.com/en/faq?audience=professional
 - group: commercial
-  title: ''
+  title: €0.06 per transaction + €18/year per account, excl. VAT
   type: Pricing
   url: https://www.bancontact.com/en/professional/our-solutions/integrated-solution
 - group: start
-  title: ''
+  title: Bancontact Pro merchant portal (Keycloak SSO)
   type: Login
   url: https://portal.bancontactpro.com/
 - group: start
-  title: ''
+  title: How to set up the Bancontact Pro integrated solution
   type: SignUp
   url: https://www.bancontact.com/en/professional/start/integrated-solution
 - group: commercial
@@ -253,31 +261,31 @@ common:
   type: PrivacyPolicy
   url: https://www.bancontact.com/en/privacy-statement-and-terms-conditions
 - group: company
-  title: ''
+  title: News
   type: Blog
   url: https://www.bancontact.com/en/news
 - group: auth
-  title: ''
+  title: SEPA compliance + interchange/service fee disclosures
   type: Compliance
   url: https://www.bancontact.com/en/professional/legal-and-administrative-specifications
 - group: agent
   href: https://artifacts.apis.io/bancontact/llms/bancontact-llms.txt
-  title: ''
+  title: Saved verbatim copy of docs.bancontactpro.com/llms.txt
   type: LLMsTxt
   url: llms/bancontact-llms.txt
 - group: build
   href: https://artifacts.apis.io/bancontact/packages/bancontact-packages.yml
-  title: ''
+  title: No first-party SDK; community packages + legacy Payconiq JWS utilities recorded, none official
   type: Packages
   url: packages/bancontact-packages.yml
 - group: agent
   href: https://artifacts.apis.io/bancontact/well-known/bancontact-well-known.yml
-  title: ''
+  title: 'Two served documents: Redocly platform OAuth metadata on the docs host (platform-authored, MCP endpoints 404) and the merchant-portal Keycloak OIDC discovery; no security.txt / api-catalog / agent card on any host'
   type: WellKnown
   url: well-known/bancontact-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/bancontact/mcp/bancontact-mcp.yml
-  title: ''
+  title: Derived candidate tool list only — no MCP server exists (deployment.mode none)
   type: X-MCPServerCandidate
   url: mcp/bancontact-mcp.yml
 - group: design
@@ -302,12 +310,12 @@ common:
   url: lifecycle/bancontact-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/bancontact/lifecycle/bancontact-lifecycle.yml
-  title: ''
+  title: Dated PREPROD-first migration notices (payconiq.com → pay.bancontact.net from 2026-05-11); no Sunset/Deprecation headers
   type: Deprecation
   url: lifecycle/bancontact-lifecycle.yml
 - group: start
   href: https://artifacts.apis.io/bancontact/sandbox/bancontact-sandbox.yml
-  title: ''
+  title: PREPROD environment + PREPROD Bancontact Pay app + published KBC test cards
   type: Sandbox
   url: sandbox/bancontact-sandbox.yml
 - group: design
@@ -317,12 +325,12 @@ common:
   url: conventions/bancontact-conventions.yml
 - group: design
   href: https://artifacts.apis.io/bancontact/conventions/bancontact-conventions.yml
-  title: ''
+  title: Idempotency-Key required on createRefund only — coverage partial (1 of 6 writes)
   type: Idempotency
   url: conventions/bancontact-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/bancontact/changelog/bancontact-changelog.yml
-  title: ''
+  title: Dated History sections embedded in each OpenAPI bundle
   type: ChangeLog
   url: changelog/bancontact-changelog.yml
 - group: design
@@ -332,7 +340,7 @@ common:
   url: data-model/bancontact-data-model.yml
 - group: design
   href: https://artifacts.apis.io/bancontact/asyncapi/bancontact-callbacks-webhooks.yml
-  title: ''
+  title: JWS-signed payment status callbacks; no AsyncAPI published
   type: Webhooks
   url: asyncapi/bancontact-callbacks-webhooks.yml
 - group: agent
@@ -342,12 +350,12 @@ common:
   url: skills/_index.yml
 - group: commercial
   href: https://artifacts.apis.io/bancontact/plans/bancontact-plans-pricing.yml
-  title: ''
+  title: €0.06 per transaction + €18/year, searched from bancontact.com
   type: Plans
   url: plans/bancontact-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/bancontact/rate-limits/bancontact-rate-limits.yml
-  title: ''
+  title: 429 documented, no numeric limits or headers published (limit_count 0)
   type: RateLimits
   url: rate-limits/bancontact-rate-limits.yml
 - group: commercial
@@ -386,6 +394,19 @@ finops:
   slug: bancontact-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bancontact.png
+integrations:
+- description: Accept Bancontact via Adyen payment gateway.
+  name: Adyen
+- description: Accept Bancontact via Computop payment platform.
+  name: Computop
+- description: Access Bancontact via PPRO's local payment method network.
+  name: PPRO
+- description: Accept Bancontact via Stripe payment infrastructure.
+  name: Stripe
+- description: Accept Bancontact via Mollie payment service.
+  name: Mollie
+- description: Accept Bancontact via MultiSafepay payment gateway.
+  name: MultiSafepay
 jsonld:
 - class_count: 0
   name: Bancontact Context
@@ -402,7 +423,7 @@ overview: 'Bancontact publishes 3 API contracts, indexed on the [APIs.io](https:
   The Bancontact catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Bancontact''s developer surface includes authentication, documentation, API reference, getting-started guide, FAQ, support, pricing, and 39 more developer resources.'
+  Bancontact''s developer surface includes authentication, documentation, API reference, getting-started guide, FAQ, support, pricing, and 40 more developer resources.'
 plans:
 - name: Bancontact Plans Pricing
   plan_count: 3
@@ -410,7 +431,7 @@ plans:
 - name: Bancontact Price Estimates
   plan_count: 0
   slug: bancontact-price-estimates
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Bancontact Rate Limits
@@ -429,14 +450,14 @@ rules:
   slug: bancontact-spectral-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 63.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.28
+      contribution: 0.43
       facet: regulatory
       mean: 19.5
-      score: 21.4
+      score: 22.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -446,7 +467,7 @@ score:
       weight: 0.1
     base: 63.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.85
+    uncapped: 63.0
   coverage:
     artifact_dirs: 35
     catalog_earned: 70.8
@@ -454,7 +475,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 41.7
@@ -470,7 +491,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 63.2
+  previous_composite: 62.9
   provenance:
     conformance: first-party
     contracts:
@@ -485,9 +506,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

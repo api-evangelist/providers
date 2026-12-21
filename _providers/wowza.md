@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-12-12'
+  score: 31.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 251
   human_in_the_loop: 10
@@ -154,6 +158,32 @@ apis:
   baseurl_source: declared
   description: The Applications API from Wowza — 69 operation(s) for applications.
   name: Wowza Applications API
+  phrasing_intents:
+  - id: getApplicationsConfig
+    intent: List applications on a vhost
+    question: Which streaming applications are configured on my Wowza vhost?
+  - id: postApplicationsConfig
+    intent: Add an application to a vhost
+    question: How do I add a new streaming application to a virtual host?
+  - id: getApplicationConfig
+    intent: Get an application's configuration
+    question: What are the settings of one streaming application?
+  - id: postApplicationConfig
+    intent: Create an application configuration
+    question: How do I create a new application config on a vhost?
+  - id: putApplicationConfig
+    intent: Update an application's configuration
+    question: How do I change the settings of an existing application?
+  - id: deleteApplicationConfig
+    intent: Delete an application
+    question: How do I remove a streaming application from a vhost?
+  - id: putApplicationAction
+    intent: Start, copy, restart or shut down an application
+    question: How do I restart a running application?
+  - id: getApplicationConfigAdv
+    intent: Get an application's advanced config
+    question: What advanced settings does an application have?
+  phrasing_ops: 126
   slug: wowza-applications-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
@@ -850,6 +880,32 @@ apis:
   baseurl_source: declared
   description: The Virtual Hosts API from Wowza — 42 operation(s) for virtual hosts.
   name: Wowza Virtual Hosts API
+  phrasing_intents:
+  - id: getVHostsConfig
+    intent: List virtual hosts on a server
+    question: Which virtual hosts are configured on my Wowza server?
+  - id: getVHostConfig
+    intent: Get a virtual host's configuration
+    question: What settings does a particular vhost have?
+  - id: putVHostConfig
+    intent: Update a virtual host's configuration
+    question: How do I change the host ports or SRT listener on a vhost?
+  - id: putVHostAction
+    intent: Perform an action on a virtual host
+    question: Can I restart or reload a vhost?
+  - id: getVHostConfigAdv
+    intent: Get a virtual host's advanced config
+    question: How do I read the advanced configuration of a Wowza virtual host?
+  - id: putVHostConfigAdv
+    intent: Update a vhost's advanced configuration
+    question: How do I change advanced settings on a vhost?
+  - id: getHostPortsConfig
+    intent: List host ports for a vhost
+    question: Which host ports are configured on a vhost?
+  - id: getHostPortConfig
+    intent: Get a host port's configuration
+    question: What settings does a specific vhost port have?
+  phrasing_ops: 84
   slug: wowza-virtual-hosts-api
 - baseURL: https://api.video.wowza.com/api/v2.0
   baseurl_source: declared
@@ -1090,7 +1146,7 @@ common:
   url: https://www.wowza.com/
 - group: other
   href: https://artifacts.apis.io/wowza/capabilities/wowza-capability-edges.yml
-  title: ''
+  title: Wowza Business Capability Map
   type: CapabilityMap
   url: capabilities/wowza-capability-edges.yml
 - group: agent
@@ -1109,123 +1165,123 @@ common:
   type: Authentication
   url: authentication/wowza-authentication.yml
 - group: start
-  title: ''
+  title: Wowza Website
   type: Portal
   url: https://www.wowza.com
 - group: docs
-  title: ''
+  title: Wowza Developer Portal
   type: Documentation
   url: https://developer.wowza.com/
 - group: docs
-  title: ''
+  title: Wowza Documentation
   type: Documentation
   url: https://www.wowza.com/docs
 - group: docs
-  title: ''
+  title: Wowza Developer APIs and SDKs Hub
   type: Documentation
   url: https://www.wowza.com/docs/wowza-developer-apis-and-sdks
 - group: docs
-  title: ''
+  title: Wowza Video API Reference
   type: APIReference
   url: https://developer.wowza.com/docs/wowza-video/api/video/openapi
 - group: start
-  title: ''
+  title: Free Trial
   type: Signup
   url: https://www.wowza.com/free-trial
 - group: start
-  title: ''
+  title: Wowza Video Console
   type: Console
   url: https://cloud.wowza.com/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.wowza.com/pricing
 - group: commercial
-  title: ''
+  title: Wowza Video Pricing
   type: Pricing
   url: https://www.wowza.com/pricing/video
 - group: commercial
-  title: ''
+  title: Wowza Store
   type: Pricing
   url: https://store.wowza.com/
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://www.wowza.com/legal/terms-of-use
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.wowza.com/legal/privacy
 - group: operate
-  title: ''
+  title: System Status
   type: StatusPage
   url: https://status.wowza.com
 - group: operate
-  title: ''
+  title: Wowza Support Center
   type: Support
   url: https://support.wowza.com/hc
 - group: operate
-  title: ''
+  title: Wowza Community Forums
   type: Forums
   url: https://www.wowza.com/community/index.html
 - group: company
-  title: ''
+  title: Wowza Blog
   type: Blog
   url: https://www.wowza.com/blog
 - group: operate
-  title: ''
+  title: Wowza Video Release Notes
   type: ChangeLog
   url: https://www.wowza.com/docs/wowza-video-release-notes
 - group: company
-  title: ''
+  title: About Wowza
   type: About
   url: https://www.wowza.com/about
 - group: build
-  title: ''
+  title: WowzaMediaSystems GitHub Organization
   type: GitHubOrganization
   url: https://github.com/WowzaMediaSystems
 - group: build
-  title: ''
+  title: Wowza Video API Postman Collections
   type: SDKs
   url: https://github.com/WowzaMediaSystems/wowza-video-api-demos-postman
 - group: build
-  title: ''
+  title: WSE REST Library — PHP
   type: SDKs
   url: https://github.com/WowzaMediaSystems/wse-rest-library-php
 - group: build
-  title: ''
+  title: Wowza Streaming Cloud SDK — Java (archived)
   type: SDKs
   url: https://github.com/WowzaMediaSystems/wsc-sdk-java
 - group: build
-  title: ''
+  title: Wowza Streaming Cloud SDK — Ruby (archived)
   type: SDKs
   url: https://github.com/WowzaMediaSystems/wsc-sdk-ruby
 - group: build
-  title: ''
+  title: Wowza Streaming Cloud REST API Examples — Ruby
   type: SDKs
   url: https://github.com/WowzaMediaSystems/wsc-api-examples-ruby
 - group: build
-  title: ''
+  title: Wowza Streaming Engine MCP Server
   type: SDKs
   url: https://github.com/WowzaMediaSystems/wowza-streaming-engine-mcp
 - group: build
-  title: ''
+  title: Wowza Video Intelligence Framework
   type: SDKs
   url: https://github.com/WowzaMediaSystems/wowza-video-intelligence-framework
 - group: build
-  title: ''
+  title: Wowza Developer Guides
   type: SDKs
   url: https://github.com/WowzaMediaSystems/dev-guides
 - group: company
-  title: ''
+  title: Wowza LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/wowza-media-systems
 - group: company
-  title: ''
+  title: Wowza on X/Twitter
   type: Twitter
   url: https://twitter.com/wowzamedia
 - group: learn
-  title: ''
+  title: Wowza YouTube
   type: YouTube
   url: https://www.youtube.com/user/WowzaMediaSystems
 - group: commercial
@@ -1355,14 +1411,14 @@ rules:
   slug: wowza-rules
 score:
   band: strong
-  composite: 57.7
+  composite: 57.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 15.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1372,7 +1428,7 @@ score:
       weight: 0.1
     base: 58.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.65
+    uncapped: 57.88
   coverage:
     artifact_dirs: 26
     catalog_earned: 51.5
@@ -1380,7 +1436,7 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 80.9
     contract_governance: 13.6
@@ -1395,7 +1451,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 58.0
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1408,9 +1464,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

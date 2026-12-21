@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.6
-  scored_at: '2026-12-12'
+  score: 63.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 665
   human_in_the_loop: 1
@@ -1267,7 +1271,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/appwrite/capabilities/appwrite-capability-edges.yml
-  title: ''
+  title: Appwrite Business Capability Map
   type: CapabilityMap
   url: capabilities/appwrite-capability-edges.yml
 - group: other
@@ -1336,6 +1340,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://appwrite.io/privacy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://appwrite.io/integrations
 - group: company
   title: ''
   type: LinkedIn
@@ -1361,7 +1369,7 @@ common:
   type: ContributionGuide
   url: https://github.com/appwrite/appwrite/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: BSD-3-Clause
   type: License
   url: https://github.com/appwrite/appwrite/blob/main/LICENSE
 - group: build
@@ -1495,7 +1503,7 @@ common:
   type: FinOps
   url: finops/appwrite-finops.yml
 - group: agent
-  title: ''
+  title: Appwrite Remote MCP Server
   type: MCPServer
   url: https://mcp.appwrite.io/
 - group: build
@@ -1548,27 +1556,27 @@ common:
   type: DataLicense
   url: data-license/appwrite-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/appwrite/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/appwrite/cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/appwrite/claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/appwrite/agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/appwrite/codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://appwrite.io/.well-known/agent-skills/index.json
 created: '2025-02-17'
@@ -1619,7 +1627,7 @@ overview: 'Appwrite publishes 2 API contracts, indexed on the [APIs.io](https://
   The Appwrite catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Appwrite''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 61 more developer resources.'
+  Appwrite''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 62 more developer resources.'
 plans:
 - name: Appwrite Plans Pricing
   plan_count: 14
@@ -1627,7 +1635,7 @@ plans:
 - name: Appwrite Price Estimates
   plan_count: 0
   slug: appwrite-price-estimates
-random_paper: 8
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Appwrite Rate Limits
@@ -1675,14 +1683,14 @@ scopes:
   summary_line: 144 scopes · authorization_code/device_code
 score:
   band: exemplar
-  composite: 85.0
+  composite: 84.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: base
       contribution: 2.46
@@ -1697,15 +1705,15 @@ score:
       weight: 0.1
     base: 75.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 84.96
+    uncapped: 84.91
   coverage:
-    artifact_dirs: 50
+    artifact_dirs: 52
     catalog_earned: 74.4
     catalog_earned_first_party: 12.0
     catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 91.5
     contract_governance: 45.5
@@ -1716,7 +1724,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 84.9
+  previous_composite: 85.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1729,12 +1737,20 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

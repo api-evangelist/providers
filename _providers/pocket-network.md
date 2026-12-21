@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-12-12'
+  score: 24.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -61,81 +65,200 @@ apis:
   baseurl_source: spec
   description: Pocket application module — applications stake POKT to consume relays
   name: Pocket Network Application API
+  phrasing_intents:
+  - id: listShannonApplications
+    intent: List Shannon applications
+    question: Which applications are staked on Shannon?
+  - id: getShannonApplication
+    intent: Get a Shannon application
+    question: What is the status of a specific Shannon application?
+  phrasing_ops: 2
   slug: pocket-network-application-api
 - baseURL: https://shannon-grove-api.mainnet.poktroll.com
   baseurl_source: spec
   description: POKT supply, balances, and burn tracking
   name: Pocket Network Bank API
+  phrasing_intents:
+  - id: getShannonBalances
+    intent: Get Shannon coin balances
+    question: How much upokt and IBC token balance does a Shannon address have?
+  - id: getShannonTotalSupply
+    intent: Get Shannon total supply
+    question: What is the total supply of upokt and IBC tokens on Shannon?
+  phrasing_ops: 2
   slug: pocket-network-bank-api
 - baseURL: https://shannon-grove-api.mainnet.poktroll.com
   baseurl_source: spec
   description: Block and consensus state queries
   name: Pocket Network Blocks API
+  phrasing_intents:
+  - id: getLatestShannonBlock
+    intent: Get the latest Shannon block
+    question: What is the most recently committed block on Shannon?
+  - id: getShannonBlockByHeight
+    intent: Get a Shannon block by height
+    question: How do I read a Shannon block at a specific height?
+  phrasing_ops: 2
   slug: pocket-network-blocks-api
 - baseURL: https://shannon-grove-rpc.mainnet.poktroll.com
   baseurl_source: spec
   description: Block, header, and consensus queries
   name: Pocket Network Consensus API
+  phrasing_intents:
+  - id: getCometbftBlock
+    intent: Get a block by height
+    question: How do I fetch a block at a specific height from the Pocket network?
+  - id: getCometbftBlockResults
+    intent: Get ABCI results for a block
+    question: What were the ABCI results for a block, including events and gas used?
+  - id: getCometbftCommit
+    intent: Get precommit signatures for a block
+    question: Which validators signed the precommit for a block?
+  - id: getCometbftTransaction
+    intent: Get a transaction by hash
+    question: How do I look up a transaction by its hash?
+  phrasing_ops: 4
   slug: pocket-network-consensus-api
 - baseURL: https://shannon-grove-api.mainnet.poktroll.com
   baseurl_source: spec
   description: Pocket gateway module — gateways stake POKT and proxy relays for applications
   name: Pocket Network Gateway API
+  phrasing_intents:
+  - id: listShannonGateways
+    intent: List Shannon gateways
+    question: Which gateways stake POKT and can sign relays on behalf of applications?
+  phrasing_ops: 1
   slug: pocket-network-gateway-api
 - baseURL: https://rpc.grove.city
   baseurl_source: spec
   description: PATH service liveness and readiness probes
   name: Pocket Network Health API
+  phrasing_intents:
+  - id: getPathLiveness
+    intent: Check if PATH is running
+    question: Is my self-hosted PATH instance up and running?
+  - id: getPathReadiness
+    intent: Check if PATH is ready to relay
+    question: Has PATH loaded its session, supplier and QoS data?
+  phrasing_ops: 2
   slug: pocket-network-health-api
 - baseURL: https://shannon-grove-rpc.mainnet.poktroll.com
   baseurl_source: spec
   description: Mempool inspection and broadcast
   name: Pocket Network Mempool API
+  phrasing_intents:
+  - id: getCometbftUnconfirmedTransactions
+    intent: List unconfirmed transactions in the mempool
+    question: Which transactions are waiting to be included in a block right now?
+  - id: broadcastCometbftTxSync
+    intent: Broadcast a transaction to the network
+    question: How do I send a transaction to the network and get CheckTx back before it's in a block?
+  phrasing_ops: 2
   slug: pocket-network-mempool-api
 - baseURL: https://shannon-grove-api.mainnet.poktroll.com
   baseurl_source: spec
   description: Pocket proof module — claims and proofs that suppliers submit to earn POKT
   name: Pocket Network Proof API
+  phrasing_intents:
+  - id: getShannonProofParameters
+    intent: Get Shannon on-chain proof parameters
+    question: What claim and proof windows does the Shannon chain use?
+  phrasing_ops: 1
   slug: pocket-network-proof-api
 - baseURL: https://rpc.grove.city
   baseurl_source: spec
   description: JSON-RPC, REST, and WebSocket relays proxied to Shannon suppliers
   name: Pocket Network Relays API
+  phrasing_intents:
+  - id: sendAuthenticatedRelay
+    intent: Send a JSON-RPC request through a Grove portal
+    question: How do I send a JSON-RPC call to a chain through my Grove portal app?
+  - id: sendPublicRelay
+    intent: Send a JSON-RPC request to a public Grove endpoint
+    question: Can I call a chain's JSON-RPC method through a Grove public endpoint without an app ID?
+  phrasing_ops: 2
   slug: pocket-network-relays-api
 - baseURL: https://shannon-grove-api.mainnet.poktroll.com
   baseurl_source: spec
   description: Pocket service module — services represent the data sources (EVM chains, Solana, etc.) the network serves
   name: Pocket Network Service API
+  phrasing_intents:
+  - id: listShannonServices
+    intent: List Shannon services
+    question: Which external data sources can Pocket serve relays for on Shannon?
+  - id: getShannonService
+    intent: Get a Shannon service
+    question: How do I look up one Shannon service by its id?
+  phrasing_ops: 2
   slug: pocket-network-service-api
 - baseURL: https://shannon-grove-api.mainnet.poktroll.com
   baseurl_source: spec
   description: Pocket session module — sessions group applications, suppliers, and services for a given block window
   name: Pocket Network Session API
+  phrasing_intents:
+  - id: getShannonSession
+    intent: Get an application's active session
+    question: Which session is my application in right now?
+  phrasing_ops: 1
   slug: pocket-network-session-api
 - baseURL: https://shannon-grove-rpc.mainnet.poktroll.com
   baseurl_source: spec
   description: Node status and network info
   name: Pocket Network Status API
+  phrasing_intents:
+  - id: getCometbftStatus
+    intent: Get the CometBFT node status
+    question: Is the node synced and how far behind is it?
+  - id: getCometbftNetInfo
+    intent: Get CometBFT network info
+    question: How many peers is the node connected to?
+  phrasing_ops: 2
   slug: pocket-network-status-api
 - baseURL: https://shannon-grove-api.mainnet.poktroll.com
   baseurl_source: spec
   description: Pocket supplier module — suppliers stake POKT and serve relays via RelayMiner
   name: Pocket Network Supplier API
+  phrasing_intents:
+  - id: listShannonSuppliers
+    intent: List Shannon relay suppliers
+    question: Which nodes stake POKT and run relay miners on Shannon?
+  - id: getShannonSupplier
+    intent: Get a Shannon supplier by address
+    question: How do I look up one Shannon supplier by operator address?
+  phrasing_ops: 2
   slug: pocket-network-supplier-api
 - baseURL: https://shannon-grove-api.mainnet.poktroll.com
   baseurl_source: spec
   description: Pocket tokenomics module — global mint, burn, and reward parameters
   name: Pocket Network Tokenomics API
+  phrasing_intents:
+  - id: getShannonTokenomicsParameters
+    intent: Get Shannon tokenomics parameters
+    question: What are the mint ratio and DAO allocations on Shannon?
+  phrasing_ops: 1
   slug: pocket-network-tokenomics-api
 - baseURL: https://shannon-grove-api.mainnet.poktroll.com
   baseurl_source: spec
   description: Transaction lookup and broadcast
   name: Pocket Network Transactions API
+  phrasing_intents:
+  - id: getShannonTransaction
+    intent: Look up a Shannon transaction by hash
+    question: How do I check whether a Shannon transaction was included in a block?
+  - id: broadcastShannonTransaction
+    intent: Broadcast a signed Shannon transaction
+    question: How do I send a signed transaction to the Shannon chain?
+  phrasing_ops: 2
   slug: pocket-network-transactions-api
 - baseURL: https://shannon-grove-api.mainnet.poktroll.com
   baseurl_source: spec
   description: Staking and validator queries
   name: Pocket Network Validators API
+  phrasing_intents:
+  - id: listShannonValidators
+    intent: List Shannon staking validators
+    question: Which validators are staking on the Shannon chain?
+  phrasing_ops: 1
   slug: pocket-network-validators-api
 arazzos:
 - description: Read node status for the latest height, fetch that block, then its ABCI results.
@@ -240,7 +363,7 @@ common:
   type: Releases
   url: https://github.com/buildwithgrove/path/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/buildwithgrove/path/blob/main/LICENSE
 - group: agent
@@ -264,42 +387,42 @@ common:
   url: https://www.postman.com/kinlaneapi/pocket-network/overview
 - group: design
   href: https://artifacts.apis.io/pocket-network/arazzo/pocket-network-cometbft-node-block-inspect-workflow.yml
-  title: ''
+  title: Pocket Network CometBFT Node Block Inspect
   type: Arazzo
   url: arazzo/pocket-network-cometbft-node-block-inspect-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pocket-network/arazzo/pocket-network-path-relay-readiness-workflow.yml
-  title: ''
+  title: Pocket Network PATH Relay Readiness
   type: Arazzo
   url: arazzo/pocket-network-path-relay-readiness-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pocket-network/arazzo/pocket-network-shannon-application-balance-workflow.yml
-  title: ''
+  title: Pocket Network Shannon Application Balance
   type: Arazzo
   url: arazzo/pocket-network-shannon-application-balance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pocket-network/arazzo/pocket-network-shannon-application-session-workflow.yml
-  title: ''
+  title: Pocket Network Shannon Application Session
   type: Arazzo
   url: arazzo/pocket-network-shannon-application-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pocket-network/arazzo/pocket-network-shannon-block-explorer-workflow.yml
-  title: ''
+  title: Pocket Network Shannon Block Explorer
   type: Arazzo
   url: arazzo/pocket-network-shannon-block-explorer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pocket-network/arazzo/pocket-network-shannon-service-economics-workflow.yml
-  title: ''
+  title: Pocket Network Shannon Service Economics
   type: Arazzo
   url: arazzo/pocket-network-shannon-service-economics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pocket-network/arazzo/pocket-network-shannon-supplier-gateway-survey-workflow.yml
-  title: ''
+  title: Pocket Network Shannon Supplier and Gateway Survey
   type: Arazzo
   url: arazzo/pocket-network-shannon-supplier-gateway-survey-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pocket-network/arazzo/pocket-network-shannon-transaction-lookup-workflow.yml
-  title: ''
+  title: Pocket Network Shannon Transaction Lookup
   type: Arazzo
   url: arazzo/pocket-network-shannon-transaction-lookup-workflow.yml
 - group: start
@@ -307,47 +430,47 @@ common:
   type: Portal
   url: https://pocket.network
 - group: start
-  title: ''
+  title: Grove
   type: Portal
   url: https://grove.city
 - group: docs
-  title: ''
+  title: PATH by Grove
   type: Documentation
   url: https://path.grove.city/
 - group: docs
-  title: ''
+  title: Pocket Network Documentation
   type: Documentation
   url: https://docs.pokt.network/
 - group: docs
-  title: ''
+  title: Grove Documentation
   type: Documentation
   url: https://docs.grove.city/
 - group: docs
-  title: ''
+  title: Shannon Developer Docs
   type: Documentation
   url: https://dev.poktroll.com/
 - group: operate
-  title: ''
+  title: Pocket Network Status
   type: StatusPage
   url: https://status.pocket.network/
 - group: operate
-  title: ''
+  title: Grove Status
   type: StatusPage
   url: https://status.grove.city/
 - group: docs
-  title: ''
+  title: Pocket Network Explorer
   type: Documentation
   url: https://explorer.pocket.network/pocket-mainnet
 - group: docs
-  title: ''
+  title: Pocket Network Wallet
   type: Documentation
   url: https://wallet.pocket.network/
 - group: operate
-  title: ''
+  title: Pocket Network Forum
   type: Forums
   url: https://forum.pokt.network/
 - group: operate
-  title: ''
+  title: Pocket Network Discord
   type: Forums
   url: https://discord.gg/pocket-network
 - group: build
@@ -359,79 +482,79 @@ common:
   type: GitHubOrganization
   url: https://github.com/buildwithgrove
 - group: build
-  title: ''
+  title: Shannon Protocol (poktroll)
   type: SourceCode
   url: https://github.com/pokt-network/poktroll
 - group: build
-  title: ''
+  title: PATH Gateway
   type: SourceCode
   url: https://github.com/buildwithgrove/path
 - group: build
-  title: ''
+  title: PATH (pokt-network mirror)
   type: SourceCode
   url: https://github.com/pokt-network/path
 - group: build
-  title: ''
+  title: Shannon SDK (Go)
   type: SDKs
   url: https://github.com/pokt-network/shannon-sdk
 - group: build
-  title: ''
+  title: poktroll Clients (Python)
   type: SDKs
   url: https://github.com/pokt-network/poktroll-clients-py
 - group: build
-  title: ''
+  title: Shannon Transaction Builder (Python)
   type: SDKs
   url: https://github.com/pokt-network/shannon-tx-builder
 - group: build
-  title: ''
+  title: pocket-js (JavaScript Protocol Library)
   type: SDKs
   url: https://github.com/pokt-network/pocket-js
 - group: build
-  title: ''
+  title: Homebrew tap (poktrolld)
   type: Tools
   url: https://github.com/pokt-network/homebrew-pocketd
 - group: build
-  title: ''
+  title: Pocketdex (SubQuery indexer)
   type: Tools
   url: https://github.com/pokt-network/pocketdex
 - group: build
-  title: ''
+  title: Pocket Explorer
   type: Tools
   url: https://github.com/pokt-network/pocket-explorer
 - group: operate
-  title: ''
+  title: poktroll Releases
   type: ChangeLog
   url: https://github.com/pokt-network/poktroll/releases
 - group: company
-  title: ''
+  title: Grove Blog (Decentralized Infrastructure on Medium)
   type: Blog
   url: https://medium.com/decentralized-infrastructure
 - group: company
-  title: ''
+  title: Pocket Network Blog
   type: Blog
   url: https://pocket.network/blog/
 - group: start
-  title: ''
+  title: Shannon Developer Guide
   type: GettingStarted
   url: https://pocket.network/pocket-developer-guide/
 - group: docs
-  title: ''
+  title: Shannon Upgrade FAQ
   type: Documentation
   url: https://pocket.network/shannon-upgrade-faq/
 - group: docs
-  title: ''
+  title: Decentralized Data Stack
   type: Documentation
   url: https://pocket.network/decentralized-data-stack/
 - group: docs
-  title: ''
+  title: Supported Chains
   type: Documentation
   url: https://grove.city/chains
 - group: docs
-  title: ''
+  title: Grove Partners
   type: Documentation
   url: https://grove.city/partners
 - group: commercial
-  title: ''
+  title: Grove Pricing
   type: Pricing
   url: https://grove.city/pricing
 - group: commercial
@@ -482,7 +605,7 @@ common:
   type: DataLicense
   url: data-license/pocket-network-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pokt-network/pocket-scribe
 created: '2026-05-25'
@@ -554,7 +677,7 @@ plans:
 - name: Pocket Network Plans Pricing
   plan_count: 4
   slug: pocket-network-plans-pricing
-random_paper: 13
+random_paper: 29
 rate_limits:
 - limit_count: 3
   name: Pocket Network Rate Limits
@@ -586,19 +709,19 @@ rules:
   slug: pocket-network-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 52.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: base
-      contribution: -2.79
+      contribution: -0.61
       facet: open_source
-      score: 25.0
+      score: 46.8
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -608,15 +731,15 @@ score:
       weight: 0.1
     base: 52.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.91
+    uncapped: 52.1
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 2.2
   facets:
     access_clarity: 44.7
     contract_governance: 27.3
@@ -626,8 +749,8 @@ score:
     operational_transparency: 40.5
   open_source:
     applies: true
-    score: 25.0
-  previous_composite: 49.1
+    score: 46.8
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     contracts:
@@ -640,9 +763,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -656,7 +779,7 @@ security:
 - kind: domain-security
   name: Pocket Network Domain Security
   slug: pocket-network-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: pocket-network
 tags:
 - Web3

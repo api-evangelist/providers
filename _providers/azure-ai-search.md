@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-12-12'
+  score: 31.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 1
@@ -502,36 +506,11 @@ apis:
     question: How do I disconnect a private endpoint connection from my search service?
   phrasing_ops: 4
   slug: azure-ai-search-private-endpoint-connections-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Azure AI Search API API from Azure AI Search, for azure ai search api.
-  name: Azure AI Search Azure AI Search API
-  slug: azure-ai-search-azure-ai-search-api-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Subscriptions API from Azure AI Search, for subscriptions.
-  name: Azure AI Search Subscriptions API
-  slug: azure-ai-search-subscriptions-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Swagger API from Azure AI Search, for swagger.
-  name: Azure AI Search Swagger API
-  slug: azure-ai-search-swagger-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Todoitems API from Azure AI Search, for todoitems.
-  name: Azure AI Search Todoitems API
-  slug: azure-ai-search-todoitems-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Weatherforecast API from Azure AI Search, for weatherforecast.
-  name: Azure AI Search Weatherforecast API
-  slug: azure-ai-search-weatherforecast-api
-artifact_total: 96
+artifact_total: 91
 common:
 - group: other
   href: https://artifacts.apis.io/azure-ai-search/capabilities/azure-ai-search-capability-edges.yml
-  title: ''
+  title: Azure AI Search Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-ai-search-capability-edges.yml
 - group: agent
@@ -912,7 +891,7 @@ modified: '2026-11-12'
 name: Azure AI Search
 nav: Providers
 network: true
-overview: 'Azure AI Search publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Indexes API, Aliases(''{alias Name}'') API, Aliases API, and 29 more. Tagged areas include Artificial Intelligence, Search, Microsoft Azure, Cloud, and Services.
+overview: 'Azure AI Search publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Indexes API, Aliases(''{alias Name}'') API, Aliases API, and 24 more. Tagged areas include Artificial Intelligence, Search, Microsoft Azure, Cloud, and Services.
 
 
   The Azure AI Search catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -923,7 +902,7 @@ plans:
 - name: Azure AI Search Plans Pricing
   plan_count: 7
   slug: azure-ai-search-plans-pricing
-random_paper: 17
+random_paper: 33
 rate_limits:
 - limit_count: 15
   name: Azure AI Search Rate Limits
@@ -948,14 +927,14 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: strong
-  composite: 61.5
+  composite: 62.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.78
+      contribution: 2.99
       facet: regulatory
       mean: 15.1
-      score: 33.6
+      score: 35.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -963,42 +942,42 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 56.15
+    base: 57.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.55
+    uncapped: 62.76
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 33
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.3
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 51.4
+    contract_quality: 55.4
     developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 78.6
-  previous_composite: 61.4
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 45.5
-      derived: 6
-      marker_coverage: 18.2
-      total: 33
+      callable: 33.3
+      derived: 0
+      marker_coverage: 0.0
+      total: 27
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

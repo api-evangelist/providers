@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 1
@@ -187,7 +191,7 @@ common:
   url: https://www.algbra.com/news/category/press/
 - group: other
   href: https://artifacts.apis.io/algbra/capabilities/algbra-capability-edges.yml
-  title: ''
+  title: Algbra Business Capability Map
   type: CapabilityMap
   url: capabilities/algbra-capability-edges.yml
 - group: agent
@@ -472,7 +476,7 @@ overview: 'Algbra publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Algbra''s developer surface includes authentication, sandbox, getting-started guide, documentation, signup flow, engineering blog, pricing, and 31 more developer resources.'
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -493,14 +497,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 54.1
+  composite: 53.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.26
+      contribution: 3.56
       facet: regulatory
       mean: 20.4
-      score: 48.8
+      score: 44.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -508,9 +512,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.5
+    base: 50.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.06
+    uncapped: 53.45
   coverage:
     artifact_dirs: 38
     catalog_earned: 62.8
@@ -518,11 +522,11 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: -0.6
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 65.4
+    contract_quality: 65.8
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 16.7
@@ -534,7 +538,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 51.3
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -550,13 +554,15 @@ score:
     jurisdictions:
     - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: obie
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

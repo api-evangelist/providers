@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.6
-  scored_at: '2026-12-12'
+  score: 44.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 1
@@ -525,7 +529,7 @@ common:
   url: plans/socket-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/socket/capabilities/socket-capability-edges.yml
-  title: ''
+  title: Socket Business Capability Map
   type: CapabilityMap
   url: capabilities/socket-capability-edges.yml
 - group: other
@@ -650,7 +654,7 @@ common:
   type: SDKs
   url: packages/socket-packages.yml
 - group: agent
-  title: ''
+  title: Socket MCP Server
   type: MCPServer
   url: https://mcp.socket.dev/
 - group: design
@@ -728,7 +732,7 @@ plans:
 - name: Socket Price Estimates
   plan_count: 0
   slug: socket-price-estimates
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Socket Rate Limits
@@ -753,14 +757,14 @@ scopes:
   summary_line: 34 scopes
 score:
   band: strong
-  composite: 56.4
+  composite: 56.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 3.15
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 36.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -770,7 +774,7 @@ score:
       weight: 0.1
     base: 54.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.36
+    uncapped: 56.92
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -778,7 +782,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.5
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -786,7 +790,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 75.0
     operational_transparency: 61.9
-  previous_composite: 56.2
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -802,9 +806,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

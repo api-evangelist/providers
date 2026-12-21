@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The surface integrators use to place overdue invoices, track outreach, reconcile payments, and act on collections programmatically.
@@ -52,7 +56,7 @@ apis:
   slug: modern-collections-external-rest-api
 - baseURL: https://api.moderncollections.io
   baseurl_source: declared
-  description: 'Modern Collections API as documented publicly: 20 operations. Contract generated from the documentation by API Evangelist (2026-11-19); not the provider''s own document.'
+  description: Modern Collections API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-19); not the provider's own document.
   name: Modern Collections API
   slug: moderncollections-io-api
 artifact_total: 18
@@ -61,9 +65,22 @@ asyncapis:
   name: Moderncollections Io Webhooks
   slug: moderncollections-io-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/moderncollections-io/integrations/moderncollections-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/moderncollections-io-integration-edges.yml
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://moderncollections.io/sandbox
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/moderncollections
 - group: other
   href: https://artifacts.apis.io/moderncollections-io/capabilities/moderncollections-io-capability-edges.yml
-  title: ''
+  title: Modern Collections Business Capability Map
   type: CapabilityMap
   url: capabilities/moderncollections-io-capability-edges.yml
 - group: design
@@ -166,7 +183,7 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://docs.moderncollections.io\
+  url: https://docs.moderncollections.io/
 - group: auth
   href: https://artifacts.apis.io/moderncollections-io/security/moderncollections-io-vulnerability-disclosure.yml
   title: ''
@@ -206,15 +223,17 @@ common:
   type: PrivacyPolicy
   url: https://moderncollections.io/legal/privacy
 coverage:
-  checked: '2026-11-19'
+  checked: '2026-12-16'
   detail: Documentation is served via GitBook with HTML shells; no machine‑readable OpenAPI spec was found.
   evidence:
   - status: 200
     url: https://docs.moderncollections.io/rest-api/modern-collections-external-rest-api
+  - status: 200
+    url: https://moderncollections.io/
   reason: js-rendered-docs
   state: unreadable
 created: '2026-11-19'
-description: Modern Collections provides an AI‑native debt collection platform for B2B SaaS and payment solutions. It offers APIs that let platforms submit overdue invoices, automates communications via voice and email, and returns real‑time status updates. The service handles disputes, compliance, and integrates with accounting tools, enabling finance teams to recover revenue efficiently.
+description: Modern Collections is a third-party B2B invoice collection agency. Platforms can submit overdue invoices through its API and receive updates on outreach, disputes and payments. Modern Collections, Inc. does the collection outreach itself, using AI voice and email agents that collect unpaid invoices on behalf of the businesses that place them; it is a collection service, not software a finance team operates.
 image: https://moderncollections.io/brand/og-card.png
 json_schemas:
 - name: GetV1ExportsJobidResponse
@@ -253,7 +272,7 @@ jsonld:
   property_count: 114
   slug: moderncollections-io-context
 layout: provider
-modified: '2026-11-19'
+modified: '2026-12-16'
 name: Modern Collections
 nav: Providers
 network: true
@@ -263,8 +282,8 @@ overview: 'Modern Collections is listed with 2 APIs on the [APIs.io](https://api
   The Modern Collections catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Modern Collections'' developer surface includes CLI, authentication, support, documentation, API reference, getting-started guide, pricing, and 24 more developer resources.'
-random_paper: 17
+  Modern Collections'' developer surface includes sandbox, CLI, authentication, support, documentation, API reference, getting-started guide, and 27 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -280,18 +299,18 @@ rules:
   slug: moderncollections-io-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 45.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.89
+      contribution: 2.27
       facet: regulatory
       mean: 19.5
-      score: 32.1
+      score: 34.6
       weight: 0.15
-    base: 41.65
+    base: 43.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.54
+    uncapped: 45.93
   coverage:
     artifact_dirs: 22
     catalog_earned: 57.8
@@ -299,15 +318,15 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 2.4
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 36.8
-    developer_ergonomics: 58.1
+    developer_ergonomics: 65.1
     discoverability: 75.0
-    operational_transparency: 16.7
-  previous_composite: 44.3
+    operational_transparency: 21.4
+  previous_composite: 43.5
   provenance:
     conformance: derived
     contracts:
@@ -321,9 +340,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 32.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

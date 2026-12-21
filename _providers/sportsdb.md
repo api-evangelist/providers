@@ -29,26 +29,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
-    mcp_server: false
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: na
+    oss_license_coverage: na
+    pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-12-12'
+  score: 51.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 28
   slug: sportsdb-agentic-access
   summary_line: 28 operations
-api_count: 3
+api_count: 4
 apis:
 - baseURL: https://www.thesportsdb.com/api/v1/json
   baseurl_source: declared
@@ -205,7 +209,42 @@ apis:
     question: Which seasons are available for a league?
   phrasing_ops: 3
   slug: sportsdb-seasons-api
-artifact_total: 27
+- baseURL: https://www.thesportsdb.com/api/v2/json
+  baseurl_source: declared
+  description: Retrieve all supported countries, sports, or leagues. This endpoint provides a comprehensive list of all entities available in the API.
+  name: TheSportsDB V2 API All API
+  slug: sportsdb-v2-api-all-api
+- baseURL: https://www.thesportsdb.com/api/v2/json
+  baseurl_source: declared
+  description: Filter events by date, country, sport, or channel. This endpoint allows you to narrow down events based on specific criteria such as date or country.
+  name: TheSportsDB V2 API Filter API
+  slug: sportsdb-v2-api-filter-api
+- baseURL: https://www.thesportsdb.com/api/v2/json
+  baseurl_source: declared
+  description: List all teams, seasons, players, or venues for a specific league or team. This endpoint allows you to retrieve collections of entities related to a specific league or team.
+  name: TheSportsDB V2 API List API
+  slug: sportsdb-v2-api-list-api
+- baseURL: https://www.thesportsdb.com/api/v2/json
+  baseurl_source: declared
+  description: Livescores endpoints to retrieve live scores for specific sports or leagues. This endpoint provides real-time scores for ongoing matches or events.
+  name: TheSportsDB V2 API Livescores API
+  slug: sportsdb-v2-api-livescores-api
+- baseURL: https://www.thesportsdb.com/api/v2/json
+  baseurl_source: declared
+  description: Lookup for any sports league, team, player, event, or venue using their unique IDs. This endpoint provides detailed information about specific entities based on their IDs.
+  name: TheSportsDB V2 API Lookup API
+  slug: sportsdb-v2-api-lookup-api
+- baseURL: https://www.thesportsdb.com/api/v2/json
+  baseurl_source: declared
+  description: Schedule endpoints to retrieve upcoming or previous events for leagues, teams, or venues. This endpoint allows you to get scheduled events based on specific criteria such as league or team.
+  name: TheSportsDB V2 API Schedule API
+  slug: sportsdb-v2-api-schedule-api
+- baseURL: https://www.thesportsdb.com/api/v2/json
+  baseurl_source: declared
+  description: Search for any sports league, team, player, event, or venue using a text string. This endpoint allows you to find specific entities based on their names.
+  name: TheSportsDB V2 API Search API
+  slug: sportsdb-v2-api-search-api
+artifact_total: 43
 collections:
 - collection_type: open
   name: TheSportsDB Events API
@@ -232,9 +271,92 @@ collections:
   name: TheSportsDB API
   slug: open-sportsdb
 common:
+- group: design
+  href: https://artifacts.apis.io/sportsdb/rules/thesportsdb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thesportsdb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sportsdb/rules/sportsdb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sportsdb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sportsdb/json-ld/sportsdb-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sportsdb-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sportsdb/vocabulary/sportsdb-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sportsdb-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/sportsdb/data-model/sportsdb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sportsdb-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/sportsdb/errors/sportsdb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sportsdb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sportsdb/conformance/sportsdb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sportsdb-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/sportsdb/overlays/sportsdb-events-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/sportsdb-events-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/sportsdb/llms/sportsdb-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sportsdb-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/sportsdb/mcp/sportsdb-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/sportsdb-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/sportsdb/well-known/sportsdb-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sportsdb-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sportsdb/hosts/sportsdb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sportsdb-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sportsdb/vendors/sportsdb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sportsdb-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/sportsdb/packages/sportsdb-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/sportsdb-packages.yml
+- group: build
+  href: https://artifacts.apis.io/sportsdb/packages/sportsdb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/sportsdb-packages.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.thesportsdb.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://r2.thesportsdb.com/images/media/league/fanart/xpwsrw1421853005.jpg
 - group: other
   href: https://artifacts.apis.io/sportsdb/capabilities/sportsdb-capability-edges.yml
-  title: ''
+  title: TheSportsDB Business Capability Map
   type: CapabilityMap
   url: capabilities/sportsdb-capability-edges.yml
 - group: agent
@@ -252,10 +374,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/sportsdb-authentication.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/thesportsdb
 - group: company
   title: ''
   type: Website
@@ -280,11 +398,11 @@ common:
   type: FinOps
   url: finops/sportsdb-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.thesportsdb.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://thesportsdb.com/.well-known/agent-skills/index.json
 created: '2026-06-25'
@@ -299,6 +417,24 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sportsdb.png
 json_schemas:
+- name: EventBroadcast
+  property_count: 1
+  slug: sportsdb-event-broadcast
+- name: EventLookup
+  property_count: 1
+  slug: sportsdb-event-lookup
+- name: EventScheduleList
+  property_count: 1
+  slug: sportsdb-event-schedule-list
+- name: EventTimeline
+  property_count: 1
+  slug: sportsdb-event-timeline
+- name: PlayerLookup
+  property_count: 1
+  slug: sportsdb-player-lookup
+- name: TeamInfo
+  property_count: 1
+  slug: sportsdb-team-info
 - name: TheSportsDB Team
   property_count: 16
   slug: thesportsdb-team
@@ -307,32 +443,52 @@ json_structures:
   property_count: 0
   slug: thesportsdb-structure
 jsonld:
+- class_count: 43
+  name: Sportsdb Context
+  property_count: 64
+  slug: sportsdb-context
 - class_count: 0
   name: Thesportsdb Context
   property_count: 4
   slug: thesportsdb-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at www.thesportsdb.com requiring an API key.
+  name: TheSportsDB MCP Server
+  slug: sportsdb-mcp-yml
 modified: '2026-06-25'
 name: TheSportsDB
 nav: Providers
 network: true
-overview: 'TheSportsDB publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Events API, Leagues API, Livescores API, and 6 more. Tagged areas include Sports, Sports Data, Team, Player, and Event.
+overview: 'TheSportsDB publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Events API, Leagues API, Livescores API, and 13 more. Tagged areas include Sports, Sports Data, Team, Player, and Event.
 
 
-  The TheSportsDB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The TheSportsDB catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  TheSportsDB''s developer surface includes authentication, documentation, and 10 more developer resources.'
+  TheSportsDB''s developer surface includes pricing, authentication, documentation, and 25 more developer resources.'
 plans:
 - name: TheSportsDB Plans Pricing
   plan_count: 3
   slug: sportsdb-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: TheSportsDB Rate Limits
   slug: sportsdb-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: TheSportsDB API Rules
+  rule_count: 61
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 6
+  slug: sportsdb-rules
 - authorship: unmarked
   effective_rule_count: 8
   extends: []
@@ -345,51 +501,57 @@ rules:
     warn: 5
   slug: thesportsdb-rules
 score:
-  band: thin
-  composite: 33.8
+  band: developing
+  composite: 42.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
-    base: 34.44
+    base: 42.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.79
+    uncapped: 42.35
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 64.2
+    artifact_dirs: 30
+    catalog_earned: 71.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.9
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 8.6
   facets:
-    access_clarity: 6.4
-    contract_governance: 23.5
-    contract_quality: 63.5
-    developer_ergonomics: 28.4
-    discoverability: 78.6
+    access_clarity: 14.9
+    contract_governance: 35.6
+    contract_quality: 73.4
+    developer_ergonomics: 35.3
+    discoverability: 91.7
     operational_transparency: 7.1
-  previous_composite: 32.6
+  previous_composite: 33.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 9
+      total: 16
+    mcp: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -403,7 +565,7 @@ security:
 - kind: domain-security
   name: TheSportsDB Domain Security
   slug: sportsdb-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 slug: sportsdb
 tags:
 - Sports

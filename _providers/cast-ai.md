@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -138,7 +142,7 @@ apis:
   description: Manage workload optimization settings, view workload recommendations, and configure workload autoscaling.
   name: CAST AI Workload Optimization API
   slug: cast-ai-workload-optimization-api
-artifact_total: 109
+artifact_total: 133
 collections:
 - collection_type: postman
   name: CAST AI Kubernetes Cost Optimization AI Enabler API
@@ -356,7 +360,7 @@ common:
   url: finops/cast-ai-finops.yml
 - group: other
   href: https://artifacts.apis.io/cast-ai/capabilities/cast-ai-capability-edges.yml
-  title: ''
+  title: CAST AI Business Capability Map
   type: CapabilityMap
   url: capabilities/cast-ai-capability-edges.yml
 - group: build
@@ -450,6 +454,10 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@CASTAI
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cast.ai/integrations/
 - group: agent
   title: ''
   type: LlmsText
@@ -470,11 +478,11 @@ common:
   type: Eligibility
   url: eligibility/cast-ai-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/castai/k8s-ai-workshop
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/castai/kimchi-workshop
 created: '2024-07-02'
@@ -515,6 +523,31 @@ finops:
   slug: cast-ai-finops
   template: true
 image: https://kinlane-productions2.s3.amazonaws.com/apis-json-icons/swagger-ui-n0PWZL5D.png
+integrations:
+- name: AWS
+- name: Google Cloud
+- name: Azure
+- name: Oracle Cloud
+- name: IBM Cloud
+- name: AliCloud
+- name: EKS
+- name: GKE
+- name: AKS
+- name: OpenShift
+- name: Rancher
+- name: kOps
+- name: Karpenter
+- name: Terraform
+- name: Prometheus
+- name: Grafana
+- name: Datadog
+- name: OpenTelemetry
+- name: Jira
+- name: Slack
+- name: PagerDuty
+- name: ServiceNow
+- name: PostgreSQL
+- name: MySQL
 json_schemas:
 - name: CAST AI Cluster
   property_count: 10
@@ -554,12 +587,12 @@ overview: 'CAST AI publishes 1 API contract, indexed on the [APIs.io](https://ap
   The CAST AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  CAST AI''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, engineering blog, GitHub presence, and 44 more developer resources.'
+  CAST AI''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, engineering blog, GitHub presence, and 45 more developer resources.'
 plans:
 - name: CAST AI Plans Pricing
   plan_count: 0
   slug: cast-ai-plans-pricing
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: CAST AI Rate Limits
@@ -590,14 +623,14 @@ rules:
   slug: cast-ai-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -607,15 +640,15 @@ score:
       weight: 0.1
     base: 52.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.83
+    uncapped: 54.96
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.2
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -623,7 +656,7 @@ score:
     developer_ergonomics: 44.8
     discoverability: 76.7
     operational_transparency: 45.2
-  previous_composite: 50.5
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -639,9 +672,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

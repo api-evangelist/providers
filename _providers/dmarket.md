@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -250,6 +254,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/dmarket-eligibility.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Docs are served as a JavaScript-rendered Swagger UI with no machine‑readable OpenAPI spec available.
+  evidence:
+  - status: 200
+    url: https://docs.dmarket.com/v1/swagger.html
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: 'DMarket is a marketplace for trading in-game items and skins across titles like CS2 (CS:GO), Dota 2, Team Fortress 2, and Rust. It offers a public JSON-based Trading API that lets developers programmatically manage their DMarket inventory: read account balance, sync and deposit items from linked game inventories, create and manage sell offers, place standing buy orders (targets), buy and withdraw assets, read aggregated market prices, and pull sales history. Requests authenticate with a public API key plus a per-request Ed25519 signature. DMarket was surfaced as a portfolio company of Pantera Capital. Sector: crypto / gaming.'
 image: https://dmarket.com/apple-touch-icon.png
@@ -346,30 +358,30 @@ overview: 'DMarket publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   DMarket''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
-  effective_rule_count: 93
+  effective_rule_count: 94
   extends:
   - spectral:oas
   name: DMarket API Rules
-  rule_count: 52
+  rule_count: 53
   severity_counts:
-    error: 42
+    error: 41
     hint: 0
-    info: 2
-    warn: 8
+    info: 5
+    warn: 7
   slug: dmarket-rules
 score:
   band: developing
-  composite: 42.3
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.45
+      contribution: -0.27
       facet: regulatory
       mean: 20.6
-      score: 17.6
+      score: 18.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -379,15 +391,15 @@ score:
       weight: 0.1
     base: 43.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.33
+    uncapped: 42.51
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 0.2
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
@@ -395,7 +407,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 39.0
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,9 +423,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 17.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

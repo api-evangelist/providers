@@ -4,6 +4,6 @@ layout: provider
 name: digitalasset2
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 8
 slug: digitalasset2
 ---

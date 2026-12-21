@@ -1,14 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
-  public: false
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Open access
+  onboarding: open
+  pricing: free
+  public: true
   source:
+  - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -27,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: Search and retrieve protein entries from UniProtKB, which integrates Swiss-Prot (manually reviewed) and TrEMBL (computationally annotated) databases. Supports full-text and field-specific queries, ret
@@ -68,6 +76,26 @@ apis:
   slug: ebi-proteins-rest-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/uniprot/hosts/uniprot-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/uniprot-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/uniprot/integrations/uniprot-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/uniprot-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/uniprot/packages/uniprot-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/uniprot-packages.yml
+- group: build
+  href: https://artifacts.apis.io/uniprot/packages/uniprot-packages.yml
+  title: ''
+  type: Packages
+  url: packages/uniprot-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/uniprot/plans/free.yml
   title: ''
@@ -96,6 +124,40 @@ common:
   title: ''
   type: DomainSecurity
   url: security/uniprot-domain-security.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.uniprot.org/help/api
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.uniprot.org/help/api
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.uniprot.org/help/getting_started
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.uniprot.org/help/contact
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.uniprot.org/help/license
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.uniprot.org/help/privacy
+coverage:
+  checked: '2026-12-11'
+  detail: Provider documentation pages exist but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec was found.
+  evidence:
+  - status: 404
+    url: https://rest.uniprot.org/openapi.json
+  - status: 200
+    url: https://rest.uniprot.org/docs
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2002-01-01'
 description: UniProt is the world's leading high-quality, comprehensive, and freely accessible resource for protein sequence and functional annotation data. Maintained by the UniProt Consortium (EMBL-EBI, SIB, and PIR), it integrates information from experimental literature and computational analysis to provide a single authoritative source on protein function, taxonomy, sequences, cross-references, and disease associations. UniProt exposes a REST API at rest.uniprot.org for searching and retrieving entries from UniProtKB, UniRef, UniParc, Proteomes, and supporting services such as ID mapping. All data is freely available under Creative Commons Attribution 4.0.
 finops:
@@ -123,56 +185,57 @@ overview: 'UniProt is listed with 7 APIs on the [APIs.io](https://apis.io/) netw
   The UniProt catalog on APIs.io includes 1 JSON-LD context.
 
 
-  UniProt''s developer surface includes engineering blog and 5 more developer resources.'
+  UniProt''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, and 11 more developer resources.'
 plans:
 - name: Free
-  plan_count: 0
+  plan_count: 1
   slug: free
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: Default
   slug: default
 score:
-  band: emerging
-  composite: 20.4
+  band: thin
+  composite: 29.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.22
       facet: regulatory
       mean: 12.1
-      score: 7.0
+      score: 10.6
       weight: 0.15
-    base: 21.21
+    base: 29.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.44
+    uncapped: 29.6
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 48.0
+    artifact_dirs: 15
+    catalog_earned: 50.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.0
+    catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 9.2
   facets:
-    access_clarity: 8.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 36.5
-    developer_ergonomics: 11.6
+    developer_ergonomics: 41.9
     discoverability: 71.4
     operational_transparency: 7.1
-  previous_composite: 20.5
-  provenance: null
+  previous_composite: 20.4
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

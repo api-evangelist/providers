@@ -19,7 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    cli: na
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-12-12'
+  score: 28.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 0
@@ -249,6 +253,29 @@ apis:
   baseurl_source: declared
   description: The Instances API from Catchpoint — 6 operation(s) for instances.
   name: Catchpoint Instances API
+  phrasing_intents:
+  - id: getV2InstancesByNodeIds
+    intent: Get instances on a node
+    question: Which instances are running on a given Enterprise Node?
+  - id: getV2Instances
+    intent: List instances
+    question: What instances exist in my division?
+  - id: postV2Instances
+    intent: Create an instance on a node
+    question: How do I add a new instance to an existing node?
+  - id: patchV2InstancesByInstanceId
+    intent: Update an enterprise node instance
+    question: Can I change just one property of an existing enterprise node instance?
+  - id: getV2InstancesStatusByInstanceIds
+    intent: Check instance statuses
+    question: Are these instances active or inactive?
+  - id: patchV2InstancesStatus
+    intent: Set instance statuses
+    question: How do I deactivate several instances at once?
+  - id: getV2InstancesHardwareByNodeId
+    intent: Get instance hardware usage
+    question: How much CPU and memory are my instances using?
+  phrasing_ops: 7
   slug: catchpoint-instances-api
 - baseURL: https://io.catchpoint.com/api
   baseurl_source: declared
@@ -753,6 +780,11 @@ collections:
   name: Catchpoint REST API v2.0 Account Workflow API
   slug: open-catchpoint-workflow-api
 common:
+- group: build
+  href: https://artifacts.apis.io/catchpoint/cli/catchpoint-cli.yml
+  title: ''
+  type: CLI
+  url: cli/catchpoint-cli.yml
 - group: commercial
   href: https://artifacts.apis.io/catchpoint/finops/catchpoint-finops.yml
   title: ''
@@ -818,7 +850,7 @@ common:
   url: https://www.catchpoint.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/catchpoint/capabilities/catchpoint-capability-edges.yml
-  title: ''
+  title: Catchpoint Business Capability Map
   type: CapabilityMap
   url: capabilities/catchpoint-capability-edges.yml
 - group: agent
@@ -987,6 +1019,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/catchpoint-data-license.yml
+coverage:
+  checked: '2026-12-14'
+  detail: API requires bearer token API key for all endpoints, blocking unauthenticated probing.
+  evidence:
+  - status: 200
+    url: https://docs.catchpoint.com/docs/rest-api-v2-guide
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: Catchpoint is a leading Internet Performance Monitoring (IPM) company. Its platform combines the largest independent global observability network (thousands of synthetic agents across 100+ countries plus BGP peers) with synthetic monitoring, real user monitoring (RUM), BGP monitoring, endpoint/workforce monitoring, tracing, and Internet Sonar to give teams end-to-end visibility across the entire Internet Stack — networks, DNS, CDN, SASE, and third-party services — from the end-user perspective. Catchpoint exposes a REST API v2 (bearer API key, JSON) for managing synthetic tests, monitoring nodes and node groups, products/folders, alerts, contacts, SLOs, insights, and usage reporting, plus alert/test-data/BGP webhooks and an official Terraform provider. Catchpoint is a portfolio company of Sapphire Ventures.
 finops:
@@ -1072,12 +1112,12 @@ overview: 'Catchpoint publishes 1 API contract, indexed on the [APIs.io](https:/
   The Catchpoint catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Catchpoint''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 43 more developer resources.'
+  Catchpoint''s developer surface includes CLI, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 44 more developer resources.'
 plans:
 - name: Catchpoint Plans Pricing
   plan_count: 3
   slug: catchpoint-plans-pricing
-random_paper: 5
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -1092,15 +1132,15 @@ rules:
     warn: 6
   slug: catchpoint-rules
 score:
-  band: strong
-  composite: 65.7
+  band: exemplar
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1108,25 +1148,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.26
+    base: 66.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.7
+    uncapped: 67.65
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 48
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.3
+  delta: 1.9
   facets:
     access_clarity: 92.6
     contract_governance: 22.0
     contract_quality: 60.5
-    developer_ergonomics: 59.9
+    developer_ergonomics: 69.2
     discoverability: 85.7
     operational_transparency: 57.1
-  previous_composite: 59.4
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1148,10 +1188,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

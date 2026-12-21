@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -61,56 +65,162 @@ apis:
   baseurl_source: declared
   description: API Key-related queries
   name: Rentle API Keys API
+  phrasing_intents:
+  - id: key_list
+    intent: See the API key I'm using
+    question: Which API key is my app calling with right now?
+  phrasing_ops: 1
   slug: rentle-api-keys-api
 - baseURL: https://api.twicecommerce.com/admin
   baseurl_source: declared
   description: Category-related queries
   name: Rentle Categories API
+  phrasing_intents:
+  - id: categories_get
+    intent: Get a category
+    question: How do I look up one category by its id?
+  - id: categories_list
+    intent: List a merchant's categories
+    question: Which categories does my merchant have?
+  phrasing_ops: 2
   slug: rentle-categories-api
 - baseURL: https://api.twicecommerce.com/admin
   baseurl_source: declared
   description: Customer-related queries
   name: Rentle Customers API
+  phrasing_intents:
+  - id: customers_list
+    intent: List all customers
+    question: Which customers does my merchant have?
+  - id: customers_search
+    intent: Search customers by email or name
+    question: Which customers have a specific email address?
+  - id: customers_get
+    intent: Get a customer
+    question: How do I look up one customer by id?
+  phrasing_ops: 3
   slug: rentle-customers-api
 - baseURL: https://api.twicecommerce.com/admin
   baseurl_source: declared
   description: Discount code-related queries
   name: Rentle Discount Codes API
+  phrasing_intents:
+  - id: discountCodes_get
+    intent: Get a discount code
+    question: How do I look up one discount code by its ID?
+  - id: discountCodes_remove
+    intent: Delete a discount code
+    question: Can I remove a discount code that is no longer in use?
+  - id: discountCodes_list
+    intent: List discount codes
+    question: Which discount codes are set up in my account?
+  - id: discountCodes_create
+    intent: Create a discount code
+    question: How do I create a new discount code for a promotion?
+  phrasing_ops: 4
   slug: rentle-discount-codes-api
 - baseURL: https://api.twicecommerce.com/admin
   baseurl_source: declared
   description: Inventory-related queries
   name: Rentle Inventory Articles API
+  phrasing_intents:
+  - id: inventoryArticles_get
+    intent: Get an inventory article
+    question: How do I look up one inventory article?
+  - id: inventoryArticles_list
+    intent: List inventory articles
+    question: What inventory articles are in my store?
+  phrasing_ops: 2
   slug: rentle-inventory-articles-api
 - baseURL: https://api.twicecommerce.com/admin
   baseurl_source: declared
   description: The Inventory SKUs API from Rentle — 2 operation(s) for inventory skus.
   name: Rentle Inventory SKUs API
+  phrasing_intents:
+  - id: skus_get
+    intent: Get an inventory SKU
+    question: How do I look up one inventory SKU by its ID?
+  - id: skus_list
+    intent: List a merchant's inventory SKUs
+    question: Which inventory SKUs does my merchant have?
+  phrasing_ops: 2
   slug: rentle-inventory-skus-api
 - baseURL: https://api.twicecommerce.com/admin
   baseurl_source: declared
   description: Merchant-related queries
   name: Rentle Merchant API
+  phrasing_intents:
+  - id: merchant_get
+    intent: Get my merchant account details
+    question: What account information do I have on file for my merchant?
+  phrasing_ops: 1
   slug: rentle-merchant-api
 - baseURL: https://api.twicecommerce.com/admin
   baseurl_source: declared
   description: Order-related queries
   name: Rentle Orders API
+  phrasing_intents:
+  - id: orders_get
+    intent: Get a rental order
+    question: How do I look up one rental order by its ID?
+  - id: orders_update
+    intent: Mark an order as prepared or add a comment
+    question: How do I mark a rental order as prepared?
+  - id: orders_list
+    intent: List rental orders
+    question: Which rental orders has my store taken?
+  - id: orders_create
+    intent: Create a rental order
+    question: How do I create a new rental order for a customer?
+  phrasing_ops: 4
   slug: rentle-orders-api
 - baseURL: https://api.twicecommerce.com/admin
   baseurl_source: declared
   description: Product-related queries
   name: Rentle Products API
+  phrasing_intents:
+  - id: products_get
+    intent: Get a product
+    question: How do I look up one product's details by id?
+  - id: products_remove
+    intent: Delete a product
+    question: How do I delete a product?
+  - id: products_list
+    intent: List a merchant's products
+    question: What products does my merchant account have?
+  phrasing_ops: 3
   slug: rentle-products-api
 - baseURL: https://api.twicecommerce.com/admin
   baseurl_source: declared
   description: Store-related queries
   name: Rentle Stores API
+  phrasing_intents:
+  - id: store_get
+    intent: Get one store
+    question: How do I look up a single store by id?
+  - id: store_list
+    intent: List all stores
+    question: Which stores belong to my account?
+  phrasing_ops: 2
   slug: rentle-stores-api
 - baseURL: https://api.twicecommerce.com/admin
   baseurl_source: declared
   description: 'This section describes API endpoints you can use to configure webhooks. Check the [webhook events section](#tag/WebhooksOverview) for more inforation regarding the webhooks events that Twice delivers '
   name: Rentle Webhooks API
+  phrasing_intents:
+  - id: webhooks_get
+    intent: Get a webhook
+    question: How do I look up one webhook by id?
+  - id: webhooks_remove
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer use?
+  - id: webhooks_list
+    intent: List webhooks
+    question: Which webhooks are set up for my account?
+  - id: webhooks_create
+    intent: Create a webhook
+    question: How do I send a webhook to a URL when a payment event happens?
+  phrasing_ops: 4
   slug: rentle-webhooks-api
 - baseURL: https://api.twicecommerce.com/admin
   baseurl_source: declared
@@ -169,7 +279,7 @@ common:
   url: plans/rentle-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/rentle/capabilities/rentle-capability-edges.yml
-  title: ''
+  title: Rentle Business Capability Map
   type: CapabilityMap
   url: capabilities/rentle-capability-edges.yml
 - group: agent
@@ -309,7 +419,7 @@ plans:
 - name: Rentle Price Estimates
   plan_count: 0
   slug: rentle-price-estimates
-random_paper: 6
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -329,10 +439,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -342,7 +452,7 @@ score:
       weight: 0.1
     base: 51.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.13
+    uncapped: 51.14
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -350,7 +460,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
@@ -358,7 +468,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 40.5
-  previous_composite: 47.5
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -374,9 +484,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

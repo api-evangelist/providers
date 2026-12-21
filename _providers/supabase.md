@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.6
-  scored_at: '2026-12-12'
+  score: 61.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -151,7 +155,7 @@ apis:
     question: Which OAuth providers are enabled on my auth server?
   phrasing_ops: 1
   slug: supabase-configuration-api
-- baseURL: https://api.supabase.com/v1
+- baseURL: https://api.supabase.com
   baseurl_source: spec
   description: Manage database configurations, migrations, and extensions.
   name: Supabase Database API
@@ -164,7 +168,7 @@ apis:
     question: How do I run a new SQL migration on my Supabase project?
   phrasing_ops: 2
   slug: supabase-database-api
-- baseURL: https://api.supabase.com/v1
+- baseURL: https://api.supabase.com
   baseurl_source: spec
   description: Configure custom domains and vanity subdomains for projects.
   name: Supabase Domains API
@@ -290,7 +294,7 @@ apis:
     question: How do I move a file to a different folder or bucket?
   phrasing_ops: 9
   slug: supabase-objects-api
-- baseURL: https://api.supabase.com/v1
+- baseURL: https://api.supabase.com
   baseurl_source: spec
   description: Manage organizations including membership, billing, and settings.
   name: Supabase Organizations API
@@ -481,7 +485,7 @@ apis:
   description: Visit [https://supabase.github.io/storage/](https://supabase.github.io/storage/) for complete documentation.
   name: Supabase Storage API
   slug: supabase-storage-api
-artifact_total: 136
+artifact_total: 173
 asyncapis:
 - description: 'The Supabase Realtime API enables real-time communication over WebSocket connections using the Phoenix Channel protocol (v2). It supports three main features: Postgres Changes for subscribing to INSER'
   name: Supabase Realtime API
@@ -734,7 +738,7 @@ common:
   url: finops/supabase-finops.yml
 - group: other
   href: https://artifacts.apis.io/supabase/capabilities/supabase-capability-edges.yml
-  title: ''
+  title: Supabase Business Capability Map
   type: CapabilityMap
   url: capabilities/supabase-capability-edges.yml
 - group: agent
@@ -798,12 +802,16 @@ common:
   title: ''
   type: X
   url: https://twitter.com/supabase
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://supabase.com/partners
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://supabase.com/blog/remote-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/supabase/agent-skills
 - group: other
@@ -812,15 +820,15 @@ common:
   type: Attestations
   url: compliance/supabase-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/supabase/mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/supabase/evals
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://supabase.com/.well-known/agent-skills/index.json
 created: '2026-05-02'
@@ -862,6 +870,9 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/supabase.png
 json_schemas:
+- name: ActionRunResponse_Output
+  property_count: 8
+  slug: supabase-action-run-response-output
 - name: ActivateCustomHostnameRequest
   property_count: 1
   slug: supabase-activate-custom-hostname-request
@@ -874,21 +885,42 @@ json_schemas:
 - name: AdminUpdateUserRequest
   property_count: 9
   slug: supabase-admin-update-user-request
+- name: AnalyticsResponse_Output
+  property_count: 2
+  slug: supabase-analytics-response-output
 - name: ApiKey
   property_count: 2
   slug: supabase-api-key
+- name: ApplyProjectAddonBody
+  property_count: 2
+  slug: supabase-apply-project-addon-body
+- name: AuthConfigResponse_Output
+  property_count: 239
+  slug: supabase-auth-config-response-output
 - name: AuthResponse
   property_count: 6
   slug: supabase-auth-response
 - name: AuthSettings
   property_count: 5
   slug: supabase-auth-settings
+- name: BranchResponse_Output
+  property_count: 17
+  slug: supabase-branch-response-output
 - name: Bucket
   property_count: 8
   slug: supabase-bucket
+- name: BulkUpdateFunctionBody
+  property_count: 0
+  slug: supabase-bulk-update-function-body
+- name: BulkUpdateFunctionResponse_Output
+  property_count: 1
+  slug: supabase-bulk-update-function-response-output
 - name: CopyObjectRequest
   property_count: 4
   slug: supabase-copy-object-request
+- name: CreateBranchBody
+  property_count: 11
+  slug: supabase-create-branch-body
 - name: CreateBucketRequest
   property_count: 5
   slug: supabase-create-bucket-request
@@ -904,24 +936,48 @@ json_schemas:
 - name: CreateProjectRequest
   property_count: 5
   slug: supabase-create-project-request
+- name: CreateProviderBody
+  property_count: 7
+  slug: supabase-create-provider-body
 - name: CreateSecretRequest
   property_count: 2
   slug: supabase-create-secret-request
+- name: CreateSigningKeyBody
+  property_count: 3
+  slug: supabase-create-signing-key-body
 - name: CustomHostname
   property_count: 2
   slug: supabase-custom-hostname
 - name: DatabaseMigration
   property_count: 3
   slug: supabase-database-migration
+- name: DeployFunctionResponse_Output
+  property_count: 12
+  slug: supabase-deploy-function-response-output
 - name: EdgeFunction
   property_count: 8
   slug: supabase-edge-function
 - name: EnrollMfaRequest
   property_count: 3
   slug: supabase-enroll-mfa-request
+- name: FunctionResponse_Output
+  property_count: 12
+  slug: supabase-function-response-output
+- name: FunctionSlugResponse_Output
+  property_count: 12
+  slug: supabase-function-slug-response-output
 - name: IdTokenGrantRequest
   property_count: 3
   slug: supabase-id-token-grant-request
+- name: ListActionRunResponse_Output
+  property_count: 0
+  slug: supabase-list-action-run-response-output
+- name: ListProjectAddonsResponse_Output
+  property_count: 2
+  slug: supabase-list-project-addons-response-output
+- name: ListProvidersResponse_Output
+  property_count: 1
+  slug: supabase-list-providers-response-output
 - name: MfaChallenge
   property_count: 2
   slug: supabase-mfa-challenge
@@ -934,6 +990,15 @@ json_schemas:
 - name: NetworkRestrictions
   property_count: 1
   slug: supabase-network-restrictions
+- name: OAuthRevokeTokenBody
+  property_count: 3
+  slug: supabase-oauth-revoke-token-body
+- name: OAuthTokenBody
+  property_count: 10
+  slug: supabase-oauth-token-body
+- name: OAuthTokenResponse_Output
+  property_count: 6
+  slug: supabase-oauth-token-response-output
 - name: ObjectResponse
   property_count: 1
   slug: supabase-object-response
@@ -949,9 +1014,15 @@ json_schemas:
 - name: PasswordGrantRequest
   property_count: 3
   slug: supabase-password-grant-request
+- name: PostgrestConfigWithJWTSecretResponse_Output
+  property_count: 8
+  slug: supabase-postgrest-config-with-jwtsecret-response-output
 - name: Supabase Project
   property_count: 12
   slug: supabase-project
+- name: RealtimeConfigResponse_Output
+  property_count: 13
+  slug: supabase-realtime-config-response-output
 - name: Secret
   property_count: 1
   slug: supabase-secret
@@ -961,21 +1032,69 @@ json_schemas:
 - name: SignUpRequest
   property_count: 5
   slug: supabase-sign-up-request
+- name: SigningKeysResponse_Output
+  property_count: 1
+  slug: supabase-signing-keys-response-output
+- name: StorageConfigResponse_Output
+  property_count: 5
+  slug: supabase-storage-config-response-output
 - name: StorageObject
   property_count: 8
   slug: supabase-storage-object
+- name: UpdateAuthConfigBody
+  property_count: 236
+  slug: supabase-update-auth-config-body
+- name: UpdateBranchBody
+  property_count: 7
+  slug: supabase-update-branch-body
 - name: UpdateBucketRequest
   property_count: 3
   slug: supabase-update-bucket-request
 - name: UpdateFunctionRequest
   property_count: 2
   slug: supabase-update-function-request
+- name: UpdateRealtimeConfigBody
+  property_count: 12
+  slug: supabase-update-realtime-config-body
+- name: UpdateRunStatusBody
+  property_count: 8
+  slug: supabase-update-run-status-body
+- name: UpdateStorageConfigBody
+  property_count: 3
+  slug: supabase-update-storage-config-body
 - name: UpdateUserRequest
   property_count: 5
   slug: supabase-update-user-request
 - name: User
   property_count: 15
   slug: supabase-user
+- name: V1GetUsageApiCountResponse_Output
+  property_count: 2
+  slug: supabase-v1-get-usage-api-count-response-output
+- name: V1GetUsageApiRequestsCountResponse_Output
+  property_count: 2
+  slug: supabase-v1-get-usage-api-requests-count-response-output
+- name: V1PostProjectLogsBody
+  property_count: 4
+  slug: supabase-v1-post-project-logs-body
+- name: V1PostgrestConfigResponse_Output
+  property_count: 7
+  slug: supabase-v1-postgrest-config-response-output
+- name: V1ProfileResponse_Output
+  property_count: 3
+  slug: supabase-v1-profile-response-output
+- name: V1ProjectAdvisorsResponse_Output
+  property_count: 1
+  slug: supabase-v1-project-advisors-response-output
+- name: V1StorageBucketResponse_Output
+  property_count: 6
+  slug: supabase-v1-storage-bucket-response-output
+- name: V1UpdateFunctionBodyEszip
+  property_count: 0
+  slug: supabase-v1-update-function-body-eszip
+- name: V1UpdatePostgrestConfigBody
+  property_count: 7
+  slug: supabase-v1-update-postgrest-config-body
 - name: VanitySubdomain
   property_count: 2
   slug: supabase-vanity-subdomain
@@ -1009,7 +1128,7 @@ overview: 'Supabase publishes 6 API contracts, indexed on the [APIs.io](https://
   The Supabase catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Supabase''s developer surface includes CLI, changelog, getting-started guide, API reference, authentication, documentation, pricing, and 49 more developer resources.'
+  Supabase''s developer surface includes CLI, changelog, getting-started guide, API reference, authentication, documentation, pricing, and 50 more developer resources.'
 plans:
 - name: Supabase Plans Pricing
   plan_count: 17
@@ -1065,14 +1184,14 @@ scopes:
   summary_line: 26 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 76.9
+  composite: 77.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1080,32 +1199,32 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 69.81
+    base: 70.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.93
+    uncapped: 77.34
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 49
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 27.1
+  delta: 0.4
   facets:
     access_clarity: 85.1
     contract_governance: 45.5
-    contract_quality: 69.4
+    contract_quality: 71.2
     developer_ergonomics: 73.8
     discoverability: 71.7
     operational_transparency: 61.9
-  previous_composite: 49.8
+  previous_composite: 76.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 33.3
       total: 30
     mcp: first-party
     skills: derived
@@ -1120,10 +1239,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

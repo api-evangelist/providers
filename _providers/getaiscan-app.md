@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 33.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -115,7 +119,7 @@ common:
   type: LLMsTxt
   url: llms/getaiscan-app-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://getaiscan.app/llms.txt
 - group: auth
@@ -197,7 +201,7 @@ plans:
 - name: AIScan Plans Pricing
   plan_count: 20
   slug: getaiscan-app-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: AIScan Rate Limits
@@ -217,14 +221,14 @@ rules:
   slug: getaiscan-app-rules
 score:
   band: thin
-  composite: 37.7
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.74
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 10.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -234,7 +238,7 @@ score:
       weight: 0.1
     base: 39.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.68
+    uncapped: 37.58
   coverage:
     artifact_dirs: 26
     catalog_earned: 56.5
@@ -250,7 +254,7 @@ score:
     developer_ergonomics: 32.0
     discoverability: 78.6
     operational_transparency: 0.0
-  previous_composite: 37.8
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -266,9 +270,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

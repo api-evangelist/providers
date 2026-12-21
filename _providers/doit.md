@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 73.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 115
   human_in_the_loop: 2
@@ -1035,12 +1039,12 @@ asyncapis:
   slug: doit-events
 common:
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/doitintl/doit-mcp-server/blob/main/LICENSE
 - group: other
   href: https://artifacts.apis.io/doit/capabilities/doit-capability-edges.yml
-  title: ''
+  title: DoiT Business Capability Map
   type: CapabilityMap
   url: capabilities/doit-capability-edges.yml
 - group: agent
@@ -1246,33 +1250,28 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/doit/skills/doit-mcp-setup.md
-  title: ''
+  title: DoiT MCP setup
   type: AgentSkill
   url: skills/doit-mcp-setup.md
 - group: agent
   href: https://artifacts.apis.io/doit/skills/doit-mcp-reporting.md
-  title: ''
+  title: DoiT MCP reporting
   type: AgentSkill
   url: skills/doit-mcp-reporting.md
 - group: agent
   href: https://artifacts.apis.io/doit/skills/doit-mcp-anomaly-investigation.md
-  title: ''
+  title: DoiT MCP anomaly investigation
   type: AgentSkill
   url: skills/doit-mcp-anomaly-investigation.md
 - group: agent
   href: https://artifacts.apis.io/doit/skills/doit-mcp-api.md
-  title: ''
+  title: DoiT API integration
   type: AgentSkill
   url: skills/doit-mcp-api.md
 - group: build
   title: ''
   type: SourceCode
   url: https://github.com/doitintl
-- group: docs
-  href: https://artifacts.apis.io/doit/openapi/_original/doit-openapi-original.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/doit-openapi-original.yml
 - group: operate
   title: ''
   type: ChangeLogRSS
@@ -1308,15 +1307,15 @@ common:
   type: DataLicense
   url: data-license/doit-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/doitintl/doit-mcp-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/doitintl/Evaluation-Driven-Development-with-Amazon-Bedrock-AgentCore
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/doitintl/grafana-cloud-Intelligence-plugin
 created: '2026-08-12'
@@ -1345,12 +1344,12 @@ overview: 'DoiT publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The DoiT catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  DoiT''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 55 more developer resources.'
+  DoiT''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 54 more developer resources.'
 plans:
 - name: DoiT Plans Pricing
   plan_count: 9
   slug: doit-plans-pricing
-random_paper: 12
+random_paper: 32
 rate_limits:
 - limit_count: 2
   name: DoiT Rate Limits
@@ -1375,24 +1374,24 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.7
+  composite: 71.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.81
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 40.5
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
-    base: 64.95
+    base: 64.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.68
+    uncapped: 71.41
   coverage:
     artifact_dirs: 41
     catalog_earned: 61.5
@@ -1400,15 +1399,15 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: -2.3
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 66.5
+    contract_quality: 66.6
     developer_ergonomics: 74.4
     discoverability: 75.0
     operational_transparency: 58.3
-  previous_composite: 72.9
+  previous_composite: 73.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1424,13 +1423,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/doit/doit-2026-08-17T080051.png
 security:
 - kind: authentication

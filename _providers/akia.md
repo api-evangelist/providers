@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Akia's REST API (version 3, with version 4 resources for mini apps and reservations) for creating and searching customers and reservations, sending guest messages, reading properties, generating and r
@@ -137,6 +141,10 @@ common:
   title: ''
   type: Compliance
   url: https://www.akia.com/security
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.akia.com/marketplace
 - group: agent
   href: https://artifacts.apis.io/akia/well-known/akia-well-known.yml
   title: ''
@@ -243,12 +251,12 @@ overview: 'Akia is listed with 2 APIs on the [APIs.io](https://apis.io/) network
   The Akia catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Akia''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 27 more developer resources.'
+  Akia''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 28 more developer resources.'
 plans:
 - name: Akia Plans Pricing
   plan_count: 3
   slug: akia-plans-pricing
-random_paper: 14
+random_paper: 6
 scopes:
 - name: Akia Scopes
   scope_count: 16
@@ -256,18 +264,18 @@ scopes:
   summary_line: 16 scopes · authorizationCode
 score:
   band: developing
-  composite: 53.0
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.15
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 42.8
       weight: 0.15
     base: 48.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.95
+    uncapped: 53.1
   coverage:
     artifact_dirs: 26
     catalog_earned: 49.0
@@ -275,7 +283,7 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -283,18 +291,22 @@ score:
     developer_ergonomics: 55.8
     discoverability: 75.0
     operational_transparency: 16.7
-  previous_composite: 53.2
+  previous_composite: 53.0
   provenance:
     conformance: first-party
     mcp: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

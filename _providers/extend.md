@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -62,62 +66,209 @@ apis:
   baseurl_source: declared
   description: The Claims Management API from Extend — 2 operation(s) for claims management.
   name: Extend Claims Management API
+  phrasing_intents:
+  - id: claimPhotosList
+    intent: Get photos for a claim
+    question: What photos are required or uploaded for a claim?
+  phrasing_ops: 1
   slug: extend-claims-management-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
   description: The Contracts API from Extend — 2 operation(s) for contracts.
   name: Extend Contracts API
+  phrasing_intents:
+  - id: contractsSearch
+    intent: Search extended warranty contracts
+    question: How do I find the extended warranty contract for a customer's product?
+  - id: contractsGet
+    intent: Get an extended warranty contract
+    question: What coverage and plan details does a specific contract have?
+  - id: contractsUpdate
+    intent: Update an extended warranty contract
+    question: How do I change the status of an extended warranty contract?
+  phrasing_ops: 3
   slug: extend-contracts-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Leads API from Extend — 3 operation(s) for leads.
   name: Extend Leads API
+  phrasing_intents:
+  - id: createLead
+    intent: Create a lead for an extended warranty offer
+    question: How do I create a lead so I can offer an extended warranty to a customer?
+  - id: contractLeadsOffersBatchGet
+    intent: Get warranty offers for a store's leads
+    question: Which protection plans are available for all leads on a store's transaction?
+  - id: contractLeadsOfferGet
+    intent: Get offer details for one lead
+    question: What plans are available for a single lead?
+  phrasing_ops: 3
   slug: extend-leads-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
   description: The Offers API from Extend — 1 operation(s) for offers.
   name: Extend Offers API
+  phrasing_intents:
+  - id: getOffer
+    intent: Get warranty offers for a product
+    question: Which warranty plans and pricing are available for a product?
+  phrasing_ops: 1
   slug: extend-offers-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
   description: The Orders API from Extend — 13 operation(s) for orders.
   name: Extend Orders API
+  phrasing_intents:
+  - id: ordersCreate
+    intent: Create an order
+    question: How do I send a new order from my store to Extend?
+  - id: ordersUpsert
+    intent: Create or update an order
+    question: How do I create an order from a transaction ID my store already sent?
+  - id: ordersBatchCreate
+    intent: Create orders in bulk
+    question: Can I create many orders in one request?
+  - id: ordersBatchCreateHistorical
+    intent: Create historical orders in bulk
+    question: How do I import orders a customer placed before I started selling protection plans?
+  - id: ordersSearch
+    intent: Search orders by transaction ID or customer
+    question: How do I find an order by its transaction ID?
+  - id: ordersGet
+    intent: Get an order
+    question: How do I see the status and line items of one order?
+  - id: ordersCancel
+    intent: Cancel an order
+    question: How do I cancel an order that was created by mistake?
+  - id: ordersAddLineItem
+    intent: Add a line item to an order
+    question: How do I add a product to an order after the fact?
+  phrasing_ops: 8
   slug: extend-orders-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
   description: The Products API from Extend — 2 operation(s) for products.
   name: Extend Products API
+  phrasing_intents:
+  - id: storesProductsCreate
+    intent: Create or update a product
+    question: How do I sync my store's products with Extend so warranty plans can be matched?
+  - id: storesProductsGet
+    intent: Get a product
+    question: What price and warranty status does Extend have for a particular product?
+  - id: storesProductsDelete
+    intent: Delete a product
+    question: How do I remove a product from Extend entirely?
+  phrasing_ops: 3
   slug: extend-products-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
   description: The Refunds API from Extend — 1 operation(s) for refunds.
   name: Extend Refunds API
+  phrasing_intents:
+  - id: refundsCreate
+    intent: Report a contract refund as paid
+    question: How do I tell Extend that I've refunded a customer for their contract?
+  phrasing_ops: 1
   slug: extend-refunds-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
   description: The Service Orders API from Extend — 10 operation(s) for service orders.
   name: Extend Service Orders API
+  phrasing_intents:
+  - id: getServiceOrdersSearch
+    intent: Find service orders by claim or service order ID
+    question: How do I find the service order for a claim that was approved?
+  - id: postServiceOrdersServiceClaim
+    intent: Submit logistics decisions for a claim
+    question: How do I tell Extend whether to destroy or return a product after a claim approval?
+  - id: getServiceOrdersByServiceOrderId
+    intent: Get a service order
+    question: What are the details of a specific service order?
+  - id: postServiceOrdersByServiceOrderIdAcceptRepair
+    intent: Accept or decline a repair service order
+    question: How do I accept a repair service order?
+  - id: getServiceOrdersByServiceOrderIdExpenses
+    intent: List expenses on a service order
+    question: What expenses have been recorded on a service order?
+  - id: postServiceOrdersByServiceOrderIdExpenses
+    intent: Add an expense to a service order
+    question: How do I record a repair cost on a service order?
+  - id: postServiceOrdersByServiceOrderIdExpensesByExpenseIdVoid
+    intent: Void an expense on a service order
+    question: How do I delete an expense from a service order?
+  - id: postServiceOrdersByServiceOrderIdFulfill
+    intent: Fulfill a service order
+    question: How do I mark a service order as fulfilled?
+  phrasing_ops: 11
   slug: extend-service-orders-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
   description: The Dynamic Return Policy API from Extend — 1 operation(s) for dynamic return policy.
   name: Extend Dynamic Return Policy API
+  phrasing_intents:
+  - id: fetchDynamicReturnPolicyContent
+    intent: Get a store's personalized return policy
+    question: How do I show a shopper the right return policy on checkout?
+  phrasing_ops: 1
   slug: extend-dynamic-return-policy-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
   description: The Line Items API from Extend — 7 operation(s) for line items.
   name: Extend Line Items API
+  phrasing_intents:
+  - id: lineItemsFulfill
+    intent: Mark a line item as fulfilled
+    question: How do I mark a line item as fulfilled and trigger a contract?
+  - id: lineItemsSearch
+    intent: Search order line items
+    question: Which line items are on a particular order?
+  - id: lineItemsShipmentUpdate
+    intent: Update shipment information on a line item
+    question: How do I correct a wrong tracking ID on an order line item?
+  - id: lineItemsShipmentAdd
+    intent: Add shipment info to a line item
+    question: How do I add shipping details to a line item?
+  - id: lineItemsShipmentDelete
+    intent: Delete shipment info from a line item
+    question: Can I remove shipment info from a line item?
+  - id: ordersGetLineItem
+    intent: Get an order line item
+    question: What are the details of a specific order line item?
+  - id: lineItemsCancel
+    intent: Cancel an order line item
+    question: How do I cancel an order line item?
+  - id: ordersAddLineItem
+    intent: Add a line item to an order
+    question: How do I add a product to an existing order?
+  phrasing_ops: 8
   slug: extend-line-items-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
   description: The ShippingOffers API from Extend — 3 operation(s) for shippingoffers.
   name: Extend Shipping Offers API
+  phrasing_intents:
+  - id: shippingOffersConfigGet
+    intent: Get the shipping protection offer config
+    question: How is the shipping protection offer modal styled and what text does it show?
+  - id: shippingOffersMarketingGet
+    intent: Get shipping offer marketing text
+    question: What marketing and compliance text shows on shipping protection offer units?
+  - id: shippingOffersQuoteCreate
+    intent: Quote a shipping protection premium
+    question: How much do I charge a customer for shipping protection on their cart?
+  phrasing_ops: 3
   slug: extend-shippingoffers-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
   description: The Webhooks API from Extend — 1 operation(s) for webhooks.
   name: Extend Webhooks API
+  phrasing_intents:
+  - id: claimWebhookNotification
+    intent: Receive a claim status change webhook
+    question: How do I handle a claim status change notification from Extend?
+  phrasing_ops: 1
   slug: extend-webhooks-api
 artifact_total: 18
 asyncapis:
@@ -127,7 +278,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/extend/capabilities/extend-capability-edges.yml
-  title: ''
+  title: Extend Business Capability Map
   type: CapabilityMap
   url: capabilities/extend-capability-edges.yml
 - group: agent
@@ -336,7 +487,7 @@ overview: 'Extend publishes 11 API contracts, indexed on the [APIs.io](https://a
 
 
   Extend''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 35 more developer resources.'
-random_paper: 4
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -352,14 +503,14 @@ rules:
   slug: extend-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.01
+      contribution: 0.03
       facet: regulatory
       mean: 16.6
-      score: 16.7
+      score: 16.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -367,9 +518,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 54.85
+    base: 54.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.26
+    uncapped: 55.4
   coverage:
     artifact_dirs: 37
     catalog_earned: 45.8
@@ -377,15 +528,15 @@ score:
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 60.4
+    contract_quality: 60.9
     developer_ergonomics: 69.8
     discoverability: 80.4
     operational_transparency: 38.1
-  previous_composite: 57.4
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -400,9 +551,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

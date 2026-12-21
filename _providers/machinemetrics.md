@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-21'
+  score: 28.8
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - baseURL: https://api.machinemetrics.com
@@ -199,8 +206,8 @@ coverage:
   evidence:
   - status: 404
     url: https://api.machinemetrics.com/openapi.json
-  reason: no-machine-readable-spec
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-10-12'
 description: MachineMetrics provides an AI‑powered manufacturing operations platform that connects machines, operators, and enterprise systems in real time. Their MaximaOS solution offers production scheduling, work order management, operator guidance, downtime tracking, OEE analytics, and tool‑life monitoring across multiple sites. By leveraging live machine data and AI, they help manufacturers close the execution gap, improve utilization, and accelerate decision‑making. The platform serves industries such as aerospace, automotive, contract manufacturing, medical devices, and heavy equipment, supporting over 10,000 machines globally.
 image: https://www.machinemetrics.com/hubfs/Homepage.png
@@ -225,7 +232,7 @@ overview: 'MachineMetrics is listed with 5 APIs on the [APIs.io](https://apis.io
 
 
   MachineMetrics'' developer surface includes CLI, authentication, support, pricing, changelog, engineering blog, API reference, and 20 more developer resources.'
-random_paper: 0
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -241,14 +248,14 @@ rules:
   slug: machinemetrics-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 39.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: 0.76
       facet: regulatory
       mean: 15.1
-      score: 19.1
+      score: 20.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -256,9 +263,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.61
+    base: 39.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.5
+    uncapped: 39.78
   coverage:
     artifact_dirs: 20
     catalog_earned: 56.2
@@ -266,15 +273,15 @@ score:
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 31.9
     contract_governance: 35.6
-    contract_quality: 19.0
-    developer_ergonomics: 54.8
+    contract_quality: 22.1
+    developer_ergonomics: 46.5
     discoverability: 92.9
     operational_transparency: 38.1
-  previous_composite: 40.5
+  previous_composite: 39.6
   provenance:
     conformance: first-party
     contracts:
@@ -292,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

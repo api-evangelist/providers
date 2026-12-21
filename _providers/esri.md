@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -181,7 +185,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/esri/capabilities/esri-capability-edges.yml
-  title: ''
+  title: Esri Business Capability Map
   type: CapabilityMap
   url: capabilities/esri-capability-edges.yml
 - group: design
@@ -268,20 +272,20 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/esri
 - group: company
-  title: ''
+  title: Esri
   type: Website
   url: https://www.esri.com/
 - group: start
-  title: ''
+  title: ArcGIS Developers
   type: DeveloperPortal
   url: https://developers.arcgis.com/
 - group: other
-  title: ''
+  title: Canonical esri-arcgis profile
   type: Alias
   url: https://github.com/api-evangelist/esri-arcgis
 - group: agent
   href: https://artifacts.apis.io/esri/mcp/esri-mcp.yml
-  title: ''
+  title: MCP for ArcGIS Location Services (beta)
   type: MCPServer
   url: mcp/esri-mcp.yml
 - group: build
@@ -306,7 +310,7 @@ common:
   url: packages/esri-packages.yml
 - group: build
   href: https://artifacts.apis.io/esri/packages/esri-packages.yml
-  title: ''
+  title: ArcGIS SDKs and client libraries
   type: SDKs
   url: packages/esri-packages.yml
 - group: design
@@ -330,11 +334,11 @@ common:
   type: Lifecycle
   url: lifecycle/esri-lifecycle.yml
 - group: operate
-  title: ''
+  title: ArcGIS Location Platform Status
   type: StatusPage
   url: https://status.location.arcgis.com/
 - group: operate
-  title: ''
+  title: Deprecations and retirements in the dated release notes
   type: Deprecation
   url: https://location.arcgis.com/help/release-notes/2026-07/
 - group: operate
@@ -348,7 +352,7 @@ common:
   type: Conformance
   url: conformance/esri-conformance.yml
 - group: auth
-  title: ''
+  title: ArcGIS Trust Center compliance
   type: Compliance
   url: https://trust.arcgis.com/en/compliance/compliance.htm
 - group: auth
@@ -362,7 +366,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/esri-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Report a security or privacy concern (Esri PSIRT)
   type: Security
   url: https://trust.arcgis.com/en/security-concern/
 - group: design
@@ -377,7 +381,7 @@ common:
   url: data-model/esri-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/esri/skills/_index.yml
-  title: ''
+  title: ArcGIS Server SOAP Service Catalog
   type: AgentSkill
   url: skills/_index.yml
 - group: operate
@@ -396,51 +400,51 @@ common:
   type: FinOps
   url: finops/esri-finops.yml
 - group: docs
-  title: ''
+  title: ArcGIS developer documentation
   type: Documentation
   url: https://developers.arcgis.com/documentation/
 - group: docs
-  title: ''
+  title: ArcGIS REST APIs reference
   type: APIReference
   url: https://developers.arcgis.com/rest/
 - group: start
-  title: ''
+  title: Get started with ArcGIS location services
   type: GettingStarted
   url: https://developers.arcgis.com/documentation/mapping-and-location-services/get-started/
 - group: operate
-  title: ''
+  title: ArcGIS Location Platform technical support
   type: Support
   url: https://support.esri.com/en-us/products/arcgis-location-platform
 - group: operate
-  title: ''
+  title: Esri Community developers
   type: HelpCenter
   url: https://community.esri.com/t5/developers/ct-p/developers
 - group: company
-  title: ''
+  title: Esri developers blog
   type: Blog
   url: https://community.esri.com/t5/developers-blog/bg-p/developers-blog
 - group: build
-  title: ''
+  title: Esri on GitHub
   type: GitHubOrganization
   url: https://github.com/Esri
 - group: build
-  title: ''
+  title: Esri ArcGIS Services public Postman workspace
   type: Postman
   url: https://www.postman.com/esridevs/workspace/esri-arcgis-services
 - group: commercial
-  title: ''
+  title: ArcGIS Location Platform pricing
   type: Pricing
   url: https://location.arcgis.com/pricing/
 - group: start
-  title: ''
+  title: Create a free ArcGIS Location Platform account
   type: SignUp
   url: https://location.arcgis.com/sign-up/
 - group: commercial
-  title: ''
+  title: Esri Master Agreement
   type: TermsOfService
   url: https://www.esri.com/en-us/legal/terms/full-master-agreement
 - group: commercial
-  title: ''
+  title: Esri privacy
   type: PrivacyPolicy
   url: https://www.esri.com/en-us/privacy/overview
 - group: other
@@ -454,7 +458,7 @@ common:
   type: Attestations
   url: compliance/esri-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/esri/esri-developer-agent-skills
 coverage:
@@ -539,7 +543,7 @@ plans:
 - name: Esri Price Estimates
   plan_count: 0
   slug: esri-price-estimates
-random_paper: 15
+random_paper: 35
 rate_limits:
 - limit_count: 6
   name: Esri Rate Limits
@@ -564,14 +568,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 75.1
+  composite: 75.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -581,7 +585,7 @@ score:
       weight: 0.1
     base: 71.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.09
+    uncapped: 75.37
   coverage:
     artifact_dirs: 47
     catalog_earned: 89.8
@@ -589,7 +593,7 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 89.4
     contract_governance: 35.6
@@ -608,7 +612,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 75.4
+  previous_composite: 75.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -621,12 +625,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa-cpra
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

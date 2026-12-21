@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 53.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 157
   human_in_the_loop: 0
@@ -1308,7 +1312,7 @@ common:
   url: https://docs.blockdaemon.com/reference
 - group: other
   href: https://artifacts.apis.io/blockdaemon/capabilities/blockdaemon-capability-edges.yml
-  title: ''
+  title: Blockdaemon Business Capability Map
   type: CapabilityMap
   url: capabilities/blockdaemon-capability-edges.yml
 - group: agent
@@ -1412,111 +1416,111 @@ common:
   type: Documentation
   url: https://docs.blockdaemon.com
 - group: docs
-  title: ''
+  title: Guides Home
   type: Documentation
   url: https://docs.blockdaemon.com/docs/homepage-guides
 - group: start
-  title: ''
+  title: Blockdaemon API Suite
   type: Portal
   url: https://docs.blockdaemon.com/reference/blockdaemon-api-suite
 - group: docs
-  title: ''
+  title: API Suite Overview
   type: Documentation
   url: https://docs.blockdaemon.com/docs/apisuite-overview
 - group: docs
-  title: ''
+  title: API Suite Dashboard
   type: Documentation
   url: https://docs.blockdaemon.com/docs/api-suite-dashboard
 - group: start
-  title: ''
+  title: API Suite Quickstart
   type: GettingStarted
   url: https://docs.blockdaemon.com/docs/quick-start-blockdaemon-api-suite
 - group: start
-  title: ''
+  title: Send Your First API Request
   type: GettingStarted
   url: https://docs.blockdaemon.com/docs/send-your-first-api-request
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://docs.blockdaemon.com/docs/authentication
 - group: design
-  title: ''
+  title: Error Handling
   type: ErrorCodes
   url: https://docs.blockdaemon.com/docs/error-handling
 - group: operate
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: https://docs.blockdaemon.com/docs/rate-limits
 - group: docs
-  title: ''
+  title: Compute Units
   type: Documentation
   url: https://docs.blockdaemon.com/docs/compute-units
 - group: docs
-  title: ''
+  title: Pagination
   type: Documentation
   url: https://docs.blockdaemon.com/docs/pagination
 - group: docs
-  title: ''
+  title: Historical Data
   type: Documentation
   url: https://docs.blockdaemon.com/docs/historical-data
 - group: docs
-  title: ''
+  title: Supported Chains
   type: Documentation
   url: https://docs.blockdaemon.com/docs/supported-chains
 - group: docs
-  title: ''
+  title: Business Verification (KYB)
   type: Documentation
   url: https://docs.blockdaemon.com/docs/business-verification-kyb
 - group: docs
-  title: ''
+  title: Subscription Management
   type: Documentation
   url: https://docs.blockdaemon.com/docs/subscription-management
 - group: docs
-  title: ''
+  title: MCP Server
   type: Documentation
   url: https://docs.blockdaemon.com/docs/mcp
 - group: docs
-  title: ''
+  title: LLMs.txt Index
   type: Documentation
   url: https://docs.blockdaemon.com/llms.txt
 - group: docs
-  title: ''
+  title: Dedicated Nodes
   type: Documentation
   url: https://docs.blockdaemon.com/docs/blockchain-nodes
 - group: docs
-  title: ''
+  title: Custom Solutions
   type: Documentation
   url: https://docs.blockdaemon.com/docs/custom-solutions
 - group: docs
-  title: ''
+  title: Earn Stack Overview
   type: Documentation
   url: https://docs.blockdaemon.com/docs/earn-overview
 - group: docs
-  title: ''
+  title: Earn Widget
   type: Documentation
   url: https://docs.blockdaemon.com/docs/widget
 - group: docs
-  title: ''
+  title: Earn Widget Embed Guide
   type: Documentation
   url: https://docs.blockdaemon.com/docs/widget-embed-guide
 - group: docs
-  title: ''
+  title: Canton Network
   type: Documentation
   url: https://docs.blockdaemon.com/docs/canton-overview
 - group: docs
-  title: ''
+  title: Tempo Network
   type: Documentation
   url: https://docs.blockdaemon.com/docs/tempo
 - group: docs
-  title: ''
+  title: LayerZero / Animoca-Blockdaemon DVN
   type: Documentation
   url: https://docs.blockdaemon.com/docs/layerzero-overview
 - group: operate
-  title: ''
+  title: Blockdaemon Status
   type: StatusPage
   url: https://status.blockdaemon.com/
 - group: operate
-  title: ''
+  title: Support Portal
   type: Support
   url: https://www.blockdaemon.com/support
 - group: commercial
@@ -1532,27 +1536,27 @@ common:
   type: Blog
   url: https://www.blockdaemon.com/blog
 - group: company
-  title: ''
+  title: Press
   type: Blog
   url: https://www.blockdaemon.com/press
 - group: company
-  title: ''
+  title: About Blockdaemon
   type: AboutUs
   url: https://www.blockdaemon.com/about
 - group: company
-  title: ''
+  title: Careers
   type: Careers
   url: https://www.blockdaemon.com/careers
 - group: operate
-  title: ''
+  title: Contact
   type: Contact
   url: https://www.blockdaemon.com/contact
 - group: company
-  title: ''
+  title: Blockdaemon LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/blockdaemon
 - group: other
-  title: ''
+  title: Blockdaemon X
   type: X
   url: https://twitter.com/Blockdaemon
 - group: build
@@ -1560,75 +1564,75 @@ common:
   type: GitHubOrganization
   url: https://github.com/Blockdaemon
 - group: build
-  title: ''
+  title: BuilderVault Web3 Provider
   type: SDKs
   url: https://github.com/Blockdaemon/buildervault-web3-provider
 - group: build
-  title: ''
+  title: BuilderVault Helm Chart
   type: Tools
   url: https://github.com/Blockdaemon/builder-vault-helm
 - group: docs
-  title: ''
+  title: Institutional Vault Automated Approver Service
   type: ReferenceImplementation
   url: https://github.com/Blockdaemon/automated-approver-service
 - group: build
-  title: ''
+  title: Chain Sink
   type: Tools
   url: https://github.com/Blockdaemon/chain_sink
 - group: build
-  title: ''
+  title: Chain Watch Event Streaming Demo
   type: CodeExamples
   url: https://github.com/Blockdaemon/demo-event-streaming
 - group: build
-  title: ''
+  title: Staking API Demo
   type: CodeExamples
   url: https://github.com/Blockdaemon/demo-stakingAPI
 - group: build
-  title: ''
+  title: BuilderVault Token Deployment Demo
   type: CodeExamples
   url: https://github.com/Blockdaemon/demo-buildervault-token-deployment
 - group: build
-  title: ''
+  title: BuilderVault Wallet Transact Demo
   type: CodeExamples
   url: https://github.com/Blockdaemon/demo-buildervault-wallettransact
 - group: build
-  title: ''
+  title: Solana AccountsDB Kafka Plugin
   type: Tools
   url: https://github.com/Blockdaemon/solana-accountsdb-plugin-kafka
 - group: build
-  title: ''
+  title: Solana Cluster Snapshot Tools
   type: Tools
   url: https://github.com/Blockdaemon/solana-cluster
 - group: build
-  title: ''
+  title: Solana SSDN Gossip Client
   type: Tools
   url: https://github.com/Blockdaemon/agave-snapshot-gossip-client
 - group: build
-  title: ''
+  title: Solana SSDN Snapshot Uploader
   type: Tools
   url: https://github.com/Blockdaemon/agave-snapshot-uploader
 - group: build
-  title: ''
+  title: Pyth Network Prometheus Exporter
   type: Tools
   url: https://github.com/Blockdaemon/pyth-exporter
 - group: build
-  title: ''
+  title: Pyth Go Client
   type: SDKs
   url: https://github.com/Blockdaemon/pyth-go
 - group: build
-  title: ''
+  title: EVM Trackooor
   type: Tools
   url: https://github.com/Blockdaemon/EVM-trackooor
 - group: build
-  title: ''
+  title: Validator Ownership Verification
   type: Tools
   url: https://github.com/Blockdaemon/validator-ownership-verification
 - group: build
-  title: ''
+  title: EIP-7702 Gas Sponsorship Prototype
   type: CodeExamples
   url: https://github.com/Blockdaemon/prototype-eip7702-gas-sponsorship
 - group: other
-  title: ''
+  title: Media Kit
   type: BrandAssets
   url: https://github.com/Blockdaemon/media-kit
 - group: commercial
@@ -1907,7 +1911,7 @@ plans:
 - name: Blockdaemon Plans Pricing
   plan_count: 4
   slug: blockdaemon-plans-pricing
-random_paper: 3
+random_paper: 31
 rate_limits:
 - limit_count: 6
   name: Blockdaemon Rate Limits
@@ -1938,14 +1942,14 @@ rules:
   slug: blockdaemon-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 61.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: 1.35
       facet: regulatory
       mean: 19.5
-      score: 26.8
+      score: 28.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1953,9 +1957,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.02
+    base: 61.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.41
+    uncapped: 61.69
   coverage:
     artifact_dirs: 37
     catalog_earned: 70.0
@@ -1963,15 +1967,15 @@ score:
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.7
+  delta: 0.3
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 83.1
+    contract_quality: 83.2
     developer_ergonomics: 69.1
     discoverability: 66.7
     operational_transparency: 57.1
-  previous_composite: 56.7
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1987,9 +1991,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

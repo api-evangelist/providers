@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-12-12'
+  score: 56.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 121
   human_in_the_loop: 1
@@ -152,7 +156,7 @@ common:
   url: https://www.krea.ai/
 - group: other
   href: https://artifacts.apis.io/krea-ai/capabilities/krea-ai-capability-edges.yml
-  title: ''
+  title: Krea Business Capability Map
   type: CapabilityMap
   url: capabilities/krea-ai-capability-edges.yml
 - group: agent
@@ -184,19 +188,19 @@ common:
   type: Documentation
   url: https://docs.krea.ai/
 - group: docs
-  title: ''
+  title: Krea API Reference
   type: Documentation
   url: https://docs.krea.ai/api-reference/introduction
 - group: start
-  title: ''
+  title: Developers Introduction
   type: GettingStarted
   url: https://docs.krea.ai/developers/introduction
 - group: docs
-  title: ''
+  title: LLMs Documentation Index
   type: Documentation
   url: https://docs.krea.ai/llms.txt
 - group: docs
-  title: ''
+  title: CLAUDE.md
   type: Documentation
   url: https://docs.krea.ai/CLAUDE.md
 - group: commercial
@@ -204,7 +208,7 @@ common:
   type: Pricing
   url: https://www.krea.ai/pricing
 - group: auth
-  title: ''
+  title: API Tokens
   type: Authentication
   url: https://www.krea.ai/settings/api-tokens
 - group: operate
@@ -216,7 +220,7 @@ common:
   type: Webhooks
   url: https://docs.krea.ai/developers/webhooks
 - group: docs
-  title: ''
+  title: Job Lifecycle
   type: Documentation
   url: https://docs.krea.ai/developers/job-lifecycle
 - group: operate
@@ -224,95 +228,95 @@ common:
   type: Deprecation
   url: https://docs.krea.ai/developers/deprecations
 - group: start
-  title: ''
+  title: Interactive Playground
   type: Sandbox
   url: https://docs.krea.ai/developers/interactiveexample
 - group: docs
-  title: ''
+  title: Krea Realtime
   type: Documentation
   url: https://docs.krea.ai/realtime
 - group: docs
-  title: ''
+  title: Image Generation
   type: Documentation
   url: https://docs.krea.ai/image-generation
 - group: docs
-  title: ''
+  title: Video Generation
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/video
 - group: docs
-  title: ''
+  title: 3D
   type: Documentation
   url: https://docs.krea.ai/3-d
 - group: docs
-  title: ''
+  title: Edit
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/edit
 - group: docs
-  title: ''
+  title: Enhancer
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/enhancer
 - group: docs
-  title: ''
+  title: Training (LoRA)
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/training
 - group: docs
-  title: ''
+  title: Nodes
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/nodes
 - group: docs
-  title: ''
+  title: Teams
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/teams
 - group: docs
-  title: ''
+  title: Audio
   type: Documentation
   url: https://docs.krea.ai/user-guide/features/audio
 - group: docs
-  title: ''
+  title: Compute Units Guide
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/compute-units
 - group: docs
-  title: ''
+  title: SAML SSO Setup
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/saml-sso-setup
 - group: docs
-  title: ''
+  title: Domain Verification and Capture
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/domain-verification
 - group: docs
-  title: ''
+  title: Model Access Controls
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/model-access-controls
 - group: docs
-  title: ''
+  title: Manage Subscriptions
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/manage-subscriptions
 - group: docs
-  title: ''
+  title: Refunds and Billing
   type: Documentation
   url: https://docs.krea.ai/user-guide/help-and-support/refunds-and-billing
 - group: build
-  title: ''
+  title: Krea AI GitHub
   type: GitHubOrganization
   url: https://github.com/krea-ai
 - group: other
-  title: ''
+  title: Krea Realtime 14B (open source video model)
   type: OpenSource
   url: https://github.com/krea-ai/realtime-video
 - group: other
-  title: ''
+  title: FLUX.1 Krea [dev]
   type: OpenSource
   url: https://github.com/krea-ai/flux-krea
 - group: other
-  title: ''
+  title: Open Prompts
   type: OpenSource
   url: https://github.com/krea-ai/open-prompts
 - group: other
-  title: ''
+  title: Prompt Search
   type: OpenSource
   url: https://github.com/krea-ai/prompt-search
 - group: other
-  title: ''
+  title: Krea Skills
   type: OpenSource
   url: https://github.com/krea-ai/skills
 - group: operate
@@ -332,7 +336,7 @@ common:
   type: YouTube
   url: https://www.youtube.com/@krea_ai
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://www.krea.ai/pricing
 - group: company
@@ -350,7 +354,7 @@ common:
   type: Attestations
   url: compliance/krea-ai-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/krea-ai/hermes-plugin
 created: '2026-05-25T00:00:00.000Z'
@@ -390,7 +394,7 @@ overview: 'Krea publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Krea''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, sandbox, YouTube channel, and 43 more developer resources.'
-random_paper: 22
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -406,14 +410,14 @@ rules:
   slug: krea-ai-rules
 score:
   band: developing
-  composite: 42.5
+  composite: 42.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.18
+      contribution: -0.79
       facet: regulatory
       mean: 17.9
-      score: 10.0
+      score: 12.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -423,7 +427,7 @@ score:
       weight: 0.1
     base: 44.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.5
+    uncapped: 42.89
   coverage:
     artifact_dirs: 21
     catalog_earned: 41.5
@@ -431,7 +435,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.4
   facets:
     access_clarity: 19.1
     contract_governance: 13.6
@@ -439,7 +443,7 @@ score:
     developer_ergonomics: 66.7
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 41.0
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
     contracts:
@@ -453,9 +457,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

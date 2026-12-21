@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 9
 apis:
 - baseURL: https://gateway-mainnet.galachain.com/api/asset/token-contract
@@ -184,7 +188,7 @@ common:
   type: Blog
   url: https://connect.gala.com/blog/
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/GalaChain/sdk/blob/main/LICENSE
 - group: other
@@ -384,7 +388,7 @@ plans:
 - name: Gala Games Plans Pricing
   plan_count: 0
   slug: gala-games-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Gala Games Rate Limits
@@ -404,14 +408,14 @@ rules:
   slug: gala-games-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 43.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.74
+      contribution: -0.69
       facet: regulatory
       mean: 20.6
-      score: 15.7
+      score: 16.0
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -419,9 +423,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 41.77
+    base: 41.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.11
+    uncapped: 43.18
   coverage:
     artifact_dirs: 32
     catalog_earned: 52.5
@@ -433,11 +437,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 48.8
+    contract_quality: 48.9
     developer_ergonomics: 73.8
     discoverability: 76.7
     operational_transparency: 38.1
-  previous_composite: 43.0
+  previous_composite: 43.1
   provenance:
     conformance: derived
     contracts:
@@ -452,9 +456,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -468,7 +472,7 @@ security:
 - kind: domain-security
   name: Gala Games Domain Security
   slug: gala-games-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 skill_count: 4
 skills:
 - name: Create and fill a token swap on GalaConnect

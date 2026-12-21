@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -58,37 +62,112 @@ apis:
   baseurl_source: declared
   description: Credit balance.
   name: spritecook-ai Account API
+  phrasing_intents:
+  - id: getCredits
+    intent: Check my credit balance and subscription tier
+    question: How many credits do I have left on my SpriteCook account?
+  phrasing_ops: 1
   slug: spritecook-ai-account-api
 - baseURL: https://api.spritecook.ai
   baseurl_source: declared
   description: Animate existing assets and characters.
   name: spritecook-ai Animation API
+  phrasing_intents:
+  - id: generateCharacterAnimations
+    intent: Run guided animations on a character
+    question: How do I generate animations for a base character asset from a prompt?
+  - id: getCharacterAnimationRun
+    intent: Check a guided character animation run
+    question: Has my guided animation run finished?
+  - id: animate
+    intent: Animate an image or asset
+    question: How do I animate a sprite from a prompt?
+  - id: animateSync
+    intent: Animate and wait up to 90 seconds for the result
+    question: Can I get an animated sprite back in the same call?
+  phrasing_ops: 4
   slug: spritecook-ai-animation-api
 - baseURL: https://api.spritecook.ai
   baseurl_source: declared
   description: Import, inspect, slice and clean up assets you own.
   name: spritecook-ai Assets API
+  phrasing_intents:
+  - id: removeBackground
+    intent: Remove the background from an image
+    question: How do I turn a character sprite into a transparent PNG with background removed?
+  - id: importAsset
+    intent: Import an image as a SpriteCook asset
+    question: How do I upload a new sprite image so I can animate it later?
+  - id: autoSliceAsset
+    intent: Auto-detect and slice alpha components
+    question: How do I split an animation sheet into individual sprites automatically?
+  - id: getRecentAssets
+    intent: List recent assets
+    question: What assets have I imported most recently?
+  - id: getAssetMetadata
+    intent: Get metadata for an asset
+    question: What are the details of one of my imported assets?
+  phrasing_ops: 5
   slug: spritecook-ai-assets-api
 - baseURL: https://api.spritecook.ai
   baseurl_source: declared
   description: Models, workflows and options you can pass to generation calls.
   name: spritecook-ai Catalog API
+  phrasing_intents:
+  - id: getModels
+    intent: List models available for generation
+    question: Which models can I generate art with, and how many credits does each cost?
+  - id: getCharacterWorkflows
+    intent: List character animation workflows
+    question: What character perspectives and animations can I generate?
+  - id: getTilesetOptions
+    intent: List tileset generation options
+    question: What options exist for generating a tileset, and what size will it be?
+  phrasing_ops: 3
   slug: spritecook-ai-catalog-api
 - baseURL: https://api.spritecook.ai
   baseurl_source: declared
   description: Generate still assets, characters and tilesets.
   name: spritecook-ai Generation API
+  phrasing_intents:
+  - id: generateCharacter
+    intent: Submit a guided base character generation job
+    question: How do I generate a base character with a prompt and perspective?
+  - id: generate
+    intent: Generate art asynchronously
+    question: How do I generate an image from a text prompt and get a job ID to poll?
+  - id: generateTileset
+    intent: Generate a tileset asynchronously
+    question: How do I generate a tileset for a dungeon floor and get a job ID?
+  - id: setAssetAlphaCutoff
+    intent: Save an alpha cutoff value for an asset
+    question: How do I save an alpha cutoff value for an asset without a provider call?
+  - id: generateSync
+    intent: Generate art and wait up to 90 seconds
+    question: Can I generate an image and wait up to 90 seconds for the result instead of polling a job?
+  - id: generateTilesetSync
+    intent: Generate a tileset synchronously
+    question: Can I generate a hand-drawn pixel art tileset that waits up to 90 seconds for the result?
+  phrasing_ops: 6
   slug: spritecook-ai-generation-api
 - baseURL: https://api.spritecook.ai
   baseurl_source: declared
   description: Poll and cancel asynchronous jobs.
   name: spritecook-ai Jobs API
+  phrasing_intents:
+  - id: getJob
+    intent: Check a generation or animation job
+    question: Has my image generation or animation job finished?
+  - id: cancelJob
+    intent: Cancel a queued or running job
+    question: Can I cancel a generation or animation job that is still queued or running?
+  phrasing_ops: 2
   slug: spritecook-ai-jobs-api
 artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/spritecook-ai/capabilities/spritecook-ai-capability-edges.yml
-  title: ''
+  title: spritecook-ai Business Capability Map
   type: CapabilityMap
   url: capabilities/spritecook-ai-capability-edges.yml
 - group: agent
@@ -256,31 +335,31 @@ common:
   type: DataLicense
   url: data-license/spritecook-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/spritecook/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/spritecook/claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/spritecook/codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/spritecook/opencode-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/spritecook/cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/spritecook/antigravity-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/spritecook/grok-plugin
 coverage:
@@ -338,7 +417,7 @@ overview: 'spritecook-ai publishes 1 API contract, indexed on the [APIs.io](http
 
 
   spritecook-ai''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 36 more developer resources.'
-random_paper: 22
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 60
@@ -359,14 +438,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 51.2
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.8
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 27.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -376,7 +455,7 @@ score:
       weight: 0.1
     base: 50.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.24
+    uncapped: 51.34
   coverage:
     artifact_dirs: 41
     catalog_earned: 62.8
@@ -398,7 +477,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.1
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -414,9 +493,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

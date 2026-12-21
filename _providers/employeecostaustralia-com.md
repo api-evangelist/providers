@@ -38,7 +38,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/employeecostaustralia-com/capabilities/employeecostaustralia-com-capability-edges.yml
-  title: ''
+  title: Employee Cost Australia Business Capability Map
   type: CapabilityMap
   url: capabilities/employeecostaustralia-com-capability-edges.yml
 - group: agent
@@ -151,7 +151,7 @@ overview: 'Employee Cost Australia publishes 1 API contract, indexed on the [API
 
 
   Employee Cost Australia''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 3
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 90

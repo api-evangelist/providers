@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The AngelList Investor Management API is a GraphQL API that enables programmatic access to the AngelList investor portal, supporting fund managers and investors in managing transactions, documents, an
@@ -70,180 +74,180 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/angellist
 - group: company
-  title: ''
+  title: AngelList Website
   type: Website
   url: https://www.angellist.com/
 - group: company
-  title: ''
+  title: Wellfound (AngelList Talent)
   type: Website
   url: https://wellfound.com/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://docs.angellist.com/docs/overview
 - group: docs
-  title: ''
+  title: GraphQL Explorer
   type: GraphQL
   url: https://docs.angellist.com/graphql
 - group: design
-  title: ''
+  title: Data Model
   type: DataModel
   url: https://docs.angellist.com/docs/angellist-data-model
 - group: docs
-  title: ''
+  title: Data Room API
   type: Documentation
   url: https://support.angellist.com/data-room/integrations/API
 - group: build
-  title: ''
+  title: AngelList GitHub Organization
   type: GitHubOrganization
   url: https://github.com/angellist
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://venture.angellist.com/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://venture.angellist.com/privacy
 - group: auth
-  title: ''
+  title: Trust Center
   type: TrustCenter
   url: https://trust-portal.angellist.com/
 - group: auth
   href: https://artifacts.apis.io/angellist/security/angellist-trust-center.yml
-  title: ''
+  title: Trust Center Profile
   type: TrustCenter
   url: security/angellist-trust-center.yml
 - group: auth
-  title: ''
+  title: SOC 2 Type II and GDPR compliance
   type: Compliance
   url: https://trust-portal.angellist.com/
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.angellist.com/blog
 - group: operate
-  title: ''
+  title: AngelList Investor Management Help Center
   type: Support
   url: https://support.angellist.com/
 - group: other
-  title: ''
+  title: AngelList API on X
   type: X
   url: https://x.com/angellistapi
 - group: start
-  title: ''
+  title: Investor Portal
   type: Portal
   url: https://www.angellist.com/private-markets/investor-portal
 - group: other
-  title: ''
+  title: AngelList Talent is now Wellfound
   type: Announcement
   url: https://wellfound.com/blog/angellist-talent-is-now-wellfound
 - group: agent
   href: https://artifacts.apis.io/angellist/llms/angellist-llms.txt
-  title: ''
+  title: AngelList llms.txt
   type: LLMsTxt
   url: llms/angellist-llms.txt
 - group: agent
-  title: ''
+  title: AngelList Help Center llms.txt
   type: LLMsTxt
   url: https://support.angellist.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/angellist/a2a/angellist-a2a.yml
-  title: ''
+  title: AngelList A2A Agent Card
   type: AgentCard
   url: a2a/angellist-a2a.yml
 - group: agent
   href: https://artifacts.apis.io/angellist/skills/_index.yml
-  title: ''
+  title: AngelList Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/angellist/skills/angellist-investor-management-platform.md
-  title: ''
+  title: AngelList Investor Management Platform Agent Skill
   type: AgentSkill
   url: skills/angellist-investor-management-platform.md
 - group: agent
   href: https://artifacts.apis.io/angellist/well-known/angellist-well-known.yml
-  title: ''
+  title: AngelList Well-Known Discovery Probe
   type: WellKnown
   url: well-known/angellist-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/angellist/authentication/angellist-authentication.yml
-  title: ''
+  title: AngelList Authentication Profile
   type: Authentication
   url: authentication/angellist-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/angellist/scopes/angellist-scopes.yml
-  title: ''
+  title: AngelList OAuth Scopes
   type: OAuthScopes
   url: scopes/angellist-scopes.yml
 - group: design
   href: https://artifacts.apis.io/angellist/conventions/angellist-conventions.yml
-  title: ''
+  title: AngelList API Conventions
   type: Conventions
   url: conventions/angellist-conventions.yml
 - group: design
   href: https://artifacts.apis.io/angellist/errors/angellist-error-codes.yml
-  title: ''
+  title: AngelList Error Catalog
   type: ErrorCatalog
   url: errors/angellist-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/angellist/lifecycle/angellist-lifecycle.yml
-  title: ''
+  title: AngelList API Lifecycle
   type: Lifecycle
   url: lifecycle/angellist-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/angellist/conformance/angellist-conformance.yml
-  title: ''
+  title: AngelList Standards Conformance
   type: Conformance
   url: conformance/angellist-conformance.yml
 - group: start
   href: https://artifacts.apis.io/angellist/sandbox/angellist-sandbox.yml
-  title: ''
+  title: AngelList Staging Environment
   type: Sandbox
   url: sandbox/angellist-sandbox.yml
 - group: build
   href: https://artifacts.apis.io/angellist/packages/angellist-packages.yml
-  title: ''
+  title: AngelList Client Libraries
   type: Packages
   url: packages/angellist-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/angellist/plans/angellist-plans-pricing.yml
-  title: ''
+  title: AngelList Plans and Pricing
   type: Plans
   url: plans/angellist-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/angellist/rate-limits/angellist-rate-limits.yml
-  title: ''
+  title: AngelList Rate Limits
   type: RateLimits
   url: rate-limits/angellist-rate-limits.yml
 - group: docs
   href: https://artifacts.apis.io/angellist/graphql/angellist-graphql-probe.yml
-  title: ''
+  title: AngelList GraphQL Endpoint Probe
   type: GraphQL
   url: graphql/angellist-graphql-probe.yml
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.angellist.com/pricing
 - group: start
-  title: ''
+  title: Sign In
   type: Login
   url: https://venture.angellist.com/v/login
 - group: start
-  title: ''
+  title: AngelList Developer Documentation
   type: DeveloperPortal
   url: https://docs.angellist.com/
 - group: docs
-  title: ''
+  title: GraphQL API Reference
   type: APIReference
   url: https://docs.angellist.com/graphql
 - group: start
-  title: ''
+  title: Welcome to AngelList Digital Subscriptions
   type: GettingStarted
   url: https://support.angellist.com/investor-help/new/new-investor
 - group: company
-  title: ''
+  title: Careers
   type: Careers
   url: https://www.angellist.com/careers
 - group: commercial
@@ -277,7 +281,7 @@ common:
   type: DataLicense
   url: data-license/angellist-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/angellist/arti-oss
 created: '2026-03-24'
@@ -311,7 +315,7 @@ plans:
 - name: AngelList Price Estimates
   plan_count: 0
   slug: angellist-price-estimates
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: AngelList Rate Limits
@@ -323,18 +327,18 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 46.5
+  composite: 46.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     base: 43.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.53
+    uncapped: 46.76
   coverage:
     artifact_dirs: 32
     catalog_earned: 48.0
@@ -342,7 +346,7 @@ score:
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.3
   facets:
     access_clarity: 91.5
     contract_governance: 18.2
@@ -350,7 +354,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 14.3
-  previous_composite: 46.9
+  previous_composite: 46.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -364,9 +368,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

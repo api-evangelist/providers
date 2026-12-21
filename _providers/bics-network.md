@@ -10,6 +10,7 @@ access_model:
   public: true
   source:
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -30,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 7
@@ -173,7 +178,7 @@ apis:
   description: Query the available stock.
   name: BICS Stock API
   slug: bics-network-stock-api
-artifact_total: 52
+artifact_total: 53
 collections:
 - collection_type: open
   name: connect Address Management API
@@ -242,6 +247,11 @@ collections:
   name: connect Address Management stock API
   slug: open-bics-network-stock-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/bics-network/security/bics-network-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/bics-network-domain-security.yml
 - group: company
   title: ''
   type: Blog
@@ -252,7 +262,7 @@ common:
   url: https://www.bics.com/feed/
 - group: other
   href: https://artifacts.apis.io/bics-network/capabilities/bics-network-capability-edges.yml
-  title: ''
+  title: BICS Business Capability Map
   type: CapabilityMap
   url: capabilities/bics-network-capability-edges.yml
 - group: agent
@@ -314,12 +324,12 @@ overview: 'BICS publishes 8 API contracts, indexed on the [APIs.io](https://apis
   The BICS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BICS''s developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
+  BICS''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
 plans:
 - name: BICS Plans Pricing
   plan_count: 0
   slug: bics-network-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: BICS Rate Limits
@@ -339,14 +349,14 @@ rules:
   slug: bics-network-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 25.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.31
+      contribution: -2.05
       facet: regulatory
       mean: 20.4
-      score: 5.0
+      score: 6.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -354,21 +364,21 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 25.52
+    base: 25.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.72
+    uncapped: 25.03
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 51.9
+    contract_quality: 52.1
     developer_ergonomics: 23.3
     discoverability: 62.5
     operational_transparency: 0.0
@@ -378,7 +388,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.8
+  previous_composite: 24.7
   provenance:
     agentic_access: derived
     contracts:
@@ -391,9 +401,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 5.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -404,6 +414,10 @@ security:
   name: BICS Authentication
   slug: bics-network-authentication
   summary_line: 0 schemes
+- kind: domain-security
+  name: BICS Domain Security
+  slug: bics-network-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: bics-network
 tags:
 - Number Verification

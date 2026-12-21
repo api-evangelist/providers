@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: LePure Biotech does not appear to publish a public developer API. The website provides product information only.
@@ -50,16 +54,19 @@ apis:
   slug: lepure-biotech-api
 artifact_total: 2
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.lepurebiotech.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.lepurebiotech.com/news/
 - group: other
   href: https://artifacts.apis.io/lepurebiotech/hosts/lepurebiotech-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/lepurebiotech-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/lepurebiotech/vendors/lepurebiotech-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/lepurebiotech-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/lepurebiotech/security/lepurebiotech-domain-security.yml
   title: ''
@@ -68,60 +75,58 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/lepurebiotech
+  url: https://www.lepurebiotech.com
 created: '2026-12-05'
-description: 'Lepurebiotech is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: LePure Biotech provides integrated bioprocessing solutions for the biopharmaceutical industry, offering cell culture media, single‑use bioreactors, filtration and purification devices, and cleanroom contamination control products. It serves customers from early‑stage research through commercial manufacturing of protein biologics, vaccines, cell and gene therapies, and traditional pharmaceuticals.
+image: https://www.lepurebiotech.com/wp-content/uploads/2024/01/cropped-lepure-logo.png
 layout: provider
 modified: '2026-12-05'
 name: Lepurebiotech
 nav: Providers
 network: true
-overview: Lepurebiotech is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 15
+overview: Lepurebiotech is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Bioprocessing, Cell Culture, Single‑Use Technologies, Filtration, and Cleanroom Contamination Control.
+random_paper: 27
 score:
   band: minimal
-  composite: 1.3
+  composite: 6.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.21
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 7.0
       weight: 0.15
-    base: 3.57
+    base: 7.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.31
+    uncapped: 6.38
   coverage:
     artifact_dirs: 8
-    catalog_earned: 20.0
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 5.1
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 35.7
+    discoverability: 58.9
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
+  previous_composite: 1.3
   provenance:
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -134,6 +139,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lepurebiotech
 tags:
-- Company
-website: https://equityzen.com/company/lepurebiotech
+- Bioprocessing
+- Cell Culture
+- Single‑Use Technologies
+- Filtration
+- Cleanroom Contamination Control
+- Biopharmaceutical Manufacturing
+website: https://www.lepurebiotech.com
 ---

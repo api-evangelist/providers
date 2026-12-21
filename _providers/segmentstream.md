@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Hosted Model Context Protocol server exposing SegmentStream's marketing measurement, attribution, budget-optimization, and BigQuery query capabilities as agent-callable tools (read-only reporting by d
@@ -102,7 +106,7 @@ common:
   url: https://status.segmentstream.com
 - group: agent
   href: https://artifacts.apis.io/segmentstream/mcp/segmentstream-mcp.yml
-  title: ''
+  title: SegmentStream MCP server
   type: MCPServer
   url: mcp/segmentstream-mcp.yml
 - group: agent
@@ -166,17 +170,17 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/segmentstream/a2a/segmentstream-a2a.yml
-  title: ''
+  title: SegmentStream A2A agent card
   type: AgentCard
   url: a2a/segmentstream-a2a.yml
 - group: build
   href: https://artifacts.apis.io/segmentstream/cli/segmentstream-cli.yml
-  title: ''
+  title: SegmentStream CLI
   type: CLI
   url: cli/segmentstream-cli.yml
 - group: operate
   href: https://artifacts.apis.io/segmentstream/changelog/segmentstream-changelog.yml
-  title: ''
+  title: SegmentStream product updates
   type: ChangeLog
   url: changelog/segmentstream-changelog.yml
 - group: commercial
@@ -196,7 +200,7 @@ common:
   url: errors/segmentstream-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/segmentstream/components/segmentstream-components.yml
-  title: ''
+  title: SegmentStream SDK and embedded components
   type: Components
   url: components/segmentstream-components.yml
 - group: commercial
@@ -225,7 +229,7 @@ common:
   type: DataLicense
   url: data-license/segmentstream-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/segmentstream/axprobe
 created: '2026-07-17'
@@ -265,19 +269,19 @@ rate_limits:
   name: SegmentStream Rate Limits
   slug: segmentstream-rate-limits
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 39.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     base: 37.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.23
+    uncapped: 39.37
   coverage:
     artifact_dirs: 31
     catalog_earned: 52.0
@@ -285,7 +289,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.2
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
@@ -293,7 +297,7 @@ score:
     developer_ergonomics: 37.2
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 46.6
+  previous_composite: 39.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -307,10 +311,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

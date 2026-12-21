@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 59.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 189
   human_in_the_loop: 2
@@ -1499,7 +1503,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/gitbook/capabilities/gitbook-capability-edges.yml
-  title: ''
+  title: GitBook Business Capability Map
   type: CapabilityMap
   url: capabilities/gitbook-capability-edges.yml
 - group: operate
@@ -1662,21 +1666,25 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/gitbook
 - group: company
-  title: ''
+  title: GitBook
   type: Website
   url: https://www.gitbook.com/
 - group: commercial
-  title: ''
+  title: GitBook – Pricing
   type: Pricing
   url: https://www.gitbook.com/pricing
 - group: company
-  title: ''
+  title: GitBook – Blog
   type: Blog
   url: https://www.gitbook.com/blog
 - group: docs
-  title: ''
+  title: GitBook guides | Guides | GitBook Documentation
   type: Guide
   url: https://gitbook.com/docs/guides
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.gitbook.com/integrations
 - group: start
   title: ''
   type: SignUp
@@ -1735,23 +1743,23 @@ common:
   type: DataLicense
   url: data-license/gitbook-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gitbookio/gitbook-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gitbookio/docs-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gitbookio/okc-marketplace
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://gitbook.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.gitbook.com/.well-known/agent-skills/index.json
 created: '2025-01-08'
@@ -1807,7 +1815,7 @@ overview: 'GitBook publishes 1 API contract, indexed on the [APIs.io](https://ap
   The GitBook catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  GitBook''s developer surface includes changelog, CLI, support, documentation, authentication, pricing, engineering blog, and 49 more developer resources.'
+  GitBook''s developer surface includes changelog, CLI, support, documentation, authentication, pricing, engineering blog, and 50 more developer resources.'
 plans:
 - name: GitBook Plans Pricing
   plan_count: 8
@@ -1815,7 +1823,7 @@ plans:
 - name: GitBook Price Estimates
   plan_count: 0
   slug: gitbook-price-estimates
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: GitBook Rate Limits
@@ -1863,14 +1871,14 @@ scopes:
   summary_line: 29 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.4
+  composite: 72.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.43
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 38.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1878,9 +1886,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 65.93
+    base: 66.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.43
+    uncapped: 72.11
   coverage:
     artifact_dirs: 49
     catalog_earned: 69.8
@@ -1888,15 +1896,15 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.7
   facets:
     access_clarity: 77.7
     contract_governance: 35.6
-    contract_quality: 74.0
+    contract_quality: 74.5
     developer_ergonomics: 64.5
     discoverability: 66.7
     operational_transparency: 61.9
-  previous_composite: 72.0
+  previous_composite: 71.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1916,9 +1924,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

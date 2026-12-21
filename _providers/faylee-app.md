@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 39.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for Faylee bug‑reporting tool, documented at the developer docs.
@@ -63,7 +67,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/faylee-app/capabilities/faylee-app-capability-edges.yml
-  title: ''
+  title: Faylee Business Capability Map
   type: CapabilityMap
   url: capabilities/faylee-app-capability-edges.yml
 - group: commercial
@@ -223,7 +227,7 @@ plans:
 - name: Faylee Plans Pricing
   plan_count: 3
   slug: faylee-app-plans-pricing
-random_paper: 16
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -239,18 +243,18 @@ rules:
   slug: faylee-app-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 40.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 29.8
       weight: 0.15
     base: 38.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.38
+    uncapped: 40.29
   coverage:
     artifact_dirs: 19
     catalog_earned: 64.8
@@ -266,7 +270,7 @@ score:
     developer_ergonomics: 25.6
     discoverability: 66.1
     operational_transparency: 16.7
-  previous_composite: 40.5
+  previous_composite: 40.4
   provenance:
     conformance: derived
     contracts:
@@ -280,9 +284,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -292,7 +296,7 @@ security:
 - kind: domain-security
   name: Faylee Domain Security
   slug: faylee-app-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Faylee Vulnerability Disclosure
   slug: faylee-app-vulnerability-disclosure

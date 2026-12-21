@@ -4,6 +4,6 @@ layout: provider
 name: swagger
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 32
 slug: swagger
 ---

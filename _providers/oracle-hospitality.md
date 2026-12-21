@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2015
   human_in_the_loop: 20
@@ -2354,7 +2358,7 @@ common:
   url: plans/oracle-hospitality-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/oracle-hospitality/capabilities/oracle-hospitality-capability-edges.yml
-  title: ''
+  title: Oracle Hospitality Business Capability Map
   type: CapabilityMap
   url: capabilities/oracle-hospitality-capability-edges.yml
 - group: operate
@@ -2673,7 +2677,7 @@ common:
   type: Overlay
   url: overlays/oracle-hospitality-property-v1-tokenexchange-overlay.yaml
 - group: other
-  title: ''
+  title: Oracle
   type: ParentCompany
   url: https://apis.io/providers/oracle/
 - group: agent
@@ -2753,7 +2757,7 @@ common:
   type: Conformance
   url: conformance/oracle-hospitality-conformance.yml
 - group: auth
-  title: ''
+  title: Oracle Cloud compliance attestations
   type: Compliance
   url: https://www.oracle.com/corporate/cloud-compliance/
 - group: design
@@ -2772,7 +2776,7 @@ common:
   type: Lifecycle
   url: lifecycle/oracle-hospitality-lifecycle.yml
 - group: operate
-  title: ''
+  title: Operation-level deprecation and sunset policy
   type: Deprecation
   url: https://docs.oracle.com/cd/F29336_01/doc.201/f27480/c_versioning.htm
 - group: auth
@@ -2786,7 +2790,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/oracle-hospitality-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: How to report security vulnerabilities to Oracle
   type: Security
   url: https://www.oracle.com/corporate/security-practices/assurance/vulnerability/reporting.html
 - group: auth
@@ -2826,7 +2830,7 @@ common:
   url: asyncapi/oracle-hospitality-outbound-asyncapi.yml
 - group: design
   href: https://artifacts.apis.io/oracle-hospitality/asyncapi/oracle-hospitality-outbound-asyncapi.yml
-  title: ''
+  title: Outbound callback contracts the integration partner implements
   type: Webhooks
   url: asyncapi/oracle-hospitality-outbound-asyncapi.yml
 - group: agent
@@ -2843,7 +2847,7 @@ common:
   type: GettingStarted
   url: https://docs.oracle.com/cd/F29336_01/doc.201/f27480/c_gs.htm
 - group: operate
-  title: ''
+  title: Upcoming major changes to Oracle Hospitality APIs
   type: Roadmap
   url: https://docs.oracle.com/cd/F29336_01/doc.201/f27480/c_upcoming_major_changes.htm
 - group: company
@@ -2855,11 +2859,11 @@ common:
   type: PrivacyPolicy
   url: https://www.oracle.com/legal/privacy/
 - group: commercial
-  title: ''
+  title: Oracle Store listing for Oracle Hospitality Integration Cloud Service
   type: Pricing
   url: https://shop.oracle.com/apex/f?p=DSTORE:PRODUCT:0:::6:P6_LPI,P6_PROD_HIER_ID:38393155522162790035848247,38391514880125550241393242
 - group: start
-  title: ''
+  title: Partner onboarding via the Oracle Store or the partner registration CPQ form
   type: SignUp
   url: https://docs.oracle.com/cd/F29336_01/doc.201/f27480/t_getting_started_for_partners.htm
 - group: build
@@ -2868,7 +2872,7 @@ common:
   url: https://github.com/oracle/hospitality-api-docs
 - group: docs
   href: https://artifacts.apis.io/oracle-hospitality/graphql/oracle-hospitality-rna-base.graphql
-  title: ''
+  title: OPERA Cloud RnA shared base types (SDL)
   type: GraphQL
   url: graphql/oracle-hospitality-rna-base.graphql
 - group: commercial
@@ -3825,7 +3829,7 @@ plans:
 - name: Oracle Hospitality Price Estimates
   plan_count: 0
   slug: oracle-hospitality-price-estimates
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 9
   name: Oracle Hospitality Rate Limits
@@ -3850,36 +3854,36 @@ scopes:
   summary_line: 1 scope · clientCredentials/password
 score:
   band: exemplar
-  composite: 83.4
+  composite: 80.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
-      contribution: 9.29
+      contribution: 6.51
       facet: upsert
       mean: 7.06
-      score: 100.0
+      score: 72.2
       weight: 0.1
-    base: 69.58
+    base: 69.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.38
+    uncapped: 80.91
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 50
     catalog_earned: 74.8
     catalog_earned_first_party: 20.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.5
   facets:
     access_clarity: 91.5
     contract_governance: 35.6
-    contract_quality: 62.0
+    contract_quality: 62.1
     developer_ergonomics: 69.2
     discoverability: 71.4
     operational_transparency: 81.0
@@ -3890,7 +3894,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 83.7
+  previous_composite: 83.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3910,13 +3914,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 100.0
+    score: 72.2
 screenshot: https://apis.io/screenshots/oracle-hospitality/oracle-hospitality-2026-08-07T190821.png
 security:
 - kind: authentication

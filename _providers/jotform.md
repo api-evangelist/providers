@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-12-12'
+  score: 49.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -287,7 +291,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/jotform/capabilities/jotform-capability-edges.yml
-  title: ''
+  title: Jotform Business Capability Map
   type: CapabilityMap
   url: capabilities/jotform-capability-edges.yml
 - group: design
@@ -491,6 +495,10 @@ common:
   title: ''
   type: FinOps
   url: finops/jotform-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.jotform.com/integrations/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -599,12 +607,12 @@ overview: 'Jotform publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Jotform catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 2 Spectral governance rulesets.
 
 
-  Jotform''s developer surface includes authentication, engineering blog, documentation, pricing, API reference, getting-started guide, support, and 55 more developer resources.'
+  Jotform''s developer surface includes authentication, engineering blog, documentation, pricing, API reference, getting-started guide, support, and 56 more developer resources.'
 plans:
 - name: Jotform Plans Pricing
   plan_count: 5
   slug: jotform-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Jotform Rate Limits
@@ -645,10 +653,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 6.45
+      contribution: 6.44
       facet: regulatory
       mean: 19.5
-      score: 62.5
+      score: 62.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -658,7 +666,7 @@ score:
       weight: 0.1
     base: 64.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.69
+    uncapped: 70.67
   coverage:
     artifact_dirs: 43
     catalog_earned: 69.8
@@ -666,7 +674,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 35.6
@@ -679,7 +687,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 71.0
+  previous_composite: 70.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -705,9 +713,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 62.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 62.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

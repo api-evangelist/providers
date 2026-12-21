@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -229,14 +233,14 @@ rules:
   slug: calorie-ninjas-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 40.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: -0.31
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 13.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -246,7 +250,7 @@ score:
       weight: 0.1
     base: 41.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.78
+    uncapped: 40.68
   coverage:
     artifact_dirs: 21
     catalog_earned: 47.5
@@ -262,7 +266,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 40.9
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     contracts:
@@ -275,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

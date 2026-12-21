@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Vertice Cloud Cost Optimization integrates with AWS, GCP, and Azure accounts to provide cloud visibility, cost analytics, and optimization recommendations. The integration uses cross-account IAM roles
@@ -81,43 +85,47 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/verticeone
 - group: company
-  title: ''
+  title: Vertice - Intelligent Procurement Platform
   type: Website
   url: https://www.vertice.one/
+- group: build
+  title: Vertice Integrations
+  type: Integrations
+  url: https://www.vertice.one/platform/integrations
 - group: operate
-  title: ''
+  title: Vertice Support Center
   type: Support
   url: https://help.vertice.one/hc/en-us/
 - group: commercial
-  title: ''
+  title: Vertice Pricing
   type: Pricing
   url: https://www.vertice.one/pricing
 - group: company
-  title: ''
+  title: Vertice Blog
   type: Blog
   url: https://www.vertice.one/blog
 - group: company
-  title: ''
+  title: Vertice Partners
   type: Partners
   url: https://www.vertice.one/partners
 - group: build
-  title: ''
+  title: Vertice GitHub Organization
   type: GitHubOrganization
   url: https://github.com/VerticeOne
 - group: other
-  title: ''
+  title: Vertice AWS Terraform Module
   type: TerraformModule
   url: https://github.com/VerticeOne/terraform-aws-vertice-integration
 - group: other
-  title: ''
+  title: Vertice AWS CloudFormation Templates
   type: CloudFormationTemplate
   url: https://github.com/VerticeOne/cloudformation-aws-vertice-cco-integration
 - group: build
-  title: ''
+  title: Vertice Cloud Cost Optimization
   type: CloudIntegration
   url: https://www.vertice.one/platform/cloud-cost-optimization
 - group: other
-  title: ''
+  title: Vertice Application
   type: Dashboard
   url: https://app.vertice.one/
 created: '2026-05-03'
@@ -139,30 +147,30 @@ network: true
 overview: 'Vertice is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cloud Cost Optimization, Contract Management, Procurement, SaaS Management, and Spend Management.
 
 
-  Vertice''s developer surface includes support, pricing, engineering blog, and 13 more developer resources.'
+  Vertice''s developer surface includes support, pricing, engineering blog, and 14 more developer resources.'
 plans:
 - name: Vertice Plans Pricing
   plan_count: 3
   slug: vertice-plans-pricing
-random_paper: 26
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: Vertice Rate Limits
   slug: vertice-rate-limits
 score:
   band: emerging
-  composite: 14.0
+  composite: 14.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -0.74
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 10.2
       weight: 0.15
     base: 15.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.97
+    uncapped: 14.76
   coverage:
     artifact_dirs: 10
     catalog_earned: 38.0
@@ -170,7 +178,7 @@ score:
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 21.3
     contract_governance: 0.0
@@ -185,9 +193,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

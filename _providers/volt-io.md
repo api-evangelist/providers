@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -73,21 +77,74 @@ apis:
   baseurl_source: declared
   description: Verification services for ensuring beneficiary account ownership.
   name: Volt Account Holder Verification API
+  phrasing_intents:
+  - id: get-account-holder-verification-details
+    intent: Get an account holder verification
+    question: What documents and status does a specific account holder verification show?
+  - id: approve-account-holder-verification
+    intent: Approve an account holder verification
+    question: How do I approve a customer's identity verification?
+  - id: reject-account-holder-verification
+    intent: Reject an account holder verification
+    question: How do I reject a customer's identity verification?
+  phrasing_ops: 3
   slug: volt-io-account-holder-verification-api
 - baseURL: https://gateway.volt.io
   baseurl_source: declared
   description: Management of accounts.
   name: Volt Accounts API
+  phrasing_intents:
+  - id: get-accounts
+    intent: List accounts
+    question: Which accounts do I have in Volt?
+  - id: get-account-details
+    intent: Get an account's details
+    question: What are the details of one of my accounts?
+  - id: close-account
+    intent: Close an account
+    question: How do I close an account?
+  - id: get-account-beneficiaries
+    intent: List an account's beneficiaries
+    question: Who are the beneficiaries on an account?
+  phrasing_ops: 4
   slug: volt-io-accounts-api
 - baseURL: https://gateway.volt.io
   baseurl_source: declared
   description: Issuance and management of account aliases for global reconciliation.
   name: Volt Aliases API
+  phrasing_intents:
+  - id: get-aliases
+    intent: List an account's aliases
+    question: Which aliases are assigned to an account?
+  - id: order-aliases
+    intent: Order aliases for an account
+    question: How do I order new aliases for an account?
+  - id: get-alias-order-status
+    intent: Check an alias order's status
+    question: Has my alias order been fulfilled?
+  - id: get-alias-details
+    intent: Get an alias's details
+    question: What are the details of a specific alias?
+  - id: change-alias-state
+    intent: Activate or deactivate an alias
+    question: How do I deactivate an alias?
+  - id: close-alias
+    intent: Close an alias permanently
+    question: Can a closed alias ever be reopened?
+  phrasing_ops: 6
   slug: volt-io-aliases-api
 - baseURL: https://gateway.volt.io
   baseurl_source: declared
   description: Named account order operations.
   name: Volt Named Accounts API
+  phrasing_intents:
+  - id: create-named-account-order
+    intent: Order a named account
+    question: How do I open a named account for an onboarding entity?
+  - id: get-named-account-order-status
+    intent: Check a named account order
+    question: Has my named account order been processed yet?
+  phrasing_ops: 2
   slug: volt-io-named-accounts-api
 - baseURL: https://gateway.volt.io
   baseurl_source: declared
@@ -98,11 +155,27 @@ apis:
   baseurl_source: declared
   description: Operations related to movement of funds, including payouts, settlements, and internal transactions.
   name: Volt Transactions API
+  phrasing_intents:
+  - id: get-transactions
+    intent: List transactions across accounts
+    question: Which transactions have been rejected on my account?
+  - id: get-transaction-details
+    intent: Get a transaction's details
+    question: What are the full details of one transaction?
+  - id: create-transaction
+    intent: Create a transaction on an account
+    question: How do I send a payout from an account?
+  phrasing_ops: 3
   slug: volt-io-transactions-api
 - baseURL: https://gateway.volt.io
   baseurl_source: declared
   description: Operations related to trusted accounts.
   name: Volt Trusted accounts API
+  phrasing_intents:
+  - id: list-trusted-accounts
+    intent: List trusted accounts
+    question: Which accounts are trusted in Volt?
+  phrasing_ops: 1
   slug: volt-io-trusted-accounts-api
 artifact_total: 23
 asyncapis:
@@ -121,7 +194,7 @@ common:
   url: plans/volt-io-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/volt-io/capabilities/volt-io-capability-edges.yml
-  title: ''
+  title: Volt Business Capability Map
   type: CapabilityMap
   url: capabilities/volt-io-capability-edges.yml
 - group: other
@@ -338,7 +411,7 @@ plans:
 - name: Volt Plans Pricing
   plan_count: 0
   slug: volt-io-plans-pricing
-random_paper: 14
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -358,10 +431,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.34
+      contribution: -0.33
       facet: regulatory
       mean: 20.4
-      score: 18.1
+      score: 18.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -371,7 +444,7 @@ score:
       weight: 0.1
     base: 45.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.26
+    uncapped: 44.27
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -379,7 +452,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 14.9
     contract_governance: 18.2
@@ -395,7 +468,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 44.5
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,9 +484,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 18.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

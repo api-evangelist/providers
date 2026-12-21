@@ -18,33 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-21'
+  score: 21.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -64,7 +71,7 @@ apis:
   description: Search the Marginalia index.
   name: Marginalia Search API
   slug: marginalia-search-search-api
-artifact_total: 12
+artifact_total: 15
 collections:
 - collection_type: open
   name: Marginalia Search Filters API
@@ -76,6 +83,50 @@ collections:
   name: Marginalia Search API
   slug: open-marginalia-search
 common:
+- group: agent
+  href: https://artifacts.apis.io/marginalia-search/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/marginalia-search/rules/marginalia-search-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/marginalia-search-rules.yml
+- group: design
+  href: https://artifacts.apis.io/marginalia-search/json-ld/marginalia-search-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/marginalia-search-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/marginalia-search/vocabulary/marginalia-search-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/marginalia-search-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/marginalia-search/data-model/marginalia-search-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/marginalia-search-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/marginalia-search/errors/marginalia-search-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/marginalia-search-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/marginalia-search/conformance/marginalia-search-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/marginalia-search-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/marginalia-search/hosts/marginalia-search-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/marginalia-search-hosts.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://about.marginalia-search.com/article/privacy/
 - group: commercial
   href: https://artifacts.apis.io/marginalia-search/plans/marginalia-search-plans-pricing.yml
   title: ''
@@ -110,6 +161,14 @@ common:
   title: ''
   type: Website
   url: https://marginalia-search.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://about.marginalia-search.com/article/api/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://polar.sh/marginalia-search/portal
 - group: build
   title: ''
   type: GitHubOrganization
@@ -127,7 +186,7 @@ coverage:
   reason: no-machine-readable-spec
   state: unreadable
 created: '2025-02-06'
-description: Marginalia Search is an independent search engine focused on non-commercial content. Its API is accessible through api2.marginalia-search.com (current) and the legacy api.marginalia.nu / api.marginalia-search.com endpoints, and allows developers to perform web searches against the Marginalia index.
+description: Marginalia Search is a small independent do-it-yourself search engine that indexes surprising, content‑rich websites without intrusive ads, cookies, or newsletters. It provides a public API at api2.marginalia-search.com allowing developers to perform web searches, retrieve results with customizable parameters, and integrate a privacy‑focused search experience into applications. The service offers free non‑commercial keys, paid commercial plans, and detailed documentation for developers.
 finops:
 - has_sources: false
   method: generated
@@ -137,23 +196,32 @@ finops:
   slug: marginalia-search-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/marginalia-search.png
+json_schemas:
+- name: SearchResponse
+  property_count: 3
+  slug: marginalia-search-search-response
+jsonld:
+- class_count: 2
+  name: Marginalia Search Context
+  property_count: 6
+  slug: marginalia-search-context
 layout: provider
 modified: '2026-09-16'
 name: Marginalia Search
 nav: Providers
 network: true
-overview: 'Marginalia Search publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Filters API, and 1 more. Tagged areas include Open Source, Search, and Web Search.
+overview: 'Marginalia Search publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Filters API, and 1 more. Tagged areas include Open Source, Search, Web Search, and Privacy.
 
 
-  The Marginalia Search catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Marginalia Search catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Marginalia Search''s developer surface includes authentication and 8 more developer resources.'
+  Marginalia Search''s developer surface includes authentication, documentation, pricing, and 17 more developer resources.'
 plans:
 - name: Marginalia Search Plans Pricing
   plan_count: 3
   slug: marginalia-search-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Marginalia Search Rate Limits
@@ -172,15 +240,15 @@ rules:
     warn: 1
   slug: marginalia-search-rules
 score:
-  band: emerging
-  composite: 24.8
+  band: thin
+  composite: 34.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.31
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 17.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -188,40 +256,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.85
+    base: 35.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.76
+    uncapped: 34.65
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 42.5
+    artifact_dirs: 28
+    catalog_earned: 54.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 49.6
-    developer_ergonomics: 21.4
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 63.7
+    developer_ergonomics: 22.7
     discoverability: 57.1
     operational_transparency: 11.9
-  previous_composite: 24.8
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -236,10 +307,15 @@ security:
   name: Marginalia Search Domain Security
   slug: marginalia-search-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: marginalia-search-manage-filters
+  slug: marginalia-search-manage-filters
 slug: marginalia-search
 tags:
 - Open Source
 - Search
 - Web Search
+- Privacy
 website: https://marginalia-search.com/
 ---

@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The Veradigm FHIR R4 API provides RESTful access to clinical, demographic, and facility data using the HL7 FHIR R4 standard. It supports 28 FHIR resources including Patient, Condition, Observation, Me
@@ -62,8 +66,13 @@ apis:
 - description: 'The Paragon Open API provides FHIR-compliant access to data from the Veradigm Paragon acute care EHR platform. It enables third-party applications to integrate with Paragon to access patient clinical '
   name: Veradigm Paragon Open API
   slug: veradigm-paragon-open-api
-artifact_total: 12
+artifact_total: 13
 common:
+- group: auth
+  href: https://artifacts.apis.io/veradigm/security/veradigm-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/veradigm-domain-security.yml
 - group: operate
   href: https://artifacts.apis.io/veradigm/rate-limits/unity-api-rate-limits.yml
   title: ''
@@ -256,7 +265,7 @@ overview: 'Veradigm (Allscripts) is listed with 3 APIs on the [APIs.io](https://
   The Veradigm (Allscripts) catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Veradigm (Allscripts)''s developer surface includes authentication, sandbox, signup flow, engineering blog, and 32 more developer resources.'
+  Veradigm (Allscripts)''s developer surface includes authentication, sandbox, signup flow, engineering blog, and 33 more developer resources.'
 plans:
 - name: Unity Api Plans
   plan_count: 3
@@ -274,18 +283,18 @@ rate_limits:
   slug: veradigm-fhir-rate-limits
 score:
   band: developing
-  composite: 50.2
+  composite: 52.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.1
+      contribution: 3.27
       facet: regulatory
       mean: 12.1
-      score: 32.8
+      score: 33.9
       weight: 0.15
-    base: 47.1
+    base: 48.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.2
+    uncapped: 52.22
   coverage:
     artifact_dirs: 29
     catalog_earned: 60.0
@@ -293,27 +302,31 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 2.0
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 46.9
+    contract_quality: 54.3
     developer_ergonomics: 52.9
     discoverability: 78.6
     operational_transparency: 11.9
-  previous_composite: 50.5
+  previous_composite: 50.2
   provenance:
     conformance: first-party
     mcp: derived
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: us-core
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -329,6 +342,10 @@ security:
   name: Allscripts Domain Security
   slug: allscripts-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
+- kind: domain-security
+  name: Veradigm (Allscripts) Domain Security
+  slug: veradigm-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: veradigm-fhir-patient-summary

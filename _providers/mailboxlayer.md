@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,20 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-21'
+  score: 35.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -151,7 +158,7 @@ common:
   type: HelpCenter
   url: https://mailboxlayer.com/contact
 - group: operate
-  title: ''
+  title: APILayer Discord
   type: Community
   url: https://discord.com/invite/hgjA78638n
 - group: start
@@ -184,7 +191,7 @@ common:
   type: Lifecycle
   url: lifecycle/mailboxlayer-lifecycle.yml
 - group: start
-  title: ''
+  title: APILayer Developers Playground
   type: Sandbox
   url: https://apilayer.com/playground/
 - group: design
@@ -236,21 +243,29 @@ common:
   type: GitHubRepository
   url: https://github.com/apilayer/mailboxlayer-API
 - group: build
-  title: ''
+  title: Laravel mailboxlayer
   type: SDKs
   url: https://github.com/ash-jc-allen/laravel-mailboxlayer
 - group: build
-  title: ''
+  title: actfong/mailboxlayer (Ruby)
   type: SDKs
   url: https://github.com/actfong/mailboxlayer
 - group: build
-  title: ''
+  title: damienmarchandfr/mailboxlayer-node-client (Node/TypeScript)
   type: SDKs
   url: https://github.com/damienmarchandfr/mailboxlayer-node-client
 - group: build
-  title: ''
+  title: mailboxlayerbundle (Symfony)
   type: SDKs
   url: https://github.com/ylly/mailboxlayerbundle
+- group: build
+  title: PostHog
+  type: Integrations
+  url: https://github.com/PostHog/mailboxlayer-plugin
+- group: build
+  title: Fortinet FortiSOAR
+  type: Integrations
+  url: https://github.com/fortinet-fortisoar/connector-mailboxlayer
 - group: design
   href: https://artifacts.apis.io/mailboxlayer/rules/mailboxlayer-rules.yml
   title: ''
@@ -389,13 +404,13 @@ modified: '2026-08-14'
 name: Mailboxlayer
 nav: Providers
 network: true
-overview: 'Mailboxlayer publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Check API, Check API, and 1 more. Tagged areas include Email, Email Verification, SMTP, MX Records, and Catch-All Detection.
+overview: 'Mailboxlayer publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Bulk Check API, Check API, and 1 more. Tagged areas include Email, Email Verification, SMTP, MX Records, and Catch-All Detection.
 
 
   The Mailboxlayer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Mailboxlayer''s developer surface includes authentication, developer portal, signup flow, pricing, getting-started guide, support, documentation, and 40 more developer resources.'
+  Mailboxlayer''s developer surface includes authentication, developer portal, signup flow, pricing, getting-started guide, support, documentation, and 42 more developer resources.'
 plans:
 - name: Mailboxlayer Plans Pricing
   plan_count: 8
@@ -403,7 +418,7 @@ plans:
 - name: Mailboxlayer Price Estimates
   plan_count: 0
   slug: mailboxlayer-price-estimates
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: Mailboxlayer Rate Limits
@@ -434,20 +449,20 @@ rules:
   slug: mailboxlayer-rules
 score:
   band: exemplar
-  composite: 67.8
+  composite: 68.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
-    base: 67.26
+    base: 67.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.78
+    uncapped: 68.19
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 40
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
@@ -457,11 +472,11 @@ score:
   facets:
     access_clarity: 80.9
     contract_governance: 45.5
-    contract_quality: 56.9
-    developer_ergonomics: 82.7
-    discoverability: 80.4
+    contract_quality: 61.9
+    developer_ergonomics: 82.0
+    discoverability: 73.2
     operational_transparency: 52.4
-  previous_composite: 67.8
+  previous_composite: 68.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -477,9 +492,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

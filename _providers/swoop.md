@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-12-12'
+  score: 51.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -52,7 +56,7 @@ agentic_access:
   operation_count: 14
   slug: swoop-agentic-access
   summary_line: 14 operations · 7 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.swoop.com.ng
   baseurl_source: declared
@@ -74,12 +78,22 @@ apis:
   description: Swoop sends a `POST` to your endpoint when something happens to a payment. You have one endpoint. It must be an `https://` URL with a hostname, on port 443, with no query string. Answer with any `2xx`
   name: Swoop Webhooks API
   slug: swoop-webhooks-api
-artifact_total: 20
+- baseURL: https://api.swooppayments.com
+  baseurl_source: declared
+  description: Send money back to the customer who paid, from your server. A payment can be refunded once, and the refund is paid from your Swoop Balance. These endpoints do not work with a test key yet; in test mod
+  name: Swoop Refunds API
+  slug: swoop-refunds-api
+artifact_total: 23
 asyncapis:
 - description: ''
   name: Swoop Webhooks
   slug: swoop-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/swoop/capabilities/swoop-capability-edges.yml
+  title: Swoop Business Capability Map
+  type: CapabilityMap
+  url: capabilities/swoop-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/swoop/agentic-access/swoop-agentic-access.yml
   title: ''
@@ -189,6 +203,26 @@ common:
   title: ''
   type: Website
   url: https://www.swoop.com.ng/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://swoop.com.ng/payments/docs/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://swoop.com.ng/payments/docs/
+- group: operate
+  title: ''
+  type: Support
+  url: https://swoop.com.ng/contact
+coverage:
+  checked: '2026-12-13'
+  detail: Docs site renders a JavaScript shell; the OpenAPI spec points to an external API host not owned by Swoop.
+  evidence:
+  - status: 200
+    url: https://swoop.com.ng/payments/docs/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Swoop (formerly Thumo) is an African super-app building toward a single consumer platform for everyday commerce, starting with same-day food delivery and online shopping in Lagos, Nigeria (Yaba, Surulere, Gbagada and surrounding areas) and Eswatini, where it launched in 2025 and became the country's largest ecommerce platform. The app offers real-time order tracking, transparent upfront pricing, in-app support, and payments via card, bank transfer and OPay, with plans to add a payments app and further services on the road to a pan-African super-app. Founded by Thiel Fellow Aubrey Niederhoffer and Edwin Ruiz, Swoop raised a $7.3M seed round in 2026 with participation from Version One Ventures, Long Journey, Variant, Soma Capital and Dune. Swoop is a consumer-facing mobile and web platform; it does not currently publish a public developer API, OpenAPI specification, SDKs, or developer documentation. This profile was surfaced as a Version One Ventures portfolio company and enriched
   as an identity-only lead.
@@ -209,6 +243,12 @@ json_schemas:
 - name: Payment
   property_count: 19
   slug: swoop-payment
+- name: RefundReason
+  property_count: 0
+  slug: swoop-refund-reason
+- name: Refund
+  property_count: 16
+  slug: swoop-refund
 - name: ReturnUrl
   property_count: 0
   slug: swoop-return-url
@@ -222,13 +262,13 @@ modified: '2026-10-06'
 name: Swoop
 nav: Providers
 network: true
-overview: 'Swoop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Checkout sessions API, Customers API, Payments API, and 1 more. Tagged areas include Company, Food Delivery, E-Commerce, Payments, and Africa.
+overview: 'Swoop publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Checkout sessions API, Customers API, Payments API, and 2 more. Tagged areas include Company, Food Delivery, E-Commerce, Payments, and Africa.
 
 
   The Swoop catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Swoop''s developer surface includes authentication, pricing, documentation, engineering blog, and 19 more developer resources.'
+  Swoop''s developer surface includes authentication, pricing, documentation, engineering blog, API reference, support, and 21 more developer resources.'
 plans:
 - name: Swoop Plans Pricing
   plan_count: 1
@@ -236,27 +276,27 @@ plans:
 random_paper: 8
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: Swoop API Rules
-  rule_count: 62
+  rule_count: 67
   severity_counts:
-    error: 60
+    error: 65
     hint: 0
     info: 1
     warn: 1
   slug: swoop-rules
 score:
   band: developing
-  composite: 43.8
+  composite: 47.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.36
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 17.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -264,22 +304,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.88
+    base: 48.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.8
+    uncapped: 47.77
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 40.7
+  delta: 4.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 81.9
-    developer_ergonomics: 25.0
+    contract_quality: 81.0
+    developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 7.1
   jurisdiction:
@@ -289,7 +329,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 3.1
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,7 +337,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 5
     mcp: derived
     skills: derived
   regulatory:
@@ -305,10 +345,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 17.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

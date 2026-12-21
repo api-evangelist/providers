@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 3
@@ -1203,7 +1207,7 @@ common:
   url: finops/temenos-finops.yml
 - group: other
   href: https://artifacts.apis.io/temenos/capabilities/temenos-capability-edges.yml
-  title: ''
+  title: Temenos Business Capability Map
   type: CapabilityMap
   url: capabilities/temenos-capability-edges.yml
 - group: agent
@@ -1232,72 +1236,72 @@ common:
   url: https://www.postman.com/kinlaneapi/temenos/overview
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-bnpl-offer-accept-loan-workflow.yml
-  title: ''
+  title: Temenos BNPL Generate Offer And Accept Into Loan
   type: Arazzo
   url: arazzo/temenos-bnpl-offer-accept-loan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-bulk-payment-approval-workflow.yml
-  title: ''
+  title: Temenos Payments Bulk Payment Batch Approval
   type: Arazzo
   url: arazzo/temenos-bulk-payment-approval-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-cloud-banking-account-payment-workflow.yml
-  title: ''
+  title: Temenos Cloud Banking Open Commercial Account And Pay
   type: Arazzo
   url: arazzo/temenos-cloud-banking-account-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-fund-subscription-instruction-workflow.yml
-  title: ''
+  title: Temenos Fund Administration Onboard Investor And Place Instruction
   type: Arazzo
   url: arazzo/temenos-fund-subscription-instruction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-infinity-initiate-payment-workflow.yml
-  title: ''
+  title: Temenos Infinity Initiate Payment And Track
   type: Arazzo
   url: arazzo/temenos-infinity-initiate-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-infinity-open-banking-consent-workflow.yml
-  title: ''
+  title: Temenos Infinity Open Banking Consent Grant
   type: Arazzo
   url: arazzo/temenos-infinity-open-banking-consent-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-initiate-payment-poll-status-workflow.yml
-  title: ''
+  title: Temenos Payments Initiate Payment And Poll Status
   type: Arazzo
   url: arazzo/temenos-initiate-payment-poll-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-journey-complete-submission-delivery-workflow.yml
-  title: ''
+  title: Temenos Journey Manager Complete Submission Delivery
   type: Arazzo
   url: arazzo/temenos-journey-complete-submission-delivery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-microservices-orchestration-workflow.yml
-  title: ''
+  title: Temenos Microservices Define And Execute Orchestration
   type: Arazzo
   url: arazzo/temenos-microservices-orchestration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-onboard-customer-open-account-workflow.yml
-  title: ''
+  title: Temenos Transact Onboard Customer And Open Account
   type: Arazzo
   url: arazzo/temenos-onboard-customer-open-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-originate-loan-arrangement-workflow.yml
-  title: ''
+  title: Temenos Transact Originate Loan Arrangement
   type: Arazzo
   url: arazzo/temenos-originate-loan-arrangement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-screen-and-risk-score-customer-workflow.yml
-  title: ''
+  title: Temenos Financial Crime Screen And Risk Score Customer
   type: Arazzo
   url: arazzo/temenos-screen-and-risk-score-customer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-simulate-and-retrieve-quotation-workflow.yml
-  title: ''
+  title: Temenos Enterprise Pricing Simulate And Retrieve Quotation
   type: Arazzo
   url: arazzo/temenos-simulate-and-retrieve-quotation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/temenos/arazzo/temenos-wealth-open-portfolio-place-order-workflow.yml
-  title: ''
+  title: Temenos Wealth Open Portfolio And Place Order
   type: Arazzo
   url: arazzo/temenos-wealth-open-portfolio-place-order-workflow.yml
 - group: company
@@ -1466,6 +1470,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/temenos-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.temenos.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/temenos/terms/temenos-terms-of-service.yml
   title: ''
@@ -1557,12 +1565,12 @@ overview: 'Temenos publishes 12 API contracts, indexed on the [APIs.io](https://
   The Temenos catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Temenos'' developer surface includes authentication, developer portal, getting-started guide, support, sandbox, engineering blog, signup flow, and 59 more developer resources.'
+  Temenos'' developer surface includes authentication, developer portal, getting-started guide, support, sandbox, engineering blog, signup flow, and 60 more developer resources.'
 plans:
 - name: Temenos Plans Pricing
   plan_count: 1
   slug: temenos-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Temenos Rate Limits
@@ -1609,15 +1617,15 @@ scopes:
   slug: temenos-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: strong
-  composite: 54.5
+  band: developing
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.67
+      contribution: 0.93
       facet: regulatory
       mean: 20.4
-      score: 31.5
+      score: 26.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1627,7 +1635,7 @@ score:
       weight: 0.1
     base: 53.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.52
+    uncapped: 53.78
   coverage:
     artifact_dirs: 34
     catalog_earned: 58.0
@@ -1635,7 +1643,7 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.7
   facets:
     access_clarity: 46.8
     contract_governance: 27.3
@@ -1643,7 +1651,7 @@ score:
     developer_ergonomics: 59.3
     discoverability: 89.3
     operational_transparency: 31.0
-  previous_composite: 54.8
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     contracts:
@@ -1656,9 +1664,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 31.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

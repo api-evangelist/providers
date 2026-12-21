@@ -28,25 +28,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.1
-  scored_at: '2026-12-12'
+  score: 64.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -351,24 +355,16 @@ apis:
     question: Is a particular voucher still unused and available?
   phrasing_ops: 1
   slug: parcellab-voucher-api
-- baseURL: https://api.parcellab.com
-  baseurl_source: declared
-  description: Evaluate campaign targeting and redirect analytics events.
+- description: Evaluate campaign targeting and redirect analytics events.
   name: parcelLab Campaigns API
   slug: parcellab-campaigns-api
-- baseURL: https://api.parcellab.com
-  baseurl_source: declared
-  description: Create, update, and inspect orders and their trackings.
+- description: Create, update, and inspect orders and their trackings.
   name: parcelLab Orders API
   slug: parcellab-orders-api
-- baseURL: https://api.parcellab.com
-  baseurl_source: declared
-  description: Return registrations, configurations, and document templates.
+- description: Return registrations, configurations, and document templates.
   name: parcelLab Returns API
   slug: parcellab-returns-api
-- baseURL: https://api.parcellab.com
-  baseurl_source: declared
-  description: Retrieve survey definitions and submit responses.
+- description: Retrieve survey definitions and submit responses.
   name: parcelLab Surveys API
   slug: parcellab-surveys-api
 arazzos:
@@ -405,7 +401,11 @@ arazzos:
 - description: Create or update an order, then retrieve its latest tracking and checkpoints.
   name: parcelLab Create Order and Track
   slug: parcellab-upsert-order-and-track-workflow
-artifact_total: 102
+artifact_total: 103
+asyncapis:
+- description: ''
+  name: Parcellab Webhooks
+  slug: parcellab-webhooks
 collections:
 - collection_type: postman
   name: parcelLab API
@@ -435,6 +435,21 @@ collections:
   name: parcelLab API
   slug: open-parcellab
 common:
+- group: design
+  href: https://artifacts.apis.io/parcellab/asyncapi/parcellab-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/parcellab-webhooks.yml
+- group: other
+  href: https://artifacts.apis.io/parcellab/overlays/parcellab-agents-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/parcellab-agents-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/parcellab/well-known/parcellab-go-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/parcellab-go-security.txt
 - group: commercial
   title: ''
   type: TermsOfService
@@ -528,7 +543,7 @@ common:
   url: https://parcellab.com/whats-new/
 - group: other
   href: https://artifacts.apis.io/parcellab/capabilities/parcellab-capability-edges.yml
-  title: ''
+  title: parcelLab Business Capability Map
   type: CapabilityMap
   url: capabilities/parcellab-capability-edges.yml
 - group: operate
@@ -569,57 +584,57 @@ common:
   url: https://www.postman.com/kinlaneapi/parcellab/overview
 - group: design
   href: https://artifacts.apis.io/parcellab/arazzo/parcellab-create-and-fetch-return-workflow.yml
-  title: ''
+  title: parcelLab Create and Fetch Return
   type: Arazzo
   url: arazzo/parcellab-create-and-fetch-return-workflow.yml
 - group: design
   href: https://artifacts.apis.io/parcellab/arazzo/parcellab-evaluate-campaign-and-redirect-workflow.yml
-  title: ''
+  title: parcelLab Evaluate Campaign and Log Redirect
   type: Arazzo
   url: arazzo/parcellab-evaluate-campaign-and-redirect-workflow.yml
 - group: design
   href: https://artifacts.apis.io/parcellab/arazzo/parcellab-list-and-get-return-workflow.yml
-  title: ''
+  title: parcelLab List and Get Return
   type: Arazzo
   url: arazzo/parcellab-list-and-get-return-workflow.yml
 - group: design
   href: https://artifacts.apis.io/parcellab/arazzo/parcellab-predict-then-create-order-workflow.yml
-  title: ''
+  title: parcelLab Predict Delivery and Create Order
   type: Arazzo
   url: arazzo/parcellab-predict-then-create-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/parcellab/arazzo/parcellab-pudo-lookup-and-register-return-workflow.yml
-  title: ''
+  title: parcelLab PUDO Lookup and Register Return
   type: Arazzo
   url: arazzo/parcellab-pudo-lookup-and-register-return-workflow.yml
 - group: design
   href: https://artifacts.apis.io/parcellab/arazzo/parcellab-register-return-and-survey-workflow.yml
-  title: ''
+  title: parcelLab Register Return and Collect Survey
   type: Arazzo
   url: arazzo/parcellab-register-return-and-survey-workflow.yml
 - group: design
   href: https://artifacts.apis.io/parcellab/arazzo/parcellab-resolve-config-and-register-return-workflow.yml
-  title: ''
+  title: parcelLab Resolve Config and Register Return
   type: Arazzo
   url: arazzo/parcellab-resolve-config-and-register-return-workflow.yml
 - group: design
   href: https://artifacts.apis.io/parcellab/arazzo/parcellab-send-event-and-refresh-workflow.yml
-  title: ''
+  title: parcelLab Send Event and Refresh Status
   type: Arazzo
   url: arazzo/parcellab-send-event-and-refresh-workflow.yml
 - group: design
   href: https://artifacts.apis.io/parcellab/arazzo/parcellab-survey-fetch-and-submit-workflow.yml
-  title: ''
+  title: parcelLab Survey Fetch and Submit
   type: Arazzo
   url: arazzo/parcellab-survey-fetch-and-submit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/parcellab/arazzo/parcellab-track-and-target-campaign-workflow.yml
-  title: ''
+  title: parcelLab Track and Target Campaign
   type: Arazzo
   url: arazzo/parcellab-track-and-target-campaign-workflow.yml
 - group: design
   href: https://artifacts.apis.io/parcellab/arazzo/parcellab-upsert-order-and-track-workflow.yml
-  title: ''
+  title: parcelLab Create Order and Track
   type: Arazzo
   url: arazzo/parcellab-upsert-order-and-track-workflow.yml
 - group: company
@@ -777,19 +792,21 @@ common:
   type: Documentation
   url: https://product-api.parcellab.com/v4/docs/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/parcellab/retailer-integration-skill
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://product-api.parcellab.com/.well-known/agent-skills/index.json
 coverage:
-  checked: '2026-11-11'
-  detail: Provider's docs are markdown with no machine-readable contract.
+  checked: '2026-12-15'
+  detail: API documentation lists endpoints but provides no OpenAPI/AsyncAPI/GraphQL spec and all spec URL probes returned 404.
   evidence:
-  - status: 200
-    url: https://docs.parcellab.com/docs/developers/getting-started/api-reference.md
+  - status: 404
+    url: https://api.parcellab.com/openapi.json
+  - status: 404
+    url: https://api.parcellab.com/openapi.yaml
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-05-25'
@@ -911,15 +928,15 @@ network: true
 overview: 'parcelLab publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Events API, Place Info API, Promise API, and 18 more. Tagged areas include Post-Purchase, E-Commerce, Tracking, Returns, and Shipping.
 
 
-  The parcelLab catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The parcelLab catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  parcelLab''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, signup flow, developer console, and 70 more developer resources.'
+  parcelLab''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, signup flow, developer console, and 73 more developer resources.'
 plans:
 - name: parcelLab Plans Pricing
   plan_count: 4
   slug: parcellab-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: parcelLab Rate Limits
@@ -950,14 +967,14 @@ rules:
   slug: parcellab-rules
 score:
   band: exemplar
-  composite: 67.4
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -965,24 +982,24 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 59.68
+    base: 61.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.38
+    uncapped: 69.67
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 74.0
     catalog_earned_first_party: 8.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 2.3
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 69.4
-    developer_ergonomics: 75.0
+    contract_quality: 70.3
+    developer_ergonomics: 79.5
     discoverability: 86.7
-    operational_transparency: 61.9
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -991,25 +1008,25 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 65.5
+  previous_composite: 67.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 20.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 20
+      total: 16
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

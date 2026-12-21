@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.agnost.ai
@@ -402,6 +406,11 @@ collections:
   name: Agnost AI Alerts System API
   slug: open-agnost-ai-system-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/agnost-ai/security/agnost-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/agnost-ai-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/agnost-ai/plans/agnost-ai-plans-pricing.yml
   title: ''
@@ -417,7 +426,7 @@ common:
   url: https://agnost.ai/rss.xml
 - group: other
   href: https://artifacts.apis.io/agnost-ai/capabilities/agnost-ai-capability-edges.yml
-  title: ''
+  title: Agnost AI Business Capability Map
   type: CapabilityMap
   url: capabilities/agnost-ai-capability-edges.yml
 - group: company
@@ -486,7 +495,7 @@ common:
   type: Compliance
   url: https://trust.agnost.ai
 - group: agent
-  title: ''
+  title: Agnost MCP Server
   type: MCPServer
   url: https://mcp.agnost.ai/mcp
 - group: build
@@ -561,12 +570,12 @@ common:
   url: security/agnost-ai-trust-center.yml
 - group: agent
   href: https://artifacts.apis.io/agnost-ai/skills/agnost-ai-published.md
-  title: ''
+  title: Agnost AI integration skill (provider-published)
   type: AgentSkill
   url: skills/agnost-ai-published.md
 - group: agent
   href: https://artifacts.apis.io/agnost-ai/skills/_index.yml
-  title: ''
+  title: Agnost AI agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: commercial
@@ -590,19 +599,19 @@ common:
   type: DataLicense
   url: data-license/agnost-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/agnostai/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/agnostai/improvemyagent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/agnostai/create-evals
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/agnostai/ragecode
 created: '2026-07-17'
@@ -631,7 +640,7 @@ overview: 'Agnost AI publishes 1 API contract, indexed on the [APIs.io](https://
   The Agnost AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agnost AI''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 38 more developer resources.'
+  Agnost AI''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Agnost AI Plans Pricing
   plan_count: 4
@@ -639,7 +648,7 @@ plans:
 - name: Agnost AI Price Estimates
   plan_count: 0
   slug: agnost-ai-price-estimates
-random_paper: 3
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -660,14 +669,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 59.1
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.73
+      contribution: 1.82
       facet: regulatory
       mean: 17.9
-      score: 29.4
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -677,7 +686,7 @@ score:
       weight: 0.1
     base: 58.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.1
+    uncapped: 59.19
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -685,7 +694,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -693,7 +702,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 59.4
+  previous_composite: 59.1
   provenance:
     conformance: first-party
     contracts:
@@ -708,9 +717,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -724,7 +733,7 @@ security:
 - kind: domain-security
   name: Agnost AI Domain Security
   slug: agnost-ai-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Agnost AI Trust Center
   slug: agnost-ai-trust-center

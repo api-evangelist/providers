@@ -34,7 +34,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/confinedspacetrainingcost-co-uk/capabilities/confinedspacetrainingcost-co-uk-capability-edges.yml
-  title: ''
+  title: Confined Space Training Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/confinedspacetrainingcost-co-uk-capability-edges.yml
 - group: agent
@@ -198,7 +198,7 @@ plans:
 - name: Confined Space Training Cost Plans Pricing
   plan_count: 0
   slug: confinedspacetrainingcost-co-uk-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Confined Space Training Cost Rate Limits

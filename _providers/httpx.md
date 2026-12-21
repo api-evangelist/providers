@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: HTTPX is a fully featured HTTP client library for Python 3 with sync and async APIs, HTTP/1.1 and HTTP/2 support. It is consumed as a Python package rather than as a hosted API service.
@@ -79,7 +83,7 @@ common:
   type: ContributionGuide
   url: https://github.com/encode/httpx/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: BSD-3-Clause
   type: License
   url: https://github.com/encode/httpx/blob/master/LICENSE
 - group: auth
@@ -188,8 +192,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

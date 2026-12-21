@@ -14,36 +14,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-21'
+  score: 48.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -60,6 +67,11 @@ apis:
   slug: makepartsnow-com-agent-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/makepartsnow-com/capabilities/makepartsnow-com-capability-edges.yml
+  title: Make Parts Now Business Capability Map
+  type: CapabilityMap
+  url: capabilities/makepartsnow-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/makepartsnow-com/agentic-access/makepartsnow-com-agentic-access.yml
   title: ''
@@ -187,6 +199,38 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://makepartsnow.com/legal/privacy
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makepartsnow/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makepartsnow/makepartsnow-grok
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makepartsnow/makepartsnow-cursor
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makepartsnow/makepartsnow-claude
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makepartsnow/makepartsnow-cline
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makepartsnow/makepartsnow-gemini
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makepartsnow/makepartsnow-openclaw
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makepartsnow/makepartsnow-hermes
 created: '2026-11-18'
 description: Make Parts Now provides instant online quotes and ordering for custom 3D printed (SLS, FDM) and CNC machined parts. Users upload CAD files, select materials and finishes, and receive pricing and production timelines before checkout. The service ships across the US with free ground shipping on orders over $50, handling a range of materials including nylon, TPU, aluminum, and brass, and supports export-controlled data compliance.
 image: https://makepartsnow.com/opengraph-image?5258afe1047eab74
@@ -225,8 +269,8 @@ overview: 'Make Parts Now publishes 1 API contract indexed on the [APIs.io](http
   The Make Parts Now catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Make Parts Now''s developer surface includes authentication, getting-started guide, documentation, and 24 more developer resources.'
-random_paper: 20
+  Make Parts Now''s developer surface includes authentication, getting-started guide, documentation, and 33 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -242,32 +286,40 @@ rules:
   slug: makepartsnow-com-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 42.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.46
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 31.5
       weight: 0.15
-    base: 39.18
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.47
+    uncapped: 42.36
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 51.6
-    developer_ergonomics: 44.6
+    contract_quality: 58.1
+    developer_ergonomics: 43.6
     discoverability: 73.2
     operational_transparency: 14.3
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -282,13 +334,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 31.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/makepartsnow-com/makepartsnow-com-2026-12-08T225842.png
 security:
 - kind: authentication
   name: Make Parts Now Authentication

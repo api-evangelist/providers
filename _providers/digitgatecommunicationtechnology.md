@@ -12,6 +12,6 @@ layout: provider
 name: digitgatecommunicationtechnology
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 28
 slug: digitgatecommunicationtechnology
 ---

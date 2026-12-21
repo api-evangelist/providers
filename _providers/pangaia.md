@@ -1,0 +1,165 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: platform
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 4.4
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: GraphQL API for Pangaia providing e‑commerce data via Shopify Storefront API.
+  name: Pangaia GraphQL API
+  slug: pangaia-graphql-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/pangaia/llms/pangaia-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pangaia-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/pangaia/well-known/pangaia-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pangaia-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pangaia/hosts/pangaia-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pangaia-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/pangaia/vendors/pangaia-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pangaia-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://pangaia.com/pages/terms-and-policies
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://pangaia.com/blogs/news
+- group: auth
+  href: https://artifacts.apis.io/pangaia/security/pangaia-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/pangaia-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://pangaia.com/
+created: '2026-12-18'
+description: Pangaia is a materials science brand focused on creating sustainable, innovative textiles and products that help protect the environment. The company combines science, design, and technology to develop regenerative fibers, low‑impact manufacturing processes, and circular product systems. Their mission is to address climate change and resource scarcity by delivering high‑performance, eco‑friendly apparel and materials for consumers and businesses worldwide.
+image: https://cdn.shopify.com/s/files/1/0035/1309/0115/files/Shopify_logo.jpg?v=1779440874
+layout: provider
+modified: '2026-12-18'
+name: Pangaia
+nav: Providers
+network: true
+overview: Pangaia is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sustainable, Textiles, Innovation, and Environment.
+random_paper: 1
+score:
+  band: minimal
+  composite: 8.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 15.1
+      score: 7.0
+      weight: 0.15
+    base: 9.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.99
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 37.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 75.0
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Pangaia Domain Security
+  slug: pangaia-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: pangaia
+tags:
+- Company
+- Sustainable
+- Textiles
+- Innovation
+- Environment
+website: https://pangaia.com/
+---

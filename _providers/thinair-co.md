@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.7
-  scored_at: '2026-12-12'
+  score: 67.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -62,72 +66,200 @@ apis:
   baseurl_source: declared
   description: The Account API from thinair-co — 1 operation(s) for account.
   name: thinair-co Account API
+  phrasing_intents:
+  - id: getV1Quota
+    intent: Check my daily quota and plan
+    question: How many queries have I used today and how many remain?
+  phrasing_ops: 1
   slug: thinair-co-account-api
 - baseURL: https://data.thinair.co
   baseurl_source: declared
   description: The billing API from thinair-co — 1 operation(s) for billing.
   name: thinair-co Billing API
+  phrasing_intents:
+  - id: getV1Quota
+    intent: Check my current query quota
+    question: How many queries have I used today and how many remain?
+  phrasing_ops: 1
   slug: thinair-co-billing-api
 - baseURL: https://geo.thinair.co
   baseurl_source: declared
   description: The Conditions API from thinair-co — 2 operation(s) for conditions.
   name: thinair-co Conditions API
+  phrasing_intents:
+  - id: getV1Weather
+    intent: Get current weather and forecast
+    question: What is the current weather at a location and is there a forecast?
+  - id: getV1Traffic
+    intent: Get live traffic speed at a point
+    question: How fast is traffic moving right now at a coordinate?
+  phrasing_ops: 2
   slug: thinair-co-conditions-api
 - baseURL: https://data.thinair.co
   baseurl_source: declared
   description: The connections API from thinair-co — 3 operation(s) for connections.
   name: thinair-co Connections API
+  phrasing_intents:
+  - id: getV1Connections
+    intent: List my database connections
+    question: Which databases have I registered as connections?
+  - id: getV1ConnectionsByIdHealth
+    intent: Check a connection's health
+    question: Is my database connection up and responding?
+  - id: getV1ConnectionsByIdSchema
+    intent: Introspect a connection's schema
+    question: What tables and columns does my database connection expose?
+  phrasing_ops: 3
   slug: thinair-co-connections-api
 - baseURL: https://geo.thinair.co
   baseurl_source: declared
   description: The Geocoding API from thinair-co — 7 operation(s) for geocoding.
   name: thinair-co Geocoding API
+  phrasing_intents:
+  - id: getV1Geocode
+    intent: Geocode a free-text address or place name
+    question: How do I turn an address like 'Pike Place Market' into latitude and longitude?
+  - id: getV1Place
+    intent: Look up a place by its stable place ID
+    question: How do I fetch a place I already got back from a geocode or autocomplete call?
+  - id: getV1Autocomplete
+    intent: Suggest places as the user types
+    question: How do I build a typeahead search for addresses or places?
+  - id: getV1Reverse
+    intent: Reverse geocode coordinates to an address
+    question: How do I find the nearest address to a latitude and longitude?
+  - id: postV1SearchStructured
+    intent: Geocode an address from its component parts
+    question: How do I geocode an address when I already have the house number, street, city and country separately?
+  - id: postV1Batch
+    intent: Geocode many addresses in one request
+    question: How do I geocode a whole list of addresses in a single call?
+  - id: postV1GeocodeBatch
+    intent: Geocode many addresses in one request (alias)
+    question: Is there an alias for the canonical batch geocoding endpoint?
+  phrasing_ops: 7
   slug: thinair-co-geocoding-api
 - baseURL: https://geo.thinair.co
   baseurl_source: declared
   description: The Geofences API from thinair-co — 2 operation(s) for geofences.
   name: thinair-co Geofences API
+  phrasing_intents:
+  - id: postV1GeofencesContains
+    intent: Test points against a polygon
+    question: How do I check whether a set of coordinates lies inside a polygon?
+  - id: postV1GeofencesValidate
+    intent: Validate a GeoJSON polygon
+    question: How do I check that a polygon is well-formed before using it?
+  phrasing_ops: 2
   slug: thinair-co-geofences-api
 - baseURL: https://geo.thinair.co
   baseurl_source: declared
   description: The Intersections API from thinair-co — 2 operation(s) for intersections.
   name: thinair-co Intersections API
+  phrasing_intents:
+  - id: postV1Intersection
+    intent: Resolve a named cross-street to a coordinate
+    question: How do I get the coordinates of a cross-street like Main and 5th?
+  - id: postV1IntersectionsSearch
+    intent: Search for street intersections by text
+    question: Can I search for intersections by free text like 'Broadway and 42nd Street'?
+  phrasing_ops: 2
   slug: thinair-co-intersections-api
 - baseURL: https://geo.thinair.co
   baseurl_source: declared
   description: The Learning API from thinair-co — 2 operation(s) for learning.
   name: thinair-co Learning API
+  phrasing_intents:
+  - id: postV1Feedback
+    intent: Submit map feedback into the learning loop
+    question: How do I report a wrong or moved place in the map data?
+  - id: postGeoFeedback
+    intent: Submit a map correction or verdict
+    question: How do I correct a place's coordinates in the map?
+  phrasing_ops: 2
   slug: thinair-co-learning-api
 - baseURL: https://data.thinair.co
   baseurl_source: declared
   description: The migrations API from thinair-co — 1 operation(s) for migrations.
   name: thinair-co Migrations API
+  phrasing_intents:
+  - id: postV1MigrationsGenerate
+    intent: Generate a SQL migration from plain-English intent
+    question: How do I turn a plain-English request like 'add an index on trips' into up and down SQL?
+  phrasing_ops: 1
   slug: thinair-co-migrations-api
 - baseURL: https://geo.thinair.co
   baseurl_source: declared
   description: The Places API from thinair-co — 2 operation(s) for places.
   name: thinair-co Places API
+  phrasing_intents:
+  - id: getV1Explore
+    intent: Explore administrative places near a point
+    question: Which cities, boroughs or counties are near a location?
+  - id: getV1Places
+    intent: Search nearby points of interest by category
+    question: How do I find gas stations or truck stops near a given address?
+  phrasing_ops: 2
   slug: thinair-co-places-api
 - baseURL: https://data.thinair.co
   baseurl_source: declared
   description: The query API from thinair-co — 3 operation(s) for query.
   name: thinair-co Query API
+  phrasing_intents:
+  - id: postV1QueryOptimize
+    intent: Optimize a SQL query before running it
+    question: How do I find out why my SQL query is slow before I run it?
+  - id: postV1Query
+    intent: Run a read-only SQL query
+    question: How do I run a SELECT against my data connection?
+  - id: getV1QueryHistory
+    intent: List recent queries for the tenant
+    question: What queries has my tenant run recently?
+  phrasing_ops: 3
   slug: thinair-co-query-api
 - baseURL: https://geo.thinair.co
   baseurl_source: declared
   description: The Routing API from thinair-co — 6 operation(s) for routing.
   name: thinair-co Routing API
+  phrasing_intents:
+  - id: getV1Isochrone
+    intent: Generate travel-time reachability polygons
+    question: How far can I drive from a point in 30 minutes?
+  - id: postV1Directions
+    intent: Get a route between two points
+    question: How long will it take to drive from my starting point to a destination?
+  - id: getV1Locate
+    intent: Snap a coordinate to the road network
+    question: Which road does a given latitude and longitude snap to?
+  - id: postV1DistanceMatrix
+    intent: Compute a distance and duration matrix
+    question: How long does it take to drive between a set of origins and destinations?
+  - id: postV1MapMatch
+    intent: Snap GPS breadcrumbs to the road network
+    question: How do I turn a noisy GPS trace into the road-accurate route driven?
+  - id: postV1TraceAttributes
+    intent: Get road attributes along a matched GPS trace
+    question: What road class, speed limit and surface were driven on each segment of a GPS trace?
+  phrasing_ops: 6
   slug: thinair-co-routing-api
 - baseURL: https://data.thinair.co
   baseurl_source: declared
   description: The tables API from thinair-co — 2 operation(s) for tables.
   name: thinair-co Tables API
+  phrasing_intents:
+  - id: getV1TablesByTProfile
+    intent: Profile a table's data
+    question: What are the null rates and value distributions for each column in a table?
+  - id: getV1TablesByTAnomalies
+    intent: Detect anomalies in a table
+    question: Has a table's data volume dropped or spiked recently?
+  phrasing_ops: 2
   slug: thinair-co-tables-api
 artifact_total: 46
 common:
 - group: other
   href: https://artifacts.apis.io/thinair-co/capabilities/thinair-co-capability-edges.yml
-  title: ''
+  title: thinair-co Business Capability Map
   type: CapabilityMap
   url: capabilities/thinair-co-capability-edges.yml
 - group: agent
@@ -403,7 +535,7 @@ overview: 'thinair-co publishes 2 API contracts, indexed on the [APIs.io](https:
 
 
   thinair-co''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
-random_paper: 26
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: thinair-co Rate Limits
@@ -423,14 +555,14 @@ rules:
   slug: thinair-co-rules
 score:
   band: strong
-  composite: 56.1
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.88
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 34.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -438,21 +570,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.52
+    base: 54.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.1
+    uncapped: 56.79
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.7
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 73.6
+    contract_quality: 74.0
     developer_ergonomics: 69.8
     discoverability: 85.0
     operational_transparency: 9.5
@@ -462,7 +594,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.9
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -477,9 +609,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

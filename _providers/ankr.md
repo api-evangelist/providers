@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.3
-  scored_at: '2026-12-12'
+  score: 50.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -383,47 +387,47 @@ common:
   url: https://www.postman.com/kinlaneapi/ankr/overview
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-block-log-inspection-workflow.yml
-  title: ''
+  title: Ankr Block And Log Inspection
   type: Arazzo
   url: arazzo/ankr-block-log-inspection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-chain-overview-workflow.yml
-  title: ''
+  title: Ankr Chain Overview
   type: Arazzo
   url: arazzo/ankr-chain-overview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-nft-collection-audit-workflow.yml
-  title: ''
+  title: Ankr NFT Collection Audit
   type: Arazzo
   url: arazzo/ankr-nft-collection-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-nft-inventory-workflow.yml
-  title: ''
+  title: Ankr Wallet NFT Inventory
   type: Arazzo
   url: arazzo/ankr-nft-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-token-holder-distribution-workflow.yml
-  title: ''
+  title: Ankr Token Holder Distribution
   type: Arazzo
   url: arazzo/ankr-token-holder-distribution-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-token-price-and-history-workflow.yml
-  title: ''
+  title: Ankr Token Price And History
   type: Arazzo
   url: arazzo/ankr-token-price-and-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-transaction-deep-dive-workflow.yml
-  title: ''
+  title: Ankr Transaction Deep Dive
   type: Arazzo
   url: arazzo/ankr-transaction-deep-dive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-wallet-cross-chain-activity-workflow.yml
-  title: ''
+  title: Ankr Wallet Cross-Chain Activity
   type: Arazzo
   url: arazzo/ankr-wallet-cross-chain-activity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ankr/arazzo/ankr-wallet-portfolio-workflow.yml
-  title: ''
+  title: Ankr Wallet Portfolio Snapshot
   type: Arazzo
   url: arazzo/ankr-wallet-portfolio-workflow.yml
 - group: start
@@ -471,59 +475,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/Ankr-network
 - group: build
-  title: ''
+  title: ankr.js (TypeScript SDK)
   type: SDKs
   url: https://github.com/Ankr-network/ankr.js
 - group: build
-  title: ''
+  title: ankr-python-sdk
   type: SDKs
   url: https://github.com/Ankr-network/ankr-python-sdk
 - group: build
-  title: ''
+  title: ankr-sdk-nodejs
   type: SDKs
   url: https://github.com/Ankr-network/ankr-sdk-nodejs
 - group: build
-  title: ''
+  title: Ankr Mirage Unity SDK
   type: SDKs
   url: https://github.com/Ankr-network/game-unity-sdk
 - group: build
-  title: ''
+  title: Ankr Mirage Unreal SDK
   type: SDKs
   url: https://github.com/Ankr-network/game-unreal-sdk
 - group: build
-  title: ''
+  title: Ankr Mirage Unreal Aptos SDK
   type: SDKs
   url: https://github.com/Ankr-network/game-unreal-aptos-sdk
 - group: build
-  title: ''
+  title: Ankr Compound SDK
   type: SDKs
   url: https://github.com/Ankr-network/ankr-compound-sdk
 - group: build
-  title: ''
+  title: AnkrScan Go SDK
   type: SDKs
   url: https://github.com/Ankr-network/ankrscan-sdk
 - group: build
-  title: ''
+  title: Ankr CLI
   type: CLI
   url: https://github.com/Ankr-network/ankr-cli
 - group: build
-  title: ''
+  title: Ankr Docs source
   type: SourceCode
   url: https://github.com/Ankr-network/ankr-docs
 - group: build
-  title: ''
+  title: Ankr Erigon fork
   type: SourceCode
   url: https://github.com/Ankr-network/erigon
 - group: other
-  title: ''
+  title: AnkrScan
   type: BlockExplorer
   url: https://ankrscan.io
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://api-docs.ankr.com/reference/
 - group: docs
-  title: ''
+  title: API Reference llms.txt
   type: Documentation
   url: https://api-docs.ankr.com/llms.txt
 - group: operate
@@ -678,7 +682,7 @@ plans:
 - name: Ankr Price Estimates
   plan_count: 0
   slug: ankr-price-estimates
-random_paper: 8
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: Ankr Rate Limits
@@ -721,14 +725,14 @@ rules:
   slug: ankr-rules
 score:
   band: exemplar
-  composite: 67.3
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -736,9 +740,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.43
+    base: 67.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.25
+    uncapped: 67.56
   coverage:
     artifact_dirs: 44
     catalog_earned: 84.0
@@ -746,15 +750,15 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.0
+  delta: 0.3
   facets:
     access_clarity: 78.7
     contract_governance: 45.5
-    contract_quality: 73.1
+    contract_quality: 73.6
     developer_ergonomics: 81.9
     discoverability: 81.7
     operational_transparency: 26.2
-  previous_composite: 59.3
+  previous_composite: 67.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -770,10 +774,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

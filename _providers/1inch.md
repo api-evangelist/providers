@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 15
 apis:
 - description: Returns optimal swap routes and ready-to-sign transaction calldata across aggregated DEX liquidity. Supports Classic Swap, intent-based Fusion, and cross-chain Fusion+ flows.
@@ -110,7 +114,7 @@ common:
   url: finops/1inch-finops.yml
 - group: other
   href: https://artifacts.apis.io/1inch/a2a/1inch-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/1inch-a2a.yml
 - group: auth
@@ -161,7 +165,7 @@ common:
   type: Attestations
   url: compliance/1inch-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/1inch/1inch-ai
 created: '2026-05-23'
@@ -192,25 +196,25 @@ plans:
 - name: 1inch Plans Pricing
   plan_count: 1
   slug: 1inch-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: 1inch Rate Limits
   slug: 1inch-rate-limits
 score:
   band: emerging
-  composite: 22.6
+  composite: 23.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.56
+      contribution: -1.17
       facet: regulatory
       mean: 20.6
-      score: 10.2
+      score: 12.8
       weight: 0.15
     base: 24.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.62
+    uncapped: 23.01
   coverage:
     artifact_dirs: 13
     catalog_earned: 44.0
@@ -218,7 +222,7 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.4
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
@@ -226,16 +230,16 @@ score:
     developer_ergonomics: 17.9
     discoverability: 78.6
     operational_transparency: 9.5
-  previous_composite: 21.4
+  previous_composite: 22.6
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -246,7 +250,7 @@ security:
 - kind: domain-security
   name: 1inch Domain Security
   slug: 1inch-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: 1inch Trust Center
   slug: 1inch-trust-center

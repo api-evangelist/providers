@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 2
@@ -211,7 +215,7 @@ arazzos:
 - description: Fetch an existing experiment template, update its description, and start an experiment from the revised template.
   name: AWS FIS Update Template Then Run
   slug: amazon-fault-injection-simulator-update-template-then-run-workflow
-artifact_total: 99
+artifact_total: 107
 collections:
 - collection_type: postman
   name: AWS Fault Injection Simulator API
@@ -399,37 +403,37 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-fault-injection-simulator/overview
 - group: design
   href: https://artifacts.apis.io/amazon-fault-injection-simulator/arazzo/amazon-fault-injection-simulator-discover-action-detail-workflow.yml
-  title: ''
+  title: AWS FIS Discover Action Detail
   type: Arazzo
   url: arazzo/amazon-fault-injection-simulator-discover-action-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fault-injection-simulator/arazzo/amazon-fault-injection-simulator-discover-target-resource-type-workflow.yml
-  title: ''
+  title: AWS FIS Discover Target Resource Type
   type: Arazzo
   url: arazzo/amazon-fault-injection-simulator-discover-target-resource-type-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fault-injection-simulator/arazzo/amazon-fault-injection-simulator-find-and-stop-running-experiment-workflow.yml
-  title: ''
+  title: AWS FIS Find and Stop Running Experiment
   type: Arazzo
   url: arazzo/amazon-fault-injection-simulator-find-and-stop-running-experiment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fault-injection-simulator/arazzo/amazon-fault-injection-simulator-list-then-get-template-workflow.yml
-  title: ''
+  title: AWS FIS List Then Get Experiment Template
   type: Arazzo
   url: arazzo/amazon-fault-injection-simulator-list-then-get-template-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fault-injection-simulator/arazzo/amazon-fault-injection-simulator-run-experiment-to-completion-workflow.yml
-  title: ''
+  title: AWS FIS Run Experiment to Completion
   type: Arazzo
   url: arazzo/amazon-fault-injection-simulator-run-experiment-to-completion-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fault-injection-simulator/arazzo/amazon-fault-injection-simulator-start-then-stop-experiment-workflow.yml
-  title: ''
+  title: AWS FIS Start Then Stop Experiment
   type: Arazzo
   url: arazzo/amazon-fault-injection-simulator-start-then-stop-experiment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fault-injection-simulator/arazzo/amazon-fault-injection-simulator-update-template-then-run-workflow.yml
-  title: ''
+  title: AWS FIS Update Template Then Run
   type: Arazzo
   url: arazzo/amazon-fault-injection-simulator-update-template-then-run-workflow.yml
 - group: start
@@ -499,6 +503,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-fis-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace/
 - group: commercial
   href: https://artifacts.apis.io/amazon-fault-injection-simulator/terms/amazon-fault-injection-simulator-terms-of-service.yml
   title: ''
@@ -578,6 +586,23 @@ finops:
   slug: amazon-fault-injection-simulator-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-fault-injection-simulator.png
+integrations:
+- description: Stop conditions use CloudWatch alarms to automatically halt experiments.
+  name: Amazon CloudWatch
+- description: Task execution roles define which AWS resources experiments can affect.
+  name: AWS IAM
+- description: Stop instances, terminate instances, and inject CPU/memory stress on EC2.
+  name: Amazon EC2
+- description: Stop ECS tasks and inject faults into containerized workloads.
+  name: Amazon ECS
+- description: Terminate Kubernetes nodes and pods running on EKS.
+  name: Amazon EKS
+- description: Trigger RDS failovers, reboot instances, and pause cluster I/O.
+  name: Amazon RDS
+- description: Inject latency and errors into Lambda function invocations.
+  name: AWS Lambda
+- description: Pause DynamoDB replication between replicas.
+  name: Amazon DynamoDB
 json_schemas:
 - name: CreateTargetAccountConfigurationRequest
   property_count: 5
@@ -714,12 +739,12 @@ overview: 'Amazon Fault Injection Simulator is listed with 8 APIs on the [APIs.i
   The Amazon Fault Injection Simulator catalog on APIs.io includes 2 JSON-LD contexts and 4 Spectral governance rulesets.
 
 
-  Amazon Fault Injection Simulator''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 53 more developer resources.'
+  Amazon Fault Injection Simulator''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 54 more developer resources.'
 plans:
 - name: Amazon Fault Injection Simulator Plans Pricing
   plan_count: 3
   slug: amazon-fault-injection-simulator-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: Amazon Fault Injection Simulator Rate Limits
@@ -773,14 +798,14 @@ rules:
   slug: amazon-fis-spectral-rules
 score:
   band: exemplar
-  composite: 78.3
+  composite: 78.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -790,7 +815,7 @@ score:
       weight: 0.1
     base: 75.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.26
+    uncapped: 78.47
   coverage:
     artifact_dirs: 46
     catalog_earned: 87.8
@@ -798,7 +823,7 @@ score:
     catalog_gap: 27.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
@@ -806,7 +831,7 @@ score:
     developer_ergonomics: 73.3
     discoverability: 82.1
     operational_transparency: 71.4
-  previous_composite: 74.3
+  previous_composite: 78.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -821,9 +846,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

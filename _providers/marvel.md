@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,24 +32,30 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.1
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Marvel Agentic Access
+  name: Marvel Entertainment Agentic Access
   operation_count: 13
   slug: marvel-agentic-access
   summary_line: 13 operations
@@ -84,7 +91,7 @@ apis:
   description: Marvel story resources.
   name: Marvel Stories API
   slug: marvel-stories-api
-artifact_total: 20
+artifact_total: 27
 collections:
 - collection_type: open
   name: Marvel Comics Characters API
@@ -108,6 +115,59 @@ collections:
   name: Marvel Comics API
   slug: open-marvel
 common:
+- group: design
+  href: https://artifacts.apis.io/marvel/rules/marvel-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/marvel-rules.yml
+- group: design
+  href: https://artifacts.apis.io/marvel/json-ld/marvel-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/marvel-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/marvel/vocabulary/marvel-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/marvel-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/marvel/data-model/marvel-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/marvel-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/marvel/conformance/marvel-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/marvel-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/marvel/hosts/marvel-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/marvel-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/marvel/vendors/marvel-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/marvel-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/marvel/packages/marvel-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/marvel-packages.yml
+- group: build
+  href: https://artifacts.apis.io/marvel/packages/marvel-packages.yml
+  title: ''
+  type: Packages
+  url: packages/marvel-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.marvel.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.marvel.com/articles/tv-shows/plans-hatch-in-marvel-s-agents-of-s-h-i-e-l-d-season-finale-previews
 - group: commercial
   href: https://artifacts.apis.io/marvel/plans/marvel-plans-pricing.yml
   title: ''
@@ -177,43 +237,67 @@ common:
   type: Deprecation
   url: lifecycle/marvel-lifecycle.yml
 created: '2026-03-16'
-description: The Marvel Comics API is a tool for developers to access data from over 70 years of Marvel comics, including characters, series, events, creators, and stories. The API requires authentication via an API key and is available through the Marvel Developer Portal.
+description: Marvel Entertainment, a leading creator of iconic comic books, movies, TV shows, and games, offers a public API that lets developers programmatically explore its extensive catalog. The API provides access to detailed information on characters, series, events, creators, and stories spanning more than seven decades of content. It supports queries for titles, descriptions, publication dates, and related media, enabling integration of Marvel data into apps, websites, and services. Authentication is handled via an API key as documented on the Marvel Developer Portal.
 finops:
 - has_sources: false
   method: generated
-  name: Marvel Finops
+  name: Marvel Entertainment Finops
   primary_unit: request
   service_category: API
   slug: marvel-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/marvel.png
+json_schemas:
+- name: CharacterDataWrapper
+  property_count: 5
+  slug: marvel-character-data-wrapper
+- name: ComicDataWrapper
+  property_count: 3
+  slug: marvel-comic-data-wrapper
+- name: CreatorDataWrapper
+  property_count: 3
+  slug: marvel-creator-data-wrapper
+- name: EventDataWrapper
+  property_count: 3
+  slug: marvel-event-data-wrapper
+- name: SeriesDataWrapper
+  property_count: 3
+  slug: marvel-series-data-wrapper
+- name: StoryDataWrapper
+  property_count: 3
+  slug: marvel-story-data-wrapper
+jsonld:
+- class_count: 7
+  name: Marvel Context
+  property_count: 9
+  slug: marvel-context
 layout: provider
 modified: '2026-10-06'
-name: Marvel
+name: Marvel Entertainment
 nav: Providers
 network: true
-overview: 'Marvel publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Characters API, Comics API, Creators API, and 3 more. Tagged areas include Characters, Comics, Entertainment, Event, and Media.
+overview: 'Marvel Entertainment publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Marvel Characters API, Marvel Comics API, Marvel Creators API, and 3 more. Tagged areas include Characters, Comics, Entertainment, Event, and Media.
 
 
-  The Marvel catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Marvel Entertainment catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Marvel''s developer surface includes engineering blog, authentication, developer portal, signup flow, documentation, and 10 more developer resources.'
+  Marvel Entertainment''s developer surface includes support, pricing, engineering blog, authentication, developer portal, signup flow, documentation, and 19 more developer resources.'
 plans:
-- name: Marvel Plans Pricing
+- name: Marvel Entertainment Plans Pricing
   plan_count: 3
   slug: marvel-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Marvel Rate Limits
+  name: Marvel Entertainment Rate Limits
   slug: marvel-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 97
   extends:
   - spectral:oas
-  name: Marvel API Rules
+  name: Marvel Entertainment API Rules
   rule_count: 56
   severity_counts:
     error: 54
@@ -222,50 +306,52 @@ rules:
     warn: 1
   slug: marvel-rules
 score:
-  band: thin
-  composite: 35.4
+  band: developing
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 15.0
       weight: 0.15
-    base: 36.23
+    base: 45.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.44
+    uncapped: 45.1
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 47.5
+    artifact_dirs: 27
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.5
-    contract_governance: 13.6
-    contract_quality: 42.2
-    developer_ergonomics: 52.4
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 58.6
+    developer_ergonomics: 62.8
     discoverability: 66.1
     operational_transparency: 14.3
-  previous_composite: 35.4
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -274,11 +360,11 @@ score:
 screenshot: https://apis.io/screenshots/marvel/marvel-2026-10-11T191114.png
 security:
 - kind: authentication
-  name: Marvel Authentication
+  name: Marvel Entertainment Authentication
   slug: marvel-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Marvel Domain Security
+  name: Marvel Entertainment Domain Security
   slug: marvel-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: marvel

@@ -31,39 +31,48 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
+- group: auth
+  href: https://artifacts.apis.io/definity-financial/security/definity-financial-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/definity-financial-domain-security.yml
 - group: company
   title: ''
   type: Website
   url: https://www.definityfinancial.com/
 - group: company
-  title: ''
+  title: Economical Insurance
   type: Website
   url: https://www.economical.com/
 - group: company
-  title: ''
+  title: Sonnet Insurance
   type: Website
   url: https://www.sonnet.ca/
 - group: company
-  title: ''
+  title: Petsecure
   type: Website
   url: https://www.petsecure.com/
 - group: build
@@ -71,91 +80,91 @@ common:
   type: Postman
   url: https://www.postman.com/definity-insurance
 - group: company
-  title: ''
+  title: Economical Insurance blog
   type: Blog
   url: https://www.economical.com/en/blog
 - group: company
-  title: ''
+  title: Sonnet Insurance blog
   type: Blog
   url: https://www.sonnet.ca/blog
 - group: operate
-  title: ''
+  title: Economical contact us
   type: Support
   url: https://www.economical.com/en/contact-us
 - group: operate
-  title: ''
+  title: Sonnet FAQs
   type: HelpCenter
   url: https://www.sonnet.ca/faqs
 - group: start
-  title: ''
+  title: Sonnet get a quote
   type: SignUp
   url: https://www.sonnet.ca/get-a-quote
 - group: start
-  title: ''
+  title: Sonnet account log in
   type: Login
   url: https://www.sonnet.ca/account-log-in
 - group: commercial
-  title: ''
+  title: Economical terms of use
   type: TermsOfService
   url: https://www.economical.com/en/terms-of-use
 - group: commercial
-  title: ''
+  title: Sonnet terms of use
   type: TermsOfService
   url: https://www.sonnet.ca/terms-of-use
 - group: commercial
-  title: ''
+  title: Economical privacy
   type: PrivacyPolicy
   url: https://www.economical.com/en/privacy
 - group: commercial
-  title: ''
+  title: Sonnet privacy
   type: PrivacyPolicy
   url: https://www.sonnet.ca/privacy
 - group: auth
-  title: ''
+  title: CSIO certified members register — Definity is API Security, eDocs and Compliance Certified
   type: Compliance
   url: https://csio.com/csio-certification/certified-members
 - group: other
-  title: ''
+  title: CSIO — Centre for Study of Insurance Operations
   type: Standard
   url: https://csio.com/
 - group: design
   href: https://artifacts.apis.io/definity-financial/conformance/definity-financial-conformance.yml
-  title: ''
+  title: Standards conformance and CSIO certifications
   type: Conformance
   url: conformance/definity-financial-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/definity-financial/authentication/definity-financial-authentication.yml
-  title: ''
+  title: Authentication posture (gated, CSIO-attested)
   type: Authentication
   url: authentication/definity-financial-authentication.yml
 - group: design
   href: https://artifacts.apis.io/definity-financial/lifecycle/definity-financial-lifecycle.yml
-  title: ''
+  title: Versioning, deprecation, SLA and status posture
   type: Lifecycle
   url: lifecycle/definity-financial-lifecycle.yml
 - group: agent
   href: https://artifacts.apis.io/definity-financial/well-known/definity-financial-well-known.yml
-  title: ''
+  title: Well-known and site-root discovery probe index
   type: WellKnown
   url: well-known/definity-financial-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/definity-financial/security/definity-financial-domain-security.yml
-  title: ''
+  title: TLS, HSTS, DNSSEC, CAA, SPF and DMARC probe
   type: DomainSecurity
   url: security/definity-financial-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/definity-financial/llms/definity-financial-llms.txt
-  title: ''
+  title: Definity Financial llms.txt
   type: LLMsTxt
   url: llms/definity-financial-llms.txt
 - group: agent
   href: https://artifacts.apis.io/definity-financial/llms/definity-financial-sonnet-llms.txt
-  title: ''
+  title: Sonnet llms.txt (published, saved verbatim)
   type: LLMsTxt
   url: llms/definity-financial-sonnet-llms.txt
 - group: agent
   href: https://artifacts.apis.io/definity-financial/llms/definity-financial-economical-llms.txt
-  title: ''
+  title: Economical llms.txt (published, saved verbatim)
   type: LLMsTxt
   url: llms/definity-financial-economical-llms.txt
 - group: commercial
@@ -196,22 +205,22 @@ network: true
 overview: 'Definity Financial is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Canada, Property and Casualty, Carrier, and Underwriting.
 
 
-  Definity Financial''s developer surface includes engineering blog, support, signup flow, authentication, and 26 more developer resources.'
-random_paper: 18
+  Definity Financial''s developer surface includes engineering blog, support, signup flow, authentication, and 27 more developer resources.'
+random_paper: 38
 score:
   band: emerging
-  composite: 22.4
+  composite: 22.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 0.66
       facet: regulatory
       mean: 16.6
-      score: 21.1
+      score: 21.0
       weight: 0.15
     base: 21.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.36
+    uncapped: 22.34
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -234,7 +243,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.5
+  previous_composite: 22.4
   provenance:
     conformance: first-party
   regulatory:
@@ -242,9 +251,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

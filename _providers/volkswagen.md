@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -154,7 +158,7 @@ common:
   url: https://volkswagenag.com
 - group: other
   href: https://artifacts.apis.io/volkswagen/capabilities/volkswagen-capability-edges.yml
-  title: ''
+  title: Volkswagen Business Capability Map
   type: CapabilityMap
   url: capabilities/volkswagen-capability-edges.yml
 - group: agent
@@ -186,23 +190,23 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/volkswagen
 - group: other
-  title: ''
+  title: Volkswagen OKAPI - Whats New
   type: WhatsNew
   url: https://productdata.volkswagenag.com/whats-new.html
 - group: docs
-  title: ''
+  title: Volkswagen OKAPI Guide
   type: Guide
   url: https://productdata.volkswagenag.com/introduction.html
 - group: operate
-  title: ''
+  title: Volkswagen OKAPI - Support
   type: Support
   url: https://productdata.volkswagenag.com/support.html
 - group: commercial
-  title: ''
+  title: Volkswagen OKAPI Terms and Condition of Use
   type: TermsOfService
   url: https://productdata.volkswagenag.com/condition-of-use.html
 - group: start
-  title: ''
+  title: Volkswagen OKAPI Developer Portal
   type: Portal
   url: https://okapi-ddp.productdata.volkswagenag.com/dev-portal/
 - group: docs
@@ -307,7 +311,7 @@ plans:
 - name: Volkswagen Plans Pricing
   plan_count: 3
   slug: volkswagen-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Volkswagen Rate Limits
@@ -342,10 +346,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.65
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 26.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -353,9 +357,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.98
+    base: 46.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.99
+    uncapped: 46.98
   coverage:
     artifact_dirs: 28
     catalog_earned: 65.4
@@ -363,11 +367,11 @@ score:
     catalog_gap: 49.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 71.7
+    contract_quality: 71.9
     developer_ergonomics: 50.0
     discoverability: 73.2
     operational_transparency: 21.4
@@ -376,7 +380,7 @@ score:
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 47.2
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     contracts:
@@ -389,9 +393,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -62,16 +66,43 @@ apis:
   baseurl_source: declared
   description: Batch processing
   name: GPTZero Batch API
+  phrasing_intents:
+  - id: createBatchAnalysis
+    intent: Start a batch analysis of text
+    question: How do I analyze a large batch of text for AI generation?
+  - id: getBatchStatus
+    intent: Check a batch analysis's status
+    question: Has my batch analysis finished yet?
+  - id: getBatchResults
+    intent: Download a batch analysis's results
+    question: Where do I get the AI detection scores for my batch?
+  phrasing_ops: 3
   slug: gptzero-batch-api
 - baseURL: https://api.gptzero.me/v2
   baseurl_source: declared
   description: AI content detection
   name: GPTZero Detection API
+  phrasing_intents:
+  - id: analyzeText
+    intent: Detect AI-generated text
+    question: How do I check whether a piece of text was written by AI?
+  - id: listReports
+    intent: List AI detection reports
+    question: Which AI detection reports have I run?
+  - id: getReport
+    intent: Get an AI detection report
+    question: What did a specific AI detection report find?
+  phrasing_ops: 3
   slug: gptzero-detection-api
 - baseURL: https://api.gptzero.me/v2
   baseurl_source: declared
   description: Document analysis
   name: GPTZero Documents API
+  phrasing_intents:
+  - id: analyzeDocument
+    intent: Detect AI content in a document
+    question: How do I check whether a submitted document is AI-generated?
+  phrasing_ops: 1
   slug: gptzero-documents-api
 artifact_total: 16
 collections:
@@ -87,7 +118,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/gptzero/capabilities/gptzero-capability-edges.yml
-  title: ''
+  title: GPTZero Business Capability Map
   type: CapabilityMap
   url: capabilities/gptzero-capability-edges.yml
 - group: company
@@ -146,6 +177,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://gptzero.me/privacy-policy.html
+- group: build
+  title: ''
+  type: Integrations
+  url: https://gptzero.me/integrations
 - group: docs
   href: https://artifacts.apis.io/gptzero/openapi/_original/gptzero-openapi-original.json
   title: ''
@@ -242,7 +277,7 @@ common:
   type: DataProcessing
   url: privacy/gptzero-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gptzero/mcp-gptzero
 created: '2026-07-17'
@@ -267,7 +302,7 @@ overview: 'GPTZero publishes 1 API contract, indexed on the [APIs.io](https://ap
   The GPTZero catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GPTZero''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 28 more developer resources.'
+  GPTZero''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: GPTZero Plans
   plan_count: 4
@@ -275,7 +310,7 @@ plans:
 - name: GPTZero Price Estimates
   plan_count: 0
   slug: gptzero-price-estimates
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: GPTZero Rate Limits
@@ -295,14 +330,14 @@ rules:
   slug: gptzero-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 50.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.16
+      contribution: 0.0
       facet: regulatory
       mean: 18.4
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -312,7 +347,7 @@ score:
       weight: 0.1
     base: 51.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.15
+    uncapped: 50.32
   coverage:
     artifact_dirs: 33
     catalog_earned: 64.5
@@ -320,7 +355,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
@@ -328,7 +363,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 38.1
-  previous_composite: 50.5
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -344,9 +379,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

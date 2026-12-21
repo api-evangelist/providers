@@ -13,38 +13,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-12-12'
+  score: 44.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.playbook.com/v1
@@ -60,7 +65,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/playbook-com/capabilities/playbook-com-capability-edges.yml
-  title: ''
+  title: Playbook Business Capability Map
   type: CapabilityMap
   url: capabilities/playbook-com-capability-edges.yml
 - group: agent
@@ -252,7 +257,7 @@ plans:
 - name: Playbook Plans Pricing
   plan_count: 4
   slug: playbook-com-plans-pricing
-random_paper: 25
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -268,18 +273,18 @@ rules:
   slug: playbook-com-rules
 score:
   band: developing
-  composite: 47.6
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.4
       weight: 0.15
     base: 46.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.59
+    uncapped: 47.73
   coverage:
     artifact_dirs: 26
     catalog_earned: 71.8
@@ -287,7 +292,7 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
@@ -295,7 +300,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 85.0
     operational_transparency: 31.0
-  previous_composite: 47.8
+  previous_composite: 47.6
   provenance:
     conformance: derived
     contracts:
@@ -309,9 +314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

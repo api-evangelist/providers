@@ -11,6 +11,6 @@ layout: provider
 name: d2g-oncology-com
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 16
 slug: d2g-oncology-com
 ---

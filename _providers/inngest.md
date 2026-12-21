@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.8
-  scored_at: '2026-12-12'
+  score: 58.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -428,7 +432,7 @@ common:
   url: finops/inngest-finops.yml
 - group: other
   href: https://artifacts.apis.io/inngest/capabilities/inngest-capability-edges.yml
-  title: ''
+  title: Inngest Business Capability Map
   type: CapabilityMap
   url: capabilities/inngest-capability-edges.yml
 - group: company
@@ -723,23 +727,23 @@ common:
   type: DataLicense
   url: data-license/inngest-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/inngest/inngest-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/inngest/inngest-codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/inngest/inngest-claude-code-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/inngest/agents-sdk-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/inngest/inngest-grok-plugin
 coverage:
@@ -900,7 +904,7 @@ plans:
 - name: Inngest Price Estimates
   plan_count: 0
   slug: inngest-price-estimates
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 8
   name: Inngest Rate Limits
@@ -934,10 +938,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -945,9 +949,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.9
+    base: 71.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.49
+    uncapped: 73.47
   coverage:
     artifact_dirs: 49
     catalog_earned: 82.8
@@ -955,15 +959,15 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 28.0
-    contract_quality: 76.4
+    contract_quality: 76.7
     developer_ergonomics: 75.0
     discoverability: 76.7
     operational_transparency: 61.9
-  previous_composite: 69.7
+  previous_composite: 73.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -979,9 +983,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

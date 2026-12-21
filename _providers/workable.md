@@ -12,13 +12,13 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: signal
     delegated_identity: false
@@ -28,23 +28,27 @@ agent_readiness:
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-12-12'
+  score: 29.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
@@ -140,25 +144,25 @@ apis:
   slug: workable-subscriptions-api
 - baseURL_template: https://{subdomain}.workable.com/spi/v3
   baseurl_source: spec_template
-  description: The Custom Attributes API from Workable — 2 operation(s) for custom attributes.
+  description: The Custom Attributes API from Workable, for custom attributes.
   name: Workable Custom Attributes API
   slug: workable-custom-attributes-api
 - baseURL_template: https://{subdomain}.workable.com/spi/v3
   baseurl_source: spec_template
-  description: The Review Cycles API from Workable — 2 operation(s) for review cycles.
+  description: The Review Cycles API from Workable, for review cycles.
   name: Workable Review Cycles API
   slug: workable-review-cycles-api
 - baseURL_template: https://{subdomain}.workable.com/spi/v3
   baseurl_source: spec_template
-  description: The Time Off API from Workable — 4 operation(s) for time off.
+  description: The Time Off API from Workable, for time off.
   name: Workable Time Off API
   slug: workable-time-off-api
 - baseURL_template: https://{subdomain}.workable.com/spi/v3
   baseurl_source: spec_template
-  description: The Time Tracking API from Workable — 3 operation(s) for time tracking.
+  description: The Time Tracking API from Workable, for time tracking.
   name: Workable Time Tracking API
   slug: workable-time-tracking-api
-artifact_total: 56
+artifact_total: 58
 collections:
 - collection_type: open
   name: Workable Accounts API
@@ -209,9 +213,75 @@ collections:
   name: Workable API
   slug: open-workable
 common:
+- group: design
+  href: https://artifacts.apis.io/workable/rules/workable-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workable-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workable/vocabulary/workable-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/workable-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/workable/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.workable.com/security
+- group: design
+  href: https://artifacts.apis.io/workable/conformance/workable-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/workable-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/workable/well-known/workable-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/workable-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/workable/hosts/workable-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/workable-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/workable/integrations/workable-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/workable-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/workable/vendors/workable-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/workable-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/workable/packages/workable-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/workable-packages.yml
+- group: build
+  href: https://artifacts.apis.io/workable/packages/workable-packages.yml
+  title: ''
+  type: Packages
+  url: packages/workable-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.workable.com/security
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.workable.com/developers
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.workable.com/developers/partner-program/hris-onboarding
 - group: other
   href: https://artifacts.apis.io/workable/capabilities/workable-capability-edges.yml
-  title: ''
+  title: Workable Business Capability Map
   type: CapabilityMap
   url: capabilities/workable-capability-edges.yml
 - group: agent
@@ -323,15 +393,15 @@ common:
   type: DataLicense
   url: data-license/workable-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/workable/workable-jobs-grok-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.workable.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://workable.com/.well-known/agent-skills/index.json
 created: '2026-05-08'
@@ -365,7 +435,7 @@ overview: 'Workable publishes 1 API contract, indexed on the [APIs.io](https://a
   The Workable catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Workable''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 22 more developer resources.'
+  Workable''s developer surface includes getting-started guide, authentication, documentation, API reference, pricing, engineering blog, support, and 35 more developer resources.'
 plans:
 - name: Workable Plans Pricing
   plan_count: 7
@@ -389,15 +459,15 @@ rules:
     warn: 1
   slug: workable-rules
 score:
-  band: developing
-  composite: 40.8
+  band: strong
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.62
+      contribution: 2.73
       facet: regulatory
       mean: 18.8
-      score: 14.7
+      score: 37.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -405,41 +475,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.09
+    base: 52.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.77
+    uncapped: 55.02
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 37.5
+    artifact_dirs: 33
+    catalog_earned: 38.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 77.5
+    catalog_gap: 76.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 14.2
   facets:
-    access_clarity: 55.3
-    contract_governance: 13.6
+    access_clarity: 61.7
+    contract_governance: 35.6
     contract_quality: 52.6
-    developer_ergonomics: 36.5
-    discoverability: 55.4
-    operational_transparency: 26.2
-  previous_composite: 39.7
+    developer_ergonomics: 59.9
+    discoverability: 66.1
+    operational_transparency: 35.7
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 37.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -457,6 +536,12 @@ security:
   name: Workable Trust Center
   slug: workable-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, GDPR
+skill_count: 2
+skills:
+- name: workable-process-offer
+  slug: workable-process-offer
+- name: workable-requisition-create-and-approve
+  slug: workable-requisition-create-and-approve
 slug: workable
 tags:
 - Human Resources

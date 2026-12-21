@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 231
   human_in_the_loop: 16
@@ -1489,7 +1493,7 @@ common:
   url: https://www.langwatch.ai/
 - group: other
   href: https://artifacts.apis.io/langwatch/capabilities/langwatch-capability-edges.yml
-  title: ''
+  title: LangWatch Business Capability Map
   type: CapabilityMap
   url: capabilities/langwatch-capability-edges.yml
 - group: operate
@@ -1541,16 +1545,16 @@ common:
   type: GettingStarted
   url: https://langwatch.ai/docs/integration/quickstart
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://langwatch.ai/docs/api-reference
 - group: docs
   href: https://artifacts.apis.io/langwatch/openapi/_original/langwatch-openapi.json
-  title: ''
+  title: Canonical OpenAPI 3.1 spec
   type: OpenAPI
   url: openapi/_original/langwatch-openapi.json
 - group: other
-  title: ''
+  title: LangWatch Cloud Dashboard
   type: Application
   url: https://app.langwatch.ai
 - group: start
@@ -1577,27 +1581,27 @@ common:
   type: FinOps
   url: finops/langwatch-finops.yml
 - group: docs
-  title: ''
+  title: Self-Hosting Overview
   type: Documentation
   url: https://langwatch.ai/docs/self-hosting/overview
 - group: docs
-  title: ''
+  title: Observability
   type: Documentation
   url: https://langwatch.ai/docs/observability
 - group: docs
-  title: ''
+  title: Evaluations
   type: Documentation
   url: https://langwatch.ai/docs/evaluations
 - group: docs
-  title: ''
+  title: Prompt Management
   type: Documentation
   url: https://langwatch.ai/docs/prompt-management
 - group: docs
-  title: ''
+  title: Agent Simulations
   type: Documentation
   url: https://langwatch.ai/docs/simulations
 - group: docs
-  title: ''
+  title: LLM Index (llms.txt)
   type: Documentation
   url: https://langwatch.ai/docs/llms.txt
 - group: build
@@ -1605,43 +1609,43 @@ common:
   type: GitHubOrganization
   url: https://github.com/langwatch
 - group: build
-  title: ''
+  title: LangWatch Monorepo
   type: SourceCode
   url: https://github.com/langwatch/langwatch
 - group: build
-  title: ''
+  title: scenario — Agent Testing Framework
   type: SourceCode
   url: https://github.com/langwatch/scenario
 - group: build
-  title: ''
+  title: better-agents — Standards for Building Agents
   type: SourceCode
   url: https://github.com/langwatch/better-agents
 - group: build
-  title: ''
+  title: langevals — Evaluator Aggregation Platform
   type: SourceCode
   url: https://github.com/langwatch/langevals
 - group: build
-  title: ''
+  title: cookbooks — Example Notebooks
   type: SourceCode
   url: https://github.com/langwatch/cookbooks
 - group: build
-  title: ''
+  title: skills — Reusable Agent Skills
   type: SourceCode
   url: https://github.com/langwatch/skills
 - group: build
-  title: ''
+  title: Python SDK (PyPI — `langwatch`)
   type: SDKs
   url: https://pypi.org/project/langwatch/
 - group: build
-  title: ''
+  title: TypeScript SDK (npm — `langwatch`)
   type: SDKs
   url: https://www.npmjs.com/package/langwatch
 - group: docs
-  title: ''
+  title: LangWatch MCP Server (`@langwatch/mcp-server`)
   type: Documentation
   url: https://www.npmjs.com/package/@langwatch/mcp-server
 - group: commercial
-  title: ''
+  title: Apache-2.0 (core); `ee/` modules commercial
   type: License
   url: https://github.com/langwatch/langwatch/blob/main/LICENSE
 - group: commercial
@@ -1661,7 +1665,7 @@ common:
   type: ChangeLog
   url: https://langwatch.ai/docs/changelog
 - group: operate
-  title: ''
+  title: Discord Community
   type: Forums
   url: https://discord.gg/langwatch
 - group: company
@@ -1697,7 +1701,7 @@ common:
   type: DataLicense
   url: data-license/langwatch-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/langwatch/agent-plugin
 created: '2026-05-25'
@@ -1750,7 +1754,7 @@ plans:
 - name: LangWatch Plans Pricing
   plan_count: 3
   slug: langwatch-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 4
   name: LangWatch Rate Limits
@@ -1770,32 +1774,32 @@ rules:
   slug: langwatch-rules
 score:
   band: strong
-  composite: 63.6
+  composite: 60.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 1.24
       facet: regulatory
       mean: 15.1
-      score: 23.6
+      score: 23.4
       weight: 0.15
     - against: peer mean
-      contribution: 7.07
+      contribution: 4.29
       facet: upsert
       mean: 7.06
-      score: 77.8
+      score: 50.0
       weight: 0.1
     base: 55.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.65
+    uncapped: 60.84
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: -2.8
   facets:
     access_clarity: 76.6
     contract_governance: 13.6
@@ -1803,7 +1807,7 @@ score:
     developer_ergonomics: 50.5
     discoverability: 64.3
     operational_transparency: 35.7
-  previous_composite: 60.3
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
     contracts:
@@ -1816,13 +1820,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 77.8
+    score: 50.0
 screenshot: https://apis.io/screenshots/langwatch/langwatch-2026-06-20T184318.png
 security:
 - kind: authentication

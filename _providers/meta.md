@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-12-12'
+  score: 43.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -266,7 +270,7 @@ common:
   url: finops/meta-finops.yml
 - group: other
   href: https://artifacts.apis.io/meta/capabilities/meta-capability-edges.yml
-  title: ''
+  title: Meta Business Capability Map
   type: CapabilityMap
   url: capabilities/meta-capability-edges.yml
 - group: agent
@@ -360,67 +364,67 @@ common:
   url: https://www.postman.com/kinlaneapi/meta/overview
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-add-current-user-to-audience-workflow.yml
-  title: ''
+  title: Meta Add Current User To Audience
   type: Arazzo
   url: arazzo/meta-add-current-user-to-audience-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-audit-current-user-workflow.yml
-  title: ''
+  title: Meta Audit Current User
   type: Arazzo
   url: arazzo/meta-audit-current-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-decommission-user-account-workflow.yml
-  title: ''
+  title: Meta Decommission User Account
   type: Arazzo
   url: arazzo/meta-decommission-user-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-get-current-user-feed-workflow.yml
-  title: ''
+  title: Meta Get Current User Feed
   type: Arazzo
   url: arazzo/meta-get-current-user-feed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-onboard-user-to-audience-workflow.yml
-  title: ''
+  title: Meta Onboard User To Audience
   type: Arazzo
   url: arazzo/meta-onboard-user-to-audience-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-provision-then-cleanup-test-user-workflow.yml
-  title: ''
+  title: Meta Provision Then Cleanup Test User
   type: Arazzo
   url: arazzo/meta-provision-then-cleanup-test-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-read-user-feed-and-identity-workflow.yml
-  title: ''
+  title: Meta Read User Feed And Identity
   type: Arazzo
   url: arazzo/meta-read-user-feed-and-identity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-read-user-then-feed-workflow.yml
-  title: ''
+  title: Meta Read User Then Feed
   type: Arazzo
   url: arazzo/meta-read-user-then-feed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-refresh-audience-cohort-workflow.yml
-  title: ''
+  title: Meta Refresh Audience Cohort
   type: Arazzo
   url: arazzo/meta-refresh-audience-cohort-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-sync-custom-audience-membership-workflow.yml
-  title: ''
+  title: Meta Sync Custom Audience Membership
   type: Arazzo
   url: arazzo/meta-sync-custom-audience-membership-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-unblock-and-add-to-audience-workflow.yml
-  title: ''
+  title: Meta Unblock And Add To Audience
   type: Arazzo
   url: arazzo/meta-unblock-and-add-to-audience-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-update-current-user-profile-workflow.yml
-  title: ''
+  title: Meta Update Current User Profile
   type: Arazzo
   url: arazzo/meta-update-current-user-profile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/meta/arazzo/meta-verify-and-update-user-workflow.yml
-  title: ''
+  title: Meta Verify And Update User
   type: Arazzo
   url: arazzo/meta-verify-and-update-user-workflow.yml
 - group: company
@@ -428,19 +432,19 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/meta
 - group: start
-  title: ''
+  title: Social technologies | Meta for Developers
   type: Portal
   url: https://developers.facebook.com/?no_redirect=1
 - group: docs
-  title: ''
+  title: Meta Developer Documentation | Meta APIs, SDKs & Guides
   type: Documentation
   url: https://developers.facebook.com/docs/
 - group: other
-  title: ''
+  title: Graph API Overview
   type: Overview
   url: https://developers.facebook.com/docs/graph-api/overview
 - group: start
-  title: ''
+  title: Get Started
   type: GettingStarted
   url: https://developers.facebook.com/docs/graph-api/get-started
 - group: auth
@@ -448,44 +452,44 @@ common:
   type: Authentication
   url: https://developers.facebook.com/docs/facebook-login
 - group: auth
-  title: ''
+  title: Access Tokens
   type: Authentication
   url: https://developers.facebook.com/docs/access-tokens
 - group: operate
-  title: ''
+  title: Graph API Changelog
   type: ChangeLog
   url: https://developers.facebook.com/docs/graph-api/changelog
 - group: docs
-  title: ''
+  title: Graph API Reference
   type: Reference
   url: https://developers.facebook.com/docs/graph-api/reference
 - group: agent
-  title: ''
+  title: Meta Developer llms.txt
   type: LlmsText
   url: https://developers.facebook.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/meta/llms/meta-llms-index.yml
-  title: ''
+  title: llms.txt hierarchy and content negotiation
   type: AgentGuidance
   url: llms/meta-llms-index.yml
 - group: company
-  title: ''
+  title: News for Developers | Facebook Developers
   type: Blog
   url: https://developers.facebook.com/blog/
 - group: operate
-  title: ''
+  title: Status
   type: StatusPage
   url: https://metastatus.com/
 - group: start
-  title: ''
+  title: Applications
   type: Console
   url: https://developers.facebook.com/apps/
 - group: start
-  title: ''
+  title: Sign Up - Meta for Developers
   type: Signup
   url: https://developers.facebook.com/
 - group: commercial
-  title: ''
+  title: Platform Terms - Meta for Developers
   type: TermsOfService
   url: https://developers.facebook.com/terms/
 - group: commercial
@@ -493,162 +497,162 @@ common:
   type: PrivacyPolicy
   url: https://www.facebook.com/privacy/explanation
 - group: operate
-  title: ''
+  title: Developer Support - Meta for Developers
   type: Support
   url: https://developers.facebook.com/support/
 - group: other
-  title: ''
+  title: Platform Bug Reports - Meta for Developers
   type: Bugs
   url: https://developers.facebook.com/support/bugs/
 - group: operate
-  title: ''
+  title: Developer Community Forum - Meta for Developers
   type: Forums
   url: https://developers.facebook.com/community/
 - group: operate
-  title: ''
+  title: Developer FAQ - Meta for Developers
   type: FAQ
   url: https://developers.facebook.com/support/faq/
 - group: other
-  title: ''
+  title: Graph API Explorer
   type: Explorer
   url: https://developers.facebook.com/tools/explorer/
 - group: build
-  title: ''
+  title: Developer Tools - Meta for Developers
   type: Tools
   url: https://developers.facebook.com/tools/
 - group: other
-  title: ''
+  title: All Apps - Meta for Developers
   type: Applications
   url: https://developers.facebook.com/apps/
 - group: operate
-  title: ''
+  title: Report an Incident - Meta for Developers
   type: Incident Report
   url: https://developers.facebook.com/incident/report/
 - group: company
-  title: ''
+  title: Meta for Developers Newsletter | Meta for Developers
   type: Newsletter
   url: https://developers.facebook.com/m/signup/
 - group: learn
-  title: ''
+  title: Videos for Developers
   type: Videos
   url: https://developers.facebook.com/videos/
 - group: design
-  title: ''
+  title: Webhooks - Graph API
   type: Webhooks
   url: https://developers.facebook.com/docs/graph-api/webhooks
 - group: auth
-  title: ''
+  title: Facebook Login Security
   type: Security
   url: https://developers.facebook.com/docs/facebook-login/security
 - group: operate
-  title: ''
+  title: Rate Limits - Graph API
   type: RateLimits
   url: https://developers.facebook.com/docs/graph-api/overview/rate-limiting/
 - group: design
-  title: ''
+  title: Versioning - Graph API
   type: Versioning
   url: https://developers.facebook.com/docs/graph-api/guides/versioning
 - group: design
-  title: ''
+  title: Paginated Results
   type: Pagination
   url: https://developers.facebook.com/docs/graph-api/results
 - group: build
-  title: ''
+  title: Meta Open Source on GitHub
   type: GitHubOrganization
   url: https://github.com/facebook
 - group: other
-  title: ''
+  title: Meta Open Source
   type: Open Source
   url: https://opensource.fb.com/
 - group: operate
-  title: ''
+  title: Stack Overflow - Facebook Graph API
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/facebook-graph-api
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/facebook/facebook-python-business-sdk
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://github.com/facebook/facebook-nodejs-business-sdk
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/facebook/facebook-php-business-sdk
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/facebook/facebook-java-business-sdk
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/facebook/facebook-ruby-business-sdk
 - group: build
-  title: ''
+  title: iOS SDK
   type: SDKs
   url: https://github.com/facebook/facebook-ios-sdk
 - group: build
-  title: ''
+  title: Android SDK
   type: SDKs
   url: https://github.com/facebook/facebook-android-sdk
 - group: docs
   href: https://artifacts.apis.io/meta/json-schema/user.json
-  title: ''
+  title: User Schema
   type: JSONSchema
   url: json-schema/user.json
 - group: docs
   href: https://artifacts.apis.io/meta/json-schema/page.json
-  title: ''
+  title: Page Schema
   type: JSONSchema
   url: json-schema/page.json
 - group: docs
   href: https://artifacts.apis.io/meta/json-schema/post.json
-  title: ''
+  title: Post Schema
   type: JSONSchema
   url: json-schema/post.json
 - group: docs
   href: https://artifacts.apis.io/meta/json-schema/ad-campaign.json
-  title: ''
+  title: Ad Campaign Schema
   type: JSONSchema
   url: json-schema/ad-campaign.json
 - group: docs
   href: https://artifacts.apis.io/meta/json-schema/message.json
-  title: ''
+  title: Message Schema
   type: JSONSchema
   url: json-schema/message.json
 - group: docs
   href: https://artifacts.apis.io/meta/json-schema/media.json
-  title: ''
+  title: Media Schema
   type: JSONSchema
   url: json-schema/media.json
 - group: design
   href: https://artifacts.apis.io/meta/json-ld/meta-context.jsonld
-  title: ''
+  title: JSON-LD Context
   type: JSONLD
   url: json-ld/meta-context.jsonld
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: ''
 - group: operate
-  title: ''
+  title: Rate Limits - Graph API
   type: RateLimits
   url: https://developers.facebook.com/docs/graph-api/overview/rate-limiting/
 - group: design
-  title: ''
+  title: Versioning - Graph API
   type: Versioning
   url: https://developers.facebook.com/docs/graph-api/guides/versioning
 - group: design
-  title: ''
+  title: Offset-based Pagination
   type: Pagination
   url: ''
 - group: design
-  title: ''
+  title: Time-based Pagination
   type: Pagination
   url: ''
 - group: design
-  title: ''
+  title: Cursor-based Pagination
   type: Pagination
   url: ''
 - group: commercial
@@ -755,7 +759,7 @@ plans:
 - name: Meta Plans Pricing
   plan_count: 3
   slug: meta-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: Meta Rate Limits
@@ -791,14 +795,14 @@ scopes:
   summary_line: 15 scopes · implicit
 score:
   band: strong
-  composite: 59.8
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.66
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 39.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -808,7 +812,7 @@ score:
       weight: 0.1
     base: 57.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.83
+    uncapped: 60.16
   coverage:
     artifact_dirs: 46
     catalog_earned: 54.8
@@ -816,7 +820,7 @@ score:
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.4
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
@@ -824,7 +828,7 @@ score:
     developer_ergonomics: 82.0
     discoverability: 63.3
     operational_transparency: 61.9
-  previous_composite: 58.0
+  previous_composite: 59.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -840,9 +844,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

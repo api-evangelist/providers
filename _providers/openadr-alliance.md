@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -275,7 +279,7 @@ common:
   url: https://www.postman.com/kinlaneapi/openadr-alliance/overview
 - group: other
   href: https://artifacts.apis.io/openadr-alliance/capabilities/openadr-alliance-capability-edges.yml
-  title: ''
+  title: OpenADR Alliance Business Capability Map
   type: CapabilityMap
   url: capabilities/openadr-alliance-capability-edges.yml
 - group: operate
@@ -303,7 +307,7 @@ common:
   type: Overlay
   url: overlays/openadr-alliance-openadr-3-0-0-overlay.yaml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/grid-coordination/openadr3-specification/blob/main/LICENSE
 - group: agent
@@ -384,62 +388,62 @@ common:
   url: https://www.openadr.org/contact-us
 - group: build
   href: https://artifacts.apis.io/openadr-alliance/packages/openadr-alliance-packages.yml
-  title: ''
+  title: Client library inventory (all third-party)
   type: Packages
   url: packages/openadr-alliance-packages.yml
 - group: agent
   href: https://artifacts.apis.io/openadr-alliance/llms/openadr-alliance-llms.txt
-  title: ''
+  title: llms.txt for the OpenADR Alliance
   type: LLMsTxt
   url: llms/openadr-alliance-llms.txt
 - group: design
   href: https://artifacts.apis.io/openadr-alliance/conformance/openadr-alliance-conformance.yml
-  title: ''
+  title: Standards conformance assessment
   type: Conformance
   url: conformance/openadr-alliance-conformance.yml
 - group: design
   href: https://artifacts.apis.io/openadr-alliance/lifecycle/openadr-alliance-lifecycle.yml
-  title: ''
+  title: Specification and certification lifecycle
   type: Lifecycle
   url: lifecycle/openadr-alliance-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/openadr-alliance/conventions/openadr-alliance-conventions.yml
-  title: ''
+  title: OpenADR 3 cross-cutting conventions
   type: Conventions
   url: conventions/openadr-alliance-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/openadr-alliance/changelog/openadr-alliance-changelog.yml
-  title: ''
+  title: OpenADR 3 specification change log
   type: ChangeLog
   url: changelog/openadr-alliance-changelog.yml
 - group: start
   href: https://artifacts.apis.io/openadr-alliance/sandbox/openadr-alliance-sandbox.yml
-  title: ''
+  title: Test tool, test assets and test certificates
   type: Sandbox
   url: sandbox/openadr-alliance-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/openadr-alliance/vocabulary/openadr-alliance-vocabulary.yml
-  title: ''
+  title: OpenADR 3 controlled vocabulary
   type: Vocabulary
   url: vocabulary/openadr-alliance-vocabulary.yml
 - group: agent
   href: https://artifacts.apis.io/openadr-alliance/skills/_index.yml
-  title: ''
+  title: Packaged Agent Skills for OpenADR 3
   type: AgentSkill
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/openadr-alliance/arazzo/openadr-alliance-dispatch-event.yml
-  title: ''
+  title: Publish a program and dispatch a demand response event
   type: Arazzo
   url: arazzo/openadr-alliance-dispatch-event.yml
 - group: design
   href: https://artifacts.apis.io/openadr-alliance/arazzo/openadr-alliance-ven-onboard-and-subscribe.yml
-  title: ''
+  title: Onboard a VEN, attach a resource, and subscribe
   type: Arazzo
   url: arazzo/openadr-alliance-ven-onboard-and-subscribe.yml
 - group: commercial
   href: https://artifacts.apis.io/openadr-alliance/plans/openadr-alliance-plans.yml
-  title: ''
+  title: Membership dues, test tool and consulting pricing
   type: Plans
   url: plans/openadr-alliance-plans.yml
 - group: start
@@ -496,7 +500,7 @@ common:
   url: https://github.com/grid-coordination/openadr3-specification
 - group: other
   href: https://artifacts.apis.io/openadr-alliance/well-known/openadr-alliance-well-known.yml
-  title: ''
+  title: .well-known probe results (no discovery documents found)
   type: Probe
   url: well-known/openadr-alliance-well-known.yml
 - group: other
@@ -535,7 +539,7 @@ plans:
 - name: OpenADR Alliance Price Estimates
   plan_count: 0
   slug: openadr-alliance-price-estimates
-random_paper: 19
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -555,15 +559,15 @@ scopes:
   slug: openadr-alliance-scopes
   summary_line: 9 scopes · clientCredentials
 score:
-  band: strong
-  composite: 55.8
+  band: developing
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.06
+      contribution: 1.56
       facet: regulatory
       mean: 13.2
-      score: 33.6
+      score: 23.6
       weight: 0.15
     - against: base
       contribution: -5.93
@@ -578,7 +582,7 @@ score:
       weight: 0.1
     base: 59.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.75
+    uncapped: 54.25
   coverage:
     artifact_dirs: 38
     catalog_earned: 61.8
@@ -586,7 +590,7 @@ score:
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -1.5
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
@@ -604,7 +608,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 56.1
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -620,9 +624,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 33.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -39,7 +39,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/corptaxcalculator-co-uk/capabilities/corptaxcalculator-co-uk-capability-edges.yml
-  title: ''
+  title: Corp Tax Calculator Business Capability Map
   type: CapabilityMap
   url: capabilities/corptaxcalculator-co-uk-capability-edges.yml
 - group: agent
@@ -188,7 +188,7 @@ plans:
 - name: Corp Tax Calculator Plans Pricing
   plan_count: 0
   slug: corptaxcalculator-co-uk-plans-pricing
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Corp Tax Calculator Rate Limits

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 68
   human_in_the_loop: 0
@@ -54,39 +58,71 @@ agentic_access:
   operation_count: 134
   slug: microsoft-to-do-agentic-access
   summary_line: 134 operations · 68 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.todo API from Microsoft To Do — 30 operation(s) for me.todo.
   name: Microsoft To Do Me.todo API
+  phrasing_intents:
+  - id: me.GetTodo
+    intent: Get the To Do service for me
+    question: What To Do services does the me endpoint expose?
+  - id: me.UpdateTodo
+    intent: Update the To Do service for me
+    question: Can I update the To Do service object for my user?
+  - id: me.DeleteTodo
+    intent: Delete the To Do service for me
+    question: How do I delete the To Do service for my user?
+  - id: me.todo.ListLists
+    intent: List my todo task lists
+    question: Which todo task lists do I have?
+  - id: me.todo.CreateLists
+    intent: Create a todo task list
+    question: How do I create a new todo task list?
+  - id: me.todo.GetLists
+    intent: Get a todo task list
+    question: What are the properties of one todo task list?
+  - id: me.todo.UpdateLists
+    intent: Update a todo task list
+    question: Can I rename a todo task list?
+  - id: me.todo.DeleteLists
+    intent: Delete a todo task list
+    question: How do I delete a todo task list?
+  phrasing_ops: 58
   slug: microsoft-to-do-me-todo-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.todo API from Microsoft To Do — 30 operation(s) for users.todo.
   name: Microsoft To Do Users.todo API
+  phrasing_intents:
+  - id: users.GetTodo
+    intent: Get the To-Do service for a user
+    question: What To-Do services does a user have?
+  - id: users.UpdateTodo
+    intent: Update a user's To-Do service
+    question: Can I change the To-Do navigation property of a user?
+  - id: users.DeleteTodo
+    intent: Delete a user's To-Do service
+    question: How do I remove a user's To-Do service?
+  - id: users.todo.ListLists
+    intent: List a user's task lists
+    question: What task lists does a user have?
+  - id: users.todo.CreateLists
+    intent: Create a task list for a user
+    question: How do I create a new task list for a user?
+  - id: users.todo.GetLists
+    intent: Get a user's task list
+    question: What are the details of one of a user's task lists?
+  - id: users.todo.UpdateLists
+    intent: Update a user's task list
+    question: Can I rename a task list a user owns?
+  - id: users.todo.DeleteLists
+    intent: Delete a user's task list
+    question: How do I delete a task list from a user?
+  phrasing_ops: 58
   slug: microsoft-to-do-users-todo-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Checklist Items API from Microsoft To Do, for checklist items.
-  name: Microsoft To Do Checklist Items API
-  slug: microsoft-to-do-checklist-items-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The LinkedResources API from Microsoft To Do, for linkedresources.
-  name: Microsoft To Do Linked Resources API
-  slug: microsoft-to-do-linkedresources-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The TaskLists API from Microsoft To Do, for tasklists.
-  name: Microsoft To Do Task Lists API
-  slug: microsoft-to-do-tasklists-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Tasks API from Microsoft To Do, for tasks.
-  name: Microsoft To Do Tasks API
-  slug: microsoft-to-do-tasks-api
-artifact_total: 31
+artifact_total: 27
 collections:
 - collection_type: open
   name: Microsoft To Do API (Microsoft Graph) ChecklistItems API
@@ -288,6 +324,10 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://developer.microsoft.com/en-us/graph
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: commercial
   href: https://artifacts.apis.io/microsoft-to-do/terms/microsoft-to-do-terms-of-service.yml
   title: ''
@@ -359,18 +399,18 @@ modified: '2026-11-04'
 name: Microsoft To Do
 nav: Providers
 network: true
-overview: 'Microsoft To Do publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Me.todo API, Users.todo API, Checklist Items API, and 3 more. Tagged areas include Microsoft, Microsoft 365, Productivity, Task, and Task Management.
+overview: 'Microsoft To Do publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Me.todo API and Users.todo API. Tagged areas include Microsoft, Microsoft 365, Productivity, Task, and Task Management.
 
 
   The Microsoft To Do catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft To Do''s developer surface includes engineering blog, getting-started guide, authentication, developer portal, documentation, support, changelog, and 38 more developer resources.'
+  Microsoft To Do''s developer surface includes engineering blog, getting-started guide, authentication, developer portal, documentation, support, changelog, and 39 more developer resources.'
 plans:
 - name: Microsoft To Do Plans Pricing
   plan_count: 0
   slug: microsoft-to-do-plans-pricing
-random_paper: 26
+random_paper: 30
 rate_limits:
 - limit_count: 1
   name: Microsoft To Do Rate Limits
@@ -395,32 +435,32 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 59.3
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 53.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.3
+    uncapped: 56.68
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 41
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.6
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
@@ -428,7 +468,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 85.7
     operational_transparency: 59.5
-  previous_composite: 59.6
+  previous_composite: 59.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -436,7 +476,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 7
+      total: 2
     mcp: derived
     skills: derived
   regulatory:
@@ -444,13 +484,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/microsoft-to-do/microsoft-to-do-2026-06-20T185539.png
 security:
 - kind: authentication
@@ -460,7 +500,7 @@ security:
 - kind: domain-security
   name: Microsoft To Do Domain Security
   slug: microsoft-to-do-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Microsoft To Do Vulnerability Disclosure
   slug: microsoft-to-do-vulnerability-disclosure

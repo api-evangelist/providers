@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -432,7 +436,7 @@ plans:
 - name: Amazon Braket Plans Pricing
   plan_count: 14
   slug: amazon-braket-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 14
   name: Amazon Braket Rate Limits
@@ -467,10 +471,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -480,7 +484,7 @@ score:
       weight: 0.1
     base: 71.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.69
+    uncapped: 73.73
   coverage:
     artifact_dirs: 43
     catalog_earned: 89.2
@@ -511,9 +515,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

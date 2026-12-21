@@ -34,7 +34,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/conveyancingfees-co-nz/capabilities/conveyancingfees-co-nz-capability-edges.yml
-  title: ''
+  title: Conveyancing Fees NZ Business Capability Map
   type: CapabilityMap
   url: capabilities/conveyancingfees-co-nz-capability-edges.yml
 - group: agent
@@ -190,7 +190,7 @@ plans:
 - name: Conveyancing Fees NZ Plans Pricing
   plan_count: 0
   slug: conveyancingfees-co-nz-plans-pricing
-random_paper: 23
+random_paper: 35
 rate_limits:
 - limit_count: 0
   name: Conveyancing Fees NZ Rate Limits

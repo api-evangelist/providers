@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: IBM
   type: ParentCompany
   url: https://apis.io/providers/ibm/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Internet Security Systems
 nav: Providers
 network: true
 overview: Internet Security Systems is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Network Security, and Vulnerability Management.
-random_paper: 11
+random_paper: 3
 slug: internet-security-systems
 tags:
 - Company

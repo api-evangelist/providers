@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: easyJet's hosted client-side widget platform for partner and white-label sites. Each widget is a script tag on brand.easyjet.com whose behaviour is driven by query-string parameters and scoped to a pa
@@ -75,7 +79,7 @@ common:
   url: security/easyjet-domain-security.yml
 - group: design
   href: https://artifacts.apis.io/easyjet/conformance/easyjet-conformance.yml
-  title: ''
+  title: Standards posture, including the verified negative NDC finding
   type: Conformance
   url: conformance/easyjet-conformance.yml
 - group: agent
@@ -85,15 +89,15 @@ common:
   url: llms/easyjet-llms.txt
 - group: other
   href: https://artifacts.apis.io/easyjet/well-known/easyjet-well-known.yml
-  title: ''
+  title: /.well-known/ probe record (zero documents found)
   type: DiscoveryProbe
   url: well-known/easyjet-well-known.yml
 - group: operate
-  title: ''
+  title: easyJet Help Centre
   type: Support
   url: https://www.easyjet.com/en/help
 - group: start
-  title: ''
+  title: Create a myeasyJet account
   type: SignUp
   url: https://www.easyjet.com/en/register
 - group: commercial
@@ -105,15 +109,15 @@ common:
   type: Website
   url: https://www.easyjet.com/
 - group: other
-  title: ''
+  title: easyJet distribution charter (version March 2026)
   type: DistributionCharter
   url: https://www.easyjet.com/en/business/distribution-charter
 - group: other
-  title: ''
+  title: easyJet approved aggregator and GDS channels
   type: ApprovedChannels
   url: https://www.easyjet.com/en/business/approved-channels-
 - group: start
-  title: ''
+  title: Travel trade partners hub
   type: PartnerPortal
   url: https://www.easyjet.com/en/business/travel-trade-partners
 - group: other
@@ -125,7 +129,7 @@ common:
   type: PrivacyNotice
   url: https://www.easyjet.com/en/policy/privacy
 - group: commercial
-  title: ''
+  title: easyJet privacy notice (PDF, DL8050 V3)
   type: PrivacyNotice
   url: https://www.easyjet.com/ejcms/cache/medialibrary/Files/Privacy-notice/DL8050-Web-privacy-policy-2023-V3.pdf
 - group: commercial
@@ -133,15 +137,15 @@ common:
   type: TermsOfService
   url: https://www.easyjet.com/en/terms-and-conditions
 - group: other
-  title: ''
+  title: easyJet business fares
   type: BusinessFares
   url: https://www.easyjet.com/en/business/business-fares
 - group: operate
-  title: ''
+  title: Charter flights and series seat allotments
   type: Contact
   url: mailto:charters@easyjet.com
 - group: operate
-  title: ''
+  title: easyJet data protection team
   type: Contact
   url: mailto:data.protection@easyJet.com
 - group: company
@@ -194,21 +198,21 @@ overview: 'easyJet is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   easyJet''s developer surface includes support, signup flow, and 25 more developer resources.'
-random_paper: 1
+random_paper: 37
 score:
   band: emerging
-  composite: 13.4
+  composite: 14.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -0.12
       facet: regulatory
-      mean: 20.4
-      score: 10.8
+      mean: 15.1
+      score: 14.3
       weight: 0.15
     base: 14.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.35
+    uncapped: 14.67
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -216,7 +220,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 36.2
     contract_governance: 0.0
@@ -238,12 +242,12 @@ score:
     mcp: unknown
   regulatory:
     applies: true
-    matched_via: tags
-    regime: Telecommunications
-    regime_id: telecommunications
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

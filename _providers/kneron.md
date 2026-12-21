@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -64,7 +68,7 @@ common:
   type: Documentation
   url: https://doc.kneron.com/docs/
 - group: docs
-  title: ''
+  title: Kneron PLUS Python API document
   type: APIReference
   url: https://doc.kneron.com/docs/plus_python/api_document/
 - group: start
@@ -80,7 +84,7 @@ common:
   type: Support
   url: https://www.kneron.com/support/
 - group: operate
-  title: ''
+  title: Kneron Developer Forums
   type: Community
   url: https://www.kneron.com/forum/
 - group: operate
@@ -100,7 +104,7 @@ common:
   type: DockerHub
   url: https://hub.docker.com/u/kneron
 - group: start
-  title: ''
+  title: KNEO marketplace registration
   type: SignUp
   url: https://kneo.kneron.com/register
 - group: start
@@ -108,11 +112,11 @@ common:
   type: Login
   url: https://www.kneron.com/login/
 - group: commercial
-  title: ''
+  title: KNEO terms of service
   type: TermsOfService
   url: https://kneo.kneron.com/conditions-of-use
 - group: commercial
-  title: ''
+  title: KNEO privacy notice
   type: PrivacyPolicy
   url: https://kneo.kneron.com/privacy-notice
 - group: operate
@@ -132,11 +136,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/18611732/
 - group: other
-  title: ''
+  title: KNEO AI app marketplace
   type: Marketplace
   url: https://kneo.kneron.com/
 - group: other
-  title: ''
+  title: KneoEdge on-premise LLM appliances
   type: Product
   url: https://kneoedge.kneron.com/
 - group: agent
@@ -196,21 +200,21 @@ overview: 'Kneron is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Kneron''s developer surface includes documentation, API reference, getting-started guide, support, FAQ, engineering blog, signup flow, and 25 more developer resources.'
-random_paper: 9
+random_paper: 13
 score:
   band: emerging
   composite: 24.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -1.08
       facet: regulatory
       mean: 15.1
-      score: 7.3
+      score: 7.9
       weight: 0.15
     base: 25.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.75
+    uncapped: 24.84
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -218,7 +222,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
@@ -233,16 +237,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 24.6
+  previous_composite: 24.8
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

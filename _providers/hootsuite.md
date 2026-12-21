@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -427,7 +431,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/hootsuite/capabilities/hootsuite-capability-edges.yml
-  title: ''
+  title: Hootsuite Business Capability Map
   type: CapabilityMap
   url: capabilities/hootsuite-capability-edges.yml
 - group: other
@@ -674,11 +678,11 @@ common:
   type: DataLicense
   url: data-license/hootsuite-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.hootsuite.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://hootsuite.com/.well-known/agent-skills/index.json
 created: '2026-05-11'
@@ -715,7 +719,7 @@ plans:
 - name: Hootsuite Price Estimates
   plan_count: 0
   slug: hootsuite-price-estimates
-random_paper: 16
+random_paper: 36
 rate_limits:
 - limit_count: 2
   name: Hootsuite Rate Limits
@@ -740,14 +744,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 72.7
+  composite: 73.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -755,9 +759,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.89
+    base: 68.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.68
+    uncapped: 72.99
   coverage:
     artifact_dirs: 41
     catalog_earned: 67.5
@@ -765,11 +769,11 @@ score:
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 68.3
+    contract_quality: 68.4
     developer_ergonomics: 69.2
     discoverability: 80.0
     operational_transparency: 76.2
@@ -780,7 +784,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 73.0
+  previous_composite: 72.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -793,12 +797,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -812,7 +820,7 @@ security:
 - kind: domain-security
   name: Hootsuite Domain Security
   slug: hootsuite-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Hootsuite Vulnerability Disclosure
   slug: hootsuite-vulnerability-disclosure

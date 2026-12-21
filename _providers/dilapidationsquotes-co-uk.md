@@ -35,7 +35,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/dilapidationsquotes-co-uk/capabilities/dilapidationsquotes-co-uk-capability-edges.yml
-  title: ''
+  title: Dilapidations Quotes Business Capability Map
   type: CapabilityMap
   url: capabilities/dilapidationsquotes-co-uk-capability-edges.yml
 - group: agent
@@ -196,7 +196,7 @@ plans:
 - name: Dilapidations Quotes Plans Pricing
   plan_count: 0
   slug: dilapidationsquotes-co-uk-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Dilapidations Quotes Rate Limits

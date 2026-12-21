@@ -18,6 +18,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -34,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-12-12'
+  score: 41.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -72,86 +77,315 @@ apis:
   baseurl_source: declared
   description: View accepted domains and their configurations
   name: Microsoft Exchange Accepted Domains API
+  phrasing_intents:
+  - id: getAcceptedDomains
+    intent: List accepted domains
+    question: Which domains has my organization accepted for email?
+  phrasing_ops: 1
   slug: microsoft-exchange-accepted-domains-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing message attachments
   name: Microsoft Exchange Attachments API
+  phrasing_intents:
+  - id: listMessageAttachments
+    intent: List attachments on an email message
+    question: Which files are attached to a particular email in my inbox?
+  - id: addMessageAttachment
+    intent: Attach a file or item to an email
+    question: How do I attach a file to an email in Exchange Online?
+  phrasing_ops: 2
   slug: microsoft-exchange-attachments-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing calendars
   name: Microsoft Exchange Calendars API
+  phrasing_intents:
+  - id: listCalendars
+    intent: List the user's calendars
+    question: Which calendars does the signed-in user have?
+  - id: createCalendar
+    intent: Create a calendar
+    question: How do I create a new calendar for a team?
+  - id: getCalendar
+    intent: Get a calendar
+    question: What color and owner does a particular calendar have?
+  - id: updateCalendar
+    intent: Update a calendar
+    question: Can I change the color or default meeting provider of an existing calendar?
+  - id: deleteCalendar
+    intent: Delete a calendar
+    question: How do I delete a calendar I no longer use?
+  - id: listCalendarEvents
+    intent: List events in a calendar
+    question: What events are scheduled in a given calendar?
+  - id: createEventInCalendar
+    intent: Create an event in a calendar
+    question: How do I schedule a meeting in a specific calendar?
+  phrasing_ops: 7
   slug: microsoft-exchange-calendars-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing contact folders
   name: Microsoft Exchange Contact Folders API
+  phrasing_intents:
+  - id: listContactFolders
+    intent: List the contact folders in my default contacts folder
+    question: What contact folders are in my default contacts folder?
+  - id: createContactFolder
+    intent: Create a contact folder
+    question: How do I create a folder to organize my contacts?
+  - id: getContactFolder
+    intent: Get a contact folder
+    question: What are the details of one contact folder?
+  - id: updateContactFolder
+    intent: Update a contact folder
+    question: Can I rename an existing contact folder?
+  - id: deleteContactFolder
+    intent: Delete a contact folder
+    question: How do I delete a contact folder?
+  - id: listContactsInFolder
+    intent: List contacts in a contact folder
+    question: Who are the contacts in a particular folder?
+  - id: createContactInFolder
+    intent: Add a contact to a contact folder
+    question: How do I add a new person to a contact folder?
+  - id: listContactChildFolders
+    intent: List child folders of a contact folder
+    question: What subfolders sit under a contact folder?
+  phrasing_ops: 9
   slug: microsoft-exchange-contact-folders-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing personal contacts
   name: Microsoft Exchange Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List all personal contacts
+    question: How do I see every contact in my Outlook address book?
+  - id: createContact
+    intent: Add a personal contact
+    question: How do I add a new person to my Outlook contacts?
+  - id: getContact
+    intent: Get a personal contact
+    question: How do I look up one contact by ID?
+  - id: updateContact
+    intent: Update a personal contact
+    question: How do I change an existing contact's phone number?
+  - id: deleteContact
+    intent: Delete a personal contact
+    question: How do I remove a contact from my address book?
+  - id: getContactDelta
+    intent: Get changed contacts since a token
+    question: How do I sync only the contacts that changed since my last sync?
+  - id: listContactsInFolder
+    intent: List contacts in a contact folder
+    question: How do I see the contacts inside one of my contact folders?
+  - id: createContactInFolder
+    intent: Add a contact to a contact folder
+    question: How do I put a new contact into a specific contact folder?
+  phrasing_ops: 8
   slug: microsoft-exchange-contacts-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Retrieve distribution group and dynamic distribution group membership
   name: Microsoft Exchange Distribution Groups API
+  phrasing_intents:
+  - id: getDistributionGroupMembers
+    intent: Get the members of a static distribution group
+    question: Who are the members of a static distribution group?
+  - id: getDynamicDistributionGroupMembers
+    intent: Get the members of a dynamic distribution group
+    question: How do I see who a dynamic distribution group includes?
+  phrasing_ops: 2
   slug: microsoft-exchange-distribution-groups-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing calendar events
   name: Microsoft Exchange Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List my calendar events
+    question: What meetings are on my calendar today?
+  - id: createEvent
+    intent: Create a calendar event
+    question: How do I schedule a meeting in my calendar?
+  - id: getEvent
+    intent: Get a calendar event
+    question: What are the details of one event?
+  - id: updateEvent
+    intent: Update a calendar event
+    question: Can I change the time or location of an existing event?
+  - id: deleteEvent
+    intent: Delete a calendar event
+    question: How do I remove an event from my calendar?
+  - id: acceptEvent
+    intent: Accept a meeting invitation
+    question: How do I accept an invitation to a meeting?
+  - id: tentativelyAcceptEvent
+    intent: Tentatively accept a meeting
+    question: Can I tentatively accept a meeting invitation?
+  - id: declineEvent
+    intent: Decline a meeting invitation
+    question: How do I decline an invitation to a meeting?
+  phrasing_ops: 16
   slug: microsoft-exchange-events-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing mail folders
   name: Microsoft Exchange Mail Folders API
+  phrasing_intents:
+  - id: listMailFolders
+    intent: List mail folders in the mailbox
+    question: What mail folders exist in my mailbox?
+  - id: createMailFolder
+    intent: Create a mail folder
+    question: How do I create a new folder in my mailbox?
+  - id: getMailFolder
+    intent: Get a mail folder
+    question: What are the properties of a mail folder?
+  - id: updateMailFolder
+    intent: Rename or hide a mail folder
+    question: Can I rename an existing mail folder?
+  - id: deleteMailFolder
+    intent: Move a mail folder to Deleted Items
+    question: How do I delete a mail folder?
+  - id: listMailFolderMessages
+    intent: List messages in a mail folder
+    question: What messages are in a particular folder?
+  - id: createMessageInFolder
+    intent: Create a message in a mail folder
+    question: How do I create a new email in a folder?
+  - id: listChildFolders
+    intent: List child folders of a folder
+    question: What folders sit under a given folder?
+  phrasing_ops: 11
   slug: microsoft-exchange-mail-folders-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for discovering mailbox structure and content
   name: Microsoft Exchange Mailbox Discovery API
+  phrasing_intents:
+  - id: listMailboxes
+    intent: Discover a user's mailboxes
+    question: Which mailboxes belong to a user, including the archive?
+  - id: listMailboxFolders
+    intent: List folders in a mailbox
+    question: What folders exist in a user's mailbox for import or export?
+  phrasing_ops: 2
   slug: microsoft-exchange-mailbox-discovery-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for exporting content from mailboxes
   name: Microsoft Exchange Mailbox Export API
+  phrasing_intents:
+  - id: listMailboxFolderItems
+    intent: List items in a mailbox folder
+    question: How do I list the emails in a user's mailbox folder for export?
+  - id: exportMailboxItemContent
+    intent: Export a mailbox item as MIME
+    question: How do I export one email from a mailbox with all its headers and attachments?
+  phrasing_ops: 2
   slug: microsoft-exchange-mailbox-export-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: View and manage mailbox folder permissions
   name: Microsoft Exchange Mailbox Folder Permissions API
+  phrasing_intents:
+  - id: manageMailboxFolderPermission
+    intent: View and manage mailbox folder permissions
+    question: How do I grant someone permission to read a shared mailbox folder?
+  phrasing_ops: 1
   slug: microsoft-exchange-mailbox-folder-permissions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for importing content into mailboxes
   name: Microsoft Exchange Mailbox Import API
+  phrasing_intents:
+  - id: importMailboxItem
+    intent: Import a full-fidelity item into a mailbox folder
+    question: How do I import a MIME message into a mailbox folder preserving all metadata?
+  phrasing_ops: 1
   slug: microsoft-exchange-mailbox-import-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: View and update mailbox properties and delegation
   name: Microsoft Exchange Mailboxes API
+  phrasing_intents:
+  - id: manageMailbox
+    intent: View or update a mailbox's delegation
+    question: How do I give a delegate permission to send on behalf of a mailbox?
+  phrasing_ops: 1
   slug: microsoft-exchange-mailboxes-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing email messages
   name: Microsoft Exchange Messages API
+  phrasing_intents:
+  - id: listMessages
+    intent: List all messages in my mailbox
+    question: How do I see every email in my mailbox, including Deleted Items?
+  - id: createDraftMessage
+    intent: Create a draft email
+    question: How do I start writing a new email but not send it yet?
+  - id: getMessage
+    intent: Get an email message
+    question: How do I read a single email by its ID?
+  - id: updateMessage
+    intent: Edit a draft email
+    question: Can I change the subject or body of an email I haven't sent yet?
+  - id: deleteMessage
+    intent: Delete an email
+    question: How do I delete an email from my mailbox?
+  - id: sendDraftMessage
+    intent: Send a draft email
+    question: How do I send an email draft I created earlier?
+  - id: replyToMessage
+    intent: Reply to an email
+    question: How do I reply to the sender of an email?
+  - id: replyAllToMessage
+    intent: Reply to everyone on an email
+    question: How do I reply to all recipients of an email?
+  phrasing_ops: 17
   slug: microsoft-exchange-messages-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Retrieve organization-level Exchange configuration
   name: Microsoft Exchange Organization Configuration API
+  phrasing_intents:
+  - id: getOrganizationConfig
+    intent: Get organization MailTips and limits
+    question: What is my organization's maximum send size?
+  phrasing_ops: 1
   slug: microsoft-exchange-organization-configuration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for retrieving relevant people
   name: Microsoft Exchange People API
+  phrasing_intents:
+  - id: listPeople
+    intent: List people relevant to me
+    question: Who are the people most relevant to me right now?
+  - id: listUserPeople
+    intent: List people relevant to another user
+    question: Who are the people most relevant to a colleague?
+  phrasing_ops: 2
   slug: microsoft-exchange-people-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for scheduling and free/busy information
   name: Microsoft Exchange Scheduling API
+  phrasing_intents:
+  - id: listCalendarView
+    intent: List calendar events in a time range
+    question: What events are on my calendar between two dates?
+  - id: getSchedule
+    intent: Get free/busy schedules for people
+    question: Can I check when a group of people are free for a meeting?
+  - id: findMeetingTimes
+    intent: Find meeting times and locations
+    question: Can the scheduler suggest meeting times that work for everyone?
+  phrasing_ops: 3
   slug: microsoft-exchange-scheduling-api
 arazzos:
 - description: Find a message that has attachments, read it, and list its attachments.
@@ -468,87 +702,87 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-exchange/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-audit-message-attachments-workflow.yml
-  title: ''
+  title: Microsoft Exchange Audit Message Attachments
   type: Arazzo
   url: arazzo/microsoft-exchange-audit-message-attachments-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-audit-org-and-domains-workflow.yml
-  title: ''
+  title: Microsoft Exchange Audit Organization and Domains
   type: Arazzo
   url: arazzo/microsoft-exchange-audit-org-and-domains-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-compose-attach-send-mail-workflow.yml
-  title: ''
+  title: Microsoft Exchange Compose, Attach, and Send Mail
   type: Arazzo
   url: arazzo/microsoft-exchange-compose-attach-send-mail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-discover-mailbox-content-workflow.yml
-  title: ''
+  title: Microsoft Exchange Discover Mailbox Content
   type: Arazzo
   url: arazzo/microsoft-exchange-discover-mailbox-content-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-find-times-and-book-meeting-workflow.yml
-  title: ''
+  title: Microsoft Exchange Find Times and Book a Meeting
   type: Arazzo
   url: arazzo/microsoft-exchange-find-times-and-book-meeting-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-grant-folder-permission-workflow.yml
-  title: ''
+  title: Microsoft Exchange Grant a Mailbox Folder Permission
   type: Arazzo
   url: arazzo/microsoft-exchange-grant-folder-permission-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-inspect-and-delegate-mailbox-workflow.yml
-  title: ''
+  title: Microsoft Exchange Inspect and Delegate a Mailbox
   type: Arazzo
   url: arazzo/microsoft-exchange-inspect-and-delegate-mailbox-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-migrate-mailbox-item-workflow.yml
-  title: ''
+  title: Microsoft Exchange Migrate a Mailbox Item
   type: Arazzo
   url: arazzo/microsoft-exchange-migrate-mailbox-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-organize-contacts-folder-workflow.yml
-  title: ''
+  title: Microsoft Exchange Organize a Contacts Folder
   type: Arazzo
   url: arazzo/microsoft-exchange-organize-contacts-folder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-organize-folder-and-file-message-workflow.yml
-  title: ''
+  title: Microsoft Exchange Organize a Folder and File a Message
   type: Arazzo
   url: arazzo/microsoft-exchange-organize-folder-and-file-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-prepare-and-send-forward-workflow.yml
-  title: ''
+  title: Microsoft Exchange Prepare and Send a Forward
   type: Arazzo
   url: arazzo/microsoft-exchange-prepare-and-send-forward-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-provision-calendar-and-add-event-workflow.yml
-  title: ''
+  title: Microsoft Exchange Provision a Calendar and Add an Event
   type: Arazzo
   url: arazzo/microsoft-exchange-provision-calendar-and-add-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-reply-to-latest-from-sender-workflow.yml
-  title: ''
+  title: Microsoft Exchange Reply to Latest Message from a Sender
   type: Arazzo
   url: arazzo/microsoft-exchange-reply-to-latest-from-sender-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-review-and-respond-to-invite-workflow.yml
-  title: ''
+  title: Microsoft Exchange Review and Respond to an Invite
   type: Arazzo
   url: arazzo/microsoft-exchange-review-and-respond-to-invite-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-schedule-event-with-attachment-workflow.yml
-  title: ''
+  title: Microsoft Exchange Schedule an Event with an Attachment
   type: Arazzo
   url: arazzo/microsoft-exchange-schedule-event-with-attachment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-triage-and-move-message-workflow.yml
-  title: ''
+  title: Microsoft Exchange Triage and Move a Message
   type: Arazzo
   url: arazzo/microsoft-exchange-triage-and-move-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/arazzo/microsoft-exchange-upsert-contact-workflow.yml
-  title: ''
+  title: Microsoft Exchange Upsert a Contact
   type: Arazzo
   url: arazzo/microsoft-exchange-upsert-contact-workflow.yml
 - group: start
@@ -658,6 +892,10 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/microsoft-exchange-person-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: commercial
   href: https://artifacts.apis.io/microsoft-exchange/terms/microsoft-exchange-terms-of-service.yml
   title: ''
@@ -935,12 +1173,12 @@ overview: 'Microsoft Exchange publishes 6 API contracts, indexed on the [APIs.io
   The Microsoft Exchange catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Microsoft Exchange''s developer surface includes authentication, changelog, CLI, sandbox, developer portal, documentation, getting-started guide, and 75 more developer resources.'
+  Microsoft Exchange''s developer surface includes authentication, changelog, CLI, sandbox, developer portal, documentation, getting-started guide, and 76 more developer resources.'
 plans:
 - name: Microsoft Exchange Plans Pricing
   plan_count: 4
   slug: microsoft-exchange-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 7
   name: Microsoft Exchange Rate Limits
@@ -975,15 +1213,15 @@ scopes:
   slug: microsoft-exchange-scopes
   summary_line: 18 scopes · clientCredentials/authorizationCode
 score:
-  band: strong
-  composite: 66.3
+  band: exemplar
+  composite: 66.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -991,9 +1229,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.23
+    base: 63.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.29
+    uncapped: 66.65
   coverage:
     artifact_dirs: 45
     catalog_earned: 68.8
@@ -1001,11 +1239,11 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 78.2
+    contract_quality: 79.0
     developer_ergonomics: 82.0
     discoverability: 75.0
     operational_transparency: 50.0
@@ -1015,7 +1253,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.2
+  previous_composite: 66.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1031,9 +1269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

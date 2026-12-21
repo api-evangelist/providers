@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Developer API from Time.now — 4 operation(s) for developer.
@@ -130,7 +134,7 @@ overview: 'Time.now is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Time.now''s developer surface includes engineering blog, documentation, API reference, and 10 more developer resources.'
-random_paper: 4
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -146,18 +150,18 @@ rules:
   slug: time-now-rules
 score:
   band: emerging
-  composite: 22.3
+  composite: 22.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -1.02
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 8.3
       weight: 0.15
     base: 23.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.25
+    uncapped: 22.18
   coverage:
     artifact_dirs: 15
     catalog_earned: 36.5
@@ -173,7 +177,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 22.4
+  previous_composite: 22.3
   provenance:
     conformance: derived
     contracts:
@@ -187,9 +191,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 2
@@ -359,6 +363,14 @@ collections:
   name: Reolink Camera HTTP AI Video API
   slug: open-reolink-video-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://reolink.com/terms-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://reolink.com/privacy-policy
 - group: design
   href: https://artifacts.apis.io/reolink/rules/reolink-rules.yml
   title: ''
@@ -406,7 +418,7 @@ common:
   url: vendors/reolink-vendors.yml
 - group: other
   href: https://artifacts.apis.io/reolink/capabilities/reolink-capability-edges.yml
-  title: ''
+  title: Reolink Business Capability Map
   type: CapabilityMap
   url: capabilities/reolink-capability-edges.yml
 - group: commercial
@@ -444,23 +456,23 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/reolink-technology
 - group: company
-  title: ''
+  title: Reolink
   type: Website
   url: https://reolink.com
 - group: operate
-  title: ''
+  title: Reolink Community Forum
   type: Forums
   url: https://community.reolink.com/
 - group: operate
-  title: ''
+  title: Reolink Support
   type: Support
   url: https://support.reolink.com/
 - group: company
-  title: ''
+  title: Reolink Blog
   type: Blog
   url: https://reolink.com/blog/
 - group: build
-  title: ''
+  title: Reolink Camera API Community
   type: GitHubOrganization
   url: https://github.com/ReolinkCameraAPI
 coverage:
@@ -469,10 +481,10 @@ coverage:
   evidence:
   - status: 404
     url: https://apis.reolink.com/openapi.json
-  reason: no-developer-program
-  state: none
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-01-01'
-description: Reolink is a provider of security cameras and smart home surveillance technology. Their cameras offer an HTTP API that enables direct device control and configuration through JSON-based POST requests. The API supports comprehensive camera management including PTZ control, video encoding settings, recording search and playback, motion and AI-powered object detection, network configuration, LED control, and user authentication. The API is accessible on the local network via the device IP address.
+description: Reolink is a global provider of security cameras and smart home surveillance solutions, offering a range of indoor and outdoor devices that integrate with cloud services and local networks. Their products include PoE, Wi‑Fi, and battery‑powered cameras, video doorbells, and home hub systems. The company supplies an HTTP‑based API for direct device control, configuration, and video management, supporting PTZ movement, encoding settings, recording search, playback, motion detection, AI‑powered object detection, network setup, LED control, and user authentication. The API is primarily intended for local‑network access but can be leveraged through cloud integrations for remote monitoring and automation. The platform emphasizes ease of installation, robust firmware updates, and compatibility with major smart‑home ecosystems.
 examples:
 - key_count: 4
   name: Reolink Login Example
@@ -534,12 +546,12 @@ overview: 'Reolink publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Reolink catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Reolink''s developer surface includes authentication, support, engineering blog, and 19 more developer resources.'
+  Reolink''s developer surface includes authentication, support, engineering blog, and 21 more developer resources.'
 plans:
 - name: Reolink Plans Pricing
   plan_count: 3
   slug: reolink-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: Reolink Rate Limits
@@ -570,14 +582,14 @@ rules:
   slug: reolink-rules
 score:
   band: thin
-  composite: 32.7
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -585,9 +597,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.07
+    base: 37.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.72
+    uncapped: 37.63
   coverage:
     artifact_dirs: 31
     catalog_earned: 64.0
@@ -595,15 +607,15 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 4.9
   facets:
-    access_clarity: 6.4
+    access_clarity: 23.4
     contract_governance: 31.8
     contract_quality: 63.1
     developer_ergonomics: 29.7
     discoverability: 57.1
     operational_transparency: 11.9
-  previous_composite: 32.0
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -619,9 +631,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

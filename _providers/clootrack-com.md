@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server (streamable-http) published in the official MCP registry as com.clootrack/mcp ("Analyze customer feedback at scale - reviews, surveys, calls. AI-powered themes and
@@ -124,6 +128,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.clootrack.com/privacy-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.clootrack.com/cx-customer-feedback-data-integrations
 - group: company
   title: ''
   type: LinkedIn
@@ -164,12 +172,12 @@ network: true
 overview: 'Clootrack is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Customer Experience, Voice of the Customer, Customer Feedback Analytics, and Artificial Intelligence.
 
 
-  Clootrack''s developer surface includes authentication, engineering blog, support, signup flow, and 17 more developer resources.'
+  Clootrack''s developer surface includes authentication, engineering blog, support, signup flow, and 18 more developer resources.'
 plans:
 - name: Clootrack Plans Pricing
   plan_count: 0
   slug: clootrack-com-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Clootrack Rate Limits
@@ -181,18 +189,18 @@ scopes:
   summary_line: 3 scopes
 score:
   band: emerging
-  composite: 25.5
+  composite: 25.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.8
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 27.1
       weight: 0.15
     base: 23.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.48
+    uncapped: 25.58
   coverage:
     artifact_dirs: 21
     catalog_earned: 37.0
@@ -200,7 +208,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -214,7 +222,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.6
+  previous_composite: 25.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -223,9 +231,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

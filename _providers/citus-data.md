@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -57,11 +61,6 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/citus-data-changelog.yml
-- group: auth
-  href: https://artifacts.apis.io/citus-data/well-known/citus-data-apis-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/citus-data-apis-security.txt
 - group: agent
   href: https://artifacts.apis.io/citus-data/well-known/citus-data-well-known.yml
   title: ''
@@ -104,7 +103,7 @@ common:
   type: BlogRSS
   url: https://www.citusdata.com/feed.xml
 - group: other
-  title: ''
+  title: Microsoft
   type: ParentCompany
   url: https://apis.io/providers/microsoft/
 - group: auth
@@ -113,56 +112,56 @@ common:
   type: DomainSecurity
   url: security/citus-data-domain-security.yml
 - group: company
-  title: ''
+  title: Citus Data
   type: Website
   url: https://www.citusdata.com/
 - group: docs
-  title: ''
+  title: Citus Documentation (Microsoft Learn)
   type: Documentation
   url: https://learn.microsoft.com/postgresql/citus/
 - group: start
-  title: ''
+  title: Citus Product
   type: DeveloperPortal
   url: https://www.citusdata.com/product/
 - group: start
-  title: ''
+  title: Getting Started with Citus
   type: GettingStarted
   url: https://www.citusdata.com/getting-started/
 - group: build
-  title: ''
+  title: citusdata on GitHub
   type: GitHubOrganization
   url: https://github.com/citusdata
 - group: company
-  title: ''
+  title: Citus Data Blog
   type: Blog
   url: https://www.citusdata.com/blog/
 - group: operate
-  title: ''
+  title: Citus Support
   type: Support
   url: https://www.citusdata.com/support
 - group: operate
-  title: ''
+  title: Citus CHANGELOG
   type: ChangeLog
   url: https://github.com/citusdata/citus/blob/main/CHANGELOG.md
 - group: other
-  title: ''
+  title: Download Citus
   type: Download
   url: https://www.citusdata.com/download/
 - group: build
   href: https://artifacts.apis.io/citus-data/packages/citus-data-packages.yml
-  title: ''
+  title: Citus distribution packages
   type: Packages
   url: packages/citus-data-packages.yml
 - group: commercial
-  title: ''
+  title: Citus Pricing
   type: Pricing
   url: https://www.citusdata.com/pricing
 - group: commercial
-  title: ''
+  title: Privacy Statement
   type: PrivacyPolicy
   url: https://www.citusdata.com/privacy
 - group: operate
-  title: ''
+  title: Citus FAQ
   type: FAQ
   url: https://www.citusdata.com/faq
 coverage:
@@ -190,34 +189,34 @@ network: true
 overview: 'Citus Data is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, PostgreSQL, Database, Distributed Database, and Sharding.
 
 
-  Citus Data''s developer surface includes changelog, API reference, documentation, getting-started guide, engineering blog, support, pricing, and 20 more developer resources.'
+  Citus Data''s developer surface includes changelog, API reference, documentation, getting-started guide, engineering blog, support, pricing, and 19 more developer resources.'
 plans:
 - name: Citus Data Plans Pricing
   plan_count: 2
   slug: citus-data-plans-pricing
-random_paper: 27
+random_paper: 7
 score:
   band: emerging
-  composite: 25.0
+  composite: 25.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.38
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 12.6
       weight: 0.15
     base: 25.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.96
+    uncapped: 25.38
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 34.0
     contract_governance: 0.0
@@ -225,16 +224,16 @@ score:
     developer_ergonomics: 51.2
     discoverability: 50.0
     operational_transparency: 28.6
-  previous_composite: 25.2
+  previous_composite: 25.0
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

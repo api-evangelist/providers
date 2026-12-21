@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -120,29 +124,29 @@ plans:
 - name: ISO20022 Generator Plans Pricing
   plan_count: 4
   slug: iso20022generator-com-plans-pricing
-random_paper: 4
+random_paper: 28
 score:
   band: emerging
-  composite: 19.3
+  composite: 19.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.86
+      contribution: -1.6
       facet: regulatory
       mean: 19.5
-      score: 7.1
+      score: 8.8
       weight: 0.15
     base: 21.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.28
+    uncapped: 19.54
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
@@ -150,7 +154,7 @@ score:
     developer_ergonomics: 16.3
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 19.4
+  previous_composite: 19.3
   provenance:
     mcp: derived
   regulatory:
@@ -158,9 +162,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 7.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

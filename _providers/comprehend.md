@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Backed by Lightspeed Venture Partners
   type: VentureCapital
   url: https://lsvp.com/company/comprehend/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Comprehend
 nav: Providers
 network: true
 overview: Comprehend is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Clinical Trials, Healthcare, Life Sciences, and Clinical Data Management.
-random_paper: 25
+random_paper: 21
 screenshot: https://apis.io/screenshots/comprehend/comprehend-2026-07-25T210201.png
 slug: comprehend
 tags:

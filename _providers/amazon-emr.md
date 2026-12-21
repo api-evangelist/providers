@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 3
@@ -594,7 +598,7 @@ common:
   url: authentication/amazon-emr-authentication.yml
 - group: other
   href: https://artifacts.apis.io/amazon-emr/capabilities/amazon-emr-capability-edges.yml
-  title: ''
+  title: Amazon EMR Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-emr-capability-edges.yml
 - group: commercial
@@ -642,32 +646,32 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-emr/overview
 - group: design
   href: https://artifacts.apis.io/amazon-emr/arazzo/amazon-emr-run-cluster-with-steps-workflow.yml
-  title: ''
+  title: Amazon EMR Launch a Cluster With Processing Steps
   type: Arazzo
   url: arazzo/amazon-emr-run-cluster-with-steps-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-emr/arazzo/amazon-emr-run-hadoop-hive-cluster-workflow.yml
-  title: ''
+  title: Amazon EMR Launch a Hadoop and Hive Cluster
   type: Arazzo
   url: arazzo/amazon-emr-run-hadoop-hive-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-emr/arazzo/amazon-emr-run-hbase-cluster-workflow.yml
-  title: ''
+  title: Amazon EMR Launch an HBase Cluster
   type: Arazzo
   url: arazzo/amazon-emr-run-hbase-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-emr/arazzo/amazon-emr-run-presto-query-cluster-workflow.yml
-  title: ''
+  title: Amazon EMR Launch a Presto Query Cluster
   type: Arazzo
   url: arazzo/amazon-emr-run-presto-query-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-emr/arazzo/amazon-emr-run-spark-cluster-workflow.yml
-  title: ''
+  title: Amazon EMR Launch a Spark Cluster
   type: Arazzo
   url: arazzo/amazon-emr-run-spark-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-emr/arazzo/amazon-emr-run-spark-etl-job-workflow.yml
-  title: ''
+  title: Amazon EMR Run a Spark ETL Job
   type: Arazzo
   url: arazzo/amazon-emr-run-spark-etl-job-workflow.yml
 - group: start
@@ -1123,7 +1127,7 @@ plans:
 - name: Amazon EMR Plans Pricing
   plan_count: 6
   slug: amazon-emr-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Amazon EMR Rate Limits
@@ -1166,14 +1170,14 @@ rules:
   slug: amazon-emr-spectral-rules
 score:
   band: exemplar
-  composite: 74.2
+  composite: 74.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1183,7 +1187,7 @@ score:
       weight: 0.1
     base: 71.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.22
+    uncapped: 74.26
   coverage:
     artifact_dirs: 45
     catalog_earned: 81.0
@@ -1199,7 +1203,7 @@ score:
     developer_ergonomics: 80.2
     discoverability: 91.1
     operational_transparency: 42.9
-  previous_composite: 74.1
+  previous_composite: 74.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1214,9 +1218,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

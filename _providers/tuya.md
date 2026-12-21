@@ -28,26 +28,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-12-12'
+  score: 20.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 2
@@ -150,7 +154,7 @@ apis:
     question: Which sub-devices are connected to my gateway?
   phrasing_ops: 1
   slug: tuya-sub-devices-api
-artifact_total: 31
+artifact_total: 38
 collections:
 - collection_type: open
   name: Tuya Device Management Device Control API
@@ -171,9 +175,74 @@ collections:
   name: Tuya Device Management Device Control Sub Devices API
   slug: open-tuya-sub-devices-api
 common:
+- group: build
+  href: https://artifacts.apis.io/tuya/packages/tuya-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/tuya-packages.yml
+- group: build
+  href: https://artifacts.apis.io/tuya/packages/tuya-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tuya-packages.yml
+- group: design
+  href: https://artifacts.apis.io/tuya/rules/tuya-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tuya-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tuya/rules/tuya-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tuya-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/tuya/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tuya/data-model/tuya-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tuya-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/tuya/changelog/tuya-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tuya-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/tuya/errors/tuya-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tuya-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tuya/conformance/tuya-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tuya-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tuya/overlays/tuya-device-control-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tuya-device-control-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/tuya/well-known/tuya-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tuya-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tuya/hosts/tuya-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tuya-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tuya/integrations/tuya-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tuya-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/tuya/capabilities/tuya-capability-edges.yml
-  title: ''
+  title: Tuya Business Capability Map
   type: CapabilityMap
   url: capabilities/tuya-capability-edges.yml
 - group: build
@@ -281,11 +350,11 @@ common:
   type: Vocabulary
   url: vocabulary/tuya-vocabulary.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/tuya/tuya-mcp-sdk
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tuya/tuya-openclaw-skills
 - group: agent
@@ -293,13 +362,21 @@ common:
   type: LlmsText
   url: https://developer.tuya.com/llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tuya/TuyaOpen-dev-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tuya/tuyaopen-ide-manifests
+coverage:
+  checked: '2026-12-11'
+  detail: Provider documentation is public HTML but no OpenAPI, Async‑API, GraphQL, gRPC, or WSDL contracts were found.
+  evidence:
+  - status: 200
+    url: https://developer.tuya.com/en/docs/cloud
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-03-01'
 description: 'Tuya Smart is a global leading AI cloud platform service provider (NYSE: TUYA; HKEX: 2391) that enables IoT device manufacturers, solution providers, and app developers to build smart home and industrial IoT applications. The platform provides APIs for device management, smart home management, scene automation, data analytics, and industry-specific integrations across smart home, energy, security, and industrial verticals. Tuya operates six global data centers and handles over 100 million concurrent requests.'
 examples:
@@ -322,9 +399,30 @@ json_schemas:
 - name: Tuya Device Command
   property_count: 1
   slug: tuya-command
+- name: DeviceListResponse
+  property_count: 3
+  slug: tuya-device-list-response
+- name: DeviceLogsResponse
+  property_count: 3
+  slug: tuya-device-logs-response
+- name: DeviceResponse
+  property_count: 3
+  slug: tuya-device-response
 - name: Tuya Device
   property_count: 17
   slug: tuya-device
+- name: DeviceStatusResponse
+  property_count: 3
+  slug: tuya-device-status-response
+- name: FactoryInfoResponse
+  property_count: 3
+  slug: tuya-factory-info-response
+- name: SuccessResponse
+  property_count: 3
+  slug: tuya-success-response
+- name: UserResponse
+  property_count: 3
+  slug: tuya-user-response
 json_structures:
 - name: Tuya Device Structure
   property_count: 0
@@ -349,12 +447,12 @@ overview: 'Tuya publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Tuya catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tuya''s developer surface includes authentication, documentation, signup flow, getting-started guide, developer portal, and 24 more developer resources.'
+  Tuya''s developer surface includes changelog, authentication, documentation, signup flow, getting-started guide, developer portal, and 36 more developer resources.'
 plans:
 - name: Tuya Plans Pricing
   plan_count: 1
   slug: tuya-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Tuya Rate Limits
@@ -385,14 +483,14 @@ rules:
   slug: tuya-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 37.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -400,40 +498,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.53
+    base: 38.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.18
+    uncapped: 37.14
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 55.0
+    artifact_dirs: 35
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 4.9
   facets:
     access_clarity: 14.9
-    contract_governance: 27.3
-    contract_quality: 62.1
-    developer_ergonomics: 16.7
-    discoverability: 71.7
-    operational_transparency: 9.5
-  previous_composite: 32.3
+    contract_governance: 31.8
+    contract_quality: 68.8
+    developer_ergonomics: 19.2
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

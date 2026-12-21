@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 59.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 0
@@ -268,7 +272,7 @@ common:
   url: finops/clockodo-finops.yml
 - group: other
   href: https://artifacts.apis.io/clockodo/capabilities/clockodo-capability-edges.yml
-  title: ''
+  title: Clockodo Business Capability Map
   type: CapabilityMap
   url: capabilities/clockodo-capability-edges.yml
 - group: agent
@@ -420,14 +424,14 @@ rules:
   slug: clockodo-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -435,9 +439,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.47
+    base: 41.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.28
+    uncapped: 41.64
   coverage:
     artifact_dirs: 22
     catalog_earned: 58.5
@@ -449,11 +453,11 @@ score:
   facets:
     access_clarity: 42.6
     contract_governance: 13.6
-    contract_quality: 75.6
+    contract_quality: 76.3
     developer_ergonomics: 23.3
     discoverability: 68.3
     operational_transparency: 7.1
-  previous_composite: 41.0
+  previous_composite: 41.3
   provenance:
     agentic_access: derived
     contracts:
@@ -467,9 +471,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

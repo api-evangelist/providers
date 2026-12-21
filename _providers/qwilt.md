@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -302,14 +306,14 @@ rules:
   slug: qwilt-rules
 score:
   band: developing
-  composite: 43.8
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -319,7 +323,7 @@ score:
       weight: 0.1
     base: 43.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.81
+    uncapped: 43.94
   coverage:
     artifact_dirs: 34
     catalog_earned: 44.5
@@ -341,7 +345,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.7
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +361,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -373,7 +377,7 @@ security:
 - kind: domain-security
   name: Qwilt Domain Security
   slug: qwilt-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
   name: Qwilt Trust Center
   slug: qwilt-trust-center

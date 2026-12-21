@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -62,46 +66,178 @@ apis:
   baseurl_source: declared
   description: Data Productivity Cloud Agents (hybrid runtime).
   name: Matillion DPC Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List Data Productivity Cloud Agents
+    question: Which Data Productivity Cloud Agents are registered?
+  - id: createAgent
+    intent: Register a Data Productivity Cloud Agent
+    question: How do I register a new agent for Data Productivity Cloud?
+  - id: getAgent
+    intent: Get a Data Productivity Cloud Agent
+    question: What are the details of one Data Productivity Cloud Agent?
+  - id: getAgentCredentials
+    intent: Get an agent's credentials
+    question: Where do I find the credentials for a Data Productivity Cloud Agent?
+  phrasing_ops: 4
   slug: matillion-dpc-agents-api
 - baseURL: https://eu1.api.matillion.com/dpc
   baseurl_source: declared
   description: Data Productivity Cloud environments (warehouse connection contexts).
   name: Matillion DPC Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List environments in a project
+    question: What environments exist in my Data Productivity Cloud project?
+  - id: createEnvironment
+    intent: Create an environment in a project
+    question: How do I add a new environment to a Data Productivity Cloud project?
+  phrasing_ops: 2
   slug: matillion-dpc-environments-api
 - baseURL: https://eu1.api.matillion.com/dpc
   baseurl_source: declared
   description: Launch, inspect, and cancel Data Productivity Cloud pipeline executions.
   name: Matillion DPC Pipeline Executions API
+  phrasing_intents:
+  - id: createPipelineExecution
+    intent: Launch a pipeline execution
+    question: How do I start a pipeline run in a project?
+  - id: listPipelineExecutions
+    intent: List pipeline executions in a project
+    question: Which pipeline executions have run in a project?
+  - id: getPipelineExecutionStatus
+    intent: Check a pipeline execution's status
+    question: Is my pipeline run still running?
+  - id: getPipelineExecutionSteps
+    intent: List the steps of a pipeline execution
+    question: What steps did my pipeline run go through?
+  - id: cancelPipelineExecution
+    intent: Cancel a running pipeline execution
+    question: How do I stop a pipeline run that is still running?
+  phrasing_ops: 5
   slug: matillion-dpc-pipeline-executions-api
 - baseURL: https://eu1.api.matillion.com/dpc
   baseurl_source: declared
   description: Data Productivity Cloud projects.
   name: Matillion DPC Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List Data Productivity Cloud projects
+    question: Which Data Productivity Cloud projects exist?
+  - id: createProject
+    intent: Create a Data Productivity Cloud project
+    question: How do I create a new Data Productivity Cloud project?
+  - id: deleteProject
+    intent: Delete a Data Productivity Cloud project
+    question: How do I delete a Data Productivity Cloud project?
+  phrasing_ops: 3
   slug: matillion-dpc-projects-api
 - baseURL: https://eu1.api.matillion.com/dpc
   baseurl_source: declared
   description: Data Productivity Cloud pipeline schedules.
   name: Matillion DPC Schedules API
+  phrasing_intents:
+  - id: listSchedules
+    intent: List a project's schedules
+    question: Which pipelines are scheduled to run in my project?
+  - id: createSchedule
+    intent: Schedule a pipeline to run on a cron
+    question: How do I run a pipeline on a recurring schedule?
+  - id: getSchedule
+    intent: Get a schedule
+    question: What cron and pipeline does a specific schedule use?
+  - id: updateSchedule
+    intent: Change a schedule's cron or pipeline
+    question: Can I change the cron of an existing schedule?
+  - id: deleteSchedule
+    intent: Delete a schedule
+    question: How do I stop a pipeline from running on a schedule?
+  phrasing_ops: 5
   slug: matillion-dpc-schedules-api
 - baseURL: https://eu1.api.matillion.com/dpc
   baseurl_source: declared
   description: Legacy Matillion ETL groups, projects, and versions.
   name: Matillion ETL Groups & Projects API
+  phrasing_intents:
+  - id: listEtlGroups
+    intent: List ETL groups (legacy)
+    question: Which ETL groups exist in my legacy Matillion account?
+  - id: importEtlGroup
+    intent: Import an ETL group (legacy)
+    question: How do I import a legacy ETL group from a file?
+  - id: getEtlGroup
+    intent: Get an ETL group by name (legacy)
+    question: What are the details of one legacy ETL group?
+  - id: exportEtlGroup
+    intent: Export an ETL group by name (legacy)
+    question: How do I download a legacy ETL group as a file?
+  - id: listEtlProjects
+    intent: List projects in a group (legacy)
+    question: Which projects are in a given legacy ETL group?
+  - id: getEtlProject
+    intent: Get a project by name (legacy)
+    question: What are the details of one legacy ETL project?
+  - id: exportEtlProject
+    intent: Export a project by name (legacy)
+    question: How do I download a legacy ETL project as a file?
+  - id: deleteEtlProject
+    intent: Delete a project by name (legacy)
+    question: How do I delete a legacy ETL project?
+  phrasing_ops: 14
   slug: matillion-etl-groups-projects-api
 - baseURL: https://eu1.api.matillion.com/dpc
   baseurl_source: declared
   description: Legacy Matillion ETL job execution and validation.
   name: Matillion ETL Jobs & Runs API
+  phrasing_intents:
+  - id: runEtlJob
+    intent: Run an ETL job
+    question: How do I kick off a transformation job in a specific environment?
+  - id: validateEtlJob
+    intent: Validate an ETL job
+    question: Can I check an ETL job for errors before running it?
+  phrasing_ops: 2
   slug: matillion-etl-jobs-runs-api
 - baseURL: https://eu1.api.matillion.com/dpc
   baseurl_source: declared
   description: Legacy Matillion ETL schedules.
   name: Matillion ETL Schedules API
+  phrasing_intents:
+  - id: getEtlSchedule
+    intent: Get a legacy ETL schedule by name
+    question: How do I look up a legacy ETL schedule by its name?
+  - id: exportEtlSchedule
+    intent: Export a legacy ETL schedule by name
+    question: How do I export a legacy ETL schedule by name?
+  - id: importEtlSchedule
+    intent: Import a legacy ETL schedule
+    question: How do I import a legacy ETL schedule from a file?
+  - id: updateEtlSchedule
+    intent: Update a legacy ETL schedule by name
+    question: How do I change a legacy ETL schedule by name?
+  - id: deleteEtlSchedule
+    intent: Delete a legacy ETL schedule by name
+    question: How do I delete a legacy ETL schedule by name?
+  phrasing_ops: 5
   slug: matillion-etl-schedules-api
 - baseURL: https://eu1.api.matillion.com/dpc
   baseurl_source: declared
   description: Legacy Matillion ETL task monitoring and control.
   name: Matillion ETL Tasks API
+  phrasing_intents:
+  - id: listEtlRunningTasks
+    intent: List currently running ETL tasks
+    question: Which ETL tasks are running right now?
+  - id: getEtlTask
+    intent: Get an ETL task by id
+    question: How do I look up one ETL task by its id?
+  - id: cancelEtlTask
+    intent: Cancel an ETL task
+    question: How do I stop an ETL task that is still running?
+  - id: listEtlTaskHistory
+    intent: List ETL task history
+    question: What ETL tasks have run in the past?
+  phrasing_ops: 4
   slug: matillion-etl-tasks-api
 artifact_total: 50
 collections:
@@ -388,7 +524,7 @@ plans:
 - name: Matillion Plans Pricing
   plan_count: 3
   slug: matillion-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Matillion Rate Limits
@@ -417,10 +553,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -430,15 +566,15 @@ score:
       weight: 0.1
     base: 51.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.39
+    uncapped: 53.44
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 77.0
     catalog_earned_first_party: 12.0
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 19.7
@@ -446,7 +582,7 @@ score:
     developer_ergonomics: 41.3
     discoverability: 80.4
     operational_transparency: 50.0
-  previous_composite: 53.6
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -462,9 +598,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

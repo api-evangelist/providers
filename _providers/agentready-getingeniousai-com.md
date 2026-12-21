@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -173,7 +177,7 @@ plans:
 - name: AgentReady Plans Pricing
   plan_count: 2
   slug: agentready-getingeniousai-com-plans-pricing
-random_paper: 0
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -189,7 +193,7 @@ rules:
   slug: agentready-getingeniousai-com-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 41.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -204,9 +208,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.04
+    base: 41.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.93
+    uncapped: 41.65
   coverage:
     artifact_dirs: 17
     catalog_earned: 49.5
@@ -214,13 +218,13 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.8
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 51.4
     developer_ergonomics: 37.2
-    discoverability: 83.9
+    discoverability: 91.1
     operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -228,7 +232,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.8
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -244,8 +248,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -259,7 +263,7 @@ security:
 - kind: domain-security
   name: AgentReady Domain Security
   slug: agentready-getingeniousai-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: agentready-getingeniousai-com
 tags:
 - Company

@@ -20,32 +20,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    cli: quarter
+    cli: half
     consent_identity: signal
     delegated_identity: false
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-12-12'
+  score: 44.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 2
@@ -53,7 +57,7 @@ agentic_access:
   operation_count: 89
   slug: vast-ai-agentic-access
   summary_line: 89 operations · 57 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - description: The Vast.ai REST API is the control plane for the GPU marketplace. It supports searching offers across hosts, renting and managing instances, configuring machines and templates, attaching persistent v
   name: Vast.ai REST API
@@ -108,7 +112,12 @@ apis:
   description: The Volumes API from Vast.ai — 4 operation(s) for volumes.
   name: Vast.ai Volumes API
   slug: vast-ai-volumes-api
-artifact_total: 39
+- baseURL: https://console.vast.ai
+  baseurl_source: declared
+  description: The Notifications API from Vast.ai, for notifications.
+  name: Vast.ai Notifications API
+  slug: vast-ai-notifications-api
+artifact_total: 50
 collections:
 - collection_type: open
   name: Vast.ai Accounts API
@@ -144,6 +153,102 @@ collections:
   name: Vast.ai API
   slug: open-vast-ai
 common:
+- group: design
+  href: https://artifacts.apis.io/vast-ai/rules/vast-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vast-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vast-ai/json-ld/vast-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/vast-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/vast-ai/vocabulary/vast-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/vast-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/vast-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/vast-ai/data-model/vast-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/vast-ai-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/vast-ai/cli/vast-ai-cli.yml
+  title: ''
+  type: CLI
+  url: cli/vast-ai-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://vast.ai/compliance
+- group: design
+  href: https://artifacts.apis.io/vast-ai/errors/vast-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/vast-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/vast-ai/conformance/vast-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/vast-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/vast-ai/llms/vast-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/vast-ai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/vast-ai/a2a/vast-ai-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/vast-ai-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/vast-ai/mcp/vast-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/vast-ai-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/vast-ai/well-known/vast-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/vast-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/vast-ai/hosts/vast-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vast-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/vast-ai/integrations/vast-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/vast-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/vast-ai/vendors/vast-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vast-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/vast-ai/packages/vast-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/vast-ai-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.vast.ai/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.vast.ai/guides/get-started/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.vast.ai/api-reference/introduction
 - group: operate
   href: https://artifacts.apis.io/vast-ai/rate-limits/vast-ai-rate-limits.yml
   title: ''
@@ -161,7 +266,7 @@ common:
   url: plans/vast-ai-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/vast-ai/capabilities/vast-ai-capability-edges.yml
-  title: ''
+  title: Vast.ai Business Capability Map
   type: CapabilityMap
   url: capabilities/vast-ai-capability-edges.yml
 - group: agent
@@ -237,15 +342,15 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/vast-ai
 - group: build
-  title: ''
+  title: vastai CLI
   type: CLI
   url: https://github.com/vast-ai/vast-cli
 - group: build
-  title: ''
+  title: Vast.ai Python SDK
   type: SDKs
   url: https://github.com/vast-ai/vast-sdk
 - group: build
-  title: ''
+  title: Vast.ai Base Image
   type: Examples
   url: https://github.com/vast-ai/base-image
 - group: other
@@ -287,19 +392,19 @@ common:
   type: DataLicense
   url: data-license/vast-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vast-ai/vast-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vast-ai/vast-codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vast-ai/vast-cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://vast.ai/.well-known/agent-skills/index.json
 created: '2026-05-23'
@@ -331,6 +436,30 @@ integrations:
   name: Docker
 - description: Direct SSH access to rented instances for development and orchestration.
   name: SSH
+json_schemas:
+- name: Instance
+  property_count: 36
+  slug: vast-ai-instance
+- name: SimpleBooleanSuccessResponse
+  property_count: 1
+  slug: vast-ai-simple-boolean-success-response
+- name: SuccessResponse
+  property_count: 2
+  slug: vast-ai-success-response
+- name: Template
+  property_count: 3
+  slug: vast-ai-template
+- name: VolumeOffer
+  property_count: 33
+  slug: vast-ai-volume-offer
+- name: Volume
+  property_count: 21
+  slug: vast-ai-volume
+jsonld:
+- class_count: 7
+  name: Vast Ai Context
+  property_count: 73
+  slug: vast-ai-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at docs.vast.ai over HTTP; 3 tools listed.
@@ -340,18 +469,18 @@ modified: '2026-05-23'
 name: Vast.ai
 nav: Providers
 network: true
-overview: 'Vast.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Billing API, Instances API, and 8 more. Tagged areas include Artificial Intelligence, Cloud, Compute, GPU, and Machine Learning.
+overview: 'Vast.ai publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Accounts API, Billing API, Instances API, and 9 more. Tagged areas include Artificial Intelligence, Cloud, Compute, GPU, and Machine Learning.
 
 
-  The Vast.ai catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Vast.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Vast.ai''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 28 more developer resources.'
+  Vast.ai''s developer surface includes CLI, getting-started guide, API reference, authentication, documentation, developer portal, signup flow, and 48 more developer resources.'
 plans:
 - name: Vast.ai Plans Pricing
   plan_count: 3
   slug: vast-ai-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Vast.ai Rate Limits
@@ -364,21 +493,21 @@ rules:
   name: Vast.ai API Rules
   rule_count: 63
   severity_counts:
-    error: 50
+    error: 48
     hint: 0
     info: 1
-    warn: 12
+    warn: 14
   slug: vast-ai-rules
 score:
-  band: strong
-  composite: 56.9
+  band: exemplar
+  composite: 69.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 1.31
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 23.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -386,42 +515,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.29
+    base: 69.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.92
+    uncapped: 69.65
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 55.5
+    artifact_dirs: 43
+    catalog_earned: 79.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.5
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 12.7
   facets:
-    access_clarity: 87.2
-    contract_governance: 13.6
-    contract_quality: 70.1
-    developer_ergonomics: 59.8
-    discoverability: 75.0
-    operational_transparency: 9.5
-  previous_composite: 55.4
+    access_clarity: 93.6
+    contract_governance: 35.6
+    contract_quality: 76.8
+    developer_ergonomics: 73.8
+    discoverability: 90.0
+    operational_transparency: 23.8
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 10
+      marker_coverage: 0.0
+      total: 11
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -438,7 +569,15 @@ security:
 - kind: trust-center
   name: Vast.ai Trust Center
   slug: vast-ai-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA
+skill_count: 3
+skills:
+- name: vast-ai-create-manage-instance
+  slug: vast-ai-create-manage-instance
+- name: vast-ai-create-subaccount
+  slug: vast-ai-create-subaccount
+- name: vast-ai-volumes-rent-and-manage
+  slug: vast-ai-volumes-rent-and-manage
 slug: vast-ai
 tags:
 - Artificial Intelligence

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Remote Model Context Protocol server exposing 74 tools across six categories (plan and operate, build and ship, Company Brain, audience growth, sell and support, run the company) — the same tools Resu
@@ -261,7 +265,7 @@ plans:
 - name: Result Price Estimates
   plan_count: 0
   slug: result-price-estimates
-random_paper: 27
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: Result Rate Limits
@@ -273,18 +277,18 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 42.4
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.7
+      contribution: 0.81
       facet: regulatory
       mean: 19.5
-      score: 24.2
+      score: 24.9
       weight: 0.15
     base: 41.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.4
+    uncapped: 42.5
   coverage:
     artifact_dirs: 32
     catalog_earned: 63.0
@@ -300,7 +304,7 @@ score:
     developer_ergonomics: 76.7
     discoverability: 80.0
     operational_transparency: 26.2
-  previous_composite: 42.3
+  previous_composite: 42.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -309,9 +313,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

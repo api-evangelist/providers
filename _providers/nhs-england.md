@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -55,6 +59,9 @@ agentic_access:
   summary_line: 69 operations · 30 acting
 api_count: 8
 apis:
+- description: NHS Notify service for sending notifications to patients via email, SMS, or letters.
+  name: NHS Notify Supplier API
+  slug: nhs-notify-supplier-api
 - description: National electronic database of NHS patient demographic details - name, address, date of birth, related people, registered GP, nominated pharmacy and NHS number - exposed as an HL7 FHIR R4 API. Produc
   name: Personal Demographics Service (PDS) - FHIR API
   slug: nhs-personal-demographics-service-fhir
@@ -189,7 +196,7 @@ apis:
   description: The Metadata API from NHS England, for metadata.
   name: NHS England Metadata API
   slug: nhs-england-metadata-api
-artifact_total: 56
+artifact_total: 57
 asyncapis:
 - description: ''
   name: Nhs England Webhooks
@@ -227,7 +234,7 @@ common:
   url: vendors/nhs-england-vendors.yml
 - group: other
   href: https://artifacts.apis.io/nhs-england/capabilities/nhs-england-capability-edges.yml
-  title: ''
+  title: NHS England Business Capability Map
   type: CapabilityMap
   url: capabilities/nhs-england-capability-edges.yml
 - group: other
@@ -464,14 +471,14 @@ modified: '2026-07-24'
 name: NHS England
 nav: Providers
 network: true
-overview: 'NHS England publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Booking API, Callbacks API, Channels API, and 26 more. Tagged areas include Healthcare, United Kingdom, National Health System, FHIR, and HL7.
+overview: 'NHS England publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Booking API, Callbacks API, Channels API, and 27 more. Tagged areas include Healthcare, United Kingdom, National Health System, FHIR, and HL7.
 
 
   The NHS England catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   NHS England''s developer surface includes authentication, API reference, support, sandbox, documentation, getting-started guide, engineering blog, and 38 more developer resources.'
-random_paper: 11
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -492,14 +499,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.8
+  composite: 49.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.52
+      contribution: 3.94
       facet: regulatory
       mean: 12.1
-      score: 42.2
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -509,7 +516,7 @@ score:
       weight: 0.1
     base: 46.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.82
+    uncapped: 49.25
   coverage:
     artifact_dirs: 33
     catalog_earned: 60.8
@@ -517,7 +524,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: -0.5
   facets:
     access_clarity: 0.0
     contract_governance: 35.6
@@ -533,7 +540,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 47.3
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -549,9 +556,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 42.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

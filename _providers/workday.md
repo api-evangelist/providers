@@ -13,7 +13,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
@@ -30,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: documented
+    rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-12-12'
+  score: 36.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -762,7 +765,7 @@ arazzos:
 - description: Discover a WQL data source and its fields, then execute a WQL query against it.
   name: Workday WQL Discover and Query
   slug: workday-wql-discover-and-query-workflow
-artifact_total: 737
+artifact_total: 744
 collections:
 - collection_type: postman
   name: Workday Absence Management API
@@ -993,6 +996,75 @@ collections:
   name: Workday WQL API
   slug: open-wql
 common:
+- group: build
+  href: https://artifacts.apis.io/workday/cli/workday-cli.yml
+  title: ''
+  type: CLI
+  url: cli/workday-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/workday/rate-limits/workday-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/workday-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/workday/rules/workday-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday/rules/workday-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday/rules/workday-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday/json-ld/workday-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/workday-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/workday/vocabulary/workday-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/workday-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/workday/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/workday/lifecycle/workday-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/workday-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/workday/hosts/workday-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/workday-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/workday/integrations/workday-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/workday-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/workday/vendors/workday-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/workday-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/workday/packages/workday-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/workday-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://signin.resourcecenter.workday.com/login/login.htm?fromURI=%2Fapp%2Fworkdayciam_workdaycommunity_1%2Fexk1lccolxpyQ8feC4x7%2Fsso%2Fsaml%3FSAMLRequest%3DfVJNb%252BIwEL3zKyrfiZMAaWoBUha2LRIFttA97AU5ztBaje3U4xT492uSfmxXKiMfPON5z%252FOePUSuyopltXvS9%252FBSA7rOhY%252BDKjWy5nBEaquZ4SiRaa4AmRNsnd3NWRyErLLGGWFK8h%252FsPIojgnXS6BY2m47IcvFzvryZLbYiTy8hT9L%252B1UCEvTAvYjHgOU9EwYtdClciTnuDXU%252B00N9g0fOMiKclnZYNsYaZRse18%252FUwTrpR7NcmTFg%252FZb3kTwuderFSc9fAn5yrkFGK8lFLHVhAU1sBArQDG%252ByNfS74MRBGUV5V9C0Xkqvt%252B94oVWvpjtuIwuE5KoV35VAdf6U7mPQPlxTR0JMz7eWrN99%252BSF1I%252FXjerrxtQna72ay6q%252BV605Jk7zZOjMZagV2DfZUCHu7nn4o%252BBvui4jQJ5QLJuGEannLWOGfHZ5FD%252Bm%252FrJ7hiCz%252F3bLoypRTHpn6Ka2MVd9%252FLi4Koqciiu2taGSguy6wo%252FBMg%252BeDJytLsJxa4gxFxtgZyQceddpiv%252F3f8Fw%253D%253D%26RelayState%3Dhttps%253A%252F%252Fcommunity.workday.com%252Ftrust%252Fstatus
 - group: commercial
   href: https://artifacts.apis.io/workday/plans/workday-plans-pricing.yml
   title: ''
@@ -1009,7 +1081,7 @@ common:
   url: https://www.workday.com/
 - group: other
   href: https://artifacts.apis.io/workday/capabilities/workday-capability-edges.yml
-  title: ''
+  title: Workday Business Capability Map
   type: CapabilityMap
   url: capabilities/workday-capability-edges.yml
 - group: agent
@@ -1022,11 +1094,6 @@ common:
   title: ''
   type: Packages
   url: packages/workday-packages.yml
-- group: build
-  href: https://artifacts.apis.io/workday/cli/workday-cli.yml
-  title: ''
-  type: CLI
-  url: cli/workday-cli.yml
 - group: design
   href: https://artifacts.apis.io/workday/components/workday-components.yml
   title: ''
@@ -1079,82 +1146,82 @@ common:
   url: well-known/workday-well-known.yml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-hcm-overlay.yaml
-  title: ''
+  title: Workday HCM enhancements
   type: Overlay
   url: overlays/workday-hcm-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-financialManagement-overlay.yaml
-  title: ''
+  title: Workday Financial Management enhancements
   type: Overlay
   url: overlays/workday-financialManagement-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-recruiting-overlay.yaml
-  title: ''
+  title: Workday Recruiting enhancements
   type: Overlay
   url: overlays/workday-recruiting-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-timeTracking-overlay.yaml
-  title: ''
+  title: Workday Time Tracking enhancements
   type: Overlay
   url: overlays/workday-timeTracking-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-benefits-overlay.yaml
-  title: ''
+  title: Workday Benefits enhancements
   type: Overlay
   url: overlays/workday-benefits-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-absenceManagement-overlay.yaml
-  title: ''
+  title: Workday Absence Management enhancements
   type: Overlay
   url: overlays/workday-absenceManagement-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-compensation-overlay.yaml
-  title: ''
+  title: Workday Compensation enhancements
   type: Overlay
   url: overlays/workday-compensation-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-payroll-overlay.yaml
-  title: ''
+  title: Workday Payroll enhancements
   type: Overlay
   url: overlays/workday-payroll-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-person-overlay.yaml
-  title: ''
+  title: Workday Person enhancements
   type: Overlay
   url: overlays/workday-person-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-performanceManagement-overlay.yaml
-  title: ''
+  title: Workday Performance Management enhancements
   type: Overlay
   url: overlays/workday-performanceManagement-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-talent-overlay.yaml
-  title: ''
+  title: Workday Talent enhancements
   type: Overlay
   url: overlays/workday-talent-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-staffing-overlay.yaml
-  title: ''
+  title: Workday Staffing enhancements
   type: Overlay
   url: overlays/workday-staffing-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-common-overlay.yaml
-  title: ''
+  title: Workday Common enhancements
   type: Overlay
   url: overlays/workday-common-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-prismAnalytics-overlay.yaml
-  title: ''
+  title: Workday Prism Analytics enhancements
   type: Overlay
   url: overlays/workday-prismAnalytics-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-raas-overlay.yaml
-  title: ''
+  title: Workday RaaS enhancements
   type: Overlay
   url: overlays/workday-raas-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/workday/overlays/workday-wql-overlay.yaml
-  title: ''
+  title: Workday WQL enhancements
   type: Overlay
   url: overlays/workday-wql-overlay.yaml
 - group: auth
@@ -1183,120 +1250,112 @@ common:
   url: https://www.postman.com/kinlaneapi/workday/overview
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-change-benefits-workflow.yml
-  title: ''
+  title: Workday Change Benefits
   type: Arazzo
   url: arazzo/workday-change-benefits-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-change-worker-job-workflow.yml
-  title: ''
+  title: Workday Change Worker Job
   type: Arazzo
   url: arazzo/workday-change-worker-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-clock-time-event-workflow.yml
-  title: ''
+  title: Workday Clock Time Event
   type: Arazzo
   url: arazzo/workday-clock-time-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-explore-supervisory-org-workflow.yml
-  title: ''
+  title: Workday Explore Supervisory Organization
   type: Arazzo
   url: arazzo/workday-explore-supervisory-org-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-find-worker-detail-workflow.yml
-  title: ''
+  title: Workday Find Worker and Load Detail
   type: Arazzo
   url: arazzo/workday-find-worker-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-give-feedback-badge-workflow.yml
-  title: ''
+  title: Workday Give Feedback Badge
   type: Arazzo
   url: arazzo/workday-give-feedback-badge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-log-time-entry-workflow.yml
-  title: ''
+  title: Workday Log Time Entry
   type: Arazzo
   url: arazzo/workday-log-time-entry-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-person-contact-360-workflow.yml
-  title: ''
+  title: Workday Person Contact 360
   type: Arazzo
   url: arazzo/workday-person-contact-360-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-prism-load-dataset-workflow.yml
-  title: ''
+  title: Workday Prism Load Dataset
   type: Arazzo
   url: arazzo/workday-prism-load-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-request-compensation-change-workflow.yml
-  title: ''
+  title: Workday Request Compensation Change
   type: Arazzo
   url: arazzo/workday-request-compensation-change-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-request-feedback-workflow.yml
-  title: ''
+  title: Workday Request Feedback
   type: Arazzo
   url: arazzo/workday-request-feedback-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-request-leave-of-absence-workflow.yml
-  title: ''
+  title: Workday Request Leave of Absence
   type: Arazzo
   url: arazzo/workday-request-leave-of-absence-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-request-one-time-payment-workflow.yml
-  title: ''
+  title: Workday Request One-Time Payment
   type: Arazzo
   url: arazzo/workday-request-one-time-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-review-expense-reports-workflow.yml
-  title: ''
+  title: Workday Review Expense Reports
   type: Arazzo
   url: arazzo/workday-review-expense-reports-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-review-recruiting-pipeline-workflow.yml
-  title: ''
+  title: Workday Review Recruiting Pipeline
   type: Arazzo
   url: arazzo/workday-review-recruiting-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-review-supplier-spend-workflow.yml
-  title: ''
+  title: Workday Review Supplier Spend
   type: Arazzo
   url: arazzo/workday-review-supplier-spend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-review-talent-profile-workflow.yml
-  title: ''
+  title: Workday Review Talent Profile
   type: Arazzo
   url: arazzo/workday-review-talent-profile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-submit-time-off-workflow.yml
-  title: ''
+  title: Workday Submit Time Off
   type: Arazzo
   url: arazzo/workday-submit-time-off-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-terminate-worker-workflow.yml
-  title: ''
+  title: Workday Terminate Worker
   type: Arazzo
   url: arazzo/workday-terminate-worker-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday/arazzo/workday-wql-discover-and-query-workflow.yml
-  title: ''
+  title: Workday WQL Discover and Query
   type: Arazzo
   url: arazzo/workday-wql-discover-and-query-workflow.yml
 - group: company
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/workday
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://community.workday.com/api-start
 - group: auth
   title: ''
   type: Authentication
   url: https://community.workday.com/sites/default/files/file-hosting/restapi/index.html#authentication
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://community.workday.com/articles/16827
 - group: operate
   title: ''
   type: StatusPage
@@ -1347,7 +1406,7 @@ common:
   url: https://community.workday.com/sites/default/files/file-hosting/productionapi/index.html
 - group: other
   href: https://artifacts.apis.io/workday/soap/workday-wsdl-index.yml
-  title: ''
+  title: Workday SOAP Web Services WSDL index
   type: WSDL
   url: soap/workday-wsdl-index.yml
 - group: design
@@ -1376,11 +1435,11 @@ common:
   type: Attestations
   url: compliance/workday-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/workday/WorkdayDeveloperAgentForClaude
 created: '2024-01-15'
-description: Collection of Workday REST and SOAP APIs for human capital management, financial management, enterprise planning, analytics, and platform extensibility.
+description: Workday provides a comprehensive suite of cloud‑based enterprise applications covering human capital management, financial management, planning, analytics, and platform extensibility. Its APIs enable programmatic access to core HR, payroll, procurement, adaptive planning, and custom extensions, supporting integration across the full Workday ecosystem for large organizations worldwide.
 examples:
 - key_count: 4
   name: Absencemanagement Absence Type Example
@@ -2057,6 +2116,18 @@ features:
   name: Workday Extend
 - description: Expose custom Workday reports as RESTful web services for programmatic data access and integration.
   name: Report-as-a-Service
+- description: Automate new hire onboarding workflows including position assignment, benefits enrollment, and system provisioning.
+  name: Employee Onboarding
+- description: Model headcount scenarios, track open positions, and align workforce supply with business demand.
+  name: Workforce Planning
+- description: Streamline employee expense reporting with automated policy enforcement, approval workflows, and reimbursement.
+  name: Expense Management
+- description: Generate regulatory compliance reports for labor laws, tax requirements, and industry-specific mandates.
+  name: Compliance Reporting
+- description: Conduct structured performance evaluations with goal tracking, feedback collection, and calibration.
+  name: Performance Reviews
+- description: Integrate payroll data with third-party systems for tax filing, benefits administration, and general ledger posting.
+  name: Payroll Integration
 finops:
 - has_sources: true
   method: generated
@@ -2576,6 +2647,9 @@ json_schemas:
 - name: OrganizationAssignment
   property_count: 5
   slug: workday-organizationassignment
+- name: PaySlip
+  property_count: 11
+  slug: workday-pay-slip
 - name: PayGroup
   property_count: 7
   slug: workday-paygroup
@@ -3116,6 +3190,10 @@ jsonld:
   name: Timetracking Context
   property_count: 0
   slug: timeTracking-context
+- class_count: 84
+  name: Workday Context
+  property_count: 269
+  slug: workday-context
 - class_count: 0
   name: Wql Context
   property_count: 0
@@ -3128,15 +3206,15 @@ network: true
 overview: 'Workday publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Absence Types API, Accounting API, Benefit Elections API, and 47 more. Tagged areas include Cloud Computing, Enterprise Software, Financial Management, HCM, and Software-as-a-Service.
 
 
-  The Workday catalog on APIs.io includes 17 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Workday catalog on APIs.io includes 18 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Workday''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, developer console, engineering blog, and 74 more developer resources.'
+  Workday''s developer surface includes CLI, changelog, authentication, documentation, developer console, engineering blog, signup flow, and 85 more developer resources.'
 plans:
 - name: Workday Plans Pricing
   plan_count: 1
   slug: workday-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Workday Rate Limits
@@ -3153,6 +3231,18 @@ rules:
     info: 2
     warn: 4
   slug: workday-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 119
+  extends:
+  - spectral:oas
+  name: Workday API Rules
+  rule_count: 78
+  severity_counts:
+    error: 65
+    hint: 0
+    info: 1
+    warn: 12
+  slug: workday-rules
 - authorship: generated
   effective_rule_count: 58
   extends:
@@ -3172,66 +3262,67 @@ scopes:
   summary_line: 29 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.3
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.17
+      contribution: 3.35
       facet: regulatory
       mean: 18.8
-      score: 33.3
+      score: 41.1
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 54.05
+    base: 59.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.3
+    uncapped: 61.92
   coverage:
-    artifact_dirs: 44
-    catalog_earned: 65.0
+    artifact_dirs: 51
+    catalog_earned: 73.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.0
+    catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 3.6
   facets:
     access_clarity: 46.8
-    contract_governance: 31.8
-    contract_quality: 77.4
-    developer_ergonomics: 51.6
-    discoverability: 62.5
-    operational_transparency: 38.1
+    contract_governance: 45.5
+    contract_quality: 79.6
+    developer_ergonomics: 54.1
+    discoverability: 78.6
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.8
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 46
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/workday/workday-2026-06-20T201559.png
 security:
 - kind: authentication
@@ -3241,11 +3332,21 @@ security:
 - kind: domain-security
   name: Workday Domain Security
   slug: workday-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Workday Trust Center
   slug: workday-trust-center
-  summary_line: SOC 2, ISO 27001, FedRAMP, GDPR
+  summary_line: trust center published
+skill_count: 4
+skills:
+- name: workday-compensation-plan-update
+  slug: workday-compensation-plan-update
+- name: workday-data-change-task-create-and-retrieve
+  slug: workday-data-change-task-create-and-retrieve
+- name: workday-dataset-create-and-retrieve
+  slug: workday-dataset-create-and-retrieve
+- name: workday-file-container-create-and-retrieve
+  slug: workday-file-container-create-and-retrieve
 slug: workday
 tags:
 - Cloud Computing
@@ -3253,18 +3354,5 @@ tags:
 - Financial Management
 - HCM
 - Software-as-a-Service
-use_cases:
-- description: Automate new hire onboarding workflows including position assignment, benefits enrollment, and system provisioning.
-  name: Employee Onboarding
-- description: Model headcount scenarios, track open positions, and align workforce supply with business demand.
-  name: Workforce Planning
-- description: Streamline employee expense reporting with automated policy enforcement, approval workflows, and reimbursement.
-  name: Expense Management
-- description: Generate regulatory compliance reports for labor laws, tax requirements, and industry-specific mandates.
-  name: Compliance Reporting
-- description: Conduct structured performance evaluations with goal tracking, feedback collection, and calibration.
-  name: Performance Reviews
-- description: Integrate payroll data with third-party systems for tax filing, benefits administration, and general ledger posting.
-  name: Payroll Integration
 website: https://www.workday.com/
 ---

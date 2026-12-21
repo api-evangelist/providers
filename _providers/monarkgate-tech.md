@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -139,7 +143,7 @@ overview: 'MONARK publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   MONARK''s developer surface includes sandbox, documentation, and 9 more developer resources.'
-random_paper: 18
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -155,14 +159,14 @@ rules:
   slug: monarkgate-tech-rules
 score:
   band: emerging
-  composite: 24.0
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.59
+      contribution: -1.62
       facet: regulatory
       mean: 15.1
-      score: 4.5
+      score: 4.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -172,7 +176,7 @@ score:
       weight: 0.1
     base: 26.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.96
+    uncapped: 23.93
   coverage:
     artifact_dirs: 13
     catalog_earned: 39.5
@@ -188,7 +192,7 @@ score:
     developer_ergonomics: 22.6
     discoverability: 62.5
     operational_transparency: 4.8
-  previous_composite: 24.1
+  previous_composite: 24.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -204,9 +208,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -215,7 +219,7 @@ security:
 - kind: domain-security
   name: MONARK Domain Security
   slug: monarkgate-tech-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3
 slug: monarkgate-tech
 tags:
 - Artificial Intelligence

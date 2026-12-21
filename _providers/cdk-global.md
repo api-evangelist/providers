@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -252,67 +256,67 @@ common:
   url: https://www.postman.com/kinlaneapi/cdk-global/overview
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-add-service-session-item-workflow.yml
-  title: ''
+  title: CDK Global Add Service Session Item
   type: Arazzo
   url: arazzo/cdk-global-add-service-session-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-book-service-session-workflow.yml
-  title: ''
+  title: CDK Global Book Service Session
   type: Arazzo
   url: arazzo/cdk-global-book-service-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-cancel-appointment-workflow.yml
-  title: ''
+  title: CDK Global Cancel Service Appointment
   type: Arazzo
   url: arazzo/cdk-global-cancel-appointment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-create-data-record-workflow.yml
-  title: ''
+  title: CDK Global Create Data Record
   type: Arazzo
   url: arazzo/cdk-global-create-data-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-inspect-available-slot-workflow.yml
-  title: ''
+  title: CDK Global Inspect Available Slot
   type: Arazzo
   url: arazzo/cdk-global-inspect-available-slot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-parts-availability-check-workflow.yml
-  title: ''
+  title: CDK Global Parts Availability Check
   type: Arazzo
   url: arazzo/cdk-global-parts-availability-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-parts-inventory-lookup-workflow.yml
-  title: ''
+  title: CDK Global Parts Inventory Lookup
   type: Arazzo
   url: arazzo/cdk-global-parts-inventory-lookup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-relay-appointment-event-workflow.yml
-  title: ''
+  title: CDK Global Relay Appointment Event
   type: Arazzo
   url: arazzo/cdk-global-relay-appointment-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-remove-service-session-item-workflow.yml
-  title: ''
+  title: CDK Global Remove Service Session Item
   type: Arazzo
   url: arazzo/cdk-global-remove-service-session-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-reschedule-appointment-workflow.yml
-  title: ''
+  title: CDK Global Reschedule Service Appointment
   type: Arazzo
   url: arazzo/cdk-global-reschedule-appointment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-schedule-service-appointment-workflow.yml
-  title: ''
+  title: CDK Global Schedule Service Appointment
   type: Arazzo
   url: arazzo/cdk-global-schedule-service-appointment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-update-data-record-workflow.yml
-  title: ''
+  title: CDK Global Update Data Record
   type: Arazzo
   url: arazzo/cdk-global-update-data-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cdk-global/arazzo/cdk-global-update-service-session-item-workflow.yml
-  title: ''
+  title: CDK Global Update Service Session Item
   type: Arazzo
   url: arazzo/cdk-global-update-service-session-item-workflow.yml
 - group: company
@@ -516,7 +520,7 @@ plans:
 - name: CDK Global Plans Pricing
   plan_count: 6
   slug: cdk-global-plans-pricing
-random_paper: 24
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: CDK Global Rate Limits
@@ -564,14 +568,14 @@ scopes:
   summary_line: 3 scopes · implicit
 score:
   band: developing
-  composite: 39.8
+  composite: 40.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 1.16
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -581,7 +585,7 @@ score:
       weight: 0.1
     base: 39.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.79
+    uncapped: 40.12
   coverage:
     artifact_dirs: 28
     catalog_earned: 55.0
@@ -597,7 +601,7 @@ score:
     developer_ergonomics: 43.0
     discoverability: 62.5
     operational_transparency: 11.9
-  previous_composite: 39.5
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
     contracts:
@@ -610,9 +614,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

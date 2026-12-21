@@ -4,7 +4,7 @@
   {
    "band": "strong",
    "label": "Strong",
-   "range": "54.3 – 66.4",
+   "range": "54.4 – 66.5",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
    "count": 2,
    "providers": [
@@ -15,7 +15,7 @@
      "type": "API Provider",
      "description": "Backstage is an open-source developer portal platform created by Spotify. It provides a centralized software catalog, software templates (scaffolder), TechDocs, and a plugin ecosystem for building customizable developer portals. Backstage helps organizations manage their software ecosystem by cataloging services, APIs, resources, and infrastructure, and provides tooling for creating new projects from templates.",
      "screenshot": "https://artifacts.apis.io/backstage/screenshots/backstage-2026-06-20T172918.png",
-     "score": 60.6,
+     "score": 60.5,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -26,13 +26,13 @@
       "developer_ergonomics": 87.2,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 32.4,
+      "score": 31.7,
       "matched_via": "fallback"
      },
      "agent_score": 58.4,
@@ -65,7 +65,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 1
     },
@@ -76,7 +80,7 @@
      "type": "API Provider",
      "description": "Cloud Native Buildpacks (CNB) is a CNCF Graduated project (graduated 2026-07-17) that transforms application source code into OCI images that can run on any cloud. The v3 specification — Buildpack API 0.12, Platform API 0.15, and Distribution API 0.3 — defines a modular, vendor-neutral contract between buildpacks, builders, lifecycles, and platforms. CNB consolidates a decade of production experience from Heroku and Pivotal/Cloud Foundry and provides the reference lifecycle (buildpacksio/lifecycle), the `pack` CLI, language bindings (libcnb in Go/Rust/.NET), the Kubernetes-native `kpack` platform, the public community registry at registry.buildpacks.io, and an open RFC-driven governance model.",
      "screenshot": "https://artifacts.apis.io/buildpacks-io/screenshots/buildpacks-io-2026-06-20T173753.png",
-     "score": 54.7,
+     "score": 54.8,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -87,13 +91,13 @@
       "developer_ergonomics": 73.8,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 31.4,
+      "score": 31.9,
       "matched_via": "fallback"
      },
      "agent_score": 34.3,
@@ -126,7 +130,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 2
     }
@@ -136,7 +144,7 @@
   {
    "band": "developing",
    "label": "Developing",
-   "range": "39.3 – 54.2",
+   "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
    "count": 18,
    "providers": [
@@ -147,7 +155,7 @@
      "type": "API Provider",
      "description": "Crossplane is a graduated CNCF open-source Kubernetes add-on that transforms a cluster into a universal control plane for cloud infrastructure, services, and applications. Crossplane introduces custom resources including CompositeResourceDefinitions (XRDs), Compositions, Claims, Providers, ProviderConfigs, Configurations, Functions, and EnvironmentConfigs, allowing platform teams to author self-service platform APIs that compose managed resources across AWS, GCP, Azure, and other providers using Kubernetes-style declarative configuration.",
      "screenshot": "https://artifacts.apis.io/crossplane/screenshots/crossplane-2026-08-17T082555.png",
-     "score": 53.1,
+     "score": 52.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -158,17 +166,17 @@
       "developer_ergonomics": 60.9,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 18.0,
       "matched_via": "fallback"
      },
-     "agent_score": 28.3,
-     "agent_band": "agent-aware",
+     "agent_score": 29.2,
+     "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
@@ -197,7 +205,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "full",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 3
     },
@@ -208,7 +220,7 @@
      "type": "API Provider",
      "description": "Artifact Hub is a CNCF incubating web-based application that enables finding, installing, and publishing cloud-native packages. Built primarily in TypeScript and Go, it addresses fragmentation in the cloud-native ecosystem by providing a single discovery experience for consumers. It supports 27+ artifact types including Helm charts, OPA policies, Falco rules, OLM operators, Tinkerbell actions, kubectl plugins, Tekton tasks, KEDA scalers, CoreDNS plugins, and more. Artifact Hub provides a searchable catalog with versioning, security reports via Trivy and Snyk, changelog tracking, and webhook notification support. Licensed under Apache 2.0 and governed by the CNCF.",
      "screenshot": "https://artifacts.apis.io/artifact-hub/screenshots/artifact-hub-2026-06-20T172443.png",
-     "score": 51.4,
+     "score": 51.6,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -219,13 +231,13 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 31.4,
+      "score": 33.0,
       "matched_via": "fallback"
      },
      "agent_score": 29.4,
@@ -258,7 +270,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 4
     },
@@ -269,7 +285,7 @@
      "type": "API Provider",
      "description": "Cloud Native Buildpacks (CNBs) transform application source code into OCI-compliant container images that can run on any cloud, without requiring Dockerfiles. Initiated by Pivotal and Heroku in January 2018, CNB joined the CNCF as a Sandbox project in October 2018 and GRADUATED on 11 August 2026, the foundation's highest maturity tier. It is licensed Apache-2.0. CNB is primarily a specification project: three independently versioned contracts — Buildpack API 0.12, Platform API 0.15 and Distribution API 0.3 — plus reference implementations (the pack CLI and the lifecycle). It centralizes container expertise through composable buildpacks, enables layer rebasing for efficient OS updates, and generates Software Bills of Materials in CycloneDX, SPDX and Syft formats. The pack CLI, the kpack Kubernetes operator and the public Buildpack Registry API are the primary integration points.",
      "screenshot": "https://artifacts.apis.io/buildpacks/screenshots/buildpacks-2026-06-20T173752.png",
-     "score": 50.2,
+     "score": 50.3,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -280,13 +296,13 @@
       "developer_ergonomics": 73.8,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 31.4,
+      "score": 31.9,
       "matched_via": "fallback"
      },
      "agent_score": 27.6,
@@ -319,7 +335,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 5
     },
@@ -330,7 +350,7 @@
      "type": "API Provider",
      "description": "AgentGateway is an open-source, AI-native proxy and gateway for routing, observing, and governing traffic to and from AI agents, LLM providers, and MCP servers. Built on the A2A and MCP protocols, it provides a unified gateway for LLM consumption, MCP tool federation, agent-to-agent communication, security, and observability. AgentGateway supports multi-provider LLM routing across OpenAI, Anthropic, Google Gemini, AWS Bedrock, and Azure OpenAI with built-in RBAC, JWT authentication, rate limiting, and OpenTelemetry integration.",
      "screenshot": "https://artifacts.apis.io/agentgateway/screenshots/agentgateway-2026-06-20T170015.png",
-     "score": 50.1,
+     "score": 49.8,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -341,13 +361,13 @@
       "developer_ergonomics": 62.2,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 28.2,
+      "score": 26.7,
       "matched_via": "fallback"
      },
      "agent_score": 26.2,
@@ -380,7 +400,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 6
     },
@@ -391,7 +415,7 @@
      "type": "API Provider",
      "description": "Kubernetes, also known as K8s, is an open source system for automating deployment, scaling, and management of containerized applications. It groups containers that make up an application into logical units for easy management and discovery. Kubernetes builds upon 15 years of experience of running production workloads at Google, combined with best-of-breed ideas and practices from the community.",
      "screenshot": "https://artifacts.apis.io/kubernetes/screenshots/kubernetes-2026-06-20T184206.png",
-     "score": 49.4,
+     "score": 49.7,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -402,13 +426,13 @@
       "developer_ergonomics": 57.0,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 24.6,
       "matched_via": "fallback"
      },
      "agent_score": 33.5,
@@ -441,7 +465,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 7
     },
@@ -452,7 +480,7 @@
      "type": "API Provider",
      "description": "Argo CD is a declarative GitOps continuous-delivery tool for Kubernetes, part of the CNCF Graduated Argo project. The argocd-server component exposes a gRPC and REST API used by the Web UI, the argocd CLI, and CI/CD systems. APIs cover applications, projects, clusters, repositories, accounts, certificates, GPG keys, sessions, settings, and notifications. Argo CD is also a Kubernetes operator that defines first-class CRDs (Application, ApplicationSet, AppProject) — those CRDs are themselves a Kubernetes-native API. Argo CD is open-source under the Apache 2.0 license; commercial offerings are provided by third parties (notably Akuity, founded by the Argo project's creators) rather than the Argo CD project itself.",
      "screenshot": "https://artifacts.apis.io/argocd/screenshots/argocd-2026-06-20T172419.png",
-     "score": 48.4,
+     "score": 48.6,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -463,13 +491,13 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 18.0,
       "matched_via": "fallback"
      },
      "agent_score": 23.4,
@@ -502,7 +530,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 8
     },
@@ -524,13 +556,13 @@
       "developer_ergonomics": 46.5,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 16.9,
       "matched_via": "fallback"
      },
      "agent_score": 27.1,
@@ -563,7 +595,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 9
     },
@@ -574,7 +610,7 @@
      "type": "API Provider",
      "description": "Argo is a collection of open-source Kubernetes-native tools for workflows, events, CI/CD, and progressive delivery. The project includes Argo Workflows (container-native workflow engine), Argo CD (declarative GitOps continuous delivery), Argo Events (event-driven automation framework), and Argo Rollouts (progressive delivery with canary and blue-green strategies). Argo is a CNCF graduated project governed by the Linux Foundation.",
      "screenshot": "https://artifacts.apis.io/argo/screenshots/argo-2026-06-20T172416.png",
-     "score": 46.8,
+     "score": 47.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -585,13 +621,13 @@
       "developer_ergonomics": 46.5,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 18.0,
       "matched_via": "fallback"
      },
      "agent_score": 23.8,
@@ -624,9 +660,78 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 10
+    },
+    {
+     "name": "Prometheus",
+     "slug": "prometheus-io",
+     "url": "https://providers.apis.io/providers/prometheus-io/",
+     "type": "API Provider",
+     "description": "Prometheus is a Cloud Native Computing Foundation graduated open source systems monitoring and alerting toolkit. A Prometheus server scrapes metrics over HTTP from instrumented targets, stores them in an embedded time series database, and lets operators query, alert, and aggregate them with the PromQL query language. The project pairs the Prometheus server with Alertmanager for alert routing and silencing, official client libraries for Go, Java, Python, Ruby, and Rust, and a large ecosystem of exporters (node, blackbox, snmp, statsd, jmx, mysqld, cloudwatch, consul, graphite, memcached, pushgateway, etc.) for pulling metrics out of existing systems. Prometheus also drives the OpenMetrics exposition format and an experimental Remote Write 2.0 protocol for shipping samples to long-term storage backends.",
+     "screenshot": "https://artifacts.apis.io/prometheus-io/screenshots/prometheus-io-2026-06-20T192153.png",
+     "score": 46.7,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 63.6,
+      "contract_governance": 31.8,
+      "operational_transparency": 28.6,
+      "developer_ergonomics": 71.4,
+      "access_clarity": 14.9
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 21.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 27.2,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": false,
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 11
     },
     {
      "name": "Argo Workflows",
@@ -635,7 +740,7 @@
      "type": "API Provider",
      "description": "Argo Workflows is an open-source, container-native workflow engine for orchestrating parallel jobs on Kubernetes. It is a CNCF graduated project that allows you to define workflows where each step is a container, model multi-step workflows as sequences of tasks or DAGs, and run compute-intensive jobs for machine learning, data processing, and CI/CD pipelines natively on Kubernetes. Governed by the Linux Foundation and the CNCF.",
      "screenshot": "https://artifacts.apis.io/argo-workflows/screenshots/argo-workflows-2026-06-20T172418.png",
-     "score": 46.2,
+     "score": 46.4,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -646,13 +751,13 @@
       "developer_ergonomics": 53.5,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 15.5,
+      "score": 16.7,
       "matched_via": "fallback"
      },
      "agent_score": 21.9,
@@ -685,68 +790,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
-     },
-     "rank": 11
-    },
-    {
-     "name": "Prometheus",
-     "slug": "prometheus-io",
-     "url": "https://providers.apis.io/providers/prometheus-io/",
-     "type": "API Provider",
-     "description": "Prometheus is a Cloud Native Computing Foundation graduated open source systems monitoring and alerting toolkit. A Prometheus server scrapes metrics over HTTP from instrumented targets, stores them in an embedded time series database, and lets operators query, alert, and aggregate them with the PromQL query language. The project pairs the Prometheus server with Alertmanager for alert routing and silencing, official client libraries for Go, Java, Python, Ruby, and Rust, and a large ecosystem of exporters (node, blackbox, snmp, statsd, jmx, mysqld, cloudwatch, consul, graphite, memcached, pushgateway, etc.) for pulling metrics out of existing systems. Prometheus also drives the OpenMetrics exposition format and an experimental Remote Write 2.0 protocol for shipping samples to long-term storage backends.",
-     "screenshot": "https://artifacts.apis.io/prometheus-io/screenshots/prometheus-io-2026-06-20T192153.png",
-     "score": 45.6,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 63.6,
-      "contract_governance": 31.8,
-      "operational_transparency": 28.6,
-      "developer_ergonomics": 66.9,
-      "access_clarity": 14.9
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 20.6,
-      "matched_via": "fallback"
-     },
-     "agent_score": 26.3,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": "documented",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": false,
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 12
     },
@@ -768,13 +816,13 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 16.9,
       "matched_via": "fallback"
      },
      "agent_score": 24.3,
@@ -807,7 +855,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 13
     },
@@ -818,7 +870,7 @@
      "type": "API Provider",
      "description": "Envoy Gateway is a CNCF project that manages Envoy Proxy as a standalone or Kubernetes-based application gateway. It implements the Kubernetes Gateway API and extends it with its own API group, gateway.envoyproxy.io, whose eight Custom Resource Definitions cover infrastructure shape, client and backend traffic behaviour, security policy, extensibility and direct xDS patching. There is no REST API and no hosted endpoint: the machine-readable contract is the CRD structural schemas plus two first-party gRPC services — an extension server hook and a remote infrastructure provider — that Envoy Gateway calls out to. Apache-2.0 licensed and free, with a published compatibility matrix giving every release a dated end of life, and Gateway API v1.6.1 core and extended conformance certified by report in the standard body's own repository.",
      "screenshot": "https://artifacts.apis.io/envoy-gateway/screenshots/envoy-gateway-2026-06-20T180742.png",
-     "score": 43.8,
+     "score": 43.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -829,13 +881,13 @@
       "developer_ergonomics": 76.7,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 23.5,
       "matched_via": "fallback"
      },
      "agent_score": 21.4,
@@ -868,7 +920,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 14
     },
@@ -879,7 +935,7 @@
      "type": "API Provider",
      "description": "HAMi (Heterogeneous AI Computing Virtualization Middleware) is a CNCF incubating open-source project that brings device sharing, memory and core isolation, and topology-aware scheduling to heterogeneous AI accelerators on Kubernetes. It lets several containers share one physical GPU or NPU with hard memory limits and enforced compute quotas, across NVIDIA, Huawei Ascend, Cambricon MLU, Hygon DCU, Enflame GCU, Iluvatar, Moore Threads, MetaX, Kunlunxin and Vastai devices. HAMi ships a scheduler, a device plugin, an in-container enforcement library (HAMi-core/libvgpu), a DRA driver, and HAMi WebUI — an observability dashboard whose backend exposes a gRPC and grpc-gateway REST API over cluster GPU, node, workload and Prometheus-backed monitoring data. The project also publishes a machine-readable discovery surface on its documentation site: an RFC 9727 API catalog, an OpenAPI 3.1 service description, an Agent Skills discovery index, and Content-Signal directives in robots.txt.",
      "screenshot": "https://artifacts.apis.io/hami/screenshots/hami-2026-06-20T182500.png",
-     "score": 43.8,
+     "score": 43.7,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -890,13 +946,13 @@
       "developer_ergonomics": 46.5,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 30.4,
+      "score": 29.8,
       "matched_via": "fallback"
      },
      "agent_score": 32.3,
@@ -929,7 +985,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 15
     },
@@ -940,7 +1000,7 @@
      "type": "API Provider",
      "description": "Rook is a CNCF graduated cloud-native storage orchestrator for Kubernetes, providing the platform, framework, and support for Ceph distributed storage systems to natively integrate with cloud-native environments. It automates the deployment, configuration, provisioning, scaling, upgrading, and monitoring of storage systems through Kubernetes operators and Custom Resource Definitions (CRDs), with primary support for Ceph block storage, shared filesystems, and S3-compatible object storage.",
      "screenshot": "https://artifacts.apis.io/rook/screenshots/rook-2026-06-20T193212.png",
-     "score": 43.4,
+     "score": 43.6,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -951,13 +1011,13 @@
       "developer_ergonomics": 46.5,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 18.0,
       "matched_via": "fallback"
      },
      "agent_score": 24.7,
@@ -990,7 +1050,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 16
     },
@@ -1001,7 +1065,7 @@
      "type": "API Provider",
      "description": "gRPC is a high-performance, open-source universal RPC framework that uses HTTP/2 for transport, Protocol Buffers as the interface description language, and provides features such as authentication, bidirectional streaming and flow control, blocking or nonblocking bindings, and cancellation and timeouts. Originally developed at Google, it is now a CNCF project.",
      "screenshot": "https://artifacts.apis.io/grpc/screenshots/grpc-2026-06-20T182421.png",
-     "score": 42.0,
+     "score": 42.3,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1012,16 +1076,16 @@
       "developer_ergonomics": 53.5,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 14.4,
       "matched_via": "fallback"
      },
-     "agent_score": 21.2,
+     "agent_score": 22.3,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1051,7 +1115,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "full",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 17
     },
@@ -1062,7 +1130,7 @@
      "type": "API Provider",
      "description": "wasmCloud is a CNCF incubating platform for building, managing, and scaling distributed applications using WebAssembly components. It provides a runtime that manages the lifecycle of WebAssembly actors and capability providers, enabling developers to write portable business logic that connects to infrastructure capabilities like HTTP servers, messaging, key-value stores, and databases through a declarative linking model based on WebAssembly Interface Types (WIT).",
      "screenshot": "https://artifacts.apis.io/wasmcloud/screenshots/wasmcloud-2026-06-20T201238.png",
-     "score": 41.5,
+     "score": 41.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1073,13 +1141,13 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 13.5,
       "matched_via": "fallback"
      },
      "agent_score": 14.9,
@@ -1112,7 +1180,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 18
     },
@@ -1123,7 +1195,7 @@
      "type": "API Provider",
      "description": "CoreDNS is a CNCF graduated DNS server written in Go that serves as the default DNS service for Kubernetes clusters. It is flexible and extensible through a plugin architecture, supporting DNS-based service discovery, forwarding, caching, and integration with etcd, Kubernetes, and other backends. CoreDNS can serve as an authoritative DNS server or a recursive resolver, with HTTP plugins exposing health, readiness, and Prometheus metrics endpoints for Kubernetes operations.",
      "screenshot": "https://artifacts.apis.io/coredns/screenshots/coredns-2026-06-20T175025.png",
-     "score": 41.4,
+     "score": 41.5,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1134,13 +1206,13 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 11.3,
       "matched_via": "fallback"
      },
      "agent_score": 23.1,
@@ -1173,7 +1245,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 19
     },
@@ -1195,16 +1271,16 @@
       "developer_ergonomics": 44.2,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 11.3,
       "matched_via": "fallback"
      },
-     "agent_score": 16.8,
+     "agent_score": 17.9,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1234,7 +1310,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "full",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 20
     }
@@ -1244,7 +1324,7 @@
   {
    "band": "thin",
    "label": "Thin",
-   "range": "26.2 – 39.2",
+   "range": "26.4 – 39.3",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
    "count": 15,
    "providers": [
@@ -1266,13 +1346,13 @@
       "developer_ergonomics": 36.0,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 14.7,
+      "score": 15.0,
       "matched_via": "fallback"
      },
      "agent_score": 19.2,
@@ -1305,7 +1385,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 21
     },
@@ -1316,7 +1400,7 @@
      "type": "API Provider",
      "description": "Vitess is a CNCF graduated database clustering system for horizontal scaling of MySQL through generalized sharding. It provides MySQL protocol compatibility, automated resharding, query routing, and connection pooling, making it suitable for running large-scale MySQL deployments on Kubernetes or other container orchestration platforms.",
      "screenshot": "https://artifacts.apis.io/vitess/screenshots/vitess-2026-06-20T201108.png",
-     "score": 37.1,
+     "score": 37.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1327,13 +1411,13 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 13.5,
       "matched_via": "fallback"
      },
      "agent_score": 13.3,
@@ -1366,9 +1450,78 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 22
+    },
+    {
+     "name": "Istio",
+     "slug": "istio",
+     "url": "https://providers.apis.io/providers/istio/",
+     "type": "API Provider",
+     "description": "Istio is an open-source service mesh platform that provides a comprehensive solution for managing, securing, and monitoring microservices in a distributed system. It acts as a middle layer between services, handling communication, routing, and load balancing, as well as providing visibility into the traffic flowing between services. Istio also offers advanced security features such as access control, authentication, and encryption to ensure that communication between services is secure.",
+     "screenshot": "https://artifacts.apis.io/istio/screenshots/istio-2026-06-20T183628.png",
+     "score": 36.4,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 65.6,
+      "contract_governance": 9.8,
+      "operational_transparency": 33.3,
+      "developer_ergonomics": 37.2,
+      "access_clarity": 4.3
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 21.9,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "paginated",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 23
     },
     {
      "name": "Youki",
@@ -1388,8 +1541,8 @@
       "developer_ergonomics": 41.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1427,68 +1580,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
-     },
-     "rank": 23
-    },
-    {
-     "name": "Istio",
-     "slug": "istio",
-     "url": "https://providers.apis.io/providers/istio/",
-     "type": "API Provider",
-     "description": "Istio is an open-source service mesh platform that provides a comprehensive solution for managing, securing, and monitoring microservices in a distributed system. It acts as a middle layer between services, handling communication, routing, and load balancing, as well as providing visibility into the traffic flowing between services. Istio also offers advanced security features such as access control, authentication, and encryption to ensure that communication between services is secure.",
-     "screenshot": "https://artifacts.apis.io/istio/screenshots/istio-2026-06-20T183628.png",
-     "score": 36.2,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 64.3,
-      "contract_quality": 65.6,
-      "contract_governance": 9.8,
-      "operational_transparency": 33.3,
-      "developer_ergonomics": 37.2,
-      "access_clarity": 4.3
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 16.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 21.9,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "paginated",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 24
     },
@@ -1510,13 +1606,13 @@
       "developer_ergonomics": 26.7,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 5.6,
       "matched_via": "fallback"
      },
      "agent_score": 19.2,
@@ -1549,7 +1645,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 25
     },
@@ -1571,8 +1671,8 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1610,7 +1710,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 26
     },
@@ -1621,7 +1725,7 @@
      "type": "API Provider",
      "description": "Akri is a CNCF Sandbox project that exposes heterogeneous leaf devices (such as IP cameras and USB devices) as resources in a Kubernetes cluster. It enables dynamic discovery and utilization of IoT edge devices through protocol-specific Discovery Handlers for ONVIF, OPC UA, and udev, with automatic workload scheduling and high availability.",
      "screenshot": "https://artifacts.apis.io/akri/screenshots/akri-2026-06-20T171456.png",
-     "score": 34.3,
+     "score": 34.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1632,13 +1736,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 11.3,
       "matched_via": "fallback"
      },
      "agent_score": 23.1,
@@ -1671,7 +1775,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 27
     },
@@ -1682,7 +1790,7 @@
      "type": "API Provider",
      "description": "runc is a CLI tool for spawning and running containers on Linux according to the OCI (Open Container Initiative) specification. It is the reference implementation of the OCI runtime specification and is used as the default low-level container runtime by Docker, containerd, Podman, and other container platforms. runc manages container lifecycle operations including creating, starting, pausing, resuming, killing, and deleting containers. It implements the OCI Runtime Specification and exposes a command-line interface that higher-level runtimes use to manage individual container instances. runc also supports checkpoint/restore via CRIU, rootless containers (no root privileges needed via user namespaces), cgroup v2, seccomp syscall filtering, AppArmor, SELinux, and Intel Memory Protection Extensions. The current stable release line is 1.3.x (runc 1.5.0 expected late April 2026).",
      "screenshot": "https://artifacts.apis.io/runc/screenshots/runc-2026-06-20T193250.png",
-     "score": 34.2,
+     "score": 34.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1693,13 +1801,13 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 11.3,
       "matched_via": "fallback"
      },
      "agent_score": 1.8,
@@ -1732,7 +1840,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 28
     },
@@ -1741,9 +1853,9 @@
      "slug": "perses",
      "url": "https://providers.apis.io/providers/perses/",
      "type": "API Provider",
-     "description": "Perses is an open-source monitoring and dashboarding tool designed as a modern alternative for visualizing time-series data with a focus on performance, extensibility, and GitOps. Perses exposes a REST API for managing dashboards, datasources, ephemeral dashboards, projects, roles, role bindings, secrets, users, variables, plugins, validation, and migrations. It is a CNCF sandbox project.",
+     "description": "Perses is an open-source monitoring and dashboarding tool designed as a modern alternative for visualizing time-series data with a focus on performance, extensibility, and GitOps. It is a CNCF sandbox project that provides a flexible, cloud‑native dashboarding platform supporting Prometheus, Loki, Tempo, and Pyroscope data sources. Perses exposes a comprehensive REST API for managing dashboards, datasources, projects, roles, role bindings, secrets, users, variables, plugins, validation, and migrations, enabling GitOps‑style configuration and automation across observability workloads.",
      "screenshot": "https://artifacts.apis.io/perses/screenshots/perses-2026-06-20T191616.png",
-     "score": 33.3,
+     "score": 33.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1751,19 +1863,19 @@
       "contract_quality": 54.7,
       "contract_governance": 22.0,
       "operational_transparency": 11.9,
-      "developer_ergonomics": 48.8,
+      "developer_ergonomics": 50.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 10.2,
       "matched_via": "fallback"
      },
-     "agent_score": 19.3,
+     "agent_score": 19.6,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1776,7 +1888,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "derived",
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -1793,7 +1905,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 29
     },
@@ -1804,7 +1920,7 @@
      "type": "API Provider",
      "description": "BFE (Beyond Front End) is an open-source layer 7 load balancer developed by Baidu, providing advanced traffic routing, forwarding, and load balancing capabilities with support for HTTP, HTTPS, HTTP/2, WebSocket, TLS, and gRPC. BFE is a CNCF sandbox project licensed under Apache 2.0.",
      "screenshot": "https://artifacts.apis.io/bfe/screenshots/bfe-2026-06-20T173215.png",
-     "score": 30.9,
+     "score": 30.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1815,13 +1931,13 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 10.2,
       "matched_via": "fallback"
      },
      "agent_score": 24.0,
@@ -1854,70 +1970,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 30
-    },
-    {
-     "name": "WasmEdge",
-     "slug": "wasmedge",
-     "url": "https://providers.apis.io/providers/wasmedge/",
-     "type": "API Provider",
-     "description": "WasmEdge is a lightweight, high-performance, and extensible WebAssembly runtime for cloud native, edge, and decentralized applications. It powers serverless apps, embedded functions, microservices, smart contracts, and IoT devices. WasmEdge is a CNCF sandbox project providing an LLVM-based AoT compiler for maximum performance, and supporting WASI extensions for non-blocking networking, database access, and AI inference via TensorFlow, PyTorch, and OpenVINO.",
-     "screenshot": "https://artifacts.apis.io/wasmedge/screenshots/wasmedge-2026-06-20T201238.png",
-     "score": 30.5,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 62.5,
-      "contract_quality": 17.5,
-      "contract_governance": 23.5,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 14.0,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 10.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.6,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 31
     },
     {
      "name": "Meshery",
@@ -1926,7 +1985,7 @@
      "type": "API Provider",
      "description": "Meshery is the cloud native manager for Kubernetes and cloud native infrastructure. It is an extensible, self-service engineering platform that enables collaborative design, lifecycle and performance management of cloud native applications and infrastructure. Meshery exposes REST and GraphQL APIs for automating multi-cluster operations, design management, performance profiling, and integration with hundreds of CNCF and ecosystem projects.",
      "screenshot": "https://artifacts.apis.io/meshery/screenshots/meshery-2026-06-20T185229.png",
-     "score": 30.4,
+     "score": 30.6,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1937,13 +1996,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 13.7,
+      "score": 15.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1976,7 +2035,76 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 31
+    },
+    {
+     "name": "WasmEdge",
+     "slug": "wasmedge",
+     "url": "https://providers.apis.io/providers/wasmedge/",
+     "type": "API Provider",
+     "description": "WasmEdge is a lightweight, high-performance, and extensible WebAssembly runtime for cloud native, edge, and decentralized applications. It powers serverless apps, embedded functions, microservices, smart contracts, and IoT devices. WasmEdge is a CNCF sandbox project providing an LLVM-based AoT compiler for maximum performance, and supporting WASI extensions for non-blocking networking, database access, and AI inference via TensorFlow, PyTorch, and OpenVINO.",
+     "screenshot": "https://artifacts.apis.io/wasmedge/screenshots/wasmedge-2026-06-20T201238.png",
+     "score": 30.5,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 62.5,
+      "contract_quality": 17.5,
+      "contract_governance": 23.5,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 14.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 11.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.6,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 32
     },
@@ -1987,24 +2115,24 @@
      "type": "API Provider",
      "description": "Kubescape is an open-source (Apache 2.0) Kubernetes security platform and CNCF incubating project, originally contributed by ARMO. It provides risk analysis, security and compliance posture scanning, misconfiguration detection, image and runtime vulnerability scanning, and eBPF-based runtime threat detection across the IDE, CI/CD pipelines, and live clusters. The core Kubescape is a CLI and an in-cluster Operator whose components expose OpenAPI/Swagger-documented HTTP APIs in-cluster (there is no single hosted public REST endpoint for the open-source tool). ARMO Platform is the commercial multi-cluster, multi-cloud SaaS built on Kubescape and exposes a documented hosted Customer API (base https://api.armosec.io) for posture, compliance, vulnerabilities, runtime incidents, attack paths, network policies, and registry/repository scanning, authenticated with an X-API-KEY access key.",
      "screenshot": "https://artifacts.apis.io/kubescape/screenshots/kubescape-2026-07-25T224314.png",
-     "score": 28.3,
+     "score": 28.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 73.2,
-      "contract_quality": 52.3,
+      "contract_quality": 52.8,
       "contract_governance": 13.6,
       "operational_transparency": 11.9,
       "developer_ergonomics": 27.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 5.6,
       "matched_via": "fallback"
      },
      "agent_score": 26.7,
@@ -2037,7 +2165,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 33
     },
@@ -2059,8 +2191,8 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2098,7 +2230,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 34
     },
@@ -2109,7 +2245,7 @@
      "type": "API Provider",
      "description": "Vineyard (v6d) is an in-memory immutable data manager developed under CNCF TAG-Storage. It provides efficient zero-copy data sharing across distributed systems for big data analytics, machine learning, and data-intensive workflows. Vineyard enables seamless object sharing between computation engines through a metadata-payload separation architecture, supporting Python, C++, Rust, and Go clients. The Vineyard Operator provides Kubernetes-native deployment with CRDs for managing clusters, sidecars, backups, and data operations.",
      "screenshot": "https://artifacts.apis.io/vineyard/screenshots/vineyard-2026-06-20T201035.png",
-     "score": 27.7,
+     "score": 27.6,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2120,13 +2256,13 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 4.5,
+      "score": 4.3,
       "matched_via": "fallback"
      },
      "agent_score": 19.2,
@@ -2159,7 +2295,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 35
     }
@@ -2168,7 +2308,7 @@
   {
    "band": "emerging",
    "label": "Emerging",
-   "range": "11 – 26.1",
+   "range": "11.2 – 26.3",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
    "count": 12,
    "providers": [
@@ -2179,7 +2319,7 @@
      "type": "API Provider",
      "description": "Flyte is a Kubernetes-native, open-source workflow orchestration platform for machine learning, data, and analytics pipelines. It provides reproducibility, type safety, strong versioning of tasks and workflows, and a multi-tenant control plane with native first-class scheduling on Kubernetes. Flyte is a Cloud Native Computing Foundation (CNCF) incubating project. Beyond the Python and Go SDKs, Flyte exposes a JSON-over-HTTP REST control-plane API (the Flyte Admin API) generated from the flyteidl protocol buffer definitions via gRPC-Gateway, which is used to register and manage projects, tasks, workflows, and launch plans, to create and inspect executions, to receive lifecycle events, and to read and write matchable attribute overrides.",
      "screenshot": "https://artifacts.apis.io/flyte/screenshots/flyte-2026-06-20T181349.png",
-     "score": 25.6,
+     "score": 25.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2190,13 +2330,13 @@
       "developer_ergonomics": 20.2,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.1,
       "matched_via": "fallback"
      },
      "agent_score": 18.9,
@@ -2229,7 +2369,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 36
     },
@@ -2240,7 +2384,7 @@
      "type": "API Provider",
      "description": "Score is an open-source, platform-agnostic workload specification developed under the Cloud Native Computing Foundation (CNCF) Sandbox program. It provides a developer-centric YAML specification that enables teams to define application workloads once and deploy them across multiple container platforms including Docker Compose, Kubernetes, and cloud runtimes without environment-specific configuration drift. The score-spec organization provides reference CLI implementations (score-compose and score-k8s) that translate Score YAML into platform-specific manifests, eliminating YAML bloat and reducing cognitive load for platform engineering teams.",
      "screenshot": "https://artifacts.apis.io/score/screenshots/score-2026-06-20T193541.png",
-     "score": 25.6,
+     "score": 25.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2251,13 +2395,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 11.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -2290,7 +2434,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 37
     },
@@ -2301,7 +2449,7 @@
      "type": "API Provider",
      "description": "TUF (The Update Framework) is a CNCF graduated framework for securing software update systems. It provides a specification for how software repositories should be structured and how clients should verify updates to protect against key compromise, rollback attacks, and mix-and-match attacks. TUF is used by many package managers and update systems including PyPI, Sigstore, and various Linux distributions. The framework defines a four-role metadata structure (root, targets, snapshot, timestamp) with threshold signing and delegation capabilities for scalable trust management.",
      "screenshot": "https://artifacts.apis.io/tuf/screenshots/tuf-2026-06-20T195821.png",
-     "score": 24.6,
+     "score": 24.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2312,13 +2460,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 4.9,
+      "score": 5.7,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -2351,7 +2499,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 38
     },
@@ -2362,7 +2514,7 @@
      "type": "API Provider",
      "description": "An open source CNCF specification and reference implementation for real-time cost monitoring of Kubernetes infrastructure and cloud spending, enabling teams to measure, allocate, and optimize cloud costs across workloads.",
      "screenshot": "https://artifacts.apis.io/opencost/screenshots/opencost-2026-06-20T190924.png",
-     "score": 24.4,
+     "score": 24.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2373,13 +2525,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 4.9,
+      "score": 5.7,
       "matched_via": "fallback"
      },
      "agent_score": 21.3,
@@ -2412,7 +2564,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 39
     },
@@ -2434,13 +2590,13 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 5.6,
       "matched_via": "fallback"
      },
      "agent_score": 1.3,
@@ -2473,7 +2629,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 40
     },
@@ -2495,13 +2655,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 11.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -2534,7 +2694,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 41
     },
@@ -2545,7 +2709,7 @@
      "type": "API Provider",
      "description": "Tekton is a cloud-native CI/CD framework implemented as a set of Kubernetes Custom Resource Definitions and controllers under the tekton.dev API group. Tekton is a CNCF Incubating project. Its primary API surface is Kubernetes-native — Tasks, Pipelines, PipelineRuns, TaskRuns, EventListeners, Triggers, etc. — accessed through the Kubernetes API server (kubectl, client-go, the tkn CLI, and the Tekton Dashboard). Tekton itself is open-source under Apache 2.0; commercial offerings layered on Tekton (Red Hat OpenShift Pipelines, Jenkins X, Google Cloud Build private preview integrations, IBM Cloud Continuous Delivery, Pipelines-as-Code on GitOps platforms) are out of scope of the upstream project.",
      "screenshot": "https://artifacts.apis.io/tekton/screenshots/tekton-2026-06-20T195017.png",
-     "score": 22.4,
+     "score": 22.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2556,13 +2720,13 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 13.9,
@@ -2595,7 +2759,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 42
     },
@@ -2606,7 +2774,7 @@
      "type": "API Provider",
      "description": "Ratify is a CNCF Sandbox open-source verification framework for container images and other supply chain artifacts in Kubernetes environments. It enables policy-driven artifact ratification by coordinating any number of pluggable verifiers (signatures, SBOMs, scan results, attestations) against a given policy, integrating with Kubernetes admission webhooks via the Gatekeeper policy engine. Ratify is developed by the ratify-project GitHub organization (originally a Microsoft open-source project), written in Go, and distributed as a CLI tool, Go library, and Kubernetes admission webhook server. It supports OCI-compliant artifact stores including Azure Container Registry, Amazon ECR, and Docker Hub. Ratify exposes an internal HTTP verification API (v2alpha1) consumed by its webhook server but does not publish a public-facing REST API or OpenAPI specification.",
      "screenshot": "https://artifacts.apis.io/ratify/screenshots/ratify-2026-06-20T192607.png",
-     "score": 19.5,
+     "score": 19.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2617,13 +2785,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 6.7,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2656,7 +2824,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 43
     },
@@ -2667,7 +2839,7 @@
      "type": "API Provider",
      "description": "Telepresence is a Cloud Native Computing Foundation (CNCF) Sandbox open source tool that enables fast local development for Kubernetes and OpenShift microservices. It creates a bidirectional network bridge between a developer's local machine and a remote Kubernetes cluster, allowing services to run locally while connecting to remote dependencies. Originally created by Ambassador Labs, Telepresence lets developers intercept traffic destined for specific cluster workloads and route it to their local environment for testing and debugging.",
      "screenshot": "https://artifacts.apis.io/telepresence/screenshots/telepresence-2026-06-20T195041.png",
-     "score": 19.4,
+     "score": 19.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2678,13 +2850,13 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 11.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2717,70 +2889,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 44
-    },
-    {
-     "name": "Flux CD",
-     "slug": "fluxcd",
-     "url": "https://providers.apis.io/providers/fluxcd/",
-     "type": "API Provider",
-     "description": "Flux is a set of continuous and progressive delivery solutions for Kubernetes that are open and extensible, enabling GitOps-based automation for keeping Kubernetes clusters in sync with sources of configuration like Git repositories.",
-     "screenshot": "https://artifacts.apis.io/fluxcd/screenshots/fluxcd-2026-06-20T181348.png",
-     "score": 15.2,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 21.4,
-      "developer_ergonomics": 29.5,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 11.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 3.8,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": "verified",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 45
     },
     {
      "name": "Merbridge",
@@ -2789,7 +2904,7 @@
      "type": "API Provider",
      "description": "Merbridge is an open source, eBPF-based service mesh acceleration tool that replaces iptables rules with eBPF traffic interception and uses msg_redirect to shorten the datapath between sidecars and services. It is a CNCF Sandbox project and supports Istio, Linkerd2, and Kuma.",
      "screenshot": "https://artifacts.apis.io/merbridge/screenshots/merbridge-2026-06-20T185149.png",
-     "score": 15.2,
+     "score": 15.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2800,13 +2915,13 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -2839,7 +2954,76 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 45
+    },
+    {
+     "name": "Flux CD",
+     "slug": "fluxcd",
+     "url": "https://providers.apis.io/providers/fluxcd/",
+     "type": "API Provider",
+     "description": "Flux is a set of continuous and progressive delivery solutions for Kubernetes that are open and extensible, enabling GitOps-based automation for keeping Kubernetes clusters in sync with sources of configuration like Git repositories.",
+     "screenshot": "https://artifacts.apis.io/fluxcd/screenshots/fluxcd-2026-06-20T181348.png",
+     "score": 15.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 21.4,
+      "developer_ergonomics": 29.5,
+      "access_clarity": 6.4
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 12.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.8,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 46
     },
@@ -2850,7 +3034,7 @@
      "type": "API Provider",
      "description": "Bootc is an open source tool that enables transactional, in-place operating system updates using OCI/Docker container images as the source for OS updates. It applies the container layering model to bootable host systems, using standard OCI containers as a transport and delivery format for base operating system updates. The container image includes a Linux kernel, and when deployed the base userspace runs normally with systemd as PID 1. Bootc is a CNCF Sandbox project with a stable CLI and API.",
      "screenshot": "https://artifacts.apis.io/bootc/screenshots/bootc-2026-06-20T173605.png",
-     "score": 11.7,
+     "score": 11.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2861,13 +3045,13 @@
       "developer_ergonomics": 22.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 6.7,
       "matched_via": "fallback"
      },
      "agent_score": 3.2,
@@ -2900,7 +3084,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 47
     }

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.4
-  scored_at: '2026-12-12'
+  score: 60.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -290,7 +294,7 @@ common:
   type: Authentication
   url: https://www.ktemia.com/docs/api/#authentication
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ktemiaa/ktemia-skills
 created: '2026-11-11'
@@ -331,7 +335,7 @@ plans:
 - name: Ktemia Plans Pricing
   plan_count: 4
   slug: ktemia-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 11
   name: Ktemia Rate Limits
@@ -351,32 +355,32 @@ rules:
   slug: ktemia-rules
 score:
   band: developing
-  composite: 52.3
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.25
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.1
       weight: 0.15
-    base: 49.97
+    base: 50.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.27
+    uncapped: 52.88
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 83.8
     catalog_earned_first_party: 24.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.6
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 33.0
     developer_ergonomics: 66.9
-    discoverability: 86.7
+    discoverability: 93.3
     operational_transparency: 52.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -384,7 +388,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.3
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -400,9 +404,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 59.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Agent-native LinkedIn infrastructure API.
@@ -199,7 +203,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/curviate-com/capabilities/curviate-com-capability-edges.yml
-  title: ''
+  title: curviate-com Business Capability Map
   type: CapabilityMap
   url: capabilities/curviate-com-capability-edges.yml
 - group: commercial
@@ -326,7 +330,7 @@ common:
   type: DataLicense
   url: data-license/curviate-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://curviate.com/.well-known/skills/index.json
 created: '2026-10-30'
@@ -348,27 +352,27 @@ plans:
 - name: curviate-com Plans Pricing
   plan_count: 2
   slug: curviate-com-plans-pricing
-random_paper: 27
+random_paper: 31
 score:
   band: developing
-  composite: 53.8
+  composite: 51.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 51.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.83
+    uncapped: 51.21
   coverage:
     artifact_dirs: 30
     catalog_earned: 40.0
@@ -376,7 +380,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: -2.6
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
@@ -390,7 +394,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.4
+  previous_composite: 53.8
   provenance:
     conformance: first-party
     contracts:
@@ -408,13 +412,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/curviate-com/curviate-com-2026-11-03T125918.png
 security:
 - kind: authentication

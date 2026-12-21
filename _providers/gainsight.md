@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 74
   human_in_the_loop: 0
@@ -1068,7 +1072,7 @@ common:
   url: https://www.gainsight.com/company/leadership/
 - group: other
   href: https://artifacts.apis.io/gainsight/capabilities/gainsight-capability-edges.yml
-  title: ''
+  title: Gainsight Business Capability Map
   type: CapabilityMap
   url: capabilities/gainsight-capability-edges.yml
 - group: company
@@ -1125,7 +1129,7 @@ common:
   type: PrivacyPolicy
   url: https://www.gainsight.com/privacy-policy/
 - group: operate
-  title: ''
+  title: Gainsight Status
   type: StatusPage
   url: https://status.gainsight.com/
 - group: docs
@@ -1188,22 +1192,22 @@ common:
   url: json-schema/gainsight-timeline-activity-schema.json
 - group: agent
   href: https://artifacts.apis.io/gainsight/llms/gainsight-px-llms.txt
-  title: ''
+  title: Gainsight PX REST API llms.txt (harvested verbatim)
   type: LLMsTxt
   url: llms/gainsight-px-llms.txt
 - group: agent
   href: https://artifacts.apis.io/gainsight/llms/gainsight-cc-llms.txt
-  title: ''
+  title: Gainsight CC Developer Portal llms.txt (harvested verbatim)
   type: LLMsTxt
   url: llms/gainsight-cc-llms.txt
 - group: agent
   href: https://artifacts.apis.io/gainsight/well-known/gainsight-well-known.yml
-  title: ''
+  title: Well-known discovery probe
   type: WellKnown
   url: well-known/gainsight-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/gainsight/mcp/gainsight-mcp.yml
-  title: ''
+  title: Gainsight CS MCP Server
   type: MCPServer
   url: mcp/gainsight-mcp.yml
 - group: build
@@ -1218,12 +1222,12 @@ common:
   url: packages/gainsight-packages.yml
 - group: build
   href: https://artifacts.apis.io/gainsight/packages/gainsight-packages.yml
-  title: ''
+  title: First-party Gainsight SDKs
   type: SDKs
   url: packages/gainsight-packages.yml
 - group: build
   href: https://artifacts.apis.io/gainsight/cli/gainsight-cli.yml
-  title: ''
+  title: gs-admin, gsds and hubforge
   type: CLI
   url: cli/gainsight-cli.yml
 - group: design
@@ -1238,7 +1242,7 @@ common:
   url: conformance/gainsight-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/gainsight/security/gainsight-trust-center.yml
-  title: ''
+  title: SOC 2, ISO/IEC 27001, HIPAA, GDPR
   type: Compliance
   url: security/gainsight-trust-center.yml
 - group: design
@@ -1263,7 +1267,7 @@ common:
   url: conventions/gainsight-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/gainsight/changelog/gainsight-changelog.yml
-  title: ''
+  title: Gainsight CC Developer Studio changelog
   type: ChangeLog
   url: changelog/gainsight-changelog.yml
 - group: design
@@ -1273,7 +1277,7 @@ common:
   url: data-model/gainsight-data-model.yml
 - group: design
   href: https://artifacts.apis.io/gainsight/asyncapi/gainsight-cc-webhooks.yml
-  title: ''
+  title: Gainsight CC webhook subscription API
   type: Webhooks
   url: asyncapi/gainsight-cc-webhooks.yml
 - group: agent
@@ -1292,7 +1296,7 @@ common:
   type: Overlay
   url: overlays/gainsight-px-rest-api-overlay.yaml
 - group: auth
-  title: ''
+  title: Gainsight Vulnerability Disclosure Program
   type: Security
   url: https://www.gainsight.com/security/vulnerability-disclosure-program/
 - group: operate
@@ -1334,11 +1338,11 @@ common:
   type: Documentation
   url: https://support.gainsight.com/gainsight_nxt/API_and_Developer_Docs
 - group: start
-  title: ''
+  title: Gainsight CC Developer Portal
   type: DeveloperPortal
   url: https://developer-portal.gainsight.com/
 - group: docs
-  title: ''
+  title: Gainsight CC REST API reference (348 operations)
   type: APIReference
   url: https://developer-portal.gainsight.com/docs/api
 - group: start
@@ -1777,7 +1781,7 @@ plans:
 - name: Gainsight Plans Pricing
   plan_count: 9
   slug: gainsight-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 4
   name: Gainsight Rate Limits
@@ -1813,24 +1817,24 @@ scopes:
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 82.7
+  composite: 79.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.4
+      contribution: 3.6
       facet: regulatory
       mean: 12.1
-      score: 41.4
+      score: 36.1
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
-    base: 73.97
+    base: 73.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.66
+    uncapped: 79.11
   coverage:
     artifact_dirs: 46
     catalog_earned: 86.8
@@ -1838,11 +1842,11 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: -3.6
   facets:
     access_clarity: 85.1
     contract_governance: 35.6
-    contract_quality: 73.3
+    contract_quality: 73.4
     developer_ergonomics: 72.7
     discoverability: 86.7
     operational_transparency: 85.7
@@ -1852,7 +1856,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 82.3
+  previous_composite: 82.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1868,13 +1872,13 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 41.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/gainsight/gainsight-2026-07-25T215357.png
 security:
 - kind: authentication

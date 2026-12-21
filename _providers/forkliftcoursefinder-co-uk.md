@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/forkliftcoursefinder-co-uk/capabilities/forkliftcoursefinder-co-uk-capability-edges.yml
-  title: ''
+  title: Forklift Course Finder Business Capability Map
   type: CapabilityMap
   url: capabilities/forkliftcoursefinder-co-uk-capability-edges.yml
 - group: agent
@@ -146,7 +146,7 @@ overview: 'Forklift Course Finder publishes 1 API contract, indexed on the [APIs
 
 
   Forklift Course Finder''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 18
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 89

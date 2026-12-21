@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 21
   slug: simscale-agentic-access
   summary_line: 21 operations · 10 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.simscale.com
   baseurl_source: declared
@@ -187,7 +191,7 @@ apis:
   description: Create and track workflow runs, operation runs, and method runs.
   name: SimScale Workflow Runner API
   slug: simscale-workflow-runner-api
-artifact_total: 73
+artifact_total: 125
 collections:
 - collection_type: open
   name: SimScale REST Geometry API
@@ -214,6 +218,16 @@ collections:
   name: SimScale REST API
   slug: open-simscale
 common:
+- group: operate
+  href: https://artifacts.apis.io/simscale/changelog/simscale-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/simscale-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/simscale/conventions/simscale-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/simscale-conventions.yml
 - group: commercial
   title: ''
   type: TermsOfService
@@ -371,7 +385,7 @@ common:
   type: Pricing
   url: https://www.simscale.com/pricing/
 created: '2026-05-02'
-description: SimScale is a cloud-based computer-aided engineering (CAE) platform offering computational fluid dynamics (CFD), finite element analysis (FEA), and thermal simulation capabilities. The SimScale REST API enables programmatic project management, geometry upload, mesh generation, simulation setup and execution, and results extraction for engineering automation workflows.
+description: SimScale provides an AI‑native, cloud‑based computer‑aided engineering (CAE) platform delivering computational fluid dynamics (CFD), finite element analysis (FEA), thermal and electromagnetics simulations directly in the browser. Its REST API enables developers to automate project creation, geometry upload, mesh generation, simulation configuration, execution, and results retrieval, supporting integration of advanced engineering analysis into custom workflows and applications.
 examples:
 - key_count: 4
   name: SimScale Create Project Example
@@ -389,15 +403,87 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/simscale.png
 json_schemas:
+- name: AiUserModel
+  property_count: 7
+  slug: simscale-ai-user-model
 - name: Cad.CadFeatureRequest
   property_count: 2
   slug: simscale-cad-cad-feature-request
+- name: Cad.CadQueryRequest
+  property_count: 2
+  slug: simscale-cad-cad-query-request
+- name: CadImportRequest
+  property_count: 5
+  slug: simscale-cad-import-request
+- name: CadImportResponse
+  property_count: 4
+  slug: simscale-cad-import-response
+- name: Cad
+  property_count: 5
+  slug: simscale-cad
+- name: CadState
+  property_count: 5
+  slug: simscale-cad-state
+- name: Collection Links
+  property_count: 5
+  slug: simscale-collection-links
+- name: Collection Meta Data
+  property_count: 1
+  slug: simscale-collection-meta
 - name: ComponentRegistry.ComponentVersionDependencies
   property_count: 6
   slug: simscale-component-registry-component-version-dependencies
 - name: ComponentRegistry.ComponentVersionDependents
   property_count: 6
   slug: simscale-component-registry-component-version-dependents
+- name: CreateAiPredictionRequest
+  property_count: 3
+  slug: simscale-create-ai-prediction-request
+- name: CreateAiPredictionResponse
+  property_count: 5
+  slug: simscale-create-ai-prediction-response
+- name: CreateAsyncAiPredictionResponse
+  property_count: 2
+  slug: simscale-create-async-ai-prediction-response
+- name: CreateExportRequest
+  property_count: 2
+  slug: simscale-create-export-request
+- name: CreateExportResponse
+  property_count: 5
+  slug: simscale-create-export-response
+- name: CreateSavedSelectionRequest
+  property_count: 3
+  slug: simscale-create-saved-selection-request
+- name: CreateSavedSelectionResponse
+  property_count: 2
+  slug: simscale-create-saved-selection-response
+- name: DataId
+  property_count: 0
+  slug: simscale-data-id
+- name: DataRepository.CreateUploadSessionRequest
+  property_count: 3
+  slug: simscale-data-repository-create-upload-session-request
+- name: DataRepository.DataInfo
+  property_count: 13
+  slug: simscale-data-repository-data-info
+- name: DataRepository.DomainSpecificMetadata
+  property_count: 0
+  slug: simscale-data-repository-domain-specific-metadata
+- name: DataRepository.StartUploadSessionAppendRequest
+  property_count: 1
+  slug: simscale-data-repository-start-upload-session-append-request
+- name: DataRepository.UploadSessionAppend
+  property_count: 2
+  slug: simscale-data-repository-upload-session-append
+- name: DownloadOriginalCadResponse
+  property_count: 2
+  slug: simscale-download-original-cad-response
+- name: Event log response
+  property_count: 1
+  slug: simscale-event-log-response
+- name: Folder
+  property_count: 8
+  slug: simscale-folder
 - name: GeometryImportRequest
   property_count: 3
   slug: simscale-geometry-import-request
@@ -407,6 +493,30 @@ json_schemas:
 - name: Geometry
   property_count: 7
   slug: simscale-geometry
+- name: GetAiPredictionResponse
+  property_count: 6
+  slug: simscale-get-ai-prediction-response
+- name: GetAvailableAiModelsResponse
+  property_count: 0
+  slug: simscale-get-available-ai-models-response
+- name: GetExportResponse
+  property_count: 5
+  slug: simscale-get-export-response
+- name: Material.CreateMaterialGroupRequest
+  property_count: 3
+  slug: simscale-material-create-material-group-request
+- name: Material.CreateMaterialRequest
+  property_count: 3
+  slug: simscale-material-create-material-request
+- name: Material.CreateNestedMaterialGroupRequest
+  property_count: 2
+  slug: simscale-material-create-nested-material-group-request
+- name: Material.MaterialGroupResponse
+  property_count: 7
+  slug: simscale-material-material-group-response
+- name: Material.MaterialResponse
+  property_count: 7
+  slug: simscale-material-material-response
 - name: MeshOperationInput
   property_count: 4
   slug: simscale-mesh-operation-input
@@ -416,12 +526,27 @@ json_schemas:
 - name: MeshOperation
   property_count: 7
   slug: simscale-mesh-operation
+- name: Mesh
+  property_count: 5
+  slug: simscale-mesh
+- name: MoveContentRequest
+  property_count: 2
+  slug: simscale-move-content-request
+- name: Permissions
+  property_count: 1
+  slug: simscale-permissions
+- name: Postprocessing.StateResponse
+  property_count: 5
+  slug: simscale-postprocessing-state-response
 - name: ProjectInput
   property_count: 3
   slug: simscale-project-input
 - name: ProjectList
   property_count: 2
   slug: simscale-project-list
+- name: ProjectPermissions
+  property_count: 14
+  slug: simscale-project-permissions
 - name: SimScale Project
   property_count: 8
   slug: simscale-project
@@ -443,12 +568,57 @@ json_schemas:
 - name: SimScale Simulation
   property_count: 7
   slug: simscale-simulation
+- name: SpacePermissions
+  property_count: 8
+  slug: simscale-space-permissions
+- name: Space
+  property_count: 8
+  slug: simscale-space
+- name: Spaces
+  property_count: 2
+  slug: simscale-spaces
 - name: StorageLocation
   property_count: 2
   slug: simscale-storage-location
+- name: TableImportRequest
+  property_count: 1
+  slug: simscale-table-import-request
+- name: TableImportResponse
+  property_count: 1
+  slug: simscale-table-import-response
+- name: User
+  property_count: 4
+  slug: simscale-user
+- name: UserSignupRequest
+  property_count: 5
+  slug: simscale-user-signup-request
+- name: UserSignupResponse
+  property_count: 2
+  slug: simscale-user-signup-response
+- name: WindRoseResponse
+  property_count: 1
+  slug: simscale-wind-rose-response
+- name: WorkflowRepository.CreateWorkflowRequest
+  property_count: 7
+  slug: simscale-workflow-repository-create-workflow-request
+- name: WorkflowRepository.ReadWorkflowResponse
+  property_count: 14
+  slug: simscale-workflow-repository-read-workflow-response
+- name: WorkflowRepository.UpdateWorkflowRequest
+  property_count: 6
+  slug: simscale-workflow-repository-update-workflow-request
+- name: WorkflowRepository.WorkflowOverview
+  property_count: 11
+  slug: simscale-workflow-repository-workflow-overview
+- name: WorkflowRepository.WorkflowVersionOverview
+  property_count: 10
+  slug: simscale-workflow-repository-workflow-version-overview
 - name: WorkflowRunner.OperationRun
   property_count: 14
   slug: simscale-workflow-runner-operation-run
+- name: WorkflowVersionId
+  property_count: 0
+  slug: simscale-workflow-version-id
 - name: Workflows.SchemaDefinition
   property_count: 20
   slug: simscale-workflows-schema-definition
@@ -466,16 +636,16 @@ modified: '2026-05-02'
 name: SimScale
 nav: Providers
 network: true
-overview: 'SimScale publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Geometry API, Mesh Operations API, Projects API, and 23 more. Tagged areas include CAE, CFD, FEA, Simulation, and Engineering.
+overview: 'SimScale publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Geometry API, Mesh Operations API, Projects API, and 23 more. Tagged areas include CAE, CFD, FEA, Simulation, and Engineering.
 
 
   The SimScale catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SimScale''s developer surface includes getting-started guide, authentication, engineering blog, documentation, pricing, and 29 more developer resources.'
+  SimScale''s developer surface includes changelog, getting-started guide, authentication, engineering blog, documentation, pricing, and 30 more developer resources.'
 plans:
 - name: SimScale Plans Pricing
-  plan_count: 3
+  plan_count: 4
   slug: simscale-plans-pricing
 random_paper: 9
 rate_limits:
@@ -508,14 +678,14 @@ rules:
   slug: simscale-rules
 score:
   band: developing
-  composite: 45.7
+  composite: 52.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.59
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 25.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -523,25 +693,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.25
+    base: 51.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.66
+    uncapped: 52.39
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 69.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 46.0
+    artifact_dirs: 32
+    catalog_earned: 81.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.8
+  delta: 6.7
   facets:
-    access_clarity: 25.5
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 65.1
+    contract_quality: 65.2
     developer_ergonomics: 47.1
-    discoverability: 78.6
-    operational_transparency: 21.4
-  previous_composite: 36.9
+    discoverability: 83.9
+    operational_transparency: 35.7
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -557,9 +727,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: rising
   upsert:
     applies: true

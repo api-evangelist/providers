@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 45.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 186
   human_in_the_loop: 3
@@ -979,6 +983,20 @@ apis:
   baseurl_source: contract
   description: Операции с распоряжениями о распределении валютной выручки
   name: Raiffeisenbank (Russia) Funds Distribution Order API
+  phrasing_intents:
+  - id: unsignedFundsDistributionOrder
+    intent: Import unsigned currency-revenue distribution orders
+    question: How do I submit a currency-revenue distribution order that hasn't been signed yet?
+  - id: signedFundsDistributionOrder
+    intent: Import signed currency-revenue distribution orders
+    question: Where do I send a currency-revenue distribution order that is already signed?
+  - id: fundsDistributionOrderStatus
+    intent: Check status of a currency distribution message
+    question: Has my currency distribution message been processed?
+  - id: fundsDistributionOrderDocumentStatus
+    intent: Check status of one distribution order
+    question: Has a specific distribution order in my message been processed?
+  phrasing_ops: 4
   slug: raiffeisen-ru-funds-distribution-order-api
 - baseURL: https://api.raiffeisen.ru/client-tariffs
   baseurl_source: contract
@@ -1276,6 +1294,17 @@ apis:
   baseurl_source: contract
   description: Парсер файлов реестров
   name: Raiffeisenbank (Russia) Parser API
+  phrasing_intents:
+  - id: parsePacket
+    intent: Parse a payment orders packet file
+    question: How do I turn a Пакет поручений file into structured payment records?
+  - id: parseTaxPacket
+    intent: Parse a tax payment orders packet file
+    question: How do I parse a Пакет поручений file that contains tax payments?
+  - id: createTaxPacket
+    intent: Submit tax payment orders
+    question: How do I submit payment orders for tax payments?
+  phrasing_ops: 3
   slug: raiffeisen-ru-parser-api
 - baseURL: https://api.raiffeisen.ru/raif-pay
   baseurl_source: declared
@@ -1961,7 +1990,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/raiffeisen-ru/capabilities/raiffeisen-ru-capability-edges.yml
-  title: ''
+  title: Raiffeisenbank (Russia) Business Capability Map
   type: CapabilityMap
   url: capabilities/raiffeisen-ru-capability-edges.yml
 - group: design
@@ -2577,7 +2606,7 @@ plans:
 - name: Raiffeisenbank (Russia) Plans Pricing
   plan_count: 0
   slug: raiffeisen-ru-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Raiffeisenbank (Russia) Rate Limits
@@ -2614,24 +2643,24 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 60.7
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.72
+      contribution: 0.17
       facet: regulatory
       mean: 20.4
-      score: 25.2
+      score: 21.5
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
-    base: 55.7
+    base: 55.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.72
+    uncapped: 57.41
   coverage:
     artifact_dirs: 38
     catalog_earned: 79.3
@@ -2639,11 +2668,11 @@ score:
     catalog_gap: 35.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: -3.3
   facets:
     access_clarity: 12.8
     contract_governance: 76.5
-    contract_quality: 72.1
+    contract_quality: 72.2
     developer_ergonomics: 62.2
     discoverability: 91.7
     operational_transparency: 33.3
@@ -2661,7 +2690,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.1
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2677,13 +2706,13 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 25.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/raiffeisen-ru/raiffeisen-ru-2026-10-11T113117.png
 security:
 - kind: authentication

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Direct-to-consumer homeowners quote, bind, and policy management. Quotes delivered in under 60 seconds. No public API; carrier partnerships are managed via First Connect.
@@ -224,25 +228,25 @@ plans:
 - name: Hippo Plans Pricing
   plan_count: 1
   slug: hippo-com-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 2
   name: Hippo Rate Limits
   slug: hippo-com-rate-limits
 score:
   band: emerging
-  composite: 11.7
+  composite: 12.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.05
+      contribution: -0.81
       facet: regulatory
       mean: 16.6
-      score: 9.6
+      score: 11.2
       weight: 0.15
     base: 12.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.71
+    uncapped: 11.95
   coverage:
     artifact_dirs: 8
     catalog_earned: 39.0
@@ -250,7 +254,7 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -272,9 +276,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 9.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

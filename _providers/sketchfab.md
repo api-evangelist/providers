@@ -1,11 +1,8 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Paid · Self-serve signup
-  onboarding: self-serve
+  label: Paid
+  onboarding: unknown
   pricing: paid
   public: false
   source:
@@ -18,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
@@ -32,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-12-12'
+  score: 35.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -228,7 +229,7 @@ apis:
     question: How do I turn an authorization code into an access token?
   phrasing_ops: 2
   slug: sketchfab-oauth-api
-artifact_total: 59
+artifact_total: 61
 collections:
 - collection_type: postman
   name: Sketchfab Download API
@@ -279,6 +280,15 @@ collections:
   name: Sketchfab Data Users API
   slug: open-sketchfab-users-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/sketchfab/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://sketchfab.com/press
 - group: design
   href: https://artifacts.apis.io/sketchfab/rules/sketchfab-rules.yml
   title: ''
@@ -350,7 +360,7 @@ common:
   url: https://sketchfab.com
 - group: other
   href: https://artifacts.apis.io/sketchfab/capabilities/sketchfab-capability-edges.yml
-  title: ''
+  title: Sketchfab Business Capability Map
   type: CapabilityMap
   url: capabilities/sketchfab-capability-edges.yml
 - group: build
@@ -382,7 +392,7 @@ common:
   type: Portal
   url: https://sketchfab.com
 - group: start
-  title: ''
+  title: Sketchfab Developers
   type: Portal
   url: https://sketchfab.com/developers
 - group: docs
@@ -390,7 +400,7 @@ common:
   type: Documentation
   url: https://sketchfab.com/developers/data-api
 - group: docs
-  title: ''
+  title: Data API v3 Swagger Reference
   type: Documentation
   url: https://docs.sketchfab.com/data-api/v3/index.html
 - group: docs
@@ -410,7 +420,7 @@ common:
   type: Documentation
   url: https://sketchfab.com/developers/oauth
 - group: docs
-  title: ''
+  title: Sketchfab Developer Guidelines
   type: Documentation
   url: https://sketchfab.com/developers/guidelines
 - group: start
@@ -430,7 +440,7 @@ common:
   type: TermsOfService
   url: https://sketchfab.com/terms
 - group: commercial
-  title: ''
+  title: Sketchfab Developer Terms of Use
   type: TermsOfService
   url: https://sketchfab.com/developers/terms
 - group: commercial
@@ -465,11 +475,11 @@ common:
   type: Forums
   url: https://forum.sketchfab.com/
 - group: operate
-  title: ''
+  title: Fab Support (Sketchfab)
   type: Support
   url: https://support.fab.com/s/?ProductOrigin=Sketchfab
 - group: other
-  title: ''
+  title: Sketchfab Labs
   type: Labs
   url: https://labs.sketchfab.com/
 - group: build
@@ -477,95 +487,95 @@ common:
   type: GitHubOrganization
   url: https://github.com/sketchfab
 - group: build
-  title: ''
+  title: Viewer API JavaScript SDK
   type: SDKs
   url: https://github.com/sketchfab/viewer-api
 - group: build
-  title: ''
+  title: Viewer API npm package
   type: SDKs
   url: https://www.npmjs.com/package/sketchfab-viewer
 - group: build
-  title: ''
+  title: Sketchfab OAuth2 JavaScript SDK
   type: SDKs
   url: https://github.com/sketchfab/sketchfab-oauth2
 - group: build
-  title: ''
+  title: NodeJS API client
   type: SDKs
   url: https://github.com/sketchfab/node-sketchfab
 - group: build
-  title: ''
+  title: Blender plugin
   type: Plugin
   url: https://github.com/sketchfab/blender-plugin
 - group: build
-  title: ''
+  title: Unity plugin
   type: Plugin
   url: https://github.com/sketchfab/unity-plugin
 - group: build
-  title: ''
+  title: Unreal Engine plugin
   type: Plugin
   url: https://github.com/sketchfab/unreal-plugin
 - group: build
-  title: ''
+  title: Godot plugin
   type: Plugin
   url: https://github.com/sketchfab/godot-plugin
 - group: build
-  title: ''
+  title: Cinema 4D plugin
   type: Plugin
   url: https://github.com/sketchfab/c4d-plugin
 - group: build
-  title: ''
+  title: Autodesk Maya exporter
   type: Plugin
   url: https://github.com/sketchfab/maya-exporter
 - group: build
-  title: ''
+  title: Modo exporter
   type: Plugin
   url: https://github.com/sketchfab/modo-exporter
 - group: build
-  title: ''
+  title: 3ds Max exporter
   type: Plugin
   url: https://github.com/sketchfab/3dsmax-exporter
 - group: build
-  title: ''
+  title: Lightwave exporter
   type: Plugin
   url: https://github.com/sketchfab/lightwave-exporter
 - group: build
-  title: ''
+  title: WordPress plugin
   type: Plugin
   url: https://github.com/sketchfab/wordpress-plugin
 - group: build
-  title: ''
+  title: CKEditor plugin
   type: Plugin
   url: https://github.com/sketchfab/ckeditor-plugin
 - group: build
-  title: ''
+  title: phpBB plugin
   type: Plugin
   url: https://github.com/sketchfab/phpbb-plugin
 - group: build
-  title: ''
+  title: Sketchfab Viewer experiments
   type: CodeExamples
   url: https://github.com/sketchfab/experiments
 - group: build
-  title: ''
+  title: Model configurator (chair)
   type: CodeExamples
   url: https://labs.sketchfab.com/experiments/configurator/
 - group: build
-  title: ''
+  title: Configurator framework
   type: CodeExamples
   url: https://github.com/sketchfab/configurator-framework
 - group: build
-  title: ''
+  title: UnityGLTF runtime loader
   type: Tools
   url: https://github.com/sketchfab/UnityGLTF
 - group: build
-  title: ''
+  title: Unity glTF exporter
   type: Tools
   url: https://github.com/sketchfab/Unity-glTF-Exporter
 - group: other
-  title: ''
+  title: Epic Games acquisition announcement (July 21, 2021)
   type: Acquirer
   url: https://www.epicgames.com/site/en-US/news/sketchfab-is-joining-epic-games
 - group: other
-  title: ''
+  title: Fab — Epic's unified content marketplace
   type: SuccessorPlatform
   url: https://www.fab.com
 - group: company
@@ -656,7 +666,7 @@ overview: 'Sketchfab publishes 1 API contract, indexed on the [APIs.io](https://
   The Sketchfab catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sketchfab''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 67 more developer resources.'
+  Sketchfab''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 69 more developer resources.'
 plans:
 - name: Sketchfab Plans Pricing
   plan_count: 3
@@ -664,7 +674,7 @@ plans:
 - name: Sketchfab Price Estimates
   plan_count: 0
   slug: sketchfab-price-estimates
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Sketchfab Rate Limits
@@ -700,14 +710,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 61.7
+  composite: 62.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.27
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 36.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -715,25 +725,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.49
+    base: 60.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.66
+    uncapped: 62.56
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 66.2
     catalog_earned_first_party: 12.0
     catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.4
+  delta: 0.9
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 71.5
-    developer_ergonomics: 64.0
-    discoverability: 67.9
+    developer_ergonomics: 65.7
+    discoverability: 69.6
     operational_transparency: 21.4
-  previous_composite: 57.3
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -742,15 +752,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 13
-    mcp: unknown
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -760,11 +771,17 @@ security:
 - kind: authentication
   name: Sketchfab Authentication
   slug: sketchfab-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: 2 schemes
 - kind: domain-security
   name: Sketchfab Domain Security
   slug: sketchfab-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: sketchfab-collection-create-and-add-model
+  slug: sketchfab-collection-create-and-add-model
+- name: sketchfab-upload-and-retrieve-model
+  slug: sketchfab-upload-and-retrieve-model
 slug: sketchfab
 tags:
 - 3D

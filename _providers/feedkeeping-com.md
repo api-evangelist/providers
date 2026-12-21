@@ -1,0 +1,304 @@
+---
+access_model:
+  confidence: medium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  band_gated_from: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: partial
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: documented
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 46.6
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 3
+  human_in_the_loop: 0
+  name: Feedkeeping Agentic Access
+  operation_count: 6
+  slug: feedkeeping-com-agentic-access
+  summary_line: 6 operations · 3 acting
+api_count: 1
+apis:
+- baseURL: https://feedkeeping.com/api
+  baseurl_source: declared
+  description: Brands (profiles) and their connected social accounts.
+  name: Feedkeeping Brands API
+  slug: feedkeeping-com-brands-api
+- baseURL: https://feedkeeping.com/api
+  baseurl_source: declared
+  description: Publish, schedule, read and cancel posts.
+  name: Feedkeeping Posts API
+  slug: feedkeeping-com-posts-api
+artifact_total: 13
+common:
+- group: agent
+  href: https://artifacts.apis.io/feedkeeping-com/agentic-access/feedkeeping-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/feedkeeping-com-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/feedkeeping-com/plans/feedkeeping-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/feedkeeping-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/feedkeeping-com/rules/feedkeeping-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/feedkeeping-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/feedkeeping-com/json-ld/feedkeeping-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/feedkeeping-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/feedkeeping-com/vocabulary/feedkeeping-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/feedkeeping-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/feedkeeping-com/data-model/feedkeeping-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/feedkeeping-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/feedkeeping-com/errors/feedkeeping-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/feedkeeping-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/feedkeeping-com/conformance/feedkeeping-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/feedkeeping-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/feedkeeping-com/llms/feedkeeping-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/feedkeeping-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/feedkeeping-com/well-known/feedkeeping-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/feedkeeping-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/feedkeeping-com/hosts/feedkeeping-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/feedkeeping-com-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://feedkeeping.com/legal/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://feedkeeping.com/help/connect
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://feedkeeping.com/status
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://feedkeeping.com/legal/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://feedkeeping.com/app/login
+- group: auth
+  href: https://artifacts.apis.io/feedkeeping-com/authentication/feedkeeping-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/feedkeeping-com-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/feedkeeping-com/security/feedkeeping-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/feedkeeping-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://feedkeeping.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://feedkeeping.com/docs
+- group: company
+  title: ''
+  type: Blog
+  url: https://feedkeeping.com/blog
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://feedkeeping.com/pricing
+created: '2026-12-13'
+description: Feedkeeping provides a unified social media publishing API that enables developers to post content to platforms such as TikTok, Instagram, YouTube, LinkedIn, X and many others with a single request. The service includes scheduling, analytics, and a dashboard for managing campaigns, and offers a free tier for basic usage.
+json_schemas:
+- name: CreatePostMultipart
+  property_count: 9
+  slug: feedkeeping-com-create-post-multipart
+- name: CreatePost
+  property_count: 8
+  slug: feedkeeping-com-create-post
+- name: HeldPost
+  property_count: 3
+  slug: feedkeeping-com-held-post
+- name: Post
+  property_count: 11
+  slug: feedkeeping-com-post
+- name: Profile
+  property_count: 3
+  slug: feedkeeping-com-profile
+jsonld:
+- class_count: 9
+  name: Feedkeeping Com Context
+  property_count: 40
+  slug: feedkeeping-com-context
+layout: provider
+modified: '2026-12-13'
+name: Feedkeeping
+nav: Providers
+network: true
+overview: 'Feedkeeping publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Brands API and Posts API. Tagged areas include Social Media, Publishing, Marketing, and Automation.
+
+
+  The Feedkeeping catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Feedkeeping''s developer surface includes support, authentication, documentation, engineering blog, pricing, and 17 more developer resources.'
+plans:
+- name: Feedkeeping Plans Pricing
+  plan_count: 4
+  slug: feedkeeping-com-plans-pricing
+random_paper: 27
+rules:
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Feedkeeping API Rules
+  rule_count: 62
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 2
+    warn: 2
+  slug: feedkeeping-com-rules
+score:
+  band: developing
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.79
+      facet: regulatory
+      mean: 15.1
+      score: 20.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.0
+  coverage:
+    artifact_dirs: 21
+    catalog_earned: 67.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 47.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 70.8
+    developer_ergonomics: 27.9
+    discoverability: 67.9
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 2
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 20.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: Feedkeeping Authentication
+  slug: feedkeeping-com-authentication
+  summary_line: http · 1 scheme
+- kind: domain-security
+  name: Feedkeeping Domain Security
+  slug: feedkeeping-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: feedkeeping-com
+tags:
+- Social Media
+- Publishing
+- Marketing
+- Automation
+website: https://feedkeeping.com
+---

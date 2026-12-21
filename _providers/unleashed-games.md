@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -52,49 +56,49 @@ common:
   type: DomainSecurity
   url: security/unleashed-games-domain-security.yml
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.unleashedgames.com/
 - group: other
-  title: ''
+  title: Haven Game Site
   type: ProductPage
   url: https://haven.unleashedgames.com/
 - group: company
-  title: ''
+  title: Press Kit
   type: PressKit
   url: https://www.unleashedgames.com/press-kit
 - group: operate
-  title: ''
+  title: Discord Community
   type: Support
   url: https://discord.gg/pCJzWnv5ju
 - group: operate
-  title: ''
+  title: Discord
   type: Discord
   url: https://discord.gg/pCJzWnv5ju
 - group: other
-  title: ''
+  title: Twitch
   type: Twitch
   url: https://www.twitch.tv/unleashinggames
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/@UnleashedGG
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/unleashedgames
 - group: other
-  title: ''
+  title: Patreon
   type: Patreon
   url: https://www.patreon.com/UnleashedGG
 - group: agent
   href: https://artifacts.apis.io/unleashed-games/well-known/unleashed-games-well-known.yml
-  title: ''
+  title: Well-Known Probe Index
   type: WellKnown
   url: well-known/unleashed-games-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/unleashed-games/llms/unleashed-games-llms.txt
-  title: ''
+  title: LLMs.txt
   type: LLMsTxt
   url: llms/unleashed-games-llms.txt
 created: '2026-07-17'
@@ -109,7 +113,7 @@ overview: 'Unleashed Games is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Unleashed Games'' developer surface includes support, YouTube channel, and 10 more developer resources.'
-random_paper: 11
+random_paper: 3
 score:
   band: minimal
   composite: 4.2
@@ -147,8 +151,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -159,7 +163,7 @@ security:
 - kind: domain-security
   name: Unleashed Games Domain Security
   slug: unleashed-games-domain-security
-  summary_line: TLSv1.2 · HSTS
+  summary_line: TLSv1.3
 slug: unleashed-games
 tags:
 - Company

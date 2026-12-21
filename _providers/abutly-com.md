@@ -37,7 +37,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/abutly-com/capabilities/abutly-com-capability-edges.yml
-  title: ''
+  title: abutly-com Business Capability Map
   type: CapabilityMap
   url: capabilities/abutly-com-capability-edges.yml
 - group: agent
@@ -183,7 +183,7 @@ overview: 'abutly-com publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   abutly-com''s developer surface includes authentication, support, pricing, and 24 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 53

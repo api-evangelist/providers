@@ -18,7 +18,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: false
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-12-12'
+  score: 11.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for CSS Crème platform offering theme extraction and design assistance.
@@ -100,17 +104,9 @@ common:
   type: llms.txt
   url: https://csscreme.com/llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://csscreme.com/.well-known/agent-skills/index.json
-coverage:
-  checked: '2026-11-04'
-  detail: API documentation page https://csscreme.com/api returns a JavaScript challenge page, preventing machine‑readable spec retrieval.
-  evidence:
-  - status: 429
-    url: https://csscreme.com/api
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-11-04'
 description: CSS Crème is a platform that discovers, decodes, and helps build exceptional web design. It offers tools to extract themes from live sites, generate design systems, and provides AI‑assisted design assistance. Users can decode pages, extract CSS tokens, spacing, radii, and create installable design files. The service includes a free AI MCP server, design guidelines, UI pattern libraries, and open‑source icon and emoji packs, aiming to make modern, safe, and consistent web design accessible to developers and designers alike.
 image: https://csscreme.com/og-image.jpg
@@ -127,21 +123,21 @@ overview: 'CSS Crème is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   CSS Crème''s developer surface includes API reference, getting-started guide, support, engineering blog, and 8 more developer resources.'
-random_paper: 13
+random_paper: 17
 score:
   band: minimal
-  composite: 8.6
+  composite: 8.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.11
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.0
       weight: 0.15
     base: 10.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.56
+    uncapped: 8.71
   coverage:
     artifact_dirs: 8
     catalog_earned: 32.0
@@ -149,7 +145,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -157,7 +153,7 @@ score:
     developer_ergonomics: 19.1
     discoverability: 70.0
     operational_transparency: 0.0
-  previous_composite: 10.0
+  previous_composite: 8.6
   provenance:
     mcp: first-party
   regulatory:
@@ -165,9 +161,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

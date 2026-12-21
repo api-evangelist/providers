@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 1
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 158
   slug: microsoft-azure-site-recovery-agentic-access
   summary_line: 158 operations · 89 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://management.azure.com/
   baseurl_source: declared
@@ -213,12 +217,7 @@ apis:
   description: The Replication Policies API from Azure Site Recovery — 2 operation(s) for replication policies.
   name: Azure Site Recovery Replication Policies API
   slug: microsoft-azure-site-recovery-replication-policies-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Manage recovery plans for orchestrated failover
-  name: Azure Site Recovery Recovery Plans API
-  slug: microsoft-azure-site-recovery-recoveryplans-api
-artifact_total: 135
+artifact_total: 134
 collections:
 - collection_type: open
   name: Azure Site Recovery REST RecoveryPlans API
@@ -367,7 +366,7 @@ common:
   url: finops/microsoft-azure-site-recovery-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-site-recovery/capabilities/microsoft-azure-site-recovery-capability-edges.yml
-  title: ''
+  title: Azure Site Recovery Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-site-recovery-capability-edges.yml
 - group: company
@@ -741,7 +740,7 @@ modified: '2026-09-16'
 name: Azure Site Recovery
 nav: Providers
 network: true
-overview: 'Azure Site Recovery publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including ReplicationProtectedItems API, Cluster Recovery Point API, Cluster Recovery Points API, and 29 more. Tagged areas include Disaster Recovery, Replication, Business Continuity, Failover, and Microsoft Azure.
+overview: 'Azure Site Recovery publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including ReplicationProtectedItems API, Cluster Recovery Point API, Cluster Recovery Points API, and 28 more. Tagged areas include Disaster Recovery, Replication, Business Continuity, Failover, and Microsoft Azure.
 
 
   The Azure Site Recovery catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -752,7 +751,7 @@ plans:
 - name: Azure Site Recovery Plans Pricing
   plan_count: 2
   slug: microsoft-azure-site-recovery-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Azure Site Recovery Rate Limits
@@ -777,32 +776,32 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 66.1
+  composite: 64.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
-      contribution: 1.51
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 22.2
+      score: 0.0
       weight: 0.1
     base: 60.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.05
+    uncapped: 63.95
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 72.8
     catalog_earned_first_party: 16.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -2.1
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
@@ -810,7 +809,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 85.7
     operational_transparency: 61.9
-  previous_composite: 65.9
+  previous_composite: 66.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -818,7 +817,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 32
+      total: 31
     mcp: derived
     skills: derived
   regulatory:
@@ -826,13 +825,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 0.0
 screenshot: https://apis.io/screenshots/microsoft-azure-site-recovery/microsoft-azure-site-recovery-2026-06-20T185437.png
 security:
 - kind: authentication

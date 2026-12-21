@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -78,7 +82,7 @@ artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/sectora-io/capabilities/sectora-io-capability-edges.yml
-  title: ''
+  title: Sectora Business Capability Map
   type: CapabilityMap
   url: capabilities/sectora-io-capability-edges.yml
 - group: agent
@@ -236,7 +240,7 @@ overview: 'Sectora publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Sectora''s developer surface includes pricing, getting-started guide, documentation, authentication, and 21 more developer resources.'
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Sectora Rate Limits
@@ -256,14 +260,14 @@ rules:
   slug: sectora-io-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -273,7 +277,7 @@ score:
       weight: 0.1
     base: 47.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.59
+    uncapped: 48.5
   coverage:
     artifact_dirs: 22
     catalog_earned: 74.8
@@ -295,7 +299,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.7
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -310,9 +314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

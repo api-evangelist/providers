@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'The AVEVA CONNECT cloud platform REST APIs provide access to industrial data services including account management, identity management, data ingress pipelines, data views, and time-series retrieval. '
@@ -208,11 +212,11 @@ common:
   type: DataLicense
   url: data-license/aveva-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aveva/RocksDB-Plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aveva/ai-marketplace
 coverage:
@@ -251,21 +255,21 @@ plans:
 - name: AVEVA Plans Pricing
   plan_count: 0
   slug: aveva-plans-pricing
-random_paper: 27
+random_paper: 11
 score:
   band: developing
-  composite: 39.4
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.45
+      contribution: 2.52
       facet: regulatory
       mean: 13.2
-      score: 29.5
+      score: 30.0
       weight: 0.15
     base: 36.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.38
+    uncapped: 39.46
   coverage:
     artifact_dirs: 20
     catalog_earned: 46.3
@@ -273,7 +277,7 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.1
   facets:
     access_clarity: 46.8
     contract_governance: 3.8
@@ -281,7 +285,7 @@ score:
     developer_ergonomics: 57.4
     discoverability: 87.5
     operational_transparency: 28.6
-  previous_composite: 38.4
+  previous_composite: 39.4
   provenance:
     mcp: unknown
   regulatory:
@@ -289,9 +293,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 29.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

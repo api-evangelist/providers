@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Goldmane is the Calico flow aggregation and network-observability service introduced in Calico Open Source 3.30. It exposes a gRPC API for querying aggregated flow data — List for point-in-time querie
@@ -114,7 +118,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tigera/capabilities/tigera-capability-edges.yml
-  title: ''
+  title: Tigera Business Capability Map
   type: CapabilityMap
   url: capabilities/tigera-capability-edges.yml
 - group: commercial
@@ -139,7 +143,7 @@ common:
   type: ContributionGuide
   url: https://github.com/projectcalico/calico/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/projectcalico/calico/blob/master/LICENSE
 - group: company
@@ -389,7 +393,7 @@ plans:
 - name: Tigera Plans Pricing
   plan_count: 2
   slug: tigera-plans-pricing
-random_paper: 20
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -410,14 +414,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 63.0
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: base
       contribution: 2.86
@@ -432,7 +436,7 @@ score:
       weight: 0.1
     base: 56.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.01
+    uncapped: 63.13
   coverage:
     artifact_dirs: 40
     catalog_earned: 47.5
@@ -451,7 +455,7 @@ score:
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 62.9
+  previous_composite: 63.0
   provenance:
     conformance: derived
     contracts:
@@ -466,9 +470,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

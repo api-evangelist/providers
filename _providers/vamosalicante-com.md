@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,7 +65,7 @@ artifact_total: 6
 common:
 - group: other
   href: https://artifacts.apis.io/vamosalicante-com/capabilities/vamosalicante-com-capability-edges.yml
-  title: ''
+  title: Vamos Alicante Business Capability Map
   type: CapabilityMap
   url: capabilities/vamosalicante-com-capability-edges.yml
 - group: agent
@@ -167,7 +171,7 @@ overview: 'Vamos Alicante publishes 1 API contract indexed on the [APIs.io](http
 
 
   Vamos Alicante''s developer surface includes documentation, API reference, getting-started guide, and 15 more developer resources.'
-random_paper: 11
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -183,18 +187,18 @@ rules:
   slug: vamosalicante-com-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 37.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.46
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 12.0
       weight: 0.15
     base: 37.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.5
+    uncapped: 37.39
   coverage:
     artifact_dirs: 17
     catalog_earned: 51.2
@@ -202,7 +206,7 @@ score:
     catalog_gap: 48.9
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: -0.1
   facets:
     access_clarity: 34.8
     contract_governance: 22.0
@@ -216,7 +220,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.1
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -230,9 +234,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -242,7 +246,7 @@ security:
 - kind: domain-security
   name: Vamos Alicante Domain Security
   slug: vamosalicante-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 slug: vamosalicante-com
 tags:
 - Company

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -62,32 +66,99 @@ apis:
   baseurl_source: declared
   description: The Account API from blinkinbox-club — 1 operation(s) for account.
   name: blinkinbox-club Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: View my account plan and limits
+    question: Which plan am I on and what are my limits?
+  phrasing_ops: 1
   slug: blinkinbox-club-account-api
 - baseURL: https://api.blinkinbox.club/api/v1
   baseurl_source: declared
   description: The Domains API from blinkinbox-club — 3 operation(s) for domains.
   name: blinkinbox-club Domains API
+  phrasing_intents:
+  - id: listDomains
+    intent: List custom domains
+    question: Which custom domains have I added?
+  - id: addDomain
+    intent: Add a custom domain
+    question: How do I add a custom domain to BlinkInbox?
+  - id: verifyDomain
+    intent: Re-check a domain's DNS records
+    question: How do I re-verify the DNS records of a domain?
+  - id: deleteDomain
+    intent: Remove a custom domain
+    question: How do I remove a custom domain I no longer use?
+  phrasing_ops: 4
   slug: blinkinbox-club-domains-api
 - baseURL: https://api.blinkinbox.club/api/v1
   baseurl_source: declared
   description: The Inboxes API from blinkinbox-club — 2 operation(s) for inboxes.
   name: blinkinbox-club Inboxes API
+  phrasing_intents:
+  - id: createInbox
+    intent: Create a disposable inbox
+    question: How do I create a disposable inbox for testing signups?
+  - id: listInboxes
+    intent: List disposable inboxes
+    question: Which disposable inboxes do I have?
+  - id: getInbox
+    intent: Get a disposable inbox
+    question: What is the address of a disposable inbox?
+  - id: deleteInbox
+    intent: Delete a disposable inbox
+    question: How do I permanently delete a disposable inbox and its mail?
+  phrasing_ops: 4
   slug: blinkinbox-club-inboxes-api
 - baseURL: https://api.blinkinbox.club/api/v1
   baseurl_source: declared
   description: The Messages API from blinkinbox-club — 5 operation(s) for messages.
   name: blinkinbox-club Messages API
+  phrasing_intents:
+  - id: listMessages
+    intent: List messages in an inbox
+    question: What emails have arrived in my disposable inbox?
+  - id: waitForMessage
+    intent: Wait for a matching email to arrive
+    question: How do I pause until a verification email arrives in my disposable inbox?
+  - id: getLatestOtp
+    intent: Get the latest OTP code or verification link
+    question: Where do I read the one-time code from a verification email?
+  - id: getMessage
+    intent: Get a full email message
+    question: Can I read the full text of one email in a disposable inbox?
+  - id: deleteMessage
+    intent: Delete an email from a disposable inbox
+    question: How do I clear an old verification email out of my disposable inbox?
+  - id: downloadAttachment
+    intent: Download an attachment from an email
+    question: How do I download the file attached to a verification email?
+  phrasing_ops: 6
   slug: blinkinbox-club-messages-api
 - baseURL: https://api.blinkinbox.club/api/v1
   baseurl_source: declared
   description: The Webhooks API from blinkinbox-club — 3 operation(s) for webhooks.
   name: blinkinbox-club Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are set up to receive my inbox deliveries?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I get BlinkInbox deliveries sent to my own URL?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving deliveries?
+  - id: testWebhook
+    intent: Send a test event to a webhook
+    question: Can I send a test delivery to check my webhook works?
+  phrasing_ops: 4
   slug: blinkinbox-club-webhooks-api
 artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/blinkinbox-club/capabilities/blinkinbox-club-capability-edges.yml
-  title: ''
+  title: blinkinbox-club Business Capability Map
   type: CapabilityMap
   url: capabilities/blinkinbox-club-capability-edges.yml
 - group: agent
@@ -263,7 +334,7 @@ plans:
 - name: blinkinbox-club Plans Pricing
   plan_count: 4
   slug: blinkinbox-club-plans-pricing
-random_paper: 27
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -279,14 +350,14 @@ rules:
   slug: blinkinbox-club-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -294,21 +365,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.41
+    base: 48.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.23
+    uncapped: 48.34
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.1
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 69.6
+    contract_quality: 70.0
     developer_ergonomics: 39.5
     discoverability: 64.3
     operational_transparency: 0.0
@@ -318,7 +389,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.6
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -333,9 +404,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

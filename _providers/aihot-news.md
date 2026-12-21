@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -96,7 +100,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/aihot-news/capabilities/aihot-news-capability-edges.yml
-  title: ''
+  title: AIHOT Business Capability Map
   type: CapabilityMap
   url: capabilities/aihot-news-capability-edges.yml
 - group: agent
@@ -220,7 +224,7 @@ common:
   type: DataLicense
   url: data-license/aihot-news-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://aihot.news/.well-known/skills/index.json
 created: '2026-11-01'
@@ -243,7 +247,7 @@ overview: 'AIHOT publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   AIHOT''s developer surface includes changelog, API reference, and 25 more developer resources.'
-random_paper: 15
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -259,18 +263,18 @@ rules:
   slug: aihot-news-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 44.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.38
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 24.3
       weight: 0.15
     base: 42.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.35
+    uncapped: 44.32
   coverage:
     artifact_dirs: 24
     catalog_earned: 43.8
@@ -278,7 +282,7 @@ score:
     catalog_gap: 56.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.1
   facets:
     access_clarity: 65.2
     contract_governance: 22.0
@@ -286,7 +290,7 @@ score:
     developer_ergonomics: 13.3
     discoverability: 66.1
     operational_transparency: 23.8
-  previous_composite: 43.1
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -301,9 +305,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -314,7 +318,7 @@ security:
 - kind: domain-security
   name: AIHOT Domain Security
   slug: aihot-news-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: AIHOT Vulnerability Disclosure
   slug: aihot-news-vulnerability-disclosure

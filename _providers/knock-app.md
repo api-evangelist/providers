@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.8
-  scored_at: '2026-12-12'
+  score: 65.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 111
   human_in_the_loop: 3
@@ -983,7 +987,7 @@ common:
   url: https://docs.knock.app/mapi-reference/overview
 - group: other
   href: https://artifacts.apis.io/knock-app/capabilities/knock-app-capability-edges.yml
-  title: ''
+  title: Knock Business Capability Map
   type: CapabilityMap
   url: capabilities/knock-app-capability-edges.yml
 - group: company
@@ -1067,67 +1071,67 @@ common:
   url: data-model/knock-app-data-model.yml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-audiences-overlay.yaml
-  title: ''
+  title: Audiences API overlay
   type: Overlay
   url: overlays/knock-app-audiences-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-bulk-operations-overlay.yaml
-  title: ''
+  title: Bulk Operations API overlay
   type: Overlay
   url: overlays/knock-app-bulk-operations-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-channels-overlay.yaml
-  title: ''
+  title: Channels API overlay
   type: Overlay
   url: overlays/knock-app-channels-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-integrations-overlay.yaml
-  title: ''
+  title: Integrations API overlay
   type: Overlay
   url: overlays/knock-app-integrations-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-management-overlay.yaml
-  title: ''
+  title: Management API overlay
   type: Overlay
   url: overlays/knock-app-management-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-messages-overlay.yaml
-  title: ''
+  title: Messages API overlay
   type: Overlay
   url: overlays/knock-app-messages-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-notify-overlay.yaml
-  title: ''
+  title: Notify API overlay
   type: Overlay
   url: overlays/knock-app-notify-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-objects-overlay.yaml
-  title: ''
+  title: Objects API overlay
   type: Overlay
   url: overlays/knock-app-objects-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-providers-overlay.yaml
-  title: ''
+  title: Providers API overlay
   type: Overlay
   url: overlays/knock-app-providers-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-schedules-overlay.yaml
-  title: ''
+  title: Schedules API overlay
   type: Overlay
   url: overlays/knock-app-schedules-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-tenants-overlay.yaml
-  title: ''
+  title: Tenants API overlay
   type: Overlay
   url: overlays/knock-app-tenants-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-users-overlay.yaml
-  title: ''
+  title: Users API overlay
   type: Overlay
   url: overlays/knock-app-users-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/knock-app/overlays/knock-app-workflows-overlay.yaml
-  title: ''
+  title: Workflows API overlay
   type: Overlay
   url: overlays/knock-app-workflows-overlay.yaml
 - group: build
@@ -1136,72 +1140,72 @@ common:
   url: https://www.postman.com/kinlaneapi/knock/overview
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-bulk-identify-users-notify-workflow.yml
-  title: ''
+  title: Knock Bulk Identify Users and Notify
   type: Arazzo
   url: arazzo/knock-app-bulk-identify-users-notify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-bulk-set-objects-notify-workflow.yml
-  title: ''
+  title: Knock Bulk Set Objects and Notify
   type: Arazzo
   url: arazzo/knock-app-bulk-set-objects-notify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-bulk-set-tenants-verify-workflow.yml
-  title: ''
+  title: Knock Bulk Set Tenants and Verify
   type: Arazzo
   url: arazzo/knock-app-bulk-set-tenants-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-cancellable-workflow-trigger-workflow.yml
-  title: ''
+  title: Knock Cancellable Workflow Trigger
   type: Arazzo
   url: arazzo/knock-app-cancellable-workflow-trigger-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-identify-user-set-preferences-trigger-workflow.yml
-  title: ''
+  title: Knock Identify User, Set Preferences, and Trigger Workflow
   type: Arazzo
   url: arazzo/knock-app-identify-user-set-preferences-trigger-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-merge-users-and-renotify-workflow.yml
-  title: ''
+  title: Knock Merge Users and Re-notify
   type: Arazzo
   url: arazzo/knock-app-merge-users-and-renotify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-object-preferences-message-audit-workflow.yml
-  title: ''
+  title: Knock Set Object Preferences and Audit Messages
   type: Arazzo
   url: arazzo/knock-app-object-preferences-message-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-object-subscriptions-notify-workflow.yml
-  title: ''
+  title: Knock Set Object, Add Subscriptions, and Notify
   type: Arazzo
   url: arazzo/knock-app-object-subscriptions-notify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-register-push-token-and-read-feed-workflow.yml
-  title: ''
+  title: Knock Register Push Token and Read Feed
   type: Arazzo
   url: arazzo/knock-app-register-push-token-and-read-feed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-schedule-recurring-workflow-workflow.yml
-  title: ''
+  title: Knock Schedule a Recurring Workflow
   type: Arazzo
   url: arazzo/knock-app-schedule-recurring-workflow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-tenant-onboarding-notify-workflow.yml
-  title: ''
+  title: Knock Tenant Onboarding and Notify
   type: Arazzo
   url: arazzo/knock-app-tenant-onboarding-notify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-trigger-then-archive-feed-message-workflow.yml
-  title: ''
+  title: Knock Trigger Then Archive Feed Message
   type: Arazzo
   url: arazzo/knock-app-trigger-then-archive-feed-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-trigger-workflow-inspect-message-content-workflow.yml
-  title: ''
+  title: Knock Trigger Workflow and Inspect Message Content
   type: Arazzo
   url: arazzo/knock-app-trigger-workflow-inspect-message-content-workflow.yml
 - group: design
   href: https://artifacts.apis.io/knock-app/arazzo/knock-app-trigger-workflow-track-recipient-run-workflow.yml
-  title: ''
+  title: Knock Trigger Workflow and Track Recipient Run
   type: Arazzo
   url: arazzo/knock-app-trigger-workflow-track-recipient-run-workflow.yml
 - group: start
@@ -1213,11 +1217,11 @@ common:
   type: Documentation
   url: https://docs.knock.app/
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://docs.knock.app/api-reference/overview
 - group: docs
-  title: ''
+  title: Management API Reference
   type: Documentation
   url: https://docs.knock.app/mapi
 - group: start
@@ -1225,7 +1229,7 @@ common:
   type: GettingStarted
   url: https://docs.knock.app/getting-started/what-is-knock
 - group: start
-  title: ''
+  title: Quick start
   type: GettingStarted
   url: https://docs.knock.app/getting-started/quick-start/general
 - group: start
@@ -1241,7 +1245,7 @@ common:
   type: RateLimits
   url: https://docs.knock.app/api-reference/overview/rate-limits
 - group: operate
-  title: ''
+  title: Batch rate limits
   type: RateLimits
   url: https://docs.knock.app/api-reference/overview/batch-rate-limits
 - group: design
@@ -1257,7 +1261,7 @@ common:
   type: ErrorCodes
   url: https://docs.knock.app/api-reference/overview/errors
 - group: design
-  title: ''
+  title: Common error codes
   type: ErrorCodes
   url: https://docs.knock.app/api-reference/overview/error-codes
 - group: operate
@@ -1290,115 +1294,115 @@ common:
   type: GitHubOrganization
   url: https://github.com/knocklabs
 - group: build
-  title: ''
+  title: Node SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-node
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-python
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-ruby
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-go
 - group: build
-  title: ''
+  title: Elixir SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-elixir
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-java
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-dotnet
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-php
 - group: build
-  title: ''
+  title: iOS / Swift SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-swift
 - group: build
-  title: ''
+  title: Android / Kotlin SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-android
 - group: build
-  title: ''
+  title: Flutter SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-flutter
 - group: build
-  title: ''
+  title: JavaScript / React SDKs
   type: SDKs
   url: https://github.com/knocklabs/javascript
 - group: build
-  title: ''
+  title: Knock Management Node SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-mgmt-node
 - group: build
-  title: ''
+  title: Knock Management Python SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-mgmt-python
 - group: build
-  title: ''
+  title: Knock Management Go SDK
   type: SDKs
   url: https://github.com/knocklabs/knock-mgmt-go
 - group: build
-  title: ''
+  title: Knock CLI
   type: Tools
   url: https://github.com/knocklabs/knock-cli
 - group: build
-  title: ''
+  title: Knock MCP Server (remote)
   type: Tools
   url: https://mcp.knock.app/mcp
 - group: build
-  title: ''
+  title: Knock MCP Server source
   type: Tools
   url: https://github.com/knocklabs/knock-mcp
 - group: build
-  title: ''
+  title: Knock Agent Toolkit
   type: Tools
   url: https://github.com/knocklabs/agent-toolkit
 - group: build
-  title: ''
+  title: Knock Telegraph (React component library)
   type: Tools
   url: https://github.com/knocklabs/telegraph
 - group: build
-  title: ''
+  title: In-app notifications Next.js example
   type: CodeExamples
   url: https://github.com/knocklabs/in-app-notifications-example-nextjs
 - group: build
-  title: ''
+  title: SlackKit example
   type: CodeExamples
   url: https://github.com/knocklabs/slack-kit-example
 - group: build
-  title: ''
+  title: iOS example app
   type: CodeExamples
   url: https://github.com/knocklabs/ios-example-app
 - group: build
-  title: ''
+  title: AI agent examples
   type: CodeExamples
   url: https://github.com/knocklabs/ai-agent-examples
 - group: build
-  title: ''
+  title: Workflow templates
   type: CodeExamples
   url: https://github.com/knocklabs/workflow-templates
 - group: build
-  title: ''
+  title: Notion feed example
   type: CodeExamples
   url: https://github.com/knocklabs/notion-feed-example
 - group: build
-  title: ''
+  title: Marketplace example
   type: CodeExamples
   url: https://github.com/knocklabs/marketplace-example
 - group: build
-  title: ''
+  title: React notification feed components
   type: Plugins
   url: https://github.com/knocklabs/react-notification-feed
 - group: design
@@ -1406,7 +1410,7 @@ common:
   type: Webhooks
   url: https://docs.knock.app/developer-tools/outbound-webhooks/overview
 - group: design
-  title: ''
+  title: Webhook event types
   type: Webhooks
   url: https://docs.knock.app/developer-tools/outbound-webhooks/event-types
 - group: docs
@@ -1445,43 +1449,43 @@ common:
   type: SpectralRules
   url: rules/knock-app-rules.yml
 - group: docs
-  title: ''
+  title: Knock MCP server docs
   type: Documentation
   url: https://docs.knock.app/ai/mcp-server
 - group: docs
-  title: ''
+  title: Knock agent docs
   type: Documentation
   url: https://docs.knock.app/ai/agent
 - group: docs
-  title: ''
+  title: Knock skills
   type: Documentation
   url: https://docs.knock.app/ai/skills
 - group: docs
-  title: ''
+  title: Agent workflow function
   type: Documentation
   url: https://docs.knock.app/ai/agent-function
 - group: docs
-  title: ''
+  title: Service tokens
   type: Documentation
   url: https://docs.knock.app/developer-tools/service-tokens
 - group: docs
-  title: ''
+  title: Environments
   type: Documentation
   url: https://docs.knock.app/concepts/environments
 - group: docs
-  title: ''
+  title: Commits
   type: Documentation
   url: https://docs.knock.app/concepts/commits
 - group: docs
-  title: ''
+  title: Liquid helpers reference
   type: Documentation
   url: https://docs.knock.app/template-editor/reference-liquid-helpers
 - group: operate
-  title: ''
+  title: Knock Slack community
   type: Forums
   url: https://knock.app/community
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.knock.app/.well-known/agent-skills/index.json
 created: '2026-05-25'
@@ -1629,7 +1633,7 @@ plans:
 - name: Knock Plans Pricing
   plan_count: 3
   slug: knock-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Knock Rate Limits
@@ -1672,14 +1676,14 @@ rules:
   slug: knock-app-rules
 score:
   band: exemplar
-  composite: 69.6
+  composite: 69.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.06
+      contribution: -1.32
       facet: regulatory
       mean: 20.4
-      score: 13.3
+      score: 11.6
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1689,7 +1693,7 @@ score:
       weight: 0.1
     base: 68.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.57
+    uncapped: 69.32
   coverage:
     artifact_dirs: 49
     catalog_earned: 79.0
@@ -1697,7 +1701,7 @@ score:
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.1
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 45.5
@@ -1705,7 +1709,7 @@ score:
     developer_ergonomics: 96.5
     discoverability: 71.7
     operational_transparency: 52.4
-  previous_composite: 59.5
+  previous_composite: 69.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1729,10 +1733,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 13.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

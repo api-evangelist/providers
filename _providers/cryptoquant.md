@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-12-12'
+  score: 36.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -418,7 +422,7 @@ common:
   url: https://docs.cryptoquant.com/
 - group: other
   href: https://artifacts.apis.io/cryptoquant/capabilities/cryptoquant-capability-edges.yml
-  title: ''
+  title: CryptoQuant Business Capability Map
   type: CapabilityMap
   url: capabilities/cryptoquant-capability-edges.yml
 - group: commercial
@@ -464,22 +468,17 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/crypto-quant
 - group: company
-  title: ''
+  title: CryptoQuant Website
   type: Website
   url: https://cryptoquant.com/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://cryptoquant.com/docs
 - group: commercial
-  title: ''
+  title: API Plans
   type: Pricing
   url: https://cryptoquant.com/products/api
-- group: docs
-  href: https://artifacts.apis.io/cryptoquant/openapi/_original/cryptoquant-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/cryptoquant-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/cryptoquant/json-schema/cryptoquant-timeseries-schema.json
   title: ''
@@ -535,12 +534,12 @@ overview: 'CryptoQuant publishes 3 API contracts, indexed on the [APIs.io](https
   The CryptoQuant catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  CryptoQuant''s developer surface includes changelog, getting-started guide, API reference, engineering blog, authentication, documentation, pricing, and 28 more developer resources.'
+  CryptoQuant''s developer surface includes changelog, getting-started guide, API reference, engineering blog, authentication, documentation, pricing, and 27 more developer resources.'
 plans:
 - name: CryptoQuant Plans Pricing
   plan_count: 3
   slug: cryptoquant-plans-pricing
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: CryptoQuant Rate Limits
@@ -571,26 +570,26 @@ rules:
   slug: cryptoquant-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.74
+      contribution: -0.38
       facet: regulatory
       mean: 20.6
-      score: 15.7
+      score: 18.1
       weight: 0.15
     base: 42.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.88
+    uncapped: 42.24
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 68.4
     catalog_earned_first_party: 0.0
     catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.6
+  delta: 0.3
   facets:
     access_clarity: 6.4
     contract_governance: 31.8
@@ -598,7 +597,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 80.0
     operational_transparency: 21.4
-  previous_composite: 33.3
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -613,10 +612,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

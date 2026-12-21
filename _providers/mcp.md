@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 17
 apis:
 - description: The authoritative protocol definition for the Model Context Protocol, maintained at modelcontextprotocol.io and in the modelcontextprotocol/ specification GitHub repository. The TypeScript schema (sch
@@ -124,7 +128,7 @@ common:
   url: https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/CONTRIBUTING.md
 - group: other
   href: https://artifacts.apis.io/mcp/a2a/mcp-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/mcp-a2a.yml
 - group: auth
@@ -168,11 +172,11 @@ common:
   type: JSONLD
   url: json-ld/mcp-context.jsonld
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://modelcontextprotocol.io/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://modelcontextprotocol.io/.well-known/skills/index.json
 created: '2026-05-22'
@@ -289,7 +293,7 @@ overview: 'Model Context Protocol (MCP) is listed with 17 APIs on the [APIs.io](
 
 
   Model Context Protocol (MCP)''s developer surface includes engineering blog, developer portal, documentation, and 15 more developer resources.'
-random_paper: 12
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -304,18 +308,18 @@ rules:
   slug: mcp-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 30.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.44
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 18.0
       weight: 0.15
     base: 29.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.99
+    uncapped: 30.18
   coverage:
     artifact_dirs: 16
     catalog_earned: 57.2
@@ -323,7 +327,7 @@ score:
     catalog_gap: 57.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 23.5
@@ -331,16 +335,16 @@ score:
     developer_ergonomics: 50.5
     discoverability: 66.1
     operational_transparency: 28.6
-  previous_composite: 28.5
+  previous_composite: 30.0
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

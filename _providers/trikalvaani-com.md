@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -121,23 +125,23 @@ plans:
 - name: Trikaal Vaani Plans Pricing
   plan_count: 8
   slug: trikalvaani-com-plans-pricing
-random_paper: 26
+random_paper: 18
 score:
   band: emerging
-  composite: 15.4
+  composite: 15.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 7.3
+      score: 6.9
       weight: 0.15
     base: 16.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.41
+    uncapped: 15.35
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 34.0
     catalog_earned_first_party: 12.0
     catalog_gap: 81.0
@@ -157,7 +161,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.5
+  previous_composite: 15.4
   provenance:
     mcp: derived
     skills: unknown
@@ -166,9 +170,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

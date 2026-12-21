@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Swipefast API providing checkout, product, order, and analytics endpoints.
@@ -190,7 +194,7 @@ plans:
 - name: Swipefast Plans Pricing
   plan_count: 3
   slug: swipefast-io-plans-pricing
-random_paper: 11
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -206,14 +210,14 @@ rules:
   slug: swipefast-io-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 48.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 18.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -223,9 +227,9 @@ score:
       weight: 0.1
     base: 49.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.63
+    uncapped: 48.79
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
@@ -245,7 +249,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.4
+  previous_composite: 48.6
   provenance:
     conformance: derived
     mcp: derived
@@ -254,9 +258,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

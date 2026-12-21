@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-12-12'
+  score: 37.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'Live, free, unauthenticated endpoint behind the agentsmd wedge: POST /normalize accepts {source_format, content, targets} and returns {files, warnings, detected_formats}, converting between AGENTS.md,'
@@ -64,17 +68,32 @@ apis:
   baseurl_source: declared
   description: The APIMesh API from APIMesh — 1 operation(s) for apimesh.
   name: APIMesh API Mesh API
+  phrasing_intents:
+  - id: getRoot
+    intent: Get API info and available endpoints
+    question: What endpoints does API Mesh expose?
+  phrasing_ops: 1
   slug: apimesh-xyz-apimesh-api
 - baseURL: https://email-verify.apimesh.xyz
   baseurl_source: declared
   conformant_ops: 0
   description: The Health API from APIMesh — 1 operation(s) for health.
   name: APIMesh Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the service health
+    question: Is the service up right now?
+  phrasing_ops: 1
   slug: apimesh-xyz-health-api
 - baseURL: https://email-verify.apimesh.xyz
   baseurl_source: declared
   description: The Preview API from APIMesh — 1 operation(s) for preview.
   name: APIMesh Preview API
+  phrasing_intents:
+  - id: getPreview
+    intent: Get a free preview of web analysis results
+    question: Can I try web analysis without paying?
+  phrasing_ops: 1
   slug: apimesh-xyz-preview-api
 artifact_total: 13
 common:
@@ -111,7 +130,7 @@ common:
   type: Roadmap
   url: https://github.com/mbeato/APIMesh/blob/main/.planning/ROADMAP.md
 - group: commercial
-  title: ''
+  title: Per-call price list (README)
   type: Pricing
   url: https://github.com/mbeato/APIMesh#all-apis
 - group: start
@@ -127,11 +146,11 @@ common:
   type: Console
   url: https://apimesh.xyz/dashboard
 - group: other
-  title: ''
+  title: agentsmd live demo
   type: Playground
   url: https://agentsmd.apimesh.xyz/
 - group: other
-  title: ''
+  title: stripesig live demo
   type: Playground
   url: https://stripesig.apimesh.xyz/
 - group: commercial
@@ -143,15 +162,15 @@ common:
   type: PrivacyPolicy
   url: https://apimesh.xyz/legal/privacy
 - group: commercial
-  title: ''
+  title: Acceptable Use Policy
   type: Legal
   url: https://apimesh.xyz/legal/acceptable-use
 - group: commercial
-  title: ''
+  title: Refund and Credit Policy
   type: Legal
   url: https://apimesh.xyz/legal/refund
 - group: commercial
-  title: ''
+  title: Cookie Disclosure
   type: Legal
   url: https://apimesh.xyz/legal/cookies
 - group: other
@@ -168,7 +187,7 @@ common:
   type: AgentCard
   url: a2a/apimesh-xyz-a2a.yml
 - group: other
-  title: ''
+  title: A2A agent card (provider-hosted)
   type: AgentCard
   url: https://apimesh.xyz/.well-known/agent-card.json
 - group: agent
@@ -182,7 +201,7 @@ common:
   type: LLMsTxt
   url: llms/apimesh-xyz-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://apimesh.xyz/llms.txt
 - group: agent
@@ -286,7 +305,7 @@ common:
   type: DataLicense
   url: data-license/apimesh-xyz-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://apimesh.xyz/.well-known/agent-skills/index.json
 created: '2026-09-19'
@@ -320,7 +339,7 @@ plans:
 - name: APIMesh Plans Pricing
   plan_count: 2
   slug: apimesh-xyz-plans-pricing
-random_paper: 3
+random_paper: 31
 rate_limits:
 - limit_count: 4
   name: APIMesh Rate Limits
@@ -340,14 +359,14 @@ rules:
   slug: apimesh-xyz-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.49
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 25.0
       weight: 0.15
     - against: base
       contribution: -5.71
@@ -356,7 +375,7 @@ score:
       weight: 0.1
     base: 57.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.12
+    uncapped: 52.9
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.5
@@ -364,7 +383,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: -0.2
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -375,7 +394,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 57.4
+  previous_composite: 53.1
   provenance:
     conformance: first-party
     contracts:
@@ -389,9 +408,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

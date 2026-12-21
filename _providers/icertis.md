@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Icertis provides contract management APIs documented on their developer portal.
@@ -50,6 +54,10 @@ apis:
   slug: icertis-api
 artifact_total: 3
 common:
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.icertis.com/login/?redirectUrl=
 - group: auth
   href: https://artifacts.apis.io/icertis/security/icertis-trust-center.yml
   title: ''
@@ -74,6 +82,10 @@ common:
   title: ''
   type: SignUp
   url: https://www.icertis.com/research/webinars/august-demo/register/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.icertis.com/demo/
 - group: company
   title: ''
   type: Newsroom
@@ -132,7 +144,8 @@ common:
   type: DataProcessing
   url: privacy/icertis-privacy-policy.yml
 coverage:
-  detail: Developer portal pages are JavaScript-rendered and no machine‑readable OpenAPI spec was found.
+  checked: '2026-12-12'
+  detail: Documentation is served as a custom JavaScript-driven site with no machine‑readable OpenAPI, AsyncAPI, GraphQL or other contract discovered.
   evidence:
   - status: 200
     url: https://developer.icertis.com/
@@ -149,40 +162,41 @@ network: true
 overview: 'Icertis is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Contract Lifecycle Management, Contract Intelligence, and Legal Tech.
 
 
-  Icertis'' developer surface includes signup flow, documentation, engineering blog, and 15 more developer resources.'
-random_paper: 27
+  Icertis'' developer surface includes support, signup flow, pricing, documentation, engineering blog, and 15 more developer resources.'
+random_paper: 35
 score:
   band: emerging
-  composite: 18.2
+  composite: 19.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 15.2
       weight: 0.15
-    base: 18.53
+    base: 19.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.17
+    uncapped: 19.49
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: 1.3
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.6
+    developer_ergonomics: 16.3
     discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 12.9
+  previous_composite: 18.2
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -194,10 +208,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

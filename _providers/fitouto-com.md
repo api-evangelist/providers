@@ -37,7 +37,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/fitouto-com/capabilities/fitouto-com-capability-edges.yml
-  title: ''
+  title: Fitouto Business Capability Map
   type: CapabilityMap
   url: capabilities/fitouto-com-capability-edges.yml
 - group: agent

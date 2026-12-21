@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -89,81 +93,209 @@ apis:
   baseurl_source: declared
   description: Administration service endpoints for discovering available namespaces and providers (models) on the SAP Analytics Cloud tenant.
   name: SAP BI Tools Administration API
+  phrasing_intents:
+  - id: listNamespaces
+    intent: List namespaces available for data export
+    question: Which namespaces contain models I can export data from?
+  - id: listProviders
+    intent: List models available for data export
+    question: Which SAP Analytics Cloud models can I export data from?
+  phrasing_ops: 2
   slug: sap-bi-tools-administration-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Logon and logoff endpoints for obtaining and invalidating session tokens required for all subsequent API calls.
   name: SAP BI Tools Authentication API
+  phrasing_intents:
+  - id: logon
+    intent: Log in to the BI Platform and get a token
+    question: How do I authenticate against the BI Platform and get a logon token?
+  - id: logoff
+    intent: Log out and invalidate the session token
+    question: How do I end my session on the BI Platform?
+  phrasing_ops: 2
   slug: sap-bi-tools-authentication-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Manage calendar events and tasks used for planning workflows and scheduling in SAP Analytics Cloud.
   name: SAP BI Tools Calendars API
+  phrasing_intents:
+  - id: listCalendars
+    intent: List calendar events and tasks
+    question: What calendar events and tasks are configured in SAP Analytics Cloud?
+  phrasing_ops: 1
   slug: sap-bi-tools-calendars-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Execute CMS queries against the BI Platform repository to search for objects using CMS query language syntax.
   name: SAP BI Tools CMS Query API
+  phrasing_intents:
+  - id: executeCmsQueryGet
+    intent: Run a CMS query with a GET request
+    question: How do I search the BI Platform repository with a simple CMS query?
+  - id: executeCmsQueryPost
+    intent: Run a complex CMS query with a POST request
+    question: How do I run a long or complex CMS query that exceeds URL length?
+  phrasing_ops: 2
   slug: sap-bi-tools-cms-query-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Manage content items in the Content Network including retrieving, publishing, and deleting both private and public content packages.
   name: SAP BI Tools Content Items API
+  phrasing_intents:
+  - id: listContentItems
+    intent: List content items in the Content Network
+    question: Which stories, models and packages are available in the Content Network?
+  - id: publishContentItem
+    intent: Publish a content item to the Content Network
+    question: How do I share a story or model with other tenants?
+  - id: getContentItem
+    intent: Get a content item from the Content Network
+    question: What are the details of a content item in the Content Network?
+  - id: deleteContentItem
+    intent: Delete a private content item from the Content Network
+    question: Can I remove a private content item I published?
+  phrasing_ops: 4
   slug: sap-bi-tools-content-items-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Provider service endpoints for retrieving fact data from specific models. Fact data includes the transactional records with associated dimension values and measures.
   name: SAP BI Tools Fact Data API
+  phrasing_intents:
+  - id: getFactData
+    intent: Export fact data from a model
+    question: How do I pull transactional records out of an SAC model?
+  phrasing_ops: 1
   slug: sap-bi-tools-fact-data-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Import content items from the Content Network into the local SAP Analytics Cloud tenant.
   name: SAP BI Tools Import API
+  phrasing_intents:
+  - id: importContentItem
+    intent: Import a content item from the Content Network
+    question: How do I import a story or model from the Content Network into my tenant?
+  phrasing_ops: 1
   slug: sap-bi-tools-import-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Manage BI Inbox items including viewing received reports and scheduled instances.
   name: SAP BI Tools Inbox API
+  phrasing_intents:
+  - id: listInboxItems
+    intent: List items in the BI Inbox
+    question: Which reports and documents are waiting for me in the BI Inbox?
+  phrasing_ops: 1
   slug: sap-bi-tools-inbox-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Browse and query the CMS InfoStore repository to access documents, folders, users, groups, and other BI Platform objects.
   name: SAP BI Tools InfoStore API
+  phrasing_intents:
+  - id: getInfoStoreRoot
+    intent: Get the InfoStore root folder
+    question: Where is the root of the InfoStore repository?
+  - id: getInfoStoreObject
+    intent: Get an InfoStore object
+    question: How do I look up a document or folder in the InfoStore by its ID?
+  - id: getInfoStoreChildren
+    intent: List children of an InfoStore object
+    question: How do I browse the contents of an InfoStore folder?
+  phrasing_ops: 3
   slug: sap-bi-tools-infostore-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Provider service endpoints for retrieving master data from specific model dimensions. Master data includes the dimension member lists with their attributes and hierarchies.
   name: SAP BI Tools Master Data API
+  phrasing_intents:
+  - id: getMasterDataOverview
+    intent: Get an overview of a model's master data
+    question: What master data dimensions exist in a SAC model?
+  - id: getDimensionMasterData
+    intent: Get master data for one dimension
+    question: How do I export the member list of a single dimension from a SAC model?
+  phrasing_ops: 2
   slug: sap-bi-tools-master-data-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Provider service endpoints for retrieving OData metadata documents describing the structure of models, dimensions, and measures.
   name: SAP BI Tools Metadata API
+  phrasing_intents:
+  - id: getModelMetadata
+    intent: Get the OData metadata for a model
+    question: What does the data model expose for a given model ID?
+  phrasing_ops: 1
   slug: sap-bi-tools-metadata-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Browse and manage resources within the SAP Analytics Cloud file repository including stories, models, and folders.
   name: SAP BI Tools Resources API
+  phrasing_intents:
+  - id: listResources
+    intent: List stories, models and folders
+    question: How do I list the stories and models in my tenant?
+  phrasing_ops: 1
   slug: sap-bi-tools-resources-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Schedule reports and documents for execution with configurable parameters, recurrence, and destination options.
   name: SAP BI Tools Scheduling API
+  phrasing_intents:
+  - id: scheduleDocumentNow
+    intent: Run a document immediately
+    question: How do I run a scheduled document right away instead of waiting for its schedule?
+  phrasing_ops: 1
   slug: sap-bi-tools-scheduling-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Manage analytic stories including dashboards and reports. Stories are the primary visualization artifact in SAP Analytics Cloud.
   name: SAP BI Tools Stories API
+  phrasing_intents:
+  - id: listStories
+    intent: List stories on the tenant
+    question: Which stories are available on my SAP Analytics Cloud tenant?
+  - id: getStory
+    intent: Get a story by ID
+    question: How do I fetch one story's structure and models by its ID?
+  phrasing_ops: 2
   slug: sap-bi-tools-stories-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: SCIM 2.0 endpoints for managing teams and group memberships for access control in SAP Analytics Cloud.
   name: SAP BI Tools Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams (SCIM 2.0)
+    question: Which user groups are configured as teams in SAP Analytics Cloud?
+  - id: createTeam
+    intent: Create a team (SCIM 2.0)
+    question: How do I create a new user group to organize content sharing?
+  phrasing_ops: 2
   slug: sap-bi-tools-teams-api
 - baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: SCIM 2.0 endpoints for managing user accounts, provisioning, and deprovisioning in SAP Analytics Cloud.
   name: SAP BI Tools Users API
+  phrasing_intents:
+  - id: listUsersScim1
+    intent: List users provisioned with SCIM 1.1
+    question: Which users are provisioned in SAP Analytics Cloud using SCIM 1.1?
+  - id: listUsersScim2
+    intent: List users provisioned with SCIM 2.0
+    question: Who are the users provisioned in SAP Analytics Cloud using SCIM 2.0?
+  - id: createUserScim2
+    intent: Create a user with SCIM 2.0
+    question: How do I provision a new user in SAP Analytics Cloud using SCIM 2.0?
+  - id: getUserScim2
+    intent: Get a user by ID with SCIM 2.0
+    question: What roles and teams does a provisioned user have?
+  - id: updateUserScim2
+    intent: Update a user with SCIM 2.0
+    question: How do I deactivate a provisioned user's account?
+  - id: deleteUserScim2
+    intent: Delete a user with SCIM 2.0
+    question: How do I permanently remove a provisioned user?
+  phrasing_ops: 6
   slug: sap-bi-tools-users-api
 arazzos:
 - description: Log on, run a complex CMS query via POST, then drill into the first matching object and list its children.
@@ -386,7 +518,7 @@ common:
   url: finops/sap-bi-tools-finops.yml
 - group: other
   href: https://artifacts.apis.io/sap-bi-tools/capabilities/sap-bi-tools-capability-edges.yml
-  title: ''
+  title: SAP BI Tools Business Capability Map
   type: CapabilityMap
   url: capabilities/sap-bi-tools-capability-edges.yml
 - group: operate
@@ -394,11 +526,11 @@ common:
   type: IssueTracker
   url: https://github.com/SAP-samples/analytics-cloud-export-api-wrapper/issues
 - group: other
-  title: ''
+  title: Sap
   type: ParentCompany
   url: https://apis.io/providers/sap/
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/SAP-samples/analytics-cloud-export-api-wrapper/blob/main/LICENSE
 - group: agent
@@ -427,72 +559,72 @@ common:
   url: https://www.postman.com/kinlaneapi/sap-bi-tools/overview
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-cms-query-drilldown-workflow.yml
-  title: ''
+  title: SAP BI Tools CMS Query Drilldown
   type: Arazzo
   url: arazzo/sap-bi-tools-cms-query-drilldown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-create-team-with-member-workflow.yml
-  title: ''
+  title: SAP BI Tools Create a SAC Team With a Member
   type: Arazzo
   url: arazzo/sap-bi-tools-create-team-with-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-export-dimension-master-data-workflow.yml
-  title: ''
+  title: SAP BI Tools Export Dimension Master Data
   type: Arazzo
   url: arazzo/sap-bi-tools-export-dimension-master-data-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-export-model-fact-data-workflow.yml
-  title: ''
+  title: SAP BI Tools Export Model Fact Data
   type: Arazzo
   url: arazzo/sap-bi-tools-export-model-fact-data-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-import-content-item-workflow.yml
-  title: ''
+  title: SAP BI Tools Import a Content Network Item
   type: Arazzo
   url: arazzo/sap-bi-tools-import-content-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-list-and-inspect-story-workflow.yml
-  title: ''
+  title: SAP BI Tools List and Inspect a SAC Story
   type: Arazzo
   url: arazzo/sap-bi-tools-list-and-inspect-story-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-logon-browse-folder-workflow.yml
-  title: ''
+  title: SAP BI Tools Logon and Browse a Folder
   type: Arazzo
   url: arazzo/sap-bi-tools-logon-browse-folder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-provision-scim-user-workflow.yml
-  title: ''
+  title: SAP BI Tools Provision a SAC User
   type: Arazzo
   url: arazzo/sap-bi-tools-provision-scim-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-publish-content-item-workflow.yml
-  title: ''
+  title: SAP BI Tools Publish a Content Network Item
   type: Arazzo
   url: arazzo/sap-bi-tools-publish-content-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-query-and-schedule-document-workflow.yml
-  title: ''
+  title: SAP BI Tools Query and Schedule a Document
   type: Arazzo
   url: arazzo/sap-bi-tools-query-and-schedule-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-retire-content-item-workflow.yml
-  title: ''
+  title: SAP BI Tools Retire a Content Network Item
   type: Arazzo
   url: arazzo/sap-bi-tools-retire-content-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-schedule-and-poll-inbox-workflow.yml
-  title: ''
+  title: SAP BI Tools Schedule and Poll the BI Inbox
   type: Arazzo
   url: arazzo/sap-bi-tools-schedule-and-poll-inbox-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-session-lifecycle-workflow.yml
-  title: ''
+  title: SAP BI Tools Session Lifecycle
   type: Arazzo
   url: arazzo/sap-bi-tools-session-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-bi-tools/arazzo/sap-bi-tools-story-resource-crossref-workflow.yml
-  title: ''
+  title: SAP BI Tools Story and Resource Cross-Reference
   type: Arazzo
   url: arazzo/sap-bi-tools-story-resource-crossref-workflow.yml
 - group: start
@@ -804,7 +936,7 @@ plans:
 - name: SAP BI Tools Plans Pricing
   plan_count: 1
   slug: sap-bi-tools-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: SAP BI Tools Rate Limits
@@ -859,13 +991,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 57.51
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 46
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
@@ -873,7 +1005,7 @@ score:
     developer_ergonomics: 45.3
     discoverability: 67.9
     operational_transparency: 47.6
-  previous_composite: 57.7
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -889,8 +1021,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -60,31 +64,70 @@ apis:
   baseurl_source: declared
   description: The Insights API from ClearSlide — 1 operation(s) for insights.
   name: ClearSlide Insights API
+  phrasing_intents:
+  - id: getInsights
+    intent: Get engagement insights for a sent pitch
+    question: How engaged were recipients with a pitch I sent?
+  phrasing_ops: 1
   slug: clearslide-insights-api
 - baseURL: https://platform.clearslide.com
   baseurl_source: declared
   description: The Links API from ClearSlide — 1 operation(s) for links.
   name: ClearSlide Links API
+  phrasing_intents:
+  - id: postLinks
+    intent: Create a trackable link for a presentation
+    question: How do I create a link that tracks who opens my presentation?
+  phrasing_ops: 1
   slug: clearslide-links-api
 - baseURL: https://platform.clearslide.com
   baseurl_source: declared
   description: The Meetings API from ClearSlide — 2 operation(s) for meetings.
   name: ClearSlide Meetings API
+  phrasing_intents:
+  - id: getScheduledMeetings
+    intent: List scheduled meetings
+    question: Which meetings are scheduled in ClearSlide?
+  - id: postScheduledMeeting
+    intent: Reserve a temporary scheduled meeting
+    question: How do I reserve a temporary meeting room?
+  - id: putScheduledMeeting
+    intent: Update a scheduled meeting
+    question: How do I cancel a scheduled meeting?
+  phrasing_ops: 3
   slug: clearslide-meetings-api
 - baseURL: https://platform.clearslide.com
   baseurl_source: declared
   description: The Presentations API from ClearSlide — 1 operation(s) for presentations.
   name: ClearSlide Presentations API
+  phrasing_intents:
+  - id: getPresentations
+    intent: List presentations
+    question: Which presentations have I uploaded?
+  phrasing_ops: 1
   slug: clearslide-presentations-api
 - baseURL: https://platform.clearslide.com
   baseurl_source: declared
   description: The Upload API from ClearSlide — 2 operation(s) for upload.
   name: ClearSlide Upload API
+  phrasing_intents:
+  - id: postUpload
+    intent: Get credentials to upload a file to S3
+    question: How do I upload a file to ClearSlide for use in presentations?
+  - id: getUploadStatus
+    intent: Check whether a file upload finished
+    question: Has my uploaded file finished processing?
+  phrasing_ops: 2
   slug: clearslide-upload-api
 - baseURL: https://platform.clearslide.com
   baseurl_source: declared
   description: The Users API from ClearSlide — 1 operation(s) for users.
   name: ClearSlide Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users
+    question: Which users are in our ClearSlide account?
+  phrasing_ops: 1
   slug: clearslide-users-api
 - description: ClearSlide's SCIM 2.0 (RFC 7644) user and group provisioning API, for automating directory sync from an identity provider. Serves /scim/ServiceProviderConfigs, /scim/Schemas (core User and Group), ful
   name: ClearSlide SCIM API
@@ -161,7 +204,7 @@ common:
   type: Newsroom
   url: https://www.showpad.com/press
 - group: other
-  title: ''
+  title: Showpad
   type: ParentCompany
   url: https://apis.io/providers/showpad/
 - group: company
@@ -321,7 +364,7 @@ plans:
 - name: ClearSlide Plans Pricing
   plan_count: 2
   slug: clearslide-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: ClearSlide Rate Limits
@@ -350,10 +393,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 3.21
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 36.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -363,15 +406,15 @@ score:
       weight: 0.1
     base: 50.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.46
+    uncapped: 53.49
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 41
     catalog_earned: 50.8
     catalog_earned_first_party: 8.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 35.6
@@ -384,7 +427,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 53.7
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -404,9 +447,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

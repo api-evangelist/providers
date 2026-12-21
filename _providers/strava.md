@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-12-12'
+  score: 54.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -180,11 +184,14 @@ apis:
     question: Can I get heart rate and cadence data for a ride as separate streams?
   phrasing_ops: 1
   slug: strava-streams-api
-artifact_total: 54
+artifact_total: 56
 asyncapis:
 - description: 'AsyncAPI definition for Strava''s Webhook Events API. Strava uses a push subscription model: an application creates a single push subscription with a callback URL and an application-defined verify_toke'
   name: Strava Webhooks API
   slug: strava-webhooks-asyncapi
+- description: ''
+  name: Strava Webhooks
+  slug: strava-webhooks
 collections:
 - collection_type: open
   name: Strava Activities API
@@ -214,6 +221,11 @@ collections:
   name: Strava API
   slug: open-strava
 common:
+- group: design
+  href: https://artifacts.apis.io/strava/asyncapi/strava-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/strava-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/strava/skills/_index.yml
   title: ''
@@ -342,7 +354,7 @@ common:
   url: https://developers.strava.com/docs/getting-started
 - group: other
   href: https://artifacts.apis.io/strava/capabilities/strava-capability-edges.yml
-  title: ''
+  title: Strava Business Capability Map
   type: CapabilityMap
   url: capabilities/strava-capability-edges.yml
 - group: build
@@ -437,6 +449,10 @@ common:
   title: ''
   type: App Registration
   url: https://www.strava.com/settings/api
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.strava.com/apps
 - group: commercial
   href: https://artifacts.apis.io/strava/terms/strava-terms-of-service.yml
   title: ''
@@ -557,15 +573,15 @@ network: true
 overview: 'Strava publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Activities API, Athletes API, Clubs API, and 5 more. Tagged areas include Cycling, Fitness, Fitness Tracking, Running, and Sports.
 
 
-  The Strava catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Strava catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Strava''s developer surface includes changelog, support, pricing, getting-started guide, authentication, documentation, engineering blog, and 45 more developer resources.'
+  Strava''s developer surface includes changelog, support, pricing, getting-started guide, authentication, documentation, engineering blog, and 47 more developer resources.'
 plans:
 - name: Strava Plans Pricing
   plan_count: 3
   slug: strava-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Strava Rate Limits
@@ -613,7 +629,7 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.3
+  composite: 61.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -628,9 +644,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.23
+    base: 58.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.29
+    uncapped: 61.7
   coverage:
     artifact_dirs: 44
     catalog_earned: 66.0
@@ -638,15 +654,15 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.8
+  delta: -1.6
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
     contract_quality: 71.1
-    developer_ergonomics: 63.3
-    discoverability: 75.0
+    developer_ergonomics: 58.7
+    discoverability: 68.3
     operational_transparency: 57.1
-  previous_composite: 52.5
+  previous_composite: 63.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -656,16 +672,16 @@ score:
       marker_coverage: 0.0
       total: 8
     mcp: first-party
-    skills: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -683,6 +699,10 @@ security:
   name: Strava Vulnerability Disclosure
   slug: strava-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: strava-activities-fetch-with-laps
+  slug: strava-activities-fetch-with-laps
 slug: strava
 tags:
 - Cycling

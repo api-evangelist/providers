@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 26
 apis:
 - baseURL: https://access.api.cotality.com.au
@@ -351,22 +355,22 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-authenticate-and-call.md
-  title: ''
+  title: Authenticate against the Cotality Australia APIs and make a first call
   type: AgentSkill
   url: skills/corelogic-au-authenticate-and-call.md
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-address-to-property-record.md
-  title: ''
+  title: Resolve an Australian address to a CoreLogic property record
   type: AgentSkill
   url: skills/corelogic-au-address-to-property-record.md
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-value-a-property.md
-  title: ''
+  title: Value an Australian property with IntelliVal and back it with comparables
   type: AgentSkill
   url: skills/corelogic-au-value-a-property.md
 - group: agent
   href: https://artifacts.apis.io/corelogic-au/skills/corelogic-au-auction-clearance-and-market-trends.md
-  title: ''
+  title: Pull Australian auction clearance rates and suburb market trends
   type: AgentSkill
   url: skills/corelogic-au-auction-clearance-and-market-trends.md
 - group: company
@@ -385,16 +389,6 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/cotality_au/
-coverage:
-  checked: '2026-12-08'
-  detail: Cotality developer portal returns HTML/Incapsula-protected pages for OpenAPI endpoints, blocking access to a spec.
-  evidence:
-  - status: 403
-    url: https://api.corelogic.asia/openapi.json
-  - status: 200
-    url: https://developer.corelogic.asia/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-07-26'
 description: 'CoreLogic Australia — trading as Cotality since the 2025 global rebrand, and operating the RP Data platform through RP Data Pty Ltd — is the dominant independent property data, analytics and valuation provider in Australia and New Zealand. It sits in the middle of the Australian property value chain: it aggregates state land-registry and valuer-general records, agent and portal listing campaigns, auction results and rental campaigns into a single property spine, then sells that spine back to banks, mortgage brokers, valuers, insurers, agents and government. Its commercial products include the RP Data / RP Professional desktop, the IntelliVal automated valuation model, the CoreLogic Home Value Index, Cordell construction cost data, Cityscope commercial property data, and the PSX valuation ordering exchange. Its API posture is genuinely developer-facing but commercially licensed: a live Backstage-based Cotality Developer Portal at developer.corelogic.asia offers self-serve signup
   and self-serve creation of sandbox OAuth clients against a deliberately restricted evaluation dataset with request quotas, while every production API host in the *.api.cotality.com.au family answers 401 "Access token is missing" and requires a signed commercial data licence. Australia has no MLS and no RESO mandate — CoreLogic''s RESO Web API and Data Dictionary certifications belong to Trestle, its United States MLS platform, not to this Australian surface. The Australian APIs are proprietary REST/JSON over an Apigee gateway with OAuth 2.0 client credentials; no OData $metadata, no RESO endpoint, and no RESO Universal Property Identifier appears anywhere in the Australian developer portal.'
@@ -415,7 +409,7 @@ overview: 'CoreLogic Australia is listed with 26 APIs on the [APIs.io](https://a
 
 
   CoreLogic Australia''s developer surface includes documentation, getting-started guide, signup flow, authentication, sandbox, support, FAQ, and 45 more developer resources.'
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: CoreLogic Australia Rate Limits
@@ -427,26 +421,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials/implicit
 score:
   band: thin
-  composite: 32.4
+  composite: 32.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 2.65
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 32.8
       weight: 0.15
     base: 29.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.43
+    uncapped: 32.49
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.7
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -461,7 +455,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 27.7
+  previous_composite: 32.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -471,9 +465,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

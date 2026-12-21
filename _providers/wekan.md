@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 163
   human_in_the_loop: 1
@@ -511,7 +515,7 @@ artifact_total: 25
 common:
 - group: other
   href: https://artifacts.apis.io/wekan/capabilities/wekan-capability-edges.yml
-  title: ''
+  title: WeKan Business Capability Map
   type: CapabilityMap
   url: capabilities/wekan-capability-edges.yml
 - group: agent
@@ -577,7 +581,7 @@ overview: 'WeKan publishes 2 API contracts, indexed on the [APIs.io](https://api
 
 
   WeKan''s developer surface includes authentication and 10 more developer resources.'
-random_paper: 2
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -648,8 +652,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

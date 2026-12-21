@@ -34,7 +34,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/dilapidationscost-co-uk/capabilities/dilapidationscost-co-uk-capability-edges.yml
-  title: ''
+  title: Dilapidations Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/dilapidationscost-co-uk-capability-edges.yml
 - group: agent
@@ -195,7 +195,7 @@ plans:
 - name: Dilapidations Cost Plans Pricing
   plan_count: 0
   slug: dilapidationscost-co-uk-plans-pricing
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Dilapidations Cost Rate Limits

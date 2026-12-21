@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-12-12'
+  score: 49.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -62,72 +66,253 @@ apis:
   baseurl_source: declared
   description: Obtenção de tokens de acesso OAuth2.
   name: signdocs-com-br Authentication API
+  phrasing_intents:
+  - id: createToken
+    intent: Get a client credentials access token
+    question: How do I get a JWT access token for my client credentials?
+  phrasing_ops: 1
   slug: signdocs-com-br-authentication-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Upload, confirmação e download de documentos vinculados a transações.
   name: signdocs-com-br Documents API
+  phrasing_intents:
+  - id: uploadDocument
+    intent: Upload a document to a transaction
+    question: How do I send a signed document to a transaction by base64?
+  - id: presignDocumentUpload
+    intent: Get a pre-signed S3 URL for a document
+    question: How do I upload a large document to a transaction without sending it in the request body?
+  - id: confirmDocumentUpload
+    intent: Confirm a presigned document upload
+    question: How do I confirm that a document uploaded to a presigned URL was saved?
+  - id: downloadDocument
+    intent: Get download links for a transaction's documents
+    question: Where do I get links to download the original and signed documents?
+  phrasing_ops: 4
   slug: signdocs-com-br-documents-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Envelopes para assinatura com múltiplos signatários. Um envelope agrupa sessões de assinatura sobre o mesmo documento, suportando fluxos paralelos ou sequenciais.
   name: signdocs-com-br Envelopes API
+  phrasing_intents:
+  - id: createEnvelope
+    intent: Create an envelope for multiple signers
+    question: How do I create an envelope that collects signatures from several signers?
+  - id: getEnvelope
+    intent: Get an envelope and its sessions
+    question: What are the details of an envelope and the status of each signing session?
+  - id: addEnvelopeSession
+    intent: Add a signer to an envelope
+    question: How do I add a new signatory to an envelope?
+  - id: getEnvelopeCombinedStamp
+    intent: Get the combined signed stamp of an envelope
+    question: Where do I get the final PDF with all signatures combined?
+  - id: cancelEnvelope
+    intent: Cancel an envelope and its pending sessions
+    question: How do I cancel an envelope so pending signers can't sign?
+  phrasing_ops: 5
   slug: signdocs-com-br-envelopes-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Consulta de pacotes de evidência criptograficamente assinados.
   name: signdocs-com-br Evidence API
+  phrasing_intents:
+  - id: getEvidence
+    intent: Get a transaction's evidence package
+    question: Where can I get the evidence package for a transaction?
+  phrasing_ops: 1
   slug: signdocs-com-br-evidence-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   conformant_ops: 2
   description: Verificação de disponibilidade e histórico de saúde da API.
   name: signdocs-com-br Health API
+  phrasing_intents:
+  - id: checkHealth
+    intent: Check API and component health
+    question: Is the API up and all its components working?
+  - id: getHealthHistory
+    intent: Get API health history
+    question: What has been the API's uptime and incident history?
+  phrasing_ops: 2
   slug: signdocs-com-br-health-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Preparação e conclusão de assinatura digital com certificado ICP-Brasil A1.
   name: signdocs-com-br Signing API
+  phrasing_intents:
+  - id: prepareSigning
+    intent: Prepare a digital signature with a Brazilian A1 certificate
+    question: How do I get the hash a Brazilian A1 certificate holder must sign?
+  - id: completeSigning
+    intent: Submit a digital signature
+    question: How do I submit the raw signature a Brazilian A1 certificate generated?
+  phrasing_ops: 2
   slug: signdocs-com-br-signing-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Sessões de assinatura (Assinatura Expressa). Abstração de alto nível que cria transação, etapas, documento e token de embed em uma única chamada. Retorna uma URL e clientSecret para integração via red
   name: signdocs-com-br Signing Sessions API
+  phrasing_intents:
+  - id: createSigningSession
+    intent: Create a signing session
+    question: How do I start a signing session for a document?
+  - id: listSigningSessions
+    intent: List signing sessions by status
+    question: Which signing sessions are still active?
+  - id: getSigningSession
+    intent: Get a signing session's bootstrap data
+    question: What do I need to embed a signing session in my app?
+  - id: advanceSigningSession
+    intent: Advance a signing session's step
+    question: How do I move a signing session to the next step?
+  - id: getSigningSessionStatus
+    intent: Poll a signing session's status
+    question: Has a signing session been completed yet?
+  - id: cancelSigningSession
+    intent: Cancel a signing session
+    question: Can I cancel a signing session that hasn't been completed?
+  - id: resendSigningSessionInvite
+    intent: Re-send a signing session invite
+    question: How do I resend the invite for a signing session that never arrived?
+  - id: mintSigningSessionLink
+    intent: Generate a new signing link for a session
+    question: Can I get a fresh signing link for a session without creating a new transaction?
+  phrasing_ops: 9
   slug: signdocs-com-br-signingsessions-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Listagem, início e conclusão de etapas de verificação de identidade.
   name: signdocs-com-br Steps API
+  phrasing_intents:
+  - id: listSteps
+    intent: List the steps of an identity verification transaction
+    question: What are the verification steps and their status for a transaction?
+  - id: startStep
+    intent: Start an identity verification step
+    question: How do I kick off a biometric liveness check for a transaction?
+  - id: completeStep
+    intent: Submit data to complete an identity verification step
+    question: How do I submit the OTP code to finish a verification step?
+  phrasing_ops: 3
   slug: signdocs-com-br-steps-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Criação, consulta, cancelamento e finalização de transações de assinatura.
   name: signdocs-com-br Transactions API
+  phrasing_intents:
+  - id: createTransaction
+    intent: Create a signature transaction
+    question: How do I start an electronic signature transaction for a document?
+  - id: listTransactions
+    intent: List my tenant's signature transactions
+    question: Which signature transactions has my tenant completed?
+  - id: getTransaction
+    intent: Get a signature transaction
+    question: What are the steps and signer details of a transaction?
+  - id: cancelTransaction
+    intent: Cancel a pending signature transaction
+    question: Can I cancel a signature transaction that hasn't finished yet?
+  - id: finalizeTransaction
+    intent: Finalize a signature transaction
+    question: How do I generate the signed evidence package for a completed transaction?
+  phrasing_ops: 5
   slug: signdocs-com-br-transactions-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Sessões de Confiança. Autenticação verificável para qualquer ação digital — sem necessidade de documento PDF. Mesma máquina de estado e mesmo pacote de evidências das SigningSessions, mas com `purpose
   name: signdocs-com-br Trust Sessions API
+  phrasing_intents:
+  - id: createTrustSession
+    intent: Create a trust session for action authentication
+    question: How do I create a trust session for a user to authenticate an action?
+  - id: listTrustSessions
+    intent: List trust sessions by status
+    question: Which trust sessions are still active?
+  - id: getTrustSession
+    intent: Get bootstrap data for a trust session
+    question: What action is a trust session authenticating?
+  - id: advanceTrustSession
+    intent: Advance a trust session through its steps
+    question: How do I send an OTP code to complete a trust session?
+  - id: getTrustSessionStatus
+    intent: Poll the status of a trust session
+    question: Has a trust session finished yet?
+  - id: cancelTrustSession
+    intent: Cancel an active trust session
+    question: Can I cancel a trust session that is still active?
+  - id: resendTrustSessionOtp
+    intent: Re-send the OTP for a trust session
+    question: How do I resend the OTP challenge for a trust session?
+  phrasing_ops: 7
   slug: signdocs-com-br-trustsessions-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Gerenciamento de enrollment biométrico de usuários.
   name: signdocs-com-br Users API
+  phrasing_intents:
+  - id: enrollUsersBatch
+    intent: Enroll many users in one request
+    question: How do I bulk enroll employees with their photos in one request?
+  - id: getEnrollment
+    intent: Check a user's biometric enrollment
+    question: Has a user been enrolled for liveness?
+  - id: deleteEnrollment
+    intent: Delete a user's biometric enrollment
+    question: How do I delete a user's face enrollment for LGPD?
+  - id: enrollUser
+    intent: Enroll a user's biometric image
+    question: How do I register a user's face for liveness?
+  phrasing_ops: 4
   slug: signdocs-com-br-users-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Verificação pública de evidências de assinatura.
   name: signdocs-com-br Verification API
+  phrasing_intents:
+  - id: verifyDocument
+    intent: Check whether a PDF has a digital signature
+    question: Does this PDF contain a digital signature embedded in it?
+  - id: verifyEnvelope
+    intent: Check a multi-signer envelope
+    question: Has a multi-signer envelope been completed?
+  - id: verifyEvidence
+    intent: Check a signature evidence
+    question: Can a third party verify a signature transaction by its evidence ID?
+  - id: getVerificationDownloads
+    intent: Get download URLs for a signature evidence
+    question: Where do I download the signed PDF and evidence package for a signature?
+  phrasing_ops: 4
   slug: signdocs-com-br-verification-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Registro, listagem, remoção e teste de webhooks para notificações de eventos.
   name: signdocs-com-br Webhooks API
+  phrasing_intents:
+  - id: registerWebhook
+    intent: Register a webhook endpoint
+    question: How do I start receiving event notifications at my own HTTPS endpoint?
+  - id: listWebhooks
+    intent: List my tenant's webhooks
+    question: Which webhook endpoints have I registered for event notifications?
+  - id: deleteWebhook
+    intent: Remove a webhook
+    question: How do I stop event notifications being sent to an endpoint?
+  - id: testWebhook
+    intent: Send a test payload to a webhook
+    question: Can I check that my webhook endpoint actually receives test notifications?
+  phrasing_ops: 4
   slug: signdocs-com-br-webhooks-api
 - baseURL: https://api.signdocs.com.br
   baseurl_source: declared
   description: Operações em grupos de documentos com múltiplos signatários.
   name: signdocs-com-br Document Groups API
+  phrasing_intents:
+  - id: generateCombinedStamp
+    intent: Generate a combined stamp for a document group
+    question: How do I get one PDF with all signatures combined into a visual stamp?
+  phrasing_ops: 1
   slug: signdocs-com-br-document-groups-api
 artifact_total: 62
 asyncapis:
@@ -137,7 +322,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/signdocs-com-br/capabilities/signdocs-com-br-capability-edges.yml
-  title: ''
+  title: signdocs-com-br Business Capability Map
   type: CapabilityMap
   url: capabilities/signdocs-com-br-capability-edges.yml
 - group: agent
@@ -413,7 +598,7 @@ overview: 'signdocs-com-br publishes 1 API contract, indexed on the [APIs.io](ht
 
 
   signdocs-com-br''s developer surface includes sandbox, authentication, getting-started guide, API reference, and 28 more developer resources.'
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 1
   name: signdocs-com-br Rate Limits
@@ -437,10 +622,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.09
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 22.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -450,15 +635,15 @@ score:
       weight: 0.1
     base: 46.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.83
+    uncapped: 46.81
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 63.8
     catalog_earned_first_party: 8.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -479,7 +664,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.0
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -495,9 +680,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -511,7 +696,7 @@ security:
 - kind: domain-security
   name: signdocs-com-br Domain Security
   slug: signdocs-com-br-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: signdocs-com-br Vulnerability Disclosure
   slug: signdocs-com-br-vulnerability-disclosure

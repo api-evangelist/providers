@@ -4,6 +4,6 @@ layout: provider
 name: saas-management
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 2
 slug: saas-management
 ---

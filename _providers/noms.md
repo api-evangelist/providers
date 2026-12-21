@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-12-12'
+  score: 36.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -140,7 +144,7 @@ artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/noms/capabilities/noms-capability-edges.yml
-  title: ''
+  title: Noms Business Capability Map
   type: CapabilityMap
   url: capabilities/noms-capability-edges.yml
 - group: agent
@@ -318,7 +322,7 @@ plans:
 - name: Noms Plans Pricing
   plan_count: 4
   slug: noms-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Noms Rate Limits
@@ -342,10 +346,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.35
+      contribution: 1.34
       facet: regulatory
       mean: 12.1
-      score: 21.1
+      score: 21.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -355,7 +359,7 @@ score:
       weight: 0.1
     base: 50.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.82
+    uncapped: 50.81
   coverage:
     artifact_dirs: 27
     catalog_earned: 77.0
@@ -363,7 +367,7 @@ score:
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 19.7
@@ -371,7 +375,7 @@ score:
     developer_ergonomics: 26.7
     discoverability: 83.9
     operational_transparency: 38.1
-  previous_composite: 58.5
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -386,10 +390,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -402,7 +406,7 @@ security:
 - kind: domain-security
   name: Noms Domain Security
   slug: noms-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Noms Vulnerability Disclosure
   slug: noms-vulnerability-disclosure

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.0
-  scored_at: '2026-12-12'
+  score: 54.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -170,7 +174,7 @@ common:
   url: finops/datahub-finops.yml
 - group: other
   href: https://artifacts.apis.io/datahub/capabilities/datahub-capability-edges.yml
-  title: ''
+  title: DataHub Business Capability Map
   type: CapabilityMap
   url: capabilities/datahub-capability-edges.yml
 - group: operate
@@ -190,7 +194,7 @@ common:
   type: ContributionGuide
   url: https://github.com/datahub-project/datahub/blob/master/docs/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/datahub-project/datahub/blob/master/LICENSE
 - group: agent
@@ -214,37 +218,37 @@ common:
   url: https://www.postman.com/kinlaneapi/datahub/overview
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-add-glossary-terms-workflow.yml
-  title: ''
+  title: DataHub Add Glossary Terms to a Dataset
   type: Arazzo
   url: arazzo/datahub-add-glossary-terms-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-assign-ownership-workflow.yml
-  title: ''
+  title: DataHub Assign Dataset Ownership
   type: Arazzo
   url: arazzo/datahub-assign-ownership-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-decommission-dataset-workflow.yml
-  title: ''
+  title: DataHub Decommission a Dataset
   type: Arazzo
   url: arazzo/datahub-decommission-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-emit-and-audit-workflow.yml
-  title: ''
+  title: DataHub Emit Platform Event and Audit
   type: Arazzo
   url: arazzo/datahub-emit-and-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-tag-dataset-workflow.yml
-  title: ''
+  title: DataHub Tag a Dataset
   type: Arazzo
   url: arazzo/datahub-tag-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-trace-lineage-workflow.yml
-  title: ''
+  title: DataHub Trace Dataset Lineage
   type: Arazzo
   url: arazzo/datahub-trace-lineage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datahub/arazzo/datahub-upsert-dataset-workflow.yml
-  title: ''
+  title: DataHub Upsert Dataset and Verify
   type: Arazzo
   url: arazzo/datahub-upsert-dataset-workflow.yml
 - group: company
@@ -342,19 +346,19 @@ common:
   type: DataLicense
   url: data-license/datahub-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datahub-project/datahub-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datahub-project/analytics-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datahub-project/datahub-cloud-ai-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datahub-project/datahub-context
 created: '2024-01-15'
@@ -444,7 +448,7 @@ plans:
 - name: DataHub Plans Pricing
   plan_count: 2
   slug: datahub-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: DataHub Rate Limits
@@ -487,19 +491,19 @@ rules:
   slug: datahub-rules
 score:
   band: strong
-  composite: 59.4
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.99
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 21.7
       weight: 0.15
     - against: base
-      contribution: 4.6
+      contribution: 4.56
       facet: open_source
-      score: 98.5
+      score: 98.3
       weight: 0.1
     - against: peer mean
       contribution: 1.51
@@ -507,9 +511,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 52.5
+    base: 52.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.44
+    uncapped: 59.72
   coverage:
     artifact_dirs: 34
     catalog_earned: 55.4
@@ -517,18 +521,18 @@ score:
     catalog_gap: 59.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.3
   facets:
     access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 65.0
+    contract_quality: 65.6
     developer_ergonomics: 77.2
     discoverability: 66.7
     operational_transparency: 47.6
   open_source:
     applies: true
-    score: 98.5
-  previous_composite: 58.8
+    score: 98.3
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     contracts:
@@ -542,9 +546,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: ViX is the world's largest Spanish-language streaming service offering over 65,000 hours of content across free (ad-supported) and premium subscription tiers. ViX provides programmatic advertising acc
@@ -105,6 +109,14 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/univision-communications/refs/heads/main/json-ld/univision-communications-context.jsonld
+coverage:
+  checked: '2026-12-19'
+  detail: Corporate website provides only HTML pages with no machine‑readable API specification.
+  evidence:
+  - status: 200
+    url: https://corporate.televisaunivision.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-24'
 description: TelevisaUnivision (formerly Univision Communications) is the world's leading Spanish-language media company, operating television networks (Univision, UniMás, TUDN, Galavisión), the ViX streaming platform, Uforia audio platform, and a suite of advanced advertising technology solutions. The company serves advertisers and media partners through programmatic ad platforms, first-party audience data, and content partnerships rather than a public developer API.
 finops:
@@ -153,25 +165,25 @@ press:
 - date: ''
   title: Veritone® Announces Multi-Market Agreement with Univision ...
   url: https://investors.veritone.com/news-events/press-releases/detail/167/veritone-announces-multi-market-agreement-with-univision-radio-network-to-provide-near-real-time-intelligence-for-ad-campaigns-and-branded-solutions
-random_paper: 6
+random_paper: 34
 rate_limits:
 - limit_count: 1
   name: TelevisaUnivision (Univision Communications) Rate Limits
   slug: univision-communications-rate-limits
 score:
   band: emerging
-  composite: 15.1
+  composite: 15.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     base: 16.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.14
+    uncapped: 15.44
   coverage:
     artifact_dirs: 12
     catalog_earned: 54.5
@@ -179,7 +191,7 @@ score:
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 4.3
     contract_governance: 13.6
@@ -187,16 +199,16 @@ score:
     developer_ergonomics: 11.6
     discoverability: 62.5
     operational_transparency: 9.5
-  previous_composite: 15.2
+  previous_composite: 15.1
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

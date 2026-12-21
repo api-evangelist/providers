@@ -15,15 +15,15 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: ForTunes Analytics for Artists (iOS)
   type: AppStore
   url: https://apps.apple.com/gb/app/fortunes-analytics-for-artists/id1181910925
 - group: other
-  title: ''
+  title: ForTunes Analytics for Artists (Android)
   type: GooglePlay
   url: https://play.google.com/store/apps/details?id=io.fortunes.fortunes
 - group: company
-  title: ''
+  title: Speedinvest portfolio profile
   type: Investor
   url: https://www.speedinvest.com/portfolio/fortunes
 created: '2026-07-17'
@@ -35,7 +35,7 @@ name: Fortunes
 nav: Providers
 network: true
 overview: Fortunes is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Music, Analytics, Data, and Mobile.
-random_paper: 18
+random_paper: 6
 screenshot: https://apis.io/screenshots/fortunes/fortunes-2026-07-25T215017.png
 slug: fortunes
 tags:

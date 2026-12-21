@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 331
   human_in_the_loop: 11
@@ -669,6 +673,32 @@ apis:
   baseurl_source: declared
   description: The fleet mcp API from LangSmith — 7 operation(s) for fleet mcp.
   name: LangSmith fleet mcp API
+  phrasing_intents:
+  - id: getV1FleetMcpServers
+    intent: List MCP servers in the fleet workspace
+    question: Which MCP servers are registered in my fleet workspace?
+  - id: postV1FleetMcpServers
+    intent: Register an MCP server in the fleet workspace
+    question: How do I register a new MCP server for my fleet workspace?
+  - id: getV1FleetMcpServersByMcpServerId
+    intent: Get an MCP server in the fleet workspace
+    question: What URL and auth type does a fleet MCP server use?
+  - id: deleteV1FleetMcpServersByMcpServerId
+    intent: Delete an MCP server from the fleet workspace
+    question: How do I remove an MCP server from my fleet workspace?
+  - id: patchV1FleetMcpServersByMcpServerId
+    intent: Update an MCP server in the fleet workspace
+    question: Can I change the URL of an existing fleet MCP server?
+  - id: postV1FleetMcpServersByMcpServerIdOauthProvider
+    intent: Register a per-user OAuth provider for a fleet MCP server
+    question: How do I register a per-user OAuth provider against a fleet MCP server?
+  - id: getV1FleetMcpTools
+    intent: List tools from a fleet MCP server
+    question: What tools does a fleet MCP server expose?
+  - id: getV1PlatformFleetMcpServers
+    intent: List MCP servers in the platform fleet
+    question: Which MCP servers are visible in the platform fleet?
+  phrasing_ops: 13
   slug: langsmith-fleet-mcp-api
 - baseURL: https://api.smith.langchain.com
   baseurl_source: declared
@@ -1090,6 +1120,32 @@ apis:
   baseurl_source: declared
   description: The public API from LangSmith — 20 operation(s) for public.
   name: LangSmith Public API
+  phrasing_intents:
+  - id: get_shared_run_api_v1_public__share_token__run_get
+    intent: Get a shared run by its share token
+    question: How do I fetch the run behind a share link?
+  - id: get_shared_run_by_id_api_v1_public__share_token__run__id__get
+    intent: Get one run from a shared run list
+    question: Can I fetch a single run inside a shared run list by its ID?
+  - id: query_shared_runs_api_v1_public__share_token__runs_query_post
+    intent: Query runs in a shared run list
+    question: How do I find runs in a shared run list by ID?
+  - id: read_shared_feedbacks_api_v1_public__share_token__feedbacks_get
+    intent: List feedback on a shared run list
+    question: How do I see the feedback left on a shared run list?
+  - id: read_shared_dataset_api_v1_public__share_token__datasets_get
+    intent: List a shared dataset
+    question: How do I list the examples in a shared dataset?
+  - id: count_shared_examples_api_v1_public__share_token__examples_count_get
+    intent: Count examples in a shared dataset
+    question: How many examples are in a shared dataset?
+  - id: read_shared_examples_api_v1_public__share_token__examples_get
+    intent: Read samples from a shared examples link
+    question: Can I pull specific examples out of a shared examples link?
+  - id: read_shared_dataset_tracer_sessions_api_v1_public__share_token__datasets_sessions_get
+    intent: List projects run on a shared dataset
+    question: Which projects ran on a shared dataset?
+  phrasing_ops: 20
   slug: langsmith-public-api
 - baseURL: https://api.smith.langchain.com
   baseurl_source: declared
@@ -1721,7 +1777,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/langsmith/capabilities/langsmith-capability-edges.yml
-  title: ''
+  title: LangSmith Business Capability Map
   type: CapabilityMap
   url: capabilities/langsmith-capability-edges.yml
 - group: agent
@@ -1800,7 +1856,7 @@ plans:
 - name: LangSmith Price Estimates
   plan_count: 0
   slug: langsmith-price-estimates
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: LangSmith Rate Limits
@@ -1820,24 +1876,24 @@ rules:
   slug: langsmith-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 34.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -0.87
       facet: regulatory
       mean: 15.1
-      score: 5.5
+      score: 9.3
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 32.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.49
+    uncapped: 34.28
   coverage:
     artifact_dirs: 16
     catalog_earned: 53.5
@@ -1845,7 +1901,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -2.2
   facets:
     access_clarity: 34.0
     contract_governance: 13.6
@@ -1853,7 +1909,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 36.6
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     contracts:
@@ -1866,13 +1922,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/langsmith/langsmith-2026-06-20T184315.png
 security:
 - kind: authentication

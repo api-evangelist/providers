@@ -19,7 +19,7 @@ name: Amalfi Semiconductor
 nav: Providers
 network: true
 overview: Amalfi Semiconductor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, RF, CMOS, and Power Amplifiers.
-random_paper: 26
+random_paper: 30
 slug: amalfi-semiconductor
 tags:
 - Company

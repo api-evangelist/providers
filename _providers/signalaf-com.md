@@ -22,33 +22,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: self
-    auth_clarity: served
+    auth_clarity: bearer
     cli: na
     consent_identity: deployed
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.2
-  scored_at: '2026-12-12'
+  score: 56.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -63,22 +67,45 @@ apis:
   conformant_ops: 1
   description: The hall API from signalaf-com — 1 operation(s) for hall.
   name: signalaf-com Hall API
+  phrasing_intents:
+  - id: getHallOfSignal
+    intent: Get all-time SigRank record holders
+    question: Who holds the all-time SigRank records?
+  phrasing_ops: 1
   slug: signalaf-com-hall-api
 - baseURL: https://signalaf.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: The leaderboard API from signalaf-com — 1 operation(s) for leaderboard.
   name: signalaf-com Leaderboard API
+  phrasing_intents:
+  - id: getLeaderboard
+    intent: Get the AI operator leaderboard
+    question: Which AI operators rank highest by yield over the last 30 days?
+  phrasing_ops: 1
   slug: signalaf-com-leaderboard-api
 - baseURL: https://signalaf.com/api/v1
   baseurl_source: declared
   description: The metrics API from signalaf-com — 1 operation(s) for metrics.
   name: signalaf-com Metrics API
+  phrasing_intents:
+  - id: getMetrics
+    intent: List SigRank metric definitions
+    question: What does each SigRank metric like Yield and Leverage mean?
+  phrasing_ops: 1
   slug: signalaf-com-metrics-api
 - baseURL: https://signalaf.com/api/v1
   baseurl_source: declared
   description: The operators API from signalaf-com — 2 operation(s) for operators.
   name: signalaf-com Operators API
+  phrasing_intents:
+  - id: getOperator
+    intent: Get an operator's profile and stats
+    question: What is a given operator's global rank, percentile and SNR?
+  - id: getOperatorHistory
+    intent: Get an operator's rank history
+    question: How has one operator's rank changed over time?
+  phrasing_ops: 2
   slug: signalaf-com-operators-api
 artifact_total: 20
 common:
@@ -247,7 +274,7 @@ common:
   type: AIPreferences
   url: ai-preferences/signalaf-com-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://signalaf.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
@@ -288,7 +315,7 @@ plans:
 - name: signalaf-com Plans Pricing
   plan_count: 0
   slug: signalaf-com-plans-pricing
-random_paper: 25
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: signalaf-com Rate Limits
@@ -313,18 +340,18 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 54.2
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.8
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 27.1
       weight: 0.15
     base: 52.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.22
+    uncapped: 54.32
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.8
@@ -332,7 +359,7 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 46.8
     contract_governance: 35.6
@@ -346,7 +373,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.5
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -362,9 +389,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

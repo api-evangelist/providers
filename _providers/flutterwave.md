@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -582,7 +586,7 @@ common:
   url: https://developer.flutterwave.com/api
 - group: other
   href: https://artifacts.apis.io/flutterwave/capabilities/flutterwave-capability-edges.yml
-  title: ''
+  title: Flutterwave Business Capability Map
   type: CapabilityMap
   url: capabilities/flutterwave-capability-edges.yml
 - group: company
@@ -610,102 +614,102 @@ common:
   url: https://www.postman.com/kinlaneapi/flutterwave/overview
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-bank-directory-then-payout-workflow.yml
-  title: ''
+  title: Flutterwave Bank Directory Then Payout
   type: Arazzo
   url: arazzo/flutterwave-bank-directory-then-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-charge-and-verify-status-workflow.yml
-  title: ''
+  title: Flutterwave Charge And Verify Status
   type: Arazzo
   url: arazzo/flutterwave-charge-and-verify-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-charge-then-dispute-chargeback-workflow.yml
-  title: ''
+  title: Flutterwave Charge Then Dispute Chargeback
   type: Arazzo
   url: arazzo/flutterwave-charge-then-dispute-chargeback-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-charge-then-refund-workflow.yml
-  title: ''
+  title: Flutterwave Charge Then Refund
   type: Arazzo
   url: arazzo/flutterwave-charge-then-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-create-recipient-transfer-verify-workflow.yml
-  title: ''
+  title: Flutterwave Create Recipient Transfer And Verify
   type: Arazzo
   url: arazzo/flutterwave-create-recipient-transfer-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-cross-border-rate-locked-transfer-workflow.yml
-  title: ''
+  title: Flutterwave Cross-Border Rate-Locked Transfer
   type: Arazzo
   url: arazzo/flutterwave-cross-border-rate-locked-transfer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-direct-orchestrator-transfer-verify-workflow.yml
-  title: ''
+  title: Flutterwave Direct Orchestrator Transfer And Verify
   type: Arazzo
   url: arazzo/flutterwave-direct-orchestrator-transfer-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-mobile-money-payout-workflow.yml
-  title: ''
+  title: Flutterwave Mobile Money Payout
   type: Arazzo
   url: arazzo/flutterwave-mobile-money-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-orchestrator-charge-and-verify-workflow.yml
-  title: ''
+  title: Flutterwave Orchestrator Charge And Verify
   type: Arazzo
   url: arazzo/flutterwave-orchestrator-charge-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-orchestrator-order-and-verify-workflow.yml
-  title: ''
+  title: Flutterwave Orchestrator Order And Verify
   type: Arazzo
   url: arazzo/flutterwave-orchestrator-order-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-order-checkout-and-verify-workflow.yml
-  title: ''
+  title: Flutterwave Order Checkout And Verify
   type: Arazzo
   url: arazzo/flutterwave-order-checkout-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-quote-fee-then-charge-workflow.yml
-  title: ''
+  title: Flutterwave Quote Fee Then Charge
   type: Arazzo
   url: arazzo/flutterwave-quote-fee-then-charge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-resolve-account-then-payout-workflow.yml
-  title: ''
+  title: Flutterwave Resolve Account Then Payout
   type: Arazzo
   url: arazzo/flutterwave-resolve-account-then-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-reuse-recipient-payout-workflow.yml
-  title: ''
+  title: Flutterwave Reuse Recipient Payout
   type: Arazzo
   url: arazzo/flutterwave-reuse-recipient-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-settlement-reconciliation-refund-workflow.yml
-  title: ''
+  title: Flutterwave Settlement Reconciliation Refund
   type: Arazzo
   url: arazzo/flutterwave-settlement-reconciliation-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-tokenized-recurring-charge-workflow.yml
-  title: ''
+  title: Flutterwave Tokenized Recurring Charge
   type: Arazzo
   url: arazzo/flutterwave-tokenized-recurring-charge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-transfer-verify-and-retry-workflow.yml
-  title: ''
+  title: Flutterwave Transfer Verify And Retry
   type: Arazzo
   url: arazzo/flutterwave-transfer-verify-and-retry-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-upsert-customer-and-charge-workflow.yml
-  title: ''
+  title: Flutterwave Upsert Customer And Charge
   type: Arazzo
   url: arazzo/flutterwave-upsert-customer-and-charge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-virtual-account-collection-workflow.yml
-  title: ''
+  title: Flutterwave Virtual Account Collection
   type: Arazzo
   url: arazzo/flutterwave-virtual-account-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/flutterwave/arazzo/flutterwave-wallet-balance-guarded-payout-workflow.yml
-  title: ''
+  title: Flutterwave Wallet Balance Guarded Payout
   type: Arazzo
   url: arazzo/flutterwave-wallet-balance-guarded-payout-workflow.yml
 - group: start
@@ -713,91 +717,91 @@ common:
   type: Portal
   url: https://flutterwave.com
 - group: start
-  title: ''
+  title: Flutterwave Developer Portal
   type: Portal
   url: https://developer.flutterwave.com
 - group: docs
-  title: ''
+  title: Flutterwave Documentation
   type: Documentation
   url: https://developer.flutterwave.com/docs
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://developer.flutterwave.com/reference
 - group: docs
-  title: ''
+  title: LLM-friendly Documentation Index
   type: Documentation
   url: https://developer.flutterwave.com/llms.txt
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://developer.flutterwave.com/docs/getting-started.md
 - group: docs
-  title: ''
+  title: Authentication
   type: Documentation
   url: https://developer.flutterwave.com/docs/authentication.md
 - group: docs
-  title: ''
+  title: API Headers
   type: Documentation
   url: https://developer.flutterwave.com/docs/api-headers.md
 - group: docs
-  title: ''
+  title: Encryption
   type: Documentation
   url: https://developer.flutterwave.com/docs/encryption.md
 - group: design
-  title: ''
+  title: Errors
   type: ErrorCodes
   url: https://developer.flutterwave.com/docs/common-errors.md
 - group: docs
-  title: ''
+  title: Webhooks
   type: Documentation
   url: https://developer.flutterwave.com/docs/webhooks.md
 - group: docs
-  title: ''
+  title: Idempotency
   type: Documentation
   url: https://developer.flutterwave.com/docs/idempotency.md
 - group: docs
-  title: ''
+  title: Testing
   type: Documentation
   url: https://developer.flutterwave.com/docs/testing.md
 - group: docs
-  title: ''
+  title: Best Practices
   type: Documentation
   url: https://developer.flutterwave.com/docs/best-practices.md
 - group: docs
-  title: ''
+  title: Environments
   type: Documentation
   url: https://developer.flutterwave.com/docs/environments.md
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://onboarding.flutterwave.com/signup
 - group: operate
-  title: ''
+  title: Flutterwave Status
   type: StatusPage
   url: https://status.flutterwave.com
 - group: operate
-  title: ''
+  title: Flutterwave Support
   type: Support
   url: https://support.flutterwave.com
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://flutterwave.com/us/pricing
 - group: company
-  title: ''
+  title: Flutterwave Blog
   type: Blog
   url: https://flutterwave.com/us/blog
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://flutterwave.com/us/terms
 - group: commercial
-  title: ''
+  title: Privacy Notice
   type: PrivacyPolicy
   url: https://flutterwave.com/us/privacy-notice
 - group: operate
-  title: ''
+  title: Contact Sales
   type: Contact
   url: https://flutterwave.com/us/contact-sales
 - group: company
@@ -813,59 +817,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/Flutterwave
 - group: build
-  title: ''
+  title: Node.js SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Node-v3
 - group: build
-  title: ''
+  title: PHP SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/PHP-v3
 - group: build
-  title: ''
+  title: Python SDK (v2)
   type: SDKs
   url: https://github.com/Flutterwave/Python-v2
 - group: build
-  title: ''
+  title: Ruby SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Ruby-v3
 - group: build
-  title: ''
+  title: Java SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Java-v3
 - group: build
-  title: ''
+  title: .NET SDK (v2)
   type: SDKs
   url: https://github.com/Flutterwave/Dotnet-v2
 - group: build
-  title: ''
+  title: React SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/React-v3
 - group: build
-  title: ''
+  title: Angular SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Angular-v3
 - group: build
-  title: ''
+  title: Vue.js SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Vue-v3
 - group: build
-  title: ''
+  title: Flutter SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/Flutter-v3
 - group: build
-  title: ''
+  title: React Native SDK
   type: SDKs
   url: https://github.com/Flutterwave/React-Native
 - group: build
-  title: ''
+  title: Android SDK
   type: SDKs
   url: https://github.com/Flutterwave/AndroidSDK
 - group: build
-  title: ''
+  title: iOS SDK (v3)
   type: SDKs
   url: https://github.com/Flutterwave/iOS-v3
 - group: build
-  title: ''
+  title: WordPress Plugin (v2)
   type: Plugin
   url: https://github.com/Flutterwave/WordPress-v2
 - group: commercial
@@ -1044,7 +1048,7 @@ plans:
 - name: Flutterwave Plans Pricing
   plan_count: 9
   slug: flutterwave-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 8
   name: Flutterwave Rate Limits
@@ -1080,14 +1084,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 58.0
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 1.22
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 27.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1097,7 +1101,7 @@ score:
       weight: 0.1
     base: 57.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.98
+    uncapped: 58.23
   coverage:
     artifact_dirs: 45
     catalog_earned: 72.0
@@ -1105,7 +1109,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
@@ -1118,7 +1122,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 55.1
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1134,9 +1138,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1150,7 +1154,7 @@ security:
 - kind: domain-security
   name: Flutterwave Domain Security
   slug: flutterwave-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5
 skills:
 - name: flutterwave-charge-create-and-retrieve

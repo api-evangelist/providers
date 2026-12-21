@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -117,7 +121,7 @@ arazzos:
 - description: Resolve a pipe's ARN by name, apply tags to it, then list the resource tags to verify they were stored.
   name: EventBridge Pipes Tag Pipe and Verify
   slug: amazon-eventbridge-pipes-tag-pipe-and-verify-workflow
-artifact_total: 513
+artifact_total: 518
 collections:
 - collection_type: postman
   name: Amazon EventBridge Pipes API
@@ -280,32 +284,32 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-eventbridge-pipes/overview
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge-pipes/arazzo/amazon-eventbridge-pipes-create-pipe-await-running-workflow.yml
-  title: ''
+  title: EventBridge Pipes Create Pipe and Await Running
   type: Arazzo
   url: arazzo/amazon-eventbridge-pipes-create-pipe-await-running-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge-pipes/arazzo/amazon-eventbridge-pipes-create-start-describe-workflow.yml
-  title: ''
+  title: EventBridge Pipes Create, Start and Confirm
   type: Arazzo
   url: arazzo/amazon-eventbridge-pipes-create-start-describe-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge-pipes/arazzo/amazon-eventbridge-pipes-describe-update-await-workflow.yml
-  title: ''
+  title: EventBridge Pipes Describe, Update and Await
   type: Arazzo
   url: arazzo/amazon-eventbridge-pipes-describe-update-await-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge-pipes/arazzo/amazon-eventbridge-pipes-drain-and-delete-pipe-workflow.yml
-  title: ''
+  title: EventBridge Pipes Drain and Delete Pipe
   type: Arazzo
   url: arazzo/amazon-eventbridge-pipes-drain-and-delete-pipe-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge-pipes/arazzo/amazon-eventbridge-pipes-stop-pipe-await-stopped-workflow.yml
-  title: ''
+  title: EventBridge Pipes Stop Pipe and Await Stopped
   type: Arazzo
   url: arazzo/amazon-eventbridge-pipes-stop-pipe-await-stopped-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge-pipes/arazzo/amazon-eventbridge-pipes-tag-pipe-and-verify-workflow.yml
-  title: ''
+  title: EventBridge Pipes Tag Pipe and Verify
   type: Arazzo
   url: arazzo/amazon-eventbridge-pipes-tag-pipe-and-verify-workflow.yml
 - group: start
@@ -394,6 +398,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-eventbridge-pipes-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace/
 - group: other
   href: https://artifacts.apis.io/amazon-eventbridge-pipes/privacy/amazon-eventbridge-pipes-privacy-policy.yml
   title: ''
@@ -701,6 +709,17 @@ finops:
   slug: amazon-eventbridge-pipes-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Use DynamoDB Streams as an event source
+  name: Amazon DynamoDB Streams
+- description: Connect SQS queues as event sources or targets
+  name: Amazon SQS
+- description: Process Kinesis data stream events
+  name: Amazon Kinesis
+- description: Use Lambda as enrichment or target for pipe events
+  name: AWS Lambda
+- description: Connect Apache Kafka and Amazon MSK as event sources
+  name: Apache Kafka
 json_schemas:
 - name: ArnOrJsonPath
   property_count: 0
@@ -1889,12 +1908,12 @@ overview: 'Amazon EventBridge Pipes is listed with 2 APIs on the [APIs.io](https
   The Amazon EventBridge Pipes catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon EventBridge Pipes'' developer surface includes CLI, API reference, getting-started guide, authentication, developer portal, documentation, engineering blog, and 53 more developer resources.'
+  Amazon EventBridge Pipes'' developer surface includes CLI, API reference, getting-started guide, authentication, developer portal, documentation, engineering blog, and 54 more developer resources.'
 plans:
 - name: Amazon EventBridge Pipes Plans Pricing
   plan_count: 11
   slug: amazon-eventbridge-pipes-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Amazon EventBridge Pipes Rate Limits
@@ -1937,14 +1956,14 @@ rules:
   slug: amazon-eventbridge-pipes-spectral-rules
 score:
   band: exemplar
-  composite: 73.1
+  composite: 73.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1954,7 +1973,7 @@ score:
       weight: 0.1
     base: 70.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.11
+    uncapped: 73.32
   coverage:
     artifact_dirs: 45
     catalog_earned: 84.0
@@ -1962,7 +1981,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -1975,7 +1994,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.4
+  previous_composite: 73.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1990,9 +2009,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

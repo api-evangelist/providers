@@ -30,64 +30,132 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.modelrush.ai/v1
   baseurl_source: declared
   description: The Audio API from ModelRush — 2 operation(s) for audio.
   name: ModelRush Audio API
+  phrasing_intents:
+  - id: createSpeech
+    intent: Synthesize speech from text
+    question: How do I turn a text prompt into a WAV audio file?
+  - id: createTranscription
+    intent: Transcribe audio to text
+    question: How do I turn an audio recording into text?
+  phrasing_ops: 2
   slug: modelrush-audio-api
 - baseURL: https://api.modelrush.ai/v1
   baseurl_source: declared
   conformant_ops: 2
   description: The Discovery API from ModelRush — 2 operation(s) for discovery.
   name: ModelRush Discovery API
+  phrasing_intents:
+  - id: listModels
+    intent: List models available for generation
+    question: Which models can I call right now?
+  - id: listRegions
+    intent: List API surfaces and regions
+    question: Which regions can I call the API from?
+  phrasing_ops: 2
   slug: modelrush-discovery-api
 - baseURL: https://api.modelrush.ai/v1
   baseurl_source: declared
   description: The Images API from ModelRush — 2 operation(s) for images.
   name: ModelRush Images API
+  phrasing_intents:
+  - id: createImageGeneration
+    intent: Generate images from a text prompt
+    question: How do I generate an image from a text prompt?
+  - id: createImageEdit
+    intent: Edit an image with a prompt
+    question: How do I edit an existing image with a text prompt?
+  phrasing_ops: 2
   slug: modelrush-images-api
 - baseURL: https://api.modelrush.ai/v1
   baseurl_source: declared
   description: The Predictions API from ModelRush — 1 operation(s) for predictions.
   name: ModelRush Predictions API
+  phrasing_intents:
+  - id: getPrediction
+    intent: Get a unified media prediction
+    question: How do I fetch a unified media prediction by its ID?
+  - id: cancelPrediction
+    intent: Cancel a unified media prediction
+    question: How do I cancel a unified media prediction?
+  phrasing_ops: 2
   slug: modelrush-predictions-api
 - baseURL: https://api.modelrush.ai/v1
   baseurl_source: declared
   description: The Uploads API from ModelRush — 2 operation(s) for uploads.
   name: ModelRush Uploads API
+  phrasing_intents:
+  - id: createUpload
+    intent: Create a private media upload slot
+    question: How do I create a private slot to upload a video or image?
+  - id: getUpload
+    intent: Inspect a private upload
+    question: Has my private upload finished yet?
+  - id: deleteUpload
+    intent: Delete a private upload
+    question: Can I delete a private upload I no longer need?
+  phrasing_ops: 3
   slug: modelrush-uploads-api
 - baseURL: https://api.modelrush.ai/v1
   baseurl_source: declared
   description: The Video API from ModelRush — 2 operation(s) for video.
   name: ModelRush Video API
+  phrasing_intents:
+  - id: createVideoGeneration
+    intent: Generate a video from a prompt
+    question: How do I generate a video from a text prompt?
+  - id: getVideoGeneration
+    intent: Check a video generation job
+    question: Has my video generation finished?
+  phrasing_ops: 2
   slug: modelrush-video-api
 - baseURL: https://api.modelrush.ai/v1
   baseurl_source: declared
   description: The Webhooks API from ModelRush — 1 operation(s) for webhooks.
   name: ModelRush Webhooks API
+  phrasing_intents:
+  - id: listWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I registered?
+  - id: createWebhookEndpoint
+    intent: Create a signed webhook endpoint
+    question: How do I register a signed webhook URL?
+  phrasing_ops: 2
   slug: modelrush-webhooks-api
 - baseURL: https://api.modelrush.ai/v1
   baseurl_source: declared
   description: The Chat Completions API from ModelRush — 1 operation(s) for chat completions.
   name: ModelRush Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion
+    question: How do I get a model to reply to a chat conversation?
+  phrasing_ops: 1
   slug: modelrush-chat-completions-api
 artifact_total: 21
 asyncapis:
@@ -101,7 +169,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/modelrush/capabilities/modelrush-capability-edges.yml
-  title: ''
+  title: ModelRush Business Capability Map
   type: CapabilityMap
   url: capabilities/modelrush-capability-edges.yml
 - group: commercial
@@ -234,7 +302,7 @@ plans:
 - name: ModelRush Price Estimates
   plan_count: 0
   slug: modelrush-price-estimates
-random_paper: 27
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: ModelRush Rate Limits
@@ -254,14 +322,14 @@ rules:
   slug: modelrush-rules
 score:
   band: strong
-  composite: 55.7
+  composite: 55.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.55
+      contribution: 1.79
       facet: regulatory
       mean: 17.9
-      score: 28.2
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -271,7 +339,7 @@ score:
       weight: 0.1
     base: 54.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.68
+    uncapped: 55.92
   coverage:
     artifact_dirs: 38
     catalog_earned: 54.5
@@ -279,7 +347,7 @@ score:
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -287,7 +355,7 @@ score:
     developer_ergonomics: 52.4
     discoverability: 69.6
     operational_transparency: 35.7
-  previous_composite: 55.9
+  previous_composite: 55.7
   provenance:
     conformance: derived
     contracts:
@@ -302,9 +370,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -318,7 +386,7 @@ security:
 - kind: domain-security
   name: ModelRush Domain Security
   slug: modelrush-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: ModelRush Vulnerability Disclosure
   slug: modelrush-vulnerability-disclosure

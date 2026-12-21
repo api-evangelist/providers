@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -26,28 +26,32 @@ agent_readiness:
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
-    dry_run_mode: na
+    dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: na
+    idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: na
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-12-12'
+  score: 36.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -89,7 +93,72 @@ apis:
   description: Personal and small business transaction operations
   name: Truist Financial Transactions API
   slug: truist-financial-transactions-api
-artifact_total: 38
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: Returns account balances for a specific account
+  name: Truist Commercial Account Balance API
+  slug: truist-commercial-account-balance-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: Eligible accounts for Real Time Payment Credit Transfer
+  name: Truist Credit Transfers Account List API
+  slug: truist-credit-transfers-account-list-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: Credit Transfer Acknowledge for an inbound credit transfer
+  name: Truist Credit Transfers Acknowledge API
+  slug: truist-credit-transfers-acknowledge-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: Credit Transfers for a Real Time Payment
+  name: Truist Credit Transfers API
+  slug: truist-credit-transfers-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: Approvals for Real Time Payment Credit Transfer
+  name: Truist Credit Transfers Approval/Reject API
+  slug: truist-credit-transfers-approval-reject-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: Manage Event Notification Subscriptions
+  name: Truist Event Notification Subscriptions API
+  slug: truist-event-notification-subscriptions-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: Manage Event Notifications
+  name: Truist Event Notifications API
+  slug: truist-event-notifications-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: Get ATM and branch location info - latitude, longitude, address, phone and fax
+  name: Truist Location Information API
+  slug: truist-location-information-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: View account money movement details
+  name: Truist Money Movement API
+  slug: truist-money-movement-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: OAuth 2.0 authorize and token services
+  name: Truist OAuth 2.0 API
+  slug: truist-oauth-2-0-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: Search and view customer or customers
+  name: Truist Personal Information API
+  slug: truist-personal-information-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: Manage recipients
+  name: Truist Recipients API
+  slug: truist-recipients-api
+- baseURL: https://api.truist.com/commercial
+  baseurl_source: declared
+  description: Request a customer consent grant
+  name: Truist User Consent API
+  slug: truist-user-consent-api
+artifact_total: 82
 collections:
 - collection_type: open
   name: Truist Commercial Account Transactions API
@@ -116,9 +185,63 @@ collections:
   name: Truist Personal and Small Business Transactions API
   slug: open-truist-personal-small-business-transactions
 common:
+- group: design
+  href: https://artifacts.apis.io/truist-financial/rules/truist-financial-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/truist-financial-rules.yml
+- group: design
+  href: https://artifacts.apis.io/truist-financial/rules/truist-financial-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/truist-financial-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/truist-financial/json-ld/truist-financial-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/truist-financial-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/truist-financial/vocabulary/truist-financial-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/truist-financial-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/truist-financial/data-model/truist-financial-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/truist-financial-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/truist-financial/errors/truist-financial-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/truist-financial-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/truist-financial/well-known/truist-financial-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/truist-financial-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/truist-financial/hosts/truist-financial-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/truist-financial-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/truist-financial/integrations/truist-financial-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/truist-financial-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/truist-financial/vendors/truist-financial-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/truist-financial-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.truist.com/wealth/work-with-us/leadership
 - group: other
   href: https://artifacts.apis.io/truist-financial/capabilities/truist-financial-capability-edges.yml
-  title: ''
+  title: Truist Financial Business Capability Map
   type: CapabilityMap
   url: capabilities/truist-financial-capability-edges.yml
 - group: commercial
@@ -160,11 +283,6 @@ common:
   title: ''
   type: Support
   url: https://www.truist.com/support
-- group: agent
-  href: https://artifacts.apis.io/truist-financial/llms/truist-financial-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/truist-financial-llms.txt
 - group: design
   href: https://artifacts.apis.io/truist-financial/conformance/truist-financial-conformance.yml
   title: ''
@@ -191,65 +309,81 @@ common:
   type: OAuthScopes
   url: scopes/truist-financial-scopes.yml
 - group: company
-  title: ''
+  title: Truist Website
   type: Website
   url: https://www.truist.com
 - group: start
-  title: ''
+  title: Developer Center
   type: Portal
   url: https://developer.truist.com/
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://developer.truist.com/api/working-with-truist
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://developer.truist.com/api/working-with-truist
 - group: start
-  title: ''
+  title: Open Banking Portal
   type: Portal
   url: https://truist-1132.my.site.com/truist/s/
 - group: design
-  title: ''
+  title: Spectral Rules
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/truist-financial/refs/heads/main/rules/truist-financial-rules.yml
 - group: company
-  title: ''
+  title: Investor Relations
   type: InvestorRelations
   url: https://investor.truist.com/
 - group: company
-  title: ''
+  title: About Truist
   type: About
   url: https://www.truist.com/about-truist
 - group: company
-  title: ''
+  title: Press Releases
   type: Blog
   url: https://ir.truist.com/news-releases
 - group: company
-  title: ''
+  title: Truist on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/truistfinancial
 - group: other
-  title: ''
+  title: Truist on X (Twitter)
   type: X
   url: https://twitter.com/Truist
 - group: build
-  title: ''
+  title: Truist on GitHub
   type: GitHub
   url: https://github.com/truistbank
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.truist.com/privacy-security
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.truist.com/about-truist/terms-conditions
 - group: agent
   title: ''
   type: LlmsText
   url: https://developer.truist.com/llms.txt
+- group: company
+  title: ''
+  type: Blog
+  url: https://media.truist.com/news-releases?pagetemplate=rss
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.truist.com/api/personal-and-small-business-accounts/documentation
+coverage:
+  checked: '2026-12-11'
+  detail: Developer docs require authentication (HTTP 403).
+  evidence:
+  - status: 403
+    url: https://developer.truist.com/api/commercial-accounts/overview
+  reason: auth-required
+  state: gated
 created: '2026-03-21'
 description: Truist Financial Corporation is a purpose-driven financial services company headquartered in Charlotte, North Carolina, formed by the merger of BB&T and SunTrust Banks in 2019. As one of the ten largest commercial banks in the United States, Truist offers a comprehensive suite of developer APIs through its Developer Center, enabling financial institutions, fintech companies, and enterprise clients to integrate banking capabilities into their applications. The platform covers personal and small business banking, commercial accounts, transactions, open banking, and association services, with OAuth 2.0 and API key authentication. Truist launched FDX-compliant open banking in 2026, partnering with Mastercard and Plaid to enable secure, tokenized financial data sharing for consumers and businesses.
 examples:
@@ -282,9 +416,102 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/truist-financial.png
 json_schemas:
+- name: Commercial account eligible account list
+  property_count: 4
+  slug: bbandt-corp-account-detail
+- name: Commercial Account List
+  property_count: 1
+  slug: bbandt-corp-account-list
+- name: Payment acknowledgement request
+  property_count: 1
+  slug: bbandt-corp-acknowledge-payment-request
+- name: Payment acknowledgement response
+  property_count: 1
+  slug: bbandt-corp-acknowledge-payment-response
+- name: ATMs Entity
+  property_count: 1
+  slug: bbandt-corp-atms
+- name: Branches Entity
+  property_count: 1
+  slug: bbandt-corp-branches
+- name: Request definition for status update
+  property_count: 2
+  slug: bbandt-corp-cancel-payment-request
+- name: Consent Grant entity
+  property_count: 11
+  slug: bbandt-corp-consent-grant
+- name: Consent revocation request entity
+  property_count: 2
+  slug: bbandt-corp-consent-revocation-request
+- name: Customer entity
+  property_count: 5
+  slug: bbandt-corp-customer
+- name: All reported transactions
+  property_count: 1
+  slug: bbandt-corp-get-approvals-payment-response
+- name: All or ATM Locations
+  property_count: 1
+  slug: bbandt-corp-locations
+- name: MultipleRtpPaymentRequest.
+  property_count: 1
+  slug: bbandt-corp-multiple-rtp-payment-request
+- name: Notification entity
+  property_count: 8
+  slug: bbandt-corp-notification
+- name: Notification Subscription entity
+  property_count: 6
+  slug: bbandt-corp-notification-subscription
+- name: Recipient Request
+  property_count: 12
+  slug: bbandt-corp-recipient-request
+- name: Response definition for the RTP Transfer
+  property_count: 1
+  slug: bbandt-corp-rtp-response
+- name: TokenRequest
+  property_count: 6
+  slug: bbandt-corp-token-request
+- name: TokenResponse
+  property_count: 8
+  slug: bbandt-corp-token-response
+- name: Transactions entity
+  property_count: 2
+  slug: bbandt-corp-transactions
+- name: Request definition for status update
+  property_count: 2
+  slug: bbandt-corp-update-payment-request
+- name: Succcessful response for payment update
+  property_count: 2
+  slug: bbandt-corp-update-payment-response
+- name: AccountBalances
+  property_count: 6
+  slug: truist-financial-account-balances
+- name: AccountListResponse
+  property_count: 2
+  slug: truist-financial-account-list-response
 - name: Truist Account
   property_count: 9
   slug: truist-financial-account
+- name: CommercialAccountBalances
+  property_count: 9
+  slug: truist-financial-commercial-account-balances
+- name: CommercialAccountListResponse
+  property_count: 2
+  slug: truist-financial-commercial-account-list-response
+- name: CommercialAccount
+  property_count: 9
+  slug: truist-financial-commercial-account
+- name: CommercialAccountSummary
+  property_count: 6
+  slug: truist-financial-commercial-account-summary
+- name: CommercialTransactionListResponse
+  property_count: 4
+  slug: truist-financial-commercial-transaction-list-response
+- name: CommercialTransaction
+  property_count: 17
+  slug: truist-financial-commercial-transaction
+- name: TransactionListResponse
+  property_count: 4
+  slug: truist-financial-transaction-list-response
 - name: Truist Transaction
   property_count: 21
   slug: truist-financial-transaction
@@ -305,18 +532,18 @@ modified: '2026-05-19'
 name: Truist Financial
 nav: Providers
 network: true
-overview: 'Truist Financial publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Commercial Accounts API, Commercial Transactions API, and 5 more. Tagged areas include Banking, Financial Services, Open Banking, Commercial Banking, and Consumer Banking.
+overview: 'Truist Financial publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Accounts API, Commercial Accounts API, Commercial Transactions API, and 18 more. Tagged areas include Banking, Financial Services, Open Banking, Commercial Banking, and Consumer Banking.
 
 
   The Truist Financial catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Truist Financial''s developer surface includes documentation, API reference, signup flow, support, authentication, developer portal, getting-started guide, and 24 more developer resources.'
+  Truist Financial''s developer surface includes documentation, API reference, signup flow, support, authentication, developer portal, getting-started guide, and 36 more developer resources.'
 plans:
 - name: Truist Financial Plans Pricing
   plan_count: 1
   slug: truist-financial-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Truist Financial Rate Limits
@@ -352,32 +579,38 @@ scopes:
   summary_line: 4 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 42.7
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.13
+      contribution: 2.42
       facet: regulatory
       mean: 20.4
-      score: 34.6
+      score: 36.5
       weight: 0.15
-    base: 40.57
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 45.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.7
+    uncapped: 49.56
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 59.5
+    artifact_dirs: 34
+    catalog_earned: 73.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.5
+    catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 6.9
   facets:
     access_clarity: 31.9
-    contract_governance: 31.8
-    contract_quality: 62.8
+    contract_governance: 45.5
+    contract_quality: 73.5
     developer_ergonomics: 27.9
-    discoverability: 78.6
+    discoverability: 80.4
     operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -386,7 +619,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.8
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -394,20 +627,24 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 17
+    mcp: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: fdx
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 34.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 36.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 27.8
 screenshot: https://apis.io/screenshots/truist-financial/truist-financial-2026-06-20T195759.png
 security:
 - kind: authentication
@@ -429,5 +666,7 @@ tags:
 - Account
 - Transaction
 - Fortune 500
+- Truist
+- BB&T
 website: https://www.truist.com
 ---

@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.6
-  scored_at: '2026-12-12'
+  score: 62.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 1
@@ -437,7 +441,7 @@ common:
   url: plans/bria-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/bria/capabilities/bria-capability-edges.yml
-  title: ''
+  title: Bria Business Capability Map
   type: CapabilityMap
   url: capabilities/bria-capability-edges.yml
 - group: other
@@ -637,11 +641,11 @@ common:
   type: DataLicense
   url: data-license/bria-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/bria-ai/bria-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/bria-ai/cursor-plugin
 created: '2026-08-08'
@@ -678,7 +682,7 @@ plans:
 - name: Bria Price Estimates
   plan_count: 0
   slug: bria-price-estimates
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Bria Rate Limits
@@ -703,14 +707,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode/deviceCode
 score:
   band: exemplar
-  composite: 67.5
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.05
+      contribution: 3.06
       facet: regulatory
       mean: 17.9
-      score: 38.2
+      score: 38.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -718,9 +722,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.13
+    base: 65.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.47
+    uncapped: 67.56
   coverage:
     artifact_dirs: 44
     catalog_earned: 71.5
@@ -732,7 +736,7 @@ score:
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 54.7
+    contract_quality: 55.0
     developer_ergonomics: 76.7
     discoverability: 80.0
     operational_transparency: 61.9
@@ -742,7 +746,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.4
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -758,9 +762,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 38.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

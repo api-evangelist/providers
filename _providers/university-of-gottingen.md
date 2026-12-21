@@ -14,9 +14,9 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: false
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -27,23 +27,34 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-12-12'
-api_count: 3
+  score: 24.9
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: University of Göttingen Agentic Access
+  operation_count: 5
+  slug: university-of-gottingen-agentic-access
+  summary_line: 5 operations
+api_count: 7
 apis:
 - description: The university's own SAML 2.0 identity provider, entityID https://shibboleth-idp.uni-goettingen.de/uni/shibboleth, registered by DFN-AAI, exported to eduGAIN as entity 696098 since 2017-04-13, scope u
   name: Georg-August-Universität Göttingen SAML Identity Provider
@@ -67,13 +78,47 @@ apis:
   description: IIIF Presentation API manifests for digitised GDZ objects.
   name: University of Göttingen IIIF Presentation API
   slug: university-of-gottingen-iiif-presentation-api
-- baseURL: https://gdz.sub.uni-goettingen.de/oai2/
+- baseURL: https://ediss.uni-goettingen.de
   baseurl_source: declared
   description: Open Archives Initiative Protocol for Metadata Harvesting, version 2.0.
-  name: University of Göttingen OAI PMH API
+  name: University of Göttingen oai pmh API
   slug: university-of-gottingen-oai-pmh-api
-artifact_total: 16
+artifact_total: 17
 common:
+- group: agent
+  href: https://artifacts.apis.io/university-of-gottingen/agentic-access/university-of-gottingen-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/university-of-gottingen-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-gottingen/rules/university-of-gottingen-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/university-of-gottingen-rules.yml
+- group: auth
+  href: https://artifacts.apis.io/university-of-gottingen/well-known/university-of-gottingen-www-portal-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-gottingen-www-portal-security.txt
+- group: agent
+  href: https://artifacts.apis.io/university-of-gottingen/well-known/university-of-gottingen-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/university-of-gottingen-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-gottingen/hosts/university-of-gottingen-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/university-of-gottingen-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/university-of-gottingen/integrations/university-of-gottingen-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/university-of-gottingen-integration-edges.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.hpc.gwdg.de/services/secure-hpc/getting_started/index.html
 - group: company
   title: ''
   type: Website
@@ -86,10 +131,6 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/subugoe
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/school/university-of-gottingen/
 - group: company
   title: ''
   type: Blog
@@ -143,26 +184,11 @@ common:
   title: ''
   type: Conformance
   url: conformance/university-of-gottingen-conformance.yml
-- group: auth
-  href: https://artifacts.apis.io/university-of-gottingen/authentication/university-of-gottingen-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/university-of-gottingen-authentication.yml
 - group: design
   href: https://artifacts.apis.io/university-of-gottingen/errors/university-of-gottingen-errors.yml
   title: ''
   type: Errors
   url: errors/university-of-gottingen-errors.yml
-- group: design
-  href: https://artifacts.apis.io/university-of-gottingen/lifecycle/university-of-gottingen-lifecycle.yml
-  title: ''
-  type: Lifecycle
-  url: lifecycle/university-of-gottingen-lifecycle.yml
-- group: auth
-  href: https://artifacts.apis.io/university-of-gottingen/scopes/university-of-gottingen-scopes.yml
-  title: ''
-  type: Scopes
-  url: scopes/university-of-gottingen-scopes.yml
 - group: design
   href: https://artifacts.apis.io/university-of-gottingen/vocabulary/university-of-gottingen-vocabulary.yml
   title: ''
@@ -208,6 +234,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/university-of-gottingen-ai-preferences.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Documentation pages are rendered via JavaScript and no machine‑readable spec was discovered.
+  evidence:
+  - status: 404
+    url: https://studip.uni-goettingen.de/api.php
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-03'
 description: 'The University of Göttingen (Georg-August-Universität Göttingen) is a public research university in Lower Saxony, Germany, founded 1737, a German U15 member and QS-ranked in the mid-200s. Its programmable footprint is real but small, and it belongs almost entirely to the Göttingen State and University Library (SUB Göttingen) rather than to the university''s central IT: two live OAI-PMH 2.0 harvesting endpoints on the university''s own domains — the Göttinger Digitalisierungszentrum, harvesting back to 1998, and the eDiss dissertation server, which disseminates the German national xMetaDissPlus, epicur and picaxml profiles — plus a IIIF Image API 2.0 level-2 image service and IIIF Presentation manifests for the digitised collections. The university also operates its own SAML 2.0 identity provider, registered in DFN-AAI, exported to eduGAIN and Sirtfi-compliant, and holds the DataCite prefix 10.25625 as repository client SUBGOE.GRO. There is no central developer portal, no self-service
   API key, no published rate limits and no OpenAPI authored by the institution; every specification in this repository was written by API Evangelist from live probes and is marked as such. The GRO.data research-data repository and the SUB library catalogue are recorded here as relationships rather than as Göttingen contracts — GRO.data runs Dataverse and the catalogue resolves onto the GBV/VZG library platform.'
@@ -235,64 +269,64 @@ modified: '2026-08-30'
 name: University of Göttingen
 nav: Providers
 network: true
-overview: 'University of Göttingen publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including IIIF Image API, IIIF Presentation API, OAI PMH API, and 4 more. Tagged areas include University, Higher Education, Education, Germany, and German U15.
+overview: 'University of Göttingen is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including IIIF Image API, IIIF Presentation API, oai pmh API, and 4 more. Tagged areas include University, Higher Education, Education, Germany, and German U15.
 
 
   The University of Göttingen catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  University of Göttingen''s developer surface includes engineering blog, documentation, support, authentication, and 26 more developer resources.'
+  University of Göttingen''s developer surface includes getting-started guide, engineering blog, documentation, support, and 29 more developer resources.'
 plans:
 - name: University of Göttingen Plans Pricing
   plan_count: 2
   slug: university-of-gottingen-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: University of Göttingen Rate Limits
   slug: university-of-gottingen-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 84
+  effective_rule_count: 86
   extends:
   - spectral:oas
   name: University of Göttingen API Rules
-  rule_count: 43
+  rule_count: 45
   severity_counts:
-    error: 41
+    error: 43
     hint: 0
     info: 1
     warn: 1
   slug: university-of-gottingen-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 36.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.14
+      contribution: -1.06
       facet: regulatory
       mean: 18.4
-      score: 10.8
+      score: 11.3
       weight: 0.15
-    base: 30.2
+    base: 37.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.06
+    uncapped: 36.61
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 48.0
     catalog_earned_first_party: 0.0
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 7.5
   facets:
     access_clarity: 14.9
-    contract_governance: 27.3
-    contract_quality: 47.2
+    contract_governance: 31.8
+    contract_quality: 65.7
     developer_ergonomics: 23.3
-    discoverability: 62.5
-    operational_transparency: 9.5
+    discoverability: 73.2
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -301,23 +335,25 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 36.2
+  previous_composite: 29.1
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 0
       marker_coverage: 100.0
-      total: 3
+      total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

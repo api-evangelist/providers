@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -52,63 +56,63 @@ common:
   type: DomainSecurity
   url: security/lilium-air-domain-security.yml
 - group: company
-  title: ''
+  title: Lilium Website (status may vary)
   type: Website
   url: https://lilium.com/
 - group: company
-  title: ''
+  title: About Lilium
   type: About
   url: https://lilium.com/company
 - group: company
-  title: ''
+  title: Newsroom
   type: Blog
   url: https://lilium.com/newsroom
 - group: other
-  title: ''
+  title: Lilium Jet
   type: Product
   url: https://lilium.com/jet
 - group: operate
-  title: ''
+  title: Contact
   type: Contact
   url: https://lilium.com/contact
 - group: docs
-  title: ''
+  title: Lilium GmbH (Wikipedia)
   type: Reference
   url: https://en.wikipedia.org/wiki/Lilium_GmbH
 - group: other
-  title: ''
+  title: EASA (Regulator)
   type: Regulator
   url: https://www.easa.europa.eu/
 - group: other
-  title: ''
+  title: FAA Newsroom (Regulator)
   type: Regulator
   url: https://www.faa.gov/newsroom
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/lilium-aviation/
 - group: other
-  title: ''
+  title: X (Twitter)
   type: X
   url: https://x.com/Lilium
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/@LiliumAviation
 - group: company
-  title: ''
+  title: Instagram
   type: Instagram
   url: https://www.instagram.com/lilium/
 - group: other
-  title: ''
+  title: Imprint
   type: Imprint
   url: https://lilium.com/imprint
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://lilium.com/terms-of-use
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://lilium.com/privacy-policy
 created: '2026-05-23'
@@ -124,7 +128,7 @@ overview: 'Lilium is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Lilium''s developer surface includes engineering blog, YouTube channel, and 14 more developer resources.'
-random_paper: 5
+random_paper: 13
 score:
   band: minimal
   composite: 0.0
@@ -159,9 +163,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

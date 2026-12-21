@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
@@ -132,7 +136,7 @@ arazzos:
 - description: Revoke a principal's permissions on a resource and verify they were removed.
   name: Amazon Lake Formation Revoke Permissions and Verify
   slug: amazon-lake-formation-revoke-and-verify-workflow
-artifact_total: 43
+artifact_total: 47
 collections:
 - collection_type: postman
   name: Amazon Lake Formation API
@@ -247,7 +251,7 @@ common:
   url: https://developer.amazon.com/frustration-free-setup
 - group: other
   href: https://artifacts.apis.io/amazon-lake-formation/capabilities/amazon-lake-formation-capability-edges.yml
-  title: ''
+  title: Amazon Lake Formation Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-lake-formation-capability-edges.yml
 - group: commercial
@@ -300,32 +304,32 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-lake-formation/overview
 - group: design
   href: https://artifacts.apis.io/amazon-lake-formation/arazzo/amazon-lake-formation-audit-resource-permissions-workflow.yml
-  title: ''
+  title: Amazon Lake Formation Audit Resource Permissions
   type: Arazzo
   url: arazzo/amazon-lake-formation-audit-resource-permissions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-lake-formation/arazzo/amazon-lake-formation-deregister-resource-workflow.yml
-  title: ''
+  title: Amazon Lake Formation Deregister Resource Lifecycle
   type: Arazzo
   url: arazzo/amazon-lake-formation-deregister-resource-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-lake-formation/arazzo/amazon-lake-formation-migrate-principal-permissions-workflow.yml
-  title: ''
+  title: Amazon Lake Formation Migrate Principal Permissions
   type: Arazzo
   url: arazzo/amazon-lake-formation-migrate-principal-permissions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-lake-formation/arazzo/amazon-lake-formation-register-and-grant-workflow.yml
-  title: ''
+  title: Amazon Lake Formation Register Resource and Grant Permissions
   type: Arazzo
   url: arazzo/amazon-lake-formation-register-and-grant-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-lake-formation/arazzo/amazon-lake-formation-reregister-resource-role-workflow.yml
-  title: ''
+  title: Amazon Lake Formation Rotate Resource Data Access Role
   type: Arazzo
   url: arazzo/amazon-lake-formation-reregister-resource-role-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-lake-formation/arazzo/amazon-lake-formation-revoke-and-verify-workflow.yml
-  title: ''
+  title: Amazon Lake Formation Revoke Permissions and Verify
   type: Arazzo
   url: arazzo/amazon-lake-formation-revoke-and-verify-workflow.yml
 - group: company
@@ -398,6 +402,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-lake-formation-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: start
   title: ''
   type: Portal
@@ -446,6 +454,15 @@ finops:
   slug: amazon-lake-formation-finops
   template: true
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Manage and secure data stored in S3 as the data lake storage layer.
+  name: Amazon S3
+- description: Use Glue Data Catalog as the metadata store and Glue ETL for data transformation.
+  name: AWS Glue
+- description: Query data lake data using Athena with Lake Formation access controls enforced.
+  name: Amazon Athena
+- description: Use Redshift Spectrum to query data lake with Lake Formation permissions.
+  name: Amazon Redshift
 json_schemas:
 - name: CreateLakeFormationIdentityCenterConfigurationRequest
   property_count: 5
@@ -494,12 +511,12 @@ overview: 'Amazon Lake Formation is listed with 2 APIs on the [APIs.io](https://
   The Amazon Lake Formation catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Lake Formation''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, engineering blog, support, and 52 more developer resources.'
+  Amazon Lake Formation''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, engineering blog, support, and 53 more developer resources.'
 plans:
 - name: Amazon Lake Formation Plans Pricing
   plan_count: 0
   slug: amazon-lake-formation-plans-pricing
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 7
   name: Amazon Lake Formation Rate Limits
@@ -542,14 +559,14 @@ rules:
   slug: amazon-lake-formation-spectral-rules
 score:
   band: exemplar
-  composite: 71.2
+  composite: 71.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -559,7 +576,7 @@ score:
       weight: 0.1
     base: 68.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.2
+    uncapped: 71.41
   coverage:
     artifact_dirs: 45
     catalog_earned: 72.0
@@ -567,7 +584,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 0.2
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -580,7 +597,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 68.2
+  previous_composite: 71.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -595,9 +612,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

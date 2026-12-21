@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -81,7 +85,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/rapidtradeview-trade/capabilities/rapidtradeview-trade-capability-edges.yml
-  title: ''
+  title: RapidTradeView Business Capability Map
   type: CapabilityMap
   url: capabilities/rapidtradeview-trade-capability-edges.yml
 - group: agent
@@ -183,7 +187,7 @@ overview: 'RapidTradeView publishes 1 API contract, indexed on the [APIs.io](htt
 
 
   RapidTradeView''s developer surface includes engineering blog and 16 more developer resources.'
-random_paper: 0
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -199,20 +203,20 @@ rules:
   slug: rapidtradeview-trade-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 32.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.03
+      contribution: -0.12
       facet: regulatory
       mean: 18.4
-      score: 18.6
+      score: 17.6
       weight: 0.15
     base: 32.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.64
+    uncapped: 32.49
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 43.9
@@ -232,7 +236,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.7
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -247,9 +251,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -503,7 +507,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/particle-health/capabilities/particle-health-capability-edges.yml
-  title: ''
+  title: Particle Health Business Capability Map
   type: CapabilityMap
   url: capabilities/particle-health-capability-edges.yml
 - group: build
@@ -818,7 +822,7 @@ plans:
 - name: Particle Health Plans Pricing
   plan_count: 3
   slug: particle-health-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 4
   name: Particle Health Rate Limits
@@ -836,15 +840,15 @@ rules:
     warn: 4
   slug: particle-health-jsonschema-spectral-rules
 score:
-  band: strong
-  composite: 66.2
+  band: exemplar
+  composite: 67.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.34
+      contribution: 4.41
       facet: regulatory
       mean: 12.1
-      score: 34.4
+      score: 41.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -854,7 +858,7 @@ score:
       weight: 0.1
     base: 63.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.19
+    uncapped: 67.25
   coverage:
     artifact_dirs: 44
     catalog_earned: 64.8
@@ -862,7 +866,7 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.1
   facets:
     access_clarity: 55.3
     contract_governance: 23.5
@@ -870,7 +874,7 @@ score:
     developer_ergonomics: 78.4
     discoverability: 76.7
     operational_transparency: 85.7
-  previous_composite: 64.9
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -883,12 +887,16 @@ score:
     skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 34.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -160,6 +164,10 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/spekit-llms.txt
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.spekit.com/platform/integrations
 - group: company
   title: ''
   type: Blog
@@ -350,12 +358,12 @@ overview: 'Spekit publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The Spekit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Spekit''s developer surface includes authentication, engineering blog, pricing, signup flow, documentation, API reference, getting-started guide, and 40 more developer resources.'
+  Spekit''s developer surface includes authentication, engineering blog, pricing, signup flow, documentation, API reference, getting-started guide, and 41 more developer resources.'
 plans:
 - name: Spekit Plans Pricing
   plan_count: 3
   slug: spekit-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Spekit Rate Limits
@@ -380,18 +388,18 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 59.4
+  composite: 59.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 44.8
       weight: 0.15
     base: 55.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.37
+    uncapped: 59.82
   coverage:
     artifact_dirs: 38
     catalog_earned: 61.5
@@ -399,7 +407,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
@@ -407,7 +415,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 71.7
     operational_transparency: 47.6
-  previous_composite: 59.6
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -423,9 +431,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

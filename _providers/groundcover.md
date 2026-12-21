@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The groundcover platform REST API. Data query endpoints run gcQL pipelines against logs (POST /api/logs/v2/search), trace spans (POST /api/traces/v2/search) and Kubernetes events (POST /api/k8s/v2/eve
@@ -136,6 +140,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.groundcover.com/privacy-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.groundcover.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -265,11 +273,11 @@ common:
   type: DataLicense
   url: data-license/groundcover-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/groundcover-com/claude-plugin-groundcover
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/groundcover-com/cursor-plugin-groundcover
 created: '2026-03-27'
@@ -298,7 +306,7 @@ overview: 'Groundcover is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Groundcover catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Groundcover''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 38 more developer resources.'
+  Groundcover''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 39 more developer resources.'
 plans:
 - name: Groundcover Plans Pricing
   plan_count: 4
@@ -306,7 +314,7 @@ plans:
 - name: Groundcover Price Estimates
   plan_count: 0
   slug: groundcover-price-estimates
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: Groundcover Rate Limits
@@ -318,18 +326,18 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 63.3
+  composite: 63.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     base: 60.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.32
+    uncapped: 63.54
   coverage:
     artifact_dirs: 33
     catalog_earned: 60.0
@@ -337,7 +345,7 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
@@ -345,7 +353,7 @@ score:
     developer_ergonomics: 76.0
     discoverability: 75.0
     operational_transparency: 52.4
-  previous_composite: 61.9
+  previous_composite: 63.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -354,9 +362,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

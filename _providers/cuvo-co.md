@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 71.5
-  scored_at: '2026-12-12'
+  score: 71.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -96,7 +100,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/cuvo-co/capabilities/cuvo-co-capability-edges.yml
-  title: ''
+  title: Cuvo Health Business Capability Map
   type: CapabilityMap
   url: capabilities/cuvo-co-capability-edges.yml
 - group: agent
@@ -278,7 +282,7 @@ common:
   type: Website
   url: https://cuvo.co/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://cuvo.co/.well-known/agent-skills/index.json
 created: '2026-11-04'
@@ -287,7 +291,7 @@ finops:
 - has_sources: true
   method: derived
   name: Cuvo Health Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: cuvo-co-finops
   template: false
@@ -345,7 +349,7 @@ plans:
 - name: Cuvo Health Plans Pricing
   plan_count: 6
   slug: cuvo-co-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 3
   name: Cuvo Health Rate Limits
@@ -365,14 +369,14 @@ rules:
   slug: cuvo-co-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 2.63
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 29.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -382,7 +386,7 @@ score:
       weight: 0.1
     base: 61.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.9
+    uncapped: 63.12
   coverage:
     artifact_dirs: 37
     catalog_earned: 84.8
@@ -398,7 +402,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 76.7
     operational_transparency: 66.7
-  previous_composite: 62.7
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -414,9 +418,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

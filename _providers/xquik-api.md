@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 97.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 56
@@ -634,7 +638,7 @@ common:
   url: vendors/xquik-api-vendors.yml
 - group: other
   href: https://artifacts.apis.io/xquik-api/capabilities/xquik-api-capability-edges.yml
-  title: ''
+  title: Xquik Business Capability Map
   type: CapabilityMap
   url: capabilities/xquik-api-capability-edges.yml
 - group: auth
@@ -685,35 +689,35 @@ common:
   type: Idempotency
   url: https://docs.xquik.com/api-reference/x-write/create-tweet
 - group: build
-  title: ''
+  title: TypeScript SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-typescript
 - group: build
-  title: ''
+  title: Python SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-python
 - group: build
-  title: ''
+  title: Go SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-go
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-ruby
 - group: build
-  title: ''
+  title: Java SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-java
 - group: build
-  title: ''
+  title: Kotlin SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-kotlin
 - group: build
-  title: ''
+  title: C# SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-csharp
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDK
   url: https://github.com/Xquik-dev/x-twitter-scraper-php
 - group: build
@@ -988,27 +992,27 @@ common:
   type: DataLicense
   url: data-license/xquik-api-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/xquik-dev/x-twitter-scraper
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/xquik-dev/tweetclaw
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/xquik-dev/hermes-tweet
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/xquik-dev/x-api
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/xquik-dev/xquik-mcp
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://xquik.com/.well-known/agent-skills/index.json
 created: '2026-04-14'
@@ -1337,7 +1341,7 @@ plans:
 - name: Xquik Plans
   plan_count: 7
   slug: xquik-plans
-random_paper: 25
+random_paper: 1
 rate_limits:
 - limit_count: 6
   name: Xquik Rate Limits
@@ -1373,14 +1377,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 93.9
+  composite: 94.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.09
+      contribution: 5.52
       facet: regulatory
       mean: 15.1
-      score: 49.0
+      score: 51.9
       weight: 0.15
     - against: peer mean
       contribution: 6.51
@@ -1390,7 +1394,7 @@ score:
       weight: 0.1
     base: 82.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 93.9
+    uncapped: 94.33
   coverage:
     artifact_dirs: 50
     catalog_earned: 88.6
@@ -1398,7 +1402,7 @@ score:
     catalog_gap: 26.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.8
+  delta: 0.4
   facets:
     access_clarity: 93.2
     contract_governance: 22.0
@@ -1406,7 +1410,7 @@ score:
     developer_ergonomics: 97.7
     discoverability: 85.0
     operational_transparency: 83.3
-  previous_composite: 83.1
+  previous_composite: 93.9
   provenance:
     agentic_access: first-party
     conformance: derived
@@ -1422,10 +1426,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 49.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 51.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 72.2

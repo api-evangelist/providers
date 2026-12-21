@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -66,47 +70,98 @@ apis:
   baseurl_source: declared
   description: Risk of harmful or undesirable physiological response to a substance.
   name: Temple Health Allergy Intolerance API
+  phrasing_intents:
+  - id: searchAllergyIntolerance
+    intent: List a patient's allergy intolerances
+    question: What allergies and intolerances does a patient have?
+  phrasing_ops: 1
   slug: temple-health-allergy-intolerance-api
 - baseURL: https://epicaccess.templehealth.org/FhirProxyPrd/api/FHIR/R4
   baseurl_source: declared
   description: HL7 FHIR Bulk Data Access Group-level export.
   name: Temple Health Bulk Data API
+  phrasing_intents:
+  - id: bulkExportGroup
+    intent: Start a group-level bulk export
+    question: How do I export all patient records for a group?
+  phrasing_ops: 1
   slug: temple-health-bulk-data-api
 - baseURL: https://epicaccess.templehealth.org/FhirProxyPrd/api/FHIR/R4
   baseurl_source: declared
   description: Detailed information about conditions, problems, or diagnoses.
   name: Temple Health Condition API
+  phrasing_intents:
+  - id: searchCondition
+    intent: List a patient's conditions
+    question: What conditions has a patient been diagnosed with?
+  phrasing_ops: 1
   slug: temple-health-condition-api
 - baseURL: https://epicaccess.templehealth.org/FhirProxyPrd/api/FHIR/R4
   baseurl_source: declared
   description: A reference to a document, often a CCDA or clinical note.
   name: Temple Health Document Reference API
+  phrasing_intents:
+  - id: searchDocumentReference
+    intent: Find a patient's clinical documents
+    question: How do I get a patient's discharge summaries or clinical notes?
+  phrasing_ops: 1
   slug: temple-health-document-reference-api
 - baseURL: https://epicaccess.templehealth.org/FhirProxyPrd/api/FHIR/R4
   baseurl_source: declared
   description: An interaction between a patient and healthcare provider(s).
   name: Temple Health Encounter API
+  phrasing_intents:
+  - id: searchEncounter
+    intent: Search a patient's encounters
+    question: How do I find all the visits a patient had at Temple Health?
+  phrasing_ops: 1
   slug: temple-health-encounter-api
 - baseURL: https://epicaccess.templehealth.org/FhirProxyPrd/api/FHIR/R4
   baseurl_source: declared
   description: An order or request for both supply of the medication and the instructions for administration.
   name: Temple Health Medication Request API
+  phrasing_intents:
+  - id: searchMedicationRequest
+    intent: Look up a patient's medications
+    question: What prescriptions have been ordered for a patient?
+  phrasing_ops: 1
   slug: temple-health-medication-request-api
 - baseURL: https://epicaccess.templehealth.org/FhirProxyPrd/api/FHIR/R4
   baseurl_source: declared
   conformant_ops: 2
   description: FHIR conformance and SMART configuration discovery.
   name: Temple Health Metadata API
+  phrasing_intents:
+  - id: getMetadata
+    intent: Get the FHIR CapabilityStatement
+    question: Which FHIR resources and search parameters does the server support?
+  - id: getSmartConfiguration
+    intent: Get SMART app launch configuration
+    question: Where are the OAuth 2.0 authorization and token endpoints for SMART app launches?
+  phrasing_ops: 2
   slug: temple-health-metadata-api
 - baseURL: https://epicaccess.templehealth.org/FhirProxyPrd/api/FHIR/R4
   baseurl_source: declared
   description: Measurements and simple assertions made about a patient.
   name: Temple Health Observation API
+  phrasing_intents:
+  - id: searchObservation
+    intent: Search a patient's observations
+    question: How do I get a patient's lab results or vital signs as observations?
+  phrasing_ops: 1
   slug: temple-health-observation-api
 - baseURL: https://epicaccess.templehealth.org/FhirProxyPrd/api/FHIR/R4
   baseurl_source: declared
   description: Demographics and other administrative information about an individual receiving care.
   name: Temple Health Patient API
+  phrasing_intents:
+  - id: readPatient
+    intent: Get a patient by FHIR id
+    question: How do I look up a patient's record when I know its FHIR logical id?
+  - id: searchPatient
+    intent: Find patients by name, birthdate or MRN
+    question: How do I find a patient by name or birthdate?
+  phrasing_ops: 2
   slug: temple-health-patient-api
 artifact_total: 40
 collections:
@@ -143,7 +198,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/temple-health/capabilities/temple-health-capability-edges.yml
-  title: ''
+  title: Temple Health Business Capability Map
   type: CapabilityMap
   url: capabilities/temple-health-capability-edges.yml
 - group: agent
@@ -215,11 +270,11 @@ common:
   type: GitHub
   url: https://github.com/Temple-Health
 - group: auth
-  title: ''
+  title: CMS Interoperability and Patient Access Final Rule (CMS-9115-F)
   type: Compliance
   url: https://www.cms.gov/Regulations-and-Guidance/Guidance/Interoperability/index
 - group: auth
-  title: ''
+  title: 21st Century Cures Act ONC Final Rule
   type: Compliance
   url: https://www.healthit.gov/curesrule/
 - group: design
@@ -273,12 +328,12 @@ common:
   url: well-known/temple-health-well-known.yml
 - group: other
   href: https://artifacts.apis.io/temple-health/well-known/temple-health-smart-configuration.json
-  title: ''
+  title: SMART App Launch configuration (served live, HTTP 200)
   type: SMARTConfiguration
   url: well-known/temple-health-smart-configuration.json
 - group: other
   href: https://artifacts.apis.io/temple-health/well-known/temple-health-openid-configuration.json
-  title: ''
+  title: OpenID Connect discovery document (served live, HTTP 200)
   type: OpenIDConnect
   url: well-known/temple-health-openid-configuration.json
 - group: design
@@ -313,7 +368,7 @@ common:
   url: llms/temple-health-llms.txt
 - group: agent
   href: https://artifacts.apis.io/temple-health/mcp/temple-health-mcp.yml
-  title: ''
+  title: 'Candidate tool surface only — Temple Health hosts no MCP server (deployment mode: none)'
   type: X-MCPServerCandidate
   url: mcp/temple-health-mcp.yml
 - group: agent
@@ -323,27 +378,27 @@ common:
   url: skills/_index.yml
 - group: build
   href: https://artifacts.apis.io/temple-health/examples/temple-health-fhir-r4-capability-statement-example.json
-  title: ''
+  title: FHIR R4 CapabilityStatement example
   type: Examples
   url: examples/temple-health-fhir-r4-capability-statement-example.json
 - group: build
   href: https://artifacts.apis.io/temple-health/examples/temple-health-fhir-r4-smart-configuration-example.json
-  title: ''
+  title: FHIR R4 SMART configuration example
   type: Examples
   url: examples/temple-health-fhir-r4-smart-configuration-example.json
 - group: build
   href: https://artifacts.apis.io/temple-health/examples/temple-health-fhir-r4-patient-search-example.json
-  title: ''
+  title: FHIR R4 Patient search example
   type: Examples
   url: examples/temple-health-fhir-r4-patient-search-example.json
 - group: build
   href: https://artifacts.apis.io/temple-health/examples/temple-health-fhir-r4-observation-search-example.json
-  title: ''
+  title: FHIR R4 Observation search example
   type: Examples
   url: examples/temple-health-fhir-r4-observation-search-example.json
 - group: commercial
   href: https://artifacts.apis.io/temple-health/well-known/temple-health-cms-hpt.txt
-  title: ''
+  title: CMS Hospital Price Transparency machine-readable-file index (cms-hpt.txt)
   type: PriceTransparency
   url: well-known/temple-health-cms-hpt.txt
 - group: commercial
@@ -355,7 +410,7 @@ common:
   type: Support
   url: https://www.templehealth.org/contact-us
 - group: commercial
-  title: ''
+  title: Hospital pricing information (CMS price transparency; there is no developer pricing tier)
   type: Pricing
   url: https://www.templehealth.org/patients-visitors/billing-financial/hospital-pricing-information
 - group: other
@@ -363,7 +418,7 @@ common:
   type: PatientRights
   url: https://hub.templehealth.org/web/guest/patientrights.html
 - group: auth
-  title: ''
+  title: Notice of privacy practices
   type: HIPAANotice
   url: https://hub.templehealth.org/web/guest/privacy-hipaa.html
 - group: commercial
@@ -437,7 +492,7 @@ plans:
 - name: Temple Health Plans Pricing
   plan_count: 4
   slug: temple-health-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Temple Health Rate Limits
@@ -472,19 +527,19 @@ scopes:
   slug: temple-health-scopes
   summary_line: 15 scopes · authorizationCode
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 54.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.64
+      contribution: 4.95
       facet: regulatory
       mean: 12.1
-      score: 43.0
+      score: 45.1
       weight: 0.15
     base: 49.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.22
+    uncapped: 54.54
   coverage:
     artifact_dirs: 39
     catalog_earned: 66.0
@@ -492,7 +547,7 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 68.1
     contract_governance: 45.5
@@ -507,7 +562,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.4
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -520,12 +575,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    - jurisdiction: US
+      standard: us-core
+    - jurisdiction: US
+      standard: uscdi
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 43.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

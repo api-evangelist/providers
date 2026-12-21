@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -270,7 +274,7 @@ plans:
 - name: Rainbow Plans Pricing
   plan_count: 1
   slug: rainbow-plans-pricing
-random_paper: 26
+random_paper: 34
 rate_limits:
 - limit_count: 1
   name: Rainbow Rate Limits
@@ -301,14 +305,14 @@ rules:
   slug: rainbow-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 36.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.06
+      contribution: -0.72
       facet: regulatory
       mean: 20.4
-      score: 13.3
+      score: 15.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -318,7 +322,7 @@ score:
       weight: 0.1
     base: 37.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.9
+    uncapped: 36.25
   coverage:
     artifact_dirs: 20
     catalog_earned: 64.0
@@ -334,7 +338,7 @@ score:
     developer_ergonomics: 20.9
     discoverability: 78.6
     operational_transparency: 9.5
-  previous_composite: 35.5
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     contracts:
@@ -347,9 +351,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 13.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -363,7 +367,7 @@ security:
 - kind: domain-security
   name: Rainbow Domain Security
   slug: rainbow-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 - kind: trust-center
   name: Rainbow Trust Center
   slug: rainbow-trust-center

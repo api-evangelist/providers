@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'Certified-partner API gateway for WideOrbit.io providing real-time, object-level interaction with WideOrbit Traffic, Network, and Omni systems. Access is restricted to authorized, WideOrbit-certified '
@@ -188,6 +192,10 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/wideorbit-rate-limits.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.wideorbit.com/integrations/
 - group: commercial
   href: https://artifacts.apis.io/wideorbit/terms/wideorbit-terms-of-service.yml
   title: ''
@@ -222,12 +230,12 @@ overview: 'WideOrbit is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The WideOrbit catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  WideOrbit''s developer surface includes engineering blog, documentation, signup flow, support, authentication, API reference, sandbox, and 25 more developer resources.'
+  WideOrbit''s developer surface includes engineering blog, documentation, signup flow, support, authentication, API reference, sandbox, and 26 more developer resources.'
 plans:
 - name: WideOrbit Plans Pricing
   plan_count: 0
   slug: wideorbit-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: WideOrbit Rate Limits
@@ -239,18 +247,18 @@ scopes:
   summary_line: 10 scopes · authorization_code
 score:
   band: developing
-  composite: 39.5
+  composite: 39.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     base: 37.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.51
+    uncapped: 39.78
   coverage:
     artifact_dirs: 24
     catalog_earned: 32.0
@@ -258,7 +266,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -266,7 +274,7 @@ score:
     developer_ergonomics: 51.2
     discoverability: 57.1
     operational_transparency: 11.9
-  previous_composite: 39.7
+  previous_composite: 39.5
   provenance:
     conformance: first-party
   regulatory:
@@ -274,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

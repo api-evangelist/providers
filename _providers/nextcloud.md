@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-12-12'
+  score: 27.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -513,7 +517,7 @@ apis:
   description: The workflowengine/user_workflows API from Nextcloud, for workflowengine/user_workflows.
   name: Nextcloud Workflowengine/user Workflows API
   slug: nextcloud-workflowengine-user-workflows-api
-artifact_total: 112
+artifact_total: 165
 collections:
 - collection_type: open
   name: Nextcloud OCS Autocomplete API
@@ -531,6 +535,15 @@ collections:
   name: Nextcloud OCS API
   slug: open-nextcloud
 common:
+- group: other
+  href: https://artifacts.apis.io/nextcloud/capabilities/nextcloud-capability-edges.yml
+  title: Nextcloud Business Capability Map
+  type: CapabilityMap
+  url: capabilities/nextcloud-capability-edges.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/nextcloud/nextcloud-skills
 - group: commercial
   href: https://artifacts.apis.io/nextcloud/plans/nextcloud-plans-pricing.yml
   title: ''
@@ -716,35 +729,190 @@ common:
   title: ''
   type: Attestations
   url: compliance/nextcloud-compliance.yml
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/nextcloud/nextcloud-skills
 created: '2026-05-11'
 description: Nextcloud is an open-source, self-hosted productivity platform offering file sync and share, collaboration, communication (Talk, Mail, Calendar, Contacts), and office (Nextcloud Office) features as a privacy-focused alternative to public cloud suites. Hosted in private datacenters or on-premises, Nextcloud is widely used by enterprises, governments, and individuals. The Nextcloud APIs include OCS REST APIs, WebDAV for file/folder operations, CalDAV/CardDAV, and an OpenAPI-described developer surface for apps and integrations.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nextcloud.png
 json_schemas:
+- name: CloudFederationApiAddShare
+  property_count: 2
+  slug: nextcloud-cloud-federation-api-add-share
+- name: CoreAutocompleteResult
+  property_count: 7
+  slug: nextcloud-core-autocomplete-result
+- name: CoreCollection
+  property_count: 3
+  slug: nextcloud-core-collection
+- name: CoreContactsAction
+  property_count: 4
+  slug: nextcloud-core-contacts-action
+- name: CoreLoginFlowV2Credentials
+  property_count: 3
+  slug: nextcloud-core-login-flow-v2-credentials
+- name: CoreLoginFlowV2
+  property_count: 2
+  slug: nextcloud-core-login-flow-v2
+- name: CoreNavigationEntry
+  property_count: 11
+  slug: nextcloud-core-navigation-entry
+- name: CoreNavigationSettingsEntry
+  property_count: 11
+  slug: nextcloud-core-navigation-settings-entry
+- name: CoreProfileData
+  property_count: 12
+  slug: nextcloud-core-profile-data
+- name: CoreReferenceProvider
+  property_count: 5
+  slug: nextcloud-core-reference-provider
+- name: CoreReference
+  property_count: 4
+  slug: nextcloud-core-reference
+- name: CoreStatus
+  property_count: 8
+  slug: nextcloud-core-status
 - name: CoreTaskProcessingTaskType
   property_count: 12
   slug: nextcloud-core-task-processing-task-type
+- name: CoreTeamResource
+  property_count: 7
+  slug: nextcloud-core-team-resource
+- name: CoreTeamWithResources
+  property_count: 4
+  slug: nextcloud-core-team-with-resources
+- name: CoreTextProcessingTask
+  property_count: 9
+  slug: nextcloud-core-text-processing-task
+- name: CoreTextToImageTask
+  property_count: 8
+  slug: nextcloud-core-text-to-image-task
+- name: CoreUnifiedSearchProvider
+  property_count: 9
+  slug: nextcloud-core-unified-search-provider
+- name: CoreUnifiedSearchResult
+  property_count: 4
+  slug: nextcloud-core-unified-search-result
+- name: DashboardWidgetItem
+  property_count: 6
+  slug: nextcloud-dashboard-widget-item
+- name: DashboardWidgetItems
+  property_count: 3
+  slug: nextcloud-dashboard-widget-items
+- name: DashboardWidget
+  property_count: 10
+  slug: nextcloud-dashboard-widget
+- name: DavCurrentOutOfOfficeData
+  property_count: 8
+  slug: nextcloud-dav-current-out-of-office-data
+- name: DavOutOfOfficeData
+  property_count: 8
+  slug: nextcloud-dav-out-of-office-data
+- name: DavPendingFederatedCalendar
+  property_count: 8
+  slug: nextcloud-dav-pending-federated-calendar
+- name: DavUpcomingEvent
+  property_count: 5
+  slug: nextcloud-dav-upcoming-event
+- name: FilesExternalMount
+  property_count: 9
+  slug: nextcloud-files-external-mount
+- name: FilesFolderTree
+  property_count: 0
+  slug: nextcloud-files-folder-tree
 - name: FilesSharingCapabilities
   property_count: 1
   slug: nextcloud-files-sharing-capabilities
+- name: FilesSharingDeletedShare
+  property_count: 20
+  slug: nextcloud-files-sharing-deleted-share
+- name: FilesSharingRemoteShare
+  property_count: 17
+  slug: nextcloud-files-sharing-remote-share
+- name: FilesSharingShareInfo
+  property_count: 10
+  slug: nextcloud-files-sharing-share-info
 - name: FilesSharingShare
   property_count: 45
   slug: nextcloud-files-sharing-share
 - name: FilesSharingShareesSearchResult
   property_count: 10
   slug: nextcloud-files-sharing-sharees-search-result
+- name: FilesTemplateField
+  property_count: 7
+  slug: nextcloud-files-template-field
+- name: FilesTemplateFileCreator
+  property_count: 8
+  slug: nextcloud-files-template-file-creator
+- name: FilesTemplateFileCreatorWithTemplates
+  property_count: 9
+  slug: nextcloud-files-template-file-creator-with-templates
+- name: FilesTemplateFile
+  property_count: 10
+  slug: nextcloud-files-template-file
 - name: OcsEnvelope
   property_count: 1
   slug: nextcloud-ocs-envelope
+- name: OCSMeta
+  property_count: 5
+  slug: nextcloud-ocsmeta
+- name: ProfileSharedResource
+  property_count: 5
+  slug: nextcloud-profile-shared-resource
 - name: ProvisioningApiUserDetails
   property_count: 48
   slug: nextcloud-provisioning-api-user-details
+- name: SettingsDeclarativeForm
+  property_count: 10
+  slug: nextcloud-settings-declarative-form
+- name: SharingRecipient
+  property_count: 8
+  slug: nextcloud-sharing-recipient
+- name: SharingShare
+  property_count: 10
+  slug: nextcloud-sharing-share
+- name: SharingState
+  property_count: 0
+  slug: nextcloud-sharing-state
+- name: SharingUserStatus
+  property_count: 0
+  slug: nextcloud-sharing-user-status
+- name: ThemingBackground
+  property_count: 4
+  slug: nextcloud-theming-background
 - name: ThemingPublicCapabilities
   property_count: 1
   slug: nextcloud-theming-public-capabilities
+- name: UpdatenotificationApp
+  property_count: 2
+  slug: nextcloud-updatenotification-app
+- name: UserStatusPredefined
+  property_count: 4
+  slug: nextcloud-user-status-predefined
+- name: UserStatusPrivate
+  property_count: 8
+  slug: nextcloud-user-status-private
+- name: UserStatusPublic
+  property_count: 5
+  slug: nextcloud-user-status-public
+- name: WeatherStatusForecast
+  property_count: 2
+  slug: nextcloud-weather-status-forecast
+- name: WeatherStatusLocationWithMode
+  property_count: 4
+  slug: nextcloud-weather-status-location-with-mode
+- name: WeatherStatusLocationWithSuccess
+  property_count: 4
+  slug: nextcloud-weather-status-location-with-success
+- name: WeatherStatusSuccess
+  property_count: 1
+  slug: nextcloud-weather-status-success
+- name: WebhookListenersWebhookInfo
+  property_count: 11
+  slug: nextcloud-webhook-listeners-webhook-info
+- name: WorkflowengineCheck
+  property_count: 3
+  slug: nextcloud-workflowengine-check
+- name: WorkflowengineRule
+  property_count: 7
+  slug: nextcloud-workflowengine-rule
 jsonld:
 - class_count: 100
   name: Nextcloud Context
@@ -761,35 +929,35 @@ overview: 'Nextcloud publishes 2 API contracts, indexed on the [APIs.io](https:/
   The Nextcloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nextcloud''s developer surface includes changelog, getting-started guide, authentication, documentation, pricing, signup flow, support, and 35 more developer resources.'
+  Nextcloud''s developer surface includes changelog, getting-started guide, authentication, documentation, pricing, signup flow, support, and 36 more developer resources.'
 plans:
 - name: Nextcloud Plans Pricing
   plan_count: 3
   slug: nextcloud-plans-pricing
-random_paper: 2
+random_paper: 22
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Nextcloud API Rules
-  rule_count: 62
+  rule_count: 60
   severity_counts:
-    error: 41
+    error: 40
     hint: 0
-    info: 8
-    warn: 13
+    info: 5
+    warn: 15
   slug: nextcloud-rules
 score:
   band: strong
-  composite: 59.0
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -797,32 +965,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.28
+    base: 58.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.02
+    uncapped: 60.49
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 24.8
+  delta: 1.5
   facets:
     access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 58.1
+    contract_quality: 63.0
     developer_ergonomics: 50.6
     discoverability: 87.5
     operational_transparency: 42.9
-  previous_composite: 34.2
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 97.7
       total: 86
     mcp: derived
     skills: derived
@@ -839,10 +1007,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   - sandbox
   trial: false
@@ -29,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-12-12'
+  score: 26.5
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'The Lalamove Delivery API (v3) is a REST API for on-demand and scheduled courier delivery. Partners request a quotation for a route of stops, place an order against that quotation, retrieve order and '
@@ -55,7 +60,7 @@ apis:
   description: Lalamove API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-10); not the provider's own document.
   name: Lalamove API
   slug: lalamove-api
-artifact_total: 15
+artifact_total: 16
 asyncapis:
 - description: ''
   name: Lalamove Delivery Webhooks
@@ -66,6 +71,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/lalamove/rate-limits/lalamove-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/lalamove-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/lalamove/rules/lalamove-rules.yml
   title: ''
@@ -239,11 +249,11 @@ common:
   type: AIPreferences
   url: ai-preferences/lalamove-ai-preferences.yml
 coverage:
-  checked: '2026-12-10'
-  detail: Developer portal provides HTML documentation but no machine‑readable OpenAPI/AsyncAPI spec was found despite probing common spec URLs.
+  checked: '2026-12-12'
+  detail: Lalamove API reference pages are HTML only with no OpenAPI/Swagger JSON/YAML links.
   evidence:
-  - status: 404
-    url: https://rest.lalamove.com/openapi.json
+  - status: 200
+    url: https://developers.lalamove.com
   reason: js-rendered-docs
   state: unreadable
 created: '2026-07-17'
@@ -284,8 +294,12 @@ overview: 'Lalamove is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Lalamove catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Lalamove''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 31 more developer resources.'
+  Lalamove''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 32 more developer resources.'
 random_paper: 9
+rate_limits:
+- limit_count: 4
+  name: Lalamove Rate Limits
+  slug: lalamove-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -301,34 +315,34 @@ rules:
   slug: lalamove-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 51.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
-    base: 46.8
+    base: 50.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.32
+    uncapped: 51.06
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 62.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    artifact_dirs: 38
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 3.8
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 34.2
     developer_ergonomics: 80.7
     discoverability: 73.2
-    operational_transparency: 47.6
-  previous_composite: 44.0
+    operational_transparency: 76.2
+  previous_composite: 47.3
   provenance:
     conformance: derived
     contracts:
@@ -343,9 +357,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

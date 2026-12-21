@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.1
-  scored_at: '2026-12-12'
+  score: 60.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: First-party remote Model Context Protocol server enumerating 126 tools in its published tool table across six surfaces (Locations, Listings, Reviews, Rankings, Posts & Social, Account & Insights). Ten
@@ -493,7 +497,7 @@ common:
   url: https://synup.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/synup/capabilities/synup-capability-edges.yml
-  title: ''
+  title: Synup Business Capability Map
   type: CapabilityMap
   url: capabilities/synup-capability-edges.yml
 - group: company
@@ -691,6 +695,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.synup.com/en/privacy-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.synup.com/en/integrations
 - group: operate
   title: ''
   type: HelpCenter
@@ -711,7 +719,7 @@ common:
   type: DataLicense
   url: data-license/synup-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/synup/synup-agent-plugins
 created: '2026-06-13'
@@ -749,7 +757,7 @@ overview: 'Synup publishes 2 API contracts, indexed on the [APIs.io](https://api
   The Synup catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Synup''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, code examples, and 43 more developer resources.'
+  Synup''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, code examples, and 44 more developer resources.'
 plans:
 - name: Synup Plans Pricing
   plan_count: 5
@@ -782,14 +790,14 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 64.4
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -799,15 +807,15 @@ score:
       weight: 0.1
     base: 60.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.37
+    uncapped: 64.48
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 74.4
     catalog_earned_first_party: 12.0
     catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
@@ -815,7 +823,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 64.7
+  previous_composite: 64.4
   provenance:
     conformance: derived
     contracts:
@@ -830,9 +838,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

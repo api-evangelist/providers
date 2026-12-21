@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -31,20 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-21'
+  score: 25.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Backend API for Manufact Cloud
@@ -174,6 +181,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/manufact-eligibility.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://manufact.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://manufact.com/.well-known/skills/index.json
 created: '2026-10-18'
 description: Manufact (formerly mcp-use) is a company that provides manufacturing data APIs, enabling developers to integrate real‑time production metrics, inventory levels, and supply‑chain insights into their applications. The platform offers endpoints for retrieving factory performance, equipment status, and operational analytics, supporting JSON and CSV formats. It aims to streamline manufacturing workflows, improve visibility across production lines, and facilitate data‑driven decision making for enterprises seeking to optimize their operations and reduce downtime.
 image: https://manufact.com/og-image.jpg
@@ -185,7 +200,7 @@ network: true
 overview: 'Manufact (formerly mcp-use) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Data, and Supply Chain.
 
 
-  Manufact (formerly mcp-use)''s developer surface includes CLI, authentication, signup flow, getting-started guide, changelog, API reference, documentation, and 20 more developer resources.'
+  Manufact (formerly mcp-use)''s developer surface includes CLI, authentication, signup flow, getting-started guide, changelog, API reference, documentation, and 22 more developer resources.'
 plans:
 - name: Manufact (formerly mcp-use) Plans Pricing
   plan_count: 5
@@ -193,34 +208,34 @@ plans:
 random_paper: 7
 score:
   band: developing
-  composite: 41.3
+  composite: 41.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 33.1
       weight: 0.15
-    base: 39.03
+    base: 39.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.33
+    uncapped: 41.91
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 61.2
+    developer_ergonomics: 62.1
     discoverability: 64.3
     operational_transparency: 28.6
-  previous_composite: 41.3
+  previous_composite: 41.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -236,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

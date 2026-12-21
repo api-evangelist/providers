@@ -24,29 +24,33 @@ agent_readiness:
     cli: na
     consent_identity: false
     delegated_identity: false
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-12-12'
+  score: 46.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1065
   human_in_the_loop: 3
@@ -229,7 +233,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/vedika-io/capabilities/vedika-io-capability-edges.yml
-  title: ''
+  title: Vedika Business Capability Map
   type: CapabilityMap
   url: capabilities/vedika-io-capability-edges.yml
 - group: commercial
@@ -475,7 +479,7 @@ plans:
 - name: Vedika Plans Pricing
   plan_count: 5
   slug: vedika-io-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Vedika Rate Limits
@@ -495,32 +499,32 @@ rules:
   slug: vedika-io-rules
 score:
   band: exemplar
-  composite: 72.6
+  composite: 70.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.61
+      contribution: 2.99
       facet: regulatory
       mean: 17.9
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 65.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.59
+    uncapped: 70.18
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: -2.4
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -534,7 +538,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 73.8
+  previous_composite: 72.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -549,13 +553,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 security:
 - kind: authentication
   name: Vedika Authentication

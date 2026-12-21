@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: full
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-12-12'
+  score: 53.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 3
@@ -592,7 +596,7 @@ artifact_total: 104
 common:
 - group: other
   href: https://artifacts.apis.io/hud-ai/capabilities/hud-ai-capability-edges.yml
-  title: ''
+  title: HUD Business Capability Map
   type: CapabilityMap
   url: capabilities/hud-ai-capability-edges.yml
 - group: agent
@@ -836,11 +840,11 @@ common:
   type: DataLicense
   url: data-license/hud-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.hud.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.hud.ai/.well-known/skills/index.json
 created: '2026-10-27'
@@ -1103,32 +1107,32 @@ scopes:
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 69.1
+  composite: 66.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.03
+      contribution: 2.28
       facet: regulatory
       mean: 15.1
-      score: 28.6
+      score: 30.3
       weight: 0.15
     - against: peer mean
-      contribution: 7.07
+      contribution: 4.29
       facet: upsert
       mean: 7.06
-      score: 77.8
+      score: 50.0
       weight: 0.1
     base: 60.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.11
+    uncapped: 66.58
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 48
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: -2.5
   facets:
     access_clarity: 64.9
     contract_governance: 22.0
@@ -1142,7 +1146,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 70.9
+  previous_composite: 69.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1158,13 +1162,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 77.8
+    score: 50.0
 screenshot: https://apis.io/screenshots/hud-ai/hud-ai-2026-11-03T133528.png
 security:
 - kind: authentication
@@ -1174,7 +1178,7 @@ security:
 - kind: domain-security
   name: HUD Domain Security
   slug: hud-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: hud-ai-diagnose-eval-run

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 6
@@ -553,6 +557,29 @@ apis:
   baseurl_source: declared
   description: The SqlPools, SensitivityLabels API from Azure Synapse Analytics — 3 operation(s) for sqlpools, sensitivitylabels.
   name: Azure Synapse Analytics SqlPools, SensitivityLabels API
+  phrasing_intents:
+  - id: SqlPoolSensitivityLabels_ListCurrent
+    intent: List current sensitivity labels on a SQL pool
+    question: What sensitivity labels are currently applied to a Synapse SQL pool?
+  - id: SqlPoolSensitivityLabels_Update
+    intent: Apply a batch of sensitivity label changes
+    question: How do I apply several sensitivity label changes to a SQL pool in one batch?
+  - id: SqlPoolSensitivityLabels_ListRecommended
+    intent: List recommended sensitivity labels on a SQL pool
+    question: Which data classification recommendations does Synapse suggest for a SQL pool?
+  - id: SqlPoolRecommendedSensitivityLabels_Update
+    intent: Apply a batch of recommended label state changes
+    question: How do I accept or dismiss several recommended sensitivity labels at once?
+  - id: SqlPoolSensitivityLabels_CreateOrUpdate
+    intent: Set a column's sensitivity label
+    question: How do I classify a column as highly sensitive in a Synapse SQL pool?
+  - id: SqlPoolSensitivityLabels_Delete
+    intent: Remove a column's sensitivity label
+    question: How do I remove a sensitivity label from a column?
+  - id: SqlPoolSensitivityLabels_Get
+    intent: Get a column's sensitivity label
+    question: What sensitivity label is applied to a specific column in a SQL pool?
+  phrasing_ops: 7
   slug: microsoft-azure-synapse-analytics-sqlpools-sensitivitylabels-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -1846,7 +1873,7 @@ common:
   url: plans/microsoft-azure-synapse-analytics-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/capabilities/microsoft-azure-synapse-analytics-capability-edges.yml
-  title: ''
+  title: Azure Synapse Analytics Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-synapse-analytics-capability-edges.yml
 - group: agent
@@ -1875,62 +1902,62 @@ common:
   url: https://www.postman.com/kinlaneapi/azure-synapse-analytics/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-build-data-integration-pipeline-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Build Data Integration Pipeline
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-build-data-integration-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-deploy-and-run-pipeline-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Deploy and Run Pipeline
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-deploy-and-run-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-deploy-and-start-trigger-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Deploy and Start Trigger
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-deploy-and-start-trigger-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-deploy-execute-spark-job-definition-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Deploy and Execute Spark Job Definition
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-deploy-execute-spark-job-definition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-open-spark-session-and-run-statement-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Open Spark Session and Run Statement
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-open-spark-session-and-run-statement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-provision-and-resume-sql-pool-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Provision and Resume SQL Pool
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-provision-and-resume-sql-pool-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-provision-linked-service-and-dataset-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Provision Linked Service and Dataset
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-provision-linked-service-and-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-provision-spark-pool-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Provision Spark Pool
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-provision-spark-pool-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-publish-and-verify-notebook-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Publish and Verify Notebook
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-publish-and-verify-notebook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-publish-and-verify-sql-script-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Publish and Verify SQL Script
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-publish-and-verify-sql-script-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-submit-and-poll-spark-batch-job-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Submit and Poll Spark Batch Job
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-submit-and-poll-spark-batch-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-synapse-analytics/arazzo/microsoft-azure-synapse-analytics-subscribe-trigger-to-events-workflow.yml
-  title: ''
+  title: Azure Synapse Analytics Subscribe Trigger to Events
   type: Arazzo
   url: arazzo/microsoft-azure-synapse-analytics-subscribe-trigger-to-events-workflow.yml
 - group: start
@@ -2744,7 +2771,7 @@ plans:
 - name: Azure Synapse Analytics Plans Pricing
   plan_count: 6
   slug: microsoft-azure-synapse-analytics-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 10
   name: Azure Synapse Analytics Rate Limits
@@ -2780,14 +2807,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 68.5
+  composite: 68.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -2797,7 +2824,7 @@ score:
       weight: 0.1
     base: 64.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.48
+    uncapped: 68.69
   coverage:
     artifact_dirs: 42
     catalog_earned: 92.8
@@ -2805,7 +2832,7 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
@@ -2813,7 +2840,7 @@ score:
     developer_ergonomics: 66.3
     discoverability: 89.3
     operational_transparency: 71.4
-  previous_composite: 64.7
+  previous_composite: 68.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2828,9 +2855,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

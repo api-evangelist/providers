@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the BBDO Worldwide website at bbdo.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -135,27 +139,27 @@ common:
   type: About
   url: https://bbdo.com/about
 - group: other
-  title: ''
+  title: Omnicom Group
   type: Parent
   url: https://omc.com/
 - group: other
-  title: ''
+  title: Omnicom Group (legacy domain, redirects to omc.com)
   type: ParentLegacy
   url: https://www.omnicomgroup.com/
 - group: other
-  title: ''
+  title: DDB Worldwide
   type: SisterNetwork
   url: https://www.ddb.com/
 - group: other
-  title: ''
+  title: TBWA Worldwide
   type: SisterNetwork
   url: https://www.tbwa.com/
 - group: other
-  title: ''
+  title: Proximity Worldwide (BBDO's customer-engagement sibling)
   type: SisterAgency
   url: https://www.proximityworldwide.com/
 - group: build
-  title: ''
+  title: BBDO on GitHub — 31 public repos, all campaign experiments and forks last pushed 2010-2014
   type: GitHubOrganization
   url: https://github.com/BBDO
 - group: company
@@ -284,25 +288,25 @@ plans:
 - name: BBDO Worldwide Plans Pricing
   plan_count: 0
   slug: bbdo-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: BBDO Worldwide Rate Limits
   slug: bbdo-rate-limits
 score:
   band: emerging
-  composite: 12.2
+  composite: 12.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 12.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.23
+    uncapped: 12.47
   coverage:
     artifact_dirs: 20
     catalog_earned: 32.0
@@ -310,7 +314,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -323,7 +327,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 12.3
+  previous_composite: 12.2
   provenance:
     conformance: first-party
   regulatory:
@@ -331,9 +335,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

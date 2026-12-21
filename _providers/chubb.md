@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Chubb Studio is Chubb's embedded insurance technology platform that enables digital partners (banks, retailers, travel platforms, fintechs, OEMs, and other distributors) to integrate Chubb's insurance
@@ -80,11 +84,11 @@ common:
   type: Website
   url: https://www.chubb.com
 - group: other
-  title: ''
+  title: Chubb Studio (Embedded Insurance)
   type: ChubbStudio
   url: https://chubbstudio.com
 - group: start
-  title: ''
+  title: Chubb Client Portal (Personal)
   type: ClientPortal
   url: https://clientcenter.chubb.com
 - group: start
@@ -96,7 +100,7 @@ common:
   type: AgentBrokerPortal
   url: https://secure.chubb.com
 - group: other
-  title: ''
+  title: Chubb Worldview
   type: Worldview
   url: https://www.chubb.com/us-en/businesses/resources/worldview.html
 - group: other
@@ -104,7 +108,7 @@ common:
   type: ClaimsReporting
   url: https://prsclaims.chubb.com
 - group: other
-  title: ''
+  title: Chubb QuickPay
   type: QuickPay
   url: https://quickpay.chubb.com
 - group: other
@@ -160,21 +164,25 @@ common:
   type: Blog
   url: https://news.chubb.com/news-releases?pagetemplate=rss
 - group: other
-  title: ''
+  title: BusinessSegments
   type: BusinessSegments
   url: ''
 - group: other
-  title: ''
+  title: Brands
   type: Brands
   url: ''
 - group: other
-  title: ''
+  title: ProductLines
   type: ProductLines
   url: ''
 - group: other
-  title: ''
+  title: Standards
   type: Standards
   url: ''
+- group: build
+  title: ''
+  type: Integrations
+  url: https://sciagents.chubb.com/marketplace/
 - group: commercial
   href: https://artifacts.apis.io/chubb/terms/chubb-terms-of-service.yml
   title: ''
@@ -229,7 +237,7 @@ network: true
 overview: 'Chubb is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Accident and Health, Auto Insurance, Claims, Commercial Insurance, and Cyber Insurance.
 
 
-  Chubb''s developer surface includes support, engineering blog, and 29 more developer resources.'
+  Chubb''s developer surface includes support, engineering blog, and 30 more developer resources.'
 plans:
 - name: Chubb Plans Pricing
   plan_count: 1
@@ -250,25 +258,25 @@ press:
 - date: ''
   title: Chubb Launches AI-Powered Embedded Insurance Engine
   url: https://www.prnewswire.com/news-releases/chubb-launches-ai-powered-embedded-insurance-engine-302611988.html
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 1
   name: Chubb Rate Limits
   slug: chubb-rate-limits
 score:
   band: emerging
-  composite: 13.7
+  composite: 14.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -1.04
       facet: regulatory
       mean: 16.6
-      score: 7.0
+      score: 9.7
       weight: 0.15
     base: 15.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.71
+    uncapped: 14.12
   coverage:
     artifact_dirs: 16
     catalog_earned: 36.0
@@ -276,7 +284,7 @@ score:
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 36.2
     contract_governance: 0.0
@@ -291,9 +299,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 7.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

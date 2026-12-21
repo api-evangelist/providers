@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -362,7 +366,7 @@ overview: 'Telia Company publishes 1 API contract, indexed on the [APIs.io](http
 
 
   Telia Company''s developer surface includes authentication, CLI, changelog, sandbox, documentation, support, getting-started guide, and 37 more developer resources.'
-random_paper: 23
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -383,18 +387,18 @@ scopes:
   summary_line: 2 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 46.3
+  composite: 44.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.32
+      contribution: 2.82
       facet: regulatory
       mean: 20.4
-      score: 49.2
+      score: 39.2
       weight: 0.15
     base: 42.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.34
+    uncapped: 44.84
   coverage:
     artifact_dirs: 34
     catalog_earned: 36.5
@@ -402,7 +406,7 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: -1.5
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
@@ -418,7 +422,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 48.1
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -434,9 +438,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 49.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -451,7 +455,7 @@ security:
 - kind: domain-security
   name: Telia Company Domain Security
   slug: telia-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Telia Company Vulnerability Disclosure
   slug: telia-vulnerability-disclosure

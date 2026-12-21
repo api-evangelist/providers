@@ -1,15 +1,4 @@
 ---
-access_model:
-  confidence: low
-  label: Free
-  onboarding: unknown
-  pricing: free
-  public: false
-  source:
-  - plans
-  - security
-  trial: false
-  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -28,22 +17,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-12-12'
+  score: 33.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -117,7 +110,7 @@ artifact_total: 46
 common:
 - group: other
   href: https://artifacts.apis.io/unicum-gg/capabilities/unicum-gg-capability-edges.yml
-  title: ''
+  title: unicum.gg Business Capability Map
   type: CapabilityMap
   url: capabilities/unicum-gg-capability-edges.yml
 - group: design
@@ -229,7 +222,7 @@ common:
   type: Sitemap
   url: https://unicum.gg/sitemap.md
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://unicum.gg/.well-known/agent-skills/index.json
 created: '2026-10-24'
@@ -319,7 +312,7 @@ modified: '2026-12-03'
 name: unicum.gg
 nav: Providers
 network: true
-overview: 'unicum.gg publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including MCP API, OG Images API, Server API, and 9 more. Tagged areas include Gaming, Stats, World of Tanks, Leaderboards, and MCP.
+overview: 'unicum.gg publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including MCP API, OG Images API, Server API, and 9 more. Tagged areas include Gaming, Stats, World of Tanks, Leaderboards, and API.
 
 
   The unicum.gg catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -330,7 +323,7 @@ plans:
 - name: unicum.gg Plans Pricing
   plan_count: 1
   slug: unicum-gg-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: unicum.gg Rate Limits
@@ -350,14 +343,14 @@ rules:
   slug: unicum-gg-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -367,7 +360,7 @@ score:
       weight: 0.1
     base: 34.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.11
+    uncapped: 36.41
   coverage:
     artifact_dirs: 24
     catalog_earned: 70.8
@@ -375,7 +368,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
@@ -383,7 +376,7 @@ score:
     developer_ergonomics: 22.7
     discoverability: 85.0
     operational_transparency: 7.1
-  previous_composite: 33.3
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -399,9 +392,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -428,6 +421,7 @@ tags:
 - Stats
 - World of Tanks
 - Leaderboards
+- API
 - MCP
 website: https://unicum.gg
 ---

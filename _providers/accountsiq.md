@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'The current AIQ SOAP 1.1 integration web service. 219 operations covering customers, suppliers, stock items, sales and purchase invoices, credit and debit notes, orders, deliveries, general journals, '
@@ -235,25 +239,25 @@ plans:
 - name: AccountsIQ Price Estimates
   plan_count: 0
   slug: accountsiq-price-estimates
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: AccountsIQ Rate Limits
   slug: accountsiq-rate-limits
 score:
   band: strong
-  composite: 55.3
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     base: 54.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.29
+    uncapped: 55.6
   coverage:
     artifact_dirs: 30
     catalog_earned: 52.0
@@ -261,7 +265,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
@@ -277,19 +281,23 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 55.6
+  previous_composite: 55.3
   provenance:
     conformance: first-party
     mcp: derived
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

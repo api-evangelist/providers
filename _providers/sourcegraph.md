@@ -19,7 +19,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: quarter
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-12-12'
+  score: 27.4
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - description: Versioned external REST API introduced in Sourcegraph 7.0 and intended as the stable integration surface going forward. Each Sourcegraph instance exposes its own /api-reference path where the live Ope
@@ -106,7 +110,7 @@ common:
   type: Releases
   url: https://github.com/sourcegraph/cody-public-snapshot/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/sourcegraph/cody-public-snapshot/blob/main/LICENSE
 - group: auth
@@ -145,31 +149,31 @@ common:
   type: GitHubOrganization
   url: https://github.com/sourcegraph
 - group: build
-  title: ''
+  title: Sourcegraph (public snapshot)
   type: GitHubRepository
   url: https://github.com/sourcegraph/sourcegraph-public-snapshot
 - group: build
-  title: ''
+  title: Cody (public snapshot)
   type: GitHubRepository
   url: https://github.com/sourcegraph/cody-public-snapshot
 - group: build
-  title: ''
+  title: amp-contrib (Amp slash commands and tool templates)
   type: GitHubRepository
   url: https://github.com/sourcegraph/amp-contrib
 - group: build
-  title: ''
+  title: src CLI
   type: GitHubRepository
   url: https://github.com/sourcegraph/src-cli
 - group: build
-  title: ''
+  title: src CLI
   type: CLI
   url: https://sourcegraph.com/docs
 - group: build
-  title: ''
+  title: Amp CLI
   type: CLI
   url: https://ampcode.com
 - group: agent
-  title: ''
+  title: Sourcegraph MCP Server
   type: MCPServer
   url: https://sourcegraph.com/docs/api
 - group: commercial
@@ -186,11 +190,11 @@ common:
   type: DataLicense
   url: data-license/sourcegraph-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sourcegraph/codeprobe
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sourcegraph/sourcegraph-mcp-library
 created: '2026-05-23'
@@ -255,21 +259,21 @@ plans:
 - name: Sourcegraph Plans Pricing
   plan_count: 1
   slug: sourcegraph-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: Sourcegraph Rate Limits
   slug: sourcegraph-rate-limits
 score:
   band: thin
-  composite: 26.8
+  composite: 27.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.76
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 20.2
       weight: 0.15
     - against: base
       contribution: -0.17
@@ -278,7 +282,7 @@ score:
       weight: 0.1
     base: 26.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.79
+    uncapped: 27.31
   coverage:
     artifact_dirs: 11
     catalog_earned: 39.0
@@ -286,7 +290,7 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.5
   facets:
     access_clarity: 21.3
     contract_governance: 0.0
@@ -297,16 +301,16 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 25.5
+  previous_composite: 26.8
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

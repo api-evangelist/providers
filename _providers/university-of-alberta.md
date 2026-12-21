@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: The university's own SAML 2.0 identity provider metadata document, served from its own domain. It declares entityID https://login.ualberta.ca/saml2/idp/metadata.php, an IDPSSODescriptor with SingleSig
@@ -223,25 +227,25 @@ plans:
 - name: University of Alberta Plans Pricing
   plan_count: 2
   slug: university-of-alberta-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 1
   name: University of Alberta Rate Limits
   slug: university-of-alberta-rate-limits
 score:
   band: emerging
-  composite: 23.8
+  composite: 23.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.22
+      contribution: 1.16
       facet: regulatory
       mean: 18.4
-      score: 26.5
+      score: 26.1
       weight: 0.15
     base: 22.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.8
+    uncapped: 23.74
   coverage:
     artifact_dirs: 11
     catalog_earned: 39.0
@@ -264,7 +268,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.9
+  previous_composite: 23.8
   provenance:
     conformance: first-party
   regulatory:
@@ -272,9 +276,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

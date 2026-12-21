@@ -18,7 +18,8 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-21'
+  score: 30.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Fetch historical OHLCV price data and run quantitative backtests on 20+ built-in technical indicators.
@@ -155,14 +162,14 @@ modified: '2026-11-18'
 name: MarketHeist
 nav: Providers
 network: true
-overview: 'MarketHeist publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backtest API API, and 1 more. Tagged areas include Finance, Investment, Portfolio, and Backtesting.
+overview: 'MarketHeist publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Backtest API API, and 1 more. Tagged areas include Finance, Investment, Portfolio, and Backtesting.
 
 
   The MarketHeist catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   MarketHeist''s developer surface includes authentication, getting-started guide, documentation, API reference, and 12 more developer resources.'
-random_paper: 18
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -178,32 +185,46 @@ rules:
   slug: marketheist-io-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 34.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
-    base: 33.03
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.39
+    uncapped: 34.14
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 62.0
-    developer_ergonomics: 40.5
-    discoverability: 67.9
+    contract_quality: 69.5
+    developer_ergonomics: 39.5
+    discoverability: 75.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.1
   provenance:
     conformance: derived
     mcp: derived
@@ -212,13 +233,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/marketheist-io/marketheist-io-2026-12-08T230148.png
 security:
 - kind: authentication
   name: MarketHeist Authentication

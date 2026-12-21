@@ -134,7 +134,7 @@ overview: 'Employment Contract Generator is listed with 1 API on the [APIs.io](h
 
 
   Employment Contract Generator''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 7
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 91

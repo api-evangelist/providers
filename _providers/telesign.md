@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 39.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 0
@@ -473,7 +477,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/telesign/capabilities/telesign-capability-edges.yml
-  title: ''
+  title: Telesign Business Capability Map
   type: CapabilityMap
   url: capabilities/telesign-capability-edges.yml
 - group: design
@@ -576,7 +580,7 @@ common:
   type: WellKnown
   url: well-known/telesign-well-known.yml
 - group: other
-  title: ''
+  title: API Catalog (RFC 9727)
   type: APICatalog
   url: https://developer.telesign.com/.well-known/api-catalog
 - group: other
@@ -595,51 +599,51 @@ common:
   type: SDKs
   url: packages/telesign-packages.yml
 - group: build
-  title: ''
+  title: Telesign JavaScript SDK (Self-service)
   type: SDK
   url: https://github.com/TeleSign/node_telesign
 - group: build
-  title: ''
+  title: Telesign JavaScript SDK (Full-service)
   type: SDK
   url: https://github.com/TeleSign/node_telesign_enterprise
 - group: build
-  title: ''
+  title: Telesign Python SDK (Self-service)
   type: SDK
   url: https://github.com/TeleSign/python_telesign
 - group: build
-  title: ''
+  title: Telesign Python SDK (Full-service)
   type: SDK
   url: https://github.com/TeleSign/python_telesign_enterprise
 - group: build
-  title: ''
+  title: Telesign Ruby SDK (Self-service)
   type: SDK
   url: https://github.com/TeleSign/ruby_telesign
 - group: build
-  title: ''
+  title: Telesign Ruby SDK (Full-service)
   type: SDK
   url: https://github.com/TeleSign/ruby_telesign_enterprise
 - group: build
-  title: ''
+  title: Telesign Java SDK (Self-service)
   type: SDK
   url: https://github.com/TeleSign/java_telesign
 - group: build
-  title: ''
+  title: Telesign Java SDK (Full-service)
   type: SDK
   url: https://github.com/TeleSign/java_telesign_enterprise
 - group: build
-  title: ''
+  title: Telesign C# SDK (Self-service)
   type: SDK
   url: https://github.com/TeleSign/csharp_telesign
 - group: build
-  title: ''
+  title: Telesign C# SDK (Full-service)
   type: SDK
   url: https://github.com/TeleSign/csharp_telesign_enterprise
 - group: build
-  title: ''
+  title: Telesign PHP SDK (Self-service)
   type: SDK
   url: https://github.com/TeleSign/php_telesign
 - group: build
-  title: ''
+  title: Telesign PHP SDK (Full-service)
   type: SDK
   url: https://github.com/TeleSign/php_telesign_enterprise
 - group: build
@@ -699,6 +703,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/TeleSign
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.telesign.com/partners
 - group: company
   title: ''
   type: Blog
@@ -740,75 +748,75 @@ common:
   type: Login
   url: https://my.telesign.com/login
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/app-verify-api.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/detect-api.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/email-intelligence-extended-response.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/engage-api-number-masking.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/engage-api.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/engage-api-voice.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/engage-callbacks.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/intelligence-cloud-api.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/legacy-phone-id-api.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/pricing-api.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/protect-platform-api.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/silent-verify-api.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/smart-verify-api.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/sms-verify-api-callbacks.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/sms-verify-api.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/verify-api-callbacks.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/verify-api.json
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/voice-verify-api.json
 - group: commercial
@@ -1035,7 +1043,7 @@ overview: 'Telesign publishes 28 API contracts, indexed on the [APIs.io](https:/
   The Telesign catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Telesign''s developer surface includes changelog, SDKs, authentication, pricing, engineering blog, documentation, API reference, and 75 more developer resources.'
+  Telesign''s developer surface includes changelog, SDKs, authentication, pricing, engineering blog, documentation, API reference, and 76 more developer resources.'
 plans:
 - name: Telesign Plans Pricing
   plan_count: 3
@@ -1070,24 +1078,24 @@ rules:
   slug: telesign-rules
 score:
   band: exemplar
-  composite: 78.2
+  composite: 75.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.69
+      contribution: 0.8
       facet: regulatory
       mean: 20.4
-      score: 25.0
+      score: 25.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 75.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.22
+    uncapped: 75.55
   coverage:
     artifact_dirs: 44
     catalog_earned: 82.5
@@ -1095,7 +1103,7 @@ score:
     catalog_gap: 32.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -2.7
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
@@ -1108,7 +1116,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.6
+  previous_composite: 78.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1124,13 +1132,13 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/telesign/telesign-2026-06-20T195043.png
 security:
 - kind: authentication

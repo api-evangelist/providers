@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -82,7 +86,7 @@ apis:
   description: Create and manage integration workflows.
   name: Apifuse Workflows API
   slug: apifuse-workflows-api
-artifact_total: 51
+artifact_total: 57
 collections:
 - collection_type: postman
   name: Apifuse Analytics API
@@ -185,6 +189,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/apifuse
+- group: build
+  title: ''
+  type: Integrations
+  url: https://apifuse.io/integrations
 created: '2026-03-16'
 description: Apifuse is a native integration platform that enables SaaS companies to build and embed integrations directly into their products. It provides a white-label integration solution with pre-built connectors across 20+ categories, an embeddable UI, workflow automation, and analytics tools that help developers add native integrations without building from scratch.
 examples:
@@ -224,6 +232,19 @@ finops:
   slug: apifuse-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apifuse.png
+integrations:
+- description: CRM integration for managing leads, contacts, and opportunities.
+  name: Salesforce
+- description: Email marketing integration for campaign management and audience sync.
+  name: Mailchimp
+- description: E-signature integration for document workflow automation.
+  name: DocuSign
+- description: Communication integration for notifications and workflow triggers.
+  name: Slack
+- description: Accounting integration for financial data synchronization.
+  name: QuickBooks
+- description: CRM and marketing automation integration.
+  name: HubSpot
 json_schemas:
 - name: Analytics
   property_count: 4
@@ -269,12 +290,12 @@ overview: 'Apifuse is listed with 5 APIs on the [APIs.io](https://apis.io/) netw
   The Apifuse catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apifuse''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, signup flow, and 10 more developer resources.'
+  Apifuse''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, signup flow, and 11 more developer resources.'
 plans:
 - name: Apifuse Plans Pricing
   plan_count: 3
   slug: apifuse-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Apifuse Rate Limits
@@ -309,10 +330,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -322,7 +343,7 @@ score:
       weight: 0.1
     base: 27.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.87
+    uncapped: 25.95
   coverage:
     artifact_dirs: 21
     catalog_earned: 63.9
@@ -330,7 +351,7 @@ score:
     catalog_gap: 51.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 13.6
@@ -338,7 +359,7 @@ score:
     developer_ergonomics: 24.4
     discoverability: 71.4
     operational_transparency: 11.9
-  previous_composite: 26.0
+  previous_composite: 25.9
   provenance:
     agentic_access: derived
     contracts:
@@ -351,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

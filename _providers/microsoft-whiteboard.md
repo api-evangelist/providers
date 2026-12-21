@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'First-party WhiteboardAdmin PowerShell module (PowerShell Gallery, latest 1.14.1, 2026-03-12) for tenant administration of Microsoft Whiteboard: list whiteboards for a user or tenant, get and set owne'
@@ -150,6 +154,10 @@ common:
   title: ''
   type: Support
   url: https://support.microsoft.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: docs
   title: ''
   type: Documentation
@@ -207,30 +215,30 @@ network: true
 overview: 'Microsoft Whiteboard is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Collaboration, Microsoft, Microsoft 365, Visual Collaboration, and Whiteboard.
 
 
-  Microsoft Whiteboard''s developer surface includes engineering blog, getting-started guide, CLI, changelog, developer portal, support, documentation, and 21 more developer resources.'
+  Microsoft Whiteboard''s developer surface includes engineering blog, getting-started guide, CLI, changelog, developer portal, support, documentation, and 22 more developer resources.'
 plans:
 - name: Microsoft Whiteboard Plans Pricing
   plan_count: 0
   slug: microsoft-whiteboard-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Microsoft Whiteboard Rate Limits
   slug: microsoft-whiteboard-rate-limits
 score:
   band: thin
-  composite: 28.3
+  composite: 28.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.02
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 21.9
       weight: 0.15
     base: 27.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.31
+    uncapped: 28.66
   coverage:
     artifact_dirs: 18
     catalog_earned: 32.0
@@ -238,7 +246,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.4
   facets:
     access_clarity: 27.7
     contract_governance: 0.0
@@ -246,16 +254,16 @@ score:
     developer_ergonomics: 53.5
     discoverability: 76.8
     operational_transparency: 28.6
-  previous_composite: 28.1
+  previous_composite: 28.3
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -266,7 +274,7 @@ security:
 - kind: domain-security
   name: Microsoft Whiteboard Domain Security
   slug: microsoft-whiteboard-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Microsoft Whiteboard Vulnerability Disclosure
   slug: microsoft-whiteboard-vulnerability-disclosure

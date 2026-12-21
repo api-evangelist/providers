@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.datadoghq.com
@@ -205,7 +209,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/datadog-apm/capabilities/datadog-apm-capability-edges.yml
-  title: ''
+  title: Datadog APM Business Capability Map
   type: CapabilityMap
   url: capabilities/datadog-apm-capability-edges.yml
 - group: other
@@ -294,6 +298,10 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/datadog-api/datadog-api/overview
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.datadoghq.com/product/platform/integrations/
 - group: auth
   href: https://artifacts.apis.io/datadog-apm/authentication/datadog-apm-authentication.yml
   title: ''
@@ -521,7 +529,7 @@ overview: 'Datadog APM publishes 2 API contracts, indexed on the [APIs.io](https
   The Datadog APM catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Datadog APM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 54 more developer resources.'
+  Datadog APM''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 55 more developer resources.'
 plans:
 - name: Datadog APM Plans Pricing
   plan_count: 15
@@ -529,7 +537,7 @@ plans:
 - name: Datadog APM Price Estimates
   plan_count: 0
   slug: datadog-apm-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Datadog APM Rate Limits
@@ -565,14 +573,14 @@ scopes:
   summary_line: 96 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 81.0
+  composite: 80.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -582,7 +590,7 @@ score:
       weight: 0.1
     base: 74.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.99
+    uncapped: 80.95
   coverage:
     artifact_dirs: 40
     catalog_earned: 78.0
@@ -603,7 +611,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 81.1
+  previous_composite: 81.0
   provenance:
     conformance: first-party
     contracts:
@@ -618,9 +626,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

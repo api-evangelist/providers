@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -112,7 +116,7 @@ artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/safegrd-dev/capabilities/safegrd-dev-capability-edges.yml
-  title: ''
+  title: SafeGrd Business Capability Map
   type: CapabilityMap
   url: capabilities/safegrd-dev-capability-edges.yml
 - group: commercial
@@ -287,7 +291,7 @@ plans:
 - name: SafeGrd Plans Pricing
   plan_count: 5
   slug: safegrd-dev-plans-pricing
-random_paper: 4
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -303,14 +307,14 @@ rules:
   slug: safegrd-dev-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -320,15 +324,15 @@ score:
       weight: 0.1
     base: 52.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.22
+    uncapped: 55.43
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 68.2
     catalog_earned_first_party: 12.0
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -342,7 +346,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.9
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -358,9 +362,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -290,7 +294,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/confident-lims/capabilities/confident-lims-capability-edges.yml
-  title: ''
+  title: Confident LIMS Business Capability Map
   type: CapabilityMap
   url: capabilities/confident-lims-capability-edges.yml
 - group: commercial
@@ -447,12 +451,12 @@ common:
   url: security/confident-lims-domain-security.yml
 - group: design
   href: https://artifacts.apis.io/confident-lims/arazzo/confident-lims-lab-order-to-results.yml
-  title: ''
+  title: Lab order to finalized results
   type: Arazzo
   url: arazzo/confident-lims-lab-order-to-results.yml
 - group: design
   href: https://artifacts.apis.io/confident-lims/arazzo/confident-lims-client-results-sync.yml
-  title: ''
+  title: Client results sync
   type: Arazzo
   url: arazzo/confident-lims-client-results-sync.yml
 created: '2026-07-17'
@@ -485,7 +489,7 @@ plans:
 - name: Confident LIMS Price Estimates
   plan_count: 0
   slug: confident-lims-price-estimates
-random_paper: 8
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -501,14 +505,14 @@ rules:
   slug: confident-lims-rules
 score:
   band: developing
-  composite: 51.7
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.23
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 23.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -518,7 +522,7 @@ score:
       weight: 0.1
     base: 51.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.67
+    uncapped: 51.64
   coverage:
     artifact_dirs: 36
     catalog_earned: 59.5
@@ -534,7 +538,7 @@ score:
     developer_ergonomics: 32.0
     discoverability: 78.6
     operational_transparency: 11.9
-  previous_composite: 51.8
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -550,9 +554,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -566,7 +570,7 @@ security:
 - kind: domain-security
   name: Confident LIMS Domain Security
   slug: confident-lims-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Onboard a testing client and create an order

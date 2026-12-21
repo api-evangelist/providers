@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 59.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -76,7 +80,7 @@ artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/animam-ai/capabilities/animam-ai-capability-edges.yml
-  title: ''
+  title: Animam.ai Business Capability Map
   type: CapabilityMap
   url: capabilities/animam-ai-capability-edges.yml
 - group: auth
@@ -257,15 +261,15 @@ common:
   type: Attestations
   url: compliance/animam-ai-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://animam.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.animam.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.animam.ai/.well-known/skills/index.json
 created: '2026-11-01'
@@ -323,7 +327,7 @@ plans:
 - name: Animam.ai Plans Pricing
   plan_count: 4
   slug: animam-ai-plans-pricing
-random_paper: 6
+random_paper: 34
 rate_limits:
 - limit_count: 2
   name: Animam.ai Rate Limits
@@ -352,10 +356,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.49
+      contribution: 2.53
       facet: regulatory
       mean: 17.9
-      score: 34.5
+      score: 34.8
       weight: 0.15
     - against: peer mean
       contribution: 8.18
@@ -365,7 +369,7 @@ score:
       weight: 0.1
     base: 57.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.6
+    uncapped: 68.65
   coverage:
     artifact_dirs: 40
     catalog_earned: 85.8
@@ -373,7 +377,7 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
@@ -387,7 +391,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.6
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -402,9 +406,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 34.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

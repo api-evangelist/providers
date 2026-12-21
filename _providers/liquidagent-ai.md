@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -91,7 +95,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/liquidagent-ai/capabilities/liquidagent-ai-capability-edges.yml
-  title: ''
+  title: Liquid Agent Business Capability Map
   type: CapabilityMap
   url: capabilities/liquidagent-ai-capability-edges.yml
 - group: agent
@@ -128,19 +132,19 @@ common:
   type: GitHubOrganization
   url: https://github.com/LiquidAgent
 - group: build
-  title: ''
+  title: liquidagentx402 (open-source examples, OpenAPI, llms.txt and Agent Skills, MIT)
   type: SourceCode
   url: https://github.com/LiquidAgent/liquidagentx402
 - group: company
-  title: ''
+  title: X @LiquidAgentAI (declared on the GitHub organization profile)
   type: Twitter
   url: https://x.com/LiquidAgentAI
 - group: operate
-  title: ''
+  title: Self-measured status (uptime, schema validity, latency; JSON)
   type: StatusPage
   url: https://api.liquidagent.ai/v1/status
 - group: commercial
-  title: ''
+  title: x402 resource catalog (machine-readable per-call prices)
   type: Pricing
   url: https://api.liquidagent.ai/.well-known/x402-resources
 - group: commercial
@@ -154,7 +158,7 @@ common:
   type: AgentCard
   url: a2a/liquidagent-ai-a2a.yml
 - group: other
-  title: ''
+  title: A2A agent card (provider-hosted)
   type: AgentCard
   url: https://api.liquidagent.ai/.well-known/agent-card.json
 - group: agent
@@ -188,7 +192,7 @@ common:
   type: X-RegulatoryPosture
   url: regulatory/liquidagent-ai-regulatory-posture.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/liquidagent/liquidagentx402
 created: '2026-09-19'
@@ -238,14 +242,14 @@ rules:
   slug: liquidagent-ai-rules
 score:
   band: developing
-  composite: 46.1
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.74
+      contribution: -0.54
       facet: regulatory
       mean: 20.6
-      score: 15.7
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -255,7 +259,7 @@ score:
       weight: 0.1
     base: 47.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.12
+    uncapped: 46.31
   coverage:
     artifact_dirs: 34
     catalog_earned: 53.5
@@ -263,7 +267,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.2
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
@@ -277,7 +281,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.0
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -293,9 +297,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -123,7 +127,7 @@ common:
   url: finops/us-house-of-representatives-finops.yml
 - group: other
   href: https://artifacts.apis.io/us-house-of-representatives/capabilities/us-house-of-representatives-capability-edges.yml
-  title: ''
+  title: US House of Representatives Business Capability Map
   type: CapabilityMap
   url: capabilities/us-house-of-representatives-capability-edges.yml
 - group: agent
@@ -150,6 +154,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/u-s-house-of-representatives
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.loc.gov/apps
 created: '2024-12-03'
 description: The United States House of Representatives is one of the two chambers of the United States Congress, with the other being the Senate. Its main function is to pass federal legislation, which must then be approved by the Senate before it can become law. The House also has the power to impeach government officials, including the President, and to initiate revenue-related bills. Congressional data is made available through the Congress.gov API, a REST API maintained by the Library of Congress that provides access to bills, members, committees, amendments, nominations, and treaties.
 examples:
@@ -192,12 +200,12 @@ overview: 'US House of Representatives publishes 1 API contract, indexed on the 
   The US House of Representatives catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  US House of Representatives'' developer surface includes authentication and 8 more developer resources.'
+  US House of Representatives'' developer surface includes authentication and 9 more developer resources.'
 plans:
 - name: US House of Representatives Plans Pricing
   plan_count: 3
   slug: us-house-of-representatives-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: US House of Representatives Rate Limits
@@ -228,18 +236,18 @@ rules:
   slug: us-house-of-representatives-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 31.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.38
+      contribution: 1.53
       facet: regulatory
       mean: 13.3
-      score: 22.5
+      score: 23.5
       weight: 0.15
     base: 29.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.14
+    uncapped: 31.29
   coverage:
     artifact_dirs: 18
     catalog_earned: 50.5
@@ -247,7 +255,7 @@ score:
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
@@ -260,7 +268,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.2
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -273,9 +281,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

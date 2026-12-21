@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: OpenRTB is the real-time bidding protocol between ad exchanges and bidders. IAB Tech Lab publishes the 2.x specification (current release 2.6-202606) with a Protocol Buffers definition (package com.ia
@@ -765,7 +769,7 @@ artifact_total: 71
 common:
 - group: other
   href: https://artifacts.apis.io/iab-tech-lab/capabilities/iab-tech-lab-capability-edges.yml
-  title: ''
+  title: IAB Tech Lab Business Capability Map
   type: CapabilityMap
   url: capabilities/iab-tech-lab-capability-edges.yml
 - group: other
@@ -1071,7 +1075,7 @@ plans:
 - name: IAB Tech Lab Price Estimates
   plan_count: 0
   slug: iab-tech-lab-price-estimates
-random_paper: 21
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: IAB Tech Lab Rate Limits
@@ -1096,14 +1100,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 54.7
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1113,7 +1117,7 @@ score:
       weight: 0.1
     base: 53.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.73
+    uncapped: 54.84
   coverage:
     artifact_dirs: 41
     catalog_earned: 63.5
@@ -1129,7 +1133,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 63.3
     operational_transparency: 19.0
-  previous_composite: 54.6
+  previous_composite: 54.7
   provenance:
     conformance: first-party
     contracts:
@@ -1144,9 +1148,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

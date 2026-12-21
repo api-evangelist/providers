@@ -124,7 +124,7 @@ overview: 'Dresser House publishes 1 API contract indexed on the [APIs.io](https
 
 
   Dresser House''s developer surface includes documentation and 18 more developer resources.'
-random_paper: 12
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 94

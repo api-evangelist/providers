@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,6 +63,32 @@ apis:
   baseurl_source: declared
   description: The Analytics API from Basis — 31 operation(s) for analytics.
   name: Basis Analytics API
+  phrasing_intents:
+  - id: getV1Me
+    intent: Get the authenticated user
+    question: Which user am I authenticated as?
+  - id: getV1Agency
+    intent: Get the agency details
+    question: What details are stored for my agency?
+  - id: getV1BrandsById
+    intent: Get a brand
+    question: How do I look up one brand by its ID?
+  - id: getV1Brands
+    intent: List brands
+    question: Which brands does my agency manage?
+  - id: getV1ClientsById
+    intent: Get a client
+    question: How do I look up one client by its ID?
+  - id: getV1Clients
+    intent: List clients
+    question: Which clients does my agency represent?
+  - id: getV1VendorsById
+    intent: Get a vendor
+    question: How do I look up one vendor by its ID?
+  - id: getV1Vendors
+    intent: List vendors
+    question: Which vendors sell products or services for payment?
+  phrasing_ops: 31
   slug: basis-analytics-api
 artifact_total: 31
 collections:
@@ -147,7 +177,7 @@ common:
   url: conformance/basis-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/basis/conformance/basis-conformance.yml
-  title: ''
+  title: EU-U.S. Data Privacy Framework, IAB member, DAA AdChoices participant
   type: Compliance
   url: conformance/basis-conformance.yml
 - group: design
@@ -162,12 +192,12 @@ common:
   url: sandbox/basis-sandbox.yml
 - group: agent
   href: https://artifacts.apis.io/basis/well-known/basis-well-known.yml
-  title: ''
+  title: OIDC discovery + RFC 8414 metadata served at auth.basis.net
   type: WellKnown
   url: well-known/basis-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/basis/mcp/basis-mcp.yml
-  title: ''
+  title: Candidate tool surface derived from the Basis OpenAPI — Basis operates no MCP server
   type: X-MCPServerCandidate
   url: mcp/basis-mcp.yml
 - group: agent
@@ -182,7 +212,7 @@ common:
   url: skills/_index.yml
 - group: build
   href: https://artifacts.apis.io/basis/packages/basis-packages.yml
-  title: ''
+  title: No first-party SDK published in any registry
   type: Packages
   url: packages/basis-packages.yml
 - group: design
@@ -295,7 +325,7 @@ plans:
 - name: Basis Plans Pricing
   plan_count: 1
   slug: basis-plans-pricing
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Basis Rate Limits
@@ -314,18 +344,18 @@ rules:
   slug: basis-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 53.0
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     base: 50.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.99
+    uncapped: 53.08
   coverage:
     artifact_dirs: 37
     catalog_earned: 78.2
@@ -333,7 +363,7 @@ score:
     catalog_gap: 36.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 44.7
     contract_governance: 41.7
@@ -341,7 +371,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 66.1
     operational_transparency: 28.6
-  previous_composite: 53.2
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -357,9 +387,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

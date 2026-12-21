@@ -4,7 +4,7 @@
   {
    "band": "strong",
    "label": "Strong",
-   "range": "54.3 – 66.4",
+   "range": "54.4 – 66.5",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
    "count": 1,
    "providers": [
@@ -15,7 +15,7 @@
      "type": "API Provider",
      "description": "Apache Airflow is an open-source platform to programmatically author, schedule, and monitor workflows, developed by the Apache Software Foundation. It allows you to define workflows as Directed Acyclic Graphs (DAGs) in Python code, making them maintainable, versionable, testable, and collaborative. Airflow provides a stable REST API for managing DAGs, DAG runs, tasks, connections, variables, pools, and users, along with a web-based UI for monitoring and managing pipeline execution.",
      "screenshot": "https://artifacts.apis.io/apache-airflow/screenshots/apache-airflow-2026-06-20T172038.png",
-     "score": 56.0,
+     "score": 56.4,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -26,13 +26,13 @@
       "developer_ergonomics": 73.3,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 36.3,
+      "score": 38.7,
       "matched_via": "fallback"
      },
      "agent_score": 32.6,
@@ -65,7 +65,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 1
     }
@@ -75,7 +79,7 @@
   {
    "band": "developing",
    "label": "Developing",
-   "range": "39.3 – 54.2",
+   "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
    "count": 12,
    "providers": [
@@ -86,7 +90,7 @@
      "type": "API Provider",
      "description": "Apache APISIX is a dynamic, real-time, high-performance cloud-native API gateway built on NGINX and etcd, developed by the Apache Software Foundation. It supports Lua and multi-language plugins for traffic management, authentication, observability, and security. APISIX provides a RESTful Admin API for dynamic configuration of routes, upstreams, services, consumers, SSL certificates, and plugins, and a Control API for health monitoring and schema introspection.",
      "screenshot": "https://artifacts.apis.io/apache-apisix/screenshots/apache-apisix-2026-06-20T172044.png",
-     "score": 49.3,
+     "score": 49.8,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -97,13 +101,13 @@
       "developer_ergonomics": 40.7,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 25.7,
       "matched_via": "fallback"
      },
      "agent_score": 18.6,
@@ -136,7 +140,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 2
     },
@@ -147,7 +155,7 @@
      "type": "API Provider",
      "description": "Apache Iceberg is an open table format for large analytic datasets that provides ACID transactions, schema evolution, hidden partitioning, and time travel. It works with Spark, Flink, Hive, Presto, Trino, DuckDB, ClickHouse, and many more compute engines. Governed by the Apache Software Foundation under the Apache 2.0 license.",
      "screenshot": "https://artifacts.apis.io/apache-iceberg/screenshots/apache-iceberg-2026-06-20T172110.png",
-     "score": 48.8,
+     "score": 48.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -158,13 +166,13 @@
       "developer_ergonomics": 40.7,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 36.3,
+      "score": 37.6,
       "matched_via": "fallback"
      },
      "agent_score": 40.2,
@@ -197,9 +205,78 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 3
+    },
+    {
+     "name": "Apache Dubbo",
+     "slug": "apache-dubbo",
+     "url": "https://providers.apis.io/providers/apache-dubbo/",
+     "type": "API Provider",
+     "description": "Apache Dubbo is a high-performance, Java-based open-source RPC framework that provides service discovery, traffic management, and observability capabilities for building enterprise-level microservices. It supports multiple protocols including Triple (gRPC-compatible), Dubbo, and REST, with SDKs for Java, Go, Node.js, Python, Rust, and Erlang.",
+     "screenshot": "https://artifacts.apis.io/apache-dubbo/screenshots/apache-dubbo-2026-06-20T172058.png",
+     "score": 43.6,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 50.2,
+      "contract_governance": 27.3,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 30.2,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 20.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 20.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 4
     },
     {
      "name": "Apache OFBiz",
@@ -219,8 +296,8 @@
       "developer_ergonomics": 38.4,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -258,68 +335,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 4
-    },
-    {
-     "name": "Apache Dubbo",
-     "slug": "apache-dubbo",
-     "url": "https://providers.apis.io/providers/apache-dubbo/",
-     "type": "API Provider",
-     "description": "Apache Dubbo is a high-performance, Java-based open-source RPC framework that provides service discovery, traffic management, and observability capabilities for building enterprise-level microservices. It supports multiple protocols including Triple (gRPC-compatible), Dubbo, and REST, with SDKs for Java, Go, Node.js, Python, Rust, and Erlang.",
-     "screenshot": "https://artifacts.apis.io/apache-dubbo/screenshots/apache-dubbo-2026-06-20T172058.png",
-     "score": 43.1,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 50.2,
-      "contract_governance": 27.3,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 30.2,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 16.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 20.6,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "mostly",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 5
     },
@@ -330,7 +350,7 @@
      "type": "API Provider",
      "description": "Apache Nutch is a highly extensible and scalable open-source web crawler software project built on Apache Hadoop data structures for batch processing. It provides a pluggable architecture supporting custom parse filters, scoring filters, index writers, and protocol implementations. Nutch integrates with Apache Solr and Elasticsearch for full-text search and exposes a REST API for managing crawl jobs, configurations, seed lists, and database queries. Governed by the Apache Software Foundation under the Apache License 2.0.",
      "screenshot": "https://artifacts.apis.io/apache-nutch/screenshots/apache-nutch-2026-06-20T172129.png",
-     "score": 42.6,
+     "score": 43.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -341,13 +361,13 @@
       "developer_ergonomics": 40.7,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 26.5,
+      "score": 29.4,
       "matched_via": "fallback"
      },
      "agent_score": 28.6,
@@ -380,9 +400,78 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 6
+    },
+    {
+     "name": "Apache HBase",
+     "slug": "apache-hbase",
+     "url": "https://providers.apis.io/providers/apache-hbase/",
+     "type": "API Provider",
+     "description": "Apache HBase is an open-source, distributed, versioned, non-relational database modeled after Google's Bigtable. It provides random, real-time read/write access to big data and runs on top of Apache Hadoop HDFS, offering a REST API (Stargate), Thrift API, and Java client API for table and cell-level operations.",
+     "screenshot": "https://artifacts.apis.io/apache-hbase/screenshots/apache-hbase-2026-06-20T172109.png",
+     "score": 41.5,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 58.1,
+      "contract_governance": 27.3,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 27.9,
+      "access_clarity": 6.4
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 21.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 21.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 7
     },
     {
      "name": "Apache CouchDB",
@@ -391,7 +480,7 @@
      "type": "API Provider",
      "description": "Apache CouchDB is an open-source distributed document-oriented NoSQL database governed by the Apache Software Foundation. It uses JSON for data storage, a RESTful HTTP/JSON API for all database operations, and the Couch Replication Protocol for multi-primary synchronization across servers, mobile devices, and browsers. CouchDB supports Mango queries, MapReduce views, and offline-first application architectures.",
      "screenshot": "https://artifacts.apis.io/apache-couchdb/screenshots/apache-couchdb-2026-06-20T172052.png",
-     "score": 40.9,
+     "score": 41.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -402,13 +491,13 @@
       "developer_ergonomics": 70.9,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 24.6,
       "matched_via": "fallback"
      },
      "agent_score": 28.2,
@@ -441,9 +530,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 7
+     "rank": 8
     },
     {
      "name": "Apache Druid",
@@ -452,7 +545,7 @@
      "type": "API Provider",
      "description": "Apache Druid is a high-performance, real-time analytics database governed by the Apache Software Foundation, designed for fast slice-and-dice OLAP queries on event-time data. It features a distributed, column-oriented storage engine with automatic rollup, supports both streaming (Kafka, Kinesis) and batch (S3, HDFS, local) data ingestion, and provides a SQL query interface plus a native JSON query API via REST. Druid is optimized for sub-second queries at petabyte scale with high concurrency.",
      "screenshot": "https://artifacts.apis.io/apache-druid/screenshots/apache-druid-2026-06-20T172055.png",
-     "score": 40.7,
+     "score": 41.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -463,13 +556,13 @@
       "developer_ergonomics": 46.5,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 19.0,
@@ -502,68 +595,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 8
-    },
-    {
-     "name": "Apache HBase",
-     "slug": "apache-hbase",
-     "url": "https://providers.apis.io/providers/apache-hbase/",
-     "type": "API Provider",
-     "description": "Apache HBase is an open-source, distributed, versioned, non-relational database modeled after Google's Bigtable. It provides random, real-time read/write access to big data and runs on top of Apache Hadoop HDFS, offering a REST API (Stargate), Thrift API, and Java client API for table and cell-level operations.",
-     "screenshot": "https://artifacts.apis.io/apache-hbase/screenshots/apache-hbase-2026-06-20T172109.png",
-     "score": 40.6,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 57.2,
-      "contract_governance": 27.3,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 27.9,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 16.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 19.2,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": "partial",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 9
     },
@@ -574,7 +610,7 @@
      "type": "API Provider",
      "description": "Apache Doris is a high-performance, real-time analytical database based on MPP (Massively Parallel Processing) architecture, governed by the Apache Software Foundation. It provides MySQL-protocol-compatible SQL queries, sub-second query latency on large-scale data, columnar storage with vectorized execution, real-time upsert via Stream Load and Routine Load APIs, and federated querying over data lakes (Hive, Iceberg, Hudi). It supports both shared-nothing and storage/compute-separated deployment modes.",
      "screenshot": "https://artifacts.apis.io/apache-doris/screenshots/apache-doris-2026-06-20T172056.png",
-     "score": 40.2,
+     "score": 40.7,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -585,13 +621,13 @@
       "developer_ergonomics": 55.1,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 3.8,
@@ -624,9 +660,78 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 10
+    },
+    {
+     "name": "Apache Helix",
+     "slug": "apache-helix",
+     "url": "https://providers.apis.io/providers/apache-helix/",
+     "type": "API Provider",
+     "description": "Apache Helix is a generic cluster management framework for partitioned and replicated distributed resources. It automates partition management, replication, fault tolerance, and cluster expansion for distributed systems, providing a REST API for cluster administration and a Java API for participant, spectator, and controller roles.",
+     "screenshot": "https://artifacts.apis.io/apache-helix/screenshots/apache-helix-2026-06-20T172103.png",
+     "score": 40.3,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 58.6,
+      "contract_governance": 27.3,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 27.9,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 20.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 21.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 11
     },
     {
      "name": "Apache CloudStack",
@@ -635,7 +740,7 @@
      "type": "API Provider",
      "description": "Apache CloudStack is an open-source cloud computing platform developed by the Apache Software Foundation for creating, managing, and deploying infrastructure cloud services. It provides a comprehensive IaaS platform supporting multiple hypervisors (KVM, VMware vSphere, XenServer) and a rich API for programmatic cloud resource management. CloudStack is used by service providers and enterprises to build public, private, and hybrid cloud environments with virtual machine management, networking, storage, and multi-tenancy features.",
      "screenshot": "https://artifacts.apis.io/apache-cloudstack/screenshots/apache-cloudstack-2026-06-20T172047.png",
-     "score": 39.7,
+     "score": 40.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -646,13 +751,13 @@
       "developer_ergonomics": 33.7,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 26.5,
+      "score": 29.4,
       "matched_via": "fallback"
      },
      "agent_score": 28.2,
@@ -685,68 +790,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 11
-    },
-    {
-     "name": "Apache Helix",
-     "slug": "apache-helix",
-     "url": "https://providers.apis.io/providers/apache-helix/",
-     "type": "API Provider",
-     "description": "Apache Helix is a generic cluster management framework for partitioned and replicated distributed resources. It automates partition management, replication, fault tolerance, and cluster expansion for distributed systems, providing a REST API for cluster administration and a Java API for participant, spectator, and controller roles.",
-     "screenshot": "https://artifacts.apis.io/apache-helix/screenshots/apache-helix-2026-06-20T172103.png",
-     "score": 39.7,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 58.3,
-      "contract_governance": 27.3,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 27.9,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 16.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 21.6,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": "verified",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 12
     },
@@ -757,7 +805,7 @@
      "type": "API Provider",
      "description": "Apache POI is a Java API for manipulating various file formats based upon the Office Open XML standards (OOXML) and Microsoft's OLE2 Compound Document format (OLE2). It supports reading and writing Excel, Word, PowerPoint, Visio, and Outlook files.",
      "screenshot": "https://artifacts.apis.io/apache-poi/screenshots/apache-poi-2026-06-20T172135.png",
-     "score": 39.4,
+     "score": 39.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -768,13 +816,13 @@
       "developer_ergonomics": 20.3,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 20.6,
+      "score": 23.9,
       "matched_via": "fallback"
      },
      "agent_score": 16.6,
@@ -807,7 +855,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 13
     }
@@ -817,7 +869,7 @@
   {
    "band": "thin",
    "label": "Thin",
-   "range": "26.2 – 39.2",
+   "range": "26.4 – 39.3",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
    "count": 39,
    "providers": [
@@ -828,7 +880,7 @@
      "type": "API Provider",
      "description": "Apache Cassandra is a highly scalable, distributed open-source NoSQL database designed to handle massive amounts of data across many commodity servers, providing high availability with no single point of failure. It is governed by the Apache Software Foundation (ASF) under the Apache License 2.0 and is used in production by Netflix, Apple, Bloomberg, Backblaze, and many others. Cassandra exposes its CQL native protocol for clients and a family of HTTP, REST, GraphQL, Document, and gRPC APIs via the Stargate data gateway.",
      "screenshot": "https://artifacts.apis.io/cassandra/screenshots/cassandra-2026-06-20T174035.png",
-     "score": 38.9,
+     "score": 39.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -839,13 +891,13 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 21.6,
+      "score": 23.7,
       "matched_via": "fallback"
      },
      "agent_score": 19.2,
@@ -878,7 +930,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 14
     },
@@ -889,7 +945,7 @@
      "type": "API Provider",
      "description": "Apache Tomcat is an open-source implementation of the Jakarta Servlet, Jakarta Server Pages, and other Jakarta EE technologies, providing a pure Java HTTP web server environment for running Java code. The Tomcat Manager application exposes an HTTP API for deploying, managing, and monitoring web applications. The JMX Proxy Servlet provides programmatic access to JMX MBeans for server diagnostics and configuration. Governed by the Apache Software Foundation.",
      "screenshot": "https://artifacts.apis.io/tomcat/screenshots/tomcat-2026-06-20T195439.png",
-     "score": 37.8,
+     "score": 38.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -900,13 +956,13 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 25.7,
       "matched_via": "fallback"
      },
      "agent_score": 21.6,
@@ -939,7 +995,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 15
     },
@@ -950,7 +1010,7 @@
      "type": "API Provider",
      "description": "Apache Cordova is an open-source mobile development framework governed by the Apache Software Foundation that enables developers to build mobile applications using standard web technologies — HTML, CSS, and JavaScript. It bridges web code to native device capabilities through a plugin architecture, targeting iOS, Android, Electron, and Browser platforms from a single codebase.",
      "screenshot": "https://artifacts.apis.io/apache-cordova/screenshots/apache-cordova-2026-06-20T172048.png",
-     "score": 36.9,
+     "score": 37.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -961,13 +1021,13 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 3.1,
@@ -1000,70 +1060,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 16
-    },
-    {
-     "name": "Apache Software Foundation",
-     "slug": "apache-software-foundation",
-     "url": "https://providers.apis.io/providers/apache-software-foundation/",
-     "type": "API Provider",
-     "description": "APIs for the Apache Software Foundation (ASF), a nonprofit organization that supports the development of open-source software projects under the Apache License, providing governance, legal protection, and infrastructure for over 350 projects. The ASF exposes public APIs for project discovery, committee governance data, member information, and organizational structure through its Projects API and Whimsy Public Data API.",
-     "screenshot": "https://artifacts.apis.io/apache-software-foundation/screenshots/apache-software-foundation-2026-06-20T172144.png",
-     "score": 36.4,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 61.5,
-      "contract_governance": 27.3,
-      "operational_transparency": 21.4,
-      "developer_ergonomics": 20.9,
-      "access_clarity": 21.3
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 20.6,
-      "matched_via": "fallback"
-     },
-     "agent_score": 24.9,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "na",
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": "na",
-      "error_semantics": false,
-      "openapi_examples": "verified",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": "na",
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 17
     },
     {
      "name": "Apache ActiveMQ",
@@ -1072,7 +1075,7 @@
      "type": "API Provider",
      "description": "Apache ActiveMQ is an open-source, high-performance message broker written in Java, developed by the Apache Software Foundation. It implements the Jakarta Messaging (JMS) API and supports multiple messaging protocols including AMQP, STOMP, MQTT, OpenWire, and HTTP/WebSocket, enabling reliable asynchronous messaging between distributed applications and microservices. ActiveMQ provides features such as network of brokers, message persistence (KahaDB, JDBC), high availability, message scheduling, and a web console with REST and Jolokia management APIs.",
      "screenshot": "https://artifacts.apis.io/apache-activemq/screenshots/apache-activemq-2026-06-20T172037.png",
-     "score": 36.3,
+     "score": 36.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1083,13 +1086,13 @@
       "developer_ergonomics": 37.2,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 26.5,
+      "score": 29.4,
       "matched_via": "fallback"
      },
      "agent_score": 24.7,
@@ -1122,9 +1125,143 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 17
+    },
+    {
+     "name": "Apache Software Foundation",
+     "slug": "apache-software-foundation",
+     "url": "https://providers.apis.io/providers/apache-software-foundation/",
+     "type": "API Provider",
+     "description": "APIs for the Apache Software Foundation (ASF), a nonprofit organization that supports the development of open-source software projects under the Apache License, providing governance, legal protection, and infrastructure for over 350 projects. The ASF exposes public APIs for project discovery, committee governance data, member information, and organizational structure through its Projects API and Whimsy Public Data API.",
+     "screenshot": "https://artifacts.apis.io/apache-software-foundation/screenshots/apache-software-foundation-2026-06-20T172144.png",
+     "score": 36.7,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 61.5,
+      "contract_governance": 27.3,
+      "operational_transparency": 21.4,
+      "developer_ergonomics": 20.9,
+      "access_clarity": 21.3
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 22.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 24.9,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "na",
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": "na",
+      "error_semantics": false,
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": "na",
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 18
+    },
+    {
+     "name": "Apache Hudi",
+     "slug": "apache-hudi",
+     "url": "https://providers.apis.io/providers/apache-hudi/",
+     "type": "API Provider",
+     "description": "Apache Hudi is a data lake platform that provides incremental data processing primitives including upserts and incremental queries. It manages storage of large analytical datasets on distributed file systems with ACID transactions, timeline-based versioning, and integrations for Spark, Flink, and Hive.",
+     "screenshot": "https://artifacts.apis.io/apache-hudi/screenshots/apache-hudi-2026-06-20T172109.png",
+     "score": 36.1,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 53.3,
+      "contract_governance": 27.3,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 30.2,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 20.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 21.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 19
     },
     {
      "name": "Apache CXF",
@@ -1133,7 +1270,7 @@
      "type": "API Provider",
      "description": "Apache CXF is an open-source Java services framework governed by the Apache Software Foundation that helps build and develop web services using JAX-WS (SOAP) and JAX-RS (REST) frontend APIs. It supports contract-first (WSDL) and code-first development, full WS-* standards (WS-Security, WS-ReliableMessaging, WS-Addressing, WS-Policy), multiple transports (HTTP, JMS), and integrates with Spring Framework, OSGi/ServiceMix, and major Java EE servers.",
      "screenshot": "https://artifacts.apis.io/apache-cxf/screenshots/apache-cxf-2026-06-20T172051.png",
-     "score": 35.4,
+     "score": 35.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1144,13 +1281,13 @@
       "developer_ergonomics": 53.5,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 1.8,
@@ -1183,68 +1320,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 19
-    },
-    {
-     "name": "Apache Hudi",
-     "slug": "apache-hudi",
-     "url": "https://providers.apis.io/providers/apache-hudi/",
-     "type": "API Provider",
-     "description": "Apache Hudi is a data lake platform that provides incremental data processing primitives including upserts and incremental queries. It manages storage of large analytical datasets on distributed file systems with ACID transactions, timeline-based versioning, and integrations for Spark, Flink, and Hive.",
-     "screenshot": "https://artifacts.apis.io/apache-hudi/screenshots/apache-hudi-2026-06-20T172109.png",
-     "score": 35.4,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 52.6,
-      "contract_governance": 27.3,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 30.2,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 16.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 21.6,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": "verified",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 20
     },
@@ -1255,7 +1335,7 @@
      "type": "API Provider",
      "description": "Apache HttpComponents is a set of Java HTTP components, including a feature-rich HTTP client (HttpClient 5.x) and HTTP server components. It provides connection pooling, async I/O, TLS/SSL support, authentication, cookie management, and content negotiation for Java applications making HTTP requests.",
      "screenshot": "https://artifacts.apis.io/apache-http/screenshots/apache-http-2026-06-20T172105.png",
-     "score": 35.1,
+     "score": 35.6,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1266,13 +1346,13 @@
       "developer_ergonomics": 30.2,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 21.6,
@@ -1305,7 +1385,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 21
     },
@@ -1316,7 +1400,7 @@
      "type": "API Provider",
      "description": "Apache EventMesh is a dynamic event-driven application runtime used to decouple the application and backend middleware layer, providing a serverless platform for building distributed event-driven architectures with support for CloudEvents and multiple messaging protocols including HTTP, TCP, and gRPC.",
      "screenshot": "https://artifacts.apis.io/apache-event-mesh/screenshots/apache-event-mesh-2026-06-20T172059.png",
-     "score": 34.9,
+     "score": 35.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1327,13 +1411,13 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 17.3,
@@ -1366,7 +1450,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 22
     },
@@ -1377,7 +1465,7 @@
      "type": "API Provider",
      "description": "Apache Flume is a distributed, reliable, and available service for efficiently collecting, aggregating, and moving large amounts of log and event data. It provides a simple and flexible architecture based on streaming data flows with pluggable sources, channels, and sinks, plus a REST monitoring API for agent metrics.",
      "screenshot": "https://artifacts.apis.io/apache-flume/screenshots/apache-flume-2026-06-20T172058.png",
-     "score": 34.4,
+     "score": 35.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1388,13 +1476,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 23.1,
@@ -1427,7 +1515,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 23
     },
@@ -1438,7 +1530,7 @@
      "type": "API Provider",
      "description": "Apache Curator is a Java/JVM client library for Apache ZooKeeper, governed by the Apache Software Foundation, that provides a high-level API framework, fluent builders, and pre-built distributed coordination recipes including leader election, distributed locks, barriers, caches, counters, and service discovery. It significantly simplifies writing reliable distributed applications.",
      "screenshot": "https://artifacts.apis.io/apache-curator/screenshots/apache-curator-2026-06-20T172050.png",
-     "score": 34.3,
+     "score": 34.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1449,13 +1541,13 @@
       "developer_ergonomics": 53.5,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 1.8,
@@ -1488,7 +1580,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 24
     },
@@ -1499,24 +1595,24 @@
      "type": "API Provider",
      "description": "Apache Hive is a data warehouse software that facilitates reading, writing, and managing large datasets residing in distributed storage using SQL. It provides a SQL-like interface called HiveQL for querying data stored in Hadoop, along with a WebHCat REST API for job submission and metastore access.",
      "screenshot": "https://artifacts.apis.io/apache-hive/screenshots/apache-hive-2026-06-20T172106.png",
-     "score": 34.1,
+     "score": 34.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 57.1,
-      "contract_quality": 55.3,
+      "contract_quality": 55.6,
       "contract_governance": 27.3,
       "operational_transparency": 21.4,
       "developer_ergonomics": 27.9,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 21.6,
@@ -1549,7 +1645,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 25
     },
@@ -1560,7 +1660,7 @@
      "type": "API Provider",
      "description": "Apache DolphinScheduler is a modern distributed and extensible data orchestration platform governed by the Apache Software Foundation. It provides a DAG-based visual workflow designer, multi-master/multi-worker architecture for horizontal scaling, and a comprehensive REST API for programmatic control. It supports dozens of task types (Shell, Spark, Flink, SQL, Python, HTTP, etc.), multi-cloud deployments, multi-tenancy, backfill, and a Python SDK (PyDolphinScheduler).",
      "screenshot": "https://artifacts.apis.io/apache-dolphinscheduler/screenshots/apache-dolphinscheduler-2026-06-20T172053.png",
-     "score": 34.0,
+     "score": 34.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1571,13 +1671,13 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 1.8,
@@ -1610,7 +1710,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 26
     },
@@ -1621,86 +1725,25 @@
      "type": "API Provider",
      "description": "Apache Geode is an in-memory data management platform that provides real-time, consistent access to data-intensive applications throughout widely distributed cloud architectures. It pools memory, CPU, network resources, and local disk storage across multiple processes, offering a REST API for data access, OQL queries, function execution, and cluster management.",
      "screenshot": "https://artifacts.apis.io/apache-geode/screenshots/apache-geode-2026-06-20T172059.png",
-     "score": 33.6,
+     "score": 34.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 57.1,
-      "contract_quality": 58.0,
+      "contract_quality": 58.2,
       "contract_governance": 27.3,
       "operational_transparency": 35.7,
       "developer_ergonomics": 18.6,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 13.9,
+      "score": 17.0,
       "matched_via": "tags"
-     },
-     "agent_score": 19.2,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": "partial",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 27
-    },
-    {
-     "name": "Apache OpenMeetings",
-     "slug": "apache-openmeetings",
-     "url": "https://providers.apis.io/providers/apache-openmeetings/",
-     "type": "API Provider",
-     "description": "Apache OpenMeetings is a web conferencing and collaboration tool that provides video conferencing, instant messaging, white board, collaborative document editing, and other groupware tools. It offers integration APIs for LMS platforms.",
-     "screenshot": "https://artifacts.apis.io/apache-openmeetings/screenshots/apache-openmeetings-2026-06-20T172128.png",
-     "score": 33.3,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 54.9,
-      "contract_governance": 27.3,
-      "operational_transparency": 21.4,
-      "developer_ergonomics": 20.9,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 16.7,
-      "matched_via": "fallback"
      },
      "agent_score": 21.6,
      "agent_band": "agent-aware",
@@ -1732,9 +1775,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 28
+     "rank": 27
     },
     {
      "name": "Apache Guacamole",
@@ -1743,27 +1790,27 @@
      "type": "API Provider",
      "description": "Apache Guacamole is a clientless remote desktop gateway that supports standard protocols like VNC, RDP, and SSH. It requires no plugins or client software and provides access to remote desktops through a web browser with a comprehensive REST API for connection, user, and session management.",
      "screenshot": "https://artifacts.apis.io/apache-guacamole/screenshots/apache-guacamole-2026-06-20T172106.png",
-     "score": 33.1,
+     "score": 33.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 57.1,
-      "contract_quality": 58.8,
+      "contract_quality": 59.2,
       "contract_governance": 27.3,
       "operational_transparency": 21.4,
       "developer_ergonomics": 20.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 25.7,
       "matched_via": "fallback"
      },
-     "agent_score": 20.9,
+     "agent_score": 23.3,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1773,7 +1820,7 @@
       "auth_clarity": "bearer",
       "idempotency": false,
       "error_semantics": false,
-      "openapi_examples": "partial",
+      "openapi_examples": "verified",
       "rate_limit_signal": "derived",
       "event_surface_described": false,
       "agent_skills": false,
@@ -1793,70 +1840,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 29
-    },
-    {
-     "name": "Apache Flink",
-     "slug": "apache-flink",
-     "url": "https://providers.apis.io/providers/apache-flink/",
-     "type": "API Provider",
-     "description": "Apache Flink is a framework and distributed processing engine for stateful computations over unbounded and bounded data streams. It provides a REST API for job management, cluster operations, metrics collection, and checkpoint management for real-time streaming and batch processing workloads.",
-     "screenshot": "https://artifacts.apis.io/apache-flink/screenshots/apache-flink-2026-06-20T172057.png",
-     "score": 33.0,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 55.5,
-      "contract_governance": 27.3,
-      "operational_transparency": 21.4,
-      "developer_ergonomics": 22.6,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 16.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 19.8,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": "verified",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "mostly",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 30
+     "rank": 28
     },
     {
      "name": "Apache Oozie",
@@ -1865,7 +1855,7 @@
      "type": "API Provider",
      "description": "Apache Oozie is a workflow scheduler system for managing Apache Hadoop jobs. It enables users to define workflows as directed acyclic graphs (DAGs) of actions including MapReduce, Pig, Hive, Sqoop, and custom Java/shell steps. Coordinator jobs trigger workflows based on time schedules or data availability, while bundle jobs group multiple coordinators. Oozie provides a REST API for job submission, lifecycle management, monitoring, and system administration. Governed by the Apache Software Foundation under the Apache License 2.0, written in Java.",
      "screenshot": "https://artifacts.apis.io/apache-oozie/screenshots/apache-oozie-2026-06-20T172126.png",
-     "score": 32.9,
+     "score": 33.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1876,13 +1866,13 @@
       "developer_ergonomics": 22.1,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 20.6,
+      "score": 23.9,
       "matched_via": "fallback"
      },
      "agent_score": 26.3,
@@ -1915,9 +1905,78 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 31
+     "rank": 29
+    },
+    {
+     "name": "Apache Flink",
+     "slug": "apache-flink",
+     "url": "https://providers.apis.io/providers/apache-flink/",
+     "type": "API Provider",
+     "description": "Apache Flink is a framework and distributed processing engine for stateful computations over unbounded and bounded data streams. It provides a REST API for job management, cluster operations, metrics collection, and checkpoint management for real-time streaming and batch processing workloads.",
+     "screenshot": "https://artifacts.apis.io/apache-flink/screenshots/apache-flink-2026-06-20T172057.png",
+     "score": 33.3,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 55.5,
+      "contract_governance": 27.3,
+      "operational_transparency": 21.4,
+      "developer_ergonomics": 22.6,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 19.1,
+      "matched_via": "fallback"
+     },
+     "agent_score": 19.8,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 30
     },
     {
      "name": "Apache Ranger",
@@ -1926,7 +1985,7 @@
      "type": "API Provider",
      "description": "Apache Ranger is a framework to enable, monitor, and manage comprehensive data security across the Hadoop platform. It provides centralized security administration for fine-grained authorization policies across Hadoop ecosystem components.",
      "screenshot": "https://artifacts.apis.io/apache-ranger/screenshots/apache-ranger-2026-06-20T172136.png",
-     "score": 32.9,
+     "score": 33.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1937,13 +1996,13 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 25.7,
       "matched_via": "fallback"
      },
      "agent_score": 19.2,
@@ -1976,9 +2035,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 32
+     "rank": 31
     },
     {
      "name": "Apache HTTP Server",
@@ -1987,27 +2050,27 @@
      "type": "API Provider",
      "description": "Apache HTTP Server (httpd) is the world's most widely used web server software. It serves static and dynamic content, acts as a reverse proxy and load balancer, and exposes a mod_status monitoring API and balancer-manager management interface for operational visibility.",
      "screenshot": "https://artifacts.apis.io/apache-httpd/screenshots/apache-httpd-2026-06-20T172105.png",
-     "score": 32.3,
+     "score": 32.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 57.1,
-      "contract_quality": 52.6,
+      "contract_quality": 53.3,
       "contract_governance": 27.3,
       "operational_transparency": 21.4,
       "developer_ergonomics": 20.9,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
-     "agent_score": 19.2,
+     "agent_score": 21.6,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -2017,7 +2080,7 @@
       "auth_clarity": false,
       "idempotency": false,
       "error_semantics": false,
-      "openapi_examples": "partial",
+      "openapi_examples": "verified",
       "rate_limit_signal": "derived",
       "event_surface_described": false,
       "agent_skills": false,
@@ -2037,9 +2100,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 33
+     "rank": 32
     },
     {
      "name": "Subversion",
@@ -2048,7 +2115,7 @@
      "type": "API Provider",
      "description": "Apache Subversion (SVN) is a centralized version control system that tracks changes to files and directories over time. It supports atomic commits, directory versioning, cheap branching and tagging, merge tracking, and binary file handling. SVN is served over HTTP/HTTPS using the WebDAV/DeltaV protocol via mod_dav_svn, or over a custom protocol using svnserve.",
      "screenshot": "https://artifacts.apis.io/svn/screenshots/svn-2026-06-20T194747.png",
-     "score": 32.3,
+     "score": 32.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2059,13 +2126,13 @@
       "developer_ergonomics": 37.2,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 24.6,
       "matched_via": "fallback"
      },
      "agent_score": 19.2,
@@ -2098,9 +2165,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 34
+     "rank": 33
     },
     {
      "name": "Apache BookKeeper",
@@ -2109,7 +2180,7 @@
      "type": "API Provider",
      "description": "Apache BookKeeper is a scalable, fault-tolerant, and low-latency storage service optimized for real-time workloads developed by the Apache Software Foundation. It provides a simple log-oriented storage abstraction called ledgers for reliable, replicated storage of sequential data. BookKeeper is used as the durable log storage layer in Apache Pulsar and other distributed messaging and stream processing systems. It provides a Java client API and an HTTP Admin REST API for cluster management, bookie monitoring, and auto-recovery operations.",
      "screenshot": "https://artifacts.apis.io/apache-bookkeeper/screenshots/apache-bookkeeper-2026-06-20T172044.png",
-     "score": 31.9,
+     "score": 32.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2120,13 +2191,13 @@
       "developer_ergonomics": 25.6,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 20.6,
+      "score": 23.9,
       "matched_via": "fallback"
      },
      "agent_score": 20.9,
@@ -2159,9 +2230,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 35
+     "rank": 34
     },
     {
      "name": "Apache Giraph",
@@ -2170,24 +2245,24 @@
      "type": "API Provider",
      "description": "Apache Giraph is an iterative graph processing system built for high scalability on Apache Hadoop. It is modeled after Google's Pregel and provides a simple yet flexible Java API for graph algorithms at massive scale using the Bulk Synchronous Parallel (BSP) model. Note - Apache Giraph has been retired as of 2024.",
      "screenshot": "https://artifacts.apis.io/apache-giraph/screenshots/apache-giraph-2026-06-20T172100.png",
-     "score": 31.3,
+     "score": 32.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 57.1,
-      "contract_quality": 56.8,
+      "contract_quality": 58.1,
       "contract_governance": 27.3,
       "operational_transparency": 21.4,
       "developer_ergonomics": 27.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 24.9,
@@ -2220,9 +2295,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 36
+     "rank": 35
     },
     {
      "name": "Apache Pulsar",
@@ -2231,7 +2310,7 @@
      "type": "API Provider",
      "description": "Apache Pulsar is a cloud-native, distributed messaging and streaming platform that provides server-to-server messaging with multi-tenancy, high performance, and geo-replication. It combines messaging and stream processing in a single platform.",
      "screenshot": "https://artifacts.apis.io/apache-pulsar/screenshots/apache-pulsar-2026-06-20T172138.png",
-     "score": 31.0,
+     "score": 31.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2242,13 +2321,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 17.3,
@@ -2281,9 +2360,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 37
+     "rank": 36
     },
     {
      "name": "Apache Camel",
@@ -2292,7 +2375,7 @@
      "type": "API Provider",
      "description": "Apache Camel is an open-source integration framework developed by the Apache Software Foundation that implements Enterprise Integration Patterns (EIPs) for connecting systems, services, and data. It provides a domain-specific language (DSL) in Java, XML, YAML, and Kotlin for defining routes between components. Camel ships with over 300 components for connecting to messaging systems, databases, cloud services, APIs, and file formats. Camel K extends this with a Kubernetes-native integration runtime and operator with a REST management API.",
      "screenshot": "https://artifacts.apis.io/apache-camel/screenshots/apache-camel-2026-06-20T172046.png",
-     "score": 30.9,
+     "score": 31.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2303,13 +2386,13 @@
       "developer_ergonomics": 48.1,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 20.6,
+      "score": 23.9,
       "matched_via": "fallback"
      },
      "agent_score": 3.8,
@@ -2342,9 +2425,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 38
+     "rank": 37
     },
     {
      "name": "Apache Atlas",
@@ -2353,7 +2440,7 @@
      "type": "API Provider",
      "description": "Apache Atlas is a scalable and extensible set of core foundational data governance services developed by the Apache Software Foundation. It enables enterprises to effectively meet their compliance requirements within Hadoop and allows integration with the whole enterprise data ecosystem. Atlas provides metadata management, data classification, lineage tracking, business glossary, and a REST API for programmatic governance operations. It supports discovery, auditing, and policy management for enterprise data assets.",
      "screenshot": "https://artifacts.apis.io/apache-atlas/screenshots/apache-atlas-2026-06-20T172046.png",
-     "score": 30.8,
+     "score": 31.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2364,13 +2451,13 @@
       "developer_ergonomics": 22.1,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 26.5,
+      "score": 29.4,
       "matched_via": "fallback"
      },
      "agent_score": 27.3,
@@ -2403,7 +2490,76 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 38
+    },
+    {
+     "name": "Apache OpenMeetings",
+     "slug": "apache-openmeetings",
+     "url": "https://providers.apis.io/providers/apache-openmeetings/",
+     "type": "API Provider",
+     "description": "Apache OpenMeetings is a web conferencing and collaboration tool that provides video conferencing, instant messaging, white board, collaborative document editing, and other groupware tools. It offers integration APIs for LMS platforms.",
+     "screenshot": "https://artifacts.apis.io/apache-openmeetings/screenshots/apache-openmeetings-2026-06-20T172128.png",
+     "score": 31.0,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 54.9,
+      "contract_governance": 27.3,
+      "operational_transparency": 21.4,
+      "developer_ergonomics": 20.9,
+      "access_clarity": 6.4
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 20.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 21.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 39
     },
@@ -2414,7 +2570,7 @@
      "type": "API Provider",
      "description": "Apache Phoenix is an open-source, massively parallel, relational database engine that supports SQL queries over NoSQL data stores. It provides a JDBC driver, integrates with Apache HBase, and enables low-latency analytics on large datasets. The project offers extensive documentation, reference guides, and a community of contributors under the Apache Software Foundation.",
      "screenshot": "https://artifacts.apis.io/apache-phoenix/screenshots/apache-phoenix-2026-12-08T192353.png",
-     "score": 30.1,
+     "score": 30.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2425,13 +2581,13 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 20.6,
+      "score": 25.0,
       "matched_via": "fallback"
      },
      "agent_score": 12.4,
@@ -2464,7 +2620,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 40
     },
@@ -2475,7 +2635,7 @@
      "type": "API Provider",
      "description": "Apache Derby is an open-source relational database implemented entirely in Java, formerly governed by the Apache Software Foundation (retired October 2025). It provides a small-footprint (~3.5MB) database engine with full SQL support, JDBC compliance, ACID transactions, stored procedures, and triggers. Derby operates in both embedded mode (bundled inside Java applications) and client/server mode via the Derby Network Server.",
      "screenshot": "https://artifacts.apis.io/apache-derby/screenshots/apache-derby-2026-06-20T172052.png",
-     "score": 28.9,
+     "score": 29.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2486,13 +2646,13 @@
       "developer_ergonomics": 46.5,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 1.8,
@@ -2525,7 +2685,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 41
     },
@@ -2536,7 +2700,7 @@
      "type": "API Provider",
      "description": "Apache IoTDB is an open‑source, high‑performance time‑series database for the Internet of Things, developed by the Apache Software Foundation. It offers a lightweight architecture with edge‑cloud collaboration, supporting multi‑protocol ingestion, ultra‑high compression, and high‑throughput read/write for industrial IoT data. The project provides extensive documentation, quick‑start guides, and APIs for Java, Python, and other languages, enabling developers to store, manage, and analyze massive time‑series datasets efficiently.",
      "screenshot": "https://artifacts.apis.io/apache-iotdb/screenshots/apache-iotdb-2026-12-08T192352.png",
-     "score": 28.9,
+     "score": 29.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2547,13 +2711,13 @@
       "developer_ergonomics": 37.2,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 20.6,
+      "score": 23.9,
       "matched_via": "fallback"
      },
      "agent_score": 16.9,
@@ -2586,7 +2750,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 42
     },
@@ -2597,7 +2765,7 @@
      "type": "API Provider",
      "description": "Apache Arrow is a cross-language development platform for in-memory analytics developed by the Apache Software Foundation. It specifies a standardized, language-independent columnar memory format for flat and nested data, organized for efficient analytic operations on modern hardware including CPUs and GPUs. Arrow provides computational libraries in C++, Java, Python (PyArrow), R, Go, Rust, JavaScript, C#, Ruby, Julia, and Swift, along with zero-copy streaming messaging via IPC and a high-performance data transfer framework called Arrow Flight (built on gRPC).",
      "screenshot": "https://artifacts.apis.io/apache-arrow/screenshots/apache-arrow-2026-06-20T172042.png",
-     "score": 28.3,
+     "score": 28.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2608,13 +2776,13 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 15.7,
+      "score": 19.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -2647,7 +2815,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 43
     },
@@ -2658,7 +2830,7 @@
      "type": "API Provider",
      "description": "Apache Beam is a unified, open-source programming model developed by the Apache Software Foundation for defining both batch and streaming data processing pipelines. It provides a portable API layer that lets developers write pipeline logic once in Java, Python, or Go and deploy it to multiple execution engines (runners) including Apache Flink, Apache Spark, Google Cloud Dataflow, and the direct runner for local testing. The Beam portability framework enables cross-language pipelines and runner-agnostic execution.",
      "screenshot": "https://artifacts.apis.io/apache-beam/screenshots/apache-beam-2026-06-20T172044.png",
-     "score": 28.2,
+     "score": 28.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2669,13 +2841,13 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 15.7,
+      "score": 19.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -2708,7 +2880,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 44
     },
@@ -2719,7 +2895,7 @@
      "type": "API Provider",
      "description": "Apache SeaTunnel is a high-performance, distributed data integration platform that supports real-time and batch data synchronization. It provides a connector API with support for over 100 data sources and sinks.",
      "screenshot": "https://artifacts.apis.io/apache-seatunnel/screenshots/apache-seatunnel-2026-06-20T172141.png",
-     "score": 28.2,
+     "score": 28.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2730,13 +2906,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 19.9,
@@ -2769,7 +2945,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 45
     },
@@ -2780,7 +2960,7 @@
      "type": "API Provider",
      "description": "Apache Calcite is a dynamic data management framework developed by the Apache Software Foundation that provides SQL parsing, query planning and optimization, and data federation capabilities. It serves as the SQL engine and query optimizer for many big data systems including Apache Hive, Druid, Flink, Kafka Streams, and others. Calcite provides a Java API for embedding SQL capabilities into applications, a JDBC adapter for connecting heterogeneous data sources, and an extensible relational algebra framework for building custom query optimizers.",
      "screenshot": "https://artifacts.apis.io/apache-calcite/screenshots/apache-calcite-2026-06-20T172045.png",
-     "score": 28.0,
+     "score": 28.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2791,13 +2971,13 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 20.6,
+      "score": 23.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -2830,7 +3010,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 46
     },
@@ -2841,7 +3025,7 @@
      "type": "API Provider",
      "description": "Apache Samza is a distributed stream processing framework that provides a simple API for building stateful stream processing applications. It integrates with Apache Kafka for messaging and supports both stream and batch processing.",
      "screenshot": "https://artifacts.apis.io/apache-samza/screenshots/apache-samza-2026-06-20T172138.png",
-     "score": 27.9,
+     "score": 28.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2852,13 +3036,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 16.8,
@@ -2891,7 +3075,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 47
     },
@@ -2902,7 +3090,7 @@
      "type": "API Provider",
      "description": "Apache Shiro is a powerful and easy-to-use Java security framework that performs authentication, authorization, cryptography, and session management. It provides a clean API for securing applications from the smallest mobile applications to the largest enterprise systems.",
      "screenshot": "https://artifacts.apis.io/apache-shiro/screenshots/apache-shiro-2026-06-20T172141.png",
-     "score": 27.9,
+     "score": 28.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2913,13 +3101,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 16.8,
@@ -2952,7 +3140,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 48
     },
@@ -2963,7 +3155,7 @@
      "type": "API Provider",
      "description": "Apache OpenWhisk is an open-source serverless cloud platform that executes functions in response to events at any scale. It supports multiple programming languages and provides a rich programming model for creating serverless APIs and event-driven applications.",
      "screenshot": "https://artifacts.apis.io/apache-openwhisk/screenshots/apache-openwhisk-2026-06-20T172129.png",
-     "score": 27.6,
+     "score": 28.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2974,13 +3166,13 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 25.7,
       "matched_via": "fallback"
      },
      "agent_score": 24.9,
@@ -3013,7 +3205,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 49
     },
@@ -3024,7 +3220,7 @@
      "type": "API Provider",
      "description": "Apache RocketMQ is a distributed messaging and streaming platform with low latency, high performance, and reliability. It provides trillion-level message capacity with rich message types including normal, transactional, delayed, and ordered messages.",
      "screenshot": "https://artifacts.apis.io/apache-rocketmq/screenshots/apache-rocketmq-2026-06-20T172138.png",
-     "score": 27.6,
+     "score": 28.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3035,13 +3231,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 16.8,
@@ -3074,7 +3270,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 50
     },
@@ -3085,7 +3285,7 @@
      "type": "API Provider",
      "description": "Apache ServiceMix is a flexible, open-source integration container that unifies the features and functionality of Apache ActiveMQ, Camel, CXF, and Karaf into a powerful runtime for building enterprise integration solutions.",
      "screenshot": "https://artifacts.apis.io/apache-servicemix/screenshots/apache-servicemix-2026-06-20T172139.png",
-     "score": 27.5,
+     "score": 28.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3096,13 +3296,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 16.8,
@@ -3135,7 +3335,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 51
     },
@@ -3146,7 +3350,7 @@
      "type": "API Provider",
      "description": "Apache ShardingSphere is an open-source ecosystem for distributed database systems providing data sharding, distributed transactions, and database governance. It supports MySQL, PostgreSQL, and other databases with transparent sharding capabilities.",
      "screenshot": "https://artifacts.apis.io/apache-shardingsphere/screenshots/apache-shardingsphere-2026-06-20T172141.png",
-     "score": 27.5,
+     "score": 28.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3157,13 +3361,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 16.8,
@@ -3196,7 +3400,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 52
     }
@@ -3205,7 +3413,7 @@
   {
    "band": "emerging",
    "label": "Emerging",
-   "range": "11 – 26.1",
+   "range": "11.2 – 26.3",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
    "count": 13,
    "providers": [
@@ -3216,7 +3424,7 @@
      "type": "API Provider",
      "description": "Apache Thrift is a cross-language RPC framework originally developed at Facebook for scalable cross-language services development. It provides a lightweight, language-independent software stack for point-to-point RPC implementation with clean abstractions for data transport, serialization, and application-level processing. The framework includes an Interface Definition Language (IDL) compiler that generates client and server code for 28+ programming languages including C++, Java, Python, Go, Ruby, PHP, Node.js, C#, and many others, enabling seamless cross-language service communication.",
      "screenshot": "https://artifacts.apis.io/thrift/screenshots/thrift-2026-06-20T195317.png",
-     "score": 23.7,
+     "score": 24.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3227,13 +3435,13 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -3266,7 +3474,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 53
     },
@@ -3277,7 +3489,7 @@
      "type": "API Provider",
      "description": "Apache OpenNLP is a machine learning based toolkit for the processing of natural language text. It supports common NLP tasks such as tokenization, sentence segmentation, part-of-speech tagging, named entity extraction, chunking, parsing, and coreference resolution.",
      "screenshot": "https://artifacts.apis.io/apache-opennlp/screenshots/apache-opennlp-2026-06-20T172128.png",
-     "score": 23.4,
+     "score": 23.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3288,13 +3500,13 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 15.5,
+      "score": 18.8,
       "matched_via": "fallback"
      },
      "agent_score": 21.6,
@@ -3327,9 +3539,78 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 54
+    },
+    {
+     "name": "Apache Ant",
+     "slug": "apache-ant",
+     "url": "https://providers.apis.io/providers/apache-ant/",
+     "type": "API Provider",
+     "description": "Apache Ant is a Java-based build tool and library developed by the Apache Software Foundation, used to automate software build processes. It uses XML-based build files to define targets and tasks for compiling, testing, packaging, and deploying Java applications. Ant provides a Java API for programmatic build execution, custom task (Antlib) development, and build file manipulation. The companion Apache Ivy project provides dependency management and artifact resolution for Ant-based builds.",
+     "screenshot": "https://artifacts.apis.io/apache-ant/screenshots/apache-ant-2026-06-20T172039.png",
+     "score": 21.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 39.5,
+      "access_clarity": 14.9
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 19.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.6,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 55
     },
     {
      "name": "Apache Pinot",
@@ -3338,7 +3619,7 @@
      "type": "API Provider",
      "description": "Apache Pinot is a real-time distributed OLAP datastore designed to deliver scalable real-time analytics with low latency. It ingests data from batch and streaming sources and provides fast analytical queries for user-facing applications.",
      "screenshot": "https://artifacts.apis.io/apache-pinot/screenshots/apache-pinot-2026-06-20T172200.png",
-     "score": 21.4,
+     "score": 21.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3349,13 +3630,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 22.7,
@@ -3388,68 +3669,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 55
-    },
-    {
-     "name": "Apache Ant",
-     "slug": "apache-ant",
-     "url": "https://providers.apis.io/providers/apache-ant/",
-     "type": "API Provider",
-     "description": "Apache Ant is a Java-based build tool and library developed by the Apache Software Foundation, used to automate software build processes. It uses XML-based build files to define targets and tasks for compiling, testing, packaging, and deploying Java applications. Ant provides a Java API for programmatic build execution, custom task (Antlib) development, and build file manipulation. The companion Apache Ivy project provides dependency management and artifact resolution for Ant-based builds.",
-     "screenshot": "https://artifacts.apis.io/apache-ant/screenshots/apache-ant-2026-06-20T172039.png",
-     "score": 21.3,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 39.5,
-      "access_clarity": 14.9
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 15.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.6,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 56
     },
@@ -3460,7 +3684,7 @@
      "type": "API Provider",
      "description": "Apache ORC is a self-describing, type-aware columnar file format designed for Hadoop workloads. It provides high compression ratios and fast read performance for large-scale data processing with support for complex data types.",
      "screenshot": "https://artifacts.apis.io/apache-orc/screenshots/apache-orc-2026-06-20T172130.png",
-     "score": 21.2,
+     "score": 21.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3471,13 +3695,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 21.6,
@@ -3510,7 +3734,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 57
     },
@@ -3521,7 +3749,7 @@
      "type": "API Provider",
      "description": "Apache PDFBox is an open-source Java library for working with PDF documents. It allows creation of new PDF documents, manipulation of existing documents, and the ability to extract content from documents with support for digital signatures.",
      "screenshot": "https://artifacts.apis.io/apache-pdfbox/screenshots/apache-pdfbox-2026-06-20T172133.png",
-     "score": 21.2,
+     "score": 21.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3532,13 +3760,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 21.6,
@@ -3571,7 +3799,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 58
     },
@@ -3582,24 +3814,24 @@
      "type": "API Provider",
      "description": "Apache Ozone is a scalable, redundant, and distributed object store optimized for big data workloads. It provides an S3-compatible interface and a Hadoop-compatible file system interface for seamless integration with existing big data tools.",
      "screenshot": "https://artifacts.apis.io/apache-ozone/screenshots/apache-ozone-2026-06-20T172131.png",
-     "score": 20.8,
+     "score": 21.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
       "discoverability": 57.1,
-      "contract_quality": 23.5,
+      "contract_quality": 23.6,
       "contract_governance": 27.3,
       "operational_transparency": 21.4,
       "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 21.6,
@@ -3632,7 +3864,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 59
     },
@@ -3643,7 +3879,7 @@
      "type": "API Provider",
      "description": "Apache Pig is a platform for analyzing large data sets that provides a high-level language (Pig Latin) for expressing data analysis programs. It compiles Pig Latin programs into MapReduce/Tez jobs and runs them on Hadoop clusters.",
      "screenshot": "https://artifacts.apis.io/apache-pig/screenshots/apache-pig-2026-06-20T172132.png",
-     "score": 20.2,
+     "score": 20.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3654,13 +3890,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 21.6,
@@ -3693,7 +3929,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 60
     },
@@ -3704,7 +3944,7 @@
      "type": "API Provider",
      "description": "Apache Polaris is an open‑source, cloud‑native data platform project under the Apache Software Foundation. It provides a unified catalog, governance, and data management capabilities across multiple storage backends such as Apache Ozone, Ceph, and RustFS. Polaris supports analytics engines like Spark, Trino, and Flink, and includes tools for migration, benchmarking, and synchronization. The project aims to simplify data lake management, enable observability via Prometheus and Jaeger, and integrate with authentication providers like Keycloak.",
      "screenshot": "https://artifacts.apis.io/apache-polaris/screenshots/apache-polaris-2026-11-03T120914.png",
-     "score": 19.9,
+     "score": 20.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3715,13 +3955,13 @@
       "developer_ergonomics": 41.9,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 15.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3754,7 +3994,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 61
     },
@@ -3765,7 +4009,7 @@
      "type": "API Provider",
      "description": "APIs and tools for working with Apache Parquet, the open source columnar storage format for efficient analytics workloads. This index covers the format specification along with the major language implementations.",
      "screenshot": "https://artifacts.apis.io/parquet/screenshots/parquet-2026-06-20T191417.png",
-     "score": 17.6,
+     "score": 18.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3776,13 +4020,13 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 15.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -3815,7 +4059,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 62
     },
@@ -3826,7 +4074,7 @@
      "type": "API Provider",
      "description": "Apache Log4j is a versatile, industrial-grade Java logging framework composed of an API, its implementation, and components to assist deployment for various use cases. It is part of the Apache Logging Services project. Log4j is a Java library distributed as Maven artifacts and is consumed via its Java API rather than over the network; no public HTTP/REST surface is published.",
      "screenshot": "https://artifacts.apis.io/log4j/screenshots/log4j-2026-06-20T184648.png",
-     "score": 16.2,
+     "score": 16.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3837,13 +4085,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 11.8,
+      "score": 15.6,
       "matched_via": "tags"
      },
      "agent_score": 0.6,
@@ -3876,9 +4124,78 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 63
+    },
+    {
+     "name": "Apache Avro",
+     "slug": "avro",
+     "url": "https://providers.apis.io/providers/avro/",
+     "type": "API Provider",
+     "description": "Apache Avro is a data serialization system that provides rich data structures, a compact binary format, and container files for storing persistent data. Avro uses JSON for defining data types and protocols, and serializes data in a compact binary format.",
+     "screenshot": "https://artifacts.apis.io/avro/screenshots/avro-2026-06-20T172729.png",
+     "score": 15.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 8.6,
+      "contract_governance": 9.8,
+      "operational_transparency": 21.4,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 6.4
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 20.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.6,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 64
     },
     {
      "name": "Apache Groovy",
@@ -3898,13 +4215,13 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 3.7,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -3937,68 +4254,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 64
-    },
-    {
-     "name": "Apache Avro",
-     "slug": "avro",
-     "url": "https://providers.apis.io/providers/avro/",
-     "type": "API Provider",
-     "description": "Apache Avro is a data serialization system that provides rich data structures, a compact binary format, and container files for storing persistent data. Avro uses JSON for defining data types and protocols, and serializes data in a compact binary format.",
-     "screenshot": "https://artifacts.apis.io/avro/screenshots/avro-2026-06-20T172729.png",
-     "score": 15.2,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 8.6,
-      "contract_governance": 9.8,
-      "operational_transparency": 21.4,
-      "developer_ergonomics": 9.3,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 16.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.6,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 65
     }
@@ -4007,7 +4267,7 @@
   {
    "band": "minimal",
    "label": "Minimal",
-   "range": "0 – 10.9",
+   "range": "0 – 11.1",
    "blurb": "Index entry only; little beyond a description and a link.",
    "count": 3,
    "providers": [
@@ -4018,7 +4278,7 @@
      "type": "API Provider",
      "description": "mod_perl is an Apache HTTP Server module that embeds a Perl interpreter into the Apache web server, enabling high-performance Perl-based web applications and CGI scripting.",
      "screenshot": "https://artifacts.apis.io/mod_perl/screenshots/mod_perl-2026-06-20T185643.png",
-     "score": 7.2,
+     "score": 7.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4029,13 +4289,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 15.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -4068,7 +4328,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 66
     },
@@ -4089,8 +4353,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4128,7 +4392,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 67
     },
@@ -4150,13 +4418,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.5,
+      "score": 9.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -4189,7 +4457,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 68
     }

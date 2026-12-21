@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -88,7 +92,7 @@ common:
   type: Releases
   url: https://github.com/nestoca/joy/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/nestoca/joy/blob/master/LICENSE
 - group: auth
@@ -106,11 +110,11 @@ common:
   type: Website
   url: https://www.nesto.ca/
 - group: company
-  title: ''
+  title: Nesto Cloud
   type: Website
   url: https://nestocloud.ca/
 - group: company
-  title: ''
+  title: Nesto Group
   type: Website
   url: https://nestogroup.ca/
 - group: company
@@ -126,72 +130,72 @@ common:
   type: BlogRSS
   url: https://www.nesto.ca/feed/
 - group: company
-  title: ''
+  title: Nesto Cloud Feed
   type: BlogRSS
   url: https://nestocloud.ca/feed/
 - group: auth
-  title: ''
+  title: Security at nesto
   type: Security
   url: https://www.nesto.ca/security/
 - group: auth
   href: https://artifacts.apis.io/nesto/well-known/nesto-security.txt
-  title: ''
+  title: security.txt
   type: SecurityTxt
   url: well-known/nesto-security.txt
 - group: auth
   href: https://artifacts.apis.io/nesto/security/nesto-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability disclosure profile
   type: VulnerabilityDisclosure
   url: security/nesto-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Nesto Trust Center (Vanta)
   type: TrustCenter
   url: https://app.vanta.com/nesto.ca/trust/edzpx9i0szdy5sgukfq0w
 - group: auth
-  title: ''
+  title: SOC 1 Type II, SOC 2 Type II, ISO 27001:2022
   type: Compliance
   url: https://www.nesto.ca/security/
 - group: auth
   href: https://artifacts.apis.io/nesto/security/nesto-domain-security.yml
-  title: ''
+  title: Domain security probe
   type: DomainSecurity
   url: security/nesto-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/nesto/well-known/nesto-well-known.yml
-  title: ''
+  title: Well-known discovery index
   type: WellKnown
   url: well-known/nesto-well-known.yml
 - group: design
   href: https://artifacts.apis.io/nesto/conformance/nesto-conformance.yml
-  title: ''
+  title: Standards conformance
   type: Conformance
   url: conformance/nesto-conformance.yml
 - group: design
   href: https://artifacts.apis.io/nesto/lifecycle/nesto-lifecycle.yml
-  title: ''
+  title: API lifecycle posture
   type: Lifecycle
   url: lifecycle/nesto-lifecycle.yml
 - group: build
   href: https://artifacts.apis.io/nesto/packages/nesto-packages.yml
-  title: ''
+  title: First-party open-source packages
   type: Packages
   url: packages/nesto-packages.yml
 - group: agent
   href: https://artifacts.apis.io/nesto/llms/nesto-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/nesto-llms.txt
 - group: build
-  title: ''
+  title: nestoca
   type: GitHubOrganization
   url: https://github.com/nestoca
 - group: build
-  title: ''
+  title: joy (GitOps CLI)
   type: SourceCode
   url: https://github.com/nestoca/joy
 - group: build
   href: https://artifacts.apis.io/nesto/cli/nesto-cli.yml
-  title: ''
+  title: First-party developer-platform CLIs (not API clients)
   type: SourceCode
   url: cli/nesto-cli.yml
 - group: commercial
@@ -199,7 +203,7 @@ common:
   type: PrivacyPolicy
   url: https://www.nesto.ca/privacy-policy/
 - group: commercial
-  title: ''
+  title: Nesto Cloud Privacy Policy
   type: PrivacyPolicy
   url: https://nestocloud.ca/privacy-policy/
 - group: commercial
@@ -211,7 +215,7 @@ common:
   type: Support
   url: https://www.nesto.ca/contact/
 - group: operate
-  title: ''
+  title: Nesto Cloud contact
   type: Support
   url: https://nestocloud.ca/contact/
 - group: operate
@@ -227,11 +231,11 @@ common:
   type: Login
   url: https://app.nesto.ca/
 - group: company
-  title: ''
+  title: Affiliate program
   type: Partners
   url: https://www.nesto.ca/affiliate-program/
 - group: company
-  title: ''
+  title: Trusted partners (financial advisors)
   type: Partners
   url: https://www.nesto.ca/financial-advisor/trusted-partners/
 - group: commercial
@@ -289,17 +293,17 @@ overview: 'Nesto is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   Nesto''s developer surface includes documentation, API reference, engineering blog, support, FAQ, and 44 more developer resources.'
-random_paper: 21
+random_paper: 33
 score:
   band: thin
-  composite: 30.6
+  composite: 30.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.45
+      contribution: 1.71
       facet: regulatory
       mean: 16.6
-      score: 26.3
+      score: 28.0
       weight: 0.15
     - against: base
       contribution: -0.46
@@ -308,7 +312,7 @@ score:
       weight: 0.1
     base: 29.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.57
+    uncapped: 30.82
   coverage:
     artifact_dirs: 22
     catalog_earned: 27.0
@@ -316,7 +320,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.4
+  delta: 0.2
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -334,7 +338,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 26.2
+  previous_composite: 30.6
   provenance:
     conformance: first-party
     mcp: unknown
@@ -343,9 +347,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

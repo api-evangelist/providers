@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.8
-  scored_at: '2026-12-12'
+  score: 53.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 3
@@ -67,38 +71,142 @@ apis:
   conformant_ops: 1
   description: The public agent-to-agent directory.
   name: AgentsPodium A2A API
+  phrasing_intents:
+  - id: getA2aCatalog
+    intent: List agents in the public A2A directory
+    question: Which agents have opted into the public A2A directory?
+  phrasing_ops: 1
   slug: agentspodium-com-a2a-api
 - baseURL: https://agentspodium.com/api
   baseurl_source: declared
   description: Create, configure, and operate a pod.
   name: AgentsPodium Agents API
+  phrasing_intents:
+  - id: getAgents
+    intent: List my agent pods
+    question: Which AI agent pods does my account own?
+  - id: postAgents
+    intent: Create a new agent pod
+    question: How do I deploy a new AI agent pod?
+  - id: getAgentsById
+    intent: Read one agent pod's record
+    question: What is the current status and endpoint of a specific agent pod?
+  - id: deleteAgentsById
+    intent: Delete an agent pod for good
+    question: How do I permanently delete an agent pod?
+  - id: postAgentsByIdUpgrade
+    intent: Upgrade an agent pod to a higher tier
+    question: How do I move an existing agent pod to a higher plan tier?
+  - id: patchAgentsByIdLlmKey
+    intent: Set or clear an agent pod's model key
+    question: How do I give an agent pod an LLM key so it can answer?
+  - id: patchAgentsByIdTools
+    intent: Set an agent pod's enabled tools and MCP servers
+    question: How do I turn on specific toolsets for an agent pod?
+  - id: patchAgentsByIdChannels
+    intent: Set which messengers an agent pod listens on
+    question: How do I make an agent pod listen only on certain messengers?
+  phrasing_ops: 29
   slug: agentspodium-com-agents-api
 - baseURL: https://agentspodium.com/api
   baseurl_source: declared
   description: Machine credentials for agents.
   name: AgentsPodium API keys API
+  phrasing_intents:
+  - id: getKeys
+    intent: List my account's API keys
+    question: Which API keys exist on my account?
+  - id: postKeys
+    intent: Mint a new API key for my agent
+    question: How does my agent get a credential to call the API?
+  - id: deleteKeysById
+    intent: Revoke a leaked API key
+    question: What happens to a key once it is revoked?
+  phrasing_ops: 3
   slug: agentspodium-com-api-keys-api
 - baseURL: https://agentspodium.com/api
   baseurl_source: declared
   description: Sign in.
   name: AgentsPodium Auth API
+  phrasing_intents:
+  - id: postAuthRequest
+    intent: Request a sign-in code by email
+    question: How do I sign in to my account with an email instead of an API key?
+  - id: postAuthVerify
+    intent: Exchange an email code for a bearer token
+    question: How do I turn the six-digit code from my email into a bearer token?
+  phrasing_ops: 2
   slug: agentspodium-com-auth-api
 - baseURL: https://agentspodium.com/api
   baseurl_source: declared
   conformant_ops: 6
   description: 'Read-only reference data: personas, tiers, engines, tools, models, providers.'
   name: AgentsPodium Catalog API
+  phrasing_intents:
+  - id: getPersonas
+    intent: Browse the persona catalog
+    question: Which built-in personas and community personas can I choose from when creating an agent?
+  - id: getPersonasById
+    intent: Read a persona's full catalog entry
+    question: What does a specific persona's soul and example demo say?
+  - id: getTiers
+    intent: List pricing plans and trial length
+    question: What pricing plans are available for my agent?
+  - id: getEngines
+    intent: List engines an agent can be deployed on
+    question: Which platforms can I deploy an agent on?
+  - id: getTools
+    intent: List Hermes toolsets for an agent
+    question: Which Hermes toolsets can I enable on my agent?
+  - id: getModels
+    intent: List the curated LLM model catalog
+    question: Which LLM models can I pick for my agent?
+  - id: getLlmProviders
+    intent: List LLM providers Hermes takes keys for
+    question: Which LLM providers can I supply a key for on an agent?
+  phrasing_ops: 7
   slug: agentspodium-com-catalog-api
 - baseURL: https://agentspodium.com/api
   baseurl_source: declared
   description: Subscriptions and payment providers.
   name: AgentsPodium Payment API
+  phrasing_intents:
+  - id: getSubscriptions
+    intent: Check payment status for all agents
+    question: How do I check whether every agent at my account is paid up?
+  - id: getSubscriptionsProviders
+    intent: List payment providers for agents
+    question: Which payment providers can I buy an agent licence through?
+  - id: postAgentsByIdActivate
+    intent: Activate an agent with a licence key
+    question: How do I turn a trial agent into a paid one with a licence key?
+  - id: getCryptoInfo
+    intent: Check crypto payment setup
+    question: Which crypto assets can I pay an agent's plan with?
+  - id: postAgentsByIdCryptoOrder
+    intent: Open a crypto deposit order for an agent
+    question: How do I get a deposit address for an agent's plan in USDT or USDC?
+  - id: getAgentsByIdCryptoOrders
+    intent: Check crypto deposit orders for an agent
+    question: Has the crypto deposit for my agent's plan been paid?
+  - id: getStarsInfo
+    intent: Check Telegram Stars payment setup
+    question: What is the Telegram Stars bot username and star-to-USD rate?
+  - id: postAgentsByIdStarsOrder
+    intent: Open a Telegram Stars order for an agent
+    question: How do I get a Telegram Stars invoice link for an agent's plan?
+  phrasing_ops: 9
   slug: agentspodium-com-payment-api
 - baseURL: https://agentspodium.com/api
   baseurl_source: declared
   conformant_ops: 1
   description: Platform health.
   name: AgentsPodium Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the platform's health
+    question: Is the AgentsPodium platform up right now?
+  phrasing_ops: 1
   slug: agentspodium-com-status-api
 artifact_total: 23
 asyncapis:
@@ -108,7 +216,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/agentspodium-com/capabilities/agentspodium-com-capability-edges.yml
-  title: ''
+  title: AgentsPodium Business Capability Map
   type: CapabilityMap
   url: capabilities/agentspodium-com-capability-edges.yml
 - group: auth
@@ -121,7 +229,7 @@ common:
   type: Website
   url: https://agentspodium.com/
 - group: start
-  title: ''
+  title: DefiSpace Hosting — developer docs for AgentsPodium (same operator)
   type: DeveloperPortal
   url: https://hosting.defispace.com/
 - group: docs
@@ -129,7 +237,7 @@ common:
   type: Documentation
   url: https://hosting.defispace.com/docs/
 - group: docs
-  title: ''
+  title: OpenAPI 3.1 contract (API reference)
   type: APIReference
   url: https://hosting.defispace.com/openapi.json
 - group: start
@@ -137,7 +245,7 @@ common:
   type: GettingStarted
   url: https://hosting.defispace.com/docs/quickstart.html
 - group: company
-  title: ''
+  title: Guides and articles
   type: Blog
   url: https://agentspodium.com/articles
 - group: operate
@@ -149,7 +257,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/agentspodium
 - group: commercial
-  title: ''
+  title: Plans (also machine-readable at https://agentspodium.com/api/tiers)
   type: Pricing
   url: https://hosting.defispace.com/#pricing
 - group: start
@@ -157,7 +265,7 @@ common:
   type: Login
   url: https://agentspodium.com/login
 - group: operate
-  title: ''
+  title: Platform status (JSON)
   type: StatusPage
   url: https://agentspodium.com/api/status
 - group: agent
@@ -166,12 +274,12 @@ common:
   type: LLMsTxt
   url: llms/agentspodium-com-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://agentspodium.com/llms.txt
 - group: agent
   href: https://artifacts.apis.io/agentspodium-com/llms/agentspodium-com-hosting-llms.txt
-  title: ''
+  title: Developer docs llms.txt (hosting.defispace.com)
   type: LLMsTxt
   url: llms/agentspodium-com-hosting-llms.txt
 - group: other
@@ -195,7 +303,7 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: Agent Skills discovery index (provider-hosted)
   type: AgentSkill
   url: https://hosting.defispace.com/.well-known/agent-skills/index.json
 - group: agent
@@ -210,7 +318,7 @@ common:
   url: well-known/agentspodium-com-well-known.yml
 - group: other
   href: https://artifacts.apis.io/agentspodium-com/well-known/agentspodium-com-openid-configuration.json
-  title: ''
+  title: OIDC discovery (account identity provider at app.agentspodium.com, used for pod-dashboard SSO)
   type: OpenIDConnect
   url: well-known/agentspodium-com-openid-configuration.json
 - group: auth
@@ -264,11 +372,11 @@ common:
   type: Overlay
   url: overlays/agentspodium-com-openapi-overlay.yaml
 - group: other
-  title: ''
+  title: Data export (GET /agents/{id}/export — plain files, free, any time before deletion)
   type: ExitAssistance
   url: https://hosting.defispace.com/docs/instances.html
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/agentspodium/agentspodium-skills
 created: '2026-09-19'
@@ -305,7 +413,7 @@ plans:
 - name: AgentsPodium Price Estimates
   plan_count: 0
   slug: agentspodium-com-price-estimates
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: AgentsPodium Rate Limits
@@ -325,14 +433,14 @@ rules:
   slug: agentspodium-com-rules
 score:
   band: developing
-  composite: 52.6
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 15.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -340,25 +448,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.4
+    base: 53.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.64
+    uncapped: 52.86
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.3
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 63.8
+    contract_quality: 64.5
     developer_ergonomics: 58.1
     discoverability: 75.0
     operational_transparency: 42.9
-  previous_composite: 53.8
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -374,9 +482,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

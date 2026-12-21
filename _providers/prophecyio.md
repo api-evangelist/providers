@@ -29,48 +29,116 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - baseURL: https://app.prophecy.io/api
   baseurl_source: declared
   description: The Connections API from Prophecy.io — 2 operation(s) for connections.
   name: Prophecy.io Connections API
+  phrasing_intents:
+  - id: listConnectionsByFabric
+    intent: List connections in a fabric
+    question: Which data connections exist in my fabric?
+  - id: createConnection
+    intent: Add a connection to a fabric
+    question: How do I add a new connection to a fabric?
+  - id: getConnectionByName
+    intent: Get a connection's details
+    question: What are the details of a connection by name?
+  - id: updateConnection
+    intent: Update a connection's properties
+    question: How do I change the properties of an existing connection?
+  - id: deleteConnection
+    intent: Delete a connection
+    question: How do I remove a connection from a fabric?
+  phrasing_ops: 5
   slug: prophecyio-connections-api
 - baseURL: https://app.prophecy.io/api
   baseurl_source: declared
   description: The Fabrics API from Prophecy.io — 2 operation(s) for fabrics.
   name: Prophecy.io Fabrics API
+  phrasing_intents:
+  - id: createFabric
+    intent: Create a fabric
+    question: How do I create a new fabric for my team?
+  - id: getFabricById
+    intent: Get a fabric's details
+    question: What warehouse provider and team does a fabric belong to?
+  - id: updateFabric
+    intent: Rename or redescribe a fabric
+    question: Can I rename an existing fabric?
+  - id: deleteFabric
+    intent: Delete a fabric
+    question: How do I delete a fabric?
+  phrasing_ops: 4
   slug: prophecyio-fabrics-api
 - baseURL: https://app.prophecy.io/api
   baseurl_source: declared
   description: The Pipeline Runs API from Prophecy.io — 3 operation(s) for pipeline runs.
   name: Prophecy.io Pipeline Runs API
+  phrasing_intents:
+  - id: triggerPipelineRun
+    intent: Trigger a pipeline run
+    question: How do I kick off a pipeline run on demand instead of waiting for a schedule?
+  - id: getPipelineRunStatus
+    intent: Check a pipeline run's status
+    question: Did my triggered pipeline run succeed or fail?
+  - id: runDataTests
+    intent: Run a project's data tests
+    question: How do I run the data tests for a project?
+  phrasing_ops: 3
   slug: prophecyio-pipeline-runs-api
 - baseURL: https://app.prophecy.io/api
   baseurl_source: declared
   description: The Project Deployment API from Prophecy.io — 1 operation(s) for project deployment.
   name: Prophecy.io Project Deployment API
+  phrasing_intents:
+  - id: deployProject
+    intent: Deploy a project to a fabric
+    question: How do I deploy a project to a specific fabric with a git tag?
+  phrasing_ops: 1
   slug: prophecyio-project-deployment-api
 - baseURL: https://app.prophecy.io/api
   baseurl_source: declared
   description: The Secrets API from Prophecy.io — 2 operation(s) for secrets.
   name: Prophecy.io Secrets API
+  phrasing_intents:
+  - id: listSecretsByFabric
+    intent: List secrets in a fabric
+    question: Which secrets are stored in a particular fabric?
+  - id: createSecret
+    intent: Create a secret in a fabric
+    question: How do I add a new secret to a fabric?
+  - id: getSecretById
+    intent: Get a secret's details
+    question: What are the details of one secret in a fabric?
+  - id: updateSecret
+    intent: Update a secret's properties
+    question: How do I change the properties of an existing secret?
+  - id: deleteSecret
+    intent: Delete a secret
+    question: How do I delete a secret from a fabric?
+  phrasing_ops: 5
   slug: prophecyio-secrets-api
 artifact_total: 19
 collections:
@@ -97,7 +165,7 @@ common:
   url: plans/prophecyio-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/prophecyio/capabilities/prophecyio-capability-edges.yml
-  title: ''
+  title: Prophecy.io Business Capability Map
   type: CapabilityMap
   url: capabilities/prophecyio-capability-edges.yml
 - group: auth
@@ -161,7 +229,7 @@ common:
   url: authentication/prophecyio-authentication.yml
 - group: docs
   href: https://artifacts.apis.io/prophecyio/openapi/_original/prophecyio-connections-openapi.json
-  title: ''
+  title: Prophecy Connections API
   type: OpenAPI
   url: openapi/_original/prophecyio-connections-openapi.json
 - group: agent
@@ -272,7 +340,7 @@ plans:
 - name: Prophecy.io Price Estimates
   plan_count: 0
   slug: prophecyio-price-estimates
-random_paper: 26
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -288,14 +356,14 @@ rules:
   slug: prophecyio-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.42
       facet: regulatory
       mean: 15.1
-      score: 14.5
+      score: 17.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -305,7 +373,7 @@ score:
       weight: 0.1
     base: 49.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.11
+    uncapped: 49.61
   coverage:
     artifact_dirs: 34
     catalog_earned: 59.5
@@ -313,7 +381,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.5
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
@@ -321,7 +389,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 78.6
     operational_transparency: 42.9
-  previous_composite: 48.9
+  previous_composite: 49.1
   provenance:
     conformance: derived
     contracts:
@@ -340,9 +408,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

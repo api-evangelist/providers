@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - description: The Nx command-line interface — the primary surface for running, caching, and orchestrating tasks across a monorepo. Built in Rust for performance and extensible via TypeScript plugins. Supports `nx r
@@ -97,7 +101,7 @@ common:
   type: DomainSecurity
   url: security/nx-dev-domain-security.yml
 - group: start
-  title: ''
+  title: Nx
   type: Portal
   url: https://nx.dev
 - group: docs
@@ -113,31 +117,31 @@ common:
   type: Documentation
   url: https://nx.dev/getting-started/installation
 - group: learn
-  title: ''
+  title: Tutorials
   type: Courses
   url: https://nx.dev/getting-started/tutorials
 - group: docs
-  title: ''
+  title: Concepts
   type: Documentation
   url: https://nx.dev/concepts
 - group: docs
-  title: ''
+  title: nx.json Reference
   type: Documentation
   url: https://nx.dev/reference/nx-json
 - group: docs
-  title: ''
+  title: Project Configuration Reference
   type: Documentation
   url: https://nx.dev/reference/project-configuration
 - group: docs
-  title: ''
+  title: CLI Reference
   type: Documentation
   url: https://nx.dev/reference/nx-commands
 - group: docs
-  title: ''
+  title: Plugin Registry
   type: Documentation
   url: https://nx.dev/plugin-registry
 - group: operate
-  title: ''
+  title: Community
   type: Forums
   url: https://nx.dev/community
 - group: company
@@ -145,103 +149,103 @@ common:
   type: Blog
   url: https://nx.dev/blog
 - group: operate
-  title: ''
+  title: Nx Changelog
   type: ChangeLog
   url: https://nx.dev/changelog
 - group: commercial
-  title: ''
+  title: Nx Cloud Pricing
   type: Pricing
   url: https://nx.dev/pricing
 - group: start
-  title: ''
+  title: Nx Cloud Sign Up
   type: Signup
   url: https://cloud.nx.app/get-started
 - group: operate
-  title: ''
+  title: Nx Cloud Status
   type: StatusPage
   url: https://status.nx.app
 - group: build
-  title: ''
+  title: Nrwl GitHub Organization
   type: GitHubOrganization
   url: https://github.com/nrwl
 - group: build
-  title: ''
+  title: nrwl/nx
   type: SourceCode
   url: https://github.com/nrwl/nx
 - group: build
-  title: ''
+  title: nrwl/nx-console
   type: SourceCode
   url: https://github.com/nrwl/nx-console
 - group: build
-  title: ''
+  title: nrwl/nx-examples
   type: CodeExamples
   url: https://github.com/nrwl/nx-examples
 - group: build
-  title: ''
+  title: nrwl/nx-recipes
   type: CodeExamples
   url: https://github.com/nrwl/nx-recipes
 - group: build
-  title: ''
+  title: nrwl/nx-labs
   type: SourceCode
   url: https://github.com/nrwl/nx-labs
 - group: build
-  title: ''
+  title: Nx Cloud Helm Charts
   type: SourceCode
   url: https://github.com/nrwl/nx-cloud-helm
 - group: build
-  title: ''
+  title: nx (npm)
   type: Package
   url: https://www.npmjs.com/package/nx
 - group: build
-  title: ''
+  title: create-nx-workspace (npm)
   type: Package
   url: https://www.npmjs.com/package/create-nx-workspace
 - group: build
-  title: ''
+  title: '@nx scope on npm'
   type: Package
   url: https://www.npmjs.com/org/nx
 - group: docs
-  title: ''
+  title: Editor Setup
   type: Documentation
   url: https://nx.dev/getting-started/editor-setup
 - group: build
-  title: ''
+  title: Nx Console for VS Code
   type: Tools
   url: https://marketplace.visualstudio.com/items?itemName=nrwl.angular-console
 - group: build
-  title: ''
+  title: Nx Console for JetBrains
   type: Tools
   url: https://plugins.jetbrains.com/plugin/21060-nx-console
 - group: operate
-  title: ''
+  title: Nx Discord
   type: Forums
   url: https://discord.gg/nx
 - group: other
-  title: ''
+  title: Nx on X
   type: SocialMedia
   url: https://x.com/nxdevtools
 - group: learn
-  title: ''
+  title: Nx YouTube
   type: Training
   url: https://www.youtube.com/@nxdevtools
 - group: start
-  title: ''
+  title: Nrwl
   type: Portal
   url: https://nrwl.io
 - group: docs
-  title: ''
+  title: Nrwl Services
   type: Documentation
   url: https://nrwl.io/services
 - group: other
-  title: ''
+  title: Monorepo World
   type: Events
   url: https://nx.dev/conf
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.nx.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://nx.dev/.well-known/agent-skills/index.json
 created: '2026-05-25'
@@ -283,21 +287,21 @@ plans:
 - name: Nx Plans Pricing
   plan_count: 3
   slug: nx-dev-plans-pricing
-random_paper: 6
+random_paper: 34
 score:
   band: thin
-  composite: 28.6
+  composite: 29.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.65
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 4.1
       weight: 0.15
     base: 30.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.61
+    uncapped: 29.23
   coverage:
     artifact_dirs: 7
     catalog_earned: 47.0
@@ -305,7 +309,7 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.6
   facets:
     access_clarity: 44.7
     contract_governance: 0.0
@@ -313,16 +317,16 @@ score:
     developer_ergonomics: 43.5
     discoverability: 69.6
     operational_transparency: 33.3
-  previous_composite: 27.5
+  previous_composite: 28.6
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

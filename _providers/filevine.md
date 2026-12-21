@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-12-12'
+  score: 34.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -401,7 +405,7 @@ common:
   url: https://www.filevine.com/news/
 - group: other
   href: https://artifacts.apis.io/filevine/capabilities/filevine-capability-edges.yml
-  title: ''
+  title: Filevine Business Capability Map
   type: CapabilityMap
   url: capabilities/filevine-capability-edges.yml
 - group: company
@@ -438,123 +442,123 @@ common:
   type: Authentication
   url: authentication/filevine-authentication.yml
 - group: start
-  title: ''
+  title: Filevine Homepage
   type: Portal
   url: https://www.filevine.com
 - group: docs
-  title: ''
+  title: Filevine Developer Portal
   type: Documentation
   url: https://developer.filevine.io/
 - group: docs
-  title: ''
+  title: Filevine API v2 (US)
   type: Documentation
   url: https://developer.filevine.io/docs/v2-us/branches/main/31e991e1bfac1-filevine-api-v2
 - group: docs
-  title: ''
+  title: Filevine API v2 (Canada)
   type: Documentation
   url: https://developer.filevine.io/docs/v2-ca/branches/main/31e991e1bfac1-filevine-api-v2
 - group: docs
-  title: ''
+  title: Filevine API Help Center
   type: Documentation
   url: https://support.filevine.com/hc/en-us/sections/28543097895835-API
 - group: docs
-  title: ''
+  title: Authenticate Requests to the API Gateway
   type: Documentation
   url: https://support.filevine.com/hc/en-us/articles/27944810461851-Authenticate-Requests-to-the-API-Gateway
 - group: docs
-  title: ''
+  title: API General Q&A
   type: Documentation
   url: https://support.filevine.com/hc/en-us/articles/29259311975707-General-API-Q-A
 - group: docs
-  title: ''
+  title: API Authentication Q&A
   type: Documentation
   url: https://support.filevine.com/hc/en-us/articles/29937964706203-API-Authentication-Q-A
 - group: docs
-  title: ''
+  title: Webhooks Subscriptions
   type: Documentation
   url: https://support.filevine.com/hc/en-us/articles/13644331859611-Webhooks-Subscriptions
 - group: docs
-  title: ''
+  title: Intraday Data Feed
   type: Documentation
   url: https://support.filevine.com/hc/en-us/articles/18053591346331-Intraday-Data-Feed
 - group: start
-  title: ''
+  title: Case Management Platform
   type: Portal
   url: https://www.filevine.com/platform/case-management-software/
 - group: docs
-  title: ''
+  title: Client Portal
   type: Documentation
   url: https://www.filevine.com/platform/case-management-software/client-portal-software/
 - group: docs
-  title: ''
+  title: Docs+ Document Management
   type: Documentation
   url: https://www.filevine.com/features/docsplus/
 - group: docs
-  title: ''
+  title: Integrations
   type: Documentation
   url: https://www.filevine.com/integrations/
 - group: commercial
-  title: ''
+  title: Pricing (custom-quoted)
   type: Pricing
   url: https://www.filevine.com/pricing/
 - group: docs
-  title: ''
+  title: Security & Compliance
   type: Documentation
   url: https://www.filevine.com/security/
 - group: auth
-  title: ''
+  title: Filevine Trust Center
   type: TrustCenter
   url: https://trust.paramify.com/filevine
 - group: company
-  title: ''
+  title: Filevine Blog
   type: Blog
   url: https://www.filevine.com/blog/
 - group: other
-  title: ''
+  title: Filevine Customers / Case Studies
   type: CaseStudies
   url: https://www.filevine.com/customers/
 - group: company
-  title: ''
+  title: Filevine Careers
   type: Jobs
   url: https://www.filevine.com/company/jobs/
 - group: operate
-  title: ''
+  title: Filevine Help Center
   type: Support
   url: https://support.filevine.com/
 - group: operate
-  title: ''
+  title: Filevine Status Page
   type: StatusPage
   url: https://support.filevine.com/hc/en-us/articles/8671232852507-Status-Page
 - group: commercial
-  title: ''
+  title: Subscription Agreement
   type: TermsOfService
   url: https://www.filevine.com/subscription-agreement/
 - group: commercial
-  title: ''
+  title: End User Terms of Service
   type: TermsOfService
   url: https://www.filevine.com/terms-of-service/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.filevine.com/privacy-policy/
 - group: docs
-  title: ''
+  title: Subprocessors
   type: Documentation
   url: https://www.filevine.com/subprocessors/
 - group: build
-  title: ''
+  title: Filevine GitHub Organization
   type: GitHubOrganization
   url: https://github.com/Filevine
 - group: build
-  title: ''
+  title: Filevine API Examples (C#, JS, Python)
   type: CodeExamples
   url: https://github.com/Filevine/filevine-api-examples
 - group: build
-  title: ''
+  title: Migration Helpers
   type: Tools
   url: https://github.com/Filevine/migration-helpers
 - group: docs
-  title: ''
+  title: FedRAMP 20x Low Pilot Submission
   type: Documentation
   url: https://github.com/Filevine/fedramp20x-low-submission
 - group: company
@@ -913,14 +917,14 @@ rules:
   slug: filevine-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -930,7 +934,7 @@ score:
       weight: 0.1
     base: 60.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.89
+    uncapped: 63.1
   coverage:
     artifact_dirs: 48
     catalog_earned: 66.0
@@ -938,7 +942,7 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.6
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
@@ -946,7 +950,7 @@ score:
     developer_ergonomics: 51.7
     discoverability: 66.1
     operational_transparency: 57.1
-  previous_composite: 55.3
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -962,10 +966,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -978,7 +982,7 @@ security:
 - kind: domain-security
   name: Filevine Domain Security
   slug: filevine-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Filevine Vulnerability Disclosure
   slug: filevine-vulnerability-disclosure

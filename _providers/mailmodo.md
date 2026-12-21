@@ -17,33 +17,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-21'
+  score: 38.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -57,71 +64,177 @@ apis:
   baseurl_source: declared
   description: List campaigns, fetch reports, and trigger sends to individuals or lists
   name: Mailmodo Campaigns API
+  phrasing_intents:
+  - id: triggerCampaign
+    intent: Send a transactional campaign to one person
+    question: How do I send a transactional campaign to a single recipient?
+  - id: bulkTriggerCampaign
+    intent: Send a campaign to many recipients at once
+    question: Can I send a campaign to a whole list of recipients in one request?
+  - id: listCampaigns
+    intent: List campaigns in the workspace
+    question: Which campaigns are configured in my workspace?
+  - id: getCampaignReport
+    intent: Get delivery and engagement metrics for a campaign
+    question: How many people opened and clicked my campaign?
+  phrasing_ops: 4
   slug: mailmodo-campaigns-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: Manage the named contact lists used for segmentation and campaigns
   name: Mailmodo Contact Lists API
+  phrasing_intents:
+  - id: getAllContactLists
+    intent: List contact lists
+    question: What contact lists exist in my workspace?
+  phrasing_ops: 1
   slug: mailmodo-contact-lists-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: Add, remove, archive, unsubscribe, resubscribe, and look up contacts
   name: Mailmodo Contacts API
+  phrasing_intents:
+  - id: post-contacts-unsubscribe
+    intent: Suppress a contact from all emails
+    question: How do I stop a contact from receiving any further emails?
+  - id: postContactsUpdateSubscription
+    intent: Resubscribe or unsubscribe a contact from email types
+    question: How do I resubscribe a contact to some email types?
+  - id: postContactsResubscribe
+    intent: Resubscribe a suppressed contact
+    question: How do I bring back a contact I completely unsubscribed?
+  - id: delete
+    intent: Archive a contact by email
+    question: How do I archive a contact using their email address?
+  - id: addContactToList
+    intent: Add a contact to a list
+    question: How do I add a single contact to a contact list?
+  - id: addContactsToListBatch
+    intent: Add many contacts to a list in one request
+    question: How do I add thousands of contacts to a list at once?
+  - id: removeContactFromList
+    intent: Remove a contact from a list
+    question: How do I take a contact off a list but keep their record?
+  - id: unsubscribeContact
+    intent: Unsubscribe a contact across the workspace
+    question: How do I mark a contact as unsubscribed across the whole workspace?
+  phrasing_ops: 11
   slug: mailmodo-contacts-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: Send custom user events into Mailmodo journeys and segments
   name: Mailmodo Events API
+  phrasing_intents:
+  - id: addEvent
+    intent: Send a custom user event
+    question: How do I send a custom event so a user gets enrolled in a journey?
+  phrasing_ops: 1
   slug: mailmodo-events-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: List interactive AMP email templates available on the workspace
   name: Mailmodo Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List interactive AMP email templates
+    question: Which interactive AMP email templates are available on my workspace?
+  phrasing_ops: 1
   slug: mailmodo-templates-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: The AddEvent API from Mailmodo — 1 operation(s) for addevent.
   name: Mailmodo Add Event API
+  phrasing_intents:
+  - id: post-add-event
+    intent: Record a custom event for a contact
+    question: How do I track a custom event like a purchase or signup for a contact?
+  phrasing_ops: 1
   slug: mailmodo-addevent-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: The AddToList API from Mailmodo — 2 operation(s) for addtolist.
   name: Mailmodo Add To List API
+  phrasing_intents:
+  - id: post-user
+    intent: Add a contact to a list without emailing
+    question: How do I add a new subscriber to a list without sending them an email?
+  - id: postAddToListBatch
+    intent: Bulk add contacts to a list
+    question: Can I add up to 100 contacts to a list in one call?
+  phrasing_ops: 2
   slug: mailmodo-addtolist-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: The BulktriggerCampaign API from Mailmodo — 1 operation(s) for bulktriggercampaign.
   name: Mailmodo Bulktrigger Campaign API
+  phrasing_intents:
+  - id: post-bulkTriggerCampaign
+    intent: Broadcast a triggered campaign to a list
+    question: How do I send a triggered campaign to a whole contact list in one request?
+  phrasing_ops: 1
   slug: mailmodo-bulktriggercampaign-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: The GetAllContactLists API from Mailmodo — 1 operation(s) for getallcontactlists.
   name: Mailmodo Get All Contact Lists API
+  phrasing_intents:
+  - id: get-getAllContatLists
+    intent: List all contact lists
+    question: How do I get a list of all the contact lists in my Mailmodo account?
+  phrasing_ops: 1
   slug: mailmodo-getallcontactlists-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: The GetAllTemplates API from Mailmodo — 1 operation(s) for getalltemplates.
   name: Mailmodo Get All Templates API
+  phrasing_intents:
+  - id: get-getAllTemplates
+    intent: List all active email templates
+    question: Which templates are in my Mailmodo account?
+  phrasing_ops: 1
   slug: mailmodo-getalltemplates-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: The GetContactDetails API from Mailmodo — 1 operation(s) for getcontactdetails.
   name: Mailmodo Get Contact Details API
+  phrasing_intents:
+  - id: get-getContactDetails?email=gursahay@mailmodo.com
+    intent: Get a contact's details by email
+    question: How do I look up a subscriber's details from their email address?
+  phrasing_ops: 1
   slug: mailmodo-getcontactdetails-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: The Hooks API from Mailmodo — 2 operation(s) for hooks.
   name: Mailmodo Hooks API
+  phrasing_intents:
+  - id: post-hooks-start-journey-id
+    intent: Add a user to a journey
+    question: How do I start a journey for a contact from my system?
+  - id: post-hooks-abort-journey-id
+    intent: Abort a journey for a user
+    question: Can I stop a journey for a contact?
+  phrasing_ops: 2
   slug: mailmodo-hooks-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: The RemoveFromList API from Mailmodo — 1 operation(s) for removefromlist.
   name: Mailmodo Remove From List API
+  phrasing_intents:
+  - id: postRemoveFromList
+    intent: Remove a contact from a list
+    question: How do I remove a subscriber from a Mailmodo list?
+  phrasing_ops: 1
   slug: mailmodo-removefromlist-api
 - baseURL: https://api.mailmodo.com
   baseurl_source: declared
   description: The TriggerCampaign API from Mailmodo — 1 operation(s) for triggercampaign.
   name: Mailmodo Trigger Campaign API
+  phrasing_intents:
+  - id: post-triggerCampaign-campaign-id
+    intent: Send a campaign email to a contact
+    question: How do I send a campaign email to a single contact from my system?
+  phrasing_ops: 1
   slug: mailmodo-triggercampaign-api
 artifact_total: 87
 asyncapis:
@@ -174,7 +287,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/mailmodo/capabilities/mailmodo-capability-edges.yml
-  title: ''
+  title: Mailmodo Business Capability Map
   type: CapabilityMap
   url: capabilities/mailmodo-capability-edges.yml
 - group: other
@@ -201,7 +314,7 @@ common:
   type: Releases
   url: https://github.com/mailmodo/mailmodo-mcp/releases
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/mailmodo/mailmodo-mcp/blob/main/LICENSE
 - group: build
@@ -283,23 +396,23 @@ common:
 - group: design
   title: ''
   type: SpectralRules
-  url: https://artifacts.apis.io/mailmodo/rules/mailmodo-rules.yml
+  url: https://raw.githubusercontent.com/api-evangelist/mailmodo/refs/heads/main/rules/mailmodo-rules.yml
 - group: design
   title: ''
   type: Vocabulary
-  url: https://artifacts.apis.io/mailmodo/vocabulary/mailmodo-vocabulary.yml
+  url: https://raw.githubusercontent.com/api-evangelist/mailmodo/refs/heads/main/vocabulary/mailmodo-vocabulary.yml
 - group: commercial
   title: ''
   type: Plans
-  url: https://artifacts.apis.io/mailmodo/plans/mailmodo-plans-pricing.yml
+  url: https://raw.githubusercontent.com/api-evangelist/mailmodo/refs/heads/main/plans/mailmodo-plans-pricing.yml
 - group: operate
   title: ''
   type: RateLimits
-  url: https://artifacts.apis.io/mailmodo/rate-limits/mailmodo-rate-limits.yml
+  url: https://raw.githubusercontent.com/api-evangelist/mailmodo/refs/heads/main/rate-limits/mailmodo-rate-limits.yml
 - group: commercial
   title: ''
   type: FinOps
-  url: https://artifacts.apis.io/mailmodo/finops/mailmodo-finops.yml
+  url: https://raw.githubusercontent.com/api-evangelist/mailmodo/refs/heads/main/finops/mailmodo-finops.yml
 - group: build
   href: https://artifacts.apis.io/mailmodo/packages/mailmodo-packages.yml
   title: ''
@@ -526,7 +639,7 @@ modified: '2026-08-13'
 name: Mailmodo
 nav: Providers
 network: true
-overview: 'Mailmodo publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Contact Lists API, Contacts API, and 11 more. Tagged areas include Email, Interactive Email, AMP for Email, Marketing Automation, and Transactional Email.
+overview: 'Mailmodo publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Campaigns API, Contact Lists API, Contacts API, and 11 more. Tagged areas include Email, Interactive Email, AMP for Email, Marketing Automation, and Transactional Email.
 
 
   The Mailmodo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -571,17 +684,17 @@ rules:
   slug: mailmodo-rules
 score:
   band: strong
-  composite: 64.0
+  composite: 63.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.74
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 26.7
       weight: 0.15
     - against: base
-      contribution: -4.15
+      contribution: -4.08
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -591,24 +704,24 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 66.51
+    base: 65.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.03
+    uncapped: 63.85
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 81.0
+    artifact_dirs: 47
+    catalog_earned: 76.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    catalog_gap: 38.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 100.0
-    contract_governance: 31.8
-    contract_quality: 73.3
-    developer_ergonomics: 57.1
+    contract_governance: 18.2
+    contract_quality: 72.4
+    developer_ergonomics: 58.1
     discoverability: 80.0
-    operational_transparency: 38.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -619,7 +732,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 64.0
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -627,17 +740,21 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 17
+      total: 14
     mcp: first-party
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

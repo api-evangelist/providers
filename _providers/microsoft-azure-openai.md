@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -52,7 +56,7 @@ agentic_access:
   operation_count: 36
   slug: microsoft-azure-openai-agentic-access
   summary_line: 36 operations · 24 acting
-api_count: 4
+api_count: 2
 apis:
 - description: Data-plane REST API for running inference against deployed Azure OpenAI models, including chat completions, completions, embeddings, image generation, and audio transcription/translation. Authenticate
   name: Azure OpenAI Inference REST API
@@ -192,32 +196,7 @@ apis:
     question: How do I cancel an upload that's still in progress?
   phrasing_ops: 4
   slug: microsoft-azure-openai-uploadfile-api
-- baseURL: https://{your-resource-name}.openai.azure.com/openai
-  baseurl_source: declared
-  description: Audio transcription and translation (Whisper)
-  name: Azure OpenAI Service Audio API
-  slug: microsoft-azure-openai-audio-api
-- baseURL: https://{your-resource-name}.openai.azure.com/openai
-  baseurl_source: declared
-  description: Chat-formatted text generation
-  name: Azure OpenAI Service Chat Completions API
-  slug: microsoft-azure-openai-chat-completions-api
-- baseURL: https://{your-resource-name}.openai.azure.com/openai
-  baseurl_source: declared
-  description: The Completions API from Azure OpenAI Service, for completions.
-  name: Azure OpenAI Service Completions API
-  slug: microsoft-azure-openai-completions-api
-- baseURL: https://{your-resource-name}.openai.azure.com/openai
-  baseurl_source: declared
-  description: The Embeddings API from Azure OpenAI Service, for embeddings.
-  name: Azure OpenAI Service Embeddings API
-  slug: microsoft-azure-openai-embeddings-api
-- baseURL: https://{your-resource-name}.openai.azure.com/openai
-  baseurl_source: declared
-  description: The Images API from Azure OpenAI Service, for images.
-  name: Azure OpenAI Service Images API
-  slug: microsoft-azure-openai-images-api
-artifact_total: 65
+artifact_total: 60
 collections:
 - collection_type: open
   name: Azure OpenAI Service REST Chat API
@@ -380,7 +359,7 @@ common:
   url: plans/microsoft-azure-openai-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-openai/capabilities/microsoft-azure-openai-capability-edges.yml
-  title: ''
+  title: Azure OpenAI Service Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-openai-capability-edges.yml
 - group: agent
@@ -589,7 +568,7 @@ modified: '2026-05-19'
 name: Azure OpenAI Service
 nav: Providers
 network: true
-overview: 'Azure OpenAI Service publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Azure OpenAI Inference REST API, Batch: API, Deployments API, and 11 more. Tagged areas include Artificial Intelligence, Embeddings, GPT, Generative AI, and LLM.
+overview: 'Azure OpenAI Service publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Azure OpenAI Inference REST API, Batch: API, Deployments API, and 6 more. Tagged areas include Artificial Intelligence, Embeddings, GPT, Generative AI, and LLM.
 
 
   The Azure OpenAI Service catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -625,14 +604,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials/implicit
 score:
   band: strong
-  composite: 65.9
+  composite: 63.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 3.08
       facet: regulatory
       mean: 17.9
-      score: 37.3
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -640,33 +619,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.7
+    base: 61.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.91
+    uncapped: 63.53
   coverage:
-    artifact_dirs: 44
-    catalog_earned: 77.8
+    artifact_dirs: 46
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: -2.4
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 65.3
+    contract_quality: 57.3
     developer_ergonomics: 73.8
-    discoverability: 89.3
+    discoverability: 83.9
     operational_transparency: 83.3
-  previous_composite: 67.7
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 58.3
+      callable: 16.7
       derived: 0
       marker_coverage: 0.0
-      total: 12
+      total: 6
     mcp: derived
     skills: derived
   regulatory:
@@ -674,9 +653,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-12-12'
+  score: 36.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 287
   human_in_the_loop: 0
@@ -57,36 +61,98 @@ apis:
   baseurl_source: declared
   description: The A2a API from jarvisclaw-ai — 1 operation(s) for a2a.
   name: jarvisclaw-ai A2a API
+  phrasing_intents:
+  - id: a2aInvoke
+    intent: Call an A2A JSON-RPC method
+    question: How do I send a task to another agent over A2A?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-a2a-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Audio API from jarvisclaw-ai — 4 operation(s) for audio.
   name: jarvisclaw-ai Audio API
+  phrasing_intents:
+  - id: audioGeneration
+    intent: Generate music or sound effects from text
+    question: Can I generate a soundtrack for a scene from a text prompt?
+  - id: textToSpeech
+    intent: Convert text into spoken speech
+    question: How do I turn a script into natural-sounding speech?
+  - id: speechToText
+    intent: Transcribe spoken audio to text
+    question: Can I get a transcript of a voice recording?
+  - id: audioTranslation
+    intent: Translate spoken audio into English
+    question: How do I translate a foreign-language audio clip into English?
+  phrasing_ops: 4
   slug: jarvisclaw-ai-audio-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Completions API from jarvisclaw-ai — 1 operation(s) for completions.
   name: jarvisclaw-ai Completions API
+  phrasing_intents:
+  - id: completions
+    intent: Generate a text completion from a prompt
+    question: How do I get a model to finish a piece of text I start?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-completions-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Edits API from jarvisclaw-ai — 1 operation(s) for edits.
   name: jarvisclaw-ai Edits API
+  phrasing_intents:
+  - id: edits
+    intent: Edit text with an instruction
+    question: Can I fix grammar in a paragraph with an instruction?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-edits-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Embeddings API from jarvisclaw-ai — 1 operation(s) for embeddings.
   name: jarvisclaw-ai Embeddings API
+  phrasing_intents:
+  - id: embeddings
+    intent: Generate vector embeddings for text
+    question: How do I turn a search phrase into a vector embedding?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-embeddings-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Images API from jarvisclaw-ai — 2 operation(s) for images.
   name: jarvisclaw-ai Images API
+  phrasing_intents:
+  - id: imageEdits
+    intent: Edit an existing image with a prompt
+    question: How do I change part of an existing image with a text prompt?
+  - id: imageGeneration
+    intent: Generate images from text prompts
+    question: How do I generate an image from a text description?
+  phrasing_ops: 2
   slug: jarvisclaw-ai-images-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Intent API from jarvisclaw-ai — 6 operation(s) for intent.
   name: jarvisclaw-ai Intent API
+  phrasing_intents:
+  - id: intentDiscover
+    intent: Discover AI providers for a capability
+    question: Which AI providers can generate images in the federation?
+  - id: intentExecute
+    intent: Resolve and execute an agent intent end to end
+    question: How do I get an agent to resolve and execute a natural language intent in one call?
+  - id: intentExecuteBudget
+    intent: Execute an intent under a hard budget
+    question: How do I get JarvisClaw to resolve and execute a task under a set USD spend limit?
+  - id: intentResolve
+    intent: Rank providers for a structured intent
+    question: Which provider best matches a structured intent with constraints?
+  - id: intentResolveNatural
+    intent: Rank providers for a plain-text intent
+    question: How do I turn a free-text request like 'find the cheapest image generation' into ranked provider candidates?
+  - id: intentSubscribe
+    intent: Subscribe to recurring intent fulfillment
+    question: How do I set up an agent to fulfill an intent on a schedule?
+  phrasing_ops: 6
   slug: jarvisclaw-ai-intent-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
@@ -98,52 +164,100 @@ apis:
   baseurl_source: declared
   description: The Messages API from jarvisclaw-ai — 1 operation(s) for messages.
   name: jarvisclaw-ai Messages API
+  phrasing_intents:
+  - id: messages
+    intent: Send a message to Claude
+    question: How do I send a prompt to Claude through the Anthropic Messages API?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-messages-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Moderations API from jarvisclaw-ai — 1 operation(s) for moderations.
   name: jarvisclaw-ai Moderations API
+  phrasing_intents:
+  - id: moderations
+    intent: Moderate text for policy violations
+    question: Is this text hateful, harassing or violent?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-moderations-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Prompt Coach API from jarvisclaw-ai — 1 operation(s) for prompt coach.
   name: jarvisclaw-ai Prompt Coach API
+  phrasing_intents:
+  - id: promptCoachOptimize
+    intent: Optimize a prompt for a target model
+    question: Can I get a more specific, better-structured version of my prompt?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-prompt-coach-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Realtime API from jarvisclaw-ai — 1 operation(s) for realtime.
   name: jarvisclaw-ai Realtime API
+  phrasing_intents:
+  - id: realtime
+    intent: Connect to a real-time streaming conversation
+    question: How do I stream voice-to-voice or text-to-text in real time?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-realtime-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Rerank API from jarvisclaw-ai — 1 operation(s) for rerank.
   name: jarvisclaw-ai Rerank API
+  phrasing_intents:
+  - id: rerank
+    intent: Rerank documents by relevance to a query
+    question: How do I get the most relevant documents back for a RAG query?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-rerank-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Responses API from jarvisclaw-ai — 2 operation(s) for responses.
   name: jarvisclaw-ai Responses API
+  phrasing_intents:
+  - id: responses
+    intent: Send a multi-turn query with tools
+    question: How do I ask a multi-turn question with web search and code interpreter?
+  - id: responsesCompact
+    intent: Get only the final answer
+    question: Is there a lightweight version that returns just the assistant's final message?
+  phrasing_ops: 2
   slug: jarvisclaw-ai-responses-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Search API from jarvisclaw-ai — 1 operation(s) for search.
   name: jarvisclaw-ai Search API
+  phrasing_intents:
+  - id: webSearch
+    intent: Search the web with AI and citations
+    question: Can JarvisClaw search the web and return results with citations?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-search-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Videos API from jarvisclaw-ai — 1 operation(s) for videos.
   name: jarvisclaw-ai Videos API
+  phrasing_intents:
+  - id: videoGeneration
+    intent: Generate a video from a text prompt
+    question: How do I generate a video from a text prompt with Seedance or Kling?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-videos-api
 - baseURL: https://api.jarvisclaw.ai
   baseurl_source: declared
   description: The Chat Completions API from jarvisclaw-ai — 1 operation(s) for chat completions.
   name: jarvisclaw-ai Chat Completions API
+  phrasing_intents:
+  - id: chatCompletions
+    intent: Generate a chat completion
+    question: How do I get a chat response from GPT, Claude or Gemini?
+  phrasing_ops: 1
   slug: jarvisclaw-ai-chat-completions-api
 artifact_total: 30
 common:
 - group: other
   href: https://artifacts.apis.io/jarvisclaw-ai/capabilities/jarvisclaw-ai-capability-edges.yml
-  title: ''
+  title: jarvisclaw-ai Business Capability Map
   type: CapabilityMap
   url: capabilities/jarvisclaw-ai-capability-edges.yml
 - group: agent
@@ -323,7 +437,7 @@ overview: 'jarvisclaw-ai publishes 1 API contract, indexed on the [APIs.io](http
 
 
   jarvisclaw-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 27 more developer resources.'
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: jarvisclaw-ai Rate Limits
@@ -343,14 +457,14 @@ rules:
   slug: jarvisclaw-ai-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.55
+      contribution: -0.38
       facet: regulatory
       mean: 19.5
-      score: 15.8
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -360,15 +474,15 @@ score:
       weight: 0.1
     base: 44.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.81
+    uncapped: 45.99
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.2
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -382,7 +496,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.9
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -398,10 +512,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
@@ -414,7 +528,7 @@ security:
 - kind: domain-security
   name: jarvisclaw-ai Domain Security
   slug: jarvisclaw-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 6
 skills:
 - name: a2a

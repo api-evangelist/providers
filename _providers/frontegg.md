@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-12-12'
+  score: 36.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 362
   human_in_the_loop: 20
@@ -69,381 +73,1667 @@ apis:
   baseurl_source: declared
   description: The Account Invitations API from Frontegg — 4 operation(s) for account invitations.
   name: Frontegg Account Invitations API
+  phrasing_intents:
+  - id: TenantInvitesController_getTenantInviteForUser
+    intent: Get a user's tenant invite
+    question: Has the user I invited to my account already accepted the tenant invite?
+  - id: TenantInvitesController_createTenantInviteForUser
+    intent: Invite a user to a tenant
+    question: How do I invite a specific user to join my account?
+  - id: TenantInvitesController_deleteTenantInviteForUser
+    intent: Revoke a user's tenant invite
+    question: Can I cancel a tenant invite sent to a user?
+  - id: TenantInvitesController_updateTenantInviteForUser
+    intent: Extend or resend a user's tenant invite
+    question: Can I extend the expiry of a user's tenant invite?
+  - id: TenantInvitesController_verifyTenantInvite
+    intent: Accept a tenant invite
+    question: How does a user accept an invitation to join an account?
+  - id: getInvitationConfiguration
+    intent: Check tenant invitation settings
+    question: Are account invitations enabled in my environment?
+  - id: TenantInvitesV2Controller_createTenantInviteForUser
+    intent: Invite a user to a tenant with roles
+    question: Can I assign roles when inviting a user to an account?
+  phrasing_ops: 7
   slug: frontegg-account-invitations-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Account Invitations Settings API from Frontegg — 5 operation(s) for account invitations settings.
   name: Frontegg Account Invitations Settings API
+  phrasing_intents:
+  - id: TenantInvitesController_createTenantInvite
+    intent: Create an account invite
+    question: How do I send an invitation to a user in my account?
+  - id: TenantInvitesController_getAllInvites
+    intent: List all account invites
+    question: Which account invite tokens exist across all my tenants?
+  - id: TenantInvitesController_deleteTenantInvite
+    intent: Revoke an account invite
+    question: How do I cancel an account invite?
+  - id: ActivationStrategyControllerV1_getActivationStrategy
+    intent: Get the activation strategy
+    question: What activation strategy is configured for my account?
+  - id: ActivationStrategyControllerV1_createOrUpdateActivationStrategy
+    intent: Set the activation strategy
+    question: How do I change the activation code expiry?
+  - id: InvitationStrategyControllerV1_getInvitationStrategy
+    intent: Get the invitation strategy
+    question: What invitation strategy is configured for my account?
+  - id: InvitationStrategyControllerV1_createOrUpdateInvitationStrategy
+    intent: Set the expiration of invitation codes
+    question: How long do invite codes stay valid?
+  phrasing_ops: 7
   slug: frontegg-account-invitations-settings-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Account Migration API from Frontegg — 2 operation(s) for account migration.
   name: Frontegg Account Migration API
+  phrasing_intents:
+  - id: MigrationControllerV1_migrateTenants
+    intent: Migrate existing accounts into the current environment
+    question: How do I move my existing accounts into the current environment?
+  - id: MigrationControllerV1_getMigrateTenantsStatus
+    intent: Check the status of a tenant migration
+    question: Has my tenant migration finished?
+  phrasing_ops: 2
   slug: frontegg-account-migration-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Account Roles API from Frontegg — 3 operation(s) for account roles.
   name: Frontegg Account Roles API
+  phrasing_intents:
+  - id: PermissionsControllerV2_getAllRoles
+    intent: List roles in the environment
+    question: What roles exist in my environment?
+  - id: RolesControllerV2_addRole
+    intent: Create a role
+    question: How do I create a role with specific permissions?
+  - id: RolesControllerV2_getDistinctLevels
+    intent: List role levels
+    question: What role levels are defined in the environment?
+  - id: RolesControllerV2_getDistinctTenants
+    intent: List accounts roles are assigned to
+    question: Which accounts have roles assigned?
+  phrasing_ops: 4
   slug: frontegg-account-roles-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Account Settings API from Frontegg — 2 operation(s) for account settings.
   name: Frontegg Account Settings API
+  phrasing_intents:
+  - id: AccountSettingsControllerV1_getSettings
+    intent: Get an account's settings
+    question: How do I read the account-level settings for my tenant?
+  - id: AccountSettingsControllerV1_updateSettings
+    intent: Update an account's settings
+    question: How do I change an account's settings?
+  - id: AccountSettingsControllerV1_getPublicSettings
+    intent: Get an account's public settings
+    question: How do I read the public settings of a tenant?
+  phrasing_ops: 3
   slug: frontegg-account-settings-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Accounts API from Frontegg — 6 operation(s) for accounts.
   name: Frontegg Accounts API
+  phrasing_intents:
+  - id: TenantControllerV1_getTenant
+    intent: Get a tenant (account) by ID
+    question: How do I look up a tenant's details using its ID?
+  - id: TenantControllerV1_updateTenant
+    intent: Update a tenant (account) via V1
+    question: Can I update an account's name through the V1 endpoint?
+  - id: TenantControllerV1_deleteTenant
+    intent: Delete a tenant (account) via V1
+    question: How do I delete a tenant and move its sub-accounts to the parent?
+  - id: TenantControllerV1_createTenant
+    intent: Create a tenant (account) via V1
+    question: How do I create a new account with a custom ID?
+  - id: TenantControllerV1_deleteCurrentTenant
+    intent: Delete the current tenant (account)
+    question: How do I delete the account I'm signed in to?
+  - id: TenantControllerV1_lockTenants
+    intent: Lock tenants in bulk
+    question: How do I lock several tenants at once?
+  - id: TenantControllerV1_unlockTenants
+    intent: Unlock tenants in bulk
+    question: How do I unlock a batch of tenants?
+  - id: TenantControllerV1_addTenantMetadata
+    intent: Add metadata to a tenant
+    question: How do I attach custom metadata to an account?
+  phrasing_ops: 12
   slug: frontegg-accounts-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The API Access Control API from Frontegg — 4 operation(s) for api access control.
   name: Frontegg API Access Control API
+  phrasing_intents:
+  - id: RoutesControllerV1_getMany
+    intent: List configured access control routes
+    question: Which routes are configured for access control and feature gating?
+  - id: RoutesControllerV1_create
+    intent: Create an access control route
+    question: How do I protect a new endpoint with a policy?
+  - id: RoutesControllerV1_getSingle
+    intent: Get an access control route
+    question: What policy and rules apply to one route?
+  - id: RoutesControllerV1_delete
+    intent: Delete an access control route
+    question: How do I remove a route from access control?
+  - id: RoutesControllerV1_update
+    intent: Update an access control route
+    question: Can I change the method or path of an existing route?
+  - id: RoutesControllerV1_importOpenApi
+    intent: Import routes from an OpenAPI spec
+    question: Can I auto-create routes from an OpenAPI JSON file?
+  - id: RoutesControllerV1_replaceRules
+    intent: Set or replace a route's rules
+    question: How do I define who can access a route with feature flags?
+  phrasing_ops: 7
   slug: frontegg-api-access-control-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The API Access Control Configurations API from Frontegg — 1 operation(s) for api access control configurations.
   name: Frontegg API Access Control Configurations API
+  phrasing_intents:
+  - id: RoutesConfigurationsControllerV1_getRoutesConfiguration
+    intent: Get the routes access control configuration
+    question: What access control mode is set on my routes?
+  - id: RoutesConfigurationsControllerV1_updateRoutesConfiguration
+    intent: Update the routes access control configuration
+    question: How do I change the access control mode on my routes?
+  phrasing_ops: 2
   slug: frontegg-api-access-control-configurations-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The API Token API from Frontegg — 2 operation(s) for api token.
   name: Frontegg API Token API
+  phrasing_intents:
+  - id: AuthenticationApiTokenControllerV2_authApiToken
+    intent: Authenticate a service with an API token
+    question: How do I authenticate a back-end service using an API token from the Admin Portal?
+  - id: AuthenticationApiTokenControllerV2_refreshToken
+    intent: Refresh an API token session
+    question: How do I renew a JWT access token using a refresh token?
+  phrasing_ops: 2
   slug: frontegg-api-token-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The API Tokens API from Frontegg — 5 operation(s) for api tokens.
   name: Frontegg API Tokens API
+  phrasing_intents:
+  - id: TenantAccessTokensV1Controller_createTenantAccessToken
+    intent: Create a tenant access token
+    question: How do I issue a new access token for my tenant?
+  - id: TenantAccessTokensV1Controller_getTenantAccessTokens
+    intent: List a tenant's access tokens
+    question: Which access tokens are issued to my tenant?
+  - id: TenantAccessTokensV1Controller_deleteTenantAccessToken
+    intent: Revoke a tenant access token
+    question: How do I revoke an access token my tenant issued?
+  - id: TenantApiTokensV1Controller_createTenantApiToken
+    intent: Create a tenant API token (legacy v1)
+    question: Is the older v1 route still used to create tenant API tokens?
+  - id: TenantApiTokensV1Controller_getTenantsApiTokens
+    intent: List a tenant's API tokens
+    question: What client credentials tokens exist for my tenant?
+  - id: TenantApiTokensV1Controller_deleteTenantApiToken
+    intent: Revoke a tenant API token
+    question: How do I revoke a client credentials token my tenant issued?
+  - id: TenantApiTokensV1Controller_updateTenantApiToken
+    intent: Update a tenant API token
+    question: Can I rotate the roles on an existing tenant API token?
+  - id: TenantApiTokenPublicKeysV1Controller_createPublicKey
+    intent: Add a public key to a tenant API token
+    question: How do I upload a public key so my tenant can authenticate with private_key_jwt?
+  phrasing_ops: 13
   slug: frontegg-api-tokens-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Applications Settings API from Frontegg — 13 operation(s) for applications settings.
   name: Frontegg Applications Settings API
+  phrasing_intents:
+  - id: getApplications
+    intent: List applications in the environment
+    question: Which applications are configured in my environment?
+  - id: createApplication
+    intent: Create an application
+    question: How do I add a new application with its URLs and access type?
+  - id: getDefaultApplication
+    intent: Get the default application
+    question: What is the default application in my environment?
+  - id: getApplicationById
+    intent: Get an application's details
+    question: How do I see the configuration of one application?
+  - id: updateApplication
+    intent: Update an application's configuration
+    question: How do I change an application's login URL or frontend stack?
+  - id: deleteApplication
+    intent: Delete an application
+    question: How do I remove an application from my environment?
+  - id: getApplicationsTenantsAssignments
+    intent: List tenant assignments for applications
+    question: Which accounts have access to each application?
+  - id: getApplicationTenantsAssignmentsByAppId
+    intent: List accounts assigned to an application
+    question: Which accounts have been assigned to a particular application?
+  phrasing_ops: 20
   slug: frontegg-applications-settings-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Core Settings API from Frontegg — 7 operation(s) for core settings.
   name: Frontegg Core Settings API
+  phrasing_intents:
+  - id: VendorConfigController_addOrUpdateConfig
+    intent: Update the identity management configuration
+    question: How do I change the default token expiration or refresh token settings?
+  - id: VendorConfigController_getVendorConfig
+    intent: Get the identity management configuration
+    question: What identity management settings are configured in my environment?
+  - id: CaptchaPolicyController_createCaptchaPolicy
+    intent: Create a CAPTCHA policy
+    question: How do I enable CAPTCHA for my environment with a new site key?
+  - id: CaptchaPolicyController_updateCaptchaPolicy
+    intent: Update the CAPTCHA policy
+    question: How do I change the reCAPTCHA site key or secret key?
+  - id: CaptchaPolicyController_getCaptchaPolicy
+    intent: Get the CAPTCHA policy
+    question: What CAPTCHA settings are configured for my environment?
+  - id: JwtTemplateTargetingControllerV1_getJwtTemplateTargeting
+    intent: Get JWT template targeting rules
+    question: Which JWT template targeting rules are configured in my environment?
+  - id: JwtTemplateTargetingControllerV1_createJwtTemplateTargeting
+    intent: Create JWT template targeting rules
+    question: How do I create JWT template targeting rules for my environment?
+  - id: JwtTemplateTargetingControllerV1_updateJwtTemplateTargeting
+    intent: Update JWT template targeting rules
+    question: How do I change the JWT template targeting rules?
+  phrasing_ops: 16
   slug: frontegg-core-settings-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Custom Social OAuth Provider API from Frontegg — 2 operation(s) for custom social oauth provider.
   name: Frontegg Custom Social OAuth Provider API
+  phrasing_intents:
+  - id: CustomSsoV1Controller_createSsoProvider
+    intent: Create a custom social login provider
+    question: How do I let my users log in with a new social identity provider?
+  - id: SsoV2Controller_getSsoProviders
+    intent: List custom social login providers
+    question: Which OAuth social login providers are configured in my environment?
+  - id: CustomSsoV1Controller_updateSsoProvider
+    intent: Update a custom social login provider
+    question: How do I change the OAuth settings of an existing custom social login provider?
+  - id: CustomSsoV1Controller_deleteCustomSsoConfig
+    intent: Delete a custom social login provider
+    question: How do I remove a custom social login provider from my environment?
+  phrasing_ops: 4
   slug: frontegg-custom-social-oauth-provider-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Data Migration API from Frontegg — 5 operation(s) for data migration.
   name: Frontegg Data Migration API
+  phrasing_intents:
+  - id: UsersControllerV1_migrateUserFromAuth0
+    intent: Migrate users from Auth0
+    question: How do I bring my Auth0 users into a Frontegg tenant?
+  - id: UsersControllerV1_migrateUserForVendor
+    intent: Migrate one user into a tenant
+    question: How do I import a single user into my tenant?
+  - id: UsersControllerV1_bulkMigrateUserForVendor
+    intent: Migrate users in bulk (v1)
+    question: How do I bulk import users from a legacy system?
+  - id: UsersControllerV1_checkBulkMigrationStatus
+    intent: Check a bulk migration's status
+    question: Has my bulk user migration finished?
+  - id: UsersControllerV1_retriggerBulkMigration
+    intent: Re-trigger a stuck bulk migration
+    question: My bulk migration is stuck, can I restart it?
+  - id: UsersControllerV2_bulkMigrateUserForVendor
+    intent: Migrate vendor users in bulk (v2)
+    question: Can I migrate vendor users in bulk with the v2 endpoint?
+  phrasing_ops: 6
   slug: frontegg-data-migration-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Delegation API from Frontegg — 1 operation(s) for delegation.
   name: Frontegg Delegation API
+  phrasing_intents:
+  - id: DelegationConfigurationControllerV1_getDelegationConfiguration
+    intent: Get the delegation configuration
+    question: Is delegation enabled for my environment's token exchange?
+  - id: DelegationConfigurationControllerV1_createOrUpdateDelegationConfiguration
+    intent: Enable or disable delegation
+    question: How do I turn delegation on or off for the token exchange flow?
+  phrasing_ops: 2
   slug: frontegg-delegation-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Domain Restrictions API from Frontegg — 4 operation(s) for domain restrictions.
   name: Frontegg Domain Restrictions API
+  phrasing_intents:
+  - id: DomainRestrictionsController_createDomainRestriction
+    intent: Block an email domain
+    question: How do I block signups from a specific email domain?
+  - id: DomainRestrictionsController_getDomainRestrictions
+    intent: List email domain restrictions
+    question: Which email domains are restricted for my tenant?
+  - id: DomainRestrictionsController_getDomainRestrictionsConfig
+    intent: Get email domain restriction settings
+    question: Is the email domain restriction check turned on?
+  - id: DomainRestrictionsController_updateDomainRestrictionsConfig
+    intent: Turn email domain restrictions on or off
+    question: Can I temporarily turn off email domain restrictions?
+  - id: DomainRestrictionsController_deleteDomainRestriction
+    intent: Remove an email domain restriction
+    question: How do I unblock a single email domain?
+  - id: DomainRestrictionsController_createBulkDomainsRestriction
+    intent: Replace all email domain restrictions
+    question: Can I replace the whole email domain block list at once?
+  phrasing_ops: 6
   slug: frontegg-domain-restrictions-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Email Configuration API from Frontegg — 2 operation(s) for email configuration.
   name: Frontegg Email Configuration API
+  phrasing_intents:
+  - id: MailConfigController_createOrUpdateMailConfig
+    intent: Configure email settings using the v1 endpoint
+    question: How do I set up SendGrid email sending for my environment with the v1 endpoint?
+  - id: MailConfigController_getMailConfig
+    intent: Get the email configuration
+    question: What email settings are configured for my environment?
+  - id: MailConfigController_deleteMailConfig
+    intent: Delete the email configuration
+    question: How do I remove the email configuration from my environment?
+  - id: MailConfigController_createOrUpdateMailConfigV2
+    intent: Configure email settings with the v2 endpoint
+    question: How do I configure email for my environment with the v2 endpoint?
+  phrasing_ops: 4
   slug: frontegg-email-configuration-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Email Templates API from Frontegg — 3 operation(s) for email templates.
   name: Frontegg Email Templates API
+  phrasing_intents:
+  - id: MailV1Controller_addOrUpdateTemplate
+    intent: Create or update an email template
+    question: How do I customize the reset password email template?
+  - id: MailV1Controller_getTemplateConfiguration
+    intent: List email templates
+    question: Which email templates are configured for my environment?
+  - id: MailV1Controller_deleteTemplate
+    intent: Delete an email template
+    question: How do I remove an email template I no longer use?
+  - id: MailV1Controller_getDefaultTemplateConfiguration
+    intent: Get a default email template
+    question: What does the default activation email template look like?
+  phrasing_ops: 4
   slug: frontegg-email-templates-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Entitlements API from Frontegg — 3 operation(s) for entitlements.
   name: Frontegg Entitlements API
+  phrasing_intents:
+  - id: EntitlementsControllerV2_getEntitlements
+    intent: List entitlements
+    question: Which users have a given plan's entitlement?
+  - id: EntitlementsControllerV2_createEntitlement
+    intent: Grant a plan to a user or account
+    question: How do I give a user a plan's entitlement?
+  - id: EntitlementsControllerV2_createBatchEntitlements
+    intent: Bulk grant plans to users or accounts
+    question: Can I attach several plans to users in one call?
+  - id: EntitlementsControllerV2_updateBatchEntitlements
+    intent: Bulk update entitlements
+    question: Can I change the expiration dates of many entitlements in one call?
+  - id: EntitlementsControllerV2_deleteBatchEntitlements
+    intent: Bulk revoke entitlements
+    question: Can I revoke several entitlements at once?
+  - id: EntitlementsControllerV2_getSingleEntitlement
+    intent: Get one entitlement
+    question: What plan and expiration does a specific entitlement have?
+  - id: EntitlementsControllerV2_updateEntitlement
+    intent: Change an entitlement's expiration
+    question: Can I extend the expiration of an existing entitlement?
+  - id: EntitlementsControllerV2_deleteEntitlement
+    intent: Revoke an entitlement
+    question: How do I remove a user's entitlement?
+  phrasing_ops: 8
   slug: frontegg-entitlements-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Entitlements Check API from Frontegg — 3 operation(s) for entitlements check.
   name: Frontegg Entitlements Check API
+  phrasing_intents:
+  - id: OpenApiPDPController_isEntitledToFeature
+    intent: Check if a user or tenant has a feature
+    question: Can I check whether a user is entitled to a specific feature?
+  - id: OpenApiPDPController_isEntitledToPermission
+    intent: Check if a user has a permission
+    question: Can I verify a user's entitlement to a permission before they access a route?
+  - id: OpenApiPDPController_isEntitledToRoute
+    intent: Check if a user can access a route
+    question: Can I check whether a user is allowed to access a specific route before sending them there?
+  phrasing_ops: 3
   slug: frontegg-entitlements-check-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Feature Flags API from Frontegg — 2 operation(s) for feature flags.
   name: Frontegg Feature Flags API
+  phrasing_intents:
+  - id: FeatureFlagsControllerV1_getFeatureFlags
+    intent: List feature flags
+    question: Which feature flags are configured in my product?
+  - id: FeatureFlagsControllerV1_createFeatureFlag
+    intent: Create a feature flag
+    question: How do I turn a new feature on or off for users with a feature flag?
+  - id: FeatureFlagsControllerV1_getSingleFeatureFlag
+    intent: Get a feature flag
+    question: What configuration does a specific feature flag have?
+  - id: FeatureFlagsControllerV1_updateFeatureFlag
+    intent: Update a feature flag
+    question: How do I change the on/off state of an existing feature flag?
+  - id: FeatureFlagsControllerV1_deleteFeatureFlag
+    intent: Delete a feature flag
+    question: How do I permanently remove a feature flag?
+  phrasing_ops: 5
   slug: frontegg-feature-flags-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Features API from Frontegg — 4 operation(s) for features.
   name: Frontegg Features API
+  phrasing_intents:
+  - id: FeaturesControllerV1_getFeatures
+    intent: List features with filtering and sorting
+    question: Which features are enabled in my product?
+  - id: FeaturesControllerV1_createFeature
+    intent: Create a feature with permissions
+    question: How do I add a new feature to my product?
+  - id: FeaturesControllerV1_updateFeature
+    intent: Update a feature's name, key or permissions
+    question: Can I rename an existing feature?
+  - id: FeaturesControllerV1_deleteFeature
+    intent: Delete a feature
+    question: How do I remove a feature I no longer need?
+  - id: FeaturesControllerV2_create
+    intent: Create a feature with metadata
+    question: Can I attach custom metadata to a feature when I create it?
+  - id: FeaturesControllerV2_update
+    intent: Update a feature's metadata
+    question: Can I add or change the metadata on an existing feature?
+  phrasing_ops: 6
   slug: frontegg-features-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The General API from Frontegg — 5 operation(s) for general.
   name: Frontegg General API
+  phrasing_intents:
+  - id: AuthenticatioAuthenticationControllerV1_authenticateLocalUser
+    intent: Log in a user with email and password
+    question: How do I authenticate a user with their email and password?
+  - id: AuthenticatioAuthenticationControllerV1_refreshToken
+    intent: Refresh a user's JWT token
+    question: How do I get a new JWT when the old one expires?
+  - id: AuthenticatioAuthenticationControllerV1_logout
+    intent: Log out a user
+    question: How do I sign a user out by invalidating their refresh token?
+  - id: UsersControllerV1_signUpUser
+    intent: Sign up a new user and create a tenant
+    question: How do I sign up a new user and create a new account at the same time?
+  - id: UsersSignUpControllerV1_signUpUserUsername
+    intent: Sign up a user by username
+    question: How do I sign up a user using their username instead of an email?
+  phrasing_ops: 5
   slug: frontegg-general-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The IP Restrictions API from Frontegg — 5 operation(s) for ip restrictions.
   name: Frontegg IP Restrictions API
+  phrasing_intents:
+  - id: IPRestrictionsControllerV1_createDomainRestriction
+    intent: Set the account's IP allow/block strategy
+    question: How do I change the IP restriction strategy for my account?
+  - id: IPRestrictionsControllerV1_getIpRestrictionConfig
+    intent: Get the account's IP allow/block setting
+    question: Is my account set to allow or block IPs?
+  - id: IPRestrictionsControllerV1_getAllIpRestrictions
+    intent: List all IP restrictions
+    question: Which IPs are currently allowed or blocked?
+  - id: IPRestrictionsControllerV1_createIpRestriction
+    intent: Add an IP to the allow or block list
+    question: How do I allow a specific IP address?
+  - id: IPRestrictionsControllerV1_testCurrentIp
+    intent: Check my current IP against restrictions
+    question: Is my current IP allowed by the IP restriction rules?
+  - id: testCurrentIpInAllowList
+    intent: Check my IP is in the allow list
+    question: Is my current IP on the allow list?
+  - id: IPRestrictionsControllerV1_deleteIpRestrictionById
+    intent: Remove an IP restriction
+    question: How do I remove an IP from the allow or block list?
+  phrasing_ops: 7
   slug: frontegg-ip-restrictions-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Lockout Policy API from Frontegg — 1 operation(s) for lockout policy.
   name: Frontegg Lockout Policy API
+  phrasing_intents:
+  - id: LockoutPolicyController_createLockoutPolicy
+    intent: Create a lockout policy
+    question: How do I lock out users after a set number of failed logins?
+  - id: LockoutPolicyController_updateLockoutPolicy
+    intent: Update a lockout policy
+    question: Can I raise the number of failed login attempts before lockout?
+  - id: LockoutPolicyController_getLockoutPolicy
+    intent: Get the account lockout policy
+    question: How many failed login attempts are allowed before a user is locked out?
+  phrasing_ops: 3
   slug: frontegg-lockout-policy-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The M2M Tokens API from Frontegg — 3 operation(s) for m2m tokens.
   name: Frontegg M2M Tokens API
+  phrasing_intents:
+  - id: VendorOnlyUserAccessTokensV1Controller_getActiveAccessTokens
+    intent: List active user access tokens
+    question: Which user access tokens are currently active for my account?
+  - id: VendorOnlyUserAccessTokensV1Controller_getUserAccessTokenData
+    intent: Get a user access token
+    question: What are the details of one user access token?
+  - id: VendorOnlyTenantAccessTokensV1Controller_getTenantAccessTokenData
+    intent: Get an account access token
+    question: What are the details of an account (tenant) access token?
+  phrasing_ops: 3
   slug: frontegg-m2m-tokens-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Main API from Frontegg — 6 operation(s) for main.
   name: Frontegg Main API
+  phrasing_intents:
+  - id: AuditsController_getAudits
+    intent: List audit logs for a vendor
+    question: How do I see the audit trail for a vendor account?
+  - id: AuditsController_addAudits
+    intent: Log a custom audit event
+    question: Can I add my own audit entry with a severity level?
+  - id: AuditsController_getAuditsStats
+    intent: Get audit statistics
+    question: What do audit statistics look like for my tenant?
+  - id: AuditsController_exportCsv
+    intent: Export audit logs as CSV
+    question: How do I export audit logs as a CSV file?
+  - id: AuditsController_exportCsvToStream
+    intent: Stream audit CSV with V2 filtering
+    question: Can I stream a filtered audit CSV with the V2 export?
+  - id: AuditsController_V2_getAudits
+    intent: List audit logs (V2)
+    question: Can I filter audit logs by user or email with the V2 endpoint?
+  - id: AuditsController_V2_exportCsvToStream
+    intent: Export audit logs as a CSV stream
+    question: Can I download tenant audit logs as a CSV for compliance reporting?
+  phrasing_ops: 7
   slug: frontegg-main-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Metrics API from Frontegg — 1 operation(s) for metrics.
   name: Frontegg Metrics API
+  phrasing_intents:
+  - id: MetricsController_getMetrics
+    intent: Get audit metrics for entitlement usage
+    question: How many audit events happened in my environment over a time range?
+  phrasing_ops: 1
   slug: frontegg-metrics-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The MFA API from Frontegg — 26 operation(s) for mfa.
   name: Frontegg MFA API
+  phrasing_intents:
+  - id: AuthenticationMFAControllerV1_recoverMfa
+    intent: Recover MFA with a backup code
+    question: How do I let a user who lost their MFA device sign in with a backup recovery code?
+  - id: UsersMfaControllerV1_disableAuthAppMfa
+    intent: Disable MFA for a logged-in user
+    question: How do I turn off multi-factor authentication for a user who is already logged in?
+  - id: UsersMfaControllerV1_disableAuthenticatorMfa
+    intent: Disable authenticator app MFA for a device
+    question: How do I remove MFA from a specific authenticator app device?
+  - id: UsersMfaControllerV1_preDisableSMSMfa
+    intent: Pre-disable SMS MFA for a device
+    question: How do I start removing SMS-based MFA from a device before the final step?
+  - id: UsersMfaControllerV1_disableSMSMfa
+    intent: Complete disabling SMS MFA for a device
+    question: How do I finish removing SMS MFA from a device after the pre-disable step?
+  - id: AuthenticationMFAControllerV1_verifyAuthenticatorMfaCode
+    intent: Verify an authenticator app MFA code
+    question: How do I validate the one-time code from a user's authenticator app during login?
+  - id: AuthenticationMFAControllerV1_preVerifyEmailOtcMfa
+    intent: Send an email MFA code to a user
+    question: How do I send a one-time code to a user's email for MFA verification?
+  - id: AuthenticationMFAControllerV1_verifyEmailOtcMfa
+    intent: Verify an email MFA code
+    question: How do I confirm the email code a user received for MFA?
+  phrasing_ops: 26
   slug: frontegg-mfa-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The MFA Configuration API from Frontegg — 1 operation(s) for mfa configuration.
   name: Frontegg MFA Configuration API
+  phrasing_intents:
+  - id: MfaController_upsertMfaConfig
+    intent: Update the MFA configuration
+    question: How do I turn on SMS or email multi-factor authentication?
+  - id: MfaController_getMfaConfig
+    intent: Get the MFA configuration
+    question: What MFA settings are enabled in my environment?
+  phrasing_ops: 2
   slug: frontegg-mfa-configuration-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The MFA Settings API from Frontegg — 2 operation(s) for mfa settings.
   name: Frontegg MFA Settings API
+  phrasing_intents:
+  - id: SecurityPolicyController_createMfaPolicy
+    intent: Create a global MFA policy
+    question: Can I create a new MFA policy that applies to all tenants?
+  - id: SecurityPolicyController_updateSecurityPolicy
+    intent: Update the global MFA policy
+    question: How do I change the MFA policy for all tenants?
+  - id: SecurityPolicyController_upsertSecurityPolicy
+    intent: Create or update the global MFA policy
+    question: How do I enforce MFA for every tenant at once?
+  - id: SecurityPolicyController_getSecurityPolicy
+    intent: Get the global MFA policy
+    question: What MFA policy is enforced across all my tenants?
+  - id: MFAStrategiesControllerV1_getMFAStrategies
+    intent: List MFA strategies
+    question: Which MFA strategies are configured in my environment?
+  - id: MFAStrategiesControllerV1_createOrUpdateMFAStrategy
+    intent: Create or update an MFA strategy
+    question: How do I add a new MFA strategy?
+  phrasing_ops: 6
   slug: frontegg-mfa-settings-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The OIDC Configurations API from Frontegg — 1 operation(s) for oidc configurations.
   name: Frontegg OIDC Configurations API
+  phrasing_intents:
+  - id: OidcControllerV1_getOidcConifguration
+    intent: Get the OIDC configuration
+    question: Where can I find the OpenID Connect configuration for my environment?
+  phrasing_ops: 1
   slug: frontegg-oidc-configurations-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Password Settings API from Frontegg — 11 operation(s) for password settings.
   name: Frontegg Password Settings API
+  phrasing_intents:
+  - id: PasswordPolicyController_addOrUpdatePasswordConfig
+    intent: Set the environment-wide password policy
+    question: How do I require a minimum password length across my whole environment?
+  - id: PasswordPolicyController_getPasswordConfig
+    intent: Get the password policy
+    question: What is the minimum password length across all tenants?
+  - id: PasswordHistoryPolicyController_createPolicy
+    intent: Enable password history
+    question: How do I stop users from reusing old passwords?
+  - id: PasswordHistoryPolicyController_updatePolicy
+    intent: Change the password history policy
+    question: Can I turn off password history for a tenant?
+  - id: PasswordHistoryPolicyController_getPolicy
+    intent: Get the password history policy
+    question: How many past passwords does each user have to avoid reusing?
+  - id: UsersPasswordControllerV1_resetPassword
+    intent: Send a password reset email
+    question: How do I send a password reset email to a user?
+  - id: UsersPasswordControllerV1_verifyResetPassword
+    intent: Complete a password reset with a token
+    question: How do I set a new password after receiving a reset token?
+  - id: UsersPasswordControllerV1_changePassword
+    intent: Change a logged-in user's password
+    question: How do I change my own password?
+  phrasing_ops: 15
   slug: frontegg-password-settings-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Passwordless API from Frontegg — 6 operation(s) for passwordless.
   name: Frontegg Passwordless API
+  phrasing_intents:
+  - id: AuthenticationPasswordlessControllerV1_smsCodePreLogin
+    intent: Send an SMS one-time code for passwordless login
+    question: How do I send a one-time code to a user's phone for passwordless login?
+  - id: AuthenticationPasswordlessControllerV1_smsCodePostLogin
+    intent: Complete login with an SMS one-time code
+    question: How do I finish passwordless login after the user enters the SMS code?
+  - id: AuthenticationPasswordlessControllerV1_magicLinkPrelogin
+    intent: Send a magic link to the user's email
+    question: How do I send a magic link to a user's email for passwordless login?
+  - id: AuthenticationPasswordlessControllerV1_magicLinkPostLogin
+    intent: Complete login with a magic link
+    question: How do I finish passwordless login after the user clicks the magic link?
+  - id: AuthenticationPasswordlessControllerV1_emailCodePrelogin
+    intent: Start email OTC sign-in
+    question: How do I email a one-time code to a user so they can sign in without a password?
+  - id: AuthenticationPasswordlessControllerV1_emailCodePostLogin
+    intent: Complete login with an email one-time code
+    question: How do I finish passwordless login after the user enters the email code?
+  phrasing_ops: 6
   slug: frontegg-passwordless-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Permissions API from Frontegg — 4 operation(s) for permissions.
   name: Frontegg Permissions API
+  phrasing_intents:
+  - id: PermissionsControllerV1_getAllPermissions
+    intent: List all permissions
+    question: Which permissions are configured in my environment?
+  - id: PermissionsControllerV1_addPermissions
+    intent: Create a permission
+    question: How do I add a new permission?
+  - id: PermissionsControllerV1_deletePermission
+    intent: Delete a permission
+    question: How do I remove a permission?
+  - id: PermissionsControllerV1_updatePermission
+    intent: Update a permission
+    question: Can I rename or re-describe an existing permission?
+  - id: PermissionsControllerV1_setRolesToPermission
+    intent: Assign a permission to roles
+    question: How do I give a permission to several roles at once?
+  - id: PermissionsControllerV1_updatePermissionsAssignmentType
+    intent: Classify permissions for self-service
+    question: How do I mark permissions as self-service?
+  phrasing_ops: 6
   slug: frontegg-permissions-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Permissions Categories API from Frontegg — 2 operation(s) for permissions categories.
   name: Frontegg Permissions Categories API
+  phrasing_intents:
+  - id: PermissionsCategoriesController_getAllCategoriesWithPermissions
+    intent: List permission categories
+    question: What permission categories exist in my environment?
+  - id: PermissionsCategoriesController_createPermissionCategory
+    intent: Create a permission category
+    question: How do I group permissions into a new category?
+  - id: PermissionsCategoriesController_updateCategory
+    intent: Update a permission category
+    question: Can I rename or redescribe an existing permission category?
+  - id: PermissionsCategoriesController_deleteCategory
+    intent: Delete a permission category
+    question: How do I remove a permission category?
+  phrasing_ops: 4
   slug: frontegg-permissions-categories-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Personal Tokens API from Frontegg — 4 operation(s) for personal tokens.
   name: Frontegg Personal Tokens API
+  phrasing_intents:
+  - id: UserAccessTokensV1Controller_createUserAccessToken
+    intent: Create an access token for a user
+    question: How do I generate a new access token for a user?
+  - id: UserAccessTokensV1Controller_getUserAccessTokens
+    intent: List a user's access tokens
+    question: Which access tokens exist for a given user?
+  - id: UserAccessTokensV1Controller_deleteUserAccessToken
+    intent: Revoke a user's access token
+    question: How do I revoke an access token I issued to a user?
+  - id: UserApiTokensV1Controller_createApiToken
+    intent: Create an API token for a user
+    question: How do I generate a client credentials token for a user?
+  - id: UserApiTokensV1Controller_getApiTokens
+    intent: List a user's API tokens
+    question: What API tokens have been issued to a user?
+  - id: UserApiTokensV1Controller_deleteApiToken
+    intent: Revoke a user's API token
+    question: How do I revoke a client credentials token I gave a user?
+  phrasing_ops: 6
   slug: frontegg-personal-tokens-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Plans API from Frontegg — 6 operation(s) for plans.
   name: Frontegg Plans API
+  phrasing_intents:
+  - id: PlansControllerV1_getTenantPlans
+    intent: List plans for a tenant
+    question: Which plans are available to a specific account?
+  - id: PlansControllerV1_getPlans
+    intent: List all plans
+    question: What plans exist across all accounts?
+  - id: PlansControllerV1_createPlan
+    intent: Create a plan
+    question: How do I create a new plan with features and rules?
+  - id: PlansControllerV1_getSinglePlan
+    intent: Get a plan
+    question: What features and entitlements does a plan include?
+  - id: PlansControllerV1_updatePlan
+    intent: Update a plan
+    question: Can I change the features or rules on an existing plan?
+  - id: PlansControllerV1_deletePlan
+    intent: Delete a plan
+    question: How do I delete a plan I no longer offer?
+  - id: PlansControllerV1_getPlanFeatures
+    intent: List a plan's features
+    question: Which features are included in a given plan?
+  - id: PlansControllerV1_linkFeaturesToPlan
+    intent: Add features to a plan
+    question: How do I attach new features to an existing plan?
+  phrasing_ops: 9
   slug: frontegg-plans-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The ReBAC API from Frontegg — 9 operation(s) for rebac.
   name: Frontegg ReBAC API
+  phrasing_intents:
+  - id: EntityTypesV1Controller_getEntityTypes
+    intent: List entity types in the schema
+    question: What entity types are defined in my schema?
+  - id: EntityTypesV1Controller_createEntityType
+    intent: Create an entity type
+    question: How do I define a new object type like document or folder?
+  - id: EntityTypesV1Controller_getEntityType
+    intent: Get an entity type
+    question: What relations and actions does a given entity type have?
+  - id: EntityTypesV1Controller_updateEntityType
+    intent: Update an entity type
+    question: Can I rename an existing entity type?
+  - id: EntityTypesV1Controller_deleteEntityType
+    intent: Delete an entity type
+    question: How do I remove an entity type and its schema?
+  - id: EntityTypesActionsV1Controller_createEntityTypeActions
+    intent: Add actions to an entity type
+    question: How do I define an action like edit or delete on an entity type?
+  - id: EntityTypesActionsV1Controller_updateEntityTypeAction
+    intent: Update an action's relation mappings
+    question: Can I change which relations grant an action?
+  - id: EntityTypesActionsV1Controller_deleteEntityTypeAction
+    intent: Remove an action from an entity type
+    question: How do I take away an action from an entity type?
+  phrasing_ops: 14
   slug: frontegg-rebac-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Roles API from Frontegg — 4 operation(s) for roles.
   name: Frontegg Roles API
+  phrasing_intents:
+  - id: PermissionsControllerV1_getAllRoles
+    intent: List all roles across accounts
+    question: What roles exist across every account?
+  - id: PermissionsControllerV1_addRoles
+    intent: Create a role across all tenants
+    question: How do I add a new role in Frontegg that applies to every account?
+  - id: PermissionsControllerV1_deleteRole
+    intent: Delete a role
+    question: How do I remove a role?
+  - id: PermissionsControllerV1_updateRole
+    intent: Update a role's details
+    question: Can I rename a role or change its description?
+  - id: PermissionsControllerV1_setPermissionsToRole
+    intent: Assign permissions to a role
+    question: How do I give a role specific permissions?
+  - id: PermissionsControllerV1_updateRoleTenant
+    intent: Move a role to another account
+    question: Can I change which account a role belongs to?
+  phrasing_ops: 6
   slug: frontegg-roles-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The SAML Configurations API from Frontegg — 2 operation(s) for saml configurations.
   name: Frontegg SAML Configurations API
+  phrasing_intents:
+  - id: SamlControllerV1_getVendorSamlConfig
+    intent: Get the environment's SAML identity provider settings
+    question: What SAML identity provider settings are configured for my environment?
+  - id: SamlControllerV1_getSpCertificate
+    intent: Get the service provider certificate
+    question: What certificate does the service provider use for SAML authentication?
+  phrasing_ops: 2
   slug: frontegg-saml-configurations-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The SCIM Configurations API from Frontegg — 2 operation(s) for scim configurations.
   name: Frontegg SCIM Configurations API
+  phrasing_intents:
+  - id: Scim2ConnectionConfigController_create
+    intent: Create a SCIM provisioning configuration
+    question: How do I set up provisioning to a SaaS app using SCIM?
+  - id: Scim2ConnectionConfigController_fetchAll
+    intent: List SCIM provisioning configurations
+    question: Which provisioning configurations are set up for SCIM in my environment?
+  - id: Scim2ConnectionConfigController_fetchById
+    intent: Get a SCIM provisioning configuration
+    question: What are the settings of one SCIM configuration?
+  - id: Scim2ConnectionConfigController_partialUpdate
+    intent: Update a SCIM provisioning configuration
+    question: How do I turn SCIM sync on or off for a configuration?
+  - id: Scim2ConnectionConfigController_deleteById
+    intent: Delete a SCIM provisioning configuration
+    question: How do I remove a provisioning configuration?
+  phrasing_ops: 5
   slug: frontegg-scim-configurations-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The SCIM Settings API from Frontegg — 1 operation(s) for scim settings.
   name: Frontegg SCIM Settings API
+  phrasing_intents:
+  - id: Scim2ConnectionConfigController_fetchAll
+    intent: List SCIM provisioning configurations
+    question: Which SCIM provisioning configurations exist in my environment?
+  phrasing_ops: 1
   slug: frontegg-scim-settings-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Sessions Configuration API from Frontegg — 1 operation(s) for sessions configuration.
   name: Frontegg Sessions Configuration API
+  phrasing_intents:
+  - id: SessionConfigurationControllerV1_getVendorSessionConfiguration
+    intent: Get the environment's session configuration
+    question: What session configuration is my environment using?
+  phrasing_ops: 1
   slug: frontegg-sessions-configuration-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Sessions Management API from Frontegg — 1 operation(s) for sessions management.
   name: Frontegg Sessions Management API
+  phrasing_intents:
+  - id: SessionConfigurationControllerV1_getSessionConfiguration
+    intent: Get the session configuration
+    question: What is the current session idle and timeout configuration for my tenant?
+  - id: SessionConfigurationControllerV1_createSessionConfiguration
+    intent: Set the session configuration
+    question: How do I change how long a session stays idle before it expires?
+  phrasing_ops: 2
   slug: frontegg-sessions-management-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The SMS API from Frontegg — 7 operation(s) for sms.
   name: Frontegg SMS API
+  phrasing_intents:
+  - id: UserPhoneNumbersControllerV1_getAllPhoneNumbers
+    intent: List all user phone numbers (v1)
+    question: Which phone numbers are registered across my environment?
+  - id: UserPhoneNumbersControllerV1_createUserPhoneNumber
+    intent: Set a user's phone number
+    question: How do I add a phone number to a user's account?
+  - id: UserPhoneNumbersControllerV1_preVerifyUserPhoneNumber
+    intent: Send a verification code to a phone number
+    question: How do I send a one-time code to a phone number before linking it to a user?
+  - id: UserPhoneNumbersControllerV1_verifyCreateUserPhoneNumber
+    intent: Confirm a phone number using a verification code
+    question: How do I confirm a user's phone number with the one-time code they received?
+  - id: UserPhoneNumbersControllerV1_deleteUserPhoneNumber
+    intent: Start removing a user's phone number
+    question: How do I begin removing a phone number from a user's account?
+  - id: UserPhoneNumbersControllerV1_verifyDeleteUserPhoneNumber
+    intent: Confirm removing a user's phone number
+    question: How do I confirm the removal of a user's phone number?
+  - id: UserPhoneNumbersControllerV1_getUserOwnPhoneNumbers
+    intent: List my own phone numbers
+    question: Which phone numbers are registered to my user account?
+  - id: UserPhoneNumbersControllerV2_getAllPhoneNumbers
+    intent: List all user phone numbers (v2)
+    question: Which phone numbers are registered across my environment using the v2 endpoint?
+  phrasing_ops: 8
   slug: frontegg-sms-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The SMS Configuration API from Frontegg — 1 operation(s) for sms configuration.
   name: Frontegg SMS Configuration API
+  phrasing_intents:
+  - id: VendorSmsController_createSmsVendorConfig
+    intent: Set or update the SMS configuration
+    question: How do I set up SMS sending for my environment?
+  - id: VendorSmsController_deleteSmsVendorConfig
+    intent: Delete the SMS configuration
+    question: How do I remove the SMS configuration?
+  - id: VendorSmsController_getSmsVendorConfig
+    intent: Get the SMS configuration
+    question: What SMS configuration is set up for my environment?
+  phrasing_ops: 3
   slug: frontegg-sms-configuration-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The SMS Templates API from Frontegg — 4 operation(s) for sms templates.
   name: Frontegg SMS Templates API
+  phrasing_intents:
+  - id: VendorSmsController_getAllSmsTemplates
+    intent: List SMS templates
+    question: Which SMS templates are configured for my environment?
+  - id: VendorSmsController_getSmsTemplate
+    intent: Get an SMS template by type
+    question: How do I read one SMS template by its type?
+  - id: VendorSmsController_deleteSmsTemplate
+    intent: Delete an SMS template
+    question: How do I remove an SMS template?
+  - id: VendorSmsController_createSmsTemplate
+    intent: Create or update an SMS template
+    question: How do I set the text of a SMS template?
+  - id: VendorSmsController_getSmsDefaultTemplate
+    intent: Get a vendor's default SMS template
+    question: What text does my vendor's default SMS template use?
+  - id: VendorSmsController_getAllSmsDefaultTemplates
+    intent: List all default SMS templates
+    question: Which default SMS templates exist?
+  phrasing_ops: 6
   slug: frontegg-sms-templates-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The SSO Configurations API from Frontegg — 12 operation(s) for sso configurations.
   name: Frontegg SSO Configurations API
+  phrasing_intents:
+  - id: SsoConfigurationControllerV1_createSsoConfiguration
+    intent: Create an IDP SSO configuration
+    question: How do I set up single sign-on for my account with an IDP endpoint?
+  - id: SsoConfigurationControllerV1_getSsoConfigurations
+    intent: List SSO configurations
+    question: Which SSO configurations are set up for my tenant?
+  - id: SsoConfigurationControllerV1_deleteSsoConfiguration
+    intent: Delete an SSO configuration
+    question: How do I remove an SSO configuration from my tenant?
+  - id: SsoConfigurationControllerV1_updateSsoConfiguration
+    intent: Update an IDP SSO configuration
+    question: How do I change the settings of an existing SSO configuration?
+  - id: SsoConfigurationControllerV1_createSsoConfigurationByMetadata
+    intent: Create SSO from identity provider metadata
+    question: Can I import an SSO configuration from an identity provider's metadata file?
+  - id: SsoConfigurationControllerV1_updateSsoConfigurationByMetadata
+    intent: Update SSO from identity provider metadata
+    question: Can I refresh an existing SSO configuration with new identity provider metadata?
+  - id: SsoDomainControllerV1_createSsoDomain
+    intent: Add a domain to an SSO configuration
+    question: How do I add a new domain to an existing SSO configuration?
+  - id: SsoDomainControllerV1_deleteSsoDomain
+    intent: Remove a domain from an SSO configuration
+    question: How do I remove a domain from an SSO configuration?
+  phrasing_ops: 18
   slug: frontegg-sso-configurations-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The SSO Settings API from Frontegg — 6 operation(s) for sso settings.
   name: Frontegg SSO Settings API
+  phrasing_intents:
+  - id: SamlControllerV1_getSpMetadata
+    intent: Get the SSO service provider metadata
+    question: Where do I get the service provider metadata for SSO?
+  - id: ExcludeEmailsFromSSOV1_excludeSSOEmail
+    intent: Exclude an email from SSO
+    question: How do I let a specific email address bypass single sign-on?
+  - id: ExcludeEmailsFromSSOV1_getSSOExcludedEmails
+    intent: List emails excluded from SSO
+    question: Which email addresses are excluded from single sign-on enforcement?
+  - id: ExcludeEmailsFromSSOV1_deleteSSOExcludedEmail
+    intent: Remove an email from SSO exclusions
+    question: How do I stop excluding an email address from SSO?
+  - id: VendorOnlySsoConfigurationControllerV1_forceSsoDomainValidation
+    intent: Force SSO domain validation
+    question: Can I force a domain to validate its SSO configuration?
+  - id: SsoPerTenantControllerV1_getSSOPerTenantConfig
+    intent: Get SSO per-tenant configuration
+    question: What SSO settings are configured for my account?
+  - id: SsoPerTenantControllerV1_createOrUpdateSSOPerTenantConfig
+    intent: Set per-tenant SSO settings
+    question: How do I configure single sign-on for each tenant separately?
+  - id: OidcControllerV1_configureOidc
+    intent: Configure an OpenID Connect identity provider
+    question: How do I set up an OpenID Connect identity provider?
+  phrasing_ops: 8
   slug: frontegg-sso-settings-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Sub-accounts and Hierarchy API from Frontegg — 1 operation(s) for sub-accounts and hierarchy.
   name: Frontegg Sub-accounts and Hierarchy API
+  phrasing_intents:
+  - id: TenantHierarchyControllerV1_createSubTenants
+    intent: Add a sub-account to the hierarchy
+    question: How do I make an existing account a sub-account of another account?
+  - id: TenantHierarchyControllerV1_deleteSubTenant
+    intent: Delete a sub-account from the hierarchy
+    question: How do I remove a sub-account from the tenant hierarchy?
+  phrasing_ops: 2
   slug: frontegg-sub-accounts-and-hierarchy-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Tenants_other API from Frontegg — 1 operation(s) for tenants_other.
   name: Frontegg Tenants_other API
+  phrasing_intents:
+  - id: TenantControllerV2_getTenantByAlias
+    intent: Look up a tenant by its alias
+    question: How do I find a tenant when I only have its alias?
+  phrasing_ops: 1
   slug: frontegg-tenants-other-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The User Emails Policy API from Frontegg — 1 operation(s) for user emails policy.
   name: Frontegg User Emails Policy API
+  phrasing_intents:
+  - id: UserEmailsPolicyControllerV1_getUserEmailsPolicy
+    intent: Get the user email change policy
+    question: Can users change their own email address right now?
+  - id: UserEmailsPolicyControllerV1_createOrUpdateUserEmailsPolicy
+    intent: Allow or disallow users changing their email
+    question: How do I stop users from changing their own email address?
+  phrasing_ops: 2
   slug: frontegg-user-emails-policy-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The User Groups API from Frontegg — 7 operation(s) for user groups.
   name: Frontegg User Groups API
+  phrasing_intents:
+  - id: GroupsControllerV1_getAllGroups
+    intent: List all user groups
+    question: What user groups exist in my account?
+  - id: GroupsControllerV1_createGroup
+    intent: Create a user group
+    question: How do I create a new group of users?
+  - id: GroupsControllerV1_getGroupsByIds
+    intent: Look up user groups by ID
+    question: Can I fetch several groups by their IDs in one call?
+  - id: GroupsControllerV1_updateGroup
+    intent: Update a user group
+    question: Can I rename an existing group?
+  - id: GroupsControllerV1_deleteGroup
+    intent: Delete a user group
+    question: How do I delete a user group?
+  - id: GroupsControllerV1_getGroupById
+    intent: Get a user group
+    question: How do I look up one group by its ID?
+  - id: GroupsControllerV1_getGroupsConfiguration
+    intent: Get user group settings
+    question: Are user groups enabled in my environment?
+  - id: GroupsControllerV1_createOrUpdateGroupsConfiguration
+    intent: Enable or disable user groups
+    question: How do I turn user groups on or off?
+  phrasing_ops: 13
   slug: frontegg-user-groups-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The User Management API from Frontegg — 42 operation(s) for user management.
   name: Frontegg User Management API
+  phrasing_intents:
+  - id: UsersTenantsControllerV1_disableUserTenant
+    intent: Disable a user in a tenant
+    question: How do I lock out a user from a tenant account?
+  - id: UsersTenantsControllerV1_enableUserTenant
+    intent: Enable a disabled user in a tenant
+    question: How do I unlock a user who was disabled in a tenant?
+  - id: TenantUserStatsControllerV1_getTenantUserStats
+    intent: Get stats for users in a tenant
+    question: How many users exist in my tenant?
+  - id: TemporaryUsersV1Controller_editTimeLimit
+    intent: Set a temporary user's expiration
+    question: How do I set a temporary user to expire after a number of seconds?
+  - id: TemporaryUsersV1Controller_setUserPermanent
+    intent: Make a temporary user permanent
+    question: How do I make a temporary user a permanent user?
+  - id: TemporaryUsersV1Controller_getConfiguration
+    intent: Get temporary user settings
+    question: Is the temporary user policy enabled in my environment?
+  - id: UserEmailsControllerV1_getAllEmails
+    intent: List all user emails
+    question: Which email addresses are registered for users in my environment?
+  - id: UserEmailsControllerV1_createUserEmail
+    intent: Add a user email
+    question: How do I add a new email address for a user?
+  phrasing_ops: 50
   slug: frontegg-user-management-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The User Pools API from Frontegg — 15 operation(s) for user pools.
   name: Frontegg User Pools API
+  phrasing_intents:
+  - id: UserSourcesControllerV1_getUserSources
+    intent: List user sources in the environment
+    question: Which user sources are configured in my environment?
+  - id: UserSourcesControllerV1_getUserSource
+    intent: Get a user source by ID
+    question: How do I look up one user source by its ID?
+  - id: UserSourcesControllerV1_deleteUserSource
+    intent: Delete a user source
+    question: How do I remove a user source from my environment?
+  - id: UserSourcesControllerV1_createAuth0ExternalUserSource
+    intent: Create an Auth0 external user source
+    question: How do I connect my Auth0 tenant as an external user source?
+  - id: UserSourcesControllerV1_createCognitoExternalUserSource
+    intent: Create a Cognito external user source
+    question: How do I connect my Cognito user pool as an external user source?
+  - id: UserSourcesControllerV1_createFirebaseExternalUserSource
+    intent: Create a Firebase external user source
+    question: How do I connect my Firebase project as an external user source?
+  - id: UserSourcesControllerV1_createCustomCodeExternalUserSource
+    intent: Create a custom-code external user source
+    question: How do I add a custom-code user source that fetches users from my own endpoint?
+  - id: UserSourcesControllerV1_createFederationUserSource
+    intent: Create a federation user source
+    question: How do I create a federation user source to combine several identity sources?
+  phrasing_ops: 18
   slug: frontegg-user-pools-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The User Sessions API from Frontegg — 3 operation(s) for user sessions.
   name: Frontegg User Sessions API
+  phrasing_intents:
+  - id: UserSessionsControllerV1_deleteAllUserActiveSessions
+    intent: End all of a user's active sessions
+    question: How do I sign a user out of every device at once?
+  - id: UserSessionsControllerV1_deleteUserSession
+    intent: End one of a user's active sessions
+    question: How do I revoke just one active session for a user?
+  - id: UserSessionsControllerV1_getActiveSessions
+    intent: List a user's active sessions
+    question: Which devices is a user signed in from right now?
+  phrasing_ops: 3
   slug: frontegg-user-sessions-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Users API from Frontegg — 25 operation(s) for users.
   name: Frontegg Users API
+  phrasing_intents:
+  - id: TemporaryUsersV1Controller_updateConfiguration
+    intent: Enable or disable temporary users
+    question: Can I turn on temporary users for my environment?
+  - id: UsersControllerV1_updateUserForVendor
+    intent: Update a user's profile
+    question: How do I change a user's phone number or profile picture?
+  - id: VendorOnlyUsers_getUserById
+    intent: Look up a user across all tenants
+    question: Can I fetch a user record without knowing which tenant it belongs to?
+  - id: VendorOnlyUsers_MFAUnenroll
+    intent: Unenroll a user from MFA across tenants
+    question: How do I remove MFA from a user no matter which tenant they are in?
+  - id: VendorOnlyUsers_verifyUserPassword
+    intent: Verify a user's password
+    question: Can I check whether a user's email and password are correct?
+  - id: VendorOnlyUsers_createUser
+    intent: Create a user for management testing
+    question: How do I create a test user with MFA bypassed?
+  - id: UsersTenantsControllerV1_getUserTenantsStatuses
+    intent: Check account statuses of vendor users
+    question: Which of my vendor users are active, suspended or deleted?
+  - id: UserPhoneNumbersControllerV1_createUserPhoneNumberVendor
+    intent: Add a verified phone number to a user
+    question: How do I add a phone number to a user so it is verified by default?
+  phrasing_ops: 26
   slug: frontegg-users-api
 - baseURL: https://api.frontegg.com/identity
   baseurl_source: declared
   description: The Users-applications Management API from Frontegg — 4 operation(s) for users-applications management.
   name: Frontegg Users-applications Management API
+  phrasing_intents:
+  - id: ApplicationsControllerV1_getUsersForApplication
+    intent: List users assigned to an application
+    question: Which users have access to a given application?
+  - id: ApplicationsControllerV1_getApplicationsForUser
+    intent: List applications a user has access to
+    question: What applications can a particular user access?
+  - id: ApplicationsControllerV1_assignUsersToApplication
+    intent: Assign users to an application
+    question: How do I give several users access to an application?
+  - id: ApplicationsControllerV1_unassignUsersFromApplication
+    intent: Remove users from an application
+    question: How do I revoke a user's access to an application?
+  - id: ApplicationsActiveUserTenantsControllerV1_getUserApplicationActiveTenants
+    intent: List the active tenants a user has in an application
+    question: Which active tenants does a given user belong to in an application?
+  - id: ApplicationsActiveUserTenantsControllerV1_switchUserApplicationActiveTenant
+    intent: Switch a user's active tenant in an application
+    question: How do I switch a user's active tenant account in an application?
+  phrasing_ops: 6
   slug: frontegg-users-applications-management-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The Account Hierarchy API from Frontegg, for account hierarchy.
   name: Frontegg Account Hierarchy API
+  phrasing_intents:
+  - id: TenantHierarchyControllerV1_createSubTenants
+    intent: Add a sub-tenant to a parent
+    question: How do I put an existing tenant under a parent tenant in the hierarchy?
+  - id: TenantHierarchyControllerV1_deleteSubTenant
+    intent: Remove a sub-tenant from the hierarchy
+    question: How do I take a sub-tenant out of the hierarchy?
+  phrasing_ops: 2
   slug: frontegg-account-hierarchy-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The Accounts Settings API from Frontegg, for accounts settings.
   name: Frontegg Accounts Settings API
+  phrasing_intents:
+  - id: AccountSettingsControllerV1_getSettings
+    intent: Get a tenant's account settings
+    question: How do I read the account settings for a tenant?
+  - id: AccountSettingsControllerV1_updateSettings
+    intent: Update a tenant's account settings
+    question: How do I change the account settings of a tenant?
+  - id: AccountSettingsControllerV1_getPublicSettings
+    intent: Get a tenant's public account settings
+    question: What public account settings does my tenant have?
+  phrasing_ops: 3
   slug: frontegg-accounts-settings-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The API (tenant) tokens API from Frontegg, for api (tenant) tokens.
   name: Frontegg API (tenant) tokens API
+  phrasing_intents:
+  - id: TenantAccessTokensV1Controller_createTenantAccessToken
+    intent: Create a tenant access token
+    question: How do I issue a new access token for a tenant?
+  - id: TenantAccessTokensV1Controller_getTenantAccessTokens
+    intent: List a tenant's access tokens
+    question: Which access tokens are issued to my tenant?
+  - id: TenantAccessTokensV1Controller_deleteTenantAccessToken
+    intent: Revoke a tenant access token
+    question: How do I revoke an access token issued to a tenant?
+  - id: TenantApiTokensV1Controller_createTenantApiToken
+    intent: Create a tenant client credentials token (v1)
+    question: Can I still create a tenant API token with the older v1 route?
+  - id: TenantApiTokensV1Controller_getTenantsApiTokens
+    intent: List a tenant's client credentials tokens
+    question: What client credentials tokens exist for my tenant?
+  - id: TenantApiTokensV1Controller_deleteTenantApiToken
+    intent: Delete a tenant client credentials token
+    question: How do I delete a tenant API token?
+  - id: TenantApiTokensV1Controller_updateTenantApiToken
+    intent: Update a tenant client credentials token (v1)
+    question: Can I rename or re-role an existing tenant API token?
+  - id: TenantApiTokensV2Controller_createTenantApiToken
+    intent: Create a tenant client credentials token (v2)
+    question: What does the v2 route for tenant API tokens accept?
+  phrasing_ops: 8
   slug: frontegg-api-tenant-tokens-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The env-auth_other API from Frontegg, for env-auth_other.
   name: Frontegg Env Auth Other API
+  phrasing_intents:
+  - id: authenticate_vendor
+    intent: Authenticate an environment to get a management token
+    question: How do I get a management token for my environment using the client ID and secret?
+  phrasing_ops: 1
   slug: frontegg-env-auth-other-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The M2M API from Frontegg, for m2m.
   name: Frontegg M2M API
+  phrasing_intents:
+  - id: VendorOnlyUserAccessTokensV1Controller_getActiveAccessTokens
+    intent: List active user access tokens
+    question: Which user access tokens are currently active?
+  - id: VendorOnlyUserAccessTokensV1Controller_getUserAccessTokenData
+    intent: Get a user access token
+    question: What are the details of one user access token?
+  - id: VendorOnlyTenantAccessTokensV1Controller_getTenantAccessTokenData
+    intent: Get a tenant access token
+    question: What are the details of one tenant access token?
+  phrasing_ops: 3
   slug: frontegg-m2m-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The OIDC Configurations Details API from Frontegg, for oidc configurations details.
   name: Frontegg OIDC Configurations Details API
+  phrasing_intents:
+  - id: OidcControllerV1_getOidcConifguration
+    intent: Get the OIDC configuration
+    question: What OIDC configuration does my SSO setup use?
+  phrasing_ops: 1
   slug: frontegg-oidc-configurations-details-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The Permission categories API from Frontegg, for permission categories.
   name: Frontegg Permission categories API
+  phrasing_intents:
+  - id: PermissionsCategoriesController_getAllCategoriesWithPermissions
+    intent: List permission categories
+    question: What permission categories exist in my vendor?
+  - id: PermissionsCategoriesController_createPermissionCategory
+    intent: Create a permission category
+    question: How do I add a new category for grouping permissions?
+  - id: PermissionsCategoriesController_updateCategory
+    intent: Update a permission category
+    question: Can I rename an existing permission category?
+  - id: PermissionsCategoriesController_deleteCategory
+    intent: Delete a permission category
+    question: How do I remove a permission category?
+  phrasing_ops: 4
   slug: frontegg-permission-categories-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The Plans (Formerly Bundles) API from Frontegg, for plans (formerly bundles).
   name: Frontegg Plans (Formerly Bundles) API
+  phrasing_intents:
+  - id: PlansControllerV1_getPlans
+    intent: List feature plans
+    question: Which feature plans are available in my product?
+  - id: PlansControllerV1_createPlan
+    intent: Create a feature plan
+    question: How do I create a new feature plan?
+  - id: PlansControllerV1_getSinglePlan
+    intent: Get a feature plan
+    question: What features are included in a particular plan?
+  - id: PlansControllerV1_updatePlan
+    intent: Update a feature plan
+    question: Can I rename an existing feature plan?
+  - id: PlansControllerV1_deletePlan
+    intent: Delete a feature plan
+    question: How do I delete a feature plan?
+  - id: PlansControllerV1_getPlanFeatures
+    intent: List features in a plan
+    question: Which features belong to a given plan?
+  - id: PlansControllerV1_linkFeaturesToPlan
+    intent: Add features to a plan
+    question: How do I attach features to a plan?
+  - id: PlansControllerV1_unlinkFeaturesFromPlan
+    intent: Remove features from a plan
+    question: Can I detach features from a plan?
+  phrasing_ops: 8
   slug: frontegg-plans-formerly-bundles-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The SAML Configurations Details API from Frontegg, for saml configurations details.
   name: Frontegg SAML Configurations Details API
+  phrasing_intents:
+  - id: SamlControllerV1_getVendorSamlConfig
+    intent: Get the SSO SAML configuration
+    question: What SAML configuration does my SSO service provider use?
+  - id: SamlControllerV1_getSpCertificate
+    intent: Get the service provider certificate
+    question: Where do I get the service provider certificate for SSO?
+  phrasing_ops: 2
   slug: frontegg-saml-configurations-details-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The SCIM Setup API from Frontegg, for scim setup.
   name: Frontegg SCIM Setup API
+  phrasing_intents:
+  - id: Scim2ConnectionConfigController_create
+    intent: Create a SCIM provisioning configuration
+    question: How do I set up provisioning for my identity provider with SCIM?
+  - id: Scim2ConnectionConfigController_fetchById
+    intent: Get a SCIM configuration
+    question: What source and sync settings does a SCIM configuration have?
+  - id: Scim2ConnectionConfigController_partialUpdate
+    intent: Update a SCIM configuration
+    question: Can I turn off provisioning sync on an existing SCIM configuration?
+  - id: Scim2ConnectionConfigController_deleteById
+    intent: Delete a SCIM configuration
+    question: How do I remove a provisioning configuration?
+  phrasing_ops: 4
   slug: frontegg-scim-setup-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The Tenants (Accounts) API from Frontegg, for tenants (accounts).
   name: Frontegg Tenants (Accounts) API
+  phrasing_intents:
+  - id: TenantControllerV1_getTenant
+    intent: Get a tenant by ID (legacy v1)
+    question: How do I look up a tenant's details with the older v1 route?
+  - id: TenantControllerV1_updateTenant
+    intent: Update a tenant (legacy v1)
+    question: Can I update a tenant's details with the older v1 route?
+  - id: TenantControllerV1_deleteTenant
+    intent: Delete a tenant (legacy v1)
+    question: How do I delete a tenant and its users with the older v1 route?
+  - id: TenantControllerV1_createTenant
+    intent: Create a tenant (legacy v1)
+    question: How do I create a new tenant with the older v1 route?
+  - id: TenantControllerV1_deleteCurrentTenant
+    intent: Delete my current tenant and its users
+    question: How do I permanently remove the tenant my user token belongs to?
+  - id: TenantControllerV1_addTenantMetadata
+    intent: Add metadata to a tenant (legacy v1)
+    question: How do I attach custom metadata to a tenant with the older v1 route?
+  - id: TenantControllerV1_deleteTenantMetadata
+    intent: Remove a metadata key from a tenant (legacy v1)
+    question: How do I remove a custom metadata key from a tenant with the older v1 route?
+  - id: TenantControllerV2_getTenants
+    intent: List all tenants (v2)
+    question: How do I list every tenant in my account with the v2 route?
+  phrasing_ops: 10
   slug: frontegg-tenants-accounts-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The Tenants migration API from Frontegg, for tenants migration.
   name: Frontegg Tenants migration API
+  phrasing_intents:
+  - id: MigrationControllerV1_migrateTenants
+    intent: Migrate tenants to the new entitlements system
+    question: How do I move my tenants to the new entitlements platform?
+  - id: MigrationControllerV1_getMigrateTenantsStatus
+    intent: Check a tenant migration's status
+    question: Has my tenant migration finished?
+  phrasing_ops: 2
   slug: frontegg-tenants-migration-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The User management (multi-app) API from Frontegg, for user management (multi-app).
   name: Frontegg User management (multi-app) API
+  phrasing_intents:
+  - id: ApplicationsControllerV1_getUsersForApplication
+    intent: List users of an application
+    question: Which users have access to a given application?
+  - id: ApplicationsControllerV1_getApplicationsForUser
+    intent: List applications a user belongs to
+    question: What applications is a particular user assigned to?
+  - id: ApplicationsControllerV1_getApplicationsForMultipleUsers
+    intent: List applications for several users
+    question: Can I get the applications assigned to a list of users at once?
+  - id: ApplicationsControllerV1_getUsersForMultipleApplications
+    intent: List users of several applications
+    question: Can I find all users of a batch of applications in one call?
+  - id: ApplicationsControllerV1_assignUsersToApplication
+    intent: Assign users to an application
+    question: How do I give several users access to an application?
+  - id: ApplicationsControllerV1_unassignUsersFromApplication
+    intent: Remove users from an application
+    question: Can I revoke access for several users from an application?
+  - id: ApplicationsControllerV1_assignUserToMultipleApplications
+    intent: Assign a user to several applications
+    question: Can I give one user access to multiple applications at once?
+  - id: ApplicationsControllerV1_unassignUserFromMultipleApplications
+    intent: Remove a user from several applications
+    question: Can I revoke a user's access to many applications in one call?
+  phrasing_ops: 10
   slug: frontegg-user-management-multi-app-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The User Phone Numbers API from Frontegg, for user phone numbers.
   name: Frontegg User Phone Numbers API
+  phrasing_intents:
+  - id: UserPhoneNumbersControllerV1_getAllPhoneNumbers
+    intent: List all user phone numbers
+    question: Which phone numbers are on file for my users?
+  - id: UserPhoneNumbersControllerV1_createUserPhoneNumber
+    intent: Add a phone number to a user
+    question: How do I add a phone number to a user's account?
+  - id: UserPhoneNumbersControllerV1_preVerifyUserPhoneNumber
+    intent: Send a verification code to a phone number
+    question: How do I send a one-time code to a user's phone number before adding it?
+  - id: UserPhoneNumbersControllerV1_verifyCreateUserPhoneNumber
+    intent: Verify a phone number during creation
+    question: How do I verify a new user's phone number with the code I sent them?
+  - id: UserPhoneNumbersControllerV1_deleteUserPhoneNumber
+    intent: Remove a phone number from a user
+    question: How do I remove a phone number from a user's account?
+  - id: UserPhoneNumbersControllerV1_verifyDeleteUserPhoneNumber
+    intent: Confirm removing a user's phone number
+    question: How do I confirm the removal of a user's phone number with the code I sent?
+  - id: UserPhoneNumbersControllerV1_createUserPhoneNumberVendor
+    intent: Add a phone number to a user as a vendor
+    question: How does a vendor add a phone number to a user's account?
+  - id: UserPhoneNumbersControllerV1_deleteUserPhoneNumberVendor
+    intent: Delete a user's phone number as a vendor
+    question: How does a vendor remove a phone number from a user without verification?
+  phrasing_ops: 8
   slug: frontegg-user-phone-numbers-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The User sources (pools) API from Frontegg, for user sources (pools).
   name: Frontegg User sources (pools) API
+  phrasing_intents:
+  - id: UserSourcesControllerV1_getUserSources
+    intent: List user sources
+    question: Which user sources exist for my vendor?
+  - id: UserSourcesControllerV1_getUserSource
+    intent: Get a user source
+    question: What configuration does one user source have?
+  - id: UserSourcesControllerV1_deleteUserSource
+    intent: Delete a user source
+    question: How do I remove a user source?
+  - id: UserSourcesControllerV1_createAuth0ExternalUserSource
+    intent: Create an Auth0 user source
+    question: How do I connect my Auth0 tenant as a user source?
+  - id: UserSourcesControllerV1_createCognitoExternalUserSource
+    intent: Create a Cognito user source
+    question: Can I add a Cognito user source for my federated users?
+  - id: UserSourcesControllerV1_createFirebaseExternalUserSource
+    intent: Create a Firebase user source
+    question: How do I federate Firebase users into my product?
+  - id: UserSourcesControllerV1_createCustomCodeExternalUserSource
+    intent: Create a custom-code user source
+    question: Can I federate users from my own code-based user source?
+  - id: UserSourcesControllerV1_createFederationUserSource
+    intent: Create a federation user source
+    question: How do I federate users from an identity provider?
+  phrasing_ops: 16
   slug: frontegg-user-sources-pools-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The Vendor-only user management API from Frontegg, for vendor-only user management.
   name: Frontegg Vendor-only user management API
+  phrasing_intents:
+  - id: UserPhoneNumbersControllerV1_createUserPhoneNumberVendor
+    intent: Add a verified phone number to a user
+    question: How do I add a phone number to a user's profile as a vendor?
+  - id: UserPhoneNumbersControllerV1_deleteUserPhoneNumberVendor
+    intent: Remove a user's phone number
+    question: Can a vendor remove a phone number from a user's profile?
+  phrasing_ops: 2
   slug: frontegg-vendor-only-user-management-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
   description: The Subaccounts API from Frontegg, for subaccounts.
   name: Frontegg Subaccounts API
+  phrasing_intents:
+  - id: SubTenantControllerV1_createSubTenant
+    intent: Create a sub-account
+    question: How do I create a sub-account under a parent account?
+  - id: SubTenantControllerV1_updateSubTenantManagement
+    intent: Make a sub-account a reseller
+    question: How do I give a sub-account multi-seller management?
+  - id: SubTenantControllerV1_updateSubTenantHierarchySettings
+    intent: Set sub-account access defaults
+    question: How do I force sub-account access on all users?
+  - id: SubTenantControllerV1_deleteSubTenant
+    intent: Delete a sub-account
+    question: How do I delete a sub-account?
+  - id: TenantHierarchyControllerV1_getSubTenants
+    intent: List sub-accounts
+    question: Which sub-accounts exist under my account?
+  - id: TenantHierarchyControllerV1_getParentTenants
+    intent: List parent accounts
+    question: Which parent accounts are in the hierarchy?
+  - id: TenantHierarchyControllerV1_getSubTenantsTree
+    intent: Get the sub-account hierarchy tree
+    question: Can I get the sub-account hierarchy as a tree?
+  phrasing_ops: 7
   slug: frontegg-subaccounts-api
 artifact_total: 451
 asyncapis:
@@ -835,7 +2125,7 @@ common:
   url: https://www.frontegg.com/
 - group: other
   href: https://artifacts.apis.io/frontegg/capabilities/frontegg-capability-edges.yml
-  title: ''
+  title: Frontegg Business Capability Map
   type: CapabilityMap
   url: capabilities/frontegg-capability-edges.yml
 - group: operate
@@ -910,55 +2200,55 @@ common:
   type: OpenAPIRepository
   url: https://github.com/frontegg/openapi-public
 - group: build
-  title: ''
+  title: React SDK
   type: SDKs
   url: https://github.com/frontegg/frontegg-react
 - group: build
-  title: ''
+  title: Next.js SDK
   type: SDKs
   url: https://github.com/frontegg/frontegg-nextjs
 - group: build
-  title: ''
+  title: Angular SDK
   type: SDKs
   url: https://github.com/frontegg/frontegg-angular
 - group: build
-  title: ''
+  title: Vue.js SDK
   type: SDKs
   url: https://github.com/frontegg/frontegg-vue
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://github.com/frontegg/nodejs-sdk
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/frontegg/python-sdk
 - group: build
-  title: ''
+  title: Flutter SDK
   type: SDKs
   url: https://github.com/frontegg/frontegg-flutter
 - group: build
-  title: ''
+  title: iOS Swift SDK
   type: SDKs
   url: https://github.com/frontegg/frontegg-ios-swift
 - group: build
-  title: ''
+  title: Android Kotlin SDK
   type: SDKs
   url: https://github.com/frontegg/frontegg-android-kotlin
 - group: build
-  title: ''
+  title: Ionic Capacitor SDK
   type: SDKs
   url: https://github.com/frontegg/frontegg-ionic-capacitor
 - group: build
-  title: ''
+  title: Terraform Provider
   type: Tools
   url: https://github.com/frontegg/terraform-provider-frontegg
 - group: build
-  title: ''
+  title: MCP Server
   type: Tools
   url: https://github.com/frontegg/frontegg-mcp-server
 - group: build
-  title: ''
+  title: Harmor (data masking)
   type: Tools
   url: https://github.com/frontegg/harmor
 - group: commercial
@@ -2009,24 +3299,24 @@ rules:
   slug: frontegg-tenants-rules
 score:
   band: exemplar
-  composite: 69.2
+  composite: 66.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 62.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.22
+    uncapped: 66.58
   coverage:
     artifact_dirs: 43
     catalog_earned: 83.0
@@ -2034,7 +3324,7 @@ score:
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.6
+  delta: -2.6
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -2048,7 +3338,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.6
+  previous_composite: 69.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2064,13 +3354,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/frontegg/frontegg-2026-08-17T083542.png
 security:
 - kind: authentication

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-12-12'
+  score: 35.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Single task-based endpoint for image, video, audio, 3D, and text inference across 400K+ models, reachable over HTTP, WebSocket, and Server-Sent Events.
@@ -229,7 +233,7 @@ common:
   type: AIPreferences
   url: ai-preferences/runware-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/runware/runware-skills
 created: '2026-07-17'
@@ -263,29 +267,29 @@ plans:
 - name: Runware Price Estimates
   plan_count: 0
   slug: runware-price-estimates
-random_paper: 16
+random_paper: 12
 score:
   band: developing
-  composite: 53.5
+  composite: 53.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.22
+      contribution: 2.43
       facet: regulatory
       mean: 17.9
-      score: 32.7
+      score: 34.1
       weight: 0.15
     base: 51.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.49
+    uncapped: 53.7
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 18.2
@@ -293,7 +297,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 47.6
-  previous_composite: 51.0
+  previous_composite: 53.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -307,9 +311,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

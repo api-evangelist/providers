@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -229,219 +233,219 @@ common:
   type: Blog
   url: https://developer.nvidia.com/blog/feed
 - group: other
-  title: ''
+  title: Augtera Networks
   type: Subsidiary
   url: https://apis.io/providers/augtera-networks/
 - group: other
-  title: ''
+  title: Cumulus Networks
   type: Subsidiary
   url: https://apis.io/providers/cumulus-networks/
 - group: other
-  title: ''
+  title: Deci AI
   type: Subsidiary
   url: https://apis.io/providers/deci-ai/
 - group: other
-  title: ''
+  title: DeepMap
   type: Subsidiary
   url: https://apis.io/providers/deepmap/
 - group: other
-  title: ''
+  title: Excelero Storage
   type: Subsidiary
   url: https://apis.io/providers/excelero-storage/
 - group: other
-  title: ''
+  title: icerasemi
   type: Subsidiary
   url: https://apis.io/providers/icerasemi/
 - group: other
-  title: ''
+  title: Lepton AI
   type: Subsidiary
   url: https://apis.io/providers/lepton-ai/
 - group: other
-  title: ''
+  title: NVIDIA Run:ai
   type: Subsidiary
   url: https://apis.io/providers/runai/
 - group: other
-  title: ''
+  title: SwiftStack
   type: Subsidiary
   url: https://apis.io/providers/swiftstack/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/SkillSpector
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/SkillEvaluator
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/digital-health-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/Broadcast-Skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/dgx-spark-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/nvidia-app-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/newton-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/NemoClaw
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/TensorRT-Model-Connect
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/NeMo-Relay
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/AutoFA
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/Quantum-Calibration-Agent-Blueprint
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/AI-Factory-Operations-Agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/agent-knowledge-foundation-examples
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/auto-ontology
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/cosmos
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/physicsnemo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/Personal-AI-Router
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/dgx-spark-playbooks
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/earth2studio
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/cudf-spark
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/TileGym
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/TensorRT-Edge-LLM
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/aicr
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/nvidia-kaggle
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/DeepStream
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/GeoNeMo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/OSMO
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/asset-harvester
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/nvalchemi-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/elements
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/xr-ai
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/sports-intelligence-playbooks
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/halos-outside-in-safety
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/Trustworthy-AI
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/NuRec
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/physicsnemo-curator
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/daqiri
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/sphinx-llm
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/nv-sflow
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/local-ai-inference-recipes
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/Nomos
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/ccluster
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/srt-slurm-recipes
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nvidia/cdf-augmentation
 created: '2026-03-21'
@@ -511,7 +515,7 @@ press:
 - date: ''
   title: Dell AI Factory with NVIDIA Delivers Proven Path to ...
   url: https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2026~03~dell-ai-factory-with-nvidia-delivers-proven-path-to-enterprise-ai-roi.htm
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 3
   name: Nvidia Rate Limits
@@ -531,14 +535,14 @@ rules:
   slug: nvidia-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.53
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 11.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -548,15 +552,15 @@ score:
       weight: 0.1
     base: 35.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.59
+    uncapped: 33.83
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 59.5
     catalog_earned_first_party: 0.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 22.9
+  delta: 0.2
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
@@ -564,7 +568,7 @@ score:
     developer_ergonomics: 18.6
     discoverability: 80.4
     operational_transparency: 21.4
-  previous_composite: 10.7
+  previous_composite: 33.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -580,10 +584,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

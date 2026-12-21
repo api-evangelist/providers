@@ -19,7 +19,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-12-12'
+  score: 35.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 197
   human_in_the_loop: 29
@@ -107,7 +111,7 @@ artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/kaeso-app/capabilities/kaeso-app-capability-edges.yml
-  title: ''
+  title: Kaeso Business Capability Map
   type: CapabilityMap
   url: capabilities/kaeso-app-capability-edges.yml
 - group: auth
@@ -205,7 +209,7 @@ common:
   type: Documentation
   url: https://docs.kaeso.app
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://kaeso.app/.well-known/agent-skills/index.json
 created: '2026-11-16'
@@ -247,7 +251,7 @@ overview: 'Kaeso publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Kaeso''s developer surface includes changelog, authentication, documentation, and 19 more developer resources.'
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -263,14 +267,14 @@ rules:
   slug: kaeso-app-rules
 score:
   band: thin
-  composite: 38.6
+  composite: 39.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.84
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 27.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -278,9 +282,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.85
+    base: 37.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.56
+    uncapped: 39.04
   coverage:
     artifact_dirs: 19
     catalog_earned: 62.8
@@ -288,11 +292,11 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.4
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 69.2
+    contract_quality: 69.4
     developer_ergonomics: 27.2
     discoverability: 76.8
     operational_transparency: 23.8
@@ -302,7 +306,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.4
+  previous_composite: 38.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -317,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -333,7 +337,7 @@ security:
 - kind: domain-security
   name: Kaeso Domain Security
   slug: kaeso-app-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Kaeso Vulnerability Disclosure
   slug: kaeso-app-vulnerability-disclosure

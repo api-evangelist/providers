@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.nullary.ai
@@ -53,6 +57,11 @@ apis:
   slug: nullary-ai-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/nullary-ai/capabilities/nullary-ai-capability-edges.yml
+  title: Nullary Business Capability Map
+  type: CapabilityMap
+  url: capabilities/nullary-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/nullary-ai/plans/nullary-ai-plans-pricing.yml
   title: ''
@@ -154,12 +163,12 @@ overview: 'Nullary is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Nullary catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nullary''s developer surface includes pricing, documentation, getting-started guide, and 14 more developer resources.'
+  Nullary''s developer surface includes pricing, documentation, getting-started guide, and 15 more developer resources.'
 plans:
 - name: Nullary Plans Pricing
   plan_count: 4
   slug: nullary-ai-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -175,26 +184,26 @@ rules:
   slug: nullary-ai-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 30.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.98
+      contribution: 1.13
       facet: regulatory
       mean: 15.1
-      score: 21.6
+      score: 22.6
       weight: 0.15
     base: 29.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.99
+    uncapped: 30.14
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -202,7 +211,7 @@ score:
     developer_ergonomics: 20.9
     discoverability: 64.3
     operational_transparency: 9.5
-  previous_composite: 30.1
+  previous_composite: 30.0
   provenance:
     conformance: derived
     contracts:
@@ -216,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

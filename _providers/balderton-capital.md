@@ -21,7 +21,7 @@ modified: '2026-07-17'
 name: Balderton Capital
 nav: Providers
 network: true
-random_paper: 26
+random_paper: 14
 slug: balderton-capital
 tags:
 - Venture Capital

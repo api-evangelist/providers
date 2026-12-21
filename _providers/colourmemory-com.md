@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-12-12'
+  score: 39.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 126
   human_in_the_loop: 1
@@ -389,7 +393,7 @@ artifact_total: 137
 common:
 - group: other
   href: https://artifacts.apis.io/colourmemory-com/capabilities/colourmemory-com-capability-edges.yml
-  title: ''
+  title: Colour Memory Business Capability Map
   type: CapabilityMap
   url: capabilities/colourmemory-com-capability-edges.yml
 - group: agent
@@ -813,14 +817,14 @@ rules:
   slug: colourmemory-com-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.64
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 19.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -830,7 +834,7 @@ score:
       weight: 0.1
     base: 53.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.85
+    uncapped: 54.67
   coverage:
     artifact_dirs: 32
     catalog_earned: 86.8
@@ -852,7 +856,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.1
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -868,9 +872,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

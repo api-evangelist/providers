@@ -10,14 +10,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    cli: na
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-12-12'
+  score: 29.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -83,6 +87,19 @@ apis:
   slug: politecnico-di-milano-harvesting-api
 artifact_total: 20
 common:
+- group: build
+  href: https://artifacts.apis.io/politecnico-di-milano/cli/politecnico-di-milano-cli.yml
+  title: ''
+  type: CLI
+  url: cli/politecnico-di-milano-cli.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cloud.garr.it/compute/quick-vdc/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.cloud.garr.it/
 - group: agent
   href: https://artifacts.apis.io/politecnico-di-milano/agentic-access/politecnico-di-milano-agentic-access.yml
   title: ''
@@ -209,11 +226,6 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/politecnico-di-milano-lifecycle.yml
-- group: auth
-  href: https://artifacts.apis.io/politecnico-di-milano/scopes/politecnico-di-milano-scopes.yml
-  title: ''
-  type: Scopes
-  url: scopes/politecnico-di-milano-scopes.yml
 - group: design
   href: https://artifacts.apis.io/politecnico-di-milano/rules/politecnico-di-milano-spectral-ruleset.yml
   title: ''
@@ -264,6 +276,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/politecnico-di-milano-ai-preferences.yml
+coverage:
+  checked: '2026-12-12'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on any discovered host.
+  evidence:
+  - status: 404
+    url: https://api.polimi.it/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-03'
 description: 'Politecnico di Milano is Italy''s largest technical university — engineering, architecture and design — and a public research institution in Milan, ROR 01nffqt88. Like almost every university it is a federation of buyers rather than an API producer: there is no developer portal, no public API key, no status page and no changelog anywhere on polimi.it. What it does operate itself is real and was verified live on 2026-09-01. An open data portal at www.opendata.polimi.it publishes a DCAT-AP_IT catalogue in RDF Turtle describing 25 datasets, each with a CSV and a JSON distribution at a stable unauthenticated URL — all 25 returned 200 and 38,255 rows on probe, covering the course catalogue, enrolments, graduates, mobility, internships, grade distributions and research output under CC BY 4.0. Two separate OAI-PMH 2.0 endpoints are served from its own hosts: Re.Public@Polimi for research products and POLITESI for theses, the latter also harvestable in the DataCite kernel-4 metadata
   schema. It runs its own Shibboleth identity provider, shibidp.polimi.it, whose SAML 2.0 metadata is public and whose entityID is registered in the Italian IDEM GARR federation. Against that, the surfaces it does NOT own are recorded as such: the authenticated IRIS REST API on its repository host is CINECA''s product contract, not the university''s, and api.polimi.it is a live Kong gateway with no publicly routable endpoint behind it. This profile saves contracts only for the surfaces the institution itself operates.'
@@ -307,25 +327,25 @@ overview: 'Politecnico di Milano is listed with 7 APIs on the [APIs.io](https://
   The Politecnico di Milano catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Politecnico di Milano''s developer surface includes engineering blog, support, authentication, code examples, and 35 more developer resources.'
+  Politecnico di Milano''s developer surface includes CLI, getting-started guide, documentation, engineering blog, support, authentication, code examples, and 34 more developer resources.'
 plans:
 - name: Politecnico di Milano Plans Pricing
   plan_count: 2
   slug: politecnico-di-milano-plans-pricing
-random_paper: 12
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Politecnico di Milano Rate Limits
   slug: politecnico-di-milano-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 95
   extends:
   - spectral:oas
   name: Politecnico di Milano API Rules
-  rule_count: 53
+  rule_count: 54
   severity_counts:
-    error: 51
+    error: 52
     hint: 0
     info: 1
     warn: 1
@@ -344,31 +364,31 @@ rules:
   slug: politecnico-di-milano-spectral-ruleset
 score:
   band: thin
-  composite: 29.4
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.55
+      contribution: -0.34
       facet: regulatory
       mean: 18.4
-      score: 14.7
+      score: 16.1
       weight: 0.15
-    base: 29.96
+    base: 34.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.4
+    uncapped: 33.79
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 64.0
     catalog_earned_first_party: 5.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 4.4
   facets:
     access_clarity: 19.1
     contract_governance: 47.0
     contract_quality: 27.9
-    developer_ergonomics: 27.9
+    developer_ergonomics: 48.8
     discoverability: 73.2
     operational_transparency: 4.8
   jurisdiction:
@@ -385,7 +405,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.1
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -400,9 +420,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -413,7 +433,7 @@ security:
 - kind: authentication
   name: Politecnico di Milano Authentication
   slug: politecnico-di-milano-authentication
-  summary_line: 0 schemes
+  summary_line: 3 schemes
 - kind: domain-security
   name: Politecnico di Milano Domain Security
   slug: politecnico-di-milano-domain-security

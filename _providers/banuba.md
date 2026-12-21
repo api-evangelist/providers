@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.3
-  scored_at: '2026-12-12'
+  score: 10.5
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: The Banuba Face AR SDK provides AR face effects, beauty filters, and face tracking for mobile (iOS/Android), web, and desktop applications. The SDK includes real-time face detection, 3D face tracking,
@@ -73,7 +77,7 @@ common:
   type: DomainSecurity
   url: security/banuba-domain-security.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/Banuba/ai-skills
 - group: company
@@ -81,27 +85,27 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/banuba
 - group: company
-  title: ''
+  title: Banuba
   type: Website
   url: https://www.banuba.com/
 - group: docs
-  title: ''
+  title: Banuba SDK Documentation
   type: Documentation
   url: https://docs.banuba.com/
 - group: docs
-  title: ''
+  title: Face AR SDK Docs
   type: Documentation
   url: https://docs.banuba.com/far-sdk/
 - group: build
-  title: ''
+  title: Banuba GitHub
   type: GitHub
   url: https://github.com/Banuba
 - group: company
-  title: ''
+  title: Banuba Blog
   type: Blog
   url: https://www.banuba.com/blog
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.banuba.com/privacy-policy
 - group: design
@@ -130,7 +134,7 @@ common:
   url: packages/banuba-packages.yml
 - group: build
   href: https://artifacts.apis.io/banuba/packages/banuba-packages.yml
-  title: ''
+  title: Banuba SDK packages (npm, pub.dev, Maven Nexus, SPM, CocoaPods)
   type: SDKs
   url: packages/banuba-packages.yml
 - group: build
@@ -175,22 +179,22 @@ common:
   url: rate-limits/banuba-rate-limits.yml
 - group: start
   href: https://artifacts.apis.io/banuba/sandbox/banuba-sandbox.yml
-  title: ''
+  title: Demo token mode and hosted demos
   type: Sandbox
   url: sandbox/banuba-sandbox.yml
 - group: agent
   href: https://artifacts.apis.io/banuba/skills/_index.yml
-  title: ''
+  title: Banuba Agent Skills (provider-published, github.com/Banuba/ai-skills)
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/banuba/llms/banuba-llms.txt
-  title: ''
+  title: docs.banuba.com/llms.txt (verbatim)
   type: LLMsTxt
   url: llms/banuba-llms.txt
 - group: agent
   href: https://artifacts.apis.io/banuba/llms/banuba-www-llms.txt
-  title: ''
+  title: www.banuba.com/llms.txt (verbatim)
   type: LLMsTxt
   url: llms/banuba-www-llms.txt
 - group: build
@@ -198,7 +202,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/Banuba
 - group: start
-  title: ''
+  title: Banuba Developer Portal (community)
   type: DeveloperPortal
   url: https://community.banuba.com/
 - group: operate
@@ -218,7 +222,7 @@ common:
   type: TermsOfService
   url: https://www.banuba.com/terms
 - group: start
-  title: ''
+  title: Free trial request (14-day demo token)
   type: SignUp
   url: https://www.banuba.com/facear-sdk/face-filters#form
 - group: docs
@@ -230,7 +234,7 @@ common:
   type: GettingStarted
   url: https://docs.banuba.com/far-sdk/tutorials/development/basic_integration/
 - group: operate
-  title: ''
+  title: Face AR SDK changelog
   type: ChangeLog
   url: https://docs.banuba.com/far-sdk/tutorials/changelog/
 - group: other
@@ -332,7 +336,7 @@ plans:
 - name: Banuba Plans Pricing
   plan_count: 6
   slug: banuba-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Banuba Rate Limits
@@ -362,26 +366,26 @@ rules:
   slug: banuba-spectral-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.0
+      contribution: 0.18
       facet: regulatory
       mean: 17.9
-      score: 17.9
+      score: 19.1
       weight: 0.15
     base: 47.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.53
+    uncapped: 47.71
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 62.8
     catalog_earned_first_party: 12.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 23.5
@@ -397,9 +401,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

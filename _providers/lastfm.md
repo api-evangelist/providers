@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -416,7 +420,7 @@ common:
   url: https://www.last.fm/login
 - group: other
   href: https://artifacts.apis.io/lastfm/capabilities/lastfm-capability-edges.yml
-  title: ''
+  title: Last.fm Business Capability Map
   type: CapabilityMap
   url: capabilities/lastfm-capability-edges.yml
 - group: agent
@@ -440,52 +444,52 @@ common:
   url: https://www.postman.com/kinlaneapi/lastfm/overview
 - group: design
   href: https://artifacts.apis.io/lastfm/arazzo/lastfm-album-genre-profile-workflow.yml
-  title: ''
+  title: Last.fm Album Genre Profile
   type: Arazzo
   url: arazzo/lastfm-album-genre-profile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/lastfm/arazzo/lastfm-artist-discovery-workflow.yml
-  title: ''
+  title: Last.fm Artist Discovery
   type: Arazzo
   url: arazzo/lastfm-artist-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/lastfm/arazzo/lastfm-chart-to-album-workflow.yml
-  title: ''
+  title: Last.fm Chart To Album Deep Dive
   type: Arazzo
   url: arazzo/lastfm-chart-to-album-workflow.yml
 - group: design
   href: https://artifacts.apis.io/lastfm/arazzo/lastfm-genre-artist-explorer-workflow.yml
-  title: ''
+  title: Last.fm Genre Artist Explorer
   type: Arazzo
   url: arazzo/lastfm-genre-artist-explorer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/lastfm/arazzo/lastfm-geo-artist-spotlight-workflow.yml
-  title: ''
+  title: Last.fm Geo Artist Spotlight
   type: Arazzo
   url: arazzo/lastfm-geo-artist-spotlight-workflow.yml
 - group: design
   href: https://artifacts.apis.io/lastfm/arazzo/lastfm-loved-tracks-insight-workflow.yml
-  title: ''
+  title: Last.fm Loved Tracks Insight
   type: Arazzo
   url: arazzo/lastfm-loved-tracks-insight-workflow.yml
 - group: design
   href: https://artifacts.apis.io/lastfm/arazzo/lastfm-now-playing-context-workflow.yml
-  title: ''
+  title: Last.fm Now Playing Context
   type: Arazzo
   url: arazzo/lastfm-now-playing-context-workflow.yml
 - group: design
   href: https://artifacts.apis.io/lastfm/arazzo/lastfm-tag-to-track-workflow.yml
-  title: ''
+  title: Last.fm Tag To Track Deep Dive
   type: Arazzo
   url: arazzo/lastfm-tag-to-track-workflow.yml
 - group: design
   href: https://artifacts.apis.io/lastfm/arazzo/lastfm-track-radio-workflow.yml
-  title: ''
+  title: Last.fm Track Radio Seed
   type: Arazzo
   url: arazzo/lastfm-track-radio-workflow.yml
 - group: design
   href: https://artifacts.apis.io/lastfm/arazzo/lastfm-user-taste-profile-workflow.yml
-  title: ''
+  title: Last.fm User Taste Profile
   type: Arazzo
   url: arazzo/lastfm-user-taste-profile-workflow.yml
 - group: company
@@ -792,7 +796,7 @@ plans:
 - name: Last.fm Plans Pricing
   plan_count: 2
   slug: lastfm-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 4
   name: Last.fm Rate Limits
@@ -823,14 +827,14 @@ rules:
   slug: lastfm-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -840,7 +844,7 @@ score:
       weight: 0.1
     base: 57.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.04
+    uncapped: 57.22
   coverage:
     artifact_dirs: 44
     catalog_earned: 68.0
@@ -848,7 +852,7 @@ score:
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -856,7 +860,7 @@ score:
     developer_ergonomics: 72.7
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 55.8
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -872,9 +876,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

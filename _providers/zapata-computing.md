@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -92,6 +96,10 @@ common:
   title: ''
   type: Careers
   url: https://zapataquantum.com/careers
+- group: other
+  title: ''
+  type: Solutions
+  url: https://zapataquantum.com/solutions
 - group: other
   title: ''
   type: CaseStudies
@@ -191,30 +199,30 @@ network: true
 overview: 'Zapata Quantum is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Quantum Computing, Quantum Software, Artificial Intelligence, and Scientific Computing.
 
 
-  Zapata Quantum''s developer surface includes support, CLI, changelog, and 23 more developer resources.'
+  Zapata Quantum''s developer surface includes support, CLI, changelog, and 24 more developer resources.'
 plans:
 - name: Zapata Quantum Plans Pricing
   plan_count: 0
   slug: zapata-computing-plans-pricing
-random_paper: 16
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Zapata Quantum Rate Limits
   slug: zapata-computing-rate-limits
 score:
   band: emerging
-  composite: 17.0
+  composite: 17.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 7.3
+      score: 10.0
       weight: 0.15
     base: 18.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.98
+    uncapped: 17.38
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -237,7 +245,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.6
+  previous_composite: 17.0
   provenance:
     mcp: derived
   regulatory:
@@ -245,9 +253,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

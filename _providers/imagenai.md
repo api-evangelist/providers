@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 31.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -77,7 +81,7 @@ artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/imagenai/capabilities/imagenai-capability-edges.yml
-  title: ''
+  title: Imagen AI Business Capability Map
   type: CapabilityMap
   url: capabilities/imagenai-capability-edges.yml
 - group: agent
@@ -203,11 +207,11 @@ common:
   type: Website
   url: https://imagen-ai.com
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://api-docs.imagen-ai.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://imagen-ai.com/.well-known/agent-skills/index.json
 created: '2026-12-03'
@@ -252,7 +256,7 @@ overview: 'Imagen AI publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   Imagen AI''s developer surface includes CLI, authentication, getting-started guide, API reference, and 24 more developer resources.'
-random_paper: 15
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -324,8 +328,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

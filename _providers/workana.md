@@ -1,0 +1,202 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 6.3
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: Public API documentation is available via the Help Center, but no machine‑readable contract (OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL) could be found.
+  name: Workana API
+  slug: workana-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/workana/llms/workana-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/workana-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/workana/well-known/workana-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/workana-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/workana/hosts/workana-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/workana-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/workana/vendors/workana-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/workana-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.workana.com/hc/en
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.workana.com/en/plans
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.workana.com/en/press
+- group: start
+  title: ''
+  type: Login
+  url: https://www.workana.com/login
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.workana.com/en
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Workana
+- group: auth
+  href: https://artifacts.apis.io/workana/security/workana-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/workana-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.workana.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.workana.com/hc/en-us
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://help.workana.com/hc/en-us/articles/360041499974-WORKANA-TERMS-AND-CONDITIONS
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://help.workana.com/hc/en-us/articles/360041613914-Privacy-and-Data-Protection-Policy
+coverage:
+  checked: '2026-12-17'
+  detail: Help Center pages are rendered via a JavaScript SPA, preventing machine‑readable contract discovery.
+  evidence:
+  - status: 200
+    url: https://help.workana.com/hc/en-us
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-12-17'
+description: Workana is a leading freelance marketplace connecting businesses with top talent across Latin America. It offers a platform for hiring freelancers in fields such as development, design, writing, and marketing, providing tools for project management, secure payments, and transparent pricing. The service emphasizes vetted professionals, bilingual support, and flexible hiring models to help companies scale quickly and efficiently.
+image: https://wkncdn.com/p/uils/_next/static/media/hire-usa.14~23st-5qyfw.png
+layout: provider
+modified: '2026-12-17'
+name: Workana
+nav: Providers
+network: true
+overview: 'Workana is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Freelance Marketplace, Remote Hiring, and Latin America Talent.
+
+
+  Workana''s developer surface includes support, pricing, engineering blog, documentation, and 11 more developer resources.'
+random_paper: 35
+score:
+  band: emerging
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 15.1
+      score: 17.1
+      weight: 0.15
+    base: 16.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.13
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 36.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 16.3
+    discoverability: 57.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Workana Domain Security
+  slug: workana-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: workana
+tags:
+- Freelance Marketplace
+- Remote Hiring
+- Latin America Talent
+website: https://www.workana.com
+---

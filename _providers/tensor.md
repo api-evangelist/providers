@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -163,11 +167,11 @@ common:
   type: Portal
   url: https://tensor.trade
 - group: start
-  title: ''
+  title: Tensor Foundation
   type: Portal
   url: https://www.tensor.foundation
 - group: start
-  title: ''
+  title: Tensor Developer Hub
   type: Portal
   url: https://dev.tensor.trade
 - group: docs
@@ -191,159 +195,159 @@ common:
   type: GettingStarted
   url: https://dev.tensor.trade/docs/getting-started
 - group: docs
-  title: ''
+  title: Authentication
   type: Documentation
   url: https://dev.tensor.trade/docs/authentication
 - group: docs
-  title: ''
+  title: SDKs and Examples
   type: Documentation
   url: https://dev.tensor.trade/docs/sdks-and-examples
 - group: docs
-  title: ''
+  title: Marketplace Help Center
   type: Documentation
   url: https://docs.tensor.trade/
 - group: docs
-  title: ''
+  title: Tensor Foundation Docs
   type: Documentation
   url: https://docs.tensor.foundation/
 - group: docs
-  title: ''
+  title: TNSR Tokenomics
   type: Documentation
   url: https://docs.tensor.foundation/tokenomics
 - group: docs
-  title: ''
+  title: Governance
   type: Documentation
   url: https://docs.tensor.foundation/governance
 - group: docs
-  title: ''
+  title: Protocol Audits
   type: Documentation
   url: https://docs.tensor.foundation/audits
 - group: docs
-  title: ''
+  title: Grants Program
   type: Documentation
   url: https://docs.tensor.foundation/grants
 - group: operate
-  title: ''
+  title: Tensor DAO (Realms)
   type: Forums
   url: https://app.realms.today/dao/TNSR
 - group: build
-  title: ''
+  title: Tensor Foundation GitHub
   type: GitHubOrganization
   url: https://github.com/tensor-foundation
 - group: build
-  title: ''
+  title: Tensor HQ GitHub
   type: GitHubOrganization
   url: https://github.com/tensor-hq
 - group: build
-  title: ''
+  title: Marketplace Program (Rust + JS)
   type: SourceCode
   url: https://github.com/tensor-foundation/marketplace
 - group: build
-  title: ''
+  title: AMM Program v2
   type: SourceCode
   url: https://github.com/tensor-foundation/amm
 - group: build
-  title: ''
+  title: Shared Escrow Program
   type: SourceCode
   url: https://github.com/tensor-foundation/escrow
 - group: build
-  title: ''
+  title: Whitelist Program
   type: SourceCode
   url: https://github.com/tensor-foundation/whitelist
 - group: build
-  title: ''
+  title: Fees Program
   type: SourceCode
   url: https://github.com/tensor-foundation/fees
 - group: build
-  title: ''
+  title: '@tensor-foundation/marketplace'
   type: SDKs
   url: https://www.npmjs.com/package/@tensor-foundation/marketplace
 - group: build
-  title: ''
+  title: '@tensor-foundation/amm'
   type: SDKs
   url: https://www.npmjs.com/package/@tensor-foundation/amm
 - group: build
-  title: ''
+  title: '@tensor-foundation/whitelist'
   type: SDKs
   url: https://www.npmjs.com/package/@tensor-foundation/whitelist
 - group: build
-  title: ''
+  title: '@tensor-foundation/escrow'
   type: SDKs
   url: https://www.npmjs.com/package/@tensor-foundation/escrow
 - group: build
-  title: ''
+  title: tensor-marketplace (Rust)
   type: SDKs
   url: https://crates.io/crates/tensor-marketplace
 - group: build
-  title: ''
+  title: tensor-amm (Rust)
   type: SDKs
   url: https://crates.io/crates/tensor-amm
 - group: build
-  title: ''
+  title: tensor-whitelist (Rust)
   type: SDKs
   url: https://crates.io/crates/tensor-whitelist
 - group: build
-  title: ''
+  title: tensor-escrow (Rust)
   type: SDKs
   url: https://crates.io/crates/tensor-escrow
 - group: build
-  title: ''
+  title: '@tensor-oss/tensorswap-sdk (legacy)'
   type: SDKs
   url: https://www.npmjs.com/package/@tensor-oss/tensorswap-sdk
 - group: build
-  title: ''
+  title: '@tensor-oss/tcomp-sdk (legacy)'
   type: SDKs
   url: https://www.npmjs.com/package/@tensor-oss/tcomp-sdk
 - group: build
-  title: ''
+  title: '@tensor-oss/ledger-solana-sdk'
   type: SDKs
   url: https://www.npmjs.com/package/@tensor-oss/ledger-solana-sdk
 - group: build
-  title: ''
+  title: SDK Examples (Marketplace / AMM / Whitelist / Escrow)
   type: CodeExamples
   url: https://github.com/tensor-foundation/SDK-examples
 - group: build
-  title: ''
+  title: Next.js Marketplace Template
   type: CodeExamples
   url: https://github.com/tensor-hq/marketplace-nextjs-template
 - group: build
-  title: ''
+  title: Discord Sales Bot Template
   type: CodeExamples
   url: https://github.com/tensor-hq/salesbot-discord-template
 - group: build
-  title: ''
+  title: Telegram Floor Price Checker Template
   type: CodeExamples
   url: https://github.com/tensor-hq/fpchecker-telegram-template
 - group: build
-  title: ''
+  title: Solana Rust toolbox
   type: Tools
   url: https://github.com/tensor-hq/toolbox
 - group: build
-  title: ''
+  title: Solana JS toolkit
   type: Tools
   url: https://github.com/tensor-hq/toolkit
 - group: build
-  title: ''
+  title: smart-rpc — Intelligent Solana RPC transport
   type: Tools
   url: https://github.com/tensor-hq/smart-rpc
 - group: build
-  title: ''
+  title: Unified Wallet Kit
   type: Tools
   url: https://github.com/tensor-hq/Unified-Wallet-Kit
 - group: build
-  title: ''
+  title: Simple NFT Wash Trade Detection
   type: Tools
   url: https://github.com/tensor-hq/simple-nft-wash-trade-detection
 - group: start
-  title: ''
+  title: API Access Request Form
   type: Signup
   url: https://airtable.com/apppFpk6Ul9yiI6sw/pagCBazYyAewboZnT/form
 - group: other
-  title: ''
+  title: Tensor on X
   type: SocialMedia
   url: https://twitter.com/tensor_hq
 - group: other
-  title: ''
+  title: Tensor DAO on X
   type: SocialMedia
   url: https://twitter.com/TNSR_DAO
 - group: commercial
@@ -443,7 +447,7 @@ plans:
 - name: Tensor Plans Pricing
   plan_count: 2
   slug: tensor-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 3
   name: Tensor Rate Limits
@@ -486,14 +490,14 @@ rules:
   slug: tensor-rules
 score:
   band: developing
-  composite: 42.1
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.74
+      contribution: -0.38
       facet: regulatory
       mean: 20.6
-      score: 15.7
+      score: 18.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -503,7 +507,7 @@ score:
       weight: 0.1
     base: 43.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.1
+    uncapped: 42.46
   coverage:
     artifact_dirs: 22
     catalog_earned: 63.5
@@ -511,7 +515,7 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 14.9
     contract_governance: 13.6
@@ -519,7 +523,7 @@ score:
     developer_ergonomics: 65.1
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 42.4
+  previous_composite: 42.1
   provenance:
     agentic_access: derived
     contracts:
@@ -532,9 +536,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

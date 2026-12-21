@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The developer surface of the Toucan AI cloud - server-side token generation (POST /embed/generate-token with an x-api-key header), embed delivery via web components loaded from /embed/embed.js, and an
@@ -71,11 +75,11 @@ common:
   type: Documentation
   url: https://docs.toucanai.cloud/
 - group: docs
-  title: ''
+  title: Toucan 3.0 documentation
   type: Documentation
   url: https://docs-v3.toucantoco.com/
 - group: docs
-  title: ''
+  title: Long Term Support documentation
   type: Documentation
   url: https://docs.toucantoco.com/
 - group: docs
@@ -145,12 +149,12 @@ common:
   url: mcp/toucantoco-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/toucantoco/llms/toucantoco-llms.txt
-  title: ''
+  title: Toucan 3.0 llms.txt (docs-v3.toucantoco.com)
   type: LLMsTxt
   url: llms/toucantoco-llms.txt
 - group: agent
   href: https://artifacts.apis.io/toucantoco/llms/toucantoco-toucanai-llms.txt
-  title: ''
+  title: Toucan AI llms.txt (docs.toucanai.cloud)
   type: LLMsTxt
   url: llms/toucantoco-toucanai-llms.txt
 - group: build
@@ -238,21 +242,21 @@ plans:
 - name: Toucan Toco Price Estimates
   plan_count: 0
   slug: toucantoco-price-estimates
-random_paper: 23
+random_paper: 7
 score:
   band: developing
-  composite: 40.3
+  composite: 40.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.31
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 23.8
       weight: 0.15
     base: 39.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.28
+    uncapped: 40.58
   coverage:
     artifact_dirs: 27
     catalog_earned: 52.0
@@ -260,7 +264,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.3
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
@@ -268,7 +272,7 @@ score:
     developer_ergonomics: 51.2
     discoverability: 75.0
     operational_transparency: 31.0
-  previous_composite: 44.3
+  previous_composite: 40.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -281,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

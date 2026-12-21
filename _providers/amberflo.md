@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -232,62 +236,62 @@ common:
   url: authentication/amberflo-authentication.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-create-customer-and-assign-plan-workflow.yml
-  title: ''
+  title: Amberflo Create Customer and Assign Plan
   type: Arazzo
   url: arazzo/amberflo-create-customer-and-assign-plan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-create-meter-and-ingest-event-workflow.yml
-  title: ''
+  title: Amberflo Create Meter and Ingest Event
   type: Arazzo
   url: arazzo/amberflo-create-meter-and-ingest-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-discover-meter-and-query-usage-workflow.yml
-  title: ''
+  title: Amberflo Discover Meter and Query Usage
   type: Arazzo
   url: arazzo/amberflo-discover-meter-and-query-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-get-customer-invoices-workflow.yml
-  title: ''
+  title: Amberflo Get Customer Invoices
   type: Arazzo
   url: arazzo/amberflo-get-customer-invoices-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-ingest-and-query-usage-workflow.yml
-  title: ''
+  title: Amberflo Ingest and Query Usage
   type: Arazzo
   url: arazzo/amberflo-ingest-and-query-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-launch-usage-based-product-workflow.yml
-  title: ''
+  title: Amberflo Launch Usage Based Product
   type: Arazzo
   url: arazzo/amberflo-launch-usage-based-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-meter-usage-and-topup-prepaid-workflow.yml
-  title: ''
+  title: Amberflo Meter Usage and Top Up Prepaid
   type: Arazzo
   url: arazzo/amberflo-meter-usage-and-topup-prepaid-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-meter-with-filtering-rule-workflow.yml
-  title: ''
+  title: Amberflo Meter with Filtering Rule
   type: Arazzo
   url: arazzo/amberflo-meter-with-filtering-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-offboard-customer-if-no-invoices-workflow.yml
-  title: ''
+  title: Amberflo Offboard Customer If No Invoices
   type: Arazzo
   url: arazzo/amberflo-offboard-customer-if-no-invoices-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-onboard-customer-and-meter-usage-workflow.yml
-  title: ''
+  title: Amberflo Onboard Customer and Meter Usage
   type: Arazzo
   url: arazzo/amberflo-onboard-customer-and-meter-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-provision-customer-billing-workflow.yml
-  title: ''
+  title: Amberflo Provision Customer Billing
   type: Arazzo
   url: arazzo/amberflo-provision-customer-billing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amberflo/arazzo/amberflo-upsert-customer-workflow.yml
-  title: ''
+  title: Amberflo Upsert Customer
   type: Arazzo
   url: arazzo/amberflo-upsert-customer-workflow.yml
 - group: company
@@ -629,14 +633,14 @@ rules:
   slug: amberflo-spectral-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 44.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.07
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 22.2
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -646,7 +650,7 @@ score:
       weight: 0.1
     base: 41.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.41
+    uncapped: 44.21
   coverage:
     artifact_dirs: 27
     catalog_earned: 61.5
@@ -654,7 +658,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: -0.2
   facets:
     access_clarity: 59.6
     contract_governance: 13.6
@@ -662,7 +666,7 @@ score:
     developer_ergonomics: 57.0
     discoverability: 78.6
     operational_transparency: 11.9
-  previous_composite: 46.3
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     contracts:
@@ -675,9 +679,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

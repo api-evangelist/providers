@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Elk''s own server surface, served by its Nuxt runtime at https://elk.zone/api. Four endpoints: list the Mastodon-compatible instances offered in the sign-in picker, build the instance authorize URL, co'
@@ -77,7 +81,7 @@ common:
   type: ContributionGuide
   url: https://github.com/elk-zone/elk/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/elk-zone/elk/blob/main/LICENSE
 - group: auth
@@ -115,7 +119,7 @@ common:
   url: https://github.com/elk-zone/elk/releases
 - group: operate
   href: https://artifacts.apis.io/elk/changelog/elk-changelog.yml
-  title: ''
+  title: Structured changelog artifact
   type: ChangeLog
   url: changelog/elk-changelog.yml
 - group: agent
@@ -172,7 +176,7 @@ plans:
 - name: Elk Plans Pricing
   plan_count: 0
   slug: elk-plans-pricing
-random_paper: 8
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Elk Rate Limits
@@ -184,14 +188,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.9
+  composite: 27.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.2
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 23.1
       weight: 0.15
     - against: base
       contribution: 4.28
@@ -200,7 +204,7 @@ score:
       weight: 0.1
     base: 22.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.88
+    uncapped: 27.67
   coverage:
     artifact_dirs: 21
     catalog_earned: 37.0
@@ -219,7 +223,7 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 28.1
+  previous_composite: 27.9
   provenance:
     conformance: derived
     mcp: derived
@@ -229,9 +233,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

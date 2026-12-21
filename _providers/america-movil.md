@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -100,21 +104,41 @@ apis:
   baseurl_source: declared
   description: The Check SIM swap API from América Móvil — 1 operation(s) for check sim swap.
   name: América Móvil Check SIM swap API
+  phrasing_intents:
+  - id: checkSimSwap
+    intent: Check whether a SIM swap occurred
+    question: Has my SIM been swapped recently?
+  phrasing_ops: 1
   slug: america-movil-check-sim-swap-api
 - baseURL: https://api.claro.com.br/mobile/v1/gsma/gateway/simswap
   baseurl_source: declared
   description: The Device Locations API from América Móvil — 1 operation(s) for device locations.
   name: América Móvil Device Locations API
+  phrasing_intents:
+  - id: device-locations-v1
+    intent: Get a device's location
+    question: How do I get the current location of a device from the LBS location service?
+  phrasing_ops: 1
   slug: america-movil-device-locations-api
 - baseURL: https://api.claro.com.br/mobile/v1/gsma/gateway/simswap
   baseurl_source: declared
   description: The Location verification API from América Móvil — 1 operation(s) for location verification.
   name: América Móvil Location verification API
+  phrasing_intents:
+  - id: verifyLocation
+    intent: Verify a device's location
+    question: Can I verify a user equipment's location with its latitude and longitude?
+  phrasing_ops: 1
   slug: america-movil-location-verification-api
 - baseURL: https://api.claro.com.br/mobile/v1/gsma/gateway/simswap
   baseurl_source: declared
   description: The Retrieve SIM swap date API from América Móvil — 1 operation(s) for retrieve sim swap date.
   name: América Móvil Retrieve SIM swap date API
+  phrasing_intents:
+  - id: retrieveSimSwapDate
+    intent: Get the date of the last SIM swap
+    question: When was the SIM last swapped for a phone number?
+  phrasing_ops: 1
   slug: america-movil-retrieve-sim-swap-date-api
 arazzos:
 - description: 'Before trusting a phone number as an authentication factor, ask Claro Brasil two questions: has the SIM pairing changed recently, and where is the device on the network? Step one is the decision gate '
@@ -135,7 +159,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/america-movil/capabilities/america-movil-capability-edges.yml
-  title: ''
+  title: América Móvil Business Capability Map
   type: CapabilityMap
   url: capabilities/america-movil-capability-edges.yml
 - group: other
@@ -374,7 +398,7 @@ plans:
 - name: América Móvil Plans
   plan_count: 2
   slug: america-movil-plans
-random_paper: 2
+random_paper: 38
 rate_limits:
 - limit_count: 4
   name: América Móvil Rate Limits
@@ -398,25 +422,25 @@ scopes:
   slug: america-movil-scopes
   summary_line: 2 scopes · clientCredentials
 score:
-  band: strong
-  composite: 55.3
+  band: developing
+  composite: 51.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.68
+      contribution: 1.88
       facet: regulatory
       mean: 20.4
-      score: 38.3
+      score: 32.9
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 50.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.27
+    uncapped: 51.68
   coverage:
     artifact_dirs: 38
     catalog_earned: 59.5
@@ -424,7 +448,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -3.6
   facets:
     access_clarity: 40.4
     contract_governance: 31.8
@@ -439,7 +463,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 55.5
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -455,13 +479,13 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 38.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/america-movil/america-movil-2026-08-07T161348.png
 security:
 - kind: authentication

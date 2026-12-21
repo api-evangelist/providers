@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -61,31 +65,97 @@ apis:
   baseurl_source: declared
   description: Email sending operations
   name: Wunderkind Email API
+  phrasing_intents:
+  - id: sendEmail
+    intent: Send an email to subscribers
+    question: How do I send a welcome email to new subscribers?
+  phrasing_ops: 1
   slug: wunderkind-email-api
 - baseURL: https://api.wunderkind.co
   baseurl_source: declared
   description: The Id Resolution API from Wunderkind — 3 operation(s) for id resolution.
   name: Wunderkind Id Resolution API
+  phrasing_intents:
+  - id: post_id-resolutionv1identitylookupbatch
+    intent: Look up identities for device IDs
+    question: How do I resolve a batch of device IDs to identities?
+  - id: post_id-resolutionv1identityenckey
+    intent: Request a new identity encryption key
+    question: Can I request a fresh identity encryption key?
+  - id: get_id-resolutionv1identityenckey
+    intent: Get the identity encryption key
+    question: Where do I get the key used to encrypt identities?
+  - id: getIdResolutionV1IdentityEnckey
+    intent: Get the identity encryption key (legacy)
+    question: Is there an older endpoint that still returns the identity encryption key?
+  phrasing_ops: 4
   slug: wunderkind-id-resolution-api
 - baseURL: https://api.wunderkind.co
   baseurl_source: declared
   description: The Identity API from Wunderkind — 2 operation(s) for identity.
   name: Wunderkind Identity API
+  phrasing_intents:
+  - id: get_v1identitylookup
+    intent: Look up identities with the legacy lookup endpoint
+    question: Is there an older v1 endpoint that still resolves identities?
+  - id: post_v1identitylookup
+    intent: Resolve identities with the v1 lookup endpoint
+    question: How do I resolve identities using the v1 identity lookup endpoint?
+  phrasing_ops: 2
   slug: wunderkind-identity-api
 - baseURL: https://api.wunderkind.co
   baseurl_source: declared
   description: The Send Event API from Wunderkind — 11 operation(s) for send event.
   name: Wunderkind Send Event API
+  phrasing_intents:
+  - id: Service_AddToCart
+    intent: Record an add-to-cart event
+    question: How do I record that a user added an item to their cart?
+  - id: Service_AppPushAction
+    intent: Record a push notification delivery
+    question: How do I record that a push notification was delivered to a user's device?
+  - id: Service_AppPushToggle
+    intent: Record a push notification toggle
+    question: How do I record that a user turned app push notifications on or off?
+  - id: Service_AppPushTokenSet
+    intent: Record a new push token
+    question: How do I record a new app push token for a device?
+  - id: Service_Custom
+    intent: Record a custom event
+    question: How do I send a custom event with my own title?
+  - id: Service_EmptyCart
+    intent: Record an empty-cart event
+    question: How do I record that a user emptied their cart?
+  - id: Service_OrderTransaction
+    intent: Record an order transaction
+    question: How do I record a completed order transaction?
+  - id: Service_Pageview
+    intent: Record a page view
+    question: How do I record that a user viewed a page?
+  phrasing_ops: 11
   slug: wunderkind-send-event-api
 - baseURL: https://api.wunderkind.co
   baseurl_source: declared
   description: The Ucrm API from Wunderkind — 2 operation(s) for ucrm.
   name: Wunderkind Ucrm API
+  phrasing_intents:
+  - id: external_unsubscribe
+    intent: Unsubscribe users from UCRM
+    question: How do I remove a list of email addresses from UCRM?
+  - id: external_subscribe
+    intent: Subscribe users to UCRM
+    question: How do I add a list of email addresses to UCRM?
+  phrasing_ops: 2
   slug: wunderkind-ucrm-api
 - baseURL: https://{yourendpoint}
   baseurl_source: declared
   description: The Signals Wunderhook consumer contract — the single POST endpoint a client stands up to RECEIVE Wunderkind Signals webhook deliveries. The base URL is therefore templated and client-owned (https://{
   name: Wunderkind Wunderhook API
+  phrasing_intents:
+  - id: get_new-endpoint
+    intent: Send a cart abandonment signal
+    question: How do I trigger a cart abandonment signal to a customer?
+  phrasing_ops: 1
   slug: wunderkind-wunderhook-api
 artifact_total: 32
 asyncapis:
@@ -114,7 +184,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/wunderkind/capabilities/wunderkind-capability-edges.yml
-  title: ''
+  title: Wunderkind Business Capability Map
   type: CapabilityMap
   url: capabilities/wunderkind-capability-edges.yml
 - group: other
@@ -385,7 +455,7 @@ plans:
 - name: Wunderkind Plans Pricing
   plan_count: 0
   slug: wunderkind-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Wunderkind Rate Limits
@@ -405,14 +475,14 @@ rules:
   slug: wunderkind-rules
 score:
   band: strong
-  composite: 59.6
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.24
+      contribution: -0.1
       facet: regulatory
       mean: 20.4
-      score: 18.8
+      score: 19.7
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -420,9 +490,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 57.73
+    base: 57.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.57
+    uncapped: 59.73
   coverage:
     artifact_dirs: 41
     catalog_earned: 52.5
@@ -430,15 +500,15 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 54.0
+    contract_quality: 54.1
     developer_ergonomics: 64.5
     discoverability: 78.6
     operational_transparency: 59.5
-  previous_composite: 59.9
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -454,9 +524,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 18.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

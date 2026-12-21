@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-12-12'
+  score: 32.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -236,7 +240,7 @@ apis:
     question: How do I edit a planned workout by id?
   phrasing_ops: 20
   slug: trainingpeaks-workouts-api
-artifact_total: 29
+artifact_total: 47
 collections:
 - collection_type: open
   name: TrainingPeaks Partners Athlete API
@@ -272,9 +276,72 @@ collections:
   name: TrainingPeaks Partners API
   slug: open-trainingpeaks
 common:
+- group: design
+  href: https://artifacts.apis.io/trainingpeaks/rules/trainingpeaks-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trainingpeaks-rules.yml
+- group: design
+  href: https://artifacts.apis.io/trainingpeaks/json-ld/trainingpeaks-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/trainingpeaks-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/trainingpeaks/vocabulary/trainingpeaks-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/trainingpeaks-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/trainingpeaks/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/trainingpeaks/data-model/trainingpeaks-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/trainingpeaks-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/trainingpeaks/errors/trainingpeaks-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/trainingpeaks-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/trainingpeaks/conformance/trainingpeaks-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/trainingpeaks-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/trainingpeaks/overlays/trainingpeaks-athlete-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/trainingpeaks-athlete-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/trainingpeaks/hosts/trainingpeaks-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trainingpeaks-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/trainingpeaks/integrations/trainingpeaks-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/trainingpeaks-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/trainingpeaks/vendors/trainingpeaks-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trainingpeaks-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.trainingpeaks.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://home.trainingpeaks.com/signup
 - group: other
   href: https://artifacts.apis.io/trainingpeaks/capabilities/trainingpeaks-capability-edges.yml
-  title: ''
+  title: TrainingPeaks Business Capability Map
   type: CapabilityMap
   url: capabilities/trainingpeaks-capability-edges.yml
 - group: agent
@@ -309,6 +376,14 @@ common:
   title: ''
   type: Website
   url: https://www.trainingpeaks.com
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.trainingpeaks.com
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.trainingpeaks.com/static-files/trainingpeaks-privacy-policy/2026-07/index.html
 - group: docs
   title: ''
   type: Documentation
@@ -332,6 +407,14 @@ common:
   title: ''
   type: Blog
   url: https://www.trainingpeaks.com/feed/
+coverage:
+  checked: '2026-12-11'
+  detail: Developer portal at https://developers.trainingpeaks.com renders docs via JavaScript, providing no machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://developers.trainingpeaks.com/api-docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-03'
 description: TrainingPeaks is an endurance-athlete training platform for cyclists, runners, triathletes, and their coaches - used to plan structured workouts, track completed activities, analyze fitness with TSS/CTL/ATL and power/heart-rate/pace zones, log metrics, and manage coach-athlete relationships. The TrainingPeaks Partners API (Public API) is an OAuth 2.0, JSON/HTTPS REST API at api.trainingpeaks.com (sandbox at api.sandbox.trainingpeaks.com) that lets approved third parties read and write athlete profiles, planned and completed workouts, structured workout files, metrics, nutrition, events, routes, and coach data on behalf of a user. API access is partner-gated - developers must apply for credentials and are not accepting requests for personal use - but the API surface is publicly documented on the PartnersAPI GitHub wiki.
 finops:
@@ -343,6 +426,51 @@ finops:
   slug: trainingpeaks-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/trainingpeaks.png
+json_schemas:
+- name: AthleteProfile
+  property_count: 8
+  slug: trainingpeaks-athlete-profile
+- name: CoachProfile
+  property_count: 5
+  slug: trainingpeaks-coach-profile
+- name: Event
+  property_count: 6
+  slug: trainingpeaks-event
+- name: FileUpload
+  property_count: 3
+  slug: trainingpeaks-file-upload
+- name: Metric
+  property_count: 10
+  slug: trainingpeaks-metric
+- name: Nutrition
+  property_count: 7
+  slug: trainingpeaks-nutrition
+- name: Route
+  property_count: 6
+  slug: trainingpeaks-route
+- name: StrengthWorkout
+  property_count: 5
+  slug: trainingpeaks-strength-workout
+- name: Version
+  property_count: 2
+  slug: trainingpeaks-version
+- name: WebhookSubscriptionRequest
+  property_count: 3
+  slug: trainingpeaks-webhook-subscription-request
+- name: WebhookSubscription
+  property_count: 7
+  slug: trainingpeaks-webhook-subscription
+- name: Workout
+  property_count: 19
+  slug: trainingpeaks-workout
+- name: Zone
+  property_count: 4
+  slug: trainingpeaks-zone
+jsonld:
+- class_count: 13
+  name: Trainingpeaks Context
+  property_count: 56
+  slug: trainingpeaks-context
 layout: provider
 modified: '2026-07-03'
 name: TrainingPeaks
@@ -351,15 +479,15 @@ network: true
 overview: 'TrainingPeaks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Athlete API, Coach API, Events API, and 7 more. Tagged areas include Fitness, Endurance Training, Workouts, Coaching, and Sports.
 
 
-  The TrainingPeaks catalog on APIs.io includes 1 Spectral governance ruleset.
+  The TrainingPeaks catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TrainingPeaks'' developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  TrainingPeaks'' developer surface includes signup flow, authentication, documentation, engineering blog, and 24 more developer resources.'
 plans:
 - name: TrainingPeaks Plans Pricing
   plan_count: 6
   slug: trainingpeaks-plans-pricing
-random_paper: 20
+random_paper: 32
 rate_limits:
 - limit_count: 4
   name: TrainingPeaks Rate Limits
@@ -384,14 +512,14 @@ scopes:
   summary_line: 17 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.4
+  composite: 32.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.89
+      contribution: 1.24
       facet: regulatory
       mean: 12.1
-      score: 18.0
+      score: 20.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -399,40 +527,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.25
+    base: 31.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.43
+    uncapped: 31.97
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 47.5
+    artifact_dirs: 32
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 1.6
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 51.6
-    developer_ergonomics: 31.4
+    access_clarity: 25.5
+    contract_governance: 22.0
+    contract_quality: 17.1
+    developer_ergonomics: 47.0
     discoverability: 66.1
-    operational_transparency: 11.9
-  previous_composite: 30.6
+    operational_transparency: 26.2
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -447,6 +578,16 @@ security:
   name: TrainingPeaks Domain Security
   slug: trainingpeaks-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: trainingpeaks-create-workout
+  slug: trainingpeaks-create-workout
+- name: trainingpeaks-metrics-fetch-and-create
+  slug: trainingpeaks-metrics-fetch-and-create
+- name: trainingpeaks-nutrition-manage
+  slug: trainingpeaks-nutrition-manage
+- name: trainingpeaks-routes-management
+  slug: trainingpeaks-routes-management
 slug: trainingpeaks
 tags:
 - Fitness

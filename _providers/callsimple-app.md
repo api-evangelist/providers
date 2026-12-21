@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server that users add as a custom connector in Claude or a custom MCP app in ChatGPT so the assistant can have CallSimple's AI voice place phone calls on their behalf. Ac
@@ -171,7 +175,7 @@ plans:
 - name: CallSimple Plans Pricing
   plan_count: 4
   slug: callsimple-app-plans-pricing
-random_paper: 0
+random_paper: 28
 rate_limits:
 - limit_count: 2
   name: CallSimple Rate Limits
@@ -183,18 +187,18 @@ scopes:
   summary_line: 2 scopes
 score:
   band: thin
-  composite: 33.3
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
     base: 31.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.26
+    uncapped: 33.2
   coverage:
     artifact_dirs: 18
     catalog_earned: 57.0
@@ -223,7 +227,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.4
+  previous_composite: 33.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -232,9 +236,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

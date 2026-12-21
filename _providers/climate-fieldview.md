@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -32,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-12-12'
+  score: 39.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -217,7 +222,7 @@ common:
   url: finops/climate-fieldview-finops.yml
 - group: other
   href: https://artifacts.apis.io/climate-fieldview/capabilities/climate-fieldview-capability-edges.yml
-  title: ''
+  title: Climate FieldView Business Capability Map
   type: CapabilityMap
   url: capabilities/climate-fieldview-capability-edges.yml
 - group: build
@@ -377,7 +382,7 @@ plans:
 - name: Climate FieldView Plans Pricing
   plan_count: 3
   slug: climate-fieldview-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Climate FieldView Rate Limits
@@ -413,14 +418,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 54.8
+  composite: 54.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -428,9 +433,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.52
+    base: 53.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.81
+    uncapped: 54.9
   coverage:
     artifact_dirs: 36
     catalog_earned: 65.8
@@ -438,15 +443,15 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.2
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 75.6
+    contract_quality: 76.2
     developer_ergonomics: 58.7
     discoverability: 66.1
     operational_transparency: 26.2
-  previous_composite: 46.6
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -462,10 +467,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -478,7 +483,7 @@ security:
 - kind: domain-security
   name: Climate FieldView Domain Security
   slug: climate-fieldview-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 1
 skills:
 - name: climate-fieldview-upload-file

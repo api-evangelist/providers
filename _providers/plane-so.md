@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -154,7 +158,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/plane-so/capabilities/plane-so-capability-edges.yml
-  title: ''
+  title: Plane Business Capability Map
   type: CapabilityMap
   url: capabilities/plane-so-capability-edges.yml
 - group: agent
@@ -243,7 +247,7 @@ plans:
 - name: Plane Plans Pricing
   plan_count: 6
   slug: plane-so-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 2
   name: Plane Rate Limits
@@ -263,14 +267,14 @@ rules:
   slug: plane-so-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 30.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -280,7 +284,7 @@ score:
       weight: 0.1
     base: 31.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.03
+    uncapped: 30.44
   coverage:
     artifact_dirs: 19
     catalog_earned: 46.5
@@ -288,7 +292,7 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
@@ -296,7 +300,7 @@ score:
     developer_ergonomics: 31.4
     discoverability: 75.0
     operational_transparency: 9.5
-  previous_composite: 30.2
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     contracts:
@@ -310,9 +314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

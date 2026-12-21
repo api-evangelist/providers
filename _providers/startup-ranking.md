@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -52,35 +56,35 @@ common:
   type: DomainSecurity
   url: security/startup-ranking-domain-security.yml
 - group: company
-  title: ''
+  title: Startup Ranking Website
   type: Website
   url: https://www.startupranking.com/
 - group: company
-  title: ''
+  title: About Startup Ranking
   type: About
   url: https://www.startupranking.com/about
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.startupranking.com/blog
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.startupranking.com/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.startupranking.com/terms
 - group: other
-  title: ''
+  title: Startup Ranking on X
   type: X
   url: https://x.com/startupranking
 - group: company
-  title: ''
+  title: Startup Ranking on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/startup-ranking
 - group: company
-  title: ''
+  title: Startup Ranking on Facebook
   type: Facebook
   url: https://www.facebook.com/startupranking
 created: '2024-01-01'
@@ -103,21 +107,21 @@ overview: 'Startup Ranking is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Startup Ranking''s developer surface includes engineering blog and 8 more developer resources.'
-random_paper: 10
+random_paper: 18
 score:
-  band: emerging
+  band: minimal
   composite: 11.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.3
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 11.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.97
+    uncapped: 11.02
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -140,9 +144,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

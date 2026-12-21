@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.6
-  scored_at: '2026-12-12'
+  score: 59.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 0
@@ -760,7 +764,7 @@ common:
   url: https://www.affinda.com/
 - group: other
   href: https://artifacts.apis.io/affinda/capabilities/affinda-capability-edges.yml
-  title: ''
+  title: Affinda Business Capability Map
   type: CapabilityMap
   url: capabilities/affinda-capability-edges.yml
 - group: agent
@@ -789,137 +793,137 @@ common:
   url: https://www.postman.com/kinlaneapi/affinda/overview
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-add-collection-data-field-workflow.yml
-  title: ''
+  title: Affinda Add a Data Field to a Collection
   type: Arazzo
   url: arazzo/affinda-add-collection-data-field-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-add-workspace-member-workflow.yml
-  title: ''
+  title: Affinda Add a Member to a Workspace
   type: Arazzo
   url: arazzo/affinda-add-workspace-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-bootstrap-organization-workspace-workflow.yml
-  title: ''
+  title: Affinda Bootstrap Organization and Workspace
   type: Arazzo
   url: arazzo/affinda-bootstrap-organization-workspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-configure-resume-search-embed-workflow.yml
-  title: ''
+  title: Affinda Configure and Embed Resume Search
   type: Arazzo
   url: arazzo/affinda-configure-resume-search-embed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-create-data-point-with-choices-workflow.yml
-  title: ''
+  title: Affinda Create Enum Data Point and Populate Choices
   type: Arazzo
   url: arazzo/affinda-create-data-point-with-choices-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-create-data-source-and-add-value-workflow.yml
-  title: ''
+  title: Affinda Create Mapping Data Source and Add a Value
   type: Arazzo
   url: arazzo/affinda-create-data-source-and-add-value-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-create-document-from-data-and-index-workflow.yml
-  title: ''
+  title: Affinda Create Document from Data and Index It
   type: Arazzo
   url: arazzo/affinda-create-document-from-data-and-index-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-create-extractor-with-data-point-workflow.yml
-  title: ''
+  title: Affinda Create Extractor with a Data Point
   type: Arazzo
   url: arazzo/affinda-create-extractor-with-data-point-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-create-index-and-add-document-workflow.yml
-  title: ''
+  title: Affinda Create Search Index and Add a Document
   type: Arazzo
   url: arazzo/affinda-create-index-and-add-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-create-tag-and-tag-documents-workflow.yml
-  title: ''
+  title: Affinda Create a Tag and Apply It to Documents
   type: Arazzo
   url: arazzo/affinda-create-tag-and-tag-documents-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-document-type-to-json-schema-workflow.yml
-  title: ''
+  title: Affinda Create Document Type and Generate JSON Schema
   type: Arazzo
   url: arazzo/affinda-document-type-to-json-schema-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-find-and-move-document-workflow.yml
-  title: ''
+  title: Affinda Find a Document and Move It to Another Collection
   type: Arazzo
   url: arazzo/affinda-find-and-move-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-invite-member-and-respond-workflow.yml
-  title: ''
+  title: Affinda Invite Organization Member and Respond
   type: Arazzo
   url: arazzo/affinda-invite-member-and-respond-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-job-description-search-and-detail-workflow.yml
-  title: ''
+  title: Affinda Job Description Search and Detail
   type: Arazzo
   url: arazzo/affinda-job-description-search-and-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-parse-and-correct-annotations-workflow.yml
-  title: ''
+  title: Affinda Parse and Correct Annotations
   type: Arazzo
   url: arazzo/affinda-parse-and-correct-annotations-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-parse-and-reject-document-workflow.yml
-  title: ''
+  title: Affinda Parse and Reject a Document
   type: Arazzo
   url: arazzo/affinda-parse-and-reject-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-parse-and-validate-rule-workflow.yml
-  title: ''
+  title: Affinda Parse and Record a Validation Result
   type: Arazzo
   url: arazzo/affinda-parse-and-validate-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-provision-and-ingest-document-workflow.yml
-  title: ''
+  title: Affinda Provision Collection and Ingest a Document
   type: Arazzo
   url: arazzo/affinda-provision-and-ingest-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-provision-workspace-collection-workflow.yml
-  title: ''
+  title: Affinda Provision Workspace and Collection
   type: Arazzo
   url: arazzo/affinda-provision-workspace-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-rename-document-type-and-refresh-schema-workflow.yml
-  title: ''
+  title: Affinda Rename Document Type and Refresh Its Schema
   type: Arazzo
   url: arazzo/affinda-rename-document-type-and-refresh-schema-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-resume-search-and-detail-workflow.yml
-  title: ''
+  title: Affinda Resume Search and Detail
   type: Arazzo
   url: arazzo/affinda-resume-search-and-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-split-document-and-reparse-workflow.yml
-  title: ''
+  title: Affinda Split a Document and Re-parse
   type: Arazzo
   url: arazzo/affinda-split-document-and-reparse-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-update-resume-data-and-reindex-workflow.yml
-  title: ''
+  title: Affinda Update Resume Data and Re-index
   type: Arazzo
   url: arazzo/affinda-update-resume-data-and-reindex-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-upload-and-parse-document-workflow.yml
-  title: ''
+  title: Affinda Upload and Parse a Document
   type: Arazzo
   url: arazzo/affinda-upload-and-parse-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-upload-from-url-and-validate-workflow.yml
-  title: ''
+  title: Affinda Upload from URL, Parse, and Confirm
   type: Arazzo
   url: arazzo/affinda-upload-from-url-and-validate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-webhook-subscribe-and-activate-workflow.yml
-  title: ''
+  title: Affinda Subscribe and Activate a Webhook
   type: Arazzo
   url: arazzo/affinda-webhook-subscribe-and-activate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/affinda/arazzo/affinda-workspace-usage-report-workflow.yml
-  title: ''
+  title: Affinda Workspace Usage Report
   type: Arazzo
   url: arazzo/affinda-workspace-usage-report-workflow.yml
 - group: start
@@ -939,7 +943,7 @@ common:
   type: OpenAPI
   url: https://api.affinda.com/static/v3/api_spec.yaml
 - group: agent
-  title: ''
+  title: Affinda Skill File for AI Agents
   type: AgentSkills
   url: https://docs.affinda.com/skill.md
 - group: docs
@@ -959,11 +963,11 @@ common:
   type: Login
   url: https://app.affinda.com/auth/login
 - group: start
-  title: ''
+  title: US Region Login
   type: Login
   url: https://app.us1.affinda.com/auth/login
 - group: start
-  title: ''
+  title: EU Region Login
   type: Login
   url: https://app.eu1.affinda.com/auth/login
 - group: auth
@@ -1007,27 +1011,27 @@ common:
   type: Twitter
   url: https://twitter.com/affinda_ai
 - group: build
-  title: ''
+  title: Python SDK (affinda-python)
   type: SDKs
   url: https://github.com/affinda/affinda-python
 - group: build
-  title: ''
+  title: TypeScript / JavaScript SDK (affinda-typescript)
   type: SDKs
   url: https://github.com/affinda/affinda-typescript
 - group: build
-  title: ''
+  title: NPM Package @affinda/affinda
   type: SDKs
   url: https://www.npmjs.com/package/@affinda/affinda
 - group: build
-  title: ''
+  title: PyPI Package affinda
   type: SDKs
   url: https://pypi.org/project/affinda/
 - group: build
-  title: ''
+  title: .NET NuGet Package Affinda.API
   type: SDKs
   url: https://www.nuget.org/packages/Affinda.API
 - group: build
-  title: ''
+  title: Java Maven Artifact com.affinda.api:affinda-api-client
   type: SDKs
   url: https://central.sonatype.com/artifact/com.affinda.api/affinda-api-client
 - group: other
@@ -1054,7 +1058,7 @@ common:
   type: FinOps
   url: finops/affinda-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/affinda/skills
 created: '2026-05-25T00:00:00.000Z'
@@ -1315,7 +1319,7 @@ plans:
 - name: Affinda Plans Pricing
   plan_count: 3
   slug: affinda-plans-pricing
-random_paper: 13
+random_paper: 33
 rate_limits:
 - limit_count: 2
   name: Affinda Rate Limits
@@ -1346,14 +1350,14 @@ rules:
   slug: affinda-rules
 score:
   band: strong
-  composite: 64.4
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.21
+      contribution: 0.64
       facet: regulatory
       mean: 16.6
-      score: 18.0
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1363,7 +1367,7 @@ score:
       weight: 0.1
     base: 64.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.44
+    uncapped: 64.87
   coverage:
     artifact_dirs: 42
     catalog_earned: 75.0
@@ -1371,7 +1375,7 @@ score:
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.6
+  delta: 0.5
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
@@ -1379,7 +1383,7 @@ score:
     developer_ergonomics: 72.7
     discoverability: 75.0
     operational_transparency: 54.8
-  previous_composite: 58.8
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1395,10 +1399,10 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 18.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

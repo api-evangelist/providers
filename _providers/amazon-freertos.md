@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -130,7 +134,7 @@ arazzos:
 - description: Read a FreeRTOS software configuration, update its metadata, and confirm the change.
   name: Amazon FreeRTOS Update Software Configuration
   slug: amazon-freertos-update-software-configuration-workflow
-artifact_total: 55
+artifact_total: 62
 collections:
 - collection_type: postman
   name: Amazon FreeRTOS Management API
@@ -285,7 +289,7 @@ common:
   type: ContributionGuide
   url: https://github.com/aws/amazon-freertos/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/aws/amazon-freertos/blob/main/LICENSE
 - group: agent
@@ -319,32 +323,32 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-freertos/overview
 - group: design
   href: https://artifacts.apis.io/amazon-freertos/arazzo/amazon-freertos-decommission-ota-update-workflow.yml
-  title: ''
+  title: Amazon FreeRTOS Decommission OTA Update
   type: Arazzo
   url: arazzo/amazon-freertos-decommission-ota-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-freertos/arazzo/amazon-freertos-decommission-software-configuration-workflow.yml
-  title: ''
+  title: Amazon FreeRTOS Decommission Software Configuration
   type: Arazzo
   url: arazzo/amazon-freertos-decommission-software-configuration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-freertos/arazzo/amazon-freertos-provision-software-configuration-workflow.yml
-  title: ''
+  title: Amazon FreeRTOS Provision Software Configuration
   type: Arazzo
   url: arazzo/amazon-freertos-provision-software-configuration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-freertos/arazzo/amazon-freertos-rollout-ota-update-workflow.yml
-  title: ''
+  title: Amazon FreeRTOS Roll Out OTA Update
   type: Arazzo
   url: arazzo/amazon-freertos-rollout-ota-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-freertos/arazzo/amazon-freertos-tag-software-configuration-workflow.yml
-  title: ''
+  title: Amazon FreeRTOS Tag Software Configuration
   type: Arazzo
   url: arazzo/amazon-freertos-tag-software-configuration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-freertos/arazzo/amazon-freertos-update-software-configuration-workflow.yml
-  title: ''
+  title: Amazon FreeRTOS Update Software Configuration
   type: Arazzo
   url: arazzo/amazon-freertos-update-software-configuration-workflow.yml
 - group: start
@@ -418,6 +422,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-freertos-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-freertos/terms/amazon-freertos-terms-of-service.yml
   title: ''
@@ -475,6 +483,21 @@ finops:
   slug: amazon-freertos-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-freertos.png
+integrations:
+- description: Primary cloud backend for FreeRTOS device messaging, shadow state, and job management.
+  name: AWS IoT Core
+- description: Extend cloud intelligence to FreeRTOS edge devices for local compute and ML inference.
+  name: AWS IoT Greengrass
+- description: Register, organize, monitor, and remotely manage FreeRTOS device fleets.
+  name: AWS IoT Device Management
+- description: Audit and monitor FreeRTOS device security posture for anomalies and policy violations.
+  name: AWS IoT Device Defender
+- description: Store firmware binaries for OTA update delivery to FreeRTOS devices.
+  name: Amazon S3
+- description: Manage code signing keys for secure firmware distribution.
+  name: AWS KMS
+- description: Automate FreeRTOS fleet infrastructure provisioning with infrastructure-as-code templates.
+  name: AWS CloudFormation
 json_schemas:
 - name: Device
   property_count: 5
@@ -523,7 +546,7 @@ overview: 'Amazon FreeRTOS publishes 1 API contract, indexed on the [APIs.io](ht
   The Amazon FreeRTOS catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon FreeRTOS''s developer surface includes signup flow, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 55 more developer resources.'
+  Amazon FreeRTOS''s developer surface includes signup flow, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 56 more developer resources.'
 plans:
 - name: Amazon FreeRTOS Plans Pricing
   plan_count: 3
@@ -531,7 +554,7 @@ plans:
 - name: Amazon FreeRTOS Price Estimates
   plan_count: 0
   slug: amazon-freertos-price-estimates
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Amazon FreeRTOS Rate Limits
@@ -574,14 +597,14 @@ rules:
   slug: amazon-freertos-spectral-rules
 score:
   band: exemplar
-  composite: 76.8
+  composite: 77.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: base
       contribution: 2.84
@@ -596,7 +619,7 @@ score:
       weight: 0.1
     base: 71.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.76
+    uncapped: 76.97
   coverage:
     artifact_dirs: 42
     catalog_earned: 84.0
@@ -604,7 +627,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -620,7 +643,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 77.1
+  previous_composite: 76.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -635,9 +658,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

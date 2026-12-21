@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-12-12'
+  score: 47.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -59,27 +63,89 @@ apis:
   conformant_ops: 2
   description: AIHubMix native image, video, task, and model-discovery endpoints.
   name: AIHubMix AIHubMix Unified API
+  phrasing_intents:
+  - id: createAIHubMixImage
+    intent: Generate an image with AIHubMix
+    question: How do I generate a picture from a text prompt with AIHubMix?
+  - id: listAIHubMixImages
+    intent: List AI image tasks
+    question: How do I see the image generation tasks my API key created?
+  - id: getAIHubMixImage
+    intent: Check an image generation task
+    question: Has my image generation finished yet?
+  - id: downloadAIHubMixImageResult
+    intent: Download an image result
+    question: How do I download one generated image from a task?
+  - id: createAIHubMixVideo
+    intent: Generate a video with AIHubMix
+    question: How do I generate a video from a text prompt?
+  - id: listAIHubMixVideos
+    intent: List AI video tasks
+    question: What AI video generation tasks has my key started?
+  - id: getAIHubMixVideo
+    intent: Check a video generation task
+    question: Has my video generation finished?
+  - id: downloadAIHubMixVideo
+    intent: Download a generated video
+    question: How do I download the video once it's generated?
+  phrasing_ops: 14
   slug: aihubmix-aihubmix-unified-api-api
 - baseURL: https://aihubmix.com
   baseurl_source: spec
   description: Anthropic-native endpoints (messages with Anthropic protocol).
   name: AIHubMix Anthropic Compatible API
+  phrasing_intents:
+  - id: messages_post
+    intent: Send a message and get a model reply
+    question: How do I send a chat message to Claude and get a reply?
+  phrasing_ops: 1
   slug: aihubmix-anthropic-compatible-api
 - baseURL: https://aihubmix.com
   baseurl_source: spec
   description: Google Gemini / Vertex AI endpoints.
   name: AIHubMix Google Vertex AI Compatible API
+  phrasing_intents:
+  - id: geminiGenerateContent
+    intent: Generate text with Gemini
+    question: How do I send a prompt to Gemini and get a response back?
+  phrasing_ops: 1
   slug: aihubmix-google-vertex-ai-compatible-api
 - baseURL: https://aihubmix.com
   baseurl_source: spec
   description: OpenAI-compatible endpoints (chat, completions, embeddings, images, audio, videos, moderations).
   name: AIHubMix OpenAI Compatible API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion from a conversation
+    question: How do I get a model to continue a chat conversation?
+  - id: createResponse
+    intent: Generate a model response from a prompt
+    question: Can I get a model to call my own tools or search the web?
+  - id: createCompletion
+    intent: Generate a text completion from a prompt
+    question: How do I get a model to finish a piece of text I started?
+  - id: createEmbedding
+    intent: Create an embedding vector for text
+    question: How do I turn a piece of text into a vector for similarity search?
+  - id: createImage
+    intent: Generate an image from a text prompt
+    question: How do I generate an image from a description?
+  - id: createVideo
+    intent: Generate a video from a prompt
+    question: How do I create a video from a text prompt?
+  - id: GetVideo
+    intent: Get a generated video's metadata
+    question: Has my generated video finished processing?
+  - id: DeleteVideo
+    intent: Delete a generated video
+    question: How do I permanently delete a completed video?
+  phrasing_ops: 14
   slug: aihubmix-openai-compatible-api
 artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/aihubmix/capabilities/aihubmix-capability-edges.yml
-  title: ''
+  title: AIHubMix Business Capability Map
   type: CapabilityMap
   url: capabilities/aihubmix-capability-edges.yml
 - group: agent
@@ -253,15 +319,15 @@ common:
   type: DataLicense
   url: data-license/aihubmix-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aihubmix/skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.aihubmix.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.aihubmix.com/.well-known/skills/index.json
 created: '2026-10-13'
@@ -327,10 +393,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: -0.08
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -338,25 +404,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.25
+    base: 59.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.45
+    uncapped: 58.49
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 79.3
+    contract_quality: 79.4
     developer_ergonomics: 80.7
     discoverability: 71.7
     operational_transparency: 38.1
-  previous_composite: 57.1
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -371,9 +437,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -387,7 +453,7 @@ security:
 - kind: domain-security
   name: AIHubMix Domain Security
   slug: aihubmix-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: aihubmix
 tags:
 - Company

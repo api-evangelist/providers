@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: quarter
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-12-12'
+  score: 34.6
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: 'REST API on api.nefesh.ai (FastAPI): POST /v1/ingest takes a session_id, an ISO 8601 timestamp and at least one of 35+ signal fields and returns the fused state, stress_score, confidence, suggested_ac'
@@ -111,7 +115,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/nefesh-ai
 - group: auth
-  title: ''
+  title: Regulatory position — General Wellness product; GDPR/BDSG, BIPA and HIPAA statements (no certifications; SOC 2 "in progress")
   type: Compliance
   url: https://nefesh.ai/docs/regulatory
 - group: other
@@ -119,7 +123,7 @@ common:
   type: X-Enterprise
   url: https://nefesh.ai/enterprise
 - group: start
-  title: ''
+  title: Live browser demo (rPPG + AI chat, no signup)
   type: X-Demo
   url: https://sandbox.nefesh.ai
 - group: agent
@@ -128,7 +132,7 @@ common:
   type: LLMsTxt
   url: llms/nefesh-ai-llms.txt
 - group: agent
-  title: ''
+  title: Provider-hosted llms.txt
   type: LLMsTxt
   url: https://nefesh.ai/llms.txt
 - group: other
@@ -153,7 +157,7 @@ common:
   url: well-known/nefesh-ai-security.txt
 - group: docs
   href: https://artifacts.apis.io/nefesh-ai/json-schema/nefesh-ai-hsp-1.0.schema.json
-  title: ''
+  title: Human State Protocol 1.0 (HSP) schema
   type: JSONSchema
   url: json-schema/nefesh-ai-hsp-1.0.schema.json
 - group: build
@@ -237,7 +241,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/nefesh-ai-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: RFC 9116 security.txt — Contact security@nefesh.ai, Policy https://nefesh.ai/terms
   type: Security
   url: https://nefesh.ai/.well-known/security.txt
 - group: auth
@@ -317,25 +321,25 @@ plans:
 - name: Nefesh AI Price Estimates
   plan_count: 0
   slug: nefesh-ai-price-estimates
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Nefesh AI Rate Limits
   slug: nefesh-ai-rate-limits
 score:
   band: strong
-  composite: 63.3
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 2.97
       facet: regulatory
       mean: 12.1
-      score: 33.3
+      score: 31.9
       weight: 0.15
     base: 60.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.26
+    uncapped: 63.05
   coverage:
     artifact_dirs: 33
     catalog_earned: 72.4
@@ -343,7 +347,7 @@ score:
     catalog_gap: 42.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -0.2
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
@@ -351,7 +355,7 @@ score:
     developer_ergonomics: 65.1
     discoverability: 90.0
     operational_transparency: 50.0
-  previous_composite: 63.1
+  previous_composite: 63.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -360,9 +364,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

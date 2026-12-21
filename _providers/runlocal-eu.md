@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Runlocal provides a tunneling service; the API is documented in the Getting Started page but no machine‑readable spec is published.
@@ -209,14 +213,14 @@ rules:
   slug: runlocal-eu-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 30.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.38
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 17.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -226,7 +230,7 @@ score:
       weight: 0.1
     base: 29.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.47
+    uncapped: 30.32
   coverage:
     artifact_dirs: 27
     catalog_earned: 58.8
@@ -247,7 +251,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 30.7
+  previous_composite: 30.5
   provenance:
     conformance: derived
     mcp: derived
@@ -257,9 +261,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

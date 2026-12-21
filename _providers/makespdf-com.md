@@ -13,35 +13,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
+    agentic_commerce: self
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-21'
+  score: 53.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -77,7 +85,7 @@ apis:
   description: The x402 API from makespdf-com — 2 operation(s) for x402.
   name: makespdf-com X402 API
   slug: makespdf-com-x402-api
-artifact_total: 18
+artifact_total: 19
 common:
 - group: agent
   href: https://artifacts.apis.io/makespdf-com/agentic-access/makespdf-com-agentic-access.yml
@@ -239,8 +247,20 @@ common:
   title: ''
   type: DataLicense
   url: data-license/makespdf-com-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makespdf/makespdf-cursor-plugin
 created: '2026-10-30'
 description: MakesPDF.com provides a simple API to convert HTML, URLs, or raw content into PDF documents. The service offers customizable options such as page size, margins, headers, footers, and supports authentication via API keys. It is designed for developers needing reliable PDF generation in web applications, automation scripts, or server-side processes. The platform emphasizes ease of integration, fast processing, and high-quality output, making it suitable for invoicing, reporting, and document archiving.
+finops:
+- has_sources: true
+  method: derived
+  name: makespdf-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: makespdf-com-finops
+  template: true
 image: https://makespdf.com/og-image.png
 json_schemas:
 - name: ArtifactList
@@ -268,18 +288,18 @@ modified: '2026-10-30'
 name: makespdf-com
 nav: Providers
 network: true
-overview: 'makespdf-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Public API, Render API, and 2 more. Tagged areas include Company, PDF, Conversion, and Developers.
+overview: 'makespdf-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Artifacts API, Public API, Render API, and 2 more. Tagged areas include Company, PDF, Conversion, and Developers.
 
 
   The makespdf-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  makespdf-com''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 28 more developer resources.'
+  makespdf-com''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 29 more developer resources.'
 plans:
 - name: makespdf-com Plans Pricing
   plan_count: 4
   slug: makespdf-com-plans-pricing
-random_paper: 3
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -294,15 +314,15 @@ rules:
     warn: 0
   slug: makespdf-com-rules
 score:
-  band: developing
-  composite: 53.0
+  band: strong
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -310,25 +330,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.46
+    base: 53.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.05
+    uncapped: 54.97
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.3
   facets:
     access_clarity: 66.0
     contract_governance: 19.7
-    contract_quality: 64.7
-    developer_ergonomics: 51.8
+    contract_quality: 72.4
+    developer_ergonomics: 50.6
     discoverability: 75.0
     operational_transparency: 14.3
-  previous_composite: 52.3
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -344,9 +364,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

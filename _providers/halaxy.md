@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -337,7 +341,7 @@ artifact_total: 80
 common:
 - group: other
   href: https://artifacts.apis.io/halaxy/capabilities/halaxy-capability-edges.yml
-  title: ''
+  title: Halaxy Business Capability Map
   type: CapabilityMap
   url: capabilities/halaxy-capability-edges.yml
 - group: agent
@@ -735,7 +739,7 @@ plans:
 - name: Halaxy Plans Pricing
   plan_count: 4
   slug: halaxy-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Halaxy Rate Limits
@@ -760,14 +764,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 66.5
+  composite: 67.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.4
+      contribution: 5.4
       facet: regulatory
       mean: 12.1
-      score: 41.4
+      score: 48.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -775,9 +779,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.78
+    base: 63.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.47
+    uncapped: 67.75
   coverage:
     artifact_dirs: 43
     catalog_earned: 82.8
@@ -785,11 +789,11 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 1.2
   facets:
     access_clarity: 91.5
     contract_governance: 35.6
-    contract_quality: 71.1
+    contract_quality: 72.2
     developer_ergonomics: 33.1
     discoverability: 83.9
     operational_transparency: 57.1
@@ -799,7 +803,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.2
+  previous_composite: 66.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -815,9 +819,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 41.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 48.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

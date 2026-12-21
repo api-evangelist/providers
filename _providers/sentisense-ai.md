@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API providing stock prices, news sentiment, institutional flows, and AI-powered market analysis.
@@ -62,7 +66,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/sentisense-ai/capabilities/sentisense-ai-capability-edges.yml
-  title: ''
+  title: sentisense-ai Business Capability Map
   type: CapabilityMap
   url: capabilities/sentisense-ai-capability-edges.yml
 - group: commercial
@@ -200,11 +204,11 @@ common:
   type: DataLicense
   url: data-license/sentisense-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://sentisense.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://sentisense.ai/.well-known/skills/index.json
 coverage:
@@ -258,7 +262,7 @@ plans:
 - name: sentisense-ai Plans Pricing
   plan_count: 2
   slug: sentisense-ai-plans-pricing
-random_paper: 20
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -274,18 +278,18 @@ rules:
   slug: sentisense-ai-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 41.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     base: 40.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.01
+    uncapped: 41.17
   coverage:
     artifact_dirs: 27
     catalog_earned: 65.0
@@ -293,7 +297,7 @@ score:
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 19.7
@@ -307,7 +311,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.2
+  previous_composite: 41.0
   provenance:
     conformance: derived
     contracts:
@@ -322,9 +326,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

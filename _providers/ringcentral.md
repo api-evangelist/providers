@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-12-12'
+  score: 47.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 245
   human_in_the_loop: 45
@@ -59,7 +63,7 @@ agentic_access:
   operation_count: 487
   slug: ringcentral-agentic-access
   summary_line: 487 operations · 245 acting · 45 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - description: The RingCentral Team Messaging API enables developers to build chatbots, send notifications, and create add-ins within RingCentral Team Messaging (formerly Glip). It supports posting messages, managin
   name: RingCentral Team Messaging API
@@ -1753,6 +1757,66 @@ apis:
     question: What are the details of one session in a webinar?
   phrasing_ops: 11
   slug: ringcentral-webinars-and-sessions-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The AI Conversation Expert API from RingCentral, for ai conversation expert.
+  name: RingCentral AI Conversation Expert API
+  slug: ringcentral-ai-conversation-expert-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The Call Flip API from RingCentral, for call flip.
+  name: RingCentral Call Flip API
+  slug: ringcentral-call-flip-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The Cost Centers API from RingCentral, for cost centers.
+  name: RingCentral Cost Centers API
+  slug: ringcentral-cost-centers-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The Forwarding Targets API from RingCentral, for forwarding targets.
+  name: RingCentral Forwarding Targets API
+  slug: ringcentral-forwarding-targets-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The Interaction Rules API from RingCentral, for interaction rules.
+  name: RingCentral Interaction Rules API
+  slug: ringcentral-interaction-rules-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The Message Threads API from RingCentral, for message threads.
+  name: RingCentral Message Threads API
+  slug: ringcentral-message-threads-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The MS Teams Direct Routing API from RingCentral, for ms teams direct routing.
+  name: RingCentral MS Teams Direct Routing API
+  slug: ringcentral-ms-teams-direct-routing-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The OAuth and OIDC API from RingCentral, for oauth and oidc.
+  name: RingCentral OAuth and OIDC API
+  slug: ringcentral-oauth-and-oidc-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The SMS Brands/Campaigns API from RingCentral, for sms brands/campaigns.
+  name: RingCentral SMS Brands/Campaigns API
+  slug: ringcentral-sms-brands-campaigns-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The SMS Consents API from RingCentral, for sms consents.
+  name: RingCentral SMS Consents API
+  slug: ringcentral-sms-consents-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The State-based Rules API from RingCentral, for state-based rules.
+  name: RingCentral State-based Rules API
+  slug: ringcentral-state-based-rules-api
+- baseURL: https://platform.ringcentral.com
+  baseurl_source: declared
+  description: The States API from RingCentral, for states.
+  name: RingCentral States API
+  slug: ringcentral-states-api
 arazzos:
 - description: Send a high-volume A2P 10DLC SMS batch, poll it to completion, and aggregate delivery status counts.
   name: RingCentral Send an A2P SMS Batch and Reconcile Statuses
@@ -1799,7 +1863,7 @@ arazzos:
 - description: Create a webinar, add a scheduled session to it, register an attendee, and read the registrant back for their join link.
   name: RingCentral Create a Webinar, Schedule a Session, and Register an Attendee
   slug: ringcentral-webinar-registration-workflow
-artifact_total: 261
+artifact_total: 457
 asyncapis:
 - description: AsyncAPI 2.6 description of the asynchronous event surface exposed by the RingCentral Subscription API. RingCentral delivers events from the RingCentral platform to subscribers via two documented tran
   name: RingCentral Subscriptions and Event Notifications
@@ -2253,9 +2317,75 @@ collections:
   name: RingCentral Adaptive Cards Webinars and Sessions API
   slug: open-ringcentral-webinars-and-sessions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ringcentral/rules/ringcentral-vscode-openapi-linter-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ringcentral-vscode-openapi-linter-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ringcentral/rules/ringcentral-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ringcentral-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ringcentral/json-ld/ringcentral-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ringcentral-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ringcentral/vocabulary/ringcentral-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ringcentral-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ringcentral/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.ringcentral.com/
+- group: operate
+  href: https://artifacts.apis.io/ringcentral/lifecycle/ringcentral-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/ringcentral-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/ringcentral/errors/ringcentral-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ringcentral-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/ringcentral/hosts/ringcentral-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ringcentral-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ringcentral/integrations/ringcentral-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ringcentral-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ringcentral/vendors/ringcentral-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ringcentral-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.ringcentral.com
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ringcentral.com/newsroom
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.ringcentral.com/company/leadership
 - group: other
   href: https://artifacts.apis.io/ringcentral/capabilities/ringcentral-capability-edges.yml
-  title: ''
+  title: RingCentral Business Capability Map
   type: CapabilityMap
   url: capabilities/ringcentral-capability-edges.yml
 - group: auth
@@ -2308,11 +2438,6 @@ common:
   title: ''
   type: Conventions
   url: conventions/ringcentral-conventions.yml
-- group: operate
-  href: https://artifacts.apis.io/ringcentral/changelog/ringcentral-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/ringcentral-changelog.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/components/ringcentral-components.yml
   title: ''
@@ -2356,6 +2481,14 @@ common:
   title: ''
   type: Website
   url: https://www.ringcentral.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.ringcentral.com/legal/online-tos.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ringcentral.com/legal/privacy.html
 - group: start
   title: ''
   type: DeveloperPortal
@@ -2428,10 +2561,6 @@ common:
   title: ''
   type: X (Twitter)
   url: https://x.com/RingCentralDevs
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@RingCentralDevelopers
 - group: commercial
   href: https://artifacts.apis.io/ringcentral/plans/ringcentral-plans-pricing.yml
   title: ''
@@ -2447,79 +2576,83 @@ common:
   title: ''
   type: FinOps
   url: finops/ringcentral-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.ringcentral.com/apps/
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-a2p-sms-batch-workflow.yml
-  title: ''
+  title: RingCentral Send an A2P SMS Batch and Reconcile Statuses
   type: Arazzo
   url: arazzo/ringcentral-a2p-sms-batch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-call-log-recording-retrieval-workflow.yml
-  title: ''
+  title: RingCentral Sync the Call Log and Retrieve Recordings
   type: Arazzo
   url: arazzo/ringcentral-call-log-recording-retrieval-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-call-recording-intelligence-workflow.yml
-  title: ''
+  title: RingCentral Transcribe and Summarize a Call Recording
   type: Arazzo
   url: arazzo/ringcentral-call-recording-intelligence-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-extension-provisioning-workflow.yml
-  title: ''
+  title: RingCentral Provision a User Extension and Send the Welcome Email
   type: Arazzo
   url: arazzo/ringcentral-extension-provisioning-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-message-store-export-workflow.yml
-  title: ''
+  title: RingCentral Export the Message Store for Compliance
   type: Arazzo
   url: arazzo/ringcentral-message-store-export-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-presence-update-workflow.yml
-  title: ''
+  title: RingCentral Read and Update User Presence
   type: Arazzo
   url: arazzo/ringcentral-presence-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-ringout-click-to-call-workflow.yml
-  title: ''
+  title: RingCentral RingOut Click-to-Call with Status Tracking
   type: Arazzo
   url: arazzo/ringcentral-ringout-click-to-call-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-send-fax-confirm-delivery-workflow.yml
-  title: ''
+  title: RingCentral Send a Fax and Retrieve the Sent Document
   type: Arazzo
   url: arazzo/ringcentral-send-fax-confirm-delivery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-send-sms-track-delivery-workflow.yml
-  title: ''
+  title: RingCentral Send an SMS and Track Its Delivery
   type: Arazzo
   url: arazzo/ringcentral-send-sms-track-delivery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-team-messaging-post-workflow.yml
-  title: ''
+  title: RingCentral Create a Team, Add Members, and Post a Message
   type: Arazzo
   url: arazzo/ringcentral-team-messaging-post-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-team-messaging-webhook-lifecycle-workflow.yml
-  title: ''
+  title: RingCentral Team Messaging Incoming Webhook Lifecycle
   type: Arazzo
   url: arazzo/ringcentral-team-messaging-webhook-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-video-meeting-lifecycle-workflow.yml
-  title: ''
+  title: RingCentral Create a Video Bridge and Manage Its Lifecycle
   type: Arazzo
   url: arazzo/ringcentral-video-meeting-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-voicemail-triage-workflow.yml
-  title: ''
+  title: RingCentral Triage Unread Voicemail
   type: Arazzo
   url: arazzo/ringcentral-voicemail-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-webhook-subscription-lifecycle-workflow.yml
-  title: ''
+  title: RingCentral Webhook Subscription Lifecycle
   type: Arazzo
   url: arazzo/ringcentral-webhook-subscription-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ringcentral/arazzo/ringcentral-webinar-registration-workflow.yml
-  title: ''
+  title: RingCentral Create a Webinar, Schedule a Session, and Register an Attendee
   type: Arazzo
   url: arazzo/ringcentral-webinar-registration-workflow.yml
 - group: design
@@ -2527,19 +2660,19 @@ common:
   type: SpectralRules
   url: https://github.com/ringcentral/vscode-openapi-linter/blob/687a00992fd6f8e1390d58fe05607637437e5767/server/src/.spectral.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ringcentral/appconnect-connector-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ringcentral/ringex-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ringcentral/ringcentral-mcp-docs
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ringcentral/ringcentral-ace-conversation-intelligence
 created: '2026-05-08'
@@ -2553,6 +2686,549 @@ finops:
   slug: ringcentral-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ringcentral.png
+json_schemas:
+- name: AccountBusinessAddressResource
+  property_count: 5
+  slug: ringcentral-account-business-address-resource
+- name: AccountDeviceUpdate
+  property_count: 6
+  slug: ringcentral-account-device-update
+- name: AccountHistorySearchPublicRequest
+  property_count: 10
+  slug: ringcentral-account-history-search-public-request
+- name: AccountHistorySearchPublicResponse
+  property_count: 2
+  slug: ringcentral-account-history-search-public-response
+- name: AccountInfo
+  property_count: 10
+  slug: ringcentral-account-info
+- name: AdaptiveCardInfo
+  property_count: 17
+  slug: ringcentral-adaptive-card-info
+- name: AdaptiveCardRequest
+  property_count: 11
+  slug: ringcentral-adaptive-card-request
+- name: AdaptiveCardShortInfo
+  property_count: 8
+  slug: ringcentral-adaptive-card-short-info
+- name: AddBlockedAllowedPhoneNumber
+  property_count: 3
+  slug: ringcentral-add-blocked-allowed-phone-number
+- name: AddDeviceToInventoryRequest
+  property_count: 3
+  slug: ringcentral-add-device-to-inventory-request
+- name: AddressBookBulkUploadRequest
+  property_count: 1
+  slug: ringcentral-address-book-bulk-upload-request
+- name: AddressBookBulkUploadResponse
+  property_count: 6
+  slug: ringcentral-address-book-bulk-upload-response
+- name: AddressBookSync
+  property_count: 5
+  slug: ringcentral-address-book-sync
+- name: AggregationRequest
+  property_count: 4
+  slug: ringcentral-aggregation-request
+- name: AggregationResponse
+  property_count: 2
+  slug: ringcentral-aggregation-response
+- name: AnsweringRuleInfo
+  property_count: 18
+  slug: ringcentral-answering-rule-info
+- name: ApiVersionInfo
+  property_count: 4
+  slug: ringcentral-api-version-info
+- name: ApiVersionsList
+  property_count: 4
+  slug: ringcentral-api-versions-list
+- name: AuthorizeRequest
+  property_count: 15
+  slug: ringcentral-authorize-request
+- name: AutomaticLocationUpdatesTaskInfo
+  property_count: 6
+  slug: ringcentral-automatic-location-updates-task-info
+- name: BlockedAllowedPhoneNumberInfo
+  property_count: 5
+  slug: ringcentral-blocked-allowed-phone-number-info
+- name: BlockedAllowedPhoneNumbersList
+  property_count: 4
+  slug: ringcentral-blocked-allowed-phone-numbers-list
+- name: BridgeResponse
+  property_count: 8
+  slug: ringcentral-bridge-response
+- name: BulkAccountCallRecordingsResource
+  property_count: 3
+  slug: ringcentral-bulk-account-call-recordings-resource
+- name: BulkUpdateInviteesRequest
+  property_count: 3
+  slug: ringcentral-bulk-update-invitees-request
+- name: BulkUpdateInviteesResponse
+  property_count: 3
+  slug: ringcentral-bulk-update-invitees-response
+- name: CaiAsyncApiResponse
+  property_count: 1
+  slug: ringcentral-cai-async-api-response
+- name: CallLogRecord
+  property_count: 31
+  slug: ringcentral-call-log-record
+- name: CallLogResponse
+  property_count: 4
+  slug: ringcentral-call-log-response
+- name: CallLogSyncResponse
+  property_count: 3
+  slug: ringcentral-call-log-sync-response
+- name: CallMonitoringBulkAssign
+  property_count: 3
+  slug: ringcentral-call-monitoring-bulk-assign
+- name: CallMonitoringGroupMemberList
+  property_count: 4
+  slug: ringcentral-call-monitoring-group-member-list
+- name: CallMonitoringGroups
+  property_count: 4
+  slug: ringcentral-call-monitoring-groups
+- name: CallParty
+  property_count: 13
+  slug: ringcentral-call-party
+- name: CallQueueDetails
+  property_count: 9
+  slug: ringcentral-call-queue-details
+- name: CallQueueMembers
+  property_count: 4
+  slug: ringcentral-call-queue-members
+- name: CallQueueOverflowSettingsRequestResource
+  property_count: 2
+  slug: ringcentral-call-queue-overflow-settings-request-resource
+- name: CallQueues
+  property_count: 4
+  slug: ringcentral-call-queues
+- name: CallRecordingCustomGreetings
+  property_count: 1
+  slug: ringcentral-call-recording-custom-greetings
+- name: CallRecordingExtensions
+  property_count: 4
+  slug: ringcentral-call-recording-extensions
+- name: CallRecordingIds
+  property_count: 1
+  slug: ringcentral-call-recording-ids
+- name: CallRecordingSettingsResource
+  property_count: 3
+  slug: ringcentral-call-recording-settings-resource
+- name: CallerBlockingSettings
+  property_count: 4
+  slug: ringcentral-caller-blocking-settings
+- name: CallerBlockingSettingsUpdate
+  property_count: 4
+  slug: ringcentral-caller-blocking-settings-update
+- name: CloudRecordings
+  property_count: 2
+  slug: ringcentral-cloud-recordings
+- name: CommonEmergencyLocationResource
+  property_count: 11
+  slug: ringcentral-common-emergency-location-resource
+- name: CompanyAnsweringRuleInfo
+  property_count: 11
+  slug: ringcentral-company-answering-rule-info
+- name: CompanyAnsweringRuleRequest
+  property_count: 9
+  slug: ringcentral-company-answering-rule-request
+- name: CompanyBusinessHours
+  property_count: 2
+  slug: ringcentral-company-business-hours
+- name: CompanyBusinessHoursUpdateRequest
+  property_count: 1
+  slug: ringcentral-company-business-hours-update-request
+- name: ContactList
+  property_count: 5
+  slug: ringcentral-contact-list
+- name: ContactResource
+  property_count: 22
+  slug: ringcentral-contact-resource
+- name: ContractedCountryListResponse
+  property_count: 1
+  slug: ringcentral-contracted-country-list-response
+- name: CountryListDictionaryModel
+  property_count: 4
+  slug: ringcentral-country-list-dictionary-model
+- name: CreateAnsweringRuleRequest
+  property_count: 15
+  slug: ringcentral-create-answering-rule-request
+- name: CreateBridgeRequest
+  property_count: 5
+  slug: ringcentral-create-bridge-request
+- name: CreateContentRequest
+  property_count: 15
+  slug: ringcentral-create-content-request
+- name: CreateConversationRequest
+  property_count: 1
+  slug: ringcentral-create-conversation-request
+- name: CreateDataExportTaskRequest
+  property_count: 4
+  slug: ringcentral-create-data-export-task-request
+- name: CreateForwardingNumberRequest
+  property_count: 5
+  slug: ringcentral-create-forwarding-number-request
+- name: CreateMessageStoreReportRequest
+  property_count: 3
+  slug: ringcentral-create-message-store-report-request
+- name: CreateSipRegistrationRequest
+  property_count: 3
+  slug: ringcentral-create-sip-registration-request
+- name: CreateSipRegistrationResponse
+  property_count: 6
+  slug: ringcentral-create-sip-registration-response
+- name: CreateSiteRequest
+  property_count: 8
+  slug: ringcentral-create-site-request
+- name: CreateSwitchInfo
+  property_count: 6
+  slug: ringcentral-create-switch-info
+- name: CustomAnsweringRuleInfo
+  property_count: 17
+  slug: ringcentral-custom-answering-rule-info
+- name: CustomFieldCreateRequest
+  property_count: 2
+  slug: ringcentral-custom-field-create-request
+- name: CustomFieldList
+  property_count: 1
+  slug: ringcentral-custom-field-list
+- name: CustomFieldModel
+  property_count: 3
+  slug: ringcentral-custom-field-model
+- name: CustomFieldUpdateRequest
+  property_count: 1
+  slug: ringcentral-custom-field-update-request
+- name: CustomUserGreetingInfo
+  property_count: 6
+  slug: ringcentral-custom-user-greeting-info
+- name: DataExportTaskList
+  property_count: 3
+  slug: ringcentral-data-export-task-list
+- name: DataExportTask
+  property_count: 8
+  slug: ringcentral-data-export-task
+- name: DelegatorsListResult
+  property_count: 1
+  slug: ringcentral-delegators-list-result
+- name: DeleteDeviceFromInventoryResponse
+  property_count: 1
+  slug: ringcentral-delete-device-from-inventory-response
+- name: DeleteForwardingNumbersRequest
+  property_count: 1
+  slug: ringcentral-delete-forwarding-numbers-request
+- name: DepartmentBulkAssignResource
+  property_count: 1
+  slug: ringcentral-department-bulk-assign-resource
+- name: DepartmentMemberList
+  property_count: 4
+  slug: ringcentral-department-member-list
+- name: DeviceResource
+  property_count: 22
+  slug: ringcentral-device-resource
+- name: DictionaryGreetingInfo
+  property_count: 10
+  slug: ringcentral-dictionary-greeting-info
+- name: DirectoryResource
+  property_count: 2
+  slug: ringcentral-directory-resource
+- name: EnrollmentStatus
+  property_count: 5
+  slug: ringcentral-enrollment-status
+- name: ExtensionBulkUpdateTaskResource
+  property_count: 6
+  slug: ringcentral-extension-bulk-update-task-resource
+- name: ExtensionCreationRequest
+  property_count: 15
+  slug: ringcentral-extension-creation-request
+- name: ExtensionCreationResponse
+  property_count: 20
+  slug: ringcentral-extension-creation-response
+- name: FaxRequestTo
+  property_count: 2
+  slug: ringcentral-fax-request-to
+- name: FaxResolutionEnum
+  property_count: 0
+  slug: ringcentral-fax-resolution-enum
+- name: FaxResponse
+  property_count: 17
+  slug: ringcentral-fax-response
+- name: FeatureList
+  property_count: 1
+  slug: ringcentral-feature-list
+- name: FederationResource
+  property_count: 6
+  slug: ringcentral-federation-resource
+- name: ForwardCallPartyResponse
+  property_count: 13
+  slug: ringcentral-forward-call-party-response
+- name: ForwardingNumberInfo
+  property_count: 9
+  slug: ringcentral-forwarding-number-info
+- name: ForwardingNumberResource
+  property_count: 7
+  slug: ringcentral-forwarding-number-resource
+- name: GetAccountInfoResponse
+  property_count: 16
+  slug: ringcentral-get-account-info-response
+- name: GetCallRecordingResponse
+  property_count: 4
+  slug: ringcentral-get-call-recording-response
+- name: GetExtensionForwardingNumberListResponse
+  property_count: 4
+  slug: ringcentral-get-extension-forwarding-number-list-response
+- name: GetExtensionListResponse
+  property_count: 4
+  slug: ringcentral-get-extension-list-response
+- name: GetMessageInfoResponse
+  property_count: 26
+  slug: ringcentral-get-message-info-response
+- name: GetMessageList
+  property_count: 4
+  slug: ringcentral-get-message-list
+- name: GetMessageSyncResponse
+  property_count: 3
+  slug: ringcentral-get-message-sync-response
+- name: GetTokenRequest
+  property_count: 8
+  slug: ringcentral-get-token-request
+- name: GetUserBusinessHoursResponse
+  property_count: 2
+  slug: ringcentral-get-user-business-hours-response
+- name: InviteeModel
+  property_count: 12
+  slug: ringcentral-invitee-model
+- name: InviteeResource
+  property_count: 13
+  slug: ringcentral-invitee-resource
+- name: IvrPrompts
+  property_count: 4
+  slug: ringcentral-ivr-prompts
+- name: IVRMenuInfo
+  property_count: 7
+  slug: ringcentral-ivrmenu-info
+- name: IVRMenuList
+  property_count: 2
+  slug: ringcentral-ivrmenu-list
+- name: ListEnrolledSpeakers
+  property_count: 2
+  slug: ringcentral-list-enrolled-speakers
+- name: ListFaxCoverPagesResponse
+  property_count: 4
+  slug: ringcentral-list-fax-cover-pages-response
+- name: MeetingPage
+  property_count: 2
+  slug: ringcentral-meeting-page
+- name: Meeting
+  property_count: 16
+  slug: ringcentral-meeting
+- name: MessageBatchCreateRequest
+  property_count: 3
+  slug: ringcentral-message-batch-create-request
+- name: MessageBatchResponse
+  property_count: 9
+  slug: ringcentral-message-batch-response
+- name: MessageDetailsResponse
+  property_count: 12
+  slug: ringcentral-message-details-response
+- name: MessageStatusesResponse
+  property_count: 5
+  slug: ringcentral-message-statuses-response
+- name: MessageStoreConfiguration
+  property_count: 1
+  slug: ringcentral-message-store-configuration
+- name: MessageStoreReportArchive
+  property_count: 1
+  slug: ringcentral-message-store-report-archive
+- name: MessageStoreReport
+  property_count: 10
+  slug: ringcentral-message-store-report
+- name: ModifyAccountBusinessAddressRequest
+  property_count: 4
+  slug: ringcentral-modify-account-business-address-request
+- name: OptOutBulkAssignRequest
+  property_count: 3
+  slug: ringcentral-opt-out-bulk-assign-request
+- name: OptOutBulkAssignResponse
+  property_count: 2
+  slug: ringcentral-opt-out-bulk-assign-response
+- name: ParticipantListResource
+  property_count: 2
+  slug: ringcentral-participant-list-resource
+- name: ParticipantReducedModel
+  property_count: 8
+  slug: ringcentral-participant-reduced-model
+- name: PartySuperviseRequest
+  property_count: 5
+  slug: ringcentral-party-supervise-request
+- name: PatchMessageRequest
+  property_count: 2
+  slug: ringcentral-patch-message-request
+- name: PersonalContactRequest
+  property_count: 28
+  slug: ringcentral-personal-contact-request
+- name: PersonalContactResource
+  property_count: 31
+  slug: ringcentral-personal-contact-resource
+- name: PromptInfo
+  property_count: 5
+  slug: ringcentral-prompt-info
+- name: RecordingAdminExtendedItemModel
+  property_count: 10
+  slug: ringcentral-recording-admin-extended-item-model
+- name: RecordingAdminListResource
+  property_count: 2
+  slug: ringcentral-recording-admin-list-resource
+- name: RecordingDownloadModel
+  property_count: 3
+  slug: ringcentral-recording-download-model
+- name: RecordingItemExtendedModel
+  property_count: 10
+  slug: ringcentral-recording-item-extended-model
+- name: RecordingListResource
+  property_count: 2
+  slug: ringcentral-recording-list-resource
+- name: RemoveLineRequest
+  property_count: 1
+  slug: ringcentral-remove-line-request
+- name: RemoveLineResponse
+  property_count: 4
+  slug: ringcentral-remove-line-response
+- name: ReplyParty
+  property_count: 9
+  slug: ringcentral-reply-party
+- name: RevokeTokenRequest
+  property_count: 3
+  slug: ringcentral-revoke-token-request
+- name: SearchDirectoryEntriesRequest
+  property_count: 15
+  slug: ringcentral-search-directory-entries-request
+- name: SessionGlobalListResource
+  property_count: 2
+  slug: ringcentral-session-global-list-resource
+- name: SessionResource
+  property_count: 24
+  slug: ringcentral-session-resource
+- name: SiteInfo
+  property_count: 10
+  slug: ringcentral-site-info
+- name: SiteMembersBulkUpdate
+  property_count: 2
+  slug: ringcentral-site-members-bulk-update
+- name: SiteMembersList
+  property_count: 4
+  slug: ringcentral-site-members-list
+- name: SiteUpdateRequest
+  property_count: 7
+  slug: ringcentral-site-update-request
+- name: SitesList
+  property_count: 4
+  slug: ringcentral-sites-list
+- name: SuperviseCallSessionRequest
+  property_count: 5
+  slug: ringcentral-supervise-call-session-request
+- name: SuperviseCallSessionResponse
+  property_count: 10
+  slug: ringcentral-supervise-call-session-response
+- name: SwitchInfo
+  property_count: 8
+  slug: ringcentral-switch-info
+- name: TemplateInfo
+  property_count: 1
+  slug: ringcentral-template-info
+- name: TimelineRequest
+  property_count: 4
+  slug: ringcentral-timeline-request
+- name: TimelineResponse
+  property_count: 2
+  slug: ringcentral-timeline-response
+- name: TMChatInfo
+  property_count: 9
+  slug: ringcentral-tmchat-info
+- name: TMChatList
+  property_count: 2
+  slug: ringcentral-tmchat-list
+- name: TMChatListWithoutNavigation
+  property_count: 1
+  slug: ringcentral-tmchat-list-without-navigation
+- name: TMConversationInfo
+  property_count: 5
+  slug: ringcentral-tmconversation-info
+- name: TMConversationList
+  property_count: 2
+  slug: ringcentral-tmconversation-list
+- name: TMCreateEventRequest
+  property_count: 10
+  slug: ringcentral-tmcreate-event-request
+- name: TMCreateNoteRequest
+  property_count: 2
+  slug: ringcentral-tmcreate-note-request
+- name: TMEventInfo
+  property_count: 10
+  slug: ringcentral-tmevent-info
+- name: TMEventList
+  property_count: 2
+  slug: ringcentral-tmevent-list
+- name: TMNoteInfo
+  property_count: 11
+  slug: ringcentral-tmnote-info
+- name: TMNoteList
+  property_count: 2
+  slug: ringcentral-tmnote-list
+- name: TMNoteWithBodyInfo
+  property_count: 12
+  slug: ringcentral-tmnote-with-body-info
+- name: TMWebhookInfo
+  property_count: 7
+  slug: ringcentral-tmwebhook-info
+- name: TMWebhookList
+  property_count: 1
+  slug: ringcentral-tmwebhook-list
+- name: TokenInfo
+  property_count: 13
+  slug: ringcentral-token-info
+- name: UpdateAnsweringRuleRequest
+  property_count: 17
+  slug: ringcentral-update-answering-rule-request
+- name: UpdateBridgeRequest
+  property_count: 4
+  slug: ringcentral-update-bridge-request
+- name: UpdateForwardingNumberRequest
+  property_count: 4
+  slug: ringcentral-update-forwarding-number-request
+- name: UpdateInviteeRequest
+  property_count: 7
+  slug: ringcentral-update-invitee-request
+- name: UpdateIVRPromptRequest
+  property_count: 1
+  slug: ringcentral-update-ivrprompt-request
+- name: UpdateMessageBulkRequest
+  property_count: 0
+  slug: ringcentral-update-message-bulk-request
+- name: UpdateSwitchInfo
+  property_count: 6
+  slug: ringcentral-update-switch-info
+- name: UserBusinessHoursUpdateRequest
+  property_count: 1
+  slug: ringcentral-user-business-hours-update-request
+- name: UserBusinessHoursUpdateResponse
+  property_count: 2
+  slug: ringcentral-user-business-hours-update-response
+- name: UserTemplates
+  property_count: 4
+  slug: ringcentral-user-templates
+- name: WcsInviteeListResource
+  property_count: 2
+  slug: ringcentral-wcs-invitee-list-resource
+- name: WebinarResource
+  property_count: 7
+  slug: ringcentral-webinar-resource
+- name: WirelessPointInfo
+  property_count: 8
+  slug: ringcentral-wireless-point-info
+jsonld:
+- class_count: 120
+  name: Ringcentral Context
+  property_count: 167
+  slug: ringcentral-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at appconnect.labs.ringcentral.com over HTTP.
@@ -2562,13 +3238,13 @@ modified: '2026-06-20'
 name: RingCentral
 nav: Providers
 network: true
-overview: 'RingCentral publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 84 APIs, including Webhooks and Subscriptions API, Adaptive Cards API, API Info API, and 81 more. Tagged areas include Communications, UCaaS, Voice, Video, and Contact Center.
+overview: 'RingCentral publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 96 APIs, including Webhooks and Subscriptions API, Adaptive Cards API, API Info API, and 93 more. Tagged areas include Communications, UCaaS, Voice, Video, and Contact Center.
 
 
-  The RingCentral catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
+  The RingCentral catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  RingCentral''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, pricing, and 56 more developer resources.'
+  RingCentral''s developer surface includes support, sandbox, authentication, documentation, API reference, getting-started guide, pricing, and 71 more developer resources.'
 plans:
 - name: RingCentral Plans Pricing
   plan_count: 4
@@ -2576,7 +3252,7 @@ plans:
 - name: RingCentral Price Estimates
   plan_count: 0
   slug: ringcentral-price-estimates
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: RingCentral Rate Limits
@@ -2613,46 +3289,46 @@ scopes:
   slug: ringcentral-scopes
   summary_line: 38 scopes · authorizationCode
 score:
-  band: strong
-  composite: 60.7
+  band: exemplar
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.07
+      contribution: 1.28
       facet: regulatory
       mean: 20.4
-      score: 27.5
+      score: 28.9
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 57.57
+    base: 67.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.71
+    uncapped: 67.63
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 58.5
+    artifact_dirs: 47
+    catalog_earned: 79.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 56.5
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 6.9
   facets:
-    access_clarity: 57.4
-    contract_governance: 18.2
-    contract_quality: 59.5
-    developer_ergonomics: 72.6
-    discoverability: 55.4
-    operational_transparency: 69.0
+    access_clarity: 80.9
+    contract_governance: 22.0
+    contract_quality: 71.6
+    developer_ergonomics: 72.7
+    discoverability: 58.9
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.8
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2660,20 +3336,21 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 74
+      total: 86
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 28.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/ringcentral/ringcentral-2026-06-20T193124.png
 security:
 - kind: authentication
@@ -2683,11 +3360,21 @@ security:
 - kind: domain-security
   name: RingCentral Domain Security
   slug: ringcentral-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
   name: RingCentral Trust Center
   slug: ringcentral-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, GDPR
+skill_count: 4
+skills:
+- name: ringcentral-create-activate-list-webhooks
+  slug: ringcentral-create-activate-list-webhooks
+- name: ringcentral-get-internal-contacts
+  slug: ringcentral-get-internal-contacts
+- name: ringcentral-setup-company
+  slug: ringcentral-setup-company
+- name: ringcentral-upload-external-contacts
+  slug: ringcentral-upload-external-contacts
 slug: ringcentral
 tags:
 - Communications

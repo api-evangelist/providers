@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'Perkoon''s agent-to-agent surface: an A2A agent card served at /.well-known/agent-card.json and the legacy /.well-known/agent.json (byte-identical, 200 application/json) pointing at a JSON-RPC 2.0 endp'
@@ -199,18 +203,18 @@ rate_limits:
   slug: perkoon-com-rate-limits
 score:
   band: emerging
-  composite: 26.1
+  composite: 26.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 26.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.06
+    uncapped: 26.3
   coverage:
     artifact_dirs: 21
     catalog_earned: 50.0
@@ -231,7 +235,7 @@ score:
     countries:
     - lithuania
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 25.9
+  previous_composite: 26.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -241,9 +245,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -258,7 +262,7 @@ security:
 - kind: domain-security
   name: Perkoon Domain Security
   slug: perkoon-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: perkoon-transfer

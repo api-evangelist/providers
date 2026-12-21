@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -89,7 +93,7 @@ apis:
     question: How do I remove attributes from a single item in a domain?
   phrasing_ops: 20
   slug: amazon-simpledb-amazon-simpledb-api
-artifact_total: 154
+artifact_total: 157
 collections:
 - collection_type: postman
   name: 'Amazon SimpleDB #Action=BatchDeleteAttributes #Action=BatchDeleteAttributes #Action=BatchDeleteAttributes API'
@@ -364,6 +368,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-simpledb-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-simpledb/terms/amazon-simpledb-terms-of-service.yml
   title: ''
@@ -514,6 +522,13 @@ finops:
   slug: amazon-simpledb-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-simpledb.png
+integrations:
+- description: Store metadata for S3 objects in SimpleDB.
+  name: Amazon S3
+- description: Store instance metadata and configuration in SimpleDB.
+  name: Amazon EC2
+- description: Audit SimpleDB API calls via CloudTrail.
+  name: AWS CloudTrail
 json_schemas:
 - name: AttributeDoesNotExist
   property_count: 1
@@ -760,12 +775,12 @@ overview: 'Amazon SimpleDB publishes 1 API contract indexed on the [APIs.io](htt
   The Amazon SimpleDB catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon SimpleDB''s developer surface includes sandbox, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 42 more developer resources.'
+  Amazon SimpleDB''s developer surface includes sandbox, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 43 more developer resources.'
 plans:
 - name: Amazon SimpleDB Plans Pricing
   plan_count: 4
   slug: amazon-simpledb-plans-pricing
-random_paper: 27
+random_paper: 19
 rate_limits:
 - limit_count: 10
   name: Amazon SimpleDB Rate Limits
@@ -808,14 +823,14 @@ rules:
   slug: amazon-simpledb-spectral-rules
 score:
   band: exemplar
-  composite: 72.1
+  composite: 72.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -825,7 +840,7 @@ score:
       weight: 0.1
     base: 69.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.13
+    uncapped: 72.17
   coverage:
     artifact_dirs: 40
     catalog_earned: 93.0
@@ -833,7 +848,7 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.1
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -841,7 +856,7 @@ score:
     developer_ergonomics: 67.0
     discoverability: 85.7
     operational_transparency: 57.1
-  previous_composite: 71.0
+  previous_composite: 72.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -856,9 +871,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

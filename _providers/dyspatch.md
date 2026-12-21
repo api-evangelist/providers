@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 0
@@ -538,7 +542,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/dyspatch/capabilities/dyspatch-capability-edges.yml
-  title: ''
+  title: Dyspatch Business Capability Map
   type: CapabilityMap
   url: capabilities/dyspatch-capability-edges.yml
 - group: build
@@ -741,11 +745,11 @@ common:
   type: DataLicense
   url: data-license/dyspatch-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getdyspatch/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getdyspatch/email-campaign-brief
 created: '2026-07-17'
@@ -802,14 +806,14 @@ rules:
   slug: dyspatch-rules
 score:
   band: strong
-  composite: 61.7
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.81
+      contribution: 0.92
       facet: regulatory
       mean: 20.4
-      score: 25.8
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -817,9 +821,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 59.35
+    base: 59.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.68
+    uncapped: 61.91
   coverage:
     artifact_dirs: 40
     catalog_earned: 56.5
@@ -827,15 +831,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 63.6
+    contract_quality: 64.1
     developer_ergonomics: 65.7
     discoverability: 71.7
     operational_transparency: 50.0
-  previous_composite: 62.0
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -851,9 +855,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -867,7 +871,7 @@ security:
 - kind: domain-security
   name: Dyspatch Domain Security
   slug: dyspatch-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Dyspatch Vulnerability Disclosure
   slug: dyspatch-vulnerability-disclosure

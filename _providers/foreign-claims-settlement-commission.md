@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -70,7 +74,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/foreign-claims-settlement-commission-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: DOJ Vulnerability Disclosure Policy
   type: Security
   url: https://www.justice.gov/jmd/vulnerability-disclosure-policy
 - group: commercial
@@ -78,7 +82,7 @@ common:
   type: PrivacyPolicy
   url: https://www.justice.gov/doj/privacy-policy
 - group: commercial
-  title: ''
+  title: DOJ Legal Policies and Disclaimers
   type: TermsOfService
   url: https://www.justice.gov/legalpolicies
 - group: operate
@@ -134,21 +138,21 @@ name: Foreign Claims Settlement Commission
 nav: Providers
 network: true
 overview: Foreign Claims Settlement Commission is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Adjudication, Claims, Federal Government, International Claims, and Justice.
-random_paper: 0
+random_paper: 16
 score:
   band: minimal
-  composite: 10.3
+  composite: 10.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.13
+      contribution: 0.61
       facet: regulatory
       mean: 16.6
-      score: 17.5
+      score: 20.7
       weight: 0.15
     base: 10.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.31
+    uncapped: 10.79
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -156,7 +160,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -176,9 +180,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 17.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

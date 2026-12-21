@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 2
@@ -295,7 +299,7 @@ arazzos:
 - description: Manually set a group's desired capacity, verify it took effect, and review the scaling activity.
   name: Amazon EC2 Auto Scaling Set Desired Capacity and Verify
   slug: amazon-ec2-auto-scaling-set-desired-capacity-and-verify-workflow
-artifact_total: 1358
+artifact_total: 1364
 collections:
 - collection_type: postman
   name: 'Auto Scaling #Action=AttachInstances #Action=AttachInstances #Action=AttachInstances API'
@@ -827,7 +831,7 @@ common:
   url: https://aws.amazon.com/ec2/autoscaling/
 - group: other
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/capabilities/amazon-ec2-auto-scaling-capability-edges.yml
-  title: ''
+  title: Amazon EC2 Auto Scaling Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-ec2-auto-scaling-capability-edges.yml
 - group: agent
@@ -861,47 +865,47 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-ec2-auto-scaling/overview
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/arazzo/amazon-ec2-auto-scaling-audit-launch-configuration-usage-workflow.yml
-  title: ''
+  title: Amazon EC2 Auto Scaling Audit Launch Configuration Usage
   type: Arazzo
   url: arazzo/amazon-ec2-auto-scaling-audit-launch-configuration-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/arazzo/amazon-ec2-auto-scaling-configure-and-execute-scaling-policy-workflow.yml
-  title: ''
+  title: Amazon EC2 Auto Scaling Configure and Execute Scaling Policy
   type: Arazzo
   url: arazzo/amazon-ec2-auto-scaling-configure-and-execute-scaling-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/arazzo/amazon-ec2-auto-scaling-decommission-group-and-launch-configuration-workflow.yml
-  title: ''
+  title: Amazon EC2 Auto Scaling Decommission Group and Launch Configuration
   type: Arazzo
   url: arazzo/amazon-ec2-auto-scaling-decommission-group-and-launch-configuration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/arazzo/amazon-ec2-auto-scaling-protect-instances-from-scale-in-workflow.yml
-  title: ''
+  title: Amazon EC2 Auto Scaling Protect Instances From Scale In
   type: Arazzo
   url: arazzo/amazon-ec2-auto-scaling-protect-instances-from-scale-in-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/arazzo/amazon-ec2-auto-scaling-provision-auto-scaling-group-workflow.yml
-  title: ''
+  title: Amazon EC2 Auto Scaling Provision Auto Scaling Group
   type: Arazzo
   url: arazzo/amazon-ec2-auto-scaling-provision-auto-scaling-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/arazzo/amazon-ec2-auto-scaling-register-lifecycle-hook-and-complete-action-workflow.yml
-  title: ''
+  title: Amazon EC2 Auto Scaling Register Lifecycle Hook and Complete Action
   type: Arazzo
   url: arazzo/amazon-ec2-auto-scaling-register-lifecycle-hook-and-complete-action-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/arazzo/amazon-ec2-auto-scaling-roll-out-instance-refresh-workflow.yml
-  title: ''
+  title: Amazon EC2 Auto Scaling Roll Out Instance Refresh
   type: Arazzo
   url: arazzo/amazon-ec2-auto-scaling-roll-out-instance-refresh-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/arazzo/amazon-ec2-auto-scaling-schedule-capacity-change-workflow.yml
-  title: ''
+  title: Amazon EC2 Auto Scaling Schedule Capacity Change
   type: Arazzo
   url: arazzo/amazon-ec2-auto-scaling-schedule-capacity-change-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/arazzo/amazon-ec2-auto-scaling-set-desired-capacity-and-verify-workflow.yml
-  title: ''
+  title: Amazon EC2 Auto Scaling Set Desired Capacity and Verify
   type: Arazzo
   url: arazzo/amazon-ec2-auto-scaling-set-desired-capacity-and-verify-workflow.yml
 - group: start
@@ -986,6 +990,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-ec2-auto-scaling-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/terms/amazon-ec2-auto-scaling-terms-of-service.yml
   title: ''
@@ -2164,6 +2172,19 @@ finops:
   slug: amazon-ec2-auto-scaling-finops
   template: true
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Launches and terminates EC2 instances based on scaling policies and schedules.
+  name: Amazon EC2
+- description: Uses CloudWatch metrics and alarms to trigger dynamic scaling policies automatically.
+  name: Amazon CloudWatch
+- description: Automatically registers new instances with load balancers and deregisters terminated instances.
+  name: Elastic Load Balancing
+- description: Integrates with Systems Manager for instance configuration and patch management during lifecycle hooks.
+  name: AWS Systems Manager
+- description: Sends notifications for scaling events, instance launches, and terminations via SNS topics.
+  name: Amazon SNS
+- description: Works with Cost Explorer and Budgets to monitor and optimize spend on Auto Scaling fleets.
+  name: AWS Cost Management
 json_schemas:
 - name: AttachLoadBalancerTargetGroupsResultType
   property_count: 0
@@ -4600,12 +4621,12 @@ overview: 'Amazon EC2 Auto Scaling is listed with 12 APIs on the [APIs.io](https
   The Amazon EC2 Auto Scaling catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon EC2 Auto Scaling''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 63 more developer resources.'
+  Amazon EC2 Auto Scaling''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 64 more developer resources.'
 plans:
 - name: Amazon EC2 Auto Scaling Plans Pricing
   plan_count: 1
   slug: amazon-ec2-auto-scaling-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Amazon EC2 Auto Scaling Rate Limits
@@ -4648,14 +4669,14 @@ rules:
   slug: amazon-ec2-auto-scaling-spectral-rules
 score:
   band: exemplar
-  composite: 78.1
+  composite: 78.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -4665,7 +4686,7 @@ score:
       weight: 0.1
     base: 72.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.09
+    uncapped: 78.3
   coverage:
     artifact_dirs: 49
     catalog_earned: 80.0
@@ -4673,7 +4694,7 @@ score:
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -4686,7 +4707,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.8
+  previous_composite: 78.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4702,9 +4723,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

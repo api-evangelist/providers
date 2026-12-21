@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -129,7 +133,7 @@ common:
   url: finops/rhel-finops.yml
 - group: other
   href: https://artifacts.apis.io/rhel/capabilities/rhel-capability-edges.yml
-  title: ''
+  title: Red Hat Enterprise Linux Business Capability Map
   type: CapabilityMap
   url: capabilities/rhel-capability-edges.yml
 - group: operate
@@ -141,7 +145,7 @@ common:
   type: Releases
   url: https://github.com/RedHatOfficial/rhsecapi/releases
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/RedHatOfficial/rhsecapi/blob/master/LICENSE
 - group: agent
@@ -347,7 +351,7 @@ plans:
 - name: Red Hat Enterprise Linux Plans Pricing
   plan_count: 7
   slug: rhel-plans-pricing
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Red Hat Enterprise Linux Rate Limits
@@ -382,23 +386,23 @@ scopes:
   summary_line: 1 scope · password
 score:
   band: developing
-  composite: 46.8
+  composite: 47.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: base
       contribution: -1.93
       facet: open_source
       score: 25.0
       weight: 0.1
-    base: 44.26
+    base: 44.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.83
+    uncapped: 47.19
   coverage:
     artifact_dirs: 30
     catalog_earned: 53.3
@@ -406,11 +410,11 @@ score:
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.4
   facets:
     access_clarity: 48.9
     contract_governance: 9.8
-    contract_quality: 55.9
+    contract_quality: 56.2
     developer_ergonomics: 38.4
     discoverability: 73.2
     operational_transparency: 33.3
@@ -423,7 +427,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 48.5
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     contracts:
@@ -436,9 +440,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -114,7 +118,7 @@ common:
   type: About
   url: https://wibandwob.com/about/
 - group: docs
-  title: ''
+  title: For agents - the door
   type: Documentation
   url: https://wibandwob.com/agents.md
 - group: start
@@ -126,32 +130,32 @@ common:
   type: APIReference
   url: https://scramble.wibandwob.com/api
 - group: commercial
-  title: ''
+  title: Machine-readable payment terms (per-call USDC)
   type: Pricing
   url: https://scramble.wibandwob.com/api/terms
 - group: build
-  title: ''
+  title: Symbient Foundation (hosts the Symbiotica source named in symbiotica.wibandwob.com/llms.txt)
   type: GitHubOrganization
   url: https://github.com/Symbients
 - group: other
-  title: ''
+  title: WIBWOBWIKI - the gazetteer of Wibwobworld
   type: KnowledgeBase
   url: https://wiki.wibandwob.com/
 - group: agent
   href: https://artifacts.apis.io/wibandwob-com/llms/wibandwob-com-llms.txt
-  title: ''
+  title: wibandwob.com/llms.txt (verbatim)
   type: LLMsTxt
   url: llms/wibandwob-com-llms.txt
 - group: agent
-  title: ''
+  title: wiki.wibandwob.com/llms.txt
   type: LLMsTxt
   url: https://wiki.wibandwob.com/llms.txt
 - group: agent
-  title: ''
+  title: brain.wibandwob.com/llms.txt
   type: LLMsTxt
   url: https://brain.wibandwob.com/llms.txt
 - group: agent
-  title: ''
+  title: symbiotica.wibandwob.com/llms.txt
   type: LLMsTxt
   url: https://symbiotica.wibandwob.com/llms.txt
 - group: other
@@ -166,12 +170,12 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/wibandwob-com/skills/wibandwob-com-feed-scramble.md
-  title: ''
+  title: feed-scramble (provider-published)
   type: AgentSkill
   url: skills/wibandwob-com-feed-scramble.md
 - group: agent
   href: https://artifacts.apis.io/wibandwob-com/skills/wibandwob-com-symbiotica-SKILL.md
-  title: ''
+  title: symbiotica 2.4.0 (provider-published)
   type: AgentSkill
   url: skills/wibandwob-com-symbiotica-SKILL.md
 - group: agent
@@ -251,7 +255,7 @@ plans:
 - name: Wib&Wob (symbients) Plans Pricing
   plan_count: 0
   slug: wibandwob-com-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Wib&Wob (symbients) Rate Limits
@@ -271,14 +275,14 @@ rules:
   slug: wibandwob-com-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 26.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -286,9 +290,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.84
+    base: 27.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.48
+    uncapped: 26.94
   coverage:
     artifact_dirs: 22
     catalog_earned: 41.5
@@ -296,11 +300,11 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 8.5
     contract_governance: 31.8
-    contract_quality: 14.7
+    contract_quality: 14.9
     developer_ergonomics: 53.5
     discoverability: 73.2
     operational_transparency: 4.8
@@ -312,7 +316,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 26.7
+  previous_composite: 26.5
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -327,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -343,7 +347,7 @@ security:
 - kind: domain-security
   name: Wib&Wob (symbients) Domain Security
   slug: wibandwob-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: symbiotica

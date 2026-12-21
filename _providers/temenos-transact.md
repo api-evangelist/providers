@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -116,7 +120,7 @@ apis:
   description: Retrieve transaction history, statement details, and account activity records for all account types and arrangements.
   name: Temenos Transact Transactions API
   slug: temenos-transact-transactions-api
-artifact_total: 188
+artifact_total: 191
 collections:
 - collection_type: open
   name: Temenos Transact Core Banking Accounts API
@@ -173,7 +177,7 @@ common:
   url: finops/temenos-transact-finops.yml
 - group: other
   href: https://artifacts.apis.io/temenos-transact/capabilities/temenos-transact-capability-edges.yml
-  title: ''
+  title: Temenos Transact Business Capability Map
   type: CapabilityMap
   url: capabilities/temenos-transact-capability-edges.yml
 - group: agent
@@ -243,6 +247,10 @@ common:
   title: ''
   type: PostmanCollection
   url: https://www.postman.com/temenos-devex/temenos-essential-apis/documentation/sd6uv6m/temenos-essential-apis
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.temenos.com/partners/
 - group: other
   href: https://artifacts.apis.io/temenos-transact/privacy/temenos-transact-privacy-policy.yml
   title: ''
@@ -415,6 +423,13 @@ finops:
   slug: temenos-transact-finops
   template: false
 image: https://www.temenos.com/wp-content/uploads/2023/01/temenos-logo.svg
+integrations:
+- description: Integration with SWIFT, SEPA, ACH, and domestic clearing networks for cross-border and local payments.
+  name: Payment Networks
+- description: Integration with card issuance and processing networks for debit and credit card operations.
+  name: Card Processing
+- description: Integration with regulatory bodies for compliance reporting, AML screening, and KYC verification.
+  name: Regulatory Reporting
 json_schemas:
 - name: AccountBalancesResponse
   property_count: 0
@@ -728,12 +743,12 @@ overview: 'Temenos Transact publishes 1 API contract, indexed on the [APIs.io](h
   The Temenos Transact catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Temenos Transact''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, signup flow, support, and 15 more developer resources.'
+  Temenos Transact''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, signup flow, support, and 16 more developer resources.'
 plans:
 - name: Temenos Transact Plans Pricing
   plan_count: 1
   slug: temenos-transact-plans-pricing
-random_paper: 20
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Temenos Transact Rate Limits
@@ -764,14 +779,14 @@ rules:
   slug: temenos-transact-spectral-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.29
+      contribution: -1.09
       facet: regulatory
       mean: 20.4
-      score: 11.8
+      score: 13.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -781,7 +796,7 @@ score:
       weight: 0.1
     base: 44.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.02
+    uncapped: 42.21
   coverage:
     artifact_dirs: 25
     catalog_earned: 56.9
@@ -789,7 +804,7 @@ score:
     catalog_gap: 58.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 27.7
     contract_governance: 13.6
@@ -797,7 +812,7 @@ score:
     developer_ergonomics: 47.7
     discoverability: 64.3
     operational_transparency: 16.7
-  previous_composite: 42.2
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
     contracts:
@@ -810,9 +825,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 126
   human_in_the_loop: 1
@@ -426,7 +430,7 @@ common:
   url: security/incode-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/incode/capabilities/incode-capability-edges.yml
-  title: ''
+  title: Incode Business Capability Map
   type: CapabilityMap
   url: capabilities/incode-capability-edges.yml
 - group: company
@@ -874,7 +878,7 @@ plans:
 - name: Incode Plans Pricing
   plan_count: 2
   slug: incode-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Incode Rate Limits
@@ -894,14 +898,14 @@ rules:
   slug: incode-rules
 score:
   band: strong
-  composite: 64.7
+  composite: 64.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.42
+      contribution: 2.46
       facet: regulatory
       mean: 17.9
-      score: 34.0
+      score: 34.3
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -911,7 +915,7 @@ score:
       weight: 0.1
     base: 60.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.71
+    uncapped: 64.76
   coverage:
     artifact_dirs: 33
     catalog_earned: 67.8
@@ -919,7 +923,7 @@ score:
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 28.3
+  delta: 0.1
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
@@ -927,7 +931,7 @@ score:
     developer_ergonomics: 61.0
     discoverability: 85.7
     operational_transparency: 57.1
-  previous_composite: 36.4
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -943,10 +947,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 34.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 34.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

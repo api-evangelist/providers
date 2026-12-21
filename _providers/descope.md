@@ -22,33 +22,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: quarter
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: documented
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-12-12'
+  score: 49.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 348
   human_in_the_loop: 7
@@ -429,7 +433,7 @@ common:
   url: plans/descope-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/descope/capabilities/descope-capability-edges.yml
-  title: ''
+  title: Descope Business Capability Map
   type: CapabilityMap
   url: capabilities/descope-capability-edges.yml
 - group: other
@@ -486,11 +490,11 @@ common:
   type: Signup
   url: https://www.descope.com/sign-up
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://www.descope.com/pricing
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.descope.com/pricing
 - group: commercial
@@ -518,11 +522,11 @@ common:
   type: CaseStudies
   url: https://www.descope.com/customers
 - group: learn
-  title: ''
+  title: Learning Center
   type: Training
   url: https://www.descope.com/learn
 - group: docs
-  title: ''
+  title: Agentic Identity Hub
   type: Documentation
   url: https://www.descope.com/learn/post/agentic-identity-hub
 - group: build
@@ -530,135 +534,135 @@ common:
   type: GitHubOrganization
   url: https://github.com/descope
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://github.com/descope/node-sdk
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/descope/python-sdk
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/descope/go-sdk
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/descope/descope-java
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/descope/descope-dotnet
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/descope/descope-php
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/descope/descope-ruby-sdk
 - group: build
-  title: ''
+  title: Swift (iOS) SDK
   type: SDKs
   url: https://github.com/descope/descope-swift
 - group: build
-  title: ''
+  title: Kotlin (Android) SDK
   type: SDKs
   url: https://github.com/descope/descope-kotlin
 - group: build
-  title: ''
+  title: React Native SDK
   type: SDKs
   url: https://github.com/descope/descope-react-native
 - group: build
-  title: ''
+  title: Flutter SDK
   type: SDKs
   url: https://github.com/descope/descope-flutter
 - group: build
-  title: ''
+  title: JavaScript / React / Next.js / Vue / Angular / Web Components
   type: SDKs
   url: https://github.com/descope/descope-js
 - group: build
-  title: ''
+  title: Django Plugin
   type: SDKs
   url: https://github.com/descope/django-descope
 - group: build
-  title: ''
+  title: Passport.js Strategy
   type: SDKs
   url: https://github.com/descope/passport-descope
 - group: build
-  title: ''
+  title: WordPress Plugin
   type: Plugins
   url: https://github.com/descope/descope-wordpress
 - group: build
-  title: ''
+  title: descopecli
   type: CLI
   url: https://github.com/descope/descopecli
 - group: build
-  title: ''
+  title: Terraform Provider
   type: Tools
   url: https://github.com/descope/terraform-provider-descope
 - group: build
-  title: ''
+  title: Pulumi Provider
   type: Tools
   url: https://github.com/descope/pulumi-descope
 - group: build
-  title: ''
+  title: Auth Hosting (self-hostable Flows UI)
   type: Tools
   url: https://github.com/descope/auth-hosting
 - group: build
-  title: ''
+  title: VirtualWebAuthn (WebAuthn test tool)
   type: Tools
   url: https://github.com/descope/virtualwebauthn
 - group: build
-  title: ''
+  title: MCP Express
   type: Tools
   url: https://github.com/descope/mcp-express
 - group: build
-  title: ''
+  title: MCP Go
   type: Tools
   url: https://github.com/descope/mcp-go
 - group: build
-  title: ''
+  title: Descope MCP SDKs
   type: Tools
   url: https://github.com/descope/descope-mcp
 - group: build
-  title: ''
+  title: Descope Authentication Skills for AI Agents
   type: Tools
   url: https://github.com/descope/skills
 - group: build
-  title: ''
+  title: Descope Official AI Repository
   type: Tools
   url: https://github.com/descope/ai
 - group: build
-  title: ''
+  title: Generic Migration Tool
   type: Tools
   url: https://github.com/descope/descope-migration
 - group: build
-  title: ''
+  title: Auth0 Migration Tool
   type: Tools
   url: https://github.com/descope/descope-auth0-migration
 - group: build
-  title: ''
+  title: Amazon Cognito Migration Tool
   type: Tools
   url: https://github.com/descope/descope-cognito-migration
 - group: build
-  title: ''
+  title: Firebase Migration Tool
   type: Tools
   url: https://github.com/descope/descope-firebase-migration
 - group: build
-  title: ''
+  title: Keycloak Migration Tool
   type: Tools
   url: https://github.com/descope/descope-keycloak-migration
 - group: build
-  title: ''
+  title: Project CI/CD Template (GitHub Actions)
   type: Tools
   url: https://github.com/descope/project-cicd-template
 - group: build
-  title: ''
+  title: Project CI/CD Template (GitLab)
   type: Tools
   url: https://github.com/descope/project-gitlab-cicd-pipeline
 - group: build
-  title: ''
+  title: AWS SaaS Builder Toolkit Integration
   type: Tools
   url: https://github.com/descope/sbt-aws-descope
 - group: company
@@ -674,7 +678,7 @@ common:
   type: YouTube
   url: https://www.youtube.com/@descopeinc
 - group: operate
-  title: ''
+  title: AuthTown Community
   type: Forums
   url: https://authtown.unstructured.chat
 - group: start
@@ -706,11 +710,11 @@ common:
   type: AIPreferences
   url: ai-preferences/descope-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.descope.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://descope.com/.well-known/agent-skills/index.json
 created: '2026-05-25T00:00:00.000Z'
@@ -792,7 +796,7 @@ plans:
 - name: Descope Price Estimates
   plan_count: 0
   slug: descope-price-estimates
-random_paper: 11
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -807,25 +811,25 @@ rules:
     warn: 16
   slug: descope-rules
 score:
-  band: exemplar
-  composite: 66.9
+  band: strong
+  composite: 64.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
-      contribution: 5.96
+      contribution: 3.18
       facet: upsert
       mean: 7.06
-      score: 66.7
+      score: 38.9
       weight: 0.1
-    base: 60.41
+    base: 60.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.9
+    uncapped: 64.67
   coverage:
     artifact_dirs: 29
     catalog_earned: 56.5
@@ -833,15 +837,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -2.2
   facets:
     access_clarity: 87.2
     contract_governance: 13.6
-    contract_quality: 49.9
+    contract_quality: 50.7
     developer_ergonomics: 94.7
     discoverability: 68.3
     operational_transparency: 23.8
-  previous_composite: 65.6
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     contracts:
@@ -855,13 +859,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 66.7
+    score: 38.9
 screenshot: https://apis.io/screenshots/descope/descope-2026-06-20T175937.png
 security:
 - kind: authentication

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Sempra runs a Google Apigee API program. api.sempra.com is the Apigee runtime gateway and developer.sempra.com is an Apigee integrated developer portal (Apigee organization "sempra", site id "sempra-p
@@ -166,25 +170,25 @@ plans:
 - name: Sempra Plans Pricing
   plan_count: 0
   slug: sempra-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Sempra Rate Limits
   slug: sempra-rate-limits
 score:
   band: emerging
-  composite: 18.4
+  composite: 18.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 0.53
       facet: regulatory
       mean: 13.2
-      score: 15.6
+      score: 16.7
       weight: 0.15
     base: 18.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.41
+    uncapped: 18.58
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -192,7 +196,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -207,7 +211,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.5
+  previous_composite: 18.4
   provenance:
     conformance: first-party
   regulatory:
@@ -215,9 +219,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

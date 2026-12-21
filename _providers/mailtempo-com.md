@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -29,20 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-21'
+  score: 18.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'MailTempo API as documented publicly: 8 operations. Contract generated from the documentation by API Evangelist (2026-11-17); not the provider''s own document.'
@@ -50,6 +57,11 @@ apis:
   slug: mailtempo-com-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/mailtempo-com/capabilities/mailtempo-com-capability-edges.yml
+  title: MailTempo Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mailtempo-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/mailtempo-com/rules/mailtempo-com-rules.yml
   title: ''
@@ -135,7 +147,7 @@ overview: 'MailTempo is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   The MailTempo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 16
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -151,32 +163,34 @@ rules:
   slug: mailtempo-com-rules
 score:
   band: emerging
-  composite: 11.6
+  composite: 12.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.41
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 5.7
       weight: 0.15
-    base: 13.14
+    base: 13.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.61
+    uncapped: 12.52
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 41.2
     catalog_earned_first_party: 0.0
     catalog_gap: 73.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 16.4
-    developer_ergonomics: 9.5
-    discoverability: 45.0
+    contract_quality: 18.4
+    developer_ergonomics: 9.3
+    discoverability: 48.3
     operational_transparency: 0.0
+  previous_composite: 12.4
   provenance:
     conformance: derived
     contracts:
@@ -190,13 +204,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/mailtempo-com/mailtempo-com-2026-12-08T225816.png
 security:
 - kind: domain-security
   name: MailTempo Domain Security

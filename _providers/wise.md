@@ -19,7 +19,7 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-12-12'
+  score: 48.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 141
   human_in_the_loop: 5
@@ -976,7 +980,7 @@ apis:
   description: Webhook events are notifications sent by Wise to your server when specific actions occur. Subscribe to events using the [Webhook](/api-reference/webhook) endpoints at the application or profile level.
   name: Wise Webhook Event API
   slug: wise-webhook-event-api
-- baseURL: https://api.wise.com/v2
+- baseURL: https://api.wise.com
   baseurl_source: declared
   description: To manage certain aspects of the 3D Secure (3DS) authentication, you will need to integrate with the following APIs.
   name: Wise 3 DS API
@@ -986,11 +990,14 @@ apis:
     question: How do I tell Wise whether the cardholder accepted a 3D Secure challenge?
   phrasing_ops: 1
   slug: wise-3-ds-api
-artifact_total: 105
+artifact_total: 165
 asyncapis:
 - description: AsyncAPI 2.6 description of the Wise Platform webhook surface. Wise pushes HTTP `POST` notifications to subscriber-defined HTTPS endpoints when events occur against profiles, transfers, balances, card
   name: Wise Platform Webhooks
   slug: wise-webhooks-asyncapi
+- description: ''
+  name: Wise Webhooks
+  slug: wise-webhooks
 collections:
 - collection_type: open
   name: Wise Platform 3ds API
@@ -1134,13 +1141,161 @@ collections:
   name: Wise Platform 3ds webhook API
   slug: open-wise-webhook-api
 common:
+- group: design
+  href: https://artifacts.apis.io/wise/rules/wise-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wise-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wise/rules/wise-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wise-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wise/json-ld/wise-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/wise-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/wise/vocabulary/wise-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/wise-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/wise/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/wise/asyncapi/wise-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/wise-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/wise/asyncapi/wise-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/wise-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/wise/conventions/wise-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/wise-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/wise/security/wise-trust-center.yml
+  title: ''
+  type: Compliance
+  url: security/wise-trust-center.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://bugcrowd.com/engagements/wise
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.wise.com/guides/developer/global-versioning.md
+- group: design
+  href: https://artifacts.apis.io/wise/lifecycle/wise-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/wise-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/wise/errors/wise-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/wise-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/wise/conformance/wise-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/wise-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/wise/overlays/wise-3-ds-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/wise-3-ds-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/wise/llms/wise-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/wise-llms.txt
+- group: other
+  href: https://artifacts.apis.io/wise/a2a/wise-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/wise-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/wise/well-known/wise-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wise-security.txt
+- group: agent
+  href: https://artifacts.apis.io/wise/well-known/wise-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wise-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/wise/hosts/wise-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wise-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/wise/integrations/wise-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/wise-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/wise/vendors/wise-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wise-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://wise.com/terms-and-conditions
+- group: operate
+  title: ''
+  type: Support
+  url: https://wise.com/help/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.wise.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://wise.com/gb/legal/privacy-notices
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://wise.com/us/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://wise.com/us/press
+- group: start
+  title: ''
+  type: Login
+  url: https://wise.com/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.wise.com/api-reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.wise.com/guides/developer
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.wise-sandbox.com`
 - group: company
   title: ''
   type: Blog
   url: https://wise.com/us/blog/
 - group: other
   href: https://artifacts.apis.io/wise/capabilities/wise-capability-edges.yml
-  title: ''
+  title: Wise Business Capability Map
   type: CapabilityMap
   url: capabilities/wise-capability-edges.yml
 - group: agent
@@ -1204,10 +1359,6 @@ common:
   title: ''
   type: Documentation
   url: https://docs.wise.com/
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://api.sandbox.transferwise.tech
 - group: commercial
   href: https://artifacts.apis.io/wise/plans/wise-plans-pricing.yml
   title: ''
@@ -1243,6 +1394,174 @@ finops:
   slug: wise-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wise.png
+json_schemas:
+- name: account-requirements-response
+  property_count: 0
+  slug: wise-account-requirements-response
+- name: Activity
+  property_count: 10
+  slug: wise-activity
+- name: AddressRequest
+  property_count: 2
+  slug: wise-address-request
+- name: AddressRequirementsRequest
+  property_count: 2
+  slug: wise-address-requirements-request
+- name: AddressRequirementsResponse
+  property_count: 0
+  slug: wise-address-requirements-response
+- name: Address
+  property_count: 3
+  slug: wise-address
+- name: authorization-code-grant
+  property_count: 4
+  slug: wise-authorization-code-grant
+- name: Balance
+  property_count: 13
+  slug: wise-balance
+- name: BalanceType
+  property_count: 0
+  slug: wise-balance-type
+- name: Bank Account Details
+  property_count: 8
+  slug: wise-bank-account-details
+- name: Batch Group
+  property_count: 7
+  slug: wise-batch-group
+- name: Business Profile
+  property_count: 21
+  slug: wise-business-profile
+- name: Card Limits
+  property_count: 4
+  slug: wise-card-limits
+- name: Card Order
+  property_count: 15
+  slug: wise-card-order
+- name: Card
+  property_count: 13
+  slug: wise-card
+- name: Card Transaction
+  property_count: 22
+  slug: wise-card-transaction
+- name: Card Transaction (V3)
+  property_count: 17
+  slug: wise-card-transaction-v3
+- name: case
+  property_count: 6
+  slug: wise-case
+- name: ChallengeResultRequest
+  property_count: 2
+  slug: wise-challenge-result-request
+- name: client-credentials-grant
+  property_count: 1
+  slug: wise-client-credentials-grant
+- name: Comparison
+  property_count: 9
+  slug: wise-comparison
+- name: Comparison (V3)
+  property_count: 9
+  slug: wise-comparison-v3
+- name: confirmations
+  property_count: 4
+  slug: wise-confirmations
+- name: Direct Debit Account
+  property_count: 4
+  slug: wise-direct-debit-account
+- name: director
+  property_count: 5
+  slug: wise-director
+- name: DisputeReason
+  property_count: 6
+  slug: wise-dispute-reason
+- name: Dispute
+  property_count: 11
+  slug: wise-dispute
+- name: HoldLimitBreach
+  property_count: 8
+  slug: wise-hold-limit-breach
+- name: KYC Review
+  property_count: 9
+  slug: wise-kyc-review
+- name: One-Time Token
+  property_count: 3
+  slug: wise-one-time-token
+- name: Originator Transfer
+  property_count: 20
+  slug: wise-originator-transfer
+- name: ott-response
+  property_count: 1
+  slug: wise-ott-response
+- name: PaymentInitiation
+  property_count: 10
+  slug: wise-payment-initiation
+- name: Payment
+  property_count: 7
+  slug: wise-payment
+- name: Permission
+  property_count: 3
+  slug: wise-permission
+- name: Phone Number
+  property_count: 5
+  slug: wise-phone-number
+- name: ProductionStatus
+  property_count: 5
+  slug: wise-production-status
+- name: Profile Limits
+  property_count: 2
+  slug: wise-profile-limits
+- name: Profile
+  property_count: 0
+  slug: wise-profile
+- name: Quote
+  property_count: 22
+  slug: wise-quote
+- name: recipient-create-request
+  property_count: 6
+  slug: wise-recipient-create-request
+- name: Recipient Account
+  property_count: 18
+  slug: wise-recipient
+- name: Recipient Account (v1)
+  property_count: 12
+  slug: wise-recipient-v1
+- name: refresh-token-grant
+  property_count: 2
+  slug: wise-refresh-token-grant
+- name: registration-code-grant
+  property_count: 4
+  slug: wise-registration-code-grant
+- name: Authorisation Rule
+  property_count: 5
+  slug: wise-rule
+- name: Subscription Request
+  property_count: 3
+  slug: wise-subscription-request
+- name: Subscription
+  property_count: 7
+  slug: wise-subscription
+- name: Test Notification
+  property_count: 2
+  slug: wise-test-notification
+- name: token-response
+  property_count: 9
+  slug: wise-token-response
+- name: Transfer Requirement
+  property_count: 2
+  slug: wise-transfer-requirement
+- name: Standard Transfer
+  property_count: 20
+  slug: wise-transfer
+- name: ubo
+  property_count: 7
+  slug: wise-ubo
+- name: User
+  property_count: 5
+  slug: wise-user
+jsonld:
+- class_count: 63
+  name: Wise Context
+  property_count: 234
+  slug: wise-context
 layout: provider
 modified: '2026-10-06'
 name: Wise
@@ -1251,15 +1570,15 @@ network: true
 overview: 'Wise publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Activity API, Address API, Balance API, and 45 more. Tagged areas include Payments, Foreign Exchange, Cross-Border, Banking, and Multi-Currency.
 
 
-  The Wise catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Wise catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Wise''s developer surface includes engineering blog, authentication, sandbox, changelog, documentation, and 16 more developer resources.'
+  Wise''s developer surface includes support, pricing, API reference, getting-started guide, engineering blog, authentication, sandbox, and 45 more developer resources.'
 plans:
 - name: Wise Plans Pricing
   plan_count: 3
   slug: wise-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Wise Rate Limits
@@ -1277,61 +1596,76 @@ rules:
     info: 0
     warn: 7
   slug: wise-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Wise API Rules
+  rule_count: 64
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 5
+    warn: 19
+  slug: wise-rules
 score:
-  band: developing
-  composite: 40.5
+  band: strong
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.34
+      contribution: 1.28
       facet: regulatory
       mean: 20.4
-      score: 18.1
+      score: 28.9
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
-    base: 36.59
+    base: 63.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.54
+    uncapped: 66.01
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 46.8
+    artifact_dirs: 43
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 25.5
   facets:
-    access_clarity: 17.0
-    contract_governance: 11.4
-    contract_quality: 60.8
-    developer_ergonomics: 23.3
-    discoverability: 73.2
-    operational_transparency: 35.7
-  previous_composite: 40.6
+    access_clarity: 59.6
+    contract_governance: 35.6
+    contract_quality: 74.3
+    developer_ergonomics: 57.6
+    discoverability: 85.7
+    operational_transparency: 64.3
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 48
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 18.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 28.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/wise/wise-2026-06-20T201536.png
 security:
 - kind: authentication
@@ -1350,6 +1684,14 @@ security:
   name: Wise Trust Center
   slug: wise-trust-center
   summary_line: SOC 1 Type 2, SOC 2 Type 2, PCI DSS, ISO 27001, GDPR
+skill_count: 3
+skills:
+- name: wise-balance-management
+  slug: wise-balance-management
+- name: wise-card-order-create
+  slug: wise-card-order-create
+- name: wise-transfer-create-and-fund
+  slug: wise-transfer-create-and-fund
 slug: wise
 tags:
 - Payments
@@ -1358,5 +1700,6 @@ tags:
 - Banking
 - Multi-Currency
 - Cross-Border Payments
+- Fintech
 website: https://wise.com/
 ---

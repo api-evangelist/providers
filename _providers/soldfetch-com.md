@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.5
-  scored_at: '2026-12-12'
+  score: 44.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -63,48 +67,103 @@ apis:
   baseurl_source: declared
   description: The Bulk Search API from soldfetch-com — 1 operation(s) for bulk search.
   name: soldfetch-com Bulk Search API
+  phrasing_intents:
+  - id: postApiBulkSearch
+    intent: Stream keyword searches over SSE
+    question: Can I stream eBay sold results for keywords over server-sent events?
+  phrasing_ops: 1
   slug: soldfetch-com-bulk-search-api
 - baseURL: https://soldfetch.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Capabilities API from soldfetch-com — 1 operation(s) for capabilities.
   name: soldfetch-com Capabilities API
+  phrasing_intents:
+  - id: getV1Capabilities
+    intent: Check the data gate and limits
+    question: Which eBay sites are currently enabled for data?
+  phrasing_ops: 1
   slug: soldfetch-com-capabilities-api
 - baseURL: https://soldfetch.com
   baseurl_source: declared
   description: The Item API from soldfetch-com — 1 operation(s) for item.
   name: soldfetch-com Item API
+  phrasing_intents:
+  - id: product
+    intent: Get details for one eBay item
+    question: What does SoldFetch return for a single eBay item?
+  phrasing_ops: 1
   slug: soldfetch-com-item-api
 - baseURL: https://soldfetch.com
   baseurl_source: declared
   description: The Public API from soldfetch-com — 1 operation(s) for public.
   name: soldfetch-com Public API
+  phrasing_intents:
+  - id: searchAlias0
+    intent: Search sold eBay listings
+    question: How do I find sold eBay listings for a keyword?
+  phrasing_ops: 1
   slug: soldfetch-com-public-api
 - baseURL: https://soldfetch.com
   baseurl_source: declared
   description: The Rapidapi API from soldfetch-com — 1 operation(s) for rapidapi.
   name: soldfetch-com Rapidapi API
+  phrasing_intents:
+  - id: searchAlias1
+    intent: Scrape sold eBay listings
+    question: How do I find sold eBay items matching a keyword?
+  phrasing_ops: 1
   slug: soldfetch-com-rapidapi-api
 - baseURL: https://soldfetch.com
   baseurl_source: declared
   description: The Requests API from soldfetch-com — 1 operation(s) for requests.
   name: soldfetch-com Requests API
+  phrasing_intents:
+  - id: getRequests
+    intent: List my eBay request history
+    question: What eBay requests have I sent recently?
+  phrasing_ops: 1
   slug: soldfetch-com-requests-api
 - baseURL: https://soldfetch.com
   baseurl_source: declared
   description: The Scrape API from soldfetch-com — 6 operation(s) for scrape.
   name: soldfetch-com Scrape API
+  phrasing_intents:
+  - id: search
+    intent: Search sold eBay listings by keyword
+    question: How do I find sold listings for a keyword on eBay?
+  - id: category
+    intent: Search sold listings in a category
+    question: Can I scrape sold listings from a specific eBay category?
+  - id: postV1ScrapeMax
+    intent: Start a bounded eBay sold listing search job
+    question: How do I kick off a large eBay sold listing search that pages through many results?
+  - id: getV1ScrapeMaxResultsByJobId
+    intent: Check a sold listing search job's status and results
+    question: Has my eBay sold listing search job finished yet?
+  - id: deleteV1ScrapeMaxByJobId
+    intent: Cancel a sold listing search job
+    question: Can I stop an eBay sold listing search job I started?
+  - id: getV1ScrapeMaxByJobIdDownloadCsv
+    intent: Download a sold listing search job as CSV
+    question: How do I export the results of an eBay sold listing search as a CSV?
+  phrasing_ops: 6
   slug: soldfetch-com-scrape-api
 - baseURL: https://soldfetch.com
   baseurl_source: declared
   description: The Usage API from soldfetch-com — 1 operation(s) for usage.
   name: soldfetch-com Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Check my plan and quota
+    question: How many usage requests do I have left on my plan?
+  phrasing_ops: 1
   slug: soldfetch-com-usage-api
 artifact_total: 17
 common:
 - group: other
   href: https://artifacts.apis.io/soldfetch-com/capabilities/soldfetch-com-capability-edges.yml
-  title: ''
+  title: soldfetch-com Business Capability Map
   type: CapabilityMap
   url: capabilities/soldfetch-com-capability-edges.yml
 - group: agent
@@ -254,11 +313,11 @@ common:
   type: DataLicense
   url: data-license/soldfetch-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.soldfetch.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.soldfetch.com/.well-known/skills/index.json
 created: '2026-10-31'
@@ -292,7 +351,7 @@ plans:
 - name: soldfetch-com Plans Pricing
   plan_count: 4
   slug: soldfetch-com-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 4
   name: soldfetch-com Rate Limits
@@ -312,14 +371,14 @@ rules:
   slug: soldfetch-com-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -329,15 +388,15 @@ score:
       weight: 0.1
     base: 51.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.2
+    uncapped: 51.38
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.2
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
@@ -351,7 +410,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.9
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -367,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

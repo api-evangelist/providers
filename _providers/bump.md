@@ -27,63 +27,72 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
-- group: operate
-  title: ''
-  type: IssueTracker
-  url: https://github.com/bumptech/bump-api-ios/issues
-- group: company
-  title: ''
-  type: Website
-  url: http://bu.mp/
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/bumptech
-- group: build
-  href: https://artifacts.apis.io/bump/packages/bump-packages.yml
-  title: ''
-  type: Packages
-  url: packages/bump-packages.yml
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/bumptech/bump-api-ios
-- group: build
-  title: ''
-  type: SourceCode
-  url: https://github.com/bumptech/bump-api-android
-- group: design
-  href: https://artifacts.apis.io/bump/lifecycle/bump-lifecycle.yml
-  title: ''
-  type: Lifecycle
-  url: lifecycle/bump-lifecycle.yml
 - group: auth
   href: https://artifacts.apis.io/bump/security/bump-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/bump-domain-security.yml
+- group: operate
+  title: ''
+  type: IssueTracker
+  url: https://github.com/bumptech/bump-api-ios/issues
+- group: company
+  title: Bump (shutdown notice)
+  type: Website
+  url: http://bu.mp/
+- group: build
+  title: Bump Technologies on GitHub
+  type: GitHubOrganization
+  url: https://github.com/bumptech
+- group: build
+  href: https://artifacts.apis.io/bump/packages/bump-packages.yml
+  title: Bump SDKs (archived)
+  type: Packages
+  url: packages/bump-packages.yml
+- group: build
+  title: Bump API iOS SDK (archived)
+  type: SourceCode
+  url: https://github.com/bumptech/bump-api-ios
+- group: build
+  title: Bump API Android SDK (archived)
+  type: SourceCode
+  url: https://github.com/bumptech/bump-api-android
+- group: design
+  href: https://artifacts.apis.io/bump/lifecycle/bump-lifecycle.yml
+  title: Bump lifecycle and shutdown record
+  type: Lifecycle
+  url: lifecycle/bump-lifecycle.yml
+- group: auth
+  href: https://artifacts.apis.io/bump/security/bump-domain-security.yml
+  title: Bump domain security probe
+  type: DomainSecurity
+  url: security/bump-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/bump/llms/bump-llms.txt
-  title: ''
+  title: Bump llms.txt
   type: LLMsTxt
   url: llms/bump-llms.txt
 created: '2026-07-17'
@@ -95,7 +104,7 @@ name: Bump
 nav: Providers
 network: true
 overview: Bump is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mobile, File Sharing, Data Transfer, and Proximity.
-random_paper: 16
+random_paper: 36
 score:
   band: minimal
   composite: 0.0
@@ -122,9 +131,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

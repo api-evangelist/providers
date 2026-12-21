@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-12-12'
+  score: 44.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 452
   human_in_the_loop: 13
@@ -1744,7 +1748,7 @@ common:
   url: https://www.coveo.com/en/pricing
 - group: other
   href: https://artifacts.apis.io/coveo/capabilities/coveo-capability-edges.yml
-  title: ''
+  title: Coveo Business Capability Map
   type: CapabilityMap
   url: capabilities/coveo-capability-edges.yml
 - group: build
@@ -1812,92 +1816,96 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/coveo
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.coveo.com/en/integrations
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://www.coveo.com/blog/conversational-analytics/
 - group: build
-  title: ''
+  title: platform-client (JavaScript)
   type: SDKs
   url: https://github.com/coveo/platform-client
 - group: build
-  title: ''
+  title: push-api-client (JavaScript)
   type: SDKs
   url: https://github.com/coveo/push-api-client.js
 - group: build
-  title: ''
+  title: push-api-client (Java)
   type: SDKs
   url: https://github.com/coveo/push-api-client.java
 - group: build
-  title: ''
+  title: push-api-client (Python)
   type: SDKs
   url: https://github.com/coveo/push-api-client.py
 - group: build
-  title: ''
+  title: coveo.analytics.js
   type: SDKs
   url: https://github.com/coveo/coveo.analytics.js
 - group: build
-  title: ''
+  title: Coveo CLI
   type: CLI
   url: https://github.com/coveo/cli
 - group: build
-  title: ''
+  title: Coveo Atomic / Headless (ui-kit)
   type: Tools
   url: https://github.com/coveo/ui-kit
 - group: build
-  title: ''
+  title: Coveo Search UI Framework
   type: Tools
   url: https://github.com/coveo/search-ui
 - group: build
-  title: ''
+  title: Plasma (React components)
   type: Tools
   url: https://github.com/coveo/plasma
 - group: build
-  title: ''
+  title: Coveo SAP Commerce Connector
   type: Tools
   url: https://github.com/coveo/coveo-sap-commerce-connector
 - group: company
-  title: ''
+  title: source.coveo.com
   type: DeveloperBlog
   url: https://source.coveo.com/
 - group: commercial
   href: https://artifacts.apis.io/coveo/plans/coveo-plans-pricing.yml
-  title: ''
+  title: Plans Pricing
   type: Plans
   url: plans/coveo-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/coveo/rate-limits/coveo-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/coveo-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/coveo/finops/coveo-finops.yml
-  title: ''
+  title: FinOps
   type: FinOps
   url: finops/coveo-finops.yml
 - group: design
   href: https://artifacts.apis.io/coveo/rules/coveo-spectral-rules.yml
-  title: ''
+  title: Spectral Rules
   type: SpectralRules
   url: rules/coveo-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/coveo/vocabulary/coveo-vocabulary.yaml
-  title: ''
+  title: Vocabulary
   type: Vocabulary
   url: vocabulary/coveo-vocabulary.yaml
 - group: design
   href: https://artifacts.apis.io/coveo/json-ld/coveo-analytics-context.jsonld
-  title: ''
+  title: JSON-LD Context
   type: JSONLD
   url: json-ld/coveo-analytics-context.jsonld
 - group: design
   href: https://artifacts.apis.io/coveo/json-ld/coveo-commerce-context.jsonld
-  title: ''
+  title: JSON-LD Context
   type: JSONLD
   url: json-ld/coveo-commerce-context.jsonld
 - group: design
   href: https://artifacts.apis.io/coveo/json-ld/coveo-context.jsonld
-  title: ''
+  title: JSON-LD Context
   type: JSONLD
   url: json-ld/coveo-context.jsonld
 - group: agent
@@ -2068,12 +2076,12 @@ overview: 'Coveo publishes 31 API contracts, indexed on the [APIs.io](https://ap
   The Coveo catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Coveo''s developer surface includes engineering blog, pricing, authentication, documentation, GitHub presence, support, CLI, and 34 more developer resources.'
+  Coveo''s developer surface includes engineering blog, pricing, authentication, documentation, GitHub presence, support, CLI, and 35 more developer resources.'
 plans:
 - name: Coveo Plans Pricing
   plan_count: 0
   slug: coveo-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Coveo Rate Limits
@@ -2109,14 +2117,14 @@ scopes:
   summary_line: 1 scope · authorizationCode/implicit
 score:
   band: developing
-  composite: 53.5
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.78
+      contribution: 3.14
       facet: regulatory
       mean: 15.1
-      score: 33.6
+      score: 36.0
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -2124,9 +2132,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 46.43
+    base: 46.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.5
+    uncapped: 53.91
   coverage:
     artifact_dirs: 30
     catalog_earned: 72.0
@@ -2134,11 +2142,11 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.4
   facets:
     access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 70.0
+    contract_quality: 70.2
     developer_ergonomics: 54.7
     discoverability: 76.7
     operational_transparency: 21.4
@@ -2155,7 +2163,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.3
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     contracts:
@@ -2168,9 +2176,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

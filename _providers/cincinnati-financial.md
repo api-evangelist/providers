@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -220,25 +224,25 @@ press:
 - date: ''
   title: News Releases
   url: https://investors.cinfin.com/2026-01-30-Cincinnati-Financial-Corporation-Increases-Regular-Quarterly-Cash-Dividend
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: Cincinnati Financial Rate Limits
   slug: cincinnati-financial-rate-limits
 score:
   band: emerging
-  composite: 16.8
+  composite: 17.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.13
+      contribution: 0.76
       facet: regulatory
       mean: 16.6
-      score: 17.5
+      score: 21.7
       weight: 0.15
     base: 16.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.75
+    uncapped: 17.38
   coverage:
     artifact_dirs: 22
     catalog_earned: 27.0
@@ -254,7 +258,7 @@ score:
     developer_ergonomics: 10.9
     discoverability: 55.4
     operational_transparency: 9.5
-  previous_composite: 16.2
+  previous_composite: 16.8
   provenance:
     conformance: unknown
     mcp: unknown
@@ -264,9 +268,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 17.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

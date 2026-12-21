@@ -18,33 +18,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: negotiable
     cli: full
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 76.1
-  scored_at: '2026-12-12'
+  score: 64.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 256
   human_in_the_loop: 13
@@ -1137,7 +1141,7 @@ common:
   url: plans/sinch-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/sinch/capabilities/sinch-capability-edges.yml
-  title: ''
+  title: Sinch Business Capability Map
   type: CapabilityMap
   url: capabilities/sinch-capability-edges.yml
 - group: build
@@ -1170,7 +1174,7 @@ common:
   type: OAuthScopes
   url: scopes/sinch-scopes.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sinch/skills
 - group: company
@@ -1221,6 +1225,10 @@ common:
   title: ''
   type: Signup
   url: https://dashboard.sinch.com/signup
+- group: build
+  title: ''
+  type: Integrations
+  url: https://sinch.com/integrations/
 - group: operate
   title: ''
   type: HelpCenter
@@ -1260,7 +1268,7 @@ common:
   type: Attestations
   url: compliance/sinch-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sinch/sinch-plugins
 created: '2025-01-01'
@@ -1876,12 +1884,12 @@ overview: 'Sinch publishes 25 API contracts indexed on the [APIs.io](https://api
   The Sinch catalog on APIs.io includes 5 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Sinch''s developer surface includes CLI, changelog, authentication, documentation, pricing, engineering blog, support, and 54 more developer resources.'
+  Sinch''s developer surface includes CLI, changelog, authentication, documentation, pricing, engineering blog, support, and 55 more developer resources.'
 plans:
 - name: Sinch Plans Pricing
   plan_count: 0
   slug: sinch-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Sinch Rate Limits
@@ -1927,25 +1935,25 @@ scopes:
   slug: sinch-scopes
   summary_line: 3 scopes · clientCredentials
 score:
-  band: exemplar
-  composite: 70.0
+  band: strong
+  composite: 66.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.68
+      contribution: 1.88
       facet: regulatory
       mean: 20.4
-      score: 38.3
+      score: 32.9
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
-    base: 64.1
+    base: 64.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.97
+    uncapped: 66.43
   coverage:
     artifact_dirs: 48
     catalog_earned: 61.8
@@ -1953,11 +1961,11 @@ score:
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: -3.6
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 68.5
+    contract_quality: 68.7
     developer_ergonomics: 80.2
     discoverability: 81.7
     operational_transparency: 76.2
@@ -1966,7 +1974,7 @@ score:
     countries:
     - sweden
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.8
+  previous_composite: 70.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1982,13 +1990,13 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 38.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/sinch/sinch-2026-06-20T193947.png
 security:
 - kind: authentication

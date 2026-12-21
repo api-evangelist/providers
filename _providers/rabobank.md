@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: PSD2-compliant Account Information Service. Returns account lists, balances, and transaction history for Rabobank payment accounts after the account-holder grants explicit consent. Aligned with the Be
@@ -91,6 +95,14 @@ common:
   title: ''
   type: Standards
   url: https://www.berlin-group.org/nextgenpsd2-downloads
+coverage:
+  checked: '2026-12-19'
+  detail: Access to OpenAPI specifications is blocked by 403 Forbidden, requiring authentication.
+  evidence:
+  - status: 403
+    url: https://api.rabobank.nl/openapi/sandbox/payments/account-information/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-05-05'
 description: Rabobank is a Dutch multinational banking and financial services company organized as a cooperative with a strong focus on the food and agriculture sector. It serves retail, business, corporate, and wholesale customers in the Netherlands and operates a global Food & Agribusiness practice through Rabobank Wholesale & Rural and the Rabobank Group internationally. Rabobank publishes a developer portal at docs.developer.rabobank.com (legacy URL developer.rabobank.nl redirects there) exposing PSD2-mandated open banking APIs (Account Information, Payment Initiation, Funds Confirmation) as well as Premium / Beyond-PSD2 commercial APIs for corporate cash management and notifications, with sandbox endpoints for development and a regulated production tier under PSD2 Strong Customer Authentication. Underlying schemes are aligned with the Berlin Group NextGenPSD2 XS2A Framework.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rabobank.png
@@ -100,21 +112,21 @@ name: Rabobank
 nav: Providers
 network: true
 overview: Rabobank is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Banks, Banking, Open Banking, and PSD2.
-random_paper: 20
+random_paper: 32
 score:
   band: minimal
-  composite: 6.6
+  composite: 7.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -3.06
+      contribution: -2.52
       facet: regulatory
       mean: 20.4
-      score: 0.0
+      score: 3.6
       weight: 0.15
     base: 9.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.56
+    uncapped: 7.1
   coverage:
     artifact_dirs: 5
     catalog_earned: 40.0
@@ -122,7 +134,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -145,9 +157,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

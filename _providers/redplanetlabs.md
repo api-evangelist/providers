@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: In-cluster HTTP+JSON RPC surface exposed by Rama Supervisors (default port 2000) for appending to depots, querying PStates by navigation path, and invoking query topologies. POST-only; no application-
@@ -176,21 +180,21 @@ overview: 'Redplanetlabs is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   Redplanetlabs'' developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, CLI, authentication, and 17 more developer resources.'
-random_paper: 5
+random_paper: 17
 score:
   band: emerging
-  composite: 24.2
+  composite: 24.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 24.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.18
+    uncapped: 24.42
   coverage:
     artifact_dirs: 18
     catalog_earned: 32.0
@@ -206,7 +210,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 64.3
     operational_transparency: 19.0
-  previous_composite: 24.0
+  previous_composite: 24.2
   provenance:
     conformance: derived
     mcp: derived
@@ -216,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -1,17 +1,4 @@
 ---
-access_model:
-  confidence: high
-  label: Free
-  onboarding: unknown
-  pricing: free
-  public: false
-  source:
-  - plans
-  - authentication
-  - rate-limits
-  - security
-  trial: false
-  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -31,22 +18,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.4
-  scored_at: '2026-12-12'
+  score: 61.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -69,41 +60,11 @@ apis:
 - description: Remote, read-only Model Context Protocol server exposing the same perfume answers as the Scento Perfume API as tools, with no authentication. Server card published at /.well-known/mcp.json.
   name: Scento Perfume MCP Server
   slug: scento-perfume-mcp-server
-- baseURL: https://www.scento.com/api/compendium/v1
-  baseurl_source: declared
-  description: The Contrast API from Scento Perfume API, for contrast.
-  name: Scento Perfume API Contrast API
-  slug: scento-contrast-api
-- baseURL: https://www.scento.com
-  baseurl_source: declared
-  description: 'Perfume and fragrance API route: get a perfume''s notes and profile. Same answer as the MCP tool `perfume-portrait`.'
-  name: Scento Perfume API Get a perfume's notes and profile API
-  slug: scento-get-a-perfume-s-notes-and-profile-api
-- baseURL: https://www.scento.com/api/compendium/v1
-  baseurl_source: declared
-  description: The Perfume portrait API from Scento Perfume API, for perfume portrait.
-  name: Scento Perfume API Perfume portrait API
-  slug: scento-perfume-portrait-api
-- baseURL: https://www.scento.com/api/compendium/v1
-  baseurl_source: declared
-  description: The Scent neighbours API from Scento Perfume API, for scent neighbours.
-  name: Scento Perfume API Scent neighbours API
-  slug: scento-scent-neighbours-api
-- baseURL: https://www.scento.com
-  baseurl_source: declared
-  description: 'Perfume and fragrance API route: search perfumes, houses and notes. Same answer as the MCP tool `perfume-search`.'
-  name: Scento Perfume API Search perfumes, houses and notes API
-  slug: scento-search-perfumes-houses-and-notes-api
-- baseURL: https://www.scento.com/api/compendium/v1
-  baseurl_source: declared
-  description: The Search the Compendium API from Scento Perfume API, for search the compendium.
-  name: Scento Perfume API Search the Compendium API
-  slug: scento-search-the-compendium-api
-artifact_total: 21
+artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/scento/capabilities/scento-capability-edges.yml
-  title: ''
+  title: Scento Perfume API Business Capability Map
   type: CapabilityMap
   url: capabilities/scento-capability-edges.yml
 - group: commercial
@@ -312,11 +273,11 @@ common:
   type: DataLicense
   url: data-license/scento-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://scento.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.scento.com/.well-known/agent-skills/index.json
 created: '2026-10-20'
@@ -343,7 +304,7 @@ modified: '2026-12-03'
 name: Scento Perfume API
 nav: Providers
 network: true
-overview: 'Scento Perfume API publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Scento Perfume API, Scento Agent Checkout API, Contrast API, and 6 more. Tagged areas include Company, E-Commerce, Fragrance, and Decant.
+overview: 'Scento Perfume API publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Scento Perfume API, Scento Agent Checkout API, and 1 more. Tagged areas include Company, E-Commerce, Fragrance, and Decant.
 
 
   The Scento Perfume API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -354,7 +315,7 @@ plans:
 - name: Scento Perfume API Plans Pricing
   plan_count: 1
   slug: scento-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Scento Perfume API Rate Limits
@@ -374,14 +335,14 @@ rules:
   slug: scento-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -389,9 +350,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.22
+    base: 49.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.81
+    uncapped: 51.96
   coverage:
     artifact_dirs: 35
     catalog_earned: 62.2
@@ -399,11 +360,11 @@ score:
     catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 1.2
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 61.9
+    contract_quality: 64.9
     developer_ergonomics: 48.1
     discoverability: 83.3
     operational_transparency: 9.5
@@ -421,7 +382,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.5
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -429,7 +390,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 8
+      total: 19
     mcp: first-party
     skills: unknown
   regulatory:
@@ -437,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

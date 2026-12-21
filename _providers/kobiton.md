@@ -8,43 +8,47 @@ access_model:
   source:
   - plans
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-12-12'
+  score: 27.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -87,7 +91,7 @@ apis:
   description: Data-driven testing input sets.
   name: Kobiton Datasets API
   slug: kobiton-datasets-api
-artifact_total: 20
+artifact_total: 21
 collections:
 - collection_type: open
   name: Kobiton REST Apps API
@@ -111,9 +115,14 @@ collections:
   name: Kobiton REST API
   slug: open-kobiton
 common:
+- group: auth
+  href: https://artifacts.apis.io/kobiton/security/kobiton-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kobiton-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/kobiton/capabilities/kobiton-capability-edges.yml
-  title: ''
+  title: Kobiton Business Capability Map
   type: CapabilityMap
   url: capabilities/kobiton-capability-edges.yml
 - group: agent
@@ -162,7 +171,7 @@ common:
   type: Blog
   url: https://kobiton.com/blog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kobiton/automate
 created: '2026-07-11'
@@ -187,12 +196,12 @@ overview: 'Kobiton publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Kobiton catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kobiton''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Kobiton''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Kobiton Plans Pricing
   plan_count: 4
   slug: kobiton-plans-pricing
-random_paper: 2
+random_paper: 38
 rate_limits:
 - limit_count: 4
   name: Kobiton Rate Limits
@@ -212,14 +221,14 @@ rules:
   slug: kobiton-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 28.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 7.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -229,15 +238,15 @@ score:
       weight: 0.1
     base: 30.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.21
+    uncapped: 28.49
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.3
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
@@ -245,7 +254,7 @@ score:
     developer_ergonomics: 37.7
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 27.1
+  previous_composite: 28.2
   provenance:
     agentic_access: derived
     contracts:
@@ -258,9 +267,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -271,6 +280,10 @@ security:
   name: Kobiton Authentication
   slug: kobiton-authentication
   summary_line: http · 1 scheme
+- kind: domain-security
+  name: Kobiton Domain Security
+  slug: kobiton-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: kobiton
 tags:
 - Mobile Testing

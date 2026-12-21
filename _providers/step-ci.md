@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Step CI is an open source API Quality Assurance framework that is language-agnostic and configured using YAML, JSON, or JavaScript. It supports REST, GraphQL, gRPC, tRPC, and SOAP, enabling tests acro
@@ -131,7 +135,7 @@ common:
   type: Releases
   url: https://github.com/stepci/stepci/releases
 - group: commercial
-  title: ''
+  title: MPL-2.0
   type: License
   url: https://github.com/stepci/stepci/blob/main/LICENSE
 - group: auth
@@ -168,7 +172,7 @@ coverage:
   reason: js-rendered-docs
   state: unreadable
 created: '2026-03-25'
-description: Step CI is an open source API testing and monitoring framework that uses YAML-based workflows to define and run automated API test scenarios. It supports REST, GraphQL, gRPC, tRPC, and SOAP protocols in a single unified testing framework. Step CI is language-agnostic, self-hosted, and integrates with all major CI/CD platforms.
+description: Step CI is an open‑source, self‑hosted API testing and monitoring framework that enables developers to define automated test workflows using simple YAML, JSON, or JavaScript configurations. It supports a wide range of protocols including REST, GraphQL, gRPC, tRPC, and SOAP, and provides built‑in features for load testing, security validation, contract testing against OpenAPI schemas, and performance monitoring. Step CI integrates with major CI/CD platforms such as GitHub Actions, GitLab CI, CircleCI, Jenkins, Azure Pipelines and AWS CodeBuild, allowing continuous API quality assurance throughout the development lifecycle. The project is licensed under MPL‑2.0 and maintained by an active open‑source community.
 examples:
 - key_count: 4
   name: Step CI Rest Workflow Example
@@ -211,7 +215,7 @@ plans:
 - name: Step CI Plans Pricing
   plan_count: 3
   slug: step-ci-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Step CI Rate Limits
@@ -230,14 +234,14 @@ rules:
   slug: step-ci-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 27.9
+  composite: 28.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.31
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 17.2
       weight: 0.15
     - against: base
       contribution: -0.33
@@ -246,7 +250,7 @@ score:
       weight: 0.1
     base: 28.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.94
+    uncapped: 28.31
   coverage:
     artifact_dirs: 21
     catalog_earned: 53.8
@@ -254,7 +258,7 @@ score:
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.1
+  delta: 0.4
   facets:
     access_clarity: 14.9
     contract_governance: 23.5
@@ -265,18 +269,18 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 16.8
+  previous_composite: 27.9
   provenance:
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

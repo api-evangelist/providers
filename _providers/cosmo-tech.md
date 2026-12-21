@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-12-12'
+  score: 29.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 16
@@ -279,7 +283,7 @@ overview: 'Cosmo Tech publishes 7 API contracts indexed on the [APIs.io](https:/
 
 
   Cosmo Tech''s developer surface includes engineering blog, documentation, API reference, support, CLI, authentication, changelog, and 25 more developer resources.'
-random_paper: 2
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -300,14 +304,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 46.9
+  composite: 47.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.95
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 28.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -317,9 +321,9 @@ score:
       weight: 0.1
     base: 44.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.87
+    uncapped: 47.13
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -341,7 +345,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 46.7
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +361,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

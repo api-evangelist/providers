@@ -18,33 +18,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-11-21'
+  score: 60.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -125,6 +132,11 @@ asyncapis:
   name: Makeaivideo Ai Webhooks
   slug: makeaivideo-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/makeaivideo-ai/capabilities/makeaivideo-ai-capability-edges.yml
+  title: MakeAIVideo Business Capability Map
+  type: CapabilityMap
+  url: capabilities/makeaivideo-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/makeaivideo-ai/agentic-access/makeaivideo-ai-agentic-access.yml
   title: ''
@@ -273,6 +285,18 @@ common:
   title: ''
   type: Website
   url: https://makeaivideo.ai/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makeaivideo-ai/cli
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/makeaivideo-ai/mcp
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://makeaivideo.ai/.well-known/agent-skills/index.json
 created: '2026-11-17'
 description: MakeAIVideo provides an AI video generation platform that creates videos from prompts, scripts, images, or avatars. It offers tools for ads, explainer videos, product demos, and social media clips, and allows users to post generated videos to TikTok, Instagram, YouTube and other platforms. The service is available via a web interface, CLI, and API for developers and creators.
 image: https://makeaivideo.ai/brand/og-image.jpg
@@ -305,18 +329,18 @@ modified: '2026-11-17'
 name: MakeAIVideo
 nav: Providers
 network: true
-overview: 'MakeAIVideo publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Brand kit API, Characters API, and 10 more. Tagged areas include AI Video Generation, Social Media Content, Advertising, and Developer API.
+overview: 'MakeAIVideo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Auth API, Brand kit API, Characters API, and 10 more. Tagged areas include AI Video Generation, Social Media Content, Advertising, and Developer API.
 
 
   The MakeAIVideo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  MakeAIVideo''s developer surface includes CLI, authentication, support, pricing, engineering blog, getting-started guide, API reference, and 25 more developer resources.'
+  MakeAIVideo''s developer surface includes CLI, authentication, support, pricing, engineering blog, getting-started guide, API reference, and 29 more developer resources.'
 plans:
 - name: MakeAIVideo Plans Pricing
   plan_count: 4
   slug: makeaivideo-ai-plans-pricing
-random_paper: 26
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -332,32 +356,40 @@ rules:
   slug: makeaivideo-ai-rules
 score:
   band: developing
-  composite: 53.5
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
-    base: 52.99
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.52
+    uncapped: 54.26
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.6
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 64.9
-    developer_ergonomics: 63.7
+    contract_quality: 68.0
+    developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 11.9
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,13 +405,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/makeaivideo-ai/makeaivideo-ai-2026-12-08T225834.png
 security:
 - kind: authentication
   name: MakeAIVideo Authentication

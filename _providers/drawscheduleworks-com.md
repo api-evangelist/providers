@@ -37,7 +37,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/drawscheduleworks-com/capabilities/drawscheduleworks-com-capability-edges.yml
-  title: ''
+  title: DrawScheduleWorks Business Capability Map
   type: CapabilityMap
   url: capabilities/drawscheduleworks-com-capability-edges.yml
 - group: agent
@@ -177,7 +177,7 @@ plans:
 - name: DrawScheduleWorks Plans Pricing
   plan_count: 2
   slug: drawscheduleworks-com-plans-pricing
-random_paper: 21
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 90

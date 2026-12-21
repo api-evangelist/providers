@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Midas offers investment platform APIs, but they are not publicly documented and require authentication.
@@ -134,25 +138,25 @@ plans:
 - name: Midas Plans Pricing
   plan_count: 0
   slug: getmidas-com-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Midas Rate Limits
   slug: getmidas-com-rate-limits
 score:
   band: emerging
-  composite: 16.4
+  composite: 16.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.14
+      contribution: -0.62
       facet: regulatory
       mean: 20.6
-      score: 13.0
+      score: 16.5
       weight: 0.15
     base: 17.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.41
+    uncapped: 16.94
   coverage:
     artifact_dirs: 24
     catalog_earned: 32.0
@@ -160,7 +164,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.5
   facets:
     access_clarity: 36.2
     contract_governance: 0.0
@@ -182,7 +186,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 17.9
+  previous_composite: 16.4
   provenance:
     conformance: unknown
     mcp: derived
@@ -191,9 +195,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 13.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

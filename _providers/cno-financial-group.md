@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -56,47 +60,47 @@ common:
   type: DomainSecurity
   url: security/cno-financial-group-domain-security.yml
 - group: company
-  title: ''
+  title: CNO Financial Group Website
   type: Website
   url: https://www.cnoinc.com
 - group: company
-  title: ''
+  title: What We Do
   type: About
   url: https://www.cnoinc.com/what-we-do
 - group: operate
-  title: ''
+  title: Contact Us
   type: Support
   url: https://www.cnoinc.com/Contact-us
 - group: company
-  title: ''
+  title: Bankers Life Agency
   type: About
   url: https://www.cnoinc.com/Bankers-Life-Agency-Inc
 - group: other
-  title: ''
+  title: Bankers Life
   type: Brand
   url: https://www.bankerslife.com/
 - group: other
-  title: ''
+  title: Colonial Penn
   type: Brand
   url: https://www.colonialpenn.com/
 - group: other
-  title: ''
+  title: Washington National
   type: Brand
   url: https://www.washingtonnational.com/
 - group: other
-  title: ''
+  title: Optavise
   type: Brand
   url: https://www.optavise.com/
 - group: company
-  title: ''
+  title: Investor Relations
   type: InvestorRelations
   url: https://ir.cnoinc.com/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.cnoinc.com/Privacy-Policy
 - group: company
-  title: ''
+  title: CNO on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/cno-financial-group/
 created: '2026-03-23'
@@ -127,21 +131,21 @@ press:
 - date: ''
   title: Q1 2026 CNO Financial Group Inc Earnings Call
   url: https://s28.q4cdn.com/966891126/files/doc_financials/2026/q1/CNO-USQ_Transcript_2026-05-01.pdf
-random_paper: 24
+random_paper: 20
 score:
   band: minimal
-  composite: 6.0
+  composite: 5.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.97
+      contribution: -2.0
       facet: regulatory
       mean: 16.6
-      score: 3.5
+      score: 3.3
       weight: 0.15
     base: 7.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.96
+    uncapped: 5.93
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -149,7 +153,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 8.5
     contract_governance: 0.0
@@ -171,9 +175,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 3.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

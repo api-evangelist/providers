@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -879,7 +883,7 @@ common:
   url: authentication/amadeus-authentication.yml
 - group: other
   href: https://artifacts.apis.io/amadeus/capabilities/amadeus-capability-edges.yml
-  title: ''
+  title: Amadeus Business Capability Map
   type: CapabilityMap
   url: capabilities/amadeus-capability-edges.yml
 - group: agent
@@ -903,92 +907,92 @@ common:
   url: https://www.postman.com/kinlaneapi/amadeus/overview
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-airline-flight-status-checkin-workflow.yml
-  title: ''
+  title: Amadeus Airline Flight Status and Check-in
   type: Arazzo
   url: arazzo/amadeus-airline-flight-status-checkin-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-city-hotels-with-ratings-workflow.yml
-  title: ''
+  title: Amadeus City Hotels with Ratings
   type: Arazzo
   url: arazzo/amadeus-city-hotels-with-ratings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-city-points-of-interest-workflow.yml
-  title: ''
+  title: Amadeus City Points of Interest
   type: Arazzo
   url: arazzo/amadeus-city-points-of-interest-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-city-safety-and-livability-workflow.yml
-  title: ''
+  title: Amadeus City Safety and Livability
   type: Arazzo
   url: arazzo/amadeus-city-safety-and-livability-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-city-tours-and-activities-workflow.yml
-  title: ''
+  title: Amadeus City Tours and Activities
   type: Arazzo
   url: arazzo/amadeus-city-tours-and-activities-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-direct-destinations-search-flights-workflow.yml
-  title: ''
+  title: Amadeus Direct Destinations Then Search Flights
   type: Arazzo
   url: arazzo/amadeus-direct-destinations-search-flights-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-flight-availability-to-offers-workflow.yml
-  title: ''
+  title: Amadeus Flight Availability to Offers
   type: Arazzo
   url: arazzo/amadeus-flight-availability-to-offers-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-flight-book-and-retrieve-order-workflow.yml
-  title: ''
+  title: Amadeus Flight Book and Retrieve Order
   type: Arazzo
   url: arazzo/amadeus-flight-book-and-retrieve-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-flight-branded-fares-upsell-workflow.yml
-  title: ''
+  title: Amadeus Flight Branded Fares Upsell
   type: Arazzo
   url: arazzo/amadeus-flight-branded-fares-upsell-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-flight-inspiration-to-offers-workflow.yml
-  title: ''
+  title: Amadeus Flight Inspiration to Offers
   type: Arazzo
   url: arazzo/amadeus-flight-inspiration-to-offers-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-flight-offer-seatmap-workflow.yml
-  title: ''
+  title: Amadeus Flight Offer Seatmap
   type: Arazzo
   url: arazzo/amadeus-flight-offer-seatmap-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-flight-order-cancel-lifecycle-workflow.yml
-  title: ''
+  title: Amadeus Flight Order Cancel Lifecycle
   type: Arazzo
   url: arazzo/amadeus-flight-order-cancel-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-flight-search-price-book-workflow.yml
-  title: ''
+  title: Amadeus Flight Search, Price, and Book
   type: Arazzo
   url: arazzo/amadeus-flight-search-price-book-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-geocode-hotels-and-offers-workflow.yml
-  title: ''
+  title: Amadeus Geocode Hotels and Offers
   type: Arazzo
   url: arazzo/amadeus-geocode-hotels-and-offers-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-hotel-autocomplete-ratings-offers-workflow.yml
-  title: ''
+  title: Amadeus Hotel Autocomplete, Ratings, and Offers
   type: Arazzo
   url: arazzo/amadeus-hotel-autocomplete-ratings-offers-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-hotel-search-and-book-workflow.yml
-  title: ''
+  title: Amadeus Hotel Search and Book
   type: Arazzo
   url: arazzo/amadeus-hotel-search-and-book-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-nearest-airport-flights-workflow.yml
-  title: ''
+  title: Amadeus Nearest Airport Flights
   type: Arazzo
   url: arazzo/amadeus-nearest-airport-flights-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amadeus/arazzo/amadeus-resolve-locations-and-search-flights-workflow.yml
-  title: ''
+  title: Amadeus Resolve Locations and Search Flights
   type: Arazzo
   url: arazzo/amadeus-resolve-locations-and-search-flights-workflow.yml
 - group: company
@@ -1167,19 +1171,19 @@ common:
   type: DataProcessing
   url: privacy/amadeus-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/amadeusitgroup/ai-primitives-hub
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/amadeusitgroup/amadeus-travel-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/amadeusitgroup/PentestAssistant
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/amadeusitgroup/aidlc-studio
 coverage:
@@ -7804,7 +7808,7 @@ plans:
 - name: Amadeus Plans Pricing
   plan_count: 0
   slug: amadeus-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Amadeus Rate Limits
@@ -7835,14 +7839,14 @@ rules:
   slug: amadeus-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 44.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 1.17
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 22.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -7852,7 +7856,7 @@ score:
       weight: 0.1
     base: 43.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.68
+    uncapped: 43.98
   coverage:
     artifact_dirs: 42
     catalog_earned: 68.4
@@ -7860,7 +7864,7 @@ score:
     catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.3
   facets:
     access_clarity: 14.9
     contract_governance: 31.8
@@ -7874,7 +7878,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.6
+  previous_composite: 43.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -7890,9 +7894,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

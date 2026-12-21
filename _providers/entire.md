@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 11.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -181,19 +185,19 @@ common:
   type: DataLicense
   url: data-license/entire-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/entireio/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/entireio/cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/entireio/external-agents
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/entireio/entire-graph
 created: '2026-07-17'
@@ -208,21 +212,21 @@ overview: 'Entire is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Entire''s developer surface includes documentation, getting-started guide, engineering blog, signup flow, authentication, CLI, changelog, and 26 more developer resources.'
-random_paper: 3
+random_paper: 7
 score:
   band: thin
-  composite: 36.6
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     base: 33.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.59
+    uncapped: 36.8
   coverage:
     artifact_dirs: 20
     catalog_earned: 27.0
@@ -238,7 +242,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 55.4
     operational_transparency: 23.8
-  previous_composite: 36.4
+  previous_composite: 36.6
   provenance:
     conformance: first-party
     skills: first-party
@@ -255,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

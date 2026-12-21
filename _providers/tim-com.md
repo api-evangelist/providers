@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: CAMARA-aligned API that returns the timestamp of the last SIM swap (or whether a swap occurred within a caller-supplied window) for a given TIM mobile number. Used by banks and fintechs as a signal ag
@@ -80,27 +84,27 @@ common:
   type: Website
   url: https://www.gruppotim.it/en.html
 - group: company
-  title: ''
+  title: TIM Italy
   type: Website
   url: https://www.tim.it
 - group: company
-  title: ''
+  title: TIM Brasil
   type: Website
   url: https://www.tim.com.br
 - group: start
-  title: ''
+  title: TIM Developer Portal (Italy)
   type: Portal
   url: https://developer.tim.it
 - group: start
-  title: ''
+  title: TIM Open Gateway (Brazil)
   type: Portal
   url: https://www.tim.com.br/open-gateway
 - group: docs
-  title: ''
+  title: TIM API Catalog
   type: Documentation
   url: https://developer.tim.it/apis-developer
 - group: other
-  title: ''
+  title: CAMARA Project (Linux Foundation)
   type: Standards
   url: https://camaraproject.org/
 - group: company
@@ -108,23 +112,23 @@ common:
   type: About
   url: https://www.gruppotim.it/en/group.html
 - group: operate
-  title: ''
+  title: TIM Brasil Open Gateway launch
   type: PressRelease
   url: https://www.tim.com.br/sobre-a-tim/sala-de-imprensa/press-releases/institucional/tim-lanca-novas-apis
 - group: other
-  title: ''
+  title: Sparkle
   type: Subsidiary
   url: https://www.tisparkle.com/
 - group: other
-  title: ''
+  title: Noovle
   type: Subsidiary
   url: https://www.noovle.com/
 - group: other
-  title: ''
+  title: Telsy
   type: Subsidiary
   url: https://www.telsy.com/
 - group: other
-  title: ''
+  title: Olivetti
   type: Subsidiary
   url: https://www.olivetti.com/
 - group: company
@@ -147,6 +151,14 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/TIM
+coverage:
+  checked: '2026-12-19'
+  detail: OpenAPI endpoints on api.tim.it return empty bodies or rendered shells, providing no machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://api.tim.it/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: TIM S.p.A. (formerly Telecom Italia) is the incumbent Italian telecommunications operator headquartered in Rome and one of the largest telcos in Europe. The group operates fixed and mobile networks across Italy under the TIM Consumer and TIM Enterprise brands, runs TIM Brasil (the second-largest mobile operator in Brazil), and owns a portfolio of technology subsidiaries including Sparkle (international connectivity and quantum-safe infrastructure), Noovle (cloud), Telsy (cybersecurity), and Olivetti (IT services). TIM exposes its mobile network as a programmable platform through the developer.tim.it portal in Italy and through TIM Open Gateway in Brazil, both implementing CAMARA-standard network APIs (SIM Swap, Number Verification, Know Your Customer, IP-to-MSISDN, IP-to- Number, Device Location) jointly defined by the Linux Foundation, TM Forum, and GSMA. These APIs let banks, fintechs, insurers, retailers, and online services authenticate users, detect SIM-swap fraud, verify
   customer identity, and locate devices using TIM's mobile network as the trust anchor. As of late 2025 TIM Brasil reported 50 million Open Gateway API queries across its catalog.
@@ -160,21 +172,21 @@ overview: 'TIM is listed with 6 APIs on the [APIs.io](https://apis.io/) network.
 
 
   TIM''s developer surface includes developer portal, documentation, YouTube channel, and 17 more developer resources.'
-random_paper: 22
+random_paper: 14
 score:
   band: minimal
-  composite: 9.6
+  composite: 10.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.56
+      contribution: -1.2
       facet: regulatory
       mean: 20.4
-      score: 10.0
+      score: 12.4
       weight: 0.15
     base: 11.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.65
+    uncapped: 10.01
   coverage:
     artifact_dirs: 3
     catalog_earned: 35.0
@@ -182,7 +194,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -200,16 +212,16 @@ score:
     - europe
     - italy-southern-europe
     - latin-america
-  previous_composite: 9.7
+  previous_composite: 9.6
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

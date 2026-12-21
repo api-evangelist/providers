@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -347,7 +351,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/aweber/capabilities/aweber-capability-edges.yml
-  title: ''
+  title: AWeber Business Capability Map
   type: CapabilityMap
   url: capabilities/aweber-capability-edges.yml
 - group: agent
@@ -457,7 +461,7 @@ common:
   url: https://www.youtube.com/user/AWeber
 - group: agent
   href: https://artifacts.apis.io/aweber/mcp/aweber-mcp.yml
-  title: ''
+  title: MCP Server (candidate — no server is published)
   type: MCPServer
   url: mcp/aweber-mcp.yml
 - group: build
@@ -540,31 +544,31 @@ common:
   type: VulnerabilityDisclosure
   url: security/aweber-vulnerability-disclosure.yml
 - group: commercial
-  title: ''
+  title: Developer Terms of Service
   type: TermsOfService
   url: https://labs.aweber.com/docs/tos
 - group: commercial
-  title: ''
+  title: Legal
   type: Legal
   url: https://www.aweber.com/legal.htm
 - group: other
-  title: ''
+  title: Anti-Spam Policy
   type: AcceptableUsePolicy
   url: https://www.aweber.com/antispam.htm
 - group: operate
-  title: ''
+  title: Knowledge Base
   type: HelpCenter
   url: https://docs.aweber.com/api
 - group: operate
-  title: ''
+  title: AWeber Community
   type: Community
   url: https://community.aweber.com/
 - group: company
-  title: ''
+  title: Developer Newsletter Archive
   type: Newsletter
   url: https://archive.aweber.com/awlabs
 - group: build
-  title: ''
+  title: Code Samples
   type: Examples
   url: https://github.com/aweber/public-api-examples
 - group: commercial
@@ -631,7 +635,7 @@ plans:
 - name: AWeber Price Estimates
   plan_count: 0
   slug: aweber-price-estimates
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 1
   name: AWeber Rate Limits
@@ -656,14 +660,14 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.7
+  composite: 71.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.57
+      contribution: 2.99
       facet: regulatory
       mean: 20.4
-      score: 44.2
+      score: 40.3
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -671,9 +675,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 67.7
+    base: 67.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.67
+    uncapped: 71.14
   coverage:
     artifact_dirs: 41
     catalog_earned: 67.5
@@ -681,15 +685,15 @@ score:
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.6
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 60.3
+    contract_quality: 60.5
     developer_ergonomics: 64.5
     discoverability: 78.6
     operational_transparency: 61.9
-  previous_composite: 72.0
+  previous_composite: 71.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -705,9 +709,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -721,7 +725,7 @@ security:
 - kind: domain-security
   name: AWeber Domain Security
   slug: aweber-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: AWeber Vulnerability Disclosure
   slug: aweber-vulnerability-disclosure

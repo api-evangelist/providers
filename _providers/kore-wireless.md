@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 1
@@ -686,7 +690,7 @@ common:
   url: https://www.postman.com/kinlaneapi/kore-wireless/overview
 - group: other
   href: https://artifacts.apis.io/kore-wireless/capabilities/kore-wireless-capability-edges.yml
-  title: ''
+  title: KORE Wireless Business Capability Map
   type: CapabilityMap
   url: capabilities/kore-wireless-capability-edges.yml
 - group: other
@@ -848,77 +852,77 @@ common:
   url: https://www.korewireless.com/responsible-disclosure-policy/
 - group: agent
   href: https://artifacts.apis.io/kore-wireless/llms/kore-wireless-llms.txt
-  title: ''
+  title: KORE documentation index (llms.txt)
   type: LLMsTxt
   url: llms/kore-wireless-llms.txt
 - group: build
   href: https://artifacts.apis.io/kore-wireless/packages/kore-wireless-packages.yml
-  title: ''
+  title: KORE first-party client libraries and SDK generation
   type: Packages
   url: packages/kore-wireless-packages.yml
 - group: build
   href: https://artifacts.apis.io/kore-wireless/packages/kore-wireless-packages.yml
-  title: ''
+  title: KORE SDKs
   type: SDKs
   url: packages/kore-wireless-packages.yml
 - group: agent
   href: https://artifacts.apis.io/kore-wireless/mcp/kore-wireless-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface derived from KORE OpenAPI
   type: X-MCPServerCandidate
   url: mcp/kore-wireless-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/kore-wireless/skills/_index.yml
-  title: ''
+  title: KORE agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/kore-wireless/conventions/kore-wireless-conventions.yml
-  title: ''
+  title: KORE cross-cutting API conventions
   type: Conventions
   url: conventions/kore-wireless-conventions.yml
 - group: design
   href: https://artifacts.apis.io/kore-wireless/conventions/kore-wireless-conventions.yml
-  title: ''
+  title: KORE event delivery idempotency (kore-idempotency-token)
   type: Idempotency
   url: conventions/kore-wireless-conventions.yml
 - group: design
   href: https://artifacts.apis.io/kore-wireless/errors/kore-wireless-error-codes.yml
-  title: ''
+  title: KORE error dictionary
   type: ErrorCatalog
   url: errors/kore-wireless-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/kore-wireless/errors/kore-wireless-problem-types.yml
-  title: ''
+  title: KORE error responses derived from OpenAPI
   type: ErrorCatalog
   url: errors/kore-wireless-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/kore-wireless/lifecycle/kore-wireless-lifecycle.yml
-  title: ''
+  title: KORE versioning, retirement and status posture
   type: Lifecycle
   url: lifecycle/kore-wireless-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/kore-wireless/changelog/kore-wireless-changelog.yml
-  title: ''
+  title: KORE advisories and release notes
   type: ChangeLog
   url: changelog/kore-wireless-changelog.yml
 - group: start
   href: https://artifacts.apis.io/kore-wireless/sandbox/kore-wireless-sandbox.yml
-  title: ''
+  title: KORE test facilities and test profile
   type: Sandbox
   url: sandbox/kore-wireless-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/kore-wireless/conformance/kore-wireless-conformance.yml
-  title: ''
+  title: KORE standards conformance
   type: Conformance
   url: conformance/kore-wireless-conformance.yml
 - group: design
   href: https://artifacts.apis.io/kore-wireless/asyncapi/kore-wireless-event-streams-webhooks.yml
-  title: ''
+  title: KORE Event Streams and webhook catalog
   type: Webhooks
   url: asyncapi/kore-wireless-event-streams-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/kore-wireless/data-model/kore-wireless-data-model.yml
-  title: ''
+  title: KORE entity relationship graph
   type: DataModel
   url: data-model/kore-wireless-data-model.yml
 - group: commercial
@@ -967,7 +971,7 @@ plans:
 - name: KORE Wireless Price Estimates
   plan_count: 0
   slug: kore-wireless-price-estimates
-random_paper: 12
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -988,14 +992,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.9
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.68
+      contribution: 1.16
       facet: regulatory
       mean: 20.4
-      score: 38.3
+      score: 28.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1003,9 +1007,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 54.8
+    base: 54.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.89
+    uncapped: 56.38
   coverage:
     artifact_dirs: 37
     catalog_earned: 59.5
@@ -1013,11 +1017,11 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -1.5
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 59.1
+    contract_quality: 59.2
     developer_ergonomics: 63.4
     discoverability: 80.4
     operational_transparency: 40.5
@@ -1034,7 +1038,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.2
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1050,9 +1054,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 38.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

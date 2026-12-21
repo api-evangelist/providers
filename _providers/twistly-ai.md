@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 17.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Presentation API providing endpoints to create and manage AI‑generated presentations.
@@ -198,7 +202,7 @@ plans:
 - name: Twistly Plans Pricing
   plan_count: 6
   slug: twistly-ai-plans-pricing
-random_paper: 11
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -214,26 +218,26 @@ rules:
   slug: twistly-ai-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.3
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 33.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.14
+    uncapped: 33.2
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -247,7 +251,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.3
+  previous_composite: 33.1
   provenance:
     conformance: derived
     contracts:
@@ -261,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -273,7 +277,7 @@ security:
 - kind: domain-security
   name: Twistly Domain Security
   slug: twistly-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: twistly-ai
 tags:
 - Presentation Generation

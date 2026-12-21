@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Documentation for Softhills 3D visualization, digital twin, and CAD-related software products.
@@ -176,29 +180,29 @@ overview: 'Soft Hills is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Soft Hills'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, YouTube channel, and 20 more developer resources.'
-random_paper: 12
+random_paper: 36
 score:
   band: minimal
-  composite: 7.4
+  composite: 7.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.1
       weight: 0.15
     base: 9.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.42
+    uncapped: 7.58
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.2
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
@@ -219,7 +223,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.1
+  previous_composite: 7.4
   provenance:
     mcp: unknown
   regulatory:
@@ -227,10 +231,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -239,7 +243,7 @@ security:
 - kind: domain-security
   name: Soft Hills Domain Security
   slug: softhills-net-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.2
 slug: softhills-net
 tags:
 - Software

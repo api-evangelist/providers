@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - description: The University of Chile self-hosts a Dataverse installation at datos.uchile.cl on its own network (200.89.78.15, the same /16 as uchile.cl), administered from repositoriodedatos@uchile.cl. The REST AP
@@ -120,7 +124,7 @@ common:
   url: https://www.linkedin.com/school/universidad-de-chile/
 - group: other
   href: https://artifacts.apis.io/university-of-chile/capabilities/university-of-chile-capability-edges.yml
-  title: ''
+  title: University of Chile Business Capability Map
   type: CapabilityMap
   url: capabilities/university-of-chile-capability-edges.yml
 - group: auth
@@ -198,25 +202,25 @@ plans:
 - name: University of Chile Plans Pricing
   plan_count: 2
   slug: university-of-chile-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: University of Chile Rate Limits
   slug: university-of-chile-rate-limits
 score:
   band: emerging
-  composite: 15.7
+  composite: 15.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.85
+      contribution: -0.79
       facet: regulatory
       mean: 18.4
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 16.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.73
+    uncapped: 15.79
   coverage:
     artifact_dirs: 12
     catalog_earned: 47.0
@@ -224,7 +228,7 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 4.3
     contract_governance: 18.2
@@ -239,7 +243,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 15.8
+  previous_composite: 15.7
   provenance:
     conformance: first-party
   regulatory:
@@ -247,9 +251,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

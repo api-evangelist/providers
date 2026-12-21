@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 12
 apis:
 - baseURL: https://api.cpln.io
@@ -53,61 +57,148 @@ apis:
   conformant_ops: 0
   description: The About API from ControlPlane — 1 operation(s) for about.
   name: ControlPlane About API
+  phrasing_intents:
+  - id: get_about
+    intent: Get the ControlPlane API description
+    question: What does the ControlPlane API describe?
+  phrasing_ops: 1
   slug: controlplane-about-api
 - baseURL: https://api.cpln.io
   baseurl_source: declared
   description: The Artifacts API from ControlPlane — 1 operation(s) for artifacts.
   name: ControlPlane Artifacts API
+  phrasing_intents:
+  - id: get_artifacts_cpln_build_appspot_com_binaries_cpln_2921851532_6959edea_292185153
+    intent: Get a ControlPlane build binary artifact
+    question: Where can I download a specific binary artifact from a ControlPlane build?
+  phrasing_ops: 1
   slug: controlplane-artifacts-api
 - baseURL: https://api.cpln.io
   baseurl_source: declared
   description: The Audit API from ControlPlane — 1 operation(s) for audit.
   name: ControlPlane Audit API
+  phrasing_intents:
+  - id: post_audit_org
+    intent: Audit an organization's resources
+    question: Can I audit every resource in an organization?
+  phrasing_ops: 1
   slug: controlplane-audit-api
 - baseURL: https://api.cpln.io
   baseurl_source: declared
   description: The ControlPlane API API from ControlPlane — 1 operation(s) for controlplane api.
   name: ControlPlane ControlPlane API
+  phrasing_intents:
+  - id: get
+    intent: Get the root of the ControlPlane API
+    question: What does the ControlPlane root endpoint return?
+  phrasing_ops: 1
   slug: controlplane-controlplane-api-api
 - baseURL: https://api.cpln.io
   baseurl_source: declared
   description: The Docker API from ControlPlane — 1 operation(s) for docker.
   name: ControlPlane Docker API
+  phrasing_intents:
+  - id: get_docker_buildx_releases_download_v0_29_1_buildx_v0_29_1_linux_amd64
+    intent: Download the Linux amd64 Buildx binary
+    question: Where do I download the amd64 Linux binary for Buildx v0.29.1?
+  phrasing_ops: 1
   slug: controlplane-docker-api
 - baseURL: https://api.cpln.io
   baseurl_source: declared
   description: The Health API from ControlPlane — 1 operation(s) for health.
   name: ControlPlane Health API
+  phrasing_intents:
+  - id: get_health
+    intent: Check the ControlPlane service health
+    question: Is the ControlPlane service up and responding?
+  phrasing_ops: 1
   slug: controlplane-health-api
 - baseURL: https://api.cpln.io
   baseurl_source: declared
   description: The Helm API from ControlPlane — 1 operation(s) for helm.
   name: ControlPlane Helm API
+  phrasing_intents:
+  - id: get_helm_helm_main_scripts_get_helm_3
+    intent: Get the Helm 3 main scripts
+    question: Where are the main Helm 3 installation scripts?
+  phrasing_ops: 1
   slug: controlplane-helm-api
 - baseURL: https://api.cpln.io
   baseurl_source: declared
   description: The Org API from ControlPlane — 13 operation(s) for org.
   name: ControlPlane Org API
+  phrasing_intents:
+  - id: post_org_my_org_gvc_my_gvc_volumeset_my_volume_set_command
+    intent: Run a command on a GVC volume set
+    question: How do I expand or shrink a volume in my volume set?
+  - id: get_org_my_org_gvc_my_gvc_workload_deployment
+    intent: Get the deployment of a GVC workload
+    question: What is the current deployment of my GVC workload?
+  - id: get_org_my_org_gvc_my_gvc_workload_my_app_deployment
+    intent: Get the deployment of a named workload
+    question: What is the deployment of my named workload?
+  - id: get_org_my_org_gvc_my_gvc_workload_my_app_deployment_aws_eu_central_1
+    intent: Get a workload deployment in a region
+    question: What is the deployment of my workload in a specific region?
+  - id: post_org_my_org_gvc_my_gvc_workload_workloadid_command
+    intent: Run a suspended cron workload on demand
+    question: Can I run a cron workload on demand even when it is suspended?
+  - id: post_org_my_org_quota_increase_requests
+    intent: Request a quota increase
+    question: How do I request a higher quota for a resource?
+  - id: get_org_my_org_quotas
+    intent: List my organization's quotas
+    question: What quotas does my organization have?
+  - id: get_org_org_agent
+    intent: Get an organization's agent
+    question: What agent is configured for my organization?
+  phrasing_ops: 15
   slug: controlplane-org-api
 - baseURL: https://api.cpln.io
   baseurl_source: declared
   description: The Quota Catalog API from ControlPlane — 1 operation(s) for quota catalog.
   name: ControlPlane Quota Catalog API
+  phrasing_intents:
+  - id: get_quota_catalog
+    intent: List the quota catalog
+    question: What quotas are available for my ControlPlane account?
+  phrasing_ops: 1
   slug: controlplane-quota-catalog-api
 - baseURL: https://api.cpln.io
   baseurl_source: declared
   description: The Quota Increase Requests API from ControlPlane — 2 operation(s) for quota increase requests.
   name: ControlPlane Quota Increase Requests API
+  phrasing_intents:
+  - id: get_quota_increase_requests
+    intent: List quota increase requests
+    question: Which quota increase requests have I submitted?
+  - id: get_quota_increase_requests_a1b2c3d4_e5f6_47a8_9b0c_1d2e3f4a5b6c
+    intent: Get a quota increase request
+    question: What was the status of a particular quota increase request?
+  phrasing_ops: 2
   slug: controlplane-quota-increase-requests-api
 - baseURL: https://api.cpln.io
   baseurl_source: declared
   description: The Resources API from ControlPlane — 1 operation(s) for resources.
   name: ControlPlane Resources API
+  phrasing_intents:
+  - id: get_resources_yaml
+    intent: Get the resources YAML
+    question: Where is the resources.yaml file?
+  phrasing_ops: 1
   slug: controlplane-resources-api
 - baseURL: https://api.cpln.io
   baseurl_source: declared
   description: The Signups API from ControlPlane — 1 operation(s) for signups.
   name: ControlPlane Signups API
+  phrasing_intents:
+  - id: get_signups
+    intent: Observe your workload
+    question: How do I see the signups on my account?
+  - id: post_signups
+    intent: Observe your workload
+    question: How do I observe my workload with a POST request?
+  phrasing_ops: 2
   slug: controlplane-signups-api
 artifact_total: 26
 common:
@@ -254,15 +345,15 @@ common:
   type: AIPreferences
   url: ai-preferences/controlplane-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/controlplane-com/ai-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.controlplane.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.controlplane.com/.well-known/skills/index.json
 coverage:
@@ -329,7 +420,7 @@ plans:
 - name: ControlPlane Plans Pricing
   plan_count: 24
   slug: controlplane-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: ControlPlane Rate Limits
@@ -349,14 +440,14 @@ rules:
   slug: controlplane-rules
 score:
   band: developing
-  composite: 52.8
+  composite: 53.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.28
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 23.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -366,15 +457,15 @@ score:
       weight: 0.1
     base: 52.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.82
+    uncapped: 52.95
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 88.8
     catalog_earned_first_party: 20.0
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 80.9
     contract_governance: 35.6
@@ -382,7 +473,7 @@ score:
     developer_ergonomics: 52.8
     discoverability: 78.6
     operational_transparency: 47.6
-  previous_composite: 52.7
+  previous_composite: 52.8
   provenance:
     conformance: first-party
     contracts:
@@ -402,9 +493,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

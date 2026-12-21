@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: The Unreal Engine C++ API is the primary programmatic surface of the engine. It is shipped as engine source on GitHub (under the Unreal Engine EULA) and documented as a per-module class reference cove
@@ -92,75 +96,75 @@ common:
   type: DomainSecurity
   url: security/unreal-engine-domain-security.yml
 - group: company
-  title: ''
+  title: Unreal Engine Website
   type: Website
   url: https://www.unrealengine.com
 - group: docs
-  title: ''
+  title: Unreal Engine Documentation
   type: Documentation
   url: https://dev.epicgames.com/documentation/en-us/unreal-engine
 - group: operate
-  title: ''
+  title: Unreal Engine Community
   type: Community
   url: https://dev.epicgames.com/community/unreal-engine
 - group: learn
-  title: ''
+  title: Unreal Online Learning
   type: Learning
   url: https://dev.epicgames.com/community/unreal-engine/learning
 - group: operate
-  title: ''
+  title: Unreal Engine Forums
   type: Forums
   url: https://forums.unrealengine.com
 - group: build
-  title: ''
+  title: Unreal Engine on GitHub
   type: GitHubRepository
   url: https://github.com/EpicGames/UnrealEngine
 - group: build
-  title: ''
+  title: Epic Games Ext on GitHub
   type: GitHubOrganization
   url: https://github.com/EpicGamesExt
 - group: other
-  title: ''
+  title: Fab Marketplace
   type: Marketplace
   url: https://www.fab.com
 - group: docs
-  title: ''
+  title: Marketplace Guidelines
   type: Guidelines
   url: https://www.unrealengine.com/marketplace-guidelines
 - group: commercial
-  title: ''
+  title: Unreal Engine EULA
   type: License
   url: https://www.unrealengine.com/eula
 - group: company
-  title: ''
+  title: Unreal Engine Blog
   type: Blog
   url: https://www.unrealengine.com/blog
 - group: operate
-  title: ''
+  title: Unreal Engine Release Notes
   type: ReleaseNotes
   url: https://www.unrealengine.com/release-notes
 - group: operate
-  title: ''
+  title: Unreal Engine Public Issue Tracker
   type: IssueTracker
   url: https://issues.unrealengine.com
 - group: operate
-  title: ''
+  title: Unreal Engine Support
   type: Support
   url: https://www.unrealengine.com/support
 - group: learn
-  title: ''
+  title: Unreal Engine on YouTube
   type: YouTube
   url: https://www.youtube.com/@UnrealEngine
 - group: other
-  title: ''
+  title: Unreal Engine on X
   type: X
   url: https://x.com/UnrealEngine
 - group: company
-  title: ''
+  title: Unreal Engine on Facebook
   type: Facebook
   url: https://www.facebook.com/UnrealEngine
 - group: company
-  title: ''
+  title: Unreal Engine on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/showcase/unreal-engine
 - group: commercial
@@ -197,25 +201,25 @@ plans:
 - name: Unreal Engine Plans Pricing
   plan_count: 1
   slug: unreal-engine-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Unreal Engine Rate Limits
   slug: unreal-engine-rate-limits
 score:
   band: emerging
-  composite: 18.5
+  composite: 18.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.1
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 14.4
       weight: 0.15
     base: 18.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.47
+    uncapped: 18.86
   coverage:
     artifact_dirs: 10
     catalog_earned: 44.0
@@ -223,7 +227,7 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
@@ -231,16 +235,16 @@ score:
     developer_ergonomics: 23.3
     discoverability: 78.6
     operational_transparency: 33.3
-  previous_composite: 18.6
+  previous_composite: 18.5
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -251,7 +255,7 @@ security:
 - kind: domain-security
   name: Unreal Engine Domain Security
   slug: unreal-engine-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Unreal Engine Vulnerability Disclosure
   slug: unreal-engine-vulnerability-disclosure

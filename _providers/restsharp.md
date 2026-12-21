@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: RestSharp is a simple REST and HTTP API client library for .NET, wrapping HttpClient with a fluent API for making HTTP requests with automatic serialization and deserialization of request and response
@@ -165,7 +169,7 @@ plans:
 - name: RestSharp Plans Pricing
   plan_count: 3
   slug: restsharp-plans-pricing
-random_paper: 8
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: RestSharp Rate Limits
@@ -184,18 +188,18 @@ rules:
   slug: restsharp-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 20.1
+  composite: 20.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.58
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 4.6
       weight: 0.15
     base: 21.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.08
+    uncapped: 20.03
   coverage:
     artifact_dirs: 16
     catalog_earned: 49.3
@@ -211,16 +215,16 @@ score:
     developer_ergonomics: 27.9
     discoverability: 57.1
     operational_transparency: 26.2
-  previous_composite: 20.2
+  previous_composite: 20.1
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

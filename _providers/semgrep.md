@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: OpenAPI-described REST API for the Semgrep AppSec Platform. Lists deployments, projects, findings, scans, secrets, and supply chain data, and supports CI/CD and triage automation. Requires a Team or E
@@ -95,7 +99,7 @@ common:
   type: ContributionGuide
   url: https://github.com/semgrep/semgrep/blob/develop/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: LGPL-2.1
   type: License
   url: https://github.com/semgrep/semgrep/blob/develop/LICENSE
 - group: auth
@@ -144,6 +148,10 @@ common:
   title: ''
   type: FinOps
   url: finops/semgrep-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://semgrep.dev/docs/category/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -159,23 +167,23 @@ common:
   type: DataLicense
   url: data-license/semgrep-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/semgrep/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/semgrep/cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/semgrep/guardian
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.semgrep.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.semgrep.dev/.well-known/skills/index.json
 created: '2026-05-23'
@@ -201,26 +209,26 @@ network: true
 overview: 'Semgrep is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Static Analysis, SAST, Application Security, Supply Chain, and Secrets Detection.
 
 
-  Semgrep''s developer surface includes engineering blog, documentation, GitHub presence, and 22 more developer resources.'
+  Semgrep''s developer surface includes engineering blog, documentation, GitHub presence, and 23 more developer resources.'
 plans:
 - name: Semgrep Plans Pricing
   plan_count: 1
   slug: semgrep-plans-pricing
-random_paper: 27
+random_paper: 35
 rate_limits:
 - limit_count: 2
   name: Semgrep Rate Limits
   slug: semgrep-rate-limits
 score:
   band: thin
-  composite: 30.2
+  composite: 30.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.6
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 19.1
       weight: 0.15
     - against: base
       contribution: 7.78
@@ -229,7 +237,7 @@ score:
       weight: 0.1
     base: 22.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.19
+    uncapped: 30.55
   coverage:
     artifact_dirs: 23
     catalog_earned: 44.0
@@ -237,7 +245,7 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.4
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -248,7 +256,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 27.4
+  previous_composite: 30.2
   provenance:
     conformance: unknown
     mcp: first-party
@@ -257,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

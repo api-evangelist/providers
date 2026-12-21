@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-12-12'
+  score: 56.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -258,7 +262,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/inflectionio/capabilities/inflectionio-capability-edges.yml
-  title: ''
+  title: Inflection.io Business Capability Map
   type: CapabilityMap
   url: capabilities/inflectionio-capability-edges.yml
 - group: company
@@ -326,11 +330,6 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/inflectionio-changelog.yml
-- group: docs
-  href: https://artifacts.apis.io/inflectionio/openapi/_original/inflectionio-openapi-original.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/inflectionio-openapi-original.yml
 - group: other
   href: https://artifacts.apis.io/inflectionio/overlays/inflectionio-openapi-overlay.yaml
   title: ''
@@ -510,7 +509,7 @@ overview: 'Inflection.io publishes 1 API contract, indexed on the [APIs.io](http
   The Inflection.io catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Inflection.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
+  Inflection.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
 - name: Inflection.io Plans Pricing
   plan_count: 2
@@ -518,7 +517,7 @@ plans:
 - name: Inflection.io Price Estimates
   plan_count: 0
   slug: inflectionio-price-estimates
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Inflection.io Rate Limits
@@ -543,14 +542,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.6
+  composite: 69.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 3.84
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 40.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -558,9 +557,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 63.06
+    base: 63.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.58
+    uncapped: 68.99
   coverage:
     artifact_dirs: 42
     catalog_earned: 60.5
@@ -568,15 +567,15 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.4
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 66.0
+    contract_quality: 68.3
     developer_ergonomics: 62.8
     discoverability: 73.2
     operational_transparency: 54.8
-  previous_composite: 68.3
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -592,9 +591,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -608,7 +607,7 @@ security:
 - kind: domain-security
   name: Inflection.io Domain Security
   slug: inflectionio-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Inflection.io Vulnerability Disclosure
   slug: inflectionio-vulnerability-disclosure

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Software Engineering Daily provides RSS podcast feeds for its main episode stream as well as topic-specific feeds. These standard podcast RSS feeds are compatible with all major podcast clients includ
@@ -85,7 +89,7 @@ common:
   type: ContributionGuide
   url: https://github.com/SoftwareEngineeringDaily/software-engineering-daily-api/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/SoftwareEngineeringDaily/software-engineering-daily-api/blob/master/LICENSE
 - group: auth
@@ -94,59 +98,59 @@ common:
   type: DomainSecurity
   url: security/software-engineering-daily-domain-security.yml
 - group: company
-  title: ''
+  title: Software Engineering Daily Website
   type: Website
   url: https://softwareengineeringdaily.com/
 - group: company
-  title: ''
+  title: About Software Engineering Daily
   type: About
   url: https://softwareengineeringdaily.com/about/
 - group: commercial
-  title: ''
+  title: Premium Membership
   type: Pricing
   url: https://softwareengineeringdaily.com/premium/
 - group: other
-  title: ''
+  title: Main Podcast RSS Feed
   type: RSSFeed
   url: https://softwareengineeringdaily.com/feed/podcast/
 - group: other
-  title: ''
+  title: Topic RSS Feeds
   type: RSSFeeds
   url: https://softwareengineeringdaily.com/2017/07/05/new-topic-feeds/
 - group: build
-  title: ''
+  title: Backend API Repository
   type: GitHubRepository
   url: https://github.com/SoftwareEngineeringDaily/software-engineering-daily-api
 - group: docs
-  title: ''
+  title: API Getting Started Guide
   type: Documentation
   url: https://softwareengineeringdaily.github.io/Backend/gettingstarted/
 - group: other
-  title: ''
+  title: Software Engineering Daily on Apple Podcasts
   type: Podcast
   url: https://podcasts.apple.com/podcast/software-engineering-daily/id1019576853
 - group: other
-  title: ''
+  title: Software Engineering Daily on Spotify
   type: Podcast
   url: https://open.spotify.com/show/6UCtBYL29hwhw4YbTdX83N
 - group: other
-  title: ''
+  title: Software Engineering Daily on X
   type: X
   url: https://twitter.com/software_daily
 - group: company
-  title: ''
+  title: Software Engineering Daily on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/software-engineering-daily
 - group: build
-  title: ''
+  title: Software Engineering Daily on GitHub
   type: GitHubOrganization
   url: https://github.com/softwareengineeringdaily
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://softwareengineeringdaily.com/tos/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://softwareengineeringdaily.com/privacy-policy/
 - group: other
@@ -198,7 +202,7 @@ plans:
 - name: Software Engineering Daily Plans Pricing
   plan_count: 3
   slug: software-engineering-daily-plans-pricing
-random_paper: 27
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Software Engineering Daily Rate Limits
@@ -221,10 +225,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.3
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 13.1
       weight: 0.15
     - against: base
       contribution: 2.62
@@ -233,7 +237,7 @@ score:
       weight: 0.1
     base: 23.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.08
+    uncapped: 26.14
   coverage:
     artifact_dirs: 15
     catalog_earned: 52.3
@@ -259,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

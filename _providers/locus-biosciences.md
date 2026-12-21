@@ -27,34 +27,67 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
-api_count: 0
-artifact_total: 1
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: API documented on the developer portal but no machine‑readable contract was found.
+  name: Locus Biosciences API
+  slug: locus-biosciences-api
+artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/locus-biosciences/llms/locus-biosciences-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/locus-biosciences-llms.txt
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.locus-bio.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.locus-bio.com/media/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.locus-bio.com/management/jamie-kime/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://dev.locus-bio.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.locus-bio.com/
 - group: other
   href: https://artifacts.apis.io/locus-biosciences/hosts/locus-biosciences-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/locus-biosciences-hosts.yml
 - group: other
   href: https://artifacts.apis.io/locus-biosciences/vendors/locus-biosciences-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/locus-biosciences-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/locus-biosciences/security/locus-biosciences-domain-security.yml
@@ -64,43 +97,58 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://www.locus-bio.com
+coverage:
+  checked: '2026-12-19'
+  detail: Developer portal https://dev.locus-bio.com provides documentation but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract could be retrieved.
+  evidence:
+  - status: 404
+    url: https://dev.locus-bio.com/openapi.json
+  - status: 0
+    url: https://api.locus-bio.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-06'
-description: 'Locus Biosciences is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Locus Biosciences develops precision bacteriophage therapies powered by intelligent automation to treat bacterial infections and immunology disorders. Leveraging its award‑winning manufacturing facility in North Carolina, the company engineers custom phage products for resistant pathogens, offering innovative solutions for infectious disease, pneumonia, and ophthalmic infections. The platform integrates AI‑designed phage design, rapid development pipelines, and clinical collaborations to address unmet medical needs across a range of bacterial challenges.
+image: https://www.locus-bio.com/wp-content/uploads/2026/08/1.jpg
 layout: provider
 modified: '2026-12-06'
 name: Locus Biosciences
 nav: Providers
 network: true
-overview: Locus Biosciences is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 18
+overview: 'Locus Biosciences is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Biotechnology, Therapeutics, Bacteriophage, Precision Medicine, and Artificial Intelligence.
+
+
+  Locus Biosciences'' developer surface includes documentation and 9 more developer resources.'
+random_paper: 34
 score:
   band: minimal
-  composite: 0.4
+  composite: 10.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.44
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 5.5
       weight: 0.15
-    base: 2.68
+    base: 12.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 10.77
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 10.4
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 18.6
+    discoverability: 67.9
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -108,17 +156,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
+  previous_composite: 0.4
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -128,9 +176,14 @@ security:
 - kind: domain-security
   name: Locus Biosciences Domain Security
   slug: locus-biosciences-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS
 slug: locus-biosciences
 tags:
+- Biotechnology
+- Therapeutics
+- Bacteriophage
+- Precision Medicine
+- Artificial Intelligence
 - Company
-website: https://www.nasdaqprivatemarket.com/
+website: https://www.locus-bio.com
 ---

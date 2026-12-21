@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: AI risk assessment and agent security platform API
@@ -57,7 +61,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/redthreadsec-com/capabilities/redthreadsec-com-capability-edges.yml
-  title: ''
+  title: Redthread Business Capability Map
   type: CapabilityMap
   url: capabilities/redthreadsec-com-capability-edges.yml
 - group: design
@@ -211,7 +215,7 @@ overview: 'Redthread is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Redthread''s developer surface includes pricing, getting-started guide, documentation, engineering blog, and 21 more developer resources.'
-random_paper: 2
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -227,26 +231,26 @@ rules:
   slug: redthreadsec-com-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 32.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     base: 29.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.32
+    uncapped: 32.38
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
@@ -254,7 +258,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 69.6
     operational_transparency: 9.5
-  previous_composite: 32.4
+  previous_composite: 32.3
   provenance:
     conformance: derived
     contracts:
@@ -268,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -280,7 +284,7 @@ security:
 - kind: domain-security
   name: Redthread Domain Security
   slug: redthreadsec-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Redthread Vulnerability Disclosure
   slug: redthreadsec-com-vulnerability-disclosure

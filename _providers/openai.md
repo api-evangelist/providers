@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-12-12'
+  score: 58.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 207
   human_in_the_loop: 0
@@ -1145,6 +1149,11 @@ apis:
     question: What messages were in a stored chat completion?
   phrasing_ops: 6
   slug: openai-chat-completions-api
+- baseURL: https://api.openai.com/v1
+  baseurl_source: declared
+  description: The OpenAI API API from OpenAI, for openai api.
+  name: OpenAI OpenAI API
+  slug: openai-openai-api-api
 arazzos:
 - description: Create an assistant, open a thread, add a message, run it, poll the run, and read the reply.
   name: OpenAI Assistant Run
@@ -1197,7 +1206,7 @@ arazzos:
 - description: Attach a file to a vector store, wait until it is indexed, then run a semantic search.
   name: OpenAI Vector Store Search
   slug: openai-vector-store-search-workflow
-artifact_total: 308
+artifact_total: 315
 asyncapis:
 - description: The OpenAI Realtime API provides low-latency, bidirectional, event-driven communication with multimodal models that natively support speech-to-speech, text, and audio in a single conversation. This As
   name: OpenAI Realtime API
@@ -1372,6 +1381,34 @@ collections:
   name: OpenAI Assistants Videos API
   slug: open-openai-videos-api
 common:
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://openai.com/policies/sub-processor-list/
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://privacy.openai.com/
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://openai.com/policies/privacy-policy/
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://developers.openai.com/api/docs/guides/your-data
+- group: other
+  title: ''
+  type: AITransparency
+  url: https://help.openai.com/en/articles/8912793-c2pa-in-chatgpt-images
+- group: other
+  title: ''
+  type: AgeAssurance
+  url: https://openai.com/index/building-towards-age-prediction/
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://openai.com/transparency-and-content-moderation/
 - group: build
   href: https://artifacts.apis.io/openai/integrations/openai-integration-edges.yml
   title: ''
@@ -1486,7 +1523,7 @@ common:
   url: https://openai.com/
 - group: other
   href: https://artifacts.apis.io/openai/capabilities/openai-capability-edges.yml
-  title: ''
+  title: OpenAI Business Capability Map
   type: CapabilityMap
   url: capabilities/openai-capability-edges.yml
 - group: agent
@@ -1520,77 +1557,77 @@ common:
   url: https://www.postman.com/kinlaneapi/openai/overview
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-batch-job-workflow.yml
-  title: ''
+  title: OpenAI Batch Job
   type: Arazzo
   url: arazzo/openai-batch-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-cancel-fine-tuning-job-workflow.yml
-  title: ''
+  title: OpenAI Cancel Fine-Tuning Job
   type: Arazzo
   url: arazzo/openai-cancel-fine-tuning-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-chat-then-speak-workflow.yml
-  title: ''
+  title: OpenAI Chat then Speak
   type: Arazzo
   url: arazzo/openai-chat-then-speak-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-create-embedding-workflow.yml
-  title: ''
+  title: OpenAI Create Embedding
   type: Arazzo
   url: arazzo/openai-create-embedding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-download-batch-results-workflow.yml
-  title: ''
+  title: OpenAI Download Batch Results
   type: Arazzo
   url: arazzo/openai-download-batch-results-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-fine-tuning-job-workflow.yml
-  title: ''
+  title: OpenAI Fine-Tuning Job
   type: Arazzo
   url: arazzo/openai-fine-tuning-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-generate-image-workflow.yml
-  title: ''
+  title: OpenAI Moderate then Generate Image
   type: Arazzo
   url: arazzo/openai-generate-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-list-models-then-chat-workflow.yml
-  title: ''
+  title: OpenAI List Models then Create Chat Completion
   type: Arazzo
   url: arazzo/openai-list-models-then-chat-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-moderate-then-chat-workflow.yml
-  title: ''
+  title: OpenAI Moderate then Chat
   type: Arazzo
   url: arazzo/openai-moderate-then-chat-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-retrieve-and-delete-model-workflow.yml
-  title: ''
+  title: OpenAI Retrieve and Delete Fine-Tuned Model
   type: Arazzo
   url: arazzo/openai-retrieve-and-delete-model-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-transcribe-then-summarize-workflow.yml
-  title: ''
+  title: OpenAI Transcribe then Summarize
   type: Arazzo
   url: arazzo/openai-transcribe-then-summarize-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-upload-and-verify-file-workflow.yml
-  title: ''
+  title: OpenAI Upload and Verify File
   type: Arazzo
   url: arazzo/openai-upload-and-verify-file-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-vector-store-file-batch-workflow.yml
-  title: ''
+  title: OpenAI Vector Store File Batch
   type: Arazzo
   url: arazzo/openai-vector-store-file-batch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-vector-store-ingest-file-workflow.yml
-  title: ''
+  title: OpenAI Vector Store Ingest File
   type: Arazzo
   url: arazzo/openai-vector-store-ingest-file-workflow.yml
 - group: design
   href: https://artifacts.apis.io/openai/arazzo/openai-vector-store-search-workflow.yml
-  title: ''
+  title: OpenAI Vector Store Search
   type: Arazzo
   url: arazzo/openai-vector-store-search-workflow.yml
 - group: company
@@ -1598,98 +1635,98 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/openai
 - group: start
-  title: ''
+  title: Overview - OpenAI API
   type: Portal
   url: https://platform.openai.com/docs/overview
 - group: start
-  title: ''
+  title: Developer quickstart - OpenAI API
   type: GettingStarted
   url: https://platform.openai.com/docs/quickstart
 - group: build
-  title: ''
+  title: Libraries - OpenAI API
   type: SDKs
   url: https://platform.openai.com/docs/libraries
 - group: operate
-  title: ''
+  title: Categories - OpenAI Developer Community
   type: Forums
   url: https://community.openai.com/categories
 - group: operate
-  title: ''
+  title: Rate limits - OpenAI API
   type: RateLimits
   url: https://platform.openai.com/docs/guides/rate-limits
 - group: operate
-  title: ''
+  title: Deprecations - OpenAI API
   type: Deprecations
   url: https://platform.openai.com/docs/deprecations
 - group: commercial
-  title: ''
+  title: Terms & policies | OpenAI
   type: TermsOfService
   url: https://openai.com/policies/
 - group: commercial
-  title: ''
+  title: Terms of use | OpenAI
   type: TermsOfService
   url: https://openai.com/policies/terms-of-use/
 - group: commercial
-  title: ''
+  title: Privacy policy | OpenAI
   type: PrivacyPolicy
   url: https://openai.com/policies/privacy-policy/
 - group: docs
-  title: ''
+  title: Overview - OpenAI API
   type: Documentation
   url: https://platform.openai.com/docs/overview
 - group: operate
-  title: ''
+  title: OpenAI Help Center
   type: Support
   url: https://help.openai.com/en
 - group: operate
-  title: ''
+  title: OpenAI Status
   type: StatusPage
   url: https://status.openai.com/
 - group: auth
-  title: ''
+  title: API Reference - OpenAI API
   type: Authentication
   url: https://platform.openai.com/docs/api-reference/authentication
 - group: design
-  title: ''
+  title: API Reference - OpenAI API
   type: Webhooks
   url: https://platform.openai.com/docs/api-reference/webhook_events/response
 - group: docs
   href: https://artifacts.apis.io/openai/json-schema/openai-chat-completion-schema.json
-  title: ''
+  title: Chat Completion JSON Schema
   type: JSONSchema
   url: json-schema/openai-chat-completion-schema.json
 - group: docs
   href: https://artifacts.apis.io/openai/json-schema/openai-embedding-schema.json
-  title: ''
+  title: Embedding JSON Schema
   type: JSONSchema
   url: json-schema/openai-embedding-schema.json
 - group: design
   href: https://artifacts.apis.io/openai/json-ld/openai-context.jsonld
-  title: ''
+  title: OpenAI JSON-LD Context
   type: JSONLD
   url: json-ld/openai-context.jsonld
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/openai
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://openai.com/api/pricing/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://openai.com/api/pricing/
 - group: other
-  title: ''
+  title: Tiers
   type: Tiers
   url: https://openai.com/api/pricing/
 - group: operate
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: https://developers.openai.com/api/docs/guides/rate-limits
 - group: operate
-  title: ''
+  title: OpenAI Status
   type: StatusPage
   url: https://status.openai.com/
 - group: auth
@@ -1697,192 +1734,192 @@ common:
   type: API Keys
   url: https://platform.openai.com/api-keys
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://platform.openai.com/signup
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://platform.openai.com/login
 - group: operate
-  title: ''
+  title: Developer Changelog
   type: ChangeLog
   url: https://developers.openai.com/changelog/
 - group: company
-  title: ''
+  title: OpenAI Developer Blog
   type: Blog
   url: https://developers.openai.com/blog/
 - group: learn
-  title: ''
+  title: OpenAI Cookbook
   type: Cookbook
   url: https://cookbook.openai.com/
 - group: other
-  title: ''
+  title: Safety Best Practices
   type: SafetyBestPractices
   url: https://platform.openai.com/docs/guides/safety-best-practices
 - group: other
-  title: ''
+  title: Production Best Practices
   type: BestPractices
   url: https://platform.openai.com/docs/guides/production-best-practices
 - group: auth
-  title: ''
+  title: Security and Privacy
   type: Security
   url: https://openai.com/security-and-privacy/
 - group: docs
-  title: ''
+  title: Administration API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/administration
 - group: docs
-  title: ''
+  title: Audit Logs API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/audit-logs
 - group: docs
-  title: ''
+  title: Usage API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/usage
 - group: docs
-  title: ''
+  title: Function Calling Guide
   type: Documentation
   url: https://platform.openai.com/docs/guides/function-calling
 - group: docs
-  title: ''
+  title: Structured Outputs Guide
   type: Documentation
   url: https://platform.openai.com/docs/guides/structured-outputs
 - group: build
-  title: ''
+  title: OpenAI OpenAPI Specification
   type: GitHubRepository
   url: https://github.com/openai/openai-openapi
 - group: docs
   href: https://artifacts.apis.io/openai/openapi/_original/openai-openapi-master.yml
-  title: ''
+  title: OpenAI OpenAPI Master Specification
   type: OpenAPI
   url: openapi/_original/openai-openapi-master.yml
 - group: build
-  title: ''
+  title: OpenAI Python SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-python
 - group: build
-  title: ''
+  title: OpenAI Node SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-node
 - group: build
-  title: ''
+  title: OpenAI Go SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-go
 - group: build
-  title: ''
+  title: OpenAI .NET SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-dotnet
 - group: build
-  title: ''
+  title: OpenAI Java SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-java
 - group: build
-  title: ''
+  title: OpenAI Ruby SDK
   type: GitHubRepository
   url: https://github.com/openai/openai-ruby
 - group: build
-  title: ''
+  title: OpenAI Agents SDK (Python)
   type: GitHubRepository
   url: https://github.com/openai/openai-agents-python
 - group: build
-  title: ''
+  title: OpenAI Agents SDK (JavaScript)
   type: GitHubRepository
   url: https://github.com/openai/openai-agents-js
 - group: build
-  title: ''
+  title: OpenAI Codex CLI
   type: GitHubRepository
   url: https://github.com/openai/codex
 - group: build
-  title: ''
+  title: OpenAI Skills Catalog
   type: GitHubRepository
   url: https://github.com/openai/skills
 - group: build
-  title: ''
+  title: OpenAI gpt-oss Open-Weight Models
   type: GitHubRepository
   url: https://github.com/openai/gpt-oss
 - group: build
-  title: ''
+  title: OpenAI Realtime Agents Demo
   type: GitHubRepository
   url: https://github.com/openai/openai-realtime-agents
 - group: build
-  title: ''
+  title: OpenAI Whisper
   type: GitHubRepository
   url: https://github.com/openai/whisper
 - group: build
-  title: ''
+  title: tiktoken Tokenizer
   type: GitHubRepository
   url: https://github.com/openai/tiktoken
 - group: commercial
-  title: ''
+  title: Service Terms
   type: TermsOfService
   url: https://openai.com/policies/service-terms/
 - group: docs
-  title: ''
+  title: Webhooks Guide
   type: Documentation
   url: https://platform.openai.com/docs/guides/webhooks
 - group: docs
-  title: ''
+  title: Webhook Events API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/webhook-events
 - group: docs
-  title: ''
+  title: Deep Research Guide
   type: Documentation
   url: https://developers.openai.com/api/docs/guides/deep-research/
 - group: docs
-  title: ''
+  title: Voice Agents Guide
   type: Documentation
   url: https://developers.openai.com/api/docs/guides/voice-agents/
 - group: docs
-  title: ''
+  title: Code Generation Guide
   type: Documentation
   url: https://developers.openai.com/api/docs/guides/code-generation/
 - group: docs
-  title: ''
+  title: Images and Vision Guide
   type: Documentation
   url: https://platform.openai.com/docs/guides/images-vision
 - group: docs
-  title: ''
+  title: Conversation State Guide
   type: Documentation
   url: https://developers.openai.com/api/docs/guides/conversation-state/
 - group: docs
-  title: ''
+  title: Migrate to Responses API Guide
   type: Documentation
   url: https://developers.openai.com/api/docs/guides/migrate-to-responses/
 - group: docs
-  title: ''
+  title: Containers API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/containers
 - group: docs
-  title: ''
+  title: Container Files API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/container-files
 - group: docs
-  title: ''
+  title: ChatKit API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/chatkit
 - group: docs
-  title: ''
+  title: Videos API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/videos
 - group: docs
-  title: ''
+  title: Conversations API Reference
   type: Documentation
   url: https://platform.openai.com/docs/api-reference/conversations/create
 - group: start
-  title: ''
+  title: OpenAI for Developers
   type: Portal
   url: https://developers.openai.com/
 - group: docs
-  title: ''
+  title: OpenAI API Reference
   type: Documentation
   url: https://developers.openai.com/api/reference/
 - group: docs
-  title: ''
+  title: OpenAI Codex
   type: Documentation
   url: https://developers.openai.com/codex
 - group: build
-  title: ''
+  title: OpenAI ChatKit JS SDK
   type: GitHubRepository
   url: https://github.com/openai/chatkit-js
 - group: design
@@ -1896,7 +1933,7 @@ common:
   type: Vocabulary
   url: vocabulary/openai-vocabulary.yaml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/skills
 - group: agent
@@ -2100,47 +2137,47 @@ common:
   type: DataLicense
   url: data-license/openai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/codex-plugin-cc
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/codex-security
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/tunnel-client
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/openai-codemod
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/openai-developers-for-claude
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/community-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/openai-developers-for-cursor
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/symphony
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/mcp-extensions
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openai/redcard
 created: '2024-04-14'
@@ -2270,6 +2307,12 @@ json_schemas:
 - name: TranslationResponse
   property_count: 5
   slug: openai-audio-translation-response
+- name: ChatCompletionList
+  property_count: 5
+  slug: openai-chat-completion-list
+- name: ChatCompletionMessageList
+  property_count: 5
+  slug: openai-chat-completion-message-list
 - name: OpenAI Chat Completion
   property_count: 8
   slug: openai-chat-completion
@@ -2297,6 +2340,15 @@ json_schemas:
 - name: ToolCall
   property_count: 3
   slug: openai-chat-completions-tool-call
+- name: CreateChatCompletionRequest
+  property_count: 37
+  slug: openai-create-chat-completion-request
+- name: CreateChatCompletionResponse
+  property_count: 10
+  slug: openai-create-chat-completion-response
+- name: CreateChatCompletionStreamResponse
+  property_count: 10
+  slug: openai-create-chat-completion-stream-response
 - name: CreateContentProvenanceBody
   property_count: 1
   slug: openai-create-content-provenance-body
@@ -2366,6 +2418,9 @@ json_schemas:
 - name: LiveForkRequest
   property_count: 2
   slug: openai-live-fork-request
+- name: Metadata
+  property_count: 0
+  slug: openai-metadata
 - name: OrganizationDataRetention
   property_count: 2
   slug: openai-organization-data-retention
@@ -2550,20 +2605,20 @@ modified: '2026-09-16'
 name: OpenAI
 nav: Providers
 network: true
-overview: 'OpenAI publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Responses API, Moderations API, Batch API, and 47 more. Tagged areas include LLM, OpenAI, Artificial Intelligence, Generative AI, and Chatbots.
+overview: 'OpenAI publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Responses API, Moderations API, Batch API, and 48 more. Tagged areas include LLM, OpenAI, Artificial Intelligence, Generative AI, and Chatbots.
 
 
   The OpenAI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 5 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  OpenAI''s developer surface includes pricing, authentication, developer portal, getting-started guide, documentation, support, signup flow, and 166 more developer resources.'
+  OpenAI''s developer surface includes pricing, authentication, developer portal, getting-started guide, documentation, support, signup flow, and 173 more developer resources.'
 plans:
 - name: OpenAI Plans Pricing
-  plan_count: 27
+  plan_count: 17
   slug: openai-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
-- limit_count: 6
+- limit_count: 4
   name: OpenAI Rate Limits
   slug: openai-rate-limits
 rules:
@@ -2591,16 +2646,16 @@ rules:
     warn: 5
   slug: openai-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: OpenAI API Rules
-  rule_count: 15
+  rule_count: 67
   severity_counts:
-    error: 10
+    error: 45
     hint: 0
-    info: 3
-    warn: 2
+    info: 5
+    warn: 17
   slug: openai-rules
 - authorship: generated
   effective_rule_count: 57
@@ -2621,14 +2676,14 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 82.4
+  composite: 87.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.58
+      contribution: 7.5
       facet: regulatory
       mean: 17.9
-      score: 41.8
+      score: 67.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2636,21 +2691,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 79.5
+    base: 80.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.38
+    uncapped: 87.72
   coverage:
-    artifact_dirs: 56
+    artifact_dirs: 59
     catalog_earned: 74.0
     catalog_earned_first_party: 24.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 5.3
   facets:
     access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 72.5
+    contract_quality: 78.2
     developer_ergonomics: 89.5
     discoverability: 65.0
     operational_transparency: 95.2
@@ -2659,15 +2714,15 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 83.8
+  previous_composite: 82.4
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 48
+      marker_coverage: 91.8
+      total: 49
     mcp: first-party
     skills: first-party
   regulatory:
@@ -2681,10 +2736,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 67.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 770
   human_in_the_loop: 19
@@ -1857,6 +1861,32 @@ apis:
   baseurl_source: declared
   description: The mydeviceportal API from Cisco Identity Services Engine — 2 operation(s) for mydeviceportal.
   name: Cisco Identity Services Engine Mydeviceportal API
+  phrasing_intents:
+  - id: getMydeviceportal
+    intent: List my device portals (legacy)
+    question: How do I list the legacy my device portals?
+  - id: postMydeviceportal
+    intent: Create a my device portal (legacy)
+    question: How do I create a my device portal with the legacy endpoint?
+  - id: getMydeviceportalByPortalId
+    intent: Get a my device portal (legacy)
+    question: How do I read one my device portal by ID with the legacy endpoint?
+  - id: putMydeviceportalByPortalId
+    intent: Update a my device portal (legacy)
+    question: How do I update an existing my device portal with the legacy endpoint?
+  - id: deleteMydeviceportalByPortalId
+    intent: Delete a my device portal (legacy)
+    question: How do I delete a my device portal with the legacy endpoint?
+  - id: getErsConfigMydeviceportalByPortalId
+    intent: Get a my device portal (ERS config)
+    question: How do I fetch one my device portal from the ERS config API?
+  - id: putErsConfigMydeviceportalByPortalId
+    intent: Update a my device portal (ERS config)
+    question: How do I update a my device portal through the ERS config API?
+  - id: deleteErsConfigMydeviceportalByPortalId
+    intent: Delete a my device portal (ERS config)
+    question: How do I delete a my device portal through the ERS config API?
+  phrasing_ops: 11
   slug: cisco-ise-mydeviceportal-api
 - baseURL: https://{server}:{port}/ers/config
   baseurl_source: declared
@@ -3284,6 +3314,32 @@ apis:
   baseurl_source: declared
   description: The sgmappinggroup API from Cisco Identity Services Engine — 13 operation(s) for sgmappinggroup.
   name: Cisco Identity Services Engine Sgmappinggroup API
+  phrasing_intents:
+  - id: getSgmappinggroup
+    intent: List IP-to-SGT mapping groups (ERS)
+    question: Which IP-to-SGT mapping groups exist in the ERS configuration?
+  - id: postSgmappinggroup
+    intent: Create an IP-to-SGT mapping group (ERS)
+    question: How do I create a new IP-to-SGT mapping group in the ERS configuration?
+  - id: getSgmappinggroupDeployStatus
+    intent: Check IP-to-SGT mapping group deployment status
+    question: Has the IP-to-SGT mapping group deployment finished?
+  - id: putSgmappinggroupByIdDeploy
+    intent: Deploy an IP-to-SGT mapping group by ID
+    question: How do I deploy one IP-to-SGT mapping group to the network?
+  - id: putSgmappinggroupDeployall
+    intent: Deploy all IP-to-SGT mapping groups
+    question: How do I deploy every IP-to-SGT mapping group at once?
+  - id: getSgmappinggroupById
+    intent: Get an IP-to-SGT mapping group (ERS)
+    question: What does one ERS IP-to-SGT mapping group contain?
+  - id: putSgmappinggroupById
+    intent: Update an IP-to-SGT mapping group (ERS)
+    question: How do I change an existing IP-to-SGT mapping group in ERS?
+  - id: deleteSgmappinggroupById
+    intent: Delete an IP-to-SGT mapping group (ERS)
+    question: How do I remove an IP-to-SGT mapping group from ERS?
+  phrasing_ops: 19
   slug: cisco-ise-sgmappinggroup-api
 - baseURL: https://{server}:{port}/ers/config
   baseurl_source: declared
@@ -4448,7 +4504,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/cisco-ise/capabilities/cisco-ise-capability-edges.yml
-  title: ''
+  title: Cisco Identity Services Engine Business Capability Map
   type: CapabilityMap
   url: capabilities/cisco-ise-capability-edges.yml
 - group: auth
@@ -4462,7 +4518,7 @@ common:
   type: DomainSecurity
   url: security/cisco-ise-domain-security.yml
 - group: other
-  title: ''
+  title: Cisco
   type: ParentCompany
   url: https://apis.io/providers/cisco/
 - group: start
@@ -4518,12 +4574,12 @@ common:
   type: Terraform
   url: https://github.com/CiscoDevNet/terraform-provider-ise
 - group: other
-  title: ''
+  title: CiscoISE Terraform provider
   type: Terraform
   url: https://github.com/CiscoISE/terraform-provider-ciscoise
 - group: docs
   href: https://artifacts.apis.io/cisco-ise/openapi/_original/cisco-ise-openapi-index.yml
-  title: ''
+  title: Harvested OpenAPI index with provenance
   type: OpenAPI Index
   url: openapi/_original/cisco-ise-openapi-index.yml
 - group: build
@@ -4533,7 +4589,7 @@ common:
   url: packages/cisco-ise-packages.yml
 - group: build
   href: https://artifacts.apis.io/cisco-ise/packages/cisco-ise-packages.yml
-  title: ''
+  title: Cisco ISE first-party SDKs
   type: SDKs
   url: packages/cisco-ise-packages.yml
 - group: auth
@@ -4542,7 +4598,7 @@ common:
   type: Authentication
   url: authentication/cisco-ise-authentication.yml
 - group: auth
-  title: ''
+  title: Authentication documentation
   type: Authentication
   url: https://developer.cisco.com/docs/identity-services-engine/latest/authentication/
 - group: design
@@ -4561,7 +4617,7 @@ common:
   type: Lifecycle
   url: lifecycle/cisco-ise-lifecycle.yml
 - group: operate
-  title: ''
+  title: API deprecation and sunset policy
   type: Deprecation
   url: https://developer.cisco.com/docs/identity-services-engine/latest/versioning/
 - group: operate
@@ -4570,7 +4626,7 @@ common:
   url: https://developer.cisco.com/docs/identity-services-engine/latest/changelog/
 - group: operate
   href: https://artifacts.apis.io/cisco-ise/changelog/cisco-ise-changelog.yml
-  title: ''
+  title: Structured changelog artifact
   type: ChangeLog
   url: changelog/cisco-ise-changelog.yml
 - group: operate
@@ -4589,7 +4645,7 @@ common:
   type: Sandbox
   url: sandbox/cisco-ise-sandbox.yml
 - group: start
-  title: ''
+  title: Cisco DevNet Sandbox
   type: Sandbox
   url: https://developer.cisco.com/site/sandbox/
 - group: design
@@ -4628,7 +4684,7 @@ common:
   type: SecurityTxt
   url: well-known/cisco-ise-security.txt
 - group: auth
-  title: ''
+  title: Cisco security vulnerability policy
   type: Security
   url: https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html
 - group: auth
@@ -4637,12 +4693,12 @@ common:
   type: TrustCenter
   url: security/cisco-ise-trust-center.yml
 - group: auth
-  title: ''
+  title: 'Cisco ISE FIPS 140-2 validated cryptographic module (NIST CMVP certificate #4036)'
   type: Compliance
   url: https://www.cisco.com/c/en/us/td/docs/security/ise/3-5/compatibility_doc/b_ise_sdt_35.html
 - group: agent
   href: https://artifacts.apis.io/cisco-ise/mcp/cisco-ise-mcp.yml
-  title: ''
+  title: Derived candidate MCP tool set — Cisco publishes no first-party MCP server for ISE
   type: MCPCandidate
   url: mcp/cisco-ise-mcp.yml
 - group: other
@@ -5373,7 +5429,7 @@ plans:
 - name: Cisco Identity Services Engine Plans Pricing
   plan_count: 0
   slug: cisco-ise-plans-pricing
-random_paper: 27
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Cisco Identity Services Engine Rate Limits
@@ -5393,14 +5449,14 @@ rules:
   slug: cisco-ise-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 63.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.74
+      contribution: 2.91
       facet: regulatory
       mean: 20.6
-      score: 38.9
+      score: 40.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -5408,25 +5464,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.9
+    base: 61.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.93
+    uncapped: 63.22
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 47
     catalog_earned: 63.5
     catalog_earned_first_party: 8.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.3
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 63.0
+    contract_quality: 63.5
     developer_ergonomics: 71.5
     discoverability: 89.3
     operational_transparency: 66.7
-  previous_composite: 63.3
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -5442,9 +5498,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -190,6 +194,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/klaxoon
+- group: build
+  title: ''
+  type: Integrations
+  url: https://klaxoon.com/integrations/
 - group: agent
   title: ''
   type: LlmsText
@@ -220,12 +228,12 @@ overview: 'Klaxoon publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Klaxoon catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Klaxoon''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, pricing, support, and 15 more developer resources.'
+  Klaxoon''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, pricing, support, and 16 more developer resources.'
 plans:
 - name: Klaxoon Plans Pricing
   plan_count: 3
   slug: klaxoon-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Klaxoon Rate Limits
@@ -250,18 +258,18 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.5
+  composite: 42.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.29
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 17.0
       weight: 0.15
     base: 42.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.47
+    uncapped: 42.67
   coverage:
     artifact_dirs: 22
     catalog_earned: 42.5
@@ -269,7 +277,7 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 25.5
     contract_governance: 13.6
@@ -277,7 +285,7 @@ score:
     developer_ergonomics: 53.5
     discoverability: 66.7
     operational_transparency: 33.3
-  previous_composite: 42.7
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
     contracts:
@@ -291,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

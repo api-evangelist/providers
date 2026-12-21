@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 49.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 12
 apis:
 - description: Whether your team is new to GraphQL, or seasoned experts, learn why Apollo is the fastest and safest way to build and scale your APIs.
@@ -190,163 +194,163 @@ common:
   type: DomainSecurity
   url: security/apollo-graphql-domain-security.yml
 - group: company
-  title: ''
+  title: Streamlining APIs, Databases, & Microservices | Apollo GraphQL
   type: Website
   url: https://www.apollographql.com/
 - group: commercial
-  title: ''
+  title: Apollo Pricing and Plans for GraphOS GraphQL Platform
   type: Pricing
   url: https://www.apollographql.com/pricing
 - group: docs
-  title: ''
+  title: Documentation - Apollo GraphQL Docs
   type: Documentation
   url: https://www.apollographql.com/docs
 - group: learn
-  title: ''
+  title: Learn with our GraphQL Tutorials, Examples, and Training - GraphQL Tutorials
   type: Tutorials
   url: https://www.apollographql.com/tutorials/
 - group: auth
-  title: ''
+  title: Learn with our GraphQL Tutorials, Examples, and Training - GraphQL Tutorials
   type: Certifications
   url: https://www.apollographql.com/tutorials/#certifications
 - group: company
-  title: ''
+  title: Apollo GraphQL Blog  latest insights and news on API and GraphQL solutions
   type: Blog
   url: https://www.apollographql.com/blog
 - group: other
-  title: ''
+  title: Apollo Developer Hub
   type: Hub
   url: https://www.apollographql.com/developers
 - group: operate
-  title: ''
+  title: Apollo Community - Apollo GraphQL community
   type: Forums
   url: https://community.apollographql.com/
 - group: operate
-  title: ''
+  title: Enterprise Support
   type: Support
   url: https://www.apollographql.com/enterprise/support
 - group: other
-  title: ''
+  title: Apollo GraphQL Professional Services
   type: ProfessionalServices
   url: https://www.apollographql.com/professional-services
 - group: other
-  title: ''
+  title: Apollo GraphQL Events
   type: Events
   url: https://www.apollographql.com/events
 - group: other
-  title: ''
+  title: Resources Hub | Apollo GraphQL
   type: Resources
   url: https://www.apollographql.com/resources
 - group: other
-  title: ''
+  title: 'Customer Stories: Real Impact with Apollo GraphQL'
   type: Customers
   url: https://www.apollographql.com/customers
 - group: auth
-  title: ''
+  title: 'Trust @ Apollo: Build & Scale GraphQL Safely: Tech Talks, Best Practices & More'
   type: Trust
   url: https://www.apollographql.com/trust
 - group: company
-  title: ''
+  title: Apollo GraphQL Partners
   type: Partners
   url: https://www.apollographql.com/partners
 - group: operate
-  title: ''
+  title: Apollo Support
   type: Support
   url: https://support.apollographql.com/
 - group: start
-  title: ''
+  title: Studio
   type: Signup
   url: https://studio.apollographql.com/signup
 - group: start
-  title: ''
+  title: Studio
   type: Login
   url: https://studio.apollographql.com/login?from=%2Fwelcome
 - group: company
-  title: ''
+  title: Apollo GraphQL Leadership Team
   type: AboutPage
   url: https://www.apollographql.com/leadership
 - group: company
-  title: ''
+  title: Careers at Apollo GraphQL
   type: Careers
   url: https://www.apollographql.com/careers
 - group: company
-  title: ''
+  title: Apollo GraphQL Newsroom
   type: News
   url: https://www.apollographql.com/newsroom
 - group: operate
-  title: ''
+  title: Contact Apollo GraphQL Sales
   type: Contact
   url: https://www.apollographql.com/contact-sales
 - group: operate
-  title: ''
+  title: Apollo GraphQL Help Center
   type: HelpCenter
   url: https://www.apollographql.com/help-center
 - group: commercial
-  title: ''
+  title: Apollo GraphQL Privacy Policy
   type: PrivacyPolicy
   url: https://www.apollographql.com/privacy-policy
 - group: commercial
-  title: ''
+  title: Apollo GraphQL Website Terms of Service
   type: TermsOfService
   url: https://www.apollographql.com/Apollo-Website-Terms-of-Service.pdf
 - group: commercial
-  title: ''
+  title: Apollo GraphQL Legal and Privacy Resources
   type: Legal
   url: https://www.apollographql.com/trust/legal-and-privacy
 - group: auth
-  title: ''
+  title: Apollo GraphQL Security and Compliance
   type: Security
   url: https://www.apollographql.com/trust/compliance-and-security
 - group: commercial
-  title: ''
+  title: GraphOS Data Privacy and Compliance
   type: DataPrivacy
   url: https://www.apollographql.com/trust/graphos-data-privacy-and-compliance
 - group: operate
-  title: ''
+  title: Apollo GraphQL System Status
   type: StatusPage
   url: https://status.apollographql.com/
 - group: operate
-  title: ''
+  title: Apollo Product Changelogs
   type: ChangeLog
   url: https://www.apollographql.com/docs/graphos/resources/changelog
 - group: other
-  title: ''
+  title: Why Apollo GraphQL
   type: WhyChooseUs
   url: https://www.apollographql.com/why-apollo
 - group: other
-  title: ''
+  title: Apollo GraphOS Platform
   type: Platform
   url: https://www.apollographql.com/graphos
 - group: start
-  title: ''
+  title: Apollo GraphOS Quickstart
   type: GettingStarted
   url: https://www.apollographql.com/docs/quickstart
 - group: operate
-  title: ''
+  title: Apollo IDE Support for VS Code and JetBrains
   type: IDESupport
   url: https://www.apollographql.com/docs/ide-support
 - group: build
-  title: ''
+  title: Apollo GraphQL GitHub Organization
   type: GitHubOrganization
   url: https://github.com/apollographql
 - group: company
-  title: ''
+  title: Apollo GraphQL on Twitter
   type: Twitter
   url: https://twitter.com/apollographql
 - group: company
-  title: ''
+  title: Apollo GraphQL on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/apollo-graphql
 - group: learn
-  title: ''
+  title: Apollo GraphQL on YouTube
   type: YouTube
   url: https://www.youtube.com/c/ApolloGraphQL
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/apollographql/apollo-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apollographql/skills
 - group: docs
@@ -408,11 +412,11 @@ common:
   type: DataLicense
   url: data-license/apollo-graphql-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apollographql/connect-migrate
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apollographql/graphos-factory
 coverage:
@@ -501,7 +505,7 @@ plans:
 - name: Apollo GraphQL Plans Pricing
   plan_count: 12
   slug: apollo-graphql-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Apollo GraphQL Rate Limits
@@ -532,18 +536,18 @@ rules:
   slug: apollo-graphql-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 61.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.4
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 31.1
       weight: 0.15
     base: 59.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.27
+    uncapped: 61.53
   coverage:
     artifact_dirs: 38
     catalog_earned: 72.8
@@ -551,7 +555,7 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 22.0
@@ -559,7 +563,7 @@ score:
     developer_ergonomics: 69.1
     discoverability: 85.0
     operational_transparency: 54.8
-  previous_composite: 57.3
+  previous_composite: 61.3
   provenance:
     conformance: derived
     contracts:
@@ -573,9 +577,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

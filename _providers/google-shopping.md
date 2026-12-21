@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-12-12'
+  score: 34.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -227,7 +231,7 @@ common:
   url: https://www.google.com/
 - group: other
   href: https://artifacts.apis.io/google-shopping/capabilities/google-shopping-capability-edges.yml
-  title: ''
+  title: Google Content API for Shopping Business Capability Map
   type: CapabilityMap
   url: capabilities/google-shopping-capability-edges.yml
 - group: build
@@ -345,7 +349,7 @@ plans:
 - name: Google Content API for Shopping Plans Pricing
   plan_count: 1
   slug: google-shopping-plans-pricing
-random_paper: 14
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: Google Content API for Shopping Rate Limits
@@ -381,14 +385,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 59.4
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.57
+      contribution: 2.74
       facet: regulatory
       mean: 19.5
-      score: 36.6
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -398,7 +402,7 @@ score:
       weight: 0.1
     base: 57.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.4
+    uncapped: 59.58
   coverage:
     artifact_dirs: 41
     catalog_earned: 70.2
@@ -406,7 +410,7 @@ score:
     catalog_gap: 44.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.2
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -414,7 +418,7 @@ score:
     developer_ergonomics: 50.0
     discoverability: 83.9
     operational_transparency: 38.1
-  previous_composite: 58.3
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -429,9 +433,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 36.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

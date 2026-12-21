@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -212,7 +216,7 @@ apis:
     question: Which recordings exist across all calls in my account?
   phrasing_ops: 7
   slug: bandwidth-recordings-api
-artifact_total: 272
+artifact_total: 279
 asyncapis:
 - description: Bandwidth Messaging API sends webhooks to your application for real-time message delivery notifications and inbound message alerts. Callbacks are sent via HTTP POST to the callback URL configured on t
   name: Bandwidth Messaging Events
@@ -485,7 +489,7 @@ common:
   url: https://dev.bandwidth.com/docs/voice/programmable-voice/build-free-trial
 - group: other
   href: https://artifacts.apis.io/bandwidth/capabilities/bandwidth-capability-edges.yml
-  title: ''
+  title: Bandwidth Business Capability Map
   type: CapabilityMap
   url: capabilities/bandwidth-capability-edges.yml
 - group: build
@@ -526,35 +530,35 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/bandwidth-inc
 - group: company
-  title: ''
+  title: Bandwidth
   type: Website
   url: https://www.bandwidth.com/
 - group: docs
-  title: ''
+  title: Bandwidth Developer Portal
   type: Documentation
   url: https://dev.bandwidth.com/
 - group: start
-  title: ''
+  title: Sign Up for Bandwidth
   type: Signup
   url: https://app.bandwidth.com/signup
 - group: company
-  title: ''
+  title: Bandwidth Blog
   type: Blog
   url: https://www.bandwidth.com/blog/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.bandwidth.com/legal/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.bandwidth.com/legal/privacy-policy/
 - group: operate
-  title: ''
+  title: Bandwidth System Status
   type: StatusPage
   url: https://status.bandwidth.com/
 - group: operate
-  title: ''
+  title: Bandwidth Support
   type: Support
   url: https://support.bandwidth.com/
 - group: design
@@ -587,6 +591,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/bandwidth-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.bandwidth.com/integrations/
 - group: agent
   title: ''
   type: LlmsText
@@ -602,7 +610,7 @@ common:
   type: Attestations
   url: compliance/bandwidth-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/bandwidth/Innovation-Studio-Voice-Agent-MCP-CLI
 created: '2024-01-01'
@@ -796,6 +804,14 @@ finops:
   slug: bandwidth-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bandwidth.png
+integrations:
+- name: Cisco Webex
+- name: Microsoft Teams
+- name: Zoom Phone
+- name: Twilio
+- name: Salesforce
+- name: Amazon Connect
+- name: Genesys Cloud
 json_schemas:
 - name: Bandwidth Call
   property_count: 19
@@ -1189,7 +1205,7 @@ overview: 'Bandwidth publishes 3 API contracts, indexed on the [APIs.io](https:/
   The Bandwidth catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Bandwidth''s developer surface includes pricing, changelog, getting-started guide, authentication, documentation, signup flow, engineering blog, and 50 more developer resources.'
+  Bandwidth''s developer surface includes pricing, changelog, getting-started guide, authentication, documentation, signup flow, engineering blog, and 51 more developer resources.'
 plans:
 - name: Bandwidth Plans Pricing
   plan_count: 20
@@ -1197,7 +1213,7 @@ plans:
 - name: Bandwidth Price Estimates
   plan_count: 0
   slug: bandwidth-price-estimates
-random_paper: 25
+random_paper: 29
 rate_limits:
 - limit_count: 3
   name: Bandwidth Rate Limits
@@ -1252,14 +1268,14 @@ rules:
   slug: bandwidth-spectral-rules
 score:
   band: exemplar
-  composite: 66.7
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.44
+      contribution: 1.52
       facet: regulatory
       mean: 20.4
-      score: 30.0
+      score: 30.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1269,7 +1285,7 @@ score:
       weight: 0.1
     base: 65.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.73
+    uncapped: 66.8
   coverage:
     artifact_dirs: 42
     catalog_earned: 87.0
@@ -1277,7 +1293,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -1296,7 +1312,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.9
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1312,9 +1328,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

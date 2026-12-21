@@ -1,17 +1,15 @@
 ---
 access_model:
   confidence: high
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
-  - rate-limits
-  - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -30,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-12-12'
+  score: 36.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 8
@@ -660,11 +662,6 @@ apis:
     question: What are the size, permissions and owner of a file?
   phrasing_ops: 13
   slug: daytona-io-filesystem-api
-- baseURL: https://app.daytona.io/api
-  baseurl_source: declared
-  description: The Daytona Toolbox API API from Daytona, for daytona toolbox api.
-  name: Daytona Daytona Toolbox API
-  slug: daytona-io-daytona-toolbox-api-api
 arazzos:
 - description: Register a snapshot from a container image, poll until it builds, and activate it if it lands inactive.
   name: Daytona Build and Activate a Snapshot
@@ -690,7 +687,7 @@ arazzos:
 - description: Stop a running sandbox, wait until it is fully stopped, then archive it to cold storage.
   name: Daytona Stop and Archive a Sandbox
   slug: daytona-io-stop-and-archive-sandbox-workflow
-artifact_total: 244
+artifact_total: 243
 asyncapis:
 - description: ''
   name: Daytona Io Webhooks
@@ -949,7 +946,7 @@ common:
   url: https://www.daytona.io/
 - group: other
   href: https://artifacts.apis.io/daytona-io/capabilities/daytona-io-capability-edges.yml
-  title: ''
+  title: Daytona Business Capability Map
   type: CapabilityMap
   url: capabilities/daytona-io-capability-edges.yml
 - group: agent
@@ -978,42 +975,42 @@ common:
   url: https://www.postman.com/kinlaneapi/daytona/overview
 - group: design
   href: https://artifacts.apis.io/daytona-io/arazzo/daytona-io-build-and-activate-snapshot-workflow.yml
-  title: ''
+  title: Daytona Build and Activate a Snapshot
   type: Arazzo
   url: arazzo/daytona-io-build-and-activate-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/daytona-io/arazzo/daytona-io-capture-sandbox-snapshot-workflow.yml
-  title: ''
+  title: Daytona Capture a Sandbox as a Snapshot
   type: Arazzo
   url: arazzo/daytona-io-capture-sandbox-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/daytona-io/arazzo/daytona-io-fork-sandbox-workflow.yml
-  title: ''
+  title: Daytona Fork a Sandbox
   type: Arazzo
   url: arazzo/daytona-io-fork-sandbox-workflow.yml
 - group: design
   href: https://artifacts.apis.io/daytona-io/arazzo/daytona-io-image-to-running-sandbox-workflow.yml
-  title: ''
+  title: Daytona From Container Image to Running Sandbox
   type: Arazzo
   url: arazzo/daytona-io-image-to-running-sandbox-workflow.yml
 - group: design
   href: https://artifacts.apis.io/daytona-io/arazzo/daytona-io-provision-sandbox-workflow.yml
-  title: ''
+  title: Daytona Provision a Sandbox
   type: Arazzo
   url: arazzo/daytona-io-provision-sandbox-workflow.yml
 - group: design
   href: https://artifacts.apis.io/daytona-io/arazzo/daytona-io-provision-volume-and-sandbox-workflow.yml
-  title: ''
+  title: Daytona Provision a Volume and Attach It to a New Sandbox
   type: Arazzo
   url: arazzo/daytona-io-provision-volume-and-sandbox-workflow.yml
 - group: design
   href: https://artifacts.apis.io/daytona-io/arazzo/daytona-io-restore-archived-sandbox-workflow.yml
-  title: ''
+  title: Daytona Restore an Archived Sandbox
   type: Arazzo
   url: arazzo/daytona-io-restore-archived-sandbox-workflow.yml
 - group: design
   href: https://artifacts.apis.io/daytona-io/arazzo/daytona-io-stop-and-archive-sandbox-workflow.yml
-  title: ''
+  title: Daytona Stop and Archive a Sandbox
   type: Arazzo
   url: arazzo/daytona-io-stop-and-archive-sandbox-workflow.yml
 - group: start
@@ -1117,23 +1114,23 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/daytonaio/
 - group: build
-  title: ''
+  title: Daytona Python SDK
   type: SDKs
   url: https://pypi.org/project/daytona/
 - group: build
-  title: ''
+  title: Daytona TypeScript SDK
   type: SDKs
   url: https://www.npmjs.com/package/@daytonaio/sdk
 - group: build
-  title: ''
+  title: Daytona Ruby SDK
   type: SDKs
   url: https://rubygems.org/gems/daytona
 - group: build
-  title: ''
+  title: Daytona Go SDK
   type: SDKs
   url: https://pkg.go.dev/github.com/daytonaio/daytona
 - group: build
-  title: ''
+  title: Daytona Java SDK
   type: SDKs
   url: https://central.sonatype.com/artifact/io.daytona/daytona-sdk
 - group: build
@@ -1141,15 +1138,15 @@ common:
   type: CLI
   url: https://www.daytona.io/docs/en/tools/cli
 - group: build
-  title: ''
+  title: Daytona Homebrew CLI Formula
   type: CLI
   url: https://github.com/daytonaio/homebrew-cli
 - group: other
-  title: ''
+  title: Daytona Helm Charts
   type: Resources
   url: https://github.com/daytonaio/helm-charts
 - group: other
-  title: ''
+  title: Daytona Terraform Modules
   type: Resources
   url: https://github.com/daytonaio/terraform-modules
 - group: design
@@ -1606,7 +1603,7 @@ modified: '2026-09-16'
 name: Daytona
 nav: Providers
 network: true
-overview: 'Daytona publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including API Keys API, Audit API, Computer Use API, and 26 more. Tagged areas include Artificial Intelligence, Agents, Cloud, Code Execution, and Computer Use.
+overview: 'Daytona publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including API Keys API, Audit API, Computer Use API, and 25 more. Tagged areas include Artificial Intelligence, Agents, Cloud, Code Execution, and Computer Use.
 
 
   The Daytona catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -1617,7 +1614,7 @@ plans:
 - name: Daytona Plans Pricing
   plan_count: 21
   slug: daytona-io-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 8
   name: Daytona Rate Limits
@@ -1660,14 +1657,14 @@ rules:
   slug: daytona-rules
 score:
   band: exemplar
-  composite: 80.1
+  composite: 80.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 2.09
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 29.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1675,9 +1672,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 79.01
+    base: 78.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.13
+    uncapped: 80.36
   coverage:
     artifact_dirs: 48
     catalog_earned: 96.0
@@ -1685,11 +1682,11 @@ score:
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.5
+  delta: 0.3
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 73.6
+    contract_quality: 73.5
     developer_ergonomics: 94.8
     discoverability: 78.6
     operational_transparency: 83.3
@@ -1699,15 +1696,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 71.6
+  previous_composite: 80.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 48.3
-      total: 29
+      marker_coverage: 50.0
+      total: 28
     mcp: derived
     skills: derived
   regulatory:
@@ -1715,10 +1712,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

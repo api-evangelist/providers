@@ -6,6 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - plans
   - authentication
   - rate-limits
   - security
@@ -26,25 +27,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-12-12'
+  score: 33.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -151,7 +156,11 @@ apis:
     question: How do I get every piece of data stored for a conversation?
   phrasing_ops: 10
   slug: apptentive-raw-api
-artifact_total: 17
+artifact_total: 39
+asyncapis:
+- description: ''
+  name: Apptentive Webhooks
+  slug: apptentive-webhooks
 collections:
 - collection_type: open
   name: public-api-service experimental API
@@ -166,10 +175,75 @@ collections:
   name: public-api-service experimental raw API
   slug: open-apptentive-raw-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/apptentive/plans/apptentive-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/apptentive-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/apptentive/rules/apptentive-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apptentive-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apptentive/json-ld/apptentive-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/apptentive-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/apptentive/vocabulary/apptentive-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apptentive-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/apptentive/asyncapi/apptentive-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/apptentive-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/apptentive/changelog/apptentive-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/apptentive-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/apptentive/hosts/apptentive-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/apptentive-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/apptentive/integrations/apptentive-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/apptentive-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/apptentive/vendors/apptentive-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/apptentive-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.alchemer.com/privacy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.alchemer.com/plans-pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.alchemer.com/company/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.alchemer.com/company/leadership/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.alchemer.com/help/getting-started
 - group: other
   href: https://artifacts.apis.io/apptentive/capabilities/apptentive-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Apptentive Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/apptentive-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/apptentive/rate-limits/apptentive-rate-limits.yml
@@ -272,7 +346,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: http://apptentive.com
+  url: https://www.alchemer.com/apptentive-is-now-alchemer-mobile/
 - group: commercial
   href: https://artifacts.apis.io/apptentive/terms/apptentive-terms-of-service.yml
   title: ''
@@ -291,6 +365,69 @@ common:
 created: '2026-07-17'
 description: Apptentive, now Alchemer Mobile / Alchemer Digital, is a mobile customer engagement and in-app feedback platform used to run surveys, message prompts (Notes), ratings/review prompts, and Fan Signals inside iOS, Android, React Native, and web apps. Its public Data API at data.apptentive.com gives customers read-only export and analytics access to app metrics (active users, retention, Love Percent, Net Fan Score, ratings, reviews), survey and note reporting, and raw people, device, conversation, and message records, plus a GDPR/CCPA data-request endpoint. Authentication is an X-API-KEY header issued and scoped from the Alchemer Digital dashboard; the service is SOC 2 Type 2 and ISO 27001 certified.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apptentive.png
+json_schemas:
+- name: BasicNotesResponsesObject
+  property_count: 4
+  slug: apptentive-basic-notes-responses-object
+- name: BasicSurveyResponsesObject
+  property_count: 4
+  slug: apptentive-basic-survey-responses-object
+- name: ConversationResponse
+  property_count: 4
+  slug: apptentive-conversation-response
+- name: Conversation
+  property_count: 5
+  slug: apptentive-conversation
+- name: Device
+  property_count: 24
+  slug: apptentive-device
+- name: DevicesResponse
+  property_count: 4
+  slug: apptentive-devices-response
+- name: GetGDPRStatusResponse
+  property_count: 6
+  slug: apptentive-get-gdprstatus-response
+- name: InfoResponse
+  property_count: 2
+  slug: apptentive-info-response
+- name: LovePercentResponse
+  property_count: 6
+  slug: apptentive-love-percent-response
+- name: MessagesResponse
+  property_count: 4
+  slug: apptentive-messages-response
+- name: NotesStatsRow
+  property_count: 9
+  slug: apptentive-notes-stats-row
+- name: POSTGDPRRequest
+  property_count: 4
+  slug: apptentive-postgdprrequest
+- name: POSTGDPRResponse
+  property_count: 5
+  slug: apptentive-postgdprresponse
+- name: RatingDialogResponse
+  property_count: 7
+  slug: apptentive-rating-dialog-response
+- name: ReachSDKResponse
+  property_count: 5
+  slug: apptentive-reach-sdkresponse
+- name: ReviewResponse
+  property_count: 4
+  slug: apptentive-review-response
+- name: SurveyResponsesObject
+  property_count: 4
+  slug: apptentive-survey-responses-object
+- name: SurveyResponses
+  property_count: 10
+  slug: apptentive-survey-responses
+- name: SurveyStatsRow
+  property_count: 20
+  slug: apptentive-survey-stats-row
+jsonld:
+- class_count: 81
+  name: Apptentive Context
+  property_count: 266
+  slug: apptentive-context
 layout: provider
 modified: '2026-07-18'
 name: Apptentive
@@ -299,11 +436,15 @@ network: true
 overview: 'Apptentive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Experimental API, Info API, Metrics API, and 1 more. Tagged areas include Company, Enterprise, Mobile, Customer Feedback, and Surveys.
 
 
-  The Apptentive catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Apptentive catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Apptentive''s developer surface includes authentication, documentation, support, engineering blog, and 22 more developer resources.'
-random_paper: 24
+  Apptentive''s developer surface includes changelog, pricing, getting-started guide, authentication, documentation, support, engineering blog, and 33 more developer resources.'
+plans:
+- name: Apptentive Plans Pricing
+  plan_count: 1
+  slug: apptentive-plans-pricing
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Apptentive Rate Limits
@@ -322,15 +463,15 @@ rules:
     warn: 5
   slug: apptentive-rules
 score:
-  band: developing
-  composite: 42.3
+  band: strong
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -338,25 +479,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.29
+    base: 57.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.26
+    uncapped: 58.17
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 49.5
-    catalog_earned_first_party: 8.0
-    catalog_gap: 65.5
+    artifact_dirs: 41
+    catalog_earned: 78.8
+    catalog_earned_first_party: 16.0
+    catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 15.9
   facets:
-    access_clarity: 29.8
-    contract_governance: 31.8
-    contract_quality: 51.7
-    developer_ergonomics: 36.6
-    discoverability: 73.2
-    operational_transparency: 38.1
-  previous_composite: 41.6
+    access_clarity: 55.3
+    contract_governance: 35.6
+    contract_quality: 68.3
+    developer_ergonomics: 48.3
+    discoverability: 76.8
+    operational_transparency: 59.5
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -382,10 +523,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -405,11 +546,11 @@ security:
   summary_line: AICPA SOC 2 Type 2, ISO 27001, GDPR, CCPA, HIPAA, FERPA
 skill_count: 3
 skills:
-- name: Export Apptentive app metrics
+- name: export-apptentive-app-metrics
   slug: apptentive-export-app-metrics
-- name: Export Apptentive survey responses
+- name: export-apptentive-survey-responses
   slug: apptentive-export-survey-responses
-- name: Submit and track an Apptentive GDPR/CCPA request
+- name: submit-and-track-an-apptentive-gdpr-ccpa-request
   slug: apptentive-gdpr-ccpa-request
 slug: apptentive
 tags:
@@ -421,5 +562,5 @@ tags:
 - Analytics
 - Customer Engagement
 - Voice of Customer
-website: http://apptentive.com
+website: https://www.alchemer.com/apptentive-is-now-alchemer-mobile/
 ---

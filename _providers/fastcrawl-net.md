@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-12-12'
+  score: 33.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -62,88 +66,177 @@ apis:
   baseurl_source: declared
   description: The Batch API from fastcrawl-net — 2 operation(s) for batch.
   name: fastcrawl-net Batch API
+  phrasing_intents:
+  - id: batchExtract
+    intent: Extract structured data from up to 25 URLs
+    question: How do I run one prompt and schema over a batch of URLs?
+  - id: batchScrape
+    intent: Scrape up to 50 URLs in parallel
+    question: Can I scrape up to 50 URLs at once?
+  phrasing_ops: 2
   slug: fastcrawl-net-batch-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Crawl API from fastcrawl-net — 1 operation(s) for crawl.
   name: fastcrawl-net Crawl API
+  phrasing_intents:
+  - id: crawl
+    intent: Start a web crawl
+    question: How do I crawl a website for its pages?
+  phrasing_ops: 1
   slug: fastcrawl-net-crawl-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Email API from fastcrawl-net — 1 operation(s) for email.
   name: fastcrawl-net Email API
+  phrasing_intents:
+  - id: verifyEmail
+    intent: Check whether an email address is deliverable
+    question: Is this email address actually deliverable to a real mailbox?
+  phrasing_ops: 1
   slug: fastcrawl-net-email-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Extract API from fastcrawl-net — 1 operation(s) for extract.
   name: fastcrawl-net Extract API
+  phrasing_intents:
+  - id: extract
+    intent: Extract schema from a URL
+    question: How do I get the schema of a web page from its URL?
+  phrasing_ops: 1
   slug: fastcrawl-net-extract-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   conformant_ops: 0
   description: The Health API from fastcrawl-net — 1 operation(s) for health.
   name: fastcrawl-net Health API
+  phrasing_intents:
+  - id: health
+    intent: Check liveness
+    question: Is the Fastcrawl service up?
+  phrasing_ops: 1
   slug: fastcrawl-net-health-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Image API from fastcrawl-net — 1 operation(s) for image.
   name: fastcrawl-net Image API
+  phrasing_intents:
+  - id: image
+    intent: Render HTML and CSS to a PNG
+    question: How do I turn an HTML page with CSS into a hosted PNG image?
+  phrasing_ops: 1
   slug: fastcrawl-net-image-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Map API from fastcrawl-net — 1 operation(s) for map.
   name: fastcrawl-net Map API
+  phrasing_intents:
+  - id: map
+    intent: Discover URLs from a seed
+    question: How do I find URLs starting from a seed page?
+  phrasing_ops: 1
   slug: fastcrawl-net-map-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Me API from fastcrawl-net — 1 operation(s) for me.
   name: fastcrawl-net Me API
+  phrasing_intents:
+  - id: me
+    intent: Get my current account
+    question: Which account am I authenticated as?
+  phrasing_ops: 1
   slug: fastcrawl-net-me-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Monitors API from fastcrawl-net — 1 operation(s) for monitors.
   name: fastcrawl-net Monitors API
+  phrasing_intents:
+  - id: listMonitors
+    intent: List monitors
+    question: Which monitors are set up on my account?
+  - id: createMonitor
+    intent: Create a monitor
+    question: How do I add a new monitor?
+  phrasing_ops: 2
   slug: fastcrawl-net-monitors-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Parse API from fastcrawl-net — 1 operation(s) for parse.
   name: fastcrawl-net Parse API
+  phrasing_intents:
+  - id: parse
+    intent: Convert a PDF to markdown
+    question: How do I turn a PDF into clean markdown text?
+  phrasing_ops: 1
   slug: fastcrawl-net-parse-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Pdf API from fastcrawl-net — 1 operation(s) for pdf.
   name: fastcrawl-net PDF API
+  phrasing_intents:
+  - id: pdf
+    intent: Capture a web page as a PDF
+    question: How do I turn a web page into a PDF?
+  phrasing_ops: 1
   slug: fastcrawl-net-pdf-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Scrape API from fastcrawl-net — 1 operation(s) for scrape.
   name: fastcrawl-net Scrape API
+  phrasing_intents:
+  - id: scrape
+    intent: Convert a URL to markdown
+    question: How do I turn a web page into markdown?
+  phrasing_ops: 1
   slug: fastcrawl-net-scrape-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Screenshot API from fastcrawl-net — 1 operation(s) for screenshot.
   name: fastcrawl-net Screenshot API
+  phrasing_intents:
+  - id: screenshot
+    intent: Take a PNG screenshot of a web page
+    question: Can I capture a full-page PNG screenshot of a URL?
+  phrasing_ops: 1
   slug: fastcrawl-net-screenshot-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Search API from fastcrawl-net — 1 operation(s) for search.
   name: fastcrawl-net Search API
+  phrasing_intents:
+  - id: search
+    intent: Search the web and get page content
+    question: How do I get the first few pages of a web search back as markdown?
+  phrasing_ops: 1
   slug: fastcrawl-net-search-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Usage API from fastcrawl-net — 1 operation(s) for usage.
   name: fastcrawl-net Usage API
+  phrasing_intents:
+  - id: usage
+    intent: Get credit usage
+    question: How much of my FastCrawl credit have I used?
+  phrasing_ops: 1
   slug: fastcrawl-net-usage-api
 - baseURL: https://fastcrawl.net/api/v1
   baseurl_source: declared
   description: The Webhooks API from fastcrawl-net — 2 operation(s) for webhooks.
   name: fastcrawl-net Webhooks API
+  phrasing_intents:
+  - id: webhookSecret
+    intent: Get the webhook signing secret
+    question: Where do I find the secret used to sign my Fastcrawl webhooks?
+  - id: rotateWebhookSecret
+    intent: Rotate the webhook signing secret
+    question: How do I rotate the webhook signing secret so old deliveries stop verifying?
+  phrasing_ops: 2
   slug: fastcrawl-net-webhooks-api
 artifact_total: 24
 common:
 - group: other
   href: https://artifacts.apis.io/fastcrawl-net/capabilities/fastcrawl-net-capability-edges.yml
-  title: ''
+  title: fastcrawl-net Business Capability Map
   type: CapabilityMap
   url: capabilities/fastcrawl-net-capability-edges.yml
 - group: agent
@@ -308,7 +401,7 @@ plans:
 - name: fastcrawl-net Plans Pricing
   plan_count: 2
   slug: fastcrawl-net-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: fastcrawl-net Rate Limits
@@ -328,14 +421,14 @@ rules:
   slug: fastcrawl-net-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -345,15 +438,15 @@ score:
       weight: 0.1
     base: 50.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.85
+    uncapped: 49.86
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 57.5
     catalog_earned_first_party: 16.0
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
@@ -367,7 +460,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.6
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -383,9 +476,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

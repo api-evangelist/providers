@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -63,27 +67,27 @@ common:
   type: Website
   url: https://www.heartfocus.ai/
 - group: other
-  title: ''
+  title: HeartFocus
   type: Product
   url: https://www.heartfocus.ai/product
 - group: other
-  title: ''
+  title: HeartFocus Link
   type: Product
   url: https://www.heartfocus.ai/heartfocus-link
 - group: other
-  title: ''
+  title: POCUS HeartFocus Certification
   type: Product
   url: https://www.heartfocus.ai/pocus-heartfocus-certification
 - group: docs
-  title: ''
+  title: User manuals (electronic instructions for use)
   type: Documentation
   url: https://www.heartfocus.ai/user-manuals
 - group: operate
-  title: ''
+  title: FAQ - HeartFocus
   type: FAQ
   url: https://www.heartfocus.ai/faq-heartfocus
 - group: operate
-  title: ''
+  title: FAQ - HeartFocus Link
   type: FAQ
   url: https://www.heartfocus.ai/faq-heartfocus-link
 - group: learn
@@ -112,7 +116,7 @@ common:
   type: Support
   url: https://www.heartfocus.ai/contact-us
 - group: company
-  title: ''
+  title: News
   type: Blog
   url: https://www.heartfocus.ai/news
 - group: other
@@ -120,11 +124,11 @@ common:
   type: Whitepapers
   url: https://www.heartfocus.ai/white-papers-and-publications
 - group: commercial
-  title: ''
+  title: HeartFocus Software License Agreement
   type: TermsOfService
   url: https://www.heartfocus.ai/heartfocus-software-license-agreement
 - group: commercial
-  title: ''
+  title: Portal Terms and Conditions
   type: TermsOfService
   url: https://www.heartfocus.ai/portal-terms-conditions
 - group: commercial
@@ -132,7 +136,7 @@ common:
   type: PrivacyPolicy
   url: https://www.heartfocus.ai/privacy-policy
 - group: auth
-  title: ''
+  title: Coordinated Vulnerability Disclosure (CVD)
   type: Security
   url: https://www.heartfocus.ai/security/cvd
 - group: auth
@@ -141,7 +145,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/deski-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: HIPAA & HBNR Applicability Statement
   type: Compliance
   url: https://www.heartfocus.ai/hipaa-hbnr-applicability-statement
 - group: design
@@ -238,25 +242,25 @@ plans:
 - name: DESKi Plans Pricing
   plan_count: 3
   slug: deski-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: DESKi Rate Limits
   slug: deski-rate-limits
 score:
   band: thin
-  composite: 27.8
+  composite: 28.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 2.58
       facet: regulatory
       mean: 12.1
-      score: 22.1
+      score: 29.3
       weight: 0.15
     base: 26.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.76
+    uncapped: 28.84
   coverage:
     artifact_dirs: 15
     catalog_earned: 39.0
@@ -264,7 +268,7 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
@@ -288,9 +292,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

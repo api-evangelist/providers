@@ -137,7 +137,7 @@ overview: 'Food Hygiene Alerts publishes 1 API contract, indexed on the [APIs.io
 
 
   Food Hygiene Alerts'' developer surface includes authentication and 17 more developer resources.'
-random_paper: 20
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 90

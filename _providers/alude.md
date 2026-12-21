@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -134,12 +138,12 @@ common:
   type: DataLicense
   url: data-license/alude-data-license.yml
 coverage:
-  checked: '2026-12-07'
-  detail: Alude provides a SaaS web application with no public API surface; the site and docs contain no machine‑readable specifications.
+  checked: '2026-12-12'
+  detail: Alude's public website and known hosts provide no API documentation or spec endpoints.
   evidence:
-  - status: 200
-    url: https://www.alude.com.br/
-  reason: tenant-only
+  - status: 404
+    url: https://api.com.br/openapi.json
+  reason: no-developer-program
   state: none
 created: '2026-07-17'
 description: Alude is a Brazilian proptech (real estate technology) SaaS platform that digitizes the day-to-day operations of imobiliárias (real estate agencies), brokers, and property managers. Serving more than 20,000 agencies, the platform bundles rental management with automated payment collection and reporting, instant CPF/CNPJ tenant background screening (análise de ficha), legally valid electronic signatures without digital certificates, fast fire-insurance (seguro incêndio) issuance, automated property capture and lead generation, and capitalization bonds as an alternative to traditional rental deposits. Alude is LGPD-compliant, free to try without a credit card, and backed by Ribbit Capital, Y Combinator, Global Founders Capital, and MAYA Capital. It operates as an end-to-end web application rather than a public API-first product; no developer portal, OpenAPI, or public API surface was found during enrichment.
@@ -157,29 +161,29 @@ plans:
 - name: Alude Plans Pricing
   plan_count: 3
   slug: alude-plans-pricing
-random_paper: 19
+random_paper: 3
 score:
   band: emerging
-  composite: 19.3
+  composite: 19.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -1.04
       facet: regulatory
       mean: 16.6
-      score: 7.0
+      score: 9.7
       weight: 0.15
     base: 20.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.32
+    uncapped: 19.73
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.1
+  delta: 0.4
   facets:
     access_clarity: 66.0
     contract_governance: 0.0
@@ -194,17 +198,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 12.2
-  provenance: null
+  previous_composite: 19.3
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 7.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 9.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -126,7 +130,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/fasten-health/capabilities/fasten-health-capability-edges.yml
-  title: ''
+  title: Fasten Health Business Capability Map
   type: CapabilityMap
   url: capabilities/fasten-health-capability-edges.yml
 - group: agent
@@ -157,7 +161,7 @@ common:
   type: Documentation
   url: https://docs.connect.fastenhealth.com
 - group: build
-  title: ''
+  title: fasten-onprem (flagship repo)
   type: GitHub
   url: https://github.com/fastenhealth/fasten-onprem
 - group: build
@@ -173,11 +177,11 @@ common:
   type: ChangeLog
   url: https://docs.connect.fastenhealth.com/changelog
 - group: start
-  title: ''
+  title: Fasten Connect Developer Portal
   type: Signup
   url: https://portal.connect.fastenhealth.com
 - group: commercial
-  title: ''
+  title: Contact Sales (Book a Demo)
   type: Pricing
   url: https://www.fastenhealth.com
 - group: operate
@@ -189,11 +193,11 @@ common:
   type: FAQ
   url: https://docs.connect.fastenhealth.com/faqs
 - group: commercial
-  title: ''
+  title: GPL-3.0 (Fasten OnPrem)
   type: License
   url: https://github.com/fastenhealth/fasten-onprem/blob/main/LICENSE.md
 - group: other
-  title: ''
+  title: GHCR ghcr.io/fastenhealth/fasten-onprem
   type: ContainerImage
   url: https://github.com/fastenhealth/fasten-onprem/pkgs/container/fasten-onprem
 - group: start
@@ -205,7 +209,7 @@ common:
   type: Examples
   url: https://github.com/fastenhealth/fasten-connect-quickstart
 - group: start
-  title: ''
+  title: fooclinic Demo Medical Clinic
   type: Demo
   url: https://github.com/fastenhealth/fooclinic
 - group: operate
@@ -221,7 +225,7 @@ common:
   type: Careers
   url: https://wellfound.com/company/fasten-health
 - group: start
-  title: ''
+  title: Fasten Connect Developer Portal
   type: DeveloperPortal
   url: https://portal.fastenhealth.com
 - group: docs
@@ -250,12 +254,12 @@ common:
   url: https://policy.fastenhealth.com/connect/privacy_policy.html
 - group: other
   href: https://artifacts.apis.io/fasten-health/a2a/fasten-health-a2a.yml
-  title: ''
+  title: A2A agent card served at docs.connect.fastenhealth.com (graded near-conformant)
   type: AgentCard
   url: a2a/fasten-health-a2a.yml
 - group: agent
   href: https://artifacts.apis.io/fasten-health/skills/_index.yml
-  title: ''
+  title: Provider-published Agent Skill (saved verbatim)
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -275,7 +279,7 @@ common:
   url: packages/fasten-health-packages.yml
 - group: build
   href: https://artifacts.apis.io/fasten-health/packages/fasten-health-packages.yml
-  title: ''
+  title: Stitch client SDKs (npm) + Go libraries
   type: SDKs
   url: packages/fasten-health-packages.yml
 - group: design
@@ -285,7 +289,7 @@ common:
   url: conventions/fasten-health-conventions.yml
 - group: design
   href: https://artifacts.apis.io/fasten-health/conventions/fasten-health-conventions.yml
-  title: ''
+  title: Natural-key idempotency on org_connection_id (POST /bridge/fhir/ehi-export)
   type: Idempotency
   url: conventions/fasten-health-conventions.yml
 - group: design
@@ -300,7 +304,7 @@ common:
   url: lifecycle/fasten-health-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/fasten-health/changelog/fasten-health-changelog.yml
-  title: ''
+  title: Structured changelog (72 dated entries, 2024-09-30..2026-08-04)
   type: ChangeLog
   url: changelog/fasten-health-changelog.yml
 - group: design
@@ -309,7 +313,7 @@ common:
   type: Conformance
   url: conformance/fasten-health-conformance.yml
 - group: auth
-  title: ''
+  title: SOC 2 + HIPAA, CARIN Alliance Code of Conduct signatory
   type: Compliance
   url: https://trust.fastenhealth.com/
 - group: auth
@@ -319,7 +323,7 @@ common:
   url: security/fasten-health-trust-center.yml
 - group: start
   href: https://artifacts.apis.io/fasten-health/sandbox/fasten-health-sandbox.yml
-  title: ''
+  title: FooClinic sandbox, TEFCA C-CDA fixtures, test/live key modes
   type: Sandbox
   url: sandbox/fasten-health-sandbox.yml
 - group: design
@@ -413,7 +417,7 @@ plans:
 - name: Fasten Health Plans Pricing
   plan_count: 1
   slug: fasten-health-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Fasten Health Rate Limits
@@ -438,14 +442,14 @@ scopes:
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 60.6
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.69
+      contribution: 2.24
       facet: regulatory
       mean: 12.1
-      score: 36.7
+      score: 27.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -453,9 +457,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.62
+    base: 57.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.6
+    uncapped: 59.2
   coverage:
     artifact_dirs: 43
     catalog_earned: 44.5
@@ -463,11 +467,11 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -1.4
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 58.7
+    contract_quality: 58.9
     developer_ergonomics: 76.7
     discoverability: 64.3
     operational_transparency: 45.2
@@ -476,7 +480,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 61.0
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -492,9 +496,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

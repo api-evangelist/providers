@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -63,36 +67,125 @@ apis:
   baseurl_source: declared
   description: Shipping cost calculation
   name: Komerce Cost API
+  phrasing_intents:
+  - id: calculateDomesticCost
+    intent: Estimate domestic shipping cost
+    question: How much will it cost to ship a package from one Indonesian city to another?
+  - id: calculateInternationalCost
+    intent: Estimate international shipping cost
+    question: What does it cost to ship a package from Indonesia to a country overseas?
+  - id: calculateDistrictDomesticCost
+    intent: Estimate shipping cost by district
+    question: Can I calculate domestic shipping cost using subdistrict IDs?
+  - id: calculateDeliveryPrice
+    intent: Get grouped shipping cost estimates
+    question: What are the regular, cargo and instant courier costs for a package?
+  phrasing_ops: 4
   slug: komerce-cost-api
 - baseURL: https://rajaongkir.komerce.id/api/v1
   baseurl_source: declared
   description: Destination and administrative-region lookup
   name: Komerce Destinations API
+  phrasing_intents:
+  - id: searchDomesticDestination
+    intent: Find Indonesian delivery destinations
+    question: How do I find the destination ID for a city or zip code in Indonesia?
+  - id: searchInternationalDestination
+    intent: Find a destination worldwide
+    question: How do I get the destination ID for a city outside Indonesia?
+  - id: listProvinces
+    intent: List Indonesian provinces
+    question: What provinces are available for shipping in Indonesia?
+  - id: listCities
+    intent: List cities in a province
+    question: Which cities are in a given Indonesian province?
+  - id: listDistricts
+    intent: List districts in a city
+    question: Which districts are in a particular Indonesian city?
+  - id: listSubdistricts
+    intent: List subdistricts in a district
+    question: Which subdistricts are in a given district?
+  - id: searchDeliveryDestination
+    intent: Find a destination region ID for shipping
+    question: How do I get the region ID for a city, district or postal code?
+  phrasing_ops: 7
   slug: komerce-destinations-api
 - baseURL: https://api.collaborator.komerce.id
   baseurl_source: contract
   description: The Orders API from Komerce — 4 operation(s) for orders.
   name: Komerce Orders API
+  phrasing_intents:
+  - id: storeOrder
+    intent: Create a delivery order
+    question: How do I create a delivery order for a customer?
+  - id: cancelOrder
+    intent: Cancel a delivery order
+    question: How do I cancel a delivery order?
+  - id: getOrderDetail
+    intent: Get a delivery order's details
+    question: What are the details of a delivery order?
+  - id: printOrderLabel
+    intent: Print a delivery order label
+    question: How do I print a label for a delivery order?
+  phrasing_ops: 4
   slug: komerce-orders-api
 - baseURL: https://api.collaborator.komerce.id/user
   baseurl_source: contract
   description: The Payments API from Komerce — 4 operation(s) for payments.
   name: Komerce Payments API
+  phrasing_intents:
+  - id: getPaymentMethods
+    intent: List available payment methods
+    question: Which banks and QRIS channels can I accept payments through?
+  - id: createPayment
+    intent: Create a payment transaction
+    question: How do I create a Virtual Account or QRIS payment for a customer?
+  - id: getPaymentStatus
+    intent: Check a payment's status
+    question: Has the customer paid for a payment ID yet?
+  - id: cancelPayment
+    intent: Cancel a Virtual Account payment
+    question: How do I cancel a Virtual Account payment that hasn't been paid?
+  phrasing_ops: 4
   slug: komerce-payments-api
 - baseURL: https://api.collaborator.komerce.id
   baseurl_source: contract
   description: The Pickup API from Komerce — 1 operation(s) for pickup.
   name: Komerce Pickup API
+  phrasing_intents:
+  - id: requestPickup
+    intent: Request a pickup for an order
+    question: How do I schedule a pickup for an order?
+  phrasing_ops: 1
   slug: komerce-pickup-api
 - baseURL: https://api.collaborator.komerce.id/user
   baseurl_source: contract
   description: The QRIS API from Komerce — 3 operation(s) for qris.
   name: Komerce QRIS API
+  phrasing_intents:
+  - id: uploadQris
+    intent: Upload a static QRIS image
+    question: How do I upload my merchant QRIS image so it can be used for dynamic codes?
+  - id: generateQris
+    intent: Generate a dynamic QRIS for a payment
+    question: How do I generate a dynamic QRIS code for a specific amount?
+  - id: getQrisPaymentStatus
+    intent: Check a dynamic QRIS payment
+    question: Has the payment scanned from my dynamic QRIS been received?
+  phrasing_ops: 3
   slug: komerce-qris-api
 - baseURL: https://rajaongkir.komerce.id/api/v1
   baseurl_source: declared
   description: Airway bill tracking
   name: Komerce Tracking API
+  phrasing_intents:
+  - id: trackWaybill
+    intent: Track an airway bill
+    question: Where is my airway bill right now?
+  - id: getAirwayBillHistory
+    intent: Get airway bill history
+    question: What has happened to an airway bill over time?
+  phrasing_ops: 2
   slug: komerce-tracking-api
 artifact_total: 34
 asyncapis:
@@ -361,7 +454,7 @@ plans:
 - name: Komerce Price Estimates
   plan_count: 0
   slug: komerce-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: Komerce Rate Limits
@@ -381,14 +474,14 @@ rules:
   slug: komerce-rules
 score:
   band: developing
-  composite: 46.8
+  composite: 47.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.21
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 11.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -398,7 +491,7 @@ score:
       weight: 0.1
     base: 48.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.8
+    uncapped: 47.04
   coverage:
     artifact_dirs: 41
     catalog_earned: 76.5
@@ -406,7 +499,7 @@ score:
     catalog_gap: 38.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 33.3
@@ -427,7 +520,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.1
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -443,9 +536,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

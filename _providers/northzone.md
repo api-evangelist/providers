@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: Northzone
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 39
 slug: northzone
 tags:
 - Venture Capital

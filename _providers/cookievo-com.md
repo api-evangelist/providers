@@ -38,7 +38,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/cookievo-com/capabilities/cookievo-com-capability-edges.yml
-  title: ''
+  title: Cookievo Business Capability Map
   type: CapabilityMap
   url: capabilities/cookievo-com-capability-edges.yml
 - group: agent
@@ -197,7 +197,7 @@ plans:
 - name: Cookievo Plans Pricing
   plan_count: 2
   slug: cookievo-com-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Cookievo Rate Limits

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -152,7 +156,7 @@ plans:
 - name: Virool Plans Pricing
   plan_count: 0
   slug: virool-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Virool Rate Limits
@@ -163,14 +167,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -0.85
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 9.4
       weight: 0.15
     base: 13.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.56
+    uncapped: 12.65
   coverage:
     artifact_dirs: 15
     catalog_earned: 27.0
@@ -194,9 +198,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -207,7 +211,7 @@ security:
 - kind: domain-security
   name: Virool Domain Security
   slug: virool-domain-security
-  summary_line: TLSv1.2
+  summary_line: TLSv1.3
 slug: virool
 tags:
 - Company

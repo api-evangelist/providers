@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-12-12'
+  score: 36.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://{shop}.onshopbase.com/admin
@@ -670,7 +674,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/beeketing/capabilities/beeketing-capability-edges.yml
-  title: ''
+  title: Beeketing Business Capability Map
   type: CapabilityMap
   url: capabilities/beeketing-capability-edges.yml
 - group: company
@@ -867,7 +871,7 @@ plans:
 - name: Beeketing Price Estimates
   plan_count: 0
   slug: beeketing-price-estimates
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Beeketing Rate Limits
@@ -892,14 +896,14 @@ scopes:
   summary_line: 24 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.6
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 0.77
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 24.6
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -907,9 +911,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 58.1
+    base: 58.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.58
+    uncapped: 60.71
   coverage:
     artifact_dirs: 35
     catalog_earned: 64.5
@@ -917,15 +921,15 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 59.4
+    contract_quality: 60.7
     developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 62.3
+  previous_composite: 60.6
   provenance:
     conformance: first-party
     contracts:
@@ -940,9 +944,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -956,7 +960,7 @@ security:
 - kind: domain-security
   name: Beeketing Domain Security
   slug: beeketing-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
 skills:
 - name: beeketing-fulfill-an-order

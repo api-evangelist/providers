@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-12-12'
+  score: 47.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 103
   human_in_the_loop: 0
@@ -793,7 +797,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/happyrobot/capabilities/happyrobot-capability-edges.yml
-  title: ''
+  title: Happyrobot Business Capability Map
   type: CapabilityMap
   url: capabilities/happyrobot-capability-edges.yml
 - group: company
@@ -1016,7 +1020,7 @@ overview: 'Happyrobot publishes 2 API contracts, indexed on the [APIs.io](https:
 
 
   Happyrobot''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 37 more developer resources.'
-random_paper: 4
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -1037,14 +1041,14 @@ scopes:
   summary_line: 8 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 47.8
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.08
+      contribution: 4.03
       facet: regulatory
       mean: 17.9
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1054,7 +1058,7 @@ score:
       weight: 0.1
     base: 43.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.78
+    uncapped: 47.73
   coverage:
     artifact_dirs: 34
     catalog_earned: 41.5
@@ -1076,7 +1080,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.9
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1092,9 +1096,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

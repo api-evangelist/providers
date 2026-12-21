@@ -14,16 +14,16 @@ artifact_total: 1
 common:
 - group: auth
   href: https://artifacts.apis.io/vastera/security/vastera-domain-security.yml
-  title: ''
+  title: Domain Security Profile
   type: DomainSecurity
   url: security/vastera-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/vastera/llms/vastera-llms.txt
-  title: ''
+  title: LLMs.txt
   type: LLMsTxt
   url: llms/vastera-llms.txt
 - group: other
-  title: ''
+  title: SEC EDGAR Filing History
   type: CorporateFilings
   url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001075056&type=&dateb=&owner=include&count=40
 created: '2026-07-17'
@@ -35,7 +35,7 @@ name: Vastera
 nav: Providers
 network: true
 overview: Vastera is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Global Trade Management, Supply Chain, Trade Compliance, and Logistics.
-random_paper: 2
+random_paper: 38
 screenshot: https://apis.io/screenshots/vastera/vastera-2026-09-02T165456.png
 security:
 - kind: domain-security

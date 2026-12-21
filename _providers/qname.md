@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Approval-gated REST API for WHOIS/RDAP lookups: GET /api/whois/{domain} (single), POST /api/whois/batch (batch), and GET /api/domain-traffic (traffic). Requires an admin-approved API key (qname_ prefi'
@@ -181,7 +185,7 @@ common:
   type: DataProcessing
   url: privacy/qname-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/qnameai/qname-cli
 created: '2026-09-13'
@@ -203,25 +207,25 @@ plans:
 - name: QName AI WHOIS API Plans Pricing
   plan_count: 0
   slug: qname-plans-pricing
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: QName AI WHOIS API Rate Limits
   slug: qname-rate-limits
 score:
   band: thin
-  composite: 27.6
+  composite: 27.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 27.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.63
+    uncapped: 27.81
   coverage:
     artifact_dirs: 23
     catalog_earned: 30.0
@@ -237,7 +241,7 @@ score:
     developer_ergonomics: 53.5
     discoverability: 60.7
     operational_transparency: 23.8
-  previous_composite: 27.4
+  previous_composite: 27.6
   provenance:
     conformance: derived
     mcp: derived
@@ -247,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

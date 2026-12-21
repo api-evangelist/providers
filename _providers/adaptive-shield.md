@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The Adaptive Shield REST API v1 provides programmatic access to SaaS security posture data including alerts, user and device inventory, integration configurations, security check results, violations, '
@@ -100,6 +104,10 @@ common:
   title: ''
   type: Resources
   url: https://www.crowdstrike.com/en-us/resources/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.crowdstrike.com/en-us/platform/falcon-shield/integrations/
 - group: operate
   title: ''
   type: Support
@@ -203,30 +211,30 @@ network: true
 overview: 'Adaptive Shield is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include SaaS Security, SSPM, Security Posture Management, Cybersecurity, and Cloud Security.
 
 
-  Adaptive Shield''s developer surface includes developer portal, engineering blog, support, and 19 more developer resources.'
+  Adaptive Shield''s developer surface includes developer portal, engineering blog, support, and 20 more developer resources.'
 plans:
 - name: Adaptive Shield Plans Pricing
   plan_count: 0
   slug: adaptive-shield-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Adaptive Shield Rate Limits
   slug: adaptive-shield-rate-limits
 score:
   band: thin
-  composite: 27.9
+  composite: 28.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     base: 24.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.93
+    uncapped: 28.14
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -234,7 +242,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -242,7 +250,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 83.9
     operational_transparency: 21.4
-  previous_composite: 28.1
+  previous_composite: 27.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -257,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

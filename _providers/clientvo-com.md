@@ -38,7 +38,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/clientvo-com/capabilities/clientvo-com-capability-edges.yml
-  title: ''
+  title: clientvo-com Business Capability Map
   type: CapabilityMap
   url: capabilities/clientvo-com-capability-edges.yml
 - group: agent
@@ -205,7 +205,7 @@ plans:
 - name: clientvo-com Plans Pricing
   plan_count: 2
   slug: clientvo-com-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: clientvo-com Rate Limits

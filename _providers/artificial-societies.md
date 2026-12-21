@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server for Radiant by Artificial Societies. Assistants signed in with a Radiant account can read projects, Societies, surveys, analysed responses, comments, focus groups,
@@ -183,7 +187,7 @@ plans:
 - name: Artificial Societies Plans Pricing
   plan_count: 0
   slug: artificial-societies-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Artificial Societies Rate Limits
@@ -195,25 +199,26 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 28.5
+  composite: 28.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.95
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 28.1
       weight: 0.15
     base: 26.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.54
+    uncapped: 28.79
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
@@ -221,6 +226,7 @@ score:
     developer_ergonomics: 34.9
     discoverability: 68.3
     operational_transparency: 38.1
+  previous_composite: 28.5
   provenance:
     mcp: first-party
     skills: first-party
@@ -229,9 +235,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

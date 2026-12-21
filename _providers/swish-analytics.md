@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.swishanalytics.com
@@ -241,7 +245,7 @@ overview: 'Swish Analytics publishes 1 API contract, indexed on the [APIs.io](ht
 
 
   Swish Analytics'' developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, and 15 more developer resources.'
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -261,14 +265,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.69
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 10.5
       weight: 0.15
     base: 18.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.76
+    uncapped: 17.83
   coverage:
     artifact_dirs: 20
     catalog_earned: 46.5
@@ -299,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -316,7 +320,7 @@ security:
 - kind: domain-security
   name: Swish Analytics Domain Security
   slug: swish-analytics-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Poll live player props from Swish Analytics

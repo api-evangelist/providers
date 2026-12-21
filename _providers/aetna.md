@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -76,56 +80,189 @@ apis:
   baseurl_source: contract
   description: The Endpoint API from Aetna — 2 operation(s) for endpoint.
   name: Aetna Endpoint API
+  phrasing_intents:
+  - id: get_v2_Endpoint_id
+    intent: Get a v2 Endpoint resource
+    question: How do I look up a v2 Endpoint resource by its logical id?
+  - id: GET
+    intent: Get a v1 Endpoint resource
+    question: Can I fetch a v1 Endpoint resource by its logical id?
+  phrasing_ops: 2
   slug: aetna-endpoint-api
 - baseURL: https://apif1.aetna.com/fhir
   baseurl_source: declared
   description: The Location API from Aetna — 2 operation(s) for location.
   name: Aetna Location API
+  phrasing_intents:
+  - id: GETOperation-id
+    intent: Get one healthcare location
+    question: Where is a specific clinic or office located?
+  - id: GETOperation
+    intent: Find healthcare locations
+    question: Which clinics are in a given city or state?
+  phrasing_ops: 2
   slug: aetna-location-api
 - baseURL: https://apif1.aetna.com/fhir
   baseurl_source: declared
   description: The Organization API from Aetna — 2 operation(s) for organization.
   name: Aetna Organization API
+  phrasing_intents:
+  - id: GETOperation
+    intent: Search organizations and networks
+    question: How do I find healthcare organizations and networks by name or address?
+  - id: GETOperation-id
+    intent: Get an organization or network
+    question: How do I look up one organization by its logical ID?
+  phrasing_ops: 2
   slug: aetna-organization-api
 - baseURL: https://apif1.aetna.com/fhir
   baseurl_source: declared
   description: The OrganizationAffiliation API from Aetna — 1 operation(s) for organizationaffiliation.
   name: Aetna Organization Affiliation API
+  phrasing_intents:
+  - id: GET
+    intent: Find organizations affiliated with a specialty
+    question: Which hospitals and pharmacies are affiliated with a given specialty?
+  phrasing_ops: 1
   slug: aetna-organizationaffiliation-api
 - baseURL: https://apif1.aetna.com/fhir
   baseurl_source: declared
   description: The Practitioner API from Aetna — 2 operation(s) for practitioner.
   name: Aetna Practitioner API
+  phrasing_intents:
+  - id: GETOperation
+    intent: Search practitioners
+    question: How do I find a doctor by name?
+  - id: GETOperation-id
+    intent: Get a practitioner profile
+    question: How do I look up one doctor's profile by ID?
+  phrasing_ops: 2
   slug: aetna-practitioner-api
 - baseURL: https://apif1.aetna.com/fhir
   baseurl_source: declared
   description: The Providerdirectorydata API from Aetna — 11 operation(s) for providerdirectorydata.
   name: Aetna Providerdirectorydata API
+  phrasing_intents:
+  - id: get_v1_providerdirectorydata_HealthcareService
+    intent: List healthcare services offered at a location
+    question: Which healthcare services does a clinic offer?
+  - id: get_v1_providerdirectorydata_HealthcareService_id
+    intent: Get a healthcare service by ID
+    question: What does a specific healthcare service include?
+  - id: get_v1_providerdirectorydata_InsurancePlan
+    intent: List insurance plans in a coverage area
+    question: Which insurance plans are offered in a given state?
+  - id: get_v1_providerdirectorydata_Location_id
+    intent: Get a healthcare location by ID
+    question: What are the details of a specific clinic location?
+  - id: get_v1_providerdirectorydata_Location
+    intent: Search healthcare locations
+    question: Where are the clinics in a city or state?
+  - id: get_v1_providerdirectorydata_Organization
+    intent: Search healthcare organizations and networks
+    question: Which hospitals or clinics are in a network?
+  - id: get_v1_providerdirectorydata_Organization_id
+    intent: Get a healthcare organization by ID
+    question: What does a specific hospital or clinic profile include?
+  - id: get_v1_providerdirectorydata_OrganizationAffiliation
+    intent: List practitioner affiliations
+    question: Which doctors work at a particular clinic?
+  phrasing_ops: 11
   slug: aetna-providerdirectorydata-api
 - baseURL: https://apix.cvshealth.com
   baseurl_source: declared
   description: The Patient Access API from Aetna — 83 operation(s) for patient access.
   name: Aetna Patient Access API
+  phrasing_intents:
+  - id: get_v2_patientaccess_Coverage_id
+    intent: Get a patient's coverage details by ID
+    question: How do I look up a patient's coverage details by their coverage ID?
+  - id: get_v2_patientaccess_Endpoint_id
+    intent: Get an endpoint by ID
+    question: How do I fetch an endpoint resource by its logical ID?
+  - id: get_v2_patientaccess_MedicationKnowledge
+    intent: Search medication knowledge by drug name
+    question: How do I find medication knowledge for a drug by its name?
+  - id: get_v2_patientaccess_MedicationKnowledge_id
+    intent: Get medication knowledge by ID
+    question: How do I fetch one medication knowledge record by its ID?
+  - id: get_v2_patientaccess_AllergyIntolerance_id
+    intent: Get an allergy intolerance by ID
+    question: How do I fetch a patient's allergy intolerance by its ID?
+  - id: get_v2_patientaccess_AllergyIntolerance
+    intent: List a patient's allergy intolerances
+    question: What allergies and intolerances are on file for a patient?
+  - id: get_v2_patientaccess_Binary_id
+    intent: Get a binary resource by ID
+    question: How do I fetch a binary file resource by its ID?
+  - id: get_v2_patientaccess_CarePlan_id
+    intent: Get a care plan by ID
+    question: How do I fetch a patient's care plan by its ID?
+  phrasing_ops: 83
   slug: aetna-patient-access-api
 - baseURL: https://apix.cvshealth.com
   baseurl_source: declared
   description: The Provider Directory API from Aetna — 9 operation(s) for provider directory.
   name: Aetna Provider Directory API
+  phrasing_intents:
+  - id: get_v1_providerdirectory_InsurancePlan
+    intent: List insurance plans for a state
+    question: Which insurance plans and network keys cover a given state?
+  - id: get_v1_providerdirectory_Location
+    intent: Find provider locations by zip code
+    question: Which provider locations are in a given zip code?
+  - id: get_v1_providerdirectory_Location_id
+    intent: Get a provider location by ID
+    question: What are the details of one provider location?
+  - id: get_v1_providerdirectory_Organization
+    intent: Find organizations by name and location
+    question: Which clinics or hospitals match a name and city?
+  - id: get_v1_providerdirectory_OrganizationAffiliation
+    intent: Find practitioners by specialty and location
+    question: Which doctors in a state hold a given specialty?
+  - id: get_v1_providerdirectory_Organization_id
+    intent: Get an organization by ID
+    question: What are the details of one organization?
+  - id: get_v1_providerdirectory_Practitioner
+    intent: Find practitioners by name or NPI
+    question: Which doctors have a given last name?
+  - id: get_v1_providerdirectory_PractitionerRole
+    intent: Find healthcare providers by specialty and location
+    question: Which doctors in a city specialize in a given NUCC specialty code?
+  phrasing_ops: 9
   slug: aetna-provider-directory-api
 - baseURL: https://apix.cvshealth.com
   baseurl_source: declared
   description: The Healthcare Service API from Aetna — 2 operation(s) for healthcare service.
   name: Aetna Healthcare Service API
+  phrasing_intents:
+  - id: GETOperation
+    intent: List healthcare services offered by an organization
+    question: Which healthcare services does a clinic offer?
+  - id: GETOperation-id
+    intent: Get a healthcare service by ID
+    question: What does a specific healthcare service offer?
+  phrasing_ops: 2
   slug: aetna-healthcare-service-api
 - baseURL: https://apix.cvshealth.com
   baseurl_source: declared
   description: The Insurance Plan API from Aetna — 1 operation(s) for insurance plan.
   name: Aetna Insurance Plan API
+  phrasing_intents:
+  - id: GET
+    intent: Get insurance plans for a state
+    question: Which insurance plans cover a given state?
+  phrasing_ops: 1
   slug: aetna-insurance-plan-api
 - baseURL: https://apix.cvshealth.com
   baseurl_source: declared
   description: The Practitioner Role API from Aetna — 1 operation(s) for practitioner role.
   name: Aetna Practitioner Role API
+  phrasing_intents:
+  - id: getPractitionerRole
+    intent: Find practitioners by specialty and location
+    question: Which doctors in a given specialty are accepting new patients in a city?
+  phrasing_ops: 1
   slug: aetna-practitioner-role-api
 artifact_total: 139
 common:
@@ -934,7 +1071,7 @@ press:
 - date: ''
   title: Aetna Launches New AI and Digital Tools to Improve ...
   url: https://www.cvshealth.com/news/innovation/aetna-launches-new-ai-and-digital-tools-to-improve-access-and-care.html
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Aetna Rate Limits
@@ -959,18 +1096,18 @@ scopes:
   summary_line: 54 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 47.8
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.15
+      contribution: 4.27
       facet: regulatory
       mean: 12.1
-      score: 39.8
+      score: 40.6
       weight: 0.15
-    base: 43.65
+    base: 44.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.81
+    uncapped: 48.93
   coverage:
     artifact_dirs: 42
     catalog_earned: 49.0
@@ -978,11 +1115,11 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 1.1
   facets:
     access_clarity: 29.8
     contract_governance: 45.5
-    contract_quality: 56.8
+    contract_quality: 60.8
     developer_ergonomics: 34.3
     discoverability: 71.4
     operational_transparency: 31.0
@@ -992,7 +1129,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.0
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1005,12 +1142,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: carin-blue-button
+    - jurisdiction: US
+      standard: hipaa
+    - jurisdiction: US
+      standard: us-core
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 39.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -1024,7 +1169,7 @@ security:
 - kind: domain-security
   name: Aetna Domain Security
   slug: aetna-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Check Aetna drug coverage and formulary tier

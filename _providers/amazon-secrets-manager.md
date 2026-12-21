@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -198,7 +202,7 @@ arazzos:
 - description: Update a secret's description and KMS key with UpdateSecret, then describe it to confirm the new metadata was applied.
   name: Amazon Secrets Manager Update Metadata and Verify
   slug: amazon-secrets-manager-update-metadata-and-verify-workflow
-artifact_total: 85
+artifact_total: 94
 collections:
 - collection_type: postman
   name: Amazon Secrets Manager API
@@ -295,7 +299,7 @@ common:
   url: https://aws.amazon.com/secrets-manager/
 - group: other
   href: https://artifacts.apis.io/amazon-secrets-manager/capabilities/amazon-secrets-manager-capability-edges.yml
-  title: ''
+  title: Amazon Secrets Manager Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-secrets-manager-capability-edges.yml
 - group: agent
@@ -389,42 +393,42 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-secrets-manager/overview
 - group: design
   href: https://artifacts.apis.io/amazon-secrets-manager/arazzo/amazon-secrets-manager-create-and-read-secret-workflow.yml
-  title: ''
+  title: Amazon Secrets Manager Create and Read Secret
   type: Arazzo
   url: arazzo/amazon-secrets-manager-create-and-read-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-secrets-manager/arazzo/amazon-secrets-manager-find-and-delete-secret-workflow.yml
-  title: ''
+  title: Amazon Secrets Manager Find and Delete Secret
   type: Arazzo
   url: arazzo/amazon-secrets-manager-find-and-delete-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-secrets-manager/arazzo/amazon-secrets-manager-generate-password-and-store-secret-workflow.yml
-  title: ''
+  title: Amazon Secrets Manager Generate Password and Store Secret
   type: Arazzo
   url: arazzo/amazon-secrets-manager-generate-password-and-store-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-secrets-manager/arazzo/amazon-secrets-manager-restore-deleted-secret-workflow.yml
-  title: ''
+  title: Amazon Secrets Manager Restore Deleted Secret
   type: Arazzo
   url: arazzo/amazon-secrets-manager-restore-deleted-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-secrets-manager/arazzo/amazon-secrets-manager-rotate-and-describe-workflow.yml
-  title: ''
+  title: Amazon Secrets Manager Rotate and Describe
   type: Arazzo
   url: arazzo/amazon-secrets-manager-rotate-and-describe-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-secrets-manager/arazzo/amazon-secrets-manager-rotate-version-and-verify-workflow.yml
-  title: ''
+  title: Amazon Secrets Manager Put New Version and Verify
   type: Arazzo
   url: arazzo/amazon-secrets-manager-rotate-version-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-secrets-manager/arazzo/amazon-secrets-manager-tag-secret-and-verify-workflow.yml
-  title: ''
+  title: Amazon Secrets Manager Tag Secret and Verify
   type: Arazzo
   url: arazzo/amazon-secrets-manager-tag-secret-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-secrets-manager/arazzo/amazon-secrets-manager-update-metadata-and-verify-workflow.yml
-  title: ''
+  title: Amazon Secrets Manager Update Metadata and Verify
   type: Arazzo
   url: arazzo/amazon-secrets-manager-update-metadata-and-verify-workflow.yml
 - group: start
@@ -597,6 +601,10 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-secrets-manager-tag-example.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-secrets-manager/terms/amazon-secrets-manager-terms-of-service.yml
   title: ''
@@ -669,6 +677,25 @@ finops:
   slug: amazon-secrets-manager-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-secrets-manager.png
+integrations:
+- description: Native integration for automatic rotation of RDS database credentials.
+  name: Amazon RDS
+- description: Built-in support for rotating Aurora database master user passwords.
+  name: Amazon Aurora
+- description: Automatic rotation of Redshift cluster credentials.
+  name: Amazon Redshift
+- description: Native rotation support for DocumentDB user credentials.
+  name: Amazon DocumentDB
+- description: Lambda-powered custom rotation functions for any secret type.
+  name: AWS Lambda
+- description: Audit logging of all Secrets Manager API calls via CloudTrail.
+  name: AWS CloudTrail
+- description: Encryption of secrets at rest using customer-managed KMS keys.
+  name: AWS KMS
+- description: Fine-grained access control for secrets using IAM policies and resource-based policies.
+  name: AWS IAM
+- description: Provision and manage secrets as part of CloudFormation stacks.
+  name: AWS CloudFormation
 json_schemas:
 - name: BatchGetSecretValueRequest
   property_count: 4
@@ -777,7 +804,7 @@ overview: 'Amazon Secrets Manager is listed with 7 APIs on the [APIs.io](https:/
   The Amazon Secrets Manager catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Secrets Manager''s developer surface includes signup flow, authentication, CLI, developer portal, getting-started guide, documentation, API reference, and 78 more developer resources.'
+  Amazon Secrets Manager''s developer surface includes signup flow, authentication, CLI, developer portal, getting-started guide, documentation, API reference, and 79 more developer resources.'
 plans:
 - name: Amazon Secrets Manager Plans Pricing
   plan_count: 3
@@ -785,7 +812,7 @@ plans:
 - name: Amazon Secrets Manager Price Estimates
   plan_count: 0
   slug: amazon-secrets-manager-price-estimates
-random_paper: 16
+random_paper: 28
 rate_limits:
 - limit_count: 13
   name: Amazon Secrets Manager Rate Limits
@@ -828,14 +855,14 @@ rules:
   slug: amazon-secrets-manager-spectral-rules
 score:
   band: exemplar
-  composite: 79.3
+  composite: 79.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -845,7 +872,7 @@ score:
       weight: 0.1
     base: 77.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.32
+    uncapped: 79.53
   coverage:
     artifact_dirs: 47
     catalog_earned: 93.0
@@ -853,7 +880,7 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -866,7 +893,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 79.0
+  previous_composite: 79.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -881,9 +908,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

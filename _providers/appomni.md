@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 3
@@ -58,6 +62,32 @@ apis:
   baseurl_source: declared
   description: Create, read, update and delete AppOmni security policies and the rules inside them, run and inspect policy assessments, and handle rule events — closing them, converting them to exceptions, or bulk d
   name: AppOmni Policies API
+  phrasing_intents:
+  - id: retrievePosturePolicies
+    intent: List posture policies for a service
+    question: Which posture policies are configured for a SaaS service?
+  - id: getPolicy
+    intent: Get a posture policy
+    question: What are the settings of one posture policy?
+  - id: assignTargetTagsToPolicy
+    intent: Target a policy at tagged services
+    question: How do I make a posture policy apply only to services tagged with certain tags?
+  - id: startPolicyScan
+    intent: Start a scan of a policy
+    question: How do I kick off a scan of a posture policy right away?
+  - id: checkPolicyScanStatusAndResults
+    intent: Check a policy scan's status
+    question: Has my policy scan finished, and what did it find?
+  - id: listOpenPolicyIssues
+    intent: List open policy issues
+    question: Which posture policies are currently violated?
+  - id: listComplianceControlsForPolicyRule
+    intent: List compliance controls for a rule
+    question: Which compliance controls does a policy rule cover?
+  - id: retrieveSelectedPosturePolicyRuleOptions
+    intent: List rule options for a policy
+    question: What rule options can I pick when configuring a posture policy rule?
+  phrasing_ops: 22
   slug: appomni-policies-api
 - baseURL: https://{instance}.appomni.com
   baseurl_source: declared
@@ -396,7 +426,7 @@ common:
   url: finops/appomni-finops.yml
 - group: other
   href: https://artifacts.apis.io/appomni/capabilities/appomni-capability-edges.yml
-  title: ''
+  title: AppOmni Business Capability Map
   type: CapabilityMap
   url: capabilities/appomni-capability-edges.yml
 - group: other
@@ -687,7 +717,7 @@ plans:
 - name: AppOmni Plans Pricing
   plan_count: 0
   slug: appomni-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 1
   name: AppOmni Rate Limits
@@ -718,14 +748,14 @@ rules:
   slug: appomni-spectral-rules
 score:
   band: strong
-  composite: 58.1
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -735,7 +765,7 @@ score:
       weight: 0.1
     base: 55.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.12
+    uncapped: 58.33
   coverage:
     artifact_dirs: 39
     catalog_earned: 70.8
@@ -743,7 +773,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
@@ -751,7 +781,7 @@ score:
     developer_ergonomics: 41.3
     discoverability: 78.3
     operational_transparency: 47.6
-  previous_composite: 58.3
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -767,9 +797,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

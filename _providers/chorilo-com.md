@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 39.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Developer API reference as listed on the provider site
@@ -188,11 +192,11 @@ common:
   type: DataLicense
   url: data-license/chorilo-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://chorilo.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.chorilo.com/.well-known/agent-skills/index.json
 coverage:
@@ -218,7 +222,7 @@ overview: 'Chorilo is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Chorilo''s developer surface includes support, documentation, engineering blog, getting-started guide, and 26 more developer resources.'
-random_paper: 24
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -234,18 +238,18 @@ rules:
   slug: chorilo-com-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 35.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     base: 33.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.85
+    uncapped: 35.92
   coverage:
     artifact_dirs: 23
     catalog_earned: 37.8
@@ -253,7 +257,7 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
@@ -272,7 +276,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.0
+  previous_composite: 35.8
   provenance:
     conformance: first-party
     contracts:
@@ -291,9 +295,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

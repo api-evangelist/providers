@@ -40,7 +40,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/contractorleadquotes-com/capabilities/contractorleadquotes-com-capability-edges.yml
-  title: ''
+  title: Contractor Lead Quotes Business Capability Map
   type: CapabilityMap
   url: capabilities/contractorleadquotes-com-capability-edges.yml
 - group: agent

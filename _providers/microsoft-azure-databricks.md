@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-12-12'
+  score: 29.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 3
@@ -53,7 +57,7 @@ agentic_access:
   operation_count: 32
   slug: microsoft-azure-databricks-agentic-access
   summary_line: 32 operations · 19 acting · 3 human-in-the-loop
-api_count: 2
+api_count: 1
 apis:
 - description: Access Databricks File System (DBFS) for file operations including uploading, downloading, listing, and deleting files and directories.
   name: DBFS API
@@ -291,21 +295,6 @@ apis:
     question: How do I remove a private endpoint connection from my workspace?
   phrasing_ops: 4
   slug: microsoft-azure-databricks-private-endpoint-connections-api
-- baseURL: https://<databricks-instance>.azuredatabricks.net/api/2.0/dbfs
-  baseurl_source: declared
-  description: Manage Databricks clusters for running Apache Spark workloads. Create, start, restart, resize, terminate, and permanently delete clusters.
-  name: Azure Databricks Clusters API
-  slug: microsoft-azure-databricks-clusters-api
-- baseURL: https://<databricks-instance>.azuredatabricks.net/api/2.0/dbfs
-  baseurl_source: declared
-  description: Create and manage jobs to run notebooks, JARs, Spark submit, Python scripts, and pipeline tasks on Databricks clusters. Schedule recurring jobs, trigger runs, and monitor execution.
-  name: Azure Databricks Jobs API
-  slug: microsoft-azure-databricks-jobs-api
-- baseURL: https://<databricks-instance>.azuredatabricks.net/api/2.0/dbfs
-  baseurl_source: declared
-  description: Manage workspace objects such as notebooks, folders, files, and repos. Import, export, list, and delete workspace objects.
-  name: Azure Databricks Workspace API
-  slug: microsoft-azure-databricks-workspace-api
 arazzos:
 - description: Confirm a notebook, export its content, and re-import it to a backup path.
   name: Azure Databricks Back Up a Notebook by Export and Re-import
@@ -367,7 +356,7 @@ arazzos:
 - description: Partially update a job's settings, then trigger and poll a fresh run.
   name: Azure Databricks Update a Job and Re-run It
   slug: azure-databricks-update-job-and-rerun-workflow
-artifact_total: 257
+artifact_total: 254
 collections:
 - collection_type: postman
   name: Azure Databricks REST API
@@ -575,7 +564,7 @@ common:
   url: finops/azure-databricks-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-databricks/capabilities/microsoft-azure-databricks-capability-edges.yml
-  title: ''
+  title: Azure Databricks Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-databricks-capability-edges.yml
 - group: company
@@ -603,7 +592,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Azure/azure-databricks-client/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Azure/azure-databricks-client/blob/master/LICENSE
 - group: agent
@@ -637,102 +626,102 @@ common:
   url: https://www.postman.com/kinlaneapi/azure-databricks/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-backup-notebook-workflow.yml
-  title: ''
+  title: Azure Databricks Back Up a Notebook by Export and Re-import
   type: Arazzo
   url: arazzo/azure-databricks-backup-notebook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-cancel-active-run-workflow.yml
-  title: ''
+  title: Azure Databricks Cancel an Active Job Run
   type: Arazzo
   url: arazzo/azure-databricks-cancel-active-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-cleanup-latest-job-run-workflow.yml
-  title: ''
+  title: Azure Databricks Clean Up the Latest Completed Job Run
   type: Arazzo
   url: arazzo/azure-databricks-cleanup-latest-job-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-cluster-health-diagnostics-workflow.yml
-  title: ''
+  title: Azure Databricks Cluster Health Diagnostics
   type: Arazzo
   url: arazzo/azure-databricks-cluster-health-diagnostics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-create-directory-and-import-notebook-workflow.yml
-  title: ''
+  title: Azure Databricks Create a Directory and Import a Notebook
   type: Arazzo
   url: arazzo/azure-databricks-create-directory-and-import-notebook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-create-job-and-run-workflow.yml
-  title: ''
+  title: Azure Databricks Create a Job and Run It to Completion
   type: Arazzo
   url: arazzo/azure-databricks-create-job-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-delete-workspace-directory-workflow.yml
-  title: ''
+  title: Azure Databricks Safely Delete a Workspace Directory
   type: Arazzo
   url: arazzo/azure-databricks-delete-workspace-directory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-import-notebook-and-run-workflow.yml
-  title: ''
+  title: Azure Databricks Import a Notebook and Run It
   type: Arazzo
   url: arazzo/azure-databricks-import-notebook-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-pin-most-recent-cluster-workflow.yml
-  title: ''
+  title: Azure Databricks Pin the First Listed Cluster
   type: Arazzo
   url: arazzo/azure-databricks-pin-most-recent-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-preflight-create-cluster-workflow.yml
-  title: ''
+  title: Azure Databricks Preflight and Create a Cluster
   type: Arazzo
   url: arazzo/azure-databricks-preflight-create-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-provision-cluster-and-run-job-workflow.yml
-  title: ''
+  title: Azure Databricks Provision a Cluster and Run a Job on It
   type: Arazzo
   url: arazzo/azure-databricks-provision-cluster-and-run-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-provision-cluster-workflow.yml
-  title: ''
+  title: Azure Databricks Provision and Wait for Cluster
   type: Arazzo
   url: arazzo/azure-databricks-provision-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-reset-job-and-verify-workflow.yml
-  title: ''
+  title: Azure Databricks Overwrite Job Settings and Verify
   type: Arazzo
   url: arazzo/azure-databricks-reset-job-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-resize-running-cluster-workflow.yml
-  title: ''
+  title: Azure Databricks Resize a Running Cluster and Wait
   type: Arazzo
   url: arazzo/azure-databricks-resize-running-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-restart-cluster-and-wait-workflow.yml
-  title: ''
+  title: Azure Databricks Restart a Running Cluster and Wait
   type: Arazzo
   url: arazzo/azure-databricks-restart-cluster-and-wait-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-run-existing-job-and-wait-workflow.yml
-  title: ''
+  title: Azure Databricks Run an Existing Job and Wait
   type: Arazzo
   url: arazzo/azure-databricks-run-existing-job-and-wait-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-start-cluster-and-wait-workflow.yml
-  title: ''
+  title: Azure Databricks Start a Terminated Cluster and Wait
   type: Arazzo
   url: arazzo/azure-databricks-start-cluster-and-wait-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-submit-one-time-run-workflow.yml
-  title: ''
+  title: Azure Databricks Submit a One-time Run and Wait
   type: Arazzo
   url: arazzo/azure-databricks-submit-one-time-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-terminate-and-purge-cluster-workflow.yml
-  title: ''
+  title: Azure Databricks Terminate and Permanently Delete a Cluster
   type: Arazzo
   url: arazzo/azure-databricks-terminate-and-purge-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-databricks/arazzo/azure-databricks-update-job-and-rerun-workflow.yml
-  title: ''
+  title: Azure Databricks Update a Job and Re-run It
   type: Arazzo
   url: arazzo/azure-databricks-update-job-and-rerun-workflow.yml
 - group: start
@@ -1308,7 +1297,7 @@ modified: '2026-05-19'
 name: Azure Databricks
 nav: Providers
 network: true
-overview: 'Azure Databricks publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Access Connector API, DELETE API, Operations API, and 43 more. Tagged areas include Analytics, Apache Spark, Big Data, Data Engineering, and Machine Learning.
+overview: 'Azure Databricks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Access Connector API, DELETE API, Operations API, and 40 more. Tagged areas include Analytics, Apache Spark, Big Data, Data Engineering, and Machine Learning.
 
 
   The Azure Databricks catalog on APIs.io includes 2 JSON-LD contexts and 4 Spectral governance rulesets.
@@ -1322,7 +1311,7 @@ plans:
 - name: Azure Databricks Plans Pricing
   plan_count: 6
   slug: microsoft-azure-databricks-plans-pricing
-random_paper: 11
+random_paper: 31
 rate_limits:
 - limit_count: 23
   name: Azure Databricks Rate Limits
@@ -1388,48 +1377,48 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 75.2
+  composite: 73.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.15
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 42.8
       weight: 0.15
     - against: base
-      contribution: 3.49
+      contribution: 3.56
       facet: open_source
       score: 100.0
       weight: 0.1
     - against: peer mean
-      contribution: 2.62
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 33.3
+      score: 22.2
       weight: 0.1
-    base: 65.13
+    base: 64.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.25
+    uncapped: 73.63
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: -1.6
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 59.9
-    developer_ergonomics: 82.6
+    contract_quality: 54.6
+    developer_ergonomics: 85.6
     discoverability: 80.0
     operational_transparency: 50.0
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 74.4
+  previous_composite: 75.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1437,20 +1426,20 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 11
+      total: 8
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 33.3
+    score: 22.2
 screenshot: https://apis.io/screenshots/microsoft-azure-databricks/microsoft-azure-databricks-2026-06-20T185410.png
 security:
 - kind: authentication

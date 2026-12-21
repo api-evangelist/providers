@@ -15,33 +15,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-21'
+  score: 47.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -129,7 +136,7 @@ apis:
     question: Can I delete a changeset I no longer need?
   phrasing_ops: 21
   slug: mapbox-tilesets-api
-artifact_total: 40
+artifact_total: 41
 collections:
 - collection_type: open
   name: Mapbox Tiling Service Activity API
@@ -144,9 +151,116 @@ collections:
   name: Mapbox Tiling Service API
   slug: open-mapbox
 common:
+- group: operate
+  href: https://artifacts.apis.io/mapbox/rate-limits/mapbox-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/mapbox-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/mapbox/rules/mapbox-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mapbox-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mapbox/vocabulary/mapbox-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mapbox-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/mapbox/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/mapbox/conventions/mapbox-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/mapbox-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.mapbox.com/
+- group: design
+  href: https://artifacts.apis.io/mapbox/errors/mapbox-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mapbox-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mapbox/conformance/mapbox-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mapbox-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/mapbox/overlays/mapbox-activity-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/mapbox-activity-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/mapbox/llms/mapbox-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mapbox-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/mapbox/mcp/mapbox-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/mapbox-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/mapbox/well-known/mapbox-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mapbox-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mapbox/hosts/mapbox-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mapbox-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/mapbox/integrations/mapbox-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/mapbox-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/mapbox/vendors/mapbox-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mapbox-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/mapbox/packages/mapbox-packages.yml
+  title: ''
+  type: Packages
+  url: packages/mapbox-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.mapbox.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.mapbox.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.mapbox.com/newsroom
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.mapbox.com/company/leadership
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.mapbox.com/developers
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.mapbox.com/releases
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.mapbox.com/
 - group: other
   href: https://artifacts.apis.io/mapbox/capabilities/mapbox-capability-edges.yml
-  title: ''
+  title: Mapbox Business Capability Map
   type: CapabilityMap
   url: capabilities/mapbox-capability-edges.yml
 - group: commercial
@@ -291,6 +405,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mapbox-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mapbox/mapbox-agent-skills
 coverage:
   checked: '2026-12-10'
   detail: Documentation is available but no OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contract was found.
@@ -341,7 +459,7 @@ overview: 'Mapbox is listed with 12 APIs on the [APIs.io](https://apis.io/) netw
   The Mapbox catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mapbox''s developer surface includes support, authentication, signup flow, privacy policy, getting-started guide, engineering blog, and 28 more developer resources.'
+  Mapbox''s developer surface includes pricing, changelog, documentation, support, authentication, signup flow, privacy policy, and 51 more developer resources.'
 plans:
 - name: Mapbox Plans Pricing
   plan_count: 16
@@ -349,7 +467,7 @@ plans:
 - name: Mapbox Price Estimates
   plan_count: 0
   slug: mapbox-price-estimates
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 6
   name: Mapbox Rate Limits
@@ -368,15 +486,15 @@ rules:
     warn: 2
   slug: mapbox-rules
 score:
-  band: developing
-  composite: 50.7
+  band: strong
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -384,41 +502,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.04
+    base: 60.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.75
+    uncapped: 61.92
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 62.5
+    artifact_dirs: 39
+    catalog_earned: 63.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 52.5
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
-    access_clarity: 83.0
-    contract_governance: 13.6
-    contract_quality: 38.6
-    developer_ergonomics: 47.6
-    discoverability: 80.0
-    operational_transparency: 35.7
-  previous_composite: 50.7
+    access_clarity: 97.9
+    contract_governance: 22.0
+    contract_quality: 47.3
+    developer_ergonomics: 57.6
+    discoverability: 83.3
+    operational_transparency: 50.0
+  previous_composite: 61.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -432,7 +552,11 @@ security:
 - kind: trust-center
   name: Mapbox Trust Center
   slug: mapbox-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, FedRAMP, GDPR, CSA STAR
+  summary_line: SOC 2, ISO 27001, HIPAA, FedRAMP, GDPR
+skill_count: 1
+skills:
+- name: mapbox-publish-tileset
+  slug: mapbox-publish-tileset
 slug: mapbox
 tags:
 - Mapping

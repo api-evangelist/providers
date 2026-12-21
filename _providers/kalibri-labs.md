@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-12-12'
+  score: 18.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Developer documentation for Kalibri Labs' hospitality data and forecasting APIs.
@@ -51,6 +55,24 @@ apis:
 artifact_total: 2
 common:
 - group: agent
+  href: https://artifacts.apis.io/kalibri-labs/llms/kalibri-labs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kalibri-labs-llms.txt
+- group: design
+  href: https://artifacts.apis.io/kalibri-labs/conformance/kalibri-labs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kalibri-labs-conformance.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.kalibrilabs.com/terms-conditions/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/KalibriLabs
+- group: agent
   href: https://artifacts.apis.io/kalibri-labs/well-known/kalibri-labs-well-known.yml
   title: ''
   type: WellKnown
@@ -58,12 +80,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/kalibri-labs/hosts/kalibri-labs-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/kalibri-labs-hosts.yml
 - group: other
   href: https://artifacts.apis.io/kalibri-labs/vendors/kalibri-labs-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/kalibri-labs-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/kalibri-labs/security/kalibri-labs-domain-security.yml
@@ -73,61 +95,100 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://kalibrilabs.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.kalibrilabs.com/for-developers/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.kalibrilabs.com/for-developers/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.kalibrilabs.com/for-developers/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.kalibrilabs.com/contact-us/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.kalibrilabs.com/news-insights/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.kalibrilabs.com/privacy-policy/
+coverage:
+  checked: '2026-12-19'
+  detail: Developer portal provides documentation but no machine‑readable OpenAPI, GraphQL SDL, or other contract was found.
+  evidence:
+  - status: 200
+    url: https://www.kalibrilabs.com/for-developers/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-04'
-description: 'Kalibri Labs is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Kalibri Labs provides hospitality data and forecasting solutions through its AI‑powered Hummingbird platform. The company offers a suite of tools for owners, management companies, developers, brands, and property teams to optimize revenue, market investments, and portfolio performance. Its services include profit‑first analytics, market insights, forecasting AI, and extensive U.S. hotel performance data, helping clients make data‑driven decisions across the hotel industry.
+image: https://www.kalibrilabs.com/wp-content/uploads/Home-hero-img-1c.png
 layout: provider
 modified: '2026-12-04'
 name: Kalibri Labs
 nav: Providers
 network: true
-overview: Kalibri Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 21
+overview: 'Kalibri Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hospitality, Data, Forecasting, and Artificial Intelligence.
+
+
+  Kalibri Labs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 10 more developer resources.'
+random_paper: 37
 score:
-  band: minimal
-  composite: 2.2
+  band: emerging
+  composite: 20.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 17.4
       weight: 0.15
-    base: 3.57
+    base: 19.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.19
+    uncapped: 19.96
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 20.0
+    artifact_dirs: 10
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 17.8
   facets:
-    access_clarity: 0.0
-    contract_governance: 0.0
+    access_clarity: 17.0
+    contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 35.7
-    operational_transparency: 0.0
+    developer_ergonomics: 34.9
+    discoverability: 64.3
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  provenance: null
+  previous_composite: 2.2
+  provenance:
+    conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -137,9 +198,14 @@ security:
 - kind: domain-security
   name: Kalibri Labs Domain Security
   slug: kalibri-labs-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: kalibri-labs
 tags:
 - Company
-website: https://www.nasdaqprivatemarket.com/
+- Hospitality
+- Data
+- Forecasting
+- Artificial Intelligence
+- Revenue Management
+website: https://kalibrilabs.com
 ---

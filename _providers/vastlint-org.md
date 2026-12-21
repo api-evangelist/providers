@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.7
-  scored_at: '2026-12-12'
+  score: 9.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -174,7 +178,7 @@ overview: 'VASTlint is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   VASTlint''s developer surface includes changelog, pricing, documentation, API reference, getting-started guide, support, engineering blog, and 15 more developer resources.'
-random_paper: 26
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 60
@@ -190,20 +194,20 @@ rules:
   slug: vastlint-org-rules
 score:
   band: emerging
-  composite: 26.0
+  composite: 26.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 25.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.01
+    uncapped: 26.19
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -223,7 +227,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.8
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -233,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

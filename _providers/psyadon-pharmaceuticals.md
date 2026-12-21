@@ -12,6 +12,6 @@ layout: provider
 name: psyadon-pharmaceuticals
 nav: Providers
 network: true
-random_paper: 21
+random_paper: 1
 slug: psyadon-pharmaceuticals
 ---

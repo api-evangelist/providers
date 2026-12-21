@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -83,7 +87,7 @@ artifact_total: 17
 common:
 - group: other
   href: https://artifacts.apis.io/claw-link-dev/capabilities/claw-link-dev-capability-edges.yml
-  title: ''
+  title: ClawLink Business Capability Map
   type: CapabilityMap
   url: capabilities/claw-link-dev-capability-edges.yml
 - group: start
@@ -240,7 +244,7 @@ common:
   type: AIPreferences
   url: ai-preferences/claw-link-dev-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://claw-link.dev/.well-known/agent-skills/index.json
 created: '2026-11-03'
@@ -249,7 +253,7 @@ finops:
 - has_sources: true
   method: derived
   name: ClawLink Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: claw-link-dev-finops
   template: false
@@ -285,7 +289,7 @@ plans:
 - name: ClawLink Plans Pricing
   plan_count: 3
   slug: claw-link-dev-plans-pricing
-random_paper: 2
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -306,14 +310,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.8
+  composite: 62.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.15
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 42.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -323,7 +327,7 @@ score:
       weight: 0.1
     base: 58.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.81
+    uncapped: 61.96
   coverage:
     artifact_dirs: 34
     catalog_earned: 74.8
@@ -331,7 +335,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
@@ -339,7 +343,7 @@ score:
     developer_ergonomics: 45.8
     discoverability: 83.9
     operational_transparency: 14.3
-  previous_composite: 60.8
+  previous_composite: 61.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -354,9 +358,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

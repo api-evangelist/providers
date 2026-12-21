@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Airline reports API (Selfie) serving rates, chargeable weight, load factor, and capacity reports as CSV files in ZIP archives. Airlines use a branded host (https://{airline}.useselfie.com/api/selfie/v
@@ -74,7 +78,7 @@ common:
   url: https://www.xeneta.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/xeneta/capabilities/xeneta-capability-edges.yml
-  title: ''
+  title: Xeneta Business Capability Map
   type: CapabilityMap
   url: capabilities/xeneta-capability-edges.yml
 - group: other
@@ -254,7 +258,7 @@ overview: 'Xeneta publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Xeneta''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 30 more developer resources.'
-random_paper: 1
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -270,18 +274,18 @@ rules:
   slug: xeneta-rules
 score:
   band: developing
-  composite: 53.5
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.08
+      contribution: 1.48
       facet: regulatory
       mean: 20.6
-      score: 27.8
+      score: 30.5
       weight: 0.15
     base: 52.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.51
+    uncapped: 53.92
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -289,7 +293,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -305,7 +309,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 53.8
+  previous_composite: 53.5
   provenance:
     conformance: first-party
     contracts:
@@ -320,9 +324,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 27.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

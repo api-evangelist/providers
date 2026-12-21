@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Aduna's aggregated implementation of the CAMARA Number Verification API (v2.1), confirming possession of a mobile phone number in real time by verifying it directly against the carrier network with mi
@@ -252,7 +256,7 @@ overview: 'Aduna Global is listed with 3 APIs on the [APIs.io](https://apis.io/)
 
 
   Aduna Global''s developer surface includes authentication, changelog, engineering blog, support, and 34 more developer resources.'
-random_paper: 17
+random_paper: 1
 scopes:
 - name: Aduna Global Scopes
   scope_count: 4
@@ -260,18 +264,18 @@ scopes:
   summary_line: 4 scopes · authorizationCode/urn:ietf:params:oauth:grant-type:jwt-bearer/ciba
 score:
   band: thin
-  composite: 35.6
+  composite: 36.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.69
+      contribution: 4.61
       facet: regulatory
       mean: 20.4
-      score: 45.0
+      score: 51.1
       weight: 0.15
     base: 31.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.64
+    uncapped: 36.55
   coverage:
     artifact_dirs: 26
     catalog_earned: 35.0
@@ -279,7 +283,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 1.0
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -295,7 +299,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 34.9
+  previous_composite: 35.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -304,9 +308,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 45.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 51.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

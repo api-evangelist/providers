@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Financial data MCP delivering market data, fundamentals, news, macro indicators, and US Congress disclosures.
@@ -142,21 +146,21 @@ plans:
 - name: Unquant Plans Pricing
   plan_count: 4
   slug: unquant-ai-plans-pricing
-random_paper: 19
+random_paper: 27
 score:
   band: emerging
-  composite: 23.9
+  composite: 23.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.35
+      contribution: 1.28
       facet: regulatory
       mean: 20.6
-      score: 29.6
+      score: 29.1
       weight: 0.15
     base: 22.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.89
+    uncapped: 23.82
   coverage:
     artifact_dirs: 10
     catalog_earned: 44.0
@@ -178,7 +182,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.0
+  previous_composite: 23.9
   provenance:
     mcp: unknown
   regulatory:
@@ -186,9 +190,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 29.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -198,7 +202,7 @@ security:
 - kind: domain-security
   name: Unquant Domain Security
   slug: unquant-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: DMARC
 - kind: vulnerability-disclosure
   name: Unquant Vulnerability Disclosure
   slug: unquant-ai-vulnerability-disclosure

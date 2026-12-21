@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 179
   human_in_the_loop: 0
@@ -1848,6 +1852,20 @@ apis:
   baseurl_source: declared
   description: The Summaries API from Smart Pension — 4 operation(s) for summaries.
   name: Smart Pension Summaries API
+  phrasing_intents:
+  - id: getCompaniesByCompanyIdContributionsSummaryPayable
+    intent: Get a company's payable contributions summary
+    question: What does my company owe in pension contributions this month?
+  - id: getCompaniesByCompanyIdContributionsSummary
+    intent: Get a company's overall contributions summary
+    question: What are the total contributions for a company?
+  - id: getCompaniesByCompanyIdContributionsSummaryTotals
+    intent: Get a company's contributions totals
+    question: What are the grand totals of contributions for a company?
+  - id: getCompaniesByCompanyIdEmployeesByEmployeeIdContributionsSummary
+    intent: Get an employee's contributions summary
+    question: How much has one employee contributed to pension?
+  phrasing_ops: 4
   slug: smart-pension-summaries-api
 - baseURL: https://api.autoenrolment.co.uk
   baseurl_source: declared
@@ -2634,7 +2652,7 @@ common:
   url: plans/smart-pension-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/smart-pension/capabilities/smart-pension-capability-edges.yml
-  title: ''
+  title: Smart Pension Business Capability Map
   type: CapabilityMap
   url: capabilities/smart-pension-capability-edges.yml
 - group: agent
@@ -2851,7 +2869,7 @@ plans:
 - name: Smart Pension Plans Pricing
   plan_count: 0
   slug: smart-pension-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 4
   name: Smart Pension Rate Limits
@@ -2876,24 +2894,24 @@ scopes:
   summary_line: 41 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 63.3
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.95
+      contribution: 3.9
       facet: regulatory
       mean: 18.8
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 57.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.32
+    uncapped: 60.49
   coverage:
     artifact_dirs: 41
     catalog_earned: 53.5
@@ -2901,7 +2919,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.8
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -2917,7 +2935,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 63.6
+  previous_composite: 63.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2933,13 +2951,13 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/smart-pension/smart-pension-2026-08-17T081929.png
 security:
 - kind: authentication

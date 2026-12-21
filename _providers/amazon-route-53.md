@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
@@ -59,76 +63,325 @@ apis:
   baseurl_source: spec_template
   description: Operations for managing health checks.
   name: Amazon Route 53 Health Checks API
+  phrasing_intents:
+  - id: CreateHealthCheck
+    intent: Create a health check
+    question: How do I monitor a website's availability with a Route 53 health check?
+  - id: ListHealthChecks
+    intent: List health checks
+    question: Which health checks are configured in my Route 53 account?
+  - id: DeleteHealthCheck
+    intent: Delete a health check
+    question: How do I remove a health check I no longer need?
+  - id: GetHealthCheck
+    intent: Get a health check
+    question: What settings does a particular health check use?
+  - id: UpdateHealthCheck
+    intent: Update a health check
+    question: Can I change the port or IP address a health check checks?
+  phrasing_ops: 5
   slug: amazon-route-53-health-checks-api
 - baseURL_template: https://route53.{region}.amazonaws.com
   baseurl_source: spec_template
   description: Operations for managing DNS hosted zones.
   name: Amazon Route 53 Hosted Zones API
+  phrasing_intents:
+  - id: CreateHostedZone
+    intent: Create a hosted zone
+    question: How do I create a hosted zone for a domain like example.com?
+  - id: ListHostedZones
+    intent: List hosted zones
+    question: Which public and private hosted zones does my account have?
+  - id: DeleteHostedZone
+    intent: Delete a hosted zone
+    question: How do I delete a hosted zone?
+  - id: GetHostedZone
+    intent: Get a hosted zone's details
+    question: Which name servers are assigned to my hosted zone?
+  - id: UpdateHostedZoneComment
+    intent: Update a hosted zone's comment
+    question: How do I add a comment to a hosted zone?
+  phrasing_ops: 5
   slug: amazon-route-53-hosted-zones-api
 - baseURL_template: https://route53.{region}.amazonaws.com
   baseurl_source: spec_template
   description: Operations for managing DNS resource record sets.
   name: Amazon Route 53 Resource Record Sets API
+  phrasing_intents:
+  - id: ChangeResourceRecordSets
+    intent: Create, change or delete DNS records
+    question: How do I point a subdomain at an IP address?
+  - id: ListResourceRecordSets
+    intent: List a hosted zone's DNS records
+    question: What A, AAAA and CNAME records are in my hosted zone?
+  phrasing_ops: 2
   slug: amazon-route-53-resource-record-sets-api
 - baseURL_template: https://route53.{region}.amazonaws.com
   baseurl_source: spec_template
   description: The Route 53 Cidrcollection API from Amazon Route 53 — 3 operation(s) for route 53 cidrcollection.
   name: Amazon Route 53 Route 53 Cidrcollection API
+  phrasing_intents:
+  - id: ChangeCidrCollection
+    intent: Add, change or remove CIDR blocks in a collection
+    question: How do I move several CIDR blocks to a different location in one update?
+  - id: DeleteCidrCollection
+    intent: Delete a CIDR collection
+    question: Can I delete a CIDR collection that still has CIDR blocks in it?
+  - id: CreateCidrCollection
+    intent: Create a CIDR collection
+    question: How do I create a CIDR collection to group IP ranges by location?
+  - id: ListCidrCollections
+    intent: List CIDR collections
+    question: Which CIDR collections exist in my account?
+  - id: ListCidrLocations
+    intent: List the locations in a CIDR collection
+    question: What locations are defined in a CIDR collection?
+  phrasing_ops: 5
   slug: amazon-route-53-cidrcollection-api
 - baseURL_template: https://route53.{region}.amazonaws.com
   baseurl_source: spec_template
   description: The Route 53 Delegationset API from Amazon Route 53 — 2 operation(s) for route 53 delegationset.
   name: Amazon Route 53 Route 53 Delegationset API
+  phrasing_intents:
+  - id: CreateReusableDelegationSet
+    intent: Create a reusable delegation set
+    question: How do I create a reusable delegation set of four name servers?
+  - id: ListReusableDelegationSets
+    intent: List reusable delegation sets
+    question: Which reusable delegation sets exist in my account?
+  - id: DeleteReusableDelegationSet
+    intent: Delete a reusable delegation set
+    question: How do I delete a reusable delegation set?
+  - id: GetReusableDelegationSet
+    intent: Get a reusable delegation set's name servers
+    question: What four name servers are assigned to a reusable delegation set?
+  phrasing_ops: 4
   slug: amazon-route-53-delegationset-api
 - baseURL: https://route53domains.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Route 53 Operations API from Amazon Route 53 — 30 operation(s) for route 53 operations.
   name: Amazon Route 53 Route 53 Operations API
+  phrasing_intents:
+  - id: CheckDomainAvailability
+    intent: Check whether a domain name is available
+    question: Is the domain name I want still available for registration?
+  - id: CheckDomainTransferability
+    intent: Check whether a domain can be transferred to Route 53
+    question: Can I transfer my domain to Route 53?
+  - id: ListOperations
+    intent: List domain operations performed on the account
+    question: What domain operations has my account performed?
+  - id: PushDomain
+    intent: Push a domain to transit for transfer to another registrar
+    question: How do I move a domain to another registrar?
+  - id: RenewDomain
+    intent: Renew a domain registration
+    question: How do I renew a domain before it expires?
+  - id: ResendContactReachabilityEmail
+    intent: Resend the contact reachability email
+    question: The registrant contact email needs confirmation; can I resend the reachability email?
+  - id: ResendOperationAuthorization
+    intent: Resend an operation authorization email
+    question: Can I resend the authorization email for an operation?
+  - id: RetrieveDomainAuthCode
+    intent: Get a domain's authorization code
+    question: Where do I get the authorization code to transfer a domain?
+  phrasing_ops: 62
   slug: amazon-route-53-operations-api
 - baseURL_template: https://route53.{region}.amazonaws.com
   baseurl_source: spec_template
   description: The Route 53 Queryloggingconfig API from Amazon Route 53 — 2 operation(s) for route 53 queryloggingconfig.
   name: Amazon Route 53 Route 53 Queryloggingconfig API
+  phrasing_intents:
+  - id: CreateQueryLoggingConfig
+    intent: Start logging DNS queries to CloudWatch
+    question: How do I log DNS queries for a hosted zone to CloudWatch?
+  - id: ListQueryLoggingConfigs
+    intent: List DNS query logging configurations
+    question: Which hosted zones have DNS query logging turned on?
+  - id: DeleteQueryLoggingConfig
+    intent: Stop logging DNS queries
+    question: How do I stop logging DNS queries for a hosted zone?
+  - id: GetQueryLoggingConfig
+    intent: Get a DNS query logging config
+    question: What log group does a specific query logging config send to?
+  phrasing_ops: 4
   slug: amazon-route-53-queryloggingconfig-api
 - baseURL_template: https://route53.{region}.amazonaws.com
   baseurl_source: spec_template
   description: The Route 53 Tags API from Amazon Route 53 — 2 operation(s) for route 53 tags.
   name: Amazon Route 53 Route 53 Tags API
+  phrasing_intents:
+  - id: ChangeTagsForResource
+    intent: Add, edit or remove tags on a hosted zone or health check
+    question: How do I tag a hosted zone for cost allocation?
+  - id: ListTagsForResource
+    intent: List tags on a hosted zone or health check
+    question: What tags are on a Route 53 hosted zone?
+  - id: ListTagsForResources
+    intent: List tags on up to ten hosted zones or health checks
+    question: Can I look up tags for several hosted zones at once?
+  - id: DeleteTagsForDomain
+    intent: Delete tags from a domain
+    question: How do I remove tags from a domain I own?
+  - id: ListTagsForDomain
+    intent: List tags on a domain
+    question: What tags are on a domain?
+  - id: UpdateTagsForDomain
+    intent: Add or update tags on a domain
+    question: How do I tag a domain for cost allocation?
+  - id: ListTagsForResource
+    intent: List tags on a Route 53 resource
+    question: Which tags are on this Route 53 resource?
+  - id: TagResource
+    intent: Add tags to a resource
+    question: How do I tag a hosted zone or health check?
+  phrasing_ops: 9
   slug: amazon-route-53-tags-api
 - baseURL_template: https://route53.{region}.amazonaws.com
   baseurl_source: spec_template
   description: The Route 53 Trafficpolicy API from Amazon Route 53 — 3 operation(s) for route 53 trafficpolicy.
   name: Amazon Route 53 Route 53 Trafficpolicy API
+  phrasing_intents:
+  - id: CreateTrafficPolicy
+    intent: Create a traffic policy
+    question: How do I create a traffic policy to manage DNS failover across regions?
+  - id: CreateTrafficPolicyVersion
+    intent: Create a new version of a traffic policy
+    question: How do I add a new version to an existing traffic policy?
+  - id: DeleteTrafficPolicy
+    intent: Delete a traffic policy version
+    question: How do I delete a version of a traffic policy?
+  - id: GetTrafficPolicy
+    intent: Get a traffic policy version
+    question: What does a specific version of my traffic policy contain?
+  - id: UpdateTrafficPolicyComment
+    intent: Update a traffic policy version's comment
+    question: Can I change the comment on a traffic policy version?
+  - id: ListTrafficPolicies
+    intent: List traffic policies
+    question: Which traffic policies do I have in Route 53?
+  phrasing_ops: 6
   slug: amazon-route-53-trafficpolicy-api
 - baseURL_template: https://route53.{region}.amazonaws.com
   baseurl_source: spec_template
   description: The Route 53 Trafficpolicyinstance API from Amazon Route 53 — 2 operation(s) for route 53 trafficpolicyinstance.
   name: Amazon Route 53 Route 53 Trafficpolicyinstance API
+  phrasing_intents:
+  - id: CreateTrafficPolicyInstance
+    intent: Create a traffic policy instance
+    question: How do I point a domain at a traffic policy version?
+  - id: DeleteTrafficPolicyInstance
+    intent: Delete a traffic policy instance
+    question: How do I remove a traffic policy instance and its records?
+  - id: GetTrafficPolicyInstance
+    intent: Get a traffic policy instance
+    question: Has my traffic policy instance finished creating?
+  - id: UpdateTrafficPolicyInstance
+    intent: Update a traffic policy instance
+    question: How do I switch an existing traffic policy instance to a different policy version?
+  - id: ListTrafficPolicyInstances
+    intent: List traffic policy instances
+    question: Which traffic policy instances have I created?
+  - id: ListTrafficPolicyInstancesByHostedZone
+    intent: List traffic policy instances in a hosted zone
+    question: Which traffic policy instances are in a particular hosted zone?
+  - id: ListTrafficPolicyInstancesByPolicy
+    intent: List traffic policy instances for a policy version
+    question: Which traffic policy instances use a given policy version?
+  phrasing_ops: 7
   slug: amazon-route-53-trafficpolicyinstance-api
 - baseURL_template: https://route53domains.{region}.amazonaws.com
   baseurl_source: spec_template
   description: The Route 53 Domain API from Amazon Route 53 — 4 operation(s) for route 53 domain.
   name: Amazon Route 53 Route 53 Domain API
+  phrasing_intents:
+  - id: DeleteDomain
+    intent: Delete a domain registration
+    question: How do I permanently delete a domain registration?
+  - id: ListDomains
+    intent: List registered domains
+    question: Which domain names are registered to my account?
+  - id: RegisterDomain
+    intent: Register a new domain
+    question: How do I register a new domain name?
+  - id: RestoreDomain
+    intent: Restore an expired or deleted domain
+    question: Can I bring back a domain I let expire or delete?
+  phrasing_ops: 4
   slug: amazon-route-53-domain-api
 - baseURL_template: https://route53domains.{region}.amazonaws.com
   baseurl_source: spec_template
   description: The Route 53 Domain Transfer API from Amazon Route 53 — 3 operation(s) for route 53 domain transfer.
   name: Amazon Route 53 Route 53 Domain Transfer API
+  phrasing_intents:
+  - id: AcceptDomainTransferFromAnotherAwsAccount
+    intent: Accept a domain transfer from another AWS account
+    question: How do I accept a domain that another AWS account wants to transfer to mine?
+  - id: CancelDomainTransferToAnotherAwsAccount
+    intent: Cancel a domain transfer to another AWS account
+    question: How do I stop a domain from being transferred out of my account to another AWS account?
+  - id: RejectDomainTransferFromAnotherAwsAccount
+    intent: Reject a domain transfer from another AWS account
+    question: How do I decline a domain transfer from another AWS account?
+  phrasing_ops: 3
   slug: amazon-route-53-domain-transfer-api
 - baseURL_template: https://route53profiles.{region}.amazonaws.com
   baseurl_source: spec_template
   description: The Route 53 Profile API from Amazon Route 53 — 2 operation(s) for route 53 profile.
   name: Amazon Route 53 Route 53 Profile API
+  phrasing_intents:
+  - id: CreateProfile
+    intent: Create a Route 53 Profile
+    question: How do I create a Route 53 Profile for a set of hosted zones?
+  - id: DeleteProfile
+    intent: Delete a Route 53 Profile
+    question: How do I delete a Route 53 Profile?
+  - id: GetProfile
+    intent: Get a Route 53 Profile
+    question: Is a given Route 53 Profile shared, and what is its status?
+  - id: ListProfiles
+    intent: List Route 53 Profiles
+    question: Which Route 53 Profiles are associated with my account?
+  phrasing_ops: 4
   slug: amazon-route-53-profile-api
 - baseURL_template: https://route53profiles.{region}.amazonaws.com
   baseurl_source: spec_template
   description: The Route 53 Profileassociation API from Amazon Route 53 — 2 operation(s) for route 53 profileassociation.
   name: Amazon Route 53 Route 53 Profileassociation API
+  phrasing_intents:
+  - id: AssociateProfile
+    intent: Associate a VPC with a Route 53 Profiles profile
+    question: How do I route DNS queries from a VPC through a Route 53 Profiles profile?
+  - id: GetProfileAssociation
+    intent: Get a VPC profile association
+    question: Which profile is a VPC associated with?
+  - id: UpdateProfileAssociation
+    intent: Change a VPC profile association's priority
+    question: How do I change the priority of a profile association?
+  - id: ListProfileAssociations
+    intent: List VPCs associated with a profile
+    question: Which VPCs are associated with a profile?
+  phrasing_ops: 4
   slug: amazon-route-53-profileassociation-api
 - baseURL_template: https://route53profiles.{region}.amazonaws.com
   baseurl_source: spec_template
   description: The Route 53 Profileresourceassociation API from Amazon Route 53 — 2 operation(s) for route 53 profileresourceassociation.
   name: Amazon Route 53 Route 53 Profileresourceassociation API
+  phrasing_intents:
+  - id: AssociateResourceToProfile
+    intent: Associate a resource with a DNS profile
+    question: How do I attach a private hosted zone to a Route 53 DNS profile?
+  - id: GetProfileResourceAssociation
+    intent: Get a DNS profile resource association
+    question: What resource and priority does a profile association use?
+  - id: UpdateProfileResourceAssociation
+    intent: Update a DNS profile resource association
+    question: Can I change the priority of a DNS Firewall rule group in a profile?
+  - id: ListProfileResourceAssociations
+    intent: List resources in a DNS profile
+    question: Which hosted zones and firewall rule groups are in a profile?
+  phrasing_ops: 4
   slug: amazon-route-53-profileresourceassociation-api
 artifact_total: 174
 collections:
@@ -264,7 +517,7 @@ common:
   url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/getting-started.html
 - group: other
   href: https://artifacts.apis.io/amazon-route-53/capabilities/amazon-route-53-capability-edges.yml
-  title: ''
+  title: Amazon Route 53 Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-route-53-capability-edges.yml
 - group: commercial
@@ -678,6 +931,10 @@ common:
   title: ''
   type: OpenAPI
   url: openapi/_superseded/amazon-route-53-openapi.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-route-53/terms/amazon-route-53-terms-of-service.yml
   title: ''
@@ -1150,7 +1407,7 @@ overview: 'Amazon Route 53 is listed with 15 APIs on the [APIs.io](https://apis.
   The Amazon Route 53 catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Route 53''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 107 more developer resources.'
+  Amazon Route 53''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 108 more developer resources.'
 plans:
 - name: Amazon Route 53 Plans Pricing
   plan_count: 22
@@ -1158,7 +1415,7 @@ plans:
 - name: Amazon Route 53 Price Estimates
   plan_count: 0
   slug: amazon-route-53-price-estimates
-random_paper: 27
+random_paper: 39
 rate_limits:
 - limit_count: 19
   name: Amazon Route 53 Rate Limits
@@ -1201,14 +1458,14 @@ rules:
   slug: amazon-route-53-spectral-rules
 score:
   band: exemplar
-  composite: 72.2
+  composite: 72.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 2.49
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 28.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1218,15 +1475,15 @@ score:
       weight: 0.1
     base: 70.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.23
+    uncapped: 72.32
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 83.0
     catalog_earned_first_party: 24.0
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -1234,7 +1491,7 @@ score:
     developer_ergonomics: 66.3
     discoverability: 66.1
     operational_transparency: 57.1
-  previous_composite: 72.0
+  previous_composite: 72.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1249,9 +1506,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

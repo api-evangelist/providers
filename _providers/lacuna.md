@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.5
-  scored_at: '2026-12-12'
+  score: 64.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -130,7 +134,7 @@ common:
   type: DeveloperPortal
   url: https://www.lacuna.fm/docs
 - group: start
-  title: ''
+  title: AI Music API overview
   type: Portal
   url: https://www.lacuna.fm/ai-music-api
 - group: docs
@@ -179,7 +183,7 @@ common:
   url: https://www.lacuna.fm/changelog
 - group: operate
   href: https://artifacts.apis.io/lacuna/changelog/lacuna-changelog.yml
-  title: ''
+  title: Lacuna changelog (structured)
   type: ChangeLog
   url: changelog/lacuna-changelog.yml
 - group: docs
@@ -313,7 +317,7 @@ common:
   url: overlays/lacuna-music-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/lacuna/arazzo/lacuna-generate-and-collect.yml
-  title: ''
+  title: Generate a Lacuna track and collect the audio
   type: Arazzo
   url: arazzo/lacuna-generate-and-collect.yml
 - group: commercial
@@ -342,11 +346,11 @@ common:
   type: DataLicense
   url: data-license/lacuna-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.lacuna.fm/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://lacuna.fm/.well-known/agent-skills/index.json
 created: '2026-08-02'
@@ -384,7 +388,7 @@ plans:
 - name: Lacuna Price Estimates
   plan_count: 0
   slug: lacuna-price-estimates
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 3
   name: Lacuna Rate Limits
@@ -409,14 +413,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.0
+  composite: 70.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 3.08
       facet: regulatory
       mean: 17.9
-      score: 37.3
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -426,7 +430,7 @@ score:
       weight: 0.1
     base: 67.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.95
+    uncapped: 70.12
   coverage:
     artifact_dirs: 44
     catalog_earned: 68.5
@@ -442,7 +446,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 59.5
-  previous_composite: 69.9
+  previous_composite: 70.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -458,9 +462,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

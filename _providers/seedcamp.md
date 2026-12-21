@@ -21,7 +21,7 @@ modified: '2026-10-06'
 name: Seedcamp
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 34
 slug: seedcamp
 tags:
 - Venture Capital

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 1
@@ -59,44 +63,216 @@ apis:
   baseurl_source: declared
   description: Requires API key with Read permission
   name: BTSE Account API
+  phrasing_intents:
+  - id: getUserTradesFills
+    intent: Get my trade history
+    question: What trades have I filled on Btse?
+  - id: getAccountFees
+    intent: Get my maker and taker fees
+    question: What maker and taker fees apply to my account?
+  phrasing_ops: 2
   slug: btse-account-api
 - baseURL: https://api.btse.com
   baseurl_source: declared
   conformant_ops: 1
   description: Investment product endpoints
   name: BTSE Earn API
+  phrasing_intents:
+  - id: getInvestmentProducts
+    intent: List available earn investment products
+    question: Which earn products can I invest in?
+  - id: depositInvestment
+    intent: Invest in an earn product
+    question: How do I deposit money into an earn investment?
+  - id: renewInvestment
+    intent: Change an investment's auto-renew setting
+    question: Can I turn auto-renew off for an investment I already placed?
+  - id: redeemInvestment
+    intent: Withdraw from an earn investment
+    question: How do I withdraw money from an investment before it matures?
+  - id: getInvestmentOrders
+    intent: List my active investments
+    question: Which investments am I currently invested in?
+  - id: getInvestmentHistory
+    intent: List investment transaction history
+    question: What have I invested and redeemed over time?
+  phrasing_ops: 6
   slug: btse-earn-api
 - baseURL: https://api.btse.com
   baseurl_source: declared
   conformant_ops: 9
   description: Public market data shared by spot and futures markets
   name: BTSE Markets API
+  phrasing_intents:
+  - id: getExchangeInfo
+    intent: Get exchange rule and symbol info
+    question: What are the rate limits and supported symbols for the exchange?
+  - id: getMarkets
+    intent: List supported markets
+    question: Which spot and futures markets are supported?
+  - id: getOrderbook
+    intent: Get the level 2 order book
+    question: What are the best bid and ask prices for a symbol?
+  - id: getRecentTrades
+    intent: List recent trades
+    question: What has traded on a symbol in the last few days?
+  - id: getKlines
+    intent: Get OHLCV candles
+    question: Can I get hourly candles for a symbol over a date range?
+  - id: get24hrTicker
+    intent: Get 24-hour price change
+    question: What is the 24-hour price change for a symbol?
+  - id: getPriceTicker
+    intent: Get the latest price
+    question: What is the current price of BTC-USDT?
+  - id: getIndicesTicker
+    intent: Get index and mark prices
+    question: What is the index price and mark price for a futures contract?
+  phrasing_ops: 11
   slug: btse-markets-api
 - baseURL: https://api.btse.com
   baseurl_source: declared
   conformant_ops: 1
   description: OTC trading endpoints
   name: BTSE OTC API
+  phrasing_intents:
+  - id: getOtcMarkets
+    intent: List OTC markets
+    question: Which OTC markets are available for over-the-counter trading?
+  - id: requestQuote
+    intent: Request an OTC quote
+    question: How do I get a quote for an OTC order in a given size?
+  - id: getQuote
+    intent: Get an OTC quote
+    question: What is the current OTC quote for a specific order?
+  - id: acceptQuote
+    intent: Accept an OTC quote
+    question: How do I accept an OTC quote?
+  phrasing_ops: 4
   slug: btse-otc-api
 - baseURL: https://api.btse.com
   baseurl_source: declared
   description: Requires API key with Trading permission
   name: BTSE Trade API
+  phrasing_intents:
+  - id: createOrder
+    intent: Place a new order
+    question: How do I place a market or limit order?
+  - id: getOrder
+    intent: Get an order's details
+    question: What are the details of a particular order?
+  - id: amendOrder
+    intent: Amend an order's price, size or trigger price
+    question: Can I change the price of an order after placing it?
+  - id: cancelOrder
+    intent: Cancel an order
+    question: How do I cancel a pending order?
+  - id: createAlgoOrder
+    intent: Place a peg (algo) order
+    question: How do I place an order that tracks the market price within a deviation range?
+  - id: cancelAllAfter
+    intent: Set a dead man's switch on all open orders
+    question: How do I make all my open orders cancel automatically if I stop sending keep-alives?
+  - id: closePosition
+    intent: Close a position at market or limit
+    question: How do I close a futures position at the market price?
+  - id: bindTpSl
+    intent: Bind take-profit and stop-loss to a position
+    question: How do I attach a take-profit and stop-loss to an existing position?
+  phrasing_ops: 26
   slug: btse-trade-api
 - baseURL: https://api.btse.com
   baseurl_source: declared
   description: The Trade V3 API from BTSE — 11 operation(s) for trade v3.
   name: BTSE Trade V3 API
+  phrasing_intents:
+  - id: getOrders
+    intent: List open futures orders
+    question: What open futures orders do I have right now?
+  - id: amendOrder
+    intent: Amend a futures order
+    question: How do I change the price of an existing futures order?
+  - id: placeOrder
+    intent: Place a limit or market order
+    question: How do I open a new futures position with a limit order?
+  - id: cancelOrder
+    intent: Cancel a futures order
+    question: How do I cancel a futures order I no longer want?
+  - id: settleIn
+    intent: Switch a position's settlement currency
+    question: How do I hold my position collateral in a different currency?
+  - id: getRiskLimit
+    intent: Get a market's risk limit
+    question: What risk limit tier am I on for a market?
+  - id: changeRiskLimit
+    intent: Change a market's risk limit
+    question: How do I raise my risk limit on a market?
+  - id: bindPositionTpSl
+    intent: Attach take-profit and stop-loss to a position
+    question: How do I protect a position with a take-profit and stop-loss?
+  phrasing_ops: 18
   slug: btse-trade-v3-api
 - baseURL: https://api.btse.com
   baseurl_source: declared
   description: The Trade V4 API from BTSE — 7 operation(s) for trade v4.
   name: BTSE Trade V4 API
+  phrasing_intents:
+  - id: getOrders
+    intent: List open spot orders
+    question: Which spot orders are still open on my account?
+  - id: amendOrder
+    intent: Amend an open spot order
+    question: How do I change the price or size of an open spot order?
+  - id: placeOrder
+    intent: Place a market or limit spot order
+    question: How do I buy or sell on a spot pair with a plain market or limit order?
+  - id: cancelOrder
+    intent: Cancel a single spot order
+    question: How do I cancel one open spot order by its ID?
+  - id: cancelAllAfter
+    intent: Arm a dead-man switch on spot orders
+    question: How do I automatically cancel all my open spot orders after a timeout?
+  - id: placeAlgoOrder
+    intent: Place an algorithmic spot order
+    question: Can I place a TWAP, PEG, OCO, TRAILING or CONDITIONAL order on a spot pair?
+  - id: getTradeHistory
+    intent: Get recent spot trade executions
+    question: What trades have I executed recently on a spot pair?
+  - id: getOrder
+    intent: Get a spot order
+    question: What is the status of one of my spot orders?
+  phrasing_ops: 10
   slug: btse-trade-v4-api
 - baseURL: https://api.btse.com
   baseurl_source: declared
   description: Requires API key with Read or Transfer permission
   name: BTSE Wallet API
+  phrasing_intents:
+  - id: getWalletBalance
+    intent: Check my futures wallet balance
+    question: How much USDT is in my cross margin futures wallet?
+  - id: getWalletHistory
+    intent: List my futures wallet transaction history
+    question: What has moved in and out of my cross margin wallet recently?
+  - id: getUnifiedWalletMargin
+    intent: Get margin for the unified wallet
+    question: What margin does my upgraded unified wallet have?
+  - id: getWalletMargin
+    intent: Get margin for a legacy wallet
+    question: How much margin does my legacy isolated wallet have?
+  - id: transferFundsBetweenFuturesWallets
+    intent: Transfer funds between futures wallets
+    question: How do I move funds from my spot wallet into cross margin?
+  - id: subAccountWalletTransfer
+    intent: Transfer funds between main and sub-accounts
+    question: How do I send funds from my main account to a sub-account?
+  - id: getAssets
+    intent: List supported wallet assets
+    question: Which assets can I trade or hold in my wallet?
+  - id: getCryptoList
+    intent: List assets available for deposit or withdrawal
+    question: Which coins can I deposit or withdraw?
+  phrasing_ops: 18
   slug: btse-wallet-api
 artifact_total: 58
 asyncapis:
@@ -112,7 +288,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/btse/capabilities/btse-capability-edges.yml
-  title: ''
+  title: BTSE Business Capability Map
   type: CapabilityMap
   url: capabilities/btse-capability-edges.yml
 - group: agent
@@ -417,7 +593,7 @@ overview: 'BTSE publishes 8 API contracts indexed on the [APIs.io](https://apis.
 
 
   BTSE''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, API reference, support, and 28 more developer resources.'
-random_paper: 10
+random_paper: 30
 rate_limits:
 - limit_count: 4
   name: BTSE Rate Limits
@@ -437,14 +613,14 @@ rules:
   slug: btse-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 48.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.74
+      contribution: -0.54
       facet: regulatory
       mean: 20.6
-      score: 15.7
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -454,15 +630,15 @@ score:
       weight: 0.1
     base: 49.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.49
+    uncapped: 48.69
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.2
   facets:
     access_clarity: 12.8
     contract_governance: 22.0
@@ -470,7 +646,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 78.6
     operational_transparency: 47.6
-  previous_composite: 56.3
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -485,10 +661,10 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

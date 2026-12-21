@@ -28,25 +28,71 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/alcove/llms/alcove-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/alcove-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/alcove/well-known/alcove-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/alcove-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/alcove/well-known/alcove-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/alcove-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/alcove/hosts/alcove-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/alcove-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/alcove/packages/alcove-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/alcove-packages.yml
+- group: build
+  href: https://artifacts.apis.io/alcove/packages/alcove-packages.yml
+  title: ''
+  type: Packages
+  url: packages/alcove-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.alcove.co/en/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://portal.alcove.co/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.alcove.co/
 - group: commercial
   href: https://artifacts.apis.io/alcove/plans/alcove-plans-pricing.yml
   title: ''
@@ -102,6 +148,13 @@ common:
   title: ''
   type: DataLicense
   url: data-license/alcove-data-license.yml
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://alcove.co
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Alcove is an AI-powered procurement and project management platform built for interior designers, contractors, event planners, and purchasing agents. It consolidates product details, quotes, financials, and order tracking into a single hub, automatically tracking orders across vendors and projects, managing tasks and timelines, calculating profitability and markups, and offering a purchasing service with Designer Net discounts. An AI assistant surfaces financial insights, suggests markups, reviews approvals, and powers filtering. Alcove is a Menlo Ventures portfolio company. As of this enrichment pass it publishes a marketing site and web application but no public API, developer documentation, or SDKs.
 image: https://www.alcove.co/assets/alcove-og-image.jpeg
@@ -113,52 +166,53 @@ network: true
 overview: 'Alcove is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Procurement, Project Management, Interior Design, and Purchasing.
 
 
-  Alcove''s developer surface includes pricing, signup flow, and 10 more developer resources.'
+  Alcove''s developer surface includes support, documentation, pricing, signup flow, and 17 more developer resources.'
 plans:
 - name: Alcove Plans Pricing
   plan_count: 2
   slug: alcove-plans-pricing
-random_paper: 18
+random_paper: 34
 score:
-  band: emerging
-  composite: 17.3
+  band: thin
+  composite: 27.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -0.15
       facet: regulatory
       mean: 15.1
-      score: 7.3
+      score: 14.1
       weight: 0.15
-    base: 18.44
+    base: 27.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.27
+    uncapped: 27.36
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 17
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.1
   facets:
     access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 48.2
-    operational_transparency: 0.0
+    developer_ergonomics: 30.2
+    discoverability: 66.1
+    operational_transparency: 9.5
   previous_composite: 17.3
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

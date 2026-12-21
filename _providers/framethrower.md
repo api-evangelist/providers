@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-12-12'
+  score: 49.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -67,21 +71,62 @@ apis:
   baseurl_source: declared
   description: Autocomplete and helpers
   name: FrameThrower Discovery API
+  phrasing_intents:
+  - id: suggest
+    intent: Autocomplete film and director names
+    question: Can I autocomplete a film title as I type?
+  phrasing_ops: 1
   slug: framethrower-discovery-api
 - baseURL: https://framethrower.ai/api/v1
   baseurl_source: declared
   description: The film catalogue
   name: FrameThrower Films API
+  phrasing_intents:
+  - id: listFilms
+    intent: Browse the film catalogue
+    question: Which films are in the catalogue?
+  - id: getFilm
+    intent: Get a film's details
+    question: What is the plot and runtime of a film?
+  - id: listFilmFrames
+    intent: List every frame of a film
+    question: Can I page through all the frames of one film?
+  phrasing_ops: 3
   slug: framethrower-films-api
 - baseURL: https://framethrower.ai/api/v1
   baseurl_source: declared
   description: Individual frames and their metadata
   name: FrameThrower Frames API
+  phrasing_intents:
+  - id: getFrame
+    intent: Get one frame's metadata and prompt
+    question: What lighting, lens and shot size did a single frame have?
+  - id: randomFrames
+    intent: Get random frames for inspiration
+    question: Can I get a random sample of frames to seed a UI?
+  phrasing_ops: 2
   slug: framethrower-frames-api
 - baseURL: https://framethrower.ai/api/v1
   baseurl_source: declared
   description: Find frames by text, image or colour
   name: FrameThrower Search API
+  phrasing_intents:
+  - id: search
+    intent: Search stills by text description
+    question: How do I find film frames that match a mood or scene description?
+  - id: searchByImage
+    intent: Search stills by reference image
+    question: How do I find frames that look like a picture I have?
+  - id: searchByColor
+    intent: Search stills by colour
+    question: How do I find frames dominated by a particular hex colour?
+  - id: browse
+    intent: Filter stills by cinematography attributes
+    question: How do I browse frames shot at magic hour with a shallow depth of field?
+  - id: findSimilar
+    intent: Find frames similar to one I already have
+    question: How can I discover more frames like one still I already saw?
+  phrasing_ops: 5
   slug: framethrower-search-api
 artifact_total: 19
 common:
@@ -253,6 +298,10 @@ common:
   title: ''
   type: AboutUs
   url: https://framethrower.ai/about
+- group: build
+  title: ''
+  type: Integrations
+  url: https://framethrower.ai/comfyui
 - group: commercial
   href: https://artifacts.apis.io/framethrower/terms/framethrower-terms-of-service.yml
   title: ''
@@ -313,7 +362,7 @@ overview: 'FrameThrower publishes 2 API contracts, indexed on the [APIs.io](http
   The FrameThrower catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FrameThrower''s developer surface includes authentication, documentation, API reference, pricing, signup flow, and 36 more developer resources.'
+  FrameThrower''s developer surface includes authentication, documentation, API reference, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: FrameThrower Plans Pricing
   plan_count: 4
@@ -321,7 +370,7 @@ plans:
 - name: FrameThrower Price Estimates
   plan_count: 0
   slug: framethrower-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: FrameThrower Rate Limits
@@ -346,14 +395,14 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 56.3
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -363,7 +412,7 @@ score:
       weight: 0.1
     base: 55.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.33
+    uncapped: 56.44
   coverage:
     artifact_dirs: 39
     catalog_earned: 71.2
@@ -371,7 +420,7 @@ score:
     catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
@@ -379,7 +428,7 @@ score:
     developer_ergonomics: 36.6
     discoverability: 75.0
     operational_transparency: 4.8
-  previous_composite: 56.5
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -395,9 +444,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

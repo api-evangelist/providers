@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-12-12'
+  score: 45.8
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: 'The Storylane External API allows Enterprise plan customers to programmatically list published demos, retrieve demo details including chapters and steps, manage demo links, create new shareable links '
@@ -249,6 +253,10 @@ common:
   title: ''
   type: Login
   url: https://app.storylane.io/login
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.storylane.io/integrations
 - group: auth
   title: ''
   type: TrustCenterURL
@@ -305,7 +313,7 @@ overview: 'Storylane is listed with 4 APIs on the [APIs.io](https://apis.io/) ne
   The Storylane catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 JSON-LD context.
 
 
-  Storylane''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, API reference, getting-started guide, and 37 more developer resources.'
+  Storylane''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, API reference, getting-started guide, and 38 more developer resources.'
 plans:
 - name: Storylane Plans Pricing
   plan_count: 5
@@ -313,7 +321,7 @@ plans:
 - name: Storylane Price Estimates
   plan_count: 0
   slug: storylane-price-estimates
-random_paper: 13
+random_paper: 33
 rate_limits:
 - limit_count: 8
   name: Storylane Rate Limits
@@ -325,18 +333,18 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 61.7
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     base: 58.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.67
+    uncapped: 61.9
   coverage:
     artifact_dirs: 32
     catalog_earned: 72.0
@@ -344,7 +352,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
@@ -352,19 +360,23 @@ score:
     developer_ergonomics: 50.6
     discoverability: 80.0
     operational_transparency: 69.0
-  previous_composite: 61.9
+  previous_composite: 61.7
   provenance:
     conformance: first-party
     mcp: first-party
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

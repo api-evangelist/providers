@@ -4,6 +4,6 @@ layout: provider
 name: write-ahead-log
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 26
 slug: write-ahead-log
 ---

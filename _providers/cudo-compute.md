@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 5
@@ -163,7 +167,7 @@ common:
   url: https://www.cudocompute.com/blog
 - group: other
   href: https://artifacts.apis.io/cudo-compute/capabilities/cudo-compute-capability-edges.yml
-  title: ''
+  title: CUDO Compute Business Capability Map
   type: CapabilityMap
   url: capabilities/cudo-compute-capability-edges.yml
 - group: agent
@@ -243,7 +247,7 @@ plans:
 - name: CUDO Compute Plans Pricing
   plan_count: 3
   slug: cudo-compute-plans-pricing
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 5
   name: CUDO Compute Rate Limits
@@ -263,14 +267,14 @@ rules:
   slug: cudo-compute-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.93
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 8.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -280,7 +284,7 @@ score:
       weight: 0.1
     base: 34.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.21
+    uncapped: 32.66
   coverage:
     artifact_dirs: 18
     catalog_earned: 47.5
@@ -296,7 +300,7 @@ score:
     developer_ergonomics: 31.4
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 31.7
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
     contracts:
@@ -309,9 +313,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

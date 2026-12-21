@@ -19,36 +19,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-12-12'
+  score: 58.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -265,7 +269,11 @@ arazzos:
 - description: Create a location, tag it into a cohort, confirm the tag, and read its current conditions.
   name: Tomorrow.io Tag and Monitor a Location Cohort
   slug: tomorrow-io-tag-location-cohort-workflow
-artifact_total: 101
+artifact_total: 110
+asyncapis:
+- description: ''
+  name: Tomorrow Io Webhooks
+  slug: tomorrow-io-webhooks
 collections:
 - collection_type: postman
   name: Tomorrow.io Alerts API
@@ -328,6 +336,112 @@ collections:
   name: Tomorrow.io Weather API
   slug: open-tomorrow-io-weather-api
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.tomorrow.io/signup
+- group: design
+  href: https://artifacts.apis.io/tomorrow-io/rules/tomorrow-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tomorrow-io-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tomorrow-io/rules/tomorrow-io-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tomorrow-io-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/tomorrow-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tomorrow-io/asyncapi/tomorrow-io-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/tomorrow-io-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/tomorrow-io/data-model/tomorrow-io-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tomorrow-io-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/tomorrow-io/changelog/tomorrow-io-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tomorrow-io-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/tomorrow-io/conventions/tomorrow-io-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/tomorrow-io-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.tomorrow.io/reference/api-deprecation-policy
+- group: design
+  href: https://artifacts.apis.io/tomorrow-io/lifecycle/tomorrow-io-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/tomorrow-io-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/tomorrow-io/errors/tomorrow-io-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tomorrow-io-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tomorrow-io/conformance/tomorrow-io-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tomorrow-io-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tomorrow-io/overlays/tomorrow-io-alerts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tomorrow-io-alerts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/tomorrow-io/llms/tomorrow-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tomorrow-io-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tomorrow-io/mcp/tomorrow-io-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/tomorrow-io-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/tomorrow-io/well-known/tomorrow-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tomorrow-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tomorrow-io/hosts/tomorrow-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tomorrow-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tomorrow-io/integrations/tomorrow-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tomorrow-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tomorrow-io/vendors/tomorrow-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tomorrow-io-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tomorrow-io/packages/tomorrow-io-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tomorrow-io-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.tomorrow.io/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.tomorrow.io/newsroom/
 - group: company
   title: ''
   type: Website
@@ -353,62 +467,62 @@ common:
   url: https://www.postman.com/kinlaneapi/tomorrowio/overview
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-alert-threshold-tuning-workflow.yml
-  title: ''
+  title: Tomorrow.io Alert Threshold Tuning
   type: Arazzo
   url: arazzo/tomorrow-io-alert-threshold-tuning-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-decommission-location-workflow.yml
-  title: ''
+  title: Tomorrow.io Decommission a Monitored Location
   type: Arazzo
   url: arazzo/tomorrow-io-decommission-location-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-historical-and-normals-analysis-workflow.yml
-  title: ''
+  title: Tomorrow.io Historical and Climate Normals Analysis
   type: Arazzo
   url: arazzo/tomorrow-io-historical-and-normals-analysis-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-insight-driven-alert-setup-workflow.yml
-  title: ''
+  title: Tomorrow.io Insight-Driven Alert Setup
   type: Arazzo
   url: arazzo/tomorrow-io-insight-driven-alert-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-insight-scoped-event-query-workflow.yml
-  title: ''
+  title: Tomorrow.io Insight-Scoped Event Query
   type: Arazzo
   url: arazzo/tomorrow-io-insight-scoped-event-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-location-severe-weather-events-workflow.yml
-  title: ''
+  title: Tomorrow.io Location Severe Weather Events
   type: Arazzo
   url: arazzo/tomorrow-io-location-severe-weather-events-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-map-tile-precipitation-overlay-workflow.yml
-  title: ''
+  title: Tomorrow.io Map Tile Precipitation Overlay
   type: Arazzo
   url: arazzo/tomorrow-io-map-tile-precipitation-overlay-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-realtime-then-timelines-deep-dive-workflow.yml
-  title: ''
+  title: Tomorrow.io Realtime Snapshot then Timelines Deep Dive
   type: Arazzo
   url: arazzo/tomorrow-io-realtime-then-timelines-deep-dive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-realtime-vs-climate-normals-workflow.yml
-  title: ''
+  title: Tomorrow.io Realtime vs Climate Normals Benchmark
   type: Arazzo
   url: arazzo/tomorrow-io-realtime-vs-climate-normals-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-route-weather-hazard-scan-workflow.yml
-  title: ''
+  title: Tomorrow.io Route Weather Hazard Scan
   type: Arazzo
   url: arazzo/tomorrow-io-route-weather-hazard-scan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-saved-location-realtime-forecast-workflow.yml
-  title: ''
+  title: Tomorrow.io Saved Location Realtime and Forecast
   type: Arazzo
   url: arazzo/tomorrow-io-saved-location-realtime-forecast-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tomorrow-io/arazzo/tomorrow-io-tag-location-cohort-workflow.yml
-  title: ''
+  title: Tomorrow.io Tag and Monitor a Location Cohort
   type: Arazzo
   url: arazzo/tomorrow-io-tag-location-cohort-workflow.yml
 - group: start
@@ -416,115 +530,115 @@ common:
   type: Portal
   url: https://www.tomorrow.io
 - group: docs
-  title: ''
+  title: Tomorrow.io API Documentation
   type: Documentation
   url: https://docs.tomorrow.io
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://docs.tomorrow.io/reference/welcome
 - group: auth
-  title: ''
+  title: API Keys
   type: Authentication
   url: https://app.tomorrow.io/development/keys
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://app.tomorrow.io/signup
 - group: start
-  title: ''
+  title: Console
   type: Console
   url: https://app.tomorrow.io/signin
 - group: start
-  title: ''
+  title: Recipes Sandbox
   type: Sandbox
   url: https://docs.tomorrow.io/recipes
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.tomorrow.io/reference/getting-started
 - group: operate
-  title: ''
+  title: Rate Limiting & Tokens
   type: RateLimits
   url: https://docs.tomorrow.io/reference/rate-limiting
 - group: design
-  title: ''
+  title: Error Handling
   type: ErrorCodes
   url: https://docs.tomorrow.io/reference/error-handling
 - group: operate
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: https://docs.tomorrow.io/reference/release-notes
 - group: docs
-  title: ''
+  title: LLMs.txt
   type: Documentation
   url: https://docs.tomorrow.io/llms.txt
 - group: docs
-  title: ''
+  title: Tomorrow.io MCP Server
   type: Documentation
   url: https://docs.tomorrow.io/reference/tomorrow-io-mcp
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.tomorrow.io/pricing/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.tomorrow.io/legal/tos/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.tomorrow.io/legal/privacy-policy/
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://support.tomorrow.io
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.tomorrow.io/blog/
 - group: build
-  title: ''
+  title: Tomorrow.io API GitHub Organization
   type: GitHubOrganization
   url: https://github.com/Tomorrow-IO-API
 - group: build
-  title: ''
+  title: Official Postman Collection
   type: SDKs
   url: https://github.com/Tomorrow-IO-API/tomorrow-postman
 - group: build
-  title: ''
+  title: Official Code Samples
   type: SDKs
   url: https://github.com/Tomorrow-IO-API/tomorrow-samples
 - group: build
-  title: ''
+  title: Weather Navigator Sample (Mapbox)
   type: SDKs
   url: https://github.com/Tomorrow-IO-API/tomorrow-route-mapbox
 - group: build
-  title: ''
+  title: Tomorrow.io Timelines Widget
   type: SDKs
   url: https://github.com/Tomorrow-IO-API/tomorrow-timelines-widget
 - group: build
-  title: ''
+  title: Insights Dashboard Sample
   type: SDKs
   url: https://github.com/Tomorrow-IO-API/tomorrow-events-charts
 - group: build
-  title: ''
+  title: Google Cloud Function API Proxy Sample
   type: SDKs
   url: https://github.com/Tomorrow-IO-API/tomorrow-api-proxy
 - group: build
-  title: ''
+  title: Netlify Edge Sample
   type: SDKs
   url: https://github.com/Tomorrow-IO-API/tomorrow-netlify
 - group: build
-  title: ''
+  title: Map Spectrums and Legends
   type: SDKs
   url: https://github.com/Tomorrow-IO-API/tomorrow-map-spectrums
 - group: build
-  title: ''
+  title: Official Weather Icons
   type: SDKs
   url: https://github.com/Tomorrow-IO-API/tomorrow-weather-codes
 - group: build
-  title: ''
+  title: Climate Normals Visualization (Python)
   type: SDKs
   url: https://github.com/Tomorrow-IO-API/climate-normals
 - group: company
@@ -643,15 +757,33 @@ json_schemas:
 - name: Tomorrow.io Alert
   property_count: 7
   slug: tomorrow-io-alert
+- name: ClimateNormalsRequest
+  property_count: 3
+  slug: tomorrow-io-climate-normals-request
+- name: ClimateNormalsResponse
+  property_count: 2
+  slug: tomorrow-io-climate-normals-response
 - name: Tomorrow.io Event
   property_count: 9
   slug: tomorrow-io-event
+- name: HistoricalRequest
+  property_count: 7
+  slug: tomorrow-io-historical-request
+- name: HistoricalResponse
+  property_count: 1
+  slug: tomorrow-io-historical-response
 - name: Tomorrow.io Insight
   property_count: 5
   slug: tomorrow-io-insight
 - name: Tomorrow.io Location
   property_count: 6
   slug: tomorrow-io-location
+- name: RouteRequest
+  property_count: 3
+  slug: tomorrow-io-route-request
+- name: RouteResponse
+  property_count: 1
+  slug: tomorrow-io-route-response
 - name: Tomorrow.io Weather Values
   property_count: 20
   slug: tomorrow-io-weather-values
@@ -676,15 +808,15 @@ network: true
 overview: 'Tomorrow.io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Historical Weather API, Events API, Weather on Routes API, and 8 more. Tagged areas include Weather, Forecast, Climate, Risk Management, and Air Quality.
 
 
-  The Tomorrow.io catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Tomorrow.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Tomorrow.io''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, developer console, sandbox, and 48 more developer resources.'
+  Tomorrow.io''s developer surface includes signup flow, changelog, authentication, developer portal, documentation, API reference, developer console, and 70 more developer resources.'
 plans:
 - name: Tomorrow.io Plans Pricing
   plan_count: 4
   slug: tomorrow-io-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 4
   name: Tomorrow.io Rate Limits
@@ -715,14 +847,14 @@ rules:
   slug: tomorrow-io-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 63.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -730,24 +862,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.67
+    base: 63.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.49
+    uncapped: 63.47
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 66.4
+    artifact_dirs: 41
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 48.6
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 7.0
   facets:
     access_clarity: 48.9
-    contract_governance: 27.3
-    contract_quality: 68.0
-    developer_ergonomics: 80.2
-    discoverability: 71.7
-    operational_transparency: 26.2
+    contract_governance: 31.8
+    contract_quality: 72.1
+    developer_ergonomics: 82.0
+    discoverability: 83.3
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -755,24 +887,26 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.9
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 1
       marker_coverage: 9.1
       total: 11
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -786,6 +920,12 @@ security:
   name: Tomorrow.io Domain Security
   slug: tomorrow-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: tomorrow-io-events-retrieval
+  slug: tomorrow-io-events-retrieval
+- name: tomorrow-io-insight-management
+  slug: tomorrow-io-insight-management
 slug: tomorrow-io
 solutions:
 - description: Self-serve developer API with 60+ data layers, Postman collection, and MCP server.

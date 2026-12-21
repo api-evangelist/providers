@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.9
-  scored_at: '2026-12-12'
+  score: 64.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -180,7 +184,7 @@ artifact_total: 26
 common:
 - group: other
   href: https://artifacts.apis.io/whisper-online/capabilities/whisper-online-capability-edges.yml
-  title: ''
+  title: Whisper Security Business Capability Map
   type: CapabilityMap
   url: capabilities/whisper-online-capability-edges.yml
 - group: other
@@ -267,7 +271,7 @@ common:
   type: LLMsTxt
   url: llms/whisper-online-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://whisper.online/llms.txt
 - group: other
@@ -291,7 +295,7 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: whisper-identity (provider-published SKILL.md)
   type: AgentSkill
   url: https://whisper.online/.well-known/skills/whisper-identity/SKILL.md
 - group: agent
@@ -449,23 +453,23 @@ common:
   type: DataLicense
   url: data-license/whisper-online-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/whisper-sec/whisper-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/whisper-sec/whisper-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/whisper-sec/whisper-cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/whisper-sec/whisper-adapters
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://whisper.online/.well-known/skills/index.json
 created: '2026-09-19'
@@ -499,7 +503,7 @@ plans:
 - name: Whisper Security Plans Pricing
   plan_count: 0
   slug: whisper-online-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Whisper Security Rate Limits
@@ -524,14 +528,14 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 67.0
+  composite: 67.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 7.29
+      contribution: 7.42
       facet: regulatory
       mean: 15.1
-      score: 63.7
+      score: 64.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -541,7 +545,7 @@ score:
       weight: 0.1
     base: 60.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.95
+    uncapped: 67.09
   coverage:
     artifact_dirs: 44
     catalog_earned: 53.5
@@ -565,7 +569,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 66.9
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -585,9 +589,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 63.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 64.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

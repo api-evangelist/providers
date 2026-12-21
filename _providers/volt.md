@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Authenticated remote MCP server that lets AI models and agents access a user's Volt (WhatsApp) data — contacts, chats, messages, groups, and lists.
@@ -113,21 +117,21 @@ overview: 'Volt is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Volt''s developer surface includes documentation, pricing, engineering blog, changelog, authentication, and 5 more developer resources.'
-random_paper: 5
+random_paper: 13
 score:
   band: emerging
-  composite: 14.7
+  composite: 14.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.43
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 5.6
       weight: 0.15
     base: 16.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.68
+    uncapped: 14.63
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -143,7 +147,7 @@ score:
     developer_ergonomics: 25.0
     discoverability: 75.0
     operational_transparency: 14.3
-  previous_composite: 14.8
+  previous_composite: 14.7
   provenance:
     mcp: first-party
     skills: derived
@@ -152,9 +156,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

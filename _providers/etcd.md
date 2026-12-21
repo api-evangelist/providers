@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 4
@@ -140,7 +144,7 @@ common:
   url: finops/etcd-finops.yml
 - group: other
   href: https://artifacts.apis.io/etcd/capabilities/etcd-capability-edges.yml
-  title: ''
+  title: Etcd Business Capability Map
   type: CapabilityMap
   url: capabilities/etcd-capability-edges.yml
 - group: operate
@@ -164,7 +168,7 @@ common:
   type: ContributionGuide
   url: https://github.com/etcd-io/etcd/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/etcd-io/etcd/blob/main/LICENSE
 - group: agent
@@ -193,47 +197,47 @@ common:
   type: JSONLD
   url: json-ld/etcd-context.jsonld
 - group: company
-  title: ''
+  title: etcd Website
   type: Website
   url: https://etcd.io
 - group: docs
-  title: ''
+  title: etcd Documentation
   type: Documentation
   url: https://etcd.io/docs/
 - group: start
-  title: ''
+  title: etcd Getting Started
   type: GettingStarted
   url: https://etcd.io/docs/v3.5/quickstart/
 - group: build
-  title: ''
+  title: etcd GitHub Organization
   type: GitHubOrganization
   url: https://github.com/etcd-io
 - group: build
-  title: ''
+  title: etcd GitHub Repository
   type: GitHubRepository
   url: https://github.com/etcd-io/etcd
 - group: company
-  title: ''
+  title: etcd Blog
   type: Blog
   url: https://etcd.io/blog/
 - group: operate
-  title: ''
+  title: etcd Community
   type: Community
   url: https://etcd.io/community/
 - group: operate
-  title: ''
+  title: etcd Changelog
   type: ChangeLog
   url: https://github.com/etcd-io/etcd/blob/main/CHANGELOG/
 - group: auth
-  title: ''
+  title: etcd Security
   type: Security
   url: https://github.com/etcd-io/etcd/blob/main/security/SECURITY.md
 - group: operate
-  title: ''
+  title: etcd Support
   type: Support
   url: https://etcd.io/community/
 - group: operate
-  title: ''
+  title: etcd Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/etcd
 - group: commercial
@@ -506,7 +510,7 @@ plans:
 - name: Etcd Plans Pricing
   plan_count: 1
   slug: etcd-plans-pricing
-random_paper: 24
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: Etcd Rate Limits
@@ -525,14 +529,14 @@ rules:
   slug: etcd-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.44
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 18.0
       weight: 0.15
     - against: base
       contribution: 6.19
@@ -547,7 +551,7 @@ score:
       weight: 0.1
     base: 38.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.86
+    uncapped: 49.06
   coverage:
     artifact_dirs: 25
     catalog_earned: 45.3
@@ -555,7 +559,7 @@ score:
     catalog_gap: 69.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 6.4
     contract_governance: 9.8
@@ -566,7 +570,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 49.1
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     contracts:
@@ -579,9 +583,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

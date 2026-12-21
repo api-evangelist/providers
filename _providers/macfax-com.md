@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-21'
+  score: 27.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -107,6 +114,11 @@ apis:
   slug: macfax-com-reports-api
 artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/macfax-com/capabilities/macfax-com-capability-edges.yml
+  title: Macfax Business Capability Map
+  type: CapabilityMap
+  url: capabilities/macfax-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/macfax-com/agentic-access/macfax-com-agentic-access.yml
   title: ''
@@ -226,14 +238,14 @@ modified: '2026-11-17'
 name: Macfax
 nav: Providers
 network: true
-overview: 'Macfax publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Briefs API, Check Listing API, and 8 more. Tagged areas include Apple, SerialLookup, DeviceVerification, Marketplace, and E-Commerce.
+overview: 'Macfax publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Alerts API, Briefs API, Check Listing API, and 8 more. Tagged areas include Apple, Serial Lookup, Device Verification, Marketplace, and E-Commerce.
 
 
   The Macfax catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Macfax''s developer surface includes support, documentation, engineering blog, API reference, authentication, and 16 more developer resources.'
-random_paper: 8
+  Macfax''s developer surface includes support, documentation, engineering blog, API reference, authentication, and 17 more developer resources.'
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -249,32 +261,46 @@ rules:
   slug: macfax-com-rules
 score:
   band: thin
-  composite: 35.7
+  composite: 38.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
-    base: 35.22
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.74
+    uncapped: 37.96
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 60.7
-    developer_ergonomics: 37.5
-    discoverability: 65.0
+    contract_quality: 68.4
+    developer_ergonomics: 36.6
+    discoverability: 75.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -290,13 +316,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/macfax-com/macfax-com-2026-12-08T225653.png
 security:
 - kind: authentication
   name: Macfax Authentication
@@ -313,8 +340,8 @@ skills:
 slug: macfax-com
 tags:
 - Apple
-- SerialLookup
-- DeviceVerification
+- Serial Lookup
+- Device Verification
 - Marketplace
 - E-Commerce
 website: https://macfax.com/

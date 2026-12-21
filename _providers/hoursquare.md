@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -82,7 +86,7 @@ artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/hoursquare/capabilities/hoursquare-capability-edges.yml
-  title: ''
+  title: HourSquare Business Capability Map
   type: CapabilityMap
   url: capabilities/hoursquare-capability-edges.yml
 - group: agent
@@ -321,7 +325,7 @@ plans:
 - name: HourSquare Plans Pricing
   plan_count: 1
   slug: hoursquare-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: HourSquare Rate Limits
@@ -346,24 +350,24 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: strong
-  composite: 62.6
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.95
+      contribution: 3.74
       facet: regulatory
       mean: 18.8
-      score: 45.1
+      score: 43.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 56.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.64
+    uncapped: 59.65
   coverage:
     artifact_dirs: 38
     catalog_earned: 78.8
@@ -371,7 +375,7 @@ score:
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: -3.0
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
@@ -385,7 +389,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.8
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -401,13 +405,13 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 43.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/hoursquare/hoursquare-2026-12-08T215141.png
 security:
 - kind: authentication
@@ -417,7 +421,7 @@ security:
 - kind: domain-security
   name: HourSquare Domain Security
   slug: hoursquare-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: HourSquare Vulnerability Disclosure
   slug: hoursquare-vulnerability-disclosure

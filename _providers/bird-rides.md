@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-12-12'
+  score: 22.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -133,7 +137,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/bird-rides/capabilities/bird-rides-capability-edges.yml
-  title: ''
+  title: Bird Business Capability Map
   type: CapabilityMap
   url: capabilities/bird-rides-capability-edges.yml
 - group: agent
@@ -243,15 +247,15 @@ common:
   type: GitHubOrganization
   url: https://github.com/birdrides
 - group: build
-  title: ''
+  title: Third Lane Mobility (parent)
   type: GitHubOrganization
   url: https://github.com/thirdlanemobility
 - group: other
-  title: ''
+  title: Third Lane Mobility, Inc.
   type: ParentCompany
   url: https://www.thirdlanemobility.com
 - group: other
-  title: ''
+  title: Spin
   type: SisterBrand
   url: https://www.spin.app
 - group: company
@@ -376,7 +380,7 @@ plans:
 - name: Bird Plans Pricing
   plan_count: 4
   slug: bird-rides-plans-pricing
-random_paper: 17
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: Bird Rate Limits
@@ -395,18 +399,18 @@ rules:
   slug: bird-rides-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.0
+  composite: 37.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -0.68
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 10.6
       weight: 0.15
     base: 37.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.99
+    uncapped: 37.26
   coverage:
     artifact_dirs: 24
     catalog_earned: 59.8
@@ -414,7 +418,7 @@ score:
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 29.8
     contract_governance: 23.5
@@ -429,7 +433,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.9
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     contracts:
@@ -442,9 +446,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

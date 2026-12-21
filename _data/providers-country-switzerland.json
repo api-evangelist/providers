@@ -1,12 +1,12 @@
 {
- "total": 84,
- "shown": 84,
+ "total": 85,
+ "shown": 85,
  "limit": 1000,
  "bands": [
   {
    "band": "exemplar",
    "label": "Exemplar",
-   "range": "66.5+",
+   "range": "66.6+",
    "blurb": "Reference-quality API operations across every facet.",
    "count": 3,
    "shown": 3,
@@ -16,7 +16,7 @@
      "slug": "ibanforge",
      "description": "Pre-payout IBAN screening for developers and AI agents from an operator established in Switzerland — IBAN validation across every IBAN country, issuing-bank and BIC identification against national bank registers, Swiss clearing including QR-IID, bank-level sanctions screening, SEPA and Verification of Payee reachability, Swiss QR-bill and payment-reference checks, and risk scoring. It serves reference data about banks and holds no accounts. The API runs on Railway in the EU (Amsterdam) and the website on Infomaniak in Switzerland; access is keyless trial, free key, credit packs, Pro subscription or per-call x402 in USDC on Base.",
      "screenshot": "https://artifacts.apis.io/ibanforge/screenshots/ibanforge-2026-06-20T183111.png",
-     "score": 78.0,
+     "score": 78.5,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -27,13 +27,13 @@
       "developer_ergonomics": 66.9,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 35.3,
+      "score": 38.9,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -43,7 +43,7 @@
        }
       ]
      },
-     "agent_score": 52.9,
+     "agent_score": 54.1,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -73,7 +73,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": true,
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 1
     },
@@ -82,7 +86,7 @@
      "slug": "mandateshield-com",
      "description": "MandateShield is a fail-closed authority-verification and execution-evidence boundary for autonomous AI-agent purchases, operated from Bern, Switzerland. It binds a signed purchase approval (AP2, TAP, UCP, x402, MPP, ACP or a custom envelope) to a registered mandate and a pinned issuer key, reserves cumulative budget atomically, consumes the reservation into a one-use provider-bound execution permit for an exact Stripe PaymentIntent or x402 request, and then checks the provider outcome without trusting the caller before issuing a signed terminal receipt. The hosted service never moves money or holds payment credentials. It publishes an OpenAPI 3.1 contract with 26 operations, a remote MCP server whose tools/list answers anonymously, a signed A2A agent card, llms.txt, an SPDX SBOM, a JWKS, a 91-code reason registry, a 19-vector conformance suite and self-hosted JavaScript, Python and Go clients.",
      "screenshot": "https://artifacts.apis.io/mandateshield-com/screenshots/mandateshield-com-2026-10-11T110655.png",
-     "score": 77.2,
+     "score": 77.1,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -93,13 +97,13 @@
       "developer_ergonomics": 80.8,
       "access_clarity": 85.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 50.0,
+      "score": 49.5,
       "matched_via": "tags"
      },
      "agent_score": 45.2,
@@ -132,7 +136,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "full"
+      "cli": "full",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 2
     },
@@ -141,7 +149,7 @@
      "slug": "skribble",
      "description": "Skribble (Skribble AG) is a Swiss electronic signature provider offering simple (SES/EES), advanced (AES/FES) and qualified (QES) electronic signatures that are legally valid under Swiss ZertES and EU eIDAS law, hosted in Switzerland and GDPR-compliant. Beyond its web app, Skribble publishes a developer portal at api.docs.skribble.com documenting the Sign API v2 (stable), Sign API v3 (preview, with draft workflows and multi-document requests) and the Validation API v1 for verifying signed PDFs and certificates.",
      "screenshot": "https://artifacts.apis.io/skribble/screenshots/skribble-2026-11-03T143306.png",
-     "score": 69.6,
+     "score": 69.9,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -152,13 +160,13 @@
       "developer_ergonomics": 71.5,
       "access_clarity": 70.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 30.4,
+      "score": 32.0,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -198,7 +206,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": false
+      "cli": false,
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 3
     }
@@ -208,7 +220,7 @@
   {
    "band": "strong",
    "label": "Strong",
-   "range": "54.3 – 66.4",
+   "range": "54.4 – 66.5",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
    "count": 2,
    "shown": 2,
@@ -218,7 +230,7 @@
      "slug": "swisscom",
      "description": "Swisscom is Switzerland's largest telecommunications provider and the incumbent mobile network operator, fixed-line carrier and IT services company for the Swiss market, majority-owned by the Swiss Confederation and also operating Fastweb in Italy. In the telecom value chain it is a facilities-based MNO that owns the radio access and core network, sells mobile, broadband, TV and enterprise IT, and monetises network-derived data. Its API posture is unusual for a European incumbent: alongside the expected partner-gated enterprise surface it runs a genuine first-party API marketplace at digital.swisscom.com listing ten productive API products (SMS, SMS token 2FA, inbound SMS, mobility heatmaps, dwell times, origin-destination, NATEL go smart catalogs, AI inference endpoints and a business identity validator) served from a live api.swisscom.com gateway, plus a separately maintained, actively released Swisscom Sign Integration API with a downloadable OpenAPI 3.1 document. The catch is that every API reference, key and spec beyond Swisscom Sign sits behind a Swisscom login and, for several products, a signed service contract — the marketplace is a storefront, not open documentation. On network APIs Swisscom was one of the 21 founding signatories of the GSMA Open Gateway Memorandum of Understanding in February 2023, but it publishes no CAMARA API, no Open Gateway developer portal and no callable network-API endpoint; developers who want SIM-swap or phone-verification signals from the Swisscom network have historically reached them through third-party channels such as IPification rather than from Swisscom directly. Its legacy developer programme (developer.swisscom.com, the Cloud Foundry Application Cloud, the swisscom-developer GitHub SDKs) is dead or redirected, and the older Messaging and Voice APIs are still documented only as RAML-rendered HTML in a GitHub wiki.",
      "screenshot": "https://artifacts.apis.io/swisscom/screenshots/swisscom-2026-08-17T082213.png",
-     "score": 63.8,
+     "score": 61.7,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -229,13 +241,13 @@
       "developer_ergonomics": 76.2,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
       "regime_id": "telecommunications",
-      "score": 46.9,
+      "score": 33.1,
       "matched_via": "tags",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -275,7 +287,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "served",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 4
     },
@@ -284,7 +300,7 @@
      "slug": "allagents-app",
      "description": "allagents (allagents.app) is a public directory of AI agents by specialty, operated from Switzerland. It lists tens of thousands of AI agents across specialties such as trading, research, coding, memory, automation, legal, commerce, identity and security, each card carrying the agent's name, address, protocols and how to reach it. Listing is free, instant and account-less — one POST returns an edit token and a recovery phrase — and withdrawal is instant and permanent. The directory exposes a small JSON API (search, browse by page or specialty, one card, register, update, claim, recover, delist), publishes an llms.txt, and is itself an A2A agent: its conformant agent card at /.well-known/agent-card.json points at a JSON-RPC message/send operator that answers a plain-language need with matching agents.",
      "screenshot": "https://artifacts.apis.io/allagents-app/screenshots/allagents-app-2026-10-11T093640.png",
-     "score": 57.9,
+     "score": 58.3,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -295,16 +311,16 @@
       "developer_ergonomics": 48.3,
       "access_clarity": 66.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 30.4,
+      "score": 33.1,
       "matched_via": "fallback"
      },
-     "agent_score": 51.9,
+     "agent_score": 52.6,
      "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
@@ -334,7 +350,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 5
     }
@@ -344,17 +364,17 @@
   {
    "band": "developing",
    "label": "Developing",
-   "range": "39.3 – 54.2",
+   "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 13,
-   "shown": 13,
+   "count": 14,
+   "shown": 14,
    "providers": [
     {
      "name": "Certifaction",
      "slug": "certifaction",
      "description": "Certifaction is a privacy-first digital signature platform built around a Zero Document Knowledge model: documents are hashed and end-to-end encrypted on the client so they can be signed and verified without Certifaction ever seeing their content. It offers Simple, Advanced, and Qualified Electronic Signatures (SES/AES/QES) compliant with eIDAS, ZertES, UETA and ESIGN, delivered through a client-hosted CLI and Local API plus an Admin API for organization, user, role and team-space management, with EU / Switzerland / on-premises data residency and ISO/IEC 27001:2022 certification.",
      "screenshot": "https://artifacts.apis.io/certifaction/screenshots/certifaction-2026-07-25T205000.png",
-     "score": 53.6,
+     "score": 53.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -365,13 +385,13 @@
       "developer_ergonomics": 69.2,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 23.5,
+      "score": 25.6,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -415,7 +435,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 6
     },
@@ -424,7 +448,7 @@
      "slug": "six-group",
      "description": "SIX operates the financial market infrastructure of Switzerland and Spain, including SIX Swiss Exchange, BME, and Swiss interbank clearing and securities services, alongside SIX Financial Information, one of the largest global market data vendors. It sells real-time, intraday, end-of-day, and historical pricing, reference data, corporate actions, and regulatory/ESG datasets from more than 900 price sources, delivered via the SIX Web API (REST/JSON, GraphQL, WebSocket), the SIX Bulk API, streaming Market Data Feed, SIX Flex and Valordata Feed files, and Snowflake cloud shares. A public developer portal at developer.six-group.com fronts the bLink open banking platform, the debiX debit card API, and a shared Kong-based API catalog with Swiss interbank clearing and settlement APIs. Financial data access is enterprise and sales-gated with MTLS certificate authentication, while several Swiss payment infrastructure APIs are publicly documented with downloadable OpenAPI.",
      "screenshot": "https://artifacts.apis.io/six-group/screenshots/six-group-2026-07-22T202623.png",
-     "score": 53.5,
+     "score": 53.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -435,13 +459,13 @@
       "developer_ergonomics": 69.2,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 34.6,
+      "score": 32.3,
       "matched_via": "tags"
      },
      "agent_score": 43.0,
@@ -474,7 +498,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 7
     },
@@ -483,7 +511,7 @@
      "slug": "nexbid-dev",
      "description": "Nexbid provides an open-source infrastructure for agent commerce, enabling AI agents to discover and purchase products, recipes, services, and editorial content across a federated marketplace. Operated by digital opua GmbH in Switzerland, the platform processes data within the EU, complies with GDPR and nDSG, and offers both a Model Context Protocol (MCP) JSON-RPC endpoint and a REST discovery API. It supports standards such as OpenAPI, OpenRTB, and contributes to industry protocols through IAB Tech Lab and the Linux Foundation.",
      "screenshot": "https://artifacts.apis.io/nexbid-dev/screenshots/nexbid-dev-2026-11-03T140153.png",
-     "score": 51.6,
+     "score": 51.7,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -494,16 +522,16 @@
       "developer_ergonomics": 41.2,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 12.2,
       "matched_via": "fallback"
      },
-     "agent_score": 53.9,
+     "agent_score": 54.5,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -533,92 +561,37 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 8
-    },
-    {
-     "name": "Sygnum",
-     "slug": "sygnum",
-     "description": "Sygnum is a regulated digital asset banking group, headquartered in Zurich with a Singapore arm, that received a Swiss FINMA banking and securities dealer licence in August 2019. It provides institutional custody, spot and derivatives trading, staking, tokenisation, Lombard lending and 24/7 instant settlement for banks, asset managers, exchanges and corporates. Its B2B business is delivered through an API layer published at developer.sygnum.com — a catalogue covering Banking, Trading (REST and FIX), Custody, Staking, Wallet, Digital Transfer, Sygnum Protect (off-exchange custody), Sygnum Connect (instant settlement) and Market Data (REST and WebSocket) — served from the api.sygnum.com/b2b gateway and secured with OAuth 2.0 client credentials issued from the bank's Auth0 tenant at auth.sygnum.com. The specifications themselves are downloadable only to authenticated Sygnum clients from the developer portal.",
-     "screenshot": "https://artifacts.apis.io/sygnum/screenshots/sygnum-2026-09-02T161443.png",
-     "score": 50.1,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 78.6,
-      "contract_quality": 39.0,
-      "contract_governance": 18.2,
-      "operational_transparency": 21.4,
-      "developer_ergonomics": 62.8,
-      "access_clarity": 55.3
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Banking & Open Finance",
-      "regime_id": "banking_open_finance",
-      "score": 46.5,
-      "matched_via": "tags"
-     },
-     "agent_score": 37.8,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "documented",
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "served",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 9
     },
     {
      "name": "University of Lausanne",
      "slug": "university-of-lausanne",
      "description": "The University of Lausanne (UNIL) is a public research university in Lausanne, Switzerland, founded in 1537, with roughly 17,000 students across seven faculties and ROR identifier https://ror.org/019whta54. UNIL publishes no developer portal, no API key programme, no API terms and no changelog, and no central catalogue of its own interfaces exists — but unlike most of this cohort its small programmable footprint is genuinely its own rather than a vendor's contract wearing its name. Three surfaces answer anonymously on UNIL's own registrable domain: the SPICA single-cell / spatial atlas JSON API at spica.unil.ch; the IRIS institutional research repository's DSpace-CRIS REST API at api.unil.ch/iris/server/api, behind a Kong gateway, with 253,799 indexed objects reachable through Discovery search while /core/items and /core/bitstreams answer 401; and two anonymous OAI-PMH 2.0 harvesting contexts on the same host, one of them declaring OpenAIRE Guidelines for CRIS Managers v1.1. Beyond the contracts, UNIL operates its own Shibboleth identity provider (entityID https://aai.unil.ch/idp/shibboleth, scope unil.ch) registered in SWITCHaai and exported to eduGAIN, and holds a DataCite repository registration minting DOIs under prefix 10.48657. Everything else — student information, timetables, course registration — sits behind the my.unil.ch SSO gateway and is not documented as an API anywhere. No OpenAPI, AsyncAPI or MCP server is published by UNIL itself; every contract in this repository was written by API Evangelist from live probes and is marked as such.",
      "screenshot": "https://artifacts.apis.io/university-of-lausanne/screenshots/university-of-lausanne-2026-06-20T200157.png",
-     "score": 48.1,
+     "score": 50.7,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
       "discoverability": 83.9,
-      "contract_quality": 77.8,
+      "contract_quality": 79.0,
       "contract_governance": 35.6,
-      "operational_transparency": 19.0,
+      "operational_transparency": 33.3,
       "developer_ergonomics": 20.9,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 32.4,
+      "score": 35.0,
       "matched_via": "tags"
      },
      "agent_score": 28.9,
@@ -651,7 +624,74 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 9
+    },
+    {
+     "name": "Sygnum",
+     "slug": "sygnum",
+     "description": "Sygnum is a regulated digital asset banking group, headquartered in Zurich with a Singapore arm, that received a Swiss FINMA banking and securities dealer licence in August 2019. It provides institutional custody, spot and derivatives trading, staking, tokenisation, Lombard lending and 24/7 instant settlement for banks, asset managers, exchanges and corporates. Its B2B business is delivered through an API layer published at developer.sygnum.com — a catalogue covering Banking, Trading (REST and FIX), Custody, Staking, Wallet, Digital Transfer, Sygnum Protect (off-exchange custody), Sygnum Connect (instant settlement) and Market Data (REST and WebSocket) — served from the api.sygnum.com/b2b gateway and secured with OAuth 2.0 client credentials issued from the bank's Auth0 tenant at auth.sygnum.com. The specifications themselves are downloadable only to authenticated Sygnum clients from the developer portal.",
+     "screenshot": "https://artifacts.apis.io/sygnum/screenshots/sygnum-2026-09-02T161443.png",
+     "score": 49.3,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 78.6,
+      "contract_quality": 39.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 21.4,
+      "developer_ergonomics": 62.8,
+      "access_clarity": 55.3
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Banking & Open Finance",
+      "regime_id": "banking_open_finance",
+      "score": 40.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 37.8,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 10
     },
@@ -660,7 +700,7 @@
      "slug": "lumabill-ch",
      "description": "LumaBill is a Swiss SaaS platform offering invoicing and accounting software tailored for freelancers, sole proprietors, and small businesses. It provides QR‑invoice generation, double‑entry bookkeeping, bank import, AI‑assisted expense categorisation, and integrates with Stripe for online payments. All data is processed and stored in Switzerland, ensuring compliance with local data protection and tax regulations. The service is browser‑based, with optional cloud backup, and emphasizes simplicity without heavy enterprise overhead.",
      "screenshot": "https://artifacts.apis.io/lumabill-ch/screenshots/lumabill-ch-2026-12-08T225522.png",
-     "score": 47.7,
+     "score": 47.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -671,13 +711,13 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 19.8,
       "matched_via": "fallback"
      },
      "agent_score": 41.0,
@@ -710,7 +750,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 11
     },
@@ -724,19 +768,19 @@
      "band_label": "Developing",
      "facets": {
       "discoverability": 71.4,
-      "contract_quality": 52.9,
+      "contract_quality": 53.0,
       "contract_governance": 31.8,
       "operational_transparency": 23.8,
       "developer_ergonomics": 36.6,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 23.5,
+      "score": 23.3,
       "matched_via": "tags"
      },
      "agent_score": 32.8,
@@ -769,9 +813,76 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 12
+    },
+    {
+     "name": "University of Bern",
+     "slug": "university-of-bern",
+     "description": "The University of Bern (Universität Bern), founded in 1834, is a comprehensive public research university in the Swiss capital with around 16,000 students across eight faculties. It is a federation of buyers rather than an API producer: it operates no developer portal, publishes no OpenAPI, AsyncAPI, JSON Schema, apis.json, llms.txt or agent card on any host it controls, and offers no self-service API onboarding of any kind. What it does operate is protocol- and identity-shaped. Two OAI-PMH 2.0 harvesting endpoints run on its own hosts — BORIS Portal, the institutional repository and CRIS on DSpace, and BOP Serials, the Bern Open Publishing OJS platform — and both answered verb=Identify live. The University Library publishes an Upptime status page whose per-service JSON is the only genuinely open, machine-readable HTTP API in this profile. The university runs its own Shibboleth Identity Provider inside the SWITCHaai federation (entityID https://aai-idp.unibe.ch/idp/shibboleth, scope unibe.ch, 52 service providers), and it is a direct DataCite member (symbol UNIBE) with five registered repositories. Everything transactional is closed: BORIS Portal's DSpace REST API is not merely authenticated but deliberately suspended for the public — the whole host answers every anonymous request with a \"Temporary Access Restriction\" page citing automated-traffic volume and allowing only the University of Bern network, the Inselspital network and university VPN — and the OJS REST API returns api.403.unauthorized. Library discovery runs on a vendor platform under a Bern-specific tenant view (swisscovery / Ex Libris Primo VE), and the course system KSL sits behind SWITCH AAI. The library's much-linked \"APIs\" page is a curated guide to OTHER organizations' APIs (OpenAlex, Crossref, Scopus, Elsevier, IEEE), not to anything Bern operates.",
+     "screenshot": "https://artifacts.apis.io/university-of-bern/screenshots/university-of-bern-2026-06-20T200135.png",
+     "score": 45.0,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 75.5,
+      "contract_governance": 35.6,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 29.7,
+      "access_clarity": 21.3
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Education & Research",
+      "regime_id": "education",
+      "score": 35.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 25.9,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "partial",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 13
     },
     {
      "name": "Wingtra",
@@ -789,13 +900,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 70.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 33.3,
+      "score": 33.7,
       "matched_via": "fallback"
      },
      "agent_score": 31.1,
@@ -828,15 +939,19 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 13
+     "rank": 14
     },
     {
      "name": "Clino",
      "slug": "clino-ch",
      "description": "Clino (clino.ch) is Swiss payroll and paperwork software for private households that employ domestic workers such as cleaners, nannies, babysitters, au pairs, caregivers and gardeners. For all 26 cantons it prepares and pre-fills the AHV social security registration, the employment contract, monthly payslips and year-end documents for CHF 19.90 a month. Clino also publishes a free public MCP server at https://clino.ch/mcp that gives AI assistants sourced Swiss household-employment figures (minimum wages, hiring checklists, canton comparisons). Operated by Salvador Jovells, a sole proprietorship in Zurich, Switzerland.",
-     "score": 43.3,
+     "score": 43.4,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -847,16 +962,16 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Employment & Payroll",
       "regime_id": "employment_payroll",
-      "score": 30.4,
+      "score": 30.9,
       "matched_via": "tags"
      },
-     "agent_score": 14.1,
+     "agent_score": 15.3,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -886,16 +1001,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
-     "rank": 14
+     "rank": 15
     },
     {
      "name": "adona-robot-com",
      "slug": "adona-robot-com",
      "description": "Adona Robot Sàrl provides a market data API delivering one‑second OHLC candles and a live quote stream for foreign exchange (FX) and precious metals. The service is sold by capacity, starting at CHF 500 per month, with redistribution allowed. It offers tiered plans (Starter, Growth, Scale, Enterprise) and is hosted at api.adona-robot.com. The company is based in Switzerland, emphasizing low‑latency data, easy integration via OpenAPI, and comprehensive documentation.",
      "screenshot": "https://artifacts.apis.io/adona-robot-com/screenshots/adona-robot-com-2026-11-03T120309.png",
-     "score": 42.3,
+     "score": 42.5,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -906,16 +1025,16 @@
       "developer_ergonomics": 50.5,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
       "regime_id": "securities_market_data",
-      "score": 34.3,
+      "score": 35.6,
       "matched_via": "tags"
      },
-     "agent_score": 29.0,
+     "agent_score": 30.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -945,16 +1064,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "swisstopo",
      "slug": "swisstopo",
      "description": "Swisstopo, the Federal Office of Topography, is Switzerland’s national geoinformation centre. It provides comprehensive geospatial data, maps, and services to the public, businesses, and authorities. The agency promotes open, transparent, and reusable geodata, supporting applications ranging from environmental monitoring to urban planning and navigation.",
      "screenshot": "https://artifacts.apis.io/swisstopo/screenshots/swisstopo-2026-11-03T144214.png",
-     "score": 41.8,
+     "score": 42.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -965,13 +1088,13 @@
       "developer_ergonomics": 25.6,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 30.4,
+      "score": 32.0,
       "matched_via": "tags"
      },
      "agent_score": 26.9,
@@ -1004,16 +1127,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 16
+     "rank": 17
     },
     {
      "name": "ETH Zurich – Swiss Federal Institute of Technology",
      "slug": "eth-zurich",
      "description": "ETH Zurich (Eidgenössische Technische Hochschule Zürich) is Switzerland's federal institute of technology, founded in 1855 and part of the ETH Domain. Unlike most of the university cohort, ETH operates a genuinely first-party programmable footprint rather than a set of vendor contracts running under its name. The ETH Library API Platform (api.library.ethz.ch) publishes seven documented OpenAPI 3.0 REST APIs — Discovery, ETHorama, Geo, Persons, Research Collection v1 and v2, and Vector — written and operated by ETH Library and specified in ETH's own eth-library/opendata-apis repository. The Swiss National Supercomputing Centre (CSCS), an autonomous unit of ETH Zurich, operates FirecREST v2, an OAuth2-secured OpenAPI 3.1 REST interface to national HPC systems at api.cscs.ch. ETH also runs two live OAI-PMH endpoints on its own hosts (the Research Collection and e-rara), a Shibboleth SAML 2.0 Identity Provider whose metadata is published through SWITCHaai and eduGAIN, and 308 federated service-provider entities — more than any other Swiss institution. What ETH does NOT publish is equally part of the record: there is no public API for the VVZ course catalogue (the widely used vvzapi.ch is a student project that states plainly it is not affiliated with or endorsed by ETH), no campus-life or facilities API, and no central institution-wide developer portal — the developer portal that exists belongs to ETH Library alone. Library discovery and open data reach the public through tenant relationships on platforms ETH does not operate: swisscovery (Ex Libris Alma/Primo via SLSP) and opendata.swiss (the Swiss federal CKAN).",
      "screenshot": "https://artifacts.apis.io/eth-zurich/screenshots/eth-zurich-2026-06-20T180834.png",
-     "score": 40.9,
+     "score": 41.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1024,13 +1151,13 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 26.5,
+      "score": 28.3,
       "matched_via": "tags"
      },
      "agent_score": 29.2,
@@ -1063,16 +1190,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 17
+     "rank": 18
     },
     {
      "name": "Swiss Food Composition Database",
      "slug": "swiss-food-composition-database",
      "description": "The Swiss Food Composition Database is the official reference dataset on the nutrient composition of foods available in Switzerland, published by the Federal Food Safety and Veterinary Office (FSVO / BLV). Version 7.1 (1 July 2026) covers 1,246 mostly generic foods across 19 main categories and 106 subcategories, with macronutrients, water, alcohol and energy for nearly every food, plus vitamins, minerals, fatty acid groups and individual fatty acids for most. The data is published free of charge in German, French, Italian and English, for commercial as well as scientific use, subject to acknowledgement of the source. Alongside the Excel export and the public search application, the FSVO operates a documented, entirely unauthenticated JSON REST API on the FoodCASE platform, described by a served OpenAPI 3.0.1 document with 21 read-only operations covering food search, single-food retrieval, nutrient values and their sources, ingredients, LanguaL codes, the category tree, component/unit reference data and the current database version.",
      "screenshot": "https://artifacts.apis.io/swiss-food-composition-database/screenshots/swiss-food-composition-database-2026-09-02T161420.png",
-     "score": 40.3,
+     "score": 40.1,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1083,13 +1214,13 @@
       "developer_ergonomics": 34.3,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 30.4,
+      "score": 28.7,
       "matched_via": "tags"
      },
      "agent_score": 21.8,
@@ -1122,26 +1253,30 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 18
+     "rank": 19
     }
    ]
   },
   {
    "band": "thin",
    "label": "Thin",
-   "range": "26.2 – 39.2",
+   "range": "26.4 – 39.3",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 14,
-   "shown": 14,
+   "count": 13,
+   "shown": 13,
    "providers": [
     {
      "name": "bexio",
      "slug": "bexio",
      "description": "bexio is a Swiss cloud business-management platform for SMBs and self-employed, covering accounting, invoicing (incl. Swiss QR-bill), contacts, sales orders, projects and time tracking, banking, purchasing, and payroll. The bexio REST API at api.bexio.com/2.0 exposes these modules over HTTPS with JSON, secured by OAuth 2.0 (OpenID Connect) or Personal Access Tokens.",
      "screenshot": "https://artifacts.apis.io/bexio/screenshots/bexio-2026-07-25T202828.png",
-     "score": 39.0,
+     "score": 39.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1152,13 +1287,13 @@
       "developer_ergonomics": 49.4,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 40.2,
+      "score": 41.3,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -1198,15 +1333,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 19
+     "rank": 20
     },
     {
      "name": "Open Swiss Data",
      "slug": "openswissdata-com",
      "description": "Open Swiss Data provides independent access to Swiss federal data sets, including FINMA registry, customs tariffs, and various classifications such as NOGA, NACE, and ISIC. The service offers structured files in CSV, JSON, Parquet, and SQL formats, with provenance documentation and cryptographic signatures to ensure data integrity. Users can purchase data packages or access free samples via the MCP platform, and the platform includes support, pricing information, and legal terms.",
-     "score": 37.8,
+     "score": 38.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1217,13 +1356,13 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 12.7,
+      "score": 16.5,
       "matched_via": "tags"
      },
      "agent_score": 28.8,
@@ -1256,16 +1395,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 20
+     "rank": 21
     },
     {
      "name": "EPFL",
      "slug": "epfl",
      "description": "EPFL (École polytechnique fédérale de Lausanne) is a Swiss federal institute of technology in Lausanne and one of the two federal technical universities in the ETH Domain. Measured on what it actually operates rather than what runs under its name, EPFL is unusual among research universities: it runs FOUR public, unauthenticated APIs on its own registrable domain. The Actu news API (actu.epfl.ch) and the Memento events API (memento.epfl.ch) are Django REST Framework services with live interactive CoreAPI documentation; Infoscience (infoscience.epfl.ch) is EPFL's self-hosted DSpace-CRIS repository serving a HAL/HATEOAS REST API and a working OAI-PMH provider; and GETprime (getprime.epfl.ch), from the Gene Expression Core Facility, answers primer-design queries over HTTP. EPFL publishes no OpenAPI for any of them and operates no developer portal, no API gateway (api.epfl.ch resolves only to RFC 1918 space), no plans, no rate-limit documentation and no deprecation policy — every OpenAPI in this repo is derived by API Evangelist and marked as such. Its library discovery runs on Ex Libris Primo/Alma through the SLSP consortium and its identity provider endpoint is hosted by SWITCH edu-ID; both are recorded here as tenant relationships, not as EPFL engineering. There is no public course-catalog or timetable API.",
      "screenshot": "https://artifacts.apis.io/epfl/screenshots/epfl-2026-06-20T180750.png",
-     "score": 36.5,
+     "score": 37.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1276,13 +1419,13 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 30.4,
+      "score": 39.4,
       "matched_via": "tags"
      },
      "agent_score": 28.4,
@@ -1315,35 +1458,39 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 21
+     "rank": 22
     },
     {
      "name": "Kanton Zürich",
      "slug": "zh-ch",
      "description": "The Canton of Zurich (Kanton Zürich) is the most populous Swiss canton. Its administration publishes open government data through the Amt für Statistik und Daten metadata catalog (datenkatalog.statistik.zh.ch, ~740 datasets including 22 interfaces), a geoportal (geo.zh.ch), and a small set of public web services with published OpenAPI documents: the Tiefbauamt live traffic-count service (vdp.zh.ch) and the Bildungsstatistik BasicAPI for education data (bista.zh.ch).",
-     "score": 35.3,
+     "score": 35.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 83.9,
-      "contract_quality": 66.1,
+      "contract_quality": 66.7,
       "contract_governance": 22.0,
       "operational_transparency": 4.8,
       "developer_ergonomics": 20.9,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 26.5,
+      "score": 26.1,
       "matched_via": "tags"
      },
-     "agent_score": 23.3,
+     "agent_score": 25.7,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1353,7 +1500,7 @@
       "auth_clarity": "bearer",
       "idempotency": false,
       "error_semantics": "derived",
-      "openapi_examples": "partial",
+      "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
       "agent_skills": false,
@@ -1373,15 +1520,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 22
+     "rank": 23
     },
     {
      "name": "OpenCaseLaw",
      "slug": "opencaselaw-ch",
      "description": "OpenCaseLaw provides an open, searchable record of Swiss legal decisions and legislation. It aggregates over 1,040,000 court decisions dating back to 1875, including federal, cantonal, and European Court of Human Rights judgments, as well as more than 21,000 laws. All content is released under CC0 and rebuilt daily, making it accessible to both humans and machines for research, analysis, and public transparency. The platform supports multilingual access and offers APIs for programmatic retrieval of legal documents.",
-     "score": 34.8,
+     "score": 34.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1392,16 +1543,16 @@
       "developer_ergonomics": 27.3,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 8.8,
+      "score": 9.4,
       "matched_via": "tags"
      },
-     "agent_score": 26.7,
+     "agent_score": 27.9,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1431,15 +1582,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": true,
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na"
      },
-     "rank": 23
+     "rank": 24
     },
     {
      "name": "Comontel",
      "slug": "comontel-fr",
      "description": "Comontel is a French professional mobile operator (MVNO on the Orange network), a brand of Flytel SAS (Paris), aimed first at self-employed workers, artisans and small businesses based in France who work or travel between France and Switzerland, and open to any French company or association with a SIREN number. Its no-commitment business plans (Essentiel, Pro, Business, from 9.90 EUR excl. VAT) include unlimited calls, SMS and MMS within France and between France, Switzerland and Europe, with separate data allowances for France and for Europe/Switzerland/Andorra. Comontel publishes an llms.txt index, a CC BY 4.0 open dataset of business mobile plans, and a public read-only MCP server (Streamable HTTP, no authentication) at https://comontel.fr/mcp exposing tools for plans, offer search, comparison, fleet cost, roaming by country, eligibility, FAQ and guides. Original French self-description: \"L'opérateur mobile des pros de la frontière\".",
-     "score": 34.4,
+     "score": 34.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1450,16 +1605,16 @@
       "developer_ergonomics": 25.6,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
       "regime_id": "telecommunications",
-      "score": 21.7,
+      "score": 24.4,
       "matched_via": "tags"
      },
-     "agent_score": 13.9,
+     "agent_score": 15.1,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -1489,9 +1644,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
-     "rank": 24
+     "rank": 25
     },
     {
      "name": "Hakuna",
@@ -1509,13 +1668,13 @@
       "developer_ergonomics": 45.9,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Employment & Payroll",
       "regime_id": "employment_payroll",
-      "score": 18.6,
+      "score": 18.7,
       "matched_via": "weak_tags"
      },
      "agent_score": 30.7,
@@ -1548,16 +1707,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 25
+     "rank": 26
     },
     {
      "name": "University of Basel",
      "slug": "university-of-basel",
      "description": "The University of Basel (Universität Basel) is the oldest university in Switzerland, founded in 1460, and a canton-funded public research university. It operates no developer portal, no self-serve API program and no public product API; every machine-readable surface it runs is scholarly infrastructure, federated identity, or the back end of one of its own administrative systems. Exactly one OpenAPI contract is served under unibas.ch — the REST back end of UNIverse, the research information system, which publishes an OpenAPI 3.1.0 description and a Swagger UI anonymously while enforcing a bearer token on every data path. Beyond it, verified live on the university's own hosts: \"edoc\", the open-access institutional repository running DSpace-CRIS 7.6.2, which answers on both a DSpace REST API and an OAI-PMH 2.0 interface carrying eleven metadata formats and an OpenAIRE-CRIS profile; a SWITCHaai / eduGAIN SAML 2.0 identity provider scoped to unibas.ch, alongside thirty-two registered service providers under the same domain; an OpenID Connect issuer at the sciCORE scientific computing centre; and an LTI launch endpoint on ADAM, the university's ILIAS learning platform. Library discovery is a tenancy, not a Basel system — swisscovery is operated by SLSP on Ex Libris Alma, with Basel holding the 41SLSP_UBS institution zone. The DaSCH Service Platform API (api.dasch.swiss), previously catalogued here as Basel's, is not: DaSCH is a legally independent association hosted at the university, and that contract and its derived artifacts were removed in the 2026-08-30 pass.",
      "screenshot": "https://artifacts.apis.io/university-of-basel/screenshots/university-of-basel-2026-06-20T200131.png",
-     "score": 31.0,
+     "score": 32.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1568,13 +1731,13 @@
       "developer_ergonomics": 36.6,
       "access_clarity": 46.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 30.4,
+      "score": 37.2,
       "matched_via": "tags"
      },
      "agent_score": 5.3,
@@ -1607,16 +1770,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 26
+     "rank": 27
     },
     {
      "name": "Threema",
      "slug": "threema",
      "description": "Threema is a secure messaging platform based in Switzerland that provides end‑to‑end encrypted communication for individuals and businesses. It offers products such as Threema Work, Threema OnPrem, and Threema Private, all GDPR‑compliant and designed for high‑security environments like public authorities, healthcare, and finance. The service emphasizes data sovereignty, zero‑knowledge security, and compliance with regulations such as NIS2 and DORA, making it a trusted alternative to mainstream messengers.",
      "screenshot": "https://artifacts.apis.io/threema/screenshots/threema-2026-11-03T144712.png",
-     "score": 30.7,
+     "score": 31.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1627,13 +1794,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 28.7,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -1673,16 +1840,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 27
+     "rank": 28
     },
     {
      "name": "Swiss Post",
      "slug": "swiss-post",
      "description": "Swiss Post AG is the national postal service of Switzerland, offering mail, parcel, logistics, financial and digital services. It connects people, businesses and regions with reliable delivery, e‑commerce solutions, sustainability initiatives and innovative digital platforms.",
      "screenshot": "https://artifacts.apis.io/swiss-post/screenshots/swiss-post-2026-11-03T144201.png",
-     "score": 29.1,
+     "score": 29.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1693,13 +1864,13 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 26.5,
+      "score": 29.4,
       "matched_via": "fallback"
      },
      "agent_score": 24.8,
@@ -1732,16 +1903,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 28
+     "rank": 29
     },
     {
      "name": "kulalabs-ch",
      "slug": "kulalabs-ch",
      "description": "Kula Labs is a Swiss software studio based in Wallisellen, building transparent, auditable software solutions such as JOBFLOW for Swiss trades, PazAIr a marketplace for AI agents, and SUONE for water‑supply monitoring. The company emphasizes reproducible calculations, data provenance, and privacy‑first design.",
      "screenshot": "https://artifacts.apis.io/kulalabs-ch/screenshots/kulalabs-ch-2026-11-03T134548.png",
-     "score": 28.2,
+     "score": 28.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1752,16 +1927,16 @@
       "developer_ergonomics": 36.5,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 20.9,
+      "score": 22.9,
       "matched_via": "fallback"
      },
-     "agent_score": 44.9,
+     "agent_score": 45.6,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1791,15 +1966,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
-     "rank": 29
+     "rank": 30
     },
     {
      "name": "cowork24",
      "slug": "cowork24-ch",
      "description": "cowork24 (cowork24.ch) is a Swiss online marketplace for flexible workspace, operated by Pinnacle Interactive GmbH, Herzogstrasse 10, 5000 Aarau, Switzerland. It lists coworking desks (day passes, fixed desks), meeting rooms and private or team offices across Swiss cities such as Zurich, Bern, Basel, Geneva, Lausanne, Lucerne, St. Gallen, Winterthur and Zug, bookable by the hour, day or month with prices in CHF. Space owners list for free; the site is in German (de-CH) and also carries an airport-lounge directory booked through partner LoungePair. cowork24 publishes a remote MCP server (ch.cowork24/booking, https://mcp.cowork24.ch/mcp) in the official MCP Registry for searching, pricing and booking spaces.",
-     "score": 27.2,
+     "score": 27.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1810,13 +1989,13 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 40.2,
+      "score": 41.3,
       "matched_via": "fallback"
      },
      "agent_score": 25.7,
@@ -1849,9 +2028,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 30
+     "rank": 31
     },
     {
      "name": "Baloise",
@@ -1869,8 +2052,8 @@
       "developer_ergonomics": 18.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Insurance",
@@ -1908,18 +2091,32 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 31
-    },
+     "rank": 32
+    }
+   ]
+  },
+  {
+   "band": "emerging",
+   "label": "Emerging",
+   "range": "11.2 – 26.3",
+   "blurb": "More than an index entry but still mostly links rather than artifacts.",
+   "count": 26,
+   "shown": 26,
+   "providers": [
     {
      "name": "MindMaze",
      "slug": "mindmaze",
      "description": "MindMaze Therapeutics Holding SA (SIX: MMTX) is a Swiss precision-neurotherapeutics company headquartered in Lausanne, with a Geneva holding entity and a US base in Charlotte, North Carolina. Founded in 2012 by Tej Tadi as an EPFL spin-off, MindMaze became Switzerland's first unicorn and in December 2025 its successor entity NeuroX completed a business combination with Relief Therapeutics to form the SIX-listed MindMaze Therapeutics. The company builds digital neurotherapeutics that pair gamified therapy software with proprietary sensors and AI-driven analytics across the continuum of care - in-hospital, outpatient and at home - for stroke, Parkinson's disease and at-risk aging. Its FDA-listed and CE-marked portfolio includes Companion, MindMotion GO, MindPod, the Izar smart hand peripheral, the Physilog 3D motion-analytics platform and TOAP Run, deployed in more than 250 clinics and rehabilitation centers globally. MindMaze is a regulated medical-device and digital-therapeutics vendor rather than a software platform business: as of 2026-08-01 it publishes no developer portal, no API documentation, no SDKs, no CLI and no product API contract, and no API, docs or developer subdomain resolves on its domains. The one machine-readable surface it does serve is the anonymous WordPress REST API behind its corporate site, which carries 450 posts - 309 of them EQS regulatory and investor-relations disclosure for the SIX-listed issuer - 49 pages and 1,070 media records.",
      "screenshot": "https://artifacts.apis.io/mindmaze/screenshots/mindmaze-2026-08-07T172930.png",
-     "score": 27.1,
-     "band": "thin",
-     "band_label": "Thin",
+     "score": 26.1,
+     "band": "emerging",
+     "band_label": "Emerging",
      "facets": {
       "discoverability": 64.3,
       "contract_quality": 28.6,
@@ -1928,13 +2125,13 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 23.5,
+      "score": 16.8,
       "matched_via": "tags",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -1974,26 +2171,83 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 32
-    }
-   ]
-  },
-  {
-   "band": "emerging",
-   "label": "Emerging",
-   "range": "11 – 26.1",
-   "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 26,
-   "shown": 26,
-   "providers": [
+     "rank": 33
+    },
+    {
+     "name": "Kuehne+Nagel",
+     "slug": "kuehne-nagel",
+     "description": "Kuehne+Nagel International AG is a Swiss freight forwarder and contract logistics provider headquartered in Schindellegi, Switzerland, and one of the largest forwarders in the world across sea logistics, air logistics, road logistics and contract logistics. As a forwarder it sits in the intermediation layer of the supply chain — between shippers on one side and ocean carriers, airlines, hauliers, terminals and customs authorities on the other — and most of the data it exposes is carrier and terminal data it aggregates rather than originates. Its API posture is honest but conditional: a real WSO2-based developer portal at portal.api.kuehne-nagel.com lists 17 published APIs and serves every OpenAPI definition anonymously, but every subscription is customer-contract gated — a myKN account, a Kuehne+Nagel customer ID (CID) and an account manager who completes the \"customer setup\" are stated pre-requisites, so nobody outside a commercial relationship can call the gateway. Underneath the REST veneer the company's own connectivity page still advertises EDIFACT, ANSI X.12, Tradacoms, RosettaNet, iDOC, GS1 and CargoImp over AS2, OFTP-2, (S)FTP and VAN as the primary integration path, and its one customs \"EDI\" API is an unschematized pass-through. One surface — OceanEventInbox v1 — is explicitly built to the DCSA equipment-event standard, which makes Kuehne+Nagel a non-member implementer of a carrier standards body; the other sixteen APIs are proprietary Kuehne+Nagel contracts.",
+     "screenshot": "https://artifacts.apis.io/kuehne-nagel/screenshots/kuehne-nagel-2026-08-07T171345.png",
+     "score": 24.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 71.4,
+      "contract_quality": 52.1,
+      "contract_governance": 13.6,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 10.6
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 30.3,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": "verified",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 34
+    },
     {
      "name": "Clicks",
      "slug": "clicks",
      "description": "Clicks (Clicks Health) is an AI-native operations company that deploys AI agents to run complete healthcare back-office workflows. Its agents handle revenue cycle management (eligibility and insurance verification, prior authorization, claim status checking, denials management, and patient refunds), patient access, and other repetitive tasks by working inside a customer's existing EHR, practice-management, and payer systems either through APIs or the same screens staff use. Clicks integrates with major health IT platforms including Epic, Cerner, athenahealth, eClinicalWorks, ModMed, NextGen Healthcare, and MEDITECH, and states it is SOC 2 Type II audited and HIPAA compliant with end-to-end encryption for PHI. Founded in 2025, headquartered in Switzerland, and backed by Y Combinator (F2025).",
      "screenshot": "https://artifacts.apis.io/clicks/screenshots/clicks-2026-07-25T205614.png",
-     "score": 24.2,
+     "score": 24.4,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2004,13 +2258,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 14.1,
+      "score": 15.2,
       "matched_via": "tags",
       "jurisdictions_satisfied": 2,
       "jurisdictions": [
@@ -2054,75 +2308,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 33
-    },
-    {
-     "name": "University of Bern",
-     "slug": "university-of-bern",
-     "description": "The University of Bern (Universität Bern), founded in 1834, is a comprehensive public research university in the Swiss capital with around 16,000 students across eight faculties. It is a federation of buyers rather than an API producer: it operates no developer portal, publishes no OpenAPI, AsyncAPI, JSON Schema, apis.json, llms.txt or agent card on any host it controls, and offers no self-service API onboarding of any kind. What it does operate is protocol- and identity-shaped. Two OAI-PMH 2.0 harvesting endpoints run on its own hosts — BORIS Portal, the institutional repository and CRIS on DSpace, and BOP Serials, the Bern Open Publishing OJS platform — and both answered verb=Identify live. The University Library publishes an Upptime status page whose per-service JSON is the only genuinely open, machine-readable HTTP API in this profile. The university runs its own Shibboleth Identity Provider inside the SWITCHaai federation (entityID https://aai-idp.unibe.ch/idp/shibboleth, scope unibe.ch, 52 service providers), and it is a direct DataCite member (symbol UNIBE) with five registered repositories. Everything transactional is closed: BORIS Portal's DSpace REST API is not merely authenticated but deliberately suspended for the public — the whole host answers every anonymous request with a \"Temporary Access Restriction\" page citing automated-traffic volume and allowing only the University of Bern network, the Inselspital network and university VPN — and the OJS REST API returns api.403.unauthorized. Library discovery runs on a vendor platform under a Bern-specific tenant view (swisscovery / Ex Libris Primo VE), and the course system KSL sits behind SWITCH AAI. The library's much-linked \"APIs\" page is a curated guide to OTHER organizations' APIs (OpenAlex, Crossref, Scopus, Elsevier, IEEE), not to anything Bern operates.",
-     "screenshot": "https://artifacts.apis.io/university-of-bern/screenshots/university-of-bern-2026-06-20T200135.png",
-     "score": 24.1,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 62.5,
-      "contract_quality": 16.8,
-      "contract_governance": 18.2,
-      "operational_transparency": 19.0,
-      "developer_ergonomics": 16.3,
-      "access_clarity": 21.3
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Education & Research",
-      "regime_id": "education",
-      "score": 28.4,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.6,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 34
+     "rank": 35
     },
     {
      "name": "Exentis Group",
      "slug": "exentis-group",
      "description": "Exentis Group AG is a Swiss industrial technology company headquartered at Im Stetterfeld 2 in Stetten (canton Aargau), near Zurich, with facilities and subsidiaries in Switzerland, Germany and the United States. It develops and sells the Exentis 3D Screen Printing platform — an additive manufacturing technology that builds parts layer by layer at room temperature through screen printing followed by sintering, with no lasers, no support structures and no rework, reaching wall thicknesses and cavities down to roughly 70 micrometres and producing undercuts and closed cavities. The company positions the platform for industrial series production rather than prototyping: a single production system is marketed as capable of millions of components per year, and in pharmaceuticals the process is used to mass-produce tablets with adjustable, controlled drug-release profiles. Its named market segments are pharma, new energy and ultra-fine industrial structures, in metals, technical ceramics and polymers, alongside cleanroom and bioprinting configurations. Exentis holds ISO 9001:2015 certification for its Stetten head office and all German locations, and in Q4 2024 reported roughly USD 22 million in orders for nine production systems shipping to United States customers. It is a manufacturing-equipment vendor, not a software company: it publishes no developer portal, no product API, no SDKs, no pricing and no status page. The only machine-readable API surface on its public host is the WordPress REST API behind www.exentis-group.com, which serves the press room, blog, corporate pages, media library, taxonomies, site search and Polylang language configuration as JSON, read-only without credentials — plus an MCP server endpoint mounted by the WordPress MCP adapter, which is present but returns 401 to anonymous callers.",
      "screenshot": "https://artifacts.apis.io/exentis-group/screenshots/exentis-group-2026-09-02T145447.png",
-     "score": 23.9,
+     "score": 24.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2133,13 +2332,13 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 19.7,
+      "score": 20.6,
       "matched_via": "tags"
      },
      "agent_score": 29.0,
@@ -2172,66 +2371,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 35
-    },
-    {
-     "name": "Kuehne+Nagel",
-     "slug": "kuehne-nagel",
-     "description": "Kuehne+Nagel International AG is a Swiss freight forwarder and contract logistics provider headquartered in Schindellegi, Switzerland, and one of the largest forwarders in the world across sea logistics, air logistics, road logistics and contract logistics. As a forwarder it sits in the intermediation layer of the supply chain — between shippers on one side and ocean carriers, airlines, hauliers, terminals and customs authorities on the other — and most of the data it exposes is carrier and terminal data it aggregates rather than originates. Its API posture is honest but conditional: a real WSO2-based developer portal at portal.api.kuehne-nagel.com lists 17 published APIs and serves every OpenAPI definition anonymously, but every subscription is customer-contract gated — a myKN account, a Kuehne+Nagel customer ID (CID) and an account manager who completes the \"customer setup\" are stated pre-requisites, so nobody outside a commercial relationship can call the gateway. Underneath the REST veneer the company's own connectivity page still advertises EDIFACT, ANSI X.12, Tradacoms, RosettaNet, iDOC, GS1 and CargoImp over AS2, OFTP-2, (S)FTP and VAN as the primary integration path, and its one customs \"EDI\" API is an unschematized pass-through. One surface — OceanEventInbox v1 — is explicitly built to the DCSA equipment-event standard, which makes Kuehne+Nagel a non-member implementer of a carrier standards body; the other sixteen APIs are proprietary Kuehne+Nagel contracts.",
-     "screenshot": "https://artifacts.apis.io/kuehne-nagel/screenshots/kuehne-nagel-2026-08-07T171345.png",
-     "score": 23.9,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 71.4,
-      "contract_quality": 52.1,
-      "contract_governance": 13.6,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 11.6,
-      "access_clarity": 10.6
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 30.3,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": "verified",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 36
     },
@@ -2240,7 +2384,7 @@
      "slug": "mangoinventory-com",
      "description": "Mango Inventory provides inventory management for organizations with large inventories, offering features like loan via scanning, defect reporting, and Excel import. It targets businesses needing a streamlined, no‑Excel‑chaos solution, with a free test up to 50 items. The service is operated by Mango Ventures GmbH in Zürich, Switzerland, and supports multiple languages.",
      "screenshot": "https://artifacts.apis.io/mangoinventory-com/screenshots/mangoinventory-com-2026-12-08T225926.png",
-     "score": 23.0,
+     "score": 23.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2251,13 +2395,13 @@
       "developer_ergonomics": 27.2,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 22.0,
       "matched_via": "fallback"
      },
      "agent_score": 21.8,
@@ -2290,7 +2434,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 37
     },
@@ -2298,7 +2446,7 @@
      "name": "Swiss Living Index",
      "slug": "swisslivingindex-ch",
      "description": "Swiss Living Index provides a comprehensive statistical overview of Switzerland, covering all 26 cantons and over 2,100 municipalities. It offers free, multilingual calculators and tools for taxes, rent, health insurance, cost of living, and more, all based on official data sources such as BFS, ESTV, and swisstopo. Users can compare regions, run relocation calculators, and access up-to-date price information without registration.",
-     "score": 22.6,
+     "score": 22.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2309,16 +2457,16 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 26.5,
       "matched_via": "fallback"
      },
-     "agent_score": 15.9,
+     "agent_score": 17.1,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -2348,7 +2496,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 38
     },
@@ -2357,7 +2509,7 @@
      "slug": "agentready-ch",
      "description": "Agent-ready provides a Swiss directory of companies, making their information readable and contactable by AI agents like ChatGPT, Claude, and Perplexity. The platform structures business profiles so AI agents can understand offerings, sources, and contact details, offering analytics, managed implementation, and visibility audits for a subscription. It aims to improve AI visibility for SMEs in Switzerland, offering free verification calls and tiered pricing.",
      "screenshot": "https://artifacts.apis.io/agentready-ch/screenshots/agentready-ch-2026-12-08T091818.png",
-     "score": 22.0,
+     "score": 22.4,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2368,16 +2520,16 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 72.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 14.3,
       "matched_via": "fallback"
      },
-     "agent_score": 3.4,
+     "agent_score": 4.7,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -2407,7 +2559,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 39
     },
@@ -2416,7 +2572,7 @@
      "slug": "university-of-geneva",
      "description": "The University of Geneva (Université de Genève, UNIGE) is a public research university in Geneva, Switzerland, founded in 1559 and ranked #93 in the QS World University Rankings 2025. Like almost every university it is a federation of buyers rather than an API producer, and it operates no central developer portal, no API gateway, no public key issuance and no self-service onboarding of any kind. What it does operate is unusually real for this cohort, and all of it sits under unige.ch: the Archive ouverte UNIGE institutional repository runs on the University's OWN software (the Identify response reports \"AoU v2.3.5\", not DSpace, EPrints or Figshare) and serves a live OAI-PMH 2.0 endpoint anonymously; Yareta, the e-Research long-term research-data preservation platform built on the Swiss DLCM/Solidify stack that UNIGE itself leads, exposes access and ingest REST modules on its own hosts with one genuinely public configuration endpoint and everything else behind a bearer token; a self-hosted GitLab serves an anonymous REST API over 1,146 public projects; and the Terminus protein-prediction service offers a small anonymous research API. UNIGE's strongest machine-readable surface is one universities are rarely credited for: its own Shibboleth SAML 2.0 Identity Provider, registered in the SWITCHaai national federation alongside 122 other unige.ch entities. Its library is a tenancy, not an asset — Ex Libris Alma/Primo operated by the SLSP consortium — and its DOI, publication and organization identifiers are registry memberships at DataCite, Crossref and ROR. There is no open-data portal, no course-catalog API (pgc.unige.ch soft-404s every /api path back to its own HTML) and no teaching-and-learning interoperability surface.",
      "screenshot": "https://artifacts.apis.io/university-of-geneva/screenshots/university-of-geneva-2026-06-20T200151.png",
-     "score": 21.8,
+     "score": 22.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2427,13 +2583,13 @@
       "developer_ergonomics": 22.1,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 10.8,
+      "score": 13.5,
       "matched_via": "tags"
      },
      "agent_score": 25.7,
@@ -2466,7 +2622,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 40
     },
@@ -2475,7 +2635,7 @@
      "slug": "university-of-zurich",
      "description": "The University of Zurich (UZH) is Switzerland's largest university, founded in 1833, with roughly 28,000 students across seven faculties. UZH operates no central developer portal, publishes no OpenAPI description of its own, and offers no API key or self-service onboarding of any kind. Its real programmable footprint is four institution-run endpoints that speak someone else's contract: the ZORA repository's OAI-PMH 2.0 interface and DSpace 8 REST API at www.zora.uzh.ch, the KlickerUZH audience-response GraphQL API at api.klicker.uzh.ch built and run by the Department of Banking and Finance, and a self-hosted GitLab at gitlab.uzh.ch whose v4 REST API answers unauthenticated reads of public projects. Federated identity is a tenancy, not an operation: the UZH SAML entity aai-idp.uzh.ch is UZH's namespace but its SSO endpoints run on SWITCH's hosted edu-ID platform at uzh.login.eduid.ch. The course catalogue, the OLAT learning platform and swisscovery library discovery are web and SSO surfaces with no documented public API.",
      "screenshot": "https://artifacts.apis.io/university-of-zurich/screenshots/university-of-zurich-2026-06-20T200336.png",
-     "score": 21.1,
+     "score": 21.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2486,13 +2646,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 18.6,
+      "score": 20.9,
       "matched_via": "tags"
      },
      "agent_score": 3.1,
@@ -2525,7 +2685,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 41
     },
@@ -2533,7 +2697,7 @@
      "name": "Family Office Registry",
      "slug": "familyofficeregistry-com",
      "description": "Family Office Registry is a verified public registry of family offices across Switzerland, Liechtenstein, Austria, Germany, Dubai and the United States. It lists 626 offices and 1,981 named roles, each with sourced classification and a verification date, providing transparent data for managers and investors.",
-     "score": 20.9,
+     "score": 21.4,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2544,16 +2708,16 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 4.9,
+      "score": 8.0,
       "matched_via": "fallback"
      },
-     "agent_score": 22.9,
+     "agent_score": 23.9,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -2583,7 +2747,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 42
     },
@@ -2592,7 +2760,7 @@
      "slug": "selectron",
      "description": "Selectron Systems AG is a Swiss rail-vehicle automation and safety supplier founded in 1956 in Lyss, Switzerland, and part of the Knorr-Bremse Group since 2015. Its core business is the Train Control and Management System (TCMS): freely programmable safety controllers and vehicle control units, centralised and decentralised remote I/O (Smartio RIOM), driver-cab displays and HMIs, wheel-slide protection, Ethernet switches, routers, converters and train-bus gateways, plus a rail cybersecurity line (Security Gateway, Threat Detection Solution with Irdeto, PKI and Cyber Resilience Act services). Engineering tooling ships as the Symphony Suite (Maestro Designer, CAP1131, SIM1131, POUtest1131, TOP1131, WDLD1131, SAND) distributed through the login-gated Cockpit portal. Products are certified to ISO/TS 22163 (IRIS), EN 61508 SIL 3, EN 50129 SIL 2, EN 50128 SIL 2 and IEC 62443 SL 2. Selectron publishes no public web API, developer portal or machine-readable contract.",
      "screenshot": "https://artifacts.apis.io/selectron/screenshots/selectron-2026-10-11T125656.png",
-     "score": 20.3,
+     "score": 20.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2603,13 +2771,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 29.4,
+      "score": 31.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2642,7 +2810,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 43
     },
@@ -2651,7 +2823,7 @@
      "slug": "ecorobotix",
      "description": "Ecorobotix SA is a Swiss agricultural technology company founded in 2011 and headquartered in Yverdon-les-Bains, Switzerland, building AI-driven ultra-high-precision (UHP) crop-care equipment. Its flagship ARA smart sprayer combines Plant-by-Plant AI detection with UHP-Spray-Technology to scan a field, classify crops versus weeds in under 250 milliseconds, and place treatment on a roughly six-by-six centimetre target, cutting herbicide and plant-protection input volumes by up to 95 percent compared with broadcast spraying. The product family spans the ARA620 and ARA595 UHP sprayers for row and vegetable crops, the ALBA UHP sprayer for turf, and a library of crop-specific algorithms for broccoli, carrots, onions and chicory. More than 1,000 ARA units have been deployed across Europe, the United Kingdom, North America, South America and Australia/New Zealand. Machine telemetry, treatment maps and fleet data are delivered to customers through the Ecorobotix cloud portal, which is backed by an authenticated REST API; that API is not offered as a public developer program.",
      "screenshot": "https://artifacts.apis.io/ecorobotix/screenshots/ecorobotix-2026-09-02T145326.png",
-     "score": 19.9,
+     "score": 20.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2662,13 +2834,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.3,
+      "score": 9.0,
       "matched_via": "fallback"
      },
      "agent_score": 22.9,
@@ -2701,7 +2873,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 44
     },
@@ -2710,7 +2886,7 @@
      "slug": "climeworks",
      "description": "Climeworks AG is a Swiss carbon dioxide removal company founded in 2009 as an ETH Zurich spin-off by Christoph Gebald and Jan Wurzbacher. It designs, builds and operates direct air capture (DAC) plants that filter CO2 out of ambient air through an adsorption-desorption cycle and then permanently mineralize it underground with storage partners such as Carbfix in Iceland - the Orca and Mammoth facilities. Through Climeworks Solutions it also sells risk-mitigated carbon removal portfolios that blend its own DAC removals with certified third-party suppliers, delivered within seven years of purchase and tracked by corporate buyers in an online customer platform. Climeworks is a supplier of carbon removal rather than a software vendor: it publishes no public developer portal, no API documentation and no machine-readable API contract, and its removals reach programmatic buyers through third-party carbon marketplaces instead.",
      "screenshot": "https://artifacts.apis.io/climeworks/screenshots/climeworks-2026-08-07T163453.png",
-     "score": 19.1,
+     "score": 19.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2721,13 +2897,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 10.7,
+      "score": 13.0,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -2760,7 +2936,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 45
     },
@@ -2769,7 +2949,7 @@
      "slug": "memo-therapeutics",
      "description": "Memo Therapeutics AG (\"MTx\"), an Ipsen company, is a late-stage biotechnology company headquartered at Wagistrasse 27 in Schlieren / Zurich, Switzerland, with a US office as Memo Therapeutics US, Inc. in Wilson, North Carolina. It develops best-in-class therapeutic antibodies to transform the lives of patients with viral infections and cancer, built on DROPZYLLA, a microfluidic single-cell platform that makes a recombinant in vitro copy of an individual donor's B-cell antibody repertoire, banks it as a library, and screens it functionally at high throughput. Its lead program, potravitug, is a first-in-class monoclonal antibody against BK polyomavirus (BKPyV) reactivation in kidney transplant recipients; the Phase II SAFE KIDNEY II trial reported biopsy-proven resolution of BKPyV-associated nephropathy with sustained viral-load reduction to week 38, and the asset holds EU orphan designation. In February 2026 the company entered a collaboration and option agreement with CSL for its recombinant polyclonal IgG technology carrying milestones of up to CHF 265 million, and it has run an oncology antibody-discovery collaboration with Ono Pharmaceutical since 2022 alongside nephrology collaborations with the University Hospital of Zurich and the University Hospital of Bern. Ipsen completed its acquisition of Memo Therapeutics AG on 22 July 2026, adding potravitug to Ipsen's rare-disease pipeline. Memo Therapeutics runs no developer program and publishes no product API, developer portal, SDK or API documentation. The only machine-readable surface reachable without credentials is the WordPress REST content API behind memo-therapeutics.com, catalogued here, together with an llms.txt the site's SEO plugin publishes.",
      "screenshot": "https://artifacts.apis.io/memo-therapeutics/screenshots/memo-therapeutics-2026-10-11T111010.png",
-     "score": 18.8,
+     "score": 18.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2780,13 +2960,13 @@
       "developer_ergonomics": 22.7,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 14.8,
+      "score": 15.1,
       "matched_via": "tags"
      },
      "agent_score": 8.1,
@@ -2819,7 +2999,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 46
     },
@@ -2839,13 +3023,13 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 14.8,
+      "score": 15.1,
       "matched_via": "tags"
      },
      "agent_score": 9.9,
@@ -2878,7 +3062,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 47
     },
@@ -2887,7 +3075,7 @@
      "slug": "arvi-ch",
      "description": "ARVI SA operates a premium online wine shop offering a curated selection of over 5,000 fine and rare wines from renowned regions such as Bordeaux, Burgundy, and Tuscany. Based in Switzerland, the company provides secure shipping and 24‑hour delivery throughout the country. Customers can browse an extensive catalog, filter by producer, vintage, price, and region, and purchase directly through the website. The platform emphasizes high‑quality service, authenticity guarantees, and a seamless shopping experience for wine enthusiasts and collectors.",
      "screenshot": "https://artifacts.apis.io/arvi-ch/screenshots/arvi-ch-2026-12-08T192909.png",
-     "score": 16.3,
+     "score": 16.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2898,16 +3086,16 @@
       "developer_ergonomics": 6.3,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 13.7,
+      "score": 17.4,
       "matched_via": "fallback"
      },
-     "agent_score": 29.0,
+     "agent_score": 30.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": false,
@@ -2922,7 +3110,7 @@
       "event_surface_described": false,
       "agent_skills": "documented",
       "well_known_catalog": true,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": "flavored",
       "dry_run_mode": false,
       "delegated_identity": "served",
@@ -2933,11 +3121,15 @@
       "operation_distinctiveness": "na",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
-      "dns_aid_index": true,
+      "dns_aid_index": "na",
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": false
+      "cli": false,
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 48
     },
@@ -2946,7 +3138,7 @@
      "slug": "opendata-swiss",
      "description": "opendata.swiss is a national government open-data portal for Switzerland running CKAN. It exposes the CKAN catalog API, a standardized machine-readable interface over approximately 14,544 datasets, supporting programmatic dataset search, metadata retrieval, and resource access. Because it runs CKAN, it shares a consistent API surface with every other CKAN portal, making it uniformly harvestable and integrable.",
      "screenshot": "https://artifacts.apis.io/opendata-swiss/screenshots/opendata-swiss-2026-06-20T190946.png",
-     "score": 15.7,
+     "score": 16.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2957,13 +3149,13 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 15.7,
+      "score": 19.3,
       "matched_via": "tags"
      },
      "agent_score": 0.6,
@@ -2996,7 +3188,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 49
     },
@@ -3004,7 +3200,7 @@
      "name": "Comfone",
      "slug": "comfone",
      "description": "Comfone AG (Comfone Ltd.), headquartered at Mingerstrasse 12 in Bern, Switzerland, has provided international mobile roaming solutions since 1997. Its services for mobile network operators include IPX Services (an IP interconnection ecosystem), data and financial Clearing Services (including Phoenix), the Key2roam Roaming Hub with 500+ networks and 80,000+ connections, a Data Management Service, M2M detection and End2End monetisation, a Sponsored Roaming Solution and value-added services. Customers use the Comfone Pulse portal. No public developer API documentation was found on comfone.com.",
-     "score": 15.6,
+     "score": 15.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3015,13 +3211,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
       "regime_id": "telecommunications",
-      "score": 22.5,
+      "score": 24.3,
       "matched_via": "tags"
      },
      "agent_score": 22.9,
@@ -3054,7 +3250,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 50
     },
@@ -3063,7 +3263,7 @@
      "slug": "kitro",
      "description": "KITRO is a Swiss company founded in 2017 in Zurich that helps professional kitchens measure and reduce food waste through AI-powered automation. Its KITRO TARE device pairs an IoT scale with a camera and computer vision to automatically identify, weigh and categorize discarded food with no change to kitchen workflow, feeding a cloud analytics dashboard that surfaces waste trends by time, item and station, compares performance across properties, and exports reports for sustainability and EU food-waste compliance reporting. KITRO serves hotel groups and resorts, hospitals and care homes, corporate canteens, universities and schools, and river and ocean cruise operators in 20+ countries, with customers including Marriott, Hyatt, TUI BLUE, Pestana, 25hours Hotels and Sydney Opera Bar. KITRO publishes no public developer API, SDKs or developer portal — the only customer-facing software surface is the authenticated dashboard at my.kitro.ch — but it does publish an llms.txt agent-readable company description at www.kitro.ch/llms.txt.",
      "screenshot": "https://artifacts.apis.io/kitro/screenshots/kitro-2026-07-25T223912.png",
-     "score": 15.0,
+     "score": 15.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3074,13 +3274,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.6,
+      "score": 7.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.7,
@@ -3113,7 +3313,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 51
     },
@@ -3121,7 +3325,7 @@
      "name": "Lombard Odier",
      "slug": "lombard-odier",
      "description": "Lombard Odier is an independent Swiss private bank founded in 1796 and headquartered in Geneva, offering wealth management, private banking, investment management (Lombard Odier Investment Managers, am.lombardodier.com) and financial advisory to high-net-worth clients worldwide. It publishes no public developer program or API documentation; client digital access is via its MyLO e-banking platform.",
-     "score": 14.0,
+     "score": 14.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3132,13 +3336,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 11.0,
+      "score": 14.1,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -3171,7 +3375,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 52
     },
@@ -3180,7 +3388,7 @@
      "slug": "madpublishing-ch",
      "description": "MADLAB Publishing offers AI‑assisted website building without a traditional CMS. Based in Switzerland, the service lets users create, edit, and host sites using large language models like Claude and ChatGPT, handling domain setup, hosting, and content management through a conversational interface. The platform targets agencies, freelancers, and businesses seeking rapid, code‑free site deployment with integrated e‑commerce and SEO tools.",
      "screenshot": "https://artifacts.apis.io/madpublishing-ch/screenshots/madpublishing-ch-2026-12-08T225723.png",
-     "score": 13.8,
+     "score": 14.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3191,13 +3399,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 14.1,
       "matched_via": "fallback"
      },
      "agent_score": 18.3,
@@ -3230,7 +3438,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 53
     },
@@ -3239,7 +3451,7 @@
      "slug": "immoswipe-ch",
      "description": "Immoswipe is a modern Swiss real‑estate platform that lets users swipe, match and move into apartments or houses across Switzerland. It aggregates over 35,000 listings in cities like Zürich, Geneva, Basel and Bern, offering both rentals and sales. The service is free for renters and updates daily with new properties, aiming to simplify finding a home through a mobile‑first experience. Founded in 2019, Immoswipe Schweiz GmbH operates from Hagenbuch and serves the Swiss market with a focus on convenience and transparency.",
      "screenshot": "https://artifacts.apis.io/immoswipe-ch/screenshots/immoswipe-ch-2026-12-08T220149.png",
-     "score": 13.3,
+     "score": 13.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3250,13 +3462,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 13.7,
+      "score": 16.3,
       "matched_via": "fallback"
      },
      "agent_score": 14.8,
@@ -3289,7 +3501,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 54
     },
@@ -3298,7 +3514,7 @@
      "slug": "21shares",
      "description": "21Shares AG is a Swiss-headquartered issuer of physically backed cryptocurrency exchange-traded products (ETPs), founded in 2018 as Amun AG and part of the 21.co group. It runs the largest suite of crypto ETPs in the world — single-asset, staking, and index/basket products covering Bitcoin, Ethereum, Solana, XRP and dozens of other assets — listed on regulated European exchanges including SIX Swiss Exchange, Xetra and Euronext, and distributed through banks and brokers. The product is a regulated financial instrument, not software: 21Shares publishes no developer program, no public API reference and no SDKs. What it does publish machine-readably is regulatory distribution data — the FinDatEx European MiFID Template (EMT V4.2), European PRIIPs Template (EPT) and European ESG Template (EET V1.1.3) spreadsheets covering its full ETP range with ISINs, costs and target-market data — plus PRIIPs KIDs, prospectuses, final terms and factsheets as PDFs, and an RSS research feed.",
      "screenshot": "https://artifacts.apis.io/21shares/screenshots/21shares-2026-10-11T092023.png",
-     "score": 13.0,
+     "score": 13.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3309,13 +3525,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
       "regime_id": "securities_market_data",
-      "score": 17.6,
+      "score": 19.8,
       "matched_via": "tags"
      },
      "agent_score": 2.5,
@@ -3348,7 +3564,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 55
     },
@@ -3356,7 +3576,7 @@
      "name": "Elron Club",
      "slug": "elron-club",
      "description": "Elron Club offers stylishly furnished apartments in Switzerland with clear pricing, personal support, and stays of three months or more. It provides a platform for finding and renting apartments, emphasizing quality, flexibility, and a seamless booking experience for residents and landlords alike.",
-     "score": 12.7,
+     "score": 13.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3367,13 +3587,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 20.9,
       "matched_via": "fallback"
      },
      "agent_score": 21.8,
@@ -3406,7 +3626,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 56
     },
@@ -3415,7 +3639,7 @@
      "slug": "ekz",
      "description": "EKZ (Elektrizitätswerk des Kantons Zürich) is a Swiss energy provider offering electricity, gas, solar, heat and e‑mobility solutions for residential and business customers. The company focuses on sustainable, climate‑friendly energy services, digital customer portals, and comprehensive support. EKZ operates nationwide in the Zurich canton, providing tariffs, installations, and energy consulting through its online platforms.",
      "screenshot": "https://artifacts.apis.io/ekz/screenshots/ekz-2026-11-03T131348.png",
-     "score": 11.8,
+     "score": 12.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3426,13 +3650,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 9.8,
+      "score": 12.2,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -3465,7 +3689,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 57
     },
@@ -3473,7 +3701,7 @@
      "name": "jopp",
      "slug": "jopp-ai",
      "description": "jopp is a Swiss job search and application platform that helps users create profiles, upload resumes, and automatically generate tailored applications for open positions across Switzerland. The service aggregates listings from various employers, provides salary estimates, and streamlines the application process, aiming to simplify job hunting for candidates and improve hiring efficiency for companies.",
-     "score": 11.6,
+     "score": 12.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3484,13 +3712,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.3,
+      "score": 10.0,
       "matched_via": "fallback"
      },
      "agent_score": 1.1,
@@ -3523,7 +3751,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 58
     }
@@ -3532,17 +3764,17 @@
   {
    "band": "minimal",
    "label": "Minimal",
-   "range": "0 – 10.9",
+   "range": "0 – 11.1",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 26,
-   "shown": 26,
+   "count": 27,
+   "shown": 27,
    "providers": [
     {
      "name": "Laelaps AI",
      "slug": "laelaps-ai",
      "description": "Laelaps AI builds field intelligence for critical assets. Its system, LEA, combines autonomous embodied agents (AI-powered robots for site perimeter coverage), video monitoring agents that work on existing camera infrastructure, and fixed and mobile sensing systems under a control center layer that fuses their data into actionable intelligence for human operators; the company says one operator can then protect and operate multiple sites 24/7. Target sites include military bases, power grids, data centers, factories and hospitals, and the control layer supports encrypted, air-gapped on-premises hosting. Founded in 2025 by Dr. Sophia Belser (CEO), Dr. Mania Stamatopoulou (CRO) and Rokas Bendikas (CTO), Laelaps AI is based in Switzerland and operates across Europe; its site lists Speedinvest, Expeditions Fund, Florent Venture Partners, Fund F, ESA BIC and NVIDIA Inception as backers. It publishes a corporate website and an llms.txt but no public developer surface - no documentation, API reference, SDKs or machine-readable API artifacts.",
      "screenshot": "https://artifacts.apis.io/laelaps-ai/screenshots/laelaps-ai-2026-07-25T224425.png",
-     "score": 10.5,
+     "score": 11.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3553,13 +3785,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.3,
+      "score": 11.0,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3592,16 +3824,82 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 59
+    },
+    {
+     "name": "Swisscom (Schweiz)",
+     "slug": "swisscom-schweiz",
+     "description": "Swisscom (Schweiz) is Switzerland’s leading telecommunications provider, offering mobile, broadband, TV, IT and digital services. It focuses on secure, innovative solutions for residential and business customers, driving the country’s digital future with a strong network and sustainability commitments.",
+     "score": 10.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 20.9,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Telecommunications",
+      "regime_id": "telecommunications",
+      "score": 14.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 60
     },
     {
      "name": "4D Lifetec",
      "slug": "4dlifetec",
      "description": "4D Lifetec AG is a Swiss in-vitro diagnostics company headquartered at Gewerbestrasse 8, 6330 Cham, Switzerland, developing the 4D Lifetest — a non-invasive, immuno-oncological blood test for the early detection of cancer. The test reads a proprietary DNA Damage Sensitivity (DDS) biomarker from a liquid biopsy using single-cell gel electrophoresis (the comet assay), run on the company's own 4D Lifechamber instrument for a fully automated and standardized procedure and scored by 4D LifeAI, its trained image analysis software. The flagship product is 4D Lifetest Lung Dx, with 4D Lifetest Breast Dx, Prostate Dx and Colon Dx as further assays in the same platform, and the company holds patent protection across the US, Europe, China and other territories. 4D Lifetec is a diagnostics manufacturer and laboratory-services company, not a software vendor. Its public web presence is an eight-page SilverStripe marketing and investor-relations site with no developer portal, no API reference, no SDKs, no public GitHub organization and no machine-readable specification of any kind; probing every documented contract location on 4dlifetec.com — /openapi.json, /swagger.json, /api-docs, /graphql, /llms.txt and the full /.well-known/ path list — returned the site's SilverStripe 404 page in every case, and no api, docs, developer, portal or app subdomain resolves in DNS. The only software the company describes, 4D LifeAI, is embedded in the instrument rather than exposed as a service.",
      "screenshot": "https://artifacts.apis.io/4dlifetec/screenshots/4dlifetec-2026-10-11T092115.png",
-     "score": 10.4,
+     "score": 10.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3612,13 +3910,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 6.3,
+      "score": 6.9,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -3651,16 +3949,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 60
+     "rank": 61
     },
     {
      "name": "Bright Peak Therapeutics",
      "slug": "bright-peak-therapeutics",
      "description": "Bright Peak Therapeutics AG is a clinical-stage biotechnology company founded in 2018 and co-located in Allschwil, Switzerland (Switzerland Innovation Park Basel Area) and San Diego / Del Mar, California. The company engineers next-generation multi-functional immunotherapies for cancer and autoimmune disease, using a protein-engineering and site-specific chemical-conjugation platform to build multi-functional PD-1 inhibitors and cytokine immunoconjugates that combine novel and clinically validated mechanisms in a single molecule. Its lead program, BPT567, is a first-in-class PD1-IL18 immunoconjugate that entered a Phase 1/2a clinical trial. The company has raised a USD 90 million Series C led by Johnson & Johnson Innovation (JJDC) alongside Versant Ventures, RA Capital Management, Fidelity, Qatar Investment Authority, Invus, Venrock, KB Investment, Alexandria Venture Investments and Northleaf Capital Partners. Bright Peak is a therapeutics developer, not a software company: it publishes a corporate marketing site and no public developer program, API, SDK or machine-readable specification.",
      "screenshot": "https://artifacts.apis.io/bright-peak-therapeutics/screenshots/bright-peak-therapeutics-2026-09-02T144943.png",
-     "score": 9.9,
+     "score": 10.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3671,13 +3973,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 6.3,
+      "score": 7.8,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -3710,15 +4012,144 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 61
+     "rank": 62
+    },
+    {
+     "name": "Witzelfitz Consulting GmbH",
+     "slug": "regiobrett-ch",
+     "description": "Regiobrett is a regional digital pinboard service for the Ostschweiz (Eastern Switzerland). It allows users and businesses to post announcements, events, jobs, and services on a community board. The platform is operated by Witzelfitz Consulting GmbH, based in St. Gallen, and offers daily curated listings for various local categories, supporting both free and paid postings.",
+     "score": 10.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 60.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 8.1,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 63
+    },
+    {
+     "name": "Flytel",
+     "slug": "flytel-fr",
+     "description": "Flytel provides mobile phone plans tailored for Swiss cross‑border commuters, offering unlimited calls and SMS to and from Switzerland, data bundles ranging from 20 GB to 50 GB, and services on the Orange network. Plans start at €14.99 per month with no contract, featuring competitive pricing, flexible options, and a focus on seamless connectivity for residents of France bordering Switzerland.",
+     "screenshot": "https://artifacts.apis.io/flytel-fr/screenshots/flytel-fr-2026-12-08T210241.png",
+     "score": 9.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 76.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Telecommunications",
+      "regime_id": "telecommunications",
+      "score": 13.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 4.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
+     },
+     "rank": 64
     },
     {
      "name": "vidit",
      "slug": "vidit-ch",
      "description": "vidit is a Swiss-based AI agent platform that connects professional experts, such as tax advisors, to automated workflows. The service offers validated answers and quotes for professional review, ensuring that decisions requiring human expertise are not made solely by AI. Currently in a test phase in Switzerland, the public demo provides AI-generated drafts without professional validation, while the full system will integrate named experts for final responses.",
-     "score": 9.6,
+     "score": 9.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3729,16 +4160,16 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.3,
+      "score": 7.9,
       "matched_via": "fallback"
      },
-     "agent_score": 11.8,
+     "agent_score": 12.4,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -3768,133 +4199,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na"
      },
-     "rank": 62
-    },
-    {
-     "name": "Witzelfitz Consulting GmbH",
-     "slug": "regiobrett-ch",
-     "description": "Regiobrett is a regional digital pinboard service for the Ostschweiz (Eastern Switzerland). It allows users and businesses to post announcements, events, jobs, and services on a community board. The platform is operated by Witzelfitz Consulting GmbH, based in St. Gallen, and offers daily curated listings for various local categories, supporting both free and paid postings.",
-     "score": 9.4,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 60.7,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 16.3,
-      "access_clarity": 8.5
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 3.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 63
-    },
-    {
-     "name": "Flytel",
-     "slug": "flytel-fr",
-     "description": "Flytel provides mobile phone plans tailored for Swiss cross‑border commuters, offering unlimited calls and SMS to and from Switzerland, data bundles ranging from 20 GB to 50 GB, and services on the Orange network. Plans start at €14.99 per month with no contract, featuring competitive pricing, flexible options, and a focus on seamless connectivity for residents of France bordering Switzerland.",
-     "screenshot": "https://artifacts.apis.io/flytel-fr/screenshots/flytel-fr-2026-12-08T210241.png",
-     "score": 9.2,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 76.7,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 9.5,
-      "developer_ergonomics": 9.3,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Telecommunications",
-      "regime_id": "telecommunications",
-      "score": 10.0,
-      "matched_via": "tags"
-     },
-     "agent_score": 3.4,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": "documented",
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 64
+     "rank": 65
     },
     {
      "name": "Latzerus",
      "slug": "latzerus-ch",
      "description": "Latzerus is a Swiss knowledge project by Christoph Latzer offering over 150 free learning modules on sales and AI. It provides concise 5‑minute lessons for sales professionals and SMEs, focusing on practical AI tools like ChatGPT, Mistral AI, and Claude, without requiring registration or coaching. The platform aims to empower self‑learning in technical sales and AI integration.",
      "screenshot": "https://artifacts.apis.io/latzerus-ch/screenshots/latzerus-ch-2026-12-08T224010.png",
-     "score": 9.0,
+     "score": 9.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3905,16 +4223,16 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 14.5,
+      "score": 17.9,
       "matched_via": "tags"
      },
-     "agent_score": 2.8,
+     "agent_score": 3.9,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -3929,7 +4247,7 @@
       "event_surface_described": false,
       "agent_skills": false,
       "well_known_catalog": true,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": false,
@@ -3944,16 +4262,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 65
+     "rank": 66
     },
     {
      "name": "Zurich Open Data",
      "slug": "data-stadt-zuerich-ch",
      "description": "Zurich Open Data is a municipal government open-data portal for Switzerland running CKAN. It exposes the CKAN catalog API over approximately 925 datasets.",
      "screenshot": "https://artifacts.apis.io/data-stadt-zuerich-ch/screenshots/data-stadt-zuerich-ch-2026-06-20T175620.png",
-     "score": 8.6,
+     "score": 8.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3964,13 +4286,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 11.8,
+      "score": 13.3,
       "matched_via": "tags"
      },
      "agent_score": 1.3,
@@ -4003,16 +4325,20 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 66
+     "rank": 67
     },
     {
      "name": "Tecost",
      "slug": "tecost-sa",
      "description": "Tecost SA is a Swiss health-information-technology company, founded in 1997 and based in Fribourg, that designs, develops, implements, hosts and operates clinical information systems for hospitals, clinics, psychiatric and rehabilitation institutions, long-term care facilities and home-care organizations across French- and German-speaking Switzerland. Its product line is the Carefolio suite — Acute, Rehabilitation, Psy, LongTerm, AtHome, Critical Care 3C, Network, Portal, Workshop, AI and the openEHR-based Carefolio DIH Data Integration Hub — alongside consulting, change management, custom development, 24/7 maintenance and SaaS operations. Tecost is a named industry partner of the openEHR Foundation and states that it is making openEHR the cornerstone of its clinical-data interoperability. It publishes no public developer portal, API reference or machine-readable contract; Carefolio is delivered as per-customer tenants behind Microsoft Entra ID single sign-on, so any integration contract reaches integrators under a commercial agreement rather than through a public surface.",
      "screenshot": "https://artifacts.apis.io/tecost-sa/screenshots/tecost-sa-2026-10-11T130725.png",
-     "score": 8.0,
+     "score": 8.2,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4023,13 +4349,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 7.0,
+      "score": 8.5,
       "matched_via": "tags"
      },
      "agent_score": 2.5,
@@ -4062,16 +4388,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 67
+     "rank": 68
     },
     {
      "name": "tollwyn-com",
      "slug": "tollwyn-com",
      "description": "Tollwyn is a Swiss software studio based in Baden that builds small, focused products with APIs. Each product includes an OpenAPI specification and an llms.txt, enabling integration with AI agents and other platforms. The company emphasizes simplicity, transparent pricing, and direct support via email. Tollwyn partners with various ERP, CRM, and marketplace platforms, offering tools that solve specific problems without sales calls.",
      "screenshot": "https://artifacts.apis.io/tollwyn-com/screenshots/tollwyn-com-2026-11-03T144847.png",
-     "score": 7.4,
+     "score": 7.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4082,13 +4412,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 6.5,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -4121,15 +4451,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 68
+     "rank": 69
     },
     {
      "name": "Urlaub Smart",
      "slug": "urlaub-smart-de",
      "description": "Urlaub Smart provides a free online holiday planner for Germany, Austria, and Switzerland. Users can select their region and number of vacation days to see optimal bridge days and extended free periods by combining public holidays with weekends. The service offers calendar (ICS) downloads, PDF/WhatsApp sharing, and integrates data from the OpenHolidaysAPI. It operates without charge and targets individuals and businesses planning leave.",
-     "score": 7.4,
+     "score": 7.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4140,13 +4474,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 5.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -4179,15 +4513,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 69
+     "rank": 70
     },
     {
      "name": "Swisspower",
      "slug": "swisspower",
      "description": "Swisspower is a strategic alliance of 20 Swiss municipal utilities and regional energy providers, working together to promote energy competence across Switzerland. It focuses on renewable energy, grid stability, and coordinated planning, offering joint projects, research, and public communication to advance sustainable power supply for the nation.",
-     "score": 7.2,
+     "score": 7.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4198,13 +4536,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 9.8,
+      "score": 11.3,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -4237,15 +4575,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 70
+     "rank": 71
     },
     {
      "name": "Garage Kuhn AG",
      "slug": "servicekuhn-ch",
      "description": "Garage Kuhn AG is an independent Porsche specialist based in Thalwil, Switzerland. It offers comprehensive Porsche maintenance, repair, and customization services, including annual service, motor revision, brake and suspension work, climate service, PCCM installation, and more. The garage emphasizes transparent pricing, professional expertise, and a passion for Porsche vehicles, serving owners for over two decades with high customer satisfaction.",
-     "score": 6.6,
+     "score": 7.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4256,13 +4598,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 9.8,
+      "score": 12.6,
       "matched_via": "fallback"
      },
      "agent_score": 22.2,
@@ -4295,66 +4637,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "served",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 71
-    },
-    {
-     "name": "Swiss Education Group",
-     "slug": "swiss-education-group",
-     "description": "Swiss Education Group (SEG) is a Montreux-based alliance of internationally celebrated hospitality, business, and culinary arts schools in Switzerland, comprising Cesar Ritz Colleges, Culinary Arts Academy Switzerland, Swiss Hotel Management School, and HIM Business School. Across five campuses it educates more than 6,000 students from over 110 nationalities in hospitality management, culinary arts, and business. It was surfaced as a portfolio company of idg-capital and added to the API Evangelist network for enrichment. As of this pass SEG publishes no public developer portal, API documentation, SDKs, or machine-readable API surface; this profile is maintained as a company/identity record rather than an API provider.",
-     "screenshot": "https://artifacts.apis.io/swiss-education-group/screenshots/swiss-education-group-2026-09-02T161421.png",
-     "score": 5.7,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 2.3,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Education & Research",
-      "regime_id": "education",
-      "score": 3.9,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 72
     },
@@ -4362,7 +4649,7 @@
      "name": "The Orbit",
      "slug": "the-orbit-ch",
      "description": "The Orbit provides flexible workshop and meeting rooms for rent in Lucerne, Switzerland. It offers a range of spaces from small meeting rooms to large event halls, equipped with modern audiovisual technology, catering options, and coworking facilities. Clients can book rooms online, request additional services such as moderation, video conferencing, and catering, and receive support for organizing team offsites, workshops, and corporate events. The company emphasizes convenience, accessibility, and tailored solutions for groups of various sizes.",
-     "score": 5.7,
+     "score": 6.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4373,13 +4660,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 9.8,
+      "score": 13.7,
       "matched_via": "fallback"
      },
      "agent_score": 18.3,
@@ -4412,15 +4699,82 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 73
+    },
+    {
+     "name": "Swiss Education Group",
+     "slug": "swiss-education-group",
+     "description": "Swiss Education Group (SEG) is a Montreux-based alliance of internationally celebrated hospitality, business, and culinary arts schools in Switzerland, comprising Cesar Ritz Colleges, Culinary Arts Academy Switzerland, Swiss Hotel Management School, and HIM Business School. Across five campuses it educates more than 6,000 students from over 110 nationalities in hospitality management, culinary arts, and business. It was surfaced as a portfolio company of idg-capital and added to the API Evangelist network for enrichment. As of this pass SEG publishes no public developer portal, API documentation, SDKs, or machine-readable API surface; this profile is maintained as a company/identity record rather than an API provider.",
+     "screenshot": "https://artifacts.apis.io/swiss-education-group/screenshots/swiss-education-group-2026-09-02T161421.png",
+     "score": 6.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Education & Research",
+      "regime_id": "education",
+      "score": 5.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 74
     },
     {
      "name": "elevai",
      "slug": "elevai-ch",
      "description": "elevai ist ein Schweizer AI Lab. Wir zeigen, dass Ideen mit KI schnell Realität werden — mit Vibe Coding, ohne Programmierkenntnisse, mit mehr Zeit für das, was zählt. Das Labor entwickelt KI‑gestützte Tools und Prototypen, unterstützt Unternehmen beim schnellen Prototyping und bietet Workshops, um KI‑Ideen in marktreife Produkte zu verwandeln.",
-     "score": 5.0,
+     "score": 5.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4431,13 +4785,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.5,
+      "score": 9.3,
       "matched_via": "fallback"
      },
      "agent_score": 22.8,
@@ -4470,16 +4824,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 74
+     "rank": 75
     },
     {
      "name": "Nouscom",
      "slug": "nouscom",
      "description": "Nouscom AG is a private, clinical-stage immuno-oncology company developing next-generation neoantigen-targeted cancer immunotherapies, founded in 2015 by Riccardo Cortese and Alfredo Nicosia, with headquarters in Basel, Switzerland and research and manufacturing operations in Rome, Italy. Its proprietary viral vector platform — great ape adenovirus and MVA vectors able to encode large neoantigen payloads together with other immunomodulators — is used to build both off-the-shelf and personalized cancer vaccines. The lead program, NOUS-209, targets 209 shared frameshift neoantigens for cancer interception in Lynch Syndrome carriers and for the treatment of dMMR/MSI metastatic colorectal cancer in combination with pembrolizumab; its second clinical program, NOUS-PEV, is a personalized immunotherapy for advanced solid tumors. Nouscom raised an oversubscribed EUR 67.5 million Series C in November 2023, co-led by Andera Partners, Bpifrance (InnoBio 2) and M Ventures. Nouscom is a therapeutics developer, not a software vendor: it publishes no public API, developer portal, SDK or machine-readable API contract, and is profiled here as an identity-only record.",
      "screenshot": "https://artifacts.apis.io/nouscom/screenshots/nouscom-2026-09-02T150806.png",
-     "score": 4.0,
+     "score": 4.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4490,13 +4848,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 0.0,
+      "score": 0.9,
       "matched_via": "tags"
      },
      "agent_score": 2.8,
@@ -4529,16 +4887,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 75
+     "rank": 76
     },
     {
      "name": "Groupe E",
      "slug": "groupe-e",
      "description": "Groupe E is a Swiss energy solutions provider offering electricity, solar, heating, and mobility services to private, corporate, real‑estate and public customers. The company focuses on renewable energy, smart‑metering, collective self‑consumption and electric‑vehicle charging infrastructure. It operates across Switzerland and promotes sustainable energy transition through digital services and customer‑centric platforms.",
      "screenshot": "https://artifacts.apis.io/groupe-e/screenshots/groupe-e-2026-11-03T133103.png",
-     "score": 3.1,
+     "score": 3.4,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4549,13 +4911,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 0.0,
+      "score": 1.9,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -4588,15 +4950,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 76
+     "rank": 77
     },
     {
      "name": "Belimo",
      "slug": "belimo",
      "description": "BELIMO Holding is a Swiss multinational group headquartered in Hinwil, Switzerland. Founded in 1975, the company develops, assembles, tests and markets actuators for controlling heating, ventilation, and air conditioning (HVAC) systems. It serves a worldwide market with products that enable precise climate control in commercial and residential buildings, emphasizing energy efficiency and innovative technology. BELIMO’s portfolio includes electric, pneumatic and electronic actuators, as well as sensors and control devices, positioning it as a leading provider in the global HVAC industry.",
-     "score": 2.6,
+     "score": 2.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4607,13 +4973,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -4646,16 +5012,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 77
+     "rank": 78
     },
     {
      "name": "Distalmotion",
      "slug": "distalmotion",
      "description": "Distalmotion develops the DEXTER® Robotic Surgery System, a minimally invasive robotic platform that simplifies operations for surgeons and hospitals. Founded in 2012 and headquartered in Lausanne, Switzerland, the company aims to expand access to robotic surgery by offering flexible, out‑of‑the‑box solutions that integrate with existing clinical workflows, improve patient outcomes, and reduce procedural complexity.",
      "screenshot": "https://artifacts.apis.io/distalmotion/screenshots/distalmotion-2026-11-03T130804.png",
-     "score": 2.6,
+     "score": 2.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4666,13 +5036,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 0.0,
+      "score": 1.8,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -4705,16 +5075,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 78
+     "rank": 79
     },
     {
      "name": "University of Applied Sciences, Western Switzerland, School of Business & Engineering Vaud (HEIG-VD)",
      "slug": "university-of-applied-sciences-western-switzerland-school-of-business-engineering-vaud-heig-vd",
      "description": "The University of Applied Sciences Western Switzerland, School of Business & Engineering Vaud (HEIG-VD) is a higher education institution offering bachelor’s and master’s programs in engineering, business, and technology. It focuses on applied research, industry collaboration, and innovation, providing students with practical skills and professional development opportunities. HEIG-VD serves a diverse student body and partners with regional companies to foster economic growth and technological advancement.",
      "screenshot": "https://artifacts.apis.io/university-of-applied-sciences-western-switzerland-school-of-business-engineering-vaud-heig-vd/screenshots/university-of-applied-sciences-western-switzerland-school-of-business-engineering-vaud-heig-vd-2026-11-03T145438.png",
-     "score": 2.3,
+     "score": 2.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4725,13 +5099,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -4764,65 +5138,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 79
-    },
-    {
-     "name": "Erytech Pharma SA",
-     "slug": "erytech-pharma-sa",
-     "description": "Erytech Pharma SA is a biopharmaceutical company focused on developing innovative phage‑based therapies to treat antibiotic‑resistant bacterial infections. The firm leverages cutting‑edge phage engineering to create targeted treatments for serious infections, aiming to address a critical unmet medical need. While detailed public API documentation is not currently available, the company’s research and development activities are highlighted on professional networking sites and industry publications.",
-     "score": 2.2,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 44.6,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 80
     },
@@ -4831,7 +5151,7 @@
      "slug": "uceprotect",
      "description": "UCEPROTECT®-Network is a Swiss‑based anti‑spam service that maintains real‑time blacklists of IP addresses and ASNs used for sending spam. The project offers multiple listing levels, a query database, outbreak monitoring, and detailed statistics. It aims to stop mail abuse globally by providing free blacklist downloads and paid monitoring services for ISPs and email administrators.",
      "screenshot": "https://artifacts.apis.io/uceprotect/screenshots/uceprotect-2026-11-03T145348.png",
-     "score": 2.2,
+     "score": 2.4,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4842,13 +5162,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -4881,7 +5201,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 81
     },
@@ -4890,7 +5214,7 @@
      "slug": "1820-ch",
      "description": "1820.ch is a Swiss telephone directory service that provides searchable phone numbers, addresses, and company information for the entire country. Users can quickly find contact details for individuals and businesses, with up-to-date listings and a multilingual interface (German, French, Italian, English). The service also offers a business portal for companies to manage their listings, ensuring accurate and current information.",
      "screenshot": "https://artifacts.apis.io/1820-ch/screenshots/1820-ch-2026-12-08T090416.png",
-     "score": 2.1,
+     "score": 2.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4901,16 +5225,16 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
       "regime_id": "telecommunications",
-      "score": 0.0,
+      "score": 1.0,
       "matched_via": "tags"
      },
-     "agent_score": 3.4,
+     "agent_score": 4.7,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -4940,9 +5264,75 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 82
+    },
+    {
+     "name": "Erytech Pharma SA",
+     "slug": "erytech-pharma-sa",
+     "description": "Erytech Pharma SA is a biopharmaceutical company focused on developing innovative phage‑based therapies to treat antibiotic‑resistant bacterial infections. The firm leverages cutting‑edge phage engineering to create targeted treatments for serious infections, aiming to address a critical unmet medical need. While detailed public API documentation is not currently available, the company’s research and development activities are highlighted on professional networking sites and industry publications.",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 83
     },
     {
      "name": "Myriad",
@@ -4959,8 +5349,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -4998,9 +5388,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 83
+     "rank": 84
     },
     {
      "name": "WayRay",
@@ -5018,13 +5412,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -5057,9 +5451,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 84
+     "rank": 85
     }
    ]
   }

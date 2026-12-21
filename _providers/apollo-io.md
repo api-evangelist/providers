@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.6
-  scored_at: '2026-12-12'
+  score: 58.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 1
@@ -426,11 +430,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/apollo-io/capabilities/apollo-io-capability-edges.yml
-  title: ''
+  title: Apollo.io Business Capability Map
   type: CapabilityMap
   url: capabilities/apollo-io-capability-edges.yml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/apolloio/apollo-mcp-plugin/blob/main/LICENSE
 - group: company
@@ -469,6 +473,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/apolloio
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.apollo.io/partners
 - group: commercial
   title: ''
   type: Pricing
@@ -681,12 +689,12 @@ overview: 'Apollo.io publishes 5 API contracts, indexed on the [APIs.io](https:/
   The Apollo.io catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Apollo.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
+  Apollo.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
 plans:
 - name: Apollo.io Plans Pricing
   plan_count: 4
   slug: apollo-io-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 12
   name: Apollo.io Rate Limits
@@ -711,14 +719,14 @@ scopes:
   summary_line: 91 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.3
+  composite: 69.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.59
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 32.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -728,7 +736,7 @@ score:
       weight: 0.1
     base: 66.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.3
+    uncapped: 69.52
   coverage:
     artifact_dirs: 42
     catalog_earned: 68.5
@@ -749,7 +757,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.1
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -765,9 +773,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

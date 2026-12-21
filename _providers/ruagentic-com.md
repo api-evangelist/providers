@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,7 +66,7 @@ artifact_total: 8
 common:
 - group: other
   href: https://artifacts.apis.io/ruagentic-com/capabilities/ruagentic-com-capability-edges.yml
-  title: ''
+  title: RUAGENTIC Business Capability Map
   type: CapabilityMap
   url: capabilities/ruagentic-com-capability-edges.yml
 - group: agent
@@ -227,7 +231,7 @@ plans:
 - name: RUAGENTIC Plans Pricing
   plan_count: 2
   slug: ruagentic-com-plans-pricing
-random_paper: 10
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -243,18 +247,18 @@ rules:
   slug: ruagentic-com-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.44
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 24.7
       weight: 0.15
     base: 42.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.08
+    uncapped: 44.38
   coverage:
     artifact_dirs: 21
     catalog_earned: 53.8
@@ -276,7 +280,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.8
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,9 +295,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

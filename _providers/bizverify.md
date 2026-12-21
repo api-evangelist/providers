@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -26,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-12-12'
+  score: 38.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Hosted MCP server over Streamable HTTP exposing nine tools — get_config, list_jurisdictions, verify_business, search_entities, check_job_status, get_entity, get_entity_history, get_account and purchas
@@ -92,7 +97,7 @@ apis:
   description: The Verification API from BizVerify — 2 operation(s) for verification.
   name: BizVerify Verification API
   slug: bizverify-verification-api
-artifact_total: 22
+artifact_total: 23
 collections:
 - collection_type: open
   name: BizVerify Account API
@@ -125,9 +130,14 @@ collections:
   name: BizVerify API
   slug: open-bizverify
 common:
+- group: auth
+  href: https://artifacts.apis.io/bizverify/security/bizverify-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/bizverify-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/bizverify/capabilities/bizverify-capability-edges.yml
-  title: ''
+  title: BizVerify Business Capability Map
   type: CapabilityMap
   url: capabilities/bizverify-capability-edges.yml
 - group: operate
@@ -135,7 +145,7 @@ common:
   type: IssueTracker
   url: https://github.com/BizVerify/bizverify-mcp/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/BizVerify/bizverify-mcp/blob/main/LICENSE
 - group: company
@@ -196,7 +206,7 @@ common:
   type: Eligibility
   url: eligibility/bizverify-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://bizverify.co/.well-known/agent-skills/index.json
 created: '2026-08-02'
@@ -216,8 +226,8 @@ overview: 'BizVerify publishes 1 API contract, indexed on the [APIs.io](https://
   The BizVerify catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BizVerify''s developer surface includes documentation and 16 more developer resources.'
-random_paper: 6
+  BizVerify''s developer surface includes documentation and 17 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -233,14 +243,14 @@ rules:
   slug: bizverify-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 28.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.99
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 8.5
       weight: 0.15
     - against: base
       contribution: -3.32
@@ -255,15 +265,15 @@ score:
       weight: 0.1
     base: 33.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.08
+    uncapped: 28.19
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 13.6
@@ -274,7 +284,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 31.5
+  previous_composite: 28.1
   provenance:
     contracts:
       callable: 0.0
@@ -287,14 +297,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bizverify/bizverify-2026-08-07T162603.png
+security:
+- kind: domain-security
+  name: BizVerify Domain Security
+  slug: bizverify-domain-security
+  summary_line: TLSv1.3 · DNSSEC
 slug: bizverify
 tags:
 - Business Verification

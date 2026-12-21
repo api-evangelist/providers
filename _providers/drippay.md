@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.4
-  scored_at: '2026-12-12'
+  score: 59.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 2
@@ -731,7 +735,7 @@ common:
   url: https://www.postman.com/kinlaneapi/drippay/overview
 - group: other
   href: https://artifacts.apis.io/drippay/capabilities/drippay-capability-edges.yml
-  title: ''
+  title: Drippay Business Capability Map
   type: CapabilityMap
   url: capabilities/drippay-capability-edges.yml
 - group: company
@@ -1008,7 +1012,7 @@ plans:
 - name: Drippay Price Estimates
   plan_count: 0
   slug: drippay-price-estimates
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Drippay Rate Limits
@@ -1037,10 +1041,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.24
+      contribution: 3.23
       facet: regulatory
       mean: 19.5
-      score: 41.1
+      score: 41.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1048,9 +1052,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 71.16
+    base: 71.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.02
+    uncapped: 77.03
   coverage:
     artifact_dirs: 44
     catalog_earned: 56.5
@@ -1062,7 +1066,7 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 63.6
+    contract_quality: 63.7
     developer_ergonomics: 87.2
     discoverability: 75.0
     operational_transparency: 50.0
@@ -1086,9 +1090,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 41.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

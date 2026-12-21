@@ -34,7 +34,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/eposvo-com/capabilities/eposvo-com-capability-edges.yml
-  title: ''
+  title: Eposvo Business Capability Map
   type: CapabilityMap
   url: capabilities/eposvo-com-capability-edges.yml
 - group: agent
@@ -174,7 +174,7 @@ plans:
 - name: Eposvo Plans Pricing
   plan_count: 1
   slug: eposvo-com-plans-pricing
-random_paper: 24
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 90

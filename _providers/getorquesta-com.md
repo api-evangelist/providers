@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 1
@@ -102,7 +106,7 @@ artifact_total: 29
 common:
 - group: other
   href: https://artifacts.apis.io/getorquesta-com/capabilities/getorquesta-com-capability-edges.yml
-  title: ''
+  title: Orquesta Business Capability Map
   type: CapabilityMap
   url: capabilities/getorquesta-com-capability-edges.yml
 - group: agent
@@ -281,7 +285,7 @@ plans:
 - name: Orquesta Plans Pricing
   plan_count: 2
   slug: getorquesta-com-plans-pricing
-random_paper: 0
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -296,15 +300,15 @@ rules:
     warn: 7
   slug: getorquesta-com-rules
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 54.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.31
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 23.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -312,11 +316,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.86
+    base: 53.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.16
+    uncapped: 54.49
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
@@ -326,11 +330,11 @@ score:
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 77.5
+    contract_quality: 77.6
     developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 53.9
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

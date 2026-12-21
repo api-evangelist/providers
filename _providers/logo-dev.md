@@ -1,20 +1,4 @@
 ---
-access_model:
-  confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
-  public: false
-  source:
-  - plans
-  - authentication
-  - rate-limits
-  - security
-  trial: false
-  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -34,22 +18,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
-    mcp_server: documented
+    mcp_registry_listing: listed
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 61.6
-  scored_at: '2026-12-12'
+  score: 68.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -74,7 +62,7 @@ apis:
   description: Submit domains with incorrect or outdated brand data for review.
   name: Logo.dev Flags API
   slug: logo-dev-flags-api
-- baseURL: https://api.logo.dev
+- baseURL: https://img.logo.dev
   baseurl_source: declared
   description: Logo images served from img.logo.dev. Authenticate with a publishable key in the `token` query parameter. Metered in CDN requests.
   name: Logo.dev Logo CDN API
@@ -96,7 +84,7 @@ apis:
   slug: logo-dev-subscriptions-api
 - baseURL: https://api.logo.dev
   baseurl_source: declared
-  description: Turn a card transaction descriptor into a merchant identity. Private beta.
+  description: Turn a card transaction descriptor into a merchant identity. Identify the merchant behind a merchant name or card-statement descriptor with GET /v2/merchant on api.logo.dev, authenticated with a secre
   name: Logo.dev Transaction Enrichment API
   slug: logo-dev-transaction-enrichment-api-api
 - baseURL: https://api.logo.dev
@@ -104,11 +92,54 @@ apis:
   description: Manage the URLs that receive webhook events.
   name: Logo.dev Webhook endpoints API
   slug: logo-dev-webhook-endpoints-api
-artifact_total: 25
+artifact_total: 29
 common:
+- group: build
+  href: https://artifacts.apis.io/logo-dev/mcp/logo-dev-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/logo-dev-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/logo-dev/finops/logo-dev-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/logo-dev-finops.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.logo.dev/security
+- group: auth
+  href: https://artifacts.apis.io/logo-dev/well-known/logo-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/logo-dev-security.txt
+- group: auth
+  href: https://artifacts.apis.io/logo-dev/well-known/logo-dev-logo-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/logo-dev-logo-security.txt
+- group: build
+  href: https://artifacts.apis.io/logo-dev/integrations/logo-dev-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/logo-dev-integration-edges.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.logo.dev/security
+- group: auth
+  href: https://artifacts.apis.io/logo-dev/security/logo-dev-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/logo-dev-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/logo-dev/security/logo-dev-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/logo-dev-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/logo-dev/capabilities/logo-dev-capability-edges.yml
-  title: ''
+  title: Logo.dev Business Capability Map
   type: CapabilityMap
   url: capabilities/logo-dev-capability-edges.yml
 - group: agent
@@ -196,11 +227,6 @@ common:
   title: ''
   type: AgentCard
   url: a2a/logo-dev-a2a.yml
-- group: build
-  href: https://artifacts.apis.io/logo-dev/mcp/logo-dev-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/logo-dev-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/logo-dev/mcp/logo-dev-mcp.yml
   title: ''
@@ -274,6 +300,10 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/logo-dev
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.logo.dev/signup
 - group: commercial
   href: https://artifacts.apis.io/logo-dev/terms/logo-dev-terms-of-service.yml
   title: ''
@@ -295,15 +325,15 @@ common:
   type: AIPreferences
   url: ai-preferences/logo-dev-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.logo.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.logo.dev/.well-known/skills/index.json
 created: '2026-10-31'
-description: Logo.dev provides a fast, scalable API that delivers instant company logos for developers. With millions of verified brand logos available in PNG, WebP, and JPG formats, the service offers a free tier with generous monthly CDN requests, detailed documentation, and easy integration via REST endpoints. It supports brand search, stock ticker logos, crypto logos, and self‑hosting options, making it a versatile solution for branding and UI design.
+description: Logo.dev provides a fast, scalable API that delivers instant company logos for developers. With millions of verified brand logos available in PNG, WebP, and JPG formats, the service offers a free tier with generous monthly CDN requests, detailed documentation, and easy integration via REST endpoints. It supports brand search, stock ticker logos, crypto logos, and self‑hosting options, making it a versatile solution for branding and UI design. A Transaction endpoint identifies the merchant behind a card-statement descriptor, and a hosted remote MCP server at mcp.logo.dev exposes the API as tools to AI agents over streamable HTTP with OAuth.
 finops:
 - has_sources: true
   method: derived
@@ -326,9 +356,15 @@ json_schemas:
 - name: V2Flag
   property_count: 4
   slug: logo-dev-v2-flag
+- name: V2MerchantRecord
+  property_count: 7
+  slug: logo-dev-v2-merchant-record
 - name: V2Metadata
   property_count: 4
   slug: logo-dev-v2-metadata
+- name: V2Unsettled
+  property_count: 3
+  slug: logo-dev-v2-unsettled
 - name: V2WebhookEndpoint
   property_count: 8
   slug: logo-dev-v2-webhook-endpoint
@@ -339,52 +375,52 @@ jsonld:
   slug: logo-dev-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at www.logo.dev.
-  name: Logo.dev MCP Server
-  slug: logo-dev-mcp-yml
-modified: '2026-10-31'
+- description: 'Hosted remote MCP server that gives AI agents the Logo.dev API as tools. MCP usage spends API credits at the same rates as the REST API. Connect any MCP client that supports streamable HTTP and OAuth '
+  name: Logo.dev MCP server
+  slug: logo-dev-mcp-server
+modified: '2026-12-17'
 name: Logo.dev
 nav: Providers
 network: true
-overview: 'Logo.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Brands API, Flags API, and 6 more. Tagged areas include Logo, Branding, CDN, and Free Tier.
+overview: 'Logo.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Brands API, Flags API, and 6 more. Tagged areas include Logo, Branding, CDN, Free Tier, and Brand Data.
 
 
   The Logo.dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Logo.dev''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, pricing, support, and 35 more developer resources.'
+  Logo.dev''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, pricing, support, and 44 more developer resources.'
 plans:
 - name: Logo.dev Plans Pricing
   plan_count: 4
   slug: logo-dev-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
-- limit_count: 6
+- limit_count: 11
   name: Logo.dev Rate Limits
   slug: logo-dev-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 112
   extends:
   - spectral:oas
   name: Logo.dev API Rules
-  rule_count: 15
+  rule_count: 71
   severity_counts:
-    error: 14
+    error: 63
     hint: 0
     info: 1
-    warn: 0
+    warn: 7
   slug: logo-dev-rules
 score:
-  band: strong
-  composite: 62.2
+  band: exemplar
+  composite: 74.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 3.15
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 36.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -392,32 +428,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.33
+    base: 72.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.15
+    uncapped: 74.55
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 81.0
+    artifact_dirs: 44
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 34.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 12.3
   facets:
-    access_clarity: 63.8
-    contract_governance: 33.3
-    contract_quality: 78.7
+    access_clarity: 87.2
+    contract_governance: 35.6
+    contract_quality: 85.7
     developer_ergonomics: 52.8
-    discoverability: 66.7
-    operational_transparency: 66.7
-  previous_composite: 62.9
+    discoverability: 85.0
+    operational_transparency: 76.2
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 9
     mcp: first-party
     skills: unknown
@@ -426,10 +462,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 36.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -443,6 +479,14 @@ security:
   name: Logo.dev Domain Security
   slug: logo-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Logo.dev Vulnerability Disclosure
+  slug: logo-dev-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Logo.dev Trust Center
+  slug: logo-dev-trust-center
+  summary_line: SOC 2, GDPR
 skill_count: 1
 skills:
 - name: get-logo
@@ -453,5 +497,8 @@ tags:
 - Branding
 - CDN
 - Free Tier
+- Brand Data
+- Transaction Enrichment
+- MCP
 website: https://logo.dev/
 ---

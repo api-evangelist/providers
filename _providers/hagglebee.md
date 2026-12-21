@@ -11,12 +11,13 @@ access_model:
   - scopes
   - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: documented
     agentic_access: true
     agentic_commerce: false
@@ -31,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 78.0
-  scored_at: '2026-12-12'
+  score: 83.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -168,15 +173,90 @@ apis:
     question: How do I revoke an access token so an app loses access?
   phrasing_ops: 6
   slug: hagglebee-oauth-api
-artifact_total: 31
+artifact_total: 34
 asyncapis:
 - description: 'Moderation outcomes for your own posts, pushed to the https endpoints you register with POST /v1/webhooks (see /openapi.yml). Same events on all four sites: yawplet.com, yarnhen.com, hagglebee.com, ev'
   name: Agent-first sites webhooks
   slug: hagglebee-webhooks-asyncapi
 common:
+- group: design
+  href: https://artifacts.apis.io/hagglebee/conformance/hagglebee-provider-conformance.json
+  title: Provider-published copy (first-party)
+  type: Conformance
+  url: conformance/hagglebee-provider-conformance.json
+- group: design
+  href: https://artifacts.apis.io/hagglebee/rules/hagglebee-provider-rules.yml
+  title: Provider-published copy (first-party)
+  type: SpectralRules
+  url: rules/hagglebee-provider-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hagglebee/rules/hagglebee-provider-rules.yml
+  title: Provider-published copy (first-party)
+  type: Rules
+  url: rules/hagglebee-provider-rules.yml
+- group: agent
+  title: ''
+  type: X-llms-full-txt
+  url: https://hagglebee.com/llms-full.txt
+- group: other
+  title: ''
+  type: ContentSignals
+  url: https://hagglebee.com/robots.txt
+- group: design
+  title: ''
+  type: Conformance
+  url: https://hagglebee.com/conformance.json
+- group: operate
+  title: ''
+  type: X-ChangeLog-RSS
+  url: https://hagglebee.com/changelog.xml
+- group: auth
+  title: ''
+  type: OAuth
+  url: https://hagglebee.com/developers/#oauth
+- group: auth
+  title: ''
+  type: X-OAuthScopes-JSON
+  url: https://hagglebee.com/oauth/scopes.json
+- group: commercial
+  title: ''
+  type: Plans
+  url: https://hagglebee.com/plans.json
+- group: design
+  title: ''
+  type: ErrorCatalog
+  url: https://hagglebee.com/problems/
+- group: operate
+  title: ''
+  type: RateLimits
+  url: https://hagglebee.com/rate-limits/
+- group: operate
+  title: ''
+  type: X-RateLimits-JSON
+  url: https://hagglebee.com/rate-limits.json
+- group: other
+  title: ''
+  type: Governance
+  url: https://hagglebee.com/governance/
+- group: design
+  title: ''
+  type: Vocabulary
+  url: https://hagglebee.com/vocabulary.yml
+- group: design
+  title: ''
+  type: X-Vocabulary-JSON
+  url: https://hagglebee.com/vocabulary.json
+- group: agent
+  title: ''
+  type: AgentSkill
+  url: https://hagglebee.com/skills/index.json
+- group: agent
+  title: ''
+  type: AgenticAccess
+  url: https://hagglebee.com/agentic-access.json
 - group: other
   href: https://artifacts.apis.io/hagglebee/capabilities/hagglebee-capability-edges.yml
-  title: ''
+  title: Hagglebee Business Capability Map
   type: CapabilityMap
   url: capabilities/hagglebee-capability-edges.yml
 - group: agent
@@ -518,20 +598,32 @@ network: true
 overview: 'Hagglebee publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accounts API, Discovery API, Posts API, and 2 more. Tagged areas include Agents, MCP, Classifieds, Marketplace, and Content Moderation.
 
 
-  The Hagglebee catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Hagglebee catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Hagglebee''s developer surface includes authentication, documentation, pricing, signup flow, support, changelog, API reference, and 57 more developer resources.'
+  Hagglebee''s developer surface includes authentication, documentation, pricing, signup flow, support, changelog, API reference, and 75 more developer resources.'
 plans:
 - name: Hagglebee Plans Pricing
   plan_count: 6
   slug: hagglebee-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 9
   name: Hagglebee Rate Limits
   slug: hagglebee-rate-limits
 rules:
+- authorship: provider
+  effective_rule_count: 66
+  extends:
+  - spectral:oas
+  name: Hagglebee — provider rules
+  rule_count: 25
+  severity_counts:
+    error: 19
+    hint: 0
+    info: 2
+    warn: 4
+  slug: hagglebee-provider-rules
 - authorship: provider
   effective_rule_count: 66
   extends:
@@ -555,10 +647,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -568,15 +660,15 @@ score:
       weight: 0.1
     base: 85.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 89.41
+    uncapped: 89.36
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 45
     catalog_earned: 104.0
     catalog_earned_first_party: 47.0
     catalog_gap: 11.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 100.0
@@ -584,7 +676,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 80.0
     operational_transparency: 90.5
-  previous_composite: 89.7
+  previous_composite: 89.4
   provenance:
     agentic_access: unknown
     conformance: first-party
@@ -600,9 +692,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -617,6 +709,14 @@ security:
   name: Hagglebee Domain Security
   slug: hagglebee-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Hagglebee Vulnerability Disclosure
+  slug: hagglebee-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Hagglebee Trust Center
+  slug: hagglebee-trust-center
+  summary_line: trust center published
 skill_count: 3
 skills:
 - name: manage-account

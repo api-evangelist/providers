@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,12 +81,12 @@ common:
   type: Website
   url: https://spenmo.com/
 coverage:
-  checked: '2026-12-10'
-  detail: No public API or developer program was ever published.
+  checked: '2026-12-12'
+  detail: Spenmo has officially closed its business and provides no developer documentation or API contracts.
   evidence:
   - status: 200
-    url: https://spenmo.com/
-  reason: no-developer-program
+    url: https://spenmo.com
+  reason: not-a-software-company
   state: none
 created: '2026-07-17'
 description: Spenmo was a Singapore-based spend management platform for businesses, offering corporate Visa debit cards (physical and virtual), bill and invoice management with smart scanning, employee reimbursements and claims, and accounting integrations with Xero, NetSuite, QuickBooks and Jurnal. Operated by Digital Services SG Five Pte Ltd, it worked with MAS-licensed payment partners rather than providing regulated payment services directly. The company ceased operations on 14 August 2025 and permanently disabled customer access. No public API or developer program was ever published.
@@ -96,12 +100,12 @@ overview: 'Spenmo is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Spenmo''s developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 14
+random_paper: 18
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -125,15 +129,15 @@ score:
   lifecycle: defunct
   previous_composite: 0.0
   provenance:
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

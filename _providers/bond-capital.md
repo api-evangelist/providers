@@ -20,7 +20,7 @@ modified: '2026-12-06'
 name: BOND
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 38
 slug: bond-capital
 tags:
 - Venture Capital

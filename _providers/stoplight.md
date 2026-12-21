@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -171,7 +175,7 @@ common:
   type: ContributionGuide
   url: https://github.com/stoplightio/prism/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/stoplightio/prism/blob/main/LICENSE
 - group: auth
@@ -245,6 +249,10 @@ common:
   url: https://stoplight.io/api-development-guide
 - group: other
   title: ''
+  type: Solutions
+  url: https://stoplight.io/solutions
+- group: other
+  title: ''
   type: CaseStudies
   url: https://stoplight.io/case-studies
 - group: learn
@@ -271,6 +279,10 @@ common:
   title: ''
   type: APIDocumentation
   url: https://stoplight.io/api-documentation
+- group: build
+  title: ''
+  type: Integrations
+  url: https://stoplight.io/integrations
 - group: other
   title: ''
   type: ParentCompany
@@ -463,7 +475,7 @@ overview: 'Stoplight publishes 1 API contract, indexed on the [APIs.io](https://
   The Stoplight catalog on APIs.io includes 1 JSON-LD context and 5 Spectral governance rulesets.
 
 
-  Stoplight''s developer surface includes developer portal, documentation, pricing, engineering blog, support, signup flow, getting-started guide, and 65 more developer resources.'
+  Stoplight''s developer surface includes developer portal, documentation, pricing, engineering blog, support, signup flow, getting-started guide, and 67 more developer resources.'
 plans:
 - name: Stoplight Plans Pricing
   plan_count: 8
@@ -471,7 +483,7 @@ plans:
 - name: Stoplight Price Estimates
   plan_count: 0
   slug: stoplight-price-estimates
-random_paper: 10
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: Stoplight Rate Limits
@@ -538,14 +550,14 @@ rules:
   slug: stoplight-style-guides-rulebook-series-spectral-rules
 score:
   band: exemplar
-  composite: 75.3
+  composite: 75.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: base
       contribution: -0.77
@@ -560,7 +572,7 @@ score:
       weight: 0.1
     base: 72.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.34
+    uncapped: 75.55
   coverage:
     artifact_dirs: 43
     catalog_earned: 77.5
@@ -568,7 +580,7 @@ score:
     catalog_gap: 37.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 86.4
@@ -599,9 +611,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -615,7 +627,7 @@ security:
 - kind: domain-security
   name: Stoplight Domain Security
   slug: stoplight-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Stoplight Vulnerability Disclosure
   slug: stoplight-vulnerability-disclosure

@@ -27,34 +27,74 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
-api_count: 0
-artifact_total: 1
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: API for Facilitron's facility management platform, documented at the company's guides.
+  name: Facilitron API
+  slug: facilitron-api
+artifact_total: 2
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.facilitron.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.facilitron.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.facilitron.com/facility-owners/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.facilitron.com/resources/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.facilitron.com/team
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.facilitron.com/facility-owners/guide-to-facilities-management
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.facilitron.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Facilitron
 - group: other
   href: https://artifacts.apis.io/facilitroninc/hosts/facilitroninc-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/facilitroninc-hosts.yml
 - group: other
   href: https://artifacts.apis.io/facilitroninc/vendors/facilitroninc-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/facilitroninc-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/facilitroninc/security/facilitroninc-domain-security.yml
@@ -64,76 +104,91 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/facilitroninc
+  url: https://www.facilitron.com
+coverage:
+  checked: '2026-12-18'
+  detail: Docs at https://www.facilitron.com/resources/guides return HTML but no OpenAPI/AsyncAPI/GraphQL spec was discoverable.
+  evidence:
+  - status: 200
+    url: https://www.facilitron.com/resources/guides
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-01'
 description: Facilitroninc appears in the API Evangelist harvest backlog as a stub entry with no publicly available website, documentation, or detailed corporate information. Attempts to locate an official domain or company page via web search and known documentation sources returned only generic search results and no authoritative site. Consequently, the provider’s identity remains unverified beyond the placeholder entry, and no link-property pointers can be confirmed at this time.
+image: https://ik.imagekit.io/facilitron/og/facilitron-og.webp
 layout: provider
 modified: '2026-12-01'
-name: Facilitroninc
+name: Facilitron
 nav: Providers
 network: true
-overview: Facilitroninc is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Technology, Platform, and Services.
-random_paper: 9
+overview: 'Facilitron is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Technology, Platform, Services, and Facility Management.
+
+
+  Facilitron''s developer surface includes pricing, getting-started guide, documentation, and 9 more developer resources.'
+random_paper: 21
 score:
-  band: minimal
-  composite: 1.3
+  band: emerging
+  composite: 15.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.48
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 11.9
       weight: 0.15
-    base: 3.57
+    base: 15.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.31
+    uncapped: 15.49
   coverage:
-    artifact_dirs: 4
-    catalog_earned: 20.0
+    artifact_dirs: 7
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.2
   facets:
-    access_clarity: 0.0
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 35.7
-    operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
+    developer_ergonomics: 20.9
+    discoverability: 60.7
+    operational_transparency: 4.8
   previous_composite: 1.3
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 11.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Facilitroninc Domain Security
+  name: Facilitron Domain Security
   slug: facilitroninc-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: facilitroninc
 tags:
 - Company
 - Technology
 - Platform
 - Services
-website: https://equityzen.com/company/facilitroninc
+- Facility Management
+- Scheduling
+- Work Order Automation
+- CMMS
+- Building Automation
+- Inspection Tool
+- Developer Fees
+- Event Ticketing
+website: https://www.facilitron.com
 ---

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.7
-  scored_at: '2026-12-12'
+  score: 64.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 7
@@ -301,7 +305,7 @@ artifact_total: 29
 common:
 - group: other
   href: https://artifacts.apis.io/leadmagic-io/capabilities/leadmagic-io-capability-edges.yml
-  title: ''
+  title: leadmagic-io Business Capability Map
   type: CapabilityMap
   url: capabilities/leadmagic-io-capability-edges.yml
 - group: agent
@@ -490,39 +494,39 @@ common:
   type: DataLicense
   url: data-license/leadmagic-io-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/leadmagic/gtm-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/leadmagic/leadmagic-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/leadmagic/leadmagic-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/leadmagic/leadmagic-cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/leadmagic/leadmagic-grok
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/leadmagic/leadmagic-openai
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://leadmagic.io/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://leadmagic.io/.well-known/skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.leadmagic.io/.well-known/skills/index.json
 created: '2026-10-30'
@@ -571,7 +575,7 @@ plans:
 - name: leadmagic-io Plans Pricing
   plan_count: 0
   slug: leadmagic-io-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: leadmagic-io Rate Limits
@@ -591,14 +595,14 @@ rules:
   slug: leadmagic-io-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -608,15 +612,15 @@ score:
       weight: 0.1
     base: 57.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.15
+    uncapped: 60.52
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.4
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
@@ -630,7 +634,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.9
+  previous_composite: 60.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -646,9 +650,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

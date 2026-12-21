@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: 'Market API for electronic placement in the London subscription market — create submissions and submission versions, upload Market Reform Contract and quote documents, add carriers and underwriters to '
@@ -68,7 +72,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/lloyds-of-london-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Responsible Disclosure Programme
   type: Security
   url: https://www.lloyds.com/security-reports
 - group: auth
@@ -83,7 +87,7 @@ common:
   url: security/lloyds-of-london-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/lloyds-of-london/well-known/lloyds-of-london-well-known.yml
-  title: ''
+  title: Well-known discovery surface
   type: WellKnown
   url: well-known/lloyds-of-london-well-known.yml
 - group: auth
@@ -98,17 +102,17 @@ common:
   url: scopes/lloyds-of-london-scopes.yml
 - group: design
   href: https://artifacts.apis.io/lloyds-of-london/conventions/lloyds-of-london-conventions.yml
-  title: ''
+  title: Lloyd's Base API Standard as structured conventions
   type: Conventions
   url: conventions/lloyds-of-london-conventions.yml
 - group: design
   href: https://artifacts.apis.io/lloyds-of-london/errors/lloyds-of-london-error-codes.yml
-  title: ''
+  title: Placing API error-code registry
   type: ErrorCatalog
   url: errors/lloyds-of-london-error-codes.yml
 - group: build
   href: https://artifacts.apis.io/lloyds-of-london/examples/_index.yml
-  title: ''
+  title: Published request/response examples
   type: Examples
   url: examples/_index.yml
 - group: design
@@ -146,11 +150,11 @@ common:
   type: Website
   url: https://www.lloyds.com/
 - group: operate
-  title: ''
+  title: Contact Lloyd's
   type: Support
   url: https://www.lloyds.com/contact-us
 - group: company
-  title: ''
+  title: News and Insights
   type: Blog
   url: https://www.lloyds.com/news-and-insights
 - group: commercial
@@ -162,27 +166,27 @@ common:
   type: PrivacyPolicy
   url: https://www.lloyds.com/help/privacy
 - group: docs
-  title: ''
+  title: Requirements and Standards
   type: Documentation
   url: https://www.lloyds.com/market-resources/requirements-and-standards
 - group: docs
-  title: ''
+  title: Core Data Record
   type: Documentation
   url: https://www.lloyds.com/market-resources/requirements-and-standards/core-data-record
 - group: docs
-  title: ''
+  title: Coverholder and Delegated Claims Reporting Standards
   type: Documentation
   url: https://www.lloyds.com/market-resources/delegated-authorities/market-knowledge/reporting-standards
 - group: docs
-  title: ''
+  title: ACORD Membership for Coverholders
   type: Documentation
   url: https://www.lloyds.com/insights/news/lloyds-provides-acord-membership-for-all-coverholders
 - group: build
-  title: ''
+  title: Lloyd's Digital
   type: GitHubOrganization
   url: https://github.com/lloydsdigital
 - group: build
-  title: ''
+  title: Lloyd's Market Community
   type: GitHubOrganization
   url: https://github.com/LloydsOfLondon
 - group: commercial
@@ -291,7 +295,7 @@ overview: 'Lloyd''s of London is listed with 4 APIs on the [APIs.io](https://api
 
 
   Lloyd''s of London''s developer surface includes authentication, code examples, changelog, sandbox, support, engineering blog, documentation, and 25 more developer resources.'
-random_paper: 20
+random_paper: 16
 scopes:
 - name: Lloyd's of London Scopes
   scope_count: 1
@@ -299,18 +303,18 @@ scopes:
   summary_line: 1 scope · authorizationCode/on-behalf-of
 score:
   band: thin
-  composite: 34.5
+  composite: 33.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.83
+      contribution: 2.94
       facet: regulatory
       mean: 16.6
-      score: 42.1
+      score: 36.2
       weight: 0.15
     base: 30.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.48
+    uncapped: 33.59
   coverage:
     artifact_dirs: 21
     catalog_earned: 35.0
@@ -318,7 +322,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.9
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -334,7 +338,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 34.7
+  previous_composite: 34.5
   provenance:
     conformance: first-party
   regulatory:
@@ -342,9 +346,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 42.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -359,7 +363,7 @@ security:
 - kind: domain-security
   name: Lloyd's of London Domain Security
   slug: lloyds-of-london-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Lloyd's of London Vulnerability Disclosure
   slug: lloyds-of-london-vulnerability-disclosure

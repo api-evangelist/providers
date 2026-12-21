@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-12-12'
+  score: 30.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 504
   human_in_the_loop: 54
@@ -54,7 +58,7 @@ agentic_access:
   operation_count: 804
   slug: microsoft-fabric-agentic-access
   summary_line: 804 operations · 504 acting · 54 human-in-the-loop
-api_count: 4
+api_count: 1
 apis:
 - description: 'Microsoft Fabric provides SQL connectivity to lakehouses and data warehouses through TDS endpoints. Developers can query Fabric data using standard SQL tools, JDBC/ODBC drivers, and client libraries, '
   name: Microsoft Fabric SQL Connection
@@ -69,312 +73,7 @@ apis:
   description: The Operations API from Microsoft Fabric — 1 operation(s) for operations.
   name: Microsoft Fabric Operations API
   slug: microsoft-fabric-operations-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Activation API from Microsoft Fabric, for activation.
-  name: Microsoft Fabric Activation API
-  slug: microsoft-fabric-activation-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Activations API from Microsoft Fabric, for activations.
-  name: Microsoft Fabric Activations API
-  slug: microsoft-fabric-activations-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Background Jobs API from Microsoft Fabric, for background jobs.
-  name: Microsoft Fabric Background Jobs API
-  slug: microsoft-fabric-background-jobs-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Capacities API from Microsoft Fabric, for capacities.
-  name: Microsoft Fabric Capacities API
-  slug: microsoft-fabric-capacities-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The CapacitySettings API from Microsoft Fabric, for capacitysettings.
-  name: Microsoft Fabric Capacity Settings API
-  slug: microsoft-fabric-capacitysettings-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Catalog API from Microsoft Fabric, for catalog.
-  name: Microsoft Fabric Catalog API
-  slug: microsoft-fabric-catalog-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Compute API from Microsoft Fabric, for compute.
-  name: Microsoft Fabric Compute API
-  slug: microsoft-fabric-compute-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Connections API from Microsoft Fabric, for connections.
-  name: Microsoft Fabric Connections API
-  slug: microsoft-fabric-connections-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Copilot API from Microsoft Fabric, for copilot.
-  name: Microsoft Fabric Copilot API
-  slug: microsoft-fabric-copilot-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The CustomPools API from Microsoft Fabric, for custompools.
-  name: Microsoft Fabric Custom Pools API
-  slug: microsoft-fabric-custompools-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The DataCollection API from Microsoft Fabric, for datacollection.
-  name: Microsoft Fabric Data Collection API
-  slug: microsoft-fabric-datacollection-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The DeploymentPipelines API from Microsoft Fabric, for deploymentpipelines.
-  name: Microsoft Fabric Deployment Pipelines API
-  slug: microsoft-fabric-deploymentpipelines-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Discovery API from Microsoft Fabric, for discovery.
-  name: Microsoft Fabric Discovery API
-  slug: microsoft-fabric-discovery-api
-- baseURL: https://api.fabric.microsoft.com/v1/admin
-  baseurl_source: declared
-  description: The Domains API from Microsoft Fabric, for domains.
-  name: Microsoft Fabric Domains API
-  slug: microsoft-fabric-domains-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Endpoint API from Microsoft Fabric, for endpoint.
-  name: Microsoft Fabric Endpoint API
-  slug: microsoft-fabric-endpoint-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Environment API from Microsoft Fabric, for environment.
-  name: Microsoft Fabric Environment API
-  slug: microsoft-fabric-environment-api
-- baseURL: https://api.fabric.microsoft.com/v1/admin
-  baseurl_source: declared
-  description: The ExternalDataSharesProvider API from Microsoft Fabric, for externaldatasharesprovider.
-  name: Microsoft Fabric External Data Shares Provider API
-  slug: microsoft-fabric-externaldatasharesprovider-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The ExternalDataSharesRecipient API from Microsoft Fabric, for externaldatasharesrecipient.
-  name: Microsoft Fabric External Data Shares Recipient API
-  slug: microsoft-fabric-externaldatasharesrecipient-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Files API from Microsoft Fabric, for files.
-  name: Microsoft Fabric Files API
-  slug: microsoft-fabric-files-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Folders API from Microsoft Fabric, for folders.
-  name: Microsoft Fabric Folders API
-  slug: microsoft-fabric-folders-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Gateways API from Microsoft Fabric, for gateways.
-  name: Microsoft Fabric Gateways API
-  slug: microsoft-fabric-gateways-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Git API from Microsoft Fabric, for git.
-  name: Microsoft Fabric Git API
-  slug: microsoft-fabric-git-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Items API from Microsoft Fabric, for items.
-  name: Microsoft Fabric Items API
-  slug: microsoft-fabric-items-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Job Scheduler API from Microsoft Fabric, for job scheduler.
-  name: Microsoft Fabric Job Scheduler API
-  slug: microsoft-fabric-job-scheduler-api
-- baseURL: https://api.fabric.microsoft.com/v1/admin
-  baseurl_source: declared
-  description: The Labels API from Microsoft Fabric, for labels.
-  name: Microsoft Fabric Labels API
-  slug: microsoft-fabric-labels-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The LivySessions API from Microsoft Fabric, for livysessions.
-  name: Microsoft Fabric Livy Sessions API
-  slug: microsoft-fabric-livysessions-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The LongRunningOperations API from Microsoft Fabric, for longrunningoperations.
-  name: Microsoft Fabric Long Running Operations API
-  slug: microsoft-fabric-longrunningoperations-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The ManagedPrivateEndpoints API from Microsoft Fabric, for managedprivateendpoints.
-  name: Microsoft Fabric Managed Private Endpoints API
-  slug: microsoft-fabric-managedprivateendpoints-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The MaterializedLakeViews API from Microsoft Fabric, for materializedlakeviews.
-  name: Microsoft Fabric Materialized Lake Views API
-  slug: microsoft-fabric-materializedlakeviews-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Mirroring API from Microsoft Fabric, for mirroring.
-  name: Microsoft Fabric Mirroring API
-  slug: microsoft-fabric-mirroring-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Monitoring API from Microsoft Fabric, for monitoring.
-  name: Microsoft Fabric Monitoring API
-  slug: microsoft-fabric-monitoring-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The OneLakeDataAccessSecurity API from Microsoft Fabric, for onelakedataaccesssecurity.
-  name: Microsoft Fabric One Lake Data Access Security API
-  slug: microsoft-fabric-onelakedataaccesssecurity-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The OneLakeLifecyclePolicy API from Microsoft Fabric, for onelakelifecyclepolicy.
-  name: Microsoft Fabric One Lake Lifecycle Policy API
-  slug: microsoft-fabric-onelakelifecyclepolicy-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The OneLakeSettings API from Microsoft Fabric, for onelakesettings.
-  name: Microsoft Fabric One Lake Settings API
-  slug: microsoft-fabric-onelakesettings-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The OneLakeShortcuts API from Microsoft Fabric, for onelakeshortcuts.
-  name: Microsoft Fabric One Lake Shortcuts API
-  slug: microsoft-fabric-onelakeshortcuts-api
-- baseURL: https://api.fabric.microsoft.com/v1/admin
-  baseurl_source: declared
-  description: The Policy Sets API from Microsoft Fabric, for policy sets.
-  name: Microsoft Fabric Policy Sets API
-  slug: microsoft-fabric-policy-sets-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The PolicyRules API from Microsoft Fabric, for policyrules.
-  name: Microsoft Fabric Policy Rules API
-  slug: microsoft-fabric-policyrules-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The PoolActivations API from Microsoft Fabric, for poolactivations.
-  name: Microsoft Fabric Pool Activations API
-  slug: microsoft-fabric-poolactivations-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The PoolManagement API from Microsoft Fabric, for poolmanagement.
-  name: Microsoft Fabric Pool Management API
-  slug: microsoft-fabric-poolmanagement-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Published API from Microsoft Fabric, for published.
-  name: Microsoft Fabric Published API
-  slug: microsoft-fabric-published-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Query Execution API from Microsoft Fabric, for query execution.
-  name: Microsoft Fabric Query Execution API
-  slug: microsoft-fabric-query-execution-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The RecoverableItems API from Microsoft Fabric, for recoverableitems.
-  name: Microsoft Fabric Recoverable Items API
-  slug: microsoft-fabric-recoverableitems-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Refresh API from Microsoft Fabric, for refresh.
-  name: Microsoft Fabric Refresh API
-  slug: microsoft-fabric-refresh-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Requirements API from Microsoft Fabric, for requirements.
-  name: Microsoft Fabric Requirements API
-  slug: microsoft-fabric-requirements-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The RestorePoints API from Microsoft Fabric, for restorepoints.
-  name: Microsoft Fabric Restore Points API
-  slug: microsoft-fabric-restorepoints-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Settings API from Microsoft Fabric, for settings.
-  name: Microsoft Fabric Settings API
-  slug: microsoft-fabric-settings-api
-- baseURL: https://api.fabric.microsoft.com/v1/admin
-  baseurl_source: declared
-  description: The SharingLinks API from Microsoft Fabric, for sharinglinks.
-  name: Microsoft Fabric Sharing Links API
-  slug: microsoft-fabric-sharinglinks-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The SQLAuditSettings API from Microsoft Fabric, for sqlauditsettings.
-  name: Microsoft Fabric SQL Audit Settings API
-  slug: microsoft-fabric-sqlauditsettings-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The SQLPools API from Microsoft Fabric, for sqlpools.
-  name: Microsoft Fabric SQL Pools API
-  slug: microsoft-fabric-sqlpools-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Staging API from Microsoft Fabric, for staging.
-  name: Microsoft Fabric Staging API
-  slug: microsoft-fabric-staging-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The SurgeProtection API from Microsoft Fabric, for surgeprotection.
-  name: Microsoft Fabric Surge Protection API
-  slug: microsoft-fabric-surgeprotection-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Tables API from Microsoft Fabric, for tables.
-  name: Microsoft Fabric Tables API
-  slug: microsoft-fabric-tables-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The TableShortcuts API from Microsoft Fabric, for tableshortcuts.
-  name: Microsoft Fabric Table Shortcuts API
-  slug: microsoft-fabric-tableshortcuts-api
-- baseURL: https://api.fabric.microsoft.com/v1/admin
-  baseurl_source: declared
-  description: The Tags API from Microsoft Fabric, for tags.
-  name: Microsoft Fabric Tags API
-  slug: microsoft-fabric-tags-api
-- baseURL: https://api.fabric.microsoft.com/v1/admin
-  baseurl_source: declared
-  description: The Tenants API from Microsoft Fabric, for tenants.
-  name: Microsoft Fabric Tenants API
-  slug: microsoft-fabric-tenants-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Topology API from Microsoft Fabric, for topology.
-  name: Microsoft Fabric Topology API
-  slug: microsoft-fabric-topology-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Upgrade API from Microsoft Fabric, for upgrade.
-  name: Microsoft Fabric Upgrade API
-  slug: microsoft-fabric-upgrade-api
-- baseURL: https://api.fabric.microsoft.com/v1/admin
-  baseurl_source: declared
-  description: The Users API from Microsoft Fabric, for users.
-  name: Microsoft Fabric Users API
-  slug: microsoft-fabric-users-api
-- baseURL: https://api.fabric.microsoft.com/v1/admin
-  baseurl_source: declared
-  description: The Workloads API from Microsoft Fabric, for workloads.
-  name: Microsoft Fabric Workloads API
-  slug: microsoft-fabric-workloads-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The Workspaces API from Microsoft Fabric, for workspaces.
-  name: Microsoft Fabric Workspaces API
-  slug: microsoft-fabric-workspaces-api
-- baseURL: https://api.fabric.microsoft.com/v1
-  baseurl_source: declared
-  description: The WorkspaceSettings API from Microsoft Fabric, for workspacesettings.
-  name: Microsoft Fabric Workspace Settings API
-  slug: microsoft-fabric-workspacesettings-api
-artifact_total: 92
+artifact_total: 31
 collections:
 - collection_type: open
   name: Microsoft Fabric REST API (Core) Capacities API
@@ -394,7 +93,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/microsoft-fabric/capabilities/microsoft-fabric-capability-edges.yml
-  title: ''
+  title: Microsoft Fabric Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-fabric-capability-edges.yml
 - group: other
@@ -629,6 +328,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.fabric.microsoft.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: commercial
   href: https://artifacts.apis.io/microsoft-fabric/terms/microsoft-fabric-terms-of-service.yml
   title: ''
@@ -655,19 +358,19 @@ common:
   type: AIPreferences
   url: ai-preferences/microsoft-fabric-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/skills-for-fabric
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/frontiertour27-BRK390-building-ai-applications-with-microsoft-databases-and-fabric
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/frontier-fabric-governance-rvas
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/fabric-org-app-template
 created: '2024-01-01'
@@ -723,18 +426,18 @@ modified: '2026-05-19'
 name: Microsoft Fabric
 nav: Providers
 network: true
-overview: 'Microsoft Fabric publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 64 APIs, including Fabric Capacities API, Operations API, Activation API, and 61 more. Tagged areas include Data Analytics, Data Engineering, Data Platform, Lakehouse, and Microsoft.
+overview: 'Microsoft Fabric publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Fabric Capacities API, Operations API, and 1 more. Tagged areas include Data Analytics, Data Engineering, Data Platform, Lakehouse, and Microsoft.
 
 
   The Microsoft Fabric catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Fabric''s developer surface includes changelog, sandbox, CLI, authentication, developer portal, documentation, getting-started guide, and 53 more developer resources.'
+  Microsoft Fabric''s developer surface includes changelog, sandbox, CLI, authentication, developer portal, documentation, getting-started guide, and 54 more developer resources.'
 plans:
 - name: Microsoft Fabric Plans Pricing
   plan_count: 0
   slug: microsoft-fabric-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Microsoft Fabric Rate Limits
@@ -759,40 +462,40 @@ scopes:
   summary_line: 83 scopes
 score:
   band: strong
-  composite: 65.0
+  composite: 62.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
-      contribution: 2.62
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 33.3
+      score: 22.2
       weight: 0.1
-    base: 58.58
+    base: 57.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.97
+    uncapped: 62.65
   coverage:
     artifact_dirs: 45
-    catalog_earned: 71.8
+    catalog_earned: 68.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: -2.3
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 59.5
+    contract_quality: 56.0
     developer_ergonomics: 73.8
-    discoverability: 81.7
+    discoverability: 76.7
     operational_transparency: 64.3
-  previous_composite: 66.9
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -800,7 +503,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 64
+      total: 2
     mcp: first-party
     skills: derived
   regulatory:
@@ -808,13 +511,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 33.3
+    score: 22.2
 screenshot: https://apis.io/screenshots/microsoft-fabric/microsoft-fabric-2026-06-20T185503.png
 security:
 - kind: authentication

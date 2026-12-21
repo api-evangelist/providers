@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The HTTP surface an Exonum node serves. The explorer service exposes REST endpoints under /api/explorer (blocks, block, transactions, call_status) plus a WebSocket interface for submitting signed tran
@@ -142,7 +146,7 @@ common:
   url: https://github.com/exonum/exonum/blob/master/CHANGELOG.md
 - group: operate
   href: https://artifacts.apis.io/bitfury-group/changelog/bitfury-group-changelog.yml
-  title: ''
+  title: Exonum changelog (captured)
   type: ChangeLog
   url: changelog/bitfury-group-changelog.yml
 - group: build
@@ -152,17 +156,17 @@ common:
   url: packages/bitfury-group-packages.yml
 - group: build
   href: https://artifacts.apis.io/bitfury-group/packages/bitfury-group-packages.yml
-  title: ''
+  title: Exonum light clients and framework packages (Rust, JavaScript, Python, Java)
   type: SDKs
   url: packages/bitfury-group-packages.yml
 - group: build
   href: https://artifacts.apis.io/bitfury-group/cli/bitfury-group-cli.yml
-  title: ''
+  title: exonum-cli node management tool
   type: CLI
   url: cli/bitfury-group-cli.yml
 - group: start
   href: https://artifacts.apis.io/bitfury-group/sandbox/bitfury-group-sandbox.yml
-  title: ''
+  title: Exonum testkit and run-dev local node
   type: Sandbox
   url: sandbox/bitfury-group-sandbox.yml
 - group: auth
@@ -177,7 +181,7 @@ common:
   url: conventions/bitfury-group-conventions.yml
 - group: design
   href: https://artifacts.apis.io/bitfury-group/errors/bitfury-group-problem-types.yml
-  title: ''
+  title: Exonum execution error catalog
   type: ErrorCatalog
   url: errors/bitfury-group-problem-types.yml
 - group: design
@@ -186,7 +190,7 @@ common:
   type: Lifecycle
   url: lifecycle/bitfury-group-lifecycle.yml
 - group: operate
-  title: ''
+  title: Exonum artifact versioning and method-removal policy
   type: Deprecation
   url: https://exonum.com/doc/version/latest/advanced/versioning/
 - group: design
@@ -201,7 +205,7 @@ common:
   url: data-model/bitfury-group-data-model.yml
 - group: design
   href: https://artifacts.apis.io/bitfury-group/asyncapi/bitfury-group-exonum-events.yml
-  title: ''
+  title: Exonum explorer WebSocket event subscriptions (pub/sub; no HTTP webhooks)
   type: Webhooks
   url: asyncapi/bitfury-group-exonum-events.yml
 - group: auth
@@ -216,62 +220,62 @@ common:
   url: llms/bitfury-group-llms.txt
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-blockchain.proto
-  title: ''
+  title: exonum.Block, TxLocation, CallInBlock, consensus Config
   type: Protobuf
   url: grpc/bitfury-group-exonum-blockchain.proto
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-messages.proto
-  title: ''
+  title: exonum consensus messages (SignedMessage, CoreMessage, Precommit)
   type: Protobuf
   url: grpc/bitfury-group-exonum-messages.proto
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-crypto-types.proto
-  title: ''
+  title: exonum.crypto types (Hash, PublicKey, Signature)
   type: Protobuf
   url: grpc/bitfury-group-exonum-crypto-types.proto
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-runtime-base.proto
-  title: ''
+  title: exonum.runtime base (CallInfo, AnyTx, ArtifactId, InstanceSpec)
   type: Protobuf
   url: grpc/bitfury-group-exonum-runtime-base.proto
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-runtime-auth.proto
-  title: ''
+  title: exonum.runtime auth (Caller)
   type: Protobuf
   url: grpc/bitfury-group-exonum-runtime-auth.proto
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-runtime-errors.proto
-  title: ''
+  title: exonum.runtime errors (ErrorKind, ExecutionError, CallSite)
   type: Protobuf
   url: grpc/bitfury-group-exonum-runtime-errors.proto
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-runtime-lifecycle.proto
-  title: ''
+  title: exonum.runtime service lifecycle (ArtifactState, InstanceStatus, migrations)
   type: Protobuf
   url: grpc/bitfury-group-exonum-runtime-lifecycle.proto
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-proofs.proto
-  title: ''
+  title: exonum proofs (BlockProof, IndexProof, CallProof)
   type: Protobuf
   url: grpc/bitfury-group-exonum-proofs.proto
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-proof-list_proof.proto
-  title: ''
+  title: exonum merkelized list proof
   type: Protobuf
   url: grpc/bitfury-group-exonum-proof-list_proof.proto
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-proof-map_proof.proto
-  title: ''
+  title: exonum merkelized map proof
   type: Protobuf
   url: grpc/bitfury-group-exonum-proof-map_proof.proto
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-key_value_sequence.proto
-  title: ''
+  title: exonum key-value sequence
   type: Protobuf
   url: grpc/bitfury-group-exonum-key_value_sequence.proto
 - group: other
   href: https://artifacts.apis.io/bitfury-group/grpc/bitfury-group-exonum-common-bit_vec.proto
-  title: ''
+  title: exonum common BitVec
   type: Protobuf
   url: grpc/bitfury-group-exonum-common-bit_vec.proto
 - group: commercial
@@ -304,21 +308,21 @@ overview: 'BitFury is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   BitFury''s developer surface includes documentation, API reference, getting-started guide, support, FAQ, engineering blog, changelog, and 44 more developer resources.'
-random_paper: 3
+random_paper: 15
 score:
   band: developing
-  composite: 41.9
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     base: 41.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.9
+    uncapped: 42.24
   coverage:
     artifact_dirs: 24
     catalog_earned: 32.0
@@ -326,7 +330,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 27.7
     contract_governance: 4.5
@@ -342,7 +346,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 41.8
+  previous_composite: 41.9
   provenance:
     conformance: derived
   regulatory:
@@ -350,9 +354,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

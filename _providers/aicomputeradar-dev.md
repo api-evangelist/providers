@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: full
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-12-12'
+  score: 15.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Read-only JSON API of aicomputeradar.dev providing model signals, GPU rental prices and hardware-fit verdicts.
@@ -162,7 +166,7 @@ overview: 'AI Compute Radar publishes 1 API contract, indexed on the [APIs.io](h
 
 
   AI Compute Radar''s developer surface includes API reference and 13 more developer resources.'
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -178,18 +182,18 @@ rules:
   slug: aicomputeradar-dev-rules
 score:
   band: thin
-  composite: 27.3
+  composite: 27.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.04
+      contribution: -0.79
       facet: regulatory
       mean: 15.1
-      score: 8.2
+      score: 9.8
       weight: 0.15
     base: 28.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.26
+    uncapped: 27.5
   coverage:
     artifact_dirs: 17
     catalog_earned: 62.8
@@ -197,7 +201,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 12.8
     contract_governance: 22.0
@@ -214,9 +218,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

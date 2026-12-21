@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-12-12'
+  score: 29.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -144,7 +148,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/weights-and-biases/capabilities/weights-and-biases-capability-edges.yml
-  title: ''
+  title: Weights & Biases Business Capability Map
   type: CapabilityMap
   url: capabilities/weights-and-biases-capability-edges.yml
 - group: operate
@@ -168,7 +172,7 @@ common:
   type: ContributionGuide
   url: https://github.com/wandb/wandb/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/wandb/wandb/blob/main/LICENSE
 - group: agent
@@ -261,7 +265,7 @@ plans:
 - name: Weights & Biases Price Estimates
   plan_count: 0
   slug: weights-and-biases-price-estimates
-random_paper: 27
+random_paper: 31
 rate_limits:
 - limit_count: 1
   name: Weights & Biases Rate Limits
@@ -281,19 +285,19 @@ rules:
   slug: weights-and-biases-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 46.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: 0.11
       facet: regulatory
       mean: 17.9
-      score: 16.4
+      score: 18.6
       weight: 0.15
     - against: base
-      contribution: 5.8
+      contribution: 4.96
       facet: open_source
-      score: 100.0
+      score: 91.6
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -303,15 +307,15 @@ score:
       weight: 0.1
     base: 42.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.9
+    uncapped: 46.39
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.5
   facets:
     access_clarity: 42.6
     contract_governance: 13.6
@@ -321,8 +325,8 @@ score:
     operational_transparency: 33.3
   open_source:
     applies: true
-    score: 100.0
-  previous_composite: 47.1
+    score: 91.6
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     contracts:
@@ -335,9 +339,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -351,7 +355,7 @@ security:
 - kind: domain-security
   name: Weights & Biases Domain Security
   slug: weights-and-biases-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Weights & Biases Vulnerability Disclosure
   slug: weights-and-biases-vulnerability-disclosure

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: 'Single POST endpoint at lastpass.com/enterpriseapi.php that accepts a JSON payload selecting one of many command names (batchadd, batchchange, deluser, disableuser, getuserdata, getsfdata, getreport, '
@@ -130,25 +134,25 @@ plans:
 - name: LastPass Plans Pricing
   plan_count: 7
   slug: lastpass-plans-pricing
-random_paper: 7
+random_paper: 35
 rate_limits:
 - limit_count: 3
   name: LastPass Rate Limits
   slug: lastpass-rate-limits
 score:
   band: minimal
-  composite: 10.0
+  composite: 10.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.6
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 4.4
       weight: 0.15
     base: 12.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.02
+    uncapped: 10.68
   coverage:
     artifact_dirs: 9
     catalog_earned: 46.0
@@ -156,7 +160,7 @@ score:
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.7
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
@@ -164,16 +168,16 @@ score:
     developer_ergonomics: 11.6
     discoverability: 71.4
     operational_transparency: 11.9
-  previous_composite: 9.1
+  previous_composite: 10.0
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

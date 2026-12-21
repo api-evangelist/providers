@@ -28,28 +28,32 @@ agent_readiness:
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-12-12'
+  score: 53.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 170
   human_in_the_loop: 1
@@ -57,7 +61,7 @@ agentic_access:
   operation_count: 309
   slug: comet-agentic-access
   summary_line: 309 operations · 170 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://www.comet.com/opik/api/v1
   baseurl_source: declared
@@ -577,9 +581,6 @@ apis:
   description: Optimization resources
   name: Comet Optimizations API
   phrasing_intents:
-  - id: cancelStudioOptimizations
-    intent: Cancel Studio optimizations
-    question: How do I stop a Studio optimization that is still running?
   - id: findOptimizations
     intent: Find Studio optimizations
     question: Which Studio optimizations exist for a dataset?
@@ -601,6 +602,9 @@ apis:
   - id: getStudioOptimizationLogs
     intent: Get logs for a Studio optimization
     question: Where do I download the logs from a Studio optimization?
+  - id: cancelStudioOptimizations
+    intent: Cancel Studio optimizations
+    question: How do I stop a Studio optimization that is still running?
   phrasing_ops: 8
   slug: comet-optimizations-api
 - baseURL: https://www.comet.com/opik/api/v1
@@ -941,9 +945,9 @@ apis:
   - id: getWorkspaceSpanMetric
     intent: Get a span metric across the workspace
     question: How do I see a span metric time series for all projects in my workspace?
-  - id: getWorkspaceVersion
-    intent: Check whether the workspace uses V1 or V2 navigation
-    question: Is my workspace on the V1 legacy navigation or V2 project-first navigation?
+  - id: metricsSummary
+    intent: Summarize workspace metrics over a period
+    question: How do I get a summary of my workspace's metrics for a period?
   phrasing_ops: 9
   slug: comet-workspaces-api
 - description: 'The Comet REST API exposes read endpoints (workspace, project, experiment data), write endpoints (data submission), and Model Production Monitoring (MPM) endpoints. Authentication uses an API key via '
@@ -952,7 +956,47 @@ apis:
 - description: Opik is Comet's open-source GenAI observability product. It provides spans-based tracing, evaluations, prompt management, and dataset features over an HTTP API and Python SDK. Self-hostable.
   name: Opik (GenAI Observability)
   slug: opik
-artifact_total: 214
+- baseURL: https://www.comet.com/opik/api
+  baseurl_source: declared
+  description: Internal auto-first-run rollout enrollment
+  name: Comet Agent Insights enrollment API
+  slug: comet-agent-insights-enrollment-api
+- baseURL: https://www.comet.com/opik/api
+  baseurl_source: declared
+  description: Free-form analytics SQL for Custom Charts
+  name: Comet Analytics queries API
+  slug: comet-analytics-queries-api
+- baseURL: https://www.comet.com/opik/api
+  baseurl_source: declared
+  description: Internal endpoints for the queries Ollie chart widgets run
+  name: Comet Dashboard saved queries API
+  slug: comet-dashboard-saved-queries-api
+- baseURL: https://www.comet.com/opik/api
+  baseurl_source: declared
+  description: Guardrail models a workspace trains on its own labelled data
+  name: Comet Guardrail models API
+  slug: comet-guardrail-models-api
+- baseURL: https://www.comet.com/opik/api
+  baseurl_source: declared
+  description: Workspace guardrail policy resources
+  name: Comet Guardrail policies API
+  slug: comet-guardrail-policies-api
+- baseURL: https://www.comet.com/opik/api
+  baseurl_source: declared
+  description: Custom model prices of the workspace's organization
+  name: Comet Model Prices API
+  slug: comet-model-prices-api
+- baseURL: https://www.comet.com/opik/api
+  baseurl_source: declared
+  description: Internal topics operations
+  name: Comet Topics API
+  slug: comet-topics-api
+- baseURL: https://www.comet.com/opik/api
+  baseurl_source: declared
+  description: Generated view resources
+  name: Comet Views API
+  slug: comet-views-api
+artifact_total: 270
 collections:
 - collection_type: open
   name: Opik REST Agent Configs API
@@ -1081,6 +1125,16 @@ collections:
   name: Opik REST Workspaces API
   slug: open-comet-workspaces-api
 common:
+- group: build
+  href: https://artifacts.apis.io/comet/packages/comet-packages.yml
+  title: ''
+  type: Packages
+  url: packages/comet-packages.yml
+- group: build
+  href: https://artifacts.apis.io/comet/packages/comet-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/comet-packages.yml
 - group: agent
   href: https://artifacts.apis.io/comet/agentic-access/comet-agentic-access.yml
   title: ''
@@ -1150,7 +1204,7 @@ common:
   url: https://www.comet.com/
 - group: other
   href: https://artifacts.apis.io/comet/capabilities/comet-capability-edges.yml
-  title: ''
+  title: Comet Business Capability Map
   type: CapabilityMap
   url: capabilities/comet-capability-edges.yml
 - group: other
@@ -1225,16 +1279,6 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/comet-llms.txt
-- group: build
-  href: https://artifacts.apis.io/comet/packages/comet-packages.yml
-  title: ''
-  type: Packages
-  url: packages/comet-packages.yml
-- group: build
-  href: https://artifacts.apis.io/comet/packages/comet-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/comet-packages.yml
 - group: build
   href: https://artifacts.apis.io/comet/cli/comet-cli.yml
   title: ''
@@ -1345,6 +1389,12 @@ json_schemas:
 - name: Alert_Write
   property_count: 8
   slug: comet-alert-write
+- name: AnalyticsQueryRequest
+  property_count: 1
+  slug: comet-analytics-query-request
+- name: AnalyticsQueryResponse
+  property_count: 1
+  slug: comet-analytics-query-response
 - name: AnnotationQueueBatch_Write
   property_count: 1
   slug: comet-annotation-queue-batch-write
@@ -1390,6 +1440,9 @@ json_schemas:
 - name: BatchDelete
   property_count: 1
   slug: comet-batch-delete
+- name: BiInformationResponse
+  property_count: 1
+  slug: comet-bi-information-response
 - name: BlueprintPage_History
   property_count: 4
   slug: comet-blueprint-page-history
@@ -1429,12 +1482,33 @@ json_schemas:
 - name: CreateSessionResponse
   property_count: 2
   slug: comet-create-session-response
+- name: CustomModelPriceCatalog
+  property_count: 2
+  slug: comet-custom-model-price-catalog
+- name: CustomModelPriceHistoryPage
+  property_count: 4
+  slug: comet-custom-model-price-history-page
+- name: CustomModelPriceReplaceResult
+  property_count: 7
+  slug: comet-custom-model-price-replace-result
+- name: CustomModelPriceReplace
+  property_count: 2
+  slug: comet-custom-model-price-replace
+- name: CustomModelPriceResolution
+  property_count: 7
+  slug: comet-custom-model-price-resolution
+- name: CustomModelPriceResolveRequest
+  property_count: 3
+  slug: comet-custom-model-price-resolve-request
 - name: DashboardPage_Public
   property_count: 5
   slug: comet-dashboard-page-public
 - name: Dashboard_Public
   property_count: 13
   slug: comet-dashboard-public
+- name: DashboardSavedQuery
+  property_count: 5
+  slug: comet-dashboard-saved-query
 - name: DashboardUpdate_Public
   property_count: 4
   slug: comet-dashboard-update-public
@@ -1504,6 +1578,33 @@ json_schemas:
 - name: GuardrailBatch_Write
   property_count: 1
   slug: comet-guardrail-batch-write
+- name: GuardrailModelConfig
+  property_count: 2
+  slug: comet-guardrail-model-config
+- name: GuardrailModelPage
+  property_count: 5
+  slug: comet-guardrail-model-page
+- name: GuardrailModel
+  property_count: 10
+  slug: comet-guardrail-model
+- name: GuardrailModelUpdate
+  property_count: 2
+  slug: comet-guardrail-model-update
+- name: GuardrailPolicyPage_Public
+  property_count: 5
+  slug: comet-guardrail-policy-page-public
+- name: GuardrailPolicy_Public
+  property_count: 9
+  slug: comet-guardrail-policy-public
+- name: GuardrailPolicy_Write
+  property_count: 5
+  slug: comet-guardrail-policy-write
+- name: GuardrailTrainingRunPage
+  property_count: 4
+  slug: comet-guardrail-training-run-page
+- name: GuardrailTrainingRun
+  property_count: 11
+  slug: comet-guardrail-training-run
 - name: JsonNode
   property_count: 0
   slug: comet-json-node
@@ -1528,6 +1629,9 @@ json_schemas:
 - name: ManualEvaluationResponse
   property_count: 2
   slug: comet-manual-evaluation-response
+- name: ModelParams
+  property_count: 14
+  slug: comet-model-params
 - name: OllamaConnectionTestResponse
   property_count: 3
   slug: comet-ollama-connection-test-response
@@ -1567,6 +1671,9 @@ json_schemas:
 - name: Project_Public
   property_count: 9
   slug: comet-project-public
+- name: ProjectTopics
+  property_count: 11
+  slug: comet-project-topics
 - name: Prompt_Detail
   property_count: 13
   slug: comet-prompt-detail
@@ -1606,6 +1713,15 @@ json_schemas:
 - name: ReportPreference
   property_count: 6
   slug: comet-report-preference
+- name: Request
+  property_count: 2
+  slug: comet-request
+- name: Response
+  property_count: 5
+  slug: comet-response
+- name: Result
+  property_count: 3
+  slug: comet-result
 - name: RetentionRulePage_Public
   property_count: 4
   slug: comet-retention-rule-page-public
@@ -1615,6 +1731,9 @@ json_schemas:
 - name: RetentionRule_Write
   property_count: 4
   slug: comet-retention-rule-write
+- name: ScopedAnalyticsQueryRequest
+  property_count: 2
+  slug: comet-scoped-analytics-query-request
 - name: ServiceTogglesConfig
   property_count: 32
   slug: comet-service-toggles-config
@@ -1627,6 +1746,9 @@ json_schemas:
 - name: Span_Write
   property_count: 22
   slug: comet-span-write
+- name: SpansCountResponse
+  property_count: 1
+  slug: comet-spans-count-response
 - name: StartMultipartUploadRequest
   property_count: 8
   slug: comet-start-multipart-upload-request
@@ -1636,15 +1758,81 @@ json_schemas:
 - name: TokenResponse
   property_count: 6
   slug: comet-token-response
+- name: TraceCountResponse
+  property_count: 1
+  slug: comet-trace-count-response
+- name: Trace_Public
+  property_count: 31
+  slug: comet-trace-public
+- name: TraceSearchStreamRequest_Public
+  property_count: 10
+  slug: comet-trace-search-stream-request-public
+- name: TraceThread
+  property_count: 20
+  slug: comet-trace-thread
+- name: TraceThreadSearchStreamRequest
+  property_count: 9
+  slug: comet-trace-thread-search-stream-request
+- name: TraceUpdate
+  property_count: 15
+  slug: comet-trace-update
+- name: Trace_Write
+  property_count: 15
+  slug: comet-trace-write
+- name: UsageByWorkspaceProjectUserResponse
+  property_count: 1
+  slug: comet-usage-by-workspace-project-user-response
+- name: ViewCreate
+  property_count: 10
+  slug: comet-view-create
+- name: View
+  property_count: 10
+  slug: comet-view
+- name: ViewUpdate
+  property_count: 2
+  slug: comet-view-update
+- name: ViewVersionCreate
+  property_count: 7
+  slug: comet-view-version-create
+- name: ViewVersionPage
+  property_count: 4
+  slug: comet-view-version-page
+- name: ViewVersion
+  property_count: 11
+  slug: comet-view-version
 - name: WebhookExamples
   property_count: 1
   slug: comet-webhook-examples
 - name: WebhookTestResult
   property_count: 4
   slug: comet-webhook-test-result
+- name: WelcomeWizardSubmission
+  property_count: 4
+  slug: comet-welcome-wizard-submission
+- name: WelcomeWizardTracking
+  property_count: 1
+  slug: comet-welcome-wizard-tracking
+- name: WorkspaceConfiguration
+  property_count: 3
+  slug: comet-workspace-configuration
+- name: WorkspaceMetricResponse
+  property_count: 1
+  slug: comet-workspace-metric-response
+- name: WorkspaceMetricsSummaryRequest
+  property_count: 4
+  slug: comet-workspace-metrics-summary-request
 - name: WorkspaceNameHolder
   property_count: 1
   slug: comet-workspace-name-holder
+- name: WorkspaceSpanMetricRequest
+  property_count: 8
+  slug: comet-workspace-span-metric-request
+- name: WorkspaceUserPermissions
+  property_count: 3
+  slug: comet-workspace-user-permissions
+- name: WorkspaceVersion
+  property_count: 1
+  slug: comet-workspace-version
 jsonld:
 - class_count: 120
   name: Comet Context
@@ -1659,7 +1847,7 @@ modified: '2026-07-18'
 name: Comet
 nav: Providers
 network: true
-overview: 'Comet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Agent Configs API, Agent Insights API, Agent Insights Jobs API, and 41 more. Tagged areas include Company, Ai Enterprise Software, LLM Observability, LLMOps, and MLOps.
+overview: 'Comet publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including Agent Configs API, Agent Insights API, Agent Insights Jobs API, and 49 more. Tagged areas include Company, Ai Enterprise Software, LLM Observability, LLMOps, and MLOps.
 
 
   The Comet catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -1673,7 +1861,7 @@ plans:
 - name: Comet Price Estimates
   plan_count: 0
   slug: comet-price-estimates
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 15
   name: Comet Rate Limits
@@ -1686,21 +1874,21 @@ rules:
   name: Comet API Rules
   rule_count: 57
   severity_counts:
-    error: 37
+    error: 36
     hint: 0
-    info: 4
-    warn: 16
+    info: 3
+    warn: 18
   slug: comet-rules
 score:
   band: exemplar
-  composite: 69.7
+  composite: 70.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: 0.89
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 23.8
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1708,25 +1896,25 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 66.5
+    base: 67.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.71
+    uncapped: 70.76
   coverage:
-    artifact_dirs: 46
-    catalog_earned: 89.8
+    artifact_dirs: 47
+    catalog_earned: 92.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.3
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: 1.1
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 64.8
+    contract_quality: 65.8
     developer_ergonomics: 73.8
-    discoverability: 78.3
+    discoverability: 83.3
     operational_transparency: 61.9
-  previous_composite: 65.1
+  previous_composite: 69.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1734,7 +1922,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 42
+      total: 50
     mcp: first-party
     skills: derived
   regulatory:
@@ -1742,9 +1930,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

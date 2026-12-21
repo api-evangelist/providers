@@ -12,38 +12,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-12-12'
+  score: 44.3
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The core REST API for the Atlan platform, providing programmatic access to all platform capabilities including asset management, data lineage, glossary terms, classifications, custom metadata, persona
@@ -115,15 +120,15 @@ common:
   type: FinOps
   url: finops/atlan-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlanhq/agent-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlanhq/mcp-cookbook
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://atlan.com/.well-known/agent-skills/index.json
 created: '2026-06-13'
@@ -166,25 +171,25 @@ plans:
 - name: Atlan Plans Pricing
   plan_count: 3
   slug: atlan-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Atlan Rate Limits
   slug: atlan-rate-limits
 score:
   band: thin
-  composite: 34.9
+  composite: 35.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 1.49
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 25.0
       weight: 0.15
     base: 34.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.89
+    uncapped: 35.51
   coverage:
     artifact_dirs: 12
     catalog_earned: 54.0
@@ -192,7 +197,7 @@ score:
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.6
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
@@ -200,7 +205,7 @@ score:
     developer_ergonomics: 29.5
     discoverability: 80.0
     operational_transparency: 28.6
-  previous_composite: 33.8
+  previous_composite: 34.9
   provenance:
     mcp: first-party
   regulatory:
@@ -208,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

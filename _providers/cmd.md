@@ -12,11 +12,11 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Elastic and Cmd Join Forces (acquisition announcement)
   type: Acquisition
   url: https://www.elastic.co/about/press/elastic-and-cmd-join-forces-to-help-customers-take-command-of-their-cloud-workloads
 - group: company
-  title: ''
+  title: Cmd (acquired by Elastic) on LinkedIn
   type: LinkedIn
   url: https://ca.linkedin.com/company/cmdsecurity
 created: '2026-07-17'
@@ -28,7 +28,7 @@ name: Cmd *
 nav: Providers
 network: true
 overview: Cmd * is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Security, Cybersecurity, and Linux.
-random_paper: 0
+random_paper: 28
 screenshot: https://apis.io/screenshots/cmd/cmd-2026-07-25T205753.png
 slug: cmd
 tags:

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: The BitMart Spot Trading REST API provides programmatic access to spot trading on the BitMart global cryptocurrency exchange. Developers can place and manage limit, market, and algorithmic orders, que
@@ -127,7 +131,7 @@ common:
   type: PrivacyPolicy
   url: https://www.bitmart.com/about/en-US/privacy-policy
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/bitmartexchange/bitmart-skills
 created: '2026-06-13'
@@ -192,25 +196,25 @@ plans:
 - name: BitMart Plans Pricing
   plan_count: 5
   slug: bitmart-plans-pricing
-random_paper: 27
+random_paper: 35
 rate_limits:
 - limit_count: 15
   name: BitMart Rate Limits
   slug: bitmart-rate-limits
 score:
   band: emerging
-  composite: 20.3
+  composite: 20.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.56
+      contribution: -1.01
       facet: regulatory
       mean: 20.6
-      score: 10.2
+      score: 13.9
       weight: 0.15
     base: 21.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.26
+    uncapped: 20.82
   coverage:
     artifact_dirs: 9
     catalog_earned: 51.0
@@ -218,7 +222,7 @@ score:
     catalog_gap: 64.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.5
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
@@ -226,16 +230,16 @@ score:
     developer_ergonomics: 45.8
     discoverability: 78.6
     operational_transparency: 11.9
-  previous_composite: 19.2
+  previous_composite: 20.3
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

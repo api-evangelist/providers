@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 23.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: PX4 is the open source flight control firmware the Dronecode Foundation stewards — the software running on the vehicle that MAVLink and MAVSDK talk to. It exposes no network API of its own; its progra
@@ -65,27 +69,27 @@ common:
   type: Website
   url: https://www.dronecode.org/
 - group: start
-  title: ''
+  title: Dronecode Projects
   type: DeveloperPortal
   url: https://dronecode.org/projects/
 - group: docs
-  title: ''
+  title: PX4 User and Developer Guide
   type: Documentation
   url: https://docs.px4.io/
 - group: docs
-  title: ''
+  title: MAVSDK API Reference
   type: APIReference
   url: https://mavsdk.mavlink.io/main/en/cpp/api_reference/index.html
 - group: start
-  title: ''
+  title: MAVSDK Python Quickstart
   type: Quickstart
   url: https://mavsdk.mavlink.io/main/en/python/quickstart.html
 - group: operate
-  title: ''
+  title: Dronecode Forum
   type: Support
   url: https://discuss.px4.io/
 - group: operate
-  title: ''
+  title: Dronecode mailing lists
   type: Community
   url: https://lists.dronecode.org/groups
 - group: company
@@ -93,15 +97,15 @@ common:
   type: Blog
   url: https://dronecode.org/feed/
 - group: build
-  title: ''
+  title: Dronecode Foundation GitHub
   type: GitHubOrg
   url: https://github.com/Dronecode
 - group: build
-  title: ''
+  title: MAVLink / MAVSDK / QGroundControl GitHub
   type: GitHubOrganization
   url: https://github.com/mavlink
 - group: build
-  title: ''
+  title: PX4 GitHub organisation
   type: GitHubRepository
   url: https://github.com/PX4
 - group: company
@@ -109,11 +113,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/dronecode-foundation
 - group: commercial
-  title: ''
+  title: Dronecode membership
   type: Pricing
   url: https://dronecode.org/membership/
 - group: start
-  title: ''
+  title: Dronecode Forum signup
   type: SignUp
   url: https://discuss.px4.io/signup
 - group: commercial
@@ -151,7 +155,7 @@ common:
   url: security/dronecode-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/dronecode/security/dronecode-vulnerability-disclosure.yml
-  title: ''
+  title: PX4 security policy
   type: Security
   url: security/dronecode-vulnerability-disclosure.yml
 - group: build
@@ -161,12 +165,12 @@ common:
   url: packages/dronecode-packages.yml
 - group: build
   href: https://artifacts.apis.io/dronecode/packages/dronecode-packages.yml
-  title: ''
+  title: First-party MAVSDK clients
   type: SDKs
   url: packages/dronecode-packages.yml
 - group: other
   href: https://artifacts.apis.io/dronecode/grpc/_index.yml
-  title: ''
+  title: MAVSDK protobuf contract
   type: Protobuf
   url: grpc/_index.yml
 - group: design
@@ -201,7 +205,7 @@ common:
   url: lifecycle/dronecode-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/dronecode/lifecycle/dronecode-lifecycle.yml
-  title: ''
+  title: MAVLink deprecation mechanism
   type: Deprecation
   url: lifecycle/dronecode-lifecycle.yml
 - group: operate
@@ -211,12 +215,12 @@ common:
   url: changelog/dronecode-changelog.yml
 - group: start
   href: https://artifacts.apis.io/dronecode/sandbox/dronecode-sandbox.yml
-  title: ''
+  title: PX4 SITL
   type: Sandbox
   url: sandbox/dronecode-sandbox.yml
 - group: agent
   href: https://artifacts.apis.io/dronecode/mcp/dronecode-mcp.yml
-  title: ''
+  title: MCP candidate (no server published)
   type: MCPServer
   url: mcp/dronecode-mcp.yml
 - group: agent
@@ -226,7 +230,7 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/dronecode/llms/dronecode-llms.txt
-  title: ''
+  title: dronecode.org llms.txt
   type: LLMsTxt
   url: llms/dronecode-llms.txt
 - group: agent
@@ -236,7 +240,7 @@ common:
   url: well-known/dronecode-well-known.yml
 - group: other
   href: https://artifacts.apis.io/dronecode/well-known/dronecode-api-catalog.json
-  title: ''
+  title: RFC 9727 api-catalog
   type: APICatalog
   url: well-known/dronecode-api-catalog.json
 - group: commercial
@@ -255,11 +259,11 @@ common:
   type: Eligibility
   url: eligibility/dronecode-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.dronecode.org/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://dronecode.org/.well-known/agent-skills/index.json
 created: '2026-03-16'
@@ -306,25 +310,25 @@ plans:
 - name: Dronecode Foundation Plans Pricing
   plan_count: 0
   slug: dronecode-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Dronecode Foundation Rate Limits
   slug: dronecode-rate-limits
 score:
   band: developing
-  composite: 49.0
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     base: 46.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.0
+    uncapped: 49.08
   coverage:
     artifact_dirs: 30
     catalog_earned: 39.0
@@ -332,7 +336,7 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 46.8
     contract_governance: 4.5
@@ -340,7 +344,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 71.4
     operational_transparency: 35.7
-  previous_composite: 49.3
+  previous_composite: 49.0
   provenance:
     conformance: derived
     mcp: derived
@@ -350,9 +354,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

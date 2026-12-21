@@ -1,14 +1,16 @@
 ---
 access_model:
-  confidence: medium
-  label: Enterprise
+  confidence: low
+  label: Unknown
   onboarding: unknown
-  pricing: enterprise
+  pricing: unknown
   public: false
   source:
   - authentication
   - scopes
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -29,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
@@ -141,6 +147,16 @@ collections:
   name: Flock Safety API Platform (v3) Alerts Vehicle Images API
   slug: open-flock-safety-vehicle-images-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/flock-safety/rate-limits/flock-safety-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/flock-safety-rate-limits.yml
+- group: start
+  href: https://artifacts.apis.io/flock-safety/sandbox/flock-safety-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/flock-safety-sandbox.yml
 - group: commercial
   href: https://artifacts.apis.io/flock-safety/finops/flock-safety-finops.yml
   title: ''
@@ -192,7 +208,7 @@ common:
   url: plans/flock-safety-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/flock-safety/capabilities/flock-safety-capability-edges.yml
-  title: ''
+  title: Flock Safety Business Capability Map
   type: CapabilityMap
   url: capabilities/flock-safety-capability-edges.yml
 - group: other
@@ -333,7 +349,7 @@ common:
   url: asyncapi/flock-safety-lpr-alerts-asyncapi.yml
 - group: operate
   href: https://artifacts.apis.io/flock-safety/changelog/flock-safety-changelog.yml
-  title: ''
+  title: Flock Safety Changelog (structured)
   type: ChangeLog
   url: changelog/flock-safety-changelog.yml
 - group: agent
@@ -371,6 +387,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/flock-safety-data-license.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Docs site returns 302 redirects for OpenAPI files and no machine‑readable spec is available.
+  evidence:
+  - status: 302
+    url: https://docs.flocksafety.com/openopenapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Flock Safety is a public safety technology company whose platform connects communities, businesses, and law enforcement through crime detection, investigation, and response tools built around license plate recognition (LPR) cameras, audio detection, video, and the FlockOS situational-awareness platform. Its v3 API Platform (api.flocksafety.com) lets approved customer organizations and third-party developers build "Flock Apps" that bring data in (register hardware as devices, ingest vehicle images for detection, push CAD events, alerts, and geolocation telemetry, manage custom hotlists) and connect Flock data out (retrieve devices, look up license plate reads, and subscribe to real-time LPR hotlist alert webhooks). The APIs use OAuth 2.0 with machine-level (client_credentials) and recommended user-level (authorization_code) flows, role-based access control, audit logging, and data-stewardship requirements.
 finops:
@@ -468,25 +492,25 @@ overview: 'Flock Safety publishes 1 API contract, indexed on the [APIs.io](https
   The Flock Safety catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Flock Safety''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 42 more developer resources.'
+  Flock Safety''s developer surface includes sandbox, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 44 more developer resources.'
 plans:
 - name: Flock Safety Plans Pricing
   plan_count: 0
   slug: flock-safety-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
-- limit_count: 0
+- limit_count: 20
   name: Flock Safety Rate Limits
   slug: flock-safety-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Flock Safety API Rules
-  rule_count: 63
+  rule_count: 64
   severity_counts:
-    error: 51
+    error: 52
     hint: 0
     info: 3
     warn: 9
@@ -497,15 +521,15 @@ scopes:
   slug: flock-safety-scopes
   summary_line: 5 scopes · clientCredentials
 score:
-  band: strong
-  composite: 62.7
+  band: exemplar
+  composite: 68.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.15
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 42.8
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -513,25 +537,25 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 56.67
+    base: 61.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.75
+    uncapped: 68.15
   coverage:
-    artifact_dirs: 45
-    catalog_earned: 62.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    artifact_dirs: 49
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.4
+  delta: 5.4
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 71.3
-    developer_ergonomics: 54.1
+    contract_quality: 71.9
+    developer_ergonomics: 61.0
     discoverability: 73.2
-    operational_transparency: 57.1
-  previous_composite: 56.3
+    operational_transparency: 85.7
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -547,9 +571,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: rising
   upsert:
     applies: true

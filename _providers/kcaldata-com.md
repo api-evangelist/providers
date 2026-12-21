@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -160,7 +164,7 @@ overview: 'kcaldata is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   kcaldata''s developer surface includes documentation, API reference, and 16 more developer resources.'
-random_paper: 9
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -176,18 +180,18 @@ rules:
   slug: kcaldata-com-rules
 score:
   band: emerging
-  composite: 17.4
+  composite: 17.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.19
+      contribution: -1.28
       facet: regulatory
       mean: 19.5
-      score: 11.6
+      score: 11.0
       weight: 0.15
     base: 18.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.42
+    uncapped: 17.33
   coverage:
     artifact_dirs: 17
     catalog_earned: 40.8
@@ -209,7 +213,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 17.5
+  previous_composite: 17.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -220,9 +224,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 11.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

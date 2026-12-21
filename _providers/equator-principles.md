@@ -4,6 +4,6 @@ layout: provider
 name: equator-principles
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 15
 slug: equator-principles
 ---

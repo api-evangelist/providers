@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
+  label: Paid
   onboarding: unknown
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -14,7 +14,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-12-12'
+  score: 15.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API access for All3D platform as described in the pricing page.
@@ -54,8 +58,18 @@ apis:
   description: All3D API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-07); not the provider's own document.
   name: All3D API
   slug: all3d-api
-artifact_total: 12
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/all3d/capabilities/all3d-capability-edges.yml
+  title: All3D Business Capability Map
+  type: CapabilityMap
+  url: capabilities/all3d-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/all3d/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/all3d/rules/all3d-rules.yml
   title: ''
@@ -173,7 +187,7 @@ common:
   type: DataLicense
   url: data-license/all3d-data-license.yml
 coverage:
-  checked: '2026-12-07'
+  checked: '2026-12-12'
   detail: OpenAPI spec at https://api.all3d.ai/openapi.json returns 403 Missing Authentication Token, indicating the API is behind authentication.
   evidence:
   - status: 403
@@ -218,12 +232,12 @@ overview: 'All3D is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The All3D catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  All3D''s developer surface includes engineering blog, pricing, getting-started guide, support, signup flow, and 20 more developer resources.'
+  All3D''s developer surface includes engineering blog, pricing, getting-started guide, support, signup flow, and 22 more developer resources.'
 plans:
 - name: All3D Plans Pricing
-  plan_count: 5
+  plan_count: 7
   slug: all3d-plans-pricing
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -239,34 +253,34 @@ rules:
   slug: all3d-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 34.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.91
+      contribution: -0.85
       facet: regulatory
       mean: 17.9
-      score: 11.8
+      score: 12.2
       weight: 0.15
-    base: 35.15
+    base: 35.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.23
+    uncapped: 34.63
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.7
+  delta: 0.4
   facets:
     access_clarity: 66.0
     contract_governance: 35.6
     contract_quality: 30.1
-    developer_ergonomics: 18.6
+    developer_ergonomics: 20.3
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 20.5
+  previous_composite: 34.2
   provenance:
     conformance: first-party
     contracts:
@@ -275,19 +289,22 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
     - jurisdiction: EU
       standard: gdpr
-    jurisdictions_satisfied: 1
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -298,6 +315,14 @@ security:
   name: All3D Domain Security
   slug: all3d-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 3
+skills:
+- name: all3d-create-and-check-product
+  slug: all3d-create-and-check-product
+- name: all3d-generate-product-images
+  slug: all3d-generate-product-images
+- name: getting-started
+  slug: all3d-getting_started
 slug: all3d
 tags:
 - Company

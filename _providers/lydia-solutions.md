@@ -1,20 +1,119 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-12-11'
   label: Paid
-  method: derived
   onboarding: unknown
   pricing: paid
-  probe_state: none
   public: false
   source:
   - plans
   - security
   trial: false
   try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 1.1
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 0
+artifact_total: 3
+common:
+- group: agent
+  href: https://artifacts.apis.io/lydia-solutions/llms/lydia-solutions-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lydia-solutions-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/lydia-solutions/well-known/lydia-solutions-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lydia-solutions-security.txt
+- group: agent
+  href: https://artifacts.apis.io/lydia-solutions/well-known/lydia-solutions-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lydia-solutions-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/lydia-solutions/plans/lydia-solutions-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/lydia-solutions-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/lydia-solutions/hosts/lydia-solutions-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lydia-solutions-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://sumeria.eu/fondamentaux/mentions-legales/
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.sumeria.eu/l/fr
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.sumeria.eu/register
+- group: auth
+  title: ''
+  type: Security
+  url: https://sumeria.eu/en/essentials/security/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://sumeria.eu/en/essentials/pricing-limits/
+- group: company
+  title: ''
+  type: Blog
+  url: https://sumeria.eu/blog/application/
+- group: auth
+  href: https://artifacts.apis.io/lydia-solutions/security/lydia-solutions-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/lydia-solutions-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/lydia-solutions/security/lydia-solutions-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/lydia-solutions-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://sumeria.eu
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -32,8 +131,78 @@ modified: '2026-12-06'
 name: Lydia Solutions
 nav: Providers
 network: true
-random_paper: 16
+overview: 'Lydia Solutions is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+
+
+  Lydia Solutions'' developer surface includes support, signup flow, pricing, engineering blog, and 10 more developer resources.'
+plans:
+- name: Lydia Solutions Plans Pricing
+  plan_count: 5
+  slug: lydia-solutions-plans-pricing
+random_paper: 24
+score:
+  band: emerging
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 15.1
+      score: 17.0
+      weight: 0.15
+    base: 18.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.38
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 29.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 86.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
+  facets:
+    access_clarity: 53.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 7.0
+    discoverability: 48.2
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.2
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/lydia-solutions/lydia-solutions-2026-12-08T225614.png
+security:
+- kind: domain-security
+  name: Lydia Solutions Domain Security
+  slug: lydia-solutions-domain-security
+  summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Lydia Solutions Vulnerability Disclosure
+  slug: lydia-solutions-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: lydia-solutions
 tags:
 - Company
+website: https://sumeria.eu
 ---

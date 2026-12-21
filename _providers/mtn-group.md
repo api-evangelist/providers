@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-12-12'
+  score: 38.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 213
   human_in_the_loop: 2
@@ -1152,7 +1156,7 @@ common:
   url: https://www.mtn.com/feed/
 - group: other
   href: https://artifacts.apis.io/mtn-group/capabilities/mtn-group-capability-edges.yml
-  title: ''
+  title: MTN Group Business Capability Map
   type: CapabilityMap
   url: capabilities/mtn-group-capability-edges.yml
 - group: other
@@ -1916,27 +1920,27 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/mtn-group/skills/mtn-group-send-sms.md
-  title: ''
+  title: Send an SMS and track delivery
   type: AgentSkill
   url: skills/mtn-group-send-sms.md
 - group: agent
   href: https://artifacts.apis.io/mtn-group/skills/mtn-group-collect-a-payment.md
-  title: ''
+  title: Collect and reconcile a payment
   type: AgentSkill
   url: skills/mtn-group-collect-a-payment.md
 - group: agent
   href: https://artifacts.apis.io/mtn-group/skills/mtn-group-momo-request-to-pay.md
-  title: ''
+  title: Request a MoMo payment and handle the callback
   type: AgentSkill
   url: skills/mtn-group-momo-request-to-pay.md
 - group: agent
   href: https://artifacts.apis.io/mtn-group/skills/mtn-group-place-a-product-order.md
-  title: ''
+  title: Place a TM Forum product order
   type: AgentSkill
   url: skills/mtn-group-place-a-product-order.md
 - group: agent
   href: https://artifacts.apis.io/mtn-group/skills/mtn-group-manage-subscriptions.md
-  title: ''
+  title: Subscribe a customer to a value-added service
   type: AgentSkill
   url: skills/mtn-group-manage-subscriptions.md
 - group: commercial
@@ -2854,7 +2858,7 @@ overview: 'MTN Group publishes 111 API contracts, indexed on the [APIs.io](https
 
 
   MTN Group''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, FAQ, support, and 173 more developer resources.'
-random_paper: 13
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -2875,14 +2879,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 58.1
+  composite: 58.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.19
+      contribution: 2.49
       facet: regulatory
       mean: 20.4
-      score: 35.0
+      score: 37.0
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -2890,9 +2894,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 52.7
+    base: 52.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.07
+    uncapped: 58.4
   coverage:
     artifact_dirs: 44
     catalog_earned: 56.8
@@ -2900,11 +2904,11 @@ score:
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 0.3
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 62.8
+    contract_quality: 62.9
     developer_ergonomics: 64.5
     discoverability: 82.1
     operational_transparency: 23.8
@@ -2921,7 +2925,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.7
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2937,9 +2941,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

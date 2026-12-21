@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Consumer-permissioned banking, lending and energy data for Australia and New Zealand, through one API.
@@ -101,7 +105,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/fiskil/capabilities/fiskil-capability-edges.yml
-  title: ''
+  title: FISKIL Business Capability Map
   type: CapabilityMap
   url: capabilities/fiskil-capability-edges.yml
 - group: design
@@ -282,7 +286,7 @@ overview: 'FISKIL publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   FISKIL''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, support, engineering blog, and 28 more developer resources.'
-random_paper: 26
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -298,14 +302,14 @@ rules:
   slug: fiskil-rules
 score:
   band: developing
-  composite: 54.0
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.19
+      contribution: 1.28
       facet: regulatory
       mean: 20.4
-      score: 28.3
+      score: 28.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -313,9 +317,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.54
+    base: 53.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.01
+    uncapped: 54.18
   coverage:
     artifact_dirs: 34
     catalog_earned: 53.8
@@ -323,11 +327,11 @@ score:
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 72.9
+    contract_quality: 73.2
     developer_ergonomics: 48.3
     discoverability: 75.0
     operational_transparency: 31.0
@@ -336,7 +340,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.2
+  previous_composite: 54.0
   provenance:
     conformance: derived
     contracts:
@@ -351,9 +355,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -76,7 +80,7 @@ artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/australian-bureau-of-statistics/capabilities/australian-bureau-of-statistics-capability-edges.yml
-  title: ''
+  title: Australian Bureau of Statistics Business Capability Map
   type: CapabilityMap
   url: capabilities/australian-bureau-of-statistics-capability-edges.yml
 - group: agent
@@ -203,15 +207,15 @@ common:
   type: Support
   url: https://www.abs.gov.au/about/contact-us
 - group: start
-  title: ''
+  title: Indicator API key request form
   type: SignUp
   url: https://www.abs.gov.au/system/files/documents/e229d9b19dd0be5a892fc9802c24fd74/ABS%20Indicator%20API%20Key%20Request%20Form.docx
 - group: commercial
-  title: ''
+  title: Indicator API terms of use
   type: TermsOfService
   url: https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis/indicator-api/terms-use
 - group: commercial
-  title: ''
+  title: Website privacy, copyright and disclaimer
   type: Legal
   url: https://www.abs.gov.au/website-privacy-copyright-and-disclaimer
 - group: commercial
@@ -285,7 +289,7 @@ plans:
 - name: Australian Bureau of Statistics Plans Pricing
   plan_count: 1
   slug: australian-bureau-of-statistics-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Australian Bureau of Statistics Rate Limits
@@ -305,18 +309,18 @@ rules:
   slug: australian-bureau-of-statistics-rules
 score:
   band: developing
-  composite: 53.5
+  composite: 53.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.64
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 30.9
       weight: 0.15
     base: 50.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.54
+    uncapped: 53.62
   coverage:
     artifact_dirs: 37
     catalog_earned: 61.2
@@ -324,7 +328,7 @@ score:
     catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 35.6
@@ -345,7 +349,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.8
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -361,9 +365,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

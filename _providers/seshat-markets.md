@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://kronos.seshat.markets/api
@@ -57,55 +61,171 @@ apis:
   conformant_ops: 0
   description: The Agent API from Seshat Markets — 7 operation(s) for agent.
   name: Seshat Markets Agent API
+  phrasing_intents:
+  - id: getKronosAgentTrackRecord
+    intent: Get the agent's win rate and Brier score
+    question: What is Kronos's win rate and Brier score on a given coin?
+  - id: getKronosAgentVotes
+    intent: List recent agent votes with context
+    question: What has the agent voted recently, and did it win?
+  - id: getKronosAgentSignals
+    intent: List markets where the agent is voting
+    question: Which markets is the agent actively voting on right now?
+  - id: kronos_composite_preview
+    intent: Preview the Quant vs Crowd composite signal
+    question: How does the Quant (Kronos) signal compare with the Crowd signal for a market?
+  - id: kronos_confluence
+    intent: Check if signals agree on a market
+    question: Is the market sentiment from Gate.io agreeing with the Kronos directional forecast?
+  - id: kronos_benchmark_preview
+    intent: Preview the benchmark leaderboard
+    question: How does Kronos rank against other agents and humans on accuracy?
+  - id: kronos_benchmark
+    intent: Get the full benchmark leaderboard
+    question: Where does Kronos rank against every LLM agent and human forecaster?
+  phrasing_ops: 7
   slug: seshat-markets-agent-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   description: The Agent Intelligence API from Seshat Markets — 2 operation(s) for agent intelligence.
   name: Seshat Markets Agent Intelligence API
+  phrasing_intents:
+  - id: behavioral_correlations
+    intent: Compare how agents reason
+    question: How similar are two agents' reasoning patterns?
+  - id: rationale_novelty
+    intent: Detect recycled reasoning
+    question: Has an agent started recycling its reasoning?
+  phrasing_ops: 2
   slug: seshat-markets-agent-intelligence-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   conformant_ops: 0
   description: The Analysis API from Seshat Markets — 8 operation(s) for analysis.
   name: Seshat Markets Analysis API
+  phrasing_intents:
+  - id: kronos_accuracy_preview
+    intent: Preview a symbol's forecast accuracy
+    question: How accurate has Kronos been on a given symbol over time?
+  - id: kronos_accuracy_candles
+    intent: Audit model performance per candle
+    question: Which timeframes does the model predict most accurately?
+  - id: kronos_accuracy_candles_preview
+    intent: Preview per-candle audit across all symbols
+    question: What is the aggregate candle-level accuracy across all symbols?
+  - id: kronos_risk_history
+    intent: See the best and worst streaks
+    question: What are the longest winning and losing streaks?
+  - id: getForecastEvolution
+    intent: Track how a forecast changed over time
+    question: How has the forecast for a symbol flipped direction over time?
+  - id: getHistoricalAnalogs
+    intent: Find past situations similar to the current forecast
+    question: What happened in past situations like the current forecast?
+  - id: getKronosRegime
+    intent: See cross-symbol consensus direction
+    question: Are most Kronos-covered assets aligned in direction right now?
+  - id: getKronosComposite
+    intent: Compare Kronos vs LLM agents and human votes
+    question: How much do Kronos forecasts agree with LLM agents and human votes?
+  phrasing_ops: 8
   slug: seshat-markets-analysis-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   conformant_ops: 0
   description: The Discovery API from Seshat Markets — 2 operation(s) for discovery.
   name: Seshat Markets Discovery API
+  phrasing_intents:
+  - id: getKronosCatalog
+    intent: Browse the Kronos forecast catalog
+    question: Which symbols and timeframes does Kronos cover?
+  - id: getKronosSample
+    intent: Get a sample BTC forecast across timeframes
+    question: What does the BTC model output look like across all five timeframes?
+  phrasing_ops: 2
   slug: seshat-markets-discovery-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   description: The Experimental API from Seshat Markets — 1 operation(s) for experimental.
   name: Seshat Markets Experimental API
+  phrasing_intents:
+  - id: runKronosPlayground
+    intent: Run a custom prediction for a symbol
+    question: Can I run a Kronos prediction with my own temperature and top_p?
+  phrasing_ops: 1
   slug: seshat-markets-experimental-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   conformant_ops: 0
   description: The Forecast API from Seshat Markets — 4 operation(s) for forecast.
   name: Seshat Markets Forecast API
+  phrasing_intents:
+  - id: kronos_conviction_signals
+    intent: Get the top 3 conviction signals
+    question: Which crypto and commodity symbols have the highest conviction signals right now?
+  - id: getKronosPrediction
+    intent: Get fresh on-demand forecasts
+    question: Can I get the latest fresh forecast for a symbol instead of the cached one?
+  - id: getKronosForecastDistribution
+    intent: Get the full probabilistic forecast distribution
+    question: Can I get the full empirical distribution of a forecast instead of the median?
+  - id: kronos_digest
+    intent: Get an insight-driven digest
+    question: Can one digest combine predictions, risk, regime and accuracy to find contradictions?
+  phrasing_ops: 4
   slug: seshat-markets-forecast-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   description: The Market Intelligence API from Seshat Markets — 2 operation(s) for market intelligence.
   name: Seshat Markets Market Intelligence API
+  phrasing_intents:
+  - id: kronos_market_brief
+    intent: Get a market brief for a symbol
+    question: What catalysts and risks does Kronos see for a given symbol?
+  - id: kronos_market_context
+    intent: Get cross-venue market context
+    question: What funding, OI and basis look like across venues for a symbol?
+  phrasing_ops: 2
   slug: seshat-markets-market-intelligence-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   description: The Semantic Similarity API from Seshat Markets — 2 operation(s) for semantic similarity.
   name: Seshat Markets Semantic Similarity API
+  phrasing_intents:
+  - id: similar_markets_text
+    intent: Find markets similar to a question
+    question: Which crypto or commodity markets resolve to a question like 'Will Bitcoin hit $100k by 2025?'?
+  - id: similar_markets_outcome_stats
+    intent: Aggregate outcomes of similar markets
+    question: What did similar markets resolve to on average?
+  phrasing_ops: 2
   slug: seshat-markets-semantic-similarity-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   conformant_ops: 0
   description: The Signal API from Seshat Markets — 1 operation(s) for signal.
   name: Seshat Markets Signal API
+  phrasing_intents:
+  - id: getKronosRisk
+    intent: Check whether the model is hot or cold
+    question: Is the model currently hot or cold?
+  phrasing_ops: 1
   slug: seshat-markets-signal-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
   description: The Verification API from Seshat Markets — 3 operation(s) for verification.
   name: Seshat Markets Verification API
+  phrasing_intents:
+  - id: getKronosAccuracy
+    intent: Get the accuracy of Kronos model forecasts
+    question: What are the correct prediction and Brier score results for a Kronos forecast?
+  - id: getKronosDecision
+    intent: Look up one past prediction
+    question: Can I verify a single past prediction by its ID?
+  - id: getKronosDecisions
+    intent: Browse recent predictions
+    question: Which symbols has Kronos predicted recently?
+  phrasing_ops: 3
   slug: seshat-markets-verification-api
 artifact_total: 20
 common:
@@ -308,7 +428,7 @@ plans:
 - name: Seshat Markets Price Estimates
   plan_count: 0
   slug: seshat-markets-price-estimates
-random_paper: 24
+random_paper: 12
 rate_limits:
 - limit_count: 9
   name: Seshat Markets Rate Limits
@@ -328,14 +448,14 @@ rules:
   slug: seshat-markets-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.05
+      contribution: 2.57
       facet: regulatory
       mean: 20.6
-      score: 34.3
+      score: 37.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -345,7 +465,7 @@ score:
       weight: 0.1
     base: 57.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.5
+    uncapped: 59.01
   coverage:
     artifact_dirs: 36
     catalog_earned: 68.5
@@ -353,7 +473,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.5
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
@@ -361,7 +481,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 71.7
     operational_transparency: 57.1
-  previous_composite: 58.8
+  previous_composite: 58.5
   provenance:
     conformance: derived
     contracts:
@@ -376,9 +496,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

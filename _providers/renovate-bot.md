@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: The open source Renovate CLI is a Node.js application distributed via npm and as Docker images on Docker Hub and GitHub Container Registry. It can be run locally, in CI, or as a long-lived self-hosted
@@ -112,11 +116,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/renovatebot
 - group: docs
-  title: ''
+  title: Renovate GitHub App
   type: Documentation
   url: https://github.com/apps/renovate
 - group: start
-  title: ''
+  title: Mend Developer Portal
   type: Signup
   url: https://developer.mend.io/
 - group: operate
@@ -140,103 +144,103 @@ common:
   type: Support
   url: https://docs.renovatebot.com/getting-help/
 - group: commercial
-  title: ''
+  title: AGPL-3.0-only
   type: License
   url: https://github.com/renovatebot/renovate/blob/main/license
 - group: build
-  title: ''
+  title: npm renovate
   type: Package
   url: https://www.npmjs.com/package/renovate
 - group: build
-  title: ''
+  title: Docker Hub renovate/renovate
   type: Package
   url: https://hub.docker.com/r/renovate/renovate
 - group: build
-  title: ''
+  title: GHCR ghcr.io/renovatebot/renovate
   type: Package
   url: https://github.com/renovatebot/renovate/pkgs/container/renovate
 - group: build
-  title: ''
+  title: Renovate GitHub Action
   type: Tools
   url: https://github.com/renovatebot/github-action
 - group: build
-  title: ''
+  title: Renovate pre-commit hooks
   type: Tools
   url: https://github.com/renovatebot/pre-commit-hooks
 - group: build
-  title: ''
+  title: Renovate Node.js library (lib/)
   type: SDKs
   url: https://github.com/renovatebot/renovate/tree/main/lib
 - group: build
-  title: ''
+  title: Renovate org docs
   type: CodeExamples
   url: https://github.com/renovatebot/.github
 - group: docs
-  title: ''
+  title: Self-hosted configuration
   type: Documentation
   url: https://docs.renovatebot.com/self-hosted-configuration/
 - group: docs
-  title: ''
+  title: Self-hosted experimental options
   type: Documentation
   url: https://docs.renovatebot.com/self-hosted-experimental/
 - group: docs
-  title: ''
+  title: Configuration options
   type: Documentation
   url: https://docs.renovatebot.com/configuration-options/
 - group: docs
-  title: ''
+  title: Configuration templates
   type: Documentation
   url: https://docs.renovatebot.com/configuration-templates/
 - group: docs
-  title: ''
+  title: Shareable config presets
   type: Documentation
   url: https://docs.renovatebot.com/config-presets/
 - group: docs
-  title: ''
+  title: Dependency Dashboard
   type: Documentation
   url: https://docs.renovatebot.com/key-concepts/dependency-dashboard/
 - group: docs
-  title: ''
+  title: Automerge
   type: Documentation
   url: https://docs.renovatebot.com/key-concepts/automerge/
 - group: docs
-  title: ''
+  title: Package Manager Modules
   type: Documentation
   url: https://docs.renovatebot.com/modules/manager/
 - group: docs
-  title: ''
+  title: Datasource Modules
   type: Documentation
   url: https://docs.renovatebot.com/modules/datasource/
 - group: docs
-  title: ''
+  title: Versioning Modules
   type: Documentation
   url: https://docs.renovatebot.com/modules/versioning/
 - group: docs
-  title: ''
+  title: Platform Modules
   type: Documentation
   url: https://docs.renovatebot.com/modules/platform/
 - group: docs
-  title: ''
+  title: Custom (regex) Manager
   type: Documentation
   url: https://docs.renovatebot.com/modules/manager/regex/
 - group: docs
-  title: ''
+  title: Merge Confidence
   type: Documentation
   url: https://docs.renovatebot.com/merge-confidence/
 - group: docs
-  title: ''
+  title: Troubleshooting
   type: Documentation
   url: https://docs.renovatebot.com/troubleshooting/
 - group: docs
-  title: ''
+  title: Security and permissions
   type: Documentation
   url: https://docs.renovatebot.com/security-and-permissions/
 - group: docs
-  title: ''
+  title: Private packages
   type: Documentation
   url: https://docs.renovatebot.com/getting-started/private-packages/
 - group: docs
-  title: ''
+  title: Mend-hosted Renovate
   type: Documentation
   url: https://docs.renovatebot.com/mend-hosted/overview/
 - group: commercial
@@ -264,7 +268,7 @@ common:
   type: Twitter
   url: https://twitter.com/mend_io
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://docs.renovatebot.com/mend-hosted/overview/
 created: '2026-05-25T00:00:00.000Z'
@@ -304,21 +308,21 @@ overview: 'Renovate is listed with 6 APIs on the [APIs.io](https://apis.io/) net
 
 
   Renovate''s developer surface includes developer portal, documentation, getting-started guide, signup flow, changelog, support, tooling, and 43 more developer resources.'
-random_paper: 6
+random_paper: 38
 score:
   band: thin
-  composite: 27.3
+  composite: 27.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: -0.31
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 13.0
       weight: 0.15
     base: 27.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.27
+    uncapped: 27.17
   coverage:
     artifact_dirs: 6
     catalog_earned: 40.4
@@ -326,7 +330,7 @@ score:
     catalog_gap: 74.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.1
   facets:
     access_clarity: 27.7
     contract_governance: 0.0
@@ -334,16 +338,16 @@ score:
     developer_ergonomics: 39.5
     discoverability: 62.5
     operational_transparency: 28.6
-  previous_composite: 27.5
+  previous_composite: 27.3
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

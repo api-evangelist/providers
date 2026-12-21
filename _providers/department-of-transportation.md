@@ -29,25 +29,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-12-12'
+  score: 23.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -174,7 +178,124 @@ apis:
   description: Vehicle search and list endpoints
   name: Department of Transportation Vehicles API
   slug: department-of-transportation-vehicles-api
-artifact_total: 77
+- description: The Federal Aviation Administration's open data catalog, running CKAN 2.11.4 and exposing the full CKAN Action API v3 anonymously at /api/3/action/. package_list, package_search, package_show, organiz
+  name: FAA Data Catalog (CKAN Action API v3)
+  slug: faa-data-catalog-ckan-api
+- description: 'The departmental open data platform, served from both data.transportation.gov and datahub.transportation.gov on Socrata SODA 2.1. For travel and aviation this is where the DOT Office of the Assistant '
+  name: DOT Data Hub Open Data API
+  slug: dot-data-hub-soda-api
+- description: The Bureau of Transportation Statistics open data platform on Socrata SODA 2.1, and the authoritative record of US commercial aviation activity. Aviation holdings verified live include T-100 segment s
+  name: Bureau of Transportation Statistics Open Data API
+  slug: bts-open-data-soda-api
+- description: The National Highway Traffic Safety Administration's Vehicle Product Information Catalog and VIN decoder, and the most widely consumed API in the department. Decodes any US-market VIN into make, model
+  name: NHTSA vPIC (Vehicle Product Information Catalog) API
+  slug: nhtsa-vpic-api
+- description: The Federal Railroad Administration's rail safety web services, and the only SOAP surface in the department. Two WSDL 1.1 contracts were retrieved live and harvested verbatim on 2026-07-28. The Master
+  name: FRA Safety Data Web Services
+  slug: fra-safety-data-api
+- baseURL: https://external.apic4e.faa.gov
+  baseurl_source: contract
+  description: The AirCarrierApi API from U.S. Department of Transportation — 4 operation(s) for aircarrierapi.
+  name: U.S. Department of Transportation Air Carrier API
+  slug: us-dot-aircarrierapi-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The Axhsubmitdiscrepancies API from U.S. Department of Transportation — 1 operation(s) for axhsubmitdiscrepancies.
+  name: U.S. Department of Transportation Axhsubmitdiscrepancies API
+  slug: us-dot-axhsubmitdiscrepancies-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The Coded Instrument Flight Procedures (CIFP) API from U.S. Department of Transportation — 2 operation(s) for coded instrument flight procedures (cifp).
+  name: U.S. Department of Transportation Coded Instrument Flight Procedures (CIFP) API
+  slug: us-dot-coded-instrument-flight-procedures-cifp-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The Daily Digital Obstacle File (DDOF) API from U.S. Department of Transportation — 2 operation(s) for daily digital obstacle file (ddof).
+  name: U.S. Department of Transportation Daily Digital Obstacle File (DDOF) API
+  slug: us-dot-daily-digital-obstacle-file-ddof-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The Digital Enroute Charts US (DDECUS) API from U.S. Department of Transportation — 2 operation(s) for digital enroute charts us (ddecus).
+  name: U.S. Department of Transportation Digital Enroute Charts US (DDECUS) API
+  slug: us-dot-digital-enroute-charts-us-ddecus-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The Digital Enroute Supplement (DERS) API from U.S. Department of Transportation — 2 operation(s) for digital enroute supplement (ders).
+  name: U.S. Department of Transportation Digital Enroute Supplement (DERS) API
+  slug: us-dot-digital-enroute-supplement-ders-api
+- baseURL: https://external.apic4e.faa.gov
+  baseurl_source: contract
+  description: The FAA Airport Status Service API from U.S. Department of Transportation — 2 operation(s) for faa airport status service.
+  name: U.S. Department of Transportation FAA Airport Status Service API
+  slug: us-dot-faa-airport-status-service-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The Grand Canyon VFR Chart API from U.S. Department of Transportation — 2 operation(s) for grand canyon vfr chart.
+  name: U.S. Department of Transportation Grand Canyon VFR Chart API
+  slug: us-dot-grand-canyon-vfr-chart-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The Gulf of Mexico IFR Enroute Chart API from U.S. Department of Transportation — 2 operation(s) for gulf of mexico ifr enroute chart.
+  name: U.S. Department of Transportation Gulf of Mexico IFR Enroute Chart API
+  slug: us-dot-gulf-of-mexico-ifr-enroute-chart-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The IFR Enroute Charts API from U.S. Department of Transportation — 2 operation(s) for ifr enroute charts.
+  name: U.S. Department of Transportation IFR Enroute Charts API
+  slug: us-dot-ifr-enroute-charts-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The IFR Planning Charts API from U.S. Department of Transportation — 2 operation(s) for ifr planning charts.
+  name: U.S. Department of Transportation IFR Planning Charts API
+  slug: us-dot-ifr-planning-charts-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The NASR 28 Day Subscription API from U.S. Department of Transportation — 2 operation(s) for nasr 28 day subscription.
+  name: U.S. Department of Transportation NASR 28 Day Subscription API
+  slug: us-dot-nasr-28-day-subscription-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The Oceanic Route Charts API from U.S. Department of Transportation — 2 operation(s) for oceanic route charts.
+  name: U.S. Department of Transportation Oceanic Route Charts API
+  slug: us-dot-oceanic-route-charts-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The Sectional Charts API from U.S. Department of Transportation — 2 operation(s) for sectional charts.
+  name: U.S. Department of Transportation Sectional Charts API
+  slug: us-dot-sectional-charts-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The Supplement Chart API from U.S. Department of Transportation — 2 operation(s) for supplement chart .
+  name: U.S. Department of Transportation Supplement Chart API
+  slug: us-dot-supplement-chart-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The Terminal Area Charts API from U.S. Department of Transportation — 2 operation(s) for terminal area charts.
+  name: U.S. Department of Transportation Terminal Area Charts API
+  slug: us-dot-terminal-area-charts-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The US Terminal Procedures Publication (TPP) API from U.S. Department of Transportation — 2 operation(s) for us terminal procedures publication (tpp).
+  name: U.S. Department of Transportation US Terminal Procedures Publication (TPP) API
+  slug: us-dot-us-terminal-procedures-publication-tpp-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The US VFR Wall Planning Chart API from U.S. Department of Transportation — 2 operation(s) for us vfr wall planning chart.
+  name: U.S. Department of Transportation US VFR Wall Planning Chart API
+  slug: us-dot-us-vfr-wall-planning-chart-api
+- baseURL: https://external-api.faa.gov/apra
+  baseurl_source: declared
+  description: The VFR Helicopter Route Chart API from U.S. Department of Transportation — 4 operation(s) for vfr helicopter route chart.
+  name: U.S. Department of Transportation VFR Helicopter Route Chart API
+  slug: us-dot-vfr-helicopter-route-chart-api
+- description: 'The U.S. Department of Transportation Open Data Portal provides access to transportation datasets published by DOT agencies including FMCSA, NHTSA, FTA, BTS, FAA, PHMSA, and more. The portal supports '
+  name: DOT Open Data Portal
+  slug: dot-data-portal
+artifact_total: 110
+asyncapis:
+- description: DERIVED, NOT PUBLISHED BY USDOT. The U.S. Department of Transportation publishes no AsyncAPI document. This document is a faithful derivation of the Kafka topic catalog the USDOT ITS Joint Program Off
+  name: USDOT ITS JPO Operational Data Environment (ODE) — Kafka event surface
+  slug: us-dot-its-jpo-ode-asyncapi
 collections:
 - collection_type: open
   name: FAA Airport Status API
@@ -313,7 +434,7 @@ common:
   url: finops/department-of-transportation-finops.yml
 - group: other
   href: https://artifacts.apis.io/department-of-transportation/capabilities/department-of-transportation-capability-edges.yml
-  title: ''
+  title: Department of Transportation Business Capability Map
   type: CapabilityMap
   url: capabilities/department-of-transportation-capability-edges.yml
 - group: agent
@@ -347,6 +468,38 @@ common:
   title: ''
   type: Website
   url: https://www.transportation.gov/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.transportation.gov/developer
+- group: start
+  title: ''
+  type: Portal
+  url: https://api.faa.gov/s/
+- group: start
+  title: ''
+  type: Portal
+  url: https://data.transportation.gov/
+- group: start
+  title: ''
+  type: Portal
+  url: https://data.bts.gov/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://api.faa.gov/s/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://dev.socrata.com/docs/queries/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.transportation.gov/blog
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/usdot-jpo-ode
 created: '2024-12-03'
 description: The United States Department of Transportation (DOT) is a federal agency responsible for ensuring a fast, safe, efficient, accessible and convenient transportation system that meets our national interests and enhances the quality of life of the American people. It oversees multiple administrations—including the National Highway Traffic Safety Administration (NHTSA), Federal Motor Carrier Safety Administration (FMCSA), Federal Aviation Administration (FAA), Federal Railroad Administration (FRA), Federal Transit Administration (FTA), Maritime Administration (MARAD), Pipeline and Hazardous Materials Safety Administration (PHMSA), and the Bureau of Transportation Statistics (BTS)—which together provide a broad suite of public APIs delivering data on vehicle safety, carrier compliance, aviation operations, rail incidents, transit performance, maritime logistics, pipeline safety, and transportation statistics.
 examples:
@@ -423,6 +576,24 @@ json_schemas:
 - name: NHTSA Vehicle Recall
   property_count: 12
   slug: recall
+- name: AirportStatus
+  property_count: 10
+  slug: us-dot-airport-status
+- name: Delays
+  property_count: 4
+  slug: us-dot-delays
+- name: pilotData_example
+  property_count: 0
+  slug: us-dot-pilot-data-example
+- name: pilotDataSearch_example
+  property_count: 0
+  slug: us-dot-pilot-data-search-example
+- name: pilotDataSearchResponse_example
+  property_count: 0
+  slug: us-dot-pilot-data-search-response-example
+- name: trackingData_example
+  property_count: 0
+  slug: us-dot-tracking-data-example
 - name: Vehicle (NHTSA vPIC)
   property_count: 21
   slug: vehicle
@@ -440,18 +611,18 @@ modified: '2026-05-19'
 name: Department of Transportation
 nav: Providers
 network: true
-overview: 'Department of Transportation publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Airport Status API, Authority API, Carriers API, and 22 more. Tagged areas include Federal Government, Transportation, Vehicles, Aviation, and Motor Carriers.
+overview: 'Department of Transportation publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Airport Status API, Authority API, Carriers API, and 47 more. Tagged areas include Federal Government, Transportation, Vehicles, Aviation, and Motor Carriers.
 
 
-  The Department of Transportation catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
+  The Department of Transportation catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Department of Transportation''s developer surface includes authentication, developer portal, documentation, and 21 more developer resources.'
+  Department of Transportation''s developer surface includes authentication, developer portal, documentation, API reference, engineering blog, and 27 more developer resources.'
 plans:
 - name: Department of Transportation Plans Pricing
   plan_count: 1
   slug: department-of-transportation-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Department of Transportation Rate Limits
@@ -492,15 +663,15 @@ rules:
     warn: 0
   slug: dot-rules
 score:
-  band: thin
-  composite: 32.4
+  band: developing
+  composite: 43.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 0.58
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 17.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -508,24 +679,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.44
+    base: 43.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.36
+    uncapped: 43.28
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 68.8
     catalog_earned_first_party: 0.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 10.9
   facets:
-    access_clarity: 10.6
+    access_clarity: 19.1
     contract_governance: 22.0
-    contract_quality: 66.1
-    developer_ergonomics: 24.9
-    discoverability: 62.5
-    operational_transparency: 7.1
+    contract_quality: 68.2
+    developer_ergonomics: 45.8
+    discoverability: 73.2
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -537,15 +708,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.6
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 61.9
+      callable: 77.5
       derived: 0
-      marker_coverage: 33.3
-      total: 21
+      marker_coverage: 17.5
+      total: 40
     mcp: derived
     skills: unknown
   regulatory:
@@ -553,10 +724,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -569,11 +740,13 @@ security:
 - kind: domain-security
   name: Department of Transportation Domain Security
   slug: department-of-transportation-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
-skill_count: 1
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 2
 skills:
 - name: department-of-transportation-vin-decode
   slug: department-of-transportation-vin-decode
+- name: query-bts-and-dot-open-data-with-soql
+  slug: us-dot-query-bts-aviation-statistics
 slug: department-of-transportation
 tags:
 - Federal Government
@@ -581,5 +754,18 @@ tags:
 - Vehicles
 - Aviation
 - Motor Carriers
+- Travel
+- United States
+- Airlines
+- Airports
+- Government
+- Regulator
+- Aviation Consumer Protection
+- Open Data
+- Safety
+- Statistics
+- Automotive
+- Rail
+- Real-Time
 website: https://www.transportation.gov/
 ---

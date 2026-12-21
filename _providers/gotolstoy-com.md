@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-12-12'
+  score: 42.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -62,32 +66,114 @@ apis:
   baseurl_source: declared
   description: AI tool invocations (LLM, image, audio)
   name: gotolstoy-com AI Tools API
+  phrasing_intents:
+  - id: ai-tools_textToImage
+    intent: Generate an image from a text prompt
+    question: How do I turn a text prompt into a picture with Flux 2 or Nano Banana?
+  - id: ai-tools_editImage
+    intent: Edit an existing image with a text prompt
+    question: Can I change part of an existing image by describing what to add or remove?
+  - id: ai-tools_animateImage
+    intent: Animate a still image into a video
+    question: How do I make a still photo move and become a short video?
+  - id: ai-tools_textToVideo
+    intent: Generate a video from a text prompt
+    question: Can I generate a full video from a written description?
+  - id: ai-tools_multiImage2Video
+    intent: Create a video from several images
+    question: How do I turn a sequence of still images into a video?
+  - id: ai-tools_upscaleImage
+    intent: Upscale an image's resolution
+    question: How do I make a blurry image clearer by increasing its resolution?
+  - id: ai-tools_editCameraAngle
+    intent: Rotate or tilt the camera angle of an image
+    question: Can I make a photo look like it was shot from a different camera angle?
+  - id: ai-tools_analyzeMedia
+    intent: Analyze media with AI
+    question: Can I get an AI analysis of a video or a set of media files?
+  phrasing_ops: 21
   slug: gotolstoy-com-ai-tools-api
 - baseURL: https://api.gotolstoy.com
   baseurl_source: declared
   description: 'Product catalog: search, media, Shopify collections'
   name: gotolstoy-com Products API
+  phrasing_intents:
+  - id: products_getProduct
+    intent: Get a product by external ID
+    question: How do I look up a product in my store by its external ID?
+  - id: products_getProductMedia
+    intent: Get media for a product
+    question: Where do I get the images and videos for a product?
+  - id: products_searchProductsCursor
+    intent: Search products with cursor pagination
+    question: How do I search products in my store with cursor pagination?
+  - id: products_getProductsCount
+    intent: Count products in a store
+    question: How many products are in my store?
+  - id: products_getProductCategoryBucketCounts
+    intent: Count products per category
+    question: How many products fall into each category of my store?
+  - id: products_getCollections
+    intent: List Shopify collections
+    question: Which Shopify collections exist in my store?
+  - id: products_getProductCollections
+    intent: List collections a product belongs to
+    question: Which collections is a given product in?
+  - id: products_getCollectionProducts
+    intent: List products in a Shopify collection
+    question: How do I pull all the products from a Shopify collection into my agent?
+  phrasing_ops: 8
   slug: gotolstoy-com-products-api
 - baseURL: https://api.gotolstoy.com
   baseurl_source: declared
   description: Stores connected to the authenticated workspace
   name: gotolstoy-com Stores API
+  phrasing_intents:
+  - id: stores_listStores
+    intent: List stores and app URLs
+    question: Which stores and app URLs can my API key access?
+  phrasing_ops: 1
   slug: gotolstoy-com-stores-api
 - baseURL: https://api.gotolstoy.com
   baseurl_source: declared
   description: Studio-generated asset management
   name: gotolstoy-com Studio API
+  phrasing_intents:
+  - id: studio_getDraftStudioAssetCountsByProductIds
+    intent: Count draft assets for products
+    question: How many draft studio assets exist for a set of product IDs?
+  - id: studio_getStudioAssetComments
+    intent: List team comments on a studio image
+    question: What comments have my team left on a studio image?
+  - id: studio_createStudioAssetComment
+    intent: Comment or reply on a studio image
+    question: How do I leave a comment on a studio image?
+  phrasing_ops: 3
   slug: gotolstoy-com-studio-api
 - baseURL: https://api.gotolstoy.com
   baseurl_source: declared
   description: VOD asset search and mutations
   name: gotolstoy-com Video API
+  phrasing_intents:
+  - id: video_searchVodByIds
+    intent: Get VOD assets by ID
+    question: Can I fetch several VOD assets by their IDs in one call?
+  - id: video_searchVodAssetsByProductId
+    intent: List VOD assets for a product
+    question: Which videos are available for a product?
+  - id: video_getVodLabels
+    intent: List playlists in the video library
+    question: What playlists are in my video library?
+  - id: video_listViews
+    intent: List saved dynamic playlists
+    question: What dynamic playlists have I saved?
+  phrasing_ops: 4
   slug: gotolstoy-com-video-api
 artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/gotolstoy-com/capabilities/gotolstoy-com-capability-edges.yml
-  title: ''
+  title: gotolstoy-com Business Capability Map
   type: CapabilityMap
   url: capabilities/gotolstoy-com-capability-edges.yml
 - group: agent
@@ -273,19 +359,19 @@ common:
   type: DataLicense
   url: data-license/gotolstoy-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gotolstoy/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gotolstoy/mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gotolstoy/claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gotolstoy/my-closet-plugin
 created: '2026-10-29'
@@ -319,7 +405,7 @@ plans:
 - name: gotolstoy-com Plans Pricing
   plan_count: 4
   slug: gotolstoy-com-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: gotolstoy-com Rate Limits
@@ -339,14 +425,14 @@ rules:
   slug: gotolstoy-com-rules
 score:
   band: strong
-  composite: 55.7
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.06
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 28.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -356,7 +442,7 @@ score:
       weight: 0.1
     base: 54.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.67
+    uncapped: 55.76
   coverage:
     artifact_dirs: 44
     catalog_earned: 57.8
@@ -364,7 +450,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -378,7 +464,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.0
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,9 +480,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

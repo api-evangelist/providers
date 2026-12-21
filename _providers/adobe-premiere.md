@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-12-12'
+  score: 36.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -227,7 +231,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/adobe-premiere/capabilities/adobe-premiere-capability-edges.yml
-  title: ''
+  title: Adobe Premiere Pro Business Capability Map
   type: CapabilityMap
   url: capabilities/adobe-premiere-capability-edges.yml
 - group: commercial
@@ -270,37 +274,37 @@ common:
   url: https://www.postman.com/kinlaneapi/adobe-premiere-pro/overview
 - group: design
   href: https://artifacts.apis.io/adobe-premiere/arazzo/adobe-premiere-add-element-to-library-workflow.yml
-  title: ''
+  title: Adobe Premiere Add Element to Creative Cloud Library
   type: Arazzo
   url: arazzo/adobe-premiere-add-element-to-library-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-premiere/arazzo/adobe-premiere-catalog-library-elements-workflow.yml
-  title: ''
+  title: Adobe Premiere Catalog Creative Cloud Library Elements
   type: Arazzo
   url: arazzo/adobe-premiere-catalog-library-elements-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-premiere/arazzo/adobe-premiere-fetch-element-representation-workflow.yml
-  title: ''
+  title: Adobe Premiere Fetch Library Element Representation
   type: Arazzo
   url: arazzo/adobe-premiere-fetch-element-representation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-premiere/arazzo/adobe-premiere-find-or-create-library-workflow.yml
-  title: ''
+  title: Adobe Premiere Find or Create Creative Cloud Library
   type: Arazzo
   url: arazzo/adobe-premiere-find-or-create-library-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-premiere/arazzo/adobe-premiere-provision-library-workflow.yml
-  title: ''
+  title: Adobe Premiere Provision Creative Cloud Library
   type: Arazzo
   url: arazzo/adobe-premiere-provision-library-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-premiere/arazzo/adobe-premiere-purge-library-workflow.yml
-  title: ''
+  title: Adobe Premiere Purge Creative Cloud Library
   type: Arazzo
   url: arazzo/adobe-premiere-purge-library-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-premiere/arazzo/adobe-premiere-rename-and-verify-library-workflow.yml
-  title: ''
+  title: Adobe Premiere Rename and Verify Creative Cloud Library
   type: Arazzo
   url: arazzo/adobe-premiere-rename-and-verify-library-workflow.yml
 - group: company
@@ -716,9 +720,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.54
+    base: 55.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.6
+    uncapped: 58.65
   coverage:
     artifact_dirs: 40
     catalog_earned: 66.0
@@ -730,7 +734,7 @@ score:
   facets:
     access_clarity: 17.0
     contract_governance: 45.5
-    contract_quality: 69.0
+    contract_quality: 69.2
     developer_ergonomics: 72.7
     discoverability: 83.9
     operational_transparency: 50.0
@@ -762,8 +766,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -777,7 +781,7 @@ security:
 - kind: domain-security
   name: Adobe Premiere Pro Domain Security
   slug: adobe-premiere-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Adobe Premiere Pro Vulnerability Disclosure
   slug: adobe-premiere-vulnerability-disclosure

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The Gamelocker backend (gamelocker.unruly-studios.com) is a self-hosted GitLab instance that stores each learner''s coding "profiles" and game files as GitLab projects and repository files. It exposes '
@@ -159,26 +163,26 @@ overview: 'Unruly Studios is listed with 1 API on the [APIs.io](https://apis.io/
 
 
   Unruly Studios'' developer surface includes signup flow, pricing, engineering blog, support, authentication, and 16 more developer resources.'
-random_paper: 27
+random_paper: 31
 scopes:
 - name: Unruly Studios Scopes
   scope_count: 9
   slug: unruly-studios-scopes
   summary_line: 9 scopes
 score:
-  band: thin
-  composite: 26.4
+  band: emerging
+  composite: 26.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.77
+      contribution: 0.74
       facet: regulatory
       mean: 18.4
-      score: 23.5
+      score: 23.3
       weight: 0.15
     base: 25.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.36
+    uncapped: 26.33
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -194,7 +198,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 26.5
+  previous_composite: 26.4
   provenance:
     mcp: derived
   regulatory:
@@ -202,9 +206,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

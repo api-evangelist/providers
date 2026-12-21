@@ -4,6 +4,6 @@ layout: provider
 name: dexterenergyservices
 nav: Providers
 network: true
-random_paper: 14
+random_paper: 10
 slug: dexterenergyservices
 ---

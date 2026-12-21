@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The SOPS decrypt Go package provides programmatic access to SOPS-encrypted files from Go applications. It supports decryption of YAML, JSON, ENV, INI, and binary formats using configured key managemen
@@ -185,7 +189,7 @@ plans:
 - name: SOPS Plans Pricing
   plan_count: 3
   slug: sops-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: SOPS Rate Limits
@@ -208,10 +212,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     - against: base
       contribution: 4.62
@@ -220,7 +224,7 @@ score:
       weight: 0.1
     base: 18.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.76
+    uncapped: 22.84
   coverage:
     artifact_dirs: 16
     catalog_earned: 54.3
@@ -246,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -27,34 +27,38 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
   href: https://artifacts.apis.io/leal-therapeutics/hosts/leal-therapeutics-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/leal-therapeutics-hosts.yml
 - group: other
   href: https://artifacts.apis.io/leal-therapeutics/vendors/leal-therapeutics-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/leal-therapeutics-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/leal-therapeutics/security/leal-therapeutics-domain-security.yml
@@ -64,7 +68,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://lealtx.com
 coverage:
   checked: '2026-12-05'
   detail: Leal Therapeutics is a biotech company with no public developer API.
@@ -74,41 +78,42 @@ coverage:
   reason: not-a-software-company
   state: none
 created: '2026-12-05'
-description: 'Leal Therapeutics is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Leal Therapeutics is a biotechnology company focused on developing innovative gene therapies and precision medicines. Founded with the mission to address unmet medical needs, the company leverages advanced molecular biology platforms to discover and develop treatments for rare genetic disorders. Leal Therapeutics collaborates with academic institutions and industry partners to advance its pipeline through preclinical and clinical stages, aiming to bring transformative therapies to patients worldwide. The organization emphasizes scientific rigor, regulatory compliance, and patient-centric approaches in its research and development efforts.
 layout: provider
 modified: '2026-12-05'
 name: Leal Therapeutics
 nav: Providers
 network: true
-overview: Leal Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 20
+overview: Leal Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Gene Therapy, Precision Medicine, and Rare Disease.
+random_paper: 36
 score:
   band: minimal
-  composite: 0.4
+  composite: 2.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
-    base: 2.68
+    base: 4.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 2.53
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 2.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 44.6
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -116,8 +121,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
+  previous_composite: 0.4
   provenance:
     mcp: unknown
   regulatory:
@@ -125,9 +129,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -137,9 +142,13 @@ security:
 - kind: domain-security
   name: Leal Therapeutics Domain Security
   slug: leal-therapeutics-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: leal-therapeutics
 tags:
 - Company
-website: https://www.nasdaqprivatemarket.com/
+- Biotechnology
+- Gene Therapy
+- Precision Medicine
+- Rare Disease
+website: https://lealtx.com
 ---

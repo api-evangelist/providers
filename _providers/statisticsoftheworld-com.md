@@ -1,16 +1,16 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
-  public: false
+  confidence: high
+  label: Freemium
+  onboarding: self-serve
+  pricing: freemium
+  public: true
   source:
-  - plans
-  - authentication
-  - security
+  - https://statisticsoftheworld.com/pricing
+  - https://statisticsoftheworld.com/llms.txt
+  - https://statisticsoftheworld.com/api/openapi.json
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: hosted
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-12-12'
+  score: 36.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,7 +56,7 @@ agentic_access:
   operation_count: 35
   slug: statisticsoftheworld-com-agentic-access
   summary_line: 35 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://statisticsoftheworld.com
   baseurl_source: declared
@@ -129,9 +133,9 @@ apis:
   description: The Indicators API from Statistics of the World — 2 operation(s) for indicators.
   name: Statistics of the World Indicators API
   slug: statisticsoftheworld-com-indicators-api
-- baseURL: https://statisticsoftheworld.com
+- baseURL: https://statisticsoftheworld.com/api/mcp
   baseurl_source: declared
-  description: The Mcp API from Statistics of the World — 1 operation(s) for mcp.
+  description: 'Remote read-only MCP server (streamable HTTP, JSON-RPC 2.0) exposing Statistics of the World country, indicator, series, ranking, history, source-comparison, company, market and release-calendar data '
   name: Statistics of the World MCP API
   slug: statisticsoftheworld-com-mcp-api
 - baseURL: https://statisticsoftheworld.com
@@ -179,11 +183,31 @@ apis:
   description: The On Chain API from Statistics of the World — 6 operation(s) for on chain.
   name: Statistics of the World On Chain API
   slug: statisticsoftheworld-com-on-chain-api
-artifact_total: 37
+artifact_total: 39
 common:
+- group: operate
+  href: https://artifacts.apis.io/statisticsoftheworld-com/rate-limits/statisticsoftheworld-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/statisticsoftheworld-com-rate-limits.yml
+- group: build
+  href: https://artifacts.apis.io/statisticsoftheworld-com/mcp/statisticsoftheworld-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/statisticsoftheworld-com-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/statisticsoftheworld-com/mcp/statisticsoftheworld-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/statisticsoftheworld-com-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/statisticsoftheworld-com/integrations/statisticsoftheworld-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/statisticsoftheworld-com-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/statisticsoftheworld-com/capabilities/statisticsoftheworld-com-capability-edges.yml
-  title: ''
+  title: Statistics of the World Business Capability Map
   type: CapabilityMap
   url: capabilities/statisticsoftheworld-com-capability-edges.yml
 - group: agent
@@ -289,7 +313,7 @@ common:
   type: TermsOfService
   url: https://statisticsoftheworld.com/terms
 created: '2026-11-25'
-description: Statistics of the World provides a comprehensive data platform offering global country and economic indicators sourced from IMF, World Bank, WHO and live market feeds. Users can explore over 200 countries, 335 indicators, and real‑time data on markets, rates, forecasts, and rankings. The service includes an API for bulk data download, client libraries, and a MCP server for programmatic access, supporting developers and analysts in building data‑driven applications.
+description: Statistics of the World (SOTW) is a freemium global statistics platform covering country and economic indicators from the IMF, World Bank, WHO, OECD, BIS, EIA, ILO, Eurostat and national statistics offices, plus a registry of source time series, rankings, history, forecast revisions, release calendars and market and on-chain data. It publishes a public REST API described by an OpenAPI 3.1 contract at /api/openapi.json, usable anonymously or with a free API key, and a remote read-only MCP server over streamable HTTP listed in the MCP registry as com.statisticsoftheworld/sotw, with paid Data Pro, API Pro and Company plans raising daily quotas.
 image: https://statisticsoftheworld.com/opengraph-image?86e52aa6ab5fc905
 json_schemas:
 - name: DerivativeSnapshot
@@ -316,64 +340,72 @@ jsonld:
   property_count: 111
   slug: statisticsoftheworld-com-context
 layout: provider
-modified: '2026-11-25'
+mcp_servers:
+- description: Remote MCP server at statisticsoftheworld.com; 18 tools listed.
+  name: Statistics of the World MCP server
+  slug: statistics-of-the-world-mcp-server
+modified: '2026-12-16'
 name: Statistics of the World
 nav: Providers
 network: true
-overview: 'Statistics of the World publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Calendar API, Companies API, Compare API, and 22 more. Tagged areas include Company, Data, Economics, Statistics, and Global.
+overview: 'Statistics of the World publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Calendar API, Companies API, Compare API, and 22 more. Tagged areas include Company, Data, Economics, Statistics, and Global.
 
 
   The Statistics of the World catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Statistics of the World''s developer surface includes authentication, API reference, documentation, engineering blog, pricing, and 18 more developer resources.'
+  Statistics of the World''s developer surface includes authentication, API reference, documentation, engineering blog, pricing, and 22 more developer resources.'
 plans:
 - name: Statistics of the World Plans Pricing
-  plan_count: 2
+  plan_count: 5
   slug: statisticsoftheworld-com-plans-pricing
-random_paper: 1
+random_paper: 29
+rate_limits:
+- limit_count: 4
+  name: Statistics of the World Rate Limits
+  slug: statisticsoftheworld-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: Statistics of the World API Rules
-  rule_count: 56
+  rule_count: 62
   severity_counts:
-    error: 43
+    error: 49
     hint: 0
     info: 4
     warn: 9
   slug: statisticsoftheworld-com-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 51.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
-    base: 44.01
+    base: 51.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.54
+    uncapped: 51.9
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 70.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    artifact_dirs: 25
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 7.4
   facets:
-    access_clarity: 42.6
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 72.2
+    contract_quality: 78.6
     developer_ergonomics: 36.5
-    discoverability: 75.0
-    operational_transparency: 0.0
+    discoverability: 76.7
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -385,26 +417,26 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.7
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 25
-    mcp: unknown
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

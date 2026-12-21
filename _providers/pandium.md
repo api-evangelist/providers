@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -217,7 +221,7 @@ common:
   url: finops/pandium-finops.yml
 - group: other
   href: https://artifacts.apis.io/pandium/capabilities/pandium-capability-edges.yml
-  title: ''
+  title: Pandium Business Capability Map
   type: CapabilityMap
   url: capabilities/pandium-capability-edges.yml
 - group: build
@@ -250,75 +254,75 @@ common:
   type: Authentication
   url: authentication/pandium-authentication.yml
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/pandium
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/pandium/
 - group: other
-  title: ''
+  title: Customer Stories | Powering Successful Integration Ecosystems
   type: Customers
   url: https://www.pandium.com/customer-stories
 - group: other
-  title: ''
+  title: eBooks | Guides on B2B Technology Partnerships & Integrations
   type: eBooks
   url: https://www.pandium.com/ebooks
 - group: company
-  title: ''
+  title: Blog | Insights on Integrations, Tech Partnerships & APIs
   type: Blog
   url: https://www.pandium.com/blog
 - group: operate
-  title: ''
+  title: Frequently Asked Questions | Get In-Depth Answers about Pandium
   type: FAQ
   url: https://www.pandium.com/faqs
 - group: other
-  title: ''
+  title: Between Product and Partnerships Podcast
   type: Podcast
   url: https://www.pandium.com/podcast
 - group: docs
-  title: ''
+  title: What is Pandium? | Pandium Docs
   type: Documentation
   url: https://docs.pandium.com/
 - group: other
-  title: ''
+  title: Key Terminology | Pandium Docs
   type: Glossary
   url: https://docs.pandium.com/getting-started/key-terminology
 - group: build
-  title: ''
+  title: Pandium CLI | Pandium Docs
   type: CLI
   url: https://docs.pandium.com/getting-started/pandium-integration-development-kit-idk/pandium-cli
 - group: other
-  title: ''
+  title: Product Updates | Stay Current with Pandium
   type: WhatsNew
   url: https://www.pandium.com/blog/product-updates
 - group: commercial
-  title: ''
+  title: Pricing | Transparent & Predictable Pricing for User-Facing Integrations
   type: Pricing
   url: https://www.pandium.com/pricing
 - group: operate
-  title: ''
+  title: Pandium Status
   type: StatusPage
   url: https://status.pandium.com/
 - group: company
-  title: ''
+  title: Partnerships | Quickly Build Integrations With Technology Partners
   type: Partners
   url: https://www.pandium.com/teams/partnerships
 - group: auth
-  title: ''
+  title: Security | Pandium
   type: Security
   url: https://www.pandium.com/security
 - group: company
-  title: ''
+  title: Pandium - The Only Code-First B2B SaaS Integration Platform (iPaaS)
   type: Website
   url: https://www.pandium.com/
 - group: commercial
-  title: ''
+  title: Terms and Conditions | Pandium
   type: TermsOfService
   url: https://www.pandium.com/terms-and-conditions
 - group: commercial
-  title: ''
+  title: Privacy Policy | Pandium
   type: PrivacyPolicy
   url: https://www.pandium.com/privacy-policy
 - group: agent
@@ -419,7 +423,7 @@ common:
   type: GettingStarted
   url: https://docs.pandium.com/getting-started/pandium-integration-tutorial
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pandium/product-manager-skills
 created: '2025-01-07'
@@ -668,7 +672,7 @@ plans:
 - name: Pandium Price Estimates
   plan_count: 0
   slug: pandium-price-estimates
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: Pandium Rate Limits
@@ -691,10 +695,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -704,7 +708,7 @@ score:
       weight: 0.1
     base: 62.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.46
+    uncapped: 64.5
   coverage:
     artifact_dirs: 45
     catalog_earned: 69.3
@@ -712,7 +716,7 @@ score:
     catalog_gap: 45.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 14.4
@@ -720,7 +724,7 @@ score:
     developer_ergonomics: 65.6
     discoverability: 73.2
     operational_transparency: 50.0
-  previous_composite: 64.3
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -736,9 +740,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

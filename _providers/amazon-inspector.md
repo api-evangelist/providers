@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 6
@@ -577,7 +581,7 @@ apis:
     question: How do I turn on auto-enable for Inspector scanning across my organization?
   phrasing_ops: 2
   slug: amazon-inspector-organization-configuration-api
-artifact_total: 808
+artifact_total: 811
 asyncapis:
 - description: ''
   name: Amazon Inspector Webhooks
@@ -832,7 +836,7 @@ common:
   url: finops/amazon-inspector-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-inspector/capabilities/amazon-inspector-capability-edges.yml
-  title: ''
+  title: Amazon Inspector Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-inspector-capability-edges.yml
 - group: build
@@ -931,6 +935,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-inspector-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-inspector/terms/amazon-inspector-terms-of-service.yml
   title: ''
@@ -1487,6 +1495,13 @@ finops:
   slug: amazon-inspector-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-inspector.png
+integrations:
+- description: Automatically scans container images stored in Elastic Container Registry.
+  name: Amazon ECR
+- description: Sends all findings to Security Hub for centralized visibility.
+  name: AWS Security Hub
+- description: Manages Inspector across all organizational accounts.
+  name: AWS Organizations
 json_schemas:
 - name: AssociateMemberRequest
   property_count: 1
@@ -3113,7 +3128,7 @@ overview: 'Amazon Inspector is listed with 31 APIs on the [APIs.io](https://apis
   The Amazon Inspector catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Amazon Inspector''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 41 more developer resources.'
+  Amazon Inspector''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 42 more developer resources.'
 plans:
 - name: Amazon Inspector Plans Pricing
   plan_count: 11
@@ -3121,7 +3136,7 @@ plans:
 - name: Amazon Inspector Price Estimates
   plan_count: 0
   slug: amazon-inspector-price-estimates
-random_paper: 22
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: Amazon Inspector Rate Limits
@@ -3164,14 +3179,14 @@ rules:
   slug: amazon-inspector-spectral-rules
 score:
   band: exemplar
-  composite: 72.1
+  composite: 72.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -3181,7 +3196,7 @@ score:
       weight: 0.1
     base: 69.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.08
+    uncapped: 72.29
   coverage:
     artifact_dirs: 41
     catalog_earned: 87.0
@@ -3189,7 +3204,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -3197,7 +3212,7 @@ score:
     developer_ergonomics: 64.0
     discoverability: 91.1
     operational_transparency: 42.9
-  previous_composite: 72.3
+  previous_composite: 72.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3212,9 +3227,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

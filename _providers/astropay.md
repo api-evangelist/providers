@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 116
   human_in_the_loop: 2
@@ -298,19 +302,19 @@ common:
   type: TikTok
   url: https://www.tiktok.com/@astropayglobal
 - group: build
-  title: ''
+  title: iOS Tokenizer SDK
   type: SDKs
   url: https://developers.astropay.com/docs/platform/tokenizer/ios-sdk/getting-started
 - group: build
-  title: ''
+  title: Android Tokenizer SDK
   type: SDKs
   url: https://developers.astropay.com/docs/platform/tokenizer/android-sdk/getting-started
 - group: build
-  title: ''
+  title: Payments React Native Library
   type: SDKs
   url: https://developers.astropay.com/docs/accept-astropay/checkout/private/payments-lib-react-native/getting-started
 - group: build
-  title: ''
+  title: Shopify Plugin
   type: Plugins
   url: https://developers.astropay.com/docs/accept-astropay/ecommerce-plugins/shopify
 created: '2026-05-24'
@@ -353,7 +357,7 @@ overview: 'AstroPay is listed with 20 APIs on the [APIs.io](https://apis.io/) ne
 
 
   AstroPay''s developer surface includes sandbox, API reference, authentication, developer portal, documentation, getting-started guide, changelog, and 37 more developer resources.'
-random_paper: 15
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -369,18 +373,18 @@ rules:
   slug: astropay-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 18.1
       weight: 0.15
     base: 40.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.2
+    uncapped: 40.36
   coverage:
     artifact_dirs: 29
     catalog_earned: 51.8
@@ -388,7 +392,7 @@ score:
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 24.1
+  delta: 0.2
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
@@ -409,7 +413,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 16.1
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -420,10 +424,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

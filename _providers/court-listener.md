@@ -27,27 +27,31 @@ agent_readiness:
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.0
-  scored_at: '2026-12-12'
+  score: 57.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -233,7 +237,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/court-listener/capabilities/court-listener-capability-edges.yml
-  title: ''
+  title: CourtListener Business Capability Map
   type: CapabilityMap
   url: capabilities/court-listener-capability-edges.yml
 - group: agent
@@ -382,7 +386,7 @@ plans:
 - name: CourtListener Plans Pricing
   plan_count: 7
   slug: court-listener-plans-pricing
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: CourtListener Rate Limits
@@ -401,18 +405,18 @@ rules:
   slug: court-listener-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.2
+  composite: 30.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 0.03
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 13.5
       weight: 0.15
     base: 30.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.21
+    uncapped: 30.62
   coverage:
     artifact_dirs: 20
     catalog_earned: 46.3
@@ -420,7 +424,7 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 14.9
     contract_governance: 9.8
@@ -428,7 +432,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 60.0
     operational_transparency: 4.8
-  previous_composite: 30.3
+  previous_composite: 30.2
   provenance:
     agentic_access: derived
     contracts:
@@ -442,9 +446,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -19,7 +19,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-12-12'
+  score: 27.7
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: https://api.turbodocx.com
@@ -183,19 +187,19 @@ common:
   type: DataProcessing
   url: privacy/turbodocx-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/turbodocx/quickstart
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://turbodocx.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.turbodocx.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.turbodocx.com/.well-known/agent-skills/index.json
 coverage:
@@ -249,7 +253,7 @@ plans:
 - name: TurboDocx Plans Pricing
   plan_count: 4
   slug: turbodocx-plans-pricing
-random_paper: 6
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -265,14 +269,14 @@ rules:
   slug: turbodocx-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 40.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.04
+      contribution: -0.79
       facet: regulatory
       mean: 15.1
-      score: 8.2
+      score: 9.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -282,7 +286,7 @@ score:
       weight: 0.1
     base: 41.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.89
+    uncapped: 40.13
   coverage:
     artifact_dirs: 25
     catalog_earned: 77.8
@@ -290,7 +294,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 46.8
     contract_governance: 35.6
@@ -304,7 +308,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.1
+  previous_composite: 39.9
   provenance:
     conformance: first-party
     contracts:
@@ -319,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

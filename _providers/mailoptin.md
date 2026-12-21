@@ -22,29 +22,36 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.6
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The WordPress REST API served by mailoptin.io, plus the Model Context Protocol server exposed through the WordPress MCP Adapter at the mcp namespace. The REST root is a public, self-describing route i
@@ -224,7 +231,7 @@ plans:
 - name: MailOptin Price Estimates
   plan_count: 0
   slug: mailoptin-price-estimates
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: MailOptin Rate Limits
@@ -236,34 +243,34 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 48.7
+  composite: 48.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
-    base: 46.68
+    base: 46.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.68
+    uncapped: 48.58
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 48.7
+  previous_composite: 48.5
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -272,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

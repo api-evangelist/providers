@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Skyworks Solutions
   type: ParentCompany
   url: https://apis.io/providers/skyworks-solutions/
 created: '2026-07-17'
@@ -25,7 +25,7 @@ name: Advanced Analogic Technologies (AnalogicTech)
 nav: Providers
 network: true
 overview: Advanced Analogic Technologies (AnalogicTech) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Power Management, Integrated Circuits, and Analog.
-random_paper: 6
+random_paper: 2
 slug: advanced-analogic-tech
 tags:
 - Company

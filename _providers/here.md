@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 62.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 315
   human_in_the_loop: 13
@@ -2635,7 +2639,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/here/capabilities/here-capability-edges.yml
-  title: ''
+  title: HERE Business Capability Map
   type: CapabilityMap
   url: capabilities/here-capability-edges.yml
 - group: other
@@ -2887,6 +2891,10 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/heremaps
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.here.com/platform
 - group: company
   title: ''
   type: Website
@@ -3160,12 +3168,12 @@ overview: 'HERE publishes 48 API contracts, indexed on the [APIs.io](https://api
   The HERE catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HERE''s developer surface includes GitHub presence, authentication, signup flow, engineering blog, documentation, API reference, getting-started guide, and 98 more developer resources.'
+  HERE''s developer surface includes GitHub presence, authentication, signup flow, engineering blog, documentation, API reference, getting-started guide, and 99 more developer resources.'
 plans:
 - name: HERE Plans Pricing
   plan_count: 1
   slug: here-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: HERE Rate Limits
@@ -3185,14 +3193,14 @@ rules:
   slug: here-rules
 score:
   band: exemplar
-  composite: 77.8
+  composite: 78.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -3200,9 +3208,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 69.33
+    base: 69.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.76
+    uncapped: 78.0
   coverage:
     artifact_dirs: 45
     catalog_earned: 64.5
@@ -3214,7 +3222,7 @@ score:
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 60.5
+    contract_quality: 60.6
     developer_ergonomics: 71.5
     discoverability: 90.0
     operational_transparency: 90.5
@@ -3224,7 +3232,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 77.6
+  previous_composite: 77.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3244,9 +3252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

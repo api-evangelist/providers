@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'The Adaptive Client API is a sixteen-operation REST API under /api/v3/client that exposes an Adaptive workspace to external systems: list users, resources, endpoints, authorizations, scripts and teams'
@@ -230,7 +234,7 @@ plans:
 - name: Adaptive Automation Technologies Plans Pricing
   plan_count: 0
   slug: adaptive-automation-technologies-plans-pricing
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: Adaptive Automation Technologies Rate Limits
@@ -242,18 +246,18 @@ scopes:
   summary_line: 10 scopes
 score:
   band: developing
-  composite: 53.2
+  composite: 53.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.79
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 33.7
       weight: 0.15
     base: 50.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.19
+    uncapped: 53.25
   coverage:
     artifact_dirs: 31
     catalog_earned: 37.0
@@ -269,7 +273,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 53.1
+  previous_composite: 53.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -278,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

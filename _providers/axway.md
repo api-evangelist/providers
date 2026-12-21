@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-12-12'
+  score: 32.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 2
@@ -538,7 +542,7 @@ apis:
     question: How do I permanently remove a user and their data from the platform?
   phrasing_ops: 8
   slug: axway-user-api
-artifact_total: 922
+artifact_total: 929
 collections:
 - collection_type: postman
   name: Amplify Platform API v1.0.0 aca API
@@ -871,9 +875,13 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/axway/refs/heads/main/vocabulary/axway-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.axway.com/en/partners
 - group: other
   href: https://artifacts.apis.io/axway/capabilities/axway-capability-edges.yml
-  title: ''
+  title: Axway Business Capability Map
   type: CapabilityMap
   url: capabilities/axway-capability-edges.yml
 - group: build
@@ -1689,6 +1697,21 @@ finops:
   slug: axway-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/axway.png
+integrations:
+- description: Deploy Amplify Central and API Gateway on AWS infrastructure.
+  name: AWS
+- description: Connect and manage Azure API Management services via Amplify Central.
+  name: Azure
+- description: Discover and govern MuleSoft APIs from Amplify Central.
+  name: MuleSoft Anypoint
+- description: Integrate API incidents and change management with ServiceNow workflows.
+  name: ServiceNow
+- description: Stream API analytics and security events to Splunk for SIEM analysis.
+  name: Splunk
+- description: Route and govern OpenAI LLM traffic through the Amplify AI Gateway.
+  name: OpenAI
+- description: Integrate SAP systems and data via Amplify Fusion connectors.
+  name: SAP
 json_schemas:
 - name: Activation
   property_count: 6
@@ -3382,12 +3405,12 @@ overview: 'Axway publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Axway catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Axway''s developer surface includes changelog, signup flow, authentication, developer portal, documentation, getting-started guide, developer console, and 44 more developer resources.'
+  Axway''s developer surface includes changelog, signup flow, authentication, developer portal, documentation, getting-started guide, developer console, and 45 more developer resources.'
 plans:
 - name: Axway Plans Pricing
   plan_count: 3
   slug: axway-plans-pricing
-random_paper: 22
+random_paper: 34
 rate_limits:
 - limit_count: 2
   name: Axway Rate Limits
@@ -3435,14 +3458,14 @@ scopes:
   summary_line: 1 scope · clientCredentials/authorizationCode/implicit
 score:
   band: developing
-  composite: 45.7
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.84
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 27.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -3452,7 +3475,7 @@ score:
       weight: 0.1
     base: 44.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.72
+    uncapped: 46.0
   coverage:
     artifact_dirs: 40
     catalog_earned: 61.5
@@ -3460,7 +3483,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.3
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -3473,7 +3496,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 55.3
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3489,10 +3512,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 27.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

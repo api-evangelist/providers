@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: partial
@@ -27,28 +27,32 @@ agent_readiness:
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: mostly
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-12-12'
+  score: 29.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 350
   human_in_the_loop: 6
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 721
   slug: windmill-agentic-access
   summary_line: 721 operations · 350 acting · 6 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
@@ -1394,7 +1398,47 @@ apis:
   slug: windmill-oauth-api
 - baseURL: https://app.windmill.dev/api
   baseurl_source: declared
-  description: The Open API API from Windmill — 2 operation(s) for open api.
+  description: The ai API from Windmill, for ai.
+  name: Windmill AI API
+  slug: windmill-ai-api
+- baseURL: https://app.windmill.dev/api
+  baseurl_source: declared
+  description: The ai_evals API from Windmill, for ai_evals.
+  name: Windmill AI Evals API
+  slug: windmill-ai-evals-api
+- baseURL: https://app.windmill.dev/api
+  baseurl_source: declared
+  description: The amqp_trigger API from Windmill, for amqp_trigger.
+  name: Windmill Amqp Trigger API
+  slug: windmill-amqp-trigger-api
+- baseURL: https://app.windmill.dev/api
+  baseurl_source: declared
+  description: The data_metric API from Windmill, for data_metric.
+  name: Windmill Data Metric API
+  slug: windmill-data-metric-api
+- baseURL: https://app.windmill.dev/api
+  baseurl_source: declared
+  description: The dbt API from Windmill, for dbt.
+  name: Windmill Dbt API
+  slug: windmill-dbt-api
+- baseURL: https://app.windmill.dev/api
+  baseurl_source: declared
+  description: The hubPublish API from Windmill, for hubpublish.
+  name: Windmill Hub Publish API
+  slug: windmill-hubpublish-api
+- baseURL: https://app.windmill.dev/api
+  baseurl_source: declared
+  description: The slack_agents API from Windmill, for slack_agents.
+  name: Windmill Slack Agents API
+  slug: windmill-slack-agents-api
+- baseURL: https://app.windmill.dev/api
+  baseurl_source: declared
+  description: The trash API from Windmill, for trash.
+  name: Windmill Trash API
+  slug: windmill-trash-api
+- baseURL: https://app.windmill.dev/api
+  baseurl_source: declared
+  description: The Open API API from Windmill, for open api.
   name: Windmill Open API
   phrasing_intents:
   - id: generateOpenapiSpec
@@ -1436,7 +1480,7 @@ arazzos:
 - description: Resolve a script, create a cron schedule for it, then read the schedule back.
   name: Windmill Schedule a Script
   slug: windmill-schedule-script-workflow
-artifact_total: 219
+artifact_total: 404
 collections:
 - collection_type: postman
   name: Windmill admin API
@@ -1796,6 +1840,84 @@ collections:
   name: Windmill admin workspace_integration API
   slug: open-windmill-workspace-integration-api
 common:
+- group: design
+  href: https://artifacts.apis.io/windmill/rules/windmill-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/windmill-rules.yml
+- group: design
+  href: https://artifacts.apis.io/windmill/rules/windmill-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/windmill-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/windmill/rules/windmill-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/windmill-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/windmill/json-ld/windmill-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/windmill-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/windmill/vocabulary/windmill-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/windmill-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/windmill/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/windmill/data-model/windmill-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/windmill-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/windmill/errors/windmill-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/windmill-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/windmill/conformance/windmill-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/windmill-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/windmill/overlays/windmill-admin-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/windmill-admin-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/windmill/llms/windmill-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/windmill-llms.txt
+- group: other
+  href: https://artifacts.apis.io/windmill/hosts/windmill-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/windmill-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/windmill/integrations/windmill-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/windmill-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/windmill/vendors/windmill-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/windmill-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.windmill.dev/blog/tags/support
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.windmill.dev/blog/tags/security
 - group: commercial
   href: https://artifacts.apis.io/windmill/finops/windmill-finops.yml
   title: ''
@@ -1817,7 +1939,7 @@ common:
   url: https://www.windmill.dev/
 - group: other
   href: https://artifacts.apis.io/windmill/capabilities/windmill-capability-edges.yml
-  title: ''
+  title: Windmill Business Capability Map
   type: CapabilityMap
   url: capabilities/windmill-capability-edges.yml
 - group: operate
@@ -1853,52 +1975,52 @@ common:
   url: authentication/windmill-authentication.yml
 - group: design
   href: https://artifacts.apis.io/windmill/arazzo/windmill-bootstrap-workspace-workflow.yml
-  title: ''
+  title: Windmill Bootstrap a Workspace
   type: Arazzo
   url: arazzo/windmill-bootstrap-workspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/windmill/arazzo/windmill-create-and-run-script-workflow.yml
-  title: ''
+  title: Windmill Create and Run a Script
   type: Arazzo
   url: arazzo/windmill-create-and-run-script-workflow.yml
 - group: design
   href: https://artifacts.apis.io/windmill/arazzo/windmill-provision-resource-and-run-script-workflow.yml
-  title: ''
+  title: Windmill Provision a Resource and Run a Consuming Script
   type: Arazzo
   url: arazzo/windmill-provision-resource-and-run-script-workflow.yml
 - group: design
   href: https://artifacts.apis.io/windmill/arazzo/windmill-provision-variable-and-run-script-workflow.yml
-  title: ''
+  title: Windmill Provision a Variable and Run a Consuming Script
   type: Arazzo
   url: arazzo/windmill-provision-variable-and-run-script-workflow.yml
 - group: design
   href: https://artifacts.apis.io/windmill/arazzo/windmill-run-flow-and-await-result-workflow.yml
-  title: ''
+  title: Windmill Run a Flow and Await its Result
   type: Arazzo
   url: arazzo/windmill-run-flow-and-await-result-workflow.yml
 - group: design
   href: https://artifacts.apis.io/windmill/arazzo/windmill-run-script-and-await-result-workflow.yml
-  title: ''
+  title: Windmill Run a Script and Await its Result
   type: Arazzo
   url: arazzo/windmill-run-script-and-await-result-workflow.yml
 - group: design
   href: https://artifacts.apis.io/windmill/arazzo/windmill-run-script-and-cleanup-job-workflow.yml
-  title: ''
+  title: Windmill Run a Script and Clean up its Job
   type: Arazzo
   url: arazzo/windmill-run-script-and-cleanup-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/windmill/arazzo/windmill-run-script-with-timeout-cancel-workflow.yml
-  title: ''
+  title: Windmill Run a Script with a Cancel Guard
   type: Arazzo
   url: arazzo/windmill-run-script-with-timeout-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/windmill/arazzo/windmill-schedule-flow-workflow.yml
-  title: ''
+  title: Windmill Schedule a Flow
   type: Arazzo
   url: arazzo/windmill-schedule-flow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/windmill/arazzo/windmill-schedule-script-workflow.yml
-  title: ''
+  title: Windmill Schedule a Script
   type: Arazzo
   url: arazzo/windmill-schedule-script-workflow.yml
 - group: company
@@ -2001,14 +2123,10 @@ common:
   title: ''
   type: Brand
   url: https://www.windmill.dev/brand
-- group: design
+- group: build
   title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/windmill/refs/heads/main/json-ld/windmill-context.jsonld
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/windmill/refs/heads/main/vocabulary/windmill-vocabulary.yml
+  type: Integrations
+  url: https://www.windmill.dev/integrations
 - group: commercial
   href: https://artifacts.apis.io/windmill/terms/windmill-terms-of-service.yml
   title: ''
@@ -2035,7 +2153,7 @@ common:
   type: AIPreferences
   url: ai-preferences/windmill-ai-preferences.yml
 created: '2026-03-03'
-description: Windmill is an open-source developer platform and workflow engine for turning scripts into webhooks, workflows, and internal apps. It supports TypeScript, Python, Go, PHP, Bash, C#, SQL, and Rust, and serves as an open-source alternative to Retool, Airflow, and Temporal for building comprehensive internal tools including endpoints, workflows, and UIs.
+description: Windmill is an open-source, code‑first platform that lets developers build scripts, workflows, applications, AI agents and data pipelines directly in code or with AI assistance. It provides a self‑hostable orchestration engine with a rich UI, supporting many languages (TypeScript, Python, Go, PHP, Bash, C#, SQL, Rust) and integrates with databases, APIs, and cloud services. Windmill aims to replace complex internal‑tool stacks like Retool, Airflow, and Temporal, offering a unified solution for building internal tools, automations, and AI‑driven applications.
 examples:
 - key_count: 6
   name: Windmill Create Script Example
@@ -2059,33 +2177,552 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/windmill.png
 json_schemas:
+- name: AISessionBackupPush
+  property_count: 12
+  slug: windmill-aisession-backup-push
+- name: AISessionBackup
+  property_count: 8
+  slug: windmill-aisession-backup
+- name: AITokenUsageBucket
+  property_count: 11
+  slug: windmill-aitoken-usage-bucket
+- name: AITokenUsageEvent
+  property_count: 9
+  slug: windmill-aitoken-usage-event
+- name: AmqpTrigger
+  property_count: 22
+  slug: windmill-amqp-trigger
+- name: AppHistory
+  property_count: 2
+  slug: windmill-app-history
+- name: AppWithLastVersion
+  property_count: 15
+  slug: windmill-app-with-last-version
+- name: AppWithLastVersionWDraft
+  property_count: 17
+  slug: windmill-app-with-last-version-wdraft
+- name: AssetGraph
+  property_count: 9
+  slug: windmill-asset-graph
+- name: AssetKind
+  property_count: 0
+  slug: windmill-asset-kind
+- name: AssetUsageAccessType
+  property_count: 0
+  slug: windmill-asset-usage-access-type
+- name: AssetUsageKind
+  property_count: 0
+  slug: windmill-asset-usage-kind
+- name: AuditLog
+  property_count: 9
+  slug: windmill-audit-log
+- name: AutoscalingEvent
+  property_count: 6
+  slug: windmill-autoscaling-event
+- name: AwsSecretsManagerSettings
+  property_count: 5
+  slug: windmill-aws-secrets-manager-settings
+- name: AzureArmResource
+  property_count: 4
+  slug: windmill-azure-arm-resource
+- name: AzureDeleteSubscription
+  property_count: 4
+  slug: windmill-azure-delete-subscription
+- name: AzureKeyVaultSettings
+  property_count: 5
+  slug: windmill-azure-key-vault-settings
+- name: AzureListSubscriptions
+  property_count: 2
+  slug: windmill-azure-list-subscriptions
+- name: AzureTriggerData
+  property_count: 17
+  slug: windmill-azure-trigger-data
+- name: AzureTrigger
+  property_count: 22
+  slug: windmill-azure-trigger
+- name: CaptureConfig
+  property_count: 4
+  slug: windmill-capture-config
+- name: Capture
+  property_count: 5
+  slug: windmill-capture
+- name: CaptureTriggerKind
+  property_count: 0
+  slug: windmill-capture-trigger-kind
+- name: CiTestResult
+  property_count: 4
+  slug: windmill-ci-test-result
+- name: CompletedJob
+  property_count: 38
+  slug: windmill-completed-job
 - name: CompletedJob
   property_count: 38
   slug: windmill-completedjob
+- name: ConcurrencyGroup
+  property_count: 2
+  slug: windmill-concurrency-group
+- name: Config
+  property_count: 2
+  slug: windmill-config
+- name: Configs
+  property_count: 1
+  slug: windmill-configs
+- name: ContextualVariable
+  property_count: 4
+  slug: windmill-contextual-variable
+- name: CreateInput
+  property_count: 2
+  slug: windmill-create-input
+- name: CreateResource
+  property_count: 5
+  slug: windmill-create-resource
+- name: CreateTriggerResponse
+  property_count: 1
+  slug: windmill-create-trigger-response
+- name: CreateVariable
+  property_count: 8
+  slug: windmill-create-variable
 - name: CreateVariable
   property_count: 8
   slug: windmill-createvariable
+- name: CriticalAlert
+  property_count: 6
+  slug: windmill-critical-alert
+- name: DataMetric
+  property_count: 6
+  slug: windmill-data-metric
+- name: DatatableAclInfo
+  property_count: 8
+  slug: windmill-datatable-acl-info
+- name: DatatableMigrationWithStatus
+  property_count: 8
+  slug: windmill-datatable-migration-with-status
+- name: DatatablePermissions
+  property_count: 10
+  slug: windmill-datatable-permissions
+- name: DbtWarehouseConnection
+  property_count: 3
+  slug: windmill-dbt-warehouse-connection
+- name: DeleteGcpSubscription
+  property_count: 1
+  slug: windmill-delete-gcp-subscription
+- name: DetailedHealthResponse
+  property_count: 4
+  slug: windmill-detailed-health-response
+- name: DraftItemRef
+  property_count: 2
+  slug: windmill-draft-item-ref
+- name: DynamicInputData
+  property_count: 3
+  slug: windmill-dynamic-input-data
+- name: EditAmqpTrigger
+  property_count: 14
+  slug: windmill-edit-amqp-trigger
+- name: EditEmailTrigger
+  property_count: 11
+  slug: windmill-edit-email-trigger
+- name: EditHttpTrigger
+  property_count: 23
+  slug: windmill-edit-http-trigger
+- name: EditKafkaTrigger
+  property_count: 16
+  slug: windmill-edit-kafka-trigger
+- name: EditMqttTrigger
+  property_count: 16
+  slug: windmill-edit-mqtt-trigger
+- name: EditNatsTrigger
+  property_count: 14
+  slug: windmill-edit-nats-trigger
+- name: EditPostgresTrigger
+  property_count: 14
+  slug: windmill-edit-postgres-trigger
+- name: EditResource
+  property_count: 5
+  slug: windmill-edit-resource
+- name: EditResourceType
+  property_count: 3
+  slug: windmill-edit-resource-type
+- name: EditSchedule
+  property_count: 24
+  slug: windmill-edit-schedule
+- name: EditSqsTrigger
+  property_count: 14
+  slug: windmill-edit-sqs-trigger
+- name: EditVariable
+  property_count: 5
+  slug: windmill-edit-variable
+- name: EditWebsocketTrigger
+  property_count: 17
+  slug: windmill-edit-websocket-trigger
+- name: EditWorkspaceUser
+  property_count: 3
+  slug: windmill-edit-workspace-user
+- name: EmailTrigger
+  property_count: 15
+  slug: windmill-email-trigger
+- name: EndpointTool
+  property_count: 8
+  slug: windmill-endpoint-tool
+- name: EvalDataset
+  property_count: 7
+  slug: windmill-eval-dataset
+- name: EvalExperiment
+  property_count: 10
+  slug: windmill-eval-experiment
+- name: EvalSubject
+  property_count: 5
+  slug: windmill-eval-subject
+- name: ExperimentRow
+  property_count: 9
+  slug: windmill-experiment-row
+- name: ExportableCompletedJob
+  property_count: 45
+  slug: windmill-exportable-completed-job
+- name: ExportableQueuedJob
+  property_count: 42
+  slug: windmill-exportable-queued-job
+- name: ExportedInstanceGroup
+  property_count: 7
+  slug: windmill-exported-instance-group
+- name: ExtendedJobs
+  property_count: 3
+  slug: windmill-extended-jobs
+- name: ExternalJwtToken
+  property_count: 9
+  slug: windmill-external-jwt-token
+- name: FlowConversationMessage
+  property_count: 9
+  slug: windmill-flow-conversation-message
+- name: FlowConversation
+  property_count: 7
+  slug: windmill-flow-conversation
 - name: Flow
   property_count: 2
   slug: windmill-flow
+- name: FlowVersion
+  property_count: 3
+  slug: windmill-flow-version
+- name: FolderDefaultPermissionedAs
+  property_count: 0
+  slug: windmill-folder-default-permissioned-as
+- name: Folder
+  property_count: 7
+  slug: windmill-folder
+- name: GcpTriggerData
+  property_count: 19
+  slug: windmill-gcp-trigger-data
+- name: GcpTrigger
+  property_count: 22
+  slug: windmill-gcp-trigger
+- name: GenerateOpenapiSpec
+  property_count: 5
+  slug: windmill-generate-openapi-spec
+- name: GetAllTopicSubscription
+  property_count: 1
+  slug: windmill-get-all-topic-subscription
+- name: GithubInstallations
+  property_count: 0
+  slug: windmill-github-installations
+- name: GithubRepoEntry
+  property_count: 4
+  slug: windmill-github-repo-entry
+- name: GlobalUserInfo
+  property_count: 12
+  slug: windmill-global-user-info
+- name: Group
+  property_count: 4
+  slug: windmill-group
+- name: GuestUsage
+  property_count: 7
+  slug: windmill-guest-usage
+- name: HealthStatusResponse
+  property_count: 4
+  slug: windmill-health-status-response
+- name: Input
+  property_count: 6
+  slug: windmill-input
+- name: InstanceConfig
+  property_count: 2
+  slug: windmill-instance-config
+- name: InstanceGroup
+  property_count: 4
+  slug: windmill-instance-group
+- name: InstanceGroupWithWorkspaces
+  property_count: 5
+  slug: windmill-instance-group-with-workspaces
 - name: Job
   property_count: 0
   slug: windmill-job
+- name: JobSearchHit
+  property_count: 1
+  slug: windmill-job-search-hit
+- name: KafkaTrigger
+  property_count: 23
+  slug: windmill-kafka-trigger
+- name: ListableApp
+  property_count: 11
+  slug: windmill-listable-app
+- name: ListableRawApp
+  property_count: 8
+  slug: windmill-listable-raw-app
+- name: ListableResource
+  property_count: 15
+  slug: windmill-listable-resource
+- name: ListableVariable
+  property_count: 14
+  slug: windmill-listable-variable
+- name: LogSearchHit
+  property_count: 1
+  slug: windmill-log-search-hit
+- name: McpWorkspaceAccess
+  property_count: 6
+  slug: windmill-mcp-workspace-access
+- name: MetricMetadata
+  property_count: 2
+  slug: windmill-metric-metadata
+- name: MqttTrigger
+  property_count: 22
+  slug: windmill-mqtt-trigger
+- name: NativeServiceName
+  property_count: 0
+  slug: windmill-native-service-name
+- name: NativeTriggerConnection
+  property_count: 5
+  slug: windmill-native-trigger-connection
+- name: NativeTriggerData
+  property_count: 4
+  slug: windmill-native-trigger-data
+- name: NativeTrigger
+  property_count: 8
+  slug: windmill-native-trigger
+- name: NativeTriggerWithExternal
+  property_count: 9
+  slug: windmill-native-trigger-with-external
+- name: NatsTrigger
+  property_count: 21
+  slug: windmill-nats-trigger
+- name: NewAmqpTrigger
+  property_count: 14
+  slug: windmill-new-amqp-trigger
+- name: NewEmailTrigger
+  property_count: 12
+  slug: windmill-new-email-trigger
+- name: NewHttpTrigger
+  property_count: 23
+  slug: windmill-new-http-trigger
+- name: NewKafkaTrigger
+  property_count: 17
+  slug: windmill-new-kafka-trigger
+- name: NewMqttTrigger
+  property_count: 16
+  slug: windmill-new-mqtt-trigger
+- name: NewNatsTrigger
+  property_count: 15
+  slug: windmill-new-nats-trigger
+- name: NewPostgresTrigger
+  property_count: 14
+  slug: windmill-new-postgres-trigger
+- name: NewSchedule
+  property_count: 28
+  slug: windmill-new-schedule
+- name: NewScript
+  property_count: 39
+  slug: windmill-new-script
+- name: NewWebsocketTrigger
+  property_count: 18
+  slug: windmill-new-websocket-trigger
+- name: NewWorkspaceDependencies
+  property_count: 5
+  slug: windmill-new-workspace-dependencies
+- name: NextCloudEventType
+  property_count: 5
+  slug: windmill-next-cloud-event-type
+- name: OffboardPreview
+  property_count: 6
+  slug: windmill-offboard-preview
+- name: OffboardRequest
+  property_count: 3
+  slug: windmill-offboard-request
+- name: OffboardResponse
+  property_count: 2
+  slug: windmill-offboard-response
+- name: OpenFlowWPath
+  property_count: 10
+  slug: windmill-open-flow-wpath
+- name: OperatorSettings
+  property_count: 10
+  slug: windmill-operator-settings
+- name: PolarsClientKwargs
+  property_count: 1
+  slug: windmill-polars-client-kwargs
+- name: Policy
+  property_count: 7
+  slug: windmill-policy
+- name: PostgresTrigger
+  property_count: 19
+  slug: windmill-postgres-trigger
+- name: Preview
+  property_count: 11
+  slug: windmill-preview
+- name: PrincipalAccess
+  property_count: 5
+  slug: windmill-principal-access
+- name: PublicationData
+  property_count: 2
+  slug: windmill-publication-data
+- name: PublishScriptBody
+  property_count: 11
+  slug: windmill-publish-script-body
+- name: QueuedJob
+  property_count: 35
+  slug: windmill-queued-job
 - name: QueuedJob
   property_count: 35
   slug: windmill-queuedjob
+- name: RedirectUri
+  property_count: 1
+  slug: windmill-redirect-uri
 - name: Resource
   property_count: 10
   slug: windmill-resource
+- name: ResourceType
+  property_count: 8
+  slug: windmill-resource-type
+- name: RunnableStats
+  property_count: 9
+  slug: windmill-runnable-stats
+- name: S3Object
+  property_count: 4
+  slug: windmill-s3-object
+- name: S3Resource
+  property_count: 7
+  slug: windmill-s3-resource
+- name: ScalarMetric
+  property_count: 2
+  slug: windmill-scalar-metric
 - name: Schedule
   property_count: 32
   slug: windmill-schedule
+- name: ScheduleWJobs
+  property_count: 33
+  slug: windmill-schedule-wjobs
+- name: ScopeDomain
+  property_count: 3
+  slug: windmill-scope-domain
+- name: ScorerMean
+  property_count: 8
+  slug: windmill-scorer-mean
+- name: Scorer
+  property_count: 5
+  slug: windmill-scorer
+- name: ScriptArgs
+  property_count: 0
+  slug: windmill-script-args
+- name: ScriptLang
+  property_count: 0
+  slug: windmill-script-lang
 - name: Script
   property_count: 45
   slug: windmill-script
+- name: SecretMigrationReport
+  property_count: 4
+  slug: windmill-secret-migration-report
+- name: SharedAiArtifactInfo
+  property_count: 7
+  slug: windmill-shared-ai-artifact-info
+- name: SharedAiSessionInfo
+  property_count: 6
+  slug: windmill-shared-ai-session-info
+- name: SlackAgentChannel
+  property_count: 4
+  slug: windmill-slack-agent-channel
+- name: TemplateScript
+  property_count: 3
+  slug: windmill-template-script
+- name: TestAzureConnection
+  property_count: 1
+  slug: windmill-test-azure-connection
+- name: TimeseriesMetric
+  property_count: 2
+  slug: windmill-timeseries-metric
+- name: TokenAdminReliance
+  property_count: 8
+  slug: windmill-token-admin-reliance
+- name: TokenForReview
+  property_count: 10
+  slug: windmill-token-for-review
+- name: TokenIntrospection
+  property_count: 17
+  slug: windmill-token-introspection
+- name: TokenResponse_2
+  property_count: 8
+  slug: windmill-token-response-2
+- name: TokenResponse
+  property_count: 5
+  slug: windmill-token-response
+- name: TrashItem
+  property_count: 7
+  slug: windmill-trash-item
+- name: TrashItemWithData
+  property_count: 8
+  slug: windmill-trash-item-with-data
+- name: TriggerHistoryEntry
+  property_count: 8
+  slug: windmill-trigger-history-entry
+- name: TriggerMode
+  property_count: 0
+  slug: windmill-trigger-mode
+- name: TriggersCount
+  property_count: 17
+  slug: windmill-triggers-count
+- name: TruncatedToken
+  property_count: 8
+  slug: windmill-truncated-token
+- name: UpdateInput
+  property_count: 3
+  slug: windmill-update-input
+- name: UserDraftItemKind
+  property_count: 0
+  slug: windmill-user-draft-item-kind
+- name: UserDraftOverlay
+  property_count: 6
+  slug: windmill-user-draft-overlay
 - name: User
   property_count: 13
   slug: windmill-user
+- name: VaultSettings
+  property_count: 6
+  slug: windmill-vault-settings
+- name: Volume
+  property_count: 8
+  slug: windmill-volume
+- name: WebsocketTrigger
+  property_count: 24
+  slug: windmill-websocket-trigger
+- name: WindmillFileMetadata
+  property_count: 5
+  slug: windmill-windmill-file-metadata
+- name: WindmillFilePreview
+  property_count: 3
+  slug: windmill-windmill-file-preview
+- name: WindmillLargeFile
+  property_count: 1
+  slug: windmill-windmill-large-file
+- name: WorkerPing
+  property_count: 21
+  slug: windmill-worker-ping
+- name: WorkspaceDependencies
+  property_count: 8
+  slug: windmill-workspace-dependencies
+- name: WorkspaceIntegrations
+  property_count: 3
+  slug: windmill-workspace-integrations
+- name: WorkspaceOAuthConfig
+  property_count: 4
+  slug: windmill-workspace-oauth-config
+- name: WorkspaceRoles
+  property_count: 7
+  slug: windmill-workspace-roles
 - name: Workspace
   property_count: 6
   slug: windmill-workspace
@@ -2121,13 +2758,13 @@ modified: '2026-05-19'
 name: Windmill
 nav: Providers
 network: true
-overview: 'Windmill publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 59 APIs, including Admin API, Agent Workers API, App API, and 56 more. Tagged areas include Automation, Internal Tools, Open Source, Pro-Code-API-Composition, and Scripts.
+overview: 'Windmill publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 67 APIs, including Admin API, Agent Workers API, App API, and 64 more. Tagged areas include Automation, Internal Tools, Open Source, Pro-Code-API-Composition, and Scripts.
 
 
-  The Windmill catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Windmill catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Windmill''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, changelog, and 47 more developer resources.'
+  Windmill''s developer surface includes support, authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, and 62 more developer resources.'
 plans:
 - name: Windmill Plans Pricing
   plan_count: 8
@@ -2164,16 +2801,28 @@ rules:
     info: 1
     warn: 4
   slug: windmill-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Windmill API Rules
+  rule_count: 60
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 5
+    warn: 16
+  slug: windmill-rules
 score:
-  band: strong
-  composite: 59.4
+  band: exemplar
+  composite: 66.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.88
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 27.6
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -2181,41 +2830,44 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 53.46
+    base: 59.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.38
+    uncapped: 66.86
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 67.5
+    artifact_dirs: 48
+    catalog_earned: 79.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 47.5
+    catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 7.5
   facets:
     access_clarity: 74.5
-    contract_governance: 13.6
-    contract_quality: 56.1
-    developer_ergonomics: 59.3
-    discoverability: 73.2
-    operational_transparency: 28.6
-  previous_composite: 59.2
+    contract_governance: 31.8
+    contract_quality: 63.4
+    developer_ergonomics: 61.0
+    discoverability: 78.6
+    operational_transparency: 38.1
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 100.0
-      total: 59
+      marker_coverage: 43.3
+      total: 67
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -2228,7 +2880,15 @@ security:
 - kind: domain-security
   name: Windmill Domain Security
   slug: windmill-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: windmill-create-and-fetch-resource
+  slug: windmill-create-and-fetch-resource
+- name: windmill-create-and-retrieve-flow
+  slug: windmill-create-and-retrieve-flow
+- name: windmill-get-app-embed-token
+  slug: windmill-get-app-embed-token
 slug: windmill
 tags:
 - Automation

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 17
@@ -58,21 +62,110 @@ apis:
   baseurl_source: declared
   description: Operations for applying and managing baselines on organizational units
   name: Amazon Control Tower Baselines API
+  phrasing_intents:
+  - id: GetBaselineOperation
+    intent: Check an asynchronous baseline operation
+    question: Has my baseline enablement or reset finished?
+  - id: GetBaseline
+    intent: Get a baseline definition
+    question: What does a specific baseline contain?
+  - id: ListBaselines
+    intent: List available baselines
+    question: Which baselines are available to apply?
+  - id: ResetEnabledBaseline
+    intent: Re-enable an enabled baseline
+    question: How do I re-apply a baseline to an OU after moving a member account?
+  - id: EnableBaseline
+    intent: Apply a baseline to a target
+    question: How do I apply a baseline to an OU?
+  - id: GetEnabledBaseline
+    intent: Get an enabled baseline
+    question: What parameters and version does an enabled baseline have?
+  - id: UpdateEnabledBaseline
+    intent: Change an enabled baseline's version or parameters
+    question: How do I upgrade an enabled baseline to a newer version?
+  - id: DisableBaseline
+    intent: Remove a baseline from a target
+    question: How do I remove a baseline from an OU?
+  phrasing_ops: 9
   slug: amazon-control-tower-baselines-api
 - baseURL: https://controltower.amazonaws.com
   baseurl_source: declared
   description: Operations for enabling, disabling, and managing guardrail controls on organizational units
   name: Amazon Control Tower Controls API
+  phrasing_intents:
+  - id: DisableControl
+    intent: Turn off a Control Tower control
+    question: How do I turn off a control on an OU so its resources are deleted?
+  - id: GetControlOperation
+    intent: Check a control enable or disable operation
+    question: Has my request to enable or disable a control finished?
+  - id: ListControlOperations
+    intent: List pending or queued control operations
+    question: Which enable or disable control operations are still in progress?
+  - id: ResetEnabledControl
+    intent: Reset an enabled control
+    question: How do I reset a control that failed to enable?
+  - id: EnableControl
+    intent: Turn on a Control Tower control
+    question: How do I activate a control across my organization?
+  - id: GetEnabledControl
+    intent: Get details of an enabled control
+    question: What parameters are configured on an enabled control?
+  - id: UpdateEnabledControl
+    intent: Change an enabled control's parameters
+    question: How do I change the parameters of a control that is already enabled?
+  - id: ListEnabledControls
+    intent: List controls enabled on an OU
+    question: Which controls are enabled on an organizational unit?
+  phrasing_ops: 8
   slug: amazon-control-tower-controls-api
 - baseURL: https://controltower.amazonaws.com
   baseurl_source: declared
   description: Operations for managing AWS Control Tower landing zones
   name: Amazon Control Tower Landing Zones API
+  phrasing_intents:
+  - id: GetLandingZoneOperation
+    intent: Check a landing zone operation's status
+    question: Has my landing zone creation or reset finished?
+  - id: ListLandingZoneOperations
+    intent: List landing zone operations
+    question: Which landing zone operations ran in the last 90 days?
+  - id: ResetLandingZone
+    intent: Reset a landing zone to its original configuration
+    question: How do I reset a landing zone to the manifest's original parameters?
+  - id: CreateLandingZone
+    intent: Create a landing zone from a manifest
+    question: How do I launch a new landing zone from a manifest file?
+  - id: GetLandingZone
+    intent: Get details of a landing zone
+    question: What are the details of a specific landing zone?
+  - id: UpdateLandingZone
+    intent: Update a landing zone with a new version
+    question: How do I update an existing landing zone to a new version?
+  - id: DeleteLandingZone
+    intent: Decommission a landing zone
+    question: How do I decommission a landing zone I no longer use?
+  - id: ListLandingZones
+    intent: List landing zones in the managed account
+    question: Which landing zone is deployed in my managed account?
+  phrasing_ops: 8
   slug: amazon-control-tower-landing-zones-api
 - baseURL: https://controltower.amazonaws.com
   baseurl_source: declared
   description: Operations for tagging AWS Control Tower resources
   name: Amazon Control Tower Tags API
+  phrasing_intents:
+  - id: TagResource
+    intent: Tag a resource
+    question: How do I tag an account or OU in Control Tower?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove tags from an account or OU?
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: Which tags are applied to a Control Tower resource?
+  phrasing_ops: 3
   slug: amazon-control-tower-tags-api
 arazzos:
 - description: Create a landing zone, poll the async operation to completion, then read back the landing zone details.
@@ -96,7 +189,7 @@ arazzos:
 - description: Update a landing zone's version or manifest, poll the async operation, then read back its details.
   name: AWS Control Tower Update Landing Zone and Confirm
   slug: amazon-control-tower-update-landing-zone-workflow
-artifact_total: 178
+artifact_total: 185
 collections:
 - collection_type: postman
   name: AWS Control Tower API
@@ -268,37 +361,37 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-control-tower/overview
 - group: design
   href: https://artifacts.apis.io/amazon-control-tower/arazzo/amazon-control-tower-create-landing-zone-workflow.yml
-  title: ''
+  title: AWS Control Tower Create Landing Zone and Confirm
   type: Arazzo
   url: arazzo/amazon-control-tower-create-landing-zone-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-control-tower/arazzo/amazon-control-tower-disable-control-workflow.yml
-  title: ''
+  title: AWS Control Tower Disable Control and Confirm
   type: Arazzo
   url: arazzo/amazon-control-tower-disable-control-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-control-tower/arazzo/amazon-control-tower-enable-baseline-workflow.yml
-  title: ''
+  title: AWS Control Tower Enable Baseline and Confirm
   type: Arazzo
   url: arazzo/amazon-control-tower-enable-baseline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-control-tower/arazzo/amazon-control-tower-enable-control-workflow.yml
-  title: ''
+  title: AWS Control Tower Enable Control and Confirm
   type: Arazzo
   url: arazzo/amazon-control-tower-enable-control-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-control-tower/arazzo/amazon-control-tower-update-enabled-baseline-workflow.yml
-  title: ''
+  title: AWS Control Tower Update Enabled Baseline and Confirm
   type: Arazzo
   url: arazzo/amazon-control-tower-update-enabled-baseline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-control-tower/arazzo/amazon-control-tower-update-enabled-control-workflow.yml
-  title: ''
+  title: AWS Control Tower Update Enabled Control and Confirm
   type: Arazzo
   url: arazzo/amazon-control-tower-update-enabled-control-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-control-tower/arazzo/amazon-control-tower-update-landing-zone-workflow.yml
-  title: ''
+  title: AWS Control Tower Update Landing Zone and Confirm
   type: Arazzo
   url: arazzo/amazon-control-tower-update-landing-zone-workflow.yml
 - group: start
@@ -367,6 +460,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-control-tower-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-control-tower/terms/amazon-control-tower-terms-of-service.yml
   title: ''
@@ -553,6 +650,21 @@ finops:
   slug: amazon-control-tower-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-control-tower.png
+integrations:
+- description: Native integration with AWS Organizations for multi-account structure, OU management, and account creation within a Control Tower landing zone.
+  name: AWS Organizations
+- description: Account Factory integration through AWS Service Catalog for self-service account provisioning with pre-approved configurations.
+  name: AWS Service Catalog
+- description: All Control Tower API calls are logged to AWS CloudTrail for audit trails, security investigations, and compliance reporting.
+  name: AWS CloudTrail
+- description: Detective controls are implemented using AWS Config rules to continuously evaluate resource compliance within managed accounts.
+  name: AWS Config
+- description: Integrate Control Tower findings with AWS Security Hub for centralized security posture management and cross-account visibility.
+  name: AWS Security Hub
+- description: Launch landing zones and enable controls using CloudFormation templates and resource providers for infrastructure-as-code governance.
+  name: AWS CloudFormation
+- description: Community-supported Terraform providers for managing Control Tower landing zones, controls, and account factory configurations.
+  name: Terraform
 json_schemas:
 - name: ListTagsForResourceInput
   property_count: 1
@@ -847,12 +959,12 @@ overview: 'Amazon Control Tower is listed with 4 APIs on the [APIs.io](https://a
   The Amazon Control Tower catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Control Tower''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 53 more developer resources.'
+  Amazon Control Tower''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 54 more developer resources.'
 plans:
 - name: Amazon Control Tower Plans Pricing
   plan_count: 1
   slug: amazon-control-tower-plans-pricing
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Amazon Control Tower Rate Limits
@@ -895,14 +1007,14 @@ rules:
   slug: amazon-control-tower-spectral-rules
 score:
   band: exemplar
-  composite: 71.8
+  composite: 72.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -912,15 +1024,15 @@ score:
       weight: 0.1
     base: 69.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.83
+    uncapped: 72.04
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 80.0
     catalog_earned_first_party: 8.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.7
+  delta: 0.2
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -928,7 +1040,7 @@ score:
     developer_ergonomics: 72.7
     discoverability: 91.1
     operational_transparency: 35.7
-  previous_composite: 67.1
+  previous_composite: 71.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -944,9 +1056,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.8
-  scored_at: '2026-12-12'
+  score: 53.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 101
   human_in_the_loop: 0
@@ -1015,7 +1019,7 @@ common:
   url: plans/braintrust-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/braintrust/capabilities/braintrust-capability-edges.yml
-  title: ''
+  title: Braintrust Business Capability Map
   type: CapabilityMap
   url: capabilities/braintrust-capability-edges.yml
 - group: operate
@@ -1027,7 +1031,7 @@ common:
   type: Releases
   url: https://github.com/braintrustdata/autoevals/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/braintrustdata/autoevals/blob/main/LICENSE
 - group: agent
@@ -1383,7 +1387,7 @@ plans:
 - name: Braintrust Price Estimates
   plan_count: 0
   slug: braintrust-price-estimates
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Braintrust Rate Limits
@@ -1402,20 +1406,20 @@ rules:
     warn: 17
   slug: braintrust-rules
 score:
-  band: strong
-  composite: 65.3
+  band: exemplar
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.24
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 19.5
       weight: 0.15
     - against: base
-      contribution: -4.19
+      contribution: -2.23
       facet: open_source
-      score: 25.0
+      score: 44.6
       weight: 0.1
     - against: peer mean
       contribution: 2.62
@@ -1425,15 +1429,15 @@ score:
       weight: 0.1
     base: 66.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.28
+    uncapped: 67.57
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 79.8
     catalog_earned_first_party: 12.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 17.4
+  delta: 2.3
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -1449,8 +1453,8 @@ score:
       reason: not_a_repo
   open_source:
     applies: true
-    score: 25.0
-  previous_composite: 47.9
+    score: 44.6
+  previous_composite: 65.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1466,10 +1470,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

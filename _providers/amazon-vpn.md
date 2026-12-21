@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-12-12'
+  score: 37.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -125,7 +129,7 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-vpn/overview
 - group: other
   href: https://artifacts.apis.io/amazon-vpn/capabilities/amazon-vpn-capability-edges.yml
-  title: ''
+  title: Amazon VPN Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-vpn-capability-edges.yml
 - group: agent
@@ -198,142 +202,146 @@ common:
   type: GitHubOrganization
   url: https://github.com/aws
 - group: build
-  href: https://artifacts.apis.io/amazon-vpn/packages/amazon-vpn-packages.yml
   title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
+- group: build
+  href: https://artifacts.apis.io/amazon-vpn/packages/amazon-vpn-packages.yml
+  title: AWS SDK and CLI packages carrying the VPN operations
   type: Packages
   url: packages/amazon-vpn-packages.yml
 - group: build
   href: https://artifacts.apis.io/amazon-vpn/packages/amazon-vpn-packages.yml
-  title: ''
+  title: First-party AWS SDKs (EC2 clients) for AWS VPN
   type: SDKs
   url: packages/amazon-vpn-packages.yml
 - group: agent
   href: https://artifacts.apis.io/amazon-vpn/well-known/amazon-vpn-well-known.yml
-  title: ''
+  title: .well-known probe index (security.txt served at aws.amazon.com)
   type: WellKnown
   url: well-known/amazon-vpn-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/amazon-vpn/well-known/amazon-vpn-security.txt
-  title: ''
+  title: AWS security.txt (RFC 9116)
   type: SecurityTxt
   url: well-known/amazon-vpn-security.txt
 - group: auth
-  title: ''
+  title: AWS Vulnerability Disclosure Program
   type: Security
   url: https://vdp.aws.security/
 - group: auth
-  title: ''
+  title: AWS compliance programs and certifications
   type: Compliance
   url: https://aws.amazon.com/compliance/programs/
 - group: agent
   href: https://artifacts.apis.io/amazon-vpn/mcp/amazon-vpn-mcp.yml
-  title: ''
+  title: AWS MCP servers reaching the VPN surface
   type: MCPServer
   url: mcp/amazon-vpn-mcp.yml
 - group: build
   href: https://artifacts.apis.io/amazon-vpn/mcp/amazon-vpn-tool-crosswalk.yml
-  title: ''
+  title: MCP tool to EC2 VPN action crosswalk
   type: ToolCrosswalk
   url: mcp/amazon-vpn-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/amazon-vpn/llms/amazon-vpn-llms.txt
-  title: ''
+  title: AWS Site-to-Site VPN llms.txt (published by AWS)
   type: LLMsTxt
   url: llms/amazon-vpn-llms.txt
 - group: other
   href: https://artifacts.apis.io/amazon-vpn/overlays/amazon-vpn-aws-vpn-api-overlay.yaml
-  title: ''
+  title: API Evangelist Overlay for the AWS VPN API
   type: Overlay
   url: overlays/amazon-vpn-aws-vpn-api-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/amazon-vpn/conformance/amazon-vpn-conformance.yml
-  title: ''
+  title: Standards conformance (API layer and IPsec/IKE/BGP domain layer)
   type: Conformance
   url: conformance/amazon-vpn-conformance.yml
 - group: design
   href: https://artifacts.apis.io/amazon-vpn/errors/amazon-vpn-problem-types.yml
-  title: ''
+  title: Amazon EC2 Query API error catalog for the VPN actions
   type: ErrorCatalog
   url: errors/amazon-vpn-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/amazon-vpn/lifecycle/amazon-vpn-lifecycle.yml
-  title: ''
+  title: Versioning, maintenance and retired-surface record
   type: Lifecycle
   url: lifecycle/amazon-vpn-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/amazon-vpn/conventions/amazon-vpn-conventions.yml
-  title: ''
+  title: Cross-cutting API conventions, dry-run and reversibility
   type: Conventions
   url: conventions/amazon-vpn-conventions.yml
 - group: design
   href: https://artifacts.apis.io/amazon-vpn/conventions/amazon-vpn-conventions.yml
-  title: ''
+  title: Idempotency contract (CreateVpnConnection by default, ClientToken on four Client VPN actions)
   type: Idempotency
   url: conventions/amazon-vpn-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/amazon-vpn/changelog/amazon-vpn-changelog.yml
-  title: ''
+  title: AWS Site-to-Site VPN document history
   type: ChangeLog
   url: changelog/amazon-vpn-changelog.yml
 - group: build
   href: https://artifacts.apis.io/amazon-vpn/cli/amazon-vpn-cli.yml
-  title: ''
+  title: AWS CLI command surface for AWS VPN (aws ec2)
   type: CLI
   url: cli/amazon-vpn-cli.yml
 - group: design
   href: https://artifacts.apis.io/amazon-vpn/data-model/amazon-vpn-data-model.yml
-  title: ''
+  title: AWS VPN entity relationship graph
   type: DataModel
   url: data-model/amazon-vpn-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/amazon-vpn/skills/_index.yml
-  title: ''
+  title: Agent Skills for AWS VPN flows
   type: AgentSkill
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/amazon-vpn/asyncapi/amazon-vpn-events.yml
-  title: ''
+  title: AWS VPN event surface (AWS Health Dashboard / EventBridge)
   type: EventCatalog
   url: asyncapi/amazon-vpn-events.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-vpn/plans/amazon-vpn-plans-pricing.yml
-  title: ''
+  title: Published AWS VPN pricing
   type: Plans
   url: plans/amazon-vpn-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/amazon-vpn/rate-limits/amazon-vpn-rate-limits.yml
-  title: ''
+  title: Amazon EC2 Query API throttling for the VPN actions
   type: RateLimits
   url: rate-limits/amazon-vpn-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-vpn/finops/amazon-vpn-finops.yml
-  title: ''
+  title: FinOps framework mapping
   type: FinOps
   url: finops/amazon-vpn-finops.yml
 - group: build
   href: https://artifacts.apis.io/amazon-vpn/examples/amazon-vpn-example.json
-  title: ''
+  title: AWS VPN request/response example
   type: Examples
   url: examples/amazon-vpn-example.json
 - group: design
   href: https://artifacts.apis.io/amazon-vpn/json-ld/amazon-vpn-context.jsonld
-  title: ''
+  title: JSON-LD context
   type: JSONLDContext
   url: json-ld/amazon-vpn-context.jsonld
 - group: docs
-  title: ''
+  title: Amazon EC2 API Reference - Actions
   type: APIReference
   url: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Operations.html
 - group: start
-  title: ''
+  title: Get started with Site-to-Site VPN
   type: GettingStarted
   url: https://docs.aws.amazon.com/vpn/latest/s2svpn/SetUpVPNConnections.html
 - group: commercial
-  title: ''
+  title: AWS VPN pricing
   type: Pricing
   url: https://aws.amazon.com/vpn/pricing/
 - group: company
-  title: ''
+  title: AWS Networking & Content Delivery Blog
   type: Blog
   url: https://aws.amazon.com/blogs/networking-and-content-delivery/
 - group: commercial
@@ -386,12 +394,12 @@ overview: 'Amazon VPN publishes 1 API contract, indexed on the [APIs.io](https:/
   The Amazon VPN catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Amazon VPN''s developer surface includes authentication, developer portal, documentation, developer console, support, signup flow, changelog, and 50 more developer resources.'
+  Amazon VPN''s developer surface includes authentication, developer portal, documentation, developer console, support, signup flow, changelog, and 51 more developer resources.'
 plans:
 - name: Amazon VPN Plans Pricing
   plan_count: 5
   slug: amazon-vpn-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 7
   name: Amazon VPN Rate Limits
@@ -427,10 +435,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -440,7 +448,7 @@ score:
       weight: 0.1
     base: 72.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.58
+    uncapped: 74.63
   coverage:
     artifact_dirs: 41
     catalog_earned: 78.0
@@ -448,7 +456,7 @@ score:
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 45.5
@@ -461,7 +469,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.4
+  previous_composite: 74.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -477,9 +485,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

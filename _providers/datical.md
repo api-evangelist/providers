@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Datical API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-30); not the provider's own document.
@@ -157,7 +161,7 @@ overview: 'Datical is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Datical''s developer surface includes support, pricing, getting-started guide, engineering blog, documentation, and 14 more developer resources.'
-random_paper: 22
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 63
@@ -173,18 +177,18 @@ rules:
   slug: datical-rules
 score:
   band: emerging
-  composite: 25.6
+  composite: 25.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     base: 24.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.63
+    uncapped: 25.94
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.8
@@ -192,7 +196,7 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.3
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
@@ -206,7 +210,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.0
+  previous_composite: 25.6
   provenance:
     conformance: derived
     contracts:
@@ -220,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

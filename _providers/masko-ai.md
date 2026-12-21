@@ -14,33 +14,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.5
-  scored_at: '2026-11-21'
+  score: 56.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 106
   human_in_the_loop: 2
@@ -156,6 +163,11 @@ asyncapis:
   name: Masko Ai Webhooks
   slug: masko-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/masko-ai/capabilities/masko-ai-capability-edges.yml
+  title: Masko AI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/masko-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/masko-ai/agentic-access/masko-ai-agentic-access.yml
   title: ''
@@ -326,14 +338,14 @@ modified: '2026-11-18'
 name: Masko AI
 nav: Providers
 network: true
-overview: 'Masko AI publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analyze API, Assets API, Authentication API, and 17 more. Tagged areas include Animated Characters, Mobile App SDK, Web App Integration, REST API, and Cross‑Platform Player.
+overview: 'Masko AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Analyze API, Assets API, Authentication API, and 17 more. Tagged areas include Animated Characters, Mobile App SDK, Web App Integration, REST API, and Cross‑Platform Player.
 
 
   The Masko AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Masko AI''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, and 24 more developer resources.'
-random_paper: 2
+  Masko AI''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, and 25 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -349,32 +361,46 @@ rules:
   slug: masko-ai-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
-    base: 45.32
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.85
+    uncapped: 44.67
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 68.7
-    developer_ergonomics: 58.9
-    discoverability: 66.1
+    developer_ergonomics: 52.9
+    discoverability: 73.2
     operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,13 +416,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/masko-ai/masko-ai-2026-12-08T230301.png
 security:
 - kind: authentication
   name: Masko AI Authentication

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -207,31 +211,31 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/seatgeek
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://seatgeek.com
 - group: start
-  title: ''
+  title: Developer Portal
   type: Portal
   url: https://seatgeek.com/build
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://seatgeek.github.io/
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/seatgeek
 - group: build
-  title: ''
+  title: iOS SDK
   type: SDKs
   url: https://github.com/seatgeek/SGAPI
 - group: operate
-  title: ''
+  title: API Support
   type: Support
   url: https://github.com/seatgeek/api-support
 - group: commercial
-  title: ''
+  title: API Terms
   type: TermsOfService
   url: https://seatgeek.com/api-terms
 - group: docs
@@ -265,9 +269,16 @@ common:
   type: Vocabulary
   url: vocabulary/seatgeek-vocabulary.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/seatgeek/mcp-pdb
+coverage:
+  detail: Developer portal requires login and renders via JavaScript, preventing machine-readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://developer.seatgeek.com/
+  reason: partner-login
+  state: gated
 created: '2026-05-02'
 description: SeatGeek is a live event ticketing and discovery platform that aggregates ticket inventory from multiple sources and provides a transparent, data-driven ticket buying experience. The SeatGeek Platform API gives developers access to a canonical dataset of live events including concerts, sports, and theater performances, along with performer and venue information, seating maps, ticket pricing, and personalized event recommendations. The API uses HTTP Basic Auth or query parameter authentication with a client ID and supports RESTful access to events, performers, venues, and taxonomies.
 examples:
@@ -368,26 +379,26 @@ rules:
   slug: seatgeek-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 41.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 16.1
       weight: 0.15
     base: 40.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.76
+    uncapped: 40.97
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.2
   facets:
     access_clarity: 14.9
     contract_governance: 31.8
@@ -395,7 +406,7 @@ score:
     developer_ergonomics: 43.0
     discoverability: 68.3
     operational_transparency: 11.9
-  previous_composite: 38.8
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -410,9 +421,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

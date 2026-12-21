@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: /API
@@ -93,39 +97,39 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/opentopography
 - group: company
-  title: ''
+  title: OpenTopography
   type: Website
   url: https://opentopography.org/
 - group: start
-  title: ''
+  title: Portal
   type: Portal
   url: https://portal.opentopography.org/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://portal.opentopography.org/apidocs
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://opentopography.org/blog
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/OpenTopography
 - group: operate
-  title: ''
+  title: Contact
   type: Support
   url: https://opentopography.org/contact
 - group: other
-  title: ''
+  title: Citations
   type: Citations
   url: https://opentopography.org/citations
 - group: commercial
-  title: ''
+  title: Privacy
   type: Privacy
   url: https://opentopography.org/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://opentopography.org/usageterms
 - group: commercial
@@ -170,7 +174,7 @@ plans:
 - name: OpenTopography API Plans Pricing
   plan_count: 3
   slug: opentopography-api-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: OpenTopography API Rate Limits
@@ -190,18 +194,18 @@ rules:
   slug: opentopography-api-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 32.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -1.15
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 7.4
       weight: 0.15
     base: 33.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.11
+    uncapped: 32.05
   coverage:
     artifact_dirs: 16
     catalog_earned: 42.5
@@ -217,7 +221,7 @@ score:
     developer_ergonomics: 25.6
     discoverability: 57.1
     operational_transparency: 11.9
-  previous_composite: 32.2
+  previous_composite: 32.1
   provenance:
     contracts:
       callable: 0.0
@@ -229,9 +233,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

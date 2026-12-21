@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -70,86 +74,86 @@ common:
   type: DomainSecurity
   url: security/jet2-domain-security.yml
 - group: company
-  title: ''
+  title: Jet2.com
   type: Website
   url: https://www.jet2.com/
 - group: company
-  title: ''
+  title: Jet2holidays
   type: Website
   url: https://www.jet2holidays.com/
 - group: start
-  title: ''
+  title: Jet2holidays trade site for independent travel agents
   type: PartnerPortal
   url: https://trade.jet2holidays.com/
 - group: commercial
-  title: ''
+  title: Jet2holidays Limited standard agency agreement (April 2025)
   type: AgencyAgreement
   url: https://www.jet2holidays.com/-/media/pdfs/agency%20agreement_april_2025.pdf
 - group: commercial
-  title: ''
+  title: Jet2holidays Limited standard agency agreement (effective 26 May 2021)
   type: AgencyAgreement
   url: https://www.jet2holidays.com/-/media/pdfs/new_agencyagreement_jet2holidays.pdf
 - group: other
-  title: ''
+  title: ATOL protection
   type: ConsumerProtection
   url: https://www.jet2holidays.com/atol
 - group: commercial
-  title: ''
+  title: Carrier information and liability notice (consumer legal notice, not API documentation)
   type: LegalNotice
   url: https://www.jet2.com/en/carrier-information-and-liability-notice
 - group: company
-  title: ''
+  title: About us
   type: About
   url: https://www.jet2.com/en/about-us
 - group: company
-  title: ''
+  title: Jet2 plc corporate and investor site
   type: InvestorRelations
   url: https://www.jet2plc.com/
 - group: other
-  title: ''
+  title: Jet2 plc
   type: Wikipedia
   url: https://en.wikipedia.org/wiki/Jet2_plc
 - group: other
-  title: ''
+  title: Jet2.com
   type: Wikipedia
   url: https://en.wikipedia.org/wiki/Jet2.com
 - group: commercial
-  title: ''
+  title: Jet2 plc privacy policy (corporate site)
   type: PrivacyPolicy
   url: https://www.jet2plc.com/privacy
 - group: company
-  title: ''
+  title: Jet2 Travel Technologies (J2TT) — in-house development centre, Pune, India
   type: About
   url: https://jet2traveltech.com/
 - group: company
-  title: ''
+  title: Jet2 Travel Technologies engineering blog
   type: Blog
   url: https://jet2traveltech.com/blogs
 - group: company
-  title: ''
+  title: Jet2 Travel Technologies blog RSS feed
   type: BlogRSS
   url: https://jet2traveltech.com/blogs/feed/
 - group: other
-  title: ''
+  title: Jet2 Design System documentation (Supernova; login required)
   type: DesignSystem
   url: https://design.jet2.com/
 - group: build
-  title: ''
+  title: Jet2 Digital on Azure DevOps (private; no public GitHub organisation)
   type: SourceCode
   url: https://jet2tfs.visualstudio.com/Jet2Digital
 - group: build
   href: https://artifacts.apis.io/jet2/packages/jet2-packages.yml
-  title: ''
+  title: Public first-party packages — two npm design-system packages, no API SDK
   type: Packages
   url: packages/jet2-packages.yml
 - group: design
   href: https://artifacts.apis.io/jet2/components/jet2-components.yml
-  title: ''
+  title: Jet2 Design System — tokens, themes and React components
   type: Components
   url: components/jet2-components.yml
 - group: agent
   href: https://artifacts.apis.io/jet2/llms/jet2-llms.txt
-  title: ''
+  title: Generated llms.txt for Jet2 (not published by Jet2)
   type: LLMsTxt
   url: llms/jet2-llms.txt
 - group: other
@@ -181,21 +185,21 @@ overview: 'Jet2 is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
 
   Jet2''s developer surface includes engineering blog and 24 more developer resources.'
-random_paper: 9
+random_paper: 13
 score:
   band: minimal
-  composite: 8.0
+  composite: 9.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.56
+      contribution: -1.38
       facet: regulatory
-      mean: 20.4
-      score: 3.3
+      mean: 15.1
+      score: 5.9
       weight: 0.15
     base: 10.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.02
+    uncapped: 9.2
   coverage:
     artifact_dirs: 15
     catalog_earned: 27.0
@@ -203,7 +207,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 1.2
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
@@ -219,18 +223,18 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 6.6
+  previous_composite: 8.0
   provenance:
     conformance: unknown
     mcp: unknown
   regulatory:
     applies: true
-    matched_via: tags
-    regime: Telecommunications
-    regime_id: telecommunications
-    score: 3.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 5.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -63,21 +67,74 @@ apis:
   baseurl_source: declared
   description: File upload endpoints
   name: SpAItial Files API
+  phrasing_intents:
+  - id: V1Files_listFiles
+    intent: List files uploaded by this key
+    question: Which files have I uploaded with this API key?
+  - id: V1Files_uploadFile
+    intent: Upload a file for world generation
+    question: How do I upload an image to use in world generation?
+  phrasing_ops: 2
   slug: spaitial-files-api
 - baseURL: https://api.spaitial.ai
   baseurl_source: declared
   description: Model discovery endpoints
   name: SpAItial Models API
+  phrasing_intents:
+  - id: V1Models_listModels
+    intent: List available 3D model generation models
+    question: Which AI models can I use to generate 3D worlds?
+  phrasing_ops: 1
   slug: spaitial-models-api
 - baseURL: https://api.spaitial.ai
   baseurl_source: declared
   description: The panoramas API from SpAItial — 4 operation(s) for panoramas.
   name: SpAItial Panoramas API
+  phrasing_intents:
+  - id: V1Panoramas_editPanorama
+    intent: Edit a panorama with a prompt
+    question: How do I improve a panorama with a text prompt and reference images?
+  - id: V1Panoramas_listPanoramas
+    intent: List my panoramas
+    question: Which panoramas have I created with this API key?
+  - id: V1Panoramas_getPanorama
+    intent: Get a panorama
+    question: What are the details of one of my panoramas?
+  - id: V1Panoramas_downloadPanorama
+    intent: Download a panorama image
+    question: How do I download the image of a panorama?
+  phrasing_ops: 4
   slug: spaitial-panoramas-api
 - baseURL: https://api.spaitial.ai
   baseurl_source: declared
   description: World generation endpoints
   name: SpAItial Worlds API
+  phrasing_intents:
+  - id: V1Worlds_createJob
+    intent: Generate a 3D world
+    question: How do I generate a 3D world from a prompt?
+  - id: V1Worlds_listJobs
+    intent: List my world generation jobs
+    question: Which world generation jobs have I created with this API key?
+  - id: V1Worlds_getJobStatus
+    intent: Check a world generation job's status
+    question: Has my world generation job finished yet?
+  - id: V1Worlds_getJobResult
+    intent: Get the full result of a world job
+    question: Where do I get the finished world file after generation?
+  - id: V1Worlds_updateWorld
+    intent: Change a world's title or visibility
+    question: Can I make a generated world public or private?
+  - id: V1Worlds_cancelJob
+    intent: Cancel a world generation job
+    question: Can I stop a world generation job that's still running?
+  - id: V1Worlds_createExport
+    intent: Start or retrieve a world export
+    question: How do I export the collision mesh of a completed world?
+  - id: V1Worlds_getExport
+    intent: Check a world export's status
+    question: Is my world export ready to download?
+  phrasing_ops: 11
   slug: spaitial-worlds-api
 artifact_total: 21
 asyncapis:
@@ -203,7 +260,7 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: SpAItial MCP Server
   type: MCPServer
   url: https://mcp.spaitial.ai/mcp
 - group: start
@@ -276,11 +333,11 @@ common:
   type: DataLicense
   url: data-license/spaitial-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.spaitial.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://spaitial.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -335,14 +392,14 @@ scopes:
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 55.4
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 1.68
       facet: regulatory
       mean: 17.9
-      score: 26.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -352,7 +409,7 @@ score:
       weight: 0.1
     base: 54.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.44
+    uncapped: 55.84
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -368,7 +425,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 75.0
     operational_transparency: 31.0
-  previous_composite: 55.0
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -384,9 +441,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -400,7 +457,7 @@ security:
 - kind: domain-security
   name: SpAItial Domain Security
   slug: spaitial-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
 skills:
 - name: spaitial-create-world-from-image

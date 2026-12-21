@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 5
@@ -61,61 +65,190 @@ apis:
   baseurl_source: declared
   description: The Audio API from Captions — 1 operation(s) for audio.
   name: Captions Audio API
+  phrasing_intents:
+  - id: generate_text_to_speech_v1_audio_text_to_speech__voice_id__post
+    intent: Generate speech from text synchronously
+    question: How do I turn a script into spoken audio with a specific voice?
+  phrasing_ops: 1
   slug: captions-audio-api
 - baseURL: https://api.mirage.app
   baseurl_source: declared
   description: The health API from Captions — 1 operation(s) for health.
   name: Captions Health API
+  phrasing_intents:
+  - id: health_check_health_get
+    intent: Check the service health
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: captions-health-api
 - baseURL: https://api.mirage.app
   baseurl_source: declared
   description: The internal API from Captions — 8 operation(s) for internal.
   name: Captions Internal API
+  phrasing_intents:
+  - id: purge_retention_internal_retention_purge_post
+    intent: Purge retention records
+    question: How do I run a retention purge pass for Mirage?
+  - id: create_api_key_internal_api_keys_generate_post
+    intent: Create an API key for a user
+    question: How do I generate a new API key for a user?
+  - id: revoke_api_key_internal_api_keys__key_id__post
+    intent: Revoke an API key
+    question: How do I revoke a user's API key?
+  - id: list_user_api_keys_internal_api_keys_user__user_id__get
+    intent: List a user's API keys
+    question: Which API keys does a user have?
+  - id: create_rate_limit_override_internal_rate_limits_overrides_post
+    intent: Create a rate limit override
+    question: How do I raise the rate limits for an org or user?
+  - id: list_rate_limit_overrides_internal_rate_limits_overrides_get
+    intent: List rate limit overrides
+    question: What rate limit overrides are in place?
+  - id: get_rate_limit_override_internal_rate_limits_overrides__identifier__get
+    intent: Get a rate limit override
+    question: What limits does a particular rate limit override set?
+  - id: update_rate_limit_override_internal_rate_limits_overrides__identifier__put
+    intent: Update a rate limit override
+    question: How do I raise the token refill rate on an existing override?
+  phrasing_ops: 10
   slug: captions-internal-api
 - baseURL: https://api.mirage.app
   baseurl_source: declared
   description: The Meta Text Overlays API from Captions — 2 operation(s) for meta text overlays.
   name: Captions Meta Text Overlays API
+  phrasing_intents:
+  - id: create_meta_text_overlay_v1_meta_text_overlays_post
+    intent: Overlay text on a video
+    question: How do I put captions or text on a video with AI?
+  - id: get_meta_text_overlay_v1_meta_text_overlays__text_overlay_id__get
+    intent: Get a text overlay
+    question: What text and font did a video overlay use?
+  phrasing_ops: 2
   slug: captions-meta-text-overlays-api
 - baseURL: https://api.mirage.app
   baseurl_source: declared
   description: The root API from Captions — 1 operation(s) for root.
   name: Captions Root API
+  phrasing_intents:
+  - id: root__get
+    intent: Get the API root
+    question: What does the API root return?
+  phrasing_ops: 1
   slug: captions-root-api
 - baseURL: https://api.mirage.app
   baseurl_source: declared
   description: The Video Captions API from Captions — 3 operation(s) for video captions.
   name: Captions Video Captions API
+  phrasing_intents:
+  - id: create_captioned_video_v1_videos_captions_post
+    intent: Add captions to a video
+    question: How do I generate a captioned video from my own footage?
+  - id: list_caption_templates_v1_videos_captions_templates_get
+    intent: List caption style templates
+    question: What caption styles can I use when captioning a video?
+  - id: get_caption_template_v1_videos_captions_templates__template_id__get
+    intent: Get a caption style template
+    question: What does a specific caption template look like?
+  phrasing_ops: 3
   slug: captions-video-captions-api
 - baseURL: https://api.mirage.app
   baseurl_source: declared
   description: The Videos API from Captions — 3 operation(s) for videos.
   name: Captions Videos API
+  phrasing_intents:
+  - id: create_video_generation_v1_videos_post
+    intent: Generate a video from audio
+    question: How do I generate a video from a driving audio file?
+  - id: list_videos_v1_videos_get
+    intent: List my generated videos
+    question: Which videos have I generated with Mirage?
+  - id: get_video_status_v1_videos__video_id__get
+    intent: Check a video's status
+    question: Has my generated video finished processing?
+  - id: get_video_content_v1_videos__video_id__content_get
+    intent: Download a generated video
+    question: How do I download the finished video?
+  phrasing_ops: 4
   slug: captions-videos-api
 - baseURL: https://api.mirage.app
   baseurl_source: declared
   description: Generate UGC-style AI advertising videos using AI creators
   name: Captions AI Ads API
+  phrasing_intents:
+  - id: submitAdsJob
+    intent: Generate a UGC-style AI ad video
+    question: How do I create a UGC-style AI ad video with a script and media?
+  - id: pollAdsJob
+    intent: Check an AI ad video job
+    question: Has my AI ad video finished generating?
+  phrasing_ops: 2
   slug: captions-ai-ads-api
 - baseURL: https://api.mirage.app
   baseurl_source: declared
   description: Generate talking-head videos using community AI avatars or AI Twins
   name: Captions AI Creator API
+  phrasing_intents:
+  - id: listCreators
+    intent: List AI Creators (avatars)
+    question: Which community avatars can I use for talking-head videos?
+  - id: submitCreatorJob
+    intent: Generate a talking-head video with an avatar
+    question: How do I generate a talking-head video with an AI Creator avatar?
+  - id: pollCreatorJob
+    intent: Check an avatar video job
+    question: Has my talking-head video finished generating?
+  phrasing_ops: 3
   slug: captions-ai-creator-api
 - baseURL: https://api.mirage.app
   baseurl_source: declared
   description: The Catalog API from Captions — 2 operation(s) for catalog.
   name: Captions Catalog API
+  phrasing_intents:
+  - id: list_avatars_v1_avatars_get
+    intent: List AI avatar characters
+    question: Which AI avatar characters can I use in Mirage?
+  - id: list_voices_v1_voices_get
+    intent: List AI voice characters
+    question: Which AI voices are available for my video?
+  phrasing_ops: 2
   slug: captions-catalog-api
 - baseURL: https://api.mirage.app
   baseurl_source: declared
   description: The internal-fal API from Captions — 5 operation(s) for internal-fal.
   name: Captions Internal Fal API
+  phrasing_intents:
+  - id: submit_fal_reference_to_video_internal_fal_videos_reference_to_video_post
+    intent: Generate a video from an audio reference
+    question: How do I generate a video from an audio file and an actor?
+  - id: submit_fal_text_to_video_internal_fal_videos_text_to_video_post
+    intent: Generate a video from a script
+    question: How do I turn a script into a video with a specific actor?
+  - id: get_fal_video_status_internal_fal_videos__video_id__get
+    intent: Check a generated video's status
+    question: Has my generated video finished yet?
+  - id: cancel_fal_video_internal_fal_videos__video_id__cancel_post
+    intent: Cancel a video generation
+    question: How do I stop a video generation that is still running?
+  - id: acknowledge_fal_video_delivered_internal_fal_videos__video_id__delivered_post
+    intent: Mark a generated video as delivered
+    question: How do I confirm a generated video was received?
+  phrasing_ops: 5
   slug: captions-internal-fal-api
 - baseURL: https://api.mirage.app
   baseurl_source: declared
   description: The Videos v2 API from Captions — 2 operation(s) for videos v2.
   name: Captions Videos v2 API
+  phrasing_intents:
+  - id: create_video_v2_videos_post
+    intent: Generate a video from a script or audio
+    question: How do I generate a video from a script and an avatar?
+  - id: list_videos_v2_videos_get
+    intent: List my generated videos
+    question: Which videos have I generated with Mirage?
+  - id: get_video_v2_videos__video_id__get
+    intent: Check a video's status or download it
+    question: Has my generated video finished processing?
+  phrasing_ops: 3
   slug: captions-videos-v2-api
 artifact_total: 68
 collections:
@@ -199,7 +332,7 @@ common:
   url: vendors/captions-vendors.yml
 - group: other
   href: https://artifacts.apis.io/captions/capabilities/captions-capability-edges.yml
-  title: ''
+  title: Captions Business Capability Map
   type: CapabilityMap
   url: capabilities/captions-capability-edges.yml
 - group: other
@@ -382,11 +515,11 @@ common:
   type: DataLicense
   url: data-license/captions-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://captions.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://captions.ai/.well-known/skills/index.json
 created: '2026-07-17'
@@ -559,14 +692,14 @@ rules:
   slug: captions-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: 0.89
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 23.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -574,9 +707,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.42
+    base: 57.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.3
+    uncapped: 57.62
   coverage:
     artifact_dirs: 46
     catalog_earned: 69.0
@@ -584,11 +717,11 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.3
   facets:
     access_clarity: 57.4
     contract_governance: 45.5
-    contract_quality: 65.5
+    contract_quality: 65.6
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 40.5
@@ -597,7 +730,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.1
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -613,9 +746,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

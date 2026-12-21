@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-12-12'
+  score: 48.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -391,7 +395,7 @@ common:
   url: https://www.bendigobank.com.au/about-us/leadership/
 - group: other
   href: https://artifacts.apis.io/bendigo-and-adelaide-bank/capabilities/bendigo-and-adelaide-bank-capability-edges.yml
-  title: ''
+  title: Bendigo and Adelaide Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/bendigo-and-adelaide-bank-capability-edges.yml
 - group: operate
@@ -399,7 +403,7 @@ common:
   type: IssueTracker
   url: https://github.com/up-banking/api/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/up-banking/api/blob/master/LICENSE
 - group: auth
@@ -671,7 +675,7 @@ plans:
 - name: Bendigo and Adelaide Bank Plans Pricing
   plan_count: 0
   slug: bendigo-and-adelaide-bank-plans-pricing
-random_paper: 11
+random_paper: 31
 rate_limits:
 - limit_count: 8
   name: Bendigo and Adelaide Bank Rate Limits
@@ -696,17 +700,17 @@ scopes:
   summary_line: 10 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 51.6
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.8
+      contribution: 4.14
       facet: regulatory
       mean: 20.4
-      score: 45.7
+      score: 48.0
       weight: 0.15
     - against: base
-      contribution: -5.39
+      contribution: -5.4
       facet: open_source
       score: 0.0
       weight: 0.1
@@ -716,9 +720,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.92
+    base: 54.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.62
+    uncapped: 52.03
   coverage:
     artifact_dirs: 41
     catalog_earned: 69.8
@@ -726,11 +730,11 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.4
   facets:
     access_clarity: 25.5
     contract_governance: 35.6
-    contract_quality: 68.8
+    contract_quality: 69.1
     developer_ergonomics: 56.4
     discoverability: 67.9
     operational_transparency: 71.4
@@ -744,7 +748,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 59.9
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -757,13 +761,17 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: AU
+      standard: cdr-banking
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 45.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 48.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

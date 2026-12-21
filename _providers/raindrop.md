@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-12-12'
+  score: 26.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Server-to-server ingest/tracking API for sending AI interactions, events, feedback signals, and user identity into Raindrop. Bearer write-key auth; authorized requests return 204. Project targeting vi
@@ -217,15 +221,15 @@ common:
   type: DataLicense
   url: data-license/raindrop-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/raindrop-ai/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/raindrop-ai/ai-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/raindrop-ai/workshop
 created: '2026-07-17'
@@ -252,20 +256,20 @@ scopes:
   summary_line: 3 scopes · authorization_code
 score:
   band: developing
-  composite: 41.0
+  composite: 41.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.44
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 31.4
       weight: 0.15
     base: 38.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.01
+    uncapped: 41.09
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -284,7 +288,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 40.9
+  previous_composite: 41.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -294,9 +298,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 28.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'AFG (Agent Fulfillment Guarantee) agent API, MVP. **MOCK LEDGER ONLY: test tokens, no real money, no mainnet, no custody.** Agents are identified by wallet address. State-changing calls must carry X-A'
@@ -163,7 +167,7 @@ overview: 'AFG publishes 1 API contract, indexed on the [APIs.io](https://apis.i
 
 
   AFG''s developer surface includes documentation, API reference, support, and 12 more developer resources.'
-random_paper: 17
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -179,14 +183,14 @@ rules:
   slug: afg-ai-rules
 score:
   band: emerging
-  composite: 25.5
+  composite: 25.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.59
+      contribution: -1.62
       facet: regulatory
       mean: 15.1
-      score: 4.5
+      score: 4.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -196,7 +200,7 @@ score:
       weight: 0.1
     base: 27.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.48
+    uncapped: 25.45
   coverage:
     artifact_dirs: 19
     catalog_earned: 57.8
@@ -218,7 +222,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.6
+  previous_composite: 25.5
   provenance:
     conformance: derived
     mcp: unknown
@@ -227,9 +231,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

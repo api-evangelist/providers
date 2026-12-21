@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-12-12'
+  score: 30.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 337
   human_in_the_loop: 6
@@ -156,7 +160,7 @@ common:
   type: SignUp
   url: https://app.gov.nominal.io
 - group: operate
-  title: ''
+  title: Nominal Status
   type: StatusPage
   url: https://status.nominal.io
 - group: auth
@@ -164,7 +168,7 @@ common:
   type: TrustCenter
   url: https://trust.nominal.io
 - group: auth
-  title: ''
+  title: SOC 2 Type II, CMMC, NIST 800-171
   type: Compliance
   url: https://trust.nominal.io
 - group: agent
@@ -233,7 +237,7 @@ common:
   type: Attestations
   url: compliance/nominal-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nominal-io/skills
 created: '2026-07-17'
@@ -297,7 +301,7 @@ overview: 'Nominal publishes 63 API contracts, indexed on the [APIs.io](https://
 
 
   Nominal''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, CLI, authentication, and 31 more developer resources.'
-random_paper: 22
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -313,14 +317,14 @@ rules:
   slug: nominal-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 61.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.84
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 27.4
       weight: 0.15
     - against: peer mean
       contribution: 9.29
@@ -328,25 +332,25 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 50.4
+    base: 50.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.26
+    uncapped: 61.57
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.6
+  delta: 0.3
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
-    contract_quality: 47.8
+    contract_quality: 47.9
     developer_ergonomics: 62.2
     discoverability: 80.0
     operational_transparency: 50.0
-  previous_composite: 51.7
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -366,10 +370,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 27.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 100.0

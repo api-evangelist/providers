@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 153
   human_in_the_loop: 1
@@ -853,7 +857,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/power-bi/capabilities/power-bi-capability-edges.yml
-  title: ''
+  title: Power BI Business Capability Map
   type: CapabilityMap
   url: capabilities/power-bi-capability-edges.yml
 - group: operate
@@ -986,7 +990,7 @@ common:
   type: DataModel
   url: data-model/power-bi-data-model.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/AI-Powered-Power-BI-reporting-From-design-to-deployment-with/ba-p/5190703
 - group: start
@@ -1082,62 +1086,62 @@ common:
   url: https://github.com/microsoft/PowerBI-CSharp
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-dataset-refresh-poll-workflow.yml
-  title: ''
+  title: Power BI Trigger a Dataset Refresh and Poll to Completion
   type: Arazzo
   url: arazzo/power-bi-dataset-refresh-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-push-dataset-provision-workflow.yml
-  title: ''
+  title: Power BI Create a Push Dataset and Verify Its Schema
   type: Arazzo
   url: arazzo/power-bi-push-dataset-provision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-parameter-update-refresh-workflow.yml
-  title: ''
+  title: Power BI Update Dataset Parameters and Refresh
   type: Arazzo
   url: arazzo/power-bi-parameter-update-refresh-workflow.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-report-clone-rebind-workflow.yml
-  title: ''
+  title: Power BI Clone a Report and Rebind It to Another Dataset
   type: Arazzo
   url: arazzo/power-bi-report-clone-rebind-workflow.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-workspace-provision-access-workflow.yml
-  title: ''
+  title: Power BI Provision a Workspace and Grant Access
   type: Arazzo
   url: arazzo/power-bi-workspace-provision-access-workflow.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-pbix-import-publish-workflow.yml
-  title: ''
+  title: Power BI Import a PBIX and Poll Until Published
   type: Arazzo
   url: arazzo/power-bi-pbix-import-publish-workflow.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-workspace-content-inventory-workflow.yml
-  title: ''
+  title: Power BI Inventory a Workspace's Content
   type: Arazzo
   url: arazzo/power-bi-workspace-content-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-gateway-datasource-audit-workflow.yml
-  title: ''
+  title: Power BI Audit Gateway-Bound Datasources
   type: Arazzo
   url: arazzo/power-bi-gateway-datasource-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-dashboard-tile-embed-workflow.yml
-  title: ''
+  title: Power BI Resolve a Dashboard Tile for Embedding
   type: Arazzo
   url: arazzo/power-bi-dashboard-tile-embed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-report-export-archive-workflow.yml
-  title: ''
+  title: Power BI Export a Report for Archive
   type: Arazzo
   url: arazzo/power-bi-report-export-archive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-dataset-decommission-workflow.yml
-  title: ''
+  title: Power BI Decommission a Dataset After Clearing Dependents
   type: Arazzo
   url: arazzo/power-bi-dataset-decommission-workflow.yml
 - group: design
   href: https://artifacts.apis.io/power-bi/arazzo/power-bi-workspace-access-review-workflow.yml
-  title: ''
+  title: Power BI Review and Adjust Workspace Access
   type: Arazzo
   url: arazzo/power-bi-workspace-access-review-workflow.yml
 - group: commercial
@@ -1958,7 +1962,7 @@ plans:
 - name: Power BI Plans Pricing
   plan_count: 8
   slug: power-bi-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Power BI Rate Limits
@@ -2006,14 +2010,14 @@ scopes:
   summary_line: 17 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 77.7
+  composite: 77.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.53
+      contribution: 3.84
       facet: regulatory
       mean: 13.2
-      score: 43.4
+      score: 38.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2021,9 +2025,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 73.88
+    base: 73.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.71
+    uncapped: 77.07
   coverage:
     artifact_dirs: 47
     catalog_earned: 87.0
@@ -2031,15 +2035,15 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: -0.6
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 74.7
+    contract_quality: 74.9
     developer_ergonomics: 91.3
     discoverability: 76.7
     operational_transparency: 71.4
-  previous_composite: 78.6
+  previous_composite: 77.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2055,9 +2059,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 43.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

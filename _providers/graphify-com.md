@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-12-12'
+  score: 45.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Graphify provides a hosted MCP server and a developer portal; no public OpenAPI spec was found.
@@ -64,7 +68,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/graphify-com/capabilities/graphify-com-capability-edges.yml
-  title: ''
+  title: Graphify Business Capability Map
   type: CapabilityMap
   url: capabilities/graphify-com-capability-edges.yml
 - group: operate
@@ -226,31 +230,31 @@ common:
   type: Website
   url: https://graphify.com/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/graphify-labs/graphify
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/graphify-labs/REAgraph
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/graphify-labs/graphify-codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/graphify-labs/graphify-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/graphify-labs/graphify-mcp
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.graphify.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.graphify.com/.well-known/skills/index.json
 coverage:
@@ -301,7 +305,7 @@ plans:
 - name: Graphify Plans Pricing
   plan_count: 4
   slug: graphify-com-plans-pricing
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Graphify Rate Limits
@@ -321,26 +325,26 @@ rules:
   slug: graphify-com-rules
 score:
   band: strong
-  composite: 54.6
+  composite: 54.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.89
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 34.4
       weight: 0.15
     base: 51.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.56
+    uncapped: 54.43
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 78.8
     catalog_earned_first_party: 24.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
@@ -348,7 +352,7 @@ score:
     developer_ergonomics: 64.4
     discoverability: 76.7
     operational_transparency: 57.1
-  previous_composite: 53.1
+  previous_composite: 54.6
   provenance:
     conformance: first-party
     contracts:
@@ -362,9 +366,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

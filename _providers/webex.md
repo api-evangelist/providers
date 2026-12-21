@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    onboarding_descriptor: true
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-12-12'
+  score: 46.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1071
   human_in_the_loop: 131
@@ -5344,11 +5348,6 @@ common:
   title: ''
   type: Packages
   url: packages/webex-packages.yml
-- group: auth
-  href: https://artifacts.apis.io/webex/well-known/webex-apis-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/webex-apis-security.txt
 - group: build
   href: https://artifacts.apis.io/webex/integrations/webex-integration-edges.yml
   title: ''
@@ -5490,11 +5489,11 @@ common:
   url: https://webex.com
 - group: other
   href: https://artifacts.apis.io/webex/capabilities/webex-capability-edges.yml
-  title: ''
+  title: Webex Business Capability Map
   type: CapabilityMap
   url: capabilities/webex-capability-edges.yml
 - group: other
-  title: ''
+  title: Cisco
   type: ParentCompany
   url: https://apis.io/providers/cisco/
 - group: build
@@ -5526,15 +5525,15 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/webex
 - group: start
-  title: ''
+  title: Webex Developer Portal
   type: Portal
   url: https://developer.webex.com/
 - group: start
-  title: ''
+  title: Getting Started with Webex APIs
   type: GettingStarted
   url: https://developer.webex.com/docs/getting-started
 - group: auth
-  title: ''
+  title: Webex Authentication
   type: Authentication
   url: https://developer.webex.com/docs/authentication
 - group: build
@@ -5550,35 +5549,35 @@ common:
   type: SDKs
   url: https://github.com/webex/webex-android-sdk
 - group: company
-  title: ''
+  title: Webex Developer Blog
   type: Blog
   url: https://developer.webex.com/blog
 - group: operate
-  title: ''
+  title: Webex Status
   type: StatusPage
   url: https://status.webex.com
 - group: operate
-  title: ''
+  title: Webex Developer Support
   type: Support
   url: https://developer.webex.com/support
 - group: commercial
-  title: ''
+  title: Webex Terms of Service
   type: TermsOfService
   url: https://www.cisco.com/c/en/us/about/legal/terms-conditions.html
 - group: commercial
-  title: ''
+  title: Webex Privacy Policy
   type: PrivacyPolicy
   url: https://www.cisco.com/c/en/us/about/legal/privacy-full.html
 - group: operate
-  title: ''
+  title: Webex Rate Limits
   type: RateLimits
   url: https://developer.webex.com/docs/rate-limiting
 - group: build
-  title: ''
+  title: Webex GitHub Organization
   type: GitHubOrganization
   url: https://github.com/webex
 - group: build
-  title: ''
+  title: Webex OpenAPI Specifications
   type: GitHubRepository
   url: https://github.com/webex/webex-openapi-specs
 - group: design
@@ -5612,23 +5611,23 @@ common:
   type: JSONLD
   url: json-ld/webex-device-context.jsonld
 - group: other
-  title: ''
+  title: Cisco Collaboration Hybrid Solutions
   type: Subsidiary
   url: https://apis.io/providers/cisco-collaboration-hybrid-solutions/
 - group: other
-  title: ''
+  title: Cisco Control Hub
   type: Subsidiary
   url: https://apis.io/providers/cisco-control-hub/
 - group: other
-  title: ''
+  title: Cisco Directory Connector
   type: Subsidiary
   url: https://apis.io/providers/cisco-directory-connector/
 - group: other
-  title: ''
+  title: Cisco Expressway
   type: Subsidiary
   url: https://apis.io/providers/cisco-expressway/
 - group: other
-  title: ''
+  title: Cisco Webex Meetings
   type: Subsidiary
   url: https://apis.io/providers/cisco-webex-meetings/
 - group: commercial
@@ -5652,7 +5651,7 @@ common:
   type: DataLicense
   url: data-license/webex-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/webex/webex-skills
 created: '2025-02-06'
@@ -18705,12 +18704,12 @@ overview: 'Webex publishes 10 API contracts, indexed on the [APIs.io](https://ap
   The Webex catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 10 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Webex''s developer surface includes changelog, authentication, developer portal, getting-started guide, engineering blog, support, and 63 more developer resources.'
+  Webex''s developer surface includes changelog, authentication, developer portal, getting-started guide, engineering blog, support, and 62 more developer resources.'
 plans:
 - name: Webex Plans Pricing
   plan_count: 3
   slug: webex-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Webex Rate Limits
@@ -18757,25 +18756,25 @@ scopes:
   slug: webex-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: exemplar
-  composite: 67.5
+  band: strong
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 59.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.52
+    uncapped: 64.95
   coverage:
     artifact_dirs: 49
     catalog_earned: 71.8
@@ -18783,7 +18782,7 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: -2.5
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
@@ -18796,7 +18795,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.3
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -18812,13 +18811,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/webex/webex-2026-06-20T201328.png
 security:
 - kind: authentication

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,26 +63,120 @@ apis:
   baseurl_source: declared
   description: Organization- and department-level AI adoption metrics.
   name: Larridin Adoption API
+  phrasing_intents:
+  - id: getAdoptionOverview
+    intent: Get an AI adoption overview
+    question: How much AI adoption has my organization had this quarter?
+  - id: getAdoptionTrends
+    intent: Get AI adoption trends over time
+    question: How has AI adoption trended week by week?
+  - id: getAdoptionBreakdown
+    intent: Break down AI adoption by tool or department
+    question: Which tools have the highest adoption in a department?
+  phrasing_ops: 3
   slug: larridin-adoption-api
 - baseURL: https://scout-api.larridin.com/api/v1
   baseurl_source: declared
   description: AI proficiency scoring, prompt categories, and conversation metrics. Period-based selection.
   name: Larridin Proficiency API
+  phrasing_intents:
+  - id: getProficiencyScore
+    intent: Compare AI proficiency scores over time
+    question: How has our AI proficiency score changed from one period to the next?
+  - id: getProficiencyTrends
+    intent: Get time-series AI proficiency trends
+    question: How has AI proficiency trended over time for a department?
+  - id: getProficiencyPromptCategories
+    intent: Break down AI proficiency by prompt topic
+    question: Which prompt topics drive our AI proficiency score?
+  - id: getProficiencyConversationMetrics
+    intent: Get conversation-level AI interaction metrics
+    question: How many AI interactions happened per conversation in a period?
+  phrasing_ops: 4
   slug: larridin-proficiency-api
 - baseURL: https://scout-api.larridin.com/api/v1
   baseurl_source: declared
   description: Survey campaigns, questions, options, and responses.
   name: Larridin Surveys API
+  phrasing_intents:
+  - id: getSurveys
+    intent: List survey campaigns
+    question: Which survey campaigns are running or completed?
+  - id: getSurveysBySurveyId
+    intent: Get a survey campaign
+    question: What is the status and schedule of a survey campaign?
+  - id: getSurveysBySurveyIdQuestions
+    intent: List questions in a survey
+    question: What questions are in a survey campaign?
+  - id: getSurveysBySurveyIdQuestionsByQuestionIdOptions
+    intent: Get answer options for a survey question
+    question: What answer options does a survey question have?
+  - id: getSurveysBySurveyIdQuestionsByQuestionIdResponses
+    intent: List responses to a survey question
+    question: Who answered a particular survey question and what did they say?
+  phrasing_ops: 5
   slug: larridin-surveys-api
 - baseURL: https://scout-api.larridin.com/api/v1
   baseurl_source: declared
   description: Browser and desktop AI tool adoption, policy enforcement, and unapproved tool discovery.
   name: Larridin Tools API
+  phrasing_intents:
+  - id: getToolsBrowserOverview
+    intent: Get browser AI adoption overview
+    question: What is the overall browser AI adoption rate for a period?
+  - id: getToolsBrowserTrends
+    intent: Get browser AI adoption over time
+    question: How has browser AI adoption changed over time?
+  - id: getToolsBrowserBreakdown
+    intent: Break down browser AI usage
+    question: Which tools are most used in the browser?
+  - id: getToolsDesktopOverview
+    intent: Get desktop AI adoption overview
+    question: What is the overall desktop AI adoption rate?
+  - id: getToolsDesktopTrends
+    intent: Get desktop tool usage trends
+    question: Which desktop tools are employees using most?
+  - id: getToolsDesktopBreakdown
+    intent: Break down desktop AI usage by tool
+    question: Which tools are most used on the desktop?
+  - id: getToolsByToolid
+    intent: Get metrics for one tool over time
+    question: How has a single tool been used over time?
+  - id: getToolsUserToolUsage
+    intent: Get user-level AI tool usage
+    question: Which users are using which AI tools?
+  phrasing_ops: 13
   slug: larridin-tools-api
 - baseURL: https://scout-api.larridin.com/api/v1
   baseurl_source: declared
   description: Clustered workflow analysis, friction, recommendations, and tool verdicts.
   name: Larridin Workflow Intelligence API
+  phrasing_intents:
+  - id: getWorkflowOverview
+    intent: Summarize workflow friction and AI clustering
+    question: How much workflow friction is there across my organization?
+  - id: getWorkflowCompletedPeriods
+    intent: List completed workflow periods
+    question: Which four-week periods have finished workflow data?
+  - id: getWorkflowWorkflows
+    intent: Break down clustered workflows for a period
+    question: How are workflows clustered across the organization for a period?
+  - id: getWorkflowWorkflowsByWorkflowid
+    intent: Get one workflow's steps and recommendations
+    question: What steps and recommendations does a specific workflow have?
+  - id: getWorkflowRawWorkflows
+    intent: Get per-user, per-day workflows
+    question: Can I see the raw workflow data for specific users?
+  - id: getWorkflowRecommendations
+    intent: List workflow improvement recommendations
+    question: What workflow improvements are recommended for a period?
+  - id: getWorkflowReportingGroups
+    intent: Break down workflow friction by reporting group
+    question: How does workflow friction compare across reporting groups?
+  - id: getWorkflowAiBreakdown
+    intent: Compare AI vs. non-AI workflows
+    question: How many workflows are AI-assisted versus not?
+  phrasing_ops: 16
   slug: larridin-workflow-intelligence-api
 artifact_total: 24
 collections:
@@ -109,7 +207,7 @@ common:
   url: plans/larridin-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/larridin/capabilities/larridin-capability-edges.yml
-  title: ''
+  title: Larridin Business Capability Map
   type: CapabilityMap
   url: capabilities/larridin-capability-edges.yml
 - group: agent
@@ -174,6 +272,10 @@ common:
   title: ''
   type: Login
   url: https://app.larridin.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.larridin.com/integrations
 - group: auth
   title: ''
   type: Compliance
@@ -303,7 +405,7 @@ overview: 'Larridin publishes 1 API contract, indexed on the [APIs.io](https://a
   The Larridin catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Larridin''s developer surface includes pricing, documentation, API reference, getting-started guide, quickstart, support, engineering blog, and 32 more developer resources.'
+  Larridin''s developer surface includes pricing, documentation, API reference, getting-started guide, quickstart, support, engineering blog, and 33 more developer resources.'
 plans:
 - name: Larridin Plans Pricing
   plan_count: 1
@@ -329,18 +431,18 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode
 score:
   band: strong
-  composite: 59.0
+  composite: 58.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 3.84
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 40.7
       weight: 0.15
     base: 54.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.98
+    uncapped: 58.82
   coverage:
     artifact_dirs: 36
     catalog_earned: 49.5
@@ -356,7 +458,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 14.3
-  previous_composite: 59.2
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -372,9 +474,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/enginerebuildcost-co-uk/capabilities/enginerebuildcost-co-uk-capability-edges.yml
-  title: ''
+  title: Engine Rebuild Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/enginerebuildcost-co-uk-capability-edges.yml
 - group: agent
@@ -146,7 +146,7 @@ overview: 'Engine Rebuild Cost publishes 1 API contract, indexed on the [APIs.io
 
 
   Engine Rebuild Cost''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 14
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 89

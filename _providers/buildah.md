@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 13
 common:
@@ -67,7 +71,7 @@ common:
   type: ContributionGuide
   url: https://github.com/podman-container-tools/buildah/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/podman-container-tools/buildah/blob/main/LICENSE
 - group: auth
@@ -258,17 +262,17 @@ plans:
 - name: Buildah Plans Pricing
   plan_count: 0
   slug: buildah-plans-pricing
-random_paper: 1
+random_paper: 9
 score:
   band: thin
-  composite: 28.9
+  composite: 29.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.44
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 18.0
       weight: 0.15
     - against: base
       contribution: 7.92
@@ -277,7 +281,7 @@ score:
       weight: 0.1
     base: 20.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.94
+    uncapped: 29.13
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -296,7 +300,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 28.7
+  previous_composite: 28.9
   provenance:
     conformance: first-party
   regulatory:
@@ -304,9 +308,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

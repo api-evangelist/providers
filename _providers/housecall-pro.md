@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -61,56 +65,162 @@ apis:
   baseurl_source: declared
   description: The Companies API from Housecall Pro — 1 operation(s) for companies.
   name: Housecall Pro Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List companies in the Housecall Pro platform
+    question: Which companies are in the Housecall Pro platform?
+  phrasing_ops: 1
   slug: housecall-pro-companies-api
 - baseURL: https://api.housecallpro.com
   baseurl_source: declared
   description: The Customers API from Housecall Pro — 2 operation(s) for customers.
   name: Housecall Pro Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers
+    question: How do I find customers in Housecall Pro?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer?
+  - id: getCustomer
+    intent: Get a customer
+    question: How do I look up one customer's details?
+  - id: updateCustomer
+    intent: Update a customer
+    question: How do I change a customer's email or phone number?
+  - id: deleteCustomer
+    intent: Delete a customer
+    question: How do I remove a customer?
+  phrasing_ops: 5
   slug: housecall-pro-customers-api
 - baseURL: https://api.housecallpro.com
   baseurl_source: declared
   description: The Employees API from Housecall Pro — 2 operation(s) for employees.
   name: Housecall Pro Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees
+    question: Who are the employees in my account?
+  - id: getEmployee
+    intent: Get an employee
+    question: How do I look up one employee's details?
+  phrasing_ops: 2
   slug: housecall-pro-employees-api
 - baseURL: https://api.housecallpro.com
   baseurl_source: declared
   description: The Estimates API from Housecall Pro — 2 operation(s) for estimates.
   name: Housecall Pro Estimates API
+  phrasing_intents:
+  - id: listEstimates
+    intent: List estimates
+    question: What estimates have been sent to customers?
+  - id: createEstimate
+    intent: Create an estimate
+    question: How do I send a quote to a customer?
+  - id: getEstimate
+    intent: Get an estimate
+    question: How do I view one estimate?
+  phrasing_ops: 3
   slug: housecall-pro-estimates-api
 - baseURL: https://api.housecallpro.com
   baseurl_source: declared
   description: The Invoices API from Housecall Pro — 2 operation(s) for invoices.
   name: Housecall Pro Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List invoices
+    question: Which invoices have I sent to customers?
+  - id: createInvoice
+    intent: Create an invoice
+    question: How do I send an invoice to a customer?
+  - id: getInvoice
+    intent: Get an invoice
+    question: What are the details of one invoice?
+  phrasing_ops: 3
   slug: housecall-pro-invoices-api
 - baseURL: https://api.housecallpro.com
   baseurl_source: declared
   description: The Jobs API from Housecall Pro — 2 operation(s) for jobs.
   name: Housecall Pro Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List service jobs
+    question: What jobs are scheduled for a given date range?
+  - id: createJob
+    intent: Create a service job
+    question: How do I schedule a new job for a customer?
+  - id: getJob
+    intent: Get a job
+    question: What are the details of a specific job?
+  - id: updateJob
+    intent: Update an existing job
+    question: How do I change details on a Housecall job I already created?
+  - id: deleteJob
+    intent: Delete a job
+    question: How do I cancel a job that was scheduled by mistake?
+  phrasing_ops: 5
   slug: housecall-pro-jobs-api
 - baseURL: https://api.housecallpro.com
   baseurl_source: declared
   description: The Leads API from Housecall Pro — 1 operation(s) for leads.
   name: Housecall Pro Leads API
+  phrasing_intents:
+  - id: listLeads
+    intent: List leads
+    question: What leads have come in through my public booking form?
+  - id: createLead
+    intent: Create a lead
+    question: How do I add a lead from my website form?
+  phrasing_ops: 2
   slug: housecall-pro-leads-api
 - baseURL: https://api.housecallpro.com
   baseurl_source: declared
   description: The Line Items API from Housecall Pro — 1 operation(s) for line items.
   name: Housecall Pro Line Items API
+  phrasing_intents:
+  - id: listJobLineItems
+    intent: List line items on a job
+    question: What line items make up a job?
+  - id: createJobLineItem
+    intent: Add a line item to a job
+    question: How do I add a line item to a job?
+  phrasing_ops: 2
   slug: housecall-pro-line-items-api
 - baseURL: https://api.housecallpro.com
   baseurl_source: declared
   description: The Payments API from Housecall Pro — 1 operation(s) for payments.
   name: Housecall Pro Payments API
+  phrasing_intents:
+  - id: listInvoicePayments
+    intent: List payments on an invoice
+    question: What payments have been made against an invoice?
+  phrasing_ops: 1
   slug: housecall-pro-payments-api
 - baseURL: https://api.housecallpro.com
   baseurl_source: declared
   description: The Schedule Items API from Housecall Pro — 1 operation(s) for schedule items.
   name: Housecall Pro Schedule Items API
+  phrasing_intents:
+  - id: listJobAppointments
+    intent: List appointments on a job
+    question: What appointments are scheduled on a job?
+  phrasing_ops: 1
   slug: housecall-pro-schedule-items-api
 - baseURL: https://api.housecallpro.com
   baseurl_source: declared
   description: The Webhooks API from Housecall Pro — 2 operation(s) for webhooks.
   name: Housecall Pro Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhook subscriptions
+    question: Which webhooks are subscribed to my account?
+  - id: createWebhook
+    intent: Subscribe a webhook
+    question: How do I get Housecall Pro to send a webhook when a job is created?
+  - id: deleteWebhook
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from being sent?
+  phrasing_ops: 3
   slug: housecall-pro-webhooks-api
 artifact_total: 57
 asyncapis:
@@ -254,7 +364,7 @@ common:
   url: https://www.housecallpro.com/
 - group: other
   href: https://artifacts.apis.io/housecall-pro/capabilities/housecall-pro-capability-edges.yml
-  title: ''
+  title: Housecall Pro Business Capability Map
   type: CapabilityMap
   url: capabilities/housecall-pro-capability-edges.yml
 - group: build
@@ -454,7 +564,7 @@ plans:
 - name: Housecall Pro Price Estimates
   plan_count: 0
   slug: housecall-pro-price-estimates
-random_paper: 26
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Housecall Pro Rate Limits
@@ -485,14 +595,14 @@ rules:
   slug: housecall-pro-rules
 score:
   band: strong
-  composite: 61.8
+  composite: 62.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 1.22
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 27.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -502,15 +612,15 @@ score:
       weight: 0.1
     base: 61.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.78
+    uncapped: 62.03
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.2
+  delta: 0.2
   facets:
     access_clarity: 70.2
     contract_governance: 35.6
@@ -525,7 +635,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 49.6
+  previous_composite: 61.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -541,10 +651,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -557,7 +667,7 @@ security:
 - kind: domain-security
   name: Housecall Pro Domain Security
   slug: housecall-pro-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
 - name: housecall-pro-estimates-create-and-retrieve

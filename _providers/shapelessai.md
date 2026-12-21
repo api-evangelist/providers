@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 76.9
-  scored_at: '2026-12-12'
+  score: 77.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 112
   human_in_the_loop: 3
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 193
   slug: shapelessai-agentic-access
   summary_line: 193 operations · 112 acting · 3 human-in-the-loop
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://shapelessai.com
   baseurl_source: declared
@@ -258,15 +262,7 @@ apis:
   description: The Webhooks API from ShapelessAI — 4 operation(s) for webhooks.
   name: ShapelessAI Webhooks API
   slug: shapelessai-webhooks-api
-- baseURL: https://shapelessai.com
-  baseurl_source: declared
-  description: The Identity API from ShapelessAI, for identity.
-  name: ShapelessAI Identity API
-  slug: shapelessai-identity-api
-- description: The ShapelessAI API API from ShapelessAI, for shapelessai api.
-  name: ShapelessAI ShapelessAI API
-  slug: shapelessai-shapelessai-api-api
-artifact_total: 84
+artifact_total: 82
 asyncapis:
 - description: ''
   name: Shapelessai Webhooks
@@ -597,7 +593,7 @@ modified: '2026-12-03'
 name: ShapelessAI
 nav: Providers
 network: true
-overview: 'ShapelessAI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Ads API, Brain API, Capabilities API, and 39 more. Tagged areas include Company, Artificial Intelligence, Social Media, Automation, and Software-as-a-Service.
+overview: 'ShapelessAI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Ads API, Brain API, Capabilities API, and 37 more. Tagged areas include Company, Artificial Intelligence, Social Media, Automation, and Software-as-a-Service.
 
 
   The ShapelessAI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -611,7 +607,7 @@ plans:
 - name: ShapelessAI Price Estimates
   plan_count: 0
   slug: shapelessai-price-estimates
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 20
   name: ShapelessAI Rate Limits
@@ -636,14 +632,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.2
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.34
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 37.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -651,33 +647,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.59
+    base: 60.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.21
+    uncapped: 63.61
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 84.8
+    artifact_dirs: 39
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 30.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 1.4
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 72.8
+    contract_quality: 75.0
     developer_ergonomics: 50.6
-    discoverability: 76.7
+    discoverability: 85.0
     operational_transparency: 50.0
-  previous_composite: 60.6
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 95.3
-      derived: 2
-      marker_coverage: 97.7
-      total: 43
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 40
     mcp: first-party
     skills: derived
   regulatory:
@@ -685,9 +681,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

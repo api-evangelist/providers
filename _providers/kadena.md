@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -228,7 +232,7 @@ common:
   url: https://docs.kadena.io/changelogs/chainweb-node
 - group: operate
   href: https://artifacts.apis.io/kadena/changelog/kadena-changelog.yml
-  title: ''
+  title: Kadena changelog artifact
   type: ChangeLog
   url: changelog/kadena-changelog.yml
 - group: build
@@ -258,12 +262,12 @@ common:
   url: llms/kadena-llms.txt
 - group: other
   href: https://artifacts.apis.io/kadena/overlays/kadena-chainweb-overlay.yaml
-  title: ''
+  title: Chainweb Node API overlay
   type: Overlay
   url: overlays/kadena-chainweb-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/kadena/overlays/kadena-pact-overlay.yaml
-  title: ''
+  title: Pact REST API overlay
   type: Overlay
   url: overlays/kadena-pact-overlay.yaml
 - group: design
@@ -312,7 +316,7 @@ overview: 'Kadena publishes 2 API contracts, indexed on the [APIs.io](https://ap
 
 
   Kadena''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, CLI, sandbox, and 17 more developer resources.'
-random_paper: 24
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -360,9 +364,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -372,7 +376,7 @@ security:
 - kind: domain-security
   name: Kadena Domain Security
   slug: kadena-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: kadena
 tags:
 - Company

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Russian construction companies and house projects catalog for AI agents
@@ -131,21 +135,21 @@ plans:
 - name: mcp-market-ru Plans Pricing
   plan_count: 4
   slug: mcp-market-ru-plans-pricing
-random_paper: 25
+random_paper: 5
 score:
   band: emerging
-  composite: 22.8
+  composite: 22.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.64
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 19.4
       weight: 0.15
     base: 22.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.83
+    uncapped: 22.65
   coverage:
     artifact_dirs: 13
     catalog_earned: 42.0
@@ -169,7 +173,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 22.9
+  previous_composite: 22.8
   provenance:
     conformance: derived
     mcp: derived
@@ -178,9 +182,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

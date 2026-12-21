@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -54,32 +58,32 @@ common:
   url: security/bc-hydro-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/bc-hydro/authentication/bc-hydro-authentication.yml
-  title: ''
+  title: Authentication profile — MyHydro customer SSO, no third-party auth
   type: Authentication
   url: authentication/bc-hydro-authentication.yml
 - group: design
   href: https://artifacts.apis.io/bc-hydro/conventions/bc-hydro-conventions.yml
-  title: ''
+  title: Data-surface conventions (file export + undocumented outage feed)
   type: Conventions
   url: conventions/bc-hydro-conventions.yml
 - group: design
   href: https://artifacts.apis.io/bc-hydro/conformance/bc-hydro-conformance.yml
-  title: ''
+  title: Standards conformance and regulatory posture
   type: Conformance
   url: conformance/bc-hydro-conformance.yml
 - group: design
   href: https://artifacts.apis.io/bc-hydro/lifecycle/bc-hydro-lifecycle.yml
-  title: ''
+  title: Lifecycle — no API versioning, deprecation, SLA or status page
   type: Lifecycle
   url: lifecycle/bc-hydro-lifecycle.yml
 - group: build
   href: https://artifacts.apis.io/bc-hydro/packages/bc-hydro-packages.yml
-  title: ''
+  title: Package registry search — no first-party SDK
   type: Packages
   url: packages/bc-hydro-packages.yml
 - group: docs
   href: https://artifacts.apis.io/bc-hydro/json-schema/bc-hydro-outages-map.json
-  title: ''
+  title: Schema derived from BC Hydro's undocumented public outage-map JSON feed — not a BC Hydro API or contract
   type: JSONSchema
   url: json-schema/bc-hydro-outages-map.json
 - group: agent
@@ -88,7 +92,7 @@ common:
   type: LLMsTxt
   url: llms/bc-hydro-llms.txt
 - group: auth
-  title: ''
+  title: NERC CIP-013-2 supply-chain cybersecurity requirements for suppliers
   type: Compliance
   url: https://www.bchydro.com/work-with-us/suppliers/doing-business-with-bchydro/contractor-cybersecurity.html
 - group: company
@@ -108,7 +112,7 @@ common:
   type: Documentation
   url: https://app.bchydro.com/accounts-billing/rates-energy-use/access-load-data.html
 - group: auth
-  title: ''
+  title: MyHydro log in (customer-portal SSO — the only authentication that exists)
   type: Authentication
   url: https://www.bchydro.com/login
 - group: operate
@@ -120,7 +124,7 @@ common:
   type: HelpCenter
   url: https://app.bchydro.com/accounts-billing/get-help.html
 - group: commercial
-  title: ''
+  title: Legal (website terms)
   type: TermsOfService
   url: https://www.bchydro.com/siteinfo/legal.html
 - group: commercial
@@ -140,11 +144,11 @@ common:
   type: News
   url: https://www.bchydro.com/news.html
 - group: other
-  title: ''
+  title: Terms, conditions & pricing (BCUC-approved electric tariff)
   type: Tariff
   url: https://www.bchydro.com/toolbar/about/strategies-plans-regulatory/tariffs-terms-conditions.html
 - group: other
-  title: ''
+  title: BC Data Catalogue — one 2013 mapping dataset, published by the Province
   type: OpenData
   url: https://catalogue.data.gov.bc.ca/organization/bc-hydro-and-power-authority
 - group: company
@@ -197,21 +201,21 @@ overview: 'BC Hydro is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   BC Hydro''s developer surface includes authentication, documentation, support, engineering blog, product news, and 25 more developer resources.'
-random_paper: 8
+random_paper: 32
 score:
   band: emerging
-  composite: 19.2
+  composite: 20.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.48
+      contribution: 1.86
       facet: regulatory
       mean: 13.2
-      score: 16.4
+      score: 25.6
       weight: 0.15
     base: 18.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.2
+    uncapped: 20.58
   coverage:
     artifact_dirs: 19
     catalog_earned: 27.0
@@ -219,7 +223,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 1.4
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -234,17 +238,21 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.3
+  previous_composite: 19.2
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: green-button
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 16.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -16,35 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-21'
+  score: 43.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 1
@@ -96,6 +104,11 @@ apis:
   slug: m2msentinel-com-status-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/m2msentinel-com/capabilities/m2msentinel-com-capability-edges.yml
+  title: M2M Sentinel Business Capability Map
+  type: CapabilityMap
+  url: capabilities/m2msentinel-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/m2msentinel-com/agentic-access/m2msentinel-com-agentic-access.yml
   title: ''
@@ -283,18 +296,18 @@ modified: '2026-11-17'
 name: M2M Sentinel
 nav: Providers
 network: true
-overview: 'M2M Sentinel publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capabilities API, Demo API, Keys API, and 5 more. Tagged areas include Company, Integration, JavaScript, TypeScript, and Blockchain.
+overview: 'M2M Sentinel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Capabilities API, Demo API, Keys API, and 5 more. Tagged areas include Company, Integration, JavaScript, TypeScript, and Blockchain.
 
 
   The M2M Sentinel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  M2M Sentinel''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, and 26 more developer resources.'
+  M2M Sentinel''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, and 27 more developer resources.'
 plans:
 - name: M2M Sentinel Plans Pricing
   plan_count: 13
   slug: m2msentinel-com-plans-pricing
-random_paper: 14
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -309,33 +322,47 @@ rules:
     warn: 6
   slug: m2msentinel-com-rules
 score:
-  band: developing
-  composite: 51.6
+  band: strong
+  composite: 54.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
-    base: 49.33
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.62
+    uncapped: 54.36
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 65.3
-    developer_ergonomics: 49.4
-    discoverability: 71.7
+    contract_quality: 75.0
+    developer_ergonomics: 48.3
+    discoverability: 81.7
     operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,13 +378,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/m2msentinel-com/m2msentinel-com-2026-12-08T225647.png
 security:
 - kind: authentication
   name: M2M Sentinel Authentication

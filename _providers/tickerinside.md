@@ -18,31 +18,35 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: false
     cli: half
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-12-12'
+  score: 47.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -232,7 +236,7 @@ artifact_total: 38
 common:
 - group: other
   href: https://artifacts.apis.io/tickerinside/capabilities/tickerinside-capability-edges.yml
-  title: ''
+  title: TickerInside Business Capability Map
   type: CapabilityMap
   url: capabilities/tickerinside-capability-edges.yml
 - group: agent
@@ -383,11 +387,11 @@ common:
   type: DataLicense
   url: data-license/tickerinside-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://tickerinside.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://tickerinside.com/.well-known/skills/index.json
 coverage:
@@ -422,7 +426,7 @@ overview: 'TickerInside publishes 1 API contract, indexed on the [APIs.io](https
 
 
   TickerInside''s developer surface includes CLI, support, API reference, documentation, and 30 more developer resources.'
-random_paper: 18
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: TickerInside Rate Limits
@@ -442,18 +446,18 @@ rules:
   slug: tickerinside-rules
 score:
   band: developing
-  composite: 46.3
+  composite: 46.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.21
+      contribution: 1.47
       facet: regulatory
       mean: 20.6
-      score: 28.7
+      score: 30.4
       weight: 0.15
     base: 45.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.32
+    uncapped: 46.57
   coverage:
     artifact_dirs: 27
     catalog_earned: 51.8
@@ -461,7 +465,7 @@ score:
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.3
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
@@ -469,7 +473,7 @@ score:
     developer_ergonomics: 43.5
     discoverability: 88.3
     operational_transparency: 28.6
-  previous_composite: 44.8
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -484,9 +488,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -497,7 +501,7 @@ security:
 - kind: domain-security
   name: TickerInside Domain Security
   slug: tickerinside-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: TickerInside Vulnerability Disclosure
   slug: tickerinside-vulnerability-disclosure

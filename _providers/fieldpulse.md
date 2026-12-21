@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 0
@@ -63,126 +67,497 @@ apis:
   baseurl_source: declared
   description: Endpoints related to assets
   name: FieldPulse Assets API
+  phrasing_intents:
+  - id: getAssetsById
+    intent: Get a single asset
+    question: How do I look up one asset by its ID?
+  - id: putAssetsById
+    intent: Update an asset
+    question: How do I update an existing asset?
+  - id: deleteAssetsById
+    intent: Delete an asset
+    question: How do I delete an asset?
+  - id: getAssets
+    intent: List assets
+    question: Which assets are installed or retired?
+  - id: postAssets
+    intent: Create an asset
+    question: How do I add a new asset?
+  phrasing_ops: 5
   slug: fieldpulse-assets-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: Endpoints related to assets category
   name: FieldPulse Assets Category API
+  phrasing_intents:
+  - id: getAssetsCategoryById
+    intent: Get one asset category
+    question: How do I look up a single asset category by its ID?
+  - id: putAssetsCategoryById
+    intent: Update an asset category
+    question: Can I rename an existing asset category?
+  - id: deleteAssetsCategoryById
+    intent: Delete an asset category
+    question: How do I remove an asset category?
+  - id: getAssetsCategory
+    intent: List asset categories
+    question: What asset categories exist in my FieldPulse account?
+  - id: postAssetsCategory
+    intent: Create an asset category
+    question: How do I add a new asset category?
+  phrasing_ops: 5
   slug: fieldpulse-assets-category-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: Endpoints related to comments
   name: FieldPulse Comments API
+  phrasing_intents:
+  - id: getCommentsById
+    intent: Get a comment by ID
+    question: How do I fetch one comment from a job or customer?
+  - id: putCommentsById
+    intent: Update a comment
+    question: How do I edit an existing comment?
+  - id: deleteCommentsById
+    intent: Delete a comment
+    question: How do I delete a comment?
+  - id: getComments
+    intent: List comments on an object
+    question: How do I see all comments on a job or customer?
+  - id: postComments
+    intent: Add a comment to an object
+    question: How do I add a comment to a job or customer?
+  phrasing_ops: 5
   slug: fieldpulse-comments-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: Endpoints related to contracts
   name: FieldPulse Company Profile API
+  phrasing_intents:
+  - id: getCompanyProfileById
+    intent: Get one company profile
+    question: How do I look up a company profile by its ID?
+  - id: getCompanyProfile
+    intent: List company profiles
+    question: Which company profiles exist in FieldPulse?
+  phrasing_ops: 2
   slug: fieldpulse-company-profile-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: Endpoints related to contracts
   name: FieldPulse Contracts API
+  phrasing_intents:
+  - id: getContractsById
+    intent: Get one contract
+    question: How do I look up a single contract by its ID?
+  - id: getContracts
+    intent: List contracts
+    question: Which contracts are active or signed?
+  phrasing_ops: 2
   slug: fieldpulse-contracts-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: Endpoints related to custom fields
   name: FieldPulse Custom Fields API
+  phrasing_intents:
+  - id: getCustomFieldsByCustomfieldId
+    intent: Get one custom field
+    question: How do I look up a single custom field by its ID?
+  - id: putCustomFieldsByCustomfieldId
+    intent: Update a custom field
+    question: Can I rename an existing custom field or change its options?
+  - id: deleteCustomFieldsByCustomfieldId
+    intent: Delete a custom field
+    question: How do I remove a custom field I no longer use?
+  - id: getCustomFields
+    intent: List custom fields
+    question: What custom fields exist on my account?
+  - id: postCustomFields
+    intent: Create a custom field on an object
+    question: How do I add a custom field to a service job or customer?
+  phrasing_ops: 5
   slug: fieldpulse-custom-fields-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: Endpoints related to customers
   name: FieldPulse Customers API
+  phrasing_intents:
+  - id: getCustomersByCustomerIdCustomerContactByContactId
+    intent: Get one contact on a customer
+    question: How do I look up a single contact record on a customer?
+  - id: putCustomersByCustomerIdCustomerContactByContactId
+    intent: Update a contact on a customer
+    question: How do I change a contact's phone number on a customer?
+  - id: deleteCustomersByCustomerIdCustomerContactByContactId
+    intent: Delete a contact on a customer
+    question: How do I remove a contact from a customer?
+  - id: getCustomersByCustomerIdCustomerContact
+    intent: List contacts on a customer
+    question: What contacts are on a particular customer?
+  - id: postCustomersByCustomerIdCustomerContact
+    intent: Add a contact to a customer
+    question: How do I add a new contact to an existing customer?
+  - id: getCustomersByCustomerId
+    intent: Get a customer
+    question: How do I look up a customer record by ID?
+  - id: putCustomersByCustomerId
+    intent: Update a customer
+    question: How do I change a customer's name or address?
+  - id: deleteCustomersByCustomerId
+    intent: Delete a customer
+    question: How do I delete a customer and all its contacts?
+  phrasing_ops: 10
   slug: fieldpulse-customers-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: Endpoints related to estimates
   name: FieldPulse Estimates API
+  phrasing_intents:
+  - id: getEstimatesByEstimateId
+    intent: Get an estimate by ID
+    question: How do I look up one estimate by its ID?
+  - id: putEstimatesByEstimateId
+    intent: Update an estimate
+    question: How do I edit an existing estimate?
+  - id: deleteEstimatesByEstimateId
+    intent: Delete an estimate
+    question: How do I delete an estimate?
+  - id: getEstimatesQbClasses
+    intent: List QuickBooks classes for estimates
+    question: Which QuickBooks classes can I attach to estimates?
+  - id: getEstimates
+    intent: List estimates
+    question: How do I list all my estimates?
+  - id: postEstimates
+    intent: Create an estimate
+    question: How do I create a new estimate?
+  phrasing_ops: 6
   slug: fieldpulse-estimates-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Invoices API from FieldPulse — 4 operation(s) for invoices.
   name: FieldPulse Invoices API
+  phrasing_intents:
+  - id: getInvoicesByInvoiceId
+    intent: Get one invoice
+    question: How do I look up a single invoice by its ID?
+  - id: putInvoicesByInvoiceId
+    intent: Update an invoice
+    question: How do I edit an existing invoice?
+  - id: deleteInvoicesByInvoiceId
+    intent: Delete an invoice
+    question: How do I delete an invoice?
+  - id: putInvoicesByInvoiceIdPriceUpdate
+    intent: Recalculate an invoice's prices
+    question: How do I recalculate the prices on an invoice?
+  - id: getInvoicesQbClasses
+    intent: List QuickBooks classes for invoices
+    question: Which QuickBooks classes can I assign to invoices?
+  - id: getInvoices
+    intent: List invoices
+    question: How do I list all my invoices?
+  - id: postInvoices
+    intent: Create an invoice
+    question: How do I create a new invoice?
+  phrasing_ops: 7
   slug: fieldpulse-invoices-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Items API from FieldPulse — 2 operation(s) for items.
   name: FieldPulse Items API
+  phrasing_intents:
+  - id: getItemsById
+    intent: Get an invoice item
+    question: How do I look up one invoice item by its ID?
+  - id: putItemsById
+    intent: Update an invoice item
+    question: How do I change an existing invoice item?
+  - id: getItems
+    intent: List invoice items
+    question: Which items are on my invoices?
+  - id: postItems
+    intent: Create an invoice item
+    question: How do I add a new item to an invoice?
+  phrasing_ops: 4
   slug: fieldpulse-items-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Jobs API from FieldPulse — 5 operation(s) for jobs.
   name: FieldPulse Jobs API
+  phrasing_intents:
+  - id: getJobsStatusWorkflows
+    intent: List job status workflows
+    question: What job status workflows exist for my jobs?
+  - id: getJobsStatusWorkflowStatuses
+    intent: List job status workflow statuses
+    question: Which statuses can a job status workflow have?
+  - id: getJobsByJobId
+    intent: Retrieve a job
+    question: How do I look up one job by its ID?
+  - id: putJobsByJobId
+    intent: Update a job
+    question: How do I edit an existing job?
+  - id: deleteJobsByJobId
+    intent: Delete a job
+    question: How do I delete a job?
+  - id: getJobsQbClasses
+    intent: List QuickBooks classes for jobs
+    question: Which QuickBooks classes are set up for jobs?
+  - id: getJobs
+    intent: List jobs
+    question: How do I list all my jobs?
+  - id: postJobs
+    intent: Create a field service job
+    question: How do I create a new job in FieldPulse?
+  phrasing_ops: 8
   slug: fieldpulse-jobs-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Lead Source API from FieldPulse — 1 operation(s) for lead source.
   name: FieldPulse Lead Source API
+  phrasing_intents:
+  - id: getLeadSource
+    intent: List lead sources
+    question: Which sources do I get leads from?
+  phrasing_ops: 1
   slug: fieldpulse-lead-source-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Locations API from FieldPulse — 2 operation(s) for locations.
   name: FieldPulse Locations API
+  phrasing_intents:
+  - id: getLocationsByLocationId
+    intent: Get a location
+    question: How do I look up one location by its ID?
+  - id: putLocationsByLocationId
+    intent: Update a location
+    question: How do I change the address or name of a location?
+  - id: deleteLocationsByLocationId
+    intent: Delete a location
+    question: How do I remove a location?
+  - id: getLocations
+    intent: List locations
+    question: Which locations are assigned to a customer or job?
+  - id: postLocations
+    intent: Create a location
+    question: How do I add a new location?
+  phrasing_ops: 5
   slug: fieldpulse-locations-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Material Lists API from FieldPulse — 6 operation(s) for material lists.
   name: FieldPulse Material Lists API
+  phrasing_intents:
+  - id: postMaterialListsByIdConnect
+    intent: Connect a material list to an entity
+    question: How do I attach a material list to a job or project?
+  - id: postMaterialListsByIdDisconnect
+    intent: Disconnect a material list from an entity
+    question: How do I detach a material list from an entity?
+  - id: postMaterialListsByIdItemConnect
+    intent: Link a material list item to an entity
+    question: How do I connect a material list item to a job or a store?
+  - id: getMaterialListById
+    intent: Get a material list
+    question: What items are on a particular material list?
+  - id: putMaterialListById
+    intent: Update a material list
+    question: How do I edit the items on a material list?
+  - id: deleteMaterialListById
+    intent: Delete a material list
+    question: How do I delete a material list?
+  - id: getMaterialLists
+    intent: List material lists
+    question: Which material lists exist for my jobs?
+  - id: postMaterialList
+    intent: Create a material list
+    question: How do I create a new material list for a job?
+  phrasing_ops: 8
   slug: fieldpulse-material-lists-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Payments API from FieldPulse — 2 operation(s) for payments.
   name: FieldPulse Payments API
+  phrasing_intents:
+  - id: getPaymentsById
+    intent: Get a payment
+    question: How do I look up one payment by its ID?
+  - id: putPaymentsById
+    intent: Update a payment
+    question: Can I correct a payment record after it was created?
+  - id: deletePaymentsById
+    intent: Delete a payment
+    question: Can I remove a payment record?
+  - id: getPayments
+    intent: List payments
+    question: Which payments have been recorded?
+  - id: postPayments
+    intent: Record a payment
+    question: How do I record a new payment?
+  phrasing_ops: 5
   slug: fieldpulse-payments-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Pipeline Status API from FieldPulse — 1 operation(s) for pipeline status.
   name: FieldPulse Pipeline Status API
+  phrasing_intents:
+  - id: getPipelineStatus
+    intent: List pipeline statuses
+    question: What statuses are used to track deals in my pipeline?
+  phrasing_ops: 1
   slug: fieldpulse-pipeline-status-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Projects API from FieldPulse — 2 operation(s) for projects.
   name: FieldPulse Projects API
+  phrasing_intents:
+  - id: getProjectsByProjectId
+    intent: Get a project
+    question: How do I look up one project by its ID?
+  - id: putProjectsByProjectId
+    intent: Update a project
+    question: How do I rename or edit an existing project?
+  - id: deleteProjectsByProjectId
+    intent: Delete a project
+    question: How do I delete a project I no longer need?
+  - id: getProjects
+    intent: List projects
+    question: Which projects do we have in FieldPulse?
+  - id: postProjects
+    intent: Create a project
+    question: How do I create a new project?
+  phrasing_ops: 5
   slug: fieldpulse-projects-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Purchase Orders API from FieldPulse — 2 operation(s) for purchase orders.
   name: FieldPulse Purchase Orders API
+  phrasing_intents:
+  - id: getPurchaseOrdersById
+    intent: Get a purchase order
+    question: How do I look up one purchase order by its ID?
+  - id: putPurchaseOrdersById
+    intent: Update a purchase order
+    question: Can I edit an existing purchase order?
+  - id: deletePurchaseOrdersById
+    intent: Delete a purchase order
+    question: How do I delete a purchase order?
+  - id: getPurchaseOrders
+    intent: List purchase orders
+    question: Which purchase orders have been raised?
+  - id: postPurchaseOrders
+    intent: Create a purchase order
+    question: How do I raise a new purchase order?
+  phrasing_ops: 5
   slug: fieldpulse-purchase-orders-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Subtasks API from FieldPulse — 2 operation(s) for subtasks.
   name: FieldPulse Subtasks API
+  phrasing_intents:
+  - id: getSubtasksById
+    intent: Get one subtask
+    question: Can I fetch a single subtask by its ID?
+  - id: putSubtasksById
+    intent: Update a subtask
+    question: How do I mark a subtask as done?
+  - id: deleteSubtasksById
+    intent: Delete a subtask
+    question: Can I delete a subtask I no longer need?
+  - id: getSubtasks
+    intent: List subtasks
+    question: Which subtasks are assigned to a particular user?
+  - id: postSubtasks
+    intent: Create a subtask
+    question: How do I add a new subtask to a task?
+  phrasing_ops: 5
   slug: fieldpulse-subtasks-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Tags API from FieldPulse — 2 operation(s) for tags.
   name: FieldPulse Tags API
+  phrasing_intents:
+  - id: getTagsByTagId
+    intent: Get a tag by ID
+    question: How do I look up one tag by its ID?
+  - id: putTagsByTagId
+    intent: Update a tag
+    question: How do I rename or edit an existing tag?
+  - id: deleteTagsByTagId
+    intent: Delete a tag
+    question: How do I remove a tag I no longer use?
+  - id: getTags
+    intent: List tags
+    question: What tags exist in my FieldPulse account?
+  - id: postTags
+    intent: Create a tag
+    question: How do I create a new tag for customers or jobs?
+  phrasing_ops: 5
   slug: fieldpulse-tags-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Teams API from FieldPulse — 1 operation(s) for teams.
   name: FieldPulse Teams API
+  phrasing_intents:
+  - id: getTeams
+    intent: List company teams
+    question: Which teams exist in my company?
+  phrasing_ops: 1
   slug: fieldpulse-teams-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Timesheets API from FieldPulse — 2 operation(s) for timesheets.
   name: FieldPulse Timesheets API
+  phrasing_intents:
+  - id: getTimesheetsById
+    intent: Get one timesheet
+    question: How do I look up a single timesheet by its ID?
+  - id: putTimesheetsById
+    intent: Update a timesheet
+    question: How do I edit an existing timesheet?
+  - id: deleteTimesheetsById
+    intent: Delete a timesheet
+    question: How do I delete a timesheet?
+  - id: getTimesheets
+    intent: List timesheets
+    question: Which employees clocked in and out on a given day?
+  - id: postTimesheets
+    intent: Create a timesheet
+    question: How do I record a new clock-in and clock-out for a technician?
+  phrasing_ops: 5
   slug: fieldpulse-timesheets-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Users API from FieldPulse — 1 operation(s) for users.
   name: FieldPulse Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List company users
+    question: Who are the users in my company?
+  phrasing_ops: 1
   slug: fieldpulse-users-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Vendors API from FieldPulse — 2 operation(s) for vendors.
   name: FieldPulse Vendors API
+  phrasing_intents:
+  - id: getVendorsById
+    intent: Get one vendor
+    question: How do I look up a vendor's details by ID?
+  - id: getVendors
+    intent: List vendors
+    question: Which vendors are in my FieldPulse account?
+  phrasing_ops: 2
   slug: fieldpulse-vendors-api
 - baseURL: https://ywe3crmpll.execute-api.us-east-2.amazonaws.com/stage
   baseurl_source: declared
   description: The Version API from FieldPulse — 1 operation(s) for version.
   name: FieldPulse Version API
+  phrasing_intents:
+  - id: getVersion
+    intent: Get the FieldPulse API version
+    question: Which version of the FieldPulse API is my key using?
+  phrasing_ops: 1
   slug: fieldpulse-version-api
 artifact_total: 64
 asyncapis:
@@ -272,7 +647,7 @@ common:
   url: https://www.fieldpulse.com/resources/blog
 - group: other
   href: https://artifacts.apis.io/fieldpulse/capabilities/fieldpulse-capability-edges.yml
-  title: ''
+  title: FieldPulse Business Capability Map
   type: CapabilityMap
   url: capabilities/fieldpulse-capability-edges.yml
 - group: other
@@ -492,7 +867,7 @@ plans:
 - name: FieldPulse Plans
   plan_count: 0
   slug: fieldpulse-plans
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 1
   name: FieldPulse Rate Limits
@@ -512,14 +887,14 @@ rules:
   slug: fieldpulse-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 56.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 18.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -529,7 +904,7 @@ score:
       weight: 0.1
     base: 56.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.8
+    uncapped: 55.96
   coverage:
     artifact_dirs: 41
     catalog_earned: 49.5
@@ -537,7 +912,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -552,7 +927,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.1
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -568,9 +943,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -584,7 +959,7 @@ security:
 - kind: domain-security
   name: FieldPulse Domain Security
   slug: fieldpulse-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: Take a FieldPulse estimate through to invoice and payment

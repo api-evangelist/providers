@@ -17,11 +17,11 @@ common:
   type: Hosts
   url: hosts/newport-communications-hosts.yml
 - group: other
-  title: ''
+  title: Broadcom
   type: ParentCompany
   url: https://apis.io/providers/broadcom/
 - group: other
-  title: ''
+  title: Broadcom
   type: Successor
   url: https://www.broadcom.com/
 coverage:
@@ -41,7 +41,7 @@ name: Newport Communications
 nav: Providers
 network: true
 overview: Newport Communications is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Networking, Optical Networking, and Telecommunications.
-random_paper: 17
+random_paper: 21
 slug: newport-communications
 tags:
 - Company

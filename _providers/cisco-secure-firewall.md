@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -30,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-12-12'
+  score: 39.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 923
   human_in_the_loop: 33
@@ -729,6 +734,32 @@ apis:
   baseurl_source: declared
   description: The Devices API from Cisco Secure Firewall — 108 operation(s) for devices.
   name: Cisco Secure Firewall Devices API
+  phrasing_intents:
+  - id: getDeviceCertificateModel
+    intent: List certificates enrolled on devices
+    question: Which certificates are enrolled on my FTD devices?
+  - id: getDeviceCertificateExportData
+    intent: Download an exported device certificate
+    question: How do I download a certificate I exported for a device?
+  - id: createDeviceCopyConfigRequest
+    intent: Copy configuration from one device to another
+    question: How do I copy the configuration of one FTD device onto another?
+  - id: getAllDevice
+    intent: List all device records
+    question: What devices are registered in my domain?
+  - id: getAllFTDBridgeGroupInterface
+    intent: List bridge group interfaces on an NGFW
+    question: What bridge group interfaces does my NGFW have?
+  - id: createFTDBridgeGroupInterface
+    intent: Create a bridge group interface
+    question: How do I create a bridge group interface on an NGFW?
+  - id: deleteFTDBridgeGroupInterface
+    intent: Delete a bridge group interface
+    question: How do I remove a bridge group interface from an NGFW?
+  - id: getFTDBridgeGroupInterface
+    intent: Get one bridge group interface
+    question: What MTU and security zone does a specific bridge group interface have?
+  phrasing_ops: 223
   slug: cisco-secure-firewall-devices-api
 - baseURL: https://api.int.security.cisco.com/identity
   baseurl_source: contract
@@ -1281,6 +1312,23 @@ apis:
   baseurl_source: contract
   description: The MPM Endpoint API from Cisco Secure Firewall — 5 operation(s) for mpm endpoint.
   name: Cisco Secure Firewall MPM Endpoint API
+  phrasing_intents:
+  - id: getEndpoint
+    intent: Get one endpoint at a revision
+    question: What does a single endpoint look like in a manager at a given revision?
+  - id: getEndpointsByIdsInBulk
+    intent: Look up endpoints by id at a manager revision
+    question: How do I fetch several endpoints from a manager based on their IDs?
+  - id: getEndpointsByNamesInBulk
+    intent: Look up endpoints by name at a manager revision
+    question: How do I fetch endpoints from a manager using their names?
+  - id: getEndpoints
+    intent: List endpoints in a manager at a revision
+    question: Which endpoints exist in a manager at a given revision?
+  - id: getRelationsForEndpoint
+    intent: List policies, rules and groups an endpoint belongs to
+    question: Which policies, rules and endpoint groups reference a given endpoint?
+  phrasing_ops: 5
   slug: cisco-secure-firewall-mpm-endpoint-api
 - baseURL: https://api.security.cisco.com/pinacl/api
   baseurl_source: contract
@@ -1627,6 +1675,32 @@ apis:
   baseurl_source: declared
   description: The Policy API from Cisco Secure Firewall — 164 operation(s) for policy.
   name: Cisco Secure Firewall Policy API
+  phrasing_intents:
+  - id: getAllAccessPolicy
+    intent: List access control policies
+    question: What access control policies exist in my domain?
+  - id: createAccessPolicy
+    intent: Create an access control policy
+    question: How do I create a new access control policy?
+  - id: deleteMultipleAccessRule
+    intent: Delete many rules from an access policy
+    question: How do I delete several rules from an access control policy at once?
+  - id: getAllAccessRule
+    intent: List the rules of an access policy
+    question: What rules are in a given access control policy?
+  - id: createMultipleAccessRule
+    intent: Add several rules to an access policy
+    question: How do I add many new rules to an access control policy in one call?
+  - id: updateMultipleAccessRule
+    intent: Replace all rules of an access policy
+    question: How do I replace every rule in an access control policy at once?
+  - id: deleteAccessRule
+    intent: Delete one rule from an access policy
+    question: How do I remove a single rule from an access control policy?
+  - id: getAccessRule
+    intent: Get one rule from an access policy
+    question: What are the source, destination and action of a single access rule?
+  phrasing_ops: 332
   slug: cisco-secure-firewall-policy-api
 - baseURL: https://api.us.security.cisco.com/firewall
   baseurl_source: declared
@@ -2335,7 +2409,7 @@ common:
   url: https://www.cisco.com/
 - group: other
   href: https://artifacts.apis.io/cisco-secure-firewall/capabilities/cisco-secure-firewall-capability-edges.yml
-  title: ''
+  title: Cisco Secure Firewall Business Capability Map
   type: CapabilityMap
   url: capabilities/cisco-secure-firewall-capability-edges.yml
 - group: auth
@@ -2354,7 +2428,7 @@ common:
   type: DomainSecurity
   url: security/cisco-secure-firewall-domain-security.yml
 - group: other
-  title: ''
+  title: Cisco
   type: ParentCompany
   url: https://apis.io/providers/cisco/
 - group: start
@@ -3284,7 +3358,7 @@ plans:
 - name: Cisco Secure Firewall Plans Pricing
   plan_count: 0
   slug: cisco-secure-firewall-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Cisco Secure Firewall Rate Limits
@@ -3309,14 +3383,14 @@ scopes:
   summary_line: 20 scopes · clientCredentials
 score:
   band: strong
-  composite: 63.4
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -3324,21 +3398,21 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 56.24
+    base: 56.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.36
+    uncapped: 63.61
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 68.2
+    contract_quality: 68.7
     developer_ergonomics: 76.2
     discoverability: 76.7
     operational_transparency: 50.0
@@ -3348,13 +3422,13 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.7
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 5
+      derived: 4
       marker_coverage: 100.0
       total: 108
     mcp: first-party
@@ -3368,9 +3442,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

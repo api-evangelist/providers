@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-12-12'
+  score: 38.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -166,6 +170,11 @@ collections:
   name: Cursor Cloud Agents Sub Tokens API
   slug: open-anysphere-sub-tokens-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/anysphere/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: commercial
   href: https://artifacts.apis.io/anysphere/finops/anysphere-finops.yml
   title: ''
@@ -206,11 +215,6 @@ common:
   title: ''
   type: Vendors
   url: vendors/anysphere-vendors.yml
-- group: build
-  href: https://artifacts.apis.io/anysphere/packages/anysphere-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/anysphere-packages.yml
 - group: company
   title: ''
   type: Website
@@ -307,11 +311,6 @@ common:
   type: SecurityTxt
   url: well-known/anysphere-security.txt
 - group: build
-  href: https://artifacts.apis.io/anysphere/packages/anysphere-packages.yml
-  title: ''
-  type: Packages
-  url: packages/anysphere-packages.yml
-- group: build
   href: https://artifacts.apis.io/anysphere/cli/anysphere-cli.yml
   title: ''
   type: CLI
@@ -326,11 +325,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/anysphere-cloud-agents-overlay.yaml
-- group: agent
-  href: https://artifacts.apis.io/anysphere/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -405,6 +399,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/anysphere-data-license.yml
+coverage:
+  checked: '2026-12-13'
+  detail: Cursor documentation at https://cursor.com/docs returns a JavaScript‑rendered page with no machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://cursor.com/docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Anysphere is the applied-research company behind Cursor, the AI-native code editor and agent platform. Beyond the desktop app, Cursor ships a public Cloud Agents REST API (https://api.cursor.com) that lets developers programmatically create autonomous coding agents, submit prompt runs, stream run events over SSE, and retrieve produced artifacts, plus an Admin API for team member/usage/spend management and a first-party terminal CLI (the `agent` binary). Authentication is a dashboard-issued API key over HTTP Basic/Bearer. This profile was surfaced as a Thrive Capital portfolio company and enriched from Cursor's public developer surface.
 finops:
@@ -466,7 +468,7 @@ overview: 'Anysphere publishes 1 API contract, indexed on the [APIs.io](https://
   The Anysphere catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Anysphere''s developer surface includes authentication, changelog, CLI, documentation, API reference, getting-started guide, support, and 44 more developer resources.'
+  Anysphere''s developer surface includes authentication, changelog, CLI, documentation, API reference, getting-started guide, support, and 42 more developer resources.'
 plans:
 - name: Anysphere Plans Pricing
   plan_count: 4
@@ -474,34 +476,34 @@ plans:
 - name: Anysphere Price Estimates
   plan_count: 0
   slug: anysphere-price-estimates
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 7
   name: Anysphere Rate Limits
   slug: anysphere-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Anysphere API Rules
-  rule_count: 63
+  rule_count: 65
   severity_counts:
-    error: 54
+    error: 56
     hint: 0
     info: 4
     warn: 5
   slug: anysphere-rules
 score:
   band: strong
-  composite: 64.3
+  composite: 64.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.52
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 25.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -509,25 +511,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.49
+    base: 63.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.35
+    uncapped: 64.05
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 48
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.1
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
-    contract_quality: 73.2
-    developer_ergonomics: 47.1
+    contract_quality: 74.1
+    developer_ergonomics: 44.7
     discoverability: 73.2
     operational_transparency: 71.4
-  previous_composite: 51.2
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -537,16 +539,20 @@ score:
       marker_coverage: 0.0
       total: 5
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 25.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

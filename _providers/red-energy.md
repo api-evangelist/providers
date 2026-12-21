@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -249,7 +253,7 @@ common:
   url: vendors/red-energy-vendors.yml
 - group: other
   href: https://artifacts.apis.io/red-energy/capabilities/red-energy-capability-edges.yml
-  title: ''
+  title: Red Energy Business Capability Map
   type: CapabilityMap
   url: capabilities/red-energy-capability-edges.yml
 - group: agent
@@ -279,98 +283,98 @@ common:
   url: security/red-energy-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/red-energy/authentication/red-energy-authentication.yml
-  title: ''
+  title: Red Energy CDR authentication profile
   type: Authentication
   url: authentication/red-energy-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/red-energy/scopes/red-energy-scopes.yml
-  title: ''
+  title: CDR energy authorisation scopes
   type: OAuthScopes
   url: scopes/red-energy-scopes.yml
 - group: design
   href: https://artifacts.apis.io/red-energy/conventions/red-energy-conventions.yml
-  title: ''
+  title: Red Energy CDR API conventions
   type: Conventions
   url: conventions/red-energy-conventions.yml
 - group: design
   href: https://artifacts.apis.io/red-energy/errors/red-energy-problem-types.yml
-  title: ''
+  title: CDS error code catalogue
   type: ErrorCatalog
   url: errors/red-energy-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/red-energy/lifecycle/red-energy-lifecycle.yml
-  title: ''
+  title: Red Energy CDR lifecycle, versioning and service levels
   type: Lifecycle
   url: lifecycle/red-energy-lifecycle.yml
 - group: operate
-  title: ''
+  title: CDR Get Status endpoint (machine-readable status surface)
   type: StatusPage
   url: https://public.cdr.redenergy.com.au/cds-au/v1/discovery/status
 - group: operate
-  title: ''
+  title: CDS Endpoint Version Schedule (deprecation and retirement policy)
   type: Deprecation
   url: https://consumerdatastandardsaustralia.github.io/standards/#endpoint-version-schedule
 - group: operate
-  title: ''
+  title: CDS Future Dated Obligations
   type: Roadmap
   url: https://consumerdatastandardsaustralia.github.io/standards/#future-dated-obligations
 - group: operate
   href: https://artifacts.apis.io/red-energy/changelog/red-energy-changelog.yml
-  title: ''
+  title: Consumer Data Standards changelog
   type: ChangeLog
   url: changelog/red-energy-changelog.yml
 - group: operate
   href: https://artifacts.apis.io/red-energy/rate-limits/red-energy-rate-limits.yml
-  title: ''
+  title: CDS traffic thresholds and velocity limits
   type: RateLimits
   url: rate-limits/red-energy-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/red-energy/conformance/red-energy-conformance.yml
-  title: ''
+  title: Standards conformance, verified and asserted
   type: Conformance
   url: conformance/red-energy-conformance.yml
 - group: auth
-  title: ''
+  title: Red Energy Consumer Data Right Policy
   type: Compliance
   url: https://www.redenergy.com.au/docs/Red-Energy-Consumer-Data-Right-Policy.pdf
 - group: design
   href: https://artifacts.apis.io/red-energy/data-model/red-energy-data-model.yml
-  title: ''
+  title: CDR energy entity graph
   type: DataModel
   url: data-model/red-energy-data-model.yml
 - group: build
   href: https://artifacts.apis.io/red-energy/packages/red-energy-packages.yml
-  title: ''
+  title: Package registry search results and CDR ecosystem tooling
   type: Packages
   url: packages/red-energy-packages.yml
 - group: agent
   href: https://artifacts.apis.io/red-energy/mcp/red-energy-mcp.yml
-  title: ''
+  title: Candidate MCP tool set derived from the CDR specs
   type: X-MCPServerCandidate
   url: mcp/red-energy-mcp.yml
 - group: build
   href: https://artifacts.apis.io/red-energy/mcp/red-energy-tool-crosswalk.yml
-  title: ''
+  title: MCP tool to OpenAPI operation crosswalk
   type: ToolCrosswalk
   url: mcp/red-energy-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/red-energy/skills/_index.yml
-  title: ''
+  title: Packaged agent skills for the Red Energy CDR surface
   type: AgentSkill
   url: skills/_index.yml
 - group: build
   href: https://artifacts.apis.io/red-energy/examples/
-  title: ''
+  title: Live request/response captures, 2026-07-27
   type: Examples
   url: examples/
 - group: agent
   href: https://artifacts.apis.io/red-energy/llms/red-energy-llms.txt
-  title: ''
+  title: Generated llms.txt
   type: LLMsTxt
   url: llms/red-energy-llms.txt
 - group: design
   href: https://artifacts.apis.io/red-energy/arazzo/red-energy-compare-plans-workflow.yml
-  title: ''
+  title: Compare Red Energy tariff plans
   type: Arazzo
   url: arazzo/red-energy-compare-plans-workflow.yml
 - group: company
@@ -398,35 +402,35 @@ common:
   type: APIReference
   url: https://consumerdatastandardsaustralia.github.io/standards/#energy-apis
 - group: operate
-  title: ''
+  title: Red Energy Contact Us
   type: Support
   url: https://www.redenergy.com.au/contactus/
 - group: operate
-  title: ''
+  title: Red Energy Help Centre
   type: HelpCenter
   url: https://www.redenergy.com.au/help-centre/
 - group: commercial
-  title: ''
+  title: Red Energy energy plans
   type: Pricing
   url: https://www.redenergy.com.au/products/
 - group: start
-  title: ''
+  title: Red Energy MyAccount registration
   type: SignUp
   url: https://myaccount.redenergy.com.au/registration
 - group: start
-  title: ''
+  title: Red Energy MyAccount
   type: Login
   url: https://myaccount.redenergy.com.au/
 - group: commercial
-  title: ''
+  title: Red Energy Terms and Conditions
   type: TermsOfService
   url: https://www.redenergy.com.au/terms-and-conditions/
 - group: commercial
-  title: ''
+  title: Red Energy Privacy Policy
   type: PrivacyPolicy
   url: https://www.redenergy.com.au/privacy-policy/index.html
 - group: other
-  title: ''
+  title: Snowy Hydro Ltd
   type: Owner
   url: https://www.snowyhydro.com.au/retail/
 created: '2026-07-27'
@@ -534,7 +538,7 @@ plans:
 - name: Red Energy Plans Pricing
   plan_count: 0
   slug: red-energy-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 15
   name: Red Energy Rate Limits
@@ -558,19 +562,19 @@ scopes:
   slug: red-energy-scopes
   summary_line: 11 scopes · authorizationCode
 score:
-  band: strong
-  composite: 54.6
+  band: developing
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.06
+      contribution: 2.28
       facet: regulatory
       mean: 13.2
-      score: 33.6
+      score: 28.4
       weight: 0.15
     base: 51.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.64
+    uncapped: 53.86
   coverage:
     artifact_dirs: 37
     catalog_earned: 69.0
@@ -578,7 +582,7 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.7
   facets:
     access_clarity: 42.6
     contract_governance: 33.3
@@ -593,7 +597,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 54.8
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -609,9 +613,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 33.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

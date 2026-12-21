@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 1
@@ -249,7 +253,7 @@ apis:
   description: The Create Web Call API from Retell AI — 1 operation(s) for create web call.
   name: Retell AI Create Web Call API
   phrasing_intents:
-  - id: createWebCall
+  - id: postV2CreateWebCall
     intent: Start a web call with an agent
     question: How do I start a web call with my agent over the web?
   phrasing_ops: 1
@@ -559,7 +563,7 @@ apis:
   description: The List Agents API from Retell AI — 1 operation(s) for list agents.
   name: Retell AI List Agents API
   phrasing_intents:
-  - id: listAgents
+  - id: getListAgents
     intent: List agents
     question: Which agents are available in my Retell account?
   phrasing_ops: 1
@@ -570,11 +574,11 @@ apis:
   name: Retell AI List Batch Tests API
   phrasing_intents:
   - id: listBatchTests
-    intent: List batch test jobs for a response engine
-    question: Which batch tests have run for my response engine?
-  - id: listBatchTestsV2
     intent: List batch tests with pagination
     question: Can I page through batch test jobs with a cursor?
+  - id: getListBatchTests
+    intent: List batch test jobs for a response engine
+    question: Which batch tests have run for my response engine?
   phrasing_ops: 2
   slug: retell-ai-list-batch-tests-api
 - baseURL: https://api.retellai.com
@@ -583,11 +587,11 @@ apis:
   name: Retell AI List Calls API
   phrasing_intents:
   - id: listCalls
-    intent: List calls (v2)
-    question: How do I list my call recordings from the v2 API?
-  - id: listCallsV3
     intent: List calls with cursor pagination (v3)
     question: How do I list calls with the v3 cursor pagination response?
+  - id: postV2ListCalls
+    intent: List calls (v2)
+    question: How do I list my call recordings from the v2 API?
   phrasing_ops: 2
   slug: retell-ai-list-calls-api
 - baseURL: https://api.retellai.com
@@ -615,7 +619,7 @@ apis:
   description: The List Chats API from Retell AI — 1 operation(s) for list chats.
   name: Retell AI List Chats API
   phrasing_intents:
-  - id: listChatsV3
+  - id: listChats
     intent: List my chat history
     question: How do I see all my conversation chats?
   phrasing_ops: 1
@@ -625,10 +629,10 @@ apis:
   description: The List Conversation Flow Components API from Retell AI — 2 operation(s) for list conversation flow components.
   name: Retell AI List Conversation Flow Components API
   phrasing_intents:
-  - id: listConversationFlowComponentsV2
+  - id: listConversationFlowComponents
     intent: List shared conversation flow components (v2)
     question: Which shared conversation flow components exist in my account?
-  - id: listConversationFlowComponents
+  - id: getListConversationFlowComponents
     intent: List shared conversation flow components (legacy)
     question: What shared conversation flow components do I have?
   phrasing_ops: 2
@@ -638,10 +642,10 @@ apis:
   description: The List Conversation Flows API from Retell AI — 2 operation(s) for list conversation flows.
   name: Retell AI List Conversation Flows API
   phrasing_intents:
-  - id: listConversationFlowsV2
+  - id: listConversationFlows
     intent: List conversation flows (v2)
     question: Which conversation flows can I attach to an agent?
-  - id: listConversationFlows
+  - id: getListConversationFlows
     intent: List conversation flows (legacy)
     question: What conversation flows exist for my agents?
   phrasing_ops: 2
@@ -651,7 +655,7 @@ apis:
   description: The List Export Requests API from Retell AI — 1 operation(s) for list export requests.
   name: Retell AI List Export Requests API
   phrasing_intents:
-  - id: listExportRequestsV2
+  - id: listExportRequests
     intent: List export requests
     question: Which export requests have been submitted?
   phrasing_ops: 1
@@ -671,10 +675,10 @@ apis:
   description: The List Phone Numbers API from Retell AI — 2 operation(s) for list phone numbers.
   name: Retell AI List Phone Numbers API
   phrasing_intents:
-  - id: listPhoneNumbersV2
+  - id: listPhoneNumbers
     intent: List phone numbers with pagination
     question: Which phone numbers are available for my account?
-  - id: listPhoneNumbers
+  - id: getListPhoneNumbers
     intent: List all phone numbers
     question: What phone numbers does my account have?
   phrasing_ops: 2
@@ -685,11 +689,11 @@ apis:
   name: Retell AI List Retell Llms API
   phrasing_intents:
   - id: listRetellLLM
-    intent: List Retell LLM response engines
-    question: Which Retell LLM response engines can I attach to an agent?
-  - id: listRetellLLMV2
     intent: List LLMs with v2 pagination
     question: What's the v2 way to list LLM response engines with pagination?
+  - id: getListRetellLlms
+    intent: List Retell LLM response engines
+    question: Which Retell LLM response engines can I attach to an agent?
   phrasing_ops: 2
   slug: retell-ai-list-retell-llms-api
 - baseURL: https://api.retellai.com
@@ -698,11 +702,11 @@ apis:
   name: Retell AI List Test Case Definitions API
   phrasing_intents:
   - id: listTestCaseDefinitions
-    intent: List test case definitions for a response engine
-    question: What test cases are defined for a Retell LLM?
-  - id: listTestCaseDefinitionsV2
     intent: List test case definitions with pagination
     question: Can I page through test case definitions with a cursor?
+  - id: getListTestCaseDefinitions
+    intent: List test case definitions for a response engine
+    question: What test cases are defined for a Retell LLM?
   phrasing_ops: 2
   slug: retell-ai-list-test-case-definitions-api
 - baseURL: https://api.retellai.com
@@ -711,11 +715,11 @@ apis:
   name: Retell AI List Test Runs API
   phrasing_intents:
   - id: listTestRuns
-    intent: List test runs for a batch job
-    question: What test runs were run as part of a batch test job?
-  - id: listTestRunsV2
     intent: List test runs with pagination
     question: Can I page through the test runs of a batch job?
+  - id: getListTestRunsByTestCaseBatchJobId
+    intent: List test runs for a batch job
+    question: What test runs were run as part of a batch test job?
   phrasing_ops: 2
   slug: retell-ai-list-test-runs-api
 - baseURL: https://api.retellai.com
@@ -1138,7 +1142,7 @@ apis:
   description: The Validate Campaign API from Retell AI, for validate campaign.
   name: Retell AI Validate Campaign API
   slug: retell-ai-validate-campaign-api
-artifact_total: 270
+artifact_total: 307
 asyncapis:
 - description: 'AsyncAPI 2.6 description of Retell AI''s publicly documented WebSocket surfaces. All events are sourced from the official Retell AI documentation (https://docs.retellai.com) and cover: * Custom LLM Web'
   name: Retell AI WebSocket APIs
@@ -1385,6 +1389,25 @@ collections:
   name: Retell SDK
   slug: open-retell-ai
 common:
+- group: operate
+  href: https://artifacts.apis.io/retell-ai/changelog/retell-ai-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/retell-ai-changelog.yml
+- group: build
+  href: https://artifacts.apis.io/retell-ai/packages/retell-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/retell-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/retell-ai/packages/retell-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/retell-ai-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://affiliate.retellai.com/login
 - group: design
   href: https://artifacts.apis.io/retell-ai/rules/retell-ai-rules.yml
   title: ''
@@ -1510,7 +1533,7 @@ common:
   url: https://www.retellai.com/pricing
 - group: other
   href: https://artifacts.apis.io/retell-ai/capabilities/retell-ai-capability-edges.yml
-  title: ''
+  title: Retell AI Business Capability Map
   type: CapabilityMap
   url: capabilities/retell-ai-capability-edges.yml
 - group: agent
@@ -1564,6 +1587,10 @@ common:
   title: ''
   type: FinOps
   url: finops/retell-ai-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.retellai.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -1584,6 +1611,9 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/retell-ai.png
 json_schemas:
+- name: AgentFilter
+  property_count: 2
+  slug: retell-ai-agent-filter
 - name: AgentOverrideRequest
   property_count: 3
   slug: retell-ai-agent-override-request
@@ -1593,12 +1623,42 @@ json_schemas:
 - name: AgentResponse
   property_count: 63
   slug: retell-ai-agent-response
+- name: AgentRootResponse
+  property_count: 4
+  slug: retell-ai-agent-root-response
 - name: AgentVersionReference
   property_count: 0
   slug: retell-ai-agent-version-reference
+- name: AgentVersionSummary
+  property_count: 6
+  slug: retell-ai-agent-version-summary
 - name: AgentWeight
   property_count: 3
   slug: retell-ai-agent-weight
+- name: AppCRMConfig
+  property_count: 5
+  slug: retell-ai-app-crmconfig
+- name: AppProvider
+  property_count: 0
+  slug: retell-ai-app-provider
+- name: AppResponse
+  property_count: 13
+  slug: retell-ai-app-response
+- name: AppTemplate
+  property_count: 5
+  slug: retell-ai-app-template
+- name: AppType
+  property_count: 0
+  slug: retell-ai-app-type
+- name: AppUsageResponse
+  property_count: 0
+  slug: retell-ai-app-usage-response
+- name: Asset
+  property_count: 6
+  slug: retell-ai-asset
+- name: AuthConfigRequest
+  property_count: 0
+  slug: retell-ai-auth-config-request
 - name: BatchCallResponse
   property_count: 6
   slug: retell-ai-batch-call-response
@@ -1611,6 +1671,33 @@ json_schemas:
 - name: CallTimeWindow
   property_count: 3
   slug: retell-ai-call-time-window
+- name: CampaignContactDetail
+  property_count: 13
+  slug: retell-ai-campaign-contact-detail
+- name: CampaignContactListResponse
+  property_count: 4
+  slug: retell-ai-campaign-contact-list-response
+- name: CampaignContactSource
+  property_count: 3
+  slug: retell-ai-campaign-contact-source
+- name: CampaignContactValidationConfig
+  property_count: 6
+  slug: retell-ai-campaign-contact-validation-config
+- name: CampaignFilter
+  property_count: 2
+  slug: retell-ai-campaign-filter
+- name: CampaignNumberConfig
+  property_count: 5
+  slug: retell-ai-campaign-number-config
+- name: CampaignResponse
+  property_count: 11
+  slug: retell-ai-campaign-response
+- name: CampaignSequenceInput
+  property_count: 8
+  slug: retell-ai-campaign-sequence-input
+- name: CampaignWithSequenceResponse
+  property_count: 12
+  slug: retell-ai-campaign-with-sequence-response
 - name: ChatAgentRequest
   property_count: 22
   slug: retell-ai-chat-agent-request
@@ -1623,6 +1710,18 @@ json_schemas:
 - name: ChatResponse
   property_count: 15
   slug: retell-ai-chat-response
+- name: ContactConversationListResponse
+  property_count: 3
+  slug: retell-ai-contact-conversation-list-response
+- name: ContactListResponse
+  property_count: 4
+  slug: retell-ai-contact-list-response
+- name: Contact
+  property_count: 14
+  slug: retell-ai-contact
+- name: ContactTag
+  property_count: 2
+  slug: retell-ai-contact-tag
 - name: ConversationFlowComponentResponse
   property_count: 10
   slug: retell-ai-conversation-flow-component-response
@@ -1644,9 +1743,27 @@ json_schemas:
 - name: CreateConversationFlowRequest
   property_count: 17
   slug: retell-ai-create-conversation-flow-request
+- name: CRMAnalysisDataMapping
+  property_count: 3
+  slug: retell-ai-crmanalysis-data-mapping
+- name: CRMConfig
+  property_count: 9
+  slug: retell-ai-crmconfig
+- name: CRMCustomFieldSchema
+  property_count: 5
+  slug: retell-ai-crmcustom-field-schema
+- name: CRMSyncMapping
+  property_count: 2
+  slug: retell-ai-crmsync-mapping
 - name: DisconnectionReason
   property_count: 0
   slug: retell-ai-disconnection-reason
+- name: HandbookPrompts
+  property_count: 10
+  slug: retell-ai-handbook-prompts
+- name: JobStatus
+  property_count: 5
+  slug: retell-ai-job-status
 - name: KnowledgeBaseAddSourcesRequest
   property_count: 3
   slug: retell-ai-knowledge-base-add-sources-request
@@ -1656,12 +1773,24 @@ json_schemas:
 - name: KnowledgeBaseResponse
   property_count: 8
   slug: retell-ai-knowledge-base-response
+- name: ListCampaignContactsRequest
+  property_count: 4
+  slug: retell-ai-list-campaign-contacts-request
+- name: ListContactsRequest
+  property_count: 7
+  slug: retell-ai-list-contacts-request
+- name: ListenLiveCallResponse
+  property_count: 7
+  slug: retell-ai-listen-live-call-response
 - name: MCPToolDefinition
   property_count: 3
   slug: retell-ai-mcptool-definition
 - name: MessageOrToolCall
   property_count: 0
   slug: retell-ai-message-or-tool-call
+- name: NumberFilter
+  property_count: 3
+  slug: retell-ai-number-filter
 - name: PaginatedResponseBase
   property_count: 2
   slug: retell-ai-paginated-response-base
@@ -1671,6 +1800,9 @@ json_schemas:
 - name: PublishAgentVersionRequest
   property_count: 2
   slug: retell-ai-publish-agent-version-request
+- name: RangeFilter
+  property_count: 3
+  slug: retell-ai-range-filter
 - name: RetellLlmRequest
   property_count: 17
   slug: retell-ai-retell-llm-request
@@ -1695,6 +1827,12 @@ json_schemas:
 - name: ToolMock
   property_count: 4
   slug: retell-ai-tool-mock
+- name: ToolParameter
+  property_count: 4
+  slug: retell-ai-tool-parameter
+- name: UpdateAgentRootRequest
+  property_count: 1
+  slug: retell-ai-update-agent-root-request
 - name: V2CallResponse
   property_count: 0
   slug: retell-ai-v2-call-response
@@ -1733,7 +1871,7 @@ overview: 'Retell AI publishes 2 API contracts, indexed on the [APIs.io](https:/
   The Retell AI catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Retell AI''s developer surface includes changelog, getting-started guide, pricing, authentication, documentation, engineering blog, and 34 more developer resources.'
+  Retell AI''s developer surface includes changelog, getting-started guide, pricing, authentication, documentation, engineering blog, and 39 more developer resources.'
 plans:
 - name: Retell AI Plans Pricing
   plan_count: 20
@@ -1741,7 +1879,7 @@ plans:
 - name: Retell AI Price Estimates
   plan_count: 0
   slug: retell-ai-price-estimates
-random_paper: 27
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: Retell AI Rate Limits
@@ -1760,53 +1898,53 @@ rules:
     warn: 6
   slug: retell-ai-asyncapi-spectral-rules
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 109
   extends:
   - spectral:oas
   name: Retell AI API Rules
-  rule_count: 64
+  rule_count: 68
   severity_counts:
-    error: 50
+    error: 54
     hint: 0
     info: 3
     warn: 11
   slug: retell-ai-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.05
+      contribution: 0.36
       facet: regulatory
       mean: 17.9
-      score: 18.2
+      score: 20.3
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 56.64
+    base: 57.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.76
+    uncapped: 57.37
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 36
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 22.6
+  delta: -1.4
   facets:
     access_clarity: 59.6
     contract_governance: 35.6
-    contract_quality: 73.4
-    developer_ergonomics: 41.2
+    contract_quality: 72.2
+    developer_ergonomics: 48.1
     discoverability: 76.7
     operational_transparency: 47.6
-  previous_composite: 36.2
+  previous_composite: 58.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1828,13 +1966,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 20.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/retell-ai/retell-ai-2026-06-20T193039.png
 security:
 - kind: authentication

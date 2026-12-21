@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.3
-  scored_at: '2026-12-12'
+  score: 7.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 149
   human_in_the_loop: 0
@@ -56,7 +60,7 @@ apis:
 - description: 'The public WordPress REST API (wp-json) of the LanzaTech website at lanzatech.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
   name: LanzaTech Website (WordPress REST)
   slug: lanzatech-com-website-wordpress-rest
-artifact_total: 8
+artifact_total: 9
 common:
 - group: design
   href: https://artifacts.apis.io/lanzatech/rules/lanzatech-rules.yml
@@ -238,7 +242,11 @@ overview: 'LanzaTech is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   LanzaTech''s developer surface includes engineering blog, support, YouTube channel, authentication, and 29 more developer resources.'
-random_paper: 2
+random_paper: 34
+rate_limits:
+- limit_count: 0
+  name: LanzaTech Rate Limits
+  slug: lanzatech-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -258,22 +266,22 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 0.39
       facet: regulatory
       mean: 13.2
-      score: 15.6
+      score: 15.8
       weight: 0.15
     base: 23.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.71
+    uncapped: 23.74
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 36
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
@@ -281,7 +289,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 57.1
     operational_transparency: 4.8
-  previous_composite: 19.8
+  previous_composite: 23.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,9 +305,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

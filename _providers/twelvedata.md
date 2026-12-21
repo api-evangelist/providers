@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.2
-  scored_at: '2026-12-12'
+  score: 59.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -396,7 +400,7 @@ apis:
     question: What is the short overview of an ETF, like its name and current value?
   phrasing_ops: 8
   slug: twelvedata-etfs-api
-artifact_total: 43
+artifact_total: 103
 asyncapis:
 - description: AsyncAPI 2.6 description of Twelve Data's **real-time price WebSocket**. Unlike a one-way HTTP Server-Sent Events stream, this is a genuine, bidirectional WebSocket (`wss://`) surface. The client open
   name: Twelve Data Real-Time Price WebSocket
@@ -442,9 +446,53 @@ collections:
   name: Twelve Data REST API
   slug: open-twelvedata
 common:
+- group: design
+  href: https://artifacts.apis.io/twelvedata/rules/twelvedata-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/twelvedata-rules.yml
+- group: design
+  href: https://artifacts.apis.io/twelvedata/rules/twelvedata-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/twelvedata-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/twelvedata/json-ld/twelvedata-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/twelvedata-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/twelvedata/vocabulary/twelvedata-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/twelvedata-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/twelvedata/llms/twelvedata-docs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/twelvedata-docs-llms.txt
+- group: other
+  href: https://artifacts.apis.io/twelvedata/hosts/twelvedata-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/twelvedata-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/twelvedata/integrations/twelvedata-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/twelvedata-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/twelvedata/vendors/twelvedata-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/twelvedata-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://twelvedata.com/news
 - group: other
   href: https://artifacts.apis.io/twelvedata/capabilities/twelvedata-capability-edges.yml
-  title: ''
+  title: Twelve Data Business Capability Map
   type: CapabilityMap
   url: capabilities/twelvedata-capability-edges.yml
 - group: build
@@ -471,10 +519,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/twelvedata-authentication.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/twelve-data
 - group: company
   title: ''
   type: Website
@@ -656,13 +700,21 @@ common:
   type: DataLicense
   url: data-license/twelvedata-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/twelvedata/near-ai-agent-market
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/twelvedata/twelvedata-clawhub
+coverage:
+  checked: '2026-12-11'
+  detail: HTML documentation at https://twelvedata.com/docs is not machine-readable and no OpenAPI spec is available.
+  evidence:
+  - status: 200
+    url: https://twelvedata.com/docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-11'
 description: Twelve Data is a financial market data provider offering real-time and historical data for stocks, forex, cryptocurrencies, ETFs, indices, commodities, and funds through a single REST API and a real-time WebSocket. Coverage spans time series (OHLCV), quotes and prices, 100-plus technical indicators, reference and catalog data, and company fundamentals. Every request is authenticated with an apikey and metered as API credits; a free Basic plan grants 800 API credits per day. Real-time price streaming is delivered over a WebSocket at wss://ws.twelvedata.com/v1/quotes/price.
 finops:
@@ -674,6 +726,186 @@ finops:
   slug: twelvedata-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/twelvedata.png
+json_schemas:
+- name: advanced_200_response
+  property_count: 3
+  slug: twelvedata-advanced-200-response
+- name: advanced_request_value
+  property_count: 1
+  slug: twelvedata-advanced-request-value
+- name: DividendsCalendarItem
+  property_count: 5
+  slug: twelvedata-dividends-calendar-item
+- name: GetAnalystRatingsUsEquities_200_response
+  property_count: 3
+  slug: twelvedata-get-analyst-ratings-us-equities-200-response
+- name: GetApiUsage_200_response
+  property_count: 6
+  slug: twelvedata-get-api-usage-200-response
+- name: GetCommodities_200_response
+  property_count: 3
+  slug: twelvedata-get-commodities-200-response
+- name: GetCryptocurrencies_200_response
+  property_count: 3
+  slug: twelvedata-get-cryptocurrencies-200-response
+- name: GetCryptocurrencyExchanges_200_response
+  property_count: 2
+  slug: twelvedata-get-cryptocurrency-exchanges-200-response
+- name: GetCurrencyConversion_200_response
+  property_count: 4
+  slug: twelvedata-get-currency-conversion-200-response
+- name: GetDirectHolders_200_response
+  property_count: 2
+  slug: twelvedata-get-direct-holders-200-response
+- name: GetEarningsEstimate_200_response
+  property_count: 3
+  slug: twelvedata-get-earnings-estimate-200-response
+- name: GetEod_200_response
+  property_count: 6
+  slug: twelvedata-get-eod-200-response
+- name: GetEpsRevisions_200_response
+  property_count: 3
+  slug: twelvedata-get-eps-revisions-200-response
+- name: GetEpsTrend_200_response
+  property_count: 3
+  slug: twelvedata-get-eps-trend-200-response
+- name: GetETFsFamily_200_response
+  property_count: 2
+  slug: twelvedata-get-etfs-family-200-response
+- name: GetETFsList_200_response
+  property_count: 2
+  slug: twelvedata-get-etfs-list-200-response
+- name: GetETFsType_200_response
+  property_count: 2
+  slug: twelvedata-get-etfs-type-200-response
+- name: GetETFsWorldComposition_200_response
+  property_count: 2
+  slug: twelvedata-get-etfs-world-composition-200-response
+- name: GetETFsWorldPerformance_200_response
+  property_count: 2
+  slug: twelvedata-get-etfs-world-performance-200-response
+- name: GetETFsWorldSummary_200_response
+  property_count: 2
+  slug: twelvedata-get-etfs-world-summary-200-response
+- name: GetExchangeRate_200_response
+  property_count: 3
+  slug: twelvedata-get-exchange-rate-200-response
+- name: GetFundHolders_200_response
+  property_count: 2
+  slug: twelvedata-get-fund-holders-200-response
+- name: GetInsiderTransactions_200_response
+  property_count: 2
+  slug: twelvedata-get-insider-transactions-200-response
+- name: GetInstitutionalHolders_200_response
+  property_count: 2
+  slug: twelvedata-get-institutional-holders-200-response
+- name: GetInstrumentType_200_response
+  property_count: 2
+  slug: twelvedata-get-instrument-type-200-response
+- name: GetIpoCalendar_200_response_value_inner
+  property_count: 9
+  slug: twelvedata-get-ipo-calendar-200-response-value-inner
+- name: GetLogo_200_response
+  property_count: 4
+  slug: twelvedata-get-logo-200-response
+- name: GetMarketCap_200_response
+  property_count: 2
+  slug: twelvedata-get-market-cap-200-response
+- name: GetMoneyMarketFundsList_200_response
+  property_count: 5
+  slug: twelvedata-get-money-market-funds-list-200-response
+- name: GetMoneyMarketFundsWorld_200_response
+  property_count: 2
+  slug: twelvedata-get-money-market-funds-world-200-response
+- name: GetMutualFundsFamily_200_response
+  property_count: 2
+  slug: twelvedata-get-mutual-funds-family-200-response
+- name: GetMutualFundsType_200_response
+  property_count: 2
+  slug: twelvedata-get-mutual-funds-type-200-response
+- name: GetMutualFundsWorldComposition_200_response
+  property_count: 2
+  slug: twelvedata-get-mutual-funds-world-composition-200-response
+- name: GetMutualFundsWorldPerformance_200_response
+  property_count: 2
+  slug: twelvedata-get-mutual-funds-world-performance-200-response
+- name: GetMutualFundsWorldPurchaseInfo_200_response
+  property_count: 2
+  slug: twelvedata-get-mutual-funds-world-purchase-info-200-response
+- name: GetMutualFundsWorldSustainability_200_response
+  property_count: 2
+  slug: twelvedata-get-mutual-funds-world-sustainability-200-response
+- name: GetPrice_200_response
+  property_count: 1
+  slug: twelvedata-get-price-200-response
+- name: GetProfile_200_response
+  property_count: 18
+  slug: twelvedata-get-profile-200-response
+- name: GetQuote_200_response
+  property_count: 26
+  slug: twelvedata-get-quote-200-response
+- name: GetRecommendations_200_response
+  property_count: 4
+  slug: twelvedata-get-recommendations-200-response
+- name: GetRevenueEstimate_200_response
+  property_count: 3
+  slug: twelvedata-get-revenue-estimate-200-response
+- name: GetSourceSanctionedEntities_200_response
+  property_count: 3
+  slug: twelvedata-get-source-sanctioned-entities-200-response
+- name: GetStocks_200_response
+  property_count: 3
+  slug: twelvedata-get-stocks-200-response
+- name: GetTaxInfo_200_response
+  property_count: 3
+  slug: twelvedata-get-tax-info-200-response
+- name: GetTimeSeries_200_response
+  property_count: 3
+  slug: twelvedata-get-time-series-200-response
+- name: GetTimeSeriesCross_200_response
+  property_count: 2
+  slug: twelvedata-get-time-series-cross-200-response
+- name: GetTimeSeriesHeikinashiCandles_200_response
+  property_count: 3
+  slug: twelvedata-get-time-series-heikinashi-candles-200-response
+- name: GetTimeSeriesLinearRegAngle_200_response
+  property_count: 3
+  slug: twelvedata-get-time-series-linear-reg-angle-200-response
+- name: GetTimeSeriesLinearRegIntercept_200_response
+  property_count: 3
+  slug: twelvedata-get-time-series-linear-reg-intercept-200-response
+- name: GetTimeSeriesLinearRegSlope_200_response
+  property_count: 3
+  slug: twelvedata-get-time-series-linear-reg-slope-200-response
+- name: GetTimeSeriesMcGinleyDynamic_200_response
+  property_count: 3
+  slug: twelvedata-get-time-series-mc-ginley-dynamic-200-response
+- name: GetTimeSeriesSuperTrendHeikinAshiCandles_200_response
+  property_count: 3
+  slug: twelvedata-get-time-series-super-trend-heikin-ashi-candles-200-response
+- name: MarketMoversResponseBody
+  property_count: 2
+  slug: twelvedata-market-movers-response-body
+- name: MarketStateResponseItem
+  property_count: 7
+  slug: twelvedata-market-state-response-item
+- name: Price
+  property_count: 1
+  slug: twelvedata-price
+- name: Quote
+  property_count: 11
+  slug: twelvedata-quote
+- name: SplitsCalendarResponseItem
+  property_count: 8
+  slug: twelvedata-splits-calendar-response-item
+- name: TimeSeriesResponse
+  property_count: 3
+  slug: twelvedata-time-series-response
+jsonld:
+- class_count: 120
+  name: Twelvedata Context
+  property_count: 350
+  slug: twelvedata-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.twelvedata.com over streamable HTTP; 27 tools listed.
@@ -686,10 +918,10 @@ network: true
 overview: 'Twelve Data publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including WebSocket Streaming API, Core Data API, Fundamentals API, and 12 more. Tagged areas include Market Data, Financial Data, Stocks, Foreign Exchange, and Cryptocurrency.
 
 
-  The Twelve Data catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Twelve Data catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Twelve Data''s developer surface includes authentication, documentation, support, engineering blog, CLI, changelog, sandbox, and 41 more developer resources.'
+  Twelve Data''s developer surface includes authentication, documentation, support, engineering blog, CLI, changelog, sandbox, and 49 more developer resources.'
 plans:
 - name: Twelve Data Plans Pricing
   plan_count: 10
@@ -697,7 +929,7 @@ plans:
 - name: Twelve Data Price Estimates
   plan_count: 0
   slug: twelvedata-price-estimates
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 3
   name: Twelve Data Rate Limits
@@ -715,16 +947,28 @@ rules:
     info: 0
     warn: 7
   slug: twelvedata-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Twelve Data API Rules
+  rule_count: 63
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 2
+    warn: 14
+  slug: twelvedata-rules
 score:
   band: exemplar
-  composite: 67.1
+  composite: 71.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.08
+      contribution: 1.17
       facet: regulatory
       mean: 20.6
-      score: 27.8
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -732,25 +976,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.76
+    base: 70.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.14
+    uncapped: 71.1
   coverage:
-    artifact_dirs: 44
-    catalog_earned: 58.8
+    artifact_dirs: 51
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 4.0
   facets:
     access_clarity: 95.7
-    contract_governance: 15.9
-    contract_quality: 62.5
+    contract_governance: 22.0
+    contract_quality: 74.4
     developer_ergonomics: 82.0
-    discoverability: 75.0
+    discoverability: 76.7
     operational_transparency: 47.6
-  previous_composite: 67.0
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -770,9 +1014,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 27.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -793,13 +1037,13 @@ security:
   summary_line: SOC 2, GDPR
 skill_count: 4
 skills:
-- name: Research company fundamentals
+- name: research-company-fundamentals
   slug: twelvedata-fundamentals-research
-- name: Screen markets and instruments
+- name: screen-markets-and-instruments
   slug: twelvedata-market-screening
-- name: Fetch a price and its history
+- name: fetch-a-price-and-its-history
   slug: twelvedata-price-and-history
-- name: Run technical analysis on a symbol
+- name: run-technical-analysis-on-a-symbol
   slug: twelvedata-technical-analysis
 slug: twelvedata
 tags:

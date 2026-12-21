@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 27.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: REST API for sending multi-channel campaigns (rich push notifications, email, SMS, web push), creating smart deep links, managing a media library, and logging user events/purchases into the Appgain CD
@@ -148,7 +152,7 @@ common:
   url: conventions/appgain-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/appgain/changelog/appgain-changelog.yml
-  title: ''
+  title: Appgain Changelog (structured)
   type: ChangeLog
   url: changelog/appgain-changelog.yml
 - group: design
@@ -163,12 +167,12 @@ common:
   url: security/appgain-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/appgain/llms/appgain-llms.txt
-  title: ''
+  title: Appgain llms.txt (verbatim from https://www.appgain.io/llms.txt, HTTP 200)
   type: LLMsTxt
   url: llms/appgain-llms.txt
 - group: build
   href: https://artifacts.apis.io/appgain/postman/appgain-omnichannel.postman_collection.json
-  title: ''
+  title: Appgain.io public Postman collection (verbatim, 30 requests)
   type: PostmanCollection
   url: postman/appgain-omnichannel.postman_collection.json
 - group: design
@@ -188,7 +192,7 @@ common:
   url: conformance/appgain-conformance.yml
 - group: start
   href: https://artifacts.apis.io/appgain/sandbox/appgain-sandbox.yml
-  title: ''
+  title: Push Notification Lab + free-project testing posture
   type: Sandbox
   url: sandbox/appgain-sandbox.yml
 - group: commercial
@@ -203,7 +207,7 @@ common:
   url: rate-limits/appgain-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/appgain/asyncapi/appgain-webhooks.yml
-  title: ''
+  title: WhatsApp Lite outbound delivery and user-reply webhooks
   type: Webhooks
   url: asyncapi/appgain-webhooks.yml
 - group: design
@@ -213,12 +217,12 @@ common:
   url: components/appgain-components.yml
 - group: agent
   href: https://artifacts.apis.io/appgain/skills/_index.yml
-  title: ''
+  title: Appgain agent skills (4)
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/appgain/well-known/appgain-well-known.yml
-  title: ''
+  title: /.well-known probe record - no document served on any host (recorded absence, not a WellKnown pointer)
   type: WellKnownProbe
   url: well-known/appgain-well-known.yml
 - group: commercial
@@ -269,25 +273,25 @@ plans:
 - name: Appgain Plans Pricing
   plan_count: 0
   slug: appgain-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Appgain Rate Limits
   slug: appgain-rate-limits
 score:
   band: developing
-  composite: 40.5
+  composite: 39.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.2
+      contribution: -0.38
       facet: regulatory
       mean: 20.4
-      score: 21.7
+      score: 17.9
       weight: 0.15
     base: 40.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.45
+    uncapped: 39.88
   coverage:
     artifact_dirs: 32
     catalog_earned: 40.0
@@ -295,7 +299,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: -0.6
   facets:
     access_clarity: 38.3
     contract_governance: 4.5
@@ -308,7 +312,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - mena
-  previous_composite: 45.0
+  previous_composite: 40.5
   provenance:
     conformance: derived
     mcp: derived
@@ -318,9 +322,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 21.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

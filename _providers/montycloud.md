@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The tenant-scoped REST API behind the MontyCloud DAY2 platform. Requests are authenticated with an API key and API secret key issued in the DAY2 platform and are scoped to a tenant via the x-tenant-id
@@ -222,25 +226,25 @@ plans:
 - name: MontyCloud Price Estimates
   plan_count: 0
   slug: montycloud-price-estimates
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: MontyCloud Rate Limits
   slug: montycloud-rate-limits
 score:
   band: developing
-  composite: 43.2
+  composite: 43.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     base: 40.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.19
+    uncapped: 43.25
   coverage:
     artifact_dirs: 29
     catalog_earned: 52.0
@@ -248,7 +252,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
@@ -256,7 +260,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 76.7
     operational_transparency: 14.3
-  previous_composite: 41.9
+  previous_composite: 43.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -269,9 +273,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

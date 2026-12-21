@@ -32,23 +32,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: derived
-    markdown_negotiation: true
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 68.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 0
@@ -296,7 +300,7 @@ apis:
   - id: LayoutsController_get
     intent: Get a layout
     question: How do I fetch the details of one layout?
-  - id: LayoutsController__delete
+  - id: LayoutsController_delete
     intent: Delete a layout
     question: How do I remove a layout I no longer use?
   - id: LayoutsController_duplicate
@@ -510,7 +514,7 @@ arazzos:
 - description: Remove a set of subscribers from a topic, then list the remaining subscriptions to confirm.
   name: Novu Unsubscribe Subscribers From a Topic
   slug: novu-unsubscribe-from-topic-workflow
-artifact_total: 171
+artifact_total: 177
 asyncapis:
 - description: Real-time WebSocket interface used by the Novu Notification Center / Inbox (the `<Inbox />` React component, `@novu/react-native`, the headless `@novu/js` SDK, and any custom client). The transport is
   name: Novu Notification Center WebSocket API
@@ -571,6 +575,10 @@ collections:
   name: Novu API
   slug: open-novu
 common:
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://novu.co/.well-known/agent-skills/index.json
 - group: design
   href: https://artifacts.apis.io/novu/rules/novu-spectral-rules.yml
   title: ''
@@ -690,7 +698,7 @@ common:
   url: security/novu-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/novu/capabilities/novu-capability-edges.yml
-  title: ''
+  title: Novu Business Capability Map
   type: CapabilityMap
   url: capabilities/novu-capability-edges.yml
 - group: company
@@ -726,62 +734,62 @@ common:
   url: https://www.postman.com/kinlaneapi/novu/overview
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-bulk-onboard-and-broadcast-workflow.yml
-  title: ''
+  title: Novu Bulk Onboard Subscribers and Broadcast an Announcement
   type: Arazzo
   url: arazzo/novu-bulk-onboard-and-broadcast-workflow.yml
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-create-workflow-and-trigger-workflow.yml
-  title: ''
+  title: Novu Create a Workflow and Trigger It
   type: Arazzo
   url: arazzo/novu-create-workflow-and-trigger-workflow.yml
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-offboard-subscriber-workflow.yml
-  title: ''
+  title: Novu Offboard a Subscriber
   type: Arazzo
   url: arazzo/novu-offboard-subscriber-workflow.yml
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-onboard-subscriber-and-notify-workflow.yml
-  title: ''
+  title: Novu Onboard a Subscriber and Send Their First Notification
   type: Arazzo
   url: arazzo/novu-onboard-subscriber-and-notify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-provision-integration-and-set-primary-workflow.yml
-  title: ''
+  title: Novu Provision a Delivery Integration and Make It Primary
   type: Arazzo
   url: arazzo/novu-provision-integration-and-set-primary-workflow.yml
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-set-preferences-then-notify-workflow.yml
-  title: ''
+  title: Novu Set Subscriber Preferences Then Notify
   type: Arazzo
   url: arazzo/novu-set-preferences-then-notify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-subscribe-existing-to-topic-workflow.yml
-  title: ''
+  title: Novu Subscribe an Existing Subscriber to a Topic
   type: Arazzo
   url: arazzo/novu-subscribe-existing-to-topic-workflow.yml
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-subscriber-inbox-triage-workflow.yml
-  title: ''
+  title: Novu Subscriber Inbox Triage
   type: Arazzo
   url: arazzo/novu-subscriber-inbox-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-topic-broadcast-campaign-workflow.yml
-  title: ''
+  title: Novu Topic Broadcast Campaign
   type: Arazzo
   url: arazzo/novu-topic-broadcast-campaign-workflow.yml
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-trigger-and-verify-delivery-workflow.yml
-  title: ''
+  title: Novu Trigger a Notification and Verify Delivery
   type: Arazzo
   url: arazzo/novu-trigger-and-verify-delivery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-trigger-then-cancel-workflow.yml
-  title: ''
+  title: Novu Trigger a Deferred Notification and Cancel It
   type: Arazzo
   url: arazzo/novu-trigger-then-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/novu/arazzo/novu-unsubscribe-from-topic-workflow.yml
-  title: ''
+  title: Novu Unsubscribe Subscribers From a Topic
   type: Arazzo
   url: arazzo/novu-unsubscribe-from-topic-workflow.yml
 - group: company
@@ -855,6 +863,10 @@ common:
   title: Novu Inbox
   type: Inbox
   url: https://docs.novu.co/platform/inbox/overview
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.novu.co/platform/integrations
 - group: operate
   title: ''
   type: ChangeLog
@@ -950,6 +962,10 @@ common:
   title: ''
   type: Tutorials
   url: https://docs.novu.co/guides
+- group: agent
+  title: Novu Skill Set for AI Agents
+  type: Skills
+  url: https://github.com/novuhq/skills
 - group: commercial
   href: https://artifacts.apis.io/novu/terms/novu-terms-of-service.yml
   title: ''
@@ -975,10 +991,6 @@ common:
   title: ''
   type: DataLicense
   url: data-license/novu-data-license.yml
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://novu.co/.well-known/agent-skills/index.json
 created: '2026-05-23'
 description: Novu is the open-source notification infrastructure for developers. A single REST API and workflow engine route a triggered event across in-app inbox, email, SMS, push, chat (Slack / Discord / MS Teams / WhatsApp) and custom channels — with subscriber preferences, topics, digest, snooze, and full workflow orchestration on top. Ships with the embeddable React Inbox component, the Novu Framework for code-first workflow authoring, language SDKs for nine ecosystems, a Postman collection, an MCP server, GitHub Action sync, the Maily block-based email editor, framework starters for Next.js / Remix / Nuxt / SvelteKit, and webhook bridges for Stripe / Clerk / Segment.
 examples:
@@ -1094,6 +1106,15 @@ integrations:
 - description: actions-novu-sync syncs framework workflows to Novu Cloud on every push.
   name: GitHub Actions
 json_schemas:
+- name: AgentIntegrationResponseDto
+  property_count: 11
+  slug: novu-agent-integration-response-dto
+- name: AgentReplyPayloadDto
+  property_count: 12
+  slug: novu-agent-reply-payload-dto
+- name: AgentResponseDto
+  property_count: 19
+  slug: novu-agent-response-dto
 - name: BulkSubscriberCreateDto
   property_count: 1
   slug: novu-bulk-subscriber-create-dto
@@ -1133,9 +1154,18 @@ json_schemas:
 - name: LayoutResponseDto
   property_count: 13
   slug: novu-layout-response-dto
+- name: ListAgentIntegrationsResponseDto
+  property_count: 6
+  slug: novu-list-agent-integrations-response-dto
+- name: ListAgentsResponseDto
+  property_count: 6
+  slug: novu-list-agents-response-dto
 - name: MessageResponseDto
   property_count: 35
   slug: novu-message-response-dto
+- name: PlatformApiProxyRequestDto
+  property_count: 5
+  slug: novu-platform-api-proxy-request-dto
 - name: SubscriberPayloadDto
   property_count: 10
   slug: novu-subscriber-payload-dto
@@ -1256,7 +1286,7 @@ overview: 'Novu publishes 3 API contracts, indexed on the [APIs.io](https://apis
   The Novu catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Novu''s developer surface includes CLI, API reference, engineering blog, authentication, developer portal, documentation, signup flow, and 83 more developer resources.'
+  Novu''s developer surface includes CLI, API reference, engineering blog, authentication, developer portal, documentation, signup flow, and 85 more developer resources.'
 plans:
 - name: Novu Plans Pricing
   plan_count: 4
@@ -1264,7 +1294,7 @@ plans:
 - name: Novu Price Estimates
   plan_count: 0
   slug: novu-price-estimates
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: Novu Rate Limits
@@ -1294,16 +1324,16 @@ rules:
     warn: 3
   slug: novu-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 118
+  effective_rule_count: 116
   extends:
   - spectral:oas
   name: Novu API Rules
-  rule_count: 77
+  rule_count: 75
   severity_counts:
-    error: 58
+    error: 57
     hint: 0
-    info: 4
-    warn: 15
+    info: 2
+    warn: 16
   slug: novu-rules
 - authorship: generated
   effective_rule_count: 89
@@ -1319,14 +1349,14 @@ rules:
   slug: novu-spectral-rules
 score:
   band: exemplar
-  composite: 79.7
+  composite: 80.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.69
+      contribution: 0.95
       facet: regulatory
       mean: 20.4
-      score: 25.0
+      score: 26.7
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1334,32 +1364,32 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 76.34
+    base: 76.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.65
+    uncapped: 80.21
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 52
     catalog_earned: 83.4
     catalog_earned_first_party: 12.0
     catalog_gap: 31.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.6
+  delta: 0.5
   facets:
     access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 82.4
+    contract_quality: 83.6
     developer_ergonomics: 87.8
     discoverability: 80.0
     operational_transparency: 42.9
-  previous_composite: 72.1
+  previous_composite: 79.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 72.2
+      marker_coverage: 94.4
       total: 18
     mcp: first-party
     skills: derived
@@ -1372,10 +1402,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

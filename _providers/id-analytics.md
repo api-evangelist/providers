@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: LifeLock
   type: ParentCompany
   url: https://apis.io/providers/lifelock/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Id Analytics
 nav: Providers
 network: true
 overview: Id Analytics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Identity, Fraud Prevention, Analytics, and Risk Management.
-random_paper: 14
+random_paper: 18
 slug: id-analytics
 tags:
 - Company

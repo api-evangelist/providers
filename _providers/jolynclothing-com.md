@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -117,21 +121,21 @@ name: Jolynclothing
 nav: Providers
 network: true
 overview: Jolynclothing is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Swimwear, Fashion, and Retail.
-random_paper: 12
+random_paper: 16
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 11.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.66
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 10.7
       weight: 0.15
     base: 11.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.83
+    uncapped: 11.26
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -139,7 +143,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
@@ -155,9 +159,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -168,7 +172,7 @@ security:
 - kind: domain-security
   name: Jolynclothing Domain Security
   slug: jolynclothing-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: jolynclothing-com
 tags:
 - Company

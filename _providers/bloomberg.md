@@ -13,10 +13,10 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: documented
+    agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -27,25 +27,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: verified
+    event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: true
+    spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-12-12'
+  score: 13.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -53,7 +57,7 @@ agentic_access:
   operation_count: 9
   slug: bloomberg-agentic-access
   summary_line: 9 operations · 8 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 17
 apis:
 - description: Provides real-time and historical market data, including stock prices, indices, commodities, and currencies.
   name: Bloomberg Market Data API
@@ -82,115 +86,31 @@ apis:
 - description: 'Bloomberg''s flagship subscription product — a desktop application delivering real-time market data, news, analytics, trading, messaging, and research to financial professionals globally. The Terminal '
   name: Bloomberg Terminal
   slug: bloomberg-terminal
-- baseURL: https://api.bloomberg.com
-  baseurl_source: declared
-  description: Bloomberg API Data Dictionary lookup, search, and field metadata (//blp/apiflds).
+- description: Bloomberg API Data Dictionary lookup, search, and field metadata (//blp/apiflds).
   name: Bloomberg Field Discovery API
   slug: bloomberg-field-discovery-api
-- baseURL: https://api.bloomberg.com
-  baseurl_source: declared
-  description: End-of-day historical time series with periodicity, currency, and corporate-action adjustments (//blp/refdata · HistoricalDataRequest).
+- description: End-of-day historical time series with periodicity, currency, and corporate-action adjustments (//blp/refdata · HistoricalDataRequest).
   name: Bloomberg Historical Data API
   slug: bloomberg-historical-data-api
-- baseURL: https://api.bloomberg.com
-  baseurl_source: declared
-  description: Time-bucketed OHLC bar data for a single security (//blp/refdata · IntradayBarRequest).
+- description: Time-bucketed OHLC bar data for a single security (//blp/refdata · IntradayBarRequest).
   name: Bloomberg Intraday Bars API
   slug: bloomberg-intraday-bars-api
-- baseURL: https://api.bloomberg.com
-  baseurl_source: declared
-  description: Raw tick-by-tick trade and quote data for a single security (//blp/refdata · IntradayTickRequest).
+- description: Raw tick-by-tick trade and quote data for a single security (//blp/refdata · IntradayTickRequest).
   name: Bloomberg Intraday Ticks API
   slug: bloomberg-intraday-ticks-api
-- baseURL: https://api.bloomberg.com
-  baseurl_source: declared
-  description: Streaming interval-based OHLC bar subscriptions (//blp/mktbar).
+- description: Streaming interval-based OHLC bar subscriptions (//blp/mktbar).
   name: Bloomberg Real-Time Bars API
   slug: bloomberg-real-time-bars-api
-- baseURL: https://api.bloomberg.com
-  baseurl_source: declared
-  description: Streaming real-time market data subscriptions (//blp/mktdata).
+- description: Streaming real-time market data subscriptions (//blp/mktdata).
   name: Bloomberg Real-Time Market Data API
   slug: bloomberg-real-time-market-data-api
-- baseURL: https://api.bloomberg.com
-  baseurl_source: declared
-  description: Current reference, descriptive, fundamental, and pricing field values for securities (//blp/refdata · ReferenceDataRequest).
+- description: Current reference, descriptive, fundamental, and pricing field values for securities (//blp/refdata · ReferenceDataRequest).
   name: Bloomberg Reference Data API
   slug: bloomberg-reference-data-api
-- baseURL: https://api.bloomberg.com
-  baseurl_source: declared
-  description: Custom Volume-Weighted Average Price subscriptions with override field/value pairings (//blp/mktvwap).
+- description: Custom Volume-Weighted Average Price subscriptions with override field/value pairings (//blp/mktvwap).
   name: Bloomberg VWAP API
   slug: bloomberg-vwap-api
-artifact_total: 89
-asyncapis:
-- description: Event surface of the Bloomberg Open API (BLPAPI) Subscription paradigm. Clients call Session.subscribe(SubscriptionList) over a BLPAPI SDK session (Desktop API localhost:8194 or SAPI/B-PIPE host); str
-  name: Bloomberg BLPAPI Market Data Subscriptions
-  slug: bloomberg-market-data-asyncapi
-collections:
-- collection_type: postman
-  name: Bloomberg BLPAPI Core Field Discovery API
-  slug: postman-bloomberg-field-discovery-api
-- collection_type: postman
-  name: Bloomberg BLPAPI Core Field Discovery Historical Data API
-  slug: postman-bloomberg-historical-data-api
-- collection_type: postman
-  name: Bloomberg BLPAPI Core Field Discovery Intraday Bars API
-  slug: postman-bloomberg-intraday-bars-api
-- collection_type: postman
-  name: Bloomberg BLPAPI Core Field Discovery Intraday Ticks API
-  slug: postman-bloomberg-intraday-ticks-api
-- collection_type: postman
-  name: Bloomberg BLPAPI Core Field Discovery Real-Time Bars API
-  slug: postman-bloomberg-real-time-bars-api
-- collection_type: postman
-  name: Bloomberg BLPAPI Core Field Discovery Real-Time Market Data API
-  slug: postman-bloomberg-real-time-market-data-api
-- collection_type: postman
-  name: Bloomberg BLPAPI Core Field Discovery Reference Data API
-  slug: postman-bloomberg-reference-data-api
-- collection_type: postman
-  name: Bloomberg BLPAPI Core Field Discovery Request/Response API
-  slug: postman-bloomberg-request-response-api
-- collection_type: postman
-  name: Bloomberg BLPAPI Core Field Discovery Subscriptions API
-  slug: postman-bloomberg-subscriptions-api
-- collection_type: postman
-  name: Bloomberg BLPAPI Core Field Discovery VWAP API
-  slug: postman-bloomberg-vwap-api
-- collection_type: open
-  name: Bloomberg BLPAPI Core Field Discovery API
-  slug: open-bloomberg-field-discovery-api
-- collection_type: open
-  name: Bloomberg BLPAPI Core Field Discovery Historical Data API
-  slug: open-bloomberg-historical-data-api
-- collection_type: open
-  name: Bloomberg BLPAPI Core Field Discovery Intraday Bars API
-  slug: open-bloomberg-intraday-bars-api
-- collection_type: open
-  name: Bloomberg BLPAPI Core Field Discovery Intraday Ticks API
-  slug: open-bloomberg-intraday-ticks-api
-- collection_type: open
-  name: Bloomberg BLPAPI Core Field Discovery Real-Time Bars API
-  slug: open-bloomberg-real-time-bars-api
-- collection_type: open
-  name: Bloomberg BLPAPI Core Field Discovery Real-Time Market Data API
-  slug: open-bloomberg-real-time-market-data-api
-- collection_type: open
-  name: Bloomberg BLPAPI Core Field Discovery Reference Data API
-  slug: open-bloomberg-reference-data-api
-- collection_type: open
-  name: Bloomberg BLPAPI Core Field Discovery Request/Response API
-  slug: open-bloomberg-request-response-api
-- collection_type: open
-  name: Bloomberg BLPAPI Core Field Discovery Subscriptions API
-  slug: open-bloomberg-subscriptions-api
-- collection_type: open
-  name: Bloomberg BLPAPI Core Field Discovery VWAP API
-  slug: open-bloomberg-vwap-api
-- collection_type: open
-  name: Bloomberg BLPAPI Core
-  slug: open-blpapi-core
+artifact_total: 64
 common:
 - group: design
   href: https://artifacts.apis.io/bloomberg/rules/bloomberg-spectral-rules.yml
@@ -229,7 +149,7 @@ common:
   url: vendors/bloomberg-vendors.yml
 - group: other
   href: https://artifacts.apis.io/bloomberg/capabilities/bloomberg-capability-edges.yml
-  title: ''
+  title: Bloomberg Business Capability Map
   type: CapabilityMap
   url: capabilities/bloomberg-capability-edges.yml
 - group: commercial
@@ -388,147 +308,147 @@ common:
   type: DataModel
   url: data-model/bloomberg-data-model.yml
 - group: other
-  title: ''
+  title: Bloomberg AIM
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-aim/
 - group: other
-  title: ''
+  title: Bloomberg APIs
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-apis/
 - group: other
-  title: ''
+  title: Bloomberg Applications
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-applications/
 - group: other
-  title: ''
+  title: Bloomberg Buyside Enterprise Solutions
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-buyside-enterprise-solutions/
 - group: other
-  title: ''
+  title: Bloomberg Data
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-data/
 - group: other
-  title: ''
+  title: Bloomberg Data Sets
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-data-sets/
 - group: other
-  title: ''
+  title: Bloomberg Data Workflows
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-data-workflows/
 - group: other
-  title: ''
+  title: Bloomberg EMSX
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-emsx/
 - group: other
-  title: ''
+  title: Bloomberg Enterprise
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-enterprise/
 - group: other
-  title: ''
+  title: Bloomberg ESG Products
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-esg-products/
 - group: other
-  title: ''
+  title: Bloomberg Excel Plug-ins
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-excel-plug-ins/
 - group: other
-  title: ''
+  title: Bloomberg Financial Solutions
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-financial-solutions/
 - group: other
-  title: ''
+  title: Bloomberg Government (BGOV)
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-government-bgov/
 - group: other
-  title: ''
+  title: Bloomberg Index Solutions Limited (BISL)
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-index-solutions-limited-bisl/
 - group: other
-  title: ''
+  title: Bloomberg Indices
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-indices/
 - group: other
-  title: ''
+  title: Bloomberg Instant Messaging
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-instant-messaging/
 - group: other
-  title: ''
+  title: Bloomberg Intelligence
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-intelligence/
 - group: other
-  title: ''
+  title: Bloomberg Media Platforms
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-media-platforms/
 - group: other
-  title: ''
+  title: Bloomberg Message
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-message/
 - group: other
-  title: ''
+  title: Bloomberg News
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-news/
 - group: other
-  title: ''
+  title: Bloomberg Platform
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-platform/
 - group: other
-  title: ''
+  title: Bloomberg Product Suite
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-product-suite/
 - group: other
-  title: ''
+  title: Bloomberg Products and Platforms
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-products-and-platforms/
 - group: other
-  title: ''
+  title: Bloomberg Professional Service
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-professional-service/
 - group: other
-  title: ''
+  title: Bloomberg Proprietary Technologies
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-proprietary-technologies/
 - group: other
-  title: ''
+  title: Bloomberg Query Language (BQL)
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-query-language-bql/
 - group: other
-  title: ''
+  title: Bloomberg Sustainable Finance Products
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-sustainable-finance-products/
 - group: other
-  title: ''
+  title: Bloomberg Tax (BTAX)
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-tax-btax/
 - group: other
-  title: ''
+  title: Bloomberg Tax Research
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-tax-research/
 - group: other
-  title: ''
+  title: Bloomberg Television and Radio
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-television-and-radio/
 - group: other
-  title: ''
+  title: Bloomberg Terminal
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-terminal/
 - group: other
-  title: ''
+  title: Bloomberg Terminals
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-terminals/
 - group: other
-  title: ''
+  title: Bloomberg Tradebook
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-tradebook/
 - group: other
-  title: ''
+  title: Bloomberg TV
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-tv/
 - group: other
-  title: ''
+  title: Bloomberg Valuation Service (BVAL)
   type: Subsidiary
   url: https://apis.io/providers/bloomberg-valuation-service-bval/
 - group: other
-  title: ''
+  title: Second Measure
   type: Subsidiary
   url: https://apis.io/providers/second-measure/
 - group: commercial
@@ -665,10 +585,10 @@ modified: '2026-09-16'
 name: Bloomberg
 nav: Providers
 network: true
-overview: 'Bloomberg publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Field Discovery API, Historical Data API, Intraday Bars API, and 14 more. Tagged areas include Analytics, Business Intelligence, Data License, Enterprise, and Execution Management.
+overview: 'Bloomberg is listed with 17 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Analytics, Business Intelligence, Data License, Enterprise, and Execution Management.
 
 
-  The Bloomberg catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Bloomberg catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
   Bloomberg''s developer surface includes developer portal, documentation, getting-started guide, support, API reference, engineering blog, authentication, and 76 more developer resources.'
@@ -676,7 +596,7 @@ plans:
 - name: Bloomberg Plans Pricing
   plan_count: 2
   slug: bloomberg-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 3
   name: Bloomberg Rate Limits
@@ -723,63 +643,51 @@ scopes:
   slug: bloomberg-scopes
   summary_line: 3 scopes · authorizationCode/refreshToken
 score:
-  band: strong
-  composite: 54.6
+  band: developing
+  composite: 48.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.43
+      contribution: 3.57
       facet: regulatory
       mean: 20.6
-      score: 43.5
+      score: 44.4
       weight: 0.15
-    - against: peer mean
-      contribution: -0.71
-      facet: upsert
-      mean: 7.06
-      score: 0.0
-      weight: 0.1
-    base: 51.89
+    base: 44.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.62
+    uncapped: 48.15
   coverage:
-    artifact_dirs: 45
-    catalog_earned: 63.0
+    artifact_dirs: 47
+    catalog_earned: 66.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -6.4
   facets:
     access_clarity: 40.4
     contract_governance: 45.5
-    contract_quality: 60.8
-    developer_ergonomics: 64.0
-    discoverability: 57.1
+    contract_quality: 27.0
+    developer_ergonomics: 67.0
+    discoverability: 62.5
     operational_transparency: 35.7
-  previous_composite: 55.0
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: first-party
-    contracts:
-      callable: 0.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 8
-    mcp: derived
-    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 43.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 44.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: falling
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/bloomberg/bloomberg-2026-06-20T173403.png
 security:
 - kind: authentication
@@ -794,14 +702,6 @@ security:
   name: Bloomberg Vulnerability Disclosure
   slug: bloomberg-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 3
-skills:
-- name: Pull historical and intraday time series
-  slug: bloomberg-historical-analysis
-- name: Stream real-time market data
-  slug: bloomberg-market-data-stream
-- name: Look up reference data for securities
-  slug: bloomberg-reference-data-snapshot
 slug: bloomberg
 tags:
 - Analytics

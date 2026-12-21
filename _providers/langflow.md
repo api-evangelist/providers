@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 2
@@ -181,7 +185,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/langflow/capabilities/langflow-capability-edges.yml
-  title: ''
+  title: Langflow Business Capability Map
   type: CapabilityMap
   url: capabilities/langflow-capability-edges.yml
 - group: company
@@ -189,7 +193,7 @@ common:
   type: Website
   url: https://www.langflow.org/
 - group: other
-  title: ''
+  title: DataStax
   type: ParentCompany
   url: https://apis.io/providers/datastax/
 - group: agent
@@ -217,183 +221,187 @@ common:
   type: Portal
   url: https://www.langflow.org
 - group: docs
-  title: ''
+  title: Langflow Documentation
   type: Documentation
   url: https://docs.langflow.org
 - group: start
-  title: ''
+  title: Installation
   type: GettingStarted
   url: https://docs.langflow.org/get-started-installation
 - group: start
-  title: ''
+  title: Quickstart
   type: GettingStarted
   url: https://docs.langflow.org/get-started-quickstart
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://docs.langflow.org/api-reference-api-examples
 - group: auth
-  title: ''
+  title: API Keys and Authentication
   type: Authentication
   url: https://docs.langflow.org/api-keys-and-authentication
 - group: docs
-  title: ''
+  title: Flows Concepts
   type: Documentation
   url: https://docs.langflow.org/concepts-flows
 - group: docs
-  title: ''
+  title: Components Reference
   type: Documentation
   url: https://docs.langflow.org/concepts-components
 - group: docs
-  title: ''
+  title: Authentication Configuration
   type: Documentation
   url: https://docs.langflow.org/configuration-authentication
 - group: docs
-  title: ''
+  title: Deployment Overview
   type: Documentation
   url: https://docs.langflow.org/deployment-overview
 - group: docs
-  title: ''
+  title: Docker Deployment
   type: Documentation
   url: https://docs.langflow.org/deployment-docker
 - group: docs
-  title: ''
+  title: Kubernetes Deployment
   type: Documentation
   url: https://docs.langflow.org/deployment-kubernetes
 - group: operate
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: https://docs.langflow.org/release-notes
 - group: build
-  title: ''
+  title: Langflow GitHub
   type: SourceCode
   url: https://github.com/langflow-ai/langflow
 - group: build
-  title: ''
+  title: Langflow GitHub Organization
   type: GitHubOrganization
   url: https://github.com/langflow-ai
 - group: commercial
-  title: ''
+  title: MIT License
   type: License
   url: https://github.com/langflow-ai/langflow/blob/main/LICENSE
 - group: operate
-  title: ''
+  title: Releases
   type: ChangeLog
   url: https://github.com/langflow-ai/langflow/releases
 - group: operate
-  title: ''
+  title: Issues
   type: IssueTracker
   url: https://github.com/langflow-ai/langflow/issues
 - group: docs
-  title: ''
+  title: Contributing
   type: Documentation
   url: https://github.com/langflow-ai/langflow/blob/main/CONTRIBUTING.md
 - group: other
-  title: ''
+  title: Langflow Helm Charts
   type: HelmChart
   url: https://github.com/langflow-ai/langflow-helm-charts
 - group: build
-  title: ''
+  title: Langflow Embedded Chat
   type: Tools
   url: https://github.com/langflow-ai/langflow-embedded-chat
 - group: build
-  title: ''
+  title: TypeScript Client
   type: SDKs
   url: https://github.com/langflow-ai/langflow-client-ts
 - group: other
-  title: ''
+  title: Railway Template
   type: Deployment
   url: https://github.com/langflow-ai/langflow-railway
 - group: build
-  title: ''
+  title: OpenRAG
   type: Tools
   url: https://github.com/langflow-ai/openrag
 - group: build
-  title: ''
+  title: Langflow Bundles
   type: Tools
   url: https://github.com/langflow-ai/langflow-bundles
 - group: build
-  title: ''
+  title: Twilio Voice Example
   type: CodeExamples
   url: https://github.com/langflow-ai/langflow-twilio-voice
 - group: build
-  title: ''
+  title: MCP SSE Shim
   type: Tools
   url: https://github.com/langflow-ai/mcp-sse-shim
 - group: build
-  title: ''
+  title: PyPI Package
   type: Package
   url: https://pypi.org/project/langflow/
 - group: other
-  title: ''
+  title: Docker Image
   type: Container
   url: https://hub.docker.com/r/langflowai/langflow
 - group: docs
-  title: ''
+  title: Develop with Langflow
   type: Documentation
   url: https://docs.langflow.org/develop-application
 - group: docs
-  title: ''
+  title: Import and Export Flows
   type: Documentation
   url: https://docs.langflow.org/concepts-flows-import
 - group: docs
-  title: ''
+  title: File Management
   type: Documentation
   url: https://docs.langflow.org/concepts-file-management
 - group: docs
-  title: ''
+  title: Monitor Flows
   type: Documentation
   url: https://docs.langflow.org/concepts-flows-monitor
 - group: docs
-  title: ''
+  title: Publish Flows
   type: Documentation
   url: https://docs.langflow.org/concepts-publish
 - group: docs
-  title: ''
+  title: Playground
   type: Documentation
   url: https://docs.langflow.org/concepts-playground
 - group: docs
-  title: ''
+  title: Agents Overview
   type: Documentation
   url: https://docs.langflow.org/agents-overview
 - group: docs
-  title: ''
+  title: MCP Server
   type: Documentation
   url: https://docs.langflow.org/mcp-server
 - group: docs
-  title: ''
+  title: MCP Client
   type: Documentation
   url: https://docs.langflow.org/mcp-client
 - group: docs
-  title: ''
+  title: TypeScript Client Docs
   type: Documentation
   url: https://docs.langflow.org/typescript-client
 - group: operate
-  title: ''
+  title: Discord Community
   type: Forums
   url: https://discord.com/invite/EqksyE2EX9
 - group: learn
-  title: ''
+  title: YouTube Channel
   type: Video
   url: https://www.youtube.com/@Langflow
 - group: company
-  title: ''
+  title: Twitter
   type: Twitter
   url: https://twitter.com/langflow_ai
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/langflow-ai/
 - group: company
   title: ''
   type: Blog
   url: https://www.langflow.org/blog
+- group: other
+  title: ''
+  type: UseCases
+  url: https://www.langflow.org/use-cases
 - group: company
   title: ''
   type: Newsletter
   url: https://www.langflow.org/newsletter
 - group: other
-  title: ''
+  title: IBM DataStax (Owner)
   type: Owner
   url: https://www.ibm.com/products/datastax
 - group: commercial
@@ -568,7 +576,7 @@ overview: 'Langflow publishes 1 API contract, indexed on the [APIs.io](https://a
   The Langflow catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Langflow''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, tooling, code examples, and 48 more developer resources.'
+  Langflow''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, tooling, code examples, and 49 more developer resources.'
 random_paper: 18
 rules:
 - authorship: generated
@@ -601,14 +609,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.8
+  composite: 45.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: 1.07
       facet: regulatory
       mean: 15.1
-      score: 19.1
+      score: 22.2
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -618,7 +626,7 @@ score:
       weight: 0.1
     base: 41.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.77
+    uncapped: 45.23
   coverage:
     artifact_dirs: 24
     catalog_earned: 61.0
@@ -626,7 +634,7 @@ score:
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 6.4
     contract_governance: 27.3
@@ -634,7 +642,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 64.3
     operational_transparency: 19.0
-  previous_composite: 45.0
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     contracts:
@@ -647,9 +655,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

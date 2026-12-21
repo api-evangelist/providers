@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Search and retrieve English-language poems by author, title, line content, and line count. Returns structured JSON with title, author, lines array, and linecount fields. No authentication required.
@@ -63,7 +67,7 @@ common:
   type: IssueTracker
   url: https://github.com/thundercomb/poetrydb/issues
 - group: commercial
-  title: ''
+  title: GPL-2.0
   type: License
   url: https://github.com/thundercomb/poetrydb/blob/master/LICENSE
 - group: auth
@@ -154,7 +158,7 @@ plans:
 - name: PoetryDB Plans Pricing
   plan_count: 1
   slug: poetry-db-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: PoetryDB Rate Limits
@@ -173,14 +177,14 @@ rules:
   slug: poetry-db-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 21.7
+  composite: 21.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.51
+      contribution: 0.36
       facet: regulatory
       mean: 13.3
-      score: 16.7
+      score: 15.7
       weight: 0.15
     - against: base
       contribution: -2.36
@@ -189,7 +193,7 @@ score:
       weight: 0.1
     base: 23.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.72
+    uncapped: 21.57
   coverage:
     artifact_dirs: 14
     catalog_earned: 45.3
@@ -208,7 +212,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 21.8
+  previous_composite: 21.7
   provenance:
     contracts:
       callable: 100.0
@@ -220,9 +224,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

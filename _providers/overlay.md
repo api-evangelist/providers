@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: verified
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-12-12'
+  score: 30.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.overlay.market
@@ -174,7 +178,7 @@ common:
   type: DomainSecurity
   url: security/overlay-domain-security.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/overlay-market/agent-skill
 created: '2026-07-17'
@@ -192,7 +196,7 @@ overview: 'Overlay publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Overlay''s developer surface includes documentation, API reference, support, authentication, and 18 more developer resources.'
-random_paper: 14
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -208,18 +212,18 @@ rules:
   slug: overlay-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 34.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.56
+      contribution: -1.32
       facet: regulatory
       mean: 20.6
-      score: 10.2
+      score: 11.8
       weight: 0.15
-    base: 35.36
+    base: 35.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.8
+    uncapped: 34.29
   coverage:
     artifact_dirs: 22
     catalog_earned: 41.5
@@ -227,15 +231,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.5
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 56.3
+    contract_quality: 57.3
     developer_ergonomics: 55.8
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 34.1
+  previous_composite: 33.8
   provenance:
     conformance: derived
     contracts:
@@ -250,9 +254,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

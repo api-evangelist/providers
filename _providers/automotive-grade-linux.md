@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 15.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The AGL Application Framework provides APIs for managing applications on the AGL platform including installation, lifecycle management, permission enforcement, and inter-application communication. App
@@ -230,7 +234,7 @@ common:
   type: ContributionGuide
   url: https://github.com/COVESA/vsomeip/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MPL-2.0
   type: License
   url: https://github.com/COVESA/vsomeip/blob/master/LICENSE
 - group: auth
@@ -263,11 +267,11 @@ common:
   type: GitHubRepository
   url: https://github.com/automotive-grade-linux/meta-agl-monorepo
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.automotivelinux.org/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://automotivelinux.org/.well-known/agent-skills/index.json
 created: '2026-03-16'
@@ -325,14 +329,14 @@ rate_limits:
   slug: automotive-grade-linux-rate-limits
 score:
   band: thin
-  composite: 31.7
+  composite: 31.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: base
       contribution: 2.21
@@ -347,7 +351,7 @@ score:
       weight: 0.1
     base: 27.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.7
+    uncapped: 31.78
   coverage:
     artifact_dirs: 24
     catalog_earned: 27.0
@@ -355,7 +359,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 17.0
     contract_governance: 18.2
@@ -366,7 +370,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 32.0
+  previous_composite: 31.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -376,9 +380,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

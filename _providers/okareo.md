@@ -12,38 +12,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-12-12'
+  score: 52.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 1
@@ -167,7 +172,7 @@ artifact_total: 96
 common:
 - group: other
   href: https://artifacts.apis.io/okareo/capabilities/okareo-capability-edges.yml
-  title: ''
+  title: Okareo Business Capability Map
   type: CapabilityMap
   url: capabilities/okareo-capability-edges.yml
 - group: agent
@@ -516,7 +521,7 @@ plans:
 - name: Okareo Plans Pricing
   plan_count: 2
   slug: okareo-plans-pricing
-random_paper: 25
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -532,14 +537,14 @@ rules:
   slug: okareo-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 42.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.91
+      contribution: -0.54
       facet: regulatory
       mean: 17.9
-      score: 11.8
+      score: 14.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -549,7 +554,7 @@ score:
       weight: 0.1
     base: 41.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.91
+    uncapped: 42.29
   coverage:
     artifact_dirs: 29
     catalog_earned: 70.8
@@ -557,7 +562,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.4
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
@@ -565,7 +570,7 @@ score:
     developer_ergonomics: 21.5
     discoverability: 76.7
     operational_transparency: 0.0
-  previous_composite: 46.3
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -581,9 +586,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

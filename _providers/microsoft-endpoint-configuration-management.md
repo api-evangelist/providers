@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -73,101 +77,330 @@ apis:
   baseurl_source: declared
   description: Manage device and user collections.
   name: Microsoft Endpoint Configuration Management Collections API
+  phrasing_intents:
+  - id: listCollections
+    intent: List device and user collections (WMI)
+    question: What device and user collections exist in Configuration Manager?
+  - id: createCollection
+    intent: Create a device or user collection
+    question: How do I create a new user collection?
+  - id: getCollection
+    intent: Get a collection by ID
+    question: What type and member count does a specific collection have?
+  - id: listCollectionsV1
+    intent: List collections via the v1.0 route
+    question: Can I list collections through the versioned v1.0 OData route?
+  phrasing_ops: 4
   slug: microsoft-endpoint-configuration-management-collections-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Manage compliance baselines and settings.
   name: Microsoft Endpoint Configuration Management Compliance API
+  phrasing_intents:
+  - id: listBaselineAssignments
+    intent: List compliance baseline assignments
+    question: Which devices have compliance baselines assigned to them?
+  phrasing_ops: 1
   slug: microsoft-endpoint-configuration-management-compliance-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Manage device compliance policies.
   name: Microsoft Endpoint Configuration Management Compliance Policies API
+  phrasing_intents:
+  - id: listDeviceCompliancePolicies
+    intent: List device compliance policies
+    question: Which compliance policies are defined for my devices?
+  - id: createDeviceCompliancePolicy
+    intent: Create a device compliance policy
+    question: How do I create a new compliance policy for devices?
+  - id: getDeviceCompliancePolicy
+    intent: Get a device compliance policy
+    question: What settings does a particular compliance policy have?
+  - id: updateDeviceCompliancePolicy
+    intent: Update a device compliance policy
+    question: Can I rename an existing compliance policy?
+  - id: deleteDeviceCompliancePolicy
+    intent: Delete a device compliance policy
+    question: How do I remove a compliance policy I no longer use?
+  - id: assignDeviceCompliancePolicy
+    intent: Assign a compliance policy to groups
+    question: How do I apply a compliance policy to a group of devices?
+  - id: getDeviceCompliancePolicyDeviceStateSummary
+    intent: Summarize device compliance states
+    question: What is the overall compliance state of devices across the tenant?
+  phrasing_ops: 7
   slug: microsoft-endpoint-configuration-management-compliance-policies-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Manage device configuration profiles.
   name: Microsoft Endpoint Configuration Management Configuration Profiles API
+  phrasing_intents:
+  - id: listDeviceConfigurations
+    intent: List device configuration profiles
+    question: Which device configuration profiles are deployed in my Intune tenant?
+  - id: createDeviceConfiguration
+    intent: Create a device configuration profile
+    question: How do I create a new device configuration profile?
+  - id: getDeviceConfiguration
+    intent: Get a device configuration profile
+    question: What settings does a specific device configuration profile contain?
+  - id: updateDeviceConfiguration
+    intent: Update a device configuration profile
+    question: How do I change the description of an existing device configuration?
+  - id: deleteDeviceConfiguration
+    intent: Delete a device configuration profile
+    question: How do I remove a device configuration profile?
+  - id: assignDeviceConfiguration
+    intent: Assign a device configuration to groups
+    question: How do I deploy a device configuration profile to a group of devices?
+  phrasing_ops: 6
   slug: microsoft-endpoint-configuration-management-configuration-profiles-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Date dimension for time-based reporting.
   name: Microsoft Endpoint Configuration Management Dates API
+  phrasing_intents:
+  - id: listDates
+    intent: List date dimension records for time correlation
+    question: What date keys are available for correlating Intune facts over time?
+  phrasing_ops: 1
   slug: microsoft-endpoint-configuration-management-dates-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: View and manage application deployments.
   name: Microsoft Endpoint Configuration Management Deployments API
+  phrasing_intents:
+  - id: listDeployments
+    intent: List application deployments
+    question: Which applications are deployed to devices in Configuration Manager?
+  phrasing_ops: 1
   slug: microsoft-endpoint-configuration-management-deployments-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Remote device actions such as wipe, retire, sync, and lock.
   name: Microsoft Endpoint Configuration Management Device Actions API
+  phrasing_intents:
+  - id: retireManagedDevice
+    intent: Retire a managed device
+    question: How do I retire a device so its corporate data is removed but personal data stays?
+  - id: wipeManagedDevice
+    intent: Wipe a managed device
+    question: How do I factory reset a stolen device?
+  - id: syncManagedDevice
+    intent: Sync a managed device
+    question: How do I force a managed device to sync its policies right now?
+  - id: remoteLockManagedDevice
+    intent: Remotely lock a managed device
+    question: How do I lock a lost device so no one can use it?
+  - id: resetPasscode
+    intent: Reset a managed device's passcode
+    question: How do I reset the passcode on a managed device?
+  - id: rebootManagedDevice
+    intent: Reboot a managed device
+    question: How do I reboot a managed device remotely?
+  phrasing_ops: 6
   slug: microsoft-endpoint-configuration-management-device-actions-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Manage asynchronous report export jobs. Create export jobs, poll for completion, and download exported report files.
   name: Microsoft Endpoint Configuration Management Export Jobs API
+  phrasing_intents:
+  - id: listExportJobs
+    intent: List report export jobs
+    question: Which report export jobs have been created in my tenant?
+  - id: createExportJob
+    intent: Export a report as a file
+    question: How do I export the compliance report as a CSV file?
+  - id: getExportJob
+    intent: Check a report export job's status
+    question: Has my report export finished yet?
+  - id: deleteExportJob
+    intent: Delete a report export job
+    question: How do I clean up an old report export job?
+  phrasing_ops: 4
   slug: microsoft-endpoint-configuration-management-export-jobs-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Intune management extension activities.
   name: Microsoft Endpoint Configuration Management Extensions API
+  phrasing_intents:
+  - id: listIntuneManagementExtensions
+    intent: List Intune management extension activity
+    question: Did my Intune management extensions run successfully?
+  phrasing_ops: 1
   slug: microsoft-endpoint-configuration-management-management-extensions-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Manage legacy software packages.
   name: Microsoft Endpoint Configuration Management Packages API
+  phrasing_intents:
+  - id: listPackages
+    intent: List legacy Configuration Manager packages
+    question: What legacy packages are defined in Configuration Manager?
+  phrasing_ops: 1
   slug: microsoft-endpoint-configuration-management-packages-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Policy records and compliance activities.
   name: Microsoft Endpoint Configuration Management Policies API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List compliance and configuration policies
+    question: Which compliance policies are configured in Intune?
+  - id: listPolicyDeviceActivities
+    intent: List device compliance against policies over time
+    question: How has each device's compliance with policies changed over time?
+  - id: listPolicyUserActivities
+    intent: List user compliance against policies over time
+    question: How are users doing against compliance policies over time?
+  phrasing_ops: 3
   slug: microsoft-endpoint-configuration-management-policies-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Retrieve inline Intune reports for device compliance, configuration policy status, and historical data.
   name: Microsoft Endpoint Configuration Management Reports API
+  phrasing_intents:
+  - id: getDeviceNonComplianceReport
+    intent: List devices not compliant with policies
+    question: Which devices are failing compliance policies right now?
+  - id: getCompliancePolicyNonComplianceReport
+    intent: Report non-compliance grouped by policy
+    question: How many devices are non-compliant under each compliance policy?
+  - id: getComplianceSettingNonComplianceReport
+    intent: Report non-compliance grouped by compliance setting
+    question: Which compliance settings are devices failing most often?
+  - id: getConfigurationPolicyNonComplianceReport
+    intent: Report non-compliance grouped by configuration policy
+    question: Which configuration policies are devices failing?
+  - id: getHistoricalReport
+    intent: Get a historical compliance report for a time range
+    question: Can I get a compliance report for a past date range?
+  - id: getCachedReport
+    intent: Get a previously cached report
+    question: How do I fetch the cached data from an old report session?
+  phrasing_ops: 6
   slug: microsoft-endpoint-configuration-management-reports-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Manage and execute PowerShell scripts.
   name: Microsoft Endpoint Configuration Management Scripts API
+  phrasing_intents:
+  - id: listScripts
+    intent: List PowerShell scripts for remote execution
+    question: Which PowerShell scripts can I run remotely on my devices?
+  phrasing_ops: 1
   slug: microsoft-endpoint-configuration-management-scripts-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Site configuration and administration.
   name: Microsoft Endpoint Configuration Management Site Administration API
+  phrasing_intents:
+  - id: listSites
+    intent: List Configuration Manager sites
+    question: Which Configuration Manager sites exist in my hierarchy?
+  phrasing_ops: 1
   slug: microsoft-endpoint-configuration-management-site-administration-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Query software update information.
   name: Microsoft Endpoint Configuration Management Software Updates API
+  phrasing_intents:
+  - id: listSoftwareUpdates
+    intent: List software updates in Configuration Manager
+    question: Which software updates are known to Configuration Manager?
+  phrasing_ops: 1
   slug: microsoft-endpoint-configuration-management-software-updates-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Manage OS deployment task sequences.
   name: Microsoft Endpoint Configuration Management Task Sequences API
+  phrasing_intents:
+  - id: listTaskSequences
+    intent: List task sequences
+    question: Which task sequences are available for OS deployment?
+  phrasing_ops: 1
   slug: microsoft-endpoint-configuration-management-task-sequences-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: User-to-device mapping records.
   name: Microsoft Endpoint Configuration Management User Device Associations API
+  phrasing_intents:
+  - id: listUserDeviceAssociations
+    intent: List user-device associations
+    question: Which devices are assigned to each user in Intune?
+  phrasing_ops: 1
   slug: microsoft-endpoint-configuration-management-user-device-associations-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: User dimension records.
   name: Microsoft Endpoint Configuration Management Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List user records from the Intune data warehouse
+    question: Which users are enrolled in Intune, according to the data warehouse?
+  phrasing_ops: 1
   slug: microsoft-endpoint-configuration-management-users-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Manage Configuration Manager applications.
   name: Microsoft Endpoint Configuration Management Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List Configuration Manager applications
+    question: Which applications are defined in Configuration Manager with their deployment types?
+  - id: createApplication
+    intent: Create a Configuration Manager application
+    question: How do I add a new application to Configuration Manager?
+  - id: getApplication
+    intent: Get a Configuration Manager application
+    question: What deployment types and content does a specific application have?
+  - id: listApplications
+    intent: List mobile app inventory from the data warehouse
+    question: Which discovered and managed applications are in the Configuration Manager data warehouse?
+  - id: listMobileAppInstallStatuses
+    intent: List mobile app installation statuses
+    question: Which devices have installed a given mobile app?
+  - id: listMobileApps
+    intent: List mobile apps
+    question: What mobile apps are available in the tenant?
+  - id: createMobileApp
+    intent: Create a mobile app
+    question: How do I add a mobile app to the tenant?
+  - id: getMobileApp
+    intent: Get a mobile app
+    question: What are the properties of one mobile app?
+  phrasing_ops: 12
   slug: microsoft-endpoint-configuration-management-applications-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Query and manage device resources.
   name: Microsoft Endpoint Configuration Management Devices API
+  phrasing_intents:
+  - id: listDevicesWmi
+    intent: List Configuration Manager devices via WMI
+    question: How do I pull Configuration Manager devices through the WMI route?
+  - id: listSystems
+    intent: List discovered systems
+    question: Which computers and devices have Configuration Manager discovered?
+  - id: listDevicesV1
+    intent: List devices via the v1.0 route
+    question: How do I list devices through the versioned v1.0 route?
+  - id: getDeviceV1
+    intent: Get a device via the v1.0 route
+    question: How do I fetch one device by ID through the v1.0 route?
+  - id: listDevices
+    intent: List device records from the Data Warehouse
+    question: How do I see historical device records from the Data Warehouse?
+  - id: listDevicePropertyHistories
+    intent: List device property histories
+    question: How do I get daily snapshots of device-level property changes?
+  - id: listManagedDevices
+    intent: List devices enrolled in Intune
+    question: Which devices are enrolled in Intune?
+  - id: createManagedDevice
+    intent: Enroll a new device in Intune
+    question: How do I enroll a new device into Intune?
+  phrasing_ops: 12
   slug: microsoft-endpoint-configuration-management-devices-api
 arazzos:
 - description: Create a Configuration Manager application and confirm it within the application inventory.
@@ -396,7 +629,7 @@ common:
   url: finops/microsoft-endpoint-configuration-management-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/capabilities/microsoft-endpoint-configuration-management-capability-edges.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-endpoint-configuration-management-capability-edges.yml
 - group: agent
@@ -430,92 +663,92 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-endpoint-configuration-management/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-configmgr-create-application-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management ConfigMgr Create Application
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-configmgr-create-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-configmgr-create-collection-review-deployments-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management ConfigMgr Create Collection and Review Deployments
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-configmgr-create-collection-review-deployments-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-configmgr-device-lookup-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management ConfigMgr Device Lookup
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-configmgr-device-lookup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-configmgr-update-compliance-review-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management ConfigMgr Update Compliance Review
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-configmgr-update-compliance-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-create-assign-compliance-policy-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Create and Assign Compliance Policy
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-create-assign-compliance-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-create-assign-device-configuration-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Create and Assign Device Configuration
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-create-assign-device-configuration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-decommission-device-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Decommission Device
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-decommission-device-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-deploy-mobile-app-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Deploy Mobile App
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-deploy-mobile-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-device-compliance-triage-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Device Compliance Triage
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-device-compliance-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-lost-device-lockdown-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Lost Device Lockdown
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-lost-device-lockdown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-noncompliance-report-drilldown-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Non-Compliance Report Drilldown
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-noncompliance-report-drilldown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-report-export-job-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Report Export Job
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-report-export-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-retire-unpublished-app-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Retire Unpublished App
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-retire-unpublished-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-tenant-compliance-posture-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Tenant Compliance Posture
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-tenant-compliance-posture-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-update-reassign-compliance-policy-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Update and Reassign Compliance Policy
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-update-reassign-compliance-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-user-device-inventory-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management User Device Inventory
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-user-device-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-warehouse-app-install-analytics-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Data Warehouse App Install Analytics
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-warehouse-app-install-analytics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/arazzo/microsoft-endpoint-configuration-management-warehouse-policy-compliance-analytics-workflow.yml
-  title: ''
+  title: Microsoft Endpoint Configuration Management Data Warehouse Policy Compliance Analytics
   type: Arazzo
   url: arazzo/microsoft-endpoint-configuration-management-warehouse-policy-compliance-analytics-workflow.yml
 - group: start
@@ -729,7 +962,7 @@ plans:
 - name: Microsoft Endpoint Configuration Management Price Estimates
   plan_count: 0
   slug: microsoft-endpoint-configuration-management-price-estimates
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 3
   name: Microsoft Endpoint Configuration Management Rate Limits
@@ -765,14 +998,14 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.0
+  composite: 70.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -782,15 +1015,15 @@ score:
       weight: 0.1
     base: 66.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.96
+    uncapped: 70.12
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
@@ -798,7 +1031,7 @@ score:
     developer_ergonomics: 74.4
     discoverability: 80.4
     operational_transparency: 57.1
-  previous_composite: 69.4
+  previous_composite: 70.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -813,9 +1046,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

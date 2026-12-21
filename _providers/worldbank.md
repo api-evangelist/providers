@@ -14,39 +14,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: na
-    dynamic_client_registration: false
+    dry_run_mode: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    openapi_examples: verified
+    operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-12-12'
+  score: 35.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,7 +58,7 @@ agentic_access:
   operation_count: 12
   slug: worldbank-agentic-access
   summary_line: 12 operations
-api_count: 1
+api_count: 2
 apis:
 - description: Provides information about thousands of development-relevant datasets available through the World Bank Data Catalog. Supports searching, listing, viewing dataset metadata, and downloading resource fil
   name: World Bank Data Catalog API
@@ -101,7 +105,27 @@ apis:
 - description: World Data
   name: World Bank
   slug: world-bank
-artifact_total: 27
+- baseURL: https://data360api.worldbank.org
+  baseurl_source: declared
+  description: Endpoints to retrieve data.
+  name: World Bank Data API
+  slug: worldbank-data-api
+- baseURL: https://data360api.worldbank.org
+  baseurl_source: declared
+  description: Endpoints to retrieve metadata.
+  name: World Bank Metadata API
+  slug: worldbank-metadata-api
+- baseURL: https://data360api.worldbank.org
+  baseurl_source: declared
+  description: Endpoints providing other functionalities.
+  name: World Bank Other API
+  slug: worldbank-other-api
+- baseURL: https://data360api.worldbank.org
+  baseurl_source: declared
+  description: Endpoints to search Data360.
+  name: World Bank Search API
+  slug: worldbank-search-api
+artifact_total: 54
 collections:
 - collection_type: open
   name: World Bank Indicators Classifications API
@@ -122,6 +146,61 @@ collections:
   name: World Bank Indicators Classifications Topics API
   slug: open-worldbank-topics-api
 common:
+- group: design
+  href: https://artifacts.apis.io/worldbank/rules/worldbank-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/worldbank-rules.yml
+- group: design
+  href: https://artifacts.apis.io/worldbank/rules/worldbank-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/worldbank-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/worldbank/json-ld/worldbank-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/worldbank-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/worldbank/vocabulary/worldbank-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/worldbank-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/worldbank/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/worldbank/data-model/worldbank-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/worldbank-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/worldbank/conformance/worldbank-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/worldbank-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/worldbank/well-known/worldbank-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/worldbank-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/worldbank/hosts/worldbank-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/worldbank-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/worldbank/integrations/worldbank-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/worldbank-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/worldbank/vendors/worldbank-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/worldbank-vendors.yml
 - group: agent
   href: https://artifacts.apis.io/worldbank/agentic-access/worldbank-agentic-access.yml
   title: ''
@@ -176,31 +255,31 @@ common:
   type: FinOps
   url: finops/worldbank-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/worldbank/open-source-kit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/worldbank/data360-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/worldbank/geoPovLearn
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/worldbank/ai4data
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/worldbank/ai4coding
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/worldbank/microdata-archivist-guide
 created: '2026-06-13'
-description: World Bank open data platform providing REST APIs for accessing global development data including GDP, poverty indicators, health metrics, education statistics, country profiles, financial data, climate information, and project operations. All data is freely available under Creative Commons Attribution 4.0 licensing with no authentication required for most endpoints.
+description: World Bank open data platform providing REST APIs for accessing global development data including GDP, poverty indicators, health metrics, education statistics, country profiles, financial data, climate information, and project operations. All data is freely available under Creative Commons Attribution 4.0 licensing with no authentication required for most endpoints. The APIs enable developers, researchers, and policymakers to programmatically retrieve and analyze socioeconomic indicators, track development projects, and integrate reliable statistical data into applications, dashboards, and research workflows worldwide.
 finops:
 - has_sources: false
   method: generated
@@ -220,6 +299,66 @@ json_schemas:
 - name: PaginationData
   property_count: 7
   slug: pagination
+- name: CountryDetail
+  property_count: 10
+  slug: worldbank-country-detail
+- name: Country
+  property_count: 10
+  slug: worldbank-country
+- name: DataResponse
+  property_count: 2
+  slug: worldbank-data-response
+- name: DimensionDataDetails
+  property_count: 0
+  slug: worldbank-dimension-data-details
+- name: GetEntitiesByCountryTopicTagRequest
+  property_count: 7
+  slug: worldbank-get-entities-by-country-topic-tag-request
+- name: GetEntitiesByIdRequest
+  property_count: 4
+  slug: worldbank-get-entities-by-id-request
+- name: IncomeLevel
+  property_count: 3
+  slug: worldbank-income-level
+- name: IndicatorResponse
+  property_count: 0
+  slug: worldbank-indicator-response
+- name: Indicator
+  property_count: 7
+  slug: worldbank-indicator
+- name: LendingType
+  property_count: 3
+  slug: worldbank-lending-type
+- name: PaginationData
+  property_count: 7
+  slug: worldbank-pagination-data
+- name: PortalDataResponse
+  property_count: 0
+  slug: worldbank-portal-data-response
+- name: Region
+  property_count: 3
+  slug: worldbank-region
+- name: Source
+  property_count: 9
+  slug: worldbank-source
+- name: TemporalDataRequest
+  property_count: 2
+  slug: worldbank-temporal-data-request
+- name: TemporalDataResponse
+  property_count: 1
+  slug: worldbank-temporal-data-response
+- name: Topic
+  property_count: 3
+  slug: worldbank-topic
+- name: VectorSearchResponse
+  property_count: 3
+  slug: worldbank-vector-search-response
+- name: VectorSearchV2Request
+  property_count: 14
+  slug: worldbank-vector-search-v2-request
+- name: VectorSearchWithoutFacetsResponse
+  property_count: 2
+  slug: worldbank-vector-search-without-facets-response
 jsonld:
 - class_count: 21
   name: Worldbank Context
@@ -230,18 +369,18 @@ modified: '2026-06-13'
 name: World Bank
 nav: Providers
 network: true
-overview: 'World Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Classifications API, Countries API, Indicators API, and 8 more. Tagged areas include Development Data, Global Economics, GDP, Poverty, and Health Metrics.
+overview: 'World Bank publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Classifications API, Countries API, Indicators API, and 12 more. Tagged areas include Development Data, Global Economics, GDP, Poverty, and Health Metrics.
 
 
-  The World Bank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The World Bank catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  World Bank''s developer surface includes documentation, engineering blog, pricing, and 15 more developer resources.'
+  World Bank''s developer surface includes documentation, engineering blog, pricing, and 26 more developer resources.'
 plans:
 - name: World Bank Plans Pricing
   plan_count: 1
   slug: worldbank-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 9
   name: World Bank Rate Limits
@@ -258,62 +397,88 @@ rules:
     info: 2
     warn: 3
   slug: worldbank-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: World Bank API Rules
+  rule_count: 57
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 3
+    warn: 5
+  slug: worldbank-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 31.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.26
+      contribution: -0.14
       facet: regulatory
       mean: 13.3
-      score: 4.9
+      score: 12.4
       weight: 0.15
-    base: 29.42
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.16
+    uncapped: 31.67
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 56.3
+    artifact_dirs: 28
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.8
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 3.5
   facets:
     access_clarity: 12.8
-    contract_governance: 9.8
-    contract_quality: 55.8
-    developer_ergonomics: 17.9
+    contract_governance: 22.0
+    contract_quality: 65.9
+    developer_ergonomics: 13.4
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 27.0
+  previous_composite: 28.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 6
+      marker_coverage: 40.0
+      total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/worldbank/worldbank-2026-06-20T201620.png
 security:
 - kind: domain-security
   name: World Bank Domain Security
   slug: worldbank-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: worldbank-get-data-series
+  slug: worldbank-get-data-series
+- name: worldbank-search-data
+  slug: worldbank-search-data
 slug: worldbank
 tags:
 - Development Data

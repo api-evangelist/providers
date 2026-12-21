@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Orval generates TypeScript API clients, TanStack Query/SWR hooks, Angular services, SolidStart primitives, Hono server handlers, Zod and Effect schemas, MSW mocks, and MCP servers from OpenAPI v3 or S
@@ -233,21 +237,21 @@ plans:
 - name: Orval Plans Pricing
   plan_count: 3
   slug: orval-plans-pricing
-random_paper: 16
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: Orval Rate Limits
   slug: orval-rate-limits
 score:
   band: developing
-  composite: 39.3
+  composite: 39.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.27
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 16.9
       weight: 0.15
     - against: base
       contribution: 6.77
@@ -256,7 +260,7 @@ score:
       weight: 0.1
     base: 32.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.34
+    uncapped: 39.37
   coverage:
     artifact_dirs: 20
     catalog_earned: 38.0
@@ -275,7 +279,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 39.2
+  previous_composite: 39.3
   provenance:
     conformance: first-party
     skills: first-party
@@ -284,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

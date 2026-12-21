@@ -34,7 +34,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/ciwregistration-co-uk/capabilities/ciwregistration-co-uk-capability-edges.yml
-  title: ''
+  title: CIW Registration Business Capability Map
   type: CapabilityMap
   url: capabilities/ciwregistration-co-uk-capability-edges.yml
 - group: agent
@@ -181,7 +181,7 @@ overview: 'CIW Registration publishes 1 API contract, indexed on the [APIs.io](h
 
 
   CIW Registration''s developer surface includes authentication, support, and 25 more developer resources.'
-random_paper: 26
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 89

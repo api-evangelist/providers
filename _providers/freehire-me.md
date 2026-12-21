@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-12-12'
+  score: 37.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public read‑only API for searching jobs and retrieving company and job details.
@@ -221,7 +225,7 @@ plans:
 - name: Freehire Plans Pricing
   plan_count: 4
   slug: freehire-me-plans-pricing
-random_paper: 5
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -237,20 +241,20 @@ rules:
   slug: freehire-me-rules
 score:
   band: developing
-  composite: 43.4
+  composite: 43.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.5
       weight: 0.15
     base: 42.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.43
+    uncapped: 43.73
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
@@ -264,7 +268,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 68.3
     operational_transparency: 35.7
-  previous_composite: 43.1
+  previous_composite: 43.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -277,9 +281,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-12-12'
+  score: 35.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 122
   human_in_the_loop: 6
@@ -2089,7 +2093,7 @@ common:
   url: plans/wso2-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/wso2/capabilities/wso2-capability-edges.yml
-  title: ''
+  title: WSO2 Business Capability Map
   type: CapabilityMap
   url: capabilities/wso2-capability-edges.yml
 - group: operate
@@ -2113,7 +2117,7 @@ common:
   type: ContributionGuide
   url: https://github.com/wso2/product-apim/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/wso2/product-apim/blob/master/LICENSE
 - group: build
@@ -2167,71 +2171,71 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/wso2
 - group: company
-  title: ''
+  title: Choreo Labs
   type: Website
   url: https://choreolabs.com/
 - group: company
-  title: ''
+  title: WSO2 API Manager
   type: Website
   url: https://wso2.com/api-manager/
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://apim.docs.wso2.com/en/latest/
 - group: start
-  title: ''
+  title: Quick Start Guide
   type: GettingStarted
   url: https://apim.docs.wso2.com/en/latest/get-started/api-manager-quick-start-guide/
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://wso2.com/library/blogs/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://wso2.com/api-platform/pricing/
 - group: company
-  title: ''
+  title: About WSO2
   type: About
   url: https://wso2.com/about/
 - group: build
-  title: ''
+  title: GitHub
   type: GitHubOrg
   url: https://github.com/wso2
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://wso2.com/terms-of-use/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://wso2.com/privacy-policy/
 - group: operate
-  title: ''
+  title: FAQ
   type: Support
   url: https://apim.docs.wso2.com/en/latest/reference/faq/
 - group: auth
-  title: ''
+  title: Authentication Overview
   type: Authentication
   url: https://apim.docs.wso2.com/en/latest/api-security/
 - group: operate
-  title: ''
+  title: What's New
   type: ChangeLog
   url: https://apim.docs.wso2.com/en/latest/get-started/overview/whats-new/
 - group: operate
-  title: ''
+  title: WSO2 Status Page
   type: StatusPage
   url: https://status.wso2.com/
 - group: operate
-  title: ''
+  title: WSO2 Community Forum
   type: Community
   url: https://stackoverflow.com/questions/tagged/wso2
 - group: operate
-  title: ''
+  title: Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/wso2
 - group: build
-  title: ''
+  title: WSO2 API Manager GitHub
   type: GitHubRepository
   url: https://github.com/wso2/product-apim
 - group: agent
@@ -2289,27 +2293,27 @@ common:
   type: Blog
   url: https://medium.com/choreo-tech-blog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wso2/agent-manager
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wso2/labs-agentic-engineer
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wso2/agent-flavored-markdown
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wso2/docs-agent-platform
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wso2/api-platform
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wso2/reference-implementations-afm
 created: '2026-03-03'
@@ -5479,7 +5483,7 @@ plans:
 - name: Choreo Labs (formerly WSO2) Price Estimates
   plan_count: 0
   slug: wso2-price-estimates
-random_paper: 3
+random_paper: 35
 rate_limits:
 - limit_count: 6
   name: Choreo Labs (formerly WSO2) Rate Limits
@@ -5527,19 +5531,19 @@ scopes:
   summary_line: 51 scopes · password
 score:
   band: exemplar
-  composite: 86.2
+  composite: 86.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.95
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 48.1
       weight: 0.15
     - against: base
-      contribution: 1.75
+      contribution: 1.68
       facet: open_source
-      score: 94.8
+      score: 94.1
       weight: 0.1
     - against: peer mean
       contribution: 2.62
@@ -5547,9 +5551,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 77.3
+    base: 77.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 86.17
+    uncapped: 86.6
   coverage:
     artifact_dirs: 48
     catalog_earned: 106.3
@@ -5557,11 +5561,11 @@ score:
     catalog_gap: 8.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.4
   facets:
     access_clarity: 100.0
     contract_governance: 62.9
-    contract_quality: 70.4
+    contract_quality: 70.6
     developer_ergonomics: 68.0
     discoverability: 83.3
     operational_transparency: 78.6
@@ -5572,8 +5576,8 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   open_source:
     applies: true
-    score: 94.8
-  previous_composite: 84.8
+    score: 94.1
+  previous_composite: 86.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -5589,9 +5593,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 48.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

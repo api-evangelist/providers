@@ -15,10 +15,10 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -31,23 +31,27 @@ agent_readiness:
     error_semantics: false
     event_surface_described: false
     idempotency: na
-    markdown_negotiation: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    openapi_examples: verified
+    operation_distinctiveness: false
     oss_agent_tooling: na
-    pagination_ratio: partial
+    oss_license_coverage: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-12-12'
+  score: 29.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 86
   slug: pokeapi-agentic-access
   summary_line: 86 operations
-api_count: 1
+api_count: 2
 apis:
 - description: The PokéAPI GraphQL beta exposes the same Pokémon dataset as the REST API through a single endpoint with field-level selection, joins, and filtering. It is well suited to clients that want to cherry-p
   name: PokéAPI GraphQL API (Beta)
@@ -125,13 +129,15 @@ apis:
   description: Pokémon, species, abilities, types, stats, natures, egg groups, growth rates, genders, characteristics, and Pokéathlon stats.
   name: PokéAPI Pokémon API
   slug: pokeapi-pokemon-api
-- baseURL: https://pokeapi.co/api/v2
+- baseURL: https://pokeapi.co
   baseurl_source: declared
-  conformant_ops: 11
-  description: Pokémon, species, abilities, types, stats, natures, egg groups, growth rates, genders, characteristics, and Pokéathlon stats.
-  name: PokéAPI Pokémon API
-  slug: pokeapi-pok-mon-api
-artifact_total: 223
+  description: Locations that can be visited within the games. Locations make up sizable portions of regions, like cities or routes.
+  name: PokéAPI Location API
+  slug: pokeapi-location-api
+- description: Hasura-powered GraphQL interface to the complete PokéAPI dataset, providing flexible queries over Pokémon species, moves, abilities, items, evolutions, encounters, and game version data via a single e
+  name: PokéAPI GraphQL API
+  slug: pokeapi-graphql-api
+artifact_total: 224
 collections:
 - collection_type: open
   name: Poké Berries API
@@ -170,6 +176,11 @@ collections:
   name: PokéAPI
   slug: open-pokeapi
 common:
+- group: agent
+  href: https://artifacts.apis.io/pokeapi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: commercial
   href: https://artifacts.apis.io/pokeapi/finops/pokeapi-finops.yml
   title: ''
@@ -240,7 +251,7 @@ common:
   url: https://developer.opencollective.com/
 - group: other
   href: https://artifacts.apis.io/pokeapi/capabilities/pokeapi-capability-edges.yml
-  title: ''
+  title: PokéAPI Business Capability Map
   type: CapabilityMap
   url: capabilities/pokeapi-capability-edges.yml
 - group: commercial
@@ -358,6 +369,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/pokeapi-data-license.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://pokeapi.co/docs/graphql
 created: '2026-05-30'
 description: PokéAPI (pokeapi.co) is a free, open-source RESTful and GraphQL API serving comprehensive Pokémon data — including Pokémon species, abilities, moves, items, types, locations, evolution chains, encounters, berries, contests, games, and machines. Built as an educational tool licensed under BSD-3-Clause, it is community-funded via Open Collective and GitHub Sponsors, requires no authentication, and is hosted with a fair-use policy encouraging clients to cache responses locally. The API powers tutorials, fan apps, machine-learning experiments, and game tooling worldwide and consistently serves one billion-plus requests per month.
 examples:
@@ -553,7 +568,7 @@ finops:
   slug: pokeapi-finops
   template: false
 graphqls:
-- description: The PokéAPI GraphQL beta exposes the same Pokémon dataset as the REST API through a single endpoint with field-level selection, joins, and filtering. It is well suited to clients that want to cherry-p
+- description: The PokéAPI GraphQL endpoint is a Hasura-powered GraphQL interface over the complete PokéAPI Pokémon database. It exposes every table in the `pokemon_v2` schema as a top-level query, supporting filter
   name: PokéAPI GraphQL API
   slug: pokeapi-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pokeapi.png
@@ -916,13 +931,13 @@ modified: '2026-09-16'
 name: PokéAPI
 nav: Providers
 network: true
-overview: 'PokéAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Berries API, Contests API, Encounters API, and 10 more. Tagged areas include Pokémon, Open Source, Open Data, REST, and GraphQL.
+overview: 'PokéAPI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Berries API, Contests API, Encounters API, and 11 more. Tagged areas include Pokémon, Open Source, Open Data, REST, and GraphQL.
 
 
   The PokéAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  PokéAPI''s developer surface includes authentication, documentation, developer portal, getting-started guide, pricing, support, Stack Overflow tag, and 34 more developer resources.'
+  PokéAPI''s developer surface includes authentication, documentation, developer portal, getting-started guide, pricing, support, Stack Overflow tag, and 36 more developer resources.'
 plans:
 - name: PokéAPI Plans Pricing
   plan_count: 2
@@ -930,7 +945,7 @@ plans:
 - name: PokéAPI Price Estimates
   plan_count: 0
   slug: pokeapi-price-estimates
-random_paper: 17
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -956,34 +971,34 @@ rules:
   slug: pokeapi-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 52.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.14
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 12.4
       weight: 0.15
-    base: 50.75
+    base: 52.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.38
+    uncapped: 52.1
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 77.0
     catalog_earned_first_party: 8.0
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 1.7
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 67.1
-    developer_ergonomics: 53.5
+    contract_quality: 68.0
+    developer_ergonomics: 59.8
     discoverability: 66.1
     operational_transparency: 33.3
-  previous_composite: 48.9
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -993,14 +1008,15 @@ score:
       marker_coverage: 0.0
       total: 12
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -1026,6 +1042,9 @@ tags:
 - Gaming
 - Educational
 - Community
+- Pokemon
+- Hasura
+- Developer Tools
 use_cases:
 - description: Build mobile, web, or desktop Pokédex applications that render species, abilities, moves, and sprites.
   name: Pokédex Apps

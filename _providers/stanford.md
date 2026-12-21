@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Persistent URLs into the Stanford Digital Repository. GET /{druid} returns HTML, /{druid}.xml returns the cocina publicObject document, /{druid}.mods returns MODS 3.7. Open, no credential. Verified li
@@ -159,7 +163,7 @@ apis:
 artifact_total: 42
 common:
 - group: commercial
-  title: ''
+  title: GPL-2.0
   type: License
   url: https://github.com/SU-SWS/cap-api/blob/master/LICENSE
 - group: company
@@ -424,14 +428,14 @@ rules:
   slug: stanford-rules
 score:
   band: developing
-  composite: 45.7
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.51
+      contribution: 0.96
       facet: regulatory
       mean: 18.4
-      score: 21.8
+      score: 24.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -439,9 +443,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.89
+    base: 46.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.7
+    uncapped: 46.3
   coverage:
     artifact_dirs: 29
     catalog_earned: 57.3
@@ -449,11 +453,11 @@ score:
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.6
   facets:
     access_clarity: 55.3
     contract_governance: 3.8
-    contract_quality: 69.4
+    contract_quality: 70.0
     developer_ergonomics: 47.7
     discoverability: 62.5
     operational_transparency: 9.5
@@ -464,7 +468,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.3
+  previous_composite: 45.7
   provenance:
     conformance: first-party
     contracts:
@@ -477,9 +481,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

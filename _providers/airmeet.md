@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api-gateway.airmeet.com/prod
@@ -324,6 +328,10 @@ common:
   title: ''
   type: Security
   url: https://www.airmeet.com/hub/responsible-disclosure/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.airmeet.com/hub/product-integrations/
 - group: operate
   title: ''
   type: Support
@@ -400,7 +408,7 @@ overview: 'Airmeet publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Airmeet catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Airmeet''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 32 more developer resources.'
+  Airmeet''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 33 more developer resources.'
 plans:
 - name: Airmeet Plans Pricing
   plan_count: 5
@@ -408,7 +416,7 @@ plans:
 - name: Airmeet Price Estimates
   plan_count: 0
   slug: airmeet-price-estimates
-random_paper: 15
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -424,14 +432,14 @@ rules:
   slug: airmeet-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.89
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -441,7 +449,7 @@ score:
       weight: 0.1
     base: 58.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.33
+    uncapped: 60.19
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -449,7 +457,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -457,7 +465,7 @@ score:
     developer_ergonomics: 49.4
     discoverability: 73.2
     operational_transparency: 31.0
-  previous_composite: 60.6
+  previous_composite: 60.3
   provenance:
     conformance: first-party
     contracts:
@@ -476,9 +484,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

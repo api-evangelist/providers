@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: SLayer is Motley's open-core, agent-first semantic layer and query engine. Agents and applications describe measures, dimensions, and filters and SLayer compiles and runs the correct SQL across many d
@@ -74,7 +78,7 @@ common:
   type: ContributionGuide
   url: https://github.com/MotleyAI/slayer/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/MotleyAI/slayer/blob/main/LICENSE
 - group: company
@@ -224,23 +228,23 @@ common:
   type: DataLicense
   url: data-license/motley-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/motleyai/living-architecture
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/motleyai/motley-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/motleyai/motley-skills-directory
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/motleyai/claude-configs
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/motleyai/bird-agents
 created: '2026-07-17'
@@ -259,7 +263,7 @@ overview: 'Motley is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Motley''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 36 more developer resources.'
-random_paper: 22
+random_paper: 26
 scopes:
 - name: Motley Scopes
   scope_count: 7
@@ -267,14 +271,14 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: thin
-  composite: 38.8
+  composite: 39.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     - against: base
       contribution: 1.46
@@ -283,7 +287,7 @@ score:
       weight: 0.1
     base: 35.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.83
+    uncapped: 39.1
   coverage:
     artifact_dirs: 23
     catalog_earned: 37.0
@@ -291,7 +295,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 38.3
     contract_governance: 4.5
@@ -320,9 +324,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -337,7 +341,7 @@ security:
 - kind: domain-security
   name: Motley Domain Security
   slug: motley-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: motley
 tags:
 - Company

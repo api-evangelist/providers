@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -53,7 +57,7 @@ agentic_access:
   operation_count: 17
   slug: reducto-agentic-access
   summary_line: 17 operations · 14 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.reductoai.com
   baseurl_source: declared
@@ -371,7 +375,7 @@ common:
   url: https://docs.reducto.ai/api-reference/api/sections/parse/operations/parse
 - group: other
   href: https://artifacts.apis.io/reducto/capabilities/reducto-capability-edges.yml
-  title: ''
+  title: Reducto Business Capability Map
   type: CapabilityMap
   url: capabilities/reducto-capability-edges.yml
 - group: operate
@@ -391,7 +395,7 @@ common:
   type: ContributionGuide
   url: https://github.com/reductoai/reducto-python-sdk/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/reductoai/reducto-python-sdk/blob/main/LICENSE
 - group: build
@@ -484,11 +488,11 @@ common:
   type: DataLicense
   url: data-license/reducto-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://reducto.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://reducto.ai/.well-known/skills/index.json
 created: '2026-06-12'
@@ -596,7 +600,7 @@ modified: '2026-06-12'
 name: Reducto
 nav: Providers
 network: true
-overview: 'Reducto publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Cancel API, Classify API, Configure Webhook API, and 15 more. Tagged areas include Document Parsing, PDF, OCR, Data Extraction, and Artificial Intelligence.
+overview: 'Reducto publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Cancel API, Classify API, Configure Webhook API, and 15 more. Tagged areas include Document Parsing, PDF, OCR, Data Extraction, and Artificial Intelligence.
 
 
   The Reducto catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -607,7 +611,7 @@ plans:
 - name: Reducto Plans Pricing
   plan_count: 13
   slug: reducto-plans-pricing
-random_paper: 2
+random_paper: 38
 rate_limits:
 - limit_count: 4
   name: Reducto Rate Limits
@@ -625,30 +629,30 @@ rules:
     warn: 4
   slug: reducto-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 94
   extends:
   - spectral:oas
   name: Reducto API Rules
-  rule_count: 59
+  rule_count: 53
   severity_counts:
-    error: 43
+    error: 38
     hint: 0
-    info: 3
-    warn: 13
+    info: 5
+    warn: 10
   slug: reducto-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 69.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: base
-      contribution: 1.96
+      contribution: 1.91
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -658,28 +662,28 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.42
+    base: 65.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.31
+    uncapped: 69.77
   coverage:
     artifact_dirs: 43
-    catalog_earned: 84.0
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 31.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.5
+  delta: 0.5
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 71.5
+    contract_quality: 71.3
     developer_ergonomics: 70.3
-    discoverability: 85.0
+    discoverability: 90.0
     operational_transparency: 54.8
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 52.8
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -695,10 +699,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

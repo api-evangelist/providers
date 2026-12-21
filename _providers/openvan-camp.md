@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 45.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -132,7 +136,7 @@ artifact_total: 28
 common:
 - group: other
   href: https://artifacts.apis.io/openvan-camp/capabilities/openvan-camp-capability-edges.yml
-  title: ''
+  title: OpenVan.camp Business Capability Map
   type: CapabilityMap
   url: capabilities/openvan-camp-capability-edges.yml
 - group: agent
@@ -298,7 +302,7 @@ overview: 'OpenVan.camp publishes 1 API contract, indexed on the [APIs.io](https
 
 
   OpenVan.camp''s developer surface includes pricing, documentation, changelog, API reference, and 24 more developer resources.'
-random_paper: 17
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -314,14 +318,14 @@ rules:
   slug: openvan-camp-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 43.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -329,21 +333,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.24
+    base: 41.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.83
+    uncapped: 43.09
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 68.4
+    contract_quality: 68.5
     developer_ergonomics: 25.0
     discoverability: 76.8
     operational_transparency: 28.6
@@ -353,7 +357,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.9
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -369,9 +373,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 53.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -61,89 +65,228 @@ apis:
   baseurl_source: declared
   description: The Account API from broadcastwell-com — 6 operation(s) for account.
   name: broadcastwell-com Account API
+  phrasing_intents:
+  - id: getChecklist
+    intent: Read the buyer's checklist
+    question: What does the buyer's checklist cover?
+  - id: getKpi
+    intent: Read the three KPI numbers
+    question: What are the three KPI numbers?
+  - id: getPipelineProof
+    intent: Read the Proof Page
+    question: What questions are on the Proof Page?
+  - id: getMe
+    intent: See which account the key reads
+    question: Which accounts can my key read?
+  - id: askQuestion
+    intent: Ask a live question
+    question: How do I ask a live question through the API?
+  - id: getAccount
+    intent: Get one account's details
+    question: What does the API return for a single account?
+  phrasing_ops: 6
   slug: broadcastwell-com-account-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Alerts API from broadcastwell-com — 1 operation(s) for alerts.
   name: broadcastwell-com Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List interval alerts between runs
+    question: When did the interval between scheduled runs move between two runs?
+  phrasing_ops: 1
   slug: broadcastwell-com-alerts-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Briefs API from broadcastwell-com — 2 operation(s) for briefs.
   name: broadcastwell-com Briefs API
+  phrasing_intents:
+  - id: listBriefs
+    intent: List Pre-Call Briefs
+    question: What Pre-Call Briefs are available for my account?
+  - id: getBrief
+    intent: Get one Pre-Call Brief with receipts
+    question: What did the five AI products say about a specific deal on a given date?
+  phrasing_ops: 2
   slug: broadcastwell-com-briefs-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Displacement API from broadcastwell-com — 1 operation(s) for displacement.
   name: broadcastwell-com Displacement API
+  phrasing_intents:
+  - id: listDisplacement
+    intent: Find who was named in answers
+    question: Who did people name in answers that did not mention the client?
+  phrasing_ops: 1
   slug: broadcastwell-com-displacement-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Fixes API from broadcastwell-com — 2 operation(s) for fixes.
   name: broadcastwell-com Fixes API
+  phrasing_intents:
+  - id: listRunFixes
+    intent: List fixes applied to a run
+    question: Which fixes were applied to a specific scheduled run?
+  - id: listFixes
+    intent: List all fixes across an account
+    question: What fixes have been applied across my whole account?
+  phrasing_ops: 2
   slug: broadcastwell-com-fixes-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The History API from broadcastwell-com — 1 operation(s) for history.
   name: broadcastwell-com History API
+  phrasing_intents:
+  - id: getHistory
+    intent: Get scheduled run history for an account
+    question: What intervals did each engine and question type report for my account?
+  phrasing_ops: 1
   slug: broadcastwell-com-history-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: The Index API from broadcastwell-com — 2 operation(s) for index.
   name: broadcastwell-com Index API
+  phrasing_intents:
+  - id: checkCategoryExclusive
+    intent: Check whether a category is exclusive
+    question: Is a given category locked for the Fix Sprint?
+  - id: lookupIndex
+    intent: Look up a company in the Absence Index
+    question: Is a company in the Absence Index release 2026-09?
+  phrasing_ops: 2
   slug: broadcastwell-com-index-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: The Method API from broadcastwell-com — 1 operation(s) for method.
   name: broadcastwell-com Method API
+  phrasing_intents:
+  - id: getMethod
+    intent: Read the Method definition and limits
+    question: What does Method define and what are its limits?
+  phrasing_ops: 1
   slug: broadcastwell-com-method-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Proof API from broadcastwell-com — 2 operation(s) for proof.
   name: broadcastwell-com Proof API
+  phrasing_intents:
+  - id: listProof
+    intent: Get lift proof for an account
+    question: How do I see the lift proof for my account?
+  - id: getProof
+    intent: Get one experiment's proof
+    question: What lift did one experiment report?
+  phrasing_ops: 2
   slug: broadcastwell-com-proof-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   conformant_ops: 3
   description: The Public API from broadcastwell-com — 4 operation(s) for public.
   name: broadcastwell-com Public API
+  phrasing_intents:
+  - id: listIndexCategories
+    intent: List the Absence Index categories
+    question: What categories are in the Absence Index?
+  - id: getIndexCategory
+    intent: Get the vendors named in one category
+    question: Which vendors are cited in the Absence Index for a given category?
+  - id: listPublicFixRuns
+    intent: List Public Fix runs
+    question: What Public Fix runs are open to visitors?
+  - id: getPublicFixRun
+    intent: View one Public Fix run
+    question: What does a specific Public Fix run contain?
+  phrasing_ops: 4
   slug: broadcastwell-com-public-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Questions API from broadcastwell-com — 2 operation(s) for questions.
   name: broadcastwell-com Questions API
+  phrasing_intents:
+  - id: listQuestions
+    intent: List questions in a broadcast run
+    question: What questions were asked in a broadcast run?
+  - id: getQuestion
+    intent: Get one question from a broadcast run
+    question: Which engine answered a particular question in a run?
+  phrasing_ops: 2
   slug: broadcastwell-com-questions-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Receipts API from broadcastwell-com — 2 operation(s) for receipts.
   name: broadcastwell-com Receipts API
+  phrasing_intents:
+  - id: listReceipts
+    intent: List the answers and verdicts from a run
+    question: Which answers did my agent give in a scheduled run and what verdict did it get?
+  - id: getReceipt
+    intent: Get one answer and verdict from a run
+    question: What was the verdict on a specific answer in a run?
+  phrasing_ops: 2
   slug: broadcastwell-com-receipts-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Record API from broadcastwell-com — 2 operation(s) for record.
   name: broadcastwell-com Record API
+  phrasing_intents:
+  - id: listRecords
+    intent: List released record checks
+    question: Which AI engines stated what on which dates for my account?
+  - id: getRecord
+    intent: Get one record check
+    question: Can I fetch a single record check by id?
+  phrasing_ops: 2
   slug: broadcastwell-com-record-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Runs API from broadcastwell-com — 4 operation(s) for runs.
   name: broadcastwell-com Runs API
+  phrasing_intents:
+  - id: listRuns
+    intent: List an account's runs
+    question: What runs has my account done, newest first?
+  - id: getRun
+    intent: Get one run
+    question: How do I see the details of a single run?
+  - id: getRunSummary
+    intent: Summarize a run's results
+    question: What were the named rates for each engine and question type in a run?
+  - id: compareRuns
+    intent: Compare two runs
+    question: How do I compare two runs to see what changed?
+  phrasing_ops: 4
   slug: broadcastwell-com-runs-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Sources API from broadcastwell-com — 1 operation(s) for sources.
   name: broadcastwell-com Sources API
+  phrasing_intents:
+  - id: listSources
+    intent: List sources cited in a scheduled run
+    question: Which sources did my scheduled answers cite in a run?
+  phrasing_ops: 1
   slug: broadcastwell-com-sources-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Standard API from broadcastwell-com — 1 operation(s) for standard.
   name: broadcastwell-com Standard API
+  phrasing_intents:
+  - id: getVendorFactsSchema
+    intent: Get the vendor facts file schema
+    question: What does the vendor facts file schema look like?
+  phrasing_ops: 1
   slug: broadcastwell-com-standard-api
 - baseURL: https://app.broadcastwell.com/api/v1
   baseurl_source: declared
   description: The Vendors API from broadcastwell-com — 1 operation(s) for vendors.
   name: broadcastwell-com Vendors API
+  phrasing_intents:
+  - id: getVendorFacts
+    intent: Get a vendor's approved facts
+    question: What does the approved facts page say about a vendor?
+  phrasing_ops: 1
   slug: broadcastwell-com-vendors-api
 artifact_total: 42
 asyncapis:
@@ -377,7 +520,7 @@ plans:
 - name: broadcastwell-com Plans Pricing
   plan_count: 0
   slug: broadcastwell-com-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: broadcastwell-com Rate Limits
@@ -397,14 +540,14 @@ rules:
   slug: broadcastwell-com-rules
 score:
   band: developing
-  composite: 52.7
+  composite: 52.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.28
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 23.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -414,7 +557,7 @@ score:
       weight: 0.1
     base: 52.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.68
+    uncapped: 52.81
   coverage:
     artifact_dirs: 40
     catalog_earned: 62.8
@@ -422,7 +565,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.1
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -436,7 +579,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.3
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -452,9 +595,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

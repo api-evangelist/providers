@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -81,7 +85,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/timoni/capabilities/timoni-capability-edges.yml
-  title: ''
+  title: Timoni Business Capability Map
   type: CapabilityMap
   url: capabilities/timoni-capability-edges.yml
 - group: commercial
@@ -120,7 +124,7 @@ common:
   type: ContributionGuide
   url: https://github.com/stefanprodan/timoni/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/stefanprodan/timoni/blob/main/LICENSE
 - group: agent
@@ -185,11 +189,11 @@ common:
   type: DataLicense
   url: data-license/timoni-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://timoni.sh/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://timoni.sh/.well-known/skills/index.json
 created: '2026-03-26'
@@ -236,7 +240,7 @@ plans:
 - name: Timoni Plans Pricing
   plan_count: 3
   slug: timoni-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Timoni Rate Limits
@@ -255,14 +259,14 @@ rules:
   slug: timoni-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.27
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 16.9
       weight: 0.15
     - against: base
       contribution: 6.18
@@ -271,7 +275,7 @@ score:
       weight: 0.1
     base: 38.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.64
+    uncapped: 44.67
   coverage:
     artifact_dirs: 24
     catalog_earned: 54.7
@@ -279,7 +283,7 @@ score:
     catalog_gap: 60.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.1
   facets:
     access_clarity: 12.8
     contract_governance: 9.8
@@ -290,7 +294,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 45.1
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     contracts:
@@ -303,9 +307,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -320,7 +324,7 @@ security:
 - kind: domain-security
   name: Timoni Domain Security
   slug: timoni-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 slug: timoni
 tags:
 - Containers

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 7
 common:
@@ -214,7 +218,7 @@ plans:
 - name: Sparrow Plans Pricing
   plan_count: 0
   slug: sparrow-plans-pricing
-random_paper: 26
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Sparrow Rate Limits
@@ -230,14 +234,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.11
+      contribution: 5.18
       facet: regulatory
       mean: 18.8
-      score: 52.9
+      score: 53.3
       weight: 0.15
     base: 22.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.16
+    uncapped: 27.22
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -269,9 +273,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 52.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 53.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -286,7 +290,7 @@ security:
 - kind: domain-security
   name: Sparrow Domain Security
   slug: sparrow-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Sparrow Vulnerability Disclosure
   slug: sparrow-vulnerability-disclosure

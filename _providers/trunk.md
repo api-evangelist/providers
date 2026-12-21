@@ -22,33 +22,37 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: half
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-12-12'
+  score: 60.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -100,7 +104,7 @@ common:
   url: mcp/trunk-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/trunk/capabilities/trunk-capability-edges.yml
-  title: ''
+  title: Trunk Business Capability Map
   type: CapabilityMap
   url: capabilities/trunk-capability-edges.yml
 - group: company
@@ -263,14 +267,14 @@ rules:
   slug: trunk-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -278,25 +282,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.04
+    base: 40.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.44
+    uncapped: 40.79
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.4
   facets:
     access_clarity: 6.4
     contract_governance: 18.2
-    contract_quality: 59.1
+    contract_quality: 59.9
     developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 28.6
-  previous_composite: 40.2
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -312,9 +316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

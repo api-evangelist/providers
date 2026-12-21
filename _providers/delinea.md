@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-12-12'
+  score: 35.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 510
   human_in_the_loop: 28
@@ -2280,7 +2284,135 @@ apis:
     question: How do I stop all requests that use a workflow template?
   phrasing_ops: 8
   slug: delinea-workflow-templates-api
-artifact_total: 483
+- description: REST API for the Centrify Identity Platform / Cloud Suite (PAS). Programmatic access to authentication profiles, users, directories, roles, sets, resources, secrets, privileged access requests, connec
+  name: Centrify Identity Services API
+  slug: centrify-identity-services-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The Apis API from Centrify — 5 operation(s) for apis.
+  name: Centrify APIs API
+  slug: centrify-apis-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: Manage applications and SaaS
+  name: Centrify Application Management API
+  slug: centrify-application-management-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: Authenticate to cloud service, MFA
+  name: Centrify Authentication API
+  slug: centrify-authentication-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: Manage users for the Centrify Cloud Directory Service
+  name: Centrify Cloud User Management API
+  slug: centrify-cloud-user-management-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: Utility functions and basic ops
+  name: Centrify Core Services API
+  slug: centrify-core-services-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The Dataset API from Centrify — 1 operation(s) for dataset.
+  name: Centrify Dataset API
+  slug: centrify-dataset-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: Manage devices
+  name: Centrify Device Management API
+  slug: centrify-device-management-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: Manage directory services
+  name: Centrify Directory Services API
+  slug: centrify-directory-services-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The File API from Centrify — 2 operation(s) for file.
+  name: Centrify File API
+  slug: centrify-file-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The GetDiscoveryProfiles API from Centrify — 1 operation(s) for getdiscoveryprofiles.
+  name: Centrify Get Discovery Profiles API
+  slug: centrify-getdiscoveryprofiles-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The GetDiscoveryStatus API from Centrify — 1 operation(s) for getdiscoverystatus.
+  name: Centrify Get Discovery Status API
+  slug: centrify-getdiscoverystatus-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The GetRoleApps API from Centrify — 1 operation(s) for getroleapps.
+  name: Centrify Get Role Apps API
+  slug: centrify-getroleapps-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The GetScript API from Centrify — 1 operation(s) for getscript.
+  name: Centrify Get Script API
+  slug: centrify-getscript-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The GetSSOToken API from Centrify — 1 operation(s) for getssotoken.
+  name: Centrify Get SSO Token API
+  slug: centrify-getssotoken-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The HandleAppClick API from Centrify — 1 operation(s) for handleappclick.
+  name: Centrify Handle App Click API
+  slug: centrify-handleappclick-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The Jumpterm API from Centrify — 1 operation(s) for jumpterm.
+  name: Centrify Jumpterm API
+  slug: centrify-jumpterm-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: Access Cloud Service database
+  name: Centrify Reports API
+  slug: centrify-reports-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: Manage resources and accounts for CPS
+  name: Centrify Resource Management API
+  slug: centrify-resource-management-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: Manage roles and admin rights
+  name: Centrify Role Management API
+  slug: centrify-role-management-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The Rules API from Centrify — 5 operation(s) for rules.
+  name: Centrify Rules API
+  slug: centrify-rules-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The RunDiscovery API from Centrify — 1 operation(s) for rundiscovery.
+  name: Centrify Run Discovery API
+  slug: centrify-rundiscovery-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The ServerAgent API from Centrify — 1 operation(s) for serveragent.
+  name: Centrify Server Agent API
+  slug: centrify-serveragent-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: The SetApplicationPermissions API from Centrify — 1 operation(s) for setapplicationpermissions.
+  name: Centrify Set Application Permissions API
+  slug: centrify-setapplicationpermissions-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: Manage users for all Directory Services (AD, Cloud, LDAP, etc)
+  name: Centrify User Management API
+  slug: centrify-user-management-api
+- baseURL: https://developer.delinea.com/reference
+  baseurl_source: declared
+  description: Manage workflows
+  name: Centrify Workflow Management API
+  slug: centrify-workflow-management-api
+artifact_total: 552
 asyncapis:
 - description: ''
   name: Delinea Webhooks
@@ -2720,7 +2852,7 @@ common:
   url: https://developer.delinea.com/reference/post_quickstart-getstate
 - group: other
   href: https://artifacts.apis.io/delinea/capabilities/delinea-capability-edges.yml
-  title: ''
+  title: Delinea Business Capability Map
   type: CapabilityMap
   url: capabilities/delinea-capability-edges.yml
 - group: agent
@@ -2816,9 +2948,13 @@ common:
   type: AIPreferences
   url: ai-preferences/delinea-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/delineaxpm/delinea-mcp
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.delinea.com/docs
 created: '2026-06-13'
 description: Delinea is a privileged access management (PAM) platform providing REST APIs for Secret Server, DevOps Secrets Vault, Privilege Manager, and Cloud Suite. It enables organizations to manage, rotate, and audit privileged credentials, sessions, and access policies across on-premises and cloud infrastructure.
 examples:
@@ -2871,6 +3007,132 @@ json_schemas:
 - name: BadRequestResponse
   property_count: 4
   slug: badrequestresponse
+- name: AclGetCollectionAces
+  property_count: 4
+  slug: centrify-acl-get-collection-aces
+- name: AclGetDirAces
+  property_count: 4
+  slug: centrify-acl-get-dir-aces
+- name: AclGetFileAces
+  property_count: 4
+  slug: centrify-acl-get-file-aces
+- name: AclGetRowAces
+  property_count: 4
+  slug: centrify-acl-get-row-aces
+- name: AuthProfileGetProfileList
+  property_count: 4
+  slug: centrify-auth-profile-get-profile-list
+- name: CoreGetAdTopology
+  property_count: 4
+  slug: centrify-core-get-ad-topology
+- name: CoreGetDirectoryFileRolesAndRights
+  property_count: 4
+  slug: centrify-core-get-directory-file-roles-and-rights
+- name: CoreGetDirectoryRolesAndRights
+  property_count: 4
+  slug: centrify-core-get-directory-roles-and-rights
+- name: JobFlowDeleteJob
+  property_count: 4
+  slug: centrify-job-flow-delete-job
+- name: JobFlowEvent
+  property_count: 4
+  slug: centrify-job-flow-event
+- name: JobFlowGetJob
+  property_count: 4
+  slug: centrify-job-flow-get-job
+- name: JobFlowGetJobs
+  property_count: 4
+  slug: centrify-job-flow-get-jobs
+- name: JobFlowGetMyJobs
+  property_count: 4
+  slug: centrify-job-flow-get-my-jobs
+- name: JobFlowStartJob
+  property_count: 4
+  slug: centrify-job-flow-start-job
+- name: JsManageGetDashboardRolesAndRights
+  property_count: 4
+  slug: centrify-js-manage-get-dashboard-roles-and-rights
+- name: JsManageGetReportRolesAndRights
+  property_count: 4
+  slug: centrify-js-manage-get-report-roles-and-rights
+- name: LDAPDirectoryServiceGetCloudConnectors
+  property_count: 4
+  slug: centrify-ldapdirectory-service-get-cloud-connectors
+- name: LDAPDirectoryServiceGetLDAPDirectoryServiceUuidByName
+  property_count: 4
+  slug: centrify-ldapdirectory-service-get-ldapdirectory-service-uuid-by-name
+- name: LDAPDirectoryServiceGetMappableAttributeList
+  property_count: 4
+  slug: centrify-ldapdirectory-service-get-mappable-attribute-list
+- name: LDAPDirectoryServiceSetPropertyToAttributeMappings
+  property_count: 4
+  slug: centrify-ldapdirectory-service-set-property-to-attribute-mappings
+- name: LDAPDirectoryServiceTestUserLookup
+  property_count: 4
+  slug: centrify-ldapdirectory-service-test-user-lookup
+- name: MobilePasDeleteDevice
+  property_count: 4
+  slug: centrify-mobile-pas-delete-device
+- name: MobilePasDisableSSO
+  property_count: 4
+  slug: centrify-mobile-pas-disable-sso
+- name: MobilePasEnableSSO
+  property_count: 4
+  slug: centrify-mobile-pas-enable-sso
+- name: MobilePasLockClientApp
+  property_count: 4
+  slug: centrify-mobile-pas-lock-client-app
+- name: MobilePasPingDevice
+  property_count: 4
+  slug: centrify-mobile-pas-ping-device
+- name: MobilePasReapplyDevicePolicy
+  property_count: 4
+  slug: centrify-mobile-pas-reapply-device-policy
+- name: OAuth2Token
+  property_count: 4
+  slug: centrify-oauth2-token
+- name: ReportAddReports
+  property_count: 4
+  slug: centrify-report-add-reports
+- name: ReportCopyReport
+  property_count: 4
+  slug: centrify-report-copy-report
+- name: ReportGetDefaultReportCategories
+  property_count: 4
+  slug: centrify-report-get-default-report-categories
+- name: ReportGetReportCollectionPermissions
+  property_count: 4
+  slug: centrify-report-get-report-collection-permissions
+- name: ReportGetReportPermissions
+  property_count: 4
+  slug: centrify-report-get-report-permissions
+- name: ReportGetReports
+  property_count: 4
+  slug: centrify-report-get-reports
+- name: SaasManageGetApplication
+  property_count: 4
+  slug: centrify-saas-manage-get-application
+- name: SaasManageGetRoleMembers
+  property_count: 4
+  slug: centrify-saas-manage-get-role-members
+- name: SaasManageGetRole
+  property_count: 4
+  slug: centrify-saas-manage-get-role
+- name: ServerManageGetDiscoveryProfiles
+  property_count: 4
+  slug: centrify-server-manage-get-discovery-profiles
+- name: ServerManageGetMyWorkspaceAccounts
+  property_count: 4
+  slug: centrify-server-manage-get-my-workspace-accounts
+- name: UPRestGetResultantAppsForUser
+  property_count: 4
+  slug: centrify-uprest-get-resultant-apps-for-user
+- name: UserMgmtDirectoryServiceQuery
+  property_count: 4
+  slug: centrify-user-mgmt-directory-service-query
+- name: UserMgmtGetUserInfo
+  property_count: 4
+  slug: centrify-user-mgmt-get-user-info
 - name: AppClientCreateArgs
   property_count: 1
   slug: delinea-app-client-create-args
@@ -3641,18 +3903,18 @@ modified: '2026-06-13'
 name: Delinea
 nav: Providers
 network: true
-overview: 'Delinea publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 102 APIs, including Activations API, AdvancedConfigSettings API, AppClients API, and 99 more. Tagged areas include Privileged Access Management, Secrets Management, Identity Security, DevOps, and Cybersecurity.
+overview: 'Delinea publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 128 APIs, including Activations API, AdvancedConfigSettings API, AppClients API, and 125 more. Tagged areas include Privileged Access Management, Secrets Management, Identity Security, DevOps, and Cybersecurity.
 
 
   The Delinea catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Delinea''s developer surface includes support, changelog, API reference, getting-started guide, authentication, documentation, engineering blog, and 44 more developer resources.'
+  Delinea''s developer surface includes support, changelog, API reference, getting-started guide, authentication, documentation, engineering blog, and 45 more developer resources.'
 plans:
 - name: Delinea Plans Pricing
   plan_count: 3
   slug: delinea-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Delinea Rate Limits
@@ -3682,49 +3944,49 @@ rules:
     warn: 1
   slug: delinea-rules
 score:
-  band: strong
-  composite: 66.2
+  band: exemplar
+  composite: 67.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
-      contribution: 1.51
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 22.2
+      score: 33.3
       weight: 0.1
-    base: 61.71
+    base: 61.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.25
+    uncapped: 67.33
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 1.1
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 70.7
+    contract_quality: 69.1
     developer_ergonomics: 54.1
     discoverability: 87.5
     operational_transparency: 50.0
-  previous_composite: 68.6
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
-      total: 99
+      marker_coverage: 20.2
+      total: 124
     mcp: derived
     skills: derived
   regulatory:
@@ -3732,15 +3994,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 33.3
 screenshot: https://apis.io/screenshots/delinea/delinea-2026-06-20T175854.png
 security:
+- kind: authentication
+  name: Centrify Authentication
+  slug: centrify-authentication
+  summary_line: oauth2/http/apiKey · 4 schemes
 - kind: authentication
   name: Delinea Authentication
   slug: delinea-authentication
@@ -3774,5 +4040,12 @@ tags:
 - Identity Security
 - DevOps
 - Cybersecurity
+- Identity
+- Identity and Access Management
+- Authentication
+- SSO
+- Multi-Factor Authentication
+- Security
+- Zero Trust
 website: https://delinea.com/
 ---

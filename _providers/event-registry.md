@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -64,26 +68,78 @@ apis:
   baseurl_source: declared
   description: Search and retrieve individual news articles from 150,000+ global sources.
   name: Event Registry Articles API
+  phrasing_intents:
+  - id: searchArticles
+    intent: Search news articles by keyword or concept
+    question: How do I find news articles about a company or event?
+  - id: getArticleDetails
+    intent: Get full details of an article
+    question: How do I read the full text of a news article I found?
+  - id: getTopicPageArticles
+    intent: Get articles for a saved topic page
+    question: How do I pull the latest articles for a topic page I created?
+  phrasing_ops: 3
   slug: event-registry-articles-api
 - baseURL: https://eventregistry.org/api/v1
   baseurl_source: declared
   description: Search and retrieve clustered news events (deduplicated story groups).
   name: Event Registry Events API
+  phrasing_intents:
+  - id: searchEvents
+    intent: Search news events
+    question: How do I find the top news events about a topic?
+  - id: getEventDetails
+    intent: Get full details of an event
+    question: How do I see every article grouped under one news event?
+  - id: getTopicPageEvents
+    intent: List events for a topic page
+    question: How do I pull the latest events from a saved topic page?
+  phrasing_ops: 3
   slug: event-registry-events-api
 - baseURL: https://eventregistry.org/api/v1
   baseurl_source: declared
   description: Resolve entity names to URIs for use in search filters.
   name: Event Registry Suggest API
+  phrasing_intents:
+  - id: suggestConcepts
+    intent: Suggest URIs for people, organizations and locations
+    question: How do I get the concept URI for a person or company name?
+  - id: suggestCategories
+    intent: Suggest URIs for news topic categories
+    question: How do I find the category URI for a news topic like business or sports?
+  - id: suggestSources
+    intent: Suggest URIs for news sources
+    question: How do I get the source URI for a news outlet like BBC?
+  - id: suggestLocations
+    intent: Suggest URIs for countries, cities and regions
+    question: How do I get the location URI for a city or country?
+  - id: suggestAuthors
+    intent: Suggest URIs for journalists and authors
+    question: How do I get the author URI for a journalist?
+  phrasing_ops: 5
   slug: event-registry-suggest-api
 - baseURL: https://eventregistry.org/api/v1
   baseurl_source: declared
   description: Retrieve content matching user-defined topic page configurations.
   name: Event Registry Topic Pages API
+  phrasing_intents:
+  - id: getTopicPageArticles
+    intent: Get articles for a topic page
+    question: How do I pull the news articles behind a topic page I built on the website?
+  - id: getTopicPageEvents
+    intent: Get events for a topic page
+    question: What events match a topic page I created?
+  phrasing_ops: 2
   slug: event-registry-topic-pages-api
 - baseURL: https://eventregistry.org/api/v1
   baseurl_source: declared
   description: Monitor API token quota and usage.
   name: Event Registry Usage API
+  phrasing_intents:
+  - id: getApiUsage
+    intent: Check API token usage
+    question: How many API tokens have I used this quota period?
+  phrasing_ops: 1
   slug: event-registry-usage-api
 artifact_total: 26
 collections:
@@ -105,11 +161,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/event-registry/capabilities/event-registry-capability-edges.yml
-  title: ''
+  title: Event Registry Business Capability Map
   type: CapabilityMap
   url: capabilities/event-registry-capability-edges.yml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/EventRegistry/newsapi-mcp/blob/main/LICENSE
 - group: agent
@@ -272,7 +328,7 @@ common:
   type: DataLicense
   url: data-license/event-registry-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/eventregistry/newsapi-mcp
 created: 2026-06-13
@@ -331,7 +387,7 @@ plans:
 - name: Event Registry Price Estimates
   plan_count: 0
   slug: event-registry-price-estimates
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Event Registry Rate Limits
@@ -350,14 +406,14 @@ rules:
   slug: event-registry-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 53.8
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.31
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 17.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -367,7 +423,7 @@ score:
       weight: 0.1
     base: 54.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.81
+    uncapped: 54.19
   coverage:
     artifact_dirs: 41
     catalog_earned: 71.3
@@ -375,7 +431,7 @@ score:
     catalog_gap: 43.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 70.2
     contract_governance: 14.4
@@ -383,7 +439,7 @@ score:
     developer_ergonomics: 52.3
     discoverability: 71.7
     operational_transparency: 38.1
-  previous_composite: 54.1
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -399,9 +455,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

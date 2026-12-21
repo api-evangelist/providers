@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: A set of JSON RESTful web service APIs that provide access to product and instrument reference data for CME Group, BrokerTec, EBS, hosted partners, and CME Group-cleared markets. Supports OAuth-secure
@@ -175,67 +179,67 @@ common:
   type: VulnerabilityDisclosure
   url: security/cme-group-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: CME Group Vulnerability Disclosure Program (HackerOne)
   type: Security
   url: https://hackerone.com/cmegroup
 - group: docs
-  title: ''
+  title: CME Group Client Systems Wiki API Reference
   type: APIReference
   url: https://cmegroupclientsite.atlassian.net/wiki/display/EPICSANDBOX
 - group: start
-  title: ''
+  title: CME Group Login Registration
   type: SignUp
   url: https://login.cmegroup.com/sso/register/
 - group: company
-  title: ''
+  title: CME Group Website
   type: Website
   url: https://www.cmegroup.com
 - group: start
-  title: ''
+  title: Market Data APIs
   type: Portal
   url: https://www.cmegroup.com/market-data/market-data-api.html
 - group: start
-  title: ''
+  title: CME Data Services Portal
   type: Portal
   url: https://dataservices.cmegroup.com/pages/CME-Data-Via-API
 - group: docs
-  title: ''
+  title: CME Group Client Systems Wiki
   type: Documentation
   url: https://cmegroupclientsite.atlassian.net/wiki/display/EPICSANDBOX
 - group: start
-  title: ''
+  title: Onboarding CME Group Cloud-Based Market Data APIs
   type: GettingStarted
   url: https://www.cmegroup.com/tools-information/webhelp/data-services-portal/Content/Onboarding%20CME%20Group%20Cloud-Based%20Market%20Data%20APIs.html
 - group: company
-  title: ''
+  title: Markets
   type: About
   url: https://www.cmegroup.com/markets.html
 - group: company
-  title: ''
+  title: About CME Group
   type: About
   url: https://www.cmegroup.com/company/about-us.html
 - group: operate
-  title: ''
+  title: Contact Us
   type: Support
   url: https://www.cmegroup.com/contact-us.html
 - group: commercial
-  title: ''
+  title: Disclaimer
   type: TermsOfService
   url: https://www.cmegroup.com/disclaimer.html
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.cmegroup.com/privacy-policy.html
 - group: company
-  title: ''
+  title: OpenMarkets Blog
   type: Blog
   url: https://www.cmegroup.com/openmarkets.html
 - group: other
-  title: ''
+  title: CME Group on X
   type: X
   url: https://twitter.com/CMEGroup
 - group: company
-  title: ''
+  title: CME Group on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/cme-group/
 created: '2026-03-23'
@@ -278,7 +282,7 @@ press:
 - date: ''
   title: CME Group and Silicon Data Partner to Launch First ...
   url: https://www.prnewswire.com/news-releases/cme-group-and-silicon-data-partner-to-launch-first-compute-futures-302769215.html
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 3
   name: CME Group Rate Limits
@@ -290,18 +294,18 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: thin
-  composite: 38.4
+  composite: 38.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.54
+      contribution: 4.62
       facet: regulatory
       mean: 20.6
-      score: 50.9
+      score: 51.4
       weight: 0.15
     base: 33.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.38
+    uncapped: 38.46
   coverage:
     artifact_dirs: 27
     catalog_earned: 41.0
@@ -309,7 +313,7 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
@@ -317,7 +321,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 62.5
     operational_transparency: 35.7
-  previous_composite: 38.7
+  previous_composite: 38.4
   provenance:
     conformance: first-party
     mcp: unknown
@@ -326,9 +330,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 50.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 51.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-12-12'
+  score: 42.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -72,7 +76,7 @@ artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/reguscilabs-com/capabilities/reguscilabs-com-capability-edges.yml
-  title: ''
+  title: reguscilabs-com Business Capability Map
   type: CapabilityMap
   url: capabilities/reguscilabs-com-capability-edges.yml
 - group: design
@@ -277,7 +281,7 @@ plans:
 - name: reguscilabs-com Plans Pricing
   plan_count: 0
   slug: reguscilabs-com-plans-pricing
-random_paper: 24
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: reguscilabs-com Rate Limits
@@ -297,14 +301,14 @@ rules:
   slug: reguscilabs-com-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.44
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 12.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -314,7 +318,7 @@ score:
       weight: 0.1
     base: 51.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.83
+    uncapped: 49.89
   coverage:
     artifact_dirs: 41
     catalog_earned: 58.8
@@ -322,7 +326,7 @@ score:
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 35.6
@@ -337,7 +341,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 51.0
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -353,9 +357,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

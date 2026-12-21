@@ -20,7 +20,7 @@ modified: '2026-10-18'
 name: Essence VC
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 4
 slug: essence-vc
 tags:
 - Venture Capital

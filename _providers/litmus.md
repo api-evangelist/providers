@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -132,7 +136,7 @@ common:
   url: finops/litmus-finops.yml
 - group: other
   href: https://artifacts.apis.io/litmus/capabilities/litmus-capability-edges.yml
-  title: ''
+  title: Litmus Business Capability Map
   type: CapabilityMap
   url: capabilities/litmus-capability-edges.yml
 - group: agent
@@ -193,14 +197,18 @@ common:
   url: https://docs.litmus.com/oauth/web-application-flow
 - group: docs
   href: https://artifacts.apis.io/litmus/json-schema/litmus-email-test-schema.json
-  title: ''
+  title: Litmus Email Test JSON Schema
   type: JSONSchema
   url: json-schema/litmus-email-test-schema.json
 - group: design
   href: https://artifacts.apis.io/litmus/json-ld/litmus-context.jsonld
-  title: ''
+  title: Litmus JSON-LD Context
   type: JSONLD
   url: json-ld/litmus-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.litmus.com/integrations
 created: '2025-01-01'
 description: Email testing and analytics platform that allows developers and marketers to preview, test, and analyze email campaigns across multiple email clients and devices before sending.
 finops:
@@ -232,12 +240,12 @@ overview: 'Litmus publishes 4 API contracts, indexed on the [APIs.io](https://ap
   The Litmus catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Litmus'' developer surface includes authentication, documentation, getting-started guide, engineering blog, and 15 more developer resources.'
+  Litmus'' developer surface includes authentication, documentation, getting-started guide, engineering blog, and 16 more developer resources.'
 plans:
 - name: Litmus Plans Pricing
   plan_count: 7
   slug: litmus-plans-pricing
-random_paper: 26
+random_paper: 30
 rate_limits:
 - limit_count: 4
   name: Litmus Rate Limits
@@ -256,14 +264,14 @@ rules:
   slug: litmus-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 36.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.45
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 18.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -273,7 +281,7 @@ score:
       weight: 0.1
     base: 36.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.87
+    uncapped: 36.23
   coverage:
     artifact_dirs: 18
     catalog_earned: 55.3
@@ -281,7 +289,7 @@ score:
     catalog_gap: 59.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.3
   facets:
     access_clarity: 12.8
     contract_governance: 9.8
@@ -295,7 +303,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.5
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     contracts:
@@ -308,9 +316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

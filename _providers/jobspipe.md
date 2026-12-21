@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 78.5
-  scored_at: '2026-12-12'
+  score: 78.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -484,7 +488,7 @@ common:
   url: https://jobspipe.dev/sbom.json
 - group: other
   href: https://artifacts.apis.io/jobspipe/capabilities/jobspipe-capability-edges.yml
-  title: ''
+  title: JobsPipe Business Capability Map
   type: CapabilityMap
   url: capabilities/jobspipe-capability-edges.yml
 - group: agent
@@ -681,12 +685,12 @@ common:
   type: PrivacyPolicy
   url: https://jobspipe.dev/privacy.md
 - group: other
-  title: ''
+  title: JobsPipe apis.json (provider-hosted index)
   type: APIsJSON
   url: https://jobspipe.dev/apis.json
 - group: other
   href: https://artifacts.apis.io/jobspipe/overlays/jobspipe-overlay.json
-  title: ''
+  title: JobsPipe agent overlay (provider-published, saved verbatim)
   type: Overlay
   url: overlays/jobspipe-overlay.json
 - group: commercial
@@ -720,27 +724,27 @@ common:
   type: DataLicense
   url: data-license/jobspipe-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jobspipe/jobspipe-cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jobspipe/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jobspipe/rakazo-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jobspipe/cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jobspipe/jobspipe-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://jobspipe.dev/.well-known/skills/index.json
 created: '2026-10-02'
@@ -864,10 +868,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 10.97
+      contribution: 10.74
       facet: regulatory
       mean: 15.1
-      score: 88.2
+      score: 86.7
       weight: 0.15
     - against: peer mean
       contribution: 9.29
@@ -877,7 +881,7 @@ score:
       weight: 0.1
     base: 89.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 110.14
+    uncapped: 109.91
   coverage:
     artifact_dirs: 46
     catalog_earned: 108.0
@@ -906,12 +910,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 88.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 86.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

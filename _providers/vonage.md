@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-12-12'
+  score: 44.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 101
   human_in_the_loop: 13
@@ -1214,7 +1218,7 @@ common:
   url: https://www.vonage.com/
 - group: other
   href: https://artifacts.apis.io/vonage/capabilities/vonage-capability-edges.yml
-  title: ''
+  title: Vonage Business Capability Map
   type: CapabilityMap
   url: capabilities/vonage-capability-edges.yml
 - group: build
@@ -1241,75 +1245,75 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/vonage
 - group: start
-  title: ''
+  title: Vonage API Developer Portal
   type: Portal
   url: https://developer.vonage.com/
 - group: docs
-  title: ''
+  title: Vonage API Documentation
   type: Documentation
   url: https://developer.vonage.com/en/documentation
 - group: operate
-  title: ''
+  title: Vonage API Support
   type: Support
   url: https://api.support.vonage.com/hc/en-us
 - group: build
-  title: ''
+  title: Vonage GitHub Organization
   type: GitHubOrganization
   url: https://github.com/Vonage
 - group: start
-  title: ''
+  title: Developer Center
   type: Portal
   url: https://www.vonage.com/developer-center/
 - group: company
-  title: ''
+  title: Vonage Developer Blog
   type: Blog
   url: https://developer.vonage.com/en/blog
 - group: operate
-  title: ''
+  title: Vonage Community Slack
   type: Community
   url: https://vonage-community.slack.com/
 - group: build
-  title: ''
+  title: Vonage Node.js SDK
   type: SDKs
   url: https://github.com/Vonage/vonage-node-sdk
 - group: build
-  title: ''
+  title: Vonage Python SDK
   type: SDKs
   url: https://github.com/Vonage/vonage-python-sdk
 - group: build
-  title: ''
+  title: Vonage Java SDK
   type: SDKs
   url: https://github.com/Vonage/vonage-java-sdk
 - group: build
-  title: ''
+  title: Vonage PHP SDK
   type: SDKs
   url: https://github.com/Vonage/vonage-php-sdk-core
 - group: build
-  title: ''
+  title: Vonage Ruby SDK
   type: SDKs
   url: https://github.com/Vonage/vonage-ruby-sdk
 - group: build
-  title: ''
+  title: Vonage .NET SDK
   type: SDKs
   url: https://github.com/Vonage/vonage-dotnet-sdk
 - group: build
-  title: ''
+  title: Vonage Go SDK
   type: SDKs
   url: https://github.com/Vonage/vonage-go-sdk
 - group: build
-  title: ''
+  title: Vonage Kotlin SDK
   type: SDKs
   url: https://github.com/Vonage/vonage-kotlin-sdk
 - group: build
-  title: ''
+  title: Vonage CLI
   type: CLI
   url: https://github.com/Vonage/vonage-cli
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.vonage.com/legal/communications-apis/terms-of-use/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.vonage.com/communications-apis/pricing
 - group: agent
@@ -1640,7 +1644,7 @@ plans:
 - name: Vonage Plans Pricing
   plan_count: 0
   slug: vonage-plans-pricing
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 12
   name: Vonage Rate Limits
@@ -1683,14 +1687,14 @@ rules:
   slug: vonage-rules
 score:
   band: exemplar
-  composite: 69.8
+  composite: 70.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.06
+      contribution: 0.2
       facet: regulatory
       mean: 20.4
-      score: 20.8
+      score: 21.7
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -1698,9 +1702,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 67.68
+    base: 67.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.81
+    uncapped: 69.99
   coverage:
     artifact_dirs: 46
     catalog_earned: 77.8
@@ -1708,11 +1712,11 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.2
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 74.4
+    contract_quality: 74.6
     developer_ergonomics: 91.3
     discoverability: 91.7
     operational_transparency: 90.5
@@ -1721,7 +1725,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.2
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1737,9 +1741,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

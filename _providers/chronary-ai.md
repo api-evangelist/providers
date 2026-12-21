@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.6
-  scored_at: '2026-12-12'
+  score: 52.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 2
@@ -196,7 +200,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/chronary-ai/capabilities/chronary-ai-capability-edges.yml
-  title: ''
+  title: Chronary Business Capability Map
   type: CapabilityMap
   url: capabilities/chronary-ai-capability-edges.yml
 - group: agent
@@ -407,7 +411,7 @@ common:
   type: DataLicense
   url: data-license/chronary-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/chronary/chronary-skills
 created: '2026-11-03'
@@ -446,7 +450,7 @@ plans:
 - name: Chronary Plans Pricing
   plan_count: 3
   slug: chronary-ai-plans-pricing
-random_paper: 25
+random_paper: 37
 rate_limits:
 - limit_count: 3
   name: Chronary Rate Limits
@@ -470,10 +474,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.89
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -481,9 +485,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 66.36
+    base: 66.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.79
+    uncapped: 69.81
   coverage:
     artifact_dirs: 41
     catalog_earned: 80.8
@@ -491,11 +495,11 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 72.0
+    contract_quality: 72.6
     developer_ergonomics: 59.9
     discoverability: 75.0
     operational_transparency: 64.3
@@ -505,7 +509,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 71.7
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -521,9 +525,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -537,7 +541,7 @@ security:
 - kind: domain-security
   name: Chronary Domain Security
   slug: chronary-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Chronary Vulnerability Disclosure
   slug: chronary-ai-vulnerability-disclosure

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -58,56 +62,222 @@ apis:
   baseurl_source: declared
   description: The Catalog API from Amazon Outposts — 2 operation(s) for catalog.
   name: Amazon Outposts Catalog API
+  phrasing_intents:
+  - id: GetCatalogItem
+    intent: Get an Outposts catalog item
+    question: What does a specific Outposts catalog item include?
+  - id: ListCatalogItems
+    intent: List Outposts catalog items
+    question: Which Outposts catalog items are available?
+  phrasing_ops: 2
   slug: amazon-outposts-catalog-api
 - baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Connections API from Amazon Outposts — 2 operation(s) for connections.
   name: Amazon Outposts Connections API
+  phrasing_intents:
+  - id: GetConnection
+    intent: Get an Outpost server connection
+    question: How do I look up the details of an Outpost server connection?
+  - id: StartConnection
+    intent: Start an Outpost server connection
+    question: How do I start the connection needed to install Outpost servers?
+  phrasing_ops: 2
   slug: amazon-outposts-connections-api
 - baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The List Orders API from Amazon Outposts — 1 operation(s) for list orders.
   name: Amazon Outposts List Orders API
+  phrasing_intents:
+  - id: ListOrders
+    intent: List Outpost orders
+    question: Which Outpost orders have I placed?
+  phrasing_ops: 1
   slug: amazon-outposts-list-orders-api
 - baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Orders API from Amazon Outposts — 3 operation(s) for orders.
   name: Amazon Outposts Orders API
+  phrasing_intents:
+  - id: CreateOrder
+    intent: Order hardware for an Outpost
+    question: How do I order Outpost hardware using a quote?
+  - id: GetOrder
+    intent: Get an Outpost order
+    question: What is the status of my Outpost order?
+  - id: CancelOrder
+    intent: Cancel an Outpost order
+    question: How do I cancel an Outpost order?
+  phrasing_ops: 3
   slug: amazon-outposts-orders-api
 - baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Outposts API from Amazon Outposts — 4 operation(s) for outposts.
   name: Amazon Outposts API
+  phrasing_intents:
+  - id: CreateOutpost
+    intent: Create an Outpost
+    question: How do I create a new Outpost at a site?
+  - id: ListOutposts
+    intent: List Outposts
+    question: Which Outposts do I have in my account?
+  - id: DeleteOutpost
+    intent: Delete an Outpost
+    question: How do I delete an Outpost?
+  - id: GetOutpost
+    intent: Get an Outpost
+    question: What is the status of one Outpost?
+  - id: UpdateOutpost
+    intent: Update an Outpost
+    question: Can I rename an existing Outpost?
+  - id: GetOutpostInstanceTypes
+    intent: List instance types available on an Outpost
+    question: Which EC2 instance types can I run on an Outpost?
+  - id: ListAssets
+    intent: List hardware assets on an Outpost
+    question: What hardware assets are deployed on my Outpost?
+  phrasing_ops: 7
   slug: amazon-outposts-outposts-api
 - baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Sites API from Amazon Outposts — 5 operation(s) for sites.
   name: Amazon Outposts Sites API
+  phrasing_intents:
+  - id: CreateSite
+    intent: Create an Outpost site
+    question: How do I create a new Outpost site?
+  - id: ListSites
+    intent: List Outpost sites
+    question: Which Outpost sites do I have in my account?
+  - id: DeleteSite
+    intent: Delete an Outpost site
+    question: How do I delete an Outpost site?
+  - id: GetSite
+    intent: Get an Outpost site
+    question: What details are stored for one Outpost site?
+  - id: UpdateSite
+    intent: Update an Outpost site
+    question: Can I rename or add notes to an existing Outpost site?
+  - id: GetSiteAddress
+    intent: Get an Outpost site's address
+    question: What is the operating or shipping address of my Outpost site?
+  - id: UpdateSiteAddress
+    intent: Update an Outpost site's address
+    question: How do I change the operating address of an Outpost site?
+  - id: UpdateSiteRackPhysicalProperties
+    intent: Update a site's rack physical properties
+    question: How do I set the power draw and uplink speed for a rack at a site?
+  phrasing_ops: 8
   slug: amazon-outposts-sites-api
 - baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Outposts — 2 operation(s) for tags.
   name: Amazon Outposts Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an Outposts resource
+    question: Which tags are attached to an Outposts rack or site?
+  - id: TagResource
+    intent: Tag an Outposts resource
+    question: How do I add tags to an Outposts rack or site?
+  - id: UntagResource
+    intent: Remove tags from an Outposts resource
+    question: How do I remove a tag from an Outposts rack or site?
+  phrasing_ops: 3
   slug: amazon-outposts-tags-api
 - baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Outposts Capacity API from Amazon Outposts — 3 operation(s) for outposts capacity.
   name: Amazon Outposts Outposts Capacity API
+  phrasing_intents:
+  - id: CancelCapacityTask
+    intent: Cancel an Outposts capacity task
+    question: How do I cancel a capacity task that is waiting on evacuation?
+  - id: GetCapacityTask
+    intent: Get an Outposts capacity task
+    question: What is the status of a capacity task on my Outposts?
+  - id: ListCapacityTasks
+    intent: List Outposts capacity tasks
+    question: Which capacity tasks are running or waiting on my Outposts?
+  - id: StartCapacityTask
+    intent: Start an Outposts capacity task
+    question: How do I start a capacity task to move instances to a different instance type?
+  phrasing_ops: 4
   slug: amazon-outposts-capacity-api
 - baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Outposts Operations API from Amazon Outposts — 14 operation(s) for outposts operations.
   name: Amazon Outposts Outposts Operations API
+  phrasing_intents:
+  - id: ListAssets
+    intent: List hardware assets on an Outpost
+    question: Which servers and hardware are on my Outpost?
+  - id: CreatePrivateConnectivityConfig
+    intent: Create private connectivity for an Outpost
+    question: How do I connect an Outpost to its home region over a VPC?
+  - id: GetPrivateConnectivityConfig
+    intent: Get an Outpost's private connectivity config
+    question: Is private connectivity configured for my Outpost?
+  - id: CreateRenewal
+    intent: Renew an Outpost contract
+    question: How do I renew my Outpost contract?
+  - id: GetSiteAddress
+    intent: Get an Outpost site's address
+    question: Where is my Outpost site located?
+  - id: GetOutpostBillingInformation
+    intent: Get an Outpost's billing history
+    question: What has my Outpost cost over time?
+  - id: ListOrderableInstanceTypes
+    intent: List instance types I can order for an Outpost
+    question: Which instance types can I order for my Outpost?
+  - id: GetOutpostSupportedInstanceTypes
+    intent: List instance types an Outpost can support
+    question: Which EC2 instance types can run on an Outpost?
+  phrasing_ops: 12
   slug: amazon-outposts-operations-api
 - baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Outposts Quotes API from Amazon Outposts — 2 operation(s) for outposts quotes.
   name: Amazon Outposts Outposts Quotes API
+  phrasing_intents:
+  - id: CreateQuote
+    intent: Create an Outpost quote
+    question: How do I get a price quote for a new Outpost in a country?
+  - id: ListQuotes
+    intent: List Outpost quotes
+    question: What quotes have been created for my Outposts account?
+  - id: DeleteQuote
+    intent: Delete an Outpost quote
+    question: Can I remove an Outpost quote I no longer need?
+  - id: GetQuote
+    intent: Get an Outpost quote
+    question: What capacities and pricing does a specific Outpost quote include?
+  - id: UpdateQuote
+    intent: Update an Outpost quote
+    question: Can I change the capacities or payment terms on an existing Outpost quote?
+  phrasing_ops: 5
   slug: amazon-outposts-quotes-api
 - baseURL: https://s3-outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Outposts S3Outposts API from Amazon Outposts — 5 operation(s) for outposts s3outposts.
   name: Amazon Outposts Outposts S3Outposts API
+  phrasing_intents:
+  - id: CreateEndpoint
+    intent: Create an S3 on Outposts endpoint
+    question: How do I create an S3 on Outposts endpoint on my Outpost?
+  - id: DeleteEndpoint
+    intent: Delete an S3 on Outposts endpoint
+    question: How do I remove an S3 endpoint from an Outpost?
+  - id: ListEndpoints
+    intent: List S3 on Outposts endpoints
+    question: Which S3 on Outposts endpoints exist on my Outpost?
+  - id: ListOutpostsWithS3
+    intent: List Outposts with S3 on Outposts capacity
+    question: Which Outposts have S3 on Outposts capacity?
+  - id: ListSharedEndpoints
+    intent: List endpoints shared on an Outpost
+    question: Which endpoints on an Outpost have been shared with me?
+  phrasing_ops: 5
   slug: amazon-outposts-s3outposts-api
 artifact_total: 618
 collections:
@@ -295,7 +465,7 @@ common:
   url: finops/amazon-outposts-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-outposts/capabilities/amazon-outposts-capability-edges.yml
-  title: ''
+  title: Amazon Outposts Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-outposts-capability-edges.yml
 - group: build
@@ -2209,7 +2379,7 @@ plans:
 - name: Amazon Outposts Plans Pricing
   plan_count: 0
   slug: amazon-outposts-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Amazon Outposts Rate Limits
@@ -2252,14 +2422,14 @@ rules:
   slug: amazon-outposts-spectral-rules
 score:
   band: exemplar
-  composite: 71.9
+  composite: 72.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2269,9 +2439,9 @@ score:
       weight: 0.1
     base: 69.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.94
+    uncapped: 72.15
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 77.0
     catalog_earned_first_party: 8.0
     catalog_gap: 38.0
@@ -2285,7 +2455,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 91.1
     operational_transparency: 61.9
-  previous_composite: 71.7
+  previous_composite: 71.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2301,9 +2471,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

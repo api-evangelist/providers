@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Wix Site MCP endpoint served from the official AVATR Hong Kong site. Answers an anonymous JSON-RPC tools/list with 9 tools over the public marketing site (business details, in-site search, plus Wix do
@@ -74,23 +78,23 @@ common:
   type: About
   url: https://www.avatr.com/en/about
 - group: other
-  title: ''
+  title: AVATR 11
   type: Product
   url: https://www.avatr.com/en/11
 - group: other
-  title: ''
+  title: AVATR 12
   type: Product
   url: https://www.avatr.com/en/12
 - group: other
-  title: ''
+  title: AVATR 06
   type: Product
   url: https://www.avatr.com/en/06
 - group: other
-  title: ''
+  title: AVATR 07
   type: Product
   url: https://www.avatr.com/en/07
 - group: other
-  title: ''
+  title: CHN smart-EV platform
   type: Product
   url: https://www.avatr.com/en/chn
 - group: other
@@ -126,7 +130,7 @@ common:
   type: Instagram
   url: https://instagram.com/avatr_design
 - group: other
-  title: ''
+  title: Hiive
   type: SecondaryMarket
   url: https://www.hiive.com/securities/avatr-technology-stock
 - group: other
@@ -148,21 +152,21 @@ name: Avatr Technology
 nav: Providers
 network: true
 overview: Avatr Technology is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automotive, Electric Vehicles, Smart Cockpit, and Autonomous Driving.
-random_paper: 19
+random_paper: 31
 score:
   band: emerging
-  composite: 12.7
+  composite: 12.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.99
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 8.5
       weight: 0.15
     base: 13.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.7
+    uncapped: 12.8
   coverage:
     artifact_dirs: 7
     catalog_earned: 37.0
@@ -170,7 +174,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 21.3
     contract_governance: 0.0
@@ -193,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

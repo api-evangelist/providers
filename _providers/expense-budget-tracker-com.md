@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public API for Expense Budget Tracker providing access to expense and budgeting data.
@@ -196,7 +200,7 @@ plans:
 - name: Expense Budget Tracker Plans Pricing
   plan_count: 2
   slug: expense-budget-tracker-com-plans-pricing
-random_paper: 21
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -212,20 +216,20 @@ rules:
   slug: expense-budget-tracker-com-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 31.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.38
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 17.6
       weight: 0.15
     base: 31.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.06
+    uncapped: 31.91
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 59.8
     catalog_earned_first_party: 8.0
     catalog_gap: 55.3
@@ -245,7 +249,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.3
+  previous_composite: 32.1
   provenance:
     conformance: derived
     contracts:
@@ -259,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

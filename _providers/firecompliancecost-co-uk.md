@@ -36,7 +36,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/firecompliancecost-co-uk/capabilities/firecompliancecost-co-uk-capability-edges.yml
-  title: ''
+  title: Fire Compliance Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/firecompliancecost-co-uk-capability-edges.yml
 - group: agent
@@ -149,7 +149,7 @@ overview: 'Fire Compliance Cost publishes 1 API contract, indexed on the [APIs.i
 
 
   Fire Compliance Cost''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 2
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 89

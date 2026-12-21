@@ -125,7 +125,7 @@ plans:
 - name: Eobify Plans Pricing
   plan_count: 2
   slug: eobify-com-plans-pricing
-random_paper: 22
+random_paper: 2
 security:
 - kind: domain-security
   name: Eobify Domain Security

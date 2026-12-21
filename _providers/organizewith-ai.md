@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -82,7 +86,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/organizewith-ai/capabilities/organizewith-ai-capability-edges.yml
-  title: ''
+  title: Organize with AI Business Capability Map
   type: CapabilityMap
   url: capabilities/organizewith-ai-capability-edges.yml
 - group: agent
@@ -223,7 +227,7 @@ plans:
 - name: Organize with AI Plans Pricing
   plan_count: 12
   slug: organizewith-ai-plans-pricing
-random_paper: 14
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -239,14 +243,14 @@ rules:
   slug: organizewith-ai-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -256,7 +260,7 @@ score:
       weight: 0.1
     base: 47.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.54
+    uncapped: 47.72
   coverage:
     artifact_dirs: 23
     catalog_earned: 68.8
@@ -272,7 +276,7 @@ score:
     developer_ergonomics: 53.5
     discoverability: 83.9
     operational_transparency: 0.0
-  previous_composite: 47.3
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -287,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

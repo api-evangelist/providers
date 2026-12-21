@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 22.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Oleander REST API for ingesting lineage events and querying data across compute engines.
@@ -178,23 +182,23 @@ plans:
 - name: Oleander Plans Pricing
   plan_count: 4
   slug: oleander-dev-plans-pricing
-random_paper: 2
+random_paper: 6
 score:
   band: thin
-  composite: 32.4
+  composite: 32.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 15.2
       weight: 0.15
     base: 32.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.37
+    uncapped: 32.6
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -214,7 +218,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.2
+  previous_composite: 32.4
   provenance:
     mcp: derived
   regulatory:
@@ -222,9 +226,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

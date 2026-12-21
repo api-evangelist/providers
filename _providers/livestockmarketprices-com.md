@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -103,7 +107,7 @@ artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/livestockmarketprices-com/capabilities/livestockmarketprices-com-capability-edges.yml
-  title: ''
+  title: Livestock Market Prices Business Capability Map
   type: CapabilityMap
   url: capabilities/livestockmarketprices-com-capability-edges.yml
 - group: agent
@@ -247,7 +251,7 @@ plans:
 - name: Livestock Market Prices Plans Pricing
   plan_count: 2
   slug: livestockmarketprices-com-plans-pricing
-random_paper: 2
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -263,14 +267,14 @@ rules:
   slug: livestockmarketprices-com-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 40.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.36
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 23.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -280,7 +284,7 @@ score:
       weight: 0.1
     base: 41.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.75
+    uncapped: 40.74
   coverage:
     artifact_dirs: 23
     catalog_earned: 65.8
@@ -296,7 +300,7 @@ score:
     developer_ergonomics: 25.0
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 40.9
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -312,9 +316,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -328,7 +332,7 @@ security:
 - kind: domain-security
   name: Livestock Market Prices Domain Security
   slug: livestockmarketprices-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 1
 skills:
 - name: livestockmarketprices-com-get-prices-csv

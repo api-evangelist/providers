@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -275,7 +279,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/nanonets/capabilities/nanonets-capability-edges.yml
-  title: ''
+  title: Nanonets Business Capability Map
   type: CapabilityMap
   url: capabilities/nanonets-capability-edges.yml
 - group: company
@@ -303,62 +307,62 @@ common:
   url: https://www.postman.com/kinlaneapi/nanonets/overview
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-async-ocr-predict-and-poll-workflow.yml
-  title: ''
+  title: Nanonets Async OCR Predict and Poll
   type: Arazzo
   url: arazzo/nanonets-async-ocr-predict-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-async-url-predict-poll-approve-workflow.yml
-  title: ''
+  title: Nanonets Async URL Predict Poll and Approve
   type: Arazzo
   url: arazzo/nanonets-async-url-predict-poll-approve-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-batch-review-pending-files-workflow.yml
-  title: ''
+  title: Nanonets Batch Review Pending Files
   type: Arazzo
   url: arazzo/nanonets-batch-review-pending-files-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-classify-image-and-branch-workflow.yml
-  title: ''
+  title: Nanonets Classify Image and Branch
   type: Arazzo
   url: arazzo/nanonets-classify-image-and-branch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-page-level-correct-and-approve-workflow.yml
-  title: ''
+  title: Nanonets Page-Level Correct and Approve
   type: Arazzo
   url: arazzo/nanonets-page-level-correct-and-approve-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-predict-and-assign-reviewer-workflow.yml
-  title: ''
+  title: Nanonets Predict and Assign Reviewer
   type: Arazzo
   url: arazzo/nanonets-predict-and-assign-reviewer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-predict-and-enrich-with-database-workflow.yml
-  title: ''
+  title: Nanonets Predict and Enrich with Database
   type: Arazzo
   url: arazzo/nanonets-predict-and-enrich-with-database-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-predict-correct-and-reexport-workflow.yml
-  title: ''
+  title: Nanonets Predict Correct and Re-export
   type: Arazzo
   url: arazzo/nanonets-predict-correct-and-reexport-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-resolve-integration-and-query-workflow.yml
-  title: ''
+  title: Nanonets Resolve Integration and Query
   type: Arazzo
   url: arazzo/nanonets-resolve-integration-and-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-sync-predict-and-review-workflow.yml
-  title: ''
+  title: Nanonets Sync Predict and Review
   type: Arazzo
   url: arazzo/nanonets-sync-predict-and-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-upload-training-images-and-train-workflow.yml
-  title: ''
+  title: Nanonets Upload Training Images and Train
   type: Arazzo
   url: arazzo/nanonets-upload-training-images-and-train-workflow.yml
 - group: design
   href: https://artifacts.apis.io/nanonets/arazzo/nanonets-upload-training-urls-and-train-workflow.yml
-  title: ''
+  title: Nanonets Upload Training URLs and Train
   type: Arazzo
   url: arazzo/nanonets-upload-training-urls-and-train-workflow.yml
 - group: start
@@ -390,19 +394,19 @@ common:
   type: RateLimits
   url: https://docs.nanonets.com/reference/how-to-handle-429-error
 - group: docs
-  title: ''
+  title: Generate API Key
   type: Documentation
   url: https://docs.nanonets.com/docs/generate-api-key
 - group: docs
-  title: ''
+  title: Async and Sync File Processing
   type: Documentation
   url: https://docs.nanonets.com/docs/async-and-sync-file-processing
 - group: docs
-  title: ''
+  title: Supported File Formats
   type: Documentation
   url: https://docs.nanonets.com/docs/file-formats
 - group: docs
-  title: ''
+  title: Languages Supported
   type: Documentation
   url: https://docs.nanonets.com/docs/language-supported
 - group: design
@@ -426,7 +430,7 @@ common:
   type: PrivacyPolicy
   url: https://legal.nanonets.com/privacy
 - group: docs
-  title: ''
+  title: Data Processing Agreement
   type: Documentation
   url: https://legal.nanonets.com/dpa
 - group: build
@@ -434,71 +438,71 @@ common:
   type: GitHubOrganization
   url: https://github.com/NanoNets
 - group: docs
-  title: ''
+  title: Postman Workspace
   type: Documentation
   url: https://www.postman.com/nanonetsapi/nanonets
 - group: docs
-  title: ''
+  title: Hugging Face — Nanonets Open Models
   type: Documentation
   url: https://huggingface.co/nanonets
 - group: docs
-  title: ''
+  title: IDP Leaderboard
   type: Documentation
   url: https://www.idp-leaderboard.org/
 - group: build
-  title: ''
+  title: docext (on-prem OCR-free extraction)
   type: GitHubRepository
   url: https://github.com/NanoNets/docext
 - group: build
-  title: ''
+  title: docstrange (document conversion)
   type: GitHubRepository
   url: https://github.com/NanoNets/docstrange
 - group: build
-  title: ''
+  title: nanoindex (agentic RAG harness)
   type: GitHubRepository
   url: https://github.com/NanoNets/nanoindex
 - group: build
-  title: ''
+  title: Python client (pip)
   type: SDKs
   url: https://github.com/NanoNets/nanonets-python-client
 - group: build
-  title: ''
+  title: JavaScript / Node.js
   type: SDKs
   url: https://github.com/NanoNets/nanonets-javascript
 - group: build
-  title: ''
+  title: Go
   type: SDKs
   url: https://github.com/NanoNets/nanonets-go
 - group: build
-  title: ''
+  title: OCR Node.js SDK
   type: SDKs
   url: https://github.com/NanoNets/ocr-js-sdk
 - group: build
-  title: ''
+  title: Image Classification Node.js SDK
   type: SDKs
   url: https://github.com/NanoNets/ic-js-sdk
 - group: build
-  title: ''
+  title: Object Detection Python sample
   type: CodeExamples
   url: https://github.com/NanoNets/object-detection-sample-python
 - group: build
-  title: ''
+  title: Object Detection Node.js sample
   type: CodeExamples
   url: https://github.com/NanoNets/object-detection-sample-nodejs
 - group: build
-  title: ''
+  title: Object Detection Go sample
   type: CodeExamples
   url: https://github.com/NanoNets/object-detection-sample-golang
 - group: build
-  title: ''
+  title: Object Detection PHP sample
   type: CodeExamples
   url: https://github.com/NanoNets/object-detection-sample-php
 - group: build
-  title: ''
+  title: OCR Python sample
   type: CodeExamples
   url: https://github.com/NanoNets/nanonets-ocr-sample-python
 - group: build
-  title: ''
+  title: n8n nodes for Nanonets
   type: Tools
   url: https://github.com/NanoNets/n8n-nodes-nanonets
 - group: commercial
@@ -709,7 +713,7 @@ plans:
 - name: Nanonets Price Estimates
   plan_count: 0
   slug: nanonets-price-estimates
-random_paper: 2
+random_paper: 30
 rate_limits:
 - limit_count: 3
   name: Nanonets Rate Limits
@@ -740,14 +744,14 @@ rules:
   slug: nanonets-rules
 score:
   band: strong
-  composite: 55.4
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 19.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -757,7 +761,7 @@ score:
       weight: 0.1
     base: 55.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.39
+    uncapped: 55.72
   coverage:
     artifact_dirs: 34
     catalog_earned: 75.4
@@ -765,7 +769,7 @@ score:
     catalog_gap: 39.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 74.5
     contract_governance: 27.3
@@ -773,7 +777,7 @@ score:
     developer_ergonomics: 68.6
     discoverability: 65.0
     operational_transparency: 19.0
-  previous_composite: 55.7
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     contracts:
@@ -787,9 +791,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -52,11 +56,11 @@ common:
   type: DomainSecurity
   url: security/emailio-domain-security.yml
 - group: company
-  title: ''
+  title: Emailio Website
   type: Website
   url: https://www.emailio.com
 - group: start
-  title: ''
+  title: Request Access
   type: SignUp
   url: https://www.emailio.com
 created: '2026-07-17'
@@ -71,7 +75,7 @@ overview: 'Emailio is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   Emailio''s developer surface includes signup flow and 2 more developer resources.'
-random_paper: 8
+random_paper: 16
 score:
   band: minimal
   composite: 5.1
@@ -109,8 +113,8 @@ score:
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -121,7 +125,7 @@ security:
 - kind: domain-security
   name: Emailio Domain Security
   slug: emailio-domain-security
-  summary_line: TLSv1.2
+  summary_line: TLSv1.3
 slug: emailio
 tags:
 - Company

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The agent-facing commerce surface for the Agilitas store, implementing the Universal Commerce Protocol (dev.ucp.shopping) over the Model Context Protocol. Thirteen tools cover catalog search and looku
@@ -203,7 +207,7 @@ plans:
 - name: Agilitas Sports Plans Pricing
   plan_count: 0
   slug: agilitassports-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Agilitas Sports Rate Limits
@@ -215,18 +219,18 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 25.2
+  composite: 25.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     base: 23.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.22
+    uncapped: 25.32
   coverage:
     artifact_dirs: 24
     catalog_earned: 40.0
@@ -234,7 +238,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -249,7 +253,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 25.4
+  previous_composite: 25.2
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -259,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-21'
+  score: 33.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://services.softsages.com/crm/api/v1/mailzzy
@@ -50,6 +57,11 @@ apis:
   slug: mailzzy-com-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/mailzzy-com/capabilities/mailzzy-com-capability-edges.yml
+  title: Mailzzy Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mailzzy-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/mailzzy-com/plans/mailzzy-com-plans-pricing.yml
   title: ''
@@ -183,12 +195,12 @@ overview: 'Mailzzy is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Mailzzy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mailzzy''s developer surface includes support, getting-started guide, documentation, pricing, engineering blog, and 16 more developer resources.'
+  Mailzzy''s developer surface includes support, getting-started guide, documentation, pricing, engineering blog, and 17 more developer resources.'
 plans:
 - name: Mailzzy Plans Pricing
   plan_count: 3
   slug: mailzzy-com-plans-pricing
-random_paper: 0
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -204,32 +216,34 @@ rules:
   slug: mailzzy-com-rules
 score:
   band: thin
-  composite: 38.5
+  composite: 39.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.4
       weight: 0.15
-    base: 37.13
+    base: 37.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.54
+    uncapped: 39.26
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
-    contract_quality: 26.0
-    developer_ergonomics: 28.6
+    contract_quality: 28.9
+    developer_ergonomics: 27.9
     discoverability: 73.2
     operational_transparency: 23.8
+  previous_composite: 39.1
   provenance:
     conformance: first-party
     contracts:
@@ -243,13 +257,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/mailzzy-com/mailzzy-com-2026-12-08T225825.png
 security:
 - kind: domain-security
   name: Mailzzy Domain Security

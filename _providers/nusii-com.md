@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -146,7 +150,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/nusii-com/capabilities/nusii-com-capability-edges.yml
-  title: ''
+  title: Nusii Business Capability Map
   type: CapabilityMap
   url: capabilities/nusii-com-capability-edges.yml
 - group: agent
@@ -282,7 +286,7 @@ plans:
 - name: Nusii Plans Pricing
   plan_count: 3
   slug: nusii-com-plans-pricing
-random_paper: 20
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -298,14 +302,14 @@ rules:
   slug: nusii-com-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 49.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -315,9 +319,9 @@ score:
       weight: 0.1
     base: 49.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.1
+    uncapped: 49.28
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
@@ -331,7 +335,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 64.3
     operational_transparency: 11.9
-  previous_composite: 48.9
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Anixter (now part of Wesco International) provides B2B eCommerce integration services including EDI (Electronic Data Interchange) for purchase orders, invoices, and shipping notices, punchout catalog '
@@ -58,7 +62,7 @@ common:
   type: FinOps
   url: finops/anixter-international-finops.yml
 - group: other
-  title: ''
+  title: Wesco International
   type: ParentCompany
   url: https://apis.io/providers/wesco-international/
 - group: auth
@@ -71,66 +75,66 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/wescoanixter
 - group: company
-  title: ''
+  title: Anixter Website (now Wesco)
   type: Website
   url: https://www.anixter.com/en_us.html
 - group: company
-  title: ''
+  title: Wesco International Website
   type: Website
   url: https://www.wesco.com/
 - group: docs
-  title: ''
+  title: Digital Integrations
   type: Documentation
   url: https://www.anixter.com/en_us/services-and-solutions/supply-chain-services/ecommerce/integrations.html
 - group: start
-  title: ''
+  title: eCommerce Solutions
   type: Portal
   url: https://www.anixter.com/en_us/services-and-solutions/supply-chain-services/ecommerce.html
 - group: other
-  title: ''
+  title: Wesco Anixter Brand Announcement
   type: Announcement
   url: https://www.wesco.com/us/en/our-company/news-and-insights/press-releases/new-wesco-anixter-brand-underscores-commitment-to-innovation.html
 - group: other
-  title: ''
+  title: Wesco Anixter Merger Completion
   type: Announcement
   url: https://www.anixter.com/en_mx/about-us/news-and-events/news/wesco-international-announces-completion-of-merger-with-anixter-.html
 - group: operate
-  title: ''
+  title: Contact Anixter
   type: Contact
   url: https://www.anixter.com/en_us/about-us/contact.html
 - group: agent
   href: https://artifacts.apis.io/anixter-international/llms/anixter-international-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/anixter-international-llms.txt
 - group: design
   href: https://artifacts.apis.io/anixter-international/conformance/anixter-international-conformance.yml
-  title: ''
+  title: Standards Conformance
   type: Conformance
   url: conformance/anixter-international-conformance.yml
 - group: design
   href: https://artifacts.apis.io/anixter-international/conventions/anixter-international-conventions.yml
-  title: ''
+  title: API Conventions
   type: Conventions
   url: conventions/anixter-international-conventions.yml
 - group: design
   href: https://artifacts.apis.io/anixter-international/lifecycle/anixter-international-lifecycle.yml
-  title: ''
+  title: Lifecycle
   type: Lifecycle
   url: lifecycle/anixter-international-lifecycle.yml
 - group: commercial
   href: https://artifacts.apis.io/anixter-international/plans/anixter-international-plans-pricing.yml
-  title: ''
+  title: Plans and Pricing
   type: Plans
   url: plans/anixter-international-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/anixter-international/rate-limits/anixter-international-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/anixter-international-rate-limits.yml
 - group: build
   href: https://artifacts.apis.io/anixter-international/packages/anixter-international-packages.yml
-  title: ''
+  title: Packages
   type: Packages
   url: packages/anixter-international-packages.yml
 coverage:
@@ -189,25 +193,25 @@ press:
 - date: ''
   title: Anixter International Inc. Announces the Acquisition of Tri-Ed
   url: https://securitytoday.com/articles/2014/08/11/anixter-international-inc-announces-the-acquisition-of-tri-ed.aspx?admgarea=ht.accesscontrol
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Anixter International Rate Limits
   slug: anixter-international-rate-limits
 score:
   band: minimal
-  composite: 10.8
+  composite: 11.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     base: 12.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.8
+    uncapped: 11.1
   coverage:
     artifact_dirs: 17
     catalog_earned: 32.0
@@ -215,7 +219,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -223,7 +227,7 @@ score:
     developer_ergonomics: 18.6
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 10.9
+  previous_composite: 10.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -232,9 +236,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -245,7 +249,7 @@ security:
 - kind: domain-security
   name: Anixter International Domain Security
   slug: anixter-international-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: anixter-international
 tags:
 - B2B Commerce

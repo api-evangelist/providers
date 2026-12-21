@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-12-12'
+  score: 31.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 434
   human_in_the_loop: 18
@@ -302,7 +306,7 @@ common:
   url: https://getstream.io/activity-feeds/docs/javascript
 - group: other
   href: https://artifacts.apis.io/getstream/capabilities/getstream-capability-edges.yml
-  title: ''
+  title: Stream Business Capability Map
   type: CapabilityMap
   url: capabilities/getstream-capability-edges.yml
 - group: agent
@@ -379,43 +383,43 @@ common:
   type: Blog
   url: https://getstream.io/blog/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getstream/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getstream/video-audit-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getstream/stream-ios-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getstream/universal-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getstream/Agents
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getstream/stream-chat-flutter
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getstream/stream-agents-android
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getstream/stream-agents-swift
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getstream/gemini-demo-frontend
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getstream/stream-chat-flutter-ai
 coverage:
@@ -552,7 +556,7 @@ plans:
 - name: Stream Price Estimates
   plan_count: 0
   slug: getstream-price-estimates
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Stream Rate Limits
@@ -584,14 +588,14 @@ rules:
   slug: getstream-rules
 score:
   band: exemplar
-  composite: 73.7
+  composite: 73.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: 9.29
@@ -601,7 +605,7 @@ score:
       weight: 0.1
     base: 61.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.7
+    uncapped: 73.94
   coverage:
     artifact_dirs: 38
     catalog_earned: 83.8
@@ -609,7 +613,7 @@ score:
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 21.7
+  delta: 0.2
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
@@ -623,7 +627,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.0
+  previous_composite: 73.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -639,10 +643,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 100.0

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -255,147 +259,147 @@ common:
   type: PrivacyPolicy
   url: https://www.apimatic.io/privacy
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/apimatic/apimatic-validator-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apimatic/skills
 - group: build
   href: https://artifacts.apis.io/apimatic/packages/apimatic-packages.yml
-  title: ''
+  title: APIMatic first-party packages
   type: Packages
   url: packages/apimatic-packages.yml
 - group: build
   href: https://artifacts.apis.io/apimatic/packages/apimatic-packages.yml
-  title: ''
+  title: APIMatic SDKs
   type: SDKs
   url: packages/apimatic-packages.yml
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (TypeScript)
   type: SDKs
   url: https://www.npmjs.com/package/@apimatic/sdk
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (Java)
   type: SDKs
   url: https://docs.apimatic.io/platform-api/#/java/x-redirect/JTI0aCUyRl9fZ2V0dGluZ19zdGFydGVk
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (.NET)
   type: SDKs
   url: https://docs.apimatic.io/platform-api/#/net-standard-library/x-redirect/JTI0aCUyRl9fZ2V0dGluZ19zdGFydGVk
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (PHP)
   type: SDKs
   url: https://docs.apimatic.io/platform-api/#/php/x-redirect/JTI0aCUyRl9fZ2V0dGluZ19zdGFydGVk
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (Python)
   type: SDKs
   url: https://docs.apimatic.io/platform-api/#/python/x-redirect/JTI0aCUyRl9fZ2V0dGluZ19zdGFydGVk
 - group: build
-  title: ''
+  title: APIMatic Platform API SDK (Ruby)
   type: SDKs
   url: https://docs.apimatic.io/platform-api/#/ruby/x-redirect/JTI0aCUyRl9fZ2V0dGluZ19zdGFydGVk
 - group: agent
   href: https://artifacts.apis.io/apimatic/well-known/apimatic-well-known.yml
-  title: ''
+  title: APIMatic .well-known discovery probe
   type: WellKnown
   url: well-known/apimatic-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/apimatic/mcp/apimatic-mcp.yml
-  title: ''
+  title: APIMatic MCP servers (hosted Integration Agent + local validator)
   type: MCPServer
   url: mcp/apimatic-mcp.yml
 - group: build
   href: https://artifacts.apis.io/apimatic/mcp/apimatic-tool-crosswalk.yml
-  title: ''
+  title: APIMatic MCP tool crosswalk
   type: ToolCrosswalk
   url: mcp/apimatic-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/apimatic/llms/apimatic-llms.txt
-  title: ''
+  title: APIMatic llms.txt
   type: LLMsTxt
   url: llms/apimatic-llms.txt
 - group: design
   href: https://artifacts.apis.io/apimatic/conformance/apimatic-conformance.yml
-  title: ''
+  title: APIMatic standards conformance
   type: Conformance
   url: conformance/apimatic-conformance.yml
 - group: design
   href: https://artifacts.apis.io/apimatic/errors/apimatic-problem-types.yml
-  title: ''
+  title: APIMatic problem types (RFC 9457)
   type: ErrorCatalog
   url: errors/apimatic-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/apimatic/lifecycle/apimatic-lifecycle.yml
-  title: ''
+  title: APIMatic lifecycle
   type: Lifecycle
   url: lifecycle/apimatic-lifecycle.yml
 - group: operate
-  title: ''
+  title: Web Dashboard retirement notice
   type: Deprecation
   url: https://docs.apimatic.io/web-dashboard-retired/
 - group: auth
   href: https://artifacts.apis.io/apimatic/scopes/apimatic-scopes.yml
-  title: ''
+  title: APIMatic OAuth scopes (MCP resource server)
   type: OAuthScopes
   url: scopes/apimatic-scopes.yml
 - group: auth
   href: https://artifacts.apis.io/apimatic/authentication/apimatic-authentication.yml
-  title: ''
+  title: APIMatic authentication profile
   type: Authentication
   url: authentication/apimatic-authentication.yml
 - group: design
   href: https://artifacts.apis.io/apimatic/conventions/apimatic-conventions.yml
-  title: ''
+  title: APIMatic API conventions
   type: Conventions
   url: conventions/apimatic-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/apimatic/changelog/apimatic-changelog.yml
-  title: ''
+  title: APIMatic changelog (structured)
   type: ChangeLog
   url: changelog/apimatic-changelog.yml
 - group: build
   href: https://artifacts.apis.io/apimatic/cli/apimatic-cli.yml
-  title: ''
+  title: APIMatic CLI command surface
   type: CLI
   url: cli/apimatic-cli.yml
 - group: design
   href: https://artifacts.apis.io/apimatic/components/apimatic-components.yml
-  title: ''
+  title: APIMatic embeddable components
   type: Components
   url: components/apimatic-components.yml
 - group: start
   href: https://artifacts.apis.io/apimatic/sandbox/apimatic-sandbox.yml
-  title: ''
+  title: APIMatic sandbox, console and free tools
   type: Sandbox
   url: sandbox/apimatic-sandbox.yml
 - group: commercial
   href: https://artifacts.apis.io/apimatic/plans/apimatic-plans-pricing.yml
-  title: ''
+  title: APIMatic plans and pricing
   type: Plans
   url: plans/apimatic-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/apimatic/rate-limits/apimatic-rate-limits.yml
-  title: ''
+  title: APIMatic published limits
   type: RateLimits
   url: rate-limits/apimatic-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/apimatic/finops/apimatic-finops.yml
-  title: ''
+  title: APIMatic FinOps framework
   type: FinOps
   url: finops/apimatic-finops.yml
 - group: agent
   href: https://artifacts.apis.io/apimatic/skills/_index.yml
-  title: ''
+  title: APIMatic Agent Skills (provider-authored)
   type: AgentSkill
   url: skills/_index.yml
 - group: start
-  title: ''
+  title: APIMatic developer documentation
   type: DeveloperPortal
   url: https://docs.apimatic.io/
 - group: docs
-  title: ''
+  title: APIMatic Platform API reference
   type: APIReference
   url: https://docs.apimatic.io/platform-api/
 - group: commercial
@@ -424,15 +428,15 @@ common:
   type: AIPreferences
   url: ai-preferences/apimatic-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apimatic/plugin-marketplace
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apimatic/context-plugins-installer
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apimatic/areach-plugin
 created: '2025-01-08'
@@ -546,14 +550,14 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 64.3
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -563,7 +567,7 @@ score:
       weight: 0.1
     base: 63.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.31
+    uncapped: 64.42
   coverage:
     artifact_dirs: 46
     catalog_earned: 92.0
@@ -571,7 +575,7 @@ score:
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 33.3
@@ -595,9 +599,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

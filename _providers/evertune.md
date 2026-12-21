@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -71,6 +75,14 @@ common:
 - group: docs
   title: ''
   type: Documentation
+  url: https://docs.evertune.ai/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.evertune.ai/
+- group: start
+  title: ''
+  type: DeveloperPortal
   url: https://docs.evertune.ai/
 - group: operate
   title: ''
@@ -200,12 +212,12 @@ network: true
 overview: 'Evertune is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Generative Engine Optimization, AI Search, Brand Monitoring, and Marketing Intelligence.
 
 
-  Evertune''s developer surface includes getting-started guide, documentation, pricing, engineering blog, signup flow, YouTube channel, authentication, and 20 more developer resources.'
+  Evertune''s developer surface includes getting-started guide, documentation, API reference, pricing, engineering blog, signup flow, YouTube channel, and 22 more developer resources.'
 plans:
 - name: Evertune Plans Pricing
-  plan_count: 2
+  plan_count: 3
   slug: evertune-plans-pricing
-random_paper: 10
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Evertune Rate Limits
@@ -217,34 +229,34 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials/implicit
 score:
   band: thin
-  composite: 31.6
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.95
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 28.1
       weight: 0.15
-    base: 29.87
+    base: 34.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.56
+    uncapped: 36.78
   coverage:
     artifact_dirs: 22
-    catalog_earned: 35.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 80.0
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 5.2
   facets:
-    access_clarity: 68.1
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 39.5
+    developer_ergonomics: 55.8
     discoverability: 55.4
     operational_transparency: 4.8
-  previous_composite: 29.4
+  previous_composite: 31.6
   provenance:
     conformance: first-party
     mcp: unknown
@@ -253,10 +265,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

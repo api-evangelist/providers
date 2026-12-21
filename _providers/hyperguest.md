@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: HyperGuest's unified connectivity API for travel demand partners and accommodation providers to exchange real-time availability, rates, and bookings directly with hotels. Access is partner-provisioned
@@ -75,6 +79,10 @@ common:
   title: ''
   type: Blog
   url: https://www.hyperguest.com/industry-blog
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.hyperguest.com/integrations
 - group: commercial
   title: ''
   type: TermsOfService
@@ -152,22 +160,22 @@ network: true
 overview: 'Hyperguest is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hospitality, Hotels, Travel, and Distribution.
 
 
-  Hyperguest''s developer surface includes signup flow, support, engineering blog, and 17 more developer resources.'
-random_paper: 12
+  Hyperguest''s developer surface includes signup flow, support, engineering blog, and 18 more developer resources.'
+random_paper: 24
 score:
   band: emerging
   composite: 24.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.16
+      contribution: 2.21
       facet: regulatory
       mean: 19.5
-      score: 33.9
+      score: 34.2
       weight: 0.15
     base: 21.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.08
+    uncapped: 24.12
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -197,9 +205,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -210,7 +218,7 @@ security:
 - kind: domain-security
   name: Hyperguest Domain Security
   slug: hyperguest-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Hyperguest Vulnerability Disclosure
   slug: hyperguest-vulnerability-disclosure

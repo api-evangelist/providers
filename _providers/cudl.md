@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -118,8 +122,8 @@ coverage:
   evidence:
   - status: 200
     url: https://dealer.cudl.com
-  reason: js-rendered-docs
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-11-16'
 description: CUDL (Credit Union Direct Lending) is a technology platform that connects credit unions with automobile dealers to streamline auto financing. Operating under the Origence brand, CUDL provides a real‑time lending network, digital contract automation, and loan decisioning tools that serve over 1,100 credit unions and 20,000 dealerships across the United States. The platform offers integrated solutions for credit unions and dealers, including credit applications, lender network access, digital contracting, and AI‑driven underwriting, aiming to accelerate loan processing and improve dealer‑lender relationships.
 image: https://origence.com/wp-content/uploads/2025/11/cudl-home-hero-scaled.jpg
@@ -132,21 +136,21 @@ overview: 'CUDL is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
 
   CUDL''s developer surface includes support, engineering blog, getting-started guide, documentation, and 11 more developer resources.'
-random_paper: 4
+random_paper: 24
 score:
   band: emerging
-  composite: 15.3
+  composite: 15.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.41
+      contribution: -0.94
       facet: regulatory
       mean: 20.4
-      score: 11.0
+      score: 14.1
       weight: 0.15
     base: 16.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.32
+    uncapped: 15.78
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -154,7 +158,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.5
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -168,7 +172,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.5
+  previous_composite: 15.3
   provenance:
     mcp: unknown
   regulatory:
@@ -176,9 +180,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

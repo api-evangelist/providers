@@ -4,6 +4,6 @@ layout: provider
 name: internet-of-things
 nav: Providers
 network: true
-random_paper: 9
+random_paper: 29
 slug: internet-of-things
 ---

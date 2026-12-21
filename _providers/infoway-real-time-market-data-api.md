@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: wss://data.infoway.io/ws
@@ -63,16 +67,61 @@ apis:
   baseurl_source: declared
   description: The Common API from Infoway Real-time Market Data API — 7 operation(s) for common.
   name: Infoway Real-time Market Data API Common API
+  phrasing_intents:
+  - id: get_commonbatch_kline{klineType}{klineNum}{codes}
+    intent: Get k-line bars for several symbols
+    question: Can I get 5-minute bars for a list of stocks in one request?
+  - id: get_commonbatch_depth{codes}
+    intent: Get depth for several symbols
+    question: Can I get order book depth for a list of stocks in one call?
+  - id: get_commonbatch_trade{codes}
+    intent: Get trades for several symbols
+    question: Can I get recent trades for a list of symbols at once?
+  - id: get_commonbasicmarketstrading_days
+    intent: Get trading days for a market
+    question: Which days were trading days for a given market?
+  - id: get_symbolsinfo
+    intent: Get basic info for symbols
+    question: Can I get the basic info for a list of stocks in one request?
+  - id: get_commonbasicsymbols
+    intent: List symbols of a type
+    question: Which stocks or futures are available on a market?
+  - id: get_commonbaiscmarkets
+    intent: List supported markets
+    question: Which markets does the data feed support?
+  phrasing_ops: 7
   slug: infoway-real-time-market-data-api-common-api
 - baseURL: https://data.infoway.io
   baseurl_source: declared
   description: The Crypto API from Infoway Real-time Market Data API — 3 operation(s) for crypto.
   name: Infoway Real-time Market Data API Crypto API
+  phrasing_intents:
+  - id: get_cryptobatch_kline{klineType}{klineNum}{codes}
+    intent: Get klines for several crypto pairs
+    question: Can I get 1-minute candles for BTC and ETH?
+  - id: get_cryptobatch_depth{codes}
+    intent: Get order book depths for several crypto pairs
+    question: Can I get the best bid and ask for several crypto pairs at once?
+  - id: get_cryptobatch_trade{codes}
+    intent: Get recent trades for several crypto pairs
+    question: Can I get the latest trades for several crypto pairs in one request?
+  phrasing_ops: 3
   slug: infoway-real-time-market-data-api-crypto-api
 - baseURL: https://data.infoway.io
   baseurl_source: declared
   description: The Stock API from Infoway Real-time Market Data API — 3 operation(s) for stock.
   name: Infoway Real-time Market Data API Stock API
+  phrasing_intents:
+  - id: get_stockbatch_kline{klineType}{klineNum}{codes}
+    intent: Get k-line bars for several stocks
+    question: Can I get 1-minute bars for a batch of stocks?
+  - id: get_stockbatch_depth{codes}
+    intent: Get order book depth for several stocks
+    question: Can I see the buy and sell depth for a list of stocks at once?
+  - id: get_stockbatch_trade{codes}
+    intent: Get trade ticks for several stocks
+    question: Can I get the latest trade ticks for a batch of stocks?
+  phrasing_ops: 3
   slug: infoway-real-time-market-data-api-stock-api
 artifact_total: 19
 asyncapis:
@@ -283,7 +332,7 @@ plans:
 - name: Infoway Real-time Market Data API Price Estimates
   plan_count: 0
   slug: infoway-real-time-market-data-api-price-estimates
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Infoway Real-time Market Data API Rate Limits
@@ -303,18 +352,18 @@ rules:
   slug: infoway-real-time-market-data-api-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.51
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 24.0
       weight: 0.15
     base: 57.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.36
+    uncapped: 58.5
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -322,7 +371,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -330,7 +379,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 57.8
+  previous_composite: 58.4
   provenance:
     conformance: derived
     contracts:
@@ -345,9 +394,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

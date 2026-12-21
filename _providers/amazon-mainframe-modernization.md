@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -168,7 +172,7 @@ apis:
     question: Where can I restart a failed batch job step by step?
   phrasing_ops: 4
   slug: amazon-mainframe-modernization-operations-api
-artifact_total: 547
+artifact_total: 552
 collections:
 - collection_type: postman
   name: AWSMainframeModernization Applications API
@@ -403,6 +407,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-mainframe-modernization-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-mainframe-modernization/terms/amazon-mainframe-modernization-terms-of-service.yml
   title: ''
@@ -950,6 +958,17 @@ finops:
   slug: amazon-mainframe-modernization-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-mainframe-modernization.png
+integrations:
+- description: Use Micro Focus Enterprise Server as the runtime engine for replatformed applications.
+  name: Micro Focus Runtime
+- description: Use Blue Age as the runtime engine for refactored applications.
+  name: Blue Age Runtime
+- description: Store application artifacts and data sets in Elastic File System.
+  name: Amazon EFS
+- description: Monitor application and batch job metrics through CloudWatch.
+  name: AWS CloudWatch
+- description: Deploy environments within a Virtual Private Cloud for network isolation.
+  name: AWS VPC
 json_schemas:
 - name: AccessDeniedException
   property_count: 0
@@ -1994,7 +2013,7 @@ overview: 'Amazon Mainframe Modernization is listed with 6 APIs on the [APIs.io]
   The Amazon Mainframe Modernization catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Mainframe Modernization''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 41 more developer resources.'
+  Amazon Mainframe Modernization''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 42 more developer resources.'
 plans:
 - name: Amazon Mainframe Modernization Plans Pricing
   plan_count: 21
@@ -2042,14 +2061,14 @@ rules:
   slug: amazon-mainframe-modernization-spectral-rules
 score:
   band: exemplar
-  composite: 73.1
+  composite: 73.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2059,7 +2078,7 @@ score:
       weight: 0.1
     base: 70.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.07
+    uncapped: 73.28
   coverage:
     artifact_dirs: 44
     catalog_earned: 87.0
@@ -2067,7 +2086,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -2080,7 +2099,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.7
+  previous_composite: 73.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2095,9 +2114,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

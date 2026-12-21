@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -926,7 +930,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/liveramp/capabilities/liveramp-capability-edges.yml
-  title: ''
+  title: LiveRamp Business Capability Map
   type: CapabilityMap
   url: capabilities/liveramp-capability-edges.yml
 - group: other
@@ -1189,7 +1193,7 @@ common:
   type: DataLicense
   url: data-license/liveramp-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/liveramp/logscale-mcp
 created: '2026-03-16'
@@ -1251,14 +1255,14 @@ scopes:
   summary_line: 1 scope · clientCredentials/password
 score:
   band: exemplar
-  composite: 73.6
+  composite: 73.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.29
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 43.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1266,9 +1270,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 67.54
+    base: 67.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.55
+    uncapped: 73.37
   coverage:
     artifact_dirs: 41
     catalog_earned: 66.5
@@ -1280,7 +1284,7 @@ score:
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 57.1
+    contract_quality: 57.2
     developer_ergonomics: 63.4
     discoverability: 78.3
     operational_transparency: 78.6
@@ -1295,7 +1299,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 73.8
+  previous_composite: 73.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1311,9 +1315,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 43.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1327,7 +1331,7 @@ security:
 - kind: domain-security
   name: LiveRamp Domain Security
   slug: liveramp-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: LiveRamp Vulnerability Disclosure
   slug: liveramp-vulnerability-disclosure

@@ -1,16 +1,19 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -30,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-12-12'
+  score: 48.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -129,6 +136,11 @@ collections:
   name: Tavily Web API
   slug: open-tavily
 common:
+- group: agent
+  href: https://artifacts.apis.io/tavily/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/tavily/rules/tavily-rules.yml
   title: ''
@@ -206,7 +218,7 @@ common:
   url: https://docs.tavily.com/changelog
 - group: other
   href: https://artifacts.apis.io/tavily/capabilities/tavily-capability-edges.yml
-  title: ''
+  title: Tavily Business Capability Map
   type: CapabilityMap
   url: capabilities/tavily-capability-edges.yml
 - group: commercial
@@ -226,7 +238,7 @@ common:
   url: finops/tavily-finops.yml
 - group: other
   href: https://artifacts.apis.io/tavily/a2a/tavily-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/tavily-a2a.yml
 - group: agent
@@ -332,15 +344,15 @@ common:
   type: DataLicense
   url: data-license/tavily-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tavily-ai/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tavily-ai/tavily-hermes-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tavily-ai/nemo-helix-tavily
 created: '2026-05-23'
@@ -369,7 +381,7 @@ overview: 'Tavily publishes 1 API contract, indexed on the [APIs.io](https://api
   The Tavily catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tavily''s developer surface includes sandbox, getting-started guide, API reference, authentication, documentation, engineering blog, pricing, and 40 more developer resources.'
+  Tavily''s developer surface includes sandbox, getting-started guide, API reference, authentication, documentation, engineering blog, pricing, and 41 more developer resources.'
 plans:
 - name: Tavily Plans Pricing
   plan_count: 4
@@ -377,7 +389,7 @@ plans:
 - name: Tavily Price Estimates
   plan_count: 0
   slug: tavily-price-estimates
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Tavily Rate Limits
@@ -397,14 +409,14 @@ rules:
   slug: tavily-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 57.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.31
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 23.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -414,15 +426,15 @@ score:
       weight: 0.1
     base: 57.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.56
+    uncapped: 57.86
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.9
+  delta: 0.3
   facets:
     access_clarity: 93.6
     contract_governance: 22.0
@@ -430,7 +442,7 @@ score:
     developer_ergonomics: 57.4
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 49.7
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -440,15 +452,16 @@ score:
       marker_coverage: 0.0
       total: 5
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

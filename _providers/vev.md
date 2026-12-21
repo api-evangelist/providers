@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Vev REST API (api.vev.design) for API-key introspection and platform integration, authenticated with an x-vev-key header. Complemented by a publish webhook and a React component SDK/CLI toolchain.
@@ -156,6 +160,10 @@ common:
   title: ''
   type: Blog
   url: https://www.vev.design/blog/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.vev.design/features/integrations/
 - group: commercial
   title: ''
   type: Pricing
@@ -222,26 +230,26 @@ overview: 'Vev is listed with 1 API on the [APIs.io](https://apis.io/) network. 
   The Vev catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Vev''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, support, engineering blog, and 25 more developer resources.'
+  Vev''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, support, engineering blog, and 26 more developer resources.'
 plans:
 - name: Vev Plans Pricing
   plan_count: 4
   slug: vev-plans-pricing
-random_paper: 1
+random_paper: 17
 score:
   band: developing
-  composite: 47.2
+  composite: 47.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 2.01
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 28.5
       weight: 0.15
     base: 45.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.17
+    uncapped: 47.62
   coverage:
     artifact_dirs: 22
     catalog_earned: 49.0
@@ -249,7 +257,7 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.4
   facets:
     access_clarity: 66.0
     contract_governance: 0.0
@@ -257,16 +265,16 @@ score:
     developer_ergonomics: 53.5
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 47.0
+  previous_composite: 47.2
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

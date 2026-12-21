@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 72.0
-  scored_at: '2026-12-12'
+  score: 72.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 288
   human_in_the_loop: 16
@@ -58,6 +62,9 @@ agentic_access:
   summary_line: 453 operations · 288 acting · 16 human-in-the-loop
 api_count: 9
 apis:
+- description: The Clerk REST Backend API for server-to-server integration.
+  name: Clerk Backend API
+  slug: clerk-com-backend-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
   description: The Account Portal API from Clerk — 1 operation(s) for account portal.
@@ -1764,7 +1771,7 @@ apis:
 - description: Webhook events delivered via Svix for user, session, organization, email, SMS, and role lifecycle changes. Customers configure endpoints in the dashboard and verify signatures with the Svix libraries.
   name: Clerk Webhooks (Svix)
   slug: webhooks
-artifact_total: 362
+artifact_total: 363
 collections:
 - collection_type: postman
   name: Clerk Backend Account Portal API
@@ -2355,7 +2362,7 @@ common:
   url: vendor-facets/clerk-com-vendor-facets.yml
 - group: other
   href: https://artifacts.apis.io/clerk-com/capabilities/clerk-com-capability-edges.yml
-  title: ''
+  title: Clerk Business Capability Map
   type: CapabilityMap
   url: capabilities/clerk-com-capability-edges.yml
 - group: build
@@ -2443,67 +2450,79 @@ common:
   type: OpenAPIRepository
   url: https://github.com/clerk/openapi-specs
 - group: build
-  title: ''
+  title: Next.js / React / Astro / Remix / Vue / Nuxt JavaScript Monorepo
   type: SDKs
   url: https://github.com/clerk/javascript
 - group: build
-  title: ''
+  title: Clerk Go SDK
   type: SDKs
   url: https://github.com/clerk/clerk-sdk-go
 - group: build
-  title: ''
+  title: Clerk Python SDK
   type: SDKs
   url: https://github.com/clerk/clerk-sdk-python
 - group: build
-  title: ''
+  title: Clerk Ruby SDK
   type: SDKs
   url: https://github.com/clerk/clerk-sdk-ruby
 - group: build
-  title: ''
+  title: Clerk Java SDK
   type: SDKs
   url: https://github.com/clerk/clerk-sdk-java
 - group: build
-  title: ''
+  title: Clerk PHP SDK
   type: SDKs
   url: https://github.com/clerk/clerk-sdk-php
 - group: build
-  title: ''
+  title: Clerk C# / .NET SDK
   type: SDKs
   url: https://github.com/clerk/clerk-sdk-csharp
 - group: build
-  title: ''
+  title: Clerk iOS SDK
   type: SDKs
   url: https://github.com/clerk/clerk-ios
 - group: build
-  title: ''
+  title: Clerk Android SDK
   type: SDKs
   url: https://github.com/clerk/clerk-android
 - group: build
-  title: ''
+  title: Clerk Flutter SDK
   type: SDKs
   url: https://github.com/clerk/clerk-sdk-flutter
 - group: build
-  title: ''
+  title: Clerk CLI
   type: CLI
   url: https://github.com/clerk/cli
 - group: build
-  title: ''
+  title: Clerk Protect CLI (Early Access)
   type: CLI
   url: https://github.com/clerk/protect-cli
 - group: build
-  title: ''
+  title: Supabase
+  type: Integrations
+  url: https://clerk.com/docs/integrations/databases/supabase
+- group: build
+  title: Convex
+  type: Integrations
+  url: https://clerk.com/docs/integrations/databases/convex
+- group: build
+  title: Vercel
+  type: Integrations
+  url: https://vercel.com/integrations/clerk
+- group: build
+  title: Clerk Agent Toolkit
   type: Tools
   url: https://github.com/clerk/agent-toolkit-example
 - group: build
-  title: ''
+  title: AgentPass
   type: Tools
   url: https://github.com/clerk/agentpass
 - group: build
-  title: ''
+  title: MCP Tools
   type: Tools
   url: https://github.com/clerk/mcp-tools
 - group: build
-  title: ''
+  title: Migration Tool
   type: Tools
   url: https://github.com/clerk/migration-tool
 - group: commercial
@@ -3018,13 +3037,13 @@ modified: '2026-09-16'
 name: Clerk
 nav: Providers
 network: true
-overview: 'Clerk publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 97 APIs, including Account Portal API, Active Sessions API, Actor Tokens API, and 94 more. Tagged areas include Authentication, Authorization, B2B SaaS, CIAM, and Identity and Access Management.
+overview: 'Clerk publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 98 APIs, including Account Portal API, Active Sessions API, Actor Tokens API, and 95 more. Tagged areas include Authentication, Authorization, B2B SaaS, CIAM, and Identity and Access Management.
 
 
   The Clerk catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Clerk''s developer surface includes CLI, changelog, getting-started guide, authentication, documentation, signup flow, pricing, and 93 more developer resources.'
+  Clerk''s developer surface includes CLI, changelog, getting-started guide, authentication, documentation, signup flow, pricing, and 96 more developer resources.'
 plans:
 - name: Clerk Plans Pricing
   plan_count: 3
@@ -3032,7 +3051,7 @@ plans:
 - name: Clerk Price Estimates
   plan_count: 0
   slug: clerk-com-price-estimates
-random_paper: 25
+random_paper: 13
 rate_limits:
 - limit_count: 14
   name: Clerk Rate Limits
@@ -3075,24 +3094,24 @@ rules:
   slug: clerk-rules
 score:
   band: exemplar
-  composite: 84.7
+  composite: 82.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 79.58
+    base: 79.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 84.68
+    uncapped: 82.03
   coverage:
     artifact_dirs: 52
     catalog_earned: 93.0
@@ -3100,11 +3119,11 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.1
+  delta: -2.7
   facets:
     access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 80.7
+    contract_quality: 81.0
     developer_ergonomics: 79.5
     discoverability: 90.0
     operational_transparency: 76.2
@@ -3114,7 +3133,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 73.6
+  previous_composite: 84.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3134,13 +3153,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/clerk-com/clerk-com-2026-06-20T174512.png
 security:
 - kind: authentication

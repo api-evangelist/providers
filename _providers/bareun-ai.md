@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-12-12'
+  score: 38.6
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for Bareun AI spell‑checking and grammar‑checking service. Documentation at https://bareun.ai/docs. No public machine‑readable contract found.
@@ -57,7 +61,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/bareun-ai/capabilities/bareun-ai-capability-edges.yml
-  title: ''
+  title: Bareun AI Business Capability Map
   type: CapabilityMap
   url: capabilities/bareun-ai-capability-edges.yml
 - group: design
@@ -190,7 +194,7 @@ overview: 'Bareun AI is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Bareun AI''s developer surface includes support, documentation, FAQ, and 15 more developer resources.'
-random_paper: 16
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -210,14 +214,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -0.16
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 14.0
       weight: 0.15
     base: 21.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.67
+    uncapped: 21.73
   coverage:
     artifact_dirs: 18
     catalog_earned: 57.8
@@ -253,9 +257,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -265,7 +269,7 @@ security:
 - kind: domain-security
   name: Bareun AI Domain Security
   slug: bareun-ai-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: bareun-ai
 tags:
 - Korean

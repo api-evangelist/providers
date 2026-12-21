@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
-    pagination_ratio: partial
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-21'
+  score: 26.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 349
   human_in_the_loop: 1
@@ -449,7 +456,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/magnite/capabilities/magnite-capability-edges.yml
-  title: ''
+  title: Magnite Business Capability Map
   type: CapabilityMap
   url: capabilities/magnite-capability-edges.yml
 - group: agent
@@ -581,12 +588,12 @@ common:
   url: https://en.wikipedia.org/wiki/Magnite_Inc
 - group: docs
   href: https://artifacts.apis.io/magnite/openapi/_original/magnite-springserve-v1-openapi.yml
-  title: ''
+  title: SpringServe UI API v1
   type: OpenAPI
   url: openapi/_original/magnite-springserve-v1-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/magnite/openapi/_original/magnite-springserve-v0-openapi.yml
-  title: ''
+  title: SpringServe UI API v0
   type: OpenAPI
   url: openapi/_original/magnite-springserve-v0-openapi.yml
 - group: other
@@ -606,7 +613,7 @@ common:
   url: packages/magnite-packages.yml
 - group: build
   href: https://artifacts.apis.io/magnite/packages/magnite-packages.yml
-  title: ''
+  title: 'First-party SDKs: springserve (PyPI), com.magnite.sdk:ads-sdk (Maven), MagniteSDK (CocoaPods)'
   type: SDKs
   url: packages/magnite-packages.yml
 - group: design
@@ -635,7 +642,7 @@ common:
   type: Conformance
   url: conformance/magnite-conformance.yml
 - group: auth
-  title: ''
+  title: SOC 2 Type I, JICDAQ, GDPR/CCPA, IAB TCF 2.0
   type: Compliance
   url: https://www.magnite.com/trust-center/
 - group: auth
@@ -655,12 +662,12 @@ common:
   url: plans/magnite-plans-pricing.yml
 - group: agent
   href: https://artifacts.apis.io/magnite/mcp/magnite-mcp.yml
-  title: ''
+  title: 'Candidate tool set DERIVED from the SpringServe OpenAPI. Magnite ships no MCP server (mode: none), so no canonical MCPServer pointer is emitted — the pointer would assert an agent surface that does not exist.'
   type: MCPCandidate
   url: mcp/magnite-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/magnite/skills/_index.yml
-  title: ''
+  title: 5 packaged Agent Skills for the SpringServe UI API
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -670,11 +677,11 @@ common:
   url: llms/magnite-llms.txt
 - group: agent
   href: https://artifacts.apis.io/magnite/well-known/magnite-well-known.yml
-  title: ''
+  title: 'Probe record: every /.well-known/ path missed. NOT a WellKnown pointer.'
   type: WellKnownProbe
   url: well-known/magnite-well-known.yml
 - group: docs
-  title: ''
+  title: SpringServe UI API Swagger UI (v0 + v1)
   type: APIReference
   url: https://api.springserve.com/api-docs
 - group: start
@@ -690,11 +697,11 @@ common:
   type: Support
   url: https://www.magnite.com/contact-us/
 - group: commercial
-  title: ''
+  title: No published pricing; enterprise contract only (plan_count 0)
   type: Pricing
   url: https://www.magnite.com/contact-us/
 - group: start
-  title: ''
+  title: No self-serve sign-up; platform access is contracted
   type: SignUp
   url: https://www.magnite.com/contact-us/
 - group: start
@@ -710,15 +717,15 @@ common:
   type: TermsOfService
   url: https://www.magnite.com/legal/purchase-requisition-terms-and-conditions/
 - group: build
-  title: ''
+  title: Magnite Inc. (verified organization; 0 public repositories)
   type: GitHubOrganization
   url: https://github.com/magniteinc
 - group: build
-  title: ''
+  title: SpringServe (springserve-python lives here)
   type: GitHubOrganization
   url: https://github.com/SpringServe
 - group: build
-  title: ''
+  title: Legacy Rubicon Project organization; Prebid work
   type: GitHubOrganization
   url: https://github.com/rubicon-project
 - group: commercial
@@ -753,7 +760,7 @@ modified: '2026-09-16'
 name: Magnite
 nav: Providers
 network: true
-overview: 'Magnite publishes 78 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Partner Segments API, Accounts API, Advertiser Domain Lists API, and 75 more. Tagged areas include Advertising, Programmatic Advertising, Sell-Side Platform, Supply Side Platform, and Connected TV.
+overview: 'Magnite publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Account Partner Segments API, Accounts API, Advertiser Domain Lists API, and 75 more. Tagged areas include Advertising, Programmatic Advertising, Sell-Side Platform, Supply Side Platform, and Connected TV.
 
 
   The Magnite catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -764,7 +771,7 @@ plans:
 - name: Magnite Plans Pricing
   plan_count: 0
   slug: magnite-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Magnite Rate Limits
@@ -784,14 +791,14 @@ rules:
   slug: magnite-rules
 score:
   band: developing
-  composite: 53.0
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -799,22 +806,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.41
+    base: 50.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.97
+    uncapped: 50.87
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 61.7
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 49.2
-    developer_ergonomics: 66.1
+    contract_quality: 55.8
+    developer_ergonomics: 55.2
     discoverability: 80.4
     operational_transparency: 33.3
   jurisdiction:
@@ -824,7 +831,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 53.0
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -846,9 +853,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 5
@@ -54,19 +58,6 @@ agentic_access:
   summary_line: 256 operations · 131 acting · 5 human-in-the-loop
 api_count: 26
 apis:
-- baseURL: https://automate.chef.io/api/v0
-  baseurl_source: declared
-  description: The ApplicationsService API from Chef Software — 2 operation(s) for applicationsservice.
-  name: Chef Software ApplicationsService API
-  phrasing_intents:
-  - id: ApplicationsService_GetServicesUsageCount
-    intent: Get the count of services using telemetry
-    question: How many services have telemetry enabled?
-  - id: ApplicationsService_UpdateTelemetryReported
-    intent: Record when telemetry was last reported
-    question: How do I tell the applications service when telemetry was last reported?
-  phrasing_ops: 2
-  slug: chef-software-applicationsservice-api
 - baseURL: https://automate.chef.io/api/v0
   baseurl_source: declared
   description: The Authorization API from Chef Software — 2 operation(s) for authorization.
@@ -127,56 +118,6 @@ apis:
     question: Which version of the Chef ingester is running?
   phrasing_ops: 6
   slug: chef-software-chefingester-api
-- baseURL: https://automate.chef.io/api/v0
-  baseurl_source: declared
-  description: The Comp_Assets API from Chef Software — 4 operation(s) for comp_assets.
-  name: Chef Software Comp_Assets API
-  phrasing_intents:
-  - id: ReportingService_SetAssetConfig
-    intent: Set the unreachable assets policy
-    question: How do I set how many days an asset is unreachable before it counts as missing?
-  - id: ReportingService_GetAssetConfig
-    intent: Get the unreachable assets policy
-    question: What unreachable asset policy is currently set?
-  - id: ReportingService_AssetCount
-    intent: Count unreachable assets
-    question: How many assets are unreachable right now?
-  - id: ReportingService_ListAsset
-    intent: List unreachable assets
-    question: Which assets are unreachable?
-  phrasing_ops: 4
-  slug: chef-software-comp-assets-api
-- baseURL: https://automate.chef.io/api/v0
-  baseurl_source: declared
-  description: The ConfigMgmt API from Chef Software — 23 operation(s) for configmgmt.
-  name: Chef Software ConfigMgmt API
-  phrasing_intents:
-  - id: ConfigMgmt_CreateRollout
-    intent: Start a rollout of a policy revision
-    question: How do I kick off a rollout of a new policy revision to a policy group?
-  - id: ConfigMgmt_GetRolloutForChefRun
-    intent: Find the rollout a Chef run belongs to
-    question: Which rollout did a particular Chef run come from?
-  - id: ConfigMgmt_GetRollouts
-    intent: List rollout records
-    question: What rollout records exist in my Chef Automate setup?
-  - id: ConfigMgmt_ListNodeSegmentsWithRolloutProgress
-    intent: Show rollout progress per node segment
-    question: How far along are each of my node segments in a rollout?
-  - id: ConfigMgmt_GetRolloutById
-    intent: Get a rollout by ID
-    question: Can I fetch one rollout record by its ID?
-  - id: ConfigMgmt_CreateRolloutTest
-    intent: Test connectivity for rollout creation
-    question: Is my client able to create rollouts, and can I test that without pushing a real rollout?
-  - id: ConfigMgmt_GetErrors
-    intent: List common node run errors
-    question: What are the most common errors from recent Chef Infra Client runs?
-  - id: ConfigMgmt_GetNodeMetadataCounts
-    intent: Count node values for a field
-    question: How many nodes run each platform or status?
-  phrasing_ops: 23
-  slug: chef-software-configmgmt-api
 - baseURL: https://automate.chef.io/api/v0
   baseurl_source: declared
   description: The DatafeedService API from Chef Software — 6 operation(s) for datafeedservice.
@@ -241,25 +182,6 @@ apis:
   slug: chef-software-datalifecycle-api
 - baseURL: https://automate.chef.io/api/v0
   baseurl_source: declared
-  description: The EventFeedService API from Chef Software — 4 operation(s) for eventfeedservice.
-  name: Chef Software EventFeedService API
-  phrasing_intents:
-  - id: EventFeedService_GetEventTaskCounts
-    intent: Count update, create and delete actions
-    question: How many update, create and delete actions happened in a time window?
-  - id: EventFeedService_GetEventTypeCounts
-    intent: Count role, cookbook and org events
-    question: How many role, cookbook and organization events were recorded?
-  - id: EventFeedService_GetEventFeed
-    intent: List recorded events
-    question: What cookbook, policyfile and node events were recorded?
-  - id: EventFeedService_GetEventStringBuckets
-    intent: Get guitar string summary buckets
-    question: How are events distributed over time for the guitar strings chart?
-  phrasing_ops: 4
-  slug: chef-software-eventfeedservice-api
-- baseURL: https://automate.chef.io/api/v0
-  baseurl_source: declared
   description: The InfraProxy API from Chef Software — 36 operation(s) for infraproxy.
   name: Chef Software InfraProxy API
   phrasing_intents:
@@ -275,12 +197,12 @@ apis:
   - id: InfraProxy_GetServer
     intent: Get an infra proxy server
     question: What FQDN and IP does a specific infra proxy server have?
-  - id: InfraProxy_DeleteServer
-    intent: Delete an infra proxy server
-    question: How do I remove an infra proxy server?
   - id: InfraProxy_UpdateServer
     intent: Update an infra proxy server
     question: How do I change the IP address of an infra proxy server?
+  - id: InfraProxy_DeleteServer
+    intent: Delete an infra proxy server
+    question: How do I remove an infra proxy server?
   - id: InfraProxy_GetOrgs
     intent: List organizations on an infra proxy server
     question: Which Chef organizations exist on a given infra proxy server?
@@ -300,12 +222,12 @@ apis:
   - id: JobsService_Read
     intent: Get a compliance scan job
     question: What nodes and profiles does a particular scan job target?
-  - id: JobsService_Delete
-    intent: Delete a compliance scan job
-    question: How do I remove a compliance scan job I no longer need?
   - id: JobsService_Update
     intent: Update a compliance scan job
     question: Can I change the nodes or profiles a scan job runs against?
+  - id: JobsService_Delete
+    intent: Delete a compliance scan job
+    question: How do I remove a compliance scan job I no longer need?
   - id: JobsService_Rerun
     intent: Rerun a compliance scan job
     question: Can I re-run an existing compliance scan without creating a new job?
@@ -325,12 +247,12 @@ apis:
   - id: NodeManagerService_Read
     intent: View a node manager
     question: What credential and status does a node manager use?
-  - id: NodeManagerService_Delete
-    intent: Delete a node manager
-    question: What happens to nodes when I delete a node manager?
   - id: NodeManagerService_Update
     intent: Update a node manager
     question: Can I change the credential on an existing node manager?
+  - id: NodeManagerService_Delete
+    intent: Delete a node manager
+    question: What happens to nodes when I delete a node manager?
   - id: NodeManagerService_DeleteWithNodeStateStopped
     intent: Delete a node manager and stop its nodes
     question: Can I delete a node manager and set its nodes to stopped?
@@ -365,48 +287,17 @@ apis:
   - id: NodesService_Read
     intent: Get a node's details
     question: What is the current status and last scan of a particular node?
-  - id: NodesService_Delete
-    intent: Delete a node
-    question: How do I remove a single node from the node manager?
   - id: NodesService_Update
     intent: Replace a node's details
     question: How do I change the target configuration of an existing node?
+  - id: NodesService_Delete
+    intent: Delete a node
+    question: How do I remove a single node from the node manager?
   - id: NodesService_Rerun
     intent: Rerun a node's reachability check
     question: How do I force a node to be re-checked for reachability?
   phrasing_ops: 9
   slug: chef-software-nodesservice-api
-- baseURL: https://automate.chef.io/api/v0
-  baseurl_source: declared
-  description: The policies API from Chef Software — 6 operation(s) for policies.
-  name: Chef Software Policies API
-  phrasing_intents:
-  - id: Policies_ListPolicies
-    intent: List all IAM policies
-    question: Which custom policies are defined in Chef Automate?
-  - id: Policies_CreatePolicy
-    intent: Create a custom IAM policy
-    question: How do I create a custom policy to control who can access which projects?
-  - id: Policies_GetPolicy
-    intent: Get a custom policy
-    question: What statements and members does a particular policy have?
-  - id: Policies_DeletePolicy
-    intent: Delete a custom policy
-    question: How do I delete a custom policy I no longer need?
-  - id: Policies_UpdatePolicy
-    intent: Replace a custom policy
-    question: Does updating a policy overwrite fields I leave out of the request?
-  - id: Policies_ListPolicyMembers
-    intent: List the members of a policy
-    question: Who is included in a given policy?
-  - id: Policies_ReplacePolicyMembers
-    intent: Replace a policy's member list
-    question: How do I overwrite a policy's entire member list?
-  - id: Policies_AddPolicyMembers
-    intent: Add members to a policy
-    question: How do I add new users to an existing policy?
-  phrasing_ops: 10
-  slug: chef-software-policies-api
 - baseURL: https://automate.chef.io/api/v0
   baseurl_source: declared
   description: The ProfilesService API from Chef Software — 5 operation(s) for profilesservice.
@@ -431,59 +322,6 @@ apis:
   slug: chef-software-profilesservice-api
 - baseURL: https://automate.chef.io/api/v0
   baseurl_source: declared
-  description: The projects API from Chef Software — 2 operation(s) for projects.
-  name: Chef Software Projects API
-  phrasing_intents:
-  - id: Policies_ListProjects
-    intent: List projects
-    question: Which projects exist in my Automate instance?
-  - id: Policies_CreateProject
-    intent: Create a project
-    question: How do I create a project to scope my policies?
-  - id: Policies_GetProject
-    intent: Get a project
-    question: What are the details of a project?
-  - id: Policies_DeleteProject
-    intent: Delete a project
-    question: How do I delete a project?
-  - id: Policies_UpdateProject
-    intent: Rename a project
-    question: How do I rename an existing project?
-  phrasing_ops: 5
-  slug: chef-software-projects-api
-- baseURL: https://automate.chef.io/api/v0
-  baseurl_source: declared
-  description: The ReportingService API from Chef Software — 12 operation(s) for reportingservice.
-  name: Chef Software ReportingService API
-  phrasing_intents:
-  - id: ReportingService_ListControlItems
-    intent: List compliance controls from the last run
-    question: Which controls failed in the last compliance run?
-  - id: ReportingService_ListControlItemsRange
-    intent: List compliance control results from the last scan
-    question: How do I get the summary of the compliance controls from the last scan?
-  - id: ReportingService_ReadNodeHeader
-    intent: Show node, report and metadata for a report ID
-    question: What node and report details are stored for a compliance report ID?
-  - id: ReportingService_ReadNode
-    intent: Show a compliance report node
-    question: Can I see the compliance status of one node?
-  - id: ReportingService_ListNodes
-    intent: List compliance report nodes
-    question: Which nodes failed compliance in their latest report?
-  - id: ReportingService_ListProfiles
-    intent: List compliance profiles
-    question: What compliance profiles are in use?
-  - id: ReportingService_ListReportIds
-    intent: List latest report IDs for each node
-    question: Which nodes have a latest compliance report?
-  - id: ReportingService_ListControlInfo
-    intent: List controls in a compliance report
-    question: What controls were run in a specific compliance report?
-  phrasing_ops: 12
-  slug: chef-software-reportingservice-api
-- baseURL: https://automate.chef.io/api/v0
-  baseurl_source: declared
   description: The ReportManagerService API from Chef Software — 1 operation(s) for reportmanagerservice.
   name: Chef Software ReportManagerService API
   phrasing_intents:
@@ -494,65 +332,18 @@ apis:
   slug: chef-software-reportmanagerservice-api
 - baseURL: https://automate.chef.io/api/v0
   baseurl_source: declared
-  description: The retention API from Chef Software — 4 operation(s) for retention.
-  name: Chef Software Retention API
-  phrasing_intents:
-  - id: ApplicationsService_GetDeleteDisconnectedServicesConfig
-    intent: Get the disconnected services deletion config
-    question: How long does Chef Automate wait before deleting a service that has been disconnected?
-  - id: ApplicationsService_UpdateDeleteDisconnectedServicesConfig
-    intent: Change the disconnected services deletion config
-    question: Can I change how often disconnected services are deleted?
-  - id: ApplicationsService_RunDeleteDisconnectedServicesJob
-    intent: Run the disconnected services deletion job now
-    question: Can I delete disconnected services right away instead of waiting for the next scheduled run?
-  - id: ApplicationsService_GetDisconnectedServicesConfig
-    intent: Get the disconnected services marking config
-    question: How long does a node have to stop reporting before it is marked disconnected?
-  - id: ApplicationsService_UpdateDisconnectedServicesConfig
-    intent: Change the disconnected services marking config
-    question: Can I change how often services are checked for disconnection?
-  - id: ApplicationsService_RunDisconnectedServicesJob
-    intent: Mark services as disconnected immediately
-    question: Can I mark services as disconnected right now instead of waiting for the next scheduled run?
-  phrasing_ops: 6
-  slug: chef-software-retention-api
-- baseURL: https://automate.chef.io/api/v0
-  baseurl_source: declared
-  description: The roles API from Chef Software — 2 operation(s) for roles.
-  name: Chef Software Roles API
-  phrasing_intents:
-  - id: Policies_ListRoles
-    intent: List custom and Chef-managed roles
-    question: Which roles exist in Chef Automate, including the built-in Chef-managed ones?
-  - id: Policies_CreateRole
-    intent: Create a custom role
-    question: How do I define a new role for use in IAM policies?
-  - id: Policies_GetRole
-    intent: Get a role's details
-    question: What actions and projects does a given role cover?
-  - id: Policies_DeleteRole
-    intent: Delete a custom role
-    question: How do I remove a custom role I no longer use?
-  - id: Policies_UpdateRole
-    intent: Replace a custom role's actions
-    question: How do I change the actions a custom role covers?
-  phrasing_ops: 5
-  slug: chef-software-roles-api
-- baseURL: https://automate.chef.io/api/v0
-  baseurl_source: declared
   description: The rules API from Chef Software — 4 operation(s) for rules.
   name: Chef Software Rules API
   phrasing_intents:
   - id: Rules_ApplyRulesStatus
     intent: Check a project update's progress
     question: How far along is the current project update?
-  - id: Rules_ApplyRulesCancel
-    intent: Cancel a project update
-    question: Can I stop a project update that is in progress?
   - id: Rules_ApplyRulesStart
     intent: Start applying project rules
     question: How do I apply all pending rule changes to projects at once?
+  - id: Rules_ApplyRulesCancel
+    intent: Cancel a project update
+    question: Can I stop a project update that is in progress?
   - id: Rules_ListRulesForProject
     intent: List a project's rules
     question: Which rules move ingested resources into a project?
@@ -562,12 +353,12 @@ apis:
   - id: Rules_GetRule
     intent: Get a project rule
     question: What conditions does a specific project rule use?
-  - id: Rules_DeleteRule
-    intent: Delete a project rule
-    question: How do I remove a rule that moves resources into a project?
   - id: Rules_UpdateRule
     intent: Update a project rule
     question: How do I change the conditions of an existing project rule?
+  - id: Rules_DeleteRule
+    intent: Delete a project rule
+    question: How do I remove a rule that moves resources into a project?
   phrasing_ops: 8
   slug: chef-software-rules-api
 - baseURL: https://automate.chef.io/api/v0
@@ -592,37 +383,6 @@ apis:
     question: Which secrets of a given type exist in the service?
   phrasing_ops: 5
   slug: chef-software-secretsservice-api
-- baseURL: https://automate.chef.io/api/v0
-  baseurl_source: declared
-  description: The service_groups API from Chef Software — 9 operation(s) for service_groups.
-  name: Chef Software Service Groups API
-  phrasing_intents:
-  - id: ApplicationsService_DeleteDisconnectedServices
-    intent: Remove services marked disconnected
-    question: How do I clean up services that have been disconnected for a while?
-  - id: ApplicationsService_DeleteServicesByID
-    intent: Delete services by ID
-    question: How do I delete specific services by their IDs?
-  - id: ApplicationsService_GetDisconnectedServices
-    intent: Mark services as disconnected
-    question: Which services are currently marked disconnected?
-  - id: ApplicationsService_GetServiceGroups
-    intent: List service groups with health
-    question: Which service groups are healthy, and which are critical?
-  - id: ApplicationsService_GetServicesBySG
-    intent: List services in a service group
-    question: What services belong to a particular service group?
-  - id: ApplicationsService_GetServiceGroupsHealthCounts
-    intent: Count service groups by health status
-    question: How many service groups are critical, warning, ok or unknown?
-  - id: ApplicationsService_GetServices
-    intent: List services with health status
-    question: Which services are reporting critical health?
-  - id: ApplicationsService_GetServicesDistinctValues
-    intent: List possible filter values for services
-    question: What values can I use to filter services by origin?
-  phrasing_ops: 9
-  slug: chef-software-service-groups-api
 - baseURL: https://automate.chef.io/api/v0
   baseurl_source: declared
   description: The StatsService API from Chef Software — 6 operation(s) for statsservice.
@@ -662,12 +422,12 @@ apis:
   - id: Teams_GetTeam
     intent: Get a local team
     question: What are the details of a specific local team?
-  - id: Teams_DeleteTeam
-    intent: Delete a local team
-    question: How do I delete a local team and remove it from policies?
   - id: Teams_UpdateTeam
     intent: Update a local team
     question: How do I rename an existing local team?
+  - id: Teams_DeleteTeam
+    intent: Delete a local team
+    question: How do I delete a local team and remove it from policies?
   - id: Teams_GetTeamMembership
     intent: List a team's members
     question: Who are the members of a local team?
@@ -693,12 +453,12 @@ apis:
   - id: Tokens_GetToken
     intent: Get an API token
     question: What are the details of one API token?
-  - id: Tokens_DeleteToken
-    intent: Delete an API token
-    question: How do I revoke an API token?
   - id: Tokens_UpdateToken
     intent: Update an API token
     question: How do I rename an existing API token?
+  - id: Tokens_DeleteToken
+    intent: Delete an API token
+    question: How do I revoke an API token?
   phrasing_ops: 5
   slug: chef-software-tokens-api
 - baseURL: https://automate.chef.io/api/v0
@@ -718,12 +478,12 @@ apis:
   - id: Users_GetUser
     intent: Get a local user's details
     question: What are the details of a local user?
-  - id: Users_DeleteUser
-    intent: Delete a local user
-    question: How do I delete a local user?
   - id: Users_UpdateUser
     intent: Update a local user's name or password
     question: How do I rename a local user or change their password?
+  - id: Users_DeleteUser
+    intent: Delete a local user
+    question: How do I delete a local user?
   phrasing_ops: 6
   slug: chef-software-users-api
 - baseURL: https://automate.chef.io/api/v0
@@ -734,12 +494,12 @@ apis:
   - id: UserSettingsService_GetUserSettings
     intent: Get a user's preferences
     question: What preferences are saved for a user on a given connector?
-  - id: UserSettingsService_DeleteUserSettings
-    intent: Delete a user's preferences
-    question: How do I clear all settings for a user on a connector?
   - id: UserSettingsService_PutUserSettings
     intent: Save a user's preferences
     question: How do I save a user's preferences for an integration?
+  - id: UserSettingsService_DeleteUserSettings
+    intent: Delete a user's preferences
+    question: How do I clear all settings for a user on a connector?
   phrasing_ops: 3
   slug: chef-software-usersettingsservice-api
 - baseURL: https://bldr.habitat.sh/v1
@@ -822,6 +582,88 @@ apis:
   description: The User API from Chef Software, for user.
   name: Chef Software User API
   slug: chef-software-user-api
+- baseURL: https://automate.chef.io
+  baseurl_source: declared
+  description: The ApplicationsService API from Chef Software, for applicationsservice.
+  name: Chef Software Applications Service API
+  phrasing_intents:
+  - id: ApplicationsService_GetServicesUsageCount
+    intent: Get the count of services using telemetry
+    question: How many services have telemetry enabled?
+  - id: ApplicationsService_UpdateTelemetryReported
+    intent: Record when telemetry was last reported
+    question: How do I tell the applications service when telemetry was last reported?
+  phrasing_ops: 2
+  slug: chef-software-applicationsservice-api
+- baseURL: https://automate.chef.io
+  baseurl_source: declared
+  description: The Comp_Assets API from Chef Software, for comp_assets.
+  name: Chef Software Comp Assets API
+  phrasing_intents:
+  - id: ReportingService_SetAssetConfig
+    intent: Set the unreachable assets policy
+    question: How do I set how many days an asset is unreachable before it counts as missing?
+  - id: ReportingService_GetAssetConfig
+    intent: Get the unreachable assets policy
+    question: What unreachable asset policy is currently set?
+  - id: ReportingService_AssetCount
+    intent: Count unreachable assets
+    question: How many assets are unreachable right now?
+  - id: ReportingService_ListAsset
+    intent: List unreachable assets
+    question: Which assets are unreachable?
+  phrasing_ops: 4
+  slug: chef-software-comp-assets-api
+- baseURL: https://automate.chef.io
+  baseurl_source: declared
+  description: The ConfigMgmt API from Chef Software, for configmgmt.
+  name: Chef Software Config Mgmt API
+  phrasing_intents:
+  - id: ConfigMgmt_CreateRollout
+    intent: Start a rollout of a policy revision
+    question: How do I kick off a rollout of a new policy revision to a policy group?
+  - id: ConfigMgmt_GetRolloutForChefRun
+    intent: Find the rollout a Chef run belongs to
+    question: Which rollout did a particular Chef run come from?
+  - id: ConfigMgmt_GetRollouts
+    intent: List rollout records
+    question: What rollout records exist in my Chef Automate setup?
+  - id: ConfigMgmt_ListNodeSegmentsWithRolloutProgress
+    intent: Show rollout progress per node segment
+    question: How far along are each of my node segments in a rollout?
+  - id: ConfigMgmt_GetRolloutById
+    intent: Get a rollout by ID
+    question: Can I fetch one rollout record by its ID?
+  - id: ConfigMgmt_CreateRolloutTest
+    intent: Test connectivity for rollout creation
+    question: Is my client able to create rollouts, and can I test that without pushing a real rollout?
+  - id: ConfigMgmt_GetErrors
+    intent: List common node run errors
+    question: What are the most common errors from recent Chef Infra Client runs?
+  - id: ConfigMgmt_GetNodeMetadataCounts
+    intent: Count node values for a field
+    question: How many nodes run each platform or status?
+  phrasing_ops: 23
+  slug: chef-software-configmgmt-api
+- baseURL: https://automate.chef.io
+  baseurl_source: declared
+  description: The EventFeedService API from Chef Software, for eventfeedservice.
+  name: Chef Software Event Feed Service API
+  phrasing_intents:
+  - id: EventFeedService_GetEventTaskCounts
+    intent: Count update, create and delete actions
+    question: How many update, create and delete actions happened in a time window?
+  - id: EventFeedService_GetEventTypeCounts
+    intent: Count role, cookbook and org events
+    question: How many role, cookbook and organization events were recorded?
+  - id: EventFeedService_GetEventFeed
+    intent: List recorded events
+    question: What cookbook, policyfile and node events were recorded?
+  - id: EventFeedService_GetEventStringBuckets
+    intent: Get guitar string summary buckets
+    question: How are events distributed over time for the guitar strings chart?
+  phrasing_ops: 4
+  slug: chef-software-eventfeedservice-api
 - baseURL: https://automate.chef.io/api/v0
   baseurl_source: declared
   description: The hidden API from Chef Software, for hidden.
@@ -863,7 +705,169 @@ apis:
     question: Are the node retention jobs running?
   phrasing_ops: 4
   slug: chef-software-job-scheduler-api
-artifact_total: 278
+- baseURL: https://automate.chef.io
+  baseurl_source: declared
+  description: A policy defines permissions for who may perform what action on which resources, based on the project. The 'who' is a user, a team, or a system. A policy has three components, the agent, the action, a
+  name: Chef Software Policies API
+  phrasing_intents:
+  - id: Policies_ListPolicies
+    intent: List all IAM policies
+    question: Which custom policies are defined in Chef Automate?
+  - id: Policies_CreatePolicy
+    intent: Create a custom IAM policy
+    question: How do I create a custom policy to control who can access which projects?
+  - id: Policies_GetPolicy
+    intent: Get a custom policy
+    question: What statements and members does a particular policy have?
+  - id: Policies_UpdatePolicy
+    intent: Replace a custom policy
+    question: Does updating a policy overwrite fields I leave out of the request?
+  - id: Policies_DeletePolicy
+    intent: Delete a custom policy
+    question: How do I delete a custom policy I no longer need?
+  - id: Policies_ListPolicyMembers
+    intent: List the members of a policy
+    question: Who is included in a given policy?
+  - id: Policies_ReplacePolicyMembers
+    intent: Replace a policy's member list
+    question: How do I overwrite a policy's entire member list?
+  - id: Policies_AddPolicyMembers
+    intent: Add members to a policy
+    question: How do I add new users to an existing policy?
+  phrasing_ops: 10
+  slug: chef-software-policies-api
+- baseURL: https://bldr.habitat.sh/v1
+  baseurl_source: declared
+  description: Projects are used to group and permission Chef Automate resources as well as ingested data, specifically Compliance reports, Chef Infra Server events, and Infrastructure nodes.
+  name: Chef Software Projects API
+  phrasing_intents:
+  - id: Policies_ListProjects
+    intent: List projects
+    question: Which projects exist in my Automate instance?
+  - id: Policies_CreateProject
+    intent: Create a project
+    question: How do I create a project to scope my policies?
+  - id: Policies_GetProject
+    intent: Get a project
+    question: What are the details of a project?
+  - id: Policies_UpdateProject
+    intent: Rename a project
+    question: How do I rename an existing project?
+  - id: Policies_DeleteProject
+    intent: Delete a project
+    question: How do I delete a project?
+  phrasing_ops: 5
+  slug: chef-software-projects-api
+- baseURL: https://automate.chef.io
+  baseurl_source: declared
+  description: The ReportingService API from Chef Software, for reportingservice.
+  name: Chef Software Reporting Service API
+  phrasing_intents:
+  - id: ReportingService_ListControlItems
+    intent: List compliance controls from the last run
+    question: Which controls failed in the last compliance run?
+  - id: ReportingService_ListControlItemsRange
+    intent: List compliance control results from the last scan
+    question: How do I get the summary of the compliance controls from the last scan?
+  - id: ReportingService_ReadNodeHeader
+    intent: Show node, report and metadata for a report ID
+    question: What node and report details are stored for a compliance report ID?
+  - id: ReportingService_ReadNode
+    intent: Show a compliance report node
+    question: Can I see the compliance status of one node?
+  - id: ReportingService_ListNodes
+    intent: List compliance report nodes
+    question: Which nodes failed compliance in their latest report?
+  - id: ReportingService_ListProfiles
+    intent: List compliance profiles
+    question: What compliance profiles are in use?
+  - id: ReportingService_ListReportIds
+    intent: List latest report IDs for each node
+    question: Which nodes have a latest compliance report?
+  - id: ReportingService_ListControlInfo
+    intent: List controls in a compliance report
+    question: What controls were run in a specific compliance report?
+  phrasing_ops: 12
+  slug: chef-software-reportingservice-api
+- baseURL: https://automate.chef.io
+  baseurl_source: declared
+  description: The Retention API from Chef Software, for retention.
+  name: Chef Software Retention API
+  phrasing_intents:
+  - id: ApplicationsService_GetDeleteDisconnectedServicesConfig
+    intent: Get the disconnected services deletion config
+    question: How long does Chef Automate wait before deleting a service that has been disconnected?
+  - id: ApplicationsService_UpdateDeleteDisconnectedServicesConfig
+    intent: Change the disconnected services deletion config
+    question: Can I change how often disconnected services are deleted?
+  - id: ApplicationsService_RunDeleteDisconnectedServicesJob
+    intent: Run the disconnected services deletion job now
+    question: Can I delete disconnected services right away instead of waiting for the next scheduled run?
+  - id: ApplicationsService_GetDisconnectedServicesConfig
+    intent: Get the disconnected services marking config
+    question: How long does a node have to stop reporting before it is marked disconnected?
+  - id: ApplicationsService_UpdateDisconnectedServicesConfig
+    intent: Change the disconnected services marking config
+    question: Can I change how often services are checked for disconnection?
+  - id: ApplicationsService_RunDisconnectedServicesJob
+    intent: Mark services as disconnected immediately
+    question: Can I mark services as disconnected right now instead of waiting for the next scheduled run?
+  phrasing_ops: 6
+  slug: chef-software-retention-api
+- baseURL: https://automate.chef.io
+  baseurl_source: declared
+  description: A role encapsulates a list of actions. Chef Automate provides several default Chef-managed roles that cannot be altered but you may also define and use your own Custom roles.
+  name: Chef Software Roles API
+  phrasing_intents:
+  - id: Policies_ListRoles
+    intent: List custom and Chef-managed roles
+    question: Which roles exist in Chef Automate, including the built-in Chef-managed ones?
+  - id: Policies_CreateRole
+    intent: Create a custom role
+    question: How do I define a new role for use in IAM policies?
+  - id: Policies_GetRole
+    intent: Get a role's details
+    question: What actions and projects does a given role cover?
+  - id: Policies_UpdateRole
+    intent: Replace a custom role's actions
+    question: How do I change the actions a custom role covers?
+  - id: Policies_DeleteRole
+    intent: Delete a custom role
+    question: How do I remove a custom role I no longer use?
+  phrasing_ops: 5
+  slug: chef-software-roles-api
+- baseURL: https://automate.chef.io
+  baseurl_source: declared
+  description: The Service Groups API from Chef Software, for service groups.
+  name: Chef Software Service Groups API
+  phrasing_intents:
+  - id: ApplicationsService_DeleteDisconnectedServices
+    intent: Remove services marked disconnected
+    question: How do I clean up services that have been disconnected for a while?
+  - id: ApplicationsService_DeleteServicesByID
+    intent: Delete services by ID
+    question: How do I delete specific services by their IDs?
+  - id: ApplicationsService_GetDisconnectedServices
+    intent: Mark services as disconnected
+    question: Which services are currently marked disconnected?
+  - id: ApplicationsService_GetServiceGroups
+    intent: List service groups with health
+    question: Which service groups are healthy, and which are critical?
+  - id: ApplicationsService_GetServicesBySG
+    intent: List services in a service group
+    question: What services belong to a particular service group?
+  - id: ApplicationsService_GetServiceGroupsHealthCounts
+    intent: Count service groups by health status
+    question: How many service groups are critical, warning, ok or unknown?
+  - id: ApplicationsService_GetServices
+    intent: List services with health status
+    question: Which services are reporting critical health?
+  - id: ApplicationsService_GetServicesDistinctValues
+    intent: List possible filter values for services
+    question: What values can I use to filter services by origin?
+  phrasing_ops: 9
+  slug: chef-software-service-groups-api
+artifact_total: 311
 asyncapis:
 - description: ''
   name: Chef Software Data Feed Webhooks
@@ -1051,6 +1055,11 @@ collections:
   slug: open-chef-software-usersettingsservice-api
 common:
 - group: operate
+  href: https://artifacts.apis.io/chef-software/changelog/chef-software-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/chef-software-changelog.yml
+- group: operate
   title: ''
   type: ChangeLog
   url: https://api.chef.io/changelog
@@ -1154,7 +1163,7 @@ common:
   url: https://www.chef.io/
 - group: other
   href: https://artifacts.apis.io/chef-software/capabilities/chef-software-capability-edges.yml
-  title: ''
+  title: Chef Software Business Capability Map
   type: CapabilityMap
   url: capabilities/chef-software-capability-edges.yml
 - group: build
@@ -1330,6 +1339,9 @@ finops:
   template: false
 image: https://www.chef.io/hubfs/chef-logo.svg
 json_schemas:
+- name: accountTokens
+  property_count: 1
+  slug: chef-software-account-tokens
 - name: chef.automate.api.applications.GetServicesUsageCountResponse
   property_count: 2
   slug: chef-software-chef-automate-api-applications-get-services-usage-count-response
@@ -1534,6 +1546,12 @@ json_schemas:
 - name: chef.automate.api.datafeed.URLValidationRequest
   property_count: 6
   slug: chef-software-chef-automate-api-datafeed-urlvalidation-request
+- name: chef.automate.api.deployment.ServiceVersionsResponse
+  property_count: 1
+  slug: chef-software-chef-automate-api-deployment-service-versions-response
+- name: Version message
+  property_count: 1
+  slug: chef-software-chef-automate-api-deployment-version
 - name: chef.automate.api.event_feed.response.EventExportResponse
   property_count: 1
   slug: chef-software-chef-automate-api-event-feed-response-event-export-response
@@ -1549,6 +1567,9 @@ json_schemas:
 - name: chef.automate.api.event_feed.response.GetEventTypeCountsResponse
   property_count: 2
   slug: chef-software-chef-automate-api-event-feed-response-get-event-type-counts-response
+- name: Health message
+  property_count: 1
+  slug: chef-software-chef-automate-api-health
 - name: chef.automate.api.iam.v2.AddTeamMembersReq
   property_count: 2
   slug: chef-software-chef-automate-api-iam-v2-add-team-members-req
@@ -1732,6 +1753,24 @@ json_schemas:
 - name: chef.automate.api.ingest.response.JobSchedulerStatus
   property_count: 2
   slug: chef-software-chef-automate-api-ingest-response-job-scheduler-status
+- name: chef.automate.api.legacy.StatusResponse
+  property_count: 1
+  slug: chef-software-chef-automate-api-legacy-status-response
+- name: chef.automate.api.license.ApplyLicenseReq
+  property_count: 1
+  slug: chef-software-chef-automate-api-license-apply-license-req
+- name: chef.automate.api.license.ApplyLicenseResp
+  property_count: 1
+  slug: chef-software-chef-automate-api-license-apply-license-resp
+- name: chef.automate.api.license.GetStatusResp
+  property_count: 6
+  slug: chef-software-chef-automate-api-license-get-status-resp
+- name: chef.automate.api.license.RequestLicenseReq
+  property_count: 4
+  slug: chef-software-chef-automate-api-license-request-license-req
+- name: chef.automate.api.license.RequestLicenseResp
+  property_count: 2
+  slug: chef-software-chef-automate-api-license-request-license-resp
 - name: chef.automate.api.nodes.manager.v1.FieldQuery
   property_count: 3
   slug: chef-software-chef-automate-api-nodes-manager-v1-field-query
@@ -1768,6 +1807,24 @@ json_schemas:
 - name: chef.automate.api.nodes.v1.Query
   property_count: 5
   slug: chef-software-chef-automate-api-nodes-v1-query
+- name: chef.automate.api.notifications.RuleAddRequest
+  property_count: 1
+  slug: chef-software-chef-automate-api-notifications-rule-add-request
+- name: chef.automate.api.notifications.RuleAddResponse
+  property_count: 4
+  slug: chef-software-chef-automate-api-notifications-rule-add-response
+- name: chef.automate.api.notifications.RuleGetResponse
+  property_count: 2
+  slug: chef-software-chef-automate-api-notifications-rule-get-response
+- name: chef.automate.api.notifications.RuleListResponse
+  property_count: 2
+  slug: chef-software-chef-automate-api-notifications-rule-list-response
+- name: chef.automate.api.notifications.RuleUpdateRequest
+  property_count: 2
+  slug: chef-software-chef-automate-api-notifications-rule-update-request
+- name: chef.automate.api.notifications.URLValidationRequest
+  property_count: 4
+  slug: chef-software-chef-automate-api-notifications-urlvalidation-request
 - name: chef.automate.api.report_manager.ListDownloadReportRequestsResponse
   property_count: 1
   slug: chef-software-chef-automate-api-report-manager-list-download-report-requests-response
@@ -1789,6 +1846,9 @@ json_schemas:
 - name: chef.automate.api.secrets.UpdateResponse
   property_count: 0
   slug: chef-software-chef-automate-api-secrets-update-response
+- name: chef.automate.api.telemetry.TelemetryResponse
+  property_count: 9
+  slug: chef-software-chef-automate-api-telemetry-telemetry-response
 - name: chef.automate.api.user_settings.GetUserSettingsResponse
   property_count: 2
   slug: chef-software-chef-automate-api-user-settings-get-user-settings-response
@@ -1798,9 +1858,57 @@ json_schemas:
 - name: chef.automate.api.user_settings.PutUserSettingsResponse
   property_count: 1
   slug: chef-software-chef-automate-api-user-settings-put-user-settings-response
+- name: Version message
+  property_count: 4
+  slug: chef-software-chef-automate-api-version
+- name: content
+  property_count: 9
+  slug: chef-software-content
 - name: grpc.gateway.runtime.StreamError
   property_count: 5
   slug: chef-software-grpc-gateway-runtime-stream-error
+- name: jobGroup
+  property_count: 6
+  slug: chef-software-job-group
+- name: jobLog
+  property_count: 4
+  slug: chef-software-job-log
+- name: job
+  property_count: 10
+  slug: chef-software-job
+- name: originIntegration
+  property_count: 7
+  slug: chef-software-origin-integration
+- name: originInvitationList
+  property_count: 2
+  slug: chef-software-origin-invitation-list
+- name: originInvitation
+  property_count: 8
+  slug: chef-software-origin-invitation
+- name: origin
+  property_count: 4
+  slug: chef-software-origin
+- name: packageSettings
+  property_count: 7
+  slug: chef-software-package-settings
+- name: packageSettingsUpdate
+  property_count: 1
+  slug: chef-software-package-settings-update
+- name: secret_key
+  property_count: 6
+  slug: chef-software-secret-key
+- name: session
+  property_count: 6
+  slug: chef-software-session
+- name: stringList
+  property_count: 1
+  slug: chef-software-string-list
+- name: userProfile
+  property_count: 3
+  slug: chef-software-user-profile
+- name: userProfileUpdate
+  property_count: 1
+  slug: chef-software-user-profile-update
 jsonld:
 - class_count: 120
   name: Chef Software Context
@@ -1811,29 +1919,29 @@ modified: '2026-07-18'
 name: Chef Software
 nav: Providers
 network: true
-overview: 'Chef Software publishes 26 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including ApplicationsService API, Authorization API, Cds API, and 43 more. Tagged areas include Company, DevOps, Infrastructure Automation, Configuration Management, and Compliance.
+overview: 'Chef Software publishes 26 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Authorization API, Cds API, ChefIngester API, and 43 more. Tagged areas include Company, DevOps, Infrastructure Automation, Configuration Management, and Compliance.
 
 
   The Chef Software catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Chef Software''s developer surface includes changelog, documentation, API reference, getting-started guide, authentication, engineering blog, support, and 50 more developer resources.'
+  Chef Software''s developer surface includes changelog, documentation, API reference, getting-started guide, authentication, engineering blog, support, and 51 more developer resources.'
 plans:
 - name: Chef Software Plans Pricing
   plan_count: 3
   slug: chef-software-plans-pricing
-random_paper: 10
+random_paper: 6
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Chef Software API Rules
-  rule_count: 54
+  rule_count: 57
   severity_counts:
-    error: 34
+    error: 38
     hint: 0
-    info: 6
+    info: 5
     warn: 14
   slug: chef-software-rules
 scopes:
@@ -1843,14 +1951,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 71.0
+  composite: 71.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1858,21 +1966,21 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 64.99
+    base: 65.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.0
+    uncapped: 71.77
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.0
+  delta: 0.8
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 66.9
+    contract_quality: 69.5
     developer_ergonomics: 65.7
     discoverability: 80.4
     operational_transparency: 57.1
@@ -1881,15 +1989,15 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.0
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 97.8
+      callable: 97.9
       derived: 0
-      marker_coverage: 0.0
-      total: 46
+      marker_coverage: 23.4
+      total: 47
     mcp: derived
     skills: derived
   regulatory:
@@ -1901,10 +2009,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

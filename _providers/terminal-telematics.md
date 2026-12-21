@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-12-12'
+  score: 43.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -157,6 +161,11 @@ asyncapis:
   name: Terminal Telematics Webhooks
   slug: terminal-telematics-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/terminal-telematics/capabilities/terminal-telematics-capability-edges.yml
+  title: Terminal Business Capability Map
+  type: CapabilityMap
+  url: capabilities/terminal-telematics-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/terminal-telematics/agentic-access/terminal-telematics-agentic-access.yml
   title: ''
@@ -332,7 +341,7 @@ overview: 'Terminal publishes 1 API contract, indexed on the [APIs.io](https://a
   The Terminal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Terminal''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 22 more developer resources.'
+  Terminal''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 23 more developer resources.'
 random_paper: 12
 rate_limits:
 - limit_count: 4
@@ -352,33 +361,33 @@ rules:
     warn: 13
   slug: terminal-telematics-rules
 score:
-  band: strong
-  composite: 56.5
+  band: developing
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.11
       facet: regulatory
       mean: 16.6
-      score: 21.1
+      score: 24.0
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 53.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.49
+    uncapped: 54.15
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -2.4
   facets:
     access_clarity: 23.4
     contract_governance: 35.6
@@ -392,7 +401,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.3
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -408,13 +417,13 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 security:
 - kind: authentication
   name: Terminal Authentication

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.7
-  scored_at: '2026-12-12'
+  score: 67.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 125
   human_in_the_loop: 2
@@ -283,7 +287,7 @@ apis:
   description: 'This section describes API endpoints to manage webhooks. Webhooks provide an easy and reliable way to configure the Apify platform to carry out an action (e.g. a HTTP request to another service) when '
   name: Apify Webhooks/Webhooks API
   slug: apify-webhooks-webhooks-api
-artifact_total: 159
+artifact_total: 163
 asyncapis:
 - description: ''
   name: Apify Webhooks
@@ -546,12 +550,16 @@ common:
   title: ''
   type: CLI
   url: https://www.npmjs.com/package/apify-cli
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://apify.com/integrations
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/apify/apify-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/agent-skills
 - group: agent
@@ -563,83 +571,83 @@ common:
   type: SpectralRules
   url: https://github.com/apify/apify-docs/blob/316b3fdb2727d974bbc60c6cf479156f7bbebd17/.spectral.yaml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/awesome-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-deepseek-harness-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/mcpc
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-hermes-agent-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-claude-code-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-github-copilot-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-grok-build-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-qoder-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-opencode-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-kimi-code-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-devin-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-factory-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-antigravity-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-zcode-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/apify-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/crawlee
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apify/shepherd
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://apify.com/.well-known/agent-skills/index.json
 created: '2026-03-26'
@@ -683,6 +691,15 @@ finops:
   slug: apify-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apify.png
+integrations:
+- description: Open-source web crawling library for Node.js and Python built by Apify.
+  name: Crawlee
+- description: Zapier integration for connecting Apify Actors with 5000+ apps.
+  name: Zapier
+- description: No-code automation platform integration for Apify.
+  name: Make (Integromat)
+- description: LangChain integration for using Apify data loaders in AI applications.
+  name: LangChain
 json_schemas:
 - name: AccountLimitsResponse
   property_count: 1
@@ -912,12 +929,12 @@ overview: 'Apify publishes 3 API contracts, indexed on the [APIs.io](https://api
   The Apify catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Apify''s developer surface includes CLI, changelog, API reference, authentication, documentation, getting-started guide, pricing, and 65 more developer resources.'
+  Apify''s developer surface includes CLI, changelog, API reference, authentication, documentation, getting-started guide, pricing, and 66 more developer resources.'
 plans:
 - name: Apify Plans Pricing
   plan_count: 3
   slug: apify-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Apify Rate Limits
@@ -972,14 +989,14 @@ rules:
   slug: apify-spectral-rules
 score:
   band: exemplar
-  composite: 70.7
+  composite: 71.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -989,15 +1006,15 @@ score:
       weight: 0.1
     base: 66.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.66
+    uncapped: 71.06
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 78.5
     catalog_earned_first_party: 12.0
     catalog_gap: 36.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 21.3
+  delta: 0.4
   facets:
     access_clarity: 59.6
     contract_governance: 37.9
@@ -1011,7 +1028,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.4
+  previous_composite: 70.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1027,10 +1044,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

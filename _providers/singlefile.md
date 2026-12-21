@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -62,36 +66,158 @@ apis:
   baseurl_source: declared
   description: Formation and compliance documents
   name: SingleFile Documents API
+  phrasing_intents:
+  - id: documents_read
+    intent: Get a formation document
+    question: How do I fetch a company formation document by its ID?
+  phrasing_ops: 1
   slug: singlefile-documents-api
 - baseURL: https://api.demo.singlefile.ai/external-api/v1
   baseurl_source: declared
   description: Business entities — create, list, read, update, and their contacts, documents, jurisdictions, orders and tasks
   name: SingleFile Entities API
+  phrasing_intents:
+  - id: entities_contacts_create_create
+    intent: Add contacts to an entity
+    question: How do I set a primary contact on an entity?
+  - id: entities_contacts_list
+    intent: List an entity's contacts
+    question: Who are the contacts on a business entity?
+  - id: entities_contacts_partial_update
+    intent: Update fields of an entity contact
+    question: Can I change just the phone number of an entity contact?
+  - id: entities_contacts_read
+    intent: Get one contact on an entity
+    question: What details are stored for a single contact on an entity?
+  - id: entities_contacts_update
+    intent: Update an entity contact
+    question: How do I change an existing contact's details for an entity?
+  - id: entities_create_create
+    intent: Create a new entity
+    question: How do I create a new business entity?
+  - id: entities_documents_list
+    intent: List an entity's documents
+    question: What documents are on file for a business entity?
+  - id: entities_documents_upload_create
+    intent: Upload a document to an entity
+    question: How do I upload a document to an entity?
+  phrasing_ops: 16
   slug: singlefile-entities-api
 - baseURL: https://api.demo.singlefile.ai/external-api/v1
   baseurl_source: declared
   description: Entity jurisdictions and DBAs across US states
   name: SingleFile Jurisdictions API
+  phrasing_intents:
+  - id: jurisdictions_dbas_create
+    intent: Add a DBA to a jurisdiction
+    question: How do I file a new trade name in a state?
+  - id: jurisdictions_dbas_delete
+    intent: Remove a DBA from a jurisdiction
+    question: Can I remove a trade name from a jurisdiction?
+  - id: jurisdictions_dbas_list
+    intent: List DBAs for a jurisdiction
+    question: What DBAs are registered in a given jurisdiction?
+  - id: jurisdictions_dbas_partial_update
+    intent: Update a DBA in a jurisdiction
+    question: Can I change the details of a trade name in a state?
+  - id: jurisdictions_partial_update
+    intent: Edit a jurisdiction's details
+    question: Can I change just one field of a jurisdiction?
+  - id: jurisdictions_read
+    intent: Get a jurisdiction's details
+    question: What are the details of a jurisdiction?
+  - id: jurisdictions_update
+    intent: Replace a jurisdiction's details
+    question: Can I overwrite a jurisdiction's record with a full update?
+  phrasing_ops: 7
   slug: singlefile-jurisdictions-api
 - baseURL: https://api.demo.singlefile.ai/external-api/v1
   baseurl_source: declared
   description: Filing orders — create, place, update, and document-request driven order creation
   name: SingleFile Orders API
+  phrasing_intents:
+  - id: create_order
+    intent: Create a filing order
+    question: How do I file a new business entity with a registered agent?
+  - id: create_order_from_document_request
+    intent: Create an order from a document request
+    question: How do I turn a completed document request into a filed order?
+  - id: get_order_document_request
+    intent: Review a document request for an order
+    question: What documents does the client need to provide before filing?
+  - id: update_order_document_request
+    intent: Update a document request
+    question: How do I change the documents a client must submit for an order?
+  - id: get_order
+    intent: Get an order
+    question: What is the status of a filing order I created?
+  - id: orders_partial_update
+    intent: Edit some fields on an order
+    question: Can I change just the status of an order without resending everything?
+  - id: place_order
+    intent: Place an order
+    question: How do I submit a filing order for processing?
+  - id: update_order
+    intent: Replace an order record
+    question: How do I overwrite every field of an existing order record?
+  phrasing_ops: 8
   slug: singlefile-orders-api
 - baseURL: https://api.demo.singlefile.ai/external-api/v1
   baseurl_source: declared
   description: Organizations that own entities — CRUD plus contacts, documents, entities, orders and tasks
   name: SingleFile Organizations API
+  phrasing_intents:
+  - id: organizations_contacts_create_create
+    intent: Add a contact to an organization
+    question: How do I add a primary contact to an organization?
+  - id: organizations_contacts_list
+    intent: List an organization's contacts
+    question: Who are the contacts on an organization?
+  - id: organizations_contacts_partial_update
+    intent: Update fields of an organization contact
+    question: Can I change just the email on an organization contact?
+  - id: organizations_contacts_read
+    intent: Get one organization contact
+    question: What details are stored for a single contact on an organization?
+  - id: organizations_contacts_update
+    intent: Replace an organization contact
+    question: How do I overwrite all fields of an organization contact?
+  - id: organizations_create_create
+    intent: Create an organization
+    question: How do I create a new organization?
+  - id: organizations_documents_list
+    intent: List an organization's documents
+    question: What documents are on file for an organization?
+  - id: organizations_documents_upload_create
+    intent: Upload a document to an organization
+    question: How do I upload a new document to an organization?
+  phrasing_ops: 14
   slug: singlefile-organizations-api
 - baseURL: https://api.demo.singlefile.ai/external-api/v1
   baseurl_source: declared
   description: JSON schemas for order payloads by entity_type, filing_type and jurisdiction
   name: SingleFile Schemas API
+  phrasing_intents:
+  - id: schemas_list_list
+    intent: List JSON schema URLs for order payloads
+    question: Which entity types, filing types and jurisdictions have JSON schemas for order payloads?
+  - id: schemas_read
+    intent: Get a JSON schema for an order payload
+    question: What does the JSON schema look like for an order payload in a state?
+  phrasing_ops: 2
   slug: singlefile-schemas-api
 - baseURL: https://api.demo.singlefile.ai/external-api/v1
   baseurl_source: declared
   description: Compliance tasks and deadlines
   name: SingleFile Tasks API
+  phrasing_intents:
+  - id: tasks_list_list
+    intent: List compliance tasks
+    question: What compliance tasks do I have to complete?
+  - id: tasks_read
+    intent: Get a compliance task
+    question: What are the details of one compliance task?
+  phrasing_ops: 2
   slug: singlefile-tasks-api
 artifact_total: 26
 asyncapis:
@@ -127,7 +253,7 @@ common:
   url: https://www.singlefile.ai/rss.xml
 - group: other
   href: https://artifacts.apis.io/singlefile/capabilities/singlefile-capability-edges.yml
-  title: ''
+  title: SingleFile Business Capability Map
   type: CapabilityMap
   url: capabilities/singlefile-capability-edges.yml
 - group: auth
@@ -313,7 +439,7 @@ overview: 'SingleFile publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   SingleFile''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, support, and 31 more developer resources.'
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: SingleFile Rate Limits
@@ -338,24 +464,24 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 57.6
+  composite: 55.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 52.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.64
+    uncapped: 55.09
   coverage:
     artifact_dirs: 36
     catalog_earned: 53.5
@@ -363,7 +489,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.5
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -371,7 +497,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 57.9
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -387,13 +513,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/singlefile/singlefile-2026-08-17T081903.png
 security:
 - kind: authentication
@@ -403,7 +529,7 @@ security:
 - kind: domain-security
   name: SingleFile Domain Security
   slug: singlefile-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: SingleFile Trust Center
   slug: singlefile-trust-center

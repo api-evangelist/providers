@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 0
@@ -88,7 +92,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/myopc-io/capabilities/myopc-io-capability-edges.yml
-  title: ''
+  title: OPC Suite Business Capability Map
   type: CapabilityMap
   url: capabilities/myopc-io-capability-edges.yml
 - group: agent
@@ -200,7 +204,7 @@ overview: 'OPC Suite publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   OPC Suite''s developer surface includes signup flow, authentication, documentation, pricing, and 17 more developer resources.'
-random_paper: 1
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -246,7 +250,7 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -260,7 +264,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.9
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -277,9 +281,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -291,7 +295,7 @@ security:
 - kind: domain-security
   name: OPC Suite Domain Security
   slug: myopc-io-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 slug: myopc-io
 tags:
 - ERP

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -68,21 +72,116 @@ apis:
   baseurl_source: spec_template
   description: Use this API to implement and customize access profile functionality. Access profiles group entitlements, which represent access rights on sources. For example, an Active Directory source can have mul
   name: SailPoint Access Profiles API
+  phrasing_intents:
+  - id: listAccessProfiles
+    intent: List access profiles
+    question: Which entitlements are grouped into each access profile?
+  - id: createAccessProfile
+    intent: Create an access profile
+    question: How do I group entitlements into a reusable access profile?
+  - id: getAccessProfile
+    intent: Get an access profile
+    question: What entitlements and owner does a given access profile have?
+  - id: patchAccessProfile
+    intent: Update an access profile
+    question: Can I rename an existing access profile?
+  - id: deleteAccessProfile
+    intent: Delete an access profile
+    question: How do I remove an access profile that roles still reference?
+  - id: listAccessProfileEntitlements
+    intent: List entitlements of an access profile
+    question: Which entitlements belong to a particular access profile?
+  - id: bulkDeleteAccessProfiles
+    intent: Bulk delete access profiles
+    question: Can I delete several access profiles at once?
+  phrasing_ops: 7
   slug: sailpoint-access-profiles-api
 - baseURL_template: https://{tenant}.api.identitynow.com/v3
   baseurl_source: spec_template
   description: Use this API to implement certification functionality. Certifications enable administrators and designated reviewers to review users' access to entitlements and decide whether to approve, revoke, or r
   name: SailPoint Certifications API
+  phrasing_intents:
+  - id: listIdentityCertifications
+    intent: List identity access certifications
+    question: Which identity access certifications are open to me?
+  - id: getIdentityCertification
+    intent: Get an identity certification
+    question: What are the details of one identity certification?
+  - id: listCertificationAccessReviewItems
+    intent: List access review items in a certification
+    question: Which access items are up for review in a certification?
+  - id: makeCertificationDecision
+    intent: Approve, revoke or acknowledge review items
+    question: How do I approve or revoke access items in a certification?
+  - id: reassignIdentityCertification
+    intent: Reassign identities or items in a certification
+    question: How do I hand over a certification to another reviewer?
+  - id: signOffIdentityCertification
+    intent: Finalize a certification
+    question: How do I close out a certification once all decisions are made?
+  - id: listCertificationReviewers
+    intent: List reviewers of a certification
+    question: Who are the reviewers assigned to a certification?
+  - id: listCertificationTasks
+    intent: List pending certification tasks
+    question: What tasks are still pending on a certification?
+  phrasing_ops: 9
   slug: sailpoint-certifications-api
 - baseURL_template: https://{tenant}.api.identitynow.com/v3
   baseurl_source: spec_template
   description: Use this API to retrieve and manage public identity information. Public identities represent users within the Identity Security Cloud platform, including their attributes, lifecycle state, and manager
   name: SailPoint Identities API
+  phrasing_intents:
+  - id: getPublicIdentities
+    intent: List public identities
+    question: Which identities are public in Identity Security Cloud?
+  - id: getPublicIdentity
+    intent: Get a public identity
+    question: How do I look up one public identity by ID?
+  - id: listIdentityProfiles
+    intent: List identity profiles
+    question: What identity profiles exist and which sources are authoritative?
+  - id: createIdentityProfile
+    intent: Create an identity profile
+    question: How do I map source attributes onto identities with an identity profile?
+  - id: getIdentityProfile
+    intent: Get an identity profile
+    question: How do I view the source and lifecycle settings of one identity profile?
+  - id: updateIdentityProfile
+    intent: Update an identity profile
+    question: How do I change the authoritative source on an existing identity profile?
+  - id: deleteIdentityProfile
+    intent: Delete an identity profile
+    question: How do I remove an identity profile?
+  phrasing_ops: 7
   slug: sailpoint-identities-api
 - baseURL_template: https://{tenant}.api.identitynow.com/v3
   baseurl_source: spec_template
   description: Use this API to implement and customize role functionality. Roles represent the broadest level of access and group one or more access profiles. When you create a role and configure it with role criter
   name: SailPoint Roles API
+  phrasing_intents:
+  - id: listRoles
+    intent: List roles
+    question: What roles exist in Identity Security Cloud?
+  - id: createRole
+    intent: Create a role
+    question: How do I create a role that groups access profiles?
+  - id: getRole
+    intent: Get a role
+    question: What access profiles and entitlements does a role include?
+  - id: patchRole
+    intent: Update a role
+    question: Can I patch a role to change its description?
+  - id: deleteRole
+    intent: Delete a role
+    question: How do I delete a role I no longer need?
+  - id: listRoleIdentities
+    intent: List identities assigned a role
+    question: Which identities currently have a given role?
+  - id: bulkDeleteRoles
+    intent: Delete several roles at once
+    question: Can I delete multiple roles in one request?
+  phrasing_ops: 7
   slug: sailpoint-roles-api
 artifact_total: 75
 collections:
@@ -131,7 +230,7 @@ common:
   url: finops/sailpoint-finops.yml
 - group: other
   href: https://artifacts.apis.io/sailpoint/capabilities/sailpoint-capability-edges.yml
-  title: ''
+  title: SailPoint Business Capability Map
   type: CapabilityMap
   url: capabilities/sailpoint-capability-edges.yml
 - group: company
@@ -356,7 +455,7 @@ common:
   type: DataLicense
   url: data-license/sailpoint-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sailpoint-oss/ui-plugin-templates
 created: '2025-02-17'
@@ -541,7 +640,7 @@ plans:
 - name: SailPoint Plans Pricing
   plan_count: 1
   slug: sailpoint-plans-pricing
-random_paper: 27
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: SailPoint Rate Limits
@@ -577,14 +676,14 @@ scopes:
   summary_line: 11 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 58.6
+  composite: 58.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -594,15 +693,15 @@ score:
       weight: 0.1
     base: 57.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.6
+    uncapped: 58.87
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 58.4
     catalog_earned_first_party: 0.0
     catalog_gap: 56.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.3
   facets:
     access_clarity: 36.2
     contract_governance: 27.3
@@ -615,7 +714,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.3
+  previous_composite: 58.6
   provenance:
     agentic_access: derived
     contracts:
@@ -628,9 +727,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -644,7 +743,7 @@ security:
 - kind: domain-security
   name: SailPoint Domain Security
   slug: sailpoint-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: sailpoint
 tags:
 - Access Governance

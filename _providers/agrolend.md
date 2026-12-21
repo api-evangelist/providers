@@ -28,47 +28,51 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
 - group: company
-  title: ''
+  title: Agrolend (site root 301-loops; this is the live About page)
   type: Website
   url: https://agrolend.agr.br/quem-somos/
 - group: operate
-  title: ''
+  title: Contato
   type: Support
   url: https://agrolend.agr.br/contato/
 - group: build
-  title: ''
+  title: Agrolend on GitHub (0 public repositories)
   type: GitHubOrganization
   url: https://github.com/Agrolend
 - group: company
-  title: ''
+  title: Informativo Agrolend - monthly market newsletter, PDF archive (last issue November 2024)
   type: Blog
   url: https://agrolend.agr.br/informativo-agrolend/
 - group: auth
-  title: ''
+  title: Relatorios e Politicas - audited financial statements, AML/PLD, conduct, PRSAC, cybersecurity
   type: Compliance
   url: https://agrolend.agr.br/relatorios/
 - group: auth
-  title: ''
+  title: Politica de Seguranca Cibernetica e Tratamento de Dados (February 2026)
   type: Security
   url: https://agrolend.agr.br/wp-content/uploads/2026/07/AGROLEND-CIBERSEGURANCA_FEV26.pdf
 - group: design
@@ -136,19 +140,19 @@ rate_limits:
   name: Agrolend Rate Limits
   slug: agrolend-rate-limits
 score:
-  band: emerging
+  band: minimal
   composite: 11.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -1.12
       facet: regulatory
       mean: 20.4
-      score: 12.6
+      score: 12.9
       weight: 0.15
     base: 12.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.09
+    uncapped: 11.14
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -179,9 +183,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 12.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -192,7 +196,7 @@ security:
 - kind: domain-security
   name: Agrolend Domain Security
   slug: agrolend-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DNSSEC
 slug: agrolend
 tags:
 - Company

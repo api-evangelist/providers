@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Moku Scripting API is a RESTful HTTP interface served by the Moku device itself. A client first POSTs an empty JSON object to moku/claim_ownership to mint a Moku-Client-Key, then POSTs JSON parame
@@ -138,7 +142,7 @@ common:
   url: https://apis.liquidinstruments.com/api/changelog/
 - group: operate
   href: https://artifacts.apis.io/liquid-instruments/changelog/liquid-instruments-changelog.yml
-  title: ''
+  title: Moku API changelog (captured)
   type: ChangeLog
   url: changelog/liquid-instruments-changelog.yml
 - group: build
@@ -238,7 +242,7 @@ overview: 'Liquid Instruments is listed with 2 APIs on the [APIs.io](https://api
 
 
   Liquid Instruments'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, code examples, pricing, and 31 more developer resources.'
-random_paper: 17
+random_paper: 1
 scopes:
 - name: Liquid Instruments Scopes
   scope_count: 5
@@ -246,18 +250,18 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials/deviceCode/implicit/password
 score:
   band: thin
-  composite: 38.2
+  composite: 38.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
     base: 36.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.21
+    uncapped: 38.15
   coverage:
     artifact_dirs: 22
     catalog_earned: 37.0
@@ -265,7 +269,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 51.1
     contract_governance: 4.5
@@ -280,7 +284,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.1
+  previous_composite: 38.2
   provenance:
     conformance: derived
   regulatory:
@@ -288,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

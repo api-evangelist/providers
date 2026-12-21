@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Wholesale reseller API for domain-name lookup, registration, transfer, renewal, DNS-zone management and TLS/SSL certificate ordering. An XML-over-HTTPS POST protocol authenticated with a reseller user
@@ -206,21 +210,21 @@ overview: 'Tucows is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Tucows'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, authentication, and 22 more developer resources.'
-random_paper: 5
+random_paper: 37
 score:
   band: developing
   composite: 42.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.69
+      contribution: -0.66
       facet: regulatory
       mean: 20.4
-      score: 15.8
+      score: 16.0
       weight: 0.15
     base: 43.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.59
+    uncapped: 42.62
   coverage:
     artifact_dirs: 23
     catalog_earned: 37.0
@@ -228,7 +232,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 4.5
@@ -236,7 +240,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 42.9
+  previous_composite: 42.6
   provenance:
     conformance: derived
     mcp: derived
@@ -246,9 +250,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 15.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

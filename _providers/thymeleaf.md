@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The core Thymeleaf template engine library providing HTML, XML, TEXT, JavaScript, and CSS template mode processing. Includes the Standard Dialect with th:text, th:each, th:if, th:unless, th:switch, th
@@ -113,6 +117,10 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/thymeleaf/refs/heads/main/json-ld/thymeleaf-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.thymeleaf.org/ecosystem
 created: '2026-03-16'
 description: Thymeleaf is a modern server-side Java template engine for both web and standalone environments, capable of processing HTML, XML, JavaScript, CSS, and plain text. Its primary goal is to bring elegant natural templates to development workflows — HTML pages that can be correctly displayed in browsers as static prototypes while also working as dynamic server-side templates. With over 3,000 GitHub stars, Thymeleaf 3.1 offers deep Spring Framework integration via the Spring Standard Dialect using Spring EL, extensive tool support for Eclipse and IntelliJ IDEA, and an extensible dialect system. It is widely used in Spring Boot web applications as the standard server-side rendering solution.
 examples:
@@ -152,12 +160,12 @@ overview: 'Thymeleaf is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The Thymeleaf catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Thymeleaf''s developer surface includes documentation and 12 more developer resources.'
+  Thymeleaf''s developer surface includes documentation and 13 more developer resources.'
 plans:
 - name: Thymeleaf Plans Pricing
   plan_count: 3
   slug: thymeleaf-plans-pricing
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 5
   name: Thymeleaf Rate Limits
@@ -176,18 +184,18 @@ rules:
   slug: thymeleaf-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 19.1
+  composite: 19.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     base: 20.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.14
+    uncapped: 19.44
   coverage:
     artifact_dirs: 12
     catalog_earned: 55.3
@@ -195,7 +203,7 @@ score:
     catalog_gap: 59.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 6.4
     contract_governance: 9.8
@@ -203,16 +211,16 @@ score:
     developer_ergonomics: 20.9
     discoverability: 62.5
     operational_transparency: 26.2
-  previous_composite: 19.2
+  previous_composite: 19.1
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -223,7 +231,7 @@ security:
 - kind: domain-security
   name: Thymeleaf Domain Security
   slug: thymeleaf-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: thymeleaf
 tags:
 - HTML

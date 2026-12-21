@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 27
 apis:
 - description: Workday is a cloud HCM, payroll, and finance suite with a Web Services / REST API catalog spanning Human Capital Management, Payroll, Recruiting, Talent, and Time Tracking.
@@ -242,7 +246,7 @@ overview: 'HR & People is listed with 27 APIs on the [APIs.io](https://apis.io/)
 
 
   HR & People''s developer surface includes code examples and 10 more developer resources.'
-random_paper: 0
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -257,18 +261,18 @@ rules:
   slug: hr-and-people-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 16.1
+  composite: 16.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.35
+      contribution: -0.93
       facet: regulatory
       mean: 18.8
-      score: 9.8
+      score: 12.6
       weight: 0.15
     base: 17.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.14
+    uncapped: 16.56
   coverage:
     artifact_dirs: 9
     catalog_earned: 53.8
@@ -276,7 +280,7 @@ score:
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 10.6
     contract_governance: 23.5
@@ -291,9 +295,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

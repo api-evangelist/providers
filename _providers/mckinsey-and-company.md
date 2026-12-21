@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 21
 common:
@@ -83,7 +87,7 @@ common:
   type: ContributionGuide
   url: https://github.com/mckinsey/vizro/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/mckinsey/vizro/blob/main/LICENSE
 - group: auth
@@ -104,7 +108,7 @@ common:
   type: About
   url: https://www.mckinsey.com/about-us
 - group: other
-  title: ''
+  title: McKinsey Capabilities (cross-cutting practices)
   type: Capabilities
   url: https://www.mckinsey.com/capabilities
 - group: other
@@ -112,79 +116,79 @@ common:
   type: Industries
   url: https://www.mckinsey.com/industries
 - group: other
-  title: ''
+  title: McKinsey Insights
   type: KnowledgeCenter
   url: https://www.mckinsey.com/featured-insights
 - group: other
-  title: ''
+  title: McKinsey Quarterly
   type: KnowledgeCenter
   url: https://www.mckinsey.com/quarterly/overview
 - group: other
-  title: ''
+  title: McKinsey Global Institute (MGI)
   type: KnowledgeCenter
   url: https://www.mckinsey.com/mgi/overview
 - group: other
-  title: ''
+  title: McKinsey Digital
   type: Hub
   url: https://www.mckinsey.com/capabilities/mckinsey-digital/how-we-help-clients
 - group: other
-  title: ''
+  title: QuantumBlack, AI by McKinsey
   type: Hub
   url: https://www.mckinsey.com/capabilities/quantumblack/how-we-help-clients
 - group: other
-  title: ''
+  title: McKinsey Technology
   type: Hub
   url: https://www.mckinsey.com/capabilities/mckinsey-digital/how-we-help-clients/mckinsey-technology
 - group: other
-  title: ''
+  title: Leap by McKinsey (business building)
   type: Hub
   url: https://www.mckinsey.com/capabilities/leap/how-we-help-clients
 - group: other
-  title: ''
+  title: McKinsey Sustainability
   type: Hub
   url: https://www.mckinsey.com/capabilities/sustainability/how-we-help-clients
 - group: build
-  title: ''
+  title: Lilli (internal generative-AI assistant)
   type: Tools
   url: https://www.mckinsey.com/about-us/new-at-mckinsey-blog/meet-lilli-our-generative-ai-tool
 - group: other
-  title: ''
+  title: The McKinsey Podcast
   type: Podcast
   url: https://www.mckinsey.com/featured-insights/mckinsey-podcast
 - group: build
-  title: ''
+  title: McKinsey (official)
   type: GitHubOrganization
   url: https://github.com/mckinsey
 - group: build
-  title: ''
+  title: Kedro (LF AI & Data, originated at QuantumBlack)
   type: GitHubOrganization
   url: https://github.com/kedro-org
 - group: build
-  title: ''
+  title: Vizro (low-code data-visualization toolkit)
   type: GitHubRepository
   url: https://github.com/mckinsey/vizro
 - group: build
-  title: ''
+  title: Agents-at-Scale ARK (Kubernetes-native agentic framework)
   type: GitHubRepository
   url: https://github.com/mckinsey/agents-at-scale-ark
 - group: build
-  title: ''
+  title: Agents-at-Scale Marketplace
   type: GitHubRepository
   url: https://github.com/mckinsey/agents-at-scale-marketplace
 - group: build
-  title: ''
+  title: CausalNex (Bayesian-network causal reasoning)
   type: GitHubRepository
   url: https://github.com/mckinsey/causalnex
 - group: build
-  title: ''
+  title: QuantumBlack Design System
   type: GitHubRepository
   url: https://github.com/mckinsey/quantumblack-design-system
 - group: build
-  title: ''
+  title: qbstyles (QuantumBlack Matplotlib themes)
   type: GitHubRepository
   url: https://github.com/mckinsey/qbstyles
 - group: build
-  title: ''
+  title: Kedro (production-grade data and ML pipelines)
   type: GitHubRepository
   url: https://github.com/kedro-org/kedro
 - group: company
@@ -196,7 +200,7 @@ common:
   type: X
   url: https://x.com/McKinsey
 - group: learn
-  title: ''
+  title: McKinsey & Company
   type: YouTube
   url: https://www.youtube.com/@McKinsey
 - group: company
@@ -278,21 +282,21 @@ plans:
 - name: McKinsey & Company Plans Pricing
   plan_count: 3
   slug: mckinsey-and-company-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: McKinsey & Company Rate Limits
   slug: mckinsey-and-company-rate-limits
 score:
   band: emerging
-  composite: 25.8
+  composite: 26.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.46
+      contribution: 0.63
       facet: regulatory
       mean: 15.1
-      score: 18.2
+      score: 19.3
       weight: 0.15
     - against: base
       contribution: 8.3
@@ -301,7 +305,7 @@ score:
       weight: 0.1
     base: 17.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.8
+    uncapped: 25.97
   coverage:
     artifact_dirs: 11
     catalog_earned: 40.0
@@ -309,7 +313,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 21.3
     contract_governance: 0.0
@@ -332,9 +336,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

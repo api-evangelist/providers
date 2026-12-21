@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -220,7 +224,7 @@ common:
   url: finops/google-cloud-talent-solution-finops.yml
 - group: other
   href: https://artifacts.apis.io/google-cloud-talent-solution/capabilities/google-cloud-talent-solution-capability-edges.yml
-  title: ''
+  title: Google Cloud Talent Solution Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-talent-solution-capability-edges.yml
 - group: company
@@ -269,6 +273,10 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: company
   title: ''
   type: Blog
@@ -314,12 +322,12 @@ overview: 'Google Cloud Talent Solution is listed with 1 API on the [APIs.io](ht
   The Google Cloud Talent Solution catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Cloud Talent Solution''s developer surface includes sandbox, documentation, API reference, support, changelog, authentication, getting-started guide, and 35 more developer resources.'
+  Google Cloud Talent Solution''s developer surface includes sandbox, documentation, API reference, support, changelog, authentication, getting-started guide, and 36 more developer resources.'
 plans:
 - name: Google Cloud Talent Solution Plans Pricing
   plan_count: 4
   slug: google-cloud-talent-solution-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 6
   name: Google Cloud Talent Solution Rate Limits
@@ -354,25 +362,25 @@ scopes:
   slug: google-cloud-talent-solution-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: exemplar
-  composite: 68.0
+  band: strong
+  composite: 65.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.49
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 38.4
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 62.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.02
+    uncapped: 65.4
   coverage:
     artifact_dirs: 35
     catalog_earned: 86.8
@@ -380,7 +388,7 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: -2.6
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -388,7 +396,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 71.4
-  previous_composite: 71.0
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -404,13 +412,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/google-cloud-talent-solution/google-cloud-talent-solution-2026-08-17T083409.png
 security:
 - kind: authentication

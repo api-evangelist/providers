@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 1
@@ -554,7 +558,7 @@ common:
   url: plans/aws-lambda-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/aws-lambda/capabilities/aws-lambda-capability-edges.yml
-  title: ''
+  title: AWS Lambda Business Capability Map
   type: CapabilityMap
   url: capabilities/aws-lambda-capability-edges.yml
 - group: operate
@@ -570,7 +574,7 @@ common:
   type: ContributionGuide
   url: https://github.com/awsdocs/aws-lambda-developer-guide/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT-0
   type: License
   url: https://github.com/awsdocs/aws-lambda-developer-guide/blob/main/LICENSE
 - group: build
@@ -715,67 +719,67 @@ common:
   url: vocabulary/aws-lambda-vocabulary.yaml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-deploy-function-workflow.yml
-  title: ''
+  title: AWS Lambda Deploy a Function and Verify It Runs
   type: Arazzo
   url: arazzo/aws-lambda-deploy-function-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-update-code-publish-version-workflow.yml
-  title: ''
+  title: AWS Lambda Ship New Code and Cut an Immutable Version
   type: Arazzo
   url: arazzo/aws-lambda-update-code-publish-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-alias-release-workflow.yml
-  title: ''
+  title: AWS Lambda Release a Version Behind an Alias
   type: Arazzo
   url: arazzo/aws-lambda-alias-release-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-canary-traffic-shift-workflow.yml
-  title: ''
+  title: AWS Lambda Shift Canary Traffic Across Two Versions
   type: Arazzo
   url: arazzo/aws-lambda-canary-traffic-shift-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-publish-layer-attach-workflow.yml
-  title: ''
+  title: AWS Lambda Publish a Layer Version and Attach It to a Function
   type: Arazzo
   url: arazzo/aws-lambda-publish-layer-attach-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-layer-discovery-workflow.yml
-  title: ''
+  title: AWS Lambda Find a Compatible Layer Version to Attach
   type: Arazzo
   url: arazzo/aws-lambda-layer-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-event-source-mapping-onboard-workflow.yml
-  title: ''
+  title: AWS Lambda Wire an Event Source to a Function
   type: Arazzo
   url: arazzo/aws-lambda-event-source-mapping-onboard-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-function-url-expose-workflow.yml
-  title: ''
+  title: AWS Lambda Expose a Function Over an HTTPS Function URL
   type: Arazzo
   url: arazzo/aws-lambda-function-url-expose-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-provisioned-concurrency-warmup-workflow.yml
-  title: ''
+  title: AWS Lambda Warm a Release with Provisioned Concurrency
   type: Arazzo
   url: arazzo/aws-lambda-provisioned-concurrency-warmup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-reserved-concurrency-guardrail-workflow.yml
-  title: ''
+  title: AWS Lambda Cap a Function with Reserved Concurrency
   type: Arazzo
   url: arazzo/aws-lambda-reserved-concurrency-guardrail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-tag-function-workflow.yml
-  title: ''
+  title: AWS Lambda Tag a Function for Cost Allocation
   type: Arazzo
   url: arazzo/aws-lambda-tag-function-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-function-teardown-workflow.yml
-  title: ''
+  title: AWS Lambda Tear a Function Down in Dependency Order
   type: Arazzo
   url: arazzo/aws-lambda-function-teardown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-lambda/arazzo/aws-lambda-function-inventory-audit-workflow.yml
-  title: ''
+  title: AWS Lambda Audit a Function's Versions, Aliases, and Event Sources
   type: Arazzo
   url: arazzo/aws-lambda-function-inventory-audit-workflow.yml
 - group: company
@@ -1327,7 +1331,7 @@ plans:
 - name: AWS Lambda Price Estimates
   plan_count: 0
   slug: aws-lambda-price-estimates
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 25
   name: AWS Lambda Rate Limits
@@ -1382,14 +1386,14 @@ rules:
   slug: aws-lambda-spectral-rules
 score:
   band: exemplar
-  composite: 76.2
+  composite: 76.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: base
       contribution: -3.64
@@ -1404,7 +1408,7 @@ score:
       weight: 0.1
     base: 76.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.24
+    uncapped: 76.45
   coverage:
     artifact_dirs: 49
     catalog_earned: 90.0
@@ -1412,7 +1416,7 @@ score:
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -1428,7 +1432,7 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 75.9
+  previous_composite: 76.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1444,9 +1448,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

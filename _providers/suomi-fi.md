@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -151,7 +155,7 @@ artifact_total: 32
 common:
 - group: other
   href: https://artifacts.apis.io/suomi-fi/capabilities/suomi-fi-capability-edges.yml
-  title: ''
+  title: Suomi.fi Business Capability Map
   type: CapabilityMap
   url: capabilities/suomi-fi-capability-edges.yml
 - group: agent
@@ -233,11 +237,11 @@ common:
   type: PrivacyPolicy
   url: https://kehittajille.suomi.fi/services/finnish-interoperability-platform/what-is-the-interoperability-platform/privacy-statement-for-the-interoperability-platform
 - group: commercial
-  title: ''
+  title: Suomi.fi Payments pricing
   type: Pricing
   url: https://kehittajille.suomi.fi/services/payments/pricing
 - group: commercial
-  title: ''
+  title: Suomi.fi Payments price list (State Treasury / Valtiokonttori)
   type: Pricing
   url: https://www.valtiokonttori.fi/en/services/services-for-the-economy-of-municipalities-and-well-being-areas/suomi-fi-payments-an-online-payment-service/
 - group: commercial
@@ -277,31 +281,31 @@ common:
   type: Blog
   url: https://kehittajille.suomi.fi/ajankohtaista
 - group: start
-  title: ''
+  title: Finnish Service Catalogue (PTV) API v12 - technical documentation for the implementer (API key, versions, environments)
   type: GettingStarted
   url: https://kehittajille.suomi.fi/services/servicecatalogue/utilisation-of-fsc-data-and-integrations/technical-documentation-for-the-implementer-of-the-integration-api-version-12
 - group: start
-  title: ''
+  title: Deployment of Suomi.fi e-Authorizations
   type: GettingStarted
   url: https://kehittajille.suomi.fi/services/e-authorizations/deployment
 - group: start
-  title: ''
+  title: Deployment of the Suomi.fi Data Exchange Layer
   type: GettingStarted
   url: https://kehittajille.suomi.fi/services/data-exchange-layer/deployment
 - group: build
-  title: ''
+  title: Suomi.fi e-Authorizations (Valtuudet) Web API Node.js client (README calls it a test client)
   type: SDKs
   url: https://github.com/vrk-kpa/roles-auths-web-api-node-client
 - group: operate
-  title: ''
+  title: Finnish Service Catalogue (PTV) user support - ptv-tuki@dvv.fi, including the IN and OUT interfaces
   type: Support
   url: https://kehittajille.suomi.fi/services/servicecatalogue/what-is-suomi-fi-finnish-service-catalogue/user-support
 - group: operate
-  title: ''
+  title: Suomi.fi e-Authorizations - deployment support and customer service for organisations
   type: Support
   url: https://kehittajille.suomi.fi/services/e-authorizations/contact-us
 - group: operate
-  title: ''
+  title: Suomi.fi Data Exchange Layer - general and technical support
   type: Support
   url: https://kehittajille.suomi.fi/services/data-exchange-layer/contact-us
 - group: build
@@ -313,7 +317,7 @@ common:
   type: Login
   url: https://palveluhallinta.suomi.fi/
 - group: start
-  title: ''
+  title: Data Exchange Layer catalogue
   type: Portal
   url: https://liityntakatalogi.suomi.fi/
 created: '2026-11-10'
@@ -359,7 +363,7 @@ plans:
 - name: Suomi.fi Plans Pricing
   plan_count: 10
   slug: suomi-fi-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Suomi.fi Rate Limits
@@ -379,26 +383,26 @@ rules:
   slug: suomi-fi-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.81
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 32.0
       weight: 0.15
     base: 55.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.78
+    uncapped: 58.02
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 71.2
     catalog_earned_first_party: 12.0
     catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -420,7 +424,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.1
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -435,9 +439,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

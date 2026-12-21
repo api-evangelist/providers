@@ -37,7 +37,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/duesvo-com/capabilities/duesvo-com-capability-edges.yml
-  title: ''
+  title: Duesvo Business Capability Map
   type: CapabilityMap
   url: capabilities/duesvo-com-capability-edges.yml
 - group: agent
@@ -177,7 +177,7 @@ plans:
 - name: Duesvo Plans Pricing
   plan_count: 2
   slug: duesvo-com-plans-pricing
-random_paper: 18
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 90

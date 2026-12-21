@@ -38,7 +38,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/dataroompicker-com/capabilities/dataroompicker-com-capability-edges.yml
-  title: ''
+  title: Data Room Picker Business Capability Map
   type: CapabilityMap
   url: capabilities/dataroompicker-com-capability-edges.yml
 - group: agent
@@ -156,7 +156,7 @@ overview: 'Data Room Picker publishes 1 API contract, indexed on the [APIs.io](h
 
 
   Data Room Picker''s developer surface includes authentication and 20 more developer resources.'
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 90

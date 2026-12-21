@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 13
 apis:
 - description: The University's own API developer portal and gateway — a self-hosted Gravitee API Management deployment. The portal REST API answers anonymously and is, in practice, the University's API discovery su
@@ -513,7 +517,7 @@ artifact_total: 118
 common:
 - group: other
   href: https://artifacts.apis.io/university-of-helsinki/capabilities/university-of-helsinki-capability-edges.yml
-  title: ''
+  title: University of Helsinki Business Capability Map
   type: CapabilityMap
   url: capabilities/university-of-helsinki-capability-edges.yml
 - group: company
@@ -596,11 +600,6 @@ common:
   title: ''
   type: AIPolicy
   url: https://studies.helsinki.fi/instructions/article/using-ai-support-learning
-- group: docs
-  href: https://artifacts.apis.io/university-of-helsinki/openapi/university-of-helsinki-hy-organisation-api-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/university-of-helsinki-hy-organisation-api-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/university-of-helsinki/json-schema/university-of-helsinki-hy-organisation-api-schemas.json
   title: ''
@@ -762,12 +761,12 @@ overview: 'University of Helsinki publishes 13 API contracts, indexed on the [AP
   The University of Helsinki catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Helsinki''s developer surface includes API reference, documentation, GitHub presence, engineering blog, product news, authentication, code examples, and 34 more developer resources.'
+  University of Helsinki''s developer surface includes API reference, documentation, GitHub presence, engineering blog, product news, authentication, code examples, and 33 more developer resources.'
 plans:
 - name: University of Helsinki Plans Pricing
   plan_count: 3
   slug: university-of-helsinki-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: University of Helsinki Rate Limits
@@ -791,14 +790,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.7
+  composite: 49.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.86
+      contribution: 3.66
       facet: regulatory
       mean: 18.4
-      score: 44.1
+      score: 42.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -808,7 +807,7 @@ score:
       weight: 0.1
     base: 46.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.73
+    uncapped: 49.54
   coverage:
     artifact_dirs: 30
     catalog_earned: 70.8
@@ -832,7 +831,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 49.9
+  previous_composite: 49.7
   provenance:
     conformance: first-party
     contracts:
@@ -845,9 +844,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 44.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

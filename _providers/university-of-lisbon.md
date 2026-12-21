@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: OAI-PMH 2.0 metadata harvesting interface over the DSpace 7.6.1 institutional open-access repository. Operating since November 2002; 100,245 items; twelve metadata formats including oai_dc, marcxml, m
@@ -124,7 +128,7 @@ artifact_total: 37
 common:
 - group: other
   href: https://artifacts.apis.io/university-of-lisbon/capabilities/university-of-lisbon-capability-edges.yml
-  title: ''
+  title: University of Lisbon Business Capability Map
   type: CapabilityMap
   url: capabilities/university-of-lisbon-capability-edges.yml
 - group: company
@@ -187,11 +191,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/school/universidade-de-lisboa/
-- group: docs
-  href: https://artifacts.apis.io/university-of-lisbon/openapi/university-of-lisbon-fenixedu-academic-api-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/university-of-lisbon-fenixedu-academic-api-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/university-of-lisbon/json-schema/university-of-lisbon-fenixedu-degree.json
   title: ''
@@ -352,12 +351,12 @@ overview: 'University of Lisbon publishes 1 API contract, indexed on the [APIs.i
   The University of Lisbon catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  University of Lisbon''s developer surface includes documentation, API reference, support, code examples, authentication, and 30 more developer resources.'
+  University of Lisbon''s developer surface includes documentation, API reference, support, code examples, authentication, and 29 more developer resources.'
 plans:
 - name: University of Lisbon Plans Pricing
   plan_count: 2
   slug: university-of-lisbon-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: University of Lisbon Rate Limits
@@ -377,14 +376,14 @@ rules:
   slug: university-of-lisbon-rules
 score:
   band: thin
-  composite: 37.9
+  composite: 38.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.03
+      contribution: 0.21
       facet: regulatory
       mean: 18.4
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -394,7 +393,7 @@ score:
       weight: 0.1
     base: 38.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.89
+    uncapped: 38.07
   coverage:
     artifact_dirs: 25
     catalog_earned: 54.0
@@ -402,7 +401,7 @@ score:
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.2
   facets:
     access_clarity: 31.9
     contract_governance: 15.2
@@ -418,7 +417,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 39.5
+  previous_composite: 37.9
   provenance:
     conformance: first-party
     contracts:
@@ -431,9 +430,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -447,7 +446,7 @@ security:
 - kind: domain-security
   name: University of Lisbon Domain Security
   slug: university-of-lisbon-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: university-of-lisbon
 tags:
 - University

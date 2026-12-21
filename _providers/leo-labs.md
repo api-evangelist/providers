@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.leolabs.space/v1
@@ -216,7 +220,7 @@ overview: 'LeoLabs publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   LeoLabs'' developer surface includes documentation, signup flow, engineering blog, support, authentication, CLI, and 23 more developer resources.'
-random_paper: 27
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -237,14 +241,14 @@ scopes:
   summary_line: 7 scopes
 score:
   band: thin
-  composite: 34.6
+  composite: 34.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -254,7 +258,7 @@ score:
       weight: 0.1
     base: 31.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.61
+    uncapped: 34.78
   coverage:
     artifact_dirs: 29
     catalog_earned: 41.5
@@ -270,7 +274,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 66.1
     operational_transparency: 9.5
-  previous_composite: 34.4
+  previous_composite: 34.6
   provenance:
     conformance: derived
     contracts:
@@ -285,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

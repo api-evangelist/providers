@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -26,29 +27,46 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
+- group: auth
+  href: https://artifacts.apis.io/cayena/security/cayena-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/cayena-domain-security.yml
 - group: company
   title: ''
   type: Website
   url: https://cayena.com/
+coverage:
+  checked: '2026-12-19'
+  detail: The main site renders only a JavaScript shell and no machine‑readable API documentation is available.
+  evidence:
+  - status: 200
+    url: https://cayena.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Cayena is a Brazilian B2B technology company operating an e-procurement marketplace and embedded-fintech platform for the food-service industry. It connects restaurants, bars, hotels, and other food-service buyers with food, beverage, and supply distributors, streamlining ordering, catalog discovery, and fulfillment while layering in payments and short-term credit (buy-now-pay-later) so operators can purchase supplies and defer payment. Headquartered in Sao Paulo, Cayena is backed by venture investors including Canaan Partners. This API Evangelist profile was surfaced as a portfolio company lead; no public developer API, OpenAPI, or developer portal has been confirmed for Cayena at the time of enrichment.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cayena.png
@@ -58,29 +76,29 @@ name: Cayena
 nav: Providers
 network: true
 overview: Cayena is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketplace, B2B, Food and Beverage, and E-Commerce.
-random_paper: 9
+random_paper: 25
 score:
   band: minimal
-  composite: 1.9
+  composite: 2.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.93
+      contribution: -2.63
       facet: regulatory
       mean: 19.5
-      score: 0.0
+      score: 2.0
       weight: 0.15
     base: 4.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.9
+    uncapped: 2.2
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 4
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -95,12 +113,6 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 1.9
   provenance: null
   regulatory:
@@ -108,15 +120,20 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/cayena/cayena-2026-10-11T102756.png
+security:
+- kind: domain-security
+  name: Cayena Domain Security
+  slug: cayena-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: cayena
 tags:
 - Company

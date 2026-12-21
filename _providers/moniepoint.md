@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -633,7 +637,7 @@ common:
   url: vendors/moniepoint-vendors.yml
 - group: other
   href: https://artifacts.apis.io/moniepoint/capabilities/moniepoint-capability-edges.yml
-  title: ''
+  title: Moniepoint Business Capability Map
   type: CapabilityMap
   url: capabilities/moniepoint-capability-edges.yml
 - group: agent
@@ -662,67 +666,67 @@ common:
   url: https://www.postman.com/kinlaneapi/moniepoint/overview
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-bulk-disbursement-workflow.yml
-  title: ''
+  title: Moniepoint Bulk Disbursement
   type: Arazzo
   url: arazzo/moniepoint-bulk-disbursement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-card-charge-otp-workflow.yml
-  title: ''
+  title: Moniepoint Card Charge With OTP
   type: Arazzo
   url: arazzo/moniepoint-card-charge-otp-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-collect-bank-transfer-workflow.yml
-  title: ''
+  title: Moniepoint Collect Via Bank Transfer
   type: Arazzo
   url: arazzo/moniepoint-collect-bank-transfer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-kyc-reserve-account-workflow.yml
-  title: ''
+  title: Moniepoint KYC Verified Virtual Account
   type: Arazzo
   url: arazzo/moniepoint-kyc-reserve-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-pay-bill-workflow.yml
-  title: ''
+  title: Moniepoint Pay A Bill
   type: Arazzo
   url: arazzo/moniepoint-pay-bill-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-pos-push-payment-workflow.yml
-  title: ''
+  title: Moniepoint POS Push Payment
   type: Arazzo
   url: arazzo/moniepoint-pos-push-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-recurring-mandate-debit-workflow.yml
-  title: ''
+  title: Moniepoint Recurring Mandate Debit
   type: Arazzo
   url: arazzo/moniepoint-recurring-mandate-debit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-refund-collected-payment-workflow.yml
-  title: ''
+  title: Moniepoint Refund A Collected Payment
   type: Arazzo
   url: arazzo/moniepoint-refund-collected-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-reserve-virtual-account-workflow.yml
-  title: ''
+  title: Moniepoint Reserve Virtual Account
   type: Arazzo
   url: arazzo/moniepoint-reserve-virtual-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-single-transfer-otp-workflow.yml
-  title: ''
+  title: Moniepoint Single Transfer With OTP
   type: Arazzo
   url: arazzo/moniepoint-single-transfer-otp-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-verify-and-disburse-workflow.yml
-  title: ''
+  title: Moniepoint Verify And Disburse
   type: Arazzo
   url: arazzo/moniepoint-verify-and-disburse-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-virtual-account-with-limit-workflow.yml
-  title: ''
+  title: Moniepoint Virtual Account With Limit Profile
   type: Arazzo
   url: arazzo/moniepoint-virtual-account-with-limit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/moniepoint/arazzo/moniepoint-wallet-balance-check-workflow.yml
-  title: ''
+  title: Moniepoint Create Wallet And Check Balance
   type: Arazzo
   url: arazzo/moniepoint-wallet-balance-check-workflow.yml
 - group: company
@@ -730,23 +734,23 @@ common:
   type: Website
   url: https://moniepoint.com
 - group: start
-  title: ''
+  title: Monnify Developer Portal
   type: Portal
   url: https://developers.monnify.com
 - group: docs
-  title: ''
+  title: Monnify API Reference
   type: Documentation
   url: https://developers.monnify.com/api
 - group: docs
-  title: ''
+  title: Moniepoint POS API Documentation
   type: Documentation
   url: https://docs.pos.moniepoint.com
 - group: docs
-  title: ''
+  title: Monnify Confluence Archive
   type: Documentation
   url: https://teamapt.atlassian.net/wiki/spaces/MON/pages
 - group: docs
-  title: ''
+  title: Moniepoint POS Developer Support (Confluence)
   type: Documentation
   url: https://teamapt.atlassian.net/wiki/spaces/EI/pages
 - group: operate
@@ -754,11 +758,11 @@ common:
   type: ChangeLog
   url: https://developers.monnify.com/docs/change-logs
 - group: company
-  title: ''
+  title: Monnify Developer Blog
   type: Blog
   url: https://developers.monnify.com/blog
 - group: company
-  title: ''
+  title: Moniepoint Engineering Blog
   type: Blog
   url: https://engineering.moniepoint.com
 - group: company
@@ -786,11 +790,11 @@ common:
   type: PrivacyPolicy
   url: https://moniepoint.com/ng/privacy-policy
 - group: start
-  title: ''
+  title: Monnify Sign Up
   type: Signup
   url: https://app.monnify.com/create-account
 - group: start
-  title: ''
+  title: Moniepoint Business Sign Up
   type: Signup
   url: https://app.moniepoint.com/signup
 - group: start
@@ -810,11 +814,11 @@ common:
   type: Careers
   url: https://moniepoint.com/careers
 - group: build
-  title: ''
+  title: dart-flow (Dart async stream library)
   type: SDKs
   url: https://github.com/Moniepoint/dart-flow
 - group: build
-  title: ''
+  title: MonnifyEase (community Python wrapper)
   type: SDKs
   url: https://github.com/cla-bit/MonnifyEase
 - group: design
@@ -948,7 +952,7 @@ plans:
 - name: Moniepoint Plans Pricing
   plan_count: 3
   slug: moniepoint-plans-pricing
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 9
   name: Moniepoint Rate Limits
@@ -979,14 +983,14 @@ rules:
   slug: moniepoint-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.55
+      contribution: 0.69
       facet: regulatory
       mean: 19.5
-      score: 23.2
+      score: 24.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -994,9 +998,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.98
+    base: 52.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.83
+    uncapped: 51.99
   coverage:
     artifact_dirs: 41
     catalog_earned: 67.0
@@ -1004,11 +1008,11 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.2
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 66.6
+    contract_quality: 66.7
     developer_ergonomics: 39.0
     discoverability: 75.0
     operational_transparency: 42.9
@@ -1019,7 +1023,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 46.6
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1035,10 +1039,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 23.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 24.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -159,7 +163,7 @@ common:
   url: https://www.fawry.com/feed/
 - group: other
   href: https://artifacts.apis.io/fawry/capabilities/fawry-capability-edges.yml
-  title: ''
+  title: Fawry Business Capability Map
   type: CapabilityMap
   url: capabilities/fawry-capability-edges.yml
 - group: agent
@@ -189,27 +193,27 @@ common:
   type: Documentation
   url: https://developer.fawrystaging.com/docs-home
 - group: docs
-  title: ''
+  title: Server APIs Overview
   type: Documentation
   url: https://developer.fawrystaging.com/docs/server-apis/server-apis-overview
 - group: docs
-  title: ''
+  title: Mobile SDKs Overview
   type: Documentation
   url: https://developer.fawrystaging.com/docs/sdks/sdks-overview
 - group: build
-  title: ''
+  title: E-Commerce Plugins Overview
   type: Plugins
   url: https://developer.fawrystaging.com/docs/plugins/plugins-overview
 - group: docs
-  title: ''
+  title: Express Checkout
   type: Documentation
   url: https://developer.fawrystaging.com/docs/express-checkout/checkout-integration-overview
 - group: docs
-  title: ''
+  title: Pay By Link
   type: Documentation
   url: https://developer.fawrystaging.com/docs/pay-by-link-overview
 - group: start
-  title: ''
+  title: Merchant Registration
   type: Signup
   url: https://fawrypay.online/merchant/register
 - group: operate
@@ -217,7 +221,7 @@ common:
   type: Support
   url: https://developer.fawrystaging.com/contact-us
 - group: operate
-  title: ''
+  title: Ticket Tracking
   type: Support
   url: https://developer.fawrystaging.com/ticket-tracking
 - group: build
@@ -225,83 +229,83 @@ common:
   type: GitHubOrganization
   url: https://github.com/FawryPay
 - group: build
-  title: ''
+  title: FawryPaySDK (iOS)
   type: SDKs
   url: https://github.com/FawryPay/FawryPaySDK
 - group: build
-  title: ''
+  title: FawryPaySDK Swift Package Manager (iOS)
   type: SDKs
   url: https://github.com/FawryPay/FawryPaySPM
 - group: build
-  title: ''
+  title: FawryPaySDK-AVL (iOS)
   type: SDKs
   url: https://github.com/FawryPay/FawryPaySDK-AVL
 - group: build
-  title: ''
+  title: FawryPayAVLSPM (iOS SPM)
   type: SDKs
   url: https://github.com/FawryPay/FawryPayAVLSPM
 - group: build
-  title: ''
+  title: FawryPaySDK-Registered (iOS)
   type: SDKs
   url: https://github.com/FawryPay/FawryPaySDK-Registered
 - group: build
-  title: ''
+  title: FawryPaySDK-Microfinance (iOS)
   type: SDKs
   url: https://github.com/FawryPay/FawryPaySDK-Microfinance
 - group: build
-  title: ''
+  title: Android Anonymous Sample
   type: CodeExamples
   url: https://github.com/FawryPay/Android-Fawrypay-Anonymous-sample
 - group: build
-  title: ''
+  title: Android AVL Sample
   type: CodeExamples
   url: https://github.com/FawryPay/Android-Fawrypay-AVL-sample
 - group: build
-  title: ''
+  title: iOS Anonymous Sample
   type: CodeExamples
   url: https://github.com/FawryPay/iOS-Fawrypay-Anonymous-sample
 - group: build
-  title: ''
+  title: iOS AVL Sample
   type: CodeExamples
   url: https://github.com/FawryPay/IOS-Fawrypay-AVL-Sample
 - group: build
-  title: ''
+  title: Flutter Anonymous Sample
   type: CodeExamples
   url: https://github.com/FawryPay/Flutter-Fawrypay-Anonymous-sample
 - group: build
-  title: ''
+  title: Flutter NFC Sample
   type: CodeExamples
   url: https://github.com/FawryPay/Flutter-Fawry-NFC-Sample
 - group: build
-  title: ''
+  title: React Native Anonymous Sample
   type: CodeExamples
   url: https://github.com/FawryPay/ReactNative-Fawrypay-Anonymous-sample
 - group: build
-  title: ''
+  title: React Native Registered Sample
   type: CodeExamples
   url: https://github.com/FawryPay/ReactNative-Fawrypay-Registered-Sample
 - group: other
-  title: ''
+  title: Online Checkout
   type: Product
   url: https://www.fawry.com/business/acceptance/online-checkout/
 - group: other
-  title: ''
+  title: Payment Link
   type: Product
   url: https://www.fawry.com/business/acceptance/payment-link/
 - group: other
-  title: ''
+  title: Pay-Out
   type: Product
   url: https://fawry.com/business/pay-out/
 - group: other
-  title: ''
+  title: Commerce Enablement (SMEs)
   type: Product
   url: https://www.fawry.com/fawry-for-business/smes/commerce-enablement/
 - group: other
-  title: ''
+  title: myfawry App
   type: Product
   url: https://www.fawry.com/consumer/myfawry-app/
 - group: other
-  title: ''
+  title: Digital and Bill Payment
   type: Product
   url: https://www.fawry.com/consumer/bill-payment/
 - group: company
@@ -379,7 +383,7 @@ overview: 'Fawry publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Fawry''s developer surface includes engineering blog, developer portal, getting-started guide, documentation, signup flow, support, code examples, and 47 more developer resources.'
-random_paper: 21
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -395,14 +399,14 @@ rules:
   slug: fawry-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.25
+      contribution: -1.98
       facet: regulatory
       mean: 19.5
-      score: 4.5
+      score: 6.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -412,7 +416,7 @@ score:
       weight: 0.1
     base: 39.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.1
+    uncapped: 36.37
   coverage:
     artifact_dirs: 26
     catalog_earned: 57.8
@@ -420,7 +424,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.7
+  delta: 0.3
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
@@ -437,7 +441,7 @@ score:
     - africa
     - mena
     - north-africa
-  previous_composite: 30.4
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -453,10 +457,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 4.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 6.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -59,23 +63,70 @@ apis:
   baseurl_source: declared
   description: Endpoint connection management
   name: Amazon PrivateLink Endpoint Connections API
+  phrasing_intents:
+  - id: DescribeVpcEndpointConnections
+    intent: List connections to my endpoint services
+    question: Which VPCs are connected to my VPC endpoint services?
+  - id: AcceptVpcEndpointConnections
+    intent: Accept VPC endpoint connection requests
+    question: How do I accept a VPC endpoint connection request to my service?
+  - id: RejectVpcEndpointConnections
+    intent: Reject VPC endpoint connection requests
+    question: How do I turn down a VPC endpoint connection request?
+  phrasing_ops: 3
   slug: amazon-privatelink-endpoint-connections-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: VPC endpoint services (provider side)
   name: Amazon PrivateLink Endpoint Services API
+  phrasing_intents:
+  - id: CreateVpcEndpointServiceConfiguration
+    intent: Create a VPC endpoint service
+    question: How do I let VPCs connect to my own service over PrivateLink?
+  - id: DescribeVpcEndpointServices
+    intent: List VPC endpoint services
+    question: Which VPC endpoint services are available to my VPC?
+  - id: ModifyVpcEndpointServiceConfiguration
+    intent: Change an endpoint service's settings
+    question: Can I stop requiring manual acceptance of endpoint connections?
+  - id: DeleteVpcEndpointServiceConfigurations
+    intent: Delete VPC endpoint services
+    question: How do I remove an endpoint service configuration?
+  phrasing_ops: 4
   slug: amazon-privatelink-endpoint-services-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: Endpoint service principal management
   name: Amazon PrivateLink Principals API
+  phrasing_intents:
+  - id: ModifyVpcEndpointServicePermissions
+    intent: Allow or deny principals on an endpoint service
+    question: How do I let another account discover my VPC endpoint service?
+  - id: DescribeVpcEndpointServicePermissions
+    intent: List who can discover an endpoint service
+    question: Which accounts are allowed to discover my VPC endpoint service?
+  phrasing_ops: 2
   slug: amazon-privatelink-principals-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: VPC endpoints (consumer side)
   name: Amazon PrivateLink VPC Endpoints API
+  phrasing_intents:
+  - id: CreateVpcEndpoint
+    intent: Create a VPC endpoint for a service
+    question: How do I privately connect my VPC to a service using PrivateLink?
+  - id: DescribeVpcEndpoints
+    intent: List VPC endpoints
+    question: Which VPC endpoints exist in my account?
+  - id: ModifyVpcEndpoint
+    intent: Modify a VPC endpoint's policy
+    question: How do I change the policy on an existing VPC endpoint?
+  - id: DeleteVpcEndpoints
+    intent: Delete VPC endpoints
+    question: How do I remove VPC endpoints I no longer need?
+  phrasing_ops: 4
   slug: amazon-privatelink-vpc-endpoints-api
-artifact_total: 91
+artifact_total: 96
 collections:
 - collection_type: postman
   name: Amazon PrivateLink Endpoint Connections API
@@ -575,6 +626,10 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-privatelink-vpc-endpoint-example.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace/
 - group: commercial
   href: https://artifacts.apis.io/amazon-privatelink/terms/amazon-privatelink-terms-of-service.yml
   title: ''
@@ -678,6 +733,17 @@ finops:
   slug: amazon-privatelink-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: PrivateLink endpoints live in VPC subnets and use VPC security groups for access control.
+  name: AWS VPC
+- description: Access endpoint services from on-premises via Direct Connect without internet routing.
+  name: AWS Direct Connect
+- description: Combine PrivateLink with Site-to-Site VPN for private access from on-premises.
+  name: AWS VPN
+- description: Back endpoint services with NLBs for high availability and automatic scaling.
+  name: AWS Network Load Balancer
+- description: Subscribe to AWS Marketplace services and connect privately using PrivateLink.
+  name: AWS Marketplace
 json_schemas:
 - name: AcceptVpcEndpointConnectionsRequest
   property_count: 2
@@ -804,12 +870,12 @@ overview: 'Amazon PrivateLink is listed with 4 APIs on the [APIs.io](https://api
   The Amazon PrivateLink catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon PrivateLink''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 95 more developer resources.'
+  Amazon PrivateLink''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 96 more developer resources.'
 plans:
 - name: Amazon PrivateLink Plans Pricing
   plan_count: 6
   slug: amazon-privatelink-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 11
   name: Amazon PrivateLink Rate Limits
@@ -852,14 +918,14 @@ rules:
   slug: amazon-privatelink-spectral-rules
 score:
   band: strong
-  composite: 65.1
+  composite: 65.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -869,15 +935,15 @@ score:
       weight: 0.1
     base: 62.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.14
+    uncapped: 65.18
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.1
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -885,7 +951,7 @@ score:
     developer_ergonomics: 66.3
     discoverability: 91.1
     operational_transparency: 71.4
-  previous_composite: 62.6
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -900,9 +966,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

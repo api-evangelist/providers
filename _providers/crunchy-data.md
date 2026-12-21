@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 1
@@ -62,119 +66,387 @@ apis:
   baseurl_source: declared
   description: The Access Token API from Crunchy Data — 2 operation(s) for access token.
   name: Crunchy Data Access Token API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Create an access token
+    question: How do I get an access token to call the Bridge API?
+  - id: destroyAccessToken
+    intent: Revoke an access token
+    question: How do I revoke an access token I no longer need?
+  phrasing_ops: 2
   slug: crunchy-data-access-token-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Account API from Crunchy Data — 1 operation(s) for account.
   name: Crunchy Data Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get my account details
+    question: What account details are available for the user I'm authenticated as?
+  - id: destroyAccount
+    intent: Delete my account
+    question: How do I delete my Crunchy Bridge account?
+  phrasing_ops: 2
   slug: crunchy-data-account-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Changelog API from Crunchy Data — 1 operation(s) for changelog.
   name: Crunchy Data Changelog API
+  phrasing_intents:
+  - id: listChangelogEntries
+    intent: List changelog entries
+    question: What changes have been made to Crunchy Bridge?
+  phrasing_ops: 1
   slug: crunchy-data-changelog-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Cluster API from Crunchy Data — 13 operation(s) for cluster.
   name: Crunchy Data Cluster API
+  phrasing_intents:
+  - id: listClusters
+    intent: List PostgreSQL clusters
+    question: Which PostgreSQL clusters do I have on Crunchy Bridge?
+  - id: createCluster
+    intent: Create a database cluster
+    question: How do I spin up a new database cluster?
+  - id: getCluster
+    intent: Get a database cluster
+    question: What are the details of one cluster?
+  - id: updateCluster
+    intent: Update a database cluster
+    question: Can I change a cluster's settings after it's created?
+  - id: destroyCluster
+    intent: Delete a database cluster
+    question: How do I delete a cluster I no longer need?
+  - id: getClusterStatus
+    intent: Check a cluster's backend status
+    question: Is my cluster online according to the platform's state machine?
+  - id: createClusterFork
+    intent: Fork a cluster
+    question: Can I create a copy of a cluster at a past point in time?
+  - id: disableHighAvailability
+    intent: Disable high availability on a cluster
+    question: How do I turn off high availability for a cluster?
+  phrasing_ops: 16
   slug: crunchy-data-cluster-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Cluster Backup API from Crunchy Data — 2 operation(s) for cluster backup.
   name: Crunchy Data Cluster Backup API
+  phrasing_intents:
+  - id: listBackups
+    intent: List a cluster's backups
+    question: What backups exist for my Crunchy Bridge cluster?
+  - id: createBackupToken
+    intent: Get a backup restore token
+    question: How do I restore from a cluster's backups?
+  phrasing_ops: 2
   slug: crunchy-data-cluster-backup-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Cluster Firewall Rule API from Crunchy Data — 2 operation(s) for cluster firewall rule.
   name: Crunchy Data Cluster Firewall Rule API
+  phrasing_intents:
+  - id: listFirewallRules
+    intent: List a cluster's firewall rules (deprecated)
+    question: How do I see the firewall rules on my cluster?
+  - id: createFirewallRule
+    intent: Add a firewall rule to a cluster (deprecated)
+    question: How do I allow an IP range to connect to my cluster?
+  - id: updateFirewallRule
+    intent: Update a cluster firewall rule (deprecated)
+    question: How do I change an existing firewall rule on a cluster?
+  - id: destroyFirewallRule
+    intent: Remove a cluster firewall rule (deprecated)
+    question: How do I block an IP range by removing its firewall rule?
+  phrasing_ops: 4
   slug: crunchy-data-cluster-firewall-rule-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Cluster Logger API from Crunchy Data — 2 operation(s) for cluster logger.
   name: Crunchy Data Cluster Logger API
+  phrasing_intents:
+  - id: listLoggers
+    intent: List loggers on a cluster
+    question: Which loggers are attached to my Crunchy Bridge cluster?
+  - id: createLogger
+    intent: Create a logger on a cluster
+    question: How do I add a new logger to a cluster?
+  - id: getLogger
+    intent: Get a logger on a cluster
+    question: What are the settings of one logger on my cluster?
+  - id: updateLogger
+    intent: Update a logger on a cluster
+    question: How do I change an existing logger on a cluster?
+  - id: destroyLogger
+    intent: Delete a logger from a cluster
+    question: How do I remove a logger from a cluster?
+  phrasing_ops: 5
   slug: crunchy-data-cluster-logger-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Cluster Replica API from Crunchy Data — 2 operation(s) for cluster replica.
   name: Crunchy Data Cluster Replica API
+  phrasing_intents:
+  - id: createClusterReplica
+    intent: Create a read-replica of a cluster
+    question: How do I add a read-replica to an existing database cluster?
+  - id: detachReplica
+    intent: Detach a read-replica from a cluster
+    question: How do I detach a replica from its cluster?
+  phrasing_ops: 2
   slug: crunchy-data-cluster-replica-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Cluster Upgrade API from Crunchy Data — 1 operation(s) for cluster upgrade.
   name: Crunchy Data Cluster Upgrade API
+  phrasing_intents:
+  - id: getUpgradeStatus
+    intent: Check a cluster's upgrade status
+    question: Is my cluster upgrade still in progress?
+  - id: upgradeCluster
+    intent: Start a cluster upgrade
+    question: How do I upgrade a cluster's major version or storage size?
+  - id: updateUpgradeCluster
+    intent: Reschedule a cluster upgrade
+    question: Can I move a scheduled cluster upgrade to a different time?
+  - id: cancelUpgrade
+    intent: Cancel a cluster upgrade
+    question: Can I cancel a cluster upgrade that is still in progress?
+  phrasing_ops: 4
   slug: crunchy-data-cluster-upgrade-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Configuration Parameter API from Crunchy Data — 3 operation(s) for configuration parameter.
   name: Crunchy Data Configuration Parameter API
+  phrasing_intents:
+  - id: listSupportedClusterConfigurationParameters
+    intent: List all configuration parameters supported for clusters
+    question: Which configuration parameters can I set on a Crunchy Bridge cluster?
+  - id: listClusterConfigurationParameters
+    intent: List a cluster's configuration parameters
+    question: What configuration parameters are set on my cluster right now?
+  - id: updateClusterConfigurationParameters
+    intent: Update a cluster's configuration parameters
+    question: How do I change the configuration parameters on a cluster?
+  - id: getAClusterConfigurationParameter
+    intent: Get one cluster configuration parameter
+    question: What is the current value of a specific cluster configuration parameter?
+  phrasing_ops: 4
   slug: crunchy-data-configuration-parameter-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Event API from Crunchy Data — 2 operation(s) for event.
   name: Crunchy Data Event API
+  phrasing_intents:
+  - id: listEvents
+    intent: List events
+    question: What events have happened on my cluster?
+  - id: getEvent
+    intent: Get a specific event
+    question: What happened in a particular event?
+  phrasing_ops: 2
   slug: crunchy-data-event-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Metric View API from Crunchy Data — 1 operation(s) for metric view.
   name: Crunchy Data Metric View API
+  phrasing_intents:
+  - id: getMetricView
+    intent: Get a metric view
+    question: How do I read the definition of a metric view?
+  phrasing_ops: 1
   slug: crunchy-data-metric-view-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Network API from Crunchy Data — 2 operation(s) for network.
   name: Crunchy Data Network API
+  phrasing_intents:
+  - id: listNetworks
+    intent: List Bridge networks
+    question: Which Bridge networks exist?
+  - id: getNetwork
+    intent: Get a Bridge network
+    question: What are the details of one Bridge network?
+  - id: updateNetwork
+    intent: Update a Bridge network
+    question: Can I rename or change a Bridge network?
+  phrasing_ops: 3
   slug: crunchy-data-network-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Network Firewall Rule API from Crunchy Data — 2 operation(s) for network firewall rule.
   name: Crunchy Data Network Firewall Rule API
+  phrasing_intents:
+  - id: listFirewallRulesNetworkFirewallRule
+    intent: List a network's firewall rules
+    question: Which firewall rules are on a Bridge network?
+  - id: createFirewallRuleNetworkFirewallRule
+    intent: Add a firewall rule to a network
+    question: How do I allow a new CIDR block into my Bridge network?
+  - id: getFirewallRule
+    intent: Get a firewall rule
+    question: What source and destination does a specific firewall rule allow?
+  - id: updateFirewallRuleNetworkFirewallRule
+    intent: Update a firewall rule
+    question: Can I change the source or destination of an existing firewall rule?
+  - id: destroyFirewallRuleNetworkFirewallRule
+    intent: Delete a firewall rule
+    question: How do I remove a CIDR block from my network's firewall?
+  phrasing_ops: 5
   slug: crunchy-data-network-firewall-rule-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Network Peering API from Crunchy Data — 2 operation(s) for network peering.
   name: Crunchy Data Network Peering API
+  phrasing_intents:
+  - id: listNetworkPeerings
+    intent: List network peerings
+    question: Which peerings exist on my network?
+  - id: createNetworkPeering
+    intent: Create a network peering
+    question: How do I peer my network with another network?
+  - id: getNetworkPeering
+    intent: Get a network peering
+    question: What are the details of one network peering?
+  - id: destroyNetworkPeering
+    intent: Delete a network peering
+    question: How do I delete a network peering?
+  phrasing_ops: 4
   slug: crunchy-data-network-peering-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Postgres Role API from Crunchy Data — 2 operation(s) for postgres role.
   name: Crunchy Data Postgres Role API
+  phrasing_intents:
+  - id: listRoles
+    intent: List roles in a cluster
+    question: Which Postgres roles exist in my cluster?
+  - id: createRole
+    intent: Create a Postgres role
+    question: How do I add a new database user to my cluster?
+  - id: getRole
+    intent: Get a Postgres role
+    question: What are the details of a role in my cluster?
+  - id: updateRole
+    intent: Create or update a Postgres role
+    question: Can I create a role that doesn't exist yet and update it if it does?
+  - id: deleteRole
+    intent: Delete a Postgres role
+    question: How do I remove a database user from my cluster?
+  phrasing_ops: 5
   slug: crunchy-data-postgres-role-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Postgres Version API from Crunchy Data — 2 operation(s) for postgres version.
   name: Crunchy Data Postgres Version API
+  phrasing_intents:
+  - id: listPostgresVersions
+    intent: List available PostgreSQL versions
+    question: Which PostgreSQL versions can I deploy on Crunchy Bridge?
+  - id: getPostgresVersion
+    intent: Get a PostgreSQL version
+    question: What does a specific PostgreSQL version include?
+  phrasing_ops: 2
   slug: crunchy-data-postgres-version-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Private Link API from Crunchy Data — 1 operation(s) for private link.
   name: Crunchy Data Private Link API
+  phrasing_intents:
+  - id: getPrivateLink
+    intent: Get a cluster's private link
+    question: Does my cluster have a private link set up?
+  - id: createPrivateLink
+    intent: Create a private link for a cluster
+    question: How do I enable private link access for a cluster?
+  - id: destroyPrivateLink
+    intent: Delete a cluster's private link
+    question: How do I remove the private link from a cluster?
+  phrasing_ops: 3
   slug: crunchy-data-private-link-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Private Link Connection API from Crunchy Data — 3 operation(s) for private link connection.
   name: Crunchy Data Private Link Connection API
+  phrasing_intents:
+  - id: listPrivateLinkConnections
+    intent: List private link connections on a cluster
+    question: Which private link connections are pending for my cluster?
+  - id: approveAPrivateLinkConnection
+    intent: Approve a pending private link connection
+    question: How do I accept a VPC connection request for my cluster?
+  - id: rejectAPrivateLinkConnection
+    intent: Reject a private link connection
+    question: Can I turn down a VPC connection request to my cluster?
+  phrasing_ops: 3
   slug: crunchy-data-private-link-connection-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Provider API from Crunchy Data — 1 operation(s) for provider.
   name: Crunchy Data Provider API
+  phrasing_intents:
+  - id: listProviders
+    intent: List cloud providers
+    question: Which cloud providers can I deploy a cluster to?
+  phrasing_ops: 1
   slug: crunchy-data-provider-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Query API from Crunchy Data — 1 operation(s) for query.
   name: Crunchy Data Query API
+  phrasing_intents:
+  - id: createQuery
+    intent: Run a SQL query on a Bridge database
+    question: How do I run a SQL query against my Crunchy Bridge database?
+  phrasing_ops: 1
   slug: crunchy-data-query-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Team API from Crunchy Data — 2 operation(s) for team.
   name: Crunchy Data Team API
+  phrasing_intents:
+  - id: listTeams
+    intent: List the teams I belong to
+    question: Which teams am I a member of in Crunchy Bridge?
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new team?
+  - id: getTeam
+    intent: Get a team
+    question: How do I look up one team by id?
+  - id: updateTeam
+    intent: Update a team
+    question: How do I rename an existing team?
+  - id: destroyTeam
+    intent: Delete a team
+    question: How do I delete a team?
+  phrasing_ops: 5
   slug: crunchy-data-team-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
   description: The Team Member API from Crunchy Data — 2 operation(s) for team member.
   name: Crunchy Data Team Member API
+  phrasing_intents:
+  - id: listTeamMembers
+    intent: List all members of a team
+    question: Who are the members of a Crunchy Bridge team?
+  - id: createTeamMember
+    intent: Add a user to a team
+    question: How do I add a new user to a team?
+  - id: getTeamMember
+    intent: Get a team member
+    question: What role does a specific user hold on a team?
+  - id: updateTeamMember
+    intent: Add or change a team member's role
+    question: How do I change a team member's role?
+  - id: removeTeamMember
+    intent: Remove a user from a team
+    question: How do I remove a user from a team?
+  phrasing_ops: 5
   slug: crunchy-data-team-member-api
 artifact_total: 32
 common:
@@ -429,7 +701,7 @@ plans:
 - name: Crunchy Data Price Estimates
   plan_count: 0
   slug: crunchy-data-price-estimates
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Crunchy Data Rate Limits
@@ -449,14 +721,14 @@ rules:
   slug: crunchy-data-rules
 score:
   band: strong
-  composite: 55.0
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -466,15 +738,15 @@ score:
       weight: 0.1
     base: 53.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.96
+    uncapped: 55.37
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 68.8
     catalog_earned_first_party: 20.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.4
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
@@ -482,7 +754,7 @@ score:
     developer_ergonomics: 67.4
     discoverability: 83.9
     operational_transparency: 69.0
-  previous_composite: 55.8
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -497,9 +769,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

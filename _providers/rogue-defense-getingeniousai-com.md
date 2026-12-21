@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 1
@@ -66,7 +70,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/rogue-defense-getingeniousai-com/capabilities/rogue-defense-getingeniousai-com-capability-edges.yml
-  title: ''
+  title: Rogue-Agent Defense (Ingenious AI) Business Capability Map
   type: CapabilityMap
   url: capabilities/rogue-defense-getingeniousai-com-capability-edges.yml
 - group: docs
@@ -218,7 +222,7 @@ plans:
 - name: Rogue-Agent Defense (Ingenious AI) Plans Pricing
   plan_count: 3
   slug: rogue-defense-getingeniousai-com-plans-pricing
-random_paper: 9
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -234,14 +238,14 @@ rules:
   slug: rogue-defense-getingeniousai-com-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 50.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -249,23 +253,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.59
+    base: 48.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.91
+    uncapped: 50.67
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.8
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 48.0
     developer_ergonomics: 29.5
-    discoverability: 89.3
+    discoverability: 96.4
     operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -273,7 +277,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.1
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

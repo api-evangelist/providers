@@ -4,6 +4,6 @@ layout: provider
 name: scorm
 nav: Providers
 network: true
-random_paper: 16
+random_paper: 28
 slug: scorm
 ---

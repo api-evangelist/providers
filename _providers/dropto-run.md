@@ -22,29 +22,33 @@ agent_readiness:
     cli: half
     consent_identity: signal
     delegated_identity: false
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-12-12'
+  score: 34.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 10
@@ -123,7 +127,7 @@ artifact_total: 73
 common:
 - group: other
   href: https://artifacts.apis.io/dropto-run/capabilities/dropto-run-capability-edges.yml
-  title: ''
+  title: Dropto Business Capability Map
   type: CapabilityMap
   url: capabilities/dropto-run-capability-edges.yml
 - group: agent
@@ -263,7 +267,7 @@ common:
   type: Support
   url: https://dropto.run/faq
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://dropto.run/.well-known/agent-skills/index.json
 created: '2026-11-06'
@@ -440,7 +444,7 @@ plans:
 - name: Dropto Plans Pricing
   plan_count: 4
   slug: dropto-run-plans-pricing
-random_paper: 14
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -456,14 +460,14 @@ rules:
   slug: dropto-run-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.69
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.4
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -471,9 +475,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 52.34
+    base: 52.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.27
+    uncapped: 55.58
   coverage:
     artifact_dirs: 31
     catalog_earned: 77.8
@@ -485,7 +489,7 @@ score:
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 70.5
+    contract_quality: 70.6
     developer_ergonomics: 45.9
     discoverability: 83.9
     operational_transparency: 23.8
@@ -495,7 +499,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.0
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -515,9 +519,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -530,7 +534,7 @@ security:
 - kind: domain-security
   name: Dropto Domain Security
   slug: dropto-run-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Dropto Vulnerability Disclosure
   slug: dropto-run-vulnerability-disclosure

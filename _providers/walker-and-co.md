@@ -27,27 +27,36 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
-- group: other
+- group: auth
+  href: https://artifacts.apis.io/walker-and-co/security/walker-and-co-domain-security.yml
   title: ''
+  type: DomainSecurity
+  url: security/walker-and-co-domain-security.yml
+- group: other
+  title: Procter & Gamble
   type: ParentCompany
   url: https://apis.io/providers/procter-and-gamble/
 - group: company
@@ -55,39 +64,39 @@ common:
   type: Website
   url: https://getbevel.com/
 - group: operate
-  title: ''
+  title: Bevel Help Center
   type: Support
   url: https://help.getbevel.com/hc/en-us
 - group: commercial
-  title: ''
+  title: P&G Privacy Policy
   type: PrivacyPolicy
   url: https://privacypolicy.pg.com/en-US/
 - group: commercial
-  title: ''
+  title: P&G Terms and Conditions
   type: TermsOfService
   url: https://termsandconditions.pg.com/en-us/
 - group: agent
   href: https://artifacts.apis.io/walker-and-co/well-known/walker-and-co-well-known.yml
-  title: ''
+  title: Well-Known Documents
   type: WellKnown
   url: well-known/walker-and-co-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/walker-and-co/well-known/walker-and-co-security.txt
-  title: ''
+  title: security.txt
   type: SecurityTxt
   url: well-known/walker-and-co-security.txt
 - group: auth
   href: https://artifacts.apis.io/walker-and-co/security/walker-and-co-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability Disclosure
   type: VulnerabilityDisclosure
   url: security/walker-and-co-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: P&G Vulnerability Disclosure Program
   type: Security
   url: https://vdp.pg.com
 - group: auth
   href: https://artifacts.apis.io/walker-and-co/security/walker-and-co-domain-security.yml
-  title: ''
+  title: Domain Security Posture
   type: DomainSecurity
   url: security/walker-and-co-domain-security.yml
 created: '2026-07-17'
@@ -101,22 +110,22 @@ network: true
 overview: 'Walker & Co. is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Packaged Goods, Health and Beauty, Personal Care, and Grooming.
 
 
-  Walker & Co.''s developer surface includes support and 9 more developer resources.'
-random_paper: 21
+  Walker & Co.''s developer surface includes support and 10 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 12.3
+  composite: 12.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.23
+      contribution: 1.5
       facet: regulatory
       mean: 12.1
-      score: 20.3
+      score: 22.1
       weight: 0.15
     base: 11.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.35
+    uncapped: 12.62
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -124,7 +133,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -132,16 +141,16 @@ score:
     developer_ergonomics: 4.7
     discoverability: 55.4
     operational_transparency: 9.5
-  previous_composite: 12.4
+  previous_composite: 12.3
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 20.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

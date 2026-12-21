@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -25,26 +25,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: listed
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-12-12'
+  score: 24.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -120,7 +124,7 @@ apis:
   description: Operations for creating, modifying, and managing storage volumes
   name: NetApp Volumes API
   slug: netapp-volumes-api
-artifact_total: 102
+artifact_total: 105
 collections:
 - collection_type: open
   name: NetApp ONTAP REST Aggregates API
@@ -144,6 +148,75 @@ collections:
   name: NetApp ONTAP REST Aggregates Volumes API
   slug: open-netapp-volumes-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/netapp/well-known/netapp-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/netapp-well-known.yml
+- group: design
+  href: https://artifacts.apis.io/netapp/rules/netapp-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/netapp-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/netapp/rules/netapp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/netapp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/netapp/rules/netapp-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/netapp-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/netapp/json-ld/netapp-ontap-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/netapp-ontap-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/netapp/vocabulary/netapp-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/netapp-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/netapp/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/netapp/data-model/netapp-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/netapp-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.netapp.com/
+- group: design
+  href: https://artifacts.apis.io/netapp/errors/netapp-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/netapp-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/netapp/conformance/netapp-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/netapp-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/netapp/hosts/netapp-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/netapp-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/netapp/integrations/netapp-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/netapp-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/netapp/vendors/netapp-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/netapp-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/netapp/plans/netapp-plans-pricing.yml
   title: ''
@@ -165,8 +238,8 @@ common:
   url: https://netapp.com
 - group: other
   href: https://artifacts.apis.io/netapp/capabilities/netapp-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: NetApp Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/netapp-capability-edges.yml
 - group: operate
   title: ''
@@ -177,7 +250,7 @@ common:
   type: ContributionGuide
   url: https://github.com/NetApp/ontap-rest-python/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: BSD-3-Clause
   type: License
   url: https://github.com/NetApp/ontap-rest-python/blob/master/LICENSE
 - group: agent
@@ -224,8 +297,20 @@ common:
   title: ''
   type: Blog
   url: https://blog.netapp.com/
-- group: agent
+- group: other
   title: ''
+  type: Features
+  url: https://www.netapp.com/data-management/
+- group: other
+  title: ''
+  type: UseCases
+  url: https://www.netapp.com/solutions/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://bluexp.netapp.com/
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/NetApp/mcp
 - group: commercial
@@ -238,8 +323,15 @@ common:
   title: ''
   type: DataLicense
   url: data-license/netapp-data-license.yml
+coverage:
+  detail: Documentation pages return 403, indicating authentication is required to access API references.
+  evidence:
+  - status: 403
+    url: https://docs.netapp.com/us-en/active-iq-unified-manager/api-automation/concept_rest_api_access_and_authentication_in_um_apis.html
+  reason: auth-required
+  state: gated
 created: '2024'
-description: Collection of NetApp APIs for cloud data services, storage management, and infrastructure.
+description: NetApp provides a comprehensive suite of data services and storage management solutions, enabling enterprises to manage cloud volumes, Kubernetes-native data protection, object storage, and on‑premises infrastructure through a range of REST and JSON‑RPC APIs. Their platform spans Cloud Volumes Service, Astra Control, StorageGRID, BlueXP Automation, Active IQ, SnapCenter and more, offering automation, monitoring, and analytics across hybrid‑cloud environments.
 examples:
 - key_count: 8
   name: NetApp Ontap Aggregate Example
@@ -468,10 +560,10 @@ network: true
 overview: 'NetApp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Aggregates API, Cluster API, Network API, and 15 more. Tagged areas include Cloud, Data Management, Hybrid Cloud, Infrastructure, and Storage.
 
 
-  The NetApp catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The NetApp catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  NetApp''s developer surface includes authentication, support, engineering blog, and 18 more developer resources.'
+  NetApp''s developer surface includes authentication, support, engineering blog, and 35 more developer resources.'
 plans:
 - name: NetApp Plans Pricing
   plan_count: 7
@@ -492,7 +584,7 @@ press:
 - date: ''
   title: AI in the wild | Watts the Future
   url: https://www.netapp.com/video/tM47Foy3L_U/ai-in-the-wild-watts-the-future/
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: NetApp Rate Limits
@@ -510,6 +602,18 @@ rules:
     warn: 5
   slug: netapp-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 116
+  extends:
+  - spectral:oas
+  name: NetApp API Rules
+  rule_count: 75
+  severity_counts:
+    error: 72
+    hint: 0
+    info: 2
+    warn: 1
+  slug: netapp-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -523,17 +627,17 @@ rules:
   slug: netapp-spectral-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 44.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.29
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 17.0
       weight: 0.15
     - against: base
-      contribution: -1.68
+      contribution: -2.15
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -543,43 +647,46 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.79
+    base: 46.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.5
+    uncapped: 43.96
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 52.9
+    artifact_dirs: 35
+    catalog_earned: 62.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.1
+    catalog_gap: 52.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 4.5
   facets:
-    access_clarity: 19.1
-    contract_governance: 13.6
+    access_clarity: 25.5
+    contract_governance: 31.8
     contract_quality: 68.1
-    developer_ergonomics: 51.2
-    discoverability: 56.7
+    developer_ergonomics: 52.9
+    discoverability: 66.1
     operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 39.7
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -598,6 +705,12 @@ security:
   name: NetApp Trust Center
   slug: netapp-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: netapp-create-and-retrieve-aggregate
+  slug: netapp-create-and-retrieve-aggregate
+- name: netapp-snapshots-create-and-list
+  slug: netapp-snapshots-create-and-list
 slug: netapp
 tags:
 - Cloud

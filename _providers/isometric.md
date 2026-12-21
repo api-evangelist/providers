@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
@@ -388,7 +392,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/isometric/capabilities/isometric-capability-edges.yml
-  title: ''
+  title: Isometric Business Capability Map
   type: CapabilityMap
   url: capabilities/isometric-capability-edges.yml
 - group: agent
@@ -427,31 +431,31 @@ common:
   type: GettingStarted
   url: https://docs.isometric.com/getting-started
 - group: other
-  title: ''
+  title: Isometric Standard
   type: Standards
   url: https://registry.isometric.com/standard
 - group: docs
-  title: ''
+  title: Protocols Library
   type: Documentation
   url: https://registry.isometric.com/protocols
 - group: docs
-  title: ''
+  title: Registry User Guide
   type: Documentation
   url: https://docs.isometric.com/user-guides/registry/introduction
 - group: docs
-  title: ''
+  title: Certify User Guide
   type: Documentation
   url: https://docs.isometric.com/user-guides/certify/introduction
 - group: docs
-  title: ''
+  title: Key Certify Concepts
   type: Documentation
   url: https://docs.isometric.com/user-guides/certify/key-certify-concepts
 - group: docs
-  title: ''
+  title: Key Registry Concepts
   type: Documentation
   url: https://docs.isometric.com/user-guides/registry/key-registry-concepts
 - group: docs
-  title: ''
+  title: MCP Server
   type: Documentation
   url: https://docs.isometric.com/user-guides/ai/mcp-server
 - group: operate
@@ -487,19 +491,19 @@ common:
   type: GitHubOrganization
   url: https://github.com/isometric
 - group: other
-  title: ''
+  title: Carbon
   type: Product
   url: https://isometric.com/carbon
 - group: other
-  title: ''
+  title: Superpollutants
   type: Product
   url: https://isometric.com/superpollutants
 - group: other
-  title: ''
+  title: Registry
   type: Product
   url: https://isometric.com/registry
 - group: other
-  title: ''
+  title: Certify
   type: Product
   url: https://isometric.com/certify
 created: '2026-05-24'
@@ -538,7 +542,7 @@ overview: 'Isometric publishes 3 API contracts, indexed on the [APIs.io](https:/
 
 
   Isometric''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, and 22 more developer resources.'
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -554,14 +558,14 @@ rules:
   slug: isometric-rules
 score:
   band: thin
-  composite: 32.7
+  composite: 32.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.4
+      contribution: -2.16
       facet: regulatory
       mean: 20.4
-      score: 4.4
+      score: 6.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -571,7 +575,7 @@ score:
       weight: 0.1
     base: 35.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.68
+    uncapped: 32.92
   coverage:
     artifact_dirs: 16
     catalog_earned: 44.5
@@ -579,7 +583,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
@@ -594,7 +598,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.9
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     contracts:
@@ -608,9 +612,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

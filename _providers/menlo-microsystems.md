@@ -1,0 +1,177 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/menlo-microsystems/hosts/menlo-microsystems-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/menlo-microsystems-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/menlo-microsystems/vendors/menlo-microsystems-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/menlo-microsystems-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://menlomicro.com/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://menlomicro.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://menlomicro.com/newsroom/news
+- group: company
+  title: ''
+  type: Blog
+  url: https://menlomicro.com/newsroom/blog
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/forgeglobal
+- group: auth
+  href: https://artifacts.apis.io/menlo-microsystems/security/menlo-microsystems-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/menlo-microsystems-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://menlomicro.com/
+coverage:
+  checked: '2026-12-16'
+  detail: No public API is offered; the site is a secondary market platform for private company shares.
+  evidence:
+  - status: 200
+    url: https://forgeglobal.com/menlo-microsystems_stock/
+  reason: tenant-only
+  state: none
+created: '2026-12-15'
+description: Menlo Microsystems designs and fabricates high‑power RF MEMS switches, RF subsystems, power relays and related power management components. Its products serve markets including power switching and controls, RF communications and 5G, aerospace and defense, test and measurement, and medical applications. The company offers RF switches, high‑speed loopback switches, cryogenic and quantum switches, and power management solutions.
+image: https://menlomicro.com/images/general/Performance.jpg
+layout: provider
+modified: '2026-12-15'
+name: Menlo Microsystems
+nav: Providers
+network: true
+overview: 'Menlo Microsystems is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include RF Switches, Power Management, Aerospace, Test and Measurement, and Medical.
+
+
+  Menlo Microsystems'' developer surface includes engineering blog and 8 more developer resources.'
+random_paper: 34
+score:
+  band: minimal
+  composite: 9.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.75
+      facet: regulatory
+      mean: 12.1
+      score: 7.1
+      weight: 0.15
+    base: 10.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.44
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.3
+    discoverability: 57.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 7.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Menlo Microsystems Domain Security
+  slug: menlo-microsystems-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: menlo-microsystems
+tags:
+- RF Switches
+- Power Management
+- Aerospace
+- Test and Measurement
+- Medical
+- 5G
+- RF Communications
+- Power Switching
+website: https://menlomicro.com/
+---

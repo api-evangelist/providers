@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -256,7 +260,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/mobileapi-dev/capabilities/mobileapi-dev-capability-edges.yml
-  title: ''
+  title: MobileAPI.dev Business Capability Map
   type: CapabilityMap
   url: capabilities/mobileapi-dev-capability-edges.yml
 - group: company
@@ -289,32 +293,32 @@ common:
   url: https://www.postman.com/kinlaneapi/mobileapidev/overview
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-ai-query-with-account-check-workflow.yml
-  title: ''
+  title: MobileAPI AI Query with Account Check
   type: Arazzo
   url: arazzo/mobileapi-dev-ai-query-with-account-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-assemble-spec-sheet-workflow.yml
-  title: ''
+  title: MobileAPI Assemble Device Spec Sheet
   type: Arazzo
   url: arazzo/mobileapi-dev-assemble-spec-sheet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-autocomplete-resolve-device-workflow.yml
-  title: ''
+  title: MobileAPI Autocomplete and Resolve Device
   type: Arazzo
   url: arazzo/mobileapi-dev-autocomplete-resolve-device-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-browse-manufacturer-catalog-workflow.yml
-  title: ''
+  title: MobileAPI Browse a Manufacturer Catalog
   type: Arazzo
   url: arazzo/mobileapi-dev-browse-manufacturer-catalog-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-browse-type-year-workflow.yml
-  title: ''
+  title: MobileAPI Browse Devices by Type and Year
   type: Arazzo
   url: arazzo/mobileapi-dev-browse-type-year-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mobileapi-dev/arazzo/mobileapi-dev-search-device-detail-workflow.yml
-  title: ''
+  title: MobileAPI Search Device and Load Full Detail
   type: Arazzo
   url: arazzo/mobileapi-dev-search-device-detail-workflow.yml
 - group: company
@@ -623,7 +627,7 @@ plans:
 - name: MobileAPI.dev Price Estimates
   plan_count: 0
   slug: mobileapi-dev-price-estimates
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 6
   name: MobileAPI.dev Rate Limits
@@ -654,14 +658,14 @@ rules:
   slug: mobileapi-rules
 score:
   band: strong
-  composite: 58.1
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -671,7 +675,7 @@ score:
       weight: 0.1
     base: 56.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.11
+    uncapped: 58.35
   coverage:
     artifact_dirs: 30
     catalog_earned: 76.5
@@ -679,7 +683,7 @@ score:
     catalog_gap: 38.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 13.6
@@ -687,7 +691,7 @@ score:
     developer_ergonomics: 57.0
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 58.4
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     contracts:
@@ -700,9 +704,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

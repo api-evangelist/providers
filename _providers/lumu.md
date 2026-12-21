@@ -1,26 +1,196 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-12-11'
-  label: Unknown
-  method: derived
+  label: Freemium
   onboarding: unknown
-  pricing: unknown
+  pricing: freemium
   public: false
-  source: []
+  source:
+  - plans
+  - security
   trial: false
   try_now: false
-api_count: 0
-artifact_total: 0
-created: '2026-12-06'
-description: 'Lumu is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.9
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: Network Detection & Response API
+  name: Lumu API
+  slug: lumu-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/lumu/plans/lumu-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/lumu-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/lumu/llms/lumu-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lumu-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/lumu/well-known/lumu-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lumu-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lumu/hosts/lumu-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lumu-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/lumu/vendors/lumu-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lumu-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://lumu.io/trylumu/sign-up/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://lumu.io/privacy-policy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://lumu.io/pricing/
+- group: company
+  title: ''
+  type: Blog
+  url: https://lumu.io/blog/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.lumu.io/
+- group: auth
+  href: https://artifacts.apis.io/lumu/security/lumu-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/lumu-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://lumu.io
+coverage:
+  checked: '2026-12-15'
+  detail: Docs site returns HTTP 400 and provides no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 400
+    url: https://docs.lumu.io/portal/en/home
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-12-15'
+description: Lumu provides a Network Detection & Response platform that continuously monitors network traffic to detect confirmed compromises in real time. Leveraging AI-driven analytics, Lumu identifies agentic threats, automates incident response, and integrates with existing security stacks across enterprise, MSP, and government environments.
+image: https://lumu.io/wp-content/uploads/2020/02/lumu-home.jpg
 layout: provider
-modified: '2026-12-06'
+modified: '2026-12-15'
 name: Lumu
 nav: Providers
 network: true
-random_paper: 3
+overview: 'Lumu is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Network-Detection, Response, SecOps, Threat Intelligence, and Enterprise.
+
+
+  Lumu''s developer surface includes signup flow, pricing, engineering blog, documentation, and 8 more developer resources.'
+plans:
+- name: Lumu Plans Pricing
+  plan_count: 3
+  slug: lumu-plans-pricing
+random_paper: 11
+score:
+  band: emerging
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.42
+      facet: regulatory
+      mean: 12.1
+      score: 9.3
+      weight: 0.15
+    base: 19.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.97
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 18.6
+  facets:
+    access_clarity: 53.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.6
+    discoverability: 64.3
+    operational_transparency: 0.0
+  previous_composite: 0.4
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Lumu Domain Security
+  slug: lumu-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: lumu
 tags:
-- Company
+- Network-Detection
+- Response
+- SecOps
+- Threat Intelligence
+- Enterprise
+- Government
+- Healthcare
+website: https://lumu.io
 ---

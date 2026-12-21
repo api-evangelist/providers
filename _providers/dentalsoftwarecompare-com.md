@@ -44,7 +44,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/dentalsoftwarecompare-com/capabilities/dentalsoftwarecompare-com-capability-edges.yml
-  title: ''
+  title: Dental Software Compare Business Capability Map
   type: CapabilityMap
   url: capabilities/dentalsoftwarecompare-com-capability-edges.yml
 - group: agent
@@ -226,7 +226,7 @@ plans:
 - name: Dental Software Compare Plans Pricing
   plan_count: 2
   slug: dentalsoftwarecompare-com-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Dental Software Compare Rate Limits

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -87,7 +91,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/osmosis/capabilities/osmosis-capability-edges.yml
-  title: ''
+  title: Osmosis Business Capability Map
   type: CapabilityMap
   url: capabilities/osmosis-capability-edges.yml
 - group: other
@@ -254,11 +258,11 @@ common:
   type: AIPreferences
   url: ai-preferences/osmosis-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/osmosis-ai/osmosis-sdk-python
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/osmosis-ai/osmosis-plugin
 created: '2026-07-17'
@@ -280,7 +284,7 @@ overview: 'Osmosis publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Osmosis'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 31 more developer resources.'
-random_paper: 25
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -296,14 +300,14 @@ rules:
   slug: osmosis-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 48.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -313,7 +317,7 @@ score:
       weight: 0.1
     base: 49.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.62
+    uncapped: 48.78
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -321,7 +325,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
@@ -329,7 +333,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 71.7
     operational_transparency: 26.2
-  previous_composite: 48.5
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,9 +349,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

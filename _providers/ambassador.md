@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -149,7 +153,7 @@ common:
   type: Releases
   url: https://github.com/datawire/edge-stack/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/datawire/edge-stack/blob/main/LICENSE
 - group: agent
@@ -168,31 +172,31 @@ common:
   type: Authentication
   url: authentication/ambassador-authentication.yml
 - group: other
-  title: ''
+  title: 'Empowering Journeys: Customer Success Stories That Speak Volumes'
   type: Customers
   url: https://www.getambassador.io/case-studies
 - group: commercial
-  title: ''
+  title: Ambassador Pricing | Scalable Plans for Edge Stack & Telepresence
   type: Pricing
   url: https://www.getambassador.io/pricing
 - group: company
-  title: ''
+  title: Blog | Ambassador
   type: Blog
   url: https://www.getambassador.io/blog
 - group: operate
-  title: ''
+  title: Edge Stack API Gateway and Telepresence FAQs
   type: FAQ
   url: https://www.getambassador.io/faq
 - group: docs
-  title: ''
+  title: Docs Home | Ambassador Labs
   type: Documentation
   url: https://www.getambassador.io/docs
 - group: operate
-  title: ''
+  title: Support | Ambassador Labs
   type: Support
   url: https://www.getambassador.io/support
 - group: company
-  title: ''
+  title: Join the Ambassador Partner Program
   type: Partners
   url: https://www.getambassador.io/company/partnerships
 - group: start
@@ -652,7 +656,7 @@ plans:
 - name: Ambassador Plans Pricing
   plan_count: 4
   slug: ambassador-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Ambassador Rate Limits
@@ -683,14 +687,14 @@ rules:
   slug: ambassador-spectral-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: base
       contribution: -1.08
@@ -705,7 +709,7 @@ score:
       weight: 0.1
     base: 35.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.36
+    uncapped: 33.77
   coverage:
     artifact_dirs: 19
     catalog_earned: 41.5
@@ -713,7 +717,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 25.5
     contract_governance: 13.6
@@ -737,9 +741,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

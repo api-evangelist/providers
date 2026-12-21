@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Cisco
   type: ParentCompany
   url: https://apis.io/providers/cisco/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Metacloud
 nav: Providers
 network: true
 overview: Metacloud is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud, Private Cloud, OpenStack, and Infrastructure.
-random_paper: 6
+random_paper: 38
 slug: metacloud
 tags:
 - Company

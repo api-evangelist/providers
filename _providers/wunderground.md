@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -109,7 +113,7 @@ apis:
     question: Can I see every rapid-fire reading my weather station took today?
   phrasing_ops: 2
   slug: wunderground-observations-api
-artifact_total: 21
+artifact_total: 27
 collections:
 - collection_type: open
   name: Weather Underground PWS Forecast API
@@ -124,9 +128,110 @@ collections:
   name: Weather Underground PWS Forecast Observations API
   slug: open-wunderground-observations-api
 common:
+- group: design
+  href: https://artifacts.apis.io/wunderground/rules/wunderground-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wunderground-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wunderground/rules/wunderground-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wunderground-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wunderground/json-ld/wunderground-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/wunderground-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/wunderground/vocabulary/wunderground-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/wunderground-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/wunderground/data-model/wunderground-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/wunderground-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/wunderground/security/wunderground-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/wunderground-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/wunderground/errors/wunderground-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/wunderground-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/wunderground/conformance/wunderground-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/wunderground-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/wunderground/overlays/wunderground-forecast-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/wunderground-forecast-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/wunderground/well-known/wunderground-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wunderground-security.txt
+- group: auth
+  href: https://artifacts.apis.io/wunderground/well-known/wunderground-sandbox-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wunderground-sandbox-security.txt
+- group: auth
+  href: https://artifacts.apis.io/wunderground/well-known/wunderground-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wunderground-dev-security.txt
+- group: agent
+  href: https://artifacts.apis.io/wunderground/well-known/wunderground-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wunderground-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/wunderground/hosts/wunderground-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wunderground-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/wunderground/vendors/wunderground-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wunderground-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/wunderground/packages/wunderground-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/wunderground-packages.yml
+- group: build
+  href: https://artifacts.apis.io/wunderground/packages/wunderground-packages.yml
+  title: ''
+  type: Packages
+  url: packages/wunderground-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.wunderground.com/privacy-settings
+- group: start
+  title: ''
+  type: Login
+  url: https://www.wunderground.com/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://dev.wunderground.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://wx-next-dev.vercel.weather.com/docs/getting-started
 - group: other
   href: https://artifacts.apis.io/wunderground/capabilities/wunderground-capability-edges.yml
-  title: ''
+  title: Weather Underground Business Capability Map
   type: CapabilityMap
   url: capabilities/wunderground-capability-edges.yml
 - group: agent
@@ -165,10 +270,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/wunderground-llc
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.wunderground.com/blog
 - group: commercial
   title: ''
   type: Pricing
@@ -221,6 +322,21 @@ json_schemas:
 - name: PWS Observation
   property_count: 20
   slug: observation
+- name: CurrentObservationsResponse
+  property_count: 1
+  slug: wunderground-current-observations-response
+- name: DailySummaryResponse
+  property_count: 1
+  slug: wunderground-daily-summary-response
+- name: ForecastResponse
+  property_count: 17
+  slug: wunderground-forecast-response
+- name: LocationNearResponse
+  property_count: 1
+  slug: wunderground-location-near-response
+- name: ObservationsListResponse
+  property_count: 1
+  slug: wunderground-observations-list-response
 jsonld:
 - class_count: 0
   name: Wunderground Context
@@ -234,15 +350,15 @@ network: true
 overview: 'Weather Underground publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Forecast API, Historical API, Location API, and 1 more. Tagged areas include Weather, Personal Weather Stations, Hyperlocal, Observations, and Forecast.
 
 
-  The Weather Underground catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Weather Underground catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Weather Underground''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
+  Weather Underground''s developer surface includes getting-started guide, authentication, documentation, pricing, and 32 more developer resources.'
 plans:
 - name: Weather Underground Plans Pricing
   plan_count: 1
   slug: wunderground-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 2
   name: Weather Underground Rate Limits
@@ -259,52 +375,66 @@ rules:
     info: 2
     warn: 3
   slug: wunderground-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Weather Underground API Rules
+  rule_count: 65
+  severity_counts:
+    error: 63
+    hint: 0
+    info: 1
+    warn: 1
+  slug: wunderground-rules
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.82
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 27.2
       weight: 0.15
-    base: 35.05
+    base: 48.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.16
+    uncapped: 50.45
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 52.3
+    artifact_dirs: 33
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.8
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 14.3
   facets:
-    access_clarity: 12.8
-    contract_governance: 9.8
-    contract_quality: 62.3
-    developer_ergonomics: 20.9
-    discoverability: 66.1
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 68.9
+    developer_ergonomics: 48.8
+    discoverability: 76.8
     operational_transparency: 38.1
-  previous_composite: 36.7
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -318,7 +448,7 @@ security:
 - kind: domain-security
   name: Weather Underground Domain Security
   slug: wunderground-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Weather Underground Vulnerability Disclosure
   slug: wunderground-vulnerability-disclosure

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -82,46 +86,112 @@ apis:
   baseurl_source: declared
   description: General ledger accounts and account structures
   name: Workday Finance Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List general ledger accounts
+    question: What general ledger accounts exist in my tenant?
+  - id: getAccount
+    intent: Get a general ledger account
+    question: What are the details of a specific general ledger account?
+  phrasing_ops: 2
   slug: workday-finance-accounts-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Cost center management and reporting
   name: Workday Finance Cost Centers API
+  phrasing_intents:
+  - id: listCostCenters
+    intent: List cost centers
+    question: Which cost centers exist in my tenant?
+  phrasing_ops: 1
   slug: workday-finance-cost-centers-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Fiscal period and year management
   name: Workday Finance Financial Periods API
+  phrasing_intents:
+  - id: listFinancialPeriods
+    intent: List fiscal periods and their open status
+    question: Which fiscal periods are open for posting this year?
+  phrasing_ops: 1
   slug: workday-finance-financial-periods-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Journal entry creation and retrieval
   name: Workday Finance Journal Entries API
+  phrasing_intents:
+  - id: listJournalEntries
+    intent: List journal entries
+    question: Can I pull all journal entries posted in a given accounting period?
+  - id: createJournalEntry
+    intent: Post a journal entry to the general ledger
+    question: How do I post a journal entry to the general ledger?
+  - id: getJournalEntry
+    intent: Get a journal entry
+    question: What accounts and amounts are in a specific journal entry?
+  phrasing_ops: 3
   slug: workday-finance-journal-entries-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Purchase order creation and management
   name: Workday Finance Purchase Orders API
+  phrasing_intents:
+  - id: listPurchaseOrders
+    intent: List purchase orders
+    question: Which purchase orders have I created?
+  - id: createPurchaseOrder
+    intent: Create a purchase order
+    question: How do I create a purchase order for a supplier?
+  - id: getPurchaseOrder
+    intent: Get a purchase order
+    question: What are the details of a specific purchase order?
+  phrasing_ops: 3
   slug: workday-finance-purchase-orders-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Purchase requisition management
   name: Workday Finance Requisitions API
+  phrasing_intents:
+  - id: listRequisitions
+    intent: List purchase requisitions
+    question: Which purchase requisitions have I created?
+  phrasing_ops: 1
   slug: workday-finance-requisitions-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Supplier invoice processing
   name: Workday Finance Supplier Invoices API
+  phrasing_intents:
+  - id: listSupplierInvoices
+    intent: List supplier invoices
+    question: Which supplier invoices have I received?
+  - id: createSupplierInvoice
+    intent: Create a supplier invoice
+    question: How do I record a supplier invoice in Workday?
+  phrasing_ops: 2
   slug: workday-finance-supplier-invoices-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Supplier account management
   name: Workday Finance Suppliers API
+  phrasing_intents:
+  - id: listSuppliers
+    intent: List supplier accounts
+    question: Which supplier accounts exist in my procurement tenant?
+  - id: getSupplier
+    intent: Get a supplier account
+    question: What details are on file for one supplier account?
+  phrasing_ops: 2
   slug: workday-finance-suppliers-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Worktag dimension management
   name: Workday Finance Worktags API
+  phrasing_intents:
+  - id: listWorktags
+    intent: List worktag dimension values
+    question: What worktag values can I use for financial tagging?
+  phrasing_ops: 1
   slug: workday-finance-worktags-api
 arazzos:
 - description: Find an open financial period, then list and inspect its journal entries.
@@ -208,7 +278,7 @@ common:
   url: finops/workday-finance-finops.yml
 - group: other
   href: https://artifacts.apis.io/workday-finance/capabilities/workday-finance-capability-edges.yml
-  title: ''
+  title: Workday Finance Business Capability Map
   type: CapabilityMap
   url: capabilities/workday-finance-capability-edges.yml
 - group: agent
@@ -237,52 +307,52 @@ common:
   url: https://www.postman.com/kinlaneapi/workday-finance/overview
 - group: design
   href: https://artifacts.apis.io/workday-finance/arazzo/workday-finance-audit-open-period-journals-workflow.yml
-  title: ''
+  title: Workday Finance Audit Open Period Journals
   type: Arazzo
   url: arazzo/workday-finance-audit-open-period-journals-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-finance/arazzo/workday-finance-onboard-supplier-purchase-order-workflow.yml
-  title: ''
+  title: Workday Finance Onboard Supplier and Raise Purchase Order
   type: Arazzo
   url: arazzo/workday-finance-onboard-supplier-purchase-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-finance/arazzo/workday-finance-reconcile-supplier-invoices-workflow.yml
-  title: ''
+  title: Workday Finance Reconcile Supplier Invoices
   type: Arazzo
   url: arazzo/workday-finance-reconcile-supplier-invoices-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-finance/arazzo/workday-finance-record-balanced-journal-entry-workflow.yml
-  title: ''
+  title: Workday Finance Record Balanced Journal Entry
   type: Arazzo
   url: arazzo/workday-finance-record-balanced-journal-entry-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-finance/arazzo/workday-finance-record-supplier-invoice-expense-workflow.yml
-  title: ''
+  title: Workday Finance Record Supplier Invoice Expense
   type: Arazzo
   url: arazzo/workday-finance-record-supplier-invoice-expense-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-finance/arazzo/workday-finance-requisition-to-purchase-order-workflow.yml
-  title: ''
+  title: Workday Finance Requisition to Purchase Order
   type: Arazzo
   url: arazzo/workday-finance-requisition-to-purchase-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-finance/arazzo/workday-finance-supplier-invoice-from-purchase-order-workflow.yml
-  title: ''
+  title: Workday Finance Supplier Invoice From Purchase Order
   type: Arazzo
   url: arazzo/workday-finance-supplier-invoice-from-purchase-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-finance/arazzo/workday-finance-supplier-spend-overview-workflow.yml
-  title: ''
+  title: Workday Finance Supplier Spend Overview
   type: Arazzo
   url: arazzo/workday-finance-supplier-spend-overview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-finance/arazzo/workday-finance-tag-journal-entry-with-worktags-workflow.yml
-  title: ''
+  title: Workday Finance Tag Journal Entry With Worktags
   type: Arazzo
   url: arazzo/workday-finance-tag-journal-entry-with-worktags-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-finance/arazzo/workday-finance-verify-account-balance-workflow.yml
-  title: ''
+  title: Workday Finance Verify Account Balance
   type: Arazzo
   url: arazzo/workday-finance-verify-account-balance-workflow.yml
 - group: start
@@ -502,7 +572,7 @@ plans:
 - name: Workday Finance Plans Pricing
   plan_count: 1
   slug: workday-finance-plans-pricing
-random_paper: 26
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Workday Finance Rate Limits
@@ -533,14 +603,14 @@ rules:
   slug: workday-finance-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -550,15 +620,15 @@ score:
       weight: 0.1
     base: 43.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.31
+    uncapped: 44.45
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 46.8
     contract_governance: 27.3
@@ -566,7 +636,7 @@ score:
     developer_ergonomics: 33.7
     discoverability: 57.1
     operational_transparency: 16.7
-  previous_composite: 44.5
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     contracts:
@@ -579,9 +649,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 9
 apis:
 - description: Nexus is Quantinuum's all-in-one quantum computing cloud platform. It brokers access to Quantinuum H-Series hardware (H1, H2, Helios) and to partner backends including IBM Quantum and Amazon Braket, m
@@ -108,7 +112,7 @@ common:
   type: Signup
   url: https://nexus.quantinuum.com/auth/login
 - group: start
-  title: ''
+  title: Nexus Portal
   type: Portal
   url: https://nexus.quantinuum.com/
 - group: start
@@ -116,7 +120,7 @@ common:
   type: GettingStarted
   url: https://docs.quantinuum.com/nexus/trainings/getting_started.html
 - group: operate
-  title: ''
+  title: Quantinuum Customer Support
   type: Support
   url: mailto:qcsupport@quantinuum.com
 - group: company
@@ -128,73 +132,81 @@ common:
   type: Publications
   url: https://github.com/Quantinuum/quantinuum-publications
 - group: build
-  title: ''
+  title: pytket (Python)
   type: SDKs
   url: https://github.com/Quantinuum/tket
 - group: build
-  title: ''
+  title: pytket-quantinuum
   type: SDKs
   url: https://github.com/Quantinuum/pytket-quantinuum
 - group: build
-  title: ''
+  title: pytket-qiskit
   type: SDKs
   url: https://github.com/Quantinuum/pytket-qiskit
 - group: build
-  title: ''
+  title: pytket-braket
   type: SDKs
   url: https://github.com/Quantinuum/pytket-braket
 - group: build
-  title: ''
+  title: pytket-cutensornet
   type: SDKs
   url: https://github.com/Quantinuum/pytket-cutensornet
 - group: build
-  title: ''
+  title: pytket-qir
   type: SDKs
   url: https://github.com/Quantinuum/pytket-qir
 - group: build
-  title: ''
+  title: qnexus (Python)
   type: SDKs
   url: https://github.com/Quantinuum/qnexus
 - group: build
-  title: ''
+  title: Guppy
   type: SDKs
   url: https://github.com/Quantinuum/guppylang
 - group: build
-  title: ''
+  title: HUGR
   type: SDKs
   url: https://github.com/Quantinuum/hugr
 - group: build
-  title: ''
+  title: lambeq
   type: SDKs
   url: https://github.com/CQCL/lambeq
 - group: build
-  title: ''
+  title: Qermit
   type: SDKs
   url: https://github.com/Quantinuum/Qermit
 - group: build
-  title: ''
+  title: Selene
   type: SDKs
   url: https://github.com/Quantinuum/selene
 - group: build
-  title: ''
+  title: Tierkreis Hybrid Workflow Manager
   type: Tools
   url: https://github.com/Quantinuum/tierkreis
 - group: build
-  title: ''
+  title: cryptomite
   type: Tools
   url: https://github.com/Quantinuum/cryptomite
 - group: other
-  title: ''
+  title: Hardware Specifications
   type: Data
   url: https://github.com/Quantinuum/quantinuum-hardware-specifications
 - group: other
-  title: ''
+  title: Quantum Volume Data
   type: Data
   url: https://github.com/Quantinuum/quantinuum-hardware-quantum-volume
 - group: docs
-  title: ''
+  title: PHIR Specification
   type: Documentation
   url: https://github.com/Quantinuum/phir
+- group: build
+  title: Microsoft Azure Quantum
+  type: Integrations
+  url: https://learn.microsoft.com/azure/quantum/provider-quantinuum
+- group: build
+  title: Quantinuum on NVIDIA CUDA-Q
+  type: Integrations
+  url: https://nvidia.github.io/cuda-quantum/latest/using/backends/hardware.html
 created: '2026-05-24'
 description: 'Quantinuum is an integrated quantum computing company formed by the 2021 merger of Honeywell Quantum Solutions and Cambridge Quantum. It builds trapped-ion (QCCD) quantum computers — the H1, H2, and Helios System Models — and develops the full software stack that runs on them: the Nexus cloud platform, the TKET quantum compiler, the InQuanto computational chemistry package, the lambeq quantum natural language processing toolkit, the Guppy quantum programming language, the Selene emulation framework, and the Quantum Origin verifiable randomness service. Programmatic access to Quantinuum systems is delivered through the Nexus platform (Python client `qnexus` plus a REST/OpenAPI surface) and via partner clouds; circuits are described in OpenQASM 2.0 and the Quantum Intermediate Representation (QIR).'
 features:
@@ -227,22 +239,22 @@ network: true
 overview: 'Quantinuum is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Quantum Computing, Trapped Ion, Quantum Hardware, Quantum Software, and Quantum Compiler.
 
 
-  Quantinuum''s developer surface includes developer portal, documentation, signup flow, getting-started guide, support, engineering blog, tooling, and 23 more developer resources.'
-random_paper: 19
+  Quantinuum''s developer surface includes developer portal, documentation, signup flow, getting-started guide, support, engineering blog, tooling, and 25 more developer resources.'
+random_paper: 31
 score:
   band: emerging
-  composite: 19.4
+  composite: 19.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
     base: 21.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.38
+    uncapped: 19.71
   coverage:
     artifact_dirs: 6
     catalog_earned: 35.0
@@ -250,7 +262,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
@@ -258,16 +270,16 @@ score:
     developer_ergonomics: 53.5
     discoverability: 62.5
     operational_transparency: 4.8
-  previous_composite: 19.6
+  previous_composite: 19.4
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

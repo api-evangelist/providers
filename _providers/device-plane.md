@@ -26,32 +26,28 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
-coverage:
-  checked: '2026-11-30'
-  detail: Main website https://deviceplane.com returns a Cloudflare bot challenge, preventing access to any documentation or spec.
-  evidence:
-  - status: 403
-    url: https://deviceplane.com
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-11-30'
 description: 'Device Plane is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by coatue) and added to the network as a stub for full-pipeline profiling.'
 layout: provider
@@ -60,7 +56,7 @@ name: Device Plane
 nav: Providers
 network: true
 overview: Device Plane is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 21
+random_paper: 37
 score:
   band: minimal
   composite: 0.4
@@ -106,8 +102,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

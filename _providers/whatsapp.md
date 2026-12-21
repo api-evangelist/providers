@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-12-12'
+  score: 50.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 102
   human_in_the_loop: 0
@@ -1325,7 +1329,7 @@ common:
   url: security/whatsapp-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/whatsapp/capabilities/whatsapp-capability-edges.yml
-  title: ''
+  title: WhatsApp Business Capability Map
   type: CapabilityMap
   url: capabilities/whatsapp-capability-edges.yml
 - group: commercial
@@ -1355,7 +1359,7 @@ common:
   type: ContributionGuide
   url: https://github.com/WhatsApp/WhatsApp-Flows-Tools/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/WhatsApp/WhatsApp-Flows-Tools/blob/main/LICENSE
 - group: agent
@@ -1374,72 +1378,72 @@ common:
   url: https://www.postman.com/kinlaneapi/whatsapp/overview
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-create-qr-code-workflow.yml
-  title: ''
+  title: WhatsApp Create and Retrieve QR Code
   type: Arazzo
   url: arazzo/whatsapp-create-qr-code-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-create-template-then-send-workflow.yml
-  title: ''
+  title: WhatsApp Create Template then Send
   type: Arazzo
   url: arazzo/whatsapp-create-template-then-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-publish-flow-and-send-workflow.yml
-  title: ''
+  title: WhatsApp Build, Publish, and Send a Flow
   type: Arazzo
   url: arazzo/whatsapp-publish-flow-and-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-register-phone-number-workflow.yml
-  title: ''
+  title: WhatsApp Verify and Register Phone Number
   type: Arazzo
   url: arazzo/whatsapp-register-phone-number-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-send-and-react-workflow.yml
-  title: ''
+  title: WhatsApp Send Message then React to It
   type: Arazzo
   url: arazzo/whatsapp-send-and-react-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-send-interactive-buttons-workflow.yml
-  title: ''
+  title: WhatsApp Check Number then Send Interactive Buttons
   type: Arazzo
   url: arazzo/whatsapp-send-interactive-buttons-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-send-location-message-workflow.yml
-  title: ''
+  title: WhatsApp Confirm Profile then Send Location
   type: Arazzo
   url: arazzo/whatsapp-send-location-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-send-template-message-workflow.yml
-  title: ''
+  title: WhatsApp Find Approved Template and Send
   type: Arazzo
   url: arazzo/whatsapp-send-template-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-send-text-and-mark-read-workflow.yml
-  title: ''
+  title: WhatsApp Send Text and Mark Inbound Read
   type: Arazzo
   url: arazzo/whatsapp-send-text-and-mark-read-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-subscribe-webhooks-workflow.yml
-  title: ''
+  title: WhatsApp Subscribe App to WABA Webhooks
   type: Arazzo
   url: arazzo/whatsapp-subscribe-webhooks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-update-business-profile-workflow.yml
-  title: ''
+  title: WhatsApp Read and Update Business Profile
   type: Arazzo
   url: arazzo/whatsapp-update-business-profile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-update-template-workflow.yml
-  title: ''
+  title: WhatsApp Find and Update Message Template
   type: Arazzo
   url: arazzo/whatsapp-update-template-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-upload-media-send-document-workflow.yml
-  title: ''
+  title: WhatsApp Upload and Send Document
   type: Arazzo
   url: arazzo/whatsapp-upload-media-send-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/whatsapp/arazzo/whatsapp-upload-media-send-image-workflow.yml
-  title: ''
+  title: WhatsApp Upload Media and Send Image Message
   type: Arazzo
   url: arazzo/whatsapp-upload-media-send-image-workflow.yml
 - group: commercial
@@ -1462,6 +1466,10 @@ common:
   title: ''
   type: Authentication
   url: https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started
+- group: other
+  title: ''
+  type: UseCases
+  url: https://whatsappbusiness.com/products/business-platform/
 - group: operate
   title: ''
   type: ChangeLog
@@ -2166,12 +2174,12 @@ overview: 'WhatsApp publishes 3 API contracts, indexed on the [APIs.io](https://
   The WhatsApp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  WhatsApp''s developer surface includes changelog, authentication, getting-started guide, engineering blog, support, developer console, Stack Overflow tag, and 92 more developer resources.'
+  WhatsApp''s developer surface includes changelog, authentication, getting-started guide, engineering blog, support, developer console, Stack Overflow tag, and 93 more developer resources.'
 plans:
 - name: WhatsApp Plans Pricing
   plan_count: 2
   slug: whatsapp-plans-pricing
-random_paper: 4
+random_paper: 32
 rate_limits:
 - limit_count: 9
   name: WhatsApp Rate Limits
@@ -2231,14 +2239,14 @@ scopes:
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 73.4
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.1
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 42.4
       weight: 0.15
     - against: base
       contribution: -3.12
@@ -2253,7 +2261,7 @@ score:
       weight: 0.1
     base: 71.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.37
+    uncapped: 73.7
   coverage:
     artifact_dirs: 50
     catalog_earned: 87.0
@@ -2261,7 +2269,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -2278,7 +2286,7 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 73.7
+  previous_composite: 73.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2294,9 +2302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

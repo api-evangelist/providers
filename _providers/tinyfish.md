@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-12-12'
+  score: 57.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -84,7 +88,12 @@ apis:
   description: Vault credential management endpoints for connecting password managers and managing stored credentials
   name: TinyFish Vault API
   slug: tinyfish-vault-api
-artifact_total: 23
+- baseURL: https://api.fetch.tinyfish.ai
+  baseurl_source: declared
+  description: TinyFetch fetches one or more URLs and returns clean page content as Markdown, HTML or a JSON document tree, for AI agents that need to read web pages.
+  name: TinyFish Fetch API
+  slug: tinyfish-fetch-api
+artifact_total: 26
 asyncapis:
 - description: ''
   name: Tinyfish Agent Webhooks
@@ -112,6 +121,55 @@ collections:
   name: TinyFish Browser Automation Vault API
   slug: open-tinyfish-vault-api
 common:
+- group: design
+  href: https://artifacts.apis.io/tinyfish/rules/tinyfish-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tinyfish-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tinyfish/json-ld/tinyfish-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tinyfish-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tinyfish/vocabulary/tinyfish-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tinyfish-vocabulary.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.tinyfish.ai/security/vulnerability-disclosure-policy.txt
+- group: design
+  href: https://artifacts.apis.io/tinyfish/errors/tinyfish-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tinyfish-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/tinyfish/a2a/tinyfish-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/tinyfish-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/tinyfish/hosts/tinyfish-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tinyfish-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tinyfish/integrations/tinyfish-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tinyfish-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tinyfish/vendors/tinyfish-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tinyfish-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/tinyfish/security/tinyfish-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/tinyfish-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Blog
@@ -283,16 +341,25 @@ common:
   type: DataLicense
   url: data-license/tinyfish-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tinyfish-io/tinyfish-cookbook
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tinyfish-io/tinyfish-web-agent-integrations
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://www.tinyfish.ai/.well-known/api-catalog
 created: '2026-07-17'
-description: 'TinyFish provides enterprise infrastructure for AI web agents — a unified platform that lets AI systems interact with the live web at scale. It ships four API surfaces: a Web Agent Automation API that turns natural-language goals into browser automations on real websites (sync, async, SSE-streaming, and batch), a Search API returning structured JSON from browser-rendered results, a Fetch API that converts rendered pages to clean markdown/JSON/HTML, and a Browser API for cloud CDP browser sessions with stealth/anti-bot capabilities. All APIs authenticate with an X-API-Key header, are documented at docs.tinyfish.ai with published OpenAPI specs and an llms.txt, and are exposed to assistants through an official hosted MCP server. TinyFish is the company behind the open-source AgentQL project and is backed by ICONIQ Capital.'
+description: TinyFish provides enterprise infrastructure for AI web agents, including a search API for AI agents. TinySearch returns ranked web, news and research-paper results as structured JSON; TinyFetch turns any URL into clean Markdown, HTML or a JSON document tree; the Web Agent (TinyAgent) Automation API turns natural-language goals into browser automations (sync, async, SSE-streaming and batch); and the Browser API provides cloud CDP browser sessions with stealth capabilities. The APIs are REST with an X-API-Key header, ship Python and TypeScript SDKs, publish OpenAPI contracts and an RFC 9727 API catalog, and are exposed to assistants through an official hosted MCP server. TinyFish is the company behind the open-source AgentQL project.
 image: https://www.tinyfish.ai/favicon.ico
+jsonld:
+- class_count: 1
+  name: Tinyfish Context
+  property_count: 8
+  slug: tinyfish-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at agent.tinyfish.ai over HTTP; 16 tools listed.
@@ -302,37 +369,37 @@ modified: '2026-10-06'
 name: TinyFish
 nav: Providers
 network: true
-overview: 'TinyFish publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Automation API, Runs API, Browser API, and 3 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Browser Automation, and Web Scraping.
+overview: 'TinyFish publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Automation API, Runs API, Browser API, and 4 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Browser Automation, and Web Scraping.
 
 
-  The TinyFish catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The TinyFish catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  TinyFish''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, signup flow, pricing, and 32 more developer resources.'
-random_paper: 10
+  TinyFish''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, signup flow, pricing, and 43 more developer resources.'
+random_paper: 38
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: TinyFish API Rules
-  rule_count: 56
+  rule_count: 60
   severity_counts:
     error: 51
     hint: 0
-    info: 2
-    warn: 3
+    info: 4
+    warn: 5
   slug: tinyfish-rules
 score:
-  band: developing
-  composite: 49.2
+  band: strong
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 2.52
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 31.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -340,31 +407,31 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.54
+    base: 52.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.17
+    uncapped: 54.77
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 44.5
+    artifact_dirs: 39
+    catalog_earned: 50.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 5.6
   facets:
     access_clarity: 46.8
-    contract_governance: 18.2
-    contract_quality: 59.4
+    contract_governance: 22.0
+    contract_quality: 62.3
     developer_ergonomics: 68.0
-    discoverability: 80.0
-    operational_transparency: 11.9
+    discoverability: 90.0
+    operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.0
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,7 +439,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 7
     mcp: first-party
     skills: derived
   regulatory:
@@ -380,10 +447,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -397,15 +464,19 @@ security:
   name: TinyFish Domain Security
   slug: tinyfish-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: TinyFish Vulnerability Disclosure
+  slug: tinyfish-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 4
 skills:
-- name: Automate logged-in sites with vault credentials
+- name: automate-logged-in-sites-with-vault-credentials
   slug: tinyfish-authenticated-automation-with-vault
-- name: Run automations at scale (batch)
+- name: run-automations-at-scale-batch
   slug: tinyfish-batch-automation
-- name: Run a web automation goal
+- name: run-a-web-automation-goal
   slug: tinyfish-run-web-automation
-- name: Search the web and fetch clean content
+- name: search-the-web-and-fetch-clean-content
   slug: tinyfish-search-and-fetch
 slug: tinyfish
 tags:

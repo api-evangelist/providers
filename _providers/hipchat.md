@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The HipChat REST API v2 was the primary developer surface for the team chat platform, exposing rooms, users, messages, notifications, emoticons, OAuth sessions, add-on capabilities, and webhook manage
@@ -102,6 +106,10 @@ common:
   title: HipChat → Slack migration (sunset February 15, 2019)
   type: Sunset
   url: https://www.atlassian.com/migration/move-from-hipchat-to-slack
+- group: build
+  title: Atlassian + Slack partnership
+  type: Integrations
+  url: https://www.atlassian.com/partnerships/slack
 - group: commercial
   href: https://artifacts.apis.io/hipchat/plans/hipchat-plans-pricing.yml
   title: Historical pricing (no longer in market)
@@ -184,12 +192,12 @@ overview: 'HipChat is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The HipChat catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  HipChat''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
+  HipChat''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
 - name: HipChat Plans Pricing
   plan_count: 4
   slug: hipchat-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: HipChat Rate Limits
@@ -261,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

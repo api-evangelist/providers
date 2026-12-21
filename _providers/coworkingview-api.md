@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Hosted MCP server (Streamable HTTP) exposing 10 read-only tools for searching, comparing and fetching coworking spaces, market rates, locations, operators and guides. Independently health-verified on '
@@ -135,7 +139,7 @@ common:
   url: https://coworkingview.com/en/insights
 - group: other
   href: https://artifacts.apis.io/coworkingview-api/capabilities/coworkingview-api-capability-edges.yml
-  title: ''
+  title: CoworkingView API Business Capability Map
   type: CapabilityMap
   url: capabilities/coworkingview-api-capability-edges.yml
 - group: other
@@ -173,7 +177,7 @@ common:
   type: Components
   url: components/coworkingview-api-components.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://coworkingview.com/.well-known/agent-skills/index.json
 created: '2026-09-15'
@@ -199,7 +203,7 @@ plans:
 - name: CoworkingView API Plans Pricing
   plan_count: 0
   slug: coworkingview-api-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: CoworkingView API Rate Limits
@@ -219,14 +223,14 @@ rules:
   slug: coworkingview-api-rules
 score:
   band: thin
-  composite: 32.5
+  composite: 33.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.08
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 14.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -236,7 +240,7 @@ score:
       weight: 0.1
     base: 33.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.5
+    uncapped: 33.07
   coverage:
     artifact_dirs: 28
     catalog_earned: 41.5
@@ -244,7 +248,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.6
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -252,7 +256,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 85.0
     operational_transparency: 7.1
-  previous_composite: 32.7
+  previous_composite: 32.5
   provenance:
     conformance: derived
     contracts:
@@ -267,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -283,7 +287,7 @@ security:
 - kind: domain-security
   name: CoworkingView API Domain Security
   slug: coworkingview-api-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: coworkingview-search-and-compare

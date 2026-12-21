@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-12-12'
+  score: 36.3
+  scored_at: '2026-12-20'
 api_count: 104
 apis:
 - description: Official first-party Model Context Protocol server (Apache-2.0) exposing 59 read-only tools across 13 categories — IP intelligence, WHOIS, DNS, SSL, domain, weather, currency, commodity, ZIP code, scr
@@ -653,7 +657,7 @@ common:
   url: https://apifreaks.com
 - group: other
   href: https://artifacts.apis.io/apifreaks-api-hub-for-developers/capabilities/apifreaks-api-hub-for-developers-capability-edges.yml
-  title: ''
+  title: APIFreaks - API Hub for Developers Business Capability Map
   type: CapabilityMap
   url: capabilities/apifreaks-api-hub-for-developers-capability-edges.yml
 - group: operate
@@ -665,7 +669,7 @@ common:
   type: Releases
   url: https://github.com/api-freaks/apifreaks-mcp/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/api-freaks/apifreaks-mcp/blob/main/LICENSE
 - group: start
@@ -858,7 +862,7 @@ common:
   type: DataLicense
   url: data-license/apifreaks-api-hub-for-developers-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/api-freaks/af-agent-skills
 created: '2026-07-29'
@@ -896,7 +900,7 @@ plans:
 - name: APIFreaks - API Hub for Developers Price Estimates
   plan_count: 0
   slug: apifreaks-api-hub-for-developers-price-estimates
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: APIFreaks - API Hub for Developers Rate Limits
@@ -916,19 +920,19 @@ rules:
   slug: apifreaks-api-hub-for-developers-rules
 score:
   band: strong
-  composite: 64.1
+  composite: 63.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
     - against: base
-      contribution: -1.67
+      contribution: -2.37
       facet: open_source
-      score: 49.2
+      score: 42.2
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -938,15 +942,15 @@ score:
       weight: 0.1
     base: 65.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.06
+    uncapped: 63.87
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: -0.2
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -962,8 +966,8 @@ score:
       reason: not_a_repo
   open_source:
     applies: true
-    score: 49.2
-  previous_composite: 62.0
+    score: 42.2
+  previous_composite: 64.1
   provenance:
     conformance: derived
     contracts:
@@ -978,9 +982,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

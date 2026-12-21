@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/epossystemretail-co-uk/capabilities/epossystemretail-co-uk-capability-edges.yml
-  title: ''
+  title: EPOS System for Retail Business Capability Map
   type: CapabilityMap
   url: capabilities/epossystemretail-co-uk-capability-edges.yml
 - group: agent
@@ -151,7 +151,7 @@ overview: 'EPOS System for Retail publishes 1 API contract, indexed on the [APIs
 
 
   EPOS System for Retail''s developer surface includes authentication and 20 more developer resources.'
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 89

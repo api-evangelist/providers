@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 0
@@ -281,7 +285,7 @@ common:
   url: https://useascend.com/blog
 - group: other
   href: https://artifacts.apis.io/ascend/capabilities/ascend-capability-edges.yml
-  title: ''
+  title: Ascend Business Capability Map
   type: CapabilityMap
   url: capabilities/ascend-capability-edges.yml
 - group: other
@@ -433,6 +437,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ascend-data-license.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Developer portal https://developers.useascend.com returns HTTP 429 and API host https://api.useascend.com blocks with 403, preventing access to OpenAPI spec.
+  evidence:
+  - status: 403
+    url: https://api.useascend.com/openapi.json
+  - status: 429
+    url: https://developers.useascend.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Ascend is a financial operations platform built for the insurance industry, offering AI-powered accounting automation, payments, and premium financing in a single vertically integrated solution. Its REST API (v1) lets insurance agencies, wholesalers, MGAs, and carriers automate billing and invoicing, premium financing and installment plans, cash application, carrier payables, and direct bill workflows — managing insureds, programs, billables, invoices, loans, payouts, refunds, and one-time payments programmatically, secured with bearer tokens and HMAC-signed webhooks for invoice, payout, and refund events. Trusted by over 4,000 insurance businesses, including over half of the 50 largest brokers.
 image: https://www.useascend.com/favicons/icon-512.png
@@ -520,7 +534,7 @@ overview: 'Ascend publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Ascend''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, signup flow, and 33 more developer resources.'
-random_paper: 6
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -540,10 +554,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.25
+      contribution: 2.31
       facet: regulatory
       mean: 16.6
-      score: 31.6
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -551,25 +565,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.02
+    base: 54.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.56
+    uncapped: 55.65
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 67.8
+    contract_quality: 67.9
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 28.6
-  previous_composite: 51.6
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -585,9 +599,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 31.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

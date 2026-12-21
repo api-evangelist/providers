@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-12-12'
+  score: 36.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 843
   human_in_the_loop: 6
@@ -78,11 +82,42 @@ apis:
   baseurl_source: declared
   description: The admin.edge API from Microsoft SharePoint — 3 operation(s) for admin.edge.
   name: Microsoft SharePoint Admin.edge API
+  phrasing_intents:
+  - id: admin.edge.internetExplorerMode.siteLists.ListSites
+    intent: List sites in an IE mode site list
+    question: Which websites are on my Internet Explorer mode site list?
+  - id: admin.edge.internetExplorerMode.siteLists.CreateSites
+    intent: Add a site to an IE mode site list
+    question: How do I add a website to an IE mode site list?
+  - id: admin.edge.internetExplorerMode.siteLists.GetSites
+    intent: Get a site in an IE mode site list
+    question: What compatibility mode is set on one IE mode site?
+  - id: admin.edge.internetExplorerMode.siteLists.UpdateSites
+    intent: Update a site in an IE mode site list
+    question: Can I change the compatibility mode of a site on an IE mode list?
+  - id: admin.edge.internetExplorerMode.siteLists.DeleteSites
+    intent: Remove a site from an IE mode site list
+    question: How do I remove a website from an IE mode site list?
+  - id: admin.edge.internetExplorerMode.siteLists.sites.GetCount-da97
+    intent: Count sites in an IE mode site list
+    question: How many sites are on my IE mode site list?
+  phrasing_ops: 6
   slug: sharepoint-admin-edge-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.group.Functions API from Microsoft SharePoint — 3 operation(s) for groups.group.functions.
   name: Microsoft SharePoint Groups.group.Functions API
+  phrasing_intents:
+  - id: groups.group.sites.site.getByPath.getActivitiesByInterval-4c35
+    intent: Get a folder's activity history
+    question: How do I see who edited a folder in a group site over the last week?
+  - id: groups.group.sites.site.getByPath.getActivitiesByInterval-ad27
+    intent: Get folder activity for a date range
+    question: How do I see folder activity between two dates?
+  - id: groups.group.sites.site.getByPath.getApplicableContentTypesForList
+    intent: List content types a list can use
+    question: Which content types can be added to a list in a group site?
+  phrasing_ops: 3
   slug: sharepoint-groups-group-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -93,66 +128,368 @@ apis:
   baseurl_source: declared
   description: The sites.baseItem API from Microsoft SharePoint — 4 operation(s) for sites.baseitem.
   name: Microsoft SharePoint Sites.base Item API
+  phrasing_intents:
+  - id: sites.ListItems
+    intent: List items in a SharePoint site
+    question: What files and folders are in a SharePoint site?
+  - id: sites.GetItems
+    intent: Get an item in a SharePoint site
+    question: How do I fetch one file or folder from a site?
+  - id: sites.items.GetCount-1b67
+    intent: Count items in a SharePoint site
+    question: How many items are in a SharePoint site?
+  - id: sites.getByPath.ListItems
+    intent: List items at a path in a site
+    question: How do I list the items in a folder by its path?
+  phrasing_ops: 4
   slug: sharepoint-sites-baseitem-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.baseSitePage API from Microsoft SharePoint — 43 operation(s) for sites.basesitepage.
   name: Microsoft SharePoint Sites.base Site Page API
+  phrasing_intents:
+  - id: sites.getByPath.ListPages
+    intent: List pages in a site subpath
+    question: How do I list the pages in a subfolder of a SharePoint site?
+  - id: sites.getByPath.CreatePages
+    intent: Create a page in a site subpath
+    question: Can I create a new page inside a subfolder of a SharePoint site?
+  - id: sites.ListPages
+    intent: List all pages in a site
+    question: What pages exist in a SharePoint site?
+  - id: sites.CreatePages
+    intent: Create a page in a site's pages list
+    question: How do I add a new page to the pages list of a SharePoint site?
+  - id: sites.GetPages
+    intent: Get a site page
+    question: How do I read the metadata of one page in a SharePoint site?
+  - id: sites.UpdatePages
+    intent: Update a site page
+    question: How do I rename an existing page in a SharePoint site?
+  - id: sites.DeletePages
+    intent: Delete a site page
+    question: How do I delete a page from a SharePoint site?
+  - id: sites.pages.GetCreatedByUser
+    intent: Get who created a site page
+    question: Who created a particular page in a SharePoint site?
+  phrasing_ops: 70
   slug: sharepoint-sites-basesitepage-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.columnDefinition API from Microsoft SharePoint — 9 operation(s) for sites.columndefinition.
   name: Microsoft SharePoint Sites.column Definition API
+  phrasing_intents:
+  - id: sites.ListColumns
+    intent: List a site's reusable columns
+    question: What reusable columns are defined on a SharePoint site?
+  - id: sites.CreateColumns
+    intent: Create a reusable column on a site
+    question: How do I add a new reusable column to a SharePoint site?
+  - id: sites.GetColumns
+    intent: Get a reusable column on a site
+    question: What type and default value does a specific reusable column on a site have?
+  - id: sites.UpdateColumns
+    intent: Update a reusable column on a site
+    question: How do I change the default value of an existing reusable column?
+  - id: sites.DeleteColumns
+    intent: Delete a reusable column from a site
+    question: How do I delete a reusable column from a SharePoint site?
+  - id: sites.columns.GetSourceColumn
+    intent: Get the source column of a site column
+    question: Which column does a content type column inherit its definition from?
+  - id: sites.columns.GetCount-a8bb
+    intent: Count a site's reusable columns
+    question: How many reusable columns does a SharePoint site have?
+  - id: sites.ListExternalColumns
+    intent: List external columns on a site
+    question: What external columns are defined on a SharePoint site?
+  phrasing_ops: 13
   slug: sharepoint-sites-columndefinition-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.contentType API from Microsoft SharePoint — 26 operation(s) for sites.contenttype.
   name: Microsoft SharePoint Sites.content Type API
+  phrasing_intents:
+  - id: sites.ListContentTypes
+    intent: List content types in a site
+    question: What content types exist in a SharePoint site?
+  - id: sites.CreateContentTypes
+    intent: Create a content type in a site
+    question: How do I create a new content type in a SharePoint site?
+  - id: sites.GetContentTypes
+    intent: Get a content type in a site
+    question: What columns and settings does a site content type have?
+  - id: sites.UpdateContentTypes
+    intent: Update a content type in a site
+    question: How do I rename a content type in a SharePoint site?
+  - id: sites.DeleteContentTypes
+    intent: Delete a content type from a site
+    question: How do I remove a content type from a SharePoint site?
+  - id: sites.contentTypes.GetBase
+    intent: Get a content type's parent
+    question: Which content type does a site content type inherit from?
+  - id: sites.contentTypes.ListBaseTypes
+    intent: List content types that inherit from a content type
+    question: Which content types inherit from this one?
+  - id: sites.contentTypes.GetBaseTypes
+    intent: Get one ancestor type of a content type
+    question: Can I fetch a single ancestor content type by id?
+  phrasing_ops: 36
   slug: sharepoint-sites-contenttype-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.drive API from Microsoft SharePoint — 6 operation(s) for sites.drive.
   name: Microsoft SharePoint Sites.drive API
+  phrasing_intents:
+  - id: sites.GetDrive
+    intent: Get the default drive of a site
+    question: What is the default document library drive of a SharePoint site?
+  - id: sites.ListDrives
+    intent: List the drives of a site
+    question: Which document libraries (drives) exist under a SharePoint site?
+  - id: sites.GetDrives
+    intent: Get one drive of a site
+    question: How do I fetch a specific document library drive from a site?
+  - id: sites.drives.GetCount-5071
+    intent: Count the drives of a site
+    question: How many document libraries are on a SharePoint site?
+  - id: sites.getByPath.GetDrive
+    intent: Get the default drive of a site by path
+    question: How do I get the default drive of a site using a relative path?
+  - id: sites.getByPath.ListDrives
+    intent: List drives of a site by path
+    question: Which drives exist under a site when I give a relative path?
+  phrasing_ops: 6
   slug: sharepoint-sites-drive-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.itemAnalytics API from Microsoft SharePoint — 12 operation(s) for sites.itemanalytics.
   name: Microsoft SharePoint Sites.item Analytics API
+  phrasing_intents:
+  - id: sites.GetAnalytics
+    intent: Get a site's view activity analytics
+    question: How many times has my SharePoint site been viewed?
+  - id: sites.UpdateAnalytics
+    intent: Update a site's analytics
+    question: Can I update the analytics object on a site?
+  - id: sites.DeleteAnalytics
+    intent: Delete a site's analytics
+    question: Can I clear the analytics data for a site?
+  - id: sites.analytics.GetAllTime
+    intent: Get a site's all-time analytics
+    question: What are the all-time view statistics for a site?
+  - id: sites.analytics.ListItemActivityStats
+    intent: List a site's item activity stats
+    question: Which files on my site were accessed most recently?
+  - id: sites.analytics.CreateItemActivityStats
+    intent: Add item activity stats to a site
+    question: How do I record new item activity stats for a site?
+  - id: sites.analytics.GetItemActivityStats
+    intent: Get one item activity stat from a site
+    question: What does one item activity stat on a site show?
+  - id: sites.analytics.UpdateItemActivityStats
+    intent: Update an item activity stat on a site
+    question: Can I edit an existing item activity stat on a site?
+  phrasing_ops: 23
   slug: sharepoint-sites-itemanalytics-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.list API from Microsoft SharePoint — 89 operation(s) for sites.list.
   name: Microsoft SharePoint Sites.list API
+  phrasing_intents:
+  - id: sites.ListLists
+    intent: List the lists in a SharePoint site
+    question: What lists exist in a SharePoint site?
+  - id: sites.CreateLists
+    intent: Create a list in a SharePoint site
+    question: How do I create a new list in a SharePoint site?
+  - id: sites.GetLists
+    intent: Get a list's metadata in a site
+    question: How do I see the metadata of one list in a SharePoint site?
+  - id: sites.UpdateLists
+    intent: Rename or change a list's columns
+    question: How do I rename a list in a SharePoint site?
+  - id: sites.DeleteLists
+    intent: Delete a list from a SharePoint site
+    question: How do I delete a list from a SharePoint site?
+  - id: sites.lists.ListColumns
+    intent: List columns in a SharePoint list
+    question: What columns are defined in a SharePoint list?
+  - id: sites.lists.CreateColumns
+    intent: Add a column to a list
+    question: How do I add a new column to a SharePoint list?
+  - id: sites.lists.GetColumns
+    intent: Get a column's definition in a list
+    question: How do I see the definition of one column in a SharePoint list?
+  phrasing_ops: 137
   slug: sharepoint-sites-list-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.onenote API from Microsoft SharePoint — 104 operation(s) for sites.onenote.
   name: Microsoft SharePoint Sites.onenote API
+  phrasing_intents:
+  - id: sites.getByPath.GetOnenote
+    intent: Get the OneNote service for a site path
+    question: How do I access the OneNote service for a site using a path?
+  - id: sites.getByPath.UpdateOnenote
+    intent: Update the OneNote service for a site path
+    question: How do I update the OneNote service for a site path?
+  - id: sites.getByPath.DeleteOnenote
+    intent: Delete the OneNote service for a site path
+    question: How do I remove the OneNote service from a site path?
+  - id: sites.GetOnenote
+    intent: Get the OneNote service for a site
+    question: How do I access the OneNote service for a SharePoint site?
+  - id: sites.UpdateOnenote
+    intent: Update the OneNote service for a site
+    question: How do I update the OneNote service for a SharePoint site?
+  - id: sites.DeleteOnenote
+    intent: Delete the OneNote service for a site
+    question: How do I remove the OneNote service from a site?
+  - id: sites.onenote.ListNotebooks
+    intent: List notebooks in a site's OneNote service
+    question: Which OneNote notebooks are in a SharePoint site?
+  - id: sites.onenote.CreateNotebooks
+    intent: Create a notebook in a SharePoint site
+    question: How do I start a brand-new OneNote notebook on a SharePoint site?
+  phrasing_ops: 156
   slug: sharepoint-sites-onenote-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.permission API from Microsoft SharePoint — 6 operation(s) for sites.permission.
   name: Microsoft SharePoint Sites.permission API
+  phrasing_intents:
+  - id: sites.getByPath.ListPermissions
+    intent: List permissions on a site path
+    question: Who has access to a folder or file at a specific path on a SharePoint site?
+  - id: sites.getByPath.CreatePermissions
+    intent: Share a site path with people
+    question: How do I share a folder or file at a specific path on a site with someone?
+  - id: sites.ListPermissions
+    intent: List a site's permissions
+    question: What permissions are set on a SharePoint site?
+  - id: sites.CreatePermissions
+    intent: Share a site with people
+    question: How do I share a whole SharePoint site with someone?
+  - id: sites.GetPermissions
+    intent: Get a site permission
+    question: What roles does a specific permission on a site grant?
+  - id: sites.UpdatePermissions
+    intent: Change a site permission's roles
+    question: Can I change the roles granted by an existing site permission?
+  - id: sites.DeletePermissions
+    intent: Revoke a site permission
+    question: How do I stop someone from accessing a site by revoking their permission?
+  - id: sites.site.permissions.permission.grant
+    intent: Grant access to a sharing link
+    question: How do I grant access to a sharing link to specific recipients?
+  phrasing_ops: 10
   slug: sharepoint-sites-permission-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.richLongRunningOperation API from Microsoft SharePoint — 4 operation(s) for sites.richlongrunningoperation.
   name: Microsoft SharePoint Sites.rich Long Running Operation API
+  phrasing_intents:
+  - id: sites.getByPath.ListOperations
+    intent: List long-running operations on a site by path
+    question: How do I see the long-running operations on a site when I know its server-relative path?
+  - id: sites.getByPath.CreateOperations
+    intent: Create a long-running operation on a site by path
+    question: How do I register a long-running operation on a site using its server-relative path?
+  - id: sites.ListOperations
+    intent: List long-running operations on a site
+    question: What long-running operations have been run on a site?
+  - id: sites.CreateOperations
+    intent: Create a long-running operation on a site
+    question: How do I start a long-running operation on a site?
+  - id: sites.GetOperations
+    intent: Get a long-running operation on a site
+    question: How do I check the status of a long-running operation on a site?
+  - id: sites.UpdateOperations
+    intent: Update a long-running operation on a site
+    question: How do I update the error or progress of an operation on a site?
+  - id: sites.DeleteOperations
+    intent: Delete a long-running operation on a site
+    question: How do I remove a long-running operation from a site?
+  - id: sites.operations.GetCount-71b0
+    intent: Count long-running operations on a site
+    question: How many long-running operations has a site had?
+  phrasing_ops: 8
   slug: sharepoint-sites-richlongrunningoperation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.site.Actions API from Microsoft SharePoint — 2 operation(s) for sites.site.actions.
   name: Microsoft SharePoint Sites.site.Actions API
+  phrasing_intents:
+  - id: sites.add
+    intent: Follow a site
+    question: How do I follow a SharePoint site?
+  - id: sites.remove
+    intent: Unfollow a site
+    question: How do I unfollow a site I no longer need?
+  phrasing_ops: 2
   slug: sharepoint-sites-site-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.site API from Microsoft SharePoint — 7 operation(s) for sites.site.
   name: Microsoft SharePoint Sites.site API
+  phrasing_intents:
+  - id: sites.site.ListSite
+    intent: List all sites in the organization
+    question: How do I find every SharePoint site in my organization?
+  - id: sites.site.GetSite
+    intent: Get a SharePoint site
+    question: What are the properties of a specific SharePoint site?
+  - id: sites.site.UpdateSite
+    intent: Rename a SharePoint site
+    question: How do I rename a SharePoint site?
+  - id: sites.getByPath.ListSites
+    intent: List sub-sites under a path
+    question: How do I list the sub-sites under a site at a given path?
+  - id: sites.ListSites
+    intent: List sub-sites of a site
+    question: What sub-sites sit under a given site?
+  - id: sites.GetSites
+    intent: Get one sub-site by ID
+    question: How do I fetch a single sub-site by its ID?
+  - id: sites.sites.GetCount-f499
+    intent: Count sub-sites under a site
+    question: How many sub-sites does a site have?
+  - id: sites.GetCount-6254
+    intent: Count all sites in the organization
+    question: How many sites exist across the whole organization?
+  phrasing_ops: 8
   slug: sharepoint-sites-site-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.site.Functions API from Microsoft SharePoint — 9 operation(s) for sites.site.functions.
   name: Microsoft SharePoint Sites.site.Functions API
+  phrasing_intents:
+  - id: sites.site.getActivitiesByInterval-4c35
+    intent: Get site activity for a site
+    question: How do I see the activity history of a SharePoint site?
+  - id: sites.site.getActivitiesByInterval-ad27
+    intent: Get site activity for a date range
+    question: How do I get a SharePoint site's activity for a specific start and end date?
+  - id: sites.site.getApplicableContentTypesForList
+    intent: List content types a list can have
+    question: Which content types can be added to a SharePoint list?
+  - id: sites.site.getByPath
+    intent: Look up a SharePoint site by path
+    question: How do I resolve a SharePoint site path like /sites/contoso to its site ID?
+  - id: sites.site.getByPath.getActivitiesByInterval-4c35
+    intent: List activity across the site
+    question: What has been happening in this SharePoint site recently?
+  - id: sites.site.getByPath.getActivitiesByInterval-ad27
+    intent: Get activity for a date range
+    question: Can I break down site activity by day or week for a given time window?
+  - id: sites.site.getByPath.getApplicableContentTypesForList
+    intent: List content types a list can use
+    question: Which content types can I add to a particular list on this site?
+  - id: sites.delta
+    intent: Get incremental changes to sites
+    question: How do I sync my local store of SharePoint sites with only the changes?
+  phrasing_ops: 9
   slug: sharepoint-sites-site-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -163,52 +500,33 @@ apis:
   baseurl_source: declared
   description: The sites.user API from Microsoft SharePoint — 10 operation(s) for sites.user.
   name: Microsoft SharePoint Sites.user API
+  phrasing_intents:
+  - id: sites.GetCreatedByUser
+    intent: Get who created a SharePoint site
+    question: Who created a SharePoint site?
+  - id: sites.createdByUser.GetMailboxSettings
+    intent: Get mailbox settings of a site's creator
+    question: What mailbox settings does the user who created a site have?
+  - id: sites.createdByUser.UpdateMailboxSettings
+    intent: Update mailbox settings of a site's creator
+    question: How do I change the time zone of the user who created a site?
+  - id: sites.createdByUser.ListServiceProvisioningErrors
+    intent: List provisioning errors for a site's creator
+    question: What provisioning errors exist for the user who created a site?
+  - id: sites.createdByUser.ServiceProvisioningErrors.GetCount-c398
+    intent: Count provisioning errors for a site's creator
+    question: How many provisioning errors does the creator of a site have?
+  - id: sites.GetLastModifiedByUser
+    intent: Get who last modified a SharePoint site
+    question: Who last modified a SharePoint site?
+  - id: sites.lastModifiedByUser.GetMailboxSettings
+    intent: Get mailbox settings of a site's last editor
+    question: What mailbox settings does the user who last edited a site have?
+  - id: sites.lastModifiedByUser.UpdateMailboxSettings
+    intent: Update mailbox settings of a site's last editor
+    question: How do I change the time zone of the user who last edited a site?
+  phrasing_ops: 12
   slug: sharepoint-sites-user-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: The Batch API from Microsoft SharePoint, for batch.
-  name: Microsoft SharePoint Batch API
-  slug: sharepoint-batch-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: File upload, download, and management
-  name: Microsoft SharePoint Files API
-  slug: sharepoint-files-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: List item operations
-  name: Microsoft SharePoint Items API
-  slug: sharepoint-items-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: The ListItems API from Microsoft SharePoint, for listitems.
-  name: Microsoft SharePoint List Items API
-  slug: sharepoint-listitems-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: List and library operations
-  name: Microsoft SharePoint Lists API
-  slug: sharepoint-lists-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: Search query operations
-  name: Microsoft SharePoint Search API
-  slug: sharepoint-search-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: The Site API from Microsoft SharePoint, for site.
-  name: Microsoft SharePoint Site API
-  slug: sharepoint-site-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: Site and web operations
-  name: Microsoft SharePoint Sites API
-  slug: sharepoint-sites-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: User profile operations
-  name: Microsoft SharePoint User Profiles API
-  slug: sharepoint-user-profiles-api
 arazzos:
 - description: Find an item by title and create it only when missing, then read it back.
   name: SharePoint Ensure a List Item Exists
@@ -231,7 +549,7 @@ arazzos:
 - description: Survey a library folder, upload a file with overwrite, then read the bytes back.
   name: SharePoint Upload a Document and Verify It
   slug: sharepoint-upload-document-workflow
-artifact_total: 165
+artifact_total: 156
 collections:
 - collection_type: postman
   name: SharePoint REST Files API
@@ -494,37 +812,37 @@ common:
   url: data-model/sharepoint-data-model.yml
 - group: design
   href: https://artifacts.apis.io/sharepoint/arazzo/sharepoint-site-connection-check-workflow.yml
-  title: ''
+  title: Microsoft SharePoint Verify Site Connection and Identity
   type: Arazzo
   url: arazzo/sharepoint-site-connection-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sharepoint/arazzo/sharepoint-provision-list-workflow.yml
-  title: ''
+  title: Microsoft SharePoint Provision a List and Seed Its First Item
   type: Arazzo
   url: arazzo/sharepoint-provision-list-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sharepoint/arazzo/sharepoint-ensure-list-item-workflow.yml
-  title: ''
+  title: Microsoft SharePoint Ensure a List Item Exists
   type: Arazzo
   url: arazzo/sharepoint-ensure-list-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sharepoint/arazzo/sharepoint-list-item-lifecycle-workflow.yml
-  title: ''
+  title: Microsoft SharePoint List Item Full Lifecycle
   type: Arazzo
   url: arazzo/sharepoint-list-item-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sharepoint/arazzo/sharepoint-upload-document-workflow.yml
-  title: ''
+  title: Microsoft SharePoint Upload a Document and Verify It
   type: Arazzo
   url: arazzo/sharepoint-upload-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sharepoint/arazzo/sharepoint-search-and-download-workflow.yml
-  title: ''
+  title: Microsoft SharePoint Search for a Document and Download It
   type: Arazzo
   url: arazzo/sharepoint-search-and-download-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sharepoint/arazzo/sharepoint-site-content-inventory-workflow.yml
-  title: ''
+  title: Microsoft SharePoint Site Content Inventory
   type: Arazzo
   url: arazzo/sharepoint-site-content-inventory-workflow.yml
 - group: build
@@ -580,7 +898,7 @@ common:
   type: DataLicense
   url: data-license/sharepoint-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sharepoint/spfx-dev-skills
 created: '2024'
@@ -854,7 +1172,7 @@ modified: '2026-11-05'
 name: Microsoft SharePoint
 nav: Providers
 network: true
-overview: 'Microsoft SharePoint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Admin.edge API, Groups.group.Functions API, Groups.site API, and 29 more. Tagged areas include Collaboration, Document Management, Enterprise Content Management, Intranet, and Microsoft.
+overview: 'Microsoft SharePoint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Admin.edge API, Groups.group.Functions API, Groups.site API, and 20 more. Tagged areas include Collaboration, Document Management, Enterprise Content Management, Intranet, and Microsoft.
 
 
   The Microsoft SharePoint catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -865,7 +1183,7 @@ plans:
 - name: Microsoft SharePoint Plans Pricing
   plan_count: 5
   slug: sharepoint-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 27
   name: Microsoft SharePoint Rate Limits
@@ -913,14 +1231,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.8
+  composite: 63.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -928,22 +1246,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.04
+    base: 59.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.83
+    uncapped: 63.71
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 50
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.9
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 59.1
-    developer_ergonomics: 82.0
+    contract_quality: 67.7
+    developer_ergonomics: 85.0
     discoverability: 53.3
     operational_transparency: 50.0
   previous_composite: 60.8
@@ -952,9 +1270,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 7
-      marker_coverage: 25.0
-      total: 28
+      derived: 0
+      marker_coverage: 0.0
+      total: 18
     mcp: first-party
     skills: derived
   regulatory:
@@ -962,9 +1280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

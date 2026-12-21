@@ -20,7 +20,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: three_quarters
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: full
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-12-12'
+  score: 43.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 8
@@ -432,7 +436,7 @@ common:
   url: integrations/opper-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/opper/capabilities/opper-capability-edges.yml
-  title: ''
+  title: Opper AI Business Capability Map
   type: CapabilityMap
   url: capabilities/opper-capability-edges.yml
 - group: agent
@@ -622,19 +626,19 @@ common:
   type: Eligibility
   url: eligibility/opper-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/opper-ai/opper-skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://opper.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.opper.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.opper.ai/.well-known/skills/index.json
 created: '2026-10-15'
@@ -778,7 +782,7 @@ plans:
 - name: Opper AI Price Estimates
   plan_count: 0
   slug: opper-price-estimates
-random_paper: 18
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -794,14 +798,14 @@ rules:
   slug: opper-rules
 score:
   band: exemplar
-  composite: 68.5
+  composite: 68.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -811,7 +815,7 @@ score:
       weight: 0.1
     base: 66.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.52
+    uncapped: 68.73
   coverage:
     artifact_dirs: 39
     catalog_earned: 77.8
@@ -832,7 +836,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 68.3
+  previous_composite: 68.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -852,9 +856,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

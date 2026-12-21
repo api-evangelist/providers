@@ -27,27 +27,31 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
 - group: other
-  title: ''
+  title: Sherwin-Williams
   type: ParentCompany
   url: https://apis.io/providers/sherwin-williams/
 - group: auth
@@ -60,35 +64,39 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/valspar
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.valspar.com
 - group: other
-  title: ''
+  title: Color Tools
   type: Product
   url: https://www.valspar.com/en/colors/color-tools
 - group: other
-  title: ''
+  title: Color Visualizer
   type: Product
   url: https://www.valspar.com/en/colors/color-tools
 - group: company
-  title: ''
+  title: Sherwin-Williams Parent Company
   type: Website
   url: https://www.sherwin-williams.com
 - group: docs
-  title: ''
+  title: Sherwin-Williams Design Tool Integrations
   type: Documentation
   url: https://www.sherwin-williams.com/architects-specifiers-designers/inspiration/styles-and-techniques/SW-ART-STIR-DESIGN-TOOL
+- group: build
+  title: BIMsmith Integration
+  type: Integrations
+  url: https://www.bimsmith.com
 - group: other
-  title: ''
+  title: ColorSnap Professional Tools
   type: Product
   url: https://www.swcolorsnap.com
 - group: docs
-  title: ''
+  title: Sherwin-Williams Color PDF
   type: Schema
   url: https://images.sherwin-williams.com/content_images/sw-pdf-sherwin-williams-colorc.pdf
 - group: docs
-  title: ''
+  title: Wikipedia
   type: Documentation
   url: https://en.wikipedia.org/wiki/Valspar
 - group: company
@@ -122,7 +130,7 @@ overview: 'Valspar is profiled on the [APIs.io](https://apis.io/) network. Tagge
   The Valspar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Valspar''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
+  Valspar''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
 press:
 - date: ''
   title: PGA Tour in significant Valspar, Dream Finders Homes ...
@@ -139,7 +147,7 @@ press:
 - date: ''
   title: Sherwin-Williams paint company to buy Valspar for $9.3 ...
   url: https://www.reuters.com/article/business/sherwin-williams-paint-company-to-buy-valspar-for-93-billion-idUSKCN0WM0W1/
-random_paper: 5
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -154,18 +162,18 @@ rules:
   slug: valspar-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 11.2
+  composite: 11.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -0.9
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 9.1
       weight: 0.15
     base: 12.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.16
+    uncapped: 11.79
   coverage:
     artifact_dirs: 11
     catalog_earned: 41.3
@@ -173,7 +181,7 @@ score:
     catalog_gap: 73.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 0.0
     contract_governance: 9.8
@@ -188,9 +196,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

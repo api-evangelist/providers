@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -236,7 +240,7 @@ common:
   url: https://www.postman.com/kinlaneapi/kushki/overview
 - group: other
   href: https://artifacts.apis.io/kushki/capabilities/kushki-capability-edges.yml
-  title: ''
+  title: Kushki Business Capability Map
   type: CapabilityMap
   url: capabilities/kushki-capability-edges.yml
 - group: company
@@ -287,59 +291,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/Kushki
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/Kushki/kushki-php
 - group: build
-  title: ''
+  title: Android SDK (Kotlin)
   type: SDKs
   url: https://github.com/Kushki/kushki-android
 - group: build
-  title: ''
+  title: iOS SDK (Swift)
   type: SDKs
   url: https://github.com/Kushki/kushki-ios
 - group: build
-  title: ''
+  title: iOS SDK INTEL processor
   type: SDKs
   url: https://github.com/Kushki/kushki-ios-intel
 - group: build
-  title: ''
+  title: iOS SDK ARM processor
   type: SDKs
   url: https://github.com/Kushki/kushki-ios-arm
 - group: build
-  title: ''
+  title: WooCommerce Plugin
   type: Plugin
   url: https://github.com/Kushki/kushki-woocommerce
 - group: build
-  title: ''
+  title: Magento Plugin
   type: Plugin
   url: https://github.com/Kushki/kushki-magento
 - group: build
-  title: ''
+  title: PrestaShop Plugin
   type: Plugin
   url: https://github.com/Kushki/kushki-prestashop
 - group: build
-  title: ''
+  title: VTEX Plugin
   type: Plugin
   url: https://github.com/Kushki/kushki-vtex
 - group: build
-  title: ''
+  title: Backend Examples (Node.js)
   type: Examples
   url: https://github.com/Kushki/kushki-backend-examples
 - group: build
-  title: ''
+  title: PHP Demo App
   type: Examples
   url: https://github.com/Kushki/kushki-demo-php
 - group: other
-  title: ''
+  title: Kushki Public Docker Images
   type: Docker
   url: https://github.com/Kushki/kushki-docker
 - group: start
-  title: ''
+  title: UAT Console
   type: Console
   url: https://uat-console.kushkipagos.com/
 - group: start
-  title: ''
+  title: Production Console
   type: Console
   url: https://console.kushkipagos.com/
 - group: company
@@ -351,7 +355,7 @@ common:
   type: Twitter
   url: https://twitter.com/kushkipagos
 - group: auth
-  title: ''
+  title: Public-Merchant-Id / Private-Merchant-Id headers
   type: Authentication
   url: https://docs.kushki.com/
 - group: other
@@ -502,7 +506,7 @@ plans:
 - name: Kushki Plans Pricing
   plan_count: 6
   slug: kushki-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 7
   name: Kushki Rate Limits
@@ -533,14 +537,14 @@ rules:
   slug: kushki-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 44.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.24
+      contribution: -0.08
       facet: regulatory
       mean: 19.5
-      score: 17.9
+      score: 19.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -550,7 +554,7 @@ score:
       weight: 0.1
     base: 45.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.36
+    uncapped: 44.52
   coverage:
     artifact_dirs: 35
     catalog_earned: 67.0
@@ -558,7 +562,7 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.1
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
@@ -578,7 +582,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 46.1
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -594,9 +598,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

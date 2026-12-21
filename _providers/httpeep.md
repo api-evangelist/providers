@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: HTTPeep provides a modern web debugging proxy API documented at https://docs.httpeep.com/introduction
@@ -146,7 +150,7 @@ plans:
 - name: HTTPeep Plans Pricing
   plan_count: 3
   slug: httpeep-plans-pricing
-random_paper: 6
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -162,18 +166,18 @@ rules:
   slug: httpeep-rules
 score:
   band: emerging
-  composite: 24.0
+  composite: 24.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     base: 25.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.0
+    uncapped: 24.3
   coverage:
     artifact_dirs: 16
     catalog_earned: 49.8
@@ -189,7 +193,7 @@ score:
     developer_ergonomics: 34.9
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 23.7
+  previous_composite: 24.0
   provenance:
     conformance: derived
     contracts:
@@ -203,9 +207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

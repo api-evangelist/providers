@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: derived
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-12-12'
+  score: 42.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 181
   human_in_the_loop: 14
@@ -57,7 +61,7 @@ agentic_access:
   operation_count: 279
   slug: microsoft-azure-communication-services-agentic-access
   summary_line: 279 operations · 181 acting · 14 human-in-the-loop
-api_count: 22
+api_count: 12
 apis:
 - baseURL: https://{resource}.communication.azure.com/
   baseurl_source: declared
@@ -698,37 +702,7 @@ apis:
     question: How do I change which SIP trunks my calls route through?
   phrasing_ops: 2
   slug: microsoft-azure-communication-services-sip-configuration-api
-- baseURL: https://{resource}.communication.azure.com/
-  baseurl_source: declared
-  description: The Azure Communication Services Callautomation API from Microsoft Azure Communication Services, for azure communication services callautomation.
-  name: Microsoft Azure Communication Services Azure Communication Services Callautomation API
-  slug: microsoft-azure-communication-services-callautomation-api
-- baseURL: https://{resource}.communication.azure.com/
-  baseurl_source: declared
-  description: The Azure Communication Services Chat API from Microsoft Azure Communication Services, for azure communication services chat.
-  name: Microsoft Azure Communication Services Azure Communication Services Chat API
-  slug: microsoft-azure-communication-services-chat-api
-- baseURL: https://{resource}.communication.azure.com/
-  baseurl_source: declared
-  description: The Azure Communication Services Email API from Microsoft Azure Communication Services, for azure communication services email.
-  name: Microsoft Azure Communication Services Azure Communication Services Email API
-  slug: microsoft-azure-communication-services-email-api
-- baseURL: https://{resource}.communication.azure.com/
-  baseurl_source: declared
-  description: The Azure Communication Services Jobrouter API from Microsoft Azure Communication Services, for azure communication services jobrouter.
-  name: Microsoft Azure Communication Services Azure Communication Services Jobrouter API
-  slug: microsoft-azure-communication-services-jobrouter-api
-- baseURL: https://{resource}.communication.azure.com/
-  baseurl_source: declared
-  description: The Azure Communication Services Phonenumbers API from Microsoft Azure Communication Services, for azure communication services phonenumbers.
-  name: Microsoft Azure Communication Services Azure Communication Services Phonenumbers API
-  slug: microsoft-azure-communication-services-phonenumbers-api
-- baseURL: https://{resource}.communication.azure.com/
-  baseurl_source: declared
-  description: The Azure Communication Services Siprouting API from Microsoft Azure Communication Services, for azure communication services siprouting.
-  name: Microsoft Azure Communication Services Azure Communication Services Siprouting API
-  slug: microsoft-azure-communication-services-siprouting-api
-artifact_total: 144
+artifact_total: 138
 asyncapis:
 - description: ''
   name: Microsoft Azure Communication Services Webhooks
@@ -749,7 +723,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-communication-services/capabilities/microsoft-azure-communication-services-capability-edges.yml
-  title: ''
+  title: Microsoft Azure Communication Services Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-communication-services-capability-edges.yml
 - group: design
@@ -1289,7 +1263,7 @@ modified: '2026-11-05'
 name: Microsoft Azure Communication Services
 nav: Providers
 network: true
-overview: 'Microsoft Azure Communication Services publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Azure Communication Services Identity API, Azure Communication Services Advanced Messaging API, Azure Communication Services Rooms API, and 39 more. Tagged areas include Microsoft Azure, CPaaS, Calling, Chat, and Communications.
+overview: 'Microsoft Azure Communication Services publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Azure Communication Services Identity API, Azure Communication Services Advanced Messaging API, Azure Communication Services Rooms API, and 33 more. Tagged areas include Microsoft Azure, CPaaS, Calling, Chat, and Communications.
 
 
   The Microsoft Azure Communication Services catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -1325,14 +1299,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 74.3
+  composite: 73.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.57
+      contribution: 2.85
       facet: regulatory
       mean: 20.4
-      score: 44.2
+      score: 39.4
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1340,33 +1314,33 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 68.07
+    base: 68.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.26
+    uncapped: 73.47
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -0.8
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 60.7
+    contract_quality: 60.4
     developer_ergonomics: 73.8
     discoverability: 88.3
     operational_transparency: 90.5
-  previous_composite: 74.0
+  previous_composite: 74.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 39.5
+      callable: 27.8
       derived: 0
       marker_coverage: 0.0
-      total: 43
+      total: 36
     mcp: first-party
     skills: derived
   regulatory:
@@ -1374,9 +1348,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

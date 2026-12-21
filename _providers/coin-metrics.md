@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -55,6 +59,9 @@ agentic_access:
   summary_line: 203 operations · 3 acting
 api_count: 2
 apis:
+- description: Unified Coin Metrics API v4 providing market data, blockchain metrics, and indexes.
+  name: Coin Metrics API
+  slug: coin-metrics-api
 - baseURL: https://api.coinmetrics.io/v4
   baseurl_source: declared
   description: Endpoints for creating async jobs for blockchain entities.
@@ -150,7 +157,7 @@ apis:
   description: Endpoints for fetching metrics, market data, indexes and other time series data.
   name: Coin Metrics Time Series API
   slug: coin-metrics-time-series-api
-artifact_total: 51
+artifact_total: 52
 asyncapis:
 - description: WebSocket streaming surface of the Coin Metrics API v4, derived from the published OpenAPI 3.0.2 definition (timeseries-stream tag). Real-time streams of metrics, market trades, quotes, order books, c
   name: Coin Metrics Timeseries Stream API
@@ -251,11 +258,11 @@ common:
   url: vendors/coin-metrics-vendors.yml
 - group: other
   href: https://artifacts.apis.io/coin-metrics/capabilities/coin-metrics-capability-edges.yml
-  title: ''
+  title: Coin Metrics Business Capability Map
   type: CapabilityMap
   url: capabilities/coin-metrics-capability-edges.yml
 - group: other
-  title: ''
+  title: Talos
   type: ParentCompany
   url: https://apis.io/providers/talos/
 - group: other
@@ -439,14 +446,14 @@ modified: '2026-07-22'
 name: Coin Metrics
 nav: Providers
 network: true
-overview: 'Coin Metrics publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Blockchain Explorer Job API, Blockchain Metadata API, Catalog API, and 16 more. Tagged areas include Finance, Market Data, Cryptocurrency, Blockchain, and On-Chain Data.
+overview: 'Coin Metrics publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Blockchain Explorer Job API, Blockchain Metadata API, Catalog API, and 17 more. Tagged areas include Finance, Market Data, Cryptocurrency, Blockchain, and On-Chain Data.
 
 
   The Coin Metrics catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Coin Metrics'' developer surface includes changelog, authentication, developer portal, documentation, engineering blog, pricing, support, and 35 more developer resources.'
-random_paper: 25
+random_paper: 29
 rate_limits:
 - limit_count: 6
   name: Coin Metrics Rate Limits
@@ -466,14 +473,14 @@ rules:
   slug: coin-metrics-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.56
+      contribution: -1.32
       facet: regulatory
       mean: 20.6
-      score: 10.2
+      score: 11.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -483,15 +490,15 @@ score:
       weight: 0.1
     base: 46.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.44
+    uncapped: 44.68
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -506,7 +513,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 44.0
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -522,9 +529,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

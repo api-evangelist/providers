@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
@@ -486,7 +490,7 @@ common:
   url: https://www.onfleet.com/
 - group: other
   href: https://artifacts.apis.io/onfleet/capabilities/onfleet-capability-edges.yml
-  title: ''
+  title: Onfleet Business Capability Map
   type: CapabilityMap
   url: capabilities/onfleet-capability-edges.yml
 - group: agent
@@ -520,67 +524,67 @@ common:
   url: https://www.postman.com/kinlaneapi/onfleet/overview
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-assign-task-to-worker-workflow.yml
-  title: ''
+  title: Onfleet Assign Task to Worker
   type: Arazzo
   url: arazzo/onfleet-assign-task-to-worker-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-auto-assign-task-workflow.yml
-  title: ''
+  title: Onfleet Auto-Assign Task
   type: Arazzo
   url: arazzo/onfleet-auto-assign-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-batch-create-and-list-tasks-workflow.yml
-  title: ''
+  title: Onfleet Batch Create and List Tasks
   type: Arazzo
   url: arazzo/onfleet-batch-create-and-list-tasks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-build-route-plan-workflow.yml
-  title: ''
+  title: Onfleet Build Route Plan
   type: Arazzo
   url: arazzo/onfleet-build-route-plan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-clone-and-complete-task-workflow.yml
-  title: ''
+  title: Onfleet Clone and Force-Complete Task
   type: Arazzo
   url: arazzo/onfleet-clone-and-complete-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-dispatch-team-tasks-workflow.yml
-  title: ''
+  title: Onfleet Dispatch Team Tasks
   type: Arazzo
   url: arazzo/onfleet-dispatch-team-tasks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-fulfill-courier-order-workflow.yml
-  title: ''
+  title: Onfleet Fulfill Courier Order
   type: Arazzo
   url: arazzo/onfleet-fulfill-courier-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-onboard-worker-to-team-workflow.yml
-  title: ''
+  title: Onfleet Onboard Worker to Team
   type: Arazzo
   url: arazzo/onfleet-onboard-worker-to-team-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-optimize-team-routes-workflow.yml
-  title: ''
+  title: Onfleet Optimize Team Routes
   type: Arazzo
   url: arazzo/onfleet-optimize-team-routes-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-provision-admin-and-team-workflow.yml
-  title: ''
+  title: Onfleet Provision Administrator and Team
   type: Arazzo
   url: arazzo/onfleet-provision-admin-and-team-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-provision-delivery-task-workflow.yml
-  title: ''
+  title: Onfleet Provision Delivery Task
   type: Arazzo
   url: arazzo/onfleet-provision-delivery-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-register-task-webhook-workflow.yml
-  title: ''
+  title: Onfleet Register Task Webhook
   type: Arazzo
   url: arazzo/onfleet-register-task-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/onfleet/arazzo/onfleet-upsert-recipient-and-create-task-workflow.yml
-  title: ''
+  title: Onfleet Upsert Recipient and Create Task
   type: Arazzo
   url: arazzo/onfleet-upsert-recipient-and-create-task-workflow.yml
 - group: start
@@ -592,7 +596,7 @@ common:
   type: Documentation
   url: https://docs.onfleet.com/
 - group: docs
-  title: ''
+  title: API Reference (v2.7)
   type: Documentation
   url: https://docs.onfleet.com/reference/introduction
 - group: start
@@ -600,11 +604,11 @@ common:
   type: GettingStarted
   url: https://docs.onfleet.com/reference/setup-tutorial
 - group: docs
-  title: ''
+  title: Data Types and Response Formats
   type: Documentation
   url: https://docs.onfleet.com/reference/data-types-and-response-formats
 - group: docs
-  title: ''
+  title: Querying by Metadata
   type: Documentation
   url: https://docs.onfleet.com/reference/querying-by-metadata
 - group: operate
@@ -652,35 +656,35 @@ common:
   type: GitHubOrganization
   url: https://github.com/onfleet
 - group: build
-  title: ''
+  title: Python (pyonfleet)
   type: SDKs
   url: https://github.com/onfleet/pyonfleet
 - group: build
-  title: ''
+  title: Node.js (node-onfleet)
   type: SDKs
   url: https://github.com/onfleet/node-onfleet
 - group: build
-  title: ''
+  title: PHP (php-onfleet)
   type: SDKs
   url: https://github.com/onfleet/php-onfleet
 - group: build
-  title: ''
+  title: Java (java-onfleet)
   type: SDKs
   url: https://github.com/onfleet/java-onfleet
 - group: build
-  title: ''
+  title: Go (gonfleet)
   type: SDKs
   url: https://github.com/onfleet/gonfleet
 - group: build
-  title: ''
+  title: Ruby (ruby-onfleet, archived)
   type: SDKs
   url: https://github.com/onfleet/ruby-onfleet
 - group: build
-  title: ''
+  title: Developer repository (example payloads)
   type: CodeExamples
   url: https://github.com/onfleet/developer
 - group: docs
-  title: ''
+  title: Postman Collection
   type: Documentation
   url: https://app.getpostman.com/run-collection/14168007-2dc047db-9556-442a-b643-e913027a74cf
 - group: commercial
@@ -866,7 +870,7 @@ plans:
 - name: Onfleet Price Estimates
   plan_count: 0
   slug: onfleet-price-estimates
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: Onfleet Rate Limits
@@ -909,14 +913,14 @@ rules:
   slug: onfleet-rules
 score:
   band: exemplar
-  composite: 74.8
+  composite: 75.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 3.02
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 35.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -926,7 +930,7 @@ score:
       weight: 0.1
     base: 72.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.82
+    uncapped: 75.2
   coverage:
     artifact_dirs: 46
     catalog_earned: 84.0
@@ -934,7 +938,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.2
+  delta: 0.4
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
@@ -947,7 +951,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.6
+  previous_composite: 74.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -963,10 +967,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

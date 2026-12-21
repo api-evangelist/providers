@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-12-12'
+  score: 41.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -104,7 +108,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/fastforex/capabilities/fastforex-capability-edges.yml
-  title: ''
+  title: FastForex Business Capability Map
   type: CapabilityMap
   url: capabilities/fastforex-capability-edges.yml
 - group: agent
@@ -235,7 +239,7 @@ plans:
 - name: FastForex Plans Pricing
   plan_count: 4
   slug: fastforex-plans-pricing
-random_paper: 26
+random_paper: 18
 rate_limits:
 - limit_count: 9
   name: FastForex Rate Limits
@@ -254,26 +258,26 @@ rules:
   slug: fastforex-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 32.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.74
+      contribution: -0.69
       facet: regulatory
       mean: 20.6
-      score: 15.7
+      score: 16.0
       weight: 0.15
     base: 32.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.03
+    uncapped: 32.07
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.1
   facets:
     access_clarity: 14.9
     contract_governance: 9.8
@@ -281,7 +285,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 75.0
     operational_transparency: 11.9
-  previous_composite: 31.6
+  previous_composite: 32.0
   provenance:
     agentic_access: derived
     contracts:
@@ -295,9 +299,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

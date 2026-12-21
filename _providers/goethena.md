@@ -30,26 +30,30 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Goethena Agentic Access
+  name: Ethena Agentic Access
   operation_count: 17
   slug: goethena-agentic-access
   summary_line: 17 operations · 7 acting
@@ -59,26 +63,87 @@ apis:
   baseurl_source: declared
   description: Learner training campaign information and operations.
   name: Goethena Learner Training Campaigns API
+  phrasing_intents:
+  - id: getLearnerTrainingCampaigns
+    intent: List learner training campaigns
+    question: Which learners are enrolled in a particular training campaign?
+  - id: getLearnerTrainingCampaignById
+    intent: Get a learner training campaign
+    question: How do I look up one learner training campaign by id?
+  phrasing_ops: 2
   slug: goethena-learner-training-campaigns-api
 - baseURL: https://api.goethena.com
   baseurl_source: declared
   description: Learner training module information and operations.
   name: Goethena Learner Training Modules API
+  phrasing_intents:
+  - id: getLearnerTrainingModules
+    intent: List learner training modules
+    question: Which training modules has a learner completed?
+  - id: getLearnerTrainingModuleById
+    intent: Get a learner training module
+    question: What are the details of one training module?
+  phrasing_ops: 2
   slug: goethena-learner-training-modules-api
 - baseURL: https://api.goethena.com
   baseurl_source: declared
   description: Learner information and operations.
   name: Goethena Learners API
+  phrasing_intents:
+  - id: getLearners
+    intent: List learners
+    question: Which learners are enrolled in a training campaign?
+  - id: createLearner
+    intent: Create a learner
+    question: How do I add a new learner to the training platform?
+  - id: getLearnerById
+    intent: Get a learner
+    question: What details are stored for a specific learner?
+  - id: patchLearnerById
+    intent: Update a learner
+    question: How do I deactivate a learner's account?
+  - id: deleteLearnerById
+    intent: Delete a learner
+    question: Is deleting a learner account permanent?
+  phrasing_ops: 5
   slug: goethena-learners-api
 - baseURL: https://api.goethena.com
   baseurl_source: declared
   description: Training campaign information and operations.
   name: Goethena Training Campaigns API
+  phrasing_intents:
+  - id: getTrainingCampaigns
+    intent: List training campaigns
+    question: Which training campaigns are available to learners?
+  - id: getTrainingCampaignById
+    intent: Get a training campaign
+    question: What are the details of one training campaign?
+  phrasing_ops: 2
   slug: goethena-training-campaigns-api
 - baseURL: https://api.goethena.com
   baseurl_source: declared
   description: Webhooks are not enabled by default, please work with your sales representative to have them enabled if you need them. Once you have access, webhooks can be managed through the API. Currently, only th
   name: Goethena Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for learner training events?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I send learner training completion events to my own endpoint?
+  - id: getWebhookById
+    intent: Get a webhook
+    question: What URL and type does a particular webhook have?
+  - id: patchWebhookById
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: deleteWebhookById
+    intent: Delete a webhook
+    question: How do I permanently remove a webhook?
+  - id: triggerWebhookById
+    intent: Trigger a webhook manually
+    question: Can I fire a webhook without the event that normally triggers it?
+  phrasing_ops: 6
   slug: goethena-webhooks-api
 artifact_total: 22
 asyncapis:
@@ -164,7 +229,7 @@ common:
   url: https://www.goethena.com/blog/categories/articles/feed/
 - group: other
   href: https://artifacts.apis.io/goethena/capabilities/goethena-capability-edges.yml
-  title: ''
+  title: Goethena Business Capability Map
   type: CapabilityMap
   url: capabilities/goethena-capability-edges.yml
 - group: other
@@ -317,13 +382,21 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/goethena-eligibility.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Documentation pages at https://api.goethena.com/docs/ are JavaScript‑rendered and did not yield a machine‑readable OpenAPI spec.
+  evidence:
+  - status: 301
+    url: https://api.goethena.com/docs/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Ethena (goethena.com) is an AI-powered compliance training and ethics platform used by 2,000+ organizations to run harassment prevention, code of conduct, data privacy, anti-bribery, and regulatory compliance programs across their workforce. Its Agentic Compliance product line pairs AI agents (Training, Disclosure, Policy, and Third-Party Risk) with a 200+ course library, an employee ethics hotline, HR case management, assignment automation, and reporting — with a human always approving what the agents draft. Ethena exposes a REST API (api.goethena.com) for managing learners, training campaigns, learner training campaigns and modules, and webhooks, so customers can sync roster and training-completion data with their HRIS and downstream systems. Backed by Felicis.
 finops:
 - has_sources: true
   method: derived
-  name: Goethena Finops
-  primary_unit: learner
+  name: Ethena Finops
+  primary_unit: subscription
   service_category: ''
   slug: goethena-finops
   template: false
@@ -331,22 +404,22 @@ image: https://www.goethena.com/wp-content/uploads/2025/12/Ethenas-Featured-Imag
 layout: provider
 mcp_servers:
 - description: Remote MCP server at www.goethena.com over HTTP.
-  name: Goethena MCP Server
+  name: Ethena MCP Server
   slug: goethena-wordpress
 modified: '2026-10-06'
-name: Goethena
+name: Ethena
 nav: Providers
 network: true
-overview: 'Goethena publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Learner Training Campaigns API, Learner Training Modules API, Learners API, and 2 more. Tagged areas include Company, Compliance, Training, Human Resources, and Ethics.
+overview: 'Ethena publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Goethena Learner Training Campaigns API, Goethena Learner Training Modules API, Goethena Learners API, and 2 more. Tagged areas include Company, Compliance, Training, Human Resources, and Ethics.
 
 
-  The Goethena catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
+  The Ethena catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Goethena''s developer surface includes engineering blog, documentation, API reference, support, pricing, signup flow, authentication, and 39 more developer resources.'
+  Ethena''s developer surface includes engineering blog, documentation, API reference, support, pricing, signup flow, authentication, and 39 more developer resources.'
 plans:
-- name: Goethena Plans Pricing
-  plan_count: 4
+- name: Ethena Plans Pricing
+  plan_count: 2
   slug: goethena-plans-pricing
 random_paper: 3
 rules:
@@ -354,7 +427,7 @@ rules:
   effective_rule_count: 103
   extends:
   - spectral:oas
-  name: Goethena API Rules
+  name: Ethena API Rules
   rule_count: 62
   severity_counts:
     error: 57
@@ -364,14 +437,14 @@ rules:
   slug: goethena-rules
 score:
   band: strong
-  composite: 58.6
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.03
+      contribution: 0.54
       facet: regulatory
       mean: 18.4
-      score: 18.6
+      score: 22.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -379,25 +452,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.26
+    base: 57.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.58
+    uncapped: 57.44
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 57.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 57.3
+    artifact_dirs: 43
+    catalog_earned: 53.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: -1.2
   facets:
-    access_clarity: 78.7
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 72.6
+    contract_quality: 72.8
     developer_ergonomics: 45.9
     discoverability: 76.7
     operational_transparency: 45.2
-  previous_composite: 55.4
+  previous_composite: 58.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -413,9 +486,9 @@ score:
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -423,11 +496,11 @@ score:
 screenshot: https://apis.io/screenshots/goethena/goethena-2026-07-25T220018.png
 security:
 - kind: authentication
-  name: Goethena Authentication
+  name: Ethena Authentication
   slug: goethena-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Goethena Domain Security
+  name: Ethena Domain Security
   slug: goethena-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

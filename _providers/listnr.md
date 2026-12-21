@@ -23,7 +23,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: negotiable
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-12-12'
+  score: 42.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -149,15 +153,15 @@ common:
   type: FinOps
   url: finops/listnr-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-listnr/ez-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-listnr/ezugc-mcp
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://listnr.ai/.well-known/agent-skills/index.json
 created: '2026-07-11'
@@ -187,7 +191,7 @@ plans:
 - name: Listnr Plans Pricing
   plan_count: 5
   slug: listnr-plans-pricing
-random_paper: 24
+random_paper: 28
 rate_limits:
 - limit_count: 3
   name: Listnr Rate Limits
@@ -207,14 +211,14 @@ rules:
   slug: listnr-rules
 score:
   band: thin
-  composite: 38.8
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.86
+      contribution: -1.76
       facet: regulatory
       mean: 17.9
-      score: 5.5
+      score: 6.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -224,7 +228,7 @@ score:
       weight: 0.1
     base: 41.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.78
+    uncapped: 38.88
   coverage:
     artifact_dirs: 17
     catalog_earned: 56.5
@@ -232,7 +236,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.1
   facets:
     access_clarity: 39.4
     contract_governance: 13.6
@@ -240,7 +244,7 @@ score:
     developer_ergonomics: 37.7
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 36.8
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     contracts:
@@ -253,9 +257,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

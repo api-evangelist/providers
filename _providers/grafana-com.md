@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-12-12'
+  score: 30.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 218
   human_in_the_loop: 37
@@ -1110,7 +1114,7 @@ artifact_total: 100
 common:
 - group: other
   href: https://artifacts.apis.io/grafana-com/capabilities/grafana-com-capability-edges.yml
-  title: ''
+  title: Grafana Business Capability Map
   type: CapabilityMap
   url: capabilities/grafana-com-capability-edges.yml
 - group: agent
@@ -1243,35 +1247,35 @@ common:
   type: Portal
   url: https://grafana.com
 - group: docs
-  title: ''
+  title: Grafana Documentation
   type: Documentation
   url: https://grafana.com/docs/
 - group: docs
-  title: ''
+  title: Grafana OSS Docs
   type: Documentation
   url: https://grafana.com/docs/grafana/latest/
 - group: docs
-  title: ''
+  title: Grafana Cloud Docs
   type: Documentation
   url: https://grafana.com/docs/grafana-cloud/
 - group: docs
-  title: ''
+  title: Grafana HTTP API Reference
   type: Documentation
   url: https://grafana.com/docs/grafana/latest/developers/http_api/
 - group: docs
-  title: ''
+  title: Canonical Grafana OpenAPI Spec
   type: OpenAPI
   url: https://github.com/grafana/grafana/blob/main/public/api-merged.json
 - group: docs
-  title: ''
+  title: Developer Resources
   type: Documentation
   url: https://grafana.com/docs/grafana/latest/developers/
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://grafana.com/docs/grafana/latest/developers/http_api/authentication/
 - group: auth
-  title: ''
+  title: Grafana Cloud Access Policies
   type: Authentication
   url: https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/
 - group: build
@@ -1279,127 +1283,127 @@ common:
   type: GitHubOrganization
   url: https://github.com/grafana
 - group: build
-  title: ''
+  title: Grafana (main repo)
   type: SourceCode
   url: https://github.com/grafana/grafana
 - group: docs
-  title: ''
+  title: Community Dashboards Library
   type: Documentation
   url: https://grafana.com/grafana/dashboards/
 - group: docs
-  title: ''
+  title: Plugin Catalog
   type: Documentation
   url: https://grafana.com/grafana/plugins/
 - group: docs
-  title: ''
+  title: Plugin Developer Docs
   type: Documentation
   url: https://grafana.com/docs/plugins/
 - group: build
-  title: ''
+  title: Plugin Tools (create-plugin)
   type: Tools
   url: https://grafana.com/developers/plugin-tools/
 - group: docs
-  title: ''
+  title: Scenes (dashboard composition framework)
   type: Documentation
   url: https://grafana.com/developers/scenes
 - group: docs
-  title: ''
+  title: Saga Design System
   type: Documentation
   url: https://grafana.com/developers/saga-design-system/
 - group: build
-  title: ''
+  title: Grafana Foundation SDK
   type: SDKs
   url: https://github.com/grafana/grafana-foundation-sdk
 - group: build
-  title: ''
+  title: Grafana OpenAPI Client (Go)
   type: SDKs
   url: https://github.com/grafana/grafana-openapi-client-go
 - group: build
-  title: ''
+  title: Grafana API Go Client (legacy)
   type: SDKs
   url: https://github.com/grafana/grafana-api-golang-client
 - group: build
-  title: ''
+  title: Terraform Provider for Grafana
   type: Tools
   url: https://github.com/grafana/terraform-provider-grafana
 - group: docs
-  title: ''
+  title: Terraform Registry — grafana/grafana
   type: Documentation
   url: https://registry.terraform.io/providers/grafana/grafana/latest/docs
 - group: build
-  title: ''
+  title: Grafana Operator (Kubernetes)
   type: Tools
   url: https://github.com/grafana/grafana-operator
 - group: build
-  title: ''
+  title: Grafana Helm Charts
   type: Tools
   url: https://github.com/grafana/helm-charts
 - group: build
-  title: ''
+  title: Grafana Image Renderer
   type: Tools
   url: https://github.com/grafana/grafana-image-renderer
 - group: build
-  title: ''
+  title: Grafonnet (Jsonnet library)
   type: SDKs
   url: https://github.com/grafana/grafonnet
 - group: build
-  title: ''
+  title: Grizzly (dashboards/alerts as code CLI)
   type: Tools
   url: https://github.com/grafana/grizzly
 - group: build
-  title: ''
+  title: Grafana Loki
   type: SourceCode
   url: https://github.com/grafana/loki
 - group: build
-  title: ''
+  title: Grafana Mimir
   type: SourceCode
   url: https://github.com/grafana/mimir
 - group: build
-  title: ''
+  title: Grafana Tempo
   type: SourceCode
   url: https://github.com/grafana/tempo
 - group: build
-  title: ''
+  title: Grafana Pyroscope
   type: SourceCode
   url: https://github.com/grafana/pyroscope
 - group: build
-  title: ''
+  title: Grafana k6
   type: SourceCode
   url: https://github.com/grafana/k6
 - group: build
-  title: ''
+  title: Grafana Alloy (OpenTelemetry-native collector)
   type: SourceCode
   url: https://github.com/grafana/alloy
 - group: build
-  title: ''
+  title: Grafana Beyla (eBPF auto-instrumentation)
   type: SourceCode
   url: https://github.com/grafana/beyla
 - group: build
-  title: ''
+  title: Grafana Faro Web SDK (frontend observability)
   type: SDKs
   url: https://github.com/grafana/faro-web-sdk
 - group: build
-  title: ''
+  title: Grafana OnCall
   type: SourceCode
   url: https://github.com/grafana/oncall
 - group: build
-  title: ''
+  title: Synthetic Monitoring Agent
   type: SourceCode
   url: https://github.com/grafana/synthetic-monitoring-agent
 - group: build
-  title: ''
+  title: Grafana Plugin SDK (Go)
   type: SDKs
   url: https://github.com/grafana/grafana-plugin-sdk-go
 - group: commercial
-  title: ''
+  title: Grafana Cloud Pricing
   type: Pricing
   url: https://grafana.com/pricing/
 - group: commercial
-  title: ''
+  title: Usage Pricing
   type: Pricing
   url: https://grafana.com/pricing/
 - group: operate
-  title: ''
+  title: Data Source Rate Limiting
   type: RateLimits
   url: https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/configure-rate-limit-data-source/
 - group: operate
@@ -1411,19 +1415,19 @@ common:
   type: Blog
   url: https://grafana.com/blog/
 - group: company
-  title: ''
+  title: Engineering Blog
   type: Blog
   url: https://grafana.com/blog/categories/engineering/
 - group: docs
-  title: ''
+  title: About / Team
   type: Documentation
   url: https://grafana.com/about/team/
 - group: other
-  title: ''
+  title: Events
   type: Events
   url: https://grafana.com/about/events/
 - group: other
-  title: ''
+  title: GrafanaCON
   type: Events
   url: https://grafana.com/events/grafanacon/
 - group: commercial
@@ -1443,19 +1447,19 @@ common:
   type: Signup
   url: https://grafana.com/auth/sign-up
 - group: start
-  title: ''
+  title: Grafana Cloud
   type: Portal
   url: https://grafana.com/products/cloud/
 - group: start
-  title: ''
+  title: Grafana Enterprise
   type: Portal
   url: https://grafana.com/products/enterprise/
 - group: start
-  title: ''
+  title: Grafana Play (Sandbox)
   type: Sandbox
   url: https://grafana.com/play/
 - group: operate
-  title: ''
+  title: Community Forum
   type: Forums
   url: https://community.grafana.com/
 - group: operate
@@ -1463,7 +1467,7 @@ common:
   type: Support
   url: https://grafana.com/contact
 - group: operate
-  title: ''
+  title: GitHub Discussions
   type: Forums
   url: https://github.com/grafana/grafana/discussions
 - group: learn
@@ -1471,7 +1475,7 @@ common:
   type: Training
   url: https://grafana.com/tutorials/
 - group: learn
-  title: ''
+  title: Grafana University
   type: Training
   url: https://university.grafana.com/
 - group: design
@@ -1528,7 +1532,7 @@ common:
   type: DataLicense
   url: data-license/grafana-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/grafana/xk6-subcommand-agent
 created: '2026-05-25T00:00:00.000Z'
@@ -1599,7 +1603,7 @@ plans:
 - name: Grafana Plans Pricing
   plan_count: 5
   slug: grafana-com-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 7
   name: Grafana Rate Limits
@@ -1619,14 +1623,14 @@ rules:
   slug: grafana-com-rules
 score:
   band: strong
-  composite: 64.5
+  composite: 64.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1634,9 +1638,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 58.83
+    base: 58.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.48
+    uncapped: 64.72
   coverage:
     artifact_dirs: 35
     catalog_earned: 46.8
@@ -1644,15 +1648,15 @@ score:
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 57.0
+    contract_quality: 57.1
     developer_ergonomics: 62.2
     discoverability: 76.8
     operational_transparency: 50.0
-  previous_composite: 67.2
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1668,9 +1672,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

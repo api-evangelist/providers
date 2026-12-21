@@ -14,7 +14,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-12-12'
+  score: 16.1
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for Ashr platform, documented at https://ashr.io/agent/docs/
@@ -54,8 +58,13 @@ apis:
   description: Ashr API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-08); not the provider's own document.
   name: Ashr API
   slug: ashr-api
-artifact_total: 9
+artifact_total: 10
 common:
+- group: agent
+  href: https://artifacts.apis.io/ashr/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/ashr/rules/ashr-rules.yml
   title: ''
@@ -206,12 +215,12 @@ overview: 'Ashr is listed with 2 APIs on the [APIs.io](https://apis.io/) network
   The Ashr catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ashr''s developer surface includes documentation, getting-started guide, engineering blog, pricing, support, authentication, and 19 more developer resources.'
+  Ashr''s developer surface includes documentation, getting-started guide, engineering blog, pricing, support, authentication, and 20 more developer resources.'
 plans:
 - name: Ashr Plans Pricing
   plan_count: 0
   slug: ashr-plans-pricing
-random_paper: 10
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -227,31 +236,31 @@ rules:
   slug: ashr-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 35.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 1.91
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 27.8
       weight: 0.15
-    base: 32.03
+    base: 33.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.99
+    uncapped: 35.19
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 29
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.8
+  delta: 1.2
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 21.2
-    developer_ergonomics: 39.5
+    developer_ergonomics: 45.8
     discoverability: 64.3
     operational_transparency: 9.5
   jurisdiction:
@@ -261,7 +270,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.2
+  previous_composite: 34.0
   provenance:
     conformance: derived
     contracts:
@@ -270,15 +279,16 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -297,6 +307,10 @@ security:
   name: Ashr Vulnerability Disclosure
   slug: ashr-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 1
+skills:
+- name: chat
+  slug: ashr-chat
 slug: ashr
 tags:
 - Company

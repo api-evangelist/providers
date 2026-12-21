@@ -27,25 +27,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-12-12'
+  score: 41.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -187,7 +191,11 @@ apis:
     question: How do I stop receiving events for a subscription?
   phrasing_ops: 3
   slug: samsung-subscriptions-api
-artifact_total: 54
+artifact_total: 59
+asyncapis:
+- description: ''
+  name: Samsung Webhooks
+  slug: samsung-webhooks
 collections:
 - collection_type: open
   name: Samsung SmartThings Apps API
@@ -211,6 +219,34 @@ collections:
   name: Samsung SmartThings Apps Subscriptions API
   slug: open-samsung-subscriptions-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/samsung/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/samsung/asyncapi/samsung-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/samsung-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/samsung/changelog/samsung-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/samsung-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/samsung/overlays/samsung-apps-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/samsung-apps-api-phrasing-overlay.yaml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.smartthings.com/docs/getting-started/architecture-of-smartthings#__docusaurus_skipToContent_fallback
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.samsungknox.com/
 - group: design
   href: https://artifacts.apis.io/samsung/rules/samsung-rules.yml
   title: ''
@@ -283,7 +319,7 @@ common:
   url: finops/samsung-finops.yml
 - group: other
   href: https://artifacts.apis.io/samsung/capabilities/samsung-capability-edges.yml
-  title: ''
+  title: Samsung Business Capability Map
   type: CapabilityMap
   url: capabilities/samsung-capability-edges.yml
 - group: agent
@@ -309,9 +345,9 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/samsung-electronics
-- group: docs
-  title: Samsung Developer Portal
-  type: Documentation
+- group: company
+  title: ''
+  type: Website
   url: https://developer.samsung.com/
 - group: docs
   title: Samsung Knox Developer Documentation
@@ -365,13 +401,21 @@ common:
   type: Vocabulary
   url: vocabulary/samsung-vocabulary.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/samsung/tizen-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/samsung/qaboard
+coverage:
+  checked: '2026-12-12'
+  detail: Developer documentation pages are rendered via Docusaurus JavaScript and provide no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://developer.smartthings.com/docs/api/public
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-02-08'
 description: Samsung Electronics is a global technology leader offering developer platforms for building applications and services across mobile devices, IoT, smart home, enterprise security, and entertainment. The Samsung Developer ecosystem spans SmartThings (IoT and smart home platform), Knox (enterprise device security and management), Galaxy mobile SDKs, Smart TV, and Tizen cross-platform development. Samsung provides REST APIs, SDKs, and tools that enable developers to create connected experiences for hundreds of millions of Galaxy devices and Samsung smart home products worldwide.
 examples:
@@ -478,15 +522,15 @@ network: true
 overview: 'Samsung publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Apps API, Devices API, Locations API, and 9 more. Tagged areas include Consumer Electronics, Developer Platform, IoT, Mobile, and Smart Home.
 
 
-  The Samsung catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Samsung catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Samsung''s developer surface includes authentication, engineering blog, documentation, code examples, and 30 more developer resources.'
+  Samsung''s developer surface includes changelog, getting-started guide, documentation, authentication, engineering blog, code examples, and 34 more developer resources.'
 plans:
 - name: Samsung Plans Pricing
   plan_count: 1
   slug: samsung-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Samsung Rate Limits
@@ -516,15 +560,15 @@ rules:
     warn: 9
   slug: samsung-rules
 score:
-  band: thin
-  composite: 35.2
+  band: developing
+  composite: 39.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -532,30 +576,30 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.54
+    base: 41.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.19
+    uncapped: 39.72
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 4.5
   facets:
     access_clarity: 4.3
     contract_governance: 31.8
-    contract_quality: 74.9
-    developer_ergonomics: 29.5
+    contract_quality: 75.9
+    developer_ergonomics: 36.6
     discoverability: 60.0
-    operational_transparency: 9.5
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 34.0
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -565,14 +609,15 @@ score:
       marker_coverage: 0.0
       total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -587,6 +632,16 @@ security:
   name: Samsung Domain Security
   slug: samsung-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: samsung-list-status-execute
+  slug: samsung-list-status-execute
+- name: samsung-manage-rules
+  slug: samsung-manage-rules
+- name: samsung-scenes-execute
+  slug: samsung-scenes-execute
+- name: samsung-subscriptions-manage
+  slug: samsung-subscriptions-manage
 slug: samsung
 tags:
 - Consumer Electronics

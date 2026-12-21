@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 9
 apis:
 - description: KITopen is KIT's central open-access institutional repository for the bibliographic data, full texts, images, research data and AV media of KIT scientists. It is built on dbkit, the web application fr
@@ -238,25 +242,25 @@ plans:
 - name: Karlsruhe Institute of Technology Plans Pricing
   plan_count: 2
   slug: karlsruhe-institute-of-technology-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Karlsruhe Institute of Technology Rate Limits
   slug: karlsruhe-institute-of-technology-rate-limits
 score:
   band: thin
-  composite: 36.6
+  composite: 36.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.8
+      contribution: 1.71
       facet: regulatory
       mean: 18.4
-      score: 30.4
+      score: 29.8
       weight: 0.15
     base: 34.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.57
+    uncapped: 36.48
   coverage:
     artifact_dirs: 14
     catalog_earned: 52.0
@@ -280,7 +284,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 36.7
+  previous_composite: 36.6
   provenance:
     conformance: first-party
   regulatory:
@@ -288,9 +292,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

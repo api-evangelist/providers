@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -88,7 +92,7 @@ apis:
   description: Tariffline-level trade data with 6-digit or national commodity code detail.
   name: UN Comtrade Tariffline Data API
   slug: un-comtrade-tariffline-data-api
-artifact_total: 23
+artifact_total: 32
 collections:
 - collection_type: open
   name: UN Comtrade Data Bulk Download API
@@ -107,6 +111,99 @@ collections:
   slug: open-un-comtrade-tariffline-data-api
 common:
 - group: commercial
+  href: https://artifacts.apis.io/un-comtrade/plans/un-comtrade-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/un-comtrade-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/un-comtrade/rules/un-comtrade-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/un-comtrade-rules.yml
+- group: design
+  href: https://artifacts.apis.io/un-comtrade/rules/un-comtrade-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/un-comtrade-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/un-comtrade/json-ld/un-comtrade-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/un-comtrade-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/un-comtrade/vocabulary/un-comtrade-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/un-comtrade-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/un-comtrade/data-model/un-comtrade-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/un-comtrade-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/un-comtrade/changelog/un-comtrade-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/un-comtrade-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/un-comtrade/authentication/un-comtrade-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/un-comtrade-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/un-comtrade/errors/un-comtrade-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/un-comtrade-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/un-comtrade/conformance/un-comtrade-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/un-comtrade-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/un-comtrade/hosts/un-comtrade-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/un-comtrade-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/un-comtrade/vendors/un-comtrade-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/un-comtrade-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.un.org/en/sections/about-website/terms-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.un.org/en/sections/about-website/privacy-notice/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://comtrade.un.org/en/changelog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.un.org/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://comtrade.un.org/en/api-docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://comtrade.un.org/en/api-docs
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://comtradedeveloper.un.org
+- group: auth
+  href: https://artifacts.apis.io/un-comtrade/security/un-comtrade-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/un-comtrade-domain-security.yml
+- group: commercial
   href: https://artifacts.apis.io/un-comtrade/plans/plans.yml
   title: ''
   type: Plans
@@ -124,12 +221,20 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://un.org
+  url: https://comtrade.un.org
 - group: agent
   href: https://artifacts.apis.io/un-comtrade/agentic-access/un-comtrade-agentic-access.yml
   title: ''
   type: AgenticAccess
   url: agentic-access/un-comtrade-agentic-access.yml
+coverage:
+  checked: '2026-12-13'
+  detail: Documentation is served as JavaScript-rendered pages with no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.un.org/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
 description: United Nations international trade statistics database with a REST API for accessing import/export data, commodity trade flows, and bilateral trade statistics. Covers over 200 reporting countries and territories with data spanning goods and services trade classified by HS, SITC, and other commodity codes.
 examples:
@@ -158,6 +263,29 @@ json_schemas:
 - name: UN Comtrade Trade Record
   property_count: 47
   slug: trade-record
+- name: ApiResponse
+  property_count: 5
+  slug: un-comtrade-api-response
+- name: BulkFileRecord
+  property_count: 10
+  slug: un-comtrade-bulk-file-record
+- name: CountryGroup
+  property_count: 5
+  slug: un-comtrade-country-group
+- name: DataAvailabilityRecord
+  property_count: 9
+  slug: un-comtrade-data-availability-record
+- name: LiveUpdateRecord
+  property_count: 8
+  slug: un-comtrade-live-update-record
+- name: MetadataRecord
+  property_count: 5
+  slug: un-comtrade-metadata-record
+jsonld:
+- class_count: 8
+  name: Un Comtrade Context
+  property_count: 69
+  slug: un-comtrade-context
 layout: provider
 modified: '2026-09-16'
 name: UN Comtrade
@@ -166,14 +294,20 @@ network: true
 overview: 'UN Comtrade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Bulk Download API, Data Availability API, Final Trade Data API, and 3 more. Tagged areas include Trade, International Trade, Import, Export, and Statistics.
 
 
-  The UN Comtrade catalog on APIs.io includes 1 Spectral governance ruleset.'
+  The UN Comtrade catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+
+
+  UN Comtrade''s developer surface includes changelog, authentication, documentation, API reference, and 21 more developer resources.'
 plans:
 - name: Plans
   plan_count: 6
   slug: plans
-random_paper: 27
+- name: UN Comtrade Plans Pricing
+  plan_count: 3
+  slug: un-comtrade-plans-pricing
+random_paper: 39
 rate_limits:
-- limit_count: 0
+- limit_count: 4
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -188,52 +322,66 @@ rules:
     info: 2
     warn: 3
   slug: un-comtrade-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: UN Comtrade API Rules
+  rule_count: 64
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 2
+  slug: un-comtrade-rules
 score:
-  band: thin
-  composite: 30.4
+  band: developing
+  composite: 45.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 19.8
       weight: 0.15
-    base: 31.83
+    base: 44.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.45
+    uncapped: 45.3
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 40.3
+    artifact_dirs: 27
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.8
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 14.9
   facets:
-    access_clarity: 25.5
-    contract_governance: 9.8
-    contract_quality: 55.6
-    developer_ergonomics: 27.9
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 70.4
+    developer_ergonomics: 34.9
     discoverability: 60.7
-    operational_transparency: 0.0
-  previous_composite: 30.6
+    operational_transparency: 21.4
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -247,7 +395,7 @@ security:
 - kind: domain-security
   name: UN Comtrade Domain Security
   slug: un-comtrade-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: un-comtrade
 tags:
 - Trade
@@ -261,5 +409,5 @@ tags:
 - Bilateral Trade
 - HS Codes
 - SITC
-website: https://un.org
+website: https://comtrade.un.org
 ---

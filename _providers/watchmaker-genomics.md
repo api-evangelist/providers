@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Adobe Commerce (Magento 2) storefront GraphQL API instantiated on Watchmaker Genomics' own host. Fully introspectable without credentials — 636 types, 54 root query fields and 99 mutations coverin
@@ -260,7 +264,7 @@ common:
   url: https://www.watchmakergenomics.com/news
 - group: other
   href: https://artifacts.apis.io/watchmaker-genomics/capabilities/watchmaker-genomics-capability-edges.yml
-  title: ''
+  title: Watchmaker Genomics Business Capability Map
   type: CapabilityMap
   url: capabilities/watchmaker-genomics-capability-edges.yml
 - group: other
@@ -415,14 +419,14 @@ rules:
   slug: watchmaker-genomics-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 37.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.41
+      contribution: 0.72
       facet: regulatory
       mean: 12.1
-      score: 14.8
+      score: 16.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -432,7 +436,7 @@ score:
       weight: 0.1
     base: 37.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.21
+    uncapped: 37.53
   coverage:
     artifact_dirs: 32
     catalog_earned: 41.5
@@ -448,7 +452,7 @@ score:
     developer_ergonomics: 39.0
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 36.9
+  previous_composite: 37.2
   provenance:
     conformance: derived
     contracts:
@@ -463,9 +467,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

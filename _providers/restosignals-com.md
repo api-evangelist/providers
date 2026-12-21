@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-12-12'
+  score: 51.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 2
@@ -62,77 +66,198 @@ apis:
   baseurl_source: declared
   description: The Account API from restosignals-com — 1 operation(s) for account.
   name: restosignals-com Account API
+  phrasing_intents:
+  - id: account_v1_account_get
+    intent: Get my account summary
+    question: How do I see my account details when the dashboard is on another origin?
+  phrasing_ops: 1
   slug: restosignals-com-account-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The Auth API from restosignals-com — 7 operation(s) for auth.
   name: restosignals-com Auth API
+  phrasing_intents:
+  - id: signup_auth_signup_post
+    intent: Sign up for restaurant opening leads
+    question: How do I sign up for leads on restaurants opening in the next 6 months?
+  - id: auth_confirm_auth_confirm_get
+    intent: Confirm my email address
+    question: How do I verify my email after signing up?
+  - id: confirm_resend_auth_confirm_resend_post
+    intent: Resend the email verification link
+    question: Can I get the verification email sent again?
+  - id: login_auth_login_post
+    intent: Log in to my account
+    question: How do I log in to my restaurant leads account?
+  - id: forgot_password_auth_forgot_post
+    intent: Request a password reset link
+    question: How do I reset my password if I forgot it?
+  - id: reset_password_auth_reset_post
+    intent: Reset my password with a reset link
+    question: How do I set a new password after clicking the reset link?
+  - id: logout_auth_logout_post
+    intent: Log out of my account
+    question: How do I log out of my restaurant leads account?
+  phrasing_ops: 7
   slug: restosignals-com-auth-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The Billing API from restosignals-com — 2 operation(s) for billing.
   name: restosignals-com Billing API
+  phrasing_intents:
+  - id: subscribe_billing_subscribe_post
+    intent: Subscribe to the billing service
+    question: How do I sign up for the billing service?
+  - id: topup_billing_topup_post
+    intent: Top up the billing service
+    question: How do I add more funds to the billing service?
+  phrasing_ops: 2
   slug: restosignals-com-billing-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The Config API from restosignals-com — 1 operation(s) for config.
   name: restosignals-com Config API
+  phrasing_intents:
+  - id: config_v1_config_get
+    intent: Get the API configuration
+    question: What does the API configuration return?
+  phrasing_ops: 1
   slug: restosignals-com-config-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The export API from restosignals-com — 1 operation(s) for export.
   name: restosignals-com Export API
+  phrasing_intents:
+  - id: export_v1_export_get
+    intent: Export restaurant opening leads
+    question: Which bars and restaurants are opening in a city in the next few months?
+  phrasing_ops: 1
   slug: restosignals-com-export-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The Health API from restosignals-com — 1 operation(s) for health.
   name: restosignals-com Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check the API health
+    question: Is the restaurant opening-leads API up and responding?
+  phrasing_ops: 1
   slug: restosignals-com-health-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The Keys API from restosignals-com — 2 operation(s) for keys.
   name: restosignals-com Keys API
+  phrasing_intents:
+  - id: create_key_v1_keys_post
+    intent: Create a search key
+    question: How do I get a key to search for restaurant openings?
+  - id: revoke_key_v1_keys_revoke_post
+    intent: Revoke a search key
+    question: How do I revoke a search key I no longer use?
+  phrasing_ops: 2
   slug: restosignals-com-keys-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The Mcp API from restosignals-com — 1 operation(s) for mcp.
   name: restosignals-com MCP API
+  phrasing_intents:
+  - id: mcp_descriptor_mcp_get
+    intent: Describe the MCP endpoint
+    question: What does the MCP endpoint do?
+  - id: mcp_post_mcp_post
+    intent: Post to the MCP endpoint
+    question: How do I post to the MCP endpoint?
+  phrasing_ops: 2
   slug: restosignals-com-mcp-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The Me API from restosignals-com — 1 operation(s) for me.
   name: restosignals-com Me API
+  phrasing_intents:
+  - id: me_v1_me_get
+    intent: Get my RestoSignals account
+    question: Which RestoSignals account am I signed in with?
+  phrasing_ops: 1
   slug: restosignals-com-me-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The openings API from restosignals-com — 5 operation(s) for openings.
   name: restosignals-com Openings API
+  phrasing_intents:
+  - id: openings_v1_openings_get
+    intent: Find new restaurant openings
+    question: Which bars and restaurants are opening in a city in the next few months?
+  - id: app_openings_v1_app_openings_get
+    intent: Find openings for the app
+    question: Can the app show openings in a city that match a signal type?
+  - id: app_export_v1_app_export_get
+    intent: Export app opening leads
+    question: Can I export app opening leads as a CSV?
+  - id: app_coverage_v1_app_coverage_get
+    intent: See which states app covers
+    question: In which states does the app actually cover venues?
+  - id: openings_latest_v1_openings_latest_get
+    intent: Get the newest openings
+    question: What's the latest opening in a state?
+  phrasing_ops: 5
   slug: restosignals-com-openings-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The Register API from restosignals-com — 1 operation(s) for register.
   name: restosignals-com Register API
+  phrasing_intents:
+  - id: register_anonymous_v1_register_post
+    intent: Mint an anonymous trial key
+    question: Can I get a trial key without giving an email?
+  phrasing_ops: 1
   slug: restosignals-com-register-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The signals API from restosignals-com — 1 operation(s) for signals.
   name: restosignals-com Signals API
+  phrasing_intents:
+  - id: signals_v1_signals_get
+    intent: List restaurant opening signals
+    question: Which bars and restaurants are opening in a city over the next few months?
+  phrasing_ops: 1
   slug: restosignals-com-signals-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The Usage API from restosignals-com — 1 operation(s) for usage.
   name: restosignals-com Usage API
+  phrasing_intents:
+  - id: usage_v1_usage_get
+    intent: Check account usage and credit stats
+    question: How many API calls have I used this month?
+  phrasing_ops: 1
   slug: restosignals-com-usage-api
 - baseURL: https://api.restosignals.com
   baseurl_source: declared
   description: The Webhooks API from restosignals-com — 4 operation(s) for webhooks.
   name: restosignals-com Webhooks API
+  phrasing_intents:
+  - id: inbound_webhook_webhooks_inbound_post
+    intent: Resend an inbound email as a webhook
+    question: How do I forward an email received in my inbox to a webhook?
+  - id: razorpay_webhook_webhooks_razorpay_post
+    intent: Verify and process a grant webhook
+    question: How do I verify a signature on a grant webhook?
+  - id: list_webhooks_v1_webhooks_get
+    intent: List registered webhooks
+    question: Which webhooks have I registered?
+  - id: register_webhook_v1_webhooks_post
+    intent: Register a webhook URL
+    question: How do I start receiving notifications at a URL?
+  - id: delete_webhook_v1_webhooks__wid__delete
+    intent: Delete a webhook
+    question: How do I stop notifications going to a webhook?
+  phrasing_ops: 5
   slug: restosignals-com-webhooks-api
 artifact_total: 25
 common:
 - group: other
   href: https://artifacts.apis.io/restosignals-com/capabilities/restosignals-com-capability-edges.yml
-  title: ''
+  title: restosignals-com Business Capability Map
   type: CapabilityMap
   url: capabilities/restosignals-com-capability-edges.yml
 - group: agent
@@ -280,7 +405,7 @@ common:
   type: Eligibility
   url: eligibility/restosignals-com-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://restosignals.com/.well-known/agent-skills/index.json
 created: '2026-10-31'
@@ -311,7 +436,7 @@ plans:
 - name: restosignals-com Plans Pricing
   plan_count: 2
   slug: restosignals-com-plans-pricing
-random_paper: 22
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -331,10 +456,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.59
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -344,15 +469,15 @@ score:
       weight: 0.1
     base: 44.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.26
+    uncapped: 44.32
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 50.0
     catalog_earned_first_party: 8.0
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 19.7
@@ -366,7 +491,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.0
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -382,9 +507,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

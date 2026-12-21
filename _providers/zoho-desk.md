@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 557
   human_in_the_loop: 12
@@ -1184,7 +1188,7 @@ common:
   url: scopes/zoho-desk-scopes.yml
 - group: other
   href: https://artifacts.apis.io/zoho-desk/capabilities/zoho-desk-capability-edges.yml
-  title: ''
+  title: Zoho Desk Business Capability Map
   type: CapabilityMap
   url: capabilities/zoho-desk-capability-edges.yml
 - group: other
@@ -1239,7 +1243,7 @@ common:
   type: APIReference
   url: https://desk.zoho.com/DeskAPIDocument
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zoho/zohodesk-antigravity-plugin
 created: '2026-05-11'
@@ -1285,7 +1289,7 @@ plans:
 - name: Zoho Desk Plans Pricing
   plan_count: 5
   slug: zoho-desk-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 11
   name: Zoho Desk Rate Limits
@@ -1310,14 +1314,14 @@ scopes:
   summary_line: 234 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.8
+  composite: 69.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1327,7 +1331,7 @@ score:
       weight: 0.1
     base: 64.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.76
+    uncapped: 69.92
   coverage:
     artifact_dirs: 36
     catalog_earned: 77.8
@@ -1335,7 +1339,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -1343,7 +1347,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 83.9
     operational_transparency: 71.4
-  previous_composite: 66.7
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1359,9 +1363,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -26,20 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -111,21 +118,21 @@ overview: 'mailcow is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   mailcow''s developer surface includes getting-started guide, documentation, support, and 8 more developer resources.'
-random_paper: 20
+random_paper: 28
 score:
   band: emerging
-  composite: 12.4
+  composite: 12.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.1
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 14.4
       weight: 0.15
-    base: 12.88
+    base: 12.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.38
+    uncapped: 12.15
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -133,12 +140,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 27.9
     discoverability: 48.2
     operational_transparency: 14.3
   needs_work:
@@ -147,7 +154,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 12.4
+  previous_composite: 11.8
   provenance:
     mcp: unknown
   regulatory:
@@ -155,9 +162,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 0
@@ -451,7 +455,7 @@ arazzos:
 - description: List a site's pages, read the first page's metadata, update its SEO, then publish the site.
   name: Webflow Update Page SEO and Publish
   slug: webflow-api-and-documentation-webflow-update-page-seo-workflow
-artifact_total: 205
+artifact_total: 211
 collections:
 - collection_type: postman
   name: Webflow Collections API
@@ -562,7 +566,7 @@ common:
   url: finops/webflow-api-and-documentation-webflow-finops.yml
 - group: other
   href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/capabilities/webflow-api-and-documentation-webflow-capability-edges.yml
-  title: ''
+  title: Webflow API and Documentation Business Capability Map
   type: CapabilityMap
   url: capabilities/webflow-api-and-documentation-webflow-capability-edges.yml
 - group: agent
@@ -601,47 +605,47 @@ common:
   url: https://www.postman.com/kinlaneapi/webflow-api-and-documentation/overview
 - group: design
   href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/arazzo/webflow-api-and-documentation-webflow-apply-custom-code-workflow.yml
-  title: ''
+  title: Webflow Apply Custom Code and Publish
   type: Arazzo
   url: arazzo/webflow-api-and-documentation-webflow-apply-custom-code-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/arazzo/webflow-api-and-documentation-webflow-create-collection-and-first-item-workflow.yml
-  title: ''
+  title: Webflow Create Collection and First Item
   type: Arazzo
   url: arazzo/webflow-api-and-documentation-webflow-create-collection-and-first-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/arazzo/webflow-api-and-documentation-webflow-create-item-and-publish-site-workflow.yml
-  title: ''
+  title: Webflow Create Item and Publish Site
   type: Arazzo
   url: arazzo/webflow-api-and-documentation-webflow-create-item-and-publish-site-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/arazzo/webflow-api-and-documentation-webflow-create-product-and-publish-workflow.yml
-  title: ''
+  title: Webflow Create Product and Publish
   type: Arazzo
   url: arazzo/webflow-api-and-documentation-webflow-create-product-and-publish-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/arazzo/webflow-api-and-documentation-webflow-form-schema-and-webhook-workflow.yml
-  title: ''
+  title: Webflow Form Schema and Submission Webhook
   type: Arazzo
   url: arazzo/webflow-api-and-documentation-webflow-form-schema-and-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/arazzo/webflow-api-and-documentation-webflow-fulfill-order-workflow.yml
-  title: ''
+  title: Webflow Fulfill Order
   type: Arazzo
   url: arazzo/webflow-api-and-documentation-webflow-fulfill-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/arazzo/webflow-api-and-documentation-webflow-register-webhook-workflow.yml
-  title: ''
+  title: Webflow Register Webhook
   type: Arazzo
   url: arazzo/webflow-api-and-documentation-webflow-register-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/arazzo/webflow-api-and-documentation-webflow-resolve-site-add-item-workflow.yml
-  title: ''
+  title: Webflow Resolve Site and Add Collection Item
   type: Arazzo
   url: arazzo/webflow-api-and-documentation-webflow-resolve-site-add-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/arazzo/webflow-api-and-documentation-webflow-update-page-seo-workflow.yml
-  title: ''
+  title: Webflow Update Page SEO and Publish
   type: Arazzo
   url: arazzo/webflow-api-and-documentation-webflow-update-page-seo-workflow.yml
 - group: company
@@ -649,67 +653,67 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/webflow-inc-
 - group: start
-  title: ''
+  title: Webflow Developer Documentation
   type: Portal
   url: https://developers.webflow.com/
 - group: start
-  title: ''
+  title: Webflow API Quick Start
   type: GettingStarted
   url: https://developers.webflow.com/data/reference/rest-introduction/quick-start
 - group: auth
-  title: ''
+  title: Webflow Authentication
   type: Authentication
   url: https://developers.webflow.com/data/reference/authentication
 - group: operate
-  title: ''
+  title: Webflow Rate Limits
   type: RateLimits
   url: https://developers.webflow.com/data/reference/rate-limits
 - group: operate
-  title: ''
+  title: Webflow API Changelog
   type: ChangeLog
   url: https://developers.webflow.com/data/v2.0.0/changelog
 - group: build
-  title: ''
+  title: Webflow SDKs
   type: SDKs
   url: https://developers.webflow.com/data/reference/sdks
 - group: company
-  title: ''
+  title: Webflow Website
   type: Website
   url: https://webflow.com/
 - group: company
-  title: ''
+  title: Webflow Blog
   type: Blog
   url: https://webflow.com/blog
 - group: operate
-  title: ''
+  title: Webflow Help Center
   type: Support
   url: https://help.webflow.com/
 - group: operate
-  title: ''
+  title: Webflow Forum
   type: Community
   url: https://forum.webflow.com/
 - group: learn
-  title: ''
+  title: Webflow University
   type: Academy
   url: https://university.webflow.com/
 - group: build
-  title: ''
+  title: Webflow GitHub Organization
   type: GitHubOrganization
   url: https://github.com/webflow
 - group: commercial
-  title: ''
+  title: Webflow Terms of Service
   type: TermsOfService
   url: https://webflow.com/legal/terms
 - group: commercial
-  title: ''
+  title: Webflow Privacy Policy
   type: PrivacyPolicy
   url: https://webflow.com/legal/privacy
 - group: operate
-  title: ''
+  title: Webflow Status
   type: StatusPage
   url: https://status.webflow.com/
 - group: other
-  title: ''
+  title: Webflow Marketplace
   type: Marketplace
   url: https://webflow.com/marketplace
 - group: design
@@ -727,6 +731,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/webflow-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://webflow.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -1107,6 +1115,19 @@ finops:
   slug: webflow-api-and-documentation-webflow-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/webflow-api-and-documentation-webflow.png
+integrations:
+- description: No-code Webflow integration for connecting with 5,000+ apps via Zapier.
+  name: Zapier
+- description: Visual automation platform for Webflow workflow automation.
+  name: Make (Integromat)
+- description: Connect Airtable as a data source for Webflow CMS content.
+  name: Airtable
+- description: Sync Webflow form submissions with HubSpot CRM.
+  name: HubSpot
+- description: Import Shopify product catalog into Webflow ecommerce.
+  name: Shopify
+- description: Deploy Webflow sites behind Cloudflare for CDN and security.
+  name: Cloudflare
 json_schemas:
 - name: Webflow Collection Item
   property_count: 8
@@ -1152,12 +1173,12 @@ overview: 'Webflow API and Documentation publishes 5 API contracts, indexed on t
   The Webflow API and Documentation catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Webflow API and Documentation''s developer surface includes authentication, developer portal, getting-started guide, changelog, engineering blog, support, academy / training, and 37 more developer resources.'
+  Webflow API and Documentation''s developer surface includes authentication, developer portal, getting-started guide, changelog, engineering blog, support, academy / training, and 38 more developer resources.'
 plans:
 - name: Webflow API and Documentation Plans Pricing
   plan_count: 5
   slug: webflow-api-and-documentation-webflow-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 5
   name: Webflow API and Documentation Rate Limits
@@ -1204,14 +1225,14 @@ scopes:
   summary_line: 29 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.2
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1221,7 +1242,7 @@ score:
       weight: 0.1
     base: 54.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.18
+    uncapped: 58.13
   coverage:
     artifact_dirs: 32
     catalog_earned: 67.0
@@ -1229,7 +1250,7 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.1
   facets:
     access_clarity: 42.6
     contract_governance: 27.3
@@ -1242,7 +1263,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.4
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     contracts:
@@ -1255,9 +1276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

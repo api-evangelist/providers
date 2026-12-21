@@ -25,27 +25,31 @@ agent_readiness:
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: served
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.8
-  scored_at: '2026-12-12'
+  score: 59.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 1
@@ -463,7 +467,7 @@ common:
   url: https://www.speakeasy.com/docs/ai-control-plane/getting-started
 - group: other
   href: https://artifacts.apis.io/speakeasy/capabilities/speakeasy-capability-edges.yml
-  title: ''
+  title: Speakeasy Business Capability Map
   type: CapabilityMap
   url: capabilities/speakeasy-capability-edges.yml
 - group: commercial
@@ -609,7 +613,7 @@ common:
   url: https://www.postman.com/kinlaneapi/speakeasy/overview
 - group: other
   href: https://artifacts.apis.io/speakeasy/a2a/speakeasy-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/speakeasy-a2a.yml
 - group: agent
@@ -642,107 +646,107 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/speakeasyapi
 - group: other
-  title: ''
+  title: Customers | Speakeasy
   type: Customers
   url: https://www.speakeasy.com/customers
 - group: docs
-  title: ''
+  title: Documentation | Speakeasy
   type: Documentation
   url: https://www.speakeasy.com/docs
 - group: docs
-  title: ''
+  title: Guides | Speakeasy
   type: Guide
   url: https://www.speakeasy.com/guides
 - group: company
-  title: ''
+  title: Blog | Speakeasy
   type: Blog
   url: https://www.speakeasy.com/blog
 - group: operate
-  title: ''
+  title: Changelog | Speakeasy
   type: ChangeLog
   url: https://www.speakeasy.com/changelog
 - group: company
-  title: ''
+  title: Company | Speakeasy
   type: About
   url: https://www.speakeasy.com/company
 - group: operate
-  title: ''
+  title: Contact | Speakeasy
   type: Contact
   url: https://www.speakeasy.com/contact
 - group: commercial
-  title: ''
+  title: Pricing | Speakeasy
   type: Pricing
   url: https://www.speakeasy.com/pricing
 - group: auth
-  title: ''
+  title: Security and data privacy | Speakeasy
   type: Security
   url: https://www.speakeasy.com/legal/product-security
 - group: commercial
-  title: ''
+  title: Terms of Service | Speakeasy
   type: TermsOfService
   url: https://www.speakeasy.com/legal/terms-of-service
 - group: commercial
-  title: ''
+  title: Privacy policy | Speakeasy
   type: PrivacyPolicy
   url: https://www.speakeasy.com/legal/privacy-policy
 - group: start
-  title: ''
+  title: Sign in
   type: Login
   url: https://login.speakeasy.com/?client_id=client_01J0XGGZ8MEQS57C5RKB00KN35&redirect_uri=https%3A%2F%2Fapp.speakeasy.com%2Fv1%2Fauth%2Fcallback&response_type=code
 - group: start
-  title: ''
+  title: Sign up
   type: Signup
   url: https://login.speakeasy.com/sign-up?redirect_uri=https%3A%2F%2Fapp.speakeasy.com%2Fv1%2Fauth%2Fcallback
 - group: build
-  title: ''
+  title: GitHub Organization | Speakeasy
   type: GitHubOrg
   url: https://github.com/speakeasy-api
 - group: build
-  title: ''
+  title: GitHub Repository | Speakeasy CLI
   type: GitHubRepo
   url: https://github.com/speakeasy-api/speakeasy
 - group: operate
-  title: ''
+  title: Status | Speakeasy
   type: StatusPage
   url: https://status.speakeasyapi.dev
 - group: docs
-  title: ''
+  title: OpenAPI Hub | Speakeasy
   type: OpenAPI
   url: https://www.speakeasy.com/openapi
 - group: other
-  title: ''
+  title: MCP Hub | Speakeasy
   type: Knowledge
   url: https://www.speakeasy.com/mcp
 - group: docs
-  title: ''
+  title: API Design Guide | Speakeasy
   type: Guide
   url: https://www.speakeasy.com/api-design
 - group: company
-  title: ''
+  title: Careers | Speakeasy
   type: Careers
   url: https://www.speakeasy.com/careers
 - group: build
-  title: ''
+  title: CLI Reference | Speakeasy
   type: CLI
   url: https://www.speakeasy.com/docs/speakeasy-reference/cli
 - group: docs
-  title: ''
+  title: Workflow File Reference | Speakeasy
   type: Documentation
   url: https://www.speakeasy.com/docs/speakeasy-reference/workflow-file
 - group: docs
-  title: ''
+  title: Skills for AI Coding Assistants | Speakeasy
   type: Documentation
   url: https://www.speakeasy.com/docs/speakeasy-reference/skills
 - group: docs
-  title: ''
+  title: Speakeasy OpenAPI
   type: OpenAPI
   url: https://raw.githubusercontent.com/api-evangelist/speakeasy/main/openapi/speakeasy-openapi.yml
 - group: design
-  title: ''
+  title: Speakeasy Spectral Rules
   type: SpectralRuleset
   url: https://raw.githubusercontent.com/api-evangelist/speakeasy/main/rules/speakeasy-rules.yml
 - group: design
-  title: ''
+  title: Speakeasy Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/speakeasy/main/vocabulary/speakeasy-vocabulary.yml
 - group: operate
@@ -1162,7 +1166,7 @@ plans:
 - name: Speakeasy Plans Pricing
   plan_count: 5
   slug: speakeasy-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Speakeasy Rate Limits
@@ -1197,10 +1201,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1210,15 +1214,15 @@ score:
       weight: 0.1
     base: 70.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.46
+    uncapped: 72.52
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 91.5
     contract_governance: 45.5
@@ -1226,7 +1230,7 @@ score:
     developer_ergonomics: 68.0
     discoverability: 76.7
     operational_transparency: 61.9
-  previous_composite: 72.3
+  previous_composite: 72.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1248,9 +1252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.6
-  scored_at: '2026-12-12'
+  score: 64.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 8
@@ -1049,7 +1053,7 @@ common:
   url: https://moov.io/pricing/
 - group: other
   href: https://artifacts.apis.io/moov/capabilities/moov-capability-edges.yml
-  title: ''
+  title: Moov Business Capability Map
   type: CapabilityMap
   url: capabilities/moov-capability-edges.yml
 - group: operate
@@ -1177,11 +1181,11 @@ common:
   type: DataLicense
   url: data-license/moov-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/moovfinancial/moov-skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.moov.io/.well-known/skills/index.json
 created: '2026-03-21'
@@ -1476,7 +1480,7 @@ plans:
 - name: Moov Price Estimates
   plan_count: 0
   slug: moov-price-estimates
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Moov Rate Limits
@@ -1524,14 +1528,14 @@ scopes:
   summary_line: 27 scopes
 score:
   band: exemplar
-  composite: 76.0
+  composite: 75.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.78
+      contribution: 1.05
       facet: regulatory
       mean: 20.4
-      score: 32.3
+      score: 27.4
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1541,7 +1545,7 @@ score:
       weight: 0.1
     base: 71.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.01
+    uncapped: 75.28
   coverage:
     artifact_dirs: 49
     catalog_earned: 80.8
@@ -1549,7 +1553,7 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -0.7
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
@@ -1557,7 +1561,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 73.3
     operational_transparency: 69.0
-  previous_composite: 76.4
+  previous_composite: 76.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1573,9 +1577,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 32.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

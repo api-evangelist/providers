@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -144,7 +148,7 @@ plans:
 - name: Minerstat Plans Pricing
   plan_count: 3
   slug: minerstat-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Minerstat Rate Limits
@@ -164,18 +168,18 @@ rules:
   slug: minerstat-rules
 score:
   band: emerging
-  composite: 25.5
+  composite: 25.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.93
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 8.9
       weight: 0.15
     base: 26.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.48
+    uncapped: 25.93
   coverage:
     artifact_dirs: 15
     catalog_earned: 42.5
@@ -183,7 +187,7 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.4
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
@@ -191,7 +195,7 @@ score:
     developer_ergonomics: 14.0
     discoverability: 64.3
     operational_transparency: 11.9
-  previous_composite: 27.4
+  previous_composite: 25.5
   provenance:
     agentic_access: derived
     contracts:
@@ -204,9 +208,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

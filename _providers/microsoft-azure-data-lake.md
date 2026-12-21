@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-12-12'
+  score: 28.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -95,12 +99,7 @@ apis:
   description: The Firewall Rules API from Azure Data Lake Storage — 2 operation(s) for firewall rules.
   name: Azure Data Lake Storage Firewall Rules API
   slug: microsoft-azure-data-lake-firewall-rules-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Filesystems operations
-  name: Azure Data Lake Storage Filesystems API
-  slug: microsoft-azure-data-lake-filesystems-api
-artifact_total: 50
+artifact_total: 49
 collections:
 - collection_type: open
   name: Azure Data Lake Storage Gen2 REST Filesystems API
@@ -111,7 +110,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-data-lake/capabilities/microsoft-azure-data-lake-capability-edges.yml
-  title: ''
+  title: Azure Data Lake Storage Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-data-lake-capability-edges.yml
 - group: design
@@ -444,7 +443,7 @@ modified: '2026-05-19'
 name: Azure Data Lake Storage
 nav: Providers
 network: true
-overview: 'Azure Data Lake Storage publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Azure Data Lake Storage REST API, Locations API, and 6 more. Tagged areas include Analytics, Big Data, Data Lake, and Hierarchical Storage.
+overview: 'Azure Data Lake Storage publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Azure Data Lake Storage REST API, Locations API, and 5 more. Tagged areas include Analytics, Big Data, Data Lake, and Hierarchical Storage.
 
 
   The Azure Data Lake Storage catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -455,7 +454,7 @@ plans:
 - name: Azure Data Lake Storage Plans Pricing
   plan_count: 4
   slug: microsoft-azure-data-lake-plans-pricing
-random_paper: 27
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Azure Data Lake Storage Rate Limits
@@ -480,14 +479,14 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: exemplar
-  composite: 69.2
+  composite: 69.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -495,33 +494,33 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 63.2
+    base: 63.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.21
+    uncapped: 69.31
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 80.8
     catalog_earned_first_party: 20.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 60.5
+    contract_quality: 60.4
     developer_ergonomics: 66.9
     discoverability: 80.0
     operational_transparency: 73.8
-  previous_composite: 69.0
+  previous_composite: 69.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 90.0
+      callable: 87.5
       derived: 0
       marker_coverage: 0.0
-      total: 10
+      total: 8
     mcp: first-party
     skills: derived
   regulatory:
@@ -529,9 +528,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

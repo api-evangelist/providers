@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -57,6 +61,9 @@ agentic_access:
   summary_line: 5 operations · 3 acting
 api_count: 3
 apis:
+- description: The primary AI21 Studio REST API providing chat completions, library, batch, fine‑tuning, and Maestro endpoints.
+  name: AI21 Studio API
+  slug: studio-api
 - description: Conversational completions endpoint backed by the Jamba family of hybrid Mamba/Transformer models (Jamba 1.5 Mini, Jamba 1.5 Large, Jamba 1.6). Accepts a message array, system prompts, temperature, ma
   name: AI21 Jamba Chat Completions API
   slug: chat-completions
@@ -172,7 +179,7 @@ apis:
     question: How do I send a chat message to Jamba and get a reply?
   phrasing_ops: 1
   slug: ai21-labs-chat-completions-api
-artifact_total: 66
+artifact_total: 67
 asyncapis:
 - description: AsyncAPI description of AI21 Labs' documented streaming surface. The AI21 Studio Jamba chat completions endpoint streams partial responses over HTTP using Server-Sent Events (SSE) when the `stream` re
   name: AI21 Studio Streaming API
@@ -335,7 +342,7 @@ common:
   url: plans/ai21-labs-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/ai21-labs/capabilities/ai21-labs-capability-edges.yml
-  title: ''
+  title: AI21 Labs Business Capability Map
   type: CapabilityMap
   url: capabilities/ai21-labs-capability-edges.yml
 - group: operate
@@ -351,7 +358,7 @@ common:
   type: ContributionGuide
   url: https://github.com/AI21Labs/ai21-python/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/AI21Labs/ai21-python/blob/main/LICENSE
 - group: agent
@@ -423,6 +430,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ai21-labs-data-license.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.ai21.com
 created: '2026-05-23'
 description: AI21 Labs is an enterprise foundation-model company best known for the Jamba family of open-weight hybrid Mamba/Transformer models and AI21 Maestro, a dynamic planning system that orchestrates tools, retrieval, and validated output during inference. The platform exposes a Bearer-token REST API at api.ai21.com covering chat completions, conversational RAG over a managed file library, batch processing, fine-tuning, and function calling. Official Python and TypeScript SDKs wrap the API with sync and async clients and integrate natively into LangChain and LlamaIndex. Jamba weights are also published on Hugging Face for self-hosted vLLM deployment.
 finops:
@@ -524,18 +535,18 @@ modified: '2026-05-29'
 name: AI21 Labs
 nav: Providers
 network: true
-overview: 'AI21 Labs publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including AI21 Jamba Chat Completions API, Library API, Maestro API, and 19 more. Tagged areas include Artificial Intelligence, Foundation Models, LLM, Jamba, and Mamba.
+overview: 'AI21 Labs publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including AI21 Jamba Chat Completions API, Library API, Maestro API, and 20 more. Tagged areas include Artificial Intelligence, Foundation Models, LLM, Jamba, and Mamba.
 
 
   The AI21 Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  AI21 Labs'' developer surface includes getting-started guide, authentication, documentation, API reference, engineering blog, pricing, changelog, and 44 more developer resources.'
+  AI21 Labs'' developer surface includes getting-started guide, authentication, documentation, API reference, engineering blog, pricing, changelog, and 45 more developer resources.'
 plans:
 - name: AI21 Labs Plans Pricing
   plan_count: 7
   slug: ai21-labs-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: AI21 Labs Rate Limits
@@ -567,14 +578,14 @@ rules:
   slug: ai21-labs-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.5
       facet: regulatory
       mean: 17.9
-      score: 27.3
+      score: 27.9
       weight: 0.15
     - against: base
       contribution: -1.06
@@ -589,7 +600,7 @@ score:
       weight: 0.1
     base: 60.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.26
+    uncapped: 60.35
   coverage:
     artifact_dirs: 41
     catalog_earned: 82.8
@@ -597,7 +608,7 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 20.2
+  delta: 0.1
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
@@ -608,7 +619,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 40.1
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -624,10 +635,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 27.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -31,43 +31,88 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: https://api.bonsai.io
   baseurl_source: declared
   description: The Clusters API from Bonsai — 2 operation(s) for clusters.
   name: Bonsai Clusters API
+  phrasing_intents:
+  - id: listClusters
+    intent: List clusters on the account
+    question: Which Bonsai clusters does my account have?
+  - id: createCluster
+    intent: Create a new cluster
+    question: How do I spin up a new Bonsai cluster?
+  - id: getCluster
+    intent: View a single cluster
+    question: What plan and status is a particular cluster on?
+  - id: updateCluster
+    intent: Rename or change a cluster's plan
+    question: Can I rename a cluster without changing its URL?
+  - id: deleteCluster
+    intent: Destroy a cluster
+    question: How do I delete a cluster?
+  phrasing_ops: 5
   slug: bonsai-io-clusters-api
 - baseURL: https://api.bonsai.io
   baseurl_source: declared
   description: The Plans API from Bonsai — 2 operation(s) for plans.
   name: Bonsai Plans API
+  phrasing_intents:
+  - id: listPlans
+    intent: List Bonsai plans
+    question: Which Bonsai plans are available?
+  - id: getPlan
+    intent: View a Bonsai plan
+    question: What does a specific Bonsai plan include?
+  phrasing_ops: 2
   slug: bonsai-io-plans-api
 - baseURL: https://api.bonsai.io
   baseurl_source: declared
   description: The Releases API from Bonsai — 2 operation(s) for releases.
   name: Bonsai Releases API
+  phrasing_intents:
+  - id: listReleases
+    intent: List available Bonsai releases
+    question: Which Bonsai releases are available to install?
+  - id: getRelease
+    intent: View one Bonsai release
+    question: What does a specific Bonsai release include?
+  phrasing_ops: 2
   slug: bonsai-io-releases-api
 - baseURL: https://api.bonsai.io
   baseurl_source: declared
   description: The Spaces API from Bonsai — 2 operation(s) for spaces.
   name: Bonsai Spaces API
+  phrasing_intents:
+  - id: listSpaces
+    intent: List available spaces
+    question: Which spaces are available to me?
+  - id: getSpace
+    intent: View a single space
+    question: Can I look up one space by its path?
+  phrasing_ops: 2
   slug: bonsai-io-spaces-api
 artifact_total: 18
 common:
@@ -307,7 +352,7 @@ plans:
 - name: Bonsai Price Estimates
   plan_count: 0
   slug: bonsai-io-price-estimates
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Bonsai Rate Limits
@@ -332,14 +377,14 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 55.1
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -349,15 +394,15 @@ score:
       weight: 0.1
     base: 52.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.11
+    uncapped: 55.32
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 88.8
     catalog_earned_first_party: 20.0
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -365,7 +410,7 @@ score:
     developer_ergonomics: 53.5
     discoverability: 82.1
     operational_transparency: 47.6
-  previous_composite: 55.4
+  previous_composite: 55.1
   provenance:
     conformance: derived
     contracts:
@@ -379,9 +424,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: half
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-12-12'
+  score: 51.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -78,7 +82,7 @@ apis:
     question: How do I turn a sentence into vector embeddings?
   phrasing_ops: 4
   slug: novita-ai-openai-api
-artifact_total: 16
+artifact_total: 17
 asyncapis:
 - description: 'AsyncAPI 2.6 description of the asynchronous surfaces of the Novita AI platform: 1. **Server-Sent Events (SSE) streaming** for OpenAI-compatible chat completions (`POST /openai/v1/chat/completions` wi'
   name: Novita AI Streaming & Webhook API
@@ -91,6 +95,32 @@ collections:
   name: Novita API
   slug: open-novita-ai
 common:
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/novitalabs/novita-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/novitalabs/novita-multimodal-skill
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/novitalabs/pegaflow
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://novita.ai/.well-known/agent-skills/index.json
+- group: agent
+  href: https://artifacts.apis.io/novita-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/novita-ai/packages/novita-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/novita-ai-packages.yml
 - group: design
   href: https://artifacts.apis.io/novita-ai/rules/novita-ai-rules.yml
   title: ''
@@ -169,12 +199,12 @@ common:
   url: https://docs.novita.ai/guides/llm-api
 - group: other
   href: https://artifacts.apis.io/novita-ai/capabilities/novita-ai-capability-edges.yml
-  title: ''
+  title: Novita AI Business Capability Map
   type: CapabilityMap
   url: capabilities/novita-ai-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/novita-ai/a2a/novita-ai-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/novita-ai-a2a.yml
 - group: agent
@@ -244,19 +274,19 @@ common:
   type: LlmsText
   url: https://novita.ai/llms.txt
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/novitalabs/python-sdk
 - group: build
-  title: ''
+  title: JavaScript / TypeScript SDK
   type: SDKs
   url: https://github.com/novitalabs/javascript-sdk
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/novitalabs/golang-sdk
 - group: build
-  title: ''
+  title: LangChain Integration
   type: SDKs
   url: https://github.com/novitalabs/langchain-novita
 - group: build
@@ -311,22 +341,6 @@ common:
   title: ''
   type: DataLicense
   url: data-license/novita-ai-data-license.yml
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/novitalabs/novita-skills
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/novitalabs/novita-multimodal-skill
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/novitalabs/pegaflow
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://novita.ai/.well-known/agent-skills/index.json
 created: '2026-05-08'
 description: Novita AI provides a comprehensive AI inference platform delivering serverless large language model (LLM), image, video, and audio generation APIs. It offers on-demand GPU rentals, serverless GPU endpoints, and an agent sandbox for tool‑using agents. The service hosts open‑source models with native and OpenAI‑compatible interfaces, enabling developers to integrate advanced AI capabilities quickly and cost‑effectively across a range of applications.
 finops:
@@ -356,7 +370,7 @@ overview: 'Novita AI publishes 1 API contract, indexed on the [APIs.io](https://
   The Novita AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Novita AI''s developer surface includes CLI, authentication, sandbox, changelog, getting-started guide, documentation, API reference, and 46 more developer resources.'
+  Novita AI''s developer surface includes CLI, authentication, sandbox, changelog, getting-started guide, documentation, API reference, and 48 more developer resources.'
 plans:
 - name: Novita AI Plans Pricing
   plan_count: 9
@@ -364,7 +378,7 @@ plans:
 - name: Novita AI Price Estimates
   plan_count: 0
   slug: novita-ai-price-estimates
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Novita AI Rate Limits
@@ -396,14 +410,14 @@ rules:
   slug: novita-ai-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 62.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.08
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -411,25 +425,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.54
+    base: 62.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.75
+    uncapped: 62.01
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 43
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.9
+  delta: -0.7
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 56.4
-    developer_ergonomics: 85.3
+    developer_ergonomics: 80.8
     discoverability: 85.0
     operational_transparency: 35.7
-  previous_composite: 52.8
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -439,15 +453,16 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -461,6 +476,10 @@ security:
   name: Novita AI Domain Security
   slug: novita-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: novita-ai-chat-completion
+  slug: novita-ai-chat-completion
 slug: novita-ai
 tags:
 - Artificial Intelligence

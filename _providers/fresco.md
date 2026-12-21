@@ -1,0 +1,175 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: API documentation for Fresco's construction estimating software, listed in the guides section.
+  name: Fresco API
+  slug: fresco-api
+artifact_total: 2
+common:
+- group: design
+  href: https://artifacts.apis.io/fresco/conformance/fresco-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fresco-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/fresco/well-known/fresco-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/fresco-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/fresco/hosts/fresco-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fresco-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://fresco.build:443/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://fresco.build:443/privacy-policy
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://fresco.build:443/guides/division-8-estimators-guide
+- group: company
+  title: ''
+  type: Blog
+  url: https://fresco.build:443/blog
+- group: auth
+  href: https://artifacts.apis.io/fresco/security/fresco-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/fresco-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://fresco.build/
+coverage:
+  checked: '2026-12-16'
+  detail: Documentation pages are HTML without any published OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts.
+  evidence:
+  - status: 200
+    url: https://fresco.build/guides/division-8-estimators-guide
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-16'
+description: 'Fresco is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by y-combinator) and added to the network as a stub for full-pipeline profiling.'
+image: https://fresco.build/logos/fresco_hammer_logo.png
+layout: provider
+modified: '2026-12-16'
+name: Fresco
+nav: Providers
+network: true
+overview: 'Fresco is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI Takeoff and Division 8.
+
+
+  Fresco''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
+random_paper: 2
+score:
+  band: emerging
+  composite: 12.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 11.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.84
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 22.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 93.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 11.6
+    discoverability: 39.3
+    operational_transparency: 0.0
+  provenance:
+    conformance: first-party
+    mcp: unknown
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 21.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Fresco Domain Security
+  slug: fresco-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: fresco
+tags:
+- AI Takeoff
+- Division 8
+website: https://fresco.build/
+---

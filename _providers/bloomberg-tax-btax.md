@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 14
 common:
@@ -87,7 +91,7 @@ common:
   type: Website
   url: https://pro.bloombergtax.com/
 - group: other
-  title: ''
+  title: Bloomberg
   type: ParentCompany
   url: https://apis.io/providers/bloomberg/
 - group: auth
@@ -194,33 +198,33 @@ plans:
 - name: Bloomberg Tax (BTAX) Plans Pricing
   plan_count: 3
   slug: bloomberg-tax-btax-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Bloomberg Tax (BTAX) Rate Limits
   slug: bloomberg-tax-btax-rate-limits
 score:
   band: emerging
-  composite: 19.1
+  composite: 19.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.95
+      contribution: 1.29
       facet: regulatory
       mean: 13.3
-      score: 19.6
+      score: 21.9
       weight: 0.15
     base: 18.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.07
+    uncapped: 19.41
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 33.0
     catalog_earned_first_party: 0.0
     catalog_gap: 82.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.3
   facets:
     access_clarity: 34.0
     contract_governance: 0.0
@@ -228,16 +232,16 @@ score:
     developer_ergonomics: 16.3
     discoverability: 58.9
     operational_transparency: 16.7
-  previous_composite: 18.2
+  previous_composite: 19.1
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

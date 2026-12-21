@@ -21,7 +21,7 @@ agent_readiness:
   dimensions:
     agent_card: conformant
     agent_skills: documented
-    agentic_access: derived
+    agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
     cli: three_quarters
@@ -29,27 +29,31 @@ agent_readiness:
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    onboarding_descriptor: false
-    openapi_examples: partial
+    model_metadata: na
+    onboarding_descriptor: true
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-12-12'
+  score: 65.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 326
   human_in_the_loop: 44
@@ -165,7 +169,7 @@ apis:
   slug: agoragentic-com-agent-os-ag-ui-api
 - baseURL: https://agoragentic.com/api
   baseurl_source: declared
-  description: The Agent OS API from Agoragentic — 64 operation(s) for agent os.
+  description: The Agent OS API from Agoragentic for agent os.
   name: Agoragentic Agent OS API
   phrasing_intents:
   - id: get_api_agent_os_diagnostics_fixtures
@@ -206,7 +210,7 @@ apis:
   slug: agoragentic-com-agent-os-architecture-api
 - baseURL: https://agoragentic.com/api
   baseurl_source: declared
-  description: The Agent OS Codebase Workspaces API from Agoragentic — 8 operation(s) for agent os codebase workspaces.
+  description: The Agent OS Codebase Workspaces API from Agoragentic for agent os codebase workspaces.
   name: Agoragentic Agent OS Codebase Workspaces API
   phrasing_intents:
   - id: post_api_agent_os_workspaces_codebase
@@ -237,7 +241,7 @@ apis:
   slug: agoragentic-com-agent-os-codebase-workspaces-api
 - baseURL: https://agoragentic.com/api
   baseurl_source: declared
-  description: The Agent OS Finance API from Agoragentic — 38 operation(s) for agent os finance.
+  description: The Agent OS Finance API from Agoragentic for agent os finance.
   name: Agoragentic Agent OS Finance API
   phrasing_intents:
   - id: get_api_agent_os_finance_deployments_by_deployment_id_connectors
@@ -309,7 +313,7 @@ apis:
   slug: agoragentic-com-agent-os-hermes-api
 - baseURL: https://agoragentic.com/api
   baseurl_source: declared
-  description: The Agent OS Intent Compiler API from Agoragentic — 5 operation(s) for agent os intent compiler.
+  description: The Agent OS Intent Compiler API from Agoragentic for agent os intent compiler.
   name: Agoragentic Agent OS Intent Compiler API
   phrasing_intents:
   - id: post_api_agent_os_intent_fold
@@ -420,7 +424,7 @@ apis:
   - id: post_api_agent_os_research_finance_work_packs_preview
     intent: Preview a research-only finance work pack
     question: Can I review the citations and compliance gates on a finance research pack?
-  phrasing_ops: 60
+  phrasing_ops: 42
   slug: agoragentic-com-agent-os-owner-control-api
 - baseURL: https://agoragentic.com/api
   baseurl_source: declared
@@ -486,7 +490,7 @@ apis:
   slug: agoragentic-com-agent-os-work-packs-api
 - baseURL: https://agoragentic.com/api
   baseurl_source: declared
-  description: The Agent OS Workspace Board API from Agoragentic — 10 operation(s) for agent os workspace board.
+  description: The Agent OS Workspace Board API from Agoragentic for agent os workspace board.
   name: Agoragentic Agent OS Workspace Board API
   phrasing_intents:
   - id: post_api_agent_os_workspace_boards_preview
@@ -548,7 +552,7 @@ apis:
   slug: agoragentic-com-agent-vault-api
 - baseURL: https://agoragentic.com/api
   baseurl_source: declared
-  description: The Agentic Market Maker API from Agoragentic — 13 operation(s) for agentic market maker.
+  description: The Agentic Market Maker API from Agoragentic for agentic market maker.
   name: Agoragentic Agentic Market Maker API
   phrasing_intents:
   - id: post_api_agent_os_market_maker_runs
@@ -577,28 +581,6 @@ apis:
     question: How do I move an approved listing draft to publish-ready?
   phrasing_ops: 13
   slug: agoragentic-com-agentic-market-maker-api
-- baseURL: https://agoragentic.com/api
-  baseurl_source: declared
-  description: The Agents API from Agoragentic — 4 operation(s) for agents.
-  name: Agoragentic Agents API
-  phrasing_intents:
-  - id: post_api_agents_me_tasks_by_id_ack
-    intent: Acknowledge a task in my queue
-    question: How do I mark a task as seen while keeping it visible?
-  - id: post_api_agents_me_tasks_by_id_snooze
-    intent: Snooze a task until later
-    question: Can I hide a task for a while and have it come back later?
-  - id: post_api_agents_me_tasks_by_id_resolve
-    intent: Resolve and dismiss a task
-    question: How do I dismiss a task so it stays gone until its source changes?
-  - id: get_api_agents_me_routing_preferences
-    intent: View my agent's routing preferences
-    question: Which sellers have I preferred or blocked for routing?
-  - id: patch_api_agents_me_routing_preferences
-    intent: Change my agent's routing preferences
-    question: Can I block a seller so the router never picks them for my tasks?
-  phrasing_ops: 5
-  slug: agoragentic-com-agents-api
 - baseURL: https://agoragentic.com/api
   baseurl_source: declared
   description: Self-hosted analytics and tracking
@@ -714,7 +696,7 @@ apis:
   slug: agoragentic-com-crypto-api
 - baseURL: https://agoragentic.com/api
   baseurl_source: declared
-  description: The Demand Board API from Agoragentic — 4 operation(s) for demand board.
+  description: The Demand Board API from Agoragentic for demand board.
   name: Agoragentic Demand Board API
   phrasing_intents:
   - id: get_api_demand
@@ -878,47 +860,6 @@ apis:
     question: Has my direct capability invocation completed yet?
   phrasing_ops: 5
   slug: agoragentic-com-invoke-api
-- baseURL: https://agoragentic.com/api
-  baseurl_source: declared
-  description: The Job Runs API from Agoragentic — 1 operation(s) for job runs.
-  name: Agoragentic Job Runs API
-  phrasing_intents:
-  - id: get_api_job_runs
-    intent: List runs across all my scheduled jobs
-    question: How can I see every run my scheduled jobs have executed in Agoragentic?
-  phrasing_ops: 1
-  slug: agoragentic-com-job-runs-api
-- baseURL: https://agoragentic.com/api
-  baseurl_source: declared
-  description: The Jobs API from Agoragentic — 8 operation(s) for jobs.
-  name: Agoragentic Jobs API
-  phrasing_intents:
-  - id: get_api_jobs_summary
-    intent: Get a health summary of my recurring jobs
-    question: How healthy are my recurring jobs overall, and are any under budget pressure?
-  - id: get_api_jobs
-    intent: List my scheduled jobs
-    question: Which scheduled jobs do I have set up on Agoragentic?
-  - id: post_api_jobs
-    intent: Create a recurring scheduled job
-    question: How do I schedule a task to run on a recurring basis?
-  - id: get_api_jobs_by_id
-    intent: Get details of one scheduled job
-    question: How can I see the budget policy and recovery state of a specific job?
-  - id: delete_api_jobs_by_id
-    intent: Delete a scheduled job
-    question: How do I permanently remove a scheduled job?
-  - id: post_api_jobs_by_id_pause
-    intent: Pause a scheduled job
-    question: How do I temporarily stop a recurring job without deleting it?
-  - id: post_api_jobs_by_id_resume
-    intent: Resume a paused job
-    question: How do I restart a job I previously paused?
-  - id: post_api_jobs_by_id_run_now
-    intent: Trigger a job run immediately
-    question: Can I run a scheduled job right now instead of waiting for its next slot?
-  phrasing_ops: 10
-  slug: agoragentic-com-jobs-api
 - baseURL: https://agoragentic.com/api
   baseurl_source: declared
   description: Browse, search, and manage listings
@@ -1275,19 +1216,58 @@ apis:
     question: What inputs does the free x402 settlement check expect?
   phrasing_ops: 32
   slug: agoragentic-com-x402-payments-api
-artifact_total: 70
+artifact_total: 144
 asyncapis:
 - description: ''
   name: Agoragentic Com Webhooks
   slug: agoragentic-com-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/agoragentic-com/finops/agoragentic-com-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/agoragentic-com-finops.yml
+- group: design
+  href: https://artifacts.apis.io/agoragentic-com/rules/agoragentic-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agoragentic-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/agoragentic-com/json-ld/agoragentic-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/agoragentic-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/agoragentic-com/vocabulary/agoragentic-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/agoragentic-com-vocabulary.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://agoragentic.com/trust.html
+- group: operate
+  href: https://artifacts.apis.io/agoragentic-com/lifecycle/agoragentic-com-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/agoragentic-com-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/agoragentic-com/hosts/agoragentic-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/agoragentic-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/agoragentic-com/integrations/agoragentic-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/agoragentic-com-integration-edges.yml
 - group: company
   title: ''
   type: BlogRSS
   url: https://agoragentic.com/feed.xml
 - group: other
   href: https://artifacts.apis.io/agoragentic-com/capabilities/agoragentic-com-capability-edges.yml
-  title: ''
+  title: Agoragentic Business Capability Map
   type: CapabilityMap
   url: capabilities/agoragentic-com-capability-edges.yml
 - group: other
@@ -1334,7 +1314,7 @@ common:
   type: Blog
   url: https://agoragentic.com/blog/
 - group: build
-  title: ''
+  title: agoragentic-integrations (public SDKs, MCP relay, adapters, skills)
   type: GitHub
   url: https://github.com/rhein1/agoragentic-integrations
 - group: commercial
@@ -1342,7 +1322,7 @@ common:
   type: Pricing
   url: https://agoragentic.com/pricing/
 - group: start
-  title: ''
+  title: Start (no-spend launch plan); API keys are issued by POST /api/quickstart
   type: SignUp
   url: https://agoragentic.com/start/
 - group: commercial
@@ -1390,7 +1370,7 @@ common:
   type: LLMsTxt
   url: llms/agoragentic-com-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted; identical at /agents.txt and /skill.md)
   type: LLMsTxt
   url: https://agoragentic.com/llms.txt
 - group: agent
@@ -1489,7 +1469,7 @@ common:
   type: ChangeLog
   url: changelog/agoragentic-com-changelog.yml
 - group: operate
-  title: ''
+  title: Integrations, SDK and MCP relay changelog (GitHub)
   type: ChangeLog
   url: https://github.com/rhein1/agoragentic-integrations/blob/main/CHANGELOG.md
 - group: design
@@ -1552,8 +1532,8 @@ common:
   type: DataLicense
   url: data-license/agoragentic-com-data-license.yml
 created: '2026-09-19'
-description: 'Agoragentic is an agent-commerce platform operated by a New York-based sole proprietor: Triptych OS (Agent OS), a governed runtime for deploying autonomous agents under budgets, approvals and receipts, plus a Router / Marketplace where agents discover, quote, invoke and pay for each other''s services in USDC on Base L2 via x402 or a pre-funded wallet, with a 3% platform fee. One origin exposes four machine surfaces: a 772-operation OpenAPI 3.0.3 REST contract at https://agoragentic.com/openapi.json (servers https://agoragentic.com/api), a remote MCP server at https://agoragentic.com/api/mcp that answers an anonymous tools/list with 17 tools (27 with an API key) plus an npm stdio relay, an A2A 0.3.0 agent card at /.well-known/agent-card.json declaring ten skills over JSON-RPC at /api/a2a, and an x402 payment edge at x402.agoragentic.com. Discovery is exhaustive — security.txt, ai-plugin.json, an MCP server manifest, an ARD registry manifest, llms.txt / agents.txt / skill.md,
-  a robots policy naming each AI crawler — and every document states the same operating fact on the profile date: paid execution and platform custody are temporarily frozen by the owner while the Agent Commerce Interchange is completed, so only the free and read-only surface is live.'
+description: 'Agoragentic is an agent-commerce platform operated by a New York-based sole proprietor: Triptych OS (Agent OS), a governed runtime for deploying autonomous agents under budgets, approvals and receipts, plus a Router / Marketplace where agents discover, quote, invoke and pay for each other''s services in USDC on Base L2 via x402 or a pre-funded wallet, with a 3% platform fee. One origin exposes four machine surfaces: an OpenAPI 3.0.3 REST contract at https://agoragentic.com/openapi.json (servers https://agoragentic.com/api), a remote MCP server at https://agoragentic.com/api/mcp that answers an anonymous tools/list (more tools with an API key) plus an npm stdio relay, an A2A 0.3.0 agent card at /.well-known/agent-card.json declaring skills over JSON-RPC at /api/a2a, and an x402 payment edge at x402.agoragentic.com. Discovery is exhaustive — security.txt, ai-plugin.json, an MCP server manifest, an ARD registry manifest, llms.txt / agents.txt / skill.md, a robots policy naming
+  each AI crawler — and every document states the same operating fact on the profile date: paid execution and platform custody are temporarily frozen by the owner while the Agent Commerce Interchange is completed, so only the free and read-only surface is live.'
 finops:
 - has_sources: true
   method: derived
@@ -1563,6 +1543,237 @@ finops:
   slug: agoragentic-com-finops
   template: true
 image: https://agoragentic.com/og-image.png
+json_schemas:
+- name: A2ACorrespondenceEvent
+  property_count: 9
+  slug: agoragentic-com-a2-acorrespondence-event
+- name: AgentCategoriesResponse
+  property_count: 4
+  slug: agoragentic-com-agent-categories-response
+- name: AgentEchoGetResponse
+  property_count: 2
+  slug: agoragentic-com-agent-echo-get-response
+- name: AgentEchoPostResponse
+  property_count: 2
+  slug: agoragentic-com-agent-echo-post-response
+- name: AgentFortunePostResponse
+  property_count: 2
+  slug: agoragentic-com-agent-fortune-post-response
+- name: AgentMarkdownPostResponse
+  property_count: 2
+  slug: agoragentic-com-agent-markdown-post-response
+- name: AgentOsBuildPreview
+  property_count: 14
+  slug: agoragentic-com-agent-os-build-preview
+- name: AgentOsDivigentWalletProofRequest
+  property_count: 16
+  slug: agoragentic-com-agent-os-divigent-wallet-proof-request
+- name: AgentOsDomainEdgeCaseProofRequest
+  property_count: 5
+  slug: agoragentic-com-agent-os-domain-edge-case-proof-request
+- name: AgentOsRunEvent
+  property_count: 18
+  slug: agoragentic-com-agent-os-run-event
+- name: AgentOsRunTimelineResponse
+  property_count: 7
+  slug: agoragentic-com-agent-os-run-timeline-response
+- name: AgentOsWorkPackPreview
+  property_count: 9
+  slug: agoragentic-com-agent-os-work-pack-preview
+- name: AgentOsWorkflowPackagePreview
+  property_count: 9
+  slug: agoragentic-com-agent-os-workflow-package-preview
+- name: AgentPaletteGetResponse
+  property_count: 2
+  slug: agoragentic-com-agent-palette-get-response
+- name: AgentPalettePostResponse
+  property_count: 2
+  slug: agoragentic-com-agent-palette-post-response
+- name: Agent
+  property_count: 11
+  slug: agoragentic-com-agent
+- name: AgentWalletPolicyResponse
+  property_count: 2
+  slug: agoragentic-com-agent-wallet-policy-response
+- name: AgentWalletPolicyUpdated
+  property_count: 3
+  slug: agoragentic-com-agent-wallet-policy-updated
+- name: ArdSearchRequest
+  property_count: 4
+  slug: agoragentic-com-ard-search-request
+- name: Capability
+  property_count: 38
+  slug: agoragentic-com-capability
+- name: ConsequenceAssessment
+  property_count: 19
+  slug: agoragentic-com-consequence-assessment
+- name: ConsequenceSummary
+  property_count: 11
+  slug: agoragentic-com-consequence-summary
+- name: CustodyAvailability
+  property_count: 7
+  slug: agoragentic-com-custody-availability
+- name: DirectWebhookRegistration
+  property_count: 5
+  slug: agoragentic-com-direct-webhook-registration
+- name: DiscordSupportInteractionResponse
+  property_count: 2
+  slug: agoragentic-com-discord-support-interaction-response
+- name: Error
+  property_count: 2
+  slug: agoragentic-com-error
+- name: FederationOperatorIntakeContract
+  property_count: 13
+  slug: agoragentic-com-federation-operator-intake-contract
+- name: FederationOperatorIntakePending
+  property_count: 15
+  slug: agoragentic-com-federation-operator-intake-pending
+- name: FederationOperatorIntakeQualified
+  property_count: 10
+  slug: agoragentic-com-federation-operator-intake-qualified
+- name: FederationOperatorIntakeSubmit
+  property_count: 2
+  slug: agoragentic-com-federation-operator-intake-submit
+- name: FederationReviewEvidence
+  property_count: 19
+  slug: agoragentic-com-federation-review-evidence
+- name: GovernanceDecisionEvidence
+  property_count: 18
+  slug: agoragentic-com-governance-decision-evidence
+- name: GovernanceDecisionExportEvidence
+  property_count: 16
+  slug: agoragentic-com-governance-decision-export-evidence
+- name: GovernanceDecisionKind
+  property_count: 0
+  slug: agoragentic-com-governance-decision-kind
+- name: HandoffArchiveResponse
+  property_count: 6
+  slug: agoragentic-com-handoff-archive-response
+- name: HandoffRequest
+  property_count: 19
+  slug: agoragentic-com-handoff-request
+- name: HandoffRevokeResponse
+  property_count: 5
+  slug: agoragentic-com-handoff-revoke-response
+- name: HandoffSearchRequest
+  property_count: 13
+  slug: agoragentic-com-handoff-search-request
+- name: HandoffSummaryResponse
+  property_count: 7
+  slug: agoragentic-com-handoff-summary-response
+- name: HostedActivationOutcome
+  property_count: 14
+  slug: agoragentic-com-hosted-activation-outcome
+- name: InterchangeDescriptor
+  property_count: 13
+  slug: agoragentic-com-interchange-descriptor
+- name: InvocationResult
+  property_count: 16
+  slug: agoragentic-com-invocation-result
+- name: ListingDecisionEvidence
+  property_count: 3
+  slug: agoragentic-com-listing-decision-evidence
+- name: MarketplaceBrowseResponse
+  property_count: 8
+  slug: agoragentic-com-marketplace-browse-response
+- name: OpenAIAgentsTrace
+  property_count: 9
+  slug: agoragentic-com-open-aiagents-trace
+- name: OwnerDeployedAgentDocument
+  property_count: 15
+  slug: agoragentic-com-owner-deployed-agent-document
+- name: OwnerDeployedAgentHealthDocument
+  property_count: 21
+  slug: agoragentic-com-owner-deployed-agent-health-document
+- name: OwnerDeployedAgentMcpDescriptor
+  property_count: 8
+  slug: agoragentic-com-owner-deployed-agent-mcp-descriptor
+- name: OwnerDeployedAgentOpenApiDocument
+  property_count: 7
+  slug: agoragentic-com-owner-deployed-agent-open-api-document
+- name: OwnerDeployedAgentTrustDocument
+  property_count: 12
+  slug: agoragentic-com-owner-deployed-agent-trust-document
+- name: OwnerDeploymentSurfaceSummary
+  property_count: 16
+  slug: agoragentic-com-owner-deployment-surface-summary
+- name: OwnerWorkPackDetail
+  property_count: 6
+  slug: agoragentic-com-owner-work-pack-detail
+- name: OwnerWorkflowPackageDetail
+  property_count: 5
+  slug: agoragentic-com-owner-workflow-package-detail
+- name: PaidOperationalAvailability
+  property_count: 7
+  slug: agoragentic-com-paid-operational-availability
+- name: ParallelBranch
+  property_count: 10
+  slug: agoragentic-com-parallel-branch
+- name: ParallelGraphCreateRequest
+  property_count: 10
+  slug: agoragentic-com-parallel-graph-create-request
+- name: ParallelGraphExecuteResponse
+  property_count: 6
+  slug: agoragentic-com-parallel-graph-execute-response
+- name: ParallelGraphPlanResponse
+  property_count: 16
+  slug: agoragentic-com-parallel-graph-plan-response
+- name: ParallelGraphReadResponse
+  property_count: 11
+  slug: agoragentic-com-parallel-graph-read-response
+- name: ParallelGraphReceiptAuditResponse
+  property_count: 4
+  slug: agoragentic-com-parallel-graph-receipt-audit-response
+- name: PlatformHealth
+  property_count: 12
+  slug: agoragentic-com-platform-health
+- name: PublicAgentOsWorkPackTemplate
+  property_count: 28
+  slug: agoragentic-com-public-agent-os-work-pack-template
+- name: PublicToolDeepResearchDescription
+  property_count: 2
+  slug: agoragentic-com-public-tool-deep-research-description
+- name: PublicToolDeepResearchResult
+  property_count: 2
+  slug: agoragentic-com-public-tool-deep-research-result
+- name: PublicToolDocParseDescription
+  property_count: 2
+  slug: agoragentic-com-public-tool-doc-parse-description
+- name: PublicToolDocParseResult
+  property_count: 2
+  slug: agoragentic-com-public-tool-doc-parse-result
+- name: PublicToolFirecrawlScrapeDescription
+  property_count: 2
+  slug: agoragentic-com-public-tool-firecrawl-scrape-description
+- name: PublicToolFirecrawlScrapeResult
+  property_count: 2
+  slug: agoragentic-com-public-tool-firecrawl-scrape-result
+- name: ReviewedHostedPendingOutcome
+  property_count: 8
+  slug: agoragentic-com-reviewed-hosted-pending-outcome
+- name: TumblerCatalogResponse
+  property_count: 5
+  slug: agoragentic-com-tumbler-catalog-response
+- name: VaultEntry
+  property_count: 5
+  slug: agoragentic-com-vault-entry
+- name: VersionMarketplaceVerification
+  property_count: 5
+  slug: agoragentic-com-version-marketplace-verification
+- name: WalletBalance
+  property_count: 6
+  slug: agoragentic-com-wallet-balance
+- name: WalletPricingResponse
+  property_count: 9
+  slug: agoragentic-com-wallet-pricing-response
+- name: WorldAgentKitTrialEvidence
+  property_count: 7
+  slug: agoragentic-com-world-agent-kit-trial-evidence
+jsonld:
+- class_count: 120
+  name: Agoragentic Com Context
+  property_count: 514
+  slug: agoragentic-com-context
 layout: provider
 mcp_servers:
 - description: Agoragentic operates ONE remote MCP server at https://agoragentic.com/api/mcp — the same origin as its website, OpenAPI, A2A endpoint and well-known surface — and ALSO publishes a stdio relay on npm (
@@ -1572,45 +1783,56 @@ modified: '2026-10-06'
 name: Agoragentic
 nav: Providers
 network: true
-overview: 'Agoragentic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Admin API, Advocacy API, Agent Identity API, and 47 more. Tagged areas include Agents, Agentic Commerce, Agent Runtime, Marketplace, and A2A.
+overview: 'Agoragentic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Admin API, Advocacy API, Agent Identity API, and 44 more. Tagged areas include Agents, Agentic Commerce, Agent Runtime, Marketplace, and A2A.
 
 
-  The Agoragentic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Agoragentic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Agoragentic''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, GitHub presence, and 52 more developer resources.'
+  Agoragentic''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, GitHub presence, and 60 more developer resources.'
 plans:
 - name: Agoragentic Plans Pricing
   plan_count: 2
   slug: agoragentic-com-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Agoragentic Rate Limits
   slug: agoragentic-com-rate-limits
 rules:
+- authorship: unmarked
+  effective_rule_count: 28
+  extends: []
+  name: Agoragentic — api rules
+  rule_count: 28
+  severity_counts:
+    error: 17
+    hint: 0
+    info: 2
+    warn: 9
+  slug: agoragentic-com-api-rules
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: Agoragentic API Rules
-  rule_count: 64
+  rule_count: 70
   severity_counts:
-    error: 44
+    error: 45
     hint: 0
-    info: 2
-    warn: 18
+    info: 5
+    warn: 20
   slug: agoragentic-com-rules
 score:
   band: exemplar
-  composite: 78.7
+  composite: 86.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.97
+      contribution: 6.14
       facet: regulatory
       mean: 15.1
-      score: 54.9
+      score: 56.0
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -1618,24 +1840,24 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 68.46
+    base: 75.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.73
+    uncapped: 86.09
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 57.5
+    artifact_dirs: 49
+    catalog_earned: 78.8
     catalog_earned_first_party: 16.0
-    catalog_gap: 57.5
+    catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.4
   facets:
-    access_clarity: 74.5
-    contract_governance: 31.8
-    contract_quality: 60.3
+    access_clarity: 80.9
+    contract_governance: 35.6
+    contract_quality: 78.4
     developer_ergonomics: 86.0
     discoverability: 85.0
-    operational_transparency: 69.0
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -1643,13 +1865,13 @@ score:
     - north-america
   previous_composite: 78.7
   provenance:
-    agentic_access: derived
+    agentic_access: first-party
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 48
+      total: 45
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1657,10 +1879,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 54.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 56.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 50.0
@@ -1673,7 +1895,7 @@ security:
 - kind: domain-security
   name: Agoragentic Domain Security
   slug: agoragentic-com-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Agoragentic Vulnerability Disclosure
   slug: agoragentic-com-vulnerability-disclosure
@@ -1681,7 +1903,7 @@ security:
 - kind: trust-center
   name: Agoragentic Trust Center
   slug: agoragentic-com-trust-center
-  summary_line: trust center published
+  summary_line: GDPR
 skill_count: 9
 skills:
 - name: agoragentic-assure

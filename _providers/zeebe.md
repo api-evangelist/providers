@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -58,46 +62,112 @@ apis:
   baseurl_source: declared
   description: The Cluster API from Zeebe — 1 operation(s) for cluster.
   name: Zeebe Cluster API
+  phrasing_intents:
+  - id: getTopology
+    intent: Get the cluster topology
+    question: Which brokers and partitions make up the Zeebe cluster?
+  phrasing_ops: 1
   slug: zeebe-cluster-api
 - baseURL: https://{region}.zeebe.camunda.io:443/{clusterId}/v2
   baseurl_source: declared
   description: The Deployments API from Zeebe — 1 operation(s) for deployments.
   name: Zeebe Deployments API
+  phrasing_intents:
+  - id: deployResources
+    intent: Deploy BPMN, DMN or forms to Zeebe
+    question: How do I deploy a BPMN process to Zeebe?
+  phrasing_ops: 1
   slug: zeebe-deployments-api
 - baseURL: https://{region}.zeebe.camunda.io:443/{clusterId}/v2
   baseurl_source: declared
   description: The Incidents API from Zeebe — 1 operation(s) for incidents.
   name: Zeebe Incidents API
+  phrasing_intents:
+  - id: resolveIncident
+    intent: Resolve a workflow incident
+    question: How do I resolve a failed incident so the workflow retries?
+  phrasing_ops: 1
   slug: zeebe-incidents-api
 - baseURL: https://{region}.zeebe.camunda.io:443/{clusterId}/v2
   baseurl_source: declared
   description: The Jobs API from Zeebe — 5 operation(s) for jobs.
   name: Zeebe Jobs API
+  phrasing_intents:
+  - id: activateJobs
+    intent: Activate jobs for a worker
+    question: How does a worker claim jobs of a given type to process?
+  - id: completeJob
+    intent: Complete a job with variables
+    question: How do I mark a job as done and return variables?
+  - id: failJob
+    intent: Fail a job with retries
+    question: How do I report a job failure so it retries?
+  - id: throwError
+    intent: Throw a BPMN error on a job
+    question: How do I throw a BPMN error to trigger an error boundary event?
+  - id: updateJobRetries
+    intent: Change a job's retry count
+    question: How do I increase the retries left on a job?
+  phrasing_ops: 5
   slug: zeebe-jobs-api
 - baseURL: https://{region}.zeebe.camunda.io:443/{clusterId}/v2
   baseurl_source: declared
   description: The Messages API from Zeebe — 1 operation(s) for messages.
   name: Zeebe Messages API
+  phrasing_intents:
+  - id: publishMessage
+    intent: Publish a message for correlation
+    question: How do I publish a message so waiting subscriptions can correlate with it?
+  phrasing_ops: 1
   slug: zeebe-messages-api
 - baseURL: https://{region}.zeebe.camunda.io:443/{clusterId}/v2
   baseurl_source: declared
   description: The Process Instances API from Zeebe — 3 operation(s) for process instances.
   name: Zeebe Process Instances API
+  phrasing_intents:
+  - id: createProcessInstance
+    intent: Start a new process instance
+    question: How do I start a new instance of a process definition?
+  - id: cancelProcessInstance
+    intent: Cancel a running process instance
+    question: How do I cancel a process instance that is still running?
+  - id: migrateProcessInstance
+    intent: Migrate a process instance to a new version
+    question: How do I migrate a running process instance to a different process definition version?
+  phrasing_ops: 3
   slug: zeebe-process-instances-api
 - baseURL: https://{region}.zeebe.camunda.io:443/{clusterId}/v2
   baseurl_source: declared
   description: The Resources API from Zeebe — 1 operation(s) for resources.
   name: Zeebe Resources API
+  phrasing_intents:
+  - id: deleteResource
+    intent: Delete a deployed process or decision
+    question: How do I remove a process definition I deployed by mistake?
+  phrasing_ops: 1
   slug: zeebe-resources-api
 - baseURL: https://{region}.zeebe.camunda.io:443/{clusterId}/v2
   baseurl_source: declared
   description: The Signals API from Zeebe — 1 operation(s) for signals.
   name: Zeebe Signals API
+  phrasing_intents:
+  - id: broadcastSignal
+    intent: Broadcast a signal to all matching subscriptions
+    question: How do I broadcast a signal to every process instance waiting on a signal subscription?
+  phrasing_ops: 1
   slug: zeebe-signals-api
 - baseURL: https://{region}.zeebe.camunda.io:443/{clusterId}/v2
   baseurl_source: declared
   description: The User Tasks API from Zeebe — 2 operation(s) for user tasks.
   name: Zeebe User Tasks API
+  phrasing_intents:
+  - id: assignUserTask
+    intent: Assign a user task to a user
+    question: How do I assign a user task to a specific person?
+  - id: completeUserTask
+    intent: Complete a user task
+    question: How do I mark a user task as completed?
+  phrasing_ops: 2
   slug: zeebe-user-tasks-api
 artifact_total: 65
 collections:
@@ -176,7 +246,7 @@ common:
   url: finops/zeebe-finops.yml
 - group: other
   href: https://artifacts.apis.io/zeebe/capabilities/zeebe-capability-edges.yml
-  title: ''
+  title: Zeebe Business Capability Map
   type: CapabilityMap
   url: capabilities/zeebe-capability-edges.yml
 - group: build
@@ -209,65 +279,69 @@ common:
   type: Authentication
   url: authentication/zeebe-authentication.yml
 - group: company
-  title: ''
+  title: Zeebe Platform Page
   type: Website
   url: https://camunda.com/platform/zeebe/
 - group: docs
-  title: ''
+  title: Zeebe Documentation Overview
   type: Documentation
   url: https://docs.camunda.io/docs/components/zeebe/zeebe-overview/
 - group: docs
-  title: ''
+  title: Zeebe REST API Documentation
   type: Documentation
   url: https://docs.camunda.io/docs/apis-tools/zeebe-api-rest/zeebe-api-rest-overview/
 - group: start
-  title: ''
+  title: Getting Started with Camunda 8
   type: GettingStarted
   url: https://docs.camunda.io/docs/guides/
 - group: build
-  title: ''
+  title: Camunda GitHub Repository
   type: GitHub
   url: https://github.com/camunda/camunda
 - group: build
-  title: ''
+  title: Camunda GitHub Organization
   type: GitHubOrg
   url: https://github.com/camunda
 - group: build
-  title: ''
+  title: Camunda Community Hub
   type: GitHubOrg
   url: https://github.com/camunda-community-hub
 - group: commercial
-  title: ''
+  title: Camunda Pricing
   type: Pricing
   url: https://camunda.com/pricing/
 - group: company
-  title: ''
+  title: Camunda Blog
   type: Blog
   url: https://camunda.com/blog/
 - group: operate
-  title: ''
+  title: GitHub Issues
   type: Issues
   url: https://github.com/camunda/camunda/issues
 - group: build
-  title: ''
+  title: Spring Boot Starter
   type: SDKs
   url: https://github.com/camunda/camunda-bpm-spring-boot-starter
 - group: build
-  title: ''
+  title: C# Client
   type: SDKs
   url: https://github.com/camunda-community-hub/zeebe-client-csharp
 - group: build
-  title: ''
+  title: Micronaut Client
   type: SDKs
   url: https://github.com/camunda-community-hub/micronaut-zeebe-client
 - group: operate
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: https://github.com/camunda/camunda/releases
 - group: operate
-  title: ''
+  title: Camunda Forum
   type: Forums
   url: https://forum.camunda.io/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://camunda.com/partners/
 - group: other
   href: https://artifacts.apis.io/zeebe/compliance/zeebe-compliance.yml
   title: ''
@@ -381,12 +455,12 @@ overview: 'Zeebe publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Zeebe catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Zeebe''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, pricing, engineering blog, changelog, and 19 more developer resources.'
+  Zeebe''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, pricing, engineering blog, changelog, and 20 more developer resources.'
 plans:
 - name: Zeebe Plans Pricing
   plan_count: 3
   slug: zeebe-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Zeebe Rate Limits
@@ -416,14 +490,14 @@ rules:
   slug: zeebe-rules
 score:
   band: developing
-  composite: 53.9
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.13
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 29.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -433,15 +507,15 @@ score:
       weight: 0.1
     base: 52.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.94
+    uncapped: 54.22
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 76.2
     catalog_earned_first_party: 12.0
     catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 44.7
     contract_governance: 23.5
@@ -449,7 +523,7 @@ score:
     developer_ergonomics: 58.1
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 54.2
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     contracts:
@@ -462,9 +536,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-12-12'
+  score: 29.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -130,7 +134,7 @@ apis:
     question: Which restaurants are near a given latitude and longitude?
   phrasing_ops: 2
   slug: tripadvisor-location-search-api
-artifact_total: 55
+artifact_total: 63
 collections:
 - collection_type: open
   name: Tripadvisor Content Availability API
@@ -157,6 +161,56 @@ collections:
   name: Tripadvisor Content Availability Location Search API
   slug: open-tripadvisor-location-search-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/tripadvisor/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tripadvisor/rules/tripadvisor-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tripadvisor-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tripadvisor/rules/tripadvisor-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tripadvisor-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tripadvisor/data-model/tripadvisor-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tripadvisor-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tripadvisor/errors/tripadvisor-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tripadvisor-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tripadvisor/conformance/tripadvisor-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tripadvisor-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tripadvisor/overlays/tripadvisor-availability-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tripadvisor-availability-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/tripadvisor/hosts/tripadvisor-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tripadvisor-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tripadvisor/integrations/tripadvisor-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tripadvisor-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tripadvisor/vendors/tripadvisor-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tripadvisor-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/tripadvisor/plans/tripadvisor-plans-pricing.yml
   title: ''
@@ -174,7 +228,7 @@ common:
   url: finops/tripadvisor-finops.yml
 - group: other
   href: https://artifacts.apis.io/tripadvisor/capabilities/tripadvisor-capability-edges.yml
-  title: ''
+  title: Tripadvisor Business Capability Map
   type: CapabilityMap
   url: capabilities/tripadvisor-capability-edges.yml
 - group: agent
@@ -201,67 +255,75 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/tripadvisor
 - group: company
-  title: ''
+  title: Tripadvisor
   type: Website
   url: https://www.tripadvisor.com
 - group: start
-  title: ''
+  title: Tripadvisor Developer Portal
   type: DeveloperPortal
   url: https://developer-tripadvisor.com
 - group: docs
-  title: ''
+  title: Content API Reference
   type: Documentation
   url: https://tripadvisor-content-api.readme.io/reference/overview
 - group: start
-  title: ''
+  title: Register for Content API
   type: Signup
   url: https://developer-tripadvisor.com/content-api/
 - group: commercial
-  title: ''
+  title: Content API Terms of Use
   type: TermsOfService
   url: https://developer-tripadvisor.com/content-api/terms-of-use/
 - group: build
-  title: ''
+  title: Tripadvisor GitHub Organization
   type: GitHubOrganization
   url: https://github.com/tripadvisor
 - group: build
-  title: ''
+  title: Tripadvisor Developers GitHub
   type: GitHubOrganization
   url: https://github.com/tripadvisor-dev
 - group: design
   href: https://artifacts.apis.io/tripadvisor/json-ld/tripadvisor-context.jsonld
-  title: ''
+  title: Tripadvisor JSON-LD Context
   type: JSONLD
   url: json-ld/tripadvisor-context.jsonld
 - group: docs
   href: https://artifacts.apis.io/tripadvisor/json-schema/tripadvisor-location-schema.json
-  title: ''
+  title: Location JSON Schema
   type: JSONSchema
   url: json-schema/tripadvisor-location-schema.json
 - group: docs
   href: https://artifacts.apis.io/tripadvisor/json-schema/tripadvisor-review-schema.json
-  title: ''
+  title: Review JSON Schema
   type: JSONSchema
   url: json-schema/tripadvisor-review-schema.json
 - group: docs
   href: https://artifacts.apis.io/tripadvisor/json-schema/tripadvisor-hotel-availability-schema.json
-  title: ''
+  title: Hotel Availability JSON Schema
   type: JSONSchema
   url: json-schema/tripadvisor-hotel-availability-schema.json
 - group: design
   href: https://artifacts.apis.io/tripadvisor/rules/tripadvisor-rules.yml
-  title: ''
+  title: Tripadvisor Spectral Rules
   type: SpectralRules
   url: rules/tripadvisor-rules.yml
 - group: design
   href: https://artifacts.apis.io/tripadvisor/vocabulary/tripadvisor-vocabulary.yml
-  title: ''
+  title: Tripadvisor Vocabulary
   type: Vocabulary
   url: vocabulary/tripadvisor-vocabulary.yml
 - group: agent
   title: ''
   type: LlmsText
   url: https://tripadvisor-content-api.readme.io/llms.txt
+coverage:
+  checked: '2026-12-11'
+  detail: Developer portal pages require JavaScript rendering and no machine‑readable OpenAPI spec is available.
+  evidence:
+  - status: 200
+    url: https://developer-tripadvisor.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-03'
 description: Tripadvisor is the world's largest travel guidance platform, helping hundreds of millions of travelers each month find places to stay, things to do, and restaurants through reviews, photos, and tools. The platform maintains over 7.5 million locations and 1 billion reviews across 43 markets and 29 languages. Tripadvisor provides APIs for content integration, hotel connectivity, and restaurant reservations.
 examples:
@@ -305,12 +367,36 @@ integrations:
 - name: Viator
 - name: TheFork
 json_schemas:
+- name: AvailabilityRequest
+  property_count: 11
+  slug: tripadvisor-availability-request
+- name: AvailabilityResponse
+  property_count: 3
+  slug: tripadvisor-availability-response
+- name: ConfigResponse
+  property_count: 3
+  slug: tripadvisor-config-response
 - name: Tripadvisor Hotel Availability Response
   property_count: 3
   slug: tripadvisor-hotel-availability
+- name: HotelInventoryResponse
+  property_count: 3
+  slug: tripadvisor-hotel-inventory-response
+- name: LocationDetails
+  property_count: 27
+  slug: tripadvisor-location-details
+- name: LocationPhotosResponse
+  property_count: 1
+  slug: tripadvisor-location-photos-response
+- name: LocationReviewsResponse
+  property_count: 1
+  slug: tripadvisor-location-reviews-response
 - name: Tripadvisor Location
   property_count: 25
   slug: tripadvisor-location
+- name: LocationSearchResponse
+  property_count: 1
+  slug: tripadvisor-location-search-response
 - name: Tripadvisor Review
   property_count: 14
   slug: tripadvisor-review
@@ -334,12 +420,12 @@ overview: 'Tripadvisor publishes 2 API contracts, indexed on the [APIs.io](https
   The Tripadvisor catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tripadvisor''s developer surface includes authentication, engineering blog, documentation, signup flow, and 19 more developer resources.'
+  Tripadvisor''s developer surface includes authentication, engineering blog, documentation, signup flow, and 29 more developer resources.'
 plans:
 - name: Tripadvisor Plans Pricing
   plan_count: 2
   slug: tripadvisor-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Tripadvisor Rate Limits
@@ -369,15 +455,15 @@ rules:
     warn: 7
   slug: tripadvisor-rules
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 41.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -385,40 +471,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.64
+    base: 42.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.88
+    uncapped: 41.54
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 56.0
+    artifact_dirs: 33
+    catalog_earned: 65.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.0
+    catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 3.6
   facets:
     access_clarity: 23.4
-    contract_governance: 27.3
-    contract_quality: 61.2
-    developer_ergonomics: 32.6
+    contract_governance: 31.8
+    contract_quality: 67.9
+    developer_ergonomics: 38.8
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 38.0
+  previous_composite: 37.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

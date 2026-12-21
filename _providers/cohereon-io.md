@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -156,7 +160,7 @@ artifact_total: 32
 common:
 - group: other
   href: https://artifacts.apis.io/cohereon-io/capabilities/cohereon-io-capability-edges.yml
-  title: ''
+  title: Cohereon Business Capability Map
   type: CapabilityMap
   url: capabilities/cohereon-io-capability-edges.yml
 - group: agent
@@ -294,7 +298,7 @@ overview: 'Cohereon publishes 1 API contract, indexed on the [APIs.io](https://a
 
 
   Cohereon''s developer surface includes documentation and 20 more developer resources.'
-random_paper: 20
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -310,14 +314,14 @@ rules:
   slug: cohereon-io-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 31.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.6
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 19.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -325,9 +329,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.69
+    base: 31.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.22
+    uncapped: 31.61
   coverage:
     artifact_dirs: 19
     catalog_earned: 62.8
@@ -335,15 +339,15 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 68.9
+    contract_quality: 69.0
     developer_ergonomics: 11.0
     discoverability: 83.9
     operational_transparency: 9.5
-  previous_composite: 31.3
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -359,9 +363,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -370,7 +374,7 @@ security:
 - kind: domain-security
   name: Cohereon Domain Security
   slug: cohereon-io-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Cohereon Vulnerability Disclosure
   slug: cohereon-io-vulnerability-disclosure

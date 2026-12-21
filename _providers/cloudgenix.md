@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -27,29 +28,38 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for the CloudGenix AppFabric / Cloud Controller — manage sites, elements (ION devices), WAN networks, application policies, and telemetry. Token-authenticated via the X-Auth-Token header.
   name: CloudGenix Cloud Controller API
   slug: cloudgenix-cloud-controller-api
-artifact_total: 2
+artifact_total: 3
 common:
+- group: auth
+  href: https://artifacts.apis.io/cloudgenix/security/cloudgenix-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/cloudgenix-domain-security.yml
 - group: company
   title: ''
   type: Website
@@ -93,30 +103,30 @@ network: true
 overview: 'Cloudgenix is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, SD-WAN, Networking, Cloud, and Software Defined Networking.
 
 
-  Cloudgenix''s developer surface includes documentation, CLI, authentication, and 4 more developer resources.'
-random_paper: 10
+  Cloudgenix''s developer surface includes documentation, CLI, authentication, and 5 more developer resources.'
+random_paper: 34
 score:
   band: emerging
-  composite: 13.1
+  composite: 13.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.26
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 6.7
       weight: 0.15
     base: 14.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.05
+    uncapped: 13.17
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -124,22 +134,16 @@ score:
     developer_ergonomics: 36.0
     discoverability: 66.1
     operational_transparency: 4.8
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
-  previous_composite: 12.8
+  previous_composite: 13.1
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -151,6 +155,10 @@ security:
   name: Cloudgenix Authentication
   slug: cloudgenix-authentication
   summary_line: apiKey · 1 scheme
+- kind: domain-security
+  name: Cloudgenix Domain Security
+  slug: cloudgenix-domain-security
+  summary_line: TLSv1.2 · DMARC
 slug: cloudgenix
 tags:
 - Company

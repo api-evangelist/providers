@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: IBM
   type: ParentCompany
   url: https://apis.io/providers/ibm/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Coremetrics
 nav: Providers
 network: true
 overview: Coremetrics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Web Analytics, Digital Marketing, and Marketing Analytics.
-random_paper: 8
+random_paper: 24
 slug: coremetrics
 tags:
 - Company

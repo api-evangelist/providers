@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 185
   human_in_the_loop: 0
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 318
   slug: microsoft-planner-agentic-access
   summary_line: 318 operations · 185 acting
-api_count: 2
+api_count: 1
 apis:
 - description: Beta version of the Planner API in Microsoft Graph providing access to preview features including plannerRoster resources, business scenarios integration, and expanded container type support.
   name: Microsoft Graph Planner API (Beta)
@@ -68,21 +72,107 @@ apis:
   baseurl_source: declared
   description: The groups.plannerGroup API from Microsoft Planner — 22 operation(s) for groups.plannergroup.
   name: Microsoft Planner Groups.planner Group API
+  phrasing_intents:
+  - id: groups.GetPlanner
+    intent: Get the Planner for a group
+    question: Does Planner exist for a given group?
+  - id: groups.UpdatePlanner
+    intent: Update Planner on a group
+    question: Can I change the Planner navigation property of a group?
+  - id: groups.DeletePlanner
+    intent: Delete Planner from a group
+    question: Can I remove Planner from a group?
+  - id: groups.planner.ListPlans
+    intent: List Planner plans in a group
+    question: What Planner plans exist in a group?
+  - id: groups.planner.CreatePlans
+    intent: Create a Planner plan in a group
+    question: How do I create a new Planner plan for a group?
+  - id: groups.planner.GetPlans
+    intent: Get a Planner plan in a group
+    question: What are the details of one Planner plan in a group?
+  - id: groups.planner.UpdatePlans
+    intent: Update a Planner plan in a group
+    question: Can I rename a Planner plan in a group?
+  - id: groups.planner.DeletePlans
+    intent: Delete a Planner plan from a group
+    question: Can I delete a Planner plan from a group?
+  phrasing_ops: 54
   slug: microsoft-planner-groups-plannergroup-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.plannerUser API from Microsoft Planner — 29 operation(s) for me.planneruser.
   name: Microsoft Planner Me.planner User API
+  phrasing_intents:
+  - id: me.GetPlanner
+    intent: Get the Planner entry point for me
+    question: Is Planner set up for my user account?
+  - id: me.UpdatePlanner
+    intent: Update the Planner plan the current user is signed in as
+    question: Can the Planner signed-in user update their own default plan?
+  - id: me.DeletePlanner
+    intent: Delete my Planner entry point
+    question: How do I remove Planner from my user account?
+  - id: me.planner.ListPlans
+    intent: List Planner plans shared with me
+    question: Which Planner plans are shared with my user?
+  - id: me.planner.CreatePlans
+    intent: Create a Planner plan
+    question: How do I create a new Planner plan?
+  - id: me.planner.GetPlans
+    intent: Get a Planner plan
+    question: What are the details of one Planner plan?
+  - id: me.planner.UpdatePlans
+    intent: Update a Planner plan
+    question: Can I rename a Planner plan?
+  - id: me.planner.DeletePlans
+    intent: Delete a Planner plan
+    question: How do I delete a Planner plan?
+  phrasing_ops: 72
   slug: microsoft-planner-me-planneruser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The planner.planner API from Microsoft Planner — 1 operation(s) for planner.planner.
   name: Microsoft Planner Planner.planner API
+  phrasing_intents:
+  - id: planner.planner.GetPlanner
+    intent: Get the Planner service
+    question: Is Planner available in Microsoft Graph?
+  - id: planner.planner.UpdatePlanner
+    intent: Update the Planner root resource
+    question: How do I modify the root Planner resource through Microsoft Graph?
+  phrasing_ops: 2
   slug: microsoft-planner-planner-planner-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The planner.plannerBucket API from Microsoft Planner — 10 operation(s) for planner.plannerbucket.
   name: Microsoft Planner Planner.planner Bucket API
+  phrasing_intents:
+  - id: planner.ListBuckets
+    intent: List buckets in a plan
+    question: What buckets exist in my Planner plan?
+  - id: planner.CreateBuckets
+    intent: Create a bucket in a plan
+    question: How do I add a new bucket to a Planner plan?
+  - id: planner.GetBuckets
+    intent: Get a bucket
+    question: What are the properties of one Planner bucket?
+  - id: planner.UpdateBuckets
+    intent: Rename or reorder a bucket
+    question: How do I rename a Planner bucket?
+  - id: planner.DeleteBuckets
+    intent: Delete a bucket
+    question: How do I remove a bucket from a Planner plan?
+  - id: planner.buckets.ListTasks
+    intent: List tasks in a bucket
+    question: What tasks are in a particular Planner bucket?
+  - id: planner.buckets.CreateTasks
+    intent: Add a task to a bucket
+    question: How do I add a new task to a Planner bucket?
+  - id: planner.buckets.GetTasks
+    intent: Get a task in a bucket
+    question: What are the details of one task in a bucket?
+  phrasing_ops: 24
   slug: microsoft-planner-planner-plannerbucket-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -93,37 +183,64 @@ apis:
   baseurl_source: declared
   description: The planner.plannerTask API from Microsoft Planner — 7 operation(s) for planner.plannertask.
   name: Microsoft Planner Planner.planner Task API
+  phrasing_intents:
+  - id: planner.ListTasks
+    intent: List Planner tasks
+    question: What tasks are on my Planner plan?
+  - id: planner.CreateTasks
+    intent: Create a Planner task
+    question: How do I add a new task to a Planner plan?
+  - id: planner.GetTasks
+    intent: Get a Planner task
+    question: How do I see the details of one Planner task?
+  - id: planner.UpdateTasks
+    intent: Update a Planner task
+    question: How do I mark a Planner task as done?
+  - id: planner.DeleteTasks
+    intent: Delete a Planner task
+    question: How do I remove a task from a Planner plan?
+  - id: planner.tasks.GetAssignedToTaskBoardFormat
+    intent: Get a task's AssignedTo board format
+    question: How is a Planner task ordered on the AssignedTo board view?
+  - id: planner.tasks.UpdateAssignedToTaskBoardFormat
+    intent: Set a task's AssignedTo board order hints
+    question: How do I change the order of a task on the AssignedTo board?
+  - id: planner.tasks.DeleteAssignedToTaskBoardFormat
+    intent: Reset a task's AssignedTo board format
+    question: How do I clear the AssignedTo board order hints on a task?
+  phrasing_ops: 18
   slug: microsoft-planner-planner-plannertask-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.plannerUser API from Microsoft Planner — 29 operation(s) for users.planneruser.
   name: Microsoft Planner Users.planner User API
+  phrasing_intents:
+  - id: users.GetPlanner
+    intent: Get a user's Planner profile
+    question: Is Planner set up for a user?
+  - id: users.UpdatePlanner
+    intent: Update a user's Planner profile
+    question: Can I change the Planner profile for a user?
+  - id: users.DeletePlanner
+    intent: Delete a user's Planner profile
+    question: Can I remove Planner from a user?
+  - id: users.planner.ListPlans
+    intent: List a user's Planner plans
+    question: Which Planner plans exist for a user?
+  - id: users.planner.CreatePlans
+    intent: Create a Planner plan for a user
+    question: How do I create a Planner plan for a user?
+  - id: users.planner.GetPlans
+    intent: Get a user's Planner plan
+    question: What are the details of one Planner plan for a user?
+  - id: users.planner.UpdatePlans
+    intent: Update a planner plan
+    question: How do I change the owner of a Planner plan from the user endpoint?
+  - id: users.planner.DeletePlans
+    intent: Delete a user's Planner plan
+    question: Can I delete a Planner plan from a user?
+  phrasing_ops: 72
   slug: microsoft-planner-users-planneruser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing Planner buckets
-  name: Microsoft Planner Buckets API
-  slug: microsoft-planner-buckets-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing additional plan details
-  name: Microsoft Planner Plan Details API
-  slug: microsoft-planner-plan-details-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing Planner plans
-  name: Microsoft Planner Plans API
-  slug: microsoft-planner-plans-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing additional task details
-  name: Microsoft Planner Task Details API
-  slug: microsoft-planner-task-details-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing Planner tasks
-  name: Microsoft Planner Tasks API
-  slug: microsoft-planner-tasks-api
 arazzos:
 - description: Confirm a plan exists, create a new bucket in it, then add a task to that bucket.
   name: Microsoft Planner Add a Bucket and Task to an Existing Plan
@@ -149,7 +266,7 @@ arazzos:
 - description: Read a plan and its details for ETags, rename the plan, then set category label descriptions.
   name: Microsoft Planner Rename a Plan and Describe Its Categories
   slug: microsoft-planner-rename-plan-workflow
-artifact_total: 215
+artifact_total: 210
 collections:
 - collection_type: postman
   name: Microsoft Planner Microsoft Graph Planner API
@@ -299,7 +416,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/microsoft-planner/capabilities/microsoft-planner-capability-edges.yml
-  title: ''
+  title: Microsoft Planner Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-planner-capability-edges.yml
 - group: agent
@@ -333,42 +450,42 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-planner/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-planner/arazzo/microsoft-planner-add-bucket-task-to-plan-workflow.yml
-  title: ''
+  title: Microsoft Planner Add a Bucket and Task to an Existing Plan
   type: Arazzo
   url: arazzo/microsoft-planner-add-bucket-task-to-plan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-planner/arazzo/microsoft-planner-complete-my-first-task-workflow.yml
-  title: ''
+  title: Microsoft Planner Complete My First Assigned Task
   type: Arazzo
   url: arazzo/microsoft-planner-complete-my-first-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-planner/arazzo/microsoft-planner-complete-task-workflow.yml
-  title: ''
+  title: Microsoft Planner Mark a Task Complete
   type: Arazzo
   url: arazzo/microsoft-planner-complete-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-planner/arazzo/microsoft-planner-create-plan-bucket-task-workflow.yml
-  title: ''
+  title: Microsoft Planner Stand Up a Plan with a Bucket and First Task
   type: Arazzo
   url: arazzo/microsoft-planner-create-plan-bucket-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-planner/arazzo/microsoft-planner-create-task-with-details-workflow.yml
-  title: ''
+  title: Microsoft Planner Create a Task and Populate Its Details
   type: Arazzo
   url: arazzo/microsoft-planner-create-task-with-details-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-planner/arazzo/microsoft-planner-list-group-plan-tasks-workflow.yml
-  title: ''
+  title: Microsoft Planner Drill From Group to Plan to Tasks
   type: Arazzo
   url: arazzo/microsoft-planner-list-group-plan-tasks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-planner/arazzo/microsoft-planner-move-task-to-bucket-workflow.yml
-  title: ''
+  title: Microsoft Planner Move a Task Into a Different Bucket
   type: Arazzo
   url: arazzo/microsoft-planner-move-task-to-bucket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-planner/arazzo/microsoft-planner-rename-plan-workflow.yml
-  title: ''
+  title: Microsoft Planner Rename a Plan and Describe Its Categories
   type: Arazzo
   url: arazzo/microsoft-planner-rename-plan-workflow.yml
 - group: start
@@ -969,7 +1086,7 @@ modified: '2026-05-19'
 name: Microsoft Planner
 nav: Providers
 network: true
-overview: 'Microsoft Planner publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Groups.planner Group API, Me.planner User API, Planner.planner API, and 11 more. Tagged areas include Collaboration, Microsoft 365, Productivity, Project Management, and Task Management.
+overview: 'Microsoft Planner publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Groups.planner Group API, Me.planner User API, Planner.planner API, and 6 more. Tagged areas include Collaboration, Microsoft 365, Productivity, Project Management, and Task Management.
 
 
   The Microsoft Planner catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -980,7 +1097,7 @@ plans:
 - name: Microsoft Planner Plans Pricing
   plan_count: 4
   slug: microsoft-planner-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Microsoft Planner Rate Limits
@@ -1028,14 +1145,14 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.0
+  composite: 69.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1043,25 +1160,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.24
+    base: 65.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.04
+    uncapped: 69.31
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 48
     catalog_earned: 66.0
     catalog_earned_first_party: 8.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -0.7
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 65.9
+    contract_quality: 62.5
     developer_ergonomics: 82.0
     discoverability: 76.8
     operational_transparency: 66.7
-  previous_composite: 70.4
+  previous_composite: 70.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1069,7 +1186,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 12
+      total: 7
     mcp: derived
     skills: derived
   regulatory:
@@ -1077,9 +1194,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

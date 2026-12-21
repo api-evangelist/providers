@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -180,7 +184,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/highlight-io/capabilities/highlight-io-capability-edges.yml
-  title: ''
+  title: Highlight (highlight.io) Business Capability Map
   type: CapabilityMap
   url: capabilities/highlight-io-capability-edges.yml
 - group: company
@@ -203,52 +207,52 @@ common:
   url: https://www.postman.com/kinlaneapi/highlight-highlightio/overview
 - group: design
   href: https://artifacts.apis.io/highlight-io/arazzo/highlight-io-backend-error-report-workflow.yml
-  title: ''
+  title: Highlight Backend Error Report
   type: Arazzo
   url: arazzo/highlight-io-backend-error-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/highlight-io/arazzo/highlight-io-backend-session-payload-workflow.yml
-  title: ''
+  title: Highlight Backend Session Payload
   type: Arazzo
   url: arazzo/highlight-io-backend-session-payload-workflow.yml
 - group: design
   href: https://artifacts.apis.io/highlight-io/arazzo/highlight-io-browser-session-lifecycle-workflow.yml
-  title: ''
+  title: Highlight Browser Session Lifecycle
   type: Arazzo
   url: arazzo/highlight-io-browser-session-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/highlight-io/arazzo/highlight-io-correlated-backend-telemetry-export-workflow.yml
-  title: ''
+  title: Highlight Correlated Backend Telemetry Export
   type: Arazzo
   url: arazzo/highlight-io-correlated-backend-telemetry-export-workflow.yml
 - group: design
   href: https://artifacts.apis.io/highlight-io/arazzo/highlight-io-frontend-error-capture-workflow.yml
-  title: ''
+  title: Highlight Frontend Error Capture
   type: Arazzo
   url: arazzo/highlight-io-frontend-error-capture-workflow.yml
 - group: design
   href: https://artifacts.apis.io/highlight-io/arazzo/highlight-io-fullstack-error-correlation-workflow.yml
-  title: ''
+  title: Highlight Fullstack Error Correlation
   type: Arazzo
   url: arazzo/highlight-io-fullstack-error-correlation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/highlight-io/arazzo/highlight-io-fullstack-session-correlation-workflow.yml
-  title: ''
+  title: Highlight Fullstack Session Correlation
   type: Arazzo
   url: arazzo/highlight-io-fullstack-session-correlation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/highlight-io/arazzo/highlight-io-logs-and-metrics-batch-workflow.yml
-  title: ''
+  title: Highlight Logs and Metrics Batch
   type: Arazzo
   url: arazzo/highlight-io-logs-and-metrics-batch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/highlight-io/arazzo/highlight-io-session-feedback-capture-workflow.yml
-  title: ''
+  title: Highlight Session Feedback Capture
   type: Arazzo
   url: arazzo/highlight-io-session-feedback-capture-workflow.yml
 - group: design
   href: https://artifacts.apis.io/highlight-io/arazzo/highlight-io-session-track-event-workflow.yml
-  title: ''
+  title: Highlight Session Track Event
   type: Arazzo
   url: arazzo/highlight-io-session-track-event-workflow.yml
 - group: start
@@ -256,192 +260,192 @@ common:
   type: Portal
   url: https://www.highlight.io
 - group: docs
-  title: ''
+  title: Highlight Docs
   type: Documentation
   url: https://www.highlight.io/docs
 - group: start
-  title: ''
+  title: Welcome to Highlight
   type: GettingStarted
   url: https://www.highlight.io/docs/general/welcome
 - group: start
-  title: ''
+  title: Highlight App Sign-Up
   type: Signup
   url: https://app.highlight.io/sign_up
 - group: start
-  title: ''
+  title: Highlight App
   type: Portal
   url: https://app.highlight.io
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.highlight.io/pricing
 - group: other
-  title: ''
+  title: Customers
   type: CaseStudies
   url: https://www.highlight.io/customers
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.highlight.io/blog
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://www.highlight.io/changelog
 - group: operate
-  title: ''
+  title: Status Page
   type: StatusPage
   url: https://status.highlight.io
 - group: operate
-  title: ''
+  title: Community
   type: Forums
   url: https://www.highlight.io/community
 - group: operate
-  title: ''
+  title: Discord
   type: Forums
   url: https://discord.gg/yxaXEAqgwN
 - group: build
-  title: ''
+  title: Highlight GitHub Repository
   type: SourceCode
   url: https://github.com/highlight/highlight
 - group: build
-  title: ''
+  title: Highlight GitHub Organization
   type: GitHubOrganization
   url: https://github.com/highlight
 - group: docs
-  title: ''
+  title: Hosted vs Self-Hosted
   type: Documentation
   url: https://www.highlight.io/docs/general/company/open-source/hosted-vs-self-hosted
 - group: docs
-  title: ''
+  title: Self-Host (Hobby)
   type: Documentation
   url: https://www.highlight.io/docs/general/company/open-source/self-host-hobby
 - group: docs
-  title: ''
+  title: Self-Host (Enterprise)
   type: Documentation
   url: https://www.highlight.io/docs/general/company/open-source/self-host-enterprise
 - group: auth
-  title: ''
+  title: Compliance
   type: Compliance
   url: https://www.highlight.io/docs/general/company/security-and-privacy/compliance
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://www.highlight.io/docs/general/company/security-and-privacy/security
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.highlight.io/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.highlight.io/privacy
 - group: operate
-  title: ''
+  title: Roadmap
   type: RoadMap
   url: https://www.highlight.io/docs/general/company/general/roadmap
 - group: docs
-  title: ''
+  title: Contributing Guide
   type: Documentation
   url: https://www.highlight.io/docs/general/company/open-source/contributing
 - group: build
-  title: ''
+  title: highlight.run (Browser SDK)
   type: SDKs
   url: https://www.highlight.io/docs/sdk/highlightrun
 - group: build
-  title: ''
+  title: highlight.run on npm
   type: SDKs
   url: https://www.npmjs.com/package/highlight.run
 - group: build
-  title: ''
+  title: '@highlight-run/node'
   type: SDKs
   url: https://www.npmjs.com/package/@highlight-run/node
 - group: build
-  title: ''
+  title: '@highlight-run/next'
   type: SDKs
   url: https://www.npmjs.com/package/@highlight-run/next
 - group: build
-  title: ''
+  title: '@highlight-run/nest'
   type: SDKs
   url: https://www.npmjs.com/package/@highlight-run/nest
 - group: build
-  title: ''
+  title: '@highlight-run/react'
   type: SDKs
   url: https://www.npmjs.com/package/@highlight-run/react
 - group: build
-  title: ''
+  title: '@highlight-run/remix'
   type: SDKs
   url: https://www.npmjs.com/package/@highlight-run/remix
 - group: build
-  title: ''
+  title: '@highlight-run/sveltekit'
   type: SDKs
   url: https://www.npmjs.com/package/@highlight-run/sveltekit
 - group: build
-  title: ''
+  title: '@highlight-run/cloudflare'
   type: SDKs
   url: https://www.npmjs.com/package/@highlight-run/cloudflare
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/highlight/highlight/tree/main/sdk/highlight-go
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://pypi.org/project/highlight-io/
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://rubygems.org/gems/highlight_io
 - group: build
-  title: ''
+  title: Rust SDK
   type: SDKs
   url: https://github.com/highlight/highlight/tree/main/sdk/highlight-rust
 - group: build
-  title: ''
+  title: Elixir SDK
   type: SDKs
   url: https://github.com/highlight/highlight/tree/main/sdk/highlight-elixir
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/highlight/highlight/tree/main/sdk/highlight-java
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/highlight/highlight-php
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/highlight/highlight/tree/main/sdk/highlight-dotnet
 - group: build
-  title: ''
+  title: React Native SDK (beta)
   type: SDKs
   url: https://github.com/highlight/highlight/tree/main/sdk/highlight-react-native
 - group: build
-  title: ''
+  title: Electron SDK
   type: SDKs
   url: https://github.com/highlight/highlight/tree/main/sdk/highlight-electron
 - group: docs
   href: https://artifacts.apis.io/highlight-io/openapi/_original/highlight-otlp-traces-api-openapi.yml
-  title: ''
+  title: OTLP Traces OpenAPI
   type: OpenAPI
   url: openapi/_original/highlight-otlp-traces-api-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/highlight-io/openapi/_original/highlight-otlp-logs-api-openapi.yml
-  title: ''
+  title: OTLP Logs OpenAPI
   type: OpenAPI
   url: openapi/_original/highlight-otlp-logs-api-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/highlight-io/openapi/_original/highlight-otlp-metrics-api-openapi.yml
-  title: ''
+  title: OTLP Metrics OpenAPI
   type: OpenAPI
   url: openapi/_original/highlight-otlp-metrics-api-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/highlight-io/openapi/_original/highlight-session-ingestion-api-openapi.yml
-  title: ''
+  title: Session Ingestion OpenAPI
   type: OpenAPI
   url: openapi/_original/highlight-session-ingestion-api-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/highlight-io/openapi/_original/highlight-webhooks-api-openapi.yml
-  title: ''
+  title: Webhooks OpenAPI
   type: OpenAPI
   url: openapi/_original/highlight-webhooks-api-openapi.yml
 - group: commercial
@@ -552,7 +556,7 @@ plans:
 - name: Highlight (highlight.io) Plans Pricing
   plan_count: 6
   slug: highlight-io-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 7
   name: Highlight (highlight.io) Rate Limits
@@ -583,14 +587,14 @@ rules:
   slug: highlight-io-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -600,7 +604,7 @@ score:
       weight: 0.1
     base: 53.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.74
+    uncapped: 54.05
   coverage:
     artifact_dirs: 26
     catalog_earned: 67.0
@@ -608,7 +612,7 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.4
   facets:
     access_clarity: 55.3
     contract_governance: 27.3
@@ -616,7 +620,7 @@ score:
     developer_ergonomics: 45.3
     discoverability: 62.5
     operational_transparency: 59.5
-  previous_composite: 55.9
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     contracts:
@@ -629,9 +633,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

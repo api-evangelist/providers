@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -26,20 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-21'
+  score: 3.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: DKAN API for Opolskie Open Data.
@@ -47,6 +54,21 @@ apis:
   slug: catalog
 artifact_total: 6
 common:
+- group: auth
+  href: https://artifacts.apis.io/maps-opolskie-pl/security/maps-opolskie-pl-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/maps-opolskie-pl-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/maps-opolskie-pl/hosts/maps-opolskie-pl-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/maps-opolskie-pl-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/maps-opolskie-pl/vendors/maps-opolskie-pl-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/maps-opolskie-pl-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/maps-opolskie-pl/security/maps-opolskie-pl-vulnerability-disclosure.yml
   title: ''
@@ -66,16 +88,6 @@ common:
   type: Documentation
   url: https://dkan.readthedocs.io/en/latest/
 - group: commercial
-  href: https://artifacts.apis.io/maps-opolskie-pl/plans/maps-opolskie-pl-plans-pricing.yml
-  title: ''
-  type: Plans
-  url: plans/maps-opolskie-pl-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/maps-opolskie-pl/rate-limits/maps-opolskie-pl-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/maps-opolskie-pl-rate-limits.yml
-- group: commercial
   href: https://artifacts.apis.io/maps-opolskie-pl/finops/maps-opolskie-pl-finops.yml
   title: ''
   type: FinOps
@@ -85,8 +97,16 @@ common:
   title: ''
   type: Review
   url: review.yml
+coverage:
+  checked: '2026-12-19'
+  detail: Documentation is a web-based geoportal with no machine-readable OpenAPI or other contract discovered.
+  evidence:
+  - status: 302
+    url: https://maps.opolskie.pl/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-07'
-description: Opolskie Open Data is a regional government open-data portal for Poland running DKAN.
+description: Opolskie Open Data is a regional government open-data portal for the Opole Voivodeship in Poland. It provides public access to a wide range of geospatial and statistical datasets through a DKAN-based catalog. Users can explore maps, land parcel information, infrastructure data, and environmental resources via an interactive geoportal. The service supports open data standards such as DCAT and offers JSON APIs for developers to retrieve dataset metadata and content programmatically.
 finops:
 - has_sources: false
   method: generated
@@ -104,44 +124,44 @@ network: true
 overview: 'Opolskie Open Data is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, DKAN, Data Catalog, DCAT, and Government Data.
 
 
-  Opolskie Open Data''s developer surface includes documentation and 7 more developer resources.'
+  Opolskie Open Data''s developer surface includes documentation and 8 more developer resources.'
 plans:
 - name: Opolskie Open Data Plans Pricing
   plan_count: 0
   slug: maps-opolskie-pl-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Opolskie Open Data Rate Limits
   slug: maps-opolskie-pl-rate-limits
 score:
   band: minimal
-  composite: 8.6
+  composite: 9.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: 0.16
       facet: regulatory
       mean: 13.3
-      score: 11.8
+      score: 14.4
       weight: 0.15
-    base: 8.85
+    base: 9.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.62
+    uncapped: 9.87
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 32.0
+    artifact_dirs: 12
+    catalog_earned: 37.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 57.1
+    developer_ergonomics: 9.3
+    discoverability: 66.1
     operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -152,14 +172,16 @@ score:
     - cee
     - europe
   previous_composite: 8.6
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

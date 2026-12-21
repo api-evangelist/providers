@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 2
@@ -686,7 +690,7 @@ common:
   url: plans/amazon-guardduty-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-guardduty/capabilities/amazon-guardduty-capability-edges.yml
-  title: ''
+  title: Amazon GuardDuty Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-guardduty-capability-edges.yml
 - group: company
@@ -4678,7 +4682,7 @@ plans:
 - name: Amazon GuardDuty Plans Pricing
   plan_count: 13
   slug: amazon-guardduty-plans-pricing
-random_paper: 24
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: Amazon GuardDuty Rate Limits
@@ -4721,14 +4725,14 @@ rules:
   slug: amazon-guardduty-spectral-rules
 score:
   band: exemplar
-  composite: 76.9
+  composite: 77.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -4738,7 +4742,7 @@ score:
       weight: 0.1
     base: 74.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.88
+    uncapped: 77.09
   coverage:
     artifact_dirs: 47
     catalog_earned: 83.8
@@ -4759,7 +4763,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.7
+  previous_composite: 76.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4775,9 +4779,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

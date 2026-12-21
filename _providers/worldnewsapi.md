@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -118,7 +122,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/worldnewsapi/capabilities/worldnewsapi-capability-edges.yml
-  title: ''
+  title: World News API Business Capability Map
   type: CapabilityMap
   url: capabilities/worldnewsapi-capability-edges.yml
 - group: company
@@ -130,12 +134,12 @@ common:
   type: LlmsText
   url: https://worldnewsapi.com/llms.txt
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/ddsky/world-news-api-clients/blob/main/LICENSE
 - group: docs
   href: https://artifacts.apis.io/worldnewsapi/openapi/_original/worldnewsapi-openapi-original.json
-  title: ''
+  title: World News API OpenAPI 3.0.0 (provider-published, v2.2.0)
   type: OpenAPI
   url: openapi/_original/worldnewsapi-openapi-original.json
 - group: agent
@@ -165,7 +169,7 @@ common:
   url: packages/worldnewsapi-packages.yml
 - group: agent
   href: https://artifacts.apis.io/worldnewsapi/mcp/worldnewsapi-mcp.yml
-  title: ''
+  title: World News API MCP Server (local stdio)
   type: MCPServer
   url: mcp/worldnewsapi-mcp.yml
 - group: build
@@ -208,7 +212,7 @@ common:
   url: conventions/worldnewsapi-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/worldnewsapi/changelog/worldnewsapi-changelog.yml
-  title: ''
+  title: World News API Changelog (artifact)
   type: ChangeLog
   url: changelog/worldnewsapi-changelog.yml
 - group: design
@@ -223,37 +227,37 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/worldnewsapi/overlays/worldnewsapi-search-news-api-overlay.yaml
-  title: ''
+  title: API Evangelist overlay - Search News API
   type: Overlay
   url: overlays/worldnewsapi-search-news-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/worldnewsapi/overlays/worldnewsapi-top-news-api-overlay.yaml
-  title: ''
+  title: API Evangelist overlay - Top News API
   type: Overlay
   url: overlays/worldnewsapi-top-news-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/worldnewsapi/overlays/worldnewsapi-extract-news-api-overlay.yaml
-  title: ''
+  title: API Evangelist overlay - Extract News API
   type: Overlay
   url: overlays/worldnewsapi-extract-news-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/worldnewsapi/overlays/worldnewsapi-retrieve-news-api-overlay.yaml
-  title: ''
+  title: API Evangelist overlay - Retrieve News API
   type: Overlay
   url: overlays/worldnewsapi-retrieve-news-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/worldnewsapi/overlays/worldnewsapi-front-pages-api-overlay.yaml
-  title: ''
+  title: API Evangelist overlay - Front Pages API
   type: Overlay
   url: overlays/worldnewsapi-front-pages-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/worldnewsapi/overlays/worldnewsapi-news-sources-api-overlay.yaml
-  title: ''
+  title: API Evangelist overlay - News Sources API
   type: Overlay
   url: overlays/worldnewsapi-news-sources-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/worldnewsapi/overlays/worldnewsapi-geo-coordinates-api-overlay.yaml
-  title: ''
+  title: API Evangelist overlay - Geo Coordinates API
   type: Overlay
   url: overlays/worldnewsapi-geo-coordinates-api-overlay.yaml
 - group: build
@@ -285,15 +289,15 @@ common:
   type: GettingStarted
   url: https://worldnewsapi.com/docs/quick-start-tutorial/
 - group: start
-  title: ''
+  title: Newsroom - free browser-based API explorer
   type: Console
   url: https://worldnewsapi.com/newsroom/
 - group: build
-  title: ''
+  title: World News API public Postman collection
   type: Postman
   url: https://www.postman.com/spoonacular-api/workspace/world-news-api/collection/7431899-9288f331-3732-4328-baad-1d1e53001875
 - group: operate
-  title: ''
+  title: World News API Discord
   type: Support
   url: https://discord.gg/GrmNknKHYD
 - group: commercial
@@ -309,15 +313,15 @@ common:
   type: TermsOfService
   url: https://worldnewsapi.com/terms/
 - group: commercial
-  title: ''
+  title: Terms and Privacy Policy (single combined page)
   type: PrivacyPolicy
   url: https://worldnewsapi.com/terms/
 - group: build
-  title: ''
+  title: World News API client libraries (all languages)
   type: SourceCode
   url: https://github.com/ddsky/world-news-api-clients
 - group: build
-  title: ''
+  title: World News API MCP server
   type: SourceCode
   url: https://github.com/ddsky/world-news-api-mcp
 - group: commercial
@@ -395,7 +399,7 @@ plans:
 - name: World News API Price Estimates
   plan_count: 0
   slug: worldnewsapi-price-estimates
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 6
   name: World News API Rate Limits
@@ -415,18 +419,18 @@ rules:
   slug: worldnewsapi-rules
 score:
   band: strong
-  composite: 64.1
+  composite: 63.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.38
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 17.6
       weight: 0.15
     base: 63.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.07
+    uncapped: 63.92
   coverage:
     artifact_dirs: 37
     catalog_earned: 68.5
@@ -434,7 +438,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -442,7 +446,7 @@ score:
     developer_ergonomics: 76.2
     discoverability: 71.7
     operational_transparency: 73.8
-  previous_composite: 64.4
+  previous_composite: 64.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -458,9 +462,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

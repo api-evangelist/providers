@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-12-12'
+  score: 35.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -289,7 +293,7 @@ common:
   url: https://developer.allegion.com/en/getting-started.html
 - group: other
   href: https://artifacts.apis.io/allegion/capabilities/allegion-capability-edges.yml
-  title: ''
+  title: Allegion Business Capability Map
   type: CapabilityMap
   url: capabilities/allegion-capability-edges.yml
 - group: company
@@ -355,11 +359,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/Allegion
 - group: build
-  title: ''
+  title: Allegion BLE Mobile Access SDK (iOS, Android) - private GitHub
   type: SDKs
   url: https://developer.allegion.com/en/products/schlage-mobile-credentials/mobile-sdk.html
 - group: build
-  title: ''
+  title: Allegion Device Communication SDK (iOS, Android) - private GitHub
   type: SDKs
   url: https://developer.allegion.com/en/products/schlage-mobile-credentials/how-to-integrate-schlage-ble-mobile-credentials-with-an-access-control-system.html
 - group: company
@@ -375,23 +379,23 @@ common:
   type: About
   url: https://www.allegion.com/corp/en/about.html
 - group: other
-  title: ''
+  title: Schlage (residential)
   type: ConsumerBrand
   url: https://www.schlage.com
 - group: other
-  title: ''
+  title: Schlage Commercial
   type: ConsumerBrand
   url: https://commercial.schlage.com
 - group: other
-  title: ''
+  title: Von Duprin
   type: ConsumerBrand
   url: https://www.vonduprin.com
 - group: other
-  title: ''
+  title: LCN
   type: ConsumerBrand
   url: https://www.lcnclosers.com
 - group: other
-  title: ''
+  title: Yonomi
   type: ConsumerBrand
   url: https://www.yonomi.com
 - group: company
@@ -407,7 +411,7 @@ common:
   type: Investors
   url: https://investor.allegion.com
 - group: commercial
-  title: ''
+  title: Allegion Security Token Agreement (required for ENGAGE / Mobile Credentials access)
   type: TermsOfService
   url: https://developer.allegion.com/en/products/schlage-mobile-credentials/how-to-integrate-schlage-ble-mobile-credentials-with-an-access-control-system.html
 - group: other
@@ -603,14 +607,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.4
+  composite: 56.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.92
+      contribution: 4.07
       facet: regulatory
       mean: 15.1
-      score: 41.2
+      score: 42.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -620,7 +624,7 @@ score:
       weight: 0.1
     base: 53.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.41
+    uncapped: 56.56
   coverage:
     artifact_dirs: 37
     catalog_earned: 72.0
@@ -628,7 +632,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.2
   facets:
     access_clarity: 27.7
     contract_governance: 31.8
@@ -642,7 +646,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.4
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -658,9 +662,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

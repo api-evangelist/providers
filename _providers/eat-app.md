@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-12-12'
+  score: 49.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -208,7 +212,7 @@ common:
   url: https://restaurant.eatapp.co/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/eat-app/capabilities/eat-app-capability-edges.yml
-  title: ''
+  title: Eat App Business Capability Map
   type: CapabilityMap
   url: capabilities/eat-app-capability-edges.yml
 - group: agent
@@ -321,7 +325,7 @@ plans:
 - name: Eat App Plans Pricing
   plan_count: 5
   slug: eat-app-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Eat App Rate Limits
@@ -341,14 +345,14 @@ rules:
   slug: eat-app-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -356,9 +360,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.07
+    base: 48.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.62
+    uncapped: 49.11
   coverage:
     artifact_dirs: 31
     catalog_earned: 68.8
@@ -366,15 +370,15 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 17.3
+  delta: 0.5
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 70.1
+    contract_quality: 70.8
     developer_ergonomics: 44.8
     discoverability: 66.1
     operational_transparency: 7.1
-  previous_composite: 31.3
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -394,10 +398,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

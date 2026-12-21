@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app.usewarble.com
@@ -55,7 +59,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/usewarble/capabilities/usewarble-capability-edges.yml
-  title: ''
+  title: Warble Business Capability Map
   type: CapabilityMap
   url: capabilities/usewarble-capability-edges.yml
 - group: commercial
@@ -225,7 +229,7 @@ plans:
 - name: Warble Plans Pricing
   plan_count: 3
   slug: usewarble-plans-pricing
-random_paper: 18
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -245,14 +249,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     base: 34.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.16
+    uncapped: 35.17
   coverage:
     artifact_dirs: 25
     catalog_earned: 74.8
@@ -288,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

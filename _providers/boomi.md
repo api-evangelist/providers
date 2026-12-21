@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -398,11 +402,11 @@ common:
   url: finops/boomi-finops.yml
 - group: other
   href: https://artifacts.apis.io/boomi/capabilities/boomi-capability-edges.yml
-  title: ''
+  title: Boomi Business Capability Map
   type: CapabilityMap
   url: capabilities/boomi-capability-edges.yml
 - group: other
-  title: ''
+  title: APIIDA
   type: Subsidiary
   url: https://apiida.com/
 - group: start
@@ -426,298 +430,310 @@ common:
   url: authentication/boomi-authentication.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-audit-environment-deployments-workflow.yml
-  title: ''
+  title: Boomi Audit Environment Deployments
   type: Arazzo
   url: arazzo/boomi-audit-environment-deployments-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-create-and-verify-process-workflow.yml
-  title: ''
+  title: Boomi Create and Verify a Process
   type: Arazzo
   url: arazzo/boomi-create-and-verify-process-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-datahub-onboard-source-workflow.yml
-  title: ''
+  title: Boomi DataHub Onboard a Source
   type: Arazzo
   url: arazzo/boomi-datahub-onboard-source-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-datahub-provision-model-workflow.yml
-  title: ''
+  title: Boomi DataHub Provision a Model
   type: Arazzo
   url: arazzo/boomi-datahub-provision-model-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-datahub-publish-draft-model-workflow.yml
-  title: ''
+  title: Boomi DataHub Publish a Draft Model
   type: Arazzo
   url: arazzo/boomi-datahub-publish-draft-model-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-datahub-review-data-quality-workflow.yml
-  title: ''
+  title: Boomi DataHub Review Data Quality
   type: Arazzo
   url: arazzo/boomi-datahub-review-data-quality-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-decommission-process-workflow.yml
-  title: ''
+  title: Boomi Decommission a Process
   type: Arazzo
   url: arazzo/boomi-decommission-process-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-deploy-process-workflow.yml
-  title: ''
+  title: Boomi Deploy a Process
   type: Arazzo
   url: arazzo/boomi-deploy-process-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-execute-and-monitor-process-workflow.yml
-  title: ''
+  title: Boomi Execute and Monitor a Process
   type: Arazzo
   url: arazzo/boomi-execute-and-monitor-process-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-execute-process-and-publish-result-workflow.yml
-  title: ''
+  title: Boomi Execute a Process and Publish the Result
   type: Arazzo
   url: arazzo/boomi-execute-process-and-publish-result-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-package-and-inspect-component-workflow.yml
-  title: ''
+  title: Boomi Package and Inspect a Component
   type: Arazzo
   url: arazzo/boomi-package-and-inspect-component-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-provision-environment-with-atom-workflow.yml
-  title: ''
+  title: Boomi Provision Environment With Atom
   type: Arazzo
   url: arazzo/boomi-provision-environment-with-atom-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-redeploy-package-to-environment-workflow.yml
-  title: ''
+  title: Boomi Redeploy a Package to a New Environment
   type: Arazzo
   url: arazzo/boomi-redeploy-package-to-environment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/boomi/arazzo/boomi-schedule-process-workflow.yml
-  title: ''
+  title: Boomi Schedule a Process
   type: Arazzo
   url: arazzo/boomi-schedule-process-workflow.yml
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/boomi-inc/
 - group: build
-  title: ''
+  title: GitHub
   type: GitHub
   url: https://github.com/OfficialBoomi
 - group: company
-  title: ''
+  title: 'Boomi Integration Platform as a Service: Connect Everything'
   type: Website
   url: https://boomi.com/
 - group: commercial
-  title: ''
+  title: Boomi Enterprise Platform Pricing & Editions | Boomi
   type: Pricing
   url: https://boomi.com/pricing/
 - group: auth
-  title: ''
+  title: 'Security & Privacy Compliance: We Keep Customer Data Safe'
   type: Compliance
   url: https://boomi.com/compliance/
 - group: start
-  title: ''
+  title: Boomi Free Trial | Boomi
   type: Trial
   url: https://boomi.com/form/trial/
 - group: start
-  title: ''
+  title: Boomi Free Trial Sign Up
   type: SignUp
   url: https://boomi.com/form/trial/
 - group: start
-  title: ''
+  title: Custom Demo Request | Boomi
   type: RequestDemo
   url: https://boomi.com/custom-demo-request/
 - group: other
-  title: ''
+  title: Discover Business Outcomes, Accelerated
   type: Marketplace
   url: https://discover.boomi.com/
 - group: other
-  title: ''
+  title: Customer Stories | Boomi
   type: CaseStudies
   url: https://boomi.com/customers/
 - group: other
-  title: ''
+  title: Events & Webinars | Boomi
   type: Events
   url: https://boomi.com/company/events/?event_style=upcoming
 - group: learn
-  title: ''
+  title: Events & Webinars | Boomi
   type: Webinars
   url: https://boomi.com/company/events/?event_style=upcoming
 - group: company
-  title: ''
+  title: Boomi Blog
   type: Blog
   url: https://boomi.com/blog/
 - group: other
-  title: ''
+  title: Boomi Resource Center
   type: eBooks
   url: https://boomi.com/resources/?content_type=ebook
 - group: learn
-  title: ''
+  title: Training & Certification for Boomis iPaaS Platform
   type: Training
   url: https://boomi.com/services/training/
 - group: docs
-  title: ''
+  title: Boomi Documentation
   type: Documentation
   url: https://help.boomi.com/
 - group: operate
-  title: ''
+  title: Support Center - Boomi Community
   type: Support
   url: https://community.boomi.com/s/support
 - group: other
-  title: ''
+  title: Product Updates | Boomi
   type: ' WhatsNew'
   url: https://boomi.com/product-updates/
 - group: company
-  title: ''
+  title: Boomi Partner Ecosystem Leading System Integrators & Innovators
   type: Partners
   url: https://boomi.com/partners/
 - group: commercial
-  title: ''
+  title: Privacy Policy | Boomi
   type: PrivacyPolicy
   url: https://boomi.com/privacy/
 - group: commercial
-  title: ''
+  title: Service Description - Legal | Boomi
   type: TermsOfService
   url: https://boomi.com/legal/service/
 - group: auth
-  title: ''
+  title: 'Security & Privacy Compliance: We Keep Customer Data Safe'
   type: Trust
   url: https://boomi.com/compliance/
 - group: start
-  title: ''
+  title: Boomi Developer Documentation
   type: DeveloperPortal
   url: https://developer.boomi.com/
 - group: operate
-  title: ''
+  title: Boomi User Community
   type: Community
   url: https://community.boomi.com/s/
 - group: operate
-  title: ''
+  title: Boomi Community Forums
   type: Forums
   url: https://community.boomi.com/s/forums
 - group: operate
-  title: ''
+  title: Boomi Status
   type: StatusPage
   url: https://status.boomi.com/
 - group: operate
-  title: ''
+  title: Release Notes | Boomi Documentation
   type: ReleaseNotes
   url: https://help.boomi.com/docs/category/release-notes
 - group: company
-  title: ''
+  title: About Boomi
   type: About
   url: https://boomi.com/company/
 - group: operate
-  title: ''
+  title: Contact Boomi
   type: Contact
   url: https://boomi.com/company/contact/
 - group: other
-  title: ''
+  title: Boomi on X
   type: X
   url: https://twitter.com/boomi
 - group: start
-  title: ''
+  title: Boomi Enterprise Platform Sign In
   type: Login
   url: https://platform.boomi.com/
+- group: build
+  title: Boomi Application Connectors
+  type: Integrations
+  url: https://boomi.com/connectors/
 - group: other
-  title: ''
+  title: Boomi Data Hub | Enterprise Data Management
   type: DataHub
   url: https://boomi.com/platform/master-data-hub/
 - group: other
-  title: ''
+  title: API Products | Boomi
   type: Products
   url: https://boomi.com/platform/api-products/
 - group: build
-  title: ''
+  title: Boomi Postman Workspace
   type: PostmanWorkspace
   url: https://www.postman.com/boomi-lp/boomi/overview
 - group: company
-  title: ''
+  title: Careers | Boomi
   type: Careers
   url: https://boomi.com/company/careers/
 - group: auth
-  title: ''
+  title: Authentication in API Management | Boomi
   type: Authentication
   url: https://help.boomi.com/docs/Atomsphere/API%20Management/Topics/c-api-Authentication_3baf0ddd-3532-403f-b66b-4800c1e19098
 - group: other
-  title: ''
+  title: Boomi Agentstudio | AI Agent Management
   type: Agentstudio
   url: https://boomi.com/platform/agentstudio/
 - group: docs
-  title: ''
+  title: Model Context Protocol | Boomi
   type: Documentation
   url: https://boomi.com/model-context-protocol/
 - group: docs
-  title: ''
+  title: Boomi Enterprise Platform APIs | Boomi Documentation
   type: APIReference
   url: https://help.boomi.com/docs/Atomsphere/Integration/int-Boomi_Platform_APIs
+- group: build
+  title: Enterprise Integration Platform | Boomi
+  type: Integrations
+  url: https://boomi.com/platform/integration/
 - group: other
-  title: ''
+  title: Agent Management | Boomi
   type: AgentManagement
   url: https://boomi.com/platform/ai/
 - group: other
-  title: ''
+  title: Platform Agents | Boomi
   type: PlatformAgents
   url: https://boomi.com/platform/ai-agents/
 - group: other
-  title: ''
+  title: Agent Connectivity | Boomi
   type: AgentConnectivity
   url: https://boomi.com/agent-connectivity/
 - group: other
-  title: ''
+  title: Responsible AI | Boomi
   type: ResponsibleAI
   url: https://boomi.com/responsible-ai/
 - group: other
-  title: ''
+  title: Boomi Flow | Process Automation
   type: Flow
   url: https://boomi.com/platform/flow/
 - group: other
-  title: ''
+  title: Event Streams | Boomi
   type: EventStreams
   url: https://boomi.com/platform/event-streams/
 - group: other
-  title: ''
+  title: B2B/EDI Management | Boomi
   type: B2BManagement
   url: https://boomi.com/platform/b2b-management/
 - group: other
-  title: ''
+  title: Task Automation | Boomi
   type: TaskAutomation
   url: https://boomi.com/platform/task-automation/
 - group: other
-  title: ''
+  title: Managed File Transfer | Boomi
   type: ManagedFileTransfer
   url: https://boomi.com/platform/managed-file-transfer/
 - group: other
-  title: ''
+  title: API Management | Boomi
   type: APIManagement
   url: https://boomi.com/platform/api-management/
 - group: other
-  title: ''
+  title: API Governance | Boomi
   type: APIGovernance
   url: https://boomi.com/platform/api-governance/
 - group: auth
-  title: ''
+  title: API Security | Boomi
   type: Security
   url: https://boomi.com/platform/api-security/
 - group: other
-  title: ''
+  title: Data Management | Boomi
   type: DataManagement
   url: https://boomi.com/platform/data-management/
 - group: other
-  title: ''
+  title: Data Hub | Boomi
   type: DataHub
   url: https://boomi.com/platform/datahub/
 - group: build
-  title: ''
+  title: Data Integration | Boomi
   type: DataIntegration
   url: https://boomi.com/platform/boomi-data-integration/
 - group: other
-  title: ''
+  title: Meta Hub | Boomi
   type: MetaHub
   url: https://boomi.com/platform/metahub/
 - group: other
-  title: ''
+  title: Boomi Embedded | OEM Integration Platform
   type: BoomiEmbedded
   url: https://boomi.com/platform/embedded/
+- group: other
+  title: Boomi Solutions
+  type: Solutions
+  url: https://boomi.com/solutions/
 - group: design
   href: https://artifacts.apis.io/boomi/json-ld/boomi-context.jsonld
   title: ''
@@ -758,71 +774,71 @@ common:
   type: Eligibility
   url: eligibility/boomi-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/agent-trust-scorecard
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/bc-agentstudio
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/boomi-agentstudio
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/boomi-integration
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/bc-integration
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/bc-marketplace
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/boomi-marketplace
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/bc-apim
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/boomi-datahub
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/bc-datahub
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/boomi-cloud-api-management
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/boomi-api-control-plane
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/boomi-api-gateway
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/boomi-connectordev
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/bc-connectordev
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/boomi-bdi
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialboomi/bc-bdi
 created: '2025-01-08'
@@ -1305,7 +1321,7 @@ overview: 'Boomi publishes 3 API contracts, indexed on the [APIs.io](https://api
   The Boomi catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Boomi''s developer surface includes getting-started guide, authentication, GitHub presence, pricing, signup flow, engineering blog, training material, and 97 more developer resources.'
+  Boomi''s developer surface includes getting-started guide, authentication, GitHub presence, pricing, signup flow, engineering blog, training material, and 100 more developer resources.'
 plans:
 - name: Boomi Plans Pricing
   plan_count: 9
@@ -1313,7 +1329,7 @@ plans:
 - name: Boomi Price Estimates
   plan_count: 0
   slug: boomi-price-estimates
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 6
   name: Boomi Rate Limits
@@ -1356,14 +1372,14 @@ rules:
   slug: boomi-rules
 score:
   band: exemplar
-  composite: 69.1
+  composite: 69.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.4
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 31.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1373,7 +1389,7 @@ score:
       weight: 0.1
     base: 67.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.08
+    uncapped: 69.34
   coverage:
     artifact_dirs: 48
     catalog_earned: 70.9
@@ -1381,7 +1397,7 @@ score:
     catalog_gap: 44.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
@@ -1394,7 +1410,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.0
+  previous_composite: 69.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1410,9 +1426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

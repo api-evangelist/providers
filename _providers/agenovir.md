@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Vir Biotechnology
   type: ParentCompany
   url: https://apis.io/providers/vir-biotechnology/
 created: '2026-07-17'

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 17
 common:
@@ -183,22 +187,6 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/abridge-privacy-policy.yml
-coverage:
-  checked: '2026-08-15'
-  detail: Abridge ships ambient clinical documentation as an in-EHR end-user product — abridge.com has no developer, API or docs section at all (every /api, /developers and /openapi.json path returns the Webflow 404 page, and the 544-URL sitemap contains none), no api./developer./docs host serves a spec (docs.abridge.com is only a Google Workspace redirect for staff), and the only /.well-known/ 200s on Abridge hosts belong to its vendors Atlassian and SafeBase, not to Abridge; third-party integration is brokered by Epic's Partners and Pals program instead.
-  evidence:
-  - status: 404
-    url: https://www.abridge.com/developers
-  - status: 404
-    url: https://www.abridge.com/openapi.json
-  - status: 404
-    url: https://www.abridge.com/.well-known/agent-card.json
-  - status: 302
-    url: http://docs.abridge.com/
-  - status: 401
-    url: https://hub.abridge.com/
-  reason: no-developer-program
-  state: none
 created: '2026-05-23'
 description: Abridge provides enterprise-grade generative AI for clinical conversations, transforming patient-clinician interactions into contextually aware, clinically useful, and billable AI-generated notes. Its Contextual Reasoning Engine powers ambient documentation embedded directly in the Epic EHR (Abridge Inside), with deployments across more than 100 health systems including Mayo Clinic, UPMC, Kaiser Permanente, Johns Hopkins, and Duke Health. Abridge reaches third-party developers and EHR partners through Epic's Partners and Pals program rather than a public, self-service developer API.
 features:
@@ -233,33 +221,33 @@ plans:
 - name: Abridge Plans Pricing
   plan_count: 0
   slug: abridge-plans-pricing
-random_paper: 18
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Abridge Rate Limits
   slug: abridge-rate-limits
 score:
   band: emerging
-  composite: 23.1
+  composite: 23.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.16
+      contribution: 0.6
       facet: regulatory
       mean: 12.1
-      score: 13.2
+      score: 16.1
       weight: 0.15
     base: 22.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.13
+    uncapped: 23.57
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.1
+  delta: 0.5
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
@@ -267,18 +255,25 @@ score:
     developer_ergonomics: 18.6
     discoverability: 50.0
     operational_transparency: 40.5
-  previous_composite: 18.0
+  previous_composite: 23.1
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: ccpa
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

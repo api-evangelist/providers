@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -67,6 +71,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.exide.com/privacy-policy
+coverage:
+  checked: '2026-12-19'
+  detail: Exide Technologies provides no public developer APIs or documentation.
+  evidence:
+  - status: 200
+    url: https://www.exide.com
+  reason: no-developer-program
+  state: none
 created: '2026-03-24'
 description: Exide Technologies is a global producer and recycler of lead-acid batteries used in transportation and industrial applications, serving automotive, motive power, network power, and other markets. Headquartered in Milton, Georgia, the company operates manufacturing and recycling facilities worldwide. No public developer APIs have been identified; ordering and product data are provided through B2B portals and distributor channels.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/exide-technologies.png
@@ -92,7 +104,7 @@ press:
 - date: ''
   title: Exide Technologies to present energy storage solutions for ...
   url: https://www.exidegroup.com/eu/en/news/exide-technologies-present-energy-storage-solutions-data-center-applications-data-centre-world
-random_paper: 8
+random_paper: 16
 score:
   band: minimal
   composite: 2.6
@@ -130,8 +142,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -121,6 +125,25 @@ common:
   title: ''
   type: DataLicense
   url: data-license/getaleph-data-license.yml
+coverage:
+  detail: Documentation is public but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec was found despite probing all common spec URLs.
+  evidence:
+  - status: 404
+    url: https://api.getaleph.com/openapi.json
+  - status: 404
+    url: https://api.getaleph.com/openapi.yaml
+  - status: 404
+    url: https://api.getaleph.com/swagger.json
+  - status: 404
+    url: https://api.getaleph.com/v1/openapi.json
+  - status: 404
+    url: https://api.getaleph.com/api-docs
+  - status: 404
+    url: https://api.getaleph.com/docs
+  - status: 404
+    url: https://api.getaleph.com/redoc
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Aleph (Getaleph) is an AI-native financial planning and analysis (FP&A) platform that automates finance busywork so teams can focus on strategic work. It consolidates data from 150+ ERP, CRM, and HRIS integrations using no-code tools, syncs live data into Excel and Google Sheets, and builds interactive dashboards for stakeholders. The Aleph Agent delivers instant, auditable answers in Slack, Teams, or Aleph, and the hosted Aleph Agent MCP server plugs governed financial data directly into Claude, ChatGPT, Cursor, and other MCP-compatible AI tools without CSV exports. Aleph is SOC 1 & 2 Type II certified and is backed by Khosla Ventures.
 image: https://cdn.prod.website-files.com/6778d1207e03199a243dafef/67a195074ba210ec502ca6d5_aleph-sg.png
@@ -140,18 +163,18 @@ overview: 'Getaleph is profiled on the [APIs.io](https://apis.io/) network. Tagg
 random_paper: 2
 score:
   band: emerging
-  composite: 18.8
+  composite: 19.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.19
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 16.4
+      score: 18.6
       weight: 0.15
     base: 18.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.84
+    uncapped: 19.17
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -159,7 +182,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
@@ -167,7 +190,7 @@ score:
     developer_ergonomics: 7.0
     discoverability: 55.0
     operational_transparency: 4.8
-  previous_composite: 18.9
+  previous_composite: 18.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -176,9 +199,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

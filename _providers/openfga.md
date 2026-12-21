@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -113,7 +117,7 @@ common:
   url: finops/openfga-finops.yml
 - group: other
   href: https://artifacts.apis.io/openfga/capabilities/openfga-capability-edges.yml
-  title: ''
+  title: OpenFGA Business Capability Map
   type: CapabilityMap
   url: capabilities/openfga-capability-edges.yml
 - group: company
@@ -131,11 +135,11 @@ common:
   type: DomainSecurity
   url: security/openfga-domain-security.yml
 - group: docs
-  title: ''
+  title: OpenFGA Documentation
   type: Documentation
   url: https://openfga.dev/docs/
 - group: build
-  title: ''
+  title: OpenFGA GitHub
   type: GitHubOrg
   url: https://github.com/openfga
 - group: agent
@@ -147,7 +151,7 @@ common:
   type: Blog
   url: https://openfga.dev/blog/rss.xml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openfga/agent-skills
 created: '2026-03-16'
@@ -181,7 +185,7 @@ plans:
 - name: OpenFGA Plans Pricing
   plan_count: 3
   slug: openfga-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: OpenFGA Rate Limits
@@ -201,14 +205,14 @@ rules:
   slug: openfga-rules
 score:
   band: emerging
-  composite: 25.8
+  composite: 26.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -218,7 +222,7 @@ score:
       weight: 0.1
     base: 26.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.78
+    uncapped: 26.11
   coverage:
     artifact_dirs: 18
     catalog_earned: 42.5
@@ -226,7 +230,7 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.3
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
@@ -234,7 +238,7 @@ score:
     developer_ergonomics: 17.9
     discoverability: 66.7
     operational_transparency: 11.9
-  previous_composite: 24.6
+  previous_composite: 25.8
   provenance:
     agentic_access: derived
     contracts:
@@ -248,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

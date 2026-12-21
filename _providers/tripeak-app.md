@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-12-12'
+  score: 35.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Upload API allows sending a FIT file via HTTPS to add workouts to an athlete’s plan.
@@ -57,7 +61,7 @@ artifact_total: 5
 common:
 - group: other
   href: https://artifacts.apis.io/tripeak-app/capabilities/tripeak-app-capability-edges.yml
-  title: ''
+  title: TriPeak Business Capability Map
   type: CapabilityMap
   url: capabilities/tripeak-app-capability-edges.yml
 - group: design
@@ -148,7 +152,7 @@ overview: 'TriPeak is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
 
   TriPeak''s developer surface includes pricing and 15 more developer resources.'
-random_paper: 26
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -164,18 +168,18 @@ rules:
   slug: tripeak-app-rules
 score:
   band: emerging
-  composite: 19.5
+  composite: 19.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.79
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.4
       weight: 0.15
     base: 18.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.5
+    uncapped: 19.77
   coverage:
     artifact_dirs: 14
     catalog_earned: 32.8
@@ -183,7 +187,7 @@ score:
     catalog_gap: 82.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
@@ -205,9 +209,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -217,7 +221,7 @@ security:
 - kind: domain-security
   name: TriPeak Domain Security
   slug: tripeak-app-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 slug: tripeak-app
 tags:
 - Company

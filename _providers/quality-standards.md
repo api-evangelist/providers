@@ -4,6 +4,6 @@ layout: provider
 name: quality-standards
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 26
 slug: quality-standards
 ---

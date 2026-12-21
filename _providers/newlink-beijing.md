@@ -1,0 +1,149 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/newlink-beijing/hosts/newlink-beijing-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/newlink-beijing-hosts.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://newlink.com/about/news/video.html
+- group: auth
+  href: https://artifacts.apis.io/newlink-beijing/security/newlink-beijing-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/newlink-beijing-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://newlink.com
+coverage:
+  checked: '2026-12-14'
+  detail: The provider's main site renders a JavaScript shell with no machine‑readable API documentation.
+  evidence:
+  - status: 200
+    url: https://newlink.com
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-12-14'
+description: Newlink Beijing, operating under the brand NewLink, is a Chinese energy‑technology company focused on digital transformation of the transportation energy network. It offers a cloud platform and services for fuel stations, charging stations, logistics fleets, and energy retail, providing solutions such as traffic flow upgrades, digital marketing, financing, and integrated energy management. The company positions itself as an enterprise‑grade digital energy service provider, aiming to improve stability and efficiency of global energy logistics.
+layout: provider
+modified: '2026-12-14'
+name: Newlink Beijing
+nav: Providers
+network: true
+overview: Newlink Beijing is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Technology, Digital Platform, and Logistics.
+random_paper: 13
+score:
+  band: minimal
+  composite: 3.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.63
+      facet: regulatory
+      mean: 13.2
+      score: 2.3
+      weight: 0.15
+    base: 4.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.01
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 25.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 90.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 46.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 2.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Newlink Beijing Domain Security
+  slug: newlink-beijing-domain-security
+  summary_line: TLSv1.2 · DNSSEC
+slug: newlink-beijing
+tags:
+- Company
+- Energy
+- Technology
+- Digital Platform
+- Logistics
+website: https://newlink.com
+---

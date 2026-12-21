@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -59,16 +63,46 @@ apis:
   baseurl_source: declared
   description: The Operations API from Google Cloud Video Intelligence — 1 operation(s) for operations.
   name: Google Cloud Video Intelligence Operations API
+  phrasing_intents:
+  - id: videointelligence.operations.projects.locations.operations.cancel
+    intent: Cancel a long-running operation
+    question: How do I cancel a video intelligence operation that's still running?
+  - id: videointelligence.operations.projects.locations.operations.get
+    intent: Get a long-running operation's status
+    question: Has my video intelligence operation finished yet?
+  - id: videointelligence.operations.projects.locations.operations.delete
+    intent: Delete a long-running operation
+    question: How do I remove a finished long-running operation from the server?
+  phrasing_ops: 3
   slug: google-cloud-video-intelligence-operations-api
 - baseURL: https://videointelligence.googleapis.com
   baseurl_source: declared
   description: The Cloud Video Intelligence Projects API from Google Cloud Video Intelligence — 3 operation(s) for cloud video intelligence projects.
   name: Google Cloud Video Intelligence Cloud Video Intelligence Projects API
+  phrasing_intents:
+  - id: videointelligence.projects.locations.operations.delete
+    intent: Delete a long-running operation
+    question: Can I remove a finished video intelligence operation from the list?
+  - id: videointelligence.projects.locations.operations.get
+    intent: Get a long-running operation
+    question: How do I check the status of a long-running video intelligence operation?
+  - id: videointelligence.projects.locations.operations.cancel
+    intent: Cancel a long-running operation
+    question: How do I cancel a video intelligence job that is still running?
+  - id: videointelligence.projects.locations.operations.list
+    intent: List long-running operations
+    question: Which video intelligence operations are running or finished in my project?
+  phrasing_ops: 4
   slug: google-cloud-video-intelligence-projects-api
 - baseURL: https://videointelligence.googleapis.com
   baseurl_source: declared
   description: The Cloud Video Intelligence Videos API from Google Cloud Video Intelligence — 1 operation(s) for cloud video intelligence videos.
   name: Google Cloud Video Intelligence Cloud Video Intelligence Videos API
+  phrasing_intents:
+  - id: videointelligence.videos.annotate
+    intent: Annotate a video with labels and other features
+    question: How do I label objects and people in a video with Cloud Video Intelligence?
+  phrasing_ops: 1
   slug: google-cloud-video-intelligence-videos-api
 artifact_total: 26
 collections:
@@ -196,7 +230,7 @@ common:
   url: authentication/google-cloud-video-intelligence-authentication.yml
 - group: other
   href: https://artifacts.apis.io/google-cloud-video-intelligence/capabilities/google-cloud-video-intelligence-capability-edges.yml
-  title: ''
+  title: Google Cloud Video Intelligence Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-video-intelligence-capability-edges.yml
 - group: commercial
@@ -282,6 +316,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: company
   title: ''
   type: Blog
@@ -356,12 +394,12 @@ overview: 'Google Cloud Video Intelligence is listed with 3 APIs on the [APIs.io
   The Google Cloud Video Intelligence catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Cloud Video Intelligence''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 40 more developer resources.'
+  Google Cloud Video Intelligence''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 41 more developer resources.'
 plans:
 - name: Google Cloud Video Intelligence Plans Pricing
   plan_count: 14
   slug: google-cloud-video-intelligence-plans-pricing
-random_paper: 1
+random_paper: 29
 rate_limits:
 - limit_count: 3
   name: Google Cloud Video Intelligence Rate Limits
@@ -397,14 +435,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 73.5
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.49
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -414,15 +452,15 @@ score:
       weight: 0.1
     base: 70.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.5
+    uncapped: 73.67
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
@@ -430,7 +468,7 @@ score:
     developer_ergonomics: 64.0
     discoverability: 89.3
     operational_transparency: 78.6
-  previous_composite: 73.1
+  previous_composite: 73.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -445,9 +483,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

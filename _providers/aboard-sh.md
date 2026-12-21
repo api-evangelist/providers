@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: REST API for Aboard platform as described in the documentation.
@@ -58,7 +62,7 @@ artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/aboard-sh/capabilities/aboard-sh-capability-edges.yml
-  title: ''
+  title: Aboard Business Capability Map
   type: CapabilityMap
   url: capabilities/aboard-sh-capability-edges.yml
 - group: operate
@@ -239,7 +243,7 @@ plans:
 - name: Aboard Plans Pricing
   plan_count: 0
   slug: aboard-sh-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 9
   name: Aboard Rate Limits
@@ -264,18 +268,18 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 40.2
+  composite: 40.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.8
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 27.1
       weight: 0.15
     base: 38.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.18
+    uncapped: 40.29
   coverage:
     artifact_dirs: 34
     catalog_earned: 69.8
@@ -283,7 +287,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 35.6
@@ -297,7 +301,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.4
+  previous_composite: 40.2
   provenance:
     conformance: first-party
     contracts:
@@ -312,9 +316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -329,7 +333,7 @@ security:
 - kind: domain-security
   name: Aboard Domain Security
   slug: aboard-sh-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: aboard-sh-skill

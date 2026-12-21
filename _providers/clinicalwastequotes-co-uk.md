@@ -39,7 +39,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/clinicalwastequotes-co-uk/capabilities/clinicalwastequotes-co-uk-capability-edges.yml
-  title: ''
+  title: Clinical Waste Quotes Business Capability Map
   type: CapabilityMap
   url: capabilities/clinicalwastequotes-co-uk-capability-edges.yml
 - group: agent
@@ -209,7 +209,7 @@ plans:
 - name: Clinical Waste Quotes Plans Pricing
   plan_count: 2
   slug: clinicalwastequotes-co-uk-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Clinical Waste Quotes Rate Limits

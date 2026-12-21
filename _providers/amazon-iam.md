@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-12-12'
+  score: 33.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 118
   human_in_the_loop: 4
@@ -496,6 +500,17 @@ apis:
   baseurl_source: declared
   description: The Iam Service Last Accessed Detail API from Amazon IAM — 3 operation(s) for iam service last accessed detail.
   name: Amazon IAM Iam Service Last Accessed Detail API
+  phrasing_intents:
+  - id: GenerateServiceLastAccessedDetails
+    intent: Generate a service last accessed report
+    question: How do I find out when a user, group or role last tried to access AWS services?
+  - id: GetServiceLastAccessedDetails
+    intent: Get a service last accessed report
+    question: Is my service last accessed report ready to download?
+  - id: GetServiceLastAccessedDetailsWithEntities
+    intent: Check who tried to access a service
+    question: How do I see which users or roles tried to access a service using their group or policy?
+  phrasing_ops: 3
   slug: amazon-iam-service-last-accessed-detail-api
 - baseURL: https://iam.amazonaws.com
   baseurl_source: declared
@@ -693,7 +708,7 @@ apis:
     question: How do I stop trusting a private CA by removing its trust anchor?
   phrasing_ops: 5
   slug: amazon-iam-trustanchor-api
-artifact_total: 232
+artifact_total: 237
 collections:
 - collection_type: postman
   name: Amazon IAM Access Keys API
@@ -856,7 +871,7 @@ common:
   url: finops/amazon-iam-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-iam/capabilities/amazon-iam-capability-edges.yml
-  title: ''
+  title: Amazon IAM Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-iam-capability-edges.yml
 - group: build
@@ -963,6 +978,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-iam-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-iam/terms/amazon-iam-terms-of-service.yml
   title: ''
@@ -1075,6 +1094,17 @@ finops:
   slug: amazon-iam-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-iam.png
+integrations:
+- description: Apply Service Control Policies across multiple AWS accounts in an organization.
+  name: AWS Organizations
+- description: Log all IAM API calls for auditing and compliance tracking.
+  name: AWS CloudTrail
+- description: Monitor IAM configuration changes and evaluate compliance with rules.
+  name: AWS Config
+- description: Centralize IAM security findings with other AWS security services.
+  name: AWS Security Hub
+- description: Federate Cognito user pool identities with IAM roles for application access.
+  name: Amazon Cognito
 json_schemas:
 - name: AccessKey
   property_count: 5
@@ -1541,12 +1571,12 @@ overview: 'Amazon IAM is listed with 28 APIs on the [APIs.io](https://apis.io/) 
   The Amazon IAM catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IAM''s developer surface includes API reference, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 49 more developer resources.'
+  Amazon IAM''s developer surface includes API reference, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 50 more developer resources.'
 plans:
 - name: Amazon IAM Plans Pricing
   plan_count: 1
   slug: amazon-iam-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Amazon IAM Rate Limits
@@ -1589,24 +1619,24 @@ rules:
   slug: amazon-iam-spectral-rules
 score:
   band: exemplar
-  composite: 76.1
+  composite: 73.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
     base: 69.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.1
+    uncapped: 73.53
   coverage:
     artifact_dirs: 45
     catalog_earned: 79.0
@@ -1614,7 +1644,7 @@ score:
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.6
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
@@ -1627,7 +1657,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.4
+  previous_composite: 76.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1642,13 +1672,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/amazon-iam/amazon-iam-2026-06-20T171703.png
 security:
 - kind: authentication

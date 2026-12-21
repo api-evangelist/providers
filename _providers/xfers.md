@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: https://id.xfers.com/api
@@ -212,7 +216,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/xfers/capabilities/xfers-capability-edges.yml
-  title: ''
+  title: Xfers Business Capability Map
   type: CapabilityMap
   url: capabilities/xfers-capability-edges.yml
 - group: agent
@@ -255,11 +259,11 @@ common:
   type: Support
   url: https://support.straitsx.com/hc/en-us/requests/new
 - group: build
-  title: ''
+  title: Xfers Singapore Postman collection
   type: Postman
   url: https://app.getpostman.com/run-collection/1eebf10c08b8f90bdded
 - group: build
-  title: ''
+  title: Xfers Indonesia Postman collection
   type: Postman
   url: https://app.getpostman.com/run-collection/453dd7b670533289a719
 created: '2026-07-17'
@@ -277,7 +281,7 @@ overview: 'Xfers publishes 4 API contracts, indexed on the [APIs.io](https://api
 
 
   Xfers'' developer surface includes authentication, documentation, API reference, support, and 8 more developer resources.'
-random_paper: 20
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -293,14 +297,14 @@ rules:
   slug: xfers-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 30.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.59
+      contribution: -1.35
       facet: regulatory
       mean: 19.5
-      score: 8.9
+      score: 10.5
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -310,7 +314,7 @@ score:
       weight: 0.1
     base: 30.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.7
+    uncapped: 30.94
   coverage:
     artifact_dirs: 17
     catalog_earned: 44.5
@@ -318,7 +322,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
@@ -340,7 +344,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.8
+  previous_composite: 30.7
   provenance:
     contracts:
       callable: 100.0
@@ -353,9 +357,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 8.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

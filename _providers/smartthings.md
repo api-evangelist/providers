@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,8 +11,8 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
-  - '{''url'': ''https://www.smartthings.com'', ''status'': 301, ''note'': ''declared website redirects to https://www.samsung.com/us/smartthings/ — a different registrable domain (smartthings.com -> samsung.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: true
 agent_readiness:
@@ -22,7 +22,7 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: documented
@@ -30,25 +30,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-12-12'
+  score: 36.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -345,7 +349,11 @@ apis:
     question: How do I simulate a light turning on on a virtual device?
   phrasing_ops: 3
   slug: smartthings-virtual-devices-api
-artifact_total: 38
+artifact_total: 59
+asyncapis:
+- description: ''
+  name: Smartthings Webhooks
+  slug: smartthings-webhooks
 collections:
 - collection_type: open
   name: Samsung SmartThings Apps API
@@ -393,9 +401,135 @@ collections:
   name: Samsung SmartThings API
   slug: open-smartthings
 common:
+- group: design
+  href: https://artifacts.apis.io/smartthings/rules/smartthings-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/smartthings-rules.yml
+- group: design
+  href: https://artifacts.apis.io/smartthings/json-ld/smartthings-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/smartthings-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/smartthings/vocabulary/smartthings-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/smartthings-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/smartthings/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/smartthings/asyncapi/smartthings-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/smartthings-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/smartthings/data-model/smartthings-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/smartthings-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/smartthings/changelog/smartthings-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/smartthings-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/smartthings/security/smartthings-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/smartthings-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/smartthings/errors/smartthings-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/smartthings-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/smartthings/conformance/smartthings-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/smartthings-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/smartthings/overlays/smartthings-apps-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/smartthings-apps-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/smartthings/llms/smartthings-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/smartthings-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/smartthings/well-known/smartthings-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/smartthings-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/smartthings/hosts/smartthings-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/smartthings-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/smartthings/integrations/smartthings-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/smartthings-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/smartthings/vendors/smartthings-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/smartthings-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/smartthings/packages/smartthings-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/smartthings-packages.yml
+- group: build
+  href: https://artifacts.apis.io/smartthings/packages/smartthings-packages.yml
+  title: ''
+  type: Packages
+  url: packages/smartthings-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.smartthings.com
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.smartthings.com/
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.smartthings.com/console
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.samsung.com/us/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://partners.smartthings.com/newsroom
+- group: start
+  title: ''
+  type: Login
+  url: https://www.samsung.com/us/business/account/login/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.smartthings.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.smartthings.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.smartthings.com/docs/getting-started/architecture-of-smartthings#__docusaurus_skipToContent_fallback
 - group: other
   href: https://artifacts.apis.io/smartthings/capabilities/smartthings-capability-edges.yml
-  title: ''
+  title: Samsung SmartThings Business Capability Map
   type: CapabilityMap
   url: capabilities/smartthings-capability-edges.yml
 - group: agent
@@ -455,7 +589,7 @@ common:
   type: FinOps
   url: finops/smartthings-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/smartthingscommunity/wwst-skills
 created: '2026-07-03'
@@ -469,6 +603,57 @@ finops:
   slug: smartthings-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/smartthings.png
+json_schemas:
+- name: App
+  property_count: 7
+  slug: smartthings-app
+- name: Capability
+  property_count: 6
+  slug: smartthings-capability
+- name: CommandResults
+  property_count: 1
+  slug: smartthings-command-results
+- name: CommandsRequest
+  property_count: 1
+  slug: smartthings-commands-request
+- name: DeviceList
+  property_count: 2
+  slug: smartthings-device-list
+- name: Device
+  property_count: 8
+  slug: smartthings-device
+- name: InstalledApp
+  property_count: 5
+  slug: smartthings-installed-app
+- name: LocationInput
+  property_count: 5
+  slug: smartthings-location-input
+- name: Location
+  property_count: 7
+  slug: smartthings-location
+- name: RoomInput
+  property_count: 1
+  slug: smartthings-room-input
+- name: Room
+  property_count: 3
+  slug: smartthings-room
+- name: Rule
+  property_count: 3
+  slug: smartthings-rule
+- name: Scene
+  property_count: 3
+  slug: smartthings-scene
+- name: Schedule
+  property_count: 4
+  slug: smartthings-schedule
+- name: Subscription
+  property_count: 5
+  slug: smartthings-subscription
+jsonld:
+- class_count: 16
+  name: Smartthings Context
+  property_count: 42
+  slug: smartthings-context
 layout: provider
 modified: '2026-07-03'
 name: Samsung SmartThings
@@ -477,17 +662,17 @@ network: true
 overview: 'Samsung SmartThings publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Apps API, Capabilities API, Device Commands & Status API, and 11 more. Tagged areas include Smart Home, IoT, Home Automation, Devices, and Samsung.
 
 
-  The Samsung SmartThings catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Samsung SmartThings catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Samsung SmartThings'' developer surface includes authentication, documentation, and 12 more developer resources.'
+  Samsung SmartThings'' developer surface includes changelog, support, sandbox, engineering blog, getting-started guide, authentication, documentation, and 34 more developer resources.'
 plans:
 - name: Samsung SmartThings Plans Pricing
   plan_count: 2
   slug: smartthings-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
-- limit_count: 17
+- limit_count: 5
   name: Samsung SmartThings Rate Limits
   slug: smartthings-rate-limits
 rules:
@@ -509,15 +694,15 @@ scopes:
   slug: smartthings-scopes
   summary_line: 8 scopes · authorizationCode
 score:
-  band: thin
-  composite: 31.0
+  band: developing
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 3.21
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 36.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -525,46 +710,49 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.87
+    base: 45.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.02
+    uncapped: 48.28
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 46.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    artifact_dirs: 33
+    catalog_earned: 76.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 17.3
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 43.7
-    developer_ergonomics: 35.3
-    discoverability: 66.1
-    operational_transparency: 21.4
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 24.8
+    developer_ergonomics: 72.7
+    discoverability: 75.0
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 29.9
+  previous_composite: 31.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 14
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 36.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -582,6 +770,16 @@ security:
   name: Samsung SmartThings Vulnerability Disclosure
   slug: smartthings-vulnerability-disclosure
   summary_line: Bugcrowd
+skill_count: 4
+skills:
+- name: smartthings-change-location-current-mode
+  slug: smartthings-change-location-current-mode
+- name: smartthings-device-commands-and-status
+  slug: smartthings-device-commands-and-status
+- name: smartthings-device-retrieve-details
+  slug: smartthings-device-retrieve-details
+- name: smartthings-manage-subscriptions
+  slug: smartthings-manage-subscriptions
 slug: smartthings
 tags:
 - Smart Home

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-12-12'
+  score: 30.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -175,7 +179,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/polyapi/capabilities/polyapi-capability-edges.yml
-  title: ''
+  title: PolyAPI Business Capability Map
   type: CapabilityMap
   url: capabilities/polyapi-capability-edges.yml
 - group: commercial
@@ -221,87 +225,87 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/poly-api
 - group: company
-  title: ''
+  title: PolyAPI - Modern Enterprise Middleware
   type: Website
   url: https://polyapi.io/
 - group: commercial
-  title: ''
+  title: PolyAPI - Modern Enterprise Middleware
   type: Pricing
   url: https://polyapi.io/#pricing
 - group: operate
-  title: ''
+  title: The Poly Platform - PolyAPI
   type: RoadMap
   url: https://polyapi.io/platform/#roadmap
 - group: operate
-  title: ''
+  title: System Status - PolyAPI
   type: StatusPage
   url: https://polyapi.io/platform/system-status/
 - group: other
-  title: ''
+  title: Case Studies - PolyAPI
   type: CaseStudies
   url: https://polyapi.io/solutions/case-studies/
 - group: operate
-  title: ''
+  title: Release Notes - PolyAPI
   type: ChangeLog
   url: https://polyapi.io/learn-more/release-notes/
 - group: docs
-  title: ''
+  title: PolyAPI documentation
   type: Documentation
   url: https://docs.polyapi.io/
 - group: build
-  title: ''
+  title: Generated SDKs - PolyAPI documentation
   type: SDKs
   url: https://docs.polyapi.io/generated_sdks/index.html
 - group: auth
-  title: ''
+  title: Authentication - PolyAPI documentation
   type: Authentication
   url: https://docs.polyapi.io/authentication/index.html
 - group: design
-  title: ''
+  title: Webhooks - PolyAPI documentation
   type: Webhooks
   url: https://docs.polyapi.io/webhooks/index.html
 - group: docs
-  title: ''
+  title: Schemas - PolyAPI documentation
   type: Schema
   url: https://docs.polyapi.io/schemas/index.html
 - group: other
-  title: ''
+  title: Snippets - PolyAPI documentation
   type: Snippets
   url: https://docs.polyapi.io/snippets/index.html
 - group: other
-  title: ''
+  title: Environments - PolyAPI documentation
   type: Environments
   url: https://docs.polyapi.io/environments/index.html
 - group: design
-  title: ''
+  title: Versions - PolyAPI documentation
   type: Versioning
   url: https://docs.polyapi.io/versions.html
 - group: start
-  title: ''
+  title: Quickstart - PolyAPI documentation
   type: GettingStarted
   url: https://docs.polyapi.io/quickstart.html
 - group: learn
-  title: ''
+  title: Videos - PolyAPI
   type: Videos
   url: https://polyapi.io/learn-more/videos/
 - group: other
-  title: ''
+  title: White Papers - PolyAPI
   type: WhitePapers
   url: https://polyapi.io/learn-more/white-papers/
 - group: company
-  title: ''
+  title: Blog - PolyAPI
   type: Blog
   url: https://polyapi.io/learn-more/blog/
 - group: company
-  title: ''
+  title: Investors & Partners - PolyAPI
   type: Partners
   url: https://polyapi.io/about-us/investors-partners/#partners
 - group: start
-  title: ''
+  title: Login To Poly - PolyAPI
   type: Login
   url: https://na1.polyapi.io/canopy/polyui/login
 - group: start
-  title: ''
+  title: Sign Up For Poly - PolyAPI
   type: Signup
   url: https://na1.polyapi.io/canopy/polyui/signup
 - group: agent
@@ -309,7 +313,7 @@ common:
   type: LlmsText
   url: https://na1.polyapi.io/llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/polyapi/poly-skills
 created: '2025-06-05T00:00:00.000Z'
@@ -444,7 +448,7 @@ plans:
 - name: PolyAPI Plans Pricing
   plan_count: 3
   slug: polyapi-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: PolyAPI Rate Limits
@@ -467,10 +471,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -480,15 +484,15 @@ score:
       weight: 0.1
     base: 46.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.95
+    uncapped: 45.03
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 58.3
     catalog_earned_first_party: 0.0
     catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 9.8
@@ -496,7 +500,7 @@ score:
     developer_ergonomics: 49.3
     discoverability: 64.3
     operational_transparency: 52.4
-  previous_composite: 43.9
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     contracts:
@@ -509,9 +513,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

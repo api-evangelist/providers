@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -184,127 +188,127 @@ common:
   type: DomainSecurity
   url: security/jito-domain-security.yml
 - group: start
-  title: ''
+  title: Jito Labs
   type: Portal
   url: https://www.jito.network
 - group: start
-  title: ''
+  title: Stake With JitoSOL
   type: Portal
   url: https://www.jito.network/stakers/
 - group: docs
-  title: ''
+  title: Jito Documentation
   type: Documentation
   url: https://docs.jito.wtf
 - group: docs
-  title: ''
+  title: Low Latency Transaction Sending
   type: Documentation
   url: https://docs.jito.wtf/lowlatencytxnsend
 - group: other
-  title: ''
+  title: Jito Docs Source
   type: Repository
   url: https://github.com/jito-labs/jito-docs
 - group: docs
-  title: ''
+  title: Jito Labs GitBook (MEV)
   type: Documentation
   url: https://jito-labs.gitbook.io/mev/
 - group: docs
-  title: ''
+  title: Jito Foundation GitBook (MEV)
   type: Documentation
   url: https://jito-foundation.gitbook.io/mev/
 - group: start
-  title: ''
+  title: Jito Explorer
   type: Console
   url: https://explorer.jito.wtf/
 - group: build
-  title: ''
+  title: Jito Labs GitHub Organization
   type: GitHubOrganization
   url: https://github.com/jito-labs
 - group: build
-  title: ''
+  title: Jito Foundation GitHub Organization
   type: GitHubOrganization
   url: https://github.com/jito-foundation
 - group: other
-  title: ''
+  title: Jito MEV Protocol Buffers
   type: Repository
   url: https://github.com/jito-labs/mev-protos
 - group: build
-  title: ''
+  title: Jito TypeScript SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-ts
 - group: build
-  title: ''
+  title: Jito Rust SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-rs
 - group: build
-  title: ''
+  title: Jito Python SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-python
 - group: build
-  title: ''
+  title: Jito JSON-RPC TypeScript SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-js-rpc
 - group: build
-  title: ''
+  title: Jito JSON-RPC Python SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-py-rpc
 - group: build
-  title: ''
+  title: Jito JSON-RPC Rust SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-rust-rpc
 - group: build
-  title: ''
+  title: Jito JSON-RPC Go SDK
   type: SDKs
   url: https://github.com/jito-labs/jito-go-rpc
 - group: build
-  title: ''
+  title: Searcher Examples
   type: CodeExamples
   url: https://github.com/jito-labs/searcher-examples
 - group: build
-  title: ''
+  title: Jito MEV Bot Reference
   type: CodeExamples
   url: https://github.com/jito-labs/mev-bot
 - group: build
-  title: ''
+  title: ShredStream Proxy Client
   type: Tools
   url: https://github.com/jito-labs/shredstream-proxy
 - group: build
-  title: ''
+  title: Local Block Engine For Testing
   type: Tools
   url: https://github.com/jito-labs/block_engine_simple
 - group: other
-  title: ''
+  title: Jito-Solana Validator Client
   type: Repository
   url: https://github.com/jito-foundation/jito-solana
 - group: other
-  title: ''
+  title: Jito Relayer
   type: Repository
   url: https://github.com/jito-foundation/jito-relayer
 - group: other
-  title: ''
+  title: Jito Restaking Programs
   type: Repository
   url: https://github.com/jito-foundation/restaking
 - group: other
-  title: ''
+  title: Jito StakeNet
   type: Repository
   url: https://github.com/jito-foundation/stakenet
 - group: other
-  title: ''
+  title: Jito On-Chain Programs
   type: Repository
   url: https://github.com/jito-foundation/jito-programs
 - group: docs
-  title: ''
+  title: Jito Omnidocs
   type: Documentation
   url: https://github.com/jito-foundation/jito-omnidocs
 - group: company
-  title: ''
+  title: Jito On X
   type: Twitter
   url: https://twitter.com/jito_sol
 - group: company
-  title: ''
+  title: Jito Labs On X
   type: Twitter
   url: https://twitter.com/jito_labs
 - group: operate
-  title: ''
+  title: Jito Discord
   type: Forums
   url: https://discord.gg/jito
 - group: design
@@ -342,7 +346,7 @@ common:
   type: About
   url: https://gov.jito.network
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jito-foundation/geyser-grpc-plugin
 created: '2026-05-24T00:00:00.000Z'
@@ -455,7 +459,7 @@ plans:
 - name: Jito Labs Plans Pricing
   plan_count: 3
   slug: jito-plans-pricing
-random_paper: 18
+random_paper: 38
 rate_limits:
 - limit_count: 4
   name: Jito Labs Rate Limits
@@ -498,14 +502,14 @@ rules:
   slug: jito-rules
 score:
   band: developing
-  composite: 44.8
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.12
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 14.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -515,7 +519,7 @@ score:
       weight: 0.1
     base: 45.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.76
+    uncapped: 45.0
   coverage:
     artifact_dirs: 31
     catalog_earned: 64.0
@@ -523,7 +527,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.1
+  delta: 0.2
   facets:
     access_clarity: 23.4
     contract_governance: 31.8
@@ -531,7 +535,7 @@ score:
     developer_ergonomics: 62.1
     discoverability: 57.1
     operational_transparency: 11.9
-  previous_composite: 37.7
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -546,10 +550,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

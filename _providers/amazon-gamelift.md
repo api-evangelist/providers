@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 109
   human_in_the_loop: 4
@@ -253,7 +257,7 @@ arazzos:
 - description: Poll a build until it is READY, then create a fleet that deploys it.
   name: Amazon GameLift Verify Build Readiness then Create a Fleet
   slug: amazon-gamelift-verify-build-create-fleet-workflow
-artifact_total: 1511
+artifact_total: 1518
 collections:
 - collection_type: postman
   name: 'Amazon GameLift #X Amz Target=GameLift.AcceptMatch #X Amz Target=GameLift.AcceptMatch #X Amz Target=GameLift.AcceptMatch API'
@@ -1018,7 +1022,7 @@ common:
   url: https://aws.amazon.com/gamelift/
 - group: other
   href: https://artifacts.apis.io/amazon-gamelift/capabilities/amazon-gamelift-capability-edges.yml
-  title: ''
+  title: Amazon GameLift Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-gamelift-capability-edges.yml
 - group: agent
@@ -1052,62 +1056,62 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-gamelift/overview
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-build-fleet-alias-workflow.yml
-  title: ''
+  title: Amazon GameLift Stand Up a Fleet Behind an Alias
   type: Arazzo
   url: arazzo/amazon-gamelift-build-fleet-alias-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-create-resolve-alias-workflow.yml
-  title: ''
+  title: Amazon GameLift Create and Resolve a Fleet Alias
   type: Arazzo
   url: arazzo/amazon-gamelift-create-resolve-alias-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-deploy-build-fleet-workflow.yml
-  title: ''
+  title: Amazon GameLift Deploy Build to a Fleet
   type: Arazzo
   url: arazzo/amazon-gamelift-deploy-build-fleet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-fill-game-session-workflow.yml
-  title: ''
+  title: Amazon GameLift Fill a Game Session with Players
   type: Arazzo
   url: arazzo/amazon-gamelift-fill-game-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-host-game-session-workflow.yml
-  title: ''
+  title: Amazon GameLift Host a Game Session and Add a Player
   type: Arazzo
   url: arazzo/amazon-gamelift-host-game-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-matchmaking-accept-workflow.yml
-  title: ''
+  title: Amazon GameLift Matchmaking with Player Acceptance
   type: Arazzo
   url: arazzo/amazon-gamelift-matchmaking-accept-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-open-ports-host-session-workflow.yml
-  title: ''
+  title: Amazon GameLift Open Fleet Ports then Host a Session
   type: Arazzo
   url: arazzo/amazon-gamelift-open-ports-host-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-queue-placement-workflow.yml
-  title: ''
+  title: Amazon GameLift Queue-Based Game Session Placement
   type: Arazzo
   url: arazzo/amazon-gamelift-queue-placement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-scale-fleet-capacity-workflow.yml
-  title: ''
+  title: Amazon GameLift Scale Fleet Capacity
   type: Arazzo
   url: arazzo/amazon-gamelift-scale-fleet-capacity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-search-and-join-workflow.yml
-  title: ''
+  title: Amazon GameLift Search for a Game Session and Join It
   type: Arazzo
   url: arazzo/amazon-gamelift-search-and-join-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-setup-matchmaking-workflow.yml
-  title: ''
+  title: Amazon GameLift Set Up and Run FlexMatch Matchmaking
   type: Arazzo
   url: arazzo/amazon-gamelift-setup-matchmaking-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-gamelift/arazzo/amazon-gamelift-verify-build-create-fleet-workflow.yml
-  title: ''
+  title: Amazon GameLift Verify Build Readiness then Create a Fleet
   type: Arazzo
   url: arazzo/amazon-gamelift-verify-build-create-fleet-workflow.yml
 - group: start
@@ -1172,6 +1176,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-gamelift-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-gamelift/terms/amazon-gamelift-terms-of-service.yml
   title: ''
@@ -2002,6 +2010,21 @@ finops:
   slug: amazon-gamelift-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-gamelift.png
+integrations:
+- description: GameLift uses EC2 instances as the underlying compute for managed game server hosting.
+  name: AWS EC2
+- description: Integrates with Auto Scaling groups for FleetIQ standalone deployment.
+  name: AWS Auto Scaling
+- description: Monitor fleet metrics, game session activity, and performance data through CloudWatch.
+  name: Amazon CloudWatch
+- description: Receive notifications for matchmaking events and game session placement status.
+  name: Amazon SNS
+- description: Use IAM roles and policies to control access to GameLift resources and operations.
+  name: AWS IAM
+- description: Store and retrieve game server build files using S3 buckets for fleet deployment.
+  name: Amazon S3
+- description: Provision and manage GameLift resources using infrastructure-as-code templates.
+  name: AWS CloudFormation
 json_schemas:
 - name: CreateApplicationInput
   property_count: 8
@@ -4996,7 +5019,7 @@ overview: 'Amazon GameLift is listed with 8 APIs on the [APIs.io](https://apis.i
   The Amazon GameLift catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon GameLift''s developer surface includes CLI, changelog, signup flow, getting-started guide, pricing, authentication, developer portal, and 57 more developer resources.'
+  Amazon GameLift''s developer surface includes CLI, changelog, signup flow, getting-started guide, pricing, authentication, developer portal, and 58 more developer resources.'
 plans:
 - name: Amazon GameLift Plans Pricing
   plan_count: 6
@@ -5004,7 +5027,7 @@ plans:
 - name: Amazon GameLift Price Estimates
   plan_count: 0
   slug: amazon-gamelift-price-estimates
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Amazon GameLift Rate Limits
@@ -5047,14 +5070,14 @@ rules:
   slug: amazon-gamelift-spectral-rules
 score:
   band: exemplar
-  composite: 76.6
+  composite: 76.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -5064,7 +5087,7 @@ score:
       weight: 0.1
     base: 74.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.62
+    uncapped: 76.83
   coverage:
     artifact_dirs: 45
     catalog_earned: 87.0
@@ -5085,7 +5108,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.4
+  previous_composite: 76.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -5100,9 +5123,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

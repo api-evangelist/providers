@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: QuantiQ provides a comprehensive REST API for real-time and historical financial market data, including stock quotes, company profiles, earnings, and congressional trades.
@@ -98,21 +102,21 @@ name: QuantiQ
 nav: Providers
 network: true
 overview: QuantiQ is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Data, and Market Data.
-random_paper: 15
+random_paper: 11
 score:
   band: minimal
-  composite: 2.9
+  composite: 3.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -3.09
+      contribution: -2.93
       facet: regulatory
       mean: 20.6
-      score: 0.0
+      score: 1.1
       weight: 0.15
     base: 5.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.85
+    uncapped: 3.02
   coverage:
     artifact_dirs: 10
     catalog_earned: 25.0
@@ -120,7 +124,7 @@ score:
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.1
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
@@ -128,7 +132,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 44.6
     operational_transparency: 4.8
-  previous_composite: 5.1
+  previous_composite: 2.9
   provenance:
     mcp: unknown
   regulatory:
@@ -136,9 +140,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +153,7 @@ security:
 - kind: domain-security
   name: QuantiQ Domain Security
   slug: quantiq-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 slug: quantiq
 tags:
 - Company

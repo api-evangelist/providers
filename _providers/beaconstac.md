@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API (v2.0) to programmatically create static and dynamic QR Codes across 20+ campaign types, apply design templates, generate codes in bulk from CSV/XLSX, manage Digital Business Cards, leads and
@@ -267,7 +271,7 @@ plans:
 - name: Beaconstac Price Estimates
   plan_count: 0
   slug: beaconstac-price-estimates
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Beaconstac Rate Limits
@@ -279,18 +283,18 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 57.6
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     base: 54.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.61
+    uncapped: 57.84
   coverage:
     artifact_dirs: 27
     catalog_earned: 64.0
@@ -298,7 +302,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
@@ -306,7 +310,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 75.0
     operational_transparency: 69.0
-  previous_composite: 56.8
+  previous_composite: 57.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -322,9 +326,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -114,7 +118,7 @@ common:
   url: well-known/simplevoip-status-security.txt
 - group: other
   href: https://artifacts.apis.io/simplevoip/capabilities/simplevoip-capability-edges.yml
-  title: ''
+  title: SimpleVoIP Business Capability Map
   type: CapabilityMap
   url: capabilities/simplevoip-capability-edges.yml
 - group: agent
@@ -294,7 +298,7 @@ overview: 'SimpleVoIP publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   SimpleVoIP''s developer surface includes authentication, signup flow, documentation, API reference, support, engineering blog, pricing, and 25 more developer resources.'
-random_paper: 4
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -314,10 +318,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.13
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 22.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -327,7 +331,7 @@ score:
       weight: 0.1
     base: 51.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.24
+    uncapped: 52.22
   coverage:
     artifact_dirs: 40
     catalog_earned: 62.8
@@ -335,7 +339,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
@@ -349,7 +353,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.8
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,9 +369,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

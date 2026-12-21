@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -53,27 +57,27 @@ common:
   url: security/upsmith-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/upsmith/llms/upsmith-llms.txt
-  title: ''
+  title: LLMs.txt
   type: LLMsTxt
   url: llms/upsmith-llms.txt
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.upsmith.com/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.upsmith.com/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.upsmith.com/terms
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: mailto:support@upsmith.com
 - group: other
-  title: ''
+  title: ServiceTitan Marketplace Listing
   type: Marketplace
   url: https://marketplace.servicetitan.com/partner/upsmith
 - group: commercial
@@ -113,21 +117,21 @@ overview: 'UpSmith is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   UpSmith''s developer surface includes support and 11 more developer resources.'
-random_paper: 22
+random_paper: 18
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 11.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.05
+      contribution: -1.68
       facet: regulatory
       mean: 20.4
-      score: 6.7
+      score: 9.2
       weight: 0.15
     base: 12.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.81
+    uncapped: 11.18
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -135,7 +139,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
@@ -157,9 +161,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 6.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

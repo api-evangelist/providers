@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -112,53 +116,6 @@ apis:
     question: How do I require the X-RapidAPI-Key header on a gateway?
   phrasing_ops: 2
   slug: rapidapi-authentication-api
-- baseURL: https://rapidapi.com
-  baseurl_source: spec
-  description: Endpoints for browsing API categories available on the marketplace, including Data, Sports, Finance, Travel, and Entertainment.
-  name: RapidAPI Categories API
-  phrasing_intents:
-  - id: listHubCategories
-    intent: List marketplace API categories
-    question: What categories of APIs are available on the marketplace?
-  - id: createCategory
-    intent: Create an API category
-    question: How do I create a new category to organize my APIs?
-  - id: listApisByCategory
-    intent: List APIs in a category
-    question: Which APIs are in a given category?
-  - id: updateCategory
-    intent: Rename an API category
-    question: How do I rename an existing API category?
-  - id: deleteCategory
-    intent: Delete an API category
-    question: How do I delete a category from the Enterprise Hub?
-  phrasing_ops: 5
-  slug: rapidapi-categories-api
-- baseURL: https://rapidapi.com
-  baseurl_source: spec
-  description: Endpoints for browsing curated API collections organized around themes such as Top Meme APIs, Top Geocoding APIs, and other groupings.
-  name: RapidAPI Collections API
-  phrasing_intents:
-  - id: listHubCollections
-    intent: List curated API collections
-    question: Which curated collections of APIs are available on the marketplace?
-  - id: createCollection
-    intent: Create an API collection
-    question: How do I group related APIs into a collection?
-  - id: listApisInCollection
-    intent: List APIs in a curated collection
-    question: Which APIs are in a curated collection?
-  - id: getCollection
-    intent: Get a curated collection
-    question: What are the details of a curated collection?
-  - id: updateCollection
-    intent: Update an API collection
-    question: How do I rename or change the description of a collection?
-  - id: deleteCollection
-    intent: Delete a collection
-    question: How do I delete a collection?
-  phrasing_ops: 6
-  slug: rapidapi-collections-api
 - baseURL: https://studio.rapidapi.com/v1
   baseurl_source: spec
   description: Endpoints for importing, exporting, and managing API definitions such as OpenAPI specifications and Postman Collections.
@@ -406,19 +363,6 @@ apis:
     question: How do I get code samples for a specific endpoint in a language like Python or JavaScript?
   phrasing_ops: 1
   slug: rapidapi-snippets-api
-- baseURL: https://rapidapi.com
-  baseurl_source: spec
-  description: Endpoints for managing API subscriptions, including subscribing to API plans, viewing active subscriptions, and usage analytics.
-  name: RapidAPI Subscriptions API
-  phrasing_intents:
-  - id: listMySubscriptions
-    intent: List my active API subscriptions
-    question: Which APIs am I currently subscribed to?
-  - id: subscribeToApi
-    intent: Subscribe to an API plan
-    question: How do I subscribe to a paid plan on the marketplace?
-  phrasing_ops: 2
-  slug: rapidapi-subscriptions-api
 - baseURL: https://platform.rapidapi.com/v1
   baseurl_source: spec
   description: The Tags API from RapidAPI — 2 operation(s) for tags.
@@ -483,47 +427,6 @@ apis:
     question: What roles and subscription does a specific user have?
   phrasing_ops: 2
   slug: rapidapi-users-api
-- baseURL: https://rapidapi.com
-  baseurl_source: spec
-  description: The Apis API from RapidAPI — 6 operation(s) for apis.
-  name: RapidAPI APIS API
-  phrasing_intents:
-  - id: getApiDetails
-    intent: Get an API's details
-    question: What endpoints and pricing does a specific API on the marketplace have?
-  - id: listApiEndpoints
-    intent: List an API's endpoints
-    question: Which HTTP methods and paths does a given API expose?
-  - id: listApis
-    intent: List all APIs in the Enterprise Hub
-    question: Which APIs are available in the Enterprise Hub?
-  - id: createApi
-    intent: Create an API listing
-    question: How do I publish a new API listing in the Enterprise Hub?
-  - id: getApi
-    intent: Get an API by ID
-    question: How do I look up an API's configuration and metadata by its ID?
-  - id: updateApi
-    intent: Update an API's configuration
-    question: Can I change the description or category of an existing API?
-  - id: deleteApi
-    intent: Delete an API listing
-    question: How do I remove an API listing from the Enterprise Hub?
-  - id: listApiVersions
-    intent: List an API's versions
-    question: Which versions of an API exist and what are their statuses?
-  phrasing_ops: 9
-  slug: rapidapi-apis-api
-- baseURL: https://platform.rapidapi.com
-  baseurl_source: spec
-  description: The single GraphQL endpoint that accepts all queries and mutations for managing the Enterprise Hub, including APIs, collections, organizations, users, and hub configuration.
-  name: RapidAPI Graph QL API
-  phrasing_intents:
-  - id: executeGraphQL
-    intent: Run a GraphQL query or mutation
-    question: How do I list the APIs in my Enterprise Hub?
-  phrasing_ops: 1
-  slug: rapidapi-graph-ql-api
 - description: Generates Brazilian invoice and receipt PDFs that carry CPF and CNPJ taxpayer identifiers.
   name: Brazilian Invoice & Receipt PDF by leosanchees2014
   provenance: marketplace-listing
@@ -599,11 +502,6 @@ apis:
   provenance: marketplace-listing
   publisher: Flamingo APIs
   slug: flamingo-apis-access-file-extractor
-- description: CreativePack optimizes PNG/JPEG assets inside an HTML5 advertising ZIP and reports the resulting archive size and budget outcome.
-  name: CreativePack by Flamingo APIs
-  provenance: marketplace-listing
-  publisher: Flamingo APIs
-  slug: flamingo-apis-creativepack
 - description: PatternCopy PDF inspects supported PDFs and adds visible buyer-specific text while retaining supported original page geometry and PDF size layers.
   name: PatternCopy PDF by Flamingo APIs
   provenance: marketplace-listing
@@ -624,7 +522,113 @@ apis:
   provenance: marketplace-listing
   publisher: Flamingo APIs
   slug: flamingo-apis-archiveproof
-artifact_total: 172
+- baseURL: https://rapidapi.com
+  baseurl_source: declared
+  description: The APIs API from RapidAPI, for apis.
+  name: RapidAPI APIs API
+  phrasing_intents:
+  - id: getApiDetails
+    intent: Get an API's details
+    question: What endpoints and pricing does a specific API on the marketplace have?
+  - id: listApiEndpoints
+    intent: List an API's endpoints
+    question: Which HTTP methods and paths does a given API expose?
+  - id: listApis
+    intent: List all APIs in the Enterprise Hub
+    question: Which APIs are available in the Enterprise Hub?
+  - id: createApi
+    intent: Create an API listing
+    question: How do I publish a new API listing in the Enterprise Hub?
+  - id: getApi
+    intent: Get an API by ID
+    question: How do I look up an API's configuration and metadata by its ID?
+  - id: updateApi
+    intent: Update an API's configuration
+    question: Can I change the description or category of an existing API?
+  - id: deleteApi
+    intent: Delete an API listing
+    question: How do I remove an API listing from the Enterprise Hub?
+  - id: listApiVersions
+    intent: List an API's versions
+    question: Which versions of an API exist and what are their statuses?
+  phrasing_ops: 9
+  slug: rapidapi-apis-api
+- baseURL: https://rapidapi.com
+  baseurl_source: declared
+  description: Endpoints for browsing API categories available on the marketplace, including Data, Sports, Finance, Travel, and Entertainment.
+  name: RapidAPI Categories API
+  phrasing_intents:
+  - id: listHubCategories
+    intent: List marketplace API categories
+    question: What categories of APIs are available on the marketplace?
+  - id: createCategory
+    intent: Create an API category
+    question: How do I create a new category to organize my APIs?
+  - id: listApisByCategory
+    intent: List APIs in a category
+    question: Which APIs are in a given category?
+  - id: updateCategory
+    intent: Rename an API category
+    question: How do I rename an existing API category?
+  - id: deleteCategory
+    intent: Delete an API category
+    question: How do I delete a category from the Enterprise Hub?
+  phrasing_ops: 5
+  slug: rapidapi-categories-api
+- baseURL: https://rapidapi.com
+  baseurl_source: declared
+  description: Endpoints for browsing curated API collections organized around themes such as Top Meme APIs, Top Geocoding APIs, and other groupings.
+  name: RapidAPI Collections API
+  phrasing_intents:
+  - id: listHubCollections
+    intent: List curated API collections
+    question: Which curated collections of APIs are available on the marketplace?
+  - id: createCollection
+    intent: Create an API collection
+    question: How do I group related APIs into a collection?
+  - id: listApisInCollection
+    intent: List APIs in a curated collection
+    question: Which APIs are in a curated collection?
+  - id: getCollection
+    intent: Get a curated collection
+    question: What are the details of a curated collection?
+  - id: updateCollection
+    intent: Update an API collection
+    question: How do I rename or change the description of a collection?
+  - id: deleteCollection
+    intent: Delete a collection
+    question: How do I delete a collection?
+  phrasing_ops: 6
+  slug: rapidapi-collections-api
+- baseURL: https://platform.rapidapi.com
+  baseurl_source: declared
+  description: The single GraphQL endpoint that accepts all queries and mutations for managing the Enterprise Hub, including APIs, collections, organizations, users, and hub configuration.
+  name: RapidAPI Graph QL API
+  phrasing_intents:
+  - id: executeGraphQL
+    intent: Run a GraphQL query or mutation
+    question: How do I list the APIs in my Enterprise Hub?
+  phrasing_ops: 1
+  slug: rapidapi-graph-ql-api
+- description: Tennis API from Matchstat (tennis-api.com) providing ATP, WTA and ITF data including live scores, match statistics, upcoming matches, results, rankings and odds, with Socket.IO streaming. Keys and bil
+  name: Tennis API by Matchstat
+  provenance: marketplace-listing
+  publisher: Matchstat
+  slug: matchstat-tennis-api
+- baseURL: https://rapidapi.com
+  baseurl_source: declared
+  description: Endpoints for managing API subscriptions, including subscribing to API plans, viewing active subscriptions, and usage analytics.
+  name: RapidAPI Subscriptions API
+  phrasing_intents:
+  - id: listMySubscriptions
+    intent: List my active API subscriptions
+    question: Which APIs am I currently subscribed to?
+  - id: subscribeToApi
+    intent: Subscribe to an API plan
+    question: How do I subscribe to a paid plan on the marketplace?
+  phrasing_ops: 2
+  slug: rapidapi-subscriptions-api
+artifact_total: 185
 collections:
 - collection_type: open
   name: RapidAPI Gateway Alerts API
@@ -733,8 +737,23 @@ collections:
   slug: open-rapidapi-users-api
 common:
 - group: other
-  href: https://artifacts.apis.io/rapidapi/capabilities/rapidapi-capability-edges.yml
+  href: https://artifacts.apis.io/rapidapi/overlays/rapidapi-alerts-api-phrasing-overlay.yaml
   title: ''
+  type: Overlay
+  url: overlays/rapidapi-alerts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/rapidapi/mcp/rapidapi-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/rapidapi-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/rapidapi/integrations/rapidapi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rapidapi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rapidapi/capabilities/rapidapi-capability-edges.yml
+  title: RapidAPI Business Capability Map
   type: CapabilityMap
   url: capabilities/rapidapi-capability-edges.yml
 - group: commercial
@@ -794,7 +813,7 @@ common:
   url: vendors/rapidapi-vendors.yml
 - group: other
   href: https://artifacts.apis.io/rapidapi/vendor-facets/rapidapi-vendor-facets.yml
-  title: ''
+  title: RapidAPI Business Capability Map
   type: VendorFacets
   url: vendor-facets/rapidapi-vendor-facets.yml
 - group: agent
@@ -854,6 +873,14 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.rapidapi.com/llms.txt
+- group: other
+  title: WildCard APIs
+  type: Publisher
+  url: https://wildcardapis.com/
+- group: other
+  title: WildCard APIs
+  type: Publisher
+  url: https://wildcardapis.com/
 created: '2026-03-20'
 description: RapidAPI operates the world's largest API marketplace, connecting developers to thousands of APIs through a single platform. Their developer platform provides tools for API discovery, testing, management, design, and gateway configuration, enabling both individual developers and enterprises to build, consume, and manage APIs at scale.
 examples:
@@ -886,12 +913,30 @@ json_schemas:
 - name: AlertInput
   property_count: 4
   slug: rapidapi-alertinput
+- name: ApiCreateInput
+  property_count: 6
+  slug: rapidapi-api-create-input
+- name: ApiDetails
+  property_count: 15
+  slug: rapidapi-api-details
+- name: ApiEndpoint
+  property_count: 7
+  slug: rapidapi-api-endpoint
 - name: RapidAPI API Listing
   property_count: 19
   slug: rapidapi-api-listing
 - name: Api
   property_count: 10
   slug: rapidapi-api
+- name: ApiSummary
+  property_count: 10
+  slug: rapidapi-api-summary
+- name: ApiUpdateInput
+  property_count: 6
+  slug: rapidapi-api-update-input
+- name: ApiVersion
+  property_count: 5
+  slug: rapidapi-api-version
 - name: ApiCreateInput
   property_count: 6
   slug: rapidapi-apicreateinput
@@ -931,6 +976,9 @@ json_schemas:
 - name: AuthenticationConfigInput
   property_count: 4
   slug: rapidapi-authenticationconfiginput
+- name: CategoryInput
+  property_count: 1
+  slug: rapidapi-category-input
 - name: Category
   property_count: 3
   slug: rapidapi-category
@@ -940,6 +988,9 @@ json_schemas:
 - name: CodeSnippet
   property_count: 3
   slug: rapidapi-codesnippet
+- name: CollectionInput
+  property_count: 3
+  slug: rapidapi-collection-input
 - name: Collection
   property_count: 5
   slug: rapidapi-collection
@@ -982,6 +1033,12 @@ json_schemas:
 - name: GatewayInput
   property_count: 4
   slug: rapidapi-gatewayinput
+- name: GraphQLRequest
+  property_count: 3
+  slug: rapidapi-graph-qlrequest
+- name: GraphQLResponse
+  property_count: 2
+  slug: rapidapi-graph-qlresponse
 - name: GraphQLError
   property_count: 4
   slug: rapidapi-graphqlerror
@@ -991,6 +1048,15 @@ json_schemas:
 - name: GraphQLResponse
   property_count: 2
   slug: rapidapi-graphqlresponse
+- name: HubCategory
+  property_count: 4
+  slug: rapidapi-hub-category
+- name: HubCollection
+  property_count: 5
+  slug: rapidapi-hub-collection
+- name: HubSubscription
+  property_count: 8
+  slug: rapidapi-hub-subscription
 - name: HubCategory
   property_count: 4
   slug: rapidapi-hubcategory
@@ -1111,7 +1177,7 @@ overview: 'RapidAPI publishes 6 API contracts, indexed on the [APIs.io](https://
   The RapidAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  RapidAPI''s developer surface includes authentication, developer portal, documentation, signup flow, and 22 more developer resources.'
+  RapidAPI''s developer surface includes authentication, developer portal, documentation, signup flow, and 27 more developer resources.'
 plans:
 - name: RapidAPI Plans Pricing
   plan_count: 1
@@ -1147,14 +1213,14 @@ rules:
   slug: rapidapi-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 46.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.03
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 15.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1162,25 +1228,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.15
+    base: 47.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.39
+    uncapped: 46.44
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 41
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 5.0
   facets:
-    access_clarity: 23.4
+    access_clarity: 31.9
     contract_governance: 31.8
     contract_quality: 75.4
-    developer_ergonomics: 32.0
+    developer_ergonomics: 48.3
     discoverability: 71.7
     operational_transparency: 9.5
-  previous_composite: 41.5
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1196,10 +1262,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 15.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

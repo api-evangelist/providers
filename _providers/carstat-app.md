@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,27 +62,83 @@ apis:
   baseurl_source: declared
   description: Browse and retrieve NHTSA recall campaigns. Use the discovery endpoints (years → makes → models) to navigate available data, then fetch all recall campaigns for a specific vehicle.
   name: carstat-app Recalls API
+  phrasing_intents:
+  - id: getRecallYears
+    intent: List years with recall data
+    question: Which years have recall data available?
+  - id: getRecallMakesByYear
+    intent: List makes with recalls for a year
+    question: Which car makes had recalls in a given year?
+  - id: getRecallModelsByYearMake
+    intent: List models with recalls for a year and make
+    question: Which models of a make had recalls in a year?
+  - id: getRecallsByVehicle
+    intent: Get recalls for a vehicle
+    question: What recalls exist for a specific car model?
+  phrasing_ops: 4
   slug: carstat-app-recalls-api
 - baseURL: https://api.carstat.app
   baseurl_source: declared
   description: Browse and retrieve NHTSA 5-star crash test ratings. Use the discovery endpoints (years → makes → models) to navigate available data, then fetch frontal, side, pole, and rollover ratings for a specifi
   name: carstat-app Safety Ratings API
+  phrasing_intents:
+  - id: getSafetyRatingYears
+    intent: List years with safety ratings
+    question: Which years have NHTSA safety ratings data available?
+  - id: getSafetyRatingMakesByYear
+    intent: List makes with safety ratings for a year
+    question: Which vehicle makes have safety ratings for a given year?
+  - id: getSafetyRatingModelsByYearMake
+    intent: List models with safety ratings for a year and make
+    question: Which models of a make have safety ratings for a year?
+  - id: getSafetyRatingsByVehicle
+    intent: Get a vehicle's safety ratings
+    question: What crash test star ratings does a car have?
+  phrasing_ops: 4
   slug: carstat-app-safety-ratings-api
 - baseURL: https://api.carstat.app
   baseurl_source: declared
   description: Retrieve full 250+ field engineering specifications. Browse years → makes → models → modifications to get a modification_id, then fetch the full spec sheet. Also supports metric-based search.
   name: carstat-app Vehicle Specifications API
+  phrasing_intents:
+  - id: getMakesByYear
+    intent: List vehicle makes for a year
+    question: Which car manufacturers made vehicles in a given year?
+  - id: getModelsByYearMake
+    intent: List vehicle models for a year and make
+    question: What models did a particular manufacturer produce in a given year?
+  - id: getModificationsByYearMakeModel
+    intent: List engine and powertrain configurations
+    question: What engine and powertrain options exist for a vehicle model?
+  - id: getVehicleSpecs
+    intent: Get a vehicle's full specifications
+    question: How do I get the full specification sheet for a vehicle modification?
+  - id: getVehicleSpecsByVin
+    intent: Search specifications by VIN
+    question: Can I look up a vehicle's specifications using its VIN?
+  - id: searchVehicles
+    intent: Rank vehicles by a performance metric
+    question: Which vehicles rank highest for a metric like horsepower or fuel economy?
+  - id: getYears
+    intent: List available vehicle model years
+    question: Which vehicle model years are available to browse?
+  phrasing_ops: 7
   slug: carstat-app-vehicle-specifications-api
 - baseURL: https://api.carstat.app
   baseurl_source: declared
   description: Decode a VIN into its manufacturer, model, model year, origin and build plant. It answers for vehicle classes the specification catalog does not cover.
   name: carstat-app VIN Decoding API
+  phrasing_intents:
+  - id: decodeVin
+    intent: Decode a VIN into vehicle details
+    question: What year, make and model does a VIN decode to?
+  phrasing_ops: 1
   slug: carstat-app-vin-decoding-api
 artifact_total: 17
 common:
 - group: other
   href: https://artifacts.apis.io/carstat-app/capabilities/carstat-app-capability-edges.yml
-  title: ''
+  title: carstat-app Business Capability Map
   type: CapabilityMap
   url: capabilities/carstat-app-capability-edges.yml
 - group: agent
@@ -281,26 +341,26 @@ rules:
   slug: carstat-app-rules
 score:
   band: developing
-  composite: 52.1
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 51.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.08
+    uncapped: 52.26
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -314,7 +374,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.8
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -329,9 +389,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

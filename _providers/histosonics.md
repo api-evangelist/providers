@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -51,69 +55,74 @@ common:
   title: ''
   type: DomainSecurity
   url: security/histosonics-domain-security.yml
+- group: auth
+  href: https://artifacts.apis.io/histosonics/security/histosonics-domain-security.yml
+  title: HistoSonics domain security probe
+  type: DomainSecurity
+  url: security/histosonics-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/histosonics/llms/histosonics-llms.txt
-  title: ''
+  title: HistoSonics llms.txt
   type: LLMsTxt
   url: llms/histosonics-llms.txt
 - group: company
-  title: ''
+  title: HistoSonics
   type: Website
   url: https://histosonics.com/
 - group: company
-  title: ''
+  title: About HistoSonics
   type: About
   url: https://histosonics.com/about-us/
 - group: company
-  title: ''
+  title: HistoSonics News
   type: News
   url: https://histosonics.com/resources/news/
 - group: company
-  title: ''
+  title: HistoSonics news RSS feed
   type: BlogFeeds
   url: https://histosonics.com/resources/news/feed/
 - group: operate
-  title: ''
+  title: Let's Talk
   type: Contact
   url: https://histosonics.com/lets-talk/
 - group: company
-  title: ''
+  title: Careers at HistoSonics
   type: Careers
   url: https://histosonics.com/careers/
 - group: other
-  title: ''
+  title: HistoSonics Education
   type: Education
   url: https://histosonics.com/education/
 - group: other
-  title: ''
+  title: HistoSonics Events
   type: Events
   url: https://histosonics.com/events/
 - group: learn
-  title: ''
+  title: HistoSonics Resource Videos
   type: Videos
   url: https://histosonics.com/resources/videos/
 - group: other
-  title: ''
+  title: HistoSonics Patents
   type: Patents
   url: https://histosonics.com/patents/
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://histosonics.com/terms-of-use/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://histosonics.com/privacy-policy/
 - group: company
-  title: ''
+  title: HistoSonics on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/histosonics-inc-/
 - group: company
-  title: ''
+  title: HistoSonics on X
   type: Twitter
   url: https://twitter.com/histosonics
 - group: company
-  title: ''
+  title: HistoSonics on Forge Global (secondary market)
   type: InvestorProfile
   url: https://forgeglobal.com/histosonics_stock/
 - group: commercial
@@ -148,22 +157,22 @@ network: true
 overview: 'HistoSonics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Medical Devices, Healthcare, Health Tech, and Oncology.
 
 
-  HistoSonics'' developer surface includes product news and 20 more developer resources.'
-random_paper: 2
+  HistoSonics'' developer surface includes product news and 21 more developer resources.'
+random_paper: 6
 score:
   band: minimal
-  composite: 10.1
+  composite: 10.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.87
+      contribution: -0.64
       facet: regulatory
       mean: 12.1
-      score: 6.3
+      score: 7.8
       weight: 0.15
     base: 10.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.09
+    uncapped: 10.32
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -171,7 +180,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
@@ -186,9 +195,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 6.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

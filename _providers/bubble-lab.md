@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -55,7 +59,7 @@ common:
   type: ContributionGuide
   url: https://github.com/bubblelabai/BubbleLab/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/bubblelabai/BubbleLab/blob/main/LICENSE
 - group: auth
@@ -164,17 +168,17 @@ overview: 'Bubble Lab is profiled on the [APIs.io](https://apis.io/) network. Ta
 
 
   Bubble Lab''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, CLI, and 18 more developer resources.'
-random_paper: 16
+random_paper: 8
 score:
   band: emerging
-  composite: 23.2
+  composite: 23.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.83
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 9.6
       weight: 0.15
     - against: base
       contribution: 0.08
@@ -183,7 +187,7 @@ score:
       weight: 0.1
     base: 24.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.15
+    uncapped: 23.42
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -202,16 +206,16 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 23.0
+  previous_composite: 23.2
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

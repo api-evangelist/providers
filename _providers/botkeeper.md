@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Botkeeper''s partner platform API. The company does not publish a reference, a portal or a specification for it; the only public evidence of its shape is Botkeeper''s own status page, which lists three '
@@ -175,6 +179,11 @@ common:
   title: ''
   type: Packages
   url: packages/botkeeper-packages.yml
+- group: build
+  href: https://artifacts.apis.io/botkeeper/integrations/botkeeper-zapier.yml
+  title: ''
+  type: Integrations
+  url: integrations/botkeeper-zapier.yml
 - group: agent
   href: https://artifacts.apis.io/botkeeper/llms/botkeeper-llms.txt
   title: ''
@@ -233,7 +242,7 @@ network: true
 overview: 'Botkeeper is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Accounting, Bookkeeping, Financial Services, and Artificial Intelligence.
 
 
-  Botkeeper''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 27 more developer resources.'
+  Botkeeper''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 28 more developer resources.'
 plans:
 - name: Botkeeper Plans Pricing
   plan_count: 8
@@ -241,7 +250,7 @@ plans:
 - name: Botkeeper Price Estimates
   plan_count: 0
   slug: botkeeper-price-estimates
-random_paper: 9
+random_paper: 1
 scopes:
 - name: Botkeeper Scopes
   scope_count: 4
@@ -249,18 +258,18 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 45.8
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.83
+      contribution: 2.08
       facet: regulatory
       mean: 20.4
-      score: 39.3
+      score: 34.3
       weight: 0.15
     base: 42.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.82
+    uncapped: 45.07
   coverage:
     artifact_dirs: 25
     catalog_earned: 52.0
@@ -268,7 +277,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.7
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
@@ -283,7 +292,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.0
+  previous_composite: 45.8
   provenance:
     conformance: first-party
   regulatory:
@@ -291,9 +300,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 39.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

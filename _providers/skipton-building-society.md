@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Account and Transaction Information Services (AIS) as defined by the OBIE Read/Write API Standard - FAPI-secured (OAuth2/OIDC, mutual-TLS, PSD2 strong customer authentication). Represented here as the
@@ -92,7 +96,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/skipton-building-society/capabilities/skipton-building-society-capability-edges.yml
-  title: ''
+  title: Skipton Building Society Business Capability Map
   type: CapabilityMap
   url: capabilities/skipton-building-society-capability-edges.yml
 - group: auth
@@ -137,11 +141,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/skipton-building-society
 - group: other
-  title: ''
+  title: OBIE Open Data API Specification
   type: Standard
   url: https://github.com/OpenBankingUK/opendata-api-spec-compiled
 - group: other
-  title: ''
+  title: OBIE Read/Write API Specification
   type: Standard
   url: https://github.com/OpenBankingUK/read-write-api-specs
 - group: auth
@@ -215,7 +219,7 @@ overview: 'Skipton Building Society publishes 1 API contract, indexed on the [AP
 
 
   Skipton Building Society''s developer surface includes support, engineering blog, authentication, and 21 more developer resources.'
-random_paper: 16
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -230,19 +234,19 @@ rules:
     warn: 1
   slug: skipton-building-society-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.1
+      contribution: 1.74
       facet: regulatory
       mean: 20.4
-      score: 19.7
+      score: 32.0
       weight: 0.15
     base: 38.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.58
+    uncapped: 40.42
   coverage:
     artifact_dirs: 22
     catalog_earned: 36.5
@@ -250,7 +254,7 @@ score:
     catalog_gap: 63.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 1.8
   facets:
     access_clarity: 60.9
     contract_governance: 18.2
@@ -266,7 +270,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 38.7
+  previous_composite: 38.6
   provenance:
     conformance: derived
     contracts:
@@ -276,12 +280,16 @@ score:
       total: 6
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: UK
+      standard: obie
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

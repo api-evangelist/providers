@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 10
@@ -54,37 +58,6 @@ agentic_access:
   summary_line: 79 operations · 49 acting · 10 human-in-the-loop
 api_count: 10
 apis:
-- baseURL: https://api.rach.io/1
-  baseurl_source: declared
-  description: 'REST API for Rachio smart irrigation controllers, Smart Hose Timers and lighting controllers: read people, devices and zones; start/stop watering; manage schedules and rain delays; subscribe to webhoo'
-  name: Rachio Public API
-  phrasing_intents:
-  - id: publicdeviceid
-    intent: Get public device information
-    question: What does the public device endpoint return for a device?
-  - id: publicdeviceoff-1
-    intent: Turn off all features of a public device
-    question: How do I turn off weather intelligence and watering on a public device?
-  - id: publicdeviceon-1
-    intent: Turn on all features of a public device
-    question: How do I re-enable weather intelligence on a public device?
-  - id: publicdevicepause_zone_run
-    intent: Pause a zone run on a public device
-    question: How do I pause a zone run on a public device for a set time?
-  - id: devicerain_delay
-    intent: Set a rain delay on a public device
-    question: How do I delay watering on a public device after rain?
-  - id: publicdeviceresume_zone_run
-    intent: Resume a paused zone run on a public device
-    question: How do I resume a zone run that was paused on a public device?
-  - id: devicestop_water
-    intent: Stop all watering on a public device
-    question: How do I stop all watering on a public device immediately?
-  - id: publicnotificationdeviceidwebhook
-    intent: List webhooks for a public device
-    question: What webhooks are configured for a public device?
-  phrasing_ops: 22
-  slug: rachio-public-api
 - baseURL: https://cloud-rest.rach.io
   baseurl_source: contract
   description: The LightingService API from Rachio — 28 operation(s) for lightingservice.
@@ -165,7 +138,7 @@ apis:
   slug: rachio-propertyservice-api
 - baseURL: https://api.rach.io/1
   baseurl_source: declared
-  description: The Public API from Rachio — 21 operation(s) for public.
+  description: 'REST API for Rachio smart irrigation controllers, Smart Hose Timers and lighting controllers: read people, devices and zones; start/stop watering; manage schedules and rain delays; subscribe to webhoo'
   name: Rachio Public API
   phrasing_intents:
   - id: publicdeviceid
@@ -260,7 +233,7 @@ apis:
     question: How do I change the URL of an existing webhook?
   phrasing_ops: 7
   slug: rachio-webhookservice-api
-artifact_total: 44
+artifact_total: 43
 asyncapis:
 - description: ''
   name: Rachio Webhooks
@@ -268,7 +241,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/rachio/capabilities/rachio-capability-edges.yml
-  title: ''
+  title: Rachio Business Capability Map
   type: CapabilityMap
   url: capabilities/rachio-capability-edges.yml
 - group: agent
@@ -528,14 +501,14 @@ modified: '2026-07-20'
 name: Rachio
 nav: Providers
 network: true
-overview: 'Rachio publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Public API, Lighting Service API, Program Service API, and 5 more. Tagged areas include Company, Smart Home, IoT, Irrigation, and Home Automation.
+overview: 'Rachio publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Lighting Service API, Program Service API, Property Service API, and 4 more. Tagged areas include Company, Smart Home, IoT, Irrigation, and Home Automation.
 
 
   The Rachio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Rachio''s developer surface includes signup flow, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 1
   name: Rachio Rate Limits
@@ -555,24 +528,24 @@ rules:
   slug: rachio-rules
 score:
   band: strong
-  composite: 58.3
+  composite: 55.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 55.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.27
+    uncapped: 55.5
   coverage:
     artifact_dirs: 36
     catalog_earned: 73.8
@@ -580,7 +553,7 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.8
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -594,7 +567,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.5
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -610,13 +583,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/rachio/rachio-2026-08-17T081438.png
 security:
 - kind: authentication

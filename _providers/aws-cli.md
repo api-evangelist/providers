@@ -28,28 +28,32 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The AWS CLI v2 is the official command-line interface for Amazon Web Services, providing unified access to all AWS services from the terminal with auto-completion, AWS SSO support, and improved perfor
   name: AWS CLI
   slug: aws-cli
-artifact_total: 22
+artifact_total: 28
 common:
 - group: build
   href: https://artifacts.apis.io/aws-cli/cli/aws-cli-cli.yml
@@ -192,6 +196,10 @@ common:
   title: ''
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/awscli
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/aws-cli/terms/aws-cli-terms-of-service.yml
   title: ''
@@ -218,7 +226,7 @@ common:
   type: AIPreferences
   url: ai-preferences/aws-cli-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aws/agentcore-cli
 coverage:
@@ -266,6 +274,19 @@ finops:
   slug: aws-cli-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aws-cli.png
+integrations:
+- description: Native SSO integration for credential vending and multi-account access management.
+  name: AWS IAM Identity Center
+- description: Pre-installed in AWS CloudShell for browser-based CLI access without local installation.
+  name: AWS CloudShell
+- description: Available in CodeBuild build environments for CI/CD pipeline automation.
+  name: AWS CodeBuild
+- description: Used in GitHub Actions workflows via the configure-aws-credentials action.
+  name: GitHub Actions
+- description: Installable via Homebrew on macOS for easy installation and updates.
+  name: Homebrew
+- description: Available via winget for installation on Windows systems.
+  name: Windows Package Manager
 layout: provider
 modified: '2026-04-19'
 name: AWS CLI
@@ -274,30 +295,30 @@ network: true
 overview: 'AWS CLI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Amazon Web Services, CLI, Cloud Computing, Command Line Interface, and DevOps.
 
 
-  AWS CLI''s developer surface includes CLI, signup flow, sandbox, documentation, getting-started guide, release notes, support, and 31 more developer resources.'
+  AWS CLI''s developer surface includes CLI, signup flow, sandbox, documentation, getting-started guide, release notes, support, and 32 more developer resources.'
 plans:
 - name: AWS CLI Plans Pricing
   plan_count: 3
   slug: aws-cli-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: AWS CLI Rate Limits
   slug: aws-cli-rate-limits
 score:
   band: developing
-  composite: 40.3
+  composite: 40.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     base: 37.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.26
+    uncapped: 40.5
   coverage:
     artifact_dirs: 20
     catalog_earned: 38.0
@@ -305,7 +326,7 @@ score:
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 0.0
@@ -313,16 +334,16 @@ score:
     developer_ergonomics: 64.4
     discoverability: 76.8
     operational_transparency: 35.7
-  previous_composite: 38.8
+  previous_composite: 40.3
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

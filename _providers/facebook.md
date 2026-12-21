@@ -21,7 +21,7 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-12-12'
+  score: 29.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 47
   slug: facebook-agentic-access
   summary_line: 47 operations · 15 acting
-api_count: 21
+api_count: 20
 apis:
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
@@ -332,20 +336,7 @@ apis:
     question: How do I get a Threads user's profile?
   phrasing_ops: 4
   slug: facebook-users-api
-- baseURL: https://graph.threads.net/v1.0
-  baseurl_source: declared
-  description: The Publishing API from Facebook, for publishing.
-  name: Facebook Publishing API
-  phrasing_intents:
-  - id: createThreadsMedia
-    intent: Create a media container for a Threads post
-    question: How do I upload an image or video to use in a Threads post?
-  - id: publishThreadsMedia
-    intent: Publish a Threads media container
-    question: How do I publish a photo or video I already prepared on Threads?
-  phrasing_ops: 2
-  slug: facebook-publishing-api
-artifact_total: 218
+artifact_total: 217
 collections:
 - collection_type: postman
   name: Facebook Graph Ad Accounts API
@@ -574,7 +565,7 @@ common:
   url: packages/facebook-packages.yml
 - group: other
   href: https://artifacts.apis.io/facebook/capabilities/facebook-capability-edges.yml
-  title: ''
+  title: Facebook Business Capability Map
   type: CapabilityMap
   url: capabilities/facebook-capability-edges.yml
 - group: commercial
@@ -1115,7 +1106,7 @@ modified: '2026-09-16'
 name: Facebook
 nav: Providers
 network: true
-overview: 'Facebook is listed with 21 APIs on the [APIs.io](https://apis.io/) network, including Ad Accounts API, Ad Sets API, Ads API, and 18 more. Tagged areas include Facebook, Fortune 500, Advertising, Content Publishing, and Messaging.
+overview: 'Facebook is listed with 20 APIs on the [APIs.io](https://apis.io/) network, including Ad Accounts API, Ad Sets API, Ads API, and 17 more. Tagged areas include Facebook, Fortune 500, Advertising, Content Publishing, and Messaging.
 
 
   The Facebook catalog on APIs.io includes 4 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -1142,7 +1133,7 @@ press:
 - date: ''
   title: 'Introducing the Meta AI App: A New Way to Access Your AI ...'
   url: https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/
-random_paper: 14
+random_paper: 26
 rate_limits:
 - limit_count: 12
   name: Facebook Rate Limits
@@ -1189,10 +1180,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1202,15 +1193,15 @@ score:
       weight: 0.1
     base: 46.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.47
+    uncapped: 48.54
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 78.0
     catalog_earned_first_party: 0.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -1218,15 +1209,15 @@ score:
     developer_ergonomics: 70.2
     discoverability: 78.6
     operational_transparency: 35.7
-  previous_composite: 43.9
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 27
+      derived: 26
       marker_coverage: 100.0
-      total: 27
+      total: 26
     mcp: derived
     skills: unknown
   regulatory:
@@ -1234,9 +1225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

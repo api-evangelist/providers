@@ -30,25 +30,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.9
-  scored_at: '2026-12-12'
+  score: 53.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 8
   slug: prompeteer-ai-agentic-access
   summary_line: 8 operations · 4 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://prompeteer.ai/api/mcp/api-keys
   baseurl_source: declared
@@ -88,12 +92,7 @@ apis:
   description: The Score API from Mantar — 1 operation(s) for score.
   name: Mantar Score API
   slug: prompeteer-ai-score-api
-- baseURL: https://prompeteer.ai/api/mcp/api-keys
-  baseurl_source: declared
-  description: The Plants API from Mantar, for plants.
-  name: Mantar Plants API
-  slug: prompeteer-ai-plants-api
-artifact_total: 22
+artifact_total: 19
 common:
 - group: agent
   href: https://artifacts.apis.io/prompeteer-ai/agentic-access/prompeteer-ai-agentic-access.yml
@@ -223,12 +222,6 @@ json_schemas:
 - name: HealthResponse
   property_count: 4
   slug: prompeteer-ai-health-response
-- name: NewPlant
-  property_count: 3
-  slug: prompeteer-ai-new-plant
-- name: Plant
-  property_count: 2
-  slug: prompeteer-ai-plant
 - name: ScoreRequest
   property_count: 2
   slug: prompeteer-ai-score-request
@@ -245,7 +238,7 @@ modified: '2026-11-21'
 name: Mantar
 nav: Providers
 network: true
-overview: 'Mantar publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Ai Visibility API, Beacon Site check API, Enhance API, and 4 more. Tagged areas include Artificial Intelligence, Software-as-a-Service, Productivity, Automation, and Business.
+overview: 'Mantar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Ai Visibility API, Beacon Site check API, Enhance API, and 3 more. Tagged areas include Artificial Intelligence, Software-as-a-Service, Productivity, Automation, and Business.
 
 
   The Mantar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -256,7 +249,7 @@ plans:
 - name: Mantar Plans Pricing
   plan_count: 3
   slug: prompeteer-ai-plans-pricing
-random_paper: 22
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -272,14 +265,14 @@ rules:
   slug: prompeteer-ai-rules
 score:
   band: developing
-  composite: 49.0
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -287,21 +280,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.39
+    base: 50.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.01
+    uncapped: 50.1
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 1.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 72.3
+    contract_quality: 76.0
     developer_ergonomics: 36.6
     discoverability: 83.9
     operational_transparency: 4.8
@@ -318,15 +311,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.2
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 85.7
-      derived: 1
+      callable: 100.0
+      derived: 0
       marker_coverage: 100.0
-      total: 7
+      total: 6
     mcp: derived
     skills: derived
   regulatory:
@@ -334,9 +327,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -26,20 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Open-source metadata service API
@@ -109,14 +116,14 @@ modified: '2026-10-13'
 name: Marquez
 nav: Providers
 network: true
-overview: 'Marquez is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Open Source, Data Lineage, Metadata, and OpenLineage.
+overview: 'Marquez is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Open Source, Data Lineage, Metadata, and Open Lineage.
 
 
   Marquez''s developer surface includes documentation, changelog, getting-started guide, API reference, engineering blog, and 6 more developer resources.'
-random_paper: 17
+random_paper: 13
 score:
   band: emerging
-  composite: 13.1
+  composite: 12.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -125,9 +132,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 15.32
+    base: 15.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.06
+    uncapped: 12.9
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -140,10 +147,10 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 57.1
     operational_transparency: 19.0
-  previous_composite: 13.1
+  previous_composite: 12.9
   provenance:
     mcp: unknown
   regulatory:
@@ -152,8 +159,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -171,6 +178,6 @@ tags:
 - Open Source
 - Data Lineage
 - Metadata
-- OpenLineage
+- Open Lineage
 website: https://marquezproject.ai
 ---

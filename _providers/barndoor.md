@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-12-12'
+  score: 41.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -237,7 +241,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/barndoor/capabilities/barndoor-capability-edges.yml
-  title: ''
+  title: Barndoor Business Capability Map
   type: CapabilityMap
   url: capabilities/barndoor-capability-edges.yml
 - group: operate
@@ -253,7 +257,7 @@ common:
   type: ContributionGuide
   url: https://github.com/barndoor-ai/barndoor-python-sdk/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/barndoor-ai/barndoor-python-sdk/blob/main/LICENSE
 - group: build
@@ -289,106 +293,106 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/barndoor-ai
 - group: company
-  title: ''
+  title: Barndoor AI
   type: Website
   url: https://barndoor.ai/
 - group: docs
-  title: ''
+  title: Barndoor Developer Documentation
   type: Documentation
   url: https://docs.barndoor.ai/
 - group: docs
-  title: ''
+  title: Barndoor API Reference
   type: APIReference
   url: https://docs.barndoor.ai/api-reference/introduction
 - group: docs
   href: https://artifacts.apis.io/barndoor/openapi/_original/barndoor-openapi.yml
-  title: ''
+  title: Barndoor Platform API OpenAPI
   type: OpenAPI
   url: openapi/_original/barndoor-openapi.yml
 - group: auth
-  title: ''
+  title: Authentication (Auth0 OAuth 2.0 with PKCE)
   type: Authentication
   url: https://docs.barndoor.ai/api-reference/introduction
 - group: build
-  title: ''
+  title: Barndoor SDKs (Python, TypeScript, Go)
   type: SDKs
   url: https://docs.barndoor.ai/sdks/introduction
 - group: start
-  title: ''
+  title: Barndoor App
   type: Portal
   url: https://app.barndoor.ai/
 - group: start
-  title: ''
+  title: Barndoor Free Trial Signup
   type: Signup
   url: https://app.barndoor.ai/auth/signup/trial
 - group: auth
-  title: ''
+  title: Platform API Tokens
   type: TokensManagement
   url: https://app.barndoor.ai/settings/tokens
 - group: commercial
-  title: ''
+  title: Barndoor Pricing
   type: Pricing
   url: https://barndoor.ai/pricing
 - group: commercial
   href: https://artifacts.apis.io/barndoor/plans/barndoor-plans-pricing.yml
-  title: ''
+  title: Barndoor Plans (API Commons)
   type: Plans
   url: plans/barndoor-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/barndoor/rate-limits/barndoor-rate-limits.yml
-  title: ''
+  title: Barndoor Rate Limits (API Commons)
   type: RateLimits
   url: rate-limits/barndoor-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/barndoor/finops/barndoor-finops.yml
-  title: ''
+  title: Barndoor FinOps (FOCUS 1.3)
   type: FinOps
   url: finops/barndoor-finops.yml
 - group: build
-  title: ''
+  title: Barndoor AI GitHub Org
   type: GitHub
   url: https://github.com/barndoor-ai
 - group: auth
-  title: ''
+  title: Barndoor Security
   type: Security
   url: https://barndoor.ai/security/
 - group: auth
-  title: ''
+  title: Barndoor Trust Center
   type: TrustCenter
   url: https://trust.barndoor.ai
 - group: company
-  title: ''
+  title: About Barndoor AI
   type: About
   url: https://barndoor.ai/about-us/
 - group: agent
-  title: ''
+  title: Barndoor MCP Catalog (60+ servers)
   type: MCPCatalog
   url: https://docs.barndoor.ai/mcp-servers/servers
 - group: other
-  title: ''
+  title: Static Egress IPs for MCP Servers
   type: IPAllowlist
   url: https://docs.barndoor.ai/how-tos/ip-whitelisting
 - group: other
-  title: ''
+  title: Audit Log Export to S3-Compatible Storage
   type: LogExport
   url: https://docs.barndoor.ai/how-tos/log-export
 - group: design
   href: https://artifacts.apis.io/barndoor/rules/barndoor-spectral-rules.yml
-  title: ''
+  title: Spectral Ruleset
   type: SpectralRules
   url: rules/barndoor-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/barndoor/vocabulary/barndoor-vocabulary.yaml
-  title: ''
+  title: Barndoor Vocabulary
   type: Vocabulary
   url: vocabulary/barndoor-vocabulary.yaml
 - group: design
   href: https://artifacts.apis.io/barndoor/json-ld/barndoor-context.jsonld
-  title: ''
+  title: Barndoor JSON-LD Context
   type: JSONLD
   url: json-ld/barndoor-context.jsonld
 - group: auth
-  title: ''
+  title: Compliance
   type: Compliance
   url: ''
 - group: agent
@@ -797,19 +801,19 @@ rules:
   slug: barndoor-spectral-rules
 score:
   band: strong
-  composite: 60.0
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 1.95
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 28.1
       weight: 0.15
     - against: base
-      contribution: 3.42
+      contribution: 3.28
       facet: open_source
-      score: 89.6
+      score: 88.2
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -819,7 +823,7 @@ score:
       weight: 0.1
     base: 55.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.98
+    uncapped: 59.93
   coverage:
     artifact_dirs: 34
     catalog_earned: 69.0
@@ -827,7 +831,7 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -0.1
   facets:
     access_clarity: 68.1
     contract_governance: 27.3
@@ -837,8 +841,8 @@ score:
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 89.6
-  previous_composite: 59.7
+    score: 88.2
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     contracts:
@@ -852,9 +856,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

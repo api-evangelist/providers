@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: REST API for exchanging patient, prescription, encounter and assistance-program application data between a health system, clinic or pharmacy and the TailorMed platform. Part of TailorMed's DTA (Data T
@@ -225,7 +229,7 @@ plans:
 - name: TailorMed Plans Pricing
   plan_count: 0
   slug: tailormed-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: TailorMed Rate Limits
@@ -237,18 +241,18 @@ scopes:
   summary_line: 8 scopes
 score:
   band: developing
-  composite: 43.3
+  composite: 41.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.64
+      contribution: 3.15
       facet: regulatory
       mean: 12.1
-      score: 43.0
+      score: 33.1
       weight: 0.15
     base: 38.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.28
+    uncapped: 41.8
   coverage:
     artifact_dirs: 26
     catalog_earned: 35.0
@@ -256,7 +260,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -1.5
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
@@ -264,7 +268,7 @@ score:
     developer_ergonomics: 39.5
     discoverability: 62.5
     operational_transparency: 21.4
-  previous_composite: 43.5
+  previous_composite: 43.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -279,9 +283,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 43.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: true
   try_now: true
@@ -23,31 +24,35 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: quarter
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-12-12'
+  score: 60.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 6
@@ -148,11 +153,68 @@ apis:
   description: Signal counts over time.
   name: LogBrew Volume API
   slug: logbrew-volume-api
-artifact_total: 95
+artifact_total: 98
+asyncapis:
+- description: ''
+  name: Logbrew Webhooks
+  slug: logbrew-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/logbrew/finops/logbrew-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/logbrew-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/logbrew/rate-limits/logbrew-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/logbrew-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/logbrew/asyncapi/logbrew-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/logbrew-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/logbrew/conventions/logbrew-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/logbrew-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/logbrew/conventions/logbrew-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/logbrew-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://logbrew.co/en/trust-center
+- group: operate
+  href: https://artifacts.apis.io/logbrew/lifecycle/logbrew-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/logbrew-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/logbrew/lifecycle/logbrew-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/logbrew-lifecycle.yml
+- group: build
+  href: https://artifacts.apis.io/logbrew/integrations/logbrew-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/logbrew-integration-edges.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.logbrew.co/
+- group: auth
+  href: https://artifacts.apis.io/logbrew/security/logbrew-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/logbrew-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/logbrew/capabilities/logbrew-capability-edges.yml
-  title: ''
+  title: LogBrew Business Capability Map
   type: CapabilityMap
   url: capabilities/logbrew-capability-edges.yml
 - group: agent
@@ -343,19 +405,19 @@ common:
   type: DataLicense
   url: data-license/logbrew-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/logbrewco/observability
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://logbrew.co/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.logbrew.co/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.logbrew.co/.well-known/skills/index.json
 created: '2026-11-02'
@@ -581,38 +643,42 @@ network: true
 overview: 'LogBrew publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account API, Actions API, Alerts API, and 15 more. Tagged areas include Observability, Logging, Monitoring, Analytics, and Error Tracking.
 
 
-  The LogBrew catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The LogBrew catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  LogBrew''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, pricing, and 38 more developer resources.'
+  LogBrew''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, pricing, and 49 more developer resources.'
 plans:
 - name: LogBrew Plans Pricing
   plan_count: 4
   slug: logbrew-plans-pricing
-random_paper: 26
+random_paper: 34
+rate_limits:
+- limit_count: 7
+  name: LogBrew Rate Limits
+  slug: logbrew-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 112
+  effective_rule_count: 113
   extends:
   - spectral:oas
   name: LogBrew API Rules
-  rule_count: 71
+  rule_count: 72
   severity_counts:
-    error: 59
+    error: 60
     hint: 0
     info: 1
     warn: 11
   slug: logbrew-rules
 score:
-  band: strong
-  composite: 66.0
+  band: exemplar
+  composite: 77.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.57
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 38.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -620,25 +686,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.4
+    base: 74.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.99
+    uncapped: 77.36
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 77.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    artifact_dirs: 44
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 11.4
   facets:
-    access_clarity: 83.0
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 80.7
+    contract_quality: 81.2
     developer_ergonomics: 64.4
     discoverability: 83.9
-    operational_transparency: 28.6
-  previous_composite: 65.8
+    operational_transparency: 85.7
+  previous_composite: 66.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -654,10 +720,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 38.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -675,6 +741,10 @@ security:
   name: LogBrew Vulnerability Disclosure
   slug: logbrew-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: LogBrew Trust Center
+  slug: logbrew-trust-center
+  summary_line: GDPR
 skill_count: 3
 skills:
 - name: create-checkout

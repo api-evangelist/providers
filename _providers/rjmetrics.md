@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Talend
   type: ParentCompany
   url: https://apis.io/providers/talend/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: RJMetrics
 nav: Providers
 network: true
 overview: RJMetrics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Business Intelligence, Data Pipeline, and Data Visualization.
-random_paper: 27
+random_paper: 19
 slug: rjmetrics
 tags:
 - Company

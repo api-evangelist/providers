@@ -18,33 +18,37 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.7
-  scored_at: '2026-12-12'
+  score: 51.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -128,7 +132,7 @@ artifact_total: 24
 common:
 - group: other
   href: https://artifacts.apis.io/fanvault-shop/capabilities/fanvault-shop-capability-edges.yml
-  title: ''
+  title: fanvault-shop Business Capability Map
   type: CapabilityMap
   url: capabilities/fanvault-shop-capability-edges.yml
 - group: agent
@@ -309,7 +313,7 @@ plans:
 - name: fanvault-shop Plans Pricing
   plan_count: 1
   slug: fanvault-shop-plans-pricing
-random_paper: 8
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -325,14 +329,14 @@ rules:
   slug: fanvault-shop-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 47.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 18.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -342,7 +346,7 @@ score:
       weight: 0.1
     base: 48.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.0
+    uncapped: 47.16
   coverage:
     artifact_dirs: 23
     catalog_earned: 50.8
@@ -364,7 +368,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.8
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -380,9 +384,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

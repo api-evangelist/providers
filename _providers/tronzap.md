@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: REST API for TRON Energy and Bandwidth rental, energy subscriptions, and AML crypto checks. Endpoints include Get Services, Check Balance, Estimate Energy, Address Info, Calculate Resource Cost, Creat
@@ -126,7 +130,7 @@ common:
   url: https://www.postman.com/tron-energy/tronzap-com/overview
 - group: agent
   href: https://artifacts.apis.io/tronzap/llms/tronzap-llms.txt
-  title: ''
+  title: TronZap llms.txt, harvested verbatim from https://tronzap.com/llms.txt
   type: LLMsTxt
   url: llms/tronzap-llms.txt
 - group: build
@@ -136,7 +140,7 @@ common:
   url: packages/tronzap-packages.yml
 - group: build
   href: https://artifacts.apis.io/tronzap/packages/tronzap-packages.yml
-  title: ''
+  title: Four official MIT SDKs - PHP, Node.js, Python, Go
   type: SDKs
   url: packages/tronzap-packages.yml
 - group: design
@@ -181,12 +185,12 @@ common:
   url: data-model/tronzap-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/tronzap/mcp/tronzap-mcp.yml
-  title: ''
+  title: Candidate tool list only - TronZap publishes no MCP server
   type: X-MCPServerCandidate
   url: mcp/tronzap-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/tronzap/skills/_index.yml
-  title: ''
+  title: Three packaged Agent Skills grounded in the published TronZap reference
   type: AgentSkill
   url: skills/_index.yml
 created: '2026-08-30'
@@ -213,25 +217,25 @@ plans:
 - name: TronZap Plans Pricing
   plan_count: 2
   slug: tronzap-plans-pricing
-random_paper: 26
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: TronZap Rate Limits
   slug: tronzap-rate-limits
 score:
   band: thin
-  composite: 37.5
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 18.1
       weight: 0.15
     base: 37.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.48
+    uncapped: 37.64
   coverage:
     artifact_dirs: 24
     catalog_earned: 57.0
@@ -239,7 +243,7 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
@@ -247,7 +251,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 37.8
+  previous_composite: 37.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -257,9 +261,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-12-12'
+  score: 46.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -660,7 +664,7 @@ common:
   url: finops/mixpanel-finops.yml
 - group: other
   href: https://artifacts.apis.io/mixpanel/capabilities/mixpanel-capability-edges.yml
-  title: ''
+  title: Mixpanel Business Capability Map
   type: CapabilityMap
   url: capabilities/mixpanel-capability-edges.yml
 - group: company
@@ -693,72 +697,72 @@ common:
   url: https://www.postman.com/kinlaneapi/mixpanel/overview
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-cohort-driven-segmentation-workflow.yml
-  title: ''
+  title: Mixpanel Cohort-Driven Segmentation
   type: Arazzo
   url: arazzo/mixpanel-cohort-driven-segmentation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-funnel-analysis-workflow.yml
-  title: ''
+  title: Mixpanel Funnel Analysis and Annotate
   type: Arazzo
   url: arazzo/mixpanel-funnel-analysis-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-gdpr-deletion-flow-workflow.yml
-  title: ''
+  title: Mixpanel GDPR Data Deletion Flow
   type: Arazzo
   url: arazzo/mixpanel-gdpr-deletion-flow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-gdpr-retrieval-flow-workflow.yml
-  title: ''
+  title: Mixpanel GDPR Data Retrieval Flow
   type: Arazzo
   url: arazzo/mixpanel-gdpr-retrieval-flow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-group-profile-and-insights-workflow.yml
-  title: ''
+  title: Mixpanel Update Group Profile and Query Insights
   type: Arazzo
   url: arazzo/mixpanel-group-profile-and-insights-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-identity-resolve-and-track-workflow.yml
-  title: ''
+  title: Mixpanel Resolve Identity and Track
   type: Arazzo
   url: arazzo/mixpanel-identity-resolve-and-track-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-import-and-export-workflow.yml
-  title: ''
+  title: Mixpanel Import Events and Export Raw
   type: Arazzo
   url: arazzo/mixpanel-import-and-export-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-lookup-table-enrichment-workflow.yml
-  title: ''
+  title: Mixpanel Refresh Lookup Table and Track Enriched Event
   type: Arazzo
   url: arazzo/mixpanel-lookup-table-enrichment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-numeric-metric-monitor-workflow.yml
-  title: ''
+  title: Mixpanel Numeric Metric Monitor and Annotate
   type: Arazzo
   url: arazzo/mixpanel-numeric-metric-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-profile-and-engage-query-workflow.yml
-  title: ''
+  title: Mixpanel Update Profile and Query Engagement
   type: Arazzo
   url: arazzo/mixpanel-profile-and-engage-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-retention-with-annotation-workflow.yml
-  title: ''
+  title: Mixpanel Annotate Release and Measure Retention
   type: Arazzo
   url: arazzo/mixpanel-retention-with-annotation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-schema-governance-workflow.yml
-  title: ''
+  title: Mixpanel Schema Governance and Verify
   type: Arazzo
   url: arazzo/mixpanel-schema-governance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-track-and-segment-workflow.yml
-  title: ''
+  title: Mixpanel Track Event and Segment
   type: Arazzo
   url: arazzo/mixpanel-track-and-segment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mixpanel/arazzo/mixpanel-warehouse-import-run-workflow.yml
-  title: ''
+  title: Mixpanel Provision Warehouse Source and Trigger Import
   type: Arazzo
   url: arazzo/mixpanel-warehouse-import-run-workflow.yml
 - group: company
@@ -793,6 +797,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/mixpanel
+- group: build
+  title: ''
+  type: Integrations
+  url: https://mixpanel.com/partners/integrations
 - group: auth
   title: ''
   type: Security
@@ -846,11 +854,11 @@ common:
   type: JSONSchema
   url: json-schema/mixpanel-funnel-schema.json
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/mixpanel/mcp-go
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mixpanel/ai-plugins
 - group: agent
@@ -878,7 +886,7 @@ common:
   type: DataLicense
   url: data-license/mixpanel-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mixpanel/mixpanel-headless
 created: '2024'
@@ -1153,7 +1161,7 @@ overview: 'Mixpanel publishes 10 API contracts, indexed on the [APIs.io](https:/
   The Mixpanel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Mixpanel''s developer surface includes documentation, API reference, authentication, developer portal, getting-started guide, changelog, signup flow, and 65 more developer resources.'
+  Mixpanel''s developer surface includes documentation, API reference, authentication, developer portal, getting-started guide, changelog, signup flow, and 66 more developer resources.'
 plans:
 - name: Mixpanel Plans Pricing
   plan_count: 17
@@ -1204,14 +1212,14 @@ rules:
   slug: mixpanel-rules
 score:
   band: exemplar
-  composite: 66.8
+  composite: 67.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1221,7 +1229,7 @@ score:
       weight: 0.1
     base: 65.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.82
+    uncapped: 67.06
   coverage:
     artifact_dirs: 45
     catalog_earned: 79.0
@@ -1229,7 +1237,7 @@ score:
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.3
+  delta: 0.3
   facets:
     access_clarity: 80.9
     contract_governance: 45.5
@@ -1243,7 +1251,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.5
+  previous_composite: 66.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1263,10 +1271,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

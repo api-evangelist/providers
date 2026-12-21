@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.7
-  scored_at: '2026-12-12'
+  score: 61.1
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Cross-cutting account API for the useapi.net subscription itself — retrieve account details and the configured service accounts, set the default replyUrl webhook applied to every API, and query per-bo
@@ -322,31 +326,31 @@ common:
   type: SDKs
   url: packages/useapi-packages.yml
 - group: agent
-  title: ''
+  title: useapi.net google-flow MCP server (MCP Registry net.useapi/google-flow)
   type: MCPServer
   url: https://api.useapi.net/v1/google-flow/mcp
 - group: agent
-  title: ''
+  title: useapi.net google-vids MCP server (MCP Registry net.useapi/google-vids)
   type: MCPServer
   url: https://api.useapi.net/v1/google-vids/mcp
 - group: agent
-  title: ''
+  title: useapi.net muse MCP server (MCP Registry net.useapi/muse)
   type: MCPServer
   url: https://api.useapi.net/v1/muse/mcp
 - group: agent
-  title: ''
+  title: useapi.net gemini-notebook MCP server (MCP Registry net.useapi/gemini-notebook)
   type: MCPServer
   url: https://api.useapi.net/v1/gemini-notebook/mcp
 - group: agent
-  title: ''
+  title: useapi.net kling MCP server (MCP Registry net.useapi/kling)
   type: MCPServer
   url: https://api.useapi.net/v1/kling/mcp
 - group: agent
-  title: ''
+  title: useapi.net mureka MCP server (MCP Registry net.useapi/mureka)
   type: MCPServer
   url: https://api.useapi.net/v1/mureka/mcp
 - group: agent
-  title: ''
+  title: useapi.net flowmusic MCP server (MCP Registry net.useapi/flowmusic)
   type: MCPServer
   url: https://api.useapi.net/v1/flowmusic/mcp
 - group: agent
@@ -451,23 +455,23 @@ common:
   type: DataLicense
   url: data-license/useapi-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/useapi/google-flow-api
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/useapi/muse-api
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/useapi/google-vids-api
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/useapi/notebooklm-api
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://useapi.net/.well-known/agent-skills/index.json
 created: '2026-07-27'
@@ -523,7 +527,7 @@ plans:
 - name: useapi.net Price Estimates
   plan_count: 0
   slug: useapi-price-estimates
-random_paper: 3
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -539,14 +543,14 @@ rules:
   slug: useapi-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.18
+      contribution: 0.14
       facet: regulatory
       mean: 17.9
-      score: 16.7
+      score: 18.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -556,7 +560,7 @@ score:
       weight: 0.1
     base: 48.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.8
+    uncapped: 48.11
   coverage:
     artifact_dirs: 37
     catalog_earned: 52.5
@@ -564,7 +568,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.3
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
@@ -578,7 +582,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.2
+  previous_composite: 47.8
   provenance:
     conformance: derived
     contracts:
@@ -593,9 +597,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

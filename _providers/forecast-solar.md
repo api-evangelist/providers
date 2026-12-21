@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-12-12'
+  score: 32.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -129,6 +133,32 @@ apis:
   baseurl_source: declared
   description: Historic average solar production (registered users)
   name: Forecast.Solar History API
+  phrasing_intents:
+  - id: getByApikeyHistoryByLatByLonByDec1ByAz1ByKwp1
+    intent: Get historical solar production for one plane
+    question: How much solar energy did a single panel produce historically at a location?
+  - id: getByApikeyHistoryByLatByLonByDec1ByAz1ByKwp1ByDec2ByAz2ByKwp2
+    intent: Get historical solar production for two planes
+    question: What did two solar panels produce historically at a location?
+  - id: getByApikeyHistoryByLatByLonByDec1ByAz1ByKwp1ByDec2ByAz2ByKwp2ByDec3ByAz3ByKwp3
+    intent: Get historical solar production for three planes
+    question: How much energy did three solar panels produce historically at a location?
+  - id: getByApikeyHistoryWattsByLatByLonByDec1ByAz1ByKwp1
+    intent: Get historical average watts for one solar plane
+    question: What was the average power output of a single solar panel over time?
+  - id: getByApikeyHistoryWattsByLatByLonByDec1ByAz1ByKwp1ByDec2ByAz2ByKwp2
+    intent: Get historical average watts for two solar planes
+    question: What was the average power output of two solar panels over time?
+  - id: getByApikeyHistoryWattsByLatByLonByDec1ByAz1ByKwp1ByDec2ByAz2ByKwp2ByDec3ByAz3ByKwp3
+    intent: Get historical average watts for three solar planes
+    question: What was the average power output of three solar panels over time?
+  - id: getByApikeyHistoryWatthoursByLatByLonByDec1ByAz1ByKwp1
+    intent: Get historical total watt hours for one solar plane
+    question: How many watt hours did a single solar panel produce historically?
+  - id: getByApikeyHistoryWatthoursByLatByLonByDec1ByAz1ByKwp1ByDec2ByAz2ByKwp2
+    intent: Get historical total watt hours for two solar planes
+    question: How many watt hours did two solar panels produce historically?
+  phrasing_ops: 12
   slug: forecast-solar-history-api
 - baseURL: https://api.forecast.solar
   baseurl_source: declared
@@ -192,7 +222,7 @@ artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/forecast-solar/capabilities/forecast-solar-capability-edges.yml
-  title: ''
+  title: Forecast.Solar Business Capability Map
   type: CapabilityMap
   url: capabilities/forecast-solar-capability-edges.yml
 - group: agent
@@ -288,7 +318,7 @@ plans:
 - name: Forecast.Solar Plans Pricing
   plan_count: 6
   slug: forecast-solar-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Forecast.Solar Rate Limits
@@ -308,18 +338,18 @@ rules:
   slug: forecast-solar-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 34.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.37
+      contribution: -1.11
       facet: regulatory
       mean: 13.2
-      score: 4.1
+      score: 5.8
       weight: 0.15
-    base: 35.25
+    base: 35.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.89
+    uncapped: 34.62
   coverage:
     artifact_dirs: 30
     catalog_earned: 57.8
@@ -327,15 +357,15 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.7
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 38.3
+    contract_quality: 40.2
     developer_ergonomics: 39.5
     discoverability: 57.1
     operational_transparency: 33.3
-  previous_composite: 36.2
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,9 +381,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

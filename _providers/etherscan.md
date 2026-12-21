@@ -24,7 +24,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-12-12'
+  score: 40.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -98,7 +102,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/etherscan/capabilities/etherscan-capability-edges.yml
-  title: ''
+  title: Etherscan Business Capability Map
   type: CapabilityMap
   url: capabilities/etherscan-capability-edges.yml
 - group: commercial
@@ -177,7 +181,7 @@ common:
   type: Blog
   url: https://medium.com/feed/etherscan-blog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/etherscan/skills
 created: '2025-02-17'
@@ -211,7 +215,7 @@ plans:
 - name: Etherscan Plans Pricing
   plan_count: 3
   slug: etherscan-plans-pricing
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 5
   name: Etherscan Rate Limits
@@ -231,18 +235,18 @@ rules:
   slug: etherscan-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 39.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.98
+      contribution: 1.29
       facet: regulatory
       mean: 15.1
-      score: 21.6
+      score: 23.7
       weight: 0.15
     base: 38.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.41
+    uncapped: 39.73
   coverage:
     artifact_dirs: 20
     catalog_earned: 47.5
@@ -250,7 +254,7 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.3
   facets:
     access_clarity: 34.0
     contract_governance: 13.6
@@ -258,7 +262,7 @@ score:
     developer_ergonomics: 29.5
     discoverability: 75.0
     operational_transparency: 21.4
-  previous_composite: 38.3
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     contracts:
@@ -272,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

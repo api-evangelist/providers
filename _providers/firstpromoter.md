@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.0
-  scored_at: '2026-12-12'
+  score: 63.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 1
@@ -795,7 +799,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/firstpromoter/capabilities/firstpromoter-capability-edges.yml
-  title: ''
+  title: FirstPromoter Business Capability Map
   type: CapabilityMap
   url: capabilities/firstpromoter-capability-edges.yml
 - group: other
@@ -1245,7 +1249,7 @@ common:
   type: DataLicense
   url: data-license/firstpromoter-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/firstpromoter/skills
 created: '2026-06-13'
@@ -1307,7 +1311,7 @@ plans:
 - name: FirstPromoter Price Estimates
   plan_count: 0
   slug: firstpromoter-price-estimates
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: FirstPromoter Rate Limits
@@ -1331,14 +1335,14 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 60.5
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1346,9 +1350,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.26
+    base: 59.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.55
+    uncapped: 60.68
   coverage:
     artifact_dirs: 46
     catalog_earned: 75.5
@@ -1356,11 +1360,11 @@ score:
     catalog_gap: 39.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.2
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 66.5
+    contract_quality: 66.6
     developer_ergonomics: 69.8
     discoverability: 80.0
     operational_transparency: 31.0
@@ -1370,7 +1374,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.9
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1386,9 +1390,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

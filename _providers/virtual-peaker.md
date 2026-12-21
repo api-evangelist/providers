@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -111,7 +115,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/virtual-peaker/capabilities/virtual-peaker-capability-edges.yml
-  title: ''
+  title: Virtual Peaker Business Capability Map
   type: CapabilityMap
   url: capabilities/virtual-peaker-capability-edges.yml
 - group: other
@@ -198,7 +202,7 @@ common:
   type: ContactForm
   url: https://virtual-peaker.com/company/contact/
 - group: start
-  title: ''
+  title: Device Partners — the marketing entry point for OEM integrations (the Gravity Connect references themselves are linked from nowhere on the site)
   type: PartnerPortal
   url: https://virtual-peaker.com/partners/device-partners/
 - group: start
@@ -206,11 +210,11 @@ common:
   type: GettingStarted
   url: https://assets.virtualpeaker.io/gravity-connect/device-partner-api.html#section/Getting-Started
 - group: start
-  title: ''
+  title: Utility application sign-in (no self-serve sign-up exists)
   type: Login
   url: https://utility.virtualpeaker.io/
 - group: build
-  title: ''
+  title: Gravity Connect API Postman collection — published, anonymously downloadable, 19 requests with HMAC pre-request scripts
   type: Postman
   url: https://assets.virtualpeaker.io/gravity-connect/Gravity%20Connect%20API.postman_collection.json
 - group: agent
@@ -258,7 +262,7 @@ common:
   url: data-model/virtual-peaker-data-model.yml
 - group: start
   href: https://artifacts.apis.io/virtual-peaker/sandbox/virtual-peaker-sandbox.yml
-  title: ''
+  title: Partner-only development environment (partner-dev.virtualpeaker.io) — no self-serve sandbox
   type: Sandbox
   url: sandbox/virtual-peaker-sandbox.yml
 - group: design
@@ -273,7 +277,7 @@ common:
   url: skills/_index.yml
 - group: build
   href: https://artifacts.apis.io/virtual-peaker/packages/virtual-peaker-packages.yml
-  title: ''
+  title: No first-party SDK exists in any registry — recorded as a verified negative
   type: Packages
   url: packages/virtual-peaker-packages.yml
 - group: commercial
@@ -307,7 +311,7 @@ overview: 'Virtual Peaker publishes 2 API contracts, indexed on the [APIs.io](ht
 
 
   Virtual Peaker''s developer surface includes authentication, documentation, API reference, engineering blog, support, getting-started guide, changelog, and 33 more developer resources.'
-random_paper: 24
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -328,14 +332,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 49.1
+  composite: 46.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.05
+      contribution: 1.56
       facet: regulatory
       mean: 13.2
-      score: 40.2
+      score: 23.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -343,9 +347,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.75
+    base: 45.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.09
+    uncapped: 46.65
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -353,11 +357,11 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.4
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 52.8
+    contract_quality: 53.0
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 26.2
@@ -368,7 +372,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 49.4
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -384,9 +388,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

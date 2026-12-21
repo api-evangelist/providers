@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Texas Instruments
   type: ParentCompany
   url: https://apis.io/providers/texas-instruments/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Telogy Networks
 nav: Providers
 network: true
 overview: Telogy Networks is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Telecommunications, Voice over IP, VoIP, and Media Gateway.
-random_paper: 2
+random_paper: 38
 slug: telogy-networks
 tags:
 - Company

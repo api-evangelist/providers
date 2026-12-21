@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: Sapphire Ventures
 nav: Providers
 network: true
-random_paper: 5
+random_paper: 37
 slug: sapphire-ventures
 tags:
 - Venture Capital

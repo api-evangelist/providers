@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-12-12'
+  score: 33.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -263,7 +267,7 @@ common:
   url: finops/sysdig-finops.yml
 - group: other
   href: https://artifacts.apis.io/sysdig/capabilities/sysdig-capability-edges.yml
-  title: ''
+  title: Sysdig Business Capability Map
   type: CapabilityMap
   url: capabilities/sysdig-capability-edges.yml
 - group: build
@@ -287,67 +291,67 @@ common:
   url: authentication/sysdig-authentication.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-author-falco-rule-and-attach-policy-workflow.yml
-  title: ''
+  title: Sysdig Author Falco Rule and Attach to Policy
   type: Arazzo
   url: arazzo/sysdig-author-falco-rule-and-attach-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-build-metric-dashboard-workflow.yml
-  title: ''
+  title: Sysdig Build Metric Dashboard
   type: Arazzo
   url: arazzo/sysdig-build-metric-dashboard-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-clone-dashboard-workflow.yml
-  title: ''
+  title: Sysdig Clone Dashboard
   type: Arazzo
   url: arazzo/sysdig-clone-dashboard-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-compliance-task-results-workflow.yml
-  title: ''
+  title: Sysdig Compliance Task Results
   type: Arazzo
   url: arazzo/sysdig-compliance-task-results-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-create-alert-with-channel-workflow.yml
-  title: ''
+  title: Sysdig Create Alert With Notification Channel
   type: Arazzo
   url: arazzo/sysdig-create-alert-with-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-create-policy-and-verify-workflow.yml
-  title: ''
+  title: Sysdig Create Policy and Verify
   type: Arazzo
   url: arazzo/sysdig-create-policy-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-disable-alert-workflow.yml
-  title: ''
+  title: Sysdig Disable Alert
   type: Arazzo
   url: arazzo/sysdig-disable-alert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-investigate-secure-event-workflow.yml
-  title: ''
+  title: Sysdig Investigate Secure Event
   type: Arazzo
   url: arazzo/sysdig-investigate-secure-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-provision-team-workflow.yml
-  title: ''
+  title: Sysdig Provision Team
   type: Arazzo
   url: arazzo/sysdig-provision-team-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-publish-event-and-confirm-workflow.yml
-  title: ''
+  title: Sysdig Publish Event and Confirm
   type: Arazzo
   url: arazzo/sysdig-publish-event-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-scan-image-and-poll-workflow.yml
-  title: ''
+  title: Sysdig Scan Image and Poll Results
   type: Arazzo
   url: arazzo/sysdig-scan-image-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-scanned-image-inventory-workflow.yml
-  title: ''
+  title: Sysdig Scanned Image Inventory Review
   type: Arazzo
   url: arazzo/sysdig-scanned-image-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sysdig/arazzo/sysdig-triage-image-vulnerabilities-workflow.yml
-  title: ''
+  title: Sysdig Triage Image Vulnerabilities
   type: Arazzo
   url: arazzo/sysdig-triage-image-vulnerabilities-workflow.yml
 - group: company
@@ -427,7 +431,7 @@ common:
   type: StatusPage
   url: https://status.sysdig.com/
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/sysdiglabs/sysdig-mcp-server
 created: '2026-03-26'
@@ -484,7 +488,7 @@ plans:
 - name: Sysdig Plans Pricing
   plan_count: 1
   slug: sysdig-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Sysdig Rate Limits
@@ -515,14 +519,14 @@ rules:
   slug: sysdig-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 44.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -532,15 +536,15 @@ score:
       weight: 0.1
     base: 45.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.11
+    uncapped: 44.52
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 60.5
     catalog_earned_first_party: 8.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.4
   facets:
     access_clarity: 27.7
     contract_governance: 13.6
@@ -548,7 +552,7 @@ score:
     developer_ergonomics: 54.7
     discoverability: 71.7
     operational_transparency: 33.3
-  previous_composite: 45.5
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     contracts:
@@ -561,9 +565,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

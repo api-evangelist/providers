@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 62.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Sigma's first-party remote Model Context Protocol server. AI assistants such as Claude, ChatGPT, Codex, Cursor and Snowflake Cortex Code connect over HTTP with OAuth and can then search a Sigma organi
@@ -809,11 +813,11 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/sigma-computing/capabilities/sigma-computing-capability-edges.yml
-  title: ''
+  title: Sigma Computing Business Capability Map
   type: CapabilityMap
   url: capabilities/sigma-computing-capability-edges.yml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/sigmacomputing/embed-sdk/blob/main/LICENSE
 - group: company
@@ -1050,15 +1054,15 @@ common:
   type: DataLicense
   url: data-license/sigma-computing-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sigmacomputing/sigma-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sigmacomputing/sigma-migration-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sigmacomputing/sigma-plugin
 created: '2026-08-27'
@@ -1092,7 +1096,7 @@ plans:
 - name: Sigma Computing Plans Pricing
   plan_count: 0
   slug: sigma-computing-plans-pricing
-random_paper: 16
+random_paper: 36
 rate_limits:
 - limit_count: 6
   name: Sigma Computing Rate Limits
@@ -1112,14 +1116,14 @@ rules:
   slug: sigma-computing-rules
 score:
   band: exemplar
-  composite: 74.8
+  composite: 75.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1129,7 +1133,7 @@ score:
       weight: 0.1
     base: 68.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.81
+    uncapped: 75.09
   coverage:
     artifact_dirs: 41
     catalog_earned: 56.5
@@ -1137,7 +1141,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -1150,7 +1154,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.7
+  previous_composite: 74.8
   provenance:
     conformance: first-party
     contracts:
@@ -1165,9 +1169,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -22,7 +22,7 @@ modified: '2026-07-17'
 name: Sequoia Capital
 nav: Providers
 network: true
-random_paper: 26
+random_paper: 18
 slug: sequoia-capital
 tags:
 - Venture Capital

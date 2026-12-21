@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -244,7 +248,7 @@ apis:
     question: Which findings has my analyzer found?
   phrasing_ops: 6
   slug: amazon-iam-access-analyzer-operations-api
-artifact_total: 534
+artifact_total: 539
 collections:
 - collection_type: postman
   name: Access Analyzer Access Preview#analyzerArn API
@@ -433,7 +437,7 @@ common:
   url: finops/amazon-iam-access-analyzer-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-iam-access-analyzer/capabilities/amazon-iam-access-analyzer-capability-edges.yml
-  title: ''
+  title: Amazon IAM Access Analyzer Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-iam-access-analyzer-capability-edges.yml
 - group: build
@@ -532,6 +536,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-iam-access-analyzer-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-iam-access-analyzer/terms/amazon-iam-access-analyzer-terms-of-service.yml
   title: ''
@@ -924,6 +932,17 @@ finops:
   slug: amazon-iam-access-analyzer-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-iam-access-analyzer.png
+integrations:
+- description: Uses CloudTrail activity logs to generate least-privilege IAM policies based on actual usage.
+  name: AWS CloudTrail
+- description: Publishes Access Analyzer findings to Security Hub for centralized security monitoring.
+  name: AWS Security Hub
+- description: Analyzes access across all accounts in an AWS Organization for comprehensive governance.
+  name: AWS Organizations
+- description: Triggers re-scanning of resources when configuration changes are detected.
+  name: AWS Config
+- description: Publishes finding events to EventBridge for automated security workflow responses.
+  name: Amazon EventBridge
 json_schemas:
 - name: ApplyArchiveRuleRequest
   property_count: 3
@@ -2040,12 +2059,12 @@ overview: 'Amazon IAM Access Analyzer is listed with 9 APIs on the [APIs.io](htt
   The Amazon IAM Access Analyzer catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IAM Access Analyzer''s developer surface includes CLI, API reference, getting-started guide, authentication, developer portal, documentation, support, and 47 more developer resources.'
+  Amazon IAM Access Analyzer''s developer surface includes CLI, API reference, getting-started guide, authentication, developer portal, documentation, support, and 48 more developer resources.'
 plans:
 - name: Amazon IAM Access Analyzer Plans Pricing
   plan_count: 3
   slug: amazon-iam-access-analyzer-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 3
   name: Amazon IAM Access Analyzer Rate Limits
@@ -2088,14 +2107,14 @@ rules:
   slug: amazon-iam-access-analyzer-spectral-rules
 score:
   band: exemplar
-  composite: 73.5
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2105,7 +2124,7 @@ score:
       weight: 0.1
     base: 71.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.54
+    uncapped: 73.75
   coverage:
     artifact_dirs: 45
     catalog_earned: 84.0
@@ -2121,7 +2140,7 @@ score:
     developer_ergonomics: 82.0
     discoverability: 91.1
     operational_transparency: 57.1
-  previous_composite: 73.3
+  previous_composite: 73.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2137,9 +2156,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

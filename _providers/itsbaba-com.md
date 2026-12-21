@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-12-12'
+  score: 40.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -288,7 +292,7 @@ artifact_total: 41
 common:
 - group: other
   href: https://artifacts.apis.io/itsbaba-com/capabilities/itsbaba-com-capability-edges.yml
-  title: ''
+  title: itsbaba-com Business Capability Map
   type: CapabilityMap
   url: capabilities/itsbaba-com-capability-edges.yml
 - group: agent
@@ -473,7 +477,7 @@ common:
   type: DataLicense
   url: data-license/itsbaba-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://itsbaba.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
@@ -546,7 +550,7 @@ overview: 'itsbaba-com publishes 2 API contracts, indexed on the [APIs.io](https
 
 
   itsbaba-com''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, support, and 34 more developer resources.'
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: itsbaba-com Rate Limits
@@ -566,14 +570,14 @@ rules:
   slug: itsbaba-com-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -583,7 +587,7 @@ score:
       weight: 0.1
     base: 54.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.51
+    uncapped: 58.59
   coverage:
     artifact_dirs: 41
     catalog_earned: 65.8
@@ -591,7 +595,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -605,7 +609,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.1
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -621,9 +625,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

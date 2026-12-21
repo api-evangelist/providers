@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The LinuxBoot project's build system and tooling for replacing UEFI DXE with a Linux kernel-based boot environment. Includes integrations with coreboot/LinuxBoot and UEFI PEI/LinuxBoot configurations.
@@ -78,7 +82,7 @@ common:
   type: ContributionGuide
   url: https://github.com/linuxboot/linuxboot/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: GPL-2.0
   type: License
   url: https://github.com/linuxboot/linuxboot/blob/main/LICENSE
 - group: auth
@@ -87,15 +91,15 @@ common:
   type: DomainSecurity
   url: security/linuxboot-domain-security.yml
 - group: docs
-  title: ''
+  title: LinuxBoot Book
   type: Documentation
   url: https://book.linuxboot.org
 - group: build
-  title: ''
+  title: LinuxBoot GitHub
   type: GitHubOrg
   url: https://github.com/linuxboot
 - group: company
-  title: ''
+  title: LinuxBoot Website
   type: Website
   url: https://www.linuxboot.org/
 created: '2026-03-16'
@@ -122,7 +126,7 @@ plans:
 - name: LinuxBoot Plans Pricing
   plan_count: 3
   slug: linuxboot-plans-pricing
-random_paper: 16
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: LinuxBoot Rate Limits
@@ -172,8 +176,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

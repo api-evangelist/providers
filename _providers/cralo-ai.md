@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-12-12'
+  score: 35.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Cralo HTTP API behind the @cralo/cli CLI, which lets agents search the tool catalog, describe a tool's schema and price, call tools against a prepaid balance and track invocations. The docs give t
@@ -232,25 +236,25 @@ plans:
 - name: Cralo Plans Pricing
   plan_count: 2
   slug: cralo-ai-plans-pricing
-random_paper: 20
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Cralo Rate Limits
   slug: cralo-ai-rate-limits
 score:
   band: thin
-  composite: 35.8
+  composite: 35.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: -0.15
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 14.1
       weight: 0.15
     base: 36.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.83
+    uncapped: 35.89
   coverage:
     artifact_dirs: 22
     catalog_earned: 45.0
@@ -272,7 +276,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.7
+  previous_composite: 35.8
   provenance:
     mcp: first-party
     skills: first-party
@@ -281,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

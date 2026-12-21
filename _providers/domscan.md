@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.8
-  scored_at: '2026-12-12'
+  score: 70.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://domscan.net
@@ -870,7 +874,7 @@ common:
   url: https://domscan.net/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/domscan/capabilities/domscan-capability-edges.yml
-  title: ''
+  title: DomScan Business Capability Map
   type: CapabilityMap
   url: capabilities/domscan-capability-edges.yml
 - group: agent
@@ -1069,7 +1073,7 @@ plans:
 - name: DomScan Plans Pricing
   plan_count: 4
   slug: domscan-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: DomScan Rate Limits
@@ -1093,15 +1097,15 @@ scopes:
   slug: domscan-scopes
   summary_line: 1 scope
 score:
-  band: strong
-  composite: 66.3
+  band: exemplar
+  composite: 66.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1111,7 +1115,7 @@ score:
       weight: 0.1
     base: 65.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.3
+    uncapped: 66.57
   coverage:
     artifact_dirs: 40
     catalog_earned: 63.5
@@ -1119,7 +1123,7 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.3
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
@@ -1127,7 +1131,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 76.7
     operational_transparency: 54.8
-  previous_composite: 65.4
+  previous_composite: 66.3
   provenance:
     conformance: first-party
     contracts:
@@ -1142,9 +1146,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1158,7 +1162,7 @@ security:
 - kind: domain-security
   name: DomScan Domain Security
   slug: domscan-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: domscan-brand-protection-monitoring

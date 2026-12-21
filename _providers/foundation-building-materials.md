@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -56,55 +60,59 @@ common:
   type: DomainSecurity
   url: security/foundation-building-materials-domain-security.yml
 - group: start
-  title: ''
+  title: MyFBM Customer Portal
   type: Portal
   url: https://www.myfbm.com
 - group: docs
-  title: ''
+  title: Company Website
   type: Documentation
   url: https://www.myfbm.com
 - group: company
-  title: ''
+  title: FBM News
   type: Blog
   url: https://www.myfbm.com/news
 - group: operate
-  title: ''
+  title: FBM FAQs
   type: FAQ
   url: https://www.myfbm.com/faq
 - group: operate
-  title: ''
+  title: Contact FBM
   type: Contact
   url: https://www.myfbm.com/contact-us
 - group: operate
-  title: ''
+  title: Customer Feedback Portal
   type: Support
   url: https://www.myfbm.com/feedback
 - group: start
-  title: ''
+  title: MyFBM Sign In
   type: Login
   url: https://www.myfbm.com/login
 - group: start
-  title: ''
+  title: Open a Commercial Credit Account
   type: Signup
   url: https://www.myfbm.com/register
 - group: start
-  title: ''
+  title: Track a Guest Order
   type: GettingStarted
   url: https://www.myfbm.com/track-guest-order
+- group: other
+  title: Quick Order Entry (QOE)
+  type: Features
+  url: https://www.myfbm.com/news
 - group: company
-  title: ''
+  title: Careers at FBM
   type: Careers
   url: https://www.myfbm.com/careers
 - group: company
-  title: ''
+  title: FBM on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/foundation-building-materials/
 - group: other
-  title: ''
+  title: FBM on X
   type: X
   url: https://twitter.com/myfbmnow
 - group: auth
-  title: ''
+  title: Proposition 65 Disclosures
   type: Compliance
   url: https://www.myfbm.com/prop-65
 created: '2026-05-05'
@@ -119,22 +127,22 @@ network: true
 overview: 'Foundation Building Materials is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Building Materials, Distribution, Construction, Drywall, and Steel Framing.
 
 
-  Foundation Building Materials'' developer surface includes developer portal, documentation, engineering blog, FAQ, support, signup flow, getting-started guide, and 8 more developer resources.'
-random_paper: 9
+  Foundation Building Materials'' developer surface includes developer portal, documentation, engineering blog, FAQ, support, signup flow, getting-started guide, and 9 more developer resources.'
+random_paper: 17
 score:
   band: minimal
-  composite: 9.8
+  composite: 10.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
     base: 12.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.8
+    uncapped: 10.13
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -142,7 +150,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
@@ -157,16 +165,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.9
+  previous_composite: 9.8
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -177,7 +185,7 @@ security:
 - kind: domain-security
   name: Foundation Building Materials Domain Security
   slug: foundation-building-materials-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: foundation-building-materials
 tags:
 - Building Materials

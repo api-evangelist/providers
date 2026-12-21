@@ -32,58 +32,169 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.vergesense.com
   baseurl_source: declared
   description: The Buildings API from VergeSense — 3 operation(s) for buildings.
   name: VergeSense Buildings API
+  phrasing_intents:
+  - id: buildings-1
+    intent: List buildings with data
+    question: Which buildings does VergeSense have occupancy data for?
+  - id: buildings-2
+    intent: Get a building's sensor hierarchy
+    question: How do I see the sensor hierarchy of a building?
+  - id: buildingsbuilding_ref_idhistory
+    intent: Get a building's occupancy history
+    question: How has occupancy changed in a building over time?
+  phrasing_ops: 3
   slug: vergesense-buildings-api
 - baseURL: https://api.vergesense.com
   baseurl_source: declared
   description: The Hardware API from VergeSense — 2 operation(s) for hardware.
   name: VergeSense Hardware API
+  phrasing_intents:
+  - id: hardware_sensors
+    intent: List hardware sensors
+    question: Which sensors are installed in a building?
+  - id: hardware_gateways
+    intent: List hardware gateways
+    question: Which gateways are deployed in a building?
+  phrasing_ops: 2
   slug: vergesense-hardware-api
 - baseURL: https://api.vergesense.com
   baseurl_source: declared
   description: The Metrics API from VergeSense — 13 operation(s) for metrics.
   name: VergeSense Metrics API
+  phrasing_intents:
+  - id: metrics_hourly_spaces
+    intent: List hourly metrics for spaces
+    question: What was the hourly headcount in each room last month?
+  - id: metrics_hourly_floors
+    intent: List hourly metrics for floors
+    question: Which floors had the most hourly activity in a given week?
+  - id: metrics_hourly_buildings
+    intent: List hourly metrics for buildings
+    question: What are the hourly aggregated metrics for entire buildings?
+  - id: metrics-hourly-neighborhoods
+    intent: List hourly metrics for neighborhoods
+    question: Which neighborhoods had the highest hourly headcount?
+  - id: get_metricsaggregatebuildings{building_id}
+    intent: Get aggregated metrics for a building
+    question: What are the aggregated metrics for one building over a date range?
+  - id: get_metricsaggregatefloors
+    intent: Get aggregated metrics for one floor
+    question: What are a floor's aggregated metrics for a selected date range?
+  - id: get_metricsaggregatespace
+    intent: Get aggregated metrics for one space
+    question: What are the aggregated metrics for a single conference room?
+  - id: get_metricsaggregateneighborhoods
+    intent: Get aggregated metrics for a neighborhood
+    question: What are the aggregate metrics for a neighborhood over a date range?
+  phrasing_ops: 13
   slug: vergesense-metrics-api
 - baseURL: https://api.vergesense.com
   baseurl_source: declared
   description: The Predict API from VergeSense — 3 operation(s) for predict.
   name: VergeSense Predict API
+  phrasing_intents:
+  - id: post_predict-space-usage
+    intent: Predict how many people will use given spaces
+    question: How many people will occupy a set of spaces on a floor?
+  - id: post_predict-space-shortage
+    intent: Predict when people will be unable to find a space
+    question: At what attendance level will people start being unable to find a desk?
+  - id: post_predict-normalized-space-type-distribution
+    intent: Get occupancy histograms by space type
+    question: What does the normalized occupancy distribution look like for each space type?
+  phrasing_ops: 3
   slug: vergesense-predict-api
 - baseURL: https://api.vergesense.com
   baseurl_source: declared
   description: The Sensors API from VergeSense — 3 operation(s) for sensors.
   name: VergeSense Sensors API
+  phrasing_intents:
+  - id: sensors-1
+    intent: List all sensors in the account
+    question: Which sensors are in my account?
+  - id: sensorsstate
+    intent: Get the current state of sensors
+    question: What is the current state of my sensors?
+  - id: sensorshistory
+    intent: Get sensor history over a date range
+    question: What has each sensor been doing over a period?
+  phrasing_ops: 3
   slug: vergesense-sensors-api
 - baseURL: https://api.vergesense.com
   baseurl_source: declared
   description: The Spaces API from VergeSense — 4 operation(s) for spaces.
   name: VergeSense Spaces API
+  phrasing_intents:
+  - id: spaces-1
+    intent: List spaces and their recent sensor reports
+    question: Which spaces in a building sent recent sensor readings?
+  - id: spaces_detections
+    intent: List detections for spaces on a given day
+    question: How many people were detected in a space on a particular day?
+  - id: spaces_thresholds_crossings
+    intent: List space sensor threshold crossings
+    question: What threshold crossings happened in a building on a given day?
+  - id: space_types
+    intent: List space types
+    question: What space types can I filter spaces by?
+  phrasing_ops: 4
   slug: vergesense-spaces-api
 - baseURL: https://api.vergesense.com
   baseurl_source: declared
   description: The Webhooks API from VergeSense — 6 operation(s) for webhooks.
   name: VergeSense Webhooks API
+  phrasing_intents:
+  - id: webhooks-1
+    intent: Create a webhook
+    question: How do I get sensor reports pushed to a URL when a space is occupied?
+  - id: webhooks
+    intent: List all webhooks
+    question: Which webhooks are configured on my account?
+  - id: webhooksidenable
+    intent: Enable a webhook
+    question: How do I turn on a webhook that was disabled?
+  - id: webhooksiddisable
+    intent: Disable a webhook
+    question: How do I pause a webhook temporarily?
+  - id: webhookssetup
+    intent: List available webhook types
+    question: What webhook types can I set up?
+  - id: webhooksid
+    intent: Update a webhook
+    question: How do I change the URL a webhook posts to?
+  - id: webhooksid-1
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer need?
+  - id: webhooksidlogs
+    intent: View a webhook's delivery logs
+    question: Did my webhook deliver its payload to my server?
+  phrasing_ops: 8
   slug: vergesense-webhooks-api
 artifact_total: 19
 asyncapis:
@@ -93,7 +204,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/vergesense/capabilities/vergesense-capability-edges.yml
-  title: ''
+  title: VergeSense Business Capability Map
   type: CapabilityMap
   url: capabilities/vergesense-capability-edges.yml
 - group: other
@@ -298,7 +409,7 @@ plans:
 - name: VergeSense Plans Pricing
   plan_count: 0
   slug: vergesense-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 1
   name: VergeSense Rate Limits
@@ -318,14 +429,14 @@ rules:
   slug: vergesense-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 52.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.43
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 31.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -335,7 +446,7 @@ score:
       weight: 0.1
     base: 51.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.37
+    uncapped: 52.8
   coverage:
     artifact_dirs: 35
     catalog_earned: 49.5
@@ -343,7 +454,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 21.3
     contract_governance: 31.8
@@ -351,7 +462,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 75.0
     operational_transparency: 52.4
-  previous_composite: 52.7
+  previous_composite: 52.4
   provenance:
     conformance: first-party
     contracts:
@@ -366,9 +477,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

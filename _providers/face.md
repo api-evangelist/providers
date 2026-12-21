@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Face++ provides facial recognition, computer vision, and AI-powered APIs. Documentation is available at the pricing page.
@@ -104,23 +108,23 @@ overview: 'Face is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Face''s developer surface includes pricing, engineering blog, and 8 more developer resources.'
-random_paper: 7
+random_paper: 39
 score:
   band: emerging
   composite: 11.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.99
+      contribution: -0.95
       facet: regulatory
       mean: 19.5
-      score: 12.9
+      score: 13.2
       weight: 0.15
     base: 12.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.49
+    uncapped: 11.53
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
@@ -142,9 +146,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -154,7 +158,7 @@ security:
 - kind: domain-security
   name: Face Domain Security
   slug: face-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3
 - kind: vulnerability-disclosure
   name: Face Vulnerability Disclosure
   slug: face-vulnerability-disclosure

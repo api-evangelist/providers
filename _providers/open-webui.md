@@ -29,25 +29,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-12-12'
+  score: 27.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -75,7 +79,11 @@ apis:
   description: The Chat Completions API from Open WebUI, for chat completions.
   name: Open WebUI Chat Completions API
   slug: open-webui-chat-completions-api
-artifact_total: 19
+artifact_total: 20
+asyncapis:
+- description: ''
+  name: Open Webui Webhooks
+  slug: open-webui-webhooks
 collections:
 - collection_type: open
   name: Open WebUI Anthropic API
@@ -90,6 +98,15 @@ collections:
   name: Open WebUI API
   slug: open-open-webui
 common:
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/open-webui/open-terminal
+- group: design
+  href: https://artifacts.apis.io/open-webui/asyncapi/open-webui-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/open-webui-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/open-webui/rules/open-webui-rules.yml
   title: ''
@@ -200,7 +217,7 @@ common:
   url: security/open-webui-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/open-webui/capabilities/open-webui-capability-edges.yml
-  title: ''
+  title: Open WebUI Business Capability Map
   type: CapabilityMap
   url: capabilities/open-webui-capability-edges.yml
 - group: agent
@@ -253,10 +270,14 @@ common:
   title: ''
   type: Blog
   url: https://openwebui.com/blog
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/open-webui/open-terminal
+coverage:
+  checked: '2026-12-11'
+  detail: OpenAPI spec at https://api.openwebui.com/openapi.json is generic FastAPI and does not belong to Open WebUI, so no owned contract was found.
+  evidence:
+  - status: 200
+    url: https://api.openwebui.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-08'
 description: Open WebUI is a self-hosted, open-source web UI for LLMs (notably Ollama and OpenAI-compatible backends). It exposes a REST API for chats, models, prompts, knowledge (RAG), users, and tools. Distributed under a modified BSD-3-Clause license; primarily run via Docker or pip on your own infrastructure.
 finops:
@@ -288,15 +309,15 @@ network: true
 overview: 'Open WebUI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Anthropic API, Ollama API, Chat Completions API, and 1 more. Tagged areas include LLM, Open Source, Self-Hosted, Ollama, and Chat UI.
 
 
-  The Open WebUI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Open WebUI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Open WebUI''s developer surface includes support, changelog, API reference, getting-started guide, authentication, engineering blog, and 30 more developer resources.'
+  Open WebUI''s developer surface includes support, changelog, API reference, getting-started guide, authentication, engineering blog, and 31 more developer resources.'
 plans:
 - name: Open WebUI Plans Pricing
   plan_count: 1
   slug: open-webui-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Open WebUI Rate Limits
@@ -316,14 +337,14 @@ rules:
   slug: open-webui-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 45.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 1.02
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 21.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -331,25 +352,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.98
+    base: 45.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.14
+    uncapped: 45.85
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 34
     catalog_earned: 55.2
     catalog_earned_first_party: 0.0
     catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 15.8
+  delta: 1.8
   facets:
     access_clarity: 4.3
     contract_governance: 22.0
-    contract_quality: 58.6
+    contract_quality: 61.1
     developer_ergonomics: 69.1
     discoverability: 76.8
-    operational_transparency: 33.3
-  previous_composite: 28.3
+    operational_transparency: 40.5
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,10 +386,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

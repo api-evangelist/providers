@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 110
   human_in_the_loop: 1
@@ -51,143 +55,8 @@ agentic_access:
   operation_count: 170
   slug: aghanim-agentic-access
   summary_line: 170 operations · 110 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Achievements API from Aghanim — 3 operation(s) for achievements.
-  name: Aghanim Achievements API
-  slug: aghanim-achievements-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Coupons API from Aghanim — 3 operation(s) for coupons.
-  name: Aghanim Coupons API
-  slug: aghanim-coupons-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Creators API from Aghanim — 4 operation(s) for creators.
-  name: Aghanim Creators API
-  slug: aghanim-creators-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Daily Rewards API from Aghanim — 3 operation(s) for daily rewards.
-  name: Aghanim Daily Rewards API
-  slug: aghanim-daily-rewards-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The GDPR Requests API from Aghanim — 1 operation(s) for gdpr requests.
-  name: Aghanim GDPR Requests API
-  slug: aghanim-gdpr-requests-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Item Categories API from Aghanim — 2 operation(s) for item categories.
-  name: Aghanim Item Categories API
-  slug: aghanim-item-categories-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Items API from Aghanim — 3 operation(s) for items.
-  name: Aghanim Items API
-  slug: aghanim-items-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Leaderboards API from Aghanim — 5 operation(s) for leaderboards.
-  name: Aghanim Leaderboards API
-  slug: aghanim-leaderboards-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The LiveOps API from Aghanim — 5 operation(s) for liveops.
-  name: Aghanim LiveOps API
-  slug: aghanim-liveops-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Locales API from Aghanim — 2 operation(s) for locales.
-  name: Aghanim Locales API
-  slug: aghanim-locales-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Loyalty Program API from Aghanim — 4 operation(s) for loyalty program.
-  name: Aghanim Loyalty Program API
-  slug: aghanim-loyalty-program-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The News API from Aghanim — 2 operation(s) for news.
-  name: Aghanim News API
-  slug: aghanim-news-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Orders API from Aghanim — 4 operation(s) for orders.
-  name: Aghanim Orders API
-  slug: aghanim-orders-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Pages API from Aghanim — 3 operation(s) for pages.
-  name: Aghanim Pages API
-  slug: aghanim-pages-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Payments API from Aghanim — 1 operation(s) for payments.
-  name: Aghanim Payments API
-  slug: aghanim-payments-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Players API from Aghanim — 4 operation(s) for players.
-  name: Aghanim Players API
-  slug: aghanim-players-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Players' Marketing Consents API from Aghanim — 2 operation(s) for players' marketing consents.
-  name: Aghanim Players' Marketing Consents API
-  slug: aghanim-players-marketing-consents-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Players' Subscriptions API from Aghanim — 3 operation(s) for players' subscriptions.
-  name: Aghanim Players' Subscriptions API
-  slug: aghanim-players-subscriptions-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Price Points API from Aghanim — 1 operation(s) for price points.
-  name: Aghanim Price Points API
-  slug: aghanim-price-points-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Price Templates API from Aghanim — 2 operation(s) for price templates.
-  name: Aghanim Price Templates API
-  slug: aghanim-price-templates-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Segmentation API from Aghanim — 5 operation(s) for segmentation.
-  name: Aghanim Segmentation API
-  slug: aghanim-segmentation-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Store Promotions API from Aghanim — 5 operation(s) for store promotions.
-  name: Aghanim Store Promotions API
-  slug: aghanim-store-promotions-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Stores API from Aghanim — 11 operation(s) for stores.
-  name: Aghanim Stores API
-  slug: aghanim-stores-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Translation Glossaries API from Aghanim — 2 operation(s) for translation glossaries.
-  name: Aghanim Translation Glossaries API
-  slug: aghanim-translation-glossaries-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Users API from Aghanim — 5 operation(s) for users.
-  name: Aghanim Users API
-  slug: aghanim-users-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Videos API from Aghanim — 2 operation(s) for videos.
-  name: Aghanim Videos API
-  slug: aghanim-videos-api
-- baseURL: https://api.aghanim.com/s2s
-  baseurl_source: declared
-  description: The Webhooks API from Aghanim — 4 operation(s) for webhooks.
-  name: Aghanim Webhooks API
-  slug: aghanim-webhooks-api
 - baseURL: https://api.aghanim.com/s2s
   baseurl_source: declared
   description: Collections that group news posts
@@ -213,7 +82,142 @@ apis:
   description: Rules that build the store and decide who can open it
   name: Aghanim Store Rules API
   slug: aghanim-store-rules-api
-artifact_total: 181
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Achievements API from Aghanim, for achievements.
+  name: Aghanim Achievements API
+  slug: aghanim-achievements-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Coupons API from Aghanim, for coupons.
+  name: Aghanim Coupons API
+  slug: aghanim-coupons-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Creators API from Aghanim, for creators.
+  name: Aghanim Creators API
+  slug: aghanim-creators-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Daily Rewards API from Aghanim, for daily rewards.
+  name: Aghanim Daily Rewards API
+  slug: aghanim-daily-rewards-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The GDPR Requests API from Aghanim, for gdpr requests.
+  name: Aghanim GDPR Requests API
+  slug: aghanim-gdpr-requests-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Item Categories API from Aghanim, for item categories.
+  name: Aghanim Item Categories API
+  slug: aghanim-item-categories-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Items API from Aghanim, for items.
+  name: Aghanim Items API
+  slug: aghanim-items-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Leaderboards API from Aghanim, for leaderboards.
+  name: Aghanim Leaderboards API
+  slug: aghanim-leaderboards-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The LiveOps API from Aghanim, for liveops.
+  name: Aghanim Live Ops API
+  slug: aghanim-liveops-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Locales API from Aghanim, for locales.
+  name: Aghanim Locales API
+  slug: aghanim-locales-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Loyalty Program API from Aghanim, for loyalty program.
+  name: Aghanim Loyalty Program API
+  slug: aghanim-loyalty-program-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The News API from Aghanim, for news.
+  name: Aghanim News API
+  slug: aghanim-news-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Orders API from Aghanim, for orders.
+  name: Aghanim Orders API
+  slug: aghanim-orders-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Pages API from Aghanim, for pages.
+  name: Aghanim Pages API
+  slug: aghanim-pages-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Payments API from Aghanim, for payments.
+  name: Aghanim Payments API
+  slug: aghanim-payments-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Players API from Aghanim, for players.
+  name: Aghanim Players API
+  slug: aghanim-players-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Players' Marketing Consents API from Aghanim, for players' marketing consents.
+  name: Aghanim Players' Marketing Consents API
+  slug: aghanim-players-marketing-consents-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Players' Subscriptions API from Aghanim, for players' subscriptions.
+  name: Aghanim Players' Subscriptions API
+  slug: aghanim-players-subscriptions-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Price Points API from Aghanim, for price points.
+  name: Aghanim Price Points API
+  slug: aghanim-price-points-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Price Templates API from Aghanim, for price templates.
+  name: Aghanim Price Templates API
+  slug: aghanim-price-templates-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Segmentation API from Aghanim, for segmentation.
+  name: Aghanim Segmentation API
+  slug: aghanim-segmentation-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Store Promotions API from Aghanim, for store promotions.
+  name: Aghanim Store Promotions API
+  slug: aghanim-store-promotions-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Stores API from Aghanim, for stores.
+  name: Aghanim Stores API
+  slug: aghanim-stores-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Translation Glossaries API from Aghanim, for translation glossaries.
+  name: Aghanim Translation Glossaries API
+  slug: aghanim-translation-glossaries-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Users API from Aghanim, for users.
+  name: Aghanim Users API
+  slug: aghanim-users-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Videos API from Aghanim, for videos.
+  name: Aghanim Videos API
+  slug: aghanim-videos-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: The Webhooks API from Aghanim, for webhooks.
+  name: Aghanim Webhooks API
+  slug: aghanim-webhooks-api
+artifact_total: 193
 asyncapis:
 - description: ''
   name: Aghanim Webhooks
@@ -301,6 +305,16 @@ collections:
   name: Aghanim Server-to-Server Achievements Webhooks API
   slug: open-aghanim-webhooks-api
 common:
+- group: build
+  href: https://artifacts.apis.io/aghanim/packages/aghanim-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/aghanim-packages.yml
+- group: build
+  href: https://artifacts.apis.io/aghanim/packages/aghanim-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aghanim-packages.yml
 - group: design
   href: https://artifacts.apis.io/aghanim/rules/aghanim-rules.yml
   title: ''
@@ -346,7 +360,7 @@ common:
   url: https://www.aghanim.com/
 - group: other
   href: https://artifacts.apis.io/aghanim/capabilities/aghanim-capability-edges.yml
-  title: ''
+  title: Aghanim Business Capability Map
   type: CapabilityMap
   url: capabilities/aghanim-capability-edges.yml
 - group: other
@@ -505,6 +519,18 @@ json_schemas:
 - name: SubscriptionRead
   property_count: 38
   slug: aghanim-aghanim-subscription-item-schemas-subscription-read
+- name: ArticleCollectionBulkUpdate
+  property_count: 2
+  slug: aghanim-article-collection-bulk-update
+- name: ArticleCollectionCreate
+  property_count: 9
+  slug: aghanim-article-collection-create
+- name: ArticleCollectionRead
+  property_count: 11
+  slug: aghanim-article-collection-read
+- name: ArticleCollectionUpdate
+  property_count: 9
+  slug: aghanim-article-collection-update
 - name: AuthenticateRequest
   property_count: 1
   slug: aghanim-authenticate-request
@@ -553,12 +579,27 @@ json_schemas:
 - name: DailyRewardUpdate
   property_count: 13
   slug: aghanim-daily-reward-update
+- name: DisputeEvidenceFileCreate
+  property_count: 3
+  slug: aghanim-dispute-evidence-file-create
+- name: DisputeEvidenceRead
+  property_count: 9
+  slug: aghanim-dispute-evidence-read
+- name: DisputeEvidenceUpsert
+  property_count: 5
+  slug: aghanim-dispute-evidence-upsert
+- name: DisputeRead
+  property_count: 20
+  slug: aghanim-dispute-read
 - name: EmailMarketingConsentGrant
   property_count: 1
   slug: aghanim-email-marketing-consent-grant
 - name: Event
   property_count: 3
   slug: aghanim-event
+- name: FraudAlertRead
+  property_count: 13
+  slug: aghanim-fraud-alert-read
 - name: GDPRDataRemovalRequest
   property_count: 3
   slug: aghanim-gdprdata-removal-request
@@ -700,6 +741,9 @@ json_schemas:
 - name: PaginatedResponse[list[aghanim.creator.schemas.CreatorRead]]
   property_count: 5
   slug: aghanim-paginated-response-list-aghanim-creator-schemas-creator-read
+- name: Pagination
+  property_count: 2
+  slug: aghanim-pagination
 - name: PaymentRead
   property_count: 40
   slug: aghanim-payment-read
@@ -739,6 +783,9 @@ json_schemas:
 - name: SegmentUpdate
   property_count: 6
   slug: aghanim-segment-update
+- name: StoreGraphUpdate
+  property_count: 5
+  slug: aghanim-store-graph-update
 - name: StoreItemBulkUpdate
   property_count: 41
   slug: aghanim-store-item-bulk-update
@@ -763,6 +810,9 @@ json_schemas:
 - name: StorePromotionUpdate
   property_count: 30
   slug: aghanim-store-promotion-update
+- name: StoreRulesRead
+  property_count: 5
+  slug: aghanim-store-rules-read
 - name: TranslationGlossaryCreate
   property_count: 3
   slug: aghanim-translation-glossary-create
@@ -821,37 +871,37 @@ modified: '2026-07-17'
 name: Aghanim
 nav: Providers
 network: true
-overview: 'Aghanim publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Achievements API, Coupons API, Creators API, and 29 more. Tagged areas include Company, Mobile Games, Game Publishing, Direct to Consumer, and Payments.
+overview: 'Aghanim publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Article Collections API, Articles API, Disputes API, and 29 more. Tagged areas include Company, Mobile Games, Game Publishing, Direct to Consumer, and Payments.
 
 
   The Aghanim catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Aghanim''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, signup flow, support, and 30 more developer resources.'
-random_paper: 25
+  Aghanim''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, signup flow, support, and 32 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Aghanim API Rules
-  rule_count: 62
+  rule_count: 65
   severity_counts:
     error: 49
     hint: 0
-    info: 2
-    warn: 11
+    info: 1
+    warn: 15
   slug: aghanim-rules
 score:
   band: strong
-  composite: 56.2
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.23
+      contribution: 1.47
       facet: regulatory
       mean: 19.5
-      score: 27.7
+      score: 29.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -859,32 +909,32 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 53.42
+    base: 56.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.16
+    uncapped: 59.2
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 62.8
+    artifact_dirs: 44
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 3.0
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 81.6
-    developer_ergonomics: 57.6
-    discoverability: 73.2
+    contract_quality: 85.1
+    developer_ergonomics: 64.5
+    discoverability: 78.6
     operational_transparency: 42.9
-  previous_composite: 51.2
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 62.5
+      marker_coverage: 100.0
       total: 32
     mcp: derived
     skills: derived
@@ -897,10 +947,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

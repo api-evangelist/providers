@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public MCP API providing access to registered MCP servers, agent skills, and plugins.
@@ -162,7 +166,7 @@ overview: 'Plug and Ship is listed with 2 APIs on the [APIs.io](https://apis.io/
 
 
   Plug and Ship''s developer surface includes documentation and 16 more developer resources.'
-random_paper: 7
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -178,20 +182,20 @@ rules:
   slug: plugandship-dev-rules
 score:
   band: emerging
-  composite: 25.1
+  composite: 25.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.19
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 16.4
       weight: 0.15
     base: 24.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.12
+    uncapped: 24.98
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
@@ -211,7 +215,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.2
+  previous_composite: 25.1
   provenance:
     conformance: first-party
     contracts:
@@ -225,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

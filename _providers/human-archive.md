@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -104,21 +108,21 @@ overview: 'Human Archive is profiled on the [APIs.io](https://apis.io/) network.
 
 
   Human Archive''s developer surface includes support and 9 more developer resources.'
-random_paper: 4
+random_paper: 0
 score:
   band: minimal
   composite: 10.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.59
+      contribution: -1.5
       facet: regulatory
       mean: 17.9
-      score: 7.3
+      score: 7.9
       weight: 0.15
     base: 12.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.55
+    uncapped: 10.64
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -141,9 +145,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

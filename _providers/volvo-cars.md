@@ -27,23 +27,27 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-12-12'
-api_count: 4
+  score: 20.5
+  scored_at: '2026-12-20'
+api_count: 5
 apis:
 - description: Receive vehicle data and send commands to the vehicle. Vehicle data covers status, diagnostics, statistics, and metadata — including odometer, fuel amount, tyre pressures, brake status, engine status,
   name: Volvo Cars Connected Vehicle API
@@ -57,8 +61,46 @@ apis:
 - description: 'API for managing wallboxes, charging sessions, and user ID tokens — the device-side counterpart to the vehicle-side Energy API. Enables integrations that pair a home charger or public charging device '
   name: Volvo Cars Energy Device API
   slug: volvo-cars-energy-device-api
-artifact_total: 18
+- description: Volvo Cars API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-12); not the provider's own document.
+  name: Volvo Cars API
+  slug: volvo-cars-api
+artifact_total: 20
 common:
+- group: design
+  href: https://artifacts.apis.io/volvo-cars/rules/volvo-cars-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/volvo-cars-rules.yml
+- group: design
+  href: https://artifacts.apis.io/volvo-cars/vocabulary/volvo-cars-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/volvo-cars-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/volvo-cars/conformance/volvo-cars-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/volvo-cars-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/volvo-cars/llms/volvo-cars-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/volvo-cars-llms.txt
+- group: other
+  href: https://artifacts.apis.io/volvo-cars/hosts/volvo-cars-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/volvo-cars-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/volvo-cars/integrations/volvo-cars-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/volvo-cars-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/volvo-cars/vendors/volvo-cars-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/volvo-cars-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -69,111 +111,111 @@ common:
   type: DomainSecurity
   url: security/volvo-cars-domain-security.yml
 - group: start
-  title: ''
+  title: Volvo Cars Developer Portal
   type: Portal
   url: https://developer.volvocars.com/
 - group: docs
-  title: ''
+  title: APIs Overview
   type: Documentation
   url: https://developer.volvocars.com/apis/
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://developer.volvocars.com/apis/docs/getting-started/
 - group: docs
-  title: ''
+  title: Authorisation
   type: Documentation
   url: https://developer.volvocars.com/apis/docs/authorisation/
 - group: docs
-  title: ''
+  title: Test Access Tokens
   type: Documentation
   url: https://developer.volvocars.com/apis/docs/test-access-tokens/
 - group: docs
-  title: ''
+  title: Observability
   type: Documentation
   url: https://developer.volvocars.com/apis/docs/observability/
 - group: company
-  title: ''
+  title: News
   type: Blog
   url: https://developer.volvocars.com/news/
 - group: commercial
-  title: ''
+  title: Developer Portal Terms and Conditions
   type: TermsOfService
   url: https://developer.volvocars.com/terms-and-conditions/
 - group: commercial
-  title: ''
+  title: APIs Terms and Conditions
   type: TermsOfService
   url: https://developer.volvocars.com/terms-and-conditions/apis-terms-and-conditions/
 - group: other
-  title: ''
+  title: Supported Locations
   type: Regions
   url: https://developer.volvocars.com/terms-and-conditions/apis-supported-locations/
 - group: commercial
-  title: ''
+  title: Cookie Notice
   type: PrivacyPolicy
   url: https://developer.volvocars.com/cookies/
 - group: commercial
-  title: ''
+  title: Customer Privacy Policy
   type: PrivacyPolicy
   url: https://www.volvocars.com/intl/legal/privacy/customer-privacy-policy/
 - group: docs
-  title: ''
+  title: Open Source
   type: Documentation
   url: https://developer.volvocars.com/open-source/
 - group: build
-  title: ''
+  title: Volvo Cars on GitHub
   type: GitHubOrganization
   url: https://github.com/volvo-cars
 - group: build
-  title: ''
+  title: Developer Portal API Samples
   type: CodeExamples
   url: https://github.com/volvo-cars/developer-portal-api-samples
 - group: build
-  title: ''
+  title: OAuth2 Code Flow Sample
   type: CodeExamples
   url: https://github.com/volvo-cars/developer-portal-api-samples/tree/main/oauth2-code-flow-sample
 - group: build
-  title: ''
+  title: Android Automotive Media Sample
   type: CodeExamples
   url: https://github.com/volvo-cars/automotive-media-sample
 - group: build
-  title: ''
+  title: Web Platform Examples
   type: CodeExamples
   url: https://github.com/volvo-cars/web-platform-examples
 - group: build
-  title: ''
+  title: Android Automotive Wearable Monitoring Sample
   type: CodeExamples
   url: https://github.com/volvo-cars/sample-android-automotive-wearable-monitoring
 - group: docs
-  title: ''
+  title: In-Car Apps (Android Automotive)
   type: Documentation
   url: https://developer.volvocars.com/in-car-apps/
 - group: build
-  title: ''
+  title: Volvo XC40 Recharge Android Automotive Emulator
   type: Tools
   url: https://developer.volvocars.com/in-car-apps/android-emulator-xc40/
 - group: docs
-  title: ''
+  title: Android for Cars (Google)
   type: Documentation
   url: https://developer.android.com/cars
 - group: docs
-  title: ''
+  title: 3D Assets and Simulator
   type: Documentation
   url: https://developer.volvocars.com/3d/
 - group: docs
-  title: ''
+  title: Resources
   type: Documentation
   url: https://developer.volvocars.com/resources/
 - group: operate
-  title: ''
+  title: Developer Portal Support
   type: Support
   url: mailto:developer.portal@volvocars.com
 - group: operate
-  title: ''
+  title: Open Source Program Office
   type: Support
   url: mailto:opensource@volvocars.com
 - group: other
-  title: ''
+  title: Magic Mirror — Featured Project
   type: CaseStudies
   url: https://magicmirror.builders/
 - group: auth
@@ -192,6 +234,18 @@ common:
   title: ''
   type: Regions
   url: ''
+coverage:
+  checked: '2026-12-12'
+  detail: OpenAPI specification endpoints on developer.volvocars.com require authentication (403 responses).
+  evidence:
+  - status: 403
+    url: https://developer.volvocars.com/apis/connected-vehicle/v2/specification/
+  - status: 403
+    url: https://developer.volvocars.com/apis/energy/v2/specification/
+  - status: 403
+    url: https://developer.volvocars.com/apis/location/v1/specification/
+  reason: auth-required
+  state: gated
 created: '2026-05-25T00:00:00.000Z'
 description: Volvo Cars is a Swedish premium automotive OEM (headquartered in Gothenburg, owned by Geely) that operates the Volvo Cars Developer Portal as the public face of its connected-vehicle platform. The portal exposes the Connected Vehicle API, Energy API, Energy Device API, and Location API for third-party developers to build applications around real Volvo cars equipped with Volvo On Call or Google Built-In. APIs use OAuth 2.0 against Volvo ID with explicit owner consent, a VCC-API-Key client identifier, and a free tier capped at 10,000 calls per day per app. The portal also covers Android Automotive in-car app development with an official XC40 Recharge emulator, 3D assets and simulator resources, and an active open-source program at github.com/volvo-cars.
 features:
@@ -214,37 +268,53 @@ modified: '2026-09-16'
 name: Volvo Cars
 nav: Providers
 network: true
-overview: 'Volvo Cars is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Connected Vehicle API, Energy API, Location API, and 1 more. Tagged areas include Automotive, Connected Vehicles, Electric Vehicles, Telematics, and Android Automotive.
+overview: 'Volvo Cars is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Connected Vehicle API, Energy API, Location API, and 2 more. Tagged areas include Automotive, Connected Vehicles, Electric Vehicles, Telematics, and Android Automotive.
 
 
-  Volvo Cars'' developer surface includes developer portal, documentation, getting-started guide, engineering blog, code examples, tooling, support, and 22 more developer resources.'
-random_paper: 0
+  The Volvo Cars catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Volvo Cars'' developer surface includes developer portal, documentation, getting-started guide, engineering blog, code examples, tooling, support, and 29 more developer resources.'
+random_paper: 36
+rules:
+- authorship: generated
+  effective_rule_count: 68
+  extends:
+  - spectral:oas
+  name: Volvo Cars API Rules
+  rule_count: 27
+  severity_counts:
+    error: 25
+    hint: 0
+    info: 1
+    warn: 1
+  slug: volvo-cars-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 26.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 19.8
       weight: 0.15
-    base: 29.11
+    base: 26.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.9
+    uncapped: 26.85
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 35.0
+    artifact_dirs: 19
+    catalog_earned: 40.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 80.0
+    catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.0
   facets:
     access_clarity: 17.0
-    contract_governance: 0.0
-    contract_quality: 36.3
+    contract_governance: 22.0
+    contract_quality: 13.9
     developer_ergonomics: 48.8
     discoverability: 62.5
     operational_transparency: 4.8
@@ -256,16 +326,23 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 29.1
-  provenance: null
+  previous_composite: 28.9
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

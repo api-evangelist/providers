@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-12-12'
+  score: 42.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -673,7 +677,7 @@ common:
   url: vendors/servicenow-vendors.yml
 - group: other
   href: https://artifacts.apis.io/servicenow/capabilities/servicenow-capability-edges.yml
-  title: ''
+  title: ServiceNow Business Capability Map
   type: CapabilityMap
   url: capabilities/servicenow-capability-edges.yml
 - group: agent
@@ -758,47 +762,47 @@ common:
   url: security/servicenow-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/servicenow/overlays/servicenow-table-api-overlay.yaml
-  title: ''
+  title: ServiceNow Table API Overlay
   type: Overlay
   url: overlays/servicenow-table-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/servicenow/overlays/servicenow-aggregate-api-overlay.yaml
-  title: ''
+  title: ServiceNow Aggregate API Overlay
   type: Overlay
   url: overlays/servicenow-aggregate-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/servicenow/overlays/servicenow-attachment-api-overlay.yaml
-  title: ''
+  title: ServiceNow Attachment API Overlay
   type: Overlay
   url: overlays/servicenow-attachment-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/servicenow/overlays/servicenow-change-management-api-overlay.yaml
-  title: ''
+  title: ServiceNow Change Management API Overlay
   type: Overlay
   url: overlays/servicenow-change-management-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/servicenow/overlays/servicenow-cmdb-instance-api-overlay.yaml
-  title: ''
+  title: ServiceNow CMDB Instance API Overlay
   type: Overlay
   url: overlays/servicenow-cmdb-instance-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/servicenow/overlays/servicenow-import-set-api-overlay.yaml
-  title: ''
+  title: ServiceNow Import Set API Overlay
   type: Overlay
   url: overlays/servicenow-import-set-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/servicenow/overlays/servicenow-service-catalog-api-overlay.yaml
-  title: ''
+  title: ServiceNow Service Catalog API Overlay
   type: Overlay
   url: overlays/servicenow-service-catalog-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/servicenow/overlays/servicenow-contact-api-overlay.yaml
-  title: ''
+  title: ServiceNow Contact API Overlay
   type: Overlay
   url: overlays/servicenow-contact-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/servicenow/overlays/servicenow-trouble-ticket-overlay.yaml
-  title: ''
+  title: ServiceNow Trouble Ticket API Overlay
   type: Overlay
   url: overlays/servicenow-trouble-ticket-overlay.yaml
 - group: build
@@ -807,304 +811,304 @@ common:
   url: https://www.postman.com/kinlaneapi/servicenow/overview
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-add-incident-worknote-workflow.yml
-  title: ''
+  title: ServiceNow Add Incident Work Note
   type: Arazzo
   url: arazzo/servicenow-add-incident-worknote-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-assign-open-tasks-workflow.yml
-  title: ''
+  title: ServiceNow Assign Open Task
   type: Arazzo
   url: arazzo/servicenow-assign-open-tasks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-bulk-import-records-workflow.yml
-  title: ''
+  title: ServiceNow Bulk Import Records
   type: Arazzo
   url: arazzo/servicenow-bulk-import-records-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-cart-checkout-workflow.yml
-  title: ''
+  title: ServiceNow Cart Checkout
   type: Arazzo
   url: arazzo/servicenow-cart-checkout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-change-add-task-workflow.yml
-  title: ''
+  title: ServiceNow Add Task to Change Request
   type: Arazzo
   url: arazzo/servicenow-change-add-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-close-problem-workflow.yml
-  title: ''
+  title: ServiceNow Close Problem
   type: Arazzo
   url: arazzo/servicenow-close-problem-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-create-change-request-then-approve-workflow.yml
-  title: ''
+  title: ServiceNow Create and Approve Normal Change
   type: Arazzo
   url: arazzo/servicenow-create-change-request-then-approve-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-create-emergency-change-workflow.yml
-  title: ''
+  title: ServiceNow Create Emergency Change With Task
   type: Arazzo
   url: arazzo/servicenow-create-emergency-change-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-create-incident-then-update-workflow.yml
-  title: ''
+  title: ServiceNow Create Incident Then Triage
   type: Arazzo
   url: arazzo/servicenow-create-incident-then-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-create-problem-from-incident-workflow.yml
-  title: ''
+  title: ServiceNow Create Problem From Incident
   type: Arazzo
   url: arazzo/servicenow-create-problem-from-incident-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-create-trouble-ticket-then-update-workflow.yml
-  title: ''
+  title: ServiceNow Create Trouble Ticket Then Update
   type: Arazzo
   url: arazzo/servicenow-create-trouble-ticket-then-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-escalate-trouble-ticket-workflow.yml
-  title: ''
+  title: ServiceNow Escalate Trouble Ticket
   type: Arazzo
   url: arazzo/servicenow-escalate-trouble-ticket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-import-set-load-workflow.yml
-  title: ''
+  title: ServiceNow Import Set Load and Verify
   type: Arazzo
   url: arazzo/servicenow-import-set-load-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-incident-backlog-report-workflow.yml
-  title: ''
+  title: ServiceNow Incident Backlog Report
   type: Arazzo
   url: arazzo/servicenow-incident-backlog-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-incident-with-attachment-workflow.yml
-  title: ''
+  title: ServiceNow Incident With Attachment
   type: Arazzo
   url: arazzo/servicenow-incident-with-attachment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-link-ci-to-incident-workflow.yml
-  title: ''
+  title: ServiceNow Link Configuration Item to Incident
   type: Arazzo
   url: arazzo/servicenow-link-ci-to-incident-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-onboard-contact-workflow.yml
-  title: ''
+  title: ServiceNow Onboard Contact
   type: Arazzo
   url: arazzo/servicenow-onboard-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-order-catalog-item-workflow.yml
-  title: ''
+  title: ServiceNow Order Catalog Item
   type: Arazzo
   url: arazzo/servicenow-order-catalog-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-publish-knowledge-article-workflow.yml
-  title: ''
+  title: ServiceNow Publish Knowledge Article
   type: Arazzo
   url: arazzo/servicenow-publish-knowledge-article-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-resolve-incident-workflow.yml
-  title: ''
+  title: ServiceNow Resolve Incident
   type: Arazzo
   url: arazzo/servicenow-resolve-incident-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-standard-change-from-template-workflow.yml
-  title: ''
+  title: ServiceNow Standard Change From Template
   type: Arazzo
   url: arazzo/servicenow-standard-change-from-template-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-table-record-crud-workflow.yml
-  title: ''
+  title: ServiceNow Table Record Lifecycle
   type: Arazzo
   url: arazzo/servicenow-table-record-crud-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-update-ci-attributes-workflow.yml
-  title: ''
+  title: ServiceNow Update Configuration Item Attributes
   type: Arazzo
   url: arazzo/servicenow-update-ci-attributes-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/arazzo/servicenow-upsert-contact-workflow.yml
-  title: ''
+  title: ServiceNow Upsert Contact
   type: Arazzo
   url: arazzo/servicenow-upsert-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/servicenow/json-ld/servicenow-context.jsonld
-  title: ''
+  title: ServiceNow JSON-LD Context
   type: JSONLD
   url: json-ld/servicenow-context.jsonld
 - group: docs
   href: https://artifacts.apis.io/servicenow/json-schema/servicenow-incident-schema.json
-  title: ''
+  title: ServiceNow Incident Schema
   type: JSONSchema
   url: json-schema/servicenow-incident-schema.json
 - group: docs
   href: https://artifacts.apis.io/servicenow/json-schema/servicenow-change-request-schema.json
-  title: ''
+  title: ServiceNow Change Request Schema
   type: JSONSchema
   url: json-schema/servicenow-change-request-schema.json
 - group: docs
   href: https://artifacts.apis.io/servicenow/json-schema/servicenow-configuration-item-schema.json
-  title: ''
+  title: ServiceNow Configuration Item Schema
   type: JSONSchema
   url: json-schema/servicenow-configuration-item-schema.json
 - group: docs
   href: https://artifacts.apis.io/servicenow/json-schema/servicenow-catalog-request-schema.json
-  title: ''
+  title: ServiceNow Catalog Request Schema
   type: JSONSchema
   url: json-schema/servicenow-catalog-request-schema.json
 - group: docs
   href: https://artifacts.apis.io/servicenow/json-schema/servicenow-user-schema.json
-  title: ''
+  title: ServiceNow User Schema
   type: JSONSchema
   url: json-schema/servicenow-user-schema.json
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.servicenow.com/
 - group: start
-  title: ''
+  title: Developer Portal
   type: Portal
   url: https://developer.servicenow.com
 - group: company
-  title: ''
+  title: Developer blog - ServiceNow Community
   type: Blog
   url: https://www.servicenow.com/community/developer-blog/bg-p/developer-blog
 - group: other
-  title: ''
+  title: Events - ServiceNow Community
   type: Events
   url: https://www.servicenow.com/community/events/ct-p/TopLevel_Events
 - group: operate
-  title: ''
+  title: Developer forum - ServiceNow Community
   type: Forums
   url: https://www.servicenow.com/community/developer-forum/bd-p/developer-forum
 - group: operate
-  title: ''
+  title: Community
   type: Community
   url: https://www.servicenow.com/community/
 - group: docs
-  title: ''
+  title: Product Documentation | ServiceNow
   type: Documentation
   url: https://www.servicenow.com/docs/
 - group: docs
-  title: ''
+  title: REST API Reference
   type: APIReference
   url: https://www.servicenow.com/docs/bundle/yokohama-api-reference/page/integrate/inbound-rest/concept/c_RESTAPI.html
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://developer.servicenow.com/dev.do#!/learn/learning-plans/tokyo/new_to_servicenow/app_store_learnv2_rest_tokyo_rest_api_explorer
 - group: auth
-  title: ''
+  title: OAuth 2.0 Authentication
   type: Authentication
   url: https://www.servicenow.com/docs/bundle/yokohama-platform-security/page/administer/security/concept/c_OAuthApplications.html
 - group: operate
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: https://www.servicenow.com/docs/bundle/yokohama-api-reference/page/integrate/inbound-rest/concept/c_RESTAPI.html
 - group: operate
-  title: ''
+  title: ServiceNow Status
   type: StatusPage
   url: https://status.servicenow.com
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://support.servicenow.com
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.servicenow.com/products/pricing.html
 - group: commercial
-  title: ''
+  title: Website terms of use - ServiceNow
   type: TermsOfService
   url: https://www.servicenow.com/terms-of-use.html
 - group: commercial
-  title: ''
+  title: Website and Events Privacy Statement - ServiceNow
   type: PrivacyPolicy
   url: https://www.servicenow.com/privacy-statement.html
 - group: operate
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: https://www.servicenow.com/docs/bundle/yokohama-release-notes/page/release-notes/family-release-notes.html
 - group: build
-  title: ''
+  title: ServiceNow GitHub Organization
   type: GitHubOrganization
   url: https://github.com/ServiceNow
 - group: build
-  title: ''
+  title: ServiceNow Developer Program GitHub
   type: GitHubOrganization
   url: https://github.com/ServiceNowDevProgram
 - group: build
-  title: ''
+  title: ServiceNow SDK
   type: GitHubRepository
   url: https://github.com/ServiceNow/sdk
 - group: build
-  title: ''
+  title: ServiceNow SDK on npm
   type: SDKs
   url: https://www.npmjs.com/package/@servicenow/sdk
 - group: docs
-  title: ''
+  title: ServiceNow SDK Documentation
   type: Documentation
   url: https://www.servicenow.com/docs/bundle/yokohama-application-development/page/build/servicenow-sdk/concept/servicenow-sdk-landing.html
 - group: operate
-  title: ''
+  title: ServiceNow on Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/servicenow
 - group: start
-  title: ''
+  title: Developer Portal Sign Up
   type: Signup
   url: https://developer.servicenow.com/dev.do
 - group: start
-  title: ''
+  title: Developer Portal Login
   type: Login
   url: https://developer.servicenow.com/dev.do
 - group: learn
-  title: ''
+  title: ServiceNow on YouTube
   type: YouTube
   url: https://www.youtube.com/user/serviceaborad
 - group: operate
-  title: ''
+  title: Inbound REST API Rate Limiting
   type: RateLimits
   url: https://www.servicenow.com/docs/bundle/yokohama-api-reference/page/integrate/inbound-rest/concept/inbound-REST-API-rate-limiting.html
 - group: docs
-  title: ''
+  title: REST API Explorer
   type: Documentation
   url: https://www.servicenow.com/docs/bundle/yokohama-api-reference/page/integrate/inbound-rest/concept/use-REST-API-Explorer.html
 - group: docs
-  title: ''
+  title: Export OpenAPI Specification
   type: Documentation
   url: https://www.servicenow.com/docs/bundle/yokohama-api-reference/page/integrate/inbound-rest/task/export-openapi-specification.html
 - group: build
-  title: ''
+  title: PySNC - Python API for ServiceNow
   type: GitHubRepository
   url: https://github.com/ServiceNow/PySNC
 - group: build
-  title: ''
+  title: PySNC on PyPI
   type: SDKs
   url: https://pypi.org/project/pysnc/
 - group: docs
-  title: ''
+  title: PySNC Documentation
   type: Documentation
   url: https://servicenow.github.io/PySNC/
 - group: auth
-  title: ''
+  title: Enable OAuth with Inbound REST
   type: Authentication
   url: https://www.servicenow.com/docs/bundle/yokohama-api-reference/page/integrate/inbound-rest/task/t_EnableOAuthWithREST.html
 - group: other
-  title: ''
+  title: ServiceNow on X
   type: X
   url: https://x.com/ServiceNow
 - group: company
-  title: ''
+  title: ServiceNow on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/servicenow
 - group: start
-  title: ''
+  title: Training and Certifications
   type: GettingStarted
   url: https://www.servicenow.com/university/training-and-certification.html
 - group: docs
-  title: ''
+  title: APIs and Integration Tools
   type: Documentation
   url: https://www.servicenow.com/products/api-integrations.html
 - group: docs
-  title: ''
+  title: Yokohama REST API Reference
   type: APIReference
   url: https://developer.servicenow.com/dev.do#!/reference/api/yokohama/rest/
 - group: design
@@ -1163,7 +1167,7 @@ common:
   type: Vocabulary
   url: vocabulary/servicenow-vocabulary.yaml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ServiceNow/saai-skill-feedback
 - group: company
@@ -1171,7 +1175,7 @@ common:
   type: Blog
   url: https://www.servicenow.com/blogs.html
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/servicenowdevprogram/ServiceNow-SDK-CC-Starter
 created: '2025-01-08'
@@ -1765,7 +1769,7 @@ plans:
 - name: ServiceNow Plans Pricing
   plan_count: 1
   slug: servicenow-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: ServiceNow Rate Limits
@@ -1825,14 +1829,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.4
+  composite: 62.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 3.12
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 35.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1842,7 +1846,7 @@ score:
       weight: 0.1
     base: 60.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.39
+    uncapped: 62.78
   coverage:
     artifact_dirs: 47
     catalog_earned: 59.0
@@ -1850,7 +1854,7 @@ score:
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
@@ -1863,7 +1867,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.3
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1878,9 +1882,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

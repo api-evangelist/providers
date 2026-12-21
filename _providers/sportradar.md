@@ -29,23 +29,27 @@ agent_readiness:
     error_semantics: derived
     event_surface_described: false
     idempotency: na
-    markdown_negotiation: na
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-12-12'
+  score: 36.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -117,7 +121,7 @@ apis:
   description: WNBA Push Feeds deliver real-time game events, statistics, and clock updates over HTTP chunked streaming.
   name: Sportradar WNBA Push API
   slug: sportradar-wnba-push-api
-artifact_total: 60
+artifact_total: 61
 collections:
 - collection_type: open
   name: Sportradar Push Feeds Competitors API
@@ -156,6 +160,11 @@ collections:
   name: Sportradar Push Feeds Competitors WNBA Push API
   slug: open-sportradar-wnba-push-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/sportradar/mcp/sportradar-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/sportradar-mcp.yml
 - group: company
   title: ''
   type: Blog
@@ -259,7 +268,7 @@ common:
   url: https://sportradar.com/tag/news/
 - group: other
   href: https://artifacts.apis.io/sportradar/capabilities/sportradar-capability-edges.yml
-  title: ''
+  title: Sportradar Business Capability Map
   type: CapabilityMap
   url: capabilities/sportradar-capability-edges.yml
 - group: commercial
@@ -461,6 +470,10 @@ jsonld:
   property_count: 3
   slug: sportradar-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at developer.sportradar.com requiring an API key.
+  name: Sportradar MCP Server
+  slug: sportradar-mcp-yml
 modified: '2026-05-29'
 name: Sportradar
 nav: Providers
@@ -471,12 +484,12 @@ overview: 'Sportradar publishes 2 API contracts, indexed on the [APIs.io](https:
   The Sportradar catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sportradar''s developer surface includes engineering blog, changelog, sandbox, authentication, developer portal, documentation, getting-started guide, and 36 more developer resources.'
+  Sportradar''s developer surface includes engineering blog, changelog, sandbox, authentication, developer portal, documentation, getting-started guide, and 37 more developer resources.'
 plans:
 - name: Sportradar Plans Pricing
   plan_count: 1
   slug: sportradar-plans-pricing
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Sportradar Rate Limits
@@ -507,18 +520,18 @@ rules:
   slug: sportradar-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.4
       weight: 0.15
-    base: 49.76
+    base: 50.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.17
+    uncapped: 51.8
   coverage:
     artifact_dirs: 35
     catalog_earned: 62.0
@@ -526,15 +539,15 @@ score:
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.6
+  delta: 0.6
   facets:
     access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 70.3
+    contract_quality: 71.7
     developer_ergonomics: 55.8
-    discoverability: 76.8
+    discoverability: 78.3
     operational_transparency: 40.5
-  previous_composite: 36.6
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -543,16 +556,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 10
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

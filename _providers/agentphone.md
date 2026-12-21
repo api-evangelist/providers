@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.8
-  scored_at: '2026-12-12'
+  score: 65.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 0
@@ -291,7 +295,7 @@ common:
   url: https://www.agentphone.ai/
 - group: other
   href: https://artifacts.apis.io/agentphone/capabilities/agentphone-capability-edges.yml
-  title: ''
+  title: AgentPhone Business Capability Map
   type: CapabilityMap
   url: capabilities/agentphone-capability-edges.yml
 - group: other
@@ -461,7 +465,7 @@ common:
   type: DataLicense
   url: data-license/agentphone-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/agentphone-ai/skills
 coverage:
@@ -710,7 +714,7 @@ plans:
 - name: AgentPhone Plans Pricing
   plan_count: 0
   slug: agentphone-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: AgentPhone Rate Limits
@@ -730,14 +734,14 @@ rules:
   slug: agentphone-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.09
       facet: regulatory
       mean: 20.4
-      score: 20.0
+      score: 21.0
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -747,7 +751,7 @@ score:
       weight: 0.1
     base: 59.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.83
+    uncapped: 64.98
   coverage:
     artifact_dirs: 45
     catalog_earned: 62.8
@@ -755,7 +759,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.5
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -769,7 +773,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.3
+  previous_composite: 64.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -785,10 +789,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

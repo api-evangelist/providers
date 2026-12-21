@@ -16,7 +16,7 @@ common:
   type: IssueTracker
   url: https://github.com/protectwise/troika/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/protectwise/troika/blob/main/LICENSE
 - group: build
@@ -24,7 +24,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/protectwise
 - group: build
-  title: ''
+  title: troika
   type: SourceCode
   url: https://github.com/protectwise/troika
 created: '2026-07-17'
@@ -36,7 +36,7 @@ name: ProtectWise
 nav: Providers
 network: true
 overview: ProtectWise is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Network Detection and Response, Threat Detection, and Cybersecurity.
-random_paper: 5
+random_paper: 9
 slug: protectwise
 tags:
 - Company

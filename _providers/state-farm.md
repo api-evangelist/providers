@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -179,7 +183,7 @@ common:
   url: finops/state-farm-finops.yml
 - group: other
   href: https://artifacts.apis.io/state-farm/capabilities/state-farm-capability-edges.yml
-  title: ''
+  title: State Farm Business Capability Map
   type: CapabilityMap
   url: capabilities/state-farm-capability-edges.yml
 - group: agent
@@ -214,6 +218,10 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
+  url: https://developer.statefarm.com
+- group: docs
+  title: ''
+  type: APIReference
   url: https://developer.statefarm.com
 - group: build
   title: ''
@@ -330,12 +338,12 @@ overview: 'State Farm publishes 1 API contract, indexed on the [APIs.io](https:/
   The State Farm catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  State Farm''s developer surface includes support, authentication, GitHub presence, FAQ, and 34 more developer resources.'
+  State Farm''s developer surface includes support, authentication, API reference, GitHub presence, FAQ, and 34 more developer resources.'
 plans:
 - name: State Farm Plans Pricing
   plan_count: 1
   slug: state-farm-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: State Farm Rate Limits
@@ -371,14 +379,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: developing
-  composite: 45.4
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.83
+      contribution: 3.09
       facet: regulatory
       mean: 16.6
-      score: 42.1
+      score: 37.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -386,9 +394,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.24
+    base: 43.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.36
+    uncapped: 46.02
   coverage:
     artifact_dirs: 36
     catalog_earned: 67.0
@@ -396,12 +404,12 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: 0.6
   facets:
     access_clarity: 21.3
     contract_governance: 31.8
     contract_quality: 72.6
-    developer_ergonomics: 32.0
+    developer_ergonomics: 39.0
     discoverability: 71.4
     operational_transparency: 19.0
   jurisdiction:
@@ -409,7 +417,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 40.9
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -425,9 +433,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 42.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

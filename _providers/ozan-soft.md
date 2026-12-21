@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.genderapi.io
@@ -80,7 +84,7 @@ common:
   type: Authentication
   url: authentication/ozan-soft-authentication.yml
 - group: auth
-  title: ''
+  title: Authentication (docs)
   type: Authentication
   url: https://www.genderapi.io/docs-authentication
 - group: agent
@@ -89,7 +93,7 @@ common:
   type: LLMsTxt
   url: llms/ozan-soft-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://www.genderapi.io/llms.txt
 - group: agent
@@ -98,11 +102,11 @@ common:
   type: AgentSkill
   url: skills/ozan-soft-integrate-genderapi.md
 - group: agent
-  title: ''
+  title: Agent Skill (provider-hosted)
   type: AgentSkill
   url: https://www.genderapi.io/skill.md
 - group: other
-  title: ''
+  title: APIs.json index (provider self-hosted)
   type: APIsJson
   url: https://www.genderapi.io/apis.json
 - group: other
@@ -151,7 +155,7 @@ common:
   type: Conformance
   url: conformance/ozan-soft-conformance.yml
 - group: auth
-  title: ''
+  title: GDPR compliance
   type: Compliance
   url: https://www.genderapi.io/gdpr-compliance
 - group: design
@@ -281,7 +285,7 @@ plans:
 - name: Ozan Soft Price Estimates
   plan_count: 0
   slug: ozan-soft-price-estimates
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: Ozan Soft Rate Limits
@@ -301,14 +305,14 @@ rules:
   slug: ozan-soft-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 56.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.52
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 31.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -318,7 +322,7 @@ score:
       weight: 0.1
     base: 54.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.52
+    uncapped: 56.6
   coverage:
     artifact_dirs: 34
     catalog_earned: 63.5
@@ -326,7 +330,7 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
@@ -342,7 +346,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 59.0
+  previous_composite: 56.5
   provenance:
     conformance: derived
     contracts:
@@ -354,12 +358,18 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

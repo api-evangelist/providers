@@ -30,54 +30,148 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.odin.io/
   baseurl_source: declared
   description: The domain API from Cyble — 8 operation(s) for domain.
   name: Cyble Domain API
+  phrasing_intents:
+  - id: postV1DomainCount
+    intent: Count domains matching a keyword
+    question: How many domains contain a given keyword?
+  - id: postV1DomainSearch
+    intent: Search domains
+    question: Can I search domains by keyword and page through the results?
+  - id: postV1DomainSubdomainCount
+    intent: Count subdomains of a domain
+    question: How many subdomains exist for a given domain?
+  - id: postV1DomainSubdomainSearch
+    intent: Search subdomains
+    question: Can I search a domain's subdomains by keyword?
+  - id: getV1DomainWhoisByDomainName
+    intent: Get a domain's WHOIS record
+    question: Who is the registrar of a domain and what are its name servers?
+  - id: getV1DomainWhoisByDomainNameHistorical
+    intent: Get a domain's historical WHOIS records
+    question: Can I see how a domain's WHOIS record changed over time?
+  - id: getV1DomainWhoisByDomainNameIsExpired
+    intent: Check if a domain has expired
+    question: Has a domain expired yet?
+  - id: getV1DomainWhoisByDomainNameIsRegistered
+    intent: Check if a domain is registered
+    question: Is a domain name still registered?
+  phrasing_ops: 8
   slug: cyble-domain-api
 - baseURL: https://api.odin.io/
   baseurl_source: declared
   description: The ExposedBuckets API from Cyble — 3 operation(s) for exposedbuckets.
   name: Cyble Exposed Buckets API
+  phrasing_intents:
+  - id: postV1ExposedBucketsCount
+    intent: Count exposed buckets
+    question: How many exposed buckets match a given filter?
+  - id: searchExposedBuckets
+    intent: Search exposed buckets
+    question: Which S3 buckets have leaked credentials or financial data?
+  - id: postV1ExposedBucketsSummary
+    intent: Summarize exposed buckets
+    question: How are exposed buckets distributed across categories or providers?
+  phrasing_ops: 3
   slug: cyble-exposedbuckets-api
 - baseURL: https://api.odin.io/
   baseurl_source: declared
   description: The ExposedFiles API from Cyble — 3 operation(s) for exposedfiles.
   name: Cyble Exposed Files API
+  phrasing_intents:
+  - id: postV1ExposedFilesCount
+    intent: Count exposed files matching filters
+    question: How many exposed files match a given filter?
+  - id: postV1ExposedFilesSearch
+    intent: Search exposed files
+    question: Which exposed files contain credentials or financial data?
+  - id: postV1ExposedFilesSummary
+    intent: Summarize exposed files
+    question: What does a file summary show for a field like category or label?
+  phrasing_ops: 3
   slug: cyble-exposedfiles-api
 - baseURL: https://api.odin.io/
   baseurl_source: declared
   conformant_ops: 0
   description: The Fields API from Cyble — 3 operation(s) for fields.
   name: Cyble Fields API
+  phrasing_intents:
+  - id: getV1FieldsExposedBuckets
+    intent: List fields for exposed buckets
+    question: Which fields can I query on exposed buckets?
+  - id: getV1FieldsExposedFiles
+    intent: List fields for exposed files
+    question: Which fields can I query on exposed files?
+  - id: getV1FieldsHostsByCategory
+    intent: List fields for hosts in a category
+    question: Which fields can I query on hosts in a given category?
+  phrasing_ops: 3
   slug: cyble-fields-api
 - baseURL: https://api.odin.io/
   baseurl_source: declared
   description: The Health API from Cyble — 1 operation(s) for health.
   name: Cyble Health API
+  phrasing_intents:
+  - id: getV1Ping
+    intent: Check the API health
+    question: Is the Odin API up and responding?
+  phrasing_ops: 1
   slug: cyble-health-api
 - baseURL: https://api.odin.io/
   baseurl_source: declared
   description: The Hosts API from Cyble — 9 operation(s) for hosts.
   name: Cyble Hosts API
+  phrasing_intents:
+  - id: getV1CvesAllByIpByPage
+    intent: Get CVE details for an IP across pages
+    question: What CVE details are known for a given IP address?
+  - id: postV1HostsCount
+    intent: Count hosts matching a query
+    question: How many hosts match a particular search query?
+  - id: getV1HostsCveByIp
+    intent: List CVEs found on an IP
+    question: Which CVEs have been found on a specific IP address?
+  - id: getV1HostsCvesByIpByCve
+    intent: Get a CVE on a host
+    question: Which CVEs are found on a particular host IP?
+  - id: getV1HostsExploitsByIp
+    intent: List exploits targeting an IP
+    question: Which exploits are known to target a specific IP address?
+  - id: getV1HostsExploitsByIpByCve
+    intent: Get exploits for an IP and CVE
+    question: What exploits are known for a particular CVE on a host?
+  - id: postV1HostsSearch
+    intent: Search hosts matching a query
+    question: How do I search for hosts by domain, IP or other criteria?
+  - id: postV1HostsSummary
+    intent: Summarize hosts by a field
+    question: Can I get a summary of hosts grouped by a field?
+  phrasing_ops: 9
   slug: cyble-hosts-api
 artifact_total: 18
 collections:
@@ -91,7 +185,7 @@ common:
   url: https://cyble.com/feed/
 - group: other
   href: https://artifacts.apis.io/cyble/capabilities/cyble-capability-edges.yml
-  title: ''
+  title: Cyble Business Capability Map
   type: CapabilityMap
   url: capabilities/cyble-capability-edges.yml
 - group: auth
@@ -314,7 +408,7 @@ plans:
 - name: Cyble Plans Pricing
   plan_count: 0
   slug: cyble-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Cyble Rate Limits
@@ -334,14 +428,14 @@ rules:
   slug: cyble-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 50.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.13
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 29.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -351,7 +445,7 @@ score:
       weight: 0.1
     base: 48.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.9
+    uncapped: 50.17
   coverage:
     artifact_dirs: 39
     catalog_earned: 41.5
@@ -359,7 +453,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
@@ -374,7 +468,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 49.8
+  previous_composite: 49.9
   provenance:
     conformance: derived
     contracts:
@@ -389,9 +483,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

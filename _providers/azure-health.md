@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-12-12'
+  score: 29.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 53
   slug: azure-health-agentic-access
   summary_line: 53 operations · 26 acting
-api_count: 3
+api_count: 1
 apis:
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -113,17 +117,7 @@ apis:
   description: The Private Endpoint Connections API from Microsoft Azure Health Data Services — 2 operation(s) for private endpoint connections.
   name: Microsoft Azure Health Data Services Private Endpoint Connections API
   slug: azure-health-private-endpoint-connections-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Deid API from Microsoft Azure Health Data Services, for deid.
-  name: Microsoft Azure Health Data Services Deid API
-  slug: azure-health-deid-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Jobs API from Microsoft Azure Health Data Services, for jobs.
-  name: Microsoft Azure Health Data Services Jobs API
-  slug: azure-health-jobs-api
-artifact_total: 96
+artifact_total: 94
 asyncapis:
 - description: ''
   name: Azure Health Events
@@ -294,7 +288,7 @@ common:
   url: packages/azure-health-packages.yml
 - group: other
   href: https://artifacts.apis.io/azure-health/capabilities/azure-health-capability-edges.yml
-  title: ''
+  title: Microsoft Azure Health Data Services Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-health-capability-edges.yml
 - group: commercial
@@ -333,7 +327,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Azure/azure-rest-api-specs/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Azure/azure-rest-api-specs/blob/main/LICENSE
 - group: build
@@ -624,7 +618,7 @@ modified: '2026-11-05'
 name: Microsoft Azure Health Data Services
 nav: Providers
 network: true
-overview: 'Microsoft Azure Health Data Services publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Collection API, DicomServices API, FhirServices API, and 10 more. Tagged areas include Healthcare, FHIR, DICOM, IoMT, and Health Data.
+overview: 'Microsoft Azure Health Data Services publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Collection API, DicomServices API, FhirServices API, and 8 more. Tagged areas include Healthcare, FHIR, DICOM, IoMT, and Health Data.
 
 
   The Microsoft Azure Health Data Services catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
@@ -635,7 +629,7 @@ plans:
 - name: Microsoft Azure Health Data Services Plans
   plan_count: 15
   slug: microsoft-azure-health-data-services-plans
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 4
   name: Microsoft Azure Health Data Services Rate Limits
@@ -671,56 +665,56 @@ scopes:
   summary_line: 2 scopes · implicit/authorizationCode
 score:
   band: exemplar
-  composite: 74.8
+  composite: 72.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.4
+      contribution: 3.73
       facet: regulatory
       mean: 12.1
-      score: 41.4
+      score: 37.0
       weight: 0.15
     - against: base
-      contribution: 3.58
+      contribution: 3.63
       facet: open_source
       score: 100.0
       weight: 0.1
     - against: peer mean
-      contribution: 2.62
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 33.3
+      score: 22.2
       weight: 0.1
-    base: 64.17
+    base: 63.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.77
+    uncapped: 72.61
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 89.8
+    artifact_dirs: 45
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.3
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -2.2
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 61.3
+    contract_quality: 61.7
     developer_ergonomics: 68.0
-    discoverability: 71.4
+    discoverability: 66.1
     operational_transparency: 71.4
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 74.6
+  previous_composite: 74.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 84.6
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 13
+      total: 11
     mcp: derived
     skills: derived
   regulatory:
@@ -728,13 +722,13 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 41.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 33.3
+    score: 22.2
 screenshot: https://apis.io/screenshots/azure-health/azure-health-2026-06-20T172859.png
 security:
 - kind: authentication

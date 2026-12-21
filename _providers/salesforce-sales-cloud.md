@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -1045,11 +1049,11 @@ common:
   url: finops/salesforce-sales-cloud-finops.yml
 - group: other
   href: https://artifacts.apis.io/salesforce-sales-cloud/capabilities/salesforce-sales-cloud-capability-edges.yml
-  title: ''
+  title: Salesforce Sales Cloud Business Capability Map
   type: CapabilityMap
   url: capabilities/salesforce-sales-cloud-capability-edges.yml
 - group: other
-  title: ''
+  title: Salesforce
   type: ParentCompany
   url: https://apis.io/providers/salesforce/
 - group: agent
@@ -1078,92 +1082,92 @@ common:
   url: https://www.postman.com/kinlaneapi/salesforce-sales-cloud/overview
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-account-360-enrichment-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Account 360 Enrichment
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-account-360-enrichment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-account-tree-with-contacts-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Account Tree With Contacts
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-account-tree-with-contacts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-bulk-import-accounts-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Bulk Import Accounts
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-bulk-import-accounts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-close-opportunity-won-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Close Opportunity Won
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-close-opportunity-won-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-create-and-convert-lead-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Create And Convert Lead
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-create-and-convert-lead-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-create-then-retrieve-contact-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Create Then Retrieve Contact
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-create-then-retrieve-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-delete-stale-lead-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Delete Stale Lead
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-delete-stale-lead-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-describe-then-create-record-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Describe Then Create Record
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-describe-then-create-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-log-task-on-account-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Log Task On Account
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-log-task-on-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-new-customer-onboarding-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud New Customer Onboarding
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-new-customer-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-opportunity-with-contact-role-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Opportunity With Contact Role
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-opportunity-with-contact-role-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-paginated-soql-export-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Paginated SOQL Export
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-paginated-soql-export-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-query-then-update-account-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Query Then Update Account
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-query-then-update-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-reparent-contact-to-account-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Reparent Contact To Account
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-reparent-contact-to-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-schedule-event-with-contact-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Schedule Event With Contact
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-schedule-event-with-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-search-then-retrieve-record-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Search Then Retrieve Record
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-search-then-retrieve-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-submit-opportunity-for-approval-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Submit Opportunity For Approval
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-submit-opportunity-for-approval-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-sales-cloud/arazzo/salesforce-sales-cloud-upsert-account-by-external-id-workflow.yml
-  title: ''
+  title: Salesforce Sales Cloud Upsert Account By External ID
   type: Arazzo
   url: arazzo/salesforce-sales-cloud-upsert-account-by-external-id-workflow.yml
 - group: company
@@ -1617,7 +1621,7 @@ plans:
 - name: Salesforce Sales Cloud Plans Pricing
   plan_count: 0
   slug: salesforce-sales-cloud-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 4
   name: Salesforce Sales Cloud Rate Limits
@@ -1652,14 +1656,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 67.3
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1669,15 +1673,15 @@ score:
       weight: 0.1
     base: 59.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.33
+    uncapped: 67.6
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 48
     catalog_earned: 65.5
     catalog_earned_first_party: 12.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -1706,9 +1710,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

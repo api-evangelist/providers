@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-12-12'
+  score: 35.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 229
   human_in_the_loop: 3
@@ -1507,7 +1511,7 @@ common:
   type: Overlay
   url: overlays/logicmonitor-rest-api-v3-overlay.yaml
 - group: commercial
-  title: ''
+  title: MPL-2.0
   type: License
   url: https://github.com/logicmonitor/logicmonitor-api-mcp/blob/main/LICENSE
 - group: company
@@ -1550,6 +1554,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/logicmonitor
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.logicmonitor.com/integrations
 - group: commercial
   title: ''
   type: Pricing
@@ -1647,7 +1655,7 @@ common:
   url: asyncapi/logicmonitor-webhooks.yml
 - group: other
   href: https://artifacts.apis.io/logicmonitor/capabilities/logicmonitor-capability-edges.yml
-  title: ''
+  title: LogicMonitor Business Capability Map
   type: CapabilityMap
   url: capabilities/logicmonitor-capability-edges.yml
 - group: commercial
@@ -2149,12 +2157,12 @@ overview: 'LogicMonitor publishes 2 API contracts, indexed on the [APIs.io](http
   The LogicMonitor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  LogicMonitor''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 45 more developer resources.'
+  LogicMonitor''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 46 more developer resources.'
 plans:
 - name: LogicMonitor Plans Pricing
   plan_count: 3
   slug: logicmonitor-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 20
   name: LogicMonitor Rate Limits
@@ -2174,24 +2182,24 @@ rules:
   slug: logicmonitor-rules
 score:
   band: exemplar
-  composite: 81.8
+  composite: 79.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 3.79
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 40.4
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 76.14
+    base: 76.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 81.83
+    uncapped: 79.31
   coverage:
     artifact_dirs: 46
     catalog_earned: 84.8
@@ -2199,11 +2207,11 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.5
   facets:
     access_clarity: 100.0
     contract_governance: 35.6
-    contract_quality: 74.7
+    contract_quality: 75.0
     developer_ergonomics: 73.8
     discoverability: 66.7
     operational_transparency: 90.5
@@ -2212,7 +2220,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 81.7
+  previous_composite: 81.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2228,13 +2236,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/logicmonitor/logicmonitor-2026-06-20T184653.png
 security:
 - kind: authentication

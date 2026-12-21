@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -58,21 +62,80 @@ apis:
   baseurl_source: declared
   description: Morning Consult's AI backed by survey data responses.
   name: Morning Consult AI API
+  phrasing_intents:
+  - id: postAIResolve
+    intent: Answer a question about public opinion data
+    question: Can I ask a standalone question about public opinion and get a data summary?
+  phrasing_ops: 1
   slug: morning-consult-ai-api
 - baseURL: https://api.morningconsult.com/v1
   baseurl_source: declared
   description: Authentication related operations.
   name: Morning Consult Authentication API
+  phrasing_intents:
+  - id: postAuthToken
+    intent: Get an API authentication token
+    question: How do I get a JWT to call the Morning Consult API?
+  phrasing_ops: 1
   slug: morning-consult-authentication-api
 - baseURL: https://api.morningconsult.com/v1
   baseurl_source: declared
   description: Syndicated tracking survey data data responses.
   name: Morning Consult Data API
+  phrasing_intents:
+  - id: postSurveysSyndicatedScores
+    intent: Get syndicated score data for a date range
+    question: How do I get a syndicated score's trend over time for a country?
+  - id: postSurveysSyndicatedTimeseries
+    intent: Get deprecated syndicated survey trends (sunset 2026)
+    question: Is the syndicated survey timeseries endpoint still supported?
+  - id: postSurveysSyndicatedTimeseriesBatch
+    intent: Submit a batch request for syndicated timeseries
+    question: How do I request syndicated timeseries data for several questions at once?
+  - id: postScores
+    intent: Get score data for a data source
+    question: How do I get a score's trend over time for a data source?
+  - id: postResponses
+    intent: Get aggregated question responses for a data source
+    question: Can I get a data source's aggregated responses for a question?
+  - id: postResponsesBulk
+    intent: Submit a bulk request for question responses
+    question: How do I request aggregated responses for many questions at once?
+  - id: postScoresBulk
+    intent: Submit a bulk request for scores
+    question: How do I request score trends for several named scores at once?
+  phrasing_ops: 7
   slug: morning-consult-data-api
 - baseURL: https://api.morningconsult.com/v1
   baseurl_source: declared
   description: Metadata information related to syndicated surveys.
   name: Morning Consult Lookup API
+  phrasing_intents:
+  - id: getSurveysSyndicatedCountries
+    intent: List countries for syndicated surveys
+    question: Which countries can I browse syndicated survey categories and questions for?
+  - id: getSurveysSyndicatedCategories
+    intent: List syndicated survey categories
+    question: What question categories exist for a country in syndicated surveys?
+  - id: getCategories
+    intent: List question categories across data sources
+    question: What question categories are available across all my data sources?
+  - id: getSurveysSyndicatedEntities
+    intent: Search syndicated survey entities
+    question: Which brands, people or issues are tracked in syndicated surveys for a country?
+  - id: getSurveysSyndicatedQuestions
+    intent: Search syndicated survey questions
+    question: What questions have been asked in syndicated surveys for a country?
+  - id: getDataSources
+    intent: List my data sources
+    question: Which data sources do I have access to?
+  - id: getEntities
+    intent: List tracked entities in a country
+    question: Which brands, people or issues are tracked in a country?
+  - id: getDataSourceQuestions
+    intent: Get questions for a data source and country
+    question: What questions are asked in a specific data source and country?
+  phrasing_ops: 17
   slug: morning-consult-lookup-api
 arazzos:
 - description: Authenticate, resolve a data source and country, find the brand entity and the question that measures it, then pull the aggregated response timeseries.
@@ -92,7 +155,7 @@ common:
   url: https://morningconsult.com/articles/rss.xml
 - group: other
   href: https://artifacts.apis.io/morning-consult/capabilities/morning-consult-capability-edges.yml
-  title: ''
+  title: Morning Consult Business Capability Map
   type: CapabilityMap
   url: capabilities/morning-consult-capability-edges.yml
 - group: other
@@ -237,7 +300,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/morning-consult/arazzo/_index.yml
-  title: ''
+  title: Morning Consult Arazzo workflows
   type: Arazzo
   url: arazzo/_index.yml
 - group: agent
@@ -274,7 +337,7 @@ overview: 'Morning Consult publishes 1 API contract, indexed on the [APIs.io](ht
 
 
   Morning Consult''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 30 more developer resources.'
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Morning Consult Rate Limits
@@ -294,14 +357,14 @@ rules:
   slug: morning-consult-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -311,7 +374,7 @@ score:
       weight: 0.1
     base: 56.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.82
+    uncapped: 59.03
   coverage:
     artifact_dirs: 33
     catalog_earned: 58.9
@@ -319,7 +382,7 @@ score:
     catalog_gap: 56.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.2
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -332,7 +395,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.2
+  previous_composite: 58.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -348,9 +411,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

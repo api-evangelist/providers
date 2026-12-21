@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Jetstar API is Jetstar's direct-connect distribution channel for Registered Travel Agents and partners. It is a Navitaire New Skies (NSK) SOAP / WCF web service, not a REST product and not IATA ND
@@ -51,6 +55,11 @@ apis:
   slug: jetstar-api
 artifact_total: 4
 common:
+- group: auth
+  href: https://artifacts.apis.io/jetstar/security/jetstar-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/jetstar-domain-security.yml
 - group: operate
   href: https://artifacts.apis.io/jetstar/lifecycle/jetstar-lifecycle.yml
   title: ''
@@ -145,70 +154,70 @@ common:
   url: https://newsroom.jetstar.com/
 - group: auth
   href: https://artifacts.apis.io/jetstar/authentication/jetstar-authentication.yml
-  title: ''
+  title: Jetstar API authentication profile
   type: Authentication
   url: authentication/jetstar-authentication.yml
 - group: design
   href: https://artifacts.apis.io/jetstar/conventions/jetstar-conventions.yml
-  title: ''
+  title: Jetstar API conventions
   type: Conventions
   url: conventions/jetstar-conventions.yml
 - group: design
   href: https://artifacts.apis.io/jetstar/lifecycle/jetstar-lifecycle.yml
-  title: ''
+  title: Jetstar API lifecycle and versioning
   type: Lifecycle
   url: lifecycle/jetstar-lifecycle.yml
 - group: operate
-  title: ''
+  title: Jetstar API outages and incident notices
   type: StatusPage
   url: https://apiblog.jetstar.com/category/outages/
 - group: operate
   href: https://artifacts.apis.io/jetstar/changelog/jetstar-changelog.yml
-  title: ''
+  title: Jetstar API partner change feed
   type: ChangeLog
   url: changelog/jetstar-changelog.yml
 - group: start
   href: https://artifacts.apis.io/jetstar/sandbox/jetstar-sandbox.yml
-  title: ''
+  title: Jetstar API test environment and production-test regime
   type: Sandbox
   url: sandbox/jetstar-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/jetstar/conformance/jetstar-conformance.yml
-  title: ''
+  title: Jetstar API standards conformance
   type: Conformance
   url: conformance/jetstar-conformance.yml
 - group: build
   href: https://artifacts.apis.io/jetstar/packages/jetstar-packages.yml
-  title: ''
+  title: Jetstar client libraries (none published)
   type: Packages
   url: packages/jetstar-packages.yml
 - group: agent
   href: https://artifacts.apis.io/jetstar/well-known/jetstar-well-known.yml
-  title: ''
+  title: Jetstar .well-known discovery probe
   type: WellKnown
   url: well-known/jetstar-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/jetstar/well-known/jetstar-qantas-group-security.txt
-  title: ''
+  title: Qantas Group security.txt (covers Jetstar)
   type: SecurityTxt
   url: well-known/jetstar-qantas-group-security.txt
 - group: auth
   href: https://artifacts.apis.io/jetstar/security/jetstar-domain-security.yml
-  title: ''
+  title: Jetstar domain and transport security posture
   type: DomainSecurity
   url: security/jetstar-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/jetstar/security/jetstar-vulnerability-disclosure.yml
-  title: ''
+  title: Qantas Group vulnerability disclosure program
   type: VulnerabilityDisclosure
   url: security/jetstar-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Qantas Group vulnerability disclosure policy
   type: Security
   url: https://www.qantas.com/.well-known/security.txt
 - group: agent
   href: https://artifacts.apis.io/jetstar/llms/jetstar-llms.txt
-  title: ''
+  title: Jetstar llms.txt
   type: LLMsTxt
   url: llms/jetstar-llms.txt
 created: '2026-07-28'
@@ -223,22 +232,22 @@ network: true
 overview: 'Jetstar is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, Australia, Aviation, Airlines, and Low Cost Carrier.
 
 
-  Jetstar''s developer surface includes developer portal, documentation, API reference, getting-started guide, signup flow, support, FAQ, and 29 more developer resources.'
-random_paper: 9
+  Jetstar''s developer surface includes developer portal, documentation, API reference, getting-started guide, signup flow, support, FAQ, and 30 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 22.4
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.32
+      contribution: 1.82
       facet: regulatory
-      mean: 20.4
-      score: 22.5
+      mean: 15.1
+      score: 27.2
       weight: 0.15
     base: 22.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.45
+    uncapped: 23.95
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -246,7 +255,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 1.5
   facets:
     access_clarity: 19.1
     contract_governance: 4.5
@@ -261,17 +270,17 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 22.5
+  previous_composite: 22.4
   provenance:
     conformance: derived
   regulatory:
     applies: true
-    matched_via: tags
-    regime: Telecommunications
-    regime_id: telecommunications
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

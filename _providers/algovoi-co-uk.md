@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 1
@@ -699,7 +703,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/algovoi-co-uk/capabilities/algovoi-co-uk-capability-edges.yml
-  title: ''
+  title: AlgoVoi Business Capability Map
   type: CapabilityMap
   url: capabilities/algovoi-co-uk-capability-edges.yml
 - group: other
@@ -793,7 +797,7 @@ common:
   type: Pricing
   url: https://algovoi.co.uk/pricing.html
 - group: commercial
-  title: ''
+  title: Trial and pricing (gateway)
   type: Pricing
   url: https://docs.algovoi.co.uk/trial-and-pricing
 - group: start
@@ -817,7 +821,7 @@ common:
   type: Compliance
   url: https://algovoi.co.uk/compliance.html
 - group: auth
-  title: ''
+  title: Machine-readable compliance attestation
   type: Compliance
   url: https://api.algovoi.co.uk/compliance/attestation
 - group: auth
@@ -830,7 +834,7 @@ common:
   type: SecurityTxt
   url: well-known/algovoi-co-uk-security.txt
 - group: auth
-  title: ''
+  title: security.txt (provider-hosted)
   type: SecurityTxt
   url: https://algovoi.co.uk/.well-known/security.txt
 - group: auth
@@ -844,7 +848,7 @@ common:
   type: ChangeLog
   url: changelog/algovoi-co-uk-changelog.yml
 - group: operate
-  title: ''
+  title: Changelog (provider-hosted)
   type: ChangeLog
   url: https://docs.algovoi.co.uk/changelog
 - group: design
@@ -858,16 +862,16 @@ common:
   type: LLMsTxt
   url: llms/algovoi-co-uk-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted, apex)
   type: LLMsTxt
   url: https://algovoi.co.uk/llms.txt
 - group: agent
   href: https://artifacts.apis.io/algovoi-co-uk/llms/algovoi-co-uk-docs-llms.txt
-  title: ''
+  title: llms.txt (docs)
   type: LLMsTxt
   url: llms/algovoi-co-uk-docs-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted, docs)
   type: LLMsTxt
   url: https://docs.algovoi.co.uk/llms.txt
 - group: other
@@ -896,7 +900,7 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: Agent Skill (provider-hosted)
   type: AgentSkill
   url: https://docs.algovoi.co.uk/.well-known/agent-skills/algovoi/skill.md
 - group: design
@@ -955,7 +959,7 @@ common:
   type: SDKs
   url: packages/algovoi-co-uk-packages.yml
 - group: build
-  title: ''
+  title: Native SDKs (Go, PHP, Python, Rust)
   type: SDKs
   url: https://docs.algovoi.co.uk/integrations/native-sdks
 - group: design
@@ -995,7 +999,7 @@ common:
   type: RegulatoryPosture
   url: regulatory/algovoi-co-uk-regulatory-posture.yml
 - group: other
-  title: ''
+  title: Suite store
   type: Store
   url: https://api.algovoi.co.uk/suite-store
 - group: commercial
@@ -1066,7 +1070,7 @@ plans:
 - name: AlgoVoi Price Estimates
   plan_count: 0
   slug: algovoi-co-uk-price-estimates
-random_paper: 17
+random_paper: 37
 rate_limits:
 - limit_count: 7
   name: AlgoVoi Rate Limits
@@ -1086,14 +1090,14 @@ rules:
   slug: algovoi-co-uk-rules
 score:
   band: exemplar
-  composite: 70.7
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.31
+      contribution: 4.24
       facet: regulatory
       mean: 19.5
-      score: 48.2
+      score: 47.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1101,9 +1105,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.08
+    base: 67.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.67
+    uncapped: 70.64
   coverage:
     artifact_dirs: 42
     catalog_earned: 71.5
@@ -1111,11 +1115,11 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.1
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 49.2
+    contract_quality: 49.3
     developer_ergonomics: 74.4
     discoverability: 90.0
     operational_transparency: 64.3
@@ -1127,7 +1131,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 71.0
+  previous_composite: 70.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1143,9 +1147,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 48.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

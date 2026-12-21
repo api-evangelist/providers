@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The automation and control interface built into Lifesize Icon video systems (models 300, 400, 450, 500, 600, 700, 800). It exposes a REST method for accessing a set of resources through a fixed set of
@@ -138,7 +142,7 @@ common:
   url: lifecycle/lifesize-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/lifesize/changelog/lifesize-changelog.yml
-  title: ''
+  title: Lifesize changelog artifact
   type: ChangeLog
   url: changelog/lifesize-changelog.yml
 - group: design
@@ -167,18 +171,18 @@ overview: 'Lifesize is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 random_paper: 19
 score:
   band: thin
-  composite: 29.7
+  composite: 29.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 29.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.71
+    uncapped: 29.89
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -194,7 +198,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 73.2
     operational_transparency: 28.6
-  previous_composite: 29.5
+  previous_composite: 29.7
   provenance:
     conformance: first-party
   regulatory:
@@ -202,9 +206,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

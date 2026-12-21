@@ -17,33 +17,37 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
-    consent_identity: false
-    delegated_identity: false
+    consent_identity: signal
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-12-12'
+  score: 56.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 353
   human_in_the_loop: 4
@@ -384,7 +388,7 @@ overview: 'OnlyWorlds publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   OnlyWorlds'' developer surface includes changelog, authentication, and 24 more developer resources.'
-random_paper: 25
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -400,14 +404,14 @@ rules:
   slug: onlyworlds-com-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 43.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.09
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 22.4
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -417,7 +421,7 @@ score:
       weight: 0.1
     base: 39.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.46
+    uncapped: 43.44
   coverage:
     artifact_dirs: 24
     catalog_earned: 57.8
@@ -439,7 +443,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.6
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -459,9 +463,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -474,7 +478,7 @@ security:
 - kind: domain-security
   name: OnlyWorlds Domain Security
   slug: onlyworlds-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: OnlyWorlds Vulnerability Disclosure
   slug: onlyworlds-com-vulnerability-disclosure

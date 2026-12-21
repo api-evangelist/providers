@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 64.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 0
@@ -437,6 +441,32 @@ apis:
   baseurl_source: declared
   description: The orders API from Cordial — 4 operation(s) for orders.
   name: Cordial Orders API
+  phrasing_intents:
+  - id: putV1OrdersById
+    intent: Update an order (v1)
+    question: How do I change an order's status or items in the v1 API?
+  - id: getorder
+    intent: Get an order (v1)
+    question: How do I look up one order by its ID in the v1 API?
+  - id: deleteorder
+    intent: Delete an order (v1)
+    question: How do I delete an order in the v1 API?
+  - id: addorders
+    intent: Create an order (v1)
+    question: How do I create a new order in the v1 API?
+  - id: getorders
+    intent: List orders (v1)
+    question: How do I list all orders for one contact in the v1 API?
+  - id: putV2OrdersById
+    intent: Update an order in the Cordial database
+    question: Can I change the items in an order after it's entered?
+  - id: getV2OrdersById
+    intent: Get an order (v2)
+    question: How do I retrieve a single order by its ID in the v2 API?
+  - id: deleteV2OrdersById
+    intent: Delete an order (v2)
+    question: How do I delete an order in the v2 API?
+  phrasing_ops: 10
   slug: cordial-orders-api
 - baseURL: https://api.cordial.io/v2
   baseurl_source: declared
@@ -624,7 +654,7 @@ common:
   url: https://cordial.com/feed/
 - group: other
   href: https://artifacts.apis.io/cordial/capabilities/cordial-capability-edges.yml
-  title: ''
+  title: Cordial Business Capability Map
   type: CapabilityMap
   url: capabilities/cordial-capability-edges.yml
 - group: agent
@@ -706,6 +736,10 @@ common:
   title: ''
   type: TrustCenter
   url: security/cordial-trust-center.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cordial.com/platform-integrations/
 - group: auth
   href: https://artifacts.apis.io/cordial/authentication/cordial-authentication.yml
   title: ''
@@ -868,12 +902,12 @@ overview: 'Cordial publishes 2 API contracts, indexed on the [APIs.io](https://a
   The Cordial catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cordial''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 41 more developer resources.'
+  Cordial''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 42 more developer resources.'
 plans:
 - name: Cordial Plans Pricing
   plan_count: 0
   slug: cordial-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Cordial Rate Limits
@@ -898,14 +932,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.0
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.74
+      contribution: 1.16
       facet: regulatory
       mean: 20.4
-      score: 32.0
+      score: 28.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -915,7 +949,7 @@ score:
       weight: 0.1
     base: 58.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.97
+    uncapped: 60.39
   coverage:
     artifact_dirs: 44
     catalog_earned: 49.5
@@ -923,7 +957,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.6
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -938,7 +972,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 60.9
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -960,9 +994,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 32.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -976,7 +1010,7 @@ security:
 - kind: domain-security
   name: Cordial Domain Security
   slug: cordial-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Cordial Vulnerability Disclosure
   slug: cordial-vulnerability-disclosure

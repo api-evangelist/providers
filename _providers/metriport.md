@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -270,7 +274,7 @@ common:
   url: https://www.metriport.com/news
 - group: other
   href: https://artifacts.apis.io/metriport/capabilities/metriport-capability-edges.yml
-  title: ''
+  title: Metriport Business Capability Map
   type: CapabilityMap
   url: capabilities/metriport-capability-edges.yml
 - group: agent
@@ -488,11 +492,11 @@ common:
   type: DataLicense
   url: data-license/metriport-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.metriport.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.metriport.com/.well-known/skills/index.json
 created: '2026-06-21'
@@ -562,7 +566,7 @@ plans:
 - name: Metriport Plans Pricing
   plan_count: 0
   slug: metriport-plans-pricing
-random_paper: 18
+random_paper: 38
 rate_limits:
 - limit_count: 10
   name: Metriport Rate Limits
@@ -582,24 +586,24 @@ rules:
   slug: metriport-rules
 score:
   band: strong
-  composite: 65.4
+  composite: 62.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.99
+      contribution: 2.36
       facet: regulatory
       mean: 12.1
-      score: 32.0
+      score: 27.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 60.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.42
+    uncapped: 62.01
   coverage:
     artifact_dirs: 47
     catalog_earned: 74.8
@@ -607,7 +611,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -3.4
   facets:
     access_clarity: 44.7
     contract_governance: 35.6
@@ -615,7 +619,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 76.7
     operational_transparency: 61.9
-  previous_composite: 65.7
+  previous_composite: 65.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -635,13 +639,13 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/metriport/metriport-2026-08-07T172739.png
 security:
 - kind: authentication

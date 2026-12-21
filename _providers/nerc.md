@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -53,39 +57,39 @@ common:
   type: Website
   url: https://www.nerc.com/
 - group: start
-  title: ''
+  title: ERO Portal - account registration and access requests for NERC data stores and applications. Not a developer portal.
   type: Portal
   url: https://eroportal.nerc.net/
 - group: docs
-  title: ''
+  title: Reliability Standards (web and PDF only, no machine-readable contract)
   type: Documentation
   url: https://www.nerc.com/standards/reliability-standards
 - group: docs
-  title: ''
+  title: Compliance Registry Files - the public register of registered entities
   type: Documentation
   url: https://www.nerc.com/programs/registration/compliance-registry-files
 - group: other
-  title: ''
+  title: NERC Compliance Registry Matrix (XLSX, anonymous download, no API)
   type: DataCatalog
   url: https://www.nerc.com/globalassets/programs/registration/compliance-registry-files/nerc_compliance_registry_matrix_excel.xlsx
 - group: docs
-  title: ''
+  title: Generating Availability Data System (GADS) - mandatory submission, confidential data, aggregated statistics published as PDF only
   type: Documentation
   url: https://www.nerc.com/programs/reliability-assessment--performance-analysis/generating-availability-data-system
 - group: docs
-  title: ''
+  title: Transmission Availability Data System (TADS) - Power BI dashboards, no data API
   type: Documentation
   url: https://www.nerc.com/programs/reliability-assessment--performance-analysis/transmission-availability-data-system
 - group: docs
-  title: ''
+  title: Align and Secure Evidence Locker (CMEP compliance platform, gated)
   type: Documentation
   url: https://www.nerc.com/applications/align-and-secure-evidence-locker-sel
 - group: docs
-  title: ''
+  title: Centralized Organization Registration ERO System (CORES), gated
   type: Documentation
   url: https://www.nerc.com/applications/centralized-organization-registration-ero-system-cores-technology-project
 - group: docs
-  title: ''
+  title: NERC Data Stores and Extranet Sites (ERO Portal account required)
   type: Documentation
   url: https://www.nerc.com/applications/nerc-data-stores--extranet-sites
 - group: operate
@@ -117,55 +121,55 @@ common:
   type: YouTube
   url: https://www.youtube.com/@NERCOfficial
 - group: company
-  title: ''
+  title: Electricity Information Sharing and Analysis Center (E-ISAC) - membership-gated Salesforce Experience Cloud portal
   type: Website
   url: https://www.eisac.com/
 - group: company
-  title: ''
+  title: NERC Alerts system
   type: Website
   url: https://www.nercalerts.com/index.php
 - group: operate
-  title: ''
+  title: Reliability Standards Under Development - the forward work plan for NERC's standards, backed by the multi-year Reliability Standards Development Plan (2026-2028 edition posted August 2025). A standards roadmap, not an API roadmap.
   type: Roadmap
   url: https://www.nerc.com/standards/reliability-standards-under-development
 - group: agent
   href: https://artifacts.apis.io/nerc/well-known/nerc-well-known.yml
-  title: ''
+  title: Discovery-surface index across every NERC-operated host. Only real hit is the E-ISAC OpenID Connect discovery document; www.nerc.com serves no /.well-known document at all.
   type: WellKnown
   url: well-known/nerc-well-known.yml
 - group: other
   href: https://artifacts.apis.io/nerc/well-known/nerc-eisac-openid-configuration.json
-  title: ''
+  title: E-ISAC OpenID Connect discovery document (https://www.eisac.com/.well-known/openid-configuration), captured verbatim. Salesforce Experience Cloud issuer metadata; protected resources are membership-gated.
   type: OpenIDConnect
   url: well-known/nerc-eisac-openid-configuration.json
 - group: other
   href: https://artifacts.apis.io/nerc/well-known/nerc-robots.txt
-  title: ''
+  title: 'Cloudflare-managed Content Signals declaration captured verbatim: search=yes, ai-train=no, use=reference, with explicit Disallow blocks for GPTBot, ClaudeBot, Google-Extended, CCBot, Amazonbot, Applebot-Extended, Bytespider and meta-externalagent.'
   type: ContentSignal
   url: well-known/nerc-robots.txt
 - group: auth
   href: https://artifacts.apis.io/nerc/authentication/nerc-authentication.yml
-  title: ''
+  title: Probed authentication profile. No API keys, no developer credentials, no machine-to-machine grant anywhere; interactive login only, plus the E-ISAC OAuth2/OIDC issuer.
   type: Authentication
   url: authentication/nerc-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/nerc/scopes/nerc-scopes.yml
-  title: ''
+  title: The 36 OAuth scopes advertised by the E-ISAC issuer (Salesforce platform scope set). NERC publishes no scope reference of its own.
   type: OAuthScopes
   url: scopes/nerc-scopes.yml
 - group: design
   href: https://artifacts.apis.io/nerc/conformance/nerc-conformance.yml
-  title: ''
+  title: Standards conformance with evidence - OIDC discovery and Content Signals conform; OpenAPI, AsyncAPI, GraphQL, security.txt, RFC 9457, data.json, apis.json and llms.txt do not exist.
   type: Conformance
   url: conformance/nerc-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/nerc/security/nerc-domain-security.yml
-  title: ''
+  title: TLS/HSTS/DNSSEC/CAA/SPF/DMARC probe results for nerc.com, nerc.net and eisac.com.
   type: DomainSecurity
   url: security/nerc-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/nerc/llms/nerc-llms.txt
-  title: ''
+  title: Generated llms.txt - NERC publishes none (/llms.txt returns HTTP 404).
   type: LLMsTxt
   url: llms/nerc-llms.txt
 created: '2026-07-27'
@@ -182,7 +186,7 @@ overview: 'NERC is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
 
   NERC''s developer surface includes developer portal, documentation, support, engineering blog, YouTube channel, authentication, and 22 more developer resources.'
-random_paper: 4
+random_paper: 24
 scopes:
 - name: NERC Scopes
   scope_count: 36
@@ -190,18 +194,18 @@ scopes:
   summary_line: 36 scopes · authorizationCode/implicit
 score:
   band: emerging
-  composite: 18.8
+  composite: 18.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.45
+      contribution: 1.85
       facet: regulatory
       mean: 13.2
-      score: 29.5
+      score: 25.5
       weight: 0.15
     base: 16.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.81
+    uncapped: 18.21
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -209,7 +213,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.6
   facets:
     access_clarity: 17.0
     contract_governance: 4.5
@@ -225,7 +229,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.0
+  previous_composite: 18.8
   provenance:
     conformance: derived
   regulatory:
@@ -233,9 +237,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 29.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

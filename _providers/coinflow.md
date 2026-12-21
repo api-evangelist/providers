@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 118
   human_in_the_loop: 3
@@ -185,7 +189,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/coinflow/capabilities/coinflow-capability-edges.yml
-  title: ''
+  title: Coinflow Business Capability Map
   type: CapabilityMap
   url: capabilities/coinflow-capability-edges.yml
 - group: company
@@ -240,11 +244,6 @@ common:
   title: ''
   type: Compliance
   url: https://docs.coinflow.cash/guides/product-overview/key-concepts
-- group: docs
-  href: https://artifacts.apis.io/coinflow/openapi/_original/coinflow-openapi-original.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/coinflow-openapi-original.json
 - group: agent
   href: https://artifacts.apis.io/coinflow/llms/coinflow-llms.txt
   title: ''
@@ -384,7 +383,7 @@ overview: 'Coinflow publishes 1 API contract, indexed on the [APIs.io](https://a
   The Coinflow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coinflow''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, sandbox, and 33 more developer resources.'
+  Coinflow''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, sandbox, and 32 more developer resources.'
 random_paper: 25
 rules:
 - authorship: generated
@@ -401,14 +400,14 @@ rules:
   slug: coinflow-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.31
+      contribution: 4.24
       facet: regulatory
       mean: 19.5
-      score: 48.2
+      score: 47.8
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -418,7 +417,7 @@ score:
       weight: 0.1
     base: 50.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.16
+    uncapped: 58.1
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -426,7 +425,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -0.1
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
@@ -440,7 +439,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.9
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -456,9 +455,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 48.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

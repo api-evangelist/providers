@@ -34,7 +34,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/digitalmarketingagencyswindon-co-uk/capabilities/digitalmarketingagencyswindon-co-uk-capability-edges.yml
-  title: ''
+  title: Digital marketing agency Swindon Business Capability Map
   type: CapabilityMap
   url: capabilities/digitalmarketingagencyswindon-co-uk-capability-edges.yml
 - group: agent
@@ -195,7 +195,7 @@ plans:
 - name: Digital marketing agency Swindon Plans Pricing
   plan_count: 0
   slug: digitalmarketingagencyswindon-co-uk-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Digital marketing agency Swindon Rate Limits

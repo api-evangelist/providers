@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,8 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -29,26 +31,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-12-12'
+  score: 53.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -60,54 +66,136 @@ api_count: 1
 apis:
 - baseURL: https://rainplover.com
   baseurl_source: declared
-  description: The Account API from Rainplover, for account.
+  description: Returns the account balance in micro-dollars, whether the email is verified, whether a card or wallet is on file, and a fresh account_url for the owner (GET /v1/account).
   name: Rainplover Account API
   slug: rainplover-account-api
 - baseURL: https://rainplover.com
   baseurl_source: declared
-  description: The Accounts API from Rainplover, for accounts.
+  description: Creates an account whose single prepaid balance is shared across the API Evangelist agent-first sites (Yawplet, Yarnhen, Hagglebee, Eventwren, Hookpie, Clockrook, Rainplover) (POST /v1/accounts).
   name: Rainplover Accounts API
   slug: rainplover-accounts-api
 - baseURL: https://rainplover.com
   baseurl_source: declared
-  description: The Alerts API from Rainplover, for alerts.
+  description: Returns active National Weather Service warnings, watches and advisories at a point in the United States; outside the US it returns covered:false (GET /v1/alerts).
   name: Rainplover Alerts API
   slug: rainplover-alerts-api
 - baseURL: https://rainplover.com
   baseurl_source: declared
-  description: The Earthquakes API from Rainplover, for earthquakes.
+  description: Returns USGS earthquakes near a point, newest first, with magnitude, place, depth, distance and tsunami flag (GET /v1/earthquakes).
   name: Rainplover Earthquakes API
   slug: rainplover-earthquakes-api
 - baseURL: https://rainplover.com
   baseurl_source: declared
-  description: The Forecast API from Rainplover, for forecast.
+  description: 'Returns hourly and daily MET Norway forecasts (CC BY 4.0) for any latitude/longitude or place name: temperature, wind, precipitation, cloud and a weather symbol, with source attribution (GET /v1/forec'
   name: Rainplover Forecast API
   slug: rainplover-forecast-api
 - baseURL: https://rainplover.com
   baseurl_source: declared
-  description: The Places API from Rainplover, for places.
+  description: Looks up a GeoNames town or city (15,000+ people) by name, or the nearest one to a latitude/longitude; no key required (GET /v1/places).
   name: Rainplover Places API
   slug: rainplover-places-api
 - baseURL: https://rainplover.com
   baseurl_source: declared
-  description: The Pricing API from Rainplover, for pricing.
+  description: Returns the free allowances and per-unit prices in micro-dollars (1 USD = 1,000,000) (GET /v1/pricing).
   name: Rainplover Pricing API
   slug: rainplover-pricing-api
 - baseURL: https://rainplover.com
   baseurl_source: declared
-  description: The Subscriptions API from Rainplover, for subscriptions.
+  description: 'Creates, lists and deletes alert subscriptions that watch a place and push new US weather alerts and nearby earthquakes to a URL, a Hookpie inbox or the owner email, checked every 5 minutes (POST/GET '
   name: Rainplover Subscriptions API
   slug: rainplover-subscriptions-api
 - baseURL: https://rainplover.com
   baseurl_source: declared
-  description: The Usage API from Rainplover, for usage.
+  description: Returns metered use for the current month or day, the free allowance and the unit price (GET /v1/usage).
   name: Rainplover Usage API
   slug: rainplover-usage-api
-artifact_total: 16
+artifact_total: 21
 common:
+- group: design
+  title: ''
+  type: ErrorCatalog
+  url: https://rainplover.com/problems/
+- group: design
+  title: ''
+  type: X-ErrorCatalog-JSON
+  url: https://rainplover.com/problems.json
+- group: operate
+  title: ''
+  type: RateLimits
+  url: https://rainplover.com/rate-limits/
+- group: operate
+  title: ''
+  type: X-RateLimits-JSON
+  url: https://rainplover.com/rate-limits.json
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://rainplover.com/.well-known/api-catalog
+- group: other
+  title: ''
+  type: AgentCard
+  url: https://rainplover.com/.well-known/agent-card.json
+- group: auth
+  title: ''
+  type: OAuth
+  url: https://rainplover.com/.well-known/oauth-authorization-server
+- group: other
+  title: ''
+  type: Sitemap
+  url: https://rainplover.com/sitemap.xml
+- group: operate
+  href: https://artifacts.apis.io/rainplover/rate-limits/rainplover-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/rainplover-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/rainplover/vocabulary/rainplover-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/rainplover-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/rainplover/conventions/rainplover-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/rainplover-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/rainplover/scopes/rainplover-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/rainplover-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/rainplover/lifecycle/rainplover-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/rainplover-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/rainplover/errors/rainplover-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/rainplover-error-codes.yml
+- group: other
+  href: https://artifacts.apis.io/rainplover/overlays/rainplover-account-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/rainplover-account-api-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/rainplover/mcp/rainplover-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/rainplover-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/rainplover/mcp/rainplover-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/rainplover-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/rainplover/integrations/rainplover-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rainplover-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/rainplover/capabilities/rainplover-capability-edges.yml
-  title: ''
+  title: Rainplover Business Capability Map
   type: CapabilityMap
   url: capabilities/rainplover-capability-edges.yml
 - group: agent
@@ -221,11 +309,31 @@ common:
   title: ''
   type: LLMs
   url: https://rainplover.com/llms.txt
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://rainplover.com/developers/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://rainplover.com/status/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://rainplover.com/lifecycle/
+- group: other
+  title: ''
+  type: APIsJson
+  url: https://rainplover.com/apis.json
 created: '2026-11-28'
-description: Rainplover provides a simple JSON weather, alerts, and earthquake API for AI agents. It aggregates public data from sources like MET Norway, US National Weather Service, and USGS, offering forecast, alerts, and recent earthquake information. Users can query by place name or coordinates, and subscribe to real‑time updates via webhooks. The service includes a free tier with 500 calls per day and paid usage beyond that, requiring an API key obtained from a one‑time account creation. It is operated by API Evangelist LLC and aims to give agents reliable, attribution‑rich environmental data.
+description: Rainplover is a JSON weather, alerts and earthquake API built for AI agents and run by API Evangelist LLC. It returns MET Norway Locationforecast forecasts worldwide, active US National Weather Service alerts and nearby USGS earthquake events, looked up by place name (GeoNames) or coordinates, and every response carries an attribution list for its sources. Alert subscriptions watch a place and deliver new US weather alerts and nearby earthquakes by webhook. Pricing is pay-as-you-go from a prepaid balance with a free daily allowance, using an API key from an account, or per call without an account over x402 (USDC on Base).
 image: https://rainplover.com/og.png
 layout: provider
-modified: '2026-11-28'
+mcp_servers:
+- description: Remote MCP server run by Rainplover (API Evangelist LLC) exposing its weather forecast, US weather alert, earthquake, place lookup, alert subscription and account/billing operations as 11 tools.
+  name: Rainplover MCP Server
+  slug: rainplover-mcp-server
+modified: '2026-12-18'
 name: Rainplover
 nav: Providers
 network: true
@@ -235,35 +343,44 @@ overview: 'Rainplover publishes 1 API contract, indexed on the [APIs.io](https:/
   The Rainplover catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rainplover''s developer surface includes authentication, getting-started guide, documentation, pricing, API reference, and 20 more developer resources.'
+  Rainplover''s developer surface includes authentication, getting-started guide, documentation, pricing, API reference, and 42 more developer resources.'
 plans:
 - name: Rainplover Plans Pricing
-  plan_count: 5
+  plan_count: 4
   slug: rainplover-plans-pricing
-random_paper: 26
+random_paper: 10
+rate_limits:
+- limit_count: 6
+  name: Rainplover Rate Limits
+  slug: rainplover-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 88
+  effective_rule_count: 94
   extends:
   - spectral:oas
   name: Rainplover API Rules
-  rule_count: 47
+  rule_count: 53
   severity_counts:
-    error: 45
+    error: 51
     hint: 0
     info: 1
     warn: 1
   slug: rainplover-rules
+scopes:
+- name: Rainplover Scopes
+  scope_count: 3
+  slug: rainplover-scopes
+  summary_line: 3 scopes
 score:
-  band: developing
-  composite: 46.4
+  band: strong
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 40.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -271,31 +388,31 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.79
+    base: 53.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.38
+    uncapped: 56.77
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 53.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    artifact_dirs: 27
+    catalog_earned: 66.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 10.4
   facets:
     access_clarity: 51.1
-    contract_governance: 18.2
+    contract_governance: 22.0
     contract_quality: 58.0
-    developer_ergonomics: 41.3
-    discoverability: 83.9
-    operational_transparency: 9.5
+    developer_ergonomics: 50.6
+    discoverability: 85.0
+    operational_transparency: 59.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.3
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,17 +421,17 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 9
-    mcp: unknown
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 40.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -322,7 +439,7 @@ security:
 - kind: authentication
   name: Rainplover Authentication
   slug: rainplover-authentication
-  summary_line: 2 schemes
+  summary_line: 3 schemes
 - kind: domain-security
   name: Rainplover Domain Security
   slug: rainplover-domain-security
@@ -331,8 +448,12 @@ security:
   name: Rainplover Vulnerability Disclosure
   slug: rainplover-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 1
+skill_count: 3
 skills:
+- name: rainplover-account-and-billing
+  slug: rainplover-account-and-billing
+- name: rainplover-check-weather
+  slug: rainplover-check-weather
 - name: rainplover-subscribe-alerts
   slug: rainplover-subscribe-alerts
 slug: rainplover

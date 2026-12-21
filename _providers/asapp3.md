@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
@@ -58,51 +62,206 @@ apis:
   baseurl_source: declared
   description: Improve agent productivity with AutoCompose API
   name: Asapp3 Auto Compose API
+  phrasing_intents:
+  - id: getSuggestions
+    intent: Get next-message suggestions for a conversation
+    question: How do I get suggestions for the agent's next message in a conversation?
+  - id: getEvaluation
+    intent: Check text for profanity
+    question: Can I check a message for profanity before sending it?
+  - id: getSpellingCorrection
+    intent: Spell-check a word as it's typed
+    question: How do I catch a misspelled word while an agent is typing a message?
+  - id: createMessageSentEvent
+    intent: Track a sent message with its AutoCompose usage
+    question: How can I send a usage analytics event for a message an agent sent with AutoCompose?
+  - id: createMessageAnalyticEvent
+    intent: Record a message-composing analytic event
+    question: What can I send to track when an agent picks an AutoCompose suggestion?
+  - id: getSettings
+    intent: Get AutoCompose settings for an agent
+    question: Are any AutoCompose features disabled for an agent?
+  - id: getGlobalResponses
+    intent: List a company's global responses
+    question: What global responses does our company have?
+  - id: getCustomResponseCollection
+    intent: List an agent's custom responses
+    question: What custom responses has this agent saved?
+  phrasing_ops: 18
   slug: asapp3-autocompose-api
 - baseURL: https://api.sandbox.asapp.com
   baseurl_source: declared
   description: Endpoints for summarizing conversations and retrieving structured data
   name: Asapp3 Auto Summary API
+  phrasing_intents:
+  - id: getIntent
+    intent: Get a conversation's primary intent
+    question: What is the main intent behind a conversation?
+  - id: getFreeTextSummary
+    intent: Get a deprecated free-text summary
+    question: Can I still fetch a free-text summary with the deprecated endpoint?
+  - id: createFeedbackEvent
+    intent: Submit feedback on a summary
+    question: How do I send feedback on a generated conversation summary?
+  - id: retrieveFreeTextSummary
+    intent: Summarize a conversation as plain text
+    question: Can I get a short plain-text summary of a conversation?
+  - id: retrieveStructuredData
+    intent: Get structured data about a conversation
+    question: What structured data is known about a conversation?
+  phrasing_ops: 5
   slug: asapp3-autosummary-api
 - baseURL: https://api.sandbox.asapp.com
   baseurl_source: declared
   description: Get streaming URL to transcribe audio
   name: Asapp3 Auto Transcribe API
+  phrasing_intents:
+  - id: getStreamingUrl
+    intent: Get a websocket URL for real-time transcription
+    question: How do I send live audio from a call to ASAPP for real-time transcription?
+  phrasing_ops: 1
   slug: asapp3-autotranscribe-api
 - baseURL: https://api.sandbox.asapp.com
   baseurl_source: declared
   description: Operations for controlling AutoTranscribe Media Gateway transcription and streaming
   name: Asapp3 AutoTranscribe Media Gateway API
+  phrasing_intents:
+  - id: startStreaming
+    intent: Start transcription for a call
+    question: How do I start real-time transcription for a call?
+  - id: stopStreaming
+    intent: Stop transcription for a call
+    question: How do I stop transcription mid-call?
+  - id: getTwilioMediaStreams
+    intent: Get the Twilio media stream URL
+    question: Where should I send the Twilio media stream for transcription?
+  phrasing_ops: 3
   slug: asapp3-autotranscribe-media-gateway-api
 - baseURL: https://api.sandbox.asapp.com
   baseurl_source: declared
   description: Operations to send conversational inputs to ASAPP AI services
   name: Asapp3 Conversations API
+  phrasing_intents:
+  - id: createOrUpdateConversation
+    intent: Create or update a conversation
+    question: How do I start a new conversation with a customer?
+  - id: getConversations
+    intent: Find a conversation by external ID
+    question: How do I find a conversation when I only have my own external ID for it?
+  - id: getConversation
+    intent: Get a conversation's details
+    question: What participants and metadata does a conversation have?
+  - id: createMessage
+    intent: Add a message to a conversation
+    question: How do I record a new message in a conversation?
+  - id: getMessages
+    intent: List the messages in a conversation
+    question: What has been said in a conversation so far?
+  - id: getMessage
+    intent: Get one message from a conversation
+    question: What does a specific message in a conversation say?
+  - id: createBatchMessages
+    intent: Add several messages to a conversation at once
+    question: How do I import a batch of messages into a conversation?
+  - id: getMessagesByExternalId
+    intent: List messages by my external ID
+    question: How do I get all messages from a conversation when I only have my external ID?
+  phrasing_ops: 9
   slug: asapp3-conversations-api
 - baseURL: https://api.sandbox.asapp.com
   baseurl_source: declared
   description: API to get client exports
   name: Asapp3 File Exporter API
+  phrasing_intents:
+  - id: listFeeds
+    intent: List file export feeds
+    question: Which file export feeds are available for my company?
+  - id: listFeedVersions
+    intent: List versions of a file export feed
+    question: What versions exist for a given file export feed?
+  - id: listFeedFormats
+    intent: List formats a feed version can be exported in
+    question: Which export formats are available for a feed version?
+  - id: listFeedDates
+    intent: List dates a feed version is available for
+    question: On which dates is a feed version available for export?
+  - id: listFeedIntervals
+    intent: List intervals a feed version is available for
+    question: What time intervals does a feed version cover?
+  - id: listFeedFiles
+    intent: List files in a feed export
+    question: Which files are in a feed export for a date and interval?
+  - id: listFeedFile
+    intent: Get a file from a feed export
+    question: How do I download a file from a feed export?
+  phrasing_ops: 7
   slug: asapp3-file-exporter-api
 - baseURL: https://api.sandbox.asapp.com
   baseurl_source: declared
   description: Operations to send messages and trigger GenerativeAgent to respond or query the current state
   name: Asapp3 Generative Agent API
+  phrasing_intents:
+  - id: postAnalyze
+    intent: Trigger a bot reply to a customer message
+    question: How does the bot generate a reply after a customer message?
+  - id: postStreams
+    intent: Get a streaming URL for bot events
+    question: How do I start a streaming connection for bot replies?
+  - id: getState
+    intent: Get the bot's state for a conversation
+    question: What state is the generative agent in for a conversation?
+  phrasing_ops: 3
   slug: asapp3-generativeagent-api
 - baseURL: https://api.sandbox.asapp.com
   baseurl_source: declared
   description: Operations to ensure that ASAPP APIs are up and running.
   name: Asapp3 Health Check API
+  phrasing_intents:
+  - id: getV1Health
+    intent: Check the API platform's health
+    question: Is the ASAPP API platform up and running?
+  phrasing_ops: 1
   slug: asapp3-health-check-api
 - baseURL: https://api.sandbox.asapp.com
   baseurl_source: declared
   description: Operations to submit and retrieve Articles to the GenerativeAgent Knowledge Base.
   name: Asapp3 Knowledge Base API
+  phrasing_intents:
+  - id: createSubmission
+    intent: Submit a new article or update
+    question: How do I add a new article to the knowledge base through the API?
+  - id: getSubmission
+    intent: Get a knowledge base submission
+    question: What's the status of a knowledge base submission I created?
+  - id: getArticle
+    intent: Get a published knowledge base article
+    question: Is a particular knowledge base article approved yet?
+  phrasing_ops: 3
   slug: asapp3-knowledge-base-api
 - baseURL: https://api.sandbox.asapp.com
   baseurl_source: declared
   description: API to submit entity's attributes to ASAPP
   name: Asapp3 Metadata API
+  phrasing_intents:
+  - id: singleAgentMetadata
+    intent: Add one agent's metadata
+    question: How do I record an agent's hire date and concurrency for AutoCompose suggestions?
+  - id: manyAgentMetadata
+    intent: Add several agent metadata records
+    question: Can I bulk load metadata for many agents in one request?
+  - id: singleConvoMetadata
+    intent: Add one conversation's metadata
+    question: How do I tag a single conversation with its line of business and device type?
+  - id: manyConversationMetadata
+    intent: Add several conversation metadata records
+    question: Can I bulk load metadata for many conversations?
+  - id: singleCustomerMetadata
+    intent: Add one customer's metadata
+    question: How do I record a customer's phone number and address for AutoCompose?
+  - id: manyCustomerMetadata
+    intent: Add several customer metadata records
+    question: Can I bulk load customer metadata for many customers?
+  phrasing_ops: 6
   slug: asapp3-metadata-api
 artifact_total: 54
 asyncapis:
@@ -112,7 +271,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/asapp3/capabilities/asapp3-capability-edges.yml
-  title: ''
+  title: Asapp3 Business Capability Map
   type: CapabilityMap
   url: capabilities/asapp3-capability-edges.yml
 - group: agent
@@ -264,11 +423,11 @@ common:
   type: DataProcessing
   url: privacy/asapp3-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.asapp.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.asapp.com/.well-known/skills/index.json
 created: '2026-09-26'
@@ -405,14 +564,14 @@ rules:
   slug: asapp3-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 23.6
+      score: 24.5
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -420,9 +579,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 54.29
+    base: 54.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.86
+    uncapped: 60.02
   coverage:
     artifact_dirs: 31
     catalog_earned: 70.8
@@ -430,15 +589,15 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.1
   facets:
     access_clarity: 25.5
     contract_governance: 35.6
-    contract_quality: 78.3
+    contract_quality: 78.4
     developer_ergonomics: 39.0
     discoverability: 85.7
     operational_transparency: 69.0
-  previous_composite: 61.9
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -454,9 +613,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Prometheus Fuels website at prometheusfuels.ai: the route index of the site''s content management system, catalogued as one site surface rather than as se'
@@ -158,18 +162,18 @@ overview: 'Prometheus Fuels is listed with 1 API on the [APIs.io](https://apis.i
 random_paper: 8
 score:
   band: minimal
-  composite: 10.8
+  composite: 10.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.63
+      contribution: -0.69
       facet: regulatory
       mean: 13.2
-      score: 9.0
+      score: 8.6
       weight: 0.15
     base: 11.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.78
+    uncapped: 10.72
   coverage:
     artifact_dirs: 17
     catalog_earned: 32.0
@@ -185,7 +189,7 @@ score:
     developer_ergonomics: 22.7
     discoverability: 57.1
     operational_transparency: 4.8
-  previous_composite: 10.9
+  previous_composite: 10.8
   provenance:
     conformance: derived
     mcp: derived
@@ -195,9 +199,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

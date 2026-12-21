@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-12-12'
+  score: 58.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -535,7 +539,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/clear-street/capabilities/clear-street-capability-edges.yml
-  title: ''
+  title: Clear Street Business Capability Map
   type: CapabilityMap
   url: capabilities/clear-street-capability-edges.yml
 - group: agent
@@ -724,7 +728,7 @@ common:
   type: Attestations
   url: compliance/clear-street-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/clear-street/clearstreet-skills
 created: '2026-08-02'
@@ -746,7 +750,7 @@ overview: 'Clear Street publishes 3 API contracts, indexed on the [APIs.io](http
 
 
   Clear Street''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, CLI, and 35 more developer resources.'
-random_paper: 23
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -767,14 +771,14 @@ scopes:
   summary_line: 5 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 61.1
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.3
+      contribution: 3.43
       facet: regulatory
       mean: 20.6
-      score: 42.6
+      score: 43.5
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -782,9 +786,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 57.43
+    base: 57.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.13
+    uncapped: 61.32
   coverage:
     artifact_dirs: 36
     catalog_earned: 44.5
@@ -792,11 +796,11 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 61.7
+    contract_quality: 61.9
     developer_ergonomics: 86.0
     discoverability: 80.0
     operational_transparency: 47.6
@@ -827,9 +831,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 42.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 43.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

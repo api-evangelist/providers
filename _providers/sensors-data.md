@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 30
 apis:
 - baseURL: https://{sensors_data_url}/api/v3/analytics/v1
@@ -284,7 +288,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sensors-data/capabilities/sensors-data-capability-edges.yml
-  title: ''
+  title: Sensors Data Business Capability Map
   type: CapabilityMap
   url: capabilities/sensors-data-capability-edges.yml
 - group: agent
@@ -503,7 +507,7 @@ plans:
 - name: Sensors Data Plans Pricing
   plan_count: 0
   slug: sensors-data-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Sensors Data Rate Limits
@@ -542,13 +546,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 44.46
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -556,7 +560,7 @@ score:
     developer_ergonomics: 58.7
     discoverability: 78.6
     operational_transparency: 26.2
-  previous_composite: 44.7
+  previous_composite: 44.5
   provenance:
     conformance: derived
     contracts:
@@ -572,8 +576,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

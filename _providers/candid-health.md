@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 141
   human_in_the_loop: 0
@@ -1287,7 +1291,7 @@ common:
   url: https://candidhealth.com/request-a-demo
 - group: other
   href: https://artifacts.apis.io/candid-health/capabilities/candid-health-capability-edges.yml
-  title: ''
+  title: Candid Health Business Capability Map
   type: CapabilityMap
   url: capabilities/candid-health-capability-edges.yml
 - group: agent
@@ -1624,7 +1628,7 @@ plans:
 - name: Candid Health Plans Pricing
   plan_count: 1
   slug: candid-health-plans-pricing
-random_paper: 26
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Candid Health Rate Limits
@@ -1642,25 +1646,25 @@ rules:
     warn: 4
   slug: candid-health-jsonschema-spectral-rules
 score:
-  band: exemplar
-  composite: 68.5
+  band: strong
+  composite: 66.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.11
       facet: regulatory
       mean: 16.6
-      score: 21.1
+      score: 24.0
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
     base: 64.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.54
+    uncapped: 66.2
   coverage:
     artifact_dirs: 43
     catalog_earned: 68.8
@@ -1668,7 +1672,7 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: -2.3
   facets:
     access_clarity: 74.5
     contract_governance: 23.5
@@ -1676,7 +1680,7 @@ score:
     developer_ergonomics: 72.7
     discoverability: 85.0
     operational_transparency: 50.0
-  previous_composite: 68.1
+  previous_composite: 68.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1689,16 +1693,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/candid-health/candid-health-2026-07-25T204340.png
 security:
 - kind: authentication

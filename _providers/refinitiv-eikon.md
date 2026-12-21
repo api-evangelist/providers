@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -159,71 +163,183 @@ apis:
   baseurl_source: declared
   description: OAuth 2.0 token management for API access
   name: Refinitiv Eikon Authentication API
+  phrasing_intents:
+  - id: getAccessToken
+    intent: Get an OAuth 2.0 access token
+    question: How do I get a short-lived OAuth 2.0 access token for the Eikon Data Platform?
+  - id: requestToken
+    intent: Request a 24-hour session token
+    question: How do I authenticate and get a session token for the Eikon API?
+  phrasing_ops: 2
   slug: refinitiv-eikon-authentication-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Environmental, Social, and Governance data and scores
   name: Refinitiv Eikon ESG API
+  phrasing_intents:
+  - id: getEsgScoresFull
+    intent: Get full ESG scores for instruments
+    question: What ESG pillar and category scores does each company have?
+  - id: getEsgMeasuresFull
+    intent: Get detailed ESG measures for instruments
+    question: What raw ESG metrics underlie the scores for each company?
+  phrasing_ops: 2
   slug: refinitiv-eikon-esg-api
 - baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
   baseurl_source: contract
   description: On-demand and managed data extractions
   name: Refinitiv Eikon Extractions API
+  phrasing_intents:
+  - id: extractRaw
+    intent: Run an on-demand raw extraction
+    question: How do I pull end-of-day prices for a list of instruments right now?
+  - id: extractWithNotes
+    intent: Run an extraction with processing notes
+    question: Can I get both the extracted data and notes about which fields failed?
+  - id: listExtractedFiles
+    intent: List completed extraction files
+    question: Which extraction files have finished and are ready to download?
+  - id: downloadExtractedFile
+    intent: Download an extraction file
+    question: How do I download the raw data from one finished extraction?
+  phrasing_ops: 4
   slug: refinitiv-eikon-extractions-api
 - baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
   baseurl_source: contract
   description: Extracted file management and download
   name: Refinitiv Eikon Files API
+  phrasing_intents:
+  - id: listExtractedFiles
+    intent: List tick history extraction files
+    question: Which tick history files have been extracted?
+  - id: downloadExtractedFile
+    intent: Download a tick history file
+    question: How do I download the raw tick data file from an extraction?
+  phrasing_ops: 2
   slug: refinitiv-eikon-files-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Historical price data including interday and intraday summaries
   name: Refinitiv Eikon Historical Pricing API
+  phrasing_intents:
+  - id: getInterdaySummaries
+    intent: Get daily interday summary prices
+    question: What were the daily open, high, low and close prices for a stock?
+  - id: getIntradaySummaries
+    intent: Get intraday summary prices
+    question: What were the minute-by-minute intraday prices for a stock?
+  phrasing_ops: 2
   slug: refinitiv-eikon-historical-pricing-api
 - baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
   baseurl_source: contract
   description: Management of instrument lists for extractions
   name: Refinitiv Eikon Instrument Lists API
+  phrasing_intents:
+  - id: listInstrumentLists
+    intent: List my instrument lists
+    question: Which instrument lists have I saved for extractions?
+  - id: createInstrumentList
+    intent: Create an instrument list
+    question: How do I save a set of instruments as a list for extractions?
+  phrasing_ops: 2
   slug: refinitiv-eikon-instrument-lists-api
 - baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
   baseurl_source: contract
   description: Extraction job management and status monitoring
   name: Refinitiv Eikon Jobs API
+  phrasing_intents:
+  - id: getExtractionNote
+    intent: Read the processing notes of a completed extraction
+    question: What issues did instrument validation report for a completed tick extraction?
+  - id: listJobs
+    intent: List extraction jobs and their statuses
+    question: Which tick extractions are still running or failed?
+  - id: getJobStatus
+    intent: Get the status of one extraction job
+    question: Has a specific tick extraction finished yet?
+  - id: cancelJob
+    intent: Cancel a running extraction job
+    question: Can I stop a tick extraction that hasn't completed?
+  phrasing_ops: 4
   slug: refinitiv-eikon-jobs-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Financial news headlines and stories from Reuters and other sources
   name: Refinitiv Eikon News API
+  phrasing_intents:
+  - id: getNewsHeadlines
+    intent: Search financial news headlines
+    question: What financial headlines match a keyword search?
+  - id: getNewsStory
+    intent: Read a full news story
+    question: How do I read the full text of a news story?
+  phrasing_ops: 2
   slug: refinitiv-eikon-news-api
 - baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
   baseurl_source: contract
   description: Immediate tick data extraction requests
   name: Refinitiv Eikon On-Demand Extractions API
+  phrasing_intents:
+  - id: extractTickHistoryRaw
+    intent: Extract tick history data
+    question: How do I pull tick history for a stock over a date range?
+  phrasing_ops: 1
   slug: refinitiv-eikon-on-demand-extractions-api
 - baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
   baseurl_source: contract
   description: Configuration of extraction report templates
   name: Refinitiv Eikon Report Templates API
+  phrasing_intents:
+  - id: listReportTemplates
+    intent: List my report templates
+    question: Which report templates have I saved for extractions?
+  phrasing_ops: 1
   slug: refinitiv-eikon-report-templates-api
 - baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
   baseurl_source: contract
   description: Scheduled extraction management
   name: Refinitiv Eikon Schedules API
+  phrasing_intents:
+  - id: listSchedules
+    intent: List my extraction schedules
+    question: Which extractions does my user account have scheduled?
+  - id: createSchedule
+    intent: Schedule an automatic extraction
+    question: How do I get a report sent to me automatically every day?
+  phrasing_ops: 2
   slug: refinitiv-eikon-schedules-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Search across organizations, instruments, quotes, and indicators
   name: Refinitiv Eikon Search API
+  phrasing_intents:
+  - id: searchInstruments
+    intent: Search instruments, organizations and indicators
+    question: How do I find a company's ticker and exchange by name?
+  - id: postSearchInstrumentSearch
+    intent: Look up an instrument by identifier
+    question: How do I find an instrument's RIC from its ticker symbol?
+  phrasing_ops: 2
   slug: refinitiv-eikon-search-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Snapshot and streaming price data for financial instruments
   name: Refinitiv Eikon Streaming Pricing API
+  phrasing_intents:
+  - id: getPricingSnapshots
+    intent: Get latest snapshot pricing for instruments
+    question: How do I get the latest price snapshot for a list of RICs?
+  phrasing_ops: 1
   slug: refinitiv-eikon-streaming-pricing-api
 - baseURL: https://api.refinitiv.com
   baseurl_source: declared
   description: Instrument identifier concordance and navigation
   name: Refinitiv Eikon Symbology API
+  phrasing_intents:
+  - id: lookupSymbology
+    intent: Map instrument identifiers across types
+    question: How do I turn a ticker into a PermID or RIC?
+  phrasing_ops: 1
   slug: refinitiv-eikon-symbology-api
 arazzos:
 - description: Authenticate, run an on-demand DataScope Select extraction, list produced files, and download one.
@@ -384,32 +500,32 @@ common:
   url: authentication/refinitiv-eikon-authentication.yml
 - group: design
   href: https://artifacts.apis.io/refinitiv-eikon/arazzo/refinitiv-eikon-datascope-extraction-download-workflow.yml
-  title: ''
+  title: Refinitiv Eikon DataScope Extraction and Download
   type: Arazzo
   url: arazzo/refinitiv-eikon-datascope-extraction-download-workflow.yml
 - group: design
   href: https://artifacts.apis.io/refinitiv-eikon/arazzo/refinitiv-eikon-instrument-esg-profile-workflow.yml
-  title: ''
+  title: Refinitiv Eikon Instrument ESG Profile
   type: Arazzo
   url: arazzo/refinitiv-eikon-instrument-esg-profile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/refinitiv-eikon/arazzo/refinitiv-eikon-news-headline-to-story-workflow.yml
-  title: ''
+  title: Refinitiv Eikon News Headline to Story
   type: Arazzo
   url: arazzo/refinitiv-eikon-news-headline-to-story-workflow.yml
 - group: design
   href: https://artifacts.apis.io/refinitiv-eikon/arazzo/refinitiv-eikon-search-to-snapshot-workflow.yml
-  title: ''
+  title: Refinitiv Eikon Search to Pricing Snapshot
   type: Arazzo
   url: arazzo/refinitiv-eikon-search-to-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/refinitiv-eikon/arazzo/refinitiv-eikon-symbol-to-timeseries-workflow.yml
-  title: ''
+  title: Refinitiv Eikon Symbol to Time Series
   type: Arazzo
   url: arazzo/refinitiv-eikon-symbol-to-timeseries-workflow.yml
 - group: design
   href: https://artifacts.apis.io/refinitiv-eikon/arazzo/refinitiv-eikon-tickhistory-extraction-poll-workflow.yml
-  title: ''
+  title: Refinitiv Eikon Tick History Extraction and Poll
   type: Arazzo
   url: arazzo/refinitiv-eikon-tickhistory-extraction-poll-workflow.yml
 - group: company
@@ -696,7 +812,7 @@ plans:
 - name: Refinitiv Eikon Plans Pricing
   plan_count: 1
   slug: refinitiv-eikon-plans-pricing
-random_paper: 15
+random_paper: 35
 rate_limits:
 - limit_count: 1
   name: Refinitiv Eikon Rate Limits
@@ -739,14 +855,14 @@ rules:
   slug: refinitiv-eikon-rules
 score:
   band: developing
-  composite: 53.5
+  composite: 53.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.51
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 24.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -756,15 +872,15 @@ score:
       weight: 0.1
     base: 53.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.47
+    uncapped: 53.61
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 46.8
     contract_governance: 27.3
@@ -778,7 +894,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.7
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     contracts:
@@ -791,9 +907,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

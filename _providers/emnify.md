@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 102
   human_in_the_loop: 1
@@ -68,106 +72,550 @@ apis:
   baseurl_source: spec
   description: Management of application tokens for API access
   name: emnify Application Tokens API
+  phrasing_intents:
+  - id: applicationTokens_ApplicationTokenGet
+    intent: List application tokens (deprecated v1)
+    question: How do I list my organisation's application tokens with the older v1 endpoint?
+  - id: applicationTokens_ApplicationTokenPost
+    intent: Create an application token (deprecated v1)
+    question: Can I still create a new application token with the older v1 endpoint?
+  - id: applicationTokens_ApplicationTokenByIdPatch
+    intent: Rename or revoke a token (deprecated v1)
+    question: How do I rename an application token with the older v1 endpoint?
+  - id: applicationTokens_ListApplicationTokens
+    intent: List application tokens (v2)
+    question: Which application tokens does my organisation hold, and which are revoked?
+  - id: applicationTokens_CreateApplicationToken
+    intent: Create an application token (v2)
+    question: How do I create a new application token with a v2 role and expiry?
+  - id: applicationTokens_ListApplicationTokenStatuses
+    intent: List application token statuses
+    question: What statuses can an application token be in?
+  - id: applicationTokens_GetApplicationToken
+    intent: Get an application token (v2)
+    question: How do I retrieve an application token's details by ID?
+  - id: applicationTokens_DeleteApplicationToken
+    intent: Delete an application token (v2)
+    question: How do I delete an application token so it can no longer authenticate?
+  phrasing_ops: 9
   slug: emnify-applicationtokens-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Mechanisms for API authentication
   name: emnify Authentication API
+  phrasing_intents:
+  - id: authentication_Authenticate
+    intent: Get an API authentication token
+    question: How do I get a JWT token to call the emnify API?
+  - id: authentication_postMfa
+    intent: Generate and store an MFA key
+    question: How do I set up two-factor authentication for my emnify account?
+  - id: authentication_UserMfaByIdPatch
+    intent: Activate an MFA key
+    question: How do I finish setting up MFA after creating a key?
+  - id: authentication_UserMfaByUserIdAndKeyIdDelete
+    intent: Delete an MFA key
+    question: How do I remove a multi-factor authentication key from a user?
+  - id: authentication_UserMfaStatusGet
+    intent: List MFA key statuses
+    question: Which statuses can an MFA key have?
+  - id: authentication_UserMfaTypeGet
+    intent: List MFA key types
+    question: What MFA key types can I choose from?
+  - id: authentication_UserMfaTrustedDeviceByUserIdGet
+    intent: List a user's trusted devices
+    question: Which devices are trusted for a user's MFA?
+  - id: authentication_UserMfaTrustedDeviceByUserIdAndDeviceIdDelete
+    intent: Remove a trusted device
+    question: How do I remove a trusted device from a user?
+  phrasing_ops: 8
   slug: emnify-authentication-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Cloud connection services and their configuration
   name: emnify Cloud Connect API
+  phrasing_intents:
+  - id: cloudConnect_GetCloudConnectAttachments
+    intent: List Cloud Connect attachments
+    question: Which Cloud Connect attachments does my organization have?
+  - id: cloudConnect_GetCloudConnectBreakoutTypes
+    intent: List Cloud Connect breakout types
+    question: What types of Cloud Connect breakout are available?
+  - id: cloudConnect_GetCloudConnectAttachmentById
+    intent: View a Cloud Connect attachment
+    question: What CIDR blocks and tunnel details does a Cloud Connect attachment have?
+  - id: cloudConnect_DeleteCloudConnectAttachment
+    intent: Delete a Cloud Connect attachment
+    question: How do I delete a Cloud Connect attachment?
+  - id: cloudConnect_RetryCloudConnectAttachment
+    intent: Retry an expired Transit Gateway breakout
+    question: My Transit Gateway Cloud Connect breakout expired; can I retry it?
+  - id: cloudConnect_CreateCloudConnectAttachmentTGW
+    intent: Create a Cloud Connect Transit Gateway attachment
+    question: How do I connect my AWS account to Cloud Connect via Transit Gateway?
+  - id: cloudConnect_CreateCloudConnectAttachmentVPN
+    intent: Create a Cloud Connect IPSec VPN attachment
+    question: How do I connect my on-premises network to Cloud Connect over IPSec VPN?
+  - id: cloudConnect_ListCloudConnectCustomPrices
+    intent: List Cloud Connect pricing
+    question: What are the monthly prices for Cloud Connect breakouts?
+  phrasing_ops: 9
   slug: emnify-cloudconnect-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: API endpoints for enterprise resources
   name: emnify Endpoint API
+  phrasing_intents:
+  - id: endpoint_GetEndpoints
+    intent: List endpoints
+    question: Which devices are connected to my organization's network?
+  - id: endpoint_CreateEndpoint
+    intent: Create an endpoint
+    question: How do I add a new device to my network with a SIM and service profile?
+  - id: endpoint_BulkCreateEndpoint
+    intent: Create many endpoints at once
+    question: Can I create up to 2,000 endpoints in one request?
+  - id: endpoint_BulkDeleteEndpoint
+    intent: Delete several endpoints at once
+    question: How do I delete many endpoints in one v2 request?
+  - id: endpoint_BulkUpdateEndpoint
+    intent: Update several endpoints at once
+    question: Can I edit multiple endpoints in a single request?
+  - id: endpoint_EndpointStatusGet
+    intent: List endpoint statuses
+    question: What status values can an endpoint have?
+  - id: endpoint_EndpointByIdGet
+    intent: Get an endpoint's details
+    question: What are the details of one endpoint?
+  - id: endpoint_EndpointByIdDelete
+    intent: Delete one endpoint
+    question: How do I delete a single endpoint?
+  phrasing_ops: 31
   slug: emnify-endpoint-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Event logging and management
   name: emnify Events API
+  phrasing_intents:
+  - id: events_GetEvents
+    intent: List events
+    question: What events have been logged in my emnify account?
+  - id: events_EventTypeGet
+    intent: List event types
+    question: Which event types can I filter events by?
+  phrasing_ops: 2
   slug: emnify-events-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Network Flow Log records for device traffic observability
   name: emnify Flow Logs API
+  phrasing_intents:
+  - id: flowLogs_ListEndpointFlowLogsByDestination
+    intent: Summarize an endpoint's traffic by destination
+    question: Which destination hosts, IPs and ports has an endpoint been talking to?
+  - id: flowLogs_ListEndpointFlowLogsDetail
+    intent: List individual flow log rows for an endpoint
+    question: What are the individual flow log rows for an endpoint?
+  phrasing_ops: 2
   slug: emnify-flowlogs-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Integration of external services and systems
   name: emnify Integrations API
+  phrasing_intents:
+  - id: integrations_ListDataStreamerV2s
+    intent: List data stream configurations
+    question: Which data streams are configured in my organization?
+  - id: integrations_CreateDataStreamer
+    intent: Create a data stream
+    question: How do I stream device usage data to an external destination?
+  - id: integrations_GetDataStreamerStatuses
+    intent: Get data stream statuses
+    question: Is my data stream running, paused or in error?
+  - id: integrations_GetDataStreamerDataStreamType
+    intent: List data stream types
+    question: Which data stream types exist?
+  - id: integrations_GetDataStreamerEnumFilterFieldType
+    intent: List filter fields for data streams
+    question: What fields can I filter a data stream on?
+  - id: integrations_GetDataStreamerByIdV2
+    intent: Get a data stream's configuration
+    question: What filters and destination does a specific data stream have?
+  - id: integrations_DeleteDataStreamerV2
+    intent: Delete a data stream
+    question: How do I remove a data stream I no longer use?
+  - id: integrations_PatchV2DataStream
+    intent: Modify a data stream
+    question: Can I change the filters on an existing data stream?
+  phrasing_ops: 17
   slug: emnify-integrations-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Management of IP address spaces
   name: emnify Ip Address Spaces API
+  phrasing_intents:
+  - id: ipAddressSpaces_IpAddressSpaceGet
+    intent: List IP address spaces
+    question: Which IP address spaces are allocated to my organization?
+  - id: ipAddressSpaces_IpAddressSpacePost
+    intent: Create an IP address space
+    question: How do I allocate a new IP address space to my organization?
+  - id: ipAddressSpaces_IpAddressSpaceAvailableByIpAddressVersionGet
+    intent: List random available IP address spaces
+    question: Can I get a random list of IP address spaces not assigned to anyone?
+  - id: ipAddressSpaces_IpAddressSpaceByIdPut
+    intent: Assign an address space (deprecated)
+    question: Is the deprecated PUT call still the way to assign an address space?
+  - id: ipAddressSpaces_IpAddressSpaceByIdDelete
+    intent: Release an IP address space
+    question: How do I release an IP address space from my organization?
+  phrasing_ops: 5
   slug: emnify-ipaddressspaces-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Lookup services for various resources
   name: emnify Lookups API
+  phrasing_intents:
+  - id: lookups_CountryGet
+    intent: List country codes for lookups
+    question: Which country codes are available for my SIMs?
+  - id: lookups_CurrencyGet
+    intent: List currency codes for lookups
+    question: What currency codes can I use for billing?
+  - id: lookups_DataBlocksizeGet
+    intent: List data block sizes for lookups
+    question: What data block sizes can I configure for my tariffs?
+  - id: lookups_DataThrottleGet
+    intent: List data throttles for lookups
+    question: What data throttling levels can I set on my tariffs?
+  - id: lookups_BreakoutRegionGet
+    intent: List breakout regions for lookups
+    question: Which breakout regions are available for internet egress?
+  - id: lookups_BreakoutIpRangeGet
+    intent: List public breakout IP ranges
+    question: What public IPv4 ranges are used for internet breakout?
+  - id: lookups_EsmeInterfaceTypeGet
+    intent: List ESME interface types for lookups
+    question: Which ESME interface types can I use for SMS?
+  - id: lookups_RatType
+    intent: List RAT types for lookups
+    question: Which RAT types can I blacklist for coverage data?
+  phrasing_ops: 9
   slug: emnify-lookups-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Management of network operators and their data
   name: emnify Operator API
+  phrasing_intents:
+  - id: operator_OperatorGet
+    intent: List mobile network operators
+    question: Which mobile network operators are available to my account?
+  phrasing_ops: 1
   slug: emnify-operator-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Management of organizations and their data
   name: emnify Organization API
+  phrasing_intents:
+  - id: organization_StatisticsDailyByIdGet
+    intent: Get daily usage and cost stats for the month
+    question: How much has my organization used and cost so far this month, per day?
+  - id: organization_MyOrganisationGet
+    intent: Get my organization's details
+    question: What are the details of my own organization?
+  - id: organization_OrganisationStatusGet
+    intent: List organization statuses
+    question: What statuses can an organization be in?
+  - id: organization_GetOrganisationMonthlyStats
+    intent: Get monthly traffic and cost stats for an org
+    question: How much traffic and cost has a child organization used this month?
+  - id: organization_GetOrganisationDailyStats
+    intent: Get daily traffic and cost stats for an org
+    question: How much has a child organization used each day this month?
+  - id: organization_GetOrganisationHourlyStats
+    intent: Get hourly traffic stats for an org
+    question: How much has a child organization used per hour over the last few hours?
+  - id: organization_UpdateOrganisationTariff
+    intent: Change an organization's tariff
+    question: How do I change the tariff assigned to my organization?
+  - id: organization_AssignRatezoneInclusiveVolume
+    intent: Assign an inclusive volume to an org
+    question: How do I give an organization an inclusive data volume?
+  phrasing_ops: 9
   slug: emnify-organization-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Password management and activation services
   name: emnify Password Management And Activation API
+  phrasing_intents:
+  - id: passwordManagementAndActivation_UserV2Invitation
+    intent: Invite a user to a workspace
+    question: How do I invite a new user to my emnify workspace?
+  - id: passwordManagementAndActivation_UserActivationPost
+    intent: Activate a user account
+    question: How does a new user activate their account?
+  - id: passwordManagementAndActivation_UserActivationResendPost
+    intent: Resend a user's activation email
+    question: Can I resend the activation email to a user?
+  - id: passwordManagementAndActivation_UserPasswordPatch
+    intent: Change my own password
+    question: How do I change my password?
+  phrasing_ops: 4
   slug: emnify-passwordmanagementandactivation-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Management of permissions, roles, and role assignments
   name: emnify Permission And Role Management API
+  phrasing_intents:
+  - id: permissionAndRoleManagement_listOrganisationPermissions
+    intent: List the permissions available in a Workspace
+    question: Which permissions can I assign to roles in my Workspace?
+  - id: permissionAndRoleManagement_listOrganisationRoles
+    intent: List roles in a Workspace
+    question: What roles exist in my Workspace, and which are custom?
+  - id: permissionAndRoleManagement_createCustomRole
+    intent: Create a custom role
+    question: How do I create a custom role with specific permissions?
+  - id: permissionAndRoleManagement_getOrganisationRole
+    intent: Get a role with its permissions
+    question: What permissions does a particular role grant?
+  - id: permissionAndRoleManagement_deleteCustomRole
+    intent: Delete a custom role
+    question: Can I delete a custom role that is still assigned to users?
+  - id: permissionAndRoleManagement_updateCustomRole
+    intent: Update a custom role
+    question: How do I change the permissions on an existing custom role?
+  - id: permissionAndRoleManagement_getUserPermissions
+    intent: List the permissions a user holds
+    question: Which permissions does the current user have in the Workspace?
+  phrasing_ops: 7
   slug: emnify-permissionandrolemanagement-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Lookup and configuration services for API resources
   name: emnify Service Lookups And Configuration API
+  phrasing_intents:
+  - id: serviceLookupsAndConfiguration_ServiceGet
+    intent: List available services
+    question: Which services can I configure, like SMS MT or SMS MO?
+  - id: serviceLookupsAndConfiguration_ServiceTrafficLimitByIdGet
+    intent: Get a service's SMS traffic limit
+    question: What is the SMS traffic limit for a given service?
+  - id: serviceLookupsAndConfiguration_TrafficLimitGet
+    intent: List traffic limits
+    question: What traffic limits are available to assign?
+  - id: serviceLookupsAndConfiguration_DnsGet
+    intent: List DNS configurations
+    question: What DNS configurations are available?
+  - id: serviceLookupsAndConfiguration_DnsPost
+    intent: Create a DNS configuration
+    question: How do I set a primary and secondary nameserver for endpoints?
+  - id: serviceLookupsAndConfiguration_DnsByIdDelete
+    intent: Delete a DNS configuration
+    question: Can I delete a DNS config that's still in use?
+  phrasing_ops: 6
   slug: emnify-servicelookupsandconfiguration-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Profiles for services and their configuration
   name: emnify Service Profiles API
+  phrasing_intents:
+  - id: serviceProfiles_ServiceProfileGet
+    intent: List service profiles
+    question: What service profiles exist in my organization?
+  - id: serviceProfiles_ServiceProfilePost
+    intent: Create a service profile
+    question: How do I create a service profile that allows only LTE-M and NB-IoT?
+  - id: serviceProfiles_ServiceProfileByProfileIdGet
+    intent: Get a service profile
+    question: What services and quotas are on a given service profile?
+  - id: serviceProfiles_ServiceProfileByProfileIdDelete
+    intent: Delete a service profile
+    question: How do I delete a service profile that no endpoint uses?
+  - id: serviceProfiles_ServiceProfileByProfileIdPatch
+    intent: Update a service profile
+    question: How do I rename an existing service profile?
+  - id: serviceProfiles_DeleteQuotaByServiceProfileId
+    intent: Remove a data or SMS quota from a profile
+    question: How do I clear all data quotas set on a service profile?
+  - id: serviceProfiles_ServiceProfileServiceByProfileAndServicePut
+    intent: Add a service to a service profile
+    question: How do I add SMS MT to a service profile?
+  - id: serviceProfiles_ServiceProfileServiceByProfileAndServiceDelete
+    intent: Remove a service from a profile
+    question: Can I take USSD off a service profile without assigned limits?
+  phrasing_ops: 16
   slug: emnify-serviceprofiles-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Management of SIM cards and their data
   name: emnify Sim API
+  phrasing_intents:
+  - id: sim_SimPerPageSortByQAndPageGet
+    intent: List SIM cards
+    question: Which SIM cards are assigned to a customer or reseller?
+  - id: sim_SimStatusGet
+    intent: List SIM statuses
+    question: What status values can a SIM have?
+  - id: sim_SimByIdGet
+    intent: Get a SIM card
+    question: What are the details of one SIM card?
+  - id: sim_SimByIdDelete
+    intent: Delete a SIM card
+    question: Can I delete a SIM card that is still assigned to an endpoint?
+  - id: sim_SimByIdPatch
+    intent: Update a SIM card
+    question: Can I change a SIM's customer organization?
+  - id: sim_SimStatsByIdGet
+    intent: Get a SIM's usage and cost
+    question: How much data and SMS has a SIM used this month?
+  - id: sim_SIMStatisticsDailyByIdGet
+    intent: Get daily usage for a SIM
+    question: Can I see a SIM's daily data usage for a date range?
+  - id: sim_SimEventPagePerPageSortBySimIdAndQGet
+    intent: List events for a SIM
+    question: What events have happened on a SIM card?
+  phrasing_ops: 12
   slug: emnify-sim-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Management of endpoint tags
   name: emnify Tag Management API
+  phrasing_intents:
+  - id: tagManagement_ListTagColors
+    intent: List available tag colors
+    question: Which colors can I use for tags?
+  - id: tagManagement_ListTags
+    intent: List tags
+    question: What tags are registered in my organization?
+  - id: tagManagement_CreateTag
+    intent: Create a tag
+    question: How do I create a new tag with a color?
+  - id: tagManagement_DeleteTag
+    intent: Delete a tag
+    question: How do I delete a tag?
+  - id: tagManagement_UpdateTag
+    intent: Update a tag
+    question: Can I rename an existing tag?
+  - id: tagManagement_ListEndpointTags
+    intent: List tags on an endpoint
+    question: Which tags are assigned to a specific endpoint?
+  - id: tagManagement_AssignTagToEndpoint
+    intent: Assign a tag to an endpoint
+    question: How do I tag an endpoint?
+  - id: tagManagement_UnassignEndpointTag
+    intent: Unassign a tag from an endpoint
+    question: How do I remove a tag from an endpoint?
+  phrasing_ops: 11
   slug: emnify-tagmanagement-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Management of tariff plans
   name: emnify Tariff Plans API
+  phrasing_intents:
+  - id: tariffPlans_OrganisationTariffPlanByOrgIdGet
+    intent: List tariff plans available to an organisation
+    question: Which tariff plans can my organisation choose from?
+  - id: tariffPlans_GetActiveTariffPlan
+    intent: Get my organisation's active tariff plan
+    question: Which tariff plan is my organisation currently on?
+  - id: tariffPlans_GetOrganisationActiveTariffPlan
+    intent: Get another organisation's active tariff plan
+    question: What tariff plan is a child organisation on?
+  phrasing_ops: 3
   slug: emnify-tariffplans-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Profiles for tariffs and their configuration
   name: emnify Tariff Profiles API
+  phrasing_intents:
+  - id: tariffProfiles_TariffProfileGet
+    intent: List tariff profiles
+    question: Which tariff profiles exist in my organisation?
+  - id: tariffProfiles_TariffProfilePost
+    intent: Create a tariff profile
+    question: How do I create a new tariff profile with a name and tariff?
+  - id: tariffProfiles_TariffProfileByIdGet
+    intent: Get a tariff profile
+    question: What tariff profile is set up for a given profile ID?
+  - id: tariffProfiles_TariffProfileByIdDelete
+    intent: Delete a tariff profile
+    question: Can I delete a tariff profile that endpoints still use?
+  - id: tariffProfiles_TariffProfileByIdPatch
+    intent: Update a tariff profile
+    question: Can I rename a tariff profile or change its tariff?
+  - id: tariffProfiles_TariffProfileRatezoneSelectionByTpIdAndRzIdPut
+    intent: Assign a ratezone to a tariff profile
+    question: How do I assign a specific ratezone to a tariff profile?
+  - id: tariffProfiles_TariffProfileRatezoneSelectionByTpIdAndRzIdDelete
+    intent: Remove a ratezone from a tariff profile
+    question: Can I unselect a ratezone from a tariff profile?
+  - id: tariffProfiles_TariffProfileOperatorBlockListOperatorGet
+    intent: List blocked operators on a tariff profile
+    question: Which mobile operators are blocked for a tariff profile?
+  phrasing_ops: 16
   slug: emnify-tariffprofiles-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: spec
   description: Management of workspaces and their data
   name: emnify Workspaces API
+  phrasing_intents:
+  - id: workspaces_AuthenticateWorkspace
+    intent: Switch to an assigned Workspace
+    question: How do I get an auth token for a Workspace I've been assigned to?
+  - id: workspaces_AcceptUserInvitation
+    intent: Accept a Workspace invitation
+    question: How do I accept an invitation to join a Workspace?
+  - id: workspaces_AssignUserRoleById
+    intent: Assign a role to a user in a Workspace
+    question: How do I give a user a role in a Workspace?
+  - id: workspaces_RemoveUserRoleById
+    intent: Remove a role from a user in a Workspace
+    question: How do I take a role away from a user in a Workspace?
+  - id: workspaces_UpdateDefaultWorkspace
+    intent: Change a user's default Workspace
+    question: How do I make a different Workspace my default?
+  - id: workspaces_GetAssignedWorkspaces
+    intent: List the Workspaces a user belongs to
+    question: Which Workspaces is a user assigned to?
+  - id: workspaces_UnassignWorkspaces
+    intent: Unassign a Workspace from a user
+    question: How do I remove a Workspace from a user?
+  - id: workspaces_UpdateWorkspaceUserStatus
+    intent: Suspend or reactivate a user in a Workspace
+    question: How do I suspend a user in a Workspace?
+  phrasing_ops: 9
   slug: emnify-workspaces-api
 - baseURL: https://cdn.emnify.net
   baseurl_source: declared
   description: Management of users and their roles
   name: emnify User Management API
+  phrasing_intents:
+  - id: userManagement_UserPerPageSortByQAndPageGet
+    intent: List user accounts
+    question: Which users are in my organisation?
+  - id: userManagement_UserPerPageSortByQAndPagePost
+    intent: Create a user account
+    question: How do I add a new user to my organisation?
+  - id: userManagement_UserStatusGet
+    intent: List user statuses
+    question: What statuses can a user account have?
+  - id: userManagement_UserRoleGet
+    intent: List user roles
+    question: What roles can I assign to users?
+  - id: userManagement_UserByIdGet
+    intent: Get a user account
+    question: How do I look up a user by ID or username?
+  - id: userManagement_UserByIdDelete
+    intent: Delete a user (legacy v1)
+    question: Is there an older v1 endpoint for deleting a user?
+  - id: userManagement_UserByIdPatch
+    intent: Update a user account
+    question: How do I change a user's status or name?
+  - id: userManagement_UserEventPagePerPageSortByUserIdAndQGet
+    intent: List events for a user
+    question: What actions have been taken on a user account?
+  phrasing_ops: 12
   slug: emnify-user-management-api
 arazzos:
 - description: Authenticate, list available operators, then add one to an endpoint's blacklist.
@@ -427,7 +875,7 @@ common:
   url: https://www.emnify.com/
 - group: other
   href: https://artifacts.apis.io/emnify/capabilities/emnify-capability-edges.yml
-  title: ''
+  title: emnify Business Capability Map
   type: CapabilityMap
   url: capabilities/emnify-capability-edges.yml
 - group: agent
@@ -451,87 +899,87 @@ common:
   url: https://www.postman.com/kinlaneapi/emnify/overview
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-blacklist-operator-for-endpoint-workflow.yml
-  title: ''
+  title: emnify Blacklist Operator for Endpoint
   type: Arazzo
   url: arazzo/emnify-blacklist-operator-for-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-check-endpoint-connectivity-workflow.yml
-  title: ''
+  title: emnify Check Endpoint Connectivity
   type: Arazzo
   url: arazzo/emnify-check-endpoint-connectivity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-create-and-tag-endpoint-workflow.yml
-  title: ''
+  title: emnify Create and Tag Endpoint
   type: Arazzo
   url: arazzo/emnify-create-and-tag-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-decommission-endpoint-workflow.yml
-  title: ''
+  title: emnify Decommission Endpoint
   type: Arazzo
   url: arazzo/emnify-decommission-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-extend-traffic-limit-when-blocked-workflow.yml
-  title: ''
+  title: emnify Extend Traffic Limit When Blocked
   type: Arazzo
   url: arazzo/emnify-extend-traffic-limit-when-blocked-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-find-sim-and-provision-endpoint-workflow.yml
-  title: ''
+  title: emnify Find SIM and Provision Endpoint
   type: Arazzo
   url: arazzo/emnify-find-sim-and-provision-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-get-endpoint-usage-stats-workflow.yml
-  title: ''
+  title: emnify Get Endpoint Usage Statistics
   type: Arazzo
   url: arazzo/emnify-get-endpoint-usage-stats-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-locate-endpoint-workflow.yml
-  title: ''
+  title: emnify Locate Endpoint
   type: Arazzo
   url: arazzo/emnify-locate-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-organization-volume-report-workflow.yml
-  title: ''
+  title: emnify Organization Volume Report
   type: Arazzo
   url: arazzo/emnify-organization-volume-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-provision-and-activate-endpoint-workflow.yml
-  title: ''
+  title: emnify Provision and Activate Endpoint
   type: Arazzo
   url: arazzo/emnify-provision-and-activate-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-register-sim-batch-workflow.yml
-  title: ''
+  title: emnify Register SIM Batch by BIC
   type: Arazzo
   url: arazzo/emnify-register-sim-batch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-reset-endpoint-connectivity-when-blocked-workflow.yml
-  title: ''
+  title: emnify Reset Endpoint Connectivity When Blocked
   type: Arazzo
   url: arazzo/emnify-reset-endpoint-connectivity-when-blocked-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-send-sms-and-track-delivery-workflow.yml
-  title: ''
+  title: emnify Send SMS and Track Delivery
   type: Arazzo
   url: arazzo/emnify-send-sms-and-track-delivery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-send-sms-to-endpoint-workflow.yml
-  title: ''
+  title: emnify Send SMS to Endpoint
   type: Arazzo
   url: arazzo/emnify-send-sms-to-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-set-endpoint-data-quota-workflow.yml
-  title: ''
+  title: emnify Set Endpoint Data Quota
   type: Arazzo
   url: arazzo/emnify-set-endpoint-data-quota-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-set-endpoint-sms-quota-workflow.yml
-  title: ''
+  title: emnify Set Endpoint SMS Quota
   type: Arazzo
   url: arazzo/emnify-set-endpoint-sms-quota-workflow.yml
 - group: design
   href: https://artifacts.apis.io/emnify/arazzo/emnify-suspend-sim-when-active-workflow.yml
-  title: ''
+  title: emnify Suspend SIM When Active
   type: Arazzo
   url: arazzo/emnify-suspend-sim-when-active-workflow.yml
 - group: start
@@ -543,7 +991,7 @@ common:
   type: Documentation
   url: https://docs.emnify.com
 - group: docs
-  title: ''
+  title: Developers Portal
   type: Documentation
   url: https://docs.emnify.com/developers
 - group: start
@@ -559,47 +1007,47 @@ common:
   type: GitHubOrganization
   url: https://github.com/EMnify
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/emnify/emnify-sdk-python
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/emnify/emnify-sdk-java
 - group: build
-  title: ''
+  title: emnify SDK on PyPI
   type: SDKs
   url: https://pypi.org/project/emnify-sdk/
 - group: docs
-  title: ''
+  title: Python SDK API Reference
   type: Documentation
   url: https://emnify.github.io/emnify-sdk-python/autoapi/index.html
 - group: docs
-  title: ''
+  title: emnify SDKs
   type: Documentation
   url: https://docs.emnify.com/developers/sdks
 - group: docs
-  title: ''
+  title: Python SDK Quickstart
   type: Documentation
   url: https://docs.emnify.com/developers/sdks/python/quickstart
 - group: docs
-  title: ''
+  title: Java SDK Quickstart
   type: Documentation
   url: https://docs.emnify.com/developers/sdks/java/quickstart
 - group: docs
-  title: ''
+  title: Application Tokens
   type: Documentation
   url: https://docs.emnify.com/developers/auth/application-tokens
 - group: docs
-  title: ''
+  title: User Credentials
   type: Documentation
   url: https://docs.emnify.com/developers/auth/user-credentials
 - group: docs
-  title: ''
+  title: Multi-factor Authentication
   type: Documentation
   url: https://docs.emnify.com/developers/auth/multi-factor-authentication
 - group: docs
-  title: ''
+  title: JWTs
   type: Documentation
   url: https://docs.emnify.com/developers/auth/jwts
 - group: operate
@@ -627,11 +1075,11 @@ common:
   type: TrustCenter
   url: https://www.emnify.com/iot-security
 - group: build
-  title: ''
+  title: Grafana PCAP Extractor Plugin
   type: Tools
   url: https://github.com/emnify/grafana-pcapextractor-plugin
 - group: build
-  title: ''
+  title: Akamai Insights Grafana Datasource
   type: Tools
   url: https://github.com/emnify/akamai-insights-datasource
 - group: company
@@ -775,7 +1223,7 @@ plans:
 - name: emnify Plans Pricing
   plan_count: 0
   slug: emnify-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: emnify Rate Limits
@@ -806,14 +1254,14 @@ rules:
   slug: emnify-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.31
+      contribution: -0.15
       facet: regulatory
       mean: 20.4
-      score: 18.3
+      score: 19.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -823,15 +1271,15 @@ score:
       weight: 0.1
     base: 57.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.11
+    uncapped: 57.27
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 45
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.0
+  delta: 0.2
   facets:
     access_clarity: 14.9
     contract_governance: 31.8
@@ -839,7 +1287,7 @@ score:
     developer_ergonomics: 82.7
     discoverability: 78.3
     operational_transparency: 42.9
-  previous_composite: 48.1
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -855,10 +1303,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 18.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 19.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

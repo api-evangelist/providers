@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app-integration.rocksolid.network/api
@@ -78,7 +82,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/rocksolid/capabilities/rocksolid-capability-edges.yml
-  title: ''
+  title: RockSolid Business Capability Map
   type: CapabilityMap
   url: capabilities/rocksolid-capability-edges.yml
 - group: company
@@ -215,7 +219,7 @@ overview: 'RockSolid publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   RockSolid''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 20 more developer resources.'
-random_paper: 18
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -231,18 +235,18 @@ rules:
   slug: rocksolid-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 40.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 15.0
       weight: 0.15
-    base: 40.77
+    base: 40.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.71
+    uncapped: 40.88
   coverage:
     artifact_dirs: 29
     catalog_earned: 41.5
@@ -250,15 +254,15 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 56.4
+    contract_quality: 56.9
     developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 41.9
+  previous_composite: 40.7
   provenance:
     conformance: derived
     contracts:
@@ -273,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

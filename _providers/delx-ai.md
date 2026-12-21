@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.2
-  scored_at: '2026-12-12'
+  score: 61.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 948
   human_in_the_loop: 14
@@ -200,7 +204,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/delx-ai/capabilities/delx-ai-capability-edges.yml
-  title: ''
+  title: Delx Business Capability Map
   type: CapabilityMap
   url: capabilities/delx-ai-capability-edges.yml
 - group: other
@@ -245,15 +249,15 @@ common:
   type: APIReference
   url: https://ontology.delx.ai/docs/discovery
 - group: start
-  title: ''
+  title: Agent-first MCP start (JSON getting-started document)
   type: GettingStarted
   url: https://api.delx.ai/api/v1/mcp/start
 - group: operate
-  title: ''
+  title: Trust page with support contact (support@delx.ai)
   type: Support
   url: https://delx.ai/trust
 - group: company
-  title: ''
+  title: Research index (technical reports, notes, system cards)
   type: Blog
   url: https://delx.ai/research
 - group: company
@@ -266,11 +270,11 @@ common:
   url: https://delx.ai/changelog
 - group: operate
   href: https://artifacts.apis.io/delx-ai/changelog/delx-ai-changelog.yml
-  title: ''
+  title: Changelog (structured artifact)
   type: ChangeLog
   url: changelog/delx-ai-changelog.yml
 - group: build
-  title: ''
+  title: GitHub (founder account hosting the Delx repositories)
   type: GitHubOrganization
   url: https://github.com/davidmosiah
 - group: company
@@ -290,11 +294,11 @@ common:
   type: PrivacyPolicy
   url: https://ontology.delx.ai/legal/privacy
 - group: operate
-  title: ''
+  title: Live research artifact status (first-party readback)
   type: StatusPage
   url: https://delx.ai/research/status
 - group: auth
-  title: ''
+  title: Security policy (security.txt Policy target)
   type: Security
   url: https://ontology.delx.ai/docs/security
 - group: auth
@@ -308,7 +312,7 @@ common:
   type: WellKnown
   url: well-known/delx-ai-well-known.yml
 - group: other
-  title: ''
+  title: RFC 9727 API catalog (linkset)
   type: APICatalog
   url: https://delx.ai/.well-known/api-catalog
 - group: other
@@ -328,12 +332,12 @@ common:
   url: llms/delx-ai-llms.txt
 - group: agent
   href: https://artifacts.apis.io/delx-ai/llms/delx-ai-api-llms.txt
-  title: ''
+  title: llms.txt (api.delx.ai runtime host)
   type: LLMsTxt
   url: llms/delx-ai-api-llms.txt
 - group: agent
   href: https://artifacts.apis.io/delx-ai/llms/delx-ai-ontology-llms.txt
-  title: ''
+  title: llms.txt (ontology.delx.ai docs host)
   type: LLMsTxt
   url: llms/delx-ai-ontology-llms.txt
 - group: agent
@@ -353,7 +357,7 @@ common:
   url: conventions/delx-ai-conventions.yml
 - group: design
   href: https://artifacts.apis.io/delx-ai/conventions/delx-ai-conventions.yml
-  title: ''
+  title: 'Idempotency (partial: body-level keys on create_await and post_rfq, x402 payment-identifier)'
   type: Idempotency
   url: conventions/delx-ai-conventions.yml
 - group: design
@@ -368,7 +372,7 @@ common:
   url: lifecycle/delx-ai-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/delx-ai/lifecycle/delx-ai-lifecycle.yml
-  title: ''
+  title: Deprecation + Sunset headers observed on /v1/mcp (RFC 8594/9745)
   type: Deprecation
   url: lifecycle/delx-ai-lifecycle.yml
 - group: design
@@ -393,7 +397,7 @@ common:
   url: packages/delx-ai-packages.yml
 - group: build
   href: https://artifacts.apis.io/delx-ai/packages/delx-ai-packages.yml
-  title: ''
+  title: First-party client packages (CLI, MCP stdio bridge, utilities)
   type: SDKs
   url: packages/delx-ai-packages.yml
 - group: build
@@ -417,20 +421,20 @@ common:
   type: Sandbox
   url: sandbox/delx-ai-sandbox.yml
 - group: other
-  title: ''
+  title: Delx Protocol 3.3.5 system card
   type: AITransparency
   url: https://delx.ai/research/system-cards/delx-protocol-3.3.5
 - group: other
-  title: ''
+  title: Privacy Policy section 5 (access, correction, deletion, portability, objection)
   type: DataSubjectRequest
   url: https://ontology.delx.ai/legal/privacy
 - group: other
-  title: ''
+  title: Privacy Policy section 10 (named third-party providers)
   type: Subprocessors
   url: https://ontology.delx.ai/legal/privacy
 - group: auth
   href: https://artifacts.apis.io/delx-ai/security/delx-ai-trust-center.yml
-  title: ''
+  title: Trust page (five-check evaluation; no certifications claimed)
   type: TrustCenter
   url: security/delx-ai-trust-center.yml
 - group: commercial
@@ -459,7 +463,7 @@ common:
   type: DataLicense
   url: data-license/delx-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://delx.ai/.well-known/agent-skills/index.json
 created: '2026-09-19'
@@ -496,7 +500,7 @@ plans:
 - name: Delx Plans Pricing
   plan_count: 8
   slug: delx-ai-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 1
   name: Delx Rate Limits
@@ -516,14 +520,14 @@ rules:
   slug: delx-ai-rules
 score:
   band: exemplar
-  composite: 73.5
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.2
+      contribution: 4.35
       facet: regulatory
       mean: 15.1
-      score: 43.1
+      score: 44.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -533,7 +537,7 @@ score:
       weight: 0.1
     base: 70.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.53
+    uncapped: 73.68
   coverage:
     artifact_dirs: 42
     catalog_earned: 64.5
@@ -541,7 +545,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
@@ -565,9 +569,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 43.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

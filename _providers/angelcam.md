@@ -20,33 +20,37 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.3
-  scored_at: '2026-12-12'
+  score: 61.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 8
@@ -309,7 +313,7 @@ common:
   url: mcp/angelcam-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/angelcam/capabilities/angelcam-capability-edges.yml
-  title: ''
+  title: AngelCam Business Capability Map
   type: CapabilityMap
   url: capabilities/angelcam-capability-edges.yml
 - group: other
@@ -475,7 +479,7 @@ overview: 'AngelCam publishes 1 API contract, indexed on the [APIs.io](https://a
 
 
   AngelCam''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, and 28 more developer resources.'
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: AngelCam Rate Limits
@@ -500,14 +504,14 @@ scopes:
   summary_line: 51 scopes · authorizationCode/password
 score:
   band: developing
-  composite: 53.3
+  composite: 53.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -517,15 +521,15 @@ score:
       weight: 0.1
     base: 52.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.34
+    uncapped: 53.44
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -533,7 +537,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 52.4
-  previous_composite: 53.6
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -549,9 +553,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -565,7 +569,7 @@ security:
 - kind: domain-security
   name: AngelCam Domain Security
   slug: angelcam-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: Create and share an Angelcam recording clip

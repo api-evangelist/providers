@@ -29,25 +29,34 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
+- group: auth
+  href: https://artifacts.apis.io/serchen/security/serchen-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/serchen-domain-security.yml
 - group: operate
   href: https://artifacts.apis.io/serchen/rate-limits/serchen-rate-limits.yml
   title: ''
@@ -58,67 +67,67 @@ common:
   type: Pricing
   url: https://www.serchen.com/blog/serchen-basic-vs-premium-membership
 - group: company
-  title: ''
+  title: Serchen Website
   type: Website
   url: https://www.serchen.com/
 - group: start
-  title: ''
+  title: Get Listed
   type: GettingStarted
   url: https://www.serchen.com/get-listed
 - group: start
-  title: ''
+  title: Sign in
   type: Login
   url: https://www.serchen.com/login
 - group: company
-  title: ''
+  title: Serchen Blog
   type: Blog
   url: https://www.serchen.com/blog
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://www.serchen.com/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy (the site footer Privacy link resolves to Terms of Use; Serchen serves no separate privacy page)
   type: PrivacyPolicy
   url: https://www.serchen.com/terms
 - group: operate
-  title: ''
+  title: Contact Serchen
   type: Contact
   url: https://www.serchen.com/contact
 - group: operate
-  title: ''
+  title: Contact Serchen
   type: Support
   url: https://www.serchen.com/contact
 - group: company
-  title: ''
+  title: Serchen Daily newsletter
   type: Newsletter
   url: https://newsletter.serchen.com/
 - group: other
-  title: ''
+  title: Serchen on X
   type: X
   url: https://x.com/serchen
 - group: company
-  title: ''
+  title: Serchen on LinkedIn
   type: LinkedIn
   url: https://uk.linkedin.com/company/serchen
 - group: commercial
   href: https://artifacts.apis.io/serchen/plans/serchen-plans-pricing.yml
-  title: ''
+  title: Serchen vendor membership tiers
   type: Plans
   url: plans/serchen-plans-pricing.yml
 - group: agent
   href: https://artifacts.apis.io/serchen/llms/serchen-llms.txt
-  title: ''
+  title: Serchen llms.txt (generated)
   type: LLMsTxt
   url: llms/serchen-llms.txt
 - group: other
   href: https://artifacts.apis.io/serchen/well-known/serchen-robots.txt
-  title: ''
+  title: Content-Signal directives in robots.txt
   type: ContentSignal
   url: well-known/serchen-robots.txt
 - group: auth
   href: https://artifacts.apis.io/serchen/security/serchen-domain-security.yml
-  title: ''
+  title: Domain security posture
   type: DomainSecurity
   url: security/serchen-domain-security.yml
 - group: commercial
@@ -172,30 +181,30 @@ network: true
 overview: 'Serchen is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Cloud Services, Directory, Software-as-a-Service, Software Marketplace, and Reviews.
 
 
-  Serchen''s developer surface includes pricing, getting-started guide, engineering blog, support, and 17 more developer resources.'
+  Serchen''s developer surface includes pricing, getting-started guide, engineering blog, support, and 18 more developer resources.'
 plans:
 - name: Serchen Plans Pricing
   plan_count: 3
   slug: serchen-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Serchen Rate Limits
   slug: serchen-rate-limits
 score:
   band: emerging
-  composite: 22.6
+  composite: 23.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.48
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 11.9
       weight: 0.15
     base: 23.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.63
+    uncapped: 23.24
   coverage:
     artifact_dirs: 13
     catalog_earned: 39.0
@@ -203,7 +212,7 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.6
   facets:
     access_clarity: 72.3
     contract_governance: 0.0
@@ -211,16 +220,16 @@ score:
     developer_ergonomics: 18.6
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 22.7
+  previous_composite: 22.6
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

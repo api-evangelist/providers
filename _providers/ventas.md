@@ -27,25 +27,67 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
+- group: design
+  href: https://artifacts.apis.io/ventas/rules/ventas-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ventas-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ventas/json-ld/ventas-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ventas-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ventas/vocabulary/ventas-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ventas-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/ventas/hosts/ventas-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/ventas-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ventas/integrations/ventas-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/ventas-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ventas/vendors/ventas-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/ventas-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.ventasreit.com/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ventasreit.com/privacy-security
 - group: auth
   href: https://artifacts.apis.io/ventas/security/ventas-domain-security.yml
   title: ''
@@ -79,8 +121,15 @@ common:
   title: ''
   type: About
   url: https://www.ventasreit.com/about-ventas
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://www.ventasreit.com/
+  reason: no-developer-program
+  state: none
 created: '2026-03-24'
-description: Ventas, Inc. is an S&P 500 healthcare real estate investment trust (REIT) and one of the largest owners of senior housing communities, medical office buildings, life science research facilities, and health system facilities in the United States, Canada, and United Kingdom. Ventas operates the Ventas OI proprietary data platform for operational intelligence across its portfolio of approximately 1,400 properties. Ventas does not offer a public developer API; data access is available through financial data providers and SEC EDGAR filings.
+description: Ventas, Inc. is a leading S&P 500 healthcare real estate investment trust (REIT) that owns and operates a diversified portfolio of senior housing communities, medical office buildings, life‑science research facilities, and health‑system properties across the United States, Canada, and the United Kingdom. Leveraging its proprietary Ventas OI data platform, the company provides operational intelligence to manage approximately 1,400 assets, driving growth through strategic capital raising, investment, and asset management. Ventas serves investors via public financial data providers and SEC EDGAR filings, and does not expose a public developer API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ventas.png
 json_schemas:
 - name: Ventas Healthcare Property
@@ -120,7 +169,7 @@ press:
 - date: ''
   title: Ventas Reports Fourth Quarter and Full Year 2025 Results ...
   url: https://ir.ventasreit.com/news/news-details/2026/Ventas-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Provides-2026-Outlook-and-Increases-Dividend/default.aspx
-random_paper: 13
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -134,45 +183,46 @@ rules:
     warn: 3
   slug: ventas-jsonschema-spectral-rules
 score:
-  band: minimal
-  composite: 8.1
+  band: emerging
+  composite: 14.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.23
+      contribution: 0.05
       facet: regulatory
       mean: 12.1
-      score: 3.9
+      score: 12.4
       weight: 0.15
-    base: 9.35
+    base: 14.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.12
+    uncapped: 14.44
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 38.3
+    artifact_dirs: 17
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 76.8
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.3
   facets:
-    access_clarity: 0.0
-    contract_governance: 9.8
+    access_clarity: 17.0
+    contract_governance: 23.5
     contract_quality: 12.7
     developer_ergonomics: 0.0
     discoverability: 50.0
     operational_transparency: 0.0
   previous_composite: 8.1
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 3.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

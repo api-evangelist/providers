@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://rpc.cosmos.network
@@ -238,7 +242,7 @@ overview: 'Tendermint publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   Tendermint''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, authentication, and 20 more developer resources.'
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -254,18 +258,18 @@ rules:
   slug: tendermint-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 41.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
-    base: 39.89
+    base: 39.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.0
+    uncapped: 41.2
   coverage:
     artifact_dirs: 30
     catalog_earned: 41.5
@@ -277,11 +281,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 51.3
+    contract_quality: 51.5
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 40.8
+  previous_composite: 41.0
   provenance:
     conformance: derived
     contracts:
@@ -296,9 +300,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

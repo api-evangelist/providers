@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -26,65 +27,85 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/lipssemiconductor/hosts/lipssemiconductor-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lipssemiconductor-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/lipssemiconductor/vendors/lipssemiconductor-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lipssemiconductor-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/lipssemiconductor/security/lipssemiconductor-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/lipssemiconductor-domain-security.yml
 - group: company
   title: ''
   type: Website
   url: https://equityzen.com/company/lipssemiconductor
-created: '2026-12-05'
-description: 'Lipssemiconductor is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+created: '2026-12-15'
+description: Lipssemiconductor is currently listed as a stub entry in the API Evangelist catalog with minimal publicly available information. The company appears in secondary-market listings but lacks an identifiable official website or detailed public documentation. No verifiable domain or corporate site could be located through standard web queries, and attempts to access the referenced equityzen.com listing were unsuccessful. Consequently, the profile remains limited to basic metadata without confirmed corporate branding or online presence.
 layout: provider
-modified: '2026-12-05'
+modified: '2026-12-15'
 name: Lipssemiconductor
 nav: Providers
 network: true
-overview: Lipssemiconductor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 27
+overview: Lipssemiconductor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Semiconductors, Technology, Manufacturing, Electronics, and Company.
+random_paper: 7
 score:
   band: minimal
-  composite: 0.4
+  composite: 2.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
-    base: 2.68
+    base: 4.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 2.53
   coverage:
-    artifact_dirs: 1
-    catalog_earned: 15.0
+    artifact_dirs: 6
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 2.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 44.6
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -94,24 +115,33 @@ score:
       reason: not_a_repo
     - owner: catalog
       reason: venue_as_website
-    - owner: catalog
-      reason: never_enriched
+  previous_composite: 0.4
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/lipssemiconductor/lipssemiconductor-2026-12-08T224901.png
+security:
+- kind: domain-security
+  name: Lipssemiconductor Domain Security
+  slug: lipssemiconductor-domain-security
+  summary_line: TLSv1.3 · DMARC
 slug: lipssemiconductor
 tags:
+- Semiconductors
+- Technology
+- Manufacturing
+- Electronics
 - Company
 website: https://equityzen.com/company/lipssemiconductor
 ---

@@ -42,7 +42,7 @@ artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/finalpaycalculator-co-nz/capabilities/finalpaycalculator-co-nz-capability-edges.yml
-  title: ''
+  title: Final Pay Calculator NZ Business Capability Map
   type: CapabilityMap
   url: capabilities/finalpaycalculator-co-nz-capability-edges.yml
 - group: agent
@@ -197,7 +197,7 @@ plans:
 - name: Final Pay Calculator NZ Plans Pricing
   plan_count: 2
   slug: finalpaycalculator-co-nz-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Final Pay Calculator NZ Rate Limits

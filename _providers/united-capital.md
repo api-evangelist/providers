@@ -17,15 +17,15 @@ artifact_total: 1
 common:
 - group: auth
   href: https://artifacts.apis.io/united-capital/security/united-capital-domain-security.yml
-  title: ''
+  title: Domain Security
   type: DomainSecurity
   url: security/united-capital-domain-security.yml
 - group: other
-  title: ''
+  title: Bessemer Venture Partners Portfolio Profile
   type: PortfolioProfile
   url: https://www.bvp.com/companies/united-capital
 - group: operate
-  title: ''
+  title: Goldman Sachs Acquisition Announcement
   type: PressRelease
   url: https://www.goldmansachs.com/pressroom/press-releases/2019/announcement-16-may-2019
 created: '2026-07-17'
@@ -37,7 +37,7 @@ name: United Capital
 nav: Providers
 network: true
 overview: United Capital is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Wealth Management, Financial Advisors, and Financial Planning.
-random_paper: 0
+random_paper: 28
 screenshot: https://apis.io/screenshots/united-capital/united-capital-2026-09-02T164918.png
 security:
 - kind: domain-security

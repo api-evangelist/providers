@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Public SPARQL 1.1 query endpoint backed by OpenLink Virtuoso over the DBpedia knowledge graph derived from Wikipedia. Supports up to 10,000 result rows, 120-second query timeout, and 100 requests/seco
@@ -135,25 +139,25 @@ plans:
 - name: DBpedia Plans Pricing
   plan_count: 2
   slug: dbpedia-plans-pricing
-random_paper: 13
+random_paper: 33
 rate_limits:
 - limit_count: 7
   name: DBpedia Rate Limits
   slug: dbpedia-rate-limits
 score:
   band: emerging
-  composite: 13.5
+  composite: 13.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.41
+      contribution: -1.44
       facet: regulatory
       mean: 13.3
-      score: 3.9
+      score: 3.7
       weight: 0.15
     base: 14.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.48
+    uncapped: 13.45
   coverage:
     artifact_dirs: 10
     catalog_earned: 45.0
@@ -161,7 +165,7 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: -0.1
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -169,16 +173,16 @@ score:
     developer_ergonomics: 14.0
     discoverability: 71.4
     operational_transparency: 11.9
-  previous_composite: 12.7
+  previous_composite: 13.5
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 3.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

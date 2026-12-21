@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -661,7 +665,7 @@ common:
   url: plans/street-co-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/street-co/capabilities/street-co-capability-edges.yml
-  title: ''
+  title: Street.co.uk Business Capability Map
   type: CapabilityMap
   url: capabilities/street-co-capability-edges.yml
 - group: auth
@@ -681,12 +685,12 @@ common:
   url: authentication/street-co-authentication.yml
 - group: design
   href: https://artifacts.apis.io/street-co/conventions/street-co-conventions.yml
-  title: ''
+  title: JSON:API conventions — envelope, pagination, includes, filtering, versioning
   type: Conventions
   url: conventions/street-co-conventions.yml
 - group: design
   href: https://artifacts.apis.io/street-co/errors/street-co-problem-types.yml
-  title: ''
+  title: JSON:API error catalog (not RFC 9457)
   type: ErrorCatalog
   url: errors/street-co-problem-types.yml
 - group: operate
@@ -700,12 +704,12 @@ common:
   type: Lifecycle
   url: lifecycle/street-co-lifecycle.yml
 - group: operate
-  title: ''
+  title: Deprecations announced with named replacements on the Open API updates page (no formal sunset policy)
   type: Deprecation
   url: https://developers.street.co.uk/docs/street-open-api/updates/open-api-updates
 - group: operate
   href: https://artifacts.apis.io/street-co/changelog/street-co-changelog.yml
-  title: ''
+  title: Structured changelog captured from both dated updates pages
   type: ChangeLog
   url: changelog/street-co-changelog.yml
 - group: design
@@ -715,32 +719,32 @@ common:
   url: conformance/street-co-conformance.yml
 - group: design
   href: https://artifacts.apis.io/street-co/data-model/street-co-data-model.yml
-  title: ''
+  title: 46 JSON:API entities, 154 relationships derived from the Street Open API
   type: DataModel
   url: data-model/street-co-data-model.yml
 - group: design
   href: https://artifacts.apis.io/street-co/asyncapi/street-co-webhooks.yml
-  title: ''
+  title: 19 named webhook events recovered from the Open API updates page (no AsyncAPI published)
   type: Webhooks
   url: asyncapi/street-co-webhooks.yml
 - group: start
   href: https://artifacts.apis.io/street-co/sandbox/street-co-sandbox.yml
-  title: ''
+  title: Staging environments and token-request process
   type: Sandbox
   url: sandbox/street-co-sandbox.yml
 - group: build
   href: https://artifacts.apis.io/street-co/packages/street-co-packages.yml
-  title: ''
+  title: No first-party SDKs; provider-recommended JSON:API client libraries
   type: Packages
   url: packages/street-co-packages.yml
 - group: agent
   href: https://artifacts.apis.io/street-co/well-known/street-co-well-known.yml
-  title: ''
+  title: /.well-known/ probe results (no discovery surface published)
   type: WellKnown
   url: well-known/street-co-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/street-co/mcp/street-co-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface derived from the three OpenAPIs (Street publishes no MCP server)
   type: X-MCPServerCandidate
   url: mcp/street-co-mcp.yml
 - group: build
@@ -750,57 +754,57 @@ common:
   url: mcp/street-co-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/street-co/skills/_index.yml
-  title: ''
+  title: Agent Skills index
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/street-co/skills/street-co-sync-property-portfolio.md
-  title: ''
+  title: Sync an agency's property portfolio from Street
   type: AgentSkill
   url: skills/street-co-sync-property-portfolio.md
 - group: agent
   href: https://artifacts.apis.io/street-co/skills/street-co-capture-enquiry-and-follow-up.md
-  title: ''
+  title: Capture a lead into Street and schedule the follow-up
   type: AgentSkill
   url: skills/street-co-capture-enquiry-and-follow-up.md
 - group: agent
   href: https://artifacts.apis.io/street-co/skills/street-co-power-website-property-search.md
-  title: ''
+  title: Power an agency website property search with the Street Property Feed
   type: AgentSkill
   url: skills/street-co-power-website-property-search.md
 - group: agent
   href: https://artifacts.apis.io/street-co/skills/street-co-tenancy-and-maintenance.md
-  title: ''
+  title: Read tenancies and raise a maintenance request
   type: AgentSkill
   url: skills/street-co-tenancy-and-maintenance.md
 - group: agent
   href: https://artifacts.apis.io/street-co/skills/street-co-invoice-reconciliation.md
-  title: ''
+  title: Reconcile Street invoices and mark them paid
   type: AgentSkill
   url: skills/street-co-invoice-reconciliation.md
 - group: agent
   href: https://artifacts.apis.io/street-co/skills/street-co-spectre-property-report.md
-  title: ''
+  title: Generate a Spectre property report and collect its leads
   type: AgentSkill
   url: skills/street-co-spectre-property-report.md
 - group: other
   href: https://artifacts.apis.io/street-co/overlays/street-co-open-api-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for the Street Open API
   type: Overlay
   url: overlays/street-co-open-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/street-co/overlays/street-co-property-feed-api-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for the Property Feed API
   type: Overlay
   url: overlays/street-co-property-feed-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/street-co/overlays/street-co-spectre-api-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for the Spectre API
   type: Overlay
   url: overlays/street-co-spectre-api-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/street-co/llms/street-co-llms.txt
-  title: ''
+  title: Generated llms.txt index of Street.co.uk APIs and artifacts
   type: LLMsTxt
   url: llms/street-co-llms.txt
 - group: company
@@ -816,7 +820,7 @@ common:
   type: Documentation
   url: https://developers.street.co.uk/docs/street-open-api
 - group: start
-  title: ''
+  title: Street Open API getting started — auth, environments, rate limits
   type: GettingStarted
   url: https://developers.street.co.uk/docs/street-open-api
 - group: company
@@ -827,12 +831,16 @@ common:
   title: ''
   type: Pricing
   url: https://street.co.uk/pricing
+- group: build
+  title: ''
+  type: Integrations
+  url: https://street.co.uk/integrations
 - group: operate
   title: ''
   type: Support
   url: https://api-support.street.co.uk/
 - group: operate
-  title: ''
+  title: Street.co.uk Help Centre
   type: HelpCenter
   url: https://intercom.help/streetcouk/en/
 - group: start
@@ -848,11 +856,11 @@ common:
   type: PrivacyPolicy
   url: https://street.co.uk/privacy
 - group: operate
-  title: ''
+  title: API team contact (sandbox and rate-limit requests)
   type: Contact
   url: mailto:apis@street.co.uk
 - group: agent
-  title: ''
+  title: Provider-published llms.txt (single link to the docs home)
   type: LLMsText
   url: https://developers.street.co.uk/llms.txt
 - group: other
@@ -903,12 +911,12 @@ overview: 'Street.co.uk publishes 3 API contracts, indexed on the [APIs.io](http
   The Street.co.uk catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Street.co.uk''s developer surface includes authentication, changelog, sandbox, documentation, getting-started guide, engineering blog, pricing, and 41 more developer resources.'
+  Street.co.uk''s developer surface includes authentication, changelog, sandbox, documentation, getting-started guide, engineering blog, pricing, and 42 more developer resources.'
 plans:
 - name: Street.co.uk Plans Pricing
   plan_count: 0
   slug: street-co-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 3
   name: Street.co.uk Rate Limits
@@ -928,14 +936,14 @@ rules:
   slug: street-co-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -943,9 +951,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.11
+    base: 57.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.93
+    uncapped: 57.36
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -953,11 +961,11 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.5
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 63.3
+    contract_quality: 64.3
     developer_ergonomics: 61.0
     discoverability: 78.6
     operational_transparency: 61.9
@@ -975,7 +983,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.2
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -991,9 +999,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1007,7 +1015,7 @@ security:
 - kind: domain-security
   name: Street.co.uk Domain Security
   slug: street-co-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 6
 skills:
 - name: Capture a lead into Street and schedule the follow-up

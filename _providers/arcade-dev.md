@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -62,42 +66,184 @@ apis:
   baseurl_source: spec
   description: The Authorization API from arcade-dev — 4 operation(s) for authorization.
   name: arcade-dev Authorization API
+  phrasing_intents:
+  - id: initiate-authorization
+    intent: Start authorization for a tool
+    question: How do I kick off authorization for a tool a user needs?
+  - id: confirm-user-auth-flow
+    intent: Confirm a user's details in auth
+    question: How do I confirm a user's details during an authorization flow?
+  - id: auth-status
+    intent: Check an authorization's status
+    question: Has the user finished authorizing for a tool yet?
+  - id: test-authorization-flow
+    intent: Test an authorization flow
+    question: How do I test an authorization flow with a custom verifier?
+  phrasing_ops: 4
   slug: arcade-dev-authorization-api
 - baseURL: https://api.arcade.dev
   baseurl_source: spec
   description: The Gateways API from arcade-dev — 3 operation(s) for gateways.
   name: arcade-dev Gateways API
+  phrasing_intents:
+  - id: project-gateways-list
+    intent: List gateways in a project
+    question: Which gateways are configured in my project?
+  - id: project-gateways-create
+    intent: Create a gateway
+    question: How do I add a new gateway to my project?
+  - id: project-gateways-slug-info
+    intent: Check a gateway slug is free
+    question: Is a gateway slug still available to use?
+  - id: project-gateways-get
+    intent: Get a gateway
+    question: What are the settings of one gateway?
+  - id: project-gateways-update
+    intent: Replace a gateway's configuration
+    question: How do I overwrite every setting of an existing gateway?
+  - id: project-gateways-delete
+    intent: Delete a gateway
+    question: How do I remove a gateway from my project?
+  - id: project-gateways-patch
+    intent: Partially update a gateway
+    question: Can I change just one setting on a gateway?
+  phrasing_ops: 7
   slug: arcade-dev-gateways-api
 - baseURL: https://api.arcade.dev
   baseurl_source: spec
   description: The Hooks API from arcade-dev — 3 operation(s) for hooks.
   name: arcade-dev Hooks API
+  phrasing_intents:
+  - id: hooks-list
+    intent: List hooks
+    question: Which hooks are configured for a plugin?
+  - id: hooks-create
+    intent: Create a hook
+    question: How do I register a new hook that runs at a specific phase?
+  - id: hooks-bulk-upsert
+    intent: Create or update many hooks at once
+    question: Can I create several hooks in one transaction?
+  - id: hooks-get
+    intent: Get a hook
+    question: What phase and timeout does a specific hook have?
+  - id: hooks-delete
+    intent: Delete a hook
+    question: How do I remove a hook?
+  - id: hooks-update
+    intent: Update a hook
+    question: Can I change a hook's priority or timeout?
+  phrasing_ops: 6
   slug: arcade-dev-hooks-api
 - baseURL: https://api.arcade.dev
   baseurl_source: spec
   description: The LLM API from arcade-dev — 1 operation(s) for llm.
   name: arcade-dev LLM API
+  phrasing_intents:
+  - id: llm-chat
+    intent: Chat with a language model
+    question: How do I send a chat message to a language model?
+  phrasing_ops: 1
   slug: arcade-dev-llm-api
 - baseURL: https://api.arcade.dev
   baseurl_source: spec
   conformant_ops: 2
   description: The Operations API from arcade-dev — 3 operation(s) for operations.
   name: arcade-dev Operations API
+  phrasing_intents:
+  - id: engine-config
+    intent: Get the Arcade Engine configuration
+    question: What configuration does the Arcade Engine currently use?
+  - id: arcade-health
+    intent: Check Arcade Engine health
+    question: Is the Arcade Engine up and responding?
+  - id: swagger
+    intent: Get the OpenAPI specification
+    question: Where can I download the OpenAPI 3.0 spec for Arcade Engine?
+  phrasing_ops: 3
   slug: arcade-dev-operations-api
 - baseURL: https://api.arcade.dev
   baseurl_source: spec
   description: The Plugins API from arcade-dev — 2 operation(s) for plugins.
   name: arcade-dev Plugins API
+  phrasing_intents:
+  - id: plugins-list
+    intent: List plugins
+    question: Which plugins are registered for my binding?
+  - id: plugins-create
+    intent: Create a plugin
+    question: How do I register a new plugin with Arcade?
+  - id: plugins-get
+    intent: Get a plugin
+    question: What are the configuration details of one plugin?
+  - id: plugins-delete
+    intent: Delete a plugin
+    question: How do I remove a plugin from Arcade Dev?
+  - id: plugins-update
+    intent: Update a plugin's configuration
+    question: Can I change the webhook config of an existing plugin?
+  phrasing_ops: 5
   slug: arcade-dev-plugins-api
 - baseURL: https://api.arcade.dev
   baseurl_source: declared
   description: The Admin API from Arcade.dev, for admin.
   name: Arcade.dev Admin API
+  phrasing_intents:
+  - id: auth-providers-list
+    intent: List auth providers
+    question: Which authentication providers are available to my account?
+  - id: auth-providers-create
+    intent: Create an auth provider
+    question: How do I add a new OAuth2 provider for my arcade?
+  - id: auth-providers-get
+    intent: Get an auth provider
+    question: What type and status does a given auth provider have?
+  - id: auth-providers-delete
+    intent: Delete an auth provider
+    question: How do I remove an auth provider I no longer use?
+  - id: auth-providers-update
+    intent: Patch an auth provider
+    question: Can I change the status of an existing auth provider?
+  - id: secrets-list
+    intent: List secrets
+    question: What secrets are stored in my arcade account?
+  - id: secrets-delete
+    intent: Delete a secret
+    question: How do I remove a secret from my account?
+  - id: secrets-upsert
+    intent: Create or update a secret
+    question: How do I store a new secret value under a key?
+  phrasing_ops: 21
   slug: arcade-dev-admin-api
 - baseURL: https://api.arcade.dev
   baseurl_source: declared
   description: Discover tools, inspect their authorization requirements, and execute them by name.
   name: Arcade.dev Tools API
+  phrasing_intents:
+  - id: tools-list-formatted
+    intent: List tools formatted for a provider
+    question: Which tools are configured in my project, formatted for a specific provider?
+  - id: tool-spec-formatted
+    intent: Get a tool's specification in a provider format
+    question: What does a specific tool's specification look like in a given provider format?
+  - id: tool-scheduled-list
+    intent: List scheduled tool executions in a project
+    question: Which tools are scheduled to run in my project?
+  - id: tool-scheduled-get
+    intent: Get a scheduled tool execution
+    question: What are the details of one scheduled tool run?
+  - id: tool-executions-list
+    intent: List a project's tool execution history
+    question: Which tools has my project actually run recently?
+  - id: tool-executions-count
+    intent: Count a project's tool executions
+    question: How many tool executions has my project run?
+  - id: tool-executions-get
+    intent: Get a tool execution's details
+    question: What did a specific tool execution return?
+  - id: tools-list-static
+    intent: List all static tools
+    question: What tools are available in the engine configuration?
+  phrasing_ops: 14
   slug: arcade-dev-tools-api
 artifact_total: 91
 collections:
@@ -313,7 +459,7 @@ common:
   url: security/arcade-dev-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/arcade-dev/capabilities/arcade-dev-capability-edges.yml
-  title: ''
+  title: Arcade.dev Business Capability Map
   type: CapabilityMap
   url: capabilities/arcade-dev-capability-edges.yml
 - group: company
@@ -372,95 +518,95 @@ common:
   type: GitHubOrganization
   url: https://github.com/ArcadeAI
 - group: build
-  title: ''
+  title: Python SDK (arcadepy)
   type: SDKs
   url: https://github.com/ArcadeAI/arcade-py
 - group: build
-  title: ''
+  title: TypeScript / JavaScript SDK
   type: SDKs
   url: https://github.com/ArcadeAI/arcade-js
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/ArcadeAI/arcade-go
 - group: build
-  title: ''
+  title: Java / Kotlin SDK
   type: SDKs
   url: https://github.com/ArcadeAI/arcade-java
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/ArcadeAI/arcade-dotnet
 - group: build
-  title: ''
+  title: arcade-mcp — MCP Server Framework and Tool Development library
   type: SDKs
   url: https://github.com/ArcadeAI/arcade-mcp
 - group: build
-  title: ''
+  title: Agent Templates
   type: CodeExamples
   url: https://github.com/ArcadeAI/agent-templates
 - group: build
-  title: ''
+  title: blueprint-mcp (codebase diagramming MCP server)
   type: Tools
   url: https://github.com/ArcadeAI/blueprint-mcp
 - group: build
-  title: ''
+  title: agent-library (personal knowledge MCP)
   type: Tools
   url: https://github.com/ArcadeAI/agent-library
 - group: build
-  title: ''
+  title: safeword — personal AI agent guides and templates
   type: CodeExamples
   url: https://github.com/ArcadeAI/safeword
 - group: docs
-  title: ''
+  title: Arcade Documentation Source
   type: Documentation
   url: https://github.com/ArcadeAI/docs
 - group: docs
-  title: ''
+  title: Model Context Protocol
   type: Documentation
   url: https://modelcontextprotocol.io
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://docs.arcade.dev/references/api
 - group: build
-  title: ''
+  title: arcade CLI
   type: SDKs
   url: https://docs.arcade.dev/home/install/cli
 - group: docs
-  title: ''
+  title: Auth Providers (40+)
   type: Documentation
   url: https://docs.arcade.dev/home/auth-providers
 - group: docs
-  title: ''
+  title: Pre-built Tools (7,000+ integrations)
   type: Documentation
   url: https://docs.arcade.dev/home/tools
 - group: docs
-  title: ''
+  title: Build Custom Tools
   type: Documentation
   url: https://docs.arcade.dev/home/build-tools
 - group: docs
-  title: ''
+  title: MCP Gateways
   type: Documentation
   url: https://docs.arcade.dev/guides/mcp-gateways
 - group: docs
-  title: ''
+  title: Audit Logs
   type: Documentation
   url: https://docs.arcade.dev/guides/audit-logs
 - group: docs
-  title: ''
+  title: Contextual Access
   type: Documentation
   url: https://docs.arcade.dev/guides/contextual-access
 - group: docs
-  title: ''
+  title: Deployment (Cloud / VPC / On-Prem / Air-Gapped)
   type: Documentation
   url: https://docs.arcade.dev/guides/deployment
 - group: docs
-  title: ''
+  title: Security Program
   type: Documentation
   url: https://docs.arcade.dev/home/security
 - group: docs
-  title: ''
+  title: Arcade Registry (Beta)
   type: Documentation
   url: https://arcade.dev/registry
 - group: operate
@@ -502,15 +648,15 @@ common:
   type: Vocabulary
   url: vocabulary/arcade-dev-vocabulary.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/arcadeai/arcade-dev-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/arcadeai/arcade-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/arcadeai/safeword
 created: '2026-05-25'
@@ -649,7 +795,7 @@ plans:
 - name: Arcade.dev Price Estimates
   plan_count: 0
   slug: arcade-dev-price-estimates
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Arcade.dev Rate Limits
@@ -685,32 +831,32 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 76.0
+  composite: 73.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.49
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 38.4
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 68.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.98
+    uncapped: 73.37
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.3
+  delta: -2.6
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -718,7 +864,7 @@ score:
     developer_ergonomics: 91.3
     discoverability: 81.7
     operational_transparency: 28.6
-  previous_composite: 57.7
+  previous_composite: 76.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -734,13 +880,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/arcade-dev/arcade-dev-2026-06-20T172356.png
 security:
 - kind: authentication

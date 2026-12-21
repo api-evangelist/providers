@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: HTTP endpoint for invoking a single published glif (AI workflow) by ID and passing a list of named or positional string inputs. POST a JSON body with `id` and `inputs` to https://simple-api.glif.app u
@@ -59,7 +63,7 @@ common:
   url: https://www.glif.app/
 - group: other
   href: https://artifacts.apis.io/glif-app/a2a/glif-app-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/glif-app-a2a.yml
 - group: auth
@@ -73,91 +77,91 @@ common:
   type: DomainSecurity
   url: security/glif-app-domain-security.yml
 - group: start
-  title: ''
+  title: Glif Homepage
   type: Portal
   url: https://glif.app
 - group: docs
-  title: ''
+  title: Glif Docs / Guide
   type: Documentation
   url: https://docs.glif.app
 - group: docs
-  title: ''
+  title: Intro to Glif
   type: Documentation
   url: https://docs.glif.app/getting-started/intro-to-glif
 - group: docs
-  title: ''
+  title: Glif FAQs
   type: Documentation
   url: https://docs.glif.app/getting-started/faqs
 - group: operate
-  title: ''
+  title: Glif Changelog
   type: ChangeLog
   url: https://glif.app/changelog
 - group: commercial
-  title: ''
+  title: Glif Pricing
   type: Pricing
   url: https://glif.app/pricing
 - group: commercial
-  title: ''
+  title: Glif Terms of Service
   type: TermsOfService
   url: https://glif.app/legal
 - group: commercial
-  title: ''
+  title: Glif Privacy Policy
   type: PrivacyPolicy
   url: https://glif.app/privacy
 - group: operate
-  title: ''
+  title: Glif Contact
   type: Support
   url: https://glif.app/contact
 - group: operate
-  title: ''
+  title: Glif Discord
   type: Forums
   url: https://discord.gg/nuR9zZ2nsh
 - group: build
-  title: ''
+  title: Glif on GitHub
   type: GitHub
   url: https://github.com/glifxyz
 - group: company
-  title: ''
+  title: Glif on X
   type: Twitter
   url: https://twitter.com/heyglif
 - group: company
-  title: ''
+  title: Glif on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/heyglif
 - group: learn
-  title: ''
+  title: Glif on YouTube
   type: YouTube
   url: https://www.youtube.com/@heyglif
 - group: build
-  title: ''
+  title: Glif MCP Server
   type: Tools
   url: https://github.com/glifxyz/glif-mcp-server
 - group: build
-  title: ''
+  title: ComfyUI Glif Nodes
   type: Tools
   url: https://github.com/glifxyz/ComfyUI-GlifNodes
 - group: build
-  title: ''
+  title: ComfyUI Glif Vision Nodes
   type: Tools
   url: https://github.com/glifxyz/ComfyUI-GlifVision
 - group: build
-  title: ''
+  title: Glif Python Client
   type: SDKs
   url: https://github.com/glifxyz/glif-client-python
 - group: build
-  title: ''
+  title: Glif API NextJS Demo
   type: SampleApps
   url: https://github.com/glifxyz/glif-api-demo
 - group: docs
-  title: ''
+  title: Glif API Docs Source
   type: Documentation
   url: https://github.com/glifxyz/api-docs
 - group: other
-  title: ''
+  title: Glif Chrome Extension
   type: Application
   url: https://chromewebstore.google.com/detail/glif-remix-the-web-with-a/abfbooehhdjcgmbmcpkcebcmpfnlingo
 - group: other
-  title: ''
+  title: Glif on PitchBook
   type: CompanyProfile
   url: https://pitchbook.com/profiles/company/535615-03
 - group: operate
@@ -190,7 +194,7 @@ common:
   type: DataLicense
   url: data-license/glif-app-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/glifxyz/glif-buzz-pack
 created: '2026-05-25'
@@ -206,21 +210,21 @@ overview: 'Glif is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   Glif''s developer surface includes developer portal, documentation, changelog, pricing, support, GitHub presence, YouTube channel, and 26 more developer resources.'
-random_paper: 0
+random_paper: 24
 score:
   band: thin
-  composite: 29.1
+  composite: 29.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.86
+      contribution: 1.31
       facet: regulatory
       mean: 17.9
-      score: 23.6
+      score: 26.6
       weight: 0.15
     base: 28.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.06
+    uncapped: 29.51
   coverage:
     artifact_dirs: 11
     catalog_earned: 34.0
@@ -228,7 +232,7 @@ score:
     catalog_gap: 81.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.4
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
@@ -236,16 +240,16 @@ score:
     developer_ergonomics: 48.1
     discoverability: 67.9
     operational_transparency: 28.6
-  previous_composite: 28.0
+  previous_composite: 29.1
   provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 23.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

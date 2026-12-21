@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.bluenexus.ai
@@ -60,7 +64,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/bluenexus-ai/capabilities/bluenexus-ai-capability-edges.yml
-  title: ''
+  title: BlueNexus AI Business Capability Map
   type: CapabilityMap
   url: capabilities/bluenexus-ai-capability-edges.yml
 - group: commercial
@@ -209,7 +213,7 @@ plans:
 - name: BlueNexus AI Plans Pricing
   plan_count: 3
   slug: bluenexus-ai-plans-pricing
-random_paper: 2
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -225,18 +229,18 @@ rules:
   slug: bluenexus-ai-rules
 score:
   band: thin
-  composite: 37.6
+  composite: 37.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: 0.76
       facet: regulatory
       mean: 15.1
-      score: 19.1
+      score: 20.2
       weight: 0.15
     base: 37.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.63
+    uncapped: 37.8
   coverage:
     artifact_dirs: 21
     catalog_earned: 74.8
@@ -244,7 +248,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -258,7 +262,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.7
+  previous_composite: 37.6
   provenance:
     conformance: derived
     contracts:
@@ -272,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

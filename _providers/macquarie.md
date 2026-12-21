@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-21'
+  score: 29.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Macquarie operates its own Shibboleth identity provider at idp.mq.edu.au, publishing SAML 2.0 metadata anonymously at /idp/shibboleth and registered in the Australian Access Federation as entityID urn
@@ -193,7 +200,7 @@ modified: '2026-08-30'
 name: Macquarie University
 nav: Providers
 network: true
-overview: 'Macquarie University publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Harvesting API, and 7 more. Tagged areas include University, Higher Education, Education, Australia, and Group of Eight Peer.
+overview: 'Macquarie University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Harvesting API, and 7 more. Tagged areas include University, Higher Education, Education, Australia, and Group of Eight Peer.
 
 
   The Macquarie University catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -204,7 +211,7 @@ plans:
 - name: Macquarie University Plans Pricing
   plan_count: 2
   slug: macquarie-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 2
   name: Macquarie University Rate Limits
@@ -224,18 +231,18 @@ rules:
   slug: macquarie-oai-pmh-spectral-rules
 score:
   band: thin
-  composite: 34.7
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.03
+      contribution: 0.05
       facet: regulatory
       mean: 18.4
-      score: 18.6
+      score: 18.7
       weight: 0.15
-    base: 34.65
+    base: 36.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.68
+    uncapped: 36.78
   coverage:
     artifact_dirs: 19
     catalog_earned: 44.8
@@ -247,8 +254,8 @@ score:
   facets:
     access_clarity: 29.8
     contract_governance: 26.5
-    contract_quality: 53.3
-    developer_ergonomics: 26.2
+    contract_quality: 62.1
+    developer_ergonomics: 25.6
     discoverability: 57.1
     operational_transparency: 9.5
   jurisdiction:
@@ -258,7 +265,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 34.7
+  previous_composite: 36.8
   provenance:
     conformance: first-party
     contracts:
@@ -271,9 +278,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

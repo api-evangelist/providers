@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Form-encoded REST API for phone verification and OTP: issue a session token, normalize a phone number, send a pincode over SMS or voice, and verify the user-entered code. Responses carry status plus p'
@@ -186,21 +190,21 @@ overview: 'RingCaptcha (ThriveCom) is listed with 1 API on the [APIs.io](https:/
 
 
   RingCaptcha (ThriveCom)''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, support, authentication, and 20 more developer resources.'
-random_paper: 25
+random_paper: 17
 score:
   band: thin
-  composite: 29.1
+  composite: 29.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.09
       facet: regulatory
       mean: 20.4
-      score: 20.0
+      score: 21.0
       weight: 0.15
     base: 29.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.06
+    uncapped: 29.21
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -208,7 +212,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 4.5
@@ -216,7 +220,7 @@ score:
     developer_ergonomics: 50.0
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 29.3
+  previous_composite: 29.1
   provenance:
     conformance: derived
     mcp: derived
@@ -229,9 +233,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

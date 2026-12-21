@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -138,42 +142,42 @@ common:
   url: security/western-power-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/western-power/authentication/western-power-authentication.yml
-  title: ''
+  title: Authentication profile — anonymous, Esri token, session login
   type: Authentication
   url: authentication/western-power-authentication.yml
 - group: design
   href: https://artifacts.apis.io/western-power/conventions/western-power-conventions.yml
-  title: ''
+  title: API conventions — pagination, date formats, caching, rate limiting
   type: Conventions
   url: conventions/western-power-conventions.yml
 - group: design
   href: https://artifacts.apis.io/western-power/errors/western-power-problem-types.yml
-  title: ''
+  title: Error behaviour — three inconsistent idioms, 204-as-not-found
   type: ErrorCatalog
   url: errors/western-power-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/western-power/lifecycle/western-power-lifecycle.yml
-  title: ''
+  title: Lifecycle — no versioning, no deprecation policy, no SLA
   type: Lifecycle
   url: lifecycle/western-power-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/western-power/conformance/western-power-conformance.yml
-  title: ''
+  title: Standards conformance — geospatial only, no energy data standard
   type: Conformance
   url: conformance/western-power-conformance.yml
 - group: design
   href: https://artifacts.apis.io/western-power/data-model/western-power-data-model.yml
-  title: ''
+  title: Data model — one Outage entity projected two incompatible ways
   type: DataModel
   url: data-model/western-power-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/western-power/well-known/western-power-well-known.yml
-  title: ''
+  title: /.well-known/ discovery probe — every path 404
   type: WellKnown
   url: well-known/western-power-well-known.yml
 - group: build
   href: https://artifacts.apis.io/western-power/packages/western-power-packages.yml
-  title: ''
+  title: Client libraries — none published (probed negative)
   type: Packages
   url: packages/western-power-packages.yml
 - group: agent
@@ -183,11 +187,11 @@ common:
   url: llms/western-power-llms.txt
 - group: agent
   href: https://artifacts.apis.io/western-power/skills/_index.yml
-  title: ''
+  title: Agent skills index
   type: AgentSkill
   url: skills/_index.yml
 - group: build
-  title: ''
+  title: GitHub organisation (verified, 0 public repositories)
   type: GitHubOrganization
   url: https://github.com/Western-Power
 - group: commercial
@@ -282,7 +286,7 @@ overview: 'Western Power publishes 3 API contracts, indexed on the [APIs.io](htt
 
 
   Western Power''s developer surface includes authentication, support, engineering blog, documentation, developer portal, and 29 more developer resources.'
-random_paper: 6
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -298,18 +302,18 @@ rules:
   slug: western-power-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 31.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.2
+      contribution: 1.49
       facet: regulatory
       mean: 13.2
-      score: 27.9
+      score: 23.1
       weight: 0.15
     base: 29.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.7
+    uncapped: 30.98
   coverage:
     artifact_dirs: 27
     catalog_earned: 44.5
@@ -317,7 +321,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.7
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
@@ -338,7 +342,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.9
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -354,9 +358,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 27.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.5
-  scored_at: '2026-12-12'
+  score: 58.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 147
   human_in_the_loop: 2
@@ -862,7 +866,7 @@ common:
   url: finops/clickup-finops.yml
 - group: other
   href: https://artifacts.apis.io/clickup/capabilities/clickup-capability-edges.yml
-  title: ''
+  title: Clickup Business Capability Map
   type: CapabilityMap
   url: capabilities/clickup-capability-edges.yml
 - group: other
@@ -980,7 +984,7 @@ common:
   type: StatusPage
   url: https://status.clickup.com/
 - group: operate
-  title: ''
+  title: Product changelog (no API-specific changelog is published)
   type: ChangeLog
   url: https://clickup.canny.io/changelog
 - group: operate
@@ -993,7 +997,7 @@ common:
   type: Security
   url: https://clickup.com/security
 - group: auth
-  title: ''
+  title: 'Trust center: SOC 2, ISO 27001/27017/27018, PCI DSS, GDPR'
   type: Compliance
   url: https://security.clickup.com/
 - group: design
@@ -1008,7 +1012,7 @@ common:
   url: well-known/clickup-well-known.yml
 - group: other
   href: https://artifacts.apis.io/clickup/well-known/clickup-api-catalog.json
-  title: ''
+  title: RFC 9727 linkset served at developer.clickup.com
   type: APICatalog
   url: well-known/clickup-api-catalog.json
 - group: auth
@@ -1018,7 +1022,7 @@ common:
   url: well-known/clickup-security.txt
 - group: build
   href: https://artifacts.apis.io/clickup/packages/clickup-packages.yml
-  title: ''
+  title: No first-party SDK exists; community packages only
   type: Packages
   url: packages/clickup-packages.yml
 - group: agent
@@ -1043,7 +1047,7 @@ common:
   url: errors/clickup-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/clickup/errors/clickup-error-codes.yml
-  title: ''
+  title: Documented OAUTH_* error-code registry
   type: ErrorCatalog
   url: errors/clickup-error-codes.yml
 - group: design
@@ -1067,12 +1071,12 @@ common:
   type: DataModel
   url: data-model/clickup-data-model.yml
 - group: start
-  title: ''
+  title: Interactive Try It console; no sandbox or test mode is published
   type: Console
   url: https://developer.clickup.com/docs/trytheapi
 - group: start
   href: https://artifacts.apis.io/clickup/sandbox/clickup-sandbox.yml
-  title: ''
+  title: 'Sandbox posture: none published'
   type: Console
   url: sandbox/clickup-sandbox.yml
 - group: operate
@@ -1124,7 +1128,7 @@ common:
   type: DataLicense
   url: data-license/clickup-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/clickup/clickup-plugin
 created: '2026-05-03'
@@ -1311,7 +1315,7 @@ plans:
 - name: Clickup Price Estimates
   plan_count: 0
   slug: clickup-price-estimates
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Clickup Rate Limits
@@ -1347,14 +1351,14 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 72.4
+  composite: 72.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1364,7 +1368,7 @@ score:
       weight: 0.1
     base: 68.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.36
+    uncapped: 72.48
   coverage:
     artifact_dirs: 45
     catalog_earned: 79.5
@@ -1372,7 +1376,7 @@ score:
     catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -1385,7 +1389,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.7
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1401,9 +1405,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

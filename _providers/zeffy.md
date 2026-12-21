@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.9
-  scored_at: '2026-12-12'
+  score: 58.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -87,6 +91,10 @@ collections:
   name: Zeffy Public Campaigns Payments API
   slug: open-zeffy-payments-api
 common:
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.zeffy.com/llms.txt
 - group: company
   title: ''
   type: Blog
@@ -197,7 +205,7 @@ common:
   url: security/zeffy-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/zeffy/capabilities/zeffy-capability-edges.yml
-  title: ''
+  title: Zeffy Business Capability Map
   type: CapabilityMap
   url: capabilities/zeffy-capability-edges.yml
 - group: agent
@@ -243,11 +251,11 @@ common:
   type: FinOps
   url: finops/zeffy-finops.yml
 coverage:
-  checked: '2026-12-10'
-  detail: Provider docs are HTML pages rendered via JavaScript with no machine‑readable OpenAPI spec.
+  checked: '2026-12-13'
+  detail: API documentation is served as JavaScript-rendered pages, preventing machine-readable spec retrieval.
   evidence:
-  - status: 200
-    url: https://www.zeffy.com/integration/api
+  - status: 404
+    url: https://api.zeffy.com/openapi.json
   reason: js-rendered-docs
   state: unreadable
 created: '2026-07-05'
@@ -300,51 +308,51 @@ overview: 'Zeffy publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Zeffy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zeffy''s developer surface includes engineering blog, support, changelog, getting-started guide, authentication, documentation, and 27 more developer resources.'
+  Zeffy''s developer surface includes API reference, engineering blog, support, changelog, getting-started guide, authentication, documentation, and 27 more developer resources.'
 plans:
 - name: Zeffy Plans Pricing
   plan_count: 1
   slug: zeffy-plans-pricing
-random_paper: 16
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: Zeffy Rate Limits
   slug: zeffy-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Zeffy API Rules
-  rule_count: 59
+  rule_count: 60
   severity_counts:
-    error: 57
+    error: 58
     hint: 0
     info: 1
     warn: 1
   slug: zeffy-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 35.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.77
+      contribution: 1.98
       facet: regulatory
       mean: 19.5
-      score: 31.3
+      score: 32.7
       weight: 0.15
     base: 33.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.99
+    uncapped: 35.2
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 66.8
     catalog_earned_first_party: 0.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 21.4
+  delta: 0.2
   facets:
     access_clarity: 23.4
     contract_governance: 35.6
@@ -352,7 +360,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 76.7
     operational_transparency: 28.6
-  previous_composite: 13.6
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -368,10 +376,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 32.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -385,7 +393,7 @@ security:
 - kind: domain-security
   name: Zeffy Domain Security
   slug: zeffy-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Zeffy Vulnerability Disclosure
   slug: zeffy-vulnerability-disclosure

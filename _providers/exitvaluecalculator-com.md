@@ -38,7 +38,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/exitvaluecalculator-com/capabilities/exitvaluecalculator-com-capability-edges.yml
-  title: ''
+  title: Exit Value Calculator Business Capability Map
   type: CapabilityMap
   url: capabilities/exitvaluecalculator-com-capability-edges.yml
 - group: agent
@@ -151,7 +151,7 @@ overview: 'Exit Value Calculator publishes 1 API contract, indexed on the [APIs.
 
 
   Exit Value Calculator''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 90

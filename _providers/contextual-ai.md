@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -357,7 +361,7 @@ common:
   url: https://contextual.ai/pricing
 - group: other
   href: https://artifacts.apis.io/contextual-ai/capabilities/contextual-ai-capability-edges.yml
-  title: ''
+  title: Contextual AI Business Capability Map
   type: CapabilityMap
   url: capabilities/contextual-ai-capability-edges.yml
 - group: agent
@@ -426,7 +430,7 @@ common:
   type: Attestations
   url: compliance/contextual-ai-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://contextual.ai/.well-known/agent-skills/index.json
 created: '2026-06-20'
@@ -459,7 +463,7 @@ plans:
 - name: Contextual AI Price Estimates
   plan_count: 0
   slug: contextual-ai-price-estimates
-random_paper: 26
+random_paper: 22
 rate_limits:
 - limit_count: 6
   name: Contextual AI Rate Limits
@@ -479,14 +483,14 @@ rules:
   slug: contextual-ai-asyncapi-spectral-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 46.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.45
+      contribution: 0.6
       facet: regulatory
       mean: 17.9
-      score: 20.9
+      score: 21.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -494,9 +498,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.46
+    base: 46.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.2
+    uncapped: 46.4
   coverage:
     artifact_dirs: 23
     catalog_earned: 58.8
@@ -504,11 +508,11 @@ score:
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 11.4
-    contract_quality: 68.9
+    contract_quality: 69.1
     developer_ergonomics: 37.7
     discoverability: 73.2
     operational_transparency: 21.4
@@ -518,7 +522,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.5
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     contracts:
@@ -531,9 +535,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

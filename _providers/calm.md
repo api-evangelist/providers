@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -62,11 +66,24 @@ apis:
   baseurl_source: declared
   description: Obtain a JWT access token via OAuth 2.0 client credentials.
   name: Calm Authentication API
+  phrasing_intents:
+  - id: authorize
+    intent: Get a JWT for B2B partner calls
+    question: How does a partner system get a JWT to call Calm's B2B endpoints?
+  phrasing_ops: 1
   slug: calm-authentication-api
 - baseURL: https://auth.calm.com
   baseurl_source: declared
   description: Link and cancel partner-user Calm subscriptions.
   name: Calm Subscriptions API
+  phrasing_intents:
+  - id: linkUser
+    intent: Link a partner user to a Calm subscription
+    question: How do I link a user in my HR system to a Calm subscription?
+  - id: cancelUser
+    intent: Cancel a partner user's subscription
+    question: How do I stop a partner user's subscription from renewing?
+  phrasing_ops: 2
   slug: calm-subscriptions-api
 artifact_total: 35
 collections:
@@ -87,7 +104,7 @@ common:
   url: plans/calm-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/calm/capabilities/calm-capability-edges.yml
-  title: ''
+  title: Calm Business Capability Map
   type: CapabilityMap
   url: capabilities/calm-capability-edges.yml
 - group: other
@@ -234,23 +251,23 @@ common:
   type: Pricing
   url: https://www.calm.com/subscribe
 - group: docs
-  title: ''
+  title: Partner SSO Integration
   type: Documentation
   url: https://partner.calm.com/docs/sso
 - group: docs
-  title: ''
+  title: Partner SFTP Eligibility File Instructions
   type: Documentation
   url: https://partner.calm.com/docs/sftp-instructions
 - group: other
-  title: ''
+  title: Calm Business
   type: Product
   url: https://business.calm.com
 - group: other
-  title: ''
+  title: Calm Health
   type: Product
   url: https://health.calm.com
 - group: other
-  title: ''
+  title: Calm Health App
   type: Product
   url: https://app.calmhealth.com
 - group: operate
@@ -501,7 +518,7 @@ plans:
 - name: Calm Plans Pricing
   plan_count: 0
   slug: calm-plans-pricing
-random_paper: 21
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -521,14 +538,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 53.8
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 1.69
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 23.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -538,7 +555,7 @@ score:
       weight: 0.1
     base: 52.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.84
+    uncapped: 53.13
   coverage:
     artifact_dirs: 39
     catalog_earned: 48.3
@@ -546,7 +563,7 @@ score:
     catalog_gap: 66.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -0.7
   facets:
     access_clarity: 51.1
     contract_governance: 14.4
@@ -554,7 +571,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 19.0
-  previous_composite: 54.2
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -570,9 +587,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

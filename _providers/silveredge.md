@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Silverpush's first-party programmatic bid endpoint, registered upstream in the Prebid ecosystem under the bidder code "silverpush" and maintained from prebid@silverpush.co. It speaks OpenRTB over HTTP
@@ -51,7 +55,7 @@ apis:
 artifact_total: 6
 common:
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/prebid/prebid-server/blob/master/LICENSE
 - group: company
@@ -195,7 +199,7 @@ plans:
 - name: Silveredge Plans Pricing
   plan_count: 0
   slug: silveredge-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Silveredge Rate Limits
@@ -206,14 +210,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 0.99
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 21.7
       weight: 0.15
     base: 29.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.65
+    uncapped: 30.63
   coverage:
     artifact_dirs: 20
     catalog_earned: 42.4
@@ -221,7 +225,7 @@ score:
     catalog_gap: 72.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
@@ -229,17 +233,21 @@ score:
     developer_ergonomics: 44.2
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 30.8
+  previous_composite: 30.6
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: coppa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

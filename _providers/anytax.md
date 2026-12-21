@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 6
@@ -52,7 +56,7 @@ agentic_access:
   operation_count: 65
   slug: anytax-agentic-access
   summary_line: 65 operations · 35 acting · 6 human-in-the-loop
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://api.anytax.io
   baseurl_source: declared
@@ -139,16 +143,11 @@ apis:
   description: The Supporting documents API from AnyTax, for supporting documents.
   name: AnyTax Supporting documents API
   slug: anytax-supporting-documents-api
-- baseURL: https://api.anytax.io
-  baseurl_source: declared
-  description: The EÜR API API from AnyTax, for eür api.
-  name: AnyTax EÜR API
-  slug: anytax-e-r-api-api
-artifact_total: 45
+artifact_total: 44
 common:
 - group: other
   href: https://artifacts.apis.io/anytax/capabilities/anytax-capability-edges.yml
-  title: ''
+  title: AnyTax Business Capability Map
   type: CapabilityMap
   url: capabilities/anytax-capability-edges.yml
 - group: operate
@@ -267,6 +266,10 @@ common:
   title: ''
   type: Product
   url: https://www.anytax.io/product
+- group: other
+  title: ''
+  type: UseCases
+  url: https://www.anytax.io/use-cases
 - group: operate
   title: ''
   type: FAQ
@@ -375,14 +378,14 @@ modified: '2026-12-02'
 name: AnyTax
 nav: Providers
 network: true
-overview: 'AnyTax publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Country API, ELSTER Import API, Estimator API, and 15 more. Tagged areas include Company, Fintech, Tax, Integration, and Banking.
+overview: 'AnyTax publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Country API, ELSTER Import API, Estimator API, and 14 more. Tagged areas include Company, Fintech, Tax, Integration, and Banking.
 
 
   The AnyTax catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AnyTax''s developer surface includes changelog, authentication, documentation, FAQ, API reference, and 29 more developer resources.'
-random_paper: 17
+  AnyTax''s developer surface includes changelog, authentication, documentation, FAQ, API reference, and 30 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: AnyTax Rate Limits
@@ -402,14 +405,14 @@ rules:
   slug: anytax-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 45.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.81
+      contribution: -0.78
       facet: regulatory
       mean: 20.4
-      score: 15.0
+      score: 15.2
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -417,21 +420,21 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 46.17
+    base: 46.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.76
+    uncapped: 45.87
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.1
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 69.4
+    contract_quality: 69.7
     developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 42.9
@@ -440,15 +443,15 @@ score:
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 45.3
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 94.4
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 18
+      total: 17
     mcp: derived
     skills: derived
   regulatory:
@@ -456,9 +459,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

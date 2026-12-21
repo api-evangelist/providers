@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -101,7 +105,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/180-insurance/capabilities/180-insurance-capability-edges.yml
-  title: ''
+  title: 180 Insurance Business Capability Map
   type: CapabilityMap
   url: capabilities/180-insurance-capability-edges.yml
 - group: agent
@@ -281,7 +285,7 @@ overview: '180 Insurance publishes 1 API contract, indexed on the [APIs.io](http
 
 
   180 Insurance''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 29 more developer resources.'
-random_paper: 18
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -302,14 +306,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.8
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.31
+      contribution: 1.35
       facet: regulatory
       mean: 16.6
-      score: 32.0
+      score: 25.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -317,9 +321,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.19
+    base: 46.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.79
+    uncapped: 46.88
   coverage:
     artifact_dirs: 32
     catalog_earned: 42.8
@@ -327,11 +331,11 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 57.7
+    contract_quality: 57.9
     developer_ergonomics: 58.7
     discoverability: 73.2
     operational_transparency: 19.0
@@ -362,9 +366,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 32.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

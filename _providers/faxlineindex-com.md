@@ -113,7 +113,7 @@ overview: 'Fax Line Index publishes 1 API contract, indexed on the [APIs.io](htt
 
 
   The Fax Line Index catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 19
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 94

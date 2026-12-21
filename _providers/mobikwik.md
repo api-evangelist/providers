@@ -1,0 +1,293 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: documented
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: bearer
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: documented
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 26.1
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 15
+  human_in_the_loop: 0
+  name: Mobikwik Agentic Access
+  operation_count: 15
+  slug: mobikwik-agentic-access
+  summary_line: 15 operations · 15 acting
+api_count: 2
+apis:
+- baseURL: https://walletapi.mobikwik.com/
+  baseurl_source: declared
+  description: The Checkstatus API from Mobikwik, for checkstatus.
+  name: Mobikwik Checkstatus API
+  slug: mobikwik-checkstatus-api
+- baseURL: https://walletapi.mobikwik.com/
+  baseurl_source: declared
+  description: The Createwalletuser API from Mobikwik, for createwalletuser.
+  name: Mobikwik Createwalletuser API
+  slug: mobikwik-createwalletuser-api
+- baseURL: https://walletapi.mobikwik.com/
+  baseurl_source: declared
+  description: 'The Https: API from Mobikwik, for https:.'
+  name: 'Mobikwik Https: API'
+  slug: mobikwik-https-api
+- baseURL: https://walletapi.mobikwik.com/
+  baseurl_source: declared
+  description: The Otpgenerate API from Mobikwik, for otpgenerate.
+  name: Mobikwik Otpgenerate API
+  slug: mobikwik-otpgenerate-api
+- baseURL: https://walletapi.mobikwik.com/
+  baseurl_source: declared
+  description: The Querywallet API from Mobikwik, for querywallet.
+  name: Mobikwik Querywallet API
+  slug: mobikwik-querywallet-api
+- baseURL: https://walletapi.mobikwik.com/
+  baseurl_source: declared
+  description: The Refundcheckstatus API from Mobikwik, for refundcheckstatus.
+  name: Mobikwik Refundcheckstatus API
+  slug: mobikwik-refundcheckstatus-api
+- baseURL: https://walletapi.mobikwik.com/
+  baseurl_source: declared
+  description: The Tokengenerate API from Mobikwik, for tokengenerate.
+  name: Mobikwik Tokengenerate API
+  slug: mobikwik-tokengenerate-api
+- baseURL: https://walletapi.mobikwik.com/
+  baseurl_source: declared
+  description: The Tokenregenerate API from Mobikwik, for tokenregenerate.
+  name: Mobikwik Tokenregenerate API
+  slug: mobikwik-tokenregenerate-api
+- baseURL: https://walletapi.mobikwik.com/
+  baseurl_source: declared
+  description: The Userbalance API from Mobikwik, for userbalance.
+  name: Mobikwik Userbalance API
+  slug: mobikwik-userbalance-api
+- baseURL: https://walletapi.mobikwik.com/
+  baseurl_source: declared
+  description: The Wallet API from Mobikwik, for wallet.
+  name: Mobikwik Wallet API
+  slug: mobikwik-wallet-api
+- baseURL: https://walletapi.mobikwik.com/
+  baseurl_source: declared
+  description: The Walletapis API from Mobikwik, for walletapis.
+  name: Mobikwik Walletapis API
+  slug: mobikwik-walletapis-api
+artifact_total: 16
+common:
+- group: agent
+  href: https://artifacts.apis.io/mobikwik/agentic-access/mobikwik-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/mobikwik-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/mobikwik/rules/mobikwik-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mobikwik-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/mobikwik/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/mobikwik/authentication/mobikwik-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/mobikwik-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/mobikwik/errors/mobikwik-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mobikwik-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mobikwik/conformance/mobikwik-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mobikwik-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/mobikwik/llms/mobikwik-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mobikwik-llms.txt
+- group: other
+  href: https://artifacts.apis.io/mobikwik/hosts/mobikwik-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mobikwik-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mobikwik/vendors/mobikwik-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mobikwik-vendors.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.mobikwik.com/reference
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.mobikwik.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Mobikwik
+- group: auth
+  href: https://artifacts.apis.io/mobikwik/security/mobikwik-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/mobikwik-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.mobikwik.com
+created: '2026-12-16'
+description: MobiKwik is a publicly listed Indian fintech company offering a digital wallet, UPI payments, bill payments, mobile recharges, and financial services such as loans, credit cards, and wealth products. It serves over 193 million users and millions of merchants, providing a platform for payments, investments, and consumer credit across India.
+layout: provider
+modified: '2026-12-16'
+name: Mobikwik
+nav: Providers
+network: true
+overview: 'Mobikwik publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Checkstatus API, Createwalletuser API, Https: API, and 8 more. Tagged areas include Fintech, Digital Wallet, Payments, India, and Mobile Recharge.
+
+
+  The Mobikwik catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Mobikwik''s developer surface includes authentication, API reference, documentation, and 11 more developer resources.'
+random_paper: 21
+rules:
+- authorship: generated
+  effective_rule_count: 74
+  extends:
+  - spectral:oas
+  name: Mobikwik API Rules
+  rule_count: 33
+  severity_counts:
+    error: 28
+    hint: 0
+    info: 2
+    warn: 3
+  slug: mobikwik-rules
+score:
+  band: thin
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 19.5
+      score: 11.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.19
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 39.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 75.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 18.2
+    contract_quality: 53.3
+    developer_ergonomics: 29.7
+    discoverability: 69.6
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 11
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Payments
+    regime_id: payments
+    score: 11.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: Mobikwik Authentication
+  slug: mobikwik-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Mobikwik Domain Security
+  slug: mobikwik-domain-security
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: mobikwik-create-user-and-add-money
+  slug: mobikwik-create-user-and-add-money
+slug: mobikwik
+tags:
+- Fintech
+- Digital Wallet
+- Payments
+- India
+- Mobile Recharge
+website: https://www.mobikwik.com
+---

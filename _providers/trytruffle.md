@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -159,7 +163,7 @@ overview: 'Truffle AI publishes 1 API contract indexed on the [APIs.io](https://
 
 
   Truffle AI''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, and 13 more developer resources.'
-random_paper: 19
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -175,14 +179,14 @@ rules:
   slug: trytruffle-rules
 score:
   band: emerging
-  composite: 20.0
+  composite: 20.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -192,7 +196,7 @@ score:
       weight: 0.1
     base: 21.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.97
+    uncapped: 20.21
   coverage:
     artifact_dirs: 20
     catalog_earned: 30.8
@@ -200,7 +204,7 @@ score:
     catalog_gap: 84.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -208,7 +212,7 @@ score:
     developer_ergonomics: 20.9
     discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 25.8
+  previous_composite: 20.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -223,10 +227,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -239,7 +243,7 @@ security:
 - kind: domain-security
   name: Truffle AI Domain Security
   slug: trytruffle-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: trytruffle
 tags:
 - Company

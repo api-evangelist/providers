@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -116,15 +120,15 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://alltrails.com
+  url: https://www.alltrails.com
 coverage:
-  checked: '2026-12-07'
-  detail: The only discovered API endpoint (shop.alltrails.com/api) returns 404, and the GraphQL endpoint requires authentication.
+  checked: '2026-12-12'
+  detail: AllTrails website provides no developer portal or API documentation
   evidence:
-  - status: 404
-    url: https://shop.alltrails.com/api
-  reason: auth-required
-  state: gated
+  - status: 200
+    url: https://www.alltrails.com
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: AllTrails is an outdoor recreation platform for discovering, mapping, and navigating hiking, trail running, mountain biking, and backpacking routes. It offers a searchable database of hundreds of thousands of trails worldwide with maps, elevation profiles, community reviews, photos, and conditions, plus GPS turn-by-turn navigation, offline downloadable maps, and route planning through its AllTrails+ subscription. AllTrails is a consumer mobile and web application; it does not publish a public developer API program, and its web surface is served behind a Cloudflare WAF that blocks automated discovery. This profile was surfaced as a portfolio company of 500 Global and enriched with the verifiable public signals available.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alltrails.png
@@ -141,37 +145,37 @@ overview: 'AllTrails is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   AllTrails'' developer surface includes support, changelog, engineering blog, and 13 more developer resources.'
-random_paper: 16
+random_paper: 8
 score:
   band: emerging
-  composite: 14.9
+  composite: 14.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 0.18
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 16.3
       weight: 0.15
-    base: 15.08
+    base: 14.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.87
+    uncapped: 14.59
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.3
+  delta: -0.3
   facets:
     access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.0
-    discoverability: 56.7
+    discoverability: 50.0
     operational_transparency: 19.0
-  previous_composite: 2.6
+  previous_composite: 14.9
   provenance:
     mcp: third-party
   regulatory:
@@ -179,10 +183,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 16.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -203,5 +207,5 @@ tags:
 - Navigation
 - GPS
 - Consumer App
-website: https://alltrails.com
+website: https://www.alltrails.com
 ---

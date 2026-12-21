@@ -1,9 +1,6 @@
 ---
 access_model:
   confidence: high
-  gated: none
-  gated_source:
-  - onboarding
   label: Freemium · Self-serve signup
   onboarding: self-serve
   pricing: freemium
@@ -35,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 79.4
-  scored_at: '2026-12-12'
+  score: 79.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 3
@@ -1251,7 +1252,7 @@ apis:
   slug: 0xarchive-hyperliquid-usdc-flows-api
 - baseURL: https://api.0xarchive.io
   baseurl_source: declared
-  description: Main-line sports odds (moneyline, spread and total) for canonical events matched across venues, with each venue's own price, its implied probability, decimal and American odds, and the fee-adjusted pr
+  description: Main-line sports odds (moneyline, spread and total) for canonical events matched across venues such as Kalshi, Polymarket and HIP-4, with each venue's own price, implied probability, decimal and Ameri
   name: 0xArchive Sports Odds API
   slug: 0xarchive-sports-odds-api
 artifact_total: 204
@@ -1314,17 +1315,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/0xarchive/hosts/0xarchive-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/0xarchive-hosts.yml
 - group: build
   href: https://artifacts.apis.io/0xarchive/integrations/0xarchive-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/0xarchive-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/0xarchive/vendors/0xarchive-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/0xarchive-vendors.yml
 - group: design
   title: ''
@@ -1332,8 +1333,8 @@ common:
   url: https://0xarchive.io/webhooks
 - group: other
   href: https://artifacts.apis.io/0xarchive/capabilities/0xarchive-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: 0xArchive Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/0xarchive-capability-edges.yml
 - group: agent
   title: ''
@@ -1456,7 +1457,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/0xarchive/mcp/0xarchive-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/0xarchive-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/0xarchive/skills/_index.yml
@@ -1603,11 +1604,11 @@ common:
   type: DataLicense
   url: data-license/0xarchive-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/0xarchiveio/0xarchive-quant
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://0xarchive.io/.well-known/agent-skills/index.json
 created: '2026-08-30'
@@ -1957,7 +1958,7 @@ plans:
 - name: 0xArchive Price Estimates
   plan_count: 0
   slug: 0xarchive-price-estimates
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 6
   name: 0xArchive Rate Limits
@@ -1982,14 +1983,14 @@ scopes:
   summary_line: 6 scopes
 score:
   band: exemplar
-  composite: 82.0
+  composite: 80.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.43
+      contribution: 3.4
       facet: regulatory
       mean: 20.6
-      score: 43.5
+      score: 43.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1997,9 +1998,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 79.28
+    base: 77.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.01
+    uncapped: 80.51
   coverage:
     artifact_dirs: 51
     catalog_earned: 92.8
@@ -2007,11 +2008,11 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.0
+  delta: -1.5
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 84.6
+    contract_quality: 78.7
     developer_ergonomics: 85.3
     discoverability: 96.7
     operational_transparency: 81.0
@@ -2021,14 +2022,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 75.0
+  previous_composite: 82.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 98.8
+      marker_coverage: 0.0
       total: 80
     mcp: first-party
     skills: unknown
@@ -2037,10 +2038,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 43.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 43.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

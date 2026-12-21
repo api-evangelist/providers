@@ -18,54 +18,138 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-11-21'
+  score: 54.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.magichour.ai
   baseurl_source: declared
   description: API related to audio projects
   name: Magic Hour Audio Projects API
+  phrasing_intents:
+  - id: audioProjects.getDetails
+    intent: Check an audio project's progress
+    question: Has my audio project finished rendering?
+  - id: audioProjects.delete
+    intent: Delete an audio project
+    question: Can I permanently delete a rendered audio file?
+  - id: aiVoiceGenerator.createAudio
+    intent: Generate speech from text
+    question: How much does it cost to generate speech from text?
+  - id: aiVoiceCloner.createAudio
+    intent: Clone a voice and generate speech
+    question: Can I clone a voice from an audio sample and speak text?
+  phrasing_ops: 4
   slug: magichour-audio-projects-api
 - baseURL: https://api.magichour.ai
   baseurl_source: declared
   description: API related to uploading assets used for video generation
   name: Magic Hour Files API
+  phrasing_intents:
+  - id: videoAssets.generatePresignedUrl
+    intent: Get upload URLs for video assets
+    question: How do I upload video files to Magic Hour for face swapping?
+  - id: faceDetection.getDetails
+    intent: Get detected faces from a face detection task
+    question: Which faces were detected in my image or video?
+  - id: faceDetection.detectFaces
+    intent: Detect faces in an image or video
+    question: How do I find the faces in a photo or video?
+  phrasing_ops: 3
   slug: magichour-files-api
 - baseURL: https://api.magichour.ai
   baseurl_source: declared
   description: API related to image projects
   name: Magic Hour Image Projects API
+  phrasing_intents:
+  - id: imageProjects.getDetails
+    intent: Check an image project's progress
+    question: Has my image project finished rendering yet?
+  - id: imageProjects.delete
+    intent: Delete an image project
+    question: Can I permanently delete a rendered image?
+  - id: aiClothesChanger.createImage
+    intent: Change outfits in a photo
+    question: How do I swap the clothes on a person in a photo?
+  - id: aiFaceEditor.editImage
+    intent: Edit facial features in a photo
+    question: Can I change facial features in a photo with AI?
+  - id: aiGifGenerator.createImage
+    intent: Create an AI animated GIF
+    question: How do I turn a still image into a GIF with AI?
+  - id: aiImageEditor.createImage
+    intent: Edit an existing image with AI
+    question: Can I edit a photo I already have with AI?
+  - id: aiHeadshotGenerator.createImage
+    intent: Generate an AI headshot
+    question: How do I create a professional headshot with AI?
+  - id: aiImageGenerator.createImage
+    intent: Generate an AI image
+    question: How do I generate an AI image with a specific style?
+  phrasing_ops: 16
   slug: magichour-image-projects-api
 - baseURL: https://api.magichour.ai
   baseurl_source: declared
   description: API related to video projects
   name: Magic Hour Video Projects API
+  phrasing_intents:
+  - id: videoProjects.getDetails
+    intent: Check a video project's progress
+    question: Has my rendered video finished?
+  - id: videoProjects.delete
+    intent: Permanently delete a rendered video
+    question: How do I permanently delete a rendered video?
+  - id: aiTalkingPhoto.createTalkingPhoto
+    intent: Create a talking photo from an image and audio
+    question: Can I make a talking photo from a still image and an audio clip?
+  - id: aiVideoEditor.createVideo
+    intent: Create a video editor project programmatically
+    question: Can I create a video editor project from my own inputs without using the browser?
+  - id: animation.createVideo
+    intent: Create an animated video from assets
+    question: How do I generate an animated video from a still image?
+  - id: audioToVideo.createVideo
+    intent: Generate a video from an audio track
+    question: Can I turn an audio file into a video with a reference image?
+  - id: autoSubtitleGenerator.createVideo
+    intent: Generate subtitles for a video in multiple languages
+    question: Can I automatically generate subtitles for a video clip?
+  - id: characterReplace.createVideo
+    intent: Replace a character in a video with another image
+    question: Can I swap one person's face into a video clip?
+  phrasing_ops: 13
   slug: magichour-video-projects-api
 artifact_total: 16
 asyncapis:
@@ -75,7 +159,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/magichour/capabilities/magichour-capability-edges.yml
-  title: ''
+  title: Magic Hour Business Capability Map
   type: CapabilityMap
   url: capabilities/magichour-capability-edges.yml
 - group: auth
@@ -244,6 +328,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/magichour-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/magichourhq/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/magichourhq/magic-hour-grok-plugin
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://magichour.ai/.well-known/agent-skills/index.json
 created: '2026-08-22'
 description: Magic Hour is an AI media generation platform for video, image and audio, exposed as a public REST API. The contract is an OpenAPI 3.0 document of 33 paths and 36 operations served from api.magichour.ai with bearer authentication, covering generators for headshots, clothes changing, face editing, GIFs, image editing and upscaling, plus video and audio synthesis. Operations are priced in credits and the documentation states the credit cost per call. Magic Hour publishes two llms.txt files — one on the marketing site and a different one on the docs host — plus a 653KB llms-full.txt, and documents an HMAC-SHA256 signed webhook surface with a full event-type reference.
 finops:
@@ -264,13 +360,13 @@ modified: '2026-09-03'
 name: Magic Hour
 nav: Providers
 network: true
-overview: 'Magic Hour publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio Projects API, Files API, Image Projects API, and 1 more. Tagged areas include AI Video, Image Generation, Audio, Generative AI, and Voice Cloning.
+overview: 'Magic Hour publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Audio Projects API, Files API, Image Projects API, and 1 more. Tagged areas include AI Video, Image Generation, Audio, Generative AI, and Voice Cloning.
 
 
   The Magic Hour catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Magic Hour''s developer surface includes authentication, changelog, sandbox, pricing, engineering blog, support, and 30 more developer resources.'
+  Magic Hour''s developer surface includes authentication, changelog, sandbox, pricing, engineering blog, support, and 33 more developer resources.'
 plans:
 - name: Magic Hour Plans Pricing
   plan_count: 7
@@ -278,7 +374,7 @@ plans:
 - name: Magic Hour Price Estimates
   plan_count: 0
   slug: magichour-price-estimates
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 3
   name: Magic Hour Rate Limits
@@ -298,14 +394,14 @@ rules:
   slug: magichour-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 63.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.18
+      contribution: -0.01
       facet: regulatory
       mean: 17.9
-      score: 16.7
+      score: 17.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -313,25 +409,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.09
+    base: 63.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.21
+    uncapped: 62.99
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 41
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 57.6
-    developer_ergonomics: 78.6
+    developer_ergonomics: 76.7
     discoverability: 75.0
     operational_transparency: 69.0
-  previous_composite: 63.2
+  previous_composite: 62.8
   provenance:
     conformance: derived
     contracts:
@@ -346,9 +442,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.7
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 17.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -18,31 +18,35 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-12-12'
+  score: 23.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Music360 provides a SaaS platform for music industry operations, but no public machine‑readable API contract was found.
@@ -129,21 +133,21 @@ overview: 'Music360 is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Music360''s developer surface includes support and 12 more developer resources.'
-random_paper: 3
+random_paper: 39
 score:
   band: emerging
-  composite: 13.4
+  composite: 13.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.98
+      contribution: 1.46
       facet: regulatory
       mean: 15.1
-      score: 21.6
+      score: 24.8
       weight: 0.15
     base: 12.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.4
+    uncapped: 13.88
   coverage:
     artifact_dirs: 7
     catalog_earned: 30.0
@@ -151,7 +155,7 @@ score:
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.5
   facets:
     access_clarity: 19.1
     contract_governance: 0.0
@@ -172,7 +176,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.7
+  previous_composite: 13.4
   provenance:
     mcp: derived
   regulatory:
@@ -180,9 +184,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

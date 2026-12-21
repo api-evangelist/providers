@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-12-12'
+  score: 37.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'kernelCAD API as documented publicly: 5 operations. Contract generated from the documentation by API Evangelist (2026-11-13); not the provider''s own document.'
@@ -52,7 +56,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/kernelcad-com/capabilities/kernelcad-com-capability-edges.yml
-  title: ''
+  title: kernelCAD Business Capability Map
   type: CapabilityMap
   url: capabilities/kernelcad-com-capability-edges.yml
 - group: design
@@ -211,7 +215,7 @@ overview: 'kernelCAD is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   kernelCAD''s developer surface includes CLI, support, documentation, API reference, engineering blog, and 19 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -227,20 +231,20 @@ rules:
   slug: kernelcad-com-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     base: 27.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.66
+    uncapped: 28.01
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -260,7 +264,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.4
+  previous_composite: 27.7
   provenance:
     conformance: derived
     contracts:
@@ -274,9 +278,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

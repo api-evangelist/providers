@@ -17,38 +17,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: documented
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-12-12'
+  score: 52.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -56,7 +61,7 @@ agentic_access:
   operation_count: 24
   slug: howtoromania-io-agentic-access
   summary_line: 24 operations · 4 acting
-api_count: 3
+api_count: 4
 apis:
 - baseURL: https://api.howtoromania.io
   baseurl_source: declared
@@ -117,9 +122,13 @@ apis:
   slug: howtoromania-io-base-data-free-api
 artifact_total: 20
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://api.howtoromania.io/signup
 - group: other
   href: https://artifacts.apis.io/howtoromania-io/capabilities/howtoromania-io-capability-edges.yml
-  title: ''
+  title: HowToRomania Business Capability Map
   type: CapabilityMap
   url: capabilities/howtoromania-io-capability-edges.yml
 - group: build
@@ -292,18 +301,18 @@ modified: '2026-12-02'
 name: HowToRomania
 nav: Providers
 network: true
-overview: 'HowToRomania publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Billing API, BNR rates (free) API, Companies API, and 8 more. Tagged areas include Company, Data, Finance, Legal, and Artificial Intelligence.
+overview: 'HowToRomania publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Billing API, BNR rates (free) API, Companies API, and 8 more. Tagged areas include Company, Data, Finance, Legal, and Artificial Intelligence.
 
 
   The HowToRomania catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HowToRomania''s developer surface includes authentication, documentation, API reference, pricing, and 29 more developer resources.'
+  HowToRomania''s developer surface includes signup flow, authentication, documentation, API reference, pricing, and 29 more developer resources.'
 plans:
 - name: HowToRomania Plans Pricing
-  plan_count: 4
+  plan_count: 3
   slug: howtoromania-io-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: HowToRomania Rate Limits
@@ -316,21 +325,21 @@ rules:
   name: HowToRomania API Rules
   rule_count: 63
   severity_counts:
-    error: 54
+    error: 52
     hint: 0
     info: 1
-    warn: 8
+    warn: 10
   slug: howtoromania-io-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 50.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -338,9 +347,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.6
+    base: 50.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.22
+    uncapped: 50.66
   coverage:
     artifact_dirs: 35
     catalog_earned: 70.8
@@ -348,22 +357,22 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 2.5
   facets:
-    access_clarity: 66.0
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 61.8
+    contract_quality: 62.4
     developer_ergonomics: 34.2
     discoverability: 80.0
     operational_transparency: 19.0
-  previous_composite: 49.7
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 9.1
+      marker_coverage: 0.0
       total: 11
     mcp: first-party
     skills: unknown
@@ -372,9 +381,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

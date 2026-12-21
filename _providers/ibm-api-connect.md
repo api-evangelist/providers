@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    onboarding_descriptor: true
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-12-12'
+  score: 53.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1002
   human_in_the_loop: 29
@@ -600,6 +604,32 @@ apis:
   baseurl_source: declared
   description: The Plans and Quotas API from IBM API Connect — 16 operation(s) for plans and quotas.
   name: IBM API Connect Plans and Quotas API
+  phrasing_intents:
+  - id: plan_listAllCatalogScope
+    intent: List all plans in a catalog
+    question: What plans are defined in a catalog across all collections?
+  - id: plan_listCatalogScope
+    intent: List plans in a catalog
+    question: Which API plans exist in my organization's catalog?
+  - id: plan_getCatalogScope
+    intent: Get a plan by id in a catalog
+    question: How do I fetch one catalog plan by id?
+  - id: plan_getByNameVersionCatalogScope
+    intent: Get a plan by name and version
+    question: What are the details of a particular catalog plan version?
+  - id: quota_listAllCatalogScope
+    intent: List all quotas in a catalog
+    question: What quotas are defined in a catalog across all collections?
+  - id: quota_listCatalogScope
+    intent: List quotas in a catalog
+    question: Which rate quotas are defined in my organization's catalog?
+  - id: quota_getCatalogScope
+    intent: Get a quota by id in a catalog
+    question: How do I fetch one catalog quota by id?
+  - id: quota_getByNameVersionCatalogScope
+    intent: Get a quota by name and version
+    question: What are the details of a particular catalog quota version?
+  phrasing_ops: 16
   slug: ibm-api-connect-plans-and-quotas-api
 - baseURL: https://{platform-api-endpoint}/api
   baseurl_source: declared
@@ -819,6 +849,32 @@ apis:
   baseurl_source: declared
   description: The Space Settings API from IBM API Connect — 30 operation(s) for space settings.
   name: IBM API Connect Space Settings API
+  phrasing_intents:
+  - id: configured_gateway_service_createSpaceScope
+    intent: Add a gateway service to a space
+    question: How do I add a new gateway service to an API Connect space?
+  - id: configured_gateway_service_listSpaceScope
+    intent: List configured gateway services in a space
+    question: Which gateway services are configured in my API Connect space?
+  - id: configured_gateway_service_clearSpaceScope
+    intent: Remove all gateway services from a space
+    question: Can I clear every gateway service from a space at once?
+  - id: configured_gateway_service_getSpaceScope
+    intent: Get one gateway service in a space
+    question: What URL and state does one gateway service in my space have?
+  - id: configured_gateway_service_delSpaceScope
+    intent: Remove a gateway service from a space
+    question: How do I remove one gateway service from a space?
+  - id: configured_gateway_service_downloadLogsSpaceScope
+    intent: Download logs for a gateway service
+    question: Can I download the logs for a configured gateway service?
+  - id: configured_api_user_registry_createSpaceScope
+    intent: Add an API user registry to a space
+    question: How do I add a user registry to an API Connect space?
+  - id: configured_api_user_registry_listSpaceScope
+    intent: List configured API user registries in a space
+    question: Which user registries are configured in my API Connect space?
+  phrasing_ops: 57
   slug: ibm-api-connect-space-settings-api
 - baseURL: https://{platform-api-endpoint}/api
   baseurl_source: declared
@@ -933,6 +989,32 @@ apis:
   baseurl_source: declared
   description: The Portal API from IBM API Connect — 128 operation(s) for portal.
   name: IBM API Connect Portal API
+  phrasing_intents:
+  - id: api_list
+    intent: List APIs in a developer portal catalog
+    question: Which APIs are published in my developer portal catalog?
+  - id: api_get
+    intent: Get one API from a developer portal
+    question: How do I fetch the details of a single API from the portal?
+  - id: api_getDocument
+    intent: Download an API's full document from the portal
+    question: Can I download the complete portal document for an API?
+  - id: api_addAttachment
+    intent: Add an attachment to an API
+    question: How do I attach a file to an API in the portal?
+  - id: api_addTag
+    intent: Tag an API in the portal
+    question: How do I tag an API so it shows up under a category?
+  - id: api_setIcon
+    intent: Set an icon for an API
+    question: How do I upload a custom icon for an API?
+  - id: apic_config_get
+    intent: Get the developer portal configuration
+    question: What configuration does the developer portal hold?
+  - id: application_list
+    intent: List applications in a developer portal catalog
+    question: Which applications are published in my developer portal catalog?
+  phrasing_ops: 145
   slug: ibm-api-connect-portal-api
 - baseURL: https://{platform-api-endpoint}/api
   baseurl_source: declared
@@ -982,11 +1064,6 @@ common:
   title: ''
   type: Packages
   url: packages/ibm-api-connect-packages.yml
-- group: auth
-  href: https://artifacts.apis.io/ibm-api-connect/well-known/ibm-api-connect-apis-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/ibm-api-connect-apis-security.txt
 - group: agent
   href: https://artifacts.apis.io/ibm-api-connect/agentic-access/ibm-api-connect-agentic-access.yml
   title: ''
@@ -1073,7 +1150,7 @@ common:
   url: authentication/ibm-api-connect-authentication.yml
 - group: other
   href: https://artifacts.apis.io/ibm-api-connect/capabilities/ibm-api-connect-capability-edges.yml
-  title: ''
+  title: IBM API Connect Business Capability Map
   type: CapabilityMap
   url: capabilities/ibm-api-connect-capability-edges.yml
 - group: commercial
@@ -1097,7 +1174,7 @@ common:
   type: VendorFacets
   url: vendor-facets/ibm-api-connect-vendor-facets.yml
 - group: other
-  title: ''
+  title: Ibm
   type: ParentCompany
   url: https://apis.io/providers/ibm/
 - group: start
@@ -1135,11 +1212,11 @@ common:
   type: LLMsTxt
   url: https://apic-api.apiconnect.ibmcloud.com/llms.txt
 - group: agent
-  title: ''
+  title: IBM API Connect 12.1.LATEST
   type: LLMsTxt
   url: https://apic-api.apiconnect.ibmcloud.com/v12/12.1.LATEST/openapi/llms.txt
 - group: docs
-  title: ''
+  title: OpenAPI index (12.1.LATEST)
   type: OpenAPI
   url: https://apic-api.apiconnect.ibmcloud.com/v12/12.1.LATEST/openapi/index.json
 - group: auth
@@ -1196,24 +1273,24 @@ common:
   type: Rules
   url: rules/ibm-api-connect-rules.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/ibm-apiconnect/apic-mcp-server
 - group: docs
-  title: ''
+  title: API Connect Flow Pilot (agent skills and MCP servers)
   type: Documentation
   url: https://www.ibm.com/docs/en/api-connect/software/12.1.1?topic=studio-api-connect-flow-pilot-api-development
 - group: other
-  title: ''
+  title: APIs.json (hosted by IBM)
   type: APIsJSON
   url: https://apic-api.apiconnect.ibmcloud.com/apis.json
 - group: other
-  title: ''
+  title: API Catalog (/.well-known/api-catalog)
   type: APICatalog
   url: https://apic-api.apiconnect.ibmcloud.com/.well-known/api-catalog
 - group: agent
   href: https://artifacts.apis.io/ibm-api-connect/mcp/ibm-api-connect-apic-mcp-server.yml
-  title: ''
+  title: MCP Server (stdio)
   type: X-MCPManifest
   url: mcp/ibm-api-connect-apic-mcp-server.yml
 created: '2026-03-16'
@@ -1707,12 +1784,12 @@ overview: 'IBM API Connect publishes 5 API contracts, indexed on the [APIs.io](h
   The IBM API Connect catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  IBM API Connect''s developer surface includes authentication, signup flow, documentation, getting-started guide, API reference, support, pricing, and 47 more developer resources.'
+  IBM API Connect''s developer surface includes authentication, signup flow, documentation, getting-started guide, API reference, support, pricing, and 46 more developer resources.'
 plans:
 - name: IBM API Connect Plans Pricing
   plan_count: 6
   slug: ibm-api-connect-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: IBM API Connect Rate Limits
@@ -1755,13 +1832,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 62.08
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 80.3
     catalog_earned_first_party: 24.0
     catalog_gap: 34.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 8.3
@@ -1769,7 +1846,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 85.0
     operational_transparency: 71.4
-  previous_composite: 62.4
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1786,8 +1863,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

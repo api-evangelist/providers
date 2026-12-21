@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-12-12'
+  score: 33.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
@@ -59,366 +63,731 @@ apis:
   baseurl_source: declared
   description: The BatchUpdateRule API from Amazon VPC Lattice — 1 operation(s) for batchupdaterule.
   name: Amazon VPC Lattice BatchUpdateRule API
+  phrasing_intents:
+  - id: BatchUpdateRule
+    intent: Update listener rules in a batch
+    question: How do I change the priority of several listener rules at once?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-batchupdaterule-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The CreateAccessLogSubscription API from Amazon VPC Lattice — 1 operation(s) for createaccesslogsubscription.
   name: Amazon VPC Lattice CreateAccessLogSubscription API
+  phrasing_intents:
+  - id: CreateAccessLogSubscription
+    intent: Send VPC Lattice access logs to a destination
+    question: How do I send VPC Lattice access logs to CloudWatch, S3 or Kinesis?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-createaccesslogsubscription-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The CreateListener API from Amazon VPC Lattice — 1 operation(s) for createlistener.
   name: Amazon VPC Lattice CreateListener API
+  phrasing_intents:
+  - id: CreateListener
+    intent: Create a listener on a VPC Lattice service
+    question: How do I add a listener so my VPC Lattice service accepts traffic?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-createlistener-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The CreateResourceConfiguration API from Amazon VPC Lattice — 1 operation(s) for createresourceconfiguration.
   name: Amazon VPC Lattice CreateResourceConfiguration API
+  phrasing_intents:
+  - id: CreateResourceConfiguration
+    intent: Create a VPC Lattice resource configuration
+    question: How do I define a single resource or group of resources in VPC Lattice?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-createresourceconfiguration-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The CreateResourceGateway API from Amazon VPC Lattice — 1 operation(s) for createresourcegateway.
   name: Amazon VPC Lattice CreateResourceGateway API
+  phrasing_intents:
+  - id: CreateResourceGateway
+    intent: Create a VPC Lattice resource gateway
+    question: How do I create a gateway so my application can be reached across Availability Zones?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-createresourcegateway-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The CreateRule API from Amazon VPC Lattice — 1 operation(s) for createrule.
   name: Amazon VPC Lattice CreateRule API
+  phrasing_intents:
+  - id: CreateRule
+    intent: Create a listener rule
+    question: How do I add a new rule to a VPC Lattice listener?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-createrule-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The CreateService API from Amazon VPC Lattice — 1 operation(s) for createservice.
   name: Amazon VPC Lattice CreateService API
+  phrasing_intents:
+  - id: CreateService
+    intent: Create a VPC Lattice service
+    question: How do I create a service to expose my application in VPC Lattice?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-createservice-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The CreateServiceNetwork API from Amazon VPC Lattice — 1 operation(s) for createservicenetwork.
   name: Amazon VPC Lattice CreateServiceNetwork API
+  phrasing_intents:
+  - id: CreateServiceNetwork
+    intent: Create a service network
+    question: How do I create a logical boundary for a collection of services?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-createservicenetwork-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The CreateServiceNetworkResourceAssociation API from Amazon VPC Lattice — 1 operation(s) for createservicenetworkresourceassociation.
   name: Amazon VPC Lattice CreateServiceNetworkResourceAssociation API
+  phrasing_intents:
+  - id: CreateServiceNetworkResourceAssociation
+    intent: Associate a resource with a service network
+    question: How do I allow a service network to route traffic to my resource configuration?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-createservicenetworkresourceassociation-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The CreateServiceNetworkServiceAssociation API from Amazon VPC Lattice — 1 operation(s) for createservicenetworkserviceassociation.
   name: Amazon VPC Lattice CreateServiceNetworkServiceAssociation API
+  phrasing_intents:
+  - id: CreateServiceNetworkServiceAssociation
+    intent: Associate a service with a service network
+    question: How do I connect a service to a service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-createservicenetworkserviceassociation-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The CreateServiceNetworkVpcAssociation API from Amazon VPC Lattice — 1 operation(s) for createservicenetworkvpcassociation.
   name: Amazon VPC Lattice CreateServiceNetworkVpcAssociation API
+  phrasing_intents:
+  - id: CreateServiceNetworkVpcAssociation
+    intent: Associate a VPC with a service network
+    question: How do I let my VPC resources talk to services in a service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-createservicenetworkvpcassociation-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The CreateTargetGroup API from Amazon VPC Lattice — 1 operation(s) for createtargetgroup.
   name: Amazon VPC Lattice CreateTargetGroup API
+  phrasing_intents:
+  - id: CreateTargetGroup
+    intent: Create a target group
+    question: How do I create a target group for my VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-createtargetgroup-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteAccessLogSubscription API from Amazon VPC Lattice — 1 operation(s) for deleteaccesslogsubscription.
   name: Amazon VPC Lattice DeleteAccessLogSubscription API
+  phrasing_intents:
+  - id: DeleteAccessLogSubscription
+    intent: Delete an access log subscription
+    question: How do I stop VPC Lattice from sending access logs to my destination?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deleteaccesslogsubscription-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteAuthPolicy API from Amazon VPC Lattice — 1 operation(s) for deleteauthpolicy.
   name: Amazon VPC Lattice DeleteAuthPolicy API
+  phrasing_intents:
+  - id: DeleteAuthPolicy
+    intent: Delete an auth policy from a resource
+    question: How do I remove an auth policy from a VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deleteauthpolicy-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteDomainVerification API from Amazon VPC Lattice — 1 operation(s) for deletedomainverification.
   name: Amazon VPC Lattice DeleteDomainVerification API
+  phrasing_intents:
+  - id: DeleteDomainVerification
+    intent: Delete a domain verification
+    question: How do I remove a domain verification from VPC Lattice?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deletedomainverification-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteListener API from Amazon VPC Lattice — 1 operation(s) for deletelistener.
   name: Amazon VPC Lattice DeleteListener API
+  phrasing_intents:
+  - id: DeleteListener
+    intent: Delete a listener from a service
+    question: How do I remove a listener from a VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deletelistener-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteResourceConfiguration API from Amazon VPC Lattice — 1 operation(s) for deleteresourceconfiguration.
   name: Amazon VPC Lattice DeleteResourceConfiguration API
+  phrasing_intents:
+  - id: DeleteResourceConfiguration
+    intent: Delete a VPC Lattice resource configuration
+    question: How do I remove a VPC Lattice resource configuration?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deleteresourceconfiguration-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteResourceEndpointAssociation API from Amazon VPC Lattice — 1 operation(s) for deleteresourceendpointassociation.
   name: Amazon VPC Lattice DeleteResourceEndpointAssociation API
+  phrasing_intents:
+  - id: DeleteResourceEndpointAssociation
+    intent: Disassociate a resource from a VPC endpoint
+    question: How do I disconnect a resource from its VPC Lattice endpoint?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deleteresourceendpointassociation-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteResourceGateway API from Amazon VPC Lattice — 1 operation(s) for deleteresourcegateway.
   name: Amazon VPC Lattice DeleteResourceGateway API
+  phrasing_intents:
+  - id: DeleteResourceGateway
+    intent: Delete a VPC Lattice resource gateway
+    question: How do I delete a VPC Lattice resource gateway?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deleteresourcegateway-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteResourcePolicy API from Amazon VPC Lattice — 1 operation(s) for deleteresourcepolicy.
   name: Amazon VPC Lattice DeleteResourcePolicy API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Delete a resource policy
+    question: How do I remove a resource policy from a VPC Lattice resource?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deleteresourcepolicy-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteRule API from Amazon VPC Lattice — 1 operation(s) for deleterule.
   name: Amazon VPC Lattice DeleteRule API
+  phrasing_intents:
+  - id: DeleteRule
+    intent: Delete a listener rule
+    question: How do I remove an additional rule from a VPC Lattice listener?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deleterule-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteServiceNetwork API from Amazon VPC Lattice — 1 operation(s) for deleteservicenetwork.
   name: Amazon VPC Lattice DeleteServiceNetwork API
+  phrasing_intents:
+  - id: DeleteServiceNetwork
+    intent: Delete a service network
+    question: Can I delete a service network that still has services or VPCs attached?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deleteservicenetwork-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteServiceNetworkResourceAssociation API from Amazon VPC Lattice — 1 operation(s) for deleteservicenetworkresourceassociation.
   name: Amazon VPC Lattice DeleteServiceNetworkResourceAssociation API
+  phrasing_intents:
+  - id: DeleteServiceNetworkResourceAssociation
+    intent: Delete a service network to resource association
+    question: How do I disassociate a service network from a resource configuration?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deleteservicenetworkresourceassociation-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteServiceNetworkServiceAssociation API from Amazon VPC Lattice — 1 operation(s) for deleteservicenetworkserviceassociation.
   name: Amazon VPC Lattice DeleteServiceNetworkServiceAssociation API
+  phrasing_intents:
+  - id: DeleteServiceNetworkServiceAssociation
+    intent: Delete a service network association
+    question: How do I remove a service from a service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deleteservicenetworkserviceassociation-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteServiceNetworkVpcAssociation API from Amazon VPC Lattice — 1 operation(s) for deleteservicenetworkvpcassociation.
   name: Amazon VPC Lattice DeleteServiceNetworkVpcAssociation API
+  phrasing_intents:
+  - id: DeleteServiceNetworkVpcAssociation
+    intent: Disassociate a VPC from a service network
+    question: How do I remove a VPC from a service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deleteservicenetworkvpcassociation-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeleteTargetGroup API from Amazon VPC Lattice — 1 operation(s) for deletetargetgroup.
   name: Amazon VPC Lattice DeleteTargetGroup API
+  phrasing_intents:
+  - id: DeleteTargetGroup
+    intent: Delete a VPC Lattice target group
+    question: Can I delete a target group that is still in use by a listener rule?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deletetargetgroup-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The DeregisterTargets API from Amazon VPC Lattice — 1 operation(s) for deregistertargets.
   name: Amazon VPC Lattice DeregisterTargets API
+  phrasing_intents:
+  - id: DeregisterTargets
+    intent: Deregister targets from a target group
+    question: How do I take targets out of a VPC Lattice target group?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-deregistertargets-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetAccessLogSubscription API from Amazon VPC Lattice — 1 operation(s) for getaccesslogsubscription.
   name: Amazon VPC Lattice GetAccessLogSubscription API
+  phrasing_intents:
+  - id: GetAccessLogSubscription
+    intent: Get an access log subscription
+    question: How do I see which VPCs a given access log subscription is sending logs to?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getaccesslogsubscription-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetAuthPolicy API from Amazon VPC Lattice — 1 operation(s) for getauthpolicy.
   name: Amazon VPC Lattice GetAuthPolicy API
+  phrasing_intents:
+  - id: GetAuthPolicy
+    intent: Get a service's auth policy
+    question: What auth policy is attached to a VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getauthpolicy-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetDomainVerification API from Amazon VPC Lattice — 1 operation(s) for getdomainverification.
   name: Amazon VPC Lattice GetDomainVerification API
+  phrasing_intents:
+  - id: GetDomainVerification
+    intent: Get a domain verification
+    question: How do I check whether a domain has been verified for VPC Lattice?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getdomainverification-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetListener API from Amazon VPC Lattice — 1 operation(s) for getlistener.
   name: Amazon VPC Lattice GetListener API
+  phrasing_intents:
+  - id: GetListener
+    intent: Get a listener on a VPC Lattice service
+    question: How do I look up one listener on a VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getlistener-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetResourceConfiguration API from Amazon VPC Lattice — 1 operation(s) for getresourceconfiguration.
   name: Amazon VPC Lattice GetResourceConfiguration API
+  phrasing_intents:
+  - id: GetResourceConfiguration
+    intent: Get a resource configuration
+    question: What does a given resource configuration contain?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getresourceconfiguration-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetResourceGateway API from Amazon VPC Lattice — 1 operation(s) for getresourcegateway.
   name: Amazon VPC Lattice GetResourceGateway API
+  phrasing_intents:
+  - id: GetResourceGateway
+    intent: Get a VPC Lattice resource gateway
+    question: How do I look up a VPC Lattice resource gateway by ID?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getresourcegateway-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetResourcePolicy API from Amazon VPC Lattice — 1 operation(s) for getresourcepolicy.
   name: Amazon VPC Lattice GetResourcePolicy API
+  phrasing_intents:
+  - id: GetResourcePolicy
+    intent: Get a shared resource's policy
+    question: Who owns the IAM policy on a shared service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getresourcepolicy-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetRule API from Amazon VPC Lattice — 1 operation(s) for getrule.
   name: Amazon VPC Lattice GetRule API
+  phrasing_intents:
+  - id: GetRule
+    intent: Get a listener rule
+    question: What does a listener rule on my VPC Lattice listener do?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getrule-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetService API from Amazon VPC Lattice — 1 operation(s) for getservice.
   name: Amazon VPC Lattice GetService API
+  phrasing_intents:
+  - id: GetService
+    intent: Get a VPC Lattice service
+    question: What is the status of a VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getservice-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetServiceNetwork API from Amazon VPC Lattice — 1 operation(s) for getservicenetwork.
   name: Amazon VPC Lattice GetServiceNetwork API
+  phrasing_intents:
+  - id: GetServiceNetwork
+    intent: Get a service network
+    question: What is the status of a service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getservicenetwork-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetServiceNetworkResourceAssociation API from Amazon VPC Lattice — 1 operation(s) for getservicenetworkresourceassociation.
   name: Amazon VPC Lattice GetServiceNetworkResourceAssociation API
+  phrasing_intents:
+  - id: GetServiceNetworkResourceAssociation
+    intent: Get a service network to resource association
+    question: How do I look up the association between a service network and a resource configuration?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getservicenetworkresourceassociation-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetServiceNetworkServiceAssociation API from Amazon VPC Lattice — 1 operation(s) for getservicenetworkserviceassociation.
   name: Amazon VPC Lattice GetServiceNetworkServiceAssociation API
+  phrasing_intents:
+  - id: GetServiceNetworkServiceAssociation
+    intent: Get a service network service association
+    question: Which service network is a given service associated with?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getservicenetworkserviceassociation-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetServiceNetworkVpcAssociation API from Amazon VPC Lattice — 1 operation(s) for getservicenetworkvpcassociation.
   name: Amazon VPC Lattice GetServiceNetworkVpcAssociation API
+  phrasing_intents:
+  - id: GetServiceNetworkVpcAssociation
+    intent: Get a service network to VPC association
+    question: What is the status of my association between a service network and a VPC?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-getservicenetworkvpcassociation-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The GetTargetGroup API from Amazon VPC Lattice — 1 operation(s) for gettargetgroup.
   name: Amazon VPC Lattice GetTargetGroup API
+  phrasing_intents:
+  - id: GetTargetGroup
+    intent: Get a VPC Lattice target group
+    question: How do I look up a target group by its ID or ARN?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-gettargetgroup-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListAccessLogSubscriptions API from Amazon VPC Lattice — 1 operation(s) for listaccesslogsubscriptions.
   name: Amazon VPC Lattice ListAccessLogSubscriptions API
+  phrasing_intents:
+  - id: ListAccessLogSubscriptions
+    intent: List access log subscriptions
+    question: Which services are subscribed to access logging for my service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listaccesslogsubscriptions-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListDomainVerifications API from Amazon VPC Lattice — 1 operation(s) for listdomainverifications.
   name: Amazon VPC Lattice ListDomainVerifications API
+  phrasing_intents:
+  - id: ListDomainVerifications
+    intent: List domain verifications
+    question: Which domains have been verified for my VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listdomainverifications-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListListeners API from Amazon VPC Lattice — 1 operation(s) for listlisteners.
   name: Amazon VPC Lattice ListListeners API
+  phrasing_intents:
+  - id: ListListeners
+    intent: List listeners on a VPC Lattice service
+    question: Which listeners are attached to my VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listlisteners-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListResourceConfigurations API from Amazon VPC Lattice — 1 operation(s) for listresourceconfigurations.
   name: Amazon VPC Lattice ListResourceConfigurations API
+  phrasing_intents:
+  - id: ListResourceConfigurations
+    intent: List VPC Lattice resource configurations
+    question: Which VPC Lattice resource configurations does my account own or share?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listresourceconfigurations-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListResourceEndpointAssociations API from Amazon VPC Lattice — 1 operation(s) for listresourceendpointassociations.
   name: Amazon VPC Lattice ListResourceEndpointAssociations API
+  phrasing_intents:
+  - id: ListResourceEndpointAssociations
+    intent: List associations for a VPC endpoint
+    question: Which VPC endpoint associations are linked to my VPC endpoint?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listresourceendpointassociations-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListResourceGateways API from Amazon VPC Lattice — 1 operation(s) for listresourcegateways.
   name: Amazon VPC Lattice ListResourceGateways API
+  phrasing_intents:
+  - id: ListResourceGateways
+    intent: List resource gateways
+    question: Which resource gateways do I own or have been shared with me?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listresourcegateways-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListServiceNetworkResourceAssociations API from Amazon VPC Lattice — 1 operation(s) for listservicenetworkresourceassociations.
   name: Amazon VPC Lattice ListServiceNetworkResourceAssociations API
+  phrasing_intents:
+  - id: ListServiceNetworkResourceAssociations
+    intent: List associations between a service network and resources
+    question: Which resources are associated with my service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listservicenetworkresourceassociations-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListServiceNetworks API from Amazon VPC Lattice — 1 operation(s) for listservicenetworks.
   name: Amazon VPC Lattice ListServiceNetworks API
+  phrasing_intents:
+  - id: ListServiceNetworks
+    intent: List service networks
+    question: Which service networks does my account own or have shared with it?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listservicenetworks-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListServiceNetworkServiceAssociations API from Amazon VPC Lattice — 1 operation(s) for listservicenetworkserviceassociations.
   name: Amazon VPC Lattice ListServiceNetworkServiceAssociations API
+  phrasing_intents:
+  - id: ListServiceNetworkServiceAssociations
+    intent: List service network associations
+    question: Which services are associated with a service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listservicenetworkserviceassociations-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListServiceNetworkVpcAssociations API from Amazon VPC Lattice — 1 operation(s) for listservicenetworkvpcassociations.
   name: Amazon VPC Lattice ListServiceNetworkVpcAssociations API
+  phrasing_intents:
+  - id: ListServiceNetworkVpcAssociations
+    intent: List VPC associations of a service network
+    question: Which VPCs are associated with a service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listservicenetworkvpcassociations-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListServiceNetworkVpcEndpointAssociations API from Amazon VPC Lattice — 1 operation(s) for listservicenetworkvpcendpointassociations.
   name: Amazon VPC Lattice ListServiceNetworkVpcEndpointAssociations API
+  phrasing_intents:
+  - id: ListServiceNetworkVpcEndpointAssociations
+    intent: List VPC endpoint associations on a service network
+    question: Which VPC endpoints are associated with my service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listservicenetworkvpcendpointassociations-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The ListTargetGroups API from Amazon VPC Lattice — 1 operation(s) for listtargetgroups.
   name: Amazon VPC Lattice ListTargetGroups API
+  phrasing_intents:
+  - id: ListTargetGroups
+    intent: List VPC Lattice target groups
+    question: Which target groups are set up in my VPC Lattice?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-listtargetgroups-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The PutAuthPolicy API from Amazon VPC Lattice — 1 operation(s) for putauthpolicy.
   name: Amazon VPC Lattice PutAuthPolicy API
+  phrasing_intents:
+  - id: PutAuthPolicy
+    intent: Set an auth policy on a service network or service
+    question: How do I attach an auth policy to a VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-putauthpolicy-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The PutResourcePolicy API from Amazon VPC Lattice — 1 operation(s) for putresourcepolicy.
   name: Amazon VPC Lattice PutResourcePolicy API
+  phrasing_intents:
+  - id: PutResourcePolicy
+    intent: Attach a resource policy to a service or network
+    question: How do I share a service or service network with another account using a resource policy?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-putresourcepolicy-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The RegisterTargets API from Amazon VPC Lattice — 1 operation(s) for registertargets.
   name: Amazon VPC Lattice RegisterTargets API
+  phrasing_intents:
+  - id: RegisterTargets
+    intent: Register targets with a target group
+    question: How do I register EC2 instances or Lambda functions with a VPC Lattice target group?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-registertargets-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The StartDomainVerification API from Amazon VPC Lattice — 1 operation(s) for startdomainverification.
   name: Amazon VPC Lattice StartDomainVerification API
+  phrasing_intents:
+  - id: StartDomainVerification
+    intent: Start verifying a custom domain
+    question: How do I prove I own a custom domain name for VPC Lattice?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-startdomainverification-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The UpdateAccessLogSubscription API from Amazon VPC Lattice — 1 operation(s) for updateaccesslogsubscription.
   name: Amazon VPC Lattice UpdateAccessLogSubscription API
+  phrasing_intents:
+  - id: UpdateAccessLogSubscription
+    intent: Change where VPC Lattice access logs are sent
+    question: Can I point my VPC Lattice access logs at a different destination?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-updateaccesslogsubscription-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The UpdateListener API from Amazon VPC Lattice — 1 operation(s) for updatelistener.
   name: Amazon VPC Lattice UpdateListener API
+  phrasing_intents:
+  - id: UpdateListener
+    intent: Update a VPC Lattice listener
+    question: How do I change the default action of a listener on my VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-updatelistener-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The UpdateResourceConfiguration API from Amazon VPC Lattice — 1 operation(s) for updateresourceconfiguration.
   name: Amazon VPC Lattice UpdateResourceConfiguration API
+  phrasing_intents:
+  - id: UpdateResourceConfiguration
+    intent: Update a VPC Lattice resource configuration
+    question: How do I change the port ranges on a VPC Lattice resource configuration?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-updateresourceconfiguration-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The UpdateResourceGateway API from Amazon VPC Lattice — 1 operation(s) for updateresourcegateway.
   name: Amazon VPC Lattice UpdateResourceGateway API
+  phrasing_intents:
+  - id: UpdateResourceGateway
+    intent: Update a resource gateway's security groups
+    question: How do I change the security groups on a VPC Lattice resource gateway?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-updateresourcegateway-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The UpdateRule API from Amazon VPC Lattice — 1 operation(s) for updaterule.
   name: Amazon VPC Lattice UpdateRule API
+  phrasing_intents:
+  - id: UpdateRule
+    intent: Update a listener rule
+    question: How do I change the priority of a listener rule?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-updaterule-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The UpdateServiceNetwork API from Amazon VPC Lattice — 1 operation(s) for updateservicenetwork.
   name: Amazon VPC Lattice UpdateServiceNetwork API
+  phrasing_intents:
+  - id: UpdateServiceNetwork
+    intent: Update a service network's authentication type
+    question: How do I change the IAM policy type on a service network?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-updateservicenetwork-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The UpdateServiceNetworkVpcAssociation API from Amazon VPC Lattice — 1 operation(s) for updateservicenetworkvpcassociation.
   name: Amazon VPC Lattice UpdateServiceNetworkVpcAssociation API
+  phrasing_intents:
+  - id: UpdateServiceNetworkVpcAssociation
+    intent: Update a service network VPC association
+    question: Can I change the security groups on a service network VPC association?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-updateservicenetworkvpcassociation-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The UpdateTargetGroup API from Amazon VPC Lattice — 1 operation(s) for updatetargetgroup.
   name: Amazon VPC Lattice UpdateTargetGroup API
+  phrasing_intents:
+  - id: UpdateTargetGroup
+    intent: Update a VPC Lattice target group
+    question: How do I change the health check settings of a target group?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-updatetargetgroup-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The Delete Service API from Amazon VPC Lattice — 1 operation(s) for delete service.
   name: Amazon VPC Lattice Delete Service API
+  phrasing_intents:
+  - id: DeleteService
+    intent: Delete a VPC Lattice service
+    question: How do I delete a VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-delete-service-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The List Rules API from Amazon VPC Lattice — 1 operation(s) for list rules.
   name: Amazon VPC Lattice List Rules API
+  phrasing_intents:
+  - id: ListRules
+    intent: List a listener's rules
+    question: What rules does a listener use to route traffic?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-list-rules-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The List Services API from Amazon VPC Lattice — 1 operation(s) for list services.
   name: Amazon VPC Lattice List Services API
+  phrasing_intents:
+  - id: ListServices
+    intent: List VPC Lattice services
+    question: Which VPC Lattice services are owned or shared with my account?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-list-services-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The List Tags For Resource API from Amazon VPC Lattice — 1 operation(s) for list tags for resource.
   name: Amazon VPC Lattice List Tags For Resource API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a VPC Lattice resource
+    question: Which tags are attached to a VPC Lattice service or target group?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-list-tags-for-resource-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The List Targets API from Amazon VPC Lattice — 1 operation(s) for list targets.
   name: Amazon VPC Lattice List Targets API
+  phrasing_intents:
+  - id: ListTargets
+    intent: List targets in a target group
+    question: Which targets are registered in a VPC Lattice target group?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-list-targets-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The Tag Resource API from Amazon VPC Lattice — 1 operation(s) for tag resource.
   name: Amazon VPC Lattice Tag Resource API
+  phrasing_intents:
+  - id: TagResource
+    intent: Tag a VPC Lattice resource
+    question: How do I tag a VPC Lattice service or target group?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-tag-resource-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The Untag Resource API from Amazon VPC Lattice — 1 operation(s) for untag resource.
   name: Amazon VPC Lattice Untag Resource API
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag from a VPC Lattice service or target group?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-untag-resource-api
 - baseURL: https://vpc-lattice.amazonaws.com
   baseurl_source: declared
   description: The Update Service API from Amazon VPC Lattice — 1 operation(s) for update service.
   name: Amazon VPC Lattice Update Service API
+  phrasing_intents:
+  - id: UpdateService
+    intent: Update a VPC Lattice service
+    question: How do I change the idle timeout of a VPC Lattice service?
+  phrasing_ops: 1
   slug: amazon-vpc-lattice-update-service-api
 artifact_total: 310
 collections:
@@ -787,7 +1156,7 @@ common:
   url: plans/amazon-vpc-lattice-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-vpc-lattice/capabilities/amazon-vpc-lattice-capability-edges.yml
-  title: ''
+  title: Amazon VPC Lattice Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-vpc-lattice-capability-edges.yml
 - group: agent
@@ -854,6 +1223,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-vpc-lattice/terms/amazon-vpc-lattice-terms-of-service.yml
   title: ''
@@ -1358,7 +1731,7 @@ overview: 'Amazon VPC Lattice is listed with 73 APIs on the [APIs.io](https://ap
   The Amazon VPC Lattice catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon VPC Lattice''s developer surface includes CLI, changelog, getting-started guide, authentication, pricing, developer portal, documentation, and 43 more developer resources.'
+  Amazon VPC Lattice''s developer surface includes CLI, changelog, getting-started guide, authentication, pricing, developer portal, documentation, and 44 more developer resources.'
 plans:
 - name: Amazon VPC Lattice Plans Pricing
   plan_count: 7
@@ -1366,7 +1739,7 @@ plans:
 - name: Amazon VPC Lattice Price Estimates
   plan_count: 0
   slug: amazon-vpc-lattice-price-estimates
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Amazon VPC Lattice Rate Limits
@@ -1398,14 +1771,14 @@ rules:
   slug: amazon-vpc-lattice-spectral-rules
 score:
   band: exemplar
-  composite: 77.3
+  composite: 77.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1415,15 +1788,15 @@ score:
       weight: 0.1
     base: 74.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.28
+    uncapped: 77.49
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 81.0
     catalog_earned_first_party: 20.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -1431,7 +1804,7 @@ score:
     developer_ergonomics: 76.7
     discoverability: 80.0
     operational_transparency: 61.9
-  previous_composite: 77.2
+  previous_composite: 77.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1446,9 +1819,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

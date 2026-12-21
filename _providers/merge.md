@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: full
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.9
-  scored_at: '2026-12-12'
+  score: 56.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 196
   human_in_the_loop: 5
@@ -2443,7 +2447,7 @@ arazzos:
 - description: Create a Merge Link token for the Ticketing category, exchange the public token for an account token, and confirm the linked ticketing system.
   name: Merge Ticketing Link an Account
   slug: merge-ticketing-link-account-workflow
-artifact_total: 1436
+artifact_total: 1462
 collections:
 - collection_type: postman
   name: Accounting
@@ -2927,7 +2931,7 @@ common:
   url: https://www.merge.dev/pricing/unified
 - group: other
   href: https://artifacts.apis.io/merge/capabilities/merge-capability-edges.yml
-  title: ''
+  title: Merge Business Capability Map
   type: CapabilityMap
   url: capabilities/merge-capability-edges.yml
 - group: agent
@@ -2957,97 +2961,97 @@ common:
   url: authentication/merge-authentication.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-accounting-bulk-create-expenses-poll-workflow.yml
-  title: ''
+  title: Merge Accounting Bulk Create Expenses and Poll the Batch
   type: Arazzo
   url: arazzo/merge-accounting-bulk-create-expenses-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-accounting-create-contact-and-invoice-workflow.yml
-  title: ''
+  title: Merge Accounting Bill a Customer
   type: Arazzo
   url: arazzo/merge-accounting-create-contact-and-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-accounting-link-account-workflow.yml
-  title: ''
+  title: Merge Accounting Link an Account
   type: Arazzo
   url: arazzo/merge-accounting-link-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-ats-advance-application-stage-workflow.yml
-  title: ''
+  title: Merge ATS Advance an Application Stage
   type: Arazzo
   url: arazzo/merge-ats-advance-application-stage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-ats-create-candidate-and-application-workflow.yml
-  title: ''
+  title: Merge ATS Add a Candidate and Application
   type: Arazzo
   url: arazzo/merge-ats-create-candidate-and-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-ats-link-account-workflow.yml
-  title: ''
+  title: Merge ATS Link an Account
   type: Arazzo
   url: arazzo/merge-ats-link-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-crm-create-account-and-contact-workflow.yml
-  title: ''
+  title: Merge CRM Create an Account with a Contact
   type: Arazzo
   url: arazzo/merge-crm-create-account-and-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-crm-create-opportunity-workflow.yml
-  title: ''
+  title: Merge CRM Open an Opportunity
   type: Arazzo
   url: arazzo/merge-crm-create-opportunity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-crm-link-account-workflow.yml
-  title: ''
+  title: Merge CRM Link an Account
   type: Arazzo
   url: arazzo/merge-crm-link-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-crm-log-engagement-workflow.yml
-  title: ''
+  title: Merge CRM Log an Engagement on a Contact
   type: Arazzo
   url: arazzo/merge-crm-log-engagement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-cross-category-sync-health-check-workflow.yml
-  title: ''
+  title: Merge Cross-Category Sync Health Check
   type: Arazzo
   url: arazzo/merge-cross-category-sync-health-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-filestorage-browse-and-download-workflow.yml
-  title: ''
+  title: Merge File Storage Browse and Download a File
   type: Arazzo
   url: arazzo/merge-filestorage-browse-and-download-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-filestorage-link-account-workflow.yml
-  title: ''
+  title: Merge File Storage Link an Account
   type: Arazzo
   url: arazzo/merge-filestorage-link-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-hris-create-time-off-workflow.yml
-  title: ''
+  title: Merge HRIS Submit a Time Off Request
   type: Arazzo
   url: arazzo/merge-hris-create-time-off-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-hris-link-account-workflow.yml
-  title: ''
+  title: Merge HRIS Link an Account
   type: Arazzo
   url: arazzo/merge-hris-link-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-hris-list-employees-and-time-off-workflow.yml
-  title: ''
+  title: Merge HRIS Employee Directory with Time Off
   type: Arazzo
   url: arazzo/merge-hris-list-employees-and-time-off-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-knowledgebase-link-and-browse-workflow.yml
-  title: ''
+  title: Merge Knowledge Base Link and Browse Articles
   type: Arazzo
   url: arazzo/merge-knowledgebase-link-and-browse-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-ticketing-create-ticket-with-comment-workflow.yml
-  title: ''
+  title: Merge Ticketing Open a Ticket with a First Comment
   type: Arazzo
   url: arazzo/merge-ticketing-create-ticket-with-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/merge/arazzo/merge-ticketing-link-account-workflow.yml
-  title: ''
+  title: Merge Ticketing Link an Account
   type: Arazzo
   url: arazzo/merge-ticketing-link-account-workflow.yml
 - group: company
@@ -3055,187 +3059,187 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/merge-api
 - group: company
-  title: ''
+  title: Merge — Connective infrastructure for production AI.
   type: Website
   url: https://www.merge.dev/
 - group: auth
-  title: ''
+  title: Security At Merge
   type: Security
   url: https://www.merge.dev/security
 - group: other
-  title: ''
+  title: Merge Case Studies
   type: Customers
   url: https://www.merge.dev/case-studies
 - group: company
-  title: ''
+  title: The Merge Blog
   type: Blog
   url: https://www.merge.dev/blog
 - group: other
-  title: ''
+  title: Resources
   type: eBooks
   url: https://www.merge.dev/resources?content-type=Ebooks
 - group: operate
-  title: ''
+  title: Merge Help Center
   type: Support
   url: https://help.merge.dev/
 - group: operate
-  title: ''
+  title: Merge Changelog
   type: ChangeLog
   url: https://www.merge.dev/changelog
 - group: learn
-  title: ''
+  title: Resources
   type: Webinars
   url: https://www.merge.dev/resources?content-type=Webinars
 - group: commercial
-  title: ''
+  title: Merge Pricing
   type: Pricing
   url: https://www.merge.dev/pricing
 - group: docs
-  title: ''
+  title: Merge Docs
   type: Documentation
   url: https://docs.merge.dev/
 - group: other
-  title: ''
+  title: Merge API Catalog
   type: APICatalog
   url: https://docs.merge.dev/.well-known/api-catalog
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://www.merge.dev/legal/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.merge.dev/legal/privacy-policy
 - group: auth
-  title: ''
+  title: 'Merge for EU: Build integrations while complying with GDPR'
   type: GDPR
   url: https://www.merge.dev/eu
 - group: start
-  title: ''
+  title: Merge Login
   type: Login
   url: https://app.merge.dev/login
 - group: start
-  title: ''
+  title: Merge Signup
   type: Signup
   url: https://app.merge.dev/signup
 - group: operate
-  title: ''
+  title: Merge Status Page
   type: StatusPage
   url: https://status.merge.dev/
 - group: auth
-  title: ''
+  title: Merge Trust Center
   type: Trust
   url: https://trust.merge.dev/
 - group: build
-  title: ''
+  title: Merge GitHub Organization
   type: GitHubOrg
   url: https://github.com/merge-api
 - group: build
-  title: ''
+  title: Merge Python SDK (Unified)
   type: PythonSDK
   url: https://github.com/merge-api/merge-python-client
 - group: build
-  title: ''
+  title: Merge Node SDK (Unified)
   type: NodeSDK
   url: https://github.com/merge-api/merge-node-client
 - group: build
-  title: ''
+  title: Merge Go SDK (Unified)
   type: GoSDK
   url: https://github.com/merge-api/merge-go-client
 - group: build
-  title: ''
+  title: Merge Java SDK (Unified)
   type: JavaSDK
   url: https://github.com/merge-api/merge-java-client
 - group: build
-  title: ''
+  title: Merge Ruby SDK (Unified)
   type: RubySDK
   url: https://github.com/merge-api/merge-ruby-client
 - group: build
-  title: ''
+  title: Merge C# SDK (Unified)
   type: CSharpSDK
   url: https://github.com/merge-api/merge-csharp-client
 - group: build
-  title: ''
+  title: Merge Kotlin SDK (Unified)
   type: KotlinSDK
   url: https://github.com/merge-api/merge-sdk-kotlin
 - group: agent
-  title: ''
+  title: Merge MCP Server
   type: MCPServer
   url: https://github.com/merge-api/merge-mcp
 - group: agent
-  title: ''
+  title: Merge Unified Skills
   type: ClaudeSkills
   url: https://github.com/merge-api/merge-unified-skills
 - group: agent
-  title: ''
+  title: Merge Gateway Skills
   type: ClaudeSkills
   url: https://github.com/merge-api/merge-gateway-skills
 - group: build
-  title: ''
+  title: Merge Gateway Vercel AI SDK Provider
   type: VercelAISDK
   url: https://github.com/merge-api/merge-gateway-ai-sdk-provider
 - group: build
-  title: ''
+  title: Agent Handler Plugins
   type: AgentPlugins
   url: https://github.com/merge-api/ah-plugins
 - group: design
-  title: ''
+  title: React Merge Link
   type: ReactComponent
   url: https://github.com/merge-api/react-merge-link
 - group: design
-  title: ''
+  title: React Agent Handler Link
   type: ReactComponent
   url: https://github.com/merge-api/react-agent-handler-link
 - group: design
-  title: ''
+  title: React Agent Handler Chat
   type: ReactComponent
   url: https://github.com/merge-api/react-agent-handler-chat
 - group: build
-  title: ''
+  title: Agent Handler Chat Demo
   type: SampleApp
   url: https://github.com/merge-api/agent-handler-chat-demo
 - group: design
-  title: ''
+  title: n8n Nodes for Merge
   type: WorkflowIntegration
   url: https://github.com/merge-api/n8n-nodes-merge
 - group: design
-  title: ''
+  title: Vue Merge Link
   type: VueComponent
   url: https://github.com/merge-api/vue-merge-link
 - group: build
-  title: ''
+  title: Merge SDKs Documentation
   type: SDKs
   url: https://docs.merge.dev/sdk/
 - group: build
-  title: ''
+  title: Merge Postman Workspace
   type: PostmanWorkspace
   url: https://www.postman.com/mergeapi/workspace/merge-public-workspace/overview
 - group: build
-  title: ''
+  title: Merge Integrations Directory
   type: IntegrationDirectory
   url: https://www.merge.dev/integrations
 - group: build
-  title: ''
+  title: Merge Developer Tools
   type: DeveloperTools
   url: https://www.merge.dev/features/developer-tools
 - group: other
-  title: ''
+  title: Merge Integration Observability
   type: Observability
   url: https://www.merge.dev/features/integration-observability
 - group: build
-  title: ''
+  title: Merge Integrations Management
   type: IntegrationManagement
   url: https://www.merge.dev/features/integrations-management
 - group: auth
-  title: ''
+  title: Merge Authentication Guide
   type: Authentication
   url: https://docs.merge.dev/basics/authentication
 - group: start
-  title: ''
+  title: Merge Postman Testing Guide
   type: GettingStarted
   url: https://docs.merge.dev/guides/testing-via-postman/
 - group: start
-  title: ''
+  title: Merge Unified API Overview
   type: GettingStarted
   url: https://docs.merge.dev/get-started/unified-api/
 - group: design
@@ -3263,6 +3267,10 @@ common:
   title: ''
   type: FinOps
   url: finops/merge-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.merge.dev/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -3293,7 +3301,7 @@ common:
   type: DataLicense
   url: data-license/merge-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/merge-api/merge-workforce-skills
 created: '2025-06-05'
@@ -3358,6 +3366,59 @@ finops:
   slug: merge-finops
   template: false
 image: /assets/icons/merge.png
+integrations:
+- description: HR platform integration via HRIS unified API.
+  name: Workday
+- description: HR and payroll integration via HRIS unified API.
+  name: BambooHR
+- description: Workforce management integration (May 2026 UKG partnership).
+  name: UKG Pro
+- description: ATS integration for recruiting workflows.
+  name: Greenhouse
+- description: ATS integration for candidate management.
+  name: Lever
+- description: Accounting integration for financial data.
+  name: QuickBooks Online
+- description: Accounting integration for invoicing and payments.
+  name: Xero
+- description: Accounting integration for ERP-grade financials.
+  name: NetSuite
+- description: Accounting integration (beta, April 2026).
+  name: Oracle Fusion Cloud ERP
+- description: Ticketing integration for project management.
+  name: Jira
+- description: Ticketing integration for engineering workflows.
+  name: Linear
+- description: CRM integration for sales data.
+  name: Salesforce
+- description: CRM integration for marketing and sales.
+  name: HubSpot
+- description: File storage integration for document management.
+  name: Box
+- description: File storage integration for cloud files.
+  name: Google Drive
+- description: File storage integration for Microsoft 365.
+  name: SharePoint
+- description: Chat integration for enterprise messaging.
+  name: Microsoft Teams
+- description: Chat integration for messaging (roadmap).
+  name: Slack
+- description: Knowledge base integration for enterprise content.
+  name: Confluence
+- description: Knowledge base integration (added February 2026).
+  name: Notion
+- description: Gateway routing destination for LLM inference.
+  name: OpenAI
+- description: Gateway routing destination for LLM inference.
+  name: Anthropic
+- description: Gateway routing destination for LLM inference.
+  name: Google Gemini
+- description: Gateway routing destination for LLM inference.
+  name: Mistral
+- description: Gateway routing destination for LLM inference.
+  name: Cohere
+- description: Gateway routing destination for LLM inference.
+  name: xAI Grok
 json_schemas:
 - name: Invoice
   property_count: 18
@@ -6696,7 +6757,7 @@ overview: 'Merge publishes 10 API contracts, indexed on the [APIs.io](https://ap
   The Merge catalog on APIs.io includes 11 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Merge''s developer surface includes sandbox, pricing, authentication, engineering blog, support, changelog, documentation, and 97 more developer resources.'
+  Merge''s developer surface includes sandbox, pricing, authentication, engineering blog, support, changelog, documentation, and 98 more developer resources.'
 plans:
 - name: Merge Plans Pricing
   plan_count: 3
@@ -6704,7 +6765,7 @@ plans:
 - name: Merge Price Estimates
   plan_count: 0
   slug: merge-price-estimates
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Merge Rate Limits
@@ -6747,24 +6808,24 @@ rules:
   slug: merge-spectral-rules
 score:
   band: exemplar
-  composite: 79.4
+  composite: 76.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 72.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.39
+    uncapped: 76.82
   coverage:
     artifact_dirs: 47
     catalog_earned: 91.0
@@ -6772,7 +6833,7 @@ score:
     catalog_gap: 24.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: -2.6
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
@@ -6780,7 +6841,7 @@ score:
     developer_ergonomics: 64.4
     discoverability: 81.7
     operational_transparency: 71.4
-  previous_composite: 75.3
+  previous_composite: 79.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -6796,13 +6857,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/merge/merge-2026-06-20T185219.png
 security:
 - kind: authentication

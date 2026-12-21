@@ -19,7 +19,7 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-12-12'
+  score: 56.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -191,7 +195,7 @@ apis:
     question: How many downloads, views and likes has a photographer's account received?
   phrasing_ops: 4
   slug: unsplash-users-api
-artifact_total: 31
+artifact_total: 33
 collections:
 - collection_type: open
   name: Unsplash Collections API
@@ -218,9 +222,99 @@ collections:
   name: Unsplash API
   slug: open-unsplash
 common:
+- group: design
+  href: https://artifacts.apis.io/unsplash/rules/unsplash-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unsplash-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unsplash/rules/unsplash-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unsplash-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unsplash/json-ld/unsplash-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/unsplash-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/unsplash/vocabulary/unsplash-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/unsplash-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/unsplash/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/unsplash/data-model/unsplash-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/unsplash-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/unsplash/security/unsplash-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/unsplash-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/unsplash/errors/unsplash-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/unsplash-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/unsplash/conformance/unsplash-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/unsplash-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/unsplash/overlays/unsplash-collections-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/unsplash-collections-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/unsplash/llms/unsplash-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/unsplash-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/unsplash/mcp/unsplash-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/unsplash-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/unsplash/well-known/unsplash-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/unsplash-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/unsplash/hosts/unsplash-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/unsplash-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/unsplash/integrations/unsplash-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/unsplash-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/unsplash/vendors/unsplash-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/unsplash-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/unsplash/packages/unsplash-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/unsplash-packages.yml
+- group: build
+  href: https://artifacts.apis.io/unsplash/packages/unsplash-packages.yml
+  title: ''
+  type: Packages
+  url: packages/unsplash-packages.yml
 - group: other
   href: https://artifacts.apis.io/unsplash/capabilities/unsplash-capability-edges.yml
-  title: ''
+  title: Unsplash Business Capability Map
   type: CapabilityMap
   url: capabilities/unsplash-capability-edges.yml
 - group: build
@@ -295,14 +389,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://unsplash.com/documentation/changelog
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/unsplash/refs/heads/main/vocabulary/unsplash-vocabulary.yml
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/unsplash/refs/heads/main/json-ld/unsplash-context.jsonld
 - group: company
   title: ''
   type: Blog
@@ -353,12 +439,12 @@ overview: 'Unsplash publishes 1 API contract, indexed on the [APIs.io](https://a
   The Unsplash catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Unsplash''s developer surface includes authentication, documentation, GitHub presence, changelog, engineering blog, and 15 more developer resources.'
+  Unsplash''s developer surface includes authentication, documentation, GitHub presence, changelog, engineering blog, and 31 more developer resources.'
 plans:
 - name: Unsplash Plans Pricing
   plan_count: 3
   slug: unsplash-plans-pricing
-random_paper: 10
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Unsplash Rate Limits
@@ -393,15 +479,15 @@ scopes:
   slug: unsplash-scopes
   summary_line: 8 scopes · authorizationCode
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 2.65
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 32.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -409,42 +495,48 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.24
+    base: 43.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.13
+    uncapped: 45.13
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 40
     catalog_earned: 63.9
     catalog_earned_first_party: 0.0
     catalog_gap: 51.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 6.0
   facets:
     access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 71.9
-    developer_ergonomics: 24.4
-    discoverability: 68.3
+    contract_governance: 31.8
+    contract_quality: 73.6
+    developer_ergonomics: 37.7
+    discoverability: 75.0
     operational_transparency: 35.7
-  previous_composite: 40.9
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -457,11 +549,17 @@ security:
 - kind: domain-security
   name: Unsplash Domain Security
   slug: unsplash-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Unsplash Vulnerability Disclosure
   slug: unsplash-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: list-photos
+  slug: unsplash-list-photos
+- name: search-photos
+  slug: unsplash-search-photos
 slug: unsplash
 tags:
 - Photos

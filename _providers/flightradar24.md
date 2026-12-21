@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-12-12'
+  score: 37.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -314,7 +318,7 @@ common:
   url: https://flightradar24.com
 - group: other
   href: https://artifacts.apis.io/flightradar24/capabilities/flightradar24-capability-edges.yml
-  title: ''
+  title: Flightradar24 Business Capability Map
   type: CapabilityMap
   url: capabilities/flightradar24-capability-edges.yml
 - group: agent
@@ -360,6 +364,10 @@ common:
   title: ''
   type: FAQ
   url: https://fr24api.flightradar24.com/docs/faq
+- group: other
+  title: ''
+  type: UseCases
+  url: https://fr24api.flightradar24.com/docs/examples-and-use-cases
 - group: company
   title: ''
   type: Blog
@@ -486,12 +494,12 @@ overview: 'Flightradar24 publishes 2 API contracts, indexed on the [APIs.io](htt
   The Flightradar24 catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Flightradar24''s developer surface includes API reference, authentication, developer portal, documentation, getting-started guide, sandbox, pricing, and 30 more developer resources.'
+  Flightradar24''s developer surface includes API reference, authentication, developer portal, documentation, getting-started guide, sandbox, pricing, and 31 more developer resources.'
 plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Rate Limits
@@ -522,18 +530,18 @@ rules:
   slug: flightradar24-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 48.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.45
+    uncapped: 47.69
   coverage:
     artifact_dirs: 32
     catalog_earned: 67.8
@@ -541,7 +549,7 @@ score:
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.5
+  delta: 0.3
   facets:
     access_clarity: 14.9
     contract_governance: 22.0
@@ -549,7 +557,7 @@ score:
     developer_ergonomics: 77.2
     discoverability: 73.2
     operational_transparency: 9.5
-  previous_composite: 39.9
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -565,10 +573,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

@@ -158,7 +158,7 @@ plans:
 - name: Answering Service Compare Plans Pricing
   plan_count: 0
   slug: answeringservicecompare-com-plans-pricing
-random_paper: 6
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 57

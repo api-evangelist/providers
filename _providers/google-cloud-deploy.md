@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 1
@@ -60,6 +64,32 @@ apis:
   baseurl_source: declared
   description: The Cloud Deploy Projects API from Google Cloud Deploy — 43 operation(s) for cloud deploy projects.
   name: Google Cloud Deploy Cloud Deploy Projects API
+  phrasing_intents:
+  - id: clouddeploy.projects.locations.getConfig
+    intent: Get Cloud Deploy location config
+    question: What configuration does Cloud Deploy use for a particular region?
+  - id: clouddeploy.projects.locations.list
+    intent: List Cloud Deploy locations
+    question: Which regions support Cloud Deploy?
+  - id: clouddeploy.projects.locations.get
+    intent: Get a Cloud Deploy location
+    question: What details are available for one Cloud Deploy region?
+  - id: clouddeploy.projects.locations.customTargetTypes.delete
+    intent: Delete a custom target type
+    question: Can I remove a custom target type from a region?
+  - id: clouddeploy.projects.locations.customTargetTypes.patch
+    intent: Update a custom target type
+    question: Can I change the tasks or custom actions of a custom target type?
+  - id: clouddeploy.projects.locations.customTargetTypes.get
+    intent: Get a custom target type
+    question: What tasks and custom actions does a custom target type define?
+  - id: clouddeploy.projects.locations.customTargetTypes.create
+    intent: Create a custom target type
+    question: How do I define a new custom target type for a region?
+  - id: clouddeploy.projects.locations.customTargetTypes.list
+    intent: List custom target types
+    question: Which custom target types are defined in a region?
+  phrasing_ops: 61
   slug: google-cloud-deploy-projects-api
 artifact_total: 27
 collections:
@@ -209,7 +239,7 @@ common:
   url: finops/google-cloud-deploy-finops.yml
 - group: other
   href: https://artifacts.apis.io/google-cloud-deploy/capabilities/google-cloud-deploy-capability-edges.yml
-  title: ''
+  title: Google Cloud Deploy Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-deploy-capability-edges.yml
 - group: company
@@ -294,6 +324,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-deploy-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-deploy/terms/google-cloud-deploy-terms-of-service.yml
   title: ''
@@ -350,12 +384,12 @@ overview: 'Google Cloud Deploy is listed with 1 API on the [APIs.io](https://api
   The Google Cloud Deploy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Deploy''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, pricing, and 39 more developer resources.'
+  Google Cloud Deploy''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, pricing, and 40 more developer resources.'
 plans:
 - name: Google Cloud Deploy Plans Pricing
   plan_count: 2
   slug: google-cloud-deploy-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 1
   name: Google Cloud Deploy Rate Limits
@@ -391,14 +425,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 69.3
+  composite: 69.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -408,15 +442,15 @@ score:
       weight: 0.1
     base: 66.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.28
+    uncapped: 69.45
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 75.8
     catalog_earned_first_party: 16.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.1
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
@@ -424,7 +458,7 @@ score:
     developer_ergonomics: 67.0
     discoverability: 83.9
     operational_transparency: 69.0
-  previous_composite: 65.3
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -439,9 +473,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

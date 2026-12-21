@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-12-12'
+  score: 38.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -130,7 +134,7 @@ common:
   url: https://www.avoca.ai/
 - group: other
   href: https://artifacts.apis.io/avoca/capabilities/avoca-capability-edges.yml
-  title: ''
+  title: Avoca Business Capability Map
   type: CapabilityMap
   url: capabilities/avoca-capability-edges.yml
 - group: agent
@@ -281,7 +285,7 @@ overview: 'Avoca publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Avoca''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, signup flow, changelog, and 24 more developer resources.'
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -297,18 +301,18 @@ rules:
   slug: avoca-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.24
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 19.5
       weight: 0.15
-    base: 44.78
+    base: 45.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.69
+    uncapped: 45.39
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -316,15 +320,15 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.7
   facets:
     access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 58.9
+    contract_quality: 60.4
     developer_ergonomics: 34.3
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 44.1
+  previous_composite: 44.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,9 +344,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

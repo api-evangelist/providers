@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-12-12'
+  score: 33.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 0
@@ -57,296 +61,906 @@ apis:
   baseurl_source: declared
   description: Manage business accounts
   name: Microsoft Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List accounts
+    question: Which company accounts are in our Dynamics 365 instance?
+  - id: createAccount
+    intent: Create an account
+    question: How do I add a new company account to Dynamics 365?
+  - id: getAccount
+    intent: Get an account
+    question: What are the details of a specific account?
+  - id: updateAccount
+    intent: Update an account
+    question: How do I change an existing account's revenue or phone number?
+  - id: deleteAccount
+    intent: Delete an account
+    question: How do I remove a company account?
+  phrasing_ops: 5
   slug: microsoft-accounts-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Transcribe and translate audio
   name: Microsoft Audio API
+  phrasing_intents:
+  - id: createTranscription
+    intent: Transcribe an audio file into text
+    question: How do I turn an audio recording into text?
+  - id: createTranslation
+    intent: Translate and transcribe audio into English
+    question: How do I translate a non-English audio recording into English text?
+  phrasing_ops: 2
   slug: microsoft-audio-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage channels within teams
   name: Microsoft Channels API
+  phrasing_intents:
+  - id: listChannels
+    intent: List channels in a team
+    question: What channels exist in a Teams team?
+  - id: createChannel
+    intent: Create a channel in a team
+    question: How do I add a new channel to a team?
+  - id: getChannel
+    intent: Get a channel's details
+    question: What are the details of one channel in a team?
+  - id: deleteChannel
+    intent: Delete a channel from a team
+    question: How do I remove a channel from a team?
+  phrasing_ops: 4
   slug: microsoft-channels-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage chat threads and messages
   name: Microsoft Chat API
+  phrasing_intents:
+  - id: createChatThread
+    intent: Start a new chat thread
+    question: How do I start a new group chat thread for a topic?
+  - id: listChatThreads
+    intent: List my chat threads
+    question: Which chat threads do I have in Azure Communication Services Chat?
+  - id: sendChatMessage
+    intent: Send a message to a chat thread
+    question: How do I post a message in an existing chat thread?
+  - id: listChatMessages
+    intent: List messages in a chat thread
+    question: What messages have been sent in a particular chat thread?
+  phrasing_ops: 4
   slug: microsoft-chat-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Create chat completions using conversational models
   name: Microsoft Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Send a chat message and get a completion
+    question: How do I send a chat message to an Azure OpenAI deployment and get a reply?
+  phrasing_ops: 1
   slug: microsoft-chat-completions-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Create text completions
   name: Microsoft Completions API
+  phrasing_intents:
+  - id: createCompletion
+    intent: Generate a text completion
+    question: How do I get a model to finish a prompt I give it?
+  phrasing_ops: 1
   slug: microsoft-completions-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Analyze images and extract visual features
   name: Microsoft Computer Vision API
+  phrasing_intents:
+  - id: analyzeImage
+    intent: Analyze an image for visual features
+    question: How do I detect objects, faces and colors in an image?
+  - id: recognizeText
+    intent: Extract text from an image with OCR
+    question: How do I read text out of a scanned document image?
+  phrasing_ops: 2
   slug: microsoft-computer-vision-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage Power BI dashboards
   name: Microsoft Dashboards API
+  phrasing_intents:
+  - id: listDashboards
+    intent: List my Power BI dashboards
+    question: Which dashboards are in my Power BI workspace?
+  - id: getDashboard
+    intent: Get a dashboard
+    question: How do I open one specific dashboard by its ID?
+  - id: listTiles
+    intent: List the tiles on a dashboard
+    question: What tiles are on a given dashboard?
+  phrasing_ops: 3
   slug: microsoft-dashboards-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage Power BI datasets
   name: Microsoft Datasets API
+  phrasing_intents:
+  - id: listDatasets
+    intent: List my Power BI datasets
+    question: Which datasets do I have in my workspace?
+  - id: getDataset
+    intent: Get a dataset
+    question: How do I look up one dataset by its ID?
+  - id: deleteDataset
+    intent: Delete a dataset
+    question: Can I delete a dataset from my workspace?
+  - id: refreshDataset
+    intent: Trigger a dataset refresh
+    question: How do I force a dataset to refresh?
+  - id: listRefreshHistory
+    intent: List a dataset's refresh history
+    question: When did my dataset last refresh?
+  phrasing_ops: 5
   slug: microsoft-datasets-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage ARM template deployments
   name: Microsoft Deployments API
+  phrasing_intents:
+  - id: createOrUpdateDeployment
+    intent: Create or update a resource group deployment
+    question: How do I deploy an ARM template into a resource group?
+  phrasing_ops: 1
   slug: microsoft-deployments-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage compliance policies
   name: Microsoft Device Compliance API
+  phrasing_intents:
+  - id: listCompliancePolicies
+    intent: List device compliance policies
+    question: What compliance policies are configured for my devices?
+  phrasing_ops: 1
   slug: microsoft-device-compliance-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage device configuration profiles
   name: Microsoft Device Configuration API
+  phrasing_intents:
+  - id: listDeviceConfigurations
+    intent: List device configurations
+    question: Which device configurations are deployed in my tenant?
+  phrasing_ops: 1
   slug: microsoft-device-configuration-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Access OneDrive files and folders
   name: Microsoft Drive API
+  phrasing_intents:
+  - id: getMyDrive
+    intent: Get the current user's OneDrive
+    question: How do I find the ID of the signed-in user's OneDrive?
+  - id: listDriveRootChildren
+    intent: List files and folders in the current user's OneDrive root
+    question: What files and folders sit in the root of my OneDrive?
+  - id: getDriveItem
+    intent: Get a file or folder in a OneDrive
+    question: How do I look up a file or folder in a OneDrive by its ID?
+  - id: updateDriveItem
+    intent: Rename, move or update a OneDrive item
+    question: How do I rename a file in OneDrive?
+  - id: deleteDriveItem
+    intent: Move a file or folder to the recycle bin
+    question: Does deleting a file from OneDrive remove it permanently?
+  phrasing_ops: 5
   slug: microsoft-drive-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Access drives (OneDrive or document libraries)
   name: Microsoft Drives API
+  phrasing_intents:
+  - id: getCurrentUserDrive
+    intent: Get my OneDrive
+    question: How do I get the ID of my OneDrive?
+  phrasing_ops: 1
   slug: microsoft-drives-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Send email messages
   name: Microsoft Email API
+  phrasing_intents:
+  - id: sendEmail
+    intent: Send an email to recipients
+    question: How do I queue an email for sending through Azure Communication Services?
+  phrasing_ops: 1
   slug: microsoft-email-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Create vector embeddings from text
   name: Microsoft Embeddings API
+  phrasing_intents:
+  - id: createEmbedding
+    intent: Get vector embeddings for text
+    question: How do I turn a piece of text into a vector embedding?
+  phrasing_ops: 1
   slug: microsoft-embeddings-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: CRUD operations on Dataverse entities
   name: Microsoft Entities API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List accounts in Dataverse
+    question: How do I list all accounts in a Dataverse environment?
+  - id: createAccount
+    intent: Create an account record
+    question: How do I create a new account record?
+  - id: getAccount
+    intent: Get an account record
+    question: How do I look up one account by its ID?
+  - id: updateAccount
+    intent: Update an account record
+    question: How do I change an existing account's revenue or industry?
+  - id: deleteAccount
+    intent: Delete an account record
+    question: How do I delete an account record?
+  - id: listContacts
+    intent: List contacts in Dataverse
+    question: How do I list all contacts in a Dataverse environment?
+  phrasing_ops: 6
   slug: microsoft-entities-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage Git repositories
   name: Microsoft Git API
+  phrasing_intents:
+  - id: listRepositories
+    intent: List Git repositories in a project
+    question: Which Git repositories exist in my Azure DevOps project?
+  - id: createRepository
+    intent: Create a Git repository in a project
+    question: How do I create a new Git repo in an Azure DevOps project?
+  phrasing_ops: 2
   slug: microsoft-git-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Create and manage communication identities
   name: Microsoft Identity API
+  phrasing_intents:
+  - id: createIdentity
+    intent: Create a Communication Services identity
+    question: How do I create a new identity for my app to send SMS or chat messages?
+  - id: deleteIdentity
+    intent: Delete a Communication Services identity
+    question: How do I revoke all tokens by deleting a Communication Services identity?
+  - id: issueAccessToken
+    intent: Issue an access token for an identity
+    question: How do I get a fresh access token for an existing identity?
+  phrasing_ops: 3
   slug: microsoft-identity-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Search for images
   name: Microsoft Image Search API
+  phrasing_intents:
+  - id: imageSearch
+    intent: Search for images
+    question: How do I find images matching a keyword?
+  phrasing_ops: 1
   slug: microsoft-image-search-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Generate images from text descriptions
   name: Microsoft Images API
+  phrasing_intents:
+  - id: createImageGeneration
+    intent: Generate an image from a prompt
+    question: How do I generate an image from a text description using DALL-E in Azure OpenAI?
+  phrasing_ops: 1
   slug: microsoft-images-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Import content into Power BI
   name: Microsoft Imports API
+  phrasing_intents:
+  - id: importFile
+    intent: Import a PBIX file into My workspace
+    question: How do I import a Power BI .pbix file into my workspace?
+  phrasing_ops: 1
   slug: microsoft-imports-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage leads
   name: Microsoft Leads API
+  phrasing_intents:
+  - id: listLeads
+    intent: List leads
+    question: How do I get a list of leads in Dynamics 365?
+  - id: createLead
+    intent: Create a lead
+    question: How do I add a new lead from an email address?
+  phrasing_ops: 2
   slug: microsoft-leads-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage SharePoint lists
   name: Microsoft Lists API
+  phrasing_intents:
+  - id: listLists
+    intent: List all SharePoint lists
+    question: Which lists exist in my SharePoint site?
+  - id: getListByTitle
+    intent: Get a SharePoint list by title
+    question: How do I fetch one list by its title?
+  phrasing_ops: 2
   slug: microsoft-lists-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage enrolled devices
   name: Microsoft Managed Devices API
+  phrasing_intents:
+  - id: listManagedDevices
+    intent: List managed devices
+    question: Which devices are enrolled in Intune and what state are they in?
+  - id: getManagedDevice
+    intent: Get a managed device
+    question: What is the operating system and compliance status of one managed device?
+  - id: wipeManagedDevice
+    intent: Wipe a managed device
+    question: How do I erase all data from a lost or stolen device?
+  - id: retireManagedDevice
+    intent: Retire a managed device
+    question: Can I remove managed data from a device without touching the user's personal files?
+  phrasing_ops: 4
   slug: microsoft-managed-devices-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage team membership
   name: Microsoft Members API
+  phrasing_intents:
+  - id: listTeamMembers
+    intent: List the members of a team
+    question: Who are the members of a Teams team?
+  - id: addTeamMember
+    intent: Add a member to a team
+    question: How do I add a new person to a Teams team?
+  phrasing_ops: 2
   slug: microsoft-members-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Send and manage channel messages
   name: Microsoft Messages API
+  phrasing_intents:
+  - id: listChannelMessages
+    intent: List messages in a channel
+    question: What messages have been posted in a Teams channel?
+  - id: sendChannelMessage
+    intent: Send a message to a channel
+    question: How do I post a message into a Teams channel?
+  phrasing_ops: 2
   slug: microsoft-messages-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Entity and attribute metadata
   name: Microsoft Metadata API
+  phrasing_intents:
+  - id: listEntityDefinitions
+    intent: List metadata for all entities
+    question: What entity definitions exist in my environment?
+  phrasing_ops: 1
   slug: microsoft-metadata-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage mobile applications
   name: Microsoft Mobile Apps API
+  phrasing_intents:
+  - id: listMobileApps
+    intent: List mobile apps in Intune
+    question: Which mobile apps are deployed in my Intune tenant?
+  phrasing_ops: 1
   slug: microsoft-mobile-apps-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Search for news articles
   name: Microsoft News Search API
+  phrasing_intents:
+  - id: newsSearch
+    intent: Search news articles
+    question: Can I search the latest news articles about a topic?
+  phrasing_ops: 1
   slug: microsoft-news-search-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage OAuth2 permission grants
   name: Microsoft OAuth2 Permissions API
+  phrasing_intents:
+  - id: listOAuth2PermissionGrants
+    intent: List delegated permission grants
+    question: Which apps have been granted delegated permissions to my tenant?
+  - id: createOAuth2PermissionGrant
+    intent: Grant an app delegated permissions
+    question: How do I let an app call my API on behalf of a user?
+  phrasing_ops: 2
   slug: microsoft-oauth2-permissions-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage sales opportunities
   name: Microsoft Opportunities API
+  phrasing_intents:
+  - id: listOpportunities
+    intent: List sales opportunities
+    question: What sales opportunities do we have in Dynamics 365?
+  - id: createOpportunity
+    intent: Create a sales opportunity
+    question: How do I add a new sales opportunity?
+  phrasing_ops: 2
   slug: microsoft-opportunities-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage build and release pipelines
   name: Microsoft Pipelines API
+  phrasing_intents:
+  - id: listPipelines
+    intent: List pipelines in a project
+    question: Which pipelines are defined in my Azure DevOps project?
+  - id: runPipeline
+    intent: Run a pipeline
+    question: How do I trigger a pipeline run on demand?
+  phrasing_ops: 2
   slug: microsoft-pipelines-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage team projects
   name: Microsoft Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List projects in the organization
+    question: Which projects exist in my Azure DevOps organization?
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project in Azure DevOps?
+  - id: getProject
+    intent: Get a project
+    question: How do I look up a project by its ID or name?
+  phrasing_ops: 3
   slug: microsoft-projects-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage Power BI reports
   name: Microsoft Reports API
+  phrasing_intents:
+  - id: listReports
+    intent: List my Power BI reports
+    question: What reports do I have in My workspace?
+  - id: getReport
+    intent: Get a report
+    question: How do I open a specific report by its ID?
+  - id: deleteReport
+    intent: Delete a report
+    question: How do I delete a report I no longer need?
+  phrasing_ops: 3
   slug: microsoft-reports-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage Azure resource groups
   name: Microsoft Resource Groups API
+  phrasing_intents:
+  - id: listResourceGroups
+    intent: List resource groups in a subscription
+    question: Which resource groups exist in my Azure subscription?
+  - id: getResourceGroup
+    intent: Get a resource group
+    question: What location and tags does one resource group have?
+  - id: createOrUpdateResourceGroup
+    intent: Create or update a resource group
+    question: How do I create a new resource group in a region?
+  - id: deleteResourceGroup
+    intent: Delete a resource group and its resources
+    question: How do I delete a resource group and everything in it?
+  phrasing_ops: 4
   slug: microsoft-resource-groups-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage Azure resources
   name: Microsoft Resources API
+  phrasing_intents:
+  - id: listResources
+    intent: List all resources in a subscription
+    question: Which resources exist across my whole Azure subscription?
+  phrasing_ops: 1
   slug: microsoft-resources-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage service principals
   name: Microsoft Service Principals API
+  phrasing_intents:
+  - id: listServicePrincipals
+    intent: List service principals
+    question: Which service principals exist in my Entra tenant?
+  - id: createServicePrincipal
+    intent: Create a service principal for an app
+    question: How do I create a service principal for an app registration?
+  phrasing_ops: 2
   slug: microsoft-service-principals-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Share files and folders
   name: Microsoft Sharing API
+  phrasing_intents:
+  - id: createSharingLink
+    intent: Create a sharing link for a file
+    question: How do I generate a link to share a file in OneDrive?
+  phrasing_ops: 1
   slug: microsoft-sharing-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Access SharePoint sites via Microsoft Graph
   name: Microsoft Sites API
+  phrasing_intents:
+  - id: getWeb
+    intent: Get the current SharePoint site
+    question: What are the properties of the current SharePoint site?
+  phrasing_ops: 1
   slug: microsoft-sites-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Send SMS messages
   name: Microsoft SMS API
+  phrasing_intents:
+  - id: sendSms
+    intent: Send an SMS message
+    question: How do I send a text message to a phone number?
+  phrasing_ops: 1
   slug: microsoft-sms-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage Azure subscriptions
   name: Microsoft Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List all subscriptions in a tenant
+    question: Which Azure subscriptions does my tenant have?
+  - id: getSubscription
+    intent: Get a subscription's details
+    question: How do I look up the details of one subscription?
+  phrasing_ops: 2
   slug: microsoft-subscriptions-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage Microsoft Teams resources
   name: Microsoft Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List Teams in the organization
+    question: Which Teams exist across our organization?
+  - id: createTeam
+    intent: Create a new Team
+    question: How do I create a new Team for a project?
+  - id: getTeam
+    intent: Get a team's details (versioned path)
+    question: What does Microsoft Teams API return for a team when I call with the old hyphenated path?
+  - id: updateTeam
+    intent: Update a Team by its ID
+    question: Can I rename an existing Team?
+  - id: deleteTeam
+    intent: Delete a Team by its ID
+    question: How do I delete a Team and its group?
+  - id: getTeam
+    intent: Get a team's details (team-id path)
+    question: How do I retrieve a Microsoft Teams team with its hyphenated path?
+  - id: updateTeam
+    intent: Update a team's settings
+    question: How do I change a team's description or visibility?
+  - id: deleteTeam
+    intent: Delete a team
+    question: Is a deleted team recoverable, and for how long?
+  phrasing_ops: 12
   slug: microsoft-teams-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Extract insights from text including sentiment and entities
   name: Microsoft Text Analytics API
+  phrasing_intents:
+  - id: analyzeSentiment
+    intent: Analyze sentiment of text
+    question: How do I tell whether a customer review is positive or negative?
+  - id: recognizeEntities
+    intent: Recognize named entities in text
+    question: Which people, places and organizations are mentioned in a customer's complaint?
+  - id: extractKeyPhrases
+    intent: Extract key phrases from text
+    question: What are the main talking points in a long customer message?
+  phrasing_ops: 3
   slug: microsoft-text-analytics-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Translate text between languages
   name: Microsoft Translator API
+  phrasing_intents:
+  - id: translateText
+    intent: Translate text into other languages
+    question: How do I translate a piece of text from English into French?
+  - id: getLanguages
+    intent: List languages supported by Translator
+    question: Which languages does Microsoft Translator support?
+  phrasing_ops: 2
   slug: microsoft-translator-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage Microsoft Entra user accounts and profiles
   name: Microsoft Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in the directory
+    question: How do I list all users in my Microsoft 365 tenant?
+  - id: createUser
+    intent: Create a new user account
+    question: How do I add a new user to my tenant with a password?
+  - id: getUser
+    intent: Get a user's profile
+    question: How do I look up one user's profile by ID?
+  - id: updateUser
+    intent: Update a user account
+    question: How do I change a user's job title or department?
+  - id: deleteUser
+    intent: Delete a user account
+    question: How do I remove a user from my tenant?
+  - id: getUserManager
+    intent: Get a user's manager
+    question: Who is a given user's manager?
+  - id: listUserDirectReports
+    intent: List a user's direct reports
+    question: Who reports directly to a given manager?
+  - id: listUserMemberOf
+    intent: List a user's group memberships
+    question: Which groups and roles is a user a member of?
+  phrasing_ops: 8
   slug: microsoft-users-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Search for videos
   name: Microsoft Video Search API
+  phrasing_intents:
+  - id: videoSearch
+    intent: Search videos by keyword
+    question: How do I find videos about a given topic?
+  phrasing_ops: 1
   slug: microsoft-video-search-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Search the web for relevant results
   name: Microsoft Web Search API
+  phrasing_intents:
+  - id: webSearch
+    intent: Search the web for a query
+    question: How do I get web results for a search term?
+  phrasing_ops: 1
   slug: microsoft-web-search-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage work items and queries
   name: Microsoft Work Items API
+  phrasing_intents:
+  - id: createWorkItem
+    intent: Create a work item
+    question: How do I log a bug or task in Azure DevOps?
+  - id: getWorkItem
+    intent: Get a work item
+    question: How do I read one work item's details?
+  phrasing_ops: 2
   slug: microsoft-work-items-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: LinkedIn Marketing APIs
   name: Microsoft Marketing API
+  phrasing_intents:
+  - id: listAdAccounts
+    intent: List my LinkedIn ad accounts
+    question: Which LinkedIn ad accounts are available to me?
+  phrasing_ops: 1
   slug: microsoft-marketing-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage organization pages
   name: Microsoft Organizations API
+  phrasing_intents:
+  - id: listOrganizationAccess
+    intent: List organizations I administer
+    question: Which company pages do I have admin access to?
+  - id: getOrganization
+    intent: Get an organization's page details
+    question: What are the details of a company page?
+  phrasing_ops: 2
   slug: microsoft-organizations-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Create and manage posts
   name: Microsoft Posts API
+  phrasing_intents:
+  - id: createPost
+    intent: Create a post on LinkedIn
+    question: How do I post a status update on LinkedIn?
+  phrasing_ops: 1
   slug: microsoft-posts-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Access member profile information
   name: Microsoft Profile API
+  phrasing_intents:
+  - id: getCurrentMember
+    intent: Get my own LinkedIn profile
+    question: What does my own LinkedIn profile look like?
+  - id: getMemberById
+    intent: Get a member's profile by ID
+    question: How do I look up someone's profile from their person ID?
+  phrasing_ops: 2
   slug: microsoft-profile-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Manage application registrations
   name: Microsoft Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List application registrations
+    question: Which application registrations exist in my Entra tenant?
+  - id: createApplication
+    intent: Register a new application
+    question: How do I register a new application registration for my tenant?
+  - id: getApplication
+    intent: Get an application registration
+    question: What are the properties of a specific application registration?
+  - id: updateApplication
+    intent: Update an application registration
+    question: Can I rename an existing application registration?
+  - id: deleteApplication
+    intent: Delete an application registration
+    question: How do I delete an application registration?
+  - id: getApplication
+    intent: Get an application object
+    question: What does an application object look like with its relationships?
+  - id: updateApplication
+    intent: Update an application object
+    question: Can I update an application object's API permissions?
+  - id: deleteApplication
+    intent: Delete an application object
+    question: How do I delete an application object?
+  phrasing_ops: 8
   slug: microsoft-applications-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Access and manage Outlook calendar events
   name: Microsoft Calendar API
+  phrasing_intents:
+  - id: listEvents
+    intent: List my calendar events
+    question: What meetings are on my calendar this week?
+  - id: createEvent
+    intent: Create an event in my default calendar
+    question: How do I schedule a meeting in my default calendar?
+  - id: getEvent
+    intent: Get a calendar event
+    question: What are the details of one specific event?
+  - id: updateEvent
+    intent: Update a calendar event
+    question: Can I reschedule an existing meeting?
+  - id: deleteEvent
+    intent: Delete a calendar event
+    question: How do I remove an event from my calendar?
+  - id: listCalendarView
+    intent: List events in a date range
+    question: Which meetings fall between two dates?
+  - id: listEvents
+    intent: List events from the user's default calendar
+    question: What events are in my default calendar?
+  - id: createEvent
+    intent: Create a calendar event
+    question: How do I add an appointment to my calendar?
+  phrasing_ops: 8
   slug: microsoft-calendar-api
 - baseURL: https://graph.microsoft.com
   baseurl_source: declared
   description: Manage contacts
   name: Microsoft Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: How do I list all contacts in Dynamics 365?
+  - id: createContact
+    intent: Create a contact
+    question: How do I add a new contact with a name and email?
+  phrasing_ops: 2
   slug: microsoft-contacts-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Manage Microsoft Entra groups including Microsoft 365 groups and security groups
   name: Microsoft Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List groups in the organization
+    question: Which Microsoft 365 groups exist in our organization?
+  - id: createGroup
+    intent: Create a group
+    question: How do I create a new Microsoft 365 group?
+  - id: getGroup
+    intent: Get a group's properties
+    question: What are the display name and mail nickname of a group?
+  - id: updateGroup
+    intent: Update a group's properties
+    question: How do I change a group's display name or mail nickname?
+  - id: deleteGroup
+    intent: Delete a group
+    question: How do I delete a group?
+  - id: listGroupMembers
+    intent: List a group's members
+    question: Who are the members of a group?
+  - id: addGroupMember
+    intent: Add a member to a group
+    question: How do I add a user to a Microsoft 365 group?
+  - id: listGroupOwners
+    intent: List a group's owners
+    question: Who are the owners of a group?
+  phrasing_ops: 8
   slug: microsoft-groups-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Manage files and folders
   name: Microsoft Items API
+  phrasing_intents:
+  - id: listRootChildren
+    intent: List files and folders in the root
+    question: What files and folders are in my OneDrive root?
+  - id: getDriveItem
+    intent: Get a file or folder
+    question: How do I look up a file by its ID?
+  - id: updateDriveItem
+    intent: Rename or redescribe a file or folder
+    question: Can I rename a file in OneDrive?
+  - id: deleteDriveItem
+    intent: Delete a file or folder
+    question: How do I delete a file from my OneDrive?
+  - id: listChildren
+    intent: List the contents of a folder
+    question: What files are inside a particular folder?
+  - id: downloadFile
+    intent: Download a file's content
+    question: How do I download the contents of a file?
+  - id: uploadFile
+    intent: Upload or replace a file's content
+    question: How do I upload a file to OneDrive?
+  - id: searchDriveItems
+    intent: Search files and folders by text
+    question: How do I find files by name across my drive?
+  phrasing_ops: 13
   slug: microsoft-items-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Access and manage Outlook mail messages and folders
   name: Microsoft Mail API
+  phrasing_intents:
+  - id: listMessages
+    intent: List my signed-in user's messages
+    question: How do I list all the messages in my mailbox, including Deleted Items and Clutter?
+  - id: createMessage
+    intent: Create a draft message
+    question: How do I draft a new email without sending it?
+  - id: getMessage
+    intent: Get a message in my mailbox
+    question: How do I read one message from my signed-in user's mailbox?
+  - id: updateMessage
+    intent: Update a message in my mailbox
+    question: How do I mark a message in my signed-in user's mailbox as read?
+  - id: deleteMessage
+    intent: Delete a message from my mailbox
+    question: How do I delete a message from my signed-in user's mailbox?
+  - id: sendMail
+    intent: Send a drafted message
+    question: How do I send an email I drafted earlier?
+  - id: listMailFolders
+    intent: List my signed-in user's mail folders
+    question: What mail folders exist in my signed-in user's mailbox?
+  - id: listMessages
+    intent: List messages in my mailbox (legacy)
+    question: Is there an older endpoint that lists messages in my mailbox?
+  phrasing_ops: 13
   slug: microsoft-mail-api
 artifact_total: 256
 collections:
@@ -875,7 +1489,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/microsoft/capabilities/microsoft-capability-edges.yml
-  title: ''
+  title: Microsoft Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-capability-edges.yml
 - group: build
@@ -908,7 +1522,7 @@ common:
   type: OAuthScopes
   url: scopes/microsoft-scopes.yml
 - group: agent
-  title: ''
+  title: MCP Server for Enterprise
   type: MCPServer
   url: https://learn.microsoft.com/en-us/graph/mcp-server/overview
 - group: start
@@ -999,6 +1613,10 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/microsoft-managed-device-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: commercial
   href: https://artifacts.apis.io/microsoft/terms/microsoft-terms-of-service.yml
   title: ''
@@ -1025,411 +1643,411 @@ common:
   type: DataLicense
   url: data-license/microsoft-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/SkillOpt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/azure-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Dataverse-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/msagljs
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/cat-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/aspire-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/postgres-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agent365-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/amplifier-bundle-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/ai-agents-for-beginners
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agent-lightning
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agent-governance-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/flint-chart
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/apm
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agent-academy
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/intelligent-terminal
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agentrc
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Agents
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/nvx
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/TypeAgent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agent-framework-go
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/DebugMCP
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agent-host-protocol
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Sico
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/finnts
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agent-framework
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/XBOX-Godot-Sample
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/FastTrack
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/sre-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/ArgusAgent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Agent365-Samples
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agentic-agile-template
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/scope
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Agent365-devTools
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/upgrade-agent-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/sqlsimtools
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Agent365-python
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Employee-Self-Service-Agent-Developer-Kit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/frontiertour27-ILL335-building-deploying-ai-agents-with-microsoft-foundry
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/AgentHosting.Cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/neuro-formal-verification
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/voice-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/BC-ALAgents
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/entrabot
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/amplifier-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/aibast-agents-library
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Tandem
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Genesia
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/frontier-sre-agent-rvas
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/frontier-ghcp-rvas
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agent-host-protocol-contrib
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/frontiertour27-LTG291-turn-your-data-into-production-apps-with-rayfin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agent-experience
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/github-vteam-industry-demos
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/amplifier-acp-minecraft
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/frontier-tuning-ghcp-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/FixLab
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/generative-ai-for-beginners
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/graphrag
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/data-formulator
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/PyRIT
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/SynapseML
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/AI-Engineering-Coach
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/ResearchStudio
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/pg_durable
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/hve-core
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/waza
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/aspire-samples
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/work-iq
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/wassette
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/mscclpp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/conductor
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/quicksand
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/RAMPART
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/tui-test
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/BCQuality
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Huabu
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/simplechat
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/physical-ai-toolchain
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/llmwiki
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/edge-ai
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/benchmark-qed
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/onnxruntime
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/vscode-team-kit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/wiqd
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/DataFactory.MCP
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/DKI_LLM
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/DocAtlas-Harness
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/ShadowFrog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/hve-squad
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/apm-action
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/mcp-azure-security-guide
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Snapfeed
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/amplifier-smart-tools
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/agora-workbench
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/purview-dlm-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/junco
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/amplifier-app-paperclip
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/mobile-use
 created: '2024'
@@ -1539,7 +2157,7 @@ overview: 'Microsoft publishes 17 API contracts, indexed on the [APIs.io](https:
   The Microsoft catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Microsoft''s developer surface includes CLI, changelog, getting-started guide, documentation, authentication, support, engineering blog, and 156 more developer resources.'
+  Microsoft''s developer surface includes CLI, changelog, getting-started guide, documentation, authentication, support, engineering blog, and 157 more developer resources.'
 plans:
 - name: Microsoft Plans Pricing
   plan_count: 0
@@ -1560,7 +2178,7 @@ press:
 - date: ''
   title: Microsoft announces $5.5 billion spend and new ...
   url: https://news.microsoft.com/source/asia/2026/04/01/microsoft-announces-5-5-billion-spend-and-new-microsoft-elevate-programs-to-support-every-tertiary-student-educator-and-nonprofit-to-power-singapores-ai-future/
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Microsoft Rate Limits
@@ -1596,14 +2214,14 @@ scopes:
   summary_line: 42 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 71.9
+  composite: 72.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1613,9 +2231,9 @@ score:
       weight: 0.1
     base: 65.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.89
+    uncapped: 72.01
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
@@ -1629,7 +2247,7 @@ score:
     developer_ergonomics: 84.3
     discoverability: 73.2
     operational_transparency: 54.8
-  previous_composite: 71.8
+  previous_composite: 71.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1645,9 +2263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 2
@@ -676,12 +680,12 @@ collections:
   slug: open-postiz
 common:
 - group: commercial
-  title: ''
+  title: AGPL-3.0
   type: License
   url: https://github.com/gitroomhq/postiz-app/blob/main/LICENSE
 - group: other
   href: https://artifacts.apis.io/postiz/capabilities/postiz-capability-edges.yml
-  title: ''
+  title: Postiz Business Capability Map
   type: CapabilityMap
   url: capabilities/postiz-capability-edges.yml
 - group: agent
@@ -945,7 +949,7 @@ plans:
 - name: Postiz Price Estimates
   plan_count: 0
   slug: postiz-price-estimates
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Postiz Rate Limits
@@ -1020,8 +1024,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

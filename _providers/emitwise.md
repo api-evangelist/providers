@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-12-12'
+  score: 20.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -134,6 +138,10 @@ common:
   title: ''
   type: PCFCalculator
   url: https://emitwise.com/pcf-calculator/
+- group: other
+  title: ''
+  type: Solutions
+  url: https://emitwise.com/solutions/procurewise-supply-chain-emissions/
 - group: commercial
   title: ''
   type: Privacy
@@ -209,8 +217,8 @@ overview: 'Emitwise publishes 1 API contract, indexed on the [APIs.io](https://a
   The Emitwise catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Emitwise''s developer surface includes authentication, documentation, privacy policy, engineering blog, GitHub presence, and 14 more developer resources.'
-random_paper: 3
+  Emitwise''s developer surface includes authentication, documentation, privacy policy, engineering blog, GitHub presence, and 15 more developer resources.'
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -225,14 +233,14 @@ rules:
   slug: emitwise-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.7
+  composite: 34.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.21
+      contribution: 0.26
       facet: regulatory
       mean: 13.2
-      score: 14.6
+      score: 14.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -240,9 +248,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.22
+    base: 35.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.72
+    uncapped: 34.89
   coverage:
     artifact_dirs: 18
     catalog_earned: 52.3
@@ -250,11 +258,11 @@ score:
     catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 40.4
     contract_governance: 9.8
-    contract_quality: 64.6
+    contract_quality: 65.1
     developer_ergonomics: 17.4
     discoverability: 57.1
     operational_transparency: 4.8
@@ -266,7 +274,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 34.8
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
     contracts:
@@ -279,9 +287,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 14.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -183,7 +187,7 @@ arazzos:
 - description: Find a subscriber by name, confirm it, and update its name and description.
   name: Amazon Security Lake Rename Subscriber
   slug: amazon-security-lake-rename-subscriber-workflow
-artifact_total: 64
+artifact_total: 74
 collections:
 - collection_type: postman
   name: Amazon Security Lake API
@@ -343,37 +347,37 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-security-lake/overview
 - group: design
   href: https://artifacts.apis.io/amazon-security-lake/arazzo/amazon-security-lake-decommission-data-lake-workflow.yml
-  title: ''
+  title: Amazon Security Lake Decommission Data Lake
   type: Arazzo
   url: arazzo/amazon-security-lake-decommission-data-lake-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-security-lake/arazzo/amazon-security-lake-offboard-subscriber-workflow.yml
-  title: ''
+  title: Amazon Security Lake Offboard Subscriber
   type: Arazzo
   url: arazzo/amazon-security-lake-offboard-subscriber-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-security-lake/arazzo/amazon-security-lake-onboard-aws-log-source-workflow.yml
-  title: ''
+  title: Amazon Security Lake Onboard AWS Log Source
   type: Arazzo
   url: arazzo/amazon-security-lake-onboard-aws-log-source-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-security-lake/arazzo/amazon-security-lake-provision-data-lake-workflow.yml
-  title: ''
+  title: Amazon Security Lake Provision Data Lake
   type: Arazzo
   url: arazzo/amazon-security-lake-provision-data-lake-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-security-lake/arazzo/amazon-security-lake-provision-subscriber-workflow.yml
-  title: ''
+  title: Amazon Security Lake Provision Subscriber
   type: Arazzo
   url: arazzo/amazon-security-lake-provision-subscriber-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-security-lake/arazzo/amazon-security-lake-register-custom-source-workflow.yml
-  title: ''
+  title: Amazon Security Lake Register Custom Source
   type: Arazzo
   url: arazzo/amazon-security-lake-register-custom-source-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-security-lake/arazzo/amazon-security-lake-rename-subscriber-workflow.yml
-  title: ''
+  title: Amazon Security Lake Rename Subscriber
   type: Arazzo
   url: arazzo/amazon-security-lake-rename-subscriber-workflow.yml
 - group: start
@@ -493,6 +497,10 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-security-lake-subscriber-example.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-security-lake/terms/amazon-security-lake-terms-of-service.yml
   title: ''
@@ -551,6 +559,27 @@ finops:
   slug: amazon-security-lake-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-security-lake.png
+integrations:
+- description: Native connector for management event and data event logs from CloudTrail.
+  name: AWS CloudTrail
+- description: Ingest VPC network flow logs for network traffic analysis.
+  name: Amazon VPC Flow Logs
+- description: Collect DNS query logs for domain analysis and threat detection.
+  name: Amazon Route 53
+- description: Aggregate Security Hub findings into the security data lake.
+  name: AWS Security Hub
+- description: Ingest Kubernetes audit logs from Amazon EKS clusters.
+  name: Amazon EKS
+- description: All security data is stored in S3 buckets within your own AWS account.
+  name: Amazon S3
+- description: Control fine-grained subscriber access using AWS Lake Formation permissions.
+  name: AWS Lake Formation
+- description: SIEM subscriber integration for Splunk to query Security Lake data directly.
+  name: Splunk
+- description: Connect Microsoft Sentinel as a subscriber to consume OCSF-normalized data.
+  name: Microsoft Sentinel
+- description: Ingest CrowdStrike endpoint detection findings as a custom log source.
+  name: CrowdStrike
 json_schemas:
 - name: CreateSubscriberNotificationRequest
   property_count: 2
@@ -623,12 +652,12 @@ overview: 'Amazon Security Lake is listed with 5 APIs on the [APIs.io](https://a
   The Amazon Security Lake catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Security Lake''s developer surface includes signup flow, authentication, developer portal, getting-started guide, documentation, API reference, developer console, and 60 more developer resources.'
+  Amazon Security Lake''s developer surface includes signup flow, authentication, developer portal, getting-started guide, documentation, API reference, developer console, and 61 more developer resources.'
 plans:
 - name: Amazon Security Lake Plans Pricing
   plan_count: 4
   slug: amazon-security-lake-plans-pricing
-random_paper: 21
+random_paper: 37
 rate_limits:
 - limit_count: 5
   name: Amazon Security Lake Rate Limits
@@ -671,24 +700,24 @@ rules:
   slug: amazon-security-lake-spectral-rules
 score:
   band: exemplar
-  composite: 78.3
+  composite: 75.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
     base: 72.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.28
+    uncapped: 75.71
   coverage:
     artifact_dirs: 43
     catalog_earned: 84.0
@@ -696,7 +725,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: -2.6
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
@@ -704,7 +733,7 @@ score:
     developer_ergonomics: 70.9
     discoverability: 91.1
     operational_transparency: 35.7
-  previous_composite: 76.5
+  previous_composite: 78.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -719,13 +748,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/amazon-security-lake/amazon-security-lake-2026-06-20T171817.png
 security:
 - kind: authentication

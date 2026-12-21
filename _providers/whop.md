@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -9,6 +9,7 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -20,7 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: na
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -28,24 +29,28 @@ agent_readiness:
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.8
-  scored_at: '2026-12-12'
+  score: 55.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -286,11 +291,14 @@ apis:
     question: How do I stop a webhook from firing?
   phrasing_ops: 5
   slug: whop-webhooks-api
-artifact_total: 33
+artifact_total: 51
 asyncapis:
 - description: AsyncAPI 2.6 description of Whop's **realtime WebSocket** surface, used by Whop apps for bidirectional realtime messaging (custom app messages plus chat / feed updates) between connected clients and W
   name: Whop Realtime WebSocket
   slug: whop-asyncapi
+- description: ''
+  name: Whop Webhooks
+  slug: whop-webhooks
 collections:
 - collection_type: open
   name: Whop REST API (v1) Checkout Configurations API
@@ -326,13 +334,165 @@ collections:
   name: Whop REST API (v1)
   slug: open-whop
 common:
+- group: design
+  href: https://artifacts.apis.io/whop/rules/whop-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/whop-rules.yml
+- group: design
+  href: https://artifacts.apis.io/whop/rules/whop-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/whop-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/whop/json-ld/whop-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/whop-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/whop/vocabulary/whop-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/whop-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/whop/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/whop/asyncapi/whop-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/whop-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/whop/data-model/whop-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/whop-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/whop/cli/whop-cli.yml
+  title: ''
+  type: CLI
+  url: cli/whop-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/whop/changelog/whop-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/whop-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/whop/conventions/whop-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/whop-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/whop/conventions/whop-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/whop-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/whop/sandbox/whop-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/whop-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/whop/lifecycle/whop-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/whop-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/whop/errors/whop-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/whop-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/whop/conformance/whop-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/whop-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/whop/overlays/whop-checkout-configurations-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/whop-checkout-configurations-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/whop/llms/whop-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/whop-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/whop/mcp/whop-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/whop-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/whop/well-known/whop-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/whop-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/whop/hosts/whop-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/whop-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/whop/integrations/whop-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/whop-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/whop/vendors/whop-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/whop-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/whop/packages/whop-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/whop-packages.yml
+- group: build
+  href: https://artifacts.apis.io/whop/packages/whop-packages.yml
+  title: ''
+  type: Packages
+  url: packages/whop-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://whop.com/tos/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.whop.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: http://whop.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://whop.com/network/pricing/
+- group: start
+  title: ''
+  type: Login
+  url: https://whop.com/login/?next=%2F&newUserNext=%2Fstart%3Fnew_user%3D1%26entry%3Dhome
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://whop.com/releases/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.whop.com/developer/websites/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.whop.com/api-reference/overview
 - group: company
   title: ''
   type: BlogRSS
   url: https://whop.com/blog/rss/
 - group: other
   href: https://artifacts.apis.io/whop/capabilities/whop-capability-edges.yml
-  title: ''
+  title: Whop Business Capability Map
   type: CapabilityMap
   url: capabilities/whop-capability-edges.yml
 - group: agent
@@ -362,6 +522,10 @@ common:
   title: ''
   type: Website
   url: https://whop.com
+- group: other
+  title: ''
+  type: Checkout
+  url: https://apis.io/tags/checkout/
 - group: docs
   title: ''
   type: Documentation
@@ -386,15 +550,15 @@ common:
   type: Blog
   url: https://whop.com/blog/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/whopio/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/whopio/whop-payments-network-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/whopio/plugins
 created: '2026-07-05'
@@ -412,6 +576,45 @@ graphqls:
   name: Whop GraphQL API
   slug: whop-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/whop.png
+json_schemas:
+- name: CheckoutConfiguration
+  property_count: 5
+  slug: whop-checkout-configuration
+- name: Company
+  property_count: 5
+  slug: whop-company
+- name: Membership
+  property_count: 19
+  slug: whop-membership
+- name: PageInfo
+  property_count: 4
+  slug: whop-page-info
+- name: Payment
+  property_count: 20
+  slug: whop-payment
+- name: Plan
+  property_count: 10
+  slug: whop-plan
+- name: Product
+  property_count: 10
+  slug: whop-product
+- name: PromoCode
+  property_count: 6
+  slug: whop-promo-code
+- name: Transfer
+  property_count: 6
+  slug: whop-transfer
+- name: User
+  property_count: 6
+  slug: whop-user
+- name: Webhook
+  property_count: 5
+  slug: whop-webhook
+jsonld:
+- class_count: 12
+  name: Whop Context
+  property_count: 63
+  slug: whop-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.whop.com over HTTP.
@@ -424,15 +627,15 @@ network: true
 overview: 'Whop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Realtime WebSocket API, Checkout Configurations API, Companies API, and 9 more. Tagged areas include Membership, Payments, Checkout, Creator Economy, and Marketplace.
 
 
-  The Whop catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Whop catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Whop''s developer surface includes authentication, documentation, engineering blog, and 13 more developer resources.'
+  Whop''s developer surface includes CLI, changelog, sandbox, pricing, getting-started guide, API reference, authentication, and 42 more developer resources.'
 plans:
 - name: Whop Plans Pricing
   plan_count: 3
   slug: whop-plans-pricing
-random_paper: 26
+random_paper: 6
 rate_limits:
 - limit_count: 4
   name: Whop Rate Limits
@@ -450,16 +653,28 @@ rules:
     info: 1
     warn: 7
   slug: whop-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Whop API Rules
+  rule_count: 68
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 7
+  slug: whop-rules
 score:
-  band: thin
-  composite: 26.2
+  band: developing
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.11
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 5.4
+      score: 18.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -467,42 +682,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.05
+    base: 46.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.23
+    uncapped: 45.43
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 47.5
+    artifact_dirs: 41
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 19.2
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 38.2
-    developer_ergonomics: 37.7
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 31.6
+    developer_ergonomics: 68.0
     discoverability: 75.0
-    operational_transparency: 11.9
-  previous_composite: 25.1
+    operational_transparency: 47.6
+  previous_composite: 26.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -516,6 +733,16 @@ security:
   name: Whop Domain Security
   slug: whop-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: whop-company-management
+  slug: whop-company-management
+- name: whop-create-and-retrieve-payment
+  slug: whop-create-and-retrieve-payment
+- name: whop-transfer-create-and-view
+  slug: whop-transfer-create-and-view
+- name: whop-webhook-management
+  slug: whop-webhook-management
 slug: whop
 tags:
 - Membership

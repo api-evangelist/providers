@@ -14,7 +14,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-12-12'
+  score: 26.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: REST + JSON API for GroupMe groups, memberships, messages, chats, likes, blocks, users, and bots, plus a Bayeux push service and bot webhook callbacks.
@@ -54,7 +58,7 @@ apis:
   description: GroupMe API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-09); not the provider's own document.
   name: GroupMe API
   slug: groupme-api
-artifact_total: 14
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Groupme Push Webhooks
@@ -63,6 +67,21 @@ asyncapis:
   name: Groupme Webhooks
   slug: groupme-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/groupme/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/groupme/packages/groupme-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/groupme-packages.yml
+- group: build
+  href: https://artifacts.apis.io/groupme/packages/groupme-packages.yml
+  title: ''
+  type: Packages
+  url: packages/groupme-packages.yml
 - group: design
   href: https://artifacts.apis.io/groupme/rules/groupme-rules.yml
   title: ''
@@ -210,7 +229,7 @@ coverage:
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-07-17'
-description: GroupMe is a group messaging application, owned by Microsoft, that lets people chat in named groups and direct conversations across iOS, Android, and the web, including over SMS. For developers, GroupMe publishes the GroupMe API v3 — a REST + JSON API at https://api.groupme.com/v3 authenticated with a per-user access token in the X-Access-Token header. The API covers groups and former groups, memberships and nicknames, group and direct messages with attachments, likes, blocks, user profiles, and bots. A Bayeux/Faye push service delivers realtime message and typing events, and bots receive HTTP webhook callbacks for every group message. GroupMe was surfaced as a portfolio company of Thrive Capital and enriched here from its public developer documentation.
+description: GroupMe is a group messaging application owned by Microsoft that enables users to create and join named group chats, as well as send direct messages across iOS, Android, and web platforms, including SMS integration. The service provides a public RESTful API (GroupMe API v3) at https://api.groupme.com/v3, which uses per‑user access tokens supplied via the X‑Access‑Token header for authentication. The API supports operations for managing groups, memberships, nicknames, sending and receiving messages with attachments, handling likes, blocks, and user profiles, and creating bots that can interact via webhook callbacks. Real‑time events such as new messages and typing indicators are delivered through a Bayeux/Faye push service. GroupMe originated as a portfolio company of Thrive Capital and is now part of Microsoft’s suite of communication tools.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/groupme.png
 json_schemas:
 - name: GetGroupsIdResponse
@@ -247,8 +266,8 @@ overview: 'GroupMe is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The GroupMe catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  GroupMe''s developer surface includes support, engineering blog, documentation, API reference, getting-started guide, signup flow, authentication, and 23 more developer resources.'
-random_paper: 11
+  GroupMe''s developer surface includes support, engineering blog, documentation, API reference, getting-started guide, signup flow, authentication, and 26 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -264,34 +283,34 @@ rules:
   slug: groupme-rules
 score:
   band: thin
-  composite: 37.0
+  composite: 39.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
-    base: 36.48
+    base: 38.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.0
+    uncapped: 39.09
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 2.1
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 55.8
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 32.9
+  previous_composite: 37.0
   provenance:
     conformance: derived
     contracts:
@@ -300,14 +319,15 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -323,6 +343,16 @@ security:
   name: GroupMe Domain Security
   slug: groupme-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: groupme-create-and-use-bot
+  slug: groupme-create-and-use-bot
+- name: groupme-get-and-update-user
+  slug: groupme-get-and-update-user
+- name: groupme-manage-blocks
+  slug: groupme-manage-blocks
+- name: groupme-send-group-message
+  slug: groupme-send-group-message
 slug: groupme
 tags:
 - Company

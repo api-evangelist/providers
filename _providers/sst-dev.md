@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The SST framework is an open source CLI and component library distributed via npm (`sst`) and as a Go-based CLI. Developers describe their full-stack application in a single `sst.config.ts` file using
@@ -75,23 +79,23 @@ common:
   type: GitHubOrganization
   url: https://github.com/sst
 - group: build
-  title: ''
+  title: SST Framework
   type: GitHubRepo
   url: https://github.com/sst/sst
 - group: build
-  title: ''
+  title: SST Console
   type: GitHubRepo
   url: https://github.com/sst/console
 - group: build
-  title: ''
+  title: OpenAuth
   type: GitHubRepo
   url: https://github.com/sst/openauth
 - group: build
-  title: ''
+  title: OpenCode
   type: GitHubRepo
   url: https://github.com/sst/opencode
 - group: build
-  title: ''
+  title: OpenControl
   type: GitHubRepo
   url: https://github.com/sst/opencontrol
 - group: company
@@ -111,7 +115,7 @@ common:
   type: YouTube
   url: https://www.youtube.com/c/sst-dev
 - group: learn
-  title: ''
+  title: Guide
   type: Tutorial
   url: https://guide.sst.dev
 - group: build
@@ -119,7 +123,7 @@ common:
   type: Examples
   url: https://sst.dev/docs/examples
 - group: build
-  title: ''
+  title: npm package
   type: NPM
   url: https://www.npmjs.com/package/sst
 - group: other
@@ -127,7 +131,7 @@ common:
   type: HomebrewTap
   url: https://github.com/sst/homebrew-tap
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/sst/sst/blob/dev/LICENSE
 - group: commercial
@@ -171,17 +175,17 @@ overview: 'SST is listed with 2 APIs on the [APIs.io](https://apis.io/) network.
 
 
   SST''s developer surface includes documentation, engineering blog, YouTube channel, tutorials, code examples, and 16 more developer resources.'
-random_paper: 10
+random_paper: 30
 score:
   band: emerging
-  composite: 21.7
+  composite: 21.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.1
       weight: 0.15
     - against: base
       contribution: -2.67
@@ -190,7 +194,7 @@ score:
       weight: 0.1
     base: 26.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.72
+    uncapped: 21.89
   coverage:
     artifact_dirs: 8
     catalog_earned: 32.0
@@ -209,16 +213,16 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 21.5
+  previous_composite: 21.7
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

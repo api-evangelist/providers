@@ -32,23 +32,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.0
-  scored_at: '2026-12-12'
+  score: 57.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 6
   slug: vercel-agentic-access
   summary_line: 6 operations · 4 acting
-api_count: 2
+api_count: 3
 apis:
 - description: Vercel is a developer cloud to build and deploy web applications.
   name: Vercel
@@ -101,8 +105,13 @@ apis:
     question: Which AI models can I call through the Vercel AI Gateway?
   phrasing_ops: 1
   slug: vercel-models-api
+- baseURL: https://api.vercel.com
+  baseurl_source: declared
+  description: The perimeters API from Vercel, for perimeters.
+  name: Vercel Perimeters API
+  slug: vercel-perimeters-api
 - baseURL: https://ai-gateway.vercel.sh
-  baseurl_source: spec
+  baseurl_source: declared
   description: Chat completions (OpenAI-compatible)
   name: Vercel Chat Completions API
   phrasing_intents:
@@ -145,11 +154,14 @@ arazzos:
 - description: Fetch an existing chat to confirm it exists, then continue it with a refinement.
   name: Vercel v0 Resume And Refine Chat
   slug: vercel-resume-and-refine-chat-workflow
-artifact_total: 64
+artifact_total: 76
 asyncapis:
 - description: AsyncAPI definition for Vercel's webhook surface. Vercel webhooks are HTTP POST deliveries from Vercel to a subscriber-configured endpoint URL registered either as an Account Webhook (Team Settings ->
   name: Vercel Webhooks
   slug: vercel-webhooks-asyncapi
+- description: ''
+  name: Vercel Webhooks
+  slug: vercel-webhooks
 collections:
 - collection_type: postman
   name: Vercel AI Gateway Chat API
@@ -182,9 +194,122 @@ collections:
   name: Vercel v0 Platform API
   slug: open-vercel-v0-platform
 common:
+- group: build
+  href: https://artifacts.apis.io/vercel/cli/vercel-cli.yml
+  title: ''
+  type: CLI
+  url: cli/vercel-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/vercel/rate-limits/vercel-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/vercel-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/vercel/rules/vercel-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vercel-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vercel/rules/vercel-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vercel-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vercel/rules/vercel-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vercel-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vercel/json-ld/vercel-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/vercel-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/vercel/vocabulary/vercel-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/vercel-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/vercel/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/vercel/asyncapi/vercel-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/vercel-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/vercel/asyncapi/vercel-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/vercel-webhooks-asyncapi.yml
+- group: docs
+  href: https://artifacts.apis.io/vercel/asyncapi/vercel-webhooks-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/vercel-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/vercel/data-model/vercel-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/vercel-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/vercel/changelog/vercel-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/vercel-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://security.vercel.com/
+- group: design
+  href: https://artifacts.apis.io/vercel/errors/vercel-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/vercel-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/vercel/conformance/vercel-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/vercel-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/vercel/overlays/vercel-chat-completions-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/vercel-chat-completions-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/vercel/llms/vercel-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/vercel-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/vercel/well-known/vercel-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/vercel-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/vercel/hosts/vercel-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vercel-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/vercel/integrations/vercel-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/vercel-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/vercel/vendors/vercel-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vercel-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://vercel.com/docs/getting-started-with-vercel.md?from=llms-txt
 - group: other
   href: https://artifacts.apis.io/vercel/capabilities/vercel-capability-edges.yml
-  title: ''
+  title: Vercel Business Capability Map
   type: CapabilityMap
   url: capabilities/vercel-capability-edges.yml
 - group: commercial
@@ -237,169 +362,173 @@ common:
   url: authentication/vercel-authentication.yml
 - group: design
   href: https://artifacts.apis.io/vercel/arazzo/vercel-chat-completion-with-fallback-workflow.yml
-  title: ''
+  title: Vercel AI Gateway Chat Completion With Provider Fallback
   type: Arazzo
   url: arazzo/vercel-chat-completion-with-fallback-workflow.yml
 - group: design
   href: https://artifacts.apis.io/vercel/arazzo/vercel-cost-routed-conversation-workflow.yml
-  title: ''
+  title: Vercel AI Gateway Cost-Routed Two-Turn Conversation
   type: Arazzo
   url: arazzo/vercel-cost-routed-conversation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/vercel/arazzo/vercel-discover-model-then-complete-workflow.yml
-  title: ''
+  title: Vercel AI Gateway Discover Model Then Complete
   type: Arazzo
   url: arazzo/vercel-discover-model-then-complete-workflow.yml
 - group: design
   href: https://artifacts.apis.io/vercel/arazzo/vercel-discover-model-then-embed-workflow.yml
-  title: ''
+  title: Vercel AI Gateway Discover Model Then Embed
   type: Arazzo
   url: arazzo/vercel-discover-model-then-embed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/vercel/arazzo/vercel-embed-then-summarize-workflow.yml
-  title: ''
+  title: Vercel AI Gateway Embed Then Summarize
   type: Arazzo
   url: arazzo/vercel-embed-then-summarize-workflow.yml
 - group: design
   href: https://artifacts.apis.io/vercel/arazzo/vercel-generate-app-then-explain-code-workflow.yml
-  title: ''
+  title: Vercel Generate App Then Explain Code
   type: Arazzo
   url: arazzo/vercel-generate-app-then-explain-code-workflow.yml
 - group: design
   href: https://artifacts.apis.io/vercel/arazzo/vercel-generate-app-then-poll-workflow.yml
-  title: ''
+  title: Vercel v0 Generate App Then Poll For Files
   type: Arazzo
   url: arazzo/vercel-generate-app-then-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/vercel/arazzo/vercel-generate-then-refine-app-workflow.yml
-  title: ''
+  title: Vercel v0 Generate Then Refine App
   type: Arazzo
   url: arazzo/vercel-generate-then-refine-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/vercel/arazzo/vercel-iterative-app-build-workflow.yml
-  title: ''
+  title: Vercel v0 Iterative App Build
   type: Arazzo
   url: arazzo/vercel-iterative-app-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/vercel/arazzo/vercel-prompt-with-gateway-then-build-app-workflow.yml
-  title: ''
+  title: Vercel Draft Spec With Gateway Then Build App
   type: Arazzo
   url: arazzo/vercel-prompt-with-gateway-then-build-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/vercel/arazzo/vercel-resume-and-refine-chat-workflow.yml
-  title: ''
+  title: Vercel v0 Resume And Refine Chat
   type: Arazzo
   url: arazzo/vercel-resume-and-refine-chat-workflow.yml
 - group: company
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/vercel
+- group: build
+  title: Vercel Marketplace
+  type: Integrations
+  url: https://vercel.com/marketplace
 - group: docs
-  title: ''
+  title: Guides
   type: Guide
   url: https://vercel.com/guides
 - group: company
-  title: ''
+  title: Blog - Vercel
   type: Blog
   url: https://vercel.com/blog
 - group: operate
-  title: ''
+  title: Press - Vercel
   type: PressReleases
   url: https://vercel.com/press
 - group: operate
-  title: ''
+  title: Changelog - Vercel
   type: ChangeLog
   url: https://vercel.com/changelog
 - group: docs
-  title: ''
+  title: Vercel Documentation
   type: Documentation
   url: https://vercel.com/docs
 - group: operate
-  title: ''
+  title: Using the REST API - Vercel API Docs
   type: RateLimits
   url: https://vercel.com/docs/rest-api/reference#rate-limits
 - group: design
-  title: ''
+  title: Using the REST API - Vercel API Docs
   type: Versioning
   url: https://vercel.com/docs/rest-api/reference#versioning
 - group: design
-  title: ''
+  title: Using the REST API - Vercel API Docs
   type: Pagination
   url: https://vercel.com/docs/rest-api/reference#pagination
 - group: operate
-  title: ''
+  title: Help
   type: Support
   url: https://vercel.com/help
 - group: commercial
-  title: ''
+  title: Find a plan to power your projects.
   type: Pricing
   url: https://vercel.com/pricing
 - group: other
-  title: ''
+  title: Find your Template
   type: Templates
   url: https://vercel.com/templates
 - group: start
-  title: ''
+  title: Login  Vercel
   type: Login
   url: https://vercel.com/login
 - group: start
-  title: ''
+  title: Sign Up  Vercel
   type: Signup
   url: https://vercel.com/signup
 - group: build
-  title: ''
+  title: Vercel GitHub Repository
   type: GitHubOrganization
   url: https://github.com/vercel/vercel
 - group: operate
-  title: ''
+  title: Vercel Community Forum
   type: Forums
   url: https://community.vercel.com/
 - group: operate
-  title: ''
+  title: Vercel Status
   type: StatusPage
   url: https://www.vercel-status.com
 - group: commercial
-  title: ''
+  title: Vercel Terms of Service
   type: TermsOfService
   url: https://vercel.com/legal/terms
 - group: commercial
-  title: ''
+  title: Vercel Privacy Policy
   type: PrivacyPolicy
   url: https://vercel.com/legal/privacy-policy
 - group: auth
-  title: ''
+  title: Vercel Trust Center
   type: Security
   url: https://security.vercel.com
 - group: build
-  title: ''
+  title: Vercel CLI
   type: CLI
   url: https://vercel.com/docs/cli
 - group: build
-  title: ''
+  title: Vercel AI SDK
   type: SDKs
   url: https://vercel.com/docs/ai-sdk
 - group: auth
-  title: ''
+  title: Vercel Firewall
   type: Security
   url: https://vercel.com/docs/vercel-firewall
 - group: docs
-  title: ''
+  title: Vercel Firewall API
   type: Documentation
   url: https://vercel.com/docs/vercel-firewall/firewall-api
 - group: docs
-  title: ''
+  title: Vercel REST API OpenAPI Specification
   type: OpenAPI
   url: https://openapi.vercel.sh/
 - group: auth
-  title: ''
+  title: Vercel Security
   type: Security
   url: https://vercel.com/security
 - group: docs
-  title: ''
+  title: Vercel REST API Reference
   type: APIReference
   url: https://vercel.com/docs/rest-api/reference
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/vercel/next-devtools-mcp
 - group: commercial
@@ -423,67 +552,67 @@ common:
   type: AIPreferences
   url: ai-preferences/vercel-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/marketplace-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/eve
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/workflow
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/vercel-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/vercel-deploy-claude-code-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/turborepo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/ai
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/streamdown
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/ai-elements
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/chat
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/board
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/next-evals-oss
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/slack-tools
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vercel/academy-starters
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.vercel.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://vercel.com/.well-known/agent-skills/index.json
 created: '2025-02-08'
@@ -525,9 +654,36 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/vercel.png
 json_schemas:
+- name: ChatCompletionRequest
+  property_count: 9
+  slug: vercel-chat-completion-request
+- name: ChatCompletionResponse
+  property_count: 6
+  slug: vercel-chat-completion-response
 - name: Vercel AI Gateway Chat Completion Request
   property_count: 7
   slug: vercel-chat-completion
+- name: ChatResponse
+  property_count: 7
+  slug: vercel-chat-response
+- name: ContinueChatRequest
+  property_count: 1
+  slug: vercel-continue-chat-request
+- name: CreateChatRequest
+  property_count: 3
+  slug: vercel-create-chat-request
+- name: EmbeddingRequest
+  property_count: 3
+  slug: vercel-embedding-request
+- name: EmbeddingResponse
+  property_count: 4
+  slug: vercel-embedding-response
+- name: ModelsResponse
+  property_count: 2
+  slug: vercel-models-response
+- name: Perimeter
+  property_count: 0
+  slug: vercel-perimeter
 json_structures:
 - name: Vercel Chat Completion Structure
   property_count: 0
@@ -549,13 +705,13 @@ modified: '2026-05-30'
 name: Vercel
 nav: Providers
 network: true
-overview: 'Vercel publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Webhooks, Chats API, Embeddings API, and 3 more. Tagged areas include AI Gateway, Gateways, Observability, Webhook, and Serverless.
+overview: 'Vercel publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Webhooks, Chats API, Embeddings API, and 4 more. Tagged areas include AI Gateway, Gateways, Observability, Webhook, and Serverless.
 
 
-  The Vercel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Vercel catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Vercel''s developer surface includes authentication, engineering blog, changelog, documentation, support, pricing, signup flow, and 63 more developer resources.'
+  Vercel''s developer surface includes CLI, changelog, getting-started guide, authentication, engineering blog, documentation, support, and 87 more developer resources.'
 plans:
 - name: Vercel Plans Pricing
   plan_count: 3
@@ -563,7 +719,7 @@ plans:
 - name: Vercel Price Estimates
   plan_count: 0
   slug: vercel-price-estimates
-random_paper: 25
+random_paper: 1
 rate_limits:
 - limit_count: 6
   name: Vercel Rate Limits
@@ -605,15 +761,15 @@ rules:
     warn: 6
   slug: vercel-rules
 score:
-  band: strong
-  composite: 65.3
+  band: exemplar
+  composite: 70.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -621,47 +777,49 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.97
+    base: 68.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.29
+    uncapped: 70.88
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 62.5
+    artifact_dirs: 50
+    catalog_earned: 79.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 52.5
+    catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 5.6
   facets:
-    access_clarity: 87.2
-    contract_governance: 13.6
-    contract_quality: 66.1
-    developer_ergonomics: 70.2
-    discoverability: 68.3
-    operational_transparency: 50.0
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 71.0
+    developer_ergonomics: 65.7
+    discoverability: 73.3
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.9
+  previous_composite: 65.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 5
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -683,6 +841,10 @@ security:
   name: Vercel Trust Center
   slug: vercel-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+skill_count: 1
+skills:
+- name: vercel-chat-session
+  slug: vercel-chat-session
 slug: vercel
 tags:
 - AI Gateway

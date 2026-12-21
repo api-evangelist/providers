@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-12-12'
+  score: 42.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -58,21 +62,86 @@ apis:
   baseurl_source: declared
   description: The billing API from prro-cloud — 2 operation(s) for billing.
   name: prro-cloud Billing API
+  phrasing_intents:
+  - id: billingUsage
+    intent: Check prepaid balance and billing usage
+    question: How much of my prepaid balance is left?
+  - id: listInvoices
+    intent: List my client invoices
+    question: Where can I see the invoices for my billing periods?
+  phrasing_ops: 2
   slug: prro-cloud-billing-api
 - baseURL: https://prro.cloud/api
   baseurl_source: declared
   description: The fiscal API from prro-cloud — 11 operation(s) for fiscal.
   name: prro-cloud Fiscal API
+  phrasing_intents:
+  - id: createReceipt
+    intent: Register a fiscal receipt
+    question: How do I register a sale receipt and send it to the tax authority?
+  - id: getTask
+    intent: Check a fiscal task
+    question: Has my fiscal check been accepted by the tax authority?
+  - id: listCashRegistersForToken
+    intent: List cash registers
+    question: Which cash registers can my token access?
+  - id: getCashRegisterState
+    intent: Get a cash register's state
+    question: Is my cash register online and ready?
+  - id: openShift
+    intent: Open a cash register shift
+    question: How do I start a new shift on a cash register?
+  - id: closeShift
+    intent: Close the current shift
+    question: How do I close the current shift and generate a Z-report?
+  - id: closeOfflineSession
+    intent: Send and close an offline session
+    question: How do I send an offline session's receipts to the tax authority right away?
+  - id: retryOfflineSubmission
+    intent: Retry sending an offline session
+    question: My offline session was rejected; how do I try sending it again?
+  phrasing_ops: 11
   slug: prro-cloud-fiscal-api
 - baseURL: https://prro.cloud/api
   baseurl_source: declared
   description: The system API from prro-cloud — 3 operation(s) for system.
   name: prro-cloud System API
+  phrasing_intents:
+  - id: getVersion
+    intent: Get the service build version
+    question: Which build version of the fiscalization service is running?
+  - id: whoami
+    intent: Check which client and permissions a token has
+    question: Which client account does my machine token belong to?
+  - id: systemDPSStatus
+    intent: Check the fiscal service's mode
+    question: Is the fiscal service online or offline right now?
+  phrasing_ops: 3
   slug: prro-cloud-system-api
 - baseURL: https://prro.cloud/api
   baseurl_source: declared
   description: The webhooks API from prro-cloud — 4 operation(s) for webhooks.
   name: prro-cloud Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List my webhooks
+    question: Which webhooks have I registered for event delivery?
+  - id: createWebhook
+    intent: Register a webhook for events
+    question: How do I get event notifications sent to my server?
+  - id: updateWebhook
+    intent: Change a webhook's URL, events or status
+    question: Can I point an existing webhook at a new URL?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop event notifications going to a webhook?
+  - id: listWebhookDeliveries
+    intent: List a webhook's delivery history
+    question: Did my webhook receive a particular event?
+  - id: replayWebhookDelivery
+    intent: Retry a failed webhook delivery
+    question: My webhook failed to receive an event, can I retry it?
+  phrasing_ops: 6
   slug: prro-cloud-webhooks-api
 artifact_total: 21
 asyncapis:
@@ -82,7 +151,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/prro-cloud/capabilities/prro-cloud-capability-edges.yml
-  title: ''
+  title: prro-cloud Business Capability Map
   type: CapabilityMap
   url: capabilities/prro-cloud-capability-edges.yml
 - group: agent
@@ -274,7 +343,7 @@ plans:
 - name: prro-cloud Plans Pricing
   plan_count: 0
   slug: prro-cloud-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: prro-cloud Rate Limits
@@ -294,14 +363,14 @@ rules:
   slug: prro-cloud-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.91
+      contribution: -0.55
       facet: regulatory
       mean: 19.5
-      score: 13.4
+      score: 15.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -311,15 +380,15 @@ score:
       weight: 0.1
     base: 46.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.7
+    uncapped: 45.06
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.4
   facets:
     access_clarity: 12.8
     contract_governance: 22.0
@@ -341,7 +410,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.4
+  previous_composite: 44.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +426,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 13.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

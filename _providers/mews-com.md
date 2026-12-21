@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 54.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 150
   human_in_the_loop: 1
@@ -1632,7 +1636,7 @@ common:
   url: https://www.mews.com/
 - group: other
   href: https://artifacts.apis.io/mews-com/capabilities/mews-com-capability-edges.yml
-  title: ''
+  title: Mews Business Capability Map
   type: CapabilityMap
   url: capabilities/mews-com-capability-edges.yml
 - group: agent
@@ -1656,102 +1660,102 @@ common:
   url: https://www.postman.com/kinlaneapi/mews/overview
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-add-companion-to-reservation-workflow.yml
-  title: ''
+  title: Mews Add Companion to Reservation
   type: Arazzo
   url: arazzo/mews-com-add-companion-to-reservation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-add-customer-add-reservation-workflow.yml
-  title: ''
+  title: Mews Add Customer and Add Reservation
   type: Arazzo
   url: arazzo/mews-com-add-customer-add-reservation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-add-product-to-reservation-workflow.yml
-  title: ''
+  title: Mews Add Product to Reservation
   type: Arazzo
   url: arazzo/mews-com-add-product-to-reservation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-attach-identity-document-workflow.yml
-  title: ''
+  title: Mews Attach Identity Document
   type: Arazzo
   url: arazzo/mews-com-attach-identity-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-cancel-reservation-workflow.yml
-  title: ''
+  title: Mews Cancel Reservation
   type: Arazzo
   url: arazzo/mews-com-cancel-reservation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-capture-credit-card-payment-workflow.yml
-  title: ''
+  title: Mews Capture Credit Card Payment
   type: Arazzo
   url: arazzo/mews-com-capture-credit-card-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-check-in-reservation-workflow.yml
-  title: ''
+  title: Mews Check In Reservation
   type: Arazzo
   url: arazzo/mews-com-check-in-reservation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-check-out-reservation-workflow.yml
-  title: ''
+  title: Mews Check Out Reservation
   type: Arazzo
   url: arazzo/mews-com-check-out-reservation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-extend-reservation-stay-workflow.yml
-  title: ''
+  title: Mews Extend Reservation Stay
   type: Arazzo
   url: arazzo/mews-com-extend-reservation-stay-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-find-or-create-customer-workflow.yml
-  title: ''
+  title: Mews Find or Create Customer
   type: Arazzo
   url: arazzo/mews-com-find-or-create-customer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-post-room-service-order-workflow.yml
-  title: ''
+  title: Mews Post Room Service Order
   type: Arazzo
   url: arazzo/mews-com-post-room-service-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-price-then-book-reservation-workflow.yml
-  title: ''
+  title: Mews Price then Book Reservation
   type: Arazzo
   url: arazzo/mews-com-price-then-book-reservation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-quote-rate-pricing-workflow.yml
-  title: ''
+  title: Mews Quote Rate Pricing
   type: Arazzo
   url: arazzo/mews-com-quote-rate-pricing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-reassign-reservation-guest-workflow.yml
-  title: ''
+  title: Mews Reassign Reservation Guest
   type: Arazzo
   url: arazzo/mews-com-reassign-reservation-guest-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-record-external-payment-workflow.yml
-  title: ''
+  title: Mews Record External Payment
   type: Arazzo
   url: arazzo/mews-com-record-external-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-refund-payment-workflow.yml
-  title: ''
+  title: Mews Refund Payment
   type: Arazzo
   url: arazzo/mews-com-refund-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-reservation-accounting-summary-workflow.yml
-  title: ''
+  title: Mews Reservation Accounting Summary
   type: Arazzo
   url: arazzo/mews-com-reservation-accounting-summary-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-service-availability-to-reservation-workflow.yml
-  title: ''
+  title: Mews Service Availability to Reservation
   type: Arazzo
   url: arazzo/mews-com-service-availability-to-reservation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-update-customer-details-workflow.yml
-  title: ''
+  title: Mews Update Customer Details
   type: Arazzo
   url: arazzo/mews-com-update-customer-details-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mews-com/arazzo/mews-com-update-rate-pricing-workflow.yml
-  title: ''
+  title: Mews Update Rate Pricing
   type: Arazzo
   url: arazzo/mews-com-update-rate-pricing-workflow.yml
 - group: start
@@ -1759,15 +1763,15 @@ common:
   type: Portal
   url: https://www.mews.com/
 - group: docs
-  title: ''
+  title: Mews Open API Docs
   type: Documentation
   url: https://docs.mews.com/
 - group: docs
-  title: ''
+  title: Mews Open API Product Page
   type: Documentation
   url: https://www.mews.com/en/products/api
 - group: docs
-  title: ''
+  title: Getting Started — Connector API
   type: Documentation
   url: https://docs.mews.com/connector-api/getting-started
 - group: build
@@ -1775,23 +1779,23 @@ common:
   type: GitHubOrganization
   url: https://github.com/MewsSystems
 - group: docs
-  title: ''
+  title: Mews Open API Docs (source)
   type: Documentation
   url: https://github.com/MewsSystems/open-api-docs
 - group: other
-  title: ''
+  title: Mews Marketplace
   type: Marketplace
   url: https://www.mews.com/en/marketplace
 - group: start
-  title: ''
+  title: Partner Program
   type: Signup
   url: https://www.mews.com/en/partnerships
 - group: operate
-  title: ''
+  title: Mews Help Center
   type: Support
   url: https://help.mews.com/
 - group: operate
-  title: ''
+  title: Mews Community
   type: Forums
   url: https://community.mews.com/
 - group: company
@@ -1803,11 +1807,11 @@ common:
   type: StatusPage
   url: https://status.mews.com/
 - group: commercial
-  title: ''
+  title: Mews Pricing
   type: Pricing
   url: https://www.mews.com/en/pricing
 - group: commercial
-  title: ''
+  title: Partner Terms
   type: TermsOfService
   url: https://www.mews.com/en/terms-conditions/partners
 - group: commercial
@@ -1815,19 +1819,19 @@ common:
   type: PrivacyPolicy
   url: https://www.mews.com/en/privacy-policy
 - group: auth
-  title: ''
+  title: Mews Trust Center
   type: TrustCenter
   url: https://trust.mews.com/
 - group: operate
-  title: ''
+  title: Connector API Rate Limits
   type: RateLimits
   url: https://docs.mews.com/connector-api/guidelines
 - group: design
-  title: ''
+  title: Error Handling
   type: ErrorCodes
   url: https://docs.mews.com/connector-api/guidelines
 - group: design
-  title: ''
+  title: Connector API Changelog
   type: Versioning
   url: https://docs.mews.com/connector-api/changelog
 - group: operate
@@ -1835,19 +1839,19 @@ common:
   type: ChangeLog
   url: https://docs.mews.com/connector-api/changelog
 - group: build
-  title: ''
+  title: Mews Fiscalizations (.NET)
   type: SDKs
   url: https://github.com/MewsSystems/fiscalizations
 - group: build
-  title: ''
+  title: Mews Flutter / Dart Packages
   type: SDKs
   url: https://github.com/MewsSystems/mews-flutter
 - group: build
-  title: ''
+  title: Awesome Mews
   type: CodeExamples
   url: https://github.com/MewsSystems/awesome-mews
 - group: build
-  title: ''
+  title: Mews Developer Resources
   type: Tools
   url: https://github.com/MewsSystems/developers
 - group: other
@@ -1978,7 +1982,7 @@ plans:
 - name: Mews Plans Pricing
   plan_count: 3
   slug: mews-com-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Mews Rate Limits
@@ -2009,14 +2013,14 @@ rules:
   slug: mews-com-rules
 score:
   band: exemplar
-  composite: 70.9
+  composite: 71.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -2026,7 +2030,7 @@ score:
       weight: 0.1
     base: 67.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.94
+    uncapped: 71.32
   coverage:
     artifact_dirs: 44
     catalog_earned: 73.0
@@ -2034,7 +2038,7 @@ score:
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 15.9
+  delta: 0.4
   facets:
     access_clarity: 85.1
     contract_governance: 45.5
@@ -2042,7 +2046,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 71.4
     operational_transparency: 57.1
-  previous_composite: 55.0
+  previous_composite: 70.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2062,10 +2066,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

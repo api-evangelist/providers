@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 23.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 15
 apis:
 - baseURL: https://api.getpinch.com.au
@@ -342,7 +346,7 @@ overview: 'Pinch is listed with 15 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Pinch''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
-random_paper: 26
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -358,14 +362,14 @@ rules:
   slug: pinch-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 31.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.53
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 9.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -375,7 +379,7 @@ score:
       weight: 0.1
     base: 31.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.68
+    uncapped: 31.6
   coverage:
     artifact_dirs: 26
     catalog_earned: 60.8
@@ -383,7 +387,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: -0.1
   facets:
     access_clarity: 19.1
     contract_governance: 22.0
@@ -391,7 +395,7 @@ score:
     developer_ergonomics: 41.9
     discoverability: 69.6
     operational_transparency: 19.0
-  previous_composite: 39.1
+  previous_composite: 31.7
   provenance:
     conformance: derived
     contracts:
@@ -405,10 +409,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

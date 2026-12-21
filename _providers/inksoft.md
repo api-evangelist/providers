@@ -11,13 +11,13 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-12-12'
+  score: 8.8
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Retrieve a web store's product catalog for building custom catalog and product-detail pages. Documented API 2 methods include GetProductCategoryList (all categories and subcategories in a store with c
@@ -60,6 +64,37 @@ apis:
   slug: inksoft-users-sso-api
 artifact_total: 8
 common:
+- group: agent
+  href: https://artifacts.apis.io/inksoft/well-known/inksoft-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/inksoft-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/inksoft/hosts/inksoft-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/inksoft-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/inksoft/vendors/inksoft-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/inksoft-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.inksoft.com/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.inksoft.com/privacy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.inksoft.com/pricing/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.inksoft.com/get-started/
 - group: company
   title: ''
   type: BlogRSS
@@ -83,10 +118,6 @@ common:
   url: https://www.inksoft.com
 - group: docs
   title: ''
-  type: Documentation
-  url: https://help.inksoft.com/hc/en-us/categories/8146540560795-InkSoft-API
-- group: docs
-  title: ''
   type: APIReference
   url: https://demo.inksoft.com/demo?Page=Api2
 - group: commercial
@@ -94,11 +125,6 @@ common:
   title: ''
   type: Plans
   url: plans/inksoft-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/inksoft/rate-limits/inksoft-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/inksoft-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/inksoft/finops/inksoft-finops.yml
   title: ''
@@ -108,6 +134,14 @@ common:
   title: ''
   type: Blog
   url: https://www.inksoft.com/blog/
+coverage:
+  checked: '2026-12-19'
+  detail: InkSoft API 2 is documented but requires a paid license and account, blocking public access.
+  evidence:
+  - status: 200
+    url: https://help.inksoft.com/hc/en-us/articles/46724035939739-InkSoft-API-2
+  reason: auth-required
+  state: gated
 created: '2026-07-11'
 description: InkSoft is a custom apparel e-commerce, online store, and design platform for screen printers, embroiderers, and print shops - part of the Inktavo family alongside Printful and GraphicsFlow. It provides hosted online stores, a browser-based Design Studio, product catalogs, art/clip-art libraries, and order management. InkSoft exposes a documented but license-gated developer surface, the InkSoft API 2, a per-store RPC-style HTTP API returning XML or JSON with CORS support. It lets partners and store owners build custom storefronts, product catalog pages, design galleries, cart and checkout flows, and single sign-on against a specific web store. API access requires an InkSoft Unlimited license and an additional monthly fee, so the reference is public but production use is account-gated.
 finops:
@@ -127,56 +161,57 @@ network: true
 overview: 'InkSoft is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Custom Apparel, E-Commerce, Online Store, Print Shop, and Design Studio.
 
 
-  InkSoft''s developer surface includes documentation, API reference, engineering blog, and 8 more developer resources.'
+  InkSoft''s developer surface includes pricing, getting-started guide, API reference, engineering blog, and 12 more developer resources.'
 plans:
 - name: InkSoft Plans Pricing
   plan_count: 3
   slug: inksoft-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: InkSoft Rate Limits
   slug: inksoft-rate-limits
 score:
-  band: minimal
-  composite: 7.7
+  band: emerging
+  composite: 17.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: 0.18
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 16.3
       weight: 0.15
-    base: 10.01
+    base: 17.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.75
+    uncapped: 17.61
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 9.9
   facets:
-    access_clarity: 6.4
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.3
+    developer_ergonomics: 20.9
     discoverability: 62.5
     operational_transparency: 4.8
-  previous_composite: 7.8
-  provenance: null
+  previous_composite: 7.7
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 16.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

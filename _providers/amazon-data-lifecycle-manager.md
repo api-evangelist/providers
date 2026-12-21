@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -57,11 +61,39 @@ apis:
   baseurl_source: declared
   description: Operations for managing EBS snapshot and AMI lifecycle policies
   name: Amazon Data Lifecycle Manager Lifecycle Policies API
+  phrasing_intents:
+  - id: CreateLifecyclePolicy
+    intent: Create a data lifecycle policy
+    question: How do I create a policy that snapshots EBS volumes automatically?
+  - id: GetLifecyclePolicies
+    intent: List data lifecycle policies
+    question: Which EBS snapshot lifecycle policies are configured in my account?
+  - id: DeleteLifecyclePolicy
+    intent: Delete a lifecycle policy
+    question: How do I stop a lifecycle policy from running?
+  - id: GetLifecyclePolicy
+    intent: Get a lifecycle policy
+    question: What does a specific lifecycle policy do and how is it configured?
+  - id: UpdateLifecyclePolicy
+    intent: Update a lifecycle policy
+    question: Can I change the schedule of an existing lifecycle policy?
+  phrasing_ops: 5
   slug: amazon-data-lifecycle-manager-lifecycle-policies-api
 - baseURL: https://dlm.amazonaws.com
   baseurl_source: declared
   description: Operations for managing resource tags
   name: Amazon Data Lifecycle Manager Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: Which tags are attached to a Data Lifecycle Manager resource?
+  - id: TagResource
+    intent: Tag a resource
+    question: How do I tag a Data Lifecycle Manager resource with a key and value?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag key from a resource?
+  phrasing_ops: 3
   slug: amazon-data-lifecycle-manager-tags-api
 arazzos:
 - description: Retrieve a lifecycle policy, delete it, and confirm it no longer appears in the list.
@@ -82,7 +114,7 @@ arazzos:
 - description: Remove tags from a DLM resource and confirm removal by listing the resource's tags.
   name: Amazon Data Lifecycle Manager Untag Policy Resource
   slug: amazon-data-lifecycle-manager-untag-policy-resource-workflow
-artifact_total: 83
+artifact_total: 89
 collections:
 - collection_type: postman
   name: Amazon Data Lifecycle Manager API
@@ -257,32 +289,32 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-data-lifecycle-manager/overview
 - group: design
   href: https://artifacts.apis.io/amazon-data-lifecycle-manager/arazzo/amazon-data-lifecycle-manager-decommission-policy-workflow.yml
-  title: ''
+  title: Amazon Data Lifecycle Manager Decommission Policy
   type: Arazzo
   url: arazzo/amazon-data-lifecycle-manager-decommission-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-lifecycle-manager/arazzo/amazon-data-lifecycle-manager-disable-policy-workflow.yml
-  title: ''
+  title: Amazon Data Lifecycle Manager Disable Policy
   type: Arazzo
   url: arazzo/amazon-data-lifecycle-manager-disable-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-lifecycle-manager/arazzo/amazon-data-lifecycle-manager-provision-policy-workflow.yml
-  title: ''
+  title: Amazon Data Lifecycle Manager Provision Policy
   type: Arazzo
   url: arazzo/amazon-data-lifecycle-manager-provision-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-lifecycle-manager/arazzo/amazon-data-lifecycle-manager-reconfigure-schedule-workflow.yml
-  title: ''
+  title: Amazon Data Lifecycle Manager Reconfigure Schedule
   type: Arazzo
   url: arazzo/amazon-data-lifecycle-manager-reconfigure-schedule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-lifecycle-manager/arazzo/amazon-data-lifecycle-manager-tag-policy-resource-workflow.yml
-  title: ''
+  title: Amazon Data Lifecycle Manager Tag Policy Resource
   type: Arazzo
   url: arazzo/amazon-data-lifecycle-manager-tag-policy-resource-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-lifecycle-manager/arazzo/amazon-data-lifecycle-manager-untag-policy-resource-workflow.yml
-  title: ''
+  title: Amazon Data Lifecycle Manager Untag Policy Resource
   type: Arazzo
   url: arazzo/amazon-data-lifecycle-manager-untag-policy-resource-workflow.yml
 - group: start
@@ -343,6 +375,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-data-lifecycle-manager-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-data-lifecycle-manager/terms/amazon-data-lifecycle-manager-terms-of-service.yml
   title: ''
@@ -435,6 +471,19 @@ finops:
   slug: amazon-data-lifecycle-manager-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-data-lifecycle-manager.png
+integrations:
+- description: Native integration with Amazon EBS for snapshot creation, retention, and deletion of volumes across the AWS account.
+  name: Amazon EBS
+- description: Target EC2 instances with IMAGE_MANAGEMENT policies to automate AMI creation from running or stopped instances.
+  name: Amazon EC2
+- description: Event-based DLM policies are triggered by Amazon CloudWatch Events for cross-account snapshot sharing scenarios.
+  name: Amazon CloudWatch
+- description: Complementary to DLM, AWS Backup provides centralized backup management across multiple AWS services including EBS, RDS, and DynamoDB.
+  name: AWS Backup
+- description: DLM uses IAM execution roles to assume permissions for creating and deleting snapshots on behalf of the lifecycle policy.
+  name: AWS IAM
+- description: Cross-account snapshot sharing policies use AWS Organizations to share EBS snapshots with member accounts automatically.
+  name: AWS Organizations
 json_schemas:
 - name: Create Lifecycle Policy Request
   property_count: 5
@@ -543,12 +592,12 @@ overview: 'Amazon Data Lifecycle Manager is listed with 2 APIs on the [APIs.io](
   The Amazon Data Lifecycle Manager catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Data Lifecycle Manager''s developer surface includes CLI, pricing, getting-started guide, authentication, developer portal, documentation, support, and 50 more developer resources.'
+  Amazon Data Lifecycle Manager''s developer surface includes CLI, pricing, getting-started guide, authentication, developer portal, documentation, support, and 51 more developer resources.'
 plans:
 - name: Amazon Data Lifecycle Manager Plans Pricing
   plan_count: 0
   slug: amazon-data-lifecycle-manager-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Amazon Data Lifecycle Manager Rate Limits
@@ -591,14 +640,14 @@ rules:
   slug: amazon-data-lifecycle-manager-spectral-rules
 score:
   band: exemplar
-  composite: 68.4
+  composite: 68.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -608,15 +657,15 @@ score:
       weight: 0.1
     base: 66.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.38
+    uncapped: 68.59
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
@@ -624,7 +673,7 @@ score:
     developer_ergonomics: 79.7
     discoverability: 85.7
     operational_transparency: 35.7
-  previous_composite: 67.4
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -640,9 +689,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for ChatterLab AI chatbot platform, providing endpoints for managing agents, data sources, and chat interactions.
@@ -207,7 +211,7 @@ plans:
 - name: ChatterLab Plans Pricing
   plan_count: 5
   slug: chatterlab-ai-plans-pricing
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -223,18 +227,18 @@ rules:
   slug: chatterlab-ai-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 36.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.43
       facet: regulatory
       mean: 17.9
-      score: 13.6
+      score: 15.0
       weight: 0.15
     base: 36.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.89
+    uncapped: 36.1
   coverage:
     artifact_dirs: 23
     catalog_earned: 69.8
@@ -242,7 +246,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -255,7 +259,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 36.1
+  previous_composite: 35.9
   provenance:
     conformance: derived
     contracts:
@@ -269,9 +273,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 13.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -4,6 +4,6 @@ layout: provider
 name: datalign-advisory
 nav: Providers
 network: true
-random_paper: 26
+random_paper: 2
 slug: datalign-advisory
 ---

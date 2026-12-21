@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 231
   human_in_the_loop: 1
@@ -2472,7 +2476,7 @@ common:
   url: plans/payrix-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/payrix/capabilities/payrix-capability-edges.yml
-  title: ''
+  title: Payrix Business Capability Map
   type: CapabilityMap
   url: capabilities/payrix-capability-edges.yml
 - group: design
@@ -2865,7 +2869,7 @@ plans:
 - name: Payrix Plans Pricing
   plan_count: 0
   slug: payrix-plans-pricing
-random_paper: 25
+random_paper: 29
 rate_limits:
 - limit_count: 1
   name: Payrix Rate Limits
@@ -2885,14 +2889,14 @@ rules:
   slug: payrix-rules
 score:
   band: developing
-  composite: 53.4
+  composite: 53.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 1.07
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 26.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2902,7 +2906,7 @@ score:
       weight: 0.1
     base: 53.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.39
+    uncapped: 53.5
   coverage:
     artifact_dirs: 37
     catalog_earned: 70.8
@@ -2910,7 +2914,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.1
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
@@ -2918,7 +2922,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 83.9
     operational_transparency: 69.0
-  previous_composite: 61.4
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2934,10 +2938,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 26.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

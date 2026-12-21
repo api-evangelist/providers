@@ -18,10 +18,10 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-12-12'
+  score: 54.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
@@ -139,7 +143,7 @@ artifact_total: 52
 common:
 - group: other
   href: https://artifacts.apis.io/klisten-co-kr/capabilities/klisten-co-kr-capability-edges.yml
-  title: ''
+  title: klisten-co-kr Business Capability Map
   type: CapabilityMap
   url: capabilities/klisten-co-kr-capability-edges.yml
 - group: agent
@@ -380,7 +384,7 @@ plans:
 - name: klisten-co-kr Plans Pricing
   plan_count: 0
   slug: klisten-co-kr-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: klisten-co-kr Rate Limits
@@ -405,14 +409,14 @@ scopes:
   summary_line: 7 scopes
 score:
   band: developing
-  composite: 43.0
+  composite: 42.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.49
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 25.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -422,7 +426,7 @@ score:
       weight: 0.1
     base: 42.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.0
+    uncapped: 42.79
   coverage:
     artifact_dirs: 34
     catalog_earned: 62.8
@@ -444,7 +448,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.2
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -460,9 +464,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

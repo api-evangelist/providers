@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,20 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.3
-  scored_at: '2026-11-21'
+  score: 9.0
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'LLMBoost is MangoBoost''s enterprise LLM inference server. It serves the OpenAI REST API on /v1 so an existing OpenAI client migrates with a base-URL change: POST /v1/chat/completions, POST /v1/complet'
@@ -66,7 +73,7 @@ common:
   type: Releases
   url: https://github.com/opiproject/opi-mangoboost-bridge/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/opiproject/opi-mangoboost-bridge/blob/main/LICENSE
 - group: auth
@@ -216,26 +223,26 @@ overview: 'MangoBoost is listed with 3 APIs on the [APIs.io](https://apis.io/) n
 
 
   MangoBoost''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
-random_paper: 17
+random_paper: 1
 score:
   band: thin
-  composite: 32.0
+  composite: 29.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: base
-      contribution: -0.75
+      contribution: -3.26
       facet: open_source
-      score: 25.0
+      score: 0.0
       weight: 0.1
-    base: 32.45
+    base: 32.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.04
+    uncapped: 29.83
   coverage:
     artifact_dirs: 20
     catalog_earned: 35.0
@@ -243,12 +250,12 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 71.4
     operational_transparency: 19.0
   jurisdiction:
@@ -260,8 +267,8 @@ score:
     - north-america
   open_source:
     applies: true
-    score: 25.0
-  previous_composite: 32.0
+    score: 0.0
+  previous_composite: 29.7
   provenance:
     conformance: first-party
   regulatory:
@@ -269,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -286,7 +293,7 @@ security:
 - kind: domain-security
   name: MangoBoost Domain Security
   slug: mangoboost-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: mangoboost
 tags:
 - Company

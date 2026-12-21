@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -145,21 +149,21 @@ overview: 'Akil is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
 
   Akil''s developer surface includes documentation and 15 more developer resources.'
-random_paper: 3
+random_paper: 23
 score:
   band: emerging
   composite: 14.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: -0.03
       facet: regulatory
       mean: 13.3
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 14.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.98
+    uncapped: 14.04
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -189,9 +193,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

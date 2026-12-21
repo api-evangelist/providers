@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: RESTful Data API over BuildZoom's Building Permit Database — property permit history and contractor license/permit information, with batch requests and sub-second latency. Delivered as part of the bui
@@ -127,6 +131,10 @@ common:
   title: ''
   type: Documentation
   url: https://www.buildzoomdata.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.buildzoomdata.com/
 - group: commercial
   href: https://artifacts.apis.io/buildzoom/terms/buildzoom-terms-of-service.yml
   title: ''
@@ -153,11 +161,13 @@ common:
   type: DataLicense
   url: data-license/buildzoom-data-license.yml
 coverage:
-  checked: '2026-12-08'
+  checked: '2026-12-12'
   detail: API documentation page renders via JavaScript and provides no machine‑readable OpenAPI/GraphQL spec.
   evidence:
-  - status: 200
-    url: https://www.grydhq.com/solutions/api
+  - status: 404
+    url: https://www.buildzoom.com/graphql
+  - status: 404
+    url: https://api.buildzoomdata.com/openapi.json
   reason: js-rendered-docs
   state: unreadable
 created: '2026-07-17'
@@ -171,49 +181,49 @@ network: true
 overview: 'BuildZoom is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction, Building Permits, Contractors, and Real Estate.
 
 
-  BuildZoom''s developer surface includes engineering blog, pricing, support, documentation, and 19 more developer resources.'
-random_paper: 1
+  BuildZoom''s developer surface includes engineering blog, pricing, support, documentation, API reference, and 19 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 18.7
+  composite: 20.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
-    base: 20.22
+    base: 21.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.69
+    uncapped: 20.39
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 1.7
   facets:
     access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.6
+    developer_ergonomics: 32.6
     discoverability: 76.8
     operational_transparency: 4.8
-  previous_composite: 20.4
+  previous_composite: 18.7
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

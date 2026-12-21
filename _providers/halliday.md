@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-12-12'
+  score: 36.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -100,7 +104,7 @@ common:
   url: https://blog.halliday.xyz/rss/
 - group: other
   href: https://artifacts.apis.io/halliday/capabilities/halliday-capability-edges.yml
-  title: ''
+  title: Halliday Business Capability Map
   type: CapabilityMap
   url: capabilities/halliday-capability-edges.yml
 - group: company
@@ -266,11 +270,11 @@ common:
   type: DataLicense
   url: data-license/halliday-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hallidayinc/HallidayCodexPlugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hallidayinc/HallidayClaudePlugin
 created: '2026-07-17'
@@ -323,13 +327,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 51.91
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
@@ -337,7 +341,7 @@ score:
     developer_ergonomics: 76.7
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 51.3
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -354,8 +358,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -369,7 +373,7 @@ security:
 - kind: domain-security
   name: Halliday Domain Security
   slug: halliday-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: halliday

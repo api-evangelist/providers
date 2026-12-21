@@ -43,7 +43,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/commercialmortgagecalculator-uk/capabilities/commercialmortgagecalculator-uk-capability-edges.yml
-  title: ''
+  title: Commercial Mortgage Calculator Business Capability Map
   type: CapabilityMap
   url: capabilities/commercialmortgagecalculator-uk-capability-edges.yml
 - group: agent
@@ -219,7 +219,7 @@ plans:
 - name: Commercial Mortgage Calculator Plans Pricing
   plan_count: 2
   slug: commercialmortgagecalculator-uk-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Commercial Mortgage Calculator Rate Limits

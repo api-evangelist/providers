@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-12-12'
+  score: 46.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -122,7 +126,7 @@ artifact_total: 25
 common:
 - group: other
   href: https://artifacts.apis.io/noseforleads-com/capabilities/noseforleads-com-capability-edges.yml
-  title: ''
+  title: Nose for Leads Business Capability Map
   type: CapabilityMap
   url: capabilities/noseforleads-com-capability-edges.yml
 - group: agent
@@ -280,7 +284,7 @@ plans:
 - name: Nose for Leads Plans Pricing
   plan_count: 3
   slug: noseforleads-com-plans-pricing
-random_paper: 25
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -300,10 +304,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -313,9 +317,9 @@ score:
       weight: 0.1
     base: 37.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.66
+    uncapped: 37.67
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 66.2
     catalog_earned_first_party: 12.0
     catalog_gap: 48.9
@@ -351,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

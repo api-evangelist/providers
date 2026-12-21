@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -99,21 +103,21 @@ name: GEMMA
 nav: Providers
 network: true
 overview: GEMMA is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Health, Biomarkers, Precision Medicine, Analytics, and Healthcare.
-random_paper: 21
+random_paper: 33
 score:
   band: minimal
   composite: 10.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.55
       facet: regulatory
       mean: 12.1
-      score: 7.8
+      score: 8.4
       weight: 0.15
     base: 10.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.95
+    uncapped: 10.04
   coverage:
     artifact_dirs: 7
     catalog_earned: 25.0
@@ -143,9 +147,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

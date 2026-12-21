@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 37.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 3
@@ -446,7 +450,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/dify/capabilities/dify-capability-edges.yml
-  title: ''
+  title: Dify Business Capability Map
   type: CapabilityMap
   url: capabilities/dify-capability-edges.yml
 - group: docs
@@ -604,67 +608,67 @@ common:
   type: LLMsTxt
   url: llms/dify-llms.txt
 - group: company
-  title: ''
+  title: Dify.AI — The Innovation Engine for Generative AI Applications
   type: Website
   url: https://dify.ai/
 - group: start
-  title: ''
+  title: Dify Documentation
   type: DeveloperPortal
   url: https://docs.dify.ai/
 - group: docs
-  title: ''
+  title: Welcome to Dify
   type: Documentation
   url: https://docs.dify.ai/
 - group: docs
-  title: ''
+  title: Dify API Reference
   type: APIReference
   url: https://docs.dify.ai/en/api-reference
 - group: start
-  title: ''
+  title: Get Started with the Dify API
   type: GettingStarted
   url: https://docs.dify.ai/en/api-reference/guides/get-started
 - group: agent
-  title: ''
+  title: Dify Docs llms.txt
   type: LlmsText
   url: https://docs.dify.ai/llms.txt
 - group: commercial
-  title: ''
+  title: Dify AI — Plans and Pricing
   type: Pricing
   url: https://dify.ai/pricing
 - group: start
-  title: ''
+  title: Sign up for Dify Cloud
   type: SignUp
   url: https://cloud.dify.ai/signup
 - group: start
-  title: ''
+  title: Sign in to Dify Cloud
   type: Login
   url: https://cloud.dify.ai/signin
 - group: commercial
-  title: ''
+  title: Dify.AI Terms of Service
   type: TermsOfService
   url: https://dify.ai/legal/terms-of-service
 - group: commercial
-  title: ''
+  title: Dify.AI Privacy Policy
   type: PrivacyPolicy
   url: https://dify.ai/legal/privacy-policy
 - group: operate
-  title: ''
+  title: Dify Discord community
   type: Support
   url: https://discord.gg/FngNHpbcY7
 - group: operate
-  title: ''
+  title: Dify GitHub Discussions
   type: Community
   url: https://github.com/langgenius/dify/discussions
 - group: company
-  title: ''
+  title: Dify Blog
   type: Blog
   url: https://dify.ai/blog
 - group: operate
-  title: ''
+  title: Dify Roadmap
   type: RoadMap
   url: https://roadmap.dify.ai/roadmap
 - group: other
-  title: ''
+  title: Dify Marketplace
   type: Marketplace
   url: https://marketplace.dify.ai/
 - group: build
@@ -676,7 +680,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/langgenius
 - group: company
-  title: ''
+  title: '@dify_ai'
   type: Twitter
   url: https://x.com/dify_ai
 - group: commercial
@@ -735,7 +739,7 @@ plans:
 - name: Dify Plans Pricing
   plan_count: 5
   slug: dify-plans-pricing
-random_paper: 8
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: Dify Rate Limits
@@ -755,14 +759,14 @@ rules:
   slug: dify-rules
 score:
   band: exemplar
-  composite: 78.9
+  composite: 79.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -772,7 +776,7 @@ score:
       weight: 0.1
     base: 76.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.89
+    uncapped: 78.95
   coverage:
     artifact_dirs: 44
     catalog_earned: 68.5
@@ -788,7 +792,7 @@ score:
     developer_ergonomics: 85.3
     discoverability: 85.0
     operational_transparency: 88.1
-  previous_composite: 78.8
+  previous_composite: 78.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -804,9 +808,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

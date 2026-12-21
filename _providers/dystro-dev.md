@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.3
-  scored_at: '2026-12-12'
+  score: 48.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 2
@@ -114,7 +118,7 @@ artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/dystro-dev/capabilities/dystro-dev-capability-edges.yml
-  title: ''
+  title: dystro-dev Business Capability Map
   type: CapabilityMap
   url: capabilities/dystro-dev-capability-edges.yml
 - group: agent
@@ -267,7 +271,7 @@ plans:
 - name: dystro-dev Plans Pricing
   plan_count: 0
   slug: dystro-dev-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: dystro-dev Rate Limits
@@ -292,14 +296,14 @@ scopes:
   summary_line: 6 scopes
 score:
   band: thin
-  composite: 36.6
+  composite: 36.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -309,7 +313,7 @@ score:
       weight: 0.1
     base: 35.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.59
+    uncapped: 36.53
   coverage:
     artifact_dirs: 35
     catalog_earned: 51.2
@@ -331,7 +335,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.7
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -363,7 +367,7 @@ security:
 - kind: domain-security
   name: dystro-dev Domain Security
   slug: dystro-dev-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 skill_count: 1
 skills:
 - name: create-post

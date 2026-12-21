@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-12-12'
+  score: 37.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -134,135 +138,135 @@ common:
   type: Conventions
   url: conventions/laminarforge-dev-conventions.yml
 - group: start
-  title: ''
+  title: Sign Up
   type: SignUp
   url: https://laminarforge.dev/register
 - group: auth
-  title: ''
+  title: Trust Center
   type: TrustCenter
   url: https://laminarforge.dev/trust
 - group: other
-  title: ''
+  title: Eligibility
   type: Eligibility
   url: https://laminarforge.dev/eligibility
 - group: docs
-  title: ''
+  title: AI Preferences
   type: AIPreferences
   url: https://laminarforge.dev/ai-preferences
 - group: commercial
-  title: ''
+  title: Data License
   type: DataLicense
   url: https://laminarforge.dev/data-license
 - group: operate
-  title: ''
+  title: ChangeLog
   type: ChangeLog
   url: https://laminarforge.dev/changelog
 - group: operate
-  title: ''
+  title: StatusPage
   type: StatusPage
   url: https://laminarforge.dev/status
 - group: operate
-  title: ''
+  title: Deprecation
   type: Deprecation
   url: https://laminarforge.dev/deprecation
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://laminarforge.dev/security
 - group: design
-  title: ''
+  title: Webhooks
   type: Webhooks
   url: https://laminarforge.dev/webhooks
 - group: operate
-  title: ''
+  title: RoadMap
   type: RoadMap
   url: https://laminarforge.dev/roadmap
 - group: operate
-  title: ''
+  title: DeprecationSchedule
   type: DeprecationSchedule
   url: https://laminarforge.dev/deprecation-schedule
 - group: operate
-  title: ''
+  title: SLA
   type: SLA
   url: https://laminarforge.dev/sla.yml
 - group: start
-  title: ''
+  title: DeveloperPortal
   type: DeveloperPortal
   url: https://laminarforge.dev/docs/developer-portal
 - group: docs
-  title: ''
+  title: APIReference
   type: APIReference
   url: https://laminarforge.dev/docs/api-reference
 - group: start
-  title: ''
+  title: GettingStarted
   type: GettingStarted
   url: https://laminarforge.dev/docs/quickstart
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://laminarforge.dev/docs/authentication
 - group: build
-  title: ''
+  title: SDKs
   type: SDK
   url: https://laminarforge.dev/sdks
 - group: build
-  title: ''
+  title: SDK TypeScript
   type: SDK
   url: https://laminarforge.dev/sdks/typescript
 - group: build
-  title: ''
+  title: SDK Python
   type: SDK
   url: https://laminarforge.dev/sdks/python
 - group: build
-  title: ''
+  title: SDK Node.js
   type: SDK
   url: https://laminarforge.dev/sdks/node
 - group: build
-  title: ''
+  title: CLI
   type: CLI
   url: https://laminarforge.dev/cli
 - group: start
-  title: ''
+  title: Console
   type: Console
   url: https://laminarforge.dev/console
 - group: build
-  title: ''
+  title: Postman
   type: Postman
   url: https://laminarforge.dev/postman.json
 - group: agent
-  title: ''
+  title: AgentSkill
   type: AgentSkill
   url: https://laminarforge.dev/docs/agent-skill
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCP
   url: https://laminarforge.dev/.well-known/mcp.json
 - group: other
-  title: ''
+  title: Agent Card
   type: AgentCard
   url: https://laminarforge.dev/.well-known/agent.json
 - group: start
-  title: ''
+  title: Onboarding Descriptor
   type: OnboardingDescriptor
   url: https://laminarforge.dev/docs/agent-onboarding.json
 - group: other
-  title: ''
+  title: Dry Run Mode
   type: DryRun
   url: https://laminarforge.dev/docs/dry-run
 - group: other
-  title: ''
+  title: API Catalog
   type: ApiCatalog
   url: https://laminarforge.dev/.well-known/api-catalog
 - group: operate
-  title: ''
+  title: Rate Limit Signal
   type: RateLimitSignal
   url: https://laminarforge.dev/docs/rate-limits
 - group: other
-  title: ''
+  title: Reversibility
   type: Reversibility
   url: https://laminarforge.dev/reversibility.json
 - group: design
-  title: ''
+  title: Pagination
   type: Pagination
   url: https://laminarforge.dev/docs/pagination
 - group: auth
@@ -404,23 +408,23 @@ common:
   type: SignUp
   url: https://laminarforge.dev/signup
 - group: other
-  title: ''
+  title: APIs.json (provider-hosted)
   type: APIsJSON
   url: https://laminarforge.dev/apis.json
 - group: other
-  title: ''
+  title: APIs.yml (provider-hosted)
   type: APIsJSON
   url: https://laminarforge.dev/apis.yml
 - group: other
-  title: ''
+  title: Governance Overlay (provider-hosted)
   type: Overlay
   url: https://laminarforge.dev/overlay.json
 - group: design
-  title: ''
+  title: Conformance Declaration (provider-hosted)
   type: Conformance
   url: https://laminarforge.dev/conformance/declaration.json
 - group: design
-  title: ''
+  title: Vocabulary (provider-hosted)
   type: Vocabulary
   url: https://laminarforge.dev/vocabulary.json
 created: '2026-11-05'
@@ -451,7 +455,7 @@ plans:
 - name: LaminarForge Plans Pricing
   plan_count: 6
   slug: laminarforge-dev-plans-pricing
-random_paper: 11
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -467,14 +471,14 @@ rules:
   slug: laminarforge-dev-rules
 score:
   band: exemplar
-  composite: 75.5
+  composite: 76.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.45
+      contribution: 2.24
       facet: regulatory
       mean: 13.2
-      score: 29.5
+      score: 28.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -482,9 +486,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 73.76
+    base: 74.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.5
+    uncapped: 76.0
   coverage:
     artifact_dirs: 31
     catalog_earned: 78.2
@@ -492,13 +496,13 @@ score:
     catalog_gap: 36.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 24.7
+  delta: 0.5
   facets:
     access_clarity: 80.9
     contract_governance: 34.1
     contract_quality: 72.0
     developer_ergonomics: 94.8
-    discoverability: 78.6
+    discoverability: 85.7
     operational_transparency: 66.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -506,7 +510,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.8
+  previous_composite: 75.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -522,10 +526,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 29.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

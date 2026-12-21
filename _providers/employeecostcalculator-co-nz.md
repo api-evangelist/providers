@@ -114,7 +114,7 @@ overview: 'Employee Cost Calculator NZ is listed with 1 API on the [APIs.io](htt
 
 
   Employee Cost Calculator NZ''s developer surface includes authentication and 16 more developer resources.'
-random_paper: 19
+random_paper: 23
 security:
 - kind: authentication
   name: Employee Cost Calculator NZ Authentication

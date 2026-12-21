@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 4
@@ -227,7 +231,7 @@ artifact_total: 45
 common:
 - group: other
   href: https://artifacts.apis.io/scanverion-com/capabilities/scanverion-com-capability-edges.yml
-  title: ''
+  title: Scanverion Business Capability Map
   type: CapabilityMap
   url: capabilities/scanverion-com-capability-edges.yml
 - group: agent
@@ -385,7 +389,7 @@ overview: 'Scanverion publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   Scanverion''s developer surface includes getting-started guide, authentication, documentation, pricing, and 22 more developer resources.'
-random_paper: 16
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -401,14 +405,14 @@ rules:
   slug: scanverion-com-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.0
+      contribution: -0.13
       facet: regulatory
       mean: 17.9
-      score: 17.9
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -418,7 +422,7 @@ score:
       weight: 0.1
     base: 42.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.18
+    uncapped: 45.05
   coverage:
     artifact_dirs: 22
     catalog_earned: 59.2
@@ -440,7 +444,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.4
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -456,9 +460,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

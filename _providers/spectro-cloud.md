@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 753
   human_in_the_loop: 29
@@ -1103,7 +1107,7 @@ common:
   url: https://www.spectrocloud.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/spectro-cloud/capabilities/spectro-cloud-capability-edges.yml
-  title: ''
+  title: Spectro Cloud Business Capability Map
   type: CapabilityMap
   url: capabilities/spectro-cloud-capability-edges.yml
 - group: agent
@@ -1293,7 +1297,7 @@ common:
   type: DataLicense
   url: data-license/spectro-cloud-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/spectrocloud/palette-agent-toolkit
 created: '2026-07-17'
@@ -1818,7 +1822,7 @@ overview: 'Spectro Cloud publishes 3 API contracts, indexed on the [APIs.io](htt
 
 
   Spectro Cloud''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 36 more developer resources.'
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: Spectro Cloud Rate Limits
@@ -1837,33 +1841,33 @@ rules:
     warn: 4
   slug: spectro-cloud-rules
 score:
-  band: exemplar
-  composite: 68.0
+  band: strong
+  composite: 65.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
-      contribution: 8.18
+      contribution: 5.4
       facet: upsert
       mean: 7.06
-      score: 88.9
+      score: 61.1
       weight: 0.1
     base: 58.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.95
+    uncapped: 65.31
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 63.5
     catalog_earned_first_party: 8.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -2.7
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -1877,7 +1881,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.8
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1897,13 +1901,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 88.9
+    score: 61.1
 screenshot: https://apis.io/screenshots/spectro-cloud/spectro-cloud-2026-08-17T082021.png
 security:
 - kind: authentication

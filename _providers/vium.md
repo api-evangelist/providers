@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Recursion Pharmaceuticals
   type: ParentCompany
   url: https://apis.io/providers/recursion-pharmaceuticals/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Vium
 nav: Providers
 network: true
 overview: Vium is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Drug Discovery, Preclinical Research, and Laboratory.
-random_paper: 1
+random_paper: 9
 slug: vium
 tags:
 - Company

@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 67.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 116
   human_in_the_loop: 0
@@ -1016,11 +1020,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/checkly/capabilities/checkly-capability-edges.yml
-  title: ''
+  title: Checkly Business Capability Map
   type: CapabilityMap
   url: capabilities/checkly-capability-edges.yml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/checkly/checkly-cli/blob/main/LICENSE
 - group: agent
@@ -1044,7 +1048,7 @@ common:
   type: Authentication
   url: authentication/checkly-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/checkly/checkly-cli
 - group: company
@@ -1275,19 +1279,19 @@ common:
   type: DataLicense
   url: data-license/checkly-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/checkly/checkly-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/checkly/docs
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.checklyhq.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://checklyhq.com/.well-known/agent-skills/index.json
 created: '2026-03-25'
@@ -1324,7 +1328,7 @@ plans:
 - name: Checkly Price Estimates
   plan_count: 0
   slug: checkly-price-estimates
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Checkly Rate Limits
@@ -1349,14 +1353,14 @@ scopes:
   summary_line: 14 scopes
 score:
   band: exemplar
-  composite: 76.8
+  composite: 77.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1364,9 +1368,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.98
+    base: 73.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.78
+    uncapped: 77.11
   coverage:
     artifact_dirs: 44
     catalog_earned: 64.5
@@ -1374,15 +1378,15 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 67.3
+    contract_quality: 67.5
     developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 85.7
-  previous_composite: 76.7
+  previous_composite: 76.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1398,9 +1402,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

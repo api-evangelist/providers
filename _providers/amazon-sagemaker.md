@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-12-12'
+  score: 36.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 310
   human_in_the_loop: 22
@@ -1239,6 +1243,32 @@ apis:
   baseurl_source: declared
   description: The Sagemaker Operations API from Amazon SageMaker — 63 operation(s) for sagemaker operations.
   name: Amazon SageMaker Sagemaker Operations API
+  phrasing_intents:
+  - id: ExtendTrainingPlan
+    intent: Extend a training plan with extra compute time
+    question: Can I buy more compute time for a training plan without creating a new one?
+  - id: QueryLineage
+    intent: Query lineage relationships between SageMaker entities
+    question: Can I see how my training data, model and endpoints are related?
+  - id: RenderUiTemplate
+    intent: Render a human task UI template for preview
+    question: Can I preview the worker's experience before launching a labeling job?
+  - id: RetryPipelineExecution
+    intent: Retry a failed pipeline execution
+    question: Can I rerun a pipeline execution that failed?
+  - id: Search
+    intent: Search SageMaker resources across the account
+    question: Can I find all my training jobs that failed?
+  - id: AttachClusterNodeNetworkInterface
+    intent: Attach an ENI to a HyperPod cluster node
+    question: Can I attach an elastic network interface to a HyperPod node?
+  - id: AttachClusterNodeVolume
+    intent: Attach an EBS volume to a HyperPod cluster node
+    question: Can I attach an EBS volume to a node in my EKS HyperPod cluster?
+  - id: DetachClusterNodeVolume
+    intent: Detach an EBS volume from a HyperPod cluster node
+    question: Can I detach an EBS volume from a HyperPod node?
+  phrasing_ops: 84
   slug: amazon-sagemaker-operations-api
 - baseURL: https://api.sagemaker.{region}.amazonaws.com
   baseurl_source: declared
@@ -1696,7 +1726,7 @@ arazzos:
 - description: Train a model to completion, then register it from the produced artifacts and stand up a hosted endpoint.
   name: Amazon SageMaker Train Then Deploy
   slug: amazon-sagemaker-train-then-deploy-workflow
-artifact_total: 522
+artifact_total: 532
 collections:
 - collection_type: postman
   name: Amazon SageMaker API
@@ -1865,7 +1895,7 @@ common:
   url: https://aws.amazon.com/sagemaker/
 - group: other
   href: https://artifacts.apis.io/amazon-sagemaker/capabilities/amazon-sagemaker-capability-edges.yml
-  title: ''
+  title: Amazon SageMaker Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-sagemaker-capability-edges.yml
 - group: operate
@@ -1885,7 +1915,7 @@ common:
   type: ContributionGuide
   url: https://github.com/aws/sagemaker-core/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/aws/sagemaker-core/blob/main/LICENSE
 - group: agent
@@ -1914,42 +1944,42 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-sagemaker/overview
 - group: design
   href: https://artifacts.apis.io/amazon-sagemaker/arazzo/amazon-sagemaker-audit-endpoint-fleet-workflow.yml
-  title: ''
+  title: Amazon SageMaker Audit Endpoint Fleet
   type: Arazzo
   url: arazzo/amazon-sagemaker-audit-endpoint-fleet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-sagemaker/arazzo/amazon-sagemaker-deploy-existing-model-workflow.yml
-  title: ''
+  title: Amazon SageMaker Deploy Existing Model
   type: Arazzo
   url: arazzo/amazon-sagemaker-deploy-existing-model-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-sagemaker/arazzo/amazon-sagemaker-deploy-model-to-endpoint-workflow.yml
-  title: ''
+  title: Amazon SageMaker Deploy Model to Endpoint
   type: Arazzo
   url: arazzo/amazon-sagemaker-deploy-model-to-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-sagemaker/arazzo/amazon-sagemaker-inventory-models-workflow.yml
-  title: ''
+  title: Amazon SageMaker Inventory Models
   type: Arazzo
   url: arazzo/amazon-sagemaker-inventory-models-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-sagemaker/arazzo/amazon-sagemaker-provision-notebook-instance-workflow.yml
-  title: ''
+  title: Amazon SageMaker Provision Notebook Instance
   type: Arazzo
   url: arazzo/amazon-sagemaker-provision-notebook-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-sagemaker/arazzo/amazon-sagemaker-register-latest-completed-training-workflow.yml
-  title: ''
+  title: Amazon SageMaker Register Latest Completed Training
   type: Arazzo
   url: arazzo/amazon-sagemaker-register-latest-completed-training-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-sagemaker/arazzo/amazon-sagemaker-train-and-poll-job-workflow.yml
-  title: ''
+  title: Amazon SageMaker Train Model and Poll Job
   type: Arazzo
   url: arazzo/amazon-sagemaker-train-and-poll-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-sagemaker/arazzo/amazon-sagemaker-train-then-deploy-workflow.yml
-  title: ''
+  title: Amazon SageMaker Train Then Deploy
   type: Arazzo
   url: arazzo/amazon-sagemaker-train-then-deploy-workflow.yml
 - group: start
@@ -2122,6 +2152,10 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-sagemaker-training-job-example.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-sagemaker/terms/amazon-sagemaker-terms-of-service.yml
   title: ''
@@ -2245,6 +2279,27 @@ finops:
   slug: amazon-sagemaker-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-sagemaker.png
+integrations:
+- description: Store training data, model artifacts, and inference outputs in Amazon S3 data lakes.
+  name: Amazon S3
+- description: Zero-ETL integration for near real-time data ingestion from Redshift warehouses.
+  name: Amazon Redshift
+- description: Store and manage Docker containers for custom training and inference environments.
+  name: Amazon ECR
+- description: Trigger ML inference pipelines and post-processing workflows with Lambda functions.
+  name: AWS Lambda
+- description: Trigger SageMaker pipelines and workflows based on events.
+  name: Amazon EventBridge
+- description: Orchestrate multi-step ML workflows using Step Functions state machines.
+  name: AWS Step Functions
+- description: Lakehouse architecture supporting Apache Iceberg-compatible data tools.
+  name: Apache Iceberg
+- description: SageMaker Catalog built on Amazon DataZone for data discovery and governance.
+  name: Amazon DataZone
+- description: Natural language assistance integrated into SageMaker Unified Studio.
+  name: Amazon Q Developer
+- description: Deploy Hugging Face models directly via SageMaker JumpStart.
+  name: Hugging Face
 json_schemas:
 - name: AddAssociationRequest
   property_count: 3
@@ -3386,7 +3441,7 @@ overview: 'Amazon SageMaker is listed with 82 APIs on the [APIs.io](https://apis
   The Amazon SageMaker catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon SageMaker''s developer surface includes CLI, signup flow, authentication, developer portal, getting-started guide, documentation, API reference, and 87 more developer resources.'
+  Amazon SageMaker''s developer surface includes CLI, signup flow, authentication, developer portal, getting-started guide, documentation, API reference, and 88 more developer resources.'
 plans:
 - name: Amazon SageMaker Plans Pricing
   plan_count: 6
@@ -3394,7 +3449,7 @@ plans:
 - name: Amazon SageMaker Price Estimates
   plan_count: 0
   slug: amazon-sagemaker-price-estimates
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 5
   name: Amazon SageMaker Rate Limits
@@ -3437,14 +3492,14 @@ rules:
   slug: amazon-sagemaker-spectral-rules
 score:
   band: exemplar
-  composite: 78.7
+  composite: 78.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: base
       contribution: -1.18
@@ -3459,7 +3514,7 @@ score:
       weight: 0.1
     base: 76.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.67
+    uncapped: 78.88
   coverage:
     artifact_dirs: 48
     catalog_earned: 84.0
@@ -3467,7 +3522,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
@@ -3483,7 +3538,7 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 78.6
+  previous_composite: 78.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3498,9 +3553,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

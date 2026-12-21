@@ -14,11 +14,12 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: conformant
-    agent_skills: false
+    agent_card: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -28,20 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.4
-  scored_at: '2026-11-21'
+  score: 55.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 2
@@ -73,6 +80,11 @@ apis:
   slug: mareaalcalina-com-webhook-endpoints-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/mareaalcalina-com/capabilities/mareaalcalina-com-capability-edges.yml
+  title: Marea Alcalina Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mareaalcalina-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mareaalcalina-com/agentic-access/mareaalcalina-com-agentic-access.yml
   title: ''
@@ -207,6 +219,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mareaalcalina.com/privacy
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.mareaalcalina.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.mareaalcalina.com/.well-known/skills/index.json
 created: '2026-11-17'
 description: Marea Alcalina provides a digital catalog platform enabling businesses in Latin America to create online product catalogs and receive orders via WhatsApp. The service includes tools for menu creation, inventory management, payment integration with Stripe and PayPal, and analytics to help merchants grow. It targets small and medium enterprises seeking a simple, WhatsApp‑based e‑commerce solution.
 image: https://marea-alcalina-resources.s3.amazonaws.com/marea_alcalina_logo.png
@@ -239,13 +259,13 @@ modified: '2026-11-17'
 name: Marea Alcalina
 nav: Providers
 network: true
-overview: 'Marea Alcalina publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Me API, Storefronts API, Users API, and 1 more. Tagged areas include Company.
+overview: 'Marea Alcalina publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Me API, Storefronts API, Users API, and 1 more. Tagged areas include Company.
 
 
   The Marea Alcalina catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Marea Alcalina''s developer surface includes authentication, changelog, getting-started guide, API reference, documentation, engineering blog, pricing, and 22 more developer resources.'
+  Marea Alcalina''s developer surface includes authentication, changelog, getting-started guide, API reference, documentation, engineering blog, pricing, and 25 more developer resources.'
 random_paper: 23
 rate_limits:
 - limit_count: 4
@@ -266,32 +286,46 @@ rules:
   slug: mareaalcalina-com-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 45.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 11.3
       weight: 0.15
-    base: 46.18
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 45.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.71
+    uncapped: 45.21
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.6
   facets:
-    access_clarity: 25.5
+    access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 63.0
-    developer_ergonomics: 52.4
-    discoverability: 57.1
+    contract_quality: 77.0
+    developer_ergonomics: 52.8
+    discoverability: 64.3
     operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -306,13 +340,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
+screenshot: https://apis.io/screenshots/mareaalcalina-com/mareaalcalina-com-2026-12-08T230102.png
 security:
 - kind: authentication
   name: Marea Alcalina Authentication
@@ -321,7 +356,7 @@ security:
 - kind: domain-security
   name: Marea Alcalina Domain Security
   slug: mareaalcalina-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: mareaalcalina-com
 tags:
 - Company

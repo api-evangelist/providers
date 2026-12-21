@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 3
@@ -87,7 +91,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/orchis-ai/capabilities/orchis-ai-capability-edges.yml
-  title: ''
+  title: Orchis.ai LLC Business Capability Map
   type: CapabilityMap
   url: capabilities/orchis-ai-capability-edges.yml
 - group: agent
@@ -165,7 +169,7 @@ overview: 'Orchis.ai LLC publishes 1 API contract, indexed on the [APIs.io](http
 
 
   Orchis.ai LLC''s developer surface includes changelog, authentication, and 12 more developer resources.'
-random_paper: 27
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -185,10 +189,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -0.16
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 14.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -198,9 +202,9 @@ score:
       weight: 0.1
     base: 27.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.88
+    uncapped: 26.94
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -229,9 +233,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -244,7 +248,7 @@ security:
 - kind: domain-security
   name: Orchis.ai LLC Domain Security
   slug: orchis-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: orchis-ai
 tags:
 - Artificial Intelligence

@@ -4,6 +4,6 @@ layout: provider
 name: properties
 nav: Providers
 network: true
-random_paper: 9
+random_paper: 21
 slug: properties
 ---

@@ -6,34 +6,34 @@
   {
    "band": "exemplar",
    "label": "Exemplar",
-   "range": "66.5+",
+   "range": "66.6+",
    "blurb": "Reference-quality API operations across every facet.",
-   "count": 3,
-   "shown": 3,
+   "count": 2,
+   "shown": 2,
    "providers": [
     {
      "name": "Moneyhub",
      "slug": "moneyhub",
      "description": "Moneyhub is a UK open banking and open finance platform, headquartered in London with offices in Bristol and Ljubljana, that lets banks, pension providers, wealth managers, insurers and fintechs embed account aggregation, transaction data enrichment, financial insight and account-to-account payment initiation into their own products. Regulated by the FCA as an Account Information Service Provider (AISP), Payment Initiation Service Provider (PISP) and Credit Information Services Provider (CISP), Moneyhub ships a genuinely API-first surface: a RESTful, Swagger/OpenAPI-documented Data & Intelligence API for AIS aggregation, enrichment and affordability, and an Open Banking Payments API that initiates instant Faster Payments over the UK's Open Banking rails as a cheaper alternative to cards and direct debits. Authentication and payment consent run entirely through an OpenID Connect / OAuth2 identity layer at identity.moneyhub.co.uk, with client-credentials, authorization-code and jwt-bearer grants and fine-grained scopes for data and payment initiation.",
      "screenshot": "https://artifacts.apis.io/moneyhub/screenshots/moneyhub-2026-08-07T184155.png",
-     "score": 72.5,
+     "score": 73.7,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 73.2,
-      "contract_quality": 80.1,
+      "contract_quality": 81.2,
       "contract_governance": 35.6,
       "operational_transparency": 78.6,
       "developer_ergonomics": 66.4,
       "access_clarity": 66.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 52.8,
+      "score": 59.1,
       "matched_via": "tags",
       "jurisdictions_satisfied": 2,
       "jurisdictions": [
@@ -47,7 +47,7 @@
        }
       ]
      },
-     "agent_score": 47.3,
+     "agent_score": 49.7,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -57,7 +57,7 @@
       "auth_clarity": "served",
       "idempotency": false,
       "error_semantics": "verified",
-      "openapi_examples": "partial",
+      "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
       "agent_skills": "documented",
@@ -77,19 +77,117 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Open Banking & A2A Payments",
      "rank": 1
     },
     {
+     "name": "Token.io",
+     "slug": "token-io",
+     "description": "Token.io is an Open Banking infrastructure provider offering A2A (Account-to-Account) payments and account information services across Europe. Founded in 2016 and FCA-authorised since 2018, Token.io was the first payment initiation service provider to conduct an end-to-end PSD2-compliant Open Banking transaction. The Token.io platform connects developers and TPPs to over 4,000 banks via a single standardised API supporting Payment Initiation Services (PIS), Account Information Services (AIS), Variable Recurring Payments (VRP), refunds, payouts, settlement accounts, account verification, and Pay-by-Link checkout. Used by merchants, PSPs, fintechs, PFM apps, and platform businesses to replace card-rail payments and aggregate multibank data.",
+     "screenshot": "https://artifacts.apis.io/token-io/screenshots/token-io-2026-06-20T195438.png",
+     "score": 69.7,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 73.3,
+      "contract_quality": 65.4,
+      "contract_governance": 35.6,
+      "operational_transparency": 61.9,
+      "developer_ergonomics": 82.0,
+      "access_clarity": 78.7
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Banking & Open Finance",
+      "regime_id": "banking_open_finance",
+      "score": 35.8,
+      "matched_via": "tags",
+      "jurisdictions_satisfied": 2,
+      "jurisdictions": [
+       {
+        "standard": "eidas",
+        "jurisdiction": "EU"
+       },
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       },
+       {
+        "standard": "psd2",
+        "jurisdiction": "EU"
+       },
+       {
+        "standard": "uk-open-banking",
+        "jurisdiction": "UK"
+       }
+      ]
+     },
+     "agent_score": 51.5,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "verified",
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "three_quarters",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "tier": "Open Banking & A2A Payments",
+     "rank": 2
+    }
+   ],
+   "open": true
+  },
+  {
+   "band": "strong",
+   "label": "Strong",
+   "range": "54.4 – 66.5",
+   "blurb": "Solid contracts, transparent operations, and an easy start.",
+   "count": 5,
+   "shown": 5,
+   "providers": [
+    {
      "name": "Revolut",
      "slug": "revolut",
      "description": "Revolut is a global financial technology company providing banking, payments, cards, foreign exchange, savings, and crypto services to retail and business customers. Its developer platform publishes several distinct REST APIs: the Business API (accounts, transfers, payments, counterparties, cards, webhooks), the Merchant API (online card acquiring, orders, captures, refunds, subscriptions), the Open Banking API (UK Open Banking / PSD2 account information and payment initiation, FAPI-secured with detached JWS), the Crypto Ramp API (fiat-to-crypto on/off ramp for partners), and the Revolut X crypto exchange API (balances, orders, trades, market data). Revolut publishes official OpenAPI specifications and Agent Skills on GitHub.",
      "screenshot": "https://artifacts.apis.io/revolut/screenshots/revolut-2026-08-17T081548.png",
-     "score": 69.6,
-     "band": "exemplar",
-     "band_label": "Exemplar",
+     "score": 66.0,
+     "band": "strong",
+     "band_label": "Strong",
      "facets": {
       "discoverability": 71.4,
       "contract_quality": 79.1,
@@ -98,13 +196,13 @@
       "developer_ergonomics": 73.3,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 59.1,
+      "score": 53.8,
       "matched_via": "tags",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -144,105 +242,102 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Cross-Border & Money Movement",
-     "rank": 2
+     "rank": 3
     },
     {
-     "name": "Token.io",
-     "slug": "token-io",
-     "description": "Token.io is an Open Banking infrastructure provider offering A2A (Account-to-Account) payments and account information services across Europe. Founded in 2016 and FCA-authorised since 2018, Token.io was the first payment initiation service provider to conduct an end-to-end PSD2-compliant Open Banking transaction. The Token.io platform connects developers and TPPs to over 4,000 banks via a single standardised API supporting Payment Initiation Services (PIS), Account Information Services (AIS), Variable Recurring Payments (VRP), refunds, payouts, settlement accounts, account verification, and Pay-by-Link checkout. Used by merchants, PSPs, fintechs, PFM apps, and platform businesses to replace card-rail payments and aggregate multibank data.",
-     "screenshot": "https://artifacts.apis.io/token-io/screenshots/token-io-2026-06-20T195438.png",
-     "score": 67.6,
-     "band": "exemplar",
-     "band_label": "Exemplar",
+     "name": "Wise",
+     "slug": "wise",
+     "description": "Wise (formerly TransferWise) provides cross-border payments and multi-currency accounts for personal and business customers. The Wise Platform API exposes profiles, balances, transfers, recipients, quotes, multi-currency accounts, cards, statements, and webhooks.",
+     "screenshot": "https://artifacts.apis.io/wise/screenshots/wise-2026-06-20T201536.png",
+     "score": 66.0,
+     "band": "strong",
+     "band_label": "Strong",
      "facets": {
-      "discoverability": 73.3,
-      "contract_quality": 65.2,
+      "discoverability": 85.7,
+      "contract_quality": 74.3,
       "contract_governance": 35.6,
-      "operational_transparency": 61.9,
-      "developer_ergonomics": 82.0,
-      "access_clarity": 78.7
+      "operational_transparency": 64.3,
+      "developer_ergonomics": 57.6,
+      "access_clarity": 59.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 22.0,
+      "score": 28.9,
       "matched_via": "tags"
      },
-     "agent_score": 51.5,
-     "agent_band": "agent-ready",
+     "agent_score": 48.7,
+     "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
       "reversibility_documented": "verified",
-      "mcp_server": "documented",
-      "auth_clarity": "served",
-      "idempotency": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "verified",
       "error_semantics": "verified",
-      "openapi_examples": "partial",
-      "rate_limit_signal": "documented",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "verified",
       "event_surface_described": "verified",
       "agent_skills": "documented",
-      "well_known_catalog": false,
+      "well_known_catalog": true,
       "consent_identity": false,
       "agent_card": false,
       "dry_run_mode": false,
-      "delegated_identity": "served",
+      "delegated_identity": false,
       "protected_resource_metadata": false,
-      "dynamic_client_registration": true,
+      "dynamic_client_registration": false,
       "agentic_commerce": false,
       "pagination_ratio": false,
       "operation_distinctiveness": "mostly",
-      "mcp_tool_quality": "three_quarters",
+      "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
-      "markdown_negotiation": true,
+      "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "tier": "Open Banking & A2A Payments",
-     "rank": 3
-    }
-   ],
-   "open": true
-  },
-  {
-   "band": "strong",
-   "label": "Strong",
-   "range": "54.3 – 66.4",
-   "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 2,
-   "shown": 2,
-   "providers": [
+     "tier": "Cross-Border & Money Movement",
+     "rank": 4
+    },
     {
      "name": "Paymentsense",
      "slug": "paymentsense",
      "description": "Paymentsense is a United Kingdom payment processing company that provides card payment acceptance to small and medium-sized businesses through card machines (PDQ terminals), online payment gateways, and EPOS integrations. Now part of Dojo, its developer-facing surface centers on the Connect platform, a cloud-hosted integration layer that gives each merchant an isolated host so point-of-sale and hospitality software can drive card terminals without touching card data. Paymentsense publishes a genuine public developer portal at docs.connect.paymentsense.cloud with interactive Swagger reference docs and downloadable OpenAPI/Swagger specifications for the Connect REST API (Pay-At-Counter and Pay-At-Table terminal integration, versions v0/v1/v2) and the Connect-E REST API for online/e-commerce card payments, plus a documented WebSockets interface. Authentication is HTTP Basic using a per-merchant API key supplied by Paymentsense. A separate merchant/software-house management portal at developers.paymentsense.com sits behind Google sign-in.",
      "screenshot": "https://artifacts.apis.io/paymentsense/screenshots/paymentsense-2026-08-07T191642.png",
-     "score": 64.5,
+     "score": 64.6,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
       "discoverability": 78.6,
-      "contract_quality": 62.9,
+      "contract_quality": 63.1,
       "contract_governance": 31.8,
       "operational_transparency": 40.5,
       "developer_ergonomics": 64.5,
       "access_clarity": 87.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 33.9,
+      "score": 34.2,
       "matched_via": "tags"
      },
      "agent_score": 33.0,
@@ -275,35 +370,46 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways & PSPs",
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "Modulr",
      "slug": "modulr",
      "description": "Modulr is a United Kingdom-based embedded payments and Banking-as-a-Service platform that lets businesses and software platforms open programmable eMoney accounts and move money automatically via a single API. As a licensed e-money institution and direct participant in the UK Faster Payments and Bacs schemes (with SEPA reach in the EU through its Dutch entity), Modulr provides the underlying accounts, payment rails, card issuing, and Open Banking connectivity that fintechs, payroll providers, lenders, marketplaces, and travel and accounting platforms embed into their own products. Its REST API covers account creation, inbound and outbound payments (including bulk, batch, future-dated and SWIFT international), virtual and physical card issuing, Bacs Direct Debit collection, KYC/KYB customer onboarding, Confirmation of Payee and Verification of Payee, Payment Initiation Services and Variable Recurring Payments under Open Banking, plus a rich webhook notification layer. Modulr is API-native: it publishes a genuine public developer portal on ReadMe with reference docs and a downloadable OpenAPI 3.1 definition, and offers a self-serve sandbox.",
      "screenshot": "https://artifacts.apis.io/modulr/screenshots/modulr-2026-08-07T184038.png",
-     "score": 60.7,
+     "score": 60.9,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
       "discoverability": 75.0,
-      "contract_quality": 60.2,
+      "contract_quality": 60.4,
       "contract_governance": 18.2,
       "operational_transparency": 59.5,
       "developer_ergonomics": 71.5,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 24.1,
-      "matched_via": "tags"
+      "score": 24.9,
+      "matched_via": "tags",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "uk-open-banking",
+        "jurisdiction": "UK"
+       }
+      ]
      },
      "agent_score": 52.5,
      "agent_band": "agent-native",
@@ -335,63 +441,56 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Embedded Finance & BaaS",
-     "rank": 5
-    }
-   ],
-   "open": true
-  },
-  {
-   "band": "developing",
-   "label": "Developing",
-   "range": "39.3 – 54.2",
-   "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 14,
-   "shown": 14,
-   "providers": [
+     "rank": 6
+    },
     {
-     "name": "Dojo",
-     "slug": "dojo",
-     "description": "Dojo is a United Kingdom payments company (Paymentsense trading as Dojo, headquartered in London) that provides card acquiring and payment processing for in-person, online, and omnichannel merchants. It combines Dojo card machines and terminals, a payment gateway, and merchant tooling (bookings, EPOS integrations, business banking-style accounts) into a single acquirer-processor stack aimed at UK small and mid-market businesses and hospitality. Dojo is genuinely API-native and publishes a public developer portal at docs.dojo.tech with a REST API for payment intents, customers, refunds, captures, terminals, and webhooks, alongside separate specs for transactions, EPOS data ingestion, and Tap to Pay on iPhone. Authentication is a secret API key sent in the Authorization header (sandbox sk_sandbox_ and production sk_prod_ prefixes), and the platform supports webhook event subscriptions. Positioned within the UK's dense card-acquiring and PSP cluster alongside players like Checkout.com and SumUp.",
-     "screenshot": "https://artifacts.apis.io/dojo/screenshots/dojo-2026-07-25T212236.png",
-     "score": 53.7,
-     "band": "developing",
-     "band_label": "Developing",
+     "name": "TrueLayer",
+     "slug": "truelayer",
+     "description": "TrueLayer is Europe's leading open banking platform providing unified access to bank data, payments, payouts, refunds, and variable recurring payments across the UK and EU. TrueLayer connects to 69+ financial institutions and enables instant bank payments, data enrichment, and account verification through a single API.",
+     "screenshot": "https://artifacts.apis.io/truelayer/screenshots/truelayer-2026-06-20T195753.png",
+     "score": 58.6,
+     "band": "strong",
+     "band_label": "Strong",
      "facets": {
-      "discoverability": 78.6,
-      "contract_quality": 61.9,
-      "contract_governance": 18.2,
-      "operational_transparency": 50.0,
-      "developer_ergonomics": 59.9,
-      "access_clarity": 31.9
+      "discoverability": 86.7,
+      "contract_quality": 66.6,
+      "contract_governance": 31.8,
+      "operational_transparency": 57.1,
+      "developer_ergonomics": 57.4,
+      "access_clarity": 46.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
-      "score": 27.7,
+      "regime": "Banking & Open Finance",
+      "regime_id": "banking_open_finance",
+      "score": 32.8,
       "matched_via": "tags"
      },
-     "agent_score": 37.9,
-     "agent_band": "agent-ready",
+     "agent_score": 51.4,
+     "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
       "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
+      "mcp_server": "verified",
+      "auth_clarity": "served",
       "idempotency": "verified",
       "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
       "event_surface_described": "verified",
       "agent_skills": "documented",
-      "well_known_catalog": false,
-      "consent_identity": "signal",
+      "well_known_catalog": true,
+      "consent_identity": false,
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": false,
@@ -403,20 +502,99 @@
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
-      "markdown_negotiation": "na",
+      "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "most",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "tier": "Gateways & PSPs",
-     "rank": 6
+     "tier": "Open Banking & A2A Payments",
+     "rank": 7
+    }
+   ],
+   "open": true
+  },
+  {
+   "band": "developing",
+   "label": "Developing",
+   "range": "39.4 – 54.3",
+   "blurb": "Real signal across most facets with visible, nameable gaps.",
+   "count": 12,
+   "shown": 12,
+   "providers": [
+    {
+     "name": "Yapily",
+     "slug": "yapily",
+     "description": "Yapily provides a unified Open Banking API connecting to over 2,000 banks across the United Kingdom and Europe. The platform supports Account Information (AISP) and Payment Initiation (PISP) services, including variable recurring payments, transaction enrichment, and hosted consent pages. It is FCA‑authorised in the UK and regulated by the Bank of Lithuania for EU coverage, enabling enterprises to integrate banking data and payments without holding their own PSD2 licences. countries. The platform provides AISP (Account Information) and PISP (Payment Initiation) capabilities, Variable Recurring Payments (VRP), transaction enrichment (Data Plus), Account Validation, and Hosted Payment/Consent Pages. Yapily Connect Ltd is FCA-authorised in the UK and Yapily Connect UAB is authorised by the Bank of Lithuania for EU coverage, allowing customers to launch without holding their own PSD2 permissions.",
+     "screenshot": "https://artifacts.apis.io/yapily/screenshots/yapily-2026-06-20T201736.png",
+     "score": 52.3,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 78.6,
+      "contract_quality": 81.1,
+      "contract_governance": 31.8,
+      "operational_transparency": 47.6,
+      "developer_ergonomics": 59.9,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Banking & Open Finance",
+      "regime_id": "banking_open_finance",
+      "score": 17.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 44.1,
+     "agent_band": "agent-native",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "verified",
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": "verified",
+      "agent_skills": "verified",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "partial",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "tier": "Open Banking & A2A Payments",
+     "rank": 8
     },
     {
      "name": "Trust Payments",
      "slug": "trust-payments",
      "description": "Trust Payments is a London-headquartered payment gateway and processor (formerly Secure Trading / SecureTrading) operating across the United Kingdom, Europe, and the United States. It offers online, in-store point-of-sale, unattended, and mobile card acceptance, acquiring, alternative and local payment methods, tokenisation, recurring billing, payouts, and 3-D Secure authentication through its TRU Connect gateway. The developer surface centres on the Secure Trading Payment Platform (STPP) - a server-to-server JSON Webservices API for processing (AUTH, ACCOUNTCHECK, REFUND, SUBSCRIPTION, TRANSACTIONUPDATE, and TRANSACTIONQUERY), a JWT-authenticated client-side JavaScript Library for PCI-reduced hosted card fields, and mobile SDKs, all documented as reference articles in the Trust Payments help centre with Python, PHP, ReactJS, and Swift libraries published under the SecureTrading GitHub organisation. Trust Payments does not publish a downloadable OpenAPI/Swagger definition; production Webservices access requires PCI certification, account approval, and credential (key) exchange, so the surface is documentation-and-SDK driven rather than open self-serve.",
      "screenshot": "https://artifacts.apis.io/trust-payments/screenshots/trust-payments-2026-08-17T082454.png",
-     "score": 51.1,
+     "score": 51.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -427,13 +605,13 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 33.9,
+      "score": 34.2,
       "matched_via": "tags",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -473,17 +651,156 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways & PSPs",
-     "rank": 7
+     "rank": 9
+    },
+    {
+     "name": "Dojo",
+     "slug": "dojo",
+     "description": "Dojo is a United Kingdom payments company (Paymentsense trading as Dojo, headquartered in London) that provides card acquiring and payment processing for in-person, online, and omnichannel merchants. It combines Dojo card machines and terminals, a payment gateway, and merchant tooling (bookings, EPOS integrations, business banking-style accounts) into a single acquirer-processor stack aimed at UK small and mid-market businesses and hospitality. Dojo is genuinely API-native and publishes a public developer portal at docs.dojo.tech with a REST API for payment intents, customers, refunds, captures, terminals, and webhooks, alongside separate specs for transactions, EPOS data ingestion, and Tap to Pay on iPhone. Authentication is a secret API key sent in the Authorization header (sandbox sk_sandbox_ and production sk_prod_ prefixes), and the platform supports webhook event subscriptions. Positioned within the UK's dense card-acquiring and PSP cluster alongside players like Checkout.com and SumUp.",
+     "screenshot": "https://artifacts.apis.io/dojo/screenshots/dojo-2026-07-25T212236.png",
+     "score": 51.0,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 78.6,
+      "contract_quality": 61.9,
+      "contract_governance": 18.2,
+      "operational_transparency": 50.0,
+      "developer_ergonomics": 59.9,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 28.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 38.1,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "verified",
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "most",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "tier": "Gateways & PSPs",
+     "rank": 10
+    },
+    {
+     "name": "Form3",
+     "slug": "form3",
+     "description": "Form3 is a United Kingdom-headquartered, cloud-native payments technology company offering account-to-account payment processing as a single, unified REST API to banks and fintechs. Founded in 2016 and headquartered in London, Form3 runs a fully managed, Payments-as-a-Service platform that connects customers to domestic and cross-border schemes - UK Faster Payments, Bacs and CHAPS, SEPA Credit Transfer, SEPA Instant and SEPA Direct Debit, and US instant rails - alongside Confirmation of Payee / Verification of Payee name-checking, direct debit mandate management, scheme-addressable account identification, event notifications (webhooks), and full audit trails. Its public API is REST built on the json:api specification, documented at api-docs.form3.tech with a downloadable Swagger 2.0 definition, and authenticated with OAuth2 client-credentials plus HTTP Message Signatures request signing and, in some environments, mutual TLS. Form3 is API-native and developer-facing but is a regulated B2B rail rather than an open self-serve signup product; production access is contracted.",
+     "screenshot": "https://artifacts.apis.io/form3/screenshots/form3-2026-07-25T214957.png",
+     "score": 50.6,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 71.1,
+      "contract_governance": 22.0,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 36.5,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 42.0,
+      "matched_via": "tags",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "psd2",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 40.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "negotiable",
+      "idempotency": "derived",
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "paginated",
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "tier": "Embedded Finance & BaaS",
+     "rank": 11
     },
     {
      "name": "GoCardless",
      "slug": "gocardless",
      "description": "GoCardless is a global account-to-account payments platform specializing in pull-based bank debit (UK Bacs, SEPA Direct Debit, ACH, BECS, PAD, Autogiro) and open-banking instant bank payments, used by businesses to collect recurring subscriptions, invoices, and one-off payments directly from customer bank accounts. The GoCardless REST API exposes customers, bank accounts, mandates, payments, payouts, subscriptions, refunds, events, webhooks, and verification flows. Authentication uses Bearer access tokens issued from the dashboard, with separate sandbox and live environments; every request must include a GoCardless-Version header.",
      "screenshot": "https://artifacts.apis.io/gocardless/screenshots/gocardless-2026-06-20T181944.png",
-     "score": 50.2,
+     "score": 49.6,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -494,13 +811,13 @@
       "developer_ergonomics": 44.2,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 31.5,
+      "score": 27.5,
       "matched_via": "tags"
      },
      "agent_score": 50.3,
@@ -533,54 +850,66 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "most",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Open Banking & A2A Payments",
-     "rank": 8
+     "rank": 12
     },
     {
-     "name": "Form3",
-     "slug": "form3",
-     "description": "Form3 is a United Kingdom-headquartered, cloud-native payments technology company offering account-to-account payment processing as a single, unified REST API to banks and fintechs. Founded in 2016 and headquartered in London, Form3 runs a fully managed, Payments-as-a-Service platform that connects customers to domestic and cross-border schemes - UK Faster Payments, Bacs and CHAPS, SEPA Credit Transfer, SEPA Instant and SEPA Direct Debit, and US instant rails - alongside Confirmation of Payee / Verification of Payee name-checking, direct debit mandate management, scheme-addressable account identification, event notifications (webhooks), and full audit trails. Its public API is REST built on the json:api specification, documented at api-docs.form3.tech with a downloadable Swagger 2.0 definition, and authenticated with OAuth2 client-credentials plus HTTP Message Signatures request signing and, in some environments, mutual TLS. Form3 is API-native and developer-facing but is a regulated B2B rail rather than an open self-serve signup product; production access is contracted.",
-     "screenshot": "https://artifacts.apis.io/form3/screenshots/form3-2026-07-25T214957.png",
-     "score": 50.0,
+     "name": "Tribe Payments",
+     "slug": "tribe-payments",
+     "description": "Tribe Payments is a London, United Kingdom-based payments technology company and issuer/acquirer processor that gives banks, acquirers, and fintechs a modular, API-driven platform to launch card and payment products without building core processing in-house. Built around its ISAAC processing engine, Tribe spans card issuing (issuer processing), merchant acquiring and a payment gateway, POS/SoftPOS terminal management, tokenization, fraud and risk monitoring, 3D Secure, digital wallets, Open Banking (PSD2 account-to-account payment initiation and account information), and Bank Connect / Banking-as-a-Service. Tribe positions itself as developer-led, publishing an extensive public API reference at doc.tribepayments.com; sandbox access is granted on request rather than through fully open self-service signup. Its home market is the United Kingdom, where PSD2/Open Banking and the Faster Payments and Bacs rails operated by Pay.UK anchor a dense cluster of API-native payment providers.",
+     "screenshot": "https://artifacts.apis.io/tribe-payments/screenshots/tribe-payments-2026-08-17T082436.png",
+     "score": 49.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
-      "discoverability": 75.0,
-      "contract_quality": 69.1,
-      "contract_governance": 22.0,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 36.5,
-      "access_clarity": 40.4
+      "discoverability": 80.4,
+      "contract_quality": 65.6,
+      "contract_governance": 35.6,
+      "operational_transparency": 45.2,
+      "developer_ergonomics": 31.9,
+      "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 41.1,
+      "score": 39.3,
       "matched_via": "tags",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
+       {
+        "standard": "berlin-group-nextgenpsd2",
+        "jurisdiction": "EU"
+       },
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       },
        {
         "standard": "psd2",
         "jurisdiction": "EU"
        }
       ]
      },
-     "agent_score": 35.9,
-     "agent_band": "agent-ready",
+     "agent_score": 39.1,
+     "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
       "reversibility_documented": "documented",
       "mcp_server": false,
-      "auth_clarity": "negotiable",
-      "idempotency": "derived",
+      "auth_clarity": "bearer",
+      "idempotency": "verified",
       "error_semantics": "verified",
-      "openapi_examples": false,
+      "openapi_examples": "verified",
       "rate_limit_signal": false,
       "event_surface_described": "verified",
       "agent_skills": "documented",
@@ -593,24 +922,92 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false,
       "pagination_ratio": "paginated",
-      "operation_distinctiveness": "mostly",
+      "operation_distinctiveness": false,
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "tier": "Embedded Finance & BaaS",
-     "rank": 9
+     "tier": "Issuer-Processors",
+     "rank": 13
+    },
+    {
+     "name": "SumUp",
+     "slug": "sumup",
+     "description": "European mobile payment and POS platform with REST APIs for creating checkout links, managing card readers, processing payments, tracking transactions, and accessing payout data. SumUp serves over 4 million merchants in 37 markets with built-in fraud protection, sandbox environments for testing, and SDKs for multiple programming languages.",
+     "screenshot": "https://artifacts.apis.io/sumup/screenshots/sumup-2026-06-20T194647.png",
+     "score": 47.9,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 68.3,
+      "contract_quality": 66.6,
+      "contract_governance": 9.8,
+      "operational_transparency": 47.6,
+      "developer_ergonomics": 34.2,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 25.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 61.7,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": "verified",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": "verified",
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": true,
+      "cli": "na",
+      "oss_license_coverage": "full",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "tier": "Gateways & PSPs",
+     "rank": 14
     },
     {
      "name": "Cardstream",
      "slug": "cardstream",
      "description": "Cardstream is an independent United Kingdom payment gateway providing a white-label payment platform that banks, PSPs, ISOs, acquirers and software companies resell under their own brand. It connects merchants to card schemes (Visa, Mastercard), digital wallets and 150+ Alternative Payment Methods from a single integration, with PCI DSS Level 1 processing, tokenisation, recurring billing, 3-D Secure 2 authentication, risk and fraud checking, and dynamic currency conversion. Its developer surface is a mature form-post gateway API exposed through three integration methods — Hosted (Hosted Payment Pages and Hosted Payment Fields), Direct (server-to-server), and Batch — documented in a public GitBook integration guide and supported by SDKs for PHP, Java, Node.js, Go, Ruby, C#, iOS and Android plus e-commerce modules. Requests are HTTP POST with application/x-www-form-urlencoded fields authenticated by merchantID plus optional password, HMAC message signing and IP allow-listing; the gateway does not publish a downloadable OpenAPI/Swagger definition or a JSON/REST surface.",
      "screenshot": "https://artifacts.apis.io/cardstream/screenshots/cardstream-2026-07-25T204520.png",
-     "score": 46.6,
+     "score": 46.5,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -621,13 +1018,13 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 30.4,
+      "score": 29.8,
       "matched_via": "tags",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -667,77 +1064,21 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways & PSPs",
-     "rank": 10
-    },
-    {
-     "name": "SumUp",
-     "slug": "sumup",
-     "description": "European mobile payment and POS platform with REST APIs for creating checkout links, managing card readers, processing payments, tracking transactions, and accessing payout data. SumUp serves over 4 million merchants in 37 markets with built-in fraud protection, sandbox environments for testing, and SDKs for multiple programming languages.",
-     "screenshot": "https://artifacts.apis.io/sumup/screenshots/sumup-2026-06-20T194647.png",
-     "score": 46.3,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 68.3,
-      "contract_quality": 66.6,
-      "contract_governance": 9.8,
-      "operational_transparency": 47.6,
-      "developer_ergonomics": 34.2,
-      "access_clarity": 40.4
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
-      "score": 25.0,
-      "matched_via": "tags"
-     },
-     "agent_score": 56.8,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": "verified",
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "derived",
-      "event_surface_described": "verified",
-      "agent_skills": "verified",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "served",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "tier": "Gateways & PSPs",
-     "rank": 11
+     "rank": 15
     },
     {
      "name": "Cashflows",
      "slug": "cashflows",
      "description": "Cashflows is a United Kingdom payment gateway and card acquirer, headquartered in London and a principal member of Visa and Mastercard, that helps businesses accept, process, and manage card payments across online, in-app, and in-person channels. Its product family spans a REST Cashflows Gateway (payment jobs, captures, refunds, tokenisation, recurring payments, and webhooks), hosted and embedded checkout, a cardholder-not-present Payments API with 3-D Secure, a Remote Authentication API for connecting to the acquiring network, and an In-Person Payments API served locally from Kinetic PCI-PTS terminals. Cashflows ships a genuine self-serve developer portal at developer.cashflows.com with reference documentation, a dedicated integration/sandbox environment, and webhook-based payment notifications, but it does not publish a downloadable OpenAPI/Swagger definition or a public Postman collection; its API reference is hand-authored HTML. Authentication is header-based (ConfigurationId plus a SHA-512 request hash for the Gateway, and auth_id/auth_pass for Remote Authentication) rather than OAuth.",
      "screenshot": "https://artifacts.apis.io/cashflows/screenshots/cashflows-2026-07-25T204721.png",
-     "score": 45.8,
+     "score": 45.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -748,13 +1089,13 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 29.5,
+      "score": 30.0,
       "matched_via": "tags",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -794,70 +1135,14 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways & PSPs",
-     "rank": 12
-    },
-    {
-     "name": "TrueLayer",
-     "slug": "truelayer",
-     "description": "TrueLayer is Europe's leading open banking platform providing unified access to bank data, payments, payouts, refunds, and variable recurring payments across the UK and EU. TrueLayer connects to 69+ financial institutions and enables instant bank payments, data enrichment, and account verification through a single API.",
-     "screenshot": "https://artifacts.apis.io/truelayer/screenshots/truelayer-2026-06-20T195753.png",
-     "score": 44.3,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 75.0,
-      "contract_quality": 58.5,
-      "contract_governance": 27.3,
-      "operational_transparency": 42.9,
-      "developer_ergonomics": 53.5,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Banking & Open Finance",
-      "regime_id": "banking_open_finance",
-      "score": 25.2,
-      "matched_via": "tags"
-     },
-     "agent_score": 40.4,
-     "agent_band": "agent-native",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": "verified",
-      "auth_clarity": "bearer",
-      "idempotency": "verified",
-      "error_semantics": "verified",
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": "documented",
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "tier": "Open Banking & A2A Payments",
-     "rank": 13
+     "rank": 16
     },
     {
      "name": "Volt",
@@ -875,13 +1160,13 @@
       "developer_ergonomics": 59.4,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 18.1,
+      "score": 18.2,
       "matched_via": "tags"
      },
      "agent_score": 43.3,
@@ -914,173 +1199,42 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Open Banking & A2A Payments",
-     "rank": 14
-    },
-    {
-     "name": "Yapily",
-     "slug": "yapily",
-     "description": "Yapily is a UK-headquartered Open Banking platform that exposes a single REST API across 2,000+ banks in the UK and 18+ European countries. The platform provides AISP (Account Information) and PISP (Payment Initiation) capabilities, Variable Recurring Payments (VRP), transaction enrichment (Data Plus), Account Validation, and Hosted Payment/Consent Pages. Yapily Connect Ltd is FCA-authorised in the UK and Yapily Connect UAB is authorised by the Bank of Lithuania for EU coverage, allowing customers to launch without holding their own PSD2 permissions.",
-     "screenshot": "https://artifacts.apis.io/yapily/screenshots/yapily-2026-06-20T201736.png",
-     "score": 41.8,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 71.4,
-      "contract_quality": 74.6,
-      "contract_governance": 27.3,
-      "operational_transparency": 11.9,
-      "developer_ergonomics": 57.4,
-      "access_clarity": 8.5
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Banking & Open Finance",
-      "regime_id": "banking_open_finance",
-      "score": 11.8,
-      "matched_via": "tags"
-     },
-     "agent_score": 39.7,
-     "agent_band": "agent-native",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": "verified",
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": "verified",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "partial",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "tier": "Open Banking & A2A Payments",
-     "rank": 15
-    },
-    {
-     "name": "Tribe Payments",
-     "slug": "tribe-payments",
-     "description": "Tribe Payments is a London, United Kingdom-based payments technology company and issuer/acquirer processor that gives banks, acquirers, and fintechs a modular, API-driven platform to launch card and payment products without building core processing in-house. Built around its ISAAC processing engine, Tribe spans card issuing (issuer processing), merchant acquiring and a payment gateway, POS/SoftPOS terminal management, tokenization, fraud and risk monitoring, 3D Secure, digital wallets, Open Banking (PSD2 account-to-account payment initiation and account information), and Bank Connect / Banking-as-a-Service. Tribe positions itself as developer-led, publishing an extensive public API reference at doc.tribepayments.com; sandbox access is granted on request rather than through fully open self-service signup. Its home market is the United Kingdom, where PSD2/Open Banking and the Faster Payments and Bacs rails operated by Pay.UK anchor a dense cluster of API-native payment providers.",
-     "screenshot": "https://artifacts.apis.io/tribe-payments/screenshots/tribe-payments-2026-08-17T082436.png",
-     "score": 41.6,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 69.6,
-      "contract_quality": 53.1,
-      "contract_governance": 31.8,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 27.3,
-      "access_clarity": 29.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
-      "score": 33.9,
-      "matched_via": "tags",
-      "jurisdictions_satisfied": 1,
-      "jurisdictions": [
-       {
-        "standard": "berlin-group-nextgenpsd2",
-        "jurisdiction": "EU"
-       },
-       {
-        "standard": "gdpr",
-        "jurisdiction": "EU"
-       },
-       {
-        "standard": "psd2",
-        "jurisdiction": "EU"
-       }
-      ]
-     },
-     "agent_score": 38.3,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": "verified",
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": false,
-      "event_surface_described": "verified",
-      "agent_skills": "documented",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "paginated",
-      "operation_distinctiveness": false,
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "tier": "Issuer-Processors",
-     "rank": 16
+     "rank": 17
     },
     {
      "name": "Primer",
      "slug": "primer",
      "description": "Primer is a payment orchestration platform that enables merchants to build flexible payment flows across multiple processors through a single REST API integration. The platform provides intelligent routing, automatic fallback logic, fraud detection integrations, and a no-code Workflows builder for managing payment rules without engineering effort. Primer supports 60+ payment methods including cards, digital wallets, and regional alternatives such as iDEAL, Klarna, and Alipay. The platform delivers unified observability, reconciliation, and analytics across all connected payment providers, and processes billions of dollars monthly with 99.99% uptime.",
      "screenshot": "https://artifacts.apis.io/primer/screenshots/primer-2026-06-20T192104.png",
-     "score": 41.2,
+     "score": 41.6,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
       "discoverability": 66.1,
-      "contract_quality": 60.4,
+      "contract_quality": 61.2,
       "contract_governance": 23.5,
       "operational_transparency": 50.0,
       "developer_ergonomics": 31.4,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 25.0,
+      "score": 25.8,
       "matched_via": "tags"
      },
-     "agent_score": 38.3,
-     "agent_band": "agent-ready",
+     "agent_score": 39.2,
+     "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
@@ -1108,70 +1262,14 @@
       "dns_aid_index": "na",
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "oss_agent_tooling": true,
+      "cli": "na",
+      "oss_license_coverage": "most",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways & PSPs",
-     "rank": 17
-    },
-    {
-     "name": "Wise",
-     "slug": "wise",
-     "description": "Wise (formerly TransferWise) provides cross-border payments and multi-currency accounts for personal and business customers. The Wise Platform API exposes profiles, balances, transfers, recipients, quotes, multi-currency accounts, cards, statements, and webhooks.",
-     "screenshot": "https://artifacts.apis.io/wise/screenshots/wise-2026-06-20T201536.png",
-     "score": 40.5,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 60.8,
-      "contract_governance": 11.4,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 23.3,
-      "access_clarity": 17.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Banking & Open Finance",
-      "regime_id": "banking_open_finance",
-      "score": 18.1,
-      "matched_via": "tags"
-     },
-     "agent_score": 43.3,
-     "agent_band": "agent-native",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": "verified",
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "verified",
-      "event_surface_described": "verified",
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "mostly",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "tier": "Cross-Border & Money Movement",
      "rank": 18
     },
     {
@@ -1179,7 +1277,7 @@
      "slug": "thredd",
      "description": "Thredd (formerly Global Processing Services / GPS) is a London-headquartered issuer-processor and next-generation payments technology company, founded in 2007, rebranded to Thredd in 2023, and backed by Advent International. It provides card issuing and issuer processing for fintechs, neobanks, banking-as-a-service platforms, and program managers across Mastercard, Visa, and Discover, spanning 40+ countries, with real-time transaction authorization (External Host Interface / EHI), digital-wallet tokenization (Apple Pay, Google Pay), 3-D Secure / strong customer authentication, card controls, and fraud / scam detection. Its home market is the United Kingdom. Thredd ships a genuine public developer surface: a self-serve Developer Portal (devportal.thredd.com) that grants a sandbox client id and secret, an API Hub REST API at api.thredd.com, and a ReadMe-hosted API reference (cardsapidocs.thredd.com) documenting roughly 129 endpoints across more than a dozen product OpenAPI definitions (core cards, transactions, credit, custom PAN, card limits, card controls, digital wallets, 3DS, ACH, open banking, alias directory, and web services). Authentication is FAPI-grade OAuth2 client-credentials using private_key_jwt client assertions over mutual TLS, brokered by Cloudentity with Raidiam Connect acting as the certificate authority; webhooks and event subscriptions are supported. The underlying OpenAPI files render only through the hub and are not anonymously downloadable.",
      "screenshot": "https://artifacts.apis.io/thredd/screenshots/thredd-2026-08-17T082352.png",
-     "score": 39.8,
+     "score": 39.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1190,13 +1288,13 @@
       "developer_ergonomics": 46.5,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 34.8,
+      "score": 35.1,
       "matched_via": "tags",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -1206,14 +1304,14 @@
        }
       ]
      },
-     "agent_score": 25.4,
-     "agent_band": "agent-aware",
+     "agent_score": 33.5,
+     "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": false,
       "reversibility_documented": false,
       "mcp_server": false,
-      "auth_clarity": "bearer",
+      "auth_clarity": "served",
       "idempotency": "documented",
       "error_semantics": "documented",
       "openapi_examples": false,
@@ -1224,7 +1322,7 @@
       "consent_identity": false,
       "agent_card": false,
       "dry_run_mode": false,
-      "delegated_identity": false,
+      "delegated_identity": "served",
       "protected_resource_metadata": false,
       "dynamic_client_registration": false,
       "agentic_commerce": false,
@@ -1236,7 +1334,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Issuer-Processors",
      "rank": 19
@@ -1246,7 +1348,7 @@
   {
    "band": "thin",
    "label": "Thin",
-   "range": "26.2 – 39.2",
+   "range": "26.4 – 39.3",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
    "count": 7,
    "shown": 7,
@@ -1256,24 +1358,24 @@
      "slug": "checkout-com",
      "description": "Checkout.com is a global payment processor offering card acquiring, alternative payments, fraud, and connected accounts via a single API. Direct integrations with Visa, Mastercard, and APMs.",
      "screenshot": "https://artifacts.apis.io/checkout-com/screenshots/checkout-com-2026-06-20T174248.png",
-     "score": 38.4,
+     "score": 38.6,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 66.7,
-      "contract_quality": 66.7,
+      "contract_quality": 66.8,
       "contract_governance": 13.6,
       "operational_transparency": 19.0,
       "developer_ergonomics": 30.2,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 29.5,
+      "score": 31.0,
       "matched_via": "tags"
      },
      "agent_score": 48.6,
@@ -1306,7 +1408,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways & PSPs",
      "rank": 20
@@ -1316,7 +1422,7 @@
      "slug": "paysend",
      "description": "Paysend is a London-headquartered global fintech, founded in 2017, building a cross-border digital payments network that moves money to bank accounts, cards, and wallets across 170+ countries in 40+ currencies for more than 11 million consumers and a growing base of enterprise clients. Alongside its consumer money-transfer app, Paysend operates Paysend Enterprise, a business-facing payments platform whose developer surface is a single Payout API: one integration disburses funds worldwide to cards and accounts, with FX rate lookups, bank and card tokenization utilities, partner statements, and balance queries. The API is a partner-provisioned, enterprise integration (United Kingdom home market) rather than a fully public self-serve product — authentication is API key plus HMAC digital signature (X-OPP-Signature), requests are idempotent via a request id and date, and payout status is delivered through configurable webhook notifications. Paysend documents this surface openly on a Docusaurus developer portal with a sandbox mock service, but does not publish a downloadable OpenAPI/Swagger definition or a public base URL.",
      "screenshot": "https://artifacts.apis.io/paysend/screenshots/paysend-2026-08-07T191655.png",
-     "score": 38.0,
+     "score": 38.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1327,13 +1433,13 @@
       "developer_ergonomics": 62.8,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 25.0,
+      "score": 25.8,
       "matched_via": "tags",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -1377,7 +1483,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Cross-Border & Money Movement",
      "rank": 21
@@ -1387,7 +1497,7 @@
      "slug": "worldfirst",
      "description": "WorldFirst is a United Kingdom-founded cross-border payments and money-movement company, headquartered in London and owned by Ant Group (Alipay) since 2019. It gives online sellers, marketplaces, and SMEs a multi-currency World Account to collect, hold, convert, and send money across borders, alongside a World Card for multi-currency spending and marketplace/supplier payouts. Its home market is the United Kingdom, but its book is global e-commerce and cross-border trade, serving merchants selling on Amazon and other marketplaces. WorldFirst ships a genuine, API-native developer platform at developers.worldfirst.com built on Ant Group's Antom-style gateway (open-sea/open-eu/open-na hosts, /amsin/api/v1 paths): a RESTful, JSON, HTTPS-only interface segmented into an Enterprise Solution (account, beneficiary, FX, transfer, payout, invoicing, virtual-card credit), a Pay Solution (Cashier Payment / online checkout acceptance for merchants), and a WorldTrade Solution (cross-border trade orders). Requests are secured with RSA256/ECC224 digital signatures plus OAuth 2.0 access tokens; asynchronous notifications (webhooks) return payment and trade-order results. The public reference is documentation-and-console only — the underlying OpenAPI/Swagger is not offered as a downloadable spec (the gateway blocks anonymous spec fetches), so integration is gated behind partner onboarding and the console's iMock/iTest tooling.",
      "screenshot": "https://artifacts.apis.io/worldfirst/screenshots/worldfirst-2026-08-17T083002.png",
-     "score": 37.6,
+     "score": 37.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1398,13 +1508,13 @@
       "developer_ergonomics": 58.1,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 17.0,
+      "score": 18.1,
       "matched_via": "tags"
      },
      "agent_score": 22.2,
@@ -1437,7 +1547,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Cross-Border & Money Movement",
      "rank": 22
@@ -1447,7 +1561,7 @@
      "slug": "banked",
      "description": "Banked is a global account-to-account (A2A) payments network built on open banking that enables real-time pay-by-bank payments for consumers, businesses, and banks. Its API-first platform provides hosted Checkout, Payment Links and QR codes, Payouts, Refunds, Reporting, loyalty (Incentivize), and fraud protection, using bank-native biometric authentication and Strong Customer Authentication (SCA) to move money securely with minimal chargebacks. A single Payments API and Partner API integration gives merchants and platforms access across multiple markets, and Banked ships an official hosted MCP server so agents can create, search, and refund payments over OAuth 2.0.",
      "screenshot": "https://artifacts.apis.io/banked/screenshots/banked-2026-07-25T202342.png",
-     "score": 36.1,
+     "score": 36.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1458,13 +1572,13 @@
       "developer_ergonomics": 46.5,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 18.1,
+      "score": 19.1,
       "matched_via": "tags"
      },
      "agent_score": 27.8,
@@ -1497,7 +1611,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Open Banking & A2A Payments",
      "rank": 23
@@ -1507,7 +1625,7 @@
      "slug": "ecommpay",
      "description": "ECOMMPAY is a London-headquartered international payment service provider and direct card acquirer founded in 2012, authorised by the UK Financial Conduct Authority (FRN 607597), PCI DSS Level 1 certified, and holding Visa and Mastercard Principal Membership. It operates its own payment gateway, acquiring, and certified processing platform, serving e-commerce merchants across Europe, the UK, and global markets with card processing, 100+ alternative and local payment methods, open banking, payouts, multi-currency settlement, and fraud prevention. Its developer surface is API-native but signature-authenticated rather than token-based: merchants integrate through a hosted Payment Page API, a server-to-server Gate API for direct payment processing, a Data API for reporting and reconciliation, and a Dashboard for operational management, all documented on a public developer portal with callbacks/webhooks and multi-language SDKs. Its home market is the United Kingdom.",
      "screenshot": "https://artifacts.apis.io/ecommpay/screenshots/ecommpay-2026-07-25T212806.png",
-     "score": 33.8,
+     "score": 34.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1518,13 +1636,13 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 22.3,
+      "score": 23.2,
       "matched_via": "tags",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -1564,7 +1682,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways & PSPs",
      "rank": 24
@@ -1574,24 +1696,24 @@
      "slug": "paddle",
      "description": "Paddle is a merchant-of-record billing platform for SaaS and digital products. The Paddle Billing API manages the full revenue lifecycle - products, prices, customers, subscriptions, transactions, invoices, adjustments, and discounts - while Paddle handles global sales tax, payment processing, fraud, and compliance on the seller's behalf.",
      "screenshot": "https://artifacts.apis.io/paddle/screenshots/paddle-2026-08-07T191251.png",
-     "score": 30.7,
+     "score": 31.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 68.3,
-      "contract_quality": 50.1,
+      "contract_quality": 50.9,
       "contract_governance": 13.6,
       "operational_transparency": 21.4,
       "developer_ergonomics": 36.5,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 16.1,
+      "score": 17.3,
       "matched_via": "tags"
      },
      "agent_score": 51.6,
@@ -1624,7 +1746,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "served",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Billing & Subscriptions",
      "rank": 25
@@ -1634,7 +1760,7 @@
      "slug": "takepayments",
      "description": "takepayments (a trading name of Payzone UK Limited) is a United Kingdom payment gateway and merchant-services provider that lets businesses accept card payments online, in person, and over the phone. Its online payment gateway offers Hosted (redirect) and Direct (server-to-server) integrations for e-commerce checkouts, delivered as SOAP v1.1 XML and HTTPS form-POST requests authenticated with a merchant ID and a pre-shared-key signature hash, alongside ready-made shopping-cart plugins and backend SDK code packs. Its newer Terminal API is a modern REST/JSON surface hosted on Azure API Management, secured with OAuth 2.0 client-credentials via Microsoft Azure AD, that pairs and drives card machines (Move5000, PAX A920 Pro) for Start-Transaction, Pairing, Split Bill & Gratuity, and Pay at Table flows. takepayments runs a real public developer portal at developer.takepayments.com but does not publish a downloadable OpenAPI/Swagger definition; its API reference is documentation-only, and merchant onboarding is sales-led rather than open self-serve.",
      "screenshot": "https://artifacts.apis.io/takepayments/screenshots/takepayments-2026-09-02T162434.png",
-     "score": 27.5,
+     "score": 27.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1645,13 +1771,13 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 28.6,
+      "score": 28.1,
       "matched_via": "tags"
      },
      "agent_score": 7.0,
@@ -1684,7 +1810,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways & PSPs",
      "rank": 26
@@ -1694,7 +1824,7 @@
   {
    "band": "emerging",
    "label": "Emerging",
-   "range": "11 – 26.1",
+   "range": "11.2 – 26.3",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
    "count": 2,
    "shown": 2,
@@ -1715,8 +1845,8 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1754,7 +1884,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Domestic Rails & Schemes",
      "rank": 27
@@ -1764,7 +1898,7 @@
      "slug": "zilch",
      "description": "Zilch is a London-headquartered \"buy now, pay later\" and ad-subsidised payments network founded in 2018, and one of the United Kingdom's most prominent BNPL brands. Rather than integrating at each retailer's checkout, Zilch is deliberately merchant-agnostic: consumers apply in the Zilch mobile app, receive a virtual (and physical) Mastercard, and can Pay-in-3, pay over six weeks, or Pay-now-and-earn-cashback anywhere Mastercard is accepted, online or in-store, through Apple Pay and Google Pay wallets. Because Zilch reaches merchants over the open Mastercard card rails and relies on partners such as Mastercard for card issuing and Checkout.com as its payments processor, it does not operate a public merchant-integration or developer platform the way a PSP or open-banking provider does. As of this review Zilch publishes no developer portal, no API reference, and no downloadable OpenAPI/Swagger specification; its public surface is a consumer marketing site, a help centre, and a customer sign-up/login app. This profile therefore records Zilch's verified public web properties honestly and carries no API entries, because none are publicly documented.",
      "screenshot": "https://artifacts.apis.io/zilch/screenshots/zilch-2026-09-02T171739.png",
-     "score": 16.0,
+     "score": 16.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1775,13 +1909,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 17.9,
+      "score": 20.0,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -1814,7 +1948,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Buy Now, Pay Later",
      "rank": 28
@@ -1824,7 +1962,7 @@
   {
    "band": "minimal",
    "label": "Minimal",
-   "range": "0 – 10.9",
+   "range": "0 – 11.1",
    "blurb": "Index entry only; little beyond a description and a link.",
    "count": 4,
    "shown": 4,
@@ -1834,7 +1972,7 @@
      "slug": "curve",
      "description": "Curve is a London-based fintech, founded in 2015 by Shachar Bialick, that consolidates multiple debit and credit cards into a single smart card and mobile wallet. Its \"over-the-top\" banking platform lets customers spend from any linked Mastercard or Visa card, switch the funding source of a past purchase up to 120 days later with \"Go Back in Time\", avoid foreign-exchange fees, earn cashback, and pay in instalments with Curve Flex. Premium tiers (Curve Pay X / Pro / Pro+) add insurance, lounge access, and richer rewards. Curve is backed by Seedcamp and Speedinvest among others. Curve does not publish a public developer API — it acts as an open-banking consumer to aggregate customer account balances rather than exposing a provider API.",
      "screenshot": "https://artifacts.apis.io/curve/screenshots/curve-2026-07-25T210952.png",
-     "score": 10.5,
+     "score": 10.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1845,13 +1983,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 7.1,
+      "score": 9.8,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -1884,7 +2022,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways & PSPs",
      "rank": 29
@@ -1894,7 +2036,7 @@
      "slug": "rapyd",
      "description": "Rapyd is a global Fintech-as-a-Service network offering collect, disburse, hold, and issue capabilities across 100+ countries with local payment methods, cards, and bank transfers.",
      "screenshot": "https://artifacts.apis.io/rapyd/screenshots/rapyd-2026-06-20T192606.png",
-     "score": 8.5,
+     "score": 8.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1905,13 +2047,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 0.0,
+      "score": 2.0,
       "matched_via": "tags"
      },
      "agent_score": 0.6,
@@ -1944,7 +2086,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways & PSPs",
      "rank": 30
@@ -1965,13 +2111,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 26.8,
+      "score": 21.4,
       "matched_via": "tags",
       "jurisdictions_satisfied": 2,
       "jurisdictions": [
@@ -2015,7 +2161,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Open Banking & A2A Payments",
      "rank": 31
@@ -2036,8 +2186,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
@@ -2075,7 +2225,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Open Banking & A2A Payments",
      "rank": 32

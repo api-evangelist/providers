@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Managed training/fine-tuning and sampling API for open-weight language models, consumed through the official Tinker Python SDK and CLI. Supports SFT, RL, and distillation workflows, checkpoint managem
@@ -250,21 +254,21 @@ plans:
 - name: Thinking Machines Plans Pricing
   plan_count: 11
   slug: thinking-machines-plans-pricing
-random_paper: 9
+random_paper: 25
 score:
   band: developing
-  composite: 45.3
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.55
+      contribution: 1.79
       facet: regulatory
       mean: 17.9
-      score: 28.2
+      score: 29.8
       weight: 0.15
     base: 43.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.27
+    uncapped: 45.51
   coverage:
     artifact_dirs: 27
     catalog_earned: 52.0
@@ -280,7 +284,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 73.2
     operational_transparency: 40.5
-  previous_composite: 45.1
+  previous_composite: 45.3
   provenance:
     conformance: derived
   regulatory:
@@ -288,9 +292,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -305,7 +309,7 @@ security:
 - kind: domain-security
   name: Thinking Machines Domain Security
   slug: thinking-machines-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Thinking Machines Vulnerability Disclosure
   slug: thinking-machines-vulnerability-disclosure

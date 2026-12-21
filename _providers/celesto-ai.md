@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 45.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 108
   human_in_the_loop: 6
@@ -69,11 +73,11 @@ apis:
 - description: 'Celesto AI core API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: Celesto AI core API
   slug: core-api
-artifact_total: 36
+artifact_total: 34
 common:
 - group: other
   href: https://artifacts.apis.io/celesto-ai/capabilities/celesto-ai-capability-edges.yml
-  title: ''
+  title: Celesto AI Business Capability Map
   type: CapabilityMap
   url: capabilities/celesto-ai-capability-edges.yml
 - group: commercial
@@ -211,11 +215,11 @@ common:
   type: Eligibility
   url: eligibility/celesto-ai-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.celesto.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.celesto.ai/.well-known/skills/index.json
 coverage:
@@ -314,7 +318,7 @@ plans:
 - name: Celesto AI Plans Pricing
   plan_count: 6
   slug: celesto-ai-plans-pricing
-random_paper: 18
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: Celesto AI Rate Limits
@@ -339,18 +343,18 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 47.8
+  composite: 48.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 2.73
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 33.3
       weight: 0.15
     base: 45.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.8
+    uncapped: 48.03
   coverage:
     artifact_dirs: 38
     catalog_earned: 75.8
@@ -358,7 +362,7 @@ score:
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.2
   facets:
     access_clarity: 67.0
     contract_governance: 22.0
@@ -366,7 +370,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 71.4
     operational_transparency: 47.6
-  previous_composite: 44.4
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -382,9 +386,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -400,14 +404,10 @@ security:
   name: Celesto AI Domain Security
   slug: celesto-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
-skill_count: 3
+skill_count: 1
 skills:
-- name: celesto-build-custom-template
-  slug: celesto-ai-build-custom-template
-- name: celesto-publish-computer-port
-  slug: celesto-ai-publish-computer-port
-- name: celesto-run-commands-in-cloud-computer
-  slug: celesto-ai-run-commands-in-cloud-computer
+- name: celesto-publish-github-app
+  slug: celesto-publish-github-app
 slug: celesto-ai
 tags:
 - Artificial Intelligence

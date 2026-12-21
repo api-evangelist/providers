@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.8
-  scored_at: '2026-12-12'
+  score: 60.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -624,7 +628,7 @@ arazzos:
 - description: Download flag configurations for local evaluation, then remotely evaluate variant assignments for a user.
   name: Amplitude Variant Evaluation
   slug: amplitude-variant-evaluation-workflow
-artifact_total: 595
+artifact_total: 603
 asyncapis:
 - description: 'AsyncAPI description of two outbound, push-style surfaces offered by Amplitude''s Data destination catalog: 1. Webhooks Streaming destination - a generic event/user forwarding destination that delivers'
   name: Amplitude Webhooks and Cohort Sync
@@ -1000,7 +1004,7 @@ common:
   url: finops/amplitude-finops.yml
 - group: other
   href: https://artifacts.apis.io/amplitude/capabilities/amplitude-capability-edges.yml
-  title: ''
+  title: Amplitude Business Capability Map
   type: CapabilityMap
   url: capabilities/amplitude-capability-edges.yml
 - group: company
@@ -1038,67 +1042,67 @@ common:
   url: https://www.postman.com/kinlaneapi/amplitude/overview
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-annotation-lifecycle-workflow.yml
-  title: ''
+  title: Amplitude Chart Annotation Lifecycle
   type: Arazzo
   url: arazzo/amplitude-annotation-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-cohort-export-workflow.yml
-  title: ''
+  title: Amplitude Behavioral Cohort Export
   type: Arazzo
   url: arazzo/amplitude-cohort-export-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-cohort-upload-verify-workflow.yml
-  title: ''
+  title: Amplitude Cohort Upload and Verify
   type: Arazzo
   url: arazzo/amplitude-cohort-upload-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-dsar-request-workflow.yml
-  title: ''
+  title: Amplitude DSAR Request and Poll
   type: Arazzo
   url: arazzo/amplitude-dsar-request-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-event-property-lifecycle-workflow.yml
-  title: ''
+  title: Amplitude Event Property Lifecycle
   type: Arazzo
   url: arazzo/amplitude-event-property-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-experiment-lifecycle-workflow.yml
-  title: ''
+  title: Amplitude Experiment Lifecycle
   type: Arazzo
   url: arazzo/amplitude-experiment-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-flag-rollout-workflow.yml
-  title: ''
+  title: Amplitude Feature Flag Rollout
   type: Arazzo
   url: arazzo/amplitude-flag-rollout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-identity-merge-workflow.yml
-  title: ''
+  title: Amplitude Identity Merge and Verify
   type: Arazzo
   url: arazzo/amplitude-identity-merge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-ingest-and-segment-workflow.yml
-  title: ''
+  title: Amplitude Ingest Events and Segment
   type: Arazzo
   url: arazzo/amplitude-ingest-and-segment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-scim-user-provisioning-workflow.yml
-  title: ''
+  title: Amplitude SCIM User Provisioning
   type: Arazzo
   url: arazzo/amplitude-scim-user-provisioning-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-taxonomy-event-governance-workflow.yml
-  title: ''
+  title: Amplitude Taxonomy Event Governance
   type: Arazzo
   url: arazzo/amplitude-taxonomy-event-governance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-user-360-lookup-workflow.yml
-  title: ''
+  title: Amplitude User 360 Lookup
   type: Arazzo
   url: arazzo/amplitude-user-360-lookup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amplitude/arazzo/amplitude-variant-evaluation-workflow.yml
-  title: ''
+  title: Amplitude Variant Evaluation
   type: Arazzo
   url: arazzo/amplitude-variant-evaluation-workflow.yml
 - group: company
@@ -1212,12 +1216,16 @@ common:
   title: ''
   type: JSONStructure
   url: json-structure/experiment-evaluation-api-flag-configuration-structure.json
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://amplitude.com/integrations
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/amplitude/mcp-marketplace
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/amplitude/builder-skills
 - group: commercial
@@ -1255,19 +1263,19 @@ common:
   type: Website
   url: https://www.amplitude.com/activation
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/amplitude/github-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/amplitude/amplitude-copilot-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/amplitude/Amplitude-AI-Node
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/amplitude/kiro-power
 description: Amplitude is a digital analytics platform that helps product teams understand user behavior, run experiments, and drive growth. It provides a suite of APIs for event ingestion, user management, cohort syncing, taxonomy governance, A/B testing, and data export. Amplitude is widely used by product, data, and engineering teams to build better digital experiences through data-driven insights.
@@ -1706,6 +1714,23 @@ finops:
   slug: amplitude-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amplitude.png
+integrations:
+- description: Route events from Segment's customer data platform to Amplitude.
+  name: Segment
+- description: Export raw event data directly into Snowflake for warehouse-native analytics.
+  name: Snowflake
+- description: Sync Amplitude data with Google BigQuery for custom SQL analysis.
+  name: BigQuery
+- description: Enrich Salesforce CRM records with Amplitude behavioral cohort data.
+  name: Salesforce
+- description: Sync audience cohorts from Amplitude to HubSpot for marketing automation.
+  name: HubSpot
+- description: Power personalized messaging campaigns using Amplitude behavioral cohorts.
+  name: Braze
+- description: Automate user provisioning in Amplitude via Okta using the SCIM API.
+  name: Okta
+- description: Receive automated alerts and chart embeds from Amplitude in Slack channels.
+  name: Slack
 json_schemas:
 - name: AnnotationListResponse
   property_count: 1
@@ -2632,12 +2657,12 @@ overview: 'Amplitude publishes 11 API contracts, indexed on the [APIs.io](https:
   The Amplitude catalog on APIs.io includes 1 event-driven AsyncAPI specification, 17 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Amplitude''s developer surface includes signup flow, API reference, authentication, developer portal, documentation, getting-started guide, engineering blog, and 96 more developer resources.'
+  Amplitude''s developer surface includes signup flow, API reference, authentication, developer portal, documentation, getting-started guide, engineering blog, and 97 more developer resources.'
 plans:
 - name: Amplitude Plans Pricing
   plan_count: 4
   slug: amplitude-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Amplitude Rate Limits
@@ -2701,10 +2726,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2714,7 +2739,7 @@ score:
       weight: 0.1
     base: 69.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.1
+    uncapped: 73.05
   coverage:
     artifact_dirs: 51
     catalog_earned: 82.0
@@ -2722,7 +2747,7 @@ score:
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.3
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
@@ -2741,7 +2766,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.8
+  previous_composite: 73.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2757,10 +2782,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -243,7 +247,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/hubble-network/capabilities/hubble-network-capability-edges.yml
-  title: ''
+  title: Hubble Network Business Capability Map
   type: CapabilityMap
   url: capabilities/hubble-network-capability-edges.yml
 - group: agent
@@ -335,11 +339,11 @@ common:
   url: https://hubble.com/docs/release-notes
 - group: operate
   href: https://artifacts.apis.io/hubble-network/changelog/hubble-network-changelog.yml
-  title: ''
+  title: Structured changelog artifact
   type: ChangeLog
   url: changelog/hubble-network-changelog.yml
 - group: operate
-  title: ''
+  title: Versioning and deprecation policy (minimum 1-year support window)
   type: Deprecation
   url: https://hubble.com/docs/api-specification/hubble-platform-api
 - group: design
@@ -348,7 +352,7 @@ common:
   type: Lifecycle
   url: lifecycle/hubble-network-lifecycle.yml
 - group: auth
-  title: ''
+  title: Vulnerability handling and disclosure policy
   type: Security
   url: https://hubble.com/docs/security/sdk/vulnerability-handling
 - group: auth
@@ -423,7 +427,7 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/hubble-network/skills/hubble-network-cloud-api-SKILL.md
-  title: ''
+  title: hubble-cloud-api (Hubble-published Claude Code skill)
   type: AgentSkill
   url: skills/hubble-network-cloud-api-SKILL.md
 - group: agent
@@ -438,22 +442,22 @@ common:
   url: overlays/hubble-network-platform-overlay.yaml
 - group: auth
   href: https://artifacts.apis.io/hubble-network/scopes/hubble-network-scopes.yml
-  title: ''
+  title: API key authorization scopes (16) — not OAuth 2.0
   type: Scopes
   url: scopes/hubble-network-scopes.yml
 - group: agent
   href: https://artifacts.apis.io/hubble-network/mcp/hubble-network-mcp.yml
-  title: ''
+  title: Derived candidate MCP tool list — Hubble publishes NO hosted MCP server
   type: MCPServerCandidate
   url: mcp/hubble-network-mcp.yml
 - group: build
   href: https://artifacts.apis.io/hubble-network/mcp/hubble-network-tool-crosswalk.yml
-  title: ''
+  title: Agent-surface to REST crosswalk — Hubble's own Agent Skill covers 34 of 39 operations, all on the legacy /api alias
   type: ToolCrosswalk
   url: mcp/hubble-network-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/hubble-network/well-known/hubble-network-well-known.yml
-  title: ''
+  title: /.well-known/ probe results — nothing published on any Hubble host
   type: WellKnownProbe
   url: well-known/hubble-network-well-known.yml
 - group: other
@@ -467,7 +471,7 @@ common:
   type: DeprecationSchedule
   url: deprecation/hubble-network-deprecation-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hubblenetwork/agent-plugins
 created: '2026-08-04'
@@ -531,7 +535,7 @@ plans:
 - name: Hubble Network Price Estimates
   plan_count: 0
   slug: hubble-network-price-estimates
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 7
   name: Hubble Network Rate Limits
@@ -581,7 +585,7 @@ score:
     catalog_gap: 37.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
@@ -596,7 +600,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 72.0
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -613,8 +617,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -628,7 +632,7 @@ security:
 - kind: domain-security
   name: Hubble Network Domain Security
   slug: hubble-network-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Hubble Network Vulnerability Disclosure
   slug: hubble-network-vulnerability-disclosure

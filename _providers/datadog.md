@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 296
   human_in_the_loop: 4
@@ -2824,7 +2828,7 @@ common:
   url: plans/datadog-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/datadog/capabilities/datadog-capability-edges.yml
-  title: ''
+  title: Datadog Business Capability Map
   type: CapabilityMap
   url: capabilities/datadog-capability-edges.yml
 - group: agent
@@ -2859,122 +2863,122 @@ common:
   url: scopes/datadog-scopes.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-bulk-mute-monitors-workflow.yml
-  title: ''
+  title: Bulk Mute Monitors
   type: Arazzo
   url: arazzo/datadog-bulk-mute-monitors-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-cleanup-stale-monitors-workflow.yml
-  title: ''
+  title: Cleanup Stale Monitors
   type: Arazzo
   url: arazzo/datadog-cleanup-stale-monitors-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-create-incident-workflow.yml
-  title: ''
+  title: Create an Incident
   type: Arazzo
   url: arazzo/datadog-create-incident-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-create-log-archive-workflow.yml
-  title: ''
+  title: Create a Logs Archive
   type: Arazzo
   url: arazzo/datadog-create-log-archive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-create-log-metric-workflow.yml
-  title: ''
+  title: Create a Log-based Metric
   type: Arazzo
   url: arazzo/datadog-create-log-metric-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-create-log-pipeline-workflow.yml
-  title: ''
+  title: Create an Observability Pipeline
   type: Arazzo
   url: arazzo/datadog-create-log-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-create-monitor-config-policy-workflow.yml
-  title: ''
+  title: Create a Monitor Configuration Policy
   type: Arazzo
   url: arazzo/datadog-create-monitor-config-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-create-monitor-workflow.yml
-  title: ''
+  title: Create a Monitor
   type: Arazzo
   url: arazzo/datadog-create-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-create-role-workflow.yml
-  title: ''
+  title: Create a Role
   type: Arazzo
   url: arazzo/datadog-create-role-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-create-service-account-key-workflow.yml
-  title: ''
+  title: Create a Service Account and Application Key
   type: Arazzo
   url: arazzo/datadog-create-service-account-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-create-team-workflow.yml
-  title: ''
+  title: Create a Team
   type: Arazzo
   url: arazzo/datadog-create-team-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-declare-incident-workflow.yml
-  title: ''
+  title: Declare an Incident
   type: Arazzo
   url: arazzo/datadog-declare-incident-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-ingest-and-search-logs-workflow.yml
-  title: ''
+  title: Ingest and Search Logs
   type: Arazzo
   url: arazzo/datadog-ingest-and-search-logs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-invite-user-workflow.yml
-  title: ''
+  title: Invite a User
   type: Arazzo
   url: arazzo/datadog-invite-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-manage-api-keys-workflow.yml
-  title: ''
+  title: Manage API Keys
   type: Arazzo
   url: arazzo/datadog-manage-api-keys-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-manage-incident-attachments-workflow.yml
-  title: ''
+  title: Manage Incident Attachments
   type: Arazzo
   url: arazzo/datadog-manage-incident-attachments-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-manage-metric-metadata-workflow.yml
-  title: ''
+  title: Manage Metric Metadata
   type: Arazzo
   url: arazzo/datadog-manage-metric-metadata-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-mute-monitor-workflow.yml
-  title: ''
+  title: Mute a Monitor
   type: Arazzo
   url: arazzo/datadog-mute-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-post-and-search-events-workflow.yml
-  title: ''
+  title: Post and Search Events
   type: Arazzo
   url: arazzo/datadog-post-and-search-events-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-resolve-incident-workflow.yml
-  title: ''
+  title: Resolve an Incident
   type: Arazzo
   url: arazzo/datadog-resolve-incident-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-schedule-downtime-workflow.yml
-  title: ''
+  title: Schedule a Downtime
   type: Arazzo
   url: arazzo/datadog-schedule-downtime-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-search-incidents-workflow.yml
-  title: ''
+  title: Search Incidents
   type: Arazzo
   url: arazzo/datadog-search-incidents-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-submit-and-query-metrics-workflow.yml
-  title: ''
+  title: Submit and Query Metrics
   type: Arazzo
   url: arazzo/datadog-submit-and-query-metrics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/datadog/arazzo/datadog-tune-monitor-thresholds-workflow.yml
-  title: ''
+  title: Tune Monitor Thresholds
   type: Arazzo
   url: arazzo/datadog-tune-monitor-thresholds-workflow.yml
 - group: company
@@ -3043,171 +3047,175 @@ common:
   url: https://www.datadoghq.com/free-datadog-trial/
 - group: design
   href: https://artifacts.apis.io/datadog/json-ld/datadog-context.jsonld
-  title: ''
+  title: Datadog JSON-LD Context
   type: JSONLD
   url: json-ld/datadog-context.jsonld
 - group: docs
   href: https://artifacts.apis.io/datadog/json-schema/datadog-metric-schema.json
-  title: ''
+  title: Datadog Metric Schema
   type: JSONSchema
   url: json-schema/datadog-metric-schema.json
 - group: docs
   href: https://artifacts.apis.io/datadog/json-schema/datadog-monitor-schema.json
-  title: ''
+  title: Datadog Monitor Schema
   type: JSONSchema
   url: json-schema/datadog-monitor-schema.json
 - group: docs
   href: https://artifacts.apis.io/datadog/json-schema/datadog-log-event-schema.json
-  title: ''
+  title: Datadog Log Event Schema
   type: JSONSchema
   url: json-schema/datadog-log-event-schema.json
 - group: docs
   href: https://artifacts.apis.io/datadog/json-schema/datadog-event-schema.json
-  title: ''
+  title: Datadog Event Schema
   type: JSONSchema
   url: json-schema/datadog-event-schema.json
 - group: other
-  title: ''
+  title: Infrastructure & Application Monitoring as a Service | Datadog
   type: Products
   url: https://www.datadoghq.com/product/
 - group: other
-  title: ''
+  title: Customers | Datadog
   type: Customers
   url: https://www.datadoghq.com/customers/
 - group: commercial
-  title: ''
+  title: Pricing | Datadog
   type: Pricing
   url: https://www.datadoghq.com/pricing/
+- group: build
+  title: Integrations
+  type: Integrations
+  url: https://docs.datadoghq.com/integrations/
 - group: company
-  title: ''
+  title: Leadership | Datadog
   type: About
   url: https://www.datadoghq.com/about/leadership/
 - group: company
-  title: ''
+  title: The Monitor | Datadog Official Blog
   type: Blog
   url: https://www.datadoghq.com/blog/
 - group: start
-  title: ''
+  title: 'Datadog: Log In'
   type: Login
   url: https://app.datadoghq.com/account/login
 - group: start
-  title: ''
+  title: 'Datadog: Log In'
   type: Login
   url: https://app.datadoghq.com/account/login
 - group: start
-  title: ''
+  title: 'Datadog: Log In'
   type: Login
   url: https://app.datadoghq.com/account/login
 - group: start
-  title: ''
+  title: Datadog
   type: Signup
   url: https://us5.datadoghq.com/signup
 - group: operate
-  title: ''
+  title: Support | Datadog
   type: Support
   url: https://www.datadoghq.com/support/
 - group: auth
-  title: ''
+  title: Certification | Datadog
   type: Certifications
   url: https://www.datadoghq.com/certification/overview/
 - group: commercial
-  title: ''
+  title: Privacy at Datadog | Datadog
   type: PrivacyPolicy
   url: https://www.datadoghq.com/privacy/
 - group: auth
-  title: ''
+  title: Security | Datadog
   type: Security
   url: https://www.datadoghq.com/security/
 - group: auth
-  title: ''
+  title: Datadog Trust Center | Powered by SafeBase
   type: Trust
   url: https://trust.datadoghq.com/
 - group: company
-  title: ''
+  title: Datadog Partner Network Program | Datadog
   type: Partners
   url: https://www.datadoghq.com/partner/network/
 - group: docs
-  title: ''
+  title: Datadog Documentation
   type: Documentation
   url: https://docs.datadoghq.com/
 - group: start
-  title: ''
+  title: Datadog API Reference
   type: Portal
   url: https://docs.datadoghq.com/api/latest/
 - group: start
-  title: ''
+  title: Getting Started with Datadog
   type: GettingStarted
   url: https://docs.datadoghq.com/getting_started/
 - group: auth
-  title: ''
+  title: Authentication | Datadog API Reference
   type: Authentication
   url: https://docs.datadoghq.com/api/latest/authentication/
 - group: operate
-  title: ''
+  title: Datadog Status
   type: StatusPage
   url: https://status.datadoghq.com/
 - group: build
-  title: ''
+  title: Datadog GitHub Organization
   type: GitHubOrganization
   url: https://github.com/DataDog
 - group: operate
-  title: ''
+  title: Rate Limits | Datadog API Reference
   type: RateLimits
   url: https://docs.datadoghq.com/api/latest/rate-limits/
 - group: start
-  title: ''
+  title: Developers | Datadog
   type: DeveloperPortal
   url: https://docs.datadoghq.com/developers/
 - group: build
-  title: ''
+  title: Libraries | Datadog
   type: SDKs
   url: https://docs.datadoghq.com/developers/libraries/
 - group: commercial
-  title: ''
+  title: Terms of Service | Datadog
   type: TermsOfService
   url: https://www.datadoghq.com/legal/terms/
 - group: other
-  title: ''
+  title: Datadog Agent Documentation
   type: Agent
   url: https://docs.datadoghq.com/agent/
 - group: operate
-  title: ''
+  title: Datadog Community
   type: Community
   url: https://community.datadoghq.com/
 - group: auth
-  title: ''
+  title: Authorization Scopes | Datadog API Reference
   type: Authorization Scopes
   url: https://docs.datadoghq.com/api/latest/scopes/
 - group: other
-  title: ''
+  title: Using the API | Datadog API Reference
   type: Using the API
   url: https://docs.datadoghq.com/api/latest/using-the-api/
 - group: learn
-  title: ''
+  title: Datadog Learning Center
   type: Learning Center
   url: https://learn.datadoghq.com/
 - group: other
-  title: ''
+  title: Events & Webinars | Datadog
   type: Events
   url: https://www.datadoghq.com/events-webinars/
 - group: other
-  title: ''
+  title: Datadog Marketplace for Technology Partners
   type: Marketplace
   url: https://www.datadoghq.com/marketplacepartners/
 - group: build
-  title: ''
+  title: Datadog Public Workspace | Postman API Network
   type: PostmanWorkspace
   url: https://www.postman.com/datadog/datadog-s-public-workspace/overview
 - group: start
-  title: ''
+  title: Using Postman with Datadog APIs
   type: GettingStarted
   url: https://docs.datadoghq.com/getting_started/api/
 - group: learn
-  title: ''
+  title: Datadog Learning Resources
   type: Learning Resources
   url: https://www.datadoghq.com/learn/
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://www.datadoghq.com/blog/introducing-datadog-code-security-mcp/
 - group: agent
@@ -3240,59 +3248,59 @@ common:
   type: DataLicense
   url: data-license/datadog-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/datadog-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/integrations-core
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/dd-trace-java
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/datadog-operator
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/datadog-go
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/jmxfetch
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/lading
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/dogstatsd-csharp-client
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/saluki
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/rshell
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/pup
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/system-tests
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/pup-finetune
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datadog/airedale
 coverage:
@@ -3922,7 +3930,7 @@ overview: 'Datadog publishes 6 API contracts, indexed on the [APIs.io](https://a
   The Datadog catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Datadog''s developer surface includes CLI, authentication, YouTube channel, developer portal, documentation, engineering blog, support, and 126 more developer resources.'
+  Datadog''s developer surface includes CLI, authentication, YouTube channel, developer portal, documentation, engineering blog, support, and 127 more developer resources.'
 plans:
 - name: Datadog Plans Pricing
   plan_count: 17
@@ -3930,7 +3938,7 @@ plans:
 - name: Datadog Price Estimates
   plan_count: 0
   slug: datadog-price-estimates
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 6
   name: Datadog Rate Limits
@@ -3978,36 +3986,36 @@ scopes:
   summary_line: 68 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 83.3
+  composite: 80.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
-    base: 74.47
+    base: 74.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.27
+    uncapped: 80.47
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 50
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: -2.8
   facets:
     access_clarity: 93.6
     contract_governance: 45.5
-    contract_quality: 83.8
+    contract_quality: 83.9
     developer_ergonomics: 78.5
     discoverability: 90.0
     operational_transparency: 35.7
@@ -4016,7 +4024,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 82.4
+  previous_composite: 83.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4032,13 +4040,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/datadog/datadog-2026-06-20T175637.png
 security:
 - kind: authentication

@@ -27,34 +27,58 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.goodpath.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.goodpath.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://my.goodpath.com/login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.goodpath.com/team
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/goodpath
 - group: other
   href: https://artifacts.apis.io/goodpath/hosts/goodpath-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/goodpath-hosts.yml
 - group: other
   href: https://artifacts.apis.io/goodpath/vendors/goodpath-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/goodpath-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/goodpath/security/goodpath-domain-security.yml
@@ -64,71 +88,66 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://www.goodpath.com
 coverage:
   checked: '2026-12-02'
   detail: The provider website does not expose any machine‑readable API specification such as OpenAPI, GraphQL SDL, or AsyncAPI.
   evidence:
   - status: 404
-    url: https://www.nasdaqprivatemarket.com/openapi.json
+    url: https://api.goodpath.com/openapi.json
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-02'
-description: 'Goodpath is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Goodpath delivers whole‑person, integrative care for obesity and cardiometabolic conditions. It offers employer‑direct GLP‑1 access through its WeightRx program, combining personalized nutrition, movement, medication support, and clinical coaching to improve health outcomes across multiple conditions. The platform integrates digital health tools, data‑driven insights, and a multidisciplinary medical team to support members in achieving sustainable weight loss and better metabolic health, while providing employers with measurable outcomes and cost‑effective solutions.
+image: https://goodpath-cms.payloadcms.app/media/New%20Homepage%20SEO%20-%202026.06.png
 layout: provider
 modified: '2026-12-02'
 name: Goodpath
 nav: Providers
 network: true
-overview: Goodpath is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Goodpath is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Integrative Care, Obesity, and Cardiometabolic.
 random_paper: 14
 score:
   band: minimal
-  composite: 0.4
+  composite: 10.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.51
       facet: regulatory
-      mean: 15.1
-      score: 0.0
+      mean: 12.1
+      score: 8.7
       weight: 0.15
-    base: 2.68
+    base: 11.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 10.65
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 15.0
+    artifact_dirs: 10
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.3
   facets:
-    access_clarity: 0.0
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
-    operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
+    discoverability: 50.0
+    operational_transparency: 4.8
   previous_composite: 0.4
   provenance:
     mcp: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 8.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -142,5 +161,9 @@ security:
 slug: goodpath
 tags:
 - Company
-website: https://www.nasdaqprivatemarket.com/
+- Healthcare
+- Integrative Care
+- Obesity
+- Cardiometabolic
+website: https://www.goodpath.com
 ---

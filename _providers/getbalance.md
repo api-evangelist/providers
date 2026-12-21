@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Balance API powers embedded B2B payments, digital trade credit, net terms, and order-to-cash automation. Developer documentation is gated behind a request form (ReadMe-hosted) and the production A
@@ -107,6 +111,10 @@ common:
   title: ''
   type: ChangeLog
   url: https://updates.getbalance.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.getbalance.com/products/integrations/
 - group: operate
   href: https://artifacts.apis.io/getbalance/changelog/getbalance-changelog.yml
   title: ''
@@ -177,22 +185,22 @@ network: true
 overview: 'Balance is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, B2B Payments, Trade Credit, and Buy Now Pay Later.
 
 
-  Balance''s developer surface includes documentation, API reference, developer portal, signup flow, engineering blog, support, changelog, and 19 more developer resources.'
-random_paper: 22
+  Balance''s developer surface includes documentation, API reference, developer portal, signup flow, engineering blog, support, changelog, and 20 more developer resources.'
+random_paper: 30
 score:
   band: thin
-  composite: 33.8
+  composite: 33.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.16
+      contribution: 2.06
       facet: regulatory
       mean: 19.5
-      score: 33.9
+      score: 33.2
       weight: 0.15
     base: 31.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.78
+    uncapped: 33.67
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -208,7 +216,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 73.2
     operational_transparency: 38.1
-  previous_composite: 33.9
+  previous_composite: 33.8
   provenance:
     conformance: first-party
   regulatory:
@@ -220,9 +228,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -233,7 +241,7 @@ security:
 - kind: domain-security
   name: Balance Domain Security
   slug: getbalance-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Balance Vulnerability Disclosure
   slug: getbalance-vulnerability-disclosure

@@ -26,25 +26,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-12-12'
+  score: 28.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -84,7 +88,11 @@ apis:
   description: Rated plan quotes for a policy.
   name: Tint Quotes API
   slug: tint-quotes-api
-artifact_total: 20
+artifact_total: 22
+asyncapis:
+- description: ''
+  name: Tint Webhooks
+  slug: tint-webhooks
 collections:
 - collection_type: open
   name: Tint Claims API
@@ -108,13 +116,90 @@ collections:
   name: Tint API
   slug: open-tint
 common:
+- group: design
+  href: https://artifacts.apis.io/tint/rules/tint-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tint-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tint/vocabulary/tint-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tint-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tint/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tint/asyncapi/tint-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/tint-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/tint/conformance/tint-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tint-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/tint/llms/tint-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tint-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tint/well-known/tint-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tint-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tint/hosts/tint-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tint-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tint/vendors/tint-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tint-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.tint.ai/legal/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.tint.ai/contact-support
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.tint.ai/platform/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tint.ai/legal/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.tint.ai/newsroom
+- group: start
+  title: ''
+  type: Login
+  url: https://www.tint.ai/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.tint.ai/platform/developers
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.tint.ai/getting-started/llms.txt
 - group: company
   title: ''
   type: Blog
   url: https://www.tint.ai/blog
 - group: other
   href: https://artifacts.apis.io/tint/capabilities/tint-capability-edges.yml
-  title: ''
+  title: Tint Business Capability Map
   type: CapabilityMap
   url: capabilities/tint-capability-edges.yml
 - group: agent
@@ -136,10 +221,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/tint-ai
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/tint-ai
 - group: company
   title: ''
   type: Website
@@ -164,11 +245,19 @@ common:
   type: FinOps
   url: finops/tint-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tint-ai/tint-ai.github.io
+coverage:
+  checked: '2026-12-11'
+  detail: OpenAPI spec endpoints return 401 Unauthorized, requiring an API key.
+  evidence:
+  - status: 401
+    url: https://api.tint.ai/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-06-25'
-description: Tint is an embedded protection / insurance-as-a-service infrastructure provider whose Hermes platform lets tech platforms launch and operate embedded insurance programs. The Tint API v2 exposes programmatic quoting, binding, policy lifecycle management, endorsements, claims, payments, and webhooks under a single Bearer-authenticated REST surface at https://api.tint.ai/v2.
+description: Tint is a leading embedded protection and insurance-as-a-service platform that enables technology companies to quickly launch and manage comprehensive insurance programs through its Hermes platform, offering a unified Bearer‑authenticated REST API (v2) covering quoting, policy binding, lifecycle management, endorsements, claims handling, payments, and real‑time webhooks. provider whose Hermes platform lets tech platforms launch and operate embedded insurance programs. The Tint API v2 exposes programmatic quoting, binding, policy lifecycle management, endorsements, claims, payments, and webhooks under a single Bearer-authenticated REST surface at https://api.tint.ai/v2.
 finops:
 - has_sources: true
   method: generated
@@ -186,15 +275,15 @@ network: true
 overview: 'Tint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Claims API, Decisions API, Policies API, and 3 more. Tagged areas include Insurance, Embedded Insurance, Insurtech, Insurance As A Service, and Protection.
 
 
-  The Tint catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Tint catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tint''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
+  Tint''s developer surface includes support, getting-started guide, engineering blog, authentication, documentation, and 24 more developer resources.'
 plans:
 - name: Tint Plans Pricing
   plan_count: 1
   slug: tint-plans-pricing
-random_paper: 27
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Tint Rate Limits
@@ -213,15 +302,15 @@ rules:
     warn: 2
   slug: tint-rules
 score:
-  band: emerging
-  composite: 25.8
+  band: developing
+  composite: 44.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.7
+      contribution: 1.08
       facet: regulatory
       mean: 16.6
-      score: 5.3
+      score: 23.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -229,41 +318,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.24
+    base: 44.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.84
+    uncapped: 44.93
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 45.5
+    artifact_dirs: 28
+    catalog_earned: 46.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 19.1
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 48.0
-    developer_ergonomics: 29.5
-    discoverability: 66.1
-    operational_transparency: 9.5
-  previous_composite: 24.7
+    access_clarity: 31.9
+    contract_governance: 35.6
+    contract_quality: 51.5
+    developer_ergonomics: 50.6
+    discoverability: 75.0
+    operational_transparency: 26.2
+  previous_composite: 25.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 5.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -277,6 +369,10 @@ security:
   name: Tint Domain Security
   slug: tint-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: tint-create-and-issue-policy
+  slug: tint-create-and-issue-policy
 slug: tint
 tags:
 - Insurance

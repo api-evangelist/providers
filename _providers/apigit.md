@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: partial
+    oss_license_coverage: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.7
-  scored_at: '2026-12-12'
+  score: 41.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 5
   slug: apigit-agentic-access
   summary_line: 5 operations · 2 acting
-api_count: 4
+api_count: 3
 apis:
 - baseURL: https://app.apigit.com/api/v1
   baseurl_source: declared
@@ -73,12 +77,7 @@ apis:
   description: Manage API definitions and designs.
   name: APIGit APIs API
   slug: apigit-apis-api
-- baseURL: https://app.apigit.com/api/v1
-  baseurl_source: declared
-  description: Manage API tests.
-  name: APIGit Tests API
-  slug: apigit-tests-api
-artifact_total: 41
+artifact_total: 38
 asyncapis:
 - description: ''
   name: Apigit Webhooks
@@ -93,9 +92,6 @@ collections:
 - collection_type: open
   name: APIGit APIs Repositories API
   slug: open-apigit-repositories-api
-- collection_type: open
-  name: APIGit APIs Tests API
-  slug: open-apigit-tests-api
 common:
 - group: agent
   href: https://artifacts.apis.io/apigit/mcp/apigit-mcp.yml
@@ -254,7 +250,7 @@ common:
   type: YouTube
   url: https://www.youtube.com/@apigit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apigitlabs/apigit-action
 coverage:
@@ -308,9 +304,6 @@ json_schemas:
 - name: Repository
   property_count: 4
   slug: apigit-repository
-- name: TestList
-  property_count: 2
-  slug: apigit-test-list
 json_structures:
 - name: APIGit Mock Server Structure
   property_count: 4
@@ -332,7 +325,7 @@ modified: '2026-12-05'
 name: APIGit
 nav: Providers
 network: true
-overview: 'APIGit is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Mocks API, Repositories API, APIs API, and 1 more. Tagged areas include API Design, API Lifecycle, Developer Tools, Documentation, and Version Control.
+overview: 'APIGit is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Mocks API, Repositories API, and APIs API. Tagged areas include API Design, API Lifecycle, Developer Tools, Documentation, and Version Control.
 
 
   The APIGit catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -343,7 +336,7 @@ plans:
 - name: APIGit Plans Pricing
   plan_count: 3
   slug: apigit-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: APIGit Rate Limits
@@ -390,10 +383,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.38
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 24.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -403,7 +396,7 @@ score:
       weight: 0.1
     base: 43.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.49
+    uncapped: 44.46
   coverage:
     artifact_dirs: 32
     catalog_earned: 65.4
@@ -411,7 +404,7 @@ score:
     catalog_gap: 49.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 21.6
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -419,25 +412,25 @@ score:
     developer_ergonomics: 50.5
     discoverability: 80.0
     operational_transparency: 42.9
-  previous_composite: 22.9
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 5
+      derived: 4
       marker_coverage: 100.0
-      total: 5
+      total: 4
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

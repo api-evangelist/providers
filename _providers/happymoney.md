@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -55,33 +59,33 @@ common:
   type: BlogRSS
   url: https://happymoney.com/articles/rss.xml
 - group: company
-  title: ''
+  title: Happy Money Website
   type: Website
   url: https://happymoney.com
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://happymoney.com/support
 - group: company
-  title: ''
+  title: Press & News
   type: Blog
   url: https://happymoney.com/press
 - group: commercial
-  title: ''
+  title: Terms & Legal
   type: TermsOfService
   url: https://happymoney.com/privacy-and-legal
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://happymoney.com/privacy-policy
 - group: auth
   href: https://artifacts.apis.io/happymoney/security/happymoney-domain-security.yml
-  title: ''
+  title: Domain Security Posture
   type: DomainSecurity
   url: security/happymoney-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/happymoney/well-known/happymoney-well-known.yml
-  title: ''
+  title: Well-Known Discovery Probe
   type: WellKnown
   url: well-known/happymoney-well-known.yml
 - group: other
@@ -106,21 +110,21 @@ overview: 'Happy Money is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   Happy Money''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 6
+random_paper: 18
 score:
   band: minimal
-  composite: 8.8
+  composite: 9.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.11
+      contribution: -1.76
       facet: regulatory
       mean: 20.4
-      score: 6.3
+      score: 8.7
       weight: 0.15
     base: 10.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.79
+    uncapped: 9.15
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -128,7 +132,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 23.4
     contract_governance: 0.0
@@ -143,9 +147,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 6.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -156,7 +160,7 @@ security:
 - kind: domain-security
   name: Happy Money Domain Security
   slug: happymoney-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: happymoney
 tags:
 - Company

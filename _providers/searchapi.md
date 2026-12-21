@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.0
-  scored_at: '2026-12-12'
+  score: 62.2
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://www.searchapi.io/api/v1/search
@@ -93,7 +97,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/searchapi/capabilities/searchapi-capability-edges.yml
-  title: ''
+  title: SearchApi Business Capability Map
   type: CapabilityMap
   url: capabilities/searchapi-capability-edges.yml
 - group: company
@@ -149,20 +153,20 @@ common:
   type: StatusPage
   url: https://status.searchapi.io/
 - group: operate
-  title: ''
+  title: Announcements changelog
   type: ChangeLog
   url: https://www.searchapi.io/announcements
 - group: build
-  title: ''
+  title: SearchApi Official Postman Collection
   type: Postman
   url: https://www.postman.com/searchapiofficial/searchapi-official-postman-collection/
 - group: auth
-  title: ''
+  title: ISO/IEC 27001:2022 + GDPR (DPA)
   type: Compliance
   url: https://www.searchapi.io/legal/dpa
 - group: agent
   href: https://artifacts.apis.io/searchapi/mcp/searchapi-mcp.yml
-  title: ''
+  title: SearchApi hosted MCP server
   type: MCPServer
   url: mcp/searchapi-mcp.yml
 - group: auth
@@ -182,7 +186,7 @@ common:
   url: packages/searchapi-packages.yml
 - group: operate
   href: https://artifacts.apis.io/searchapi/changelog/searchapi-changelog.yml
-  title: ''
+  title: Structured changelog artifact
   type: ChangeLog
   url: changelog/searchapi-changelog.yml
 - group: design
@@ -202,7 +206,7 @@ common:
   url: security/searchapi-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/searchapi/security/searchapi-trust-center.yml
-  title: ''
+  title: SearchApi trust center
   type: TrustCenter
   url: security/searchapi-trust-center.yml
 - group: agent
@@ -212,12 +216,12 @@ common:
   url: llms/searchapi-llms.txt
 - group: agent
   href: https://artifacts.apis.io/searchapi/well-known/searchapi-well-known.yml
-  title: ''
+  title: Well-known probe (OAuth AS + protected-resource metadata served)
   type: WellKnown
   url: well-known/searchapi-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/searchapi/scopes/searchapi-scopes.yml
-  title: ''
+  title: OAuth scopes (MCP surface)
   type: OAuthScopes
   url: scopes/searchapi-scopes.yml
 - group: operate
@@ -242,17 +246,17 @@ common:
   url: data-model/searchapi-data-model.yml
 - group: build
   href: https://artifacts.apis.io/searchapi/mcp/searchapi-tool-crosswalk.yml
-  title: ''
+  title: MCP tool to REST operation crosswalk
   type: ToolCrosswalk
   url: mcp/searchapi-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/searchapi/skills/_index.yml
-  title: ''
+  title: Packaged Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/searchapi/overlays/searchapi-search-api-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements overlay
   type: Overlay
   url: overlays/searchapi-search-api-overlay.yaml
 - group: build
@@ -329,7 +333,7 @@ plans:
 - name: SearchApi Price Estimates
   plan_count: 0
   slug: searchapi-price-estimates
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: SearchApi Rate Limits
@@ -354,18 +358,18 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 56.9
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     base: 54.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.94
+    uncapped: 57.16
   coverage:
     artifact_dirs: 40
     catalog_earned: 71.5
@@ -373,7 +377,7 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
@@ -381,7 +385,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 80.0
     operational_transparency: 61.9
-  previous_composite: 57.2
+  previous_composite: 56.9
   provenance:
     conformance: first-party
     contracts:
@@ -400,9 +404,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -143,7 +143,7 @@ plans:
 - name: Depreo Plans Pricing
   plan_count: 2
   slug: depreo-com-plans-pricing
-random_paper: 23
+random_paper: 3
 security:
 - kind: authentication
   name: Depreo Authentication

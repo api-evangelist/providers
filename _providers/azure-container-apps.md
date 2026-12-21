@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-12-12'
+  score: 27.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 106
   human_in_the_loop: 6
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 236
   slug: azure-container-apps-agentic-access
   summary_line: 236 operations · 106 acting · 6 human-in-the-loop
-api_count: 3
+api_count: 2
 apis:
 - baseURL: https://management.azure.com
   baseurl_source: spec
@@ -809,21 +813,6 @@ apis:
     question: How do I revoke a private endpoint connection from a managed environment?
   phrasing_ops: 8
   slug: azure-container-apps-private-endpoint-connections-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Manage container app authentication
-  name: Azure Container Apps Authentication API
-  slug: azure-container-apps-authentication-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Manage container app environments
-  name: Azure Container Apps Managed Environments API
-  slug: azure-container-apps-managed-environments-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Manage container app revisions
-  name: Azure Container Apps Revisions API
-  slug: azure-container-apps-revisions-api
 arazzos:
 - description: Find the most recent revision of an app, inspect it, and activate it if it is inactive.
   name: Azure Container Apps Activate Latest Revision
@@ -864,7 +853,7 @@ arazzos:
 - description: Roll out a new image to a container app, wait for provisioning, then list the resulting revisions.
   name: Azure Container Apps Update App and List Revisions
   slug: azure-container-apps-update-app-and-list-revisions-workflow
-artifact_total: 138
+artifact_total: 135
 collections:
 - collection_type: postman
   name: Azure Container Apps Authentication API
@@ -1025,7 +1014,7 @@ common:
   url: finops/azure-container-apps-finops.yml
 - group: other
   href: https://artifacts.apis.io/azure-container-apps/capabilities/azure-container-apps-capability-edges.yml
-  title: ''
+  title: Azure Container Apps Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-container-apps-capability-edges.yml
 - group: operate
@@ -1045,7 +1034,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/microsoft/azure-container-apps/blob/main/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/microsoft/azure-container-apps/blob/main/LICENSE
 - group: build
@@ -1074,67 +1063,67 @@ common:
   url: scopes/azure-container-apps-scopes.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-activate-latest-revision-workflow.yml
-  title: ''
+  title: Azure Container Apps Activate Latest Revision
   type: Arazzo
   url: arazzo/azure-container-apps-activate-latest-revision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-audit-app-security-workflow.yml
-  title: ''
+  title: Azure Container Apps Audit App Security
   type: Arazzo
   url: arazzo/azure-container-apps-audit-app-security-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-decommission-app-workflow.yml
-  title: ''
+  title: Azure Container Apps Decommission App
   type: Arazzo
   url: arazzo/azure-container-apps-decommission-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-deploy-app-into-new-environment-workflow.yml
-  title: ''
+  title: Azure Container Apps Deploy App Into New Environment
   type: Arazzo
   url: arazzo/azure-container-apps-deploy-app-into-new-environment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-enable-dapr-sidecar-workflow.yml
-  title: ''
+  title: Azure Container Apps Enable Dapr Sidecar
   type: Arazzo
   url: arazzo/azure-container-apps-enable-dapr-sidecar-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-provision-and-run-job-workflow.yml
-  title: ''
+  title: Azure Container Apps Provision and Run Job
   type: Arazzo
   url: arazzo/azure-container-apps-provision-and-run-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-provision-container-app-workflow.yml
-  title: ''
+  title: Azure Container Apps Provision Container App
   type: Arazzo
   url: arazzo/azure-container-apps-provision-container-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-provision-managed-environment-workflow.yml
-  title: ''
+  title: Azure Container Apps Provision Managed Environment
   type: Arazzo
   url: arazzo/azure-container-apps-provision-managed-environment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-restart-active-revision-workflow.yml
-  title: ''
+  title: Azure Container Apps Restart Active Revision
   type: Arazzo
   url: arazzo/azure-container-apps-restart-active-revision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-rotate-and-verify-secrets-workflow.yml
-  title: ''
+  title: Azure Container Apps Rotate and Verify Secrets
   type: Arazzo
   url: arazzo/azure-container-apps-rotate-and-verify-secrets-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-run-existing-job-workflow.yml
-  title: ''
+  title: Azure Container Apps Run Existing Job
   type: Arazzo
   url: arazzo/azure-container-apps-run-existing-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-shift-revision-traffic-workflow.yml
-  title: ''
+  title: Azure Container Apps Shift Revision Traffic
   type: Arazzo
   url: arazzo/azure-container-apps-shift-revision-traffic-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-container-apps/arazzo/azure-container-apps-update-app-and-list-revisions-workflow.yml
-  title: ''
+  title: Azure Container Apps Update App and List Revisions
   type: Arazzo
   url: arazzo/azure-container-apps-update-app-and-list-revisions-workflow.yml
 - group: start
@@ -1379,7 +1368,7 @@ modified: '2026-05-19'
 name: Azure Container Apps
 nav: Providers
 network: true
-overview: 'Azure Container Apps publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Jobs API, Agents API, Agents Connectors API, and 37 more. Tagged areas include Microsoft Azure, Containers, Dapr, Kubernetes, and Microservices.
+overview: 'Azure Container Apps publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Jobs API, Agents API, Agents Connectors API, and 34 more. Tagged areas include Microsoft Azure, Containers, Dapr, Kubernetes, and Microservices.
 
 
   The Azure Container Apps catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -1390,7 +1379,7 @@ plans:
 - name: Azure Container Apps Plans Pricing
   plan_count: 0
   slug: azure-container-apps-plans-pricing
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 6
   name: Azure Container Apps Rate Limits
@@ -1437,18 +1426,18 @@ scopes:
   slug: azure-container-apps-scopes
   summary_line: 1 scope · implicit
 score:
-  band: exemplar
-  composite: 67.5
+  band: strong
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: base
-      contribution: 1.42
+      contribution: 1.6
       facet: open_source
       score: 75.0
       weight: 0.1
@@ -1458,28 +1447,28 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 60.85
+    base: 59.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.54
+    uncapped: 66.04
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 76.0
+    artifact_dirs: 45
+    catalog_earned: 73.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 39.0
+    catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: -1.5
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 66.4
+    contract_quality: 61.0
     developer_ergonomics: 72.7
-    discoverability: 68.3
+    discoverability: 63.3
     operational_transparency: 71.4
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 69.3
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1487,7 +1476,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 40
+      total: 37
     mcp: first-party
     skills: derived
   regulatory:
@@ -1495,9 +1484,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

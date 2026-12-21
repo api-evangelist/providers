@@ -38,7 +38,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/equipmentrentalcompare-com/capabilities/equipmentrentalcompare-com-capability-edges.yml
-  title: ''
+  title: Equipment Rental Compare Business Capability Map
   type: CapabilityMap
   url: capabilities/equipmentrentalcompare-com-capability-edges.yml
 - group: agent
@@ -151,7 +151,7 @@ overview: 'Equipment Rental Compare publishes 1 API contract, indexed on the [AP
 
 
   Equipment Rental Compare''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 21
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 94

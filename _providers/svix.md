@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 59.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 134
   human_in_the_loop: 1
@@ -842,7 +846,7 @@ common:
   url: https://www.svix.com/
 - group: other
   href: https://artifacts.apis.io/svix/capabilities/svix-capability-edges.yml
-  title: ''
+  title: Svix Business Capability Map
   type: CapabilityMap
   url: capabilities/svix-capability-edges.yml
 - group: operate
@@ -862,7 +866,7 @@ common:
   type: ContributionGuide
   url: https://github.com/svix/svix-webhooks/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/svix/svix-webhooks/blob/main/LICENSE
 - group: agent
@@ -896,77 +900,77 @@ common:
   url: https://www.postman.com/kinlaneapi/svix/overview
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-create-app-portal-access-workflow.yml
-  title: ''
+  title: Svix Provision Application and Open App Portal
   type: Arazzo
   url: arazzo/svix-create-app-portal-access-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-create-integration-and-key-workflow.yml
-  title: ''
+  title: Svix Create Integration and Retrieve Key
   type: Arazzo
   url: arazzo/svix-create-integration-and-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-decommission-application-workflow.yml
-  title: ''
+  title: Svix Decommission an Application
   type: Arazzo
   url: arazzo/svix-decommission-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-endpoint-health-check-workflow.yml
-  title: ''
+  title: Svix Endpoint Health Check
   type: Arazzo
   url: arazzo/svix-endpoint-health-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-ingest-source-and-endpoint-workflow.yml
-  title: ''
+  title: Svix Create Ingest Source and Endpoint
   type: Arazzo
   url: arazzo/svix-ingest-source-and-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-operational-webhook-setup-workflow.yml
-  title: ''
+  title: Svix Set Up Operational Webhook Endpoint
   type: Arazzo
   url: arazzo/svix-operational-webhook-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-provision-and-send-message-workflow.yml
-  title: ''
+  title: Svix Provision Application and Send First Message
   type: Arazzo
   url: arazzo/svix-provision-and-send-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-recover-failed-webhooks-workflow.yml
-  title: ''
+  title: Svix Recover Failed Webhooks
   type: Arazzo
   url: arazzo/svix-recover-failed-webhooks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-register-event-type-and-send-workflow.yml
-  title: ''
+  title: Svix Register Event Type and Send Example
   type: Arazzo
   url: arazzo/svix-register-event-type-and-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-resend-failed-attempt-workflow.yml
-  title: ''
+  title: Svix Resend a Failed Message Attempt
   type: Arazzo
   url: arazzo/svix-resend-failed-attempt-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-rotate-endpoint-secret-workflow.yml
-  title: ''
+  title: Svix Rotate Endpoint Signing Secret
   type: Arazzo
   url: arazzo/svix-rotate-endpoint-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-rotate-ingest-source-token-workflow.yml
-  title: ''
+  title: Svix Rotate Ingest Source Token
   type: Arazzo
   url: arazzo/svix-rotate-ingest-source-token-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-rotate-integration-key-workflow.yml
-  title: ''
+  title: Svix Rotate Integration Key
   type: Arazzo
   url: arazzo/svix-rotate-integration-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-send-message-and-confirm-delivery-workflow.yml
-  title: ''
+  title: Svix Send Message and Confirm Delivery
   type: Arazzo
   url: arazzo/svix-send-message-and-confirm-delivery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/svix/arazzo/svix-stream-sink-and-poll-events-workflow.yml
-  title: ''
+  title: Svix Create Stream with Poller Sink and Send Events
   type: Arazzo
   url: arazzo/svix-stream-sink-and-poll-events-workflow.yml
 - group: start
@@ -1089,45 +1093,57 @@ common:
   type: Sandbox
   url: https://play.svix.com
 - group: build
-  title: ''
+  title: Svix CLI
   type: CLI
   url: https://github.com/svix/svix-webhooks/tree/main/svix-cli
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://pypi.org/project/svix/
 - group: build
-  title: ''
+  title: JavaScript / TypeScript SDK
   type: SDKs
   url: https://www.npmjs.com/package/svix
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/svix/svix-webhooks/tree/main/go
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://central.sonatype.com/artifact/com.svix/svix
 - group: build
-  title: ''
+  title: Kotlin SDK
   type: SDKs
   url: https://github.com/svix/svix-webhooks/tree/main/kotlin
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://rubygems.org/gems/svix
 - group: build
-  title: ''
+  title: C# / .NET SDK
   type: SDKs
   url: https://www.nuget.org/packages/Svix
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://packagist.org/packages/svix/svix
 - group: build
-  title: ''
+  title: Rust SDK
   type: SDKs
   url: https://crates.io/crates/svix
+- group: build
+  title: Terraform Provider
+  type: Integrations
+  url: https://github.com/svix/terraform-provider-svix
+- group: build
+  title: Zapier
+  type: Integrations
+  url: https://docs.svix.com/integrations/zapier
+- group: build
+  title: ngrok
+  type: Integrations
+  url: https://docs.svix.com/integrations/ngrok
 - group: other
   title: ''
   type: X
@@ -1167,7 +1183,7 @@ common:
   url: packages/svix-packages.yml
 - group: build
   href: https://artifacts.apis.io/svix/packages/svix-packages.yml
-  title: ''
+  title: Svix polyglot SDK set (9 languages, one release train)
   type: SDKs
   url: packages/svix-packages.yml
 - group: agent
@@ -1182,7 +1198,7 @@ common:
   url: well-known/svix-security.txt
 - group: agent
   href: https://artifacts.apis.io/svix/mcp/svix-mcp.yml
-  title: ''
+  title: Consumer App Portal MCP (remote, hosted)
   type: MCPServer
   url: mcp/svix-mcp.yml
 - group: build
@@ -1192,7 +1208,7 @@ common:
   url: mcp/svix-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/svix/skills/_index.yml
-  title: ''
+  title: Svix Agent Skills (provider-published)
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -1202,7 +1218,7 @@ common:
   url: llms/svix-llms.txt
 - group: design
   href: https://artifacts.apis.io/svix/asyncapi/svix-operational-webhooks.yml
-  title: ''
+  title: Svix operational webhooks (14 events)
   type: Webhooks
   url: asyncapi/svix-operational-webhooks.yml
 - group: design
@@ -1212,7 +1228,7 @@ common:
   url: conventions/svix-conventions.yml
 - group: design
   href: https://artifacts.apis.io/svix/conventions/svix-conventions.yml
-  title: ''
+  title: Idempotency-Key header, POST only, 12h result retention
   type: Idempotency
   url: conventions/svix-conventions.yml
 - group: design
@@ -1242,7 +1258,7 @@ common:
   url: changelog/svix-changelog.yml
 - group: build
   href: https://artifacts.apis.io/svix/cli/svix-cli.yml
-  title: ''
+  title: Svix CLI command surface
   type: CLI
   url: cli/svix-cli.yml
 - group: design
@@ -1252,7 +1268,7 @@ common:
   url: components/svix-components.yml
 - group: start
   href: https://artifacts.apis.io/svix/sandbox/svix-sandbox.yml
-  title: ''
+  title: Svix Play + environment isolation
   type: Sandbox
   url: sandbox/svix-sandbox.yml
 - group: commercial
@@ -1276,7 +1292,7 @@ common:
   type: DataLicense
   url: data-license/svix-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/svix/ai
 created: '2026-05-22'
@@ -1364,7 +1380,7 @@ overview: 'Svix publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Svix catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Svix''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 91 more developer resources.'
+  Svix''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 94 more developer resources.'
 plans:
 - name: Svix Plans Pricing
   plan_count: 3
@@ -1372,7 +1388,7 @@ plans:
 - name: Svix Price Estimates
   plan_count: 0
   slug: svix-price-estimates
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 4
   name: Svix Rate Limits
@@ -1403,19 +1419,19 @@ rules:
   slug: svix-rules
 score:
   band: exemplar
-  composite: 75.4
+  composite: 75.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.37
+      contribution: 1.6
       facet: regulatory
       mean: 19.5
-      score: 28.6
+      score: 30.2
       weight: 0.15
     - against: base
-      contribution: 2.92
+      contribution: 2.89
       facet: open_source
-      score: 97.7
+      score: 97.4
       weight: 0.1
     - against: peer mean
       contribution: 2.62
@@ -1425,7 +1441,7 @@ score:
       weight: 0.1
     base: 68.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.41
+    uncapped: 75.62
   coverage:
     artifact_dirs: 48
     catalog_earned: 67.0
@@ -1433,7 +1449,7 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 45.5
@@ -1448,8 +1464,8 @@ score:
     - global
   open_source:
     applies: true
-    score: 97.7
-  previous_composite: 75.6
+    score: 97.4
+  previous_composite: 75.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1465,9 +1481,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 28.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

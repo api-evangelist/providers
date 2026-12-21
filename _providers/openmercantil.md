@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 2
@@ -648,7 +652,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/openmercantil/capabilities/openmercantil-capability-edges.yml
-  title: ''
+  title: OpenMercantil Business Capability Map
   type: CapabilityMap
   url: capabilities/openmercantil-capability-edges.yml
 - group: other
@@ -672,35 +676,35 @@ common:
   type: Authentication
   url: authentication/openmercantil-authentication.yml
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://openmercantil.es/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://openmercantil.es/api/documentacion
 - group: other
-  title: ''
+  title: APIs.json
   type: APIsJSON
   url: https://openmercantil.es/apis.json
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://openmercantil.es/precios
 - group: commercial
-  title: ''
+  title: Terms Of Use
   type: TermsOfService
   url: https://openmercantil.es/terminos-de-uso
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://openmercantil.es/soporte
 - group: other
-  title: ''
+  title: Downloads
   type: Downloads
   url: https://openmercantil.es/descargas
 - group: build
-  title: ''
+  title: GitHub (maintainer account, published in /humans.txt)
   type: GitHubOrganization
   url: https://github.com/PabloCirre
 - group: docs
@@ -798,7 +802,7 @@ common:
   type: Lifecycle
   url: lifecycle/openmercantil-lifecycle.yml
 - group: operate
-  title: ''
+  title: Service Status
   type: StatusPage
   url: https://openmercantil.es/status
 - group: operate
@@ -862,31 +866,31 @@ common:
   type: LLMsTxt
   url: llms/openmercantil-llms.txt
 - group: start
-  title: ''
+  title: Developer Portal
   type: DeveloperPortal
   url: https://openmercantil.es/api
 - group: docs
-  title: ''
+  title: Swagger UI Reference
   type: APIReference
   url: https://openmercantil.es/docs
 - group: start
-  title: ''
+  title: Quickstart
   type: GettingStarted
   url: https://openmercantil.es/api/documentacion
 - group: docs
-  title: ''
+  title: Full OpenAPI 3.1 (v1.9.3)
   type: OpenAPI
   url: https://openmercantil.es/openapi.json
 - group: start
-  title: ''
+  title: Sign Up / Login
   type: SignUp
   url: https://openmercantil.es/mi-cuenta/login
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://openmercantil.es/privacidad
 - group: operate
-  title: ''
+  title: FAQ
   type: HelpCenter
   url: https://openmercantil.es/faq
 - group: commercial
@@ -976,7 +980,7 @@ plans:
 - name: OpenMercantil Plans Pricing
   plan_count: 4
   slug: openmercantil-plans-pricing
-random_paper: 21
+random_paper: 33
 rate_limits:
 - limit_count: 4
   name: OpenMercantil Rate Limits
@@ -1016,10 +1020,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.77
+      contribution: 4.73
       facet: regulatory
       mean: 13.3
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1029,7 +1033,7 @@ score:
       weight: 0.1
     base: 73.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.41
+    uncapped: 77.36
   coverage:
     artifact_dirs: 42
     catalog_earned: 76.0
@@ -1037,7 +1041,7 @@ score:
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 45.5
@@ -1053,7 +1057,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 77.7
+  previous_composite: 77.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1073,9 +1077,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

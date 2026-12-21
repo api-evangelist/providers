@@ -1,12 +1,12 @@
 {
- "total": 13,
- "shown": 13,
+ "total": 14,
+ "shown": 14,
  "limit": 1000,
  "bands": [
   {
    "band": "strong",
    "label": "Strong",
-   "range": "54.3 – 66.4",
+   "range": "54.4 – 66.5",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
    "count": 1,
    "shown": 1,
@@ -16,27 +16,27 @@
      "slug": "tui-group",
      "description": "TUI Group is the world's largest integrated leisure tourism business — a vertically integrated tour operator that owns the hotels, the cruise ships, the airlines and the retail brands it sells through, serving 34.7 million customers a year across tour operators in 18 countries. The United Kingdom is its largest single source market: TUI UK & Ireland and the UK-registered carrier TUI Airways sit at the centre of the group, alongside Marella Cruises, TUI Musement and the TUI Blue, Robinson and TUI Magic Life hotel brands. The group is domiciled in Hannover, Germany and listed on the Frankfurt MDAX, having ended its London primary listing in 2023. TUI sits at the supply end of the travel distribution chain rather than the intermediation end — it is the principal that creates package holidays, not a GDS or a channel manager — and it distributes chiefly through its own retail estate and websites, supplemented by B2B feeds to travel agents, OTAs and metasearch partners. On the API front TUI runs a real, publicly readable developer portal at developer.tui fronted by Apigee X, with 21 documented API products covering flight shopping and booking, departure control, packages, accommodation content, cruise and metasearch distribution. The documentation is genuinely open — base URLs, endpoints, auth flows, quota tiers, downloadable Postman collections and a public OpenAPI 3.0 document for every one of the 21 products (1,261 operations in total, served from the portal's Swagger UI) are all published without a login — but the runtime is not: every API product requires a partner-manager approval, most airline APIs additionally require a Navitaire New Skies agent profile and a production IP whitelist, and the TUI fly OTA API states plainly that step one is to conclude a contract. There is no self-serve key, no published developer terms of use (the portal's terms page is still unfilled lorem-ipsum placeholder text), no idempotency contract on any booking or payment operation, no status page, no event or webhook surface, and no documented bulk-export or data-portability operation for a departing partner.",
      "screenshot": "https://artifacts.apis.io/tui-group/screenshots/tui-group-2026-08-17T082459.png",
-     "score": 56.7,
+     "score": 63.0,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
-      "discoverability": 85.7,
-      "contract_quality": 54.2,
-      "contract_governance": 31.8,
+      "discoverability": 91.1,
+      "contract_quality": 70.6,
+      "contract_governance": 35.6,
       "operational_transparency": 57.1,
-      "developer_ergonomics": 69.2,
+      "developer_ergonomics": 76.2,
       "access_clarity": 26.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 40.2,
+      "score": 39.1,
       "matched_via": "fallback"
      },
-     "agent_score": 38.3,
+     "agent_score": 39.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -48,7 +48,7 @@
       "error_semantics": "verified",
       "openapi_examples": "partial",
       "rate_limit_signal": "documented",
-      "event_surface_described": false,
+      "event_surface_described": "verified",
       "agent_skills": "documented",
       "well_known_catalog": true,
       "consent_identity": false,
@@ -66,7 +66,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 1
     }
@@ -76,7 +80,7 @@
   {
    "band": "developing",
    "label": "Developing",
-   "range": "39.3 – 54.2",
+   "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
    "count": 1,
    "shown": 1,
@@ -86,7 +90,7 @@
      "slug": "cruise-itinerary-com",
      "description": "Cruise Itinerary provides a public API delivering weekly updated cruise schedule, fare, and port data from 35 cruise lines. Users can query ships, itineraries, ports, and pricing via a simple JSON endpoint. The service is operated by Agile Travel Group, Inc. (doing business as Cruiseable) and offers free API keys with rate limits. Documentation, pricing, and legal terms are openly available.",
      "screenshot": "https://artifacts.apis.io/cruise-itinerary-com/screenshots/cruise-itinerary-com-2026-11-03T125703.png",
-     "score": 49.8,
+     "score": 50.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -97,13 +101,13 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 19.8,
       "matched_via": "fallback"
      },
      "agent_score": 36.4,
@@ -136,7 +140,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": false
+      "cli": false,
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 2
     }
@@ -146,7 +154,7 @@
   {
    "band": "thin",
    "label": "Thin",
-   "range": "26.2 – 39.2",
+   "range": "26.4 – 39.3",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
    "count": 2,
    "shown": 2,
@@ -156,7 +164,7 @@
      "slug": "opentravel-alliance",
      "description": "The OpenTravel Alliance is a volunteer, non-profit travel technology standards body headquartered in Melbourne, Florida, United States. Since 1999 it has published the OpenTravel Specification — the OTA 1.0 XML message suite (releases 2001A through 2024A) and the model-driven OpenTravel 2.0 Object Model (OTM), which generates XML Schema, JSON Schema and Swagger 2.0 resource contracts — plus the OpenTravel Code Lists used across air, hospitality, car rental, cruise, rail, GDS, channel and technology-provider systems. OpenTravel does not operate a booking service or sit in the distribution chain itself; it supplies the message vocabulary that suppliers, GDSs, channel managers and OTAs implement between each other, which makes it a switching-cost reducer rather than a switching-cost holder. Its API posture is honest but thin: there is no OpenTravel-operated runtime API and no public certification registry, though it does run a free self-serve developer portal — the OpenTravel Developers Network at opentraveldevelopersnetwork.com — and, as of 2026, an OAuth 2.1 protected Model Context Protocol server on opentravel.org. Specifications are royalty-free and free of charge, but the canonical download is behind a name/company/email lead-capture form with terms acceptance, and the OTM repository and member review periods are membership-gated ($950–$11,250/yr by revenue band). A public, unlicensed GitHub mirror at github.com/OpenTravel/OpenTravel-Specifications carries the bulk of the corpus — including eight Swagger 2.0 resource contracts — and is the only ungated route to machine-readable artifacts. The organization has announced work with the Linux Foundation to form an Open Travel Foundation.",
      "screenshot": "https://artifacts.apis.io/opentravel-alliance/screenshots/opentravel-alliance-2026-08-07T190651.png",
-     "score": 37.4,
+     "score": 37.6,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -167,13 +175,13 @@
       "developer_ergonomics": 43.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 20.6,
+      "score": 21.7,
       "matched_via": "fallback"
      },
      "agent_score": 43.3,
@@ -206,7 +214,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 3
     },
@@ -214,7 +226,7 @@
      "name": "Fantasize",
      "slug": "fantasize-net",
      "description": "Fantasize provides a cruise search platform that aggregates prices and itineraries from major cruise lines. Users can compare cruises across regions, view detailed trip information, and access real-time pricing. The service offers an API for developers to integrate cruise data into applications, supporting search, pricing, and booking assistance.",
-     "score": 28.1,
+     "score": 28.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -225,16 +237,16 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 34.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 15.4,
       "matched_via": "fallback"
      },
-     "agent_score": 21.4,
+     "agent_score": 22.6,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -264,7 +276,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 4
     }
@@ -273,17 +289,17 @@
   {
    "band": "emerging",
    "label": "Emerging",
-   "range": "11 – 26.1",
+   "range": "11.2 – 26.3",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 1,
-   "shown": 1,
+   "count": 2,
+   "shown": 2,
    "providers": [
     {
      "name": "TourAmigo",
      "slug": "touramigo",
      "description": "Tour Amigo is a cloud-based booking and operations platform for multi-day tour operators, destination management companies (DMCs), and river and expedition cruise operators. The platform covers itinerary building, supplier and contract management, direct online selling, agent and customer portals, financial management with native Xero integration, and an API-powered channel manager that distributes tours to partners such as GetYourGuide, TourRadar, and Tourhub. Backed by 500 Global, with core markets in Australia, New Zealand, and Europe.",
      "screenshot": "https://artifacts.apis.io/touramigo/screenshots/touramigo-2026-09-02T163951.png",
-     "score": 14.0,
+     "score": 14.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -294,13 +310,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 5.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -333,16 +349,83 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 5
+    },
+    {
+     "name": "Cruisebound",
+     "slug": "cruisebound",
+     "description": "Cruisebound is a startup focused on providing innovative travel solutions that integrate cruise booking, itinerary planning, and personalized travel experiences. The company aims to simplify the cruise selection process through a user-friendly platform, leveraging APIs to connect travelers with cruise lines, ports, and ancillary services. While still in early stages, Cruisebound is building its digital infrastructure to offer developers access to travel data and booking capabilities, positioning itself as a future player in the maritime tourism ecosystem.",
+     "screenshot": "https://artifacts.apis.io/cruisebound/screenshots/cruisebound-2026-11-03T125706.png",
+     "score": 13.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 14.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 9.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 6
     }
    ]
   },
   {
    "band": "minimal",
    "label": "Minimal",
-   "range": "0 – 10.9",
+   "range": "0 – 11.1",
    "blurb": "Index entry only; little beyond a description and a link.",
    "count": 8,
    "shown": 8,
@@ -352,7 +435,7 @@
      "slug": "royal-caribbean",
      "description": "Royal Caribbean Group is a global cruise vacation company operating Royal Caribbean International, Celebrity Cruises, and Silversea Cruises. Royal Caribbean does not publish a public developer API. Travel partner and agent integration is operated through the CruisingPower B2B portal (cruisingpower.com), which requires authenticated agent access. The company also operates loyalty (Crown & Anchor Society) and consumer booking platforms with no public API surface.",
      "screenshot": "https://artifacts.apis.io/royal-caribbean/screenshots/royal-caribbean-2026-06-20T193231.png",
-     "score": 10.0,
+     "score": 10.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -363,13 +446,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 8.8,
+      "score": 9.4,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -402,15 +485,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 6
+     "rank": 7
     },
     {
      "name": "Cruisify",
      "slug": "cruisify-co-uk",
      "description": "Cruisify is a UK‑based cruise comparison platform that aggregates cruises from major cruise lines, both ocean and river, into a single searchable interface. Users can filter by destination, departure port, month, cruise line, ship, or even describe their ideal cruise in free text. The service displays prices in pounds, indicates what each price includes, and notes the last verification date. When a user selects a cruise, they are redirected to the cruise line or travel agent to complete the booking; Cruisify does not sell cruises, handle bookings, or process payments. The platform operates independently, without endorsement or sponsorship from any cruise line, and uses affiliate links that may generate commissions without influencing result ordering.",
-     "score": 9.7,
+     "score": 10.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -421,13 +508,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -460,16 +547,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 7
+     "rank": 8
     },
     {
      "name": "Norwegian Cruise Line Holdings",
      "slug": "norwegian-cruise-line",
      "description": "Norwegian Cruise Line Holdings Ltd. (NYSE: NCLH) is a global cruise company operating three premium brands: Norwegian Cruise Line (pioneer of Freestyle Cruising), Oceania Cruises, and Regent Seven Seas Cruises. The company operates a combined fleet of more than 30 ships sailing to over 700 destinations worldwide. No public developer portal or external API offering has been identified for Norwegian Cruise Line Holdings; travel agent and global distribution system (GDS) integrations are handled through contracted partner programs rather than a self-serve developer API.",
      "screenshot": "https://artifacts.apis.io/norwegian-cruise-line/screenshots/norwegian-cruise-line-2026-06-20T190419.png",
-     "score": 9.0,
+     "score": 9.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -480,13 +571,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -519,15 +610,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 8
+     "rank": 9
     },
     {
      "name": "Traveltek",
      "slug": "traveltek",
      "description": "Traveltek Ltd, founded in 2002 and headquartered in Glasgow, UK, provides a comprehensive SaaS platform for travel agencies, tour operators, and cruise specialists. Their suite includes dynamic packaging, real‑time pricing, booking, and CRM tools, serving clients worldwide across Europe, North America, Asia and Australia. The company emphasizes remote‑first operations, exceptional customer service, and has earned multiple World Travel Awards for dynamic packaging solutions.",
-     "score": 8.3,
+     "score": 8.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -538,16 +633,16 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
-     "agent_score": 0.0,
+     "agent_score": 1.1,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -562,7 +657,7 @@
       "event_surface_described": false,
       "agent_skills": false,
       "well_known_catalog": false,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": false,
@@ -577,16 +672,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "Carnival",
      "slug": "carnival-corporation",
      "description": "Carnival Corporation & plc is the world's largest cruise company operating eight cruise line brands (Carnival Cruise Line, Princess Cruises, Holland America Line, Seabourn, Cunard, P&O Cruises, Costa Cruises, AIDA Cruises), plus the White Pass and Yukon Route. Carnival operates the OceanMedallion wearable IoT technology and mobile experience platform, the Carnival HUB app, the Princess MedallionClass app, and a portfolio of guest-facing digital experiences across its fleet of over 90 ships.",
      "screenshot": "https://artifacts.apis.io/carnival-corporation/screenshots/carnival-corporation-2026-06-20T174014.png",
-     "score": 6.3,
+     "score": 6.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -597,13 +696,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -636,33 +735,36 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 10
+     "rank": 11
     },
     {
-     "name": "Cruisebound",
-     "slug": "cruisebound",
-     "description": "Cruisebound is a startup focused on providing innovative travel solutions that integrate cruise booking, itinerary planning, and personalized travel experiences. The company aims to simplify the cruise selection process through a user-friendly platform, leveraging APIs to connect travelers with cruise lines, ports, and ancillary services. While still in early stages, Cruisebound is building its digital infrastructure to offer developers access to travel data and booking capabilities, positioning itself as a future player in the maritime tourism ecosystem.",
-     "screenshot": "https://artifacts.apis.io/cruisebound/screenshots/cruisebound-2026-11-03T125706.png",
-     "score": 3.8,
+     "name": "Virgin Voyages",
+     "slug": "virgin-voyages",
+     "description": "Virgin Voyages operates an adults‑only cruise line that offers voyages on its four lady ships to destinations in the Caribbean, Europe, North America, Alaska, the Mexican Riviera and transatlantic routes. The company provides onboard accommodations, cabins and suites, dining venues, bars, entertainment, fitness and spa services, as well as cruise financing and group or corporate cruise options. It markets its cruises directly to adult travelers seeking holiday experiences on its yacht‑inspired fleet.",
+     "score": 5.2,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 60.7,
+      "discoverability": 48.2,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
       "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
+      "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 6.5,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -695,16 +797,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 11
+     "rank": 12
     },
     {
      "name": "DCS-Touristik (DCS Travel)",
      "slug": "dcs-travel",
      "description": "DCS-Touristik GmbH, trading as DCS Travel (dcs.travel), is a German river- and sea-cruise operator based in Nagel, Germany. The company organizes river cruises on major European waterways — primarily the Danube and the Rhine — as well as sea cruises along the Croatian coast, operating its own vessels including the DCS Amethyst 1 and DCS Amethyst 2. Its business is direct consumer travel booking: multi-day cruise packages (roughly 3 to 12 days), organized transfers and shore excursions, themed sailings, travel-insurance partnerships, and early-booking discounts. This is a consumer-facing tourism brand with no public developer program, API, SDK, or developer documentation. It was originally added to the API Evangelist network as a venture-portfolio stub; that classification appears to be a false match (the \"early-bird\" cruise discount wording rather than the Earlybird venture firm), and no API surface was found during enrichment.",
      "screenshot": "https://artifacts.apis.io/dcs-travel/screenshots/dcs-travel-2026-07-25T211501.png",
-     "score": 3.0,
+     "score": 3.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -715,13 +821,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -754,16 +860,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 12
+     "rank": 13
     },
     {
      "name": "LuxuryForLess.cruises",
      "slug": "luxuryforless-cruises",
      "description": "LuxuryForLess.cruises aggregates affordable premium and ultra‑luxury cruise fares from travel agencies and cruise line sites. It offers a curated list of balcony cabins and higher‑tier suites at reasonable prices, providing detailed fare breakdowns, currency information, and filters for ship, line, and rate. The service does not act as a booking engine but links directly to source listings, ensuring transparency and up‑to‑date pricing across multiple providers.",
      "screenshot": "https://artifacts.apis.io/luxuryforless-cruises/screenshots/luxuryforless-cruises-2026-12-08T225558.png",
-     "score": 2.2,
+     "score": 2.4,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -774,13 +884,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 2.8,
@@ -813,9 +923,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 13
+     "rank": 14
     }
    ]
   }

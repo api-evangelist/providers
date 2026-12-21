@@ -10,6 +10,7 @@ access_model:
   public: false
   source:
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -30,29 +31,38 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Fidor''s REST API for Customers, Accounts, Transfers, Transactions and Account Information, secured with OAuth2 (authorization-code flow). Now retired: the sandbox (*.sandbox.fidor.com) and production '
   name: Fidor Germany Banking API
   slug: fidor-germany-banking-api
-artifact_total: 2
+artifact_total: 3
 common:
+- group: auth
+  href: https://artifacts.apis.io/fidor-bank/security/fidor-bank-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/fidor-bank-domain-security.yml
 - group: company
   title: ''
   type: Website
@@ -62,7 +72,7 @@ common:
   type: IssueTracker
   url: https://github.com/fidor/fidor_api/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/fidor/fidor_api/blob/master/LICENSE
 - group: build
@@ -100,13 +110,13 @@ network: true
 overview: 'Fidor Bank is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Banking, Banking as a Service, and Open Banking.
 
 
-  Fidor Bank''s developer surface includes authentication and 7 more developer resources.'
-random_paper: 9
+  Fidor Bank''s developer surface includes authentication and 8 more developer resources.'
+random_paper: 29
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -129,12 +139,6 @@ score:
     - dach
     - europe
   lifecycle: defunct
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
   open_source:
     applies: true
     score: 0.0
@@ -145,9 +149,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -159,6 +163,10 @@ security:
   name: Fidor Bank Authentication
   slug: fidor-bank-authentication
   summary_line: oauth2 · 1 scheme
+- kind: domain-security
+  name: Fidor Bank Domain Security
+  slug: fidor-bank-domain-security
+  summary_line: TLSv1.3
 slug: fidor-bank
 tags:
 - Company

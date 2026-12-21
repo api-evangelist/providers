@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 1
@@ -60,51 +64,164 @@ apis:
   baseurl_source: declared
   description: The Billing API API from CustomerOS — 1 operation(s) for billing api.
   name: CustomerOS Billing API
+  phrasing_intents:
+  - id: getBillingV1OrganizationsByIdInvoices
+    intent: List an organization's invoices
+    question: Which invoices have been issued to an organization?
+  phrasing_ops: 1
   slug: customeros-billing-api-api
 - baseURL: https://api.customeros.ai
   baseurl_source: declared
   description: The CustomerBASE API API from CustomerOS — 6 operation(s) for customerbase api.
   name: CustomerOS CustomerBASE API
+  phrasing_intents:
+  - id: postCustomerbaseV1Contacts
+    intent: Create a contact
+    question: How do I add a person to the contact database?
+  - id: postCustomerbaseV1ContactsBulk
+    intent: Create many contacts at once
+    question: Can I add a batch of people to the database in one request?
+  - id: postCustomerbaseV1ContactsImport
+    intent: Import contacts from a CSV
+    question: How do I import a list of contacts from a CSV file?
+  - id: postCustomerbaseV1Organizations
+    intent: Create or find an organization
+    question: How do I create an account for a company?
+  - id: getCustomerbaseV1OrganizationsById
+    intent: Get an organization's details
+    question: What are the details of a company in the database?
+  - id: putCustomerbaseV1OrganizationsByIdLinksByExternalSystemPrimary
+    intent: Set an organization's primary external ID
+    question: How do I make a Stripe ID the primary account for a company?
+  phrasing_ops: 6
   slug: customeros-customerbase-api-api
 - baseURL: https://api.customeros.ai
   baseurl_source: declared
   description: The Domains API from CustomerOS — 2 operation(s) for domains.
   name: CustomerOS Domains API
+  phrasing_intents:
+  - id: getDomains
+    intent: List active domains
+    question: Which domains are active for my tenant?
+  - id: postDomains
+    intent: Register a new domain
+    question: How do I register a new domain for mail services?
+  - id: postDomainsConfigure
+    intent: Configure DNS for an existing domain
+    question: How do I set up mail services on a domain I already own?
+  phrasing_ops: 3
   slug: customeros-domains-api
 - baseURL: https://api.customeros.ai
   baseurl_source: declared
   description: The Email Verification API from CustomerOS — 4 operation(s) for email verification.
   name: CustomerOS Email Verification API
+  phrasing_intents:
+  - id: getVerifyV1Email
+    intent: Verify a single email address
+    question: Is this email address valid and deliverable?
+  - id: postVerifyV1EmailBulk
+    intent: Bulk verify a list of email addresses
+    question: How do I verify a whole list of email addresses at once?
+  - id: getVerifyV1EmailBulkResultsByRequestId
+    intent: Check bulk verification job status
+    question: Has my bulk email verification finished?
+  - id: getVerifyV1EmailBulkResultsByRequestIdDownload
+    intent: Download bulk verification results
+    question: Can I download the detailed results of a bulk verification?
+  phrasing_ops: 4
   slug: customeros-email-verification-api
 - baseURL: https://api.customeros.ai
   baseurl_source: declared
   description: The Enrichment API API from CustomerOS — 3 operation(s) for enrichment api.
   name: CustomerOS Enrichment API
+  phrasing_intents:
+  - id: getEnrichV1Organization
+    intent: Enrich a company's information
+    question: Can I enrich a company's information from its domain?
+  - id: getEnrichV1Person
+    intent: Enrich a person's information
+    question: Can I enrich a person's profile from their email?
+  - id: getEnrichV1PersonResultsById
+    intent: Get a person enrichment result
+    question: How do I fetch the results of a person enrichment I started asynchronously?
+  phrasing_ops: 3
   slug: customeros-enrichment-api-api
 - baseURL: https://api.customeros.ai
   baseurl_source: declared
   description: The Flows API from CustomerOS — 18 operation(s) for flows.
   name: CustomerOS Flows API
+  phrasing_intents:
+  - id: getFlows
+    intent: List all engagement flows
+    question: Which customer engagement flows exist in my account?
+  - id: postFlows
+    intent: Create an engagement flow
+    question: How do I create a new customer engagement flow?
+  - id: getFlowsByFlowId
+    intent: Get an engagement flow
+    question: What are the details of one engagement flow?
+  - id: patchFlowsByFlowId
+    intent: Update an engagement flow
+    question: Can I rename or deactivate an existing flow?
+  - id: deleteFlowsByFlowId
+    intent: Delete an engagement flow
+    question: How do I delete an engagement flow?
+  - id: getFlowsByFlowIdEnable
+    intent: Enable an engagement flow
+    question: How do I turn on an engagement flow?
+  - id: getFlowsByFlowIdDisable
+    intent: Disable an engagement flow
+    question: How do I pause an engagement flow?
+  - id: getFlowsByFlowIdStats
+    intent: Get stats for an engagement flow
+    question: How many people have engaged with a flow?
+  phrasing_ops: 34
   slug: customeros-flows-api
 - baseURL: https://api.customeros.ai
   baseurl_source: declared
   description: The IP Intelligence API from CustomerOS — 1 operation(s) for ip intelligence.
   name: CustomerOS IP Intelligence API
+  phrasing_intents:
+  - id: getVerifyV1Ip
+    intent: Get IP intelligence for an address
+    question: Is this IP address a threat?
+  phrasing_ops: 1
   slug: customeros-ip-intelligence-api
 - baseURL: https://api.customeros.ai
   baseurl_source: declared
   description: The Mailboxes API from CustomerOS — 1 operation(s) for mailboxes.
   name: CustomerOS Mailboxes API
+  phrasing_intents:
+  - id: getDomainsByDomainMailboxes
+    intent: List mailboxes on a domain
+    question: Which mailboxes are configured for my domain?
+  - id: postDomainsByDomainMailboxes
+    intent: Create a mailbox on a domain
+    question: How do I create a new mailbox for my domain?
+  phrasing_ops: 2
   slug: customeros-mailboxes-api
 - baseURL: https://api.customeros.ai
   baseurl_source: declared
   description: The Outreach API from CustomerOS — 1 operation(s) for outreach.
   name: CustomerOS Outreach API
+  phrasing_intents:
+  - id: postOutreachV1EmailTracking
+    intent: Generate tracking URLs for email campaigns
+    question: How do I get tracking pixels and click links for an email campaign?
+  phrasing_ops: 1
   slug: customeros-outreach-api
 - baseURL: https://{customer-reverse-proxy-domain}/analytics-0.1.js
   baseurl_source: declared
   description: Single GraphQL endpoint for all CustomerOS operations.
   name: CustomerOS Graph QL API
+  phrasing_intents:
+  - id: graphqlQuery
+    intent: Run a GraphQL query or mutation
+    question: How do I fetch a customer's profile and conversations with a GraphQL query?
+  - id: graphqlPlayground
+    intent: Open the GraphQL Playground
+    question: Is there an interactive GraphQL playground for testing queries?
+  phrasing_ops: 2
   slug: customeros-graph-ql-api
 artifact_total: 35
 collections:
@@ -138,7 +255,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/customeros/capabilities/customeros-capability-edges.yml
-  title: ''
+  title: CustomerOS Business Capability Map
   type: CapabilityMap
   url: capabilities/customeros-capability-edges.yml
 - group: company
@@ -405,7 +522,7 @@ plans:
 - name: CustomerOS Price Estimates
   plan_count: 0
   slug: customeros-price-estimates
-random_paper: 16
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: CustomerOS Rate Limits
@@ -425,24 +542,24 @@ rules:
   slug: customeros-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
     base: 55.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.14
+    uncapped: 57.68
   coverage:
     artifact_dirs: 43
     catalog_earned: 55.5
@@ -450,7 +567,7 @@ score:
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: -2.4
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
@@ -466,7 +583,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 58.5
+  previous_composite: 60.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -482,13 +599,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/customeros/customeros-2026-06-20T175351.png
 security:
 - kind: authentication

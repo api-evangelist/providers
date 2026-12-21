@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Quiq's REST API and webhooks for building native chat and messaging applications on any platform, with event notifications delivered via webhooks. The API is tenant-scoped to each customer organizatio
@@ -182,21 +186,21 @@ overview: 'Quiq is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Quiq''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
-random_paper: 0
+random_paper: 8
 score:
   band: thin
-  composite: 34.2
+  composite: 34.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 3.26
       facet: regulatory
       mean: 17.9
-      score: 37.3
+      score: 39.6
       weight: 0.15
     base: 31.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.25
+    uncapped: 34.59
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -204,7 +208,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
@@ -212,7 +216,7 @@ score:
     developer_ergonomics: 30.2
     discoverability: 73.2
     operational_transparency: 16.7
-  previous_composite: 34.4
+  previous_composite: 34.2
   provenance:
     conformance: first-party
   regulatory:
@@ -230,9 +234,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

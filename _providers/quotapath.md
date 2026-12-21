@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -60,36 +64,104 @@ apis:
   baseurl_source: declared
   description: The data API from QuotaPath — 1 operation(s) for data.
   name: QuotaPath Data API
+  phrasing_intents:
+  - id: data_bulk-import_create
+    intent: Import a batch of data from a source
+    question: How do I bulk import records from Salesforce into QuotaPath?
+  phrasing_ops: 1
   slug: quotapath-data-api
 - baseURL: https://api.quotapath.com/v1
   baseurl_source: declared
   description: The deal API from QuotaPath — 3 operation(s) for deal.
   name: QuotaPath Deal API
+  phrasing_intents:
+  - id: deal_list
+    intent: List all QuotaPath deals page by page
+    question: What deals are in my QuotaPath account?
+  - id: deal_create
+    intent: Create a deal
+    question: How do I create a deal for a user with its values?
+  - id: deal_bulk_create
+    intent: Create many deals at once
+    question: Can I create several deals in one request?
+  - id: deal
+    intent: Get a deal
+    question: What values does a specific deal have?
+  - id: deal_update
+    intent: Replace a deal's values
+    question: How do I overwrite all values of a deal?
+  - id: deal_partial_update
+    intent: Update a deal's values
+    question: Can I change just one field of a deal?
+  - id: deal_delete
+    intent: Delete a deal
+    question: How do I delete a deal?
+  phrasing_ops: 7
   slug: quotapath-deal-api
 - baseURL: https://api.quotapath.com/v1
   baseurl_source: declared
   description: The path API from QuotaPath — 2 operation(s) for path.
   name: QuotaPath Path API
+  phrasing_intents:
+  - id: path_quota_assignments_list
+    intent: List quota assignments on a path
+    question: Which quota assignments exist on a given path?
+  - id: path_quota_assignments_create
+    intent: Assign quota to a path
+    question: How do I assign a quota to a path?
+  - id: path_quota_values_list
+    intent: List quota values on a path
+    question: What quota values are set on a path?
+  - id: path_quota_values_create
+    intent: Set quota values on a path
+    question: How do I set the quota values on a path?
+  phrasing_ops: 4
   slug: quotapath-path-api
 - baseURL: https://api.quotapath.com/v1
   baseurl_source: declared
   description: The payout API from QuotaPath — 3 operation(s) for payout.
   name: QuotaPath Payout API
+  phrasing_intents:
+  - id: payout_list
+    intent: List all payouts
+    question: Which payouts have been processed?
+  - id: payout_resolved_list
+    intent: List resolved payouts
+    question: Which payouts have been resolved?
+  - id: payout_unresolved_list
+    intent: List unresolved payouts
+    question: Which payouts are still pending?
+  phrasing_ops: 3
   slug: quotapath-payout-api
 - baseURL: https://api.quotapath.com/v1
   baseurl_source: declared
   description: The plan API from QuotaPath — 1 operation(s) for plan.
   name: QuotaPath Plan API
+  phrasing_intents:
+  - id: plan_list
+    intent: List billing plans
+    question: What billing plans are available for my account?
+  phrasing_ops: 1
   slug: quotapath-plan-api
 - baseURL: https://api.quotapath.com/v1
   baseurl_source: declared
   description: The team API from QuotaPath — 1 operation(s) for team.
   name: QuotaPath Team API
+  phrasing_intents:
+  - id: team_list
+    intent: List the workspace team
+    question: Who are the members and managers of my workspace team?
+  phrasing_ops: 1
   slug: quotapath-team-api
 - baseURL: https://api.quotapath.com/v1
   baseurl_source: declared
   description: The user API from QuotaPath — 1 operation(s) for user.
   name: QuotaPath User API
+  phrasing_intents:
+  - id: user_list
+    intent: List users
+    question: Which users have access to my QuotaPath account?
+  phrasing_ops: 1
   slug: quotapath-user-api
 artifact_total: 26
 collections:
@@ -117,7 +189,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/quotapath/capabilities/quotapath-capability-edges.yml
-  title: ''
+  title: QuotaPath Business Capability Map
   type: CapabilityMap
   url: capabilities/quotapath-capability-edges.yml
 - group: agent
@@ -236,6 +308,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.quotapath.com/privacy/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.quotapath.com/integrations-hub/
 - group: start
   title: ''
   type: GettingStarted
@@ -292,7 +368,7 @@ overview: 'QuotaPath publishes 1 API contract, indexed on the [APIs.io](https://
   The QuotaPath catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  QuotaPath''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  QuotaPath''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
 - name: QuotaPath Plans Pricing
   plan_count: 3
@@ -300,7 +376,7 @@ plans:
 - name: QuotaPath Price Estimates
   plan_count: 0
   slug: quotapath-price-estimates
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: QuotaPath Rate Limits
@@ -324,10 +400,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.89
+      contribution: 1.96
       facet: regulatory
       mean: 18.8
-      score: 31.4
+      score: 31.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -337,7 +413,7 @@ score:
       weight: 0.1
     base: 53.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.97
+    uncapped: 55.04
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.5
@@ -345,7 +421,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -353,7 +429,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 55.2
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -369,9 +445,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

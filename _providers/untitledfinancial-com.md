@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -79,7 +83,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/untitledfinancial-com/capabilities/untitledfinancial-com-capability-edges.yml
-  title: ''
+  title: Untitled Business Capability Map
   type: CapabilityMap
   url: capabilities/untitledfinancial-com-capability-edges.yml
 - group: agent
@@ -219,7 +223,7 @@ overview: 'Untitled publishes 1 API contract, indexed on the [APIs.io](https://a
 
 
   Untitled''s developer surface includes changelog, documentation, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
-random_paper: 14
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -235,14 +239,14 @@ rules:
   slug: untitledfinancial-com-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 40.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.13
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 22.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -252,9 +256,9 @@ score:
       weight: 0.1
     base: 40.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.56
+    uncapped: 40.54
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
@@ -274,7 +278,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.7
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -290,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

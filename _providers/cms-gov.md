@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
@@ -51,7 +55,7 @@ agentic_access:
   operation_count: 155
   slug: cms-gov-agentic-access
   summary_line: 155 operations · 26 acting · 1 human-in-the-loop
-api_count: 42
+api_count: 39
 apis:
 - baseURL: https://www.cms.gov/medicare-coverage-database/api
   baseurl_source: contract
@@ -511,7 +515,7 @@ common:
   url: https://www.cms.gov/
 - group: other
   href: https://artifacts.apis.io/cms-gov/capabilities/cms-gov-capability-edges.yml
-  title: ''
+  title: CMS — Centers for Medicare & Medicaid Services Business Capability Map
   type: CapabilityMap
   url: capabilities/cms-gov-capability-edges.yml
 - group: operate
@@ -535,7 +539,7 @@ common:
   type: ContributionGuide
   url: https://github.com/CMSgov/beneficiary-fhir-data/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: CC0-1.0
   type: License
   url: https://github.com/CMSgov/beneficiary-fhir-data/blob/master/LICENSE
 - group: agent
@@ -559,95 +563,95 @@ common:
   type: OAuthScopes
   url: scopes/cms-gov-scopes.yml
 - group: start
-  title: ''
+  title: CMS Homepage
   type: Portal
   url: https://www.cms.gov/
 - group: start
-  title: ''
+  title: CMS Developer Hub
   type: Portal
   url: https://developer.cms.gov/
 - group: build
-  title: ''
+  title: CMSgov GitHub Org
   type: SourceCode
   url: https://github.com/CMSgov
 - group: operate
-  title: ''
+  title: Blue Button Developer Help
   type: Support
   url: https://github.com/CMSgov/bluebutton-developer-help
 - group: operate
-  title: ''
+  title: Blue Button Google Group
   type: Forums
   url: https://groups.google.com/g/developer-group-for-cms-blue-button-api
 - group: operate
-  title: ''
+  title: BCDA Google Group
   type: Forums
   url: https://groups.google.com/g/cms-bcda-api
 - group: operate
-  title: ''
+  title: AB2D Google Group
   type: Forums
   url: https://groups.google.com/g/cms-ab2d-api
 - group: operate
-  title: ''
+  title: DPC Support
   type: Support
   url: https://dpc.cms.gov/contact
 - group: start
-  title: ''
+  title: Blue Button Sandbox
   type: Sandbox
   url: https://bluebutton.cms.gov/developers/#try-the-api
 - group: start
-  title: ''
+  title: BCDA Sandbox
   type: Sandbox
   url: https://sandbox.bcda.cms.gov/
 - group: start
-  title: ''
+  title: AB2D Sandbox
   type: Sandbox
   url: https://sandbox.ab2d.cms.gov/
 - group: start
-  title: ''
+  title: DPC Sandbox
   type: Sandbox
   url: https://sandbox.dpc.cms.gov/
 - group: auth
-  title: ''
+  title: Blue Button Authentication
   type: Authentication
   url: https://bluebutton.cms.gov/developers/#authorization
 - group: auth
-  title: ''
+  title: BCDA Authentication
   type: Authentication
   url: https://bcda.cms.gov/guide.html#authentication
 - group: operate
-  title: ''
+  title: Contact CMS
   type: Support
   url: https://www.cms.gov/about-cms/contact-current/contact-us
 - group: company
-  title: ''
+  title: CMS Newsroom
   type: Blog
   url: https://www.cms.gov/newsroom
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: Privacy
   url: https://www.cms.gov/about-cms/web-policies-important-links/privacy-policy
 - group: docs
-  title: ''
+  title: CCIIO Regulations and Guidance
   type: Documentation
   url: https://www.cms.gov/cclio/regulations-and-guidance
 - group: docs
-  title: ''
+  title: Argonaut FHIR Implementation Guide
   type: Documentation
   url: https://confluence.hl7.org/display/FHIR/Argonaut+Implementation+Guide+Home+Page
 - group: docs
-  title: ''
+  title: CARIN Blue Button FHIR IG
   type: Documentation
   url: https://hl7.org/fhir/us/carin-bb/
 - group: docs
-  title: ''
+  title: HL7 FHIR Bulk Data Access IG
   type: Documentation
   url: https://hl7.org/fhir/uv/bulkdata/
 - group: company
-  title: ''
+  title: About CMS
   type: About
   url: https://www.cms.gov/about-cms
 - group: other
-  title: ''
+  title: CMS RSS Feeds
   type: Feeds
   url: https://www.cms.gov/about-cms/contact-current/cms-rss-feeds
 - group: operate
@@ -815,14 +819,14 @@ modified: '2026-05-25'
 name: CMS — Centers for Medicare & Medicaid Services
 nav: Providers
 network: true
-overview: 'CMS — Centers for Medicare & Medicaid Services publishes 42 API contracts, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Articles API, Benchmarks API, Drugs API, and 53 more. Tagged areas include Healthcare, Medicare, Medicaid, FHIR, and Bulk Data.
+overview: 'CMS — Centers for Medicare & Medicaid Services publishes 39 API contracts, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Articles API, Benchmarks API, Drugs API, and 53 more. Tagged areas include Healthcare, Medicare, Medicaid, FHIR, and Bulk Data.
 
 
   The CMS — Centers for Medicare & Medicaid Services catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
   CMS — Centers for Medicare & Medicaid Services'' developer surface includes pricing, authentication, developer portal, support, sandbox, engineering blog, privacy policy, and 46 more developer resources.'
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 7
   name: CMS — Centers for Medicare & Medicaid Services Rate Limits
@@ -858,14 +862,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.5
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.5
+      contribution: 1.98
       facet: regulatory
       mean: 16.6
-      score: 33.3
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -875,7 +879,7 @@ score:
       weight: 0.1
     base: 50.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.54
+    uncapped: 52.01
   coverage:
     artifact_dirs: 35
     catalog_earned: 62.4
@@ -883,7 +887,7 @@ score:
     catalog_gap: 52.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: -0.5
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
@@ -902,7 +906,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.0
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -918,9 +922,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

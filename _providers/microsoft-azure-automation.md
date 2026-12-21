@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 7
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 178
   slug: microsoft-azure-automation-agentic-access
   summary_line: 178 operations · 89 acting · 7 human-in-the-loop
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://management.azure.com/
   baseurl_source: declared
@@ -298,12 +302,7 @@ apis:
   description: The Source Control API from Azure Automation — 2 operation(s) for source control.
   name: Azure Automation Source Control API
   slug: microsoft-azure-automation-source-control-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Automation Accounts operations
-  name: Azure Automation Automation Accounts API
-  slug: microsoft-azure-automation-automation-accounts-api
-artifact_total: 179
+artifact_total: 178
 collections:
 - collection_type: open
   name: Azure Automation REST Automation Accounts API
@@ -442,7 +441,7 @@ common:
   url: finops/microsoft-azure-automation-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-automation/capabilities/microsoft-azure-automation-capability-edges.yml
-  title: ''
+  title: Azure Automation Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-automation-capability-edges.yml
 - group: docs
@@ -899,7 +898,7 @@ modified: '2026-09-16'
 name: Azure Automation
 nav: Providers
 network: true
-overview: 'Azure Automation publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including Operations API, Activity API, Agent Registration Information API, and 46 more. Tagged areas include Automation, Configuration Management, Runbooks, Update Management, and Microsoft Azure.
+overview: 'Azure Automation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Operations API, Activity API, Agent Registration Information API, and 45 more. Tagged areas include Automation, Configuration Management, Runbooks, Update Management, and Microsoft Azure.
 
 
   The Azure Automation catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -910,7 +909,7 @@ plans:
 - name: Azure Automation Plans Pricing
   plan_count: 5
   slug: microsoft-azure-automation-plans-pricing
-random_paper: 24
+random_paper: 32
 rate_limits:
 - limit_count: 3
   name: Azure Automation Rate Limits
@@ -935,14 +934,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 69.2
+  composite: 69.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -952,15 +951,15 @@ score:
       weight: 0.1
     base: 63.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.24
+    uncapped: 69.36
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 41
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -968,7 +967,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 85.7
     operational_transparency: 57.1
-  previous_composite: 69.1
+  previous_composite: 69.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -976,16 +975,16 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 50
+      total: 48
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

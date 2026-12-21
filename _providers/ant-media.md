@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 7
@@ -587,7 +591,7 @@ apis:
     question: Is a user blocked after failed login attempts?
   phrasing_ops: 8
   slug: ant-media-users-api
-artifact_total: 73
+artifact_total: 76
 asyncapis:
 - description: ''
   name: Ant Media Webhooks
@@ -632,7 +636,7 @@ common:
   url: https://antmedia.io/
 - group: other
   href: https://artifacts.apis.io/ant-media/capabilities/ant-media-capability-edges.yml
-  title: ''
+  title: Ant Media Business Capability Map
   type: CapabilityMap
   url: capabilities/ant-media-capability-edges.yml
 - group: operate
@@ -705,6 +709,10 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/ant-media/refs/heads/main/vocabulary/ant-media-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://antmedia.io/marketplace/
 - group: agent
   title: ''
   type: LlmsText
@@ -857,6 +865,13 @@ finops:
   slug: ant-media-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ant-media.png
+integrations:
+- description: Ingest live streams from OBS Studio via RTMP for broadcast to WebRTC, HLS, or RTSP viewers through Ant Media Server.
+  name: OBS Studio
+- description: Deploy Ant Media Server clusters with auto-scaling on major cloud platforms using marketplace images and SDK integrations.
+  name: AWS / Azure / GCP
+- description: Integrate Zoom meetings and webinars with Ant Media Server for re-broadcasting to larger streaming audiences.
+  name: Zoom
 json_schemas:
 - name: Broadcast
   property_count: 21
@@ -881,12 +896,12 @@ overview: 'Ant Media publishes 2 API contracts, indexed on the [APIs.io](https:/
   The Ant Media catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Ant Media''s developer surface includes developer portal, documentation, getting-started guide, pricing, engineering blog, support, authentication, and 41 more developer resources.'
+  Ant Media''s developer surface includes developer portal, documentation, getting-started guide, pricing, engineering blog, support, authentication, and 42 more developer resources.'
 plans:
 - name: Ant Media Plans Pricing
   plan_count: 7
   slug: ant-media-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Ant Media Rate Limits
@@ -905,14 +920,14 @@ rules:
   slug: ant-media-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -922,7 +937,7 @@ score:
       weight: 0.1
     base: 57.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.42
+    uncapped: 57.6
   coverage:
     artifact_dirs: 44
     catalog_earned: 63.3
@@ -930,7 +945,7 @@ score:
     catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 14.4
@@ -938,7 +953,7 @@ score:
     developer_ergonomics: 72.7
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 59.3
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -954,9 +969,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

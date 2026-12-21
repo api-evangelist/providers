@@ -28,26 +28,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: documented
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-12-12'
+  score: 38.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
@@ -169,7 +173,11 @@ apis:
     question: Which workouts has a user done?
   phrasing_ops: 2
   slug: whoop-workout-api
-artifact_total: 96
+artifact_total: 113
+asyncapis:
+- description: ''
+  name: Whoop Webhooks
+  slug: whoop-webhooks
 collections:
 - collection_type: postman
   name: WHOOP Activity ID Mapping API
@@ -217,9 +225,104 @@ collections:
   name: WHOOP Activity ID Mapping Workout API
   slug: open-whoop-workout-api
 common:
+- group: design
+  href: https://artifacts.apis.io/whoop/rules/whoop-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/whoop-rules.yml
+- group: design
+  href: https://artifacts.apis.io/whoop/rules/whoop-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/whoop-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/whoop/json-ld/whoop-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/whoop-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/whoop/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/whoop/asyncapi/whoop-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/whoop-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/whoop/data-model/whoop-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/whoop-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/whoop/changelog/whoop-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/whoop-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/whoop/conventions/whoop-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/whoop-conventions.yml
+- group: operate
+  href: https://artifacts.apis.io/whoop/lifecycle/whoop-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/whoop-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/whoop/lifecycle/whoop-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/whoop-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/whoop/errors/whoop-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/whoop-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/whoop/conformance/whoop-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/whoop-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/whoop/overlays/whoop-activity-id-mapping-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/whoop-activity-id-mapping-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/whoop/well-known/whoop-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/whoop-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/whoop/hosts/whoop-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/whoop-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/whoop/integrations/whoop-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/whoop-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/whoop/vendors/whoop-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/whoop-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/whoop/packages/whoop-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/whoop-packages.yml
+- group: build
+  href: https://artifacts.apis.io/whoop/packages/whoop-packages.yml
+  title: ''
+  type: Packages
+  url: packages/whoop-packages.yml
 - group: other
   href: https://artifacts.apis.io/whoop/capabilities/whoop-capability-edges.yml
-  title: ''
+  title: WHOOP Business Capability Map
   type: CapabilityMap
   url: capabilities/whoop-capability-edges.yml
 - group: agent
@@ -470,7 +573,7 @@ common:
   type: DataLicense
   url: data-license/whoop-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/whoopinc/snowflake-semantic-tools
 created: '2026-06-13'
@@ -537,6 +640,9 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/whoop.png
 json_schemas:
 - name: ActivityIdMappingResponse
   property_count: 1
+  slug: whoop-activity-id-mapping-response
+- name: ActivityIdMappingResponse
+  property_count: 1
   slug: whoop-activityidmappingresponse
 - name: Appointment
   property_count: 2
@@ -552,16 +658,34 @@ json_schemas:
   slug: whoop-cyclescore
 - name: DiagnosticReportCreateRequest
   property_count: 2
+  slug: whoop-diagnostic-report-create-request
+- name: DiagnosticReportCreateRequest
+  property_count: 2
   slug: whoop-diagnosticreportcreaterequest
 - name: LabRequisition
   property_count: 6
+  slug: whoop-lab-requisition
+- name: LabRequisition
+  property_count: 6
   slug: whoop-labrequisition
+- name: PaginatedCycleResponse
+  property_count: 2
+  slug: whoop-paginated-cycle-response
+- name: PaginatedSleepResponse
+  property_count: 2
+  slug: whoop-paginated-sleep-response
 - name: PaginatedCycleResponse
   property_count: 2
   slug: whoop-paginatedcycleresponse
 - name: PaginatedSleepResponse
   property_count: 2
   slug: whoop-paginatedsleepresponse
+- name: PartnerTokenRequest
+  property_count: 4
+  slug: whoop-partner-token-request
+- name: PartnerTokenResponse
+  property_count: 3
+  slug: whoop-partner-token-response
 - name: PartnerTokenRequest
   property_count: 4
   slug: whoop-partnertokenrequest
@@ -574,6 +698,9 @@ json_schemas:
 - name: PatientCore
   property_count: 1
   slug: whoop-patientcore
+- name: RecoveryCollection
+  property_count: 2
+  slug: whoop-recovery-collection
 - name: Recovery
   property_count: 7
   slug: whoop-recovery
@@ -585,6 +712,12 @@ json_schemas:
   slug: whoop-recoveryscore
 - name: ServiceRequest
   property_count: 6
+  slug: whoop-service-request
+- name: ServiceRequestStatusRequest
+  property_count: 2
+  slug: whoop-service-request-status-request
+- name: ServiceRequest
+  property_count: 6
   slug: whoop-servicerequest
 - name: ServiceRequestStatusRequest
   property_count: 2
@@ -592,6 +725,9 @@ json_schemas:
 - name: Sleep
   property_count: 12
   slug: whoop-sleep
+- name: SleepStreamResponse
+  property_count: 2
+  slug: whoop-sleep-stream-response
 - name: SleepNeeded
   property_count: 4
   slug: whoop-sleepneeded
@@ -618,13 +754,25 @@ json_schemas:
   slug: whoop-unilabspatient
 - name: UserBasicProfile
   property_count: 4
+  slug: whoop-user-basic-profile
+- name: UserBodyMeasurement
+  property_count: 3
+  slug: whoop-user-body-measurement
+- name: UserBasicProfile
+  property_count: 4
   slug: whoop-userbasicprofile
 - name: UserBodyMeasurement
   property_count: 3
   slug: whoop-userbodymeasurement
+- name: WorkoutCollection
+  property_count: 2
+  slug: whoop-workout-collection
 - name: WHOOP Workout
   property_count: 11
   slug: whoop-workout
+- name: WorkoutV2
+  property_count: 12
+  slug: whoop-workout-v2
 - name: WorkoutCollection
   property_count: 2
   slug: whoop-workoutcollection
@@ -650,15 +798,15 @@ network: true
 overview: 'WHOOP publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Activity ID Mapping API, Cycle API, Partner API, and 4 more. Tagged areas include Fitness, Wearables, Health, Recovery, and Sleep.
 
 
-  The WHOOP catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The WHOOP catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  WHOOP''s developer surface includes authentication, documentation, engineering blog, pricing, developer portal, getting-started guide, support, and 50 more developer resources.'
+  WHOOP''s developer surface includes changelog, authentication, documentation, engineering blog, pricing, developer portal, getting-started guide, and 69 more developer resources.'
 plans:
 - name: WHOOP Plans Pricing
   plan_count: 1
   slug: whoop-plans-pricing
-random_paper: 25
+random_paper: 37
 rate_limits:
 - limit_count: 2
   name: WHOOP Rate Limits
@@ -693,15 +841,15 @@ scopes:
   slug: whoop-scopes
   summary_line: 7 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 50.6
+  band: strong
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 1.69
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 23.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -709,41 +857,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.87
+    base: 56.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.56
+    uncapped: 57.16
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 58.0
+    artifact_dirs: 47
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 6.6
   facets:
     access_clarity: 40.4
-    contract_governance: 27.3
-    contract_quality: 59.6
-    developer_ergonomics: 56.3
+    contract_governance: 31.8
+    contract_quality: 73.6
+    developer_ergonomics: 58.7
     discoverability: 73.2
-    operational_transparency: 31.0
-  previous_composite: 49.5
+    operational_transparency: 52.4
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 85.7
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 23.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -757,6 +908,10 @@ security:
   name: WHOOP Domain Security
   slug: whoop-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: whoop-submit-diagnostic-report
+  slug: whoop-submit-diagnostic-report
 slug: whoop
 tags:
 - Fitness

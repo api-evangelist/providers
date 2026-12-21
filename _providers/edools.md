@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Token-authenticated REST API for managing an Edools school — team and role administration, content (courses, learning paths, lessons, media), student management and engagement triggers, and school pro
@@ -166,21 +170,21 @@ overview: 'Edools is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Edools'' developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 16 more developer resources.'
-random_paper: 2
+random_paper: 6
 score:
   band: thin
-  composite: 27.8
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.7
+      contribution: -0.48
       facet: regulatory
       mean: 18.4
-      score: 13.7
+      score: 15.2
       weight: 0.15
     base: 28.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.77
+    uncapped: 27.99
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -203,16 +207,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 27.6
+  previous_composite: 27.8
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

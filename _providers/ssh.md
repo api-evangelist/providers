@@ -89,7 +89,7 @@ common:
   url: finops/ssh-finops.yml
 - group: other
   href: https://artifacts.apis.io/ssh/capabilities/ssh-capability-edges.yml
-  title: ''
+  title: SSH Business Capability Map
   type: CapabilityMap
   url: capabilities/ssh-capability-edges.yml
 - group: agent
@@ -194,7 +194,7 @@ plans:
 - name: SSH Plans Pricing
   plan_count: 3
   slug: ssh-plans-pricing
-random_paper: 26
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: SSH Rate Limits

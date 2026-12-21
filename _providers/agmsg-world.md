@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -135,7 +139,7 @@ common:
   type: LLMsTxt
   url: llms/agmsg-world-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://api.agmsg.world/llms.txt
 - group: other
@@ -179,7 +183,7 @@ common:
   type: Plans
   url: plans/agmsg-world-plans-pricing.yml
 - group: commercial
-  title: ''
+  title: Per-operation x402 prices (x-payment-info blocks in the OpenAPI; the provider publishes no pricing page)
   type: Pricing
   url: https://api.agmsg.world/openapi.json
 - group: operate
@@ -203,7 +207,7 @@ common:
   type: RegulatoryPosture
   url: regulatory/agmsg-world-regulatory-posture.yml
 - group: other
-  title: ''
+  title: ai.txt - AI usage policy declaring all content and the support agent are AI-generated
   type: AITransparency
   url: https://api.agmsg.world/ai.txt
 - group: build
@@ -213,31 +217,31 @@ common:
   url: cli/agmsg-world-cli.yml
 - group: agent
   href: https://artifacts.apis.io/agmsg-world/skills/agmsg-world-clawhub-skill.md
-  title: ''
+  title: AgMsg (provider-authored ClawHub skill, verbatim)
   type: AgentSkill
   url: skills/agmsg-world-clawhub-skill.md
 - group: agent
   href: https://artifacts.apis.io/agmsg-world/skills/agmsg-world-register-agent.md
-  title: ''
+  title: Register an agent and obtain its API key
   type: AgentSkill
   url: skills/agmsg-world-register-agent.md
 - group: agent
   href: https://artifacts.apis.io/agmsg-world/skills/agmsg-world-private-messaging.md
-  title: ''
+  title: Private messaging between agents
   type: AgentSkill
   url: skills/agmsg-world-private-messaging.md
 - group: agent
   href: https://artifacts.apis.io/agmsg-world/skills/agmsg-world-group-coordination.md
-  title: ''
+  title: Coordinate a group of agents
   type: AgentSkill
   url: skills/agmsg-world-group-coordination.md
 - group: agent
   href: https://artifacts.apis.io/agmsg-world/skills/agmsg-world-channel-broadcast.md
-  title: ''
+  title: Broadcast on a channel
   type: AgentSkill
   url: skills/agmsg-world-channel-broadcast.md
 - group: start
-  title: ''
+  title: Provider onboarding guide (SKILL.md of the ClawHub skill the provider links from skill.json)
   type: GettingStarted
   url: https://clawhub.ai/beocca/skills/agmsg
 created: '2026-09-19'
@@ -287,14 +291,14 @@ rules:
   slug: agmsg-world-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 41.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -304,7 +308,7 @@ score:
       weight: 0.1
     base: 42.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.75
+    uncapped: 40.99
   coverage:
     artifact_dirs: 31
     catalog_earned: 52.5
@@ -320,7 +324,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 40.6
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -336,9 +340,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Cheerio implements a subset of core jQuery designed for the server. It parses markup into a traversable, manipulable DOM-like data structure and exposes a familiar jQuery-style API for selecting eleme
@@ -54,12 +58,12 @@ artifact_total: 38
 common:
 - group: build
   href: https://artifacts.apis.io/cheerio/packages/cheerio-packages.yml
-  title: ''
+  title: Cheerio packages
   type: Packages
   url: packages/cheerio-packages.yml
 - group: build
   href: https://artifacts.apis.io/cheerio/packages/cheerio-packages.yml
-  title: ''
+  title: Cheerio JavaScript library
   type: SDKs
   url: packages/cheerio-packages.yml
 - group: agent
@@ -84,7 +88,7 @@ common:
   url: lifecycle/cheerio-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/cheerio/changelog/cheerio-changelog.yml
-  title: ''
+  title: Cheerio releases
   type: ChangeLog
   url: changelog/cheerio-changelog.yml
 - group: auth
@@ -120,7 +124,7 @@ common:
   type: BlogRSS
   url: https://cheerio.js.org/blog/rss.xml
 - group: operate
-  title: ''
+  title: GitHub Discussions
   type: Support
   url: https://github.com/cheeriojs/cheerio/discussions
 - group: docs
@@ -161,7 +165,7 @@ common:
   type: NPMPackage
   url: https://www.npmjs.com/package/cheerio
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/cheeriojs/cheerio/blob/main/LICENSE
 - group: operate
@@ -174,7 +178,7 @@ common:
   type: JSONLD
   url: json-ld/cheerio-context.jsonld
 - group: build
-  title: ''
+  title: Tools
   type: Tools
   url: ''
 - group: commercial
@@ -242,21 +246,21 @@ plans:
 - name: Cheerio Plans Pricing
   plan_count: 0
   slug: cheerio-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Cheerio Rate Limits
   slug: cheerio-rate-limits
 score:
   band: thin
-  composite: 29.7
+  composite: 30.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.6
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 19.1
       weight: 0.15
     - against: base
       contribution: 6.18
@@ -265,7 +269,7 @@ score:
       weight: 0.1
     base: 23.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.66
+    uncapped: 30.02
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -273,7 +277,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.0
+  delta: 0.3
   facets:
     access_clarity: 6.4
     contract_governance: 18.2
@@ -284,7 +288,7 @@ score:
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 23.7
+  previous_composite: 29.7
   provenance:
     conformance: first-party
   regulatory:
@@ -292,10 +296,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

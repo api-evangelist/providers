@@ -1,22 +1,27 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Self-serve signup
+  onboarding: self-serve
   pricing: unknown
   public: false
   source:
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: quarter
     consent_identity: false
     delegated_identity: false
@@ -27,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-12-12'
+  score: 36.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -127,11 +136,14 @@ apis:
     question: How do I get a user's UnionID after they paid in my WeChat Mini Program?
   phrasing_ops: 1
   slug: wechat-user-information-api
-artifact_total: 41
+artifact_total: 47
 asyncapis:
 - description: AsyncAPI description of the publicly documented WeChat (Weixin) webhook surfaces. WeChat does not expose a public WebSocket / streaming endpoint for third-party developers — its event-driven surface i
   name: WeChat Webhooks (Official Accounts, WeChat Pay APIv3, WeCom)
   slug: wechat-webhooks-asyncapi
+- description: ''
+  name: Wechat Webhooks
+  slug: wechat-webhooks
 collections:
 - collection_type: open
   name: WeChat Mini Program Server API (subset) Access Token API
@@ -146,9 +158,89 @@ collections:
   name: WeChat Mini Program Server API (subset)
   slug: open-wechat
 common:
+- group: operate
+  href: https://artifacts.apis.io/wechat/rate-limits/wechat-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/wechat-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/wechat/asyncapi/wechat-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/wechat-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/wechat/changelog/wechat-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/wechat-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/wechat/authentication/wechat-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/wechat-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/wechat/rules/wechat-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wechat-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wechat/rules/wechat-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wechat-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wechat/json-ld/wechat-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/wechat-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/wechat/vocabulary/wechat-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/wechat-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/wechat/asyncapi/wechat-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/wechat-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/wechat/data-model/wechat-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/wechat-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/wechat/conformance/wechat-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/wechat-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/wechat/overlays/wechat-access-token-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/wechat-access-token-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/wechat/well-known/wechat-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wechat-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/wechat/hosts/wechat-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wechat-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/wechat/integrations/wechat-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/wechat-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/wechat/packages/wechat-packages.yml
+  title: ''
+  type: Packages
+  url: packages/wechat-packages.yml
 - group: other
   href: https://artifacts.apis.io/wechat/capabilities/wechat-capability-edges.yml
-  title: ''
+  title: WeChat Business Capability Map
   type: CapabilityMap
   url: capabilities/wechat-capability-edges.yml
 - group: agent
@@ -310,25 +402,33 @@ common:
   type: Notes
   url: ''
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wechatpay-apiv3/wechatpay-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wechat-miniprogram/ai-mode-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wechat-miniprogram/skyline-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wechatpay-apiv3/wechatpay-global-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wechat-miniprogram/ai-mode-demo
+coverage:
+  checked: '2026-12-12'
+  detail: Developer documentation pages return JavaScript shells and cannot be retrieved as static JSON/YAML specs.
+  evidence:
+  - status: error
+    url: https://developers.weixin.qq.com/miniprogram/en/dev/api-backend/open-api/login/auth.code2Session.html
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-22'
 description: WeChat (Weixin) is Tencent's flagship super-app, combining messaging, social, payments, mini-apps, official-account publishing, video, enterprise collaboration, and cloud hosting under a single identity. Its developer surface spans the WeChat Open Platform (third-party app login and authorization), Mini Programs (client and server APIs), Mini Games, Official Accounts and Service Accounts, WeChat Pay (APIv3 for mainland China and Global v3 for cross-border merchants), WeChat Work / WeCom (Enterprise WeChat), WeChat Channels (Video Accounts), WeChat Shop, and WeChat Cloud Hosting — addressing over a billion monthly active users primarily in China and across the WeChat international footprint.
 features:
@@ -350,6 +450,15 @@ features:
 - 74 repos under github.com/wechat-miniprogram including miniprogram-demo (7.2k stars), weui-miniprogram (2.4k), api-typings (798), threejs-miniprogram (781), glass-easel component framework
 - WeUI design library (github.com/Tencent/weui, 27.4k stars) — official UI components for WeChat web pages
 image: https://res.wx.qq.com/op_res/9rSix1dhHfK4rW029eFr-aJZkUVtQrKZbZHsFRpeFx_aJ-mQIzZ8DvJZsI7AtZk9
+json_schemas:
+- name: WeChatError
+  property_count: 2
+  slug: wechat-we-chat-error
+jsonld:
+- class_count: 1
+  name: Wechat Context
+  property_count: 2
+  slug: wechat-context
 layout: provider
 modified: '2026-05-29'
 name: WeChat
@@ -358,11 +467,15 @@ network: true
 overview: 'WeChat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Pay APIv3 (Direct-Connect Merchant), Official Accounts API, Work (WeCom) API, and 13 more. Tagged areas include Messaging, Social, Payments, Mini Programs, and Mini Games.
 
 
-  The WeChat catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The WeChat catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  WeChat''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, developer console, code examples, and 37 more developer resources.'
-random_paper: 20
+  WeChat''s developer surface includes changelog, authentication, developer portal, documentation, API reference, getting-started guide, support, and 53 more developer resources.'
+random_paper: 36
+rate_limits:
+- limit_count: 12
+  name: WeChat Rate Limits
+  slug: wechat-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 36
@@ -376,35 +489,47 @@ rules:
     info: 1
     warn: 7
   slug: wechat-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: WeChat API Rules
+  rule_count: 50
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 1
+    warn: 1
+  slug: wechat-rules
 score:
-  band: developing
-  composite: 46.9
+  band: strong
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.05
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 12.5
+      score: 18.1
       weight: 0.15
-    base: 47.91
+    base: 55.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.86
+    uncapped: 55.34
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 36.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 63.5
-    catalog_max: 100.0
+    artifact_dirs: 33
+    catalog_earned: 60.2
+    catalog_earned_first_party: 12.0
+    catalog_gap: 54.9
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 8.4
   facets:
-    access_clarity: 34.8
-    contract_governance: 13.6
-    contract_quality: 58.1
+    access_clarity: 27.7
+    contract_governance: 22.0
+    contract_quality: 64.3
     developer_ergonomics: 92.3
     discoverability: 57.1
-    operational_transparency: 4.8
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -412,33 +537,39 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 45.5
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
 screenshot: https://apis.io/screenshots/wechat/wechat-2026-06-20T201343.png
 security:
+- kind: authentication
+  name: WeChat Authentication
+  slug: wechat-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: WeChat Domain Security
   slug: wechat-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: wechat
 tags:
 - Messaging

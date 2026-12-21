@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: full
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.7
-  scored_at: '2026-12-12'
+  score: 55.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -130,7 +134,7 @@ artifact_total: 29
 common:
 - group: other
   href: https://artifacts.apis.io/hubris-pw/capabilities/hubris-pw-capability-edges.yml
-  title: ''
+  title: Hubris Business Capability Map
   type: CapabilityMap
   url: capabilities/hubris-pw-capability-edges.yml
 - group: agent
@@ -321,7 +325,7 @@ overview: 'Hubris publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Hubris'' developer surface includes changelog, authentication, getting-started guide, API reference, documentation, engineering blog, and 27 more developer resources.'
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -342,14 +346,14 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: developing
-  composite: 53.4
+  composite: 53.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.34
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 37.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -357,9 +361,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.76
+    base: 50.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.38
+    uncapped: 53.47
   coverage:
     artifact_dirs: 28
     catalog_earned: 62.8
@@ -367,15 +371,15 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.1
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 74.6
+    contract_quality: 74.9
     developer_ergonomics: 48.3
     discoverability: 83.9
     operational_transparency: 45.2
-  previous_composite: 54.6
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -391,9 +395,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

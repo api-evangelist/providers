@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-12-12'
+  score: 44.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 862
   human_in_the_loop: 0
@@ -58,7 +62,7 @@ agentic_access:
   operation_count: 1507
   slug: microsoft-outlook-agentic-access
   summary_line: 1507 operations · 862 acting
-api_count: 2
+api_count: 1
 apis:
 - description: JavaScript API for building Outlook add-ins that extend Outlook functionality with custom features, using the Office.js library and the Mailbox requirement set.
   name: Outlook Add-ins API
@@ -714,6 +718,32 @@ apis:
   baseurl_source: declared
   description: The teams.channel API from Microsoft Outlook — 52 operation(s) for teams.channel.
   name: Microsoft Outlook Teams.channel API
+  phrasing_intents:
+  - id: teams.channels.ListMessages
+    intent: List messages in a channel
+    question: What messages have been posted in a Teams channel?
+  - id: teams.channels.CreateMessages
+    intent: Send a message to a channel
+    question: How do I post a message in a Teams channel?
+  - id: teams.channels.GetMessages
+    intent: Get a message in a channel
+    question: How do I read a single message from a Teams channel?
+  - id: teams.channels.UpdateMessages
+    intent: Edit a message in a channel
+    question: How do I edit a message I already posted in a Teams channel?
+  - id: teams.channels.DeleteMessages
+    intent: Delete a message from a channel
+    question: How do I delete a message from a Teams channel?
+  - id: teams.channels.messages.ListHostedContents
+    intent: List hosted content in a message
+    question: What files or images are hosted inside a channel message?
+  - id: teams.channels.messages.CreateHostedContents
+    intent: Host a file in a message
+    question: How do I attach a file to a message in a Teams channel?
+  - id: teams.channels.messages.GetHostedContents
+    intent: Get hosted content from a message
+    question: How do I retrieve a hosted file from a Teams message?
+  phrasing_ops: 84
   slug: microsoft-outlook-teams-channel-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -999,21 +1029,6 @@ apis:
   description: The users.team API from Microsoft Outlook — 52 operation(s) for users.team.
   name: Microsoft Outlook Users.team API
   slug: microsoft-outlook-users-team-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations on message attachments
-  name: Microsoft Outlook Attachments API
-  slug: microsoft-outlook-attachments-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations on mail folders in a user mailbox
-  name: Microsoft Outlook Mail Folders API
-  slug: microsoft-outlook-mail-folders-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations on email messages in a user mailbox
-  name: Microsoft Outlook Messages API
-  slug: microsoft-outlook-messages-api
 arazzos:
 - description: Create an archive folder, copy a message into it, and read the copy back.
   name: Microsoft Outlook Archive Copy of a Message
@@ -1051,7 +1066,7 @@ arazzos:
 - description: List the newest messages, read the top one in full, and reply to its sender.
   name: Microsoft Outlook Triage and Reply
   slug: microsoft-outlook-triage-and-reply-workflow
-artifact_total: 178
+artifact_total: 175
 asyncapis:
 - description: 'AsyncAPI specification for Microsoft Graph change notifications (webhooks) for Outlook mail resources. Enables real-time event-driven architecture by subscribing to changes in messages, mail folders, '
   name: Microsoft Outlook Change Notifications
@@ -1075,7 +1090,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/microsoft-outlook/capabilities/microsoft-outlook-capability-edges.yml
-  title: ''
+  title: Microsoft Outlook Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-outlook-capability-edges.yml
 - group: design
@@ -1279,62 +1294,62 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-outlook/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-archive-copy-message-workflow.yml
-  title: ''
+  title: Microsoft Outlook Archive Copy of a Message
   type: Arazzo
   url: arazzo/microsoft-outlook-archive-copy-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-build-folder-tree-and-seed-draft-workflow.yml
-  title: ''
+  title: Microsoft Outlook Build Folder Tree and Seed Draft
   type: Arazzo
   url: arazzo/microsoft-outlook-build-folder-tree-and-seed-draft-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-compose-attach-send-workflow.yml
-  title: ''
+  title: Microsoft Outlook Compose, Attach, and Send
   type: Arazzo
   url: arazzo/microsoft-outlook-compose-attach-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-draft-refine-send-workflow.yml
-  title: ''
+  title: Microsoft Outlook Draft, Refine, and Send
   type: Arazzo
   url: arazzo/microsoft-outlook-draft-refine-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-file-message-into-new-folder-workflow.yml
-  title: ''
+  title: Microsoft Outlook File Message into New Folder
   type: Arazzo
   url: arazzo/microsoft-outlook-file-message-into-new-folder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-find-and-forward-workflow.yml
-  title: ''
+  title: Microsoft Outlook Find and Forward
   type: Arazzo
   url: arazzo/microsoft-outlook-find-and-forward-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-inspect-and-remove-attachment-workflow.yml
-  title: ''
+  title: Microsoft Outlook Inspect and Remove Attachment
   type: Arazzo
   url: arazzo/microsoft-outlook-inspect-and-remove-attachment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-large-attachment-upload-session-workflow.yml
-  title: ''
+  title: Microsoft Outlook Large Attachment Upload Session
   type: Arazzo
   url: arazzo/microsoft-outlook-large-attachment-upload-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-reorganize-folder-workflow.yml
-  title: ''
+  title: Microsoft Outlook Reorganize Folder
   type: Arazzo
   url: arazzo/microsoft-outlook-reorganize-folder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-reply-draft-with-attachment-workflow.yml
-  title: ''
+  title: Microsoft Outlook Reply Draft with Attachment
   type: Arazzo
   url: arazzo/microsoft-outlook-reply-draft-with-attachment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-review-folder-and-mark-read-workflow.yml
-  title: ''
+  title: Microsoft Outlook Review Folder and Mark Read
   type: Arazzo
   url: arazzo/microsoft-outlook-review-folder-and-mark-read-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-outlook/arazzo/microsoft-outlook-triage-and-reply-workflow.yml
-  title: ''
+  title: Microsoft Outlook Triage and Reply
   type: Arazzo
   url: arazzo/microsoft-outlook-triage-and-reply-workflow.yml
 - group: start
@@ -1735,7 +1750,7 @@ modified: '2026-06-20'
 name: Microsoft Outlook
 nav: Providers
 network: true
-overview: 'Microsoft Outlook publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Admin.service Announcement API, Chats.chat Message API, Communications.online Meeting Engagement Conversation API, and 35 more. Tagged areas include Calendar, Contacts, Email, Enterprise, and Microsoft.
+overview: 'Microsoft Outlook publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Admin.service Announcement API, Chats.chat Message API, Communications.online Meeting Engagement Conversation API, and 32 more. Tagged areas include Calendar, Contacts, Email, Enterprise, and Microsoft.
 
 
   The Microsoft Outlook catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
@@ -1746,7 +1761,7 @@ plans:
 - name: Microsoft Outlook Plans Pricing
   plan_count: 5
   slug: microsoft-outlook-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 7
   name: Microsoft Outlook Rate Limits
@@ -1806,14 +1821,14 @@ scopes:
   summary_line: 20 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.3
+  composite: 70.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1821,25 +1836,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.49
+    base: 66.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.28
+    uncapped: 70.25
   coverage:
-    artifact_dirs: 52
+    artifact_dirs: 54
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 73.1
-    developer_ergonomics: 82.0
+    contract_quality: 70.1
+    developer_ergonomics: 85.0
     discoverability: 76.7
     operational_transparency: 54.8
-  previous_composite: 70.2
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1847,7 +1862,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 37
+      total: 34
     mcp: first-party
     skills: derived
   regulatory:
@@ -1855,9 +1870,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

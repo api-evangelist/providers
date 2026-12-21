@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Air Force Reserve Command (AFRC) provides information on reserve programs, career opportunities, unit locations, benefits, and recruiting resources for prospective and current reservists.
@@ -77,44 +81,44 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/airforcereserverecruiting
 - group: company
-  title: ''
+  title: AFRC Official Website
   type: Website
   url: https://www.afrc.af.mil/
 - group: start
-  title: ''
+  title: Air Force Reserve Recruiting
   type: Portal
   url: https://www.airforce.com/ways-to-serve/air-force-reserve
 - group: start
-  title: ''
+  title: myFSS Force Support Self-Service
   type: Portal
   url: https://myfss.us.af.mil/
 - group: start
-  title: ''
+  title: Air Force Portal
   type: Portal
   url: https://www.my.af.mil/
 - group: commercial
-  title: ''
+  title: AFRC Privacy Policy
   type: PrivacyPolicy
   url: https://www.afrc.af.mil/Privacy/
 - group: agent
   href: https://artifacts.apis.io/air-force-reserve/llms/air-force-reserve-llms.txt
-  title: ''
+  title: Air Force Reserve llms.txt
   type: LLMsTxt
   url: llms/air-force-reserve-llms.txt
 - group: operate
-  title: ''
+  title: Air Force Recruiting FAQ
   type: Support
   url: https://www.airforce.com/frequently-asked-questions
 - group: commercial
-  title: ''
+  title: Air Force Terms and Conditions
   type: TermsOfService
   url: https://www.airforce.com/terms-and-conditions
 - group: commercial
-  title: ''
+  title: Air Force Privacy Policy
   type: PrivacyPolicy
   url: https://www.airforce.com/privacy-policy
 - group: other
-  title: ''
+  title: Air Force Accessibility Statement
   type: Accessibility
   url: https://www.airforce.com/accessibility
 - group: commercial
@@ -246,18 +250,18 @@ rules:
   slug: air-force-reserve-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 19.7
+  composite: 20.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.31
       facet: regulatory
       mean: 13.3
-      score: 12.7
+      score: 15.4
       weight: 0.15
     base: 19.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.69
+    uncapped: 20.1
   coverage:
     artifact_dirs: 18
     catalog_earned: 40.3
@@ -265,7 +269,7 @@ score:
     catalog_gap: 74.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 27.7
     contract_governance: 9.8
@@ -278,16 +282,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.8
+  previous_composite: 19.7
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

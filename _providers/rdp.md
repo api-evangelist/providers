@@ -12,47 +12,47 @@ api_count: 0
 artifact_total: 7
 common:
 - group: docs
-  title: ''
+  title: RDP Connection Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rdp/refs/heads/main/json-schema/rdp-connection.json
 - group: docs
-  title: ''
+  title: RDP Session Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rdp/refs/heads/main/json-schema/rdp-session-schema.json
 - group: design
-  title: ''
+  title: RDP Connection Structure
   type: JSONStructure
   url: https://raw.githubusercontent.com/api-evangelist/rdp/refs/heads/main/json-structure/rdp-connection-structure.json
 - group: design
-  title: ''
+  title: RDP JSON-LD Context
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/rdp/refs/heads/main/json-ld/rdp-context.jsonld
 - group: build
-  title: ''
+  title: RDP Connection Example
   type: Examples
   url: https://raw.githubusercontent.com/api-evangelist/rdp/refs/heads/main/examples/rdp-connection-example.json
 - group: build
-  title: ''
+  title: RDP Session Example
   type: Examples
   url: https://raw.githubusercontent.com/api-evangelist/rdp/refs/heads/main/examples/rdp-session-example.json
 - group: design
-  title: ''
+  title: RDP Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/rdp/refs/heads/main/vocabulary/rdp-vocabulary.yml
 - group: docs
-  title: ''
+  title: MS-RDPBCGR Remote Desktop Protocol Basic Connectivity and Graphics Remoting
   type: Specification
   url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-rdpbcgr/
 - group: docs
-  title: ''
+  title: MS-RDSOD Remote Desktop Services Protocols Overview
   type: Specification
   url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-rdsod/
 - group: docs
-  title: ''
+  title: Microsoft Remote Desktop Services Documentation
   type: Documentation
   url: https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/welcome-to-rds
 - group: docs
-  title: ''
+  title: LSEG Refinitiv Data Platform APIs
   type: Documentation
   url: https://developers.lseg.com/en/api-catalog/refinitiv-data-platform/refinitiv-data-platform-apis
 created: '2025-01-01'
@@ -93,7 +93,7 @@ overview: 'RDP is profiled on the [APIs.io](https://apis.io/) network. Tagged ar
 
 
   RDP''s developer surface includes code examples, documentation, and 9 more developer resources.'
-random_paper: 18
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 5

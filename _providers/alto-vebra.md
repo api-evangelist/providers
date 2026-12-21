@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -268,7 +272,7 @@ common:
   url: vendors/alto-vebra-vendors.yml
 - group: other
   href: https://artifacts.apis.io/alto-vebra/capabilities/alto-vebra-capability-edges.yml
-  title: ''
+  title: Alto (Vebra / Zoopla) Business Capability Map
   type: CapabilityMap
   url: capabilities/alto-vebra-capability-edges.yml
 - group: other
@@ -331,6 +335,10 @@ common:
   title: ''
   type: BlogRSS
   url: https://www.altosoftware.co.uk/feed/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.altosoftware.co.uk/integrations/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -354,7 +362,7 @@ common:
   url: well-known/alto-vebra-well-known.yml
 - group: other
   href: https://artifacts.apis.io/alto-vebra/well-known/alto-vebra-openid-configuration.json
-  title: ''
+  title: Alto Connect identity provider discovery
   type: OpenIDConnect
   url: well-known/alto-vebra-openid-configuration.json
 - group: auth
@@ -363,22 +371,22 @@ common:
   type: VulnerabilityDisclosure
   url: security/alto-vebra-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Zoopla vulnerability disclosure
   type: Security
   url: https://www.zoopla.co.uk/vulnerability-disclosure/
 - group: agent
   href: https://artifacts.apis.io/alto-vebra/mcp/alto-vebra-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface derived from the OpenAPIs
   type: X-MCPServerCandidate
   url: mcp/alto-vebra-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/alto-vebra/llms/alto-vebra-llms.txt
-  title: ''
+  title: Provider-published llms.txt
   type: LLMsTxt
   url: llms/alto-vebra-llms.txt
 - group: agent
   href: https://artifacts.apis.io/alto-vebra/llms/alto-vebra-api-llms.txt
-  title: ''
+  title: API-surface llms.txt
   type: LLMsTxt
   url: llms/alto-vebra-api-llms.txt
 - group: design
@@ -393,7 +401,7 @@ common:
   url: errors/alto-vebra-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/alto-vebra/errors/alto-vebra-error-codes.yml
-  title: ''
+  title: Zoopla numeric error code register
   type: ErrorCatalog
   url: errors/alto-vebra-error-codes.yml
 - group: design
@@ -428,11 +436,11 @@ common:
   url: skills/_index.yml
 - group: docs
   href: https://artifacts.apis.io/alto-vebra/asyncapi/alto-vebra-alto-webhooks-asyncapi.yml
-  title: ''
+  title: Alto webhooks
   type: AsyncAPI
   url: asyncapi/alto-vebra-alto-webhooks-asyncapi.yml
 - group: design
-  title: ''
+  title: Alto webhooks (26 CloudEvents 1.0 event types)
   type: Webhooks
   url: https://developers.vebraalto.com/guides/webhooks/
 - group: start
@@ -448,11 +456,11 @@ common:
   type: GettingStarted
   url: https://developers.vebraalto.com/guides/authenticating-your-requests/
 - group: start
-  title: ''
+  title: Become an Alto integration partner
   type: SignUp
   url: https://www.altosoftware.co.uk/become-a-partner/
 - group: start
-  title: ''
+  title: Alto Connect
   type: Login
   url: https://connect.vebraalto.com/connect
 - group: commercial
@@ -460,15 +468,15 @@ common:
   type: PrivacyPolicy
   url: https://www.altosoftware.co.uk/privacy-notice/
 - group: commercial
-  title: ''
+  title: Alto customer terms
   type: TermsOfService
   url: https://www.altosoftware.co.uk/alto-terms/
 - group: operate
-  title: ''
+  title: Contact Alto
   type: Support
   url: https://www.altosoftware.co.uk/contact-us/
 - group: operate
-  title: ''
+  title: Zoopla support (Leads onboarding)
   type: HelpCenter
   url: https://support.zoopla.co.uk/hc/en-gb
 - group: commercial
@@ -767,8 +775,8 @@ overview: 'Alto publishes 4 API contracts, indexed on the [APIs.io](https://apis
   The Alto catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Alto''s developer surface includes authentication, documentation, developer portal, engineering blog, support, changelog, sandbox, and 50 more developer resources.'
-random_paper: 25
+  Alto''s developer surface includes authentication, documentation, developer portal, engineering blog, support, changelog, sandbox, and 51 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -789,7 +797,7 @@ scopes:
   summary_line: 104 scopes · clientCredentials
 score:
   band: strong
-  composite: 57.9
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -804,9 +812,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.85
+    base: 54.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.91
+    uncapped: 57.96
   coverage:
     artifact_dirs: 42
     catalog_earned: 63.8
@@ -814,11 +822,11 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 72.6
+    contract_quality: 72.8
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 42.9
@@ -830,7 +838,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 58.2
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -847,8 +855,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

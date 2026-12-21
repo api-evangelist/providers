@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 222
   human_in_the_loop: 6
@@ -394,7 +398,7 @@ common:
   url: plans/logto-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/logto/capabilities/logto-capability-edges.yml
-  title: ''
+  title: Logto Business Capability Map
   type: CapabilityMap
   url: capabilities/logto-capability-edges.yml
 - group: operate
@@ -414,7 +418,7 @@ common:
   type: ContributionGuide
   url: https://github.com/logto-io/logto/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MPL-2.0
   type: License
   url: https://github.com/logto-io/logto/blob/master/LICENSE
 - group: agent
@@ -495,7 +499,7 @@ plans:
 - name: Logto Price Estimates
   plan_count: 0
   slug: logto-price-estimates
-random_paper: 17
+random_paper: 29
 rate_limits:
 - limit_count: 1
   name: Logto Rate Limits
@@ -520,19 +524,19 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 43.5
+  composite: 44.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.29
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 17.0
       weight: 0.15
     - against: base
-      contribution: 2.7
+      contribution: 3.23
       facet: open_source
-      score: 65.0
+      score: 70.4
       weight: 0.1
     - against: peer mean
       contribution: 2.62
@@ -540,28 +544,28 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 38.04
+    base: 38.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.45
+    uncapped: 44.21
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 54.5
     catalog_earned_first_party: 20.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.7
   facets:
     access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 59.5
+    contract_quality: 59.6
     developer_ergonomics: 23.3
     discoverability: 55.4
     operational_transparency: 38.1
   open_source:
     applies: true
-    score: 65.0
-  previous_composite: 45.1
+    score: 70.4
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     contracts:
@@ -574,9 +578,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

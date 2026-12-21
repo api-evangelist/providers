@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 61.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 2
@@ -372,7 +376,7 @@ arazzos:
 - description: Read a job, partially update its settings, then trigger a fresh run.
   name: Databricks Update Job Settings and Re-Run
   slug: databricks-update-job-and-rerun-workflow
-artifact_total: 268
+artifact_total: 273
 asyncapis:
 - description: ''
   name: Databricks Webhooks
@@ -414,7 +418,7 @@ common:
   url: https://www.databricks.com/
 - group: other
   href: https://artifacts.apis.io/databricks/capabilities/databricks-capability-edges.yml
-  title: ''
+  title: Databricks Business Capability Map
   type: CapabilityMap
   url: capabilities/databricks-capability-edges.yml
 - group: agent
@@ -438,7 +442,7 @@ common:
   type: Authentication
   url: authentication/databricks-authentication.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://docs.databricks.com/aws/en/generative-ai/mcp/
 - group: build
@@ -447,117 +451,117 @@ common:
   url: https://www.postman.com/kinlaneapi/databricks/overview
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-audit-cluster-events-workflow.yml
-  title: ''
+  title: Databricks Audit Cluster Lifecycle Events
   type: Arazzo
   url: arazzo/databricks-audit-cluster-events-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-cancel-all-active-runs-workflow.yml
-  title: ''
+  title: Databricks Cancel a Job's Active Run
   type: Arazzo
   url: arazzo/databricks-cancel-all-active-runs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-cancel-run-and-confirm-workflow.yml
-  title: ''
+  title: Databricks Cancel Job Run and Confirm Terminal
   type: Arazzo
   url: arazzo/databricks-cancel-run-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-cleanup-workspace-directory-workflow.yml
-  title: ''
+  title: Databricks Inspect and Recursively Delete a Directory
   type: Arazzo
   url: arazzo/databricks-cleanup-workspace-directory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-clone-job-settings-workflow.yml
-  title: ''
+  title: Databricks Clone a Job From an Existing One
   type: Arazzo
   url: arazzo/databricks-clone-job-settings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-create-and-run-job-workflow.yml
-  title: ''
+  title: Databricks Create Job and Trigger First Run
   type: Arazzo
   url: arazzo/databricks-create-and-run-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-delete-job-and-cleanup-runs-workflow.yml
-  title: ''
+  title: Databricks Drain Active Runs Then Delete Job
   type: Arazzo
   url: arazzo/databricks-delete-job-and-cleanup-runs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-edit-cluster-and-verify-workflow.yml
-  title: ''
+  title: Databricks Edit Cluster Configuration and Verify
   type: Arazzo
   url: arazzo/databricks-edit-cluster-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-export-and-reimport-notebook-workflow.yml
-  title: ''
+  title: Databricks Export a Notebook and Re-Import as a Copy
   type: Arazzo
   url: arazzo/databricks-export-and-reimport-notebook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-find-cluster-and-start-workflow.yml
-  title: ''
+  title: Databricks Find Terminated Cluster by Name and Start It
   type: Arazzo
   url: arazzo/databricks-find-cluster-and-start-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-find-job-and-run-workflow.yml
-  title: ''
+  title: Databricks Find Job by Name and Run It
   type: Arazzo
   url: arazzo/databricks-find-job-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-import-notebook-and-verify-workflow.yml
-  title: ''
+  title: Databricks Create Directory and Import Notebook
   type: Arazzo
   url: arazzo/databricks-import-notebook-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-latest-run-output-workflow.yml
-  title: ''
+  title: Databricks Fetch Latest Completed Run Output for a Job
   type: Arazzo
   url: arazzo/databricks-latest-run-output-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-provision-cluster-and-create-job-workflow.yml
-  title: ''
+  title: Databricks Provision Cluster Then Create Job On It
   type: Arazzo
   url: arazzo/databricks-provision-cluster-and-create-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-provision-cluster-workflow.yml
-  title: ''
+  title: Databricks Provision Cluster and Wait Until Running
   type: Arazzo
   url: arazzo/databricks-provision-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-restart-cluster-and-verify-workflow.yml
-  title: ''
+  title: Databricks Restart Cluster and Verify Running
   type: Arazzo
   url: arazzo/databricks-restart-cluster-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-run-job-and-export-notebook-workflow.yml
-  title: ''
+  title: Databricks Run Job, Wait, Then Export the Notebook
   type: Arazzo
   url: arazzo/databricks-run-job-and-export-notebook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-run-job-and-wait-workflow.yml
-  title: ''
+  title: Databricks Trigger Job Run and Wait for Output
   type: Arazzo
   url: arazzo/databricks-run-job-and-wait-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-run-job-on-failure-export-output-workflow.yml
-  title: ''
+  title: Databricks Run Job and Branch on Success or Failure
   type: Arazzo
   url: arazzo/databricks-run-job-on-failure-export-output-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-stage-notebook-and-create-job-workflow.yml
-  title: ''
+  title: Databricks Stage Notebook Then Create and Run a Job
   type: Arazzo
   url: arazzo/databricks-stage-notebook-and-create-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-start-cluster-and-run-job-workflow.yml
-  title: ''
+  title: Databricks Start Cluster Then Run Job
   type: Arazzo
   url: arazzo/databricks-start-cluster-and-run-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-terminate-and-delete-cluster-workflow.yml
-  title: ''
+  title: Databricks Terminate Then Permanently Delete Cluster
   type: Arazzo
   url: arazzo/databricks-terminate-and-delete-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/databricks/arazzo/databricks-update-job-and-rerun-workflow.yml
-  title: ''
+  title: Databricks Update Job Settings and Re-Run
   type: Arazzo
   url: arazzo/databricks-update-job-and-rerun-workflow.yml
 - group: auth
@@ -721,8 +725,12 @@ common:
   title: ''
   type: SpectralRules
   url: rules/databricks-spectral-rules.yml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://docs.databricks.com/aws/en/integrations
+- group: agent
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/databricks/databricks-agent-skills
 - group: agent
@@ -755,11 +763,11 @@ common:
   type: DataLicense
   url: data-license/databricks-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/databricks/appkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/databricks/databricks-ai-bridge
 created: '2025-01-14'
@@ -941,6 +949,17 @@ finops:
   slug: databricks-finops
   template: true
 image: https://www.databricks.com/en-website-assets/static/f9f2b15ae456c41f7d2e5b303c8c6c6e/databricks-logo.svg
+integrations:
+- description: Native integration with Apache Spark for distributed data processing at scale.
+  name: Apache Spark
+- description: Built on Delta Lake open format for ACID transactions and time travel on data lakes.
+  name: Delta Lake
+- description: Open-source platform for managing the complete machine learning lifecycle.
+  name: MLflow
+- description: Infrastructure-as-code provider for automating Databricks workspace provisioning.
+  name: Terraform
+- description: Integration with dbt for SQL-based data transformation workflows.
+  name: dbt
 json_schemas:
 - name: AccessControlRequest
   property_count: 4
@@ -1188,12 +1207,12 @@ overview: 'Databricks publishes 1 API contract, indexed on the [APIs.io](https:/
   The Databricks catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Databricks'' developer surface includes pricing, authentication, getting-started guide, support, API reference, documentation, signup flow, and 75 more developer resources.'
+  Databricks'' developer surface includes pricing, authentication, getting-started guide, support, API reference, documentation, signup flow, and 76 more developer resources.'
 plans:
 - name: Databricks Plans Pricing
   plan_count: 0
   slug: databricks-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Databricks Rate Limits
@@ -1236,14 +1255,14 @@ rules:
   slug: databricks-spectral-rules
 score:
   band: strong
-  composite: 60.0
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.52
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 31.9
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1253,7 +1272,7 @@ score:
       weight: 0.1
     base: 57.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.0
+    uncapped: 60.56
   coverage:
     artifact_dirs: 47
     catalog_earned: 39.5
@@ -1261,7 +1280,7 @@ score:
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.6
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -1274,7 +1293,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.1
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1290,9 +1309,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

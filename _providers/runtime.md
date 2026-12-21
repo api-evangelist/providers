@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The hosted Runtime Cloud API — manage sandboxed coding-agent sessions, org templates, deployments, guardrails, secrets, knowledge and skill directives, and activity telemetry. Authenticated with scope
@@ -220,7 +224,7 @@ overview: 'Runtime is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Runtime''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 26 more developer resources.'
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Runtime Rate Limits
@@ -232,18 +236,18 @@ scopes:
   summary_line: 20 scopes
 score:
   band: thin
-  composite: 38.3
+  composite: 38.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     base: 35.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.28
+    uncapped: 38.49
   coverage:
     artifact_dirs: 25
     catalog_earned: 45.0
@@ -259,7 +263,7 @@ score:
     developer_ergonomics: 67.4
     discoverability: 75.0
     operational_transparency: 47.6
-  previous_composite: 38.1
+  previous_composite: 38.3
   provenance:
     mcp: first-party
     skills: first-party
@@ -268,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

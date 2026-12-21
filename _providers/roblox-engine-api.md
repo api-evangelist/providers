@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-12-12'
+  score: 42.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -60,11 +64,6 @@ apis:
 - description: The Roblox Engine API documents all classes, data types, enumerations, global functions, variables, and libraries available when scripting Roblox experiences in Luau. This is the primary reference for
   name: Roblox Engine API
   slug: roblox-engine-api
-- baseURL: https://apis.roblox.com
-  baseurl_source: declared
-  description: Asset management and operations
-  name: Roblox Engine API Assets API
-  slug: roblox-engine-api-assets-api
 - baseURL: https://apis.roblox.com
   baseurl_source: declared
   description: Roblox group management
@@ -222,11 +221,6 @@ apis:
   slug: roblox-engine-api-private-servers-api
 - baseURL: https://apis.roblox.com
   baseurl_source: declared
-  description: The Recommendations API from Roblox Engine API, for recommendations.
-  name: Roblox Engine API Recommendations API
-  slug: roblox-engine-api-recommendations-api
-- baseURL: https://apis.roblox.com
-  baseurl_source: declared
   description: Query public platform data as a qualified researcher. Submit a structured query, check its status, and download its results once it completes. You can also retrieve your own researcher role grants.
   name: Roblox Engine API Research API
   slug: roblox-engine-api-research-api
@@ -257,11 +251,6 @@ apis:
   slug: roblox-engine-api-thumbnails-api
 - baseURL: https://apis.roblox.com
   baseurl_source: declared
-  description: The Toolbox Service API from Roblox Engine API, for toolbox service.
-  name: Roblox Engine API Toolbox Service API
-  slug: roblox-engine-api-toolbox-service-api
-- baseURL: https://apis.roblox.com
-  baseurl_source: declared
   description: Manage item trades between users on the Roblox platform. [Check trade eligibility](#trades_get_v2_users__userId__can_trade_with) between users, [retrieve trade details](#trades_get_v2_trades__tradeId_
   name: Roblox Engine API Trades API
   slug: roblox-engine-api-trades-api
@@ -272,10 +261,15 @@ apis:
   slug: roblox-engine-api-user-profiles-api
 - baseURL: https://apis.roblox.com
   baseurl_source: declared
+  description: Asset management and operations
+  name: Roblox Engine API Assets API
+  slug: roblox-engine-api-assets-api
+- baseURL: https://apis.roblox.com
+  baseurl_source: declared
   description: Persistent data storage for experiences
   name: Roblox Engine API Datastores API
   slug: roblox-engine-api-datastores-api
-artifact_total: 76
+artifact_total: 75
 collections:
 - collection_type: postman
   name: Roblox Open Cloud Assets API
@@ -323,6 +317,20 @@ collections:
   name: Roblox Open Cloud API
   slug: open-roblox-open-cloud
 common:
+- group: agent
+  href: https://artifacts.apis.io/roblox-engine-api/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/roblox-engine-api/changelog/roblox-engine-api-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/roblox-engine-api-changelog.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.roblox.com/info/help
 - group: design
   href: https://artifacts.apis.io/roblox-engine-api/rules/roblox-open-cloud-rules.yml
   title: ''
@@ -429,7 +437,7 @@ common:
   url: scopes/roblox-engine-api-scopes.yml
 - group: other
   href: https://artifacts.apis.io/roblox-engine-api/capabilities/roblox-engine-api-capability-edges.yml
-  title: ''
+  title: Roblox Engine API Business Capability Map
   type: CapabilityMap
   url: capabilities/roblox-engine-api-capability-edges.yml
 - group: commercial
@@ -579,13 +587,13 @@ modified: '2026-05-19'
 name: Roblox Engine API
 nav: Providers
 network: true
-overview: 'Roblox Engine API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Assets API, Groups API, Messaging API, and 41 more. Tagged areas include Gaming, Game Development, Metaverse, Roblox, and Open Cloud.
+overview: 'Roblox Engine API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Groups API, Messaging API, Places API, and 39 more. Tagged areas include Gaming, Game Development, Metaverse, Roblox, and Open Cloud.
 
 
   The Roblox Engine API catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Roblox Engine API''s developer surface includes getting-started guide, authentication, documentation, GitHub presence, engineering blog, and 42 more developer resources.'
+  Roblox Engine API''s developer surface includes changelog, support, getting-started guide, authentication, documentation, GitHub presence, engineering blog, and 43 more developer resources.'
 plans:
 - name: Roblox Engine API Plans Pricing
   plan_count: 3
@@ -608,16 +616,16 @@ rules:
     warn: 3
   slug: roblox-engine-api-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 114
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Roblox Engine API API Rules
-  rule_count: 73
+  rule_count: 66
   severity_counts:
-    error: 44
+    error: 43
     hint: 0
-    info: 10
-    warn: 19
+    info: 5
+    warn: 18
   slug: roblox-engine-api-rules
 - authorship: unmarked
   effective_rule_count: 52
@@ -638,7 +646,7 @@ scopes:
   summary_line: 48 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.4
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -653,25 +661,25 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 49.97
+    base: 54.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.36
+    uncapped: 60.47
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 45
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.9
+  delta: 4.1
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 61.1
-    developer_ergonomics: 43.0
+    contract_quality: 61.3
+    developer_ergonomics: 54.0
     discoverability: 78.6
-    operational_transparency: 35.7
-  previous_composite: 44.5
+    operational_transparency: 50.0
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -679,17 +687,18 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 43
+      total: 41
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
@@ -707,6 +716,10 @@ security:
   name: Roblox Engine API Vulnerability Disclosure
   slug: roblox-engine-api-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: create-asset
+  slug: create-asset
 slug: roblox-engine-api
 tags:
 - Gaming

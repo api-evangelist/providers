@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -61,26 +65,111 @@ apis:
   baseurl_source: declared
   description: API-key status and user authentication operations.
   name: Wordnik Account API
+  phrasing_intents:
+  - id: getApiTokenStatus
+    intent: Check my API key's call quota
+    question: How many Wordnik API calls do I have left on my key?
+  - id: authenticate
+    intent: Authenticate a user with a password
+    question: How do I log in to Wordnik as a user with a password?
+  - id: authenticatePost
+    intent: Authenticate a user with a password in the body
+    question: Can I send the password in the request body instead of the query string?
+  - id: getLoggedInUser
+    intent: Get the user profile for an auth token
+    question: Which Wordnik user profile belongs to my auth token?
+  - id: getWordListsForLoggedInUser
+    intent: List my word lists
+    question: What word lists do I own on Wordnik?
+  phrasing_ops: 5
   slug: wordnik-account-api
 - baseURL: https://api.wordnik.com/v4
   baseurl_source: declared
   description: Operations on a single English word (definitions, etymologies, examples, pronunciations, related words, frequency, hyphenation, phrases, scrabble score, audio).
   name: Wordnik Word API
+  phrasing_intents:
+  - id: getAudio
+    intent: Get audio pronunciations for a word
+    question: Can I get an mp3 pronunciation of a word from the American Heritage Dictionary?
+  - id: getDefinitions
+    intent: Get definitions of a word
+    question: What does a word mean according to the dictionaries?
+  - id: getEtymologies
+    intent: Get a word's etymology
+    question: Where does a word come from historically?
+  - id: getExamples
+    intent: Get example sentences for a word
+    question: Can I see how a word is used in real sentences?
+  - id: getWordFrequency
+    intent: Get a word's usage frequency over time
+    question: How common has a word been each year?
+  - id: getHyphenation
+    intent: Get syllable breaks for a word
+    question: How do I split a word into syllables?
+  - id: getPhrases
+    intent: Get common phrases a word appears in
+    question: What phrases commonly include a word?
+  - id: getTextPronunciations
+    intent: Get text pronunciations of a word
+    question: Can I see how a word is spelled out phonetically?
+  phrasing_ops: 11
   slug: wordnik-word-api
 - baseURL: https://api.wordnik.com/v4
   baseurl_source: declared
   description: Read and write operations on an individual user word list.
   name: Wordnik Word List API
+  phrasing_intents:
+  - id: getWordListByPermalink
+    intent: Get a word list by permalink
+    question: How do I fetch a word list using its permalink?
+  - id: updateWordList
+    intent: Update a word list
+    question: Can I rename a word list or change its description?
+  - id: deleteWordList
+    intent: Delete a word list
+    question: How do I delete a word list I no longer need?
+  - id: getWordListWords
+    intent: List the words in a word list
+    question: What words are in a given word list?
+  - id: addWordsToWordList
+    intent: Add words to a word list
+    question: How do I add new words to an existing word list?
+  - id: deleteWordsFromWordList
+    intent: Remove words from a word list
+    question: How do I remove words from a word list?
+  phrasing_ops: 6
   slug: wordnik-word-list-api
 - baseURL: https://api.wordnik.com/v4
   baseurl_source: declared
   description: Create new user word lists.
   name: Wordnik Word Lists API
+  phrasing_intents:
+  - id: createWordList
+    intent: Create a word list
+    question: How do I create a new word list for my Wordnik account?
+  phrasing_ops: 1
   slug: wordnik-word-lists-api
 - baseURL: https://api.wordnik.com/v4
   baseurl_source: declared
   description: Cross-word operations (random words, reverse-dictionary search, full-text search, word-of-the-day).
   name: Wordnik Words API
+  phrasing_intents:
+  - id: getRandomWord
+    intent: Get a single random word
+    question: Can I get one random word from Wordnik?
+  - id: getRandomWords
+    intent: Get several random words
+    question: Can I pull a batch of random words at once?
+  - id: reverseDictionary
+    intent: Find words matching a description
+    question: What word means 'a person who is very good at something'?
+  - id: searchWords
+    intent: Search words by literal or regex
+    question: How do I find words that match a regular expression?
+  - id: getWordOfTheDay
+    intent: Get the word of the day
+    question: What word was Word of the Day today?
+  phrasing_ops: 5
   slug: wordnik-words-api
 artifact_total: 137
 collections:
@@ -594,7 +683,7 @@ plans:
 - name: Wordnik Price Estimates
   plan_count: 0
   slug: wordnik-price-estimates
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Wordnik Rate Limits
@@ -624,14 +713,14 @@ rules:
   slug: wordnik-rules
 score:
   band: developing
-  composite: 51.4
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -641,15 +730,15 @@ score:
       weight: 0.1
     base: 52.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.42
+    uncapped: 51.63
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 59.6
     contract_governance: 27.3
@@ -657,7 +746,7 @@ score:
     developer_ergonomics: 57.0
     discoverability: 66.1
     operational_transparency: 31.0
-  previous_composite: 51.7
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     contracts:
@@ -670,9 +759,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

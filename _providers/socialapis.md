@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: partial
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-12-12'
+  score: 38.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,57 +65,221 @@ apis:
   baseurl_source: declared
   description: Your plan, usage and limits. These calls are free.
   name: SocialAPIs Account API
+  phrasing_intents:
+  - id: account_get_usage
+    intent: Check my plan and credits
+    question: How many credits do I have left on my plan?
+  - id: account_get_top_ups
+    intent: View my credit top-up history
+    question: When did I last buy more credits?
+  - id: account_get_limits
+    intent: View my plan's rate limits
+    question: What are my rate limits on the current plan?
+  phrasing_ops: 3
   slug: socialapis-account-api
 - baseURL: https://api.socialapis.io
   baseurl_source: declared
   description: 'Public Facebook groups: details, ID, posts and videos.'
   name: SocialAPIs Facebook Groups API
+  phrasing_intents:
+  - id: facebook_get_group_id
+    intent: Resolve a Facebook group link to its ID
+    question: How do I turn a public Facebook group URL into its numeric group ID?
+  - id: facebook_get_group_details
+    intent: Get a Facebook group's metadata and stats
+    question: What is the member count, privacy and activity of a public Facebook group?
+  - id: facebook_get_group_posts
+    intent: List recent posts from a Facebook group
+    question: What are the latest posts in a public Facebook group?
+  - id: facebook_get_group_videos
+    intent: List videos posted in a Facebook group
+    question: Which videos have been posted in a public Facebook group?
+  - id: facebook_get_group_albums
+    intent: List a Facebook group's photo albums
+    question: Which photo albums does a public Facebook group have?
+  phrasing_ops: 5
   slug: socialapis-facebook-groups-api
 - baseURL: https://api.socialapis.io
   baseurl_source: declared
   description: Marketplace listings, vehicles, rentals, sellers and categories.
   name: SocialAPIs Facebook Marketplace API
+  phrasing_intents:
+  - id: facebook_marketplace_search
+    intent: Search items for sale on Facebook Marketplace
+    question: How do I find used furniture for sale near a city on Facebook Marketplace?
+  - id: facebook_marketplace_listing
+    intent: Get a Marketplace listing
+    question: What does a specific Marketplace listing say about the item and seller?
+  - id: facebook_marketplace_seller
+    intent: Get a Marketplace seller's profile
+    question: What rating and reviews does a Marketplace seller have?
+  - id: facebook_marketplace_categories
+    intent: List Marketplace categories
+    question: What category URLs can I use to filter Marketplace searches?
+  - id: facebook_marketplace_city_coordinates
+    intent: Get GPS coordinates for a city
+    question: What latitude and longitude should I use for a city in Marketplace searches?
+  - id: facebook_marketplace_vehicles
+    intent: Search Marketplace vehicles
+    question: How do I find cars for sale on Facebook Marketplace near a location?
+  - id: facebook_marketplace_rentals
+    intent: Search Marketplace rental listings
+    question: How do I find apartments or rooms to rent on Facebook Marketplace?
+  phrasing_ops: 7
   slug: socialapis-facebook-marketplace-api
 - baseURL: https://api.socialapis.io
   baseurl_source: declared
   description: Download Facebook images and videos.
   name: SocialAPIs Facebook Media API
+  phrasing_intents:
+  - id: facebook_download_media
+    intent: Get downloadable URLs for Facebook media
+    question: How do I get a direct download link for an image or video from a Facebook post?
+  phrasing_ops: 1
   slug: socialapis-facebook-media-api
 - baseURL: https://api.socialapis.io
   baseurl_source: declared
   description: 'Public Facebook pages: details, ID, posts, videos and reels.'
   name: SocialAPIs Facebook Pages API
+  phrasing_intents:
+  - id: facebook_get_page_id
+    intent: Get a Facebook page ID from its URL
+    question: How do I turn a Facebook page URL into its numeric page ID?
+  - id: facebook_get_page_details
+    intent: Get a Facebook page's profile details
+    question: What are a Facebook page's name, category, follower count and contact info?
+  - id: facebook_get_page_posts
+    intent: List a Facebook page's recent posts
+    question: What posts has a Facebook page published recently?
+  - id: facebook_get_page_reels
+    intent: List a Facebook page's reels
+    question: Which short-form reels has a Facebook page posted?
+  - id: facebook_get_page_videos
+    intent: List a Facebook page's uploaded videos
+    question: What videos has a Facebook page uploaded?
+  - id: facebook_get_page_albums
+    intent: List a Facebook page's photo albums
+    question: What photo albums does a Facebook page have?
+  phrasing_ops: 6
   slug: socialapis-facebook-pages-api
 - baseURL: https://api.socialapis.io
   baseurl_source: declared
   description: 'Facebook posts and videos: details, attachments, comments and replies.'
   name: SocialAPIs Facebook Posts API
+  phrasing_intents:
+  - id: facebook_get_post_id
+    intent: Extract a Facebook post ID from a link
+    question: How do I get the numeric post ID from a Facebook post URL?
+  - id: facebook_get_post_details
+    intent: Get basic details of a Facebook post
+    question: What text, author and timestamp does a Facebook post have?
+  - id: facebook_get_post_details_extended
+    intent: Get extended details of a Facebook post
+    question: How many views does a reel or video post have?
+  - id: facebook_get_post_attachments
+    intent: List media attachments on a Facebook post
+    question: Which images and videos are attached to a Facebook post?
+  - id: facebook_get_video_details
+    intent: Get metadata for a Facebook video post
+    question: What title, hashtags and owner does a Facebook video post have?
+  - id: facebook_get_post_comments
+    intent: List top-level comments on a Facebook post
+    question: What are the top-level comments on a Facebook post or reel?
+  - id: facebook_get_comment_replies
+    intent: Fetch replies to a Facebook comment
+    question: How do I read the replies to a specific comment on a Facebook post?
+  phrasing_ops: 7
   slug: socialapis-facebook-posts-api
 - baseURL: https://api.socialapis.io
   baseurl_source: declared
   description: Keyword search for Facebook pages, people, posts, videos and locations.
   name: SocialAPIs Facebook Search API
+  phrasing_intents:
+  - id: facebook_search_pages
+    intent: Search Facebook pages by keyword
+    question: How do I find a Facebook page by brand name?
+  - id: facebook_search_people
+    intent: Search public Facebook profiles by name
+    question: Can I find a person's public Facebook profile by name?
+  - id: facebook_search_locations
+    intent: Look up Facebook places by name
+    question: What is the location_uid for a city or venue?
+  - id: facebook_search_posts
+    intent: Search public Facebook posts by keyword
+    question: How do I find public Facebook posts mentioning a keyword?
+  - id: facebook_search_videos
+    intent: Search public Facebook videos by keyword
+    question: Can I search Facebook videos by keyword?
+  phrasing_ops: 5
   slug: socialapis-facebook-search-api
 - baseURL: https://api.socialapis.io
   baseurl_source: declared
   description: Instagram profiles, posts, reels, highlights, search and locations.
   name: SocialAPIs Instagram API
+  phrasing_intents:
+  - id: instagram_get_user_id
+    intent: Get an Instagram user ID from a username or link
+    question: How do I turn an Instagram username into its long user ID?
+  - id: instagram_get_profile_details
+    intent: Get an Instagram profile's bio and follower count
+    question: What is the bio, follower and post count of an Instagram profile?
+  - id: instagram_get_profile_posts
+    intent: List an Instagram profile's photos, videos and carousels
+    question: How do I pull all the photos and videos from an Instagram profile?
+  - id: instagram_get_profile_reels
+    intent: List an Instagram profile's reels
+    question: How do I get the reels from a profile?
+  - id: instagram_get_profile_highlights
+    intent: List an Instagram profile's story highlights
+    question: What story highlights does an Instagram profile have?
+  - id: instagram_get_highlight_details
+    intent: Get the stories inside one Instagram highlight
+    question: How do I see which stories are in a single highlight?
+  - id: instagram_get_post_id
+    intent: Extract an Instagram post shortcode from a URL
+    question: How do I get the shortcode from an Instagram post link?
+  - id: instagram_get_post_details
+    intent: Get full details of an Instagram post
+    question: How do I get the caption, media URLs and engagement counts of a post?
+  phrasing_ops: 13
   slug: socialapis-instagram-api
 - baseURL: https://api.socialapis.io
   baseurl_source: declared
   description: Ads, advertisers and ad details from the Meta Ads Library.
   name: SocialAPIs Meta Ads Library API
+  phrasing_intents:
+  - id: facebook_ads_countries
+    intent: List countries ads can be filtered by
+    question: Which country codes can I filter the Meta Ad Library by?
+  - id: facebook_ads_search
+    intent: Search ads in the Meta Ad Library
+    question: How do I find political ads on Facebook about a given topic?
+  - id: facebook_ads_page_details
+    intent: Get an advertiser's ad profile
+    question: How many ads has a given advertiser run, and in which countries?
+  - id: facebook_ads_archive_details
+    intent: Get one archived ad in full
+    question: How much did a specific archived ad spend and how many impressions did it get?
+  - id: facebook_ads_keywords
+    intent: Find advertisers running ads about a keyword
+    question: Who is advertising on Facebook about a given keyword?
+  phrasing_ops: 5
   slug: socialapis-meta-ads-library-api
 - baseURL: https://api.socialapis.io
   baseurl_source: declared
   description: The Other API from SocialAPIs — 1 operation(s) for other.
   name: SocialAPIs Other API
+  phrasing_intents:
+  - id: facebook_get_album_items
+    intent: Get the photos and videos in a Facebook album
+    question: How do I pull the pictures and videos from a Facebook album on a page?
+  phrasing_ops: 1
   slug: socialapis-other-api
 artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/socialapis/capabilities/socialapis-capability-edges.yml
-  title: ''
+  title: SocialAPIs Business Capability Map
   type: CapabilityMap
   url: capabilities/socialapis-capability-edges.yml
 - group: agent
@@ -272,11 +440,11 @@ common:
   type: DataLicense
   url: data-license/socialapis-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/socialapishub/skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://socialapis.io/.well-known/agent-skills/index.json
 created: '2026-10-18'
@@ -285,7 +453,7 @@ finops:
 - has_sources: true
   method: derived
   name: SocialAPIs Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: socialapis-finops
   template: false
@@ -315,7 +483,7 @@ plans:
 - name: SocialAPIs Plans Pricing
   plan_count: 5
   slug: socialapis-plans-pricing
-random_paper: 0
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -335,22 +503,22 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     base: 55.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.07
+    uncapped: 56.08
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 57.0
     catalog_earned_first_party: 12.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 19.7
@@ -358,7 +526,7 @@ score:
     developer_ergonomics: 71.4
     discoverability: 66.7
     operational_transparency: 4.8
-  previous_composite: 55.6
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,9 +541,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -390,7 +558,7 @@ security:
 - kind: domain-security
   name: SocialAPIs Domain Security
   slug: socialapis-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: socialapis
 tags:
 - Company

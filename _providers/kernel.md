@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 57.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 105
   human_in_the_loop: 14
@@ -885,7 +889,7 @@ common:
   url: plans/kernel-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/kernel/capabilities/kernel-capability-edges.yml
-  title: ''
+  title: Kernel Business Capability Map
   type: CapabilityMap
   url: capabilities/kernel-capability-edges.yml
 - group: other
@@ -985,7 +989,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/kernel/arazzo/kernel-browser-automate.yml
-  title: ''
+  title: Create a browser, run Playwright, screenshot, tear down
   type: Arazzo
   url: arazzo/kernel-browser-automate.yml
 - group: auth
@@ -1041,35 +1045,35 @@ common:
   type: StatusPage
   url: https://status.kernel.sh
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kernel/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kernel/pi-skillopt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kernel/bb-ide-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kernel/browser-agent-gepa
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kernel/cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kernel/just-html
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kernel/browser-loop
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kernel/xwebmcp
 created: '2026-07-17'
@@ -1487,7 +1491,7 @@ plans:
 - name: Kernel Price Estimates
   plan_count: 0
   slug: kernel-price-estimates
-random_paper: 25
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -1512,10 +1516,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -1525,7 +1529,7 @@ score:
       weight: 0.1
     base: 69.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.54
+    uncapped: 78.5
   coverage:
     artifact_dirs: 42
     catalog_earned: 80.8
@@ -1533,7 +1537,7 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.6
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 35.6
@@ -1541,7 +1545,7 @@ score:
     developer_ergonomics: 78.4
     discoverability: 80.0
     operational_transparency: 50.0
-  previous_composite: 63.9
+  previous_composite: 78.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1563,10 +1567,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 50.0

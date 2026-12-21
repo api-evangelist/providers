@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Sykes Enterprises API provides access to platform services and data for enterprise integration and automation.
@@ -52,6 +56,16 @@ apis:
   slug: sykes-enterprises-api
 artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/sykes-enterprises/hosts/sykes-enterprises-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/sykes-enterprises-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sykes-enterprises/vendors/sykes-enterprises-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/sykes-enterprises-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/sykes-enterprises/plans/sykes-enterprises-plans-pricing.yml
   title: ''
@@ -79,13 +93,33 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.sykes.com
+  url: https://foundever.com
 - group: company
   title: ''
   type: Blog
   url: https://foundever.com/blog/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.foundever.com/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.foundever.com/api
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://foundever.com/terms-of-use
+coverage:
+  checked: '2026-12-19'
+  detail: Developer documentation at https://developer.sykes.com/docs was unreachable, providing no machine‑readable API specification.
+  evidence:
+  - status: null
+    url: https://developer.sykes.com/docs
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-04-19'
-description: Sykes Enterprises is a major US corporation and Fortune 1000 company. The Sykes Enterprises API provides programmatic access to its platform services, data, and integrations for enterprise customers and partners.
+description: Sykes Enterprises, now operating under the Foundever brand, is a leading global provider of customer experience (CX) and business process outsourcing (BPO) services. The company delivers digital, voice, and AI‑driven solutions that help enterprises automate and enhance customer interactions across multiple channels. Its API platform offers programmatic access to account management, workforce optimization, analytics, and integration points for partners building custom workflows. The rebranding reflects a shift toward unified digital CX services while maintaining the legacy Sykes service portfolio.
 finops:
 - has_sources: true
   method: generated
@@ -103,55 +137,56 @@ network: true
 overview: 'Sykes Enterprises is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include BPO, Customer Engagement, and Technology.
 
 
-  Sykes Enterprises'' developer surface includes engineering blog and 6 more developer resources.'
+  Sykes Enterprises'' developer surface includes engineering blog, documentation, API reference, and 9 more developer resources.'
 plans:
 - name: Sykes Enterprises Plans Pricing
   plan_count: 1
   slug: sykes-enterprises-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Sykes Enterprises Rate Limits
   slug: sykes-enterprises-rate-limits
 score:
-  band: minimal
-  composite: 7.2
+  band: emerging
+  composite: 11.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.08
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 7.9
       weight: 0.15
-    base: 9.51
+    base: 12.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.25
+    uncapped: 11.53
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 4.3
   facets:
-    access_clarity: 4.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.6
+    developer_ergonomics: 18.6
     discoverability: 57.1
     operational_transparency: 4.8
-  previous_composite: 7.3
-  provenance: null
+  previous_composite: 7.2
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -162,11 +197,11 @@ security:
 - kind: domain-security
   name: Sykes Enterprises Domain Security
   slug: sykes-enterprises-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: DMARC
 slug: sykes-enterprises
 tags:
 - BPO
 - Customer Engagement
 - Technology
-website: https://www.sykes.com
+website: https://foundever.com
 ---

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 60.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -668,7 +672,7 @@ common:
   url: https://www.adobe.com/
 - group: other
   href: https://artifacts.apis.io/adobe-analytics/capabilities/adobe-analytics-capability-edges.yml
-  title: ''
+  title: Adobe Analytics Business Capability Map
   type: CapabilityMap
   url: capabilities/adobe-analytics-capability-edges.yml
 - group: operate
@@ -684,7 +688,7 @@ common:
   type: ContributionGuide
   url: https://github.com/AdobeDocs/analytics-1.4-apis/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/AdobeDocs/analytics-1.4-apis/blob/main/LICENSE
 - group: build
@@ -778,62 +782,62 @@ common:
   url: https://www.postman.com/kinlaneapi/adobe-analytics/overview
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-annotate-and-run-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Annotate a Date Range and Run a Report
   type: Arazzo
   url: arazzo/adobe-analytics-annotate-and-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-clone-calculated-metric-workflow.yml
-  title: ''
+  title: Adobe Analytics Clone a Calculated Metric
   type: Arazzo
   url: arazzo/adobe-analytics-clone-calculated-metric-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-clone-segment-workflow.yml
-  title: ''
+  title: Adobe Analytics Clone a Segment
   type: Arazzo
   url: arazzo/adobe-analytics-clone-segment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-create-calculated-metric-and-run-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Create a Calculated Metric and Run a Report
   type: Arazzo
   url: arazzo/adobe-analytics-create-calculated-metric-and-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-create-segment-and-run-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Create a Segment and Run a Segmented Report
   type: Arazzo
   url: arazzo/adobe-analytics-create-segment-and-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-discover-components-and-run-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Discover Components and Run a Report
   type: Arazzo
   url: arazzo/adobe-analytics-discover-components-and-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-estimate-and-run-data-repair-workflow.yml
-  title: ''
+  title: Adobe Analytics Estimate and Run a Data Repair Job
   type: Arazzo
   url: arazzo/adobe-analytics-estimate-and-run-data-repair-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-full-component-inventory-and-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Full Component Inventory and Report
   type: Arazzo
   url: arazzo/adobe-analytics-full-component-inventory-and-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-report-on-existing-segment-workflow.yml
-  title: ''
+  title: Adobe Analytics Report on an Existing Segment
   type: Arazzo
   url: arazzo/adobe-analytics-report-on-existing-segment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-select-report-suite-and-run-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Select a Report Suite and Run a Report
   type: Arazzo
   url: arazzo/adobe-analytics-select-report-suite-and-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-upsert-segment-workflow.yml
-  title: ''
+  title: Adobe Analytics Upsert a Segment
   type: Arazzo
   url: arazzo/adobe-analytics-upsert-segment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-analytics/arazzo/adobe-analytics-validate-then-upload-events-workflow.yml
-  title: ''
+  title: Adobe Analytics Validate then Upload a Batch Events File
   type: Arazzo
   url: arazzo/adobe-analytics-validate-then-upload-events-workflow.yml
 - group: start
@@ -1035,7 +1039,7 @@ common:
   type: SignUp
   url: https://developer.adobe.com/console/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/adobedocs/analytics-mcp
 created: 2024-01-01 00:00:00+00:00
@@ -1414,7 +1418,7 @@ plans:
 - name: Adobe Analytics Plans Pricing
   plan_count: 3
   slug: adobe-analytics-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Adobe Analytics Rate Limits
@@ -1461,14 +1465,14 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 64.0
+  composite: 63.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: base
       contribution: -1.69
@@ -1483,7 +1487,7 @@ score:
       weight: 0.1
     base: 56.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.99
+    uncapped: 63.95
   coverage:
     artifact_dirs: 42
     catalog_earned: 63.0
@@ -1491,7 +1495,7 @@ score:
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.1
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -1507,7 +1511,7 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 64.3
+  previous_composite: 64.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1523,9 +1527,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1539,7 +1543,7 @@ security:
 - kind: domain-security
   name: Adobe Analytics Domain Security
   slug: adobe-analytics-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Adobe Analytics Vulnerability Disclosure
   slug: adobe-analytics-vulnerability-disclosure

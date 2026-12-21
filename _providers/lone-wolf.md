@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 170
   human_in_the_loop: 1
@@ -412,7 +416,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lone-wolf/capabilities/lone-wolf-capability-edges.yml
-  title: ''
+  title: Lone Wolf Technologies Business Capability Map
   type: CapabilityMap
   url: capabilities/lone-wolf-capability-edges.yml
 - group: other
@@ -482,12 +486,12 @@ common:
   url: conformance/lone-wolf-conformance.yml
 - group: design
   href: https://artifacts.apis.io/lone-wolf/errors/lone-wolf-problem-types.yml
-  title: ''
+  title: Problem types derived from the published OpenAPIs
   type: ErrorCatalog
   url: errors/lone-wolf-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/lone-wolf/errors/lone-wolf-error-codes.yml
-  title: ''
+  title: WolfConnect ClientError code registry
   type: ErrorCatalog
   url: errors/lone-wolf-error-codes.yml
 - group: design
@@ -507,17 +511,17 @@ common:
   url: packages/lone-wolf-packages.yml
 - group: operate
   href: https://artifacts.apis.io/lone-wolf/rate-limits/lone-wolf-rate-limits.yml
-  title: ''
+  title: Rate limits — none published (searched, evidenced)
   type: RateLimits
   url: rate-limits/lone-wolf-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/lone-wolf/plans/lone-wolf-plans-pricing.yml
-  title: ''
+  title: Plans and pricing — none published (searched, evidenced)
   type: Plans
   url: plans/lone-wolf-plans-pricing.yml
 - group: design
   href: https://artifacts.apis.io/lone-wolf/asyncapi/lone-wolf-authentisign-webhooks.yml
-  title: ''
+  title: Authentisign signing callbacks
   type: Webhooks
   url: asyncapi/lone-wolf-authentisign-webhooks.yml
 - group: build
@@ -527,32 +531,32 @@ common:
   url: mcp/lone-wolf-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/lone-wolf/skills/_index.yml
-  title: ''
+  title: Lone Wolf agent skills index
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/lone-wolf/skills/lone-wolf-open-a-transaction.md
-  title: ''
+  title: Open a Lone Wolf transaction
   type: AgentSkill
   url: skills/lone-wolf-open-a-transaction.md
 - group: agent
   href: https://artifacts.apis.io/lone-wolf/skills/lone-wolf-attach-forms-and-sign.md
-  title: ''
+  title: Attach forms to a transaction and send them for signature
   type: AgentSkill
   url: skills/lone-wolf-attach-forms-and-sign.md
 - group: agent
   href: https://artifacts.apis.io/lone-wolf/skills/lone-wolf-back-office-commissions.md
-  title: ''
+  title: Record a brokerage transaction and its commission splits
   type: AgentSkill
   url: skills/lone-wolf-back-office-commissions.md
 - group: agent
   href: https://artifacts.apis.io/lone-wolf/skills/lone-wolf-wolfconnect-sync-members.md
-  title: ''
+  title: Sync brokerage members and transactions from WolfConnect
   type: AgentSkill
   url: skills/lone-wolf-wolfconnect-sync-members.md
 - group: agent
   href: https://artifacts.apis.io/lone-wolf/skills/lone-wolf-authentisign-signing-lifecycle.md
-  title: ''
+  title: Run an Authentisign signing end to end
   type: AgentSkill
   url: skills/lone-wolf-authentisign-signing-lifecycle.md
 - group: company
@@ -593,12 +597,12 @@ common:
   url: https://apidocs.lwolf.com/changes
 - group: operate
   href: https://artifacts.apis.io/lone-wolf/changelog/lone-wolf-changelog.yml
-  title: ''
+  title: Structured recent change entries
   type: ChangeLog
   url: changelog/lone-wolf-changelog.yml
 - group: start
   href: https://artifacts.apis.io/lone-wolf/sandbox/lone-wolf-sandbox.yml
-  title: ''
+  title: Published non-production hosts and access model
   type: Sandbox
   url: sandbox/lone-wolf-sandbox.yml
 - group: agent
@@ -607,7 +611,7 @@ common:
   url: https://apidocs.lwolf.com/mcp
 - group: agent
   href: https://artifacts.apis.io/lone-wolf/mcp/lone-wolf-mcp.yml
-  title: ''
+  title: MCP server manifest and captured tools/list
   type: MCPServer
   url: mcp/lone-wolf-mcp.yml
 - group: agent
@@ -639,6 +643,10 @@ common:
   title: ''
   type: Login
   url: https://gateway.lwolf.com/u/login/identifier
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.lwolf.com/integrations
 - group: company
   title: ''
   type: About
@@ -684,23 +692,23 @@ common:
   type: YouTube
   url: https://www.youtube.com/user/GetLWolf
 - group: docs
-  title: ''
+  title: Cloud CMA Developers
   type: ProductDocumentation
   url: https://cloudcma.com/developers
 - group: docs
-  title: ''
+  title: Boost (HomeSpotter) API Reference
   type: ProductDocumentation
   url: https://docs.homespotter.com/
 - group: docs
-  title: ''
+  title: Spacio API Reference
   type: ProductDocumentation
   url: https://spac.io/docs/api/
 - group: docs
-  title: ''
+  title: Propertybase (Front Office) API Docs
   type: ProductDocumentation
   url: https://apidocs.propertybase.com/
 - group: other
-  title: ''
+  title: Inkless eSignature
   type: Product
   url: https://signinkless.com/
 - group: commercial
@@ -745,12 +753,12 @@ overview: 'Lone Wolf Technologies publishes 6 API contracts, indexed on the [API
   The Lone Wolf Technologies catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lone Wolf Technologies'' developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, and 61 more developer resources.'
+  Lone Wolf Technologies'' developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, and 62 more developer resources.'
 plans:
 - name: Lone Wolf Technologies Plans Pricing
   plan_count: 0
   slug: lone-wolf-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 0
   name: Lone Wolf Technologies Rate Limits
@@ -775,14 +783,14 @@ scopes:
   summary_line: 14 scopes
 score:
   band: developing
-  composite: 50.4
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.77
+      contribution: 1.83
       facet: regulatory
       mean: 20.6
-      score: 32.4
+      score: 32.8
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -790,9 +798,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 46.57
+    base: 46.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.41
+    uncapped: 50.5
   coverage:
     artifact_dirs: 39
     catalog_earned: 44.5
@@ -800,11 +808,11 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 59.6
+    contract_quality: 59.7
     developer_ergonomics: 55.2
     discoverability: 80.0
     operational_transparency: 21.4
@@ -821,7 +829,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.7
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -837,9 +845,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

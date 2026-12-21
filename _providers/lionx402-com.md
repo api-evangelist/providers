@@ -18,7 +18,7 @@ agent_readiness:
     agentic_commerce: self
     auth_clarity: false
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-12-12'
+  score: 35.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,7 +65,7 @@ artifact_total: 5
 common:
 - group: other
   href: https://artifacts.apis.io/lionx402-com/capabilities/lionx402-com-capability-edges.yml
-  title: ''
+  title: Lion X402 Business Capability Map
   type: CapabilityMap
   url: capabilities/lionx402-com-capability-edges.yml
 - group: agent
@@ -133,7 +137,7 @@ overview: 'Lion X402 publishes 1 API contract indexed on the [APIs.io](https://a
 
 
   The Lion X402 catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 4
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -153,14 +157,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.25
+      contribution: -2.3
       facet: regulatory
       mean: 19.5
-      score: 4.5
+      score: 4.2
       weight: 0.15
     base: 22.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.9
+    uncapped: 19.85
   coverage:
     artifact_dirs: 16
     catalog_earned: 35.8
@@ -197,9 +201,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 4.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

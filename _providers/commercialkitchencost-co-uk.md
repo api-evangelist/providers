@@ -38,7 +38,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/commercialkitchencost-co-uk/capabilities/commercialkitchencost-co-uk-capability-edges.yml
-  title: ''
+  title: Commercial Kitchen Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/commercialkitchencost-co-uk-capability-edges.yml
 - group: agent
@@ -203,7 +203,7 @@ plans:
 - name: Commercial Kitchen Cost Plans Pricing
   plan_count: 2
   slug: commercialkitchencost-co-uk-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 2
   name: Commercial Kitchen Cost Rate Limits

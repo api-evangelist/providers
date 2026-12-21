@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -1372,7 +1376,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/matomo/capabilities/matomo-capability-edges.yml
-  title: ''
+  title: Matomo Business Capability Map
   type: CapabilityMap
   url: capabilities/matomo-capability-edges.yml
 - group: other
@@ -1672,7 +1676,7 @@ common:
   url: overlays/matomo-visit-frequency-overlay.yaml
 - group: docs
   href: https://artifacts.apis.io/matomo/openapi/
-  title: ''
+  title: Matomo generated OpenAPI documents
   type: OpenAPI
   url: openapi/
 - group: agent
@@ -1896,6 +1900,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/matomo
+- group: build
+  title: ''
+  type: Integrations
+  url: https://matomo.org/guide/tracking-data/integrations/
 - group: commercial
   href: https://artifacts.apis.io/matomo/terms/matomo-terms-of-service.yml
   title: ''
@@ -1917,7 +1925,7 @@ common:
   type: DataLicense
   url: data-license/matomo-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/matomo-org/matomo-agent-skills
 created: '2026-03-26'
@@ -1946,7 +1954,7 @@ overview: 'Matomo publishes 61 API contracts, indexed on the [APIs.io](https://a
   The Matomo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Matomo''s developer surface includes authentication, changelog, CLI, sandbox, documentation, API reference, getting-started guide, and 108 more developer resources.'
+  Matomo''s developer surface includes authentication, changelog, CLI, sandbox, documentation, API reference, getting-started guide, and 109 more developer resources.'
 plans:
 - name: Matomo Plans Pricing
   plan_count: 10
@@ -1954,7 +1962,7 @@ plans:
 - name: Matomo Price Estimates
   plan_count: 0
   slug: matomo-price-estimates
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: Matomo Rate Limits
@@ -1979,14 +1987,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: exemplar
-  composite: 73.0
+  composite: 73.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1996,7 +2004,7 @@ score:
       weight: 0.1
     base: 69.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.99
+    uncapped: 73.27
   coverage:
     artifact_dirs: 41
     catalog_earned: 71.5
@@ -2004,7 +2012,7 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
@@ -2017,7 +2025,7 @@ score:
     countries:
     - new-zealand
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.9
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2039,9 +2047,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

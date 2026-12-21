@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -215,7 +219,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lex-machina/capabilities/lex-machina-capability-edges.yml
-  title: ''
+  title: Lex Machina Business Capability Map
   type: CapabilityMap
   url: capabilities/lex-machina-capability-edges.yml
 - group: agent
@@ -316,19 +320,19 @@ common:
   type: TrustCenter
   url: https://www.lexisnexis.com/en-us/about-us/social-responsibility/data-privacy.page
 - group: build
-  title: ''
+  title: Python Sync API Client
   type: SDKs
   url: https://github.com/LexMachinaInc/python-lexmachina-sync-api-client
 - group: build
-  title: ''
+  title: Node.js API Client
   type: SDKs
   url: https://github.com/LexMachinaInc/node-lexmachina-api-client
 - group: other
-  title: ''
+  title: Lex Machina A2A Agent
   type: Agent
   url: https://github.com/LexMachinaInc/lexmachina-agent
 - group: build
-  title: ''
+  title: API Alerting Example
   type: CodeSample
   url: https://github.com/LexMachinaInc/api-alerting-example
 - group: commercial
@@ -397,7 +401,7 @@ overview: 'Lex Machina publishes 1 API contract, indexed on the [APIs.io](https:
 
 
   Lex Machina''s developer surface includes authentication, developer portal, documentation, engineering blog, YouTube channel, support, and 26 more developer resources.'
-random_paper: 3
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -413,14 +417,14 @@ rules:
   slug: lex-machina-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.25
+      contribution: 1.4
       facet: regulatory
       mean: 13.3
-      score: 21.6
+      score: 22.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -430,7 +434,7 @@ score:
       weight: 0.1
     base: 38.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.35
+    uncapped: 39.5
   coverage:
     artifact_dirs: 19
     catalog_earned: 41.5
@@ -438,7 +442,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 13.6
@@ -446,7 +450,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 75.0
     operational_transparency: 14.3
-  previous_composite: 39.5
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
@@ -460,9 +464,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 21.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -299,7 +303,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/microsoft-quantum/capabilities/microsoft-quantum-capability-edges.yml
-  title: ''
+  title: Microsoft Azure Quantum Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-quantum-capability-edges.yml
 - group: agent
@@ -333,252 +337,252 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-azure-quantum/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-quantum/arazzo/microsoft-quantum-cancel-running-job-workflow.yml
-  title: ''
+  title: Azure Quantum Cancel a Running Job
   type: Arazzo
   url: arazzo/microsoft-quantum-cancel-running-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-quantum/arazzo/microsoft-quantum-discover-available-target-workflow.yml
-  title: ''
+  title: Azure Quantum Discover an Available Target
   type: Arazzo
   url: arazzo/microsoft-quantum-discover-available-target-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-quantum/arazzo/microsoft-quantum-quota-capacity-check-workflow.yml
-  title: ''
+  title: Azure Quantum Quota Capacity Check
   type: Arazzo
   url: arazzo/microsoft-quantum-quota-capacity-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-quantum/arazzo/microsoft-quantum-session-lifecycle-workflow.yml
-  title: ''
+  title: Azure Quantum Session Lifecycle
   type: Arazzo
   url: arazzo/microsoft-quantum-session-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-quantum/arazzo/microsoft-quantum-submit-job-poll-results-workflow.yml
-  title: ''
+  title: Azure Quantum Submit Job and Retrieve Results
   type: Arazzo
   url: arazzo/microsoft-quantum-submit-job-poll-results-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-quantum/arazzo/microsoft-quantum-workspace-bootstrap-workflow.yml
-  title: ''
+  title: Azure Quantum Workspace Bootstrap
   type: Arazzo
   url: arazzo/microsoft-quantum-workspace-bootstrap-workflow.yml
 - group: start
-  title: ''
+  title: Microsoft Quantum
   type: Portal
   url: https://quantum.microsoft.com/
 - group: start
-  title: ''
+  title: Azure Quantum Product Page
   type: Portal
   url: https://azure.microsoft.com/en-us/products/quantum
 - group: docs
-  title: ''
+  title: Azure Quantum Documentation
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/
 - group: start
-  title: ''
+  title: What is Azure Quantum?
   type: GettingStarted
   url: https://learn.microsoft.com/en-us/azure/quantum/overview-azure-quantum
 - group: start
-  title: ''
+  title: Set up the Microsoft Quantum Development Kit
   type: GettingStarted
   url: https://learn.microsoft.com/en-us/azure/quantum/install-overview-qdk
 - group: start
-  title: ''
+  title: Create Your First Q# Program
   type: GettingStarted
   url: https://learn.microsoft.com/en-us/azure/quantum/qsharp-quickstart
 - group: docs
-  title: ''
+  title: Azure Quantum REST API Reference
   type: Documentation
   url: https://learn.microsoft.com/en-us/rest/api/azurequantum/
 - group: docs
-  title: ''
+  title: Quantum Computing Targets List
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/qc-target-list
 - group: other
-  title: ''
+  title: Provider Global Availability
   type: Regions
   url: https://learn.microsoft.com/en-us/azure/quantum/provider-global-availability
 - group: operate
-  title: ''
+  title: QDK and Azure Quantum Release Notes
   type: ChangeLog
   url: https://learn.microsoft.com/en-us/azure/quantum/release-notes
 - group: commercial
-  title: ''
+  title: Azure Quantum Pricing
   type: Pricing
   url: https://learn.microsoft.com/en-us/azure/quantum/pricing
 - group: docs
-  title: ''
+  title: Understanding Job Costs and Billing
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/azure-quantum-job-cost-billing
 - group: start
-  title: ''
+  title: Create an Azure Quantum Workspace
   type: GettingStarted
   url: https://learn.microsoft.com/en-us/azure/quantum/how-to-create-workspace
 - group: start
-  title: ''
+  title: Create Workspace in Azure Portal
   type: Signup
   url: https://ms.portal.azure.com/#create/Microsoft.AzureQuantum
 - group: start
-  title: ''
+  title: Azure Free Account
   type: Signup
   url: https://azure.microsoft.com/en-us/free/
 - group: start
-  title: ''
+  title: Free Azure Account for Students
   type: Signup
   url: https://azure.microsoft.com/en-us/free/students/
 - group: operate
-  title: ''
+  title: Azure Status
   type: StatusPage
   url: https://status.azure.com/
 - group: auth
-  title: ''
+  title: Microsoft Trust Center
   type: TrustCenter
   url: https://www.microsoft.com/en-us/trust-center
 - group: commercial
-  title: ''
+  title: Microsoft Terms of Use
   type: TermsOfService
   url: https://www.microsoft.com/en-us/legal/terms-of-use
 - group: commercial
-  title: ''
+  title: Microsoft Privacy Statement
   type: PrivacyPolicy
   url: https://privacy.microsoft.com/en-us/privacystatement
 - group: company
-  title: ''
+  title: Microsoft Azure Quantum Blog
   type: Blog
   url: https://cloudblogs.microsoft.com/quantum/
 - group: docs
-  title: ''
+  title: Microsoft Quantum Research
   type: Documentation
   url: https://www.microsoft.com/research/research-area/quantum-computing/
 - group: build
-  title: ''
+  title: Microsoft GitHub Organization
   type: GitHubOrganization
   url: https://github.com/microsoft
 - group: build
-  title: ''
+  title: Azure GitHub Organization
   type: GitHubOrganization
   url: https://github.com/Azure
 - group: docs
-  title: ''
+  title: Quantum Docs Source
   type: Documentation
   url: https://github.com/MicrosoftDocs/quantum-docs
 - group: build
-  title: ''
+  title: Microsoft QDK (Q# Compiler, Resource Estimator, Quantum Katas)
   type: GitHubRepository
   url: https://github.com/microsoft/qdk
 - group: build
-  title: ''
+  title: Q# Language Design Repository
   type: GitHubRepository
   url: https://github.com/microsoft/qsharp-language
 - group: build
-  title: ''
+  title: Q# Compiler (legacy)
   type: GitHubRepository
   url: https://github.com/microsoft/qsharp-compiler
 - group: build
-  title: ''
+  title: Q# Runtime (legacy)
   type: GitHubRepository
   url: https://github.com/microsoft/qsharp-runtime
 - group: build
-  title: ''
+  title: Q# Quantum Libraries
   type: GitHubRepository
   url: https://github.com/microsoft/QuantumLibraries
 - group: build
-  title: ''
+  title: Azure Quantum Python SDK
   type: SDKs
   url: https://github.com/microsoft/azure-quantum-python
 - group: build
-  title: ''
+  title: azure-quantum on PyPI
   type: SDKs
   url: https://pypi.org/project/azure-quantum/
 - group: build
-  title: ''
+  title: qsharp on PyPI
   type: SDKs
   url: https://pypi.org/project/qsharp/
 - group: build
-  title: ''
+  title: Microsoft Quantum Development Kit Samples
   type: CodeExamples
   url: https://github.com/microsoft/Quantum
 - group: learn
-  title: ''
+  title: Quantum Katas (Tutorials)
   type: Courses
   url: https://github.com/microsoft/QuantumKatas
 - group: learn
-  title: ''
+  title: Quantum Curriculum Samples
   type: Courses
   url: https://github.com/microsoft/quantum-curriculum-samples
 - group: build
-  title: ''
+  title: IQ# Jupyter Kernel
   type: Tools
   url: https://github.com/microsoft/iqsharp
 - group: build
-  title: ''
+  title: quantum-viz.js Circuit Renderer
   type: Tools
   url: https://github.com/microsoft/quantum-viz.js
 - group: build
-  title: ''
+  title: QDK Chemistry Toolkit
   type: Tools
   url: https://github.com/microsoft/qdk-chemistry
 - group: build
-  title: ''
+  title: Quantum Computing Libraries (Noncommercial)
   type: Tools
   url: https://github.com/microsoft/Quantum-NC
 - group: build
-  title: ''
+  title: Qubit Modeling Tools
   type: Tools
   url: https://github.com/microsoft/qmt
 - group: build
-  title: ''
+  title: Azure Quantum REST API Specs (Source)
   type: GitHubRepository
   url: https://github.com/Azure/azure-rest-api-specs/tree/main/specification/quantum
 - group: docs
-  title: ''
+  title: Azure CLI Quantum Extension
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/install-command-line-qdk
 - group: learn
-  title: ''
+  title: Get Started with Azure Quantum (Learn Path)
   type: Training
   url: https://learn.microsoft.com/en-us/training/paths/quantum-computing-fundamentals/
 - group: docs
-  title: ''
+  title: Hybrid Quantum Computing
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/hybrid-computing-overview
 - group: docs
-  title: ''
+  title: Resource Estimator
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/intro-to-resource-estimation
 - group: start
-  title: ''
+  title: Run Your First Resource Estimate
   type: GettingStarted
   url: https://learn.microsoft.com/en-us/azure/quantum/quickstart-microsoft-resources-estimator
 - group: docs
-  title: ''
+  title: Q# Language Overview
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview
 - group: docs
-  title: ''
+  title: Q# Standard Library Reference
   type: Documentation
   url: https://learn.microsoft.com/en-us/qsharp/api/
 - group: docs
-  title: ''
+  title: IonQ Provider
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/provider-ionq
 - group: docs
-  title: ''
+  title: Quantinuum Provider
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/provider-quantinuum
 - group: docs
-  title: ''
+  title: Pasqal Provider
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/provider-pasqal
 - group: docs
-  title: ''
+  title: Rigetti Provider
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/provider-rigetti
 - group: docs
-  title: ''
+  title: Copilot in Microsoft Quantum
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/quantum/get-started-azure-quantum
 - group: operate
-  title: ''
+  title: Q&A Forum
   type: Forums
   url: https://learn.microsoft.com/en-us/answers/tags/3/azure-quantum
 - group: commercial
@@ -689,7 +693,7 @@ plans:
 - name: Microsoft Azure Quantum Price Estimates
   plan_count: 0
   slug: microsoft-quantum-price-estimates
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 8
   name: Microsoft Azure Quantum Rate Limits
@@ -725,14 +729,14 @@ scopes:
   summary_line: 2 scopes · implicit/clientCredentials
 score:
   band: exemplar
-  composite: 71.2
+  composite: 71.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -742,7 +746,7 @@ score:
       weight: 0.1
     base: 64.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.17
+    uncapped: 71.29
   coverage:
     artifact_dirs: 42
     catalog_earned: 69.8
@@ -750,7 +754,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
@@ -758,7 +762,7 @@ score:
     developer_ergonomics: 66.3
     discoverability: 76.8
     operational_transparency: 50.0
-  previous_composite: 71.5
+  previous_composite: 71.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -773,9 +777,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

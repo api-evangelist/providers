@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.1
-  scored_at: '2026-12-12'
+  score: 45.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -119,7 +123,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/amber-electric/capabilities/amber-electric-capability-edges.yml
-  title: ''
+  title: Amber Electric Business Capability Map
   type: CapabilityMap
   url: capabilities/amber-electric-capability-edges.yml
 - group: commercial
@@ -174,7 +178,7 @@ common:
   type: IssueTracker
   url: https://github.com/amberelectric/public-api/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/amberelectric/public-api/blob/main/LICENSE
 - group: agent
@@ -259,17 +263,17 @@ common:
   url: scopes/amber-electric-scopes.yml
 - group: agent
   href: https://artifacts.apis.io/amber-electric/skills/amber-electric-grid-renewables.md
-  title: ''
+  title: Read live grid renewables for an Australian state
   type: AgentSkill
   url: skills/amber-electric-grid-renewables.md
 - group: agent
   href: https://artifacts.apis.io/amber-electric/skills/amber-electric-site-prices.md
-  title: ''
+  title: Read current and forecast electricity prices for an Amber site
   type: AgentSkill
   url: skills/amber-electric-site-prices.md
 - group: agent
   href: https://artifacts.apis.io/amber-electric/skills/amber-electric-usage-history.md
-  title: ''
+  title: Pull interval usage and cost history for an Amber site
   type: AgentSkill
   url: skills/amber-electric-usage-history.md
 - group: company
@@ -325,7 +329,7 @@ common:
   type: Login
   url: https://app.amber.com.au/sign-in
 - group: operate
-  title: ''
+  title: SmartShift Status
   type: StatusPage
   url: https://www.amber.com.au/status
 - group: company
@@ -438,23 +442,23 @@ scopes:
   summary_line: 16 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 59.4
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.05
+      contribution: 1.7
       facet: regulatory
       mean: 13.2
-      score: 40.2
+      score: 24.5
       weight: 0.15
     - against: base
-      contribution: -6.15
+      contribution: -6.19
       facet: open_source
       score: 0.0
       weight: 0.1
-    base: 61.5
+    base: 61.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.4
+    uncapped: 57.38
   coverage:
     artifact_dirs: 44
     catalog_earned: 81.8
@@ -462,11 +466,11 @@ score:
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: -2.0
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 73.2
+    contract_quality: 74.7
     developer_ergonomics: 64.5
     discoverability: 66.1
     operational_transparency: 38.1
@@ -480,7 +484,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 66.7
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -496,10 +500,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 24.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

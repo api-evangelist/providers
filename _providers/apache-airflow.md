@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 0
@@ -57,11 +61,6 @@ agentic_access:
   summary_line: 204 operations · 88 acting
 api_count: 2
 apis:
-- baseURL: http://localhost:8080/api/experimental
-  baseurl_source: declared
-  description: The experimental API that preceded the stable REST API. This is deprecated and should not be used for new implementations.
-  name: Apache Airflow Experimental API (Deprecated)
-  slug: apache-airflow-experimental-api
 - baseURL: http://localhost:8080/api/v1
   baseurl_source: declared
   description: The Dataset API from Apache Airflow — 4 operation(s) for dataset.
@@ -164,8 +163,8 @@ apis:
   slug: apache-airflow-asset-state-store-api
 - baseURL: http://localhost:8080/api/experimental
   baseurl_source: declared
-  description: The experimental API from Apache Airflow — 1 operation(s) for experimental.
-  name: Apache Airflow Experimental API
+  description: The experimental API that preceded the stable REST API. This is deprecated and should not be used for new implementations.
+  name: Apache Airflow Experimental API (Deprecated)
   slug: apache-airflow-experimental-api
 - baseURL: http://localhost:8080/api/experimental
   baseurl_source: declared
@@ -277,7 +276,7 @@ arazzos:
 - description: Look up an Airflow variable and update it if it exists, otherwise create it, then read the result back.
   name: Apache Airflow Upsert a Variable
   slug: apache-airflow-upsert-variable-workflow
-artifact_total: 418
+artifact_total: 417
 collections:
 - collection_type: postman
   name: Airflow API (Stable) Config API
@@ -441,7 +440,7 @@ common:
   url: https://docs.docker.com/
 - group: other
   href: https://artifacts.apis.io/apache-airflow/capabilities/apache-airflow-capability-edges.yml
-  title: ''
+  title: Apache Airflow Business Capability Map
   type: CapabilityMap
   url: capabilities/apache-airflow-capability-edges.yml
 - group: commercial
@@ -489,7 +488,7 @@ common:
   type: ContributionGuide
   url: https://github.com/apache/airflow/blob/main/CONTRIBUTING.rst
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/airflow/blob/main/LICENSE
 - group: build
@@ -622,67 +621,67 @@ common:
   url: vocabulary/apache-airflow-vocabulary.yaml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-trigger-dag-run-workflow.yml
-  title: ''
+  title: Apache Airflow Trigger a DAG Run and Wait for Completion
   type: Arazzo
   url: arazzo/apache-airflow-trigger-dag-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-collect-dag-run-results-workflow.yml
-  title: ''
+  title: Apache Airflow Collect DAG Run Results from XCom
   type: Arazzo
   url: arazzo/apache-airflow-collect-dag-run-results-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-diagnose-failed-dag-run-workflow.yml
-  title: ''
+  title: Apache Airflow Diagnose a Failed DAG Run
   type: Arazzo
   url: arazzo/apache-airflow-diagnose-failed-dag-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-retry-failed-tasks-workflow.yml
-  title: ''
+  title: Apache Airflow Retry Failed Tasks in a DAG Run
   type: Arazzo
   url: arazzo/apache-airflow-retry-failed-tasks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-force-task-instance-state-workflow.yml
-  title: ''
+  title: Apache Airflow Force a Task Instance State
   type: Arazzo
   url: arazzo/apache-airflow-force-task-instance-state-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-upsert-variable-workflow.yml
-  title: ''
+  title: Apache Airflow Upsert a Variable
   type: Arazzo
   url: arazzo/apache-airflow-upsert-variable-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-register-connection-workflow.yml
-  title: ''
+  title: Apache Airflow Register a Connection After Testing It
   type: Arazzo
   url: arazzo/apache-airflow-register-connection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-upsert-pool-workflow.yml
-  title: ''
+  title: Apache Airflow Upsert a Slot Pool
   type: Arazzo
   url: arazzo/apache-airflow-upsert-pool-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-onboard-dag-workflow.yml
-  title: ''
+  title: Apache Airflow Onboard a DAG
   type: Arazzo
   url: arazzo/apache-airflow-onboard-dag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-deployment-preflight-workflow.yml
-  title: ''
+  title: Apache Airflow Deployment Preflight Check
   type: Arazzo
   url: arazzo/apache-airflow-deployment-preflight-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-audit-dag-runs-workflow.yml
-  title: ''
+  title: Apache Airflow Audit DAG Runs Across the Fleet
   type: Arazzo
   url: arazzo/apache-airflow-audit-dag-runs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-dataset-lineage-workflow.yml
-  title: ''
+  title: Apache Airflow Trace Dataset-Driven Lineage
   type: Arazzo
   url: arazzo/apache-airflow-dataset-lineage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apache-airflow/arazzo/apache-airflow-provision-user-workflow.yml
-  title: ''
+  title: Apache Airflow Provision a User with a Role
   type: Arazzo
   url: arazzo/apache-airflow-provision-user-workflow.yml
 - group: commercial
@@ -1656,7 +1655,7 @@ modified: '2026-06-20'
 name: Apache Airflow
 nav: Providers
 network: true
-overview: 'Apache Airflow publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Experimental API (Deprecated), Dataset API, Monitoring API, and 33 more. Tagged areas include Apache, DAG, Data Pipeline, ETL, and Open Source.
+overview: 'Apache Airflow publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Dataset API, Monitoring API, Permission API, and 32 more. Tagged areas include Apache, DAG, Data Pipeline, ETL, and Open Source.
 
 
   The Apache Airflow catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -1715,14 +1714,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.0
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 3.54
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 38.7
       weight: 0.15
     - against: base
       contribution: 1.28
@@ -1737,7 +1736,7 @@ score:
       weight: 0.1
     base: 52.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.99
+    uncapped: 56.35
   coverage:
     artifact_dirs: 45
     catalog_earned: 67.0
@@ -1745,7 +1744,7 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.7
+  delta: 0.4
   facets:
     access_clarity: 21.3
     contract_governance: 31.8
@@ -1756,7 +1755,7 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 48.3
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1771,10 +1770,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 38.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -29,32 +29,32 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
-- baseURL: https://api.exploretock.com
-  baseurl_source: spec
-  description: 'Reservation data model and delivery surface published at api.exploretock.com. Reservation records (bookings, ticketed experiences, takeout/delivery orders, parties, pricing, payments, refunds, notes, '
+- description: 'Reservation data model and delivery surface published at api.exploretock.com. Reservation records (bookings, ticketed experiences, takeout/delivery orders, parties, pricing, payments, refunds, notes, '
   name: Tock Reservation API
   slug: reservation-api
-- baseURL: https://api.exploretock.com
-  baseurl_source: spec
-  description: Guest (CRM) data model and ingest surface published at api.exploretock.com. Guest profiles capture contact details, dietary restrictions and preferences, tags, per-business and group-level notes and s
+- description: Guest (CRM) data model and ingest surface published at api.exploretock.com. Guest profiles capture contact details, dietary restrictions and preferences, tags, per-business and group-level notes and s
   name: Tock Guest API
   slug: guest-api
 - description: Twice-daily export of all historical reservation and guest data for the locations in a Tock business group. Payloads follow the published Reservation data model (party, purchased experiences, options,
@@ -82,6 +82,36 @@ collections:
   name: Tock Reservation Model
   slug: open-tock-reservation
 common:
+- group: design
+  href: https://artifacts.apis.io/tock/rules/tock-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tock-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tock/data-model/tock-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tock-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tock/conformance/tock-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tock-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tock/hosts/tock-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tock-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tock/integrations/tock-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tock-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tock/vendors/tock-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tock-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/tock/security/tock-domain-security.yml
   title: ''
@@ -666,12 +696,12 @@ overview: 'Tock publishes 2 API contracts, indexed on the [APIs.io](https://apis
   The Tock catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Tock''s developer surface includes authentication, documentation, signup flow, support, engineering blog, and 20 more developer resources.'
+  Tock''s developer surface includes authentication, documentation, signup flow, support, engineering blog, and 26 more developer resources.'
 plans:
 - name: Tock Plans Pricing
   plan_count: 2
   slug: tock-plans-pricing
-random_paper: 13
+random_paper: 33
 rate_limits:
 - limit_count: 3
   name: Tock Rate Limits
@@ -690,43 +720,50 @@ rules:
   slug: tock-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 40.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
-    base: 42.07
+    base: 39.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.59
+    uncapped: 40.59
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 61.2
     catalog_earned_first_party: 0.0
     catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -2.0
   facets:
     access_clarity: 46.8
-    contract_governance: 23.5
-    contract_quality: 62.6
+    contract_governance: 28.0
+    contract_quality: 50.4
     developer_ergonomics: 34.9
     discoverability: 57.1
     operational_transparency: 11.9
-  previous_composite: 42.3
-  provenance: null
+  previous_composite: 42.6
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -741,7 +778,7 @@ security:
 - kind: domain-security
   name: Tock Domain Security
   slug: tock-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: tock
 solutions:
 - description: Reservations, ticketing, takeout, delivery, and guest CRM for independent and group restaurants.

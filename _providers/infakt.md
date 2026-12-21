@@ -19,7 +19,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-12-12'
+  score: 21.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: inFakt's REST API (v3) for automating invoicing and accounting. Resources are addressed with a .json extension under /api/v3/ and authenticated with a per-account API key sent in the X-inFakt-ApiKey h
@@ -57,12 +61,27 @@ apis:
 - description: inFakt API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-10); not the provider's own document.
   name: inFakt API
   slug: infakt-api
-artifact_total: 9
+artifact_total: 14
 asyncapis:
 - description: ''
   name: Infakt Webhooks
   slug: infakt-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/infakt/capabilities/infakt-capability-edges.yml
+  title: inFakt Business Capability Map
+  type: CapabilityMap
+  url: capabilities/infakt-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/infakt/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/infakt/changelog/infakt-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/infakt-changelog.yml
 - group: commercial
   href: https://artifacts.apis.io/infakt/plans/infakt-plans-pricing.yml
   title: ''
@@ -282,12 +301,12 @@ overview: 'inFakt is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The inFakt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  inFakt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  inFakt''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 37 more developer resources.'
 plans:
 - name: inFakt Plans Pricing
   plan_count: 4
   slug: infakt-plans-pricing
-random_paper: 21
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -303,31 +322,31 @@ rules:
   slug: infakt-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 51.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.88
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 34.3
       weight: 0.15
-    base: 47.86
+    base: 48.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.16
+    uncapped: 51.08
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 32
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.9
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 18.6
-    developer_ergonomics: 69.8
+    developer_ergonomics: 71.5
     discoverability: 64.3
     operational_transparency: 57.1
   jurisdiction:
@@ -338,7 +357,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 46.3
+  previous_composite: 50.2
   provenance:
     conformance: derived
     contracts:
@@ -347,6 +366,7 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -356,9 +376,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -378,6 +398,18 @@ security:
   name: inFakt Vulnerability Disclosure
   slug: infakt-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: infakt-bank-accounts-create-and-manage
+  slug: infakt-bank-accounts-create-and-manage
+- name: infakt-create-and-email-invoice
+  slug: infakt-create-and-email-invoice
+- name: infakt-create-and-fetch-client
+  slug: infakt-create-and-fetch-client
+- name: infakt-create-and-fetch-product
+  slug: infakt-create-and-fetch-product
+- name: infakt-create-and-pay-invoice-async
+  slug: infakt-create-and-pay-invoice-async
 slug: infakt
 tags:
 - Company

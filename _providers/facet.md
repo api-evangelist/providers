@@ -5,8 +5,7 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source:
-  - '{''url'': ''http://www.facet.ai'', ''status'': 301, ''note'': ''declared website redirects to https://www.vsco.co/features/canvas — a different registrable domain (facet.ai -> vsco.co), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
+  source: []
   trial: false
   try_now: false
 agent_readiness:
@@ -27,22 +26,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
@@ -63,7 +66,7 @@ name: Facet
 nav: Providers
 network: true
 overview: Facet is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Photography, Design, and Artificial Intelligence.
-random_paper: 11
+random_paper: 35
 score:
   band: minimal
   composite: 2.6
@@ -107,8 +110,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

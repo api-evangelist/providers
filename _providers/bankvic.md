@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-12-12'
+  score: 31.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -126,7 +130,7 @@ common:
   url: https://www.bankvic.com.au/our-story/news/
 - group: other
   href: https://artifacts.apis.io/bankvic/capabilities/bankvic-capability-edges.yml
-  title: ''
+  title: BankVic Business Capability Map
   type: CapabilityMap
   url: capabilities/bankvic-capability-edges.yml
 - group: agent
@@ -170,12 +174,12 @@ common:
   url: scopes/bankvic-scopes.yml
 - group: design
   href: https://artifacts.apis.io/bankvic/arazzo/bankvic-product-discovery.yml
-  title: ''
+  title: BankVic product discovery
   type: Arazzo
   url: arazzo/bankvic-product-discovery.yml
 - group: design
   href: https://artifacts.apis.io/bankvic/arazzo/bankvic-account-data-overview.yml
-  title: ''
+  title: BankVic consented account data overview
   type: Arazzo
   url: arazzo/bankvic-account-data-overview.yml
 - group: design
@@ -267,7 +271,7 @@ overview: 'BankVic publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   BankVic''s developer surface includes engineering blog, authentication, documentation, getting-started guide, API reference, support, signup flow, and 22 more developer resources.'
-random_paper: 6
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -288,18 +292,18 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: developing
-  composite: 43.2
+  composite: 43.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.91
+      contribution: 2.06
       facet: regulatory
       mean: 20.4
-      score: 33.1
+      score: 34.1
       weight: 0.15
-    base: 41.29
+    base: 41.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.2
+    uncapped: 43.55
   coverage:
     artifact_dirs: 29
     catalog_earned: 41.5
@@ -307,11 +311,11 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.3
   facets:
     access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 48.7
+    contract_quality: 49.5
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 7.1
@@ -322,7 +326,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 45.3
+  previous_composite: 43.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -337,14 +341,14 @@ score:
     applies: true
     jurisdictions:
     - jurisdiction: AU
-      standard: cdr-consumer-data-standards
+      standard: consumer-data-standards
     jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

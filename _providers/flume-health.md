@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: A remote Model Context Protocol endpoint served by the Flume Console at /api/v1/context/mcp. It is protected by OAuth 2.0 and advertises RFC 9728 protected-resource metadata, returning a 401 with a WW
@@ -182,7 +186,7 @@ artifact_total: 39
 common:
 - group: other
   href: https://artifacts.apis.io/flume-health/capabilities/flume-health-capability-edges.yml
-  title: ''
+  title: Flume Health Business Capability Map
   type: CapabilityMap
   url: capabilities/flume-health-capability-edges.yml
 - group: auth
@@ -381,7 +385,7 @@ plans:
 - name: Flume Health Plans Pricing
   plan_count: 0
   slug: flume-health-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Flume Health Rate Limits
@@ -406,14 +410,14 @@ scopes:
   summary_line: 14 scopes · implicit
 score:
   band: developing
-  composite: 51.6
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.57
+      contribution: 2.4
       facet: regulatory
       mean: 12.1
-      score: 35.9
+      score: 28.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -421,25 +425,25 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 47.63
+    base: 47.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.61
+    uncapped: 50.49
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: -1.1
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 55.5
+    contract_quality: 55.7
     developer_ergonomics: 43.6
     discoverability: 68.3
     operational_transparency: 19.0
-  previous_composite: 51.2
+  previous_composite: 51.6
   provenance:
     conformance: first-party
     contracts:
@@ -454,9 +458,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 35.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

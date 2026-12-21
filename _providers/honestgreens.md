@@ -10,13 +10,13 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -27,39 +27,52 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-12'
+  score: 6.3
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/honestgreens/well-known/honestgreens-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/honestgreens-well-known.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.honestgreens.com/hc/en-gb
 - group: other
   href: https://artifacts.apis.io/honestgreens/hosts/honestgreens-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/honestgreens-hosts.yml
 - group: other
   href: https://artifacts.apis.io/honestgreens/vendors/honestgreens-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/honestgreens-vendors.yml
 - group: commercial
   title: ''
   type: TermsOfService
-  url: https://www.honestgreens.com/en/legal-notice
+  url: https://www.honestgreens.comlegal-notice
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -94,41 +107,41 @@ description: Honestgreens is a restaurant and catering brand based in Spain, ope
 image: https://www.honestgreens.com/img/thumbnailSeo.jpg
 layout: provider
 modified: '2026-12-03'
-name: Honestgreens
+name: Honest Greens
 nav: Providers
 network: true
-overview: 'Honestgreens is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Restaurant, Catering, Real Food, and Spain.
+overview: 'Honest Greens is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Restaurant, Catering, Real Food, and Spain.
 
 
-  Honestgreens'' developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 13
+  Honest Greens'' developer surface includes support, engineering blog, and 8 more developer resources.'
+random_paper: 21
 score:
   band: minimal
-  composite: 8.2
+  composite: 10.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 15.2
       weight: 0.15
-    base: 9.3
+    base: 10.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.21
+    uncapped: 10.26
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.3
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 4.8
   jurisdiction:
@@ -141,15 +154,15 @@ score:
     - france-iberia
   previous_composite: 8.2
   provenance:
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -158,7 +171,7 @@ score:
 screenshot: https://apis.io/screenshots/honestgreens/honestgreens-2026-12-08T214940.png
 security:
 - kind: domain-security
-  name: Honestgreens Domain Security
+  name: Honest Greens Domain Security
   slug: honestgreens-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: honestgreens

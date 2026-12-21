@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Spark Ads API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-25); not the provider''s own document.'
@@ -52,7 +56,7 @@ artifact_total: 8
 common:
 - group: other
   href: https://artifacts.apis.io/sparkads-dev/capabilities/sparkads-dev-capability-edges.yml
-  title: ''
+  title: Spark Ads Business Capability Map
   type: CapabilityMap
   url: capabilities/sparkads-dev-capability-edges.yml
 - group: design
@@ -186,7 +190,7 @@ overview: 'Spark Ads is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Spark Ads'' developer surface includes documentation, API reference, and 19 more developer resources.'
-random_paper: 17
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -202,18 +206,18 @@ rules:
   slug: sparkads-dev-rules
 score:
   band: thin
-  composite: 26.6
+  composite: 26.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.42
+      contribution: 0.4
       facet: regulatory
       mean: 19.5
-      score: 22.3
+      score: 22.2
       weight: 0.15
     base: 26.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.56
+    uncapped: 26.54
   coverage:
     artifact_dirs: 18
     catalog_earned: 49.8
@@ -235,7 +239,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.7
+  previous_composite: 26.6
   provenance:
     conformance: first-party
     contracts:
@@ -254,9 +258,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

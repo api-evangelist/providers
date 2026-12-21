@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 60.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -60,66 +64,245 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Monaco — 3 operation(s) for accounts.
   name: Monaco Accounts API
+  phrasing_intents:
+  - id: list_accounts
+    intent: List company accounts
+    question: Which company accounts match a domain or LinkedIn URL?
+  - id: upsert_account
+    intent: Create or update a company account
+    question: How do I create an account for a company domain?
+  - id: update_account
+    intent: Update an existing company account
+    question: How do I change the status or owner of an existing account?
+  - id: get_account
+    intent: Get a company account
+    question: What firmographic data and scoring does an account have?
+  - id: delete_account
+    intent: Delete a company account
+    question: Can I delete an account by its ID?
+  phrasing_ops: 5
   slug: monaco-accounts-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Audiences API from Monaco — 6 operation(s) for building and maintaining named sets of contacts, seeded from an explicit id list or from a filter query over the contact field schemas.
   name: Monaco Audiences API
+  phrasing_intents:
+  - id: list_audiences
+    intent: List audiences
+    question: Which audiences have I created?
+  - id: get_audience
+    intent: Get an audience
+    question: What are the details of one audience?
+  - id: list_audience_contacts
+    intent: List contacts in an audience
+    question: Who are the contacts in a given audience?
+  - id: add_contacts_to_audience
+    intent: Add contacts to an audience
+    question: How do I add contacts to an audience so they get every campaign that uses it?
+  - id: create_audience
+    intent: Create an audience
+    question: How do I create an audience from a filter on my contacts?
+  - id: remove_contacts_from_audience
+    intent: Remove contacts from an audience
+    question: How do I take contacts out of an audience?
+  phrasing_ops: 6
   slug: monaco-audiences-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Auth API from Monaco — 1 operation(s) for auth.
   name: Monaco Auth API
+  phrasing_intents:
+  - id: get_me
+    intent: Get the user behind the bearer token
+    question: Which user and organization does my bearer token resolve to?
+  phrasing_ops: 1
   slug: monaco-auth-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Campaigns API from Monaco — 7 operation(s) for creating campaigns that enroll the contacts of one or more audiences onto a sequence template, and for attaching, detaching, and enrolling into them.
   name: Monaco Campaigns API
+  phrasing_intents:
+  - id: list_campaigns
+    intent: List email campaigns
+    question: Which email campaigns exist in my organization?
+  - id: get_campaign
+    intent: Get an email campaign
+    question: What audiences are attached to a campaign?
+  - id: update_campaign
+    intent: Update an email campaign
+    question: Can I change a campaign's end date or status?
+  - id: create_campaign
+    intent: Create an email campaign
+    question: How do I start a new email campaign?
+  - id: enroll_contacts_in_campaign
+    intent: Enroll contacts into a campaign
+    question: Can I add contacts to a campaign by creating a new audience?
+  - id: add_audiences_to_campaign
+    intent: Attach audiences to a campaign
+    question: Can I add more audiences to an existing campaign?
+  - id: remove_audiences_from_campaign
+    intent: Detach audiences from a campaign
+    question: What happens to contacts already receiving a campaign's sends when I detach an audience?
+  phrasing_ops: 7
   slug: monaco-campaigns-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Contacts API from Monaco — 3 operation(s) for contacts.
   name: Monaco Contacts API
+  phrasing_intents:
+  - id: list_contacts
+    intent: List contacts
+    question: How do I page through all the contacts in Monaco?
+  - id: upsert_contact
+    intent: Upsert a contact (PUT)
+    question: How do I create a contact or update it if it already exists?
+  - id: create_contact
+    intent: Create a contact (POST)
+    question: How do I create a new contact and have it enriched automatically?
+  - id: update_contact
+    intent: Update an existing contact
+    question: How do I change a contact's email or notes?
+  - id: get_contact
+    intent: Get a contact
+    question: How do I look up one contact by its ID?
+  - id: delete_contact
+    intent: Delete a contact
+    question: How do I delete a contact by its ID?
+  phrasing_ops: 6
   slug: monaco-contacts-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Meetings API from Monaco — 2 operation(s) for meetings.
   name: Monaco Meetings API
+  phrasing_intents:
+  - id: list_meetings
+    intent: List meetings
+    question: Which meetings have been held in Monaco?
+  - id: get_meeting
+    intent: Get a meeting
+    question: What did a specific meeting cover?
+  phrasing_ops: 2
   slug: monaco-meetings-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Opportunities API from Monaco — 3 operation(s) for opportunities.
   name: Monaco Opportunities API
+  phrasing_intents:
+  - id: list_opportunities
+    intent: List opportunities
+    question: Which sales opportunities are in my pipeline?
+  - id: get_opportunity
+    intent: Get an opportunity
+    question: What is the AI summary and risks for an opportunity?
+  - id: update_opportunity
+    intent: Update an opportunity
+    question: How do I move an opportunity to a new stage?
+  - id: delete_opportunity
+    intent: Delete an opportunity
+    question: How do I remove an opportunity from my pipeline?
+  - id: create_opportunity
+    intent: Create an opportunity
+    question: How do I add a new opportunity for an account?
+  phrasing_ops: 5
   slug: monaco-opportunities-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Schemas API from Monaco — 1 operation(s) for schemas.
   name: Monaco Schemas API
+  phrasing_intents:
+  - id: get_field_schemas_for_entity
+    intent: List filterable and sortable fields for an entity
+    question: Which fields on contacts can I filter or sort on?
+  phrasing_ops: 1
   slug: monaco-schemas-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Sequence Templates API from Monaco — 2 operation(s) for sequence templates.
   name: Monaco Sequence Templates API
+  phrasing_intents:
+  - id: list_sequence_templates
+    intent: List sequence templates
+    question: Which email sequences are available to my organization?
+  - id: create_sequence_template
+    intent: Create a sequence template
+    question: How do I create a new email sequence template?
+  - id: get_sequence_template
+    intent: Get a sequence template
+    question: What steps and transitions make up a sequence template?
+  - id: update_sequence_template
+    intent: Update a sequence template
+    question: Can I change the steps and transitions of an existing sequence template?
+  phrasing_ops: 4
   slug: monaco-sequence-templates-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Sequences API from Monaco — 2 operation(s) for sequences.
   name: Monaco Sequences API
+  phrasing_intents:
+  - id: list_sequences
+    intent: List sequences
+    question: Which sequences have I created?
+  - id: get_sequence
+    intent: Get a sequence and its tasks
+    question: What tasks make up a sequence?
+  - id: update_sequence
+    intent: Advance a sequence's state
+    question: How do I move a sequence forward?
+  - id: update_sequence_step
+    intent: Edit a sequence step's copy
+    question: Can I edit the message of a single step in a sequence?
+  phrasing_ops: 4
   slug: monaco-sequences-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Tags API from Monaco — 2 operation(s) for tags.
   name: Monaco Tags API
+  phrasing_intents:
+  - id: list_tags
+    intent: List tags for an object type
+    question: What tags are defined for a given object type?
+  - id: create_tag
+    intent: Create a tag
+    question: How do I add a new tag to an object type?
+  - id: get_tag
+    intent: Get a tag
+    question: How do I look up one tag by its ID?
+  - id: update_tag
+    intent: Update a tag's name or color
+    question: Can I rename an existing tag?
+  - id: delete_tag
+    intent: Delete a tag
+    question: How do I remove a tag so it no longer applies to any entity?
+  phrasing_ops: 5
   slug: monaco-tags-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Tasks API from Monaco — 3 operation(s) for tasks.
   name: Monaco Tasks API
+  phrasing_intents:
+  - id: list_tasks
+    intent: List tasks
+    question: Which tasks are assigned to me?
+  - id: get_task
+    intent: Get a task
+    question: What is the status of a specific task?
+  - id: update_task
+    intent: Update a task
+    question: How do I mark a task done?
+  - id: create_task
+    intent: Create a task
+    question: How do I create a follow-up task on an account?
+  phrasing_ops: 4
   slug: monaco-tasks-api
 - baseURL: https://api.monaco.com
   baseurl_source: declared
   description: The Users API from Monaco — 1 operation(s) for users.
   name: Monaco Users API
+  phrasing_intents:
+  - id: list_users
+    intent: List users in my organization
+    question: Who are the users in my Monaco organization?
+  phrasing_ops: 1
   slug: monaco-users-api
 artifact_total: 41
 collections:
@@ -174,7 +357,7 @@ common:
   url: https://www.monaco.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/monaco/capabilities/monaco-capability-edges.yml
-  title: ''
+  title: Monaco Business Capability Map
   type: CapabilityMap
   url: capabilities/monaco-capability-edges.yml
 - group: other
@@ -365,7 +548,7 @@ plans:
 - name: Monaco Plans Pricing
   plan_count: 1
   slug: monaco-plans-pricing
-random_paper: 21
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: Monaco Rate Limits
@@ -390,14 +573,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.7
+  composite: 57.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.15
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 42.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -405,9 +588,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 52.23
+    base: 52.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.75
+    uncapped: 57.95
   coverage:
     artifact_dirs: 41
     catalog_earned: 52.5
@@ -415,15 +598,15 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 57.4
+    contract_quality: 57.6
     developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 21.4
-  previous_composite: 58.0
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -439,9 +622,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

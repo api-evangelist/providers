@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-12-12'
+  score: 23.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -240,13 +244,17 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://simplelocalize.io/privacy-policy/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://simplelocalize.io/integrations/
 - group: other
   href: https://artifacts.apis.io/simplelocalize/privacy/simplelocalize-privacy-policy.yml
   title: ''
   type: DataProcessing
   url: privacy/simplelocalize-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/simplelocalize/simplelocalize-agent-plugin
 created: '2025-02-08'
@@ -297,12 +305,12 @@ overview: 'SimpleLocalize publishes 1 API contract, indexed on the [APIs.io](htt
   The SimpleLocalize catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SimpleLocalize''s developer surface includes authentication, documentation, pricing, engineering blog, CLI, and 18 more developer resources.'
+  SimpleLocalize''s developer surface includes authentication, documentation, pricing, engineering blog, CLI, and 19 more developer resources.'
 plans:
 - name: SimpleLocalize Plans Pricing
   plan_count: 5
   slug: simplelocalize-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: SimpleLocalize Rate Limits
@@ -332,14 +340,14 @@ rules:
   slug: simplelocalize-rules
 score:
   band: developing
-  composite: 51.9
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.82
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 27.2
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -349,15 +357,15 @@ score:
       weight: 0.1
     base: 47.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.89
+    uncapped: 51.99
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 61.3
     catalog_earned_first_party: 12.0
     catalog_gap: 53.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 9.8
@@ -365,7 +373,7 @@ score:
     developer_ergonomics: 47.0
     discoverability: 64.3
     operational_transparency: 21.4
-  previous_composite: 50.3
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     contracts:
@@ -378,9 +386,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

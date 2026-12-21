@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-12-12'
+  score: 54.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server at https://api.forcedream.ai/v1/mcp (Streamable HTTP, protocol version 2025-06-18, serverInfo forcedream 0.12.1) with a local stdio twin published to npm as @force
@@ -99,7 +103,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/forcedream-ai/capabilities/forcedream-ai-capability-edges.yml
-  title: ''
+  title: ForceDream Business Capability Map
   type: CapabilityMap
   url: capabilities/forcedream-ai-capability-edges.yml
 - group: other
@@ -211,7 +215,7 @@ common:
   type: LLMsTxt
   url: llms/forcedream-ai-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://forcedream.ai/llms.txt
 - group: agent
@@ -410,7 +414,7 @@ plans:
 - name: ForceDream Price Estimates
   plan_count: 0
   slug: forcedream-ai-price-estimates
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 9
   name: ForceDream Rate Limits
@@ -435,14 +439,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 75.9
+  composite: 75.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.39
+      contribution: 5.12
       facet: regulatory
       mean: 19.5
-      score: 55.4
+      score: 53.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -452,7 +456,7 @@ score:
       weight: 0.1
     base: 71.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.94
+    uncapped: 75.67
   coverage:
     artifact_dirs: 43
     catalog_earned: 65.5
@@ -460,7 +464,7 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: -0.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -482,7 +486,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 74.9
+  previous_composite: 75.9
   provenance:
     conformance: first-party
     contracts:
@@ -494,12 +498,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: UK
+      standard: uk-gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 55.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 53.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -513,7 +521,7 @@ security:
 - kind: domain-security
   name: ForceDream Domain Security
   slug: forcedream-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: ForceDream Vulnerability Disclosure
   slug: forcedream-ai-vulnerability-disclosure

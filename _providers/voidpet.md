@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 39.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://voidpet.com
@@ -161,11 +165,11 @@ common:
   type: DataLicense
   url: data-license/voidpet-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.voidpet.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://voidpet.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -187,7 +191,7 @@ overview: 'Voidpet publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Voidpet''s developer surface includes authentication, documentation, API reference, engineering blog, and 17 more developer resources.'
-random_paper: 7
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 71
@@ -203,18 +207,18 @@ rules:
   slug: voidpet-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 41.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.41
+      contribution: 0.72
       facet: regulatory
       mean: 12.1
-      score: 14.8
+      score: 16.9
       weight: 0.15
     base: 40.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.1
+    uncapped: 41.42
   coverage:
     artifact_dirs: 26
     catalog_earned: 36.5
@@ -222,7 +226,7 @@ score:
     catalog_gap: 63.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 60.9
     contract_governance: 18.2
@@ -230,7 +234,7 @@ score:
     developer_ergonomics: 37.2
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 41.3
+  previous_composite: 41.1
   provenance:
     conformance: derived
     contracts:
@@ -245,9 +249,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -262,7 +266,7 @@ security:
 - kind: domain-security
   name: Voidpet Domain Security
   slug: voidpet-domain-security
-  summary_line: TLSv1.3 · DNSSEC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: voidpet-discovery-api

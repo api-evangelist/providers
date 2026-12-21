@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -61,41 +65,177 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Astra — 4 operation(s) for accounts.
   name: Astra Accounts API
+  phrasing_intents:
+  - id: getV1Accounts
+    intent: List a user's bank accounts
+    question: Which bank accounts does a user have connected?
+  - id: postV1AccountsCreate
+    intent: Add a bank account by account and routing number
+    question: Can I add a bank account using just its account and routing number?
+  - id: postV1AccountsProcessorToken
+    intent: Add a bank account from a Plaid processor token
+    question: Can I connect a bank account using a Plaid processor token?
+  - id: getV1AccountsById
+    intent: Get one bank account
+    question: What are the details of a single connected bank account?
+  - id: deleteV1AccountsById
+    intent: Remove a bank account
+    question: Can I disconnect a bank account from a user?
+  phrasing_ops: 5
   slug: astra-accounts-api
 - baseURL: https://api.astra.finance/v1
   baseurl_source: declared
   description: The Authorization API from Astra — 3 operation(s) for authorization.
   name: Astra Authorization API
+  phrasing_intents:
+  - id: postV1OauthToken
+    intent: Authorize a user with a client secret
+    question: How do I get an access token for a user with their client secret?
+  - id: postV1PartnerIdentityToken
+    intent: Authorize a partner user via identity token
+    question: How do I authorize a partner user with a session token?
+  - id: postV1PartnerIdentityVerification
+    intent: Generate a partner identity verification token
+    question: How do I generate a session token to skip phone verification for a partner user?
+  phrasing_ops: 3
   slug: astra-authorization-api
 - baseURL: https://api.astra.finance/v1
   baseurl_source: declared
   description: The Cards API from Astra — 6 operation(s) for cards.
   name: Astra Cards API
+  phrasing_intents:
+  - id: getV1BinsByBin
+    intent: Look up a card network from its BIN
+    question: Which card network and issuer does a given Bank Identification Number belong to?
+  - id: getV1Cards
+    intent: List a user's debit cards
+    question: What debit cards are linked to my user account?
+  - id: postV1Cards
+    intent: Add a debit card to a user account
+    question: How do I add a new debit card to a user's account through the API?
+  - id: getV1CardsById
+    intent: Get one debit card by ID
+    question: What details are stored for a specific debit card?
+  - id: deleteV1CardsById
+    intent: Delete a debit card
+    question: How do I remove a debit card from a user's account?
+  - id: postV1CardsByIdApprove
+    intent: Approve a flagged debit card
+    question: Can I approve a debit card that was flagged during onboarding?
+  - id: getV1CardsByIdAuthDetails
+    intent: Get smart card authorization details
+    question: What risk assessment and recommendation data does smart card authorization return for a card?
+  - id: postV1CardsByIdReject
+    intent: Reject a flagged debit card
+    question: How do I decline a debit card that was flagged during onboarding?
+  phrasing_ops: 8
   slug: astra-cards-api
 - baseURL: https://api.astra.finance/v1
   baseurl_source: declared
   description: The Instant Payment Eligibility API from Astra — 1 operation(s) for instant payment eligibility.
   name: Astra Instant Payment Eligibility API
+  phrasing_intents:
+  - id: getV1InstantPaymentEligibility
+    intent: Check an account's instant payment eligibility
+    question: Is this account eligible for instant payments?
+  phrasing_ops: 1
   slug: astra-instant-payment-eligibility-api
 - baseURL: https://api.astra.finance/v1
   baseurl_source: declared
   description: The Payment Instruments API from Astra — 2 operation(s) for payment instruments.
   name: Astra Payment Instruments API
+  phrasing_intents:
+  - id: getV1PaymentInstruments
+    intent: List a client's payment instruments
+    question: Which bank accounts and cards can my client send payments from?
+  - id: getV1PaymentInstrumentsById
+    intent: Get one payment instrument
+    question: What are the details of a specific payment instrument?
+  phrasing_ops: 2
   slug: astra-payment-instruments-api
 - baseURL: https://api.astra.finance/v1
   baseurl_source: declared
   description: The Routines API from Astra — 7 operation(s) for routines.
   name: Astra Routines API
+  phrasing_intents:
+  - id: getV1Routines
+    intent: List a user's payment routines
+    question: Which recurring payment routines have I set up?
+  - id: postV1Routines
+    intent: Create a recurring or one-off payment routine
+    question: How do I set up a recurring Card-to-Card or ACH payment?
+  - id: postV1RoutinesAccountToCard
+    intent: Create an account-to-card routine
+    question: How do I pay out to a card instead of an account?
+  - id: postV1RoutinesBook
+    intent: Create a book transfer routine
+    question: How do I book a transfer between two payment instruments?
+  - id: postV1RoutinesCardToAccount
+    intent: Create a card-to-account routine
+    question: How do I fund an account by pulling money from a card?
+  - id: postV1RoutinesPreview
+    intent: Preview the fees of a routine
+    question: What fees would a routine cost before I submit it?
+  - id: getV1RoutinesById
+    intent: Get a payment routine
+    question: What are the details of one routine?
+  - id: putV1RoutinesById
+    intent: Update a payment routine
+    question: How do I change the amount or frequency of an existing routine?
+  phrasing_ops: 10
   slug: astra-routines-api
 - baseURL: https://api.astra.finance/v1
   baseurl_source: declared
   description: The Transfers API from Astra — 5 operation(s) for transfers.
   name: Astra Transfers API
+  phrasing_intents:
+  - id: getV1BatchTransfersById
+    intent: Get a batch transfer
+    question: What is the status of a batch transfer?
+  - id: getV1Transfers
+    intent: List a user's transfers
+    question: Which transfers has a user made?
+  - id: getV1TransfersById
+    intent: Get a transfer
+    question: What is the status of one transfer?
+  - id: postV1TransfersByIdCancel
+    intent: Cancel a transfer
+    question: How do I cancel a transfer that hasn't settled yet?
+  - id: getV1TransfersByIdSegments
+    intent: Get the segments of a transfer
+    question: What are the individual legs of a transfer?
+  phrasing_ops: 5
   slug: astra-transfers-api
 - baseURL: https://api.astra.finance/v1
   baseurl_source: declared
   description: The User API from Astra — 11 operation(s) for user.
   name: Astra User API
+  phrasing_intents:
+  - id: postV1BusinessProfile
+    intent: Create a business profile for a business user
+    question: How do I pre-fill a business user's verification forms before they sign up?
+  - id: getV1BusinessProfileByBusinessProfileId
+    intent: Get a business profile
+    question: What are the details of a business profile I created?
+  - id: getV1PhoneNumberChangeRequests
+    intent: List pending phone number change requests
+    question: Which users have submitted phone number change requests?
+  - id: postV1RequestAddressChange
+    intent: Request a user address change
+    question: How do I update a user's address on file?
+  - id: postV1RequestUserPhoneNumberUpdate
+    intent: Request a user phone number change
+    question: How do I change a user's phone number?
+  - id: postV1UpgradeKycType
+    intent: Upgrade a user's KYC type
+    question: How do I upgrade a user's verification level?
+  - id: getV1User
+    intent: Get a user's profile
+    question: What profile details are stored for a user?
+  - id: postV1UserIntent
+    intent: Start creating a user with a user intent
+    question: How do I begin creating a user before they're fully created?
+  phrasing_ops: 11
   slug: astra-user-api
 artifact_total: 20
 asyncapis:
@@ -103,6 +243,11 @@ asyncapis:
   name: Astra Webhooks
   slug: astra-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/astra/overlays/astra-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/astra-accounts-api-phrasing-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/astra/skills/_index.yml
   title: ''
@@ -110,7 +255,7 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/astra/capabilities/astra-capability-edges.yml
-  title: ''
+  title: Astra Business Capability Map
   type: CapabilityMap
   url: capabilities/astra-capability-edges.yml
 - group: agent
@@ -171,7 +316,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://astra.finance
+  url: https://astrafi.com
 - group: auth
   href: https://artifacts.apis.io/astra/security/astra-domain-security.yml
   title: ''
@@ -318,8 +463,8 @@ overview: 'Astra publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Astra catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Astra''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 34 more developer resources.'
-random_paper: 7
+  Astra''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 35 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -335,14 +480,14 @@ rules:
   slug: astra-rules
 score:
   band: developing
-  composite: 53.9
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.37
+      contribution: 1.29
       facet: regulatory
       mean: 19.5
-      score: 28.6
+      score: 28.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -352,15 +497,15 @@ score:
       weight: 0.1
     base: 53.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.89
+    uncapped: 53.81
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
@@ -368,7 +513,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 14.3
-  previous_composite: 53.8
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -390,9 +535,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 28.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -431,5 +576,5 @@ tags:
 - Instant Payments
 - Bank Transfers
 - Disbursements
-website: https://astra.finance
+website: https://astrafi.com
 ---

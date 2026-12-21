@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -279,7 +283,7 @@ overview: 'Upsie is listed with 8 APIs on the [APIs.io](https://apis.io/) networ
 
 
   Upsie''s developer surface includes engineering blog, documentation, API reference, support, signup flow, authentication, sandbox, and 22 more developer resources.'
-random_paper: 18
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -295,14 +299,14 @@ rules:
   slug: upsie-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 33.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.01
+      contribution: -0.12
       facet: regulatory
       mean: 16.6
-      score: 16.7
+      score: 15.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -312,7 +316,7 @@ score:
       weight: 0.1
     base: 34.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.08
+    uncapped: 33.95
   coverage:
     artifact_dirs: 28
     catalog_earned: 44.5
@@ -328,7 +332,7 @@ score:
     developer_ergonomics: 44.8
     discoverability: 78.6
     operational_transparency: 11.9
-  previous_composite: 34.3
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -344,9 +348,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

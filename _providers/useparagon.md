@@ -16,38 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-12-12'
+  score: 48.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -97,7 +102,11 @@ apis:
   description: Triggering workflows and checking execution status.
   name: Paragon Workflows API
   slug: useparagon-workflows-api
-artifact_total: 24
+artifact_total: 41
+asyncapis:
+- description: ''
+  name: Useparagon Webhooks
+  slug: useparagon-webhooks
 collections:
 - collection_type: open
   name: Paragon ActionKit API
@@ -127,6 +136,130 @@ collections:
   name: Paragon API
   slug: open-useparagon
 common:
+- group: design
+  href: https://artifacts.apis.io/useparagon/rules/useparagon-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/useparagon-rules.yml
+- group: design
+  href: https://artifacts.apis.io/useparagon/json-ld/useparagon-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/useparagon-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/useparagon/vocabulary/useparagon-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/useparagon-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/useparagon/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/useparagon/asyncapi/useparagon-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/useparagon-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/useparagon/data-model/useparagon-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/useparagon-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/useparagon/changelog/useparagon-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/useparagon-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/useparagon/conventions/useparagon-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/useparagon-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.useparagon.com/security
+- group: design
+  href: https://artifacts.apis.io/useparagon/errors/useparagon-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/useparagon-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/useparagon/conformance/useparagon-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/useparagon-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/useparagon/llms/useparagon-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/useparagon-llms.txt
+- group: other
+  href: https://artifacts.apis.io/useparagon/a2a/useparagon-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/useparagon-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/useparagon/well-known/useparagon-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/useparagon-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/useparagon/hosts/useparagon-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/useparagon-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/useparagon/vendors/useparagon-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/useparagon-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.useparagon.com/terms-of-service
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.useparagon.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.useparagon.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.useparagon.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.useparagon.com/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://dashboard.useparagon.com/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.useparagon.com/developers
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.useparagon.com/changelog/product-updates
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.useparagon.com/getting-started/installing-the-connect-sdk
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.useparagon.com/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/useparagon/security/useparagon-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/useparagon-trust-center.yml
 - group: agent
   href: https://artifacts.apis.io/useparagon/agentic-access/useparagon-agentic-access.yml
   title: ''
@@ -178,11 +311,19 @@ common:
   type: Blog
   url: https://www.useparagon.com/blog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/useparagon/skills
+coverage:
+  checked: '2026-12-13'
+  detail: Documentation is served via Mintlify and requires JavaScript rendering, preventing machine‑readable contract discovery.
+  evidence:
+  - status: 200
+    url: https://docs.useparagon.com/llms.txt
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-01'
-description: Paragon is an embedded integration platform (embedded iPaaS) that lets B2B SaaS companies build and ship native, third-party integrations inside their own product. Developers use the Connect SDK/Portal plus a REST API (Connect API, ActionKit, and Managed Sync) to authenticate end users into 130+ SaaS providers, trigger workflows, run agentic actions, and ingest normalized third-party data.
+description: Paragon is an embedded integration platform (embedded iPaaS) that enables B2B SaaS companies to build and ship native, third‑party integrations directly inside their own products. The platform provides a Connect SDK and portal, along with a REST API (Connect API, ActionKit, and Managed Sync), allowing developers to authenticate end users into hundreds of SaaS providers, trigger workflows, run agentic actions, and ingest normalized third‑party data. It powers integration infrastructure for AI agents and SaaS products, helping engineering teams ship integrations ten times faster.
 finops:
 - has_sources: true
   method: generated
@@ -192,6 +333,51 @@ finops:
   slug: useparagon-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/useparagon.png
+json_schemas:
+- name: ActionList
+  property_count: 1
+  slug: useparagon-action-list
+- name: ConnectResourceRequest
+  property_count: 0
+  slug: useparagon-connect-resource-request
+- name: ConnectedUser
+  property_count: 2
+  slug: useparagon-connected-user
+- name: CreateSyncRequest
+  property_count: 3
+  slug: useparagon-create-sync-request
+- name: Credential
+  property_count: 4
+  slug: useparagon-credential
+- name: Integration
+  property_count: 4
+  slug: useparagon-integration
+- name: PermissionCheckRequest
+  property_count: 3
+  slug: useparagon-permission-check-request
+- name: PermissionCheckResponse
+  property_count: 2
+  slug: useparagon-permission-check-response
+- name: RecordPage
+  property_count: 2
+  slug: useparagon-record-page
+- name: RunActionRequest
+  property_count: 2
+  slug: useparagon-run-action-request
+- name: RunActionResponse
+  property_count: 0
+  slug: useparagon-run-action-response
+- name: Sync
+  property_count: 5
+  slug: useparagon-sync
+- name: WorkflowExecution
+  property_count: 5
+  slug: useparagon-workflow-execution
+jsonld:
+- class_count: 14
+  name: Useparagon Context
+  property_count: 33
+  slug: useparagon-context
 layout: provider
 modified: '2026-07-01'
 name: Paragon
@@ -200,42 +386,42 @@ network: true
 overview: 'Paragon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including ActionKit API, Connect API, Integrations API, and 5 more. Tagged areas include Integration, iPaaS, Embedded Integrations, Workflows, and Action Kit.
 
 
-  The Paragon catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Paragon catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Paragon''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Paragon''s developer surface includes changelog, pricing, getting-started guide, API reference, authentication, documentation, engineering blog, and 32 more developer resources.'
 plans:
 - name: Paragon Plans Pricing
   plan_count: 4
   slug: useparagon-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 4
   name: Paragon Rate Limits
   slug: useparagon-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 108
+  effective_rule_count: 109
   extends:
   - spectral:oas
   name: Paragon API Rules
-  rule_count: 67
+  rule_count: 68
   severity_counts:
-    error: 64
+    error: 65
     hint: 0
     info: 2
     warn: 1
   slug: useparagon-rules
 score:
-  band: thin
-  composite: 31.0
+  band: strong
+  composite: 61.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -243,41 +429,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.09
+    base: 59.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.01
+    uncapped: 61.2
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 47.5
+    artifact_dirs: 33
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 30.2
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 55.1
-    developer_ergonomics: 37.7
+    access_clarity: 55.3
+    contract_governance: 35.6
+    contract_quality: 71.5
+    developer_ergonomics: 58.6
     discoverability: 73.2
-    operational_transparency: 11.9
-  previous_composite: 29.9
+    operational_transparency: 57.1
+  previous_composite: 31.0
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -291,6 +486,14 @@ security:
   name: Paragon Domain Security
   slug: useparagon-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Paragon Trust Center
+  slug: useparagon-trust-center
+  summary_line: SOC 2, HIPAA
+skill_count: 1
+skills:
+- name: permissions
+  slug: useparagon-permissions
 slug: useparagon
 tags:
 - Integration

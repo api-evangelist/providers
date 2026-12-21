@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - description: Single API onto the SIX financial data universe - real-time, intraday, end-of-day, and historical pricing across asset classes, reference data, corporate actions, tax, and ESG datasets from 900+ price
@@ -64,44 +68,156 @@ apis:
   baseurl_source: declared
   description: REST API for card issuers on the debiX debit and mobile payment platform - transaction processing, card token lifecycle, push notifications, and bulk operations - with publicly downloadable OpenAPI 3.
   name: SIX Debi X API
+  phrasing_intents:
+  - id: orderCard
+    intent: Order a new card
+    question: How do I order a new physical or virtual card?
+  - id: mutateCardDetails
+    intent: Update card details (legacy endpoint)
+    question: Can I change a card's details through the older /cards endpoint?
+  - id: reverseCardOrder
+    intent: Reverse a card order (token path)
+    question: Can I cancel a card order using the card token path?
+  - id: getCardDetails
+    intent: Get a card's details by token
+    question: What are the details of a card when I have its token?
+  - id: putCardsByCardToken
+    intent: Update a card's details by token
+    question: Can I update a card's details using its card token?
+  - id: updateCardStatus
+    intent: Change a card's status
+    question: How do I block or reactivate a card?
+  - id: getCardCredentials
+    intent: Get a card's PAN and CVV
+    question: Can I retrieve the PAN and CVV of a card?
+  - id: getPin
+    intent: Get a card's PIN
+    question: How do I get the PIN of a card?
+  phrasing_ops: 25
   slug: debix-api
 - baseURL: https://api.six-group.com/api/debix-auth/provider-auth/v2
   baseurl_source: declared
   description: Bidirectional authentication API pair between SIX and auth providers supporting the 3DS out-of-band (OOB) authentication flow for debiX debit cards, with publicly downloadable OpenAPI definitions cove
   name: SIX debiX Auth Provider API
+  phrasing_intents:
+  - id: authenticationRequest
+    intent: Start 3D Secure authentication
+    question: How do I kick off 3D Secure authentication for a card transaction?
+  - id: authenticationRequestCancel
+    intent: Cancel 3D Secure authentication
+    question: How do I cancel 3D Secure authentication that is still in progress?
+  phrasing_ops: 2
   slug: debix-auth-provider-api
 - baseURL: https://api.six-group.com/api/epcd/bankmaster/v3
   baseurl_source: declared
   description: Master data required for electronic payments in Switzerland - bank master records in JSON and CSV plus IBAN tooling - published openly on the SIX API portal; the documented production endpoints respon
   name: Swiss Bank Master API
+  phrasing_intents:
+  - id: getIbanInformation
+    intent: Validate an IBAN and get bank details
+    question: Is this IBAN valid and which bank account does it belong to?
+  phrasing_ops: 1
   slug: swiss-bank-master-api
 - baseURL: https://api.six-group.com/api/sic/pci_p/status/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Current operational status of the electronic payment services run by SIX Interbank Clearing Ltd, publicly documented with downloadable OpenAPI; GET /servicestatus on the documented production host ret
   name: SIC Service Status API
+  phrasing_intents:
+  - id: getServiceStatusJson
+    intent: Get the status of SIX Interbank Clearing services
+    question: Are the SIX Interbank Clearing payment services up and running?
+  - id: headServiceStatusJson
+    intent: Check the SIC service status without a body
+    question: Can I check the SIC service status with just a HEAD request?
+  phrasing_ops: 2
   slug: sic-service-status-api
 - baseURL: https://api.six-group.com/api/epcd/clearingday/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Scheduling information for the electronic payment services provided by SIX Interbank Clearing Ltd - clearing day calendar lookups - publicly documented on the SIX API portal with a downloadable OpenAP
   name: SIC Clearing Day Calendar API
+  phrasing_intents:
+  - id: getClearingDayCalendarJson
+    intent: Get the clearing day calendar as JSON
+    question: What are the clearing day events for a given day?
+  - id: headClearingDayCalendarJson
+    intent: Check the clearing day calendar JSON size
+    question: How big is the calendar JSON file?
+  - id: getClearingDayCalendarCsv
+    intent: Download the clearing day calendar as CSV
+    question: Can I download the calendar as a CSV file?
+  - id: headClearingDayCalendarCsv
+    intent: Check the clearing day calendar file
+    question: Is the clearing day calendar file available today?
+  phrasing_ops: 4
   slug: sic-clearing-day-calendar-api
 - baseURL: https://api.six-group.com/custody/cockpit/setlInfo/v1
   baseurl_source: declared
   description: Security settlement information reporting from the SIX custody cockpit for the Swiss market, publicly documented on the SIX API portal with a downloadable OpenAPI 3.0 definition (CC BY-ND 4.0 licensed
   name: Settlement Info Reporting API
+  phrasing_intents:
+  - id: getDetailedSettlementInfo
+    intent: Get detailed settlement info for a security
+    question: What settlement instructions does a security need?
+  phrasing_ops: 1
   slug: settlement-info-reporting-api
 - baseURL: https://api.six-group.com/api/debix/bank/v2
   baseurl_source: declared
   description: 3DS lifecycle, 3DS details, OTRC order.
   name: SIX 3 DS API
+  phrasing_intents:
+  - id: threeDsRegister
+    intent: Register a card for 3D Secure
+    question: How do I register a card for 3D Secure?
+  - id: threeDsUpdate
+    intent: Update 3D Secure data for a card
+    question: How do I change the 3D Secure settings on a card?
+  - id: threeDsDelete
+    intent: Deregister a card from 3D Secure
+    question: How do I remove a card from 3D Secure?
+  - id: threeDsDetails
+    intent: Get 3D Secure details for a card
+    question: What 3D Secure details are registered for a card?
+  - id: otrcOrder
+    intent: Order an online 3D Secure registration code
+    question: How do I get an online one-time 3D Secure registration code?
+  - id: otrcOrderDatamailer
+    intent: Order a 3D Secure registration code by datamailer
+    question: Can I send a 3D Secure registration code by datamailer?
+  - id: postCards3ds
+    intent: Register a card for 3D Secure (legacy endpoint)
+    question: Can I register a card for 3D Secure through the legacy /cards/3ds endpoint?
+  - id: putCards3ds
+    intent: Update 3D Secure data (legacy endpoint)
+    question: Can I update 3D Secure data through the legacy /cards/3ds endpoint?
+  phrasing_ops: 12
   slug: six-group-3-ds-api
 - baseURL: https://api.six-group.com/api/debix/bank/v2
   baseurl_source: declared
   conformant_ops: 2
   description: '**Bankmaster API** All public REST endpoints of the bank master data are located here, such as the bank master data as JSON and downloadable files.'
   name: SIX Bank Master API
+  phrasing_intents:
+  - id: getBankmaster
+    intent: Get the Swiss bank master data as JSON
+    question: Which Swiss banks are listed in the bank master?
+  - id: headBankmaster
+    intent: Check the bank master JSON without downloading it
+    question: Is the bank master JSON available before I download it?
+  - id: getBankmasterCsv
+    intent: Download the Swiss bank master as a CSV
+    question: Where can I download the Swiss bank master as a CSV file?
+  - id: headBankmasterCsv
+    intent: Check the bank master CSV without downloading it
+    question: Can I check the bank master CSV file size before downloading it?
+  - id: getBankmasterJson
+    intent: Get the Swiss bank master as a JSON object
+    question: Can I fetch the bank master data as a JSON object?
+  - id: headBankmasterJson
+    intent: Get the bank master data update timestamp
+    question: When did the Swiss bank master data file last update?
+  phrasing_ops: 6
   slug: six-group-bank-master-api
 artifact_total: 39
 asyncapis:
@@ -180,7 +296,7 @@ common:
   url: https://www.six-group.com/en/blog.rss.xml
 - group: other
   href: https://artifacts.apis.io/six-group/capabilities/six-group-capability-edges.yml
-  title: ''
+  title: SIX Business Capability Map
   type: CapabilityMap
   url: capabilities/six-group-capability-edges.yml
 - group: auth
@@ -368,7 +484,7 @@ overview: 'SIX publishes 8 API contracts, indexed on the [APIs.io](https://apis.
 
 
   SIX''s developer surface includes engineering blog, developer portal, documentation, support, authentication, sandbox, changelog, and 33 more developer resources.'
-random_paper: 18
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -384,14 +500,14 @@ rules:
   slug: six-group-rules
 score:
   band: developing
-  composite: 53.5
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.13
+      contribution: 1.78
       facet: regulatory
       mean: 20.4
-      score: 34.6
+      score: 32.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -401,7 +517,7 @@ score:
       weight: 0.1
     base: 52.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.53
+    uncapped: 53.18
   coverage:
     artifact_dirs: 34
     catalog_earned: 39.5
@@ -425,7 +541,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 53.8
+  previous_composite: 53.5
   provenance:
     conformance: first-party
     contracts:
@@ -440,9 +556,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 34.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-12-12'
+  score: 51.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 617
   human_in_the_loop: 4
@@ -1288,7 +1292,7 @@ artifact_total: 117
 common:
 - group: other
   href: https://artifacts.apis.io/aisa-one/capabilities/aisa-one-capability-edges.yml
-  title: ''
+  title: aisa-one Business Capability Map
   type: CapabilityMap
   url: capabilities/aisa-one-capability-edges.yml
 - group: agent
@@ -1484,19 +1488,19 @@ common:
   type: DataLicense
   url: data-license/aisa-one-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aisa-team/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aisa-team/agent-foyer
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aisa-team/aisa-plugins
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://aisa.one/.well-known/agent-skills/index.json
 created: '2026-10-29'
@@ -1680,7 +1684,7 @@ plans:
 - name: aisa-one Plans Pricing
   plan_count: 3
   slug: aisa-one-plans-pricing
-random_paper: 25
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: aisa-one Rate Limits
@@ -1704,10 +1708,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1717,7 +1721,7 @@ score:
       weight: 0.1
     base: 66.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.91
+    uncapped: 65.93
   coverage:
     artifact_dirs: 45
     catalog_earned: 82.8
@@ -1725,7 +1729,7 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
@@ -1739,7 +1743,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 68.1
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1755,9 +1759,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

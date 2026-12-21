@@ -35,6 +35,10 @@ common:
   title: ''
   type: Cursor Forum
   url: https://forum.cursor.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cursor.com/marketplace
 - group: agent
   title: ''
   type: LlmsText
@@ -48,7 +52,7 @@ name: .cursorrules
 nav: Providers
 network: true
 overview: .cursorrules is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AI Agents, AI Copilot, Coding Standards, Configuration, and Cursor.
-random_paper: 21
+random_paper: 25
 screenshot: https://apis.io/screenshots/cursorrules/cursorrules-2026-06-20T175345.png
 slug: cursorrules
 tags:

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -80,21 +84,13 @@ common:
   type: Conformance
   url: conformance/ww-grainger-conformance.yml
 coverage:
-  checked: '2026-08-28'
-  detail: Grainger runs a live API gateway at api.grainger.com whose only routed documentation path, /swagger.json, answers anonymous callers with HTTP 503 "ACCESS DENIED - Log onto the Grainger Network ... through a secure VPN connection", and its eProcurement PunchOut and X12 4010 EDI credentials are issued only by a Grainger account representative over a stated 4-6 week onboarding, so no contract or reference exists outside an active customer agreement.
+  checked: '2026-12-13'
+  detail: Grainger website provides no developer portal or API documentation.
   evidence:
-  - status: 503
-    url: https://api.grainger.com/swagger.json
-  - status: 503
-    url: https://api.grainger.com/swagger-ui.html
-  - status: 404
-    url: https://api.grainger.com/openapi.json
-  - status: 404
-    url: https://api.grainger.com/.well-known/api-catalog
   - status: 200
-    url: https://success.procurify.com/en/articles/9001922-grainger-punchout-overview
-  reason: customer-only-docs
-  state: gated
+    url: https://www.grainger.com
+  reason: no-developer-program
+  state: none
 created: '2026-03-21'
 description: 'W. W. Grainger, Inc. (NYSE: GWW) is a Fortune 500 broad-line distributor of maintenance, repair and operating (MRO) products serving businesses and institutions across North America, Japan and the United Kingdom through roughly 331 branches, 34 distribution centers and its digital channels. Its system-to-system commerce runs through eProcurement rather than a public developer program: PunchOut catalogs into Ariba, Coupa, Jaggaer, SAP, Oracle and GHX, ANSI ASC X12 4010 EDI for purchase orders, acknowledgments, ship notices and invoices, and the KeepStock inventory-management program. Grainger operates an API gateway at api.grainger.com, but its Swagger surface answers anonymous callers with an ACCESS DENIED page requiring the Grainger corporate network, and integration credentials are issued only by a Grainger account representative, so no public API contract or reference is available to evaluate.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ww-grainger.png
@@ -134,26 +130,26 @@ rate_limits:
   slug: ww-grainger-rate-limits
 score:
   band: minimal
-  composite: 7.3
+  composite: 7.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.07
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 8.0
       weight: 0.15
     base: 8.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.28
+    uncapped: 7.74
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -170,9 +166,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -1,15 +1,179 @@
 ---
-api_count: 0
-artifact_total: 0
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.7
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: Public API not publicly documented; no machine‑readable contract discovered.
+  name: Cardino API
+  slug: cardino-api
+artifact_total: 3
+common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://cardino.de/security
+- group: agent
+  href: https://artifacts.apis.io/cardino/llms/cardino-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cardino-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cardino/hosts/cardino-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cardino-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cardino/vendors/cardino-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cardino-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://cardino.de/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://cardino.de/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://cardino.de/news
+- group: auth
+  href: https://artifacts.apis.io/cardino/security/cardino-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/cardino-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/cardino/security/cardino-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/cardino-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://cardino.de
+coverage:
+  checked: '2026-12-13'
+  detail: No public API contract found; only a white‑label platform with no exposed endpoints.
+  evidence:
+  - status: 404
+    url: https://api.cardino.de/openapi.json
+  reason: tenant-only
+  state: none
 created: '2026-12-13'
-description: 'Cardino is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by point-nine) and added to the network as a stub for full-pipeline profiling.'
+description: Cardino GmbH provides a white‑label remarketing operating system for leasing companies, rental firms, OEMs and dealers. Founded in Berlin in 2022, the platform enables faster car sales across Europe by allowing dealers to bid on vehicles before they return, reducing time‑to‑sale and increasing resale value. Backed by Point Nine, Sequoia and F1 champion Nico Rosberg, Cardino offers AI‑native software that can be branded and run under a partner’s own name, supporting cross‑border transactions and full‑stack vehicle remarketing.
+image: https://cardino.de/og-image.png
 layout: provider
 modified: '2026-12-13'
 name: Cardino
 nav: Providers
 network: true
-random_paper: 8
+overview: Cardino is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Remarketing, Automotive, Software-as-a-Service, and White Label.
+random_paper: 16
+score:
+  band: emerging
+  composite: 12.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 12.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.35
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 21.3
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 66.1
+    operational_transparency: 9.5
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 16.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Cardino Domain Security
+  slug: cardino-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Cardino Trust Center
+  slug: cardino-trust-center
+  summary_line: GDPR
 slug: cardino
 tags:
 - Company
+- Remarketing
+- Automotive
+- Software-as-a-Service
+- White Label
+website: https://cardino.de
 ---

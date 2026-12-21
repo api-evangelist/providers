@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: verified
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-12-12'
+  score: 29.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Web & Social Media Content API for Developers
@@ -214,15 +218,15 @@ common:
   type: DataLicense
   url: data-license/supadata-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/supadata-ai/skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.supadata.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.supadata.ai/.well-known/skills/index.json
 created: '2026-10-31'
@@ -249,7 +253,7 @@ overview: 'supadata-ai publishes 1 API contract indexed on the [APIs.io](https:/
 
 
   supadata-ai''s developer surface includes authentication, sandbox, changelog, API reference, documentation, pricing, engineering blog, and 31 more developer resources.'
-random_paper: 6
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -265,14 +269,14 @@ rules:
   slug: supadata-ai-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -282,15 +286,15 @@ score:
       weight: 0.1
     base: 40.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.34
+    uncapped: 40.36
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 35.6
@@ -304,7 +308,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.6
+  previous_composite: 40.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -314,9 +318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

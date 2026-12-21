@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 161
   human_in_the_loop: 2
@@ -722,7 +726,7 @@ apis:
     question: Which email domains are allowed to auto-provision accounts on first SSO login?
   phrasing_ops: 10
   slug: bigpanda-sso-jit-provisioning-api
-artifact_total: 115
+artifact_total: 121
 asyncapis:
 - description: ''
   name: Bigpanda Webhooks
@@ -770,7 +774,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/bigpanda/capabilities/bigpanda-capability-edges.yml
-  title: ''
+  title: BigPanda Business Capability Map
   type: CapabilityMap
   url: capabilities/bigpanda-capability-edges.yml
 - group: other
@@ -964,6 +968,10 @@ common:
   title: ''
   type: LlmsText
   url: https://api-docs.bigpanda.io/llms.txt
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.bigpanda.io/en/integrations.html
 - group: commercial
   title: ''
   type: Pricing
@@ -1092,6 +1100,19 @@ finops:
   slug: bigpanda-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bigpanda.png
+integrations:
+- description: Route correlated incidents to PagerDuty for on-call alerting.
+  name: PagerDuty
+- description: Create and update ServiceNow incidents automatically from BigPanda.
+  name: ServiceNow
+- description: Ingest Datadog alerts into BigPanda for cross-tool correlation.
+  name: Datadog
+- description: Ingest Nagios monitoring alerts via BigPanda integration.
+  name: Nagios
+- description: Correlate Prometheus/Alertmanager alerts in BigPanda.
+  name: Prometheus
+- description: Create Jira issues from BigPanda incidents for engineering tracking.
+  name: Jira
 json_schemas:
 - name: AlertRequest
   property_count: 6
@@ -1198,12 +1219,12 @@ overview: 'BigPanda is listed with 29 APIs on the [APIs.io](https://apis.io/) ne
   The BigPanda catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  BigPanda''s developer surface includes authentication, developer portal, API reference, documentation, getting-started guide, changelog, pricing, and 48 more developer resources.'
+  BigPanda''s developer surface includes authentication, developer portal, API reference, documentation, getting-started guide, changelog, pricing, and 49 more developer resources.'
 plans:
 - name: BigPanda Plans Pricing
   plan_count: 0
   slug: bigpanda-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: BigPanda Rate Limits
@@ -1239,14 +1260,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 72.1
+  composite: 72.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1254,9 +1275,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 66.71
+    base: 66.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.07
+    uncapped: 72.32
   coverage:
     artifact_dirs: 45
     catalog_earned: 67.5
@@ -1264,11 +1285,11 @@ score:
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 76.7
+    contract_quality: 76.8
     developer_ergonomics: 54.1
     discoverability: 90.0
     operational_transparency: 85.7
@@ -1277,7 +1298,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.0
+  previous_composite: 72.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1293,9 +1314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

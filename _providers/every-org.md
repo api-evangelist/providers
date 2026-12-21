@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The Every.org API is a powerful tool that allows developers to access and interact with a wide range of charitable giving data. By integrating the API into their applications, developers can retrieve '
@@ -74,47 +78,47 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/everydotorg
 - group: operate
-  title: ''
+  title: Every.org
   type: Support
   url: https://support.every.org/hc/en-us
 - group: company
-  title: ''
+  title: Every.org Blog
   type: Blog
   url: https://blog.every.org/
 - group: operate
-  title: ''
+  title: Every.org Press
   type: PressReleases
   url: https://www.every.org/press
 - group: start
-  title: ''
+  title: Every.org Charity API
   type: DeveloperPortal
   url: https://www.every.org/charity-api
 - group: docs
-  title: ''
+  title: Every.org API endpoint reference
   type: APIReference
   url: https://docs.every.org/docs/endpoints/nonprofits
 - group: start
-  title: ''
+  title: Every.org API introduction
   type: GettingStarted
   url: https://docs.every.org/docs/intro
 - group: commercial
-  title: ''
+  title: Every.org pricing
   type: Pricing
   url: https://www.every.org/pricing
 - group: start
-  title: ''
+  title: Create an account and generate API keys
   type: SignUp
   url: https://www.every.org/charity-api
 - group: commercial
-  title: ''
+  title: Every.org Terms of Service
   type: TermsOfService
   url: https://www.every.org/terms
 - group: commercial
-  title: ''
+  title: Every.org Privacy Policy
   type: PrivacyPolicy
   url: https://www.every.org/privacy
 - group: operate
-  title: ''
+  title: Every.org Status
   type: StatusPage
   url: https://status.every.org/
 - group: operate
@@ -231,25 +235,25 @@ plans:
 - name: Every.org Plans Pricing
   plan_count: 2
   slug: every-org-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Every.org Rate Limits
   slug: every-org-rate-limits
 score:
   band: thin
-  composite: 38.2
+  composite: 38.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.31
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 17.2
       weight: 0.15
     base: 38.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.16
+    uncapped: 38.54
   coverage:
     artifact_dirs: 28
     catalog_earned: 57.0
@@ -257,7 +261,7 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 47.9
     contract_governance: 18.2
@@ -265,7 +269,7 @@ score:
     developer_ergonomics: 58.1
     discoverability: 67.9
     operational_transparency: 61.9
-  previous_composite: 38.4
+  previous_composite: 38.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -274,9 +278,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -291,7 +295,7 @@ security:
 - kind: domain-security
   name: Every.org Domain Security
   slug: every-org-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: every-org
 tags:
 - Charities

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -723,7 +727,7 @@ common:
   url: https://www.assembled.com/whats-new
 - group: other
   href: https://artifacts.apis.io/assembled/capabilities/assembled-capability-edges.yml
-  title: ''
+  title: Assembled Business Capability Map
   type: CapabilityMap
   url: capabilities/assembled-capability-edges.yml
 - group: agent
@@ -757,77 +761,77 @@ common:
   url: https://www.postman.com/kinlaneapi/assembled/overview
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-agent-profile-update-workflow.yml
-  title: ''
+  title: Assembled Update an Agent Profile
   type: Arazzo
   url: arazzo/assembled-agent-profile-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-associate-agent-platforms-workflow.yml
-  title: ''
+  title: Assembled Associate Platform IDs to an Agent
   type: Arazzo
   url: arazzo/assembled-associate-agent-platforms-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-audit-schedule-changes-workflow.yml
-  title: ''
+  title: Assembled Audit Schedule Changes
   type: Arazzo
   url: arazzo/assembled-audit-schedule-changes-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-cancel-time-off-workflow.yml
-  title: ''
+  title: Assembled Review and Cancel a Time Off Request
   type: Arazzo
   url: arazzo/assembled-cancel-time-off-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-forecast-to-requirement-workflow.yml
-  title: ''
+  title: Assembled Turn a Forecast into a Staffing Requirement
   type: Arazzo
   url: arazzo/assembled-forecast-to-requirement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-generate-report-workflow.yml
-  title: ''
+  title: Assembled Generate and Retrieve a Report
   type: Arazzo
   url: arazzo/assembled-generate-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-ingest-conversations-workflow.yml
-  title: ''
+  title: Assembled Ingest and Enrich Conversations
   type: Arazzo
   url: arazzo/assembled-ingest-conversations-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-manage-forecast-total-workflow.yml
-  title: ''
+  title: Assembled Create and Read a Forecast Total
   type: Arazzo
   url: arazzo/assembled-manage-forecast-total-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-provision-agent-workflow.yml
-  title: ''
+  title: Assembled Provision a New Agent
   type: Arazzo
   url: arazzo/assembled-provision-agent-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-provision-queue-and-staff-workflow.yml
-  title: ''
+  title: Assembled Provision a Queue and Staff It
   type: Arazzo
   url: arazzo/assembled-provision-queue-and-staff-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-request-time-off-workflow.yml
-  title: ''
+  title: Assembled Request Time Off for an Agent
   type: Arazzo
   url: arazzo/assembled-request-time-off-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-review-working-hours-workflow.yml
-  title: ''
+  title: Assembled Review an Agent's Working Hours
   type: Arazzo
   url: arazzo/assembled-review-working-hours-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-schedule-agent-shift-workflow.yml
-  title: ''
+  title: Assembled Schedule an Agent Shift
   type: Arazzo
   url: arazzo/assembled-schedule-agent-shift-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-staff-agent-shift-workflow.yml
-  title: ''
+  title: Assembled Staff a Shift for a Workforce Agent
   type: Arazzo
   url: arazzo/assembled-staff-agent-shift-workflow.yml
 - group: design
   href: https://artifacts.apis.io/assembled/arazzo/assembled-stream-agent-state-workflow.yml
-  title: ''
+  title: Assembled Stream and Verify Agent State
   type: Arazzo
   url: arazzo/assembled-stream-agent-state-workflow.yml
 - group: company
@@ -839,7 +843,7 @@ common:
   type: Portal
   url: https://docs.assembled.com/
 - group: docs
-  title: ''
+  title: Assembled API Reference
   type: Documentation
   url: https://docs.assembled.com/
 - group: start
@@ -910,11 +914,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/assembledhq
 - group: build
-  title: ''
+  title: Assembled Chat iOS SDK
   type: SDKs
   url: https://github.com/assembledhq/assembled-chat-ios-sdk
 - group: build
-  title: ''
+  title: Assembled Chat Android SDK
   type: SDKs
   url: https://github.com/assembledhq/assembled-chat-android-sdk
 - group: company
@@ -930,15 +934,19 @@ common:
   type: YouTube
   url: https://www.youtube.com/@assembledhq
 - group: other
-  title: ''
+  title: Salesforce AppExchange Listing
   type: AppExchange
   url: https://appexchange.salesforce.com/appxListingDetail?listingId=22604eaa-c6cf-4357-bec0-297e4236345f
-- group: other
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.assembled.com/integrations
+- group: other
+  title: Workforce Management
   type: Product
   url: https://www.assembled.com/products/workforce-management
 - group: other
-  title: ''
+  title: Vendor Management
   type: Product
   url: https://www.assembled.com/products/vendor-management
 - group: design
@@ -1005,10 +1013,10 @@ finops:
 - has_sources: true
   method: derived
   name: Assembled Finops
-  primary_unit: agent
+  primary_unit: ''
   service_category: ''
   slug: assembled-finops
-  template: false
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/assembled.png
 json_schemas:
 - name: AssembledActivity
@@ -1060,7 +1068,7 @@ overview: 'Assembled publishes 4 API contracts, indexed on the [APIs.io](https:/
   The Assembled catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Assembled''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, and 65 more developer resources.'
+  Assembled''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, and 66 more developer resources.'
 plans:
 - name: Assembled Plans Pricing
   plan_count: 3
@@ -1068,7 +1076,7 @@ plans:
 - name: Assembled Price Estimates
   plan_count: 0
   slug: assembled-price-estimates
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Assembled Rate Limits
@@ -1099,14 +1107,14 @@ rules:
   slug: assembled-rules
 score:
   band: strong
-  composite: 64.1
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -1114,21 +1122,21 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 58.71
+    base: 57.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.12
+    uncapped: 63.14
   coverage:
     artifact_dirs: 39
-    catalog_earned: 75.0
+    catalog_earned: 72.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.6
+  delta: -1.0
   facets:
-    access_clarity: 53.2
+    access_clarity: 46.8
     contract_governance: 45.5
-    contract_quality: 65.9
+    contract_quality: 66.5
     developer_ergonomics: 58.7
     discoverability: 82.1
     operational_transparency: 47.6
@@ -1139,7 +1147,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 58.5
+  previous_composite: 64.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1159,10 +1167,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 50.0

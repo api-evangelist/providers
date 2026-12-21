@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-12-12'
+  score: 40.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -130,7 +134,7 @@ common:
   url: finops/finch-finops.yml
 - group: other
   href: https://artifacts.apis.io/finch/capabilities/finch-capability-edges.yml
-  title: ''
+  title: Finch Business Capability Map
   type: CapabilityMap
   url: capabilities/finch-capability-edges.yml
 - group: agent
@@ -193,6 +197,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.tryfinch.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.tryfinch.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -228,12 +236,12 @@ overview: 'Finch publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Finch catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Finch''s developer surface includes authentication, documentation, API reference, signup flow, pricing, engineering blog, changelog, and 13 more developer resources.'
+  Finch''s developer surface includes authentication, documentation, API reference, signup flow, pricing, engineering blog, changelog, and 14 more developer resources.'
 plans:
 - name: Finch Plans Pricing
   plan_count: 3
   slug: finch-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Finch Rate Limits
@@ -253,14 +261,14 @@ rules:
   slug: finch-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 43.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.2
+      contribution: -0.8
       facet: regulatory
       mean: 18.8
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -270,9 +278,9 @@ score:
       weight: 0.1
     base: 44.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.78
+    uncapped: 43.19
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -286,7 +294,7 @@ score:
     developer_ergonomics: 30.2
     discoverability: 75.0
     operational_transparency: 45.2
-  previous_composite: 42.4
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     contracts:
@@ -300,9 +308,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

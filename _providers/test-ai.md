@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: gRPC service that classifies UI element screenshots into semantic labels. A single RPC, ClassifyElements, takes a map of element id to PNG bytes plus a label hint, a confidence threshold and a weaker-
@@ -79,7 +83,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/test-ai/capabilities/test-ai-capability-edges.yml
-  title: ''
+  title: test.ai Business Capability Map
   type: CapabilityMap
   url: capabilities/test-ai-capability-edges.yml
 - group: other
@@ -88,7 +92,7 @@ common:
   type: Overlay
   url: overlays/test-ai-opentestdata-overlay.yaml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/testdotai/opentestdata-api/blob/master/LICENSE
 - group: build
@@ -167,7 +171,7 @@ plans:
 - name: test.ai Plans Pricing
   plan_count: 0
   slug: test-ai-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: test.ai Rate Limits
@@ -219,8 +223,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Komga REST API providing access to libraries, series, books and user management.
@@ -109,21 +113,21 @@ overview: 'Komga is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Komga''s developer surface includes changelog, API reference, getting-started guide, engineering blog, support, and 6 more developer resources.'
-random_paper: 23
+random_paper: 7
 score:
   band: emerging
-  composite: 12.9
+  composite: 12.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.58
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 4.6
       weight: 0.15
     base: 14.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.85
+    uncapped: 12.81
   coverage:
     artifact_dirs: 13
     catalog_earned: 35.0
@@ -139,7 +143,7 @@ score:
     developer_ergonomics: 25.6
     discoverability: 62.5
     operational_transparency: 19.0
-  previous_composite: 13.0
+  previous_composite: 12.9
   provenance:
     conformance: derived
     mcp: unknown
@@ -148,9 +152,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

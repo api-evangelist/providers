@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -87,21 +91,21 @@ name: Isengard Industries
 nav: Providers
 network: true
 overview: Isengard Industries is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Defense, Counter-UAS, Counter-Drone, and Autonomous Systems.
-random_paper: 23
+random_paper: 27
 score:
   band: minimal
   composite: 6.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.44
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 12.2
       weight: 0.15
     base: 6.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.28
+    uncapped: 6.34
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -129,9 +133,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -142,7 +146,7 @@ security:
 - kind: domain-security
   name: Isengard Industries Domain Security
   slug: isengard-industries-inc-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 - kind: vulnerability-disclosure
   name: Isengard Industries Vulnerability Disclosure
   slug: isengard-industries-inc-vulnerability-disclosure

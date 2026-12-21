@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The Grafana Loki HTTP API — 40 documented endpoints for pushing logs (native and OTLP), querying with LogQL over instants and ranges, discovering labels, series, patterns and detected fields, streamin
@@ -69,7 +73,7 @@ common:
   type: BlogRSS
   url: https://grafana.com/blog/index.xml
 - group: commercial
-  title: ''
+  title: AGPL-3.0
   type: License
   url: https://github.com/grafana/loki/blob/main/LICENSE
 - group: company
@@ -125,11 +129,11 @@ common:
   type: PrivacyPolicy
   url: https://grafana.com/legal/privacy-policy/
 - group: auth
-  title: ''
+  title: Grafana Labs security advisories and vulnerability disclosure
   type: Security
   url: https://grafana.com/security/
 - group: auth
-  title: ''
+  title: 'Grafana Labs security compliance: ISO 27001, SOC 2 Type 2, PCI DSS, GDPR, CSA STAR, FedRAMP High'
   type: Compliance
   url: https://grafana.com/legal/security-compliance/
 - group: auth
@@ -138,12 +142,12 @@ common:
   type: TrustCenter
   url: security/grafana-loki-trust-center.yml
 - group: operate
-  title: ''
+  title: Grafana Cloud Status
   type: StatusPage
   url: https://status.grafana.com/
 - group: operate
   href: https://artifacts.apis.io/grafana-loki/lifecycle/grafana-loki-lifecycle.yml
-  title: ''
+  title: Loki deprecated endpoints and upgrade guide
   type: Deprecation
   url: lifecycle/grafana-loki-lifecycle.yml
 - group: design
@@ -178,7 +182,7 @@ common:
   url: conventions/grafana-loki-conventions.yml
 - group: design
   href: https://artifacts.apis.io/grafana-loki/conventions/grafana-loki-conventions.yml
-  title: ''
+  title: Retry, idempotency and reversibility semantics
   type: Idempotency
   url: conventions/grafana-loki-conventions.yml
 - group: design
@@ -203,12 +207,12 @@ common:
   url: packages/grafana-loki-packages.yml
 - group: build
   href: https://artifacts.apis.io/grafana-loki/packages/grafana-loki-packages.yml
-  title: ''
+  title: First-party libraries and distributions (Go push contract module, Helm charts, images)
   type: SDKs
   url: packages/grafana-loki-packages.yml
 - group: build
   href: https://artifacts.apis.io/grafana-loki/cli/grafana-loki-cli.yml
-  title: ''
+  title: LogCLI
   type: CLI
   url: cli/grafana-loki-cli.yml
 - group: start
@@ -243,32 +247,32 @@ common:
   url: well-known/grafana-loki-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/llms/grafana-loki-llms.txt
-  title: ''
+  title: grafana.com/llms.txt (Grafana Labs site-wide, saved verbatim)
   type: LLMsTxt
   url: llms/grafana-loki-llms.txt
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/skills/_index.yml
-  title: ''
+  title: Grafana Loki agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-query-logs.md
-  title: ''
+  title: Query logs from Grafana Loki
   type: AgentSkill
   url: skills/grafana-loki-query-logs.md
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-push-logs.md
-  title: ''
+  title: Push logs into Grafana Loki
   type: AgentSkill
   url: skills/grafana-loki-push-logs.md
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-delete-logs.md
-  title: ''
+  title: Delete logs from Grafana Loki and cancel within the window
   type: AgentSkill
   url: skills/grafana-loki-delete-logs.md
 - group: agent
   href: https://artifacts.apis.io/grafana-loki/skills/grafana-loki-manage-alerting-rules.md
-  title: ''
+  title: Manage Loki alerting and recording rules
   type: AgentSkill
   url: skills/grafana-loki-manage-alerting-rules.md
 - group: commercial
@@ -297,7 +301,7 @@ common:
   type: DataLicense
   url: data-license/grafana-loki-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/grafana/grafana-loki-datasource
 created: '2026-08-27'
@@ -331,7 +335,7 @@ plans:
 - name: Grafana Loki Price Estimates
   plan_count: 0
   slug: grafana-loki-price-estimates
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 14
   name: Grafana Loki Rate Limits
@@ -343,18 +347,18 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 66.1
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     base: 61.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.09
+    uncapped: 66.05
   coverage:
     artifact_dirs: 32
     catalog_earned: 64.0
@@ -362,7 +366,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
@@ -370,7 +374,7 @@ score:
     developer_ergonomics: 80.8
     discoverability: 80.0
     operational_transparency: 78.6
-  previous_composite: 66.0
+  previous_composite: 66.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -380,9 +384,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

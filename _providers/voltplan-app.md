@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 1
@@ -110,7 +114,7 @@ artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/voltplan-app/capabilities/voltplan-app-capability-edges.yml
-  title: ''
+  title: VoltPlan Business Capability Map
   type: CapabilityMap
   url: capabilities/voltplan-app-capability-edges.yml
 - group: agent
@@ -248,7 +252,7 @@ overview: 'VoltPlan publishes 1 API contract, indexed on the [APIs.io](https://a
 
 
   VoltPlan''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, and 17 more developer resources.'
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -264,14 +268,14 @@ rules:
   slug: voltplan-app-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 41.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.13
+      contribution: 0.06
       facet: regulatory
       mean: 13.2
-      score: 12.3
+      score: 13.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -281,9 +285,9 @@ score:
       weight: 0.1
     base: 40.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.14
+    uncapped: 41.33
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -303,7 +307,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.9
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,9 +323,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 12.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

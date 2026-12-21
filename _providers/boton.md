@@ -27,25 +27,39 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/boton/hosts/boton-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/boton-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/boton/vendors/boton-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/boton-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/boton/security/boton-domain-security.yml
   title: ''
@@ -55,52 +69,64 @@ common:
   title: ''
   type: Website
   url: https://www.botonapp.com/
+coverage:
+  checked: '2026-12-14'
+  detail: Home page returns a JavaScript shell with no machine‑readable documentation
+  evidence:
+  - status: 200
+    url: https://www.botonapp.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-12-11'
-description: 'Boton is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by y-combinator) and added to the network as a stub for full-pipeline profiling.'
+description: Boton is a cloud‑based invoicing and expense management platform targeting small and medium businesses in Spanish‑speaking markets. The service enables users to register, track, and organize their invoices, automate tax calculations, and generate financial reports through a web interface and mobile apps. Boton emphasizes simplicity, compliance with local fiscal regulations, and integration with popular accounting tools, helping entrepreneurs streamline their financial workflows and maintain accurate records.
 layout: provider
 modified: '2026-12-11'
 name: Boton
 nav: Providers
 network: true
 overview: Boton is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 14
+random_paper: 26
 score:
   band: minimal
-  composite: 0.4
+  composite: 1.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
-    base: 2.68
+    base: 3.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 1.64
   coverage:
-    artifact_dirs: 2
-    catalog_earned: 15.0
+    artifact_dirs: 6
+    catalog_earned: 20.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 95.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 35.7
     operational_transparency: 0.0
-  provenance: null
+  previous_composite: 0.4
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

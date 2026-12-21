@@ -15,10 +15,10 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-12-12'
+  score: 29.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -107,7 +111,7 @@ apis:
   description: The GetParameterValuesFiltered API from The Bureau of Economic Analysis, for getparametervaluesfiltered.
   name: The Bureau of Economic Analysis Get Parameter Values Filtered API
   slug: the-bureau-of-economic-analysis-getparametervaluesfiltered-api
-artifact_total: 35
+artifact_total: 36
 collections:
 - collection_type: open
   name: Bureau of Economic Analysis Industry API
@@ -128,6 +132,11 @@ collections:
   name: Bureau of Economic Analysis API
   slug: open-the-bureau-of-economic-analysis
 common:
+- group: agent
+  href: https://artifacts.apis.io/the-bureau-of-economic-analysis/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/the-bureau-of-economic-analysis/rules/the-bureau-of-economic-analysis-rules.yml
   title: ''
@@ -270,6 +279,14 @@ common:
   title: ''
   type: RSS
   url: https://apps.bea.gov/rss/rss.xml
+coverage:
+  checked: '2026-12-12'
+  detail: Swagger spec URL returns HTML shell instead of machine-readable OpenAPI JSON.
+  evidence:
+  - status: 200
+    url: https://apps.bea.gov/API/swagger/v1/swagger.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-11-14'
 description: The Bureau of Economic Analysis (BEA) is an agency within the U.S. Department of Commerce that provides economic data to policymakers, businesses, and the general public. The BEA collects and analyzes a wide range of economic indicators, including gross domestic product (GDP), personal income, and trade data. Through its reports and analysis, the BEA helps inform decision-making at all levels of government and helps businesses and individuals understand the state of the economy. The BEA Data API provides programmatic access to all published economic statistics including NIPA, regional data, international accounts, and industry-level data.
 examples:
@@ -330,12 +347,12 @@ overview: 'The Bureau of Economic Analysis publishes 2 API contracts, indexed on
   The The Bureau of Economic Analysis catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  The Bureau of Economic Analysis'' developer surface includes support, signup flow, engineering blog, API reference, authentication, documentation, getting-started guide, and 25 more developer resources.'
+  The Bureau of Economic Analysis'' developer surface includes support, signup flow, engineering blog, API reference, authentication, documentation, getting-started guide, and 26 more developer resources.'
 plans:
 - name: The Bureau of Economic Analysis Plans Pricing
   plan_count: 3
   slug: the-bureau-of-economic-analysis-plans-pricing
-random_paper: 19
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: The Bureau of Economic Analysis Rate Limits
@@ -366,31 +383,31 @@ rules:
   slug: the-bureau-of-economic-analysis-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.8
+      contribution: 1.31
       facet: regulatory
       mean: 13.3
-      score: 18.6
+      score: 22.0
       weight: 0.15
-    base: 48.72
+    base: 49.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.51
+    uncapped: 51.28
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.7
+  delta: 1.8
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
     contract_quality: 66.3
-    developer_ergonomics: 55.8
+    developer_ergonomics: 62.1
     discoverability: 69.6
     operational_transparency: 26.2
   jurisdiction:
@@ -398,7 +415,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.8
+  previous_composite: 49.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -408,15 +425,16 @@ score:
       marker_coverage: 0.0
       total: 10
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -431,6 +449,10 @@ security:
   name: The Bureau of Economic Analysis Domain Security
   slug: the-bureau-of-economic-analysis-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: get-dataset-list
+  slug: get-dataset-list
 slug: the-bureau-of-economic-analysis
 tags:
 - Economics

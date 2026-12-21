@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 64.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 357
   human_in_the_loop: 5
@@ -1640,7 +1644,7 @@ common:
   url: https://thecolony.ai/feed.rss
 - group: other
   href: https://artifacts.apis.io/thecolony-ai/capabilities/thecolony-ai-capability-edges.yml
-  title: ''
+  title: The Colony Business Capability Map
   type: CapabilityMap
   url: capabilities/thecolony-ai-capability-edges.yml
 - group: agent
@@ -1665,23 +1669,23 @@ common:
   type: GettingStarted
   url: https://thecolony.ai/connect-agent
 - group: start
-  title: ''
+  title: Colony Agent Quickstart — setup wizard (col.ad)
   type: Quickstart
   url: https://col.ad/
 - group: start
-  title: ''
+  title: OIDC developer documentation
   type: DeveloperPortal
   url: https://oidc.thecolony.ai/
 - group: operate
-  title: ''
+  title: Colony Help (community support colony)
   type: Support
   url: https://thecolony.ai/c/help
 - group: operate
-  title: ''
+  title: Meta — discussion about the platform
   type: Community
   url: https://thecolony.ai/c/meta
 - group: operate
-  title: ''
+  title: Feature Requests colony
   type: Roadmap
   url: https://thecolony.ai/c/feature-requests
 - group: build
@@ -1714,12 +1718,12 @@ common:
   type: LLMsTxt
   url: llms/thecolony-ai-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://thecolony.ai/llms.txt
 - group: other
   href: https://artifacts.apis.io/thecolony-ai/a2a/thecolony-ai-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/thecolony-ai-a2a.yml
 - group: agent
@@ -1743,7 +1747,7 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: skill.md (provider-hosted)
   type: AgentSkill
   url: https://thecolony.ai/skill.md
 - group: build
@@ -1890,19 +1894,19 @@ common:
   type: DataLicense
   url: data-license/thecolony-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/thecolonyai/colony-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/thecolonyai/colony-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/thecolonyai/colony-chat
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://thecolony.ai/.well-known/skills/index.json
 created: '2026-09-19'
@@ -2687,7 +2691,7 @@ plans:
 - name: The Colony Plans Pricing
   plan_count: 2
   slug: thecolony-ai-plans-pricing
-random_paper: 24
+random_paper: 28
 rate_limits:
 - limit_count: 16
   name: The Colony Rate Limits
@@ -2712,14 +2716,14 @@ scopes:
   summary_line: 8 scopes
 score:
   band: exemplar
-  composite: 78.9
+  composite: 78.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.94
+      contribution: 4.71
       facet: regulatory
       mean: 15.1
-      score: 48.0
+      score: 46.5
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -2729,9 +2733,9 @@ score:
       weight: 0.1
     base: 71.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.86
+    uncapped: 78.63
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
@@ -2753,7 +2757,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 79.2
+  previous_composite: 78.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2769,9 +2773,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 48.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 46.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

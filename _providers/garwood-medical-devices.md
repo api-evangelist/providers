@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -88,21 +92,21 @@ name: Garwood Medical Devices
 nav: Providers
 network: true
 overview: Garwood Medical Devices is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Medical Devices, Implant Infection Control, and FDA Investigation.
-random_paper: 7
+random_paper: 23
 score:
   band: minimal
   composite: 6.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.87
+      contribution: -0.91
       facet: regulatory
       mean: 12.1
-      score: 6.3
+      score: 6.0
       weight: 0.15
     base: 6.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.1
+    uncapped: 6.06
   coverage:
     artifact_dirs: 8
     catalog_earned: 20.0
@@ -132,9 +136,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 6.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -145,7 +149,7 @@ security:
 - kind: domain-security
   name: Garwood Medical Devices Domain Security
   slug: garwood-medical-devices-domain-security
-  summary_line: TLSv1.2
+  summary_line: TLSv1.3
 slug: garwood-medical-devices
 tags:
 - Medical Devices

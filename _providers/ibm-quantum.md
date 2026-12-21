@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-12-12'
+  score: 32.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -346,62 +350,62 @@ common:
   url: https://www.postman.com/kinlaneapi/ibm-quantum/overview
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-audit-workloads-and-drill-into-job-workflow.yml
-  title: ''
+  title: IBM Quantum Audit Workloads and Drill Into Job
   type: Arazzo
   url: arazzo/ibm-quantum-audit-workloads-and-drill-into-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-backend-readiness-preflight-workflow.yml
-  title: ''
+  title: IBM Quantum Backend Readiness Preflight
   type: Arazzo
   url: arazzo/ibm-quantum-backend-readiness-preflight-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-cancel-running-job-workflow.yml
-  title: ''
+  title: IBM Quantum Cancel Running Job
   type: Arazzo
   url: arazzo/ibm-quantum-cancel-running-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-job-results-and-logs-workflow.yml
-  title: ''
+  title: IBM Quantum Job Results and Logs
   type: Arazzo
   url: arazzo/ibm-quantum-job-results-and-logs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-list-jobs-and-inspect-workflow.yml
-  title: ''
+  title: IBM Quantum List Jobs and Inspect
   type: Arazzo
   url: arazzo/ibm-quantum-list-jobs-and-inspect-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-negotiate-version-and-list-backends-workflow.yml
-  title: ''
+  title: IBM Quantum Negotiate Version and List Backends
   type: Arazzo
   url: arazzo/ibm-quantum-negotiate-version-and-list-backends-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-pause-session-and-confirm-workflow.yml
-  title: ''
+  title: IBM Quantum Pause Session and Confirm
   type: Arazzo
   url: arazzo/ibm-quantum-pause-session-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-select-backend-and-submit-job-workflow.yml
-  title: ''
+  title: IBM Quantum Select Backend and Submit Job
   type: Arazzo
   url: arazzo/ibm-quantum-select-backend-and-submit-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-session-run-and-close-workflow.yml
-  title: ''
+  title: IBM Quantum Session Run and Close
   type: Arazzo
   url: arazzo/ibm-quantum-session-run-and-close-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-submit-job-and-poll-results-workflow.yml
-  title: ''
+  title: IBM Quantum Submit Job and Poll Results
   type: Arazzo
   url: arazzo/ibm-quantum-submit-job-and-poll-results-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-tag-job-and-verify-workflow.yml
-  title: ''
+  title: IBM Quantum Tag Job and Verify
   type: Arazzo
   url: arazzo/ibm-quantum-tag-job-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm-quantum/arazzo/ibm-quantum-usage-aware-job-submission-workflow.yml
-  title: ''
+  title: IBM Quantum Usage-Aware Job Submission
   type: Arazzo
   url: arazzo/ibm-quantum-usage-aware-job-submission-workflow.yml
 - group: start
@@ -421,11 +425,11 @@ common:
   type: Documentation
   url: https://quantum.cloud.ibm.com/docs/api/qiskit-runtime-rest
 - group: docs
-  title: ''
+  title: Qiskit Runtime OpenAPI specification
   type: OpenAPI
   url: https://quantum.cloud.ibm.com/api/openapi.json
 - group: commercial
-  title: ''
+  title: Plans overview
   type: Pricing
   url: https://quantum.cloud.ibm.com/docs/en/guides/plans-overview
 - group: commercial
@@ -433,19 +437,19 @@ common:
   type: Pricing
   url: https://www.ibm.com/quantum/pricing
 - group: start
-  title: ''
+  title: Get Started
   type: GettingStarted
   url: https://docs.quantum.ibm.com/start
 - group: start
-  title: ''
+  title: IBM Quantum Composer
   type: Sandbox
   url: https://quantum.cloud.ibm.com/composer
 - group: learn
-  title: ''
+  title: IBM Quantum Learning
   type: Training
   url: https://quantum.cloud.ibm.com/learning
 - group: operate
-  title: ''
+  title: IBM Quantum Network
   type: Community
   url: https://www.ibm.com/quantum/network
 - group: company
@@ -465,7 +469,7 @@ common:
   type: Signup
   url: https://cloud.ibm.com/registration
 - group: auth
-  title: ''
+  title: IBM Cloud IAM
   type: Authentication
   url: https://www.ibm.com/cloud/iam
 - group: commercial
@@ -485,59 +489,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/Qiskit
 - group: build
-  title: ''
+  title: Qiskit Community GitHub
   type: GitHubOrganization
   url: https://github.com/qiskit-community
 - group: build
-  title: ''
+  title: Qiskit SDK (Python + Rust)
   type: SDKs
   url: https://github.com/Qiskit/qiskit
 - group: build
-  title: ''
+  title: qiskit-ibm-runtime — Python client
   type: SDKs
   url: https://github.com/Qiskit/qiskit-ibm-runtime
 - group: build
-  title: ''
+  title: qiskit-ibm-runtime-c — C / Rust client
   type: SDKs
   url: https://github.com/Qiskit/qiskit-ibm-runtime-c
 - group: build
-  title: ''
+  title: qiskit-ibm-catalog — Qiskit Functions client
   type: SDKs
   url: https://github.com/Qiskit/qiskit-ibm-catalog
 - group: build
-  title: ''
+  title: Qiskit Aer — high-performance simulator
   type: SDKs
   url: https://github.com/Qiskit/qiskit-aer
 - group: build
-  title: ''
+  title: Qiskit Serverless
   type: Tools
   url: https://github.com/Qiskit/qiskit-serverless
 - group: build
-  title: ''
+  title: Qiskit Fermions
   type: Tools
   url: https://github.com/Qiskit/qiskit-fermions
 - group: build
-  title: ''
+  title: Qiskit Ecosystem registry
   type: CodeExamples
   url: https://github.com/Qiskit/ecosystem
 - group: docs
-  title: ''
+  title: Qiskit Documentation source
   type: Documentation
   url: https://github.com/Qiskit/documentation
 - group: build
-  title: ''
+  title: qiskit on PyPI
   type: Package
   url: https://pypi.org/project/qiskit/
 - group: build
-  title: ''
+  title: qiskit-ibm-runtime on PyPI
   type: Package
   url: https://pypi.org/project/qiskit-ibm-runtime/
 - group: operate
-  title: ''
+  title: Qiskit Slack
   type: Forums
   url: https://qisk.it/join-slack
 - group: operate
-  title: ''
+  title: Qiskit on Stack Overflow
   type: Forums
   url: https://stackoverflow.com/questions/tagged/qiskit
 - group: commercial
@@ -676,14 +680,14 @@ rules:
   slug: ibm-quantum-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 61.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -693,7 +697,7 @@ score:
       weight: 0.1
     base: 59.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.38
+    uncapped: 61.59
   coverage:
     artifact_dirs: 28
     catalog_earned: 65.0
@@ -701,7 +705,7 @@ score:
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 72.3
     contract_governance: 27.3
@@ -722,9 +726,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

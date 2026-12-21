@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
@@ -94,7 +98,7 @@ artifact_total: 23
 common:
 - group: other
   href: https://artifacts.apis.io/govseer-com/capabilities/govseer-com-capability-edges.yml
-  title: ''
+  title: Govseer Business Capability Map
   type: CapabilityMap
   url: capabilities/govseer-com-capability-edges.yml
 - group: design
@@ -283,10 +287,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -296,9 +300,9 @@ score:
       weight: 0.1
     base: 48.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.63
+    uncapped: 48.65
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
@@ -333,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

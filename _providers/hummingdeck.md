@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -59,61 +63,166 @@ apis:
   baseurl_source: declared
   description: The Companies API from HummingDeck — 1 operation(s) for companies.
   name: HummingDeck Companies API
+  phrasing_intents:
+  - id: searchCompanies
+    intent: Find a company by name or domain
+    question: How do I find a company by its exact name?
+  - id: findOrCreateCompany
+    intent: Find or create a company
+    question: How do I create a company if it doesn't exist yet?
+  phrasing_ops: 2
   slug: hummingdeck-companies-api
 - baseURL: https://app.hummingdeck.com/api/v1
   baseurl_source: declared
   description: The Contacts API from HummingDeck — 1 operation(s) for contacts.
   name: HummingDeck Contacts API
+  phrasing_intents:
+  - id: searchContacts
+    intent: Find a contact by email
+    question: How do I find a contact's profile by their email address?
+  - id: findOrCreateContact
+    intent: Find or create a contact
+    question: How do I create a contact if they don't exist yet?
+  phrasing_ops: 2
   slug: hummingdeck-contacts-api
 - baseURL: https://app.hummingdeck.com/api/v1
   baseurl_source: declared
   description: The Decisions API from HummingDeck — 1 operation(s) for decisions.
   name: HummingDeck Decisions API
+  phrasing_intents:
+  - id: listDecisions
+    intent: List recent proposal decisions
+    question: What accept or decline decisions have been made on documents in my workspace?
+  phrasing_ops: 1
   slug: hummingdeck-decisions-api
 - baseURL: https://app.hummingdeck.com/api/v1
   baseurl_source: declared
   description: The Decks API from HummingDeck — 2 operation(s) for decks.
   name: HummingDeck Decks API
+  phrasing_intents:
+  - id: searchDocuments
+    intent: Find documents by title
+    question: How do I find a deck by its title?
+  - id: uploadDocument
+    intent: Upload a new document to the library
+    question: How do I add a new PDF or presentation to the team library?
+  - id: replaceDocument
+    intent: Replace an existing document file
+    question: How do I replace a document's file without losing its title or room placements?
+  phrasing_ops: 3
   slug: hummingdeck-decks-api
 - baseURL: https://app.hummingdeck.com/api/v1
   baseurl_source: declared
   description: The Emails API from HummingDeck — 1 operation(s) for emails.
   name: HummingDeck Emails API
+  phrasing_intents:
+  - id: listEmailCaptures
+    intent: List recent email captures
+    question: What emails have been captured into HummingDeck recently?
+  phrasing_ops: 1
   slug: hummingdeck-emails-api
 - baseURL: https://app.hummingdeck.com/api/v1
   baseurl_source: declared
   description: The Hooks API from HummingDeck — 2 operation(s) for hooks.
   name: HummingDeck Hooks API
+  phrasing_intents:
+  - id: subscribeWebhook
+    intent: Subscribe a callback URL to events
+    question: How does Zapier register a callback URL to receive HummingDeck events?
+  - id: unsubscribeWebhook
+    intent: Unsubscribe a webhook callback
+    question: How does Zapier remove a webhook subscription?
+  phrasing_ops: 2
   slug: hummingdeck-hooks-api
 - baseURL: https://app.hummingdeck.com/api/v1
   baseurl_source: declared
   description: The Me API from HummingDeck — 1 operation(s) for me.
   name: HummingDeck Me API
+  phrasing_intents:
+  - id: getMe
+    intent: Check my authentication and team
+    question: Is my API key working?
+  phrasing_ops: 1
   slug: hummingdeck-me-api
 - baseURL: https://app.hummingdeck.com/api/v1
   baseurl_source: declared
   description: The Room Labels API from HummingDeck — 2 operation(s) for room labels.
   name: HummingDeck Room Labels API
+  phrasing_intents:
+  - id: listRoomLabels
+    intent: List room labels
+    question: What labels exist in my workspace?
+  - id: createRoomLabel
+    intent: Create a room label
+    question: How do I create a label to tag rooms?
+  - id: updateRoomLabel
+    intent: Update a room label
+    question: Can I rename or recolor an existing label?
+  - id: deleteRoomLabel
+    intent: Delete a room label
+    question: How do I remove a label from my workspace?
+  phrasing_ops: 4
   slug: hummingdeck-room-labels-api
 - baseURL: https://app.hummingdeck.com/api/v1
   baseurl_source: declared
   description: The Room Views API from HummingDeck — 1 operation(s) for room views.
   name: HummingDeck Room Views API
+  phrasing_intents:
+  - id: listRoomViews
+    intent: List room entries across the workspace
+    question: Which rooms have people entered recently?
+  phrasing_ops: 1
   slug: hummingdeck-room-views-api
 - baseURL: https://app.hummingdeck.com/api/v1
   baseurl_source: declared
   description: The Rooms API from HummingDeck — 22 operation(s) for rooms.
   name: HummingDeck Rooms API
+  phrasing_intents:
+  - id: listRooms
+    intent: List rooms in the workspace
+    question: Which rooms exist in my workspace?
+  - id: createRoom
+    intent: Create a room with documents and a link
+    question: How do I create a room for a company with documents and a Restricted link?
+  - id: getRoom
+    intent: Get a room and its items
+    question: What tabs and items are in a room?
+  - id: updateRoom
+    intent: Rename or reassign a room
+    question: How do I rename a room or change its welcome message?
+  - id: listRoomLinks
+    intent: List a room's audience links
+    question: Who has access to a room through its audience links?
+  - id: createRoomLink
+    intent: Create an audience link on a room
+    question: How do I create a Restricted link for a company?
+  - id: updateRoomLink
+    intent: Turn a room link on or off
+    question: How do I turn a room link off?
+  - id: archiveRoom
+    intent: Archive a room
+    question: How do I retire a room so its links stop working?
+  phrasing_ops: 29
   slug: hummingdeck-rooms-api
 - baseURL: https://app.hummingdeck.com/api/v1
   baseurl_source: declared
   description: The Shares API from HummingDeck — 1 operation(s) for shares.
   name: HummingDeck Shares API
+  phrasing_intents:
+  - id: createShare
+    intent: Create a tracked share link
+    question: How do I generate a tracked link to share a deck with someone?
+  phrasing_ops: 1
   slug: hummingdeck-shares-api
 - baseURL: https://app.hummingdeck.com/api/v1
   baseurl_source: declared
   description: The Views API from HummingDeck — 1 operation(s) for views.
   name: HummingDeck Views API
+  phrasing_intents:
+  - id: listViews
+    intent: List recent document views
+    question: Which documents has my team viewed recently?
+  phrasing_ops: 1
   slug: hummingdeck-views-api
 artifact_total: 42
 common:
@@ -350,7 +459,7 @@ plans:
 - name: HummingDeck Plans Pricing
   plan_count: 3
   slug: hummingdeck-plans-pricing
-random_paper: 16
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -371,7 +480,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.3
+  composite: 62.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -386,25 +495,25 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 55.38
+    base: 55.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.33
+    uncapped: 62.4
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 72.6
+    contract_quality: 72.9
     developer_ergonomics: 39.0
     discoverability: 73.2
     operational_transparency: 9.5
-  previous_composite: 62.5
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -425,8 +534,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

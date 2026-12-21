@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: InsiderAlpha provides an API for insider trading data as documented in the MCP docs.
@@ -160,21 +164,21 @@ plans:
 - name: InsiderAlpha Plans Pricing
   plan_count: 3
   slug: insideralpha-ai-plans-pricing
-random_paper: 3
+random_paper: 35
 score:
   band: thin
-  composite: 27.3
+  composite: 27.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.35
+      contribution: 1.28
       facet: regulatory
       mean: 20.6
-      score: 29.6
+      score: 29.1
       weight: 0.15
     base: 25.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.27
+    uncapped: 27.19
   coverage:
     artifact_dirs: 11
     catalog_earned: 44.0
@@ -196,7 +200,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.4
+  previous_composite: 27.3
   provenance:
     mcp: unknown
   regulatory:
@@ -204,9 +208,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 29.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

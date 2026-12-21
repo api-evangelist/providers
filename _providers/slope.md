@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -160,7 +164,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/slope/capabilities/slope-capability-edges.yml
-  title: ''
+  title: Slope Business Capability Map
   type: CapabilityMap
   url: capabilities/slope-capability-edges.yml
 - group: company
@@ -308,22 +312,22 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/slope/arazzo/slope-create-order-and-finalize.yml
-  title: ''
+  title: Create a Slope order and finalize it
   type: Arazzo
   url: arazzo/slope-create-order-and-finalize.yml
 - group: design
   href: https://artifacts.apis.io/slope/arazzo/slope-refund-order.yml
-  title: ''
+  title: Refund a finalized Slope order
   type: Arazzo
   url: arazzo/slope-refund-order.yml
 - group: design
   href: https://artifacts.apis.io/slope/arazzo/slope-repay-order.yml
-  title: ''
+  title: Estimate and repay a Slope order
   type: Arazzo
   url: arazzo/slope-repay-order.yml
 - group: design
   href: https://artifacts.apis.io/slope/arazzo/slope-sandbox-approve-order.yml
-  title: ''
+  title: Simulate an approved order in the sandbox
   type: Arazzo
   url: arazzo/slope-sandbox-approve-order.yml
 - group: commercial
@@ -366,7 +370,7 @@ overview: 'Slope publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Slope''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, sandbox, changelog, and 34 more developer resources.'
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Slope Rate Limits
@@ -386,24 +390,24 @@ rules:
   slug: slope-rules
 score:
   band: developing
-  composite: 51.4
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 18.1
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 49.71
+    base: 49.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.41
+    uncapped: 48.87
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -411,15 +415,15 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.5
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 58.4
+    contract_quality: 58.7
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 39.3
-  previous_composite: 51.7
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -435,13 +439,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/slope/slope-2026-08-17T081924.png
 security:
 - kind: authentication

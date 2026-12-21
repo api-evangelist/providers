@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Bloomberg Add-in for Microsoft Excel provides formula functions including BDP (Bloomberg Data Point), BDH (Bloomberg Data History), BDS (Bloomberg Data Set), and BQL for accessing Bloomberg data d
@@ -108,7 +112,7 @@ common:
   type: Website
   url: https://bloomberg.com
 - group: other
-  title: ''
+  title: Bloomberg
   type: ParentCompany
   url: https://apis.io/providers/bloomberg/
 - group: auth
@@ -160,6 +164,16 @@ coverage:
   checked: '2026-11-25'
   detail: The Bloomberg Excel Add-in (BDP/BDH/BDS/BQL) is a Terminal-bundled desktop plug-in with no public HTTP contract; developer.bloomberg.com renders only a login link (/wisp/login) and the professional support pages refuse anonymous fetches.
   evidence:
+  - status: 401
+    url: https://api.bloomberg.com/mcp
+  - status: 403
+    url: https://bloomberg.com/mcp
+  - status: 403
+    url: https://www.bloomberg.com/mcp
+  - status: 403
+    url: https://developer.bloomberg.com/api/mcp
+  - status: 403
+    url: https://bloomberg.com
   - status: 200
     url: https://developer.bloomberg.com/
   - status: 403
@@ -203,33 +217,33 @@ plans:
 - name: Bloomberg Excel Plug-ins Plans Pricing
   plan_count: 3
   slug: bloomberg-excel-plug-ins-plans-pricing
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Bloomberg Excel Plug-ins Rate Limits
   slug: bloomberg-excel-plug-ins-rate-limits
 score:
   band: emerging
-  composite: 22.7
+  composite: 22.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.35
+      contribution: 1.59
       facet: regulatory
       mean: 20.6
-      score: 29.6
+      score: 31.2
       weight: 0.15
     base: 21.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.66
+    uncapped: 22.9
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 43.0
     catalog_earned_first_party: 0.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 34.0
     contract_governance: 0.0
@@ -237,16 +251,16 @@ score:
     developer_ergonomics: 23.3
     discoverability: 76.8
     operational_transparency: 16.7
-  previous_composite: 22.8
+  previous_composite: 22.7
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 29.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

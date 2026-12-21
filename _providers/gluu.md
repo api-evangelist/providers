@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 150
   human_in_the_loop: 7
@@ -1606,7 +1610,7 @@ common:
   url: finops/gluu-finops.yml
 - group: other
   href: https://artifacts.apis.io/gluu/capabilities/gluu-capability-edges.yml
-  title: ''
+  title: Gluu Business Capability Map
   type: CapabilityMap
   url: capabilities/gluu-capability-edges.yml
 - group: other
@@ -1701,6 +1705,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/gluufederation
+- group: build
+  title: ''
+  type: Integrations
+  url: https://gluu.org/partners/
 - group: agent
   href: https://artifacts.apis.io/gluu/agentic-access/gluu-agentic-access.yml
   title: ''
@@ -1857,7 +1865,7 @@ overview: 'Gluu publishes 12 API contracts, indexed on the [APIs.io](https://api
   The Gluu catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Gluu''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, pricing, and 43 more developer resources.'
+  Gluu''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, pricing, and 44 more developer resources.'
 plans:
 - name: Gluu Plans Pricing
   plan_count: 6
@@ -1865,7 +1873,7 @@ plans:
 - name: Gluu Price Estimates
   plan_count: 0
   slug: gluu-price-estimates
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Gluu Rate Limits
@@ -1890,24 +1898,24 @@ scopes:
   summary_line: 162 scopes · clientCredentials
 score:
   band: strong
-  composite: 65.8
+  composite: 63.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 59.96
+    base: 60.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.8
+    uncapped: 63.24
   coverage:
     artifact_dirs: 42
     catalog_earned: 54.5
@@ -1915,15 +1923,15 @@ score:
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.6
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 55.4
+    contract_quality: 55.6
     developer_ergonomics: 80.8
     discoverability: 68.3
     operational_transparency: 40.5
-  previous_composite: 65.7
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1939,13 +1947,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/gluu/gluu-2026-06-20T181925.png
 security:
 - kind: authentication

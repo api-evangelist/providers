@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'StackShield REST API v1 provides endpoints for managing checks, scans, and security tests. All endpoints require an Authorization: Bearer token.'
@@ -62,7 +66,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/stackshield-io/capabilities/stackshield-io-capability-edges.yml
-  title: ''
+  title: StackShield Business Capability Map
   type: CapabilityMap
   url: capabilities/stackshield-io-capability-edges.yml
 - group: operate
@@ -188,8 +192,8 @@ coverage:
   evidence:
   - status: 200
     url: https://stackshield.io/docs/api
-  reason: no-machine-readable-spec
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-11-25'
 description: StackShield provides continuous security monitoring for Laravel applications, detecting vulnerabilities, misconfigurations, and exposed debug tools. Founded in 2025, the platform offers free scanning tools, paid monitoring, and integrates with development workflows to keep applications secure from external attacks.
 image: https://stackshield.io/og/title.png?eyebrow=StackShield&subtitle=Attackers%20scan%20your%20Laravel%20app%20the%20moment%20you%20deploy.%20StackShield%20runs%2030%2B%20external%20security%20checks%20on%20every%20deploy%20and%20alerts%20you%20before%20they%20find%20a%20gap.&title=Laravel%20Security%20Monitoring%20%26%20Scanner&signature=c51f431a1f0bf8a6c248412f545b2017890e0a9879b3e008c077ba5932a78ed0
@@ -233,7 +237,7 @@ plans:
 - name: StackShield Plans Pricing
   plan_count: 4
   slug: stackshield-io-plans-pricing
-random_paper: 0
+random_paper: 28
 rate_limits:
 - limit_count: 2
   name: StackShield Rate Limits
@@ -253,26 +257,26 @@ rules:
   slug: stackshield-io-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 46.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     base: 45.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.44
+    uncapped: 46.58
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 72.8
     catalog_earned_first_party: 20.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
@@ -286,7 +290,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.6
+  previous_composite: 46.4
   provenance:
     conformance: first-party
     contracts:
@@ -300,9 +304,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -83,7 +87,7 @@ common:
   url: rate-limits/kardinal-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/kardinal/capabilities/kardinal-capability-edges.yml
-  title: ''
+  title: Kardinal Business Capability Map
   type: CapabilityMap
   url: capabilities/kardinal-capability-edges.yml
 - group: company
@@ -127,7 +131,7 @@ common:
   type: Pricing
   url: https://kardinal.ai/route-optimization-api/
 - group: commercial
-  title: ''
+  title: Terms of Service (Laskar mobile application)
   type: TermsOfService
   url: https://kardinal.ai/terms-of-service-laskar/
 - group: commercial
@@ -287,7 +291,7 @@ plans:
 - name: Kardinal Plans Pricing
   plan_count: 2
   slug: kardinal-plans-pricing
-random_paper: 26
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Kardinal Rate Limits
@@ -307,14 +311,14 @@ rules:
   slug: kardinal-rules
 score:
   band: developing
-  composite: 52.5
+  composite: 52.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.79
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -324,7 +328,7 @@ score:
       weight: 0.1
     base: 52.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.47
+    uncapped: 52.74
   coverage:
     artifact_dirs: 39
     catalog_earned: 52.5
@@ -348,7 +352,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 52.3
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -364,9 +368,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

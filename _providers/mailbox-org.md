@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -26,20 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-21'
+  score: 24.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Mailbox provides an email and collaboration API documented at the welcome page.
@@ -189,18 +196,18 @@ rules:
   slug: mailbox-org-rules
 score:
   band: emerging
-  composite: 24.8
+  composite: 25.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.77
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 26.9
       weight: 0.15
-    base: 23.7
+    base: 23.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.81
+    uncapped: 25.66
   coverage:
     artifact_dirs: 20
     catalog_earned: 51.8
@@ -208,12 +215,12 @@ score:
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 20.2
-    developer_ergonomics: 26.2
+    contract_quality: 22.4
+    developer_ergonomics: 24.4
     discoverability: 76.8
     operational_transparency: 23.8
   needs_work:
@@ -222,7 +229,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.8
+  previous_composite: 25.0
   provenance:
     conformance: derived
     contracts:
@@ -236,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 26.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

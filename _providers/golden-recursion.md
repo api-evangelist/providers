@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,16 +66,46 @@ apis:
   baseurl_source: declared
   description: The Entity API API from Golden Recursion — 2 operation(s) for entity api.
   name: Golden Recursion Entity API
+  phrasing_intents:
+  - id: public_api_entities_list
+    intent: List entities
+    question: Which entities exist in my Golden account?
+  - id: public_api_entities_retrieve
+    intent: Get an entity
+    question: How do I look up one entity by ID?
+  phrasing_ops: 2
   slug: golden-recursion-entity-api-api
 - baseURL: https://golden.com/api/v2/public
   baseurl_source: declared
   description: The Query API API from Golden Recursion — 2 operation(s) for query api.
   name: Golden Recursion Query API
+  phrasing_intents:
+  - id: public_api_queries_results_list
+    intent: Get the results of a saved query
+    question: How do I fetch the results of a saved query by its ID?
+  - id: public_api_queries_permalink_list
+    intent: Get the results of a query from its permalink
+    question: How do I run a query using its permalink?
+  phrasing_ops: 2
   slug: golden-recursion-query-api-api
 - baseURL: https://golden.com/api/v2/public
   baseurl_source: declared
   description: The Schema API API from Golden Recursion — 4 operation(s) for schema api.
   name: Golden Recursion Schema API
+  phrasing_intents:
+  - id: public_api_schema_entityTypes_list
+    intent: List entity types in the schema
+    question: Which entity types are defined in the Golden schema?
+  - id: public_api_schema_entityTypes_retrieve
+    intent: Get one entity type definition
+    question: What fields and constraints does a specific entity type have?
+  - id: public_api_schema_predicates_list
+    intent: List predicates in the schema
+    question: Which predicates are defined in the Golden schema?
+  - id: public_api_schema_predicates_retrieve
+    intent: Get one predicate definition
+    question: What does a specific predicate constrain in the schema?
+  phrasing_ops: 4
   slug: golden-recursion-schema-api-api
 arazzos:
 - description: Introspect the predicate schema, search entities by type, then retrieve the full cited entity.
@@ -210,12 +244,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/golden-recursion/arazzo/golden-recursion-enrich-entity.yml
-  title: ''
+  title: Discover schema then enrich an entity
   type: Arazzo
   url: arazzo/golden-recursion-enrich-entity.yml
 - group: design
   href: https://artifacts.apis.io/golden-recursion/arazzo/golden-recursion-saved-query.yml
-  title: ''
+  title: Run a saved query by permalink
   type: Arazzo
   url: arazzo/golden-recursion-saved-query.yml
 - group: agent
@@ -291,7 +325,7 @@ plans:
 - name: Golden Recursion Plans Pricing
   plan_count: 4
   slug: golden-recursion-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Golden Recursion Rate Limits
@@ -311,18 +345,18 @@ rules:
   slug: golden-recursion-rules
 score:
   band: strong
-  composite: 55.5
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 19.5
       weight: 0.15
     base: 55.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.49
+    uncapped: 55.82
   coverage:
     artifact_dirs: 36
     catalog_earned: 68.5
@@ -330,7 +364,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.3
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -338,7 +372,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 52.4
+  previous_composite: 55.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -354,9 +388,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Unified in-process library API (fetchTicker, fetchOrderBook, createOrder, fetchBalance, etc.) across 100+ exchanges. Not an HTTP service; exchange REST/WebSocket endpoints belong to each exchange.
@@ -117,11 +121,11 @@ common:
   type: License
   url: https://github.com/ccxt/ccxt/blob/master/LICENSE.txt
 - group: build
-  title: ''
+  title: npm ccxt
   type: SDK
   url: https://www.npmjs.com/package/ccxt
 - group: build
-  title: ''
+  title: PyPI ccxt
   type: SDK
   url: https://pypi.org/project/ccxt/
 - group: build
@@ -133,7 +137,7 @@ common:
   type: ChangeLog
   url: https://docs.ccxt.com/docs/changelog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ccxt/ccxt-plugins
 coverage:
@@ -157,21 +161,21 @@ overview: 'CCXT is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   CCXT''s developer surface includes support, getting-started guide, documentation, SDKs, CLI, changelog, and 13 more developer resources.'
-random_paper: 14
+random_paper: 34
 score:
   band: emerging
-  composite: 22.3
+  composite: 22.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.25
+      contribution: -2.15
       facet: regulatory
       mean: 20.6
-      score: 5.6
+      score: 6.3
       weight: 0.15
     base: 24.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.31
+    uncapped: 22.41
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -179,7 +183,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -187,16 +191,16 @@ score:
     developer_ergonomics: 66.7
     discoverability: 75.0
     operational_transparency: 28.6
-  previous_composite: 20.9
+  previous_composite: 22.3
   provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 5.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

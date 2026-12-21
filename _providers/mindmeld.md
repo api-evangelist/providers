@@ -27,27 +27,31 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
-  title: ''
+  title: Cisco
   type: ParentCompany
   url: https://apis.io/providers/cisco/
 - group: operate
@@ -55,7 +59,7 @@ common:
   type: IssueTracker
   url: https://github.com/cisco/mindmeld/issues
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/cisco/mindmeld/blob/master/LICENSE
 - group: company
@@ -96,7 +100,7 @@ common:
   url: https://github.com/cisco/mindmeld/releases
 - group: operate
   href: https://artifacts.apis.io/mindmeld/changelog/mindmeld-changelog.yml
-  title: ''
+  title: MindMeld release history (artifact)
   type: ChangeLog
   url: changelog/mindmeld-changelog.yml
 - group: build
@@ -144,14 +148,14 @@ overview: 'MindMeld * is profiled on the [APIs.io](https://apis.io/) network. Ta
 random_paper: 2
 score:
   band: emerging
-  composite: 11.9
+  composite: 12.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.68
+      contribution: -2.49
       facet: regulatory
       mean: 17.9
-      score: 0.0
+      score: 1.3
       weight: 0.15
     - against: base
       contribution: 1.15
@@ -160,7 +164,7 @@ score:
       weight: 0.1
     base: 13.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.92
+    uncapped: 12.12
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -168,7 +172,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.2
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
@@ -179,16 +183,16 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 10.9
+  previous_composite: 11.9
   provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

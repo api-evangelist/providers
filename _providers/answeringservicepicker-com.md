@@ -167,7 +167,7 @@ overview: 'Answering Service Picker publishes 2 API contracts, indexed on the [A
 
 
   Answering Service Picker''s developer surface includes authentication, pricing, and 24 more developer resources.'
-random_paper: 13
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 53

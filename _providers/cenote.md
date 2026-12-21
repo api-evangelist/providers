@@ -1,0 +1,157 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: Cenote provides HIPAA‑compliant AI sales agents API (no public machine‑readable spec discovered).
+  name: Cenote API
+  slug: cenote-api
+artifact_total: 3
+common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.joincenote.com/trust
+- group: other
+  href: https://artifacts.apis.io/cenote/hosts/cenote-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cenote-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cenote/vendors/cenote-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cenote-vendors.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/joincenote
+- group: auth
+  href: https://artifacts.apis.io/cenote/security/cenote-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/cenote-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/cenote/security/cenote-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/cenote-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.joincenote.com/
+created: '2026-12-13'
+description: Cenote provides HIPAA‑compliant AI sales agents that transform abandoned shopping carts and win‑back backlogs into calm, high‑touch conversions for healthcare providers. Their platform delivers concierge‑style follow‑through for each patient, optimizing customer acquisition cost and ensuring secure, compliant interactions throughout the sales funnel.
+image: https://www.joincenote.com/logo.png
+layout: provider
+modified: '2026-12-13'
+name: Cenote
+nav: Providers
+network: true
+overview: Cenote is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Healthcare, HIPAA, and Sales.
+random_paper: 38
+score:
+  band: minimal
+  composite: 7.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.13
+      facet: regulatory
+      mean: 12.1
+      score: 4.6
+      weight: 0.15
+    base: 8.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.77
+  coverage:
+    artifact_dirs: 5
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 12.8
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 57.1
+    operational_transparency: 4.8
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Cenote Domain Security
+  slug: cenote-domain-security
+  summary_line: TLSv1.3 · DMARC
+- kind: trust-center
+  name: Cenote Trust Center
+  slug: cenote-trust-center
+  summary_line: SOC 2, HIPAA
+slug: cenote
+tags:
+- Company
+- Artificial Intelligence
+- Healthcare
+- HIPAA
+- Sales
+website: https://www.joincenote.com/
+---

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.0
-  scored_at: '2026-12-12'
+  score: 52.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 17
   slug: truenorthapi-ca-agentic-access
   summary_line: 17 operations
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://prsorfaeexugwkvjuwzw.supabase.co/functions/v1/canadian-api
   baseurl_source: declared
@@ -327,7 +331,7 @@ apis:
   description: The Validate Address API from TrueNorth API, for validate address.
   name: TrueNorth API Validate Address API
   slug: truenorthapi-ca-validate-address-api
-artifact_total: 67
+artifact_total: 70
 common:
 - group: design
   href: https://artifacts.apis.io/truenorthapi-ca/json-ld/truenorthapi-ca-context.jsonld
@@ -386,7 +390,7 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/truenorthapi-ca/capabilities/truenorthapi-ca-capability-edges.yml
-  title: ''
+  title: TrueNorth API Business Capability Map
   type: CapabilityMap
   url: capabilities/truenorthapi-ca-capability-edges.yml
 - group: build
@@ -493,9 +497,10 @@ common:
   type: APIsJSON
   url: https://truenorthapi.ca/apis.yml
 - group: docs
+  href: https://artifacts.apis.io/truenorthapi-ca/openapi/truenorthapi-ca-openapi.yml
   title: ''
   type: OpenAPI
-  url: https://truenorthapi.ca/openapi.yaml
+  url: openapi/truenorthapi-ca-openapi.yml
 - group: start
   title: ''
   type: SignUp
@@ -533,7 +538,7 @@ modified: '2026-12-11'
 name: TrueNorth API
 nav: Providers
 network: true
-overview: 'TrueNorth API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Business Days API, Coverage API, Holidays API, and 51 more. Tagged areas include Company, Business, Payroll, Tax, and Canada.
+overview: 'TrueNorth API publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Business Days API, Coverage API, Holidays API, and 51 more. Tagged areas include Company, Business, Payroll, Tax, and Canada.
 
 
   The TrueNorth API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -544,30 +549,30 @@ plans:
 - name: TrueNorth API Plans Pricing
   plan_count: 7
   slug: truenorthapi-ca-plans-pricing
-random_paper: 18
+random_paper: 38
 rules:
 - authorship: generated
-  effective_rule_count: 112
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: TrueNorth API API Rules
-  rule_count: 71
+  rule_count: 65
   severity_counts:
-    error: 59
+    error: 49
     hint: 0
-    info: 4
-    warn: 8
+    info: 5
+    warn: 11
   slug: truenorthapi-ca-rules
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.74
+      contribution: 1.65
       facet: regulatory
       mean: 18.8
-      score: 30.4
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -575,23 +580,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.08
+    base: 54.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.12
+    uncapped: 54.98
   coverage:
     artifact_dirs: 26
-    catalog_earned: 74.8
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.4
+  delta: 0.9
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 69.4
-    developer_ergonomics: 45.8
-    discoverability: 85.0
+    contract_quality: 74.8
+    developer_ergonomics: 41.3
+    discoverability: 90.0
     operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -603,7 +608,7 @@ score:
     regions:
     - anz
     - north-america
-  previous_composite: 40.7
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -613,16 +618,16 @@ score:
       marker_coverage: 0.0
       total: 54
     mcp: first-party
-    skills: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -639,6 +644,14 @@ security:
   name: TrueNorth API Vulnerability Disclosure
   slug: truenorthapi-ca-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: truenorthapi-ca-create-registration-pack
+  slug: truenorthapi-ca-create-registration-pack
+- name: truenorthapi-ca-records-generate-verify-pack
+  slug: truenorthapi-ca-records-generate-verify-pack
+- name: truenorthapi-ca-tax-calculation
+  slug: truenorthapi-ca-tax-calculation
 slug: truenorthapi-ca
 tags:
 - Company

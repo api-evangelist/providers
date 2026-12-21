@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Meya Grid HTTP gateway that receives inbound integration and API/webhook events for a Meya app. Webhook URLs follow the format https://grid.meya.ai/gateway/v2/{integration}/{app_id}/{dot_path}.
@@ -145,21 +149,21 @@ overview: 'Meya.ai is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Meya.ai''s developer surface includes documentation, API reference, engineering blog, signup flow, changelog, CLI, and 11 more developer resources.'
-random_paper: 14
+random_paper: 30
 score:
   band: thin
-  composite: 27.8
+  composite: 28.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.68
+      contribution: -2.36
       facet: regulatory
       mean: 17.9
-      score: 0.0
+      score: 2.2
       weight: 0.15
     base: 30.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.81
+    uncapped: 28.14
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -175,16 +179,16 @@ score:
     developer_ergonomics: 34.9
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 27.5
+  previous_composite: 27.8
   provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

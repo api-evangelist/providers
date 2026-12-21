@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 2
@@ -299,7 +303,7 @@ overview: 'Recall Labs publishes 1 API contract, indexed on the [APIs.io](https:
 
 
   Recall Labs'' developer surface includes quickstart, documentation, API reference, engineering blog, changelog, signup flow, support, and 20 more developer resources.'
-random_paper: 26
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -315,14 +319,14 @@ rules:
   slug: recall-labs-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.67
+      contribution: -1.44
       facet: regulatory
       mean: 20.6
-      score: 9.5
+      score: 11.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -330,9 +334,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.11
+    base: 30.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.74
+    uncapped: 27.99
   coverage:
     artifact_dirs: 29
     catalog_earned: 41.5
@@ -340,15 +344,15 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -16.2
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 52.5
+    contract_quality: 52.6
     developer_ergonomics: 34.3
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 43.9
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -364,10 +368,10 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 9.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 11.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -380,7 +384,7 @@ security:
 - kind: domain-security
   name: Recall Labs Domain Security
   slug: recall-labs-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Authenticate a Recall competition agent

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-12-12'
+  score: 35.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -319,8 +323,28 @@ apis:
   baseurl_source: declared
   description: The License Manager User API from Amazon License Manager — 6 operation(s) for license manager user.
   name: Amazon License Manager License Manager User API
+  phrasing_intents:
+  - id: AssociateUser
+    intent: Associate a user with an instance
+    question: How do I attach a user to an EC2 instance running a user-based subscription?
+  - id: DisassociateUser
+    intent: Disassociate a user from an instance
+    question: How do I stop a user from using user-based subscriptions on an instance?
+  - id: ListProductSubscriptions
+    intent: List user-based subscription products
+    question: Which user-based subscription products does my identity provider offer?
+  - id: ListUserAssociations
+    intent: List users associated with an instance
+    question: Which users are currently associated with an instance for user-based subscriptions?
+  - id: StartProductSubscription
+    intent: Start a user-based subscription for a user
+    question: How do I start a user-based subscription for a user on my identity provider?
+  - id: StopProductSubscription
+    intent: Stop a user-based subscription
+    question: How do I stop a user-based subscription for a user?
+  phrasing_ops: 6
   slug: amazon-license-manager-user-api
-artifact_total: 112
+artifact_total: 115
 collections:
 - collection_type: postman
   name: Amazon License Manager License Configurations API
@@ -334,7 +358,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/amazon-license-manager/capabilities/amazon-license-manager-capability-edges.yml
-  title: ''
+  title: Amazon License Manager Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-license-manager-capability-edges.yml
 - group: design
@@ -543,6 +567,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-license-manager-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-license-manager/terms/amazon-license-manager-terms-of-service.yml
   title: ''
@@ -589,6 +617,13 @@ finops:
   slug: amazon-license-manager-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-license-manager.png
+integrations:
+- description: Discover software inventory on EC2 instances using Systems Manager inventory.
+  name: AWS Systems Manager
+- description: Manage licenses across all accounts in an AWS Organization from a single pane.
+  name: AWS Organizations
+- description: Access software licenses purchased through AWS Marketplace.
+  name: AWS Marketplace
 json_schemas:
 - name: AcceptGrantResponse
   property_count: 3
@@ -833,12 +868,12 @@ overview: 'Amazon License Manager is listed with 13 APIs on the [APIs.io](https:
   The Amazon License Manager catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon License Manager''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 43 more developer resources.'
+  Amazon License Manager''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 44 more developer resources.'
 plans:
 - name: Amazon License Manager Plans Pricing
   plan_count: 1
   slug: amazon-license-manager-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Amazon License Manager Rate Limits
@@ -881,14 +916,14 @@ rules:
   slug: amazon-license-manager-spectral-rules
 score:
   band: exemplar
-  composite: 69.2
+  composite: 69.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -898,7 +933,7 @@ score:
       weight: 0.1
     base: 66.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.21
+    uncapped: 69.42
   coverage:
     artifact_dirs: 43
     catalog_earned: 74.0
@@ -906,7 +941,7 @@ score:
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
@@ -914,7 +949,7 @@ score:
     developer_ergonomics: 64.0
     discoverability: 88.3
     operational_transparency: 50.0
-  previous_composite: 67.0
+  previous_composite: 69.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -929,9 +964,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

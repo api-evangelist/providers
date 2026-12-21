@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: ReDoc is an open-source API documentation renderer for OpenAPI specifications, originally created by Rebilly and now maintained by Redocly. It generates a responsive three-panel documentation layout f
@@ -68,7 +72,7 @@ common:
   url: finops/redoc-finops.yml
 - group: other
   href: https://artifacts.apis.io/redoc/a2a/redoc-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/redoc-a2a.yml
 - group: auth
@@ -77,67 +81,67 @@ common:
   type: DomainSecurity
   url: security/redoc-domain-security.yml
 - group: docs
-  title: ''
+  title: ReDoc Documentation
   type: Documentation
   url: https://redocly.com/docs/redoc
 - group: build
-  title: ''
+  title: ReDoc GitHub Repository
   type: GitHub
   url: https://github.com/Redocly/redoc
 - group: start
-  title: ''
+  title: ReDoc Live Demo
   type: LiveDemo
   url: https://redocly.github.io/redoc/
 - group: build
-  title: ''
+  title: ReDoc npm Package
   type: npm
   url: https://www.npmjs.com/package/redoc
 - group: other
-  title: ''
+  title: ReDoc CDN Bundle
   type: CDN
   url: https://cdn.redoc.ly/redoc/latest/bundles/redoc.standalone.js
 - group: docs
-  title: ''
+  title: ReDoc Configuration Reference
   type: Reference
   url: https://redocly.com/docs/redoc/config
 - group: docs
-  title: ''
+  title: ReDoc Vendor Extensions
   type: Reference
   url: https://redocly.com/docs/api-reference-docs/specification-extensions/
 - group: start
-  title: ''
+  title: ReDoc Deployment Guide
   type: GettingStarted
   url: https://redocly.com/docs/redoc/deployment
 - group: build
-  title: ''
+  title: Redocly CLI Build Docs Command
   type: CLI
   url: https://redocly.com/docs/cli/commands/build-docs
 - group: operate
-  title: ''
+  title: ReDoc Changelog
   type: ChangeLog
   url: https://github.com/Redocly/redoc/blob/main/CHANGELOG.md
 - group: other
-  title: ''
+  title: ReDoc Docker Image
   type: Docker
   url: https://hub.docker.com/r/redocly/redoc
 - group: company
-  title: ''
+  title: Redocly Website
   type: Website
   url: https://redocly.com/
 - group: build
-  title: ''
+  title: Redocly GitHub Organization
   type: GitHubOrg
   url: https://github.com/Redocly
 - group: other
-  title: ''
+  title: Redocly on X
   type: X
   url: https://twitter.com/Redocly
 - group: company
-  title: ''
+  title: Redocly on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/redocly
 - group: commercial
-  title: ''
+  title: ReDoc License (MIT)
   type: License
   url: https://github.com/Redocly/redoc/blob/main/LICENSE
 - group: company
@@ -202,7 +206,7 @@ plans:
 - name: ReDoc Plans Pricing
   plan_count: 3
   slug: redoc-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: ReDoc Rate Limits
@@ -221,18 +225,18 @@ rules:
   slug: redoc-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 25.4
+  composite: 26.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -0.74
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 10.2
       weight: 0.15
     base: 26.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.37
+    uncapped: 26.17
   coverage:
     artifact_dirs: 15
     catalog_earned: 56.2
@@ -240,7 +244,7 @@ score:
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.8
   facets:
     access_clarity: 6.4
     contract_governance: 23.5
@@ -248,16 +252,16 @@ score:
     developer_ergonomics: 44.2
     discoverability: 64.3
     operational_transparency: 26.2
-  previous_composite: 25.1
+  previous_composite: 25.4
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

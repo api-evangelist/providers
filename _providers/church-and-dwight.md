@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 14
 common:
@@ -64,7 +68,7 @@ common:
   type: Brands
   url: https://churchdwight.com/brands/
 - group: start
-  title: ''
+  title: Church and Dwight Innovation Portal
   type: InnovationPortal
   url: https://churchdwightinnovation.com
 - group: company
@@ -116,7 +120,7 @@ common:
   type: Therabreath
   url: https://www.therabreath.com
 - group: other
-  title: ''
+  title: Hero Cosmetics (Mighty Patch)
   type: Hero
   url: https://www.herocosmetics.us
 - group: other
@@ -136,13 +140,17 @@ common:
   type: PrivacyPolicy
   url: https://churchdwight.com/privacy-policy/
 - group: other
-  title: ''
+  title: BusinessSegments
   type: BusinessSegments
   url: ''
 - group: other
-  title: ''
+  title: Brands
   type: Brands
   url: ''
+- group: build
+  title: ''
+  type: Integrations
+  url: https://churchdwight.com/integrations
 created: '2026-03-23'
 description: 'Church & Dwight Co., Inc. is a Fortune 500 American consumer packaged goods (CPG) company headquartered in Princeton, New Jersey, that manufactures and markets a portfolio of household, personal care, health and wellness, beauty, and specialty products. Best known as the parent company of the Arm & Hammer baking soda brand (the company''s flagship since 1846), Church & Dwight operates through three reporting segments: Consumer Domestic, Consumer International, and Specialty Products Division. The company''s brand portfolio includes Arm & Hammer, Trojan, OxiClean, Vitafusion, L''il Critters, Therabreath, Hero (Mighty Patch), Batiste, Waterpik, OraJel, Nair, Spinbrush, First Response, RepHresh, Zicam, Flawless, Toppik, Viviscal, Kaboom, Orange Glo, XTRA laundry detergent, and Arrid antiperspirant. Church & Dwight does not currently publish a public consumer-facing developer API; partner integrations are managed through internal portals, and consumer experiences focus on brand
   websites, e-commerce direct-to-consumer storefronts, and the Innovation Portal for external R&D partnerships.'
@@ -178,18 +186,18 @@ press:
 random_paper: 1
 score:
   band: minimal
-  composite: 3.2
+  composite: 3.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.82
+      contribution: -1.41
       facet: regulatory
       mean: 12.1
-      score: 0.0
+      score: 2.7
       weight: 0.15
     base: 5.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 3.19
+    uncapped: 3.59
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -197,7 +205,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -219,9 +227,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

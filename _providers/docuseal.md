@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-12-12'
+  score: 41.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -62,16 +66,79 @@ apis:
   baseurl_source: declared
   description: Signature requests can be initiated with Submissions API. Submissions can contain one submitter if signed by a single party or multiple submitters if the document template form contains signatures and
   name: DocuSeal Submissions API
+  phrasing_intents:
+  - id: getSubmissions
+    intent: List document signature submissions
+    question: Which signature requests have been sent out for a given template?
+  - id: createSubmission
+    intent: Send a signature request from a template
+    question: How do I send a signature request to several submitters from a template?
+  - id: getSubmission
+    intent: Get a signature request
+    question: What are the details of one signature request?
+  - id: archiveSubmission
+    intent: Archive a signature request
+    question: How do I archive a signature request I no longer need?
+  - id: getSubmissionDocuments
+    intent: Download a signature request's documents
+    question: Where do I get the partially filled documents of a signature request?
+  - id: createSubmissionsFromEmails
+    intent: Send signature requests to email addresses
+    question: How do I send a signature request to a list of email addresses without a template?
+  - id: createSubmissionFromPdf
+    intent: Create a signature request from a PDF
+    question: How do I make a PDF fillable and send it for signature?
+  - id: createSubmissionFromDocx
+    intent: Create a signature request from a DOCX
+    question: How do I send a Word document for signature with dynamic content variables?
+  phrasing_ops: 9
   slug: docuseal-submissions-api
 - baseURL: https://api.docuseal.com
   baseurl_source: declared
   description: Submitters API allows you to load all details provided by the signer of the document.
   name: DocuSeal Submitters API
+  phrasing_intents:
+  - id: getSubmitter
+    intent: Get a submitter and their documents
+    question: How do I see the documents and field values a specific submitter has filled in?
+  - id: updateSubmitter
+    intent: Update a submitter's details or re-send emails
+    question: How do I change a submitter's name or phone number?
+  - id: getSubmitters
+    intent: List submitters
+    question: Which submitters have completed a submission?
+  phrasing_ops: 3
   slug: docuseal-submitters-api
 - baseURL: https://api.docuseal.com
   baseurl_source: declared
   description: Templates represent reusable document signing forms with fields and signatures to be collected. It's possible to create unique template forms with fields and signatures using HTML or with tagged PDFs.
   name: DocuSeal Templates API
+  phrasing_intents:
+  - id: getTemplates
+    intent: List document templates
+    question: Which document templates are available to me?
+  - id: getTemplate
+    intent: Get a document template
+    question: What are the details of one document template?
+  - id: archiveTemplate
+    intent: Archive a document template
+    question: How do I archive a document template?
+  - id: updateTemplate
+    intent: Rename or move a template
+    question: Can I rename a document template or move it to another folder?
+  - id: addDocumentToTemplate
+    intent: Add, remove or replace documents in a template
+    question: Can I add a new PDF or DOCX file to an existing template?
+  - id: cloneTemplate
+    intent: Clone a document template
+    question: Can I make a copy of an existing document template?
+  - id: createTemplateFromHtml
+    intent: Create a template from HTML
+    question: Can I generate a fillable PDF template from HTML?
+  - id: createTemplateFromDocx
+    intent: Create a template from a Word DOCX document
+    question: How do I turn a Word document into a fillable DocuSeal template?
+  phrasing_ops: 10
   slug: docuseal-templates-api
 artifact_total: 25
 collections:
@@ -229,11 +296,11 @@ common:
   type: Attestations
   url: compliance/docuseal-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/docusealco/docuseal-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/docusealco/docuseal-cli
 created: 2026-06-12
@@ -308,32 +375,32 @@ rules:
   slug: docuseal-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.66
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 26.2
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 49.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.08
+    uncapped: 50.4
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 63.3
     catalog_earned_first_party: 12.0
     catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: -2.7
   facets:
     access_clarity: 51.1
     contract_governance: 9.8
@@ -341,7 +408,7 @@ score:
     developer_ergonomics: 52.8
     discoverability: 75.0
     operational_transparency: 47.6
-  previous_composite: 53.7
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     contracts:
@@ -355,13 +422,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/docuseal/docuseal-2026-06-20T180122.png
 security:
 - kind: authentication

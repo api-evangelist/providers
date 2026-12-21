@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 208
   human_in_the_loop: 10
@@ -599,7 +603,7 @@ common:
   url: https://www.fabric.inc/
 - group: other
   href: https://artifacts.apis.io/fabric-com/capabilities/fabric-com-capability-edges.yml
-  title: ''
+  title: fabric Business Capability Map
   type: CapabilityMap
   url: capabilities/fabric-com-capability-edges.yml
 - group: agent
@@ -622,43 +626,43 @@ common:
   type: Signup
   url: https://fabric.inc/request-demo
 - group: start
-  title: ''
+  title: fabric Developer Knowledge Base
   type: Portal
   url: https://developer.fabric.inc/home
 - group: docs
-  title: ''
+  title: fabric v3 API Reference
   type: Documentation
   url: https://developer.fabric.inc/v3/api-reference
 - group: docs
-  title: ''
+  title: fabric Developer Docs (llms.txt index)
   type: Documentation
   url: https://developer.fabric.inc/llms.txt
 - group: auth
-  title: ''
+  title: fabric Identity / OAuth2
   type: Authentication
   url: https://developer.fabric.inc/v3/api-reference/identity
 - group: operate
-  title: ''
+  title: fabric Release Notes
   type: ChangeLog
   url: https://developer.fabric.inc/release-notes
 - group: company
-  title: ''
+  title: fabric Blog
   type: Blog
   url: https://fabric.inc/blog
 - group: company
-  title: ''
+  title: About fabric
   type: About
   url: https://fabric.inc/company/about
 - group: operate
-  title: ''
+  title: Contact fabric
   type: ContactUs
   url: https://fabric.inc/contact-us
 - group: build
-  title: ''
+  title: FabricCommerce on GitHub
   type: GitHub
   url: https://github.com/FabricCommerce
 - group: build
-  title: ''
+  title: Public Postman Collections
   type: Postman
   url: https://github.com/FabricCommerce/public-fabric-api-postman-collections
 - group: company
@@ -670,37 +674,37 @@ common:
   type: Twitter
   url: https://twitter.com/fabriccommerce
 - group: company
-  title: ''
+  title: fabric News
   type: PressRoom
   url: https://fabric.inc/news
 - group: commercial
   href: https://artifacts.apis.io/fabric-com/plans/fabric-com-plans-pricing.yml
-  title: ''
+  title: API Commons Plans
   type: Plans
   url: plans/fabric-com-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/fabric-com/rate-limits/fabric-com-rate-limits.yml
-  title: ''
+  title: API Commons Rate Limits
   type: RateLimits
   url: rate-limits/fabric-com-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/fabric-com/finops/fabric-com-finops.yml
-  title: ''
+  title: API Commons FinOps
   type: FinOps
   url: finops/fabric-com-finops.yml
 - group: design
   href: https://artifacts.apis.io/fabric-com/vocabulary/fabric-com-vocabulary.yml
-  title: ''
+  title: fabric Vocabulary
   type: Vocabulary
   url: vocabulary/fabric-com-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/fabric-com/json-ld/fabric-com-context.jsonld
-  title: ''
+  title: fabric JSON-LD Context
   type: JSONLD
   url: json-ld/fabric-com-context.jsonld
 - group: design
   href: https://artifacts.apis.io/fabric-com/rules/fabric-com-rules.yml
-  title: ''
+  title: fabric Spectral Ruleset
   type: SpectralRules
   url: rules/fabric-com-rules.yml
 created: '2026-05-25'
@@ -768,7 +772,7 @@ plans:
 - name: fabric Plans Pricing
   plan_count: 2
   slug: fabric-com-plans-pricing
-random_paper: 27
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: fabric Rate Limits
@@ -798,24 +802,24 @@ rules:
   slug: fabric-com-rules
 score:
   band: thin
-  composite: 39.2
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.07
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 35.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.16
+    uncapped: 36.77
   coverage:
     artifact_dirs: 24
     catalog_earned: 57.8
@@ -823,7 +827,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -2.4
   facets:
     access_clarity: 14.9
     contract_governance: 23.5
@@ -831,7 +835,7 @@ score:
     developer_ergonomics: 25.6
     discoverability: 71.4
     operational_transparency: 4.8
-  previous_composite: 39.3
+  previous_composite: 39.2
   provenance:
     agentic_access: derived
     contracts:
@@ -844,13 +848,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/fabric-com/fabric-com-2026-06-20T181000.png
 security:
 - kind: authentication
@@ -860,7 +864,7 @@ security:
 - kind: domain-security
   name: fabric Domain Security
   slug: fabric-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: fabric-com
 tags:
 - Commerce

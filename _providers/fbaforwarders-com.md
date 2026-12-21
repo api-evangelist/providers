@@ -38,7 +38,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/fbaforwarders-com/capabilities/fbaforwarders-com-capability-edges.yml
-  title: ''
+  title: FBA Forwarders Business Capability Map
   type: CapabilityMap
   url: capabilities/fbaforwarders-com-capability-edges.yml
 - group: agent
@@ -156,7 +156,7 @@ overview: 'FBA Forwarders publishes 1 API contract, indexed on the [APIs.io](htt
 
 
   FBA Forwarders'' developer surface includes authentication and 20 more developer resources.'
-random_paper: 12
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 90

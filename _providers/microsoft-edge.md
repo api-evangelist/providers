@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -78,9 +82,7 @@ apis:
   description: Page target management
   name: Microsoft Edge Pages API
   slug: microsoft-edge-pages-api
-- baseURL: https://api.addons.microsoftedge.microsoft.com
-  baseurl_source: declared
-  description: Manage extension products in the Edge Add-ons store
+- description: Manage extension products in the Edge Add-ons store
   name: Microsoft Edge Products API
   slug: microsoft-edge-products-api
 - baseURL: https://api.addons.microsoftedge.microsoft.com
@@ -100,12 +102,6 @@ arazzos:
 - description: Read the browser version and then fetch the full DevTools Protocol schema.
   name: Microsoft Edge Inspect Browser Environment
   slug: microsoft-edge-inspect-browser-environment-workflow
-- description: List the developer account's extensions and fetch full details for the first product.
-  name: Microsoft Edge List And Inspect Product
-  slug: microsoft-edge-list-and-inspect-product-workflow
-- description: Confirm the DevTools endpoint, open a new tab at a URL, and bring it to the foreground.
-  name: Microsoft Edge Open And Activate Target
-  slug: microsoft-edge-open-and-activate-target-workflow
 - description: Upload a new extension package, wait for validation, then create and track a store submission.
   name: Microsoft Edge Publish Extension Update
   slug: microsoft-edge-publish-extension-update-workflow
@@ -115,7 +111,7 @@ arazzos:
 - description: Upload a draft package for a product and poll until the package is validated.
   name: Microsoft Edge Upload Package And Validate
   slug: microsoft-edge-upload-package-and-validate-workflow
-artifact_total: 82
+artifact_total: 80
 collections:
 - collection_type: postman
   name: Microsoft Edge Add-ons API
@@ -302,82 +298,82 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-edge/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-edge/arazzo/microsoft-edge-find-and-close-target-workflow.yml
-  title: ''
+  title: Microsoft Edge Find And Close Target
   type: Arazzo
   url: arazzo/microsoft-edge-find-and-close-target-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-edge/arazzo/microsoft-edge-inspect-browser-environment-workflow.yml
-  title: ''
+  title: Microsoft Edge Inspect Browser Environment
   type: Arazzo
   url: arazzo/microsoft-edge-inspect-browser-environment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-edge/arazzo/microsoft-edge-publish-extension-update-workflow.yml
-  title: ''
+  title: Microsoft Edge Publish Extension Update
   type: Arazzo
   url: arazzo/microsoft-edge-publish-extension-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-edge/arazzo/microsoft-edge-submit-draft-and-track-workflow.yml
-  title: ''
+  title: Microsoft Edge Upload Package And Validate
   type: Arazzo
   url: arazzo/microsoft-edge-submit-draft-and-track-workflow.yml
 - group: docs
-  title: ''
+  title: Microsoft Edge Documentation
   type: Documentation
   url: https://learn.microsoft.com/en-us/microsoft-edge/
 - group: start
-  title: ''
+  title: Microsoft Edge Developer Portal
   type: DeveloperPortal
   url: https://developer.microsoft.com/microsoft-edge/
 - group: company
-  title: ''
+  title: Microsoft Edge Blog
   type: Blog
   url: https://blogs.windows.com/msedgedev/
 - group: build
-  title: ''
+  title: MicrosoftEdge GitHub Organization
   type: GitHubOrganization
   url: https://github.com/MicrosoftEdge
 - group: build
-  title: ''
+  title: WebView2 Samples Repository
   type: GitHubRepository
   url: https://github.com/MicrosoftEdge/WebView2Samples
 - group: operate
-  title: ''
+  title: Microsoft Edge DevTools Documentation
   type: Support
   url: https://learn.microsoft.com/en-us/microsoft-edge/devtools-guide-chromium/
 - group: operate
-  title: ''
+  title: Microsoft Edge Release Notes
   type: ReleaseNotes
   url: https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/
 - group: operate
-  title: ''
+  title: Microsoft Edge Platform Status
   type: ChangeLog
   url: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
 - group: other
-  title: ''
+  title: Microsoft Edge Dev on X
   type: X
   url: https://twitter.com/MSEdgeDev
 - group: commercial
-  title: ''
+  title: Microsoft Terms of Use
   type: TermsOfService
   url: https://www.microsoft.com/legal/terms-of-use
 - group: commercial
-  title: ''
+  title: Microsoft Privacy Statement
   type: PrivacyPolicy
   url: https://privacy.microsoft.com/privacystatement
 - group: build
-  title: ''
+  title: WebView2 SDK (NuGet)
   type: SDKs
   url: https://www.nuget.org/packages/Microsoft.Web.WebView2
 - group: start
-  title: ''
+  title: Microsoft Edge Partner Center
   type: Signup
   url: https://partner.microsoft.com/dashboard/microsoftedge/
 - group: start
-  title: ''
+  title: Microsoft Partner Center Login
   type: Login
   url: https://partner.microsoft.com/dashboard/
 - group: other
-  title: ''
+  title: Microsoft Edge Add-ons Store
   type: Marketplace
   url: https://microsoftedge.microsoft.com/addons/
 - group: design
@@ -575,7 +571,7 @@ plans:
 - name: Microsoft Edge Plans Pricing
   plan_count: 2
   slug: microsoft-edge-plans-pricing
-random_paper: 4
+random_paper: 32
 rate_limits:
 - limit_count: 3
   name: Microsoft Edge Rate Limits
@@ -618,14 +614,14 @@ rules:
   slug: microsoft-edge-spectral-rules
 score:
   band: strong
-  composite: 55.6
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -633,42 +629,42 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.25
+    base: 53.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.57
+    uncapped: 55.71
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 74.0
     catalog_earned_first_party: 0.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 34.3
+    contract_quality: 34.0
     developer_ergonomics: 64.0
     discoverability: 91.1
     operational_transparency: 47.6
-  previous_composite: 55.9
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 8
+      derived: 7
       marker_coverage: 100.0
-      total: 8
+      total: 7
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

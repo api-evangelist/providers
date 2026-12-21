@@ -1,22 +1,27 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: served
     cli: na
     consent_identity: false
@@ -25,25 +30,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-12-12'
+  score: 46.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 2
@@ -341,7 +350,7 @@ apis:
     question: How do I create a new OAuth2 application through the API?
   phrasing_ops: 7
   slug: withings-oauth2-api
-- baseURL: https://developer.withings.com
+- baseURL: https://wbsapi.withings.net/
   baseurl_source: declared
   description: Raw Data webservices are part of the Advanced research API that allows to collect high frequency PPG and accelerometer data (around 25Hz). These APIs are compatible only with the Withings ScanWatch. I
   name: Withings Raw Data API
@@ -357,7 +366,11 @@ apis:
     question: How do I download accelerometer or optical sensor data a device captured?
   phrasing_ops: 3
   slug: withings-raw-data-api
-artifact_total: 53
+artifact_total: 58
+asyncapis:
+- description: ''
+  name: Withings Webhooks
+  slug: withings-webhooks
 collections:
 - collection_type: open
   name: Withings developer documentation answers API
@@ -408,6 +421,105 @@ collections:
   name: Withings developer documentation answers user API
   slug: open-withings-user-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.withings.com/en-us/policies/legal-notice
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.withings.com/hc/fr
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.withings.com/en-us/policies/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.withings.com/en-us/pages/press
+- group: agent
+  href: https://artifacts.apis.io/withings/llms/withings-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/withings-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/withings/well-known/withings-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/withings-well-known.yml
+- group: design
+  href: https://artifacts.apis.io/withings/rules/withings-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/withings-rules.yml
+- group: design
+  href: https://artifacts.apis.io/withings/rules/withings-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/withings-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/withings/json-ld/withings-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/withings-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/withings/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/withings/asyncapi/withings-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/withings-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/withings/data-model/withings-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/withings-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/withings/changelog/withings-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/withings-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/withings/authentication/withings-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/withings-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/withings/conformance/withings-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/withings-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/withings/overlays/withings-answers-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/withings-answers-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/withings/hosts/withings-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/withings-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/withings/integrations/withings-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/withings-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/withings/vendors/withings-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/withings-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.withings.com/sdk/v2/tree/getting-started/authorization
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/withings
 - group: company
   title: ''
   type: Blog
@@ -418,7 +530,7 @@ common:
   url: https://www.withings.com/en-us/blogs/withings-blog.atom
 - group: other
   href: https://artifacts.apis.io/withings/capabilities/withings-capability-edges.yml
-  title: ''
+  title: Withings Business Capability Map
   type: CapabilityMap
   url: capabilities/withings-capability-edges.yml
 - group: agent
@@ -476,11 +588,6 @@ common:
   title: ''
   type: Plans
   url: plans/withings-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/withings/rate-limits/withings-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/withings-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/withings/finops/withings-finops.yml
   title: ''
@@ -496,6 +603,14 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/withings-context.jsonld
+coverage:
+  checked: '2026-12-12'
+  detail: Developer site provides only HTML documentation and no OpenAPI/GraphQL/AsyncAPI spec.
+  evidence:
+  - status: 200
+    url: https://developer.withings.com/api-reference
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: Withings is a connected health device platform providing a REST API for accessing data from smart scales, blood pressure monitors, sleep trackers, thermometers, and fitness watches. The API uses OAuth2 for authentication and provides access to a wide range of health biomarkers including body composition, cardiovascular data, sleep metrics, activity tracking, and clinical-grade measurements. Partners and developers can integrate Withings health data into their applications for remote patient monitoring, wellness platforms, and research applications.
 examples:
@@ -536,6 +651,9 @@ json_schemas:
 - name: Notify Object
   property_count: 3
   slug: withings-notify-object
+- name: rawdata_get_rawdata_object
+  property_count: 8
+  slug: withings-rawdata-get-rawdata-object
 - name: Sleep Summary Object
   property_count: 12
   slug: withings-sleep-summary-object
@@ -558,17 +676,17 @@ network: true
 overview: 'Withings publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Answers API, Device API, Dropshipment API, and 15 more. Tagged areas include Health, Wearables, Connected Devices, Body Composition, and Sleep Tracking.
 
 
-  The Withings catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Withings catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Withings'' developer surface includes engineering blog, documentation, API reference, authentication, and 16 more developer resources.'
+  Withings'' developer surface includes support, changelog, authentication, getting-started guide, engineering blog, documentation, API reference, and 33 more developer resources.'
 plans:
 - name: Withings Plans Pricing
   plan_count: 2
   slug: withings-plans-pricing
-random_paper: 9
+random_paper: 37
 rate_limits:
-- limit_count: 1
+- limit_count: 0
   name: Withings Rate Limits
   slug: withings-rate-limits
 rules:
@@ -583,16 +701,28 @@ rules:
     info: 1
     warn: 4
   slug: withings-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 85
+  extends:
+  - spectral:oas
+  name: Withings API Rules
+  rule_count: 44
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 1
+    warn: 5
+  slug: withings-rules
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.53
+      contribution: 0.72
       facet: regulatory
       mean: 12.1
-      score: 8.6
+      score: 16.9
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -600,50 +730,69 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 34.57
+    base: 48.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.11
+    uncapped: 51.39
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 65.8
+    artifact_dirs: 36
+    catalog_earned: 65.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.3
+    catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 15.3
   facets:
-    access_clarity: 4.3
-    contract_governance: 23.5
-    contract_quality: 58.3
-    developer_ergonomics: 32.6
-    discoverability: 73.2
-    operational_transparency: 19.0
-  previous_composite: 36.3
+    access_clarity: 21.3
+    contract_governance: 45.5
+    contract_quality: 67.7
+    developer_ergonomics: 50.6
+    discoverability: 75.0
+    operational_transparency: 33.3
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 16
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    - jurisdiction: US
+      standard: hitrust
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/withings/withings-2026-06-20T201529.png
 security:
+- kind: authentication
+  name: Withings Authentication
+  slug: withings-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Withings Domain Security
   slug: withings-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: withings-link-and-get-user
+  slug: withings-link-and-get-user
 slug: withings
 tags:
 - Health

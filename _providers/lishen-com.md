@@ -1,0 +1,139 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 1
+common:
+- group: company
+  title: ''
+  type: Website
+  url: https://www.lishen.com.cn
+- group: other
+  href: https://artifacts.apis.io/lishen-com/hosts/lishen-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lishen-com-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/lishen-com/security/lishen-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/lishen-com-domain-security.yml
+coverage:
+  checked: '2026-12-15'
+  detail: The provider's website https://www.lishen.com.cn offers no machine‑readable API documentation or spec files.
+  evidence:
+  - status: 200
+    url: https://www.lishen.com.cn
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-14'
+description: Lishen Battery Co., Ltd. (力神电池) is a leading Chinese manufacturer of lithium‑ion battery cells and energy storage solutions. Established in 1997, the company provides a wide range of power batteries for consumer electronics, electric vehicles, and grid‑scale storage. Its product portfolio includes cylindrical, prismatic, and pouch cells, as well as integrated battery packs and energy management services. Lishen emphasizes research and development, operating multiple R&D centers and production facilities across China. The company serves domestic and international markets, offering high‑performance, reliable battery technologies for various applications.
+layout: provider
+modified: '2026-12-14'
+name: Lishen Battery
+nav: Providers
+network: true
+overview: Lishen Battery is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Battery, Energy Storage, Lithium-Ion, and China.
+random_paper: 7
+score:
+  band: minimal
+  composite: 2.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.63
+      facet: regulatory
+      mean: 13.2
+      score: 2.3
+      weight: 0.15
+    base: 4.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.83
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 25.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 90.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 44.6
+    operational_transparency: 0.0
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 2.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Lishen Battery Domain Security
+  slug: lishen-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: lishen-com
+tags:
+- Company
+- Battery
+- Energy Storage
+- Lithium-Ion
+- China
+website: https://www.lishen.com.cn
+---

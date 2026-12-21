@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -29,20 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 11.1
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: JSON ad-request endpoint (mobile.mng-ads.com) that returns a single ad (banner, interstitial, native) for a given placement, device User-Agent, SDK version and consent signal. GET or POST.
@@ -105,7 +112,7 @@ common:
   url: errors/madvertise-error-codes.yml
 - group: operate
   href: https://artifacts.apis.io/madvertise/changelog/madvertise-changelog.yml
-  title: ''
+  title: Changelog artifact
   type: ChangeLog
   url: changelog/madvertise-changelog.yml
 - group: design
@@ -144,12 +151,12 @@ common:
   url: llms/madvertise-llms.txt
 - group: agent
   href: https://artifacts.apis.io/madvertise/llms/madvertise-bluestack-llms.txt
-  title: ''
+  title: Provider-published llms.txt (BlueStack docs, verbatim)
   type: LLMsTxt
   url: llms/madvertise-bluestack-llms.txt
 - group: agent
   href: https://artifacts.apis.io/madvertise/mcp/madvertise-mcp.yml
-  title: ''
+  title: Improve Digital Publisher MCP Server (Azerion; targets the sibling 360Yield inventory API)
   type: MCPServer
   url: mcp/madvertise-mcp.yml
 - group: build
@@ -177,7 +184,7 @@ common:
   type: GettingStarted
   url: https://developers.bluestack.app/android/
 - group: start
-  title: ''
+  title: BlueStack Console
   type: Login
   url: https://console.bluestack.app
 - group: operate
@@ -185,7 +192,7 @@ common:
   type: Support
   url: https://www.azerion.com/azerion-contact/
 - group: commercial
-  title: ''
+  title: Seller Monetization Terms and Conditions
   type: TermsOfService
   url: https://www.azerion.com/publishers-seller-monetization-terms-and-conditions/
 - group: other
@@ -213,25 +220,25 @@ plans:
 - name: Madvertise Plans Pricing
   plan_count: 0
   slug: madvertise-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Madvertise Rate Limits
   slug: madvertise-rate-limits
 score:
   band: thin
-  composite: 33.6
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
-    base: 33.08
+    base: 32.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.61
+    uncapped: 33.3
   coverage:
     artifact_dirs: 20
     catalog_earned: 35.0
@@ -244,10 +251,10 @@ score:
     access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 68.3
     operational_transparency: 26.2
-  previous_composite: 33.6
+  previous_composite: 33.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -262,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

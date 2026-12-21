@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.6
-  scored_at: '2026-12-12'
+  score: 9.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API reference for LaraPlugins.io, providing endpoints for plugin data and health scores.
@@ -121,14 +125,6 @@ common:
   title: ''
   type: OpenAPI
   url: https://laraplugins.io/open
-coverage:
-  checked: '2026-11-15'
-  detail: Developer reference pages return Cloudflare captcha HTML, preventing access to machine‑readable OpenAPI spec.
-  evidence:
-  - status: 200
-    url: https://laraplugins.io/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-11-14'
 description: LaraPlugins.io is an unofficial community‑driven directory that scores Laravel packages on health, compatibility, and vendor reputation. It provides AI‑native MCP access for agents, lists healthy plugins, offers advisories, and supplies open data via API endpoints. The platform is ad‑free, independent, and aims to help developers choose trustworthy Laravel plugins quickly.
 image: https://laraplugins.io/og/home
@@ -145,29 +141,29 @@ overview: 'LaraPlugins.io is listed with 1 API on the [APIs.io](https://apis.io/
 
 
   LaraPlugins.io''s developer surface includes documentation, API reference, engineering blog, and 13 more developer resources.'
-random_paper: 19
+random_paper: 7
 score:
   band: emerging
-  composite: 15.2
+  composite: 15.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.11
+      contribution: -0.83
       facet: regulatory
       mean: 13.3
-      score: 5.9
+      score: 7.8
       weight: 0.15
     base: 16.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.25
+    uncapped: 15.53
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
@@ -181,7 +177,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.4
+  previous_composite: 15.2
   provenance:
     mcp: first-party
     skills: unknown
@@ -190,9 +186,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

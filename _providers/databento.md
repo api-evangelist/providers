@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-12-12'
+  score: 34.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 2
@@ -320,6 +324,32 @@ apis:
   baseurl_source: declared
   description: The log_post_param_vals API from Databento — 70 operation(s) for log_post_param_vals.
   name: Databento Log Post Param Vals API
+  phrasing_intents:
+  - id: submit_batch_request_with_token_auth_v0_batch_me_post
+    intent: Submit a batch request with a token
+    question: How do I request a large historical data file by batch?
+  - id: list_batch_jobs_with_auth_token_v0_batch_me_get
+    intent: List my own batch jobs
+    question: Which batch jobs have I submitted?
+  - id: submit_batch_request_with_basic_auth_v0_batch_submit_job_post
+    intent: Submit a batch download job using basic auth
+    question: How do I start a batch download job to request historical data?
+  - id: list_batch_jobs_v0_batch_list_jobs_get
+    intent: List all batch jobs
+    question: Which batch jobs are running across the account?
+  - id: get_job_progress_by_id_v0_batch_progress__job_id__get
+    intent: Get progress of a batch job
+    question: How far along is a batch job I submitted?
+  - id: get_batch_files_for_job_v0_batch_files__job_id__get
+    intent: List files of a batch job
+    question: Where are the files of a completed batch job?
+  - id: list_batch_job_files_with_basic_auth_v0_batch_list_files_get
+    intent: List files produced by a batch job
+    question: Which files did my batch job produce?
+  - id: get_job_description_by_id_v0_batch_me_job_description__job_id__get
+    intent: Get a batch job's description
+    question: What symbols and schema did a batch job request?
+  phrasing_ops: 80
   slug: databento-log-post-param-vals-api
 - baseURL: https://hist.databento.com/v0
   baseurl_source: declared
@@ -672,7 +702,7 @@ common:
   url: vendors/databento-vendors.yml
 - group: other
   href: https://artifacts.apis.io/databento/capabilities/databento-capability-edges.yml
-  title: ''
+  title: Databento Business Capability Map
   type: CapabilityMap
   url: capabilities/databento-capability-edges.yml
 - group: build
@@ -681,7 +711,7 @@ common:
   url: https://www.postman.com/kinlaneapi/databento/overview
 - group: docs
   href: https://artifacts.apis.io/databento/openapi/_original/databento-platform-openapi-official.json
-  title: ''
+  title: Official Databento platform OpenAPI (hist.databento.com/openapi.json)
   type: OpenAPI
   url: openapi/_original/databento-platform-openapi-official.json
 - group: other
@@ -1095,7 +1125,7 @@ plans:
 - name: Databento Price Estimates
   plan_count: 0
   slug: databento-price-estimates
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Databento Rate Limits
@@ -1120,14 +1150,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.6
+  composite: 61.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.77
+      contribution: 1.83
       facet: regulatory
       mean: 20.6
-      score: 32.4
+      score: 32.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1137,15 +1167,15 @@ score:
       weight: 0.1
     base: 60.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.59
+    uncapped: 61.65
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 83.8
     catalog_earned_first_party: 12.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.9
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -1153,7 +1183,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 78.6
     operational_transparency: 52.4
-  previous_composite: 51.7
+  previous_composite: 61.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1169,10 +1199,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

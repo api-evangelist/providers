@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: BMC Software
   type: ParentCompany
   url: https://apis.io/providers/bmc-software/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Remedy Corporation
 nav: Providers
 network: true
 overview: Remedy Corporation is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, ITSM, Enterprise Software, Help Desk, and Acquired.
-random_paper: 15
+random_paper: 11
 slug: remedy-corporation
 tags:
 - Company

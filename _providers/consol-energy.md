@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 9.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Machine-readable filing data for the post-merger company is published by the U.S. Securities and Exchange Commission, not by the company itself. CIK 0001710366 is the CONSOL Energy Inc. registrant, re
@@ -210,7 +214,7 @@ press:
 - date: ''
   title: 'Earnings call: CONSOL Energy reported a net income of $58 ...'
   url: https://www.investing.com/news/stock-market-news/earnings-call-consol-energy-reported-a-net-income-of-58-million-93CH-3562829
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: CONSOL Energy Rate Limits
@@ -230,18 +234,18 @@ rules:
   slug: consol-energy-rules
 score:
   band: emerging
-  composite: 21.3
+  composite: 21.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 0.24
       facet: regulatory
       mean: 13.2
-      score: 15.6
+      score: 14.8
       weight: 0.15
     base: 20.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.31
+    uncapped: 21.19
   coverage:
     artifact_dirs: 25
     catalog_earned: 39.5
@@ -264,7 +268,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.4
+  previous_composite: 21.3
   provenance:
     conformance: first-party
     contracts:
@@ -279,9 +283,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

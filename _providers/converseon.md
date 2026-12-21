@@ -27,34 +27,47 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
-api_count: 1
+  scored_at: '2026-12-20'
+api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/converseon/llms/converseon-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/converseon-llms.txt
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/converseon
 - group: other
   href: https://artifacts.apis.io/converseon/hosts/converseon-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/converseon-hosts.yml
 - group: other
   href: https://artifacts.apis.io/converseon/vendors/converseon-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/converseon-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/converseon/security/converseon-domain-security.yml
@@ -110,7 +123,7 @@ common:
   type: Postman
   url: https://www.postman.com/converseon/workspace
 coverage:
-  checked: '2026-10-10'
+  checked: '2026-12-18'
   detail: API reference page returns only HTML with no machine‑readable OpenAPI or other contract.
   evidence:
   - status: 200
@@ -119,46 +132,47 @@ coverage:
   state: unreadable
 created: '2026-10-10'
 description: Converseon provides AI‑powered natural language processing solutions that help enterprises extract actionable insights from unstructured data such as social media, news, and voice‑of‑customer content. Their platform offers trusted model governance, customizable and pre‑built models, and a suite of analytics tools to improve data quality, enable predictive intelligence, and support market research workflows. Converseon serves sectors including finance, consumer goods, and public relations, delivering scalable, secure, and compliant AI services.
+image: https://converseon.com/wp-content/uploads/2024/12/Group-31.png
 layout: provider
 modified: '2026-10-10'
 name: Converseon
 nav: Providers
 network: true
-overview: 'Converseon publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Natural Language Processing, Analytics, and Enterprise.
+overview: 'Converseon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Natural Language Processing, Analytics, and Enterprise.
 
 
-  Converseon''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 8 more developer resources.'
-random_paper: 26
+  Converseon''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 10 more developer resources.'
+random_paper: 10
 score:
-  band: minimal
-  composite: 9.9
+  band: emerging
+  composite: 11.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.73
+      contribution: -1.28
       facet: regulatory
       mean: 15.1
-      score: 3.6
+      score: 6.6
       weight: 0.15
-    base: 11.66
+    base: 12.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.94
+    uncapped: 11.37
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 25.0
+    artifact_dirs: 13
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 90.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.4
+  delta: 1.5
   facets:
     access_clarity: 13.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 18.6
-    discoverability: 51.8
-    operational_transparency: 0.0
-  previous_composite: 21.3
+    discoverability: 55.4
+    operational_transparency: 4.8
+  previous_composite: 9.9
   provenance:
     mcp: unknown
   regulatory:
@@ -166,10 +180,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 6.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -179,7 +193,7 @@ security:
 - kind: domain-security
   name: Converseon Domain Security
   slug: converseon-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: converseon
 tags:
 - Company

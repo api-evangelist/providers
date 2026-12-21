@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 106
   human_in_the_loop: 8
@@ -783,7 +787,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/runloop-ai/capabilities/runloop-ai-capability-edges.yml
-  title: ''
+  title: Runloop Business Capability Map
   type: CapabilityMap
   url: capabilities/runloop-ai-capability-edges.yml
 - group: agent
@@ -812,52 +816,52 @@ common:
   url: https://www.postman.com/kinlaneapi/runloop/overview
 - group: design
   href: https://artifacts.apis.io/runloop-ai/arazzo/runloop-ai-bootstrap-devbox-from-object-workflow.yml
-  title: ''
+  title: Runloop Bootstrap a Devbox from an Object Artifact
   type: Arazzo
   url: arazzo/runloop-ai-bootstrap-devbox-from-object-workflow.yml
 - group: design
   href: https://artifacts.apis.io/runloop-ai/arazzo/runloop-ai-build-blueprint-and-launch-devbox-workflow.yml
-  title: ''
+  title: Runloop Build Blueprint and Launch Devbox
   type: Arazzo
   url: arazzo/runloop-ai-build-blueprint-and-launch-devbox-workflow.yml
 - group: design
   href: https://artifacts.apis.io/runloop-ai/arazzo/runloop-ai-create-scenario-and-run-workflow.yml
-  title: ''
+  title: Runloop Create Scenario and Run It
   type: Arazzo
   url: arazzo/runloop-ai-create-scenario-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/runloop-ai/arazzo/runloop-ai-graceful-snapshot-and-shutdown-workflow.yml
-  title: ''
+  title: Runloop Graceful Snapshot and Shutdown
   type: Arazzo
   url: arazzo/runloop-ai-graceful-snapshot-and-shutdown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/runloop-ai/arazzo/runloop-ai-provision-and-run-command-workflow.yml
-  title: ''
+  title: Runloop Provision Devbox and Run a Command
   type: Arazzo
   url: arazzo/runloop-ai-provision-and-run-command-workflow.yml
 - group: design
   href: https://artifacts.apis.io/runloop-ai/arazzo/runloop-ai-publish-object-artifact-workflow.yml
-  title: ''
+  title: Runloop Publish an Object Artifact
   type: Arazzo
   url: arazzo/runloop-ai-publish-object-artifact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/runloop-ai/arazzo/runloop-ai-score-running-scenario-run-workflow.yml
-  title: ''
+  title: Runloop Score a Running Scenario Run
   type: Arazzo
   url: arazzo/runloop-ai-score-running-scenario-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/runloop-ai/arazzo/runloop-ai-snapshot-and-restore-devbox-workflow.yml
-  title: ''
+  title: Runloop Snapshot and Restore a Devbox
   type: Arazzo
   url: arazzo/runloop-ai-snapshot-and-restore-devbox-workflow.yml
 - group: design
   href: https://artifacts.apis.io/runloop-ai/arazzo/runloop-ai-suspend-and-resume-devbox-workflow.yml
-  title: ''
+  title: Runloop Suspend and Resume a Devbox
   type: Arazzo
   url: arazzo/runloop-ai-suspend-and-resume-devbox-workflow.yml
 - group: design
   href: https://artifacts.apis.io/runloop-ai/arazzo/runloop-ai-write-execute-read-file-workflow.yml
-  title: ''
+  title: Runloop Write, Execute, and Read a File on a Devbox
   type: Arazzo
   url: arazzo/runloop-ai-write-execute-read-file-workflow.yml
 - group: company
@@ -951,19 +955,19 @@ common:
   type: GitHub
   url: https://github.com/runloopai
 - group: docs
-  title: ''
+  title: llms.txt
   type: Documentation
   url: https://docs.runloop.ai/llms.txt
 - group: docs
-  title: ''
+  title: Quickstart
   type: Documentation
   url: https://docs.runloop.ai/docs/tutorials/quickstart
 - group: docs
-  title: ''
+  title: Features
   type: Documentation
   url: https://docs.runloop.ai/docs/overview/runloop-features
 - group: docs
-  title: ''
+  title: What is Runloop?
   type: Documentation
   url: https://docs.runloop.ai/docs/overview/what-is-runloop
 - group: learn
@@ -971,35 +975,35 @@ common:
   type: Tutorials
   url: https://docs.runloop.ai/docs/tutorials/overview
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/runloopai/api-client-python
 - group: build
-  title: ''
+  title: Python SDK Docs
   type: SDKs
   url: https://runloopai.github.io/api-client-python/
 - group: build
-  title: ''
+  title: runloop-api-client
   type: PythonPackage
   url: https://pypi.org/project/runloop-api-client/
 - group: build
-  title: ''
+  title: TypeScript SDK
   type: SDKs
   url: https://github.com/runloopai/api-client-ts
 - group: build
-  title: ''
+  title: TypeScript SDK Docs
   type: SDKs
   url: https://runloopai.github.io/api-client-ts/
 - group: build
-  title: ''
+  title: '@runloop/api-client'
   type: NPMPackage
   url: https://www.npmjs.com/package/@runloop/api-client
 - group: build
-  title: ''
+  title: rl-cli
   type: CLI
   url: https://github.com/runloopai/rl-cli
 - group: build
-  title: ''
+  title: rl-cli docs
   type: CLI
   url: https://docs.runloop.ai/docs/tools/rl-cli
 - group: other
@@ -1007,47 +1011,63 @@ common:
   type: Homebrew
   url: https://github.com/runloopai/homebrew-tap
 - group: build
-  title: ''
+  title: Remote Agents SDK (Axon broker clients)
   type: SDKs
   url: https://github.com/runloopai/remote-agents-sdk
 - group: build
-  title: ''
+  title: Runloop Examples (cookbook)
   type: Tools
   url: https://github.com/runloopai/runloop-examples
 - group: build
-  title: ''
+  title: deploy-agent GitHub Action
   type: Tools
   url: https://github.com/runloopai/deploy-agent
 - group: build
-  title: ''
+  title: code-execution-agent
   type: Tools
   url: https://github.com/runloopai/code-execution-agent
 - group: build
-  title: ''
+  title: AI Agent App Template
   type: Tools
   url: https://github.com/runloopai/ai-agent-app-template
 - group: build
-  title: ''
+  title: Cursor Rules (Python)
   type: Tools
   url: https://docs.runloop.ai/static/files/runloop-python-client.mdc
 - group: build
-  title: ''
+  title: Cursor Rules (TypeScript)
   type: Tools
   url: https://docs.runloop.ai/static/files/runloop-typescript-client.mdc
 - group: build
-  title: ''
+  title: ComputeSDK (open-source code execution toolkit)
   type: Tools
   url: https://github.com/runloopai/computesdk
 - group: build
-  title: ''
+  title: deepagents
   type: Tools
   url: https://github.com/runloopai/deepagents
 - group: build
-  title: ''
+  title: codex-tax-man (Codex + W&B Weave starter)
   type: Tools
   url: https://github.com/runloopai/codex-tax-man
+- group: build
+  title: OpenAI Agents SDK + Runloop tutorial
+  type: Integrations
+  url: https://docs.runloop.ai/docs/tutorials/openai-agentssdk-runloop
+- group: build
+  title: OpenCode on Runloop
+  type: Integrations
+  url: https://docs.runloop.ai/docs/tutorials/opencode-runloop
+- group: build
+  title: Axon + ACP with OpenCode
+  type: Integrations
+  url: https://docs.runloop.ai/docs/tutorials/axon-acp-broker
+- group: build
+  title: GitHub Actions for agent deployment
+  type: Integrations
+  url: https://docs.runloop.ai/docs/devboxes/agents/deploying-with-github-actions
 - group: docs
-  title: ''
+  title: Runloop MCP Server / AI Tools
   type: Documentation
   url: https://docs.runloop.ai/docs/tools/ai-tools
 - group: company
@@ -1059,7 +1079,7 @@ common:
   type: Twitter
   url: https://twitter.com/runloopai
 - group: operate
-  title: ''
+  title: support@runloop.ai
   type: Contact
   url: mailto:support@runloop.ai
 created: '2026-05-25'
@@ -1164,7 +1184,7 @@ overview: 'Runloop publishes 14 API contracts, indexed on the [APIs.io](https://
   The Runloop catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Runloop''s developer surface includes authentication, documentation, API reference, developer portal, signup flow, pricing, engineering blog, and 58 more developer resources.'
+  Runloop''s developer surface includes authentication, documentation, API reference, developer portal, signup flow, pricing, engineering blog, and 62 more developer resources.'
 plans:
 - name: Runloop Plans Pricing
   plan_count: 11
@@ -1172,7 +1192,7 @@ plans:
 - name: Runloop Price Estimates
   plan_count: 0
   slug: runloop-ai-price-estimates
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: Runloop Rate Limits
@@ -1203,14 +1223,14 @@ rules:
   slug: runloop-ai-rules
 score:
   band: developing
-  composite: 53.9
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.06
+      contribution: 0.41
       facet: regulatory
       mean: 15.1
-      score: 15.5
+      score: 17.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1220,7 +1240,7 @@ score:
       weight: 0.1
     base: 54.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.94
+    uncapped: 54.29
   coverage:
     artifact_dirs: 28
     catalog_earned: 84.0
@@ -1228,7 +1248,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.4
   facets:
     access_clarity: 57.4
     contract_governance: 27.3
@@ -1236,7 +1256,7 @@ score:
     developer_ergonomics: 66.3
     discoverability: 78.6
     operational_transparency: 9.5
-  previous_composite: 59.7
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     contracts:
@@ -1249,10 +1269,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 17.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

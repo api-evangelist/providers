@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -61,11 +65,63 @@ apis:
   baseurl_source: declared
   description: The Images v1 API from Exactly Ai — 6 operation(s) for images v1.
   name: Exactly Ai Images v1 API
+  phrasing_intents:
+  - id: durer_backend_public_api_api_routes_images_generate_images
+    intent: Generate images from a text prompt
+    question: How do I generate a picture of a cat in a garden with my trained style model?
+  - id: durer_backend_public_api_api_routes_images_get_image
+    intent: Get an image by its unique ID
+    question: How do I fetch the details and download URL of a generated image?
+  - id: durer_backend_public_api_api_routes_images_upscale_image
+    intent: Upscale an image to a higher resolution
+    question: How do I make a generated image bigger, like 4k or 8k?
+  - id: durer_backend_public_api_api_routes_images_get_image_upscale
+    intent: Get an upscaled version of an image
+    question: How do I get a higher-resolution upscaled version of an image?
+  - id: durer_backend_public_api_api_routes_images_vectorize_image
+    intent: Vectorize an image into SVG
+    question: How do I turn a generated image into a scalable SVG?
+  - id: durer_backend_public_api_api_routes_images_get_image_vector
+    intent: Get the vectorized version of an image
+    question: How do I get an SVG vector of my image?
+  - id: durer_backend_public_api_api_routes_images_remove_bg_image
+    intent: Remove the background from an image
+    question: How do I remove the background from a generated image?
+  - id: durer_backend_public_api_api_routes_images_get_removed_bg_image
+    intent: Get the image with the background removed
+    question: How do I download the background-removed version of an image?
+  phrasing_ops: 8
   slug: exactly-ai-images-v1-api
 - baseURL: https://api.exactly.ai
   baseurl_source: declared
   description: The Models v1 API from Exactly Ai — 9 operation(s) for models v1.
   name: Exactly Ai Models v1 API
+  phrasing_intents:
+  - id: durer_backend_public_api_api_routes_models_create_model
+    intent: Create a custom model
+    question: How do I create a new custom model for my style?
+  - id: durer_backend_public_api_api_routes_models_list_models
+    intent: List my custom models
+    question: Which custom models have I created?
+  - id: durer_backend_public_api_api_routes_models_get_model
+    intent: Get a custom model
+    question: What are the details of one of my custom models?
+  - id: durer_backend_public_api_api_routes_models_delete_model
+    intent: Delete a custom model
+    question: How do I delete a custom model I no longer use?
+  - id: durer_backend_public_api_api_routes_models_make_model_draft
+    intent: Put a model back into draft
+    question: How do I reset a trained model back to draft so I can retrain it?
+  - id: durer_backend_public_api_api_routes_models_add_train_image
+    intent: Add a training image to a model
+    question: How do I add a new image to a model's training dataset?
+  - id: durer_backend_public_api_api_routes_models_list_train_images
+    intent: List a model's training images
+    question: Which images are in a model's training dataset?
+  - id: durer_backend_public_api_api_routes_models_delete_item
+    intent: Remove a training image from a model
+    question: How do I take a bad image out of a model's training dataset?
+  phrasing_ops: 12
   slug: exactly-ai-models-v1-api
 arazzos:
 - description: Generate an image from an existing style model, then upscale, vectorize, and remove its background.
@@ -98,7 +154,7 @@ common:
   url: https://www.exactly.ai/
 - group: other
   href: https://artifacts.apis.io/exactly-ai/capabilities/exactly-ai-capability-edges.yml
-  title: ''
+  title: Exactly Ai Business Capability Map
   type: CapabilityMap
   url: capabilities/exactly-ai-capability-edges.yml
 - group: agent
@@ -207,22 +263,22 @@ common:
   url: overlays/exactly-ai-public-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/exactly-ai/skills/exactly-ai-train-style-model.md
-  title: ''
+  title: Train a custom exactly.ai style model
   type: AgentSkill
   url: skills/exactly-ai-train-style-model.md
 - group: agent
   href: https://artifacts.apis.io/exactly-ai/skills/exactly-ai-generate-images.md
-  title: ''
+  title: Generate on-brand images from a style model
   type: AgentSkill
   url: skills/exactly-ai-generate-images.md
 - group: design
   href: https://artifacts.apis.io/exactly-ai/arazzo/exactly-ai-train-and-generate.yml
-  title: ''
+  title: Train a style model and generate images
   type: Arazzo
   url: arazzo/exactly-ai-train-and-generate.yml
 - group: design
   href: https://artifacts.apis.io/exactly-ai/arazzo/exactly-ai-generate-and-postprocess.yml
-  title: ''
+  title: Generate and post-process an image
   type: Arazzo
   url: arazzo/exactly-ai-generate-and-postprocess.yml
 - group: commercial
@@ -275,7 +331,7 @@ plans:
 - name: Exactly Ai Price Estimates
   plan_count: 0
   slug: exactly-ai-price-estimates
-random_paper: 1
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -291,14 +347,14 @@ rules:
   slug: exactly-ai-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 55.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: 0.74
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -308,7 +364,7 @@ score:
       weight: 0.1
     base: 55.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.77
+    uncapped: 55.92
   coverage:
     artifact_dirs: 32
     catalog_earned: 56.5
@@ -316,7 +372,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
@@ -324,7 +380,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 56.0
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -340,9 +396,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -356,7 +412,7 @@ security:
 - kind: domain-security
   name: Exactly Ai Domain Security
   slug: exactly-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Generate on-brand images from a style model

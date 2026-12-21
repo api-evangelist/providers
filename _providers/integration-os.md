@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.7
-  scored_at: '2026-12-12'
+  score: 64.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.withone.ai
@@ -791,7 +795,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/integration-os/capabilities/integration-os-capability-edges.yml
-  title: ''
+  title: IntegrationOS Business Capability Map
   type: CapabilityMap
   url: capabilities/integration-os-capability-edges.yml
 - group: auth
@@ -814,7 +818,7 @@ common:
   url: https://github.com/withoneai/knowledge/issues
 - group: other
   href: https://artifacts.apis.io/integration-os/a2a/integration-os-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/integration-os-a2a.yml
 - group: auth
@@ -855,7 +859,7 @@ common:
   type: GitHubOrg
   url: https://github.com/withoneai
 - group: other
-  title: ''
+  title: Pica (previous brand)
   type: HistoricalSite
   url: https://www.picaos.com/
 - group: build
@@ -884,17 +888,17 @@ common:
   url: asyncapi/integration-os-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/integration-os/llms/integration-os-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/integration-os-llms.txt
 - group: agent
   href: https://artifacts.apis.io/integration-os/well-known/integration-os-well-known.yml
-  title: ''
+  title: Well-known documents
   type: WellKnown
   url: well-known/integration-os-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/integration-os/skills/_index.yml
-  title: ''
+  title: Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: build
@@ -904,7 +908,7 @@ common:
   url: packages/integration-os-packages.yml
 - group: build
   href: https://artifacts.apis.io/integration-os/packages/integration-os-packages.yml
-  title: ''
+  title: Official SDKs
   type: SDKs
   url: packages/integration-os-packages.yml
 - group: build
@@ -929,7 +933,7 @@ common:
   url: conventions/integration-os-conventions.yml
 - group: design
   href: https://artifacts.apis.io/integration-os/conventions/integration-os-conventions.yml
-  title: ''
+  title: Idempotency
   type: Idempotency
   url: conventions/integration-os-conventions.yml
 - group: design
@@ -1072,7 +1076,7 @@ plans:
 - name: IntegrationOS Price Estimates
   plan_count: 0
   slug: integration-os-price-estimates
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: IntegrationOS Rate Limits
@@ -1096,14 +1100,14 @@ scopes:
   summary_line: 38 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.9
+  composite: 69.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1113,7 +1117,7 @@ score:
       weight: 0.1
     base: 68.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.86
+    uncapped: 69.8
   coverage:
     artifact_dirs: 41
     catalog_earned: 64.0
@@ -1121,7 +1125,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -1129,7 +1133,7 @@ score:
     developer_ergonomics: 85.3
     discoverability: 75.0
     operational_transparency: 66.7
-  previous_composite: 69.8
+  previous_composite: 69.9
   provenance:
     conformance: first-party
     contracts:
@@ -1144,9 +1148,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

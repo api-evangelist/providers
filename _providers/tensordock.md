@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 43.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 3
@@ -253,6 +257,11 @@ collections:
   name: TensorDock Marketplace Virtual Machines API
   slug: open-tensordock-virtual-machines-api
 common:
+- group: other
+  href: https://artifacts.apis.io/tensordock/overlays/tensordock-authorization-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tensordock-authorization-api-phrasing-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/tensordock/rules/tensordock-rules.yml
   title: ''
@@ -323,7 +332,7 @@ common:
   url: https://www.tensordock.com/
 - group: other
   href: https://artifacts.apis.io/tensordock/capabilities/tensordock-capability-edges.yml
-  title: ''
+  title: TensorDock Business Capability Map
   type: CapabilityMap
   url: capabilities/tensordock-capability-edges.yml
 - group: build
@@ -354,43 +363,43 @@ common:
   type: Documentation
   url: https://docs.tensordock.com
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://dashboard.tensordock.com/api/docs
 - group: docs
-  title: ''
+  title: Postman API Documentation
   type: Documentation
   url: https://documenter.getpostman.com/view/20973002/2s8YzMYRDc
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://dashboard.tensordock.com/api/docs/getting-started
 - group: start
-  title: ''
+  title: TensorDock Dashboard
   type: Console
   url: https://dashboard.tensordock.com
 - group: start
-  title: ''
+  title: Deploy GPU VM
   type: Sandbox
   url: https://dashboard.tensordock.com/deploy
 - group: start
-  title: ''
+  title: Deploy CPU VM
   type: Sandbox
   url: https://dashboard.tensordock.com/deploy_cpu
 - group: start
-  title: ''
+  title: API Keys
   type: Signup
   url: https://dashboard.tensordock.com/api
 - group: company
-  title: ''
+  title: TensorDock Blog
   type: Blog
   url: https://blog.tensordock.com
 - group: auth
-  title: ''
+  title: Security and Reliability
   type: TrustCenter
   url: https://tensordock.com/security
 - group: docs
-  title: ''
+  title: Legal Information
   type: Documentation
   url: https://docs.tensordock.com/legal-information/legal-information
 - group: commercial
@@ -402,27 +411,27 @@ common:
   type: PrivacyPolicy
   url: https://docs.tensordock.com/legal-information/tensordock-privacy-policy
 - group: commercial
-  title: ''
+  title: Acceptable Use Policy
   type: TermsOfService
   url: https://docs.tensordock.com/legal-information/acceptable-use-policy-aup
 - group: docs
-  title: ''
+  title: Downtime Compensation
   type: Documentation
   url: https://docs.tensordock.com/legal-information/downtime-compensation
 - group: docs
-  title: ''
+  title: Taxes, VAT, GST
   type: Documentation
   url: https://docs.tensordock.com/legal-information/taxes-vat-gst
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://marketplace.tensordock.com/support
 - group: operate
-  title: ''
+  title: FAQ
   type: Support
   url: https://marketplace.tensordock.com/faq
 - group: operate
-  title: ''
+  title: User Suggestions
   type: Forums
   url: https://tensordock.userjot.com/
 - group: company
@@ -438,7 +447,7 @@ common:
   type: YouTube
   url: https://www.youtube.com/channel/UCsCAK6krPmRe3Y7Hp5QHXQg
 - group: operate
-  title: ''
+  title: TensorDock Discord
   type: Forums
   url: https://discord.gg/Xyzjjuj6zf
 - group: build
@@ -446,59 +455,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/tensordock
 - group: build
-  title: ''
+  title: Rust API Wrapper
   type: SDKs
   url: https://github.com/tensordock/tensordock-rs
 - group: build
-  title: ''
+  title: Unofficial Python SDK
   type: SDKs
   url: https://pypi.org/project/tensordock/
 - group: build
-  title: ''
+  title: Whitelabel Storefront Template
   type: Tools
   url: https://github.com/tensordock/dashboard-frontend-template
 - group: build
-  title: ''
+  title: WireGuard Manager
   type: Tools
   url: https://github.com/tensordock/wireguard-manager
 - group: build
-  title: ''
+  title: TensorBlog
   type: Tools
   url: https://github.com/tensordock/tensorblog
 - group: build
-  title: ''
+  title: Hosting Install Scripts
   type: Tools
   url: https://github.com/tensordock/hosting-install
 - group: docs
-  title: ''
+  title: Introduction to Core Compute VMs
   type: Documentation
   url: https://docs.tensordock.com/virtual-machines/introduction-to-core-compute-vms
 - group: docs
-  title: ''
+  title: Spot Instances
   type: Documentation
   url: https://docs.tensordock.com/virtual-machines/spot-instances
 - group: docs
-  title: ''
+  title: cloud-init
   type: Documentation
   url: https://docs.tensordock.com/virtual-machines/cloud-init
 - group: docs
-  title: ''
+  title: SSH Access Guide
   type: Documentation
   url: https://docs.tensordock.com/virtual-machines/how-to-ssh-into-your-instance
 - group: docs
-  title: ''
+  title: RDP Access Guide
   type: Documentation
   url: https://docs.tensordock.com/virtual-machines/how-to-rdp-into-your-instance
 - group: docs
-  title: ''
+  title: Whitelabel Overview
   type: Documentation
   url: https://docs.tensordock.com/whitelabel/overview
 - group: docs
-  title: ''
+  title: Setting Up a Storefront
   type: Documentation
   url: https://docs.tensordock.com/whitelabel/setting-up-a-storefront
 - group: start
-  title: ''
+  title: Become a Host
   type: Signup
   url: https://www.tensordock.com/host.html
 - group: commercial
@@ -517,7 +526,7 @@ common:
   type: FinOps
   url: finops/tensordock-finops.yml
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://marketplace.tensordock.com
 - group: commercial
@@ -662,12 +671,12 @@ overview: 'TensorDock publishes 1 API contract, indexed on the [APIs.io](https:/
   The TensorDock catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TensorDock''s developer surface includes authentication, developer portal, documentation, getting-started guide, developer console, sandbox, signup flow, and 60 more developer resources.'
+  TensorDock''s developer surface includes authentication, developer portal, documentation, getting-started guide, developer console, sandbox, signup flow, and 61 more developer resources.'
 plans:
 - name: TensorDock Plans Pricing
   plan_count: 5
   slug: tensordock-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: TensorDock Rate Limits
@@ -698,14 +707,14 @@ rules:
   slug: tensordock-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.16
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -715,7 +724,7 @@ score:
       weight: 0.1
     base: 56.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.25
+    uncapped: 57.4
   coverage:
     artifact_dirs: 42
     catalog_earned: 72.0
@@ -723,7 +732,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
@@ -731,7 +740,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 64.3
     operational_transparency: 9.5
-  previous_composite: 55.3
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -747,9 +756,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

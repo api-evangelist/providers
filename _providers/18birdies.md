@@ -29,80 +29,89 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
-- group: company
-  title: ''
-  type: Website
-  url: https://18birdies.com/
-- group: operate
-  title: ''
-  type: Support
-  url: https://help.18birdies.com/
-- group: company
-  title: ''
-  type: Blog
-  url: https://18birdies.com/clubhouse/
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://18birdies.com/premium/
-- group: start
-  title: ''
-  type: SignUp
-  url: https://18birdies.com/install/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://18birdies.com/legal/terms/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://18birdies.com/legal/privacy-policy/
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/18Birdies
-- group: commercial
-  href: https://artifacts.apis.io/18birdies/plans/18birdies-plans-pricing.yml
-  title: ''
-  type: Plans
-  url: plans/18birdies-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/18birdies/rate-limits/18birdies-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/18birdies-rate-limits.yml
-- group: build
-  href: https://artifacts.apis.io/18birdies/packages/18birdies-packages.yml
-  title: ''
-  type: Packages
-  url: packages/18birdies-packages.yml
 - group: auth
   href: https://artifacts.apis.io/18birdies/security/18birdies-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/18birdies-domain-security.yml
+- group: company
+  title: 18Birdies
+  type: Website
+  url: https://18birdies.com/
+- group: operate
+  title: 18Birdies Knowledge Base
+  type: Support
+  url: https://help.18birdies.com/
+- group: company
+  title: 18Birdies Clubhouse
+  type: Blog
+  url: https://18birdies.com/clubhouse/
+- group: commercial
+  title: 18Birdies Premium
+  type: Pricing
+  url: https://18birdies.com/premium/
+- group: start
+  title: Get the App
+  type: SignUp
+  url: https://18birdies.com/install/
+- group: commercial
+  title: Terms of Service
+  type: TermsOfService
+  url: https://18birdies.com/legal/terms/
+- group: commercial
+  title: Privacy Policy
+  type: PrivacyPolicy
+  url: https://18birdies.com/legal/privacy-policy/
+- group: build
+  title: 18Birdies on GitHub
+  type: GitHubOrganization
+  url: https://github.com/18Birdies
+- group: commercial
+  href: https://artifacts.apis.io/18birdies/plans/18birdies-plans-pricing.yml
+  title: Subscription plans
+  type: Plans
+  url: plans/18birdies-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/18birdies/rate-limits/18birdies-rate-limits.yml
+  title: Rate limits
+  type: RateLimits
+  url: rate-limits/18birdies-rate-limits.yml
+- group: build
+  href: https://artifacts.apis.io/18birdies/packages/18birdies-packages.yml
+  title: Client packages
+  type: Packages
+  url: packages/18birdies-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/18birdies/security/18birdies-domain-security.yml
+  title: Domain security posture
+  type: DomainSecurity
+  url: security/18birdies-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/18birdies/llms/18birdies-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/18birdies-llms.txt
 - group: commercial
@@ -154,7 +163,7 @@ network: true
 overview: '18Birdies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Golf, Sports, Mobile App, Location, and Geolocation.
 
 
-  18Birdies'' developer surface includes support, engineering blog, pricing, signup flow, and 13 more developer resources.'
+  18Birdies'' developer surface includes support, engineering blog, pricing, signup flow, and 14 more developer resources.'
 plans:
 - name: 18Birdies Plans Pricing
   plan_count: 4
@@ -166,18 +175,18 @@ rate_limits:
   slug: 18birdies-rate-limits
 score:
   band: emerging
-  composite: 20.6
+  composite: 20.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.83
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 9.6
       weight: 0.15
     base: 21.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.65
+    uncapped: 20.92
   coverage:
     artifact_dirs: 15
     catalog_earned: 39.0
@@ -185,7 +194,7 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 74.5
     contract_governance: 0.0
@@ -193,16 +202,16 @@ score:
     developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 4.8
-  previous_composite: 20.7
+  previous_composite: 20.6
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

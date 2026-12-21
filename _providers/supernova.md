@@ -11,39 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: partial
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-12-12'
+  score: 29.9
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -198,11 +202,11 @@ common:
   type: DataLicense
   url: data-license/supernova-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/supernova-studio/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/supernova-studio/agent-skills
 created: '2026-07-17'
@@ -221,21 +225,21 @@ overview: 'Supernova is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   Supernova''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, CLI, and 28 more developer resources.'
-random_paper: 15
+random_paper: 35
 score:
   band: thin
-  composite: 33.8
+  composite: 34.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     base: 32.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.78
+    uncapped: 34.09
   coverage:
     artifact_dirs: 21
     catalog_earned: 27.0
@@ -251,7 +255,7 @@ score:
     developer_ergonomics: 41.9
     discoverability: 58.3
     operational_transparency: 33.3
-  previous_composite: 33.5
+  previous_composite: 33.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -267,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

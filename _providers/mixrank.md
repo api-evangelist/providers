@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-12-12'
+  score: 34.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -191,7 +195,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/mixrank/capabilities/mixrank-capability-edges.yml
-  title: ''
+  title: MixRank Business Capability Map
   type: CapabilityMap
   url: capabilities/mixrank-capability-edges.yml
 - group: other
@@ -384,7 +388,7 @@ plans:
 - name: MixRank Plans
   plan_count: 0
   slug: mixrank-plans
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: MixRank Rate Limits
@@ -404,14 +408,14 @@ rules:
   slug: mixrank-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -421,7 +425,7 @@ score:
       weight: 0.1
     base: 53.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.71
+    uncapped: 53.85
   coverage:
     artifact_dirs: 38
     catalog_earned: 53.5
@@ -429,7 +433,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
@@ -437,7 +441,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 54.0
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -459,9 +463,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -475,7 +479,7 @@ security:
 - kind: domain-security
   name: MixRank Domain Security
   slug: mixrank-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
 skills:
 - name: Analyze a mobile app's SDK stack

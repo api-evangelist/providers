@@ -34,7 +34,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/cataractsurgerycost-co-uk/capabilities/cataractsurgerycost-co-uk-capability-edges.yml
-  title: ''
+  title: Cataract Surgery Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/cataractsurgerycost-co-uk-capability-edges.yml
 - group: agent
@@ -167,7 +167,7 @@ overview: 'Cataract Surgery Cost publishes 1 API contract, indexed on the [APIs.
 
 
   Cataract Surgery Cost''s developer surface includes authentication and 23 more developer resources.'
-random_paper: 9
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 89

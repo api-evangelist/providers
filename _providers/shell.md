@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -115,7 +119,7 @@ apis:
   description: Retrieve fuel card transaction data
   name: Shell Transactions API
   slug: shell-transactions-api
-artifact_total: 84
+artifact_total: 89
 collections:
 - collection_type: postman
   name: Shell B2B Mobility Accounts API
@@ -266,7 +270,7 @@ common:
   url: finops/shell-finops.yml
 - group: other
   href: https://artifacts.apis.io/shell/capabilities/shell-capability-edges.yml
-  title: ''
+  title: Shell Business Capability Map
   type: CapabilityMap
   url: capabilities/shell-capability-edges.yml
 - group: build
@@ -378,6 +382,12 @@ image: https://www.shell.com/etc/designs/shell/clientlib-main/img/shell-logo.png
 json_schemas:
 - name: AccountEnrollRequest
   property_count: 8
+  slug: shell-account-enroll-request
+- name: AccountUpdateRequest
+  property_count: 5
+  slug: shell-account-update-request
+- name: AccountEnrollRequest
+  property_count: 8
   slug: shell-accountenrollrequest
 - name: AccountUpdateRequest
   property_count: 5
@@ -417,10 +427,16 @@ json_schemas:
   slug: shell-invoicelistresponse
 - name: LoyaltyAccount
   property_count: 11
+  slug: shell-loyalty-account
+- name: LoyaltyAccount
+  property_count: 11
   slug: shell-loyaltyaccount
 - name: LoyaltyTransaction
   property_count: 8
   slug: shell-loyaltytransaction
+- name: LubricantsAccount
+  property_count: 8
+  slug: shell-lubricants-account
 - name: LubricantsAccount
   property_count: 8
   slug: shell-lubricantsaccount
@@ -463,6 +479,9 @@ json_schemas:
 - name: SiteListResponse
   property_count: 4
   slug: shell-sitelistresponse
+- name: TransactionListResponse
+  property_count: 4
+  slug: shell-transaction-list-response
 - name: Shell Fuel Card Transaction
   property_count: 19
   slug: shell-transaction
@@ -497,7 +516,7 @@ plans:
 - name: Shell Plans Pricing
   plan_count: 1
   slug: shell-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Shell Rate Limits
@@ -533,32 +552,32 @@ scopes:
   summary_line: 9 scopes · clientCredentials
 score:
   band: developing
-  composite: 53.1
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.45
+      contribution: 1.98
       facet: regulatory
       mean: 13.2
-      score: 29.5
+      score: 26.4
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 48.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.14
+    uncapped: 49.9
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: -3.2
   facets:
     access_clarity: 36.2
     contract_governance: 31.8
@@ -566,7 +585,7 @@ score:
     developer_ergonomics: 51.7
     discoverability: 66.1
     operational_transparency: 23.8
-  previous_composite: 50.1
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -582,13 +601,13 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 29.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/shell/shell-2026-06-20T193753.png
 security:
 - kind: authentication

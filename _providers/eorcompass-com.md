@@ -42,7 +42,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/eorcompass-com/capabilities/eorcompass-com-capability-edges.yml
-  title: ''
+  title: eorcompass-com Business Capability Map
   type: CapabilityMap
   url: capabilities/eorcompass-com-capability-edges.yml
 - group: agent
@@ -191,7 +191,7 @@ overview: 'eorcompass-com publishes 1 API contract, indexed on the [APIs.io](htt
 
 
   eorcompass-com''s developer surface includes signup flow, authentication, getting-started guide, support, pricing, and 23 more developer resources.'
-random_paper: 20
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 57

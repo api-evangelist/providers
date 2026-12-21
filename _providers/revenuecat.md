@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,6 +12,7 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
@@ -30,25 +31,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-12-12'
+  score: 45.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 2
@@ -58,6 +63,9 @@ agentic_access:
   summary_line: 34 operations · 19 acting · 2 human-in-the-loop
 api_count: 3
 apis:
+- description: RevenueCat REST API version 1.
+  name: RevenueCat REST API v1
+  slug: revenuecat-rest-api-v1
 - description: Outbound webhooks that POST subscription lifecycle events (INITIAL_PURCHASE, RENEWAL, CANCELLATION, EXPIRATION, BILLING_ISSUE, PRODUCT_CHANGE, and more) to a customer endpoint, secured with an Authori
   name: RevenueCat Webhooks
   slug: revenuecat-webhooks
@@ -240,7 +248,11 @@ apis:
     question: How do I set custom attributes on a subscriber?
   phrasing_ops: 3
   slug: revenuecat-subscribers-api
-artifact_total: 49
+artifact_total: 55
+asyncapis:
+- description: ''
+  name: Revenuecat Webhooks
+  slug: revenuecat-webhooks
 collections:
 - collection_type: open
   name: RevenueCat REST Apps API
@@ -279,6 +291,40 @@ collections:
   name: RevenueCat REST API
   slug: open-revenuecat
 common:
+- group: agent
+  href: https://artifacts.apis.io/revenuecat/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/revenuecat/asyncapi/revenuecat-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/revenuecat-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/revenuecat/changelog/revenuecat-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/revenuecat-changelog.yml
+- group: start
+  href: https://artifacts.apis.io/revenuecat/sandbox/revenuecat-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/revenuecat-sandbox.yml
+- group: build
+  href: https://artifacts.apis.io/revenuecat/packages/revenuecat-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/revenuecat-packages.yml
+- group: build
+  href: https://artifacts.apis.io/revenuecat/packages/revenuecat-packages.yml
+  title: ''
+  type: Packages
+  url: packages/revenuecat-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.revenuecat.com/signup
 - group: design
   href: https://artifacts.apis.io/revenuecat/rules/revenuecat-rules.yml
   title: ''
@@ -373,7 +419,7 @@ common:
   url: https://www.revenuecat.com/docs/api-v2
 - group: other
   href: https://artifacts.apis.io/revenuecat/capabilities/revenuecat-capability-edges.yml
-  title: ''
+  title: RevenueCat Business Capability Map
   type: CapabilityMap
   url: capabilities/revenuecat-capability-edges.yml
 - group: agent
@@ -427,11 +473,11 @@ common:
   type: Blog
   url: https://www.revenuecat.com/blog/rss.xml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/revenuecat/ai-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/revenuecat/play-billing-skills
 created: '2026-07-01'
@@ -507,45 +553,45 @@ modified: '2026-07-01'
 name: RevenueCat
 nav: Providers
 network: true
-overview: 'RevenueCat publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Apps API, Customers API, Entitlements (v1) API, and 9 more. Tagged areas include Subscription, In-App Purchases, Billing, Mobile, and Entitlements.
+overview: 'RevenueCat publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Apps API, Customers API, Entitlements (v1) API, and 10 more. Tagged areas include Subscription, In-App Purchases, Billing, Mobile, and Entitlements.
 
 
-  The RevenueCat catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The RevenueCat catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  RevenueCat''s developer surface includes pricing, changelog, getting-started guide, API reference, authentication, documentation, engineering blog, and 27 more developer resources.'
+  RevenueCat''s developer surface includes changelog, sandbox, signup flow, pricing, getting-started guide, API reference, authentication, and 34 more developer resources.'
 plans:
 - name: RevenueCat Plans Pricing
   plan_count: 4
   slug: revenuecat-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 7
   name: RevenueCat Rate Limits
   slug: revenuecat-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: RevenueCat API Rules
-  rule_count: 61
+  rule_count: 60
   severity_counts:
-    error: 55
+    error: 58
     hint: 0
-    info: 3
-    warn: 3
+    info: 1
+    warn: 1
   slug: revenuecat-rules
 score:
-  band: developing
-  composite: 51.3
+  band: strong
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -553,25 +599,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.59
+    base: 56.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.3
+    uncapped: 57.79
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 71.8
     catalog_earned_first_party: 0.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 22.7
+  delta: 6.5
   facets:
-    access_clarity: 31.9
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 62.4
-    developer_ergonomics: 48.1
+    contract_quality: 71.0
+    developer_ergonomics: 57.6
     discoverability: 89.3
     operational_transparency: 57.1
-  previous_composite: 28.6
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -581,14 +627,15 @@ score:
       marker_coverage: 0.0
       total: 11
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: rising
   upsert:
     applies: true
@@ -603,6 +650,16 @@ security:
   name: RevenueCat Domain Security
   slug: revenuecat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: revenuecat-create-entitlement
+  slug: revenuecat-create-entitlement
+- name: revenuecat-get-customer-details
+  slug: revenuecat-get-customer-details
+- name: revenuecat-get-or-create-and-update-subscriber
+  slug: revenuecat-get-or-create-and-update-subscriber
+- name: revenuecat-purchase-refund-and-defer
+  slug: revenuecat-purchase-refund-and-defer
 slug: revenuecat
 tags:
 - Subscription

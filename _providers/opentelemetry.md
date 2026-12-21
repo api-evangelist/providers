@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The OTLP gRPC API defines Protocol Buffers service definitions for exporting traces, metrics, and logs over gRPC. It is the primary transport for OpenTelemetry data between SDK instrumentation, the Op
@@ -122,7 +126,7 @@ common:
   url: finops/opentelemetry-finops.yml
 - group: other
   href: https://artifacts.apis.io/opentelemetry/capabilities/opentelemetry-capability-edges.yml
-  title: ''
+  title: OpenTelemetry Business Capability Map
   type: CapabilityMap
   url: capabilities/opentelemetry-capability-edges.yml
 - group: operate
@@ -142,7 +146,7 @@ common:
   type: ContributionGuide
   url: https://github.com/open-telemetry/opentelemetry-proto/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/open-telemetry/opentelemetry-proto/blob/main/LICENSE
 - group: auth
@@ -155,53 +159,57 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/opentelemetry
 - group: company
-  title: ''
+  title: OpenTelemetry
   type: Website
   url: https://opentelemetry.io/
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://opentelemetry.io/docs/
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://opentelemetry.io/docs/getting-started/
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/open-telemetry
 - group: build
-  title: ''
+  title: OpenTelemetry Specification
   type: GitHubRepository
   url: https://github.com/open-telemetry/opentelemetry-specification
 - group: build
-  title: ''
+  title: SDKs
   type: SDKs
   url: https://opentelemetry.io/docs/languages/
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://opentelemetry.io/blog/
 - group: operate
-  title: ''
+  title: Community
   type: Community
   url: https://opentelemetry.io/community/
 - group: operate
-  title: ''
+  title: Slack
   type: Slack
   url: https://cloud-native.slack.com/archives/CJFCJHG4Q
 - group: operate
-  title: ''
+  title: Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/open-telemetry
 - group: operate
-  title: ''
+  title: Change Log
   type: ChangeLog
   url: https://github.com/open-telemetry/opentelemetry-specification/blob/main/CHANGELOG.md
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://github.com/open-telemetry/opentelemetry-collector/security/policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://opentelemetry.io/ecosystem/integrations/
 - group: agent
   title: ''
   type: LlmsText
@@ -238,7 +246,7 @@ overview: 'OpenTelemetry publishes 1 API contract, indexed on the [APIs.io](http
   The OpenTelemetry catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OpenTelemetry''s developer surface includes documentation, getting-started guide, engineering blog, Stack Overflow tag, changelog, and 22 more developer resources.'
+  OpenTelemetry''s developer surface includes documentation, getting-started guide, engineering blog, Stack Overflow tag, changelog, and 23 more developer resources.'
 plans:
 - name: OpenTelemetry Plans Pricing
   plan_count: 3
@@ -263,14 +271,14 @@ rules:
   slug: opentelemetry-asyncapi-spectral-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 7.8
       weight: 0.15
     - against: base
       contribution: 2.63
@@ -285,7 +293,7 @@ score:
       weight: 0.1
     base: 38.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.26
+    uncapped: 39.54
   coverage:
     artifact_dirs: 19
     catalog_earned: 47.9
@@ -293,7 +301,7 @@ score:
     catalog_gap: 67.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
@@ -304,7 +312,7 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 39.4
+  previous_composite: 39.3
   provenance:
     contracts:
       callable: 0.0
@@ -316,9 +324,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

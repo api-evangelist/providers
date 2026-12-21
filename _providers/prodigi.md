@@ -29,25 +29,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-12-12'
+  score: 45.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -107,7 +111,11 @@ apis:
   description: Receive signed event updates at your HTTPS endpoint. Save the signing secret and test delivery with `:ping`. See `WebhookPayload` for signature verification. Return `2xx` within 15 seconds. Failed del
   name: Prodigi Webhooks API
   slug: prodigi-webhooks-api
-artifact_total: 32
+artifact_total: 67
+asyncapis:
+- description: ''
+  name: Prodigi Webhooks
+  slug: prodigi-webhooks
 collections:
 - collection_type: open
   name: Prodigi Print Orders API
@@ -122,6 +130,11 @@ collections:
   name: Prodigi Print API
   slug: open-prodigi
 common:
+- group: design
+  href: https://artifacts.apis.io/prodigi/asyncapi/prodigi-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/prodigi-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/prodigi/rules/prodigi-rules.yml
   title: ''
@@ -230,7 +243,7 @@ common:
   url: https://www.prodigi.com/getting-started/
 - group: other
   href: https://artifacts.apis.io/prodigi/capabilities/prodigi-capability-edges.yml
-  title: ''
+  title: Prodigi Business Capability Map
   type: CapabilityMap
   url: capabilities/prodigi-capability-edges.yml
 - group: agent
@@ -298,9 +311,78 @@ json_schemas:
 - name: ActionOutcomeResponse
   property_count: 2
   slug: prodigi-action-outcome-response
+- name: AssetCreateRequest
+  property_count: 4
+  slug: prodigi-asset-create-request
+- name: AssetCreateResponse
+  property_count: 3
+  slug: prodigi-asset-create-response
+- name: AssetListResponse
+  property_count: 4
+  slug: prodigi-asset-list-response
+- name: AssetTransformationCreateRequest
+  property_count: 3
+  slug: prodigi-asset-transformation-create-request
+- name: AssetTransformationListResponse
+  property_count: 4
+  slug: prodigi-asset-transformation-list-response
+- name: BrandingCreateRequest
+  property_count: 3
+  slug: prodigi-branding-create-request
+- name: BrandingListResponse
+  property_count: 4
+  slug: prodigi-branding-list-response
+- name: BrandingUpdateRequest
+  property_count: 3
+  slug: prodigi-branding-update-request
+- name: CatalogueAttributeListResponse
+  property_count: 4
+  slug: prodigi-catalogue-attribute-list-response
+- name: CatalogueCategoryListResponse
+  property_count: 4
+  slug: prodigi-catalogue-category-list-response
+- name: CatalogueProductListResponse
+  property_count: 4
+  slug: prodigi-catalogue-product-list-response
+- name: CatalogueSearchResponse
+  property_count: 4
+  slug: prodigi-catalogue-search-response
+- name: CatalogueVariantListResponse
+  property_count: 4
+  slug: prodigi-catalogue-variant-list-response
+- name: CatalogueVariantSpineResponse
+  property_count: 1
+  slug: prodigi-catalogue-variant-spine-response
 - name: CreateOrderRequest
   property_count: 8
   slug: prodigi-create-order-request
+- name: InvoiceDownloadLinksRequest
+  property_count: 1
+  slug: prodigi-invoice-download-links-request
+- name: InvoiceDownloadLinksResponse
+  property_count: 1
+  slug: prodigi-invoice-download-links-response
+- name: InvoiceListResponse
+  property_count: 4
+  slug: prodigi-invoice-list-response
+- name: ListingCreateRequest
+  property_count: 5
+  slug: prodigi-listing-create-request
+- name: ListingListResponse
+  property_count: 4
+  slug: prodigi-listing-list-response
+- name: ListingUpdateRequest
+  property_count: 3
+  slug: prodigi-listing-update-request
+- name: MerchantSettingsResponse
+  property_count: 1
+  slug: prodigi-merchant-settings-response
+- name: MerchantSettingsUpdateRequest
+  property_count: 3
+  slug: prodigi-merchant-settings-update-request
+- name: MockupListResponse
+  property_count: 4
+  slug: prodigi-mockup-list-response
 - name: OrderActionsResponse
   property_count: 5
   slug: prodigi-order-actions-response
@@ -310,6 +392,12 @@ json_schemas:
 - name: ProductDetailsResponse
   property_count: 2
   slug: prodigi-product-details-response
+- name: ProductMappingCreateRequest
+  property_count: 4
+  slug: prodigi-product-mapping-create-request
+- name: ProductMappingListResponse
+  property_count: 4
+  slug: prodigi-product-mapping-list-response
 - name: QuoteRequest
   property_count: 4
   slug: prodigi-quote-request
@@ -319,9 +407,36 @@ json_schemas:
 - name: Recipient
   property_count: 4
   slug: prodigi-recipient
+- name: ShipmentResponse
+  property_count: 1
+  slug: prodigi-shipment-response
 - name: ShippingMethod
   property_count: 0
   slug: prodigi-shipping-method
+- name: TaxNumberRequest
+  property_count: 1
+  slug: prodigi-tax-number-request
+- name: UpstreamProductListResponse
+  property_count: 4
+  slug: prodigi-upstream-product-list-response
+- name: WebhookCreateRequest
+  property_count: 3
+  slug: prodigi-webhook-create-request
+- name: WebhookCreatedResponse
+  property_count: 1
+  slug: prodigi-webhook-created-response
+- name: WebhookListResponse
+  property_count: 4
+  slug: prodigi-webhook-list-response
+- name: WebhookPingResponse
+  property_count: 1
+  slug: prodigi-webhook-ping-response
+- name: WebhookResponse
+  property_count: 1
+  slug: prodigi-webhook-response
+- name: WebhookUpdateRequest
+  property_count: 3
+  slug: prodigi-webhook-update-request
 jsonld:
 - class_count: 120
   name: Prodigi Context
@@ -335,42 +450,42 @@ network: true
 overview: 'Prodigi publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Orders API, Products API, Quotes API, and 7 more. Tagged areas include Print on Demand, Printing, Dropshipping, Fulfillment, and E-Commerce.
 
 
-  The Prodigi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Prodigi catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Prodigi''s developer surface includes changelog, support, getting-started guide, authentication, documentation, engineering blog, and 28 more developer resources.'
+  Prodigi''s developer surface includes changelog, support, getting-started guide, authentication, documentation, engineering blog, and 29 more developer resources.'
 plans:
 - name: Prodigi Plans Pricing
   plan_count: 2
   slug: prodigi-plans-pricing
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 2
   name: Prodigi Rate Limits
   slug: prodigi-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 108
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: Prodigi API Rules
-  rule_count: 67
+  rule_count: 62
   severity_counts:
-    error: 48
+    error: 42
     hint: 0
-    info: 5
-    warn: 14
+    info: 4
+    warn: 16
   slug: prodigi-rules
 score:
   band: developing
-  composite: 48.7
+  composite: 51.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -378,32 +493,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.93
+    base: 51.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.75
+    uncapped: 51.11
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 66.8
     catalog_earned_first_party: 0.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 19.9
+  delta: 2.4
   facets:
     access_clarity: 21.3
     contract_governance: 22.0
-    contract_quality: 77.6
+    contract_quality: 83.3
     developer_ergonomics: 56.4
     discoverability: 73.2
-    operational_transparency: 31.0
-  previous_composite: 28.8
+    operational_transparency: 38.1
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 70.0
       total: 10
     mcp: derived
     skills: derived
@@ -412,10 +527,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

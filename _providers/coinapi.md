@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Normalized cryptocurrency market data covering more than 350 exchanges and 28,000+ assets. Provides trades, quotes, order books, OHLCV time series, exchange rates, and derivatives metrics (funding rat
@@ -126,11 +130,11 @@ common:
   type: LlmsText
   url: https://www.coinapi.io/llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.coinapi.io/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://coinapi.io/.well-known/agent-skills/index.json
 created: '2025-03-01'
@@ -160,7 +164,7 @@ plans:
 - name: CoinAPI Plans Pricing
   plan_count: 3
   slug: coinapi-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: CoinAPI Rate Limits
@@ -180,18 +184,18 @@ rules:
   slug: coinapi-asyncapi-spectral-rules
 score:
   band: emerging
-  composite: 22.3
+  composite: 22.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.25
+      contribution: -1.98
       facet: regulatory
       mean: 20.6
-      score: 5.6
+      score: 7.4
       weight: 0.15
     base: 24.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.32
+    uncapped: 22.59
   coverage:
     artifact_dirs: 14
     catalog_earned: 44.8
@@ -199,7 +203,7 @@ score:
     catalog_gap: 70.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.3
   facets:
     access_clarity: 6.4
     contract_governance: 11.4
@@ -207,16 +211,16 @@ score:
     developer_ergonomics: 8.6
     discoverability: 69.6
     operational_transparency: 23.8
-  previous_composite: 22.8
+  previous_composite: 22.3
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 5.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

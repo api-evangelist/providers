@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -120,7 +124,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/truework/capabilities/truework-capability-edges.yml
-  title: ''
+  title: Truework Business Capability Map
   type: CapabilityMap
   url: capabilities/truework-capability-edges.yml
 - group: company
@@ -155,15 +159,15 @@ common:
   type: Documentation
   url: https://www.truework.com/docs
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://www.truework.com/docs/api-reference
 - group: docs
-  title: ''
+  title: API Version 2023-10-30
   type: Documentation
   url: https://www.truework.com/docs/api-reference/versions/2023-10-30
 - group: docs
-  title: ''
+  title: Versioning
   type: Documentation
   url: https://www.truework.com/docs/api-reference/versions
 - group: design
@@ -183,15 +187,15 @@ common:
   type: ErrorCodes
   url: https://www.truework.com/docs/api-reference/versions/2023-10-30
 - group: start
-  title: ''
+  title: Sandbox Environment
   type: Sandbox
   url: https://www.truework.com/docs/api-reference/sandbox
 - group: docs
-  title: ''
+  title: Sandbox Test Cases
   type: Documentation
   url: https://www.truework.com/docs/api-reference/sandbox/test-cases
 - group: docs
-  title: ''
+  title: Monitoring
   type: Documentation
   url: https://www.truework.com/docs/api-reference/monitoring
 - group: design
@@ -199,11 +203,11 @@ common:
   type: Webhooks
   url: https://www.truework.com/docs/api-reference/webhooks
 - group: docs
-  title: ''
+  title: Webhook Security
   type: Documentation
   url: https://www.truework.com/docs/api-reference/webhooks/security
 - group: docs
-  title: ''
+  title: Guides
   type: Documentation
   url: https://www.truework.com/docs/guides
 - group: start
@@ -211,39 +215,39 @@ common:
   type: GettingStarted
   url: https://www.truework.com/docs/guides/api/getting-started
 - group: docs
-  title: ''
+  title: Verification Methods
   type: Documentation
   url: https://www.truework.com/docs/guides/methods
 - group: docs
-  title: ''
+  title: API Workflows
   type: Documentation
   url: https://www.truework.com/docs/guides/workflows
 - group: docs
-  title: ''
+  title: Truework Direct
   type: Documentation
   url: https://www.truework.com/docs/guides/truework-direct/getting-started
 - group: docs
-  title: ''
+  title: Truework.js Reference
   type: Documentation
   url: https://www.truework.com/docs/guides/truework-direct/truework-js-reference
 - group: docs
-  title: ''
+  title: Mortgage Solutions
   type: Documentation
   url: https://www.truework.com/docs/guides/mortgage/mortgage-intro
 - group: docs
-  title: ''
+  title: LOS Integrations
   type: Documentation
   url: https://www.truework.com/docs/guides/mortgage/mortgage-los
 - group: docs
-  title: ''
+  title: POS Integrations
   type: Documentation
   url: https://www.truework.com/docs/guides/mortgage/mortgage-pos
 - group: start
-  title: ''
+  title: Truework API Product Page
   type: Portal
   url: https://www.truework.com/products/api
 - group: start
-  title: ''
+  title: Products
   type: Portal
   url: https://www.truework.com/products
 - group: start
@@ -255,7 +259,7 @@ common:
   type: Login
   url: https://app.truework.com/requester/login
 - group: start
-  title: ''
+  title: Sandbox API
   type: Sandbox
   url: https://api.truework-sandbox.com
 - group: operate
@@ -263,11 +267,11 @@ common:
   type: StatusPage
   url: https://truework.statuspage.io
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://help.truework.com
 - group: docs
-  title: ''
+  title: Terms of Service
   type: Documentation
   url: https://www.truework.com/legal/terms
 - group: commercial
@@ -279,15 +283,15 @@ common:
   type: GitHubOrganization
   url: https://github.com/truework
 - group: build
-  title: ''
+  title: Truework.js Examples
   type: SDKs
   url: https://github.com/truework/truework.js-examples
 - group: build
-  title: ''
+  title: gretchen
   type: Tools
   url: https://github.com/truework/gretchen
 - group: build
-  title: ''
+  title: mounty
   type: Tools
   url: https://github.com/truework/mounty
 - group: company
@@ -371,7 +375,7 @@ plans:
 - name: Truework Plans Pricing
   plan_count: 3
   slug: truework-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Truework Rate Limits
@@ -394,10 +398,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.76
+      contribution: -1.68
       facet: regulatory
       mean: 20.4
-      score: 8.7
+      score: 9.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -407,7 +411,7 @@ score:
       weight: 0.1
     base: 48.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.07
+    uncapped: 46.15
   coverage:
     artifact_dirs: 23
     catalog_earned: 66.3
@@ -415,7 +419,7 @@ score:
     catalog_gap: 48.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 9.8
@@ -423,7 +427,7 @@ score:
     developer_ergonomics: 64.0
     discoverability: 71.4
     operational_transparency: 47.6
-  previous_composite: 46.4
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     contracts:
@@ -436,9 +440,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 8.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

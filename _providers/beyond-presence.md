@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.bey.dev
@@ -232,7 +236,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/beyond-presence/capabilities/beyond-presence-capability-edges.yml
-  title: ''
+  title: Beyond Presence Business Capability Map
   type: CapabilityMap
   url: capabilities/beyond-presence-capability-edges.yml
 - group: commercial
@@ -250,7 +254,7 @@ common:
   url: https://www.postman.com/kinlaneapi/beyond-presence/overview
 - group: other
   href: https://artifacts.apis.io/beyond-presence/a2a/beyond-presence-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/beyond-presence-a2a.yml
 - group: start
@@ -424,11 +428,11 @@ common:
   type: DataLicense
   url: data-license/beyond-presence-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://bey.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://bey.dev/.well-known/skills/index.json
 created: '2026-07-17'
@@ -461,7 +465,7 @@ plans:
 - name: Beyond Presence Price Estimates
   plan_count: 0
   slug: beyond-presence-price-estimates
-random_paper: 27
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -481,10 +485,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: 0.57
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 21.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -494,7 +498,7 @@ score:
       weight: 0.1
     base: 65.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.09
+    uncapped: 65.07
   coverage:
     artifact_dirs: 42
     catalog_earned: 56.5
@@ -502,7 +506,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -510,7 +514,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 64.7
+  previous_composite: 65.1
   provenance:
     conformance: first-party
     contracts:
@@ -529,9 +533,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -545,7 +549,7 @@ security:
 - kind: domain-security
   name: Beyond Presence Domain Security
   slug: beyond-presence-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Beyond Presence Trust Center
   slug: beyond-presence-trust-center

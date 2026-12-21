@@ -12,12 +12,12 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: AOL
   type: ParentCompany
   url: https://apis.io/providers/aol/
 - group: build
   href: https://artifacts.apis.io/convertro-inc/packages/convertro-inc-packages.yml
-  title: ''
+  title: Client Libraries (none first-party)
   type: Packages
   url: packages/convertro-inc-packages.yml
 coverage:
@@ -53,7 +53,7 @@ name: Convertro, Inc.
 nav: Providers
 network: true
 overview: Convertro, Inc. is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Attribution, Analytics, and Advertising.
-random_paper: 9
+random_paper: 33
 slug: convertro-inc
 tags:
 - Company

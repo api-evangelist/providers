@@ -16,33 +16,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.5
-  scored_at: '2026-11-21'
+  score: 64.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 1
@@ -153,6 +160,11 @@ asyncapis:
   name: Mailtea App Webhooks
   slug: mailtea-app-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/mailtea-app/capabilities/mailtea-app-capability-edges.yml
+  title: Mailtea Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mailtea-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mailtea-app/agentic-access/mailtea-app-agentic-access.yml
   title: ''
@@ -315,6 +327,18 @@ common:
   title: ''
   type: Website
   url: https://mailtea.app/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailtea-app/mailtea-agent-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailtea-app/mailtea-agent-plugin
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailtea-app/mailtea-mcp
 created: '2026-11-17'
 description: Mailtea provides an agent‑native email platform that combines transactional and marketing email capabilities with AI‑driven agent tools. Users can design visual emails, automate campaigns, manage audiences, and integrate with popular AI agents like Claude, Cursor, and Replit. The service offers a REST API, SMTP, inbound webhooks, and a CLI, plus a studio for collaborative content creation. It targets developers and teams seeking programmable email workflows enhanced by AI.
 image: https://mailtea.app/og?path=%2F
@@ -328,18 +352,18 @@ modified: '2026-11-17'
 name: Mailtea
 nav: Providers
 network: true
-overview: 'Mailtea publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including API keys API, Assets API, Automation Runs API, and 16 more. Tagged areas include Email, Artificial Intelligence, Platform, Developer Tools, and Marketing.
+overview: 'Mailtea publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including API keys API, Assets API, Automation Runs API, and 16 more. Tagged areas include Email, Artificial Intelligence, Platform, Developer Tools, and Marketing.
 
 
   The Mailtea catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Mailtea''s developer surface includes CLI, changelog, authentication, pricing, engineering blog, API reference, getting-started guide, and 28 more developer resources.'
+  Mailtea''s developer surface includes CLI, changelog, authentication, pricing, engineering blog, API reference, getting-started guide, and 32 more developer resources.'
 plans:
 - name: Mailtea Plans Pricing
   plan_count: 3
   slug: mailtea-app-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 13
   name: Mailtea Rate Limits
@@ -359,32 +383,40 @@ rules:
   slug: mailtea-app-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
-    base: 58.49
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.82
+    uncapped: 59.72
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 71.8
     catalog_earned_first_party: 24.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 64.3
-    developer_ergonomics: 68.5
+    contract_quality: 69.5
+    developer_ergonomics: 69.2
     discoverability: 66.1
     operational_transparency: 54.8
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -400,13 +432,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/mailtea-app/mailtea-app-2026-12-08T225817.png
 security:
 - kind: authentication
   name: Mailtea Authentication

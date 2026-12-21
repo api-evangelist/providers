@@ -20,7 +20,7 @@ modified: '2026-12-06'
 name: Index Ventures
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 33
 slug: index-ventures
 tags:
 - Venture Capital

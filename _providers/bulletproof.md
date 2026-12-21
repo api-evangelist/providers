@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: The Shopify Storefront GraphQL API served from the Bulletproof store host. Anonymous introspection succeeded on 2026-08-08 (424 types, QueryRoot + Mutation), and anonymous queries against shop, produc
@@ -212,7 +216,7 @@ overview: 'BulletProof is listed with 4 APIs on the [APIs.io](https://apis.io/) 
 
 
   BulletProof''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 22 more developer resources.'
-random_paper: 22
+random_paper: 38
 scopes:
 - name: BulletProof Scopes
   scope_count: 4
@@ -220,18 +224,18 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 29.3
+  composite: 28.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 1.83
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 24.3
       weight: 0.15
     base: 26.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.34
+    uncapped: 28.77
   coverage:
     artifact_dirs: 24
     catalog_earned: 35.0
@@ -239,7 +243,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.5
   facets:
     access_clarity: 42.6
     contract_governance: 4.5
@@ -247,7 +251,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 71.7
     operational_transparency: 4.8
-  previous_composite: 29.5
+  previous_composite: 29.3
   provenance:
     conformance: derived
     mcp: platform-generated
@@ -257,9 +261,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -16,38 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-12-12'
+  score: 47.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -239,7 +244,7 @@ finops:
 - has_sources: true
   method: derived
   name: AdPlug Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: adplug-finops
   template: false
@@ -268,7 +273,7 @@ plans:
 - name: AdPlug Price Estimates
   plan_count: 0
   slug: adplug-price-estimates
-random_paper: 21
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -284,14 +289,14 @@ rules:
   slug: adplug-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 46.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -301,7 +306,7 @@ score:
       weight: 0.1
     base: 46.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.63
+    uncapped: 46.81
   coverage:
     artifact_dirs: 33
     catalog_earned: 57.8
@@ -309,7 +314,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
@@ -317,7 +322,7 @@ score:
     developer_ergonomics: 36.6
     discoverability: 66.7
     operational_transparency: 4.8
-  previous_composite: 47.3
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -337,9 +342,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

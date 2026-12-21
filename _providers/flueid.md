@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 79
   human_in_the_loop: 1
@@ -139,7 +143,7 @@ artifact_total: 26
 common:
 - group: other
   href: https://artifacts.apis.io/flueid/capabilities/flueid-capability-edges.yml
-  title: ''
+  title: Flueid Business Capability Map
   type: CapabilityMap
   url: capabilities/flueid-capability-edges.yml
 - group: other
@@ -272,7 +276,7 @@ plans:
 - name: Flueid Plans Pricing
   plan_count: 0
   slug: flueid-plans-pricing
-random_paper: 17
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: Flueid Rate Limits
@@ -292,14 +296,14 @@ rules:
   slug: flueid-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 32.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.05
+      contribution: -0.81
       facet: regulatory
       mean: 16.6
-      score: 9.6
+      score: 11.2
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -309,15 +313,15 @@ score:
       weight: 0.1
     base: 32.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.6
+    uncapped: 32.84
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 14.9
     contract_governance: 31.8
@@ -325,7 +329,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 73.2
     operational_transparency: 14.3
-  previous_composite: 32.7
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -345,9 +349,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 9.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

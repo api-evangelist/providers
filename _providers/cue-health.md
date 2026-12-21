@@ -4,6 +4,6 @@ layout: provider
 name: cue-health
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 32
 slug: cue-health
 ---

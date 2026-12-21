@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -71,7 +75,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/semipro-coach/capabilities/semipro-coach-capability-edges.yml
-  title: ''
+  title: SEMIPRO Coach Business Capability Map
   type: CapabilityMap
   url: capabilities/semipro-coach-capability-edges.yml
 - group: agent
@@ -203,7 +207,7 @@ overview: 'SEMIPRO Coach publishes 1 API contract, indexed on the [APIs.io](http
 
 
   SEMIPRO Coach''s developer surface includes changelog, API reference, support, and 20 more developer resources.'
-random_paper: 6
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -223,10 +227,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.3
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 13.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -236,7 +240,7 @@ score:
       weight: 0.1
     base: 35.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.26
+    uncapped: 34.32
   coverage:
     artifact_dirs: 22
     catalog_earned: 54.2
@@ -273,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

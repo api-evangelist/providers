@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,20 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-21'
+  score: 29.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.mapmap.ai
@@ -54,6 +61,11 @@ apis:
   slug: mapmap-ai-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/mapmap-ai/capabilities/mapmap-ai-capability-edges.yml
+  title: MapMap AI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mapmap-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/mapmap-ai/plans/mapmap-ai-plans-pricing.yml
   title: ''
@@ -170,6 +182,10 @@ common:
   title: ''
   type: Website
   url: https://mapmap.ai/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mapmapai/mapmap-agent-skills
 coverage:
   checked: '2026-11-17'
   detail: Documentation page is a JavaScript‑rendered single‑page app with no machine‑readable OpenAPI spec discovered.
@@ -192,12 +208,12 @@ overview: 'MapMap AI is listed with 1 API on the [APIs.io](https://apis.io/) net
   The MapMap AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MapMap AI''s developer surface includes authentication, signup flow, sandbox, pricing, documentation, changelog, getting-started guide, and 19 more developer resources.'
+  MapMap AI''s developer surface includes authentication, signup flow, sandbox, pricing, documentation, changelog, getting-started guide, and 21 more developer resources.'
 plans:
 - name: MapMap AI Plans Pricing
   plan_count: 4
   slug: mapmap-ai-plans-pricing
-random_paper: 15
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -213,32 +229,40 @@ rules:
   slug: mapmap-ai-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 44.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
-    base: 39.58
+    base: 41.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.22
+    uncapped: 44.63
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 8.9
-    developer_ergonomics: 47.6
-    discoverability: 78.6
+    contract_quality: 10.7
+    developer_ergonomics: 52.8
+    discoverability: 85.7
     operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.4
   provenance:
     conformance: derived
     contracts:
@@ -252,13 +276,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/mapmap-ai/mapmap-ai-2026-12-08T230038.png
 security:
 - kind: authentication
   name: MapMap AI Authentication

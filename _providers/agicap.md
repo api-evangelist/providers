@@ -8,6 +8,7 @@ access_model:
   source:
   - authentication
   - scopes
+  - rate-limits
   - security
   - sandbox
   trial: false
@@ -31,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-12-12'
+  score: 43.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 129
   human_in_the_loop: 2
@@ -190,6 +195,32 @@ apis:
   baseurl_source: declared
   description: The Beta API from Agicap — 16 operation(s) for beta.
   name: Agicap Beta API
+  phrasing_intents:
+  - id: Beta_ClientCreditNoteAttachReadable
+    intent: Attach a readable to a client credit note
+    question: How do I attach a readable file to a client credit note?
+  - id: Beta_ClientCreditNoteUnattachReadable
+    intent: Remove a readable from a client credit note
+    question: How do I detach a readable from a client credit note?
+  - id: Beta_ClientInvoiceAttachReadable
+    intent: Attach a readable to a client invoice
+    question: How do I attach a readable file to a client invoice?
+  - id: Beta_ClientInvoiceUnattachReadable
+    intent: Remove a readable from a client invoice
+    question: How do I detach a readable from a client invoice?
+  - id: Beta_SupplierCreditNoteAttachReadable
+    intent: Attach a readable to a supplier credit note
+    question: How do I attach a readable file to a supplier credit note?
+  - id: Beta_SupplierCreditNoteUnattachReadable
+    intent: Remove a readable from a supplier credit note
+    question: How do I detach a readable from a supplier credit note?
+  - id: Beta_SupplierInvoiceAttachReadable
+    intent: Attach a readable to a supplier invoice
+    question: How do I attach a readable file to a supplier invoice?
+  - id: Beta_SupplierInvoiceUnattachReadable
+    intent: Remove a readable from a supplier invoice
+    question: How do I detach a readable from a supplier invoice?
+  phrasing_ops: 16
   slug: agicap-beta-api
 - baseURL: https://api.agicap.com
   baseurl_source: declared
@@ -1048,11 +1079,14 @@ apis:
     question: What quantities were ordered, delivered and billed on the purchase orders linked to my invoices?
   phrasing_ops: 7
   slug: agicap-purchase-orders-api
-artifact_total: 305
+artifact_total: 307
 asyncapis:
 - description: ''
   name: Agicap Events Webhooks
   slug: agicap-events-webhooks
+- description: ''
+  name: Agicap Webhooks
+  slug: agicap-webhooks
 collections:
 - collection_type: postman
   name: Clients AR Account reports API
@@ -1367,6 +1401,21 @@ collections:
   name: Clients AR Account reports webhooks API
   slug: open-agicap-webhooks-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/agicap/rate-limits/agicap-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/agicap-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/agicap/asyncapi/agicap-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/agicap-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/agicap/changelog/agicap-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/agicap-changelog.yml
 - group: commercial
   href: https://artifacts.apis.io/agicap/finops/agicap-finops.yml
   title: ''
@@ -1427,7 +1476,7 @@ common:
   url: plans/agicap-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/agicap/capabilities/agicap-capability-edges.yml
-  title: ''
+  title: Agicap Business Capability Map
   type: CapabilityMap
   url: capabilities/agicap-capability-edges.yml
 - group: other
@@ -2021,15 +2070,19 @@ network: true
 overview: 'Agicap publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including Account reports API, Accrued interests API, Analytical Plan API, and 49 more. Tagged areas include Company, Cash Management, Treasury, Payments, and Banking.
 
 
-  The Agicap catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Agicap catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Agicap''s developer surface includes support, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 42 more developer resources.'
+  Agicap''s developer surface includes changelog, support, documentation, API reference, getting-started guide, engineering blog, pricing, and 45 more developer resources.'
 plans:
 - name: Agicap Plans Pricing
   plan_count: 0
   slug: agicap-plans-pricing
-random_paper: 25
+random_paper: 13
+rate_limits:
+- limit_count: 3
+  name: Agicap Rate Limits
+  slug: agicap-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -2038,10 +2091,10 @@ rules:
   name: Agicap API Rules
   rule_count: 55
   severity_counts:
-    error: 33
+    error: 32
     hint: 0
     info: 4
-    warn: 18
+    warn: 19
   slug: agicap-rules
 scopes:
 - name: Agicap Scopes
@@ -2050,14 +2103,14 @@ scopes:
   summary_line: 5 scopes · clientCredentials/implicit
 score:
   band: strong
-  composite: 57.5
+  composite: 62.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.92
+      contribution: 3.08
       facet: regulatory
       mean: 20.4
-      score: 46.5
+      score: 40.9
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -2065,24 +2118,24 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 50.45
+    base: 56.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.55
+    uncapped: 62.32
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 65.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 49.3
+    artifact_dirs: 46
+    catalog_earned: 77.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.1
+  delta: 4.8
   facets:
     access_clarity: 46.8
     contract_governance: 35.6
-    contract_quality: 69.7
+    contract_quality: 69.9
     developer_ergonomics: 36.6
     discoverability: 80.4
-    operational_transparency: 31.0
+    operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2091,7 +2144,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 51.4
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2107,10 +2160,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 46.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 40.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

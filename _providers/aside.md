@@ -14,7 +14,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
@@ -27,23 +27,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: na
-    markdown_negotiation: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-12-12'
+  score: 35.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,6 +64,16 @@ apis:
   slug: aside-download-api
 artifact_total: 6
 common:
+- group: design
+  href: https://artifacts.apis.io/aside/vocabulary/aside-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aside-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/aside/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/aside/agentic-access/aside-agentic-access.yml
   title: ''
@@ -160,22 +174,22 @@ common:
   url: https://docs.aside.com/changelog/native
 - group: operate
   href: https://artifacts.apis.io/aside/changelog/aside-changelog.yml
-  title: ''
+  title: Aside changelog (structured)
   type: ChangeLog
   url: changelog/aside-changelog.yml
 - group: agent
   href: https://artifacts.apis.io/aside/mcp/aside-mcp.yml
-  title: ''
+  title: Aside MCP server
   type: MCPServer
   url: mcp/aside-mcp.yml
 - group: build
   href: https://artifacts.apis.io/aside/cli/aside-cli.yml
-  title: ''
+  title: Aside CLI
   type: CLI
   url: cli/aside-cli.yml
 - group: build
   href: https://artifacts.apis.io/aside/packages/aside-packages.yml
-  title: ''
+  title: Aside packages
   type: Packages
   url: packages/aside-packages.yml
 - group: agent
@@ -226,73 +240,74 @@ overview: 'Aside publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Aside catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aside''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, pricing, changelog, and 25 more developer resources.'
+  Aside''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, pricing, changelog, and 27 more developer resources.'
 plans:
 - name: Aside Plans Pricing
   plan_count: 4
   slug: aside-plans-pricing
-random_paper: 14
+random_paper: 38
 rules:
 - authorship: generated
-  effective_rule_count: 72
+  effective_rule_count: 79
   extends:
   - spectral:oas
   name: Aside API Rules
-  rule_count: 31
+  rule_count: 38
   severity_counts:
-    error: 29
+    error: 36
     hint: 0
     info: 1
     warn: 1
   slug: aside-rules
 score:
   band: developing
-  composite: 50.5
+  composite: 54.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 0.05
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 15.4
       weight: 0.15
-    base: 50.87
+    base: 53.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.51
+    uncapped: 54.01
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 53.5
+    artifact_dirs: 31
+    catalog_earned: 54.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 29.0
+  delta: 3.5
   facets:
     access_clarity: 66.0
-    contract_governance: 18.2
-    contract_quality: 50.0
-    developer_ergonomics: 60.5
+    contract_governance: 22.0
+    contract_quality: 55.6
+    developer_ergonomics: 66.7
     discoverability: 71.7
     operational_transparency: 28.6
-  previous_composite: 21.5
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 1
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

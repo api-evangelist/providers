@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 145
 apis:
 - baseURL: https://api.fenergox.com/advanceddashboardcommand
@@ -5682,6 +5686,32 @@ apis:
   baseurl_source: declared
   description: The Document Model API from Fenergo — 58 operation(s) for document model.
   name: Fenergo Document Model API
+  phrasing_intents:
+  - id: UploadDocumentModel
+    intent: Upload a document to a tenant
+    question: How do I upload a file so it can be linked to a customer entity?
+  - id: UpdateDocument
+    intent: Update a document's metadata
+    question: Can I change the metadata of a document that's already uploaded?
+  - id: DeleteDocumentModel
+    intent: Delete a document
+    question: How do I delete a document record?
+  - id: GetDocumentModelById
+    intent: Get a document by id
+    question: How do I fetch a document's metadata by its id?
+  - id: UpdateRequirementIds
+    intent: Link a document to new requirements
+    question: Can I attach a document to different document requirements?
+  - id: UpdateDocumentFile
+    intent: Replace a document's file
+    question: How do I upload a new version of a document's file?
+  - id: UpdateDataKey
+    intent: Update a document's requirement data key
+    question: Can I change which requirement data key a document is linked to?
+  - id: CreateDocumentModel
+    intent: Create a document model and get an upload URL
+    question: How do I create a document model and get a signed URL to upload the file?
+  phrasing_ops: 63
   slug: fenergo-document-model-api
 - baseURL: https://api.fenergox.com/advanceddashboardcommand
   baseurl_source: declared
@@ -5947,6 +5977,29 @@ apis:
   baseurl_source: declared
   description: The User Settings API from Fenergo — 6 operation(s) for user settings.
   name: Fenergo User Settings API
+  phrasing_intents:
+  - id: SaveUserViewSelection
+    intent: Save which dashboard view a user sees
+    question: How do I save the user's selected dashboard view?
+  - id: SaveActiveFilterSet
+    intent: Save the user's active filter set
+    question: How do I save which filter set a user has selected?
+  - id: CreateFilterSet
+    intent: Save a new filter set for a user
+    question: How do I save a new filter set for a user?
+  - id: DeleteFilterSet
+    intent: Delete a filter set
+    question: How do I delete a saved filter set?
+  - id: UpdateFilterSet
+    intent: Update an existing filter set
+    question: How do I change an existing filter set?
+  - id: GetJourneyDashboardFilterSetsForUser
+    intent: Get saved journey dashboard filter sets
+    question: Which saved filters does the journey dashboard use for me?
+  - id: GetTaskDashboardFilterSetsForUser
+    intent: Get saved task dashboard filter sets
+    question: What filters are saved on my task dashboard?
+  phrasing_ops: 7
   slug: fenergo-user-settings-api
 - baseURL: https://api.fenergox.com/advanceddashboardcommand
   baseurl_source: declared
@@ -5974,7 +6027,7 @@ common:
   url: finops/fenergo-finops.yml
 - group: other
   href: https://artifacts.apis.io/fenergo/capabilities/fenergo-capability-edges.yml
-  title: ''
+  title: Fenergo Business Capability Map
   type: CapabilityMap
   url: capabilities/fenergo-capability-edges.yml
 - group: company
@@ -6130,6 +6183,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.fenergo.com/privacy-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.fenergo.com/integrations
 - group: auth
   href: https://artifacts.apis.io/fenergo/security/fenergo-vulnerability-disclosure.yml
   title: ''
@@ -6340,12 +6397,12 @@ overview: 'Fenergo publishes 145 API contracts, indexed on the [APIs.io](https:/
   The Fenergo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fenergo''s developer surface includes documentation, API reference, getting-started guide, quickstart, authentication, changelog, release notes, and 66 more developer resources.'
+  Fenergo''s developer surface includes documentation, API reference, getting-started guide, quickstart, authentication, changelog, release notes, and 67 more developer resources.'
 plans:
 - name: Fenergo Plans Pricing
   plan_count: 0
   slug: fenergo-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 25
   name: Fenergo Rate Limits
@@ -6374,10 +6431,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.92
+      contribution: 3.9
       facet: regulatory
       mean: 15.1
-      score: 41.2
+      score: 41.1
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -6387,7 +6444,7 @@ score:
       weight: 0.1
     base: 55.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.68
+    uncapped: 64.66
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -6395,7 +6452,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 31.8
@@ -6408,7 +6465,7 @@ score:
     countries:
     - ireland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.0
+  previous_composite: 64.7
   provenance:
     conformance: first-party
     contracts:
@@ -6420,12 +6477,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

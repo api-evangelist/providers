@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -144,21 +148,21 @@ overview: 'CaptureProof is profiled on the [APIs.io](https://apis.io/) network. 
 
 
   CaptureProof''s developer surface includes engineering blog, support, signup flow, and 16 more developer resources.'
-random_paper: 18
+random_paper: 26
 score:
   band: emerging
   composite: 22.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 1.49
       facet: regulatory
       mean: 12.1
-      score: 22.1
+      score: 22.0
       weight: 0.15
     base: 20.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.08
+    uncapped: 22.06
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -188,9 +192,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

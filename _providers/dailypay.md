@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 57.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -59,47 +63,117 @@ apis:
   baseurl_source: declared
   description: The _accounts_ endpoint provides comprehensive information about money accounts. You can retrieve account details, including the account's unique ID, a link to the account holder, type, subtype, verif
   name: DailyPay Accounts API
+  phrasing_intents:
+  - id: readAccount
+    intent: Get a person's bank, card or earnings accounts
+    question: What bank accounts and pay cards does a person have on file?
+  - id: deleteAccount
+    intent: Remove a bank or card account
+    question: How do I remove a pay card from a person's account?
+  - id: listAccounts
+    intent: List a person's accounts
+    question: Which bank accounts and cards does a person have on file?
+  - id: createAccount
+    intent: Add a bank or card account
+    question: How do I store a person's bank account as a pay destination?
+  phrasing_ops: 4
   slug: dailypay-accounts-api
 - baseURL: https://api.dailypay.com/rest
   baseurl_source: declared
   description: Securely tokenize personal cards for use in the accounts API.
   name: DailyPay Card Tokenization API
+  phrasing_intents:
+  - id: createGenericCardToken
+    intent: Tokenize a card for a user
+    question: How do I tokenize a card so it can be added to a user's DailyPay account?
+  phrasing_ops: 1
   slug: dailypay-card-tokenization-api
 - baseURL: https://api.dailypay.com/rest
   baseurl_source: declared
   description: The _health_ endpoint provides a simple health check for the API. **Functionality:** Check the status of the API to ensure it is functioning correctly.
   name: DailyPay Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check that the API is up
+    question: Is the DailyPay API up and running right now?
+  phrasing_ops: 1
   slug: dailypay-health-api
 - baseURL: https://api.dailypay.com/rest
   baseurl_source: declared
   description: The _jobs_ endpoint provides access to comprehensive information about a person's employment. It enables you to retrieve details about individual jobs, including information about the organization the
   name: DailyPay Jobs API
+  phrasing_intents:
+  - id: readJob
+    intent: Get a person's employment details
+    question: What does a job record show about a person's employment?
+  - id: updateJob
+    intent: Set paycheck deposit or deactivate on-demand pay
+    question: How do I change where paychecks for a job are deposited?
+  - id: listJobs
+    intent: List jobs for a person or organization
+    question: Which jobs exist for a given person?
+  phrasing_ops: 3
   slug: dailypay-jobs-api
 - baseURL: https://api.dailypay.com/rest
   baseurl_source: declared
   description: The _organizations_ endpoint provides details about a business entity, such as an employer, or a group of people, such as a division. The response includes the organization name and ID which can be us
   name: DailyPay Organizations API
+  phrasing_intents:
+  - id: readOrganization
+    intent: Get an organization
+    question: What details are stored for one organization?
+  - id: listOrganizations
+    intent: List organizations
+    question: Which organizations exist in my account?
+  phrasing_ops: 2
   slug: dailypay-organizations-api
 - baseURL: https://api.dailypay.com/rest
   baseurl_source: declared
   description: The _paychecks_ endpoint provides detailed information about paychecks. You can retrieve individual paycheck details, including the person and job associated with the paycheck, its status, pay period,
   name: DailyPay Paychecks API
+  phrasing_intents:
+  - id: readPaycheck
+    intent: Get one paycheck
+    question: How do I see the details of a single paycheck?
+  - id: listPaychecks
+    intent: List paychecks
+    question: Which paychecks are scheduled for direct deposit?
+  phrasing_ops: 2
   slug: dailypay-paychecks-api
 - baseURL: https://api.dailypay.com/rest
   baseurl_source: declared
   description: The _people_ endpoint allows you to see information related to who owns resources such as jobs and accounts. **Functionality:** Retrieve limited details about a person, including their name, global st
   name: DailyPay People API
+  phrasing_intents:
+  - id: readPerson
+    intent: Get a person's details
+    question: What are the details of a person on the payroll?
+  - id: updatePerson
+    intent: Update a person's details
+    question: How do I change an employee's details?
+  phrasing_ops: 2
   slug: dailypay-people-api
 - baseURL: https://api.dailypay.com/rest
   baseurl_source: declared
   description: The _transfers_ endpoint allows you to initiate and track money movement. You can access transfer details, including the transfer's unique ID, amount, currency, status, schedule, submission and resolu
   name: DailyPay Transfers API
+  phrasing_intents:
+  - id: readTransfer
+    intent: Get a transfer between accounts
+    question: How do I see the details of a transfer between accounts?
+  - id: listTransfers
+    intent: List transfers between accounts
+    question: Which transfers have I requested between accounts?
+  - id: createTransfer
+    intent: Request a transfer between accounts
+    question: How do I move money from my earnings balance to my bank account?
+  phrasing_ops: 3
   slug: dailypay-transfers-api
 artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/dailypay/capabilities/dailypay-capability-edges.yml
-  title: ''
+  title: DailyPay Business Capability Map
   type: CapabilityMap
   url: capabilities/dailypay-capability-edges.yml
 - group: other
@@ -354,14 +428,14 @@ scopes:
   summary_line: 5 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 58.2
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.24
+      contribution: 4.24
       facet: regulatory
       mean: 19.5
-      score: 41.1
+      score: 47.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -369,9 +443,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.67
+    base: 55.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.2
+    uncapped: 59.46
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -379,15 +453,15 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 1.3
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 61.1
+    contract_quality: 62.1
     developer_ergonomics: 71.5
     discoverability: 75.0
     operational_transparency: 28.6
-  previous_composite: 57.7
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -403,9 +477,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 41.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

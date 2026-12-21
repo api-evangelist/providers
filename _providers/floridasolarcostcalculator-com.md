@@ -38,7 +38,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/floridasolarcostcalculator-com/capabilities/floridasolarcostcalculator-com-capability-edges.yml
-  title: ''
+  title: Florida Solar Cost Calculator Business Capability Map
   type: CapabilityMap
   url: capabilities/floridasolarcostcalculator-com-capability-edges.yml
 - group: agent
@@ -168,7 +168,7 @@ overview: 'Florida Solar Cost Calculator publishes 1 API contract, indexed on th
 
 
   Florida Solar Cost Calculator''s developer surface includes authentication and 23 more developer resources.'
-random_paper: 17
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 90

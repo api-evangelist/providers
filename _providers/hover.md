@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -444,7 +448,7 @@ common:
   url: plans/hover-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/hover/capabilities/hover-capability-edges.yml
-  title: ''
+  title: HOVER Business Capability Map
   type: CapabilityMap
   url: capabilities/hover-capability-edges.yml
 - group: agent
@@ -556,6 +560,10 @@ common:
   title: ''
   type: ChangeLog
   url: https://developers.hover.to/docs/release-notes
+- group: build
+  title: ''
+  type: Integrations
+  url: https://hover.to/integrations
 - group: agent
   href: https://artifacts.apis.io/hover/mcp/hover-mcp.yml
   title: ''
@@ -632,7 +640,7 @@ overview: 'HOVER publishes 5 API contracts, indexed on the [APIs.io](https://api
   The HOVER catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HOVER''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  HOVER''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: HOVER Plans Pricing
   plan_count: 4
@@ -640,7 +648,7 @@ plans:
 - name: HOVER Price Estimates
   plan_count: 0
   slug: hover-price-estimates
-random_paper: 16
+random_paper: 28
 rate_limits:
 - limit_count: 2
   name: HOVER Rate Limits
@@ -660,14 +668,14 @@ rules:
   slug: hover-rules
 score:
   band: strong
-  composite: 64.4
+  composite: 63.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 2.05
       facet: regulatory
       mean: 16.6
-      score: 36.0
+      score: 30.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -677,7 +685,7 @@ score:
       weight: 0.1
     base: 62.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.36
+    uncapped: 63.5
   coverage:
     artifact_dirs: 40
     catalog_earned: 68.8
@@ -685,7 +693,7 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.9
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
@@ -693,7 +701,7 @@ score:
     developer_ergonomics: 54.7
     discoverability: 81.7
     operational_transparency: 45.2
-  previous_composite: 64.6
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -708,9 +716,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,10 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-12-12'
+  score: 29.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -62,12 +66,12 @@ apis:
   description: Token-based authentication for API access.
   name: Wayfair Authentication API
   slug: wayfair-authentication-api
-- baseURL: https://api.wayfair.com/v1/graphql
+- baseURL: https://api.wayfair.com/v1
   baseurl_source: declared
   description: GraphQL query and mutation operations for supplier management.
   name: Wayfair Graph QL API
   slug: wayfair-graph-ql-api
-artifact_total: 45
+artifact_total: 46
 collections:
 - collection_type: open
   name: Wayfair Supplier Authentication API
@@ -79,6 +83,85 @@ collections:
   name: Wayfair Supplier API
   slug: open-wayfair-supplier-api
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.wayfair.io/posts/vendor-integration-guide
+- group: design
+  href: https://artifacts.apis.io/wayfair/rules/wayfair-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wayfair-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wayfair/rules/wayfair-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wayfair-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wayfair/rules/wayfair-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wayfair-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/wayfair/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/wayfair/data-model/wayfair-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/wayfair-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/wayfair/security/wayfair-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/wayfair-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/wayfair/errors/wayfair-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/wayfair-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/wayfair/conformance/wayfair-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/wayfair-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/wayfair/well-known/wayfair-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wayfair-security.txt
+- group: agent
+  href: https://artifacts.apis.io/wayfair/well-known/wayfair-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wayfair-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/wayfair/hosts/wayfair-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wayfair-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/wayfair/integrations/wayfair-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/wayfair-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/wayfair/vendors/wayfair-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wayfair-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/wayfair/packages/wayfair-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/wayfair-packages.yml
+- group: build
+  href: https://artifacts.apis.io/wayfair/packages/wayfair-packages.yml
+  title: ''
+  type: Packages
+  url: packages/wayfair-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/wayfair/plans/wayfair-plans-pricing.yml
   title: ''
@@ -259,15 +342,15 @@ network: true
 overview: 'Wayfair publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Authentication API and Graph QL API. Tagged areas include E-Commerce, Furniture, Home Goods, Retail, and Suppliers.
 
 
-  The Wayfair catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Wayfair catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Wayfair''s developer surface includes authentication, developer portal, documentation, and 15 more developer resources.'
+  Wayfair''s developer surface includes getting-started guide, authentication, developer portal, documentation, and 30 more developer resources.'
 plans:
 - name: Wayfair Plans Pricing
   plan_count: 3
   slug: wayfair-plans-pricing
-random_paper: 27
+random_paper: 35
 rate_limits:
 - limit_count: 5
   name: Wayfair Rate Limits
@@ -285,6 +368,18 @@ rules:
     warn: 4
   slug: wayfair-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Wayfair API Rules
+  rule_count: 57
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 1
+  slug: wayfair-rules
+- authorship: generated
   effective_rule_count: 76
   extends:
   - spectral:oas
@@ -298,14 +393,14 @@ rules:
   slug: wayfair-spectral-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -313,41 +408,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.34
+    base: 45.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.74
+    uncapped: 46.48
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 33
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 6.8
   facets:
     access_clarity: 6.4
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 77.4
-    developer_ergonomics: 30.2
-    discoverability: 66.1
+    developer_ergonomics: 55.1
+    discoverability: 76.8
     operational_transparency: 21.4
-  previous_composite: 39.9
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

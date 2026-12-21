@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-12-12'
+  score: 25.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Config API from iGrant.io — 8 operation(s) for config.
@@ -194,7 +198,7 @@ common:
   type: Eligibility
   url: eligibility/igrant-io-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/l3-igrant/skills
 coverage:
@@ -243,7 +247,7 @@ overview: 'iGrant.io is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   iGrant.io''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 24 more developer resources.'
-random_paper: 10
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -259,14 +263,14 @@ rules:
   slug: igrant-io-rules
 score:
   band: developing
-  composite: 42.3
+  composite: 42.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.05
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 19.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -276,15 +280,15 @@ score:
       weight: 0.1
     base: 43.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.32
+    uncapped: 42.65
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.4
   facets:
     access_clarity: 27.7
     contract_governance: 35.6
@@ -292,7 +296,7 @@ score:
     developer_ergonomics: 76.0
     discoverability: 57.1
     operational_transparency: 26.2
-  previous_composite: 41.4
+  previous_composite: 42.3
   provenance:
     conformance: first-party
     contracts:
@@ -306,9 +310,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

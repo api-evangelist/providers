@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -203,7 +207,7 @@ common:
   url: https://www.ycombinator.com/press
 - group: other
   href: https://artifacts.apis.io/hacker-news/capabilities/hacker-news-capability-edges.yml
-  title: ''
+  title: Hacker News Business Capability Map
   type: CapabilityMap
   url: capabilities/hacker-news-capability-edges.yml
 - group: commercial
@@ -236,47 +240,47 @@ common:
   type: DomainSecurity
   url: security/hacker-news-domain-security.yml
 - group: company
-  title: ''
+  title: Hacker News Website
   type: Website
   url: https://news.ycombinator.com/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://github.com/HackerNews/API
 - group: docs
-  title: ''
+  title: Community Guidelines
   type: Guidelines
   url: https://news.ycombinator.com/newsguidelines.html
 - group: commercial
-  title: ''
+  title: Legal
   type: TermsOfService
   url: https://news.ycombinator.com/legal
 - group: auth
-  title: ''
+  title: Security Policy
   type: Security
   url: https://news.ycombinator.com/security.html
 - group: start
-  title: ''
+  title: Lists
   type: Portal
   url: https://news.ycombinator.com/lists
 - group: other
-  title: ''
+  title: RSS Feed
   type: RSS
   url: https://news.ycombinator.com/rss
 - group: company
-  title: ''
+  title: YC Blog
   type: Blog
   url: https://www.ycombinator.com/blog
 - group: operate
-  title: ''
+  title: Ask HN
   type: Forums
   url: https://news.ycombinator.com/ask
 - group: other
-  title: ''
+  title: Show HN
   type: Showcase
   url: https://news.ycombinator.com/show
 - group: company
-  title: ''
+  title: Y Combinator
   type: About
   url: https://www.ycombinator.com/
 coverage:
@@ -340,7 +344,7 @@ plans:
 - name: Hacker News Plans Pricing
   plan_count: 3
   slug: hacker-news-plans-pricing
-random_paper: 20
+random_paper: 32
 rate_limits:
 - limit_count: 5
   name: Hacker News Rate Limits
@@ -360,18 +364,18 @@ rules:
   slug: hacker-news-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.99
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 21.7
       weight: 0.15
     base: 35.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.25
+    uncapped: 36.42
   coverage:
     artifact_dirs: 29
     catalog_earned: 62.2
@@ -379,7 +383,7 @@ score:
     catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.0
+  delta: 0.1
   facets:
     access_clarity: 14.9
     contract_governance: 22.0
@@ -387,7 +391,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 67.9
     operational_transparency: 16.7
-  previous_composite: 28.3
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -402,10 +406,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

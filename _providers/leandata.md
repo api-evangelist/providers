@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -113,6 +117,14 @@ apis:
   baseurl_source: declared
   description: The 📆 Meetings > Manage API from LeanData — 1 operation(s) for 📆 meetings > manage.
   name: LeanData 📆 Meetings > Manage API
+  phrasing_intents:
+  - id: patchV1Meeting:meetingId
+    intent: Reschedule an existing meeting
+    question: How do I move a booked meeting to a new start and end time?
+  - id: deleteV1Meeting:meetingId
+    intent: Cancel a scheduled meeting
+    question: How do I cancel a meeting that was already scheduled?
+  phrasing_ops: 2
   slug: leandata-meetings-manage-api
 - baseURL: https://api.leandata.com
   baseurl_source: declared
@@ -146,6 +158,11 @@ apis:
   baseurl_source: declared
   description: The 🧠 Scheduling Inputs API from LeanData — 1 operation(s) for 🧠 scheduling inputs.
   name: LeanData 🧠 Scheduling Inputs API
+  phrasing_intents:
+  - id: postV1SchedulingRetrieveInputs
+    intent: Get fields required before availability lookup
+    question: What fields does a scheduling link expect me to collect from a prospect?
+  phrasing_ops: 1
   slug: leandata-scheduling-inputs-api
 artifact_total: 37
 collections:
@@ -206,7 +223,7 @@ common:
   type: Website
   url: https://www.leandata.com
 - group: start
-  title: ''
+  title: LeanData API Documentation
   type: Portal
   url: https://docs.leandata.com
 - group: docs
@@ -214,15 +231,15 @@ common:
   type: Documentation
   url: https://docs.leandata.com
 - group: docs
-  title: ''
+  title: Legacy Matching API Documentation
   type: Documentation
   url: https://api.leandatainc.com
 - group: start
-  title: ''
+  title: LeanData Help Center
   type: SupportPortal
   url: https://leandatahelp.zendesk.com
 - group: start
-  title: ''
+  title: LeanData Support
   type: SupportPortal
   url: https://support.leandata.com
 - group: operate
@@ -249,31 +266,35 @@ common:
   type: FinOps
   url: finops/leandata-finops.yml
 - group: other
-  title: ''
+  title: LeanData Platform
   type: Product
   url: https://www.leandata.com/platform/
 - group: other
-  title: ''
+  title: Orchestration
   type: Product
   url: https://www.leandata.com/platform/orchestration/
 - group: other
-  title: ''
+  title: BookIt
   type: Product
   url: https://www.leandata.com/platform/bookit/
 - group: other
-  title: ''
+  title: Buying Groups
   type: Product
   url: https://www.leandata.com/platform/buying-groups/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.leandata.com/platform/integrations/
 - group: other
   title: ''
   type: Customers
   url: https://www.leandata.com/customers/
 - group: learn
-  title: ''
+  title: Learning Center
   type: Training
   url: https://www.leandata.com/learning-center/
 - group: learn
-  title: ''
+  title: LeanData Certification
   type: Training
   url: https://www.leandata.com/certification/
 - group: other
@@ -285,11 +306,11 @@ common:
   type: Blog
   url: https://www.leandata.com/blog/
 - group: operate
-  title: ''
+  title: OpsStars Community
   type: Forums
   url: https://www.opsstars.com/
 - group: other
-  title: ''
+  title: LeanData on Salesforce AppExchange
   type: AppExchange
   url: https://appexchange.salesforce.com/listingDetail?listingId=a0N3000000B4HCREA3
 - group: other
@@ -309,12 +330,12 @@ common:
   type: Newsroom
   url: https://www.leandata.com/press/
 - group: auth
-  title: ''
+  title: LeanData Trust Center (SafeBase)
   type: TrustCenter
   url: https://trust.leandata.com/
 - group: auth
   href: https://artifacts.apis.io/leandata/security/leandata-trust-center.yml
-  title: ''
+  title: Trust center profile
   type: TrustCenter
   url: security/leandata-trust-center.yml
 - group: commercial
@@ -343,40 +364,40 @@ common:
   url: https://github.com/leandata
 - group: auth
   href: https://artifacts.apis.io/leandata/authentication/leandata-authentication.yml
-  title: ''
+  title: X-Api-Key (BookIt, Graph); Salesforce OAuth 2.0 Connected App (Matching, Round Robin); OAuth 2.1 (BookIt MCP)
   type: Authentication
   url: authentication/leandata-authentication.yml
 - group: start
-  title: ''
+  title: LeanData API Documentation
   type: DeveloperPortal
   url: https://docs.leandata.com
 - group: docs
-  title: ''
+  title: LeanData API reference (Postman documenter)
   type: APIReference
   url: https://docs.leandata.com
 - group: start
-  title: ''
+  title: Get Started with the LeanData APIs
   type: GettingStarted
   url: https://docs.leandata.com
 - group: build
-  title: ''
+  title: LeanData's Public Workspace
   type: Postman
   url: https://www.postman.com/leandata/workspace/leandata-s-public-workspace
 - group: operate
-  title: ''
+  title: LeanData Support
   type: Support
   url: https://support.leandata.com
 - group: start
-  title: ''
+  title: LeanData application login
   type: Login
   url: https://login.leandata.com
 - group: start
-  title: ''
+  title: Request a demo (no self-service signup)
   type: SignUp
   url: https://www.leandata.com/demo-request/
 - group: agent
   href: https://artifacts.apis.io/leandata/mcp/leandata-mcp.yml
-  title: ''
+  title: LeanData BookIt MCP (remote, https://mcp.leandata.com/mcp)
   type: MCPServer
   url: mcp/leandata-mcp.yml
 - group: build
@@ -420,12 +441,12 @@ common:
   type: Lifecycle
   url: lifecycle/leandata-lifecycle.yml
 - group: operate
-  title: ''
+  title: LeanData Status
   type: StatusPage
   url: https://status.leandata.com
 - group: operate
   href: https://artifacts.apis.io/leandata/changelog/leandata-changelog.yml
-  title: ''
+  title: LeanData release history
   type: ChangeLog
   url: changelog/leandata-changelog.yml
 - group: design
@@ -434,7 +455,7 @@ common:
   type: Conformance
   url: conformance/leandata-conformance.yml
 - group: auth
-  title: ''
+  title: SOC 2 Type 2, GDPR, CCPA
   type: Compliance
   url: https://trust.leandata.com/
 - group: auth
@@ -443,7 +464,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/leandata-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Responsible Disclosure
   type: Security
   url: https://trust.leandata.com/?itemUid=64c9680b-ef79-4c92-baa0-13b541954bef
 - group: build
@@ -463,7 +484,7 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/leandata/overlays/leandata-availability-overlay.yaml
-  title: ''
+  title: API Evangelist overlays
   type: Overlay
   url: overlays/leandata-availability-overlay.yaml
 - group: commercial
@@ -509,12 +530,12 @@ overview: 'LeanData publishes 3 API contracts, indexed on the [APIs.io](https://
   The LeanData catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LeanData''s developer surface includes developer portal, documentation, changelog, pricing, training material, engineering blog, YouTube channel, and 60 more developer resources.'
+  LeanData''s developer surface includes developer portal, documentation, changelog, pricing, training material, engineering blog, YouTube channel, and 61 more developer resources.'
 plans:
 - name: LeanData Plans Pricing
   plan_count: 8
   slug: leandata-plans-pricing
-random_paper: 14
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: LeanData Rate Limits
@@ -539,14 +560,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.9
+  composite: 60.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -556,7 +577,7 @@ score:
       weight: 0.1
     base: 57.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.86
+    uncapped: 60.82
   coverage:
     artifact_dirs: 37
     catalog_earned: 64.5
@@ -564,7 +585,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.1
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
@@ -572,7 +593,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 81.7
     operational_transparency: 47.6
-  previous_composite: 61.1
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -594,9 +615,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -610,7 +631,7 @@ security:
 - kind: domain-security
   name: LeanData Domain Security
   slug: leandata-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: LeanData Vulnerability Disclosure
   slug: leandata-vulnerability-disclosure
@@ -644,7 +665,7 @@ tags:
 - Meeting Booking
 - Account Based Marketing
 - Buying Groups
-- Signal Orchestration
+- Signal-Orchestration
 - Go-To-Market
 - CRM
 - App Exchange

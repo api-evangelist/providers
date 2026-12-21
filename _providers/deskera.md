@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: REST API for Deskera Books, the cloud ERP and accounting product — contacts, products, accounts, invoices, bills, quotations, sales and purchase orders, credit and debit notes, deposits, expenses, pay
@@ -264,7 +268,7 @@ plans:
 - name: Deskera Price Estimates
   plan_count: 0
   slug: deskera-price-estimates
-random_paper: 7
+random_paper: 15
 scopes:
 - name: Deskera Scopes
   scope_count: 3
@@ -272,18 +276,18 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.9
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.44
+      contribution: 1.71
       facet: regulatory
       mean: 18.8
-      score: 28.4
+      score: 30.2
       weight: 0.15
     base: 54.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.92
+    uncapped: 56.19
   coverage:
     artifact_dirs: 26
     catalog_earned: 55.0
@@ -291,7 +295,7 @@ score:
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -299,7 +303,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 71.4
     operational_transparency: 40.5
-  previous_composite: 56.2
+  previous_composite: 55.9
   provenance:
     conformance: first-party
   regulatory:
@@ -307,9 +311,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -323,7 +327,7 @@ security:
 - kind: domain-security
   name: Deskera Domain Security
   slug: deskera-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 slug: deskera
 tags:
 - Company

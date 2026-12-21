@@ -4,6 +4,6 @@ layout: provider
 name: platform-builder
 nav: Providers
 network: true
-random_paper: 5
+random_paper: 17
 slug: platform-builder
 ---

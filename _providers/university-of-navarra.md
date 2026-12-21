@@ -14,9 +14,9 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: false
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -27,22 +27,33 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-12-12'
+  score: 23.1
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: University of Navarra Agentic Access
+  operation_count: 1
+  slug: university-of-navarra-agentic-access
+  summary_line: 1 operation
 api_count: 1
 apis:
 - description: The university's own Shibboleth/SAML identity provider, published through RedIRIS's SIR2 national identity federation and interfederated into eduGAIN. This is the institution's strongest institution-o
@@ -60,10 +71,6 @@ apis:
 - description: Unika is the university library's discovery layer, an Ex Libris Primo VE tenancy. Primo's public "primaws" REST interface answers unauthenticated JSON search requests against the institution's own vie
   name: Unika Library Discovery (Ex Libris Primo VE tenancy)
   slug: unika-primo
-- description: 'The university''s current research information system (CRIS) and public research portal, listing researchers, research units, publications and projects. It runs as a hosted Dialnet CRIS tenancy rather '
-  name: Portal Cientifico (Dialnet CRIS tenancy)
-  provenance: unpublished
-  slug: portal-cientifico
 - description: The library's guides platform, including the institution's public generative AI guidance for students and researchers (definitions, ethics, tooling). Hosted on Springshare LibGuides; the guidance cont
   name: BiblioGuias (Springshare LibGuides tenancy)
   slug: biblioguias
@@ -74,6 +81,36 @@ apis:
   slug: university-of-navarra-harvesting-api
 artifact_total: 15
 common:
+- group: agent
+  href: https://artifacts.apis.io/university-of-navarra/agentic-access/university-of-navarra-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/university-of-navarra-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-navarra/rules/university-of-navarra-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/university-of-navarra-rules.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-navarra/json-ld/university-of-navarra-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/university-of-navarra-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/university-of-navarra/vocabulary/university-of-navarra-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/university-of-navarra-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-navarra/hosts/university-of-navarra-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/university-of-navarra-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-navarra/vendors/university-of-navarra-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/university-of-navarra-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -115,11 +152,6 @@ common:
   title: ''
   type: OpenAPI
   url: openapi/_original/university-of-navarra-revistas-oai-pmh-openapi.yml
-- group: auth
-  href: https://artifacts.apis.io/university-of-navarra/authentication/university-of-navarra-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/university-of-navarra-authentication.yml
 - group: design
   href: https://artifacts.apis.io/university-of-navarra/conformance/university-of-navarra-conformance.yml
   title: ''
@@ -196,18 +228,18 @@ modified: '2026-09-16'
 name: University of Navarra
 nav: Providers
 network: true
-overview: 'University of Navarra publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Harvesting API. Tagged areas include Education, Higher Education, University, Spain, and Private Research University.
+overview: 'University of Navarra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Harvesting API, and 6 more. Tagged areas include Education, Higher Education, University, Spain, and Private Research University.
 
 
   The University of Navarra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Navarra''s developer surface includes documentation, authentication, code examples, and 19 more developer resources.'
+  University of Navarra''s developer surface includes documentation, code examples, and 25 more developer resources.'
 plans:
 - name: University of Navarra Plans Pricing
   plan_count: 2
   slug: university-of-navarra-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: University of Navarra Rate Limits
@@ -227,31 +259,31 @@ rules:
   slug: university-of-navarra-rules
 score:
   band: emerging
-  composite: 19.7
+  composite: 19.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.14
+      contribution: -1.72
       facet: regulatory
       mean: 18.4
-      score: 10.8
+      score: 6.9
       weight: 0.15
-    base: 20.81
+    base: 21.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.67
+    uncapped: 19.4
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 48.5
+    artifact_dirs: 26
+    catalog_earned: 49.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.5
+    catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -0.3
   facets:
     access_clarity: 12.8
-    contract_governance: 13.6
+    contract_governance: 35.6
     contract_quality: 24.4
-    developer_ergonomics: 20.9
+    developer_ergonomics: 9.3
     discoverability: 57.1
     operational_transparency: 4.8
   jurisdiction:
@@ -262,22 +294,24 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 19.8
+  previous_composite: 19.7
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -292,7 +326,7 @@ security:
 - kind: domain-security
   name: University of Navarra Domain Security
   slug: university-of-navarra-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: university-of-navarra
 tags:
 - Education

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -143,6 +147,10 @@ collections:
   name: TD SYNNEX StreamOne Ion Partner Authentication Subscriptions API
   slug: open-td-synnex-subscriptions-api
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.tdsynnex.com/api-center/reseller/getting-started
 - group: design
   href: https://artifacts.apis.io/td-synnex/rules/td-synnex-rules.yml
   title: ''
@@ -223,7 +231,7 @@ common:
   url: finops/td-synnex-finops.yml
 - group: other
   href: https://artifacts.apis.io/td-synnex/capabilities/td-synnex-capability-edges.yml
-  title: ''
+  title: TD SYNNEX Business Capability Map
   type: CapabilityMap
   url: capabilities/td-synnex-capability-edges.yml
 - group: agent
@@ -250,42 +258,50 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/tdsynnex
+- group: operate
+  title: ''
+  type: Support
+  url: https://docs.streamone.cloud/#support
 - group: company
   title: ''
   type: Website
   url: https://www.tdsynnex.com/na/us/
 - group: docs
-  title: ''
+  title: StreamOne Ion API Documentation
   type: Documentation
   url: https://docs.streamone.cloud/
 - group: start
-  title: ''
+  title: StreamOne Ion API Portal
   type: Portal
   url: https://www.tdsynnex.com/ion/api/
 - group: docs
-  title: ''
+  title: TD SYNNEX StreamOne Ion OpenAPI Specification
   type: OpenAPI
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/openapi/td-synnex-streamone-ion-openapi.yml
 - group: design
-  title: ''
+  title: TD SYNNEX Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/vocabulary/td-synnex-vocabulary.yml
 - group: docs
-  title: ''
+  title: Customer Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/json-schema/td-synnex-customer-schema.json
 - group: docs
-  title: ''
+  title: Order Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/json-schema/td-synnex-order-schema.json
 - group: design
-  title: ''
+  title: TD SYNNEX JSON-LD Context
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/json-ld/td-synnex-context.jsonld
 - group: design
-  title: ''
+  title: TD SYNNEX Spectral Rules
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/td-synnex/refs/heads/main/rules/td-synnex-rules.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.tdsynnex.com
 coverage:
   checked: '2026-12-11'
   detail: HTML documentation at https://developer.tdsynnex.com/api-center/reseller/home?resource=%2F provides API details but no OpenAPI/GraphQL/AsyncAPI spec.
@@ -384,12 +400,12 @@ overview: 'TD SYNNEX publishes 1 API contract, indexed on the [APIs.io](https://
   The TD SYNNEX catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TD SYNNEX''s developer surface includes authentication, documentation, developer portal, and 28 more developer resources.'
+  TD SYNNEX''s developer surface includes getting-started guide, authentication, support, documentation, developer portal, and 29 more developer resources.'
 plans:
 - name: TD SYNNEX Plans Pricing
   plan_count: 1
   slug: td-synnex-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: TD SYNNEX Rate Limits
@@ -425,14 +441,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 40.0
+  composite: 43.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -440,9 +456,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.68
+    base: 41.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.97
+    uncapped: 43.53
   coverage:
     artifact_dirs: 32
     catalog_earned: 67.0
@@ -450,15 +466,15 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.0
+  delta: 3.5
   facets:
     access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 67.9
-    developer_ergonomics: 32.0
+    contract_quality: 68.0
+    developer_ergonomics: 48.3
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 33.0
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -474,10 +490,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -506,5 +522,10 @@ tags:
 - Stream One
 - Fortune 100
 - B2B
+- Cloud Marketplace
+- Supply Chain
+- Distribution
+- Information Technology
+- Partners
 website: https://www.tdsynnex.com/na/us/
 ---

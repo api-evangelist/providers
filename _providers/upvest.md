@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -61,176 +65,456 @@ apis:
   baseurl_source: declared
   description: Transfer accounts between entities.
   name: Upvest Account Transfers API
+  phrasing_intents:
+  - id: createAccountTransfer
+    intent: Transfer an account between entities
+    question: How do I move an investment account from one entity to another?
+  - id: listAccountTransfers
+    intent: List account transfer operations
+    question: What transfers have been made between investment accounts?
+  phrasing_ops: 2
   slug: upvest-account-transfers-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Investment accounts that hold positions and track balances for users.
   name: Upvest Accounts API
+  phrasing_intents:
+  - id: listUserAccounts
+    intent: List a user's investment accounts
+    question: Which investment accounts belong to a given user?
+  - id: listAccounts
+    intent: List all investment accounts
+    question: What investment accounts exist across the platform?
+  - id: createAccount
+    intent: Open an investment account
+    question: How do I open a new investment account for a user?
+  - id: retrieveAccount
+    intent: Get an investment account
+    question: What are the details of one investment account?
+  - id: updateAccount
+    intent: Update an investment account
+    question: Can I change the type of an existing investment account?
+  - id: closeAccount
+    intent: Close an investment account
+    question: How do I close an investment account?
+  phrasing_ops: 6
   slug: upvest-accounts-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: OAuth 2.0 token management for API access using client credentials flow.
   name: Upvest Authentication API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Get an access token for the investment API
+    question: How do I get an access token to call the Upvest investment API?
+  phrasing_ops: 1
   slug: upvest-authentication-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: View cash balance information for accounts.
   name: Upvest Cash Balances API
+  phrasing_intents:
+  - id: listCashBalances
+    intent: List cash balances for an account
+    question: What cash balances does an investment account hold?
+  phrasing_ops: 1
   slug: upvest-cash-balances-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: View and manage corporate action events on held securities.
   name: Upvest Corporate Actions API
+  phrasing_intents:
+  - id: listCorporateActions
+    intent: List corporate actions affecting securities
+    question: What dividends, splits and mergers have affected my held securities?
+  phrasing_ops: 1
   slug: upvest-corporate-actions-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Manage direct debit funding operations.
   name: Upvest Direct Debits API
+  phrasing_intents:
+  - id: createDirectDebit
+    intent: Submit a direct debit to fund an account
+    question: How do I transfer funds into an investment account with a direct debit?
+  - id: listDirectDebits
+    intent: List direct debit funding requests
+    question: Which direct debit funding requests have been submitted?
+  phrasing_ops: 2
   slug: upvest-direct-debits-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Track order execution details and fills.
   name: Upvest Executions API
+  phrasing_intents:
+  - id: listOrderExecutions
+    intent: List executions of an order
+    question: Which trades filled my order?
+  phrasing_ops: 1
   slug: upvest-executions-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Configure fee structures and schedules.
   name: Upvest Fee Configurations API
+  phrasing_intents:
+  - id: listFeeConfigurations
+    intent: List investment fee configuration templates
+    question: What fee templates are available for investment accounts?
+  phrasing_ops: 1
   slug: upvest-fee-configurations-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Track and manage fee charges on accounts.
   name: Upvest Fees API
+  phrasing_intents:
+  - id: listFees
+    intent: List fees charged on an account
+    question: What fees has an account been charged?
+  phrasing_ops: 1
   slug: upvest-fees-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Access and download generated files such as reports and statements.
   name: Upvest Files API
+  phrasing_intents:
+  - id: retrieveFile
+    intent: Download a generated report or statement file
+    question: How do I download a generated report or statement file?
+  phrasing_ops: 1
   slug: upvest-files-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Retrieve real-time and historical price data for instruments.
   name: Upvest Instrument Prices API
+  phrasing_intents:
+  - id: listInstrumentPrices
+    intent: Get price history for an investment instrument
+    question: What has the price of a stock or fund been over time?
+  phrasing_ops: 1
   slug: upvest-instrument-prices-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Query available financial instruments and their metadata.
   name: Upvest Instruments API
+  phrasing_intents:
+  - id: listInstruments
+    intent: List tradable financial instruments
+    question: Which stocks, ETFs and other securities can I trade?
+  - id: retrieveInstrument
+    intent: Get details of one instrument
+    question: What are the details of a specific stock or ETF?
+  phrasing_ops: 2
   slug: upvest-instruments-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Manage full or partial account liquidations.
   name: Upvest Liquidations API
+  phrasing_intents:
+  - id: createLiquidation
+    intent: Liquidate an account's holdings
+    question: How do I sell all of an account's holdings?
+  - id: listLiquidations
+    intent: List an account's liquidations
+    question: What liquidation operations have been run on an account?
+  phrasing_ops: 2
   slug: upvest-liquidations-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Manage direct debit mandates for accounts.
   name: Upvest Mandates API
+  phrasing_intents:
+  - id: listMandates
+    intent: List direct debit mandates
+    question: Which direct debit mandates have I set up?
+  - id: retrieveMandate
+    intent: Get a direct debit mandate
+    question: What are the details of one direct debit mandate?
+  phrasing_ops: 2
   slug: upvest-mandates-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Cancel pending orders before execution.
   name: Upvest Order Cancellations API
+  phrasing_intents:
+  - id: cancelOrder
+    intent: Cancel a pending investment order
+    question: How do I cancel an investment order that hasn't executed yet?
+  phrasing_ops: 1
   slug: upvest-order-cancellations-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Place, manage, and track buy and sell orders for instruments.
   name: Upvest Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List investment orders
+    question: Which buy and sell orders have I placed?
+  - id: createOrder
+    intent: Place a buy or sell order
+    question: How do I buy or sell a stock through Upvest?
+  - id: retrieveOrder
+    intent: Get an investment order
+    question: What is the current status of one of my investment orders?
+  phrasing_ops: 3
   slug: upvest-orders-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Define and update target allocations within portfolios.
   name: Upvest Portfolio Allocations API
+  phrasing_intents:
+  - id: listPortfolioAllocations
+    intent: List a portfolio's target allocations
+    question: What target allocations are set for a portfolio?
+  - id: updatePortfolioAllocations
+    intent: Replace a portfolio's target allocations
+    question: How do I change a portfolio's target allocation set?
+  phrasing_ops: 2
   slug: upvest-portfolio-allocations-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Place orders against portfolio allocations.
   name: Upvest Portfolio Orders API
+  phrasing_intents:
+  - id: createPortfolioOrder
+    intent: Place an order against a portfolio allocation
+    question: How do I invest a cash amount against a portfolio's target allocation?
+  phrasing_ops: 1
   slug: upvest-portfolio-orders-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Create and manage portfolios with custom asset allocations.
   name: Upvest Portfolios API
+  phrasing_intents:
+  - id: listPortfolios
+    intent: List investment portfolios
+    question: Which investment portfolios exist in my account?
+  - id: createPortfolio
+    intent: Create an investment portfolio
+    question: How do I build a portfolio with target allocations?
+  - id: retrievePortfolio
+    intent: Get an investment portfolio's allocations
+    question: What are the current allocations of a portfolio?
+  - id: updatePortfolio
+    intent: Rename an investment portfolio
+    question: Can I rename an existing portfolio?
+  phrasing_ops: 4
   slug: upvest-portfolios-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Trigger and track portfolio rebalancing operations.
   name: Upvest Portfolios Rebalancing API
+  phrasing_intents:
+  - id: triggerPortfolioRebalancing
+    intent: Rebalance a portfolio
+    question: How do I rebalance a portfolio to its target allocations?
+  - id: listRebalancingExecutions
+    intent: List a portfolio's rebalancing executions
+    question: What rebalancing executions have run on my portfolio?
+  phrasing_ops: 2
   slug: upvest-portfolios-rebalancing-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: View current holdings and position details for accounts.
   name: Upvest Positions API
+  phrasing_intents:
+  - id: listPositions
+    intent: List positions in an account
+    question: What positions does an account hold right now?
+  - id: retrievePosition
+    intent: Get one position in an account
+    question: How do I look up a single position within an account?
+  phrasing_ops: 2
   slug: upvest-positions-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Manage reference bank accounts linked to investment accounts.
   name: Upvest Reference Accounts API
+  phrasing_intents:
+  - id: listReferenceAccounts
+    intent: List linked reference bank accounts
+    question: Which bank accounts are linked to an investment account?
+  phrasing_ops: 1
   slug: upvest-reference-accounts-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Generate and retrieve user-facing investment reports and statements.
   name: Upvest Reports API
+  phrasing_intents:
+  - id: listReports
+    intent: List user-facing investment reports and statements
+    question: Which investment statements and reports have been generated for my users?
+  phrasing_ops: 1
   slug: upvest-reports-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Calculate account-level investment returns.
   name: Upvest Returns API
+  phrasing_intents:
+  - id: listAccountReturns
+    intent: List investment return calculations for an account
+    question: How do I see the investment return calculations for an account?
+  phrasing_ops: 1
   slug: upvest-returns-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Configure automated recurring investments into portfolios or instruments.
   name: Upvest Savings Plans API
+  phrasing_intents:
+  - id: listSavingsPlans
+    intent: List automated savings plans
+    question: Which recurring investment plans are set up on my account?
+  - id: createSavingsPlan
+    intent: Create an automated savings plan
+    question: How do I set up a recurring investment into a portfolio?
+  - id: retrieveSavingsPlan
+    intent: Get a savings plan
+    question: What amount and frequency does one savings plan use?
+  - id: updateSavingsPlan
+    intent: Update a savings plan
+    question: Can I change the amount a savings plan invests?
+  - id: deleteSavingsPlan
+    intent: Cancel a savings plan
+    question: How do I stop and remove an automated savings plan?
+  phrasing_ops: 5
   slug: upvest-savings-plans-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Transfer securities between accounts or providers.
   name: Upvest Securities Transfers API
+  phrasing_intents:
+  - id: createSecuritiesTransfer
+    intent: Transfer securities between accounts
+    question: How do I move securities from one of my accounts to another?
+  - id: listSecuritiesTransfers
+    intent: List securities transfers
+    question: What securities transfers have been made between my accounts?
+  phrasing_ops: 2
   slug: upvest-securities-transfers-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Manage tax residency information for users.
   name: Upvest Tax Residencies API
+  phrasing_intents:
+  - id: listTaxResidencies
+    intent: List a user's tax residencies
+    question: Which countries does a user claim tax residency in?
+  - id: createTaxResidency
+    intent: Add a tax residency for a user
+    question: How do I record a user's tax residency country?
+  phrasing_ops: 2
   slug: upvest-tax-residencies-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: View transaction history for accounts.
   name: Upvest Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List an account's transaction history
+    question: What has happened on an investment account, including trades, fees and dividends?
+  phrasing_ops: 1
   slug: upvest-transactions-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Access treasury-level reporting for institutional oversight.
   name: Upvest Treasury Reports API
+  phrasing_intents:
+  - id: listTreasuryReports
+    intent: List treasury reports
+    question: What treasury reports are available for reconciliation?
+  phrasing_ops: 1
   slug: upvest-treasury-reports-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Compliance and verification checks on users.
   name: Upvest User Checks API
+  phrasing_intents:
+  - id: listUserChecks
+    intent: List a user's compliance checks
+    question: Which KYC and verification checks have been run on a user?
+  phrasing_ops: 1
   slug: upvest-user-checks-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Manage external identifiers associated with users.
   name: Upvest User Identifiers API
+  phrasing_intents:
+  - id: listUserIdentifiers
+    intent: List a user's external identifiers
+    question: Which external IDs are linked to a user?
+  - id: createUserIdentifier
+    intent: Add an external identifier to a user
+    question: How do I link an external ID to a user?
+  - id: retrieveUserIdentifier
+    intent: Get one user identifier
+    question: What type and value does a specific user identifier have?
+  - id: updateUserIdentifier
+    intent: Update a user identifier
+    question: Can I change the value of an existing user identifier?
+  phrasing_ops: 4
   slug: upvest-user-identifiers-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Manage end users including onboarding, identity verification, and profile management.
   name: Upvest Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List onboarded investment users
+    question: Which users have been onboarded to the investment platform?
+  - id: createUser
+    intent: Onboard a new investment user
+    question: How do I onboard a new investor to the investment platform?
+  - id: retrieveUser
+    intent: Get an investment user's profile
+    question: What are the details of a specific investor?
+  - id: updateUser
+    intent: Update an investment user's profile
+    question: Can I change an investor's email or address?
+  phrasing_ops: 4
   slug: upvest-users-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Retrieve account and position valuations.
   name: Upvest Valuations API
+  phrasing_intents:
+  - id: listValuations
+    intent: List an account's valuation history
+    question: How has my account's value changed over time?
+  phrasing_ops: 1
   slug: upvest-valuations-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Register, update, and manage webhook subscriptions for event notifications.
   name: Upvest Webhook Subscriptions API
+  phrasing_intents:
+  - id: listWebhookSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhook endpoints am I subscribed to?
+  - id: createWebhookSubscription
+    intent: Subscribe a webhook endpoint
+    question: How do I get event notifications sent to my own HTTPS endpoint?
+  - id: retrieveWebhookSubscription
+    intent: Get a webhook subscription
+    question: What URL and events does a specific webhook subscription cover?
+  - id: updateWebhookSubscription
+    intent: Update a webhook subscription
+    question: Can I change which events a webhook receives?
+  - id: deleteWebhookSubscription
+    intent: Remove a webhook subscription
+    question: How do I stop event notifications going to an endpoint?
+  phrasing_ops: 5
   slug: upvest-webhook-subscriptions-api
 - baseURL: https://api.upvest.co
   baseurl_source: declared
   description: Process cash withdrawals from investment accounts.
   name: Upvest Withdrawals API
+  phrasing_intents:
+  - id: createWithdrawal
+    intent: Withdraw cash from an investment account
+    question: How do I move money out of an investment account to my bank?
+  - id: listWithdrawals
+    intent: List cash withdrawals
+    question: Which cash withdrawals have been processed from my investment account?
+  phrasing_ops: 2
   slug: upvest-withdrawals-api
 artifact_total: 312
 asyncapis:
@@ -469,7 +753,7 @@ common:
   url: finops/upvest-finops.yml
 - group: other
   href: https://artifacts.apis.io/upvest/capabilities/upvest-capability-edges.yml
-  title: ''
+  title: Upvest Business Capability Map
   type: CapabilityMap
   url: capabilities/upvest-capability-edges.yml
 - group: operate
@@ -481,7 +765,7 @@ common:
   type: Releases
   url: https://github.com/upvestco/httpsignature-proxy/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/upvestco/httpsignature-proxy/blob/main/LICENSE
 - group: build
@@ -1191,7 +1475,7 @@ plans:
 - name: Upvest Plans Pricing
   plan_count: 3
   slug: upvest-plans-pricing
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 5
   name: Upvest Rate Limits
@@ -1239,14 +1523,14 @@ scopes:
   summary_line: 18 scopes · clientCredentials
 score:
   band: developing
-  composite: 50.7
+  composite: 51.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.9
+      contribution: 2.28
       facet: regulatory
       mean: 20.6
-      score: 33.3
+      score: 35.8
       weight: 0.15
     - against: base
       contribution: -2.73
@@ -1261,15 +1545,15 @@ score:
       weight: 0.1
     base: 52.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.74
+    uncapped: 51.12
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 46.8
     contract_governance: 27.3
@@ -1288,7 +1572,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 50.9
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1301,9 +1585,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

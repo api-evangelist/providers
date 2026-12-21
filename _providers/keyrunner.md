@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The KeyRunner platform provides a local-first toolset for testing, monitoring, mocking, and running APIs with secrets kept on-device. Available as desktop apps, a VS Code extension, and a CLI distribu
@@ -79,6 +83,10 @@ common:
   title: ''
   type: Website
   url: https://keyrunner.app/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://keyrunner.app/integrations
 - group: company
   title: ''
   type: Blog
@@ -102,12 +110,12 @@ network: true
 overview: 'KeyRunner is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Client, API Testing, Developer Tools, Local-First, and Mock Servers.
 
 
-  KeyRunner''s developer surface includes engineering blog and 6 more developer resources.'
+  KeyRunner''s developer surface includes engineering blog and 7 more developer resources.'
 plans:
 - name: KeyRunner Plans Pricing
   plan_count: 3
   slug: keyrunner-plans-pricing
-random_paper: 15
+random_paper: 35
 rate_limits:
 - limit_count: 5
   name: KeyRunner Rate Limits
@@ -149,8 +157,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

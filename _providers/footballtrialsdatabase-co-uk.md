@@ -151,7 +151,7 @@ overview: 'Football Trials Database publishes 1 API contract, indexed on the [AP
 
 
   Football Trials Database''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 23
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 94

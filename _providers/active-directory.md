@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-12-12'
+  score: 37.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -477,7 +481,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/active-directory/capabilities/active-directory-capability-edges.yml
-  title: ''
+  title: Microsoft Active Directory Business Capability Map
   type: CapabilityMap
   url: capabilities/active-directory-capability-edges.yml
 - group: agent
@@ -511,67 +515,67 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-active-directory/overview
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-audit-user-group-memberships-workflow.yml
-  title: ''
+  title: Active Directory Audit User Group Memberships
   type: Arazzo
   url: arazzo/active-directory-audit-user-group-memberships-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-create-group-and-add-members-workflow.yml
-  title: ''
+  title: Active Directory Create Group And Add Two Members
   type: Arazzo
   url: arazzo/active-directory-create-group-and-add-members-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-create-m365-group-with-owner-workflow.yml
-  title: ''
+  title: Active Directory Create Microsoft 365 Group With Owner
   type: Arazzo
   url: arazzo/active-directory-create-m365-group-with-owner-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-decommission-application-workflow.yml
-  title: ''
+  title: Active Directory Decommission Application
   type: Arazzo
   url: arazzo/active-directory-decommission-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-find-user-and-update-profile-workflow.yml
-  title: ''
+  title: Active Directory Find User And Update Profile
   type: Arazzo
   url: arazzo/active-directory-find-user-and-update-profile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-offboard-user-from-group-workflow.yml
-  title: ''
+  title: Active Directory Offboard User From Group
   type: Arazzo
   url: arazzo/active-directory-offboard-user-from-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-onboard-user-to-existing-group-workflow.yml
-  title: ''
+  title: Active Directory Onboard User To Existing Group
   type: Arazzo
   url: arazzo/active-directory-onboard-user-to-existing-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-provision-application-with-membership-workflow.yml
-  title: ''
+  title: Active Directory Provision Application With Service Principal
   type: Arazzo
   url: arazzo/active-directory-provision-application-with-membership-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-provision-user-into-new-group-workflow.yml
-  title: ''
+  title: Active Directory Provision User Into New Group
   type: Arazzo
   url: arazzo/active-directory-provision-user-into-new-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-rename-group-and-list-members-workflow.yml
-  title: ''
+  title: Active Directory Rename Group And List Members
   type: Arazzo
   url: arazzo/active-directory-rename-group-and-list-members-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-self-service-profile-review-workflow.yml
-  title: ''
+  title: Active Directory Self-Service Profile Review
   type: Arazzo
   url: arazzo/active-directory-self-service-profile-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-transfer-user-between-groups-workflow.yml
-  title: ''
+  title: Active Directory Transfer User Between Groups
   type: Arazzo
   url: arazzo/active-directory-transfer-user-between-groups-workflow.yml
 - group: design
   href: https://artifacts.apis.io/active-directory/arazzo/active-directory-update-application-redirect-uris-workflow.yml
-  title: ''
+  title: Active Directory Update Application Redirect URIs
   type: Arazzo
   url: arazzo/active-directory-update-application-redirect-uris-workflow.yml
 - group: start
@@ -805,7 +809,7 @@ plans:
 - name: Microsoft Active Directory Price Estimates
   plan_count: 0
   slug: active-directory-price-estimates
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Microsoft Active Directory Rate Limits
@@ -853,14 +857,14 @@ scopes:
   summary_line: 11 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 73.4
+  composite: 73.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -870,7 +874,7 @@ score:
       weight: 0.1
     base: 69.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.37
+    uncapped: 73.49
   coverage:
     artifact_dirs: 48
     catalog_earned: 76.0
@@ -886,7 +890,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 83.3
     operational_transparency: 47.6
-  previous_composite: 73.3
+  previous_composite: 73.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -902,9 +906,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

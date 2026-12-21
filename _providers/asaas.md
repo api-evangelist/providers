@@ -5,10 +5,7 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source:
-  - authentication
-  - rate-limits
-  - security
+  source: []
   trial: false
   try_now: false
 agent_readiness:
@@ -30,22 +27,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 53.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 114
   human_in_the_loop: 0
@@ -119,106 +120,442 @@ apis:
   baseurl_source: declared
   description: The Anticipation API from Asaas — 1 operation(s) for anticipation.
   name: Asaas Anticipation API
+  phrasing_intents:
+  - id: simulate-anticipation
+    intent: Simulate a payment anticipation
+    question: How much will I receive if I anticipate a payment?
+  phrasing_ops: 1
   slug: asaas-anticipation-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Assinaturas API from Asaas — 8 operation(s) for assinaturas.
   name: Asaas Assinaturas API
+  phrasing_intents:
+  - id: criar-nova-assinatura
+    intent: Criar uma assinatura recorrente
+    question: Como criar uma assinatura mensal para um cliente?
+  - id: listar-assinaturas
+    intent: Listar assinaturas
+    question: Quais assinaturas existem no meu sistema?
+  - id: criar-assinatura-com-cartao-de-credito
+    intent: Criar uma assinatura com cartão de crédito
+    question: Como criar uma assinatura recorrente pagando com cartão de crédito?
+  - id: recuperar-uma-unica-assinatura
+    intent: Buscar uma assinatura
+    question: Como ver os detalhes de uma assinatura?
+  - id: atualizar-assinatura-existente
+    intent: Update a subscription
+    question: Can I change a subscription's cycle or next due date?
+  - id: remover-assinatura
+    intent: Cancelar uma assinatura
+    question: Como cancelar uma assinatura de um cliente?
+  - id: criar-configuracao-para-emissao-de-notas-fiscais
+    intent: Criar configuração de notas fiscais para uma assinatura
+    question: Como configurar emissão de notas fiscais para uma assinatura?
+  - id: recuperar-configuracao-para-emissao-de-notas-fiscais
+    intent: Ver configuração de notas fiscais da assinatura
+    question: Como vejo como as notas fiscais são emitidas para uma assinatura?
+  phrasing_ops: 14
   slug: asaas-assinaturas-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Chargeback API from Asaas — 3 operation(s) for chargeback.
   name: Asaas Chargeback API
+  phrasing_intents:
+  - id: listar-chargebacks
+    intent: List chargebacks
+    question: Which chargebacks have I opened recently?
+  - id: criar-disputa-de-chargeback
+    intent: Open a dispute on a chargeback
+    question: How do I fight a chargeback by uploading evidence?
+  - id: recuperar-um-unico-chargeback
+    intent: Get a chargeback on a payment
+    question: What is the status of the chargeback on a specific payment?
+  phrasing_ops: 3
   slug: asaas-chargeback-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Checkout API from Asaas — 2 operation(s) for checkout.
   name: Asaas Checkout API
+  phrasing_intents:
+  - id: criar-novo-checkout
+    intent: Create a checkout
+    question: How do I generate a checkout link for a customer to pay?
+  - id: cancelar-um-checkout
+    intent: Cancel a checkout
+    question: Can I cancel a checkout that hasn't been paid yet?
+  phrasing_ops: 2
   slug: asaas-checkout-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Clientes API from Asaas — 4 operation(s) for clientes.
   name: Asaas Clientes API
+  phrasing_intents:
+  - id: criar-novo-cliente
+    intent: Create a customer
+    question: How do I add a new customer with their CPF and email?
+  - id: listar-clientes
+    intent: List customers
+    question: How do I find customers by name or email?
+  - id: recuperar-um-unico-cliente
+    intent: Get a customer
+    question: How do I look up one customer by ID?
+  - id: atualizar-cliente-existente
+    intent: Update a customer
+    question: How do I change an existing customer's email or phone?
+  - id: remover-cliente
+    intent: Delete a customer
+    question: How do I permanently remove a customer?
+  - id: recuperar-notificacoes-de-um-cliente
+    intent: List a customer's notifications
+    question: What notifications have been sent to a customer?
+  - id: restaurar-cliente-removido
+    intent: Restore a deleted customer
+    question: How do I bring back a customer I deleted by mistake?
+  phrasing_ops: 7
   slug: asaas-clientes-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Consulta Serasa API from Asaas — 2 operation(s) for consulta serasa.
   name: Asaas Consulta Serasa API
+  phrasing_intents:
+  - id: realizar-consulta
+    intent: Run a credit bureau report
+    question: How do I check a customer's credit history with Serasa?
+  - id: listar-consultas
+    intent: List credit bureau reports
+    question: Which Serasa credit reports have I requested?
+  - id: recuperar-uma-consulta
+    intent: Get a credit bureau report
+    question: What were the results of a credit bureau report I requested?
+  phrasing_ops: 3
   slug: asaas-consulta-serasa-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Conta Escrow API from Asaas — 4 operation(s) for conta escrow.
   name: Asaas Conta Escrow API
+  phrasing_intents:
+  - id: criar-configuracao-padrao-da-conta-escrow-para-todas-as-subcontas
+    intent: Set default escrow settings for all sub-accounts
+    question: How do I set the same escrow days-to-expire for every sub-account?
+  - id: recuperar-configuracao-padrao-da-conta-escrow
+    intent: Get the escrow account default settings
+    question: What are the default escrow settings for all sub-accounts?
+  - id: salvar-ou-atualizar-configuracao-da-conta-escrow-para-a-subconta
+    intent: Save or update a sub-account's escrow settings
+    question: How do I change the escrow days-to-expire for one sub-account?
+  - id: recuperar-configuracao-da-conta-escrow-para-a-subconta
+    intent: Get a sub-account's escrow settings
+    question: Is escrow enabled for a particular sub-account?
+  - id: encerrar-garantia-da-cobranca-na-conta-escrow
+    intent: Close an escrowed guarantee
+    question: How do I release the escrowed funds for a guarantee?
+  - id: recuperar-garantia-da-cobranca-na-conta-escrow
+    intent: Get an escrowed guarantee for a payment
+    question: Is a specific payment's guarantee still in escrow?
+  phrasing_ops: 6
   slug: asaas-conta-escrow-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Envio de documentos White Label API from Asaas — 3 operation(s) for envio de documentos white label.
   name: Asaas Envio de documentos White Label API
+  phrasing_intents:
+  - id: verificar-documentos-pendentes
+    intent: List my pending documents
+    question: Which documents do I still need to send out?
+  - id: visualizar-documento-enviado
+    intent: View a sent document
+    question: How do I open a document I already sent?
+  - id: atualizar-documento-enviado
+    intent: Replace a sent document
+    question: Can I upload a new file for a document I already sent?
+  - id: remover-documento-enviado
+    intent: Delete a sent document
+    question: Can I remove a document I sent by mistake?
+  - id: enviar-documentos
+    intent: Send a document
+    question: How do I send a document to a customer?
+  phrasing_ops: 5
   slug: asaas-envio-de-documentos-white-label-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Estornos API from Asaas — 2 operation(s) for estornos.
   name: Asaas Estornos API
+  phrasing_intents:
+  - id: estornar-boleto
+    intent: Refund a bank slip payment
+    question: How do I refund a customer's bank slip?
+  - id: listar-estornos-de-uma-cobranca
+    intent: List refunds on a payment
+    question: Which refunds were issued on a payment?
+  phrasing_ops: 2
   slug: asaas-estornos-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Extrato API from Asaas — 1 operation(s) for extrato.
   name: Asaas Extrato API
+  phrasing_intents:
+  - id: recuperar-extrato
+    intent: Get a financial transaction statement
+    question: How do I pull my account's transaction history?
+  phrasing_ops: 1
   slug: asaas-extrato-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Installment API from Asaas — 2 operation(s) for installment.
   name: Asaas Installment API
+  phrasing_intents:
+  - id: create-installment-with-credit-card
+    intent: Create an installment plan with a credit card
+    question: How do I bill a customer in several installments with a credit card?
+  - id: list-payments-of-a-installment
+    intent: List payments of an installment
+    question: Which payments have been made on an installment?
+  phrasing_ops: 2
   slug: asaas-installment-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Link de pagamentos API from Asaas — 6 operation(s) for link de pagamentos.
   name: Asaas Link de pagamentos API
+  phrasing_intents:
+  - id: criar-um-link-de-pagamentos
+    intent: Create a payment link
+    question: How do I create a link customers can pay through?
+  - id: listar-links-de-pagamentos
+    intent: Listar links de pagamento
+    question: Which payment links have I created?
+  - id: atualizar-um-link-de-pagamentos
+    intent: Update a payment link
+    question: Can I change the amount or due date of an existing payment link?
+  - id: recuperar-um-unico-link-de-pagamentos
+    intent: Get a payment link
+    question: What are the details of one payment link?
+  - id: remover-um-link-de-pagamentos
+    intent: Delete a payment link
+    question: How do I permanently remove a payment link?
+  - id: adicionar-uma-imagem-a-um-link-de-pagamentos
+    intent: Add an image to a payment link
+    question: How do I upload an image to a payment link?
+  - id: listar-imagens-de-um-link-de-pagamentos
+    intent: List images on a payment link
+    question: What images are attached to a payment link?
+  - id: restaurar-um-link-de-pagamentos
+    intent: Restore a deleted payment link
+    question: Can I bring back a payment link I deleted?
+  phrasing_ops: 11
   slug: asaas-link-de-pagamentos-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Notas fiscais API from Asaas — 4 operation(s) for notas fiscais.
   name: Asaas Notas fiscais API
+  phrasing_intents:
+  - id: agendar-nota-fiscal
+    intent: Schedule a municipal invoice
+    question: How do I schedule an ISS invoice for a customer?
+  - id: listar-notas-fiscais
+    intent: List my issued invoices
+    question: Which invoices have I issued so far?
+  - id: atualizar-nota-fiscal
+    intent: Update an invoice
+    question: Can I change the value or taxes on an invoice?
+  - id: recuperar-uma-nota-fiscal
+    intent: Get one invoice
+    question: What are the details of a specific invoice?
+  - id: emitir-uma-nota-fiscal
+    intent: Issue an invoice
+    question: How do I issue an invoice that has already been scheduled?
+  - id: cancelar-uma-nota-fiscal
+    intent: Cancel an invoice
+    question: Can I cancel an invoice that hasn't been issued yet?
+  phrasing_ops: 6
   slug: asaas-notas-fiscais-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Pagamento de contas API from Asaas — 4 operation(s) for pagamento de contas.
   name: Asaas Pagamento de contas API
+  phrasing_intents:
+  - id: criar-um-pagamento-de-conta
+    intent: Pay an account with a boleto
+    question: How do I make a one-time payment from a bank slip?
+  - id: listar-pagamento-de-contas
+    intent: List boleto payments
+    question: Which boleto payments have I created?
+  - id: simular-um-pagamento-de-conta
+    intent: Simulate a boleto payment
+    question: Can I check what a boleto payment would cost before creating it?
+  - id: recuperar-um-unico-pagamento-de-conta
+    intent: Get a boleto payment
+    question: How do I look up one boleto payment by ID?
+  - id: cancelar-pagamento-de-contas
+    intent: Cancel a boleto payment
+    question: Can I cancel a boleto payment that hasn't been paid yet?
+  phrasing_ops: 5
   slug: asaas-pagamento-de-contas-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Parcelamentos API from Asaas — 6 operation(s) for parcelamentos.
   name: Asaas Parcelamentos API
+  phrasing_intents:
+  - id: criar-parcelamento
+    intent: Create an installment plan
+    question: How do I split a customer's payment into installments?
+  - id: listar-parcelamentos
+    intent: List installment plans
+    question: Which installment plans have I created?
+  - id: recuperar-um-unico-parcelamento
+    intent: Get one installment plan
+    question: What are the details of a single installment plan?
+  - id: remover-parcelamento
+    intent: Delete an installment plan
+    question: How do I delete an installment plan I no longer need?
+  - id: gerar-carne-de-parcelamento
+    intent: Generate a payment book for an installment plan
+    question: Can I generate a payment book for an installment plan?
+  - id: cancelar-cobrancas-de-um-parcelamento
+    intent: Cancel pending and overdue installments
+    question: How do I cancel the pending and overdue installments of a plan?
+  - id: estornar-parcelamento
+    intent: Refund an installment plan
+    question: How do I refund an installment plan paid by card?
+  - id: atualizar-splits-do-parcelamento
+    intent: Update splits on an installment plan
+    question: How do I change the splits on an installment plan?
+  phrasing_ops: 8
   slug: asaas-parcelamentos-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Pix API from Asaas — 6 operation(s) for pix.
   name: Asaas Pix API
+  phrasing_intents:
+  - id: criar-uma-chave
+    intent: Create a PIX key
+    question: How do I register a PIX key for my account?
+  - id: listar-chaves
+    intent: List PIX keys
+    question: Which PIX keys have I registered?
+  - id: consultar-chave-pix
+    intent: Look up a PIX key by value
+    question: Is a PIX key already registered on my account?
+  - id: recuperar-uma-unica-chave
+    intent: Get one PIX key
+    question: What type and status does a specific PIX key have?
+  - id: remover-chave
+    intent: Remove a PIX key
+    question: How do I remove a PIX key I no longer use?
+  - id: criar-qrcode-estatico
+    intent: Create a static PIX QR code
+    question: How do I generate a static QR code for a PIX payment?
+  - id: deletar-qrcode-estatico
+    intent: Delete a static PIX QR code
+    question: How do I remove a static PIX QR code?
+  - id: consulta-de-fichas-disponiveis-no-balde
+    intent: Check available PIX key tokens
+    question: How many PIX key tokens are left in my bucket?
+  phrasing_ops: 8
   slug: asaas-pix-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Pix Recorrente API from Asaas — 5 operation(s) for pix recorrente.
   name: Asaas Pix Recorrente API
+  phrasing_intents:
+  - id: listar-recorrencias
+    intent: List PIX recurrences
+    question: Which PIX recurrences are set up in my Asaas account?
+  - id: cancelar-item-de-uma-recorrencia
+    intent: Cancel one item in a PIX recurrence
+    question: How do I cancel a single installment in a PIX recurrence?
+  - id: recuperar-uma-unica-recorrencia
+    intent: Get a PIX recurrence
+    question: What are the details of one PIX recurrence?
+  - id: cancelar-uma-recorrencia
+    intent: Cancel a PIX recurrence
+    question: How do I cancel a whole PIX recurrence?
+  - id: listar-itens-de-uma-recorrencia
+    intent: List items of a PIX recurrence
+    question: Which installments are in a PIX recurrence?
+  phrasing_ops: 5
   slug: asaas-pix-recorrente-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Recargas de celular API from Asaas — 4 operation(s) for recargas de celular.
   name: Asaas Recargas de celular API
+  phrasing_intents:
+  - id: solicitar-recarga
+    intent: Top up a mobile phone
+    question: How do I top up a mobile phone with a specific value?
+  - id: listar-recargas-de-celular
+    intent: List mobile phone top-up orders
+    question: Which mobile top-up orders have I placed?
+  - id: recuperar-uma-unica-recarga-de-celular
+    intent: Get one mobile top-up order
+    question: What is the status of one mobile top-up order?
+  - id: cancelar-uma-recarga-de-celular
+    intent: Cancel a mobile top-up order
+    question: Can I cancel a mobile top-up order before it goes through?
+  - id: buscar-qual-provedor-o-numero-pertence-e-os-valores-disponiveis-para-recarga
+    intent: Check a number's provider and recharge values
+    question: Which mobile carrier does a number belong to and what top-up values are available?
+  phrasing_ops: 5
   slug: asaas-recargas-de-celular-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Splits API from Asaas — 4 operation(s) for splits.
   name: Asaas Splits API
+  phrasing_intents:
+  - id: listar-splits-pagos
+    intent: List paid splits
+    question: Which splits have already been paid out?
+  - id: recuperar-um-unico-split-pago
+    intent: Get a paid split
+    question: How do I look up one split that was already paid?
+  - id: listar-splits-recebidos
+    intent: List received splits
+    question: Which splits have been received by my account?
+  - id: recuperar-um-unico-split-recebido
+    intent: Get a received split
+    question: How do I look up one split that was received?
+  phrasing_ops: 4
   slug: asaas-splits-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Subcontas Asaas API from Asaas — 5 operation(s) for subcontas asaas.
   name: Asaas Subcontas Asaas API
+  phrasing_intents:
+  - id: criar-subconta
+    intent: Create a subaccount
+    question: How do I create a subaccount for a partner?
+  - id: listar-subcontas
+    intent: Listar subcontas
+    question: Which subaccounts have been created in my Asaas account?
+  - id: recuperar-uma-unica-subconta
+    intent: Get one subaccount
+    question: What are the details of a specific subaccount?
+  - id: encerrar-subconta-nao-baas
+    intent: Close a non-BaaS subaccount
+    question: How do I permanently close a subaccount that isn't a BaaS account?
+  - id: criar-chave-de-api-para-uma-subconta
+    intent: Create an API key for a subaccount
+    question: How do I generate a new API key for a subaccount?
+  - id: listar-chaves-de-api-de-uma-subconta
+    intent: List a subaccount's API keys
+    question: Which API keys exist for a subaccount?
+  - id: atualizar-chave-de-api-de-uma-subconta
+    intent: Update a subaccount API key
+    question: How do I rename or disable an existing subaccount API key?
+  - id: excluir-chave-de-api-de-uma-subconta
+    intent: Delete a subaccount API key
+    question: How do I revoke an API key from a subaccount?
+  phrasing_ops: 9
   slug: asaas-subcontas-asaas-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Transfer API from Asaas — 1 operation(s) for transfer.
   name: Asaas Transfer API
+  phrasing_intents:
+  - id: cancel-a-transfer
+    intent: Cancel a scheduled transfer
+    question: How do I cancel a transfer I scheduled to send?
+  phrasing_ops: 1
   slug: asaas-transfer-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
@@ -229,158 +566,357 @@ apis:
   baseurl_source: declared
   description: The Antecipações API from Asaas — 5 operation(s) for antecipações.
   name: Asaas Antecipações API
+  phrasing_intents:
+  - id: solicitar-antecipacao
+    intent: Request a cash advance on a payment
+    question: How do I get paid early on a customer's invoice?
+  - id: listar-antecipacoes
+    intent: List my cash advance requests
+    question: Which of my cash advances have been approved or declined?
+  - id: atualizar-status-da-antecipacao-automatica
+    intent: Turn automatic cash advance on or off
+    question: How do I enable automatic cash advances?
+  - id: recuperar-status-da-antecipacao-automatica
+    intent: Check automatic cash advance settings
+    question: Is automatic cash advance enabled for my account?
+  - id: recuperar-limites-de-antecipacoes
+    intent: Check cash advance limits
+    question: What is the maximum I can request as a cash advance?
+  - id: recuperar-uma-unica-antecipacao
+    intent: Get one cash advance
+    question: What are the details of one cash advance?
+  - id: cancelar-antecipacao
+    intent: Cancel a cash advance
+    question: Can I cancel a cash advance I requested?
+  phrasing_ops: 7
   slug: asaas-antecipa-es-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Cartão de crédito API from Asaas — 2 operation(s) for cartão de crédito.
   name: Asaas Cartão de crédito API
+  phrasing_intents:
+  - id: salvar-ou-atualizar-configuracao-de-pre-autorizacao
+    intent: Set the credit card pre-authorization expiry
+    question: How long can a credit card pre-authorization stay valid?
+  - id: recuperar-configuracao-de-pre-autorizacao
+    intent: Get the credit card pre-authorization settings
+    question: What is the current credit card pre-authorization configuration?
+  - id: tokenizacao-de-cartao-de-credito
+    intent: Tokenize a credit card
+    question: How do I tokenize a card to store it for future charges?
+  phrasing_ops: 3
   slug: asaas-cart-o-de-cr-dito-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Cobranças API from Asaas — 17 operation(s) for cobranças.
   name: Asaas Cobranças API
+  phrasing_intents:
+  - id: criar-nova-cobranca
+    intent: Criar uma cobrança
+    question: Como emitir uma cobrança para um cliente?
+  - id: listar-cobrancas
+    intent: List a customer's payments
+    question: How do I see all payments, past and present?
+  - id: criar-cobranca-com-cartao-de-credito
+    intent: Criar cobrança com cartão de crédito
+    question: Como cobrar um cliente com seu cartão de crédito?
+  - id: recuperando-limites-de-cobrancas
+    intent: Ver limites de cobrança
+    question: Quais são os limites máximos de cobrança?
+  - id: simulador-de-vendas
+    intent: Simular vendas parceladas
+    question: Quanto custa uma venda parcelada?
+  - id: recuperar-uma-unica-cobranca
+    intent: Buscar uma cobrança
+    question: Como ver os detalhes de uma cobrança?
+  - id: atualizar-cobranca-existente
+    intent: Atualizar uma cobrança
+    question: Posso alterar o valor ou vencimento de uma cobrança já emitida?
+  - id: excluir-cobranca
+    intent: Excluir uma cobrança
+    question: Como cancelar uma cobrança antes de vencer?
+  phrasing_ops: 20
   slug: asaas-cobran-as-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Cobranças com dados resumidos API from Asaas — 8 operation(s) for cobranças com dados resumidos.
   name: Asaas Cobranças com dados resumidos API
+  phrasing_intents:
+  - id: criar-nova-cobranca-com-dados-resumidos-na-resposta
+    intent: Create a payment with summary data
+    question: How do I create a payment with only the summary fields returned?
+  - id: listar-cobrancas-com-dados-resumidos
+    intent: List payments with summary data
+    question: How do I list payments with just the summary fields?
+  - id: criar-cobranca-com-cartao-de-credito-com-dados-resumidos-na-resposta
+    intent: Charge a customer by card with summary data
+    question: How do I charge a customer's card and get only the summary fields back?
+  - id: recuperar-uma-unica-cobranca-com-dados-resumidos
+    intent: Get one payment with summary data
+    question: How do I fetch a single payment when I only need the summary fields?
+  - id: atualizar-cobranca-existente-com-dados-resumidos-na-resposta
+    intent: Update a payment with summary data
+    question: How do I update a payment and get only the summary fields back?
+  - id: excluir-cobranca-com-dados-resumidos
+    intent: Delete a payment
+    question: How do I cancel a charge that never happened?
+  - id: capturar-cobranca-com-pre-autorizacao-com-dados-resumidos-na-resposta
+    intent: Capture a pre-authorized payment with summary data
+    question: How do I capture a pre-authorized payment and get only the summary fields back?
+  - id: confirmar-recebimento-em-dinheiro-com-dados-resumidos-na-resposta
+    intent: Confirm a cash payment with summary data
+    question: How do I confirm a cash payment and get only the summary fields back?
+  phrasing_ops: 11
   slug: asaas-cobran-as-com-dados-resumidos-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Configurações de Webhooks API from Asaas — 3 operation(s) for configurações de webhooks.
   name: Asaas Configurações de Webhooks API
+  phrasing_intents:
+  - id: criar-novo-webhook
+    intent: Create a webhook
+    question: How do I get Asaas notifications sent to my server?
+  - id: listar-webhooks
+    intent: List webhooks
+    question: Which webhooks are registered on my account?
+  - id: recuperar-um-unico-webhook
+    intent: Get one webhook
+    question: What URL and events does a specific webhook use?
+  - id: atualizar-webhook-existente
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: remover-webhook
+    intent: Remove a webhook
+    question: How do I stop a webhook from firing?
+  - id: remover-penalizacao-webhook
+    intent: Clear a webhook's penalty
+    question: How do I unpenalize a webhook that stopped receiving events?
+  phrasing_ops: 6
   slug: asaas-configura-es-de-webhooks-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Documentos de cobranças API from Asaas — 2 operation(s) for documentos de cobranças.
   name: Asaas Documentos de cobranças API
+  phrasing_intents:
+  - id: fazer-upload-de-documentos-da-cobranca
+    intent: Upload a document to a charge
+    question: How do I attach a receipt to a charge?
+  - id: listar-documentos-de-uma-cobranca
+    intent: List documents attached to a charge
+    question: Which documents are attached to a charge?
+  - id: atualizar-definicoes-de-um-documento-da-cobranca
+    intent: Update a charge document's settings
+    question: Can I change when a document is available on a charge?
+  - id: recuperar-um-unico-documento-da-cobranca
+    intent: Get one document from a charge
+    question: Can I download a single document attached to a charge?
+  - id: excluir-documento-de-uma-cobranca
+    intent: Delete a document from a charge
+    question: How do I remove a document from a charge?
+  phrasing_ops: 5
   slug: asaas-documentos-de-cobran-as-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Informações e personalização da conta API from Asaas — 7 operation(s) for informações e personalização da conta.
   name: Asaas Informações e personalização da conta API
+  phrasing_intents:
+  - id: excluir-subconta-white-label
+    intent: Delete a White Label sub-account
+    question: How do I remove a White Label sub-account?
+  - id: recuperar-numero-de-conta-no-asaas
+    intent: Get my account number
+    question: What is my account number in Asaas?
+  - id: recuperar-dados-comerciais
+    intent: Get my account's commercial details
+    question: What company and contact details are on my account?
+  - id: atualizar-dados-comerciais
+    intent: Update my account's commercial details
+    question: How do I change my business name or phone on my account?
+  - id: recuperar-taxas-da-conta
+    intent: Get my account's fees
+    question: What fees apply to my account?
+  - id: salvar-personalizacao-da-fatura
+    intent: Personalize my invoice
+    question: How do I change the colors on my invoice?
+  - id: recuperar-configuracoes-de-personalizacao
+    intent: Get my checkout personalization settings
+    question: What colors and logo are set on my checkout?
+  - id: consultar-situacao-cadastral-da-conta
+    intent: Check my account's registration status
+    question: Is my account registered and in good standing?
+  phrasing_ops: 9
   slug: asaas-informa-es-e-personaliza-o-da-conta-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Informações financeiras API from Asaas — 3 operation(s) for informações financeiras.
   name: Asaas Informações financeiras API
+  phrasing_intents:
+  - id: recuperar-saldo-da-conta
+    intent: Get my account balance
+    question: How much money is in my Asaas account right now?
+  - id: estatisticas-de-cobrancas
+    intent: Get total pending and received collection amounts
+    question: What's my total value in pending collections?
+  - id: recuperar-valores-de-split
+    intent: Get split revenue totals
+    question: How much revenue has been split to my partners?
+  phrasing_ops: 3
   slug: asaas-informa-es-financeiras-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Informações fiscais API from Asaas — 9 operation(s) for informações fiscais.
   name: Asaas Informações fiscais API
+  phrasing_intents:
+  - id: criar-e-atualizar-informacoes-fiscais
+    intent: Set or update fiscal information
+    question: How do I set my business's municipal inscription and CNAE?
+  - id: recuperar-informacoes-fiscais
+    intent: Get my fiscal information
+    question: What fiscal information is stored for my business?
+  - id: listar-codigos-servicos-federais
+    intent: List federal service codes
+    question: What federal service codes are available?
+  - id: listar-configuracoes-municipais
+    intent: List municipal settings
+    question: What municipal settings can I configure?
+  - id: configurar-portal-emissor-de-notas-fiscais
+    intent: Enable or disable the national portal as invoice issuer
+    question: Can I turn on the national portal for issuing invoices?
+  - id: listar-codigos-nbs
+    intent: List NBS service codes
+    question: What NBS codes exist for services?
+  - id: listar-codigos-de-operadores-de-indicacoes
+    intent: List operation indicator codes
+    question: What operation indicator codes are there?
+  - id: listar-servicos-municipais
+    intent: List municipal service codes
+    question: What municipal service codes are available?
+  phrasing_ops: 10
   slug: asaas-informa-es-fiscais-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Negativações API from Asaas — 8 operation(s) for negativações.
   name: Asaas Negativações API
+  phrasing_intents:
+  - id: criar-uma-negativacao
+    intent: File a dunning request
+    question: How do I file a dunning request for a customer's overdue payment?
+  - id: listar-negativacoes
+    intent: List negativações
+    question: Which dunning requests have been sent for a customer's overdue payment?
+  - id: listar-cobrancas-disponiveis-para-negativacao
+    intent: List overdue payments eligible for dunning
+    question: Which overdue payments can I send a dunning request for?
+  - id: simular-uma-negativacao
+    intent: Simulate a dunning request
+    question: What would a dunning request cost for a specific overdue payment?
+  - id: recuperar-uma-unica-negativacao
+    intent: Get one dunning request
+    question: What is the status of a dunning request I filed?
+  - id: cancelar-negativacao
+    intent: Cancel a dunning request
+    question: Can I cancel a dunning request that hasn't started yet?
+  - id: reenviar-documentos
+    intent: Resend documents for a dunning request
+    question: Can I resend the documents for a dunning request that was rejected?
+  - id: listar-historico-de-eventos
+    intent: List events of a dunning request
+    question: What events have happened on a dunning request since it started?
+  phrasing_ops: 9
   slug: asaas-negativa-es-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Notificações API from Asaas — 2 operation(s) for notificações.
   name: Asaas Notificações API
+  phrasing_intents:
+  - id: atualizar-notificacoes-existentes-em-lote
+    intent: Update several notifications at once
+    question: How do I disable several customer notifications in one request?
+  - id: atualizar-notificacao-existente
+    intent: Enable or disable a notification
+    question: How do I stop sending a customer's overdue payment reminder?
+  phrasing_ops: 2
   slug: asaas-notifica-es-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Pix Automático API from Asaas — 5 operation(s) for pix automático.
   name: Asaas Pix Automático API
+  phrasing_intents:
+  - id: criar-uma-autorizacao-pix-automatico
+    intent: Authorize automatic Pix payments
+    question: How do I set up automatic Pix payments for a customer?
+  - id: listar-autorizacoes-pix-automatico
+    intent: List Pix Automático authorizations
+    question: Which automatic Pix authorizations have I set up for a customer?
+  - id: recuperar-uma-unica-autorizacao-pix-automatico
+    intent: Get a Pix Automático authorization
+    question: What are the terms of one automatic Pix authorization?
+  - id: cancelar-uma-autorizacao-pix-automatico
+    intent: Cancel a Pix Automático authorization
+    question: How do I stop automatic Pix payments for a customer?
+  - id: listar-instrucoes-de-pagamento-pix-automatico
+    intent: List automatic Pix payment instructions
+    question: Which automatic Pix payment instructions exist for a customer?
+  - id: recuperar-uma-unica-instrucao-de-pagamento-pix-automatico
+    intent: Get an automatic Pix payment instruction
+    question: What are the details of one automatic Pix payment instruction?
+  - id: criar-retentativa-de-instrucao-de-pagamento-pix-automatico
+    intent: Retry an automatic Pix payment instruction
+    question: How do I retry a failed automatic Pix payment instruction?
+  phrasing_ops: 7
   slug: asaas-pix-autom-tico-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Registro de Recebíveis API from Asaas — 1 operation(s) for registro de recebíveis.
   name: Asaas Registro de Recebíveis API
+  phrasing_intents:
+  - id: recuperar-efeito-de-contrato-bloqueando-antecipacao-da-cobranca
+    intent: List contract effects blocking a charge's advance
+    question: Why can't I advance a charge's due date?
+  phrasing_ops: 1
   slug: asaas-registro-de-receb-veis-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Transações Pix API from Asaas — 5 operation(s) for transações pix.
   name: Asaas Transações Pix API
+  phrasing_intents:
+  - id: decodificar-um-qrcode-para-pagamento
+    intent: Decode a PIX QR code for payment
+    question: How do I decode a PIX QR code to see what it pays?
+  - id: pagar-um-qrcode
+    intent: Pay a PIX QR code
+    question: How do I pay a PIX QR code for a specific amount?
+  - id: listar-transacoes
+    intent: List PIX transactions
+    question: What PIX transactions have been processed on my account?
+  - id: recuperar-uma-unica-transacao
+    intent: Get one PIX transaction
+    question: How do I look up a single PIX transaction by its ID?
+  - id: cancelar-uma-transacao-agendada
+    intent: Cancel a scheduled PIX transaction
+    question: How do I cancel a PIX transaction that was scheduled for later?
+  phrasing_ops: 5
   slug: asaas-transa-es-pix-api
 - baseURL: https://api.asaas.com/v3
   baseurl_source: declared
   description: The Transferências API from Asaas — 3 operation(s) for transferências.
   name: Asaas Transferências API
+  phrasing_intents:
+  - id: transferir-para-conta-de-outra-instituicao-ou-chave-pix
+    intent: Transfer money to another bank or Pix key
+    question: How do I send money to a recipient's bank account?
+  - id: listar-transferencias
+    intent: List transfers by date range or type
+    question: Which transfers has Asaas made from my account in a given period?
+  - id: transferir-para-conta-asaas
+    intent: Transfer money to an Asaas wallet
+    question: How do I move money into an Asaas wallet?
+  - id: recuperar-uma-unica-transferencia
+    intent: Get one transfer
+    question: What are the details of a single transfer?
+  phrasing_ops: 4
   slug: asaas-transfer-ncias-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Ações em sandbox API from Asaas, for ações em sandbox.
-  name: Asaas Ações em sandbox API
-  slug: asaas-acoes-em-sandbox-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Antecipações API from Asaas, for antecipações.
-  name: Asaas Antecipações API
-  slug: asaas-antecipacoes-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Cartão de crédito API from Asaas, for cartão de crédito.
-  name: Asaas Cartão de crédito API
-  slug: asaas-cartao-de-credito-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Cobranças API from Asaas, for cobranças.
-  name: Asaas Cobranças API
-  slug: asaas-cobrancas-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Cobranças com dados resumidos API from Asaas, for cobranças com dados resumidos.
-  name: Asaas Cobranças com dados resumidos API
-  slug: asaas-cobrancas-com-dados-resumidos-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Configurações de Webhooks API from Asaas, for configurações de webhooks.
-  name: Asaas Configurações de Webhooks API
-  slug: asaas-configuracoes-de-webhooks-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Documentos de cobranças API from Asaas, for documentos de cobranças.
-  name: Asaas Documentos de cobranças API
-  slug: asaas-documentos-de-cobrancas-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Informações e personalização da conta API from Asaas, for informações e personalização da conta.
-  name: Asaas Informações e personalização da conta API
-  slug: asaas-informacoes-e-personalizacao-da-conta-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Informações financeiras API from Asaas, for informações financeiras.
-  name: Asaas Informações financeiras API
-  slug: asaas-informacoes-financeiras-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Informações fiscais API from Asaas, for informações fiscais.
-  name: Asaas Informações fiscais API
-  slug: asaas-informacoes-fiscais-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Negativações API from Asaas, for negativações.
-  name: Asaas Negativações API
-  slug: asaas-negativacoes-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Notificações API from Asaas, for notificações.
-  name: Asaas Notificações API
-  slug: asaas-notificacoes-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Pix Automático API from Asaas, for pix automático.
-  name: Asaas Pix Automático API
-  slug: asaas-pix-automatico-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Registro de Recebíveis API from Asaas, for registro de recebíveis.
-  name: Asaas Registro de Recebíveis API
-  slug: asaas-registro-de-recebiveis-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Transações Pix API from Asaas, for transações pix.
-  name: Asaas Transações Pix API
-  slug: asaas-transacoes-pix-api
-- baseURL: https://api.asaas.com/v3
-  baseurl_source: declared
-  description: The Transferências API from Asaas, for transferências.
-  name: Asaas Transferências API
-  slug: asaas-transferencias-api
-artifact_total: 241
+artifact_total: 225
 asyncapis:
 - description: ''
   name: Asaas Webhooks
@@ -417,7 +953,7 @@ common:
   url: https://materiais.asaas.com/developers
 - group: other
   href: https://artifacts.apis.io/asaas/capabilities/asaas-capability-edges.yml
-  title: ''
+  title: Asaas Business Capability Map
   type: CapabilityMap
   url: capabilities/asaas-capability-edges.yml
 - group: agent
@@ -1034,14 +1570,14 @@ modified: '2026-05-25'
 name: Asaas
 nav: Providers
 network: true
-overview: 'Asaas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 73 APIs, including Anticipation API, Assinaturas API, Chargeback API, and 70 more. Tagged areas include Payments, Billing, Subscription, Pix, and Boleto.
+overview: 'Asaas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Anticipation API, Assinaturas API, Chargeback API, and 54 more. Tagged areas include Payments, Billing, Subscription, Pix, and Boleto.
 
 
   The Asaas catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Asaas'' developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, sandbox, and 36 more developer resources.'
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Asaas Rate Limits
@@ -1061,14 +1597,14 @@ rules:
   slug: asaas-rules
 score:
   band: developing
-  composite: 48.8
+  composite: 48.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.65
+      contribution: -0.76
       facet: regulatory
       mean: 19.5
-      score: 15.2
+      score: 14.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1078,15 +1614,15 @@ score:
       weight: 0.1
     base: 50.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.78
+    uncapped: 48.66
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 67.8
     catalog_earned_first_party: 8.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: -0.1
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
@@ -1101,7 +1637,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 46.2
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1109,7 +1645,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 53
+      total: 37
     mcp: first-party
     skills: derived
   regulatory:
@@ -1117,9 +1653,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1133,7 +1669,7 @@ security:
 - kind: domain-security
   name: Asaas Domain Security
   slug: asaas-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
 skills:
 - name: asaas-create-and-cancel-checkout

@@ -39,7 +39,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/cheapsmallbusinesswebdesign-co-uk/capabilities/cheapsmallbusinesswebdesign-co-uk-capability-edges.yml
-  title: ''
+  title: Cheap Small Business Web Design Business Capability Map
   type: CapabilityMap
   url: capabilities/cheapsmallbusinesswebdesign-co-uk-capability-edges.yml
 - group: agent
@@ -209,7 +209,7 @@ plans:
 - name: Cheap Small Business Web Design Plans Pricing
   plan_count: 2
   slug: cheapsmallbusinesswebdesign-co-uk-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Cheap Small Business Web Design Rate Limits

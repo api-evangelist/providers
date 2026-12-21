@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1878
   human_in_the_loop: 48
@@ -12236,7 +12240,7 @@ arazzos:
 - description: Authenticate to Prisma Cloud, run an RQL config query, then run a matching RQL asset query.
   name: Prisma Cloud RQL Configuration and Asset Search
   slug: palo-alto-networks-prisma-cloud-rql-config-search-workflow
-artifact_total: 2242
+artifact_total: 2252
 asyncapis:
 - description: ''
   name: Palo Alto Cortex XDR Webhooks
@@ -12502,7 +12506,7 @@ common:
   url: finops/palo-alto-networks-finops.yml
 - group: other
   href: https://artifacts.apis.io/palo-alto-networks/capabilities/palo-alto-networks-capability-edges.yml
-  title: ''
+  title: Palo Alto Networks Business Capability Map
   type: CapabilityMap
   url: capabilities/palo-alto-networks-capability-edges.yml
 - group: operate
@@ -12518,7 +12522,7 @@ common:
   type: ContributionGuide
   url: https://github.com/demisto/content/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/demisto/content/blob/master/LICENSE
 - group: agent
@@ -12543,57 +12547,57 @@ common:
   url: scopes/palo-alto-networks-scopes.yml
 - group: design
   href: https://artifacts.apis.io/palo-alto-networks/arazzo/palo-alto-networks-cortex-xdr-endpoint-isolation-workflow.yml
-  title: ''
+  title: Cortex XDR Endpoint Isolation and Verification
   type: Arazzo
   url: arazzo/palo-alto-networks-cortex-xdr-endpoint-isolation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/palo-alto-networks/arazzo/palo-alto-networks-cortex-xdr-incident-triage-workflow.yml
-  title: ''
+  title: Cortex XDR Incident Triage and Resolution
   type: Arazzo
   url: arazzo/palo-alto-networks-cortex-xdr-incident-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/palo-alto-networks/arazzo/palo-alto-networks-cortex-xdr-script-remediation-workflow.yml
-  title: ''
+  title: Cortex XDR Script Remediation with Result Polling
   type: Arazzo
   url: arazzo/palo-alto-networks-cortex-xdr-script-remediation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/palo-alto-networks/arazzo/palo-alto-networks-cortex-xdr-xql-hunt-workflow.yml
-  title: ''
+  title: Cortex XDR XQL Threat Hunt
   type: Arazzo
   url: arazzo/palo-alto-networks-cortex-xdr-xql-hunt-workflow.yml
 - group: design
   href: https://artifacts.apis.io/palo-alto-networks/arazzo/palo-alto-networks-cortex-xsiam-incident-hunt-workflow.yml
-  title: ''
+  title: Cortex XSIAM Incident-Driven Asset and XQL Hunt
   type: Arazzo
   url: arazzo/palo-alto-networks-cortex-xsiam-incident-hunt-workflow.yml
 - group: design
   href: https://artifacts.apis.io/palo-alto-networks/arazzo/palo-alto-networks-cortex-xsoar-incident-response-workflow.yml
-  title: ''
+  title: Cortex XSOAR Incident Response Orchestration
   type: Arazzo
   url: arazzo/palo-alto-networks-cortex-xsoar-incident-response-workflow.yml
 - group: design
   href: https://artifacts.apis.io/palo-alto-networks/arazzo/palo-alto-networks-iot-security-alert-remediation-workflow.yml
-  title: ''
+  title: IoT Security Alert Investigation and Resolution
   type: Arazzo
   url: arazzo/palo-alto-networks-iot-security-alert-remediation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/palo-alto-networks/arazzo/palo-alto-networks-iot-security-device-risk-workflow.yml
-  title: ''
+  title: IoT Security Device Risk and Policy Recommendation
   type: Arazzo
   url: arazzo/palo-alto-networks-iot-security-device-risk-workflow.yml
 - group: design
   href: https://artifacts.apis.io/palo-alto-networks/arazzo/palo-alto-networks-prisma-cloud-alert-triage-workflow.yml
-  title: ''
+  title: Prisma Cloud Alert Triage and Dismissal
   type: Arazzo
   url: arazzo/palo-alto-networks-prisma-cloud-alert-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/palo-alto-networks/arazzo/palo-alto-networks-prisma-cloud-policy-lifecycle-workflow.yml
-  title: ''
+  title: Prisma Cloud Policy Review and Update
   type: Arazzo
   url: arazzo/palo-alto-networks-prisma-cloud-policy-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/palo-alto-networks/arazzo/palo-alto-networks-prisma-cloud-rql-config-search-workflow.yml
-  title: ''
+  title: Prisma Cloud RQL Configuration and Asset Search
   type: Arazzo
   url: arazzo/palo-alto-networks-prisma-cloud-rql-config-search-workflow.yml
 - group: start
@@ -12845,8 +12849,12 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/palo-alto-networks-context.jsonld
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.paloaltonetworks.com/partners
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/PaloAltoNetworks/pan-mcp-relay
 - group: design
@@ -12864,15 +12872,15 @@ common:
   type: DataLicense
   url: data-license/palo-alto-networks-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/paloaltonetworks/google-fvp-deployment-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/paloaltonetworks/demo-local-ai-hr-it-bot
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/paloaltonetworks/AppSecMCP
 coverage:
@@ -14147,6 +14155,27 @@ finops:
   slug: palo-alto-networks-finops
   template: false
 image: /assets/icons/palo-alto-networks.png
+integrations:
+- description: Splunk App and Add-on for ingesting PAN-OS, Prisma Cloud, and Cortex logs with pre-built dashboards, reports, and data models.
+  name: Splunk
+- description: Official Terraform providers for PAN-OS, Strata Cloud Manager, Prisma Cloud, Cloud NGFW, and Prisma Cloud Compute for infrastructure as code.
+  name: Terraform
+- description: Official Ansible collection with 60+ modules for PAN-OS firewall and Panorama configuration automation.
+  name: Ansible
+- description: Cloud NGFW for AWS, VM-Series on AWS, Prisma Cloud AWS account onboarding, and CloudFormation template support.
+  name: AWS
+- description: Cloud NGFW for Azure, VM-Series on Azure, Prisma Cloud Azure subscription onboarding, and Azure AD integration.
+  name: Azure
+- description: VM-Series on GCP, Prisma Cloud GCP project onboarding, and Google Workspace integration with Cloud Identity Engine.
+  name: Google Cloud
+- description: Cortex XSOAR integration for bi-directional ticket synchronization and automated incident response workflows.
+  name: ServiceNow
+- description: Cortex XSOAR Slack integration for alert notifications, war room collaboration, and ChatOps-driven security operations.
+  name: Slack
+- description: Cloud Identity Engine directory sync with on-premises Active Directory for user-to-IP mapping and identity-aware firewall policies.
+  name: Active Directory
+- description: Cloud Identity Engine integration with Okta for SSO user context and identity-aware security policy enforcement.
+  name: Okta
 json_schemas:
 - name: BPACheck
   property_count: 10
@@ -17633,12 +17662,12 @@ overview: 'Palo Alto Networks publishes 468 API contracts, indexed on the [APIs.
   The Palo Alto Networks catalog on APIs.io includes 5 event-driven AsyncAPI specifications, 54 JSON-LD contexts, and 5 Spectral governance rulesets.
 
 
-  Palo Alto Networks'' developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, CLI, and 105 more developer resources.'
+  Palo Alto Networks'' developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, CLI, and 106 more developer resources.'
 plans:
 - name: Palo Alto Networks Plans Pricing
   plan_count: 1
   slug: palo-alto-networks-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Palo Alto Networks Rate Limits
@@ -17710,14 +17739,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 72.0
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.27
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 36.9
       weight: 0.15
     - against: base
       contribution: -2.64
@@ -17725,26 +17754,26 @@ score:
       score: 40.0
       weight: 0.1
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
-    base: 66.39
+    base: 66.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.03
+    uncapped: 69.67
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 69.4
     catalog_earned_first_party: 0.0
     catalog_gap: 45.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: -2.3
   facets:
     access_clarity: 38.3
     contract_governance: 45.5
-    contract_quality: 77.9
+    contract_quality: 78.0
     developer_ergonomics: 92.3
     discoverability: 82.1
     operational_transparency: 54.8
@@ -17756,7 +17785,7 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 69.2
+  previous_composite: 72.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -17780,13 +17809,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/palo-alto-networks/palo-alto-networks-2026-06-20T191330.png
 security:
 - kind: authentication

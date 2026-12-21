@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Capital Company API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
@@ -53,7 +57,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/capitalcompany-ai/capabilities/capitalcompany-ai-capability-edges.yml
-  title: ''
+  title: Capital Company Business Capability Map
   type: CapabilityMap
   url: capabilities/capitalcompany-ai-capability-edges.yml
 - group: commercial
@@ -219,7 +223,7 @@ plans:
 - name: Capital Company Plans Pricing
   plan_count: 4
   slug: capitalcompany-ai-plans-pricing
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 71
@@ -239,14 +243,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     base: 33.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.17
+    uncapped: 36.24
   coverage:
     artifact_dirs: 25
     catalog_earned: 63.8
@@ -275,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -12,6 +12,6 @@ layout: provider
 name: dustmobile
 nav: Providers
 network: true
-random_paper: 16
+random_paper: 0
 slug: dustmobile
 ---

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The direct-connect flight shopping, booking, payment and servicing API that Air Transat publishes to OTA and technology partners under its NDC programme. The only technical contract Transat publishes '
@@ -78,7 +82,7 @@ common:
   url: lifecycle/transat-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/transat/changelog/transat-changelog.yml
-  title: ''
+  title: Version history transcribed from the specification PDF (2020-2023)
   type: ChangeLog
   url: changelog/transat-changelog.yml
 - group: design
@@ -88,7 +92,7 @@ common:
   url: data-model/transat-data-model.yml
 - group: build
   href: https://artifacts.apis.io/transat/packages/transat-packages.yml
-  title: ''
+  title: Registry sweep - no SDK, client library or CLI is published
   type: Packages
   url: packages/transat-packages.yml
 - group: agent
@@ -101,19 +105,19 @@ common:
   type: Website
   url: https://www.transat.com/
 - group: company
-  title: ''
+  title: Air Transat
   type: Website
   url: https://www.airtransat.com/
 - group: docs
-  title: ''
+  title: Air Transat NDC connectivity page
   type: Documentation
   url: https://www.airtransat.com/en-CA/air-transat-ndc
 - group: company
-  title: ''
+  title: 'Transat Agent Direct - travel professional booking portal (login required; manual agency registration with telephone verification). Retyped from Portal in the 2026-07-28 enrichment round: this is a partner booking portal, not a developer portal. Transat publishes no developer portal.'
   type: Partners
   url: https://www.transatagentdirect.com/
 - group: operate
-  title: ''
+  title: Air Transat contact us
   type: Support
   url: https://www.airtransat.com/en-CA/contact-us
 - group: commercial
@@ -133,11 +137,11 @@ common:
   type: Legal
   url: https://www.airtransat.com/en-CA/legal-notice
 - group: commercial
-  title: ''
+  title: Conditions of carriage and tariffs
   type: Legal
   url: https://www.airtransat.com/en-CA/legal-notice/conditions-of-carriage-and-tariffs
 - group: company
-  title: ''
+  title: Experience Transat
   type: Blog
   url: https://experience.transat.com/
 - group: company
@@ -199,21 +203,21 @@ overview: 'Transat is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Transat''s developer surface includes authentication, changelog, documentation, support, legal docs, engineering blog, and 24 more developer resources.'
-random_paper: 9
+random_paper: 5
 score:
   band: emerging
   composite: 25.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     base: 24.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.97
+    uncapped: 24.98
   coverage:
     artifact_dirs: 18
     catalog_earned: 32.0
@@ -221,7 +225,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -236,7 +240,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.1
+  previous_composite: 25.0
   provenance:
     conformance: first-party
   regulatory:
@@ -244,9 +248,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -261,7 +265,7 @@ security:
 - kind: domain-security
   name: Transat Domain Security
   slug: transat-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: transat
 tags:
 - Travel

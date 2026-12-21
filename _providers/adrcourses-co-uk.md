@@ -175,7 +175,7 @@ overview: 'ADR Courses publishes 1 API contract, indexed on the [APIs.io](https:
 
 
   ADR Courses'' developer surface includes authentication, support, documentation, and 23 more developer resources.'
-random_paper: 11
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 53

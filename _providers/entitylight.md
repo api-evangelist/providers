@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-12-12'
+  score: 28.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -61,36 +65,110 @@ apis:
   baseurl_source: declared
   description: The Business Searches API from Entitylight — 2 operation(s) for business searches.
   name: Entitylight Business Searches API
+  phrasing_intents:
+  - id: postBusinessSearches
+    intent: Find businesses by officer, agent or address
+    question: Which businesses list a given officer or registered agent?
+  - id: getBusinessSearchesByBusinessSearchId
+    intent: Get a business search result
+    question: What did a business search find?
+  phrasing_ops: 2
   slug: entitylight-business-searches-api
 - baseURL: https://api.entitylight.com/v1
   baseurl_source: declared
   description: The Lookups API from Entitylight — 4 operation(s) for lookups.
   name: Entitylight Lookups API
+  phrasing_intents:
+  - id: getLookups
+    intent: List my business lookups
+    question: Which business lookups have I started?
+  - id: postLookups
+    intent: Look up a business's records
+    question: How do I look up a company's Secretary of State record and UCC filings?
+  - id: getLookupsByLookupId
+    intent: Get a business lookup
+    question: What did a particular lookup find?
+  - id: postLookupsByLookupIdPick
+    intent: Pick the business to continue a failed lookup
+    question: How do I resolve an ambiguous business name in a failed lookup?
+  - id: getLookupsByLookupIdScreenshot
+    intent: Get the state page screenshot
+    question: Can I see the state's page for a business as it looked when the lookup ran?
+  phrasing_ops: 5
   slug: entitylight-lookups-api
 - baseURL: https://api.entitylight.com/v1
   baseurl_source: declared
   description: The Ofac Screenings API from Entitylight — 2 operation(s) for ofac screenings.
   name: Entitylight Ofac Screenings API
+  phrasing_intents:
+  - id: postOfacScreenings
+    intent: Screen a name against sanctions and PEP lists
+    question: Is this company on any sanctions or debarment lists?
+  - id: getOfacScreeningsByOfacScreeningId
+    intent: Get an OFAC screening result
+    question: What did a previous OFAC screening find?
+  phrasing_ops: 2
   slug: entitylight-ofac-screenings-api
 - baseURL: https://api.entitylight.com/v1
   baseurl_source: declared
   description: The Ucc Searches API from Entitylight — 2 operation(s) for ucc searches.
   name: Entitylight Ucc Searches API
+  phrasing_intents:
+  - id: postUccSearches
+    intent: Search UCC filings by debtor name
+    question: How do I find UCC liens filed against a company by its legal name?
+  - id: getUccSearchesByUccSearchId
+    intent: Get a UCC search result
+    question: What liens were found in a UCC search I ran?
+  phrasing_ops: 2
   slug: entitylight-ucc-searches-api
 - baseURL: https://api.entitylight.com/v1
   baseurl_source: declared
   description: The Usage API from Entitylight — 1 operation(s) for usage.
   name: Entitylight Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Read plan usage
+    question: How many lookups have I used on my plan?
+  phrasing_ops: 1
   slug: entitylight-usage-api
 - baseURL: https://api.entitylight.com/v1
   baseurl_source: declared
   description: The Watches API from Entitylight — 2 operation(s) for watches.
   name: Entitylight Watches API
+  phrasing_intents:
+  - id: getWatches
+    intent: List watched businesses
+    question: Which businesses am I watching for new filings and lawsuits?
+  - id: postWatches
+    intent: Watch a business for filings and lawsuits
+    question: How do I get alerts when a company I'm watching gets a new lawsuit or UCC filing?
+  - id: patchWatchesByWatchId
+    intent: Change how often or when a watch runs
+    question: Can I make a watched business checked more or less often?
+  - id: deleteWatchesByWatchId
+    intent: Stop watching a business
+    question: How do I stop watching a company so I stop getting alerts?
+  phrasing_ops: 4
   slug: entitylight-watches-api
 - baseURL: https://api.entitylight.com/v1
   baseurl_source: declared
   description: The Webhook API from Entitylight — 2 operation(s) for webhook.
   name: Entitylight Webhook API
+  phrasing_intents:
+  - id: getWebhook
+    intent: Read the webhook URL
+    question: Where is the webhook URL I set for Entitylight?
+  - id: putWebhook
+    intent: Set the webhook URL
+    question: How do I point Entitylight at my own HTTPS URL for filings and lawsuits?
+  - id: deleteWebhook
+    intent: Remove the webhook URL
+    question: How do I stop Entitylight from sending webhooks to my URL?
+  - id: postWebhookTest
+    intent: Send a test webhook event
+    question: Can I trigger a test event to my webhook URL?
+  phrasing_ops: 4
   slug: entitylight-webhook-api
 artifact_total: 24
 asyncapis:
@@ -287,7 +365,7 @@ plans:
 - name: Entitylight Plans Pricing
   plan_count: 4
   slug: entitylight-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Entitylight Rate Limits
@@ -311,10 +389,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -324,7 +402,7 @@ score:
       weight: 0.1
     base: 51.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.69
+    uncapped: 51.7
   coverage:
     artifact_dirs: 42
     catalog_earned: 74.8
@@ -332,7 +410,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
@@ -346,7 +424,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.8
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,9 +440,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

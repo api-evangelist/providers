@@ -4,16 +4,16 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: unknown
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -32,23 +32,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.2
-  scored_at: '2026-12-12'
+  score: 56.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 79
   human_in_the_loop: 1
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 134
   slug: ngrok-agentic-access
   summary_line: 134 operations · 79 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.ngrok.com
   baseurl_source: declared
@@ -842,7 +846,7 @@ apis:
   description: The Personal Access Tokens API from ngrok, for personal access tokens.
   name: ngrok Personal Access Tokens API
   slug: ngrok-personal-access-tokens-api
-artifact_total: 152
+artifact_total: 300
 collections:
 - collection_type: postman
   name: Ngrok Abuse Reports API
@@ -992,6 +996,18 @@ collections:
   name: Ngrok Abuse Reports Tunnels API
   slug: open-ngrok-tunnels-api
 common:
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ngrok/skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ngrok/remark-mdx-github-alerts
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://ngrok.com/.well-known/agent-skills/index.json
 - group: operate
   title: ''
   type: ChangeLog
@@ -1121,7 +1137,7 @@ common:
   url: finops/ngrok-finops.yml
 - group: other
   href: https://artifacts.apis.io/ngrok/capabilities/ngrok-capability-edges.yml
-  title: ''
+  title: ngrok Business Capability Map
   type: CapabilityMap
   url: capabilities/ngrok-capability-edges.yml
 - group: operate
@@ -1133,7 +1149,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/ngrok/.github/blob/main/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/ngrok/ngrok-openapi/blob/main/LICENSE
 - group: build
@@ -1233,8 +1249,12 @@ common:
   title: ''
   type: X
   url: https://x.com/ngrokHQ
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://ngrok.com/docs/integrations
+- group: agent
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ngrok/agent-skills
 - group: agent
@@ -1246,18 +1266,6 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ngrok-data-license.yml
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/ngrok/skills
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/ngrok/remark-mdx-github-alerts
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://ngrok.com/.well-known/agent-skills/index.json
 created: '2025-01-08'
 description: ngrok is a unified application delivery network for developers, providing secure tunnels, ingress-as-a-service, API gateway, and AI gateway capabilities. It enables developers to expose local services on the public internet, manage edge ingress, and route traffic to AI providers without redeploying applications. ngrok provides a unique URL for each tunnel, traffic policy controls, and a comprehensive REST API for programmatic management of all resources.
 finops:
@@ -1285,6 +1293,450 @@ json_schemas:
 - name: ngrok IP Policy
   property_count: 5
   slug: ip-policy
+- name: AgentIngressCreate
+  property_count: 4
+  slug: ngrok-agent-ingress-create
+- name: AgentIngressList
+  property_count: 3
+  slug: ngrok-agent-ingress-list
+- name: AgentIngress
+  property_count: 10
+  slug: ngrok-agent-ingress
+- name: AgentIngressUpdate
+  property_count: 4
+  slug: ngrok-agent-ingress-update
+- name: ApplicationSessionList
+  property_count: 3
+  slug: ngrok-application-session-list
+- name: ApplicationSession
+  property_count: 11
+  slug: ngrok-application-session
+- name: ApplicationUserList
+  property_count: 3
+  slug: ngrok-application-user-list
+- name: ApplicationUser
+  property_count: 10
+  slug: ngrok-application-user
+- name: BotUserCreate
+  property_count: 2
+  slug: ngrok-bot-user-create
+- name: BotUserList
+  property_count: 3
+  slug: ngrok-bot-user-list
+- name: BotUser
+  property_count: 5
+  slug: ngrok-bot-user
+- name: BotUserUpdate
+  property_count: 3
+  slug: ngrok-bot-user-update
+- name: CertificateAuthorityCreate
+  property_count: 3
+  slug: ngrok-certificate-authority-create
+- name: CertificateAuthorityList
+  property_count: 3
+  slug: ngrok-certificate-authority-list
+- name: CertificateAuthority
+  property_count: 11
+  slug: ngrok-certificate-authority
+- name: CertificateAuthorityUpdate
+  property_count: 3
+  slug: ngrok-certificate-authority-update
+- name: EdgeBackendReplace
+  property_count: 2
+  slug: ngrok-edge-backend-replace
+- name: EdgeIPRestrictionReplace
+  property_count: 2
+  slug: ngrok-edge-iprestriction-replace
+- name: EdgeMutualTLSReplace
+  property_count: 2
+  slug: ngrok-edge-mutual-tlsreplace
+- name: EdgeRouteBackendReplace
+  property_count: 3
+  slug: ngrok-edge-route-backend-replace
+- name: EdgeRouteCircuitBreakerReplace
+  property_count: 3
+  slug: ngrok-edge-route-circuit-breaker-replace
+- name: EdgeRouteCompressionReplace
+  property_count: 3
+  slug: ngrok-edge-route-compression-replace
+- name: EdgeRouteIPRestrictionReplace
+  property_count: 3
+  slug: ngrok-edge-route-iprestriction-replace
+- name: EdgeRouteOAuthReplace
+  property_count: 3
+  slug: ngrok-edge-route-oauth-replace
+- name: EdgeRouteOIDCReplace
+  property_count: 3
+  slug: ngrok-edge-route-oidcreplace
+- name: EdgeRouteRequestHeadersReplace
+  property_count: 3
+  slug: ngrok-edge-route-request-headers-replace
+- name: EdgeRouteResponseHeadersReplace
+  property_count: 3
+  slug: ngrok-edge-route-response-headers-replace
+- name: EdgeRouteSAMLReplace
+  property_count: 3
+  slug: ngrok-edge-route-samlreplace
+- name: EdgeRouteTrafficPolicyReplace
+  property_count: 3
+  slug: ngrok-edge-route-traffic-policy-replace
+- name: EdgeRouteUserAgentFilterReplace
+  property_count: 3
+  slug: ngrok-edge-route-user-agent-filter-replace
+- name: EdgeRouteWebhookVerificationReplace
+  property_count: 3
+  slug: ngrok-edge-route-webhook-verification-replace
+- name: EdgeRouteWebsocketTCPConverterReplace
+  property_count: 3
+  slug: ngrok-edge-route-websocket-tcpconverter-replace
+- name: EdgeTLSTerminationAtEdgeReplace
+  property_count: 2
+  slug: ngrok-edge-tlstermination-at-edge-replace
+- name: EdgeTLSTerminationReplace
+  property_count: 2
+  slug: ngrok-edge-tlstermination-replace
+- name: EdgeTrafficPolicyReplace
+  property_count: 2
+  slug: ngrok-edge-traffic-policy-replace
+- name: EndpointBackend
+  property_count: 2
+  slug: ngrok-endpoint-backend
+- name: EndpointCircuitBreaker
+  property_count: 6
+  slug: ngrok-endpoint-circuit-breaker
+- name: EndpointCompression
+  property_count: 1
+  slug: ngrok-endpoint-compression
+- name: EndpointIPPolicy
+  property_count: 2
+  slug: ngrok-endpoint-ippolicy
+- name: EndpointMutualTLS
+  property_count: 2
+  slug: ngrok-endpoint-mutual-tls
+- name: EndpointOAuth
+  property_count: 7
+  slug: ngrok-endpoint-oauth
+- name: EndpointOIDC
+  property_count: 9
+  slug: ngrok-endpoint-oidc
+- name: EndpointRequestHeaders
+  property_count: 3
+  slug: ngrok-endpoint-request-headers
+- name: EndpointResponseHeaders
+  property_count: 3
+  slug: ngrok-endpoint-response-headers
+- name: EndpointSAML
+  property_count: 15
+  slug: ngrok-endpoint-saml
+- name: EndpointTLSTermination
+  property_count: 3
+  slug: ngrok-endpoint-tlstermination
+- name: EndpointTrafficPolicy
+  property_count: 2
+  slug: ngrok-endpoint-traffic-policy
+- name: EndpointUserAgentFilter
+  property_count: 3
+  slug: ngrok-endpoint-user-agent-filter
+- name: EndpointWebhookValidation
+  property_count: 3
+  slug: ngrok-endpoint-webhook-validation
+- name: EndpointWebsocketTCPConverter
+  property_count: 1
+  slug: ngrok-endpoint-websocket-tcpconverter
+- name: EventDestinationCreate
+  property_count: 4
+  slug: ngrok-event-destination-create
+- name: EventDestination
+  property_count: 7
+  slug: ngrok-event-destination
+- name: EventDestinationUpdate
+  property_count: 5
+  slug: ngrok-event-destination-update
+- name: EventSourceCreate
+  property_count: 2
+  slug: ngrok-event-source-create
+- name: EventSourceList
+  property_count: 2
+  slug: ngrok-event-source-list
+- name: EventSource
+  property_count: 2
+  slug: ngrok-event-source
+- name: EventSourceUpdate
+  property_count: 2
+  slug: ngrok-event-source-update
+- name: FailoverBackendCreate
+  property_count: 3
+  slug: ngrok-failover-backend-create
+- name: FailoverBackendList
+  property_count: 3
+  slug: ngrok-failover-backend-list
+- name: FailoverBackend
+  property_count: 6
+  slug: ngrok-failover-backend
+- name: FailoverBackendUpdate
+  property_count: 4
+  slug: ngrok-failover-backend-update
+- name: HTTPResponseBackendCreate
+  property_count: 5
+  slug: ngrok-httpresponse-backend-create
+- name: HTTPResponseBackendList
+  property_count: 3
+  slug: ngrok-httpresponse-backend-list
+- name: HTTPResponseBackend
+  property_count: 8
+  slug: ngrok-httpresponse-backend
+- name: HTTPResponseBackendUpdate
+  property_count: 6
+  slug: ngrok-httpresponse-backend-update
+- name: HTTPSEdgeCreate
+  property_count: 5
+  slug: ngrok-httpsedge-create
+- name: HTTPSEdgeList
+  property_count: 3
+  slug: ngrok-httpsedge-list
+- name: HTTPSEdgeRouteCreate
+  property_count: 18
+  slug: ngrok-httpsedge-route-create
+- name: HTTPSEdgeRoute
+  property_count: 21
+  slug: ngrok-httpsedge-route
+- name: HTTPSEdgeRouteUpdate
+  property_count: 19
+  slug: ngrok-httpsedge-route-update
+- name: HTTPSEdge
+  property_count: 9
+  slug: ngrok-httpsedge
+- name: HTTPSEdgeUpdate
+  property_count: 6
+  slug: ngrok-httpsedge-update
+- name: IPPolicyCreate
+  property_count: 2
+  slug: ngrok-ippolicy-create
+- name: IPPolicyList
+  property_count: 3
+  slug: ngrok-ippolicy-list
+- name: IPPolicyRuleCreate
+  property_count: 5
+  slug: ngrok-ippolicy-rule-create
+- name: IPPolicyRuleList
+  property_count: 3
+  slug: ngrok-ippolicy-rule-list
+- name: IPPolicyRule
+  property_count: 8
+  slug: ngrok-ippolicy-rule
+- name: IPPolicyRuleUpdate
+  property_count: 4
+  slug: ngrok-ippolicy-rule-update
+- name: IPPolicy
+  property_count: 5
+  slug: ngrok-ippolicy
+- name: IPPolicyUpdate
+  property_count: 3
+  slug: ngrok-ippolicy-update
+- name: IPRestrictionCreate
+  property_count: 5
+  slug: ngrok-iprestriction-create
+- name: IPRestrictionList
+  property_count: 3
+  slug: ngrok-iprestriction-list
+- name: IPRestriction
+  property_count: 8
+  slug: ngrok-iprestriction
+- name: IPRestrictionUpdate
+  property_count: 5
+  slug: ngrok-iprestriction-update
+- name: Item
+  property_count: 1
+  slug: ngrok-item
+- name: PersonalAccessTokenCreate
+  property_count: 3
+  slug: ngrok-personal-access-token-create
+- name: PersonalAccessTokenList
+  property_count: 3
+  slug: ngrok-personal-access-token-list
+- name: PersonalAccessToken
+  property_count: 8
+  slug: ngrok-personal-access-token
+- name: PersonalAccessTokenUpdate
+  property_count: 3
+  slug: ngrok-personal-access-token-update
+- name: ReservedAddrCreate
+  property_count: 3
+  slug: ngrok-reserved-addr-create
+- name: ReservedAddrList
+  property_count: 3
+  slug: ngrok-reserved-addr-list
+- name: ReservedAddr
+  property_count: 7
+  slug: ngrok-reserved-addr
+- name: ReservedAddrUpdate
+  property_count: 3
+  slug: ngrok-reserved-addr-update
+- name: SecretCreate
+  property_count: 6
+  slug: ngrok-secret-create
+- name: SecretList
+  property_count: 3
+  slug: ngrok-secret-list
+- name: Secret
+  property_count: 11
+  slug: ngrok-secret
+- name: SecretUpdate
+  property_count: 5
+  slug: ngrok-secret-update
+- name: ServiceUserCreate
+  property_count: 3
+  slug: ngrok-service-user-create
+- name: ServiceUserList
+  property_count: 3
+  slug: ngrok-service-user-list
+- name: ServiceUser
+  property_count: 6
+  slug: ngrok-service-user
+- name: ServiceUserUpdate
+  property_count: 4
+  slug: ngrok-service-user-update
+- name: SSHCertificateAuthorityCreate
+  property_count: 5
+  slug: ngrok-sshcertificate-authority-create
+- name: SSHCertificateAuthorityList
+  property_count: 3
+  slug: ngrok-sshcertificate-authority-list
+- name: SSHCertificateAuthority
+  property_count: 7
+  slug: ngrok-sshcertificate-authority
+- name: SSHCertificateAuthorityUpdate
+  property_count: 3
+  slug: ngrok-sshcertificate-authority-update
+- name: SSHCredentialCreate
+  property_count: 5
+  slug: ngrok-sshcredential-create
+- name: SSHCredentialList
+  property_count: 3
+  slug: ngrok-sshcredential-list
+- name: SSHCredential
+  property_count: 8
+  slug: ngrok-sshcredential
+- name: SSHCredentialUpdate
+  property_count: 4
+  slug: ngrok-sshcredential-update
+- name: SSHHostCertificateCreate
+  property_count: 7
+  slug: ngrok-sshhost-certificate-create
+- name: SSHHostCertificateList
+  property_count: 3
+  slug: ngrok-sshhost-certificate-list
+- name: SSHHostCertificate
+  property_count: 12
+  slug: ngrok-sshhost-certificate
+- name: SSHHostCertificateUpdate
+  property_count: 3
+  slug: ngrok-sshhost-certificate-update
+- name: SSHUserCertificateCreate
+  property_count: 9
+  slug: ngrok-sshuser-certificate-create
+- name: SSHUserCertificateList
+  property_count: 3
+  slug: ngrok-sshuser-certificate-list
+- name: SSHUserCertificate
+  property_count: 14
+  slug: ngrok-sshuser-certificate
+- name: SSHUserCertificateUpdate
+  property_count: 3
+  slug: ngrok-sshuser-certificate-update
+- name: StaticBackendCreate
+  property_count: 4
+  slug: ngrok-static-backend-create
+- name: StaticBackendList
+  property_count: 3
+  slug: ngrok-static-backend-list
+- name: StaticBackend
+  property_count: 7
+  slug: ngrok-static-backend
+- name: StaticBackendUpdate
+  property_count: 5
+  slug: ngrok-static-backend-update
+- name: TCPEdgeCreate
+  property_count: 6
+  slug: ngrok-tcpedge-create
+- name: TCPEdgeList
+  property_count: 3
+  slug: ngrok-tcpedge-list
+- name: TCPEdge
+  property_count: 9
+  slug: ngrok-tcpedge
+- name: TCPEdgeUpdate
+  property_count: 7
+  slug: ngrok-tcpedge-update
+- name: TLSCertificateCreate
+  property_count: 4
+  slug: ngrok-tlscertificate-create
+- name: TLSCertificateList
+  property_count: 3
+  slug: ngrok-tlscertificate-list
+- name: TLSCertificate
+  property_count: 21
+  slug: ngrok-tlscertificate
+- name: TLSCertificateUpdate
+  property_count: 3
+  slug: ngrok-tlscertificate-update
+- name: TLSEdgeCreate
+  property_count: 8
+  slug: ngrok-tlsedge-create
+- name: TLSEdgeList
+  property_count: 3
+  slug: ngrok-tlsedge-list
+- name: TLSEdge
+  property_count: 11
+  slug: ngrok-tlsedge
+- name: TLSEdgeUpdate
+  property_count: 9
+  slug: ngrok-tlsedge-update
+- name: TunnelGroupBackendCreate
+  property_count: 3
+  slug: ngrok-tunnel-group-backend-create
+- name: TunnelGroupBackendList
+  property_count: 3
+  slug: ngrok-tunnel-group-backend-list
+- name: TunnelGroupBackend
+  property_count: 7
+  slug: ngrok-tunnel-group-backend
+- name: TunnelGroupBackendUpdate
+  property_count: 4
+  slug: ngrok-tunnel-group-backend-update
+- name: TunnelSessionList
+  property_count: 3
+  slug: ngrok-tunnel-session-list
+- name: TunnelSession
+  property_count: 10
+  slug: ngrok-tunnel-session
+- name: TunnelSessionsUpdate
+  property_count: 1
+  slug: ngrok-tunnel-sessions-update
+- name: VaultCreate
+  property_count: 3
+  slug: ngrok-vault-create
+- name: VaultList
+  property_count: 3
+  slug: ngrok-vault-list
+- name: Vault
+  property_count: 9
+  slug: ngrok-vault
+- name: VaultUpdate
+  property_count: 4
+  slug: ngrok-vault-update
+- name: WeightedBackendCreate
+  property_count: 3
+  slug: ngrok-weighted-backend-create
+- name: WeightedBackendList
+  property_count: 3
+  slug: ngrok-weighted-backend-list
+- name: WeightedBackend
+  property_count: 6
+  slug: ngrok-weighted-backend
+- name: WeightedBackendUpdate
+  property_count: 4
+  slug: ngrok-weighted-backend-update
 - name: ngrok Reserved Address
   property_count: 7
   slug: reserved-addr
@@ -1320,21 +1772,21 @@ modified: '2026-05-30'
 name: ngrok
 nav: Providers
 network: true
-overview: 'ngrok publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 77 APIs, including Abuse Reports API, Agent Ingresses API, API Keys API, and 74 more. Tagged areas include AI Gateway, API Gateway, Compute, Developer Tools, and Gateways.
+overview: 'ngrok publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 77 APIs, including Abuse Reports API, Agent Ingresses API, API Keys API, and 74 more. Tagged areas include AI Gateway, API Gateway, Compute, Developer Tools, and Gateways.
 
 
   The ngrok catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ngrok''s developer surface includes changelog, CLI, authentication, documentation, API reference, getting-started guide, engineering blog, and 53 more developer resources.'
+  ngrok''s developer surface includes changelog, CLI, authentication, documentation, API reference, getting-started guide, engineering blog, and 54 more developer resources.'
 plans:
 - name: ngrok Plans Pricing
-  plan_count: 4
+  plan_count: 2
   slug: ngrok-plans-pricing
 - name: ngrok Price Estimates
   plan_count: 0
   slug: ngrok-price-estimates
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: ngrok Rate Limits
@@ -1352,32 +1804,32 @@ rules:
     warn: 4
   slug: ngrok-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: ngrok API Rules
-  rule_count: 64
+  rule_count: 57
   severity_counts:
-    error: 51
+    error: 48
     hint: 0
-    info: 2
-    warn: 11
+    info: 1
+    warn: 8
   slug: ngrok-rules
 score:
-  band: strong
-  composite: 64.4
+  band: exemplar
+  composite: 66.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: base
-      contribution: -5.23
+      contribution: -3.01
       facet: open_source
-      score: 15.0
+      score: 37.5
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -1385,35 +1837,35 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.26
+    base: 67.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.36
+    uncapped: 66.95
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 77.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    artifact_dirs: 42
+    catalog_earned: 76.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.9
+  delta: 2.5
   facets:
-    access_clarity: 83.0
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 71.4
+    contract_quality: 77.5
     developer_ergonomics: 84.3
-    discoverability: 86.7
+    discoverability: 91.7
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 15.0
-  previous_composite: 52.5
+    score: 37.5
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 98.7
       total: 77
     mcp: first-party
     skills: derived
@@ -1422,10 +1874,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

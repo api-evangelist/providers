@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 3
@@ -396,7 +400,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/firma-dev/capabilities/firma-dev-capability-edges.yml
-  title: ''
+  title: Firma.dev Business Capability Map
   type: CapabilityMap
   url: capabilities/firma-dev-capability-edges.yml
 - group: build
@@ -455,12 +459,12 @@ common:
   url: conformance/firma-dev-conformance.yml
 - group: agent
   href: https://artifacts.apis.io/firma-dev/llms/firma-dev-llms.txt
-  title: ''
+  title: Firma.dev llms.txt (https://www.firma.dev/llms.txt)
   type: LLMsTxt
   url: llms/firma-dev-llms.txt
 - group: agent
   href: https://artifacts.apis.io/firma-dev/llms/firma-dev-docs-llms.txt
-  title: ''
+  title: Firma.dev docs llms.txt (https://docs.firma.dev/llms.txt)
   type: LLMsTxt
   url: llms/firma-dev-docs-llms.txt
 - group: design
@@ -469,11 +473,11 @@ common:
   type: Webhooks
   url: asyncapi/firma-dev-webhooks.yml
 - group: design
-  title: ''
+  title: Firma.dev webhooks guide
   type: Webhooks
   url: https://docs.firma.dev/guides/webhooks
 - group: design
-  title: ''
+  title: Firma.dev API reference - Webhooks
   type: Webhooks
   url: https://docs.firma.dev/api-reference/v01.00.02/webhooks/create-webhook
 - group: other
@@ -588,11 +592,11 @@ common:
   type: Eligibility
   url: eligibility/firma-dev-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.firma.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.firma.dev/.well-known/skills/index.json
 created: '2026-09-25'
@@ -809,7 +813,7 @@ plans:
 - name: Firma.dev Price Estimates
   plan_count: 0
   slug: firma-dev-price-estimates
-random_paper: 23
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -825,14 +829,14 @@ rules:
   slug: firma-dev-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -842,7 +846,7 @@ score:
       weight: 0.1
     base: 55.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.12
+    uncapped: 60.21
   coverage:
     artifact_dirs: 36
     catalog_earned: 55.8
@@ -850,7 +854,7 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.1
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
@@ -858,7 +862,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 51.7
     operational_transparency: 31.0
-  previous_composite: 64.4
+  previous_composite: 60.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -874,9 +878,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

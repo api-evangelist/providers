@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'BrightSite API as documented publicly: 10 operations. Contract generated from the documentation by API Evangelist (2026-11-19); not the provider''s own document.'
@@ -203,7 +207,7 @@ plans:
 - name: BrightSite Plans Pricing
   plan_count: 3
   slug: onbrightsite-com-plans-pricing
-random_paper: 10
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -219,20 +223,20 @@ rules:
   slug: onbrightsite-com-rules
 score:
   band: thin
-  composite: 37.7
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.13
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 22.6
       weight: 0.15
     base: 36.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.66
+    uncapped: 37.64
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
@@ -252,7 +256,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.8
+  previous_composite: 37.7
   provenance:
     conformance: derived
     contracts:
@@ -266,9 +270,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

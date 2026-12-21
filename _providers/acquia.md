@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 63.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 146
   human_in_the_loop: 12
@@ -540,7 +544,7 @@ apis:
     question: Can I see just the type and ID an entry points to, without the target's attributes?
   phrasing_ops: 8
   slug: acquia-content-api
-artifact_total: 126
+artifact_total: 130
 asyncapis:
 - description: ''
   name: Acquia Source Cms Webhooks
@@ -675,7 +679,7 @@ common:
   url: finops/acquia-finops.yml
 - group: other
   href: https://artifacts.apis.io/acquia/capabilities/acquia-capability-edges.yml
-  title: ''
+  title: Acquia Business Capability Map
   type: CapabilityMap
   url: capabilities/acquia-capability-edges.yml
 - group: other
@@ -722,31 +726,31 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/acquia
 - group: company
-  title: ''
+  title: Work with a Partner | Acquia
   type: Partners
   url: https://www.acquia.com/partners
 - group: company
-  title: ''
+  title: The Acquia Blog | Acquia
   type: Blog
   url: https://www.acquia.com/blog
 - group: learn
-  title: ''
+  title: Register for Upcoming and Recorded Webinars | Acquia
   type: Webinars
   url: https://www.acquia.com/events/online
 - group: auth
-  title: ''
+  title: Acquia Training & Certification | Acquia
   type: Certifications
   url: https://www.acquia.com/support/acquia-training-certification
 - group: start
-  title: ''
+  title: Acquia Developer Portal Homepage
   type: Portal
   url: https://dev.acquia.com/
 - group: operate
-  title: ''
+  title: Support Users Guide | Service Offerings | Acquia Product Documentation
   type: Support
   url: https://docs.acquia.com/service-offerings/support/support-users-guide#contacting-acquia-support
 - group: operate
-  title: ''
+  title: Acquia, Inc. Status
   type: StatusPage
   url: https://status.acquia.com/
 - group: build
@@ -769,6 +773,10 @@ common:
   title: ''
   type: Signup
   url: https://accounts.acquia.com/sign-up
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.acquia.com/integrations
 - group: build
   href: https://artifacts.apis.io/acquia/packages/acquia-packages.yml
   title: ''
@@ -913,11 +921,11 @@ common:
   type: DataProcessing
   url: privacy/acquia-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/acquia/acquia-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/acquia/acquia-skills-private
 created: '2025-02-17'
@@ -984,6 +992,15 @@ finops:
   slug: acquia-finops
   template: true
 image: /assets/icons/acquia.png
+integrations:
+- description: Native Drupal module integrations for Acquia Cloud, Content Hub, and Site Studio.
+  name: Drupal CMS
+- description: GitHub Actions workflows for Acquia Cloud deployment automation using Acquia CLI.
+  name: GitHub Actions
+- description: Headless Drupal with Next.js using Acquia CMS headless starter kit.
+  name: Next.js
+- description: Digital Asset Management integration via Widen Collective for media management in Drupal.
+  name: Acquia DAM
 json_schemas:
 - name: Agreement
   property_count: 10
@@ -1084,12 +1101,12 @@ overview: 'Acquia publishes 20 API contracts, indexed on the [APIs.io](https://a
   The Acquia catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Acquia''s developer surface includes authentication, engineering blog, developer portal, support, signup flow, CLI, changelog, and 49 more developer resources.'
+  Acquia''s developer surface includes authentication, engineering blog, developer portal, support, signup flow, CLI, changelog, and 50 more developer resources.'
 plans:
 - name: Acquia Plans Pricing
   plan_count: 8
   slug: acquia-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Acquia Rate Limits
@@ -1125,14 +1142,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 70.9
+  composite: 71.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1142,7 +1159,7 @@ score:
       weight: 0.1
     base: 64.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.86
+    uncapped: 70.98
   coverage:
     artifact_dirs: 42
     catalog_earned: 62.5
@@ -1150,7 +1167,7 @@ score:
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
@@ -1163,7 +1180,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.4
+  previous_composite: 70.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1179,9 +1196,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1195,7 +1212,7 @@ security:
 - kind: domain-security
   name: Acquia Domain Security
   slug: acquia-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Acquia Vulnerability Disclosure
   slug: acquia-vulnerability-disclosure

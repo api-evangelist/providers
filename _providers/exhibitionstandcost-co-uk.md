@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/exhibitionstandcost-co-uk/capabilities/exhibitionstandcost-co-uk-capability-edges.yml
-  title: ''
+  title: Exhibition Stand Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/exhibitionstandcost-co-uk-capability-edges.yml
 - group: agent
@@ -154,7 +154,7 @@ overview: 'Exhibition Stand Cost publishes 1 API contract, indexed on the [APIs.
 
 
   Exhibition Stand Cost''s developer surface includes authentication, documentation, support, and 19 more developer resources.'
-random_paper: 2
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 89

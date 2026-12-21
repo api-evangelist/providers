@@ -27,26 +27,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.2
-  scored_at: '2026-12-12'
+  score: 52.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 1
@@ -365,7 +369,7 @@ apis:
   description: Operations about Trials
   name: Huntress Trials API
   slug: huntress-trials-api
-artifact_total: 90
+artifact_total: 95
 asyncapis:
 - description: ''
   name: Huntress Webhooks
@@ -472,7 +476,7 @@ common:
   url: https://www.huntress.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/huntress/capabilities/huntress-capability-edges.yml
-  title: ''
+  title: Huntress Business Capability Map
   type: CapabilityMap
   url: capabilities/huntress-capability-edges.yml
 - group: start
@@ -670,6 +674,9 @@ json_schemas:
 - name: Agent
   property_count: 33
   slug: huntress-agent
+- name: Connection
+  property_count: 6
+  slug: huntress-connection
 - name: EscalationResolutionParameters
   property_count: 2
   slug: huntress-escalation-resolution-parameters
@@ -727,6 +734,9 @@ json_schemas:
 - name: Pagination
   property_count: 2
   slug: huntress-pagination
+- name: PdfReport
+  property_count: 7
+  slug: huntress-pdf-report
 - name: PlatformAction
   property_count: 11
   slug: huntress-platform-action
@@ -736,12 +746,18 @@ json_schemas:
 - name: postV1SiemQuery
   property_count: 4
   slug: huntress-post-v1-siem-query
+- name: PostureAssessment
+  property_count: 8
+  slug: huntress-posture-assessment
 - name: RemediationBulkRejectionParameters
   property_count: 5
   slug: huntress-remediation-bulk-rejection-parameters
 - name: Remediation
   property_count: 8
   slug: huntress-remediation
+- name: SecurityControl
+  property_count: 14
+  slug: huntress-security-control
 - name: SiemQueryResult
   property_count: 2
   slug: huntress-siem-query-result
@@ -751,6 +767,9 @@ json_schemas:
 - name: SummaryReport
   property_count: 80
   slug: huntress-summary-report
+- name: Trial
+  property_count: 9
+  slug: huntress-trial
 - name: UnwantedAccessRuleCreationParameters
   property_count: 10
   slug: huntress-unwanted-access-rule-creation-parameters
@@ -791,19 +810,19 @@ plans:
 - name: Huntress Price Estimates
   plan_count: 0
   slug: huntress-price-estimates
-random_paper: 24
+random_paper: 12
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Huntress API Rules
-  rule_count: 55
+  rule_count: 57
   severity_counts:
-    error: 44
+    error: 43
     hint: 0
     info: 3
-    warn: 8
+    warn: 11
   slug: huntress-rules
 scopes:
 - name: Huntress Scopes
@@ -812,14 +831,14 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 68.4
+  composite: 68.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -827,25 +846,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.59
+    base: 64.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.39
+    uncapped: 68.18
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: -0.2
   facets:
     access_clarity: 93.6
     contract_governance: 22.0
-    contract_quality: 83.9
+    contract_quality: 84.6
     developer_ergonomics: 45.9
-    discoverability: 75.0
+    discoverability: 68.3
     operational_transparency: 42.9
-  previous_composite: 65.4
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -867,9 +886,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

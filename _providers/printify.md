@@ -30,25 +30,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-12-12'
+  score: 37.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -104,7 +108,11 @@ apis:
   description: V2 API endpoints for catalog and shipping information. Retrieve shipping methods and variant-specific shipping details using JSON API format.
   name: Printify V2 Catalog Blueprints API
   slug: printify-v2-catalog-blueprints-api
-artifact_total: 44
+artifact_total: 45
+asyncapis:
+- description: ''
+  name: Printify Webhooks
+  slug: printify-webhooks
 collections:
 - collection_type: open
   name: Printify Catalog API
@@ -128,6 +136,11 @@ collections:
   name: Printify API
   slug: open-printify
 common:
+- group: design
+  href: https://artifacts.apis.io/printify/asyncapi/printify-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/printify-webhooks.yml
 - group: company
   title: ''
   type: Blog
@@ -216,7 +229,7 @@ common:
   url: https://printify.com/pricing/
 - group: other
   href: https://artifacts.apis.io/printify/capabilities/printify-capability-edges.yml
-  title: ''
+  title: Printify Business Capability Map
   type: CapabilityMap
   url: capabilities/printify-capability-edges.yml
 - group: agent
@@ -255,6 +268,22 @@ common:
   title: ''
   type: Documentation
   url: https://developers.printify.com/developers.printify.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.printify.com/developers.printify.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.printify.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.printify.com/#getting-started
+- group: start
+  title: ''
+  type: SignUp
+  url: https://printify.com/app/register
 - group: commercial
   href: https://artifacts.apis.io/printify/plans/printify-plans-pricing.yml
   title: ''
@@ -337,10 +366,10 @@ network: true
 overview: 'Printify publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Catalog API, Orders API, Products API, and 6 more. Tagged areas include Print on Demand, E-Commerce, Marketplace, Fulfillment, and Merchandise.
 
 
-  The Printify catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Printify catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Printify''s developer surface includes engineering blog, pricing, authentication, documentation, and 26 more developer resources.'
+  Printify''s developer surface includes engineering blog, pricing, authentication, documentation, API reference, getting-started guide, signup flow, and 28 more developer resources.'
 plans:
 - name: Printify Plans Pricing
   plan_count: 3
@@ -348,67 +377,67 @@ plans:
 - name: Printify Price Estimates
   plan_count: 0
   slug: printify-price-estimates
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Printify Rate Limits
   slug: printify-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 93
   extends:
   - spectral:oas
   name: Printify API Rules
-  rule_count: 61
+  rule_count: 52
   severity_counts:
-    error: 48
+    error: 46
     hint: 0
-    info: 8
+    info: 1
     warn: 5
   slug: printify-rules
 score:
   band: developing
-  composite: 48.4
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 45.2
+    base: 52.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.38
+    uncapped: 53.13
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.0
+  delta: 4.7
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 67.0
-    developer_ergonomics: 14.5
+    contract_quality: 70.5
+    developer_ergonomics: 42.4
     discoverability: 83.9
-    operational_transparency: 42.9
-  previous_composite: 38.4
+    operational_transparency: 50.0
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 33.3
       total: 9
     mcp: derived
     skills: derived
@@ -417,13 +446,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/printify/printify-2026-09-02T152036.png
 security:
 - kind: authentication

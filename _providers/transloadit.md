@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Core REST API for creating and managing Assemblies (processing jobs), Templates, Template Credentials, Webhooks, Billing, and Queue monitoring. Uses bearer token authentication. Supports video encodin
@@ -128,11 +132,11 @@ common:
   type: Attestations
   url: compliance/transloadit-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/transloadit/skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://transloadit.com/.well-known/skills/index.json
 created: '2026-06-12'
@@ -171,25 +175,25 @@ plans:
 - name: Transloadit Plans Pricing
   plan_count: 6
   slug: transloadit-plans-pricing
-random_paper: 13
+random_paper: 29
 rate_limits:
 - limit_count: 4
   name: Transloadit Rate Limits
   slug: transloadit-rate-limits
 score:
   band: thin
-  composite: 27.3
+  composite: 27.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 30.4
       weight: 0.15
     base: 25.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.25
+    uncapped: 27.69
   coverage:
     artifact_dirs: 12
     catalog_earned: 51.0
@@ -197,7 +201,7 @@ score:
     catalog_gap: 64.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.4
   facets:
     access_clarity: 25.5
     contract_governance: 0.0
@@ -205,7 +209,7 @@ score:
     developer_ergonomics: 29.5
     discoverability: 75.0
     operational_transparency: 28.6
-  previous_composite: 26.1
+  previous_composite: 27.3
   provenance:
     mcp: first-party
   regulatory:
@@ -213,9 +217,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

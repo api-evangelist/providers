@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -206,7 +210,7 @@ common:
   url: https://github.com/smoobu
 - group: other
   href: https://artifacts.apis.io/smoobu/capabilities/smoobu-capability-edges.yml
-  title: ''
+  title: Smoobu Business Capability Map
   type: CapabilityMap
   url: capabilities/smoobu-capability-edges.yml
 - group: agent
@@ -255,14 +259,6 @@ common:
   title: ''
   type: Blog
   url: https://www.smoobu.com/blog/
-coverage:
-  checked: '2026-12-11'
-  detail: Documentation is provided as HTML pages without a downloadable OpenAPI or other machine‑readable contract.
-  evidence:
-  - status: 200
-    url: https://docs.smoobu.com/
-  reason: no-machine-readable-spec
-  state: unreadable
 created: '2026-07-03'
 description: Smoobu is an all-in-one vacation rental channel manager and property management system for short-term rental hosts and property managers. It synchronizes availability, rates, and reservations across Airbnb, Booking.com, Vrbo, and other channels, and provides a booking website, unified guest inbox, automated messaging, guest online check-in, invoicing, and dynamic pricing. The Smoobu REST API (base https://login.smoobu.com/api) lets Professional subscribers and integration partners read and write apartments, reservations, rates and availability, guests, and guest messages, and receive webhook notifications when bookings change. Authentication is via an API key header (with HMAC-signed requests recommended and OAuth 2 available for partners).
 finops:
@@ -308,7 +304,7 @@ plans:
 - name: Smoobu Pricing
   plan_count: 5
   slug: smoobu-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Smoobu Rate Limits
@@ -328,14 +324,14 @@ rules:
   slug: smoobu-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 47.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -343,9 +339,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.61
+    base: 46.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.43
+    uncapped: 47.06
   coverage:
     artifact_dirs: 31
     catalog_earned: 61.2
@@ -353,15 +349,15 @@ score:
     catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.3
+  delta: -0.3
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 68.3
     developer_ergonomics: 54.1
-    discoverability: 73.2
+    discoverability: 66.1
     operational_transparency: 9.5
-  previous_composite: 29.1
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -377,10 +373,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

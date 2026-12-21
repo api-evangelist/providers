@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: API reference for Ethyca's data privacy platform
@@ -58,7 +62,7 @@ artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/ethyca/capabilities/ethyca-capability-edges.yml
-  title: ''
+  title: Ethyca Business Capability Map
   type: CapabilityMap
   url: capabilities/ethyca-capability-edges.yml
 - group: agent
@@ -226,7 +230,7 @@ overview: 'Ethyca is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Ethyca''s developer surface includes changelog, API reference, getting-started guide, documentation, and 19 more developer resources.'
-random_paper: 22
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -242,26 +246,26 @@ rules:
   slug: ethyca-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 33.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.16
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 22.8
       weight: 0.15
     base: 32.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.32
+    uncapped: 33.47
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
@@ -275,7 +279,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.5
+  previous_composite: 33.3
   provenance:
     conformance: derived
     contracts:
@@ -290,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

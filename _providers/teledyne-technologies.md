@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -122,35 +126,35 @@ common:
   type: DomainSecurity
   url: security/teledyne-technologies-domain-security.yml
 - group: company
-  title: ''
+  title: Teledyne Technologies
   type: Website
   url: https://www.teledyne.com/en-us
 - group: start
-  title: ''
+  title: Teledyne FLIR Developer Program
   type: DeveloperPortal
   url: https://www.flir.com/developer/mobile-sdk/
 - group: build
-  title: ''
+  title: Teledyne FLIR GitHub
   type: GitHub
   url: https://github.com/FLIR
 - group: build
-  title: ''
+  title: Teledyne Machine Vision GitHub
   type: GitHub
   url: https://github.com/Teledyne-MV
 - group: company
-  title: ''
+  title: Teledyne LeCroy
   type: Website
   url: https://www.teledynelecroy.com/
 - group: company
-  title: ''
+  title: Teledyne Imaging
   type: Website
   url: https://www.teledyneimaging.com/
 - group: company
-  title: ''
+  title: Teledyne API
   type: Website
   url: https://www.teledyne-api.com/en-us
 - group: company
-  title: ''
+  title: Teledyne Technologies on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/teledyne-technologies
 created: '2026-03-24'
@@ -222,7 +226,7 @@ press:
 - date: ''
   title: Teledyne to Hold Investor Meetings
   url: https://www.teledyne.com/en-us/news/Pages/teledyne-to-hold-investor-meetings-20250902.aspx
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Teledyne Technologies Rate Limits
@@ -253,18 +257,18 @@ rules:
   slug: teledyne-technologies-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 29.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     base: 30.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.76
+    uncapped: 29.06
   coverage:
     artifact_dirs: 20
     catalog_earned: 62.5
@@ -272,7 +276,7 @@ score:
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 4.3
     contract_governance: 13.6
@@ -287,7 +291,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.9
+  previous_composite: 28.8
   provenance:
     agentic_access: derived
     contracts:
@@ -300,9 +304,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-12-12'
+  score: 33.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 0
@@ -533,7 +537,7 @@ apis:
     question: What profile information is available for the user making the request?
   phrasing_ops: 12
   slug: when-i-work-users-api
-artifact_total: 75
+artifact_total: 79
 collections:
 - collection_type: open
   name: When I Work API Documentation Accounts API
@@ -602,9 +606,106 @@ collections:
   name: When I Work API Documentation Accounts Users API
   slug: open-when-i-work-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/when-i-work/rules/when-i-work-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/when-i-work-rules.yml
+- group: design
+  href: https://artifacts.apis.io/when-i-work/rules/when-i-work-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/when-i-work-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/when-i-work/json-ld/when-i-work-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/when-i-work-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/when-i-work/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/when-i-work/data-model/when-i-work-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/when-i-work-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.wheniwork.com/
+- group: design
+  href: https://artifacts.apis.io/when-i-work/errors/when-i-work-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/when-i-work-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/when-i-work/conformance/when-i-work-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/when-i-work-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/when-i-work/overlays/when-i-work-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/when-i-work-accounts-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/when-i-work/hosts/when-i-work-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/when-i-work-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/when-i-work/integrations/when-i-work-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/when-i-work-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/when-i-work/vendors/when-i-work-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/when-i-work-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/when-i-work/packages/when-i-work-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/when-i-work-packages.yml
+- group: build
+  href: https://artifacts.apis.io/when-i-work/packages/when-i-work-packages.yml
+  title: ''
+  type: Packages
+  url: packages/when-i-work-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://wheniwork.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.wheniwork.com
+- group: start
+  title: ''
+  type: SignUp
+  url: https://wheniwork.com/signup
+- group: auth
+  title: ''
+  type: Security
+  url: https://wheniwork.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://wheniwork.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://wheniwork.com/newsroom
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.wheniwork.com/article-categories/getting-started/
 - group: other
   href: https://artifacts.apis.io/when-i-work/capabilities/when-i-work-capability-edges.yml
-  title: ''
+  title: When I Work Business Capability Map
   type: CapabilityMap
   url: capabilities/when-i-work-capability-edges.yml
 - group: agent
@@ -679,7 +780,7 @@ common:
   title: ''
   type: Attestations
   url: compliance/when-i-work-compliance.yml
-created: 2026-06-12
+created: '2026-06-12'
 description: When I Work is an employee scheduling and workforce management platform serving over 200,000 workplaces in industries such as restaurants, retail, healthcare, and hospitality. The platform provides a REST API that enables developers and integration partners to manage shifts, schedules, users, time clock records, attendance, and team communication programmatically. API access is restricted to the Premium plan tier, which also includes webhook support and SAML/SSO capabilities. Authentication follows a token-based model where a private developer key and user credentials are exchanged for a bearer token used in subsequent requests. When I Work also publishes webhooks for real-time event notifications, making it suitable for building payroll, HR, and operations integrations.
 examples:
 - key_count: 1
@@ -771,15 +872,15 @@ network: true
 overview: 'When I Work publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Accounts API, Annotations API, Availabilities API, and 19 more. Tagged areas include Employee Scheduling, Workforce Management, Time Tracking, Time Clock, and Shift Management.
 
 
-  The When I Work catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The When I Work catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  When I Work''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
+  When I Work''s developer surface includes support, signup flow, getting-started guide, authentication, documentation, engineering blog, pricing, and 31 more developer resources.'
 plans:
 - name: When I Work Plans Pricing
   plan_count: 3
   slug: when-i-work-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: When I Work Rate Limits
@@ -796,16 +897,28 @@ rules:
     info: 1
     warn: 4
   slug: when-i-work-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: When I Work API Rules
+  rule_count: 59
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 3
+    warn: 15
+  slug: when-i-work-rules
 score:
-  band: thin
-  composite: 39.1
+  band: strong
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.47
+      contribution: 1.85
       facet: regulatory
       mean: 18.8
-      score: 15.7
+      score: 31.1
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -813,41 +926,44 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 38.05
+    base: 53.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.1
+    uncapped: 56.76
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 66.8
+    artifact_dirs: 36
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 48.3
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 17.7
   facets:
-    access_clarity: 25.5
-    contract_governance: 23.5
-    contract_quality: 70.5
-    developer_ergonomics: 14.0
-    discoverability: 66.1
-    operational_transparency: 23.8
-  previous_composite: 39.2
+    access_clarity: 59.6
+    contract_governance: 31.8
+    contract_quality: 71.4
+    developer_ergonomics: 43.5
+    discoverability: 67.9
+    operational_transparency: 33.3
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 22
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -865,6 +981,14 @@ security:
   name: When I Work Trust Center
   slug: when-i-work-trust-center
   summary_line: SOC 2
+skill_count: 3
+skills:
+- name: when-i-work-create-account
+  slug: when-i-work-create-account
+- name: when-i-work-schedule-location-create
+  slug: when-i-work-schedule-location-create
+- name: when-i-work-shift-requests
+  slug: when-i-work-shift-requests
 slug: when-i-work
 tags:
 - Employee Scheduling

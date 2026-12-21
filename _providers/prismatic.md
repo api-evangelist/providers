@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.0
-  scored_at: '2026-12-12'
+  score: 51.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -115,6 +119,11 @@ collections:
   name: Prismatic Authentication GraphQL API
   slug: open-prismatic-graphql-api
 common:
+- group: build
+  href: https://artifacts.apis.io/prismatic/packages/prismatic-packages.yml
+  title: ''
+  type: Packages
+  url: packages/prismatic-packages.yml
 - group: design
   href: https://artifacts.apis.io/prismatic/rules/prismatic-rules.yml
   title: ''
@@ -243,37 +252,37 @@ common:
   url: https://www.postman.com/kinlaneapi/prismatic/overview
 - group: design
   href: https://artifacts.apis.io/prismatic/arazzo/prismatic-browser-session-list-components-workflow.yml
-  title: ''
+  title: Prismatic Browser Session List Components
   type: Arazzo
   url: arazzo/prismatic-browser-session-list-components-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prismatic/arazzo/prismatic-create-customer-workflow.yml
-  title: ''
+  title: Prismatic Create Customer with Refreshed Token
   type: Arazzo
   url: arazzo/prismatic-create-customer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prismatic/arazzo/prismatic-list-integrations-and-instances-workflow.yml
-  title: ''
+  title: Prismatic List Integrations and Deployed Instances
   type: Arazzo
   url: arazzo/prismatic-list-integrations-and-instances-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prismatic/arazzo/prismatic-onboard-and-verify-customer-workflow.yml
-  title: ''
+  title: Prismatic Onboard and Verify Customer
   type: Arazzo
   url: arazzo/prismatic-onboard-and-verify-customer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prismatic/arazzo/prismatic-refresh-and-list-customers-workflow.yml
-  title: ''
+  title: Prismatic Refresh Token and List Customers
   type: Arazzo
   url: arazzo/prismatic-refresh-and-list-customers-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prismatic/arazzo/prismatic-rotate-refresh-token-workflow.yml
-  title: ''
+  title: Prismatic Rotate Refresh Token
   type: Arazzo
   url: arazzo/prismatic-rotate-refresh-token-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prismatic/arazzo/prismatic-tenant-inventory-snapshot-workflow.yml
-  title: ''
+  title: Prismatic Tenant Inventory Snapshot
   type: Arazzo
   url: arazzo/prismatic-tenant-inventory-snapshot-workflow.yml
 - group: company
@@ -285,83 +294,83 @@ common:
   type: Documentation
   url: https://prismatic.io/docs/
 - group: start
-  title: ''
+  title: Build Your First Integration | Prismatic Docs
   type: GettingStarted
   url: https://prismatic.io/docs/integrations/low-code-integration-designer/get-started/first-integration/
 - group: build
-  title: ''
+  title: Prism CLI Overview | Prismatic Docs
   type: CLI
   url: https://prismatic.io/docs/cli/
 - group: build
-  title: ''
+  title: '@prismatic-io/prism on npm'
   type: CLI
   url: https://www.npmjs.com/package/@prismatic-io/prism
 - group: build
-  title: ''
+  title: '@prismatic-io/spectral on npm'
   type: SDKs
   url: https://www.npmjs.com/package/@prismatic-io/spectral
 - group: build
-  title: ''
+  title: '@prismatic-io/embedded on npm'
   type: SDKs
   url: https://www.npmjs.com/package/@prismatic-io/embedded
 - group: build
-  title: ''
+  title: Custom Connectors Overview | Prismatic Docs
   type: SDKs
   url: https://prismatic.io/docs/custom-connectors/
 - group: build
-  title: ''
+  title: Spectral TypeScript SDK
   type: SDKs
   url: https://github.com/prismatic-io/spectral
 - group: build
-  title: ''
+  title: Embedded SDK
   type: SDKs
   url: https://github.com/prismatic-io/embedded
 - group: other
-  title: ''
+  title: Prismatic VSCode/Cursor Extension
   type: IDE
   url: https://github.com/prismatic-io/vscode
 - group: other
-  title: ''
+  title: Terraform Provider For Prismatic
   type: Terraform
   url: https://github.com/prismatic-io/terraform-provider-prismatic
 - group: docs
-  title: ''
+  title: Prism MCP Server
   type: Documentation
   url: https://github.com/prismatic-io/prism-mcp
 - group: agent
-  title: ''
+  title: Prismatic Skills For Claude Code
   type: AgentSkills
   url: https://github.com/prismatic-io/prismatic-skills
 - group: other
-  title: ''
+  title: Prismatics API In A CI/CD System | Prismatic Docs
   type: CI/CD
   url: https://prismatic.io/docs/api/ci-cd-system/
 - group: build
-  title: ''
+  title: GitHub Actions | Prismatic Docs
   type: GitHubActions
   url: https://prismatic.io/docs/api/github-actions/
 - group: operate
-  title: ''
+  title: Prismatic Changelog | Prismatic Docs
   type: ChangeLog
   url: https://prismatic.io/docs/changelog/
 - group: operate
-  title: ''
+  title: Prismatic Status
   type: StatusPage
   url: https://www.prismatic-status.io/
 - group: other
-  title: ''
+  title: Status RSS Feed
   type: RSS
   url: https://www.prismatic-status.io/history.rss
 - group: other
-  title: ''
+  title: Status Atom Feed
   type: Atom
   url: https://www.prismatic-status.io/history.atom
 - group: company
-  title: ''
+  title: Prismatic Blog
   type: Blog
   url: https://prismatic.io/blog/
 - group: commercial
-  title: ''
+  title: Prismatic Pricing
   type: Pricing
   url: https://prismatic.io/pricing/
 - group: commercial
@@ -380,19 +389,19 @@ common:
   type: FinOps
   url: finops/prismatic-finops.yml
 - group: commercial
-  title: ''
+  title: Privacy Policy | Prismatic
   type: PrivacyPolicy
   url: https://prismatic.io/legal/privacy/
 - group: commercial
-  title: ''
+  title: Terms Of Use | Prismatic
   type: TermsOfService
   url: https://prismatic.io/legal/terms/
 - group: auth
-  title: ''
+  title: Security Policy | Prismatic
   type: Security
   url: https://prismatic.io/legal/security/
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/prismatic-io
 - group: company
@@ -400,19 +409,19 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/prismatic-io
 - group: other
-  title: ''
+  title: Benefits
   type: Benefits
   url: ''
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/prismatic-io/prismatic-skills
 - group: docs
-  title: ''
+  title: MCP Server
   type: Documentation
   url: https://github.com/prismatic-io/prism-mcp
 - group: other
-  title: ''
+  title: AI Agent Surfaces
   type: AIAgent
   url: ''
 - group: agent
@@ -435,7 +444,7 @@ common:
   type: DataLicense
   url: data-license/prismatic-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/prismatic-io/agent-skills
 coverage:
@@ -949,12 +958,12 @@ overview: 'Prismatic is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Prismatic catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Prismatic''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, engineering blog, pricing, and 63 more developer resources.'
+  Prismatic''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, engineering blog, pricing, and 64 more developer resources.'
 plans:
 - name: Prismatic Plans Pricing
   plan_count: 3
   slug: prismatic-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Prismatic Rate Limits
@@ -997,14 +1006,14 @@ rules:
   slug: prismatic-rules
 score:
   band: exemplar
-  composite: 68.0
+  composite: 68.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1014,15 +1023,15 @@ score:
       weight: 0.1
     base: 66.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.98
+    uncapped: 68.38
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 48
     catalog_earned: 73.0
     catalog_earned_first_party: 12.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.7
+  delta: 0.4
   facets:
     access_clarity: 61.7
     contract_governance: 45.5
@@ -1035,7 +1044,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.3
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1051,9 +1060,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

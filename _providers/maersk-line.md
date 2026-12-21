@@ -18,33 +18,40 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-21'
+  score: 23.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -175,7 +182,7 @@ apis:
   phrasing_ops: 2
   slug: maersk-line-vgm-api
 - baseURL: https://api.maersk.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Electronic bill of lading lifecycle.
   name: Maersk Bill of Lading API
   phrasing_intents:
@@ -187,7 +194,7 @@ apis:
     question: How does a shipper approve a draft bill of lading?
   phrasing_ops: 2
   slug: maersk-line-bill-of-lading-api
-artifact_total: 80
+artifact_total: 85
 collections:
 - collection_type: open
   name: Maersk Air Booking API
@@ -244,6 +251,89 @@ collections:
   name: Maersk Verified Gross Mass API
   slug: open-maersk-vgm-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/maersk-line/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/maersk-line/rules/maersk-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/maersk-rules.yml
+- group: design
+  href: https://artifacts.apis.io/maersk-line/rules/maersk-line-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/maersk-line-rules.yml
+- group: design
+  href: https://artifacts.apis.io/maersk-line/rules/maersk-line-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/maersk-line-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/maersk-line/data-model/maersk-line-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/maersk-line-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/maersk-line/security/maersk-line-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/maersk-line-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/maersk-line/errors/maersk-line-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/maersk-line-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/maersk-line/conformance/maersk-line-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/maersk-line-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/maersk-line/overlays/maersk-line-airbookings-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/maersk-line-airbookings-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/maersk-line/llms/maersk-line-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/maersk-line-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/maersk-line/well-known/maersk-line-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/maersk-line-security.txt
+- group: agent
+  href: https://artifacts.apis.io/maersk-line/well-known/maersk-line-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/maersk-line-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/maersk-line/hosts/maersk-line-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/maersk-line-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/maersk-line/integrations/maersk-line-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/maersk-line-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/maersk-line/vendors/maersk-line-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/maersk-line-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.maersk.com/portaluser/register/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.maersk.com/news
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -254,7 +344,7 @@ common:
   url: https://www.maersk.com/
 - group: other
   href: https://artifacts.apis.io/maersk-line/capabilities/maersk-line-capability-edges.yml
-  title: ''
+  title: Maersk Business Capability Map
   type: CapabilityMap
   url: capabilities/maersk-line-capability-edges.yml
 - group: agent
@@ -283,99 +373,99 @@ common:
   type: OAuthScopes
   url: scopes/maersk-line-scopes.yml
 - group: start
-  title: ''
+  title: Maersk Developer Portal
   type: Portal
   url: https://developer.maersk.com
 - group: docs
-  title: ''
+  title: API Catalogue
   type: Documentation
   url: https://developer.maersk.com/api-catalogue
 - group: operate
-  title: ''
+  title: Developer Support
   type: Support
   url: https://developer.maersk.com/support/:tabName
 - group: start
-  title: ''
+  title: Getting Started API
   type: GettingStarted
   url: https://developer.maersk.com/support/getting-started-api
 - group: auth
-  title: ''
+  title: Authorisation
   type: Authentication
   url: https://developer.maersk.com/support/authorisation
 - group: operate
-  title: ''
+  title: Developer FAQs
   type: FAQ
   url: https://developer.maersk.com/support/faqs
 - group: docs
-  title: ''
+  title: API Solutions
   type: Documentation
   url: https://www.maersk.com/digital-services/data-integrations/api
 - group: docs
-  title: ''
+  title: Data Integrations (EDI & API)
   type: Documentation
   url: https://www.maersk.com/digital-services/data-integrations
 - group: docs
-  title: ''
+  title: Data Integrations Solutions
   type: Documentation
   url: https://www.maersk.com/digital-services/data-integrations/solutions
 - group: start
-  title: ''
+  title: Maersk
   type: Portal
   url: https://www.maersk.com
 - group: company
-  title: ''
+  title: About Maersk
   type: About
   url: https://www.maersk.com/about
 - group: company
-  title: ''
+  title: News
   type: Blog
   url: https://www.maersk.com/news
 - group: company
-  title: ''
+  title: Insights
   type: Blog
   url: https://www.maersk.com/insights
 - group: docs
-  title: ''
+  title: Local Information
   type: Documentation
   url: https://www.maersk.com/local-information
 - group: commercial
-  title: ''
+  title: Terms and Conditions
   type: TermsOfService
   url: https://www.maersk.com/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.maersk.com/privacy-policy
 - group: docs
-  title: ''
+  title: Careers
   type: Documentation
   url: https://www.maersk.com/career
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/maersk-group
 - group: other
-  title: ''
+  title: X (Twitter)
   type: X
   url: https://twitter.com/Maersk
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/user/MAERSK
 - group: build
-  title: ''
+  title: Maersk-Global on GitHub
   type: GitHubOrganization
   url: https://github.com/Maersk-Global
 - group: build
-  title: ''
+  title: MaerskTech on GitHub
   type: GitHubOrganization
   url: https://github.com/MaerskTech
 - group: other
-  title: ''
+  title: Digital Container Shipping Association
   type: Standards
   url: https://dcsa.org
 - group: docs
-  title: ''
+  title: DCSA OpenAPI Specifications
   type: Specification
   url: https://github.com/dcsaorg/DCSA-OpenAPI
 - group: design
@@ -409,7 +499,7 @@ common:
   type: FinOps
   url: finops/maersk-line-finops.yml
 - group: auth
-  title: ''
+  title: OAuth 2.0 Authorisation
   type: Authentication
   url: https://developer.maersk.com/support/authorisation
 - group: other
@@ -485,6 +575,9 @@ json_schemas:
 - name: Maersk Ocean Booking
   property_count: 10
   slug: maersk-booking
+- name: TransportDocument
+  property_count: 10
+  slug: maersk-line-transport-document
 - name: Maersk Product Offer
   property_count: 11
   slug: maersk-product-offer
@@ -501,18 +594,18 @@ modified: '2026-05-25'
 name: Maersk
 nav: Providers
 network: true
-overview: 'Maersk publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including AirBookings API, Bookings API, Containers API, and 8 more. Tagged areas include Shipping, Logistics, Container Shipping, Ocean Freight, and Air Freight.
+overview: 'Maersk publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including AirBookings API, Bookings API, Containers API, and 8 more. Tagged areas include Shipping, Logistics, Container Shipping, Ocean Freight, and Air Freight.
 
 
-  The Maersk catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Maersk catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Maersk''s developer surface includes authentication, developer portal, documentation, support, getting-started guide, FAQ, engineering blog, and 33 more developer resources.'
+  Maersk''s developer surface includes signup flow, authentication, developer portal, documentation, support, getting-started guide, FAQ, and 50 more developer resources.'
 plans:
 - name: Maersk Plans Pricing
   plan_count: 5
   slug: maersk-line-plans-pricing
-random_paper: 20
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: Maersk Rate Limits
@@ -529,6 +622,18 @@ rules:
     info: 2
     warn: 4
   slug: maersk-line-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Maersk API Rules
+  rule_count: 67
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 6
+  slug: maersk-line-rules
 - authorship: unmarked
   effective_rule_count: 47
   extends:
@@ -548,14 +653,14 @@ scopes:
   summary_line: 4 scopes · clientCredentials
 score:
   band: developing
-  composite: 44.9
+  composite: 51.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -563,45 +668,48 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.87
+    base: 47.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.93
+    uncapped: 51.14
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 37
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.2
   facets:
-    access_clarity: 27.7
-    contract_governance: 27.3
-    contract_quality: 65.5
-    developer_ergonomics: 39.3
-    discoverability: 69.6
+    access_clarity: 38.3
+    contract_governance: 31.8
+    contract_quality: 73.4
+    developer_ergonomics: 40.1
+    discoverability: 82.1
     operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - denmark
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 44.2
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 70.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -620,6 +728,14 @@ security:
   name: Maersk Vulnerability Disclosure
   slug: maersk-line-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: maersk-line-air-bookings-create-and-retrieve
+  slug: maersk-line-air-bookings-create-and-retrieve
+- name: maersk-line-create-booking
+  slug: maersk-line-create-booking
+- name: maersk-line-vgm-submit-and-retrieve
+  slug: maersk-line-vgm-submit-and-retrieve
 slug: maersk-line
 solutions:
 - description: Container shipping across Maersk's global vessel network.

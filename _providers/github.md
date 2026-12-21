@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.3
-  scored_at: '2026-12-12'
+  score: 62.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 830
   human_in_the_loop: 28
@@ -58,7 +62,7 @@ agentic_access:
   operation_count: 1655
   slug: github-agentic-access
   summary_line: 1655 operations · 830 acting · 28 human-in-the-loop
-api_count: 8
+api_count: 1
 apis:
 - baseURL: https://api.github.com/
   baseurl_source: declared
@@ -300,11 +304,6 @@ apis:
 - description: 'The GitHub Deployments API lets you create and manage deployments and deployment statuses for repositories. Deployments are requests to deploy a specific ref (branch, SHA, tag) to an environment, and '
   name: GitHub Deployments API
   slug: github-deployments-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: The GitHub Releases API lets you create, edit, and delete releases for a repository, as well as upload and manage release assets (binaries, installers, archives). Releases are based on Git tags and pr
-  name: GitHub Releases API
-  slug: github-releases-api
 - description: The GitHub Pages API lets you manage GitHub Pages sites for repositories, including creating, updating, and deleting sites, configuring custom domains and HTTPS enforcement, and triggering and monitor
   name: GitHub Pages API
   slug: github-pages-api
@@ -1285,313 +1284,11 @@ apis:
     question: How do I turn off Agent Merge on a pull request?
   phrasing_ops: 3
   slug: github-agent-merge-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Applications API from GitHub, for applications.
-  name: GitHub Applications API
-  slug: github-applications-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Attribute API from GitHub, for attribute.
-  name: GitHub Attribute API
-  slug: github-attribute-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Authorization API from GitHub, for authorization.
-  name: GitHub Authorization API
-  slug: github-authorization-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Card API from GitHub, for card.
-  name: GitHub Card API
-  slug: github-card-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Cards API from GitHub, for cards.
-  name: GitHub Cards API
-  slug: github-cards-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Collaborators API from GitHub, for collaborators.
-  name: GitHub Collaborators API
-  slug: github-collaborators-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Column API from GitHub, for column.
-  name: GitHub Column API
-  slug: github-column-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Columns API from GitHub, for columns.
-  name: GitHub Columns API
-  slug: github-columns-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Configuration API from GitHub, for configuration.
-  name: GitHub Configuration API
-  slug: github-configuration-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Disables API from GitHub, for disables.
-  name: GitHub Disables API
-  slug: github-disables-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: Enterprise Administration
-  name: GitHub Enterprise Admin API
-  phrasing_intents:
-  - id: enterprise-admin/list-global-webhooks
-    intent: List global webhooks on the instance
-    question: Which global webhooks are configured on our GitHub Enterprise Server instance?
-  - id: enterprise-admin/create-global-webhook
-    intent: Create a global webhook
-    question: How do I set up an instance-wide webhook that fires on user and organization events?
-  - id: enterprise-admin/get-global-webhook
-    intent: Get a global webhook's details
-    question: What events and delivery URL is a particular global webhook configured with?
-  - id: enterprise-admin/update-global-webhook
-    intent: Update a global webhook
-    question: How do I change which events an existing global webhook listens to?
-  - id: enterprise-admin/delete-global-webhook
-    intent: Delete a global webhook
-    question: How do I remove an instance-wide webhook we no longer use?
-  - id: enterprise-admin/ping-global-webhook
-    intent: Send a test ping to a global webhook
-    question: How can I test that a global webhook's endpoint is receiving deliveries?
-  - id: enterprise-admin/list-public-keys
-    intent: List SSH public keys across the instance
-    question: Which user SSH public keys exist on our enterprise instance?
-  - id: enterprise-admin/delete-public-key
-    intent: Delete a user's SSH public key
-    question: As a site admin, how do I revoke a compromised SSH public key for a user?
-  phrasing_ops: 94
-  slug: github-enterprise-admin-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Enterprise API from GitHub, for enterprise.
-  name: GitHub Enterprise API
-  slug: github-enterprise-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Fingerprint API from GitHub, for fingerprint.
-  name: GitHub Fingerprint API
-  slug: github-fingerprint-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Groups API from GitHub, for groups.
-  name: GitHub Groups API
-  slug: github-groups-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Identities API from GitHub, for identities.
-  name: GitHub Identities API
-  slug: github-identities-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Impersonation API from GitHub, for impersonation.
-  name: GitHub Impersonation API
-  slug: github-impersonation-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Information API from GitHub, for information.
-  name: GitHub Information API
-  slug: github-information-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Keys API from GitHub, for keys.
-  name: GitHub Keys API
-  slug: github-keys-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Legacy API from GitHub, for legacy.
-  name: GitHub Legacy API
-  slug: github-legacy-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Move API from GitHub, for move.
-  name: GitHub Move API
-  slug: github-move-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Node API from GitHub, for node.
-  name: GitHub Node API
-  slug: github-node-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Nodes API from GitHub, for nodes.
-  name: GitHub Nodes API
-  slug: github-nodes-api
 - baseURL: https://github.com
   baseurl_source: declared
   description: The OAuth API from GitHub, for oauth.
   name: GitHub OAuth API
-  slug: github-oauth-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: OAuth Authorizations API
-  name: GitHub OAuth Authorizations API
-  phrasing_intents:
-  - id: oauth-authorizations/list-grants
-    intent: List the OAuth apps I've granted access
-    question: Which OAuth applications have I granted access to my account?
-  - id: oauth-authorizations/get-grant
-    intent: Get one OAuth grant
-    question: What scopes did I grant a particular OAuth app?
-  - id: oauth-authorizations/delete-grant
-    intent: Revoke an OAuth grant and its tokens
-    question: How do I cut off an OAuth app's access to my account entirely?
-  phrasing_ops: 3
-  slug: github-oauth-authorizations-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Organizations API from GitHub, for organizations.
-  name: GitHub Organizations API
-  slug: github-organizations-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Permission API from GitHub, for permission.
-  name: GitHub Permission API
-  slug: github-permission-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Permissions API from GitHub, for permissions.
-  name: GitHub Permissions API
-  slug: github-permissions-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Project API from GitHub, for project.
-  name: GitHub Project API
-  slug: github-project-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Provision API from GitHub, for provision.
-  name: GitHub Provision API
-  slug: github-provision-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Provisioned API from GitHub, for provisioned.
-  name: GitHub Provisioned API
-  slug: github-provisioned-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Provisioning API from GitHub, for provisioning.
-  name: GitHub Provisioning API
-  slug: github-provisioning-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Replicas API from GitHub, for replicas.
-  name: GitHub Replicas API
-  slug: github-replicas-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Repositories API from GitHub, for repositories.
-  name: GitHub Repositories API
-  slug: github-repositories-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Running API from GitHub, for running.
-  name: GitHub Running API
-  slug: github-running-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The SCIM API from GitHub, for scim.
-  name: GitHub SCIM API
-  slug: github-scim-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Settings API from GitHub, for settings.
-  name: GitHub Settings API
-  slug: github-settings-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Setup API from GitHub, for setup.
-  name: GitHub Setup API
-  slug: github-setup-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Single API from GitHub, for single.
-  name: GitHub Single API
-  slug: github-single-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Specific API from GitHub, for specific.
-  name: GitHub Specific API
-  slug: github-specific-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The SSH API from GitHub, for ssh.
-  name: GitHub SSH API
-  slug: github-ssh-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Status API from GitHub, for status.
-  name: GitHub Status API
-  slug: github-status-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Tokens API from GitHub, for tokens.
-  name: GitHub Tokens API
-  slug: github-tokens-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Versions API from GitHub, for versions.
-  name: GitHub Versions API
-  slug: github-versions-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Add API from GitHub, for add.
-  name: GitHub Add API
-  slug: github-add-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The All API from GitHub, for all.
-  name: GitHub All API
-  slug: github-all-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Authorized API from GitHub, for authorized.
-  name: GitHub Authorized API
-  slug: github-authorized-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Create API from GitHub, for create.
-  name: GitHub Create API
-  slug: github-create-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Delete API from GitHub, for delete.
-  name: GitHub Delete API
-  slug: github-delete-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Existing API from GitHub, for existing.
-  name: GitHub Existing API
-  slug: github-existing-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Get API from GitHub, for get.
-  name: GitHub Get API
-  slug: github-get-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Lists API from GitHub, for lists.
-  name: GitHub Lists API
-  slug: github-lists-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Remove API from GitHub, for remove.
-  name: GitHub Remove API
-  slug: github-remove-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Sets API from GitHub, for sets.
-  name: GitHub Sets API
-  slug: github-sets-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Update API from GitHub, for update.
-  name: GitHub Update API
-  slug: github-update-api
+  slug: github-oauth-web-flow-api
 arazzos:
 - description: Branch off the default branch and commit a new file to that branch.
   name: GitHub Commit a File to a New Branch
@@ -1653,7 +1350,7 @@ arazzos:
 - description: Confirm a head branch exists, then merge it into a base branch.
   name: GitHub Verify a Branch and Merge It
   slug: github-verify-and-merge-branch-workflow
-artifact_total: 1479
+artifact_total: 1430
 asyncapis:
 - description: GitHub Webhooks deliver HTTP POST payloads to a configured URL whenever specified events occur on GitHub, such as pushes, pull requests, issues, releases, and more. Webhooks can be configured at the r
   name: GitHub Webhooks
@@ -2943,7 +2640,7 @@ common:
   url: plans/github-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/github/capabilities/github-capability-edges.yml
-  title: ''
+  title: GitHub Business Capability Map
   type: CapabilityMap
   url: capabilities/github-capability-edges.yml
 - group: agent
@@ -2957,7 +2654,7 @@ common:
   type: Authentication
   url: authentication/github-authentication.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://api.githubcopilot.com/mcp/
 - group: build
@@ -2966,102 +2663,102 @@ common:
   url: https://www.postman.com/kinlaneapi/github/overview
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-commit-file-to-new-branch-workflow.yml
-  title: ''
+  title: GitHub Commit a File to a New Branch
   type: Arazzo
   url: arazzo/github-commit-file-to-new-branch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-create-label-and-triage-issue-workflow.yml
-  title: ''
+  title: GitHub Create Label and Triage an Issue
   type: Arazzo
   url: arazzo/github-create-label-and-triage-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-create-milestone-and-issue-workflow.yml
-  title: ''
+  title: GitHub Create a Milestone and Assign an Issue to It
   type: Arazzo
   url: arazzo/github-create-milestone-and-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-create-org-repository-and-issue-workflow.yml
-  title: ''
+  title: GitHub Create Organization Repository and Open First Issue
   type: Arazzo
   url: arazzo/github-create-org-repository-and-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-create-repository-and-issue-workflow.yml
-  title: ''
+  title: GitHub Create Repository and Open First Issue
   type: Arazzo
   url: arazzo/github-create-repository-and-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-dispatch-workflow-and-poll-run-workflow.yml
-  title: ''
+  title: GitHub Dispatch a Workflow and Poll the Run
   type: Arazzo
   url: arazzo/github-dispatch-workflow-and-poll-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-fork-and-branch-workflow.yml
-  title: ''
+  title: GitHub Fork a Repository and Create a Working Branch
   type: Arazzo
   url: arazzo/github-fork-and-branch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-fork-gist-and-comment-workflow.yml
-  title: ''
+  title: GitHub Fork a Gist and Comment on the Fork
   type: Arazzo
   url: arazzo/github-fork-gist-and-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-inspect-latest-commit-workflow.yml
-  title: ''
+  title: GitHub Inspect the Latest Commit on a Branch
   type: Arazzo
   url: arazzo/github-inspect-latest-commit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-onboard-org-member-workflow.yml
-  title: ''
+  title: GitHub Onboard a Member into an Organization
   type: Arazzo
   url: arazzo/github-onboard-org-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-open-and-merge-pull-request-workflow.yml
-  title: ''
+  title: GitHub Open and Auto-Merge a Pull Request
   type: Arazzo
   url: arazzo/github-open-and-merge-pull-request-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-open-pull-request-and-request-reviewers-workflow.yml
-  title: ''
+  title: GitHub Open a Pull Request and Request Reviewers
   type: Arazzo
   url: arazzo/github-open-pull-request-and-request-reviewers-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-propose-change-pull-request-workflow.yml
-  title: ''
+  title: GitHub Propose a Change via Pull Request
   type: Arazzo
   url: arazzo/github-propose-change-pull-request-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-provision-org-repo-with-webhook-workflow.yml
-  title: ''
+  title: GitHub Provision an Org Repository and Register an Org Webhook
   type: Arazzo
   url: arazzo/github-provision-org-repo-with-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-publish-release-with-asset-workflow.yml
-  title: ''
+  title: GitHub Publish a Release and Upload an Asset
   type: Arazzo
   url: arazzo/github-publish-release-with-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-report-bug-issue-workflow.yml
-  title: ''
+  title: GitHub Report a Bug and Add Follow-up Detail
   type: Arazzo
   url: arazzo/github-report-bug-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-review-and-merge-pull-request-workflow.yml
-  title: ''
+  title: GitHub Check Mergeability and Merge a Pull Request
   type: Arazzo
   url: arazzo/github-review-and-merge-pull-request-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-star-and-comment-gist-workflow.yml
-  title: ''
+  title: GitHub Star a Gist and Leave Feedback
   type: Arazzo
   url: arazzo/github-star-and-comment-gist-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-tag-commit-and-release-workflow.yml
-  title: ''
+  title: GitHub Tag a Commit and Cut a Release
   type: Arazzo
   url: arazzo/github-tag-commit-and-release-workflow.yml
 - group: design
   href: https://artifacts.apis.io/github/arazzo/github-verify-and-merge-branch-workflow.yml
-  title: ''
+  title: GitHub Verify a Branch and Merge It
   type: Arazzo
   url: arazzo/github-verify-and-merge-branch-workflow.yml
 - group: company
@@ -3069,63 +2766,63 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/github
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://github.com/pricing
 - group: operate
-  title: ''
+  title: Road Map
   type: RoadMap
   url: https://github.com/github/roadmap
 - group: company
-  title: ''
+  title: About GitHub
   type: About
   url: https://github.com/about
 - group: docs
-  title: ''
+  title: About building integrations - GitHub Docs
   type: Documentation
   url: https://docs.github.com/en/get-started/exploring-integrations/about-building-integrations
 - group: operate
-  title: ''
+  title: Status
   type: StatusPage
   url: https://www.githubstatus.com/
 - group: build
-  title: ''
+  title: GitHub CLI | Take GitHub to the command line
   type: CLI
   url: https://cli.github.com/
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/github
 - group: operate
-  title: ''
+  title: GitHub Support
   type: Support
   url: https://support.github.com/
 - group: company
-  title: ''
+  title: GitHub Partners
   type: Partners
   url: https://github.com/partners/
 - group: commercial
-  title: ''
+  title: GitHub Terms of Service - GitHub Docs
   type: TermsOfService
   url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
 - group: commercial
-  title: ''
+  title: GitHub General Privacy Statement - GitHub Docs
   type: PrivacyPolicy
   url: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 - group: operate
-  title: ''
+  title: Rate limits for the REST API - GitHub Docs
   type: RateLimits
   url: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api?apiVersion=2022-11-28
 - group: design
-  title: ''
+  title: Using pagination in the REST API - GitHub Docs
   type: Pagination
   url: https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api?apiVersion=2022-11-28
 - group: auth
-  title: ''
+  title: Authenticating to the REST API - GitHub Docs
   type: Authentication
   url: https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api?apiVersion=2022-11-28
 - group: start
-  title: ''
+  title: Getting started with the REST API - GitHub Docs
   type: GettingStarted
   url: https://docs.github.com/en/rest/using-the-rest-api/getting-started-with-the-rest-api?apiVersion=2022-11-28
 - group: build
@@ -3137,113 +2834,117 @@ common:
   type: Blog
   url: https://github.blog/
 - group: company
-  title: ''
+  title: GitHub
   type: Website
   url: https://github.com
 - group: start
-  title: ''
+  title: GitHub Login
   type: Login
   url: https://github.com/login
 - group: start
-  title: ''
+  title: GitHub Sign Up
   type: Signup
   url: https://github.com/signup
 - group: start
-  title: ''
+  title: GitHub REST API Documentation
   type: Portal
   url: https://docs.github.com/en/rest
 - group: operate
-  title: ''
+  title: GitHub Changelog
   type: ChangeLog
   url: https://github.blog/changelog/
 - group: operate
-  title: ''
+  title: GitHub Community
   type: Community
   url: https://github.com/orgs/community/discussions
 - group: operate
-  title: ''
+  title: GitHub API on Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/github-api
 - group: learn
-  title: ''
+  title: GitHub YouTube
   type: YouTube
   url: https://www.youtube.com/github
 - group: auth
-  title: ''
+  title: GitHub Security
   type: Security
   url: https://github.com/security
 - group: build
-  title: ''
+  title: GitHub GraphQL API Explorer
   type: DeveloperTools
   url: https://docs.github.com/en/graphql/overview/explorer
 - group: docs
-  title: ''
+  title: GitHub REST API OpenAPI Description
   type: OpenAPI
   url: https://github.com/github/rest-api-description
 - group: design
-  title: ''
+  title: API Versions - GitHub Docs
   type: Versioning
   url: https://docs.github.com/en/rest/about-the-rest-api/api-versions
 - group: design
-  title: ''
+  title: Troubleshooting the REST API - GitHub Docs
   type: ErrorCodes
   url: https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api
 - group: start
-  title: ''
+  title: Quickstart for GitHub REST API - GitHub Docs
   type: GettingStarted
   url: https://docs.github.com/en/rest/quickstart
 - group: design
-  title: ''
+  title: GitHub Webhooks Documentation
   type: Webhooks
   url: https://docs.github.com/en/webhooks
 - group: other
-  title: ''
+  title: GitHub on X
   type: X
   url: https://x.com/github
 - group: build
-  title: ''
+  title: Octokit - Official GitHub SDK Libraries
   type: SDKs
   url: https://github.com/octokit
 - group: docs
   href: https://artifacts.apis.io/github/json-schema/github-repository-schema.json
-  title: ''
+  title: GitHub Repository Schema
   type: JSONSchema
   url: json-schema/github-repository-schema.json
 - group: docs
   href: https://artifacts.apis.io/github/json-schema/github-issue-schema.json
-  title: ''
+  title: GitHub Issue Schema
   type: JSONSchema
   url: json-schema/github-issue-schema.json
 - group: docs
   href: https://artifacts.apis.io/github/json-schema/github-pull-request-schema.json
-  title: ''
+  title: GitHub Pull Request Schema
   type: JSONSchema
   url: json-schema/github-pull-request-schema.json
 - group: docs
   href: https://artifacts.apis.io/github/json-schema/github-user-schema.json
-  title: ''
+  title: GitHub User Schema
   type: JSONSchema
   url: json-schema/github-user-schema.json
 - group: docs
   href: https://artifacts.apis.io/github/json-schema/github-organization-schema.json
-  title: ''
+  title: GitHub Organization Schema
   type: JSONSchema
   url: json-schema/github-organization-schema.json
 - group: docs
   href: https://artifacts.apis.io/github/json-schema/github-commit-schema.json
-  title: ''
+  title: GitHub Commit Schema
   type: JSONSchema
   url: json-schema/github-commit-schema.json
 - group: docs
   href: https://artifacts.apis.io/github/json-schema/github-webhook-delivery-schema.json
-  title: ''
+  title: GitHub Webhook Delivery Schema
   type: JSONSchema
   url: json-schema/github-webhook-delivery-schema.json
 - group: design
   href: https://artifacts.apis.io/github/json-ld/github-context.jsonld
-  title: ''
+  title: GitHub JSON-LD Context
   type: JSONLD
   url: json-ld/github-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -4087,6 +3788,17 @@ graphqls:
   name: GitHub GraphQL API
   slug: github-graphql
 image: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
+integrations:
+- description: GitHub integration in Visual Studio Code with Copilot, PR reviews, and Codespaces.
+  name: VS Code
+- description: GitHub notifications, deployments, and actions in Slack channels.
+  name: Slack
+- description: Link GitHub commits and PRs to Jira issues for project tracking.
+  name: Jira
+- description: Manage GitHub repositories, teams, and settings as infrastructure code.
+  name: Terraform
+- description: Cross-platform CI/CD with GitHub repos and Azure Pipelines.
+  name: Azure DevOps
 json_schemas:
 - name: ActionsPublicKey
   property_count: 6
@@ -6080,13 +5792,13 @@ modified: '2026-09-16'
 name: GitHub
 nav: Providers
 network: true
-overview: 'GitHub publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 113 APIs, including Gists API, Issues API, Licenses API, and 110 more. Tagged areas include Code, Developer Tools, Pipelines, Platform, and Software Development.
+overview: 'GitHub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 59 APIs, including Gists API, Issues API, Licenses API, and 56 more. Tagged areas include Code, Developer Tools, Pipelines, Platform, and Software Development.
 
 
   The GitHub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  GitHub''s developer surface includes CLI, changelog, pricing, authentication, documentation, support, getting-started guide, and 96 more developer resources.'
+  GitHub''s developer surface includes CLI, changelog, pricing, authentication, documentation, support, getting-started guide, and 97 more developer resources.'
 plans:
 - name: GitHub Plans Pricing
   plan_count: 6
@@ -6094,7 +5806,7 @@ plans:
 - name: GitHub Price Estimates
   plan_count: 0
   slug: github-price-estimates
-random_paper: 27
+random_paper: 3
 rate_limits:
 - limit_count: 18
   name: GitHub Rate Limits
@@ -6153,7 +5865,7 @@ scopes:
   summary_line: 35 scopes
 score:
   band: exemplar
-  composite: 85.2
+  composite: 80.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -6163,28 +5875,28 @@ score:
       score: 40.2
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
-    base: 76.01
+    base: 73.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 85.18
+    uncapped: 80.13
   coverage:
-    artifact_dirs: 55
-    catalog_earned: 91.0
+    artifact_dirs: 57
+    catalog_earned: 88.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 24.0
+    catalog_gap: 27.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -5.1
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 84.2
+    contract_quality: 77.1
     developer_ergonomics: 75.0
-    discoverability: 71.7
+    discoverability: 66.7
     operational_transparency: 95.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -6197,7 +5909,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 85.1
+  previous_composite: 85.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -6205,7 +5917,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 102
+      total: 48
     mcp: first-party
     skills: derived
   regulatory:
@@ -6214,12 +5926,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: falling
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/github/github-2026-06-20T181834.png
 security:
 - kind: authentication

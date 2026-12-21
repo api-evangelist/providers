@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Nike provides APIs for product catalog access, inventory, store locations, and e-commerce integration. The platform supports partners and developers building experiences around Nike products.
@@ -118,25 +122,25 @@ press:
 - date: ''
   title: Nike Creates New Innovation Engine to Power Athletes ...
   url: https://about.nike.com/en/newsroom/releases/nike-new-innovation-engine-announcement
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Nike Rate Limits
   slug: nike-rate-limits
 score:
   band: minimal
-  composite: 7.6
+  composite: 7.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
     base: 9.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.61
+    uncapped: 7.94
   coverage:
     artifact_dirs: 11
     catalog_earned: 38.0
@@ -144,7 +148,7 @@ score:
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
@@ -152,16 +156,16 @@ score:
     developer_ergonomics: 11.6
     discoverability: 60.7
     operational_transparency: 4.8
-  previous_composite: 7.7
+  previous_composite: 7.6
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -172,7 +176,7 @@ security:
 - kind: domain-security
   name: Nike Domain Security
   slug: nike-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: nike
 tags:
 - Fortune 500

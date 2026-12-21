@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -94,7 +98,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/evidently/capabilities/evidently-capability-edges.yml
-  title: ''
+  title: Evidently AI Business Capability Map
   type: CapabilityMap
   url: capabilities/evidently-capability-edges.yml
 - group: operate
@@ -110,7 +114,7 @@ common:
   type: ContributionGuide
   url: https://github.com/evidentlyai/evidently/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/evidentlyai/evidently/blob/main/LICENSE
 - group: agent
@@ -223,7 +227,7 @@ plans:
 - name: Evidently AI Plans Pricing
   plan_count: 3
   slug: evidently-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Evidently AI Rate Limits
@@ -243,17 +247,17 @@ rules:
   slug: evidently-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 37.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.18
+      contribution: -1.11
       facet: regulatory
       mean: 17.9
-      score: 10.0
+      score: 10.5
       weight: 0.15
     - against: base
-      contribution: 1.21
+      contribution: 1.2
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -263,9 +267,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.93
+    base: 37.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.25
+    uncapped: 37.37
   coverage:
     artifact_dirs: 20
     catalog_earned: 57.0
@@ -273,18 +277,18 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 61.1
+    contract_quality: 61.3
     developer_ergonomics: 30.2
     discoverability: 66.1
     operational_transparency: 19.0
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 37.4
+  previous_composite: 37.2
   provenance:
     agentic_access: derived
     contracts:
@@ -297,9 +301,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -313,7 +317,7 @@ security:
 - kind: domain-security
   name: Evidently AI Domain Security
   slug: evidently-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS
 slug: evidently
 tags:
 - ML Monitoring

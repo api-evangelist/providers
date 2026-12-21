@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -52,7 +56,7 @@ agentic_access:
   operation_count: 13
   slug: vesselfinder-agentic-access
   summary_line: 13 operations · 3 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://container.vesselfinder.com/api/1.0
   baseurl_source: spec
@@ -173,13 +177,47 @@ collections:
   name: VesselFinder AIS Containers Vessels List API
   slug: open-vesselfinder-vessels-list-api
 common:
+- group: design
+  href: https://artifacts.apis.io/vesselfinder/rules/vesselfinder-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vesselfinder-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vesselfinder/data-model/vesselfinder-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/vesselfinder-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/vesselfinder/errors/vesselfinder-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/vesselfinder-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/vesselfinder/conformance/vesselfinder-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/vesselfinder-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/vesselfinder/llms/vesselfinder-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/vesselfinder-llms.txt
+- group: other
+  href: https://artifacts.apis.io/vesselfinder/hosts/vesselfinder-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vesselfinder-hosts.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api.vesselfinder.com/llms.txt
 - group: company
   title: ''
   type: Website
   url: https://www.vesselfinder.com/
 - group: other
   href: https://artifacts.apis.io/vesselfinder/capabilities/vesselfinder-capability-edges.yml
-  title: ''
+  title: VesselFinder Business Capability Map
   type: CapabilityMap
   url: capabilities/vesselfinder-capability-edges.yml
 - group: build
@@ -218,27 +256,27 @@ common:
   type: GettingStarted
   url: https://api.vesselfinder.com/docs/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.vesselfinder.com/api
 - group: docs
-  title: ''
+  title: Implementation
   type: Documentation
   url: https://api.vesselfinder.com/docs/
 - group: operate
-  title: ''
+  title: FAQ
   type: FAQ
   url: https://api.vesselfinder.com/docs/
 - group: docs
-  title: ''
+  title: Flag Codes
   type: Documentation
   url: https://api.vesselfinder.com/docs/flags.html
 - group: docs
-  title: ''
+  title: AIS Ship Types
   type: Documentation
   url: https://api.vesselfinder.com/docs/aistypes.html
 - group: docs
-  title: ''
+  title: AIS NavStat Codes
   type: Documentation
   url: https://api.vesselfinder.com/docs/navstat.html
 - group: operate
@@ -254,7 +292,7 @@ common:
   type: PrivacyPolicy
   url: https://www.vesselfinder.com/privacy
 - group: build
-  title: ''
+  title: Route Planner
   type: Tools
   url: https://route.vesselfinder.com
 - group: company
@@ -274,11 +312,11 @@ common:
   type: YouTube
   url: https://www.youtube.com/vesselfinder
 - group: other
-  title: ''
+  title: VesselFinder for iOS
   type: Application
   url: https://apps.apple.com/us/app/vesselfinder-lite/id918080862
 - group: other
-  title: ''
+  title: VesselFinder for Android
   type: Application
   url: https://play.google.com/store/apps/details?id=com.astrapaging.vff
 - group: build
@@ -286,11 +324,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/VesselFinder
 - group: build
-  title: ''
+  title: VesselFinder AIS API Wrapper (PHP, Python)
   type: SDKs
   url: https://github.com/VesselFinder/vesselfinder-api-wrapper
 - group: build
-  title: ''
+  title: VesselFinder Container Tracking API Wrapper (PHP, Python)
   type: SDKs
   url: https://github.com/VesselFinder/container-tracking-api-wrapper
 - group: commercial
@@ -405,18 +443,18 @@ modified: '2026-05-25'
 name: VesselFinder
 nav: Providers
 network: true
-overview: 'VesselFinder publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Containers API, Distance API, Expected Arrivals API, and 7 more. Tagged areas include AIS, Maritime, Vessel Tracking, Container Tracking, and Geospatial.
+overview: 'VesselFinder publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Containers API, Distance API, Expected Arrivals API, and 7 more. Tagged areas include AIS, Maritime, Vessel Tracking, Container Tracking, and Geospatial.
 
 
   The VesselFinder catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  VesselFinder''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, FAQ, support, and 32 more developer resources.'
+  VesselFinder''s developer surface includes API reference, authentication, developer portal, documentation, getting-started guide, pricing, FAQ, and 39 more developer resources.'
 plans:
 - name: VesselFinder Plans Pricing
   plan_count: 10
   slug: vesselfinder-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: VesselFinder Rate Limits
@@ -447,14 +485,14 @@ rules:
   slug: vesselfinder-rules
 score:
   band: developing
-  composite: 47.1
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -462,40 +500,42 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.29
+    base: 51.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.1
+    uncapped: 51.76
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 61.0
+    artifact_dirs: 41
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 4.7
   facets:
     access_clarity: 53.2
-    contract_governance: 27.3
-    contract_quality: 71.9
-    developer_ergonomics: 45.3
-    discoverability: 57.1
+    contract_governance: 31.8
+    contract_quality: 77.7
+    developer_ergonomics: 52.3
+    discoverability: 69.6
     operational_transparency: 4.8
-  previous_composite: 47.3
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 90.0
       total: 10
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -509,7 +549,7 @@ security:
 - kind: domain-security
   name: VesselFinder Domain Security
   slug: vesselfinder-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: vesselfinder
 tags:
 - AIS

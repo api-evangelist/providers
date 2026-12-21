@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -249,7 +253,7 @@ common:
   url: https://www.instagram.com/
 - group: other
   href: https://artifacts.apis.io/instagram/capabilities/instagram-capability-edges.yml
-  title: ''
+  title: Instagram Business Capability Map
   type: CapabilityMap
   url: capabilities/instagram-capability-edges.yml
 - group: build
@@ -665,7 +669,7 @@ plans:
 - name: Instagram Plans Pricing
   plan_count: 2
   slug: instagram-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 8
   name: Instagram Rate Limits
@@ -701,14 +705,14 @@ scopes:
   summary_line: 19 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.7
+  composite: 69.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -716,9 +720,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.66
+    base: 65.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.72
+    uncapped: 69.04
   coverage:
     artifact_dirs: 43
     catalog_earned: 80.0
@@ -726,15 +730,15 @@ score:
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.3
   facets:
     access_clarity: 63.8
     contract_governance: 45.5
-    contract_quality: 65.2
+    contract_quality: 65.8
     developer_ergonomics: 72.7
     discoverability: 73.2
     operational_transparency: 71.4
-  previous_composite: 69.1
+  previous_composite: 68.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -750,9 +754,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -766,7 +770,7 @@ security:
 - kind: domain-security
   name: Instagram Domain Security
   slug: instagram-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Instagram Vulnerability Disclosure
   slug: instagram-vulnerability-disclosure

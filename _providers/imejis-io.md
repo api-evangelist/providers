@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.7
-  scored_at: '2026-12-12'
+  score: 57.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -62,27 +66,77 @@ apis:
   baseurl_source: declared
   description: Render usage.
   name: imejis-io Analytics API
+  phrasing_intents:
+  - id: getExportJob
+    intent: Check an export job
+    question: Has my queued export finished?
+  - id: getApiUsage
+    intent: Show render usage over time
+    question: How many renders have I used this month?
+  phrasing_ops: 2
   slug: imejis-io-analytics-api
 - baseURL: https://api.imejis.io
   baseurl_source: declared
   description: Read and list designs.
   name: imejis-io Designs API
+  phrasing_intents:
+  - id: listDesigns
+    intent: List my designs
+    question: Which designs have I created?
+  - id: getDesign
+    intent: Get a design document
+    question: What does a single design document contain?
+  - id: getDesignRenderConfig
+    intent: Get a design's render config
+    question: Which render endpoint does a design use?
+  phrasing_ops: 3
   slug: imejis-io-designs-api
 - baseURL: https://api.imejis.io
   baseurl_source: declared
   description: Render API keys.
   name: imejis-io Keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List render API keys
+    question: Which render API keys have I created?
+  phrasing_ops: 1
   slug: imejis-io-keys-api
 - baseURL: https://api.imejis.io
   baseurl_source: declared
   description: Turn a design into a finished image.
   name: imejis-io Render API
+  phrasing_intents:
+  - id: renderDesignGet
+    intent: Render a design via a GET URL
+    question: Can I get a PNG of a design just by opening a URL with its render code?
+  - id: renderDesignPost
+    intent: Render a design with a JSON body of overrides
+    question: Can I send many dynamic field overrides in a JSON body when rendering a design?
+  - id: bulkExport
+    intent: Render many designs to stored URLs in one call
+    question: Can I render several sizes of the same design in one request?
+  - id: getDesignRenderConfig
+    intent: Get a design's render endpoint and dynamic fields
+    question: Which dynamic fields can I override when rendering a design?
+  - id: exportDesign
+    intent: Render a design and stream the image (app session)
+    question: How do I render a design as image bytes inside an app session?
+  - id: exportDesignHosted
+    intent: Render a design and return a public URL
+    question: Can I get a public URL for a rendered design instead of the image bytes?
+  - id: exportDesignSigned
+    intent: Render a design and return an expiring signed URL
+    question: Can I get a time-limited signed link to a rendered design?
+  - id: exportDesignAsync
+    intent: Queue a background render and notify me when done
+    question: Can I queue a render in the background and get notified when it's ready?
+  phrasing_ops: 8
   slug: imejis-io-render-api
 artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/imejis-io/capabilities/imejis-io-capability-edges.yml
-  title: ''
+  title: imejis-io Business Capability Map
   type: CapabilityMap
   url: capabilities/imejis-io-capability-edges.yml
 - group: agent
@@ -249,7 +303,7 @@ common:
   type: DataLicense
   url: data-license/imejis-io-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://imejis.io/.well-known/agent-skills/index.json
 created: '2026-10-30'
@@ -301,7 +355,7 @@ plans:
 - name: imejis-io Plans Pricing
   plan_count: 4
   slug: imejis-io-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: imejis-io Rate Limits
@@ -321,14 +375,14 @@ rules:
   slug: imejis-io-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -338,15 +392,15 @@ score:
       weight: 0.1
     base: 48.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.63
+    uncapped: 49.87
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.3
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
@@ -360,7 +414,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.2
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,9 +430,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -392,7 +446,7 @@ security:
 - kind: domain-security
   name: imejis-io Domain Security
   slug: imejis-io-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: imejis-io Vulnerability Disclosure
   slug: imejis-io-vulnerability-disclosure

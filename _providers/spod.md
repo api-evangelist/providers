@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: na
+    oss_license_coverage: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-12-12'
+  score: 23.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -52,7 +56,7 @@ agentic_access:
   operation_count: 23
   slug: spod-agentic-access
   summary_line: 23 operations · 12 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://rest.spod.com
   baseurl_source: declared
@@ -89,7 +93,12 @@ apis:
   description: The Subscriptions API from SPOD — 5 operation(s) for subscriptions.
   name: SPOD Subscriptions API
   slug: spod-subscriptions-api
-artifact_total: 27
+- baseURL: https://rest.spod.com
+  baseurl_source: declared
+  description: Get the available stock on the variants of the created articles.
+  name: SPOD Stocks API
+  slug: spod-stocks-api
+artifact_total: 31
 collections:
 - collection_type: open
   name: SPOD (Spreadconnect) Fulfillment REST Articles API
@@ -116,6 +125,16 @@ collections:
   name: SPOD (Spreadconnect) Fulfillment REST API
   slug: open-spod
 common:
+- group: agent
+  href: https://artifacts.apis.io/spod/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/spod/well-known/spod-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/spod-www-security.txt
 - group: design
   href: https://artifacts.apis.io/spod/rules/spod-rules.yml
   title: ''
@@ -186,7 +205,7 @@ common:
   url: https://www.spreadshop.com/helpcenter/getting-started/
 - group: other
   href: https://artifacts.apis.io/spod/capabilities/spod-capability-edges.yml
-  title: ''
+  title: SPOD Business Capability Map
   type: CapabilityMap
   url: capabilities/spod-capability-edges.yml
 - group: agent
@@ -220,7 +239,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.spod.com
+  url: https://www.spreadshop.com/spreadconnect/
 - group: docs
   title: ''
   type: Documentation
@@ -279,45 +298,45 @@ modified: '2026-07-11'
 name: SPOD
 nav: Providers
 network: true
-overview: 'SPOD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Articles API, Common API, Orders API, and 4 more. Tagged areas include Print on Demand, Dropshipping, Fulfillment, E-Commerce, and Merchandise.
+overview: 'SPOD publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Articles API, Common API, Orders API, and 5 more. Tagged areas include Print on Demand, Dropshipping, Fulfillment, E-Commerce, and Merchandise.
 
 
   The SPOD catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SPOD''s developer surface includes getting-started guide, authentication, documentation, and 23 more developer resources.'
+  SPOD''s developer surface includes getting-started guide, authentication, documentation, and 25 more developer resources.'
 plans:
 - name: SPOD Plans Pricing
   plan_count: 1
   slug: spod-plans-pricing
-random_paper: 18
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: SPOD Rate Limits
   slug: spod-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: SPOD API Rules
-  rule_count: 60
+  rule_count: 63
   severity_counts:
-    error: 56
+    error: 51
     hint: 0
-    info: 1
-    warn: 3
+    info: 4
+    warn: 8
   slug: spod-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 41.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -325,25 +344,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.4
+    base: 40.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.4
+    uncapped: 41.5
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 60.2
     catalog_earned_first_party: 0.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.5
+  delta: 1.1
   facets:
     access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 60.8
-    developer_ergonomics: 40.7
+    contract_quality: 62.1
+    developer_ergonomics: 42.4
     discoverability: 83.9
     operational_transparency: 19.0
-  previous_composite: 29.9
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,17 +370,18 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 7
+      total: 8
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 29.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -379,6 +399,14 @@ security:
   name: SPOD Vulnerability Disclosure
   slug: spod-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: spod-create-and-retrieve-article
+  slug: spod-create-and-retrieve-article
+- name: spod-manage-subscriptions
+  slug: spod-manage-subscriptions
+- name: spod-set-shipping
+  slug: spod-set-shipping
 slug: spod
 tags:
 - Print on Demand
@@ -388,5 +416,5 @@ tags:
 - Merchandise
 - Spreadshirt
 - Spreadconnect
-website: https://www.spod.com
+website: https://www.spreadshop.com/spreadconnect/
 ---

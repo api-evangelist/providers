@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -51,7 +55,7 @@ common:
   type: IssueTracker
   url: https://github.com/ReviewStage/stage-cli/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/ReviewStage/stage-cli/blob/main/LICENSE
 - group: auth
@@ -93,17 +97,17 @@ common:
   url: https://x.com/StageReviewApp
 - group: build
   href: https://artifacts.apis.io/stage/cli/stage-cli.yml
-  title: ''
+  title: Stage CLI (stagereview)
   type: CLI
   url: cli/stage-cli.yml
 - group: build
   href: https://artifacts.apis.io/stage/packages/stage-packages.yml
-  title: ''
+  title: Stage npm package
   type: Packages
   url: packages/stage-packages.yml
 - group: agent
   href: https://artifacts.apis.io/stage/skills/_index.yml
-  title: ''
+  title: stage-chapters skill
   type: AgentSkill
   url: skills/_index.yml
 - group: commercial
@@ -112,11 +116,11 @@ common:
   type: UsageTerms
   url: terms/stage-terms-of-service.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/reviewstage/stage-cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/reviewstage/vespin
 created: '2026-07-17'
@@ -131,17 +135,17 @@ overview: 'Stage is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   Stage''s developer surface includes documentation, engineering blog, support, code examples, CLI, and 12 more developer resources.'
-random_paper: 0
+random_paper: 12
 score:
   band: minimal
-  composite: 10.2
+  composite: 10.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.6
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 4.4
       weight: 0.15
     - against: base
       contribution: -1.38
@@ -150,7 +154,7 @@ score:
       weight: 0.1
     base: 13.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.19
+    uncapped: 10.85
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -158,7 +162,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.6
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
@@ -169,7 +173,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 9.9
+  previous_composite: 10.2
   provenance:
     skills: first-party
   regulatory:
@@ -177,9 +181,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

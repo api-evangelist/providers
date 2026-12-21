@@ -21,7 +21,7 @@ agent_readiness:
     agentic_commerce: self
     auth_clarity: served
     cli: half
-    consent_identity: signal
+    consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.3
-  scored_at: '2026-12-12'
+  score: 64.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -119,7 +123,7 @@ artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/allmcps/capabilities/allmcps-capability-edges.yml
-  title: ''
+  title: AllMCPs Business Capability Map
   type: CapabilityMap
   url: capabilities/allmcps-capability-edges.yml
 - group: agent
@@ -268,7 +272,7 @@ common:
   type: Documentation
   url: https://allmcps.com/docs/api
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://allmcps.com/.well-known/agent-skills/index.json
 created: '2026-11-11'
@@ -299,7 +303,7 @@ plans:
 - name: AllMCPs Plans Pricing
   plan_count: 5
   slug: allmcps-plans-pricing
-random_paper: 20
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -320,14 +324,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 50.2
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -337,9 +341,9 @@ score:
       weight: 0.1
     base: 46.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.2
+    uncapped: 50.49
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
@@ -359,7 +363,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.9
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -375,9 +379,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

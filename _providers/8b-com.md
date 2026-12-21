@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.4
-  scored_at: '2026-12-12'
+  score: 5.8
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -134,21 +138,21 @@ plans:
 - name: 8B Plans Pricing
   plan_count: 2
   slug: 8b-com-plans-pricing
-random_paper: 14
+random_paper: 38
 score:
   band: emerging
-  composite: 18.3
+  composite: 18.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -1.15
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 7.4
       weight: 0.15
     base: 19.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.28
+    uncapped: 18.21
   coverage:
     artifact_dirs: 10
     catalog_earned: 35.0
@@ -170,7 +174,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.4
+  previous_composite: 18.3
   provenance:
     mcp: first-party
   regulatory:
@@ -178,9 +182,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

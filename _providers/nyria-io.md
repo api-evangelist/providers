@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-12-12'
+  score: 21.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Provides endpoints for alerts, positions and orders automation. Documentation at the Nyria docs site.
@@ -59,8 +63,13 @@ apis:
   description: Nyria API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-09); not the provider's own document.
   name: Nyria API
   slug: nyria-io-api
-artifact_total: 9
+artifact_total: 10
 common:
+- group: agent
+  href: https://artifacts.apis.io/nyria-io/mcp/nyria-io-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/nyria-io-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/nyria-io/plans/nyria-io-plans-pricing.yml
   title: ''
@@ -204,6 +213,18 @@ common:
   title: ''
   type: Documentation
   url: https://docs.nyria.io/rest-api
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.nyria.io/rest-api
+coverage:
+  checked: '2026-12-15'
+  detail: Provider documentation is public but no machine‑readable OpenAPI/GraphQL/AsyncAPI contract was found.
+  evidence:
+  - status: 200
+    url: https://docs.nyria.io/rest-api
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-12-09'
 description: Nyria provides a trading‑alert automation platform that converts alerts from sources such as TradingView, Discord, Telegram, MCP or webhooks into executable orders with supported broker integrations. Users can test strategies in a free paper account before live trading, and the service offers API endpoints for alerts, positions and orders, enabling developers to build custom trading automation solutions.
 image: https://nyria.io/opengraph-image?24622e474356ca3c
@@ -217,6 +238,10 @@ jsonld:
   property_count: 1
   slug: nyria-io-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at api.nyria.io requiring an API key.
+  name: Nyria MCP Server
+  slug: nyria-io-mcp-yml
 modified: '2026-12-09'
 name: Nyria
 nav: Providers
@@ -227,12 +252,12 @@ overview: 'Nyria is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Nyria catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nyria''s developer surface includes changelog, sandbox, authentication, support, pricing, getting-started guide, documentation, and 24 more developer resources.'
+  Nyria''s developer surface includes changelog, sandbox, authentication, support, pricing, getting-started guide, documentation, and 26 more developer resources.'
 plans:
 - name: Nyria Plans Pricing
-  plan_count: 6
+  plan_count: 3
   slug: nyria-io-plans-pricing
-random_paper: 24
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -248,31 +273,32 @@ rules:
   slug: nyria-io-rules
 score:
   band: developing
-  composite: 42.1
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.05
+      contribution: 2.25
       facet: regulatory
       mean: 20.6
-      score: 34.3
+      score: 35.6
       weight: 0.15
-    base: 40.07
+    base: 41.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.13
+    uncapped: 43.87
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.8
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 19.2
-    developer_ergonomics: 53.5
-    discoverability: 76.8
+    developer_ergonomics: 60.5
+    discoverability: 78.3
     operational_transparency: 31.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -280,6 +306,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 42.1
   provenance:
     conformance: derived
     contracts:
@@ -293,9 +320,10 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -304,11 +332,11 @@ security:
 - kind: authentication
   name: Nyria Authentication
   slug: nyria-io-authentication
-  summary_line: 3 schemes
+  summary_line: 4 schemes
 - kind: domain-security
   name: Nyria Domain Security
   slug: nyria-io-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Nyria Vulnerability Disclosure
   slug: nyria-io-vulnerability-disclosure

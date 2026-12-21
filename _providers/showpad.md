@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-12-12'
+  score: 46.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Access analytics and insights for coaching and training programs, including learning paths, skill assessments, roleplay AI analysis, and coach analytics data.
@@ -631,7 +635,7 @@ common:
   url: https://www.showpad.com/
 - group: other
   href: https://artifacts.apis.io/showpad/capabilities/showpad-capability-edges.yml
-  title: ''
+  title: Showpad Business Capability Map
   type: CapabilityMap
   url: capabilities/showpad-capability-edges.yml
 - group: other
@@ -789,6 +793,10 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/showpad-webhooks.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://developer.showpad.com/docs/integrations/
 - group: operate
   href: https://artifacts.apis.io/showpad/changelog/showpad-changelog.yml
   title: ''
@@ -905,12 +913,12 @@ overview: 'Showpad publishes 2 API contracts, indexed on the [APIs.io](https://a
   The Showpad catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Showpad''s developer surface includes authentication, CLI, sandbox, developer portal, documentation, API reference, getting-started guide, and 48 more developer resources.'
+  Showpad''s developer surface includes authentication, CLI, sandbox, developer portal, documentation, API reference, getting-started guide, and 49 more developer resources.'
 plans:
 - name: Showpad Plans Pricing
   plan_count: 3
   slug: showpad-plans-pricing
-random_paper: 2
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Showpad Rate Limits
@@ -934,25 +942,25 @@ scopes:
   slug: showpad-scopes
   summary_line: 8 scopes · password/authorizationCode
 score:
-  band: exemplar
-  composite: 68.9
+  band: strong
+  composite: 66.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.1
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 42.4
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
-    base: 61.93
+    base: 62.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.88
+    uncapped: 66.51
   coverage:
     artifact_dirs: 42
     catalog_earned: 53.5
@@ -960,15 +968,15 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -2.4
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 56.3
+    contract_quality: 56.6
     developer_ergonomics: 71.5
     discoverability: 75.0
     operational_transparency: 50.0
-  previous_composite: 68.7
+  previous_composite: 68.9
   provenance:
     conformance: first-party
     contracts:
@@ -983,13 +991,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/showpad/showpad-2026-06-20T193845.png
 security:
 - kind: authentication

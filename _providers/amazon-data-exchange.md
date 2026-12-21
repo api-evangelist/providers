@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
@@ -265,7 +269,7 @@ arazzos:
 - description: Find an existing event action, repoint its export destination, and verify the change.
   name: Amazon Data Exchange Update Event Action Destination
   slug: amazon-data-exchange-update-event-action-destination-workflow
-artifact_total: 138
+artifact_total: 145
 collections:
 - collection_type: postman
   name: AWS Data Exchange API
@@ -448,72 +452,72 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-data-exchange/overview
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-auto-export-on-publish-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Auto Export On Publish
   type: Arazzo
   url: arazzo/amazon-data-exchange-auto-export-on-publish-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-browse-data-set-revisions-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Browse Data Set Revisions
   type: Arazzo
   url: arazzo/amazon-data-exchange-browse-data-set-revisions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-cancel-running-job-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Cancel Running Job
   type: Arazzo
   url: arazzo/amazon-data-exchange-cancel-running-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-delete-draft-revision-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Delete Draft Revision
   type: Arazzo
   url: arazzo/amazon-data-exchange-delete-draft-revision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-export-entitled-data-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Export Entitled Data
   type: Arazzo
   url: arazzo/amazon-data-exchange-export-entitled-data-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-export-revision-to-s3-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Export Revision To S3
   type: Arazzo
   url: arazzo/amazon-data-exchange-export-revision-to-s3-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-import-asset-from-signed-url-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Import Asset From Signed URL
   type: Arazzo
   url: arazzo/amazon-data-exchange-import-asset-from-signed-url-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-inspect-revision-assets-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Inspect Revision Assets
   type: Arazzo
   url: arazzo/amazon-data-exchange-inspect-revision-assets-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-publish-data-set-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Publish Data Set
   type: Arazzo
   url: arazzo/amazon-data-exchange-publish-data-set-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-rename-revision-asset-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Rename Revision Asset
   type: Arazzo
   url: arazzo/amazon-data-exchange-rename-revision-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-tag-new-data-set-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Tag New Data Set
   type: Arazzo
   url: arazzo/amazon-data-exchange-tag-new-data-set-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-untag-resource-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Untag Resource
   type: Arazzo
   url: arazzo/amazon-data-exchange-untag-resource-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-update-data-set-metadata-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Update Data Set Metadata
   type: Arazzo
   url: arazzo/amazon-data-exchange-update-data-set-metadata-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-exchange/arazzo/amazon-data-exchange-update-event-action-destination-workflow.yml
-  title: ''
+  title: Amazon Data Exchange Update Event Action Destination
   type: Arazzo
   url: arazzo/amazon-data-exchange-update-event-action-destination-workflow.yml
 - group: start
@@ -578,6 +582,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-data-exchange-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-data-exchange/terms/amazon-data-exchange-terms-of-service.yml
   title: ''
@@ -681,6 +689,21 @@ finops:
   slug: amazon-data-exchange-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-data-exchange.png
+integrations:
+- description: Primary storage integration for Data Exchange assets — used as both source for imports and destination for exports via job operations.
+  name: Amazon S3
+- description: Share Redshift tables and views directly through Data Exchange without copying data, enabling live query access for subscribers.
+  name: Amazon Redshift
+- description: Distribute Lake Formation data permissions through Data Exchange, giving subscribers governed access to data lake resources.
+  name: AWS Lake Formation
+- description: Expose API-based data products through Data Exchange, allowing subscribers to call APIs for real-time data access.
+  name: Amazon API Gateway
+- description: Catalog and transform Data Exchange S3 datasets using AWS Glue for ETL and data lake integration workflows.
+  name: AWS Glue
+- description: Query Data Exchange S3 snapshot data directly with SQL using Athena for serverless analytics on subscribed datasets.
+  name: Amazon Athena
+- description: Use third-party datasets from Data Exchange as training data for machine learning models in Amazon SageMaker.
+  name: Amazon SageMaker
 json_schemas:
 - name: AcceptDataGrantResponse
   property_count: 13
@@ -885,7 +908,7 @@ overview: 'Amazon Data Exchange is listed with 8 APIs on the [APIs.io](https://a
   The Amazon Data Exchange catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Data Exchange''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 56 more developer resources.'
+  Amazon Data Exchange''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 57 more developer resources.'
 plans:
 - name: Amazon Data Exchange Plans Pricing
   plan_count: 2
@@ -933,14 +956,14 @@ rules:
   slug: amazon-data-exchange-spectral-rules
 score:
   band: exemplar
-  composite: 77.3
+  composite: 77.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -950,7 +973,7 @@ score:
       weight: 0.1
     base: 75.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.33
+    uncapped: 77.54
   coverage:
     artifact_dirs: 43
     catalog_earned: 89.0
@@ -958,7 +981,7 @@ score:
     catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.2
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
@@ -966,7 +989,7 @@ score:
     developer_ergonomics: 80.2
     discoverability: 91.1
     operational_transparency: 71.4
-  previous_composite: 74.7
+  previous_composite: 77.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -981,9 +1004,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

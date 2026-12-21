@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -407,7 +411,7 @@ common:
   url: plans/humaans-io-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/humaans-io/capabilities/humaans-io-capability-edges.yml
-  title: ''
+  title: Humaans Business Capability Map
   type: CapabilityMap
   url: capabilities/humaans-io-capability-edges.yml
 - group: agent
@@ -440,119 +444,123 @@ common:
   type: Portal
   url: https://humaans.io
 - group: company
-  title: ''
+  title: Humaans Website
   type: Website
   url: https://humaans.io
 - group: docs
-  title: ''
+  title: Humaans Help Center
   type: Documentation
   url: https://docs.humaans.io
 - group: docs
-  title: ''
+  title: Humaans API Reference
   type: Documentation
   url: https://docs.humaans.io/api/
 - group: start
-  title: ''
+  title: API Introduction
   type: GettingStarted
   url: https://docs.humaans.io/api/introduction
 - group: start
-  title: ''
+  title: Humaans App
   type: Login
   url: https://app.humaans.io
 - group: start
-  title: ''
+  title: Get Started
   type: Signup
   url: https://humaans.io/get-started
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://humaans.io/pricing
+- group: build
+  title: Integrations Directory
+  type: Integrations
+  url: https://humaans.io/integrations
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://humaans.io/security
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://humaans.io/legal/privacy-policy
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://humaans.io/legal/terms-of-service
 - group: docs
-  title: ''
+  title: Data Processing Agreement
   type: Documentation
   url: https://humaans.io/legal/dpa
 - group: docs
-  title: ''
+  title: Sub-processors
   type: Documentation
   url: https://humaans.io/legal/sub-processors
 - group: company
-  title: ''
+  title: Humaans Blog
   type: Blog
   url: https://humaans.io/blog
 - group: other
-  title: ''
+  title: Customer Stories
   type: CaseStudies
   url: https://humaans.io/customers
 - group: company
-  title: ''
+  title: About Humaans
   type: About
   url: https://humaans.io/about
 - group: company
-  title: ''
+  title: Careers at Humaans
   type: Careers
   url: https://humaans.io/careers
 - group: operate
-  title: ''
+  title: Contact
   type: Contact
   url: https://humaans.io/contact
 - group: operate
-  title: ''
+  title: Humaans Support
   type: Support
   url: mailto:hi@humaans.io
 - group: company
-  title: ''
+  title: Humaans on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/humaans
 - group: company
-  title: ''
+  title: Humaans on X
   type: Twitter
   url: https://twitter.com/humaans_io
 - group: build
-  title: ''
+  title: Humaans on GitHub
   type: GitHubOrganization
   url: https://github.com/humaans
 - group: build
-  title: ''
+  title: figbird (Feathers data fetching for React)
   type: SDKs
   url: https://github.com/humaans/figbird
 - group: build
-  title: ''
+  title: next-img (Next.js image plugin)
   type: SDKs
   url: https://github.com/humaans/next-img
 - group: build
-  title: ''
+  title: react-machine (state machine hook)
   type: SDKs
   url: https://github.com/humaans/react-machine
 - group: build
-  title: ''
+  title: react-space-router (Space router for React)
   type: SDKs
   url: https://github.com/humaans/react-space-router
 - group: build
-  title: ''
+  title: workalendar (worldwide holidays/workdays toolkit)
   type: Tools
   url: https://github.com/humaans/workalendar
 - group: other
-  title: ''
+  title: Humaans iOS App
   type: Application
   url: https://apps.apple.com/app/humaans/id1610537316
 - group: other
-  title: ''
+  title: Humaans Android App
   type: Application
   url: https://play.google.com/store/apps/details?id=io.humaans
 - group: other
-  title: ''
+  title: Humaans on G2
   type: Review
   url: https://www.g2.com/products/humaans/reviews
 - group: other
@@ -608,12 +616,12 @@ overview: 'Humaans publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Humaans catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Humaans'' developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 31 more developer resources.'
+  Humaans'' developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 32 more developer resources.'
 plans:
 - name: Humaans Plans Pricing
   plan_count: 3
   slug: humaans-io-plans-pricing
-random_paper: 2
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -629,14 +637,14 @@ rules:
   slug: humaans-io-rules
 score:
   band: developing
-  composite: 51.6
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.74
+      contribution: 1.98
       facet: regulatory
       mean: 18.8
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -646,7 +654,7 @@ score:
       weight: 0.1
     base: 50.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.56
+    uncapped: 51.8
   coverage:
     artifact_dirs: 24
     catalog_earned: 53.5
@@ -654,7 +662,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 13.6
@@ -670,7 +678,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 51.9
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     contracts:
@@ -684,9 +692,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

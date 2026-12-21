@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -397,7 +401,7 @@ apis:
   description: The property type indicates the type of property (residential, commerical, etc.). Subtype indicates a specific type of property type. There are separate endpoints for getting property types and proper
   name: SkySlope Property Types API
   slug: skyslope-property-types-api
-artifact_total: 97
+artifact_total: 217
 collections:
 - collection_type: open
   name: SkySlope Partnership API Reference Agents, Listings API
@@ -442,6 +446,10 @@ collections:
   name: SkySlope Partnership API Reference Agents, Listings Webhooks API
   slug: open-skyslope-webhooks-api
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://breeze.skyslope.com/login/email
 - group: design
   href: https://artifacts.apis.io/skyslope/rules/skyslope-rules.yml
   title: ''
@@ -551,7 +559,7 @@ common:
   url: https://skyslope.com/feed/
 - group: other
   href: https://artifacts.apis.io/skyslope/capabilities/skyslope-capability-edges.yml
-  title: ''
+  title: SkySlope Business Capability Map
   type: CapabilityMap
   url: capabilities/skyslope-capability-edges.yml
 - group: agent
@@ -568,6 +576,10 @@ common:
   title: ''
   type: Website
   url: https://skyslope.com
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://forms.skyslope.com/partner/api/docs
 - group: company
   title: ''
   type: LinkedIn
@@ -580,6 +592,10 @@ common:
   title: ''
   type: Documentation
   url: https://skyslope.com/general/unlocking-the-power-of-your-data/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://skyslope.com/integrations/
 - group: commercial
   href: https://artifacts.apis.io/skyslope/plans/skyslope-plans-pricing.yml
   title: ''
@@ -607,9 +623,369 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/skyslope.png
 json_schemas:
+- name: AddAdditionalCommissionInformationLogToSaleForm
+  property_count: 2
+  slug: skyslope-add-additional-commission-information-log-to-sale-form
+- name: AddCommissionReferralToListingForm
+  property_count: 4
+  slug: skyslope-add-commission-referral-to-listing-form
+- name: AddCommissionReferralToSaleForm
+  property_count: 5
+  slug: skyslope-add-commission-referral-to-sale-form
+- name: AddCommissionToListingForm
+  property_count: 10
+  slug: skyslope-add-commission-to-listing-form
+- name: AddCommissionsToSaleForm
+  property_count: 12
+  slug: skyslope-add-commissions-to-sale-form
+- name: AddDocumentToListingForm
+  property_count: 2
+  slug: skyslope-add-document-to-listing-form
+- name: AddDocumentToSaleForm
+  property_count: 2
+  slug: skyslope-add-document-to-sale-form
+- name: AddListingTransactionCoordinatorForm
+  property_count: 16
+  slug: skyslope-add-listing-transaction-coordinator-form
+- name: AddReferringAgentToListingForm
+  property_count: 13
+  slug: skyslope-add-referring-agent-to-listing-form
+- name: BulkExportStreamingResponse
+  property_count: 2
+  slug: skyslope-bulk-export-streaming-response
+- name: ConvertListingToSaleForm
+  property_count: 14
+  slug: skyslope-convert-listing-to-sale-form
+- name: CopyChecklistsForm
+  property_count: 4
+  slug: skyslope-copy-checklists-form
+- name: CreateOfficeForm
+  property_count: 8
+  slug: skyslope-create-office-form
+- name: DirectoryContactForm
+  property_count: 14
+  slug: skyslope-directory-contact-form
+- name: EditCommissionLogForm
+  property_count: 2
+  slug: skyslope-edit-commission-log-form
+- name: LinkedResponseOfAddAdditionalCommissionInformationLogToSaleResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-add-additional-commission-information-log-to-sale-response
+- name: LinkedResponseOfAddCommissionReferralToListing
+  property_count: 3
+  slug: skyslope-linked-response-of-add-commission-referral-to-listing
+- name: LinkedResponseOfAddCommissionReferralToSale
+  property_count: 3
+  slug: skyslope-linked-response-of-add-commission-referral-to-sale
+- name: LinkedResponseOfAddCommissionToListingResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-add-commission-to-listing-response
+- name: LinkedResponseOfAddDocumentToListingChecklistItemResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-add-document-to-listing-checklist-item-response
+- name: LinkedResponseOfAddDocumentToListingResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-add-document-to-listing-response
+- name: LinkedResponseOfAddDocumentToSaleResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-add-document-to-sale-response
+- name: LinkedResponseOfAddMiscellaneousContactToListingResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-add-miscellaneous-contact-to-listing-response
+- name: LinkedResponseOfAddMiscellaneousContactToSaleResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-add-miscellaneous-contact-to-sale-response
+- name: LinkedResponseOfAddOtherSideAgentContactToSaleResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-add-other-side-agent-contact-to-sale-response
+- name: LinkedResponseOfAddReferringAgentToListingResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-add-referring-agent-to-listing-response
+- name: LinkedResponseOfCopyChecklistsResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-copy-checklists-response
+- name: LinkedResponseOfCreateDirectoryContactResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-create-directory-contact-response
+- name: LinkedResponseOfCreateOfficeResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-create-office-response
+- name: LinkedResponseOfDeactivateOfficeResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-deactivate-office-response
+- name: LinkedResponseOfDeleteCommissionLogResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-delete-commission-log-response
+- name: LinkedResponseOfEditCommissionLogResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-edit-commission-log-response
+- name: LinkedResponseOfGetAddAttorneyContactToSaleFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-attorney-contact-to-sale-form-response
+- name: LinkedResponseOfGetAddCommissionToListingFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-commission-to-listing-form-response
+- name: LinkedResponseOfGetAddCommissionsToSaleFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-commissions-to-sale-form-response
+- name: LinkedResponseOfGetAddDocumentToListingFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-document-to-listing-form-response
+- name: LinkedResponseOfGetAddDocumentoToSaleFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-documento-to-sale-form-response
+- name: LinkedResponseOfGetAddHomeWarrantyContactToSaleFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-home-warranty-contact-to-sale-form-response
+- name: LinkedResponseOfGetAddHomeWarrantyToListingFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-home-warranty-to-listing-form-response
+- name: LinkedResponseOfGetAddMiscellaneousContactToListingFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-miscellaneous-contact-to-listing-form-response
+- name: LinkedResponseOfGetAddMiscellaneousContactToSaleFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-miscellaneous-contact-to-sale-form-response
+- name: LinkedResponseOfGetAddOtherSideAgentContactToSaleFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-other-side-agent-contact-to-sale-form-response
+- name: LinkedResponseOfGetAddReferringAgentToListingFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-referring-agent-to-listing-form-response
+- name: LinkedResponseOfGetAddSellerToListingFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-add-seller-to-listing-form-response
+- name: LinkedResponseOfGetAdditionalCommissionInformationLogToSaleResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-additional-commission-information-log-to-sale-response
+- name: LinkedResponseOfGetCdaDocumentDataResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-cda-document-data-response
+- name: LinkedResponseOfGetChecklistTypesResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-checklist-types-response
+- name: LinkedResponseOfGetChecklistTypesResponse2
+  property_count: 3
+  slug: skyslope-linked-response-of-get-checklist-types-response2
+- name: LinkedResponseOfGetContactsResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-contacts-response
+- name: LinkedResponseOfGetListingCommissionReferralFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-listing-commission-referral-form-response
+- name: LinkedResponseOfGetListingDocumentResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-listing-document-response
+- name: LinkedResponseOfGetListingDocumentsResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-listing-documents-response
+- name: LinkedResponseOfGetListingReferringAgentResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-listing-referring-agent-response
+- name: LinkedResponseOfGetListingTransactionCoordinatorsResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-listing-transaction-coordinators-response
+- name: LinkedResponseOfGetSaleCommissionReferralFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-sale-commission-referral-form-response
+- name: LinkedResponseOfGetSaleDocumentResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-sale-document-response
+- name: LinkedResponseOfGetSaleDocumentsResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-sale-documents-response
+- name: LinkedResponseOfGetUpdateListingCoAgentsFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-update-listing-co-agents-form-response
+- name: LinkedResponseOfGetUpdateListingCommissionsFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-update-listing-commissions-form-response
+- name: LinkedResponseOfGetUpdateListingPropertyFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-update-listing-property-form-response
+- name: LinkedResponseOfGetUpdateListingReferringAgentFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-update-listing-referring-agent-form-response
+- name: LinkedResponseOfGetUpdateSaleCoAgentsFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-update-sale-co-agents-form-response
+- name: LinkedResponseOfGetUpdateSaleCommissionBreakdownsFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-update-sale-commission-breakdowns-form-response
+- name: LinkedResponseOfGetUpdateSaleCommissionSplitFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-update-sale-commission-split-form-response
+- name: LinkedResponseOfGetUpdateSaleCommissionsFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-update-sale-commissions-form-response
+- name: LinkedResponseOfGetUpdateSalePropertyFormResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-update-sale-property-form-response
+- name: LinkedResponseOfGetUserResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-user-response
+- name: LinkedResponseOfGetUsersResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-get-users-response
+- name: LinkedResponseOfPatchContactResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-patch-contact-response
+- name: LinkedResponseOfPatchEarnestMoneyDepositResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-patch-earnest-money-deposit-response
+- name: LinkedResponseOfPatchListingDocumentResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-patch-listing-document-response
+- name: LinkedResponseOfPatchOfficeResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-patch-office-response
+- name: LinkedResponseOfPatchSaleDocumentResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-patch-sale-document-response
+- name: LinkedResponseOfRemoveListingTransactionCoordinatorResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-remove-listing-transaction-coordinator-response
+- name: LinkedResponseOfResult
+  property_count: 3
+  slug: skyslope-linked-response-of-result
+- name: LinkedResponseOfResult2
+  property_count: 3
+  slug: skyslope-linked-response-of-result2
+- name: LinkedResponseOfResult3
+  property_count: 3
+  slug: skyslope-linked-response-of-result3
+- name: LinkedResponseOfStagePatchResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-stage-patch-response
+- name: LinkedResponseOfUnaasignDocumentFromListingChecklistItemResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-unaasign-document-from-listing-checklist-item-response
+- name: LinkedResponseOfUpdateChecklistTypeResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-checklist-type-response
+- name: LinkedResponseOfUpdateListingAgentResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-listing-agent-response
+- name: LinkedResponseOfUpdateListingChecklistItemStatusResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-listing-checklist-item-status-response
+- name: LinkedResponseOfUpdateListingChecklistTypeResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-listing-checklist-type-response
+- name: LinkedResponseOfUpdateListingCoAgentsResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-listing-co-agents-response
+- name: LinkedResponseOfUpdateListingCustomFieldsResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-listing-custom-fields-response
+- name: LinkedResponseOfUpdateListingOfficeResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-listing-office-response
+- name: LinkedResponseOfUpdateListingPropertyResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-listing-property-response
+- name: LinkedResponseOfUpdateOfficeResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-office-response
+- name: LinkedResponseOfUpdateSaleAgentResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-sale-agent-response
+- name: LinkedResponseOfUpdateSaleCoAgentsResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-sale-co-agents-response
+- name: LinkedResponseOfUpdateSaleCommissionBreakdownResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-sale-commission-breakdown-response
+- name: LinkedResponseOfUpdateSaleCommissionSplitResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-sale-commission-split-response
+- name: LinkedResponseOfUpdateSaleCommissionsResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-sale-commissions-response
+- name: LinkedResponseOfUpdateSaleCustomFieldsResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-sale-custom-fields-response
+- name: LinkedResponseOfUpdateSaleOfficeResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-sale-office-response
+- name: LinkedResponseOfUpdateSalePropertyResponse
+  property_count: 3
+  slug: skyslope-linked-response-of-update-sale-property-response
+- name: ListingForm
+  property_count: 16
+  slug: skyslope-listing-form
+- name: MiscellaneousContactDTO
+  property_count: 14
+  slug: skyslope-miscellaneous-contact-dto
 - name: RESOOffer
   property_count: 7
   slug: skyslope-resooffer
+- name: SellerDTO
+  property_count: 14
+  slug: skyslope-seller-dto
+- name: SetCdaDocumentDataForm
+  property_count: 2
+  slug: skyslope-set-cda-document-data-form
+- name: TwoTieredCommissionPayloadDto
+  property_count: 3
+  slug: skyslope-two-tiered-commission-payload-dto
+- name: UpdateListingAgentForm
+  property_count: 1
+  slug: skyslope-update-listing-agent-form
+- name: UpdateListingChecklistTypeForm
+  property_count: 1
+  slug: skyslope-update-listing-checklist-type-form
+- name: UpdateListingCoAgentsForm
+  property_count: 1
+  slug: skyslope-update-listing-co-agents-form
+- name: UpdateListingCommissionsForm
+  property_count: 10
+  slug: skyslope-update-listing-commissions-form
+- name: UpdateListingCustomFieldsForm
+  property_count: 5
+  slug: skyslope-update-listing-custom-fields-form
+- name: UpdateListingOfficeForm
+  property_count: 1
+  slug: skyslope-update-listing-office-form
+- name: UpdateListingPropertyForm
+  property_count: 12
+  slug: skyslope-update-listing-property-form
+- name: UpdateListingReferringAgentForm
+  property_count: 13
+  slug: skyslope-update-listing-referring-agent-form
+- name: UpdateListingsForm
+  property_count: 13
+  slug: skyslope-update-listings-form
+- name: UpdateOfficeForm
+  property_count: 8
+  slug: skyslope-update-office-form
+- name: UpdateSaleAgentForm
+  property_count: 1
+  slug: skyslope-update-sale-agent-form
+- name: UpdateSaleChecklistTypeForm
+  property_count: 1
+  slug: skyslope-update-sale-checklist-type-form
+- name: UpdateSaleCoAgentsForm
+  property_count: 1
+  slug: skyslope-update-sale-co-agents-form
+- name: UpdateSaleCommissionBreakdownForm
+  property_count: 1
+  slug: skyslope-update-sale-commission-breakdown-form
+- name: UpdateSaleCommissionSplitForm
+  property_count: 1
+  slug: skyslope-update-sale-commission-split-form
+- name: UpdateSaleCommissionsForm
+  property_count: 12
+  slug: skyslope-update-sale-commissions-form
+- name: UpdateSaleCustomFieldsForm
+  property_count: 3
+  slug: skyslope-update-sale-custom-fields-form
+- name: UpdateSaleOfficeForm
+  property_count: 1
+  slug: skyslope-update-sale-office-form
+- name: UpdateSalePropertyForm
+  property_count: 11
+  slug: skyslope-update-sale-property-form
 jsonld:
 - class_count: 120
   name: Skyslope Context
@@ -626,39 +1002,39 @@ overview: 'SkySlope publishes 3 API contracts, indexed on the [APIs.io](https://
   The SkySlope catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SkySlope''s developer surface includes support, pricing, engineering blog, getting-started guide, authentication, documentation, and 27 more developer resources.'
+  SkySlope''s developer surface includes support, pricing, engineering blog, getting-started guide, authentication, documentation, and 30 more developer resources.'
 plans:
 - name: SkySlope Plans Pricing
   plan_count: 3
   slug: skyslope-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: SkySlope Rate Limits
   slug: skyslope-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: SkySlope API Rules
-  rule_count: 66
+  rule_count: 65
   severity_counts:
-    error: 43
+    error: 40
     hint: 0
-    info: 5
-    warn: 18
+    info: 4
+    warn: 21
   slug: skyslope-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -666,22 +1042,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.43
+    base: 54.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.25
+    uncapped: 54.1
   coverage:
     artifact_dirs: 32
-    catalog_earned: 68.2
+    catalog_earned: 71.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.9
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 24.5
+  delta: 4.9
   facets:
-    access_clarity: 31.9
+    access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 75.1
-    developer_ergonomics: 55.2
+    contract_quality: 77.8
+    developer_ergonomics: 64.5
     discoverability: 80.4
     operational_transparency: 7.1
   needs_work:
@@ -690,7 +1066,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.7
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -706,10 +1082,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

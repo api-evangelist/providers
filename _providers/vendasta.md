@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 127
   human_in_the_loop: 0
@@ -1691,7 +1695,7 @@ common:
   url: https://www.vendasta.com/feed/
 - group: other
   href: https://artifacts.apis.io/vendasta/capabilities/vendasta-capability-edges.yml
-  title: ''
+  title: Vendasta Business Capability Map
   type: CapabilityMap
   url: capabilities/vendasta-capability-edges.yml
 - group: auth
@@ -1887,11 +1891,6 @@ common:
   title: ''
   type: Login
   url: https://login-prod.apigateway.co/account-selector/login?serviceProviderId=AA
-- group: other
-  href: https://artifacts.apis.io/vendasta/openapi/vendasta-scim-openapi.yml
-  title: ''
-  type: SCIM
-  url: openapi/vendasta-scim-openapi.yml
 - group: operate
   href: https://artifacts.apis.io/vendasta/deprecation/vendasta-deprecation-policy.yml
   title: ''
@@ -1925,7 +1924,7 @@ overview: 'Vendasta publishes 31 API contracts, indexed on the [APIs.io](https:/
   The Vendasta catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Vendasta''s developer surface includes engineering blog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 41 more developer resources.'
+  Vendasta''s developer surface includes engineering blog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 40 more developer resources.'
 plans:
 - name: Vendasta Plans Pricing
   plan_count: 4
@@ -1958,24 +1957,24 @@ scopes:
   summary_line: 73 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 77.6
+  composite: 74.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.29
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 43.7
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 67.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.57
+    uncapped: 74.58
   coverage:
     artifact_dirs: 39
     catalog_earned: 67.5
@@ -1983,7 +1982,7 @@ score:
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -3.0
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
@@ -2002,7 +2001,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 77.5
+  previous_composite: 77.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2018,13 +2017,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 43.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/vendasta/vendasta-2026-08-17T080435.png
 security:
 - kind: authentication

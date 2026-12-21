@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1985
   human_in_the_loop: 18
@@ -2927,7 +2931,7 @@ common:
   url: vendor-facets/shopify-vendor-facets.yml
 - group: other
   href: https://artifacts.apis.io/shopify/capabilities/shopify-capability-edges.yml
-  title: ''
+  title: Shopify Business Capability Map
   type: CapabilityMap
   url: capabilities/shopify-capability-edges.yml
 - group: auth
@@ -2956,112 +2960,112 @@ common:
   url: https://www.postman.com/kinlaneapi/shopify/overview
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-add-variant-to-product-workflow.yml
-  title: ''
+  title: Shopify Add a Variant to an Existing Product
   type: Arazzo
   url: arazzo/shopify-add-variant-to-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-archive-stale-product-workflow.yml
-  title: ''
+  title: Shopify Archive a Stale Product
   type: Arazzo
   url: arazzo/shopify-archive-stale-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-cancel-and-refund-order-workflow.yml
-  title: ''
+  title: Shopify Cancel and Restock an Order
   type: Arazzo
   url: arazzo/shopify-cancel-and-refund-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-close-and-archive-order-workflow.yml
-  title: ''
+  title: Shopify Tag and Close an Order
   type: Arazzo
   url: arazzo/shopify-close-and-archive-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-create-collection-with-product-workflow.yml
-  title: ''
+  title: Shopify Create Collection With a Product
   type: Arazzo
   url: arazzo/shopify-create-collection-with-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-create-customer-with-address-workflow.yml
-  title: ''
+  title: Shopify Create Customer With Address
   type: Arazzo
   url: arazzo/shopify-create-customer-with-address-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-create-order-and-fulfill-workflow.yml
-  title: ''
+  title: Shopify Create Order and Fulfill
   type: Arazzo
   url: arazzo/shopify-create-order-and-fulfill-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-create-product-with-variant-workflow.yml
-  title: ''
+  title: Shopify Create Product With Variant
   type: Arazzo
   url: arazzo/shopify-create-product-with-variant-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-find-collection-and-list-products-workflow.yml
-  title: ''
+  title: Shopify Find Collection and List Its Products
   type: Arazzo
   url: arazzo/shopify-find-collection-and-list-products-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-fulfill-existing-order-workflow.yml
-  title: ''
+  title: Shopify Fulfill an Existing Order
   type: Arazzo
   url: arazzo/shopify-fulfill-existing-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-launch-product-with-stock-workflow.yml
-  title: ''
+  title: Shopify Launch a Product With Stock
   type: Arazzo
   url: arazzo/shopify-launch-product-with-stock-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-quote-to-paid-order-workflow.yml
-  title: ''
+  title: Shopify Quote to Paid Order
   type: Arazzo
   url: arazzo/shopify-quote-to-paid-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-register-webhook-workflow.yml
-  title: ''
+  title: Shopify Register a Webhook Subscription
   type: Arazzo
   url: arazzo/shopify-register-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-restock-product-variant-workflow.yml
-  title: ''
+  title: Shopify Restock a Product Variant
   type: Arazzo
   url: arazzo/shopify-restock-product-variant-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-set-inventory-at-location-workflow.yml
-  title: ''
+  title: Shopify Set Inventory at a Location
   type: Arazzo
   url: arazzo/shopify-set-inventory-at-location-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-tag-order-by-fulfillment-status-workflow.yml
-  title: ''
+  title: Shopify Tag an Order by Fulfillment Status
   type: Arazzo
   url: arazzo/shopify-tag-order-by-fulfillment-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-update-fulfillment-tracking-workflow.yml
-  title: ''
+  title: Shopify Update Fulfillment Tracking
   type: Arazzo
   url: arazzo/shopify-update-fulfillment-tracking-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-update-inventory-item-cost-workflow.yml
-  title: ''
+  title: Shopify Update an Inventory Item Cost
   type: Arazzo
   url: arazzo/shopify-update-inventory-item-cost-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-upsert-customer-by-email-workflow.yml
-  title: ''
+  title: Shopify Upsert a Customer by Email
   type: Arazzo
   url: arazzo/shopify-upsert-customer-by-email-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-upsert-customer-then-order-workflow.yml
-  title: ''
+  title: Shopify Upsert Customer Then Place Order
   type: Arazzo
   url: arazzo/shopify-upsert-customer-then-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-upsert-product-by-title-workflow.yml
-  title: ''
+  title: Shopify Upsert a Product by Title
   type: Arazzo
   url: arazzo/shopify-upsert-product-by-title-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shopify/arazzo/shopify-upsert-webhook-by-topic-workflow.yml
-  title: ''
+  title: Shopify Upsert a Webhook by Topic
   type: Arazzo
   url: arazzo/shopify-upsert-webhook-by-topic-workflow.yml
 - group: company
@@ -3069,23 +3073,23 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/shopify
 - group: docs
-  title: ''
+  title: Shopify developer documentation
   type: Documentation
   url: https://shopify.dev/docs
 - group: design
-  title: ''
+  title: About Shopify API versioning
   type: Versioning
   url: https://shopify.dev/docs/api/usage/versioning
 - group: auth
-  title: ''
+  title: Shopify API authentication
   type: Authentication
   url: https://shopify.dev/docs/api/usage/authentication
 - group: build
-  title: ''
+  title: Shopify CLI
   type: CLI
   url: https://shopify.dev/docs/api/shopify-cli
 - group: docs
-  title: ''
+  title: Shopify API, libraries, and tools
   type: Documentation
   url: https://shopify.dev/docs/api
 - group: start
@@ -3243,7 +3247,7 @@ common:
   url: well-known/shopify-security.txt
 - group: agent
   href: https://artifacts.apis.io/shopify/mcp/shopify-mcp.yml
-  title: ''
+  title: Shopify Global Catalog MCP (remote) + Storefront/Cart/Checkout MCP + Dev MCP (stdio)
   type: MCPServer
   url: mcp/shopify-mcp.yml
 - group: build
@@ -3253,7 +3257,7 @@ common:
   url: mcp/shopify-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/shopify/skills/_index.yml
-  title: ''
+  title: Shopify AI Toolkit — 21 provider-published Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: other
@@ -3307,7 +3311,7 @@ common:
   url: conventions/shopify-conventions.yml
 - group: design
   href: https://artifacts.apis.io/shopify/conventions/shopify-conventions.yml
-  title: ''
+  title: UCP idempotency-key, required on cancel_cart / complete_checkout / cancel_checkout
   type: Idempotency
   url: conventions/shopify-conventions.yml
 - group: start
@@ -3337,7 +3341,7 @@ common:
   url: data-model/shopify-data-model.yml
 - group: design
   href: https://artifacts.apis.io/shopify/asyncapi/shopify-webhooks.yml
-  title: ''
+  title: Shopify webhook catalog — 206 topics across 65 resource groups
   type: Webhooks
   url: asyncapi/shopify-webhooks.yml
 - group: commercial
@@ -3352,7 +3356,7 @@ common:
   url: rate-limits/shopify-rate-limits.yml
 - group: docs
   href: https://artifacts.apis.io/shopify/graphql/shopify-storefront-api.graphql
-  title: ''
+  title: Shopify Storefront API GraphQL SDL (414 types)
   type: GraphQL
   url: graphql/shopify-storefront-api.graphql
 - group: commercial
@@ -3389,27 +3393,27 @@ common:
   type: AIPreferences
   url: ai-preferences/shopify-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/shopify/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/shopify/liquid-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/shopify/Shopify-AI-Toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/shopify/ucp-cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/shopify/shop-cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/shopify/shop
 created: '2024-04-14'
@@ -3510,7 +3514,7 @@ plans:
 - name: Shopify Price Estimates
   plan_count: 0
   slug: shopify-price-estimates
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 7
   name: Shopify Rate Limits
@@ -3558,14 +3562,14 @@ scopes:
   summary_line: 137 scopes · authorization_code/token_exchange
 score:
   band: exemplar
-  composite: 83.8
+  composite: 85.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.24
+      contribution: 4.4
       facet: regulatory
       mean: 19.5
-      score: 41.1
+      score: 48.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -3575,7 +3579,7 @@ score:
       weight: 0.1
     base: 81.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.8
+    uncapped: 84.96
   coverage:
     artifact_dirs: 55
     catalog_earned: 91.5
@@ -3583,7 +3587,7 @@ score:
     catalog_gap: 23.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 93.6
     contract_governance: 47.0
@@ -3611,12 +3615,16 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 41.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 48.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

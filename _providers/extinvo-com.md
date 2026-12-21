@@ -37,7 +37,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/extinvo-com/capabilities/extinvo-com-capability-edges.yml
-  title: ''
+  title: Extinvo Business Capability Map
   type: CapabilityMap
   url: capabilities/extinvo-com-capability-edges.yml
 - group: agent

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 0
@@ -57,101 +61,405 @@ apis:
   baseurl_source: declared
   description: Application Agent Credential management
   name: Indykite Application Agent Credentials API
+  phrasing_intents:
+  - id: listApplicationAgentCredentials
+    intent: List application agent credentials
+    question: Which application agent credentials exist in my project?
+  - id: createApplicationAgentCredential
+    intent: Register application agent credentials
+    question: How do I register a new credential for an application agent?
+  - id: deleteApplicationAgentCredential
+    intent: Delete an application agent credential
+    question: How do I remove an application agent credential?
+  - id: getApplicationAgentCredential
+    intent: Get an application agent credential
+    question: What are the details of one application agent credential?
+  phrasing_ops: 4
   slug: indykite-application-agent-credentials-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Application Agent CRUD operations
   name: Indykite Application Agents API
+  phrasing_intents:
+  - id: listApplicationAgents
+    intent: List application agents in a project
+    question: Which application agents exist in my project?
+  - id: createApplicationAgent
+    intent: Create an application agent
+    question: How do I create an agent for my application?
+  - id: deleteApplicationAgent
+    intent: Delete an application agent
+    question: How do I delete an application agent?
+  - id: getApplicationAgent
+    intent: Read an application agent
+    question: What API permissions does an application agent have?
+  - id: updateApplicationAgent
+    intent: Update an application agent
+    question: How do I change the API permissions of an existing application agent?
+  phrasing_ops: 5
   slug: indykite-application-agents-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Application and agent management
   name: Indykite Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List applications in a project
+    question: Which applications exist in my project?
+  - id: createApplication
+    intent: Create an application
+    question: How do I create a new application in a project?
+  - id: deleteApplication
+    intent: Delete an application
+    question: How do I delete an application?
+  - id: getApplication
+    intent: Read an application
+    question: What are the details of a specific application?
+  - id: updateApplication
+    intent: Update an application
+    question: How do I rename an existing application?
+  phrasing_ops: 5
   slug: indykite-applications-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: KBAC and ContX IQ Policies CRUD operations
   name: Indykite Authorization Policies API
+  phrasing_intents:
+  - id: listAuthorizationPolicies
+    intent: List authorization policies
+    question: Which authorization policies exist in my project?
+  - id: createAuthorizationPolicy
+    intent: Create an authorization policy
+    question: How do I create a policy that enforces authorization rules for my application?
+  - id: deleteAuthorizationPolicy
+    intent: Delete an authorization policy
+    question: How do I delete an authorization policy?
+  - id: getAuthorizationPolicy
+    intent: Read an authorization policy
+    question: What does a specific authorization policy contain?
+  - id: updateAuthorizationPolicy
+    intent: Update an authorization policy
+    question: How do I change the policy or status of an existing authorization policy?
+  phrasing_ops: 5
   slug: indykite-authorization-policies-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Capture REST API represents the service interface for data capture.
   name: Indykite Capture API
+  phrasing_intents:
+  - id: createCaptureV1Node
+    intent: Upsert nodes in the capture graph
+    question: How do I create or update nodes in the capture graph?
+  - id: createCaptureV1NodesDelete
+    intent: Delete nodes from the capture graph
+    question: How do I delete nodes from the capture graph?
+  - id: createCaptureV1NodesPropertiesDelete
+    intent: Delete node properties
+    question: How do I delete properties from nodes?
+  - id: createCaptureV1NodesPropertiesMetadataDelete
+    intent: Delete node property metadata
+    question: How do I delete metadata on node properties?
+  - id: createCaptureV1Relationship
+    intent: Upsert relationships
+    question: How do I create or update relationships between nodes?
+  - id: createCaptureV1RelationshipsDelete
+    intent: Delete relationships
+    question: How do I delete relationships between nodes?
+  - id: createCaptureV1RelationshipsPropertiesDelete
+    intent: Delete relationship properties
+    question: How do I delete properties on relationships?
+  phrasing_ops: 7
   slug: indykite-capture-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: ContX IQ API supports CRUD operations on IKG which cooperates with authorization engine.
   name: Indykite ContX IQ API
+  phrasing_intents:
+  - id: createContxIqV1Execute
+    intent: Execute a ContX IQ query
+    question: How do I run a ContX IQ query and get its results?
+  phrasing_ops: 1
   slug: indykite-contx-iq-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: The Deprecated API from Indykite — 2 operation(s) for deprecated.
   name: Indykite Deprecated API
+  phrasing_intents:
+  - id: createAccessV1WhatAuthorized
+    intent: Check what a subject is authorized to do
+    question: What resources is a given subject allowed to act on?
+  - id: createAccessV1WhoAuthorized
+    intent: Find who is authorized to act on resources
+    question: Which users are allowed to perform certain actions on a resource?
+  phrasing_ops: 2
   slug: indykite-deprecated-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Entity Matching Pipeline configuration
   name: Indykite Entity Matching API
+  phrasing_intents:
+  - id: listEntityMatchingPipelines
+    intent: List entity matching pipelines
+    question: Which entity matching pipelines exist in my project?
+  - id: createEntityMatchingPipeline
+    intent: Create an entity matching pipeline
+    question: How do I create a pipeline that matches entities above a similarity score?
+  - id: deleteEntityMatchingPipeline
+    intent: Delete an entity matching pipeline
+    question: How do I delete an entity matching pipeline?
+  - id: getEntityMatchingPipeline
+    intent: Get an entity matching pipeline
+    question: What similarity cutoff does a matching pipeline use?
+  - id: updateEntityMatchingPipeline
+    intent: Update an entity matching pipeline
+    question: Can I raise the similarity cutoff on an existing matching pipeline?
+  - id: getPipelinesPropertyMapping
+    intent: Get suggested property mappings for a pipeline
+    question: What property mappings does the system suggest for a matching pipeline?
+  - id: createPipelinesRun
+    intent: Run an entity matching pipeline
+    question: How do I kick off an entity matching run?
+  - id: getPipelinesByIdStatus
+    intent: Check a matching pipeline's status
+    question: Is my entity matching run still in progress?
+  phrasing_ops: 8
   slug: indykite-entity-matching-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Event Sink configuration
   name: Indykite Event Sinks API
+  phrasing_intents:
+  - id: listEventSinks
+    intent: List event sinks in a project
+    question: Which event sinks are configured in my project?
+  - id: createEventSink
+    intent: Create an event sink
+    question: How do I send change data capture events to a destination?
+  - id: deleteEventSink
+    intent: Delete an event sink
+    question: How do I remove an event sink?
+  - id: getEventSink
+    intent: Read an event sink
+    question: What routes and providers does an event sink have?
+  - id: updateEventSink
+    intent: Update an event sink
+    question: How do I change the routes of an existing event sink?
+  phrasing_ops: 5
   slug: indykite-event-sinks-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: External Data Resolver configuration
   name: Indykite External Data Resolver API
+  phrasing_intents:
+  - id: listExternalDataResolvers
+    intent: List external data resolvers
+    question: Which external data resolvers are configured in my project?
+  - id: createExternalDataResolver
+    intent: Create an external data resolver
+    question: How do I call an external API from a resolver?
+  - id: deleteExternalDataResolver
+    intent: Delete an external data resolver
+    question: How do I remove an external data resolver?
+  - id: getExternalDataResolver
+    intent: Read an external data resolver
+    question: What URL and method does a given external data resolver use?
+  - id: updateExternalDataResolver
+    intent: Update an external data resolver
+    question: How do I change the URL an external data resolver calls?
+  phrasing_ops: 5
   slug: indykite-external-data-resolver-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Knowledge Query management
   name: Indykite Knowledge Queries API
+  phrasing_intents:
+  - id: listKnowledgeQueries
+    intent: List knowledge queries in a project
+    question: Which knowledge queries are defined in my project?
+  - id: createKnowledgeQuery
+    intent: Create a knowledge query
+    question: How do I define a new knowledge query that filters data?
+  - id: deleteKnowledgeQuery
+    intent: Delete a knowledge query
+    question: How do I remove a knowledge query?
+  - id: getKnowledgeQuery
+    intent: Read a knowledge query
+    question: What does a particular knowledge query contain?
+  - id: updateKnowledgeQuery
+    intent: Update a knowledge query
+    question: How do I change the query behind an existing knowledge query?
+  phrasing_ops: 5
   slug: indykite-knowledge-queries-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: MCP Servers configuration
   name: Indykite MCP Servers API
+  phrasing_intents:
+  - id: listMCPServer
+    intent: List MCP server configurations
+    question: Which MCP servers are configured in my project?
+  - id: createMCPServer
+    intent: Create an MCP server configuration
+    question: How do I register a new MCP server that introspects tokens?
+  - id: deleteMCPServer
+    intent: Delete an MCP server configuration
+    question: How do I remove an MCP server configuration?
+  - id: getMCPServer
+    intent: Read an MCP server configuration
+    question: How do I look up one MCP server by ID?
+  - id: updateMCPServer
+    intent: Update an MCP server configuration
+    question: How do I disable an MCP server I no longer use?
+  phrasing_ops: 5
   slug: indykite-mcp-servers-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Organization operations
   name: Indykite Organizations API
+  phrasing_intents:
+  - id: listOrganizationsCurrent
+    intent: Read the current organization
+    question: Which organization is my service account currently scoped to?
+  phrasing_ops: 1
   slug: indykite-organizations-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Project CRUD operations
   name: Indykite Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List application spaces (projects)
+    question: Which application spaces exist in my organization?
+  - id: createProject
+    intent: Create an application space
+    question: How do I create a new application space in an organization?
+  - id: deleteProject
+    intent: Delete an application space
+    question: How do I delete an application space?
+  - id: getProject
+    intent: Read an application space
+    question: What are the details of one application space?
+  - id: updateProject
+    intent: Update an application space
+    question: How do I rename or redescribe an application space?
+  phrasing_ops: 5
   slug: indykite-projects-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Service Account Credential management
   name: Indykite Service Account Credentials API
+  phrasing_intents:
+  - id: listServiceAccountCredentials
+    intent: List service account credentials
+    question: Which service account credentials exist in my organization?
+  - id: createServiceAccountCredential
+    intent: Register service account credentials
+    question: How do I register a new service account credential?
+  - id: deleteServiceAccountCredential
+    intent: Delete a service account credential
+    question: How do I delete a service account credential?
+  - id: getServiceAccountCredential
+    intent: Read a service account credential
+    question: How do I read one service account credential?
+  phrasing_ops: 4
   slug: indykite-service-account-credentials-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Service Account CRUD operations
   name: Indykite Service Accounts API
+  phrasing_intents:
+  - id: listServiceAccounts
+    intent: List service accounts in an organization
+    question: Which service accounts exist in my organization?
+  - id: createServiceAccount
+    intent: Create a service account
+    question: How do I create a service account with a role?
+  - id: deleteServiceAccount
+    intent: Delete a service account
+    question: How do I delete a service account?
+  - id: getServiceAccount
+    intent: Get a service account
+    question: What role and details does a service account have?
+  - id: updateServiceAccount
+    intent: Update a service account
+    question: Can I change a service account's display name?
+  phrasing_ops: 5
   slug: indykite-service-accounts-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Token introspection configuration
   name: Indykite Token Introspect API
+  phrasing_intents:
+  - id: listTokenIntrospects
+    intent: List token introspection configurations
+    question: Which token introspection configurations exist in my project?
+  - id: createTokenIntrospect
+    intent: Create a token introspection configuration
+    question: How do I introspect JWT claims and map them to IKG nodes?
+  - id: deleteTokenIntrospect
+    intent: Delete a token introspection configuration
+    question: How do I remove a token introspection configuration?
+  - id: getTokenIntrospect
+    intent: Read a token introspection configuration
+    question: What claims mapping and matcher does a specific token introspect use?
+  - id: updateTokenIntrospect
+    intent: Update a token introspection configuration
+    question: Can I change the claims mapping on an existing token introspect?
+  phrasing_ops: 5
   slug: indykite-token-introspect-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Trust Score Profile management
   name: Indykite Trust Score API
+  phrasing_intents:
+  - id: listTrustScoreProfiles
+    intent: List trust score profiles
+    question: Which trust score profiles exist in my project?
+  - id: createTrustScoreProfile
+    intent: Create a trust score profile
+    question: How do I create a trust score profile for a node classification?
+  - id: deleteTrustScoreProfile
+    intent: Delete a trust score profile
+    question: How do I delete a trust score profile?
+  - id: getTrustScoreProfile
+    intent: Read a trust score profile
+    question: What dimensions and schedule does a trust score profile have?
+  - id: updateTrustScoreProfile
+    intent: Update a trust score profile
+    question: Can I change the recalculation schedule of an existing trust score profile?
+  phrasing_ops: 5
   slug: indykite-trust-score-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: Authorization API implemented according to AuthZEN specification.
   name: Indykite Auth ZEN API
+  phrasing_intents:
+  - id: createAccessV1Evaluation
+    intent: Evaluate one authorization request
+    question: Can I check whether a user is allowed to perform an action on a resource?
+  - id: createAccessV1Evaluations
+    intent: Evaluate many authorization requests at once
+    question: Can I check several authorization requests in one call?
+  - id: createAccessV1SearchAction
+    intent: Find actions a subject is allowed to do
+    question: Which actions can a user perform on a given resource?
+  - id: createAccessV1SearchResource
+    intent: Find resources a subject can act on
+    question: Which resources can a user perform an action on?
+  - id: createAccessV1SearchSubject
+    intent: Find subjects allowed to act on a resource
+    question: Who is allowed to perform an action on a resource?
+  phrasing_ops: 5
   slug: indykite-auth-zen-api
 - baseURL: https://us.api.indykite.com
   baseurl_source: declared
   description: DataSchema enables customers to define their own data models within the Identity Knowledge Graph (IKG)
   name: Indykite Data Schema API
+  phrasing_intents:
+  - id: listDataSchemaV1
+    intent: Read the data schema for a project
+    question: What does the data schema look like for my project?
+  phrasing_ops: 1
   slug: indykite-data-schema-api
 arazzos:
 - description: Upsert nodes and a relationship into the Identity Knowledge Graph, then ask AuthZEN/KBAC whether a subject may act on a resource.
@@ -232,7 +540,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/indykite/capabilities/indykite-capability-edges.yml
-  title: ''
+  title: Indykite Business Capability Map
   type: CapabilityMap
   url: capabilities/indykite-capability-edges.yml
 - group: company
@@ -383,12 +691,12 @@ common:
   url: asyncapi/indykite-event-sinks-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/indykite/arazzo/indykite-provision-project-appagent.yml
-  title: ''
+  title: Provision an IndyKite project and AppAgent credential
   type: Arazzo
   url: arazzo/indykite-provision-project-appagent.yml
 - group: design
   href: https://artifacts.apis.io/indykite/arazzo/indykite-capture-and-authorize.yml
-  title: ''
+  title: Capture graph data then make an authorization decision
   type: Arazzo
   url: arazzo/indykite-capture-and-authorize.yml
 - group: commercial
@@ -412,11 +720,11 @@ common:
   type: Eligibility
   url: eligibility/indykite-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/indykite/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/indykite/intent-agent
 created: '2026-07-17'
@@ -455,14 +763,14 @@ rules:
   slug: indykite-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -472,7 +780,7 @@ score:
       weight: 0.1
     base: 50.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.34
+    uncapped: 57.55
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -480,7 +788,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
@@ -488,7 +796,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 57.6
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -510,9 +818,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -526,7 +834,7 @@ security:
 - kind: domain-security
   name: Indykite Domain Security
   slug: indykite-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Indykite Vulnerability Disclosure
   slug: indykite-vulnerability-disclosure

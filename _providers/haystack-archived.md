@@ -28,7 +28,7 @@ modified: '2026-08-27'
 name: Haystack
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 19
 slug: haystack-archived
 tags:
 - Company

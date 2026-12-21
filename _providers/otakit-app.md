@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Provides REST endpoints for OTA updates, plugin integration, and CLI operations as documented in the OtaKit Docs.
@@ -57,7 +61,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/otakit-app/capabilities/otakit-app-capability-edges.yml
-  title: ''
+  title: OtaKit Business Capability Map
   type: CapabilityMap
   url: capabilities/otakit-app-capability-edges.yml
 - group: design
@@ -189,7 +193,7 @@ overview: 'OtaKit is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   OtaKit''s developer surface includes support, documentation, changelog, engineering blog, getting-started guide, and 14 more developer resources.'
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -205,20 +209,20 @@ rules:
   slug: otakit-app-rules
 score:
   band: thin
-  composite: 26.6
+  composite: 26.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.18
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 13.9
       weight: 0.15
     base: 26.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.6
+    uncapped: 26.48
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
@@ -232,7 +236,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 55.4
     operational_transparency: 14.3
-  previous_composite: 26.7
+  previous_composite: 26.6
   provenance:
     conformance: derived
     contracts:
@@ -246,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

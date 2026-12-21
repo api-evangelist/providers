@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-12-12'
+  score: 32.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 1
@@ -188,7 +192,7 @@ arazzos:
 - description: Scale a service to zero, wait for it to drain, then delete it.
   name: Amazon Fargate Tear Down a Service
   slug: amazon-fargate-teardown-service-workflow
-artifact_total: 105
+artifact_total: 115
 collections:
 - collection_type: postman
   name: Amazon Fargate API
@@ -361,47 +365,47 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-fargate/overview
 - group: design
   href: https://artifacts.apis.io/amazon-fargate/arazzo/amazon-fargate-cluster-inventory-audit-workflow.yml
-  title: ''
+  title: Amazon Fargate Cluster Inventory Audit
   type: Arazzo
   url: arazzo/amazon-fargate-cluster-inventory-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fargate/arazzo/amazon-fargate-decommission-cluster-workflow.yml
-  title: ''
+  title: Amazon Fargate Decommission a Cluster
   type: Arazzo
   url: arazzo/amazon-fargate-decommission-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fargate/arazzo/amazon-fargate-deploy-service-workflow.yml
-  title: ''
+  title: Amazon Fargate Deploy a Service
   type: Arazzo
   url: arazzo/amazon-fargate-deploy-service-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fargate/arazzo/amazon-fargate-provision-and-run-task-workflow.yml
-  title: ''
+  title: Amazon Fargate Provision and Run a Task
   type: Arazzo
   url: arazzo/amazon-fargate-provision-and-run-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fargate/arazzo/amazon-fargate-rolling-update-service-workflow.yml
-  title: ''
+  title: Amazon Fargate Roll Out a Service Update
   type: Arazzo
   url: arazzo/amazon-fargate-rolling-update-service-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fargate/arazzo/amazon-fargate-run-batch-task-to-completion-workflow.yml
-  title: ''
+  title: Amazon Fargate Run a Batch Task to Completion
   type: Arazzo
   url: arazzo/amazon-fargate-run-batch-task-to-completion-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fargate/arazzo/amazon-fargate-run-latest-task-definition-workflow.yml
-  title: ''
+  title: Amazon Fargate Run the Latest Task Definition
   type: Arazzo
   url: arazzo/amazon-fargate-run-latest-task-definition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fargate/arazzo/amazon-fargate-stop-task-and-confirm-workflow.yml
-  title: ''
+  title: Amazon Fargate Stop a Task and Confirm
   type: Arazzo
   url: arazzo/amazon-fargate-stop-task-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fargate/arazzo/amazon-fargate-teardown-service-workflow.yml
-  title: ''
+  title: Amazon Fargate Tear Down a Service
   type: Arazzo
   url: arazzo/amazon-fargate-teardown-service-workflow.yml
 - group: start
@@ -471,6 +475,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-fargate-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-fargate/terms/amazon-fargate-terms-of-service.yml
   title: ''
@@ -572,6 +580,27 @@ finops:
   slug: amazon-fargate-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Primary orchestration engine for running Fargate tasks and services.
+  name: Amazon ECS
+- description: Run Kubernetes pods serverlessly using Fargate profiles.
+  name: Amazon EKS
+- description: Fine-grained task-level IAM roles for container security and least privilege.
+  name: AWS IAM
+- description: Container Insights, metrics, logs, and alarms for Fargate workloads.
+  name: Amazon CloudWatch
+- description: Automatically scale Fargate services based on CloudWatch metrics.
+  name: AWS Application Auto Scaling
+- description: Persistent shared file storage for stateful Fargate workloads.
+  name: Amazon EFS
+- description: Run high-scale batch workloads using Fargate compute environments.
+  name: AWS Batch
+- description: Route HTTP/HTTPS traffic to Fargate services using ALB target groups.
+  name: Application Load Balancer
+- description: Inject secrets and configuration into Fargate task containers securely.
+  name: AWS Secrets Manager
+- description: Store and deploy container images from Amazon Elastic Container Registry.
+  name: Amazon ECR
 json_schemas:
 - name: AccountSetting
   property_count: 3
@@ -708,7 +737,7 @@ overview: 'Amazon Fargate is listed with 6 APIs on the [APIs.io](https://apis.io
   The Amazon Fargate catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Fargate''s developer surface includes CLI, signup flow, getting-started guide, authentication, developer portal, documentation, support, and 52 more developer resources.'
+  Amazon Fargate''s developer surface includes CLI, signup flow, getting-started guide, authentication, developer portal, documentation, support, and 53 more developer resources.'
 plans:
 - name: Amazon Fargate Plans Pricing
   plan_count: 5
@@ -760,10 +789,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -773,7 +802,7 @@ score:
       weight: 0.1
     base: 62.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.57
+    uncapped: 64.61
   coverage:
     artifact_dirs: 41
     catalog_earned: 96.0
@@ -781,7 +810,7 @@ score:
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
@@ -789,7 +818,7 @@ score:
     developer_ergonomics: 80.2
     discoverability: 85.0
     operational_transparency: 57.1
-  previous_composite: 64.5
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -804,9 +833,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

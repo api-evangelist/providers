@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 142
   human_in_the_loop: 7
@@ -150,6 +154,32 @@ apis:
   baseurl_source: spec
   description: APIs for managing git repositories and accessing git objects like commits, trees, blobs, tags, and refs.
   name: Freestyle Git API
+  phrasing_intents:
+  - id: handle_list_repositories
+    intent: List repositories
+    question: Which repositories do I have in Freestyle?
+  - id: handle_create_repo
+    intent: Create a repository
+    question: How do I create a new repository?
+  - id: handle_get_default_branch
+    intent: Get a repository's default branch
+    question: What is the default branch of a repository?
+  - id: handle_set_default_branch
+    intent: Set a repository's default branch
+    question: How do I change which branch is the default?
+  - id: get_github_sync
+    intent: Get GitHub sync settings
+    question: Is my repository synced with GitHub?
+  - id: configure_github_sync
+    intent: Link a repository to GitHub
+    question: How do I sync my Freestyle repository with a GitHub repo?
+  - id: remove_github_sync
+    intent: Stop GitHub sync
+    question: How do I stop my repository syncing with GitHub?
+  - id: handle_get_visibility
+    intent: Get a repository's visibility
+    question: Is my repository public or private?
+  phrasing_ops: 38
   slug: freestyle-sh-git-api
 - baseURL: https://api.freestyle.sh
   baseurl_source: spec
@@ -699,7 +729,7 @@ common:
   url: https://www.freestyle.sh/llms.txt
 - group: other
   href: https://artifacts.apis.io/freestyle-sh/capabilities/freestyle-sh-capability-edges.yml
-  title: ''
+  title: Freestyle Business Capability Map
   type: CapabilityMap
   url: capabilities/freestyle-sh-capability-edges.yml
 - group: company
@@ -742,23 +772,23 @@ common:
   type: GettingStarted
   url: https://docs.freestyle.sh/v2/about
 - group: docs
-  title: ''
+  title: Freestyle Sandboxes OpenAPI
   type: OpenAPI
   url: https://api.freestyle.sh/openapi.json
 - group: start
-  title: ''
+  title: Freestyle Admin Console
   type: Signup
   url: https://admin.freestyle.sh
 - group: other
-  title: ''
+  title: Freestyle Dashboard
   type: Dashboard
   url: https://admin.freestyle.sh
 - group: commercial
-  title: ''
+  title: Freestyle Pricing
   type: Pricing
   url: https://www.freestyle.sh/pricing
 - group: company
-  title: ''
+  title: Freestyle Blog
   type: Blog
   url: https://www.freestyle.sh/blog
 - group: operate
@@ -766,7 +796,7 @@ common:
   type: StatusPage
   url: https://status.freestyle.sh
 - group: operate
-  title: ''
+  title: Freestyle Discord
   type: Forums
   url: https://discord.com/invite/YTRprVkdnz
 - group: commercial
@@ -778,123 +808,123 @@ common:
   type: GitHubOrganization
   url: https://github.com/freestyle-sh
 - group: build
-  title: ''
+  title: Freestyle Sandboxes SDKs (TypeScript)
   type: SDKs
   url: https://github.com/freestyle-sh/sandbox_sdks
 - group: build
-  title: ''
+  title: Freestyle Sandboxes Python SDK
   type: SDKs
   url: https://github.com/freestyle-sh/sandbox-sdks-py
 - group: build
-  title: ''
+  title: Freestyle Dev Machine CLI and SDK (rigkit)
   type: SDKs
   url: https://github.com/freestyle-sh/rigkit
 - group: build
-  title: ''
+  title: Freestyle Auth (open source)
   type: Tools
   url: https://github.com/freestyle-sh/freestyle-auth
 - group: build
-  title: ''
+  title: Adorable — Open Source Lovable
   type: Tools
   url: https://github.com/freestyle-sh/Adorable
 - group: build
-  title: ''
+  title: Cloudstate — JavaScript Database Runtime
   type: Tools
   url: https://github.com/freestyle-sh/cloudstate
 - group: build
-  title: ''
+  title: Freestyle Execute Chat example
   type: CodeExamples
   url: https://github.com/freestyle-sh/freestyle-execute-chat
 - group: build
-  title: ''
+  title: Astro starter template
   type: CodeExamples
   url: https://github.com/freestyle-sh/freestyle-astro-template
 - group: build
-  title: ''
+  title: SvelteKit starter template
   type: CodeExamples
   url: https://github.com/freestyle-sh/freestyle-sveltekit-template
 - group: build
-  title: ''
+  title: Solid Start starter template
   type: CodeExamples
   url: https://github.com/freestyle-sh/freestyle-solid-template
 - group: build
-  title: ''
+  title: Next.js starter template
   type: CodeExamples
   url: https://github.com/freestyle-sh/freestyle-next-template
 - group: build
-  title: ''
+  title: Vite + React starter template
   type: CodeExamples
   url: https://github.com/freestyle-sh/freestyle-vite-react
 - group: build
-  title: ''
+  title: React Native starter template
   type: CodeExamples
   url: https://github.com/freestyle-sh/freestyle-react-native-template
 - group: build
-  title: ''
+  title: Deno starter template
   type: CodeExamples
   url: https://github.com/freestyle-sh/freestyle-deno-template
 - group: build
-  title: ''
+  title: Expo dev-server template
   type: CodeExamples
   url: https://github.com/freestyle-sh/freestyle-expo
 - group: docs
-  title: ''
+  title: Node.js VM Integration
   type: Documentation
   url: https://docs.freestyle.sh/v2/vms/integrations/node
 - group: docs
-  title: ''
+  title: Python VM Integration
   type: Documentation
   url: https://docs.freestyle.sh/v2/vms/integrations/python
 - group: docs
-  title: ''
+  title: Bun VM Integration
   type: Documentation
   url: https://docs.freestyle.sh/v2/vms/integrations/bun
 - group: docs
-  title: ''
+  title: Deno VM Integration
   type: Documentation
   url: https://docs.freestyle.sh/v2/vms/integrations/deno
 - group: docs
-  title: ''
+  title: Ruby VM Integration
   type: Documentation
   url: https://docs.freestyle.sh/v2/vms/integrations/ruby
 - group: docs
-  title: ''
+  title: Java VM Integration
   type: Documentation
   url: https://docs.freestyle.sh/v2/vms/integrations/java
 - group: docs
-  title: ''
+  title: PostgreSQL VM Integration
   type: Documentation
   url: https://docs.freestyle.sh/v2/vms/integrations/postgres
 - group: docs
-  title: ''
+  title: OpenCode VM Integration
   type: Documentation
   url: https://docs.freestyle.sh/v2/vms/integrations/opencode
 - group: docs
-  title: ''
+  title: Web Terminal VM Integration
   type: Documentation
   url: https://docs.freestyle.sh/v2/vms/integrations/web-terminal
 - group: docs
-  title: ''
+  title: Custom VM Integrations
   type: Documentation
   url: https://docs.freestyle.sh/v2/vms/custom-integrations
 - group: docs
-  title: ''
+  title: VM CLI
   type: Documentation
   url: https://docs.freestyle.sh/v2/vms/cli
 - group: docs
-  title: ''
+  title: Git CLI
   type: Documentation
   url: https://docs.freestyle.sh/v2/git/cli
 - group: docs
-  title: ''
+  title: Deployments CLI
   type: Documentation
   url: https://docs.freestyle.sh/v2/serverless/deployments/cli
 - group: docs
-  title: ''
+  title: Runs CLI
   type: Documentation
   url: https://docs.freestyle.sh/v2/serverless/runs/cli
 - group: docs
-  title: ''
+  title: Domains CLI
   type: Documentation
   url: https://docs.freestyle.sh/v2/domains/cli
 - group: commercial
@@ -918,19 +948,19 @@ common:
   type: DataProcessing
   url: privacy/freestyle-sh-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.freestyle.sh/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.freestyle.sh/.well-known/skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://freestyle.sh/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://freestyle.sh/.well-known/skills/index.json
 created: '2026-05-25T00:00:00.000Z'
@@ -1031,7 +1061,7 @@ plans:
 - name: Freestyle Price Estimates
   plan_count: 0
   slug: freestyle-sh-price-estimates
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: Freestyle Rate Limits
@@ -1062,14 +1092,14 @@ rules:
   slug: freestyle-sh-rules
 score:
   band: strong
-  composite: 65.1
+  composite: 65.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: 0.14
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 16.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1077,9 +1107,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 63.84
+    base: 63.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.12
+    uncapped: 65.51
   coverage:
     artifact_dirs: 39
     catalog_earned: 75.8
@@ -1087,15 +1117,15 @@ score:
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.0
+  delta: 0.4
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 77.4
+    contract_quality: 77.5
     developer_ergonomics: 84.3
     discoverability: 69.6
     operational_transparency: 40.5
-  previous_composite: 56.1
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1111,10 +1141,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

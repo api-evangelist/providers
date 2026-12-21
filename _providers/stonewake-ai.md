@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -198,7 +202,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/stonewake-ai/capabilities/stonewake-ai-capability-edges.yml
-  title: ''
+  title: Stonewake Business Capability Map
   type: CapabilityMap
   url: capabilities/stonewake-ai-capability-edges.yml
 - group: agent
@@ -401,7 +405,7 @@ overview: 'Stonewake publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   Stonewake''s developer surface includes changelog, authentication, engineering blog, API reference, documentation, getting-started guide, and 30 more developer resources.'
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Stonewake Rate Limits
@@ -421,14 +425,14 @@ rules:
   slug: stonewake-ai-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 58.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.19
+      contribution: 1.55
       facet: regulatory
       mean: 20.4
-      score: 28.3
+      score: 30.7
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -436,21 +440,21 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 54.04
+    base: 54.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.41
+    uncapped: 58.79
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 75.8
+    contract_quality: 75.9
     developer_ergonomics: 52.9
     discoverability: 85.7
     operational_transparency: 50.0
@@ -460,7 +464,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.7
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -476,9 +480,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

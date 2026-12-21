@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 3
@@ -223,7 +227,7 @@ common:
   url: https://ispringhelpdocs.com
 - group: other
   href: https://artifacts.apis.io/ispring/capabilities/ispring-capability-edges.yml
-  title: ''
+  title: iSpring Learn Business Capability Map
   type: CapabilityMap
   url: capabilities/ispring-capability-edges.yml
 - group: agent
@@ -242,62 +246,62 @@ common:
   type: Authentication
   url: authentication/ispring-authentication.yml
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://ispringhelpdocs.com/ispring-learn/api-documentation-10685383.html
 - group: docs
-  title: ''
+  title: REST API Reference
   type: Reference
   url: https://ispringhelpdocs.com/ispring-learn/rest-api-10684924.html
 - group: docs
-  title: ''
+  title: OpenAPI Specification
   type: OpenAPI
   url: https://api-learn.ispringlearn.com/docs/rest-api
 - group: design
-  title: ''
+  title: Webhook Documentation
   type: Webhooks
   url: https://ispringhelpdocs.com/ispring-learn/webhook-62863671.html
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://ispringhelpdocs.com/ispring-learn/rest-api-10684924.html
 - group: start
-  title: ''
+  title: Integration Guide
   type: GettingStarted
   url: https://www.ispringsolutions.com/articles/integration-of-ispring-learn-with-your-system
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.ispringsolutions.com/blog/
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://www.ispring.com/whats-new
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://www.ispringsolutions.com/support
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.ispringsolutions.com/company/policy/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.ispringsolutions.com/services-subscription-agreement
 - group: commercial
   href: https://artifacts.apis.io/ispring/plans/ispring-plans-pricing.yml
-  title: ''
+  title: Plans
   type: Plans
   url: plans/ispring-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/ispring/rate-limits/ispring-rate-limits.yml
-  title: ''
+  title: RateLimits
   type: RateLimits
   url: rate-limits/ispring-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/ispring/finops/ispring-finops.yml
-  title: ''
+  title: FinOps
   type: FinOps
   url: finops/ispring-finops.yml
 - group: commercial
@@ -935,7 +939,7 @@ plans:
 - name: iSpring Learn Plans Pricing
   plan_count: 3
   slug: ispring-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: iSpring Learn Rate Limits
@@ -954,14 +958,14 @@ rules:
   slug: ispring-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 39.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.7
+      contribution: -0.64
       facet: regulatory
       mean: 18.4
-      score: 13.7
+      score: 14.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -971,7 +975,7 @@ score:
       weight: 0.1
     base: 41.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.7
+    uncapped: 39.76
   coverage:
     artifact_dirs: 26
     catalog_earned: 46.3
@@ -979,7 +983,7 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 9.8
@@ -987,7 +991,7 @@ score:
     developer_ergonomics: 46.5
     discoverability: 66.1
     operational_transparency: 28.6
-  previous_composite: 39.9
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1000,9 +1004,9 @@ score:
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

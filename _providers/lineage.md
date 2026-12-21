@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -57,7 +61,7 @@ common:
   type: Website
   url: https://www.onelineage.com
 - group: other
-  title: ''
+  title: Lineage Link
   type: Product
   url: https://www.onelineage.com/lineage-link
 - group: other
@@ -65,15 +69,15 @@ common:
   type: Services
   url: https://www.onelineage.com/services
 - group: operate
-  title: ''
+  title: Lineage Link Help
   type: Support
   url: https://lineagelinkhelp.onelineage.com/support/s/
 - group: start
-  title: ''
+  title: Customer login
   type: Login
   url: https://www.onelineage.com/customer-login
 - group: company
-  title: ''
+  title: News and stories
   type: Blog
   url: https://www.onelineage.com/news-stories
 - group: operate
@@ -113,7 +117,7 @@ common:
   type: About
   url: https://www.onelineage.com/about-us
 - group: other
-  title: ''
+  title: Innovation and Technology
   type: Technology
   url: https://www.onelineage.com/about-us/innovation-technology
 - group: company
@@ -138,7 +142,7 @@ common:
   url: https://www.instagram.com/onelineage/
 - group: auth
   href: https://artifacts.apis.io/lineage/authentication/lineage-authentication.yml
-  title: ''
+  title: Identity profile (Lineage Link portals)
   type: Authentication
   url: authentication/lineage-authentication.yml
 - group: auth
@@ -204,7 +208,7 @@ overview: 'Lineage is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   Lineage''s developer surface includes support, engineering blog, YouTube channel, authentication, and 29 more developer resources.'
-random_paper: 25
+random_paper: 5
 scopes:
 - name: Lineage Scopes
   scope_count: 21
@@ -212,18 +216,18 @@ scopes:
   summary_line: 21 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: emerging
-  composite: 20.3
+  composite: 20.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     base: 18.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.32
+    uncapped: 20.59
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -231,7 +235,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 42.6
     contract_governance: 4.5
@@ -239,7 +243,7 @@ score:
     developer_ergonomics: 18.6
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 20.4
+  previous_composite: 20.3
   provenance:
     conformance: derived
   regulatory:
@@ -247,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

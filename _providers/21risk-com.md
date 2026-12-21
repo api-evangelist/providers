@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Programmatic access to 21RISK data via a REST API and MCP server as described in the developer portal.
@@ -62,7 +66,7 @@ artifact_total: 7
 common:
 - group: other
   href: https://artifacts.apis.io/21risk-com/capabilities/21risk-com-capability-edges.yml
-  title: ''
+  title: 21RISK Business Capability Map
   type: CapabilityMap
   url: capabilities/21risk-com-capability-edges.yml
 - group: commercial
@@ -189,7 +193,7 @@ common:
   type: DataLicense
   url: data-license/21risk-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://21risk.com/.well-known/agent-skills/index.json
 coverage:
@@ -219,7 +223,7 @@ plans:
 - name: 21RISK Plans Pricing
   plan_count: 2
   slug: 21risk-com-plans-pricing
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -235,18 +239,18 @@ rules:
   slug: 21risk-com-rules
 score:
   band: thin
-  composite: 38.5
+  composite: 39.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.59
+      contribution: 2.13
       facet: regulatory
       mean: 16.6
-      score: 27.2
+      score: 30.8
       weight: 0.15
     base: 36.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.47
+    uncapped: 39.01
   coverage:
     artifact_dirs: 22
     catalog_earned: 45.8
@@ -254,7 +258,7 @@ score:
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.5
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
@@ -268,7 +272,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.8
+  previous_composite: 38.5
   provenance:
     conformance: derived
     contracts:
@@ -282,9 +286,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 27.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

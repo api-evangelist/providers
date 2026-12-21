@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 136
   human_in_the_loop: 0
@@ -515,6 +519,10 @@ common:
   title: ''
   type: Blog
   url: https://www.arthuronline.co.uk/arthur-insight/blog
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.arthuronline.co.uk/connect/
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -682,7 +690,7 @@ overview: 'Arthur Online is listed with 32 APIs on the [APIs.io](https://apis.io
   The Arthur Online catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Arthur Online''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, support, engineering blog, and 60 more developer resources.'
+  Arthur Online''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, support, engineering blog, and 61 more developer resources.'
 plans:
 - name: Arthur Online Plans Pricing
   plan_count: 3
@@ -693,7 +701,7 @@ plans:
 - name: Arthur Online Price Estimates
   plan_count: 0
   slug: arthur-online-price-estimates
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Arthur Online Rate Limits
@@ -718,14 +726,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.6
+  composite: 53.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 1.61
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -735,7 +743,7 @@ score:
       weight: 0.1
     base: 52.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.64
+    uncapped: 53.75
   coverage:
     artifact_dirs: 47
     catalog_earned: 79.2
@@ -743,7 +751,7 @@ score:
     catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -759,7 +767,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 50.5
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -779,9 +787,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

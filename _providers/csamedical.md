@@ -4,6 +4,6 @@ layout: provider
 name: csamedical
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 30
 slug: csamedical
 ---

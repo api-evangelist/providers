@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -249,7 +253,7 @@ common:
   type: LLMsTxt
   url: llms/workday-advanced-compensation-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://developer.workday.com/llms.txt
 - group: design
@@ -268,7 +272,7 @@ common:
   type: Lifecycle
   url: lifecycle/workday-advanced-compensation-lifecycle.yml
 - group: operate
-  title: ''
+  title: Version retirement signal (archivedServices)
   type: Deprecation
   url: https://developer.workday.com/bundles/rest-directory-ui/public/static/services_oas3.json
 - group: operate
@@ -316,7 +320,7 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: docs
-  title: ''
+  title: GraphQL schema (provider-hosted SDL)
   type: GraphQL
   url: https://developer.workday.com/bundles/graphql-changelog/public/static/schema/schema.txt
 - group: docs
@@ -340,7 +344,7 @@ common:
   type: Support
   url: https://www.workday.com/en-us/company/about-workday/contact-us.html
 - group: auth
-  title: ''
+  title: Workday Trust Center
   type: TrustCenter
   url: https://security.workday.com/
 - group: start
@@ -348,7 +352,7 @@ common:
   type: GettingStarted
   url: https://developer.workday.com/doc/GUID-1293c9bb-ea02-48cd-a523-254b5060b3a6-enHYPHENus.md
 - group: operate
-  title: ''
+  title: Agent-Ready MCP Tools Roadmap 2026
   type: Roadmap
   url: https://developer.workday.com/doc/GUID-7ac8632c-1c99-44cd-b939-44c675ea6198.md
 - group: other
@@ -481,7 +485,7 @@ plans:
 - name: Workday Advanced Compensation Plans Pricing
   plan_count: 0
   slug: workday-advanced-compensation-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Workday Advanced Compensation Rate Limits
@@ -521,10 +525,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.06
+      contribution: 3.07
       facet: regulatory
       mean: 18.8
-      score: 39.2
+      score: 39.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -532,9 +536,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.52
+    base: 44.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.87
+    uncapped: 46.91
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.0
@@ -542,15 +546,15 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 45.5
-    contract_quality: 33.4
+    contract_quality: 33.5
     developer_ergonomics: 54.1
     discoverability: 69.6
     operational_transparency: 40.5
-  previous_composite: 47.1
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -566,9 +570,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -76,26 +80,60 @@ apis:
   baseurl_source: declared
   description: Comprehensive Housing Affordability Strategy data
   name: HUD - US Department of Housing and Urban Development CHAS API
+  phrasing_intents:
+  - id: getCHASData
+    intent: Get housing needs data for a geography
+    question: How many households in a city lack affordable housing?
+  phrasing_ops: 1
   slug: hud-chas-api
 - baseURL: https://www.huduser.gov/hudapi/public/fmr
   baseurl_source: declared
   description: Fair Market Rent data by geography
   name: HUD - US Department of Housing and Urban Development Fair Market Rents API
+  phrasing_intents:
+  - id: getFMRByState
+    intent: Get fair market rents for a state
+    question: What are the Section 8 fair market rents for all counties in a state?
+  - id: getFMRByEntity
+    intent: Get fair market rents for a county or metro area
+    question: What is the fair market rent for a specific county or metropolitan area?
+  phrasing_ops: 2
   slug: hud-fair-market-rents-api
 - baseURL: https://www.huduser.gov/hudapi/public/fmr
   baseurl_source: declared
   description: HUD-approved housing counseling agency search
   name: HUD - US Department of Housing and Urban Development Housing Counseling API
+  phrasing_intents:
+  - id: searchHousingCounselors
+    intent: Find HUD-approved housing counseling agencies
+    question: Which HUD-approved housing counseling agencies are in a city?
+  - id: searchHousingCounselorsByLocation
+    intent: Find housing counseling agencies near a location
+    question: Which housing counseling agencies are closest to a given latitude and longitude?
+  phrasing_ops: 2
   slug: hud-housing-counseling-api
 - baseURL: https://www.huduser.gov/hudapi/public/fmr
   baseurl_source: declared
   description: Area Median Income limits by geography
   name: HUD - US Department of Housing and Urban Development Income Limits API
+  phrasing_intents:
+  - id: getIncomeLimitsByEntity
+    intent: Get 30%, 50%, 80% AMI limits for a place
+    question: What is the 30%, 50% and 80% area median income limit for a county or metro area?
+  - id: getIncomeLimitsByState
+    intent: Get income limits for every area in a state
+    question: What are the income limits across all counties and metros in a state?
+  phrasing_ops: 2
   slug: hud-income-limits-api
 - baseURL: https://www.huduser.gov/hudapi/public/fmr
   baseurl_source: declared
   description: ZIP code to geographic area crosswalk queries
   name: HUD - US Department of Housing and Urban Development ZIP Code Crosswalk API
+  phrasing_intents:
+  - id: getZIPCrosswalk
+    intent: Crosswalk ZIP codes to other geographies
+    question: How do I map a ZIP code to its county?
+  phrasing_ops: 1
   slug: hud-zip-code-crosswalk-api
 - description: An anonymously callable ArcGIS REST feature service publishing the locations, jurisdictions, regions and award amounts of Fair Housing Assistance Program grantees — the state and local agencies that F
   name: Fair Housing Assistance Program (FHAP) Grantees
@@ -174,7 +212,7 @@ common:
   url: vendors/hud-vendors.yml
 - group: other
   href: https://artifacts.apis.io/hud/capabilities/hud-capability-edges.yml
-  title: ''
+  title: HUD - US Department of Housing and Urban Development Business Capability Map
   type: CapabilityMap
   url: capabilities/hud-capability-edges.yml
 - group: company
@@ -427,7 +465,7 @@ plans:
 - name: HUD - US Department of Housing and Urban Development Plans Pricing
   plan_count: 2
   slug: hud-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: HUD - US Department of Housing and Urban Development Rate Limits
@@ -458,26 +496,26 @@ rules:
   slug: hud-rules
 score:
   band: developing
-  composite: 47.1
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.98
+      contribution: 2.6
       facet: regulatory
       mean: 13.3
-      score: 26.5
+      score: 30.6
       weight: 0.15
     base: 45.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.06
+    uncapped: 47.67
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.1
+  delta: 0.6
   facets:
     access_clarity: 23.4
     contract_governance: 45.5
@@ -485,7 +523,12 @@ score:
     developer_ergonomics: 20.9
     discoverability: 80.4
     operational_transparency: 40.5
-  previous_composite: 41.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -500,10 +543,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

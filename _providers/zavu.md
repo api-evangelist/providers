@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 100
   human_in_the_loop: 3
@@ -649,7 +653,7 @@ common:
   url: plans/zavu-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/zavu/capabilities/zavu-capability-edges.yml
-  title: ''
+  title: Zavu Business Capability Map
   type: CapabilityMap
   url: capabilities/zavu-capability-edges.yml
 - group: company
@@ -814,7 +818,7 @@ common:
   type: Eligibility
   url: eligibility/zavu-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zavudev/zavu-skills
 created: '2026-07-17'
@@ -851,7 +855,7 @@ plans:
 - name: Zavu Price Estimates
   plan_count: 0
   slug: zavu-price-estimates
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Zavu Rate Limits
@@ -871,24 +875,24 @@ rules:
   slug: zavu-rules
 score:
   band: strong
-  composite: 62.1
+  composite: 59.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.69
+      contribution: -0.66
       facet: regulatory
       mean: 20.4
-      score: 15.8
+      score: 16.0
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 60.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.06
+    uncapped: 59.31
   coverage:
     artifact_dirs: 39
     catalog_earned: 68.5
@@ -896,7 +900,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.8
   facets:
     access_clarity: 73.4
     contract_governance: 18.2
@@ -904,7 +908,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 52.4
-  previous_composite: 62.4
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -920,13 +924,13 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 15.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/zavu/zavu-2026-08-17T083039.png
 security:
 - kind: authentication
@@ -936,7 +940,7 @@ security:
 - kind: domain-security
   name: Zavu Domain Security
   slug: zavu-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Manage Zavu contacts and channels

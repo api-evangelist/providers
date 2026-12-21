@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app.herondata.io/api
@@ -919,7 +923,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/heron/capabilities/heron-capability-edges.yml
-  title: ''
+  title: Heron Business Capability Map
   type: CapabilityMap
   url: capabilities/heron-capability-edges.yml
 - group: company
@@ -1168,7 +1172,7 @@ plans:
 - name: Heron Plans Pricing
   plan_count: 0
   slug: heron-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Heron Rate Limits
@@ -1188,14 +1192,14 @@ rules:
   slug: heron-rules
 score:
   band: exemplar
-  composite: 67.1
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 2.46
       facet: regulatory
       mean: 16.6
-      score: 36.0
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1203,9 +1207,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.63
+    base: 62.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.05
+    uncapped: 66.75
   coverage:
     artifact_dirs: 39
     catalog_earned: 49.5
@@ -1217,11 +1221,11 @@ score:
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 62.0
+    contract_quality: 62.6
     developer_ergonomics: 76.7
     discoverability: 73.2
     operational_transparency: 73.8
-  previous_composite: 67.4
+  previous_composite: 67.1
   provenance:
     conformance: first-party
     contracts:
@@ -1242,9 +1246,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

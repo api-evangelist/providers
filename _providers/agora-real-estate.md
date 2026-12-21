@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 18.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The tenant-scoped HTTPS API behind Agora''s client platform and investor portal. Its existence and shape are established from Agora''s own production surface: certificate transparency shows per-tenant h'
@@ -186,7 +190,7 @@ plans:
 - name: Agora Real Estate Plans Pricing
   plan_count: 3
   slug: agora-real-estate-plans-pricing
-random_paper: 26
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Agora Real Estate Rate Limits
@@ -211,18 +215,18 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 34.6
+  composite: 34.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 0.92
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 25.6
       weight: 0.15
     base: 33.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.58
+    uncapped: 34.53
   coverage:
     artifact_dirs: 26
     catalog_earned: 48.5
@@ -238,7 +242,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 64.3
     operational_transparency: 19.0
-  previous_composite: 34.7
+  previous_composite: 34.6
   provenance:
     conformance: first-party
     contracts:
@@ -257,9 +261,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

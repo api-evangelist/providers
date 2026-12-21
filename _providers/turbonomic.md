@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 168
   human_in_the_loop: 2
@@ -415,11 +419,11 @@ common:
   url: finops/turbonomic-finops.yml
 - group: other
   href: https://artifacts.apis.io/turbonomic/capabilities/turbonomic-capability-edges.yml
-  title: ''
+  title: IBM Turbonomic Business Capability Map
   type: CapabilityMap
   url: capabilities/turbonomic-capability-edges.yml
 - group: other
-  title: ''
+  title: Ibm
   type: ParentCompany
   url: https://apis.io/providers/ibm/
 - group: build
@@ -650,7 +654,7 @@ plans:
 - name: IBM Turbonomic Plans Pricing
   plan_count: 4
   slug: turbonomic-plans-pricing
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: IBM Turbonomic Rate Limits
@@ -693,14 +697,14 @@ rules:
   slug: turbonomic-rules
 score:
   band: strong
-  composite: 56.1
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -708,11 +712,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.54
+    base: 54.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.13
+    uncapped: 56.47
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 41
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -722,11 +726,11 @@ score:
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 55.1
+    contract_quality: 55.5
     developer_ergonomics: 65.7
     discoverability: 89.3
     operational_transparency: 28.6
-  previous_composite: 55.7
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -742,9 +746,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 1
@@ -815,7 +819,7 @@ common:
   url: https://www.adobe.com/
 - group: other
   href: https://artifacts.apis.io/adobe-experience-cloud/capabilities/adobe-experience-cloud-capability-edges.yml
-  title: ''
+  title: Adobe Experience Cloud Business Capability Map
   type: CapabilityMap
   url: capabilities/adobe-experience-cloud-capability-edges.yml
 - group: agent
@@ -844,87 +848,87 @@ common:
   url: https://www.postman.com/kinlaneapi/adobe-experience-cloud/overview
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-analytics-report-suite-discovery-workflow.yml
-  title: ''
+  title: Adobe Analytics Report Suite Discovery
   type: Arazzo
   url: arazzo/adobe-experience-cloud-analytics-report-suite-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-analytics-segment-report-workflow.yml
-  title: ''
+  title: Adobe Analytics Segment-Filtered Report
   type: Arazzo
   url: arazzo/adobe-experience-cloud-analytics-segment-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-campaign-profile-subscription-workflow.yml
-  title: ''
+  title: Adobe Campaign Profile Subscription
   type: Arazzo
   url: arazzo/adobe-experience-cloud-campaign-profile-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-campaign-transactional-message-workflow.yml
-  title: ''
+  title: Adobe Campaign Transactional Message
   type: Arazzo
   url: arazzo/adobe-experience-cloud-campaign-transactional-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-campaign-workflow-execution-workflow.yml
-  title: ''
+  title: Adobe Campaign Workflow Execution
   type: Arazzo
   url: arazzo/adobe-experience-cloud-campaign-workflow-execution-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-experience-platform-audience-segment-workflow.yml
-  title: ''
+  title: Adobe Experience Platform Audience Segment Definition
   type: Arazzo
   url: arazzo/adobe-experience-cloud-experience-platform-audience-segment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-experience-platform-batch-ingestion-workflow.yml
-  title: ''
+  title: Adobe Experience Platform Batch Ingestion
   type: Arazzo
   url: arazzo/adobe-experience-cloud-experience-platform-batch-ingestion-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-experience-platform-identity-profile-lookup-workflow.yml
-  title: ''
+  title: Adobe Experience Platform Identity and Profile Lookup
   type: Arazzo
   url: arazzo/adobe-experience-cloud-experience-platform-identity-profile-lookup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-experience-platform-query-service-workflow.yml
-  title: ''
+  title: Adobe Experience Platform Query Service Execution
   type: Arazzo
   url: arazzo/adobe-experience-cloud-experience-platform-query-service-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-experience-platform-schema-dataset-setup-workflow.yml
-  title: ''
+  title: Adobe Experience Platform Schema and Dataset Setup
   type: Arazzo
   url: arazzo/adobe-experience-cloud-experience-platform-schema-dataset-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-journey-campaign-launch-workflow.yml
-  title: ''
+  title: Adobe Journey Optimizer Campaign Launch
   type: Arazzo
   url: arazzo/adobe-experience-cloud-journey-campaign-launch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-journey-create-publish-workflow.yml
-  title: ''
+  title: Adobe Journey Optimizer Journey Create and Publish
   type: Arazzo
   url: arazzo/adobe-experience-cloud-journey-create-publish-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-journey-message-authoring-workflow.yml
-  title: ''
+  title: Adobe Journey Optimizer Message Authoring
   type: Arazzo
   url: arazzo/adobe-experience-cloud-journey-message-authoring-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-journey-offer-decisioning-workflow.yml
-  title: ''
+  title: Adobe Journey Optimizer Offer Decisioning
   type: Arazzo
   url: arazzo/adobe-experience-cloud-journey-offer-decisioning-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-target-ab-activity-lifecycle-workflow.yml
-  title: ''
+  title: Adobe Target AB Activity Lifecycle
   type: Arazzo
   url: arazzo/adobe-experience-cloud-target-ab-activity-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-target-audience-offer-activity-workflow.yml
-  title: ''
+  title: Adobe Target Audience, Offer, and Activity Assembly
   type: Arazzo
   url: arazzo/adobe-experience-cloud-target-audience-offer-activity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-experience-cloud/arazzo/adobe-experience-cloud-target-deliver-personalization-workflow.yml
-  title: ''
+  title: Adobe Target Deliver Personalization
   type: Arazzo
   url: arazzo/adobe-experience-cloud-target-deliver-personalization-workflow.yml
 - group: company
@@ -2037,7 +2041,7 @@ plans:
 - name: Adobe Experience Cloud Plans Pricing
   plan_count: 5
   slug: adobe-experience-cloud-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 8
   name: Adobe Experience Cloud Rate Limits
@@ -2110,7 +2114,7 @@ score:
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
@@ -2129,7 +2133,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.5
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2146,8 +2150,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -2161,7 +2165,7 @@ security:
 - kind: domain-security
   name: Adobe Experience Cloud Domain Security
   slug: adobe-experience-cloud-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Adobe Experience Cloud Vulnerability Disclosure
   slug: adobe-experience-cloud-vulnerability-disclosure

@@ -39,7 +39,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/curtilo-com/capabilities/curtilo-com-capability-edges.yml
-  title: ''
+  title: Curtilo Business Capability Map
   type: CapabilityMap
   url: capabilities/curtilo-com-capability-edges.yml
 - group: agent

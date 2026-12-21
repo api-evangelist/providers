@@ -22,33 +22,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-12-12'
+  score: 53.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -138,7 +142,7 @@ common:
   type: Blog
   url: https://nansen.ai/blog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nansen-ai/nansen-skills
 created: '2026-05-08'
@@ -175,7 +179,7 @@ plans:
 - name: Nansen Plans Pricing
   plan_count: 2
   slug: nansen-plans-pricing
-random_paper: 27
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Nansen Rate Limits
@@ -195,18 +199,18 @@ rules:
   slug: nansen-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 29.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.11
+      contribution: -1.86
       facet: regulatory
       mean: 19.5
-      score: 5.4
+      score: 7.1
       weight: 0.15
     base: 31.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.36
+    uncapped: 29.61
   coverage:
     artifact_dirs: 18
     catalog_earned: 46.5
@@ -214,7 +218,7 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.2
   facets:
     access_clarity: 4.3
     contract_governance: 13.6
@@ -222,7 +226,7 @@ score:
     developer_ergonomics: 38.8
     discoverability: 75.0
     operational_transparency: 11.9
-  previous_composite: 28.3
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     contracts:
@@ -236,9 +240,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

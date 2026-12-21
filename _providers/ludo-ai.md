@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.6
-  scored_at: '2026-12-12'
+  score: 60.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 137
   human_in_the_loop: 2
@@ -233,7 +237,7 @@ common:
   url: integrations/ludo-ai-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/ludo-ai/capabilities/ludo-ai-capability-edges.yml
-  title: ''
+  title: Ludo.ai Business Capability Map
   type: CapabilityMap
   url: capabilities/ludo-ai-capability-edges.yml
 - group: auth
@@ -432,15 +436,15 @@ common:
   type: TermsOfService
   url: https://ludo.ai/terms-of-service
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://ludo.ai/developers/mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ludo-ai/ludo-cli
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://ludo.ai/.well-known/agent-skills/index.json
 created: '2026-03-24'
@@ -561,7 +565,7 @@ plans:
 - name: Ludo.ai Price Estimates
   plan_count: 0
   slug: ludo-ai-price-estimates
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Ludo.ai Rate Limits
@@ -592,14 +596,14 @@ rules:
   slug: ludo-ai-rules
 score:
   band: strong
-  composite: 65.6
+  composite: 65.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 1.91
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 27.8
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -607,9 +611,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 60.45
+    base: 60.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.6
+    uncapped: 65.69
   coverage:
     artifact_dirs: 41
     catalog_earned: 71.8
@@ -621,11 +625,11 @@ score:
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 55.4
+    contract_quality: 56.0
     developer_ergonomics: 73.8
     discoverability: 85.0
     operational_transparency: 64.3
-  previous_composite: 65.5
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -641,9 +645,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

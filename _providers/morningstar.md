@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 55.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -504,7 +508,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/morningstar/capabilities/morningstar-capability-edges.yml
-  title: ''
+  title: Morningstar Business Capability Map
   type: CapabilityMap
   url: capabilities/morningstar-capability-edges.yml
 - group: company
@@ -594,27 +598,27 @@ common:
   url: llms/morningstar-llms.txt
 - group: other
   href: https://artifacts.apis.io/morningstar/overlays/morningstar-agent-overlay.yaml
-  title: ''
+  title: Morningstar Agent overlay
   type: Overlay
   url: overlays/morningstar-agent-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/morningstar/overlays/morningstar-securities-overlay.yaml
-  title: ''
+  title: Securities overlay
   type: Overlay
   url: overlays/morningstar-securities-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/morningstar/overlays/morningstar-screener-overlay.yaml
-  title: ''
+  title: Screener overlay
   type: Overlay
   url: overlays/morningstar-screener-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/morningstar/overlays/morningstar-x-ray-overlay.yaml
-  title: ''
+  title: Portfolio X-Ray overlay
   type: Overlay
   url: overlays/morningstar-x-ray-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/morningstar/overlays/morningstar-token-overlay.yaml
-  title: ''
+  title: Token API overlay
   type: Overlay
   url: overlays/morningstar-token-overlay.yaml
 - group: design
@@ -703,7 +707,7 @@ common:
   type: DataLicense
   url: data-license/morningstar-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/morningstar/morningstar-plugins
 created: '2026-07-21'
@@ -725,7 +729,7 @@ overview: 'Morningstar publishes 41 API contracts, indexed on the [APIs.io](http
 
 
   Morningstar''s developer surface includes engineering blog, authentication, developer portal, documentation, support, sandbox, API reference, and 37 more developer resources.'
-random_paper: 0
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -750,10 +754,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.43
+      contribution: 3.4
       facet: regulatory
       mean: 20.6
-      score: 43.5
+      score: 43.3
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -763,7 +767,7 @@ score:
       weight: 0.1
     base: 46.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.29
+    uncapped: 52.26
   coverage:
     artifact_dirs: 35
     catalog_earned: 39.5
@@ -771,7 +775,7 @@ score:
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
@@ -786,7 +790,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.6
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -802,9 +806,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 43.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 43.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

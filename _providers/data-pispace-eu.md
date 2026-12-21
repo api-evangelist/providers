@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Free public API providing statistical data via REST endpoints such as /api/v1/countries and /api/v1/indicators. No machine‑readable OpenAPI spec was found.
@@ -170,21 +174,21 @@ overview: 'PiSpace Data – Global Statistics Explorer is listed with 1 API on t
 
 
   PiSpace Data – Global Statistics Explorer''s developer surface includes documentation and 20 more developer resources.'
-random_paper: 3
+random_paper: 19
 score:
   band: emerging
-  composite: 17.1
+  composite: 17.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.95
+      contribution: 1.11
       facet: regulatory
       mean: 13.3
-      score: 19.6
+      score: 20.7
       weight: 0.15
     base: 16.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.09
+    uncapped: 17.26
   coverage:
     artifact_dirs: 8
     catalog_earned: 37.0
@@ -192,7 +196,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -206,7 +210,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 17.2
+  previous_composite: 17.1
   provenance:
     mcp: unknown
     skills: unknown
@@ -215,9 +219,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

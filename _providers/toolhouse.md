@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-12-12'
+  score: 30.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 1
@@ -139,7 +143,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/toolhouse/capabilities/toolhouse-capability-edges.yml
-  title: ''
+  title: Toolhouse Business Capability Map
   type: CapabilityMap
   url: capabilities/toolhouse-capability-edges.yml
 - group: other
@@ -167,179 +171,187 @@ common:
   type: Authentication
   url: authentication/toolhouse-authentication.yml
 - group: company
-  title: ''
+  title: Toolhouse Website
   type: Website
   url: https://toolhouse.ai/
 - group: docs
-  title: ''
+  title: Toolhouse Documentation
   type: Documentation
   url: https://docs.toolhouse.ai/toolhouse
 - group: company
-  title: ''
+  title: Toolhouse Blog
   type: Blog
   url: https://toolhouse.ai/blog
 - group: commercial
-  title: ''
+  title: Toolhouse Pricing
   type: Pricing
   url: https://toolhouse.ai/pricing
 - group: start
-  title: ''
+  title: Toolhouse Login
   type: Login
   url: https://app.toolhouse.ai
 - group: company
-  title: ''
+  title: Toolhouse About
   type: About
   url: https://toolhouse.ai/about
 - group: build
-  title: ''
+  title: Toolhouse GitHub
   type: GitHubOrganization
   url: https://github.com/toolhouseai
 - group: commercial
-  title: ''
+  title: Toolhouse Privacy Policy
   type: PrivacyPolicy
   url: https://toolhouse.ai/privacy
 - group: commercial
-  title: ''
+  title: Toolhouse Terms of Service
   type: TermsOfService
   url: https://toolhouse.ai/tos
 - group: company
-  title: ''
+  title: Toolhouse Twitter
   type: Twitter
   url: https://x.com/toolhouseai
 - group: company
-  title: ''
+  title: Toolhouse LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/toolhouseai
 - group: operate
-  title: ''
+  title: Toolhouse Discord
   type: Discord
   url: https://discord.com/invite/xPvyBxhHtu
 - group: learn
-  title: ''
+  title: Toolhouse YouTube
   type: YouTube
   url: https://youtube.com/@toolhouseai
 - group: operate
-  title: ''
+  title: Toolhouse Support
   type: Support
   url: https://help.toolhouse.ai/
 - group: operate
-  title: ''
+  title: Toolhouse Status
   type: StatusPage
   url: https://toolhouse.betteruptime.com/
 - group: other
-  title: ''
+  title: Toolhouse Documentation Sitemap
   type: Sitemap
   url: https://docs.toolhouse.ai/toolhouse/sitemap.md
 - group: agent
-  title: ''
+  title: Toolhouse LLMs.txt
   type: LlmsText
   url: https://docs.toolhouse.ai/toolhouse/llms-full.txt
 - group: build
-  title: ''
+  title: Toolhouse Python SDK
   type: SDKs
   url: https://github.com/toolhouseai/toolhouse-sdk-python
 - group: build
-  title: ''
+  title: Toolhouse TypeScript SDK
   type: SDKs
   url: https://github.com/toolhouseai/toolhouse-sdk-typescript
 - group: build
-  title: ''
+  title: Toolhouse Client (JavaScript)
   type: SDKs
   url: https://github.com/toolhouseai/client
+- group: build
+  title: Toolhouse MCP Server
+  type: Integrations
+  url: https://github.com/toolhouseai/toolhouse-mcp
 - group: other
-  title: ''
+  title: MCP Distributed
   type: OpenSource
   url: https://github.com/toolhouseai/mcp-distributed
 - group: build
-  title: ''
+  title: Toolhouse n8n Integration
+  type: Integrations
+  url: https://github.com/toolhouseai/n8n-nodes-toolhouse
+- group: build
+  title: Toolhouse Examples
   type: SampleApplications
   url: https://github.com/toolhouseai/toolhouse-examples
 - group: build
-  title: ''
+  title: Fastlane Demo
   type: SampleApplication
   url: https://github.com/toolhouseai/fastlane-demo
 - group: build
-  title: ''
+  title: Toolhouse Assessment
   type: Tools
   url: https://github.com/toolhouseai/toolhouse-assessment
 - group: build
-  title: ''
+  title: Toolhouse Teleprompter
   type: SampleApplication
   url: https://github.com/toolhouseai/toolhouse-teleprompter
 - group: build
-  title: ''
+  title: Toolhouse Agentic Labs
   type: SampleApplication
   url: https://github.com/toolhouseai/toolhouse-agenticlabs
 - group: docs
-  title: ''
+  title: Toolhouse Workers API Documentation
   type: Documentation
   url: https://docs.toolhouse.ai/toolhouse/developers/workers-api
 - group: auth
-  title: ''
+  title: Toolhouse Authentication Documentation
   type: Authentication
   url: https://docs.toolhouse.ai/toolhouse/developers/authentication
 - group: operate
-  title: ''
+  title: Toolhouse Changelog (August 2025)
   type: ChangeLog
   url: https://toolhouse.ai/blog/toolhouse-changelog-august-2025
 - group: other
-  title: ''
+  title: Introducing MCP Discovery
   type: Article
   url: https://toolhouse.ai/blog/introducing-mcp-discovery-effortless-agent-superpowers-in-toolhouse
 - group: other
-  title: ''
+  title: Toolhouse RAG Announcement
   type: Article
   url: https://toolhouse.ai/blog/introducing-toolhouse-rag-free-yourself-from-rag-complexity
 - group: other
-  title: ''
+  title: Toolhouse Zapier Integration Announcement
   type: Article
   url: https://toolhouse.ai/blog/connect-toolhouse-agents-to-zapier-in-minutes
 - group: other
-  title: ''
+  title: Now Running On Together AI Models
   type: Article
   url: https://toolhouse.ai/blog/now-running-on-together-ai-models
 - group: commercial
   href: https://artifacts.apis.io/toolhouse/plans/toolhouse-plans-pricing.yml
-  title: ''
+  title: Toolhouse Plans And Pricing
   type: Plans
   url: plans/toolhouse-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/toolhouse/rate-limits/toolhouse-rate-limits.yml
-  title: ''
+  title: Toolhouse Rate Limits
   type: RateLimits
   url: rate-limits/toolhouse-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/toolhouse/finops/toolhouse-finops.yml
-  title: ''
+  title: Toolhouse FinOps
   type: FinOps
   url: finops/toolhouse-finops.yml
 - group: design
   href: https://artifacts.apis.io/toolhouse/json-ld/toolhouse-context.jsonld
-  title: ''
+  title: Toolhouse JSON-LD Context
   type: JSONLD
   url: json-ld/toolhouse-context.jsonld
 - group: docs
   href: https://artifacts.apis.io/toolhouse/json-schema/toolhouse-agent-schema.json
-  title: ''
+  title: Toolhouse Agent Schema
   type: JSONSchema
   url: json-schema/toolhouse-agent-schema.json
 - group: design
   href: https://artifacts.apis.io/toolhouse/json-structure/toolhouse-agent-structure.json
-  title: ''
+  title: Toolhouse Agent Structure
   type: JSONStructure
   url: json-structure/toolhouse-agent-structure.json
 - group: design
   href: https://artifacts.apis.io/toolhouse/rules/toolhouse-rules.yml
-  title: ''
+  title: Toolhouse Spectral Rules
   type: SpectralRules
   url: rules/toolhouse-rules.yml
 - group: design
   href: https://artifacts.apis.io/toolhouse/vocabulary/toolhouse-vocabulary.yml
-  title: ''
+  title: Toolhouse Vocabulary
   type: Vocabulary
   url: vocabulary/toolhouse-vocabulary.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/toolhouseai/toolhouse-mcp
 - group: commercial
@@ -468,8 +480,8 @@ overview: 'Toolhouse publishes 1 API contract, indexed on the [APIs.io](https://
   The Toolhouse catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Toolhouse''s developer surface includes authentication, documentation, engineering blog, pricing, YouTube channel, support, tooling, and 46 more developer resources.'
-random_paper: 14
+  Toolhouse''s developer surface includes authentication, documentation, engineering blog, pricing, YouTube channel, support, tooling, and 48 more developer resources.'
+random_paper: 34
 rate_limits:
 - limit_count: 10
   name: Toolhouse Rate Limits
@@ -500,14 +512,14 @@ rules:
   slug: toolhouse-rules
 score:
   band: developing
-  composite: 51.6
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -517,7 +529,7 @@ score:
       weight: 0.1
     base: 49.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.61
+    uncapped: 51.95
   coverage:
     artifact_dirs: 31
     catalog_earned: 57.0
@@ -525,7 +537,7 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 51.1
     contract_governance: 27.3
@@ -533,7 +545,7 @@ score:
     developer_ergonomics: 45.3
     discoverability: 71.7
     operational_transparency: 40.5
-  previous_composite: 51.8
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     contracts:
@@ -546,9 +558,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

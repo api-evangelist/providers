@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API documentation for FootballGPT providing access to coaching tools via MCP and REST endpoints.
@@ -205,7 +209,7 @@ plans:
 - name: FootballGPT Plans Pricing
   plan_count: 6
   slug: footballgpt-co-plans-pricing
-random_paper: 9
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -221,18 +225,18 @@ rules:
   slug: footballgpt-co-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 40.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.38
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 24.3
       weight: 0.15
     base: 38.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.07
+    uncapped: 40.04
   coverage:
     artifact_dirs: 19
     catalog_earned: 66.8
@@ -248,7 +252,7 @@ score:
     developer_ergonomics: 25.6
     discoverability: 76.8
     operational_transparency: 23.8
-  previous_composite: 40.2
+  previous_composite: 40.1
   provenance:
     conformance: first-party
     contracts:
@@ -266,9 +270,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -279,7 +283,7 @@ security:
 - kind: domain-security
   name: FootballGPT Domain Security
   slug: footballgpt-co-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: FootballGPT Vulnerability Disclosure
   slug: footballgpt-co-vulnerability-disclosure

@@ -172,7 +172,7 @@ plans:
 - name: breakerdesk-com Plans Pricing
   plan_count: 2
   slug: breakerdesk-com-plans-pricing
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 1
   name: breakerdesk-com Rate Limits

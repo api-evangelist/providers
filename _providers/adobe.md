@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 68.0
-  scored_at: '2026-12-12'
+  score: 68.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1930
   human_in_the_loop: 21
@@ -1017,6 +1021,32 @@ apis:
   baseurl_source: declared
   description: Adobe Target Admin and Reporting APIs
   name: Adobe Target Admin and Reporting API
+  phrasing_intents:
+  - id: getProperty
+    intent: Get a Target property
+    question: How do I see the definition of a Target property?
+  - id: updateProperty
+    intent: Update a Target property
+    question: How do I rename or change a Target property's channel?
+  - id: deleteProperty
+    intent: Delete a Target property
+    question: How do I delete a Target property?
+  - id: getOffer
+    intent: Get a recommendations offer
+    question: How do I read the contents of a Recommendations offer?
+  - id: updateOffer
+    intent: Update a Recommendations offer
+    question: How do I change the headline of a Recommendations offer?
+  - id: deleteOffer
+    intent: Delete a recommendations offer
+    question: How do I delete a Recommendations offer?
+  - id: getOffer_1
+    intent: Get a JSON offer
+    question: How do I read the raw JSON of a JSON offer?
+  - id: updateOffer_1
+    intent: Update a JSON offer
+    question: Can I push new JSON content into an offer?
+  phrasing_ops: 113
   slug: adobe-target-admin-api
 - baseURL: https://{clientCode}.tt.omtrdc.net
   baseurl_source: declared
@@ -2392,7 +2422,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/adobe/capabilities/adobe-capability-edges.yml
-  title: ''
+  title: Adobe Business Capability Map
   type: CapabilityMap
   url: capabilities/adobe-capability-edges.yml
 - group: auth
@@ -2446,7 +2476,7 @@ common:
   url: packages/adobe-packages.yml
 - group: build
   href: https://artifacts.apis.io/adobe/packages/adobe-packages.yml
-  title: ''
+  title: Adobe first-party client libraries (Node, Python, Java, .NET, App Builder, Express)
   type: SDKs
   url: packages/adobe-packages.yml
 - group: agent
@@ -2456,12 +2486,12 @@ common:
   url: well-known/adobe-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/adobe/well-known/adobe-security.txt
-  title: ''
+  title: Adobe Experience League llms.txt (v1.8)
   type: SecurityTxt
   url: well-known/adobe-security.txt
 - group: agent
   href: https://artifacts.apis.io/adobe/mcp/adobe-mcp.yml
-  title: ''
+  title: Adobe MCP servers (AEM, Analytics, CJA, Creative Cloud, Express)
   type: MCPServer
   url: mcp/adobe-mcp.yml
 - group: build
@@ -2471,7 +2501,7 @@ common:
   url: mcp/adobe-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/adobe/skills/_index.yml
-  title: ''
+  title: Adobe Skills for AI Coding Agents (160 published skills)
   type: AgentSkill
   url: skills/_index.yml
 - group: design
@@ -2480,7 +2510,7 @@ common:
   type: Conformance
   url: conformance/adobe-conformance.yml
 - group: auth
-  title: ''
+  title: Adobe compliance certifications (SOC 2, ISO 27001/27017/27018, PCI DSS, HIPAA, FedRAMP)
   type: Compliance
   url: https://www.adobe.com/trust/compliance/compliance-list.html
 - group: auth
@@ -2489,7 +2519,7 @@ common:
   type: TrustCenter
   url: security/adobe-trust-center.yml
 - group: auth
-  title: ''
+  title: Adobe vulnerability disclosure policy
   type: Security
   url: https://helpx.adobe.com/security.html/security/policy.ug.html
 - group: design
@@ -2503,7 +2533,7 @@ common:
   type: Lifecycle
   url: lifecycle/adobe-lifecycle.yml
 - group: operate
-  title: ''
+  title: Adobe PDF Services version and support policy (12-month deprecation notice)
   type: Deprecation
   url: https://developer.adobe.com/document-services/docs/overview/pdf-services-api/policies/
 - group: design
@@ -2523,7 +2553,7 @@ common:
   url: overlays/adobe-pdf-services-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/adobe/asyncapi/adobe-pdf-services-webhooks.yml
-  title: ''
+  title: Adobe PDF Services callback notifiers + Adobe I/O Events
   type: Webhooks
   url: asyncapi/adobe-pdf-services-webhooks.yml
 - group: start
@@ -2533,17 +2563,17 @@ common:
   url: sandbox/adobe-sandbox.yml
 - group: operate
   href: https://artifacts.apis.io/adobe/changelog/adobe-changelog.yml
-  title: ''
+  title: Adobe PDF Services release notes
   type: ChangeLog
   url: changelog/adobe-changelog.yml
 - group: build
   href: https://artifacts.apis.io/adobe/cli/adobe-cli.yml
-  title: ''
+  title: Adobe I/O Extensible CLI (aio) and AEM CLI
   type: CLI
   url: cli/adobe-cli.yml
 - group: design
   href: https://artifacts.apis.io/adobe/components/adobe-components.yml
-  title: ''
+  title: PDF Embed, React Spectrum, Spectrum Web Components, Express Add-on SDK
   type: Components
   url: components/adobe-components.yml
 - group: commercial
@@ -2553,7 +2583,7 @@ common:
   url: plans/adobe-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/adobe/rate-limits/adobe-rate-limits.yml
-  title: ''
+  title: Adobe PDF Services published rate limits and usage limits
   type: RateLimits
   url: rate-limits/adobe-rate-limits.yml
 - group: commercial
@@ -2563,17 +2593,17 @@ common:
   url: finops/adobe-finops.yml
 - group: docs
   href: https://artifacts.apis.io/adobe/openapi/_original/adobe-pdf-services-api-openapi-official.json
-  title: ''
+  title: Adobe PDF Services API (official, 49 operations)
   type: OpenAPI
   url: openapi/_original/adobe-pdf-services-api-openapi-official.json
 - group: docs
   href: https://artifacts.apis.io/adobe/openapi/_original/adobe-substance-3d-api-openapi.yml
-  title: ''
+  title: Adobe Substance 3D API - Firefly Services (official)
   type: OpenAPI
   url: openapi/_original/adobe-substance-3d-api-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/adobe/openapi/_original/adobe-cc-libraries-api-openapi.json
-  title: ''
+  title: Adobe Creative Cloud Libraries API (official, Swagger 2.0)
   type: OpenAPI
   url: openapi/_original/adobe-cc-libraries-api-openapi.json
 - group: agent
@@ -2602,77 +2632,77 @@ common:
   url: https://www.postman.com/adobe
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-auto-tag-pdf-workflow.yml
-  title: ''
+  title: Adobe Auto-tag a PDF For Accessibility
   type: Arazzo
   url: arazzo/adobe-auto-tag-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-combine-pdfs-workflow.yml
-  title: ''
+  title: Adobe Combine Two PDFs Into One
   type: Arazzo
   url: arazzo/adobe-combine-pdfs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-compress-pdf-workflow.yml
-  title: ''
+  title: Adobe Compress a PDF
   type: Arazzo
   url: arazzo/adobe-compress-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-create-pdf-workflow.yml
-  title: ''
+  title: Adobe Create PDF From Source File
   type: Arazzo
   url: arazzo/adobe-create-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-delete-pages-workflow.yml
-  title: ''
+  title: Adobe Delete Pages From a PDF
   type: Arazzo
   url: arazzo/adobe-delete-pages-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-download-and-cleanup-asset-workflow.yml
-  title: ''
+  title: Adobe Download Then Clean Up an Asset
   type: Arazzo
   url: arazzo/adobe-download-and-cleanup-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-export-pdf-workflow.yml
-  title: ''
+  title: Adobe Export PDF To Another Format
   type: Arazzo
   url: arazzo/adobe-export-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-extract-pdf-workflow.yml
-  title: ''
+  title: Adobe Extract Content From a PDF
   type: Arazzo
   url: arazzo/adobe-extract-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-generate-document-workflow.yml
-  title: ''
+  title: Adobe Generate a Document From a Template
   type: Arazzo
   url: arazzo/adobe-generate-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-inspect-pdf-properties-workflow.yml
-  title: ''
+  title: Adobe Inspect PDF Properties
   type: Arazzo
   url: arazzo/adobe-inspect-pdf-properties-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-ocr-pdf-workflow.yml
-  title: ''
+  title: Adobe OCR a Scanned PDF
   type: Arazzo
   url: arazzo/adobe-ocr-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-protect-pdf-workflow.yml
-  title: ''
+  title: Adobe Protect a PDF With a Password
   type: Arazzo
   url: arazzo/adobe-protect-pdf-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-remove-protection-workflow.yml
-  title: ''
+  title: Adobe Remove Protection From a PDF
   type: Arazzo
   url: arazzo/adobe-remove-protection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-rotate-pages-workflow.yml
-  title: ''
+  title: Adobe Rotate Pages In a PDF
   type: Arazzo
   url: arazzo/adobe-rotate-pages-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe/arazzo/adobe-split-pdf-workflow.yml
-  title: ''
+  title: Adobe Split a PDF
   type: Arazzo
   url: arazzo/adobe-split-pdf-workflow.yml
 - group: company
@@ -2688,15 +2718,15 @@ common:
   type: DeveloperPortal
   url: https://developer.adobe.com/
 - group: docs
-  title: ''
+  title: Adobe Developer API catalog
   type: Documentation
   url: https://developer.adobe.com/apis/
 - group: docs
-  title: ''
+  title: Adobe PDF Services API reference
   type: APIReference
   url: https://developer.adobe.com/document-services/docs/apis/
 - group: commercial
-  title: ''
+  title: Adobe Document Services API pricing
   type: Pricing
   url: https://developer.adobe.com/document-services/pricing/main/
 - group: build
@@ -2777,15 +2807,15 @@ common:
   type: Vocabulary
   url: vocabulary/adobe-vocabulary.yaml
 - group: agent
-  title: ''
+  title: Adobe Express Developer MCP Server (local stdio)
   type: MCPServer
   url: https://developer.adobe.com/express/add-ons/docs/guides/getting-started/local-development/mcp-server
 - group: operate
-  title: ''
+  title: Adobe PDF Services licensing and usage limits
   type: RateLimits
   url: https://developer.adobe.com/document-services/docs/overview/limits/
 - group: operate
-  title: ''
+  title: Adobe Firefly API changelog
   type: ChangeLog
   url: https://developer.adobe.com/firefly-services/docs/firefly-api/getting-started/changelog/
 - group: operate
@@ -2846,27 +2876,27 @@ common:
   type: Documentation
   url: https://developer.adobe.com/adobe-status/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/adobe/commerce-upgrade-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/adobe/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/adobe/ai-repo-harness-guide
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/adobe/adobe-commerce-partnerships-ai-kit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/adobe/adobe-retail-partnerships-ai-kit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/adobe/aio-cli-plugin-ffcpe
 created: '2024-01-01'
@@ -3838,7 +3868,7 @@ press:
 - date: ''
   title: Adobe (@Adobe) / Posts / X
   url: https://x.com/Adobe
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 10
   name: Adobe Rate Limits
@@ -3890,10 +3920,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.58
+      contribution: 3.57
       facet: regulatory
       mean: 17.9
-      score: 41.8
+      score: 41.7
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -3901,9 +3931,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 74.4
+    base: 74.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.39
+    uncapped: 83.4
   coverage:
     artifact_dirs: 52
     catalog_earned: 84.0
@@ -3911,11 +3941,11 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 45.5
-    contract_quality: 72.8
+    contract_quality: 72.9
     developer_ergonomics: 97.7
     discoverability: 71.7
     operational_transparency: 83.3
@@ -3924,7 +3954,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 82.8
+  previous_composite: 83.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3940,9 +3970,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

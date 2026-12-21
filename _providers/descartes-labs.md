@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: The historical Descartes Labs Platform — a managed geospatial data refinery and analytics environment exposing imagery catalog, raster access, vector tables, compute functions, and authentication thro
@@ -95,39 +99,39 @@ common:
   type: GitHubOrganization
   url: https://github.com/dlarchives
 - group: build
-  title: ''
+  title: Descartes Labs Python Client (descarteslabs)
   type: SDKs
   url: https://github.com/dlarchives/descarteslabs-python
 - group: build
-  title: ''
+  title: Descartes Labs Dynamic Compute
   type: SDKs
   url: https://github.com/dlarchives/descarteslabs-dynamic-compute
 - group: build
-  title: ''
+  title: Descartes Labs Vector (legacy standalone)
   type: SDKs
   url: https://github.com/dlarchives/descarteslabs-vector
 - group: build
-  title: ''
+  title: Tutorials
   type: CodeExamples
   url: https://github.com/dlarchives/tutorials
 - group: build
-  title: ''
+  title: Example notebooks
   type: CodeExamples
   url: https://github.com/dlarchives/example-notebooks
 - group: build
-  title: ''
+  title: Workflows examples
   type: CodeExamples
   url: https://github.com/dlarchives/workflows-examples
 - group: build
-  title: ''
+  title: Enterprise Accelerator onboarding notebooks
   type: CodeExamples
   url: https://github.com/dlarchives/descarteslabs-ea-notebooks
 - group: other
-  title: ''
+  title: DL-COVID-19 mobility dataset
   type: Dataset
   url: https://github.com/dlarchives/DL-COVID-19
 - group: other
-  title: ''
+  title: Contrastive Sensor Fusion for remote sensing
   type: Research
   url: https://github.com/dlarchives/contrastive_sensor_fusion
 - group: build
@@ -135,23 +139,23 @@ common:
   type: PythonPackage
   url: https://pypi.org/project/descarteslabs/
 - group: build
-  title: ''
+  title: descarteslabs-dynamic-compute on PyPI
   type: PythonPackage
   url: https://pypi.org/project/descarteslabs-dynamic-compute/
 - group: other
-  title: ''
+  title: EarthDaily EarthOne Python client (replaces descarteslabs)
   type: Successor
   url: https://github.com/earthdaily/earthone-python
 - group: other
-  title: ''
+  title: EarthDaily Analytics
   type: Successor
   url: https://earthdaily.com
 - group: other
-  title: ''
+  title: EarthDaily Analytics Announces Acquisition of Descartes Labs (Oct 2024)
   type: Acquisition
   url: https://earthdaily.com/blog/descartes-labs-acquisition
 - group: other
-  title: ''
+  title: PR Newswire — EarthDaily Analytics acquires Descartes Labs
   type: Acquisition
   url: https://www.prnewswire.com/news-releases/earthdaily-analytics-announces-acquisition-of-descartes-labs-302276388.html
 created: '2026-05-24'
@@ -210,9 +214,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 0.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

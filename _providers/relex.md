@@ -34,58 +34,148 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://eu.rest.relexsolutions.com
   baseurl_source: declared
   description: Endpoints for managing and retrieving customer-specific environment configurations.
   name: RELEX Solutions Environments API
+  phrasing_intents:
+  - id: get-environments
+    intent: List environments for a customer
+    question: Which environments does my RELEX customer account have?
+  phrasing_ops: 1
   slug: relex-environments-api
 - baseURL: https://eu.rest.relexsolutions.com
   baseurl_source: declared
   description: Endpoints for fetching files and jobs event data.
   name: RELEX Solutions Events API
+  phrasing_intents:
+  - id: get-file-events
+    intent: List file events for a customer environment
+    question: What file events happened in my RELEX environment recently?
+  - id: get-job-events
+    intent: List job execution events for a customer
+    question: What job executions ran on my RELEX environment?
+  phrasing_ops: 2
   slug: relex-events-api
 - baseURL: https://eu.rest.relexsolutions.com
   baseurl_source: declared
   description: Endpoint that report on the Monitoring API operational and readiness status.
   name: RELEX Solutions Health API
+  phrasing_intents:
+  - id: get-health
+    intent: Check service availability
+    question: Is the RELEX service up and responding?
+  phrasing_ops: 1
   slug: relex-health-api
 - baseURL: https://eu.rest.relexsolutions.com
   baseurl_source: declared
   description: The namespace for master data contains the different endpoints for transferring master data.
   name: RELEX Solutions Master data API
+  phrasing_intents:
+  - id: PostAssortments
+    intent: Create or update product assortments
+    question: How do I load the product list used for planograms?
+  - id: PostBarcodes
+    intent: Create or update EAN barcodes
+    question: How do I add or update EAN barcodes?
+  - id: PostBillsOfMaterials
+    intent: Create or update bills of materials
+    question: How do I load the bill-of-materials for products?
+  - id: PostBrackets
+    intent: Create or update brackets
+    question: How do I create or update brackets for coordination groups or supplier-locations?
+  - id: PostCampaigns
+    intent: Create or update campaigns
+    question: How do I create a new campaign?
+  - id: DeleteCampaigns
+    intent: Delete campaigns
+    question: How do I delete a campaign?
+  - id: PostChains
+    intent: Create or update chains
+    question: How do I create a chain of stores?
+  - id: PostClusters
+    intent: Create or update clusters
+    question: How do I create clusters for planogram assignments?
+  phrasing_ops: 61
   slug: relex-master-data-api
 - baseURL: https://eu.rest.relexsolutions.com
   baseurl_source: declared
   description: The namespace for metadata contains the different endpoints for API metadata.
   name: RELEX Solutions Metadata API
+  phrasing_intents:
+  - id: GetVersion
+    intent: Get the metadata service version
+    question: Which version of the RELEX metadata service am I connected to?
+  - id: GetErrors
+    intent: List metadata service errors
+    question: What errors has the metadata service logged recently?
+  - id: GetHealth
+    intent: Check the metadata service health
+    question: Is the metadata service up and responding?
+  phrasing_ops: 3
   slug: relex-metadata-api
 - baseURL: https://eu.rest.relexsolutions.com
   baseurl_source: declared
   description: The Monitoring API exposes a Prometheus-compatible metrics endpoint at `/api/v1/{customer_id}/metrics`. The metrics available over this endpoint give quantitative insight into the throughput, latency,
   name: RELEX Solutions Metrics API
+  phrasing_intents:
+  - id: get-metrics
+    intent: Get customer monitoring metrics in Prometheus format
+    question: Where can I get Prometheus metrics for my RELEX customer?
+  phrasing_ops: 1
   slug: relex-metrics-api
 - baseURL: https://eu.rest.relexsolutions.com
   baseurl_source: declared
   description: The namespace for transaction data contains the different endpoints for inventory transactions, balance and open order information.
   name: RELEX Solutions Transactions API
+  phrasing_intents:
+  - id: PostAdjustments
+    intent: Correct inventory balances
+    question: How do I correct a stock imbalance with an adjustment?
+  - id: PostBalances
+    intent: Record current physical stock
+    question: How do I report the current physical stock level?
+  - id: PostBatchBalances
+    intent: Record batched stock by expiry
+    question: How do I split stock into batches based on spoiling date?
+  - id: PostDailySales
+    intent: Report daily sales aggregates
+    question: How do I send daily sales totals instead of POS data?
+  - id: PostDcTransactions
+    intent: Record transactions for distribution centers
+    question: How do I separate distribution center transactions from store ones?
+  - id: PostDeliveries
+    intent: Record goods received or returned
+    question: How do I record goods received into stock?
+  - id: PostEndCustomerTransactions
+    intent: Maintain end customer transaction data
+    question: How do I keep end customer transaction data up to date?
+  - id: PostFootfallCounts
+    intent: Report store footfall counts
+    question: How do I send footfall counts for stores?
+  phrasing_ops: 27
   slug: relex-transactions-api
 artifact_total: 19
 asyncapis:
@@ -95,7 +185,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/relex/capabilities/relex-capability-edges.yml
-  title: ''
+  title: RELEX Solutions Business Capability Map
   type: CapabilityMap
   url: capabilities/relex-capability-edges.yml
 - group: other
@@ -318,7 +408,7 @@ plans:
 - name: RELEX Solutions Plans Pricing
   plan_count: 0
   slug: relex-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: RELEX Solutions Rate Limits
@@ -347,10 +437,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -360,7 +450,7 @@ score:
       weight: 0.1
     base: 52.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.02
+    uncapped: 55.98
   coverage:
     artifact_dirs: 37
     catalog_earned: 49.5
@@ -368,7 +458,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -384,7 +474,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 57.2
+  previous_composite: 56.0
   provenance:
     conformance: first-party
     contracts:
@@ -399,9 +489,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

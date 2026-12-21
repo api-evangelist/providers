@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Alaris Infusion Interoperability solution connects the Alaris System (large-volume pump modules and syringe modules) to hospital EMR platforms so that physician infusion orders flow wirelessly int
@@ -74,6 +78,14 @@ common:
   title: ''
   type: Website
   url: https://www.bd.com/
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.bd.com/en-us/products-and-solutions/products/product-brands/alaris
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.bd.com/en-us/products-and-solutions/products/product-brands/pyxis
 - group: operate
   title: ''
   type: Support
@@ -156,7 +168,7 @@ network: true
 overview: 'CareFusion (BD) is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Automated Dispensing, BD, CareFusion, Connected Devices, and EMR Integration.
 
 
-  CareFusion (BD)''s developer surface includes support and 17 more developer resources.'
+  CareFusion (BD)''s developer surface includes support and 19 more developer resources.'
 plans:
 - name: CareFusion (BD) Plans Pricing
   plan_count: 0
@@ -177,25 +189,25 @@ press:
 - date: ''
   title: 5 takeaways from Becton Dickinson's $24B acquisition of ...
   url: https://medcitynews.com/2017/04/5-takeaways-becton-dickinsons-24b-acquisition-c-r-bard/
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: CareFusion (BD) Rate Limits
   slug: carefusion-rate-limits
 score:
   band: emerging
-  composite: 21.0
+  composite: 20.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 1.82
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 24.2
       weight: 0.15
     base: 18.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.01
+    uncapped: 20.42
   coverage:
     artifact_dirs: 14
     catalog_earned: 32.0
@@ -203,7 +215,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -0.6
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -211,7 +223,7 @@ score:
     developer_ergonomics: 14.0
     discoverability: 64.3
     operational_transparency: 9.5
-  previous_composite: 21.1
+  previous_composite: 21.0
   provenance:
     conformance: first-party
   regulatory:
@@ -219,9 +231,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

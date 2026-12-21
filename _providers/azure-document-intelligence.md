@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 46
   slug: azure-document-intelligence-agentic-access
   summary_line: 46 operations · 25 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://<your-resource>.cognitiveservices.azure.com
   baseurl_source: declared
@@ -72,52 +76,7 @@ apis:
   description: The Prebuilt API from Azure AI Document Intelligence — 8 operation(s) for prebuilt.
   name: Azure AI Document Intelligence Prebuilt API
   slug: azure-document-intelligence-prebuilt-api
-- baseURL: https://<your-resource>.cognitiveservices.azure.com
-  baseurl_source: declared
-  description: The Document Classifiers API from Azure AI Document Intelligence, for document classifiers.
-  name: Azure AI Document Intelligence Document Classifiers API
-  slug: azure-document-intelligence-document-classifiers-api
-- baseURL: https://<your-resource>.cognitiveservices.azure.com
-  baseurl_source: declared
-  description: The Document Classifiers:build API from Azure AI Document Intelligence, for document classifiers:build.
-  name: Azure AI Document Intelligence Document Classifiers:build API
-  slug: azure-document-intelligence-document-classifiers-build-api
-- baseURL: https://<your-resource>.cognitiveservices.azure.com
-  baseurl_source: declared
-  description: The Document Models API from Azure AI Document Intelligence, for document models.
-  name: Azure AI Document Intelligence Document Models API
-  slug: azure-document-intelligence-document-models-api
-- baseURL: https://<your-resource>.cognitiveservices.azure.com
-  baseurl_source: declared
-  description: The Document Models:authorize Copy API from Azure AI Document Intelligence, for document models:authorize copy.
-  name: Azure AI Document Intelligence Document Models:authorize Copy API
-  slug: azure-document-intelligence-document-models-authorize-copy-api
-- baseURL: https://<your-resource>.cognitiveservices.azure.com
-  baseurl_source: declared
-  description: The Document Models:build API from Azure AI Document Intelligence, for document models:build.
-  name: Azure AI Document Intelligence Document Models:build API
-  slug: azure-document-intelligence-document-models-build-api
-- baseURL: https://<your-resource>.cognitiveservices.azure.com
-  baseurl_source: declared
-  description: The Document Models:compose API from Azure AI Document Intelligence, for document models:compose.
-  name: Azure AI Document Intelligence Document Models:compose API
-  slug: azure-document-intelligence-document-models-compose-api
-- baseURL: https://<your-resource>.cognitiveservices.azure.com
-  baseurl_source: declared
-  description: The DocumentClassifiers:authorizeCopy API from Azure AI Document Intelligence, for documentclassifiers:authorizecopy.
-  name: Azure AI Document Intelligence Document Classifiers:authorize Copy API
-  slug: azure-document-intelligence-documentclassifiers-authorizecopy-api
-- baseURL: https://<your-resource>.cognitiveservices.azure.com
-  baseurl_source: declared
-  description: The Info API from Azure AI Document Intelligence, for info.
-  name: Azure AI Document Intelligence Info API
-  slug: azure-document-intelligence-info-api
-- baseURL: https://<your-resource>.cognitiveservices.azure.com
-  baseurl_source: declared
-  description: The Operations API from Azure AI Document Intelligence, for operations.
-  name: Azure AI Document Intelligence Operations API
-  slug: azure-document-intelligence-operations-api
-artifact_total: 56
+artifact_total: 47
 collections:
 - collection_type: open
   name: Document Intelligence (formerly Form Recognizer) DocumentClassifiers API
@@ -268,7 +227,7 @@ common:
   url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
 - group: other
   href: https://artifacts.apis.io/azure-document-intelligence/capabilities/azure-document-intelligence-capability-edges.yml
-  title: ''
+  title: Azure AI Document Intelligence Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-document-intelligence-capability-edges.yml
 - group: agent
@@ -431,7 +390,7 @@ modified: '2026-05-19'
 name: Azure AI Document Intelligence
 nav: Providers
 network: true
-overview: 'Azure AI Document Intelligence publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Custom API, Layout API, Prebuilt API, and 9 more. Tagged areas include Artificial Intelligence, Document AI, Microsoft Azure, Intelligent Document Processing, and OCR.
+overview: 'Azure AI Document Intelligence publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Custom API, Layout API, and Prebuilt API. Tagged areas include Artificial Intelligence, Document AI, Microsoft Azure, Intelligent Document Processing, and OCR.
 
 
   The Azure AI Document Intelligence catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -442,7 +401,7 @@ plans:
 - name: Azure AI Document Intelligence Plans Pricing
   plan_count: 5
   slug: azure-document-intelligence-plans-pricing
-random_paper: 27
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Azure AI Document Intelligence Rate Limits
@@ -467,14 +426,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 54.7
+  composite: 54.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.78
+      contribution: 2.99
       facet: regulatory
       mean: 15.1
-      score: 33.6
+      score: 35.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -484,15 +443,15 @@ score:
       weight: 0.1
     base: 52.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.71
+    uncapped: 54.92
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 71.8
     catalog_earned_first_party: 0.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
@@ -500,7 +459,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 83.9
     operational_transparency: 61.9
-  previous_composite: 55.0
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -508,7 +467,7 @@ score:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 12
+      total: 3
     mcp: derived
     skills: derived
   regulatory:
@@ -516,9 +475,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

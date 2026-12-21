@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 16
@@ -371,7 +375,7 @@ apis:
     question: How do I turn off a Rapid Cache I no longer need?
   phrasing_ops: 5
   slug: gcp-cloud-storage-rapidcaches-api
-artifact_total: 107
+artifact_total: 112
 collections:
 - collection_type: postman
   name: Google Cloud Storage JSON BucketAccessControls API
@@ -567,7 +571,7 @@ common:
   url: https://www.google.com/
 - group: other
   href: https://artifacts.apis.io/gcp-cloud-storage/capabilities/gcp-cloud-storage-capability-edges.yml
-  title: ''
+  title: Google Cloud Storage Business Capability Map
   type: CapabilityMap
   url: capabilities/gcp-cloud-storage-capability-edges.yml
 - group: build
@@ -649,6 +653,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/gcp-cloud-storage-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: start
   title: ''
   type: Portal
@@ -742,6 +750,17 @@ finops:
   slug: gcp-cloud-storage-finops
   template: false
 image: https://cloud.google.com/images/social-icon-google-cloud-1200-630.png
+integrations:
+- description: Load data directly from Cloud Storage into BigQuery for analytics and data warehousing.
+  name: BigQuery
+- description: Trigger serverless functions on object creation, deletion, or metadata changes.
+  name: Cloud Functions
+- description: Process data stored in Cloud Storage using Apache Beam pipelines.
+  name: Dataflow
+- description: Transfer data between on-premises storage, other clouds, and Cloud Storage.
+  name: Transfer Service
+- description: Cache and serve Cloud Storage content through Google's global edge network.
+  name: Cloud CDN
 json_schemas:
 - name: AdvanceRelocateBucketOperationRequest
   property_count: 2
@@ -900,7 +919,7 @@ overview: 'Google Cloud Storage publishes 13 API contracts indexed on the [APIs.
   The Google Cloud Storage catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Cloud Storage''s developer surface includes CLI, changelog, pricing, authentication, getting-started guide, developer console, engineering blog, and 52 more developer resources.'
+  Google Cloud Storage''s developer surface includes CLI, changelog, pricing, authentication, getting-started guide, developer console, engineering blog, and 53 more developer resources.'
 plans:
 - name: Google Cloud Storage Plans Pricing
   plan_count: 23
@@ -956,14 +975,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 77.4
+  composite: 77.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -973,7 +992,7 @@ score:
       weight: 0.1
     base: 73.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.39
+    uncapped: 77.51
   coverage:
     artifact_dirs: 51
     catalog_earned: 85.0
@@ -981,7 +1000,7 @@ score:
     catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -994,7 +1013,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.4
+  previous_composite: 77.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1010,9 +1029,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

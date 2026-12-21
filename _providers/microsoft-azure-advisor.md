@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 27
   slug: microsoft-azure-advisor-agentic-access
   summary_line: 27 operations · 10 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://management.azure.com/
   baseurl_source: declared
@@ -92,12 +96,7 @@ apis:
   description: The SuppressionContracts API from Microsoft Azure Advisor — 1 operation(s) for suppressioncontracts.
   name: Microsoft Azure Advisor Suppression Contracts API
   slug: microsoft-azure-advisor-suppressioncontracts-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Recommendations operations
-  name: Microsoft Azure Advisor Recommendations API
-  slug: microsoft-azure-advisor-recommendations-api
-artifact_total: 43
+artifact_total: 42
 collections:
 - collection_type: open
   name: Azure Advisor REST Operations API
@@ -399,7 +398,7 @@ modified: '2026-09-16'
 name: Microsoft Azure Advisor
 nav: Providers
 network: true
-overview: 'Microsoft Azure Advisor publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Operations API, Advisor Score Entities API, Metadata Entities API, and 5 more. Tagged areas include Advisor, Best Practices, Cost Optimization, Microsoft Azure, and Optimization.
+overview: 'Microsoft Azure Advisor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Operations API, Advisor Score Entities API, Metadata Entities API, and 4 more. Tagged areas include Advisor, Best Practices, Cost Optimization, Microsoft Azure, and Optimization.
 
 
   The Microsoft Azure Advisor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -410,7 +409,7 @@ plans:
 - name: Microsoft Azure Advisor Plans Pricing
   plan_count: 0
   slug: microsoft-azure-advisor-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 6
   name: Microsoft Azure Advisor Rate Limits
@@ -434,33 +433,33 @@ scopes:
   slug: microsoft-azure-advisor-scopes
   summary_line: 1 scope · implicit
 score:
-  band: exemplar
-  composite: 66.6
+  band: strong
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
-      contribution: 1.51
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 22.2
+      score: 0.0
       weight: 0.1
     base: 60.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.6
+    uncapped: 64.5
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.1
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -468,7 +467,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 85.7
     operational_transparency: 71.4
-  previous_composite: 66.5
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -476,7 +475,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 9
+      total: 7
     mcp: derived
     skills: derived
   regulatory:
@@ -484,13 +483,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 0.0
 screenshot: https://apis.io/screenshots/microsoft-azure-advisor/microsoft-azure-advisor-2026-06-20T185354.png
 security:
 - kind: authentication

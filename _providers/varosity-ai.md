@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 37.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Varosity AI provides generative AI models via a multi‑model API as described in the documentation.
@@ -58,7 +62,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/varosity-ai/capabilities/varosity-ai-capability-edges.yml
-  title: ''
+  title: Varosity AI Business Capability Map
   type: CapabilityMap
   url: capabilities/varosity-ai-capability-edges.yml
 - group: commercial
@@ -238,20 +242,20 @@ rules:
   slug: varosity-ai-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 38.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 19.5
       weight: 0.15
     base: 37.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.8
+    uncapped: 38.13
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
@@ -271,7 +275,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.5
+  previous_composite: 37.8
   provenance:
     conformance: derived
     contracts:
@@ -285,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

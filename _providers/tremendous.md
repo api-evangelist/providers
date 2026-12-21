@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -61,46 +65,130 @@ apis:
   baseurl_source: declared
   description: Manage reward presentation and product catalogs
   name: Tremendous Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List reward campaigns
+    question: Which reward campaigns does our organization have set up?
+  - id: getCampaign
+    intent: Get a reward campaign
+    question: What are the details of one specific campaign?
+  phrasing_ops: 2
   slug: tremendous-campaigns-api
 - baseURL: https://testflight.tremendous.com/api/v2
   baseurl_source: declared
   description: Manage funding sources for sending rewards
   name: Tremendous Funding Sources API
+  phrasing_intents:
+  - id: listFundingSources
+    intent: List funding sources
+    question: Which funding sources can I pay out to?
+  phrasing_ops: 1
   slug: tremendous-funding-sources-api
 - baseURL: https://testflight.tremendous.com/api/v2
   baseurl_source: declared
   description: View and manage invoices
   name: Tremendous Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List invoices
+    question: Which invoices have been sent to my recipients?
+  - id: getInvoice
+    intent: Get an invoice
+    question: What are the details of one invoice?
+  phrasing_ops: 2
   slug: tremendous-invoices-api
 - baseURL: https://testflight.tremendous.com/api/v2
   baseurl_source: declared
   description: Manage organization members
   name: Tremendous Members API
+  phrasing_intents:
+  - id: listMembers
+    intent: List members of the organization
+    question: Who are the members of my organization?
+  - id: createMember
+    intent: Invite a new member to the organization
+    question: How do I invite a new person to our organization?
+  phrasing_ops: 2
   slug: tremendous-members-api
 - baseURL: https://testflight.tremendous.com/api/v2
   baseurl_source: declared
   description: Create and manage reward orders
   name: Tremendous Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List reward orders
+    question: Which reward orders have been sent in my organization?
+  - id: createOrder
+    intent: Send a reward order
+    question: How do I send a gift card or payout to someone?
+  - id: getOrder
+    intent: Get a reward order
+    question: What are the details of one reward order?
+  - id: approveOrder
+    intent: Approve a pending order
+    question: How do I approve an order that is waiting for manual approval?
+  phrasing_ops: 4
   slug: tremendous-orders-api
 - baseURL: https://testflight.tremendous.com/api/v2
   baseurl_source: declared
   description: Manage organizations (team accounts)
   name: Tremendous Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List my sub-accounts
+    question: Which sub-accounts can I access?
+  - id: createOrganization
+    intent: Create a sub-account
+    question: How do I create a new sub-account?
+  - id: getOrganization
+    intent: Get an organization's details
+    question: What are the details of one organization?
+  phrasing_ops: 3
   slug: tremendous-organizations-api
 - baseURL: https://testflight.tremendous.com/api/v2
   baseurl_source: declared
   description: Browse available payout products and gift cards
   name: Tremendous Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List payout products
+    question: What gift cards and prepaid cards can I send to a recipient?
+  phrasing_ops: 1
   slug: tremendous-products-api
 - baseURL: https://testflight.tremendous.com/api/v2
   baseurl_source: declared
   description: Manage individual rewards within orders
   name: Tremendous Rewards API
+  phrasing_intents:
+  - id: getReward
+    intent: Get a reward
+    question: What are the details of a reward I sent?
+  - id: resendReward
+    intent: Resend a reward's delivery
+    question: Can I resend the email or text that delivered a reward?
+  phrasing_ops: 2
   slug: tremendous-rewards-api
 - baseURL: https://testflight.tremendous.com/api/v2
   baseurl_source: declared
   description: Configure webhook notifications
   name: Tremendous Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List organization webhooks
+    question: Which webhook endpoints are configured for my organization?
+  - id: createWebhook
+    intent: Configure a webhook endpoint
+    question: How do I send Tremendous events to my own endpoint?
+  - id: getWebhook
+    intent: Get a webhook configuration
+    question: What URL and private key does a specific webhook use?
+  - id: deleteWebhook
+    intent: Remove a webhook
+    question: How do I stop events being sent to an endpoint?
+  - id: simulateWebhook
+    intent: Test a webhook endpoint
+    question: How do I check that my endpoint receives webhook events?
+  phrasing_ops: 5
   slug: tremendous-webhooks-api
 artifact_total: 35
 collections:
@@ -152,7 +240,7 @@ common:
   url: finops/tremendous-finops.yml
 - group: other
   href: https://artifacts.apis.io/tremendous/capabilities/tremendous-capability-edges.yml
-  title: ''
+  title: Tremendous Business Capability Map
   type: CapabilityMap
   url: capabilities/tremendous-capability-edges.yml
 - group: operate
@@ -304,7 +392,7 @@ plans:
 - name: Tremendous Price Estimates
   plan_count: 0
   slug: tremendous-price-estimates
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Tremendous Rate Limits
@@ -340,32 +428,32 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 53.9
+  composite: 51.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 2.65
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 32.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 49.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.87
+    uncapped: 51.15
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.8
   facets:
     access_clarity: 42.6
     contract_governance: 27.3
@@ -373,7 +461,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 54.1
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     contracts:
@@ -386,13 +474,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/tremendous/tremendous-2026-06-20T195654.png
 security:
 - kind: authentication

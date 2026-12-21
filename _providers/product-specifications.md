@@ -4,6 +4,6 @@ layout: provider
 name: product-specifications
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 26
 slug: product-specifications
 ---

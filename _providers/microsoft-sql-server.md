@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-12-12'
+  score: 34.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 1
@@ -377,7 +381,7 @@ common:
   url: finops/microsoft-sql-server-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-sql-server/capabilities/microsoft-sql-server-capability-edges.yml
-  title: ''
+  title: Microsoft SQL Server Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-sql-server-capability-edges.yml
 - group: build
@@ -486,7 +490,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Azure/data-api-builder/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Azure/data-api-builder/blob/main/LICENSE.txt
 - group: agent
@@ -566,6 +570,10 @@ common:
   title: ''
   type: Videos
   url: https://learn.microsoft.com/en-us/shows/data-exposed/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: commercial
   href: https://artifacts.apis.io/microsoft-sql-server/terms/microsoft-sql-server-terms-of-service.yml
   title: ''
@@ -628,12 +636,12 @@ overview: 'Microsoft SQL Server publishes 3 API contracts, indexed on the [APIs.
   The Microsoft SQL Server catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft SQL Server''s developer surface includes getting-started guide, CLI, developer portal, authentication, pricing, support, documentation, and 57 more developer resources.'
+  Microsoft SQL Server''s developer surface includes getting-started guide, CLI, developer portal, authentication, pricing, support, documentation, and 58 more developer resources.'
 plans:
 - name: Microsoft SQL Server Plans Pricing
   plan_count: 0
   slug: microsoft-sql-server-plans-pricing
-random_paper: 27
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: Microsoft SQL Server Rate Limits
@@ -658,14 +666,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 68.3
+  composite: 68.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: base
       contribution: 4.2
@@ -680,7 +688,7 @@ score:
       weight: 0.1
     base: 58.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.26
+    uncapped: 68.38
   coverage:
     artifact_dirs: 42
     catalog_earned: 57.8
@@ -699,7 +707,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 68.2
+  previous_composite: 68.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -714,9 +722,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -108,21 +112,21 @@ overview: 'Exa Finance is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   Exa Finance''s developer surface includes developer portal, documentation, getting-started guide, and 8 more developer resources.'
-random_paper: 23
+random_paper: 7
 score:
   band: emerging
-  composite: 12.9
+  composite: 12.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.58
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 4.6
       weight: 0.15
     base: 14.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.86
+    uncapped: 12.81
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -143,7 +147,7 @@ score:
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 13.0
+  previous_composite: 12.9
   provenance:
     conformance: first-party
   regulatory:
@@ -151,9 +155,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

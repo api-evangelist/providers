@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 3
@@ -64,49 +68,178 @@ apis:
   baseurl_source: declared
   description: The account API from Rigetti Computing — 22 operation(s) for account.
   name: Rigetti Computing Account API
+  phrasing_intents:
+  - id: GetGroupBalance
+    intent: Get a group's QCS account balance
+    question: How much money is left on my QCS group account?
+  - id: GetGroupBillingCustomer
+    intent: Get a group's billing customer
+    question: Who is the billing customer for my QCS group?
+  - id: ListGroupBillingInvoices
+    intent: List a group's billing invoices
+    question: What invoices has my QCS group been billed for?
+  - id: ListGroupBillingInvoiceLines
+    intent: List the lines of a group's invoice
+    question: What charges make up a specific invoice for my QCS group?
+  - id: GetGroupUpcomingBillingInvoice
+    intent: Get a group's upcoming invoice
+    question: What is my QCS group's next invoice going to be?
+  - id: ListGroupUpcomingBillingInvoiceLines
+    intent: List a group's upcoming invoice lines
+    question: How do I see the charges that will appear on a group's next invoice?
+  - id: ListGroupUsers
+    intent: List users in a QCS group
+    question: Who belongs to my QCS group?
+  - id: AddGroupUser
+    intent: Add a user to a QCS group
+    question: How do I add a collaborator to a QCS group?
+  phrasing_ops: 23
   slug: rigetti-account-api
 - baseURL: https://api.qcs.rigetti.com
   baseurl_source: declared
   description: The authentication API from Rigetti Computing — 4 operation(s) for authentication.
   name: Rigetti Computing Authentication API
+  phrasing_intents:
+  - id: AuthEmailPasswordResetToken
+    intent: Email a password reset link
+    question: How do I send a password reset link to a user's email?
+  - id: AuthGetUser
+    intent: Get the current user's profile
+    question: What profile details are stored for the user I'm signed in as?
+  - id: AuthResetPassword
+    intent: Change my password using the old one
+    question: How do I change my password when I know the old one?
+  - id: AuthResetPasswordWithToken
+    intent: Reset a password using a reset token
+    question: How do I finish a password reset after clicking the link in the email?
+  phrasing_ops: 4
   slug: rigetti-authentication-api
 - baseURL: https://api.qcs.rigetti.com
   baseurl_source: declared
   conformant_ops: 1
   description: Check for the latest SDK versions.
   name: Rigetti Computing Client Applications API
+  phrasing_intents:
+  - id: ListClientApplications
+    intent: List supported client applications
+    question: Which client applications does QCS support, and what versions are latest and minimum?
+  - id: GetClientApplication
+    intent: Get a client application's supported versions
+    question: What is the latest and minimum version of a specific client application?
+  - id: CheckClientApplication
+    intent: Check a client application version
+    question: Is this client application version up to date with Rigetti QCS?
+  phrasing_ops: 3
   slug: rigetti-clientapplications-api
 - baseURL: https://api.qcs.rigetti.com
   baseurl_source: declared
   description: The Endpoint is the means of access to a Quantum Processor.
   name: Rigetti Computing Endpoints API
+  phrasing_intents:
+  - id: ListEndpoints
+    intent: List my quantum computing endpoints
+    question: Which quantum computing endpoints do I have access to?
+  - id: CreateEndpoint
+    intent: Create a quantum computing endpoint
+    question: How do I create a new endpoint for my quantum processors?
+  - id: DeleteEndpoint
+    intent: Delete a quantum computing endpoint
+    question: How do I delete an endpoint and release its resources?
+  - id: GetEndpoint
+    intent: Get a quantum computing endpoint
+    question: What are the details of one of my endpoints?
+  - id: RestartEndpoint
+    intent: Restart a quantum computing endpoint
+    question: Can I restart a single component of an endpoint?
+  - id: GetDefaultEndpoint
+    intent: Get the default endpoint for a processor
+    question: Which endpoint is set as default for a given quantum processor?
+  phrasing_ops: 6
   slug: rigetti-endpoints-api
 - baseURL: https://api.qcs.rigetti.com
   baseurl_source: declared
   description: The Engagement is the authorization mechanism for access to the Quantum Processor.
   name: Rigetti Computing Engagements API
+  phrasing_intents:
+  - id: CreateEngagement
+    intent: Engage a quantum processor or endpoint
+    question: How do I reserve a quantum processor for my account?
+  phrasing_ops: 1
   slug: rigetti-engagements-api
 - baseURL: https://api.qcs.rigetti.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Quantum Processor is the heart of the Rigetti services.
   name: Rigetti Computing Quantum Processors API
+  phrasing_intents:
+  - id: GetQuantumProcessor
+    intent: Get a quantum processor
+    question: What are the specs of a specific quantum processor?
+  - id: ListQuantumProcessors
+    intent: List quantum processors
+    question: Which quantum processors can I access?
+  - id: GetQuantumProcessorAccessors
+    intent: List users with access to a processor
+    question: Who has access to a given quantum processor?
+  - id: GetInstructionSetArchitecture
+    intent: Get a processor's instruction set
+    question: What instructions does a quantum processor support?
+  - id: ListInstructionSetArchitectures
+    intent: List instruction set architectures
+    question: What instruction set architectures exist?
+  phrasing_ops: 5
   slug: rigetti-quantumprocessors-api
 - baseURL: https://api.qcs.rigetti.com
   baseurl_source: declared
   description: Find existing time on a Rigetti QPU and reserve it.
   name: Rigetti Computing Reservations API
+  phrasing_intents:
+  - id: GetQuantumProcessorCalendar
+    intent: Get a quantum processor's calendar
+    question: When is a particular quantum processor available for reservations?
+  - id: ListGroupReservations
+    intent: List a group's reservations
+    question: What reservations does a group have on a quantum computer?
+  - id: ListReservations
+    intent: List my or another user's reservations
+    question: Which quantum computer reservations do I have?
+  - id: CreateReservation
+    intent: Book a time slot on a quantum processor
+    question: How do I reserve a time slot on an Aspen quantum processor?
+  - id: GetReservation
+    intent: Get one reservation
+    question: What are the details of a specific reservation?
+  - id: DeleteReservation
+    intent: Cancel a reservation
+    question: How do I cancel a reservation I made?
+  - id: FindAvailableReservations
+    intent: Find free quantum computer slots
+    question: When is a quantum computer free for a block of time?
+  phrasing_ops: 7
   slug: rigetti-reservations-api
 - baseURL: https://api.qcs.rigetti.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Rigetti QCS API API from Rigetti Computing — 2 operation(s) for rigetti qcs api.
   name: Rigetti Computing Rigetti QCS API
+  phrasing_intents:
+  - id: GetHealth
+    intent: Check the API health status
+    question: Is the QCS API up and responding?
+  - id: HealthCheckDeprecated
+    intent: Ping the QCS API for load balancer health checks
+    question: What does the deprecated v1 health check return for load balancer health checks?
+  phrasing_ops: 2
   slug: rigetti-rigetti-qcs-api-api
 - baseURL: https://api.qcs.rigetti.com
   baseurl_source: declared
   description: The Health Check API from Rigetti Computing — 1 operation(s) for health check.
   name: Rigetti Computing Health Check API
+  phrasing_intents:
+  - id: HealthCheck
+    intent: Check the health of the service
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: rigetti-health-check-api
 arazzos:
 - description: Find an available reservation slot on a quantum processor, book it, and confirm the booking.
@@ -188,32 +321,32 @@ common:
   url: https://www.postman.com/kinlaneapi/rigetti-computing/overview
 - group: design
   href: https://artifacts.apis.io/rigetti/arazzo/rigetti-book-qpu-reservation-workflow.yml
-  title: ''
+  title: Rigetti Book QPU Reservation
   type: Arazzo
   url: arazzo/rigetti-book-qpu-reservation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/rigetti/arazzo/rigetti-cancel-reservation-workflow.yml
-  title: ''
+  title: Rigetti Cancel Reservation
   type: Arazzo
   url: arazzo/rigetti-cancel-reservation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/rigetti/arazzo/rigetti-create-execution-engagement-workflow.yml
-  title: ''
+  title: Rigetti Create Execution Engagement
   type: Arazzo
   url: arazzo/rigetti-create-execution-engagement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/rigetti/arazzo/rigetti-discover-quantum-processor-workflow.yml
-  title: ''
+  title: Rigetti Discover Quantum Processor
   type: Arazzo
   url: arazzo/rigetti-discover-quantum-processor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/rigetti/arazzo/rigetti-provision-endpoint-and-engage-workflow.yml
-  title: ''
+  title: Rigetti Provision Endpoint and Engage
   type: Arazzo
   url: arazzo/rigetti-provision-endpoint-and-engage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/rigetti/arazzo/rigetti-reservation-readiness-check-workflow.yml
-  title: ''
+  title: Rigetti Reservation Readiness Check
   type: Arazzo
   url: arazzo/rigetti-reservation-readiness-check-workflow.yml
 - group: start
@@ -221,51 +354,51 @@ common:
   type: Portal
   url: https://www.rigetti.com
 - group: start
-  title: ''
+  title: Quantum Cloud Services Sign-in
   type: Signup
   url: https://qcs.rigetti.com/
 - group: docs
-  title: ''
+  title: QCS Documentation
   type: Documentation
   url: https://docs.rigetti.com/qcs
 - group: start
-  title: ''
+  title: Installation and Setup
   type: GettingStarted
   url: https://docs.rigetti.com/qcs/getting-started/installation-and-setup
 - group: docs
-  title: ''
+  title: The Rigetti QCS API Guide
   type: Documentation
   url: https://docs.rigetti.com/qcs/guides/the-rigetti-qcs-api
 - group: docs
-  title: ''
+  title: QCS HTTP API Reference (OpenAPI)
   type: Documentation
   url: https://docs.api.qcs.rigetti.com/
 - group: auth
-  title: ''
+  title: QCS Access Token download
   type: Authentication
   url: https://qcs.rigetti.com/auth/token
 - group: commercial
-  title: ''
+  title: Quantum Cloud Services
   type: Pricing
   url: https://www.rigetti.com/qcs
 - group: commercial
-  title: ''
+  title: Novera QPU (on-prem)
   type: Pricing
   url: https://www.rigetti.com/novera
 - group: commercial
-  title: ''
+  title: Quantum Foundry Services
   type: Pricing
   url: https://www.rigetti.com/foundry
 - group: operate
-  title: ''
+  title: QCS Support
   type: Support
   url: mailto:support@rigetti.com
 - group: operate
-  title: ''
+  title: Zendesk Support Portal
   type: Support
   url: https://rigetti.zendesk.com
 - group: operate
-  title: ''
+  title: Troubleshooting
   type: StatusPage
   url: https://docs.rigetti.com/qcs/troubleshooting
 - group: company
@@ -273,103 +406,115 @@ common:
   type: Blog
   url: https://www.rigetti.com/blog
 - group: company
-  title: ''
+  title: Investor News Releases
   type: Press
   url: https://investors.rigetti.com/news-events/news-releases
 - group: build
-  title: ''
+  title: rigetti on GitHub
   type: GitHubOrganization
   url: https://github.com/rigetti
 - group: build
-  title: ''
+  title: pyQuil — Python library for Quil
   type: SDKs
   url: https://github.com/rigetti/pyquil
 - group: build
-  title: ''
+  title: qcs-sdk-rust — Rust SDK for QCS
   type: SDKs
   url: https://github.com/rigetti/qcs-sdk-rust
 - group: build
-  title: ''
+  title: qcs-sdk-python — Python bindings to qcs-sdk-rust
   type: SDKs
   url: https://github.com/rigetti/qcs-sdk-rust/tree/main/crates/python
 - group: build
-  title: ''
+  title: qcs-sdk-c — C SDK for QCS
   type: SDKs
   url: https://github.com/rigetti/qcs-sdk-c
 - group: build
-  title: ''
+  title: qcs-api-client-rust — REST + gRPC clients
   type: SDKs
   url: https://github.com/rigetti/qcs-api-client-rust
 - group: build
-  title: ''
+  title: qcs-api-client-python — Python REST API client
   type: SDKs
   url: https://github.com/rigetti/qcs-api-client-python
 - group: build
-  title: ''
+  title: quil-rs — Quil parser and program builder
   type: SDKs
   url: https://github.com/rigetti/quil-rs
 - group: build
-  title: ''
+  title: qiskit-rigetti — Qiskit provider
   type: SDKs
   url: https://github.com/rigetti/qiskit-rigetti
 - group: build
-  title: ''
+  title: pyquil-for-azure-quantum
   type: SDKs
   url: https://github.com/rigetti/pyquil-for-azure-quantum
 - group: build
-  title: ''
+  title: qcs-sdk-qir — Quantum Intermediate Representation compiler
   type: SDKs
   url: https://github.com/rigetti/qcs-sdk-qir
 - group: build
-  title: ''
+  title: qcs-cli — Quantum Cloud Services CLI
   type: Tools
   url: https://github.com/rigetti/qcs-cli
 - group: build
-  title: ''
+  title: quilc — Quil compiler
   type: Tools
   url: https://github.com/rigetti/quilc
 - group: build
-  title: ''
+  title: qvm — Quantum Virtual Machine
   type: Tools
   url: https://github.com/rigetti/qvm
 - group: build
-  title: ''
+  title: rpcq — RPC framework for QCS
   type: Tools
   url: https://github.com/rigetti/rpcq
 - group: build
-  title: ''
+  title: Rigetti Resource Estimation (RRE)
   type: Tools
   url: https://github.com/rigetti/rigetti-resource-estimation
 - group: build
-  title: ''
+  title: Forest tutorials notebooks
   type: CodeExamples
   url: https://github.com/rigetti/forest-tutorials
 - group: build
-  title: ''
+  title: grove — Quantum algorithms with pyQuil
   type: CodeExamples
   url: https://github.com/rigetti/grove
 - group: build
-  title: ''
+  title: Forest benchmarking
   type: CodeExamples
   url: https://github.com/rigetti/forest-benchmarking
 - group: build
-  title: ''
+  title: QCS paper supplementary notebooks
   type: CodeExamples
   url: https://github.com/rigetti/qcs-paper
+- group: build
+  title: AWS Braket (Rigetti as third-party device)
+  type: Integrations
+  url: https://aws.amazon.com/braket/
+- group: build
+  title: Microsoft Azure Quantum
+  type: Integrations
+  url: https://azure.microsoft.com/en-us/products/quantum
+- group: build
+  title: Google Cirq Rigetti hardware module
+  type: Integrations
+  url: https://quantumai.google/cirq/hardware/rigetti
 - group: other
-  title: ''
+  title: QCS gRPC proto definitions
   type: ProtocolBuffers
   url: https://github.com/rigetti/qcs-api-client-rust/tree/main/qcs-api-client-grpc/proto
 - group: docs
-  title: ''
+  title: Quil — Quantum Instruction Language Specification
   type: Specification
   url: https://github.com/quil-lang/quil
 - group: docs
-  title: ''
+  title: pyQuil documentation
   type: Documentation
   url: https://pyquil.readthedocs.io
 - group: docs
-  title: ''
+  title: qcs Rust crate docs
   type: Documentation
   url: https://docs.rs/qcs
 - group: commercial
@@ -481,12 +626,12 @@ overview: 'Rigetti Computing publishes 1 API contract, indexed on the [APIs.io](
   The Rigetti Computing catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Rigetti Computing''s developer surface includes authentication, developer portal, signup flow, documentation, getting-started guide, pricing, support, and 53 more developer resources.'
+  Rigetti Computing''s developer surface includes authentication, developer portal, signup flow, documentation, getting-started guide, pricing, support, and 56 more developer resources.'
 plans:
 - name: Rigetti Computing Plans Pricing
   plan_count: 6
   slug: rigetti-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Rigetti Computing Rate Limits
@@ -505,14 +650,14 @@ rules:
   slug: rigetti-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 47.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.31
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 17.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -522,7 +667,7 @@ score:
       weight: 0.1
     base: 47.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.59
+    uncapped: 46.97
   coverage:
     artifact_dirs: 25
     catalog_earned: 62.8
@@ -530,7 +675,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 44.7
     contract_governance: 23.5
@@ -545,7 +690,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.9
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     contracts:
@@ -558,9 +703,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

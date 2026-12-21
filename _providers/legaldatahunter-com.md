@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-12-12'
+  score: 45.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 4
@@ -98,7 +102,7 @@ artifact_total: 26
 common:
 - group: other
   href: https://artifacts.apis.io/legaldatahunter-com/capabilities/legaldatahunter-com-capability-edges.yml
-  title: ''
+  title: Legal Data Hunter Business Capability Map
   type: CapabilityMap
   url: capabilities/legaldatahunter-com-capability-edges.yml
 - group: agent
@@ -221,7 +225,7 @@ common:
   type: Pricing
   url: https://legaldatahunter.com/pricing
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://legaldatahunter.com/.well-known/agent-skills/index.json
 created: '2026-11-15'
@@ -266,7 +270,7 @@ plans:
 - name: Legal Data Hunter Plans Pricing
   plan_count: 4
   slug: legaldatahunter-com-plans-pricing
-random_paper: 21
+random_paper: 33
 rate_limits:
 - limit_count: 1
   name: Legal Data Hunter Rate Limits
@@ -286,14 +290,14 @@ rules:
   slug: legaldatahunter-com-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.28
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 23.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -303,7 +307,7 @@ score:
       weight: 0.1
     base: 49.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.87
+    uncapped: 50.0
   coverage:
     artifact_dirs: 24
     catalog_earned: 75.8
@@ -311,7 +315,7 @@ score:
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -325,7 +329,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.1
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -341,9 +345,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.5
-  scored_at: '2026-12-12'
+  score: 52.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -140,6 +144,10 @@ asyncapis:
   name: Datasportsapi Webhooks
   slug: datasportsapi-webhooks
 common:
+- group: company
+  title: ''
+  type: Blog
+  url: https://datasportsapi.com/blog/
 - group: operate
   href: https://artifacts.apis.io/datasportsapi/rate-limits/datasportsapi-rate-limits.yml
   title: ''
@@ -157,7 +165,7 @@ common:
   url: mcp/datasportsapi-mcp.yml
 - group: other
   href: https://artifacts.apis.io/datasportsapi/capabilities/datasportsapi-capability-edges.yml
-  title: ''
+  title: DataSportsAPI Business Capability Map
   type: CapabilityMap
   url: capabilities/datasportsapi-capability-edges.yml
 - group: agent
@@ -298,7 +306,7 @@ common:
   type: Support
   url: https://datasportsapi.com/contact
 created: '2026-11-12'
-description: DataSportsAPI provides live sports data across 25 sports, offering real-time scores, fixtures, lineups, statistics and standings via a simple JSON API and WebSocket streams. The platform supports football, tennis, basketball, ice hockey, esports, volleyball, handball, baseball, American football, rugby, cricket, MMA, table tennis, darts, snooker, futsal, badminton, water polo, cycling, motorsport and more, enabling developers to build live score apps, media integrations, fantasy platforms, AI data products, and website widgets.
+description: DataSportsAPI provides live sports data across 26 sports, offering real-time scores, fixtures, lineups, statistics and standings via a simple JSON API and WebSocket streams. The platform supports football, tennis, basketball, ice hockey, esports, volleyball, handball, baseball, American football, rugby, cricket, MMA, table tennis, darts, snooker, futsal, badminton, water polo, cycling, motorsport, beach volleyball and more, enabling developers to build live score apps, media integrations, fantasy platforms, AI data products, and website widgets.
 image: https://datasportsapi.com/icon/512
 json_schemas:
 - name: FighterCareerStatistics
@@ -339,7 +347,7 @@ overview: 'DataSportsAPI publishes 1 API contract, indexed on the [APIs.io](http
   The DataSportsAPI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DataSportsAPI''s developer surface includes sandbox, changelog, API reference, authentication, documentation, pricing, support, and 27 more developer resources.'
+  DataSportsAPI''s developer surface includes engineering blog, sandbox, changelog, API reference, authentication, documentation, pricing, and 28 more developer resources.'
 plans:
 - name: DataSportsAPI Plans Pricing
   plan_count: 5
@@ -364,14 +372,14 @@ rules:
   slug: datasportsapi-rules
 score:
   band: strong
-  composite: 59.1
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -379,9 +387,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.29
+    base: 58.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.11
+    uncapped: 58.08
   coverage:
     artifact_dirs: 24
     catalog_earned: 81.8
@@ -389,12 +397,12 @@ score:
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: -1.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 81.6
-    developer_ergonomics: 52.9
+    contract_quality: 75.6
+    developer_ergonomics: 55.2
     discoverability: 68.3
     operational_transparency: 50.0
   needs_work:
@@ -403,14 +411,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.9
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 15
     mcp: first-party
     skills: derived
@@ -419,9 +427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

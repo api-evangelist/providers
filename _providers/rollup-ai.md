@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Rollup''s REST API for programmatic access to the hardware engineering collaboration platform. Authenticated with API keys or OAuth tokens; supports pagination and websockets. The API host resolves to '
@@ -75,21 +79,21 @@ overview: 'Rollup AI is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Rollup AI''s developer surface includes engineering blog and 2 more developer resources.'
-random_paper: 21
+random_paper: 37
 score:
   band: minimal
-  composite: 4.8
+  composite: 5.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.1
       weight: 0.15
     base: 7.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.81
+    uncapped: 4.97
   coverage:
     artifact_dirs: 5
     catalog_earned: 37.0
@@ -105,16 +109,16 @@ score:
     developer_ergonomics: 2.3
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 4.6
+  previous_composite: 4.8
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -125,7 +129,7 @@ security:
 - kind: domain-security
   name: Rollup AI Domain Security
   slug: rollup-ai-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 slug: rollup-ai
 tags:
 - Company

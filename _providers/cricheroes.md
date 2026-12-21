@@ -4,6 +4,6 @@ layout: provider
 name: cricheroes
 nav: Providers
 network: true
-random_paper: 27
+random_paper: 23
 slug: cricheroes
 ---

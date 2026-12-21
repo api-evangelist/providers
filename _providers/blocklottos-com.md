@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-12-12'
+  score: 37.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -63,29 +67,97 @@ apis:
   conformant_ops: 1
   description: Display advertising API - submit, manage, and track ads on Block Lottos.
   name: Block Lottos Advertising API
+  phrasing_intents:
+  - id: getAdSizes
+    intent: List available ad sizes and prices
+    question: What banner sizes can I buy ads in, and how much do they cost?
+  - id: submitAd
+    intent: Quote and pay for a new ad
+    question: How do I submit a banner ad and pay for it?
+  - id: confirmAdSubmitPayment
+    intent: Confirm an ad payment and finalise submission
+    question: How do I finalise an ad submission after paying?
+  - id: getAdStatus
+    intent: Check an ad's submission status
+    question: Has my ad been approved yet?
+  - id: getAdsByWallet
+    intent: List all ads for a wallet
+    question: Which ads has a particular wallet submitted?
+  - id: requestAdActivationQuote
+    intent: Quote the cost to activate an approved ad
+    question: How much does it cost to activate an approved ad?
+  - id: confirmAdActivationPayment
+    intent: Confirm an ad activation payment
+    question: How do I activate an ad once I've paid for it?
+  phrasing_ops: 7
   slug: blocklottos-com-advertising-api
 - baseURL: https://blocklottos.com
   baseurl_source: spec
   description: The Affiliate API from Block Lottos — 1 operation(s) for affiliate.
   name: Block Lottos Affiliate API
+  phrasing_intents:
+  - id: getOrCreateUnifiedAffiliateProfile
+    intent: Create or load a multi-chain affiliate profile
+    question: How do I enroll as an affiliate across Polygon and Base?
+  phrasing_ops: 1
   slug: blocklottos-com-affiliate-api
 - baseURL: https://blocklottos.com
   baseurl_source: spec
   conformant_ops: 1
   description: The Agents API from Block Lottos — 4 operation(s) for agents.
   name: Block Lottos Agents API
+  phrasing_intents:
+  - id: getBaseAgentCapabilities
+    intent: Get Base USDC lottery agent capabilities
+    question: What is the current Base USDC jackpot and minimum payout?
+  - id: getOrCreateUnifiedAffiliateProfile
+    intent: Create or load a multi-chain affiliate profile
+    question: How do I enroll as an affiliate agent with a Solana payout wallet?
+  - id: prepareBaseAgentPurchase
+    intent: Prepare a Base USDC lottery ticket purchase
+    question: How do I buy a Base USDC lottery ticket non-custodially?
+  - id: confirmBaseTicketPurchase
+    intent: Confirm a Base ticket purchase on chain
+    question: Did my Base USDC ticket purchase go through on chain?
+  phrasing_ops: 4
   slug: blocklottos-com-agents-api
 - baseURL: https://blocklottos.com
   baseurl_source: spec
   conformant_ops: 5
   description: Lottery data and transaction builders for Polygon Fortune Ledger and Base Future Ledger
   name: Block Lottos Lottery API
+  phrasing_intents:
+  - id: getJackpot
+    intent: Get the current jackpot
+    question: How big is the jackpot on Polygon or Base right now?
+  - id: getStats
+    intent: Get site statistics
+    question: What are the site's current statistics?
+  - id: buildLotteryTicketTx
+    intent: Build a lottery ticket purchase transaction
+    question: How do I build a transaction to buy a lottery ticket on Base?
+  - id: getLotteryTickets
+    intent: List a wallet's tickets for the active draw
+    question: Which lottery tickets has my wallet bought in the current draw?
+  - id: getLotteryDrawHistory
+    intent: Get lottery draw results history
+    question: What were the winning numbers in past lottery draws?
+  - id: getLotteryDrawProof
+    intent: Get a public draw proof
+    question: Can I see the public proof that a draw was fair?
+  - id: checkLotteryPrizes
+    intent: Check for failed prize payouts
+    question: Has my wallet been paid a prize I failed to receive?
+  - id: getLotteryJackpotAlias
+    intent: Get the current jackpot (alias)
+    question: Is there an alias route for the jackpot?
+  phrasing_ops: 13
   slug: blocklottos-com-lottery-api
 artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/blocklottos-com/capabilities/blocklottos-com-capability-edges.yml
-  title: ''
+  title: Block Lottos Business Capability Map
   type: CapabilityMap
   url: capabilities/blocklottos-com-capability-edges.yml
 - group: other
@@ -123,7 +195,7 @@ common:
   type: FAQ
   url: https://blocklottos.com/faq
 - group: commercial
-  title: ''
+  title: Advertising placement pricing (USDC) — the API itself is free and key-less
   type: Pricing
   url: https://blocklottos.com/advertise
 - group: commercial
@@ -135,7 +207,7 @@ common:
   type: PrivacyPolicy
   url: https://blocklottos.com/privacy
 - group: build
-  title: ''
+  title: blocklottos-agent-tools (MCP server + SKILL.md), self-hosted public Git
   type: SourceCode
   url: https://blocklottos.com/git/blocklottos-agent-tools.git
 - group: auth
@@ -145,12 +217,12 @@ common:
   url: security/blocklottos-com-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/blocklottos-com/llms/blocklottos-com-llms.txt
-  title: ''
+  title: llms.txt (verbatim from https://blocklottos.com/llms.txt)
   type: LLMsTxt
   url: llms/blocklottos-com-llms.txt
 - group: other
   href: https://artifacts.apis.io/blocklottos-com/a2a/blocklottos-com-a2a.yml
-  title: ''
+  title: A2A agent card at legacy /.well-known/agent.json - graded flavored (no protocolVersion)
   type: AgentCard
   url: a2a/blocklottos-com-a2a.yml
 - group: agent
@@ -160,7 +232,7 @@ common:
   url: well-known/blocklottos-com-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/blocklottos-com/mcp/blocklottos-com-mcp.yml
-  title: ''
+  title: blocklottos-mcp - local stdio only (PyPI + self-hosted Git), no remote endpoint
   type: MCPServer
   url: mcp/blocklottos-com-mcp.yml
 - group: build
@@ -170,7 +242,7 @@ common:
   url: packages/blocklottos-com-packages.yml
 - group: agent
   href: https://artifacts.apis.io/blocklottos-com/skills/_index.yml
-  title: ''
+  title: provider-published SKILL.md + two generated REST-grounded skills
   type: AgentSkill
   url: skills/_index.yml
 - group: auth
@@ -195,7 +267,7 @@ common:
   url: conventions/blocklottos-com-conventions.yml
 - group: design
   href: https://artifacts.apis.io/blocklottos-com/conventions/blocklottos-com-conventions.yml
-  title: ''
+  title: 'idempotency_key on agent-purchase - coverage: partial (correlation-only, 2 of 8 writes)'
   type: Idempotency
   url: conventions/blocklottos-com-conventions.yml
 - group: commercial
@@ -230,11 +302,11 @@ common:
   url: security/blocklottos-com-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/blocklottos-com/security/blocklottos-com-vulnerability-disclosure.yml
-  title: ''
+  title: SECURITY.md disclosure channel (support@blocklottos.com), scoped to the agent-tools repository; no security.txt
   type: Security
   url: security/blocklottos-com-vulnerability-disclosure.yml
 - group: other
-  title: ''
+  title: Privacy Policy section 6 - deletion right via the contact page (thin; see regulatory/)
   type: DataSubjectRequest
   url: https://blocklottos.com/privacy
 - group: commercial
@@ -253,7 +325,7 @@ common:
   type: Eligibility
   url: eligibility/blocklottos-com-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://blocklottos.com/.well-known/skills/index.json
 created: '2026-09-19'
@@ -287,7 +359,7 @@ plans:
 - name: Block Lottos Plans Pricing
   plan_count: 4
   slug: blocklottos-com-plans-pricing
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 17
   name: Block Lottos Rate Limits
@@ -307,14 +379,14 @@ rules:
   slug: blocklottos-com-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -324,7 +396,7 @@ score:
       weight: 0.1
     base: 55.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.76
+    uncapped: 57.97
   coverage:
     artifact_dirs: 35
     catalog_earned: 63.5
@@ -332,7 +404,7 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -340,7 +412,7 @@ score:
     developer_ergonomics: 51.2
     discoverability: 63.3
     operational_transparency: 42.9
-  previous_composite: 57.1
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -356,9 +428,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

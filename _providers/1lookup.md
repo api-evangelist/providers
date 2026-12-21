@@ -1,19 +1,4 @@
 ---
-access_model:
-  confidence: high
-  label: Paid
-  onboarding: unknown
-  pricing: paid
-  public: false
-  source:
-  - plans
-  - authentication
-  - scopes
-  - rate-limits
-  - security
-  - sandbox
-  trial: false
-  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -22,33 +7,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-12-12'
+  score: 67.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 0
@@ -72,6 +61,11 @@ asyncapis:
   name: 1Lookup Webhooks
   slug: 1lookup-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/1lookup/capabilities/1lookup-capability-edges.yml
+  title: 1lookup.dev Business Capability Map
+  type: CapabilityMap
+  url: capabilities/1lookup-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -243,6 +237,10 @@ common:
   title: ''
   type: FAQ
   url: https://1lookup.dev/faq
+- group: build
+  title: ''
+  type: Integrations
+  url: https://1lookup.dev/integrations
 - group: commercial
   title: ''
   type: TermsOfService
@@ -260,7 +258,7 @@ common:
   type: About
   url: https://1lookup.dev/about
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://1lookup.dev/.well-known/agent-skills/index.json
 created: '2026-08-08'
@@ -316,7 +314,7 @@ overview: '1lookup.dev publishes 1 API contract, indexed on the [APIs.io](https:
   The 1lookup.dev catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  1lookup.dev''s developer surface includes sandbox, authentication, documentation, API reference, pricing, signup flow, support, and 34 more developer resources.'
+  1lookup.dev''s developer surface includes sandbox, authentication, documentation, API reference, pricing, signup flow, support, and 36 more developer resources.'
 plans:
 - name: 1lookup.dev Plans Pricing
   plan_count: 5
@@ -324,7 +322,7 @@ plans:
 - name: 1lookup.dev Price Estimates
   plan_count: 0
   slug: 1lookup-price-estimates
-random_paper: 15
+random_paper: 35
 rate_limits:
 - limit_count: 2
   name: 1lookup.dev Rate Limits
@@ -368,13 +366,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 59.18
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 47
     catalog_earned: 79.2
     catalog_earned_first_party: 20.0
     catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
@@ -382,7 +380,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 85.0
     operational_transparency: 35.7
-  previous_composite: 65.3
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -399,9 +397,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Symantec
   type: ParentCompany
   url: https://apis.io/providers/symantec/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Elastica
 nav: Providers
 network: true
 overview: Elastica is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cloud Security, CASB, and Cloud Access Security Broker.
-random_paper: 26
+random_paper: 38
 slug: elastica
 tags:
 - Company

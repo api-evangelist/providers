@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -158,7 +162,7 @@ common:
   type: Website
   url: https://dablock.ai/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://dablock.ai/.well-known/agent-skills/index.json
 created: '2026-11-04'
@@ -173,7 +177,7 @@ overview: 'DABLOCK publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   The DABLOCK catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 15
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -189,18 +193,18 @@ rules:
   slug: dablock-ai-rules
 score:
   band: emerging
-  composite: 24.9
+  composite: 25.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.06
+      contribution: 0.24
       facet: regulatory
       mean: 15.1
-      score: 15.5
+      score: 16.7
       weight: 0.15
     base: 24.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.88
+    uncapped: 25.06
   coverage:
     artifact_dirs: 13
     catalog_earned: 41.5
@@ -208,7 +212,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -216,7 +220,7 @@ score:
     developer_ergonomics: 6.3
     discoverability: 83.9
     operational_transparency: 9.5
-  previous_composite: 23.6
+  previous_composite: 24.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -231,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

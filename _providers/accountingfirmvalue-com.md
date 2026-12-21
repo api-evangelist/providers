@@ -119,7 +119,7 @@ name: Accounting Firm Value
 nav: Providers
 network: true
 overview: Accounting Firm Value is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Valuation, Business, Accounting, Finance, and Reports.
-random_paper: 22
+random_paper: 2
 screenshot: https://apis.io/screenshots/accountingfirmvalue-com/accountingfirmvalue-com-2026-12-08T090902.png
 security:
 - kind: domain-security

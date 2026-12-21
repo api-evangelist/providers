@@ -1,8 +1,8 @@
 ---
 access_model:
   confidence: medium
-  label: Paid · Requires approval
-  onboarding: approval
+  label: Paid
+  onboarding: unknown
   pricing: paid
   public: false
   source:
@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-12-12'
+  score: 36.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public REST API for Autotouch AI enabling lead retrieval, creation, and management as documented in the API reference.
@@ -55,12 +59,36 @@ apis:
   description: Autotouch AI API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-05); not the provider's own document.
   name: Autotouch AI API
   slug: autotouch-api
-artifact_total: 11
+artifact_total: 13
 asyncapis:
 - description: ''
   name: Autotouch Webhooks
   slug: autotouch-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/autotouch/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.autotouch.ai/security
+- group: build
+  href: https://artifacts.apis.io/autotouch/packages/autotouch-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/autotouch-packages.yml
+- group: build
+  href: https://artifacts.apis.io/autotouch/packages/autotouch-packages.yml
+  title: ''
+  type: Packages
+  url: packages/autotouch-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/autotouch/security/autotouch-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/autotouch-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/autotouch/plans/autotouch-plans-pricing.yml
   title: ''
@@ -168,10 +196,11 @@ common:
   type: PrivacyPolicy
   url: https://www.autotouch.ai/privacy-policy
 coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  checked: '2026-12-15'
+  detail: Developer documentation is available but no machine-readable contract could be fetched.
   evidence:
   - status: 200
-    url: https://www.autotouch.ai
+    url: https://www.autotouch.ai/docs/api
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-05'
@@ -203,12 +232,12 @@ overview: 'Autotouch AI is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The Autotouch AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Autotouch AI''s developer surface includes CLI, authentication, engineering blog, documentation, API reference, getting-started guide, pricing, and 16 more developer resources.'
+  Autotouch AI''s developer surface includes CLI, authentication, engineering blog, documentation, API reference, getting-started guide, pricing, and 21 more developer resources.'
 plans:
 - name: Autotouch AI Plans Pricing
   plan_count: 3
   slug: autotouch-plans-pricing
-random_paper: 8
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -224,30 +253,31 @@ rules:
   slug: autotouch-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 2.09
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 29.0
       weight: 0.15
-    base: 40.49
+    base: 44.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.63
+    uncapped: 46.86
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 5.3
   facets:
-    access_clarity: 51.1
+    access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 31.6
-    developer_ergonomics: 51.2
+    developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 16.7
   needs_work:
@@ -256,6 +286,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 41.6
   provenance:
     conformance: derived
     contracts:
@@ -264,14 +295,16 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -286,6 +319,14 @@ security:
   name: Autotouch AI Domain Security
   slug: autotouch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Autotouch AI Trust Center
+  slug: autotouch-trust-center
+  summary_line: SOC 2
+skill_count: 1
+skills:
+- name: autotouch-propose-and-activate-play
+  slug: autotouch-propose-and-activate-play
 slug: autotouch
 tags:
 - Artificial Intelligence

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 20.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Coralogix AI Guardrails is the post-acquisition continuation of Aporia's guardrails product, intercepting prompts and responses between applications and LLMs to enforce policies covering hallucination
@@ -309,7 +313,7 @@ plans:
 - name: Aporia Plans Pricing
   plan_count: 1
   slug: aporia-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 2
   name: Aporia Rate Limits
@@ -329,18 +333,18 @@ rules:
   slug: aporia-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 29.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     base: 30.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.68
+    uncapped: 28.98
   coverage:
     artifact_dirs: 27
     catalog_earned: 64.8
@@ -348,7 +352,7 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 19.5
+  delta: 0.3
   facets:
     access_clarity: 4.3
     contract_governance: 35.6
@@ -356,7 +360,7 @@ score:
     developer_ergonomics: 39.0
     discoverability: 69.6
     operational_transparency: 23.8
-  previous_composite: 9.2
+  previous_composite: 28.7
   provenance:
     conformance: first-party
     contracts:
@@ -375,10 +379,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - baseURL: https://us-east-1-aic.leena.ai
@@ -288,7 +292,7 @@ overview: 'Leena AI is listed with 5 APIs on the [APIs.io](https://apis.io/) net
 
 
   Leena AI''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, support, changelog, and 31 more developer resources.'
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Leena AI Rate Limits
@@ -313,14 +317,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 45.0
+  composite: 46.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.45
+      contribution: 4.64
       facet: regulatory
       mean: 18.8
-      score: 41.8
+      score: 49.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -330,7 +334,7 @@ score:
       weight: 0.1
     base: 42.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.96
+    uncapped: 46.15
   coverage:
     artifact_dirs: 31
     catalog_earned: 52.5
@@ -338,7 +342,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 1.1
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -352,7 +356,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.2
+  previous_composite: 45.0
   provenance:
     conformance: first-party
     contracts:
@@ -364,12 +368,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 49.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

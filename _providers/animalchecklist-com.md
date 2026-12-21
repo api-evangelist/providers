@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -94,7 +98,7 @@ artifact_total: 28
 common:
 - group: other
   href: https://artifacts.apis.io/animalchecklist-com/capabilities/animalchecklist-com-capability-edges.yml
-  title: ''
+  title: animalchecklist-com Business Capability Map
   type: CapabilityMap
   url: capabilities/animalchecklist-com-capability-edges.yml
 - group: agent
@@ -242,7 +246,7 @@ common:
   type: DataLicense
   url: data-license/animalchecklist-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://animalchecklist.com/.well-known/agent-skills/index.json
 created: '2026-10-29'
@@ -303,7 +307,7 @@ overview: 'animalchecklist-com publishes 1 API contract, indexed on the [APIs.io
 
 
   animalchecklist-com''s developer surface includes authentication, documentation, API reference, support, and 28 more developer resources.'
-random_paper: 12
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -319,14 +323,14 @@ rules:
   slug: animalchecklist-com-rules
 score:
   band: developing
-  composite: 46.1
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -336,7 +340,7 @@ score:
       weight: 0.1
     base: 44.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.08
+    uncapped: 45.99
   coverage:
     artifact_dirs: 28
     catalog_earned: 62.8
@@ -358,7 +362,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.2
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -374,9 +378,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

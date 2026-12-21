@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -61,51 +65,51 @@ common:
   type: DomainSecurity
   url: security/getapp-domain-security.yml
 - group: company
-  title: ''
+  title: GetApp Website
   type: Website
   url: https://www.getapp.com/
 - group: docs
-  title: ''
+  title: Category Leaders Methodology
   type: Documentation
   url: https://www.getapp.com/category-leaders-methodology/
 - group: start
-  title: ''
+  title: Vendor Profiles
   type: Portal
   url: https://www.gartner.com/en/digital-markets/profiles
 - group: company
-  title: ''
+  title: About Gartner Digital Markets
   type: About
   url: https://www.gartner.com/en/digital-markets/about
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://www.getapp.com/terms_of_use/
 - group: commercial
-  title: ''
+  title: Vendor Terms of Use
   type: TermsOfService
   url: https://www.getapp.com/vendor_terms_of_use/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.getapp.com/privacy_policy/
 - group: commercial
-  title: ''
+  title: Data Protection Agreement
   type: PrivacyPolicy
   url: https://www.getapp.com/data_protection_agreement/
 - group: docs
-  title: ''
+  title: Community Guidelines
   type: Documentation
   url: https://www.getapp.com/community_guidelines/
 - group: docs
-  title: ''
+  title: Vendor Brand Building Guide
   type: Guide
   url: https://www.gartner.com/en/digital-markets/insights/how-to-build-your-brand-with-capterra-getapp-and-software-advice
 - group: other
-  title: ''
+  title: GetApp on X
   type: X
   url: https://twitter.com/GetApp
 - group: company
-  title: ''
+  title: GetApp on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/getapp-com-a-gartner-company
 created: '2026-03-24'
@@ -120,21 +124,21 @@ overview: 'GetApp is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   GetApp''s developer surface includes engineering blog, documentation, developer portal, and 12 more developer resources.'
-random_paper: 25
+random_paper: 1
 score:
   band: emerging
-  composite: 12.0
+  composite: 12.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.02
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 21.9
       weight: 0.15
     base: 11.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.99
+    uncapped: 12.34
   coverage:
     artifact_dirs: 4
     catalog_earned: 14.0
@@ -142,7 +146,7 @@ score:
     catalog_gap: 101.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -150,16 +154,16 @@ score:
     developer_ergonomics: 20.9
     discoverability: 25.0
     operational_transparency: 9.5
-  previous_composite: 12.1
+  previous_composite: 12.0
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

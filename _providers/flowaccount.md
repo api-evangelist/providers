@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 104
   human_in_the_loop: 0
@@ -646,7 +650,7 @@ apis:
     question: How do I record a stock adjustment?
   phrasing_ops: 3
   slug: flowaccount-product-inventory-api
-artifact_total: 84
+artifact_total: 114
 asyncapis:
 - description: ''
   name: Flowaccount Webhooks
@@ -765,7 +769,7 @@ common:
   url: https://flowaccount.com/blog/feed/
 - group: other
   href: https://artifacts.apis.io/flowaccount/capabilities/flowaccount-capability-edges.yml
-  title: ''
+  title: FlowAccount Business Capability Map
   type: CapabilityMap
   url: capabilities/flowaccount-capability-edges.yml
 - group: other
@@ -921,12 +925,45 @@ finops:
   template: false
 image: https://flowaccountcdn.com/favicon/landing/FlowAccount.png
 json_schemas:
+- name: AllBankAccountResponse
+  property_count: 4
+  slug: flowaccount-all-bank-account-response
+- name: AllBankChequeResponse
+  property_count: 4
+  slug: flowaccount-all-bank-cheque-response
+- name: AllCreditCardResponse
+  property_count: 4
+  slug: flowaccount-all-credit-card-response
+- name: AllExpenseDocumentResponse
+  property_count: 4
+  slug: flowaccount-all-expense-document-response
+- name: AllOtherChannelsResponse
+  property_count: 4
+  slug: flowaccount-all-other-channels-response
+- name: AllPettyCashResponse
+  property_count: 4
+  slug: flowaccount-all-petty-cash-response
+- name: AllWithholidingTaxDocumentResponse
+  property_count: 4
+  slug: flowaccount-all-withholiding-tax-document-response
 - name: APIResponseOfBoolean
   property_count: 4
   slug: flowaccount-apiresponse-of-boolean
 - name: APIResponseOfISimpleListResultOfIProductResult
   property_count: 4
   slug: flowaccount-apiresponse-of-isimple-list-result-of-iproduct-result
+- name: AttachmentBase64Response
+  property_count: 4
+  slug: flowaccount-attachment-base64-response
+- name: AttachmentResponse
+  property_count: 4
+  slug: flowaccount-attachment-response
+- name: AuthenResponse
+  property_count: 5
+  slug: flowaccount-authen-response
+- name: BankAccountResponse
+  property_count: 4
+  slug: flowaccount-bank-account-response
 - name: BatchHistory
   property_count: 1
   slug: flowaccount-batch-history
@@ -942,18 +979,60 @@ json_schemas:
 - name: BatchStatus
   property_count: 2
   slug: flowaccount-batch-status
+- name: BusinessCategory
+  property_count: 4
+  slug: flowaccount-business-category
+- name: CompanyInfoResponse
+  property_count: 4
+  slug: flowaccount-company-info-response
+- name: ContactResponse
+  property_count: 4
+  slug: flowaccount-contact-response
 - name: ContactResult
   property_count: 32
   slug: flowaccount-contact-result
 - name: CustomTemplate
   property_count: 9
   slug: flowaccount-custom-template
+- name: DeleteResponse
+  property_count: 4
+  slug: flowaccount-delete-response
+- name: DocumentList
+  property_count: 4
+  slug: flowaccount-document-list
+- name: DocumentResponse
+  property_count: 4
+  slug: flowaccount-document-response
+- name: DocumentsRemarkResponse
+  property_count: 4
+  slug: flowaccount-documents-remark-response
 - name: EmployeeModel
   property_count: 69
   slug: flowaccount-employee-model
+- name: ExpenseDocumentResponse
+  property_count: 4
+  slug: flowaccount-expense-document-response
+- name: ExpenseInlineDocumentResponse
+  property_count: 4
+  slug: flowaccount-expense-inline-document-response
+- name: ExpenseSimpleDocumentResponse
+  property_count: 4
+  slug: flowaccount-expense-simple-document-response
+- name: GetDocumentResponse
+  property_count: 4
+  slug: flowaccount-get-document-response
+- name: InlineDocumentResponse
+  property_count: 4
+  slug: flowaccount-inline-document-response
 - name: InlineDocument
   property_count: 46
   slug: flowaccount-inline-document
+- name: JournalEntryRequest
+  property_count: 9
+  slug: flowaccount-journal-entry-request
+- name: ListOfProductMasterResponse
+  property_count: 4
+  slug: flowaccount-list-of-product-master-response
 - name: MessageSent
   property_count: 2
   slug: flowaccount-message-sent
@@ -966,18 +1045,33 @@ json_schemas:
 - name: ProductCategory
   property_count: 5
   slug: flowaccount-product-category
+- name: ProductMasterResponse
+  property_count: 4
+  slug: flowaccount-product-master-response
 - name: ProductResult
   property_count: 38
   slug: flowaccount-product-result
 - name: ProductUnit
   property_count: 4
   slug: flowaccount-product-unit
+- name: SendEmailResponse
+  property_count: 4
+  slug: flowaccount-send-email-response
+- name: ShareDocumentResponse
+  property_count: 4
+  slug: flowaccount-share-document-response
+- name: SimpleDocumentResponse
+  property_count: 4
+  slug: flowaccount-simple-document-response
 - name: SimpleDocument
   property_count: 42
   slug: flowaccount-simple-document
 - name: StockCard
   property_count: 26
   slug: flowaccount-stock-card
+- name: WithholidingTaxDocumentResponse
+  property_count: 4
+  slug: flowaccount-withholiding-tax-document-response
 jsonld:
 - class_count: 120
   name: Flowaccount Context
@@ -999,19 +1093,19 @@ plans:
 - name: FlowAccount Plans Pricing
   plan_count: 6
   slug: flowaccount-plans-pricing
-random_paper: 13
+random_paper: 29
 rules:
 - authorship: generated
-  effective_rule_count: 88
+  effective_rule_count: 90
   extends:
   - spectral:oas
   name: FlowAccount API Rules
-  rule_count: 47
+  rule_count: 49
   severity_counts:
-    error: 37
+    error: 39
     hint: 0
-    info: 2
-    warn: 8
+    info: 1
+    warn: 9
   slug: flowaccount-rules
 scopes:
 - name: FlowAccount Scopes
@@ -1020,7 +1114,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 71.8
+  composite: 69.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1030,26 +1124,26 @@ score:
       score: 40.2
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
-    base: 64.26
+    base: 64.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.76
+    uncapped: 69.13
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 47
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: -2.7
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 67.6
+    contract_quality: 68.2
     developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 50.0
@@ -1060,7 +1154,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 68.3
+  previous_composite: 71.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1077,12 +1171,12 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/flowaccount/flowaccount-2026-07-25T214832.png
 security:
 - kind: authentication

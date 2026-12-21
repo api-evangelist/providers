@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Exyn provides autonomous robotics mapping and navigation APIs, but public machine‑readable specifications are not available.
@@ -83,8 +87,8 @@ coverage:
   evidence:
   - status: 307
     url: https://portal.exyn.com/auth/login
-  reason: no-machine-readable-spec
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-12-01'
 description: Exyn Technologies develops autonomous robotic mapping and navigation solutions for challenging environments such as underground mines, construction sites, and defense operations. Their platform combines advanced perception, AI-driven decision making, and robust hardware to enable real‑time 3‑D mapping, obstacle avoidance, and mission planning without human intervention. Exyn serves industries including mining, construction, geospatial surveying, oil & gas, and defense, providing both hardware platforms and software SDKs for developers to integrate autonomy into custom applications.
 image: https://www.exyn.com/hubfs/2026_Nexys-M350-Exyn-Office-sun-sm-header.jpg
@@ -94,7 +98,7 @@ name: Exyntechnologies
 nav: Providers
 network: true
 overview: Exyntechnologies is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Mapping, Autonomous, and Mining.
-random_paper: 0
+random_paper: 16
 score:
   band: minimal
   composite: 3.8
@@ -110,7 +114,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 3.81
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -139,8 +143,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

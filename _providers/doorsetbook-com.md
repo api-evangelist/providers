@@ -149,7 +149,7 @@ plans:
 - name: DoorsetBook Plans Pricing
   plan_count: 2
   slug: doorsetbook-com-plans-pricing
-random_paper: 19
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 90

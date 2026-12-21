@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-12-12'
+  score: 34.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -131,7 +135,7 @@ common:
   type: Authentication
   url: authentication/carto-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/CartoDB/agent-skills
 - group: company
@@ -143,11 +147,11 @@ common:
   type: Website
   url: https://carto.com
 - group: start
-  title: ''
+  title: CARTO Documentation
   type: Portal
   url: https://docs.carto.com/
 - group: other
-  title: ''
+  title: CARTO for Developers
   type: Developer
   url: https://docs.carto.com/carto-for-developers
 - group: start
@@ -214,8 +218,12 @@ common:
   title: ''
   type: GitHubOrg
   url: https://github.com/CartoDB
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://carto.com/integrations/index.html
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://carto.com/blog/carto-mcp-server-turn-your-ai-agents-into-geospatial-experts/
 - group: agent
@@ -261,12 +269,12 @@ overview: 'Carto publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Carto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Carto''s developer surface includes authentication, developer portal, getting-started guide, FAQ, engineering blog, pricing, support, and 23 more developer resources.'
+  Carto''s developer surface includes authentication, developer portal, getting-started guide, FAQ, engineering blog, pricing, support, and 24 more developer resources.'
 plans:
 - name: Carto Plans Pricing
   plan_count: 4
   slug: carto-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Carto Rate Limits
@@ -286,14 +294,14 @@ rules:
   slug: carto-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -303,15 +311,15 @@ score:
       weight: 0.1
     base: 45.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.46
+    uncapped: 45.97
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.5
   facets:
     access_clarity: 57.4
     contract_governance: 13.6
@@ -319,7 +327,7 @@ score:
     developer_ergonomics: 43.5
     discoverability: 66.7
     operational_transparency: 26.2
-  previous_composite: 45.7
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     contracts:
@@ -333,9 +341,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

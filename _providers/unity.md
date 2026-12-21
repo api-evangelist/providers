@@ -16,7 +16,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-12-12'
+  score: 27.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 3
@@ -131,34 +135,6 @@ apis:
     question: Can I remove a build target I no longer need?
   phrasing_ops: 5
   slug: unity-build-targets-api
-- baseURL: https://build-api.cloud.unity3d.com/api/v1
-  baseurl_source: spec
-  description: Manage and trigger builds
-  name: Unity Builds API
-  phrasing_intents:
-  - id: getBuilds
-    intent: List a build target's Cloud Build history
-    question: What builds have already run for one of my Cloud Build targets?
-  - id: startBuild
-    intent: Start a new Cloud Build for a build target
-    question: How do I kick off a new Unity Cloud Build for a build target?
-  - id: getBuild
-    intent: Get a numbered Cloud Build's status and artifacts
-    question: Did Cloud Build number 42 for my build target succeed or fail?
-  - id: cancelBuild
-    intent: Cancel an in-progress Cloud Build
-    question: Can I stop a Cloud Build that is still running?
-  - id: listBuilds
-    intent: List a project's game server builds
-    question: Which game server builds exist in my Multiplay hosting project?
-  - id: createBuild
-    intent: Create a game server build
-    question: Can I register a new dedicated game server build for a Linux or Windows server?
-  - id: getV1ProjectsByProjectIdBuildsByBuildId
-    intent: Get a game server build's details
-    question: What are the details of one particular game server build in my hosting project?
-  phrasing_ops: 7
-  slug: unity-builds-api
 - baseURL: https://remote-config.services.api.unity.com
   baseurl_source: spec
   description: Manage remote configuration key-value pairs
@@ -424,28 +400,6 @@ apis:
     question: Can I remove a single saved key for a player?
   phrasing_ops: 3
   slug: unity-player-data-api
-- baseURL: https://lobby.services.api.unity.com
-  baseurl_source: spec
-  description: Manage players within a lobby
-  name: Unity Players API
-  phrasing_intents:
-  - id: removePlayer
-    intent: Remove a player from a lobby
-    question: Can the lobby host kick a player out?
-  - id: updatePlayerData
-    intent: Update a player's data inside a lobby
-    question: Can I store per-player info like a selected character inside a lobby?
-  - id: listPlayers
-    intent: List all players in the project
-    question: Can an admin get a list of every player account in the project?
-  - id: getPlayer
-    intent: Get a player account's details
-    question: What information is stored for a specific player account?
-  - id: deletePlayer
-    intent: Delete a player account and its data
-    question: Can I delete a player account along with all their data?
-  phrasing_ops: 5
-  slug: unity-players-api
 - baseURL: https://economy.services.api.unity.com
   baseurl_source: spec
   description: Process virtual and real-money purchases
@@ -575,6 +529,56 @@ apis:
     question: How does a player leave the matchmaking queue?
   phrasing_ops: 3
   slug: unity-tickets-api
+- baseURL: https://build-api.cloud.unity3d.com/api/v1
+  baseurl_source: declared
+  description: Manage and trigger builds
+  name: Unity Builds API
+  phrasing_intents:
+  - id: getBuilds
+    intent: List a build target's Cloud Build history
+    question: What builds have already run for one of my Cloud Build targets?
+  - id: startBuild
+    intent: Start a new Cloud Build for a build target
+    question: How do I kick off a new Unity Cloud Build for a build target?
+  - id: getBuild
+    intent: Get a numbered Cloud Build's status and artifacts
+    question: Did Cloud Build number 42 for my build target succeed or fail?
+  - id: cancelBuild
+    intent: Cancel an in-progress Cloud Build
+    question: Can I stop a Cloud Build that is still running?
+  - id: listBuilds
+    intent: List a project's game server builds
+    question: Which game server builds exist in my Multiplay hosting project?
+  - id: createBuild
+    intent: Create a game server build
+    question: Can I register a new dedicated game server build for a Linux or Windows server?
+  - id: getBuild
+    intent: Get a game server build's details
+    question: What are the details of one particular game server build in my hosting project?
+  phrasing_ops: 7
+  slug: unity-builds-api
+- baseURL: https://lobby.services.api.unity.com
+  baseurl_source: declared
+  description: Manage players within a lobby
+  name: Unity Players API
+  phrasing_intents:
+  - id: removePlayer
+    intent: Remove a player from a lobby
+    question: Can the lobby host kick a player out?
+  - id: updatePlayerData
+    intent: Update a player's data inside a lobby
+    question: Can I store per-player info like a selected character inside a lobby?
+  - id: listPlayers
+    intent: List all players in the project
+    question: Can an admin get a list of every player account in the project?
+  - id: getPlayer
+    intent: Get a player account's details
+    question: What information is stored for a specific player account?
+  - id: deletePlayer
+    intent: Delete a player account and its data
+    question: Can I delete a player account along with all their data?
+  phrasing_ops: 5
+  slug: unity-players-api
 arazzos:
 - description: Validate an analytics event batch against the schema, then record it only when validation passes.
   name: Unity Analytics Validate and Record
@@ -633,7 +637,7 @@ arazzos:
 - description: Add a config setting, create a targeted override rule for it, then confirm the rule is listed.
   name: Unity Remote Config Feature Rollout
   slug: unity-remote-config-rollout-workflow
-artifact_total: 251
+artifact_total: 321
 collections:
 - collection_type: postman
   name: Unity Analytics Allocations API
@@ -858,6 +862,106 @@ collections:
   name: Unity Analytics Allocations Tickets API
   slug: open-unity-tickets-api
 common:
+- group: design
+  href: https://artifacts.apis.io/unity/rules/unity-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unity-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unity/rules/unity-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unity-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unity/rules/unity-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unity-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unity/json-ld/unity-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/unity-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/unity/vocabulary/unity-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/unity-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/unity/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/unity/data-model/unity-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/unity-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/unity/changelog/unity-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/unity-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.unity.com/
+- group: design
+  href: https://artifacts.apis.io/unity/errors/unity-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/unity-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/unity/conformance/unity-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/unity-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/unity/overlays/unity-allocations-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/unity-allocations-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/unity/llms/unity-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/unity-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/unity/well-known/unity-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/unity-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/unity/hosts/unity-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/unity-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/unity/integrations/unity-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/unity-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/unity/vendors/unity-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/unity-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://unity.com/security
+- group: build
+  title: ''
+  type: SDKs
+  url: https://unity.com/glossary/sdk
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://unity.com/roadmap
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://unity.com/news
 - group: commercial
   href: https://artifacts.apis.io/unity/finops/unity-finops.yml
   title: ''
@@ -880,10 +984,10 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.unity.com/
+  url: https://unity.com
 - group: other
   href: https://artifacts.apis.io/unity/capabilities/unity-capability-edges.yml
-  title: ''
+  title: Unity Business Capability Map
   type: CapabilityMap
   url: capabilities/unity-capability-edges.yml
 - group: build
@@ -912,97 +1016,97 @@ common:
   url: authentication/unity-authentication.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-analytics-validate-and-record-workflow.yml
-  title: ''
+  title: Unity Analytics Validate and Record
   type: Arazzo
   url: arazzo/unity-analytics-validate-and-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-anonymous-signin-refresh-workflow.yml
-  title: ''
+  title: Unity Anonymous Sign-In and Token Refresh
   type: Arazzo
   url: arazzo/unity-anonymous-signin-refresh-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-build-trigger-and-poll-workflow.yml
-  title: ''
+  title: Unity Build Automation Trigger and Poll
   type: Arazzo
   url: arazzo/unity-build-trigger-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-cloudcode-deploy-and-run-workflow.yml
-  title: ''
+  title: Unity Cloud Code Deploy and Run
   type: Arazzo
   url: arazzo/unity-cloudcode-deploy-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-cloudsave-publish-public-profile-workflow.yml
-  title: ''
+  title: Unity Cloud Save Publish Public Profile
   type: Arazzo
   url: arazzo/unity-cloudsave-publish-public-profile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-cloudsave-set-and-query-workflow.yml
-  title: ''
+  title: Unity Cloud Save Set and Query
   type: Arazzo
   url: arazzo/unity-cloudsave-set-and-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-economy-grant-currency-workflow.yml
-  title: ''
+  title: Unity Economy Grant Currency
   type: Arazzo
   url: arazzo/unity-economy-grant-currency-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-economy-virtual-purchase-workflow.yml
-  title: ''
+  title: Unity Economy Virtual Purchase
   type: Arazzo
   url: arazzo/unity-economy-virtual-purchase-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-friends-accept-request-workflow.yml
-  title: ''
+  title: Unity Friends Accept Incoming Request
   type: Arazzo
   url: arazzo/unity-friends-accept-request-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-leaderboard-provision-workflow.yml
-  title: ''
+  title: Unity Leaderboard Provisioning
   type: Arazzo
   url: arazzo/unity-leaderboard-provision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-leaderboard-submit-score-workflow.yml
-  title: ''
+  title: Unity Leaderboard Submit Score and Read Rank
   type: Arazzo
   url: arazzo/unity-leaderboard-submit-score-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-lobby-host-and-query-workflow.yml
-  title: ''
+  title: Unity Lobby Host and Query
   type: Arazzo
   url: arazzo/unity-lobby-host-and-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-lobby-join-by-code-workflow.yml
-  title: ''
+  title: Unity Lobby Join By Code
   type: Arazzo
   url: arazzo/unity-lobby-join-by-code-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-matchmaker-queue-provision-workflow.yml
-  title: ''
+  title: Unity Matchmaker Queue Provisioning
   type: Arazzo
   url: arazzo/unity-matchmaker-queue-provision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-matchmaking-allocate-server-workflow.yml
-  title: ''
+  title: Unity Matchmaking to Server Allocation
   type: Arazzo
   url: arazzo/unity-matchmaking-allocate-server-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-matchmaking-ticket-poll-workflow.yml
-  title: ''
+  title: Unity Matchmaking Ticket and Poll
   type: Arazzo
   url: arazzo/unity-matchmaking-ticket-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-multiplay-fleet-allocate-workflow.yml
-  title: ''
+  title: Unity Multiplay Fleet Provisioning and Allocation
   type: Arazzo
   url: arazzo/unity-multiplay-fleet-allocate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-player-signup-and-link-workflow.yml
-  title: ''
+  title: Unity Player Sign-Up and Identity Linking
   type: Arazzo
   url: arazzo/unity-player-signup-and-link-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unity/arazzo/unity-remote-config-rollout-workflow.yml
-  title: ''
+  title: Unity Remote Config Feature Rollout
   type: Arazzo
   url: arazzo/unity-remote-config-rollout-workflow.yml
 - group: company
@@ -1151,8 +1255,24 @@ common:
   title: ''
   type: DataLicense
   url: data-license/unity-data-license.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.unity.com
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://dashboard.unity3d.com
+coverage:
+  checked: '2026-12-13'
+  detail: Unity documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec could be located.
+  evidence:
+  - status: 301
+    url: https://services.docs.unity.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-08'
-description: Unity is a cross-platform real-time development platform that provides a comprehensive suite of APIs and services for game development, interactive 3D content creation, and live game operations including multiplayer, analytics, economy, authentication, and DevOps tooling.
+description: Unity is a cross‑platform real‑time development platform that provides a comprehensive suite of APIs and services for game development, interactive 3D content creation, and live game operations including multiplayer, analytics, economy, authentication, and DevOps tooling. It powers the world’s leading 3D game engine, enabling developers to build for mobile, PC, console, and XR, acquire players, monetize games, and support industrial applications across a global ecosystem.
 examples:
 - key_count: 4
   name: Unity Cloud Save Set Player Data Example
@@ -1184,6 +1304,9 @@ image: https://unity.com/logo.png
 json_schemas:
 - name: AllocateServerRequest
   property_count: 1
+  slug: unity-allocate-server-request
+- name: AllocateServerRequest
+  property_count: 1
   slug: unity-allocateserverrequest
 - name: Allocation
   property_count: 5
@@ -1193,13 +1316,28 @@ json_schemas:
   slug: unity-analyticsevent
 - name: AnonymousSignInRequest
   property_count: 1
+  slug: unity-anonymous-sign-in-request
+- name: AnonymousSignInRequest
+  property_count: 1
   slug: unity-anonymoussigninrequest
 - name: AuthResponse
   property_count: 5
+  slug: unity-auth-response
+- name: AuthResponse
+  property_count: 5
   slug: unity-authresponse
+- name: Build_2
+  property_count: 6
+  slug: unity-build-2
+- name: BuildList
+  property_count: 1
+  slug: unity-build-list
 - name: Build
   property_count: 10
   slug: unity-build
+- name: BuildTarget
+  property_count: 7
+  slug: unity-build-target
 - name: BuildArtifact
   property_count: 5
   slug: unity-buildartifact
@@ -1212,12 +1350,39 @@ json_schemas:
 - name: BuildTarget
   property_count: 7
   slug: unity-buildtarget
+- name: ConfigList
+  property_count: 1
+  slug: unity-config-list
 - name: Config
   property_count: 7
   slug: unity-config
 - name: ConfigList
   property_count: 1
   slug: unity-configlist
+- name: CreateBuildRequest
+  property_count: 2
+  slug: unity-create-build-request
+- name: CreateBuildTargetRequest
+  property_count: 4
+  slug: unity-create-build-target-request
+- name: CreateFleetRequest
+  property_count: 3
+  slug: unity-create-fleet-request
+- name: CreateLobbyRequest
+  property_count: 5
+  slug: unity-create-lobby-request
+- name: CreateQueueRequest
+  property_count: 4
+  slug: unity-create-queue-request
+- name: CreateRuleRequest
+  property_count: 8
+  slug: unity-create-rule-request
+- name: CreateScriptRequest
+  property_count: 4
+  slug: unity-create-script-request
+- name: CreateTicketRequest
+  property_count: 3
+  slug: unity-create-ticket-request
 - name: CreateBuildRequest
   property_count: 2
   slug: unity-createbuildrequest
@@ -1247,6 +1412,12 @@ json_schemas:
   slug: unity-createticketrequest
 - name: CurrencyBalance
   property_count: 5
+  slug: unity-currency-balance
+- name: CurrencyBalanceUpdate
+  property_count: 2
+  slug: unity-currency-balance-update
+- name: CurrencyBalance
+  property_count: 5
   slug: unity-currencybalance
 - name: CurrencyBalanceUpdate
   property_count: 2
@@ -1257,6 +1428,9 @@ json_schemas:
 - name: DataObject
   property_count: 3
   slug: unity-dataobject
+- name: EconomyConfigList
+  property_count: 2
+  slug: unity-economy-config-list
 - name: Unity Economy Configuration
   property_count: 8
   slug: unity-economy-config
@@ -1271,16 +1445,28 @@ json_schemas:
   slug: unity-escalationrules
 - name: ExternalTokenSignInRequest
   property_count: 3
+  slug: unity-external-token-sign-in-request
+- name: ExternalTokenSignInRequest
+  property_count: 3
   slug: unity-externaltokensigninrequest
 - name: FieldFilter
   property_count: 3
   slug: unity-fieldfilter
+- name: FleetList
+  property_count: 1
+  slug: unity-fleet-list
 - name: Fleet
   property_count: 10
   slug: unity-fleet
 - name: FleetList
   property_count: 1
   slug: unity-fleetlist
+- name: FriendList
+  property_count: 2
+  slug: unity-friend-list
+- name: FriendRequestList
+  property_count: 2
+  slug: unity-friend-request-list
 - name: FriendList
   property_count: 2
   slug: unity-friendlist
@@ -1292,10 +1478,25 @@ json_schemas:
   slug: unity-inventoryitem
 - name: JoinLobbyRequest
   property_count: 2
+  slug: unity-join-lobby-request
+- name: JoinLobbyRequest
+  property_count: 2
   slug: unity-joinlobbyrequest
+- name: LeaderboardCreate
+  property_count: 5
+  slug: unity-leaderboard-create
+- name: LeaderboardList
+  property_count: 2
+  slug: unity-leaderboard-list
 - name: Unity Leaderboard
   property_count: 8
   slug: unity-leaderboard
+- name: LeaderboardScoreList
+  property_count: 4
+  slug: unity-leaderboard-score-list
+- name: LeaderboardUpdate
+  property_count: 3
+  slug: unity-leaderboard-update
 - name: LeaderboardCreate
   property_count: 5
   slug: unity-leaderboardcreate
@@ -1308,6 +1509,9 @@ json_schemas:
 - name: LeaderboardUpdate
   property_count: 3
   slug: unity-leaderboardupdate
+- name: LobbyList
+  property_count: 2
+  slug: unity-lobby-list
 - name: Lobby
   property_count: 12
   slug: unity-lobby
@@ -1323,15 +1527,33 @@ json_schemas:
 - name: MatchLogic
   property_count: 2
   slug: unity-matchlogic
+- name: ModuleList
+  property_count: 1
+  slug: unity-module-list
 - name: Module
   property_count: 6
   slug: unity-module
 - name: ModuleList
   property_count: 1
   slug: unity-modulelist
+- name: PlayerCurrencyBalances
+  property_count: 1
+  slug: unity-player-currency-balances
+- name: PlayerDataList
+  property_count: 2
+  slug: unity-player-data-list
+- name: PlayerInventory
+  property_count: 1
+  slug: unity-player-inventory
+- name: PlayerList
+  property_count: 2
+  slug: unity-player-list
 - name: Unity Player
   property_count: 5
   slug: unity-player
+- name: PlayerScore
+  property_count: 7
+  slug: unity-player-score
 - name: PlayerCurrencyBalances
   property_count: 1
   slug: unity-playercurrencybalances
@@ -1356,6 +1578,12 @@ json_schemas:
 - name: Presence
   property_count: 2
   slug: unity-presence
+- name: QueryLobbiesRequest
+  property_count: 4
+  slug: unity-query-lobbies-request
+- name: QueryRequest
+  property_count: 4
+  slug: unity-query-request
 - name: QueryFilter
   property_count: 3
   slug: unity-queryfilter
@@ -1371,6 +1599,9 @@ json_schemas:
 - name: QueryResult
   property_count: 4
   slug: unity-queryresult
+- name: QueueList
+  property_count: 1
+  slug: unity-queue-list
 - name: Queue
   property_count: 6
   slug: unity-queue
@@ -1379,10 +1610,19 @@ json_schemas:
   slug: unity-queuelist
 - name: RecordEventsRequest
   property_count: 1
+  slug: unity-record-events-request
+- name: RecordEventsRequest
+  property_count: 1
   slug: unity-recordeventsrequest
 - name: RefreshTokenRequest
   property_count: 1
+  slug: unity-refresh-token-request
+- name: RefreshTokenRequest
+  property_count: 1
   slug: unity-refreshtokenrequest
+- name: RelationshipList
+  property_count: 1
+  slug: unity-relationship-list
 - name: Relationship
   property_count: 4
   slug: unity-relationship
@@ -1392,6 +1632,9 @@ json_schemas:
 - name: ResetConfig
   property_count: 3
   slug: unity-resetconfig
+- name: RuleList
+  property_count: 1
+  slug: unity-rule-list
 - name: Rule
   property_count: 9
   slug: unity-rule
@@ -1400,13 +1643,25 @@ json_schemas:
   slug: unity-rulelist
 - name: RunScriptRequest
   property_count: 1
+  slug: unity-run-script-request
+- name: RunScriptRequest
+  property_count: 1
   slug: unity-runscriptrequest
 - name: ScalingSettings
   property_count: 2
   slug: unity-scalingsettings
 - name: ScoreSubmission
   property_count: 2
+  slug: unity-score-submission
+- name: ScoreSubmission
+  property_count: 2
   slug: unity-scoresubmission
+- name: ScriptList
+  property_count: 2
+  slug: unity-script-list
+- name: ScriptRunResult
+  property_count: 1
+  slug: unity-script-run-result
 - name: Script
   property_count: 7
   slug: unity-script
@@ -1422,6 +1677,9 @@ json_schemas:
 - name: ScriptVersion
   property_count: 2
   slug: unity-scriptversion
+- name: ServerList
+  property_count: 1
+  slug: unity-server-list
 - name: Server
   property_count: 7
   slug: unity-server
@@ -1430,16 +1688,31 @@ json_schemas:
   slug: unity-serverlist
 - name: SetPlayerDataRequest
   property_count: 1
+  slug: unity-set-player-data-request
+- name: SetPlayerDataRequest
+  property_count: 1
   slug: unity-setplayerdatarequest
 - name: Setting
   property_count: 4
   slug: unity-setting
 - name: SettingsList
   property_count: 1
+  slug: unity-settings-list
+- name: SettingsList
+  property_count: 1
   slug: unity-settingslist
 - name: StartBuildRequest
   property_count: 2
+  slug: unity-start-build-request
+- name: StartBuildRequest
+  property_count: 2
   slug: unity-startbuildrequest
+- name: TicketCreated
+  property_count: 1
+  slug: unity-ticket-created
+- name: TicketStatus
+  property_count: 3
+  slug: unity-ticket-status
 - name: TicketAttributes
   property_count: 2
   slug: unity-ticketattributes
@@ -1457,7 +1730,34 @@ json_schemas:
   slug: unity-timestamp
 - name: UnlinkIdentityRequest
   property_count: 1
+  slug: unity-unlink-identity-request
+- name: UnlinkIdentityRequest
+  property_count: 1
   slug: unity-unlinkidentityrequest
+- name: UpdateBuildTargetRequest
+  property_count: 3
+  slug: unity-update-build-target-request
+- name: UpdateConfigRequest
+  property_count: 2
+  slug: unity-update-config-request
+- name: UpdateFleetRequest
+  property_count: 3
+  slug: unity-update-fleet-request
+- name: UpdateLobbyRequest
+  property_count: 6
+  slug: unity-update-lobby-request
+- name: UpdatePlayerRequest
+  property_count: 1
+  slug: unity-update-player-request
+- name: UpdateQueueRequest
+  property_count: 3
+  slug: unity-update-queue-request
+- name: UpdateRuleRequest
+  property_count: 8
+  slug: unity-update-rule-request
+- name: UpdateScriptRequest
+  property_count: 2
+  slug: unity-update-script-request
 - name: UpdateBuildTargetRequest
   property_count: 3
   slug: unity-updatebuildtargetrequest
@@ -1484,13 +1784,28 @@ json_schemas:
   slug: unity-updatescriptrequest
 - name: UsernamePasswordSignInRequest
   property_count: 2
+  slug: unity-username-password-sign-in-request
+- name: UsernamePasswordSignUpRequest
+  property_count: 2
+  slug: unity-username-password-sign-up-request
+- name: UsernamePasswordSignInRequest
+  property_count: 2
   slug: unity-usernamepasswordsigninrequest
 - name: UsernamePasswordSignUpRequest
   property_count: 2
   slug: unity-usernamepasswordsignuprequest
 - name: ValidationResult
   property_count: 1
+  slug: unity-validation-result
+- name: ValidationResult
+  property_count: 1
   slug: unity-validationresult
+- name: VirtualPurchaseRequest
+  property_count: 1
+  slug: unity-virtual-purchase-request
+- name: VirtualPurchaseResult
+  property_count: 3
+  slug: unity-virtual-purchase-result
 - name: VirtualPurchaseRequest
   property_count: 1
   slug: unity-virtualpurchaserequest
@@ -1520,10 +1835,10 @@ network: true
 overview: 'Unity publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Allocations API, Authentication API, Blocks API, and 30 more. Tagged areas include Game Development, Real-Time 3D, Multiplayer, Game Services, and Cloud Gaming.
 
 
-  The Unity catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Unity catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Unity''s developer surface includes pricing, authentication, developer portal, signup flow, support, engineering blog, API reference, and 58 more developer resources.'
+  Unity''s developer surface includes changelog, pricing, authentication, developer portal, signup flow, support, engineering blog, and 81 more developer resources.'
 plans:
 - name: Unity Plans Pricing
   plan_count: 5
@@ -1549,6 +1864,18 @@ rules:
     warn: 3
   slug: unity-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Unity API Rules
+  rule_count: 72
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 4
+    warn: 11
+  slug: unity-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -1562,14 +1889,14 @@ rules:
   slug: unity-spectral-rules
 score:
   band: exemplar
-  composite: 67.5
+  composite: 76.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -1577,46 +1904,49 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 63.07
+    base: 71.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.51
+    uncapped: 76.64
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 78.0
+    artifact_dirs: 48
+    catalog_earned: 87.0
     catalog_earned_first_party: 20.0
-    catalog_gap: 37.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 9.1
   facets:
-    access_clarity: 93.6
-    contract_governance: 27.3
-    contract_quality: 63.6
-    developer_ergonomics: 57.0
-    discoverability: 69.6
-    operational_transparency: 52.4
+    access_clarity: 100.0
+    contract_governance: 31.8
+    contract_quality: 70.2
+    developer_ergonomics: 70.2
+    discoverability: 71.4
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.8
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 96.8
       derived: 0
       marker_coverage: 0.0
       total: 31
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
@@ -1633,7 +1963,17 @@ security:
 - kind: trust-center
   name: Unity Trust Center
   slug: unity-trust-center
-  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
+  summary_line: SOC 2
+skill_count: 4
+skills:
+- name: unity-currency-balance-management
+  slug: unity-currency-balance-management
+- name: unity-events-record-and-validate
+  slug: unity-events-record-and-validate
+- name: unity-link-external-identity
+  slug: unity-link-external-identity
+- name: unity-player-data-manage
+  slug: unity-player-data-manage
 slug: unity
 tags:
 - Game Development
@@ -1642,5 +1982,5 @@ tags:
 - Game Services
 - Cloud Gaming
 - Unity
-website: https://www.unity.com/
+website: https://unity.com
 ---

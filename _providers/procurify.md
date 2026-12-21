@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -196,7 +200,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/procurify/capabilities/procurify-capability-edges.yml
-  title: ''
+  title: Procurify Business Capability Map
   type: CapabilityMap
   url: capabilities/procurify-capability-edges.yml
 - group: agent
@@ -270,6 +274,10 @@ common:
   title: ''
   type: KnowledgeBase
   url: https://success.procurify.com/en/articles/9002277-does-procurify-offer-api
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.procurify.com/procure-to-pay/integrations/api/
 - group: design
   href: https://artifacts.apis.io/procurify/vocabulary/procurify-vocabulary.yml
   title: ''
@@ -1332,12 +1340,12 @@ overview: 'Procurify publishes 1 API contract, indexed on the [APIs.io](https://
   The Procurify catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Procurify''s developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
+  Procurify''s developer surface includes authentication, documentation, engineering blog, pricing, and 16 more developer resources.'
 plans:
 - name: Procurify Plans Pricing
   plan_count: 2
   slug: procurify-plans-pricing
-random_paper: 15
+random_paper: 35
 rate_limits:
 - limit_count: 3
   name: Procurify Rate Limits
@@ -1361,24 +1369,24 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 39.0
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.99
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 21.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 36.07
+    base: 36.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.97
+    uncapped: 36.38
   coverage:
     artifact_dirs: 20
     catalog_earned: 63.2
@@ -1386,15 +1394,15 @@ score:
     catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -2.6
   facets:
     access_clarity: 12.8
     contract_governance: 23.5
-    contract_quality: 61.2
+    contract_quality: 61.3
     developer_ergonomics: 23.3
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 39.1
+  previous_composite: 39.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1407,13 +1415,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/procurify/procurify-2026-06-20T192129.png
 security:
 - kind: authentication

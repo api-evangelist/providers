@@ -10,6 +10,7 @@ access_model:
   public: false
   source:
   - plans
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -30,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Conceptual (modeled) surface for Phind's AI answer engine - the developer-focused conversational search that powered phind.com and the VS Code extension. Phind never published an official public or pa
@@ -56,8 +61,13 @@ apis:
   name: Phind Open-Weight Models
   provenance: modeled
   slug: phind-open-weight-models
-artifact_total: 3
+artifact_total: 4
 common:
+- group: auth
+  href: https://artifacts.apis.io/phind/security/phind-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/phind-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/phind/plans/phind-plans-pricing.yml
   title: ''
@@ -92,12 +102,12 @@ plans:
 - name: Phind Plans Pricing
   plan_count: 5
   slug: phind-plans-pricing
-random_paper: 27
+random_paper: 11
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 5
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -119,15 +129,20 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/phind/phind-2026-10-11T192146.png
+security:
+- kind: domain-security
+  name: Phind Domain Security
+  slug: phind-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: phind
 tags:
 - AI Coding Assistant

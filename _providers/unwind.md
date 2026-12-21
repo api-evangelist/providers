@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,11 +65,11 @@ common:
   type: Website
   url: https://unwind.me
 - group: other
-  title: ''
+  title: Archived homepage (2015) — Unwind Me, High-Quality Affordable Massage in San Francisco
   type: WebArchive
   url: https://web.archive.org/web/20150315012434/https://unwind.me/
 - group: other
-  title: ''
+  title: Archived acquisition notice (2015-12-02) — Unwind Me is now part of Soothe
   type: WebArchive
   url: https://web.archive.org/web/20151202010019/http://unwind.me/
 created: '2026-07-17'
@@ -77,7 +81,7 @@ name: Unwind Me
 nav: Providers
 network: true
 overview: Unwind Me is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Massage, Wellness, On-Demand Services, and Consumer.
-random_paper: 17
+random_paper: 21
 score:
   band: minimal
   composite: 0.0
@@ -105,8 +109,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

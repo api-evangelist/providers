@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'An A2A 1.0 agent (JSON-RPC 2.0 over HTTP POST, streaming declared) exposing ten skills: get_company_profile, get_services, get_portfolio_projects, get_development_process, estimate_project_timeline_an'
@@ -91,7 +95,7 @@ common:
   type: About
   url: https://www.sursatech.com/about
 - group: commercial
-  title: ''
+  title: Engagement pricing (consulting shapes; no API pricing — see plans/)
   type: Pricing
   url: https://www.sursatech.com/pricing
 - group: docs
@@ -116,7 +120,7 @@ common:
   type: LLMsTxt
   url: llms/sursatech-com-llms.txt
 - group: agent
-  title: ''
+  title: Provider-served llms.txt
   type: LLMsTxt
   url: https://www.sursatech.com/llms.txt
 - group: other
@@ -131,7 +135,7 @@ common:
   url: well-known/sursatech-com-well-known.yml
 - group: other
   href: https://artifacts.apis.io/sursatech-com/well-known/sursatech-com-openid-configuration.json
-  title: ''
+  title: OIDC discovery document served on api.sursatech.com (response_types none — discovery only, no ID tokens)
   type: OpenIDConnect
   url: well-known/sursatech-com-openid-configuration.json
 - group: auth
@@ -146,12 +150,12 @@ common:
   url: well-known/sursatech-com-oauth-protected-resource.json
 - group: other
   href: https://artifacts.apis.io/sursatech-com/well-known/sursatech-com-api-catalog.json
-  title: ''
+  title: RFC 9727 api-catalog linkset served on www.sursatech.com (its service-desc link to /openapi.json is dead)
   type: APICatalog
   url: well-known/sursatech-com-api-catalog.json
 - group: agent
   href: https://artifacts.apis.io/sursatech-com/skills/_index.yml
-  title: ''
+  title: Provider-published agentskills.io skill index (4 entries; index only — no skill bodies, sha256 pending)
   type: AgentSkill
   url: skills/_index.yml
 - group: auth
@@ -181,7 +185,7 @@ common:
   url: lifecycle/sursatech-com-lifecycle.yml
 - group: commercial
   href: https://artifacts.apis.io/sursatech-com/plans/sursatech-com-plans-pricing.yml
-  title: ''
+  title: Registry + GitHub sweep — no SDK or client library exists (no SDKs pointer)
   type: Plans
   url: plans/sursatech-com-plans-pricing.yml
 - group: other
@@ -195,11 +199,11 @@ common:
   type: DomainSecurity
   url: security/sursatech-com-domain-security.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://sursatech.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.sursatech.com/.well-known/agent-skills/index.json
 coverage:
@@ -229,7 +233,7 @@ plans:
 - name: SursaTech Plans Pricing
   plan_count: 2
   slug: sursatech-com-plans-pricing
-random_paper: 26
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: SursaTech Rate Limits
@@ -260,7 +264,7 @@ score:
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
@@ -275,7 +279,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 25.2
+  previous_composite: 25.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -286,8 +290,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -302,7 +306,7 @@ security:
 - kind: domain-security
   name: SursaTech Domain Security
   slug: sursatech-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: sursatech-com
 tags:
 - AI Agents

@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -30,20 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.6
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Official hosted (remote) Model Context Protocol server for Macro. Connects AI clients over OAuth to search, read and act across a Macro workspace — email, messages, tasks, docs, threads, entities and '
@@ -148,6 +155,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/macro-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/macro-inc/macro
 created: '2026-07-17'
 description: Macro is an all-in-one, keyboard-first work operating system that unifies email, team messages, documents, tasks, calls, agents, GitHub pull requests and CRM into a single fast database, linked together by @mentions and a shared AI memory. Backed by a16z and built in the open (AGPLv3, github.com/macro-inc/macro), Macro runs on AWS, is SOC 2 Type II audited, and exposes an official hosted Model Context Protocol (MCP) server so AI clients can search, read and act across a connected workspace.
 image: https://avatars.githubusercontent.com/u/65687018?v=4
@@ -163,22 +174,22 @@ network: true
 overview: 'Macro is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Productivity, Email, Collaboration, and Workspace.
 
 
-  Macro''s developer surface includes documentation, API reference, getting-started guide, support, pricing, changelog, authentication, and 14 more developer resources.'
-random_paper: 26
+  Macro''s developer surface includes documentation, API reference, getting-started guide, support, pricing, changelog, authentication, and 15 more developer resources.'
+random_paper: 10
 score:
   band: thin
   composite: 28.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.29
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 17.0
       weight: 0.15
-    base: 28.55
+    base: 28.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.64
+    uncapped: 28.58
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -186,15 +197,15 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 75.0
     operational_transparency: 19.0
-  previous_composite: 28.6
+  previous_composite: 28.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -204,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

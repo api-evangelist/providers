@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-12-12'
+  score: 50.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 2
@@ -214,7 +218,7 @@ artifact_total: 42
 common:
 - group: other
   href: https://artifacts.apis.io/xguardgate-com/capabilities/xguardgate-com-capability-edges.yml
-  title: ''
+  title: XGuard Business Capability Map
   type: CapabilityMap
   url: capabilities/xguardgate-com-capability-edges.yml
 - group: other
@@ -291,7 +295,7 @@ common:
   type: LLMsTxt
   url: llms/xguardgate-com-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://xguardgate.com/llms.txt
 - group: agent
@@ -441,7 +445,7 @@ plans:
 - name: XGuard Plans Pricing
   plan_count: 11
   slug: xguardgate-com-plans-pricing
-random_paper: 4
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: XGuard Rate Limits
@@ -461,14 +465,14 @@ rules:
   slug: xguardgate-com-rules
 score:
   band: developing
-  composite: 48.8
+  composite: 48.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 0.93
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 21.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -478,7 +482,7 @@ score:
       weight: 0.1
     base: 48.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.81
+    uncapped: 48.63
   coverage:
     artifact_dirs: 37
     catalog_earned: 53.5
@@ -486,7 +490,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: -0.2
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
@@ -500,7 +504,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.7
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -516,9 +520,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -532,7 +536,7 @@ security:
 - kind: domain-security
   name: XGuard Domain Security
   slug: xguardgate-com-domain-security
-  summary_line: TLSv1.2 · HSTS
+  summary_line: TLSv1.3
 - kind: vulnerability-disclosure
   name: XGuard Vulnerability Disclosure
   slug: xguardgate-com-vulnerability-disclosure

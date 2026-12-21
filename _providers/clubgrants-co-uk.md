@@ -39,7 +39,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/clubgrants-co-uk/capabilities/clubgrants-co-uk-capability-edges.yml
-  title: ''
+  title: Club Grants Business Capability Map
   type: CapabilityMap
   url: capabilities/clubgrants-co-uk-capability-edges.yml
 - group: agent
@@ -204,7 +204,7 @@ plans:
 - name: Club Grants Plans Pricing
   plan_count: 0
   slug: clubgrants-co-uk-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Club Grants Rate Limits

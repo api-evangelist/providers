@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 1
@@ -100,11 +104,6 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/azuqua-vocabulary.yml
-- group: auth
-  href: https://artifacts.apis.io/azuqua/well-known/azuqua-apis-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/azuqua-apis-security.txt
 - group: agent
   href: https://artifacts.apis.io/azuqua/agentic-access/azuqua-agentic-access.yml
   title: ''
@@ -156,7 +155,7 @@ common:
   type: Authentication
   url: authentication/azuqua-authentication.yml
 - group: other
-  title: ''
+  title: Okta
   type: ParentCompany
   url: https://apis.io/providers/okta/
 - group: company
@@ -177,7 +176,7 @@ common:
   url: https://docs.azuqua.com/changelog/
 - group: operate
   href: https://artifacts.apis.io/azuqua/changelog/azuqua-changelog.yml
-  title: ''
+  title: Azuqua Changelog (artifact)
   type: ChangeLog
   url: changelog/azuqua-changelog.yml
 - group: agent
@@ -192,7 +191,7 @@ common:
   url: lifecycle/azuqua-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/azuqua/lifecycle/azuqua-lifecycle.yml
-  title: ''
+  title: Azuqua end-of-life notice
   type: Deprecation
   url: lifecycle/azuqua-lifecycle.yml
 - group: auth
@@ -214,8 +213,8 @@ overview: 'Azuqua publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The Azuqua catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Azuqua''s developer surface includes authentication, documentation, API reference, changelog, and 18 more developer resources.'
-random_paper: 19
+  Azuqua''s developer surface includes authentication, documentation, API reference, changelog, and 17 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -233,7 +232,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 32.8
     catalog_earned_first_party: 0.0
     catalog_gap: 82.3
@@ -270,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

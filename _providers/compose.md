@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: IBM
   type: ParentCompany
   url: https://apis.io/providers/ibm/
 - group: operate
@@ -24,30 +24,30 @@ common:
   type: Releases
   url: https://github.com/compose/gocomposeapi/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/compose/gocomposeapi/blob/master/LICENSE
 - group: build
-  title: ''
+  title: Compose GitHub organization (archived; "Compose were acquired by IBM")
   type: GitHubOrganization
   url: https://github.com/compose
 - group: build
   href: https://artifacts.apis.io/compose/packages/compose-packages.yml
-  title: ''
+  title: First-party Compose client libraries and CLIs
   type: Packages
   url: packages/compose-packages.yml
 - group: build
   href: https://artifacts.apis.io/compose/packages/compose-packages.yml
-  title: ''
+  title: Official Go SDK for the Compose REST API (gocomposeapi)
   type: SDKs
   url: packages/compose-packages.yml
 - group: build
   href: https://artifacts.apis.io/compose/cli/compose-cli.yml
-  title: ''
+  title: Official command line for the Compose API (bach)
   type: CLI
   url: cli/compose-cli.yml
 - group: build
-  title: ''
+  title: gocomposeapi - Go wrapper around the Compose REST API (Apache-2.0)
   type: SourceCode
   url: https://github.com/compose/gocomposeapi
 created: '2026-07-17'
@@ -63,7 +63,7 @@ overview: 'Compose is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   Compose''s developer surface includes CLI and 8 more developer resources.'
-random_paper: 2
+random_paper: 38
 screenshot: https://apis.io/screenshots/compose/compose-2026-07-25T210212.png
 slug: compose
 tags:

@@ -10,51 +10,81 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-12'
-api_count: 0
-artifact_total: 1
+  score: 21.1
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: API reference not publicly machine-readable; documentation pages return HTML without a spec.
+  name: Knocking API
+  slug: knocking-api
+artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/knocking/llms/knocking-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/knocking-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/knocking/well-known/knocking-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/knocking-well-known.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.knocking.com/privacypolicy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.knocking.com/news
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.knocking.com/blog
 - group: other
   href: https://artifacts.apis.io/knocking/hosts/knocking-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/knocking-hosts.yml
 - group: other
   href: https://artifacts.apis.io/knocking/vendors/knocking-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/knocking-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/knocking/security/knocking-domain-security.yml
@@ -64,43 +94,56 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://www.knocking.com
+coverage:
+  checked: '2026-12-19'
+  detail: OpenAPI endpoint https://missioncontrol.knocking.com/openapi.yaml returns HTML page, not a machine-readable spec.
+  evidence:
+  - status: 200
+    url: https://missioncontrol.knocking.com/openapi.yaml
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-12-05'
-description: 'Knocking is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Knocking is a media collaboration platform founded in 2017 that operates marketplaces connecting consumer brands with national and local media. It provides a SaaS analytics dashboard called Mission Control™ that delivers real‑time insights on viewership, web traffic, and sales, enabling brands to unlock new revenue streams through premium content and seamless audience engagement.
+image: https://static.wixstatic.com/media/48c633_05edd33f530d45dc8a62f765707f50bb%7Emv2.png/v1/fit/w_2500,h_1330,al_c/48c633_05edd33f530d45dc8a62f765707f50bb%7Emv2.png
 layout: provider
 modified: '2026-12-05'
 name: Knocking
 nav: Providers
 network: true
-overview: Knocking is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Knocking is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Media, Software-as-a-Service, Analytics, and Marketplace.
+
+
+  Knocking''s developer surface includes engineering blog and 8 more developer resources.'
 random_paper: 12
 score:
   band: minimal
-  composite: 0.4
+  composite: 9.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.54
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 11.5
       weight: 0.15
-    base: 2.68
+    base: 9.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 9.3
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 15.0
+    artifact_dirs: 9
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 8.9
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 2.3
+    discoverability: 76.8
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -108,18 +151,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
+  previous_composite: 0.4
   provenance:
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -133,5 +176,9 @@ security:
 slug: knocking
 tags:
 - Company
-website: https://www.nasdaqprivatemarket.com/
+- Media
+- Software-as-a-Service
+- Analytics
+- Marketplace
+website: https://www.knocking.com
 ---

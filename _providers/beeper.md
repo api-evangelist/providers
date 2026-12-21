@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-12-12'
+  score: 33.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -52,7 +56,7 @@ agentic_access:
   operation_count: 30
   slug: beeper-agentic-access
   summary_line: 30 operations · 18 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: http://localhost:23373
   baseurl_source: declared
@@ -399,14 +403,14 @@ modified: '2026-10-06'
 name: Beeper
 nav: Providers
 network: true
-overview: 'Beeper publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Accounts API, App API, Chats API, and 4 more. Tagged areas include Company, Consumer, Messaging, Chat, and Communications.
+overview: 'Beeper publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Accounts API, App API, Chats API, and 4 more. Tagged areas include Company, Consumer, Messaging, Chat, and Communications.
 
 
   The Beeper catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Beeper''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 34 more developer resources.'
-random_paper: 11
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 116
@@ -415,9 +419,9 @@ rules:
   name: Beeper API Rules
   rule_count: 75
   severity_counts:
-    error: 61
+    error: 60
     hint: 0
-    info: 1
+    info: 2
     warn: 13
   slug: beeper-rules
 scopes:
@@ -426,15 +430,15 @@ scopes:
   slug: beeper-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 53.4
+  band: strong
+  composite: 55.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -442,32 +446,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.08
+    base: 53.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.37
+    uncapped: 55.06
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 57.8
+    artifact_dirs: 44
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: 1.7
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 72.0
+    contract_quality: 76.9
     developer_ergonomics: 64.5
-    discoverability: 64.3
+    discoverability: 69.6
     operational_transparency: 31.0
-  previous_composite: 49.2
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 71.4
       total: 7
     mcp: first-party
     skills: derived
@@ -476,9 +480,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-12-12'
+  score: 51.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -58,42 +62,83 @@ apis:
   baseurl_source: declared
   description: The Languages API from transcript-yt-com — 1 operation(s) for languages.
   name: transcript-yt-com Languages API
+  phrasing_intents:
+  - id: listLanguages
+    intent: List caption tracks for a video
+    question: Which caption tracks are available for a YouTube video?
+  phrasing_ops: 1
   slug: transcript-yt-com-languages-api
 - baseURL: https://transcript-yt.com
   baseurl_source: declared
   description: The Playlist API from transcript-yt-com — 1 operation(s) for playlist.
   name: transcript-yt-com Playlist API
+  phrasing_intents:
+  - id: getPlaylist
+    intent: List the videos in a playlist or channel
+    question: How do I get the videos in a YouTube playlist?
+  phrasing_ops: 1
   slug: transcript-yt-com-playlist-api
 - baseURL: https://transcript-yt.com
   baseurl_source: declared
   description: The Search API from transcript-yt-com — 1 operation(s) for search.
   name: transcript-yt-com Search API
+  phrasing_intents:
+  - id: searchYoutube
+    intent: Search YouTube videos
+    question: How do I find videos on YouTube with a keyword?
+  phrasing_ops: 1
   slug: transcript-yt-com-search-api
 - baseURL: https://transcript-yt.com
   baseurl_source: declared
   description: The Summary API from transcript-yt-com — 1 operation(s) for summary.
   name: transcript-yt-com Summary API
+  phrasing_intents:
+  - id: getSummary
+    intent: Summarize a YouTube video from a URL
+    question: Can I get a summary of a YouTube video by pasting its URL?
+  - id: postSummary
+    intent: Summarize a YouTube video from a JSON body
+    question: Can I send the video URL in a JSON body instead of the query string?
+  phrasing_ops: 2
   slug: transcript-yt-com-summary-api
 - baseURL: https://transcript-yt.com
   baseurl_source: declared
   description: The Transcript API from transcript-yt-com — 1 operation(s) for transcript.
   name: transcript-yt-com Transcript API
+  phrasing_intents:
+  - id: getTranscript
+    intent: Get a YouTube video transcript
+    question: How do I get the transcript of a public YouTube video?
+  - id: postTranscript
+    intent: Get a YouTube video transcript from a JSON body
+    question: Can I send the YouTube video URL in a JSON body to get its transcript?
+  phrasing_ops: 2
   slug: transcript-yt-com-transcript-api
 - baseURL: https://transcript-yt.com
   baseurl_source: declared
   description: The Transcripts API from transcript-yt-com — 1 operation(s) for transcripts.
   name: transcript-yt-com Transcripts API
+  phrasing_intents:
+  - id: postTranscripts
+    intent: Get transcripts for many videos at once
+    question: Can I get transcripts for a whole playlist in one request?
+  phrasing_ops: 1
   slug: transcript-yt-com-transcripts-api
 - baseURL: https://transcript-yt.com
   baseurl_source: declared
   description: The Usage API from transcript-yt-com — 1 operation(s) for usage.
   name: transcript-yt-com Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Check my plan and remaining credits
+    question: How many credits do I have left on my plan?
+  phrasing_ops: 1
   slug: transcript-yt-com-usage-api
 artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/transcript-yt-com/capabilities/transcript-yt-com-capability-edges.yml
-  title: ''
+  title: transcript-yt-com Business Capability Map
   type: CapabilityMap
   url: capabilities/transcript-yt-com-capability-edges.yml
 - group: agent
@@ -255,7 +300,7 @@ overview: 'transcript-yt-com publishes 1 API contract, indexed on the [APIs.io](
 
 
   transcript-yt-com''s developer surface includes authentication, changelog, documentation, API reference, support, engineering blog, pricing, and 22 more developer resources.'
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: transcript-yt-com Rate Limits
@@ -279,10 +324,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.38
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 17.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -290,9 +335,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.72
+    base: 49.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.54
+    uncapped: 49.49
   coverage:
     artifact_dirs: 33
     catalog_earned: 57.0
@@ -300,11 +345,11 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 19.7
-    contract_quality: 74.3
+    contract_quality: 74.7
     developer_ergonomics: 41.2
     discoverability: 64.3
     operational_transparency: 33.3
@@ -314,7 +359,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.7
+  previous_composite: 49.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -330,9 +375,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -346,7 +391,7 @@ security:
 - kind: domain-security
   name: transcript-yt-com Domain Security
   slug: transcript-yt-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
 - name: get-transcript

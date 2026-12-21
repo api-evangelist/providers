@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.2
-  scored_at: '2026-12-12'
+  score: 6.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -151,7 +155,7 @@ overview: 'bellwether-markets is listed with 1 API on the [APIs.io](https://apis
 
 
   bellwether-markets'' developer surface includes documentation, API reference, pricing, and 12 more developer resources.'
-random_paper: 26
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -167,18 +171,18 @@ rules:
   slug: bellwether-markets-rules
 score:
   band: emerging
-  composite: 14.1
+  composite: 14.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.58
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 4.6
       weight: 0.15
     base: 15.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.06
+    uncapped: 14.01
   coverage:
     artifact_dirs: 16
     catalog_earned: 40.8
@@ -200,7 +204,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 14.2
+  previous_composite: 14.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -211,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

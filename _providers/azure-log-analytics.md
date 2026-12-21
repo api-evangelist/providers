@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-12-12'
+  score: 29.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 3
@@ -386,16 +390,6 @@ apis:
     question: How do I delete a saved search from a workspace?
   phrasing_ops: 4
   slug: azure-log-analytics-saved-searches-api
-- baseURL: https://api.loganalytics.azure.com/v1
-  baseurl_source: declared
-  description: Send log data to Log Analytics workspaces
-  name: Azure Log Analytics Ingestion API
-  slug: azure-log-analytics-ingestion-api
-- baseURL: https://api.loganalytics.azure.com/v1
-  baseurl_source: declared
-  description: Execute KQL queries against Log Analytics workspaces
-  name: Azure Log Analytics Query API
-  slug: azure-log-analytics-query-api
 arazzos:
 - description: List saved searches, inspect one, then delete it if it is uncategorized.
   name: Azure Log Analytics Audit and Clean Up a Saved Search
@@ -439,7 +433,7 @@ arazzos:
 - description: Resolve a workspace, then list its tables and its saved searches together.
   name: Azure Log Analytics Workspace Inventory Report
   slug: azure-log-analytics-workspace-inventory-report-workflow
-artifact_total: 129
+artifact_total: 127
 collections:
 - collection_type: postman
   name: Azure Log Analytics Ingestion API
@@ -623,7 +617,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Azure/azure-rest-api-specs/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Azure/azure-rest-api-specs/blob/main/LICENSE
 - group: agent
@@ -652,72 +646,72 @@ common:
   url: https://www.postman.com/kinlaneapi/azure-log-analytics/overview
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-audit-and-cleanup-saved-search-workflow.yml
-  title: ''
+  title: Azure Log Analytics Audit and Clean Up a Saved Search
   type: Arazzo
   url: arazzo/azure-log-analytics-audit-and-cleanup-saved-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-create-workspace-and-baseline-table-workflow.yml
-  title: ''
+  title: Azure Log Analytics Create Workspace and Baseline Custom Table
   type: Arazzo
   url: arazzo/azure-log-analytics-create-workspace-and-baseline-table-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-cross-workspace-query-workflow.yml
-  title: ''
+  title: Azure Log Analytics Cross-Workspace Query
   type: Arazzo
   url: arazzo/azure-log-analytics-cross-workspace-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-discover-and-query-workspace-workflow.yml
-  title: ''
+  title: Azure Log Analytics Discover and Query Workspace
   type: Arazzo
   url: arazzo/azure-log-analytics-discover-and-query-workspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-ingest-and-verify-workflow.yml
-  title: ''
+  title: Azure Log Analytics Ingest Logs and Verify
   type: Arazzo
   url: arazzo/azure-log-analytics-ingest-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-list-saved-searches-and-run-workflow.yml
-  title: ''
+  title: Azure Log Analytics Browse Saved Searches and Run One
   type: Arazzo
   url: arazzo/azure-log-analytics-list-saved-searches-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-list-tables-then-query-workflow.yml
-  title: ''
+  title: Azure Log Analytics Inspect Table Schema then Query
   type: Arazzo
   url: arazzo/azure-log-analytics-list-tables-then-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-promote-query-to-saved-search-workflow.yml
-  title: ''
+  title: Azure Log Analytics Validate then Save a KQL Query
   type: Arazzo
   url: arazzo/azure-log-analytics-promote-query-to-saved-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-provision-table-and-ingest-workflow.yml
-  title: ''
+  title: Azure Log Analytics Provision Custom Table then Ingest and Verify
   type: Arazzo
   url: arazzo/azure-log-analytics-provision-table-and-ingest-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-query-workspace-by-name-workflow.yml
-  title: ''
+  title: Azure Log Analytics Query Workspace by Name (GET)
   type: Arazzo
   url: arazzo/azure-log-analytics-query-workspace-by-name-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-resolve-workspace-and-run-kql-workflow.yml
-  title: ''
+  title: Azure Log Analytics Resolve Workspace by Resource Group and Run KQL
   type: Arazzo
   url: arazzo/azure-log-analytics-resolve-workspace-and-run-kql-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-saved-search-to-query-workflow.yml
-  title: ''
+  title: Azure Log Analytics Run a Saved Search
   type: Arazzo
   url: arazzo/azure-log-analytics-saved-search-to-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-update-workspace-retention-workflow.yml
-  title: ''
+  title: Azure Log Analytics Update Workspace Retention and Verify
   type: Arazzo
   url: arazzo/azure-log-analytics-update-workspace-retention-workflow.yml
 - group: design
   href: https://artifacts.apis.io/azure-log-analytics/arazzo/azure-log-analytics-workspace-inventory-report-workflow.yml
-  title: ''
+  title: Azure Log Analytics Workspace Inventory Report
   type: Arazzo
   url: arazzo/azure-log-analytics-workspace-inventory-report-workflow.yml
 - group: start
@@ -1025,7 +1019,7 @@ modified: '2026-05-19'
 name: Azure Log Analytics
 nav: Providers
 network: true
-overview: 'Azure Log Analytics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Tables API, Workspaces API, Available Service Tiers API, and 16 more. Tagged areas include Analytics, Microsoft Azure, Cloud, Logging, and Monitoring.
+overview: 'Azure Log Analytics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Tables API, Workspaces API, Available Service Tiers API, and 14 more. Tagged areas include Analytics, Microsoft Azure, Cloud, Logging, and Monitoring.
 
 
   The Azure Log Analytics catalog on APIs.io includes 4 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -1036,7 +1030,7 @@ plans:
 - name: Azure Log Analytics Plans Pricing
   plan_count: 2
   slug: azure-log-analytics-plans-pricing
-random_paper: 27
+random_paper: 11
 rate_limits:
 - limit_count: 19
   name: Azure Log Analytics Rate Limits
@@ -1084,17 +1078,17 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 73.1
+  composite: 75.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: base
-      contribution: 3.66
+      contribution: 3.46
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -1104,21 +1098,21 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 63.43
+    base: 65.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.1
+    uncapped: 74.95
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 80.0
     catalog_earned_first_party: 8.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.9
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 56.9
+    contract_quality: 64.6
     developer_ergonomics: 82.6
     discoverability: 83.3
     operational_transparency: 50.0
@@ -1131,24 +1125,24 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 73.0
+  previous_composite: 73.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 5
-      marker_coverage: 22.7
-      total: 22
+      derived: 0
+      marker_coverage: 0.0
+      total: 17
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

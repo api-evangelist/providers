@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -159,7 +163,7 @@ common:
   url: https://www.solera.com/blog/feed/
 - group: other
   href: https://artifacts.apis.io/solera/capabilities/solera-capability-edges.yml
-  title: ''
+  title: Solera Business Capability Map
   type: CapabilityMap
   url: capabilities/solera-capability-edges.yml
 - group: other
@@ -245,145 +249,149 @@ common:
   type: Blog
   url: https://www.solera.com/blog/
 - group: start
-  title: ''
+  title: Solera Integrations Portal
   type: PartnerPortal
   url: https://na.api.solera.com/
 - group: auth
-  title: ''
+  title: Audatex IdentityServer OpenID Configuration
   type: Authentication
   url: https://dispatch-login-demo.audatex.com/.well-known/openid-configuration
 - group: other
-  title: ''
+  title: CIECA
   type: Standards
   url: https://www.cieca.com/
 - group: docs
-  title: ''
+  title: Audatex Swagger UI (production)
   type: APIReference
   url: https://api-prod.audatex.com/TestAssignmentapi/docs/index.html
 - group: docs
-  title: ''
+  title: Estimate Document Return API Integration Guide
   type: Documentation
   url: https://na.api.solera.com/files/Estimate%20Return%20API.pdf
 - group: docs
-  title: ''
+  title: Claim Image Document Return API Integration Guide
   type: Documentation
   url: https://na.api.solera.com/files/ClaimImage%20Return%20API.pdf
 - group: docs
-  title: ''
+  title: GIC Image Capture API Guide
   type: Documentation
   url: https://na.api.solera.com/files/GIC%20-%20Image%20Capture%20API.docx
 - group: agent
   href: https://artifacts.apis.io/solera/well-known/solera-well-known.yml
-  title: ''
+  title: Well-known discovery index
   type: WellKnown
   url: well-known/solera-well-known.yml
 - group: other
   href: https://artifacts.apis.io/solera/well-known/solera-openid-configuration.json
-  title: ''
+  title: Audatex IdentityServer OIDC discovery (production, harvested verbatim)
   type: OpenIDConnect
   url: well-known/solera-openid-configuration.json
 - group: design
   href: https://artifacts.apis.io/solera/conformance/solera-conformance.yml
-  title: ''
+  title: Standards conformance
   type: Conformance
   url: conformance/solera-conformance.yml
 - group: design
   href: https://artifacts.apis.io/solera/errors/solera-problem-types.yml
-  title: ''
+  title: Error catalog
   type: ErrorCatalog
   url: errors/solera-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/solera/lifecycle/solera-lifecycle.yml
-  title: ''
+  title: Versioning, availability, maintenance and onboarding lifecycle
   type: Lifecycle
   url: lifecycle/solera-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/solera/conventions/solera-conventions.yml
-  title: ''
+  title: Cross-cutting API conventions
   type: Conventions
   url: conventions/solera-conventions.yml
 - group: start
   href: https://artifacts.apis.io/solera/sandbox/solera-sandbox.yml
-  title: ''
+  title: Demo environment and published test identifiers
   type: Sandbox
   url: sandbox/solera-sandbox.yml
 - group: operate
   href: https://artifacts.apis.io/solera/changelog/solera-changelog.yml
-  title: ''
+  title: Integration guide revision history
   type: ChangeLog
   url: changelog/solera-changelog.yml
 - group: design
   href: https://artifacts.apis.io/solera/data-model/solera-data-model.yml
-  title: ''
+  title: Claims data model derived from the specs and data dictionaries
   type: DataModel
   url: data-model/solera-data-model.yml
 - group: docs
   href: https://artifacts.apis.io/solera/asyncapi/solera-eapi-asyncapi.yml
-  title: ''
+  title: Solera / Audatex EAPI event callbacks (AsyncAPI 3.0.0, generated)
   type: AsyncAPI
   url: asyncapi/solera-eapi-asyncapi.yml
 - group: design
   href: https://artifacts.apis.io/solera/asyncapi/solera-webhooks.yml
-  title: ''
+  title: Callback / webhook catalog
   type: Webhooks
   url: asyncapi/solera-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/solera/skills/_index.yml
-  title: ''
+  title: Agent skills for the Solera / Audatex claims integration
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/solera/mcp/solera-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface
   type: X-MCPServerCandidate
   url: mcp/solera-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/solera/llms/solera-llms.txt
-  title: ''
+  title: llms.txt for Solera (generated — www.solera.com/llms.txt returns 404)
   type: LLMsTxt
   url: llms/solera-llms.txt
 - group: operate
-  title: ''
+  title: Contact Solera
   type: Support
   url: https://www.solera.com/contact-us/
 - group: operate
-  title: ''
+  title: MySupportGarage self-service support
   type: HelpCenter
   url: https://www.mysupportgarage.com
 - group: start
-  title: ''
+  title: Getting Started (Estimate Document Return API Integration Guide, section 3)
   type: GettingStarted
   url: https://na.api.solera.com/files/Estimate%20Return%20API.pdf
 - group: commercial
-  title: ''
+  title: US and Canada Master Services Agreement
   type: TermsOfService
   url: https://www.solera.com/us-canada-master-services-agreement/
 - group: commercial
-  title: ''
+  title: Service Provider Specific Terms
   type: TermsOfService
   url: https://www.solera.com/product-specific-terms/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.solera.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Privacy Center
   type: Privacy
   url: https://www.solera.com/privacy-center/
 - group: commercial
-  title: ''
+  title: Legal
   type: Legal
   url: https://www.solera.com/legal/
 - group: other
-  title: ''
+  title: Policies and Downloads
   type: Policies
   url: https://www.solera.com/policies-downloads/
 - group: company
-  title: ''
+  title: News
   type: News
   url: https://www.solera.com/news/
+- group: other
+  title: Solutions
+  type: Solutions
+  url: https://www.solera.com/solutions/
 - group: company
-  title: ''
+  title: Careers
   type: Careers
   url: https://www.solera.com/careers/
 created: '2026-07-25'
@@ -402,8 +410,8 @@ overview: 'Solera publishes 10 API contracts, indexed on the [APIs.io](https://a
   The Solera catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Solera''s developer surface includes authentication, engineering blog, API reference, documentation, sandbox, changelog, support, and 44 more developer resources.'
-random_paper: 2
+  Solera''s developer surface includes authentication, engineering blog, API reference, documentation, sandbox, changelog, support, and 45 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -424,14 +432,14 @@ scopes:
   summary_line: 4 scopes · password
 score:
   band: developing
-  composite: 41.2
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.25
+      contribution: 1.51
       facet: regulatory
       mean: 16.6
-      score: 31.6
+      score: 26.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -441,7 +449,7 @@ score:
       weight: 0.1
     base: 39.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.15
+    uncapped: 40.42
   coverage:
     artifact_dirs: 30
     catalog_earned: 44.5
@@ -449,7 +457,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.8
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
@@ -464,7 +472,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.4
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -480,9 +488,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 31.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

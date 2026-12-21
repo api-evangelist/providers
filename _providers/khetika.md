@@ -15,7 +15,7 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: false
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: false
     cli: na
     consent_identity: false
@@ -27,34 +27,64 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-12'
-api_count: 0
-artifact_total: 1
+  score: 4.4
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: GraphQL API providing access to Khetika data.
+  name: Khetika GraphQL API
+  slug: khetika-graphql-api
+artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/khetika/llms/khetika-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/khetika-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/khetika/well-known/khetika-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/khetika-well-known.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.khetika.com/policies/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.khetika.com/policies/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://www.khetika.com/account/login
 - group: other
   href: https://artifacts.apis.io/khetika/hosts/khetika-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/khetika-hosts.yml
 - group: other
   href: https://artifacts.apis.io/khetika/vendors/khetika-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/khetika-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/khetika/security/khetika-domain-security.yml
@@ -64,43 +94,45 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/khetika
+  url: https://khetika.com/
 created: '2026-12-05'
 description: 'Khetika is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+image: http://www.khetika.com/cdn/shop/files/khetika_0a4b0f9e-ed88-44c0-a620-defb9c41355a.png?v=1686797890
 layout: provider
 modified: '2026-12-05'
 name: Khetika
 nav: Providers
 network: true
-overview: Khetika is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 9
+overview: Khetika is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Spices, Dry Fruits, and Nuts & Seeds.
+random_paper: 17
 score:
   band: minimal
-  composite: 0.4
+  composite: 10.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.83
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 9.6
       weight: 0.15
-    base: 2.68
+    base: 11.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 10.26
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 15.0
+    artifact_dirs: 10
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 9.9
   facets:
-    access_clarity: 0.0
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -108,8 +140,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
+  previous_composite: 0.4
   provenance:
     mcp: unknown
   regulatory:
@@ -117,9 +148,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -129,9 +161,11 @@ security:
 - kind: domain-security
   name: Khetika Domain Security
   slug: khetika-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: khetika
 tags:
-- Company
-website: https://equityzen.com/company/khetika
+- Spices
+- Dry Fruits
+- Nuts & Seeds
+website: https://khetika.com/
 ---

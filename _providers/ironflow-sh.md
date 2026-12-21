@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -224,15 +228,15 @@ common:
   type: Website
   url: https://ironflow.sh/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ironflowsh/hyperliquid-history-liquidations-skill
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.ironflow.sh/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.ironflow.sh/.well-known/skills/index.json
 created: '2026-11-12'
@@ -274,26 +278,26 @@ rules:
   slug: ironflow-sh-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.05
+      contribution: 2.1
       facet: regulatory
       mean: 20.6
-      score: 34.3
+      score: 34.6
       weight: 0.15
     base: 54.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.94
+    uncapped: 56.99
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 66.8
     catalog_earned_first_party: 24.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -301,7 +305,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 83.9
     operational_transparency: 64.3
-  previous_composite: 58.1
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -317,9 +321,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

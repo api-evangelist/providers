@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-12-12'
+  score: 42.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 1
@@ -218,7 +222,7 @@ common:
   url: finops/google-cloud-run-finops.yml
 - group: other
   href: https://artifacts.apis.io/google-cloud-run/capabilities/google-cloud-run-capability-edges.yml
-  title: ''
+  title: Google Cloud Run Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-run-capability-edges.yml
 - group: company
@@ -307,6 +311,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-run-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-run/terms/google-cloud-run-terms-of-service.yml
   title: ''
@@ -328,7 +336,7 @@ common:
   type: DataLicense
   url: data-license/google-cloud-run-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/cloud-run-mcp
 created: '2026-03-13'
@@ -366,12 +374,12 @@ overview: 'Google Cloud Run is listed with 1 API on the [APIs.io](https://apis.i
   The Google Cloud Run catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Run''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, API reference, and 40 more developer resources.'
+  Google Cloud Run''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, API reference, and 41 more developer resources.'
 plans:
 - name: Google Cloud Run Plans Pricing
   plan_count: 13
   slug: google-cloud-run-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Google Cloud Run Rate Limits
@@ -407,14 +415,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.0
+  composite: 73.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -424,7 +432,7 @@ score:
       weight: 0.1
     base: 69.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.02
+    uncapped: 73.19
   coverage:
     artifact_dirs: 42
     catalog_earned: 79.2
@@ -432,7 +440,7 @@ score:
     catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
@@ -440,7 +448,7 @@ score:
     developer_ergonomics: 84.2
     discoverability: 71.7
     operational_transparency: 61.9
-  previous_composite: 70.4
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -455,9 +463,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

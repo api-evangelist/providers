@@ -4,6 +4,6 @@ layout: provider
 name: transcript-land
 nav: Providers
 network: true
-random_paper: 18
+random_paper: 38
 slug: transcript-land
 ---

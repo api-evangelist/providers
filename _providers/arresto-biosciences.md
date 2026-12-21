@@ -15,7 +15,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Gilead Sciences
   type: ParentCompany
   url: https://apis.io/providers/gilead-sciences/
 - group: agent

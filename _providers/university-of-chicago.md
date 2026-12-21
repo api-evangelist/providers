@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 1
@@ -537,15 +541,15 @@ common:
   type: DataProcessing
   url: privacy/university-of-chicago-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/uchicago-library/Lib-Skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/uchicago-library/libapps-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/uchicago-library/Lib-Bot
 created: '2026-06-03'
@@ -612,7 +616,7 @@ plans:
 - name: University of Chicago Plans Pricing
   plan_count: 2
   slug: university-of-chicago-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: University of Chicago Rate Limits
@@ -647,14 +651,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 37.6
+  composite: 37.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.5
       facet: regulatory
       mean: 18.4
-      score: 20.6
+      score: 21.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -662,9 +666,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 35.74
+    base: 35.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.58
+    uncapped: 37.77
   coverage:
     artifact_dirs: 26
     catalog_earned: 59.8
@@ -676,7 +680,7 @@ score:
   facets:
     access_clarity: 8.5
     contract_governance: 23.5
-    contract_quality: 58.4
+    contract_quality: 58.5
     developer_ergonomics: 41.2
     discoverability: 71.4
     operational_transparency: 9.5
@@ -687,7 +691,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.4
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -701,9 +705,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

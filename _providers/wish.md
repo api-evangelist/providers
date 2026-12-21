@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 1
@@ -238,7 +242,7 @@ common:
   url: rate-limits/wish-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/wish/capabilities/wish-capability-edges.yml
-  title: ''
+  title: Wish Business Capability Map
   type: CapabilityMap
   url: capabilities/wish-capability-edges.yml
 - group: agent
@@ -357,7 +361,7 @@ overview: 'Wish publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Wish''s developer surface includes documentation, API reference, getting-started guide, signup flow, and 20 more developer resources.'
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Wish Rate Limits
@@ -382,14 +386,14 @@ scopes:
   summary_line: 39 scopes · authorizationCode
 score:
   band: developing
-  composite: 47.5
+  composite: 47.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 0.77
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 24.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -397,9 +401,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.21
+    base: 47.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.46
+    uncapped: 47.32
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -411,11 +415,11 @@ score:
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 67.3
+    contract_quality: 67.5
     developer_ergonomics: 57.6
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 47.7
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -431,9 +435,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -447,7 +451,7 @@ security:
 - kind: domain-security
   name: Wish Domain Security
   slug: wish-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Fulfill Wish orders

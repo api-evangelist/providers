@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.0
-  scored_at: '2026-12-12'
+  score: 51.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 2
@@ -396,7 +400,7 @@ artifact_total: 54
 common:
 - group: other
   href: https://artifacts.apis.io/rumoro-dev/capabilities/rumoro-dev-capability-edges.yml
-  title: ''
+  title: rumoro-dev Business Capability Map
   type: CapabilityMap
   url: capabilities/rumoro-dev-capability-edges.yml
 - group: auth
@@ -587,11 +591,11 @@ common:
   type: DataLicense
   url: data-license/rumoro-dev-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://rumoro.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://app.rumoro.dev/.well-known/agent-skills/index.json
 created: '2026-10-31'
@@ -704,7 +708,7 @@ plans:
 - name: rumoro-dev Plans Pricing
   plan_count: 0
   slug: rumoro-dev-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 9
   name: rumoro-dev Rate Limits
@@ -729,24 +733,24 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 62.9
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 2.57
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 32.2
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 58.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.91
+    uncapped: 60.19
   coverage:
     artifact_dirs: 44
     catalog_earned: 69.8
@@ -754,7 +758,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -2.7
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -768,7 +772,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.7
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -784,13 +788,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/rumoro-dev/rumoro-dev-2026-11-03T142526.png
 security:
 - kind: authentication

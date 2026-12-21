@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: MCP streaming HTTP endpoint providing access to ephemeris data and tools.
@@ -145,7 +149,7 @@ overview: 'Caelus is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Caelus'' developer surface includes CLI, documentation, getting-started guide, API reference, changelog, and 11 more developer resources.'
-random_paper: 9
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 61
@@ -161,18 +165,18 @@ rules:
   slug: ephemengine-com-rules
 score:
   band: emerging
-  composite: 21.6
+  composite: 21.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -0.68
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 10.6
       weight: 0.15
     base: 22.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.58
+    uncapped: 21.85
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.8
@@ -194,7 +198,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.3
+  previous_composite: 21.6
   provenance:
     conformance: derived
     contracts:
@@ -208,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

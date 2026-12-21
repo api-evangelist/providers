@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -26,22 +27,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Standards for Carrier APIs
@@ -71,7 +76,7 @@ apis:
 - description: Webhook management and testing
   name: NMFTA Webhooks API
   slug: nmfta-webhooks-api
-artifact_total: 26
+artifact_total: 27
 collections:
 - collection_type: open
   name: Electronic Bill Of Lading API
@@ -92,6 +97,11 @@ collections:
   name: Preliminary Freight Charges (PFC) API
   slug: open-nmfta-dsdc-ltl-preliminary-freight-charges
 common:
+- group: auth
+  href: https://artifacts.apis.io/nmfta/security/nmfta-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/nmfta-domain-security.yml
 - group: company
   title: ''
   type: Blog
@@ -102,7 +112,7 @@ common:
   url: https://www.nmfta.org/
 - group: other
   href: https://artifacts.apis.io/nmfta/capabilities/nmfta-capability-edges.yml
-  title: ''
+  title: NMFTA Business Capability Map
   type: CapabilityMap
   url: capabilities/nmfta-capability-edges.yml
 - group: operate
@@ -214,8 +224,8 @@ overview: 'NMFTA publishes 6 API contracts, indexed on the [APIs.io](https://api
   The NMFTA catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NMFTA''s developer surface includes engineering blog, developer portal, product news, and 19 more developer resources.'
-random_paper: 2
+  NMFTA''s developer surface includes engineering blog, developer portal, product news, and 20 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -231,14 +241,14 @@ rules:
   slug: nmfta-rules
 score:
   band: emerging
-  composite: 21.4
+  composite: 21.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.77
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 3.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -246,25 +256,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 24.34
+    base: 24.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.37
+    uncapped: 21.94
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.5
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 45.9
+    contract_quality: 46.2
     developer_ergonomics: 20.9
     discoverability: 64.3
     operational_transparency: 4.8
-  previous_composite: 21.5
+  previous_composite: 21.4
   provenance:
     contracts:
       callable: 0.0
@@ -276,14 +286,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/nmfta/nmfta-2026-08-07T185355.png
+security:
+- kind: domain-security
+  name: NMFTA Domain Security
+  slug: nmfta-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: nmfta
 tags:
 - API Standards

@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-12-12'
+  score: 40.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -95,7 +99,7 @@ artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/buckheadenergy-com/capabilities/buckheadenergy-com-capability-edges.yml
-  title: ''
+  title: Buckhead Energy Business Capability Map
   type: CapabilityMap
   url: capabilities/buckheadenergy-com-capability-edges.yml
 - group: agent
@@ -228,7 +232,7 @@ overview: 'Buckhead Energy publishes 1 API contract, indexed on the [APIs.io](ht
 
 
   The Buckhead Energy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 17
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -244,18 +248,18 @@ rules:
   slug: buckheadenergy-com-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 33.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.87
+      contribution: -0.51
       facet: regulatory
       mean: 13.2
-      score: 7.4
+      score: 9.8
       weight: 0.15
-    base: 33.97
+    base: 34.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.1
+    uncapped: 33.68
   coverage:
     artifact_dirs: 23
     catalog_earned: 62.8
@@ -263,11 +267,11 @@ score:
     catalog_gap: 37.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 64.7
+    contract_quality: 65.6
     developer_ergonomics: 6.3
     discoverability: 86.7
     operational_transparency: 0.0
@@ -287,9 +291,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 7.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

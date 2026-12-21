@@ -28,23 +28,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-12-12'
+  score: 37.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -112,6 +116,15 @@ collections:
   name: Respond.io Developer API
   slug: open-respond
 common:
+- group: design
+  href: https://artifacts.apis.io/respond/conventions/respond-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/respond-conventions.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.respond.io/user/register
 - group: agent
   href: https://artifacts.apis.io/respond/well-known/respond-well-known.yml
   title: ''
@@ -220,7 +233,7 @@ common:
   url: https://respond.io/pricing
 - group: other
   href: https://artifacts.apis.io/respond/capabilities/respond-capability-edges.yml
-  title: ''
+  title: Respond.io Business Capability Map
   type: CapabilityMap
   url: capabilities/respond-capability-edges.yml
 - group: agent
@@ -336,12 +349,12 @@ overview: 'Respond.io publishes 1 API contract, indexed on the [APIs.io](https:/
   The Respond.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Respond.io''s developer surface includes support, getting-started guide, pricing, authentication, documentation, engineering blog, and 28 more developer resources.'
+  Respond.io''s developer surface includes signup flow, support, getting-started guide, pricing, authentication, documentation, engineering blog, and 29 more developer resources.'
 plans:
 - name: Respond.io Plans Pricing
   plan_count: 4
   slug: respond-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Respond.io Rate Limits
@@ -361,14 +374,14 @@ rules:
   slug: respond-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 2.09
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 29.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -376,25 +389,25 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 59.14
+    base: 61.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.48
+    uncapped: 64.88
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 21.1
+  delta: 2.4
   facets:
-    access_clarity: 70.2
+    access_clarity: 80.9
     contract_governance: 35.6
     contract_quality: 75.8
     developer_ergonomics: 56.4
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 41.4
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -414,10 +427,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
@@ -430,7 +443,7 @@ security:
 - kind: domain-security
   name: Respond.io Domain Security
   slug: respond-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
   name: Respond.io Trust Center
   slug: respond-trust-center

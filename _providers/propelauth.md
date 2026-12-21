@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 3
@@ -450,7 +454,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/propelauth/capabilities/propelauth-capability-edges.yml
-  title: ''
+  title: PropelAuth Business Capability Map
   type: CapabilityMap
   url: capabilities/propelauth-capability-edges.yml
 - group: company
@@ -483,67 +487,67 @@ common:
   url: https://www.postman.com/kinlaneapi/propelauth/overview
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-create-and-update-user-workflow.yml
-  title: ''
+  title: PropelAuth Create And Update User
   type: Arazzo
   url: arazzo/propelauth-create-and-update-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-invite-existing-user-by-id-workflow.yml
-  title: ''
+  title: PropelAuth Invite Existing User By ID
   type: Arazzo
   url: arazzo/propelauth-invite-existing-user-by-id-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-invite-user-to-org-workflow.yml
-  title: ''
+  title: PropelAuth Invite User To Org
   type: Arazzo
   url: arazzo/propelauth-invite-user-to-org-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-issue-magic-link-for-new-user-workflow.yml
-  title: ''
+  title: PropelAuth Issue Magic Link For New User
   type: Arazzo
   url: arazzo/propelauth-issue-magic-link-for-new-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-migrate-user-with-password-workflow.yml
-  title: ''
+  title: PropelAuth Migrate User With Password
   type: Arazzo
   url: arazzo/propelauth-migrate-user-with-password-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-offboard-user-from-org-workflow.yml
-  title: ''
+  title: PropelAuth Offboard User From Org
   type: Arazzo
   url: arazzo/propelauth-offboard-user-from-org-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-onboard-user-into-org-workflow.yml
-  title: ''
+  title: PropelAuth Onboard User Into Org
   type: Arazzo
   url: arazzo/propelauth-onboard-user-into-org-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-promote-org-member-workflow.yml
-  title: ''
+  title: PropelAuth Promote Org Member
   type: Arazzo
   url: arazzo/propelauth-promote-org-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-provision-org-api-key-workflow.yml
-  title: ''
+  title: PropelAuth Provision Org API Key
   type: Arazzo
   url: arazzo/propelauth-provision-org-api-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-provision-org-with-admin-workflow.yml
-  title: ''
+  title: PropelAuth Provision Org With Admin
   type: Arazzo
   url: arazzo/propelauth-provision-org-with-admin-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-revoke-pending-invite-workflow.yml
-  title: ''
+  title: PropelAuth Revoke Pending Invite
   type: Arazzo
   url: arazzo/propelauth-revoke-pending-invite-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-rotate-user-api-key-workflow.yml
-  title: ''
+  title: PropelAuth Rotate User API Key
   type: Arazzo
   url: arazzo/propelauth-rotate-user-api-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/propelauth/arazzo/propelauth-upsert-user-by-email-workflow.yml
-  title: ''
+  title: PropelAuth Upsert User By Email
   type: Arazzo
   url: arazzo/propelauth-upsert-user-by-email-workflow.yml
 - group: start
@@ -551,55 +555,55 @@ common:
   type: Portal
   url: https://www.propelauth.com
 - group: docs
-  title: ''
+  title: PropelAuth Docs
   type: Documentation
   url: https://docs.propelauth.com
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.propelauth.com/getting-started
 - group: docs
-  title: ''
+  title: Reference Documentation
   type: Documentation
   url: https://docs.propelauth.com/reference
 - group: docs
-  title: ''
+  title: Backend API — Getting Started
   type: Documentation
   url: https://docs.propelauth.com/reference/api/getting-started
 - group: docs
-  title: ''
+  title: User API Reference
   type: Documentation
   url: https://docs.propelauth.com/reference/api/user
 - group: docs
-  title: ''
+  title: Organization API Reference
   type: Documentation
   url: https://docs.propelauth.com/reference/api/org
 - group: docs
-  title: ''
+  title: API Keys Reference
   type: Documentation
   url: https://docs.propelauth.com/reference/api/apikey
 - group: docs
-  title: ''
+  title: OAuth2 API Reference
   type: Documentation
   url: https://docs.propelauth.com/reference/api/oauth2
 - group: docs
-  title: ''
+  title: MCP Authentication Overview
   type: Documentation
   url: https://docs.propelauth.com/mcp-authentication/overview
 - group: commercial
-  title: ''
+  title: PropelAuth Pricing
   type: Pricing
   url: https://www.propelauth.com/pricing
 - group: operate
-  title: ''
+  title: PropelAuth Status
   type: StatusPage
   url: https://status.propelauth.com/
 - group: operate
-  title: ''
+  title: PropelAuth Status RSS
   type: StatusPage
   url: https://status.propelauth.com/default/history.rss
 - group: company
-  title: ''
+  title: PropelAuth Blog
   type: Blog
   url: https://www.propelauth.com/blog
 - group: commercial
@@ -611,15 +615,15 @@ common:
   type: PrivacyPolicy
   url: https://www.propelauth.com/legal/privacy-policy
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://auth.propelauth.com/en/signup
 - group: docs
-  title: ''
+  title: Bring Your Own Auth
   type: Documentation
   url: https://byo.propelauth.com
 - group: docs
-  title: ''
+  title: Postman Collection
   type: Documentation
   url: https://docs.propelauth.com/files/PropelAuth.postman_collection.json
 - group: build
@@ -627,143 +631,143 @@ common:
   type: GitHubOrganization
   url: https://github.com/PropelAuth
 - group: build
-  title: ''
+  title: React SDK
   type: SDKs
   url: https://github.com/PropelAuth/react
 - group: build
-  title: ''
+  title: JavaScript SDK
   type: SDKs
   url: https://github.com/PropelAuth/javascript
 - group: build
-  title: ''
+  title: Next.js SDK (App + Pages Router)
   type: SDKs
   url: https://github.com/PropelAuth/nextjs
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://github.com/PropelAuth/node
 - group: build
-  title: ''
+  title: Express Middleware
   type: SDKs
   url: https://github.com/PropelAuth/express
 - group: build
-  title: ''
+  title: FastAPI SDK
   type: SDKs
   url: https://github.com/PropelAuth/propelauth-fastapi
 - group: build
-  title: ''
+  title: Flask SDK
   type: SDKs
   url: https://github.com/PropelAuth/propelauth-flask
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/PropelAuth/propelauth-py
 - group: build
-  title: ''
+  title: Django REST Framework SDK
   type: SDKs
   url: https://github.com/PropelAuth/propelauth-django-rest-framework
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/PropelAuth/propelauth-go
 - group: build
-  title: ''
+  title: Rust Crate
   type: SDKs
   url: https://github.com/PropelAuth/rust
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/PropelAuth/dotnet
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/PropelAuth/propelauth-rb
 - group: build
-  title: ''
+  title: Cloudflare Worker SDK
   type: SDKs
   url: https://github.com/PropelAuth/cloudflare-worker
 - group: build
-  title: ''
+  title: Frontend APIs
   type: SDKs
   url: https://github.com/PropelAuth/frontend-apis
 - group: build
-  title: ''
+  title: Node Backend APIs
   type: SDKs
   url: https://github.com/PropelAuth/node-apis
 - group: build
-  title: ''
+  title: PropelAuth CLI
   type: Tools
   url: https://github.com/PropelAuth/cli
 - group: build
-  title: ''
+  title: Terraform Provider
   type: Tools
   url: https://github.com/PropelAuth/terraform-provider-propelauth
 - group: build
-  title: ''
+  title: BYO Auth (Go)
   type: Tools
   url: https://github.com/PropelAuth/byo-go
 - group: build
-  title: ''
+  title: BYO Auth (Java)
   type: Tools
   url: https://github.com/PropelAuth/propelauth-byo-java
 - group: build
-  title: ''
+  title: React Base Elements
   type: Tools
   url: https://github.com/PropelAuth/base-elements
 - group: docs
-  title: ''
+  title: Documentation Source
   type: Documentation
   url: https://github.com/PropelAuth/documentation
 - group: build
-  title: ''
+  title: React Frontend Starter
   type: CodeExamples
   url: https://github.com/PropelAuth/react-frontend-starter
 - group: build
-  title: ''
+  title: Express Backend Starter
   type: CodeExamples
   url: https://github.com/PropelAuth/express-backend-starter
 - group: build
-  title: ''
+  title: Flask Backend Starter
   type: CodeExamples
   url: https://github.com/PropelAuth/flask-backend-starter
 - group: build
-  title: ''
+  title: FastAPI Backend Starter
   type: CodeExamples
   url: https://github.com/PropelAuth/fastapi-backend-starter
 - group: build
-  title: ''
+  title: Python Chalice Backend Starter
   type: CodeExamples
   url: https://github.com/PropelAuth/python-chalice-backend-starter
 - group: build
-  title: ''
+  title: Rust Axum Starter
   type: CodeExamples
   url: https://github.com/PropelAuth/rust-axum-starter
 - group: build
-  title: ''
+  title: RedwoodJS Starter
   type: CodeExamples
   url: https://github.com/PropelAuth/redwood
 - group: build
-  title: ''
+  title: PostGraphile Starter
   type: CodeExamples
   url: https://github.com/PropelAuth/postgraphile-propelauth-starter
 - group: build
-  title: ''
+  title: Next.js Example App
   type: CodeExamples
   url: https://github.com/PropelAuth/nextjs-example-app
 - group: build
-  title: ''
+  title: React + Express Comment Example
   type: CodeExamples
   url: https://github.com/PropelAuth/react-express-comment-example
 - group: build
-  title: ''
+  title: GenAI API Keys Demo
   type: CodeExamples
   url: https://github.com/PropelAuth/demo-genai-api-keys
 - group: build
-  title: ''
+  title: B2B Coupon Generator Demo
   type: CodeExamples
   url: https://github.com/PropelAuth/demo-b2b-coupon-generator
 - group: build
-  title: ''
+  title: Windows Login Pages
   type: CodeExamples
   url: https://github.com/PropelAuth/windows-login-pages
 - group: commercial
@@ -873,7 +877,7 @@ plans:
 - name: PropelAuth Plans Pricing
   plan_count: 4
   slug: propelauth-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: PropelAuth Rate Limits
@@ -904,14 +908,14 @@ rules:
   slug: propelauth-rules
 score:
   band: strong
-  composite: 60.2
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -921,7 +925,7 @@ score:
       weight: 0.1
     base: 59.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.23
+    uncapped: 60.55
   coverage:
     artifact_dirs: 29
     catalog_earned: 76.0
@@ -929,7 +933,7 @@ score:
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 78.7
     contract_governance: 27.3
@@ -937,7 +941,7 @@ score:
     developer_ergonomics: 61.6
     discoverability: 69.6
     operational_transparency: 31.0
-  previous_composite: 60.5
+  previous_composite: 60.2
   provenance:
     agentic_access: derived
     contracts:
@@ -950,9 +954,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

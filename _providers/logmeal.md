@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 90
   human_in_the_loop: 0
@@ -190,7 +194,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/logmeal/capabilities/logmeal-capability-edges.yml
-  title: ''
+  title: LogMeal Business Capability Map
   type: CapabilityMap
   url: capabilities/logmeal-capability-edges.yml
 - group: commercial
@@ -274,7 +278,7 @@ plans:
 - name: LogMeal Plans Pricing
   plan_count: 3
   slug: logmeal-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: LogMeal Rate Limits
@@ -294,14 +298,14 @@ rules:
   slug: logmeal-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 35.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -1.33
       facet: regulatory
       mean: 15.1
-      score: 5.5
+      score: 6.2
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -309,9 +313,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 35.92
+    base: 35.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.88
+    uncapped: 35.04
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -323,11 +327,11 @@ score:
   facets:
     access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 64.5
+    contract_quality: 64.7
     developer_ergonomics: 32.6
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 34.8
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     contracts:
@@ -340,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-12-12'
+  score: 26.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -112,6 +116,11 @@ collections:
   name: Shazam REST Albums Tracks API
   slug: open-shazam-tracks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/shazam/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/shazam/rules/shazam-rules.yml
   title: ''
@@ -164,7 +173,7 @@ common:
   url: vendors/shazam-vendors.yml
 - group: other
   href: https://artifacts.apis.io/shazam/capabilities/shazam-capability-edges.yml
-  title: ''
+  title: Shazam Business Capability Map
   type: CapabilityMap
   url: capabilities/shazam-capability-edges.yml
 - group: commercial
@@ -183,7 +192,7 @@ common:
   type: FinOps
   url: finops/shazam-finops.yml
 - group: other
-  title: ''
+  title: Apple
   type: ParentCompany
   url: https://apis.io/providers/apple/
 - group: agent
@@ -237,6 +246,14 @@ common:
   title: ''
   type: Forums
   url: https://developer.apple.com/forums/tags/shazamkit
+coverage:
+  checked: '2026-12-12'
+  detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI/AsyncAPI/GraphQL spec was found.
+  evidence:
+  - status: 200
+    url: https://developer.apple.com/shazamkit/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-01'
 description: Shazam, owned by Apple, offers a music recognition service that lets users identify songs playing around them by capturing short audio snippets. The platform provides access to song identification, detailed track metadata, artist information, lyrics, and music charts. It powers the popular Shazam app and integrates with Apple Music, enabling users to discover new music, explore popular charts, and save identified tracks to their libraries. The API supports developers in building music‑discovery experiences and accessing a vast catalog of songs and related data.red by Apple in 2018, Shazam processes over 1 billion song identifications per month. Official developer access is available via Apple's ShazamKit framework for iOS, macOS, tvOS, visionOS, watchOS, and Android. A third-party REST API is also available through RapidAPI for song detection, chart data, and artist lookups.
 examples:
@@ -314,12 +331,12 @@ overview: 'Shazam publishes 1 API contract, indexed on the [APIs.io](https://api
   The Shazam catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Shazam''s developer surface includes authentication and 26 more developer resources.'
+  Shazam''s developer surface includes authentication and 27 more developer resources.'
 plans:
 - name: Shazam Plans Pricing
   plan_count: 7
   slug: shazam-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 11
   name: Shazam Rate Limits
@@ -350,14 +367,14 @@ rules:
   slug: shazam-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -365,25 +382,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.23
+    base: 44.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.05
+    uncapped: 44.65
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 32
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 1.7
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
     contract_quality: 66.9
-    developer_ergonomics: 37.2
+    developer_ergonomics: 43.5
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 38.9
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -393,14 +410,15 @@ score:
       marker_coverage: 0.0
       total: 6
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

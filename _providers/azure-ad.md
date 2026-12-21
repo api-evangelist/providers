@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.6
-  scored_at: '2026-12-12'
+  score: 59.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1956
   human_in_the_loop: 18
@@ -369,6 +373,32 @@ apis:
   baseurl_source: declared
   description: The groups.plannerGroup API from Microsoft Entra ID (formerly Azure AD) — 22 operation(s) for groups.plannergroup.
   name: Microsoft Entra ID (formerly Azure AD) Groups.planner Group API
+  phrasing_intents:
+  - id: groups.GetPlanner
+    intent: Get a group's Planner plan
+    question: How do I see whether a group has a Planner plan?
+  - id: groups.UpdatePlanner
+    intent: Update a group's Planner plan
+    question: Can I change the Planner plan details for a group?
+  - id: groups.DeletePlanner
+    intent: Remove Planner from a group
+    question: How do I turn off Planner for a group?
+  - id: groups.planner.ListPlans
+    intent: List Planner plans owned by a group
+    question: Which Planner plans does a group own?
+  - id: groups.planner.CreatePlans
+    intent: Create a Planner plan for a group
+    question: How do I create a new Planner plan for a group?
+  - id: groups.planner.GetPlans
+    intent: Get a Planner plan
+    question: How do I read one Planner plan?
+  - id: groups.planner.UpdatePlans
+    intent: Update a group planner plan
+    question: Can I rename the Planner plan on a group's plan view?
+  - id: groups.planner.DeletePlans
+    intent: Delete a Planner plan
+    question: How do I delete a Planner plan?
+  phrasing_ops: 54
   slug: azure-ad-groups-plannergroup-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -392,6 +422,32 @@ apis:
   baseurl_source: declared
   description: The groups.team API from Microsoft Entra ID (formerly Azure AD) — 205 operation(s) for groups.team.
   name: Microsoft Entra ID (formerly Azure AD) Groups.team API
+  phrasing_intents:
+  - id: groups.GetTeam
+    intent: Get the team associated with a group
+    question: How do I see the team behind a Microsoft 365 group?
+  - id: groups.SetTeam
+    intent: Create a team from a group
+    question: How do I turn a Microsoft 365 group into a team?
+  - id: groups.DeleteTeam
+    intent: Delete the team from a group
+    question: How do I remove the team from a group?
+  - id: groups.team.ListAllChannels
+    intent: List incoming channels of a team
+    question: Which channels are shared with a team?
+  - id: groups.team.GetAllChannels
+    intent: Get one incoming channel of a team
+    question: How do I look up a single incoming channel of a team?
+  - id: groups.team.allChannels.GetCount-4fa6
+    intent: Count incoming channels of a team
+    question: How many incoming channels does a team have?
+  - id: groups.team.ListChannels
+    intent: List a team's channels
+    question: What channels exist in a team?
+  - id: groups.team.CreateChannels
+    intent: Create a channel in a team
+    question: How do I add a new channel to a team?
+  phrasing_ops: 328
   slug: azure-ad-groups-team-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -447,41 +503,246 @@ apis:
   baseurl_source: declared
   description: The solutions.migrationsRoot API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for solutions.migrationsroot.
   name: Microsoft Entra ID (formerly Azure AD) Solutions.migrations Root API
+  phrasing_intents:
+  - id: solutions.migrations.crossTenantMigrationJobs.ListUsers
+    intent: List users in a cross-tenant migration job
+    question: Which users are part of a cross-tenant migration job?
+  - id: solutions.migrations.crossTenantMigrationJobs.CreateUsers
+    intent: Add a user migration task to a job
+    question: How do I add a user to a cross-tenant migration job?
+  - id: solutions.migrations.crossTenantMigrationJobs.GetUsers
+    intent: Get a user migration task in a job
+    question: What is the status of one user's migration in a cross-tenant job?
+  - id: solutions.migrations.crossTenantMigrationJobs.UpdateUsers
+    intent: Update a user migration task in a job
+    question: Can I change the status of a user migration task?
+  - id: solutions.migrations.crossTenantMigrationJobs.DeleteUsers
+    intent: Remove a user migration task from a job
+    question: Can I remove a user migration task from a cross-tenant job?
+  - id: solutions.migrations.crossTenantMigrationJobs.crossTenantMigrationJob.users.crossTenantMigrationTask.cancel
+    intent: Cancel a user migration task
+    question: Can I cancel a user migration task that is still running?
+  - id: solutions.migrations.crossTenantMigrationJobs.users.GetCount-f918
+    intent: Count users in a cross-tenant job
+    question: How many users are in a cross-tenant migration job?
+  phrasing_ops: 7
   slug: azure-ad-solutions-migrationsroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.adhocCall API from Microsoft Entra ID (formerly Azure AD) — 16 operation(s) for users.adhoccall.
   name: Microsoft Entra ID (formerly Azure AD) Users.adhoc Call API
+  phrasing_intents:
+  - id: users.ListAdhocCalls
+    intent: List ad hoc calls for a user
+    question: Which ad hoc calls has a user had?
+  - id: users.CreateAdhocCalls
+    intent: Start an ad hoc call for a user
+    question: How do I start an ad hoc call for a user?
+  - id: users.GetAdhocCalls
+    intent: Get an ad hoc call for a user
+    question: What are the details of one ad hoc call a user had?
+  - id: users.UpdateAdhocCalls
+    intent: Update an ad hoc call for a user
+    question: Can I change the recordings or transcripts on an existing ad hoc call?
+  - id: users.DeleteAdhocCalls
+    intent: Delete an ad hoc call for a user
+    question: How do I delete an ad hoc call a user had?
+  - id: users.adhocCalls.ListRecordings
+    intent: List recordings of an ad hoc call
+    question: What recordings exist for an ad hoc call?
+  - id: users.adhocCalls.CreateRecordings
+    intent: Record an ad hoc call
+    question: How do I record an ad hoc call?
+  - id: users.adhocCalls.GetRecordings
+    intent: Get a recording of an ad hoc call
+    question: What are the details of one recording on an ad hoc call?
+  phrasing_ops: 31
   slug: azure-ad-users-adhoccall-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.calendar API from Microsoft Entra ID (formerly Azure AD) — 65 operation(s) for users.calendar.
   name: Microsoft Entra ID (formerly Azure AD) Users.calendar API
+  phrasing_intents:
+  - id: users.GetCalendar
+    intent: Get a user's primary calendar
+    question: What are the settings of a user's primary calendar?
+  - id: users.UpdateCalendar
+    intent: Update a user's primary calendar
+    question: How do I change the default online meeting provider for a user's calendar?
+  - id: users.calendar.ListCalendarPermissions
+    intent: List who a user calendar is shared with
+    question: Who has been given access to a user's calendar?
+  - id: users.calendar.CreateCalendarPermissions
+    intent: Share a user calendar with someone
+    question: How do I share a user's calendar with a colleague?
+  - id: users.calendar.GetCalendarPermissions
+    intent: Get one calendar permission
+    question: What role does a specific recipient have on a shared calendar?
+  - id: users.calendar.UpdateCalendarPermissions
+    intent: Change a calendar permission
+    question: How do I change someone's role on a shared calendar?
+  - id: users.calendar.DeleteCalendarPermissions
+    intent: Remove a calendar permission
+    question: How do I stop sharing a user's calendar with someone?
+  - id: users.calendar.calendarPermissions.GetCount-b877
+    intent: Count calendar permissions
+    question: How many permissions are set on a user's calendar?
+  phrasing_ops: 91
   slug: azure-ad-users-calendar-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.calendarGroup API from Microsoft Entra ID (formerly Azure AD) — 37 operation(s) for users.calendargroup.
   name: Microsoft Entra ID (formerly Azure AD) Users.calendar Group API
+  phrasing_intents:
+  - id: users.ListCalendarGroups
+    intent: List a user's calendar groups
+    question: What calendar groups does a user have?
+  - id: users.CreateCalendarGroups
+    intent: Create a calendar group
+    question: How do I group a user's calendars into a calendar group?
+  - id: users.GetCalendarGroups
+    intent: Get a calendar group
+    question: What calendars are in a specific calendar group?
+  - id: users.UpdateCalendarGroups
+    intent: Rename a calendar group
+    question: Can I rename an existing calendar group?
+  - id: users.DeleteCalendarGroups
+    intent: Delete a calendar group
+    question: How do I remove a calendar group from a user's mailbox?
+  - id: users.calendarGroups.ListCalendars
+    intent: List calendars in a calendar group
+    question: Which calendars belong to a calendar group?
+  - id: users.calendarGroups.CreateCalendars
+    intent: Create a calendar in a calendar group
+    question: How do I create a new calendar inside an existing calendar group?
+  - id: users.calendarGroups.GetCalendars
+    intent: Get a calendar in a calendar group
+    question: What are the settings of one calendar in a calendar group?
+  phrasing_ops: 54
   slug: azure-ad-users-calendargroup-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.chat API from Microsoft Entra ID (formerly Azure AD) — 82 operation(s) for users.chat.
   name: Microsoft Entra ID (formerly Azure AD) Users.chat API
+  phrasing_intents:
+  - id: users.ListChats
+    intent: List a user's chats
+    question: Which Teams chats is a given user a member of?
+  - id: users.CreateChats
+    intent: Create a chat for a user
+    question: How do I start a new chat for a user?
+  - id: users.GetChats
+    intent: Get a chat for a user
+    question: What are the details of one chat a user belongs to?
+  - id: users.UpdateChats
+    intent: Update a chat for a user
+    question: How do I rename a chat a user belongs to?
+  - id: users.DeleteChats
+    intent: Delete a chat for a user
+    question: How do I delete a chat a user is in?
+  - id: users.chats.ListInstalledApps
+    intent: List apps installed in a chat
+    question: Which apps are installed in a chat?
+  - id: users.chats.CreateInstalledApps
+    intent: Install an app in a chat
+    question: How do I add an app to a chat?
+  - id: users.chats.GetInstalledApps
+    intent: Get an installed app in a chat
+    question: What app is installed at a given installation ID in a chat?
+  phrasing_ops: 134
   slug: azure-ad-users-chat-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.cloudClipboardRoot API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for users.cloudclipboardroot.
   name: Microsoft Entra ID (formerly Azure AD) Users.cloud Clipboard Root API
+  phrasing_intents:
+  - id: users.GetCloudClipboard
+    intent: Get a user's cloud clipboard
+    question: What is stored on a user's cloud clipboard?
+  - id: users.UpdateCloudClipboard
+    intent: Update a user's cloud clipboard
+    question: Can I change the cloud clipboard settings for a user?
+  - id: users.DeleteCloudClipboard
+    intent: Clear a user's cloud clipboard
+    question: How do I clear everything from a user's cloud clipboard?
+  - id: users.cloudClipboard.ListItems
+    intent: List items on a user's cloud clipboard
+    question: Which items are on a user's cloud clipboard?
+  - id: users.cloudClipboard.CreateItems
+    intent: Add items to a user's cloud clipboard
+    question: How do I paste a copied item onto a user's cloud clipboard?
+  - id: users.cloudClipboard.GetItems
+    intent: Get one item from a user's cloud clipboard
+    question: Can I read a single item from a user's cloud clipboard?
+  - id: users.cloudClipboard.UpdateItems
+    intent: Update an item on a user's cloud clipboard
+    question: Can I change the payloads of an existing cloudClipboard item?
+  - id: users.cloudClipboard.DeleteItems
+    intent: Remove an item from a user's cloud clipboard
+    question: How do I remove one item from a user's cloud clipboard?
+  phrasing_ops: 9
   slug: azure-ad-users-cloudclipboardroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.cloudPC API from Microsoft Entra ID (formerly Azure AD) — 11 operation(s) for users.cloudpc.
   name: Microsoft Entra ID (formerly Azure AD) Users.cloud PC API
+  phrasing_intents:
+  - id: users.ListCloudPCs
+    intent: List a user's Cloud PCs
+    question: Which Cloud PCs are assigned to a user?
+  - id: users.CreateCloudPCs
+    intent: Provision a Cloud PC for a user
+    question: How do I provision a Cloud PC for a user?
+  - id: users.GetCloudPCs
+    intent: Get a user's Cloud PC
+    question: What are the details of one Cloud PC assigned to a user?
+  - id: users.UpdateCloudPCs
+    intent: Update a user's Cloud PC
+    question: Can I change the display name of a Cloud PC assigned to a user?
+  - id: users.DeleteCloudPCs
+    intent: Delete a user's Cloud PC
+    question: How do I remove a Cloud PC from a user?
+  - id: users.user.cloudPCs.cloudPC.endGracePeriod
+    intent: End a Cloud PC's grace period
+    question: How do I deprovision a Cloud PC immediately instead of waiting the grace period?
+  - id: users.user.cloudPCs.cloudPC.reboot
+    intent: Reboot a Cloud PC
+    question: How do I restart a user's Cloud PC?
+  - id: users.user.cloudPCs.cloudPC.rename
+    intent: Rename a Cloud PC
+    question: How do I rename the display name of a user's Cloud PC?
+  phrasing_ops: 14
   slug: azure-ad-users-cloudpc-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.contact API from Microsoft Entra ID (formerly Azure AD) — 10 operation(s) for users.contact.
   name: Microsoft Entra ID (formerly Azure AD) Users.contact API
+  phrasing_intents:
+  - id: users.ListContacts
+    intent: List a user's contacts
+    question: How do I list the contacts saved in a user's mailbox?
+  - id: users.CreateContacts
+    intent: Add a contact to a user's mailbox
+    question: How do I add a new contact to a user's mailbox?
+  - id: users.GetContacts
+    intent: Get one contact from a user's mailbox
+    question: How do I look up a single contact by its ID?
+  - id: users.UpdateContacts
+    intent: Update a contact in a user's mailbox
+    question: How do I change a contact's email address in a user's mailbox?
+  - id: users.DeleteContacts
+    intent: Delete a contact from a user's mailbox
+    question: How do I delete a contact from a user's mailbox?
+  - id: users.contacts.ListExtensions
+    intent: List a contact's open extensions
+    question: How do I see the custom open extensions on a contact?
+  - id: users.contacts.CreateExtensions
+    intent: Add an open extension to a contact
+    question: How do I attach a custom extension to a contact?
+  - id: users.contacts.GetExtensions
+    intent: Get one open extension on a contact
+    question: How do I read a single extension on a contact?
+  phrasing_ops: 19
   slug: azure-ad-users-contact-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -492,26 +753,138 @@ apis:
   baseurl_source: declared
   description: The users.deviceManagementTroubleshootingEvent API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for users.devicemanagementtroubleshootingevent.
   name: Microsoft Entra ID (formerly Azure AD) Users.device Management Troubleshooting Event API
+  phrasing_intents:
+  - id: users.ListDeviceManagementTroubleshootingEvents
+    intent: List a user's device troubleshooting events
+    question: What troubleshooting events have been logged for a user's devices?
+  - id: users.CreateDeviceManagementTroubleshootingEvents
+    intent: Record a device troubleshooting event
+    question: How do I log a troubleshooting event for a user's device?
+  - id: users.GetDeviceManagementTroubleshootingEvents
+    intent: Get a device troubleshooting event
+    question: What happened in a specific device troubleshooting event?
+  - id: users.UpdateDeviceManagementTroubleshootingEvents
+    intent: Update a device troubleshooting event
+    question: Can I change the correlation ID on a troubleshooting event?
+  - id: users.DeleteDeviceManagementTroubleshootingEvents
+    intent: Delete a device troubleshooting event
+    question: How do I remove a troubleshooting event from a user's device?
+  - id: users.deviceManagementTroubleshootingEvents.GetCount-3623
+    intent: Count a user's device troubleshooting events
+    question: How many troubleshooting events does a user have?
+  phrasing_ops: 6
   slug: azure-ad-users-devicemanagementtroubleshootingevent-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.drive API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for users.drive.
   name: Microsoft Entra ID (formerly Azure AD) Users.drive API
+  phrasing_intents:
+  - id: users.GetDrive
+    intent: Get a user's OneDrive
+    question: How do I open a user's OneDrive through the Microsoft Graph API?
+  - id: users.ListDrives
+    intent: List drives available to a user
+    question: Which drives does a user have access to?
+  - id: users.GetDrives
+    intent: Get one of a user's drives
+    question: How do I fetch a specific drive belonging to a user?
+  - id: users.drives.GetCount-7cd7
+    intent: Count a user's drives
+    question: How many drives does a user have?
+  phrasing_ops: 4
   slug: azure-ad-users-drive-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.employeeExperienceUser API from Microsoft Entra ID (formerly Azure AD) — 15 operation(s) for users.employeeexperienceuser.
   name: Microsoft Entra ID (formerly Azure AD) Users.employee Experience User API
+  phrasing_intents:
+  - id: users.GetEmployeeExperience
+    intent: Get a user's employee experience profile
+    question: What does a user's employee experience profile include?
+  - id: users.UpdateEmployeeExperience
+    intent: Update a user's employee experience profile
+    question: Can I change the roles on a user's employee experience profile?
+  - id: users.DeleteEmployeeExperience
+    intent: Delete a user's employee experience profile
+    question: How do I remove a user's employee experience profile?
+  - id: users.employeeExperience.ListAssignedRoles
+    intent: List a user's Viva Engage roles
+    question: Which Viva Engage roles are assigned to a user?
+  - id: users.employeeExperience.CreateAssignedRoles
+    intent: Assign a new Viva Engage role to a user
+    question: How do I assign a new role to a user in Viva Engage?
+  - id: users.employeeExperience.GetAssignedRoles
+    intent: Get one Viva Engage role on a user
+    question: What are the details of a single role assigned to a user?
+  - id: users.employeeExperience.UpdateAssignedRoles
+    intent: Rename or change a Viva Engage role on a user
+    question: Can I rename a role already assigned to a user?
+  - id: users.employeeExperience.DeleteAssignedRoles
+    intent: Remove a Viva Engage role from a user
+    question: How do I take a role away from a user in Viva Engage?
+  phrasing_ops: 24
   slug: azure-ad-users-employeeexperienceuser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.event API from Microsoft Entra ID (formerly Azure AD) — 24 operation(s) for users.event.
   name: Microsoft Entra ID (formerly Azure AD) Users.event API
+  phrasing_intents:
+  - id: users.ListCalendarView
+    intent: List a user's calendar events over a date range
+    question: How do I get all the events in a user's calendar for a specific week?
+  - id: users.user.calendarView.delta
+    intent: Get incremental changes to a calendar view
+    question: How do I sync a user's calendar events incrementally after the first full sync?
+  - id: users.ListEvents
+    intent: List a user's events
+    question: What events are on a user's calendar?
+  - id: users.CreateEvents
+    intent: Create an event on a user's calendar
+    question: How do I add a new meeting to a user's calendar?
+  - id: users.GetEvents
+    intent: Get one event on a user's calendar
+    question: How do I look up a single event on a user's calendar?
+  - id: users.UpdateEvents
+    intent: Update an event on a user's calendar
+    question: How do I change the time or location of an existing event?
+  - id: users.DeleteEvents
+    intent: Delete an event from a user's calendar
+    question: How do I remove a meeting from a user's calendar?
+  - id: users.events.ListAttachments
+    intent: List attachments on an event
+    question: What files are attached to a meeting event?
+  phrasing_ops: 32
   slug: azure-ad-users-event-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.inferenceClassification API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for users.inferenceclassification.
   name: Microsoft Entra ID (formerly Azure AD) Users.inference Classification API
+  phrasing_intents:
+  - id: users.GetInferenceClassification
+    intent: Get a user's inbox relevance classification
+    question: How is a user's inbox relevance classification set up?
+  - id: users.UpdateInferenceClassification
+    intent: Update a user's inbox relevance classification
+    question: How do I change how a user's inbox relevance classification works?
+  - id: users.inferenceClassification.ListOverrides
+    intent: List a user's inbox sender overrides
+    question: Which senders are always classified as focused or other for a user?
+  - id: users.inferenceClassification.CreateOverrides
+    intent: Add a sender override to inbox relevance classification
+    question: How do I make messages from one sender always go to the focused inbox?
+  - id: users.inferenceClassification.GetOverrides
+    intent: Get one inbox sender override
+    question: What sender and classification does one override have?
+  - id: users.inferenceClassification.UpdateOverrides
+    intent: Change an inbox sender override
+    question: Can I change which sender an inbox override applies to?
+  - id: users.inferenceClassification.DeleteOverrides
+    intent: Delete an inbox sender override
+    question: How do I stop a sender override from changing inbox classification?
+  - id: users.inferenceClassification.overrides.GetCount-f355
+    intent: Count a user's inbox sender overrides
+    question: How many inbox sender overrides does a user have?
+  phrasing_ops: 8
   slug: azure-ad-users-inferenceclassification-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -522,96 +895,524 @@ apis:
   baseurl_source: declared
   description: The users.managedAppRegistration API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for users.managedappregistration.
   name: Microsoft Entra ID (formerly Azure AD) Users.managed App Registration API
+  phrasing_intents:
+  - id: users.ListManagedAppRegistrations
+    intent: List a user's managed app registrations
+    question: Which mobile apps has a user registered for conditional access?
+  - id: users.GetManagedAppRegistrations
+    intent: Get a user's managed app registration
+    question: How do I look up one managed app registration a user owns?
+  - id: users.managedAppRegistrations.GetCount-9add
+    intent: Count a user's managed app registrations
+    question: How many managed app registrations does a user have?
+  phrasing_ops: 3
   slug: azure-ad-users-managedappregistration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.managedDevice API from Microsoft Entra ID (formerly Azure AD) — 38 operation(s) for users.manageddevice.
   name: Microsoft Entra ID (formerly Azure AD) Users.managed Device API
+  phrasing_intents:
+  - id: users.ListManagedDevices
+    intent: List a user's managed devices
+    question: Which devices are enrolled under a user in Intune?
+  - id: users.CreateManagedDevices
+    intent: Enroll a device under a user
+    question: How do I enroll a new device under a user's account?
+  - id: users.GetManagedDevices
+    intent: Get a managed device
+    question: What is the compliance state of one of a user's managed devices?
+  - id: users.UpdateManagedDevices
+    intent: Update a managed device
+    question: Can I change the notes on a managed device?
+  - id: users.DeleteManagedDevices
+    intent: Unenroll a device from a user
+    question: How do I unenroll a device from a user's account?
+  - id: users.managedDevices.GetDeviceCategory
+    intent: Get the device category of a managed device
+    question: Which device category is a managed device assigned to?
+  - id: users.managedDevices.UpdateDeviceCategory
+    intent: Update a managed device's device category
+    question: Can I rename the device category a managed device belongs to?
+  - id: users.managedDevices.DeleteDeviceCategory
+    intent: Remove a device category from a managed device
+    question: How do I detach a device category from a managed device?
+  phrasing_ops: 59
   slug: azure-ad-users-manageddevice-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.message API from Microsoft Entra ID (formerly Azure AD) — 22 operation(s) for users.message.
   name: Microsoft Entra ID (formerly Azure AD) Users.message API
+  phrasing_intents:
+  - id: users.ListMessages
+    intent: List a user's mailbox messages
+    question: What emails are in a user's mailbox?
+  - id: users.CreateMessages
+    intent: Send an email to a user
+    question: How do I send an email to a user's mailbox?
+  - id: users.GetMessages
+    intent: Get one message from a user's mailbox
+    question: How do I read a single email from a user's mailbox?
+  - id: users.UpdateMessages
+    intent: Update a message in a user's mailbox
+    question: How do I mark an email as read or unread in a user's mailbox?
+  - id: users.DeleteMessages
+    intent: Delete a message from a user's mailbox
+    question: How do I delete an email from a user's mailbox?
+  - id: users.GetMessagesContent
+    intent: Download a message's content
+    question: How do I download the raw content of an email?
+  - id: users.UpdateMessagesContent
+    intent: Replace a message's content
+    question: How do I replace the content of an email?
+  - id: users.DeleteMessagesContent
+    intent: Delete a message's content
+    question: How do I clear the content of an email?
+  phrasing_ops: 32
   slug: azure-ad-users-message-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.note API from Microsoft Entra ID (formerly Azure AD) — 11 operation(s) for users.note.
   name: Microsoft Entra ID (formerly Azure AD) Users.note API
+  phrasing_intents:
+  - id: users.ListNotes
+    intent: List a user's notes
+    question: What notes are in a user's Notes folder?
+  - id: users.CreateNotes
+    intent: Create a note in a user's Notes folder
+    question: How do I add a new note to a user's Notes folder?
+  - id: users.GetNotes
+    intent: Get one note from a user's Notes folder
+    question: How do I read a single note from a user's Notes folder?
+  - id: users.UpdateNotes
+    intent: Update a note in a user's Notes folder
+    question: How do I change the subject of a note in a user's Notes folder?
+  - id: users.DeleteNotes
+    intent: Delete a note from a user's Notes folder
+    question: How do I delete a note from a user's Notes folder?
+  - id: users.notes.ListAttachments
+    intent: List attachments of a note
+    question: What attachments are attached to a note?
+  - id: users.notes.CreateAttachments
+    intent: Attach a file to a note
+    question: How do I attach a file to a note in a user's Notes folder?
+  - id: users.notes.GetAttachments
+    intent: Get an attachment of a note
+    question: How do I download one attachment from a note?
+  phrasing_ops: 19
   slug: azure-ad-users-note-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.onenote API from Microsoft Entra ID (formerly Azure AD) — 103 operation(s) for users.onenote.
   name: Microsoft Entra ID (formerly Azure AD) Users.onenote API
+  phrasing_intents:
+  - id: users.GetOnenote
+    intent: Get a user's OneNote
+    question: How do I read a user's OneNote notebook collection?
+  - id: users.UpdateOnenote
+    intent: Update a user's OneNote navigation property
+    question: How do I change the OneNote navigation property of a user?
+  - id: users.DeleteOnenote
+    intent: Delete a user's OneNote navigation property
+    question: How do I clear the OneNote navigation property from a user?
+  - id: users.onenote.ListNotebooks
+    intent: List a user's OneNote notebooks
+    question: Which OneNote notebooks does a user own?
+  - id: users.onenote.CreateNotebooks
+    intent: Create a OneNote notebook for a user
+    question: How do I create a new notebook in a user's OneNote?
+  - id: users.onenote.GetNotebooks
+    intent: Get a user's OneNote notebook
+    question: How do I read one notebook from a user's OneNote?
+  - id: users.onenote.UpdateNotebooks
+    intent: Update a user's OneNote notebook
+    question: How do I change the name or sharing of a user's notebook?
+  - id: users.onenote.DeleteNotebooks
+    intent: Delete a user's OneNote notebook
+    question: How do I delete a notebook from a user's OneNote?
+  phrasing_ops: 159
   slug: azure-ad-users-onenote-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.onlineMeeting API from Microsoft Entra ID (formerly Azure AD) — 27 operation(s) for users.onlinemeeting.
   name: Microsoft Entra ID (formerly Azure AD) Users.online Meeting API
+  phrasing_intents:
+  - id: users.ListOnlineMeetings
+    intent: List a user's online meetings
+    question: Which Teams online meetings has a user scheduled?
+  - id: users.CreateOnlineMeetings
+    intent: Schedule an online meeting for a user
+    question: How do I schedule a Teams meeting for a user?
+  - id: users.GetOnlineMeetings
+    intent: Get an online meeting
+    question: What are the join details and attendees of a meeting?
+  - id: users.UpdateOnlineMeetings
+    intent: Update an online meeting
+    question: Can I change the start or end time of a scheduled meeting?
+  - id: users.DeleteOnlineMeetings
+    intent: Delete an online meeting
+    question: How do I cancel a meeting a user scheduled?
+  - id: users.onlineMeetings.ListAttendanceReports
+    intent: List attendance reports for a meeting
+    question: What attendance reports exist for a meeting?
+  - id: users.onlineMeetings.CreateAttendanceReports
+    intent: Create an attendance report for a meeting
+    question: How do I generate an attendance report for a meeting?
+  - id: users.onlineMeetings.GetAttendanceReports
+    intent: Get an attendance report
+    question: What does one attendance report for a meeting contain?
+  phrasing_ops: 50
   slug: azure-ad-users-onlinemeeting-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.person API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for users.person.
   name: Microsoft Entra ID (formerly Azure AD) Users.person API
+  phrasing_intents:
+  - id: users.ListPeople
+    intent: List people relevant to a user
+    question: Who are the people my user is most likely to contact?
+  - id: users.GetPeople
+    intent: Get one person relevant to a user
+    question: Can I look up a single person my user is relevant to?
+  - id: users.people.GetCount-d516
+    intent: Count people relevant to a user
+    question: How many people are relevant to a user?
+  phrasing_ops: 3
   slug: azure-ad-users-person-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.plannerUser API from Microsoft Entra ID (formerly Azure AD) — 29 operation(s) for users.planneruser.
   name: Microsoft Entra ID (formerly Azure AD) Users.planner User API
+  phrasing_intents:
+  - id: users.GetPlanner
+    intent: Get a user's Planner plan
+    question: Does a given user have a Planner plan set up?
+  - id: users.UpdatePlanner
+    intent: Update a user's Planner plan
+    question: Can I change the Planner plan a user is assigned to?
+  - id: users.DeletePlanner
+    intent: Remove a user's Planner plan
+    question: How do I clear Planner from a user's profile?
+  - id: users.planner.ListPlans
+    intent: List a user's Planner plans
+    question: Which Planner plans are assigned to a user?
+  - id: users.planner.CreatePlans
+    intent: Create a Planner plan for a user
+    question: How do I create a new Planner plan for a user?
+  - id: users.planner.GetPlans
+    intent: Get a user's Planner plan
+    question: What are the details of one Planner plan a user has?
+  - id: users.planner.UpdatePlans
+    intent: Update a Planner plan's settings
+    question: Can I rename an existing Planner plan?
+  - id: users.planner.DeletePlans
+    intent: Delete a Planner plan
+    question: How do I delete a Planner plan?
+  phrasing_ops: 72
   slug: azure-ad-users-planneruser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.presence API from Microsoft Entra ID (formerly Azure AD) — 10 operation(s) for users.presence.
   name: Microsoft Entra ID (formerly Azure AD) Users.presence API
+  phrasing_intents:
+  - id: users.GetPresence
+    intent: Get a user's presence status
+    question: Is a given user available or busy right now?
+  - id: users.UpdatePresence
+    intent: Update a user's presence status
+    question: Can I change a user's presence activity and availability?
+  - id: users.DeletePresence
+    intent: Clear a user's presence status
+    question: How do I remove a user's status presence so they show as offline?
+  - id: users.user.presence.clearAutomaticLocation
+    intent: Clear a user's automatic work location
+    question: How do I remove the automatic work location signal for a user?
+  - id: users.user.presence.clearLocation
+    intent: Clear a user's work location signals
+    question: How do I clear both manual and automatic work location signals for a user?
+  - id: users.user.presence.clearPresence
+    intent: Clear a user's presence session
+    question: How do I end a user's presence session so they go offline?
+  - id: users.user.presence.clearUserPreferredPresence
+    intent: Clear a user's preferred presence
+    question: How do I stop a user's preferred presence from showing?
+  - id: users.user.presence.setAutomaticLocation
+    intent: Set a user's automatic work location
+    question: How do I set a user's automatic work location from a place ID?
+  phrasing_ops: 12
   slug: azure-ad-users-presence-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.resourceSpecificPermissionGrant API from Microsoft Entra ID (formerly Azure AD) — 3 operation(s) for users.resourcespecificpermissiongrant.
   name: Microsoft Entra ID (formerly Azure AD) Users.resource Specific Permission Grant API
+  phrasing_intents:
+  - id: users.ListPermissionGrants
+    intent: List a user's resource-specific permission grants
+    question: Which Microsoft Entra apps have been granted access to a user?
+  - id: users.CreatePermissionGrants
+    intent: Grant a user resource-specific access
+    question: How do I grant an app access to a user's resources?
+  - id: users.GetPermissionGrants
+    intent: Get a user's resource-specific permission grant
+    question: What permission does a specific resource grant give a user?
+  - id: users.UpdatePermissionGrants
+    intent: Update a user's resource-specific permission grant
+    question: Can I change the permission type of an existing resource grant?
+  - id: users.DeletePermissionGrants
+    intent: Revoke a user's resource-specific permission grant
+    question: How do I revoke an app's access to a user's resources?
+  - id: users.permissionGrants.GetCount-07aa
+    intent: Count a user's resource-specific permission grants
+    question: How many resource-specific permission grants does a user have?
+  phrasing_ops: 6
   slug: azure-ad-users-resourcespecificpermissiongrant-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.serviceProvisioningError API from Microsoft Entra ID (formerly Azure AD) — 2 operation(s) for users.serviceprovisioningerror.
   name: Microsoft Entra ID (formerly Azure AD) Users.service Provisioning Error API
+  phrasing_intents:
+  - id: users.ListServiceProvisioningErrors
+    intent: List provisioning errors for a user
+    question: Why did provisioning fail for a particular user?
+  - id: users.ServiceProvisioningErrors.GetCount-bccc
+    intent: Count a user's provisioning errors
+    question: How many provisioning errors does a user have?
+  phrasing_ops: 2
   slug: azure-ad-users-serviceprovisioningerror-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.site API from Microsoft Entra ID (formerly Azure AD) — 5 operation(s) for users.site.
   name: Microsoft Entra ID (formerly Azure AD) Users.site API
+  phrasing_intents:
+  - id: users.ListFollowedSites
+    intent: List sites a user follows
+    question: Which SharePoint sites does a user have followed?
+  - id: users.GetFollowedSites
+    intent: Get one followed site
+    question: How do I look up a single followed site for a user?
+  - id: users.followedSites.GetCount-40c9
+    intent: Count a user's followed sites
+    question: How many sites does a user follow?
+  - id: users.user.followedSites.add
+    intent: Follow a site for a user
+    question: How do I make a user follow a SharePoint site?
+  - id: users.user.followedSites.remove
+    intent: Unfollow a site for a user
+    question: How do I stop a user from following a site?
+  phrasing_ops: 5
   slug: azure-ad-users-site-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.team API from Microsoft Entra ID (formerly Azure AD) — 208 operation(s) for users.team.
   name: Microsoft Entra ID (formerly Azure AD) Users.team API
+  phrasing_intents:
+  - id: users.ListJoinedTeams
+    intent: List the teams a user has joined
+    question: Which Teams has a given user joined?
+  - id: users.CreateJoinedTeams
+    intent: Join a user to a team
+    question: How do I add a user to a team they aren't in yet?
+  - id: users.GetJoinedTeams
+    intent: Get a team a user joined
+    question: What are the details of one team a user joined?
+  - id: users.UpdateJoinedTeams
+    intent: Update a team a user joined
+    question: Can I change the settings of a team a user joined?
+  - id: users.DeleteJoinedTeams
+    intent: Leave a team a user joined
+    question: How do I remove a user from a team they joined?
+  - id: users.joinedTeams.ListAllChannels
+    intent: List incoming channels of a joined team
+    question: Which incoming channels does a team I joined have?
+  - id: users.joinedTeams.GetAllChannels
+    intent: Get an incoming channel of a joined team
+    question: What are the details of one incoming channel in a joined team?
+  - id: users.joinedTeams.allChannels.GetCount-33d5
+    intent: Count incoming channels of a joined team
+    question: How many incoming channels does a team I joined have?
+  phrasing_ops: 332
   slug: azure-ad-users-team-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.user.Actions API from Microsoft Entra ID (formerly Azure AD) — 20 operation(s) for users.user.actions.
   name: Microsoft Entra ID (formerly Azure AD) Users.user.Actions API
+  phrasing_intents:
+  - id: users.user.assignLicense
+    intent: Assign or remove licenses for a user
+    question: How do I give a user a Microsoft 365 license?
+  - id: users.user.changePassword
+    intent: Change a user's password
+    question: How does a user reset their own password?
+  - id: users.user.checkMemberGroups
+    intent: Check which groups a user belongs to
+    question: Is a particular user a member of a given group?
+  - id: users.user.checkMemberObjects
+    intent: Check membership in groups, roles or units
+    question: Can I check if a user is a member of a directory role or administrative unit?
+  - id: users.user.exportPersonalData
+    intent: Export a user's personal data
+    question: How do I export a user's OneDrive data for a data subject request?
+  - id: users.user.findMeetingTimes
+    intent: Suggest meeting times for a meeting
+    question: Can I find a time that works for the organizer and attendees?
+  - id: users.user.getMailTips
+    intent: Get email delivery tips for recipients
+    question: Will a message I send to someone bounce?
+  - id: users.user.getMemberGroups
+    intent: List groups a user belongs to
+    question: Which security groups is a user a member of?
+  phrasing_ops: 20
   slug: azure-ad-users-user-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.user.Functions API from Microsoft Entra ID (formerly Azure AD) — 7 operation(s) for users.user.functions.
   name: Microsoft Entra ID (formerly Azure AD) Users.user.Functions API
+  phrasing_intents:
+  - id: users.user.exportDeviceAndAppManagementData-1a02
+    intent: Export a user's device and app management data
+    question: Can I export all the device and app management data for a user?
+  - id: users.user.exportDeviceAndAppManagementData-fd7c
+    intent: Export a paginated chunk of a user's device and app data
+    question: Can I export device and app management data for a user in pages?
+  - id: users.user.getManagedAppDiagnosticStatuses
+    intent: Check app diagnostic status for a user
+    question: Is a user's app policy working correctly?
+  - id: users.user.getManagedAppPolicies
+    intent: List app policies a user is subject to
+    question: Which app restrictions apply to a user?
+  - id: users.user.getManagedDevicesWithAppFailures
+    intent: List devices with failed apps for a user
+    question: Which devices of a user have apps that keep failing?
+  - id: users.user.reminderView
+    intent: Get a user's reminders in a date range
+    question: What reminders does a user have between two dates?
+  - id: users.delta
+    intent: Track changes to the user collection
+    question: How do I get only the users created, updated or deleted since my last sync?
+  phrasing_ops: 7
   slug: azure-ad-users-user-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.userActivity API from Microsoft Entra ID (formerly Azure AD) — 8 operation(s) for users.useractivity.
   name: Microsoft Entra ID (formerly Azure AD) Users.user Activity API
+  phrasing_intents:
+  - id: users.ListActivities
+    intent: List a user's activity history
+    question: What has a given user been doing across their devices?
+  - id: users.CreateActivities
+    intent: Record a new activity for a user
+    question: How do I log a new activity for a user?
+  - id: users.GetActivities
+    intent: Get one activity for a user
+    question: How do I read a single activity a user has?
+  - id: users.UpdateActivities
+    intent: Update a user's activity
+    question: How do I change the activation URL of an existing activity?
+  - id: users.DeleteActivities
+    intent: Delete a user's activity
+    question: How do I remove an activity a user has?
+  - id: users.activities.ListHistoryItems
+    intent: List a user's activity history items
+    question: What sessions make up a user's activity?
+  - id: users.activities.CreateHistoryItems
+    intent: Record a session for a user's activity
+    question: How do I log a session of a user's activity?
+  - id: users.activities.GetHistoryItems
+    intent: Get one session of a user's activity
+    question: How do I read a single session of a user's activity?
+  phrasing_ops: 14
   slug: azure-ad-users-useractivity-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.userDataSecurityAndGovernance API from Microsoft Entra ID (formerly Azure AD) — 20 operation(s) for users.userdatasecurityandgovernance.
   name: Microsoft Entra ID (formerly Azure AD) Users.user Data Security And Governance API
+  phrasing_intents:
+  - id: users.GetDataSecurityAndGovernance
+    intent: Get a user's data security and governance settings
+    question: What data security and governance settings are configured for a user?
+  - id: users.UpdateDataSecurityAndGovernance
+    intent: Update a user's data security and governance settings
+    question: Can I change a user's data security and governance settings?
+  - id: users.DeleteDataSecurityAndGovernance
+    intent: Delete a user's data security and governance settings
+    question: How do I clear a user's data security and governance settings?
+  - id: users.dataSecurityAndGovernance.GetActivities
+    intent: List a user's data security activities
+    question: What content processing and audit activities has a user had?
+  - id: users.dataSecurityAndGovernance.UpdateActivities
+    intent: Update a user's data security activities
+    question: Can I change the content activities stored in a user's data security container?
+  - id: users.dataSecurityAndGovernance.DeleteActivities
+    intent: Delete a user's data security activities
+    question: How do I clear all data security activities for a user?
+  - id: users.dataSecurityAndGovernance.activities.ListContentActivities
+    intent: List a user's content processing activities
+    question: What content processing activities has a user had?
+  - id: users.dataSecurityAndGovernance.activities.CreateContentActivities
+    intent: Add a content processing activity for a user
+    question: How do I log a new content processing activity for a user?
+  phrasing_ops: 35
   slug: azure-ad-users-userdatasecurityandgovernance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.userSolutionRoot API from Microsoft Entra ID (formerly Azure AD) — 4 operation(s) for users.usersolutionroot.
   name: Microsoft Entra ID (formerly Azure AD) Users.user Solution Root API
+  phrasing_intents:
+  - id: users.GetSolutions
+    intent: Get a user's working time schedule trigger
+    question: Which working time schedule trigger is set on a user?
+  - id: users.UpdateSolutions
+    intent: Set a user's working time schedule trigger
+    question: How do I set the working time schedule trigger on a user?
+  - id: users.DeleteSolutions
+    intent: Clear a user's working time schedule trigger
+    question: How do I remove the working time schedule trigger from a user?
+  - id: users.solutions.GetWorkingTimeSchedule
+    intent: Get a user's working time schedule
+    question: What working time schedule is set on a user?
+  - id: users.solutions.UpdateWorkingTimeSchedule
+    intent: Update a user's working time schedule
+    question: How do I set a user's working hours?
+  - id: users.solutions.DeleteWorkingTimeSchedule
+    intent: Remove a user's working time schedule
+    question: How do I clear the working time schedule from a user's profile?
+  - id: users.user.solutions.workingTimeSchedule.endWorkingTime
+    intent: End a user's working hours
+    question: How do I trigger the end-of-day policies for a user?
+  - id: users.user.solutions.workingTimeSchedule.startWorkingTime
+    intent: Start a user's working hours
+    question: How do I trigger the start-of-day policies for a user?
+  phrasing_ops: 8
   slug: azure-ad-users-usersolutionroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.userTeamwork API from Microsoft Entra ID (formerly Azure AD) — 15 operation(s) for users.userteamwork.
   name: Microsoft Entra ID (formerly Azure AD) Users.user Teamwork API
+  phrasing_intents:
+  - id: users.GetTeamwork
+    intent: Get a user's Teams region and locale
+    question: Which Microsoft Teams region and locale is a user set to?
+  - id: users.UpdateTeamwork
+    intent: Set a user's Teams region and locale
+    question: How do I set a user's Teams region to a specific country?
+  - id: users.DeleteTeamwork
+    intent: Clear a user's Teams region and locale settings
+    question: How do I reset a user's Teams region and locale back to default?
+  - id: users.teamwork.ListAssociatedTeams
+    intent: List teams a user is associated with
+    question: Which teams is a user associated with?
+  - id: users.teamwork.CreateAssociatedTeams
+    intent: Associate a team with a user
+    question: How do I associate a new team with a user?
+  - id: users.teamwork.GetAssociatedTeams
+    intent: Get one team a user is associated with
+    question: Which team does a specific associatedTeamInfo object point to?
+  - id: users.teamwork.UpdateAssociatedTeams
+    intent: Update a team a user is associated with
+    question: Can I change the associatedTeamInfo object a user points to?
+  - id: users.teamwork.DeleteAssociatedTeams
+    intent: Remove a team from a user's associations
+    question: How do I remove a team from a user's associated teams?
+  phrasing_ops: 23
   slug: azure-ad-users-userteamwork-api
 - baseURL: https://graph.microsoft.com/v1.0/
   baseurl_source: declared
@@ -5220,7 +6021,7 @@ common:
   url: finops/azure-ad-finops.yml
 - group: other
   href: https://artifacts.apis.io/azure-ad/capabilities/azure-ad-capability-edges.yml
-  title: ''
+  title: Microsoft Entra ID (formerly Azure AD) Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-ad-capability-edges.yml
 - group: other
@@ -5491,7 +6292,7 @@ common:
   type: DataProcessing
   url: privacy/azure-ad-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/azuread/ms-eeid-agent-toolkit
 created: '2024-01-01'
@@ -6437,7 +7238,7 @@ plans:
 - name: Microsoft Entra ID (formerly Azure AD) Price Estimates
   plan_count: 0
   slug: azure-ad-price-estimates
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 8
   name: Microsoft Entra ID (formerly Azure AD) Rate Limits
@@ -6462,14 +7263,14 @@ scopes:
   summary_line: 39 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: exemplar
-  composite: 85.3
+  composite: 85.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -6479,9 +7280,9 @@ score:
       weight: 0.1
     base: 75.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 85.3
+    uncapped: 85.42
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
@@ -6495,7 +7296,7 @@ score:
     developer_ergonomics: 83.1
     discoverability: 81.7
     operational_transparency: 90.5
-  previous_composite: 85.2
+  previous_composite: 85.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -6511,9 +7312,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -6555,6 +7356,7 @@ tags:
 - OpenID Connect
 - SSO
 - Identity Federation
+- Identity and Access Management
 use_cases:
 - description: Provide single sign-on for employees across thousands of SaaS applications.
   name: Enterprise SSO

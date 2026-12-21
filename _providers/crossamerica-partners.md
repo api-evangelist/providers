@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -86,7 +90,7 @@ common:
   type: PrivacyPolicy
   url: https://www.crossamericapartners.com/privacy-policy
 - group: other
-  title: ''
+  title: Accessibility statement (self-declared WCAG 2.0 A/AA design intent, not a conformance report)
   type: Accessibility
   url: https://www.crossamericapartners.com/accessibility-statement
 - group: auth
@@ -96,17 +100,17 @@ common:
   url: security/crossamerica-partners-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/crossamerica-partners/regulatory/crossamerica-partners-regulatory-posture.yml
-  title: ''
+  title: Horizontal regulatory signals harvested from the provider's public legal pages (all absent)
   type: RegulatoryPosture
   url: regulatory/crossamerica-partners-regulatory-posture.yml
 - group: commercial
   href: https://artifacts.apis.io/crossamerica-partners/plans/crossamerica-partners-plans-pricing.yml
-  title: ''
+  title: Published plans probe (plan_count 0 — no public API or pricing)
   type: Plans
   url: plans/crossamerica-partners-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/crossamerica-partners/rate-limits/crossamerica-partners-rate-limits.yml
-  title: ''
+  title: Published rate-limit probe (limit_count 0 — no public API)
   type: RateLimits
   url: rate-limits/crossamerica-partners-rate-limits.yml
 - group: commercial
@@ -178,25 +182,25 @@ plans:
 - name: CrossAmerica Partners Plans Pricing
   plan_count: 0
   slug: crossamerica-partners-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: CrossAmerica Partners Rate Limits
   slug: crossamerica-partners-rate-limits
 score:
   band: minimal
-  composite: 10.2
+  composite: 10.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.99
+      contribution: -0.48
       facet: regulatory
       mean: 13.2
-      score: 6.6
+      score: 10.0
       weight: 0.15
     base: 11.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.15
+    uncapped: 10.66
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -204,7 +208,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
@@ -226,9 +230,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 6.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

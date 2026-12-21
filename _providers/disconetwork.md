@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -64,16 +68,40 @@ apis:
   baseurl_source: contract
   description: The Discobeat API from Disconetwork — 3 operation(s) for discobeat.
   name: Disconetwork Discobeat API
+  phrasing_intents:
+  - id: getReportingSummary
+    intent: Summarize Discobeat channel metrics
+    question: How many plays and listens did my channel get across all publishers this week?
+  - id: getReportingPublishers
+    intent: Break down Discobeat metrics by publisher
+    question: Which of my publishers had the most plays?
+  - id: getReportingV2Report
+    intent: Build a flat Discobeat report
+    question: How do I get flat rows of Discobeat plays and listens for certain publishers?
+  phrasing_ops: 3
   slug: disconetwork-discobeat-api
 - baseURL: https://partners.disconetwork.com
   baseurl_source: declared
   description: The Events API from Disconetwork — 2 operation(s) for events.
   name: Disconetwork Events API
+  phrasing_intents:
+  - id: createAnEventUsedToRecordUserActions
+    intent: Record a single user action event
+    question: How do I send a single user action event to Disco?
+  - id: createABatchOfEventsUsedToRecordUserActions
+    intent: Record a batch of user action events
+    question: Can I send up to 20 user actions in one request?
+  phrasing_ops: 2
   slug: disconetwork-events-api
 - baseURL: https://partners.disconetwork.com
   baseurl_source: declared
   description: The Recommendations API from Disconetwork — 1 operation(s) for recommendations.
   name: Disconetwork Recommendations API
+  phrasing_intents:
+  - id: getDiscoAdvertiserRecommendations
+    intent: Get offers for a post-purchase experience
+    question: What offers should I show a customer after they buy something?
+  phrasing_ops: 1
   slug: disconetwork-recommendations-api
 artifact_total: 20
 asyncapis:
@@ -99,7 +127,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/disconetwork/capabilities/disconetwork-capability-edges.yml
-  title: ''
+  title: Disconetwork Business Capability Map
   type: CapabilityMap
   url: capabilities/disconetwork-capability-edges.yml
 - group: other
@@ -307,7 +335,7 @@ plans:
 - name: Disconetwork Plans Pricing
   plan_count: 0
   slug: disconetwork-plans-pricing
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: Disconetwork Rate Limits
@@ -331,10 +359,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -344,7 +372,7 @@ score:
       weight: 0.1
     base: 55.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.37
+    uncapped: 55.39
   coverage:
     artifact_dirs: 41
     catalog_earned: 52.5
@@ -352,7 +380,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
@@ -366,7 +394,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.7
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -382,9 +410,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

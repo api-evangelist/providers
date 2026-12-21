@@ -10,12 +10,12 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
     cli: na
     consent_identity: false
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-12-12'
+  score: 38.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -50,7 +54,7 @@ agentic_access:
   operation_count: 142
   slug: grid904-agentic-access
   summary_line: 142 operations
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.grid904.com
   baseurl_source: declared
@@ -152,8 +156,212 @@ apis:
   description: The weather API from Grid904, for weather.
   name: Grid904 Weather API
   slug: grid904-weather-api
-artifact_total: 23
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The company-reference API from Grid904, for company-reference.
+  name: Grid904 Company Reference API
+  slug: grid904-company-reference-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The compute API from Grid904, for compute.
+  name: Grid904 Compute API
+  slug: grid904-compute-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The consumer-complaints API from Grid904, for consumer-complaints.
+  name: Grid904 Consumer Complaints API
+  slug: grid904-consumer-complaints-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The crypto API from Grid904, for crypto.
+  name: Grid904 Crypto API
+  slug: grid904-crypto-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The cyber API from Grid904, for cyber.
+  name: Grid904 Cyber API
+  slug: grid904-cyber-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The derivatives API from Grid904, for derivatives.
+  name: Grid904 Derivatives API
+  slug: grid904-derivatives-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The disasters API from Grid904, for disasters.
+  name: Grid904 Disasters API
+  slug: grid904-disasters-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The employment API from Grid904, for employment.
+  name: Grid904 Employment API
+  slug: grid904-employment-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The energy API from Grid904, for energy.
+  name: Grid904 Energy API
+  slug: grid904-energy-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The equities API from Grid904, for equities.
+  name: Grid904 Equities API
+  slug: grid904-equities-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The equity-markets API from Grid904, for equity-markets.
+  name: Grid904 Equity Markets API
+  slug: grid904-equity-markets-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The funds API from Grid904, for funds.
+  name: Grid904 Funds API
+  slug: grid904-funds-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The government API from Grid904, for government.
+  name: Grid904 Government API
+  slug: grid904-government-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The Government & Infrastructure API from Grid904, for government & infrastructure.
+  name: Grid904 Government & Infrastructure API
+  slug: grid904-government-infrastructure-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The government-research API from Grid904, for government-research.
+  name: Grid904 Government Research API
+  slug: grid904-government-research-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The healthcare API from Grid904, for healthcare.
+  name: Grid904 Healthcare API
+  slug: grid904-healthcare-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The law API from Grid904, for law.
+  name: Grid904 Law API
+  slug: grid904-law-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The macro-finance API from Grid904, for macro-finance.
+  name: Grid904 Macro Finance API
+  slug: grid904-macro-finance-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The markets API from Grid904, for markets.
+  name: Grid904 Markets API
+  slug: grid904-markets-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The predictions API from Grid904, for predictions.
+  name: Grid904 Predictions API
+  slug: grid904-predictions-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The regulation API from Grid904, for regulation.
+  name: Grid904 Regulation API
+  slug: grid904-regulation-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The risk API from Grid904, for risk.
+  name: Grid904 Risk API
+  slug: grid904-risk-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The sanctions API from Grid904, for sanctions.
+  name: Grid904 Sanctions API
+  slug: grid904-sanctions-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The sectors API from Grid904, for sectors.
+  name: Grid904 Sectors API
+  slug: grid904-sectors-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The sports API from Grid904, for sports.
+  name: Grid904 Sports API
+  slug: grid904-sports-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The web-analytics API from Grid904, for web-analytics.
+  name: Grid904 Web Analytics API
+  slug: grid904-web-analytics-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The web API from Grid904, for web.
+  name: Grid904 Web API
+  slug: grid904-web-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The ai API from Grid904, for ai.
+  name: Grid904 AI API
+  slug: grid904-ai-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The Banking & credit API from Grid904, for banking & credit.
+  name: Grid904 Banking & credit API
+  slug: grid904-banking-credit-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The feeds API from Grid904, for feeds.
+  name: Grid904 Feeds API
+  slug: grid904-feeds-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The Macroeconomics API from Grid904, for macroeconomics.
+  name: Grid904 Macroeconomics API
+  slug: grid904-macroeconomics-api
+- baseURL: https://api.grid904.com
+  baseurl_source: declared
+  description: The Market analytics API from Grid904, for market analytics.
+  name: Grid904 Market analytics API
+  slug: grid904-market-analytics-api
+artifact_total: 55
 common:
+- group: other
+  href: https://artifacts.apis.io/grid904/capabilities/grid904-capability-edges.yml
+  title: Grid904 Business Capability Map
+  type: CapabilityMap
+  url: capabilities/grid904-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/grid904/packages/grid904-packages.yml
+  title: ''
+  type: Packages
+  url: packages/grid904-packages.yml
+- group: other
+  href: https://artifacts.apis.io/grid904/a2a/grid904-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/grid904-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/grid904/well-known/grid904-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/grid904-well-known.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://api.grid904.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://api.grid904.com/support
+- group: auth
+  title: ''
+  type: Security
+  url: https://api.grid904.com/security
+- group: build
+  title: ''
+  type: SDKs
+  url: https://api.grid904.com/sdk/manifest.json
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://api.grid904.com/privacy
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://api.grid904.com/sdk/releases/0.1.0/SHA256SUMS
 - group: agent
   href: https://artifacts.apis.io/grid904/agentic-access/grid904-agentic-access.yml
   title: ''
@@ -216,20 +424,20 @@ common:
   type: APIReference
   url: https://api.grid904.com/openapi.json
 created: '2026-12-05'
-description: Grid904 provides a data infrastructure platform delivering financial, regulatory, compute, and government datasets through APIs. It offers structured intelligence, research bundles, and on-demand pricing, enabling developers and agents to access and pay for precise data. The service includes MCP, x402 standards, and supports autonomous economy applications with robust data quality and compliance.
+description: Grid904 provides a data infrastructure layer for the autonomous economy. It offers source‑linked, provenance‑tracked datasets and bundles across SEC filings, federal contracts, energy, grid, banking, AI compute and more. Customers can access precise data via API calls priced per use in USDC, with support for MCP and x402 standards, enabling agents to build compliant, data‑driven workflows.
 image: https://api.grid904.com/og.png
 layout: provider
 modified: '2026-12-05'
 name: Grid904
 nav: Providers
 network: true
-overview: 'Grid904 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including AI Models API, Banking API, Blockchain Infrastructure API, and 17 more. Tagged areas include Company, Data, Infrastructure, and Finance.
+overview: 'Grid904 publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including AI Models API, Banking API, Blockchain Infrastructure API, and 49 more. Tagged areas include Company, Data, Infrastructure, Finance, and Financial Data.
 
 
   The Grid904 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Grid904''s developer surface includes documentation, API reference, and 11 more developer resources.'
+  Grid904''s developer surface includes support, changelog, documentation, API reference, and 19 more developer resources.'
 random_paper: 19
 rules:
 - authorship: generated
@@ -239,45 +447,41 @@ rules:
   name: Grid904 API Rules
   rule_count: 48
   severity_counts:
-    error: 43
+    error: 41
     hint: 0
     info: 1
-    warn: 4
+    warn: 6
   slug: grid904-rules
 score:
-  band: thin
-  composite: 26.7
+  band: developing
+  composite: 44.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 18.7
       weight: 0.15
-    base: 28.19
+    base: 43.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.66
+    uncapped: 44.31
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 37.8
+    artifact_dirs: 19
+    catalog_earned: 45.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.3
+    catalog_gap: 54.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 17.6
   facets:
-    access_clarity: 0.0
+    access_clarity: 34.8
     contract_governance: 22.0
     contract_quality: 56.0
-    developer_ergonomics: 25.6
-    discoverability: 64.3
-    operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
+    developer_ergonomics: 37.2
+    discoverability: 96.4
+    operational_transparency: 23.8
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -285,16 +489,17 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 20
+      total: 52
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -311,5 +516,7 @@ tags:
 - Data
 - Infrastructure
 - Finance
+- Financial Data
+- Datasets
 website: https://api.grid904.com/
 ---

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -234,7 +238,7 @@ finops:
 - has_sources: true
   method: derived
   name: Autify Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: autify-finops
   template: false
@@ -276,7 +280,7 @@ plans:
 - name: Autify Price Estimates
   plan_count: 0
   slug: autify-price-estimates
-random_paper: 14
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -292,14 +296,14 @@ rules:
   slug: autify-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 44.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -309,7 +313,7 @@ score:
       weight: 0.1
     base: 44.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.6
+    uncapped: 44.77
   coverage:
     artifact_dirs: 28
     catalog_earned: 74.8
@@ -325,7 +329,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 80.4
     operational_transparency: 42.9
-  previous_composite: 44.4
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

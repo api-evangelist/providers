@@ -29,23 +29,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-12-12'
+  score: 47.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 3
@@ -145,7 +149,7 @@ apis:
   description: Generate images that adopt the visual style of a reference image while following a text prompt for content direction.
   name: Stability AI Style API
   slug: stability-ai-style-api
-artifact_total: 142
+artifact_total: 143
 collections:
 - collection_type: postman
   name: Stability AI Stable Fast 3D 3D Generation API
@@ -274,6 +278,21 @@ collections:
   name: Stability AI Stable Fast 3D 3D Generation Style API
   slug: open-stability-ai-style-api
 common:
+- group: build
+  href: https://artifacts.apis.io/stability-ai/mcp/stability-ai-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/stability-ai-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/stability-ai/mcp/stability-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/stability-ai-mcp.yml
+- group: design
+  href: https://artifacts.apis.io/stability-ai/conventions/stability-ai-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/stability-ai-conventions.yml
 - group: design
   href: https://artifacts.apis.io/stability-ai/rules/stability-ai-rules.yml
   title: ''
@@ -385,7 +404,7 @@ common:
   url: plans/stability-ai-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/stability-ai/capabilities/stability-ai-capability-edges.yml
-  title: ''
+  title: Stability AI Business Capability Map
   type: CapabilityMap
   url: capabilities/stability-ai-capability-edges.yml
 - group: build
@@ -418,7 +437,11 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://platform.stability.ai/docs/getting-started
+  url: https://docs.stability.ai/
+- group: operate
+  title: ''
+  type: Support
+  url: https://kb.stability.ai/knowledge-base/kb-tickets/new
 - group: start
   title: ''
   type: Portal
@@ -468,6 +491,10 @@ common:
   title: ''
   type: SpectralRules
   url: rules/stability-ai-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://stability.ai/partners
 - group: commercial
   href: https://artifacts.apis.io/stability-ai/terms/stability-ai-terms-of-service.yml
   title: ''
@@ -493,6 +520,30 @@ common:
   title: ''
   type: DataLicense
   url: data-license/stability-ai-data-license.yml
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://trust.stability.ai/
+- group: other
+  title: ''
+  type: AITransparency
+  url: https://stability.ai/news-updates/stability-ais-annual-integrity-transparency-report
+- group: other
+  title: ''
+  type: TransparencyReport
+  url: https://stability.ai/news-updates/stability-ais-annual-integrity-transparency-report
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://stability.ai/safety
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://stability.ai/privacy-policy
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://stability.ai/privacy-policy
 created: '2026-03-20'
 description: Stability AI is an AI company that develops open-source generative AI models for image, audio, video, and language, including the Stable Diffusion family of image generation models. The Stability AI developer platform provides REST APIs for text-to-image generation, image editing, image upscaling, image structure control, video generation, and 3D asset creation. All APIs are accessible at api.stability.ai using bearer token authentication.
 examples:
@@ -695,6 +746,10 @@ jsonld:
   property_count: 8
   slug: stability-ai-context
 layout: provider
+mcp_servers:
+- description: Official hosted MCP server for the Stability AI API Platform documentation (serverInfo name "Stability AI API Platform"). It searches and reads the docs; it does not call the image/video/3D generation
+  name: Stability AI API Platform docs MCP server
+  slug: stability-ai-api-platform-docs-mcp-server
 modified: '2026-05-19'
 name: Stability AI
 nav: Providers
@@ -705,12 +760,12 @@ overview: 'Stability AI publishes 6 API contracts, indexed on the [APIs.io](http
   The Stability AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Stability AI''s developer surface includes changelog, API reference, getting-started guide, authentication, documentation, developer portal, pricing, and 40 more developer resources.'
+  Stability AI''s developer surface includes changelog, API reference, getting-started guide, authentication, documentation, support, developer portal, and 51 more developer resources.'
 plans:
 - name: Stability AI Plans Pricing
   plan_count: 13
   slug: stability-ai-plans-pricing
-random_paper: 24
+random_paper: 28
 rate_limits:
 - limit_count: 3
   name: Stability AI Rate Limits
@@ -741,14 +796,14 @@ rules:
   slug: stability-ai-rules
 score:
   band: strong
-  composite: 61.5
+  composite: 64.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: 3.83
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 43.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -756,25 +811,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.62
+    base: 61.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.5
+    uncapped: 64.67
   coverage:
-    artifact_dirs: 44
-    catalog_earned: 78.0
+    artifact_dirs: 45
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.1
+  delta: 3.2
   facets:
     access_clarity: 78.7
-    contract_governance: 31.8
+    contract_governance: 22.0
     contract_quality: 68.4
-    developer_ergonomics: 61.0
-    discoverability: 75.0
+    developer_ergonomics: 65.7
+    discoverability: 76.7
     operational_transparency: 40.5
-  previous_composite: 47.4
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -782,18 +837,18 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 19
-    mcp: derived
+      total: 18
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 43.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

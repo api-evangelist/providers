@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - description: Submit checkout and sale events to Signifyd's Commerce Protection Platform for real-time fraud and chargeback risk evaluation. The Checkout flow supports pre-authorization screening, while the Sale fl
@@ -90,55 +94,55 @@ common:
   type: Portal
   url: https://www.signifyd.com
 - group: start
-  title: ''
+  title: Signifyd Developer Hub
   type: Portal
   url: https://developer.signifyd.com/
 - group: docs
-  title: ''
+  title: Signifyd Documentation
   type: Documentation
   url: https://developer.signifyd.com/main/docs
 - group: docs
-  title: ''
+  title: Signifyd API Reference
   type: Documentation
   url: https://developer.signifyd.com/main/reference
 - group: docs
-  title: ''
+  title: Signifyd v3.0 API Reference
   type: Documentation
   url: https://developer.signifyd.com/main/v3.0/reference
 - group: docs
-  title: ''
+  title: Signifyd v2.0 API Reference
   type: Documentation
   url: https://developer.signifyd.com/main/v2.0/reference
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://developer.signifyd.com/main/docs/getting-started
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://developer.signifyd.com/main/docs/authenticating
 - group: docs
-  title: ''
+  title: Configuring Webhooks
   type: Documentation
   url: https://developer.signifyd.com/main/docs/configuring-webhooks
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.signifyd.com/pricing/
 - group: company
-  title: ''
+  title: About Signifyd
   type: AboutUs
   url: https://www.signifyd.com/about-us/
 - group: company
-  title: ''
+  title: Signifyd Blog
   type: Blog
   url: https://www.signifyd.com/blog/
 - group: other
-  title: ''
+  title: Customers
   type: CaseStudies
   url: https://www.signifyd.com/customers/
 - group: build
-  title: ''
+  title: Resources
   type: Library
   url: https://www.signifyd.com/resources/
 - group: commercial
@@ -150,7 +154,7 @@ common:
   type: TermsOfService
   url: https://www.signifyd.com/legal/terms-of-use/
 - group: operate
-  title: ''
+  title: Signifyd Support
   type: Support
   url: https://support.signifyd.com/
 - group: company
@@ -166,15 +170,27 @@ common:
   type: YouTube
   url: https://www.youtube.com/c/Signifyd
 - group: build
-  title: ''
+  title: Signifyd on GitHub
   type: GitHubOrganization
   url: https://github.com/signifyd
 - group: build
-  title: ''
+  title: PHP Library
   type: SDKs
   url: https://github.com/signifyd/php
+- group: build
+  title: Magento 2 Extension
+  type: Integrations
+  url: https://github.com/signifyd/magento2
+- group: build
+  title: Magento 1 Extension
+  type: Integrations
+  url: https://github.com/signifyd/magento1
+- group: build
+  title: Salesforce Commerce Cloud Cartridge
+  type: Integrations
+  url: https://github.com/signifyd/Salesforce-Commerce-Cloud
 - group: docs
-  title: ''
+  title: Signifyd API Blueprint
   type: Documentation
   url: https://github.com/signifyd/docs
 created: '2026-05-25'
@@ -205,22 +221,22 @@ network: true
 overview: 'Signifyd is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Fraud Prevention, Chargebacks, E-Commerce, Payments, and Risk Management.
 
 
-  Signifyd''s developer surface includes developer portal, documentation, getting-started guide, authentication, pricing, engineering blog, support, and 19 more developer resources.'
+  Signifyd''s developer surface includes developer portal, documentation, getting-started guide, authentication, pricing, engineering blog, support, and 22 more developer resources.'
 random_paper: 21
 score:
   band: emerging
-  composite: 25.4
+  composite: 25.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.6
       facet: regulatory
       mean: 19.5
-      score: 21.7
+      score: 23.5
       weight: 0.15
     base: 25.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.41
+    uncapped: 25.68
   coverage:
     artifact_dirs: 6
     catalog_earned: 35.0
@@ -228,7 +244,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 25.5
     contract_governance: 0.0
@@ -236,16 +252,16 @@ score:
     developer_ergonomics: 55.8
     discoverability: 69.6
     operational_transparency: 14.3
-  previous_composite: 25.7
+  previous_composite: 25.4
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

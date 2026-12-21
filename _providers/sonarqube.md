@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -32,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: listed
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-12-12'
+  score: 41.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -407,7 +412,7 @@ common:
   url: finops/sonarqube-finops.yml
 - group: other
   href: https://artifacts.apis.io/sonarqube/capabilities/sonarqube-capability-edges.yml
-  title: ''
+  title: SonarQube Business Capability Map
   type: CapabilityMap
   url: capabilities/sonarqube-capability-edges.yml
 - group: build
@@ -460,8 +465,12 @@ common:
   title: SonarQube Vocabulary
   type: Vocabulary
   url: vocabulary/sonarqube-vocabulary.yml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.sonarsource.com/integrations/
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/SonarSource/sonarqube-mcp-server
 - group: operate
@@ -525,11 +534,11 @@ common:
   type: Partners
   url: https://www.sonarsource.com/company/partners/
 - group: docs
-  title: ''
+  title: SonarQube MCP Server documentation
   type: Documentation
   url: https://docs.sonarsource.com/sonarqube-mcp-server/
 - group: docs
-  title: ''
+  title: SonarQube CLI documentation
   type: Documentation
   url: https://docs.sonarsource.com/sonarqube-cli/
 - group: commercial
@@ -635,12 +644,12 @@ overview: 'SonarQube publishes 1 API contract, indexed on the [APIs.io](https://
   The SonarQube catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  SonarQube''s developer surface includes CLI, changelog, authentication, developer portal, documentation, engineering blog, support, and 88 more developer resources.'
+  SonarQube''s developer surface includes CLI, changelog, authentication, developer portal, documentation, engineering blog, support, and 89 more developer resources.'
 plans:
 - name: SonarQube Plans Pricing
   plan_count: 3
   slug: sonarqube-plans-pricing
-random_paper: 24
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: SonarQube Rate Limits
@@ -670,14 +679,14 @@ rules:
   slug: sonarqube-rules
 score:
   band: exemplar
-  composite: 73.3
+  composite: 73.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -687,7 +696,7 @@ score:
       weight: 0.1
     base: 71.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.27
+    uncapped: 73.49
   coverage:
     artifact_dirs: 50
     catalog_earned: 62.5
@@ -703,7 +712,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 78.3
     operational_transparency: 66.7
-  previous_composite: 73.1
+  previous_composite: 73.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -719,9 +728,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

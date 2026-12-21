@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,7 +86,7 @@ coverage:
   reason: no-developer-program
   state: none
 created: '2026-07-17'
-description: Aemon is an autonomous AI research-and-development engineer founded in 2025 by Ray Xu and Richard Zhou and backed by Y Combinator (Winter 2026 batch). Given an engineering problem and a measurable objective, Aemon reads state-of-the-art research, then generates, tests, and evolves thousands of candidate approaches at machine speed to discover optimal solutions that can exceed what human experts find. The team demonstrated the approach by setting a new world record on the NP-hard circle-packing optimization problem for under $10 of compute, beating a prior Google DeepMind result. Aemon is an early-stage, demo-first enterprise product headquartered in San Francisco; as of this profile it publishes no public developer API, SDKs, or documentation surface.
+description: Aemon is an autonomous AI research-and-development engineer founded in 2025 by Ray Xu and Richard Zhou and backed by Y Combinator (Winter 2026 batch). It tackles engineering problems by reading state-of-the-art research, then generating, testing, and evolving thousands of candidate approaches at machine speed to discover optimal solutions that can exceed human expertise. The team set a new world record on the NP-hard circle-packing optimization problem for under $10 of compute, surpassing a prior Google DeepMind result. Based in San Francisco, Aemon offers an early-stage, demo-first enterprise product. While it currently publishes no public developer API, SDKs, or documentation surface, its innovative platform promises to accelerate AI-driven R&D across industries.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aemon.png
 layout: provider
 modified: '2026-07-17'
@@ -90,29 +94,29 @@ name: Aemon
 nav: Providers
 network: true
 overview: Aemon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Research, and Optimization.
-random_paper: 24
+random_paper: 8
 score:
   band: minimal
-  composite: 2.6
+  composite: 3.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.8
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 3.1
       weight: 0.15
     base: 4.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.56
+    uncapped: 3.02
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -129,15 +133,15 @@ score:
     - north-america
   previous_composite: 2.6
   provenance:
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

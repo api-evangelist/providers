@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -97,55 +101,55 @@ common:
   type: Portal
   url: https://docs.fire.ly
 - group: docs
-  title: ''
+  title: Firely Server Documentation
   type: Documentation
   url: https://docs.fire.ly/projects/Firely-Server/
 - group: docs
-  title: ''
+  title: Firely .NET SDK Documentation
   type: Documentation
   url: https://docs.fire.ly/projects/Firely-NET-SDK/
 - group: docs
-  title: ''
+  title: Simplifier Documentation
   type: Documentation
   url: https://docs.fire.ly/projects/Simplifier/
 - group: docs
-  title: ''
+  title: Forge Documentation
   type: Documentation
   url: https://docs.fire.ly/projects/Forge/
 - group: docs
-  title: ''
+  title: Firely Terminal Documentation
   type: Documentation
   url: https://docs.fire.ly/projects/Firely-Terminal/
 - group: other
-  title: ''
+  title: Firely Server (Vonk)
   type: Product
   url: https://fire.ly/firely-server/
 - group: other
-  title: ''
+  title: Firely .NET SDK
   type: Product
   url: https://fire.ly/products/firely-net-sdk/
 - group: other
-  title: ''
+  title: Simplifier.net
   type: Product
   url: https://fire.ly/products/simplifier-net/
 - group: other
-  title: ''
+  title: Forge
   type: Product
   url: https://fire.ly/forge/
 - group: other
-  title: ''
+  title: Firely Terminal
   type: Product
   url: https://fire.ly/products/firely-terminal/
 - group: other
-  title: ''
+  title: Firely Auth
   type: Product
   url: https://fire.ly/products/firely-auth/
 - group: other
-  title: ''
+  title: FHIR Facade
   type: Product
   url: https://fire.ly/products/fhir-facade/
 - group: other
-  title: ''
+  title: Firely Server Ingest
   type: Product
   url: https://fire.ly/products/firely-server-ingest/
 - group: build
@@ -153,119 +157,123 @@ common:
   type: GitHubOrganization
   url: https://github.com/FirelyTeam
 - group: build
-  title: ''
+  title: Firely .NET SDK (C#)
   type: SDKs
   url: https://github.com/FirelyTeam/firely-net-sdk
 - group: build
-  title: ''
+  title: Firely CQL SDK
   type: SDKs
   url: https://github.com/FirelyTeam/firely-cql-sdk
 - group: build
-  title: ''
+  title: Spark FHIR Server (open source)
   type: Tools
   url: https://github.com/FirelyTeam/spark
 - group: build
-  title: ''
+  title: Firely Validator API
   type: Tools
   url: https://github.com/FirelyTeam/firely-validator-api
 - group: build
-  title: ''
+  title: Firely FHIR Packages library
   type: Tools
   url: https://github.com/FirelyTeam/Firely.Fhir.Packages
 - group: build
-  title: ''
+  title: Fhir.Metrics (UCUM)
   type: Tools
   url: https://github.com/FirelyTeam/Fhir.Metrics
 - group: build
-  title: ''
+  title: Firely Terminal GitHub Action
   type: Tools
   url: https://github.com/FirelyTeam/firely-terminal-pipeline
 - group: other
-  title: ''
+  title: Firely Helm Charts
   type: HelmChart
   url: https://github.com/FirelyTeam/Helm.Charts
 - group: other
-  title: ''
+  title: Vonk Helm Charts
   type: HelmChart
   url: https://github.com/FirelyTeam/Vonk.Helm.Charts
 - group: build
-  title: ''
+  title: Firely Server PubSub sample
   type: CodeExamples
   url: https://github.com/FirelyTeam/firely-pubsub-sample
 - group: build
-  title: ''
+  title: FHIR Starters example projects
   type: CodeExamples
   url: https://github.com/FirelyTeam/fhirstarters
 - group: build
-  title: ''
+  title: Vonk Facade Starter
   type: CodeExamples
   url: https://github.com/FirelyTeam/Vonk.Facade.Starter
 - group: build
-  title: ''
+  title: Vonk Facade Relational base
   type: CodeExamples
   url: https://github.com/FirelyTeam/Vonk.Facade.Relational
 - group: build
-  title: ''
+  title: Firely FHIR Validation Demo
   type: CodeExamples
   url: https://github.com/FirelyTeam/Firely.Fhir.ValidationDemo
 - group: build
-  title: ''
+  title: ACME FSH IG Example
   type: CodeExamples
   url: https://github.com/FirelyTeam/ACME-FSH-IG-Example
 - group: build
-  title: ''
+  title: ACME FSH Example
   type: CodeExamples
   url: https://github.com/FirelyTeam/ACME-FSH-Example
 - group: build
-  title: ''
+  title: Vonk $document operation plugin
   type: Plugin
   url: https://github.com/FirelyTeam/Vonk.Plugin.DocumentOperation
 - group: build
-  title: ''
+  title: Vonk plugin template
   type: Plugin
   url: https://github.com/FirelyTeam/Vonk.Plugin.ExampleOperation
 - group: build
-  title: ''
+  title: R on FHIR
   type: SDKs
   url: https://github.com/FirelyTeam/RonFHIR
 - group: build
-  title: ''
+  title: Wind.Tunnel FHIR server performance testing
   type: Tools
   url: https://github.com/FirelyTeam/Wind.Tunnel
 - group: build
-  title: ''
+  title: Firely Browser Extension
   type: Tools
   url: https://github.com/FirelyTeam/firely-browser-extension
 - group: build
-  title: ''
+  title: FHIR code generation tools
   type: Tools
   url: https://github.com/FirelyTeam/fhir-codegen
 - group: build
-  title: ''
+  title: HL7 FHIR Validation (Legacy)
   type: Tools
   url: https://github.com/FirelyTeam/Hl7.Fhir.Validation.Legacy
 - group: other
-  title: ''
+  title: FHIR Specification Template Repository
   type: Template
   url: https://github.com/FirelyTeam/fhir-specification-template-repository
 - group: docs
-  title: ''
+  title: Firely Documentation Source
   type: Documentation
   url: https://github.com/FirelyTeam/firely-docs
+- group: agent
+  title: Firely Agent Skills
+  type: Skills
+  url: https://github.com/FirelyTeam/skills
 - group: start
-  title: ''
+  title: Simplifier.net FHIR Registry
   type: Registry
   url: https://simplifier.net
 - group: other
-  title: ''
+  title: HL7 FHIR Specification (co-developed)
   type: Standards
   url: https://hl7.org/fhir/
 - group: commercial
-  title: ''
+  title: Firely Server pricing (contact sales)
   type: Pricing
   url: https://fire.ly/firely-server/
 - group: start
-  title: ''
+  title: Simplifier.net Sign Up
   type: Signup
   url: https://simplifier.net/login
 - group: learn
@@ -301,7 +309,7 @@ common:
   type: Customers
   url: https://fire.ly/customers/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/firelyteam/skills
 created: '2026-05-25'
@@ -345,8 +353,8 @@ overview: 'Firely publishes 1 API contract, indexed on the [APIs.io](https://api
   The Firely catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Firely''s developer surface includes developer portal, documentation, tooling, code examples, pricing, signup flow, training material, and 49 more developer resources.'
-random_paper: 15
+  Firely''s developer surface includes developer portal, documentation, tooling, code examples, pricing, signup flow, training material, and 50 more developer resources.'
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -362,18 +370,18 @@ rules:
   slug: firely-server-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 30.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.82
+      contribution: -1.41
       facet: regulatory
       mean: 12.1
-      score: 0.0
+      score: 2.7
       weight: 0.15
     base: 31.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.76
+    uncapped: 30.17
   coverage:
     artifact_dirs: 12
     catalog_earned: 36.5
@@ -381,7 +389,7 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.4
   facets:
     access_clarity: 10.6
     contract_governance: 13.6
@@ -397,7 +405,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 28.7
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     contracts:
@@ -410,9 +418,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-12-12'
+  score: 54.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 3
@@ -496,7 +500,7 @@ common:
   url: https://api.lambdatest.com/automation/api/v1
 - group: other
   href: https://artifacts.apis.io/lambdatest/capabilities/lambdatest-capability-edges.yml
-  title: ''
+  title: LambdaTest Business Capability Map
   type: CapabilityMap
   url: capabilities/lambdatest-capability-edges.yml
 - group: agent
@@ -520,7 +524,7 @@ common:
   type: Authentication
   url: authentication/lambdatest-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/LambdaTest/agent-skills
 - group: company
@@ -605,43 +609,43 @@ common:
   type: DataLicense
   url: data-license/lambdatest-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/lambdatest/kane-testing-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/lambdatest/browser-cloud-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/lambdatest/kane-cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/lambdatest/rook
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/lambdatest/rook-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/lambdatest/kane-cli-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/lambdatest/kane-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/lambdatest/testmuai-cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/lambdatest/documentation
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/lambdatest/mcp-server-guide
 created: '2026-06-12'
@@ -829,7 +833,7 @@ plans:
 - name: TestMu AI Plans Pricing
   plan_count: 12
   slug: lambdatest-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: TestMu AI Rate Limits
@@ -860,14 +864,14 @@ rules:
   slug: lambdatest-rules
 score:
   band: strong
-  composite: 60.0
+  composite: 60.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -877,7 +881,7 @@ score:
       weight: 0.1
     base: 58.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.01
+    uncapped: 60.1
   coverage:
     artifact_dirs: 42
     catalog_earned: 72.0
@@ -885,7 +889,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
@@ -893,7 +897,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 76.7
     operational_transparency: 28.6
-  previous_composite: 60.7
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -909,9 +913,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

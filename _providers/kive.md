@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-12-12'
+  score: 33.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The Kive MCP server is Kive''s programmable interface: an OAuth 2.1 protected Model Context Protocol endpoint that lets an authorized agent browse Kive workspaces, saved products, trained models, studi'
@@ -232,11 +236,11 @@ common:
   type: DataLicense
   url: data-license/kive-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.kive.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://kive.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -270,7 +274,7 @@ plans:
 - name: Kive Price Estimates
   plan_count: 0
   slug: kive-price-estimates
-random_paper: 11
+random_paper: 31
 rate_limits:
 - limit_count: 3
   name: Kive Rate Limits
@@ -286,14 +290,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.58
+      contribution: 3.57
       facet: regulatory
       mean: 17.9
-      score: 41.8
+      score: 41.7
       weight: 0.15
     base: 44.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.54
+    uncapped: 48.53
   coverage:
     artifact_dirs: 25
     catalog_earned: 64.0
@@ -301,7 +305,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
@@ -309,7 +313,7 @@ score:
     developer_ergonomics: 55.1
     discoverability: 75.0
     operational_transparency: 52.4
-  previous_composite: 47.5
+  previous_composite: 48.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -318,9 +322,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

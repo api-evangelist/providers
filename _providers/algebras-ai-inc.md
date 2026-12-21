@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 2
@@ -58,47 +62,164 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Algebras AI Inc. — 1 operation(s) for authentication.
   name: Algebras AI Inc. Authentication API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my API key and account details
+    question: Which organization account is my current API key signed in to?
+  phrasing_ops: 1
   slug: algebras-ai-inc-authentication-api
 - baseURL: https://platform.algebras.ai/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: The Common API from Algebras AI Inc. — 1 operation(s) for common.
   name: Algebras AI Inc. Common API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the API's health status
+    question: Is the Algebras API up and responding?
+  phrasing_ops: 1
   slug: algebras-ai-inc-common-api
 - baseURL: https://platform.algebras.ai/api/v1
   baseurl_source: declared
   description: The Glossaries API from Algebras AI Inc. — 7 operation(s) for glossaries.
   name: Algebras AI Inc. Glossaries API
+  phrasing_intents:
+  - id: getTranslationGlossaries
+    intent: List glossaries
+    question: Which glossaries exist in my organization?
+  - id: postTranslationGlossaries
+    intent: Create a glossary
+    question: How do I create a new glossary for my translation project?
+  - id: getTranslationGlossariesById
+    intent: Get a glossary and its terms
+    question: What terms and definitions are in a specific glossary?
+  - id: putTranslationGlossariesById
+    intent: Rename or relabel a glossary
+    question: Can I rename an existing glossary?
+  - id: deleteTranslationGlossariesById
+    intent: Delete a glossary
+    question: How do I delete a glossary and all its terms?
+  - id: getTranslationGlossariesByIdTerms
+    intent: List a glossary's terms
+    question: Which terms are in a glossary?
+  - id: postTranslationGlossariesByIdTerms
+    intent: Add a term with definitions
+    question: How do I add a single term with definitions in several languages?
+  - id: postTranslationGlossariesByIdTermsBulk
+    intent: Bulk add glossary terms
+    question: Can I import many terms into a glossary at once?
+  phrasing_ops: 13
   slug: algebras-ai-inc-glossaries-api
 - baseURL: https://platform.algebras.ai/api/v1
   baseurl_source: declared
   description: The Languages API from Algebras AI Inc. — 2 operation(s) for languages.
   name: Algebras AI Inc. Languages API
+  phrasing_intents:
+  - id: getTranslationLanguages
+    intent: List languages supported for translation
+    question: Which languages can I translate text into?
+  - id: postTranslationLanguagesDetect
+    intent: Detect the language of text
+    question: How do I find out which language a piece of text is in?
+  phrasing_ops: 2
   slug: algebras-ai-inc-languages-api
 - baseURL: https://platform.algebras.ai/api/v1
   baseurl_source: declared
   description: The Localization API from Algebras AI Inc. — 3 operation(s) for localization.
   name: Algebras AI Inc. Localization API
+  phrasing_intents:
+  - id: postTranslationLocalizationTable
+    intent: Localize a CSV into another language
+    question: How do I translate a CSV into another language?
+  - id: getTranslationLocalizationTable
+    intent: List localization jobs
+    question: What localization jobs has my organization run?
+  - id: getTranslationLocalizationTableById
+    intent: Get a localization job
+    question: What is the status of a localization job?
+  - id: getTranslationLocalizationTableByIdDownload
+    intent: Get a download URL for a localization
+    question: How do I download the localized CSV?
+  phrasing_ops: 4
   slug: algebras-ai-inc-localization-api
 - baseURL: https://platform.algebras.ai/api/v1
   baseurl_source: declared
   description: The Realtime API from Algebras AI Inc. — 11 operation(s) for realtime.
   name: Algebras AI Inc. Realtime API
+  phrasing_intents:
+  - id: getTranslationLive
+    intent: List realtime translation stream sessions
+    question: Which realtime translation sessions exist in my organization?
+  - id: postTranslationLive
+    intent: Create a realtime translation stream session
+    question: How do I start a live translation stream for a speaker room?
+  - id: getTranslationLiveByStreamId
+    intent: Get a realtime translation stream session
+    question: What are the details of one live translation stream?
+  - id: postTranslationLiveByStreamIdStop
+    intent: Stop a realtime speaker room
+    question: How do I close a live translation speaker room and its listeners?
+  - id: getTranslationLiveByStreamIdStats
+    intent: Stream speaker and listener status for a translation room
+    question: Can I see how many listeners are in a live translation room?
+  - id: postTranslationLiveByStreamIdStart
+    intent: Start a realtime speaker room
+    question: How do I publish audio into a live translation speaker room?
+  - id: getTranslationLiveByStreamIdRtmpIngress
+    intent: Get RTMP ingress credentials for a translation room
+    question: What RTMP stream key do I need to send audio into a live translation room?
+  - id: postTranslationLiveByStreamIdRtmpIngress
+    intent: Create RTMP ingress for a translation room
+    question: How do I get a new RTMP stream key for a live translation speaker room?
+  phrasing_ops: 14
   slug: algebras-ai-inc-realtime-api
 - baseURL: https://platform.algebras.ai/api/v1
   baseurl_source: declared
   description: The Storage API from Algebras AI Inc. — 1 operation(s) for storage.
   name: Algebras AI Inc. Storage API
+  phrasing_intents:
+  - id: postStorageUploadUrl
+    intent: Get a signed URL to upload a video
+    question: How do I upload a video file to storage with a signed URL?
+  phrasing_ops: 1
   slug: algebras-ai-inc-storage-api
 - baseURL: https://platform.algebras.ai/api/v1
   baseurl_source: declared
   description: The Translation API from Algebras AI Inc. — 6 operation(s) for translation.
   name: Algebras AI Inc. Translation API
+  phrasing_intents:
+  - id: postTranslationTranslateBatch
+    intent: Translate many texts in one batch
+    question: How do I translate a list of texts into another language in one request?
+  - id: postTranslationTranslate
+    intent: Translate text or a CSV file
+    question: How do I translate a single text string into another language?
+  - id: postTranslationFluencyBatch
+    intent: Evaluate fluency of many translation pairs
+    question: Can I check the fluency of up to 20 translated sentences in one call?
+  - id: postTranslationFluency
+    intent: Evaluate one translation's fluency
+    question: Is this one translated sentence fluent in the target language?
+  - id: postTranslationAgenticTranslate
+    intent: Start an async agentic translation
+    question: How do I start a translation that runs in the background and notifies me when done?
+  - id: getTranslationAgenticTranslateById
+    intent: Get an agentic translation task's status
+    question: Has my background agentic translation finished yet?
+  phrasing_ops: 6
   slug: algebras-ai-inc-translation-api
 - baseURL: https://platform.algebras.ai/api/v1
   baseurl_source: declared
   description: The Video API from Algebras AI Inc. — 2 operation(s) for video.
   name: Algebras AI Inc. Video API
+  phrasing_intents:
+  - id: postVideoTranslate
+    intent: Translate an uploaded video into another language
+    question: How do I translate an uploaded video into Spanish?
+  - id: postVideoStatusUpdate
+    intent: Mark an uploaded video as uploaded or failed
+    question: How do I mark a video as uploaded after it was uploaded to storage?
+  phrasing_ops: 2
   slug: algebras-ai-inc-video-api
 artifact_total: 26
 collections:
@@ -268,11 +389,11 @@ common:
   type: DataProcessing
   url: privacy/algebras-ai-inc-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/algebras-ai/algebras-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/algebras-ai/algebras-agent
 created: '2026-07-17'
@@ -309,7 +430,7 @@ plans:
 - name: Algebras AI Price Estimates
   plan_count: 0
   slug: algebras-ai-inc-price-estimates
-random_paper: 11
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -325,14 +446,14 @@ rules:
   slug: algebras-ai-inc-rules
 score:
   band: developing
-  composite: 49.0
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -0.16
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 14.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -340,9 +461,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.98
+    base: 50.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.05
+    uncapped: 49.18
   coverage:
     artifact_dirs: 31
     catalog_earned: 56.5
@@ -350,15 +471,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 52.9
+    contract_quality: 53.2
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 19.0
-  previous_composite: 48.9
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -374,9 +495,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

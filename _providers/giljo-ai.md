@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 4
@@ -126,7 +130,7 @@ artifact_total: 60
 common:
 - group: other
   href: https://artifacts.apis.io/giljo-ai/capabilities/giljo-ai-capability-edges.yml
-  title: ''
+  title: giljo-ai Business Capability Map
   type: CapabilityMap
   url: capabilities/giljo-ai-capability-edges.yml
 - group: agent
@@ -420,7 +424,7 @@ plans:
 - name: giljo-ai Plans Pricing
   plan_count: 3
   slug: giljo-ai-plans-pricing
-random_paper: 24
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -436,14 +440,14 @@ rules:
   slug: giljo-ai-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.06
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 28.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -453,7 +457,7 @@ score:
       weight: 0.1
     base: 50.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.5
+    uncapped: 51.58
   coverage:
     artifact_dirs: 36
     catalog_earned: 77.8
@@ -461,7 +465,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 70.2
     contract_governance: 35.6
@@ -469,7 +473,7 @@ score:
     developer_ergonomics: 25.0
     discoverability: 68.3
     operational_transparency: 23.8
-  previous_composite: 51.6
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -485,9 +489,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -501,7 +505,7 @@ security:
 - kind: domain-security
   name: giljo-ai Domain Security
   slug: giljo-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: giljo-ai Vulnerability Disclosure
   slug: giljo-ai-vulnerability-disclosure

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-12-12'
+  score: 30.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 6
@@ -395,7 +399,7 @@ arazzos:
 - description: Delete a data source connector, confirm it is gone, then delete the index that owned it.
   name: Amazon Kendra Teardown Data Source and Index
   slug: amazon-kendra-teardown-data-source-and-index-workflow
-artifact_total: 115
+artifact_total: 123
 collections:
 - collection_type: postman
   name: Amazon Kendra API
@@ -555,7 +559,7 @@ common:
   url: https://developer.amazon.com/frustration-free-setup
 - group: other
   href: https://artifacts.apis.io/amazon-kendra/capabilities/amazon-kendra-capability-edges.yml
-  title: ''
+  title: Amazon Kendra Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-kendra-capability-edges.yml
 - group: operate
@@ -608,62 +612,62 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-kendra/overview
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-create-faq-and-query-workflow.yml
-  title: ''
+  title: Amazon Kendra Create FAQ and Query
   type: Arazzo
   url: arazzo/amazon-kendra-create-faq-and-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-create-search-experience-workflow.yml
-  title: ''
+  title: Amazon Kendra Create Search Experience
   type: Arazzo
   url: arazzo/amazon-kendra-create-search-experience-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-create-thesaurus-and-query-workflow.yml
-  title: ''
+  title: Amazon Kendra Create Thesaurus and Query
   type: Arazzo
   url: arazzo/amazon-kendra-create-thesaurus-and-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-ingest-documents-and-query-workflow.yml
-  title: ''
+  title: Amazon Kendra Ingest Documents and Query
   type: Arazzo
   url: arazzo/amazon-kendra-ingest-documents-and-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-provision-index-and-sync-workflow.yml
-  title: ''
+  title: Amazon Kendra Provision Index and Start First Sync
   type: Arazzo
   url: arazzo/amazon-kendra-provision-index-and-sync-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-query-suggestions-then-search-workflow.yml
-  title: ''
+  title: Amazon Kendra Query Suggestions then Search
   type: Arazzo
   url: arazzo/amazon-kendra-query-suggestions-then-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-refresh-documents-workflow.yml
-  title: ''
+  title: Amazon Kendra Refresh Documents
   type: Arazzo
   url: arazzo/amazon-kendra-refresh-documents-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-reschedule-and-resync-data-source-workflow.yml
-  title: ''
+  title: Amazon Kendra Reschedule and Resync Data Source
   type: Arazzo
   url: arazzo/amazon-kendra-reschedule-and-resync-data-source-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-resolve-index-and-query-workflow.yml
-  title: ''
+  title: Amazon Kendra Resolve Index by Name and Query
   type: Arazzo
   url: arazzo/amazon-kendra-resolve-index-and-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-retrieve-passages-for-rag-workflow.yml
-  title: ''
+  title: Amazon Kendra Retrieve Passages for RAG
   type: Arazzo
   url: arazzo/amazon-kendra-retrieve-passages-for-rag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-sync-data-source-and-query-workflow.yml
-  title: ''
+  title: Amazon Kendra Sync Data Source and Query
   type: Arazzo
   url: arazzo/amazon-kendra-sync-data-source-and-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-kendra/arazzo/amazon-kendra-teardown-data-source-and-index-workflow.yml
-  title: ''
+  title: Amazon Kendra Teardown Data Source and Index
   type: Arazzo
   url: arazzo/amazon-kendra-teardown-data-source-and-index-workflow.yml
 - group: company
@@ -736,6 +740,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-kendra-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-kendra/terms/amazon-kendra-terms-of-service.yml
   title: ''
@@ -802,6 +810,23 @@ finops:
   slug: amazon-kendra-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Use Kendra GenAI indices as knowledge bases in Amazon Bedrock for building generative AI applications.
+  name: Amazon Bedrock
+- description: Integrate Kendra indices with Amazon Q Business for AI-powered enterprise assistant experiences.
+  name: Amazon Q Business
+- description: Power Lex chatbots with Kendra search for FAQ-based conversational experiences.
+  name: Amazon Lex
+- description: Native data source connector for indexing documents stored in Amazon S3 buckets.
+  name: Amazon S3
+- description: Native connector to index and search SharePoint Online and SharePoint Server content.
+  name: Microsoft SharePoint
+- description: Index Salesforce objects and knowledge articles for enterprise search.
+  name: Salesforce
+- description: Connect to ServiceNow to index knowledge base articles and service catalog items.
+  name: ServiceNow
+- description: Use Comprehend for entity extraction and metadata enrichment during custom document enrichment.
+  name: Amazon Comprehend
 json_schemas:
 - name: BatchDeleteFeaturedResultsSetRequest
   property_count: 2
@@ -962,12 +987,12 @@ overview: 'Amazon Kendra is listed with 15 APIs on the [APIs.io](https://apis.io
   The Amazon Kendra catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Kendra''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, engineering blog, support, and 64 more developer resources.'
+  Amazon Kendra''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, engineering blog, support, and 65 more developer resources.'
 plans:
 - name: Amazon Kendra Plans Pricing
   plan_count: 10
   slug: amazon-kendra-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Amazon Kendra Rate Limits
@@ -1010,14 +1035,14 @@ rules:
   slug: amazon-kendra-spectral-rules
 score:
   band: exemplar
-  composite: 81.7
+  composite: 81.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1027,7 +1052,7 @@ score:
       weight: 0.1
     base: 78.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 81.71
+    uncapped: 81.92
   coverage:
     artifact_dirs: 49
     catalog_earned: 93.0
@@ -1035,7 +1060,7 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -1048,7 +1073,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 79.1
+  previous_composite: 81.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1064,9 +1089,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

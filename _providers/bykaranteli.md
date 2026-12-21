@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.5
-  scored_at: '2026-12-12'
+  score: 64.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -152,7 +156,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/bykaranteli/capabilities/bykaranteli-capability-edges.yml
-  title: ''
+  title: ByKaranteli Business Capability Map
   type: CapabilityMap
   url: capabilities/bykaranteli-capability-edges.yml
 - group: commercial
@@ -267,11 +271,11 @@ common:
   type: DataLicense
   url: data-license/bykaranteli-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://bykaranteli.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.bykaranteli.com/.well-known/agent-skills/index.json
 - group: agent
@@ -450,7 +454,7 @@ plans:
 - name: ByKaranteli Price Estimates
   plan_count: 0
   slug: bykaranteli-price-estimates
-random_paper: 26
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: ByKaranteli Rate Limits
@@ -470,18 +474,18 @@ rules:
   slug: bykaranteli-rules
 score:
   band: strong
-  composite: 66.0
+  composite: 66.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.05
+      contribution: 2.57
       facet: regulatory
       mean: 20.6
-      score: 34.3
+      score: 37.7
       weight: 0.15
     base: 63.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.98
+    uncapped: 66.49
   coverage:
     artifact_dirs: 43
     catalog_earned: 61.5
@@ -489,7 +493,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 76.6
     contract_governance: 33.3
@@ -519,9 +523,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -536,7 +540,7 @@ security:
 - kind: domain-security
   name: ByKaranteli Domain Security
   slug: bykaranteli-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: ByKaranteli Vulnerability Disclosure
   slug: bykaranteli-vulnerability-disclosure

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-12-12'
+  score: 35.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 7
@@ -648,7 +652,7 @@ arazzos:
 - description: Run a SPARQL INSERT DATA update, then run a SELECT query to confirm the triples landed.
   name: Amazon Neptune SPARQL Update and Verify
   slug: amazon-neptune-sparql-update-and-verify-workflow
-artifact_total: 756
+artifact_total: 765
 collections:
 - collection_type: postman
   name: Amazon Neptune Neptune Analytics API
@@ -912,7 +916,7 @@ common:
   url: plans/amazon-neptune-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-neptune/capabilities/amazon-neptune-capability-edges.yml
-  title: ''
+  title: Amazon Neptune Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-neptune-capability-edges.yml
 - group: agent
@@ -946,127 +950,127 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-neptune/overview
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-analytics-cancel-import-task-workflow.yml
-  title: ''
+  title: Amazon Neptune Analytics Cancel Import Task
   type: Arazzo
   url: arazzo/amazon-neptune-analytics-cancel-import-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-analytics-create-graph-workflow.yml
-  title: ''
+  title: Amazon Neptune Analytics Create Graph and Wait
   type: Arazzo
   url: arazzo/amazon-neptune-analytics-create-graph-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-analytics-import-task-workflow.yml
-  title: ''
+  title: Amazon Neptune Analytics Create Graph from Import Task
   type: Arazzo
   url: arazzo/amazon-neptune-analytics-import-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-analytics-private-endpoint-workflow.yml
-  title: ''
+  title: Amazon Neptune Analytics Create Private Graph Endpoint
   type: Arazzo
   url: arazzo/amazon-neptune-analytics-private-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-analytics-reset-graph-workflow.yml
-  title: ''
+  title: Amazon Neptune Analytics Reset Graph
   type: Arazzo
   url: arazzo/amazon-neptune-analytics-reset-graph-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-analytics-snapshot-and-restore-workflow.yml
-  title: ''
+  title: Amazon Neptune Analytics Snapshot and Restore
   type: Arazzo
   url: arazzo/amazon-neptune-analytics-snapshot-and-restore-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-bulk-loader-poll-workflow.yml
-  title: ''
+  title: Amazon Neptune Bulk Loader Start and Poll
   type: Arazzo
   url: arazzo/amazon-neptune-bulk-loader-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-gremlin-add-and-count-vertices-workflow.yml
-  title: ''
+  title: Amazon Neptune Gremlin Add and Count Vertices
   type: Arazzo
   url: arazzo/amazon-neptune-gremlin-add-and-count-vertices-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-gremlin-cancel-query-workflow.yml
-  title: ''
+  title: Amazon Neptune Cancel a Running Gremlin Query
   type: Arazzo
   url: arazzo/amazon-neptune-gremlin-cancel-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-gremlin-explain-profile-workflow.yml
-  title: ''
+  title: Amazon Neptune Gremlin Explain then Profile
   type: Arazzo
   url: arazzo/amazon-neptune-gremlin-explain-profile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-gremlin-query-with-status-workflow.yml
-  title: ''
+  title: Amazon Neptune Gremlin Query with Status Check
   type: Arazzo
   url: arazzo/amazon-neptune-gremlin-query-with-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-loader-cancel-running-job-workflow.yml
-  title: ''
+  title: Amazon Neptune Cancel a Running Bulk Load
   type: Arazzo
   url: arazzo/amazon-neptune-loader-cancel-running-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-loader-job-lifecycle-workflow.yml
-  title: ''
+  title: Amazon Neptune Bulk Load Job Lifecycle
   type: Arazzo
   url: arazzo/amazon-neptune-loader-job-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-ml-create-inference-endpoint-workflow.yml
-  title: ''
+  title: Amazon Neptune ML Create and Verify Inference Endpoint
   type: Arazzo
   url: arazzo/amazon-neptune-ml-create-inference-endpoint-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-ml-dataprocessing-to-training-workflow.yml
-  title: ''
+  title: Amazon Neptune ML Data Processing to Model Training
   type: Arazzo
   url: arazzo/amazon-neptune-ml-dataprocessing-to-training-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-ml-model-transform-workflow.yml
-  title: ''
+  title: Amazon Neptune ML Model Transform Job
   type: Arazzo
   url: arazzo/amazon-neptune-ml-model-transform-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-ml-stop-dataprocessing-job-workflow.yml
-  title: ''
+  title: Amazon Neptune ML Stop Data Processing Job
   type: Arazzo
   url: arazzo/amazon-neptune-ml-stop-dataprocessing-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-opencypher-create-and-read-node-workflow.yml
-  title: ''
+  title: Amazon Neptune openCypher Create and Read Node
   type: Arazzo
   url: arazzo/amazon-neptune-opencypher-create-and-read-node-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-opencypher-explain-query-workflow.yml
-  title: ''
+  title: Amazon Neptune openCypher Explain then Execute
   type: Arazzo
   url: arazzo/amazon-neptune-opencypher-explain-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-opencypher-query-with-status-workflow.yml
-  title: ''
+  title: Amazon Neptune openCypher Query with Status Check
   type: Arazzo
   url: arazzo/amazon-neptune-opencypher-query-with-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-propertygraph-statistics-refresh-workflow.yml
-  title: ''
+  title: Amazon Neptune Property Graph Statistics Refresh
   type: Arazzo
   url: arazzo/amazon-neptune-propertygraph-statistics-refresh-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-propertygraph-stream-replay-workflow.yml
-  title: ''
+  title: Amazon Neptune Property Graph Stream Replay
   type: Arazzo
   url: arazzo/amazon-neptune-propertygraph-stream-replay-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-sparql-query-with-status-workflow.yml
-  title: ''
+  title: Amazon Neptune SPARQL Query with Status Check
   type: Arazzo
   url: arazzo/amazon-neptune-sparql-query-with-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-sparql-statistics-refresh-workflow.yml
-  title: ''
+  title: Amazon Neptune SPARQL Statistics Refresh
   type: Arazzo
   url: arazzo/amazon-neptune-sparql-statistics-refresh-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-neptune/arazzo/amazon-neptune-sparql-update-and-verify-workflow.yml
-  title: ''
+  title: Amazon Neptune SPARQL Update and Verify
   type: Arazzo
   url: arazzo/amazon-neptune-sparql-update-and-verify-workflow.yml
 - group: start
@@ -1137,6 +1141,10 @@ common:
   title: ''
   type: FAQ
   url: https://aws.amazon.com/neptune/faqs/
+- group: other
+  title: ''
+  type: Features
+  url: https://aws.amazon.com/neptune/features/
 - group: auth
   title: ''
   type: Security
@@ -1260,6 +1268,10 @@ common:
   title: Streams Context
   type: JSONLD
   url: json-ld/amazon-neptune-streams-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-neptune/terms/amazon-neptune-terms-of-service.yml
   title: ''
@@ -1852,6 +1864,25 @@ finops:
   slug: amazon-neptune-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Integration with Bedrock Knowledge Bases for fully managed GraphRAG and AI-enhanced knowledge graph applications.
+  name: Amazon Bedrock
+- description: Neptune ML uses SageMaker for training graph neural network models on Neptune graph data.
+  name: Amazon SageMaker
+- description: Bulk data loading from S3 using the Neptune Loader API with CSV and RDF serialization format support.
+  name: Amazon S3
+- description: Fine-grained resource-level access control and role-based permissions via AWS Identity and Access Management.
+  name: AWS IAM
+- description: Metrics, logs, and audit logging for monitoring Neptune cluster performance and compliance.
+  name: Amazon CloudWatch
+- description: Encryption at rest using AWS Key Management Service for customer-managed key support.
+  name: AWS KMS
+- description: Network isolation using Amazon Virtual Private Cloud with security group and firewall controls.
+  name: Amazon VPC
+- description: Gremlin graph traversal language and TinkerPop ecosystem integration for property graph querying.
+  name: Apache TinkerPop
+- description: Integration with Strands AI Agents SDK and popular agentic memory tools for AI agent applications.
+  name: Strands AI Agents SDK
 json_schemas:
 - name: AddTagsToResourceMessage
   property_count: 2
@@ -3215,12 +3246,12 @@ overview: 'Amazon Neptune is listed with 31 APIs on the [APIs.io](https://apis.i
   The Amazon Neptune catalog on APIs.io includes 10 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Neptune''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, release notes, and 97 more developer resources.'
+  Amazon Neptune''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, release notes, and 99 more developer resources.'
 plans:
 - name: Amazon Neptune Plans Pricing
   plan_count: 3
   slug: amazon-neptune-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 4
   name: Amazon Neptune Rate Limits
@@ -3263,14 +3294,14 @@ rules:
   slug: amazon-neptune-spectral-rules
 score:
   band: exemplar
-  composite: 77.2
+  composite: 77.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -3280,7 +3311,7 @@ score:
       weight: 0.1
     base: 74.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.21
+    uncapped: 77.42
   coverage:
     artifact_dirs: 46
     catalog_earned: 82.0
@@ -3288,7 +3319,7 @@ score:
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -3301,7 +3332,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.1
+  previous_composite: 77.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3316,9 +3347,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

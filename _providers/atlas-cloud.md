@@ -30,74 +30,137 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - baseURL: https://api.atlascloud.ai
   baseurl_source: declared
   description: The Balance API from Atlas Cloud — 1 operation(s) for balance.
   name: Atlas Cloud Balance API
+  phrasing_intents:
+  - id: get_public_v1_balance
+    intent: Get my current balance and credit grant
+    question: How much credit do I have left on my Atlas Cloud account?
+  phrasing_ops: 1
   slug: atlas-cloud-balance-api
 - baseURL: https://api.atlascloud.ai
   baseurl_source: declared
   description: The Completions API from Atlas Cloud — 1 operation(s) for completions.
   name: Atlas Cloud Completions API
+  phrasing_intents:
+  - id: post_v1_completions
+    intent: Generate text with the OpenAI completions protocol
+    question: How do I generate text using the OpenAI completions API?
+  phrasing_ops: 1
   slug: atlas-cloud-completions-api
 - baseURL: https://api.atlascloud.ai
   baseurl_source: declared
   description: The Images API from Atlas Cloud — 1 operation(s) for images.
   name: Atlas Cloud Images API
+  phrasing_intents:
+  - id: post_v1_images_generations
+    intent: Generate an image from a text prompt
+    question: How do I generate an image from a text prompt?
+  phrasing_ops: 1
   slug: atlas-cloud-images-api
 - baseURL: https://api.atlascloud.ai
   baseurl_source: declared
   description: The Messages API from Atlas Cloud — 1 operation(s) for messages.
   name: Atlas Cloud Messages API
+  phrasing_intents:
+  - id: post_v1_messages_count_tokens
+    intent: Count tokens in messages
+    question: How many tokens would a list of messages take up?
+  phrasing_ops: 1
   slug: atlas-cloud-messages-api
 - baseURL: https://api.atlascloud.ai
   baseurl_source: declared
   description: The Model API from Atlas Cloud — 3 operation(s) for model.
   name: Atlas Cloud Model API
+  phrasing_intents:
+  - id: get_api_v1_model_prediction
+    intent: Get a model prediction
+    question: How do I get a prediction from a model?
+  - id: get_api_v1_model_prediction_id
+    intent: Poll for an audio generation job
+    question: How do I check the result of an audio generation job?
+  - id: post_api_v1_model_modelid
+    intent: Generate audio with a model
+    question: How do I generate audio with a model?
+  phrasing_ops: 3
   slug: atlas-cloud-model-api
 - baseURL: https://api.atlascloud.ai
   baseurl_source: declared
   description: The Model Costs API from Atlas Cloud — 1 operation(s) for model costs.
   name: Atlas Cloud Model Costs API
+  phrasing_intents:
+  - id: get_public_v1_model_costs
+    intent: Get daily model cost buckets
+    question: How much did my models cost each day over a date range?
+  phrasing_ops: 1
   slug: atlas-cloud-model-costs-api
 - baseURL: https://api.atlascloud.ai
   baseurl_source: declared
   description: The Model Usage API from Atlas Cloud — 1 operation(s) for model usage.
   name: Atlas Cloud Model Usage API
+  phrasing_intents:
+  - id: get_public_v1_model_usage
+    intent: Get daily model usage buckets
+    question: How much model usage did I have each day?
+  phrasing_ops: 1
   slug: atlas-cloud-model-usage-api
 - baseURL: https://api.atlascloud.ai
   baseurl_source: declared
   description: The V1Beta API from Atlas Cloud — 1 operation(s) for v1beta.
   name: Atlas Cloud V1Beta API
+  phrasing_intents:
+  - id: post_v1beta_models_model_generateContent
+    intent: Generate content with a Gemini model
+    question: Can I send a prompt to a Gemini model through Atlas Cloud and get generated content back?
+  phrasing_ops: 1
   slug: atlas-cloud-v1beta-api
 - baseURL: https://api.atlascloud.ai
   baseurl_source: declared
   conformant_ops: 1
   description: The Webhooks API from Atlas Cloud — 1 operation(s) for webhooks.
   name: Atlas Cloud Webhooks API
+  phrasing_intents:
+  - id: get_api_v1_webhooks_jwks_json
+    intent: Get the JWKS for webhook signatures
+    question: Where do I get the public keys to verify Ed25519 webhook signatures?
+  phrasing_ops: 1
   slug: atlas-cloud-webhooks-api
 - baseURL: https://api.atlascloud.ai
   baseurl_source: declared
   description: The Chat Completions API from Atlas Cloud — 2 operation(s) for chat completions.
   name: Atlas Cloud Chat Completions API
+  phrasing_intents:
+  - id: post_chat_completions
+    intent: Generate a chat completion
+    question: How do I get a model to reply to a chat conversation?
+  - id: post_v1_chat_completions
+    intent: Generate a chat completion (v1 path)
+    question: Is there an older v1 path for chat completions?
+  phrasing_ops: 2
   slug: atlas-cloud-chat-completions-api
 artifact_total: 38
 asyncapis:
@@ -306,31 +369,31 @@ common:
   type: DataLicense
   url: data-license/atlas-cloud-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlascloudai/awesome-seedance-2.5-prompts-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlascloudai/atlas-cloud-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlascloudai/dsh-media-gen
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlascloudai/atlas-cloud-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlascloudai/awesome-gpt-image-2-prompts
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlascloudai/awesome-happy-horse-prompts
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlascloudai/atlas-explainer
 coverage:
@@ -428,7 +491,7 @@ plans:
 - name: Atlas Cloud Plans Pricing
   plan_count: 2
   slug: atlas-cloud-plans-pricing
-random_paper: 21
+random_paper: 33
 rate_limits:
 - limit_count: 2
   name: Atlas Cloud Rate Limits
@@ -448,14 +511,14 @@ rules:
   slug: atlas-cloud-rules
 score:
   band: developing
-  composite: 54.0
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.08
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -465,7 +528,7 @@ score:
       weight: 0.1
     base: 54.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.98
+    uncapped: 54.15
   coverage:
     artifact_dirs: 40
     catalog_earned: 81.8
@@ -481,7 +544,7 @@ score:
     developer_ergonomics: 80.8
     discoverability: 78.3
     operational_transparency: 45.2
-  previous_composite: 53.9
+  previous_composite: 54.0
   provenance:
     conformance: derived
     contracts:
@@ -496,9 +559,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

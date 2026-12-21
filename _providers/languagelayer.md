@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -184,7 +188,7 @@ plans:
 - name: languagelayer Plans Pricing
   plan_count: 4
   slug: languagelayer-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: languagelayer Rate Limits
@@ -203,14 +207,14 @@ rules:
   slug: languagelayer-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.5
+  composite: 32.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.69
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 10.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -220,7 +224,7 @@ score:
       weight: 0.1
     base: 33.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.51
+    uncapped: 32.58
   coverage:
     artifact_dirs: 17
     catalog_earned: 48.3
@@ -236,7 +240,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 32.4
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     contracts:
@@ -249,9 +253,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

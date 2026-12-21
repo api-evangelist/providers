@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -243,7 +247,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/nuvei/capabilities/nuvei-capability-edges.yml
-  title: ''
+  title: Nuvei Business Capability Map
   type: CapabilityMap
   url: capabilities/nuvei-capability-edges.yml
 - group: commercial
@@ -276,95 +280,95 @@ common:
   type: DomainSecurity
   url: security/nuvei-domain-security.yml
 - group: build
-  title: ''
+  title: Nuvei PHP Server SDK
   type: SDKs
   url: https://github.com/Nuvei/nuvei-server-php
 - group: build
-  title: ''
+  title: Nuvei Java Server SDK
   type: SDKs
   url: https://github.com/Nuvei/nuvei-server-java
 - group: build
-  title: ''
+  title: Nuvei Java Server SDK 2.0
   type: SDKs
   url: https://github.com/Nuvei/nuvei-server-java-2.0
 - group: build
-  title: ''
+  title: Nuvei Node.js Server SDK
   type: SDKs
   url: https://github.com/Nuvei/nuvei-server-nodejs
 - group: build
-  title: ''
+  title: Nuvei Android Mobile SDK
   type: SDKs
   url: https://github.com/Nuvei/nuvei-mobile-sdk-android
 - group: build
-  title: ''
+  title: Nuvei iOS Mobile SDK
   type: SDKs
   url: https://github.com/Nuvei/nuvei-mobile-sdk-ios
 - group: build
-  title: ''
+  title: Nuvei React Native Mobile SDK
   type: SDKs
   url: https://github.com/Nuvei/nuvei-react-native-mobile-sdk
 - group: build
-  title: ''
+  title: Nuvei Android Cashier Helper
   type: SDKs
   url: https://github.com/Nuvei/nuvei-mobile-cashier-helper-android
 - group: build
-  title: ''
+  title: Nuvei iOS Cashier Helper
   type: SDKs
   url: https://github.com/Nuvei/nuvei-mobile-cashier-helper-ios
 - group: build
-  title: ''
+  title: Nuvei Cashier Helper React Wrapper for Android
   type: SDKs
   url: https://github.com/Nuvei/nuvei-cashier-helper-react-for-android
 - group: build
-  title: ''
+  title: Nuvei iOS CocoaPods Distribution
   type: SDKs
   url: https://github.com/Nuvei/nuvei-mobile-pods
 - group: build
-  title: ''
+  title: Nuvei Android Maven Distribution
   type: SDKs
   url: https://github.com/Nuvei/nuvei-maven-android
 - group: build
-  title: ''
+  title: Nuvei Magento 2 Plugin
   type: Plugin
   url: https://github.com/Nuvei/nuvei-plugin-magento-2
 - group: build
-  title: ''
+  title: Nuvei WooCommerce Plugin
   type: Plugin
   url: https://github.com/Nuvei/nuvei-plugin-woocommerce
 - group: build
-  title: ''
+  title: Nuvei PrestaShop Plugin
   type: Plugin
   url: https://github.com/Nuvei/nuvei-plugin-prestashop
 - group: build
-  title: ''
+  title: Nuvei OpenCart 3 Plugin
   type: Plugin
   url: https://github.com/Nuvei/nuvei-plugin-opencart-3
 - group: build
-  title: ''
+  title: Nuvei OpenCart 4 Plugin
   type: Plugin
   url: https://github.com/Nuvei/nuvei-plugin-opencart-4
 - group: build
-  title: ''
+  title: Nuvei Shopware 5 Plugin
   type: Plugin
   url: https://github.com/Nuvei/nuvei-plugin-shopware-5
 - group: build
-  title: ''
+  title: Nuvei Shopware 6 Plugin
   type: Plugin
   url: https://github.com/Nuvei/nuvei-plugin-shopware-6
 - group: build
-  title: ''
+  title: Nuvei Salesforce Commerce Cloud Cartridge
   type: Plugin
   url: https://github.com/Nuvei/nuvei-plugin-salesforce-commerce-cloud
 - group: build
-  title: ''
+  title: Nuvei SAP Commerce Plugin
   type: Plugin
   url: https://github.com/Nuvei/nuvei-plugin-sap-commerce
 - group: build
-  title: ''
+  title: Nuvei commercetools Backend Plugin
   type: Plugin
   url: https://github.com/Nuvei/nuvei-plugin-commerce-tools-backend
 - group: build
-  title: ''
+  title: Nuvei commercetools Frontend Plugin
   type: Plugin
   url: https://github.com/Nuvei/nuvei-plugin-commerce-tools-frontend
 created: '2026-05-24'
@@ -420,7 +424,7 @@ plans:
 - name: Nuvei Plans Pricing
   plan_count: 1
   slug: nuvei-plans-pricing
-random_paper: 19
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Nuvei Rate Limits
@@ -462,15 +466,15 @@ rules:
     warn: 3
   slug: nuvei-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 26.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.25
+      contribution: -1.98
       facet: regulatory
       mean: 19.5
-      score: 4.5
+      score: 6.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -480,7 +484,7 @@ score:
       weight: 0.1
     base: 29.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.09
+    uncapped: 26.36
   coverage:
     artifact_dirs: 22
     catalog_earned: 55.5
@@ -488,7 +492,7 @@ score:
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 4.3
     contract_governance: 13.6
@@ -503,7 +507,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.2
+  previous_composite: 26.1
   provenance:
     agentic_access: derived
     contracts:
@@ -516,9 +520,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 4.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -528,7 +532,7 @@ security:
 - kind: domain-security
   name: Nuvei Domain Security
   slug: nuvei-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: nuvei
 tags:
 - Payments

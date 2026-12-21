@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 6
@@ -276,7 +280,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/metamap/capabilities/metamap-capability-edges.yml
-  title: ''
+  title: MetaMap Business Capability Map
   type: CapabilityMap
   url: capabilities/metamap-capability-edges.yml
 - group: company
@@ -307,59 +311,59 @@ common:
   type: Portal
   url: https://metamap.com
 - group: company
-  title: ''
+  title: About MetaMap
   type: AboutUs
   url: https://metamap.com/about-metamap
 - group: docs
-  title: ''
+  title: Why MetaMap
   type: Documentation
   url: https://metamap.com/why-metamap
 - group: docs
-  title: ''
+  title: Verification Tools Library
   type: Documentation
   url: https://metamap.com/verification-tools-library
 - group: docs
-  title: ''
+  title: Industries
   type: Documentation
   url: https://metamap.com/all-industries
 - group: docs
-  title: ''
+  title: KYC & AML Compliance
   type: Documentation
   url: https://metamap.com/kyc-solutions-aml-compliance/
 - group: docs
-  title: ''
+  title: Banking KYC
   type: Documentation
   url: https://metamap.com/banking-industry-kyc-solutions/
 - group: docs
-  title: ''
+  title: Fintech KYC
   type: Documentation
   url: https://metamap.com/fintech-kyc-solutions/
 - group: docs
-  title: ''
+  title: Lending & Payments KYC
   type: Documentation
   url: https://metamap.com/lending-payments-kyc-solutions/
 - group: docs
-  title: ''
+  title: Telco KYC
   type: Documentation
   url: https://metamap.com/telecommunication-kyc-solutions/
 - group: docs
-  title: ''
+  title: Transportation KYC
   type: Documentation
   url: https://metamap.com/transportation-kyc-solutions/
 - group: operate
-  title: ''
+  title: Contact Sales
   type: Contact
   url: https://metamap.com/contact-metamap
 - group: docs
-  title: ''
+  title: Careers
   type: Documentation
   url: https://metamap.com/careers
 - group: company
-  title: ''
+  title: Press & Media
   type: Press
   url: https://metamap.com/press-and-media/
 - group: docs
-  title: ''
+  title: Resources
   type: Documentation
   url: https://metamap.com/resources-home
 - group: commercial
@@ -371,15 +375,15 @@ common:
   type: StatusPage
   url: https://status.metamap.com
 - group: start
-  title: ''
+  title: MetaMap Dashboard
   type: Signup
   url: https://dashboard.getmati.com/
 - group: docs
-  title: ''
+  title: Developer Integration Settings
   type: Documentation
   url: https://dashboard.getmati.com/dev
 - group: docs
-  title: ''
+  title: MetaMap Developer Hub
   type: Documentation
   url: https://docs.metamap.com/
 - group: start
@@ -387,7 +391,7 @@ common:
   type: GettingStarted
   url: https://docs.metamap.com/docs/getting-started
 - group: docs
-  title: ''
+  title: Dashboard Guide
   type: Documentation
   url: https://docs.metamap.com/docs/dashboard
 - group: docs
@@ -395,15 +399,15 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/single-sign-on
 - group: docs
-  title: ''
+  title: Workflows (metamaps)
   type: Documentation
   url: https://docs.metamap.com/docs/metamaps
 - group: docs
-  title: ''
+  title: Tools (merits)
   type: Documentation
   url: https://docs.metamap.com/docs/merits
 - group: docs
-  title: ''
+  title: MetaMap Button & SDK
   type: Documentation
   url: https://docs.metamap.com/docs/metamap-button
 - group: docs
@@ -419,19 +423,19 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/sdk-customization
 - group: docs
-  title: ''
+  title: Document Verification
   type: Documentation
   url: https://docs.metamap.com/docs/document-verification
 - group: docs
-  title: ''
+  title: Biometric Verification
   type: Documentation
   url: https://docs.metamap.com/docs/biometrics
 - group: docs
-  title: ''
+  title: Government Check
   type: Documentation
   url: https://docs.metamap.com/docs/govcheck
 - group: docs
-  title: ''
+  title: GovChecks by Country
   type: Documentation
   url: https://docs.metamap.com/docs/list-of-government-checks-by-country
 - group: docs
@@ -439,7 +443,7 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/location-intelligence
 - group: docs
-  title: ''
+  title: Customer Access Management
   type: Documentation
   url: https://docs.metamap.com/docs/uam
 - group: docs
@@ -455,7 +459,7 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/phone-check
 - group: docs
-  title: ''
+  title: Watchlist Check
   type: Documentation
   url: https://docs.metamap.com/docs/anti-money-laundering
 - group: docs
@@ -471,11 +475,11 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/credit-check
 - group: docs
-  title: ''
+  title: Tax Check
   type: Documentation
   url: https://docs.metamap.com/docs/tax-data
 - group: docs
-  title: ''
+  title: Court Records
   type: Documentation
   url: https://docs.metamap.com/docs/background-check
 - group: docs
@@ -483,15 +487,15 @@ common:
   type: Documentation
   url: https://docs.metamap.com/docs/video-agreement-1
 - group: docs
-  title: ''
+  title: On-Demand Configuration
   type: Documentation
   url: https://docs.metamap.com/docs/on-demand-configuration-odc
 - group: design
-  title: ''
+  title: Webhooks Overview
   type: Webhooks
   url: https://docs.metamap.com/docs/webhooks
 - group: design
-  title: ''
+  title: Webhook Specifications
   type: Webhooks
   url: https://docs.metamap.com/docs/webhook-specifications
 - group: operate
@@ -499,103 +503,103 @@ common:
   type: FAQ
   url: https://docs.metamap.com/docs/webhook-faq
 - group: design
-  title: ''
+  title: Webhook & Step Errors
   type: ErrorCodes
   url: https://docs.metamap.com/docs/errors
 - group: build
-  title: ''
+  title: SDK Overview
   type: SDKs
   url: https://docs.metamap.com/docs/sdk
 - group: start
-  title: ''
+  title: Web Quick Start
   type: GettingStarted
   url: https://docs.metamap.com/docs/quick-start-6
 - group: build
-  title: ''
+  title: Android SDK Guide
   type: SDKs
   url: https://docs.metamap.com/docs/android
 - group: build
-  title: ''
+  title: iOS SDK Guide
   type: SDKs
   url: https://docs.metamap.com/docs/ios
 - group: build
-  title: ''
+  title: Flutter Plugin Quick Start
   type: SDKs
   url: https://docs.metamap.com/docs/quick-start-1
 - group: build
-  title: ''
+  title: React Native Plugin Quick Start
   type: SDKs
   url: https://docs.metamap.com/docs/quick-start-3
 - group: operate
-  title: ''
+  title: Android SDK Changelog
   type: ChangeLog
   url: https://docs.metamap.com/docs/android-changelog
 - group: operate
-  title: ''
+  title: iOS SDK Changelog
   type: ChangeLog
   url: https://docs.metamap.com/docs/ios-changelog
 - group: build
-  title: ''
+  title: GetMetaMap GitHub Organization
   type: GitHubOrganization
   url: https://github.com/GetMetaMap
 - group: build
-  title: ''
+  title: MetaMap Android SDK
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-android-sdk
 - group: build
-  title: ''
+  title: MetaMap iOS SDK
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-ios-sdk
 - group: build
-  title: ''
+  title: MetaMap Flutter Plugin
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-flutter-plugin
 - group: build
-  title: ''
+  title: MetaMap React Native Plugin
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-reactnative-plugin
 - group: build
-  title: ''
+  title: MetaMap Cordova / Ionic Plugin
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-cordova-plugin
 - group: build
-  title: ''
+  title: MetaMap Capacitor Plugin
   type: SDKs
   url: https://github.com/GetMetaMap/metamap-capacitor-plugin
 - group: build
-  title: ''
+  title: MetaMap Mobile Examples
   type: CodeExamples
   url: https://github.com/GetMetaMap/metamap-mobile-examples
 - group: build
-  title: ''
+  title: MetaMap Android Kotlin Demo
   type: CodeExamples
   url: https://github.com/GetMetaMap/metamap-android-demo-kotlin
 - group: build
-  title: ''
+  title: MetaMap Web Apps Demo
   type: CodeExamples
   url: https://github.com/GetMetaMap/metamap-demo-web-apps
 - group: build
-  title: ''
+  title: iOS App with Web SDK Integration
   type: CodeExamples
   url: https://github.com/GetMetaMap/iOS_app_with_web_sdk_integration
 - group: build
-  title: ''
+  title: Android App with Web SDK Integration
   type: CodeExamples
   url: https://github.com/GetMetaMap/android_app_with_web_sdk_integration
 - group: build
-  title: ''
+  title: Mati Python Client (legacy)
   type: SDKs
   url: https://github.com/GetMetaMap/mati-python
 - group: build
-  title: ''
+  title: Mati Ruby Client (legacy)
   type: SDKs
   url: https://github.com/GetMetaMap/mati_ruby
 - group: build
-  title: ''
+  title: Mati Node.js Helper (archived)
   type: SDKs
   url: https://github.com/GetMetaMap/mati-node
 - group: commercial
-  title: ''
+  title: Sales-Led Pricing
   type: Pricing
   url: https://metamap.com/contact-metamap
 - group: start
@@ -768,7 +772,7 @@ plans:
 - name: MetaMap Plans Pricing
   plan_count: 2
   slug: metamap-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: MetaMap Rate Limits
@@ -799,14 +803,14 @@ rules:
   slug: metamap-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 47.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.13
+      contribution: 0.33
       facet: regulatory
       mean: 13.3
-      score: 14.2
+      score: 15.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -816,7 +820,7 @@ score:
       weight: 0.1
     base: 48.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.74
+    uncapped: 47.93
   coverage:
     artifact_dirs: 25
     catalog_earned: 54.5
@@ -824,7 +828,7 @@ score:
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 13.6
@@ -838,7 +842,7 @@ score:
     regions:
     - africa
     - latin-america
-  previous_composite: 49.8
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     contracts:
@@ -851,9 +855,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 14.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

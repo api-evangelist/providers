@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -94,7 +98,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/ballerina/capabilities/ballerina-capability-edges.yml
-  title: ''
+  title: Ballerina Business Capability Map
   type: CapabilityMap
   url: capabilities/ballerina-capability-edges.yml
 - group: commercial
@@ -121,47 +125,47 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/showcase/ballerinalang
 - group: company
-  title: ''
+  title: The Ballerina programming language
   type: Website
   url: https://ballerina.io/
 - group: other
-  title: ''
+  title: Ballerina case studies - The Ballerina programming language
   type: CaseStudies
   url: https://ballerina.io/case-studies/
 - group: learn
-  title: ''
+  title: Learn - The Ballerina programming language
   type: Learning
   url: https://ballerina.io/learn/
 - group: other
-  title: ''
+  title: Events - The Ballerina programming language
   type: Events
   url: https://ballerina.io/community/events/
 - group: company
-  title: ''
+  title: Community - The Ballerina programming language
   type: Newsletter
   url: https://ballerina.io/community/#subscribe-to-our-newsletter
 - group: commercial
-  title: ''
+  title: Terms of service - The Ballerina programming language
   type: TermsOfService
   url: https://ballerina.io/terms-of-service/
 - group: commercial
-  title: ''
+  title: Privacy policy - The Ballerina programming language
   type: PrivacyPolicy
   url: https://ballerina.io/privacy-policy/
 - group: auth
-  title: ''
+  title: Security policy - The Ballerina programming language
   type: Security
   url: https://ballerina.io/security-policy/
 - group: other
-  title: ''
+  title: Ballerina trademark usage policy - The Ballerina programming language
   type: Trademark
   url: https://ballerina.io/trademark-usage-policy/
 - group: company
-  title: ''
+  title: Blog - The Ballerina programming language
   type: Blog
   url: https://blog.ballerina.io/
 - group: build
-  title: ''
+  title: Ballerina library - Ballerina Central
   type: Libraries
   url: https://central.ballerina.io/ballerina-library
 - group: design
@@ -175,27 +179,27 @@ common:
   type: Vocabulary
   url: vocabulary/ballerina-vocabulary.yaml
 - group: docs
-  title: ''
+  title: Learn - The Ballerina programming language
   type: Documentation
   url: https://ballerina.io/learn/
 - group: start
-  title: ''
+  title: Get started with Ballerina
   type: GettingStarted
   url: https://ballerina.io/learn/get-started/
 - group: docs
-  title: ''
+  title: Ballerina library API documentation
   type: APIReference
   url: https://lib.ballerina.io/
 - group: start
-  title: ''
+  title: Ballerina Central
   type: DeveloperPortal
   url: https://central.ballerina.io/
 - group: start
-  title: ''
+  title: Sign in to Ballerina Central to obtain a publishing token
   type: SignUp
   url: https://central.ballerina.io/
 - group: operate
-  title: ''
+  title: Ballerina community Discord
   type: Support
   url: https://discord.gg/ballerinalang
 - group: build
@@ -314,11 +318,11 @@ common:
   type: DataLicense
   url: data-license/ballerina-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ballerina-platform/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ballerina-platform/ballerina-vscode
 created: '2025-06-05'
@@ -481,7 +485,7 @@ plans:
 - name: Ballerina Plans Pricing
   plan_count: 0
   slug: ballerina-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Ballerina Rate Limits
@@ -512,18 +516,18 @@ rules:
   slug: ballerina-spectral-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 33.1
       weight: 0.15
     base: 54.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.34
+    uncapped: 56.75
   coverage:
     artifact_dirs: 43
     catalog_earned: 53.8
@@ -531,7 +535,7 @@ score:
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -539,7 +543,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 65.0
     operational_transparency: 28.6
-  previous_composite: 56.2
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -555,9 +559,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

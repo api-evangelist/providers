@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The stateless RESTful API behind the Scaled Cognition Agent Builder platform, used to author, simulate, deploy and monitor APT-1 agents. Scaled Cognition describes the interface publicly as an open, v
@@ -190,7 +194,7 @@ plans:
 - name: Scaled Cognition Plans Pricing
   plan_count: 0
   slug: scaled-cognition-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 0
   name: Scaled Cognition Rate Limits
@@ -201,14 +205,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -0.19
       facet: regulatory
       mean: 17.9
-      score: 16.4
+      score: 16.6
       weight: 0.15
     base: 23.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.98
+    uncapped: 23.01
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -233,9 +237,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -246,7 +250,7 @@ security:
 - kind: domain-security
   name: Scaled Cognition Domain Security
   slug: scaled-cognition-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Scaled Cognition Trust Center
   slug: scaled-cognition-trust-center

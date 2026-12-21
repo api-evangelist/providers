@@ -4,6 +4,6 @@ layout: provider
 name: jms
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 10
 slug: jms
 ---

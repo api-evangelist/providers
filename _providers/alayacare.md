@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 215
   human_in_the_loop: 1
@@ -1006,7 +1010,7 @@ common:
   url: https://developer.alayacare.com/docs/getting-started
 - group: other
   href: https://artifacts.apis.io/alayacare/capabilities/alayacare-capability-edges.yml
-  title: ''
+  title: AlayaCare Business Capability Map
   type: CapabilityMap
   url: capabilities/alayacare-capability-edges.yml
 - group: agent
@@ -1084,8 +1088,8 @@ coverage:
   evidence:
   - status: 200
     url: https://developer.alayacare.com/docs/getting-started
-  reason: js-rendered-docs
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-06-13'
 description: AlayaCare is a cloud-based home and community care management platform providing REST APIs for managing client profiles, scheduling visits, documenting clinical care, processing billing and accounting, and tracking patient outcomes. The platform serves home care agencies, nursing registries, and government-funded community care programs globally. APIs cover clients, employees, scheduling, clinical records, tasks, forms, medications, accounting, and file management, with integration via REST and AWS SQS event streaming. AlayaCare also offers AlayaMarket, a staffing marketplace API for matching supply and demand organizations, and AlayaCare Residential for residential aged care settings.
 examples:
@@ -1849,7 +1853,7 @@ plans:
 - name: AlayaCare Plans Pricing
   plan_count: 4
   slug: alayacare-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: AlayaCare Rate Limits
@@ -1879,25 +1883,25 @@ rules:
     warn: 17
   slug: alayacare-rules
 score:
-  band: strong
-  composite: 54.7
+  band: developing
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.41
+      contribution: 0.72
       facet: regulatory
       mean: 12.1
-      score: 14.8
+      score: 16.9
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
-    base: 51.12
+    base: 51.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.71
+    uncapped: 52.27
   coverage:
     artifact_dirs: 34
     catalog_earned: 71.8
@@ -1905,15 +1909,15 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.0
+  delta: -2.4
   facets:
     access_clarity: 31.9
     contract_governance: 35.6
-    contract_quality: 69.5
+    contract_quality: 69.6
     developer_ergonomics: 57.4
     discoverability: 82.1
     operational_transparency: 26.2
-  previous_composite: 36.7
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1933,13 +1937,13 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/alayacare/alayacare-2026-06-20T171503.png
 security:
 - kind: authentication

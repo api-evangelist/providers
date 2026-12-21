@@ -7,7 +7,6 @@ access_model:
   public: false
   source:
   - security
-  - '{''url'': ''https://fetchrobotics.com'', ''status'': 301, ''note'': ''declared website redirects to https://skild.ai/ — a different registrable domain (fetchrobotics.com -> skild.ai), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: false
 agent_readiness:
@@ -28,29 +27,52 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
-api_count: 0
-artifact_total: 1
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: Fetch Robotics provides autonomous mobile robot control via ROS interfaces; no public HTTP API is documented.
+  name: Fetch Robotics API
+  slug: fetch-robotics-api
+artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/fetch-robotics/hosts/fetch-robotics-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/fetch-robotics-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fetch-robotics/integrations/fetch-robotics-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/fetch-robotics-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fetch-robotics/vendors/fetch-robotics-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/fetch-robotics-vendors.yml
 - group: company
   title: ''
   type: Website
-  url: https://fetchrobotics.com
+  url: https://skild.ai
 - group: build
   title: ''
   type: GitHubOrganization
@@ -73,11 +95,6 @@ common:
   title: ''
   type: SDKs
   url: packages/fetch-robotics-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/fetch-robotics/llms/fetch-robotics-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/fetch-robotics-llms.txt
 - group: design
   href: https://artifacts.apis.io/fetch-robotics/conformance/fetch-robotics-conformance.yml
   title: ''
@@ -98,6 +115,14 @@ common:
   title: ''
   type: WellKnown
   url: well-known/fetch-robotics-well-known.yml
+coverage:
+  checked: '2026-12-20'
+  detail: 'Marked dead 2026-12-20: fetchrobotics.com redirects to skild.ai, a different company; Fetch Robotics was acquired by Zebra Technologies in 2021.'
+  evidence:
+  - status: redirects to https://skild.ai
+    url: https://fetchrobotics.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Fetch Robotics is a provider of autonomous mobile robots (AMRs) for the manufacturing, distribution, and fulfillment industries, enabling customers to optimize warehouse and material-handling workflows through robotic automation. Its Fetch and Freight robots are programmed through a ROS (Robot Operating System) interface — standard ROS topics, services, and actions conforming to ROS Enhancement Proposals (REPs) — rather than an HTTP/REST API, and the first-party client, driver, and simulation libraries are published as open source in the fetchrobotics GitHub organization. Fetch Robotics was acquired by Zebra Technologies in August 2021 for approximately $290M; fetchrobotics.com now redirects to Zebra and the autonomous-mobile-robot product line is being wound down (2025-2026), though the open-source ROS packages remain available.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fetch-robotics.png
@@ -106,51 +131,52 @@ modified: '2026-07-19'
 name: Fetch Robotics
 nav: Providers
 network: true
-overview: 'Fetch Robotics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Autonomous Mobile Robots, Warehouse Automation, and ROS.
+overview: 'Fetch Robotics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Autonomous Mobile Robots, Warehouse Automation, and ROS.
 
 
-  Fetch Robotics'' developer surface includes documentation and 10 more developer resources.'
-random_paper: 8
+  Fetch Robotics'' developer surface includes documentation and 12 more developer resources.'
+random_paper: 36
 score:
-  band: minimal
-  composite: 10.1
+  band: emerging
+  composite: 11.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.07
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 8.0
       weight: 0.15
-    base: 11.61
+    base: 12.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.08
+    uncapped: 11.43
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 27.0
+    artifact_dirs: 15
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 1.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.3
-    discoverability: 55.4
+    discoverability: 64.3
     operational_transparency: 4.8
-  previous_composite: 10.2
+  previous_composite: 10.1
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -161,7 +187,7 @@ security:
 - kind: domain-security
   name: Fetch Robotics Domain Security
   slug: fetch-robotics-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: fetch-robotics
 tags:
 - Company
@@ -174,5 +200,5 @@ tags:
 - Manufacturing
 - Fulfillment
 - Open Source
-website: https://fetchrobotics.com
+website: https://skild.ai
 ---

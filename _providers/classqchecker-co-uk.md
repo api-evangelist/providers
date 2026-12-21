@@ -163,7 +163,7 @@ overview: 'Class Q Checker is listed with 1 API on the [APIs.io](https://apis.io
 
 
   Class Q Checker''s developer surface includes authentication, support, and 23 more developer resources.'
-random_paper: 20
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 91

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: partial
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-12-12'
+  score: 35.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -220,7 +224,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/kimi-ai/capabilities/kimi-ai-capability-edges.yml
-  title: ''
+  title: Kimi (Moonshot AI) Business Capability Map
   type: CapabilityMap
   url: capabilities/kimi-ai-capability-edges.yml
 - group: agent
@@ -510,7 +514,7 @@ plans:
 - name: Kimi (Moonshot AI) Plans Pricing
   plan_count: 11
   slug: kimi-ai-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 30
   name: Kimi (Moonshot AI) Rate Limits
@@ -542,14 +546,14 @@ rules:
   slug: kimi-ai-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.18
+      contribution: -1.11
       facet: regulatory
       mean: 17.9
-      score: 10.0
+      score: 10.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -557,9 +561,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.93
+    base: 51.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.04
+    uncapped: 50.14
   coverage:
     artifact_dirs: 42
     catalog_earned: 86.8
@@ -567,11 +571,11 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -15.5
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 74.8
+    contract_quality: 74.9
     developer_ergonomics: 43.6
     discoverability: 73.2
     operational_transparency: 33.3
@@ -586,7 +590,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.5
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -602,10 +606,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

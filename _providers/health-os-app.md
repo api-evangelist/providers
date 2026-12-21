@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for Health OS platform providing access to health data integrations.
@@ -111,21 +115,21 @@ overview: 'Health OS is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Health OS''s developer surface includes documentation and 8 more developer resources.'
-random_paper: 7
+random_paper: 27
 score:
   band: emerging
   composite: 12.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.41
+      contribution: 0.45
       facet: regulatory
       mean: 12.1
-      score: 14.8
+      score: 15.1
       weight: 0.15
     base: 12.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.67
+    uncapped: 12.71
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -160,9 +164,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

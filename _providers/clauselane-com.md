@@ -38,7 +38,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/clauselane-com/capabilities/clauselane-com-capability-edges.yml
-  title: ''
+  title: clauselane-com Business Capability Map
   type: CapabilityMap
   url: capabilities/clauselane-com-capability-edges.yml
 - group: agent

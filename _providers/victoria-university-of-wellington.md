@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: The university's Open Access institutional repository is a Figshare portal running on the institution's own vanity domain openaccess.wgtn.ac.nz, which CNAMEs to figshare.com, with wellington.figshare.
@@ -110,39 +114,39 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/school/victoria-university-of-wellington/
 - group: build
-  title: ''
+  title: Victoria University of Wellington — web UI toolkit and styles
   type: GitHubOrganization
   url: https://github.com/victoriauniversity
 - group: build
-  title: ''
+  title: Wellington University Library — Figshare OAI-PMH proxy, LibGuides, DSpace
   type: SourceCode
   url: https://github.com/VUW-Library
 - group: other
-  title: ''
+  title: Rāpoi HPC cluster documentation
   type: ResearchComputing
   url: https://vuw-research-computing.github.io/raapoi-docs/
 - group: build
-  title: ''
+  title: VUW Research Computing — Rāpoi tools, metrics, ORCID harvesting
   type: SourceCode
   url: https://github.com/vuw-research-computing
 - group: learn
-  title: ''
+  title: Public course catalogue, versioned by academic year
   type: CourseCatalog
   url: https://www.wgtn.ac.nz/courses
 - group: learn
-  title: ''
+  title: Machine-readable index of 12,160 course-year pages
   type: x-course-sitemap
   url: https://www.wgtn.ac.nz/sitemap-courses.xml
 - group: other
-  title: ''
+  title: Open Access institutional repository (Figshare tenancy)
   type: ResearchRepository
   url: https://openaccess.wgtn.ac.nz/
 - group: build
-  title: ''
+  title: Te Waharoa discovery (Ex Libris Primo tenancy)
   type: LibraryCatalog
   url: https://tewaharoa.victoria.ac.nz/discovery/search?vid=64VUW_INST:VUWNUI
 - group: other
-  title: ''
+  title: SAML 2.0 IdP metadata, registered in Tuakiri
   type: IdentityFederation
   url: https://idp.vuw.ac.nz/idp/shibboleth
 - group: auth
@@ -171,19 +175,19 @@ common:
   type: x-conformance
   url: conformance/victoria-university-of-wellington-conformance.yml
 - group: other
-  title: ''
+  title: Institutional Repository — self-hosted DSpace 7.6.7 (institution-operated)
   type: ResearchRepository
   url: https://ir.wgtn.ac.nz/
 - group: other
-  title: ''
+  title: Institution-operated OAI-PMH 2.0 base URL, 23,150 records
   type: x-oai-pmh
   url: https://ir.wgtn.ac.nz/oai/request?verb=Identify
 - group: other
-  title: ''
+  title: OpenSearch 1.1 description for the institutional repository
   type: x-opensearch
   url: https://ir.wgtn.ac.nz/server/opensearch/service
 - group: docs
-  title: ''
+  title: DSpace REST (HAL+JSON) root, anonymously readable
   type: APIReference
   url: https://ir.wgtn.ac.nz/server/api
 - group: auth
@@ -272,7 +276,7 @@ plans:
 - name: Victoria University of Wellington Plans Pricing
   plan_count: 2
   slug: victoria-university-of-wellington-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: Victoria University of Wellington Rate Limits
@@ -292,18 +296,18 @@ rules:
   slug: victoria-university-of-wellington-rules
 score:
   band: thin
-  composite: 26.6
+  composite: 26.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.85
+      contribution: -0.61
       facet: regulatory
       mean: 18.4
-      score: 12.7
+      score: 14.3
       weight: 0.15
-    base: 27.43
+    base: 27.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.58
+    uncapped: 26.84
   coverage:
     artifact_dirs: 24
     catalog_earned: 60.3
@@ -311,11 +315,11 @@ score:
     catalog_gap: 54.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.2
   facets:
     access_clarity: 31.9
     contract_governance: 11.4
-    contract_quality: 26.6
+    contract_quality: 26.7
     developer_ergonomics: 23.3
     discoverability: 71.4
     operational_transparency: 9.5
@@ -326,7 +330,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 28.1
+  previous_composite: 26.6
   provenance:
     conformance: derived
     contracts:
@@ -339,9 +343,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -356,7 +360,7 @@ security:
 - kind: domain-security
   name: Victoria University of Wellington Domain Security
   slug: victoria-university-of-wellington-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: victoria-university-of-wellington
 tags:
 - University

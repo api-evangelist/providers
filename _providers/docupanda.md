@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 30.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
@@ -69,6 +73,23 @@ apis:
   baseurl_source: declared
   description: Run free-form LLM analysis prompts against a single document or a batch and retrieve the resulting analysis by id. Useful for one-off Q&A, summaries, or red-flag checks that do not require a fixed ext
   name: DocuPipe Analysis API
+  phrasing_intents:
+  - id: list_analyses
+    intent: List data analyses
+    question: Which data analyses have been performed?
+  - id: delete_analyses
+    intent: Delete multiple analyses
+    question: Can I delete several analyses at once?
+  - id: get_analysis
+    intent: Retrieve an analysis
+    question: What questions and answers did an analysis return?
+  - id: post_analyze_data
+    intent: Analyze many documents at once
+    question: Can I ask questions across a whole dataset of documents?
+  - id: post_analyze_document
+    intent: Analyze a single document
+    question: Can I ask questions about just one document?
+  phrasing_ops: 5
   slug: docupanda-analysis-api
 - description: Generate visual extraction reviews that highlight where each standardized field was sourced in the original document. List, update, share via presigned URL, and delete reviews. Underpins human-in-the-
   name: DocuPipe Reviews API
@@ -86,57 +107,254 @@ apis:
   baseurl_source: declared
   description: Fetch the current account profile including remaining credits, plan tier, and workspace context. Pair with the Jobs API to build internal usage dashboards.
   name: DocuPipe Account API
+  phrasing_intents:
+  - id: get_account
+    intent: Get my account plan and credits
+    question: Which DocuPipe plan am I on and how many credits remain?
+  phrasing_ops: 1
   slug: docupanda-account-api
 - baseURL: https://app.docupipe.ai
   baseurl_source: declared
   description: The Classification API from DocuPipe — 6 operation(s) for classification.
   name: DocuPipe Classification API
+  phrasing_intents:
+  - id: post_add_class
+    intent: Add a class to the taxonomy
+    question: How do I add a new class to my document classification taxonomy?
+  - id: post_edit_class
+    intent: Edit an existing class
+    question: Can I rename a class that documents already reference?
+  - id: delete_class
+    intent: Delete a class from the taxonomy
+    question: How do I remove a class from my taxonomy?
+  - id: list_classes
+    intent: List all taxonomy classes
+    question: What classes exist in my taxonomy?
+  - id: post_classify_batch
+    intent: Classify a batch of documents
+    question: How do I classify a batch of documents against my taxonomy classes?
+  - id: post_copy_classification
+    intent: Copy a class to another workspace
+    question: How do I duplicate a class into a different workspace?
+  phrasing_ops: 6
   slug: docupanda-classification-api
 - baseURL: https://app.docupipe.ai
   baseurl_source: declared
   description: The Document API from DocuPipe — 18 operation(s) for document.
   name: DocuPipe Document API
+  phrasing_intents:
+  - id: list_datasets
+    intent: List my document datasets
+    question: Which datasets have I submitted documents to?
+  - id: post_document
+    intent: Submit a document for processing
+    question: How do I upload a scanned contract so DocuPipe can extract its text?
+  - id: bulk_ocr_download
+    intent: Download OCR PDFs in bulk
+    question: Can I download many processed documents as OCR PDFs in one zip?
+  - id: bulk_original_download
+    intent: Download original files in bulk
+    question: Can I download the original files of many documents as one zip?
+  - id: post_split_document
+    intent: Split a document into sections
+    question: Can I split a long document into separate sections with AI?
+  - id: create_presigned_upload_url
+    intent: Create a browser upload URL
+    question: How do I upload a file from a browser without sending it to my server first?
+  - id: get_document
+    intent: Get a processed document's results
+    question: Where do I get the plain text and bounding boxes extracted from a document?
+  - id: delete_document
+    intent: Delete a document
+    question: Can I delete a document I submitted by mistake?
+  phrasing_ops: 20
   slug: docupanda-document-api
 - baseURL: https://app.docupipe.ai
   baseurl_source: declared
   description: The Job API from DocuPipe — 4 operation(s) for job.
   name: DocuPipe Job API
+  phrasing_intents:
+  - id: get_job
+    intent: Get a job's details
+    question: What status is a particular job in?
+  - id: delete_jobs
+    intent: Delete submitted jobs
+    question: Can I delete jobs I no longer need?
+  - id: list_jobs
+    intent: List submitted jobs
+    question: Which jobs have I submitted to DocuPipe?
+  - id: get_job_summary
+    intent: Get a job count by type
+    question: How many jobs have I submitted, and how many credits did each type use?
+  - id: wait_for_jobs
+    intent: Wait for jobs to finish
+    question: How do I pause until several jobs are done?
+  phrasing_ops: 5
   slug: docupanda-job-api
 - baseURL: https://app.docupipe.ai
   baseurl_source: declared
   description: The Review API from DocuPipe — 6 operation(s) for review.
   name: DocuPipe Review API
+  phrasing_intents:
+  - id: get_standardization_review
+    intent: Get a review by standardization ID
+    question: How do I retrieve the review that was generated for a standardization?
+  - id: post_review_batch
+    intent: Generate a visual review of standardization results
+    question: How do I get a visual review of the fields extracted from a standardization?
+  - id: get_review_by_id
+    intent: Get a review by its ID
+    question: How do I fetch a review object when I already have its review ID?
+  - id: get_presigned_url
+    intent: Get a presigned URL for a review
+    question: How do I get a link to open a review in the DocuPanda UI?
+  - id: update_review
+    intent: Update a review's status
+    question: How do I mark a review as approved or rejected?
+  - id: list_reviews
+    intent: List review objects
+    question: Which reviews have been created in my account?
+  - id: delete_reviews
+    intent: Delete review objects
+    question: How do I delete a review I no longer need?
+  phrasing_ops: 7
   slug: docupanda-review-api
 - baseURL: https://app.docupipe.ai
   baseurl_source: declared
   description: The Schema API from DocuPipe — 8 operation(s) for schema.
   name: DocuPipe Schema API
+  phrasing_intents:
+  - id: post_schema
+    intent: Add a JSON schema for document standardization
+    question: How do I add a new JSON schema to standardize documents against?
+  - id: post_schema_autogenerate
+    intent: Generate a schema from example documents
+    question: Can the AI generate a schema from a set of sample documents?
+  - id: post_copy_schema
+    intent: Copy a schema to another workspace
+    question: How do I duplicate a schema into a workspace I administer?
+  - id: post_edit_schema
+    intent: Edit an existing schema
+    question: Can I rename or change the guidelines of a schema I already have?
+  - id: delete_schema
+    intent: Delete a schema
+    question: How do I delete a schema I no longer standardize documents against?
+  - id: get_schema
+    intent: Retrieve a schema by ID
+    question: What does a specific schema contain, including its JSON schema definition?
+  - id: list_schemas
+    intent: List all my schemas
+    question: Which schemas do I have defined?
+  - id: search_schemas
+    intent: Search schemas by name or ID
+    question: How do I find a schema when I only remember part of its name?
+  phrasing_ops: 9
   slug: docupanda-schema-api
 - baseURL: https://app.docupipe.ai
   baseurl_source: declared
   description: The Standardization API from DocuPipe — 19 operation(s) for standardization.
   name: DocuPipe Standardization API
+  phrasing_intents:
+  - id: match_standardization
+    intent: Match a standardization to candidates
+    question: How do I match a standardization to a list of candidate records?
+  - id: list_extractions
+    intent: List standardization and reasoning extractions
+    question: Which standardization and reasoning extractions were generated for a document?
+  - id: post_query
+    intent: Query standardized documents with plain language
+    question: Can I ask a plain-language question to find standardized documents?
+  - id: bulk_excel_download
+    intent: Download standardizations as an Excel zip
+    question: Can I download many standardization results as Excel files in one zip?
+  - id: bulk_xml_download
+    intent: Download standardizations as an XML zip
+    question: Can I download standardization results as XML files in a single zip?
+  - id: merged_excel_download
+    intent: Merge standardizations into one Excel file
+    question: Can I merge several standardization results into one Excel file?
+  - id: get_standardization
+    intent: Get one standardization as JSON
+    question: What does a single standardized document look like as JSON?
+  - id: delete_standardization
+    intent: Delete one standardization
+    question: How do I delete a single standardized document?
+  phrasing_ops: 21
   slug: docupanda-standardization-api
 - baseURL: https://app.docupipe.ai
   baseurl_source: declared
   description: The Transformation API from DocuPipe — 6 operation(s) for transformation.
   name: DocuPipe Transformation API
+  phrasing_intents:
+  - id: create_transformation
+    intent: Create a transformation rule
+    question: How do I reformat names or convert units on extracted data?
+  - id: apply_transformations
+    intent: Apply transformations to data
+    question: How do I run several transformations on a CSV or JSON file in sequence?
+  - id: get_document_transformation_result
+    intent: Get a transformed document
+    question: What does a structured document look like after transformations?
+  - id: get_transformation_result
+    intent: Read a standardization's transformed result
+    question: Can I fetch the transformed result of a document standardization?
+  - id: get_transformation
+    intent: Retrieve a transformation
+    question: How do I see the code of a saved transformation?
+  - id: list_transformations
+    intent: List saved transformations
+    question: What transformations have I saved?
+  phrasing_ops: 6
   slug: docupanda-transformation-api
 - baseURL: https://app.docupipe.ai
   baseurl_source: declared
   description: The Webhook API from DocuPipe — 5 operation(s) for webhook.
   name: DocuPipe Webhook API
+  phrasing_intents:
+  - id: delete_endpoint
+    intent: Deregister a webhook endpoint
+    question: How do I stop a webhook from receiving events?
+  - id: get_webhook_endpoint
+    intent: Get a webhook endpoint's signing secret
+    question: Where do I find the signing secret for a webhook endpoint?
+  - id: list_webhook_endpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints are registered in my workspace?
+  - id: generate_endpoint
+    intent: Register a webhook endpoint
+    question: How do I register a URL to receive webhook events?
+  - id: get_portal_link
+    intent: Get a link to the webhook portal
+    question: How do I configure webhook subscriptions in the app portal?
+  phrasing_ops: 5
   slug: docupanda-webhook-api
 - baseURL: https://app.docupipe.ai
   baseurl_source: declared
   description: The Workflow API from DocuPipe — 5 operation(s) for workflow.
   name: DocuPipe Workflow API
+  phrasing_intents:
+  - id: run_workflow_v2
+    intent: Run a workflow on documents
+    question: How do I kick off a workflow on a batch of documents?
+  - id: post_workflow_on_submit_document
+    intent: Create a workflow that runs on submitted documents
+    question: How do I make a workflow run automatically when a document is submitted?
+  - id: delete_workflow
+    intent: Delete a workflow
+    question: How do I delete a workflow I no longer use?
+  - id: update_workflow
+    intent: Update an existing workflow
+    question: How do I change the steps of a workflow I already created?
+  - id: list_workflows
+    intent: List my workflows
+    question: What workflows have I created?
+  phrasing_ops: 5
   slug: docupanda-workflow-api
 artifact_total: 94
 common:
 - group: other
   href: https://artifacts.apis.io/docupanda/capabilities/docupanda-capability-edges.yml
-  title: ''
+  title: DocuPipe Business Capability Map
   type: CapabilityMap
   url: capabilities/docupanda-capability-edges.yml
 - group: agent
@@ -231,7 +449,7 @@ common:
   type: Portal
   url: https://www.docupipe.ai/
 - group: start
-  title: ''
+  title: DocuPipe (legacy domain, redirects to DocuPipe)
   type: Portal
   url: https://www.docupanda.io
 - group: docs
@@ -251,7 +469,7 @@ common:
   type: Authentication
   url: https://docs.docupipe.ai/reference/authentication
 - group: docs
-  title: ''
+  title: llms.txt index of all API endpoints
   type: APIReference
   url: https://docs.docupipe.ai/llms.txt
 - group: start
@@ -279,7 +497,7 @@ common:
   type: Security
   url: https://www.docupipe.ai/security
 - group: auth
-  title: ''
+  title: SOC 2 Type 2, ISO 27001, HIPAA, GDPR
   type: Compliance
   url: https://www.docupipe.ai/security
 - group: build
@@ -287,7 +505,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/DocuPanda
 - group: build
-  title: ''
+  title: DocuPipe Python SDK (docupanda-python-api, published under the earlier DocuPanda organization)
   type: SDKs
   url: https://github.com/DocuPanda/docupanda-python-api
 - group: build
@@ -295,19 +513,19 @@ common:
   type: GitHubOrganization
   url: https://github.com/DocuPipe
 - group: build
-  title: ''
+  title: DocuPipe Desktop (upload/download client)
   type: Tools
   url: https://github.com/DocuPipe/docupipe-desktop
 - group: other
-  title: ''
+  title: DocuBench - schema-based extraction benchmark across 72 public documents
   type: Benchmarks
   url: https://www.docupipe.ai/benchmarks/docubench
 - group: build
-  title: ''
+  title: DocuBench source, labels, schemas and scorer (MIT)
   type: GitHubRepository
   url: https://github.com/DocuPipe/DocuBench
 - group: commercial
-  title: ''
+  title: Plans
   type: Pricing
   url: https://www.docupipe.ai/pricing
 created: '2026-05-25'
@@ -483,7 +701,7 @@ overview: 'DocuPipe publishes 2 API contracts, indexed on the [APIs.io](https://
 
 
   DocuPipe''s developer surface includes support, changelog, authentication, developer portal, documentation, API reference, getting-started guide, and 33 more developer resources.'
-random_paper: 19
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -499,14 +717,14 @@ rules:
   slug: docupanda-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 55.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.74
+      contribution: 1.05
       facet: regulatory
       mean: 15.1
-      score: 20.0
+      score: 22.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -514,25 +732,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.84
+    base: 54.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.87
+    uncapped: 55.23
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 26.6
     contract_governance: 22.0
-    contract_quality: 78.6
+    contract_quality: 78.8
     developer_ergonomics: 66.3
     discoverability: 83.9
     operational_transparency: 42.9
-  previous_composite: 55.2
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -547,9 +765,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

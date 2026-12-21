@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-12-12'
+  score: 45.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -55,16 +59,16 @@ agentic_access:
   summary_line: 14 operations · 6 acting
 api_count: 3
 apis:
-- description: The Applications API from Liberty Global — 2 operation(s) for applications.
-  name: Liberty Global Applications API
-  slug: liberty-global-applications-api
 - description: The Maintainer API from Liberty Global — 4 operation(s) for maintainer.
   name: Liberty Global Maintainer API
   slug: liberty-global-maintainer-api
 - description: The STB API from Liberty Global — 2 operation(s) for stb.
   name: Liberty Global STB API
   slug: liberty-global-stb-api
-artifact_total: 14
+- description: The Applications API from Liberty Global, for applications.
+  name: Liberty Global Applications API
+  slug: liberty-global-applications-api
+artifact_total: 23
 collections:
 - collection_type: open
   name: AppStore Bundle Service API
@@ -76,6 +80,50 @@ collections:
   name: ASMS API
   slug: open-liberty-global-appstore-metadata-service
 common:
+- group: design
+  href: https://artifacts.apis.io/liberty-global/rules/liberty-global-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/liberty-global-rules.yml
+- group: design
+  href: https://artifacts.apis.io/liberty-global/json-ld/liberty-global-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/liberty-global-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/liberty-global/vocabulary/liberty-global-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/liberty-global-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/liberty-global/security/liberty-global-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/liberty-global-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/liberty-global/hosts/liberty-global-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/liberty-global-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/liberty-global/integrations/liberty-global-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/liberty-global-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/liberty-global/vendors/liberty-global-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/liberty-global-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/liberty-global/packages/liberty-global-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/liberty-global-packages.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.libertyglobal.com/about/leadership/
 - group: other
   href: https://artifacts.apis.io/liberty-global/overlays/liberty-global-appstore-metadata-service-overlay.yaml
   title: ''
@@ -101,7 +149,7 @@ common:
   type: IssueTracker
   url: https://github.com/LibertyGlobal/appstore-metadata-service/issues
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/LibertyGlobal/appstore-metadata-service/blob/master/LICENSE
 - group: agent
@@ -230,23 +278,57 @@ common:
   title: ''
   type: DataLicense
   url: data-license/liberty-global-data-license.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.libertyglobal.com
 created: '2026-07-25'
 description: 'Liberty Global is a London-headquartered converged connectivity group that owns and operates fixed-broadband and mobile networks across Europe, mostly through joint ventures rather than under its own brand — Virgin Media O2 in the United Kingdom (50/50 with Telefonica), VodafoneZiggo in the Netherlands (50/50 with Vodafone Group), Telenet in Belgium, and Virgin Media Ireland — serving roughly 80 million connections over fibre-rich broadband and 5G. It sits in the value chain as a network owner and holding company, not as a developer-facing platform. Liberty Global has been a GSMA Open Gateway participant since the initiative launched at MWC 2023 and announced a Network-as-a-Service framework with AWS in February 2024 built on CAMARA standard APIs, but its API posture toward developers is partner-gated and indirect: there is no first-party developer portal on libertyglobal.com — the developer.libertyglobal.com hostname advertised on its own GitHub organisation profile does not
   resolve — and every callable CAMARA network API reaches the market through the operating joint ventures (Virgin Media O2''s UK KYC Age Verify, KYC Tenure and SIM Swap APIs; VodafoneZiggo''s four Dutch network APIs) or through the operators'' shared channels, never from the parent. The only OpenAPI definitions Liberty Global itself publishes are the Apache-2.0 RDK App Store service specs in its public GitHub organisation.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: ApplicationForUpdate
+  property_count: 2
+  slug: liberty-global-application-for-update
+- name: Application
+  property_count: 2
+  slug: liberty-global-application
+- name: MaintainerApplicationDetails
+  property_count: 4
+  slug: liberty-global-maintainer-application-details
+- name: MaintainerForUpdate
+  property_count: 4
+  slug: liberty-global-maintainer-for-update
+- name: MaintainerList
+  property_count: 2
+  slug: liberty-global-maintainer-list
+- name: Maintainer
+  property_count: 5
+  slug: liberty-global-maintainer
+- name: StbApplicationDetails
+  property_count: 4
+  slug: liberty-global-stb-application-details
+- name: StbApplicationsList
+  property_count: 2
+  slug: liberty-global-stb-applications-list
+jsonld:
+- class_count: 23
+  name: Liberty Global Context
+  property_count: 40
+  slug: liberty-global-context
 layout: provider
 modified: '2026-07-25'
 name: Liberty Global
 nav: Providers
 network: true
-overview: 'Liberty Global publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Applications API, Maintainer API, and STB API. Tagged areas include Telecommunications, United Kingdom, Broadband, Fixed Broadband, and Mobile Network Operator.
+overview: 'Liberty Global publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Maintainer API, STB API, and Applications API. Tagged areas include Telecommunications, United Kingdom, Broadband, Fixed Broadband, and Mobile Network Operator.
 
 
-  The Liberty Global catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Liberty Global catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Liberty Global''s developer surface includes engineering blog, authentication, changelog, sandbox, and 29 more developer resources.'
-random_paper: 5
+  Liberty Global''s developer surface includes engineering blog, authentication, changelog, sandbox, and 39 more developer resources.'
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -261,20 +343,20 @@ rules:
     warn: 2
   slug: liberty-global-rules
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.19
+      contribution: 1.65
       facet: regulatory
       mean: 20.4
-      score: 35.0
+      score: 31.4
       weight: 0.15
     - against: base
-      contribution: -4.12
+      contribution: -2.28
       facet: open_source
-      score: 0.0
+      score: 25.0
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -282,23 +364,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.15
+    base: 47.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.52
+    uncapped: 46.45
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 39.5
+    artifact_dirs: 40
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.5
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 8.0
   facets:
     access_clarity: 38.3
-    contract_governance: 31.8
-    contract_quality: 44.8
-    developer_ergonomics: 39.0
-    discoverability: 69.6
+    contract_governance: 35.6
+    contract_quality: 59.6
+    developer_ergonomics: 50.5
+    discoverability: 71.4
     operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -310,8 +392,8 @@ score:
     - united-kingdom-ireland
   open_source:
     applies: true
-    score: 0.0
-  previous_composite: 42.8
+    score: 25.0
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -321,16 +403,16 @@ score:
       marker_coverage: 0.0
       total: 3
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 31.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -350,11 +432,11 @@ security:
   summary_line: Hackerone
 skill_count: 3
 skills:
-- name: Discover AppStore applications from a set-top box
+- name: discover-appstore-applications-from-a-set-top-box
   slug: liberty-global-discover-apps-from-a-set-top-box
-- name: Fetch a generated application bundle
+- name: fetch-a-generated-application-bundle
   slug: liberty-global-fetch-an-application-bundle
-- name: Publish an RDK app to the Liberty Global AppStore
+- name: publish-an-rdk-app-to-the-liberty-global-appstore
   slug: liberty-global-publish-an-rdk-app
 slug: liberty-global
 tags:

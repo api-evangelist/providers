@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -464,7 +468,7 @@ press:
 - date: ''
   title: How Best Buy Uses AI To Transform Customer Experience
   url: https://www.forbes.com/sites/maribellopez/2025/06/17/how-best-buy-uses-ai-to-transform-customer-experience/
-random_paper: 27
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Best Buy Rate Limits
@@ -495,18 +499,18 @@ rules:
   slug: best-buy-spectral-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 51.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.82
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 27.2
       weight: 0.15
     base: 49.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.06
+    uncapped: 51.16
   coverage:
     artifact_dirs: 42
     catalog_earned: 71.0
@@ -522,7 +526,7 @@ score:
     developer_ergonomics: 80.8
     discoverability: 69.6
     operational_transparency: 54.8
-  previous_composite: 51.0
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -538,9 +542,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

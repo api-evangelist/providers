@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -80,6 +84,10 @@ collections:
   name: Ready Player Me Assets Avatars API
   slug: open-ready-player-me-avatars-api
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://readyplayer.me
 - group: design
   href: https://artifacts.apis.io/ready-player-me/rules/ready-player-me-rules.yml
   title: ''
@@ -116,63 +124,63 @@ common:
   type: Authentication
   url: authentication/ready-player-me-authentication.yml
 - group: build
-  title: ''
+  title: Ready Player Me GitHub
   type: GitHubOrganization
   url: https://github.com/readyplayerme
 - group: company
-  title: ''
+  title: Ready Player Me LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/ready-player-me/
 - group: company
-  title: ''
+  title: Ready Player Me Twitter
   type: Twitter
   url: https://twitter.com/readyplayerme
 - group: learn
-  title: ''
+  title: Ready Player Me YouTube
   type: YouTube
   url: https://www.youtube.com/@readyplayerme
 - group: operate
-  title: ''
+  title: Ready Player Me Discord
   type: Discord
   url: https://discord.com/invite/readyplayerme
 - group: operate
-  title: ''
+  title: Ready Player Me Support
   type: Support
   url: mailto:support@readyplayer.me
 - group: build
-  title: ''
+  title: Unity SDK Core
   type: SDKs
   url: https://github.com/readyplayerme/rpm-unity-sdk-core
 - group: build
-  title: ''
+  title: Unreal SDK
   type: SDKs
   url: https://github.com/readyplayerme/rpm-unreal-sdk
 - group: build
-  title: ''
+  title: Visage Web SDK
   type: SDKs
   url: https://github.com/readyplayerme/visage
 - group: build
-  title: ''
+  title: React Avatar Creator
   type: SDKs
   url: https://github.com/readyplayerme/rpm-react-avatar-creator
 - group: build
-  title: ''
+  title: iOS Swift Example
   type: SDKs
   url: https://github.com/readyplayerme/Example-iOS-Swift
 - group: build
-  title: ''
+  title: Android Kotlin Example
   type: SDKs
   url: https://github.com/readyplayerme/Example-Android-Kotlin
 - group: build
-  title: ''
+  title: React Native Example
   type: SDKs
   url: https://github.com/readyplayerme/Example-React-Native
 - group: docs
-  title: ''
+  title: Content Validation Schemas
   type: JSONSchema
   url: https://github.com/readyplayerme/content-validation-schemas
 - group: build
-  title: ''
+  title: Animation Library
   type: Tools
   url: https://github.com/readyplayerme/animation-library
 - group: commercial
@@ -202,47 +210,54 @@ common:
   url: json-ld/ready-player-me-context.jsonld
 - group: build
   href: https://artifacts.apis.io/ready-player-me/packages/ready-player-me-packages.yml
-  title: ''
+  title: Ready Player Me Packages + SDK currency
   type: Packages
   url: packages/ready-player-me-packages.yml
 - group: build
   href: https://artifacts.apis.io/ready-player-me/packages/ready-player-me-packages.yml
-  title: ''
+  title: Ready Player Me SDK inventory
   type: SDKs
   url: packages/ready-player-me-packages.yml
 - group: design
   href: https://artifacts.apis.io/ready-player-me/components/ready-player-me-components.yml
-  title: ''
+  title: Embeddable Avatar Creator + web renderer
   type: Components
   url: components/ready-player-me-components.yml
 - group: design
   href: https://artifacts.apis.io/ready-player-me/lifecycle/ready-player-me-lifecycle.yml
-  title: ''
+  title: Platform retirement, acquisition + versioning
   type: Lifecycle
   url: lifecycle/ready-player-me-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/ready-player-me/conventions/ready-player-me-conventions.yml
-  title: ''
+  title: Runtime semantics + reversibility
   type: Conventions
   url: conventions/ready-player-me-conventions.yml
 - group: design
   href: https://artifacts.apis.io/ready-player-me/data-model/ready-player-me-data-model.yml
-  title: ''
+  title: Entity graph
   type: DataModel
   url: data-model/ready-player-me-data-model.yml
 - group: design
   href: https://artifacts.apis.io/ready-player-me/conformance/ready-player-me-conformance.yml
-  title: ''
+  title: Generated llms.txt
   type: Conformance
   url: conformance/ready-player-me-conformance.yml
 coverage:
-  checked: '2026-12-10'
-  detail: api.readyplayer.me host does not serve an OpenAPI spec and is unreachable
+  checked: '2026-12-12'
+  detail: Ready Player Me shut down its avatar platform and developer services after Netflix acquired the company; readyplayer.me, docs.readyplayer.me and api.readyplayer.me no longer resolve in DNS.
   evidence:
-  - status: unreachable
+  - note: DNS does not resolve
+    status: 0
+    url: https://readyplayer.me
+  - note: DNS does not resolve
+    status: 0
+    url: https://docs.readyplayer.me
+  - note: DNS does not resolve
+    status: 0
     url: https://api.readyplayer.me/openapi.json
-  reason: no-machine-readable-spec
-  state: unreadable
+  reason: defunct
+  state: none
 created: '2026-05-25'
 description: 'Ready Player Me was a cross-game avatar platform: a hosted Avatar Creator plus REST APIs that produced interoperable 3D character avatars as binary glTF (.glb) and 2D PNG renders for Unity, Unreal, web, iOS and Android. The Avatars, Assets and Auth APIs covered draft/save avatar creation, template-based creation, wearable-asset equipping and discovery, colour palettes, render precompilation and anonymous/email-code user authentication, all scoped to a studio application via an X-APP-ID header. Netflix acquired the company in December 2025 and the public platform - Avatar Creator, PlayerZero and the developer APIs at api.readyplayer.me - was shut down on 31 January 2026. As of 26 August 2026 readyplayer.me publishes MX and TXT records but no A record, and api.readyplayer.me, docs.readyplayer.me and studio.readyplayer.me are NXDOMAIN, so every first-party developer surface is gone. Avatars already exported as .glb files still load in any glTF 2.0 engine; the readyplayerme GitHub
   organization and two npm packages remain public.'
@@ -310,12 +325,12 @@ overview: 'Ready Player Me is listed with 3 APIs on the [APIs.io](https://apis.i
   The Ready Player Me catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ready Player Me''s developer surface includes authentication, YouTube channel, support, tooling, and 30 more developer resources.'
+  Ready Player Me''s developer surface includes authentication, YouTube channel, support, tooling, and 31 more developer resources.'
 plans:
 - name: Ready Player Me Plans Pricing
   plan_count: 3
   slug: ready-player-me-plans-pricing
-random_paper: 2
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Ready Player Me Rate Limits
@@ -348,7 +363,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
@@ -379,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -405,4 +420,5 @@ tags:
 - Web
 - Mobile
 - Defunct
+website: https://readyplayer.me
 ---

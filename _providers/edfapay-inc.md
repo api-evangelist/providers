@@ -29,58 +29,190 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://revamp-api.edfapay.com
   baseurl_source: declared
   description: Branch Management APIs
   name: EdfaPay, Inc. Branch Management API
+  phrasing_intents:
+  - id: editBranch
+    intent: Update an existing branch
+    question: How do I rename an existing branch or change its address?
+  - id: createBranch
+    intent: Create a new branch
+    question: How do I open a new branch for my business?
+  - id: batchDeleteBranches_1
+    intent: Delete several branches at once
+    question: Can I remove multiple branches in one request?
+  - id: getBranchById
+    intent: Get a branch's details
+    question: What are the details of one branch?
+  - id: deleteBranch
+    intent: Delete a branch
+    question: How do I permanently remove a branch?
+  - id: searchBranches_1
+    intent: Search branches
+    question: How do I find branches by name or city?
+  phrasing_ops: 6
   slug: edfapay-inc-branch-management-api
 - baseURL: https://revamp-api.edfapay.com
   baseurl_source: declared
   description: Merchant Management APIs
   name: EdfaPay, Inc. Merchant Management API
+  phrasing_intents:
+  - id: editMerchant
+    intent: Update a merchant's profile
+    question: How do I change a merchant's name or country?
+  - id: createMerchant
+    intent: Create a new merchant
+    question: How do I onboard a new merchant?
+  - id: batchDeleteMerchants
+    intent: Delete several merchants at once
+    question: Can I remove many merchants in one request?
+  - id: getMerchantById
+    intent: Get a merchant's details
+    question: What are the details of a specific merchant?
+  - id: deleteMerchant
+    intent: Delete a merchant
+    question: How do I permanently remove a merchant?
+  - id: searchMerchants
+    intent: Search merchants
+    question: Which merchants match a search?
+  phrasing_ops: 6
   slug: edfapay-inc-merchant-management-api
 - baseURL: https://revamp-api.edfapay.com
   baseurl_source: declared
   description: Partner Management APIs
   name: EdfaPay, Inc. Partner Management API
+  phrasing_intents:
+  - id: editPartner
+    intent: Update a partner's details
+    question: Can I change a partner's name, email or address?
+  - id: createPartner
+    intent: Create a partner
+    question: How do I add a new partner to the platform?
+  - id: batchDeletePartners
+    intent: Delete several partners at once
+    question: Can I remove multiple partners in one request?
+  - id: getPartnerById
+    intent: Get a partner's details
+    question: What are the details of a specific partner?
+  - id: deletePartner
+    intent: Delete a partner
+    question: How do I remove a partner from the platform?
+  - id: searchPartners
+    intent: Search partners
+    question: Which partners match a name or email?
+  phrasing_ops: 6
   slug: edfapay-inc-partner-management-api
 - baseURL: https://revamp-api.edfapay.com
   baseurl_source: declared
   description: The Payment API from EdfaPay, Inc. — 1 operation(s) for payment.
   name: EdfaPay, Inc. Payment API
+  phrasing_intents:
+  - id: postPaymentInitiate
+    intent: Start a payment transaction
+    question: How do I start a payment for a customer through Edfapay?
+  phrasing_ops: 1
   slug: edfapay-inc-payment-api
 - baseURL: https://revamp-api.edfapay.com
   baseurl_source: declared
   description: Role Management APIs
   name: EdfaPay, Inc. Role Management API
+  phrasing_intents:
+  - id: getRoleById
+    intent: Get a role by ID
+    question: What permissions does a given role grant?
+  - id: editRole
+    intent: Update a role
+    question: Can I rename a role or change its permissions?
+  - id: deleteRole
+    intent: Delete a role
+    question: Can I delete a role I no longer use?
+  - id: createRole
+    intent: Create a role
+    question: How do I create a new role with specific permissions?
+  - id: batchDeleteBranches
+    intent: Delete several branches at once
+    question: Can I remove multiple branches in one request?
+  - id: searchRoless
+    intent: Search roles
+    question: Which roles match a search criteria?
+  phrasing_ops: 6
   slug: edfapay-inc-role-management-api
 - baseURL: https://revamp-api.edfapay.com
   baseurl_source: declared
   description: Transaction Management APIs
   name: EdfaPay, Inc. Transaction Management API
+  phrasing_intents:
+  - id: getTransactionDetailsById
+    intent: Get full details of a transaction
+    question: What are the full details of a transaction by its ID?
+  - id: getTransactionReceiptById
+    intent: Get a transaction receipt
+    question: Can I retrieve the receipt for a transaction by its ID?
+  - id: getAllCoding
+    intent: List transaction coding
+    question: What transaction codes are available?
+  - id: searchBranches
+    intent: Search transactions
+    question: How do I search transactions by criteria?
+  - id: getTransaction
+    intent: Check if a transaction exists
+    question: Has a transaction with a given request ID already been processed?
+  - id: getSoftPosSummary
+    intent: Summarize SoftPOS transactions
+    question: How many SoftPOS transactions were processed in the last few days?
+  - id: getSoftPosSummaryByTerminalId
+    intent: Summarize SoftPOS transactions by terminal
+    question: Can I see SoftPOS transaction totals for one terminal?
+  - id: getPaymentGatewaySummary
+    intent: Summarize payment gateway transactions
+    question: How do I get a payment gateway transaction summary?
+  phrasing_ops: 8
   slug: edfapay-inc-transaction-management-api
 - baseURL: https://revamp-api.edfapay.com
   baseurl_source: declared
   description: User Management APIs
   name: EdfaPay, Inc. User Management API
+  phrasing_intents:
+  - id: editUser
+    intent: Update a user's details
+    question: How do I change a user's phone number or roles?
+  - id: batchDeleteUsers
+    intent: Delete several users at once
+    question: Can I remove many users in one request?
+  - id: getUserById
+    intent: Get a user's details
+    question: What are the details of a specific user?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a single user?
+  - id: searchUsers
+    intent: Search users
+    question: How do I find users matching a search criteria?
+  phrasing_ops: 5
   slug: edfapay-inc-user-management-api
 artifact_total: 22
 asyncapis:
@@ -112,7 +244,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/edfapay-inc/capabilities/edfapay-inc-capability-edges.yml
-  title: ''
+  title: EdfaPay Business Capability Map
   type: CapabilityMap
   url: capabilities/edfapay-inc-capability-edges.yml
 - group: other
@@ -287,7 +419,7 @@ overview: 'EdfaPay publishes 2 API contracts, indexed on the [APIs.io](https://a
 
 
   EdfaPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 28 more developer resources.'
-random_paper: 25
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -303,14 +435,14 @@ rules:
   slug: edfapay-inc-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 50.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.16
+      contribution: 2.21
       facet: regulatory
       mean: 19.5
-      score: 33.9
+      score: 34.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -320,7 +452,7 @@ score:
       weight: 0.1
     base: 49.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.75
+    uncapped: 50.79
   coverage:
     artifact_dirs: 32
     catalog_earned: 41.5
@@ -328,7 +460,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
@@ -344,7 +476,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 51.1
+  previous_composite: 50.7
   provenance:
     conformance: first-party
     contracts:
@@ -359,9 +491,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

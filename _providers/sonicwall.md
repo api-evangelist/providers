@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -69,31 +73,31 @@ common:
   type: Documentation
   url: https://www.sonicwall.com/support/technical-documentation
 - group: docs
-  title: ''
+  title: SonicOS API Reference
   type: Documentation
   url: https://www.sonicwall.com/support/technical-documentation/sonicwall-sonicos-api
 - group: docs
-  title: ''
+  title: Capture ATP
   type: Documentation
   url: https://www.sonicwall.com/products/firewalls/security-services/capture-advanced-threat-protection
 - group: docs
-  title: ''
+  title: Cloud Secure Edge
   type: Documentation
   url: https://www.sonicwall.com/products/cloud-secure-edge
 - group: docs
-  title: ''
+  title: NSv Virtual Firewalls
   type: Documentation
   url: https://www.sonicwall.com/products/firewalls/virtual
 - group: other
-  title: ''
+  title: TZ Series Firewalls
   type: Product
   url: https://www.sonicwall.com/products/firewalls/entry-level
 - group: other
-  title: ''
+  title: NSa Series Firewalls
   type: Product
   url: https://www.sonicwall.com/products/firewalls/mid-range
 - group: other
-  title: ''
+  title: NSsp Series Firewalls
   type: Product
   url: https://www.sonicwall.com/products/firewalls/high-end
 - group: operate
@@ -105,7 +109,7 @@ common:
   type: Community
   url: https://community.sonicwall.com/
 - group: start
-  title: ''
+  title: MySonicWall Account
   type: Signup
   url: https://www.mysonicwall.com/
 - group: operate
@@ -113,7 +117,7 @@ common:
   type: StatusPage
   url: https://status.sonicwall.com/
 - group: auth
-  title: ''
+  title: PSIRT
   type: SecurityAdvisory
   url: https://psirt.global.sonicwall.com/
 - group: company
@@ -121,7 +125,7 @@ common:
   type: Blog
   url: https://blog.sonicwall.com/en-us/
 - group: other
-  title: ''
+  title: SonicWall Capture Labs
   type: ThreatIntelligence
   url: https://securitynews.sonicwall.com/
 - group: commercial
@@ -153,31 +157,31 @@ common:
   type: GitHubOrganization
   url: https://github.com/sonicwall
 - group: build
-  title: ''
+  title: Capture API Python Client
   type: SDKs
   url: https://github.com/sonicwall/sonicwall-capture-api-python
 - group: build
-  title: ''
+  title: Capture API Node.js Client
   type: SDKs
   url: https://github.com/sonicwall/sonicwall-capture-api-node
 - group: build
-  title: ''
+  title: Capture API PHP Client
   type: SDKs
   url: https://github.com/sonicwall/sonicwall-capture-api-php
 - group: build
-  title: ''
+  title: SonicOS Automation Scripts
   type: Tools
   url: https://github.com/sonicwall/sonicos-automation
 - group: build
-  title: ''
+  title: Capture Client RMM Integrations
   type: Tools
   url: https://github.com/sonicwall/sonicwall-captureclient-rmm
 - group: build
-  title: ''
+  title: NSv AWS CloudFormation Templates
   type: InfrastructureAsCode
   url: https://github.com/sonicwall/sonicwall-nsv-aws-cf-templates
 - group: build
-  title: ''
+  title: NSv Azure Resource Manager Templates
   type: InfrastructureAsCode
   url: https://github.com/sonicwall/sonicwall-nsv-azure-templates
 - group: company
@@ -185,7 +189,7 @@ common:
   type: Partners
   url: https://www.sonicwall.com/partners
 - group: learn
-  title: ''
+  title: SonicWall University
   type: Training
   url: https://www.sonicwall.com/partners/sonicwall-university
 created: '2026-05-25'
@@ -201,21 +205,21 @@ overview: 'SonicWall is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   SonicWall''s developer surface includes developer portal, documentation, support, signup flow, engineering blog, YouTube channel, tooling, and 28 more developer resources.'
-random_paper: 20
+random_paper: 12
 score:
   band: emerging
-  composite: 11.3
+  composite: 11.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.77
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 3.3
       weight: 0.15
     base: 13.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.34
+    uncapped: 11.84
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -223,7 +227,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.5
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
@@ -231,17 +235,17 @@ score:
     developer_ergonomics: 25.6
     discoverability: 48.2
     operational_transparency: 11.9
-  previous_composite: 16.3
+  previous_composite: 11.3
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -19,7 +19,7 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-12-12'
+  score: 41.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -103,7 +107,7 @@ apis:
   description: Cross-product event subscriptions and deliveries.
   name: Planning Center Webhooks API
   slug: planning-center-webhooks-api
-artifact_total: 30
+artifact_total: 34
 collections:
 - collection_type: open
   name: Planning Center Calendar API
@@ -136,6 +140,16 @@ collections:
   name: Planning Center API
   slug: open-planning-center
 common:
+- group: agent
+  href: https://artifacts.apis.io/planning-center/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/planning-center/lifecycle/planning-center-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/planning-center-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/planning-center/rules/planning-center-rules.yml
   title: ''
@@ -242,7 +256,7 @@ common:
   url: https://api.planningcenteronline.com/docs
 - group: other
   href: https://artifacts.apis.io/planning-center/capabilities/planning-center-capability-edges.yml
-  title: ''
+  title: Planning Center Business Capability Map
   type: CapabilityMap
   url: capabilities/planning-center-capability-edges.yml
 - group: agent
@@ -346,12 +360,12 @@ overview: 'Planning Center publishes 1 API contract, indexed on the [APIs.io](ht
   The Planning Center catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Planning Center''s developer surface includes support, signup flow, pricing, getting-started guide, changelog, authentication, documentation, and 31 more developer resources.'
+  Planning Center''s developer surface includes support, signup flow, pricing, getting-started guide, changelog, authentication, documentation, and 33 more developer resources.'
 plans:
 - name: Planning Center Plans Pricing
   plan_count: 5
   slug: planning-center-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Planning Center Rate Limits
@@ -376,14 +390,14 @@ scopes:
   summary_line: 8 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.4
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -391,25 +405,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.63
+    base: 53.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.43
+    uncapped: 57.72
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 22.4
+  delta: 0.3
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
     contract_quality: 53.9
-    developer_ergonomics: 64.0
+    developer_ergonomics: 65.7
     discoverability: 66.1
     operational_transparency: 47.6
-  previous_composite: 35.0
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -419,15 +433,16 @@ score:
       marker_coverage: 0.0
       total: 9
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -449,6 +464,16 @@ security:
   name: Planning Center Trust Center
   slug: planning-center-trust-center
   summary_line: SOC 2, PCI DSS, GDPR
+skill_count: 4
+skills:
+- name: planning-center-add-group-member
+  slug: planning-center-add-group-member
+- name: planning-center-get-plan-details
+  slug: planning-center-get-plan-details
+- name: planning-center-giving-create-donation
+  slug: planning-center-giving-create-donation
+- name: planning-center-people-create-and-retrieve
+  slug: planning-center-people-create-and-retrieve
 slug: planning-center
 tags:
 - Church Management

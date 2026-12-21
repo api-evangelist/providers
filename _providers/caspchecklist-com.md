@@ -39,7 +39,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/caspchecklist-com/capabilities/caspchecklist-com-capability-edges.yml
-  title: ''
+  title: CASP Checklist Business Capability Map
   type: CapabilityMap
   url: capabilities/caspchecklist-com-capability-edges.yml
 - group: agent
@@ -157,7 +157,7 @@ overview: 'CASP Checklist publishes 1 API contract, indexed on the [APIs.io](htt
 
 
   CASP Checklist''s developer surface includes authentication and 20 more developer resources.'
-random_paper: 5
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 90

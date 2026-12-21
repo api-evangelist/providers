@@ -12,39 +12,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-12-12'
+  score: 38.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -77,28 +81,6 @@ apis:
     question: What benefits elections are currently active for an employee?
   phrasing_ops: 1
   slug: ukg-benefits-api
-- baseURL: https://service.ultipro.com
-  baseurl_source: declared
-  description: Employee records and demographic data
-  name: UKG Employees API
-  phrasing_intents:
-  - id: listEmployeeIds
-    intent: List employee identifiers
-    question: Which employee IDs can my service account see?
-  - id: listEmployees
-    intent: List employees with demographic data
-    question: What demographic and employment details are available for each employee?
-  - id: getEmployee
-    intent: Retrieve a single employee's HCM record
-    question: How do I pull the full HCM profile for one employee using their employee ID?
-  - id: getEmployeeJobs
-    intent: Get an employee's job history
-    question: What jobs has an employee held over time?
-  - id: listWfmEmployees
-    intent: List workforce management employees
-    question: Which employees are tracked in the workforce management system?
-  phrasing_ops: 5
-  slug: ukg-employees-api
 - baseURL: https://service.ultipro.com
   baseurl_source: declared
   description: Departments, locations, and cost centers
@@ -167,6 +149,28 @@ apis:
     question: How do I record a clock-in for an employee?
   phrasing_ops: 3
   slug: ukg-timekeeping-api
+- baseURL: https://service.ultipro.com
+  baseurl_source: declared
+  description: Employee records and demographic data
+  name: UKG Employees API
+  phrasing_intents:
+  - id: listEmployeeIds
+    intent: List employee identifiers
+    question: Which employee IDs can my service account see?
+  - id: listEmployees
+    intent: List employees with demographic data
+    question: What demographic and employment details are available for each employee?
+  - id: getEmployee
+    intent: Retrieve a single employee's HCM record
+    question: How do I pull the full HCM profile for one employee using their employee ID?
+  - id: getEmployeeJobs
+    intent: Get an employee's job history
+    question: What jobs has an employee held over time?
+  - id: listWfmEmployees
+    intent: List workforce management employees
+    question: Which employees are tracked in the workforce management system?
+  phrasing_ops: 5
+  slug: ukg-employees-api
 arazzos:
 - description: Locate an employee and audit their active benefits elections.
   name: UKG Pro HCM Benefits Enrollment Audit
@@ -204,7 +208,11 @@ arazzos:
 - description: Resolve an employee, pull their timecards, and branch on approval status.
   name: UKG Pro WFM Timecard Period Review
   slug: ukg-timecard-period-review-workflow
-artifact_total: 121
+artifact_total: 126
+asyncapis:
+- description: ''
+  name: Ukg Webhooks
+  slug: ukg-webhooks
 collections:
 - collection_type: postman
   name: UKG Pro HCM API
@@ -243,9 +251,160 @@ collections:
   name: UKG Pro HCM Accruals Timekeeping API
   slug: open-ukg-timekeeping-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/ukg/changelog/ukg-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/ukg-changelog.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.ukg.com/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ukg.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.ukg.com/products/ukg-ready/plans
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.ukg.com/talk/docs/quick-start
+- group: design
+  href: https://artifacts.apis.io/ukg/rules/ukg-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ukg-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ukg/rules/ukg-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ukg-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ukg/rules/ukg-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ukg-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ukg/json-ld/ukg-pro-wfm-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ukg-pro-wfm-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ukg/json-ld/ukg-pro-hcm-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ukg-pro-hcm-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ukg/json-ld/ukg-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ukg-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ukg/vocabulary/ukg-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ukg-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ukg/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ukg/asyncapi/ukg-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/ukg-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/ukg/data-model/ukg-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ukg-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://hackerone.com/ukg_vdp
+- group: operate
+  href: https://artifacts.apis.io/ukg/lifecycle/ukg-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/ukg-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/ukg/lifecycle/ukg-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/ukg-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/ukg/errors/ukg-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ukg-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ukg/conformance/ukg-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ukg-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ukg/overlays/ukg-accruals-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ukg-accruals-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/ukg/llms/ukg-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ukg-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/ukg/well-known/ukg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ukg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ukg/well-known/ukg-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ukg-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ukg/hosts/ukg-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ukg-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ukg/integrations/ukg-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ukg-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ukg/vendors/ukg-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ukg-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://aspire.ukg.com/event/Aspire2027/register
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ukg.com/company/newsroom
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.ukg.com/general/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.ukg.com/talk/reference/welcome-to-the-ukg-talk-api
+- group: auth
+  href: https://artifacts.apis.io/ukg/security/ukg-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/ukg-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/ukg/capabilities/ukg-capability-edges.yml
-  title: ''
+  title: UKG Business Capability Map
   type: CapabilityMap
   url: capabilities/ukg-capability-edges.yml
 - group: commercial
@@ -284,62 +443,62 @@ common:
   url: https://www.postman.com/kinlaneapi/ukg/overview
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-benefits-enrollment-audit-workflow.yml
-  title: ''
+  title: UKG Pro HCM Benefits Enrollment Audit
   type: Arazzo
   url: arazzo/ukg-benefits-enrollment-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-clock-in-and-verify-workflow.yml
-  title: ''
+  title: UKG Pro WFM Clock In and Verify
   type: Arazzo
   url: arazzo/ukg-clock-in-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-cross-system-employee-reconcile-workflow.yml
-  title: ''
+  title: UKG Cross-System Employee Reconcile
   type: Arazzo
   url: arazzo/ukg-cross-system-employee-reconcile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-daily-attendance-reconcile-workflow.yml
-  title: ''
+  title: UKG Pro WFM Daily Attendance Reconcile
   type: Arazzo
   url: arazzo/ukg-daily-attendance-reconcile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-employee-360-profile-workflow.yml
-  title: ''
+  title: UKG Pro HCM Employee 360 Profile
   type: Arazzo
   url: arazzo/ukg-employee-360-profile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-employee-roster-bootstrap-workflow.yml
-  title: ''
+  title: UKG Pro HCM Employee Roster Bootstrap
   type: Arazzo
   url: arazzo/ukg-employee-roster-bootstrap-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-new-hire-org-placement-workflow.yml
-  title: ''
+  title: UKG Pro HCM New Hire Org Placement
   type: Arazzo
   url: arazzo/ukg-new-hire-org-placement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-payroll-statement-review-workflow.yml
-  title: ''
+  title: UKG Pro HCM Payroll Statement Review
   type: Arazzo
   url: arazzo/ukg-payroll-statement-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-pto-balance-and-schedule-workflow.yml
-  title: ''
+  title: UKG Pro WFM PTO Balance and Schedule Check
   type: Arazzo
   url: arazzo/ukg-pto-balance-and-schedule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-schedule-coverage-check-workflow.yml
-  title: ''
+  title: UKG Pro WFM Schedule Coverage Check
   type: Arazzo
   url: arazzo/ukg-schedule-coverage-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-submit-personnel-change-workflow.yml
-  title: ''
+  title: UKG Pro HCM Submit Personnel Change
   type: Arazzo
   url: arazzo/ukg-submit-personnel-change-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ukg/arazzo/ukg-timecard-period-review-workflow.yml
-  title: ''
+  title: UKG Pro WFM Timecard Period Review
   type: Arazzo
   url: arazzo/ukg-timecard-period-review-workflow.yml
 - group: build
@@ -366,34 +525,14 @@ common:
   title: ''
   type: Blog
   url: https://www.ukg.com/blog
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.ukg.com/pricing
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.ukg.com/legal/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.ukg.com/legal/privacy-policy
 - group: operate
   title: ''
   type: Support
   url: https://support.ukg.com
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://developer.ukg.com/general/docs/getting-started
 - group: auth
   title: ''
   type: Authentication
   url: https://developer.ukg.com/hcm/docs/authentication
-- group: start
-  title: ''
-  type: Signup
-  url: https://www.ukg.com/contact-us
 - group: design
   href: https://artifacts.apis.io/ukg/rules/ukg-spectral-rules.yml
   title: ''
@@ -404,6 +543,14 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/ukg-vocabulary.yaml
+coverage:
+  checked: '2026-12-11'
+  detail: Developer hub pages are HTML only and no OpenAPI/GraphQL spec is publicly accessible.
+  evidence:
+  - status: 200
+    url: https://developer.ukg.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-02-08'
 description: UKG (Ultimate Kronos Group) is an enterprise human capital management (HCM) and workforce management platform serving over 80,000 organizations worldwide. The UKG Pro suite includes HCM APIs for employee data, payroll, benefits, and personnel actions, plus WFM APIs for time and labor management, scheduling, accruals, and attendance. The UKG Developer Hub provides REST APIs, webhook subscriptions, and People Fabric APIs for building HR integrations, payroll connectors, and workforce analytics applications.
 examples:
@@ -611,6 +758,10 @@ json_structures:
   property_count: 8
   slug: pro-wfm-wfm-employee-structure
 jsonld:
+- class_count: 18
+  name: Ukg Context
+  property_count: 85
+  slug: ukg-context
 - class_count: 13
   name: Ukg Pro Hcm Context
   property_count: 62
@@ -624,18 +775,18 @@ modified: '2026-05-19'
 name: UKG
 nav: Providers
 network: true
-overview: 'UKG is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Accruals API, Benefits API, Employees API, and 6 more. Tagged areas include HCM, Workforce Management, Human Resources, Payroll, and Time and Attendance.
+overview: 'UKG is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Accruals API, Benefits API, Organization API, and 6 more. Tagged areas include HCM, Workforce Management, Human Resources, Payroll, and Time and Attendance.
 
 
-  The UKG catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The UKG catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  UKG''s developer surface includes authentication, documentation, developer portal, engineering blog, pricing, support, getting-started guide, and 28 more developer resources.'
+  UKG''s developer surface includes changelog, pricing, getting-started guide, signup flow, API reference, authentication, documentation, and 55 more developer resources.'
 plans:
 - name: UKG Plans Pricing
   plan_count: 1
   slug: ukg-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: UKG Rate Limits
@@ -653,6 +804,18 @@ rules:
     warn: 3
   slug: ukg-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 114
+  extends:
+  - spectral:oas
+  name: UKG API Rules
+  rule_count: 73
+  severity_counts:
+    error: 68
+    hint: 0
+    info: 2
+    warn: 3
+  slug: ukg-rules
+- authorship: generated
   effective_rule_count: 75
   extends:
   - spectral:oas
@@ -665,15 +828,15 @@ rules:
     warn: 15
   slug: ukg-spectral-rules
 score:
-  band: thin
-  composite: 31.2
+  band: developing
+  composite: 42.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.2
+      contribution: 0.87
       facet: regulatory
       mean: 18.8
-      score: 10.8
+      score: 24.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -681,47 +844,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.07
+    base: 42.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.16
+    uncapped: 42.25
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 38
     catalog_earned: 73.0
     catalog_earned_first_party: 0.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 11.1
   facets:
     access_clarity: 14.9
-    contract_governance: 27.3
-    contract_quality: 34.7
-    developer_ergonomics: 48.8
-    discoverability: 71.4
-    operational_transparency: 9.5
+    contract_governance: 31.8
+    contract_quality: 39.5
+    developer_ergonomics: 50.6
+    discoverability: 91.1
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.4
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 10
       marker_coverage: 100.0
       total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -734,7 +900,15 @@ security:
 - kind: domain-security
   name: UKG Domain Security
   slug: ukg-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: UKG Vulnerability Disclosure
+  slug: ukg-vulnerability-disclosure
+  summary_line: Hackerone · security.txt · contact published
+skill_count: 1
+skills:
+- name: ukg-timekeeping-fetch-and-punch
+  slug: ukg-timekeeping-fetch-and-punch
 slug: ukg
 solutions:
 - description: Enterprise HCM platform for mid-market and enterprise organizations with full HR, payroll, and talent capabilities.

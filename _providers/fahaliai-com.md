@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -110,7 +114,7 @@ artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/fahaliai-com/capabilities/fahaliai-com-capability-edges.yml
-  title: ''
+  title: Fahali Enterprise Business Capability Map
   type: CapabilityMap
   url: capabilities/fahaliai-com-capability-edges.yml
 - group: agent
@@ -262,7 +266,7 @@ plans:
 - name: Fahali Enterprise Plans Pricing
   plan_count: 9
   slug: fahaliai-com-plans-pricing
-random_paper: 3
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -278,14 +282,14 @@ rules:
   slug: fahaliai-com-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 46.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.74
+      contribution: 2.59
       facet: regulatory
       mean: 20.6
-      score: 38.9
+      score: 37.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -295,15 +299,15 @@ score:
       weight: 0.1
     base: 44.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.87
+    uncapped: 46.72
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 65.8
     catalog_earned_first_party: 12.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
@@ -317,7 +321,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.9
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -337,9 +341,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -163,7 +167,7 @@ common:
   url: plans/mastra-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/mastra/capabilities/mastra-capability-edges.yml
-  title: ''
+  title: Mastra Business Capability Map
   type: CapabilityMap
   url: capabilities/mastra-capability-edges.yml
 - group: agent
@@ -214,7 +218,7 @@ common:
   type: GitHubOrg
   url: https://github.com/mastra-ai
 - group: operate
-  title: ''
+  title: GitHub Releases
   type: ChangeLog
   url: https://github.com/mastra-ai/mastra/releases
 - group: commercial
@@ -222,7 +226,7 @@ common:
   type: Pricing
   url: https://mastra.ai/pricing
 - group: build
-  title: ''
+  title: npm @mastra Org
   type: PackageManager
   url: https://www.npmjs.com/org/mastra
 - group: build
@@ -234,7 +238,7 @@ common:
   type: Templates
   url: https://mastra.ai/templates
 - group: operate
-  title: ''
+  title: Discord
   type: Community
   url: https://discord.gg/BTYqqHKUrf
 - group: company
@@ -246,19 +250,19 @@ common:
   type: YouTube
   url: https://www.youtube.com/@mastra-ai
 - group: learn
-  title: ''
+  title: Mastra MCP Course
   type: Course
   url: https://mastra.ai/course
 - group: other
-  title: ''
+  title: Principles of Building AI Agents
   type: Book
   url: https://mastra.ai/book
 - group: other
-  title: ''
+  title: Agent Hour
   type: Podcast
   url: https://mastra.ai/agent-hour
 - group: commercial
-  title: ''
+  title: Apache 2.0 + Mastra Enterprise License
   type: License
   url: https://github.com/mastra-ai/mastra/blob/main/LICENSE.md
 - group: other
@@ -275,11 +279,11 @@ common:
   type: DataLicense
   url: data-license/mastra-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://mastra.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://mastra.ai/.well-known/skills/index.json
 created: '2026-01-02'
@@ -309,7 +313,7 @@ plans:
 - name: Mastra Plans Pricing
   plan_count: 5
   slug: mastra-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Mastra Rate Limits
@@ -329,14 +333,14 @@ rules:
   slug: mastra-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -0.87
       facet: regulatory
       mean: 15.1
-      score: 5.5
+      score: 9.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -346,7 +350,7 @@ score:
       weight: 0.1
     base: 41.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.62
+    uncapped: 42.19
   coverage:
     artifact_dirs: 23
     catalog_earned: 54.5
@@ -354,7 +358,7 @@ score:
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.6
   facets:
     access_clarity: 42.6
     contract_governance: 13.6
@@ -362,7 +366,7 @@ score:
     developer_ergonomics: 45.8
     discoverability: 64.3
     operational_transparency: 26.2
-  previous_composite: 40.6
+  previous_composite: 41.6
   provenance:
     agentic_access: derived
     contracts:
@@ -375,9 +379,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: SocialBee platform API for managing social media posts, content categories, scheduling, recycling evergreen content, and accessing analytics across major social networks. Currently accessible via Zapi
@@ -198,6 +202,10 @@ common:
   title: ''
   type: Login
   url: https://app.socialbee.com/login
+- group: build
+  title: ''
+  type: Integrations
+  url: https://socialbee.com/integrations/
 - group: other
   href: https://artifacts.apis.io/socialbee/privacy/socialbee-privacy-policy.yml
   title: ''
@@ -226,7 +234,7 @@ network: true
 overview: 'SocialBee is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Social Media Management, Content Scheduling, Content Recycling, Social Media Analytics, and AI Caption Generation.
 
 
-  SocialBee''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, and 26 more developer resources.'
+  SocialBee''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, and 27 more developer resources.'
 plans:
 - name: SocialBee Plans Pricing
   plan_count: 11
@@ -234,7 +242,7 @@ plans:
 - name: SocialBee Price Estimates
   plan_count: 0
   slug: socialbee-price-estimates
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 6
   name: SocialBee Rate Limits
@@ -265,7 +273,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
@@ -273,7 +281,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 75.0
     operational_transparency: 71.4
-  previous_composite: 42.9
+  previous_composite: 42.8
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -283,8 +291,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -299,7 +307,7 @@ security:
 - kind: domain-security
   name: SocialBee Domain Security
   slug: socialbee-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: SocialBee Vulnerability Disclosure
   slug: socialbee-vulnerability-disclosure

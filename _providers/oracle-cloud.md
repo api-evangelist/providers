@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 767
   human_in_the_loop: 43
@@ -887,11 +891,11 @@ common:
   url: vendors/oracle-cloud-vendors.yml
 - group: other
   href: https://artifacts.apis.io/oracle-cloud/capabilities/oracle-cloud-capability-edges.yml
-  title: ''
+  title: Oracle Cloud Infrastructure Business Capability Map
   type: CapabilityMap
   url: capabilities/oracle-cloud-capability-edges.yml
 - group: other
-  title: ''
+  title: Oracle (oracle)
   type: ParentCompany
   url: https://www.oracle.com/
 - group: commercial
@@ -954,92 +958,92 @@ common:
   url: https://www.postman.com/kinlaneapi/oracle-cloud-infrastructure/overview
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-add-secured-subnet-workflow.yml
-  title: ''
+  title: Oracle Cloud Add Secured Subnet
   type: Arazzo
   url: arazzo/oracle-cloud-add-secured-subnet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-create-bucket-and-upload-object-workflow.yml
-  title: ''
+  title: Oracle Cloud Create Bucket And Upload Object
   type: Arazzo
   url: arazzo/oracle-cloud-create-bucket-and-upload-object-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-create-metric-alarm-workflow.yml
-  title: ''
+  title: Oracle Cloud Create Metric Alarm
   type: Arazzo
   url: arazzo/oracle-cloud-create-metric-alarm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-deploy-and-invoke-function-workflow.yml
-  title: ''
+  title: Oracle Cloud Deploy And Invoke Function
   type: Arazzo
   url: arazzo/oracle-cloud-deploy-and-invoke-function-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-find-image-and-launch-instance-workflow.yml
-  title: ''
+  title: Oracle Cloud Find Image And Launch Instance
   type: Arazzo
   url: arazzo/oracle-cloud-find-image-and-launch-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-launch-instance-with-volume-workflow.yml
-  title: ''
+  title: Oracle Cloud Launch Instance With Attached Volume
   type: Arazzo
   url: arazzo/oracle-cloud-launch-instance-with-volume-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-onboard-iam-user-workflow.yml
-  title: ''
+  title: Oracle Cloud Onboard IAM User
   type: Arazzo
   url: arazzo/oracle-cloud-onboard-iam-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-provision-autonomous-database-workflow.yml
-  title: ''
+  title: Oracle Cloud Provision Autonomous Database
   type: Arazzo
   url: arazzo/oracle-cloud-provision-autonomous-database-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-provision-oke-cluster-workflow.yml
-  title: ''
+  title: Oracle Cloud Provision OKE Cluster With Node Pool
   type: Arazzo
   url: arazzo/oracle-cloud-provision-oke-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-provision-vcn-network-workflow.yml
-  title: ''
+  title: Oracle Cloud Provision VCN Network
   type: Arazzo
   url: arazzo/oracle-cloud-provision-vcn-network-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-resize-instance-shape-workflow.yml
-  title: ''
+  title: Oracle Cloud Resize Instance Shape
   type: Arazzo
   url: arazzo/oracle-cloud-resize-instance-shape-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-restart-autonomous-database-workflow.yml
-  title: ''
+  title: Oracle Cloud Restart Autonomous Database
   type: Arazzo
   url: arazzo/oracle-cloud-restart-autonomous-database-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-share-object-via-par-workflow.yml
-  title: ''
+  title: Oracle Cloud Share Object Via Preauthenticated Request
   type: Arazzo
   url: arazzo/oracle-cloud-share-object-via-par-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-stop-and-terminate-instance-workflow.yml
-  title: ''
+  title: Oracle Cloud Stop And Terminate Instance
   type: Arazzo
   url: arazzo/oracle-cloud-stop-and-terminate-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-summarize-instance-cpu-metrics-workflow.yml
-  title: ''
+  title: Oracle Cloud Summarize Instance CPU Metrics
   type: Arazzo
   url: arazzo/oracle-cloud-summarize-instance-cpu-metrics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-teardown-functions-application-workflow.yml
-  title: ''
+  title: Oracle Cloud Teardown Functions Application
   type: Arazzo
   url: arazzo/oracle-cloud-teardown-functions-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-teardown-oke-cluster-workflow.yml
-  title: ''
+  title: Oracle Cloud Teardown OKE Cluster
   type: Arazzo
   url: arazzo/oracle-cloud-teardown-oke-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-cloud/arazzo/oracle-cloud-teardown-vcn-network-workflow.yml
-  title: ''
+  title: Oracle Cloud Teardown VCN Network
   type: Arazzo
   url: arazzo/oracle-cloud-teardown-vcn-network-workflow.yml
 - group: company
@@ -2690,7 +2694,7 @@ plans:
 - name: Oracle Cloud Infrastructure Plans Pricing
   plan_count: 10
   slug: oracle-cloud-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Oracle Cloud Infrastructure Rate Limits
@@ -2733,14 +2737,14 @@ rules:
   slug: oracle-cloud-spectral-rules
 score:
   band: exemplar
-  composite: 76.4
+  composite: 76.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -2750,7 +2754,7 @@ score:
       weight: 0.1
     base: 70.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.41
+    uncapped: 76.62
   coverage:
     artifact_dirs: 50
     catalog_earned: 84.0
@@ -2758,7 +2762,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 45.5
@@ -2766,7 +2770,7 @@ score:
     developer_ergonomics: 84.3
     discoverability: 76.7
     operational_transparency: 57.1
-  previous_composite: 76.3
+  previous_composite: 76.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2782,9 +2786,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-12-12'
+  score: 37.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 0
@@ -538,7 +542,7 @@ arazzos:
 - description: Create a run group, start a run inside it, and poll the run to completion.
   name: Amazon HealthOmics Run a Workflow in a Run Group
   slug: amazon-healthomics-run-workflow-in-group-workflow
-artifact_total: 1299
+artifact_total: 1305
 collections:
 - collection_type: postman
   name: Amazon Omics AnnotationStore API
@@ -766,52 +770,52 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-healthomics/overview
 - group: design
   href: https://artifacts.apis.io/amazon-healthomics/arazzo/amazon-healthomics-activate-read-set-workflow.yml
-  title: ''
+  title: Amazon HealthOmics Activate an Archived Read Set
   type: Arazzo
   url: arazzo/amazon-healthomics-activate-read-set-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthomics/arazzo/amazon-healthomics-export-read-set-workflow.yml
-  title: ''
+  title: Amazon HealthOmics Export a Read Set to S3
   type: Arazzo
   url: arazzo/amazon-healthomics-export-read-set-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthomics/arazzo/amazon-healthomics-import-annotations-workflow.yml
-  title: ''
+  title: Amazon HealthOmics Import Annotations
   type: Arazzo
   url: arazzo/amazon-healthomics-import-annotations-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthomics/arazzo/amazon-healthomics-import-read-set-workflow.yml
-  title: ''
+  title: Amazon HealthOmics Import Read Set
   type: Arazzo
   url: arazzo/amazon-healthomics-import-read-set-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthomics/arazzo/amazon-healthomics-import-reference-workflow.yml
-  title: ''
+  title: Amazon HealthOmics Import Reference Genome
   type: Arazzo
   url: arazzo/amazon-healthomics-import-reference-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthomics/arazzo/amazon-healthomics-import-variants-workflow.yml
-  title: ''
+  title: Amazon HealthOmics Import Variants
   type: Arazzo
   url: arazzo/amazon-healthomics-import-variants-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthomics/arazzo/amazon-healthomics-inspect-run-task-workflow.yml
-  title: ''
+  title: Amazon HealthOmics Inspect a Run Task
   type: Arazzo
   url: arazzo/amazon-healthomics-inspect-run-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthomics/arazzo/amazon-healthomics-provision-genomics-stores-workflow.yml
-  title: ''
+  title: Amazon HealthOmics Provision Genomics Stores
   type: Arazzo
   url: arazzo/amazon-healthomics-provision-genomics-stores-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthomics/arazzo/amazon-healthomics-run-private-workflow.yml
-  title: ''
+  title: Amazon HealthOmics Run a Private Workflow
   type: Arazzo
   url: arazzo/amazon-healthomics-run-private-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-healthomics/arazzo/amazon-healthomics-run-workflow-in-group-workflow.yml
-  title: ''
+  title: Amazon HealthOmics Run a Workflow in a Run Group
   type: Arazzo
   url: arazzo/amazon-healthomics-run-workflow-in-group-workflow.yml
 - group: start
@@ -872,6 +876,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-healthomics-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-healthomics/terms/amazon-healthomics-terms-of-service.yml
   title: ''
@@ -1518,6 +1526,19 @@ finops:
   slug: amazon-healthomics-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-healthomics.png
+integrations:
+- description: Import and export omics data using S3 as the primary data source and destination.
+  name: Amazon S3
+- description: Control access to HealthOmics resources using IAM roles and policies.
+  name: AWS IAM
+- description: Monitor HealthOmics workflows and storage operations through CloudWatch metrics.
+  name: Amazon CloudWatch
+- description: Govern and secure genomic data lake access using Lake Formation permissions.
+  name: AWS Lake Formation
+- description: Query genomic annotation and variant data stored in HealthOmics using Athena.
+  name: Amazon Athena
+- description: Supplement HealthOmics workflows with custom compute jobs using AWS Batch.
+  name: AWS Batch
 json_schemas:
 - name: AcceptShareRequest
   property_count: 1
@@ -4594,7 +4615,7 @@ overview: 'Amazon HealthOmics is listed with 20 APIs on the [APIs.io](https://ap
   The Amazon HealthOmics catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon HealthOmics'' developer surface includes signup flow, changelog, getting-started guide, authentication, developer portal, documentation, support, and 52 more developer resources.'
+  Amazon HealthOmics'' developer surface includes signup flow, changelog, getting-started guide, authentication, developer portal, documentation, support, and 53 more developer resources.'
 plans:
 - name: Amazon HealthOmics Plans Pricing
   plan_count: 11
@@ -4602,7 +4623,7 @@ plans:
 - name: Amazon HealthOmics Price Estimates
   plan_count: 0
   slug: amazon-healthomics-price-estimates
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 28
   name: Amazon HealthOmics Rate Limits
@@ -4645,14 +4666,14 @@ rules:
   slug: amazon-healthomics-spectral-rules
 score:
   band: exemplar
-  composite: 80.6
+  composite: 80.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 2.63
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 29.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -4662,7 +4683,7 @@ score:
       weight: 0.1
     base: 77.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.59
+    uncapped: 80.82
   coverage:
     artifact_dirs: 43
     catalog_earned: 93.0
@@ -4670,7 +4691,7 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -4683,7 +4704,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.0
+  previous_composite: 80.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4698,9 +4719,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

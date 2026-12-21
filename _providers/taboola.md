@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -447,7 +451,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/taboola/capabilities/taboola-capability-edges.yml
-  title: ''
+  title: Taboola Business Capability Map
   type: CapabilityMap
   url: capabilities/taboola-capability-edges.yml
 - group: company
@@ -491,27 +495,27 @@ common:
   type: Documentation
   url: https://developers.taboola.com/backstage-api/reference
 - group: docs
-  title: ''
+  title: Backstage API llms.txt index
   type: Documentation
   url: https://developers.taboola.com/backstage-api/llms.txt
 - group: auth
-  title: ''
+  title: Authentication Basics
   type: Authentication
   url: https://developers.taboola.com/backstage-api/reference/authentication-basics
 - group: auth
-  title: ''
+  title: OAuth Client Credentials Flow
   type: Authentication
   url: https://developers.taboola.com/backstage-api/reference/client-credentials-flow
 - group: auth
-  title: ''
+  title: Getting An Access Token
   type: Authentication
   url: https://developers.taboola.com/backstage-api/reference/getting-an-access-token
 - group: auth
-  title: ''
+  title: OAuth Token Endpoint
   type: Authentication
   url: https://backstage.taboola.com/backstage/oauth/token
 - group: other
-  title: ''
+  title: Backstage API Base URL
   type: BaseURL
   url: https://backstage.taboola.com/backstage/api/1.0
 - group: build
@@ -519,43 +523,43 @@ common:
   type: GitHubOrganization
   url: https://github.com/taboola
 - group: build
-  title: ''
+  title: Backstage API Java Client
   type: SDKs
   url: https://github.com/taboola/backstage-api-java-client
 - group: build
-  title: ''
+  title: Realize MCP Server
   type: Tools
   url: https://github.com/taboola/realize-mcp
 - group: build
-  title: ''
+  title: Taboola iOS SDK (SwiftPM)
   type: SDKs
   url: https://github.com/taboola/taboola-spm-ios-sdk
 - group: build
-  title: ''
+  title: Taboola Android SDK
   type: SDKs
   url: https://github.com/taboola/taboola-android
 - group: build
-  title: ''
+  title: Taboola Flutter Example
   type: SDKs
   url: https://github.com/taboola/taboola-flutter-example
 - group: build
-  title: ''
+  title: Taboola iOS SDK Examples
   type: CodeExamples
   url: https://github.com/taboola/ios-sdk-examples
 - group: build
-  title: ''
+  title: Taboola Android SDK V4 Examples
   type: CodeExamples
   url: https://github.com/taboola/android-sdk-examples-4x
 - group: build
-  title: ''
+  title: Taboola React Native Examples
   type: CodeExamples
   url: https://github.com/taboola/react-native-examples-3x
 - group: build
-  title: ''
+  title: Taboola iOS AdX Adapter
   type: SDKs
   url: https://github.com/taboola/ios-adx
 - group: build
-  title: ''
+  title: Prebid.js fork
   type: Tools
   url: https://github.com/taboola/Prebid.js
 - group: commercial
@@ -567,11 +571,11 @@ common:
   type: PrivacyPolicy
   url: https://www.taboola.com/policies/privacy-policy
 - group: auth
-  title: ''
+  title: Taboola Trust Center
   type: TrustCenter
   url: https://www.taboola.com/trust-center
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://help.taboola.com/
 - group: company
@@ -583,7 +587,7 @@ common:
   type: News
   url: https://www.taboola.com/press
 - group: company
-  title: ''
+  title: Investor Relations
   type: InvestorRelations
   url: https://investors.taboola.com/
 - group: company
@@ -599,43 +603,43 @@ common:
   type: YouTube
   url: https://www.youtube.com/user/taboola
 - group: start
-  title: ''
+  title: Realize Platform Login
   type: Login
   url: https://realize.taboola.com/
 - group: start
-  title: ''
+  title: Realize Performance Platform
   type: Portal
   url: https://www.taboola.com/products/realize
 - group: start
-  title: ''
+  title: Abby AI Ad Assistant
   type: Portal
   url: https://www.taboola.com/abby
 - group: start
-  title: ''
+  title: GenAI Ad Maker
   type: Portal
   url: https://www.taboola.com/products/genai-ad-maker
 - group: start
-  title: ''
+  title: DeeperDive
   type: Portal
   url: https://www.taboola.com/products/deeperdive
 - group: start
-  title: ''
+  title: Connexity (commerce media)
   type: Portal
   url: https://www.taboola.com/products/connexity
 - group: start
-  title: ''
+  title: Skimlinks (publisher monetization)
   type: Portal
   url: https://www.taboola.com/products/skimlinks
 - group: start
-  title: ''
+  title: Newsroom
   type: Portal
   url: https://www.taboola.com/products/newsroom
 - group: docs
-  title: ''
+  title: Mobile SDK Overview
   type: Documentation
   url: https://developers.taboola.com/taboolasdk/docs/overview
 - group: docs
-  title: ''
+  title: Dynamic Creative Overview
   type: Documentation
   url: https://developers.taboola.com/dynamic-creative/docs/overview
 - group: commercial
@@ -655,42 +659,42 @@ common:
   url: finops/taboola-finops.yml
 - group: agent
   href: https://artifacts.apis.io/taboola/llms/taboola-llms.txt
-  title: ''
+  title: Backstage API llms.txt (saved verbatim)
   type: LLMsTxt
   url: llms/taboola-llms.txt
 - group: agent
   href: https://artifacts.apis.io/taboola/well-known/taboola-well-known.yml
-  title: ''
+  title: Well-known probe (api-catalog hit)
   type: WellKnown
   url: well-known/taboola-well-known.yml
 - group: other
   href: https://artifacts.apis.io/taboola/well-known/taboola-api-catalog.json
-  title: ''
+  title: RFC 9727 API Catalog
   type: APICatalog
   url: well-known/taboola-api-catalog.json
 - group: agent
   href: https://artifacts.apis.io/taboola/mcp/taboola-mcp.yml
-  title: ''
+  title: Realize MCP Server
   type: MCPServer
   url: mcp/taboola-mcp.yml
 - group: build
   href: https://artifacts.apis.io/taboola/mcp/taboola-tool-crosswalk.yml
-  title: ''
+  title: MCP tool to Backstage operation crosswalk
   type: ToolCrosswalk
   url: mcp/taboola-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/taboola/skills/_index.yml
-  title: ''
+  title: Taboola-published Realize Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: build
   href: https://artifacts.apis.io/taboola/packages/taboola-packages.yml
-  title: ''
+  title: First-party client libraries
   type: Packages
   url: packages/taboola-packages.yml
 - group: build
   href: https://artifacts.apis.io/taboola/packages/taboola-packages.yml
-  title: ''
+  title: Official SDKs
   type: SDKs
   url: packages/taboola-packages.yml
 - group: design
@@ -700,12 +704,12 @@ common:
   url: conformance/taboola-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/taboola/security/taboola-trust-center.yml
-  title: ''
+  title: ISO/IEC 27001:2022 + ISO/IEC 27701:2019
   type: Compliance
   url: security/taboola-trust-center.yml
 - group: auth
   href: https://artifacts.apis.io/taboola/security/taboola-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability Disclosure Policy
   type: Security
   url: security/taboola-vulnerability-disclosure.yml
 - group: design
@@ -720,7 +724,7 @@ common:
   url: lifecycle/taboola-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/taboola/lifecycle/taboola-lifecycle.yml
-  title: ''
+  title: Deprecated endpoints and deprecated OAuth grant
   type: Deprecation
   url: lifecycle/taboola-lifecycle.yml
 - group: design
@@ -749,43 +753,43 @@ common:
   type: Components
   url: components/taboola-components.yml
 - group: operate
-  title: ''
+  title: Backstage API Changelog
   type: ChangeLog
   url: https://developers.taboola.com/backstage-api/changelog
 - group: operate
-  title: ''
+  title: Deprecated Endpoints
   type: Deprecation
   url: https://developers.taboola.com/backstage-api/reference/deprecated-endpoints
 - group: docs
-  title: ''
+  title: Backstage API Reference
   type: APIReference
   url: https://developers.taboola.com/backstage-api/reference
 - group: start
-  title: ''
+  title: Taboola Developer Portal
   type: DeveloperPortal
   url: https://developers.taboola.com/
 - group: start
-  title: ''
+  title: Your Account ID
   type: GettingStarted
   url: https://developers.taboola.com/backstage-api/docs/getting-account-details
 - group: auth
-  title: ''
+  title: Vulnerability Disclosure Policy
   type: Security
   url: https://policies.taboola.com/vulnerability-disclosure-policy/
 - group: agent
-  title: ''
+  title: Realize Claude/Codex plugin (Agent Skills)
   type: AgentSkill
   url: https://github.com/taboola/realize-claude-plugin
 - group: agent
-  title: ''
+  title: Realize MCP endpoint
   type: MCPServer
   url: https://mcp.realize.com/mcp
 - group: start
-  title: ''
+  title: Realize advertiser sign-up
   type: SignUp
   url: https://ads.realizeperformance.com/signup
 - group: commercial
-  title: ''
+  title: Advertise with Taboola (commercial terms are contact-driven)
   type: Pricing
   url: https://www.taboola.com/advertise/
 - group: other
@@ -799,7 +803,7 @@ common:
   type: Attestations
   url: compliance/taboola-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/taboola/realize-plugin
 created: '2026-05-25T00:00:00.000Z'
@@ -874,7 +878,7 @@ plans:
 - name: Taboola Plans Pricing
   plan_count: 2
   slug: taboola-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Taboola Rate Limits
@@ -893,14 +897,14 @@ rules:
   slug: taboola-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 71.0
+  composite: 71.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.95
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 48.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -910,7 +914,7 @@ score:
       weight: 0.1
     base: 67.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.04
+    uncapped: 71.49
   coverage:
     artifact_dirs: 39
     catalog_earned: 76.3
@@ -918,7 +922,7 @@ score:
     catalog_gap: 38.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.5
   facets:
     access_clarity: 74.5
     contract_governance: 28.0
@@ -931,7 +935,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.4
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -947,9 +951,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 48.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

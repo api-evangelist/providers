@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -54,7 +58,7 @@ agentic_access:
   operation_count: 77
   slug: red-hat-agentic-access
   summary_line: 77 operations · 27 acting
-api_count: 6
+api_count: 75
 apis:
 - description: API for managing Red Hat subscriptions, entitlements, and system registrations.
   name: Red Hat Subscription Management API
@@ -961,7 +965,7 @@ common:
   url: plans/red-hat-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/red-hat/capabilities/red-hat-capability-edges.yml
-  title: ''
+  title: Red Hat Business Capability Map
   type: CapabilityMap
   url: capabilities/red-hat-capability-edges.yml
 - group: operate
@@ -969,7 +973,7 @@ common:
   type: IssueTracker
   url: https://github.com/stolostron/rhacm-docs/issues
 - group: other
-  title: ''
+  title: Ibm
   type: ParentCompany
   url: https://apis.io/providers/ibm/
 - group: agent
@@ -1098,7 +1102,7 @@ common:
   type: Overlay
   url: overlays/red-hat-satellite-overlay.yaml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://www.redhat.com/en/blog/empower-your-ai-tools-new-agent-skills-red-hat-enterprise-linux
 - group: build
@@ -1107,72 +1111,72 @@ common:
   url: https://www.postman.com/kinlaneapi/red-hat/overview
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-aap-build-inventory-and-template-workflow.yml
-  title: ''
+  title: Red Hat Ansible Automation Platform Build Inventory and Template
   type: Arazzo
   url: arazzo/red-hat-aap-build-inventory-and-template-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-aap-launch-monitor-cancel-job-workflow.yml
-  title: ''
+  title: Red Hat Ansible Automation Platform Launch, Monitor, and Cancel Job
   type: Arazzo
   url: arazzo/red-hat-aap-launch-monitor-cancel-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-aap-provision-and-run-job-workflow.yml
-  title: ''
+  title: Red Hat Ansible Automation Platform Provision and Run Job
   type: Arazzo
   url: arazzo/red-hat-aap-provision-and-run-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-insights-inspect-system-workflow.yml
-  title: ''
+  title: Red Hat Insights Inspect a System
   type: Arazzo
   url: arazzo/red-hat-insights-inspect-system-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-insights-rule-affected-systems-workflow.yml
-  title: ''
+  title: Red Hat Insights Triage a Rule's Affected Systems
   type: Arazzo
   url: arazzo/red-hat-insights-rule-affected-systems-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-keycloak-provision-role-and-user-workflow.yml
-  title: ''
+  title: Red Hat Keycloak Provision Realm Role and User
   type: Arazzo
   url: arazzo/red-hat-keycloak-provision-role-and-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-keycloak-upsert-user-workflow.yml
-  title: ''
+  title: Red Hat Keycloak Upsert a Realm User
   type: Arazzo
   url: arazzo/red-hat-keycloak-upsert-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-openshift-configure-cluster-identity-workflow.yml
-  title: ''
+  title: Red Hat OpenShift Configure Cluster Identity Provider
   type: Arazzo
   url: arazzo/red-hat-openshift-configure-cluster-identity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-openshift-provision-cluster-workflow.yml
-  title: ''
+  title: Red Hat OpenShift Provision Cluster and Add Machine Pool
   type: Arazzo
   url: arazzo/red-hat-openshift-provision-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-quay-audit-repository-tags-workflow.yml
-  title: ''
+  title: Red Hat Quay Audit Repository Tags
   type: Arazzo
   url: arazzo/red-hat-quay-audit-repository-tags-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-quay-create-repo-tag-and-scan-workflow.yml
-  title: ''
+  title: Red Hat Quay Create Repository, Tag Image, and Scan
   type: Arazzo
   url: arazzo/red-hat-quay-create-repo-tag-and-scan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-quay-provision-org-robot-repo-workflow.yml
-  title: ''
+  title: Red Hat Quay Provision Organization Robot and Repository
   type: Arazzo
   url: arazzo/red-hat-quay-provision-org-robot-repo-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-satellite-create-content-view-workflow.yml
-  title: ''
+  title: Red Hat Satellite Create Content View
   type: Arazzo
   url: arazzo/red-hat-satellite-create-content-view-workflow.yml
 - group: design
   href: https://artifacts.apis.io/red-hat/arazzo/red-hat-satellite-host-errata-remediation-workflow.yml
-  title: ''
+  title: Red Hat Satellite Host Errata Remediation
   type: Arazzo
   url: arazzo/red-hat-satellite-host-errata-remediation-workflow.yml
 - group: design
@@ -1200,6 +1204,18 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/red-hat-quay-repository-schema.json
+- group: other
+  title: ''
+  type: Features
+  url: https://www.redhat.com/en/technologies
+- group: other
+  title: ''
+  type: UseCases
+  url: https://www.redhat.com/en/solutions
+- group: build
+  title: ''
+  type: Integrations
+  url: https://catalog.redhat.com
 - group: start
   title: ''
   type: Portal
@@ -2040,18 +2056,18 @@ modified: '2026-08-21'
 name: Red Hat
 nav: Providers
 network: true
-overview: 'Red Hat publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 75 APIs, including Streams for Apache Kafka Bridge API, Notifications API, Add-Ons API, and 72 more. Tagged areas include Red Hat, Cloud, Containers, Enterprise, and Hybrid Cloud.
+overview: 'Red Hat is listed with 75 APIs on the [APIs.io](https://apis.io/) network, including Streams for Apache Kafka Bridge API, Notifications API, Add-Ons API, and 72 more. Tagged areas include Red Hat, Cloud, Containers, Enterprise, and Hybrid Cloud.
 
 
   The Red Hat catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 7 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Red Hat''s developer surface includes getting-started guide, authentication, changelog, CLI, sandbox, developer portal, documentation, and 107 more developer resources.'
+  Red Hat''s developer surface includes getting-started guide, authentication, changelog, CLI, sandbox, developer portal, documentation, and 110 more developer resources.'
 plans:
 - name: Red Hat Plans Pricing
   plan_count: 3
   slug: red-hat-plans-pricing
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 1
   name: Red Hat Rate Limits
@@ -2106,14 +2122,14 @@ rules:
   slug: red-hat-spectral-rules
 score:
   band: exemplar
-  composite: 67.2
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -2121,25 +2137,25 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.62
+    base: 62.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.16
+    uncapped: 67.57
   coverage:
-    artifact_dirs: 53
+    artifact_dirs: 55
     catalog_earned: 64.0
     catalog_earned_first_party: 12.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.4
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 35.2
+    contract_quality: 36.0
     developer_ergonomics: 75.0
     discoverability: 63.3
     operational_transparency: 66.7
-  previous_composite: 67.0
+  previous_composite: 67.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2155,9 +2171,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

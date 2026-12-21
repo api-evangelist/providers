@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -65,21 +69,68 @@ apis:
   baseurl_source: declared
   description: First-party login and bearer token refresh.
   name: Buildxact Authentication API
+  phrasing_intents:
+  - id: login
+    intent: Log in and get a bearer token
+    question: How do I get a short-lived access token with my email and API key?
+  - id: refreshToken
+    intent: Refresh a bearer token with a refresh token
+    question: Can I get a new access token without logging in again?
+  phrasing_ops: 2
   slug: buildxact-authentication-api
 - baseURL: https://api.buildxact.com
   baseurl_source: declared
   description: Line items inside an estimate (materials, labor, assemblies).
   name: Buildxact Estimate Items API
+  phrasing_intents:
+  - id: listEstimateItems
+    intent: List the line items on an estimate
+    question: What line items are on a construction estimate?
+  - id: addEstimateItem
+    intent: Add a line item to an estimate
+    question: How do I add a new line item to a construction estimate?
+  - id: getEstimateItem
+    intent: Get one line item on an estimate
+    question: What quantity and price does a single item of an estimate show?
+  - id: updateEstimateItem
+    intent: Change an existing estimate line item
+    question: How do I change the quantity or unit cost on an existing estimate item?
+  - id: deleteEstimateItem
+    intent: Delete an estimate line item
+    question: How do I remove a single item from an estimate?
+  phrasing_ops: 5
   slug: buildxact-estimate-items-api
 - baseURL: https://api.buildxact.com
   baseurl_source: declared
   description: Construction estimates — the top-level pricing document for a job.
   name: Buildxact Estimates API
+  phrasing_intents:
+  - id: listEstimates
+    intent: List estimates
+    question: Which estimates have I created for my construction jobs?
+  - id: createEstimate
+    intent: Create an estimate
+    question: How do I create a new construction estimate for a customer?
+  - id: getEstimate
+    intent: Get an estimate
+    question: What are the totals and tax context on a specific estimate?
+  - id: updateEstimate
+    intent: Update an estimate
+    question: Can I change the status of an existing estimate?
+  - id: deleteEstimate
+    intent: Delete an estimate
+    question: How do I delete an estimate I no longer need?
+  phrasing_ops: 5
   slug: buildxact-estimates-api
 - baseURL: https://api.buildxact.com
   baseurl_source: declared
   description: Tax rates and inclusivity rules applied to estimate totals.
   name: Buildxact Tax Context API
+  phrasing_intents:
+  - id: listTaxRates
+    intent: List tax rates available to the tenant
+    question: Which tax rates can I use to calculate tax-inclusive totals on estimates?
+  phrasing_ops: 1
   slug: buildxact-tax-context-api
 artifact_total: 29
 asyncapis:
@@ -232,7 +283,7 @@ common:
   url: finops/buildxact-finops.yml
 - group: other
   href: https://artifacts.apis.io/buildxact/capabilities/buildxact-capability-edges.yml
-  title: ''
+  title: Buildxact Business Capability Map
   type: CapabilityMap
   url: capabilities/buildxact-capability-edges.yml
 - group: agent
@@ -291,6 +342,10 @@ common:
   title: ''
   type: Plans
   url: https://help.buildxact.com/en/articles/11559145-which-buildxact-subscription-plan-is-right-for-my-business
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.buildxact.com/au/features/integrations/
 - group: build
   title: ''
   type: AccountingIntegrations
@@ -369,7 +424,7 @@ overview: 'Buildxact publishes 1 API contract, indexed on the [APIs.io](https://
   The Buildxact catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Buildxact''s developer surface includes signup flow, getting-started guide, documentation, authentication, pricing, engineering blog, GitHub presence, and 41 more developer resources.'
+  Buildxact''s developer surface includes signup flow, getting-started guide, documentation, authentication, pricing, engineering blog, GitHub presence, and 42 more developer resources.'
 plans:
 - name: Buildxact Plans Pricing
   plan_count: 7
@@ -377,7 +432,7 @@ plans:
 - name: Buildxact Price Estimates
   plan_count: 0
   slug: buildxact-price-estimates
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Buildxact Rate Limits
@@ -420,14 +475,14 @@ rules:
   slug: buildxact-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.98
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 28.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -437,15 +492,15 @@ score:
       weight: 0.1
     base: 56.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.01
+    uncapped: 57.28
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.0
+  delta: 0.3
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -460,7 +515,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 49.0
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -476,10 +531,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 28.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

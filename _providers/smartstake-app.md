@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: SmartStake provides sports odds, analytics, and betting tools via its API. Documentation is available at the API reference page.
@@ -56,7 +60,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/smartstake-app/capabilities/smartstake-app-capability-edges.yml
-  title: ''
+  title: Smartstake Business Capability Map
   type: CapabilityMap
   url: capabilities/smartstake-app-capability-edges.yml
 - group: operate
@@ -193,7 +197,7 @@ plans:
 - name: Smartstake Plans Pricing
   plan_count: 5
   slug: smartstake-app-plans-pricing
-random_paper: 25
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -213,14 +217,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     base: 31.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.59
+    uncapped: 31.6
   coverage:
     artifact_dirs: 18
     catalog_earned: 69.8
@@ -256,9 +260,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

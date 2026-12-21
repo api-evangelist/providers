@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-12-12'
+  score: 39.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -524,7 +528,7 @@ common:
   url: finops/commercetools-finops.yml
 - group: other
   href: https://artifacts.apis.io/commercetools/capabilities/commercetools-capability-edges.yml
-  title: ''
+  title: commercetools Business Capability Map
   type: CapabilityMap
   url: capabilities/commercetools-capability-edges.yml
 - group: agent
@@ -596,6 +600,10 @@ common:
   title: ''
   type: Spectral
   url: rules/commercetools-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://commercetools.com/partners
 - group: company
   title: ''
   type: Blog
@@ -606,11 +614,11 @@ common:
   type: DataProcessing
   url: privacy/commercetools-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/commercetools/commercetools-ai-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/commercetools/commercetools-anthropic-agents
 created: '2025-09-15'
@@ -1018,7 +1026,7 @@ overview: 'commercetools publishes 3 API contracts, indexed on the [APIs.io](htt
   The commercetools catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  commercetools'' developer surface includes support, signup flow, getting-started guide, changelog, authentication, documentation, pricing, and 41 more developer resources.'
+  commercetools'' developer surface includes support, signup flow, getting-started guide, changelog, authentication, documentation, pricing, and 42 more developer resources.'
 plans:
 - name: commercetools Plans Pricing
   plan_count: 1
@@ -1071,14 +1079,14 @@ scopes:
   summary_line: 87 scopes
 score:
   band: strong
-  composite: 61.3
+  composite: 61.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.57
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 32.2
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1088,7 +1096,7 @@ score:
       weight: 0.1
     base: 58.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.31
+    uncapped: 61.73
   coverage:
     artifact_dirs: 43
     catalog_earned: 78.8
@@ -1096,7 +1104,7 @@ score:
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.4
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -1104,7 +1112,7 @@ score:
     developer_ergonomics: 54.0
     discoverability: 80.0
     operational_transparency: 64.3
-  previous_composite: 60.3
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1119,9 +1127,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

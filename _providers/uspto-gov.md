@@ -14,7 +14,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -24,26 +24,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-12-12'
+  score: 26.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -85,11 +89,6 @@ apis:
   slug: uspto-gov-decisions-api
 - baseURL: https://api.uspto.gov
   baseurl_source: spec
-  description: Retrieve patent application documents
-  name: USPTO Documents API
-  slug: uspto-gov-documents-api
-- baseURL: https://api.uspto.gov
-  baseurl_source: spec
   description: The Enriched Citations API from USPTO — 2 operation(s) for enriched citations.
   name: USPTO Enriched Citations API
   slug: uspto-gov-enriched-citations-api
@@ -126,7 +125,12 @@ apis:
 - description: The USPTO Patent Assignment Search API retrieves patent assignment information including ownership transfers, recorded assignments, and assignment history for individual patents and patent portfolios.
   name: USPTO Patent Assignment Search API
   slug: assignment-search-api
-artifact_total: 43
+- baseURL: https://api.uspto.gov
+  baseurl_source: declared
+  description: Retrieve patent application documents
+  name: USPTO Documents API
+  slug: uspto-gov-documents-api
+artifact_total: 47
 collections:
 - collection_type: open
   name: USPTO Bulk Data Storage System (BDSS) API
@@ -189,9 +193,69 @@ collections:
   name: USPTO Trademark Status and Document Retrieval (TSDR) API
   slug: open-uspto-tsdr
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://account.uspto.gov/profile/create-account
+- group: design
+  href: https://artifacts.apis.io/uspto-gov/rules/uspto-gov-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/uspto-gov-rules.yml
+- group: design
+  href: https://artifacts.apis.io/uspto-gov/rules/uspto-gov-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/uspto-gov-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/uspto-gov/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/uspto-gov/data-model/uspto-gov-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/uspto-gov-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/uspto-gov/errors/uspto-gov-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/uspto-gov-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/uspto-gov/conformance/uspto-gov-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/uspto-gov-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/uspto-gov/hosts/uspto-gov-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/uspto-gov-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/uspto-gov/vendors/uspto-gov-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/uspto-gov-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.uspto.gov/terms-use-uspto-websites
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.uspto.gov/about-us/security/vulnerability-disclosure-policy
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.uspto.gov/privacy-policy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.uspto.gov/learning-and-resources/getting-started
 - group: other
   href: https://artifacts.apis.io/uspto-gov/capabilities/uspto-gov-capability-edges.yml
-  title: ''
+  title: USPTO Business Capability Map
   type: CapabilityMap
   url: capabilities/uspto-gov-capability-edges.yml
 - group: agent
@@ -218,63 +282,59 @@ common:
   type: Portal
   url: https://data.uspto.gov/
 - group: docs
-  title: ''
+  title: API Catalog
   type: Documentation
   url: https://developer.uspto.gov/api-catalog
 - group: docs
-  title: ''
+  title: ODP Getting Started
   type: Documentation
   url: https://data.uspto.gov/apis/getting-started
 - group: docs
-  title: ''
+  title: PEDS to ODP Transition Guide
   type: Documentation
   url: https://data.uspto.gov/apis/transition-guide
 - group: docs
-  title: ''
+  title: BDSS to ODP API Mapping
   type: Documentation
   url: https://data.uspto.gov/documents/documents/BDSS-to-ODP-API-Mapping.pdf
 - group: docs
-  title: ''
+  title: TSDR API Key Manager User Guide
   type: Documentation
   url: https://www.uspto.gov/sites/default/files/documents/tm-enterprise-api-user-guide-v2.pdf
 - group: auth
-  title: ''
+  title: ODP API Key Registration
   type: Authentication
   url: https://data.uspto.gov/apis/getting-started
 - group: operate
-  title: ''
+  title: TSDR Rate Limits
   type: RateLimits
   url: https://developer.uspto.gov/files/tsdr-api-key-manager-user-guide
 - group: operate
-  title: ''
+  title: USPTO API Help
   type: Support
   url: mailto:APIhelp@uspto.gov
 - group: operate
-  title: ''
+  title: USPTO Developer Support
   type: Support
   url: mailto:contactUXD@uspto.gov
 - group: build
   title: ''
   type: GitHub
   url: https://github.com/USPTO
-- group: start
-  title: ''
-  type: DataPortal
-  url: https://catalog.data.gov/organization/uspto-gov
 - group: other
-  title: ''
+  title: Patent File Wrapper Bulk Datasets
   type: BulkData
   url: https://data.uspto.gov/patent-file-wrapper/bulkdata/entire
 - group: other
-  title: ''
+  title: TSDR Web Portal
   type: Trademark
   url: https://tsdr.uspto.gov/
 - group: other
-  title: ''
+  title: Trademark Bulk Data
   type: Trademark
   url: https://www.uspto.gov/trademarks/apply/check-status-view-documents/trademark-bulk-data
 - group: other
-  title: ''
+  title: Patent Center
   type: Patent
   url: https://patentcenter.uspto.gov/
 - group: design
@@ -300,9 +360,15 @@ common:
   type: Documentation
   url: https://developer.uspto.gov/
 created: '2026-05-25'
-description: The United States Patent and Trademark Office publishes open data APIs for patents and trademarks, covering applications, assignments, citations, appeals and PTAB decisions, trademark status and document retrieval (TSDR), and bulk datasets.
+description: The United States Patent and Trademark Office (USPTO) provides a comprehensive suite of open data APIs that enable developers, researchers, and the public to access a wide range of patent and trademark information. These APIs cover patent applications, assignments, citation data, PTAB appeal and interference decisions, trademark status, and document retrieval through the TSDR system. Additionally, bulk datasets are available for large‑scale analysis, supporting innovation, legal research, and transparency in intellectual property matters across the United States.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/uspto-gov.png
 json_schemas:
+- name: Document
+  property_count: 7
+  slug: uspto-gov-document
+- name: DocumentSearchResponse
+  property_count: 2
+  slug: uspto-gov-document-search-response
 - name: USPTO Patent Application
   property_count: 19
   slug: uspto-patent-application
@@ -322,11 +388,11 @@ network: true
 overview: 'USPTO publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Appeals API, Application API, Assignments API, and 12 more. Tagged areas include Patents, Trademarks, Intellectual Property, Government, and Federal.
 
 
-  The USPTO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The USPTO catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  USPTO''s developer surface includes authentication, developer portal, documentation, support, GitHub presence, engineering blog, and 20 more developer resources.'
-random_paper: 24
+  USPTO''s developer surface includes signup flow, getting-started guide, authentication, developer portal, documentation, support, GitHub presence, and 31 more developer resources.'
+random_paper: 28
 rate_limits:
 - limit_count: 2
   name: USPTO Rate Limits
@@ -343,52 +409,67 @@ rules:
     info: 1
     warn: 5
   slug: uspto-gov-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: USPTO API Rules
+  rule_count: 61
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 5
+  slug: uspto-gov-rules
 score:
-  band: thin
-  composite: 30.2
+  band: developing
+  composite: 43.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 2.31
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 28.7
       weight: 0.15
-    base: 30.59
+    base: 41.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.21
+    uncapped: 43.4
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 61.8
+    artifact_dirs: 25
+    catalog_earned: 63.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.3
+    catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 13.2
   facets:
-    access_clarity: 0.0
-    contract_governance: 23.5
-    contract_quality: 62.8
-    developer_ergonomics: 25.6
+    access_clarity: 27.7
+    contract_governance: 31.8
+    contract_quality: 63.0
+    developer_ergonomics: 39.0
     discoverability: 57.1
-    operational_transparency: 9.5
-  previous_composite: 30.3
+    operational_transparency: 19.0
+  previous_composite: 30.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 14
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 28.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -403,6 +484,10 @@ security:
   name: USPTO Domain Security
   slug: uspto-gov-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: uspto-gov-search-patent-applications
+  slug: uspto-gov-search-patent-applications
 slug: uspto-gov
 tags:
 - Patents

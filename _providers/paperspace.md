@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 2
@@ -849,12 +853,12 @@ common:
   type: Website
   url: https://www.paperspace.com/
 - group: other
-  title: ''
+  title: DigitalOcean
   type: ParentCompany
   url: https://apis.io/providers/digital-ocean/
 - group: other
   href: https://artifacts.apis.io/paperspace/capabilities/paperspace-capability-edges.yml
-  title: ''
+  title: Paperspace Business Capability Map
   type: CapabilityMap
   url: capabilities/paperspace-capability-edges.yml
 - group: build
@@ -890,11 +894,11 @@ common:
   type: Documentation
   url: https://docs.digitalocean.com/products/paperspace/
 - group: docs
-  title: ''
+  title: Paperspace API Reference
   type: Documentation
   url: https://docs.digitalocean.com/reference/paperspace/api-reference/
 - group: docs
-  title: ''
+  title: API Keys
   type: Documentation
   url: https://docs.digitalocean.com/reference/paperspace/api-keys/
 - group: commercial
@@ -938,71 +942,71 @@ common:
   type: GitHubOrganization
   url: https://github.com/Paperspace
 - group: build
-  title: ''
+  title: Paperspace CLI
   type: CLI
   url: https://github.com/Paperspace/cli
 - group: docs
-  title: ''
+  title: Paperspace CORE API Docs (legacy)
   type: Documentation
   url: https://github.com/Paperspace/CORE-API-Docs
 - group: build
-  title: ''
+  title: paperspace-node (legacy Node SDK)
   type: SDKs
   url: https://github.com/Paperspace/paperspace-node
 - group: build
-  title: ''
+  title: paperspace-go (Go SDK)
   type: SDKs
   url: https://github.com/Paperspace/paperspace-go
 - group: build
-  title: ''
+  title: paperspace-python (legacy Python SDK)
   type: SDKs
   url: https://github.com/Paperspace/paperspace-python
 - group: build
-  title: ''
+  title: Gradient CLI
   type: CLI
   url: https://github.com/Paperspace/gradient-cli
 - group: build
-  title: ''
+  title: Terraform Provider
   type: Tools
   url: https://github.com/Paperspace/terraform-provider-paperspace
 - group: build
-  title: ''
+  title: Paperspace Deploy GitHub Action
   type: Tools
   url: https://github.com/Paperspace/deploy-action
 - group: build
-  title: ''
+  title: ml-in-a-box
   type: Tools
   url: https://github.com/Paperspace/ml-in-a-box
 - group: build
-  title: ''
+  title: fast.ai Docker image
   type: Tools
   url: https://github.com/Paperspace/fastai-docker
 - group: build
-  title: ''
+  title: Paperspace app template
   type: CodeExamples
   url: https://github.com/Paperspace/app-template
 - group: build
-  title: ''
+  title: Stable Diffusion on Paperspace
   type: CodeExamples
   url: https://github.com/Paperspace/stable-diffusion-app
 - group: build
-  title: ''
+  title: FastAPI template
   type: CodeExamples
   url: https://github.com/Paperspace/FastAPI-Template-App
 - group: build
-  title: ''
+  title: FastAPI Hugging Face template
   type: CodeExamples
   url: https://github.com/Paperspace/FastAPI-Hugging-Face-Template-App
 - group: build
-  title: ''
+  title: Flask template
   type: CodeExamples
   url: https://github.com/Paperspace/Flask-Template-App
 - group: learn
-  title: ''
+  title: PyTorch 101 tutorial series
   type: Courses
   url: https://github.com/Paperspace/PyTorch-101-Tutorial-Series
 - group: build
-  title: ''
+  title: Data Augmentation for Object Detection
   type: CodeExamples
   url: https://github.com/Paperspace/DataAugmentationForObjectDetection
 - group: other
@@ -1235,7 +1239,7 @@ plans:
 - name: Paperspace Price Estimates
   plan_count: 0
   slug: paperspace-price-estimates
-random_paper: 24
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: Paperspace Rate Limits
@@ -1266,14 +1270,14 @@ rules:
   slug: paperspace-rules
 score:
   band: exemplar
-  composite: 74.2
+  composite: 74.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 2.09
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 29.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1283,15 +1287,15 @@ score:
       weight: 0.1
     base: 70.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.16
+    uncapped: 74.42
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 88.0
     catalog_earned_first_party: 24.0
     catalog_gap: 27.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.3
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -1304,7 +1308,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.9
+  previous_composite: 74.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1320,10 +1324,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

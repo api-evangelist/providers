@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Outbound HTTPS webhook deliveries covering nine topics across the ACH, RfP and RTP rails — transaction_completed, transaction_voided, transaction_refunded, transaction_declined, transaction_resolved, '
@@ -58,36 +62,128 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Aeropay — 1 operation(s) for authentication.
   name: Aeropay Authentication API
+  phrasing_intents:
+  - id: postV2Token
+    intent: Get an API token for Aeropay
+    question: How do I get a JWT to call the Aeropay API?
+  phrasing_ops: 1
   slug: aeropay-authentication-api
 - baseURL: https://api.aeropay.com/v2
   baseurl_source: declared
   description: The Bank Connection API from Aeropay — 4 operation(s) for bank connection.
   name: Aeropay Bank Connection API
+  phrasing_intents:
+  - id: getV2AggregatorCredentials
+    intent: Get a bank linking URL for an aggregator
+    question: How do I get a linkable bank account URL for a user?
+  - id: postV2LinkAccountFromAggregator
+    intent: Link a bank account after the widget flow
+    question: How do I connect a bank account a user just linked?
+  - id: patchV2UserBankAccountByBankAccountId
+    intent: Set a bank account as the default
+    question: How do I make a linked bank account the default for transactions?
+  - id: getV2BankAccounts
+    intent: List a user's linked bank accounts
+    question: Which bank accounts are linked to my user?
+  phrasing_ops: 4
   slug: aeropay-bank-connection-api
 - baseURL: https://api.aeropay.com/v2
   baseurl_source: declared
   description: The Create & Manage Transactions API from Aeropay — 12 operation(s) for create & manage transactions.
   name: Aeropay Create & Manage Transactions API
+  phrasing_intents:
+  - id: postV2Transaction
+    intent: Pay a merchant from a user
+    question: How do I move funds from a user to a merchant?
+  - id: getV2TransactionByTransactionUUIDRefunds
+    intent: Check refund status of a transaction
+    question: Has a transaction been refunded yet?
+  - id: getV2TransactionIdempotencyByIdempotencyKey
+    intent: Find a transaction by its idempotency key
+    question: Can I look up a transaction using the idempotency key I sent?
+  - id: getV2TransactionByTransactionId
+    intent: Get a transaction by its ID
+    question: How do I fetch a single transaction by its ID?
+  - id: postV2PreauthTransaction
+    intent: Preauthorize a transaction for a user
+    question: Can I preauthorize a charge for a user before capturing it?
+  - id: getV2PreauthTransactionByPreauthTransactionId
+    intent: Get a preauthorized transaction
+    question: How do I check the status of a preauthorized transaction?
+  - id: patchV2PreauthTransactionByPreauthTransactionId
+    intent: Update a preauthorized transaction
+    question: Can I increase or decrease a preauthorized amount?
+  - id: deleteV2PreauthTransactionByPreauthTransactionId
+    intent: Delete a preauthorized transaction
+    question: Can I cancel a preauthorized transaction before it is captured?
+  phrasing_ops: 14
   slug: aeropay-create-manage-transactions-api
 - baseURL: https://api.aeropay.com/v2
   baseurl_source: declared
   description: The Merchant Management API from Aeropay — 2 operation(s) for merchant management.
   name: Aeropay Merchant Management API
+  phrasing_intents:
+  - id: getV2MerchantReputation
+    intent: Get a user's reputation score
+    question: What is the reputation score of a specific user on my merchant account?
+  - id: postV2MerchantReputation
+    intent: Set or update user reputation scores
+    question: How do I set reputation scores for several users at once?
+  - id: getV2MerchantTipConfiguration
+    intent: Get the merchant's tipping settings
+    question: What tip options does my merchant account offer?
+  phrasing_ops: 3
   slug: aeropay-merchant-management-api
 - baseURL: https://api.aeropay.com/v2
   baseurl_source: declared
   description: The Reports API from Aeropay — 3 operation(s) for reports.
   name: Aeropay Reports API
+  phrasing_intents:
+  - id: getV2ReportsTransactionsCSV
+    intent: Download a CSV of a merchant's transactions
+    question: Can I get a CSV file of a merchant's transactions for a date range?
+  - id: getV2ReportsTransactionsTotals
+    intent: Summarize a merchant's transaction totals
+    question: What are the total transaction amounts for a merchant in a date range?
+  - id: getV2ReportsTransactionsBatches
+    intent: List a merchant's ACH batches
+    question: Which ACH batches have been processed for a merchant?
+  phrasing_ops: 3
   slug: aeropay-reports-api
 - baseURL: https://api.aeropay.com/v2
   baseurl_source: declared
   description: The User Management API from Aeropay — 2 operation(s) for user management.
   name: Aeropay User Management API
+  phrasing_intents:
+  - id: postV2User
+    intent: Create a user for my merchant
+    question: How do I add a new user to my Aeropay merchant account?
+  - id: getV2User
+    intent: Get the user behind my merchant token
+    question: Which Aeropay user does my current merchant token belong to?
+  - id: postV2ConfirmUser
+    intent: Confirm a user with an MFA code
+    question: How do I verify a new user's phone number with the code they got?
+  phrasing_ops: 3
   slug: aeropay-user-management-api
 - baseURL: https://api.aeropay.com/v2
   baseurl_source: declared
   description: The Webhooks API from Aeropay — 2 operation(s) for webhooks.
   name: Aeropay Webhooks API
+  phrasing_intents:
+  - id: postV2CreateWebhookSigningKey
+    intent: Create a webhook signing key
+    question: How do I get a signing key for my webhooks?
+  - id: postV2Webhook
+    intent: Subscribe a URL to an event topic
+    question: How do I subscribe a callback URL to an event topic?
+  - id: getV2Webhook
+    intent: Get a webhook's callback URL
+    question: What URL is my webhook currently set to for a topic?
+  - id: deleteV2Webhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from posting to my URL?
+  phrasing_ops: 4
   slug: aeropay-webhooks-api
 artifact_total: 22
 asyncapis:
@@ -97,7 +193,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/aeropay/capabilities/aeropay-capability-edges.yml
-  title: ''
+  title: Aeropay Business Capability Map
   type: CapabilityMap
   url: capabilities/aeropay-capability-edges.yml
 - group: company
@@ -348,7 +444,7 @@ plans:
 - name: Aeropay Plans Pricing
   plan_count: 0
   slug: aeropay-plans-pricing
-random_paper: 25
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: Aeropay Rate Limits
@@ -368,14 +464,14 @@ rules:
   slug: aeropay-rules
 score:
   band: developing
-  composite: 51.6
+  composite: 50.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.72
+      contribution: -0.09
       facet: regulatory
       mean: 20.4
-      score: 25.2
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -385,7 +481,7 @@ score:
       weight: 0.1
     base: 51.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.55
+    uncapped: 50.74
   coverage:
     artifact_dirs: 38
     catalog_earned: 41.5
@@ -393,7 +489,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.9
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
@@ -408,7 +504,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.9
+  previous_composite: 51.6
   provenance:
     conformance: first-party
     contracts:
@@ -423,9 +519,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 25.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

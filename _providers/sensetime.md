@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 11.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The SenseNova LLM API service platform exposes SenseTime's large multimodal foundation models (chat completions, embeddings, image and video generation, and fine-tuning) over an HTTP API, authenticate
@@ -150,7 +154,7 @@ plans:
 - name: SenseTime Plans Pricing
   plan_count: 2
   slug: sensetime-plans-pricing
-random_paper: 21
+random_paper: 13
 scopes:
 - name: SenseTime Scopes
   scope_count: 3
@@ -158,18 +162,18 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 24.4
+  composite: 24.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.51
+      contribution: -0.3
       facet: regulatory
       mean: 17.9
-      score: 14.5
+      score: 15.9
       weight: 0.15
     base: 24.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.43
+    uncapped: 24.64
   coverage:
     artifact_dirs: 13
     catalog_earned: 45.0
@@ -192,16 +196,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 24.2
+  previous_composite: 24.4
   provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 14.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -216,7 +220,7 @@ security:
 - kind: domain-security
   name: SenseTime Domain Security
   slug: sensetime-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: sensetime
 tags:
 - Company

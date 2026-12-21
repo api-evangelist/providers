@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-12-12'
+  score: 26.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,6 +60,12 @@ agentic_access:
   summary_line: 17 operations
 api_count: 7
 apis:
+- description: OpenAPI 3.1 specification for TheMealDB V1 API.
+  name: TheMealDB OpenAPI V1
+  slug: mealdb-openapi-v1
+- description: OpenAPI 3.1 specification for TheMealDB V2 premium API.
+  name: TheMealDB OpenAPI V2
+  slug: mealdb-openapi-v2
 - baseURL: https://www.themealdb.com/api/json/v1/1
   baseurl_source: declared
   conformant_ops: 1
@@ -121,7 +131,7 @@ apis:
   description: The Search API from TheMealDB — 1 operation(s) for search.
   name: TheMealDB Search API
   slug: mealdb-search-api
-artifact_total: 44
+artifact_total: 46
 collections:
 - collection_type: open
   name: TheMealDB Categories.php API
@@ -215,7 +225,7 @@ common:
   url: https://www.themealdb.com/documentation
 - group: other
   href: https://artifacts.apis.io/mealdb/capabilities/mealdb-capability-edges.yml
-  title: ''
+  title: TheMealDB Business Capability Map
   type: CapabilityMap
   url: capabilities/mealdb-capability-edges.yml
 - group: agent
@@ -385,7 +395,7 @@ modified: '2026-06-13'
 name: TheMealDB
 nav: Providers
 network: true
-overview: 'TheMealDB publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Categories.php API, Filter.php API, List.php API, and 9 more. Tagged areas include Food, Recipes, Meals, Cooking, and Ingredients.
+overview: 'TheMealDB publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Categories.php API, Filter.php API, List.php API, and 11 more. Tagged areas include Food, Recipes, Meals, Cooking, and Ingredients.
 
 
   The TheMealDB catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -396,7 +406,7 @@ plans:
 - name: TheMealDB Plans Pricing
   plan_count: 2
   slug: mealdb-plans-pricing
-random_paper: 25
+random_paper: 13
 rate_limits:
 - limit_count: 3
   name: TheMealDB Rate Limits
@@ -427,18 +437,18 @@ rules:
   slug: mealdb-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: -0.03
       facet: regulatory
       mean: 13.3
-      score: 12.7
+      score: 13.1
       weight: 0.15
-    base: 47.6
+    base: 47.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.51
+    uncapped: 47.75
   coverage:
     artifact_dirs: 33
     catalog_earned: 70.8
@@ -446,15 +456,15 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.5
+  delta: 0.2
   facets:
     access_clarity: 44.7
     contract_governance: 35.6
-    contract_quality: 60.5
+    contract_quality: 61.2
     developer_ergonomics: 55.1
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 37.0
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -474,10 +484,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

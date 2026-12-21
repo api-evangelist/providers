@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.5
-  scored_at: '2026-12-12'
+  score: 63.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 120
   human_in_the_loop: 0
@@ -810,7 +814,7 @@ common:
   url: finops/klaviyo-finops.yml
 - group: other
   href: https://artifacts.apis.io/klaviyo/capabilities/klaviyo-capability-edges.yml
-  title: ''
+  title: Klaviyo Business Capability Map
   type: CapabilityMap
   url: capabilities/klaviyo-capability-edges.yml
 - group: build
@@ -905,6 +909,10 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/klaviyo
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.klaviyo.com/partners
 - group: build
   href: https://artifacts.apis.io/klaviyo/packages/klaviyo-packages.yml
   title: ''
@@ -1075,7 +1083,7 @@ common:
   type: DataLicense
   url: data-license/klaviyo-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/klaviyo/agent-skills
 created: '2024-11-07T00:00:00.000Z'
@@ -4708,7 +4716,7 @@ overview: 'Klaviyo publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Klaviyo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Klaviyo''s developer surface includes authentication, developer portal, documentation, changelog, engineering blog, signup flow, pricing, and 55 more developer resources.'
+  Klaviyo''s developer surface includes authentication, developer portal, documentation, changelog, engineering blog, signup flow, pricing, and 56 more developer resources.'
 plans:
 - name: Klaviyo Plans Pricing
   plan_count: 2
@@ -4716,7 +4724,7 @@ plans:
 - name: Klaviyo Price Estimates
   plan_count: 0
   slug: klaviyo-price-estimates
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 11
   name: Klaviyo Rate Limits
@@ -4752,14 +4760,14 @@ scopes:
   summary_line: 46 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 79.2
+  composite: 78.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.57
+      contribution: 2.1
       facet: regulatory
       mean: 20.4
-      score: 44.2
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -4767,9 +4775,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 70.22
+    base: 70.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.2
+    uncapped: 77.98
   coverage:
     artifact_dirs: 49
     catalog_earned: 64.5
@@ -4777,11 +4785,11 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: -1.2
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 62.8
+    contract_quality: 63.8
     developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 90.5
@@ -4790,7 +4798,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.4
+  previous_composite: 79.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4812,9 +4820,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -39,7 +39,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/brokervsadvisor-com/capabilities/brokervsadvisor-com-capability-edges.yml
-  title: ''
+  title: Broker vs Advisor Business Capability Map
   type: CapabilityMap
   url: capabilities/brokervsadvisor-com-capability-edges.yml
 - group: agent
@@ -181,7 +181,7 @@ overview: 'Broker vs Advisor publishes 1 API contract, indexed on the [APIs.io](
 
 
   Broker vs Advisor''s developer surface includes authentication and 25 more developer resources.'
-random_paper: 14
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 90

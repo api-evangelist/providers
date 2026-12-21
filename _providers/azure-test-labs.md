@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 2
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 132
   slug: azure-test-labs-agentic-access
   summary_line: 132 operations · 87 acting · 2 human-in-the-loop
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -182,12 +186,7 @@ apis:
   description: The Virtual Networks API from Azure DevTest Labs — 2 operation(s) for virtual networks.
   name: Azure DevTest Labs Virtual Networks API
   slug: azure-test-labs-virtual-networks-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The ProviderOperations API from Azure DevTest Labs, for provideroperations.
-  name: Azure DevTest Labs Provider Operations API
-  slug: azure-test-labs-provideroperations-api
-artifact_total: 231
+artifact_total: 230
 collections:
 - collection_type: postman
   name: DevTestLabsClient ArmTemplates API
@@ -447,7 +446,7 @@ common:
   url: finops/azure-test-labs-finops.yml
 - group: other
   href: https://artifacts.apis.io/azure-test-labs/capabilities/azure-test-labs-capability-edges.yml
-  title: ''
+  title: Azure DevTest Labs Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-test-labs-capability-edges.yml
 - group: build
@@ -959,7 +958,7 @@ modified: '2026-09-16'
 name: Azure DevTest Labs
 nav: Providers
 network: true
-overview: 'Azure DevTest Labs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including ArmTemplates API, Artifacts API, ArtifactSources API, and 23 more. Tagged areas include Microsoft Azure, Development, Infrastructure, Labs, and Testing.
+overview: 'Azure DevTest Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including ArmTemplates API, Artifacts API, ArtifactSources API, and 22 more. Tagged areas include Microsoft Azure, Development, Infrastructure, Labs, and Testing.
 
 
   The Azure DevTest Labs catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -970,7 +969,7 @@ plans:
 - name: Azure DevTest Labs Plans Pricing
   plan_count: 3
   slug: azure-test-labs-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Azure DevTest Labs Rate Limits
@@ -1018,14 +1017,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 57.3
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1035,15 +1034,15 @@ score:
       weight: 0.1
     base: 52.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.32
+    uncapped: 57.49
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.2
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
@@ -1051,7 +1050,7 @@ score:
     developer_ergonomics: 57.0
     discoverability: 73.2
     operational_transparency: 50.0
-  previous_composite: 56.9
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1059,16 +1058,16 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 26
+      total: 25
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

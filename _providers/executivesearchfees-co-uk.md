@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/executivesearchfees-co-uk/capabilities/executivesearchfees-co-uk-capability-edges.yml
-  title: ''
+  title: Executive Search Fees Business Capability Map
   type: CapabilityMap
   url: capabilities/executivesearchfees-co-uk-capability-edges.yml
 - group: agent
@@ -159,7 +159,7 @@ overview: 'Executive Search Fees publishes 1 API contract, indexed on the [APIs.
 
 
   Executive Search Fees'' developer surface includes authentication, getting-started guide, support, and 20 more developer resources.'
-random_paper: 3
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 89

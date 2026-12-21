@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: true
+    spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.5
-  scored_at: '2026-12-12'
+  score: 5.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: APIs to process PDF reports and predict male fertility, including ML endpoints.
@@ -112,7 +116,7 @@ common:
   type: Documentation
   url: https://herafertility.co/developer
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://herafertility.co/.well-known/agent-skills/index.json
 created: '2026-11-11'
@@ -131,21 +135,21 @@ plans:
 - name: Hera Fertility Plans Pricing
   plan_count: 1
   slug: herafertility-co-plans-pricing
-random_paper: 7
+random_paper: 19
 score:
   band: emerging
-  composite: 23.3
+  composite: 16.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.64
+      contribution: 0.94
       facet: regulatory
       mean: 12.1
-      score: 16.4
+      score: 18.4
       weight: 0.15
-    base: 22.7
+    base: 15.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.34
+    uncapped: 16.49
   coverage:
     artifact_dirs: 11
     catalog_earned: 40.0
@@ -153,11 +157,11 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: -6.8
   facets:
     access_clarity: 34.0
     contract_governance: 4.5
-    contract_quality: 28.6
+    contract_quality: 0.0
     developer_ergonomics: 6.3
     discoverability: 57.1
     operational_transparency: 9.5
@@ -167,7 +171,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.2
+  previous_composite: 23.3
   provenance:
     conformance: derived
     mcp: unknown
@@ -176,10 +180,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

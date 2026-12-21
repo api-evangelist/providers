@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-12-12'
+  score: 37.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for sending, receiving, and managing faxes, contacts, numbers, and webhooks.
@@ -55,12 +59,26 @@ apis:
   description: The FaxDash REST API sends faxes and reads your fax history, inbox, contacts, credits, numbers and audit log, and manages your webhook endpoints. It is the same API the FaxDash app and dashboard use.
   name: FaxDash API API
   slug: faxdash-api-api
-artifact_total: 15
+artifact_total: 20
 asyncapis:
 - description: ''
   name: Faxdash Io Webhooks
   slug: faxdash-io-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/faxdash-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://faxdash.io/trust
+- group: auth
+  href: https://artifacts.apis.io/faxdash-io/security/faxdash-io-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/faxdash-io-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/faxdash-io/plans/faxdash-io-plans-pricing.yml
   title: ''
@@ -233,18 +251,18 @@ modified: '2026-12-09'
 name: FaxDash
 nav: Providers
 network: true
-overview: 'FaxDash publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Fax, Communications, Software-as-a-Service, and Mobile.
+overview: 'FaxDash publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Fax, Communications, Software-as-a-Service, Mobile, and Online Fax.
 
 
   The FaxDash catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  FaxDash''s developer surface includes changelog, authentication, support, pricing, engineering blog, getting-started guide, documentation, and 23 more developer resources.'
+  FaxDash''s developer surface includes changelog, authentication, support, pricing, engineering blog, getting-started guide, documentation, and 26 more developer resources.'
 plans:
 - name: FaxDash Plans Pricing
-  plan_count: 7
+  plan_count: 5
   slug: faxdash-io-plans-pricing
-random_paper: 16
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -259,15 +277,15 @@ rules:
     warn: 6
   slug: faxdash-io-rules
 score:
-  band: developing
-  composite: 53.6
+  band: strong
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -275,26 +293,29 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.01
+    base: 55.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.6
+    uncapped: 58.5
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.8
+    artifact_dirs: 26
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 4.9
   facets:
-    access_clarity: 51.1
+    access_clarity: 63.8
     contract_governance: 35.6
     contract_quality: 64.9
-    developer_ergonomics: 48.8
-    discoverability: 75.0
+    developer_ergonomics: 50.6
+    discoverability: 83.9
     operational_transparency: 31.0
+  previous_composite: 53.6
   provenance:
     conformance: first-party
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -306,9 +327,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -325,11 +347,28 @@ security:
   name: FaxDash Vulnerability Disclosure
   slug: faxdash-io-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: FaxDash Trust Center
+  slug: faxdash-io-trust-center
+  summary_line: HIPAA, GDPR
+skill_count: 4
+skills:
+- name: faxdash-io-documents-workflow
+  slug: faxdash-io-documents-workflow
+- name: faxdash-io-manage-contacts
+  slug: faxdash-io-manage-contacts
+- name: faxdash-io-manage-webhooks
+  slug: faxdash-io-manage-webhooks
+- name: faxdash-io-send-fax
+  slug: faxdash-io-send-fax
 slug: faxdash-io
 tags:
 - Fax
 - Communications
 - Software-as-a-Service
 - Mobile
+- Online Fax
+- Fax Service
+- HIPAA Compliance
 website: https://faxdash.io
 ---

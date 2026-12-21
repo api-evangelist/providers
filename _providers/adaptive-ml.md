@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -134,11 +138,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/adaptive-ml/capabilities/adaptive-ml-capability-edges.yml
-  title: ''
+  title: Adaptive ML Business Capability Map
   type: CapabilityMap
   url: capabilities/adaptive-ml-capability-edges.yml
 - group: other
-  title: ''
+  title: Datadog
   type: ParentCompany
   url: https://apis.io/providers/datadog/
 - group: company
@@ -291,7 +295,7 @@ overview: 'Adaptive ML publishes 1 API contract, indexed on the [APIs.io](https:
 
 
   Adaptive ML''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 24 more developer resources.'
-random_paper: 16
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -307,14 +311,14 @@ rules:
   slug: adaptive-ml-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 15.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -324,7 +328,7 @@ score:
       weight: 0.1
     base: 42.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.42
+    uncapped: 41.63
   coverage:
     artifact_dirs: 32
     catalog_earned: 41.5
@@ -340,7 +344,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 41.2
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -356,9 +360,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

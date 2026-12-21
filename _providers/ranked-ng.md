@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-12-12'
+  score: 17.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Provides access to Ranked business directory data. Documentation reference at https://ranked.ng/api (currently not publicly accessible).
@@ -139,29 +143,29 @@ overview: 'Ranked is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Ranked''s developer surface includes engineering blog and 13 more developer resources.'
-random_paper: 19
+random_paper: 7
 score:
   band: emerging
-  composite: 13.4
+  composite: 13.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.02
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 21.9
       weight: 0.15
     base: 12.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.44
+    uncapped: 13.79
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -182,7 +186,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 13.5
+  previous_composite: 13.4
   provenance:
     mcp: first-party
   regulatory:
@@ -190,9 +194,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

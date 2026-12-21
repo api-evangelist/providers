@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 69.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.onesignal.com
@@ -194,7 +198,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/onesignal/capabilities/onesignal-capability-edges.yml
-  title: ''
+  title: OneSignal Business Capability Map
   type: CapabilityMap
   url: capabilities/onesignal-capability-edges.yml
 - group: auth
@@ -239,6 +243,10 @@ common:
   title: ''
   type: FinOps
   url: finops/onesignal-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://onesignal.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -431,15 +439,15 @@ common:
   type: DataLicense
   url: data-license/onesignal-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/onesignal/onesignal-ai-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/onesignal/onesignal-agent-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/onesignal/onesignal-cursor-plugin
 created: '2026-05-08'
@@ -468,7 +476,7 @@ overview: 'OneSignal publishes 2 API contracts, indexed on the [APIs.io](https:/
   The OneSignal catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OneSignal''s developer surface includes authentication, engineering blog, changelog, CLI, documentation, API reference, getting-started guide, and 47 more developer resources.'
+  OneSignal''s developer surface includes authentication, engineering blog, changelog, CLI, documentation, API reference, getting-started guide, and 48 more developer resources.'
 plans:
 - name: OneSignal Plans Pricing
   plan_count: 4
@@ -476,7 +484,7 @@ plans:
 - name: OneSignal Price Estimates
   plan_count: 0
   slug: onesignal-price-estimates
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 6
   name: OneSignal Rate Limits
@@ -496,14 +504,14 @@ rules:
   slug: onesignal-rules
 score:
   band: exemplar
-  composite: 77.0
+  composite: 77.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.44
+      contribution: 1.8
       facet: regulatory
       mean: 20.4
-      score: 30.0
+      score: 32.4
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -513,7 +521,7 @@ score:
       weight: 0.1
     base: 70.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.99
+    uncapped: 77.35
   coverage:
     artifact_dirs: 41
     catalog_earned: 68.5
@@ -521,7 +529,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -534,7 +542,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.9
+  previous_composite: 77.0
   provenance:
     conformance: derived
     contracts:
@@ -546,12 +554,18 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The API for iD Cloud, Nedap's RFID item-level inventory platform for unified commerce, used to integrate store and supply-chain stock data with ERP and point-of-sale systems on top of an EPCIS engine.
@@ -617,6 +621,32 @@ apis:
   baseurl_source: declared
   description: The CareAllocation API from Nedap — 12 operation(s) for careallocation.
   name: Nedap Care Allocation API
+  phrasing_intents:
+  - id: CareAllocationAPI.create
+    intent: Create a care allocation
+    question: How do I allocate a care provider to a client?
+  - id: CareAllocationAPI.byId
+    intent: Get a care allocation
+    question: What care allocation is recorded for a given ID?
+  - id: CareAllocationAPI.updateCareAllocationById
+    intent: Update a care allocation
+    question: How do I change an existing care allocation?
+  - id: CareAllocationAPI.byClientId
+    intent: List a client's care allocations
+    question: Which care allocations are recorded for a client?
+  - id: CareAllocationAPI.streamAll
+    intent: Stream all care allocations
+    question: Can I stream every care allocation in real time?
+  - id: CareAllocationAPI.streamDeletes
+    intent: Stream deleted care allocations
+    question: Can I stream care allocations that were deleted?
+  - id: CareAllocationAPI.streamUpdates
+    intent: Stream updated care allocations
+    question: Can I stream care allocations that were changed?
+  - id: postV0AdministrationCareallocations
+    intent: Create a care allocation (v0)
+    question: How do I create a care allocation through the v0 administration endpoint?
+  phrasing_ops: 14
   slug: nedap-careallocation-api
 - baseURL: https://api.ons.io
   baseurl_source: declared
@@ -798,6 +828,32 @@ apis:
   baseurl_source: declared
   description: The Client API from Nedap — 42 operation(s) for client.
   name: Nedap Client API
+  phrasing_intents:
+  - id: ClientAPI.create
+    intent: Create a client
+    question: How do I add a new client to the care system?
+  - id: ClientAPI.lastVisitedClients
+    intent: List clients an employee visited recently
+    question: Which clients did a particular employee visit in a given period?
+  - id: ClientAPI.byId
+    intent: Get a client by ID
+    question: How do I look up a client's record by its primary key?
+  - id: ClientAPI.update
+    intent: Update a client's record
+    question: How do I change a client's address or phone number?
+  - id: ClientAPI.byBSN
+    intent: Find a client by BSN
+    question: Can I look up a client using their Dutch social security number?
+  - id: ClientAPI.byBSNUnsafe
+    intent: Find a client by BSN in a path
+    question: Is there a path-based lookup for a client's BSN?
+  - id: ClientAPI.bySkn
+    intent: Find a client by SKN
+    question: Can I find a client using their strafrechtketennummer?
+  - id: ClientAPI.byUUID
+    intent: Find a client by UUID
+    question: How do I find a client using its UUID?
+  phrasing_ops: 44
   slug: nedap-client-api
 - baseURL: https://api.ons.io
   baseurl_source: declared
@@ -1022,6 +1078,32 @@ apis:
   baseurl_source: declared
   description: The ClientEmployeeRelation API from Nedap — 8 operation(s) for clientemployeerelation.
   name: Nedap Client Employee Relation API
+  phrasing_intents:
+  - id: ClientEmployeeRelationAPI.create
+    intent: Create a client-employee relation
+    question: How do I link an employee to a client in the administration API?
+  - id: ClientEmployeeRelationAPI.byId
+    intent: Get a client-employee relation
+    question: What relation type and validity period does a specific client-employee relation have?
+  - id: ClientEmployeeRelationAPI.update
+    intent: Update a client-employee relation
+    question: Can I change the validity period of an existing client-employee relation?
+  - id: ClientEmployeeRelationAPI.delete
+    intent: Delete a client-employee relation
+    question: How do I remove a client-employee relation?
+  - id: ClientEmployeeRelationAPI.byClientId
+    intent: List a client's employee relations
+    question: Which employees are linked to a given client?
+  - id: ClientEmployeeRelationAPI.byEmployeeId
+    intent: List client relations for an employee
+    question: Which clients are a specific employee related to under the deprecated administration API?
+  - id: postV0AdministrationClientEmployeeRelations
+    intent: Create a client-employee relation (v0)
+    question: How do I create a client-employee relation with the v0 administration endpoint?
+  - id: getV0AdministrationClientEmployeeRelationsById
+    intent: Get a client-employee relation (v0)
+    question: What relation type and validity period does a v0 client-employee relation have?
+  phrasing_ops: 12
   slug: nedap-clientemployeerelation-api
 - baseURL: https://api.ons.io
   baseurl_source: declared
@@ -1198,6 +1280,32 @@ apis:
   baseurl_source: declared
   description: The dbc.ggz.Subtraject API from Nedap — 10 operation(s) for dbc.ggz.subtraject.
   name: Nedap Dbc.ggz.Subtraject API
+  phrasing_intents:
+  - id: dbc.ggz.SubtrajectAPI.geslotenJeugdTrajecten
+    intent: List closed youth subtrajecten (legacy)
+    question: Which youth subtrajecten were closed between two dates on the legacy endpoint?
+  - id: dbc.ggz.SubtrajectAPI.all
+    intent: List subtrajecten in a period
+    question: Which subtrajecten were active between two dates?
+  - id: dbc.ggz.SubtrajectAPI.byId
+    intent: Get a subtraject
+    question: What are the details of one subtraject?
+  - id: dbc.ggz.SubtrajectAPI.getValueAt
+    intent: Get a subtraject's value at a date
+    question: What was the financial value of a subtraject on a past date?
+  - id: dbc.ggz.SubtrajectAPI.geslotenTrajectenV2
+    intent: List closed subtrajecten (v2)
+    question: Which subtrajecten closed between two dates on the v2 endpoint?
+  - id: getV0DbcGgzJwSubtrajectGesloten
+    intent: List closed youth subtrajecten (v0)
+    question: Which youth subtrajecten closed between two dates on the v0 endpoint?
+  - id: getV0DbcGgzSubtraject
+    intent: List subtrajecten (v0)
+    question: Which subtrajecten were active between two dates on the v0 endpoint?
+  - id: getV0DbcGgzSubtrajectById
+    intent: Get a subtraject (v0)
+    question: What are the details of one subtraject on the v0 endpoint?
+  phrasing_ops: 10
   slug: nedap-dbc-ggz-subtraject-api
 - baseURL: https://api.ons.io
   baseurl_source: declared
@@ -2235,6 +2343,32 @@ apis:
   baseurl_source: declared
   description: The dossier.Report API from Nedap — 52 operation(s) for dossier.report.
   name: Nedap Dossier.Report API
+  phrasing_intents:
+  - id: dossier.ReportAPI.create
+    intent: Create a report
+    question: How do I create a new care plan report for a client?
+  - id: dossier.ReportAPI.byId
+    intent: Get a report
+    question: How do I fetch one report by its id?
+  - id: dossier.ReportAPI.update
+    intent: Update a report
+    question: How do I edit an existing report?
+  - id: dossier.ReportAPI.delete
+    intent: Delete a report
+    question: How do I delete a report?
+  - id: dossier.ReportAPI.childrenByReportId
+    intent: List a report's reactions
+    question: What reactions have been posted on a report?
+  - id: dossier.ReportAPI.findByCarePlanEntryUnescaped
+    intent: List reports for a care plan entry (raw)
+    question: How do I get reports for a care plan entry without HTML escaping?
+  - id: dossier.ReportAPI.findByCarePlanEntry
+    intent: List reports filtered by care plan entry
+    question: Can I list all reports written for a patient's care plan entry?
+  - id: dossier.ReportAPI.findByDate
+    intent: List reports for a date range
+    question: How do I get all reports for a client in a date range?
+  phrasing_ops: 56
   slug: nedap-dossier-report-api
 - baseURL: https://api.ons.io
   baseurl_source: declared
@@ -2365,6 +2499,32 @@ apis:
   baseurl_source: declared
   description: The Employee API from Nedap — 28 operation(s) for employee.
   name: Nedap Employee API
+  phrasing_intents:
+  - id: EmployeeAPI.coordinatingPractitionerByClientFinanceTypeDate
+    intent: Find a client's coordinating practitioner for a date
+    question: Who is the coordinating practitioner for a client's GGZ or FZ care order on a given date?
+  - id: EmployeeAPI.create
+    intent: Create an employee record
+    question: How do I add a new employee to the system?
+  - id: EmployeeAPI.byId
+    intent: Get an employee by ID
+    question: How do I look up an employee's record by its object ID?
+  - id: EmployeeAPI.update
+    intent: Update an employee record
+    question: How do I change an existing employee's phone number or email?
+  - id: EmployeeAPI.bankAccount
+    intent: Get an employee's bank account
+    question: What bank account is assigned to an employee?
+  - id: EmployeeAPI.byEmail
+    intent: Find employees by email
+    question: How do I find staff members by their work email address?
+  - id: EmployeeAPI.byIdentificationNo
+    intent: Find an employee by identification number
+    question: How do I find an employee using their staff number?
+  - id: EmployeeAPI.byUuid
+    intent: Get an employee by UUID (legacy)
+    question: Which legacy call returns a single employee by UUID?
+  phrasing_ops: 30
   slug: nedap-employee-api
 - baseURL: https://api.ons.io
   baseurl_source: declared
@@ -4077,6 +4237,32 @@ apis:
   baseurl_source: declared
   description: The nexus.ClientEmployeeRelation API from Nedap — 12 operation(s) for nexus.clientemployeerelation.
   name: Nedap Nexus.Client Employee Relation API
+  phrasing_intents:
+  - id: nexus.ClientEmployeeRelationAPI.create
+    intent: Create a client-employee relation (legacy)
+    question: How do I link an employee to a client using the legacy Nexus endpoint?
+  - id: nexus.ClientEmployeeRelationAPI.byId
+    intent: Get a client-employee relation (legacy)
+    question: What relation type and dates exist for a client-employee link?
+  - id: nexus.ClientEmployeeRelationAPI.update
+    intent: Update a client-employee relation (legacy)
+    question: How do I change the relation type on a client-employee link?
+  - id: nexus.ClientEmployeeRelationAPI.delete
+    intent: Delete a client-employee relation (legacy)
+    question: How do I unlink an employee from a client?
+  - id: nexus.ClientEmployeeRelationAPI.byClientId
+    intent: List client-employee relations for a client (legacy)
+    question: Which employees are linked to a given client?
+  - id: nexus.ClientEmployeeRelationAPI.byEmployeeId
+    intent: List client relations for an employee (deprecated)
+    question: Which contracts does an employee have with clients?
+  - id: nexus.ClientEmployeeRelationAPI.streamAll
+    intent: Stream all client-employee relations (legacy)
+    question: How do I stream every client-employee relation at once?
+  - id: nexus.ClientEmployeeRelationAPI.streamUpdates
+    intent: Stream updated client-employee relations (legacy)
+    question: How do I stream only the client-employee relations that changed since a date?
+  phrasing_ops: 16
   slug: nedap-nexus-clientemployeerelation-api
 - baseURL: https://api.ons.io
   baseurl_source: declared
@@ -4758,11 +4944,63 @@ apis:
   baseurl_source: declared
   description: The payroll.PayableHoursAverage API from Nedap — 8 operation(s) for payroll.payablehoursaverage.
   name: Nedap Payroll.Payable Hours Average API
+  phrasing_intents:
+  - id: payroll.PayableHoursAverageAPI.onDayOfWeekInPeriod
+    intent: Get average payable hours for one day of the week
+    question: How many payable hours does an employee average on a Tuesday?
+  - id: payroll.PayableHoursAverageAPI.onDaysOfWeekInPeriod
+    intent: Average payable hours per day of the week
+    question: How many hours does an employee average each weekday?
+  - id: payroll.PayableHoursAverageAPI.perDayInPeriod
+    intent: Get average payable hours per day
+    question: What is the average number of payable hours an employee works each day?
+  - id: payroll.PayableHoursAverageAPI.perWeekInPeriod
+    intent: Get average payable hours per week
+    question: How many payable hours does an employee average per week?
+  - id: getV0AdministrationPayableHoursAveragesOnDayOfWeekInPeriodByEmployeeId
+    intent: Get one-day-of-week averages (v0 admin)
+    question: Can the v0 admin endpoint return payable hours for a single day of the week?
+  - id: getV0AdministrationPayableHoursAveragesOnDaysOfWeekInPeriodByEmployeeId
+    intent: Average payable hours per day in the period
+    question: What is the average payable hours per day for an employee over a period?
+  - id: getV0AdministrationPayableHoursAveragesPerDayInPeriodByEmployeeId
+    intent: Average payable hours per day in period
+    question: How many hours does an employee spend per day on average?
+  - id: getV0AdministrationPayableHoursAveragesPerWeekInPeriodByEmployeeId
+    intent: Average payable hours per week
+    question: What's an employee's average payable hours per week?
+  phrasing_ops: 8
   slug: nedap-payroll-payablehoursaverage-api
 - baseURL: https://api.ons.io
   baseurl_source: declared
   description: The payroll.WorkHoursBalance API from Nedap — 8 operation(s) for payroll.workhoursbalance.
   name: Nedap Payroll.Work Hours Balance API
+  phrasing_intents:
+  - id: payroll.WorkHoursBalanceAPI.byEmployeeAtDate
+    intent: Get an employee's workhour balances on a date
+    question: What does an employee owe or have in work hours on a specific date?
+  - id: payroll.WorkHoursBalanceAPI.byEmployeeAndAccountTypeAtDate
+    intent: Get an employee's work hour balance at a date
+    question: What is an employee's accumulated work hours balance for a specific date and account type?
+  - id: payroll.WorkHoursBalanceAPI.byEmployeeAndAccountType
+    intent: Get an employee's workhour balance for an account type
+    question: What is an employee's balance in a specific workhour account type?
+  - id: payroll.WorkHoursBalanceAPI.byEmployee
+    intent: Get all workhour balances for an employee
+    question: What are all the workhour balances an employee has?
+  - id: getV0AdministrationWorkHoursBalancesByEmployeeAtDateByEmployeeObjectId
+    intent: Get an employee's workhour balances on a date (v0)
+    question: What does an employee owe or have in work hours on a specific date, via the v0 admin endpoint?
+  - id: getV0AdministrationWorkHoursBalancesByEmployeeWithTypeAtDateByEmployeeObjectId
+    intent: Get an employee's work hour balance at a date (v0)
+    question: Under the v0 administration endpoint, how do I get a work hour balance for an employee on a date?
+  - id: getV0AdministrationWorkHoursBalancesByEmployeeWithTypeByEmployeeObjectId
+    intent: Get an employee's work hour balance across account types
+    question: Can I get the work hour balance for an employee across all work hours accounts?
+  - id: getV0AdministrationWorkHoursBalancesByEmployeeByEmployeeObjectId
+    intent: Get all workhour balances for an employee (v0)
+    question: What are all the workhour balances an employee has, via the v0 admin endpoint?
+  phrasing_ops: 8
   slug: nedap-payroll-workhoursbalance-api
 - baseURL: https://api.ons.io
   baseurl_source: declared
@@ -5683,7 +5921,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/nedap/capabilities/nedap-capability-edges.yml
-  title: ''
+  title: Nedap Business Capability Map
   type: CapabilityMap
   url: capabilities/nedap-capability-edges.yml
 - group: auth
@@ -5884,7 +6122,7 @@ plans:
 - name: Nedap Plans Pricing
   plan_count: 0
   slug: nedap-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Nedap Rate Limits
@@ -5904,14 +6142,14 @@ rules:
   slug: nedap-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 63.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.82
+      contribution: 2.19
       facet: regulatory
       mean: 12.1
-      score: 24.2
+      score: 26.7
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -5921,7 +6159,7 @@ score:
       weight: 0.1
     base: 55.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.11
+    uncapped: 63.49
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -5929,7 +6167,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.4
   facets:
     access_clarity: 23.4
     contract_governance: 31.8
@@ -5945,7 +6183,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 63.5
+  previous_composite: 63.1
   provenance:
     conformance: first-party
     contracts:
@@ -5960,9 +6198,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 24.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

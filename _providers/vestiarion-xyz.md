@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -101,7 +105,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/vestiarion-xyz/capabilities/vestiarion-xyz-capability-edges.yml
-  title: ''
+  title: Vestiarion Business Capability Map
   type: CapabilityMap
   url: capabilities/vestiarion-xyz-capability-edges.yml
 - group: agent
@@ -282,7 +286,7 @@ overview: 'Vestiarion publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   Vestiarion''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, and 25 more developer resources.'
-random_paper: 16
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -298,14 +302,14 @@ rules:
   slug: vestiarion-xyz-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 52.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: 1.2
       facet: regulatory
       mean: 19.5
-      score: 26.8
+      score: 27.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -315,15 +319,15 @@ score:
       weight: 0.1
     base: 52.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.39
+    uncapped: 52.5
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.1
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
@@ -337,7 +341,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.9
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,9 +357,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

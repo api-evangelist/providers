@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.3
-  scored_at: '2026-12-12'
+  score: 65.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -283,7 +287,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/zapier/capabilities/zapier-capability-edges.yml
-  title: ''
+  title: Zapier Business Capability Map
   type: CapabilityMap
   url: capabilities/zapier-capability-edges.yml
 - group: commercial
@@ -483,32 +487,32 @@ common:
   url: https://www.postman.com/kinlaneapi/zapier/overview
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-connect-and-test-action-workflow.yml
-  title: ''
+  title: Zapier Connect and Test an Action
   type: Arazzo
   url: arazzo/zapier-connect-and-test-action-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-create-zap-from-actions-workflow.yml
-  title: ''
+  title: Zapier Create a Zap from Actions
   type: Arazzo
   url: arazzo/zapier-create-zap-from-actions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-discover-and-configure-action-workflow.yml
-  title: ''
+  title: Zapier Discover and Configure an Action
   type: Arazzo
   url: arazzo/zapier-discover-and-configure-action-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-inspect-action-schema-workflow.yml
-  title: ''
+  title: Zapier Inspect an Action Schema
   type: Arazzo
   url: arazzo/zapier-inspect-action-schema-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-monitor-zap-runs-workflow.yml
-  title: ''
+  title: Zapier Monitor Zap Runs
   type: Arazzo
   url: arazzo/zapier-monitor-zap-runs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zapier/arazzo/zapier-run-ai-action-workflow.yml
-  title: ''
+  title: Zapier Run an AI Action
   type: Arazzo
   url: arazzo/zapier-run-ai-action-workflow.yml
 - group: company
@@ -516,121 +520,133 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/zapier
 - group: company
-  title: ''
+  title: 'Zapier: Automate AI Workflows, Agents, and Apps'
   type: Website
   url: https://zapier.com/
 - group: company
-  title: ''
+  title: Productivity Tips & Workflow Automation Guides | Zapier Blog
   type: Blog
   url: https://zapier.com/blog/
 - group: other
-  title: ''
+  title: See automation in action | Zapier customer stories
   type: Customers
   url: https://zapier.com/customer-stories
 - group: design
-  title: ''
+  title: What are webhooks? | Zapier
   type: Webhooks
   url: https://zapier.com/blog/what-are-webhooks/
 - group: docs
-  title: ''
+  title: Zapier guides
   type: Guide
   url: https://zapier.com/resources/guides
 - group: learn
-  title: ''
+  title: Webinars & events | Zapier
   type: Webinars
   url: https://zapier.com/resources/events
 - group: operate
-  title: ''
+  title: Zapier
   type: Support
   url: https://help.zapier.com/hc/en-us
 - group: company
-  title: ''
+  title: Experts Directory
   type: Partners
   url: https://zapier.com/experts
 - group: operate
-  title: ''
+  title: Zapier Customer Support
   type: Support
   url: https://zapier.com/l/support
 - group: operate
-  title: ''
+  title: Support Services | Zapier
   type: Support
   url: https://zapier.com/l/support-services
 - group: docs
-  title: ''
+  title: Welcome - Zapier
   type: Documentation
   url: https://docs.zapier.com/platform/home
 - group: start
-  title: ''
+  title: Build your integration on Zapier - Zapier
   type: GettingStarted
   url: https://docs.zapier.com/platform/quickstart/build-integration
 - group: other
-  title: ''
+  title: Zapier Glossary - Zapier
   type: Glossary
   url: https://docs.zapier.com/platform/quickstart/glossary
 - group: build
-  title: ''
+  title: Build with CLI - Zapier
   type: CLI
   url: https://docs.zapier.com/platform/build-cli/overview
+- group: other
+  title: Zapier integration structure for a forms app - Zapier
+  type: UseCases
+  url: https://docs.zapier.com/platform/reference/forms-app
 - group: start
-  title: ''
+  title: Login | Zapier
   type: Login
   url: https://zapier.com/app/login?next=%2Fapp%2Fdeveloper%2F
 - group: start
-  title: ''
+  title: Sign up | Zapier
   type: Signup
   url: https://zapier.com/sign-up?next=%2Fapp%2Fdeveloper%2F
 - group: commercial
-  title: ''
+  title: Plans & Pricing | Zapier
   type: Pricing
   url: https://zapier.com/pricing
 - group: operate
-  title: ''
+  title: Zapier Status
   type: StatusPage
   url: https://status.zapier.com
 - group: operate
-  title: ''
+  title: Zapier Community
   type: Forums
   url: https://community.zapier.com
 - group: commercial
-  title: ''
+  title: Legal at Zapier
   type: TermsOfService
   url: https://zapier.com/legal
 - group: commercial
-  title: ''
+  title: Data Privacy Overview | Zapier
   type: PrivacyPolicy
   url: https://zapier.com/legal/data-privacy
 - group: commercial
-  title: ''
+  title: Zapier Developer Platform Terms
   type: TermsOfService
   url: https://zapier.com/developer-platform/tos
 - group: start
-  title: ''
+  title: Zapier Developer Platform
   type: DeveloperPortal
   url: https://zapier.com/developer-platform
 - group: company
-  title: ''
+  title: Zapier Integration Partner Program
   type: PartnerProgram
   url: https://zapier.com/developer-platform/partner-program
 - group: build
-  title: ''
+  title: Zapier Platform SDK - GitHub
   type: GitHubOrg
   url: https://github.com/zapier/zapier-platform
 - group: docs
-  title: ''
+  title: Zapier Platform Schema Documentation
   type: Schema
   url: https://zapier.github.io/zapier-platform-schema/build/schema.html
+- group: other
+  title: Zapier Partner Embed Gallery
+  type: UseCases
+  url: https://zapier.com/developer-platform/partner-embeds
 - group: design
-  title: ''
+  title: Zapier Spectral Ruleset
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/zapier/refs/heads/main/rules/zapier-rules.yml
 - group: design
-  title: ''
+  title: Zapier Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/zapier/refs/heads/main/vocabulary/zapier-vocabulary.yml
 - group: docs
-  title: ''
+  title: Zapier Platform Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/zapier/refs/heads/main/json-schema/zapier-platform-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://zapier.com/apps
 - group: agent
   title: ''
   type: LlmsText
@@ -671,51 +687,51 @@ common:
   type: DataLicense
   url: data-license/zapier-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zapier/mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zapier/gtm-cheat-codes
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zapier/connectors
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zapier/wade-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zapier/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zapier/awesome-zaps
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zapier/community-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zapier/featured-customer-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zapier/sdk
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://zapier.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.zapier.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.zapier.com/.well-known/skills/index.json
 created: '2025-06-06T00:00:00.000Z'
@@ -1737,7 +1753,7 @@ overview: 'Zapier publishes 1 API contract, indexed on the [APIs.io](https://api
   The Zapier catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Zapier''s developer surface includes authentication, changelog, CLI, sandbox, engineering blog, support, documentation, and 90 more developer resources.'
+  Zapier''s developer surface includes authentication, changelog, CLI, sandbox, engineering blog, support, documentation, and 93 more developer resources.'
 plans:
 - name: Zapier Plans Pricing
   plan_count: 11
@@ -1745,7 +1761,7 @@ plans:
 - name: Zapier Price Estimates
   plan_count: 0
   slug: zapier-price-estimates
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Zapier Rate Limits
@@ -1780,14 +1796,14 @@ scopes:
   summary_line: 10 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 71.5
+  composite: 71.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1797,7 +1813,7 @@ score:
       weight: 0.1
     base: 70.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.46
+    uncapped: 71.73
   coverage:
     artifact_dirs: 56
     catalog_earned: 74.2
@@ -1805,7 +1821,7 @@ score:
     catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.2
   facets:
     access_clarity: 91.5
     contract_governance: 28.0
@@ -1818,7 +1834,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.4
+  previous_composite: 71.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1838,9 +1854,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

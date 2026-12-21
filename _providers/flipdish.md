@@ -28,27 +28,31 @@ agent_readiness:
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.0
-  scored_at: '2026-12-12'
+  score: 55.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 323
   human_in_the_loop: 9
@@ -2640,7 +2644,7 @@ common:
   url: security/flipdish-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/flipdish/capabilities/flipdish-capability-edges.yml
-  title: ''
+  title: Flipdish Business Capability Map
   type: CapabilityMap
   url: capabilities/flipdish-capability-edges.yml
 - group: build
@@ -2797,11 +2801,11 @@ common:
   type: SpectralRules
   url: https://github.com/flipdishbytes/spectral-rules/blob/a7004f6615c93c9017c310e8e20543b1100cb602/.spectral.yaml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.flipdish.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://flipdish.com/.well-known/agent-skills/index.json
 created: '2026-06-02'
@@ -6142,14 +6146,14 @@ scopes:
   summary_line: 1 scope · implicit/clientCredentials
 score:
   band: strong
-  composite: 59.5
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.03
+      contribution: 2.24
       facet: regulatory
       mean: 19.5
-      score: 33.0
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -6159,15 +6163,15 @@ score:
       weight: 0.1
     base: 56.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.54
+    uncapped: 59.75
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 79.0
     catalog_earned_first_party: 8.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.6
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 45.5
@@ -6181,7 +6185,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.9
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -6201,10 +6205,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

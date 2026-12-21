@@ -39,7 +39,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/capitalgainstaxhq-com/capabilities/capitalgainstaxhq-com-capability-edges.yml
-  title: ''
+  title: Capital Gains Tax HQ Business Capability Map
   type: CapabilityMap
   url: capabilities/capitalgainstaxhq-com-capability-edges.yml
 - group: agent
@@ -172,7 +172,7 @@ overview: 'Capital Gains Tax HQ publishes 1 API contract, indexed on the [APIs.i
 
 
   Capital Gains Tax HQ''s developer surface includes authentication and 23 more developer resources.'
-random_paper: 22
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 94

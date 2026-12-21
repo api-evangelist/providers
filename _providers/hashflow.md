@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'REST API for takers/aggregators: discover market makers, query indicative price levels, request signed executable RFQ quotes, and check trader rate-limit restrictions. Quotes settle on-chain via Hashf'
@@ -182,18 +186,18 @@ overview: 'Hashflow is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 random_paper: 20
 score:
   band: emerging
-  composite: 25.6
+  composite: 25.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.1
+      contribution: 0.4
       facet: regulatory
       mean: 20.6
-      score: 21.3
+      score: 23.3
       weight: 0.15
     base: 25.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.62
+    uncapped: 25.92
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -201,7 +205,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 19.1
     contract_governance: 4.5
@@ -209,7 +213,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 14.3
-  previous_composite: 25.9
+  previous_composite: 25.6
   provenance:
     conformance: derived
     mcp: derived
@@ -219,9 +223,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

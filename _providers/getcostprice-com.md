@@ -1,0 +1,291 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-native
+  dimensions:
+    agent_card: flavored
+    agent_skills: documented
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: na
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
+    reversibility_documented: na
+    spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 56.5
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Get Cost Price Agentic Access
+  operation_count: 5
+  slug: getcostprice-com-agentic-access
+  summary_line: 5 operations
+api_count: 1
+apis:
+- baseURL: https://getcostprice.com/wp-json
+  baseurl_source: declared
+  description: Read-only WordPress REST API (wp/v2) exposing Get Cost Price price-guide posts and pages and a site-wide content search, with no authentication required.
+  name: Get Cost Price Content API
+  slug: getcostprice-com-content-api
+artifact_total: 10
+common:
+- group: agent
+  href: https://artifacts.apis.io/getcostprice-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/getcostprice-com/conventions/getcostprice-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/getcostprice-com-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/getcostprice-com/agentic-access/getcostprice-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/getcostprice-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/getcostprice-com/rules/getcostprice-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/getcostprice-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/getcostprice-com/json-ld/getcostprice-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/getcostprice-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/getcostprice-com/vocabulary/getcostprice-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/getcostprice-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/getcostprice-com/data-model/getcostprice-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/getcostprice-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/getcostprice-com/errors/getcostprice-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/getcostprice-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/getcostprice-com/conformance/getcostprice-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/getcostprice-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/getcostprice-com/llms/getcostprice-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/getcostprice-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/getcostprice-com/a2a/getcostprice-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/getcostprice-com-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/getcostprice-com/well-known/getcostprice-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/getcostprice-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/getcostprice-com/hosts/getcostprice-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/getcostprice-com-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/getcostprice-com/security/getcostprice-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/getcostprice-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://getcostprice.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://getcostprice.com/openapi.json
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://getcostprice.com/privacy-policy/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://getcostprice.com/terms-and-conditions/
+- group: operate
+  title: ''
+  type: Support
+  url: https://getcostprice.com/contact/
+- group: company
+  title: ''
+  type: About
+  url: https://getcostprice.com/about/
+- group: other
+  title: ''
+  type: RSSFeed
+  url: https://getcostprice.com/feed/
+- group: other
+  title: ''
+  type: Sitemap
+  url: https://getcostprice.com/sitemap_index.xml
+created: '2026-12-18'
+description: Get Cost Price is a free online publication of US price guides covering home projects, car repairs, medical and dental care, insurance, weddings, pets, travel, technology and starting a business, with cost ranges, price factors, source data and ways to save. The site is built on WordPress and publishes an unauthenticated, read-only OpenAPI 3.0.3 description of its WordPress REST API for listing, reading and searching its posts and pages.
+json_schemas:
+- name: Content
+  property_count: 8
+  slug: getcostprice-com-content
+- name: SearchResult
+  property_count: 5
+  slug: getcostprice-com-search-result
+jsonld:
+- class_count: 4
+  name: Getcostprice Com Context
+  property_count: 14
+  slug: getcostprice-com-context
+layout: provider
+modified: '2026-12-18'
+name: Get Cost Price
+nav: Providers
+network: true
+overview: 'Get Cost Price publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Content API. Tagged areas include Company, Pricing, Cost Guides, Consumer Information, and Publishing.
+
+
+  The Get Cost Price catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Get Cost Price''s developer surface includes documentation, support, and 20 more developer resources.'
+plans:
+- name: Get Cost Price Plans Pricing
+  plan_count: 0
+  slug: getcostprice-com-plans-pricing
+random_paper: 16
+rate_limits:
+- limit_count: 0
+  name: Get Cost Price Rate Limits
+  slug: getcostprice-com-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 85
+  extends:
+  - spectral:oas
+  name: Get Cost Price API Rules
+  rule_count: 44
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 1
+    warn: 1
+  slug: getcostprice-com-rules
+score:
+  band: emerging
+  composite: 24.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 15.1
+      score: 19.0
+      weight: 0.15
+    base: 23.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.06
+  coverage:
+    artifact_dirs: 22
+    catalog_earned: 57.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 57.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 25.0
+    developer_ergonomics: 15.7
+    discoverability: 80.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 19.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+security:
+- kind: domain-security
+  name: Get Cost Price Domain Security
+  slug: getcostprice-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: find-cost-guide
+  slug: getcostprice-com-find-cost-guide
+slug: getcostprice-com
+tags:
+- Company
+- Pricing
+- Cost Guides
+- Consumer Information
+- Publishing
+- WordPress
+- Content
+website: https://getcostprice.com/
+---

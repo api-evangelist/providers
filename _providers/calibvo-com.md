@@ -38,7 +38,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/calibvo-com/capabilities/calibvo-com-capability-edges.yml
-  title: ''
+  title: Calibvo Business Capability Map
   type: CapabilityMap
   url: capabilities/calibvo-com-capability-edges.yml
 - group: agent
@@ -188,7 +188,7 @@ plans:
 - name: Calibvo Plans Pricing
   plan_count: 2
   slug: calibvo-com-plans-pricing
-random_paper: 8
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 90

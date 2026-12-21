@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,42 +12,48 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-12-12'
+  score: 41.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -155,7 +161,11 @@ apis:
     question: What are the details of a specific order?
   phrasing_ops: 10
   slug: uber-eats-eats-api
-artifact_total: 69
+artifact_total: 84
+asyncapis:
+- description: ''
+  name: Uber Eats Webhooks
+  slug: uber-eats-webhooks
 collections:
 - collection_type: open
   name: Uber Direct (DaaS) API
@@ -170,9 +180,115 @@ collections:
   name: Uber Eats Marketplace API
   slug: open-uber-eats
 common:
+- group: design
+  href: https://artifacts.apis.io/uber-eats/asyncapi/uber-eats-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/uber-eats-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/uber-eats/changelog/uber-eats-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/uber-eats-changelog.yml
+- group: start
+  href: https://artifacts.apis.io/uber-eats/sandbox/uber-eats-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/uber-eats-sandbox.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.uber.com/docs/eats/versioning
+- group: design
+  href: https://artifacts.apis.io/uber-eats/lifecycle/uber-eats-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/uber-eats-lifecycle.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.uber.com/docs/eats/guides/getting-started
+- group: design
+  href: https://artifacts.apis.io/uber-eats/rules/uber-eats-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/uber-eats-rules.yml
+- group: design
+  href: https://artifacts.apis.io/uber-eats/rules/uber-eats-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/uber-eats-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/uber-eats/json-ld/uber-eats-uber-direct-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/uber-eats-uber-direct-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/uber-eats/json-ld/uber-eats-eats-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/uber-eats-eats-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/uber-eats/json-ld/uber-eats-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/uber-eats-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/uber-eats/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/uber-eats/data-model/uber-eats-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/uber-eats-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/uber-eats/conformance/uber-eats-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/uber-eats-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/uber-eats/overlays/uber-eats-customers-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/uber-eats-customers-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/uber-eats/well-known/uber-eats-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/uber-eats-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/uber-eats/hosts/uber-eats-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/uber-eats-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/uber-eats/integrations/uber-eats-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/uber-eats-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/uber-eats/vendors/uber-eats-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/uber-eats-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/uber-eats/packages/uber-eats-packages.yml
+  title: ''
+  type: Packages
+  url: packages/uber-eats-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.ubereats.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://merchants.ubereats.com/s/signup/
 - group: other
   href: https://artifacts.apis.io/uber-eats/capabilities/uber-eats-capability-edges.yml
-  title: ''
+  title: Uber Eats Business Capability Map
   type: CapabilityMap
   url: capabilities/uber-eats-capability-edges.yml
 - group: agent
@@ -272,6 +388,14 @@ common:
   title: ''
   type: FinOps
   url: finops/uber-eats-finops.yml
+coverage:
+  checked: '2026-12-13'
+  detail: GraphQL and MCP endpoints on developer.uber.com return 403, blocking access to machine-readable contracts.
+  evidence:
+  - status: 403
+    url: https://developer.uber.com/graphql
+  reason: auth-required
+  state: gated
 created: '2026-05-23'
 description: Uber Eats exposes a family of developer APIs through the Uber Developer Portal that let restaurants, marketplace platforms, POS providers, and logistics partners integrate directly with Uber Eats and Uber Direct. The Uber Eats Marketplace APIs cover store onboarding, store status and hours, menu management, order ingestion and fulfillment, delivery fulfillment (Uber-courier and BYOC), promotions, and reporting. Uber Direct (Deliveries) exposes Uber's courier network for on-demand same-day delivery — quotes, deliveries, courier tracking, proof of delivery, refunds, pick-and-pack, and webhook notifications. All APIs are RESTful, JSON, and gated by OAuth 2.0 client credentials issued from the Uber Developer Portal.
 examples:
@@ -363,6 +487,39 @@ json_schemas:
 - name: UpdateDeliveryReq
   property_count: 8
   slug: uber-direct-update-delivery-req
+- name: DeliveryQuoteReq
+  property_count: 14
+  slug: uber-eats-delivery-quote-req
+- name: DeliveryQuoteResp
+  property_count: 10
+  slug: uber-eats-delivery-quote-resp
+- name: DeliveryReq
+  property_count: 18
+  slug: uber-eats-delivery-req
+- name: DeliveryResp
+  property_count: 19
+  slug: uber-eats-delivery-resp
+- name: MenuItem
+  property_count: 5
+  slug: uber-eats-menu-item
+- name: Menu
+  property_count: 4
+  slug: uber-eats-menu
+- name: Order
+  property_count: 9
+  slug: uber-eats-order
+- name: PODReq
+  property_count: 2
+  slug: uber-eats-podreq
+- name: Store
+  property_count: 7
+  slug: uber-eats-store
+- name: StoreStatus
+  property_count: 3
+  slug: uber-eats-store-status
+- name: UpdateDeliveryReq
+  property_count: 8
+  slug: uber-eats-update-delivery-req
 json_structures:
 - name: Eats Menu Item Structure
   property_count: 5
@@ -404,6 +561,10 @@ json_structures:
   property_count: 8
   slug: uber-direct-update-delivery-req-structure
 jsonld:
+- class_count: 13
+  name: Uber Eats Context
+  property_count: 81
+  slug: uber-eats-context
 - class_count: 5
   name: Uber Eats Eats Context
   property_count: 26
@@ -420,15 +581,15 @@ network: true
 overview: 'Uber Eats publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Customers API, and 14 more. Tagged areas include Uber Eats, Uber Direct, Food Delivery, Last Mile Delivery, and Restaurant.
 
 
-  The Uber Eats catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Uber Eats catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Uber Eats'' developer surface includes authentication, documentation, engineering blog, status page, and 19 more developer resources.'
+  Uber Eats'' developer surface includes changelog, sandbox, getting-started guide, support, signup flow, authentication, documentation, and 38 more developer resources.'
 plans:
 - name: Uber Eats Plans Pricing
   plan_count: 6
   slug: uber-eats-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Uber Eats Rate Limits
@@ -462,60 +623,63 @@ scopes:
   slug: uber-eats-scopes
   summary_line: 8 scopes · clientCredentials
 score:
-  band: developing
-  composite: 45.7
+  band: strong
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.4
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
-    base: 39.99
+    base: 53.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.69
+    uncapped: 57.01
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 62.0
+    artifact_dirs: 38
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.0
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 11.3
   facets:
-    access_clarity: 14.9
-    contract_governance: 27.3
-    contract_quality: 62.6
-    developer_ergonomics: 46.5
+    access_clarity: 25.5
+    contract_governance: 31.8
+    contract_quality: 76.7
+    developer_ergonomics: 71.5
     discoverability: 66.1
-    operational_transparency: 16.7
-  previous_composite: 45.9
+    operational_transparency: 38.1
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/uber-eats/uber-eats-2026-06-20T195931.png
 security:
 - kind: authentication
@@ -526,6 +690,12 @@ security:
   name: Uber Eats Domain Security
   slug: uber-eats-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 2
+skills:
+- name: uber-eats-create-delivery-with-proof
+  slug: uber-eats-create-delivery-with-proof
+- name: uber-eats-manage-store-menu
+  slug: uber-eats-manage-store-menu
 slug: uber-eats
 tags:
 - Uber Eats

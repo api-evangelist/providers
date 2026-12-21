@@ -4,6 +4,6 @@ layout: provider
 name: fda-regulations
 nav: Providers
 network: true
-random_paper: 1
+random_paper: 21
 slug: fda-regulations
 ---

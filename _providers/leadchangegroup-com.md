@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: LeadChange Data API provides US compliance data including minimum wage rates, payroll taxes, paid leave policies, and payroll dates.
@@ -153,14 +157,6 @@ common:
   title: ''
   type: Documentation
   url: https://leadchangegroup.com/data/api/reference/
-coverage:
-  checked: '2026-12-09'
-  detail: OpenAPI spec at /api/compliance/v1/openapi.json returns 401, requiring an API key.
-  evidence:
-  - status: 401
-    url: https://leadchangegroup.com/api/compliance/v1/openapi.json
-  reason: auth-required
-  state: gated
 created: '2026-12-09'
 description: LeadChange Data API provides US compliance data including minimum wage rates, payroll taxes, paid leave policies, and payroll dates. The data is sourced from official government publications, verified with source URLs and verification timestamps for each record. Users can retrieve the information as JSON for any date, with free tier access and paid plans for higher usage. The service aims to simplify compliance reporting for businesses across all states and cities.
 json_schemas:
@@ -190,7 +186,7 @@ overview: 'LeadChange Group is listed with 2 APIs on the [APIs.io](https://apis.
 
 
   LeadChange Group''s developer surface includes changelog, getting-started guide, documentation, and 17 more developer resources.'
-random_paper: 9
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -206,18 +202,18 @@ rules:
   slug: leadchangegroup-com-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 29.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.85
+      contribution: 1.48
       facet: regulatory
       mean: 18.8
-      score: 24.5
+      score: 28.7
       weight: 0.15
     base: 28.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.13
+    uncapped: 29.76
   coverage:
     artifact_dirs: 18
     catalog_earned: 57.8
@@ -225,6 +221,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.7
   facets:
     access_clarity: 0.0
     contract_governance: 35.6
@@ -238,6 +235,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 29.1
   provenance:
     conformance: first-party
     contracts:
@@ -251,9 +249,10 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

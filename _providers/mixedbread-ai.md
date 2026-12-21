@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 1
@@ -398,7 +402,7 @@ common:
   url: https://www.mixedbread.com/api-reference/endpoints/stores/events/list-store-events
 - group: other
   href: https://artifacts.apis.io/mixedbread-ai/capabilities/mixedbread-ai-capability-edges.yml
-  title: ''
+  title: Mixedbread Business Capability Map
   type: CapabilityMap
   url: capabilities/mixedbread-ai-capability-edges.yml
 - group: company
@@ -425,118 +429,134 @@ common:
   type: Authentication
   url: authentication/mixedbread-ai-authentication.yml
 - group: start
-  title: ''
+  title: Mixedbread Home
   type: Portal
   url: https://www.mixedbread.com/
 - group: docs
-  title: ''
+  title: Mixedbread Docs
   type: Documentation
   url: https://www.mixedbread.com/docs
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://www.mixedbread.com/api-reference
 - group: start
-  title: ''
+  title: Mixedbread Platform
   type: Signup
   url: https://platform.mixedbread.com/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.mixedbread.com/pricing
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.mixedbread.com/blog
 - group: build
-  title: ''
+  title: Mixedbread GitHub
   type: GitHub
   url: https://github.com/mixedbread-ai
 - group: other
-  title: ''
+  title: Mixedbread on Hugging Face
   type: HuggingFace
   url: https://huggingface.co/mixedbread-ai
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/mixedbread-ai/mixedbread-python
 - group: build
-  title: ''
+  title: TypeScript SDK
   type: SDKs
   url: https://github.com/mixedbread-ai/mixedbread-ts
 - group: build
-  title: ''
+  title: Python SDK (legacy)
   type: SDKs
   url: https://github.com/mixedbread-ai/python-sdk
 - group: build
-  title: ''
+  title: TypeScript SDK (legacy)
   type: SDKs
   url: https://github.com/mixedbread-ai/typescript-sdk
 - group: build
-  title: ''
+  title: Mixedbread CLI
   type: CLI
   url: https://www.mixedbread.com/docs/cli
 - group: build
-  title: ''
+  title: Agent Skills (npx skills add mixedbread-ai/skills)
   type: Tools
   url: https://github.com/mixedbread-ai/skills
 - group: build
-  title: ''
+  title: mxbai-rerank (open-weight reranking models)
   type: Tools
   url: https://github.com/mixedbread-ai/mxbai-rerank
 - group: build
-  title: ''
+  title: Baguetter (search engine library)
   type: Tools
   url: https://github.com/mixedbread-ai/baguetter
 - group: build
-  title: ''
+  title: Batched (dynamic batching for inference)
   type: Tools
   url: https://github.com/mixedbread-ai/batched
 - group: build
-  title: ''
+  title: maxsim-cpu (CPU late-interaction kernels)
   type: Tools
   url: https://github.com/mixedbread-ai/maxsim-cpu
 - group: build
-  title: ''
+  title: mgrep (semantic CLI grep)
   type: Tools
   url: https://github.com/mixedbread-ai/mgrep
+- group: build
+  title: LangChain Integration
+  type: Integrations
+  url: https://github.com/mixedbread-ai/mixedbread-ai-langchain
+- group: build
+  title: Haystack Integration
+  type: Integrations
+  url: https://github.com/mixedbread-ai/mixedbread-ai-haystack
+- group: build
+  title: Vercel Marketplace Integration
+  type: Integrations
+  url: https://github.com/mixedbread-ai/vercel-marketplace-mixedbread
+- group: build
+  title: Model Context Protocol (MCP)
+  type: Integrations
+  url: https://www.mixedbread.com/docs/mcp
 - group: auth
-  title: ''
+  title: API Key (Bearer)
   type: Authentication
   url: https://www.mixedbread.com/api-reference
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/mixedbread-ai/
 - group: company
-  title: ''
+  title: X (Twitter)
   type: Twitter
   url: https://x.com/mixedbreadai
 - group: operate
-  title: ''
+  title: Discord
   type: Discord
   url: https://discord.gg/mixedbread
 - group: commercial
   href: https://artifacts.apis.io/mixedbread-ai/plans/mixedbread-ai-plans-pricing.yml
-  title: ''
+  title: Plans (API Commons)
   type: Plans
   url: plans/mixedbread-ai-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/mixedbread-ai/rate-limits/mixedbread-ai-rate-limits.yml
-  title: ''
+  title: Rate Limits (API Commons)
   type: RateLimits
   url: rate-limits/mixedbread-ai-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/mixedbread-ai/finops/mixedbread-ai-finops.yml
-  title: ''
+  title: FinOps (FOCUS-aligned)
   type: FinOps
   url: finops/mixedbread-ai-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.mixedbread.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://mixedbread.com/.well-known/agent-skills/index.json
 created: '2026-05-25'
@@ -677,7 +697,7 @@ overview: 'Mixedbread publishes 13 API contracts, indexed on the [APIs.io](https
   The Mixedbread catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Mixedbread''s developer surface includes changelog, getting-started guide, API reference, authentication, developer portal, documentation, signup flow, and 50 more developer resources.'
+  Mixedbread''s developer surface includes changelog, getting-started guide, API reference, authentication, developer portal, documentation, signup flow, and 54 more developer resources.'
 plans:
 - name: Mixedbread Plans Pricing
   plan_count: 12
@@ -685,7 +705,7 @@ plans:
 - name: Mixedbread Price Estimates
   plan_count: 0
   slug: mixedbread-ai-price-estimates
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Mixedbread Rate Limits
@@ -715,25 +735,25 @@ rules:
     warn: 3
   slug: mixedbread-ai-rules
 score:
-  band: exemplar
-  composite: 67.5
+  band: strong
+  composite: 65.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.24
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 19.5
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
-    base: 64.44
+    base: 64.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.54
+    uncapped: 65.11
   coverage:
     artifact_dirs: 39
     catalog_earned: 78.0
@@ -741,11 +761,11 @@ score:
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 15.1
+  delta: -2.4
   facets:
     access_clarity: 68.1
     contract_governance: 45.5
-    contract_quality: 66.1
+    contract_quality: 66.2
     developer_ergonomics: 88.8
     discoverability: 76.7
     operational_transparency: 26.2
@@ -757,7 +777,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 52.4
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -777,13 +797,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/mixedbread-ai/mixedbread-ai-2026-08-17T124213.png
 security:
 - kind: authentication

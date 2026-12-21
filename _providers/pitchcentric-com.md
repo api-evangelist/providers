@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for PitchCentric platform offering AI‑powered podcast outreach tools. Documentation is at https://pitchcentric.com/guides. No public machine‑readable contract was found.
@@ -180,7 +184,7 @@ plans:
 - name: PitchCentric Plans Pricing
   plan_count: 6
   slug: pitchcentric-com-plans-pricing
-random_paper: 20
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 61
@@ -196,26 +200,26 @@ rules:
   slug: pitchcentric-com-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 34.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     base: 31.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.99
+    uncapped: 34.06
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -229,7 +233,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.1
+  previous_composite: 34.0
   provenance:
     conformance: derived
     contracts:
@@ -243,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

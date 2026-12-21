@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: false
+    model_metadata: partial
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-12-12'
+  score: 33.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 717
   human_in_the_loop: 12
@@ -329,6 +333,32 @@ apis:
   baseurl_source: declared
   description: The data API from Galileo Technologies — 78 operation(s) for data.
   name: Galileo Technologies Data API
+  phrasing_intents:
+  - id: create_scorers_post
+    intent: Create a scorer
+    question: How do I register a new scorer to evaluate my model runs?
+  - id: update_scorers__scorer_id__patch
+    intent: Update a scorer
+    question: How do I change the prompt on an existing scorer?
+  - id: delete_scorer_scorers__scorer_id__delete
+    intent: Delete a scorer
+    question: How do I delete a scorer I no longer use?
+  - id: get_scorer_scorers__scorer_id__get
+    intent: Get a scorer
+    question: What model and prompt does a given scorer use?
+  - id: create_llm_scorer_version_scorers__scorer_id__version_llm_post
+    intent: Add an LLM scorer version
+    question: How do I add a new LLM version to an existing scorer?
+  - id: validate_code_scorer_scorers_code_validate_post
+    intent: Validate a code scorer
+    question: How do I test a code scorer with a simple input and output?
+  - id: validate_code_scorer_log_record_scorers_code_validate_log_record_post
+    intent: Validate a code scorer against log records
+    question: How do I validate a code scorer against actual log records from an experiment?
+  - id: get_validate_code_scorer_task_result_scorers_code_validate__task_id__get
+    intent: Check a code-scorer validation task
+    question: Has my code-scorer validation finished?
+  phrasing_ops: 102
   slug: galileo-technologies-data-api
 - baseURL: https://api.galileo.ai
   baseurl_source: declared
@@ -903,11 +933,63 @@ apis:
   baseurl_source: declared
   description: The projects API from Galileo Technologies — 27 operation(s) for projects.
   name: Galileo Technologies Projects API
+  phrasing_intents:
+  - id: bookmark_project_projects__project_id__bookmark_put
+    intent: Bookmark a project
+    question: How do I save a project to my favorites?
+  - id: unbookmark_project_projects__project_id__bookmark_delete
+    intent: Unbookmark a project
+    question: How do I remove a project from my bookmarks?
+  - id: get_projects_paginated_projects_paginated_post
+    intent: List projects with pagination
+    question: How do I page through all my projects?
+  - id: get_projects_count_projects_count_post
+    intent: Count my projects
+    question: How many projects do I have?
+  - id: get_all_projects_projects_all_get
+    intent: List all projects (deprecated)
+    question: Is there an older endpoint that lists every project in the cluster?
+  - id: get_projects_projects_get
+    intent: List my projects (deprecated)
+    question: Is there a deprecated way to list only my projects by name?
+  - id: create_project_projects_post
+    intent: Create a project
+    question: How do I create a new project?
+  - id: get_collaborator_roles_collaborator_roles_get
+    intent: List project collaborator roles
+    question: What roles can I assign to collaborators on a project?
+  phrasing_ops: 47
   slug: galileo-technologies-projects-api
 - baseURL: https://api.galileo.ai
   baseurl_source: declared
   description: The prompts API from Galileo Technologies — 97 operation(s) for prompts.
   name: Galileo Technologies Prompts API
+  phrasing_intents:
+  - id: get_all_models_prompts_models_all_get
+    intent: List prompt scoring models
+    question: Which models can I score prompts against?
+  - id: create_scorers_post
+    intent: Create a prompt scorer
+    question: How do I create a scorer that evaluates prompt outputs?
+  - id: update_scorers__scorer_id__patch
+    intent: Update a prompt scorer
+    question: Can I change the description or tags on an existing scorer?
+  - id: delete_scorer_scorers__scorer_id__delete
+    intent: Delete a prompt scorer
+    question: How do I remove a prompt scorer I no longer use?
+  - id: get_scorer_scorers__scorer_id__get
+    intent: Get a prompt scorer
+    question: What type and settings does a prompt scorer have?
+  - id: create_llm_scorer_version_scorers__scorer_id__version_llm_post
+    intent: Add an LLM scorer version
+    question: How do I add a large language model version to a scorer?
+  - id: validate_code_scorer_scorers_code_validate_post
+    intent: Validate a code scorer
+    question: Can I test a code scorer with a sample input and output?
+  - id: validate_code_scorer_log_record_scorers_code_validate_log_record_post
+    intent: Validate a code scorer against log records
+    question: How do I validate a code scorer using actual log records?
+  phrasing_ops: 131
   slug: galileo-technologies-prompts-api
 - baseURL: https://api.galileo.ai
   baseurl_source: declared
@@ -966,6 +1048,32 @@ apis:
   baseurl_source: declared
   description: The rows API from Galileo Technologies — 78 operation(s) for rows.
   name: Galileo Technologies Rows API
+  phrasing_intents:
+  - id: create_scorers_post
+    intent: Create a scorer
+    question: How do I create a new scorer for my evaluation metric?
+  - id: update_scorers__scorer_id__patch
+    intent: Update a scorer
+    question: Can I rename a scorer or change its description?
+  - id: delete_scorer_scorers__scorer_id__delete
+    intent: Delete a scorer
+    question: How do I delete a scorer I no longer use?
+  - id: get_scorer_scorers__scorer_id__get
+    intent: Get a scorer
+    question: What type and default version does a scorer have?
+  - id: create_llm_scorer_version_scorers__scorer_id__version_llm_post
+    intent: Create an LLM scorer version
+    question: How do I add an LLM-based version to an existing scorer?
+  - id: validate_code_scorer_scorers_code_validate_post
+    intent: Validate a code scorer
+    question: Can I test a code scorer with a simple input and output before saving it?
+  - id: validate_code_scorer_log_record_scorers_code_validate_log_record_post
+    intent: Validate a code scorer against log records
+    question: Can I validate a code scorer against actual experiment log records?
+  - id: get_validate_code_scorer_task_result_scorers_code_validate__task_id__get
+    intent: Check a code scorer validation task
+    question: Has my code scorer validation finished yet?
+  phrasing_ops: 102
   slug: galileo-technologies-rows-api
 - baseURL: https://api.galileo.ai
   baseurl_source: declared
@@ -1784,7 +1892,7 @@ common:
   url: https://galileo.ai/
 - group: other
   href: https://artifacts.apis.io/galileo-technologies/capabilities/galileo-technologies-capability-edges.yml
-  title: ''
+  title: Galileo Technologies Business Capability Map
   type: CapabilityMap
   url: capabilities/galileo-technologies-capability-edges.yml
 - group: start
@@ -2642,7 +2750,7 @@ plans:
 - name: Galileo Technologies Price Estimates
   plan_count: 0
   slug: galileo-technologies-price-estimates
-random_paper: 18
+random_paper: 22
 rules:
 - authorship: unmarked
   effective_rule_count: 47
@@ -2675,24 +2783,24 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.4
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.82
+      contribution: 1.89
       facet: regulatory
       mean: 17.9
-      score: 30.0
+      score: 30.5
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
-    base: 55.13
+    base: 55.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.35
+    uncapped: 59.67
   coverage:
     artifact_dirs: 49
     catalog_earned: 81.0
@@ -2700,15 +2808,15 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -2.7
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 73.2
+    contract_quality: 73.3
     developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 42.9
-  previous_composite: 62.1
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2724,13 +2832,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 30.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/galileo-technologies/galileo-technologies-2026-08-17T123543.png
 security:
 - kind: authentication
@@ -2740,7 +2848,7 @@ security:
 - kind: domain-security
   name: Galileo Technologies Domain Security
   slug: galileo-technologies-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Galileo Technologies Vulnerability Disclosure
   slug: galileo-technologies-vulnerability-disclosure

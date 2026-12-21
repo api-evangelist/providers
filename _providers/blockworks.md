@@ -23,7 +23,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.5
-  scored_at: '2026-12-12'
+  score: 55.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -198,7 +202,7 @@ artifact_total: 100
 common:
 - group: other
   href: https://artifacts.apis.io/blockworks/capabilities/blockworks-capability-edges.yml
-  title: ''
+  title: Blockworks Business Capability Map
   type: CapabilityMap
   url: capabilities/blockworks-capability-edges.yml
 - group: commercial
@@ -348,19 +352,19 @@ common:
   type: DataLicense
   url: data-license/blockworks-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/blockworks-projects/grok-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/blockworks-projects/claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.blockworks.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.blockworks.com/.well-known/skills/index.json
 coverage:
@@ -603,7 +607,7 @@ plans:
 - name: Blockworks Plans Pricing
   plan_count: 3
   slug: blockworks-plans-pricing
-random_paper: 25
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -619,18 +623,18 @@ rules:
   slug: blockworks-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 50.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.2
+    uncapped: 51.38
   coverage:
     artifact_dirs: 34
     catalog_earned: 69.8
@@ -646,7 +650,7 @@ score:
     developer_ergonomics: 45.8
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 51.0
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -661,9 +665,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

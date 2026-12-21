@@ -26,27 +26,31 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
-  title: ''
+  title: WellCare Health Plans
   type: ParentCompany
   url: https://apis.io/providers/wellcare-health-plans/
 - group: company
@@ -94,7 +98,7 @@ press:
 - date: ''
   title: 'Universal American : Stockholders Approve Pending Merger with ...'
   url: https://www.marketscreener.com/quote/stock/UNIVERSAL-AMERICAN-CORPOR-7908721/news/Universal-American-Stockholders-Approve-Pending-Merger-with-WellCare-23892248/
-random_paper: 14
+random_paper: 22
 score:
   band: minimal
   composite: 6.2
@@ -143,8 +147,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 4.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

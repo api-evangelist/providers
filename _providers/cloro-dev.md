@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 73.6
-  scored_at: '2026-12-12'
+  score: 74.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -57,7 +61,7 @@ agentic_access:
   operation_count: 18
   slug: cloro-dev-agentic-access
   summary_line: 18 operations · 12 acting
-api_count: 4
+api_count: 1
 apis:
 - description: 'Hosted Model Context Protocol server (Streamable HTTP) wrapping the api.cloro.dev monitor endpoints as tools: scrape_chatgpt, scrape_gemini, scrape_google, scrape_google_ai_mode, scrape_google_news, s'
   name: cloro MCP server
@@ -162,7 +166,7 @@ common:
   url: security/cloro-dev-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/cloro-dev/capabilities/cloro-dev-capability-edges.yml
-  title: ''
+  title: Cloro Incorporation Ltd. Business Capability Map
   type: CapabilityMap
   url: capabilities/cloro-dev-capability-edges.yml
 - group: commercial
@@ -405,6 +409,10 @@ common:
   url: https://cloro.dev/llms.txt
 - group: build
   title: ''
+  type: Integrations
+  url: https://cloro.dev/integrations/
+- group: build
+  title: ''
   type: SDK
   url: https://github.com/cloro-dev/cloro-python
 - group: build
@@ -442,27 +450,27 @@ common:
   type: DataLicense
   url: data-license/cloro-dev-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloro-dev/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloro-dev/openclaw-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloro-dev/claude-seo-cloro
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://cloro.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.cloro.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.cloro.dev/.well-known/skills/index.json
 created: '2026-10-07'
@@ -533,13 +541,13 @@ modified: '2026-12-06'
 name: cloro
 nav: Providers
 network: true
-overview: 'cloro publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Async API, Countries API, Credits API, and 3 more. Tagged areas include Company, Search, Artificial Intelligence, Web Scraping, and SERP.
+overview: 'cloro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Async API, Countries API, Credits API, and 3 more. Tagged areas include Company, Search, Artificial Intelligence, Web Scraping, and SERP.
 
 
   The cloro catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  cloro''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 61 more developer resources.'
+  cloro''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 62 more developer resources.'
 plans:
 - name: cloro Plans Pricing
   plan_count: 11
@@ -547,7 +555,7 @@ plans:
 - name: cloro Price Estimates
   plan_count: 0
   slug: cloro-dev-price-estimates
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: cloro Rate Limits
@@ -572,14 +580,14 @@ scopes:
   summary_line: 3 scopes
 score:
   band: exemplar
-  composite: 79.1
+  composite: 78.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 3.99
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 41.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -587,23 +595,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 75.82
+    base: 75.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.12
+    uncapped: 78.61
   coverage:
     artifact_dirs: 47
-    catalog_earned: 88.8
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 26.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -0.5
   facets:
     access_clarity: 95.7
     contract_governance: 35.6
     contract_quality: 77.5
     developer_ergonomics: 69.1
-    discoverability: 90.0
+    discoverability: 85.0
     operational_transparency: 78.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -611,7 +619,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 79.2
+  previous_composite: 79.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -627,9 +635,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

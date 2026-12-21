@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.usegoro.ai
@@ -56,7 +60,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/usegoro-ai/capabilities/usegoro-ai-capability-edges.yml
-  title: ''
+  title: Goro Business Capability Map
   type: CapabilityMap
   url: capabilities/usegoro-ai-capability-edges.yml
 - group: commercial
@@ -221,7 +225,7 @@ plans:
 - name: Goro Plans Pricing
   plan_count: 2
   slug: usegoro-ai-plans-pricing
-random_paper: 11
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -237,20 +241,20 @@ rules:
   slug: usegoro-ai-rules
 score:
   band: thin
-  composite: 37.9
+  composite: 38.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     base: 37.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.92
+    uncapped: 38.08
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
@@ -270,7 +274,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.7
+  previous_composite: 37.9
   provenance:
     conformance: derived
     contracts:
@@ -284,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

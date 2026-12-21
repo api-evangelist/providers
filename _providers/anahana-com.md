@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-12-12'
+  score: 50.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -79,7 +83,7 @@ artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/anahana-com/capabilities/anahana-com-capability-edges.yml
-  title: ''
+  title: Anahana Business Capability Map
   type: CapabilityMap
   url: capabilities/anahana-com-capability-edges.yml
 - group: agent
@@ -228,7 +232,7 @@ common:
   type: DataLicense
   url: data-license/anahana-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://anahana.com/.well-known/agent-skills/index.json
 created: '2026-11-01'
@@ -265,7 +269,7 @@ overview: 'Anahana publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Anahana''s developer surface includes authentication, engineering blog, support, and 29 more developer resources.'
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 2
   name: Anahana Rate Limits
@@ -285,14 +289,14 @@ rules:
   slug: anahana-com-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -302,7 +306,7 @@ score:
       weight: 0.1
     base: 43.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.02
+    uncapped: 45.42
   coverage:
     artifact_dirs: 34
     catalog_earned: 67.0
@@ -310,7 +314,7 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.4
   facets:
     access_clarity: 29.8
     contract_governance: 33.3
@@ -324,7 +328,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.6
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -340,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

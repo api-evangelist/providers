@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -225,7 +229,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tesla-energy/capabilities/tesla-energy-capability-edges.yml
-  title: ''
+  title: Tesla Energy Business Capability Map
   type: CapabilityMap
   url: capabilities/tesla-energy-capability-edges.yml
 - group: build
@@ -257,43 +261,43 @@ common:
   type: Portal
   url: https://www.tesla.com/energy
 - group: start
-  title: ''
+  title: Tesla Developer Portal
   type: Portal
   url: https://developer.tesla.com/
 - group: docs
-  title: ''
+  title: Tesla Fleet API
   type: Documentation
   url: https://developer.tesla.com/docs/fleet-api
 - group: docs
-  title: ''
+  title: Energy Endpoints
   type: Documentation
   url: https://developer.tesla.com/docs/fleet-api/endpoints/energy
 - group: docs
-  title: ''
+  title: Energy Products
   type: Documentation
   url: https://developer.tesla.com/docs/fleet-api/products/energy-products
 - group: auth
-  title: ''
+  title: Fleet API Authentication
   type: Authentication
   url: https://developer.tesla.com/docs/fleet-api/authentication/overview
 - group: auth
-  title: ''
+  title: Third-Party Tokens
   type: Authentication
   url: https://developer.tesla.com/docs/fleet-api/authentication/third-party-tokens
 - group: operate
-  title: ''
+  title: Fleet API Billing and Limits
   type: RateLimits
   url: https://developer.tesla.com/docs/fleet-api/billing-and-limits
 - group: commercial
-  title: ''
+  title: Fleet API Billing
   type: Billing
   url: https://developer.tesla.com/docs/fleet-api/billing-and-limits
 - group: operate
-  title: ''
+  title: Fleet API Announcements
   type: ChangeLog
   url: https://developer.tesla.com/docs/fleet-api/announcements
 - group: operate
-  title: ''
+  title: Fleet API FAQ
   type: FAQ
   url: https://developer.tesla.com/docs/fleet-api/support/faq
 - group: operate
@@ -305,19 +309,19 @@ common:
   type: GitHubOrganization
   url: https://github.com/teslamotors
 - group: build
-  title: ''
+  title: Tesla Vehicle Command SDK (Go) — Fleet API HTTP proxy
   type: SDKs
   url: https://github.com/teslamotors/vehicle-command
 - group: build
-  title: ''
+  title: TeslaPy (community Python SDK, energy_sites support)
   type: SDKs
   url: https://github.com/tdorssers/TeslaPy
 - group: build
-  title: ''
+  title: timdorr/tesla-api (community Owner API docs, includes energy)
   type: SDKs
   url: https://github.com/timdorr/tesla-api
 - group: build
-  title: ''
+  title: Tesla Postman Collection
   type: Postman
   url: https://documenter.getpostman.com/view/781424/2s9YRCWB4f
 - group: company
@@ -325,27 +329,27 @@ common:
   type: Website
   url: https://www.tesla.com
 - group: company
-  title: ''
+  title: Powerwall
   type: Website
   url: https://www.tesla.com/powerwall
 - group: company
-  title: ''
+  title: Megapack
   type: Website
   url: https://www.tesla.com/megapack
 - group: company
-  title: ''
+  title: Solar Panels
   type: Website
   url: https://www.tesla.com/solarpanels
 - group: company
-  title: ''
+  title: Solar Roof
   type: Website
   url: https://www.tesla.com/solarroof
 - group: company
-  title: ''
+  title: Tesla Electric (virtual utility, Texas)
   type: Website
   url: https://www.tesla.com/electric
 - group: company
-  title: ''
+  title: Autobidder (energy trading platform)
   type: Website
   url: https://www.tesla.com/autobidder
 - group: company
@@ -440,7 +444,7 @@ plans:
 - name: Tesla Energy Plans Pricing
   plan_count: 5
   slug: tesla-energy-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 4
   name: Tesla Energy Rate Limits
@@ -476,14 +480,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.6
+  composite: 47.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.45
+      contribution: 1.7
       facet: regulatory
       mean: 13.2
-      score: 29.5
+      score: 24.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -493,7 +497,7 @@ score:
       weight: 0.1
     base: 46.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.6
+    uncapped: 47.85
   coverage:
     artifact_dirs: 25
     catalog_earned: 68.5
@@ -501,7 +505,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.8
   facets:
     access_clarity: 29.8
     contract_governance: 13.6
@@ -509,7 +513,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 62.5
     operational_transparency: 26.2
-  previous_composite: 48.9
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     contracts:
@@ -522,9 +526,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 29.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

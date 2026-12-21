@@ -27,112 +27,121 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.boxabl.com/blog
-- group: company
-  title: ''
-  type: Website
-  url: https://www.boxabl.com/
-- group: operate
-  title: ''
-  type: Support
-  url: https://www.boxabl.com/support
-- group: operate
-  title: ''
-  type: FAQ
-  url: https://www.boxabl.com/faq
-- group: docs
-  title: ''
-  type: Specifications
-  url: https://www.boxabl.com/technical-docs
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.boxabl.com/casita
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://gcdn.boxabl.com/Boxabl-Inc.-Terms-of-Service-4-23-24.pdf
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://gcdn.boxabl.com/Boxabl-Inc.-Privacy-Policy-4-23-24.pdf
-- group: auth
-  title: ''
-  type: Security
-  url: https://gcdn.boxabl.com/documents/bugbounty/Boxabl%20Policy.pdf
-- group: auth
-  href: https://artifacts.apis.io/boxabl/security/boxabl-vulnerability-disclosure.yml
-  title: ''
-  type: VulnerabilityDisclosure
-  url: security/boxabl-vulnerability-disclosure.yml
-- group: auth
-  href: https://artifacts.apis.io/boxabl/well-known/boxabl-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/boxabl-security.txt
-- group: agent
-  href: https://artifacts.apis.io/boxabl/well-known/boxabl-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/boxabl-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/boxabl/security/boxabl-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/boxabl-domain-security.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.boxabl.com/blog
+- group: company
+  title: BOXABL
+  type: Website
+  url: https://www.boxabl.com/
+- group: operate
+  title: BOXABL Support Center
+  type: Support
+  url: https://www.boxabl.com/support
+- group: operate
+  title: Frequently Asked Questions
+  type: FAQ
+  url: https://www.boxabl.com/faq
+- group: docs
+  title: Technical Library - product specifications and plan sets
+  type: Specifications
+  url: https://www.boxabl.com/technical-docs
+- group: commercial
+  title: Casita pricing and configurations
+  type: Pricing
+  url: https://www.boxabl.com/casita
+- group: commercial
+  title: BOXABL Inc. Terms of Service
+  type: TermsOfService
+  url: https://gcdn.boxabl.com/Boxabl-Inc.-Terms-of-Service-4-23-24.pdf
+- group: commercial
+  title: BOXABL Inc. Privacy Policy
+  type: PrivacyPolicy
+  url: https://gcdn.boxabl.com/Boxabl-Inc.-Privacy-Policy-4-23-24.pdf
+- group: auth
+  title: Responsible disclosure and bug bounty policy
+  type: Security
+  url: https://gcdn.boxabl.com/documents/bugbounty/Boxabl%20Policy.pdf
+- group: auth
+  href: https://artifacts.apis.io/boxabl/security/boxabl-vulnerability-disclosure.yml
+  title: Vulnerability disclosure program
+  type: VulnerabilityDisclosure
+  url: security/boxabl-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/boxabl/well-known/boxabl-security.txt
+  title: security.txt (RFC 9116)
+  type: SecurityTxt
+  url: well-known/boxabl-security.txt
+- group: agent
+  href: https://artifacts.apis.io/boxabl/well-known/boxabl-well-known.yml
+  title: Well-known discovery probe results
+  type: WellKnown
+  url: well-known/boxabl-well-known.yml
+- group: auth
+  href: https://artifacts.apis.io/boxabl/security/boxabl-domain-security.yml
+  title: Domain and transport security posture
+  type: DomainSecurity
+  url: security/boxabl-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/boxabl/llms/boxabl-llms.txt
-  title: ''
+  title: llms.txt published by BOXABL
   type: LLMsTxt
   url: llms/boxabl-llms.txt
 - group: operate
-  title: ''
+  title: Contact BOXABL
   type: Contact
   url: https://www.boxabl.com/contact
 - group: company
-  title: ''
+  title: BOXABL Investor Relations (Nasdaq BXBL)
   type: Investors
   url: https://www.boxabl.com/ir
 - group: company
-  title: ''
+  title: Forge Global secondary-market profile
   type: Investors
   url: https://forgeglobal.com/boxabl_stock/
 - group: company
-  title: ''
+  title: Careers at BOXABL
   type: Careers
   url: https://www.boxabl.com/careers
 - group: company
-  title: ''
+  title: BOXABL on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/boxabl
 - group: learn
-  title: ''
+  title: BOXABL on YouTube
   type: YouTube
   url: https://www.youtube.com/channel/UCsH515PWKkHVkJKBs_geE9g
 - group: company
-  title: ''
+  title: BOXABL on X
   type: Twitter
   url: https://twitter.com/boxabl
 - group: commercial
@@ -166,22 +175,22 @@ network: true
 overview: 'Boxabl is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction, Manufacturing, Housing, and Real Estate.
 
 
-  Boxabl''s developer surface includes engineering blog, support, FAQ, pricing, YouTube channel, and 20 more developer resources.'
-random_paper: 16
+  Boxabl''s developer surface includes engineering blog, support, FAQ, pricing, YouTube channel, and 21 more developer resources.'
+random_paper: 32
 score:
   band: emerging
-  composite: 16.5
+  composite: 17.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.19
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 23.0
       weight: 0.15
     base: 15.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.51
+    uncapped: 17.02
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -189,7 +198,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
@@ -204,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

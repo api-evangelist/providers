@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 62.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -287,7 +291,7 @@ common:
   url: security/nordic-financial-news-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/nordic-financial-news/capabilities/nordic-financial-news-capability-edges.yml
-  title: ''
+  title: Nordic Financial News Business Capability Map
   type: CapabilityMap
   url: capabilities/nordic-financial-news-capability-edges.yml
 - group: agent
@@ -422,15 +426,15 @@ common:
   type: DeveloperPortal
   url: https://docs.nordicfinancialnews.com/
 - group: start
-  title: ''
+  title: Interactive API playground (every endpoint in the API reference)
   type: Console
   url: https://docs.nordicfinancialnews.com/api-reference/introduction
 - group: build
-  title: ''
+  title: Calendar events examples
   type: Examples
   url: https://docs.nordicfinancialnews.com/api-examples/calendar-events
 - group: build
-  title: ''
+  title: Company news examples
   type: Examples
   url: https://docs.nordicfinancialnews.com/api-examples/company-news
 - group: agent
@@ -444,7 +448,7 @@ common:
   type: APICatalog
   url: well-known/nordic-financial-news-api-catalog.json
 - group: agent
-  title: ''
+  title: llms.txt (docs host)
   type: LLMsTxt
   url: https://docs.nordicfinancialnews.com/llms.txt
 - group: docs
@@ -525,15 +529,15 @@ common:
   type: DataLicense
   url: data-license/nordic-financial-news-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nordic-financial-news/nfn-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.nordicfinancialnews.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.nordicfinancialnews.com/.well-known/skills/index.json
 created: '2026-10-09'
@@ -630,7 +634,7 @@ plans:
 - name: Nordic Financial News Price Estimates
   plan_count: 0
   slug: nordic-financial-news-price-estimates
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 3
   name: Nordic Financial News Rate Limits
@@ -659,14 +663,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.43
+      contribution: 3.4
       facet: regulatory
       mean: 20.6
-      score: 43.5
+      score: 43.3
       weight: 0.15
     base: 72.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.3
+    uncapped: 76.27
   coverage:
     artifact_dirs: 46
     catalog_earned: 89.8
@@ -674,7 +678,7 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -688,7 +692,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 77.1
+  previous_composite: 76.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -704,9 +708,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 43.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 43.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

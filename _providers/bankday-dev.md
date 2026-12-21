@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -111,7 +115,7 @@ artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/bankday-dev/capabilities/bankday-dev-capability-edges.yml
-  title: ''
+  title: bankday-dev Business Capability Map
   type: CapabilityMap
   url: capabilities/bankday-dev-capability-edges.yml
 - group: agent
@@ -233,7 +237,7 @@ plans:
 - name: bankday-dev Plans Pricing
   plan_count: 5
   slug: bankday-dev-plans-pricing
-random_paper: 2
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -253,14 +257,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.36
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 17.1
       weight: 0.15
     base: 41.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.88
+    uncapped: 40.9
   coverage:
     artifact_dirs: 21
     catalog_earned: 48.5
@@ -268,7 +272,7 @@ score:
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
@@ -282,7 +286,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.0
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,9 +301,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

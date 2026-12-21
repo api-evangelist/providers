@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Google Sites Data API is a Google Data (GData) v1.4 Atom/XML API for classic Google Sites. Five feeds — Site, Content, Revision, Activity and ACL — let a client list, create, copy and rename sites
@@ -284,7 +288,7 @@ plans:
 - name: Google Sites Price Estimates
   plan_count: 0
   slug: google-sites-price-estimates
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: Google Sites Rate Limits
@@ -296,18 +300,18 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 52.3
+  composite: 52.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     base: 47.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.34
+    uncapped: 52.46
   coverage:
     artifact_dirs: 30
     catalog_earned: 52.0
@@ -315,7 +319,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
@@ -323,7 +327,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 73.2
     operational_transparency: 50.0
-  previous_composite: 52.7
+  previous_composite: 52.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -332,9 +336,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: NYISO's Market Information System public archive - the operator's flagship open data surface. Roughly sixty machine-readable report families are published as predictable daily CSV files and monthly ZI
@@ -99,7 +103,7 @@ common:
   type: TermsOfService
   url: https://www.nyiso.com/legal-notice
 - group: operate
-  title: ''
+  title: Stakeholder Services
   type: Support
   url: https://www.nyiso.com/contact-us
 - group: company
@@ -108,46 +112,46 @@ common:
   url: https://www.nyiso.com/blog
 - group: auth
   href: https://artifacts.apis.io/nyiso/authentication/nyiso-authentication.yml
-  title: ''
+  title: NYISO authentication profile
   type: Authentication
   url: authentication/nyiso-authentication.yml
 - group: design
   href: https://artifacts.apis.io/nyiso/conventions/nyiso-conventions.yml
-  title: ''
+  title: NYISO API and archive conventions
   type: Conventions
   url: conventions/nyiso-conventions.yml
 - group: design
   href: https://artifacts.apis.io/nyiso/errors/nyiso-problem-types.yml
-  title: ''
+  title: NYISO HTTP status and validation error catalogue
   type: ErrorCatalog
   url: errors/nyiso-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/nyiso/lifecycle/nyiso-lifecycle.yml
-  title: ''
+  title: NYISO versioning, retirement and change communication
   type: Lifecycle
   url: lifecycle/nyiso-lifecycle.yml
 - group: operate
-  title: ''
+  title: SDX Upload/Download application retirement notice (sunset 2025-09-17)
   type: Deprecation
   url: https://www.nyiso.com/documents/20142/20259596/SDX-Upload-Download-Application-Retirement.pdf/93ebf171-b383-520d-b3af-00cb9f433d3c
 - group: start
   href: https://artifacts.apis.io/nyiso/sandbox/nyiso-sandbox.yml
-  title: ''
+  title: API Market Trial environment and validation-only submissions
   type: Sandbox
   url: sandbox/nyiso-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/nyiso/conformance/nyiso-conformance.yml
-  title: ''
+  title: NYISO standards conformance
   type: Conformance
   url: conformance/nyiso-conformance.yml
 - group: build
   href: https://artifacts.apis.io/nyiso/packages/nyiso-packages.yml
-  title: ''
+  title: Third-party NYISO client libraries (no first-party SDK exists)
   type: Packages
   url: packages/nyiso-packages.yml
 - group: design
   href: https://artifacts.apis.io/nyiso/data-model/nyiso-data-model.yml
-  title: ''
+  title: NYISO data model and MIS public report catalogue
   type: DataModel
   url: data-model/nyiso-data-model.yml
 - group: agent
@@ -157,7 +161,7 @@ common:
   url: llms/nyiso-llms.txt
 - group: agent
   href: https://artifacts.apis.io/nyiso/skills/_index.yml
-  title: ''
+  title: NYISO agent skills index
   type: AgentSkill
   url: skills/_index.yml
 - group: commercial
@@ -217,18 +221,18 @@ overview: 'New York Independent System Operator (NYISO) is listed with 6 APIs on
 random_paper: 2
 score:
   band: thin
-  composite: 29.4
+  composite: 29.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.13
+      contribution: 0.06
       facet: regulatory
       mean: 13.2
-      score: 12.3
+      score: 13.6
       weight: 0.15
     base: 29.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.37
+    uncapped: 29.56
   coverage:
     artifact_dirs: 18
     catalog_earned: 49.0
@@ -236,7 +240,7 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
@@ -251,7 +255,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.6
+  previous_composite: 29.4
   provenance:
     conformance: first-party
     skills: derived
@@ -260,9 +264,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 12.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

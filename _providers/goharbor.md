@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-12-12'
+  score: 41.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 10
@@ -908,7 +912,7 @@ common:
   url: finops/goharbor-finops.yml
 - group: other
   href: https://artifacts.apis.io/goharbor/capabilities/goharbor-capability-edges.yml
-  title: ''
+  title: GoHarbor Business Capability Map
   type: CapabilityMap
   url: capabilities/goharbor-capability-edges.yml
 - group: operate
@@ -928,7 +932,7 @@ common:
   type: ContributionGuide
   url: https://github.com/goharbor/harbor/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/goharbor/harbor/blob/main/LICENSE
 - group: agent
@@ -1146,17 +1150,17 @@ rules:
   slug: goharbor-harbor-spectral-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 63.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.29
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 43.7
       weight: 0.15
     - against: base
-      contribution: 2.86
+      contribution: 2.81
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -1166,9 +1170,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.4
+    base: 56.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.05
+    uncapped: 63.34
   coverage:
     artifact_dirs: 39
     catalog_earned: 52.0
@@ -1180,14 +1184,14 @@ score:
   facets:
     access_clarity: 29.8
     contract_governance: 63.6
-    contract_quality: 57.5
+    contract_quality: 59.7
     developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 52.4
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 62.9
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1203,9 +1207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 43.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

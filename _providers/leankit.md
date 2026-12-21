@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Bulk export API for LeanKit / Planview AgilePlace reporting data — cards, card lane positions, blocked card history, comments, connections, lanes, tags, and user assignments — consumed from Excel, Pow
@@ -714,7 +718,7 @@ common:
   url: https://blog.planview.com/feed/
 - group: other
   href: https://artifacts.apis.io/leankit/capabilities/leankit-capability-edges.yml
-  title: ''
+  title: LeanKit Business Capability Map
   type: CapabilityMap
   url: capabilities/leankit-capability-edges.yml
 - group: other
@@ -796,6 +800,10 @@ common:
   title: ''
   type: Compliance
   url: conformance/leankit-conformance.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.planview.com/products-solutions/products/agileplace/integrations/
 - group: operate
   title: ''
   type: ChangeLog
@@ -907,12 +915,12 @@ overview: 'LeanKit publishes 2 API contracts, indexed on the [APIs.io](https://a
   The LeanKit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LeanKit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  LeanKit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: LeanKit Plans Pricing
   plan_count: 2
   slug: leankit-plans-pricing
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -928,14 +936,14 @@ rules:
   slug: leankit-rules
 score:
   band: strong
-  composite: 64.3
+  composite: 64.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -945,7 +953,7 @@ score:
       weight: 0.1
     base: 61.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.3
+    uncapped: 64.61
   coverage:
     artifact_dirs: 33
     catalog_earned: 49.5
@@ -953,7 +961,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -966,7 +974,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.6
+  previous_composite: 64.3
   provenance:
     conformance: first-party
     contracts:
@@ -981,9 +989,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

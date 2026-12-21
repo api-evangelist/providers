@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 56.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -58,11 +62,6 @@ apis:
   description: Create, list, run, evaluate, download, and publish adaptive datasets.
   name: Adaption Datasets API
   slug: adaption-datasets-api
-- baseURL: https://api.prod.adaptionlabs.ai
-  baseurl_source: declared
-  description: Pre-signed direct-to-S3 upload lifecycle for file-sourced datasets.
-  name: Adaption Upload API
-  slug: adaption-upload-api
 - baseURL: https://api.prod.adaptionlabs.ai
   baseurl_source: declared
   description: The autoscientist API from Adaption, for autoscientist.
@@ -108,12 +107,15 @@ apis:
   description: The training-models API from Adaption, for training-models.
   name: Adaption Training Models API
   slug: adaption-training-models-api
+- description: Core public API for Adaption platform.
+  name: Adaption Main API
+  slug: adaption-main-api
 - baseURL: https://api.prod.adaptionlabs.ai
   baseurl_source: declared
   description: The Chat Completions API from Adaption, for chat completions.
   name: Adaption Chat Completions API
   slug: adaption-chat-completions-api
-artifact_total: 29
+artifact_total: 59
 collections:
 - collection_type: open
   name: Adaption Adaptive Data Datasets API
@@ -218,7 +220,7 @@ common:
   url: authentication/adaption-authentication.yml
 - group: other
   href: https://artifacts.apis.io/adaption/capabilities/adaption-capability-edges.yml
-  title: ''
+  title: Adaption Business Capability Map
   type: CapabilityMap
   url: capabilities/adaption-capability-edges.yml
 - group: company
@@ -271,17 +273,32 @@ common:
   type: PrivacyPolicy
   url: https://adaptionlabs.ai/privacy-policy
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.adaptionlabs.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://adaptionlabs.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Adaption (Adaption Labs) is a San Francisco AI research company building adaptive, continuously-learning AI systems rather than relying on ever-larger static models. Founded in 2026 by former Cohere leaders Sara Hooker and Sudip Roy, it exited stealth with a $50M seed round led by Emergence Capital. Its first product, Adaptive Data, exposes a REST API and official Python SDK to ingest, adapt, evaluate, and export model-ready training datasets — folding data-optimization techniques usually reserved for frontier labs into a self-serve workflow for everyday teams.
 image: https://adaptionlabs.ai/opengraph-image.jpg?opengraph-image.28ce77cd.jpg
 json_schemas:
+- name: ChatCompletionChunkDto
+  property_count: 7
+  slug: adaption-chat-completion-chunk-dto
+- name: ChatCompletionDto
+  property_count: 7
+  slug: adaption-chat-completion-dto
+- name: CreateChatCompletionDto
+  property_count: 21
+  slug: adaption-create-chat-completion-dto
+- name: CreateInventedDatasetDto
+  property_count: 12
+  slug: adaption-create-invented-dataset-dto
+- name: CreateResponseDto
+  property_count: 14
+  slug: adaption-create-response-dto
 - name: DatasetCreateResponse
   property_count: 3
   slug: adaption-dataset-create-response
@@ -300,6 +317,81 @@ json_schemas:
 - name: Dataset
   property_count: 12
   slug: adaption-dataset
+- name: LeaderboardOverviewResponseDto
+  property_count: 3
+  slug: adaption-leaderboard-overview-response-dto
+- name: LeaderboardResponseDto
+  property_count: 4
+  slug: adaption-leaderboard-response-dto
+- name: ListModelsResponseDto
+  property_count: 2
+  slug: adaption-list-models-response-dto
+- name: ListToolsResponseDto
+  property_count: 2
+  slug: adaption-list-tools-response-dto
+- name: PublicAugmentDto
+  property_count: 7
+  slug: adaption-public-augment-dto
+- name: PublicAugmentResponseDto
+  property_count: 6
+  slug: adaption-public-augment-response-dto
+- name: PublicAutoScientistRunDto
+  property_count: 17
+  slug: adaption-public-auto-scientist-run-dto
+- name: PublicAutoScientistRunListDto
+  property_count: 2
+  slug: adaption-public-auto-scientist-run-list-dto
+- name: PublicCreateAutoScientistRunDto
+  property_count: 14
+  slug: adaption-public-create-auto-scientist-run-dto
+- name: PublicCreateStackDto
+  property_count: 7
+  slug: adaption-public-create-stack-dto
+- name: PublicExpandResponseDto
+  property_count: 5
+  slug: adaption-public-expand-response-dto
+- name: PublicExtendTrajectoriesResponseDto
+  property_count: 7
+  slug: adaption-public-extend-trajectories-response-dto
+- name: PublicInventDomainsResponseDto
+  property_count: 1
+  slug: adaption-public-invent-domains-response-dto
+- name: PublicInventedDatasetDto
+  property_count: 14
+  slug: adaption-public-invented-dataset-dto
+- name: PublicLaunchDto
+  property_count: 10
+  slug: adaption-public-launch-dto
+- name: PublicLaunchResponseDto
+  property_count: 8
+  slug: adaption-public-launch-response-dto
+- name: PublicRecommendHyperparamsDto
+  property_count: 4
+  slug: adaption-public-recommend-hyperparams-dto
+- name: PublicRecommendHyperparamsResponseDto
+  property_count: 2
+  slug: adaption-public-recommend-hyperparams-response-dto
+- name: PublicStackDeletedDto
+  property_count: 3
+  slug: adaption-public-stack-deleted-dto
+- name: PublicStackDto
+  property_count: 11
+  slug: adaption-public-stack-dto
+- name: PublicStackListDto
+  property_count: 5
+  slug: adaption-public-stack-list-dto
+- name: PublicTrainingModelListDto
+  property_count: 1
+  slug: adaption-public-training-model-list-dto
+- name: PublicUpdateStackDto
+  property_count: 6
+  slug: adaption-public-update-stack-dto
+- name: ResponseObjectDto
+  property_count: 13
+  slug: adaption-response-object-dto
+- name: ResponseStreamEventDto
+  property_count: 9
+  slug: adaption-response-stream-event-dto
 jsonld:
 - class_count: 120
   name: Adaption Context
@@ -310,7 +402,7 @@ modified: '2026-07-17'
 name: Adaption
 nav: Providers
 network: true
-overview: 'Adaption publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Datasets API, Upload API, Autoscientist API, and 9 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Training Data, and Datasets.
+overview: 'Adaption publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Datasets API, Autoscientist API, Dataset API, and 9 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Training Data, and Datasets.
 
 
   The Adaption catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -328,19 +420,19 @@ rules:
   severity_counts:
     error: 46
     hint: 0
-    info: 4
-    warn: 7
+    info: 3
+    warn: 8
   slug: adaption-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 47.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -348,33 +440,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.74
+    base: 48.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.37
+    uncapped: 47.91
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 33
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.0
+  delta: 1.5
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 66.6
+    contract_quality: 72.1
     developer_ergonomics: 64.5
     discoverability: 83.9
     operational_transparency: 4.8
-  previous_composite: 35.4
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 16.7
+      callable: 0.0
       derived: 0
-      marker_coverage: 0.0
-      total: 12
+      marker_coverage: 100.0
+      total: 11
     mcp: derived
     skills: derived
   regulatory:
@@ -382,10 +474,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

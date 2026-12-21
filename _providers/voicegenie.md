@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -60,11 +64,36 @@ apis:
   baseurl_source: declared
   description: Place and track voice calls.
   name: VoiceGenie Calls API
+  phrasing_intents:
+  - id: placeCall
+    intent: Place a call to a customer
+    question: How do I dial a customer's number through a campaign?
+  - id: callAnalysisOrStatus
+    intent: Get a call's transcript or status
+    question: Can I get the transcript of a call I placed?
+  - id: inboundCallUpdate
+    intent: Get inbound call updates for a campaign
+    question: How do I sync inbound calls from a campaign into my workflow?
+  - id: checkCallTransferStatus
+    intent: Check a call transfer's status
+    question: Has a call transfer for a campaign completed or failed?
+  phrasing_ops: 4
   slug: voicegenie-calls-api
 - baseURL: https://core-saas.voicegenie.ai
   baseurl_source: declared
   description: Manage outbound/inbound campaigns and their contacts.
   name: VoiceGenie Campaigns API
+  phrasing_intents:
+  - id: pushCallToCampaign
+    intent: Queue a call for a customer in a campaign
+    question: How do I add a new call to a customer in an existing campaign?
+  - id: editCampaign
+    intent: Pause or resume a campaign
+    question: Can I pause a campaign that is already running?
+  - id: pullCustomerFromCampaign
+    intent: Remove a customer from a campaign
+    question: How do I stop a campaign from calling a specific customer?
+  phrasing_ops: 3
   slug: voicegenie-campaigns-api
 artifact_total: 16
 asyncapis:
@@ -79,6 +108,11 @@ collections:
   name: VoiceGenie Public REST Calls Campaigns API
   slug: open-voicegenie-campaigns-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/voicegenie/security/voicegenie-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/voicegenie-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/voicegenie/overlays/voicegenie-calls-api-overlay.yaml
   title: ''
@@ -273,7 +307,7 @@ overview: 'VoiceGenie publishes 1 API contract, indexed on the [APIs.io](https:/
   The VoiceGenie catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  VoiceGenie''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 30 more developer resources.'
+  VoiceGenie''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 31 more developer resources.'
 plans:
 - name: VoiceGenie Plans Pricing
   plan_count: 5
@@ -281,7 +315,7 @@ plans:
 - name: VoiceGenie Price Estimates
   plan_count: 0
   slug: voicegenie-price-estimates
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: VoiceGenie Rate Limits
@@ -301,14 +335,14 @@ rules:
   slug: voicegenie-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 52.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.11
+      contribution: 0.29
       facet: regulatory
       mean: 17.9
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -318,7 +352,7 @@ score:
       weight: 0.1
     base: 53.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.45
+    uncapped: 52.63
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -326,7 +360,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
@@ -334,7 +368,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 52.8
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -350,9 +384,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

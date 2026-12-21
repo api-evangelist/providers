@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-12-12'
+  score: 38.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 552
   human_in_the_loop: 28
@@ -3109,7 +3113,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/canvas/capabilities/canvas-capability-edges.yml
-  title: ''
+  title: Canvas Business Capability Map
   type: CapabilityMap
   url: capabilities/canvas-capability-edges.yml
 - group: commercial
@@ -3139,7 +3143,7 @@ common:
   type: ContributionGuide
   url: https://github.com/instructure/canvas-lms/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: AGPL-3.0
   type: License
   url: https://github.com/instructure/canvas-lms/blob/master/LICENSE
 - group: agent
@@ -3199,6 +3203,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.instructure.com/policies/privacy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.instructure.com/partners
 - group: company
   title: ''
   type: Blog
@@ -3350,27 +3358,27 @@ common:
   url: https://www.instructure.com/canvas
 - group: agent
   href: https://artifacts.apis.io/canvas/mcp/canvas-mcp.yml
-  title: ''
+  title: Derived candidate tool set — Instructure publishes no MCP server (probes 404/503)
   type: X-MCPServerCandidate
   url: mcp/canvas-mcp.yml
 - group: docs
-  title: ''
+  title: All Resources Reference
   type: Documentation
   url: https://canvas.instructure.com/doc/api/all_resources.html
 - group: docs
-  title: ''
+  title: Canvas GraphQL
   type: Documentation
   url: https://canvas.instructure.com/doc/api/file.graphql.html
 - group: docs
-  title: ''
+  title: LTI Tools Introduction
   type: Documentation
   url: https://canvas.instructure.com/doc/api/file.tools_intro.html
 - group: company
-  title: ''
+  title: Instructure Blog
   type: Blog
   url: https://www.instructure.com/blog
 - group: docs
-  title: ''
+  title: Canvas LMS Wiki
   type: Documentation
   url: https://github.com/instructure/canvas-lms/wiki
 - group: commercial
@@ -3424,12 +3432,12 @@ overview: 'Canvas publishes 146 API contracts, indexed on the [APIs.io](https://
   The Canvas catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Canvas'' developer surface includes authentication, documentation, engineering blog, changelog, sandbox, CLI, API reference, and 57 more developer resources.'
+  Canvas'' developer surface includes authentication, documentation, engineering blog, changelog, sandbox, CLI, API reference, and 58 more developer resources.'
 plans:
 - name: Canvas Plans Pricing
   plan_count: 1
   slug: canvas-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 1
   name: Canvas Rate Limits
@@ -3454,14 +3462,14 @@ scopes:
   summary_line: 1117 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.3
+  composite: 70.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.01
+      contribution: 5.07
       facet: regulatory
       mean: 18.4
-      score: 45.1
+      score: 52.2
       weight: 0.15
     - against: base
       contribution: 1.37
@@ -3474,9 +3482,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 61.31
+    base: 61.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.3
+    uncapped: 70.39
   coverage:
     artifact_dirs: 44
     catalog_earned: 60.5
@@ -3484,11 +3492,11 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 1.1
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 31.6
+    contract_quality: 31.7
     developer_ergonomics: 80.8
     discoverability: 78.6
     operational_transparency: 69.0
@@ -3500,7 +3508,7 @@ score:
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 70.1
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3516,9 +3524,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 52.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

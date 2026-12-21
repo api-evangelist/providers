@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
@@ -60,7 +64,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/labayh/capabilities/labayh-capability-edges.yml
-  title: ''
+  title: Labayh Business Capability Map
   type: CapabilityMap
   url: capabilities/labayh-capability-edges.yml
 - group: other
@@ -162,17 +166,17 @@ common:
   url: llms/labayh-llms.txt
 - group: agent
   href: https://artifacts.apis.io/labayh/skills/labayh-find-consultant.md
-  title: ''
+  title: Find a Labayh consultant by specialty
   type: AgentSkill
   url: skills/labayh-find-consultant.md
 - group: agent
   href: https://artifacts.apis.io/labayh/skills/labayh-browse-programs.md
-  title: ''
+  title: Browse Labayh therapeutic programs and support groups
   type: AgentSkill
   url: skills/labayh-browse-programs.md
 - group: agent
   href: https://artifacts.apis.io/labayh/skills/labayh-search-content.md
-  title: ''
+  title: Search Labayh editorial mental-health content
   type: AgentSkill
   url: skills/labayh-search-content.md
 - group: commercial
@@ -221,21 +225,21 @@ overview: 'Labayh is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Labayh''s developer surface includes support, engineering blog, authentication, and 26 more developer resources.'
-random_paper: 9
+random_paper: 25
 score:
   band: emerging
-  composite: 23.8
+  composite: 24.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.41
+      contribution: 0.72
       facet: regulatory
       mean: 12.1
-      score: 14.8
+      score: 16.9
       weight: 0.15
     base: 23.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.75
+    uncapped: 24.07
   coverage:
     artifact_dirs: 28
     catalog_earned: 32.0
@@ -243,7 +247,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 40.4
     contract_governance: 4.5
@@ -259,7 +263,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 23.9
+  previous_composite: 23.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -275,9 +279,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -292,7 +296,7 @@ security:
 - kind: domain-security
   name: Labayh Domain Security
   slug: labayh-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Browse Labayh therapeutic programs and support groups

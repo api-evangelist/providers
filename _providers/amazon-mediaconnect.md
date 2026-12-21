@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 4
@@ -477,7 +481,7 @@ apis:
     question: How do I change the source of a MediaConnect flow?
   phrasing_ops: 6
   slug: amazon-mediaconnect-sources-api
-artifact_total: 853
+artifact_total: 858
 collections:
 - collection_type: postman
   name: AWS MediaConnect Bridges API
@@ -658,7 +662,7 @@ common:
   url: https://aws.amazon.com/mediaconnect/
 - group: other
   href: https://artifacts.apis.io/amazon-mediaconnect/capabilities/amazon-mediaconnect-capability-edges.yml
-  title: ''
+  title: Amazon MediaConnect Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-mediaconnect-capability-edges.yml
 - group: build
@@ -744,6 +748,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-mediaconnect-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace/
 - group: commercial
   href: https://artifacts.apis.io/amazon-mediaconnect/terms/amazon-mediaconnect-terms-of-service.yml
   title: ''
@@ -1426,6 +1434,17 @@ finops:
   slug: amazon-mediaconnect-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-mediaconnect.png
+integrations:
+- description: Send video flows to MediaLive for transcoding and processing.
+  name: AWS Elemental MediaLive
+- description: Monitor MediaConnect performance metrics and set alarms.
+  name: Amazon CloudWatch
+- description: Trigger event-driven workflows based on MediaConnect source health changes.
+  name: Amazon EventBridge
+- description: Deliver processed video content at scale using CloudFront.
+  name: Amazon CloudFront
+- description: Securely manage encryption keys for content protection.
+  name: AWS Secrets Manager
 json_schemas:
 - name: AddBridgeOutputsRequest
   property_count: 2
@@ -3203,12 +3222,12 @@ overview: 'Amazon MediaConnect is listed with 18 APIs on the [APIs.io](https://a
   The Amazon MediaConnect catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MediaConnect''s developer surface includes signup flow, changelog, getting-started guide, authentication, developer portal, documentation, support, and 45 more developer resources.'
+  Amazon MediaConnect''s developer surface includes signup flow, changelog, getting-started guide, authentication, developer portal, documentation, support, and 46 more developer resources.'
 plans:
 - name: Amazon MediaConnect Plans Pricing
   plan_count: 10
   slug: amazon-mediaconnect-plans-pricing
-random_paper: 17
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Amazon MediaConnect Rate Limits
@@ -3251,14 +3270,14 @@ rules:
   slug: amazon-mediaconnect-spectral-rules
 score:
   band: exemplar
-  composite: 75.4
+  composite: 75.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -3268,7 +3287,7 @@ score:
       weight: 0.1
     base: 73.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.43
+    uncapped: 75.64
   coverage:
     artifact_dirs: 44
     catalog_earned: 87.0
@@ -3276,7 +3295,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -3284,7 +3303,7 @@ score:
     developer_ergonomics: 64.0
     discoverability: 91.1
     operational_transparency: 50.0
-  previous_composite: 75.6
+  previous_composite: 75.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3299,9 +3318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.2
-  scored_at: '2026-12-12'
+  score: 64.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -206,11 +210,11 @@ common:
   type: GettingStarted
   url: https://docs.leadfast.vip/quickstart
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.leadfast.vip/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.leadfast.vip/.well-known/skills/index.json
 created: '2026-11-15'
@@ -272,7 +276,7 @@ plans:
 - name: LeadFast Plans Pricing
   plan_count: 2
   slug: leadfast-vip-plans-pricing
-random_paper: 12
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -288,18 +292,18 @@ rules:
   slug: leadfast-vip-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 42.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
-    base: 39.6
+    base: 41.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.12
+    uncapped: 42.43
   coverage:
     artifact_dirs: 26
     catalog_earned: 64.8
@@ -307,33 +311,33 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 2.3
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 55.9
+    contract_quality: 64.4
     developer_ergonomics: 38.8
     discoverability: 75.0
     operational_transparency: 7.1
-  previous_composite: 45.7
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
-      marker_coverage: 25.0
-      total: 4
+      derived: 0
+      marker_coverage: 0.0
+      total: 3
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -347,7 +351,7 @@ security:
 - kind: domain-security
   name: LeadFast Domain Security
   slug: leadfast-vip-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: leadfast-vip
 tags:
 - Lead Generation

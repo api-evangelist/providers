@@ -30,25 +30,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-12-12'
+  score: 45.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 105
   human_in_the_loop: 3
@@ -548,7 +552,11 @@ apis:
   description: The Vehicle Driver-Assignments API from Samsara, for vehicle driver-assignments.
   name: Samsara Vehicle Driver-Assignments API
   slug: samsara-vehicle-driver-assignments-api
-artifact_total: 321
+artifact_total: 397
+asyncapis:
+- description: ''
+  name: Samsara Webhooks
+  slug: samsara-webhooks
 collections:
 - collection_type: open
   name: Samsara Activity API
@@ -818,6 +826,29 @@ collections:
   name: Samsara Webhooks API
   slug: open-samsara-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/samsara/asyncapi/samsara-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/samsara-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/samsara/conventions/samsara-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/samsara-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/samsara/lifecycle/samsara-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/samsara-lifecycle.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developers.samsara.com/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.samsara.com/docs/openapi-spec.md
 - group: agent
   href: https://artifacts.apis.io/samsara/agentic-access/samsara-agentic-access.yml
   title: ''
@@ -950,7 +981,7 @@ common:
   url: https://www.samsara.com/
 - group: other
   href: https://artifacts.apis.io/samsara/capabilities/samsara-capability-edges.yml
-  title: ''
+  title: Samsara Business Capability Map
   type: CapabilityMap
   url: capabilities/samsara-capability-edges.yml
 - group: operate
@@ -1032,6 +1063,10 @@ common:
   title: Samsara Vocabulary
   type: Vocabulary
   url: vocabulary/samsara-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.samsara.com/resources/marketplace
 - group: agent
   title: ''
   type: LlmsText
@@ -1064,6 +1099,9 @@ json_schemas:
 - name: AlertsGetConfigurationsResponseBody
   property_count: 2
   slug: samsara-alerts-get-configurations-response-body
+- name: AlertsGetIncidentsResponseBody
+  property_count: 2
+  slug: samsara-alerts-get-incidents-response-body
 - name: AlertsPatchConfigurationsRequestBody
   property_count: 8
   slug: samsara-alerts-patch-configurations-request-body
@@ -1094,6 +1132,9 @@ json_schemas:
 - name: AssetsCreateAssetResponseBody
   property_count: 15
   slug: samsara-assets-create-asset-response-body
+- name: AssetsInputsGetAssetsInputsResponseBody
+  property_count: 2
+  slug: samsara-assets-inputs-get-assets-inputs-response-body
 - name: AssetsUpdateAssetRequestBody
   property_count: 11
   slug: samsara-assets-update-asset-request-body
@@ -1103,9 +1144,18 @@ json_schemas:
 - name: AttributeExpandedResponse
   property_count: 1
   slug: samsara-attribute-expanded-response
+- name: body_1
+  property_count: 5
+  slug: samsara-body-1
+- name: body_6
+  property_count: 5
+  slug: samsara-body-6
 - name: CarrierProposedAssignmentResponse
   property_count: 1
   slug: samsara-carrier-proposed-assignment-response
+- name: CoachingSessionsGetCoachingSessionsResponseBody
+  property_count: 2
+  slug: samsara-coaching-sessions-get-coaching-sessions-response-body
 - name: ContactResponse
   property_count: 1
   slug: samsara-contact-response
@@ -1127,6 +1177,12 @@ json_schemas:
 - name: CreateDvirRequest
   property_count: 10
   slug: samsara-create-dvir-request
+- name: CreateTagRequest
+  property_count: 9
+  slug: samsara-create-tag-request
+- name: CreateUserRequest
+  property_count: 5
+  slug: samsara-create-user-request
 - name: CustomReportsGetCustomReportConfigsResponseBody
   property_count: 2
   slug: samsara-custom-reports-get-custom-report-configs-response-body
@@ -1139,6 +1195,9 @@ json_schemas:
 - name: CustomReportsPostCustomReportRunRequestBody
   property_count: 5
   slug: samsara-custom-reports-post-custom-report-run-request-body
+- name: CustomReportsPostCustomReportRunResponseBody
+  property_count: 1
+  slug: samsara-custom-reports-post-custom-report-run-response-body
 - name: DataInputListResponse
   property_count: 2
   slug: samsara-data-input-list-response
@@ -1217,12 +1276,24 @@ json_schemas:
 - name: DriversVehicleAssignmentsGetDriversVehicleAssignmentsResponseBody
   property_count: 2
   slug: samsara-drivers-vehicle-assignments-get-drivers-vehicle-assignments-response-body
+- name: DvirDefectStreamDefectsResponseBody
+  property_count: 2
+  slug: samsara-dvir-defect-stream-defects-response-body
+- name: DvirDefectTypeGetDefectTypesResponseBody
+  property_count: 2
+  slug: samsara-dvir-defect-type-get-defect-types-response-body
+- name: DvirGetDvirsResponseBody
+  property_count: 2
+  slug: samsara-dvir-get-dvirs-response-body
 - name: DvirResponse
   property_count: 1
   slug: samsara-dvir-response
 - name: DvirsListResponse
   property_count: 2
   slug: samsara-dvirs-list-response
+- name: EngineImmobilizerGetEngineImmobilizerStatesResponseBody
+  property_count: 2
+  slug: samsara-engine-immobilizer-get-engine-immobilizer-states-response-body
 - name: EngineImmobilizerUpdateEngineImmobilizerStateRequestBody
   property_count: 1
   slug: samsara-engine-immobilizer-update-engine-immobilizer-state-request-body
@@ -1250,6 +1321,18 @@ json_schemas:
 - name: FormSubmissionsGetFormSubmissionsPdfExportsResponseBody
   property_count: 1
   slug: samsara-form-submissions-get-form-submissions-pdf-exports-response-body
+- name: FormSubmissionsGetFormSubmissionsResponseBody
+  property_count: 1
+  slug: samsara-form-submissions-get-form-submissions-response-body
+- name: FormSubmissionsGetFormSubmissionsStreamResponseBody
+  property_count: 2
+  slug: samsara-form-submissions-get-form-submissions-stream-response-body
+- name: FormSubmissionsPatchFormSubmissionRequestBody
+  property_count: 5
+  slug: samsara-form-submissions-patch-form-submission-request-body
+- name: FormSubmissionsPostFormSubmissionRequestBody
+  property_count: 6
+  slug: samsara-form-submissions-post-form-submission-request-body
 - name: FormSubmissionsPostFormSubmissionsPdfExportsResponseBody
   property_count: 1
   slug: samsara-form-submissions-post-form-submissions-pdf-exports-response-body
@@ -1262,6 +1345,12 @@ json_schemas:
 - name: FuelEnergyGetFuelEnergyVehicleReportsResponseBody
   property_count: 2
   slug: samsara-fuel-energy-get-fuel-energy-vehicle-reports-response-body
+- name: FuelPurchasePostFuelPurchaseRequestBody
+  property_count: 7
+  slug: samsara-fuel-purchase-post-fuel-purchase-request-body
+- name: FuelPurchasePostFuelPurchaseResponseBody
+  property_count: 1
+  slug: samsara-fuel-purchase-post-fuel-purchase-response-body
 - name: GatewaysGetGatewaysResponseBody
   property_count: 2
   slug: samsara-gateways-get-gateways-response-body
@@ -1289,9 +1378,15 @@ json_schemas:
 - name: HosEldEventsGetHosEldEventsResponseBody
   property_count: 2
   slug: samsara-hos-eld-events-get-hos-eld-events-response-body
+- name: HosLogsResponse
+  property_count: 2
+  slug: samsara-hos-logs-response
 - name: HosViolationsGetHosViolationsResponseBody
   property_count: 2
   slug: samsara-hos-violations-get-hos-violations-response-body
+- name: IdlingReportsGetVehicleIdlingReportsResponseBody
+  property_count: 4
+  slug: samsara-idling-reports-get-vehicle-idling-reports-response-body
 - name: IFTACreateIftaDetailJobRequestBody
   property_count: 5
   slug: samsara-iftacreate-ifta-detail-job-request-body
@@ -1301,9 +1396,36 @@ json_schemas:
 - name: IFTAGetIftaDetailJobResponseBody
   property_count: 1
   slug: samsara-iftaget-ifta-detail-job-response-body
+- name: IFTAGetIftaJurisdictionReportsResponseBody
+  property_count: 1
+  slug: samsara-iftaget-ifta-jurisdiction-reports-response-body
+- name: IFTAGetIftaVehicleReportsResponseBody
+  property_count: 2
+  slug: samsara-iftaget-ifta-vehicle-reports-response-body
+- name: inline_response_200_4
+  property_count: 1
+  slug: samsara-inline-response-200-4
+- name: inline_response_200_5
+  property_count: 1
+  slug: samsara-inline-response-200-5
+- name: inline_response_200_6
+  property_count: 1
+  slug: samsara-inline-response-200-6
+- name: inline_response_200_7
+  property_count: 2
+  slug: samsara-inline-response-200-7
+- name: IssuesGetIssuesStreamResponseBody
+  property_count: 2
+  slug: samsara-issues-get-issues-stream-response-body
 - name: IssuesPatchIssueRequestBody
   property_count: 5
   slug: samsara-issues-patch-issue-request-body
+- name: JobsGetJobsResponseBody
+  property_count: 4
+  slug: samsara-jobs-get-jobs-response-body
+- name: JobsPatchJobRequestBody
+  property_count: 2
+  slug: samsara-jobs-patch-job-request-body
 - name: ListAddressesResponse
   property_count: 2
   slug: samsara-list-addresses-response
@@ -1313,24 +1435,99 @@ json_schemas:
 - name: ListContactsResponse
   property_count: 2
   slug: samsara-list-contacts-response
+- name: ListTagsResponse
+  property_count: 2
+  slug: samsara-list-tags-response
+- name: ListUserRolesResponse
+  property_count: 2
+  slug: samsara-list-user-roles-response
+- name: LiveSharingLinksCreateLiveSharingLinkRequestBody
+  property_count: 7
+  slug: samsara-live-sharing-links-create-live-sharing-link-request-body
+- name: LiveSharingLinksCreateLiveSharingLinkResponseBody
+  property_count: 1
+  slug: samsara-live-sharing-links-create-live-sharing-link-response-body
+- name: LiveSharingLinksGetLiveSharingLinksResponseBody
+  property_count: 2
+  slug: samsara-live-sharing-links-get-live-sharing-links-response-body
+- name: LiveSharingLinksUpdateLiveSharingLinkRequestBody
+  property_count: 3
+  slug: samsara-live-sharing-links-update-live-sharing-link-request-body
+- name: LiveSharingLinksUpdateLiveSharingLinkResponseBody
+  property_count: 1
+  slug: samsara-live-sharing-links-update-live-sharing-link-response-body
+- name: LocationAndSpeedGetLocationAndSpeedResponseBody
+  property_count: 2
+  slug: samsara-location-and-speed-get-location-and-speed-response-body
+- name: MediaRetrievalGetMediaRetrievalResponseBody
+  property_count: 1
+  slug: samsara-media-retrieval-get-media-retrieval-response-body
 - name: MediaRetrievalListUploadedMediaResponseBody
   property_count: 2
   slug: samsara-media-retrieval-list-uploaded-media-response-body
+- name: MediaRetrievalPostMediaRetrievalRequestBody
+  property_count: 3
+  slug: samsara-media-retrieval-post-media-retrieval-request-body
+- name: MediaRetrievalPostMediaRetrievalResponseBody
+  property_count: 1
+  slug: samsara-media-retrieval-post-media-retrieval-response-body
+- name: OrganizationInfoResponse
+  property_count: 1
+  slug: samsara-organization-info-response
+- name: PatchTagRequest
+  property_count: 9
+  slug: samsara-patch-tag-request
+- name: ReplaceTagRequest
+  property_count: 8
+  slug: samsara-replace-tag-request
+- name: RoutesCreateRouteRequestBody
+  property_count: 7
+  slug: samsara-routes-create-route-request-body
+- name: RoutesCreateRouteResponseBody
+  property_count: 1
+  slug: samsara-routes-create-route-response-body
+- name: RoutesFetchRouteResponseBody
+  property_count: 1
+  slug: samsara-routes-fetch-route-response-body
+- name: RoutesFetchRoutesResponseBody
+  property_count: 2
+  slug: samsara-routes-fetch-routes-response-body
+- name: RoutesGetRoutesFeedResponseBody
+  property_count: 2
+  slug: samsara-routes-get-routes-feed-response-body
+- name: RoutesPatchRouteRequestBody
+  property_count: 7
+  slug: samsara-routes-patch-route-request-body
 - name: Samsara Safety Event
   property_count: 9
   slug: samsara-safety-event
 - name: SafetyEventsGetSafetyActivityEventFeedResponseBody
   property_count: 2
   slug: samsara-safety-events-get-safety-activity-event-feed-response-body
+- name: SafetySettingsGetSafetySettingsResponseBody
+  property_count: 1
+  slug: samsara-safety-settings-get-safety-settings-response-body
+- name: SettingsGetComplianceSettingsResponseBody
+  property_count: 1
+  slug: samsara-settings-get-compliance-settings-response-body
 - name: SettingsGetDriverAppSettingsResponseBody
   property_count: 1
   slug: samsara-settings-get-driver-app-settings-response-body
+- name: SettingsPatchComplianceSettingsRequestBody
+  property_count: 10
+  slug: samsara-settings-patch-compliance-settings-request-body
+- name: SettingsPatchComplianceSettingsResponseBody
+  property_count: 1
+  slug: samsara-settings-patch-compliance-settings-response-body
 - name: SettingsPatchDriverAppSettingsRequestBody
   property_count: 6
   slug: samsara-settings-patch-driver-app-settings-request-body
 - name: SettingsPatchDriverAppSettingsResponseBody
   property_count: 1
   slug: samsara-settings-patch-driver-app-settings-response-body
+- name: SpeedingIntervalsGetSpeedingIntervalsResponseBody
+  property_count: 2
+  slug: samsara-speeding-intervals-get-speeding-intervals-response-body
 - name: standardDeleteResponse
   property_count: 0
   slug: samsara-standard-delete-response
@@ -1340,6 +1537,24 @@ json_schemas:
 - name: TachographVehicleFilesResponse
   property_count: 2
   slug: samsara-tachograph-vehicle-files-response
+- name: TagResponse
+  property_count: 1
+  slug: samsara-tag-response
+- name: TrailerAssignmentsCreateDriverTrailerAssignmentRequestBody
+  property_count: 3
+  slug: samsara-trailer-assignments-create-driver-trailer-assignment-request-body
+- name: TrailerAssignmentsCreateDriverTrailerAssignmentResponseBody
+  property_count: 1
+  slug: samsara-trailer-assignments-create-driver-trailer-assignment-response-body
+- name: TrailerAssignmentsGetDriverTrailerAssignmentsResponseBody
+  property_count: 2
+  slug: samsara-trailer-assignments-get-driver-trailer-assignments-response-body
+- name: TrailerAssignmentsUpdateDriverTrailerAssignmentRequestBody
+  property_count: 1
+  slug: samsara-trailer-assignments-update-driver-trailer-assignment-request-body
+- name: TrailerAssignmentsUpdateDriverTrailerAssignmentResponseBody
+  property_count: 1
+  slug: samsara-trailer-assignments-update-driver-trailer-assignment-response-body
 - name: TrailerStatsGetTrailerStatsFeedResponseBody
   property_count: 2
   slug: samsara-trailer-stats-get-trailer-stats-feed-response-body
@@ -1349,6 +1564,27 @@ json_schemas:
 - name: TrailerStatsGetTrailerStatsSnapshotResponseBody
   property_count: 2
   slug: samsara-trailer-stats-get-trailer-stats-snapshot-response-body
+- name: TrailersCreateTrailerRequestBody
+  property_count: 8
+  slug: samsara-trailers-create-trailer-request-body
+- name: TrailersCreateTrailerResponseBody
+  property_count: 1
+  slug: samsara-trailers-create-trailer-response-body
+- name: TrailersGetTrailerResponseBody
+  property_count: 1
+  slug: samsara-trailers-get-trailer-response-body
+- name: TrailersListTrailersResponseBody
+  property_count: 2
+  slug: samsara-trailers-list-trailers-response-body
+- name: TrailersUpdateTrailerRequestBody
+  property_count: 9
+  slug: samsara-trailers-update-trailer-request-body
+- name: TrainingAssignmentsPatchTrainingAssignmentsResponseBody
+  property_count: 1
+  slug: samsara-training-assignments-patch-training-assignments-response-body
+- name: TripsGetTripsResponseBody
+  property_count: 2
+  slug: samsara-trips-get-trips-response-body
 - name: UpdateAddressRequest
   property_count: 10
   slug: samsara-update-address-request
@@ -1364,6 +1600,9 @@ json_schemas:
 - name: UpdateDvirRequest
   property_count: 4
   slug: samsara-update-dvir-request
+- name: UpdateUserRequest
+  property_count: 4
+  slug: samsara-update-user-request
 - name: V1AssetLocationResponse
   property_count: 0
   slug: samsara-v1-asset-location-response
@@ -1379,15 +1618,36 @@ json_schemas:
 - name: V1DriverSafetyScoreResponse
   property_count: 12
   slug: samsara-v1-driver-safety-score-response
+- name: V1HosAuthenticationLogsResponse
+  property_count: 1
+  slug: samsara-v1-hos-authentication-logs-response
+- name: V1HumidityResponse
+  property_count: 2
+  slug: samsara-v1-humidity-response
 - name: V1ProgramsForTheCameraResponse
   property_count: 0
   slug: samsara-v1-programs-for-the-camera-response
+- name: V1SensorHistoryResponse
+  property_count: 1
+  slug: samsara-v1-sensor-history-response
 - name: _v1_sensors_history_series
   property_count: 2
   slug: samsara-v1-sensors-history-series
+- name: V1TemperatureResponse
+  property_count: 2
+  slug: samsara-v1-temperature-response
+- name: V1TrailerAssignmentsResponse_2
+  property_count: 3
+  slug: samsara-v1-trailer-assignments-response-2
+- name: V1TripResponse
+  property_count: 1
+  slug: samsara-v1-trip-response
 - name: V1VehicleHarshEventResponse
   property_count: 7
   slug: samsara-v1-vehicle-harsh-event-response
+- name: V1VehicleSafetyScoreResponse
+  property_count: 12
+  slug: samsara-v1-vehicle-safety-score-response
 - name: V1VisionRunByCameraResponse
   property_count: 7
   slug: samsara-v1-vision-run-by-camera-response
@@ -1426,15 +1686,15 @@ network: true
 overview: 'Samsara publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 98 APIs, including Activity API, Addresses API, Aemp API, and 95 more. Tagged areas include Asset Tracking, Connected Operations, ELD, Fleet Management, and GPS Tracking.
 
 
-  The Samsara catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Samsara catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Samsara''s developer surface includes support, pricing, getting-started guide, authentication, engineering blog, documentation, code examples, and 40 more developer resources.'
+  Samsara''s developer surface includes changelog, API reference, support, pricing, getting-started guide, authentication, engineering blog, and 46 more developer resources.'
 plans:
 - name: Samsara Plans Pricing
   plan_count: 3
   slug: samsara-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Samsara Rate Limits
@@ -1464,15 +1724,15 @@ rules:
     warn: 4
   slug: samsara-rules
 score:
-  band: developing
-  composite: 51.2
+  band: strong
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 1.16
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1480,43 +1740,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.13
+    base: 56.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.25
+    uncapped: 56.72
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.8
+  delta: 5.5
   facets:
     access_clarity: 23.4
     contract_governance: 45.5
-    contract_quality: 81.1
-    developer_ergonomics: 45.9
+    contract_quality: 84.9
+    developer_ergonomics: 52.9
     discoverability: 87.5
-    operational_transparency: 21.4
-  previous_composite: 34.4
+    operational_transparency: 42.9
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 52.0
       total: 98
-    mcp: unknown
+    mcp: derived
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: rising
   upsert:
     applies: true

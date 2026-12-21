@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-12-12'
+  score: 21.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -63,26 +67,111 @@ apis:
   baseurl_source: spec
   description: Manage reusable domain definitions
   name: SmartBear Domains API
+  phrasing_intents:
+  - id: getOwnerDomains
+    intent: List domains owned by an owner
+    question: Which SwaggerHub domains does an owner have?
+  - id: getDomainDefinition
+    intent: Get a domain's definition
+    question: What does a specific domain version contain?
+  - id: saveDomainDefinition
+    intent: Create or update a domain definition
+    question: How do I create a new domain definition?
+  - id: deleteDomainVersion
+    intent: Delete a domain version
+    question: Can I delete an old version of a domain?
+  phrasing_ops: 4
   slug: smartbear-domains-api
 - baseURL: https://api.swaggerhub.com
   baseurl_source: spec
   description: Manage API integrations with third-party services
   name: SmartBear Integrations API
+  phrasing_intents:
+  - id: getApiIntegrations
+    intent: List integrations on an API version
+    question: Which integrations are configured for a particular version of my API?
+  - id: createApiIntegration
+    intent: Create an integration on an API version
+    question: How do I add a new integration to an API version?
+  - id: getApiIntegration
+    intent: Get one integration on an API version
+    question: What configuration does a specific integration on an API version have?
+  - id: updateApiIntegration
+    intent: Update an integration on an API version
+    question: How do I change the configuration of an existing API integration?
+  - id: deleteApiIntegration
+    intent: Delete an integration from an API version
+    question: How do I remove an integration from an API version?
+  - id: executeApiIntegration
+    intent: Trigger an integration on an API version
+    question: How do I manually run an API integration?
+  phrasing_ops: 6
   slug: smartbear-integrations-api
 - baseURL: https://api.swaggerhub.com
   baseurl_source: spec
   description: Manage organizations and members
   name: SmartBear Organizations API
+  phrasing_intents:
+  - id: getOrganizationMembers
+    intent: List members of an organization
+    question: Who are the members of my SwaggerHub organization?
+  phrasing_ops: 1
   slug: smartbear-organizations-api
 - baseURL: https://api.swaggerhub.com
   baseurl_source: spec
   description: Manage SwaggerHub projects
   name: SmartBear Projects API
+  phrasing_intents:
+  - id: getOwnerProjects
+    intent: List projects in an owner
+    question: Which projects does an owner have in SwaggerHub?
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project for an owner?
+  - id: getProject
+    intent: Get a project
+    question: What are the details of one project?
+  - id: deleteProject
+    intent: Delete a project
+    question: How do I delete a project?
+  - id: addApiToProject
+    intent: Add an API to a project
+    question: How do I add an API to a project?
+  - id: addDomainToProject
+    intent: Add a domain to a project
+    question: How do I add a domain to a project?
+  phrasing_ops: 6
   slug: smartbear-projects-api
 - baseURL: https://api.swaggerhub.com
   baseurl_source: spec
   description: Manage API definitions and versions
   name: SmartBear APIs API
+  phrasing_intents:
+  - id: getOwnerApis
+    intent: List an owner's APIs
+    question: Which APIs does a user or organization own in SwaggerHub?
+  - id: getApiVersions
+    intent: List versions of an API
+    question: What versions exist for a given API?
+  - id: saveDefinition
+    intent: Create or update an API version
+    question: How do I create a new API version or update an existing one?
+  - id: deleteApi
+    intent: Delete an API and all its versions
+    question: Can I delete an entire API along with every version?
+  - id: getDefinition
+    intent: Get an API version's OpenAPI definition
+    question: Where can I read the OpenAPI definition of a specific API version?
+  - id: deleteApiVersion
+    intent: Delete one API version
+    question: Can I delete just a single version of an API?
+  - id: downloadDefinitionYaml
+    intent: Download an API version as YAML
+    question: Can I download an API version as YAML?
+  - id: downloadDefinitionJson
+    intent: Download an API version as JSON
+    question: Can I download an API version as JSON?
+  phrasing_ops: 12
   slug: smartbear-apis-api
 artifact_total: 37
 collections:
@@ -107,7 +196,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/smartbear/capabilities/smartbear-capability-edges.yml
-  title: ''
+  title: SmartBear Business Capability Map
   type: CapabilityMap
   url: capabilities/smartbear-capability-edges.yml
 - group: commercial
@@ -227,7 +316,7 @@ common:
   type: ContributionGuide
   url: https://github.com/SmartBear/swaggerhub-cli/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/SmartBear/swaggerhub-cli/blob/main/LICENSE
 - group: agent
@@ -321,8 +410,12 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/smartbear-vocabulary.yml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://smartbear.com/integrations/
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/SmartBear/smartbear-mcp
 - group: commercial
@@ -417,12 +510,12 @@ overview: 'SmartBear publishes 1 API contract, indexed on the [APIs.io](https://
   The SmartBear catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SmartBear''s developer surface includes authentication, documentation, engineering blog, pricing, and 48 more developer resources.'
+  SmartBear''s developer surface includes authentication, documentation, engineering blog, pricing, and 49 more developer resources.'
 plans:
 - name: SmartBear Plans Pricing
   plan_count: 0
   slug: smartbear-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: SmartBear Rate Limits
@@ -453,19 +546,19 @@ rules:
   slug: smartbear-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 59.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     - against: base
-      contribution: 1.08
+      contribution: 0.61
       facet: open_source
-      score: 65.5
+      score: 60.8
       weight: 0.1
     - against: peer mean
       contribution: 1.51
@@ -475,15 +568,15 @@ score:
       weight: 0.1
     base: 54.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.46
+    uncapped: 59.08
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: -0.4
   facets:
     access_clarity: 51.1
     contract_governance: 45.5
@@ -498,8 +591,8 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
   open_source:
     applies: true
-    score: 65.5
-  previous_composite: 58.1
+    score: 60.8
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -521,9 +614,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 6
 common:
@@ -66,7 +70,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Legal-and-General/canopy/blob/master/docs/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/Legal-and-General/canopy/blob/master/LICENSE
 - group: auth
@@ -80,12 +84,12 @@ common:
   type: VulnerabilityDisclosure
   url: security/legal-and-general-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Canopy security policy (only published reporting route)
   type: Security
   url: https://github.com/Legal-and-General/canopy/blob/master/docs/SECURITY.md
 - group: agent
   href: https://artifacts.apis.io/legal-and-general/skills/_index.yml
-  title: ''
+  title: Canopy agent skills (84 published)
   type: AgentSkill
   url: skills/_index.yml
 - group: build
@@ -109,7 +113,7 @@ common:
   type: Lifecycle
   url: lifecycle/legal-and-general-lifecycle.yml
 - group: operate
-  title: ''
+  title: Canopy breaking-change policy
   type: Deprecation
   url: https://github.com/Legal-and-General/canopy/blob/master/docs/BREAKING_CHANGES.md
 - group: design
@@ -135,7 +139,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/Legal-and-General
 - group: build
-  title: ''
+  title: Canopy design system
   type: SourceCode
   url: https://github.com/Legal-and-General/canopy
 - group: company
@@ -200,17 +204,17 @@ overview: 'Legal & General is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Legal & General''s developer surface includes changelog, engineering blog, support, and 28 more developer resources.'
-random_paper: 24
+random_paper: 8
 score:
   band: thin
-  composite: 28.0
+  composite: 28.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.79
+      contribution: 1.08
       facet: regulatory
       mean: 16.6
-      score: 21.9
+      score: 23.8
       weight: 0.15
     - against: base
       contribution: 4.2
@@ -219,7 +223,7 @@ score:
       weight: 0.1
     base: 23.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.02
+    uncapped: 28.31
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -227,7 +231,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
@@ -246,7 +250,7 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 28.1
+  previous_composite: 28.0
   provenance:
     conformance: first-party
     skills: first-party
@@ -255,9 +259,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

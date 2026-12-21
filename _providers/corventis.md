@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Medtronic
   type: ParentCompany
   url: https://apis.io/providers/medtronic/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Corventis
 nav: Providers
 network: true
 overview: Corventis is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Medical Devices, Cardiac Monitoring, and Remote Patient Monitoring.
-random_paper: 9
+random_paper: 29
 slug: corventis
 tags:
 - Company

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 61.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Two hosted, remote Model Context Protocol servers for the nCino Mortgage platform — an LO server for loan officers and an Admin server for organization administrators. Both use OAuth 2.1 authorization
@@ -741,7 +745,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/ncino/capabilities/ncino-capability-edges.yml
-  title: ''
+  title: nCino Business Capability Map
   type: CapabilityMap
   url: capabilities/ncino-capability-edges.yml
 - group: auth
@@ -943,7 +947,7 @@ overview: 'nCino publishes 3 API contracts, indexed on the [APIs.io](https://api
 
 
   nCino''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 33 more developer resources.'
-random_paper: 3
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -964,14 +968,14 @@ scopes:
   summary_line: 1 scope · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 49.0
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.02
+      contribution: 0.45
       facet: regulatory
       mean: 20.4
-      score: 27.2
+      score: 23.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -979,9 +983,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.7
+    base: 48.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.01
+    uncapped: 48.47
   coverage:
     artifact_dirs: 35
     catalog_earned: 44.5
@@ -989,11 +993,11 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.5
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 63.0
+    contract_quality: 63.1
     developer_ergonomics: 56.4
     discoverability: 80.0
     operational_transparency: 26.2
@@ -1003,7 +1007,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.3
+  previous_composite: 49.0
   provenance:
     conformance: derived
     contracts:
@@ -1022,9 +1026,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 27.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

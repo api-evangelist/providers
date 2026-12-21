@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-12-12'
+  score: 46.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'A live, OAuth-protected Model Context Protocol server that involve.me serves from its own infrastructure and advertises through RFC 9728 protected-resource metadata on www.involve.me. SCOPE: it expose'
@@ -131,6 +135,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.involve.me/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.involve.me/integrations
 - group: commercial
   title: ''
   type: DataProcessingAgreement
@@ -241,7 +249,7 @@ overview: 'involve.me is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The involve.me catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  involve.me''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
+  involve.me''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 28 more developer resources.'
 plans:
 - name: involve.me Plans Pricing
   plan_count: 10
@@ -249,7 +257,7 @@ plans:
 - name: involve.me Price Estimates
   plan_count: 0
   slug: involve-me-price-estimates
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: involve.me Rate Limits
@@ -261,18 +269,18 @@ scopes:
   summary_line: 21 scopes
 score:
   band: developing
-  composite: 52.7
+  composite: 53.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
-    base: 48.16
+    base: 48.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.66
+    uncapped: 53.28
   coverage:
     artifact_dirs: 28
     catalog_earned: 52.0
@@ -280,13 +288,13 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.6
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 27.9
-    discoverability: 75.0
+    discoverability: 81.7
     operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -296,18 +304,22 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 52.8
+  previous_composite: 52.7
   provenance:
     conformance: first-party
     mcp: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

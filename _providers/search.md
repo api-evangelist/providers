@@ -4,6 +4,6 @@ layout: provider
 name: search
 nav: Providers
 network: true
-random_paper: 14
+random_paper: 30
 slug: search
 ---

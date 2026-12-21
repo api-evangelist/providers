@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.5
-  scored_at: '2026-12-12'
+  score: 12.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -107,7 +111,7 @@ common:
   type: Website
   url: https://jogsimerleg.hu/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://jogsimerleg.hu/.well-known/agent-skills/index.json
 created: '2026-11-13'
@@ -126,7 +130,7 @@ overview: 'JogsiMérleg is listed with 1 API on the [APIs.io](https://apis.io/) 
 
 
   The JogsiMérleg catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 14
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 63
@@ -142,18 +146,18 @@ rules:
   slug: jogsimerleg-hu-rules
 score:
   band: minimal
-  composite: 8.7
+  composite: 8.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.41
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 5.7
       weight: 0.15
     base: 10.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.74
+    uncapped: 8.86
   coverage:
     artifact_dirs: 13
     catalog_earned: 31.5
@@ -161,7 +165,7 @@ score:
     catalog_gap: 83.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -169,7 +173,7 @@ score:
     developer_ergonomics: 6.3
     discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 7.5
+  previous_composite: 8.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -179,9 +183,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

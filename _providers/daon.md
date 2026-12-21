@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 156
   human_in_the_loop: 0
@@ -510,6 +514,32 @@ apis:
   baseurl_source: declared
   description: The User Appkey Management API from Daon — 27 operation(s) for user appkey management.
   name: Daon User Appkey Management API
+  phrasing_intents:
+  - id: deregisterUserAppkeyByUserId
+    intent: Deregister one appkey by key ID
+    question: How do I remove a single registered appkey from a device by its key ID?
+  - id: deregisterUserAppkeys
+    intent: Deregister appkeys by device ID
+    question: How do I remove all appkeys a user registered on a specific device?
+  - id: completeAppkeyAuthenticationWithSession
+    intent: Complete an externally managed appkey auth
+    question: How do I finish an appkey authentication when session management is external?
+  - id: listUserAppkeys
+    intent: List a user's registered appkeys
+    question: Which appkeys has a user registered in my store?
+  - id: createAppkeyAuthenticationForUserByExtId
+    intent: Start an appkey auth for a user by external ID
+    question: How do I start an appkey authentication for a user whose external ID I know?
+  - id: createAppkeyAuthentication
+    intent: Start an anonymous appkey auth
+    question: Can I start an appkey authentication without knowing the user's internal ID?
+  - id: getUserAppkeyRegistrationRecord
+    intent: Get an appkey registration audit record
+    question: Where can I see the registration audit trail for an appkey?
+  - id: updateUserAppkeyPreferredDeviceByExtUserId
+    intent: Set a preferred device for a user by external ID
+    question: How do I make one device the preferred notification device for a user I know by external ID?
+  phrasing_ops: 32
   slug: daon-user-appkey-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
@@ -608,6 +638,32 @@ apis:
   baseurl_source: declared
   description: The User Passkey Management API from Daon — 17 operation(s) for user passkey management.
   name: Daon User Passkey Management API
+  phrasing_intents:
+  - id: createPasskeyRegistrationForUserByExtId
+    intent: Start passkey registration for a user by external ID
+    question: How do I start a passkey registration for a user whose external ID I know?
+  - id: completePasskeyRegistrationWithSessionId
+    intent: Complete a passkey registration with an internal session ID
+    question: How do I finish a passkey registration when the session was managed internally?
+  - id: getUserPasskeyByExtUserId
+    intent: Get a passkey for a user by external ID
+    question: How do I retrieve a passkey for a user whose external ID I know?
+  - id: deleteUserPasskeyByExtUserId
+    intent: Delete a passkey for a user by external ID
+    question: How do I delete a passkey for a user whose external ID I know?
+  - id: getUserPasskeyRegistrationRecordByExtUserId
+    intent: Get a passkey registration audit for a user by external ID
+    question: How do I see the registration audit trail for a user's passkey?
+  - id: getUserPasskey
+    intent: Get a passkey by user's internal ID
+    question: Can I fetch one registered passkey using the user's internal ID and the passkey ID?
+  - id: updateUserPasskeyStatus
+    intent: Update a passkey's status by internal user ID
+    question: How do I disable or rename a passkey for a user identified by internal ID?
+  - id: deleteUserPasskey
+    intent: Delete a user's stored passkey
+    question: Can I delete one stored passkey for a user?
+  phrasing_ops: 20
   slug: daon-user-passkey-management-api
 - baseURL: https://{tenantId}.fir.trustx.com
   baseurl_source: declared
@@ -782,7 +838,7 @@ artifact_total: 117
 common:
 - group: other
   href: https://artifacts.apis.io/daon/capabilities/daon-capability-edges.yml
-  title: ''
+  title: Daon Business Capability Map
   type: CapabilityMap
   url: capabilities/daon-capability-edges.yml
 - group: auth
@@ -1224,7 +1280,7 @@ plans:
 - name: Daon Plans Pricing
   plan_count: 0
   slug: daon-plans-pricing
-random_paper: 26
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Daon Rate Limits
@@ -1244,24 +1300,24 @@ rules:
   slug: daon-rules
 score:
   band: strong
-  composite: 66.0
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.98
       facet: regulatory
       mean: 17.9
-      score: 28.3
+      score: 31.1
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
-    base: 59.01
+    base: 59.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.97
+    uncapped: 63.64
   coverage:
     artifact_dirs: 44
     catalog_earned: 70.8
@@ -1269,11 +1325,11 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: -2.4
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 79.8
+    contract_quality: 79.9
     developer_ergonomics: 50.6
     discoverability: 83.9
     operational_transparency: 69.0
@@ -1283,7 +1339,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.5
+  previous_composite: 66.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1299,13 +1355,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/daon/daon-2026-11-03T130048.png
 security:
 - kind: authentication

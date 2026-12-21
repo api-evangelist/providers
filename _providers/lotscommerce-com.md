@@ -12,52 +12,112 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-12-12'
-api_count: 2
+  score: 65.1
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 57
+  human_in_the_loop: 2
+  name: LotsStore Agentic Access
+  operation_count: 86
+  slug: lotscommerce-com-agentic-access
+  summary_line: 86 operations · 57 acting · 2 human-in-the-loop
+api_count: 1
 apis:
-- description: LotsStore API provides endpoints for managing products, inventory, orders, discounts and payments.
+- baseURL: https://api.lotsstore.app
+  baseurl_source: declared
+  description: 'REST API for running a LotsStore online store -- stores, products and variants, stock, categories and collections, orders and checkout, customers, promotions, payments, tax, shipping, team and custom '
   name: LotsStore API
   slug: lotsstore-api
-- description: 'LotsStore API as documented publicly: 76 operations. Contract generated from the documentation by API Evangelist (2026-11-17); not the provider''s own document.'
-  name: LotsStore API
-  slug: lotscommerce-com-api
-artifact_total: 14
+artifact_total: 18
 common:
+- group: agent
+  href: https://artifacts.apis.io/lotscommerce-com/agentic-access/lotscommerce-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/lotscommerce-com-agentic-access.yml
+- group: agent
+  href: https://artifacts.apis.io/lotscommerce-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lotscommerce-com/conventions/lotscommerce-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/lotscommerce-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/lotscommerce-com/conventions/lotscommerce-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/lotscommerce-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/lotscommerce-com/errors/lotscommerce-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lotscommerce-com-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/lotscommerce-com/integrations/lotscommerce-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lotscommerce-com-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/lotscommerce-com/packages/lotscommerce-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/lotscommerce-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/lotscommerce-com/packages/lotscommerce-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/lotscommerce-com-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/lotscommerce-com/scopes/lotscommerce-com-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/lotscommerce-com-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/lotscommerce-com/authentication/lotscommerce-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/lotscommerce-com-authentication.yml
 - group: other
   href: https://artifacts.apis.io/lotscommerce-com/capabilities/lotscommerce-com-capability-edges.yml
-  title: ''
+  title: LotsStore Business Capability Map
   type: CapabilityMap
   url: capabilities/lotscommerce-com-capability-edges.yml
 - group: auth
@@ -162,6 +222,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lotscommerce-com-domain-security.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://api.lotsstore.app/docs
+- group: operate
+  title: ''
+  type: HelpCenter
+  url: https://lotsstore.app/help
 - group: company
   title: ''
   type: Website
@@ -194,20 +262,8 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://lotsstore.app/privacy
-coverage:
-  checked: '2026-11-17'
-  detail: Docs are public markdown but no OpenAPI or other machine‑readable spec was found despite probing common spec URLs.
-  evidence:
-  - status: 404
-    url: https://api.lotsstore.app/openapi.json
-  - status: 404
-    url: https://api.lotsstore.app/openapi.yaml
-  - status: 404
-    url: https://api.lotsstore.app/swagger.json
-  reason: no-machine-readable-spec
-  state: unreadable
 created: '2026-11-17'
-description: LotsStore provides an online store builder platform that enables businesses to create and manage their own e‑commerce storefronts with zero commission on sales. Users can customize their store, handle inventory, process orders, and integrate payment gateways like Stripe or Razorpay. The service offers features such as AI‑assisted dashboard assistance, WhatsApp alerts, multi‑currency support, and extensive documentation for developers. LotsStore emphasizes data security, nightly backups, and a no‑card‑required sign‑in flow, aiming to simplify online selling for small and medium enterprises.
+description: LotsStore (renamed from LotsCommerce in October 2026, published by LotsTech) is a hosted online store builder that takes 0% of sales and pays merchants directly into their own Stripe or Razorpay account, with UPI and WhatsApp orders. Merchants manage products, variants, stock, orders, customers, discounts, payments, taxes, shipping and custom domains. The same capability registry is served as a REST API at api.lotsstore.app, described by a published OpenAPI 3.1 document, and as a remote Model Context Protocol server over Streamable HTTP with OAuth 2.1 (PKCE and dynamic client registration), listed in the official MCP Registry.
 image: https://lotsstore.app/og-image.png
 json_schemas:
 - name: GetApiV1LotsstoreStoresIdShippingSettingsResponse
@@ -234,67 +290,82 @@ jsonld:
   property_count: 44
   slug: lotscommerce-com-context
 layout: provider
-modified: '2026-11-17'
+mcp_servers:
+- description: Remote MCP server at api.lotsstore.app requiring OAuth; 88 tools listed.
+  name: LotsStore MCP server
+  slug: lotsstore-mcp-server
+modified: '2026-12-18'
 name: LotsStore
 nav: Providers
 network: true
-overview: 'LotsStore is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include E-Commerce, Software-as-a-Service, Store Builder, and Low Commission.
+overview: 'LotsStore publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include E-Commerce, Software-as-a-Service, Store Builder, and Low Commission.
 
 
   The LotsStore catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LotsStore''s developer surface includes changelog, documentation, API reference, pricing, engineering blog, support, and 24 more developer resources.'
+  LotsStore''s developer surface includes authentication, changelog, documentation, API reference, pricing, engineering blog, support, and 35 more developer resources.'
 plans:
 - name: LotsStore Plans Pricing
   plan_count: 4
   slug: lotscommerce-com-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: LotsStore Rate Limits
   slug: lotscommerce-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 84
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: LotsStore API Rules
-  rule_count: 43
+  rule_count: 70
   severity_counts:
-    error: 39
+    error: 65
     hint: 0
     info: 1
-    warn: 3
+    warn: 4
   slug: lotscommerce-com-rules
+scopes:
+- name: LotsStore Scopes
+  scope_count: 6
+  slug: lotscommerce-com-scopes
+  summary_line: 6 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.3
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.84
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 40.7
       weight: 0.15
-    base: 39.05
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.35
+    uncapped: 52.95
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 72.8
+    artifact_dirs: 30
+    catalog_earned: 68.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 42.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 11.6
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 28.9
-    developer_ergonomics: 23.3
-    discoverability: 66.1
+    contract_quality: 47.3
+    developer_ergonomics: 48.8
+    discoverability: 76.7
     operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -302,38 +373,47 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.4
+  previous_composite: 41.3
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 50.0
       derived: 1
       marker_coverage: 100.0
-      total: 1
-    mcp: derived
+      total: 2
+    mcp: first-party
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 40.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/lotscommerce-com/lotscommerce-com-2026-12-08T225352.png
 security:
+- kind: authentication
+  name: LotsStore Authentication
+  slug: lotscommerce-com-authentication
+  summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
   name: LotsStore Domain Security
   slug: lotscommerce-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: LotsStore Vulnerability Disclosure
   slug: lotscommerce-com-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: lots-store
+  slug: lotscommerce-com-lots-store
 slug: lotscommerce-com
 tags:
 - E-Commerce

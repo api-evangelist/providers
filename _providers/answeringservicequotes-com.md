@@ -42,7 +42,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/answeringservicequotes-com/capabilities/answeringservicequotes-com-capability-edges.yml
-  title: ''
+  title: Answering Service Quotes Business Capability Map
   type: CapabilityMap
   url: capabilities/answeringservicequotes-com-capability-edges.yml
 - group: agent
@@ -192,7 +192,7 @@ overview: 'Answering Service Quotes publishes 1 API contract, indexed on the [AP
 
 
   Answering Service Quotes'' developer surface includes authentication, support, and 24 more developer resources.'
-random_paper: 20
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 57

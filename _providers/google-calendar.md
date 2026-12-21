@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
@@ -252,7 +256,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/google-calendar/capabilities/google-calendar-capability-edges.yml
-  title: ''
+  title: Google Calendar Business Capability Map
   type: CapabilityMap
   url: capabilities/google-calendar-capability-edges.yml
 - group: design
@@ -524,7 +528,7 @@ plans:
 - name: Google Calendar Plans Pricing
   plan_count: 1
   slug: google-calendar-plans-pricing
-random_paper: 24
+random_paper: 28
 rate_limits:
 - limit_count: 3
   name: Google Calendar Rate Limits
@@ -560,14 +564,14 @@ scopes:
   summary_line: 18 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 67.8
+  composite: 67.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -577,7 +581,7 @@ score:
       weight: 0.1
     base: 64.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.77
+    uncapped: 67.94
   coverage:
     artifact_dirs: 45
     catalog_earned: 82.2
@@ -593,7 +597,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 90.0
     operational_transparency: 57.1
-  previous_composite: 67.7
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -609,9 +613,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

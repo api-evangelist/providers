@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API documentation for Dreambooth Studio platform, covering photobooth features, hardware integration, and platform setup.
@@ -105,21 +109,21 @@ overview: 'Dreambooth is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Dreambooth''s developer surface includes support and 8 more developer resources.'
-random_paper: 17
+random_paper: 9
 score:
   band: minimal
   composite: 8.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.51
+      contribution: -0.48
       facet: regulatory
       mean: 19.5
-      score: 16.1
+      score: 16.3
       weight: 0.15
     base: 8.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.1
+    uncapped: 8.13
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -143,9 +147,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 16.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -155,7 +159,7 @@ security:
 - kind: domain-security
   name: Dreambooth Domain Security
   slug: dreamboothstudio-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Dreambooth Vulnerability Disclosure
   slug: dreamboothstudio-com-vulnerability-disclosure

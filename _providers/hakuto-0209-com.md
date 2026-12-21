@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-12-12'
+  score: 21.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -75,7 +79,7 @@ common:
   type: Documentation
   url: https://mcp.hakuto-0209.com/
 - group: commercial
-  title: ''
+  title: Company information and 特定商取引法 price disclosure (development service; agent licence priced on contact)
   type: Pricing
   url: https://hakuto-0209.com/legal/hakuto-company.html
 - group: commercial
@@ -202,25 +206,25 @@ plans:
 - name: HaneruTo Plans Pricing
   plan_count: 2
   slug: hakuto-0209-com-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: HaneruTo Rate Limits
   slug: hakuto-0209-com-rate-limits
 score:
   band: thin
-  composite: 28.5
+  composite: 28.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.65
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 26.1
       weight: 0.15
     base: 26.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.49
+    uncapped: 28.43
   coverage:
     artifact_dirs: 21
     catalog_earned: 53.0
@@ -243,7 +247,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 28.6
+  previous_composite: 28.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -253,9 +257,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -270,7 +274,7 @@ security:
 - kind: domain-security
   name: HaneruTo Domain Security
   slug: hakuto-0209-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: hakuto-0209-com
 tags:
 - Agents

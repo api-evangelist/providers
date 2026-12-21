@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 0
@@ -345,7 +349,7 @@ common:
   url: vendor-facets/squarespace-vendor-facets.yml
 - group: other
   href: https://artifacts.apis.io/squarespace/capabilities/squarespace-capability-edges.yml
-  title: ''
+  title: Squarespace Business Capability Map
   type: CapabilityMap
   url: capabilities/squarespace-capability-edges.yml
 - group: other
@@ -647,7 +651,7 @@ plans:
 - name: Squarespace Price Estimates
   plan_count: 0
   slug: squarespace-price-estimates
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Squarespace Rate Limits
@@ -695,14 +699,14 @@ scopes:
   summary_line: 11 scopes · authorization_code
 score:
   band: exemplar
-  composite: 68.3
+  composite: 68.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.24
+      contribution: 3.23
       facet: regulatory
       mean: 19.5
-      score: 41.1
+      score: 41.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -710,9 +714,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.8
+    base: 65.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.34
+    uncapped: 68.4
   coverage:
     artifact_dirs: 44
     catalog_earned: 64.0
@@ -720,11 +724,11 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 69.4
+    contract_quality: 69.7
     developer_ergonomics: 57.6
     discoverability: 53.3
     operational_transparency: 76.2
@@ -733,7 +737,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 68.6
+  previous_composite: 68.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -749,9 +753,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 41.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

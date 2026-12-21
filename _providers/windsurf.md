@@ -16,38 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    cli: na
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-12-12'
+  score: 46.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -88,10 +93,10 @@ apis:
   slug: windsurf-usageconfiguration-api
 - baseURL: https://server.codeium.com/api/v1
   baseurl_source: declared
-  description: The User Analytics API from Windsurf — 1 operation(s) for user analytics.
+  description: The User Analytics API from Windsurf, for user analytics.
   name: Windsurf User Analytics API
   slug: windsurf-user-analytics-api
-artifact_total: 24
+artifact_total: 25
 collections:
 - collection_type: open
   name: Windsurf Enterprise Analytics CascadeAnalytics API
@@ -112,9 +117,102 @@ collections:
   name: Windsurf Enterprise Analytics API
   slug: open-windsurf
 common:
+- group: agent
+  href: https://artifacts.apis.io/windsurf/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/windsurf/cli/windsurf-cli.yml
+  title: ''
+  type: CLI
+  url: cli/windsurf-cli.yml
+- group: design
+  href: https://artifacts.apis.io/windsurf/rules/windsurf-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/windsurf-rules.yml
+- group: design
+  href: https://artifacts.apis.io/windsurf/vocabulary/windsurf-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/windsurf-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/windsurf/changelog/windsurf-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/windsurf-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/windsurf/conformance/windsurf-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/windsurf-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/windsurf/llms/windsurf-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/windsurf-llms.txt
+- group: other
+  href: https://artifacts.apis.io/windsurf/a2a/windsurf-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/windsurf-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/windsurf/mcp/windsurf-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/windsurf-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/windsurf/well-known/windsurf-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/windsurf-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/windsurf/hosts/windsurf-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/windsurf-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/windsurf/integrations/windsurf-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/windsurf-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/windsurf/vendors/windsurf-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/windsurf-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://windsurf.com/refer/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://devin.ai/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.windsurf.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://devin.ai/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://devin.ai/privacy-choices
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://devin.ai/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.devin.ai/cli/index
 - group: other
   href: https://artifacts.apis.io/windsurf/capabilities/windsurf-capability-edges.yml
-  title: ''
+  title: Windsurf Business Capability Map
   type: CapabilityMap
   url: capabilities/windsurf-capability-edges.yml
 - group: agent
@@ -153,7 +251,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://windsurf.com/
+  url: https://devin.ai/
 - group: docs
   title: ''
   type: Documentation
@@ -177,6 +275,10 @@ common:
   title: ''
   type: FinOps
   url: finops/windsurf-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://windsurf.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -189,6 +291,14 @@ common:
   title: ''
   type: Blog
   url: https://windsurf.com/blog
+coverage:
+  checked: '2026-12-12'
+  detail: Documentation is served as a Mintlify SPA, preventing machine-readable extraction of the API contract.
+  evidence:
+  - status: 200
+    url: https://docs.devin.ai/v3-openapi.yaml
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-08'
 description: Windsurf (formerly Codeium) is the AI-native code editor and plugin family from the Codeium team, featuring Cascade - an agentic chatbot that collaborates with the user across files. Built on a VS Code base with proprietary inference, MCP server support, Devin Cloud sessions, and the SWE-1.5 fast agent model. Plans range from Free / Light / Pro / Max / Teams / Enterprise. No public REST API for application developers.
 finops:
@@ -215,12 +325,12 @@ overview: 'Windsurf publishes 1 API contract, indexed on the [APIs.io](https://a
   The Windsurf catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Windsurf''s developer surface includes authentication, engineering blog, documentation, pricing, API reference, and 12 more developer resources.'
+  Windsurf''s developer surface includes CLI, changelog, support, getting-started guide, authentication, engineering blog, documentation, and 31 more developer resources.'
 plans:
 - name: Windsurf Plans Pricing
   plan_count: 5
   slug: windsurf-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Windsurf Rate Limits
@@ -239,15 +349,15 @@ rules:
     warn: 1
   slug: windsurf-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 53.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -255,42 +365,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.11
+    base: 51.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.27
+    uncapped: 53.71
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 50.5
+    artifact_dirs: 31
+    catalog_earned: 51.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 64.5
+    catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 15.4
   facets:
-    access_clarity: 40.4
-    contract_governance: 13.6
+    access_clarity: 57.4
+    contract_governance: 22.0
     contract_quality: 55.3
-    developer_ergonomics: 30.2
+    developer_ergonomics: 57.6
     discoverability: 66.7
-    operational_transparency: 14.3
-  previous_composite: 38.4
+    operational_transparency: 42.9
+  previous_composite: 38.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -311,7 +423,11 @@ security:
 - kind: trust-center
   name: Windsurf Trust Center
   slug: windsurf-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
+skill_count: 1
+skills:
+- name: windsurf-usage-configuration-update
+  slug: windsurf-usage-configuration-update
 slug: windsurf
 tags:
 - Artificial Intelligence
@@ -321,5 +437,5 @@ tags:
 - Cascade
 - IDE
 - MCP
-website: https://windsurf.com/
+website: https://devin.ai/
 ---

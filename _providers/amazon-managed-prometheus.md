@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-12-12'
+  score: 37.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -228,7 +232,7 @@ apis:
     question: How do I stop a scraper from collecting metrics?
   phrasing_ops: 5
   slug: amazon-managed-prometheus-scrapers-api
-artifact_total: 307
+artifact_total: 312
 collections:
 - collection_type: postman
   name: Amazon Prometheus Service Tags API
@@ -376,7 +380,7 @@ common:
   url: finops/amazon-managed-prometheus-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-managed-prometheus/capabilities/amazon-managed-prometheus-capability-edges.yml
-  title: ''
+  title: Amazon Managed Service for Prometheus Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-managed-prometheus-capability-edges.yml
 - group: company
@@ -470,6 +474,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-managed-prometheus-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-managed-prometheus/terms/amazon-managed-prometheus-terms-of-service.yml
   title: ''
@@ -742,6 +750,17 @@ finops:
   slug: amazon-managed-prometheus-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-managed-prometheus.png
+integrations:
+- description: Collect metrics from EKS clusters using managed scrapers and Prometheus remote write.
+  name: Amazon EKS
+- description: Visualize Prometheus metrics in Grafana dashboards using AMP as a data source.
+  name: Amazon Managed Grafana
+- description: Use ADOT collectors to send metrics to AMP workspaces via remote write.
+  name: AWS Distro for OpenTelemetry
+- description: Forward Prometheus alerts and metrics to CloudWatch for cross-service monitoring.
+  name: Amazon CloudWatch
+- description: Use native Prometheus Alertmanager configuration for alert routing and notification.
+  name: Prometheus Alertmanager
 json_schemas:
 - name: AccessDeniedException
   property_count: 0
@@ -1340,12 +1359,12 @@ overview: 'Amazon Managed Service for Prometheus is listed with 8 APIs on the [A
   The Amazon Managed Service for Prometheus catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Managed Service for Prometheus'' developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 44 more developer resources.'
+  Amazon Managed Service for Prometheus'' developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 45 more developer resources.'
 plans:
 - name: Amazon Managed Service for Prometheus Plans Pricing
   plan_count: 5
   slug: amazon-managed-prometheus-plans-pricing
-random_paper: 5
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Amazon Managed Service for Prometheus Rate Limits
@@ -1388,14 +1407,14 @@ rules:
   slug: amazon-managed-prometheus-spectral-rules
 score:
   band: exemplar
-  composite: 79.3
+  composite: 79.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1405,7 +1424,7 @@ score:
       weight: 0.1
     base: 75.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.33
+    uncapped: 79.54
   coverage:
     artifact_dirs: 43
     catalog_earned: 96.0
@@ -1413,7 +1432,7 @@ score:
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -1421,7 +1440,7 @@ score:
     developer_ergonomics: 73.3
     discoverability: 88.3
     operational_transparency: 71.4
-  previous_composite: 76.6
+  previous_composite: 79.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1436,9 +1455,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

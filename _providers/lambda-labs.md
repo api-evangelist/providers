@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -72,46 +76,169 @@ apis:
   baseurl_source: declared
   description: The Audit Events API from Lambda — 1 operation(s) for audit events.
   name: Lambda Audit Events API
+  phrasing_intents:
+  - id: getAuditEvents
+    intent: List audit events
+    question: Who changed resources in my account and when?
+  phrasing_ops: 1
   slug: lambda-labs-audit-events-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Fabric API from Lambda — 2 operation(s) for fabric.
   name: Lambda Fabric API
+  phrasing_intents:
+  - id: createFabricPartition
+    intent: Create a Fabric partition
+    question: How do I create a new partition in a region for my Fabric workspace?
+  - id: updateFabricPartition
+    intent: Rename a Fabric partition
+    question: How do I rename an existing Fabric partition?
+  - id: deleteFabricPartition
+    intent: Delete a Fabric partition
+    question: How do I delete a Fabric partition?
+  phrasing_ops: 3
   slug: lambda-labs-fabric-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Filesystems API from Lambda — 3 operation(s) for filesystems.
   name: Lambda Filesystems API
+  phrasing_intents:
+  - id: listFilesystems
+    intent: List my Lambda Cloud filesystems
+    question: Which filesystems do I have in Lambda Cloud?
+  - id: createFilesystem
+    intent: Create a filesystem
+    question: How do I create a new filesystem in a region?
+  - id: filesystemDelete
+    intent: Delete a filesystem
+    question: How do I delete a filesystem?
+  phrasing_ops: 3
   slug: lambda-labs-filesystems-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Firewalls API from Lambda — 4 operation(s) for firewalls.
   name: Lambda Firewalls API
+  phrasing_intents:
+  - id: firewallRulesList
+    intent: List inbound firewall rules
+    question: Which inbound firewall rules are currently active on my instances?
+  - id: firewallRulesSet
+    intent: Replace inbound firewall rules
+    question: How do I overwrite all inbound firewall rules at once?
+  - id: firewallRulesetsList
+    intent: List firewall rulesets
+    question: What firewall rulesets have I created?
+  - id: createFirewallRuleset
+    intent: Create a firewall ruleset
+    question: How do I create a firewall ruleset for a specific region?
+  - id: getGlobalFirewallRuleset
+    intent: Get the global firewall ruleset
+    question: What rules does the global firewall ruleset contain?
+  - id: updateGlobalFirewallRuleset
+    intent: Update the global firewall ruleset
+    question: How do I change the rules in the global firewall ruleset?
+  - id: getFirewallRuleset
+    intent: Get a firewall ruleset
+    question: What rules are in a particular firewall ruleset?
+  - id: updateFirewallRuleset
+    intent: Update a firewall ruleset
+    question: How do I change the rules in a firewall ruleset?
+  phrasing_ops: 9
   slug: lambda-labs-firewalls-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Images API from Lambda — 1 operation(s) for images.
   name: Lambda Images API
+  phrasing_intents:
+  - id: listImages
+    intent: List available images by region
+    question: Which machine images can I launch instances from in a given region?
+  phrasing_ops: 1
   slug: lambda-labs-images-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Instances API from Lambda — 6 operation(s) for instances.
   name: Lambda Instances API
+  phrasing_intents:
+  - id: launchInstance
+    intent: Launch an on-demand cloud instance
+    question: How do I spin up a new Lambda Cloud instance in a specific region?
+  - id: restartInstance
+    intent: Restart instances
+    question: How do I reboot several instances at once?
+  - id: terminateInstance
+    intent: Terminate instances
+    question: How do I shut down and terminate instances I no longer need?
+  - id: listInstanceTypes
+    intent: List available instance types
+    question: Which instance types are available and what do they cost?
+  - id: listInstances
+    intent: List my running instances
+    question: Which instances am I running right now?
+  - id: getInstance
+    intent: Get an instance's details
+    question: Is a particular instance running?
+  - id: postInstance
+    intent: Rename an instance
+    question: Can I change the name of an instance?
+  phrasing_ops: 7
   slug: lambda-labs-instances-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Regions API from Lambda — 1 operation(s) for regions.
   name: Lambda Regions API
+  phrasing_intents:
+  - id: listRegions
+    intent: List available regions
+    question: Which regions can I launch instances into?
+  phrasing_ops: 1
   slug: lambda-labs-regions-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The SSH keys API from Lambda — 2 operation(s) for ssh keys.
   name: Lambda SSH keys API
+  phrasing_intents:
+  - id: listSSHKeys
+    intent: List my SSH keys
+    question: Which SSH keys are stored on my Lambda Cloud account?
+  - id: addSSHKey
+    intent: Add or generate an SSH key
+    question: How do I upload an existing public SSH key to my account?
+  - id: deleteSSHKey
+    intent: Delete an SSH key
+    question: How do I remove an SSH key I no longer use?
+  phrasing_ops: 3
   slug: lambda-labs-ssh-keys-api
 - baseURL: https://cloud.lambda.ai/api/v1
   baseurl_source: declared
   description: The Lambda Support Ticketing API is currently in beta. Contact support to enable access.
   name: Lambda Support Tickets API
+  phrasing_intents:
+  - id: listTickets
+    intent: List support tickets
+    question: What support tickets do I have open?
+  - id: createTicket
+    intent: Open a support ticket
+    question: How do I open a support ticket for an issue?
+  - id: getTicket
+    intent: Get a support ticket
+    question: What is the status of a specific support ticket?
+  - id: updateTicket
+    intent: Update a support ticket
+    question: How do I change the status of an existing support ticket?
+  - id: listAttachments
+    intent: List attachments on a ticket
+    question: Which files have been attached to a support ticket?
+  - id: initiateAttachmentUpload
+    intent: Start an attachment upload
+    question: How do I upload a file to a support ticket?
+  - id: deleteAttachment
+    intent: Delete an attachment
+    question: How do I remove a file from a support ticket?
+  - id: completeAttachmentUpload
+    intent: Mark an attachment upload as complete
+    question: After uploading a file to a ticket, how do I mark it complete?
+  phrasing_ops: 9
   slug: lambda-labs-support-tickets-api
 artifact_total: 68
 asyncapis:
@@ -258,7 +385,7 @@ common:
   url: plans/lambda-labs-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/lambda-labs/capabilities/lambda-labs-capability-edges.yml
-  title: ''
+  title: Lambda Business Capability Map
   type: CapabilityMap
   url: capabilities/lambda-labs-capability-edges.yml
 - group: agent
@@ -339,7 +466,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/lambda-labs
 - group: build
-  title: ''
+  title: Lambda Stack
   type: SDKs
   url: https://lambda.ai/lambda-stack-deep-learning-software
 - group: other
@@ -494,7 +621,7 @@ plans:
 - name: Lambda Plans Pricing
   plan_count: 16
   slug: lambda-labs-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 2
   name: Lambda Rate Limits
@@ -526,14 +653,14 @@ rules:
   slug: lambda-labs-rules
 score:
   band: strong
-  composite: 63.5
+  composite: 63.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -541,25 +668,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.57
+    base: 61.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.5
+    uncapped: 63.69
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.9
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 71.6
+    contract_quality: 72.1
     developer_ergonomics: 58.7
     discoverability: 76.8
     operational_transparency: 19.0
-  previous_composite: 53.6
+  previous_composite: 63.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -575,10 +702,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

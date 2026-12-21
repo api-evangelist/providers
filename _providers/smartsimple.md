@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: 'Get, list, and update (create) records stored in SmartSimple''s Universal Tracking Application (UTA) at Level 1, Level 2, and Level 3 - the grant applications, reviews, and sub-records at the heart of '
@@ -143,25 +147,25 @@ plans:
 - name: SmartSimple Plans Pricing
   plan_count: 3
   slug: smartsimple-plans-pricing
-random_paper: 25
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: SmartSimple Rate Limits
   slug: smartsimple-rate-limits
 score:
   band: emerging
-  composite: 14.9
+  composite: 15.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.07
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 8.0
       weight: 0.15
     base: 16.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.89
+    uncapped: 15.36
   coverage:
     artifact_dirs: 8
     catalog_earned: 46.0
@@ -169,7 +173,7 @@ score:
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.5
   facets:
     access_clarity: 25.5
     contract_governance: 0.0
@@ -177,16 +181,16 @@ score:
     developer_ergonomics: 16.3
     discoverability: 71.4
     operational_transparency: 7.1
-  previous_composite: 15.0
+  previous_composite: 14.9
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: documented
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.0
-  scored_at: '2026-12-12'
+  score: 53.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 136
   human_in_the_loop: 0
@@ -133,7 +137,7 @@ common:
   url: integrations/shveik-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/shveik/capabilities/shveik-capability-edges.yml
-  title: ''
+  title: shveik Business Capability Map
   type: CapabilityMap
   url: capabilities/shveik-capability-edges.yml
 - group: agent
@@ -157,7 +161,7 @@ common:
   type: MCPServer
   url: https://agpay.shveik.dev/mcp
 - group: agent
-  title: ''
+  title: dev.shveik/agbrowser
   type: MCPServer
   url: https://agbrowser.shveik.dev/mcp
 - group: agent
@@ -165,7 +169,7 @@ common:
   type: MCPServer
   url: https://agosint.shveik.dev/mcp
 - group: agent
-  title: ''
+  title: shveik agent-kit (provider-published client skills)
   type: AgentSkill
   url: https://github.com/shveik-dev/agent-kit
 - group: operate
@@ -296,7 +300,7 @@ common:
   type: DataProcessing
   url: privacy/shveik-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://agdata.shveik.dev/.well-known/agent-skills/index.json
 coverage:
@@ -364,7 +368,7 @@ plans:
 - name: Shveik Plans Pricing
   plan_count: 1
   slug: shveik-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Shveik Rate Limits
@@ -384,14 +388,14 @@ rules:
   slug: shveik-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 46.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.38
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 24.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -401,7 +405,7 @@ score:
       weight: 0.1
     base: 46.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.88
+    uncapped: 46.85
   coverage:
     artifact_dirs: 36
     catalog_earned: 70.2
@@ -409,7 +413,7 @@ score:
     catalog_gap: 44.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -0.1
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -417,7 +421,7 @@ score:
     developer_ergonomics: 35.5
     discoverability: 86.7
     operational_transparency: 28.6
-  previous_composite: 47.3
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -433,9 +437,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,7 +33,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/forsaccreditationcost-co-uk/capabilities/forsaccreditationcost-co-uk-capability-edges.yml
-  title: ''
+  title: FORS Accreditation Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/forsaccreditationcost-co-uk-capability-edges.yml
 - group: agent
@@ -146,7 +146,7 @@ overview: 'FORS Accreditation Cost publishes 1 API contract, indexed on the [API
 
 
   FORS Accreditation Cost''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 5
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 89

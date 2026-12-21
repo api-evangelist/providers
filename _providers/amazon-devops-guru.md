@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -248,7 +252,7 @@ apis:
     question: Which log groups are being monitored and tagged by DevOps Guru?
   phrasing_ops: 1
   slug: amazon-devops-guru-monitored-resources-api
-artifact_total: 172
+artifact_total: 178
 collections:
 - collection_type: postman
   name: Amazon DevOps Guru Accounts API
@@ -461,7 +465,7 @@ common:
   url: plans/amazon-devops-guru-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-devops-guru/capabilities/amazon-devops-guru-capability-edges.yml
-  title: ''
+  title: Amazon DevOps Guru Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-devops-guru-capability-edges.yml
 - group: build
@@ -555,6 +559,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-devops-guru-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-devops-guru/terms/amazon-devops-guru-terms-of-service.yml
   title: ''
@@ -675,6 +683,19 @@ finops:
   slug: amazon-devops-guru-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Ingests CloudWatch metrics and logs for anomaly detection and event correlation.
+  name: Amazon CloudWatch
+- description: Uses CloudFormation stacks to define application boundaries for targeted monitoring coverage.
+  name: AWS CloudFormation
+- description: Automatically creates OpsCenter OpsItems for detected insights to enable incident management workflows.
+  name: AWS OpsCenter
+- description: Sends insight notifications to SNS topics for routing to teams via email, Slack, PagerDuty, or other channels.
+  name: Amazon SNS
+- description: Enables organization-wide monitoring by aggregating insights across multiple AWS accounts.
+  name: AWS Organizations
+- description: Emits DevOps Guru events to EventBridge for custom automation and routing workflows.
+  name: Amazon EventBridge
 json_schemas:
 - name: AddNotificationChannelResponse
   property_count: 1
@@ -942,12 +963,12 @@ overview: 'Amazon DevOps Guru is listed with 14 APIs on the [APIs.io](https://ap
   The Amazon DevOps Guru catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon DevOps Guru''s developer surface includes CLI, changelog, getting-started guide, pricing, authentication, developer portal, documentation, and 46 more developer resources.'
+  Amazon DevOps Guru''s developer surface includes CLI, changelog, getting-started guide, pricing, authentication, developer portal, documentation, and 47 more developer resources.'
 plans:
 - name: Amazon DevOps Guru Plans Pricing
   plan_count: 4
   slug: amazon-devops-guru-plans-pricing
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Amazon DevOps Guru Rate Limits
@@ -990,14 +1011,14 @@ rules:
   slug: amazon-devops-guru-spectral-rules
 score:
   band: exemplar
-  composite: 77.8
+  composite: 78.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1007,7 +1028,7 @@ score:
       weight: 0.1
     base: 75.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.82
+    uncapped: 78.03
   coverage:
     artifact_dirs: 46
     catalog_earned: 87.0
@@ -1015,7 +1036,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -1028,7 +1049,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.2
+  previous_composite: 77.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1043,9 +1064,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

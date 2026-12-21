@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.0
-  scored_at: '2026-12-12'
+  score: 49.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 122
   human_in_the_loop: 1
@@ -1013,7 +1017,7 @@ apis:
     question: How do I send a chat message to a model and get a reply?
   phrasing_ops: 1
   slug: portkey-chat-completions-api
-artifact_total: 234
+artifact_total: 270
 collections:
 - collection_type: open
   name: Portkey Analytics > Graphs API
@@ -1268,7 +1272,7 @@ common:
   url: plans/portkey-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/portkey/capabilities/portkey-capability-edges.yml
-  title: ''
+  title: Portkey Business Capability Map
   type: CapabilityMap
   url: capabilities/portkey-capability-edges.yml
 - group: agent
@@ -1287,111 +1291,119 @@ common:
   type: Authentication
   url: authentication/portkey-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/Portkey-AI/cli
 - group: company
-  title: ''
+  title: Production Stack for Gen AI Builders|Portkey
   type: Website
   url: https://portkey.ai/
 - group: docs
-  title: ''
+  title: What is Portkey? - Portkey Docs
   type: Documentation
   url: https://portkey.ai/docs/introduction/what-is-portkey
+- group: build
+  title: Integrations - Portkey Docs
+  type: Integrations
+  url: https://portkey.ai/docs/integrations/ecosystem
 - group: operate
-  title: ''
+  title: July - Portkey Docs
   type: ChangeLog
   url: https://portkey.ai/docs/changelog/2025/july
 - group: company
-  title: ''
+  title: LLMs in Prod Blog ● Portkey
   type: Blog
   url: https://portkey.ai/blog
 - group: operate
-  title: ''
+  title: Portkey AI status
   type: StatusPage
   url: https://status.portkey.ai/
 - group: commercial
-  title: ''
+  title: Portkey | Control Panel for Production AI
   type: Pricing
   url: https://portkey.ai/pricing
 - group: commercial
-  title: ''
+  title: Privacy Policy | Portkey
   type: PrivacyPolicy
   url: https://portkey.ai/privacy-policy
 - group: commercial
-  title: ''
+  title: Portkey | Control Panel for Production AI
   type: TermsOfService
   url: https://portkey.ai/terms
 - group: start
-  title: ''
+  title: Portkey Login
   type: Login
   url: https://new.portkey.ai/login
 - group: start
-  title: ''
+  title: Getting Started with AI Gateway - Portkey Docs
   type: GettingStarted
   url: https://portkey.ai/docs/guides/getting-started/getting-started-with-ai-gateway
 - group: docs
-  title: ''
+  title: Portkey API Reference - Chat
   type: APIReference
   url: https://portkey.ai/docs/api-reference/inference-api/chat
 - group: docs
-  title: ''
+  title: Portkey Admin API Reference
   type: APIReference
   url: https://portkey.ai/docs/api-reference/admin-api/introduction
 - group: docs
-  title: ''
+  title: Portkey OpenAPI Specification
   type: OpenAPI
   url: https://github.com/Portkey-AI/openapi
 - group: build
-  title: ''
+  title: Portkey AI Gateway - Open Source
   type: GitHubOrg
   url: https://github.com/Portkey-AI/gateway
 - group: build
-  title: ''
+  title: Portkey Python SDK - GitHub
   type: GitHubOrg
   url: https://github.com/Portkey-AI/portkey-python-sdk
 - group: build
-  title: ''
+  title: Portkey Node.js SDK - GitHub
   type: GitHubOrg
   url: https://github.com/Portkey-AI/portkey-node-sdk
 - group: build
-  title: ''
+  title: portkey-ai - PyPI
   type: PythonPackage
   url: https://pypi.org/project/portkey-ai/
 - group: build
-  title: ''
+  title: portkey-ai - npm
   type: NodePackage
   url: https://www.npmjs.com/package/portkey-ai
 - group: build
-  title: ''
+  title: Portkey SDK Client - Portkey Docs
   type: SDKs
   url: https://portkey.ai/docs/api-reference/portkey-sdk-client
 - group: operate
-  title: ''
+  title: Developer Forum - Portkey Docs
   type: Forums
   url: https://portkey.ai/docs/support/developer-forum
 - group: auth
-  title: ''
+  title: Enterprise-grade Security and Compliance - Portkey
   type: Security
   url: https://portkey.ai/features/security-compliance
 - group: other
-  title: ''
+  title: Enterprise-grade AI Gateway - Portkey
+  type: Features
+  url: https://portkey.ai/features/ai-gateway
+- group: other
+  title: Full-stack Observability for AI Apps - Portkey
   type: Observability
   url: https://portkey.ai/features/observability
 - group: other
-  title: ''
+  title: Safeguard Your AI Requests with Guardrails - Portkey
   type: Guardrails
   url: https://portkey.ai/features/guardrails
 - group: docs
-  title: ''
+  title: Guardrails - Portkey Docs
   type: Documentation
   url: https://portkey.ai/docs/product/guardrails
 - group: other
-  title: ''
+  title: Supported Providers - Portkey Docs
   type: Providers
   url: https://portkey.ai/docs/api-reference/inference-api/supported-providers
 - group: company
-  title: ''
+  title: Portkey AI on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/portkey-ai
 - group: other
@@ -1400,7 +1412,7 @@ common:
   type: Attestations
   url: compliance/portkey-compliance.yml
 created: '2025-08-19'
-description: Portkey provides a production stack for generative AI teams, offering an AI Gateway, observability, guardrails, governance, and prompt management in a single platform. It enables enterprises to access over 1,600 large language models via a unified API, allowing developers to focus on building applications rather than model integration and management.
+description: Portkey delivers a comprehensive production stack tailored for generative AI teams, combining an AI Gateway, full‑stack observability, robust guardrails, governance tools, and prompt management into a single, unified platform. Enterprises can securely access more than 1,600 large language models through a single API, simplifying integration and allowing developers to concentrate on building innovative applications rather than handling model logistics. The service emphasizes enterprise‑grade security, compliance, and scalability, making it suitable for production workloads across diverse industries.
 finops:
 - has_sources: true
   method: derived
@@ -1501,6 +1513,9 @@ json_schemas:
 - name: CreateIntegrationRequest
   property_count: 10
   slug: portkey-create-integration-request
+- name: CreateInvite
+  property_count: 4
+  slug: portkey-create-invite
 - name: CreateLabelRequest
   property_count: 5
   slug: portkey-create-label-request
@@ -1519,12 +1534,27 @@ json_schemas:
 - name: CreateModerationResponse
   property_count: 3
   slug: portkey-create-moderation-response
+- name: CreatePolicyResponse
+  property_count: 2
+  slug: portkey-create-policy-response
 - name: CreateRateLimitsPolicyRequest
   property_count: 8
   slug: portkey-create-rate-limits-policy-request
+- name: CreateRerankRequest
+  property_count: 10
+  slug: portkey-create-rerank-request
+- name: CreateRerankResponse
+  property_count: 6
+  slug: portkey-create-rerank-response
+- name: CreateResponse
+  property_count: 18
+  slug: portkey-create-response
 - name: CreateRunRequest
   property_count: 16
   slug: portkey-create-run-request
+- name: CreateSecretReferenceRequest
+  property_count: 11
+  slug: portkey-create-secret-reference-request
 - name: CreateSpeechRequest
   property_count: 5
   slug: portkey-create-speech-request
@@ -1546,6 +1576,15 @@ json_schemas:
 - name: CreateTranslationResponseVerboseJson
   property_count: 4
   slug: portkey-create-translation-response-verbose-json
+- name: CreateUsageLimitsPolicyRequest
+  property_count: 9
+  slug: portkey-create-usage-limits-policy-request
+- name: CreateVectorStoreFileBatchRequest
+  property_count: 2
+  slug: portkey-create-vector-store-file-batch-request
+- name: CreateVectorStoreRequest
+  property_count: 5
+  slug: portkey-create-vector-store-request
 - name: CustomLog
   property_count: 3
   slug: portkey-custom-log
@@ -1594,6 +1633,12 @@ json_schemas:
 - name: IntegrationWorkspacesResponse
   property_count: 2
   slug: portkey-integration-workspaces-response
+- name: InviteList
+  property_count: 3
+  slug: portkey-invite-list
+- name: Invite
+  property_count: 9
+  slug: portkey-invite
 - name: Label
   property_count: 10
   slug: portkey-label
@@ -1726,6 +1771,15 @@ json_schemas:
 - name: RateLimits
   property_count: 3
   slug: portkey-rate-limits
+- name: ResponseItemList
+  property_count: 5
+  slug: portkey-response-item-list
+- name: Response
+  property_count: 23
+  slug: portkey-response
+- name: ResponseStreamEvent
+  property_count: 0
+  slug: portkey-response-stream-event
 - name: RotateApiKeyRequest
   property_count: 1
   slug: portkey-rotate-api-key-request
@@ -1735,6 +1789,21 @@ json_schemas:
 - name: A run on a thread
   property_count: 27
   slug: portkey-run-object
+- name: ScimWorkspaceMapping
+  property_count: 5
+  slug: portkey-scim-workspace-mapping
+- name: SecretMapping
+  property_count: 3
+  slug: portkey-secret-mapping
+- name: SecretReferenceDetailResponse
+  property_count: 16
+  slug: portkey-secret-reference-detail-response
+- name: SecretReferenceListItem
+  property_count: 8
+  slug: portkey-secret-reference-list-item
+- name: SuccessInvite
+  property_count: 2
+  slug: portkey-success-invite
 - name: UpdateApiKeyObject
   property_count: 10
   slug: portkey-update-api-key-object
@@ -1759,12 +1828,63 @@ json_schemas:
 - name: UpdateMcpServer
   property_count: 2
   slug: portkey-update-mcp-server
+- name: UpdateSecretReferenceRequest
+  property_count: 8
+  slug: portkey-update-secret-reference-request
+- name: UpdateUsageLimitsPolicyRequest
+  property_count: 5
+  slug: portkey-update-usage-limits-policy-request
+- name: UpdateVectorStoreRequest
+  property_count: 3
+  slug: portkey-update-vector-store-request
+- name: UsageLimitsPolicyEntityListResponse
+  property_count: 3
+  slug: portkey-usage-limits-policy-entity-list-response
+- name: UsageLimitsPolicyListResponse
+  property_count: 3
+  slug: portkey-usage-limits-policy-list-response
+- name: UsageLimitsPolicyResponse
+  property_count: 15
+  slug: portkey-usage-limits-policy-response
 - name: UsageLimits
   property_count: 6
   slug: portkey-usage-limits
+- name: UserList
+  property_count: 3
+  slug: portkey-user-list
+- name: User
+  property_count: 9
+  slug: portkey-user
+- name: Vector store file batch
+  property_count: 6
+  slug: portkey-vector-store-file-batch-object
+- name: Vector store files
+  property_count: 8
+  slug: portkey-vector-store-file-object
+- name: Vector store
+  property_count: 11
+  slug: portkey-vector-store-object
 - name: Vertex Params
   property_count: 7
   slug: portkey-vertex-batch-job
+- name: VirtualKeys
+  property_count: 12
+  slug: portkey-virtual-keys
+- name: WorkspaceList
+  property_count: 3
+  slug: portkey-workspace-list
+- name: WorkspaceMemberList
+  property_count: 3
+  slug: portkey-workspace-member-list
+- name: WorkspaceMember
+  property_count: 13
+  slug: portkey-workspace-member
+- name: Workspace
+  property_count: 9
+  slug: portkey-workspace
+- name: WorkspaceWithUsers
+  property_count: 10
+  slug: portkey-workspace-with-users
 jsonld:
 - class_count: 120
   name: Portkey Context
@@ -1781,7 +1901,7 @@ overview: 'Portkey publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Portkey catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Portkey''s developer surface includes changelog, pricing, authentication, documentation, engineering blog, getting-started guide, API reference, and 44 more developer resources.'
+  Portkey''s developer surface includes changelog, pricing, authentication, documentation, engineering blog, getting-started guide, API reference, and 46 more developer resources.'
 plans:
 - name: Portkey Plans Pricing
   plan_count: 4
@@ -1789,7 +1909,7 @@ plans:
 - name: Portkey Price Estimates
   plan_count: 0
   slug: portkey-price-estimates
-random_paper: 26
+random_paper: 22
 rate_limits:
 - limit_count: 11
   name: Portkey Rate Limits
@@ -1809,14 +1929,14 @@ rules:
   slug: portkey-rules
 score:
   band: strong
-  composite: 65.4
+  composite: 65.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1824,25 +1944,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.65
+    base: 64.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.35
+    uncapped: 65.7
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.8
+  delta: 0.3
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 70.6
+    contract_quality: 70.8
     developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 76.2
-  previous_composite: 58.6
+  previous_composite: 65.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1862,10 +1982,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

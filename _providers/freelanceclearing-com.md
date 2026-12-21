@@ -11,6 +11,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -27,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-12-12'
+  score: 38.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API documentation for Freelance Clearing, providing endpoints for jobs, offers, bidding, ratings, and escrow payments. See the API Docs page for details.
@@ -204,7 +209,7 @@ overview: 'Freelance Clearing is listed with 2 APIs on the [APIs.io](https://api
 
 
   Freelance Clearing''s developer surface includes documentation and 20 more developer resources.'
-random_paper: 6
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -224,14 +229,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.23
+      contribution: 1.32
       facet: regulatory
       mean: 19.5
-      score: 27.7
+      score: 28.3
       weight: 0.15
     base: 25.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.56
+    uncapped: 26.65
   coverage:
     artifact_dirs: 17
     catalog_earned: 52.8
@@ -261,9 +266,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

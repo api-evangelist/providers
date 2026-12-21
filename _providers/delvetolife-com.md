@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.7
-  scored_at: '2026-12-12'
+  score: 16.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Free, read-only remote MCP server (Streamable HTTP, no account, API key or sign-in) exposing Delve to Life dress-code guides, outfit formulas, colour combinations and guide search to MCP clients such '
@@ -161,25 +165,25 @@ plans:
 - name: Delve to Life Plans Pricing
   plan_count: 1
   slug: delvetolife-com-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Delve to Life Rate Limits
   slug: delvetolife-com-rate-limits
 score:
   band: emerging
-  composite: 20.0
+  composite: 19.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.21
+      contribution: -1.29
       facet: regulatory
       mean: 17.9
-      score: 9.8
+      score: 9.3
       weight: 0.15
     base: 21.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.0
+    uncapped: 19.93
   coverage:
     artifact_dirs: 16
     catalog_earned: 54.0
@@ -201,7 +205,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 20.1
+  previous_composite: 20.0
   provenance:
     mcp: first-party
   regulatory:
@@ -209,9 +213,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

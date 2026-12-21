@@ -27,34 +27,54 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.journaltech.com/tos
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.journaltech.com/privacy-center?hsLang=en
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.journaltech.com/blog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.journaltech.com/
 - group: other
   href: https://artifacts.apis.io/journaltechnologiesinc/hosts/journaltechnologiesinc-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/journaltechnologiesinc-hosts.yml
 - group: other
   href: https://artifacts.apis.io/journaltechnologiesinc/vendors/journaltechnologiesinc-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/journaltechnologiesinc-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/journaltechnologiesinc/security/journaltechnologiesinc-domain-security.yml
@@ -64,43 +84,56 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/journaltechnologiesinc
+  url: https://journaltech.com
+coverage:
+  checked: '2026-12-19'
+  detail: No API documentation or machine-readable contract was found on the company's website or discovered hosts.
+  evidence:
+  - status: 200
+    url: https://journaltech.com
+  reason: no-developer-program
+  state: none
 created: '2026-12-04'
-description: 'Journaltechnologiesinc is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Journal Technologies provides legal technology solutions, including the eCourt case management system for appellate, superior, municipal, traffic, probate, and drug courts, and specialized case management platforms such as eDefender for public defenders, eProsecutor for state, county, and city prosecutors, and eSupervision for probation, parole, and court services. The company also offers ancillary products eFile-it for electronic filing and ePay-it for online court‑associated fee payments, targeting courts, prosecutors, public defenders, and related justice agencies.
+image: https://www.journaltech.com/hubfs/home%20link.png
 layout: provider
 modified: '2026-12-04'
 name: Journaltechnologiesinc
 nav: Providers
 network: true
-overview: Journaltechnologiesinc is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 9
+overview: 'Journaltechnologiesinc is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Case Management, Courts, Prosecutors, Public Defenders, and Probation.
+
+
+  Journaltechnologiesinc''s developer surface includes engineering blog, documentation, and 6 more developer resources.'
+random_paper: 1
 score:
   band: minimal
-  composite: 0.4
+  composite: 9.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.45
       facet: regulatory
-      mean: 15.1
-      score: 0.0
+      mean: 19.5
+      score: 9.8
       weight: 0.15
-    base: 2.68
+    base: 10.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 9.09
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 9
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 8.7
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 26.8
+    developer_ergonomics: 11.6
+    discoverability: 48.2
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -108,17 +141,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  provenance: null
+  previous_composite: 0.4
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    matched_via: tags
+    regime: Payments
+    regime_id: payments
+    score: 9.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -128,9 +162,15 @@ security:
 - kind: domain-security
   name: Journaltechnologiesinc Domain Security
   slug: journaltechnologiesinc-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: journaltechnologiesinc
 tags:
-- Company
-website: https://equityzen.com/company/journaltechnologiesinc
+- Case Management
+- Courts
+- Prosecutors
+- Public Defenders
+- Probation
+- E-File
+- Payments
+website: https://journaltech.com
 ---

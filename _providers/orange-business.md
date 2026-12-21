@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 142
   human_in_the_loop: 5
@@ -1465,7 +1469,7 @@ common:
   url: https://www.orange.com/
 - group: other
   href: https://artifacts.apis.io/orange-business/capabilities/orange-business-capability-edges.yml
-  title: ''
+  title: Orange Business Business Capability Map
   type: CapabilityMap
   url: capabilities/orange-business-capability-edges.yml
 - group: operate
@@ -1487,7 +1491,7 @@ common:
   type: OAuthScopes
   url: scopes/orange-business-scopes.yml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/camaraproject/NumberVerification/blob/main/LICENSE
 - group: agent
@@ -1511,247 +1515,247 @@ common:
   type: Authentication
   url: authentication/orange-business-authentication.yml
 - group: start
-  title: ''
+  title: Orange Developer Portal
   type: Portal
   url: https://developer.orange.com/
 - group: start
-  title: ''
+  title: Orange Business
   type: Portal
   url: https://www.orange-business.com/en
 - group: docs
-  title: ''
+  title: Orange Developer Docs
   type: Documentation
   url: https://docs.developer.orange.com/
 - group: docs
-  title: ''
+  title: Network APIs (Orange Open Gateway)
   type: Documentation
   url: https://developer.orange.com/products/network-apis/
 - group: docs
-  title: ''
+  title: Orange Open Gateway Announcement
   type: Documentation
   url: https://developer.orange.com/blog/orange-open-gateway-the-new-era-of-digital-services/
 - group: docs
-  title: ''
+  title: Orange LiveNet — Network APIs Business Unit
   type: Documentation
   url: https://developer.orange.com/blog/orange-livenet-a-new-business-unit-to-market-network-apis/
 - group: docs
-  title: ''
+  title: GSMA Open Gateway — Orange
   type: Documentation
   url: https://www.gsma.com/solutions-and-impact/gsma-open-gateway/gsma_orgs/orange-2/
 - group: build
-  title: ''
+  title: CAMARA Project (Linux Foundation)
   type: SourceCode
   url: https://github.com/camaraproject
 - group: build
-  title: ''
+  title: Orange-OpenSource GitHub
   type: GitHubOrganization
   url: https://github.com/Orange-OpenSource
 - group: build
-  title: ''
+  title: Hurl — HTTP request runner (Rust)
   type: Tools
   url: https://github.com/Orange-OpenSource/hurl
 - group: build
-  title: ''
+  title: Orange Boosted Bootstrap
   type: Tools
   url: https://github.com/Orange-OpenSource/Orange-Boosted-Bootstrap
 - group: build
-  title: ''
+  title: OUDS iOS — Orange Unified Design System
   type: SDKs
   url: https://github.com/Orange-OpenSource/ouds-ios
 - group: build
-  title: ''
+  title: OUDS Android — Orange Unified Design System
   type: SDKs
   url: https://github.com/Orange-OpenSource/ouds-android
 - group: build
-  title: ''
+  title: OUDS Flutter — Orange Unified Design System
   type: SDKs
   url: https://github.com/Orange-OpenSource/ouds-flutter
 - group: build
-  title: ''
+  title: towards5gs-helm — 5G core Helm charts
   type: Tools
   url: https://github.com/Orange-OpenSource/towards5gs-helm
 - group: company
-  title: ''
+  title: Orange Developer Blog
   type: Blog
   url: https://developer.orange.com/blog/
 - group: company
-  title: ''
+  title: Orange Business Blog
   type: Blog
   url: https://www.orange-business.com/en/blogs
 - group: docs
-  title: ''
+  title: Orange 5G Lab
   type: Documentation
   url: https://5glab.orange.com/en/
 - group: company
-  title: ''
+  title: Orange Group News
   type: Blog
   url: https://www.orange.com/en/news
 - group: company
-  title: ''
+  title: Orange Business LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/orange-business/
 - group: company
-  title: ''
+  title: Orange LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/orange/
 - group: company
-  title: ''
+  title: Orange Business on X
   type: Twitter
   url: https://twitter.com/orangebusiness
 - group: commercial
-  title: ''
+  title: Legal Notice
   type: TermsOfService
   url: https://www.orange-business.com/en/legal-information
 - group: commercial
-  title: ''
+  title: Personal Data Protection
   type: PrivacyPolicy
   url: https://www.orange-business.com/en/privacy-policy
 - group: operate
-  title: ''
+  title: Contact Orange Developer
   type: Support
   url: https://developer.orange.com/contact
 - group: operate
-  title: ''
+  title: Talk to Sales
   type: Support
   url: https://developer.orange.com/talk-to-sales/
 - group: start
-  title: ''
+  title: Register
   type: Signup
   url: https://developer.orange.com/signup
 - group: docs
-  title: ''
+  title: Live Intelligence — Generative AI
   type: Documentation
   url: https://www.orange-business.com/en/products/live-intelligence
 - group: start
-  title: ''
+  title: Live Objects (IoT)
   type: Portal
   url: https://liveobjects.orange-business.com/
 - group: start
-  title: ''
+  title: Cloud Avenue Portal
   type: Portal
   url: https://cloud.orange-business.com/
 - group: build
   href: https://artifacts.apis.io/orange-business/packages/orange-business-packages.yml
-  title: ''
+  title: Orange Business client libraries
   type: Packages
   url: packages/orange-business-packages.yml
 - group: build
   href: https://artifacts.apis.io/orange-business/packages/orange-business-packages.yml
-  title: ''
+  title: Orange Business first-party SDKs
   type: SDKs
   url: packages/orange-business-packages.yml
 - group: agent
   href: https://artifacts.apis.io/orange-business/well-known/orange-business-well-known.yml
-  title: ''
+  title: .well-known probe index
   type: WellKnown
   url: well-known/orange-business-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/orange-business/well-known/orange-business-security.txt
-  title: ''
+  title: RFC 9116 security.txt (served by developer.orange.com)
   type: SecurityTxt
   url: well-known/orange-business-security.txt
 - group: agent
   href: https://artifacts.apis.io/orange-business/mcp/orange-business-mcp.yml
-  title: ''
+  title: Orange CAMARA MCP Enablement PI1 server
   type: MCPServer
   url: mcp/orange-business-mcp.yml
 - group: build
   href: https://artifacts.apis.io/orange-business/mcp/orange-business-tool-crosswalk.yml
-  title: ''
+  title: MCP tools bound to OpenAPI operations
   type: ToolCrosswalk
   url: mcp/orange-business-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/orange-business/llms/orange-business-llms.txt
-  title: ''
+  title: Published llms.txt (www.orange-business.com)
   type: LLMsTxt
   url: llms/orange-business-llms.txt
 - group: design
   href: https://artifacts.apis.io/orange-business/conformance/orange-business-conformance.yml
-  title: ''
+  title: Standards conformance — CAMARA, TMF931, GSMA Open Gateway, CIBA
   type: Conformance
   url: conformance/orange-business-conformance.yml
 - group: design
   href: https://artifacts.apis.io/orange-business/errors/orange-business-problem-types.yml
-  title: ''
+  title: Error catalog — gateway + CAMARA + Live Objects envelopes
   type: ErrorCatalog
   url: errors/orange-business-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/orange-business/lifecycle/orange-business-lifecycle.yml
-  title: ''
+  title: Versioning, deprecation and support posture
   type: Lifecycle
   url: lifecycle/orange-business-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/orange-business/lifecycle/orange-business-lifecycle.yml
-  title: ''
+  title: Deprecated operations (no published sunset policy)
   type: Deprecation
   url: lifecycle/orange-business-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/orange-business/conventions/orange-business-conventions.yml
-  title: ''
+  title: Cross-cutting runtime semantics + reversibility
   type: Conventions
   url: conventions/orange-business-conventions.yml
 - group: start
   href: https://artifacts.apis.io/orange-business/sandbox/orange-business-sandbox.yml
-  title: ''
+  title: Network APIs Playground — 15 published test numbers
   type: Sandbox
   url: sandbox/orange-business-sandbox.yml
 - group: operate
   href: https://artifacts.apis.io/orange-business/changelog/orange-business-changelog.yml
-  title: ''
+  title: Release communication (Live Objects news feed)
   type: ChangeLog
   url: changelog/orange-business-changelog.yml
 - group: design
   href: https://artifacts.apis.io/orange-business/data-model/orange-business-data-model.yml
-  title: ''
+  title: Entity graph across Live Objects and CAMARA
   type: DataModel
   url: data-model/orange-business-data-model.yml
 - group: design
   href: https://artifacts.apis.io/orange-business/asyncapi/orange-business-webhooks.yml
-  title: ''
+  title: CloudEvents subscriptions + Live Objects action policies
   type: Webhooks
   url: asyncapi/orange-business-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/orange-business/skills/_index.yml
-  title: ''
+  title: Packaged agent skills grounded in real operationIds
   type: AgentSkill
   url: skills/_index.yml
 - group: commercial
   href: https://artifacts.apis.io/orange-business/plans/orange-business-plans-pricing.yml
-  title: ''
+  title: Plans and pricing posture
   type: Plans
   url: plans/orange-business-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/orange-business/rate-limits/orange-business-rate-limits.yml
-  title: ''
+  title: Published rate limits — 25 rps, code 53
   type: RateLimits
   url: rate-limits/orange-business-rate-limits.yml
 - group: auth
   href: https://artifacts.apis.io/orange-business/security/orange-business-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability disclosure via security.txt
   type: Security
   url: security/orange-business-vulnerability-disclosure.yml
 - group: start
-  title: ''
+  title: Orange Developer
   type: DeveloperPortal
   url: https://developer.orange.com/
 - group: docs
-  title: ''
+  title: Network API reference
   type: APIReference
   url: https://docs.developer.orange.com/network-apis/api-catalog/number-verification/playground/1.0/api-reference
 - group: start
-  title: ''
+  title: Getting started with the Playground APIs
   type: GettingStarted
   url: https://docs.developer.orange.com/network-apis/practical-guides/try-it-for-free/getting-started
 - group: operate
-  title: ''
+  title: Orange Developer support
   type: HelpCenter
   url: https://developer.orange.com/support/
 - group: commercial
-  title: ''
+  title: Production access runs through sales; no public rate card
   type: Pricing
   url: https://developer.orange.com/talk-to-sales/
 - group: commercial
-  title: ''
+  title: Orange Developer Terms of Use
   type: TermsOfService
   url: https://developer.orange.com/terms-and-conditions
 - group: commercial
@@ -1811,7 +1815,7 @@ plans:
 - name: Orange Business Plans Pricing
   plan_count: 0
   slug: orange-business-plans-pricing
-random_paper: 17
+random_paper: 37
 rate_limits:
 - limit_count: 3
   name: Orange Business Rate Limits
@@ -1840,13 +1844,13 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.27
+      contribution: 3.26
       facet: regulatory
       mean: 20.4
-      score: 42.2
+      score: 42.1
       weight: 0.15
     - against: base
-      contribution: -3.63
+      contribution: -3.64
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -1856,9 +1860,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 61.31
+    base: 61.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.46
+    uncapped: 62.54
   coverage:
     artifact_dirs: 43
     catalog_earned: 51.5
@@ -1866,11 +1870,11 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 62.8
+    contract_quality: 63.2
     developer_ergonomics: 80.8
     discoverability: 78.3
     operational_transparency: 71.4
@@ -1885,7 +1889,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 62.8
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1901,9 +1905,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 42.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

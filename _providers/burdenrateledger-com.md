@@ -38,7 +38,7 @@ artifact_total: 17
 common:
 - group: other
   href: https://artifacts.apis.io/burdenrateledger-com/capabilities/burdenrateledger-com-capability-edges.yml
-  title: ''
+  title: burdenrateledger-com Business Capability Map
   type: CapabilityMap
   url: capabilities/burdenrateledger-com-capability-edges.yml
 - group: agent
@@ -223,7 +223,7 @@ plans:
 - name: burdenrateledger-com Plans Pricing
   plan_count: 2
   slug: burdenrateledger-com-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: burdenrateledger-com Rate Limits

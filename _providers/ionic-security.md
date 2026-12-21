@@ -13,25 +13,25 @@ artifact_total: 0
 common:
 - group: build
   href: https://artifacts.apis.io/ionic-security/packages/ionic-security-packages.yml
-  title: ''
+  title: Ionic Machina Packages
   type: Packages
   url: packages/ionic-security-packages.yml
 - group: build
   href: https://artifacts.apis.io/ionic-security/packages/ionic-security-packages.yml
-  title: ''
+  title: Machina Client SDKs
   type: SDKs
   url: packages/ionic-security-packages.yml
 - group: build
   href: https://artifacts.apis.io/ionic-security/cli/ionic-security-cli.yml
-  title: ''
+  title: Machina CLI
   type: CLI
   url: cli/ionic-security-cli.yml
 - group: build
-  title: ''
+  title: IonicDev on GitHub
   type: GitHubOrganization
   url: https://github.com/IonicDev
 - group: build
-  title: ''
+  title: Ionic Machina SDKs & CLI source
   type: SourceCode
   url: https://github.com/IonicDev
 created: '2026-07-17'
@@ -46,7 +46,7 @@ overview: 'Ionic Security is profiled on the [APIs.io](https://apis.io/) network
 
 
   Ionic Security''s developer surface includes CLI and 4 more developer resources.'
-random_paper: 7
+random_paper: 23
 screenshot: https://apis.io/screenshots/ionic-security/ionic-security-2026-07-25T222829.png
 slug: ionic-security
 tags:

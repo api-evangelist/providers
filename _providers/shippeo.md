@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -97,6 +101,10 @@ collections:
   name: Shippeo Real-Time Transportation Visibility API
   slug: open-shippeo
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.shippeo.com/
 - group: design
   href: https://artifacts.apis.io/shippeo/rules/shippeo-rules.yml
   title: ''
@@ -180,7 +188,7 @@ common:
   url: https://github.com/shippeo
 - group: other
   href: https://artifacts.apis.io/shippeo/capabilities/shippeo-capability-edges.yml
-  title: ''
+  title: Shippeo Business Capability Map
   type: CapabilityMap
   url: capabilities/shippeo-capability-edges.yml
 - group: agent
@@ -242,7 +250,7 @@ coverage:
   reason: js-rendered-docs
   state: unreadable
 created: '2026-07-12'
-description: Shippeo is a real-time transportation and multimodal supply-chain visibility platform, giving shippers, carriers, and logistics teams predictive and real-time information for all their deliveries across road, rail, sea, and air. Through its developer portal (developers.shippeo.com) Shippeo exposes REST APIs and webhooks so TMS, ERP, and control-tower systems can submit transport orders (tours) for tracking, feed GPS positions, retrieve predictive ETAs, statuses, and milestone events, and subscribe to real-time "Events-out" notifications. API access is enterprise and customer-provisioned - applications and OAuth2 client IDs are created in the portal after contracting with Shippeo.
+description: Shippeo is a global leader in real-time multimodal transportation visibility, helping major shippers and logistics service providers deliver exceptional customer service and achieve operational excellence. The platform offers predictive and real-time information for deliveries across road, rail, sea, and air, with APIs and webhooks that enable TMS, ERP, and control‑tower systems to submit transport orders, feed GPS positions, retrieve ETAs, statuses, milestone events, and receive real‑time event notifications. API access is enterprise‑grade, with OAuth2 client IDs provisioned through the developer portal after contracting with Shippeo.
 finops:
 - has_sources: true
   method: generated
@@ -290,12 +298,12 @@ overview: 'Shippeo publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Shippeo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Shippeo''s developer surface includes authentication, documentation, signup flow, and 26 more developer resources.'
+  Shippeo''s developer surface includes authentication, documentation, signup flow, and 27 more developer resources.'
 plans:
 - name: Shippeo Plans Pricing
   plan_count: 1
   slug: shippeo-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Shippeo Rate Limits
@@ -315,14 +323,14 @@ rules:
   slug: shippeo-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 41.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -330,25 +338,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.45
+    base: 41.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.27
+    uncapped: 41.31
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 67.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.4
+  delta: 2.0
   facets:
     access_clarity: 21.3
     contract_governance: 22.0
     contract_quality: 71.3
-    developer_ergonomics: 14.5
+    developer_ergonomics: 23.8
     discoverability: 75.0
     operational_transparency: 33.3
-  previous_composite: 26.9
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -364,10 +372,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

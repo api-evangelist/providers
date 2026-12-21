@@ -118,7 +118,7 @@ plans:
 - name: Background Check Quotes Plans Pricing
   plan_count: 0
   slug: backgroundcheckquotes-com-plans-pricing
-random_paper: 27
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Background Check Quotes Rate Limits

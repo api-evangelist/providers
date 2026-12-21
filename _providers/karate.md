@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Karate is an open source API test automation framework combining API testing, mocks, and performance testing in a single tool using BDD syntax.
@@ -86,7 +90,7 @@ common:
   type: ContributionGuide
   url: https://github.com/karatelabs/karate/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/karatelabs/karate/blob/main/LICENSE
 - group: company
@@ -135,7 +139,7 @@ plans:
 - name: Karate Plans Pricing
   plan_count: 3
   slug: karate-plans-pricing
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 5
   name: Karate Rate Limits
@@ -185,8 +189,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

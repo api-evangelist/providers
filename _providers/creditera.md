@@ -4,6 +4,6 @@ layout: provider
 name: creditera
 nav: Providers
 network: true
-random_paper: 23
+random_paper: 27
 slug: creditera
 ---

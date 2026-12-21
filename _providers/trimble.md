@@ -18,6 +18,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -34,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-12-12'
+  score: 39.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 952
   human_in_the_loop: 11
@@ -8993,6 +8998,32 @@ apis:
   baseurl_source: declared
   description: The Company Parameters API from Trimble, for company parameters.
   name: Trimble Company Parameters API
+  phrasing_intents:
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/company_parameters/cache
+    intent: List Accounts Payable company parameters
+    question: What company parameters are configured for Accounts Payable?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ap/2/data/company_parameters/cache/search/search
+    intent: Search Accounts Payable company parameters
+    question: How do I find an AP company parameter by its key?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/company_parameters/cache/{ryvitId_value}
+    intent: Get one AP company parameter by Ryvit ID
+    question: How do I fetch a single Accounts Payable company parameter by its Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/company_parameters/cache/__ryvitId/{ryvitId_value}
+    intent: Get one AP company parameter by Ryvit ID (alternate path)
+    question: Is there another path to fetch an AP company parameter by Ryvit ID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/company_parameters/cache/keyid/{KeyID}
+    intent: Get one AP company parameter by KeyID
+    question: How do I find an Accounts Payable company parameter by its KeyID?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ap/2/data/company_parameters/cache/natural/{APCo}
+    intent: Get one Vista AP company parameters object
+    question: How do I read a single company parameters record from the Vista Accounts Payable cache?
+  - id: GET/direct/subscribers/{subscriber_code}/vista/ar/2/data/company_parameters/cache
+    intent: List Accounts Receivable company parameters
+    question: What company parameters are configured for Accounts Receivable?
+  - id: POST/direct/subscribers/{subscriber_code}/vista/ar/2/data/company_parameters/cache/search/search
+    intent: Search Accounts Receivable company parameters
+    question: How do I find an AR company parameter by its key?
+  phrasing_ops: 78
   slug: trimble-company-parameters-api
 - baseURL: https://pcmiler.alk.com/APIs/REST/v1.0/Service.svc
   baseurl_source: declared
@@ -9869,7 +9900,7 @@ common:
   url: finops/trimble-finops.yml
 - group: other
   href: https://artifacts.apis.io/trimble/capabilities/trimble-capability-edges.yml
-  title: ''
+  title: Trimble Business Capability Map
   type: CapabilityMap
   url: capabilities/trimble-capability-edges.yml
 - group: agent
@@ -9970,6 +10001,10 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/trimble-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.trimble.com/en/partners
 - group: design
   title: ''
   type: SpectralRules
@@ -10521,12 +10556,12 @@ overview: 'Trimble publishes 34 API contracts, indexed on the [APIs.io](https://
   The Trimble catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Trimble''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, support, engineering blog, and 48 more developer resources.'
+  Trimble''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, support, engineering blog, and 49 more developer resources.'
 plans:
 - name: Trimble Plans Pricing
   plan_count: 2
   slug: trimble-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 1
   name: Trimble Rate Limits
@@ -10574,14 +10609,14 @@ scopes:
   summary_line: 6 scopes · authorizationCode/password
 score:
   band: exemplar
-  composite: 75.8
+  composite: 76.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 3.63
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 39.3
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -10589,9 +10624,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 66.77
+    base: 67.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.78
+    uncapped: 76.15
   coverage:
     artifact_dirs: 44
     catalog_earned: 87.3
@@ -10599,15 +10634,15 @@ score:
     catalog_gap: 27.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.3
   facets:
     access_clarity: 66.0
     contract_governance: 76.5
-    contract_quality: 71.2
+    contract_quality: 72.6
     developer_ergonomics: 57.6
     discoverability: 73.3
     operational_transparency: 59.5
-  previous_composite: 75.3
+  previous_composite: 75.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -10623,9 +10658,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

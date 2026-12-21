@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-12-12'
+  score: 34.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 118
   human_in_the_loop: 12
@@ -863,114 +867,114 @@ common:
   url: https://www.didomi.io/
 - group: other
   href: https://artifacts.apis.io/didomi/capabilities/didomi-capability-edges.yml
-  title: ''
+  title: Didomi Business Capability Map
   type: CapabilityMap
   url: capabilities/didomi-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/didomi/packages/didomi-packages.yml
-  title: ''
+  title: Didomi Client Libraries and Distributions
   type: Packages
   url: packages/didomi-packages.yml
 - group: build
   href: https://artifacts.apis.io/didomi/packages/didomi-packages.yml
-  title: ''
+  title: Didomi first-party SDK inventory with versions and publish dates
   type: SDKs
   url: packages/didomi-packages.yml
 - group: agent
   href: https://artifacts.apis.io/didomi/llms/didomi-llms.txt
-  title: ''
+  title: Didomi llms.txt, saved verbatim from developers.didomi.io
   type: LLMsTxt
   url: llms/didomi-llms.txt
 - group: agent
   href: https://artifacts.apis.io/didomi/mcp/didomi-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface derived from the Didomi OpenAPI (Didomi ships no MCP server)
   type: X-MCPServerCandidate
   url: mcp/didomi-mcp.yml
 - group: other
   href: https://artifacts.apis.io/didomi/overlays/didomi-platform-api-overlay.yaml
-  title: ''
+  title: OpenAPI Overlay 1.0.0 of API Evangelist enhancements to the Didomi Platform API
   type: Overlay
   url: overlays/didomi-platform-api-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/didomi/conformance/didomi-conformance.yml
-  title: ''
+  title: Didomi standards conformance, evidenced
   type: Conformance
   url: conformance/didomi-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/didomi/conformance/didomi-conformance.yml
-  title: ''
+  title: Published compliance and certification posture (ISO/IEC 27001:2022, GDPR, IAB TCF, IAB GPP, GPC, Google Consent Mode v2)
   type: Compliance
   url: conformance/didomi-conformance.yml
 - group: design
   href: https://artifacts.apis.io/didomi/errors/didomi-problem-types.yml
-  title: ''
+  title: Didomi Platform API error catalog
   type: ErrorCatalog
   url: errors/didomi-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/didomi/lifecycle/didomi-lifecycle.yml
-  title: ''
+  title: Didomi API and SDK lifecycle
   type: Lifecycle
   url: lifecycle/didomi-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/didomi/lifecycle/didomi-lifecycle.yml
-  title: ''
+  title: Didomi backwards-compatibility and deprecation policy
   type: Deprecation
   url: lifecycle/didomi-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/didomi/changelog/didomi-changelog.yml
-  title: ''
+  title: Didomi per-SDK dated change log
   type: ChangeLog
   url: changelog/didomi-changelog.yml
 - group: design
   href: https://artifacts.apis.io/didomi/conventions/didomi-conventions.yml
-  title: ''
+  title: Didomi Platform API cross-cutting runtime conventions
   type: Conventions
   url: conventions/didomi-conventions.yml
 - group: design
   href: https://artifacts.apis.io/didomi/data-model/didomi-data-model.yml
-  title: ''
+  title: Didomi Platform API entity-relationship model
   type: DataModel
   url: data-model/didomi-data-model.yml
 - group: design
   href: https://artifacts.apis.io/didomi/components/didomi-components.yml
-  title: ''
+  title: Didomi client-side and embeddable components
   type: Components
   url: components/didomi-components.yml
 - group: docs
   href: https://artifacts.apis.io/didomi/asyncapi/didomi-consent-webhooks-asyncapi.yml
-  title: ''
+  title: AsyncAPI 3.0.0 for Didomi consent webhooks (generated from Didomi's published event catalog)
   type: AsyncAPI
   url: asyncapi/didomi-consent-webhooks-asyncapi.yml
 - group: design
   href: https://artifacts.apis.io/didomi/asyncapi/didomi-webhooks.yml
-  title: ''
+  title: Didomi outbound webhook catalog
   type: Webhooks
   url: asyncapi/didomi-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/didomi/skills/_index.yml
-  title: ''
+  title: Didomi Agent Skills index
   type: AgentSkill
   url: skills/_index.yml
 - group: auth
   href: https://artifacts.apis.io/didomi/security/didomi-vulnerability-disclosure.yml
-  title: ''
+  title: Didomi security contact and vulnerability disclosure route
   type: Security
   url: security/didomi-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/didomi/security/didomi-vulnerability-disclosure.yml
-  title: ''
+  title: Didomi vulnerability disclosure
   type: VulnerabilityDisclosure
   url: security/didomi-vulnerability-disclosure.yml
 - group: start
-  title: ''
+  title: Didomi Developers Portal
   type: DeveloperPortal
   url: https://developers.didomi.io/
 - group: docs
-  title: ''
+  title: Didomi Platform API reference (interactive, served from the API host)
   type: APIReference
   url: https://api.didomi.io/docs/
 - group: build
-  title: ''
+  title: Didomi Postman workspace
   type: Postman
   url: https://www.postman.com/kinlaneapi/didomi/overview
 - group: operate
@@ -978,7 +982,7 @@ common:
   type: IssueTracker
   url: https://github.com/didomi/consent-string/issues
 - group: commercial
-  title: ''
+  title: BSD-3-Clause
   type: License
   url: https://github.com/didomi/consent-string/blob/main/LICENSE
 - group: agent
@@ -1007,62 +1011,62 @@ common:
   url: https://www.postman.com/kinlaneapi/didomi/overview
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-classify-and-register-cookie-workflow.yml
-  title: ''
+  title: Didomi Classify a Vendor and Register a Cookie
   type: Arazzo
   url: arazzo/didomi-classify-and-register-cookie-workflow.yml
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-create-and-assign-consent-user-workflow.yml
-  title: ''
+  title: Didomi Create a Consent User and Assign an Internal ID
   type: Arazzo
   url: arazzo/didomi-create-and-assign-consent-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-create-privacy-center-workflow.yml
-  title: ''
+  title: Didomi Create and Verify a Privacy Center
   type: Arazzo
   url: arazzo/didomi-create-privacy-center-workflow.yml
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-data-subject-erasure-workflow.yml
-  title: ''
+  title: Didomi Data Subject Erasure Request
   type: Arazzo
   url: arazzo/didomi-data-subject-erasure-workflow.yml
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-deploy-notice-workflow.yml
-  title: ''
+  title: Didomi Deploy a Consent Notice
   type: Arazzo
   url: arazzo/didomi-deploy-notice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-group-notices-template-workflow.yml
-  title: ''
+  title: Didomi Group Notices Under a Template
   type: Arazzo
   url: arazzo/didomi-group-notices-template-workflow.yml
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-issue-consent-token-workflow.yml
-  title: ''
+  title: Didomi Issue a Consent Token for an End User
   type: Arazzo
   url: arazzo/didomi-issue-consent-token-workflow.yml
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-provision-organization-workflow.yml
-  title: ''
+  title: Didomi Provision an Organization and Invite a Member
   type: Arazzo
   url: arazzo/didomi-provision-organization-workflow.yml
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-record-consent-event-workflow.yml
-  title: ''
+  title: Didomi Record a Consent Event and Confirm Status
   type: Arazzo
   url: arazzo/didomi-record-consent-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-register-cookie-workflow.yml
-  title: ''
+  title: Didomi Register and Verify a Cookie
   type: Arazzo
   url: arazzo/didomi-register-cookie-workflow.yml
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-submit-notice-text-content-workflow.yml
-  title: ''
+  title: Didomi Submit Notice Text Content for Approval
   type: Arazzo
   url: arazzo/didomi-submit-notice-text-content-workflow.yml
 - group: design
   href: https://artifacts.apis.io/didomi/arazzo/didomi-upload-consent-proof-workflow.yml
-  title: ''
+  title: Didomi Upload and Verify a Consent Proof
   type: Arazzo
   url: arazzo/didomi-upload-consent-proof-workflow.yml
 - group: start
@@ -1130,55 +1134,55 @@ common:
   type: GitHubOrganization
   url: https://github.com/didomi
 - group: build
-  title: ''
+  title: Didomi React component (npm)
   type: SDKs
   url: https://www.npmjs.com/package/@didomi/react
 - group: build
-  title: ''
+  title: Didomi SDK for React Native
   type: SDKs
   url: https://github.com/didomi/react-native
 - group: build
-  title: ''
+  title: Didomi Flutter plugin
   type: SDKs
   url: https://github.com/didomi/flutter
 - group: build
-  title: ''
+  title: Didomi Unity plugin
   type: SDKs
   url: https://github.com/didomi/unity
 - group: build
-  title: ''
+  title: Didomi iOS SDK (Swift Package)
   type: SDKs
   url: https://github.com/didomi/didomi-ios-sdk-spm
 - group: build
-  title: ''
+  title: Didomi GTM template
   type: Tools
   url: https://github.com/didomi/gtm-template
 - group: build
-  title: ''
+  title: Didomi Magento 2 extension
   type: Tools
   url: https://github.com/didomi/magento
 - group: build
-  title: ''
+  title: mParticle JavaScript kit integration
   type: Tools
   url: https://github.com/didomi/mparticle-javascript-integration-didomi
 - group: build
-  title: ''
+  title: Firebase Cloud Functions integration
   type: Tools
   url: https://github.com/didomi/firebase
 - group: build
-  title: ''
+  title: Didomi implementation samples
   type: CodeExamples
   url: https://github.com/didomi/samples
 - group: build
-  title: ''
+  title: Fastly reverse-proxy boilerplate
   type: CodeExamples
   url: https://github.com/didomi/boilerplate-fastly-reverse-proxy-didomi-cmp
 - group: build
-  title: ''
+  title: AWS CloudFront reverse-proxy boilerplate
   type: CodeExamples
   url: https://github.com/didomi/boilerplate-aws-cloudfront-reverse-proxy-didomi-cmp
 - group: build
-  title: ''
+  title: Cloudflare reverse-proxy boilerplate
   type: CodeExamples
   url: https://github.com/didomi/boilerplate-cloudflare-reverse-proxy-didomi-cmp
 - group: design
@@ -1341,7 +1345,7 @@ plans:
 - name: Didomi Plans Pricing
   plan_count: 6
   slug: didomi-plans-pricing
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 1
   name: Didomi Rate Limits
@@ -1372,14 +1376,14 @@ rules:
   slug: didomi-rules
 score:
   band: exemplar
-  composite: 72.3
+  composite: 69.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: base
       contribution: -7.47
@@ -1387,14 +1391,14 @@ score:
       score: 0.0
       weight: 0.1
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 74.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.31
+    uncapped: 69.57
   coverage:
     artifact_dirs: 43
     catalog_earned: 81.0
@@ -1402,7 +1406,7 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: -2.7
   facets:
     access_clarity: 83.0
     contract_governance: 45.5
@@ -1421,7 +1425,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 80.1
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1434,16 +1438,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/didomi/didomi-2026-06-20T180026.png
 security:
 - kind: authentication

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.2
-  scored_at: '2026-12-12'
+  score: 52.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 225
   human_in_the_loop: 9
@@ -1450,7 +1454,7 @@ apis:
     question: How do I unlock a user who is locked out?
   phrasing_ops: 10
   slug: sumo-logic-user-management-api
-artifact_total: 258
+artifact_total: 365
 asyncapis:
 - description: 'AsyncAPI description of Sumo Logic''s outbound webhook surfaces. Sumo Logic delivers alert and recovery notifications via HTTP POST to user-configured webhook connections. Each connection type targets '
   name: Sumo Logic Webhook Connections
@@ -1646,6 +1650,11 @@ collections:
   name: Sumo Logic REST API
   slug: open-sumologic
 common:
+- group: agent
+  href: https://artifacts.apis.io/sumo-logic/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/sumo-logic/rules/sumo-logic-rules.yml
   title: ''
@@ -1783,7 +1792,7 @@ common:
   url: https://www.sumologic.com/pricing
 - group: other
   href: https://artifacts.apis.io/sumo-logic/capabilities/sumo-logic-capability-edges.yml
-  title: ''
+  title: Sumo Logic Business Capability Map
   type: CapabilityMap
   url: capabilities/sumo-logic-capability-edges.yml
 - group: agent
@@ -1838,6 +1847,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.sumologic.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.sumologic.com/partners
 - group: company
   title: ''
   type: Blog
@@ -1871,11 +1884,11 @@ common:
   type: Attestations
   url: compliance/sumo-logic-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sumologic/sumologic-ai-plugins
 created: '2025-01-08'
-description: Sumo Logic is a cloud-native, machine data analytics platform delivering real-time, continuous intelligence for operations, security, and business insights. It provides a comprehensive REST API with 289 endpoints spanning log analytics, dashboards, monitors, roles, users, metrics, traces, and more.
+description: Sumo Logic is a cloud-native, machine data analytics platform delivering real-time, continuous intelligence for operations, security, and business insights. It provides a comprehensive REST API with 289 endpoints spanning log analytics, dashboards, monitors, roles, users, metrics, traces, and more. The platform enables organizations to collect, store, and analyze massive volumes of log and event data, offering powerful search, visualization, and alerting capabilities that help teams monitor infrastructure, detect security threats, and gain operational insights across hybrid cloud environments.
 examples:
 - key_count: 4
   name: Sumo Logic Create Monitor Example
@@ -1908,6 +1921,21 @@ json_schemas:
 - name: AccessKeysLifetimePolicy
   property_count: 1
   slug: sumo-logic-access-keys-lifetime-policy
+- name: AccountStatusResponse
+  property_count: 8
+  slug: sumo-logic-account-status-response
+- name: AllowlistedUserResult
+  property_count: 7
+  slug: sumo-logic-allowlisted-user-result
+- name: AllowlistingStatus
+  property_count: 2
+  slug: sumo-logic-allowlisting-status
+- name: AppInstallRequest
+  property_count: 4
+  slug: sumo-logic-app-install-request
+- name: App
+  property_count: 2
+  slug: sumo-logic-app
 - name: ArchiveJob
   property_count: 10
   slug: sumo-logic-archive-job
@@ -1944,18 +1972,45 @@ json_schemas:
 - name: BuiltinField
   property_count: 4
   slug: sumo-logic-builtin-field
+- name: ChangeEmailRequest
+  property_count: 1
+  slug: sumo-logic-change-email-request
 - name: ChildUsageDetailsRequest
   property_count: 2
   slug: sumo-logic-child-usage-details-request
 - name: ChildUsageDetailsResponse
   property_count: 1
   slug: sumo-logic-child-usage-details-response
+- name: CidrList
+  property_count: 1
+  slug: sumo-logic-cidr-list
+- name: ConnectionDefinition
+  property_count: 3
+  slug: sumo-logic-connection-definition
+- name: Connection
+  property_count: 8
+  slug: sumo-logic-connection
 - name: ContentCopyParams
   property_count: 3
   slug: sumo-logic-content-copy-params
 - name: ContentList
   property_count: 1
   slug: sumo-logic-content-list
+- name: ContentPath
+  property_count: 2
+  slug: sumo-logic-content-path
+- name: ContentPermissionResult
+  property_count: 2
+  slug: sumo-logic-content-permission-result
+- name: ContentPermissionUpdateRequest
+  property_count: 3
+  slug: sumo-logic-content-permission-update-request
+- name: Content
+  property_count: 11
+  slug: sumo-logic-content
+- name: ContentSyncDefinition
+  property_count: 2
+  slug: sumo-logic-content-sync-definition
 - name: CreateArchiveJobRequest
   property_count: 3
   slug: sumo-logic-create-archive-job-request
@@ -1968,6 +2023,21 @@ json_schemas:
 - name: CreatePartitionDefinition
   property_count: 6
   slug: sumo-logic-create-partition-definition
+- name: CreateRoleDefinition
+  property_count: 6
+  slug: sumo-logic-create-role-definition
+- name: CreateRoleDefinitionV2
+  property_count: 10
+  slug: sumo-logic-create-role-definition-v2
+- name: CreateScheduledViewDefinition
+  property_count: 7
+  slug: sumo-logic-create-scheduled-view-definition
+- name: CreateServiceAccountDefinition
+  property_count: 3
+  slug: sumo-logic-create-service-account-definition
+- name: CreateUserDefinition
+  property_count: 4
+  slug: sumo-logic-create-user-definition
 - name: CustomField
   property_count: 4
   slug: sumo-logic-custom-field
@@ -1986,9 +2056,21 @@ json_schemas:
 - name: DataMaskingRule
   property_count: 10
   slug: sumo-logic-data-masking-rule
+- name: DataSourceProperties
+  property_count: 2
+  slug: sumo-logic-data-source-properties
+- name: DatastoreRetentionPeriod
+  property_count: 1
+  slug: sumo-logic-datastore-retention-period
+- name: DatastoreStatusResponse
+  property_count: 4
+  slug: sumo-logic-datastore-status-response
 - name: DeletionRuleDefinition
   property_count: 16
   slug: sumo-logic-deletion-rule-definition
+- name: DisableMfaRequest
+  property_count: 2
+  slug: sumo-logic-disable-mfa-request
 - name: DisableMonitorResponse
   property_count: 2
   slug: sumo-logic-disable-monitor-response
@@ -1998,6 +2080,15 @@ json_schemas:
 - name: DynamicRule
   property_count: 9
   slug: sumo-logic-dynamic-rule
+- name: EventExtractionRule
+  property_count: 5
+  slug: sumo-logic-event-extraction-rule
+- name: EventExtractionRuleWithDetails
+  property_count: 12
+  slug: sumo-logic-event-extraction-rule-with-details
+- name: EventExtractionRulesQuotaUsage
+  property_count: 2
+  slug: sumo-logic-event-extraction-rules-quota-usage
 - name: ExtractionRuleDefinition
   property_count: 4
   slug: sumo-logic-extraction-rule-definition
@@ -2025,18 +2116,39 @@ json_schemas:
 - name: GetDataForwardingDestinations
   property_count: 2
   slug: sumo-logic-get-data-forwarding-destinations
+- name: GetIncidentTemplatesRequest
+  property_count: 3
+  slug: sumo-logic-get-incident-templates-request
+- name: GetIncidentTemplatesResponse
+  property_count: 1
+  slug: sumo-logic-get-incident-templates-response
+- name: GetRoleDefinitionV2
+  property_count: 16
+  slug: sumo-logic-get-role-definition-v2
 - name: GetRulesAndBucketsResult
   property_count: 2
   slug: sumo-logic-get-rules-and-buckets-result
+- name: ImportResult
+  property_count: 3
+  slug: sumo-logic-import-result
 - name: IngestBudgetDefinitionV2
   property_count: 8
   slug: sumo-logic-ingest-budget-definition-v2
 - name: IngestBudgetV2
   property_count: 16
   slug: sumo-logic-ingest-budget-v2
+- name: LinkedSourceTemplatesUpdateRequest
+  property_count: 3
+  slug: sumo-logic-linked-source-templates-update-request
+- name: LinkedSourceTemplatesUpdateResponse
+  property_count: 3
+  slug: sumo-logic-linked-source-templates-update-response
 - name: ListAccessKeysResult
   property_count: 1
   slug: sumo-logic-list-access-keys-result
+- name: ListAppsResult
+  property_count: 1
+  slug: sumo-logic-list-apps-result
 - name: ListArchiveJobsCount
   property_count: 1
   slug: sumo-logic-list-archive-jobs-count
@@ -2046,6 +2158,9 @@ json_schemas:
 - name: ListBuiltinFieldsResponse
   property_count: 1
   slug: sumo-logic-list-builtin-fields-response
+- name: ListConnectionsResponse
+  property_count: 2
+  slug: sumo-logic-list-connections-response
 - name: ListDataMaskingRulesResponse
   property_count: 2
   slug: sumo-logic-list-data-masking-rules-response
@@ -2058,6 +2173,9 @@ json_schemas:
 - name: ListDynamicRulesResponse
   property_count: 2
   slug: sumo-logic-list-dynamic-rules-response
+- name: ListEventExtractionRulesResponse
+  property_count: 1
+  slug: sumo-logic-list-event-extraction-rules-response
 - name: ListExtractionRulesResponse
   property_count: 2
   slug: sumo-logic-list-extraction-rules-response
@@ -2070,6 +2188,27 @@ json_schemas:
 - name: ListPartitionsResponse
   property_count: 2
   slug: sumo-logic-list-partitions-response
+- name: ListRoleModelsResponse
+  property_count: 2
+  slug: sumo-logic-list-role-models-response
+- name: ListRoleModelsResponseV2
+  property_count: 2
+  slug: sumo-logic-list-role-models-response-v2
+- name: ListScheduledViewsResponse
+  property_count: 2
+  slug: sumo-logic-list-scheduled-views-response
+- name: ListSchemaBaseTypeToVersionsResponse
+  property_count: 1
+  slug: sumo-logic-list-schema-base-type-to-versions-response
+- name: ListSCIMUserModelsResponse
+  property_count: 4
+  slug: sumo-logic-list-scimuser-models-response
+- name: ListTokensBaseResponse
+  property_count: 1
+  slug: sumo-logic-list-tokens-base-response
+- name: ListUserModelsResponse
+  property_count: 2
+  slug: sumo-logic-list-user-models-response
 - name: LogSearchDefinition
   property_count: 10
   slug: sumo-logic-log-search-definition
@@ -2220,24 +2359,168 @@ json_schemas:
 - name: PartitionsQuotaUsage
   property_count: 2
   slug: sumo-logic-partitions-quota-usage
+- name: PasswordPolicy
+  property_count: 14
+  slug: sumo-logic-password-policy
+- name: PendingUpdateRequest
+  property_count: 2
+  slug: sumo-logic-pending-update-request
+- name: RemoveIndicatorsRequest
+  property_count: 2
+  slug: sumo-logic-remove-indicators-request
 - name: ReportScheduleRequest
   property_count: 9
   slug: sumo-logic-report-schedule-request
 - name: ResourceIdentities
   property_count: 1
   slug: sumo-logic-resource-identities
+- name: RoleModel
+  property_count: 12
+  slug: sumo-logic-role-model
+- name: RoleModelV2
+  property_count: 16
+  slug: sumo-logic-role-model-v2
 - name: RowDeleteDefinition
   property_count: 1
   slug: sumo-logic-row-delete-definition
 - name: RowUpdateDefinition
   property_count: 1
   slug: sumo-logic-row-update-definition
+- name: SamlIdentityProviderRequest
+  property_count: 17
+  slug: sumo-logic-saml-identity-provider-request
+- name: SamlIdentityProvider
+  property_count: 26
+  slug: sumo-logic-saml-identity-provider
 - name: SaveLogSearchRequest
   property_count: 11
   slug: sumo-logic-save-log-search-request
 - name: SaveMetricsSearchRequest
   property_count: 8
   slug: sumo-logic-save-metrics-search-request
+- name: ScanBudgetDefinition
+  property_count: 10
+  slug: sumo-logic-scan-budget-definition
+- name: ScanBudgetList
+  property_count: 2
+  slug: sumo-logic-scan-budget-list
+- name: ScanBudget
+  property_count: 20
+  slug: sumo-logic-scan-budget
+- name: ScanBudgetUsageList
+  property_count: 2
+  slug: sumo-logic-scan-budget-usage-list
+- name: ScanBudgetUsage
+  property_count: 3
+  slug: sumo-logic-scan-budget-usage
+- name: ScheduledView
+  property_count: 22
+  slug: sumo-logic-scheduled-view
+- name: ScheduledViewsQuotaUsage
+  property_count: 2
+  slug: sumo-logic-scheduled-views-quota-usage
+- name: SCIMCreateUserDefinition
+  property_count: 5
+  slug: sumo-logic-scimcreate-user-definition
+- name: SCIMPatchUserDefinition
+  property_count: 2
+  slug: sumo-logic-scimpatch-user-definition
+- name: SCIMUpdateUserDefinition
+  property_count: 5
+  slug: sumo-logic-scimupdate-user-definition
+- name: SCIMUserModel
+  property_count: 8
+  slug: sumo-logic-scimuser-model
+- name: ServiceAccountModel
+  property_count: 9
+  slug: sumo-logic-service-account-model
+- name: ServiceMapResponse
+  property_count: 2
+  slug: sumo-logic-service-map-response
+- name: SlosLibraryBaseExport
+  property_count: 3
+  slug: sumo-logic-slos-library-base-export
+- name: SlosLibraryBaseResponse
+  property_count: 14
+  slug: sumo-logic-slos-library-base-response
+- name: SlosLibraryBase
+  property_count: 3
+  slug: sumo-logic-slos-library-base
+- name: SlosLibraryBaseUpdate
+  property_count: 4
+  slug: sumo-logic-slos-library-base-update
+- name: SlosLibraryFolderResponse
+  property_count: 15
+  slug: sumo-logic-slos-library-folder-response
+- name: SourceTemplateDefinition
+  property_count: 12
+  slug: sumo-logic-source-template-definition
+- name: SourceTemplateRequest
+  property_count: 4
+  slug: sumo-logic-source-template-request
+- name: SourceTemplateUpdateRequest
+  property_count: 4
+  slug: sumo-logic-source-template-update-request
+- name: SourceTemplateUpgradeRequest
+  property_count: 2
+  slug: sumo-logic-source-template-upgrade-request
+- name: SpanQueryFieldsResponse
+  property_count: 1
+  slug: sumo-logic-span-query-fields-response
+- name: SpanQueryRequest
+  property_count: 3
+  slug: sumo-logic-span-query-request
+- name: SpanQueryResponse
+  property_count: 4
+  slug: sumo-logic-span-query-response
+- name: SpanQueryResultSpansResponse
+  property_count: 2
+  slug: sumo-logic-span-query-result-spans-response
+- name: SpanQueryStatusResponse
+  property_count: 2
+  slug: sumo-logic-span-query-status-response
+- name: SubdomainDefinitionResponse
+  property_count: 6
+  slug: sumo-logic-subdomain-definition-response
+- name: TestConnectionResponse
+  property_count: 6
+  slug: sumo-logic-test-connection-response
+- name: TokenBaseDefinition
+  property_count: 4
+  slug: sumo-logic-token-base-definition
+- name: TokenBaseDefinitionUpdate
+  property_count: 5
+  slug: sumo-logic-token-base-definition-update
+- name: TokenBaseResponse
+  property_count: 10
+  slug: sumo-logic-token-base-response
+- name: TraceDetail
+  property_count: 8
+  slug: sumo-logic-trace-detail
+- name: TraceFieldValuesResponse
+  property_count: 3
+  slug: sumo-logic-trace-field-values-response
+- name: TraceQueryStatusResponse
+  property_count: 2
+  slug: sumo-logic-trace-query-status-response
+- name: TraceSpanBillingInfo
+  property_count: 2
+  slug: sumo-logic-trace-span-billing-info
+- name: TraceSpanDetail
+  property_count: 22
+  slug: sumo-logic-trace-span-detail
+- name: TraceSpansResponse
+  property_count: 3
+  slug: sumo-logic-trace-spans-response
+- name: TransformationRuleRequest
+  property_count: 2
+  slug: sumo-logic-transformation-rule-request
+- name: TransformationRuleResponse
+  property_count: 7
+  slug: sumo-logic-transformation-rule-response
+- name: TransformationRulesResponse
+  property_count: 2
+  slug: sumo-logic-transformation-rules-response
 - name: UpdateBucketDefinition
   property_count: 9
   slug: sumo-logic-update-bucket-definition
@@ -2253,9 +2536,45 @@ json_schemas:
 - name: UpdatePartitionDefinition
   property_count: 5
   slug: sumo-logic-update-partition-definition
+- name: UpdateRoleDefinition
+  property_count: 6
+  slug: sumo-logic-update-role-definition
+- name: UpdateRoleDefinitionV2
+  property_count: 10
+  slug: sumo-logic-update-role-definition-v2
+- name: UpdateScheduledViewDefinition
+  property_count: 4
+  slug: sumo-logic-update-scheduled-view-definition
+- name: UpdateServiceAccountDefinition
+  property_count: 4
+  slug: sumo-logic-update-service-account-definition
+- name: UpdateUserDefinition
+  property_count: 4
+  slug: sumo-logic-update-user-definition
+- name: UploadNormalizedIndicatorRequest
+  property_count: 1
+  slug: sumo-logic-upload-normalized-indicator-request
+- name: UploadStixIndicatorsRequest
+  property_count: 2
+  slug: sumo-logic-upload-stix-indicators-request
+- name: UploadStixIndicatorsResponse
+  property_count: 1
+  slug: sumo-logic-upload-stix-indicators-response
+- name: UsageForecastResponse
+  property_count: 5
+  slug: sumo-logic-usage-forecast-response
+- name: UsageReportRequest
+  property_count: 5
+  slug: sumo-logic-usage-report-request
+- name: UsageReportStatusResponse
+  property_count: 7
+  slug: sumo-logic-usage-report-status-response
 - name: UserConcurrentSessionsLimitPolicy
   property_count: 2
   slug: sumo-logic-user-concurrent-sessions-limit-policy
+- name: UserModel
+  property_count: 13
+  slug: sumo-logic-user-model
 - name: Sumo Logic User
   property_count: 13
   slug: sumo-logic-user
@@ -2283,12 +2602,12 @@ overview: 'Sumo Logic publishes 1 API contract, indexed on the [APIs.io](https:/
   The Sumo Logic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Sumo Logic''s developer surface includes changelog, support, signup flow, pricing, authentication, developer portal, documentation, and 43 more developer resources.'
+  Sumo Logic''s developer surface includes changelog, support, signup flow, pricing, authentication, developer portal, documentation, and 45 more developer resources.'
 plans:
 - name: Sumo Logic Plans Pricing
   plan_count: 2
   slug: sumo-logic-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Sumo Logic Rate Limits
@@ -2331,14 +2650,14 @@ rules:
   slug: sumo-logic-rules
 score:
   band: strong
-  composite: 65.4
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.57
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 32.2
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -2346,22 +2665,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 62.83
+    base: 61.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.38
+    uncapped: 64.88
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 44
     catalog_earned: 74.0
     catalog_earned_first_party: 8.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 19.3
+  delta: -0.5
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
     contract_quality: 74.1
-    developer_ergonomics: 69.1
+    developer_ergonomics: 64.5
     discoverability: 78.3
     operational_transparency: 50.0
   needs_work:
@@ -2370,7 +2689,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.1
+  previous_composite: 65.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2380,15 +2699,16 @@ score:
       marker_coverage: 0.0
       total: 57
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 32.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
@@ -2406,6 +2726,18 @@ security:
   name: Sumo Logic Trust Center
   slug: sumo-logic-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
+skill_count: 5
+skills:
+- name: sumo-logic-create-and-move-monitor
+  slug: sumo-logic-create-and-move-monitor
+- name: sumo-logic-dashboard-report
+  slug: sumo-logic-dashboard-report
+- name: sumo-logic-log-searches-management
+  slug: sumo-logic-log-searches-management
+- name: sumo-logic-metrics-search-crud
+  slug: sumo-logic-metrics-search-crud
+- name: sumo-logic-muting-schedule-crud
+  slug: sumo-logic-muting-schedule-crud
 slug: sumo-logic
 tags:
 - Logging

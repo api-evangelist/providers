@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -254,7 +258,7 @@ common:
   url: https://www.regal.ai/
 - group: other
   href: https://artifacts.apis.io/regal-ai/capabilities/regal-ai-capability-edges.yml
-  title: ''
+  title: Regal Business Capability Map
   type: CapabilityMap
   url: capabilities/regal-ai-capability-edges.yml
 - group: build
@@ -408,36 +412,156 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@regalio
+- group: build
+  title: Salesforce
+  type: Integrations
+  url: https://developer.regal.ai/docs/salesforce
+- group: build
+  title: HubSpot
+  type: Integrations
+  url: https://developer.regal.ai/docs/hubspot
+- group: build
+  title: Segment
+  type: Integrations
+  url: https://developer.regal.ai/docs/segment
+- group: build
+  title: mParticle
+  type: Integrations
+  url: https://developer.regal.ai/docs/mparticle
+- group: build
+  title: Zendesk
+  type: Integrations
+  url: https://developer.regal.ai/docs/zendesk
+- group: build
+  title: Kustomer
+  type: Integrations
+  url: https://developer.regal.ai/docs/kustomer
+- group: build
+  title: Klaviyo
+  type: Integrations
+  url: https://developer.regal.ai/docs/klaviyo
+- group: build
+  title: Braze
+  type: Integrations
+  url: https://developer.regal.ai/docs/braze
+- group: build
+  title: Marketo
+  type: Integrations
+  url: https://developer.regal.ai/docs/marketo
+- group: build
+  title: Customer.io
+  type: Integrations
+  url: https://developer.regal.ai/docs/customerio
+- group: build
+  title: Iterable
+  type: Integrations
+  url: https://developer.regal.ai/docs/iterable
+- group: build
+  title: Microsoft Dynamics 365
+  type: Integrations
+  url: https://developer.regal.ai/docs/microsoft-dynamics-365
+- group: build
+  title: Zoho
+  type: Integrations
+  url: https://developer.regal.ai/docs/zoho
+- group: build
+  title: Hightouch
+  type: Integrations
+  url: https://developer.regal.ai/docs/hightouch
+- group: build
+  title: Cal.com
+  type: Integrations
+  url: https://developer.regal.ai/docs/calcom
+- group: build
+  title: Calendly
+  type: Integrations
+  url: https://developer.regal.ai/docs/calendly
+- group: build
+  title: Zapier
+  type: Integrations
+  url: https://developer.regal.ai/docs/zapier
+- group: build
+  title: SendGrid
+  type: Integrations
+  url: https://developer.regal.ai/docs/sendgrid
+- group: build
+  title: Slack
+  type: Integrations
+  url: https://developer.regal.ai/docs/slack
+- group: build
+  title: Microsoft Teams
+  type: Integrations
+  url: https://developer.regal.ai/docs/microsoft-teams
+- group: build
+  title: 8x8
+  type: Integrations
+  url: https://developer.regal.ai/docs/8x8
+- group: build
+  title: Five9
+  type: Integrations
+  url: https://developer.regal.ai/docs/five9
+- group: build
+  title: Talkdesk
+  type: Integrations
+  url: https://developer.regal.ai/docs/talkdesk
+- group: build
+  title: Snowflake Data Share
+  type: Integrations
+  url: https://developer.regal.ai/docs/snowflake-data-share
+- group: build
+  title: Amazon S3
+  type: Integrations
+  url: https://developer.regal.ai/docs/amazon-s3
+- group: build
+  title: Freshdesk
+  type: Integrations
+  url: https://developer.regal.ai/docs/freshdesk
+- group: build
+  title: Assembled
+  type: Integrations
+  url: https://developer.regal.ai/docs/assembled
+- group: build
+  title: Gong
+  type: Integrations
+  url: https://developer.regal.ai/docs/gong
+- group: build
+  title: Balto
+  type: Integrations
+  url: https://developer.regal.ai/docs/balto
+- group: build
+  title: Kindly
+  type: Integrations
+  url: https://developer.regal.ai/docs/kindlyai
 - group: other
-  title: ''
+  title: Salesforce Embed
   type: Embed
   url: https://developer.regal.ai/docs/salesforce-embed
 - group: other
-  title: ''
+  title: Kustomer Embed
   type: Embed
   url: https://developer.regal.ai/docs/kustomer-embed
 - group: other
-  title: ''
+  title: Retool Embed
   type: Embed
   url: https://developer.regal.ai/docs/retool
 - group: other
-  title: ''
+  title: Chrome Extension
   type: Embed
   url: https://developer.regal.ai/docs/chrome-extension
 - group: other
-  title: ''
+  title: Google SSO
   type: SingleSignOn
   url: https://developer.regal.ai/docs/google-sso
 - group: other
-  title: ''
+  title: Okta SSO
   type: SingleSignOn
   url: https://developer.regal.ai/docs/okta-sso
 - group: other
-  title: ''
+  title: Azure SSO
   type: SingleSignOn
   url: https://developer.regal.ai/docs/azure-sso
 - group: other
-  title: ''
+  title: Okta SCIM
   type: SCIM
   url: https://developer.regal.ai/docs/okta-scim
 - group: design
@@ -447,7 +571,7 @@ common:
   url: vocabulary/regal-ai-vocabulary.yml
 - group: agent
   href: https://artifacts.apis.io/regal-ai/mcp/regal-ai-mcp.yml
-  title: ''
+  title: Regal MCP
   type: MCPServer
   url: mcp/regal-ai-mcp.yml
 - group: build
@@ -456,7 +580,7 @@ common:
   type: ToolCrosswalk
   url: mcp/regal-ai-tool-crosswalk.yml
 - group: docs
-  title: ''
+  title: Regal MCP
   type: Documentation
   url: https://developer.regal.ai/docs/regal-mcp
 - group: agent
@@ -481,7 +605,7 @@ common:
   url: packages/regal-ai-packages.yml
 - group: build
   href: https://artifacts.apis.io/regal-ai/packages/regal-ai-packages.yml
-  title: ''
+  title: Regal Conversations SDK
   type: SDKs
   url: packages/regal-ai-packages.yml
 - group: design
@@ -519,7 +643,7 @@ common:
   type: ChangeLog
   url: changelog/regal-ai-changelog.yml
 - group: operate
-  title: ''
+  title: What's New
   type: ChangeLog
   url: https://www.regal.io/category/whats-new
 - group: start
@@ -556,22 +680,22 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/regal-ai/skills/regal-ai-ingest-contact-and-event.md
-  title: ''
+  title: Ingest a Regal contact and event
   type: AgentSkill
   url: skills/regal-ai-ingest-contact-and-event.md
 - group: agent
   href: https://artifacts.apis.io/regal-ai/skills/regal-ai-register-branded-phone-number.md
-  title: ''
+  title: Register a branded phone number with carriers
   type: AgentSkill
   url: skills/regal-ai-register-branded-phone-number.md
 - group: agent
   href: https://artifacts.apis.io/regal-ai/skills/regal-ai-send-sms.md
-  title: ''
+  title: Send an SMS through Regal
   type: AgentSkill
   url: skills/regal-ai-send-sms.md
 - group: agent
   href: https://artifacts.apis.io/regal-ai/skills/regal-ai-resolve-call-handoff.md
-  title: ''
+  title: Resolve a Regal AI call handoff
   type: AgentSkill
   url: skills/regal-ai-resolve-call-handoff.md
 - group: start
@@ -595,7 +719,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/regal-ai
 - group: build
-  title: ''
+  title: Regal Public Workspace
   type: Postman
   url: https://app.getpostman.com/run-collection/17258986-81c59f40-7e22-480e-bb40-aa29250b0e35
 - group: build
@@ -733,12 +857,12 @@ overview: 'Regal publishes 6 API contracts, indexed on the [APIs.io](https://api
   The Regal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Regal''s developer surface includes authentication, developer portal, documentation, getting-started guide, FAQ, signup flow, pricing, and 88 more developer resources.'
+  Regal''s developer surface includes authentication, developer portal, documentation, getting-started guide, FAQ, signup flow, pricing, and 118 more developer resources.'
 plans:
 - name: Regal Plans Pricing
   plan_count: 1
   slug: regal-ai-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 8
   name: Regal Rate Limits
@@ -786,14 +910,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode/refreshToken
 score:
   band: exemplar
-  composite: 72.3
+  composite: 71.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.27
+      contribution: 1.91
       facet: regulatory
       mean: 20.4
-      score: 42.2
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -803,7 +927,7 @@ score:
       weight: 0.1
     base: 69.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.34
+    uncapped: 70.98
   coverage:
     artifact_dirs: 46
     catalog_earned: 81.0
@@ -811,7 +935,7 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -1.3
   facets:
     access_clarity: 61.7
     contract_governance: 45.5
@@ -826,7 +950,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 72.7
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -842,9 +966,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 42.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

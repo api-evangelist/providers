@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -133,7 +137,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/agenthealthmonitor-xyz/capabilities/agenthealthmonitor-xyz-capability-edges.yml
-  title: ''
+  title: Agent Health Monitor Business Capability Map
   type: CapabilityMap
   url: capabilities/agenthealthmonitor-xyz-capability-edges.yml
 - group: other
@@ -172,7 +176,7 @@ common:
   type: GettingStarted
   url: https://docs.agenthealthmonitor.xyz/#getting-started
 - group: start
-  title: ''
+  title: Developer app — run any endpoint pay-per-call
   type: Console
   url: https://agenthealthmonitor.xyz/app
 - group: commercial
@@ -180,7 +184,7 @@ common:
   type: Pricing
   url: https://docs.agenthealthmonitor.xyz/#pricing
 - group: start
-  title: ''
+  title: Buy an API key (Stripe)
   type: SignUp
   url: https://agenthealthmonitor.xyz/pay-by-card
 - group: operate
@@ -192,7 +196,7 @@ common:
   type: Blog
   url: https://blog.agenthealthmonitor.xyz/
 - group: operate
-  title: ''
+  title: Contact / design partner programme
   type: Support
   url: https://docs.agenthealthmonitor.xyz/#design-partner
 - group: build
@@ -200,21 +204,16 @@ common:
   type: GitHubOrganization
   url: https://github.com/moonshot-cyber
 - group: build
-  title: ''
+  title: Agent Health Monitor API source (MIT)
   type: SourceCode
   url: https://github.com/moonshot-cyber/agent-health-monitor
-- group: docs
-  href: https://artifacts.apis.io/agenthealthmonitor-xyz/openapi/agenthealthmonitor-xyz-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/agenthealthmonitor-xyz-openapi.yml
 - group: other
   href: https://artifacts.apis.io/agenthealthmonitor-xyz/a2a/agenthealthmonitor-xyz-a2a.yml
   title: ''
   type: AgentCard
   url: a2a/agenthealthmonitor-xyz-a2a.yml
 - group: other
-  title: ''
+  title: A2A agent card (provider-hosted, legacy path)
   type: AgentCard
   url: https://agenthealthmonitor.xyz/.well-known/agent.json
 - group: agent
@@ -328,7 +327,7 @@ overview: 'Agent Health Monitor publishes 4 API contracts, indexed on the [APIs.
   The Agent Health Monitor catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Agent Health Monitor''s developer surface includes documentation, API reference, getting-started guide, developer console, pricing, signup flow, engineering blog, and 30 more developer resources.'
+  Agent Health Monitor''s developer surface includes documentation, API reference, getting-started guide, developer console, pricing, signup flow, engineering blog, and 29 more developer resources.'
 plans:
 - name: Agent Health Monitor Plans Pricing
   plan_count: 18
@@ -336,7 +335,7 @@ plans:
 - name: Agent Health Monitor Price Estimates
   plan_count: 0
   slug: agenthealthmonitor-xyz-price-estimates
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Agent Health Monitor Rate Limits
@@ -356,14 +355,14 @@ rules:
   slug: agenthealthmonitor-xyz-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 42.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.21
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 11.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -373,7 +372,7 @@ score:
       weight: 0.1
     base: 44.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.85
+    uncapped: 42.09
   coverage:
     artifact_dirs: 34
     catalog_earned: 59.5
@@ -381,7 +380,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.3
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -389,7 +388,7 @@ score:
     developer_ergonomics: 41.3
     discoverability: 71.4
     operational_transparency: 16.7
-  previous_composite: 47.9
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -405,10 +404,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -421,7 +420,7 @@ security:
 - kind: domain-security
   name: Agent Health Monitor Domain Security
   slug: agenthealthmonitor-xyz-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 4
 skills:
 - name: Diagnose, clean and optimise an agent wallet

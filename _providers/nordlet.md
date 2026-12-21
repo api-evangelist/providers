@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-12-12'
+  score: 43.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 679
   human_in_the_loop: 9
@@ -161,6 +165,32 @@ apis:
   baseurl_source: declared
   description: The bank API from Nordlet — 50 operation(s) for bank.
   name: Nordlet Bank API
+  phrasing_intents:
+  - id: bankAccountsCreate
+    intent: Create a bank or broker account
+    question: How do I add a new bank account to my company?
+  - id: bankAccountsList
+    intent: List bank accounts
+    question: Which bank accounts does my company hold?
+  - id: bankAccountsUpdate
+    intent: Update a bank account
+    question: How do I change the IBAN on a bank account?
+  - id: bankTransactionsImport
+    intent: Import bank statement lines
+    question: How do I import bank statement lines into an account?
+  - id: bankStatementsImport
+    intent: Import a bank statement file
+    question: How do I import a camt.053 or MT940 bank statement?
+  - id: bankTransactionsList
+    intent: List bank transactions
+    question: What transactions have been posted to my bank accounts?
+  - id: bankTransactionsMatch
+    intent: Match a bank transaction to a document
+    question: How do I match a bank deposit to an invoice?
+  - id: bankTransactionsMatchMany
+    intent: Split a bank payment across several invoices
+    question: How do I split one bank payment across several invoices?
+  phrasing_ops: 50
   slug: nordlet-bank-api
 - baseURL: https://api.nordlet.com
   baseurl_source: declared
@@ -523,6 +553,32 @@ apis:
   baseurl_source: declared
   description: The ledger API from Nordlet — 31 operation(s) for ledger.
   name: Nordlet Ledger API
+  phrasing_intents:
+  - id: ledgerAccountsList
+    intent: List chart of accounts
+    question: What accounts are in my chart of accounts?
+  - id: ledgerAccountsCreate
+    intent: Add an account to the chart of accounts
+    question: How do I add a new bank or expense account to the chart of accounts?
+  - id: ledgerAccountsUpdate
+    intent: Rename, re-parent or toggle postability of an account
+    question: Can I change the parent account of an existing chart account?
+  - id: ledgerAccountsApplyTemplate
+    intent: Add missing accounts from the chart template
+    question: How do I fill in the gaps in my chart of accounts with the template accounts?
+  - id: ledgerAccountsSwitchChart
+    intent: Switch to the country's chart of accounts
+    question: How do I replace my seeded chart of accounts with the country's standard chart?
+  - id: ledgerPeriodsList
+    intent: List accounting periods
+    question: Which accounting periods are open and which are locked?
+  - id: ledgerPeriodsLock
+    intent: Lock an accounting period
+    question: How do I close a month so no more postings can be made to it?
+  - id: ledgerPeriodsUnlock
+    intent: Unlock an accounting period
+    question: Can I reopen a locked month for posting?
+  phrasing_ops: 31
   slug: nordlet-ledger-api
 - baseURL: https://api.nordlet.com
   baseurl_source: declared
@@ -910,7 +966,7 @@ artifact_total: 52
 common:
 - group: other
   href: https://artifacts.apis.io/nordlet/capabilities/nordlet-capability-edges.yml
-  title: ''
+  title: Nordlet Business Capability Map
   type: CapabilityMap
   url: capabilities/nordlet-capability-edges.yml
 - group: agent
@@ -1093,7 +1149,7 @@ common:
   type: DataLicense
   url: data-license/nordlet-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nordlet/plugin
 coverage:
@@ -1111,7 +1167,7 @@ finops:
 - has_sources: true
   method: derived
   name: Nordlet Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: nordlet-finops
   template: false
@@ -1159,7 +1215,7 @@ plans:
 - name: Nordlet Plans Pricing
   plan_count: 4
   slug: nordlet-plans-pricing
-random_paper: 4
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -1175,36 +1231,36 @@ rules:
   slug: nordlet-rules
 score:
   band: strong
-  composite: 65.8
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.38
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 24.3
       weight: 0.15
     - against: peer mean
-      contribution: 9.29
+      contribution: 6.51
       facet: upsert
       mean: 7.06
-      score: 100.0
+      score: 72.2
       weight: 0.1
-    base: 55.1
+    base: 55.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.8
+    uncapped: 63.11
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 55.8
     catalog_earned_first_party: 12.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: -2.7
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 51.7
+    contract_quality: 52.2
     developer_ergonomics: 64.5
     discoverability: 56.7
     operational_transparency: 50.0
@@ -1213,7 +1269,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 67.8
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1229,13 +1285,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 100.0
+    score: 72.2
 screenshot: https://apis.io/screenshots/nordlet/nordlet-2026-11-03T140316.png
 security:
 - kind: authentication
@@ -1245,7 +1301,7 @@ security:
 - kind: domain-security
   name: Nordlet Domain Security
   slug: nordlet-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 5
 skills:
 - name: nordlet-account-manage-members

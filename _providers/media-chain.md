@@ -16,7 +16,7 @@ common:
   type: IssueTracker
   url: https://github.com/mediachain/mediachain/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/mediachain/mediachain/blob/master/LICENSE
 - group: build
@@ -48,17 +48,17 @@ common:
   url: cli/media-chain-cli.yml
 - group: other
   href: https://artifacts.apis.io/media-chain/grpc/media-chain-types.proto
-  title: ''
+  title: Types
   type: Protobuf
   url: grpc/media-chain-types.proto
 - group: other
   href: https://artifacts.apis.io/media-chain/grpc/media-chain-datastore.proto
-  title: ''
+  title: Datastore
   type: Protobuf
   url: grpc/media-chain-datastore.proto
 - group: other
   href: https://artifacts.apis.io/media-chain/grpc/media-chain-transactor.proto
-  title: ''
+  title: Transactor
   type: Protobuf
   url: grpc/media-chain-transactor.proto
 created: '2026-07-17'
@@ -73,7 +73,7 @@ overview: 'Media Chain is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   Media Chain''s developer surface includes documentation, CLI, and 9 more developer resources.'
-random_paper: 8
+random_paper: 32
 screenshot: https://apis.io/screenshots/media-chain/media-chain-2026-08-07T172331.png
 slug: media-chain
 tags:

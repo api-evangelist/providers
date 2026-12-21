@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Live Shopify-hosted storefront MCP endpoint for the Yeeps store, exposing catalog search, cart management, product details, and shop policy/FAQ tools over JSON-RPC (streamable HTTP). Probed live 2026-
@@ -56,55 +60,55 @@ common:
   type: DomainSecurity
   url: security/trass-games-domain-security.yml
 - group: company
-  title: ''
+  title: Trass Games Website
   type: Website
   url: https://trass.games
 - group: company
-  title: ''
+  title: Yeeps - Hide and Seek (game site and store)
   type: Website
   url: https://yeeps.com
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/trass-games
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://yeeps.com/pages/support
 - group: operate
-  title: ''
+  title: Discord Community
   type: Community
   url: https://discord.gg/yeeps
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://yeeps.com/policies/terms-of-service
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://yeeps.com/policies/privacy-policy
 - group: other
-  title: ''
+  title: Trass Games Licensing Program
   type: Licensing
   url: https://yeeps.com/pages/trass-games-licensing
 - group: agent
   href: https://artifacts.apis.io/trass-games/mcp/trass-games-mcp.yml
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: mcp/trass-games-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/trass-games/llms/trass-games-llms.txt
-  title: ''
+  title: LLMs.txt
   type: LLMsTxt
   url: llms/trass-games-llms.txt
 - group: agent
   href: https://artifacts.apis.io/trass-games/well-known/trass-games-well-known.yml
-  title: ''
+  title: Well-Known Discovery Surface
   type: WellKnown
   url: well-known/trass-games-well-known.yml
 - group: design
   href: https://artifacts.apis.io/trass-games/conformance/trass-games-conformance.yml
-  title: ''
+  title: Conformance
   type: Conformance
   url: conformance/trass-games-conformance.yml
 - group: commercial
@@ -151,26 +155,26 @@ overview: 'Trass Games is listed with 1 API on the [APIs.io](https://apis.io/) n
 random_paper: 7
 score:
   band: emerging
-  composite: 18.2
+  composite: 18.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.38
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 17.6
       weight: 0.15
     base: 17.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.15
+    uncapped: 18.0
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -187,9 +191,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

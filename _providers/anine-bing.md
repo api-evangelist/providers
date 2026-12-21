@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -62,37 +66,37 @@ common:
   url: https://www.aninebing.com
 - group: agent
   href: https://artifacts.apis.io/anine-bing/mcp/anine-bing-mcp.yml
-  title: ''
+  title: Anine Bing UCP shopping MCP
   type: MCPServer
   url: mcp/anine-bing-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/anine-bing/llms/anine-bing-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/anine-bing-llms.txt
 - group: agent
   href: https://artifacts.apis.io/anine-bing/skills/anine-bing-agents.md
-  title: ''
+  title: Anine Bing agent instructions (agents.md)
   type: AgentSkill
   url: skills/anine-bing-agents.md
 - group: agent
   href: https://artifacts.apis.io/anine-bing/well-known/anine-bing-well-known.yml
-  title: ''
+  title: Well-known discovery index
   type: WellKnown
   url: well-known/anine-bing-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/anine-bing/authentication/anine-bing-authentication.yml
-  title: ''
+  title: Authentication profile
   type: Authentication
   url: authentication/anine-bing-authentication.yml
 - group: other
   href: https://artifacts.apis.io/anine-bing/well-known/anine-bing-openid-configuration.json
-  title: ''
+  title: OIDC discovery (Shopify Customer Account API)
   type: OpenIDConnect
   url: well-known/anine-bing-openid-configuration.json
 - group: auth
   href: https://artifacts.apis.io/anine-bing/scopes/anine-bing-scopes.yml
-  title: ''
+  title: OAuth scopes
   type: OAuthScopes
   url: scopes/anine-bing-scopes.yml
 - group: auth
@@ -109,11 +113,11 @@ common:
   type: TermsOfService
   url: https://www.aninebing.com/policies/terms-of-service
 - group: company
-  title: ''
+  title: Anine Bing Journal
   type: Blog
   url: https://www.aninebing.com/blogs/journal
 - group: operate
-  title: ''
+  title: Contact
   type: Support
   url: https://www.aninebing.com/pages/contact
 - group: commercial
@@ -152,7 +156,7 @@ overview: 'Anine Bing is profiled on the [APIs.io](https://apis.io/) network. Ta
 
 
   Anine Bing''s developer surface includes engineering blog, authentication, support, and 16 more developer resources.'
-random_paper: 4
+random_paper: 24
 scopes:
 - name: Anine Bing Scopes
   scope_count: 4
@@ -160,18 +164,18 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 18.2
+  composite: 18.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     base: 16.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.17
+    uncapped: 18.31
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -179,7 +183,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
@@ -194,7 +198,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.3
+  previous_composite: 18.2
   provenance:
     mcp: platform-generated
     skills: first-party
@@ -203,9 +207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-12-12'
+  score: 37.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -215,7 +219,7 @@ common:
   url: lifecycle/advance-auto-parts-lifecycle.yml
 - group: other
   href: https://artifacts.apis.io/advance-auto-parts/capabilities/advance-auto-parts-capability-edges.yml
-  title: ''
+  title: Advance Auto Parts Business Capability Map
   type: CapabilityMap
   url: capabilities/advance-auto-parts-capability-edges.yml
 - group: agent
@@ -278,6 +282,14 @@ common:
   title: ''
   type: Signup
   url: https://www.advanceautoparts.com/myaccount/register
+coverage:
+  checked: '2026-12-13'
+  detail: The main website returns a JavaScript shell with no parsable API spec.
+  evidence:
+  - status: 200
+    url: https://www.advanceautoparts.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-01'
 description: Advance Auto Parts is a leading automotive aftermarket parts retailer offering a comprehensive catalog of automotive parts, accessories, batteries, and maintenance items. The company serves both professional automotive technicians and do-it-yourself customers across North America through retail stores, online, and commercial delivery programs.
 examples:
@@ -556,7 +568,7 @@ press:
 - date: ''
   title: Advance Auto Parts reshapes footprint and 2025 results
   url: https://www.stocktitan.net/sec-filings/AAP/10-k-advance-auto-parts-inc-files-annual-report-a1f015e6e77e.html
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Advance Auto Parts Rate Limits
@@ -604,14 +616,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 47.3
+  composite: 48.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 3.21
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 36.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -619,25 +631,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.79
+    base: 45.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.26
+    uncapped: 48.19
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 66.4
     catalog_earned_first_party: 0.0
     catalog_gap: 48.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.9
   facets:
     access_clarity: 23.4
     contract_governance: 45.5
     contract_quality: 70.1
-    developer_ergonomics: 32.0
+    developer_ergonomics: 36.5
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 43.4
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -647,15 +659,15 @@ score:
       marker_coverage: 0.0
       total: 7
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

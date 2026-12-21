@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the VaynerMedia website at vaynermedia.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate A'
@@ -118,111 +122,111 @@ common:
   type: DataModel
   url: data-model/vaynermedia-data-model.yml
 - group: company
-  title: ''
+  title: VaynerMedia Website
   type: Website
   url: https://vaynermedia.com/
 - group: agent
-  title: ''
+  title: llms.txt (live)
   type: LLMsTxt
   url: https://vaynermedia.com/llms.txt
 - group: other
-  title: ''
+  title: Integrated Services
   type: Services
   url: https://vaynermedia.com/integrated/
 - group: other
-  title: ''
+  title: Work
   type: CaseStudies
   url: https://vaynermedia.com/work/
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://vaynermedia.com/blog/
 - group: other
-  title: ''
+  title: Research & Reports
   type: Research
   url: https://vaynermedia.com/reports/
 - group: company
-  title: ''
+  title: Careers
   type: Careers
   url: https://vaynermedia.com/careers/
 - group: operate
-  title: ''
+  title: Contact Us
   type: Contact
   url: https://vaynermedia.com/contact-us/
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://vaynermedia.com/terms/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://vaynermedia.com/privacy-policy/
 - group: other
-  title: ''
+  title: VaynerMedia RSS Feed
   type: RSSFeed
   url: https://vaynermedia.com/feed/
 - group: other
-  title: ''
+  title: Sitemap Index
   type: Sitemap
   url: https://vaynermedia.com/sitemap_index.xml
 - group: other
-  title: ''
+  title: VaynerX (Parent Holding Company)
   type: ParentCompany
   url: https://vaynerx.com/
 - group: other
-  title: ''
+  title: Gallery Media Group (VaynerX)
   type: SisterCompany
   url: https://gallerymediagroup.com/
 - group: other
-  title: ''
+  title: ChukMedia (VaynerX)
   type: SisterCompany
   url: https://chukmedia.com/
 - group: other
-  title: ''
+  title: Tamara Group (VaynerX)
   type: SisterCompany
   url: https://tamaragroup.com/
 - group: other
-  title: ''
+  title: Eva Nosidam Productions (VaynerX)
   type: SisterCompany
   url: https://evanosidam.com/
 - group: other
-  title: ''
+  title: VaynerSpeakers (VaynerX)
   type: SisterCompany
   url: https://vaynerspeakers.com/
 - group: other
-  title: ''
+  title: Tingley Lane (VaynerX)
   type: SisterCompany
   url: https://tingleylane.com/
 - group: other
-  title: ''
+  title: Marketing for the Now (VaynerX)
   type: Podcast
   url: https://vaynerx.com/marketing-for-the-now/
 - group: build
-  title: ''
+  title: VaynerMedia on GitHub
   type: GitHubOrganization
   url: https://github.com/vaynermedia
 - group: build
-  title: ''
+  title: VaynerX on GitHub
   type: GitHubOrganization
   url: https://github.com/vaynerx
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/vaynermedia
 - group: other
-  title: ''
+  title: X (Twitter)
   type: X
   url: https://x.com/vaynermedia
 - group: company
-  title: ''
+  title: Instagram
   type: Instagram
   url: https://www.instagram.com/vaynermedia/
 - group: company
-  title: ''
+  title: Facebook
   type: Facebook
   url: https://www.facebook.com/vaynermedia
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/vaynermedia
 - group: commercial
@@ -267,25 +271,25 @@ plans:
 - name: VaynerMedia Plans Pricing
   plan_count: 0
   slug: vaynermedia-plans-pricing
-random_paper: 25
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: VaynerMedia Rate Limits
   slug: vaynermedia-rate-limits
 score:
   band: emerging
-  composite: 19.5
+  composite: 19.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 18.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.5
+    uncapped: 19.68
   coverage:
     artifact_dirs: 29
     catalog_earned: 32.0
@@ -293,7 +297,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 31.9
     contract_governance: 4.5
@@ -308,7 +312,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.6
+  previous_composite: 19.5
   provenance:
     conformance: derived
     mcp: derived
@@ -318,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 23
 apis:
 - baseURL: https://www.scienceexchange.com/api/providers/v1
@@ -385,7 +389,7 @@ overview: 'Science Exchange is listed with 23 APIs on the [APIs.io](https://apis
 
 
   Science Exchange''s developer surface includes documentation, API reference, engineering blog, signup flow, authentication, and 25 more developer resources.'
-random_paper: 14
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -401,18 +405,18 @@ rules:
   slug: science-exchange-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 34.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.59
+      contribution: 1.41
       facet: regulatory
       mean: 12.1
-      score: 22.7
+      score: 21.5
       weight: 0.15
     base: 33.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.89
+    uncapped: 34.71
   coverage:
     artifact_dirs: 25
     catalog_earned: 44.5
@@ -435,7 +439,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.1
+  previous_composite: 34.9
   provenance:
     conformance: first-party
     contracts:
@@ -456,9 +460,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

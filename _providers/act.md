@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 11
 apis:
 - description: 'JSON-based REST API for the Act! CRM database exposing contacts, companies, groups, opportunities, tasks, activity series, calendar, notes, history, documents, attachments, users, teams, preferences, '
@@ -402,7 +406,7 @@ common:
   url: rate-limits/act-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/act/capabilities/act-capability-edges.yml
-  title: ''
+  title: Act! CRM Business Capability Map
   type: CapabilityMap
   url: capabilities/act-capability-edges.yml
 - group: auth
@@ -598,7 +602,7 @@ plans:
 - name: Act! CRM Price Estimates
   plan_count: 0
   slug: act-price-estimates
-random_paper: 4
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: Act! CRM Rate Limits
@@ -618,24 +622,24 @@ rules:
   slug: act-rules
 score:
   band: exemplar
-  composite: 73.8
+  composite: 71.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 66.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.84
+    uncapped: 71.27
   coverage:
     artifact_dirs: 40
     catalog_earned: 59.5
@@ -643,7 +647,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -2.5
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
@@ -651,7 +655,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 71.4
     operational_transparency: 61.9
-  previous_composite: 74.2
+  previous_composite: 73.8
   provenance:
     conformance: first-party
     contracts:
@@ -666,13 +670,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/act/act-2026-08-17T121405.png
 security:
 - kind: authentication

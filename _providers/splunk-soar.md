@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Splunk SOAR REST API creates, updates, queries and selectively removes the objects the platform automates against — containers, artifacts, playbooks, action runs, apps, assets, CEF fields, indicat
@@ -97,7 +101,7 @@ common:
   type: DomainSecurity
   url: security/splunk-soar-domain-security.yml
 - group: other
-  title: ''
+  title: Splunk
   type: ParentCompany
   url: https://apis.io/providers/splunk/
 - group: start
@@ -244,12 +248,12 @@ coverage:
   checked: '2026-11-25'
   detail: Splunk SOAR's REST API reference on help.splunk.com is public HTML only, served per customer tenant at https://{soar-host}/rest, with no OpenAPI, AsyncAPI, MCP or agent card published on any Splunk host probed.
   evidence:
+  - status: 200
+    url: https://www.splunk.com/
   - status: 302
     url: https://help.splunk.com/en/splunk-soar/soar-cloud/rest-api-reference
   - status: 200
     url: https://help.splunk.com/en/splunk-soar/soar-cloud/rest-api-reference/using-the-splunk-soar-rest-api/using-the-rest-api-reference-for-splunk-soar-cloud
-  - status: 200
-    url: https://www.splunk.com/
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-08-19'
@@ -279,27 +283,27 @@ plans:
 - name: Splunk SOAR Price Estimates
   plan_count: 0
   slug: splunk-soar-price-estimates
-random_paper: 3
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Splunk SOAR Rate Limits
   slug: splunk-soar-rate-limits
 score:
   band: developing
-  composite: 50.2
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     base: 47.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.16
+    uncapped: 50.37
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -313,7 +317,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 73.2
     operational_transparency: 47.6
-  previous_composite: 50.0
+  previous_composite: 50.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -322,9 +326,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -19,29 +19,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-21'
+  score: 37.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 2
@@ -292,7 +299,7 @@ modified: '2026-11-17'
 name: mailfixture
 nav: Providers
 network: true
-overview: 'mailfixture publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domains API, Hooks API, Inboxes API, and 5 more. Tagged areas include Email, Testing, Developer Tools, and Automation.
+overview: 'mailfixture publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Domains API, Hooks API, Inboxes API, and 5 more. Tagged areas include Email, Testing, Developer Tools, and Automation.
 
 
   The mailfixture catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -303,7 +310,7 @@ plans:
 - name: mailfixture Plans Pricing
   plan_count: 4
   slug: mailfixture-com-plans-pricing
-random_paper: 18
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -319,32 +326,46 @@ rules:
   slug: mailfixture-com-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
-    base: 56.18
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.21
+    uncapped: 60.49
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
-    contract_quality: 72.0
-    developer_ergonomics: 28.6
-    discoverability: 67.9
+    contract_quality: 76.8
+    developer_ergonomics: 27.9
+    discoverability: 75.0
     operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -363,13 +384,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/mailfixture-com/mailfixture-com-2026-12-08T225758.png
 security:
 - kind: authentication
   name: mailfixture Authentication

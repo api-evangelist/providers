@@ -22,7 +22,7 @@ agent_readiness:
     agentic_commerce: self
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-12-12'
+  score: 49.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -74,7 +78,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/limitguard-ai/capabilities/limitguard-ai-capability-edges.yml
-  title: ''
+  title: Limitguard Business Capability Map
   type: CapabilityMap
   url: capabilities/limitguard-ai-capability-edges.yml
 - group: agent
@@ -226,11 +230,11 @@ common:
   type: StatusPage
   url: https://status.limitguard.ai
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.limitguard.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.limitguard.ai/.well-known/skills/index.json
 created: '2026-11-16'
@@ -256,7 +260,7 @@ plans:
 - name: Limitguard Plans Pricing
   plan_count: 4
   slug: limitguard-ai-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 21
   name: Limitguard Rate Limits
@@ -276,14 +280,14 @@ rules:
   slug: limitguard-ai-rules
 score:
   band: strong
-  composite: 60.0
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.88
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 34.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -293,7 +297,7 @@ score:
       weight: 0.1
     base: 58.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.02
+    uncapped: 60.61
   coverage:
     artifact_dirs: 23
     catalog_earned: 60.5
@@ -301,7 +305,7 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.6
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
@@ -320,7 +324,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.9
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -335,9 +339,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

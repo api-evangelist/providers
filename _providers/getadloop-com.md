@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: AdLoop API provides endpoints for managing ad campaigns and retrieving performance data via AI assistants. Documentation is available at the developer portal.
@@ -127,11 +131,11 @@ common:
   type: Website
   url: https://getadloop.com/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.getadloop.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.getadloop.com/.well-known/skills/index.json
 coverage:
@@ -158,21 +162,21 @@ plans:
 - name: AdLoop Plans Pricing
   plan_count: 3
   slug: getadloop-com-plans-pricing
-random_paper: 7
+random_paper: 3
 score:
   band: thin
-  composite: 29.6
+  composite: 29.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.46
+      contribution: 0.31
       facet: regulatory
       mean: 15.1
-      score: 18.2
+      score: 17.2
       weight: 0.15
     base: 29.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.63
+    uncapped: 29.48
   coverage:
     artifact_dirs: 11
     catalog_earned: 44.0
@@ -180,7 +184,7 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: -0.1
   facets:
     access_clarity: 61.7
     contract_governance: 0.0
@@ -188,7 +192,7 @@ score:
     developer_ergonomics: 45.8
     discoverability: 64.3
     operational_transparency: 9.5
-  previous_composite: 28.6
+  previous_composite: 29.6
   provenance:
     mcp: unknown
   regulatory:
@@ -196,9 +200,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -213,7 +217,7 @@ security:
 - kind: domain-security
   name: AdLoop Domain Security
   slug: getadloop-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: getadloop-com
 tags:
 - Advertising

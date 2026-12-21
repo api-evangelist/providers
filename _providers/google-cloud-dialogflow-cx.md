@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 96
   human_in_the_loop: 1
@@ -202,7 +206,7 @@ common:
   url: finops/google-cloud-dialogflow-cx-finops.yml
 - group: other
   href: https://artifacts.apis.io/google-cloud-dialogflow-cx/capabilities/google-cloud-dialogflow-cx-capability-edges.yml
-  title: ''
+  title: Google Cloud Dialogflow CX Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-dialogflow-cx-capability-edges.yml
 - group: company
@@ -287,6 +291,10 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-dialogflow-cx/terms/google-cloud-dialogflow-cx-terms-of-service.yml
   title: ''
@@ -366,12 +374,12 @@ overview: 'Google Cloud Dialogflow CX is listed with 1 API on the [APIs.io](http
   The Google Cloud Dialogflow CX catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Cloud Dialogflow CX''s developer surface includes sandbox, changelog, authentication, developer portal, getting-started guide, documentation, pricing, and 39 more developer resources.'
+  Google Cloud Dialogflow CX''s developer surface includes sandbox, changelog, authentication, developer portal, getting-started guide, documentation, pricing, and 40 more developer resources.'
 plans:
 - name: Google Cloud Dialogflow CX Plans Pricing
   plan_count: 7
   slug: google-cloud-dialogflow-cx-plans-pricing
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 8
   name: Google Cloud Dialogflow CX Rate Limits
@@ -407,14 +415,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.0
+  composite: 71.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.35
+      contribution: 3.51
       facet: regulatory
       mean: 17.9
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -424,7 +432,7 @@ score:
       weight: 0.1
     base: 68.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.99
+    uncapped: 71.15
   coverage:
     artifact_dirs: 43
     catalog_earned: 89.8
@@ -432,7 +440,7 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.8
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
@@ -440,7 +448,7 @@ score:
     developer_ergonomics: 68.7
     discoverability: 73.2
     operational_transparency: 71.4
-  previous_composite: 65.2
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -456,10 +464,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

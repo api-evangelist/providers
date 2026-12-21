@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The T3OS developer platform's GraphQL ERP API (es-erp-api). A single GraphQL endpoint served over authenticated Bearer (user-delegated OAuth2) or X-API-Key (workspace-installed) access.
@@ -64,6 +68,10 @@ common:
   title: ''
   type: Documentation
   url: https://github.com/EquipmentShare/t3os-examples
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.t3.tech/solutions/integrations
 - group: build
   title: ''
   type: GitHubOrganization
@@ -173,27 +181,27 @@ network: true
 overview: 'EquipmentShare is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction Technology, Fleet Management, Telematics, and Equipment Rental.
 
 
-  EquipmentShare''s developer surface includes documentation, changelog, engineering blog, support, authentication, and 19 more developer resources.'
-random_paper: 3
+  EquipmentShare''s developer surface includes documentation, changelog, engineering blog, support, authentication, and 20 more developer resources.'
+random_paper: 35
 scopes:
 - name: EquipmentShare Scopes
   scope_count: 2
   slug: equipmentshare-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: thin
-  composite: 26.4
+  band: emerging
+  composite: 26.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
     base: 24.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.36
+    uncapped: 26.3
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -216,7 +224,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.5
+  previous_composite: 26.4
   provenance:
     conformance: derived
     skills: derived
@@ -225,9 +233,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -242,7 +250,7 @@ security:
 - kind: domain-security
   name: EquipmentShare Domain Security
   slug: equipmentshare-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Connect to T3OS on behalf of a user (OAuth2 + PKCE)

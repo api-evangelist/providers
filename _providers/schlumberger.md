@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The SLB (Schlumberger) API provides access to platform services and data for enterprise integration and automation.
@@ -96,6 +100,10 @@ common:
   title: ''
   type: Website
   url: https://www.slb.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.slb.com/partners
 created: '2026-04-19'
 description: SLB (Schlumberger) is a major US corporation and Fortune 1000 company. The SLB (Schlumberger) API provides programmatic access to its platform services, data, and integrations for enterprise customers and partners.
 finops:
@@ -115,30 +123,30 @@ network: true
 overview: 'SLB (Schlumberger) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Oilfield Services, and Oil and Gas.
 
 
-  SLB (Schlumberger)''s developer surface includes engineering blog and 9 more developer resources.'
+  SLB (Schlumberger)''s developer surface includes engineering blog and 10 more developer resources.'
 plans:
 - name: SLB (Schlumberger) Plans Pricing
   plan_count: 1
   slug: schlumberger-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: SLB (Schlumberger) Rate Limits
   slug: schlumberger-rate-limits
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 11.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.51
+      contribution: -0.15
       facet: regulatory
       mean: 13.2
-      score: 9.8
+      score: 12.2
       weight: 0.15
     base: 11.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.85
+    uncapped: 11.21
   coverage:
     artifact_dirs: 9
     catalog_earned: 36.0
@@ -146,7 +154,7 @@ score:
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
@@ -161,9 +169,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

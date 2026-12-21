@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -170,7 +174,7 @@ common:
   url: plans/hivemq-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/hivemq/capabilities/hivemq-capability-edges.yml
-  title: ''
+  title: HiveMQ Business Capability Map
   type: CapabilityMap
   url: capabilities/hivemq-capability-edges.yml
 - group: agent
@@ -368,7 +372,7 @@ plans:
 - name: HiveMQ Price Estimates
   plan_count: 0
   slug: hivemq-price-estimates
-random_paper: 6
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 29
@@ -384,14 +388,14 @@ rules:
   slug: hivemq-asyncapi-spectral-rules
 score:
   band: strong
-  composite: 58.9
+  composite: 59.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -401,7 +405,7 @@ score:
       weight: 0.1
     base: 56.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.88
+    uncapped: 59.09
   coverage:
     artifact_dirs: 33
     catalog_earned: 50.8
@@ -417,7 +421,7 @@ score:
     developer_ergonomics: 53.5
     discoverability: 64.3
     operational_transparency: 33.3
-  previous_composite: 58.7
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -435,9 +439,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

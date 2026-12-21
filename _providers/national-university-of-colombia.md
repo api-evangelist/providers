@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -96,7 +100,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/national-university-of-colombia/capabilities/national-university-of-colombia-capability-edges.yml
-  title: ''
+  title: National University of Colombia Business Capability Map
   type: CapabilityMap
   url: capabilities/national-university-of-colombia-capability-edges.yml
 - group: company
@@ -227,7 +231,7 @@ plans:
 - name: National University of Colombia Plans Pricing
   plan_count: 2
   slug: national-university-of-colombia-plans-pricing
-random_paper: 26
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: National University of Colombia Rate Limits
@@ -257,18 +261,18 @@ rules:
   slug: national-university-of-colombia-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 24.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.02
+      contribution: -1.9
       facet: regulatory
       mean: 18.4
-      score: 4.9
+      score: 5.7
       weight: 0.15
-    base: 26.69
+    base: 26.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.67
+    uncapped: 24.86
   coverage:
     artifact_dirs: 19
     catalog_earned: 61.3
@@ -276,11 +280,11 @@ score:
     catalog_gap: 53.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 59.8
+    contract_quality: 60.1
     developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 9.5
@@ -311,9 +315,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -324,7 +328,7 @@ security:
 - kind: domain-security
   name: National University of Colombia Domain Security
   slug: national-university-of-colombia-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 slug: national-university-of-colombia
 tags:
 - Education

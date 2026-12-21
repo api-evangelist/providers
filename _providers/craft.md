@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -27,24 +27,28 @@ agent_readiness:
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-12-12'
-api_count: 2
+  score: 18.2
+  scored_at: '2026-12-20'
+api_count: 3
 apis:
 - description: Craft Connect exposes a user's Craft Space, Daily Notes, tasks, and selected documents over REST as part of the Imagine platform, so tools like Apple Shortcuts, n8n, Zapier, Replit, and custom code ca
   name: Craft Connect API
@@ -52,8 +56,36 @@ apis:
 - description: The Craft eXtension API is an official TypeScript/JavaScript SDK (@craftdocs/craft-extension-api) for building extensions that run inside the Craft app to read and modify document content, blocks, and
   name: Craft eXtension API
   slug: craft-extension-api
-artifact_total: 7
+- description: Craft API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-13); not the provider's own document.
+  name: Craft API
+  slug: craft-api
+artifact_total: 14
 common:
+- group: design
+  href: https://artifacts.apis.io/craft/rules/craft-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/craft-rules.yml
+- group: design
+  href: https://artifacts.apis.io/craft/json-ld/craft-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/craft-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/craft/vocabulary/craft-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/craft-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/craft/data-model/craft-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/craft-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/craft/changelog/craft-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/craft-changelog.yml
 - group: commercial
   href: https://artifacts.apis.io/craft/plans/craft-plans-pricing.yml
   title: ''
@@ -91,7 +123,7 @@ common:
   type: IssueTracker
   url: https://github.com/craftdocs/craft-extension-api/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/craftdocs/craft-extension-api/blob/master/LICENSE
 - group: company
@@ -236,6 +268,24 @@ coverage:
 created: '2026-07-17'
 description: 'Craft (Craft Docs Ltd.) is a consumer and team productivity app that combines notes, documents, tasks, and daily planning in a single cross-platform workspace for macOS, iOS, iPadOS, Windows, and web. Beyond the end-user app, Craft exposes a developer surface through its "Imagine" platform: an official eXtension API (a TypeScript/JavaScript SDK, @craftdocs/craft-extension-api, for building extensions that run inside Craft), a Craft Connect REST API that exposes a user''s Space, Daily Notes, tasks, and selected documents, and an official remote MCP server that connects Craft to Claude, ChatGPT, Cursor, and other MCP clients. Documentation is published on a Mintlify help center with a machine-readable llms.txt, and the company states SOC 2, ISO 27001, and GDPR compliance.'
 image: https://github.com/craftdocs.png
+json_schemas:
+- name: GetCollectionsResponse
+  property_count: 1
+  slug: craft-get-collections-response
+- name: PostDocumentsRequest
+  property_count: 3
+  slug: craft-post-documents-request
+- name: PostFoldersRequest
+  property_count: 2
+  slug: craft-post-folders-request
+- name: PutDocumentsMoveRequest
+  property_count: 2
+  slug: craft-put-documents-move-request
+jsonld:
+- class_count: 4
+  name: Craft Context
+  property_count: 8
+  slug: craft-context
 layout: provider
 mcp_servers:
 - description: Craft ships an official remote MCP server as part of its "Imagine" platform, letting MCP clients (Claude, ChatGPT, Claude Code, Cursor, VS Code, Windsurf, Raycast, Codex, Manus, Mistral Le Chat, Zapie
@@ -245,55 +295,76 @@ modified: '2026-10-06'
 name: Craft
 nav: Providers
 network: true
-overview: 'Craft is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Productivity, Notes, and Documents.
+overview: 'Craft is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Productivity, Notes, and Documents.
 
 
-  Craft''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, pricing, changelog, and 31 more developer resources.'
+  The Craft catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Craft''s developer surface includes changelog, getting-started guide, documentation, API reference, support, engineering blog, pricing, and 36 more developer resources.'
 plans:
 - name: Craft Plans Pricing
-  plan_count: 5
+  plan_count: 4
   slug: craft-plans-pricing
-random_paper: 24
+random_paper: 8
+rules:
+- authorship: generated
+  effective_rule_count: 80
+  extends:
+  - spectral:oas
+  name: Craft API Rules
+  rule_count: 39
+  severity_counts:
+    error: 37
+    hint: 0
+    info: 1
+    warn: 1
+  slug: craft-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 1.92
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 27.9
       weight: 0.15
     - against: base
-      contribution: -4.19
+      contribution: -4.93
       facet: open_source
       score: 0.0
       weight: 0.1
-    base: 41.93
+    base: 49.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.57
+    uncapped: 46.28
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 49.0
+    artifact_dirs: 31
+    catalog_earned: 66.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 66.0
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 6.7
   facets:
     access_clarity: 83.0
-    contract_governance: 18.2
-    contract_quality: 0.0
+    contract_governance: 35.6
+    contract_quality: 21.1
     developer_ergonomics: 51.2
     discoverability: 73.3
     operational_transparency: 42.9
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 36.3
+  previous_composite: 39.6
   provenance:
     conformance: first-party
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
   regulatory:
     applies: true
@@ -304,10 +375,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 27.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

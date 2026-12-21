@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -179,7 +183,7 @@ press:
 - date: ''
   title: Purdue professor uses AI technology to help food pantries
   url: https://www.purdueexponent.org/city_state/purdue-alex-psomas-indianapolis-artificial-intelligence/article_07b6cdae-a219-11ef-866e-17a294dc19fd.html
-random_paper: 26
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Pantry Rate Limits
@@ -197,15 +201,15 @@ rules:
     warn: 3
   slug: pantry-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 26.4
+  band: emerging
+  composite: 26.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.58
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 4.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -215,7 +219,7 @@ score:
       weight: 0.1
     base: 28.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.39
+    uncapped: 26.34
   coverage:
     artifact_dirs: 16
     catalog_earned: 48.3
@@ -231,7 +235,7 @@ score:
     developer_ergonomics: 20.9
     discoverability: 39.3
     operational_transparency: 26.2
-  previous_composite: 26.5
+  previous_composite: 26.4
   provenance:
     agentic_access: derived
     contracts:
@@ -244,9 +248,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

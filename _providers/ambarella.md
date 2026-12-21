@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 11
 common:
@@ -55,61 +59,61 @@ common:
   type: Website
   url: https://ambarella.com
 - group: start
-  title: ''
+  title: Ambarella Developer Zone
   type: DeveloperPortal
   url: https://www.ambarella.com/developer/
 - group: docs
-  title: ''
+  title: Learning Center
   type: Documentation
   url: https://www.ambarella.com/developer/learning/
 - group: operate
-  title: ''
+  title: Developer FAQs
   type: Support
   url: https://www.ambarella.com/developer/faqs/
 - group: company
-  title: ''
+  title: Ambarella Blog
   type: Blog
   url: https://www.ambarella.com/blog/
 - group: build
-  title: ''
+  title: Ambarella-Inc on GitHub
   type: GitHubOrganization
   url: https://github.com/Ambarella-Inc
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.ambarella.com/privacy/
 - group: agent
   href: https://artifacts.apis.io/ambarella/skills/_index.yml
-  title: ''
+  title: Cooper Runtime Agent Skills (9)
   type: AgentSkill
   url: skills/_index.yml
 - group: auth
   href: https://artifacts.apis.io/ambarella/well-known/ambarella-security.txt
-  title: ''
+  title: security.txt (RFC 9116)
   type: SecurityTxt
   url: well-known/ambarella-security.txt
 - group: agent
   href: https://artifacts.apis.io/ambarella/well-known/ambarella-well-known.yml
-  title: ''
+  title: Well-Known discovery index
   type: WellKnown
   url: well-known/ambarella-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/ambarella/security/ambarella-vulnerability-disclosure.yml
-  title: ''
+  title: PSIRT vulnerability disclosure
   type: VulnerabilityDisclosure
   url: security/ambarella-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Security contact (PSIRT)
   type: Security
   url: https://www.ambarella.com/.well-known/security.txt
 - group: auth
   href: https://artifacts.apis.io/ambarella/security/ambarella-domain-security.yml
-  title: ''
+  title: Domain security posture
   type: DomainSecurity
   url: security/ambarella-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/ambarella/llms/ambarella-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/ambarella-llms.txt
 - group: other
@@ -118,7 +122,7 @@ common:
   type: DataProcessing
   url: privacy/ambarella-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ambarella-inc/cooper-runtime-skills
 created: '2026-07-17'
@@ -133,21 +137,21 @@ overview: 'Ambarella is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   Ambarella''s developer surface includes documentation, support, engineering blog, and 14 more developer resources.'
-random_paper: 5
+random_paper: 9
 score:
   band: emerging
-  composite: 15.8
+  composite: 16.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.27
       facet: regulatory
       mean: 15.1
-      score: 14.5
+      score: 16.9
       weight: 0.15
     base: 15.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.77
+    uncapped: 16.13
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -155,7 +159,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
@@ -163,7 +167,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 55.4
     operational_transparency: 9.5
-  previous_composite: 15.9
+  previous_composite: 15.8
   provenance:
     skills: first-party
   regulatory:
@@ -171,9 +175,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

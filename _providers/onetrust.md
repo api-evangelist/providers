@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 349
   human_in_the_loop: 24
@@ -2718,7 +2722,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/onetrust/capabilities/onetrust-capability-edges.yml
-  title: ''
+  title: OneTrust Business Capability Map
   type: CapabilityMap
   url: capabilities/onetrust-capability-edges.yml
 - group: other
@@ -2954,6 +2958,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/onetrust
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.onetrust.com/integrations/
 - group: operate
   title: ''
   type: StatusPage
@@ -3134,7 +3142,7 @@ common:
   type: DataLicense
   url: data-license/onetrust-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/onetrust-oss/ai-guard-sdk
 created: '2026-05-08'
@@ -3163,12 +3171,12 @@ overview: 'OneTrust publishes 37 API contracts, indexed on the [APIs.io](https:/
   The OneTrust catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OneTrust''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 80 more developer resources.'
+  OneTrust''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 81 more developer resources.'
 plans:
 - name: OneTrust Plans Pricing
   plan_count: 1
   slug: onetrust-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 12
   name: OneTrust Rate Limits
@@ -3193,14 +3201,14 @@ scopes:
   summary_line: 51 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 78.0
+  composite: 78.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.92
+      contribution: 4.07
       facet: regulatory
       mean: 15.1
-      score: 41.2
+      score: 42.2
       weight: 0.15
     - against: peer mean
       contribution: 9.29
@@ -3208,9 +3216,9 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 64.8
+    base: 64.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.01
+    uncapped: 78.19
   coverage:
     artifact_dirs: 43
     catalog_earned: 64.5
@@ -3218,11 +3226,11 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 66.1
+    contract_quality: 66.2
     developer_ergonomics: 69.2
     discoverability: 80.0
     operational_transparency: 85.7
@@ -3231,7 +3239,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.4
+  previous_composite: 78.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3247,9 +3255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

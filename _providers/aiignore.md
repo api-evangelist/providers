@@ -43,23 +43,23 @@ common:
   type: DomainSecurity
   url: security/aiignore-domain-security.yml
 - group: build
-  title: ''
+  title: AIIgnore CLI GitHub
   type: GitHubRepository
   url: https://github.com/yjcho9317/aiignore-cli
 - group: start
-  title: ''
+  title: JetBrains AI Assistant
   type: Portal
   url: https://www.jetbrains.com/ai/
 - group: build
-  title: ''
+  title: 'GitHub Topics: aiignore'
   type: GitHubRepository
   url: https://github.com/topics/aiignore
 - group: docs
-  title: ''
+  title: Cursor AI Rules
   type: Documentation
   url: https://docs.cursor.com/context/rules
 - group: docs
-  title: ''
+  title: Claude Code Ignore
   type: Documentation
   url: https://docs.anthropic.com/en/claude-code/
 created: '2025-01-01'

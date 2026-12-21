@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 445
   human_in_the_loop: 0
@@ -5301,7 +5305,7 @@ common:
   url: https://www.icloud.com
 - group: other
   href: https://artifacts.apis.io/ios/capabilities/ios-capability-edges.yml
-  title: ''
+  title: iOS Business Capability Map
   type: CapabilityMap
   url: capabilities/ios-capability-edges.yml
 - group: build
@@ -5330,170 +5334,170 @@ common:
   url: authentication/ios-authentication.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-create-app-store-version-workflow.yml
-  title: ''
+  title: iOS Create an App Store Version
   type: Arazzo
   url: arazzo/ios-create-app-store-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-create-beta-group-assign-build-workflow.yml
-  title: ''
+  title: iOS Create a TestFlight Beta Group and Assign a Build
   type: Arazzo
   url: arazzo/ios-create-beta-group-assign-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-create-in-app-purchase-workflow.yml
-  title: ''
+  title: iOS Create and Submit an In-App Purchase
   type: Arazzo
   url: arazzo/ios-create-in-app-purchase-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-create-signing-certificate-workflow.yml
-  title: ''
+  title: iOS Create a Signing Certificate
   type: Arazzo
   url: arazzo/ios-create-signing-certificate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-create-subscription-workflow.yml
-  title: ''
+  title: iOS Create an Auto-Renewable Subscription
   type: Arazzo
   url: arazzo/ios-create-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-enable-bundle-id-capability-workflow.yml
-  title: ''
+  title: iOS Enable a Capability on a Bundle ID
   type: Arazzo
   url: arazzo/ios-enable-bundle-id-capability-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-invite-beta-tester-workflow.yml
-  title: ''
+  title: iOS Invite a TestFlight Beta Tester
   type: Arazzo
   url: arazzo/ios-invite-beta-tester-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-notify-testers-new-build-workflow.yml
-  title: ''
+  title: iOS Notify TestFlight Testers of a New Build
   type: Arazzo
   url: arazzo/ios-notify-testers-new-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-register-provisioning-profile-workflow.yml
-  title: ''
+  title: iOS Register a Provisioning Profile
   type: Arazzo
   url: arazzo/ios-register-provisioning-profile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-respond-to-customer-review-workflow.yml
-  title: ''
+  title: iOS Respond to a Customer Review
   type: Arazzo
   url: arazzo/ios-respond-to-customer-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-submit-build-for-beta-review-workflow.yml
-  title: ''
+  title: iOS Submit a Build for TestFlight Beta Review
   type: Arazzo
   url: arazzo/ios-submit-build-for-beta-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ios/arazzo/ios-submit-version-for-review-workflow.yml
-  title: ''
+  title: iOS Submit an App Store Version for Review
   type: Arazzo
   url: arazzo/ios-submit-version-for-review-workflow.yml
 - group: start
-  title: ''
+  title: Apple Developer
   type: Portal
   url: https://developer.apple.com/
 - group: start
-  title: ''
+  title: iOS Developer
   type: DeveloperPortal
   url: https://developer.apple.com/ios/
 - group: docs
-  title: ''
+  title: Apple Developer Documentation
   type: Documentation
   url: https://developer.apple.com/documentation/
 - group: docs
-  title: ''
+  title: App Store Connect API Reference
   type: APIReference
   url: https://developer.apple.com/documentation/appstoreconnectapi
 - group: start
-  title: ''
+  title: Apple Developer Program Enrollment
   type: Signup
   url: https://developer.apple.com/programs/enroll/
 - group: commercial
-  title: ''
+  title: Apple Developer Program Pricing
   type: Pricing
   url: https://developer.apple.com/programs/whats-included/
 - group: commercial
-  title: ''
+  title: Apple Developer Program
   type: Plans
   url: https://developer.apple.com/programs/
 - group: operate
-  title: ''
+  title: Apple Developer System Status
   type: StatusPage
   url: https://developer.apple.com/system-status/
 - group: company
-  title: ''
+  title: Apple Developer News
   type: Blog
   url: https://developer.apple.com/news/
 - group: other
-  title: ''
+  title: Apple Developer News RSS
   type: RSS
   url: https://developer.apple.com/news/rss/news.rss
 - group: operate
-  title: ''
+  title: Apple Developer Releases
   type: ReleaseNotes
   url: https://developer.apple.com/news/releases/
 - group: operate
-  title: ''
+  title: Apple Developer Forums
   type: Forums
   url: https://developer.apple.com/forums/
 - group: operate
-  title: ''
+  title: Apple Developer Support
   type: Support
   url: https://developer.apple.com/support/
 - group: build
-  title: ''
+  title: Apple on GitHub
   type: GitHubOrganization
   url: https://github.com/apple
 - group: other
-  title: ''
+  title: Apple WWDC
   type: Events
   url: https://developer.apple.com/wwdc/
 - group: learn
-  title: ''
+  title: Apple Developer on YouTube
   type: YouTube
   url: https://www.youtube.com/appledevelopers
 - group: commercial
-  title: ''
+  title: Apple Developer Agreement
   type: TermsOfService
   url: https://developer.apple.com/support/terms/
 - group: commercial
-  title: ''
+  title: Apple Developer Privacy
   type: Privacy
   url: https://developer.apple.com/support/privacy/
 - group: docs
-  title: ''
+  title: App Store Connect OpenAPI 3.0 Specification (4.3.1)
   type: OpenAPI
   url: https://raw.githubusercontent.com/api-evangelist/ios/main/openapi/app-store-connect-openapi.json
 - group: docs
-  title: ''
+  title: App Store Server Notifications V2 AsyncAPI
   type: AsyncAPI
   url: https://raw.githubusercontent.com/api-evangelist/ios/main/asyncapi/app-store-server-notifications-asyncapi.yml
 - group: design
-  title: ''
+  title: App Store Connect Spectral Rules
   type: Spectral
   url: https://raw.githubusercontent.com/api-evangelist/ios/main/rules/app-store-connect-rules.yml
 - group: docs
-  title: ''
+  title: JSON Schemas (App, Build, Transaction, APNs Payload, Sign-in-with-Apple ID Token)
   type: JSONSchema
   url: https://github.com/api-evangelist/ios/tree/main/json-schema
 - group: design
-  title: ''
+  title: iOS JSON-LD Context
   type: JSONLD
   url: https://raw.githubusercontent.com/api-evangelist/ios/main/json-ld/ios-context.jsonld
 - group: design
-  title: ''
+  title: iOS Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/ios/main/vocabulary/ios-vocabulary.yml
 - group: commercial
-  title: ''
+  title: iOS / Apple Developer Plans and Pricing
   type: Plans
   url: https://raw.githubusercontent.com/api-evangelist/ios/main/plans/ios-plans-pricing.yml
 - group: operate
-  title: ''
+  title: iOS / Apple Developer Rate Limits
   type: RateLimits
   url: https://raw.githubusercontent.com/api-evangelist/ios/main/rate-limits/ios-rate-limits.yml
 - group: commercial
-  title: ''
+  title: iOS / Apple Developer FinOps
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/ios/main/finops/ios-finops.yml
 - group: other
@@ -6285,7 +6289,7 @@ plans:
 - name: iOS Plans Pricing
   plan_count: 5
   slug: ios-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 7
   name: iOS Rate Limits
@@ -6340,14 +6344,14 @@ rules:
   slug: ios-rules
 score:
   band: strong
-  composite: 59.1
+  composite: 59.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -6357,7 +6361,7 @@ score:
       weight: 0.1
     base: 57.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.13
+    uncapped: 59.37
   coverage:
     artifact_dirs: 39
     catalog_earned: 64.0
@@ -6365,7 +6369,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.3
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -6378,7 +6382,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.3
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -6394,9 +6398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

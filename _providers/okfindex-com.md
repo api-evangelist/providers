@@ -19,33 +19,37 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: self
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
-    consent_identity: false
-    delegated_identity: false
+    consent_identity: signal
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-12-12'
+  score: 61.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 6
@@ -229,7 +233,7 @@ artifact_total: 49
 common:
 - group: other
   href: https://artifacts.apis.io/okfindex-com/capabilities/okfindex-com-capability-edges.yml
-  title: ''
+  title: OKF Index Business Capability Map
   type: CapabilityMap
   url: capabilities/okfindex-com-capability-edges.yml
 - group: agent
@@ -408,7 +412,7 @@ plans:
 - name: OKF Index Plans Pricing
   plan_count: 4
   slug: okfindex-com-plans-pricing
-random_paper: 16
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -424,14 +428,14 @@ rules:
   slug: okfindex-com-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -441,7 +445,7 @@ score:
       weight: 0.1
     base: 44.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.99
+    uncapped: 46.23
   coverage:
     artifact_dirs: 24
     catalog_earned: 74.8
@@ -449,7 +453,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -463,7 +467,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.1
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -479,9 +483,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

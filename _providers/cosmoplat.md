@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: mqtt://iot-mqtt.cosmoplat.com:11883
@@ -167,6 +171,10 @@ common:
   title: ''
   type: Products
   url: https://www.cosmoplat.com/product
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.cosmoplat.com/solution
 - group: design
   href: https://artifacts.apis.io/cosmoplat/asyncapi/cosmoplat-event-surface.yml
   title: ''
@@ -252,12 +260,12 @@ overview: 'Cosmoplat publishes 1 API contract, indexed on the [APIs.io](https://
   The Cosmoplat catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Cosmoplat''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, product news, authentication, and 21 more developer resources.'
+  Cosmoplat''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, product news, authentication, and 22 more developer resources.'
 plans:
 - name: Cosmoplat Plans Pricing
   plan_count: 0
   slug: cosmoplat-plans-pricing
-random_paper: 26
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Cosmoplat Rate Limits
@@ -281,10 +289,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -294,7 +302,7 @@ score:
       weight: 0.1
     base: 28.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.99
+    uncapped: 28.01
   coverage:
     artifact_dirs: 25
     catalog_earned: 41.5
@@ -302,7 +310,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -317,7 +325,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 33.1
+  previous_composite: 28.0
   provenance:
     conformance: derived
     contracts:
@@ -332,10 +340,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

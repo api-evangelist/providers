@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 0
@@ -57,77 +61,279 @@ apis:
   baseurl_source: declared
   description: The Billing API from convertfilefast-com — 5 operation(s) for billing.
   name: convertfilefast-com Billing API
+  phrasing_intents:
+  - id: get_billing_status_v2_billing_status_get
+    intent: Check my plan and credits
+    question: Which plan am I on and how many credits do I have left?
+  - id: create_subscription_checkout_v2_billing_checkout_subscription_post
+    intent: Subscribe to a plan
+    question: How do I sign up for a paid plan?
+  - id: create_credit_checkout_v2_billing_checkout_credits_post
+    intent: Buy a credit pack
+    question: How do I buy more credits?
+  - id: create_billing_portal_link_v2_billing_portal_post
+    intent: Open the billing portal
+    question: How do I manage my subscription and payment methods myself?
+  - id: get_auto_recharge_status_v2_billing_auto_recharge_get
+    intent: Check auto recharge settings
+    question: Is auto recharge turned on and what triggered my last recharge attempt?
+  - id: update_auto_recharge_settings_v2_billing_auto_recharge_post
+    intent: Turn auto recharge on or off
+    question: How do I stop auto recharge from topping up my credits?
+  phrasing_ops: 6
   slug: convertfilefast-com-billing-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The Conversion API from convertfilefast-com — 2 operation(s) for conversion.
   name: convertfilefast-com Conversion API
+  phrasing_intents:
+  - id: convert_file_v1_convert_post
+    intent: Convert an uploaded file to PDF
+    question: How do I convert an Excel, Word or PowerPoint file to PDF?
+  - id: convert_from_url_v1_convert_from_url_post
+    intent: Convert a file from a URL to PDF
+    question: Can I convert a Word document hosted on a public URL to PDF?
+  phrasing_ops: 2
   slug: convertfilefast-com-conversion-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The Data Conversion API from convertfilefast-com — 4 operation(s) for data conversion.
   name: convertfilefast-com Data Conversion API
+  phrasing_intents:
+  - id: json_to_csv_v2_convert_json_to_csv_post
+    intent: Convert a JSON array to CSV
+    question: How do I turn a JSON array of objects into a CSV file?
+  - id: csv_to_json_endpoint_v2_convert_csv_to_json_post
+    intent: Convert a CSV file to JSON
+    question: How do I convert a CSV file into a JSON array of objects?
+  - id: csv_to_xlsx_endpoint_v2_convert_csv_to_xlsx_post
+    intent: Convert a CSV file to an Excel workbook
+    question: How do I turn a CSV file into an Excel XLSX workbook?
+  - id: xlsx_to_csv_endpoint_v2_convert_xlsx_to_csv_post
+    intent: Convert an Excel workbook to CSV
+    question: How do I export an Excel workbook to CSV?
+  phrasing_ops: 4
   slug: convertfilefast-com-data-conversion-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The Documents to PDF API from convertfilefast-com — 10 operation(s) for documents to pdf.
   name: convertfilefast-com Documents to PDF API
+  phrasing_intents:
+  - id: docx_to_pdf_v2_convert_docx_to_pdf_post
+    intent: Convert a Word document to PDF
+    question: How do I turn a Word document into a PDF?
+  - id: docx_to_txt_v2_convert_docx_to_txt_post
+    intent: Extract text from a Word document
+    question: How do I pull the plain text out of a Word document?
+  - id: xlsx_to_pdf_v2_convert_xlsx_to_pdf_post
+    intent: Convert an Excel spreadsheet to PDF
+    question: How do I convert an Excel file to PDF?
+  - id: pptx_to_pdf_v2_convert_pptx_to_pdf_post
+    intent: Convert a PowerPoint presentation to PDF
+    question: How do I turn a PowerPoint presentation into a PDF?
+  - id: ppt_to_pdf_v2_convert_ppt_to_pdf_post
+    intent: Convert a legacy PowerPoint file to PDF
+    question: How do I convert an older PPT file to PDF?
+  - id: doc_to_pdf_v2_convert_doc_to_pdf_post
+    intent: Convert a legacy Word document to PDF
+    question: How do I convert an older .doc Word file to PDF?
+  - id: rtf_to_pdf_v2_convert_rtf_to_pdf_post
+    intent: Convert a Rich Text Format file to PDF
+    question: How do I convert an RTF file to PDF?
+  - id: odt_to_pdf_v2_convert_odt_to_pdf_post
+    intent: Convert an OpenDocument Text file to PDF
+    question: How do I convert an ODT file to PDF?
+  phrasing_ops: 10
   slug: convertfilefast-com-documents-to-pdf-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The Documents to Text API from convertfilefast-com — 1 operation(s) for documents to text.
   name: convertfilefast-com Documents to Text API
+  phrasing_intents:
+  - id: docx_to_txt_v2_convert_docx_to_txt_post
+    intent: Convert a DOCX file to plain text
+    question: How do I extract plain text from a Word document?
+  phrasing_ops: 1
   slug: convertfilefast-com-documents-to-text-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The Feedback API from convertfilefast-com — 1 operation(s) for feedback.
   name: convertfilefast-com Feedback API
+  phrasing_intents:
+  - id: submit_feedback_v2_feedback_post
+    intent: Report a bug or quality issue
+    question: How do I report a bug in the file conversion service?
+  phrasing_ops: 1
   slug: convertfilefast-com-feedback-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The Health API from convertfilefast-com — 1 operation(s) for health.
   name: convertfilefast-com Health API
+  phrasing_intents:
+  - id: health_check_health_get
+    intent: Check the service health
+    question: Is the ConvertFileFast service up?
+  phrasing_ops: 1
   slug: convertfilefast-com-health-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The HTML to PDF API from convertfilefast-com — 3 operation(s) for html to pdf.
   name: convertfilefast-com HTML to PDF API
+  phrasing_intents:
+  - id: html_to_pdf_v2_convert_html_to_pdf_post
+    intent: Convert HTML to PDF
+    question: How do I turn a web page rendered as HTML into a PDF?
+  - id: markdown_to_pdf_v2_convert_markdown_to_pdf_post
+    intent: Convert Markdown to PDF
+    question: How do I convert a Markdown document to PDF?
+  - id: url_to_pdf_v2_convert_url_to_pdf_post
+    intent: Convert a web page URL to PDF
+    question: How do I capture a live web page as a PDF?
+  phrasing_ops: 3
   slug: convertfilefast-com-html-to-pdf-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The Image Conversion API from convertfilefast-com — 16 operation(s) for image conversion.
   name: convertfilefast-com Image Conversion API
+  phrasing_intents:
+  - id: jpg_to_png_v2_convert_jpg_to_png_post
+    intent: Convert a JPG to PNG
+    question: How do I turn a JPEG image into a PNG?
+  - id: png_to_jpg_v2_convert_png_to_jpg_post
+    intent: Convert a PNG image to JPG
+    question: Can I turn a PNG screenshot into a JPG file?
+  - id: heic_to_jpg_v2_convert_heic_to_jpg_post
+    intent: Convert HEIC to JPG
+    question: How do I convert HEIC photos from an iPhone to JPG?
+  - id: heic_to_png_v2_convert_heic_to_png_post
+    intent: Convert HEIC to PNG
+    question: How do I turn HEIC photos into PNGs?
+  - id: webp_to_jpg_v2_convert_webp_to_jpg_post
+    intent: Convert WebP to JPG
+    question: How do I convert WebP images to JPG?
+  - id: webp_to_png_v2_convert_webp_to_png_post
+    intent: Convert WebP to PNG
+    question: How do I turn WebP images into PNGs?
+  - id: avif_to_jpg_v2_convert_avif_to_jpg_post
+    intent: Convert AVIF to JPG
+    question: How do I convert AVIF images to JPG?
+  - id: avif_to_png_v2_convert_avif_to_png_post
+    intent: Convert AVIF to PNG
+    question: How do I turn AVIF images into PNGs?
+  phrasing_ops: 16
   slug: convertfilefast-com-image-conversion-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The Image Operations API from convertfilefast-com — 2 operation(s) for image operations.
   name: convertfilefast-com Image Operations API
+  phrasing_intents:
+  - id: resize_image_v2_image_resize_post
+    intent: Resize an image to a width and height
+    question: How do I resize an image to fit a specific width and height?
+  - id: compress_image_v2_image_compress_post
+    intent: Compress an image to reduce file size
+    question: How do I shrink an image's file size without changing its dimensions?
+  phrasing_ops: 2
   slug: convertfilefast-com-image-operations-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The Images to PDF API from convertfilefast-com — 9 operation(s) for images to pdf.
   name: convertfilefast-com Images to PDF API
+  phrasing_intents:
+  - id: jpg_to_pdf_v2_convert_jpg_to_pdf_post
+    intent: Convert a JPG to PDF
+    question: How do I turn a JPG image into a PDF?
+  - id: png_to_pdf_v2_convert_png_to_pdf_post
+    intent: Convert a PNG to PDF
+    question: How do I convert a PNG image into a PDF?
+  - id: heic_to_pdf_v2_convert_heic_to_pdf_post
+    intent: Convert a HEIC image to PDF
+    question: How do I convert a HEIC photo into a PDF?
+  - id: webp_to_pdf_v2_convert_webp_to_pdf_post
+    intent: Convert a WebP image to PDF
+    question: How do I turn a WebP image into a PDF?
+  - id: avif_to_pdf_v2_convert_avif_to_pdf_post
+    intent: Convert an AVIF image to PDF
+    question: How do I convert an AVIF image into a PDF?
+  - id: svg_to_pdf_v2_convert_svg_to_pdf_post
+    intent: Convert an SVG to PDF
+    question: How do I turn an SVG vector graphic into a PDF?
+  - id: bmp_to_pdf_v2_convert_bmp_to_pdf_post
+    intent: Convert a BMP image to PDF
+    question: How do I convert a BMP image into a PDF?
+  - id: tiff_to_pdf_v2_convert_tiff_to_pdf_post
+    intent: Convert a TIFF image to PDF
+    question: How do I convert a TIFF image into a PDF?
+  phrasing_ops: 9
   slug: convertfilefast-com-images-to-pdf-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The Information API from convertfilefast-com — 1 operation(s) for information.
   name: convertfilefast-com Information API
+  phrasing_intents:
+  - id: api_info_v1_info_get
+    intent: Get supported formats and limits
+    question: Which file formats can I convert to PDF?
+  phrasing_ops: 1
   slug: convertfilefast-com-information-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The PDF Operations API from convertfilefast-com — 7 operation(s) for pdf operations.
   name: convertfilefast-com PDF Operations API
+  phrasing_intents:
+  - id: merge_pdfs_v2_pdf_merge_post
+    intent: Merge several PDFs into one
+    question: How do I combine multiple PDF files into a single PDF?
+  - id: split_pdf_v2_pdf_split_post
+    intent: Split a PDF into individual pages
+    question: How do I extract specific pages from a PDF as separate files?
+  - id: compress_pdf_v2_pdf_compress_post
+    intent: Compress a PDF to reduce its size
+    question: How do I shrink a large PDF file?
+  - id: rotate_pdf_v2_pdf_rotate_post
+    intent: Rotate pages in a PDF
+    question: How do I rotate every page in a PDF by 90 degrees?
+  - id: protect_pdf_v2_pdf_protect_post
+    intent: Password-protect a PDF
+    question: How do I add a password to protect a PDF?
+  - id: unlock_pdf_v2_pdf_unlock_post
+    intent: Remove password protection from a PDF
+    question: How do I unlock a password-protected PDF?
+  - id: extract_text_from_pdf_v2_pdf_extract_text_post
+    intent: Extract text and tables from a PDF
+    question: How do I pull the text out of a scanned PDF?
+  phrasing_ops: 7
   slug: convertfilefast-com-pdf-operations-api
 - baseURL: https://api.convertfilefast.com
   baseurl_source: declared
   description: The PDF to Others API from convertfilefast-com — 6 operation(s) for pdf to others.
   name: convertfilefast-com PDF to Others API
+  phrasing_intents:
+  - id: pdf_to_jpg_v2_convert_pdf_to_jpg_post
+    intent: Convert a PDF to JPEG images
+    question: How do I turn a PDF page into a JPEG image?
+  - id: pdf_to_png_v2_convert_pdf_to_png_post
+    intent: Convert a PDF to PNG images
+    question: Can I convert a PDF into PNG images instead of JPG?
+  - id: pdf_to_txt_v2_convert_pdf_to_txt_post
+    intent: Extract text from a PDF
+    question: How do I pull plain text out of a scanned PDF?
+  - id: pdf_to_docx_v2_convert_pdf_to_docx_post
+    intent: Convert a PDF to a Word DOCX document
+    question: Can I turn a PDF into an editable Word document?
+  - id: pdf_to_xlsx_v2_convert_pdf_to_xlsx_post
+    intent: Extract PDF tables into an Excel workbook
+    question: How do I turn the tables in a PDF into an Excel spreadsheet?
+  - id: pdf_to_csv_v2_convert_pdf_to_csv_post
+    intent: Extract PDF tables into a CSV file
+    question: Can I export the tables from a PDF as CSV?
+  phrasing_ops: 6
   slug: convertfilefast-com-pdf-to-others-api
 artifact_total: 54
 common:
 - group: other
   href: https://artifacts.apis.io/convertfilefast-com/capabilities/convertfilefast-com-capability-edges.yml
-  title: ''
+  title: convertfilefast-com Business Capability Map
   type: CapabilityMap
   url: capabilities/convertfilefast-com-capability-edges.yml
 - group: agent
@@ -286,7 +492,7 @@ common:
   type: DataLicense
   url: data-license/convertfilefast-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://convertfilefast.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
@@ -433,10 +639,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -446,7 +652,7 @@ score:
       weight: 0.1
     base: 48.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.13
+    uncapped: 48.15
   coverage:
     artifact_dirs: 31
     catalog_earned: 57.8
@@ -454,7 +660,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -468,7 +674,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.5
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -484,9 +690,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

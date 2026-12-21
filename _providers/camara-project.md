@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 43.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -409,7 +413,7 @@ common:
   url: vendors/camara-project-vendors.yml
 - group: other
   href: https://artifacts.apis.io/camara-project/capabilities/camara-project-capability-edges.yml
-  title: ''
+  title: CAMARA Project Business Capability Map
   type: CapabilityMap
   url: capabilities/camara-project-capability-edges.yml
 - group: agent
@@ -440,35 +444,35 @@ common:
   type: GitHubOrganization
   url: https://github.com/camaraproject
 - group: docs
-  title: ''
+  title: Governance
   type: Documentation
   url: https://github.com/camaraproject/Governance
 - group: docs
-  title: ''
+  title: Project Charter
   type: Documentation
   url: https://github.com/camaraproject/Governance/blob/main/ProjectCharter.md
 - group: docs
-  title: ''
+  title: Commonalities (API Design Guidelines)
   type: Documentation
   url: https://github.com/camaraproject/Commonalities
 - group: docs
-  title: ''
+  title: Identity And Consent Management
   type: Documentation
   url: https://github.com/camaraproject/IdentityAndConsentManagement
 - group: docs
-  title: ''
+  title: Release Management
   type: Documentation
   url: https://github.com/camaraproject/ReleaseManagement
 - group: docs
-  title: ''
+  title: API Backlog
   type: Documentation
   url: https://github.com/camaraproject/APIBacklog
 - group: docs
-  title: ''
+  title: CAMARA Wiki
   type: Documentation
   url: https://wiki.camaraproject.org/
 - group: docs
-  title: ''
+  title: API Swagger UI
   type: Documentation
   url: https://camaraproject.github.io/
 - group: operate
@@ -484,11 +488,11 @@ common:
   type: Documentation
   url: https://github.com/camaraproject/Governance/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache 2.0 License
   type: License
   url: https://github.com/camaraproject/Governance/blob/main/documentation/LICENSE.APACHE2.0
 - group: operate
-  title: ''
+  title: CAMARA Mailing Lists
   type: Forums
   url: https://lists.camaraproject.org/g/all
 - group: company
@@ -500,11 +504,11 @@ common:
   type: Events
   url: https://camaraproject.org/events/
 - group: operate
-  title: ''
+  title: Linux Foundation Announcement
   type: PressRelease
   url: https://www.linuxfoundation.org/press/announcing-camara-the-telco-global-api-alliance
 - group: company
-  title: ''
+  title: GSMA Open Gateway
   type: Partner
   url: https://www.gsma.com/solutions-and-impact/connectivity-for-good/external-affairs/wp-content/uploads/2024/02/Open-Gateway-Joint-Statement.pdf
 - group: company
@@ -584,7 +588,7 @@ common:
   type: History
   url: https://camaraproject.org/history/
 - group: docs
-  title: ''
+  title: Swagger UI for CAMARA API definitions
   type: ReferenceImplementation
   url: https://github.com/camaraproject/camaraproject.github.io
 - group: design
@@ -789,14 +793,14 @@ rules:
   slug: camara-project-tooling-spectral-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.93
+      contribution: -0.03
       facet: regulatory
       mean: 20.4
-      score: 14.2
+      score: 20.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -806,7 +810,7 @@ score:
       weight: 0.1
     base: 39.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.84
+    uncapped: 38.75
   coverage:
     artifact_dirs: 37
     catalog_earned: 60.8
@@ -814,7 +818,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.1
+  delta: 0.9
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -822,7 +826,7 @@ score:
     developer_ergonomics: 39.0
     discoverability: 82.1
     operational_transparency: 26.2
-  previous_composite: 31.7
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -838,10 +842,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-12-12'
+  score: 55.6
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://platform.hyperdesk.com/api/v1
@@ -69,6 +73,11 @@ asyncapis:
   name: Hyperdesk Webhooks
   slug: hyperdesk-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/hyperdesk/capabilities/hyperdesk-capability-edges.yml
+  title: Hyperdesk Business Capability Map
+  type: CapabilityMap
+  url: capabilities/hyperdesk-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/hyperdesk/rate-limits/hyperdesk-rate-limits.yml
   title: ''
@@ -243,6 +252,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://hyperdesk.com/privacy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://hyperdesk.com/integrations
 created: '2026-12-09'
 description: 'Hyperdesk is an AI-native applicant tracking system (ATS) for startups, built for humans and agents: agents source candidates, review applications against a role''s must-haves, find interview times and draft interview notes, while the hiring team approves their moves. Every capability is exposed the same way through a JSON-over-HTTP API with Ashby-style method names, a remote MCP server with OAuth or API keys, a command line and signed webhooks, with dry runs, idempotency keys and seven-day undo on writes. Access is by invitation. Hyperdesk is operated by 26 Ventures SAPI de CV, doing business as Hyperdesk, in San Francisco, and is backed by Y Combinator.'
 image: https://hyperdesk.com/og/ats-home.png?v=2
@@ -270,12 +283,12 @@ overview: 'Hyperdesk is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The Hyperdesk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Hyperdesk''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 30 more developer resources.'
+  Hyperdesk''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 32 more developer resources.'
 plans:
 - name: Hyperdesk Plans Pricing
   plan_count: 12
   slug: hyperdesk-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Hyperdesk Rate Limits
@@ -300,25 +313,26 @@ scopes:
   summary_line: 41 scopes
 score:
   band: developing
-  composite: 50.6
+  composite: 50.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.44
+      contribution: 1.55
       facet: regulatory
       mean: 18.8
-      score: 28.4
+      score: 29.1
       weight: 0.15
     base: 49.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.6
+    uncapped: 50.71
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 80.2
     catalog_earned_first_party: 24.0
     catalog_gap: 34.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -326,6 +340,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 80.0
     operational_transparency: 71.4
+  previous_composite: 50.6
   provenance:
     conformance: derived
     contracts:
@@ -340,9 +355,10 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

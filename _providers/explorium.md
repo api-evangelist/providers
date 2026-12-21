@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.6
-  scored_at: '2026-12-12'
+  score: 62.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 113
   human_in_the_loop: 0
@@ -562,7 +566,7 @@ common:
   url: https://www.explorium.ai/blog/category/news-and-updates/feed/
 - group: other
   href: https://artifacts.apis.io/explorium/capabilities/explorium-capability-edges.yml
-  title: ''
+  title: Explorium Business Capability Map
   type: CapabilityMap
   url: capabilities/explorium-capability-edges.yml
 - group: auth
@@ -619,11 +623,6 @@ common:
   title: ''
   type: Blog
   url: https://www.explorium.ai/blog/
-- group: docs
-  href: https://artifacts.apis.io/explorium/openapi/_original/explorium-agentsource-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/explorium-agentsource-openapi.json
 - group: other
   href: https://artifacts.apis.io/explorium/overlays/explorium-agentsource-overlay.yaml
   title: ''
@@ -715,12 +714,12 @@ common:
   url: asyncapi/explorium-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/explorium/skills/_index.yml
-  title: ''
+  title: Explorium Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/explorium/skills/explorium-agentsource.md
-  title: ''
+  title: Explorium AgentSource Skill (provider-published)
   type: AgentSkill
   url: skills/explorium-agentsource.md
 - group: start
@@ -788,19 +787,19 @@ common:
   type: AIPreferences
   url: ai-preferences/explorium-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/explorium-ai/vibeprospecting-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/explorium-ai/vibeprospecting-connector-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.explorium.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://explorium.ai/.well-known/agent-skills/index.json
 created: '2026-07-11'
@@ -830,7 +829,7 @@ overview: 'Explorium publishes 1 API contract, indexed on the [APIs.io](https://
   The Explorium catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Explorium''s developer surface includes engineering blog, authentication, documentation, changelog, sandbox, API reference, getting-started guide, and 48 more developer resources.'
+  Explorium''s developer surface includes engineering blog, authentication, documentation, changelog, sandbox, API reference, getting-started guide, and 47 more developer resources.'
 plans:
 - name: Explorium Plans Pricing
   plan_count: 6
@@ -838,7 +837,7 @@ plans:
 - name: Explorium Price Estimates
   plan_count: 0
   slug: explorium-price-estimates
-random_paper: 17
+random_paper: 37
 rate_limits:
 - limit_count: 6
   name: Explorium Rate Limits
@@ -858,14 +857,14 @@ rules:
   slug: explorium-rules
 score:
   band: strong
-  composite: 65.6
+  composite: 65.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -875,15 +874,15 @@ score:
       weight: 0.1
     base: 65.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.6
+    uncapped: 65.91
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.3
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -897,7 +896,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.0
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -919,9 +918,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

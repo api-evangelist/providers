@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/findacopacker-co-uk/capabilities/findacopacker-co-uk-capability-edges.yml
-  title: ''
+  title: Find A Co-Packer Business Capability Map
   type: CapabilityMap
   url: capabilities/findacopacker-co-uk-capability-edges.yml
 - group: agent
@@ -163,7 +163,7 @@ overview: 'Find A Co-Packer publishes 1 API contract, indexed on the [APIs.io](h
 
 
   Find A Co-Packer''s developer surface includes authentication, getting-started guide, and 22 more developer resources.'
-random_paper: 2
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 89

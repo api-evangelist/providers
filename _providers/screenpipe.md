@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-12-12'
+  score: 37.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 3
@@ -673,23 +677,23 @@ common:
   type: DataLicense
   url: data-license/screenpipe-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/screenpipe/screenpipe
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/screenpipe/river-ai-screenpipe-training
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/screenpipe/gemini-cli-extension
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.screenpi.pe/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.screenpi.pe/.well-known/skills/index.json
 created: '2026-07-17'
@@ -901,7 +905,7 @@ plans:
 - name: Screenpipe Price Estimates
   plan_count: 0
   slug: screenpipe-price-estimates
-random_paper: 6
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -917,14 +921,14 @@ rules:
   slug: screenpipe-rules
 score:
   band: strong
-  composite: 65.2
+  composite: 65.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -934,7 +938,7 @@ score:
       weight: 0.1
     base: 62.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.19
+    uncapped: 65.4
   coverage:
     artifact_dirs: 45
     catalog_earned: 72.8
@@ -942,7 +946,7 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 35.6
@@ -950,7 +954,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 66.1
     operational_transparency: 35.7
-  previous_composite: 65.1
+  previous_composite: 65.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -974,9 +978,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

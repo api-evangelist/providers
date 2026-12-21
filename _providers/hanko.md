@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 0
@@ -237,7 +241,7 @@ common:
   url: https://www.postman.com/kinlaneapi/hanko/overview
 - group: other
   href: https://artifacts.apis.io/hanko/capabilities/hanko-capability-edges.yml
-  title: ''
+  title: Hanko Business Capability Map
   type: CapabilityMap
   url: capabilities/hanko-capability-edges.yml
 - group: agent
@@ -364,7 +368,7 @@ plans:
 - name: Hanko Plans Pricing
   plan_count: 4
   slug: hanko-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Hanko Rate Limits
@@ -383,14 +387,14 @@ rules:
   slug: hanko-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 36.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -398,9 +402,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.95
+    base: 37.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.6
+    uncapped: 36.87
   coverage:
     artifact_dirs: 19
     catalog_earned: 64.8
@@ -408,11 +412,11 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 66.9
+    contract_quality: 67.0
     developer_ergonomics: 24.4
     discoverability: 71.4
     operational_transparency: 26.2
@@ -421,7 +425,7 @@ score:
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 36.7
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     contracts:
@@ -434,9 +438,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

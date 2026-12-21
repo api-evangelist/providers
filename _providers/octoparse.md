@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 2
@@ -220,59 +224,59 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/octoparse
 - group: company
-  title: ''
+  title: Web Scraping Tool & Free Web Crawlers | Octoparse
   type: Website
   url: https://www.octoparse.com/
 - group: commercial
-  title: ''
+  title: Pricing | Octoparse
   type: Pricing
   url: https://www.octoparse.com/pricing
 - group: company
-  title: ''
+  title: Blogs about web scraping and data extraction | Octoparse
   type: Blog
   url: https://www.octoparse.com/blog
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://helpcenter.octoparse.com/en
 - group: auth
-  title: ''
+  title: Octoparse OpenAPI Document
   type: Authentication
   url: https://openapi.octoparse.com/en-US/#api-Access_Token
 - group: build
-  title: ''
+  title: Octoparse OpenAPI Document
   type: Code
   url: https://openapi.octoparse.com/en-US/#api-Sample_Code
 - group: start
-  title: ''
+  title: Web Scraping Tool & Free Web Crawlers | Octoparse
   type: Login
   url: https://identity.octoparse.com/Interlogin?lang=en-US&returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3DOctoparse%26scope%3Dopenid%2520profile%26response_type%3Dcode%26redirect_uri%3Dhttps%253A%252F%252Fwww.octoparse.com%252Flogin-callback%26nonce%3DKaF5JwpvyIJo6ZXghIrdVhJpATdf0zAYzTssKQReSvM%26state%3DmgG6bioTBesHvAP1awOmfKZlg-nMhU_1e4ZCKziFR58%26nextUrl%3Dhttps%253A%252F%252Fwww.octoparse.com%252F%26language%3Den-US
 - group: start
-  title: ''
+  title: Web Scraping Tool & Free Web Crawlers | Octoparse
   type: Signup
   url: https://identity.octoparse.com/IntersignUp
 - group: operate
-  title: ''
+  title: FAQ | Help Center
   type: FAQ
   url: https://helpcenter.octoparse.com/en/collections/3590192-faq
 - group: other
-  title: ''
+  title: Web Scraping White Papers | Octoparse
   type: WhitePapers
   url: https://service.octoparse.com/whitepapers
 - group: other
-  title: ''
+  title: Octoparse Affiliate Program | Octoparse
   type: Affiliate
   url: https://www.octoparse.com/affiliates
 - group: commercial
-  title: ''
+  title: Terms and Conditions - Octoparse terms for web scraping, data extraction, web crawling | Octoparse
   type: TermsOfService
   url: https://www.octoparse.com/terms-and-conditions
 - group: commercial
-  title: ''
+  title: Privacy Policy | Octoparse
   type: PrivacyPolicy
   url: https://www.octoparse.com/privacy-policy
 - group: other
-  title: ''
+  title: Web Scraping Customer Stories | Octoparse
   type: Customers
   url: https://www.octoparse.com/customer-stories
 - group: commercial
@@ -301,11 +305,11 @@ common:
   type: DataLicense
   url: data-license/octoparse-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/octoparse/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/octoparse/octoparse-ai-recipes
 created: '2024-11-27'
@@ -335,7 +339,7 @@ plans:
 - name: Octoparse Plans Pricing
   plan_count: 3
   slug: octoparse-plans-pricing
-random_paper: 24
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Octoparse Rate Limits
@@ -355,14 +359,14 @@ rules:
   slug: octoparse-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 40.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 15.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -372,7 +376,7 @@ score:
       weight: 0.1
     base: 41.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.34
+    uncapped: 40.56
   coverage:
     artifact_dirs: 20
     catalog_earned: 42.5
@@ -380,7 +384,7 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.3
   facets:
     access_clarity: 57.4
     contract_governance: 13.6
@@ -388,7 +392,7 @@ score:
     developer_ergonomics: 34.2
     discoverability: 64.3
     operational_transparency: 11.9
-  previous_composite: 39.2
+  previous_composite: 40.3
   provenance:
     agentic_access: derived
     contracts:
@@ -401,9 +405,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

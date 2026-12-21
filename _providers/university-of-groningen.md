@@ -10,11 +10,11 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
@@ -27,22 +27,33 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-12-12'
+  score: 31.4
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: University of Groningen Agentic Access
+  operation_count: 10
+  slug: university-of-groningen-agentic-access
+  summary_line: 10 operations
 api_count: 2
 apis:
 - description: 'The University runs its own SAML 2.0 identity provider and publishes signed federation metadata at signon.rug.nl for entityID https://signon.rug.nl/nidp/saml2/metadata. Verified live 2026-08-30: 25KB '
@@ -89,11 +100,104 @@ apis:
   description: Degree-programme search.
   name: University of Groningen Programmes API
   slug: university-of-groningen-programmes-api
-artifact_total: 25
+artifact_total: 34
 common:
+- group: agent
+  href: https://artifacts.apis.io/university-of-groningen/agentic-access/university-of-groningen-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/university-of-groningen-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-groningen/rules/university-of-groningen-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/university-of-groningen-rules.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-groningen/rules/university-of-groningen-course-catalog-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/university-of-groningen-course-catalog-rules.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-groningen/json-ld/university-of-groningen-course-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/university-of-groningen-course-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/university-of-groningen/json-ld/university-of-groningen-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/university-of-groningen-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/university-of-groningen/vocabulary/university-of-groningen-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/university-of-groningen-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/university-of-groningen/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-groningen/data-model/university-of-groningen-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/university-of-groningen-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.rug.nl/about-ug/policy-and-strategy/privacy-and-security-at-the-ug/responsible-disclosure
+- group: design
+  href: https://artifacts.apis.io/university-of-groningen/errors/university-of-groningen-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/university-of-groningen-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-groningen/conformance/university-of-groningen-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/university-of-groningen-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/university-of-groningen/well-known/university-of-groningen-wiki-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-groningen-wiki-security.txt
+- group: auth
+  href: https://artifacts.apis.io/university-of-groningen/well-known/university-of-groningen-signon-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-groningen-signon-security.txt
+- group: auth
+  href: https://artifacts.apis.io/university-of-groningen/well-known/university-of-groningen-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-groningen-security.txt
+- group: agent
+  href: https://artifacts.apis.io/university-of-groningen/well-known/university-of-groningen-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/university-of-groningen-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-groningen/hosts/university-of-groningen-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/university-of-groningen-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/university-of-groningen/integrations/university-of-groningen-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/university-of-groningen-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-groningen/vendors/university-of-groningen-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/university-of-groningen-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.rug.nl/news/
 - group: other
   href: https://artifacts.apis.io/university-of-groningen/capabilities/university-of-groningen-capability-edges.yml
-  title: ''
+  title: University of Groningen Business Capability Map
   type: CapabilityMap
   url: capabilities/university-of-groningen-capability-edges.yml
 - group: company
@@ -241,6 +345,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/university-of-groningen-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Provider documentation pages exist but no machine-readable OpenAPI/AsyncAPI/GraphQL spec was found.
+  evidence:
+  - status: 200
+    url: https://wiki.hpc.rug.nl/api-docs
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-03'
 description: 'The University of Groningen (Rijksuniversiteit Groningen, RUG/UG) is a public research university in Groningen, the Netherlands, founded in 1614. Measured honestly, it runs no API programme: there is no developer portal, no api.rug.nl, no status page, no published versioning or deprecation policy, and no first-party OpenAPI anywhere on its estate — api.rug.nl, data.rug.nl, developer.rug.nl and status.rug.nl do not resolve at all. What it does operate, on its own domain, is a small set of real programmable surfaces: the Ocasys course and degree-programme catalog, whose JSON backend at ocasys.rug.nl/api answers unauthenticated course search, full course records, programme search, faculties and controlled option lists, and emits RFC 9457 problem details on error; a keyless OAI-PMH 2.0 endpoint at pure.rug.nl/ws/oai serving 1,521,703 identifiers across six metadata profiles including OpenAIRE CERIF 1.2 with resolvable ORCID iDs; and its own SAML 2.0 identity provider at signon.rug.nl,
   registered in eduGAIN through SURFconext. Everything else that looks like a University of Groningen API is a purchase. The CRIS is Elsevier Pure, research data lives in a collection inside the shared national DataverseNL installation that DANS and SURF operate, and library discovery is OCLC WorldCat. Those are recorded here as tenant relationships, not as the University''s engineering.'
@@ -270,13 +382,35 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/university-of-groningen.png
 json_schemas:
+- name: AcademicYear
+  property_count: 3
+  slug: university-of-groningen-academic-year
+- name: Course
+  property_count: 25
+  slug: university-of-groningen-course
+- name: CourseSummary
+  property_count: 7
+  slug: university-of-groningen-course-summary
 - name: Ocasys Course
   property_count: 30
   slug: university-of-groningen-ocasys-course
 - name: Ocasys Degree Programme
   property_count: 14
   slug: university-of-groningen-ocasys-program
+- name: Option
+  property_count: 7
+  slug: university-of-groningen-option
+- name: OrganizationalUnit
+  property_count: 6
+  slug: university-of-groningen-organizational-unit
+- name: Program
+  property_count: 14
+  slug: university-of-groningen-program
 jsonld:
+- class_count: 8
+  name: University Of Groningen Context
+  property_count: 48
+  slug: university-of-groningen-context
 - class_count: 17
   name: University Of Groningen Course Context
   property_count: 4
@@ -289,15 +423,15 @@ network: true
 overview: 'University of Groningen publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Academic Years API, Courses API, OAI PMH API, and 7 more. Tagged areas include Education, Higher Education, University, Netherlands, and Europe.
 
 
-  The University of Groningen catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The University of Groningen catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  University of Groningen''s developer surface includes documentation, GitHub presence, engineering blog, support, authentication, and 29 more developer resources.'
+  University of Groningen''s developer surface includes documentation, GitHub presence, engineering blog, support, authentication, and 48 more developer resources.'
 plans:
 - name: University of Groningen Plans Pricing
   plan_count: 2
   slug: university-of-groningen-plans-pricing
-random_paper: 12
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: University of Groningen Rate Limits
@@ -314,34 +448,46 @@ rules:
     info: 0
     warn: 5
   slug: university-of-groningen-course-catalog-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: University of Groningen API Rules
+  rule_count: 59
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 3
+    warn: 2
+  slug: university-of-groningen-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.8
+      contribution: 2.99
       facet: regulatory
       mean: 18.4
-      score: 30.4
+      score: 38.3
       weight: 0.15
-    base: 38.76
+    base: 44.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.56
+    uncapped: 47.73
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 56.0
+    artifact_dirs: 32
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 7.1
   facets:
     access_clarity: 31.9
-    contract_governance: 21.2
-    contract_quality: 60.7
-    developer_ergonomics: 27.9
-    discoverability: 66.1
+    contract_governance: 31.8
+    contract_quality: 69.5
+    developer_ergonomics: 34.2
+    discoverability: 78.6
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -351,23 +497,26 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 40.7
+  previous_composite: 40.6
   provenance:
-    conformance: first-party
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 6
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 38.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -381,7 +530,7 @@ security:
 - kind: domain-security
   name: University of Groningen Domain Security
   slug: university-of-groningen-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: University of Groningen Vulnerability Disclosure
   slug: university-of-groningen-vulnerability-disclosure

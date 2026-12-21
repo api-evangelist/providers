@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -156,7 +160,7 @@ artifact_total: 23
 common:
 - group: other
   href: https://artifacts.apis.io/toolcall-click/capabilities/toolcall-click-capability-edges.yml
-  title: ''
+  title: Toolsmith Business Capability Map
   type: CapabilityMap
   url: capabilities/toolcall-click-capability-edges.yml
 - group: agent
@@ -239,14 +243,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.3
+      contribution: -2.32
       facet: regulatory
       mean: 19.5
-      score: 4.2
+      score: 4.0
       weight: 0.15
     base: 22.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.42
+    uncapped: 20.39
   coverage:
     artifact_dirs: 16
     catalog_earned: 35.8
@@ -283,9 +287,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 4.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -64,62 +68,222 @@ apis:
   baseurl_source: declared
   description: The Alerts API from Simpplr — 3 operation(s) for alerts.
   name: Simpplr Alerts API
+  phrasing_intents:
+  - id: create-a-new-alert
+    intent: Post a site-wide alert
+    question: How do I post a banner alert that everyone sees?
+  - id: search-for-alerts
+    intent: Search the site-wide alert feed
+    question: How do I find the company-wide alert that went out last week?
+  - id: update-an-alert
+    intent: Edit an existing alert
+    question: How do I change the message or link on an alert I already posted?
+  - id: delete-an-alert
+    intent: Delete an alert
+    question: How do I remove an alert I posted by mistake?
+  - id: expire-an-alert
+    intent: Expire an active alert early
+    question: How do I make an active alert stop showing before its end time?
+  phrasing_ops: 5
   slug: simpplr-alerts-api
 - baseURL: https://api.ec.simpplr.com/api
   baseurl_source: declared
   description: The Analytics API from Simpplr — 25 operation(s) for analytics.
   name: Simpplr Analytics API
+  phrasing_intents:
+  - id: app-adoption
+    intent: Get adoption data for an app
+    question: How many users adopted our app last month?
+  - id: app-adoption-average
+    intent: Get the average app adoption rate
+    question: What is the average adoption rate of our apps?
+  - id: app-adoption-1
+    intent: Get app adoption by page
+    question: How many people adopted our app on each page?
+  - id: app-page-views
+    intent: Get page views for an app
+    question: How many times were pages in our app viewed?
+  - id: campaigns
+    intent: Get social campaign analytics
+    question: How do I pull analytics for social campaigns in a date range?
+  - id: content-engagement
+    intent: Get content engagement analytics
+    question: How engaged are users with the company's content?
+  - id: content-publications
+    intent: Get content publication stats
+    question: Which content was published and how many times?
+  - id: content-referral-sources
+    intent: Get content referral sources
+    question: Which channels are driving traffic to our content?
+  phrasing_ops: 25
   slug: simpplr-analytics-api
 - baseURL: https://api.ec.simpplr.com/api
   baseurl_source: declared
   description: The Audience API from Simpplr — 2 operation(s) for audience.
   name: Simpplr Audience API
+  phrasing_intents:
+  - id: add-audience
+    intent: Create a new audience
+    question: How do I create a new audience from a list of people?
+  - id: update-audience
+    intent: Update an existing audience
+    question: How do I change the members of an audience I already created?
+  - id: delete-audience
+    intent: Delete an audience
+    question: How do I delete an audience I no longer need?
+  phrasing_ops: 3
   slug: simpplr-audience-api
 - baseURL: https://api.ec.simpplr.com/api
   baseurl_source: declared
   description: The Blogs API from Simpplr — 2 operation(s) for blogs.
   name: Simpplr Blogs API
+  phrasing_intents:
+  - id: create-a-blog
+    intent: Create a blog post
+    question: How do I publish a new blog post on a site?
+  - id: get-blog-by-id
+    intent: Get a blog post
+    question: How do I read a blog post by its ID?
+  - id: update-a-blog
+    intent: Update a blog post
+    question: How do I edit an existing blog post?
+  - id: delete-a-blog
+    intent: Delete a blog post
+    question: How do I delete a blog post?
+  phrasing_ops: 4
   slug: simpplr-blogs-api
 - baseURL: https://api.ec.simpplr.com/api
   baseurl_source: declared
   description: The Carousels API from Simpplr — 1 operation(s) for carousels.
   name: Simpplr Carousels API
+  phrasing_intents:
+  - id: get-carousel-data
+    intent: Get homepage or site carousels
+    question: How do I pull the homepage carousels for my site?
+  phrasing_ops: 1
   slug: simpplr-carousels-api
 - baseURL: https://api.ec.simpplr.com/api
   baseurl_source: declared
   description: The Contents API from Simpplr — 16 operation(s) for contents.
   name: Simpplr Contents API
+  phrasing_intents:
+  - id: search-for-contents
+    intent: Search the site's content
+    question: How do I find all the pages and events on a site?
+  - id: get-all-events
+    intent: Search all events
+    question: How do I find all events on a site?
+  - id: search-for-an-event-by-id
+    intent: Get an event by ID
+    question: How do I fetch a single event by its ID?
+  - id: get-must-read-content
+    intent: Get active must-read content
+    question: What must-read content is active right now?
+  - id: search-page-categories
+    intent: Search page categories
+    question: How do I find the page categories on a site?
+  - id: search-for-a-page-by-id
+    intent: Get a page by ID
+    question: How do I fetch a single page by its ID?
+  - id: delete-a-page-by-id
+    intent: Delete a page or album
+    question: How do I delete a page or album from a site?
+  - id: create-an-event
+    intent: Create an event
+    question: How do I post a new event on my site?
+  phrasing_ops: 17
   slug: simpplr-contents-api
 - baseURL: https://api.ec.simpplr.com/api
   baseurl_source: declared
   description: The Notifications API from Simpplr — 2 operation(s) for notifications.
   name: Simpplr Notifications API
+  phrasing_intents:
+  - id: create-a-notification
+    intent: Send a notification
+    question: How do I send a notification to a colleague?
+  - id: search-for-notifications
+    intent: Search notifications
+    question: Which notifications have I seen and actioned?
+  - id: update-a-notification
+    intent: Update or delete a notification
+    question: How do I mark a notification as actioned?
+  phrasing_ops: 3
   slug: simpplr-notifications-api
 - baseURL: https://api.ec.simpplr.com/api
   baseurl_source: declared
   description: The People API from Simpplr — 2 operation(s) for people.
   name: Simpplr People API
+  phrasing_intents:
+  - id: search-for-people
+    intent: Search people in the organisation
+    question: How do I find people in a particular department or location?
+  - id: update-people
+    intent: Update a person's profile
+    question: How do I change an employee's manager or department?
+  phrasing_ops: 2
   slug: simpplr-people-api
 - baseURL: https://api.ec.simpplr.com/api
   baseurl_source: declared
   description: The Search API from Simpplr — 3 operation(s) for search.
   name: Simpplr Search API
+  phrasing_intents:
+  - id: search-within-a-section
+    intent: Search a section for content
+    question: Can I search Site, Top, File, User and Content sections for a term?
+  - id: autocomplete
+    intent: Get search term autocomplete suggestions
+    question: What suggestions come up when I type a few letters in the search box?
+  - id: search-within-feed
+    intent: Search the user's feed
+    question: Can I search my own feed for posts?
+  phrasing_ops: 3
   slug: simpplr-search-api
 - baseURL: https://api.ec.simpplr.com/api
   baseurl_source: declared
   description: The Simpplr Api Gw Search People By Id API from Simpplr — 1 operation(s) for simpplr api gw search people by id.
   name: Simpplr Simpplr Api Gw Search People By Id API
+  phrasing_intents:
+  - id: search-for-people-by-people-id
+    intent: Look up a person by ID
+    question: How do I find a Simpplr person using their PeopleId?
+  phrasing_ops: 1
   slug: simpplr-simpplr-api-gw-search-people-by-id-api
 - baseURL: https://api.ec.simpplr.com/api
   baseurl_source: declared
   description: The Sites API from Simpplr — 6 operation(s) for sites.
   name: Simpplr Sites API
+  phrasing_intents:
+  - id: create-a-site
+    intent: Create a Site
+    question: How do I create a new Site?
+  - id: search-for-sites
+    intent: Search Sites
+    question: Which Sites exist in a given category?
+  - id: update-site-as-active
+    intent: Activate Sites
+    question: How do I activate several Sites at once?
+  - id: get-site-by-id
+    intent: Get a Site
+    question: What are the details of one Site?
+  - id: update-a-site
+    intent: Update a Site
+    question: How do I rename an existing Site?
+  - id: add-a-follower-to-a-site
+    intent: Add a Follower to a Site
+    question: How do I follow a Site?
+  - id: remove-a-follower-from-a-site
+    intent: Remove a Follower from a Site
+    question: How do I unfollow a Site?
+  - id: search-for-site-by-id
+    intent: List files in a Site
+    question: What files are stored in a Site?
+  phrasing_ops: 10
   slug: simpplr-sites-api
 artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/simpplr/capabilities/simpplr-capability-edges.yml
-  title: ''
+  title: Simpplr Business Capability Map
   type: CapabilityMap
   url: capabilities/simpplr-capability-edges.yml
 - group: commercial
@@ -204,6 +368,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://developer.simpplr.com/reference/authenticating-via-an-external-application
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.simpplr.com/integrations-apis/
 - group: operate
   title: ''
   type: Support
@@ -322,12 +490,12 @@ overview: 'Simpplr publishes 8 API contracts, indexed on the [APIs.io](https://a
   The Simpplr catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Simpplr''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  Simpplr''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Simpplr Plans Pricing
   plan_count: 1
   slug: simpplr-plans-pricing
-random_paper: 19
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -343,14 +511,14 @@ rules:
   slug: simpplr-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 55.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.95
+      contribution: 4.23
       facet: regulatory
       mean: 18.8
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -360,15 +528,15 @@ score:
       weight: 0.1
     base: 51.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.92
+    uncapped: 55.2
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
@@ -383,7 +551,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.2
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -398,9 +566,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

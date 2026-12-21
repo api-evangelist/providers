@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-12-12'
+  score: 49.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -84,7 +88,7 @@ artifact_total: 32
 common:
 - group: other
   href: https://artifacts.apis.io/evaboot-com/capabilities/evaboot-com-capability-edges.yml
-  title: ''
+  title: Evaboot Business Capability Map
   type: CapabilityMap
   url: capabilities/evaboot-com-capability-edges.yml
 - group: agent
@@ -237,147 +241,147 @@ common:
   type: DataLicense
   url: data-license/evaboot-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/evaboot-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/prospecting-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/c-suite-list-builder
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/no-code-lead-generation
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-driven-lead-scoring
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/unlimited-leads-system
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-sales-follow-up
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/openai-decisions-vs-jev
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-sdr-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-lead-finder
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/firmographic-icp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-prospecting-team
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/outbound-agent-scorecard
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-sdr-project
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/lookalike-prospect-list
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-call-prep-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/daily-lead-pipeline
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/cold-outreach-prompts
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-sdr-cost-model
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-bdr-pilot
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-lead-enrichment
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-abm-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-account-research-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-linkedin-connection-notes
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-cold-email-writer
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-prospecting-brief
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/ai-bdr-reply-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/staffing-client-finder
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/msp-prospect-finder
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/intent-signal-scorer
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/startup-finder
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/mcp-vs-api-prospecting
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/buying-signals-prospect-list
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/n8n-linkedin-crm-sync
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/evaboot-labs/b2b-list-freshness-check
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://evaboot.com/.well-known/agent-skills/index.json
 coverage:
@@ -477,7 +481,7 @@ plans:
 - name: Evaboot Plans Pricing
   plan_count: 2
   slug: evaboot-com-plans-pricing
-random_paper: 24
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -493,14 +497,14 @@ rules:
   slug: evaboot-com-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 58.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -510,15 +514,15 @@ score:
       weight: 0.1
     base: 54.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.53
+    uncapped: 58.71
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
@@ -532,7 +536,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.2
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -548,9 +552,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

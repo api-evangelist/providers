@@ -4,6 +4,6 @@ layout: provider
 name: curama
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 33
 slug: curama
 ---

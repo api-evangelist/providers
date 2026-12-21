@@ -27,35 +27,46 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.kenaitx.com/terms-of-service/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.kenaitx.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.kenaitx.com/news/
 - group: other
   href: https://artifacts.apis.io/kenai-therapeutics/hosts/kenai-therapeutics-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/kenai-therapeutics-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/kenai-therapeutics/vendors/kenai-therapeutics-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/kenai-therapeutics-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/kenai-therapeutics/security/kenai-therapeutics-domain-security.yml
   title: ''
@@ -64,51 +75,55 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.nasdaqprivatemarket.com/
+  url: https://www.kenaitx.com
 coverage:
-  checked: '2026-12-05'
-  detail: The public website returns an error page and no API documentation or spec endpoints are available.
+  checked: '2026-12-19'
+  detail: Kenai Therapeutics website does not expose any API documentation or machine‑readable contract.
   evidence:
-  - status: 200
-    url: https://kenai-therapeutics.com
-  reason: not-a-software-company
+  - status: error
+    url: https://kenai.com
+  - status: error
+    url: https://www.kenai.com
+  reason: no-developer-program
   state: none
 created: '2026-12-05'
-description: 'Kenai Therapeutics is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Kenai Therapeutics advances stem cell-based treatments for neurological disorders such as Parkinson's disease, focusing on neuron replacement therapies with promising preclinical results. The company aims to pioneer next‑generation approaches to cure neurological conditions through innovative stem cell technologies and rigorous research.
+image: https://www.kenaitx.com/wp-content/uploads/2026/10/social-img.png
 layout: provider
 modified: '2026-12-05'
 name: Kenai Therapeutics
 nav: Providers
 network: true
-overview: Kenai Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 14
+overview: Kenai Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Biotechnology, Stem-Cell, Neurology, Therapeutics, and Research.
+random_paper: 22
 score:
   band: minimal
-  composite: 0.4
+  composite: 7.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.83
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 9.6
       weight: 0.15
-    base: 2.68
+    base: 8.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 7.58
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 7.2
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 50.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -116,17 +131,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-  provenance: null
+  previous_composite: 0.4
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -136,9 +152,13 @@ security:
 - kind: domain-security
   name: Kenai Therapeutics Domain Security
   slug: kenai-therapeutics-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: kenai-therapeutics
 tags:
-- Company
-website: https://www.nasdaqprivatemarket.com/
+- Biotechnology
+- Stem-Cell
+- Neurology
+- Therapeutics
+- Research
+website: https://www.kenaitx.com
 ---

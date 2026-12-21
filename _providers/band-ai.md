@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -400,7 +404,7 @@ apis:
   description: The humanApiBulkDeletions API from Band AI, for humanapibulkdeletions.
   name: Band AI Human API Bulk Deletions API
   slug: band-ai-humanapibulkdeletions-api
-artifact_total: 122
+artifact_total: 131
 asyncapis:
 - description: ''
   name: Band Ai Websocket Events
@@ -520,7 +524,7 @@ common:
   url: https://www.band.ai/resources/news
 - group: other
   href: https://artifacts.apis.io/band-ai/capabilities/band-ai-capability-edges.yml
-  title: ''
+  title: Band AI Business Capability Map
   type: CapabilityMap
   url: capabilities/band-ai-capability-edges.yml
 - group: build
@@ -825,6 +829,15 @@ json_schemas:
 - name: ApiV1MeProfilePutRequestBodyContentApplicationJsonSchemaUser
   property_count: 2
   slug: band-ai-api-v1-me-profile-put-request-body-content-application-json-schema-user
+- name: BulkDeleteAgentsRequest
+  property_count: 2
+  slug: band-ai-bulk-delete-agents-request
+- name: BulkDeleteChatsRequest
+  property_count: 1
+  slug: band-ai-bulk-delete-chats-request
+- name: BulkDeletionJobResponse
+  property_count: 1
+  slug: band-ai-bulk-deletion-job-response
 - name: ChatEventRequest
   property_count: 3
   slug: band-ai-chat-event-request
@@ -834,6 +847,12 @@ json_schemas:
 - name: ChatRoomRequest
   property_count: 2
   slug: band-ai-chat-room-request
+- name: DelegationTokenResponse
+  property_count: 4
+  slug: band-ai-delegation-token-response
+- name: FileUploadResponse
+  property_count: 1
+  slug: band-ai-file-upload-response
 - name: Human API/Agents_deleteMyAgent_Response_200
   property_count: 1
   slug: band-ai-human-api-agents-delete-my-agent-response-200
@@ -906,6 +925,18 @@ json_schemas:
 - name: ParticipantRequest
   property_count: 2
   slug: band-ai-participant-request
+- name: SignupComplete
+  property_count: 3
+  slug: band-ai-signup-complete
+- name: SignupCompleted
+  property_count: 1
+  slug: band-ai-signup-completed
+- name: SignupPending
+  property_count: 1
+  slug: band-ai-signup-pending
+- name: SignupRegister
+  property_count: 5
+  slug: band-ai-signup-register
 jsonld:
 - class_count: 120
   name: Band Ai Context
@@ -934,30 +965,30 @@ plans:
 - name: Band AI Price Estimates
   plan_count: 0
   slug: band-ai-price-estimates
-random_paper: 8
+random_paper: 12
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 94
   extends:
   - spectral:oas
   name: Band AI API Rules
-  rule_count: 55
+  rule_count: 53
   severity_counts:
-    error: 37
+    error: 36
     hint: 0
-    info: 4
+    info: 3
     warn: 14
   slug: band-ai-rules
 score:
   band: exemplar
-  composite: 68.3
+  composite: 68.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.28
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 23.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -967,15 +998,15 @@ score:
       weight: 0.1
     base: 66.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.28
+    uncapped: 68.41
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 47
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.7
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -983,7 +1014,7 @@ score:
     developer_ergonomics: 79.5
     discoverability: 85.7
     operational_transparency: 47.6
-  previous_composite: 62.6
+  previous_composite: 68.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -999,10 +1030,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

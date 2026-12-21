@@ -38,7 +38,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/flightdelayhq-com/capabilities/flightdelayhq-com-capability-edges.yml
-  title: ''
+  title: FlightDelayHQ Business Capability Map
   type: CapabilityMap
   url: capabilities/flightdelayhq-com-capability-edges.yml
 - group: agent
@@ -160,7 +160,7 @@ overview: 'FlightDelayHQ publishes 1 API contract, indexed on the [APIs.io](http
 
 
   FlightDelayHQ''s developer surface includes authentication, documentation, and 20 more developer resources.'
-random_paper: 10
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 94

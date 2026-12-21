@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 101
 apis:
 - baseURL: https://api.wisprflow.ai
@@ -300,7 +304,7 @@ apis:
   description: The Wispr Backend API from Wispr AI — 1 operation(s) for wispr backend.
   name: Wispr AI Wispr Backend API
   slug: wisprflow-ai-wispr-backend-api
-artifact_total: 108
+artifact_total: 109
 collections:
 - collection_type: open
   name: Wispr Backend Analytics API
@@ -453,6 +457,11 @@ collections:
   name: Analytics Wispr Backend API
   slug: open-wispr-ai-wispr-backend-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/wisprflow-ai/security/wisprflow-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/wisprflow-ai-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/wisprflow-ai/plans/wispr-ai-plans-pricing.yml
   title: ''
@@ -460,7 +469,7 @@ common:
   url: plans/wispr-ai-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/wisprflow-ai/capabilities/wispr-ai-capability-edges.yml
-  title: ''
+  title: Wispr AI Business Capability Map
   type: CapabilityMap
   url: capabilities/wispr-ai-capability-edges.yml
 - group: company
@@ -635,7 +644,7 @@ network: true
 overview: 'Wispr AI publishes 101 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Analytics API, Analytics Registry API, Attribution Tracking API, and 47 more. Tagged areas include Company, Voice, Speech-to-Text, Dictation, and Artificial Intelligence.
 
 
-  Wispr AI''s developer surface includes engineering blog, pricing, support, signup flow, changelog, authentication, and 31 more developer resources.'
+  Wispr AI''s developer surface includes engineering blog, pricing, support, signup flow, changelog, authentication, and 32 more developer resources.'
 plans:
 - name: Wispr Ai Plans Pricing
   plan_count: 6
@@ -643,35 +652,35 @@ plans:
 - name: Wispr AI Plans Pricing
   plan_count: 6
   slug: wisprflow-ai-plans-pricing
-random_paper: 20
+random_paper: 12
 score:
   band: strong
-  composite: 59.8
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 3.02
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 35.2
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 51.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.82
+    uncapped: 57.42
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.4
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
@@ -679,7 +688,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 78.6
     operational_transparency: 35.7
-  previous_composite: 60.0
+  previous_composite: 59.8
   provenance:
     conformance: first-party
     contracts:
@@ -698,13 +707,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/wisprflow-ai/wispr-ai-2026-08-17T130429.png
 security:
 - kind: authentication
@@ -714,6 +723,10 @@ security:
 - kind: domain-security
   name: Wispr Ai Domain Security
   slug: wispr-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: domain-security
+  name: Wispr AI Domain Security
+  slug: wisprflow-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Wispr Ai Vulnerability Disclosure

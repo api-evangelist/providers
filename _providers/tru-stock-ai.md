@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Tru-Stock AI API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-27); not the provider's own document.
@@ -53,7 +57,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/tru-stock-ai/capabilities/tru-stock-ai-capability-edges.yml
-  title: ''
+  title: Tru-Stock AI Business Capability Map
   type: CapabilityMap
   url: capabilities/tru-stock-ai-capability-edges.yml
 - group: commercial
@@ -202,7 +206,7 @@ plans:
 - name: Tru-Stock AI Plans Pricing
   plan_count: 4
   slug: tru-stock-ai-plans-pricing
-random_paper: 11
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -218,26 +222,26 @@ rules:
   slug: tru-stock-ai-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 35.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.44
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 24.7
       weight: 0.15
     base: 33.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.03
+    uncapped: 35.33
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -245,7 +249,7 @@ score:
     developer_ergonomics: 16.3
     discoverability: 57.1
     operational_transparency: 23.8
-  previous_composite: 35.1
+  previous_composite: 35.0
   provenance:
     conformance: derived
     contracts:
@@ -259,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

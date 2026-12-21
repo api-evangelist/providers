@@ -20,33 +20,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-21'
+  score: 45.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Magistry AI operating system REST API referenced from the developer portal.
@@ -61,6 +68,11 @@ asyncapis:
   name: Magistry Io Webhooks
   slug: magistry-io-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/magistry-io/capabilities/magistry-io-capability-edges.yml
+  title: Magistry Business Capability Map
+  type: CapabilityMap
+  url: capabilities/magistry-io-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/magistry-io/rate-limits/magistry-io-rate-limits.yml
   title: ''
@@ -285,7 +297,7 @@ overview: 'Magistry is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Magistry catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Magistry''s developer surface includes authentication, support, changelog, getting-started guide, API reference, pricing, engineering blog, and 32 more developer resources.'
+  Magistry''s developer surface includes authentication, support, changelog, getting-started guide, API reference, pricing, engineering blog, and 33 more developer resources.'
 plans:
 - name: Magistry Plans Pricing
   plan_count: 4
@@ -310,32 +322,48 @@ rules:
   slug: magistry-io-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 58.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
-    base: 55.19
+    base: 55.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.83
+    uncapped: 58.7
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 35.0
-    developer_ergonomics: 54.0
-    discoverability: 69.6
+    contract_quality: 35.7
+    developer_ergonomics: 52.8
+    discoverability: 76.8
     operational_transparency: 85.7
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - netherlands
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - benelux
+    - europe
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.5
   provenance:
     conformance: derived
     contracts:
@@ -350,13 +378,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/magistry-io/magistry-io-2026-12-08T225741.png
 security:
 - kind: authentication
   name: Magistry Authentication

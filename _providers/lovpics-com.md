@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 229
   human_in_the_loop: 1
@@ -394,7 +398,7 @@ artifact_total: 84
 common:
 - group: other
   href: https://artifacts.apis.io/lovpics-com/capabilities/lovpics-com-capability-edges.yml
-  title: ''
+  title: LovPics Business Capability Map
   type: CapabilityMap
   url: capabilities/lovpics-com-capability-edges.yml
 - group: agent
@@ -503,11 +507,6 @@ common:
   title: ''
   type: Website
   url: https://lovpics.com/
-- group: docs
-  href: https://artifacts.apis.io/lovpics-com/openapi/lovpics-com-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/lovpics-com-openapi.json
 created: '2026-11-17'
 description: LovPics is an AI visual production platform for eCommerce brands, D2C fashion labels, agencies, and sellers. It creates AI‑generated product photos, fashion shoots, banners, 360° visuals, videos, and marketing creatives without traditional photoshoots, offering studio‑grade exports up to 4K, multilingual support, and marketplace‑specific guardrails, promising up to 90% cost savings and 3‑minute turnaround.
 image: https://lovpics.com/lovpics-logo.png
@@ -546,7 +545,7 @@ overview: 'LovPics publishes 1 API contract, indexed on the [APIs.io](https://ap
   The LovPics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LovPics'' developer surface includes authentication, pricing, engineering blog, getting-started guide, and 21 more developer resources.'
+  LovPics'' developer surface includes authentication, pricing, engineering blog, getting-started guide, and 20 more developer resources.'
 plans:
 - name: LovPics Plans Pricing
   plan_count: 3
@@ -571,10 +570,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: -0.08
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -584,15 +583,15 @@ score:
       weight: 0.1
     base: 42.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.02
+    uncapped: 44.03
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -606,7 +605,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.5
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -622,9 +621,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

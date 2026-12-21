@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -59,57 +63,158 @@ apis:
   baseurl_source: declared
   description: The Audiences API from Conversion — 1 operation(s) for audiences.
   name: Conversion Audiences API
+  phrasing_intents:
+  - id: addContactToAudience
+    intent: Add a contact to a static audience
+    question: How do I add a user to a static audience by email?
+  - id: removeContactFromAudience
+    intent: Remove a contact from a static audience
+    question: How do I take a user out of a static audience without deleting them?
+  phrasing_ops: 2
   slug: conversion-audiences-api
 - baseURL: https://pub-api.conversion.ai/api
   baseurl_source: declared
   description: The Campaigns API from Conversion — 4 operation(s) for campaigns.
   name: Conversion Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List custom campaigns
+    question: Which custom campaigns do I have set up?
+  - id: getCampaign
+    intent: Get a custom campaign
+    question: What status progression does a campaign use?
+  - id: addCampaignMember
+    intent: Add a member to a campaign
+    question: How do I add a single contact to a campaign by email?
+  - id: batchAddCampaignMembers
+    intent: Add many members to a campaign
+    question: Can I add up to 200 contacts to a campaign in one request?
+  phrasing_ops: 4
   slug: conversion-campaigns-api
 - baseURL: https://pub-api.conversion.ai/api
   baseurl_source: declared
   description: The Contacts API from Conversion — 2 operation(s) for contacts.
   name: Conversion Contacts API
+  phrasing_intents:
+  - id: upsertContact
+    intent: Create or update a contact
+    question: How do I create a new contact or update an existing one?
+  - id: getContact
+    intent: Look up a contact by email
+    question: How do I find a contact's details when I only have their email address?
+  - id: batchUpsertContacts
+    intent: Create or update many contacts at once
+    question: Can I upsert a batch of contacts and add the successful ones to an audience?
+  phrasing_ops: 3
   slug: conversion-contacts-api
 - baseURL: https://pub-api.conversion.ai/api
   baseurl_source: declared
   description: The Custom Objects API from Conversion — 1 operation(s) for custom objects.
   name: Conversion Custom Objects API
+  phrasing_intents:
+  - id: batchUpsertCustomObjectRecords
+    intent: Create or update custom object records in bulk
+    question: How do I upsert up to 200 records of a custom object in one request?
+  phrasing_ops: 1
   slug: conversion-custom-objects-api
 - baseURL: https://pub-api.conversion.ai/api
   baseurl_source: declared
   description: The Events API from Conversion — 2 operation(s) for events.
   name: Conversion Events API
+  phrasing_intents:
+  - id: trackEvent
+    intent: Record a custom event for a contact
+    question: How do I record a custom event like an order completion for a user?
+  - id: batchTrackEvents
+    intent: Record up to 200 custom events at once
+    question: Can I send many custom events in one request?
+  phrasing_ops: 2
   slug: conversion-events-api
 - baseURL: https://pub-api.conversion.ai/api
   baseurl_source: declared
   description: The Exports API from Conversion — 10 operation(s) for exports.
   name: Conversion Exports API
+  phrasing_intents:
+  - id: exportContacts
+    intent: Export contacts
+    question: How do I sync my contacts out of Conversion?
+  - id: exportEmailEvents
+    intent: Export email engagement events
+    question: How do I export email opens and clicks?
+  - id: exportCustomEvents
+    intent: Export custom events
+    question: How do I export custom events from a time range?
+  - id: exportContactEvents
+    intent: Export contact events
+    question: How do I export email, page visit and form submission events?
+  - id: exportCampaigns
+    intent: Export campaigns
+    question: How do I export all campaigns?
+  - id: exportCampaignTypes
+    intent: Export campaign types
+    question: How do I export campaign types with their statuses?
+  - id: exportWorkflows
+    intent: Export workflows
+    question: How do I export workflows?
+  - id: exportAudiences
+    intent: Export audiences
+    question: How do I export audiences?
+  phrasing_ops: 10
   slug: conversion-exports-api
 - baseURL: https://pub-api.conversion.ai/api
   baseurl_source: declared
   description: The Fields API from Conversion — 2 operation(s) for fields.
   name: Conversion Fields API
+  phrasing_intents:
+  - id: listFields
+    intent: List field definitions
+    question: What fields are defined on a standard object?
+  - id: createField
+    intent: Create a field on an object
+    question: How do I add a new field to a standard object?
+  - id: createRelationshipField
+    intent: Create a field linking two objects
+    question: How do I create a field that links records from one object to another?
+  phrasing_ops: 3
   slug: conversion-fields-api
 - baseURL: https://pub-api.conversion.ai/api
   baseurl_source: declared
   description: The Forms API from Conversion — 2 operation(s) for forms.
   name: Conversion Forms API
+  phrasing_intents:
+  - id: listForms
+    intent: List tracked forms
+    question: Which Conversion-native forms are tracked and published?
+  - id: getForm
+    intent: Get a tracked form
+    question: What fields and options does a tracked form have?
+  phrasing_ops: 2
   slug: conversion-forms-api
 - baseURL: https://pub-api.conversion.ai/api
   baseurl_source: declared
   description: The Full Delete API from Conversion — 1 operation(s) for full delete.
   name: Conversion Full Delete API
+  phrasing_intents:
+  - id: fullDelete
+    intent: Permanently delete a contact and suppress identifiers
+    question: How do I erase a customer's personal data for GDPR or CCPA?
+  phrasing_ops: 1
   slug: conversion-full-delete-api
 - baseURL: https://pub-api.conversion.ai/api
   baseurl_source: declared
   description: The Workflows API from Conversion — 1 operation(s) for workflows.
   name: Conversion Workflows API
+  phrasing_intents:
+  - id: triggerWorkflow
+    intent: Trigger an API-triggered workflow
+    question: How do I fire an API-triggered workflow for a contact?
+  phrasing_ops: 1
   slug: conversion-workflows-api
 artifact_total: 24
 common:
 - group: other
   href: https://artifacts.apis.io/conversion/capabilities/conversion-capability-edges.yml
-  title: ''
+  title: Conversion Business Capability Map
   type: CapabilityMap
   url: capabilities/conversion-capability-edges.yml
 - group: agent
@@ -314,11 +419,11 @@ common:
   type: DataLicense
   url: data-license/conversion-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.conversion.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.conversion.ai/.well-known/skills/index.json
 created: '2026-10-29'
@@ -364,7 +469,7 @@ overview: 'Conversion publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   Conversion''s developer surface includes changelog, sandbox, authentication, support, documentation, API reference, getting-started guide, and 39 more developer resources.'
-random_paper: 2
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -380,14 +485,14 @@ rules:
   slug: conversion-rules
 score:
   band: strong
-  composite: 61.9
+  composite: 62.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 2.09
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 29.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -397,7 +502,7 @@ score:
       weight: 0.1
     base: 57.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.91
+    uncapped: 62.16
   coverage:
     artifact_dirs: 39
     catalog_earned: 62.8
@@ -405,7 +510,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
@@ -419,7 +524,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.2
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -435,9 +540,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

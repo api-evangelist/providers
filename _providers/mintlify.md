@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.4
-  scored_at: '2026-12-12'
+  score: 51.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -280,119 +284,119 @@ common:
   type: Authentication
   url: authentication/mintlify-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://www.mintlify.com/blog/skill-md
 - group: company
-  title: ''
+  title: Mintlify - The Intelligent Documentation Platform
   type: Website
   url: https://www.mintlify.com/
 - group: other
-  title: ''
+  title: Customers - Mintlify
   type: Customers
   url: https://www.mintlify.com/customers
 - group: company
-  title: ''
+  title: Blog - Mintlify
   type: Blog
   url: https://www.mintlify.com/blog
 - group: commercial
-  title: ''
+  title: Pricing - Mintlify
   type: Pricing
   url: https://www.mintlify.com/pricing
 - group: docs
-  title: ''
+  title: Introduction - Mintlify Guides
   type: Guide
   url: https://www.mintlify.com/guides/introduction
 - group: docs
-  title: ''
+  title: Introduction - Mintlify
   type: Documentation
   url: https://www.mintlify.com/docs/api/introduction
 - group: operate
-  title: ''
+  title: Product updates - Mintlify
   type: ChangeLog
   url: https://www.mintlify.com/docs/changelog
 - group: start
-  title: ''
+  title: Sign Up - Mintlify
   type: Signup
   url: https://dashboard.mintlify.com/signup
 - group: start
-  title: ''
+  title: Login - Mintlify
   type: Login
   url: https://dashboard.mintlify.com/login
 - group: start
-  title: ''
+  title: Quickstart - Mintlify
   type: GettingStarted
   url: https://www.mintlify.com/docs/quickstart
 - group: operate
-  title: ''
+  title: Status - Mintlify
   type: StatusPage
   url: https://status.mintlify.com/
 - group: build
-  title: ''
+  title: GitHub Organization - Mintlify
   type: GitHub
   url: https://github.com/mintlify
 - group: company
-  title: ''
+  title: LinkedIn - Mintlify
   type: LinkedIn
   url: https://www.linkedin.com/company/mintlify/posts
 - group: company
-  title: ''
+  title: Twitter - Mintlify
   type: Twitter
   url: https://x.com/mintlify
 - group: commercial
-  title: ''
+  title: Privacy Policy - Mintlify
   type: PrivacyPolicy
   url: https://www.mintlify.com/legal/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service - Mintlify
   type: TermsOfService
   url: https://www.mintlify.com/legal/terms
 - group: auth
-  title: ''
+  title: Security - Mintlify
   type: Security
   url: https://security.mintlify.com
 - group: operate
-  title: ''
+  title: Support - Mintlify
   type: Support
   url: https://www.mintlify.com/docs/contact-support
 - group: other
-  title: ''
+  title: Enterprise - Mintlify
   type: Enterprise
   url: https://www.mintlify.com/enterprise
 - group: other
-  title: ''
+  title: Startups - Mintlify
   type: Startups
   url: https://www.mintlify.com/startups
 - group: other
-  title: ''
+  title: Open Source Program - Mintlify
   type: OpenSource
   url: https://www.mintlify.com/oss-program
 - group: operate
-  title: ''
+  title: Contact Sales - Mintlify
   type: SalesContact
   url: https://www.mintlify.com/contact/sales
 - group: company
-  title: ''
+  title: Careers - Mintlify
   type: Careers
   url: https://www.mintlify.com/careers
 - group: other
-  title: ''
+  title: Wall of Love - Mintlify
   type: Testimonials
   url: https://www.mintlify.com/wall-of-love
 - group: operate
-  title: ''
+  title: Switch to Mintlify
   type: Migration
   url: https://www.mintlify.com/switch
 - group: auth
-  title: ''
+  title: Responsible Disclosure - Mintlify
   type: ResponsibleDisclosure
   url: https://www.mintlify.com/security/responsible-disclosure
 - group: learn
-  title: ''
+  title: YouTube - Mintlify
   type: YouTube
   url: https://www.youtube.com/@GetMintlify/videos
 - group: agent
-  title: ''
+  title: LLMs.txt - Mintlify
   type: LlmsText
   url: https://www.mintlify.com/docs/llms.txt
 - group: commercial
@@ -421,19 +425,19 @@ common:
   type: DataLicense
   url: data-license/mintlify-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mintlify/agent-traffic
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mintlify/mintlify-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mintlify/codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mintlify/cursor-plugin
 coverage:
@@ -524,7 +528,7 @@ plans:
 - name: Mintlify Price Estimates
   plan_count: 0
   slug: mintlify-price-estimates
-random_paper: 8
+random_paper: 36
 rate_limits:
 - limit_count: 3
   name: Mintlify Rate Limits
@@ -555,14 +559,14 @@ rules:
   slug: mintlify-rules
 score:
   band: strong
-  composite: 64.7
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.88
+      contribution: 2.12
       facet: regulatory
       mean: 17.9
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -572,7 +576,7 @@ score:
       weight: 0.1
     base: 63.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.71
+    uncapped: 64.95
   coverage:
     artifact_dirs: 46
     catalog_earned: 79.0
@@ -580,7 +584,7 @@ score:
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.3
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -588,7 +592,7 @@ score:
     developer_ergonomics: 58.7
     discoverability: 66.7
     operational_transparency: 59.5
-  previous_composite: 66.5
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -604,9 +608,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

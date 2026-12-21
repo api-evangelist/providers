@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: mostly
+    operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-12-12'
+  score: 23.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -70,16 +74,6 @@ apis:
     question: How do I turn a piece of text into vector embeddings?
   phrasing_ops: 1
   slug: qwen-embeddings-api
-- baseURL: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
-  baseurl_source: declared
-  description: The Models API from Qwen — 1 operation(s) for models.
-  name: Qwen Models API
-  phrasing_intents:
-  - id: listModels
-    intent: List available Qwen models
-    question: Which Qwen models can I call through Model Studio?
-  phrasing_ops: 1
-  slug: qwen-models-api
 - baseURL: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
   baseurl_source: declared
   description: The Compatible Mode API from Qwen, for compatible mode.
@@ -145,11 +139,21 @@ apis:
   description: The Chat Completions API from Qwen, for chat completions.
   name: Qwen Chat Completions API
   phrasing_intents:
-  - id: createChatCompletion
+  - id: chat_completions_chat_completions_post
     intent: Get a chat completion from Qwen
     question: How do I send a chat message to Qwen and get a reply?
   phrasing_ops: 1
   slug: qwen-chat-completions-api
+- baseURL: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+  baseurl_source: declared
+  description: The Models API from Qwen, for models.
+  name: Qwen Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List available Qwen models
+    question: Which Qwen models can I call through Model Studio?
+  phrasing_ops: 1
+  slug: qwen-models-api
 artifact_total: 29
 collections:
 - collection_type: open
@@ -227,7 +231,7 @@ common:
   url: packages/qwen-packages.yml
 - group: other
   href: https://artifacts.apis.io/qwen/capabilities/qwen-capability-edges.yml
-  title: ''
+  title: Qwen Business Capability Map
   type: CapabilityMap
   url: capabilities/qwen-capability-edges.yml
 - group: agent
@@ -281,23 +285,23 @@ common:
   type: Blog
   url: https://qwenlm.github.io/blog/index.xml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/qwenlm/qwen-code
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/qwenlm/Qwen-MM-Plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/qwenlm/Qwen-Live-Delivery-Plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/qwenlm/open-computer-use
 created: '2026-05-08'
-description: Qwen is Alibaba's large language model family, including Qwen3-Max, Qwen3.5-Plus, Qwen3.5-Flash, Qwen3-VL (vision), Qwen-Coder, Qwen-Audio, and Qwen open-source weights. APIs are exposed via Alibaba Cloud Model Studio (DashScope) with per-token pricing across multiple regions. The qwen.ai consumer site fronts the chat product.
+description: Qwen is Alibaba's large language model family, offering a range of powerful AI models such as Qwen3-Max, Qwen3.5-Plus, Qwen3.5-Flash, Qwen3-VL for vision, Qwen-Coder for code generation, and Qwen-Audio for speech tasks. These models are available through Alibaba Cloud Model Studio (DashScope) with flexible per‑token pricing across global regions. The qwen.ai consumer portal provides an interactive chat experience, while developers can integrate the models via RESTful APIs for chat completions, multimodal vision, embeddings, audio synthesis, image and video generation, function calling, and tool use. Documentation, pricing details, and SDKs are hosted on Alibaba Cloud and the official Qwen website.
 finops:
 - has_sources: true
   method: generated
@@ -317,7 +321,7 @@ modified: '2026-05-08'
 name: Qwen
 nav: Providers
 network: true
-overview: 'Qwen publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Embeddings API, Models API, Compatible Mode API, and 13 more. Tagged areas include Artificial Intelligence, LLM, Inference, Open Source, and Alibaba.
+overview: 'Qwen publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Embeddings API, Compatible Mode API, Entitlement API, and 13 more. Tagged areas include Artificial Intelligence, LLM, Inference, Open Source, and Alibaba.
 
 
   The Qwen catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -328,34 +332,34 @@ plans:
 - name: Qwen Plans Pricing
   plan_count: 3
   slug: qwen-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Qwen Rate Limits
   slug: qwen-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 86
+  effective_rule_count: 90
   extends:
   - spectral:oas
   name: Qwen API Rules
-  rule_count: 45
+  rule_count: 49
   severity_counts:
-    error: 39
+    error: 41
     hint: 0
-    info: 1
-    warn: 5
+    info: 2
+    warn: 6
   slug: qwen-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 32.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.18
+      contribution: -0.79
       facet: regulatory
       mean: 17.9
-      score: 10.0
+      score: 12.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -363,32 +367,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.62
+    base: 34.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.73
+    uncapped: 32.85
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 1.1
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 45.3
+    contract_quality: 48.2
     developer_ergonomics: 32.0
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 29.6
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 20.0
+      callable: 6.7
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 86.7
       total: 15
     mcp: derived
     skills: derived
@@ -397,9 +401,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

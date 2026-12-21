@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.5
-  scored_at: '2026-12-12'
+  score: 62.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -1196,7 +1200,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/scvd-store/capabilities/scvd-store-capability-edges.yml
-  title: ''
+  title: SCVD General Store Business Capability Map
   type: CapabilityMap
   url: capabilities/scvd-store-capability-edges.yml
 - group: other
@@ -1230,7 +1234,7 @@ common:
   type: Sandbox
   url: sandbox/scvd-store-sandbox.yml
 - group: start
-  title: ''
+  title: The Practice Counter
   type: Sandbox
   url: https://scvd.store/try
 - group: commercial
@@ -1285,7 +1289,7 @@ common:
   type: ChangeLog
   url: changelog/scvd-store-changelog.yml
 - group: operate
-  title: ''
+  title: Corrections (dated Atom feed)
   type: ChangeLog
   url: https://scvd.store/feeds/corrections.xml
 - group: agent
@@ -1294,7 +1298,7 @@ common:
   type: LLMsTxt
   url: llms/scvd-store-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://scvd.store/llms.txt
 - group: other
@@ -1307,7 +1311,7 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: scvd-general-store SKILL.md (provider-hosted)
   type: AgentSkill
   url: https://scvd.store/skill.md
 - group: other
@@ -1354,7 +1358,7 @@ common:
   type: TrustCenter
   url: security/scvd-store-trust-center.yml
 - group: auth
-  title: ''
+  title: Trust panel (provider-hosted)
   type: TrustCenter
   url: https://scvd.store/trust
 - group: auth
@@ -1402,7 +1406,7 @@ common:
   type: Authentication
   url: authentication/scvd-store-authentication.yml
 - group: auth
-  title: ''
+  title: auth.md (provider-hosted)
   type: Authentication
   url: https://scvd.store/auth.md
 - group: design
@@ -1422,7 +1426,7 @@ common:
   url: errors/scvd-store-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/scvd-store/errors/scvd-store-defects.json
-  title: ''
+  title: x402 defect vocabulary
   type: ErrorCatalog
   url: errors/scvd-store-defects.json
 - group: operate
@@ -1512,11 +1516,11 @@ common:
   type: DataLicense
   url: data-license/scvd-store-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://scvd.store/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://scvd.store/.well-known/skills/index.json
 created: '2026-09-19'
@@ -1557,7 +1561,7 @@ plans:
 - name: SCVD General Store Plans Pricing
   plan_count: 38
   slug: scvd-store-plans-pricing
-random_paper: 26
+random_paper: 34
 rate_limits:
 - limit_count: 3
   name: SCVD General Store Rate Limits
@@ -1577,14 +1581,14 @@ rules:
   slug: scvd-store-rules
 score:
   band: exemplar
-  composite: 76.2
+  composite: 76.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.03
+      contribution: 4.26
       facet: regulatory
       mean: 19.5
-      score: 46.4
+      score: 47.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1594,15 +1598,15 @@ score:
       weight: 0.1
     base: 72.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.21
+    uncapped: 76.43
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
@@ -1617,7 +1621,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 76.1
+  previous_composite: 76.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1633,9 +1637,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 46.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

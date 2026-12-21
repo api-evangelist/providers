@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -255,7 +259,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/drupal/capabilities/drupal-capability-edges.yml
-  title: ''
+  title: Drupal Business Capability Map
   type: CapabilityMap
   url: capabilities/drupal-capability-edges.yml
 - group: commercial
@@ -448,7 +452,7 @@ common:
   type: Overlay
   url: overlays/drupal-node-articles-api-overlay.yaml
 - group: commercial
-  title: ''
+  title: GPL-2.0
   type: License
   url: https://www.drupal.org/about/licensing
 created: '2026-05-04'
@@ -498,7 +502,7 @@ plans:
 - name: Drupal Plans Pricing
   plan_count: 0
   slug: drupal-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Drupal Rate Limits
@@ -522,7 +526,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.1
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -537,9 +541,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.09
+    base: 53.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.15
+    uncapped: 56.17
   coverage:
     artifact_dirs: 37
     catalog_earned: 61.7
@@ -551,11 +555,11 @@ score:
   facets:
     access_clarity: 34.0
     contract_governance: 14.4
-    contract_quality: 68.9
+    contract_quality: 69.0
     developer_ergonomics: 66.9
     discoverability: 68.3
     operational_transparency: 54.8
-  previous_composite: 56.0
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -572,8 +576,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

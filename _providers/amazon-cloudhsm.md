@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -61,41 +65,165 @@ apis:
   baseurl_source: declared
   description: The Cloudhsm Hapg API from Amazon CloudHSM — 5 operation(s) for cloudhsm hapg.
   name: Amazon CloudHSM Cloudhsm Hapg API
+  phrasing_intents:
+  - id: CreateHapg
+    intent: Create a high-availability partition group
+    question: How do I create a high-availability partition group for my CloudHSM cluster?
+  - id: DeleteHapg
+    intent: Delete a high-availability partition group
+    question: How do I delete a high-availability partition group?
+  - id: DescribeHapg
+    intent: Describe a high-availability partition group
+    question: What HSMs and status does a high-availability partition group have?
+  - id: ListHapgs
+    intent: List high-availability partition groups
+    question: Which high-availability partition groups exist in my account?
+  - id: ModifyHapg
+    intent: Modify a high-availability partition group
+    question: How do I rename an existing high-availability partition group?
+  phrasing_ops: 5
   slug: amazon-cloudhsm-hapg-api
 - baseURL: https://cloudhsm.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cloudhsm Hsm API from Amazon CloudHSM — 5 operation(s) for cloudhsm hsm.
   name: Amazon CloudHSM Cloudhsm Hsm API
+  phrasing_intents:
+  - id: CreateHsm
+    intent: Provision an uninitialized HSM instance
+    question: How do I provision a new HSM in my VPC for key storage?
+  - id: DeleteHsm
+    intent: Delete an HSM instance
+    question: How do I remove an HSM I no longer need?
+  - id: DescribeHsm
+    intent: Get information about an HSM
+    question: What is the status and IP of a specific HSM?
+  - id: ListHsms
+    intent: List all HSMs I provisioned
+    question: Which HSM instances have I provisioned?
+  - id: ModifyHsm
+    intent: Modify an existing HSM
+    question: How do I move an existing HSM to a different subnet?
+  phrasing_ops: 5
   slug: amazon-cloudhsm-hsm-api
 - baseURL: https://cloudhsm.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cloudhsm Luna Client API from Amazon CloudHSM — 5 operation(s) for cloudhsm luna client.
   name: Amazon CloudHSM Cloudhsm Luna Client API
+  phrasing_intents:
+  - id: CreateLunaClient
+    intent: Create a CloudHSM Classic client
+    question: How do I install a new certificate on my HSM client?
+  - id: DeleteLunaClient
+    intent: Delete a CloudHSM Classic client
+    question: How do I remove an HSM client I no longer use?
+  - id: DescribeLunaClient
+    intent: Describe a CloudHSM Classic client
+    question: What certificate and status does a client have?
+  - id: ListLunaClients
+    intent: List CloudHSM Classic clients
+    question: Which HSM clients do I have?
+  - id: ModifyLunaClient
+    intent: Replace a client's certificate
+    question: How do I rotate the certificate on an existing client?
+  phrasing_ops: 5
   slug: amazon-cloudhsm-luna-client-api
 - baseURL: https://cloudhsm.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cloudhsm Operations API from Amazon CloudHSM — 2 operation(s) for cloudhsm operations.
   name: Amazon CloudHSM Cloudhsm Operations API
+  phrasing_intents:
+  - id: CopyBackupToRegion
+    intent: Copy a cluster backup to another region
+    question: Can I copy a CloudHSM cluster backup to a different AWS region?
+  - id: InitializeCluster
+    intent: Claim a CloudHSM cluster with its certificate
+    question: How do I claim a CloudHSM cluster after signing its certificate?
+  - id: GetConfig
+    intent: Get client configuration files for partition groups
+    question: How do I get the configuration files to connect to my high availability partition groups?
+  - id: ListAvailableZones
+    intent: List Availability Zones with CloudHSM capacity
+    question: Which Availability Zones have capacity for new CloudHSM Classic hardware?
+  - id: ModifyBackupAttributes
+    intent: Set whether a backup expires
+    question: Can I make a backup never expire?
+  - id: TagResource
+    intent: Tag a CloudHSM cluster
+    question: How do I tag a CloudHSM cluster?
+  - id: UntagResource
+    intent: Remove tags from a CloudHSM cluster
+    question: How do I remove tags from a CloudHSM cluster?
+  phrasing_ops: 7
   slug: amazon-cloudhsm-operations-api
 - baseURL: https://cloudhsm.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cloudhsm Tag API from Amazon CloudHSM — 3 operation(s) for cloudhsm tag.
   name: Amazon CloudHSM Cloudhsm Tag API
+  phrasing_intents:
+  - id: AddTagsToResource
+    intent: Tag a CloudHSM resource
+    question: How do I tag a CloudHSM cluster or HSM with key-value tags?
+  - id: ListTagsForResource
+    intent: List tags on a CloudHSM resource
+    question: What tags are attached to a CloudHSM cluster?
+  - id: RemoveTagsFromResource
+    intent: Untag a CloudHSM resource
+    question: How do I remove tags from a CloudHSM cluster?
+  - id: ListTags
+    intent: List tags on a CloudHSM cluster
+    question: Which tags are on my CloudHSM cluster?
+  phrasing_ops: 4
   slug: amazon-cloudhsm-tag-api
 - baseURL: https://cloudhsm.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cloudhsm Backup API from Amazon CloudHSM — 3 operation(s) for cloudhsm backup.
   name: Amazon CloudHSM Cloudhsm Backup API
+  phrasing_intents:
+  - id: DeleteBackup
+    intent: Delete a CloudHSM backup
+    question: How do I delete a CloudHSM backup?
+  - id: DescribeBackups
+    intent: List CloudHSM backups
+    question: Which CloudHSM backups do I own?
+  - id: RestoreBackup
+    intent: Restore a CloudHSM backup
+    question: How do I restore a CloudHSM backup that is pending deletion?
+  phrasing_ops: 3
   slug: amazon-cloudhsm-backup-api
 - baseURL: https://cloudhsm.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cloudhsm Cluster API from Amazon CloudHSM — 4 operation(s) for cloudhsm cluster.
   name: Amazon CloudHSM Cloudhsm Cluster API
+  phrasing_intents:
+  - id: CreateCluster
+    intent: Create a CloudHSM cluster
+    question: How do I create a new hardware security module cluster?
+  - id: DeleteCluster
+    intent: Delete a CloudHSM cluster
+    question: How do I delete a CloudHSM cluster?
+  - id: DescribeClusters
+    intent: List CloudHSM clusters
+    question: Which CloudHSM clusters do I have?
+  - id: ModifyCluster
+    intent: Change a CloudHSM cluster's HSM type
+    question: How do I change the HSM type of an existing cluster?
+  phrasing_ops: 4
   slug: amazon-cloudhsm-cluster-api
 - baseURL: https://cloudhsm.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Cloudhsm Resource Policy API from Amazon CloudHSM — 3 operation(s) for cloudhsm resource policy.
   name: Amazon CloudHSM Cloudhsm Resource Policy API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Delete a CloudHSM resource policy
+    question: How do I stop sharing a CloudHSM cluster by removing its resource policy?
+  - id: GetResourcePolicy
+    intent: Get a CloudHSM resource policy
+    question: What resource policy is attached to my CloudHSM cluster?
+  - id: PutResourcePolicy
+    intent: Attach a resource policy to a CloudHSM resource
+    question: How do I allow another account to restore a backup of my CloudHSM cluster?
+  phrasing_ops: 3
   slug: amazon-cloudhsm-resource-policy-api
 artifact_total: 81
 common:
@@ -172,7 +300,7 @@ common:
   url: authentication/amazon-cloudhsm-authentication.yml
 - group: other
   href: https://artifacts.apis.io/amazon-cloudhsm/capabilities/amazon-cloudhsm-capability-edges.yml
-  title: ''
+  title: Amazon CloudHSM Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-cloudhsm-capability-edges.yml
 - group: auth
@@ -512,7 +640,7 @@ overview: 'Amazon CloudHSM is listed with 9 APIs on the [APIs.io](https://apis.i
 
 
   Amazon CloudHSM''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 42 more developer resources.'
-random_paper: 14
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: Amazon CloudHSM Rate Limits
@@ -543,32 +671,32 @@ rules:
   slug: amazon-cloudhsm-spectral-rules
 score:
   band: exemplar
-  composite: 74.7
+  composite: 72.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 69.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.71
+    uncapped: 72.14
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.6
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -576,7 +704,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 80.4
     operational_transparency: 64.3
-  previous_composite: 74.6
+  previous_composite: 74.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -591,13 +719,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/amazon-cloudhsm/amazon-cloudhsm-2026-07-25T195946.png
 security:
 - kind: authentication

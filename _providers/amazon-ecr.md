@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 1
@@ -270,7 +274,7 @@ arazzos:
 - description: Page through every repository in a registry following the DescribeRepositories token loop.
   name: Amazon ECR Registry Audit
   slug: amazon-ecr-registry-audit-workflow
-artifact_total: 114
+artifact_total: 119
 collections:
 - collection_type: postman
   name: Amazon ECR Amazon Elastic Container Registry (ECR) API
@@ -454,32 +458,32 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-ecr/overview
 - group: design
   href: https://artifacts.apis.io/amazon-ecr/arazzo/amazon-ecr-decommission-repository-workflow.yml
-  title: ''
+  title: Amazon ECR Decommission Repository
   type: Arazzo
   url: arazzo/amazon-ecr-decommission-repository-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ecr/arazzo/amazon-ecr-ensure-repository-and-seed-image-workflow.yml
-  title: ''
+  title: Amazon ECR Ensure Repository and Seed Image
   type: Arazzo
   url: arazzo/amazon-ecr-ensure-repository-and-seed-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ecr/arazzo/amazon-ecr-image-inventory-workflow.yml
-  title: ''
+  title: Amazon ECR Image Inventory
   type: Arazzo
   url: arazzo/amazon-ecr-image-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ecr/arazzo/amazon-ecr-provision-repository-workflow.yml
-  title: ''
+  title: Amazon ECR Provision Repository
   type: Arazzo
   url: arazzo/amazon-ecr-provision-repository-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ecr/arazzo/amazon-ecr-publish-image-workflow.yml
-  title: ''
+  title: Amazon ECR Publish Image
   type: Arazzo
   url: arazzo/amazon-ecr-publish-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ecr/arazzo/amazon-ecr-registry-audit-workflow.yml
-  title: ''
+  title: Amazon ECR Registry Audit
   type: Arazzo
   url: arazzo/amazon-ecr-registry-audit-workflow.yml
 - group: start
@@ -564,6 +568,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-ecr-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-ecr/terms/amazon-ecr-terms-of-service.yml
   title: ''
@@ -628,6 +636,17 @@ finops:
   slug: amazon-ecr-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Natively integrated with ECS for pulling container images to run tasks and services.
+  name: Amazon ECS
+- description: Authenticate and pull container images from ECR for Kubernetes workloads.
+  name: Amazon EKS
+- description: Continuous vulnerability scanning of images stored in ECR for security compliance.
+  name: Amazon Inspector
+- description: Build and push container images to ECR as part of CI/CD build processes.
+  name: AWS CodeBuild
+- description: Resource-based policies control who can push, pull, and manage images in ECR.
+  name: AWS IAM
 json_schemas:
 - name: CreatePullThroughCacheRuleRequest
   property_count: 7
@@ -832,12 +851,12 @@ overview: 'Amazon ECR is listed with 10 APIs on the [APIs.io](https://apis.io/) 
   The Amazon ECR catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon ECR''s developer surface includes CLI, API reference, getting-started guide, authentication, developer portal, documentation, support, and 56 more developer resources.'
+  Amazon ECR''s developer surface includes CLI, API reference, getting-started guide, authentication, developer portal, documentation, support, and 57 more developer resources.'
 plans:
 - name: Amazon ECR Plans Pricing
   plan_count: 4
   slug: amazon-ecr-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 8
   name: Amazon ECR Rate Limits
@@ -880,14 +899,14 @@ rules:
   slug: amazon-ecr-spectral-rules
 score:
   band: exemplar
-  composite: 77.6
+  composite: 77.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -897,7 +916,7 @@ score:
       weight: 0.1
     base: 75.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.61
+    uncapped: 77.82
   coverage:
     artifact_dirs: 47
     catalog_earned: 85.0
@@ -918,7 +937,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.4
+  previous_composite: 77.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -933,9 +952,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

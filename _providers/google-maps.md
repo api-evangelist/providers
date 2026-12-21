@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -416,7 +420,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/google-maps/capabilities/google-maps-capability-edges.yml
-  title: ''
+  title: Google Maps Platform Business Capability Map
   type: CapabilityMap
   url: capabilities/google-maps-capability-edges.yml
 - group: auth
@@ -1150,32 +1154,32 @@ common:
   url: rules/google-maps-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/google-maps/arazzo/google-maps-address-to-route-workflow.yml
-  title: ''
+  title: Google Maps Platform Resolve Two Addresses and Route Between Them
   type: Arazzo
   url: arazzo/google-maps-address-to-route-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-maps/arazzo/google-maps-autocomplete-to-place-details-workflow.yml
-  title: ''
+  title: Google Maps Platform Autocomplete a Place and Close the Session with Details
   type: Arazzo
   url: arazzo/google-maps-autocomplete-to-place-details-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-maps/arazzo/google-maps-place-search-to-photo-workflow.yml
-  title: ''
+  title: Google Maps Platform Search for a Place and Assemble a Place Card
   type: Arazzo
   url: arazzo/google-maps-place-search-to-photo-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-maps/arazzo/google-maps-nearby-search-to-directions-workflow.yml
-  title: ''
+  title: Google Maps Platform Find the Nearest Open Place and Route to It
   type: Arazzo
   url: arazzo/google-maps-nearby-search-to-directions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-maps/arazzo/google-maps-reverse-geocode-to-nearby-workflow.yml
-  title: ''
+  title: Google Maps Platform Reverse Geocode a Coordinate and Discover What Is Around It
   type: Arazzo
   url: arazzo/google-maps-reverse-geocode-to-nearby-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-maps/arazzo/google-maps-address-to-place-details-workflow.yml
-  title: ''
+  title: Google Maps Platform Enrich a Postal Address into a Full Place Record
   type: Arazzo
   url: arazzo/google-maps-address-to-place-details-workflow.yml
 - group: commercial
@@ -1214,15 +1218,15 @@ common:
   type: DataLicense
   url: data-license/google-maps-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlemaps/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlemaps/a2ui
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlemaps/android-maps-testing
 created: '2024-01-01'
@@ -2047,7 +2051,7 @@ plans:
 - name: Google Maps Platform Plans Pricing
   plan_count: 4
   slug: google-maps-plans-pricing
-random_paper: 23
+random_paper: 35
 rate_limits:
 - limit_count: 1
   name: Google Maps Platform Rate Limits
@@ -2095,14 +2099,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 74.6
+  composite: 74.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2112,7 +2116,7 @@ score:
       weight: 0.1
     base: 70.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.58
+    uncapped: 74.7
   coverage:
     artifact_dirs: 55
     catalog_earned: 78.0
@@ -2120,7 +2124,7 @@ score:
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -2128,7 +2132,7 @@ score:
     developer_ergonomics: 74.0
     discoverability: 65.0
     operational_transparency: 73.8
-  previous_composite: 76.5
+  previous_composite: 74.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2148,9 +2152,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

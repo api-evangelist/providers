@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Raenest provides a fintech platform but does not publish a public developer API. Documentation pages are available for users.
@@ -155,7 +159,7 @@ coverage:
   reason: no-developer-program
   state: none
 created: '2026-07-17'
-description: Raenest (formerly Geegpay) is a global money platform for freelancers, creators, remote workers, students, and businesses in Africa and beyond. It provides multi-currency accounts in USD, GBP, EUR, USDT, and USDC, virtual and physical Visa cards, international payment collection from 190+ countries, smart invoicing tools, US stock investing, stablecoin support, and a rewards program. Raenest is delivered through its mobile and web apps (app.raenest.com); as of this enrichment pass it publishes no public developer API, SDKs, or API documentation. Backed by QED Investors and Techstars.
+description: Raenest, formerly known as Geegpay, is a global fintech platform that enables freelancers, creators, remote workers, students, and businesses across Africa and beyond to receive, send and spend money internationally. It offers multi‑currency accounts in USD, GBP, EUR, USDT and USDC, virtual and physical Visa cards, and supports payments from over 190 countries. Users can create invoices, invest in US stocks, hold stablecoins, and earn rewards, all through its mobile and web applications (app.raenest.com). Backed by QED Investors and Techstars, Raenest does not currently provide a public developer API, SDKs, or API documentation.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/raenest.png
 layout: provider
 modified: '2026-07-20'
@@ -166,21 +170,21 @@ overview: 'Raenest is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Raenest''s developer surface includes documentation, engineering blog, support, signup flow, and 17 more developer resources.'
-random_paper: 26
+random_paper: 34
 score:
   band: emerging
-  composite: 20.1
+  composite: 20.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.05
+      contribution: -0.84
       facet: regulatory
       mean: 19.5
-      score: 12.5
+      score: 13.9
       weight: 0.15
     base: 21.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.09
+    uncapped: 20.3
   coverage:
     artifact_dirs: 16
     catalog_earned: 32.0
@@ -188,7 +192,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.5
+  delta: 0.2
   facets:
     access_clarity: 42.6
     contract_governance: 0.0
@@ -201,18 +205,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 13.6
+  previous_composite: 20.1
   provenance:
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 13.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

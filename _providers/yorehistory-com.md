@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-12-12'
+  score: 4.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Yore provides a Model Context Protocol (MCP) endpoint for accessing its place research data.
@@ -112,21 +116,21 @@ name: Yore
 nav: Providers
 network: true
 overview: Yore is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Genealogy, History, Documentary, Family, and Education.
-random_paper: 1
+random_paper: 37
 score:
   band: minimal
-  composite: 6.2
+  composite: 6.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.18
+      contribution: -1.87
       facet: regulatory
       mean: 18.4
-      score: 3.9
+      score: 5.9
       weight: 0.15
     base: 8.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.2
+    uncapped: 6.5
   coverage:
     artifact_dirs: 8
     catalog_earned: 32.0
@@ -148,7 +152,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 5.9
+  previous_composite: 6.2
   provenance:
     mcp: first-party
   regulatory:
@@ -156,9 +160,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 3.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

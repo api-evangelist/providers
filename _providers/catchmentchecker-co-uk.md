@@ -34,7 +34,7 @@ artifact_total: 8
 common:
 - group: other
   href: https://artifacts.apis.io/catchmentchecker-co-uk/capabilities/catchmentchecker-co-uk-capability-edges.yml
-  title: ''
+  title: Catchment Checker Business Capability Map
   type: CapabilityMap
   url: capabilities/catchmentchecker-co-uk-capability-edges.yml
 - group: agent
@@ -187,7 +187,7 @@ overview: 'Catchment Checker publishes 1 API contract, indexed on the [APIs.io](
 
 
   Catchment Checker''s developer surface includes authentication, documentation, and 27 more developer resources.'
-random_paper: 16
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 89

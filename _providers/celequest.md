@@ -12,11 +12,11 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: IBM
   type: ParentCompany
   url: https://apis.io/providers/ibm/
 - group: other
-  title: ''
+  title: Celequest domain redirect target (IBM Cognos Now!)
   type: Acquisition
   url: https://www.ibm.com/software/data/cognos/products/now/
 created: '2026-07-17'
@@ -28,7 +28,7 @@ name: Celequest
 nav: Providers
 network: true
 overview: Celequest is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Business Intelligence, Analytics, Operational Intelligence, and Data.
-random_paper: 19
+random_paper: 11
 screenshot: https://apis.io/screenshots/celequest/celequest-2026-07-25T204852.png
 slug: celequest
 tags:

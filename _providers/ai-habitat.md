@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: AI Habitat simulation framework for embodied AI research, including Habitat-Sim (high-performance 3D simulator) and Habitat-Lab (modular training library). Supports navigation, manipulation, and human
@@ -71,31 +75,31 @@ common:
   type: DomainSecurity
   url: security/ai-habitat-domain-security.yml
 - group: build
-  title: ''
+  title: AI Habitat GitHub Organization
   type: GitHubOrganization
   url: https://github.com/facebookresearch
 - group: build
-  title: ''
+  title: Habitat-Sim Repository
   type: GitHubRepository
   url: https://github.com/facebookresearch/habitat-sim
 - group: build
-  title: ''
+  title: Habitat-Lab Repository
   type: GitHubRepository
   url: https://github.com/facebookresearch/habitat-lab
 - group: docs
-  title: ''
+  title: Habitat Documentation
   type: Documentation
   url: https://aihabitat.org/docs/
 - group: start
-  title: ''
+  title: Habitat Challenge
   type: Portal
   url: https://aihabitat.org/challenge/
 - group: operate
-  title: ''
+  title: Habitat Discussions
   type: Forums
   url: https://github.com/facebookresearch/habitat-lab/discussions
 - group: start
-  title: ''
+  title: Habitat HuggingFace
   type: Portal
   url: https://huggingface.co/ai-habitat
 - group: build
@@ -107,116 +111,116 @@ common:
   type: SDKs
   url: https://pypi.org/project/habitat-lab/
 - group: build
-  title: ''
+  title: PARTNR Planner
   type: Tools
   url: https://github.com/facebookresearch/partnr-planner
 - group: build
   href: https://artifacts.apis.io/ai-habitat/packages/ai-habitat-packages.yml
-  title: ''
+  title: AI Habitat Packages and SDKs
   type: Packages
   url: packages/ai-habitat-packages.yml
 - group: build
   href: https://artifacts.apis.io/ai-habitat/packages/ai-habitat-packages.yml
-  title: ''
+  title: AI Habitat SDK Inventory
   type: SDKs
   url: packages/ai-habitat-packages.yml
 - group: agent
   href: https://artifacts.apis.io/ai-habitat/llms/ai-habitat-llms.txt
-  title: ''
+  title: AI Habitat llms.txt
   type: LLMsTxt
   url: llms/ai-habitat-llms.txt
 - group: design
   href: https://artifacts.apis.io/ai-habitat/lifecycle/ai-habitat-lifecycle.yml
-  title: ''
+  title: AI Habitat Lifecycle
   type: Lifecycle
   url: lifecycle/ai-habitat-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/ai-habitat/lifecycle/ai-habitat-lifecycle.yml
-  title: ''
+  title: AI Habitat End-of-Maintenance Notice
   type: Deprecation
   url: lifecycle/ai-habitat-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/ai-habitat/changelog/ai-habitat-changelog.yml
-  title: ''
+  title: AI Habitat Release History
   type: ChangeLog
   url: changelog/ai-habitat-changelog.yml
 - group: build
   href: https://artifacts.apis.io/ai-habitat/cli/ai-habitat-cli.yml
-  title: ''
+  title: AI Habitat Command Line
   type: CLI
   url: cli/ai-habitat-cli.yml
 - group: start
   href: https://artifacts.apis.io/ai-habitat/sandbox/ai-habitat-sandbox.yml
-  title: ''
+  title: AI Habitat Sandbox and Test Fixtures
   type: Sandbox
   url: sandbox/ai-habitat-sandbox.yml
 - group: other
-  title: ''
+  title: Habitat Browser Demo
   type: Playground
   url: https://aihabitat.org/demo
 - group: design
   href: https://artifacts.apis.io/ai-habitat/conformance/ai-habitat-conformance.yml
-  title: ''
+  title: AI Habitat Conformance
   type: Conformance
   url: conformance/ai-habitat-conformance.yml
 - group: design
   href: https://artifacts.apis.io/ai-habitat/data-model/ai-habitat-data-model.yml
-  title: ''
+  title: AI Habitat Data Model
   type: DataModel
   url: data-model/ai-habitat-data-model.yml
 - group: auth
   href: https://artifacts.apis.io/ai-habitat/security/ai-habitat-vulnerability-disclosure.yml
-  title: ''
+  title: AI Habitat Vulnerability Disclosure
   type: VulnerabilityDisclosure
   url: security/ai-habitat-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/ai-habitat/security/ai-habitat-vulnerability-disclosure.yml
-  title: ''
+  title: AI Habitat Security Policy
   type: Security
   url: security/ai-habitat-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/ai-habitat/plans/ai-habitat-plans-pricing.yml
-  title: ''
+  title: AI Habitat Plans and Pricing
   type: Plans
   url: plans/ai-habitat-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/ai-habitat/rate-limits/ai-habitat-rate-limits.yml
-  title: ''
+  title: AI Habitat Rate Limits
   type: RateLimits
   url: rate-limits/ai-habitat-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/ai-habitat/vocabulary/ai-habitat-vocabulary.yaml
-  title: ''
+  title: AI Habitat Vocabulary
   type: Vocabulary
   url: vocabulary/ai-habitat-vocabulary.yaml
 - group: docs
   href: https://artifacts.apis.io/ai-habitat/json-schema/ai-habitat-simulator-config-schema.json
-  title: ''
+  title: AI Habitat JSON Schemas
   type: JSONSchema
   url: json-schema/ai-habitat-simulator-config-schema.json
 - group: design
   href: https://artifacts.apis.io/ai-habitat/rules/ai-habitat-jsonschema-spectral-rules.yml
-  title: ''
+  title: AI Habitat Spectral Rules
   type: Rules
   url: rules/ai-habitat-jsonschema-spectral-rules.yml
 - group: docs
-  title: ''
+  title: Habitat-Sim API Reference
   type: APIReference
   url: https://aihabitat.org/docs/habitat-sim/
 - group: docs
-  title: ''
+  title: Habitat-Lab API Reference
   type: APIReference
   url: https://aihabitat.org/docs/habitat-lab/
 - group: start
-  title: ''
+  title: Habitat Installation Guide
   type: GettingStarted
   url: https://github.com/facebookresearch/habitat-sim#installation
 - group: operate
-  title: ''
+  title: Habitat Community Support
   type: Support
   url: https://github.com/facebookresearch/habitat-lab/discussions
 - group: other
-  title: ''
+  title: AI Habitat Cookie Policy
   type: CookiePolicy
   url: https://aihabitat.org/cookie-policy/
 created: '2025-02-17'
@@ -360,7 +364,7 @@ plans:
 - name: AI Habitat Plans Pricing
   plan_count: 0
   slug: ai-habitat-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: AI Habitat Rate Limits
@@ -379,18 +383,18 @@ rules:
   slug: ai-habitat-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.2
+  composite: 33.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.06
+      contribution: 0.24
       facet: regulatory
       mean: 15.1
-      score: 15.5
+      score: 16.7
       weight: 0.15
     base: 33.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.21
+    uncapped: 33.39
   coverage:
     artifact_dirs: 22
     catalog_earned: 50.8
@@ -398,7 +402,7 @@ score:
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 23.5
@@ -406,7 +410,7 @@ score:
     developer_ergonomics: 74.4
     discoverability: 64.3
     operational_transparency: 35.7
-  previous_composite: 33.1
+  previous_composite: 33.2
   provenance:
     conformance: first-party
   regulatory:
@@ -414,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

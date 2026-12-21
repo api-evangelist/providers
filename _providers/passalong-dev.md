@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -28,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-12-12'
+  score: 39.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -112,7 +117,7 @@ artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/passalong-dev/capabilities/passalong-dev-capability-edges.yml
-  title: ''
+  title: Passalong Business Capability Map
   type: CapabilityMap
   url: capabilities/passalong-dev-capability-edges.yml
 - group: agent
@@ -251,7 +256,7 @@ overview: 'Passalong publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   Passalong''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, pricing, and 17 more developer resources.'
-random_paper: 16
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -267,14 +272,14 @@ rules:
   slug: passalong-dev-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 44.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -282,11 +287,11 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 42.58
+    base: 42.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.43
+    uncapped: 44.64
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
@@ -296,7 +301,7 @@ score:
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 64.8
+    contract_quality: 65.0
     developer_ergonomics: 53.5
     discoverability: 73.2
     operational_transparency: 4.8
@@ -306,7 +311,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.2
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -321,9 +326,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

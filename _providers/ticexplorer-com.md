@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
@@ -60,47 +64,126 @@ apis:
   baseurl_source: declared
   description: API key management (admin scope).
   name: ticexplorer-com Admin API
+  phrasing_intents:
+  - id: whoami
+    intent: Check the current API key and scopes
+    question: Which scopes does my current API key have?
+  - id: list_api_keys
+    intent: List all API keys
+    question: Which API keys have been issued?
+  - id: create_api_key
+    intent: Create an API key
+    question: How do I mint a new API key for a service?
+  - id: revoke_api_key
+    intent: Revoke an API key
+    question: How do I disable an API key that leaked?
+  phrasing_ops: 4
   slug: ticexplorer-com-admin-api
 - baseURL: https://api.ticexplorer.com
   baseurl_source: declared
   description: 'Market analytics: rate distributions per insurer across all providers in an area (scoped, just-in-time, async jobs).'
   name: ticexplorer-com Analytics API
+  phrasing_intents:
+  - id: estimate_market_analysis
+    intent: Estimate the cost and time of a market analysis
+    question: How many files and how long would a price analysis of several CPT codes in a zip code take?
+  - id: start_market_analysis
+    intent: Start a market analysis
+    question: How do I kick off a price analysis for a zip code and several insurers?
+  - id: list_market_analyses
+    intent: List my market analyses
+    question: Which price analyses have I run on this account?
+  - id: get_market_analysis
+    intent: Check a market analysis's progress
+    question: Has my price analysis finished yet?
+  - id: cancel_market_analysis
+    intent: Cancel a market analysis
+    question: How do I stop a price analysis I started?
+  - id: export_market_analysis
+    intent: Export a market analysis's rate rows
+    question: Can I download every rate row from a price analysis?
+  phrasing_ops: 6
   slug: ticexplorer-com-analytics-api
 - baseURL: https://api.ticexplorer.com
   baseurl_source: declared
   description: Price or reconcile a whole visit / bill.
   name: ticexplorer-com Claims API
+  phrasing_intents:
+  - id: price_claim
+    intent: Price or reconcile a claim
+    question: How much would a patient owe for a visit under their plan at a clinic?
+  phrasing_ops: 1
   slug: ticexplorer-com-claims-api
 - baseURL: https://api.ticexplorer.com
   baseurl_source: declared
   description: Services in words → billing codes + code facts.
   name: ticexplorer-com Codes API
+  phrasing_intents:
+  - id: find_codes
+    intent: Find billing codes for a service
+    question: What CPT or HCPCS code covers a given procedure?
+  phrasing_ops: 1
   slug: ticexplorer-com-codes-api
 - baseURL: https://api.ticexplorer.com
   baseurl_source: declared
   description: Domain guide and Arazzo workflows (no auth).
   name: ticexplorer-com Guide API
+  phrasing_intents:
+  - id: guide_index
+    intent: List the price guide topics
+    question: What topics does the price guide cover?
+  - id: guide_topic
+    intent: Read a guide topic
+    question: What do the allowed, billed and patient share charges mean?
+  - id: list_workflows
+    intent: List Arazzo workflows
+    question: What Arazzo workflows are available?
+  - id: get_workflow
+    intent: Read a workflow
+    question: Can I see the step-by-step agent workflow for a billing question?
+  phrasing_ops: 4
   slug: ticexplorer-com-guide-api
 - baseURL: https://api.ticexplorer.com
   baseurl_source: declared
   description: Which plan (and rate files) applies to a person.
   name: ticexplorer-com Plans API
+  phrasing_intents:
+  - id: find_plan
+    intent: Find a health plan by name or EIN
+    question: Which health plan covers a given employer or insurer?
+  - id: get_plan
+    intent: Get a plan and its rate files
+    question: Where do I get the rate files for a plan?
+  phrasing_ops: 2
   slug: ticexplorer-com-plans-api
 - baseURL: https://api.ticexplorer.com
   baseurl_source: declared
   description: Places and clinicians → billing entities (TINs).
   name: ticexplorer-com Providers API
+  phrasing_intents:
+  - id: find_providers
+    intent: Find locations and billing entities for a clinician
+    question: Which billing entities cover a clinic or hospital near a ZIP code?
+  phrasing_ops: 1
   slug: ticexplorer-com-providers-api
 - baseURL: https://api.ticexplorer.com
   baseurl_source: declared
   description: Self-describing negotiated rate rows.
   name: ticexplorer-com Rates API
+  phrasing_intents:
+  - id: get_rates
+    intent: Get negotiated rates for codes near a place
+    question: How much would a patient pay for a CPT code at nearby providers under their plan?
+  - id: get_rates_batch
+    intent: Compare rates across several coverage routes
+    question: Can I compare a patient's plan, Medicare and hospital cash prices for the same services in one call?
+  phrasing_ops: 2
   slug: ticexplorer-com-rates-api
 artifact_total: 31
 common:
 - group: other
   href: https://artifacts.apis.io/ticexplorer-com/capabilities/ticexplorer-com-capability-edges.yml
-  title: ''
+  title: ticexplorer-com Business Capability Map
   type: CapabilityMap
   url: capabilities/ticexplorer-com-capability-edges.yml
 - group: agent
@@ -301,7 +384,7 @@ plans:
 - name: ticexplorer-com Plans Pricing
   plan_count: 0
   slug: ticexplorer-com-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: ticexplorer-com Rate Limits
@@ -326,14 +409,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 47.9
+  composite: 47.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 1.69
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 23.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -341,21 +424,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.16
+    base: 46.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.85
+    uncapped: 47.27
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.6
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 67.1
+    contract_quality: 67.6
     developer_ergonomics: 48.1
     discoverability: 57.1
     operational_transparency: 0.0
@@ -365,7 +448,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.1
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -381,9 +464,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

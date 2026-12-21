@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 5
@@ -57,73 +61,293 @@ apis:
   baseurl_source: declared
   description: Operations for managing source and target endpoints
   name: Amazon DMS Endpoints API
+  phrasing_intents:
+  - id: CreateEndpoint
+    intent: Create a database migration endpoint
+    question: How do I create an endpoint for a MySQL or Oracle source or target database?
+  - id: DeleteEndpoint
+    intent: Delete a database migration endpoint
+    question: How do I remove an endpoint I no longer use for migrations?
+  - id: DescribeEndpoints
+    intent: List database migration endpoints
+    question: Which endpoints do I have set up for migrations in this region?
+  - id: ModifyEndpoint
+    intent: Modify a database migration endpoint
+    question: How do I change the username or password on an existing endpoint?
+  phrasing_ops: 4
   slug: amazon-dms-endpoints-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: Operations for managing DMS replication instances
   name: Amazon DMS Replication Instances API
+  phrasing_intents:
+  - id: CreateReplicationInstance
+    intent: Create a replication instance
+    question: How do I create a replication instance for database migration?
+  - id: DeleteReplicationInstance
+    intent: Delete a replication instance
+    question: How do I delete a replication instance I no longer use?
+  - id: DescribeReplicationInstances
+    intent: List replication instances
+    question: Which replication instances exist in my account?
+  - id: ModifyReplicationInstance
+    intent: Modify a replication instance
+    question: How do I resize or change the instance class of a replication instance?
+  phrasing_ops: 4
   slug: amazon-dms-replication-instances-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: Operations for managing replication tasks
   name: Amazon DMS Replication Tasks API
+  phrasing_intents:
+  - id: CreateReplicationTask
+    intent: Create a replication task
+    question: How do I create a replication task to migrate data from a source to a target endpoint?
+  - id: DeleteReplicationTask
+    intent: Delete a replication task
+    question: How do I delete a replication task I no longer need?
+  - id: DescribeReplicationTasks
+    intent: List replication tasks
+    question: Which replication tasks exist in my account?
+  - id: ModifyReplicationTask
+    intent: Modify a replication task
+    question: How do I change the table mappings of a replication task that is already created?
+  - id: StartReplicationTask
+    intent: Start a replication task
+    question: How do I start a replication task so it begins migrating data?
+  - id: StopReplicationTask
+    intent: Stop a replication task
+    question: How do I stop a replication task that is running?
+  phrasing_ops: 6
   slug: amazon-dms-replication-tasks-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: The AWS Database Migration Service API from Amazon DMS — 69 operation(s) for aws database migration service.
   name: Amazon DMS AWS Database Migration Service API
+  phrasing_intents:
+  - id: AddTagsToResource
+    intent: Add tags to a DMS resource
+    question: How do I tag a replication instance or migration task for cost allocation?
+  - id: ListTagsForResource
+    intent: List tags on a DMS resource
+    question: Which tags are attached to my DMS replication instance?
+  - id: RemoveTagsFromResource
+    intent: Remove tags from a DMS resource
+    question: How do I remove a tag from a DMS replication instance?
+  - id: ApplyPendingMaintenanceAction
+    intent: Apply a pending maintenance action
+    question: How do I apply a pending OS or database upgrade to a replication instance?
+  - id: DescribePendingMaintenanceActions
+    intent: List pending maintenance actions
+    question: Which maintenance actions are pending for my replication instances?
+  - id: BatchStartRecommendations
+    intent: Start analysis of up to 20 databases for target engines
+    question: How do I get target engine recommendations for several source databases at once?
+  - id: DescribeRecommendations
+    intent: List target engine recommendations
+    question: Which target engines does Fleet Advisor recommend for my source databases?
+  - id: StartRecommendations
+    intent: Start analysis of one source database for target engines
+    question: How do I get target engine recommendations for a single source database?
+  phrasing_ops: 69
   slug: amazon-dms-aws-database-migration-service-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: The Dms Data Migration API from Amazon DMS — 6 operation(s) for dms data migration.
   name: Amazon DMS Dms Data Migration API
+  phrasing_intents:
+  - id: CreateDataMigration
+    intent: Create a data migration
+    question: How do I start a full-load or change-data-capture migration?
+  - id: DeleteDataMigration
+    intent: Delete a data migration
+    question: How do I remove a data migration?
+  - id: DescribeDataMigrations
+    intent: List data migrations
+    question: Which data migrations exist in my project?
+  - id: ModifyDataMigration
+    intent: Modify a data migration
+    question: How do I change the source or target settings of an existing migration?
+  - id: StartDataMigration
+    intent: Start a data migration
+    question: How do I start a migration that is already created?
+  - id: StopDataMigration
+    intent: Stop a data migration
+    question: How do I pause a running data migration?
+  phrasing_ops: 6
   slug: amazon-dms-data-migration-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: The Dms Data Provider API from Amazon DMS — 4 operation(s) for dms data provider.
   name: Amazon DMS Dms Data Provider API
+  phrasing_intents:
+  - id: CreateDataProvider
+    intent: Create a data provider for a database
+    question: How do I store a database connection's type and settings as a data provider?
+  - id: DeleteDataProvider
+    intent: Delete a data provider
+    question: How do I remove a data provider I no longer use?
+  - id: DescribeDataProviders
+    intent: List data providers
+    question: Which data providers exist for my account?
+  - id: ModifyDataProvider
+    intent: Modify a data provider
+    question: How do I change the settings of an existing data provider?
+  phrasing_ops: 4
   slug: amazon-dms-data-provider-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: The Dms Instance Profile API from Amazon DMS — 4 operation(s) for dms instance profile.
   name: Amazon DMS Dms Instance Profile API
+  phrasing_intents:
+  - id: CreateInstanceProfile
+    intent: Create an instance profile for DMS
+    question: How do I create an instance profile for Database Migration Service?
+  - id: DeleteInstanceProfile
+    intent: Delete an instance profile
+    question: How do I delete an instance profile I no longer use?
+  - id: DescribeInstanceProfiles
+    intent: List DMS instance profiles
+    question: Which instance profiles exist for my Database Migration Service account?
+  - id: ModifyInstanceProfile
+    intent: Modify an instance profile
+    question: How do I change the subnet group on an existing instance profile?
+  phrasing_ops: 4
   slug: amazon-dms-instance-profile-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: The Dms Metadata Model Assessment API from Amazon DMS — 3 operation(s) for dms metadata model assessment.
   name: Amazon DMS Dms Metadata Model Assessment API
+  phrasing_intents:
+  - id: DescribeMetadataModelAssessments
+    intent: List metadata model assessments
+    question: Which metadata model assessments have been run on my migration project?
+  - id: ExportMetadataModelAssessment
+    intent: Export a metadata model assessment report
+    question: How do I save a metadata model assessment report to S3?
+  - id: StartMetadataModelAssessment
+    intent: Assess source metadata models for conversion
+    question: How do I assess how hard it is to convert my source tables to the target format?
+  phrasing_ops: 3
   slug: amazon-dms-metadata-model-assessment-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: The Dms Metadata Model Conversion API from Amazon DMS — 3 operation(s) for dms metadata model conversion.
   name: Amazon DMS Dms Metadata Model Conversion API
+  phrasing_intents:
+  - id: CancelMetadataModelConversion
+    intent: Cancel a metadata model conversion
+    question: How do I stop a metadata model conversion that's still in progress?
+  - id: DescribeMetadataModelConversions
+    intent: List metadata model conversions
+    question: Which metadata model conversions have run in my migration project?
+  - id: StartMetadataModelConversion
+    intent: Convert source metadata models to the target format
+    question: How do I convert my source database's tables and views into the target database format?
+  phrasing_ops: 3
   slug: amazon-dms-metadata-model-conversion-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: The Dms Metadata Model Creation API from Amazon DMS — 3 operation(s) for dms metadata model creation.
   name: Amazon DMS Dms Metadata Model Creation API
+  phrasing_intents:
+  - id: CancelMetadataModelCreation
+    intent: Cancel a queued metadata model creation
+    question: How do I stop a metadata model creation that's still in progress?
+  - id: DescribeMetadataModelCreations
+    intent: List metadata model creation requests
+    question: Which metadata model creation requests have been made for a migration project?
+  - id: StartMetadataModelCreation
+    intent: Create a metadata model from selection rules
+    question: How do I generate a metadata model for a source schema in a migration project?
+  phrasing_ops: 3
   slug: amazon-dms-metadata-model-creation-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: The Dms Migration Project API from Amazon DMS — 4 operation(s) for dms migration project.
   name: Amazon DMS Dms Migration Project API
+  phrasing_intents:
+  - id: CreateMigrationProject
+    intent: Create a database migration project
+    question: How do I set up a new database migration project in DMS?
+  - id: DeleteMigrationProject
+    intent: Delete a database migration project
+    question: How do I delete a migration project?
+  - id: DescribeMigrationProjects
+    intent: List database migration projects
+    question: Which database migration projects exist in my account?
+  - id: ModifyMigrationProject
+    intent: Modify a database migration project
+    question: How do I rename or change a migration project?
+  phrasing_ops: 4
   slug: amazon-dms-migration-project-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: The Dms Operations API from Amazon DMS — 16 operation(s) for dms operations.
   name: Amazon DMS Dms Operations API
+  phrasing_intents:
+  - id: MoveReplicationTask
+    intent: Move a replication task to another instance
+    question: How do I move a replication task from one replication instance to another?
+  - id: RebootReplicationInstance
+    intent: Reboot a replication instance
+    question: How do I reboot a replication instance?
+  - id: RefreshSchemas
+    intent: Refresh the schema for an endpoint
+    question: How do I refresh the schema of a source endpoint?
+  - id: ReloadReplicationTables
+    intent: Reload tables in a Serverless replication config
+    question: How do I reload target tables in a Serverless replication configuration?
+  - id: ReloadTables
+    intent: Reload a replication table with source data
+    question: How do I push source data back into a target table that's already replicated?
+  - id: DescribeConversionConfiguration
+    intent: Describe a schema conversion configuration
+    question: What are the settings of a schema conversion project?
+  - id: ModifyConversionConfiguration
+    intent: Modify a schema conversion configuration
+    question: How do I change the settings of a schema conversion project?
+  - id: DescribeEngineVersions
+    intent: List replication engine versions
+    question: Which DMS engine versions are available?
+  phrasing_ops: 20
   slug: amazon-dms-operations-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: The Dms Replication API from Amazon DMS — 3 operation(s) for dms replication.
   name: Amazon DMS Dms Replication API
+  phrasing_intents:
+  - id: DescribeReplications
+    intent: Describe DMS Serverless replication progress
+    question: How far along is my DMS Serverless replication?
+  - id: StartReplication
+    intent: Start a DMS Serverless replication
+    question: How do I kick off a DMS Serverless replication from a config?
+  - id: StopReplication
+    intent: Stop a DMS Serverless replication
+    question: How do I stop a DMS Serverless replication that's running?
+  phrasing_ops: 3
   slug: amazon-dms-replication-api
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
   description: The Dms Replication Config API from Amazon DMS — 4 operation(s) for dms replication config.
   name: Amazon DMS Dms Replication Config API
+  phrasing_intents:
+  - id: CreateReplicationConfig
+    intent: Create a serverless replication config
+    question: How do I create a serverless replication configuration for DMS?
+  - id: DeleteReplicationConfig
+    intent: Delete a serverless replication config
+    question: How do I delete a serverless replication configuration?
+  - id: DescribeReplicationConfigs
+    intent: List serverless replication configurations
+    question: Which serverless replication configurations do I have?
+  - id: ModifyReplicationConfig
+    intent: Modify a serverless replication config
+    question: Can I change the table mappings on a replication config I already created?
+  phrasing_ops: 4
   slug: amazon-dms-replication-config-api
-artifact_total: 335
+artifact_total: 340
 collections:
 - collection_type: postman
   name: AWS Database Migration Service Endpoints API
@@ -681,7 +905,7 @@ common:
   url: plans/amazon-dms-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-dms/capabilities/amazon-dms-capability-edges.yml
-  title: ''
+  title: Amazon DMS Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-dms-capability-edges.yml
 - group: build
@@ -761,6 +985,10 @@ common:
   title: ''
   type: Contact
   url: https://aws.amazon.com/contact-us/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-dms/terms/amazon-dms-terms-of-service.yml
   title: ''
@@ -886,6 +1114,17 @@ finops:
   slug: amazon-dms-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-dms.png
+integrations:
+- description: Target Aurora MySQL and Aurora PostgreSQL for cost-efficient managed databases
+  name: Amazon Aurora
+- description: Migrate to RDS instances for fully managed relational database hosting
+  name: Amazon RDS
+- description: Migrate data warehouses or replicate transactional data for analytics
+  name: Amazon Redshift
+- description: Convert database schemas for heterogeneous migrations between engine types
+  name: AWS Schema Conversion Tool
+- description: Stream migration data to S3 for archival or downstream processing
+  name: Amazon S3
 json_schemas:
 - name: AccountQuota
   property_count: 3
@@ -1288,12 +1527,12 @@ overview: 'Amazon DMS is listed with 14 APIs on the [APIs.io](https://apis.io/) 
   The Amazon DMS catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon DMS''s developer surface includes sandbox, API reference, getting-started guide, pricing, authentication, developer portal, documentation, and 42 more developer resources.'
+  Amazon DMS''s developer surface includes sandbox, API reference, getting-started guide, pricing, authentication, developer portal, documentation, and 43 more developer resources.'
 plans:
 - name: Amazon DMS Plans Pricing
   plan_count: 0
   slug: amazon-dms-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Amazon DMS Rate Limits
@@ -1336,14 +1575,14 @@ rules:
   slug: amazon-dms-spectral-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 69.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1353,15 +1592,15 @@ score:
       weight: 0.1
     base: 65.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.28
+    uncapped: 69.49
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.2
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -1369,7 +1608,7 @@ score:
     developer_ergonomics: 70.9
     discoverability: 91.1
     operational_transparency: 35.7
-  previous_composite: 68.0
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1384,9 +1623,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

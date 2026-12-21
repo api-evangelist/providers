@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -208,7 +212,7 @@ common:
   url: plans/green-button-alliance-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/green-button-alliance/capabilities/green-button-alliance-capability-edges.yml
-  title: ''
+  title: Green Button Alliance Business Capability Map
   type: CapabilityMap
   url: capabilities/green-button-alliance-capability-edges.yml
 - group: other
@@ -226,7 +230,7 @@ common:
   type: IssueTracker
   url: https://github.com/GreenButtonAlliance/OpenAPI-Green-Button-Documentation/issues
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/GreenButtonAlliance/OpenAPI-Green-Button-Documentation/blob/main/LICENSE
 - group: agent
@@ -251,7 +255,7 @@ common:
   url: authentication/green-button-alliance-authentication.yml
 - group: design
   href: https://artifacts.apis.io/green-button-alliance/vocabulary/green-button-alliance-function-blocks.yml
-  title: ''
+  title: NAESB REQ.21 ESPI Function Blocks
   type: Vocabulary
   url: vocabulary/green-button-alliance-function-blocks.yml
 - group: design
@@ -286,22 +290,22 @@ common:
   url: rate-limits/green-button-alliance-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/green-button-alliance/asyncapi/green-button-alliance-webhooks.yml
-  title: ''
+  title: Green Button Data Custodian to Third Party push notifications
   type: Webhooks
   url: asyncapi/green-button-alliance-webhooks.yml
 - group: build
   href: https://artifacts.apis.io/green-button-alliance/examples/_index.yml
-  title: ''
+  title: Published ESPI wire-contract fixtures
   type: Examples
   url: examples/_index.yml
 - group: agent
   href: https://artifacts.apis.io/green-button-alliance/skills/_index.yml
-  title: ''
+  title: Green Button Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/green-button-alliance/mcp/green-button-alliance-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface (derived, not published)
   type: X-MCPServerCandidate
   url: mcp/green-button-alliance-mcp.yml
 - group: build
@@ -311,7 +315,7 @@ common:
   url: mcp/green-button-alliance-tool-crosswalk.yml
 - group: build
   href: https://artifacts.apis.io/green-button-alliance/packages/green-button-alliance-packages.yml
-  title: ''
+  title: Package registry survey (no published client libraries)
   type: Packages
   url: packages/green-button-alliance-packages.yml
 - group: agent
@@ -326,7 +330,7 @@ common:
   url: llms/green-button-alliance-llms.txt
 - group: start
   href: https://artifacts.apis.io/green-button-alliance/sandbox/green-button-alliance-sandbox.yml
-  title: ''
+  title: Sandbox status and substitutes
   type: Sandbox
   url: sandbox/green-button-alliance-sandbox.yml
 - group: auth
@@ -335,7 +339,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/green-button-alliance-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: OpenESPI Security Policy
   type: Security
   url: https://github.com/GreenButtonAlliance/OpenESPI-GreenButton-Java/blob/main/openespi-common/SECURITY.md
 - group: start
@@ -343,15 +347,15 @@ common:
   type: DeveloperPortal
   url: https://www.greenbuttonalliance.org/developer-resources
 - group: operate
-  title: ''
+  title: Technical FAQs
   type: Support
   url: https://www.greenbuttonalliance.org/faqs-technical
 - group: operate
-  title: ''
+  title: Informational FAQs
   type: Support
   url: https://www.greenbuttonalliance.org/faqs
 - group: commercial
-  title: ''
+  title: Certification pricing
   type: Pricing
   url: https://www.greenbuttonalliance.org/offerings/certification
 - group: start
@@ -363,7 +367,7 @@ common:
   type: Login
   url: https://www.greenbuttonalliance.org/login
 - group: commercial
-  title: ''
+  title: Legal - Terms & Conditions, Permitted Uses, Trademark Usage, Email Security, Hosting and Analytics
   type: TermsOfService
   url: https://www.greenbuttonalliance.org/legal
 - group: commercial
@@ -391,11 +395,11 @@ common:
   type: APIReference
   url: https://greenbuttonalliance.github.io/OpenESPI-GreenButton-API-Documentation/API/
 - group: other
-  title: ''
+  title: Member Single Sign-On Discovery
   type: OpenIDConnect
   url: https://www.greenbuttonalliance.org/.well-known/openid-configuration
 - group: auth
-  title: ''
+  title: Green Button Certification and Testing Programme
   type: Certification
   url: https://www.greenbuttonalliance.org/testing
 - group: auth
@@ -403,11 +407,11 @@ common:
   type: Certification
   url: https://www.greenbuttonalliance.org/offerings/certification
 - group: other
-  title: ''
+  title: Green Button Directory Services
   type: Directory
   url: https://www.greenbuttonalliance.org/directory-services
 - group: docs
-  title: ''
+  title: Purchase the Standard (NAESB REQ.21 ESPI)
   type: Specification
   url: https://www.greenbuttonalliance.org/purchase-the-standard
 - group: docs
@@ -415,11 +419,11 @@ common:
   type: Specification
   url: https://www.naesb.org/espi_standards.asp
 - group: start
-  title: ''
+  title: Green Button CMD Sandbox (unavailable)
   type: Sandbox
   url: https://www.greenbuttonalliance.org/sandbox
 - group: build
-  title: ''
+  title: Green Button DMD Validator
   type: Tools
   url: https://dmdvalidator.greenbuttonalliance.org/
 - group: build
@@ -443,7 +447,7 @@ common:
   type: ContactUs
   url: https://www.greenbuttonalliance.org/contact-us
 - group: other
-  title: ''
+  title: greenbuttondata.org Archive
   type: Archive
   url: https://archive.greenbuttondata.org/
 - group: commercial
@@ -512,7 +516,7 @@ plans:
 - name: Green Button Alliance Plans Pricing
   plan_count: 3
   slug: green-button-alliance-plans-pricing
-random_paper: 12
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: Green Button Alliance Rate Limits
@@ -537,14 +541,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.0
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.52
+      contribution: 3.11
       facet: regulatory
       mean: 13.2
-      score: 50.0
+      score: 33.9
       weight: 0.15
     - against: base
       contribution: -0.8
@@ -559,7 +563,7 @@ score:
       weight: 0.1
     base: 57.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.98
+    uncapped: 59.57
   coverage:
     artifact_dirs: 41
     catalog_earned: 64.5
@@ -567,7 +571,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: -2.4
   facets:
     access_clarity: 83.0
     contract_governance: 47.0
@@ -591,7 +595,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 61.0
+  previous_composite: 62.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -607,9 +611,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 50.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

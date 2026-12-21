@@ -30,33 +30,42 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Single GraphQL endpoint exposing Sorare cards, users, auctions, offers and real-time subscriptions across football, NBA and MLB, with JWT / OAuth 2.0 / API-key auth.
   name: Sorare GraphQL API
   slug: sorare-graphql-api
-artifact_total: 8
+artifact_total: 9
 asyncapis:
 - description: ''
   name: Sorare Graphql Asyncapi
   slug: sorare-graphql-asyncapi
 common:
+- group: auth
+  href: https://artifacts.apis.io/sorare/security/sorare-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/sorare-domain-security.yml
 - group: company
   title: ''
   type: Blog
@@ -178,7 +187,7 @@ common:
   type: DataProcessing
   url: privacy/sorare-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sorare/administrate-mcp
 created: '2026-07-17'
@@ -195,8 +204,8 @@ overview: 'Sorare is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Sorare catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Sorare''s developer surface includes engineering blog, documentation, API reference, support, signup flow, authentication, and 21 more developer resources.'
-random_paper: 8
+  Sorare''s developer surface includes engineering blog, documentation, API reference, support, signup flow, authentication, and 22 more developer resources.'
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Sorare Rate Limits
@@ -212,14 +221,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 2.65
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 32.8
       weight: 0.15
     base: 33.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.66
+    uncapped: 35.72
   coverage:
     artifact_dirs: 20
     catalog_earned: 49.0
@@ -227,7 +236,7 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
     access_clarity: 4.3
     contract_governance: 4.5
@@ -235,7 +244,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 40.4
+  previous_composite: 35.7
   provenance:
     conformance: derived
     mcp: derived
@@ -245,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -259,6 +268,10 @@ security:
   name: Sorare Authentication
   slug: sorare-authentication
   summary_line: http/oauth2/apiKey · 3 schemes
+- kind: domain-security
+  name: Sorare Domain Security
+  slug: sorare-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Sorare Vulnerability Disclosure
   slug: sorare-vulnerability-disclosure

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -312,7 +316,7 @@ common:
   type: Blog
   url: https://akool.com/blog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/akool-official/skills
 coverage:
@@ -405,7 +409,7 @@ plans:
 - name: Akool Plans Pricing
   plan_count: 5
   slug: akool-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 4
   name: Akool Rate Limits
@@ -429,10 +433,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.4
+      contribution: 1.34
       facet: regulatory
       mean: 17.9
-      score: 27.2
+      score: 26.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -442,7 +446,7 @@ score:
       weight: 0.1
     base: 45.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.22
+    uncapped: 46.16
   coverage:
     artifact_dirs: 33
     catalog_earned: 68.8
@@ -450,7 +454,7 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 25.8
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -458,7 +462,7 @@ score:
     developer_ergonomics: 54.0
     discoverability: 85.0
     operational_transparency: 35.7
-  previous_composite: 20.4
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -474,10 +478,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 26.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

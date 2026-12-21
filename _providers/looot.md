@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.1
-  scored_at: '2026-12-12'
+  score: 59.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 169
   human_in_the_loop: 20
@@ -1664,7 +1668,7 @@ common:
   url: security/looot-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/looot/capabilities/looot-capability-edges.yml
-  title: ''
+  title: looot Business Capability Map
   type: CapabilityMap
   url: capabilities/looot-capability-edges.yml
 - group: agent
@@ -1798,7 +1802,7 @@ common:
   type: Website
   url: https://looot.ai
 - group: other
-  title: ''
+  title: looot APIs.json (provider-hosted)
   type: APIsJSON
   url: https://raw.githubusercontent.com/loootai/looot-mcp/main/apis.json
 - group: build
@@ -1857,99 +1861,99 @@ common:
   type: Eligibility
   url: eligibility/looot-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/reverse-engineer
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/gtm-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-agent-integrations
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/hermes-looot
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-reveal
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-signals
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-techstack
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-intent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-battlecards
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-score
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-lookalike
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-mentions
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-network
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-python
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-js
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-signal-listener
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/awesome-looot-use-cases
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-cookbook
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/loootai/looot-reviews
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://looot.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.looot.ai/.well-known/agent-skills/index.json
 created: '2026-10-05'
@@ -2163,7 +2167,7 @@ plans:
 - name: looot Price Estimates
   plan_count: 0
   slug: looot-price-estimates
-random_paper: 25
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -2179,14 +2183,14 @@ rules:
   slug: looot-rules
 score:
   band: exemplar
-  composite: 69.4
+  composite: 69.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -2196,15 +2200,15 @@ score:
       weight: 0.1
     base: 64.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.44
+    uncapped: 69.5
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.1
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
@@ -2212,7 +2216,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 85.0
     operational_transparency: 42.9
-  previous_composite: 68.9
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2228,9 +2232,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

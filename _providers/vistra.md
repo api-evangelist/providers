@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-12-12'
+  score: 30.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -64,7 +68,7 @@ apis:
   description: Company incorporation request submission and management
   name: Vistra Incorporations API
   slug: vistra-incorporations-api
-artifact_total: 20
+artifact_total: 28
 collections:
 - collection_type: open
   name: Vistra Incorporations Documents API
@@ -76,6 +80,93 @@ collections:
   name: Vistra Incorporations API
   slug: open-vistra-incorporations
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.vistra.com/privacy-notice
+- group: design
+  href: https://artifacts.apis.io/vistra/rules/vistra-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vistra-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vistra/rules/vistra-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vistra-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/vistra/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/vistra/data-model/vistra-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/vistra-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.vistra.com/security
+- group: design
+  href: https://artifacts.apis.io/vistra/errors/vistra-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/vistra-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/vistra/conformance/vistra-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/vistra-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/vistra/llms/vistra-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/vistra-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/vistra/well-known/vistra-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/vistra-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/vistra/well-known/vistra-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/vistra-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/vistra/hosts/vistra-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vistra-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/vistra/vendors/vistra-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vistra-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.vistra.com/USA/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.vistra.com/en/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.vistra.com/insights/services/registers
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.vistra.com/security
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.vistra.com/insights/services/onboarding-verification
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.vistra.com/
 - group: commercial
   href: https://artifacts.apis.io/vistra/plans/vistra-plans-pricing.yml
   title: ''
@@ -140,10 +231,6 @@ common:
   title: ''
   type: Entity Management
   url: https://www.vistra.com/corporate/entity-management
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.vistra.com/privacy-policy
 - group: docs
   href: https://artifacts.apis.io/vistra/openapi/_original/vistra-incorporations-openapi.yml
   title: ''
@@ -169,6 +256,10 @@ common:
   title: ''
   type: SpectralRules
   url: rules/vistra-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.vistra.com/partners
 - group: company
   title: ''
   type: Blog
@@ -197,6 +288,24 @@ finops:
   template: false
 image: https://www.vistra.com/themes/custom/vistra/logo.svg
 json_schemas:
+- name: DocumentUploadCompleteResponse
+  property_count: 4
+  slug: vistra-document-upload-complete-response
+- name: DocumentUploadRequest
+  property_count: 3
+  slug: vistra-document-upload-request
+- name: DocumentUploadResponse
+  property_count: 3
+  slug: vistra-document-upload-response
+- name: IncorporationList
+  property_count: 4
+  slug: vistra-incorporation-list
+- name: IncorporationRequest
+  property_count: 9
+  slug: vistra-incorporation-request
+- name: IncorporationResponse
+  property_count: 7
+  slug: vistra-incorporation-response
 - name: Vistra Incorporation Request
   property_count: 8
   slug: vistra-incorporation
@@ -220,12 +329,12 @@ overview: 'Vistra publishes 1 API contract, indexed on the [APIs.io](https://api
   The Vistra catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Vistra''s developer surface includes authentication, engineering blog, and 20 more developer resources.'
+  Vistra''s developer surface includes support, signup flow, getting-started guide, documentation, authentication, engineering blog, and 35 more developer resources.'
 plans:
 - name: Vistra Plans Pricing
   plan_count: 1
   slug: vistra-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Vistra Rate Limits
@@ -255,15 +364,15 @@ rules:
     warn: 7
   slug: vistra-rules
 score:
-  band: thin
-  composite: 37.1
+  band: developing
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -271,41 +380,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.98
+    base: 49.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.13
+    uncapped: 51.57
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 58.0
+    artifact_dirs: 34
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 14.5
   facets:
-    access_clarity: 14.9
-    contract_governance: 27.3
-    contract_quality: 62.7
-    developer_ergonomics: 27.9
-    discoverability: 66.1
+    access_clarity: 40.4
+    contract_governance: 45.5
+    contract_quality: 69.4
+    developer_ergonomics: 45.8
+    discoverability: 76.8
     operational_transparency: 14.3
-  previous_composite: 37.3
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -327,6 +439,12 @@ security:
   name: Vistra Trust Center
   slug: vistra-trust-center
   summary_line: ISO 27001, PCI DSS
+skill_count: 2
+skills:
+- name: vistra-create-and-retrieve-incorporation
+  slug: vistra-create-and-retrieve-incorporation
+- name: vistra-upload-document
+  slug: vistra-upload-document
 slug: vistra
 tags:
 - Compliance

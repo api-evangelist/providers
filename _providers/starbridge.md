@@ -29,48 +29,95 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 59.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://dashboard.starbridge.ai
   baseurl_source: declared
   description: The Bridges API from Starbridge — 4 operation(s) for bridges.
   name: Starbridge Bridges API
+  phrasing_intents:
+  - id: listBridges
+    intent: List the organization's saved bridges
+    question: Which saved bridges watch for buyer activity in my organization?
+  - id: getBridge
+    intent: Get a saved bridge's configuration
+    question: What filter type and status does a particular bridge have?
+  - id: listBridgeRows
+    intent: List the rows a bridge has produced
+    question: What matches has a bridge produced, and which ones are still new?
+  - id: setBridgeRowStatus
+    intent: Set a bridge row's status
+    question: How do I mark a bridge row as actioned or saved?
+  phrasing_ops: 4
   slug: starbridge-bridges-api
 - baseURL: https://dashboard.starbridge.ai
   baseurl_source: declared
   description: The Buyer API from Starbridge — 4 operation(s) for buyer.
   name: Starbridge Buyer API
+  phrasing_intents:
+  - id: searchBuyers
+    intent: Find a public-sector buyer by name
+    question: How do I find a city or school district buyer by name?
+  - id: getBuyerAttribute
+    intent: Get one attribute of a buyer
+    question: What is a buyer's phone number or website?
+  - id: getBuyerSummary
+    intent: Get a strategy summary for a buyer
+    question: What is the buyer doing recently and what are its risks?
+  phrasing_ops: 3
   slug: starbridge-buyer-api
 - baseURL: https://dashboard.starbridge.ai
   baseurl_source: declared
   description: The Columns API from Starbridge — 1 operation(s) for columns.
   name: Starbridge Columns API
+  phrasing_intents:
+  - id: getBridgeColumnMetadata
+    intent: List a bridge's column settings
+    question: Which columns exist on my bridge and how are they configured?
+  phrasing_ops: 1
   slug: starbridge-columns-api
 - baseURL: https://dashboard.starbridge.ai
   baseurl_source: declared
   description: The External MCP API from Starbridge — 11 operation(s) for external mcp.
   name: Starbridge External MCP API
+  phrasing_intents:
+  - id: getBuyerAttributesBulk
+    intent: Get several attributes of a public-sector buyer
+    question: Can I fetch a city's phone number and website in one call?
+  phrasing_ops: 1
   slug: starbridge-external-mcp-api
 - baseURL: https://dashboard.starbridge.ai
   baseurl_source: declared
   description: The Signal API from Starbridge — 2 operation(s) for signal.
   name: Starbridge Signal API
+  phrasing_intents:
+  - id: listRecentBuyerSignals
+    intent: List recent signals for one buyer
+    question: What signals has a particular buyer triggered recently?
+  - id: listTopRecentSignals
+    intent: List top recent signals across the org
+    question: Which signals across the whole organization are the hottest right now?
+  phrasing_ops: 2
   slug: starbridge-signal-api
 artifact_total: 31
 asyncapis:
@@ -330,7 +377,7 @@ plans:
 - name: Starbridge Plans Pricing
   plan_count: 0
   slug: starbridge-plans-pricing
-random_paper: 27
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Starbridge Rate Limits
@@ -359,10 +406,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.71
       facet: regulatory
       mean: 13.3
-      score: 30.9
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -372,7 +419,7 @@ score:
       weight: 0.1
     base: 54.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.65
+    uncapped: 56.73
   coverage:
     artifact_dirs: 39
     catalog_earned: 41.5
@@ -380,7 +427,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -388,7 +435,7 @@ score:
     developer_ergonomics: 53.5
     discoverability: 75.0
     operational_transparency: 40.5
-  previous_composite: 56.9
+  previous_composite: 56.7
   provenance:
     conformance: first-party
     contracts:
@@ -403,9 +450,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

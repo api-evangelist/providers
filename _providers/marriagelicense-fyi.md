@@ -14,11 +14,12 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-21'
+  score: 44.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 170
   human_in_the_loop: 20
@@ -107,6 +114,11 @@ apis:
   slug: marriagelicense-fyi-stats-api
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/marriagelicense-fyi/capabilities/marriagelicense-fyi-capability-edges.yml
+  title: MarriageLicense.fyi Business Capability Map
+  type: CapabilityMap
+  url: capabilities/marriagelicense-fyi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/marriagelicense-fyi/agentic-access/marriagelicense-fyi-agentic-access.yml
   title: ''
@@ -225,6 +237,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://marriagelicense.fyi/terms
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://marriagelicense.fyi/.well-known/agent-skills/index.json
 created: '2026-11-17'
 description: MarriageLicense.fyi provides a comprehensive directory of marriage licence offices across multiple jurisdictions, listing register offices, registrars and county clerks with addresses and links to official pages. The service aims to simplify the process of finding where to give notice of marriage or obtain a marriage licence, offering developers an API to integrate this data into applications, websites, and government services. It emphasizes accuracy, up-to-date information, and ease of access for both public users and developers seeking to build location-based marriage licence lookup tools.
 image: https://marriagelicense.fyi/og
@@ -261,14 +277,14 @@ modified: '2026-11-17'
 name: MarriageLicense.fyi
 nav: Providers
 network: true
-overview: 'MarriageLicense.fyi publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Academy API, Admin API, Categories API, and 8 more. Tagged areas include Marriage, Directory, Government, and Data.
+overview: 'MarriageLicense.fyi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Academy API, Admin API, Categories API, and 8 more. Tagged areas include Marriage, Directory, Government, and Data.
 
 
   The MarriageLicense.fyi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MarriageLicense.fyi''s developer surface includes documentation, support, and 23 more developer resources.'
-random_paper: 20
+  MarriageLicense.fyi''s developer surface includes documentation, support, and 25 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -283,33 +299,47 @@ rules:
     warn: 7
   slug: marriagelicense-fyi-rules
 score:
-  band: thin
-  composite: 35.6
+  band: developing
+  composite: 44.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.68
+      contribution: 2.15
       facet: regulatory
       mean: 13.3
-      score: 24.5
+      score: 27.6
       weight: 0.15
-    base: 33.89
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 37.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.57
+    uncapped: 44.55
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.5
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 55.0
-    developer_ergonomics: 30.2
-    discoverability: 68.3
+    contract_quality: 64.0
+    developer_ergonomics: 29.5
+    discoverability: 78.3
     operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -325,13 +355,14 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 61.1
+screenshot: https://apis.io/screenshots/marriagelicense-fyi/marriagelicense-fyi-2026-12-08T230241.png
 security:
 - kind: domain-security
   name: MarriageLicense.fyi Domain Security

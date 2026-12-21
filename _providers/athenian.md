@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 2
@@ -182,7 +186,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/athenian/capabilities/athenian-capability-edges.yml
-  title: ''
+  title: Athenian Business Capability Map
   type: CapabilityMap
   url: capabilities/athenian-capability-edges.yml
 - group: other
@@ -195,7 +199,7 @@ common:
   type: IssueTracker
   url: https://github.com/athenianco/athenian-api-open/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/athenianco/athenian-api-open/blob/master/LICENSE
 - group: agent
@@ -317,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

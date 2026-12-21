@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API documentation is behind a login wall; no public contract discovered.
@@ -118,11 +122,11 @@ common:
   type: DataProcessing
   url: privacy/d-edge-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.d-edge.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.d-edge.com/.well-known/skills/index.json
 coverage:
@@ -131,8 +135,8 @@ coverage:
   evidence:
   - status: 302
     url: https://docs.d-edge.com
-  reason: js-rendered-docs
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-09-23'
 description: D-EDGE Hospitality Solutions provides a comprehensive suite of hotel technology and marketing solutions, including central reservation systems, channel management, booking engine, data intelligence, and digital marketing tools. Their platform helps hotels increase direct bookings, improve revenue management, and enhance guest experiences across multiple channels worldwide.
 layout: provider
@@ -144,21 +148,21 @@ overview: 'D-EDGE Hospitality Solutions is listed with 1 API on the [APIs.io](ht
 
 
   D-EDGE Hospitality Solutions'' developer surface includes pricing, documentation, engineering blog, support, and 13 more developer resources.'
-random_paper: 18
+random_paper: 30
 score:
   band: emerging
-  composite: 15.3
+  composite: 15.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.7
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 10.4
       weight: 0.15
     base: 16.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.35
+    uncapped: 15.44
   coverage:
     artifact_dirs: 12
     catalog_earned: 30.0
@@ -166,7 +170,7 @@ score:
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.1
   facets:
     access_clarity: 21.3
     contract_governance: 0.0
@@ -174,7 +178,7 @@ score:
     developer_ergonomics: 29.5
     discoverability: 53.6
     operational_transparency: 4.8
-  previous_composite: 14.2
+  previous_composite: 15.3
   provenance:
     mcp: unknown
   regulatory:
@@ -182,9 +186,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -71,7 +75,7 @@ common:
   url: https://www.wheel.com/security-compliance
 - group: auth
   href: https://artifacts.apis.io/wheel/security/wheel-trust-center.yml
-  title: ''
+  title: Security & Compliance
   type: TrustCenter
   url: security/wheel-trust-center.yml
 - group: operate
@@ -87,7 +91,7 @@ common:
   type: TermsOfService
   url: https://www.wheel.com/terms-of-use
 - group: commercial
-  title: ''
+  title: API Terms of Use
   type: Legal
   url: https://www.wheel.com/api-terms-of-use
 - group: auth
@@ -101,7 +105,7 @@ common:
   type: Lifecycle
   url: lifecycle/wheel-lifecycle.yml
 - group: start
-  title: ''
+  title: Wheel developer portal (password-protected, HTTP 401)
   type: DeveloperPortal
   url: https://developers.wheel.com/
 - group: start
@@ -110,17 +114,17 @@ common:
   url: https://clinicians.wheel.health
 - group: design
   href: https://artifacts.apis.io/wheel/conformance/wheel-conformance.yml
-  title: ''
+  title: Compliance and standards posture
   type: Conformance
   url: conformance/wheel-conformance.yml
 - group: build
   href: https://artifacts.apis.io/wheel/packages/wheel-packages.yml
-  title: ''
+  title: Client libraries (none published)
   type: Packages
   url: packages/wheel-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/wheel/plans/wheel-plans-pricing.yml
-  title: ''
+  title: Pricing posture (contact sales only)
   type: Plans
   url: plans/wheel-plans-pricing.yml
 - group: agent
@@ -190,25 +194,25 @@ plans:
 - name: Wheel Plans Pricing
   plan_count: 0
   slug: wheel-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Wheel Rate Limits
   slug: wheel-rate-limits
 score:
   band: emerging
-  composite: 25.1
+  composite: 25.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.3
+      contribution: 0.6
       facet: regulatory
       mean: 12.1
-      score: 14.1
+      score: 16.1
       weight: 0.15
     base: 24.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.06
+    uncapped: 25.36
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -216,7 +220,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -236,9 +240,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

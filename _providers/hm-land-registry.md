@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -57,6 +61,19 @@ agentic_access:
   summary_line: 29 operations · 11 acting
 api_count: 11
 apis:
+- baseURL: https://businessgateway.landregistry.gov.uk/bg2/api
+  baseurl_source: declared
+  description: B2B API for conveyancers to submit applications, retrieve official copies, and run priority searches. Documentation and OpenAPI contracts are provided.
+  name: HM Land Registry Business Gateway API
+  phrasing_intents:
+  - id: ApplicationInformationAPI
+    intent: Get v0 application information
+    question: What is the status of my v0 application?
+  - id: get_application_information_v1
+    intent: Get v1 application information
+    question: What does the v1 application information endpoint return?
+  phrasing_ops: 2
+  slug: hm-land-registry-business-gateway-api
 - description: Live SPARQL 1.1 query endpoint over HM Land Registry's open linked data — Price Paid Data transaction records for every property sale in England and Wales lodged for registration, and the UK House Pri
   name: HM Land Registry Open Data SPARQL API
   slug: hm-land-registry-open-data-sparql-api
@@ -70,73 +87,176 @@ apis:
   baseurl_source: declared
   description: The Application information API API from HM Land Registry — 2 operation(s) for application information api.
   name: HM Land Registry Application information API
+  phrasing_intents:
+  - id: ApplicationInformationAPI
+    intent: Get v0 application information
+    question: What is the status of my v0 application?
+  - id: get_application_information_v1
+    intent: Get v1 application information
+    question: What does the v1 application information endpoint return?
+  phrasing_ops: 2
   slug: hm-land-registry-application-information-api-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: The Attach a document API from HM Land Registry — 1 operation(s) for attach a document.
   name: HM Land Registry Attach a document API
+  phrasing_intents:
+  - id: attach_a_document_v1
+    intent: Attach a document to a land registry application
+    question: How do I attach a scanned deed to an existing land registry application?
+  phrasing_ops: 1
   slug: hm-land-registry-attach-a-document-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: The Attach a message API from HM Land Registry — 1 operation(s) for attach a message.
   name: HM Land Registry Attach a message API
+  phrasing_intents:
+  - id: attach_a_message_v1
+    intent: Attach a message to a land registry application
+    question: How do I add a note to an existing application request?
+  phrasing_ops: 1
   slug: hm-land-registry-attach-a-message-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: Dataset discovery, metadata and download URL minting.
   name: HM Land Registry Datasets API
+  phrasing_intents:
+  - id: listDatasets
+    intent: List the land and property datasets
+    question: Which datasets are available for bulk download?
+  - id: getDataset
+    intent: Get a dataset's metadata and resources
+    question: What does a particular dataset contain?
+  - id: getDatasetFileDownloadUrl
+    intent: Download a file from a dataset
+    question: How do I download a specific file from a dataset?
+  - id: getDatasetHistory
+    intent: List a dataset's historical files
+    question: Which historical files have been published for a dataset?
+  phrasing_ops: 4
   slug: hm-land-registry-datasets-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: The Download a document API API from HM Land Registry — 2 operation(s) for download a document api.
   name: HM Land Registry Download a document API
+  phrasing_intents:
+  - id: download_a_document_v1
+    intent: Get a download link for a Land Registry document
+    question: How do I get a download link for a Land Registry correspondence or completion document?
+  - id: DownloadADocument
+    intent: Download a Land Registry document
+    question: How do I download the actual contents of a Land Registry document?
+  phrasing_ops: 2
   slug: hm-land-registry-download-a-document-api-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: The draft-titles API from HM Land Registry — 1 operation(s) for draft-titles.
   name: HM Land Registry Draft Titles API
+  phrasing_intents:
+  - id: getDraftTitle
+    intent: Get a draft title's summary
+    question: What summary information is held for a draft title?
+  phrasing_ops: 1
   slug: hm-land-registry-draft-titles-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: The ECD API from HM Land Registry — 1 operation(s) for ecd.
   name: HM Land Registry ECD API
+  phrasing_intents:
+  - id: getEstimateCompletionDate
+    intent: Estimate when a land registry application completes
+    question: When is my land registry application expected to complete?
+  phrasing_ops: 1
   slug: hm-land-registry-ecd-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: The Notifications API API from HM Land Registry — 4 operation(s) for notifications api.
   name: HM Land Registry Notifications API
+  phrasing_intents:
+  - id: ReceiveNotificationsAPI
+    intent: List unacknowledged notifications
+    question: What notifications have been sent to my account that I haven't acknowledged yet?
+  - id: AcknowledgeNotificationsAPI
+    intent: Acknowledge notifications
+    question: How do I mark notifications as processed so they stop showing up?
+  - id: get_notifications_v1
+    intent: List unacknowledged notifications (v1)
+    question: Can I list notifications using the v1 notifications endpoint?
+  - id: acknowledge_notifications_v1
+    intent: Acknowledge notifications (v1)
+    question: How do I acknowledge notifications with the v1 endpoint?
+  phrasing_ops: 4
   slug: hm-land-registry-notifications-api-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: The Official Search of Whole with Data API from HM Land Registry — 1 operation(s) for official search of whole with data.
   name: HM Land Registry Official Search of Whole with Data API
+  phrasing_intents:
+  - id: submitOfficialSearchOfWholeWithPriority
+    intent: Apply for an Official Search of Whole with priority
+    question: Can a purchaser apply for an Official Search of Whole with priority?
+  phrasing_ops: 1
   slug: hm-land-registry-official-search-of-whole-with-data-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: Proprietor information related to a title.
   name: HM Land Registry Registered Proprietor Names API
+  phrasing_intents:
+  - id: getRegisteredProprietorNames
+    intent: List registered proprietor names for a title
+    question: Who is registered as the owner of a property by its title number?
+  phrasing_ops: 1
   slug: hm-land-registry-registered-proprietor-names-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: The Send a document API API from HM Land Registry — 3 operation(s) for send a document api.
   name: HM Land Registry Send a document API
+  phrasing_intents:
+  - id: CreateAnUploadURL
+    intent: Get a URL to upload a document (v0)
+    question: How do I get a URL to upload a document for a land registry application?
+  - id: UploadADocument
+    intent: Upload a document to an application
+    question: How do I upload the actual file contents once I have an upload URL?
+  - id: send_a_document_v1
+    intent: Request an upload URL for application attachments (v1)
+    question: Can I request an upload URL for my application attachments with the v1 endpoint?
+  phrasing_ops: 3
   slug: hm-land-registry-send-a-document-api-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: The Submit an application API API from HM Land Registry — 2 operation(s) for submit an application api.
   name: HM Land Registry Submit an application API
+  phrasing_intents:
+  - id: SubmitAnApplicationAPI
+    intent: Submit a land registry application (v0)
+    question: How do I submit a land registry application using the v0 API?
+  - id: submit_an_application_to_change_the_register_v1
+    intent: Submit a land registry application (v1)
+    question: How do I submit a land registry application using the v1 API?
+  phrasing_ops: 2
   slug: hm-land-registry-submit-an-application-api-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: Operations relating to titles for land or property.
   name: HM Land Registry Title API
+  phrasing_intents:
+  - id: getTitle
+    intent: Get summary information for a title
+    question: What is the summary of a registered title?
+  phrasing_ops: 1
   slug: hm-land-registry-title-api
 - baseURL: https://landregistry.data.gov.uk/landregistry/query
   baseurl_source: declared
   description: Operations regarding titles
   name: HM Land Registry Titles API
+  phrasing_intents:
+  - id: getOfficialCopiesAvailability
+    intent: Check availability of official copies for a title
+    question: Are the title register and title plan available for a title number?
+  phrasing_ops: 1
   slug: hm-land-registry-titles-api
-artifact_total: 76
+artifact_total: 77
 asyncapis:
 - description: Event surface of the HM Land Registry Business Gateway. As an application to change the Land Register moves through HMLR processing, HMLR raises notifications about it. Business units retrieve their n
   name: HM Land Registry Business Gateway Notifications
@@ -411,17 +531,17 @@ common:
   url: data-model/hm-land-registry-data-model.yml
 - group: design
   href: https://artifacts.apis.io/hm-land-registry/vocabulary/hm-land-registry-ppi.ttl
-  title: ''
+  title: Price Paid Data ontology
   type: Vocabulary
   url: vocabulary/hm-land-registry-ppi.ttl
 - group: design
   href: https://artifacts.apis.io/hm-land-registry/vocabulary/hm-land-registry-ukhpi.ttl
-  title: ''
+  title: UK House Price Index ontology
   type: Vocabulary
   url: vocabulary/hm-land-registry-ukhpi.ttl
 - group: design
   href: https://artifacts.apis.io/hm-land-registry/vocabulary/hm-land-registry-common.ttl
-  title: ''
+  title: HM Land Registry common ontology
   type: Vocabulary
   url: vocabulary/hm-land-registry-common.ttl
 - group: build
@@ -662,14 +782,14 @@ modified: '2026-10-06'
 name: HM Land Registry
 nav: Providers
 network: true
-overview: 'HM Land Registry publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Application information API, Attach a document API, Attach a message API, and 14 more. Tagged areas include Real Estate, United Kingdom, Land Registry, Open Data, and Title.
+overview: 'HM Land Registry publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Business Gateway API, Application information API, Attach a document API, and 15 more. Tagged areas include Real Estate, United Kingdom, Land Registry, Open Data, and Title.
 
 
   The HM Land Registry catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   HM Land Registry''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, support, sandbox, and 71 more developer resources.'
-random_paper: 11
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -685,14 +805,14 @@ rules:
   slug: hm-land-registry-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 59.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.48
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -702,7 +822,7 @@ score:
       weight: 0.1
     base: 58.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.87
+    uncapped: 59.78
   coverage:
     artifact_dirs: 43
     catalog_earned: 65.8
@@ -710,7 +830,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: -0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -726,7 +846,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 55.3
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -742,9 +862,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

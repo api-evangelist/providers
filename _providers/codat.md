@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 0
@@ -55,6 +59,9 @@ agentic_access:
   summary_line: 240 operations · 70 acting
 api_count: 4
 apis:
+- description: The primary Codat API providing access to accounting, banking, and commerce data.
+  name: Codat Main API
+  slug: main-api
 - description: 'The Codat Sync for Expenses API enables corporate card and expense management platforms to provide high-quality integrations with multiple accounting platforms, synchronizing categorized expense data '
   name: Codat Sync for Expenses API
   slug: sync-for-expenses-api
@@ -397,22 +404,7 @@ apis:
   description: Create new bank account transactions for a company's connections, and see previous operations.
   name: Codat Transactions API
   slug: codat-transactions-api
-- baseURL: https://api.codat.io
-  baseurl_source: declared
-  description: The Bank Feeds API from Codat, for bank feeds.
-  name: Codat Bank Feeds API
-  slug: codat-bank-feeds-api
-- baseURL: https://api.codat.io
-  baseurl_source: declared
-  description: The Lending API from Codat, for lending.
-  name: Codat Lending API
-  slug: codat-lending-api
-- baseURL: https://api.codat.io
-  baseurl_source: declared
-  description: The Platform API API from Codat, for platform api.
-  name: Codat Platform API
-  slug: codat-platform-api-api
-artifact_total: 645
+artifact_total: 643
 asyncapis:
 - description: ''
   name: Codat Webhooks
@@ -636,7 +628,7 @@ common:
   url: https://codat.io/
 - group: other
   href: https://artifacts.apis.io/codat/capabilities/codat-capability-edges.yml
-  title: ''
+  title: Codat Business Capability Map
   type: CapabilityMap
   url: capabilities/codat-capability-edges.yml
 - group: agent
@@ -2260,7 +2252,7 @@ modified: '2026-05-19'
 name: Codat
 nav: Providers
 network: true
-overview: 'Codat publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 93 APIs, including Account mapping API, Accounting bank data API, Accounts payable API, and 90 more. Tagged areas include Unified API, Accounting, Integration, Financial Data, and Banking.
+overview: 'Codat publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 91 APIs, including Account mapping API, Accounting bank data API, Accounts payable API, and 88 more. Tagged areas include Unified API, Accounting, Integration, Financial Data, and Banking.
 
 
   The Codat catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -2271,7 +2263,7 @@ plans:
 - name: Codat Plans Pricing
   plan_count: 1
   slug: codat-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Codat Rate Limits
@@ -2307,14 +2299,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 59.7
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.03
+      contribution: 1.41
       facet: regulatory
       mean: 20.4
-      score: 33.9
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2324,15 +2316,15 @@ score:
       weight: 0.1
     base: 58.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.65
+    uncapped: 59.04
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.0
+  delta: -0.7
   facets:
     access_clarity: 36.2
     contract_governance: 27.3
@@ -2340,14 +2332,14 @@ score:
     developer_ergonomics: 73.8
     discoverability: 69.6
     operational_transparency: 57.1
-  previous_composite: 43.7
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     contracts:
-      callable: 38.6
+      callable: 36.5
       derived: 0
-      marker_coverage: 83.0
-      total: 88
+      marker_coverage: 85.9
+      total: 85
     mcp: derived
     skills: derived
   regulatory:
@@ -2355,10 +2347,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

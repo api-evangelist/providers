@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 7
@@ -58,43 +62,185 @@ apis:
   baseurl_source: declared
   description: The AWS Directory Service API from Amazon Directory Service — 67 operation(s) for aws directory service.
   name: Amazon Directory Service AWS Directory Service API
+  phrasing_intents:
+  - id: AcceptSharedDirectory
+    intent: Accept a directory sharing request
+    question: How do I accept a directory sharing request from another account?
+  - id: DescribeSharedDirectories
+    intent: List shared directories
+    question: Which directories have been shared with my account?
+  - id: RejectSharedDirectory
+    intent: Reject a directory sharing request
+    question: How do I decline a directory sharing request?
+  - id: AddIpRoutes
+    intent: Add IP address blocks to a directory
+    question: How do I route DNS traffic to my self-managed domain?
+  - id: ListIpRoutes
+    intent: List IP address blocks on a directory
+    question: Which IP address blocks have been added to a directory?
+  - id: RemoveIpRoutes
+    intent: Remove IP address blocks from a directory
+    question: How do I stop routing traffic through certain IP blocks?
+  - id: AddRegion
+    intent: Add a region for multi-Region replication
+    question: How do I replicate a directory into another region?
+  - id: DescribeRegions
+    intent: Describe regions with multi-Region replication
+    question: Which regions are configured for multi-Region replication?
+  phrasing_ops: 67
   slug: amazon-directory-service-aws-directory-service-api
 - baseURL: https://ds.amazonaws.com
   baseurl_source: declared
   description: The Directory Service Ad Assessment API from Amazon Directory Service — 4 operation(s) for directory service ad assessment.
   name: Amazon Directory Service Directory Service Ad Assessment API
+  phrasing_intents:
+  - id: DeleteADAssessment
+    intent: Delete a directory assessment
+    question: How do I permanently remove a directory assessment and its results?
+  - id: DescribeADAssessment
+    intent: Describe a directory assessment
+    question: What is the current status and validation results of a directory assessment?
+  - id: ListADAssessments
+    intent: List directory assessments
+    question: Which directory assessments exist in my account?
+  - id: StartADAssessment
+    intent: Start a directory assessment
+    question: How do I validate a self-managed AD environment for hybrid domain join?
+  phrasing_ops: 4
   slug: amazon-directory-service-ad-assessment-api
 - baseURL: https://ds.amazonaws.com
   baseurl_source: declared
   description: The Directory Service Ca Enrollment Policy API from Amazon Directory Service — 3 operation(s) for directory service ca enrollment policy.
   name: Amazon Directory Service Directory Service Ca Enrollment Policy API
+  phrasing_intents:
+  - id: DescribeCAEnrollmentPolicy
+    intent: Get a directory's CA enrollment policy
+    question: What certificate enrollment policy is set on my directory?
+  - id: DisableCAEnrollmentPolicy
+    intent: Turn off automatic client certificate enrollment
+    question: How do I stop domain-joined clients from getting certificates automatically?
+  - id: EnableCAEnrollmentPolicy
+    intent: Turn on automatic client certificate enrollment
+    question: How do I let domain-joined clients request certificates automatically?
+  phrasing_ops: 3
   slug: amazon-directory-service-ca-enrollment-policy-api
 - baseURL: https://ds.amazonaws.com
   baseurl_source: declared
   description: The Directory Service Directory Data Access API from Amazon Directory Service — 3 operation(s) for directory service directory data access.
   name: Amazon Directory Service Directory Service Directory Data Access API
+  phrasing_intents:
+  - id: DescribeDirectoryDataAccess
+    intent: Check whether a directory's data API is enabled
+    question: Is the Directory Service Data API enabled for my directory?
+  - id: DisableDirectoryDataAccess
+    intent: Disable data access for a directory
+    question: How do I stop the Directory Service Data API from accessing my directory?
+  - id: EnableDirectoryDataAccess
+    intent: Enable data access for a directory
+    question: How do I allow the Directory Service Data API to read my directory?
+  phrasing_ops: 3
   slug: amazon-directory-service-directory-data-access-api
 - baseURL: https://ds.amazonaws.com
   baseurl_source: declared
   description: The Directory Service Operations API from Amazon Directory Service — 3 operation(s) for directory service operations.
   name: Amazon Directory Service Directory Service Operations API
+  phrasing_intents:
+  - id: RestoreFromSnapshot
+    intent: Restore a directory from a snapshot
+    question: How do I roll back a Managed Microsoft AD directory to an earlier snapshot?
+  - id: ShareDirectory
+    intent: Share a directory with another AWS account
+    question: How do I let another AWS account access my Managed Microsoft AD directory?
+  - id: UnshareDirectory
+    intent: Stop sharing a directory with another account
+    question: How do I revoke directory sharing with a consumer account?
+  - id: VerifyTrust
+    intent: Verify a trust relationship with an external domain
+    question: How do I confirm a trust relationship between my directory and an external domain?
+  - id: CreateHybridAD
+    intent: Create a hybrid directory
+    question: How do I connect my self-managed Active Directory to AWS?
+  - id: UpdateHybridAD
+    intent: Update a hybrid directory's settings
+    question: How do I change the self-managed instance settings of a hybrid directory?
+  - id: DescribeHybridADUpdate
+    intent: Describe update activities on a hybrid directory
+    question: What changes have been applied to my hybrid directory?
+  phrasing_ops: 7
   slug: amazon-directory-service-operations-api
 - baseURL: https://ds.amazonaws.com
   baseurl_source: declared
   description: The Directory Service Groupmemberships API from Amazon Directory Service — 4 operation(s) for directory service groupmemberships.
   name: Amazon Directory Service Directory Service Groupmemberships API
+  phrasing_intents:
+  - id: AddGroupMember
+    intent: Add a user, group or computer to a group
+    question: How do I add an existing user to an Active Directory group?
+  - id: ListGroupMembers
+    intent: List the members of a group
+    question: Who are the members of a particular group?
+  - id: ListGroupsForMember
+    intent: List the groups a member belongs to
+    question: Which groups does a given user or computer belong to?
+  - id: RemoveGroupMember
+    intent: Remove a member from a group
+    question: How do I remove a user from a group?
+  phrasing_ops: 4
   slug: amazon-directory-service-groupmemberships-api
 - baseURL: https://ds.amazonaws.com
   baseurl_source: declared
   description: The Directory Service Groups API from Amazon Directory Service — 6 operation(s) for directory service groups.
   name: Amazon Directory Service Directory Service Groups API
+  phrasing_intents:
+  - id: CreateGroup
+    intent: Create a group in a directory
+    question: How do I create a new Active Directory group in a Managed Microsoft AD directory?
+  - id: DeleteGroup
+    intent: Delete a group from a directory
+    question: How do I remove a group from a Managed Microsoft AD directory?
+  - id: DescribeGroup
+    intent: Get information about one group
+    question: What type and scope does a particular directory group have?
+  - id: ListGroups
+    intent: List groups in a directory
+    question: Which groups exist in my Managed Microsoft AD directory?
+  - id: SearchGroups
+    intent: Search groups by attribute value
+    question: How do I find a directory group whose attributes match a string?
+  - id: UpdateGroup
+    intent: Update a group's type, scope or attributes
+    question: How do I change the scope of an existing directory group?
+  phrasing_ops: 6
   slug: amazon-directory-service-groups-api
 - baseURL: https://ds.amazonaws.com
   baseurl_source: declared
   description: The Directory Service Users API from Amazon Directory Service — 7 operation(s) for directory service users.
   name: Amazon Directory Service Directory Service Users API
+  phrasing_intents:
+  - id: CreateUser
+    intent: Create a user in a directory
+    question: How do I add a new user to a Managed Microsoft AD directory?
+  - id: DeleteUser
+    intent: Delete a user from a directory
+    question: How do I remove a user from a directory?
+  - id: DescribeUser
+    intent: Get information about a directory user
+    question: What are the details of a specific user in my directory?
+  - id: DisableUser
+    intent: Deactivate a user account
+    question: How do I deactivate a user without deleting them?
+  - id: ListUsers
+    intent: List users in a directory
+    question: Which users exist in my directory?
+  - id: SearchUsers
+    intent: Search users in a directory
+    question: How do I find a user by part of their name or email?
+  - id: UpdateUser
+    intent: Update a user's information
+    question: How do I change a user's email or name?
+  phrasing_ops: 7
   slug: amazon-directory-service-users-api
-artifact_total: 290
+artifact_total: 295
 collections:
 - collection_type: postman
   name: 'AWS Directory Service #X Amz Target=DirectoryService 20150416.AcceptSharedDirectory #X Amz Target=DirectoryService 20150416.AcceptSharedDirectory #X Amz Target=DirectoryService 20150416.AcceptSharedDirectory API'
@@ -631,7 +777,7 @@ common:
   url: plans/amazon-directory-service-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-directory-service/capabilities/amazon-directory-service-capability-edges.yml
-  title: ''
+  title: Amazon Directory Service Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-directory-service-capability-edges.yml
 - group: build
@@ -715,6 +861,10 @@ common:
   title: ''
   type: Contact
   url: https://aws.amazon.com/contact-us/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-directory-service/terms/amazon-directory-service-terms-of-service.yml
   title: ''
@@ -840,6 +990,17 @@ finops:
   slug: amazon-directory-service-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-directory-service.png
+integrations:
+- description: Join WorkSpaces desktops to managed AD for enterprise desktop management
+  name: Amazon WorkSpaces
+- description: Enable Windows Authentication for SQL Server RDS instances via managed AD
+  name: Amazon RDS
+- description: Use managed AD as identity source for centralized access management
+  name: AWS IAM Identity Center
+- description: Audit all Directory Service API calls for compliance and security monitoring
+  name: AWS CloudTrail
+- description: Receive directory event notifications via SNS topic subscriptions
+  name: Amazon SNS
 json_schemas:
 - name: AddGroupMemberRequest
   property_count: 5
@@ -1158,12 +1319,12 @@ overview: 'Amazon Directory Service is listed with 8 APIs on the [APIs.io](https
   The Amazon Directory Service catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Directory Service''s developer surface includes CLI, getting-started guide, pricing, authentication, developer portal, documentation, support, and 45 more developer resources.'
+  Amazon Directory Service''s developer surface includes CLI, getting-started guide, pricing, authentication, developer portal, documentation, support, and 46 more developer resources.'
 plans:
 - name: Amazon Directory Service Plans Pricing
   plan_count: 0
   slug: amazon-directory-service-plans-pricing
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 11
   name: Amazon Directory Service Rate Limits
@@ -1206,14 +1367,14 @@ rules:
   slug: amazon-directory-service-spectral-rules
 score:
   band: exemplar
-  composite: 71.9
+  composite: 72.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1223,15 +1384,15 @@ score:
       weight: 0.1
     base: 69.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.86
+    uncapped: 72.07
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -1239,7 +1400,7 @@ score:
     developer_ergonomics: 76.3
     discoverability: 91.1
     operational_transparency: 57.1
-  previous_composite: 71.6
+  previous_composite: 71.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1254,9 +1415,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

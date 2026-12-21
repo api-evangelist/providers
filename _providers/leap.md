@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 7
@@ -195,7 +199,7 @@ common:
   url: https://www.leap.energy/news
 - group: other
   href: https://artifacts.apis.io/leap/capabilities/leap-capability-edges.yml
-  title: ''
+  title: Leap Business Capability Map
   type: CapabilityMap
   url: capabilities/leap-capability-edges.yml
 - group: other
@@ -387,6 +391,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/leap-data-license.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Documentation pages return HTTP 429 rate limiting and no OpenAPI spec could be retrieved.
+  evidence:
+  - status: 404
+    url: https://api.leap.energy/openapi.json
+  - status: 404
+    url: https://developer.leap.energy/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Leap is a San Francisco-based energy software company that lets technology brands build and scale virtual power plants (VPPs). Its platform aggregates distributed energy resources — residential and commercial battery storage, smart thermostats and heat pumps, and EV charging — and gives them a single point of integration into wholesale electricity markets and utility grid-service programs across CAISO, NYISO and other regions. Leap exposes a universal REST API covering meter onboarding and bulk creation, utility data authorization (Leap Connect), enrollment and participation management, market nominations and bidding, real-time dispatch delivery over webhooks or polling, event performance and interval data, and revenue settlement reporting. Partners authenticate with environment-scoped bearer API keys against separate staging and production hosts, and Leap publishes OpenAPI definitions, a dated changelog, an llms.txt index and a public status page.
 image: https://www.leap.energy/favicon.ico
@@ -549,7 +563,7 @@ overview: 'Leap publishes 10 API contracts, indexed on the [APIs.io](https://api
 
 
   Leap''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 43 more developer resources.'
-random_paper: 26
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -565,14 +579,14 @@ rules:
   slug: leap-rules
 score:
   band: strong
-  composite: 55.7
+  composite: 56.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 0.81
       facet: regulatory
       mean: 13.2
-      score: 15.6
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -582,15 +596,15 @@ score:
       weight: 0.1
     base: 53.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.67
+    uncapped: 56.12
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.4
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
@@ -605,7 +619,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.9
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -621,9 +635,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

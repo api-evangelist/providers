@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 37.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -250,7 +254,7 @@ common:
   url: https://www.hyperbolic.ai/docs/on-demand/pricing
 - group: other
   href: https://artifacts.apis.io/hyperbolic-ai/capabilities/hyperbolic-ai-capability-edges.yml
-  title: ''
+  title: Hyperbolic Business Capability Map
   type: CapabilityMap
   url: capabilities/hyperbolic-ai-capability-edges.yml
 - group: design
@@ -296,7 +300,7 @@ common:
   type: Releases
   url: https://github.com/HyperbolicLabs/hyperbolic-cli/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/HyperbolicLabs/hyperbolic-cli/blob/main/LICENSE
 - group: agent
@@ -320,47 +324,47 @@ common:
   url: https://www.postman.com/kinlaneapi/hyperbolic/overview
 - group: design
   href: https://artifacts.apis.io/hyperbolic-ai/arazzo/hyperbolic-ai-chat-to-image-workflow.yml
-  title: ''
+  title: Hyperbolic Chat To Image
   type: Arazzo
   url: arazzo/hyperbolic-ai-chat-to-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hyperbolic-ai/arazzo/hyperbolic-ai-chat-to-speech-workflow.yml
-  title: ''
+  title: Hyperbolic Chat To Speech
   type: Arazzo
   url: arazzo/hyperbolic-ai-chat-to-speech-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hyperbolic-ai/arazzo/hyperbolic-ai-discover-model-and-chat-workflow.yml
-  title: ''
+  title: Hyperbolic Discover Model And Chat
   type: Arazzo
   url: arazzo/hyperbolic-ai-discover-model-and-chat-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hyperbolic-ai/arazzo/hyperbolic-ai-discover-model-and-complete-workflow.yml
-  title: ''
+  title: Hyperbolic Discover Model And Complete
   type: Arazzo
   url: arazzo/hyperbolic-ai-discover-model-and-complete-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hyperbolic-ai/arazzo/hyperbolic-ai-generate-and-describe-image-workflow.yml
-  title: ''
+  title: Hyperbolic Generate And Describe Image
   type: Arazzo
   url: arazzo/hyperbolic-ai-generate-and-describe-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hyperbolic-ai/arazzo/hyperbolic-ai-image-prompt-qa-workflow.yml
-  title: ''
+  title: Hyperbolic Image Prompt QA Loop
   type: Arazzo
   url: arazzo/hyperbolic-ai-image-prompt-qa-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hyperbolic-ai/arazzo/hyperbolic-ai-multimodal-story-workflow.yml
-  title: ''
+  title: Hyperbolic Multimodal Story
   type: Arazzo
   url: arazzo/hyperbolic-ai-multimodal-story-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hyperbolic-ai/arazzo/hyperbolic-ai-research-summarize-narrate-workflow.yml
-  title: ''
+  title: Hyperbolic Research Summarize And Narrate
   type: Arazzo
   url: arazzo/hyperbolic-ai-research-summarize-narrate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hyperbolic-ai/arazzo/hyperbolic-ai-tool-calling-roundtrip-workflow.yml
-  title: ''
+  title: Hyperbolic Tool Calling Roundtrip
   type: Arazzo
   url: arazzo/hyperbolic-ai-tool-calling-roundtrip-workflow.yml
 - group: start
@@ -372,43 +376,43 @@ common:
   type: Documentation
   url: https://docs.hyperbolic.ai/
 - group: docs
-  title: ''
+  title: Platform Overview
   type: Documentation
   url: https://docs.hyperbolic.ai/overview
 - group: docs
-  title: ''
+  title: Platform Comparison
   type: Documentation
   url: https://docs.hyperbolic.ai/overview/platform-comparison
 - group: docs
-  title: ''
+  title: Serverless Inference Overview
   type: Documentation
   url: https://docs.hyperbolic.ai/inference/overview
 - group: start
-  title: ''
+  title: Serverless Inference Quick Start
   type: GettingStarted
   url: https://docs.hyperbolic.ai/inference/quickstart
 - group: docs
-  title: ''
+  title: On-Demand GPU Overview
   type: Documentation
   url: https://docs.hyperbolic.ai/on-demand/overview
 - group: start
-  title: ''
+  title: On-Demand GPU Quick Start
   type: GettingStarted
   url: https://docs.hyperbolic.ai/on-demand/quickstart
 - group: docs
-  title: ''
+  title: Reserved Clusters Overview
   type: Documentation
   url: https://docs.hyperbolic.ai/reserved/overview
 - group: start
-  title: ''
+  title: Hyperbolic Console
   type: Signup
   url: https://app.hyperbolic.ai/
 - group: docs
-  title: ''
+  title: API Keys
   type: Documentation
   url: https://app.hyperbolic.ai/settings/api-keys
 - group: start
-  title: ''
+  title: Inference Playground
   type: Sandbox
   url: https://app.hyperbolic.ai/models
 - group: company
@@ -424,11 +428,11 @@ common:
   type: Careers
   url: https://www.hyperbolic.ai/careers
 - group: company
-  title: ''
+  title: Hyperbolic Jobs
   type: Careers
   url: https://jobs.ashbyhq.com/hyperbolic
 - group: company
-  title: ''
+  title: Media Kit
   type: PressKit
   url: https://www.hyperbolic.ai/media-kit
 - group: commercial
@@ -440,23 +444,23 @@ common:
   type: TermsOfService
   url: https://www.hyperbolic.ai/terms-of-use
 - group: operate
-  title: ''
+  title: Contact
   type: ContactForm
   url: mailto:contact@hyperbolic.ai
 - group: operate
-  title: ''
+  title: Sales
   type: ContactForm
   url: mailto:sales@hyperbolic.ai
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: mailto:support@hyperbolic.ai
 - group: operate
-  title: ''
+  title: Sales Demo
   type: ContactForm
   url: https://calendly.com/d/cq79-jyv-jg4/hyperbolic-sales-demo
 - group: company
-  title: ''
+  title: X / Twitter
   type: Twitter
   url: https://twitter.com/hyperbolic_labs
 - group: company
@@ -468,67 +472,67 @@ common:
   type: YouTube
   url: https://www.youtube.com/@hyperboliclabs
 - group: build
-  title: ''
+  title: Hyperbolic Labs GitHub
   type: GitHubOrganization
   url: https://github.com/HyperbolicLabs
 - group: other
-  title: ''
+  title: Hyper-dOS (Distributed Operating System)
   type: OpenSourceProject
   url: https://github.com/HyperbolicLabs/Hyper-dOS
 - group: build
-  title: ''
+  title: Hyperbolic AgentKit
   type: SDKs
   url: https://github.com/HyperbolicLabs/Hyperbolic-AgentKit
 - group: build
-  title: ''
+  title: Hyperbolic TypeScript Projects
   type: SDKs
   url: https://github.com/HyperbolicLabs/hyperbolic-ts
 - group: build
-  title: ''
+  title: Hyperbolic MCP Server
   type: Tools
   url: https://github.com/HyperbolicLabs/hyperbolic-mcp
 - group: build
-  title: ''
+  title: Hyperbolic CLI
   type: Tools
   url: https://github.com/HyperbolicLabs/hyperbolic-cli
 - group: build
-  title: ''
+  title: Homebrew Tap for Hyperbolic CLI
   type: Tools
   url: https://github.com/HyperbolicLabs/homebrew-hyperbolic
 - group: build
-  title: ''
+  title: Hyperbolic Gradio Integration
   type: SDKs
   url: https://github.com/HyperbolicLabs/hyperbolic-gradio
 - group: build
-  title: ''
+  title: Hyperbolic x402 (Coinbase) Chat Completions
   type: Tools
   url: https://github.com/HyperbolicLabs/hyperbolic-x402
 - group: build
-  title: ''
+  title: SkyPilot Fork
   type: Tools
   url: https://github.com/HyperbolicLabs/skypilot
 - group: build
-  title: ''
+  title: SkyPilot Catalog
   type: Tools
   url: https://github.com/HyperbolicLabs/skypilot-catalog
 - group: other
-  title: ''
+  title: Jungle Protocol
   type: OpenSourceProject
   url: https://github.com/HyperbolicLabs/jungle.proto
 - group: build
-  title: ''
+  title: Inference Benchmarks
   type: CodeExamples
   url: https://github.com/HyperbolicLabs/inference-benchmarks
 - group: operate
-  title: ''
+  title: Public Feature Requests
   type: Forums
   url: https://github.com/HyperbolicLabs/feature-requests
 - group: docs
-  title: ''
+  title: Hyperbolic on Hugging Face Inference Providers
   type: Documentation
   url: https://huggingface.co/docs/inference-providers/en/providers/hyperbolic
 - group: other
-  title: ''
+  title: API Base URL
   type: ApiBaseURL
   url: https://api.hyperbolic.xyz/v1
 - group: commercial
@@ -640,7 +644,7 @@ plans:
 - name: Hyperbolic Plans Pricing
   plan_count: 16
   slug: hyperbolic-ai-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Hyperbolic Rate Limits
@@ -675,10 +679,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: 0.57
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 21.7
       weight: 0.15
     - against: base
       contribution: -3.13
@@ -693,7 +697,7 @@ score:
       weight: 0.1
     base: 56.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.05
+    uncapped: 53.03
   coverage:
     artifact_dirs: 41
     catalog_earned: 63.4
@@ -701,7 +705,7 @@ score:
     catalog_gap: 51.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -712,7 +716,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 49.5
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -728,9 +732,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

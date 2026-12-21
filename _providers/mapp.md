@@ -18,33 +18,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-21'
+  score: 52.3
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: https://{engage-host}/api/rest/v19
@@ -897,7 +904,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/mapp/capabilities/mapp-capability-edges.yml
-  title: ''
+  title: Mapp Marketing Cloud Business Capability Map
   type: CapabilityMap
   url: capabilities/mapp-capability-edges.yml
 - group: other
@@ -1131,7 +1138,7 @@ modified: '2026-08-12'
 name: Mapp Marketing Cloud
 nav: Providers
 network: true
-overview: 'Mapp Marketing Cloud publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Attributes API, Analysis API, Async API, and 34 more. Tagged areas include Company, Marketing, Marketing Automation, Email, and Analytics.
+overview: 'Mapp Marketing Cloud publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Address Attributes API, Analysis API, Async API, and 34 more. Tagged areas include Company, Marketing, Marketing Automation, Email, and Analytics.
 
 
   The Mapp Marketing Cloud catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -1145,7 +1152,7 @@ plans:
 - name: Mapp Marketing Cloud Price Estimates
   plan_count: 0
   slug: mapp-price-estimates
-random_paper: 10
+random_paper: 30
 rate_limits:
 - limit_count: 1
   name: Mapp Marketing Cloud Rate Limits
@@ -1170,14 +1177,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 71.5
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.68
+      contribution: 1.28
       facet: regulatory
       mean: 20.4
-      score: 38.3
+      score: 28.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1185,22 +1192,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 66.19
+    base: 65.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.5
+    uncapped: 69.75
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 58.4
-    developer_ergonomics: 70.8
+    contract_quality: 58.3
+    developer_ergonomics: 69.2
     discoverability: 80.0
     operational_transparency: 59.5
   jurisdiction:
@@ -1208,7 +1215,7 @@ score:
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.5
+  previous_composite: 71.2
   provenance:
     conformance: first-party
     contracts:
@@ -1233,9 +1240,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 38.3
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 28.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

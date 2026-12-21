@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -69,71 +73,201 @@ apis:
   baseurl_source: declared
   description: Platform sub-account management
   name: dLocal Accounts API
+  phrasing_intents:
+  - id: createAccount
+    intent: Onboard a new sub-account
+    question: How do I onboard a new seller or participant to my platform?
+  - id: getAccount
+    intent: Get a sub-account's status
+    question: Is a sub-account onboarding complete and ready to receive funds?
+  - id: getAccountBalance
+    intent: Get a sub-account's balance
+    question: How much money is available in a sub-account?
+  phrasing_ops: 3
   slug: dlocal-accounts-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Query account balances
   name: dLocal Balance API
+  phrasing_intents:
+  - id: getBalance
+    intent: Check my account balance
+    question: What is my current balance in each currency?
+  phrasing_ops: 1
   slug: dlocal-balance-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Bank account registration and management
   name: dLocal Bank Accounts API
+  phrasing_intents:
+  - id: addBankAccount
+    intent: Register a bank account for settlements
+    question: How do I add a bank account so a sub-account can receive settlements?
+  - id: listBankAccounts
+    intent: List a platform sub-account's bank accounts
+    question: Which bank accounts are registered for a sub-account?
+  - id: deleteBankAccount
+    intent: Remove a registered bank account
+    question: Can I remove a bank account from a platform sub-account?
+  phrasing_ops: 3
   slug: dlocal-bank-accounts-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Manage chargeback disputes
   name: dLocal Chargebacks API
+  phrasing_intents:
+  - id: getChargeback
+    intent: Get a chargeback
+    question: What evidence did the cardholder provide in a chargeback?
+  - id: uploadChargebackDispute
+    intent: Upload evidence to dispute a chargeback
+    question: How do I fight a chargeback by submitting proof?
+  phrasing_ops: 2
   slug: dlocal-chargebacks-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Document upload and management
   name: dLocal Documents API
+  phrasing_intents:
+  - id: uploadVerificationDocument
+    intent: Upload a document for a verification
+    question: How do I upload a passport or ID for a user's verification?
+  - id: listVerificationDocuments
+    intent: List documents submitted for a verification
+    question: Which documents has a user submitted for a verification request?
+  phrasing_ops: 2
   slug: dlocal-documents-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Know Your Customer verification
   name: dLocal KYC API
+  phrasing_intents:
+  - id: submitKyc
+    intent: Submit KYC documentation for a sub-account
+    question: How do I upload KYC documents for a sub-account?
+  - id: getKycStatus
+    intent: Check a sub-account's KYC status
+    question: Has my sub-account passed KYC verification?
+  phrasing_ops: 2
   slug: dlocal-kyc-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Query available local payment methods
   name: dLocal Payment Methods API
+  phrasing_intents:
+  - id: searchPaymentMethods
+    intent: List payment methods available in a country
+    question: Which payment methods can I accept in a given country?
+  phrasing_ops: 1
   slug: dlocal-payment-methods-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Create and manage payment transactions
   name: dLocal Payments API
+  phrasing_intents:
+  - id: createPayment
+    intent: Pay with a saved card or token
+    question: How do I charge a customer's saved card in a country like Brazil?
+  - id: createSecurePayment
+    intent: Pay with raw card data
+    question: How do I charge a card number and CVV myself instead of using a token?
+  - id: getPayment
+    intent: Check a payment's status
+    question: Has a specific payment been completed yet?
+  - id: getPaymentByOrderId
+    intent: Find a payment by my order ID
+    question: Can I look up a payment using the order ID I sent to the customer?
+  - id: cancelPayment
+    intent: Cancel a pending payment
+    question: Can I cancel a payment that hasn't been completed yet?
+  phrasing_ops: 5
   slug: dlocal-payments-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Submit and manage disbursements
   name: dLocal Payouts API
+  phrasing_intents:
+  - id: createPayout
+    intent: Submit a payout to a recipient
+    question: How do I send money to a freelancer in a country with local payout methods?
+  - id: getPayout
+    intent: Get a payout's status and details
+    question: Has my payout been processed yet?
+  - id: getPayoutByRequestId
+    intent: Find a payout by my own request ID
+    question: Can I look up a payout using the request ID I assigned?
+  - id: cancelPayout
+    intent: Cancel a pending payout
+    question: Can I cancel a payout that hasn't been processed yet?
+  - id: releasePayout
+    intent: Release a payout held for review
+    question: How do I release a payout that was held for compliance review?
+  phrasing_ops: 5
   slug: dlocal-payouts-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Reverse payment transactions
   name: dLocal Refunds API
+  phrasing_intents:
+  - id: createRefund
+    intent: Refund a payment
+    question: How do I refund a card payment?
+  - id: getRefund
+    intent: Get a refund
+    question: What are the details of a refund?
+  phrasing_ops: 2
   slug: dlocal-refunds-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Card tokenization operations
   name: dLocal Tokens API
+  phrasing_intents:
+  - id: createToken
+    intent: Tokenize a card for future payments
+    question: How do I tokenize a card so I can charge it later without storing the raw number?
+  phrasing_ops: 1
   slug: dlocal-tokens-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Fund transfers between accounts
   name: dLocal Transfers API
+  phrasing_intents:
+  - id: createTransfer
+    intent: Transfer funds to a sub-account
+    question: How do I move money from my platform account to a sub-account?
+  - id: getTransfer
+    intent: Check a transfer's status
+    question: Has my transfer to a sub-account been processed?
+  phrasing_ops: 2
   slug: dlocal-transfers-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Identity verification requests
   name: dLocal Verifications API
+  phrasing_intents:
+  - id: createVerification
+    intent: Start an identity verification
+    question: How do I start a payout hold verification for a customer?
+  - id: getVerification
+    intent: Check a verification's status
+    question: Has a customer's verification been approved yet?
+  - id: updateVerificationStatus
+    intent: Approve or reject a verification
+    question: How do I approve a verification during compliance review?
+  phrasing_ops: 3
   slug: dlocal-verifications-api
 - baseURL: https://api.dlocal.com
   baseurl_source: declared
   description: Foreign exchange rate queries
   name: dLocal Currency API
+  phrasing_intents:
+  - id: getFxRate
+    intent: Get a foreign exchange rate between currencies
+    question: How many local currency units is one US dollar worth in a given country?
+  - id: createFxQuote
+    intent: Generate a payout exchange quote
+    question: Can I lock in an exchange rate for a payout before sending it?
+  phrasing_ops: 2
   slug: dlocal-currency-api
 arazzos:
 - description: Authorize a card transaction, confirm the authorization, then capture the funds.
@@ -345,7 +479,7 @@ common:
   url: vendors/dlocal-vendors.yml
 - group: other
   href: https://artifacts.apis.io/dlocal/capabilities/dlocal-capability-edges.yml
-  title: ''
+  title: dLocal Business Capability Map
   type: CapabilityMap
   url: capabilities/dlocal-capability-edges.yml
 - group: design
@@ -590,14 +724,6 @@ common:
   title: ''
   type: Attestations
   url: compliance/dlocal-compliance.yml
-coverage:
-  checked: '2026-12-08'
-  detail: Docs require JavaScript challenge and no machine‑readable OpenAPI spec is accessible.
-  evidence:
-  - status: rendered bot‑challenge
-    url: https://docs.dlocal.com/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-06-13'
 description: dLocal is an emerging markets payment platform that enables global merchants to accept and disburse local payment methods and currencies through a single REST API. The platform covers 60+ countries across Africa, Asia, and Latin America, providing payins, payouts, and platform-as-a-service capabilities with 1,000+ local payment methods including cards, cash, bank transfers, mobile money, and eWallets.
 examples:
@@ -714,7 +840,7 @@ plans:
 - name: dLocal Plans Pricing
   plan_count: 1
   slug: dlocal-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: dLocal Rate Limits
@@ -745,14 +871,14 @@ rules:
   slug: dlocal-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: 1.2
       facet: regulatory
       mean: 19.5
-      score: 26.8
+      score: 27.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -762,15 +888,15 @@ score:
       weight: 0.1
     base: 56.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.23
+    uncapped: 57.33
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.6
+  delta: 0.1
   facets:
     access_clarity: 25.5
     contract_governance: 45.5
@@ -784,7 +910,7 @@ score:
     regions:
     - africa
     - latin-america
-  previous_composite: 46.6
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -800,10 +926,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 27.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -59,91 +63,292 @@ apis:
   baseurl_source: declared
   description: The Calls API from Avoma — 2 operation(s) for calls.
   name: Avoma Calls API
+  phrasing_intents:
+  - id: getV1Calls
+    intent: List calls in a date range
+    question: Can I pull all calls made between two dates?
+  - id: createExtCall
+    intent: Import a call from a dialer
+    question: How do I import a call from my dialer into Avoma?
+  - id: getV1CallsByExternalId
+    intent: Get a call by its external id
+    question: Can I fetch a call from Avoma by my own external call id?
+  - id: patchV1CallsByExternalId
+    intent: Update a call's metadata after processing
+    question: Can I update call metadata after the meeting has been processed?
+  phrasing_ops: 4
   slug: avoma-calls-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: '**Deprecated**: The "Custom Category" feature is deprecated and will be removed in future versions. We recommend using the "Smart Category" feature instead.'
   name: Avoma Custom Category API
+  phrasing_intents:
+  - id: getV1CustomCategories
+    intent: List custom categories
+    question: What custom categories have we defined for our meetings?
+  - id: getV1CustomCategoriesByUuid
+    intent: Get a custom category
+    question: How do I look up one custom category by its ID?
+  phrasing_ops: 2
   slug: avoma-custom-category-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: The Engagement Analytics API from Avoma — 4 operation(s) for engagement analytics.
   name: Avoma Engagement Analytics API
+  phrasing_intents:
+  - id: getV1Engagement
+    intent: List engagement metrics for all users
+    question: How engaged are all users across the organization in meetings?
+  - id: getV1EngagementByUserUuid
+    intent: Get one user's engagement with each participant
+    question: How much did one user listen to each participant in meetings?
+  - id: getV1EngagementSummary
+    intent: Get overall engagement summary for the org
+    question: What are the organization's total conversations, shares and comments?
+  - id: getV1EngagementByUserUuidSummary
+    intent: Summarize a user's engagement with participants
+    question: How engaged was a given user with each participant over a period?
+  phrasing_ops: 4
   slug: avoma-engagement-analytics-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: The Meeting Outcomes API from Avoma — 2 operation(s) for meeting outcomes.
   name: Avoma Meeting Outcomes API
+  phrasing_intents:
+  - id: getV1MeetingOutcome
+    intent: List meeting outcomes
+    question: What meeting outcomes have been recorded for my organization?
+  - id: postV1MeetingOutcome
+    intent: Create a meeting outcome
+    question: How do I record a new outcome from a meeting?
+  - id: getV1MeetingOutcomeByUuid
+    intent: Get a meeting outcome
+    question: What label and description does a specific meeting outcome have?
+  - id: patchV1MeetingOutcomeByUuid
+    intent: Update a meeting outcome
+    question: Can I change the label or description of a meeting outcome?
+  - id: deleteV1MeetingOutcomeByUuid
+    intent: Delete a meeting outcome
+    question: How do I delete a meeting outcome I recorded by mistake?
+  phrasing_ops: 5
   slug: avoma-meeting-outcomes-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: The Meeting Types API from Avoma — 2 operation(s) for meeting types.
   name: Avoma Meeting Types API
+  phrasing_intents:
+  - id: getV1MeetingType
+    intent: List meeting types
+    question: What meeting types are set up for my organization?
+  - id: postV1MeetingType
+    intent: Create a meeting type
+    question: How do I add a new meeting type for my team?
+  - id: getV1MeetingTypeByUuid
+    intent: Get a meeting type
+    question: How do I look up one meeting type by its UUID?
+  - id: patchV1MeetingTypeByUuid
+    intent: Update a meeting type
+    question: How do I rename an existing meeting type?
+  - id: deleteV1MeetingTypeByUuid
+    intent: Delete a meeting type
+    question: How do I remove a meeting type we no longer use?
+  phrasing_ops: 5
   slug: avoma-meeting-types-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: Meetings are the foundation and starting point of the flow in Avoma. You can fetch recordings , transcriptions , ai notes , sentiments and coaching once the meeting is recorded and finished processing
   name: Avoma Meetings API
+  phrasing_intents:
+  - id: getV1MeetingSegments
+    intent: Get segments of a meeting
+    question: Can I get the speaker segments of a meeting by its UUID?
+  - id: getV1Meetings
+    intent: List meetings in a date range
+    question: Which meetings happened between two dates?
+  - id: getV1MeetingsByMeetingUuidInsights
+    intent: Get insights for a completed meeting
+    question: Can I get the insights for a meeting that has already ended?
+  - id: getV1MeetingsByUuid
+    intent: Get a single meeting
+    question: Can I fetch one meeting by its UUID?
+  - id: postV1MeetingsByUuidDrop
+    intent: Drop a meeting the bot is in
+    question: Can the bot drop a meeting it is currently in?
+  phrasing_ops: 5
   slug: avoma-meetings-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: Avoma's meeting sentiment feature is a powerful tool designed to provide end users with a deeper understanding of the emotional tone and dynamics within their meetings. By analyzing the content of con
   name: Avoma Meetings Sentiments API
+  phrasing_intents:
+  - id: getV1MeetingSentiments
+    intent: Get a meeting's sentiment summary
+    question: How did participants feel about a specific meeting?
+  phrasing_ops: 1
   slug: avoma-meetings-sentiments-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: Avoma's AI takes notes so that you can focus on engaging in the conversation. These notes are intelligently categorised using Avoma's Smart Categories feature, which employs natural language processin
   name: Avoma Notes API
+  phrasing_intents:
+  - id: getV1Notes
+    intent: List notes from a date range
+    question: Can I pull all notes taken in my organization between two dates?
+  phrasing_ops: 1
   slug: avoma-notes-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: 'Recordings contain Audio and Video information for a completed meeting. Once recording is available you should be able to download the same using the pre-signed url. The url will be valid for 5 days. '
   name: Avoma Recording API
+  phrasing_intents:
+  - id: getV1Recordings
+    intent: Get a meeting's recording
+    question: Where do I get the video and audio recording of a meeting?
+  - id: getV1RecordingsByUuid
+    intent: Get a recording by its UUID
+    question: How do I fetch a recording when I already have its recording UUID?
+  phrasing_ops: 2
   slug: avoma-recording-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: The Revenue Intelligence [Beta] API from Avoma — 2 operation(s) for revenue intelligence [beta].
   name: Avoma Revenue Intelligence [Beta] API
+  phrasing_intents:
+  - id: getV1RevenueIntelTimeline
+    intent: Get aggregated engagement metrics over time
+    question: How much time did reps and customers spend on meetings and calls for an opportunity?
+  - id: getV1RevenueIntelTimelineDetails
+    intent: List detailed engagement records
+    question: Who sent or received each email for an opportunity?
+  phrasing_ops: 2
   slug: avoma-revenue-intelligence-beta-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: The Scorecard Evaluations API from Avoma — 1 operation(s) for scorecard evaluations.
   name: Avoma Scorecard Evaluations API
+  phrasing_intents:
+  - id: scorecard_evaluations_list
+    intent: List scorecard evaluations for meetings
+    question: Which scorecard evaluations exist for a meeting?
+  phrasing_ops: 1
   slug: avoma-scorecard-evaluations-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: The Scorecards API from Avoma — 2 operation(s) for scorecards.
   name: Avoma Scorecards API
+  phrasing_intents:
+  - id: scorecards_list
+    intent: List scorecard templates
+    question: What scorecard templates are available to use?
+  - id: scorecards_retrieve
+    intent: Get a scorecard template
+    question: How do I see the questions in a specific scorecard template?
+  phrasing_ops: 2
   slug: avoma-scorecards-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: Smart Categories can help organize your meeting notes into logical groupings, making it effortless to navigate and extract specific information from large volumes of conversational data.
   name: Avoma Smart Category API
+  phrasing_intents:
+  - id: getV1SmartCategories
+    intent: List smart categories
+    question: What smart categories exist in my Avoma organization?
+  - id: postV1SmartCategories
+    intent: Create a smart category
+    question: How do I create a smart category that tags recordings by keywords?
+  - id: getV1SmartCategoriesByUuid
+    intent: Get a smart category
+    question: What keywords and prompts does a specific smart category use?
+  - id: patchV1SmartCategoriesByUuid
+    intent: Update a smart category
+    question: Can I change the keywords or prompts of an existing smart category?
+  phrasing_ops: 4
   slug: avoma-smart-category-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: The Snippets API from Avoma — 1 operation(s) for snippets.
   name: Avoma Snippets API
+  phrasing_intents:
+  - id: getV1Snippets
+    intent: List meeting snippets
+    question: How do I get the AI highlights from a meeting?
+  phrasing_ops: 1
   slug: avoma-snippets-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: '`Templates` help in extraction of AI-generated notes based on mentioned categories. A template will be automatically inserted into the meeting notes page, if the `meeting type` is set and has a templa'
   name: Avoma Templates API
+  phrasing_intents:
+  - id: getV1Template
+    intent: List meeting templates
+    question: What meeting templates exist in my organization?
+  - id: postV1Template
+    intent: Create a meeting template
+    question: How do I save a reusable meeting template?
+  - id: getV1TemplateByUuid
+    intent: Get a meeting template
+    question: How do I view one meeting template by its ID?
+  - id: putV1TemplateByUuid
+    intent: Replace a meeting template
+    question: How do I overwrite an existing meeting template?
+  phrasing_ops: 4
   slug: avoma-templates-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: Transcription is generated for meeting's recording. This is available once the meeting recording is processed. Availability of transcription can be verified using `transcript_ready` parameter in get m
   name: Avoma Transcriptions API
+  phrasing_intents:
+  - id: getV1Transcriptions
+    intent: List meeting transcriptions
+    question: How do I get the transcription of one meeting?
+  - id: getV1TranscriptionsByUuid
+    intent: Get a meeting transcription
+    question: Can I fetch a single transcription by its UUID?
+  phrasing_ops: 2
   slug: avoma-transcriptions-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: The Users API from Avoma — 2 operation(s) for users.
   name: Avoma Users API
+  phrasing_intents:
+  - id: getV1Users
+    intent: List users
+    question: Who are the users in my Avoma account?
+  - id: GetUser
+    intent: Get a user
+    question: How do I look up one user by ID?
+  phrasing_ops: 2
   slug: avoma-users-api
 - baseURL: https://api.avoma.com
   baseurl_source: declared
   description: '**Webhooks** Avoma Webhooks notify users about the successful occurrence of events within the Avoma application. Instead of polling or calling APIs to detect events, Avoma sends webhook events as HTTP'
   name: Avoma Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List active webhook subscriptions
+    question: Which webhook subscriptions are active in my Avoma organization?
+  - id: createWebhook
+    intent: Subscribe a URL to an Avoma event
+    question: How do I get Avoma to POST meeting notes to my own webhook URL?
+  - id: webhookEventAinote
+    intent: Receive AI notes when a meeting is ready
+    question: What does Avoma send when AI notes are ready for a meeting?
+  - id: webhookEventMeetingBookedViaScheduler
+    intent: Receive a scheduler-booked meeting
+    question: How do I get notified when someone books a meeting through my scheduling page?
+  - id: webhookEventMeetingBookedViaSchedulerCanceled
+    intent: Receive a canceled scheduler meeting
+    question: How do I know when a scheduler-booked meeting is canceled?
+  - id: webhookEventMeetingBookedViaSchedulerRescheduled
+    intent: Receive a rescheduled meeting
+    question: How do I get notified when a scheduler meeting is rescheduled?
+  - id: webhookEventNewConversation
+    intent: Receive a new conversation for Zapier
+    question: What does the new conversation webhook contain for a Zapier trigger?
+  - id: clearWebhookSigningSecret
+    intent: Remove the webhook signing secret
+    question: How do I stop Avoma from signing my webhook deliveries?
+  phrasing_ops: 12
   slug: avoma-webhooks-api
 artifact_total: 27
 common:
@@ -153,7 +358,7 @@ common:
   url: https://www.avoma.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/avoma/capabilities/avoma-capability-edges.yml
-  title: ''
+  title: Avoma Business Capability Map
   type: CapabilityMap
   url: capabilities/avoma-capability-edges.yml
 - group: agent
@@ -333,7 +538,7 @@ plans:
 - name: Avoma Price Estimates
   plan_count: 0
   slug: avoma-price-estimates
-random_paper: 0
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -349,14 +554,14 @@ rules:
   slug: avoma-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 61.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -364,25 +569,25 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 56.54
+    base: 56.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.25
+    uncapped: 61.36
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 68.1
+    contract_quality: 68.3
     developer_ergonomics: 44.2
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 61.5
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -397,9 +602,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

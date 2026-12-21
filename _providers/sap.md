@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
-    onboarding_descriptor: true
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.0
-  scored_at: '2026-12-12'
+  score: 52.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -549,11 +553,6 @@ common:
   type: SecurityTxt
   url: well-known/sap-community-security.txt
 - group: auth
-  href: https://artifacts.apis.io/sap/well-known/sap-apis-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/sap-apis-security.txt
-- group: auth
   href: https://artifacts.apis.io/sap/well-known/sap-accounts-security.txt
   title: ''
   type: SecurityTxt
@@ -599,7 +598,7 @@ common:
   url: https://sap.com
 - group: other
   href: https://artifacts.apis.io/sap/capabilities/sap-capability-edges.yml
-  title: ''
+  title: SAP Business Capability Map
   type: CapabilityMap
   url: capabilities/sap-capability-edges.yml
 - group: build
@@ -724,67 +723,67 @@ common:
   type: Rules
   url: rules/sap-spectral-rules.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/SAP/mdk-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/SAP/ai-skills-library
 - group: other
-  title: ''
+  title: Ariba Guided Buying
   type: Subsidiary
   url: https://apis.io/providers/ariba-guided-buying/
 - group: other
-  title: ''
+  title: SAP America
   type: Subsidiary
   url: https://apis.io/providers/sap-america/
 - group: other
-  title: ''
+  title: SAP API Management
   type: Subsidiary
   url: https://apis.io/providers/sap-api-management/
 - group: other
-  title: ''
+  title: SAP BI Tools
   type: Subsidiary
   url: https://apis.io/providers/sap-bi-tools/
 - group: other
-  title: ''
+  title: SAP BRIM (Billing and Revenue Innovation Management)
   type: Subsidiary
   url: https://apis.io/providers/sap-brim-billing-and-revenue-innovation-management/
 - group: other
-  title: ''
+  title: SAP Business Technology Platform
   type: Subsidiary
   url: https://apis.io/providers/sap-btp/
 - group: other
-  title: ''
+  title: SAP Business One
   type: Subsidiary
   url: https://apis.io/providers/sap-business-one/
 - group: other
-  title: ''
+  title: SAP Business ByDesign
   type: Subsidiary
   url: https://apis.io/providers/sap-bydesign/
 - group: other
-  title: ''
+  title: SAP Commerce Cloud
   type: Subsidiary
   url: https://apis.io/providers/sap-commerce/
 - group: other
-  title: ''
+  title: SAP Fieldglass
   type: Subsidiary
   url: https://apis.io/providers/sap-fieldglass/
 - group: other
-  title: ''
+  title: SAP Integration Suite
   type: Subsidiary
   url: https://apis.io/providers/sap-integration-suite/
 - group: other
-  title: ''
+  title: SAP Sales and Distribution (SD)
   type: Subsidiary
   url: https://apis.io/providers/sap-sales-and-distribution-sd/
 - group: other
-  title: ''
+  title: SAP SuccessFactors
   type: Subsidiary
   url: https://apis.io/providers/sap-successfactors/
 - group: other
-  title: ''
+  title: Sybase
   type: Subsidiary
   url: https://apis.io/providers/sybase/
 - group: commercial
@@ -813,39 +812,39 @@ common:
   type: DataLicense
   url: data-license/sap-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sap/automation-pilot-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sap/leanix-ai-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sap/project-aegis
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sap/ui-theme-designer-plugins-for-coding-agents
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sap/custom-agentic-cookbook
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sap/flake8-tergeo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sap/iac-spec-kit-for-sap-business-ai-platform
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sap/ai-native-architecture-advisor
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sap/ai-sdk-js
 created: '2024-01-15'
@@ -1211,12 +1210,12 @@ overview: 'SAP publishes 3 API contracts, indexed on the [APIs.io](https://apis.
   The SAP catalog on APIs.io includes 1 event-driven AsyncAPI specification, 4 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  SAP''s developer surface includes CLI, authentication, engineering blog, support, getting-started guide, training material, developer portal, and 89 more developer resources.'
+  SAP''s developer surface includes CLI, authentication, engineering blog, support, getting-started guide, training material, developer portal, and 88 more developer resources.'
 plans:
 - name: SAP Plans Pricing
   plan_count: 1
   slug: sap-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: SAP Rate Limits
@@ -1280,10 +1279,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.34
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 37.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1293,15 +1292,15 @@ score:
       weight: 0.1
     base: 56.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.61
+    uncapped: 59.62
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 50.0
     catalog_earned_first_party: 0.0
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -1309,7 +1308,7 @@ score:
     developer_ergonomics: 68.0
     discoverability: 61.7
     operational_transparency: 52.4
-  previous_composite: 59.5
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1325,9 +1324,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

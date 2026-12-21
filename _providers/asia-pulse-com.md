@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -70,7 +74,7 @@ artifact_total: 8
 common:
 - group: other
   href: https://artifacts.apis.io/asia-pulse-com/capabilities/asia-pulse-com-capability-edges.yml
-  title: ''
+  title: Asia Pulse Business Capability Map
   type: CapabilityMap
   url: capabilities/asia-pulse-com-capability-edges.yml
 - group: agent
@@ -159,7 +163,7 @@ overview: 'Asia Pulse publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   The Asia Pulse catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 4
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -179,14 +183,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.06
+      contribution: 0.09
       facet: regulatory
       mean: 15.1
-      score: 15.5
+      score: 15.7
       weight: 0.15
     base: 26.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.59
+    uncapped: 26.62
   coverage:
     artifact_dirs: 19
     catalog_earned: 42.8
@@ -224,9 +228,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

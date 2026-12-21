@@ -1,26 +1,24 @@
 ---
 access_model:
-  confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
-  onboarding: open
-  pricing: unknown
+  confidence: high
+  label: Free · Anonymous, no registration, no documentation
+  onboarding: self-serve
+  pricing: free
   public: true
   source:
-  - authentication
-  - security
+  - documentation
+  - probes
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.4
-  scored_at: '2026-11-21'
+  score: 9.0
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: A hosted Esri feature service published by Manitoba Hydro's ArcGIS Online organization (org id QoeQkfdOG126FqSi, org name "Manitoba Hydro", item owner dcarpenter@hydro.mb.ca) carrying live unplanned p
@@ -72,52 +76,52 @@ common:
   url: security/manitoba-hydro-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/manitoba-hydro/well-known/manitoba-hydro-well-known.yml
-  title: ''
+  title: /.well-known/ discovery surface across every hydro.mb.ca host
   type: WellKnown
   url: well-known/manitoba-hydro-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/manitoba-hydro/well-known/manitoba-hydro-security.txt
-  title: ''
+  title: RFC 9116 security.txt (captured verbatim)
   type: SecurityTxt
   url: well-known/manitoba-hydro-security.txt
 - group: auth
   href: https://artifacts.apis.io/manitoba-hydro/authentication/manitoba-hydro-authentication.yml
-  title: ''
+  title: Authentication profile — anonymous on every published surface
   type: Authentication
   url: authentication/manitoba-hydro-authentication.yml
 - group: design
   href: https://artifacts.apis.io/manitoba-hydro/conventions/manitoba-hydro-conventions.yml
-  title: ''
+  title: Cross-cutting request/response semantics
   type: Conventions
   url: conventions/manitoba-hydro-conventions.yml
 - group: design
   href: https://artifacts.apis.io/manitoba-hydro/errors/manitoba-hydro-problem-types.yml
-  title: ''
+  title: Error envelopes and reproduced failure modes
   type: ErrorCatalog
   url: errors/manitoba-hydro-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/manitoba-hydro/conformance/manitoba-hydro-conformance.yml
-  title: ''
+  title: Standards conformance — OGC WFS 2.0.0 and RFC 9116 only
   type: Conformance
   url: conformance/manitoba-hydro-conformance.yml
 - group: design
   href: https://artifacts.apis.io/manitoba-hydro/lifecycle/manitoba-hydro-lifecycle.yml
-  title: ''
+  title: Versioning, deprecation, SLA and freshness posture
   type: Lifecycle
   url: lifecycle/manitoba-hydro-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/manitoba-hydro/data-model/manitoba-hydro-data-model.yml
-  title: ''
+  title: Entity graph and inferred joins across the four data islands
   type: DataModel
   url: data-model/manitoba-hydro-data-model.yml
 - group: build
   href: https://artifacts.apis.io/manitoba-hydro/examples/_index.yml
-  title: ''
+  title: Captured live requests and responses
   type: Examples
   url: examples/_index.yml
 - group: agent
   href: https://artifacts.apis.io/manitoba-hydro/llms/manitoba-hydro-llms.txt
-  title: ''
+  title: llms.txt for Manitoba Hydro (authored by API Evangelist)
   type: LLMsTxt
   url: llms/manitoba-hydro-llms.txt
 - group: company
@@ -137,7 +141,7 @@ common:
   type: TermsOfService
   url: https://www.hydro.mb.ca/terms-of-use/
 - group: commercial
-  title: ''
+  title: Privacy statement (a section of the site terms of use)
   type: PrivacyPolicy
   url: https://www.hydro.mb.ca/terms-of-use/#privacy
 - group: start
@@ -145,7 +149,7 @@ common:
   type: SignUp
   url: https://account.hydro.mb.ca/Portal
 - group: operate
-  title: ''
+  title: Customer support (there is no developer support channel)
   type: Support
   url: https://www.hydro.mb.ca/support/
 - group: operate
@@ -235,21 +239,21 @@ overview: 'Manitoba Hydro is listed with 4 APIs on the [APIs.io](https://apis.io
 
 
   Manitoba Hydro''s developer surface includes authentication, code examples, documentation, signup flow, support, engineering blog, and 21 more developer resources.'
-random_paper: 10
+random_paper: 38
 score:
   band: thin
-  composite: 33.3
+  composite: 33.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 1.94
       facet: regulatory
       mean: 13.2
-      score: 25.4
+      score: 26.1
       weight: 0.15
-    base: 31.48
+    base: 32.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.31
+    uncapped: 33.94
   coverage:
     artifact_dirs: 21
     catalog_earned: 42.5
@@ -257,12 +261,12 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 15.2
-    developer_ergonomics: 45.2
+    contract_quality: 18.1
+    developer_ergonomics: 44.2
     discoverability: 71.4
     operational_transparency: 9.5
   jurisdiction:
@@ -272,7 +276,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.3
+  previous_composite: 33.8
   provenance:
     conformance: first-party
   regulatory:
@@ -280,9 +284,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 25.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

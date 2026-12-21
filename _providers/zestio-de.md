@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-12-12'
+  score: 42.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Zestio provides a REST API for AI‑powered real‑estate image enhancement, virtual staging and other tools.
@@ -59,7 +63,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/zestio-de/capabilities/zestio-de-capability-edges.yml
-  title: ''
+  title: Zestio Business Capability Map
   type: CapabilityMap
   url: capabilities/zestio-de-capability-edges.yml
 - group: commercial
@@ -217,7 +221,7 @@ plans:
 - name: Zestio Plans Pricing
   plan_count: 7
   slug: zestio-de-plans-pricing
-random_paper: 20
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -233,18 +237,18 @@ rules:
   slug: zestio-de-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 36.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     base: 35.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.12
+    uncapped: 36.28
   coverage:
     artifact_dirs: 20
     catalog_earned: 72.8
@@ -266,7 +270,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.9
+  previous_composite: 36.1
   provenance:
     conformance: first-party
     contracts:
@@ -285,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

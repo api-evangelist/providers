@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-12-12'
+  score: 25.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -117,7 +121,7 @@ common:
   type: ContributionGuide
   url: https://github.com/krakend/.github/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/krakend/krakend-ce/blob/master/LICENSE
 - group: agent
@@ -188,8 +192,12 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/krakend-context.jsonld
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.krakend.io/partners/
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/krakend/mcp-server
 - group: commercial
@@ -203,7 +211,7 @@ common:
   type: DataLicense
   url: data-license/krakend-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/krakend/claude-code-plugin
 created: '2026-03-18'
@@ -256,12 +264,12 @@ overview: 'KrakenD publishes 1 API contract, indexed on the [APIs.io](https://ap
   The KrakenD catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  KrakenD''s developer surface includes documentation, getting-started guide, engineering blog, changelog, Stack Overflow tag, and 22 more developer resources.'
+  KrakenD''s developer surface includes documentation, getting-started guide, engineering blog, changelog, Stack Overflow tag, and 23 more developer resources.'
 plans:
 - name: KrakenD Plans Pricing
   plan_count: 2
   slug: krakend-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: KrakenD Rate Limits
@@ -279,20 +287,20 @@ rules:
     warn: 4
   slug: krakend-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: base
-      contribution: 6.19
+      contribution: 6.13
       facet: open_source
-      score: 96.2
+      score: 95.6
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -302,7 +310,7 @@ score:
       weight: 0.1
     base: 34.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.16
+    uncapped: 39.5
   coverage:
     artifact_dirs: 20
     catalog_earned: 40.7
@@ -310,7 +318,7 @@ score:
     catalog_gap: 74.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.3
   facets:
     access_clarity: 10.6
     contract_governance: 9.8
@@ -320,8 +328,8 @@ score:
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 96.2
-  previous_composite: 38.5
+    score: 95.6
+  previous_composite: 39.2
   provenance:
     agentic_access: derived
     contracts:
@@ -334,9 +342,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

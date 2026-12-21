@@ -1,0 +1,170 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/neura-health/hosts/neura-health-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/neura-health-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/neura-health/vendors/neura-health-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/neura-health-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.neurahealth.co/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.neurahealth.co/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.neurahealth.co/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.neurahealth.co/blog
+- group: auth
+  href: https://artifacts.apis.io/neura-health/security/neura-health-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/neura-health-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.neurahealth.co
+coverage:
+  checked: '2026-12-16'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found despite probing common spec URLs on the API hosts.
+  evidence:
+  - status: 200
+    url: https://app.neurahealth.co/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-16'
+description: Neura Health provides a virtual neurology clinic offering remote neurological assessments, diagnostics, and treatment plans through a digital health platform. Leveraging AI-driven analysis and telemedicine technology, the company enables patients to receive expert neurological care from the comfort of their homes. Services include symptom evaluation, personalized care pathways, and integration with wearable health data to monitor progress over time, aiming to improve access to specialist care and outcomes for neurological conditions.
+image: https://cdn.prod.website-files.com/61367f2fa6c9d1c3658c057a/69bc58fb73a3d17d883d3828_og-img.jpg
+layout: provider
+modified: '2026-12-16'
+name: Neura Health
+nav: Providers
+network: true
+overview: 'Neura Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Health, Telehealth, Neurology, Virtual Care, and Artificial Intelligence.
+
+
+  Neura Health''s developer surface includes pricing, engineering blog, and 6 more developer resources.'
+random_paper: 14
+score:
+  band: minimal
+  composite: 9.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.66
+      facet: regulatory
+      mean: 12.1
+      score: 7.7
+      weight: 0.15
+    base: 10.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.72
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 25.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.3
+    discoverability: 48.2
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 7.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Neura Health Domain Security
+  slug: neura-health-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: neura-health
+tags:
+- Health
+- Telehealth
+- Neurology
+- Virtual Care
+- Artificial Intelligence
+website: https://www.neurahealth.co
+---

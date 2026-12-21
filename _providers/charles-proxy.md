@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -28,29 +28,61 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-12-12'
-api_count: 1
+  score: 13.3
+  scored_at: '2026-12-20'
+api_count: 2
 apis:
 - description: Charles Proxy is a cross-platform desktop HTTP proxy and monitor that sits between client applications and the Internet to capture, inspect, and modify traffic. It supports SSL proxying with certifica
   name: Charles Proxy
   slug: charles-proxy
-artifact_total: 5
+- description: Charles Proxy API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-19); not the provider's own document.
+  name: Charles Proxy API
+  slug: charles-proxy-api
+artifact_total: 7
 common:
+- group: design
+  href: https://artifacts.apis.io/charles-proxy/rules/charles-proxy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/charles-proxy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/charles-proxy/vocabulary/charles-proxy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/charles-proxy-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/charles-proxy/conformance/charles-proxy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/charles-proxy-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/charles-proxy/hosts/charles-proxy-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/charles-proxy-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/charles-proxy/vendors/charles-proxy-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/charles-proxy-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/charles-proxy/plans/charles-proxy-plans-pricing.yml
   title: ''
@@ -99,15 +131,19 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.charlesproxy.com/privacy/
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.charlesproxy.com/news/
 - group: other
   href: https://artifacts.apis.io/charles-proxy/privacy/charles-proxy-privacy-policy.yml
   title: ''
   type: DataProcessing
   url: privacy/charles-proxy-privacy-policy.yml
+coverage:
+  checked: '2026-12-19'
+  detail: Documentation pages exist but no machine‑readable API contract was found.
+  evidence:
+  - status: 200
+    url: https://www.charlesproxy.com/documentation/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-26'
 description: Charles Proxy is an HTTP proxy and HTTP monitor that enables developers to view all HTTP and SSL/HTTPS traffic between their machine and the Internet, including requests, responses, and HTTP headers. It supports SSL proxying, bandwidth throttling, AJAX debugging, AMF inspection, breakpoints, content rewriting, and traffic recording for API debugging, testing, and development workflows on Windows, macOS, and Linux.
 finops:
@@ -124,59 +160,82 @@ modified: '2026-04-23'
 name: Charles Proxy
 nav: Providers
 network: true
-overview: 'Charles Proxy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Debugging, API Testing, Developer Tools, HTTP Debugging, and HTTP Proxy.
+overview: 'Charles Proxy is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include API Debugging, API Testing, Developer Tools, HTTP Debugging, and HTTP Proxy.
 
 
-  Charles Proxy''s developer surface includes documentation, pricing, support, engineering blog, and 9 more developer resources.'
+  The Charles Proxy catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Charles Proxy''s developer surface includes documentation, pricing, support, and 14 more developer resources.'
 plans:
 - name: Charles Proxy Plans Pricing
   plan_count: 3
   slug: charles-proxy-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Charles Proxy Rate Limits
   slug: charles-proxy-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 59
+  extends:
+  - spectral:oas
+  name: Charles Proxy API Rules
+  rule_count: 18
+  severity_counts:
+    error: 16
+    hint: 0
+    info: 1
+    warn: 1
+  slug: charles-proxy-rules
 score:
   band: emerging
-  composite: 15.6
+  composite: 22.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.68
+      contribution: -0.51
       facet: regulatory
       mean: 15.1
-      score: 3.9
+      score: 11.7
       weight: 0.15
-    base: 17.29
+    base: 22.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.61
+    uncapped: 22.1
   coverage:
-    artifact_dirs: 8
-    catalog_earned: 38.0
+    artifact_dirs: 19
+    catalog_earned: 43.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 77.0
+    catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 6.5
   facets:
     access_clarity: 27.7
-    contract_governance: 0.0
-    contract_quality: 0.0
+    contract_governance: 22.0
+    contract_quality: 10.7
     developer_ergonomics: 25.6
     discoverability: 57.1
     operational_transparency: 7.1
-  previous_composite: 15.7
-  provenance: null
+  previous_composite: 15.6
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 11.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

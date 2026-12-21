@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 0
@@ -506,7 +510,7 @@ common:
   url: finops/synthflow-finops.yml
 - group: other
   href: https://artifacts.apis.io/synthflow/capabilities/synthflow-capability-edges.yml
-  title: ''
+  title: Synthflow Business Capability Map
   type: CapabilityMap
   url: capabilities/synthflow-capability-edges.yml
 - group: agent
@@ -697,11 +701,11 @@ common:
   type: RateLimits
   url: rate-limits/synthflow-rate-limits.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/synthflowai/synthflow-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/synthflowai/AnthropicPlugin
 created: '2026-05-23'
@@ -738,7 +742,7 @@ plans:
 - name: Synthflow Price Estimates
   plan_count: 0
   slug: synthflow-price-estimates
-random_paper: 26
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Synthflow Rate Limits
@@ -763,14 +767,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode/refreshToken
 score:
   band: strong
-  composite: 59.9
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.26
       facet: regulatory
       mean: 17.9
-      score: 25.5
+      score: 26.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -780,7 +784,7 @@ score:
       weight: 0.1
     base: 59.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.87
+    uncapped: 59.99
   coverage:
     artifact_dirs: 38
     catalog_earned: 60.5
@@ -796,7 +800,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 69.0
-  previous_composite: 59.8
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -812,9 +816,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

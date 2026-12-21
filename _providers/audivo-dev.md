@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.7
-  scored_at: '2026-12-12'
+  score: 61.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 2
@@ -112,7 +116,7 @@ artifact_total: 43
 common:
 - group: other
   href: https://artifacts.apis.io/audivo-dev/capabilities/audivo-dev-capability-edges.yml
-  title: ''
+  title: audivo-dev Business Capability Map
   type: CapabilityMap
   url: capabilities/audivo-dev-capability-edges.yml
 - group: agent
@@ -267,11 +271,11 @@ common:
   type: DataLicense
   url: data-license/audivo-dev-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.audivo.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.audivo.dev/.well-known/skills/index.json
 created: '2026-10-30'
@@ -361,7 +365,7 @@ overview: 'audivo-dev publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   audivo-dev''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, and 29 more developer resources.'
-random_paper: 4
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -377,14 +381,14 @@ rules:
   slug: audivo-dev-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 41.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -394,7 +398,7 @@ score:
       weight: 0.1
     base: 42.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.82
+    uncapped: 41.9
   coverage:
     artifact_dirs: 31
     catalog_earned: 57.8
@@ -402,7 +406,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.1
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
@@ -416,7 +420,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.4
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -432,10 +436,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

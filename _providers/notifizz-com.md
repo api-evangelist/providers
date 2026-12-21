@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-12-12'
+  score: 36.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Notifizz provides SDKs for integration; no public REST API is documented.
@@ -57,6 +61,11 @@ apis:
   slug: notifizz-com-api
 artifact_total: 12
 common:
+- group: agent
+  href: https://artifacts.apis.io/notifizz-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: commercial
   href: https://artifacts.apis.io/notifizz-com/plans/notifizz-com-plans-pricing.yml
   title: ''
@@ -173,15 +182,15 @@ common:
   type: PrivacyPolicy
   url: https://notifizz.com/privacy
 coverage:
-  checked: '2026-12-06'
+  checked: '2026-12-15'
   detail: Provider documentation lists SDKs only and no public REST API spec.
   evidence:
-  - status: 200
-    url: https://notifizz.com/docs
+  - status: 404
+    url: https://api.notifizz.com/openapi.json
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-06'
-description: Notifizz is a European AI‑native notification platform that lets SaaS teams orchestrate email, in‑app notifications and web‑push. It offers a real‑time notification center, event‑driven marketing tools, and a privacy‑friendly architecture that keeps customer data on the client side. The service is delivered via official SDKs for Node.js, Java and PHP, with no public REST API.
+description: Notifizz is a European AI‑native notification platform that enables SaaS teams to orchestrate email, in‑app notifications and web‑push. It provides a real‑time notification center, event‑driven marketing tools, and a privacy‑friendly architecture that keeps customer data on the client side. The service is delivered via official SDKs for Node.js, Java and PHP, and the platform emphasizes AI‑driven personalization, analytics, and compliance with European data protection standards. No public REST API is offered; integration is through the provided SDKs.
 image: https://notifizz.com/themes/notifizz/og/home.jpg
 json_schemas:
 - name: PostV1AddressesEraseRequest
@@ -215,12 +224,12 @@ overview: 'Notifizz is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Notifizz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Notifizz''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, pricing, and 19 more developer resources.'
+  Notifizz''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, pricing, and 20 more developer resources.'
 plans:
 - name: Notifizz Plans Pricing
   plan_count: 4
   slug: notifizz-com-plans-pricing
-random_paper: 25
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -236,30 +245,31 @@ rules:
   slug: notifizz-com-rules
 score:
   band: thin
-  composite: 37.6
+  composite: 39.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
-    base: 37.28
+    base: 38.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.61
+    uncapped: 39.03
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.4
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 26.7
-    developer_ergonomics: 44.2
+    developer_ergonomics: 50.5
     discoverability: 64.3
     operational_transparency: 19.0
   needs_work:
@@ -268,6 +278,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 37.6
   provenance:
     conformance: derived
     contracts:
@@ -276,14 +287,16 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -292,7 +305,7 @@ security:
 - kind: authentication
   name: Notifizz Authentication
   slug: notifizz-com-authentication
-  summary_line: 5 schemes
+  summary_line: 3 schemes
 - kind: domain-security
   name: Notifizz Domain Security
   slug: notifizz-com-domain-security

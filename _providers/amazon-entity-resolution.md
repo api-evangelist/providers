@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -249,7 +253,7 @@ arazzos:
 - description: Update an existing matching workflow's configuration, then start a fresh job and poll it.
   name: Amazon Entity Resolution Update And Rerun Matching Workflow
   slug: amazon-entity-resolution-update-and-rerun-workflow
-artifact_total: 310
+artifact_total: 314
 collections:
 - collection_type: postman
   name: AWS EntityResolution Matchingworkflows API
@@ -404,7 +408,7 @@ common:
   url: plans/amazon-entity-resolution-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-entity-resolution/capabilities/amazon-entity-resolution-capability-edges.yml
-  title: ''
+  title: Amazon Entity Resolution Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-entity-resolution-capability-edges.yml
 - group: company
@@ -442,32 +446,32 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-entity-resolution/overview
 - group: design
   href: https://artifacts.apis.io/amazon-entity-resolution/arazzo/amazon-entity-resolution-audit-latest-job-workflow.yml
-  title: ''
+  title: Amazon Entity Resolution Audit Latest Matching Job
   type: Arazzo
   url: arazzo/amazon-entity-resolution-audit-latest-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-entity-resolution/arazzo/amazon-entity-resolution-provision-workflow-workflow.yml
-  title: ''
+  title: Amazon Entity Resolution Provision Matching Workflow
   type: Arazzo
   url: arazzo/amazon-entity-resolution-provision-workflow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-entity-resolution/arazzo/amazon-entity-resolution-resolve-record-match-id-workflow.yml
-  title: ''
+  title: Amazon Entity Resolution Resolve Record Match ID
   type: Arazzo
   url: arazzo/amazon-entity-resolution-resolve-record-match-id-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-entity-resolution/arazzo/amazon-entity-resolution-run-matching-pipeline-workflow.yml
-  title: ''
+  title: Amazon Entity Resolution Run Matching Pipeline
   type: Arazzo
   url: arazzo/amazon-entity-resolution-run-matching-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-entity-resolution/arazzo/amazon-entity-resolution-start-and-await-job-workflow.yml
-  title: ''
+  title: Amazon Entity Resolution Start And Await Matching Job
   type: Arazzo
   url: arazzo/amazon-entity-resolution-start-and-await-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-entity-resolution/arazzo/amazon-entity-resolution-update-and-rerun-workflow.yml
-  title: ''
+  title: Amazon Entity Resolution Update And Rerun Matching Workflow
   type: Arazzo
   url: arazzo/amazon-entity-resolution-update-and-rerun-workflow.yml
 - group: start
@@ -552,6 +556,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-entity-resolution-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-entity-resolution/terms/amazon-entity-resolution-terms-of-service.yml
   title: ''
@@ -752,6 +760,15 @@ finops:
   slug: amazon-entity-resolution-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Use Glue Data Catalog to discover and access input data sources
+  name: AWS Glue
+- description: Store matching job input and output data in S3
+  name: Amazon S3
+- description: Query matching results using Athena SQL
+  name: Amazon Athena
+- description: Access LiveRamp identity data through the third-party provider integration
+  name: LiveRamp
 json_schemas:
 - name: AccessDeniedException
   property_count: 0
@@ -1403,12 +1420,12 @@ overview: 'Amazon Entity Resolution is listed with 8 APIs on the [APIs.io](https
   The Amazon Entity Resolution catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Entity Resolution''s developer surface includes documentation, CLI, getting-started guide, pricing, authentication, developer portal, engineering blog, and 56 more developer resources.'
+  Amazon Entity Resolution''s developer surface includes documentation, CLI, getting-started guide, pricing, authentication, developer portal, engineering blog, and 57 more developer resources.'
 plans:
 - name: Amazon Entity Resolution Plans Pricing
   plan_count: 2
   slug: amazon-entity-resolution-plans-pricing
-random_paper: 21
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Amazon Entity Resolution Rate Limits
@@ -1451,14 +1468,14 @@ rules:
   slug: amazon-entity-resolution-spectral-rules
 score:
   band: exemplar
-  composite: 74.9
+  composite: 75.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1468,7 +1485,7 @@ score:
       weight: 0.1
     base: 71.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.91
+    uncapped: 75.12
   coverage:
     artifact_dirs: 45
     catalog_earned: 83.0
@@ -1476,7 +1493,7 @@ score:
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
@@ -1489,7 +1506,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.2
+  previous_composite: 74.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1505,9 +1522,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

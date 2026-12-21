@@ -39,7 +39,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/businessvaluenow-com/capabilities/businessvaluenow-com-capability-edges.yml
-  title: ''
+  title: Business Value Now Business Capability Map
   type: CapabilityMap
   url: capabilities/businessvaluenow-com-capability-edges.yml
 - group: agent
@@ -177,7 +177,7 @@ overview: 'Business Value Now publishes 1 API contract, indexed on the [APIs.io]
 
 
   Business Value Now''s developer surface includes authentication and 24 more developer resources.'
-random_paper: 21
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 90

@@ -30,59 +30,146 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.totalis.trade
   baseurl_source: declared
   description: Manage programmatic access keys for the authenticated user.
   name: Totalis API Keys API
+  phrasing_intents:
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I get a new API key to call the RFQ platform?
+  - id: listApiKeys
+    intent: List my API keys
+    question: Which API keys have I created for the RFQ platform?
+  - id: revokeApiKey
+    intent: Revoke an API key
+    question: How do I immediately disable an API key I no longer trust?
+  phrasing_ops: 3
   slug: totalis-api-keys-api
 - baseURL: https://api.totalis.trade
   baseurl_source: declared
   conformant_ops: 1
   description: Cached Kalshi and Polymarket market data.
   name: Totalis Markets API
+  phrasing_intents:
+  - id: listMarkets
+    intent: List active markets grouped by event
+    question: Which active markets are open for a given event across Kalshi and Polymarket?
+  - id: listMarketsFlat
+    intent: List individual markets most-traded first
+    question: Can I get every individual market without event grouping?
+  - id: getMarket
+    intent: Get a single Kalshi or Polymarket market
+    question: How do I look up one Kalshi market by ticker?
+  phrasing_ops: 3
   slug: totalis-markets-api
 - baseURL: https://api.totalis.trade
   baseurl_source: declared
   description: The Portfolio API from Totalis — 1 operation(s) for portfolio.
   name: Totalis Portfolio API
+  phrasing_intents:
+  - id: getPnlV1
+    intent: Get daily P&L over a period
+    question: How much have I made or lost each day?
+  phrasing_ops: 1
   slug: totalis-portfolio-api
 - baseURL: https://api.totalis.trade
   baseurl_source: declared
   description: User profile, wallet, and devnet helpers.
   name: Totalis User API
+  phrasing_intents:
+  - id: getOrCreateUser
+    intent: Get or create my profile
+    question: How do I get my user profile?
+  - id: updateUsername
+    intent: Change my username
+    question: How do I change my display name?
+  - id: checkUsername
+    intent: Check if a username is available
+    question: Is this username still available?
+  - id: getWallet
+    intent: Get my embedded wallet and balances
+    question: What's my Solana wallet address?
+  - id: getBlockhash
+    intent: Get the latest Solana blockhash
+    question: What's the latest Solana blockhash for signing transactions?
+  - id: submitTransaction
+    intent: Submit a client-signed Solana transaction
+    question: How do I send a transaction from my browser without RPC access?
+  - id: getUserPortfolio
+    intent: Get my consolidated portfolio
+    question: What's my vault balance and trading stats combined?
+  - id: getDelegationStatus
+    intent: Check TEE wallet delegation status
+    question: Is my embedded wallet delegated to the key quorum?
+  phrasing_ops: 10
   slug: totalis-user-api
 - baseURL: https://api.totalis.trade
   baseurl_source: declared
   description: The Vault API from Totalis — 1 operation(s) for vault.
   name: Totalis Vault API
+  phrasing_intents:
+  - id: getUserVault
+    intent: Get my vault balance and positions
+    question: How much is in my vault and what positions do I have?
+  phrasing_ops: 1
   slug: totalis-vault-api
 - baseURL: https://api.totalis.trade
   baseurl_source: declared
   description: The Webhooks API from Totalis — 4 operation(s) for webhooks.
   name: Totalis Webhooks API
+  phrasing_intents:
+  - id: getWebhookConfig
+    intent: Get my webhook endpoint and events
+    question: What URL and events are my webhook endpoint configured with?
+  - id: setWebhookConfig
+    intent: Set my webhook endpoint and events
+    question: How do I point my webhook to a new HTTPS endpoint?
+  - id: rotateWebhookSecret
+    intent: Rotate my webhook signing secret
+    question: How do I rotate the HMAC secret my webhook uses to sign payloads?
+  - id: listWebhookDeliveries
+    intent: List recent webhook deliveries
+    question: Which webhook deliveries have failed recently?
+  - id: redeliverWebhookDelivery
+    intent: Replay a webhook delivery
+    question: How do I resend a webhook delivery that already settled?
+  phrasing_ops: 5
   slug: totalis-webhooks-api
 - baseURL: https://api.totalis.trade
   baseurl_source: declared
   description: The RFQs API from Totalis — 2 operation(s) for rfqs.
   name: Totalis RF Qs API
+  phrasing_intents:
+  - id: listRfqsV1
+    intent: List my parlays
+    question: Which parlays have I posted?
+  - id: getRfqV1
+    intent: Get a parlay
+    question: What are the outcomes of a parlay I posted?
+  phrasing_ops: 2
   slug: totalis-rfqs-api
 artifact_total: 26
 asyncapis:
@@ -130,7 +217,7 @@ common:
   url: https://www.totalis.trade/blogs/rss.xml
 - group: other
   href: https://artifacts.apis.io/totalis/capabilities/totalis-capability-edges.yml
-  title: ''
+  title: Totalis Business Capability Map
   type: CapabilityMap
   url: capabilities/totalis-capability-edges.yml
 - group: other
@@ -302,7 +389,7 @@ plans:
 - name: Totalis Price Estimates
   plan_count: 0
   slug: totalis-price-estimates
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Totalis Rate Limits
@@ -326,10 +413,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.36
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 23.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -339,7 +426,7 @@ score:
       weight: 0.1
     base: 53.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.47
+    uncapped: 53.45
   coverage:
     artifact_dirs: 36
     catalog_earned: 64.5
@@ -347,7 +434,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
@@ -355,7 +442,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 53.7
+  previous_composite: 53.5
   provenance:
     conformance: derived
     contracts:
@@ -370,9 +457,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

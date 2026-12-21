@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Worksome public GraphQL API — a single POST endpoint at https://api.worksome.com/graphql exposing 87 queries and 113 mutations across 496 types. Covers hires and contracts, jobs and candidates, pr
@@ -266,25 +270,25 @@ plans:
 - name: Worksome Plans Pricing
   plan_count: 1
   slug: worksome-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Worksome Rate Limits
   slug: worksome-rate-limits
 score:
   band: developing
-  composite: 53.0
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 18.1
       weight: 0.15
     base: 53.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.98
+    uncapped: 53.15
   coverage:
     artifact_dirs: 29
     catalog_earned: 53.0
@@ -308,7 +312,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 52.9
+  previous_composite: 53.0
   provenance:
     conformance: derived
     mcp: derived
@@ -318,9 +322,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

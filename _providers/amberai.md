@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 61.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -533,7 +537,7 @@ common:
   url: https://amber.ai/whats-new
 - group: other
   href: https://artifacts.apis.io/amberai/capabilities/amberai-capability-edges.yml
-  title: ''
+  title: Amberai Business Capability Map
   type: CapabilityMap
   url: capabilities/amberai-capability-edges.yml
 - group: agent
@@ -680,11 +684,11 @@ common:
   type: DataLicense
   url: data-license/amberai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.amber.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.amber.ai/.well-known/skills/index.json
 coverage:
@@ -920,7 +924,7 @@ overview: 'Amberai publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Amberai''s developer surface includes getting-started guide, changelog, authentication, engineering blog, documentation, API reference, and 29 more developer resources.'
-random_paper: 21
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -936,18 +940,18 @@ rules:
   slug: amberai-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.06
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 28.8
       weight: 0.15
     base: 44.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.21
+    uncapped: 46.3
   coverage:
     artifact_dirs: 32
     catalog_earned: 60.8
@@ -955,7 +959,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.1
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
@@ -963,7 +967,7 @@ score:
     developer_ergonomics: 38.8
     discoverability: 71.7
     operational_transparency: 23.8
-  previous_composite: 47.0
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -978,9 +982,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

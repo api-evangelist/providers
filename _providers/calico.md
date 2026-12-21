@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -232,7 +236,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/calico/capabilities/calico-capability-edges.yml
-  title: ''
+  title: Calico Business Capability Map
   type: CapabilityMap
   url: capabilities/calico-capability-edges.yml
 - group: other
@@ -262,7 +266,7 @@ common:
   type: ContributionGuide
   url: https://github.com/projectcalico/calico/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/projectcalico/calico/blob/master/LICENSE.md
 - group: agent
@@ -329,6 +333,10 @@ common:
   title: ''
   type: Certification
   url: https://www.tigera.io/lp/calico-certification/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.tigera.io/partners/
 - group: build
   href: https://artifacts.apis.io/calico/packages/calico-packages.yml
   title: ''
@@ -547,12 +555,12 @@ overview: 'Calico publishes 1 API contract, indexed on the [APIs.io](https://api
   The Calico catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Calico''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, training material, CLI, and 56 more developer resources.'
+  Calico''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, training material, CLI, and 57 more developer resources.'
 plans:
 - name: Calico Plans Pricing
   plan_count: 3
   slug: calico-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Calico Rate Limits
@@ -577,14 +585,14 @@ scopes:
   summary_line: 1 scope · authorization_code
 score:
   band: exemplar
-  composite: 68.8
+  composite: 68.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: base
       contribution: 2.22
@@ -599,7 +607,7 @@ score:
       weight: 0.1
     base: 62.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.81
+    uncapped: 68.93
   coverage:
     artifact_dirs: 43
     catalog_earned: 53.5
@@ -618,7 +626,7 @@ score:
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 68.7
+  previous_composite: 68.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -634,9 +642,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

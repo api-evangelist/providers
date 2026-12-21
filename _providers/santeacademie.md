@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://frontstage.santeacademie.com
@@ -114,7 +118,7 @@ artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/santeacademie/capabilities/santeacademie-capability-edges.yml
-  title: ''
+  title: Santé Académie Business Capability Map
   type: CapabilityMap
   url: capabilities/santeacademie-capability-edges.yml
 - group: other
@@ -252,7 +256,7 @@ plans:
 - name: Santé Académie Plans Pricing
   plan_count: 0
   slug: santeacademie-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Santé Académie Rate Limits
@@ -272,18 +276,18 @@ rules:
   slug: santeacademie-rules
 score:
   band: thin
-  composite: 36.8
+  composite: 37.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.77
+      contribution: 0.9
       facet: regulatory
       mean: 18.4
-      score: 23.5
+      score: 24.4
       weight: 0.15
-    base: 36.03
+    base: 36.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.8
+    uncapped: 36.96
   coverage:
     artifact_dirs: 26
     catalog_earned: 41.5
@@ -291,11 +295,11 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 44.7
+    contract_quality: 44.8
     developer_ergonomics: 27.3
     discoverability: 73.2
     operational_transparency: 23.8
@@ -307,7 +311,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 36.0
+  previous_composite: 36.8
   provenance:
     conformance: derived
     contracts:
@@ -322,9 +326,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -339,7 +343,7 @@ security:
 - kind: domain-security
   name: Santé Académie Domain Security
   slug: santeacademie-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: santeacademie-browse-webinars-and-content

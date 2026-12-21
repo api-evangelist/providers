@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://neutrinoapi.net/
@@ -467,7 +471,7 @@ plans:
 - name: Neutrino API Price Estimates
   plan_count: 0
   slug: neutrino-api-price-estimates
-random_paper: 11
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 118
@@ -483,14 +487,14 @@ rules:
   slug: neutrino-api-rules
 score:
   band: strong
-  composite: 65.4
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.57
+      contribution: 0.09
       facet: regulatory
       mean: 20.4
-      score: 24.2
+      score: 21.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -500,7 +504,7 @@ score:
       weight: 0.1
     base: 65.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.45
+    uncapped: 64.97
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -523,7 +527,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 65.8
+  previous_composite: 65.4
   provenance:
     conformance: first-party
     contracts:
@@ -544,9 +548,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 24.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

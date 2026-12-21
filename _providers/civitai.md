@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: documented
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -316,7 +320,7 @@ common:
   url: https://developer.civitai.com/llms-full.txt
 - group: other
   href: https://artifacts.apis.io/civitai/capabilities/civitai-capability-edges.yml
-  title: ''
+  title: Civitai Business Capability Map
   type: CapabilityMap
   url: capabilities/civitai-capability-edges.yml
 - group: company
@@ -349,67 +353,67 @@ common:
   url: https://www.postman.com/kinlaneapi/civitai/overview
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-batch-hash-reconcile-workflow.yml
-  title: ''
+  title: Civitai Batch Hash Reconciliation
   type: Arazzo
   url: arazzo/civitai-batch-hash-reconcile-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-blob-upload-img2img-workflow.yml
-  title: ''
+  title: Civitai Blob Upload and Image-to-Image Generation
   type: Arazzo
   url: arazzo/civitai-blob-upload-img2img-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-creator-models-gallery-workflow.yml
-  title: ''
+  title: Civitai Creator Models and Image Gallery
   type: Arazzo
   url: arazzo/civitai-creator-models-gallery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-image-generation-poll-workflow.yml
-  title: ''
+  title: Civitai Image Generation Submit and Poll
   type: Arazzo
   url: arazzo/civitai-image-generation-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-model-images-explorer-workflow.yml
-  title: ''
+  title: Civitai Model Images Explorer
   type: Arazzo
   url: arazzo/civitai-model-images-explorer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-model-version-by-hash-workflow.yml
-  title: ''
+  title: Civitai Identify a Model From a File Hash
   type: Arazzo
   url: arazzo/civitai-model-version-by-hash-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-model-version-to-generation-workflow.yml
-  title: ''
+  title: Civitai Generate From a Catalog Model Version
   type: Arazzo
   url: arazzo/civitai-model-version-to-generation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-permission-gated-download-workflow.yml
-  title: ''
+  title: Civitai Permission-Gated Version Download
   type: Arazzo
   url: arazzo/civitai-permission-gated-download-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-presigned-blob-generate-workflow.yml
-  title: ''
+  title: Civitai Presigned Blob Upload Then Generate
   type: Arazzo
   url: arazzo/civitai-presigned-blob-generate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-search-models-detail-workflow.yml
-  title: ''
+  title: Civitai Search Models and Drill Into a Version
   type: Arazzo
   url: arazzo/civitai-search-models-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-tag-models-discovery-workflow.yml
-  title: ''
+  title: Civitai Tag-Driven Model Discovery
   type: Arazzo
   url: arazzo/civitai-tag-models-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-vault-toggle-verify-workflow.yml
-  title: ''
+  title: Civitai Vault Add and Verify
   type: Arazzo
   url: arazzo/civitai-vault-toggle-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/civitai/arazzo/civitai-workflow-query-cancel-workflow.yml
-  title: ''
+  title: Civitai Query and Cancel a Running Workflow
   type: Arazzo
   url: arazzo/civitai-workflow-query-cancel-workflow.yml
 - group: company
@@ -477,55 +481,55 @@ common:
   type: Blog
   url: https://civitai.com/articles
 - group: build
-  title: ''
+  title: Civitai JavaScript Client
   type: SDKs
   url: https://github.com/civitai/civitai-client-javascript
 - group: build
-  title: ''
+  title: Civitai App Starters (OAuth + PKCE SDK)
   type: SDKs
   url: https://github.com/civitai/civitai-app-starters
 - group: build
-  title: ''
+  title: Civitai Link Desktop
   type: Tools
   url: https://github.com/civitai/civitai-link-desktop
 - group: build
-  title: ''
+  title: Civitai Platform (open source)
   type: GitHubRepository
   url: https://github.com/civitai/civitai
 - group: build
-  title: ''
+  title: AI Toolkit (Diffusion Finetuning)
   type: Tools
   url: https://github.com/civitai/ai-toolkit
 - group: build
-  title: ''
+  title: Model Scanner
   type: Tools
   url: https://github.com/civitai/model-scanner
 - group: build
-  title: ''
+  title: ComfyUI (Civitai fork)
   type: Tools
   url: https://github.com/civitai/ComfyUI
 - group: build
-  title: ''
+  title: ComfyUI smZNodes
   type: Plugins
   url: https://github.com/civitai/ComfyUI_smZNodes
 - group: build
-  title: ''
+  title: Bitdex (bitmap index engine)
   type: GitHubRepository
   url: https://github.com/civitai/bitdex
 - group: docs
-  title: ''
+  title: AI Resource Identifier (AIR)
   type: Documentation
   url: https://developer.civitai.com/site/guide/air
 - group: agent
-  title: ''
+  title: Civitai MCP Server
   type: MCPServer
   url: https://developer.civitai.com/orchestration/mcp
 - group: docs
-  title: ''
+  title: LLM-friendly docs index
   type: Documentation
   url: https://developer.civitai.com/llms.txt
 - group: docs
-  title: ''
+  title: LLM-friendly full docs
   type: Documentation
   url: https://developer.civitai.com/llms-full.txt
 - group: commercial
@@ -569,7 +573,7 @@ common:
   type: DataLicense
   url: data-license/civitai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/civitai/civitai-gen-skill
 created: '2026-05-25'
@@ -660,7 +664,7 @@ plans:
 - name: Civitai Plans Pricing
   plan_count: 7
   slug: civitai-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 4
   name: Civitai Rate Limits
@@ -691,14 +695,14 @@ rules:
   slug: civitai-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 59.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.55
+      contribution: 1.64
       facet: regulatory
       mean: 17.9
-      score: 28.2
+      score: 28.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -708,7 +712,7 @@ score:
       weight: 0.1
     base: 58.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.19
+    uncapped: 59.28
   coverage:
     artifact_dirs: 45
     catalog_earned: 73.0
@@ -716,7 +720,7 @@ score:
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.1
+  delta: 0.1
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -724,7 +728,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 80.4
     operational_transparency: 28.6
-  previous_composite: 51.1
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -740,10 +744,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

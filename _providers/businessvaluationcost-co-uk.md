@@ -34,7 +34,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/businessvaluationcost-co-uk/capabilities/businessvaluationcost-co-uk-capability-edges.yml
-  title: ''
+  title: Business Valuation Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/businessvaluationcost-co-uk-capability-edges.yml
 - group: agent

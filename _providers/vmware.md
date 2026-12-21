@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 3
@@ -642,11 +646,11 @@ common:
   url: https://www.broadcom.com/
 - group: other
   href: https://artifacts.apis.io/vmware/capabilities/vmware-capability-edges.yml
-  title: ''
+  title: VMware Business Capability Map
   type: CapabilityMap
   url: capabilities/vmware-capability-edges.yml
 - group: other
-  title: ''
+  title: Broadcom
   type: ParentCompany
   url: https://apis.io/providers/broadcom/
 - group: build
@@ -737,47 +741,47 @@ common:
   type: Vocabulary
   url: vocabulary/vmware-vocabulary.yaml
 - group: other
-  title: ''
+  title: Apteligent
   type: Subsidiary
   url: https://apis.io/providers/apteligent/
 - group: other
-  title: ''
+  title: AVI Networks
   type: Subsidiary
   url: https://apis.io/providers/avi-networks/
 - group: other
-  title: ''
+  title: Carbon Black
   type: Subsidiary
   url: https://apis.io/providers/carbon-black/
 - group: other
-  title: ''
+  title: CloudHealth
   type: Subsidiary
   url: https://apis.io/providers/cloudhealth/
 - group: other
-  title: ''
+  title: Datrium
   type: Subsidiary
   url: https://apis.io/providers/datrium/
 - group: other
-  title: ''
+  title: Heptio
   type: Subsidiary
   url: https://apis.io/providers/heptio/
 - group: other
-  title: ''
+  title: Lastline
   type: Subsidiary
   url: https://apis.io/providers/lastline/
 - group: other
-  title: ''
+  title: Nicira Networks
   type: Subsidiary
   url: https://apis.io/providers/nicira-networks/
 - group: other
-  title: ''
+  title: Octarine
   type: Subsidiary
   url: https://apis.io/providers/octarine/
 - group: other
-  title: ''
+  title: SpringSource
   type: Subsidiary
   url: https://apis.io/providers/springsource/
 - group: other
-  title: ''
+  title: VMware Tanzu
   type: Subsidiary
   url: https://apis.io/providers/vmware-tanzu/
 - group: other
@@ -1410,7 +1414,7 @@ plans:
 - name: VMware Plans Pricing
   plan_count: 1
   slug: vmware-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: VMware Rate Limits
@@ -1457,10 +1461,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1470,15 +1474,15 @@ score:
       weight: 0.1
     base: 54.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.27
+    uncapped: 56.35
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 44
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 31.8
@@ -1486,7 +1490,7 @@ score:
     developer_ergonomics: 84.3
     discoverability: 58.9
     operational_transparency: 33.3
-  previous_composite: 54.8
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1502,9 +1506,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

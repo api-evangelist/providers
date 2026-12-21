@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.7
-  scored_at: '2026-12-12'
+  score: 39.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 1
@@ -410,7 +414,7 @@ arazzos:
 - description: Confirm a build exists, rename it, then read the runs under its new name.
   name: Artifactory Rename Build and Verify
   slug: artifactory-rename-build-verify-workflow
-artifact_total: 83
+artifact_total: 87
 collections:
 - collection_type: postman
   name: JFrog Artifactory Query Language (AQL) API
@@ -503,7 +507,7 @@ common:
   url: https://www.jfrog.com/
 - group: other
   href: https://artifacts.apis.io/artifactory/capabilities/artifactory-capability-edges.yml
-  title: ''
+  title: JFrog Artifactory Business Capability Map
   type: CapabilityMap
   url: capabilities/artifactory-capability-edges.yml
 - group: agent
@@ -593,22 +597,22 @@ common:
   url: data-model/artifactory-data-model.yml
 - group: other
   href: https://artifacts.apis.io/artifactory/overlays/artifactory-rest-api-overlay.yaml
-  title: ''
+  title: Artifactory REST API enhancements
   type: Overlay
   url: overlays/artifactory-rest-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/artifactory/overlays/artifactory-aql-api-overlay.yaml
-  title: ''
+  title: Artifactory AQL API enhancements
   type: Overlay
   url: overlays/artifactory-aql-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/artifactory/overlays/artifactory-docker-registry-api-overlay.yaml
-  title: ''
+  title: Artifactory Docker Registry API enhancements
   type: Overlay
   url: overlays/artifactory-docker-registry-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/artifactory/overlays/artifactory-build-integration-api-overlay.yaml
-  title: ''
+  title: Artifactory Build Integration API enhancements
   type: Overlay
   url: overlays/artifactory-build-integration-api-overlay.yaml
 - group: build
@@ -617,92 +621,92 @@ common:
   url: https://www.postman.com/kinlaneapi/jfrog-artifactory/overview
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-aql-find-and-delete-artifact-workflow.yml
-  title: ''
+  title: Artifactory AQL Find and Delete Artifact
   type: Arazzo
   url: arazzo/artifactory-aql-find-and-delete-artifact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-checksum-search-retrieve-workflow.yml
-  title: ''
+  title: Artifactory Checksum Search and Retrieve
   type: Arazzo
   url: arazzo/artifactory-checksum-search-retrieve-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-compare-build-versions-workflow.yml
-  title: ''
+  title: Artifactory Compare Build Versions
   type: Arazzo
   url: arazzo/artifactory-compare-build-versions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-configure-repository-replication-workflow.yml
-  title: ''
+  title: Artifactory Configure Repository Replication
   type: Arazzo
   url: arazzo/artifactory-configure-repository-replication-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-create-group-scoped-access-token-workflow.yml
-  title: ''
+  title: Artifactory Create Group-Scoped Access Token
   type: Arazzo
   url: arazzo/artifactory-create-group-scoped-access-token-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-create-user-verify-membership-workflow.yml
-  title: ''
+  title: Artifactory Create User and Verify Membership
   type: Arazzo
   url: arazzo/artifactory-create-user-verify-membership-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-decommission-repository-workflow.yml
-  title: ''
+  title: Artifactory Decommission Repository
   type: Arazzo
   url: arazzo/artifactory-decommission-repository-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-deploy-tag-search-artifact-workflow.yml
-  title: ''
+  title: Artifactory Deploy, Tag, and Search Artifact
   type: Arazzo
   url: arazzo/artifactory-deploy-tag-search-artifact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-gavc-search-tag-workflow.yml
-  title: ''
+  title: Artifactory GAVC Search and Tag
   type: Arazzo
   url: arazzo/artifactory-gavc-search-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-inspect-docker-image-manifest-workflow.yml
-  title: ''
+  title: Artifactory Inspect Docker Image Manifest
   type: Arazzo
   url: arazzo/artifactory-inspect-docker-image-manifest-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-move-artifact-cleanup-workflow.yml
-  title: ''
+  title: Artifactory Move Artifact and Clean Up
   type: Arazzo
   url: arazzo/artifactory-move-artifact-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-onboard-user-group-permission-workflow.yml
-  title: ''
+  title: Artifactory Onboard User with Group and Permission
   type: Arazzo
   url: arazzo/artifactory-onboard-user-group-permission-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-promote-artifact-across-repositories-workflow.yml
-  title: ''
+  title: Artifactory Promote Artifact Across Repositories
   type: Arazzo
   url: arazzo/artifactory-promote-artifact-across-repositories-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-promote-docker-image-workflow.yml
-  title: ''
+  title: Artifactory Promote Docker Image
   type: Arazzo
   url: arazzo/artifactory-promote-docker-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-provision-repository-deploy-artifact-workflow.yml
-  title: ''
+  title: Artifactory Provision Repository and Deploy Artifact
   type: Arazzo
   url: arazzo/artifactory-provision-repository-deploy-artifact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-publish-build-set-retention-workflow.yml
-  title: ''
+  title: Artifactory Publish Build and Set Retention
   type: Arazzo
   url: arazzo/artifactory-publish-build-set-retention-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-publish-promote-build-workflow.yml
-  title: ''
+  title: Artifactory Publish and Promote Build
   type: Arazzo
   url: arazzo/artifactory-publish-promote-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/artifactory/arazzo/artifactory-rename-build-verify-workflow.yml
-  title: ''
+  title: Artifactory Rename Build and Verify
   type: Arazzo
   url: arazzo/artifactory-rename-build-verify-workflow.yml
 - group: commercial
@@ -773,6 +777,10 @@ common:
   title: Release Notes
   type: ChangeLog
   url: https://jfrog.com/help/r/jfrog-release-information/jfrog-release-notes
+- group: build
+  title: ''
+  type: Integrations
+  url: https://jfrog.com/integrations/
 - group: other
   href: https://artifacts.apis.io/artifactory/privacy/artifactory-privacy-policy.yml
   title: ''
@@ -807,6 +815,15 @@ finops:
   slug: artifactory-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/artifactory.png
+integrations:
+- description: Official Jenkins Artifactory Plugin for publishing artifacts and build information from Jenkins pipelines.
+  name: Jenkins
+- description: JFrog GitHub Actions for integrating Artifactory into GitHub CI/CD workflows.
+  name: GitHub Actions
+- description: Deep integration with JFrog Xray for continuous security and compliance scanning of artifacts and dependencies.
+  name: JFrog Xray
+- description: Native integration with JFrog Pipelines for end-to-end CI/CD orchestration using Artifactory as the artifact store.
+  name: JFrog Pipelines
 json_schemas:
 - name: Artifactory Build Info
   property_count: 18
@@ -835,7 +852,7 @@ overview: 'JFrog Artifactory publishes 4 API contracts, indexed on the [APIs.io]
   The JFrog Artifactory catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  JFrog Artifactory''s developer surface includes authentication, changelog, CLI, pricing, engineering blog, support, developer portal, and 57 more developer resources.'
+  JFrog Artifactory''s developer surface includes authentication, changelog, CLI, pricing, engineering blog, support, developer portal, and 58 more developer resources.'
 plans:
 - name: JFrog Artifactory Plans Pricing
   plan_count: 3
@@ -843,7 +860,7 @@ plans:
 - name: JFrog Artifactory Price Estimates
   plan_count: 0
   slug: artifactory-price-estimates
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 4
   name: JFrog Artifactory Rate Limits
@@ -862,14 +879,14 @@ rules:
   slug: artifactory-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 62.1
+  composite: 62.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -877,9 +894,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 58.17
+    base: 58.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.13
+    uncapped: 62.39
   coverage:
     artifact_dirs: 36
     catalog_earned: 79.3
@@ -887,11 +904,11 @@ score:
     catalog_gap: 35.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.3
   facets:
     access_clarity: 74.5
     contract_governance: 14.4
-    contract_quality: 70.0
+    contract_quality: 70.1
     developer_ergonomics: 47.7
     discoverability: 80.0
     operational_transparency: 50.0
@@ -900,7 +917,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.0
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -919,9 +936,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

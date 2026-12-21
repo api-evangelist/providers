@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -28,20 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-21'
+  score: 31.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -78,6 +85,11 @@ apis:
   slug: maesn-webhook-api
 artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/maesn/capabilities/maesn-capability-edges.yml
+  title: Maesn Business Capability Map
+  type: CapabilityMap
+  url: capabilities/maesn-capability-edges.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -256,6 +268,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/maesn-data-license.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.maesn.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.maesn.com/.well-known/skills/index.json
 created: '2026-10-20'
 description: Maesn provides a unified REST API that connects to major ERP and accounting systems such as DATEV, Sage, and Exact Online. It offers normalized data, authentication, and webhook support, enabling developers to integrate multiple financial platforms through a single endpoint.
 image: https://www.maesn.com/images/brand/maesn-logo.svg
@@ -324,14 +344,14 @@ modified: '2026-10-20'
 name: Maesn
 nav: Providers
 network: true
-overview: 'Maesn publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Auth API, Tenants API, and 2 more. Tagged areas include ERP, Accounting, Integration, and Software-as-a-Service.
+overview: 'Maesn publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accounting API, Auth API, Tenants API, and 2 more. Tagged areas include ERP, Accounting, Integration, and Software-as-a-Service.
 
 
   The Maesn catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Maesn''s developer surface includes getting-started guide, documentation, changelog, authentication, API reference, pricing, engineering blog, and 31 more developer resources.'
-random_paper: 0
+  Maesn''s developer surface includes getting-started guide, documentation, changelog, authentication, API reference, pricing, engineering blog, and 34 more developer resources.'
+random_paper: 12
 rate_limits:
 - limit_count: 9
   name: Maesn Rate Limits
@@ -351,14 +371,14 @@ rules:
   slug: maesn-rules
 score:
   band: developing
-  composite: 52.8
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.07
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 28.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -366,25 +386,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.34
+    base: 52.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.78
+    uncapped: 54.14
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 53.7
-    developer_ergonomics: 51.8
+    contract_quality: 60.4
+    developer_ergonomics: 50.6
     discoverability: 64.3
     operational_transparency: 57.1
-  previous_composite: 52.8
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -400,9 +420,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 28.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 3
@@ -63,86 +67,210 @@ apis:
   baseurl_source: declared
   description: The Ask API from Mireye — 2 operation(s) for ask.
   name: Mireye Ask API
+  phrasing_intents:
+  - id: ask_v1_ask_post
+    intent: Answer a question about a US location
+    question: What is the average temperature and soil type at a US address?
+  - id: ask_stream_v1_ask_stream_post
+    intent: Stream a location answer as it is synthesized
+    question: Can I get a location answer as it's being generated?
+  phrasing_ops: 2
   slug: mireye-ask-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Ask Site API from Mireye — 1 operation(s) for ask site.
   name: Mireye Ask Site API
+  phrasing_intents:
+  - id: ask_site_v1_ask_site_post
+    intent: Answer a question about a registered site
+    question: How do I answer a question about a registered site with its dossier?
+  phrasing_ops: 1
   slug: mireye-ask-site-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Auth API from Mireye — 1 operation(s) for auth.
   name: Mireye Auth API
+  phrasing_intents:
+  - id: login_v1_auth_login_post
+    intent: Log in to the auth service
+    question: How do I authenticate with the Mireye Earth auth service?
+  phrasing_ops: 1
   slug: mireye-auth-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Authorize API from Mireye — 1 operation(s) for authorize.
   name: Mireye Authorize API
+  phrasing_intents:
+  - id: authorize_authorize_get
+    intent: Authorize the Mireye Earth API
+    question: How do I get an authorization token for Mireye Earth?
+  phrasing_ops: 1
   slug: mireye-authorize-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Feature Requests API from Mireye — 1 operation(s) for feature requests.
   name: Mireye Feature Requests API
+  phrasing_intents:
+  - id: create_feature_request_v1_feature_requests_post
+    intent: Request a new feature
+    question: How do I suggest a new feature to Mireye?
+  phrasing_ops: 1
   slug: mireye-feature-requests-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Fetch API from Mireye — 1 operation(s) for fetch.
   name: Mireye Fetch API
+  phrasing_intents:
+  - id: fetch_v1_fetch_post
+    intent: Get field values at a coordinate
+    question: What values are recorded for a given latitude and longitude?
+  phrasing_ops: 1
   slug: mireye-fetch-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Healthz API from Mireye — 1 operation(s) for healthz.
   name: Mireye Healthz API
+  phrasing_intents:
+  - id: healthz_healthz_get
+    intent: Check the service health
+    question: Is the Mireye service up right now?
+  phrasing_ops: 1
   slug: mireye-healthz-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Mcp API from Mireye — 3 operation(s) for mcp.
   name: Mireye Mcp API
+  phrasing_intents:
+  - id: start_device_flow_v1_mcp_device_start_post
+    intent: Start the device flow
+    question: How do I begin the device flow for a new device?
+  - id: poll_device_flow_v1_mcp_device_poll_post
+    intent: Poll the device flow
+    question: How do I check whether a device has been authorized yet?
+  - id: approve_device_flow_v1_mcp_device_approve_post
+    intent: Approve a device flow
+    question: How do I approve a device code from the device flow?
+  phrasing_ops: 3
   slug: mireye-mcp-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Meta API from Mireye — 1 operation(s) for meta.
   name: Mireye Meta API
+  phrasing_intents:
+  - id: meta_fields_v1_meta_fields_get
+    intent: List the geospatial data field catalog
+    question: What geospatial fields can I fetch for a US coordinate?
+  phrasing_ops: 1
   slug: mireye-meta-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Readyz API from Mireye — 1 operation(s) for readyz.
   name: Mireye Readyz API
+  phrasing_intents:
+  - id: readyz_readyz_get
+    intent: Check the Readyz service health
+    question: Is the Readyz service up and responding?
+  phrasing_ops: 1
   slug: mireye-readyz-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Register API from Mireye — 1 operation(s) for register.
   name: Mireye Register API
+  phrasing_intents:
+  - id: register_client_register_post
+    intent: Register a client
+    question: How do I register a new client with Mireye?
+  phrasing_ops: 1
   slug: mireye-register-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Revoke API from Mireye — 1 operation(s) for revoke.
   name: Mireye Revoke API
+  phrasing_intents:
+  - id: revoke_revoke_post
+    intent: Revoke a revoked record
+    question: How do I undo a record I revoked?
+  phrasing_ops: 1
   slug: mireye-revoke-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Sites API from Mireye — 2 operation(s) for sites.
   name: Mireye Sites API
+  phrasing_intents:
+  - id: register_site_v1_sites_post
+    intent: Register a new site
+    question: How do I bootstrap a new site from a polygon?
+  - id: get_site_v1_sites__site_id__get
+    intent: Get a registered site
+    question: What does a registered site record contain?
+  phrasing_ops: 2
   slug: mireye-sites-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Token API from Mireye — 1 operation(s) for token.
   name: Mireye Token API
+  phrasing_intents:
+  - id: token_token_post
+    intent: Get a token for a location
+    question: How do I get a token for a US address?
+  phrasing_ops: 1
   slug: mireye-token-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Users API from Mireye — 5 operation(s) for users.
   name: Mireye Users API
+  phrasing_intents:
+  - id: me_v1_users_me_get
+    intent: Get my user profile
+    question: What organization and settings are on my Mireye account?
+  - id: update_profile_v1_users_me_patch
+    intent: Update my user profile
+    question: How do I change the organization on my account?
+  - id: update_settings_v1_users_me_settings_patch
+    intent: Update my user settings
+    question: How do I change my default latitude and longitude?
+  - id: list_tokens_v1_users_me_tokens_get
+    intent: List my API tokens
+    question: Which API tokens have I created?
+  - id: create_token_v1_users_me_tokens_post
+    intent: Create an API token
+    question: How do I generate a new API token?
+  - id: revoke_token_v1_users_me_tokens__token_id__delete
+    intent: Revoke an API token
+    question: How do I delete an API token?
+  - id: reveal_token_v1_users_me_tokens__token_id__reveal_post
+    intent: Show an API token's value
+    question: How do I see the actual value of a token I created?
+  phrasing_ops: 7
   slug: mireye-users-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The .well Known API from Mireye — 1 operation(s) for .well known.
   name: Mireye .well Known API
+  phrasing_intents:
+  - id: oauth_authorization_server_metadata__well_known_oauth_authorization_server_get
+    intent: Get the OAuth authorization server metadata
+    question: Where do I find the OAuth issuer and token endpoint URLs for Mireye?
+  phrasing_ops: 1
   slug: mireye-well-known-api
 - baseURL: https://api.mireye.com
   baseurl_source: declared
   description: The Oauth API from Mireye — 4 operation(s) for oauth.
   name: Mireye OAUTH API
+  phrasing_intents:
+  - id: register_client_v1_oauth_register_post
+    intent: Register an OAuth client
+    question: How do I register a client for OAuth authorization?
+  - id: complete_authorization_v1_oauth_authorize_complete_post
+    intent: Complete an OAuth authorization
+    question: How do I finish the OAuth authorization flow?
+  - id: token_v1_oauth_token_post
+    intent: Exchange an authorization code for a token
+    question: How do I get an access token from an authorization code?
+  - id: revoke_v1_oauth_revoke_post
+    intent: Revoke an OAuth token
+    question: How do I revoke an access token?
+  phrasing_ops: 4
   slug: mireye-oauth-api
 artifact_total: 45
 collections:
@@ -361,7 +489,7 @@ common:
   type: DataLicense
   url: data-license/mireye-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mireye-labs/mireye-earth-mcp
 created: '2026-07-17'
@@ -399,7 +527,7 @@ plans:
 - name: Mireye Price Estimates
   plan_count: 0
   slug: mireye-price-estimates
-random_paper: 7
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -420,14 +548,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 57.8
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.25
+      contribution: 1.44
       facet: regulatory
       mean: 16.6
-      score: 31.6
+      score: 26.2
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -437,7 +565,7 @@ score:
       weight: 0.1
     base: 52.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.84
+    uncapped: 57.03
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -445,7 +573,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: -0.8
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -453,7 +581,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 11.9
-  previous_composite: 55.5
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -469,9 +597,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 31.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -12,6 +12,6 @@ layout: provider
 name: dosh
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 30
 slug: dosh
 ---

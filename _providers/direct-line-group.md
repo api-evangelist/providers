@@ -30,94 +30,98 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
 - group: auth
   href: https://artifacts.apis.io/direct-line-group/security/direct-line-group-domain-security.yml
-  title: ''
+  title: Domain security posture
   type: DomainSecurity
   url: security/direct-line-group-domain-security.yml
 - group: company
-  title: ''
+  title: Direct Line
   type: Website
   url: https://www.directline.com/
 - group: company
-  title: ''
+  title: Churchill
   type: Website
   url: https://www.churchill.com/
 - group: company
-  title: ''
+  title: Green Flag
   type: Website
   url: https://www.greenflag.com/
 - group: company
-  title: ''
+  title: Privilege
   type: Website
   url: https://www.privilege.com/
 - group: company
-  title: ''
+  title: Darwin
   type: Website
   url: https://www.darwin-insurance.com/
 - group: company
-  title: ''
+  title: By Miles
   type: Website
   url: https://www.bymiles.co.uk/
 - group: company
-  title: ''
+  title: Direct Line for Business
   type: Website
   url: https://www.directlineforbusiness.co.uk/
 - group: company
-  title: ''
+  title: Aviva plc (parent)
   type: Website
   url: https://www.aviva.com/
 - group: build
-  title: ''
+  title: Direct-Line-Group
   type: GitHubOrganization
   url: https://github.com/Direct-Line-Group
 - group: operate
-  title: ''
+  title: Help and support
   type: Support
   url: https://www.directline.com/help
 - group: commercial
-  title: ''
+  title: Website terms of use
   type: TermsOfService
   url: https://www.directline.com/legal/terms
 - group: commercial
-  title: ''
+  title: U K Insurance Limited privacy notice
   type: PrivacyPolicy
   url: https://www.brandsprivacypolicy.co.uk/policy
 - group: company
-  title: ''
+  title: Direct Line Magazine
   type: Blog
   url: https://www.directline.com/magazine
 - group: company
-  title: ''
+  title: By Miles partnerships, brokers and affiliates
   type: Partners
   url: https://www.bymiles.co.uk/partners
 - group: design
   href: https://artifacts.apis.io/direct-line-group/conformance/direct-line-group-conformance.yml
-  title: ''
+  title: Standards conformance posture
   type: Conformance
   url: conformance/direct-line-group-conformance.yml
 - group: agent
   href: https://artifacts.apis.io/direct-line-group/llms/direct-line-group-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/direct-line-group-llms.txt
 - group: commercial
@@ -156,18 +160,18 @@ overview: 'Direct Line Group is profiled on the [APIs.io](https://apis.io/) netw
 random_paper: 26
 score:
   band: emerging
-  composite: 11.1
+  composite: 11.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.31
+      contribution: -0.92
       facet: regulatory
       mean: 16.6
-      score: 7.9
+      score: 10.5
       weight: 0.15
     base: 12.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.06
+    uncapped: 11.45
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -175,7 +179,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 21.3
     contract_governance: 4.5
@@ -199,9 +203,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 7.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

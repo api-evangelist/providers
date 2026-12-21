@@ -20,7 +20,7 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-12-12'
+  score: 53.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -92,9 +96,57 @@ apis:
   slug: hookpie-usage-api
 artifact_total: 18
 common:
+- group: design
+  title: ''
+  type: ErrorCatalog
+  url: https://hookpie.com/problems/
+- group: design
+  title: ''
+  type: X-ErrorCatalog-JSON
+  url: https://hookpie.com/problems.json
+- group: operate
+  title: ''
+  type: RateLimits
+  url: https://hookpie.com/rate-limits/
+- group: operate
+  title: ''
+  type: X-RateLimits-JSON
+  url: https://hookpie.com/rate-limits.json
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://hookpie.com/status/
+- group: design
+  title: ''
+  type: Lifecycle
+  url: https://hookpie.com/lifecycle/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://hookpie.com/lifecycle/
+- group: agent
+  title: ''
+  type: X-llms-txt
+  url: https://hookpie.com/llms.txt
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://hookpie.com/.well-known/api-catalog
+- group: other
+  title: ''
+  type: AgentCard
+  url: https://hookpie.com/.well-known/agent-card.json
+- group: auth
+  title: ''
+  type: OAuth
+  url: https://hookpie.com/.well-known/oauth-authorization-server
+- group: other
+  title: ''
+  type: Sitemap
+  url: https://hookpie.com/sitemap.xml
 - group: other
   href: https://artifacts.apis.io/hookpie/capabilities/hookpie-capability-edges.yml
-  title: ''
+  title: Hookpie Business Capability Map
   type: CapabilityMap
   url: capabilities/hookpie-capability-edges.yml
 - group: agent
@@ -262,12 +314,12 @@ overview: 'Hookpie publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Hookpie catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hookpie''s developer surface includes getting-started guide, authentication, documentation, pricing, and 28 more developer resources.'
+  Hookpie''s developer surface includes getting-started guide, authentication, documentation, pricing, and 40 more developer resources.'
 plans:
 - name: Hookpie Plans Pricing
   plan_count: 2
   slug: hookpie-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 3
   name: Hookpie Rate Limits
@@ -292,7 +344,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 55.3
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -307,31 +359,31 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.28
+    base: 54.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.34
+    uncapped: 57.2
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 1.9
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 67.4
     developer_ergonomics: 43.6
     discoverability: 85.0
-    operational_transparency: 45.2
+    operational_transparency: 59.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.5
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -348,8 +400,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

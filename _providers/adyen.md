@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-12-12'
+  score: 45.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 294
   human_in_the_loop: 2
@@ -6855,7 +6859,7 @@ common:
   url: https://www.adyen.com/
 - group: other
   href: https://artifacts.apis.io/adyen/capabilities/adyen-capability-edges.yml
-  title: ''
+  title: Adyen Business Capability Map
   type: CapabilityMap
   url: capabilities/adyen-capability-edges.yml
 - group: agent
@@ -6919,87 +6923,87 @@ common:
   url: https://www.postman.com/kinlaneapi/adyen/overview
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-payment-and-amount-update-workflow.yml
-  title: ''
+  title: Adyen Checkout Payment and Amount Update
   type: Arazzo
   url: arazzo/adyen-checkout-payment-and-amount-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-payment-and-cancel-workflow.yml
-  title: ''
+  title: Adyen Checkout Payment and Cancel
   type: Arazzo
   url: arazzo/adyen-checkout-payment-and-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-payment-and-capture-workflow.yml
-  title: ''
+  title: Adyen Checkout Payment and Capture
   type: Arazzo
   url: arazzo/adyen-checkout-payment-and-capture-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-payment-and-refund-workflow.yml
-  title: ''
+  title: Adyen Checkout Payment and Refund
   type: Arazzo
   url: arazzo/adyen-checkout-payment-and-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-payment-and-reverse-workflow.yml
-  title: ''
+  title: Adyen Checkout Payment and Reverse
   type: Arazzo
   url: arazzo/adyen-checkout-payment-and-reverse-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-checkout-session-create-and-poll-workflow.yml
-  title: ''
+  title: Adyen Create Checkout Session and Poll Result
   type: Arazzo
   url: arazzo/adyen-checkout-session-create-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-classic-authorise-and-cancel-or-refund-workflow.yml
-  title: ''
+  title: Adyen Classic Authorise and Cancel or Refund
   type: Arazzo
   url: arazzo/adyen-classic-authorise-and-cancel-or-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-classic-authorise-and-cancel-workflow.yml
-  title: ''
+  title: Adyen Classic Authorise and Cancel
   type: Arazzo
   url: arazzo/adyen-classic-authorise-and-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-classic-authorise-and-capture-workflow.yml
-  title: ''
+  title: Adyen Classic Authorise and Capture
   type: Arazzo
   url: arazzo/adyen-classic-authorise-and-capture-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-classic-authorise-and-refund-workflow.yml
-  title: ''
+  title: Adyen Classic Authorise and Refund
   type: Arazzo
   url: arazzo/adyen-classic-authorise-and-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-management-merchant-create-and-activate-workflow.yml
-  title: ''
+  title: Adyen Management Create Merchant Account and Request Activation
   type: Arazzo
   url: arazzo/adyen-management-merchant-create-and-activate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-management-payment-method-add-and-get-workflow.yml
-  title: ''
+  title: Adyen Management Add Payment Method and Get Its Settings
   type: Arazzo
   url: arazzo/adyen-management-payment-method-add-and-get-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-management-webhook-create-hmac-and-test-workflow.yml
-  title: ''
+  title: Adyen Management Create Webhook, Generate HMAC and Test
   type: Arazzo
   url: arazzo/adyen-management-webhook-create-hmac-and-test-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-payment-link-create-and-expire-workflow.yml
-  title: ''
+  title: Adyen Create Payment Link and Expire It
   type: Arazzo
   url: arazzo/adyen-payment-link-create-and-expire-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-payment-link-create-and-get-workflow.yml
-  title: ''
+  title: Adyen Create Payment Link and Get Status
   type: Arazzo
   url: arazzo/adyen-payment-link-create-and-get-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-payout-store-submit-and-confirm-workflow.yml
-  title: ''
+  title: Adyen Third Party Payout Store, Submit and Confirm
   type: Arazzo
   url: arazzo/adyen-payout-store-submit-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adyen/arazzo/adyen-recurring-list-and-disable-workflow.yml
-  title: ''
+  title: Adyen List Recurring Details and Disable a Token
   type: Arazzo
   url: arazzo/adyen-recurring-list-and-disable-workflow.yml
 - group: company
@@ -7149,7 +7153,7 @@ common:
   type: Vocabulary
   url: vocabulary/adyen-vocabulary.yaml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/Adyen/adyen-mcp
 - group: agent
@@ -7177,7 +7181,7 @@ common:
   type: Eligibility
   url: eligibility/adyen-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/adyen/agent-marketplace
 created: '2023-11-13'
@@ -28369,7 +28373,7 @@ plans:
 - name: Adyen Price Estimates
   plan_count: 0
   slug: adyen-price-estimates
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Adyen Rate Limits
@@ -28423,14 +28427,14 @@ rules:
   slug: adyen-spectral-rules
 score:
   band: exemplar
-  composite: 73.0
+  composite: 73.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.77
+      contribution: 1.98
       facet: regulatory
       mean: 19.5
-      score: 31.3
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -28440,7 +28444,7 @@ score:
       weight: 0.1
     base: 71.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.99
+    uncapped: 73.2
   coverage:
     artifact_dirs: 50
     catalog_earned: 65.0
@@ -28448,7 +28452,7 @@ score:
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -28456,7 +28460,7 @@ score:
     developer_ergonomics: 86.5
     discoverability: 73.3
     operational_transparency: 54.8
-  previous_composite: 74.0
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -28471,9 +28475,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

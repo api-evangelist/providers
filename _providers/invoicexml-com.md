@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-12-12'
+  score: 46.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
@@ -62,6 +66,32 @@ apis:
   baseurl_source: declared
   description: The Convert API from invoicexml-com — 16 operation(s) for convert.
   name: invoicexml-com Convert API
+  phrasing_intents:
+  - id: postV1ConvertCiiToUbl
+    intent: Convert CII to UBL
+    question: How do I turn a CII invoice into UBL?
+  - id: postV1ConvertUblToCii
+    intent: Convert UBL to Cross-Industry Invoice
+    question: How do I turn a UBL invoice into a Cross-Industry Invoice?
+  - id: postV1ConvertXrechnungToUbl
+    intent: Convert xRechnung to UBL
+    question: How do I convert a German xRechnung into UBL?
+  - id: postV1ConvertXrechnungToCii
+    intent: Convert xRechnung to CII
+    question: How do I convert a German xRechnung into CII?
+  - id: postV1ConvertUblToXrechnung
+    intent: Convert UBL to xRechnung
+    question: Can I convert a UBL invoice into the German xRechnung format?
+  - id: postV1ConvertCiiToXrechnung
+    intent: Convert CII to xRechnung
+    question: How do I convert a Cross-Industry Invoice to an xRechnung file?
+  - id: postV1ConvertFacturxToUbl
+    intent: Convert Factur-X to UBL
+    question: How do I convert a Factur-X invoice into UBL?
+  - id: postV1ConvertFacturxToCii
+    intent: Convert Factur-X to CII
+    question: How do I convert a Factur-X invoice into CII?
+  phrasing_ops: 16
   slug: invoicexml-com-convert-api
 - baseURL: https://api.invoicexml.com
   baseurl_source: declared
@@ -249,7 +279,7 @@ artifact_total: 27
 common:
 - group: other
   href: https://artifacts.apis.io/invoicexml-com/capabilities/invoicexml-com-capability-edges.yml
-  title: ''
+  title: invoicexml-com Business Capability Map
   type: CapabilityMap
   url: capabilities/invoicexml-com-capability-edges.yml
 - group: agent
@@ -479,7 +509,7 @@ plans:
 - name: invoicexml-com Plans Pricing
   plan_count: 4
   slug: invoicexml-com-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: invoicexml-com Rate Limits
@@ -499,14 +529,14 @@ rules:
   slug: invoicexml-com-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 57.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -514,9 +544,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.78
+    base: 56.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.34
+    uncapped: 57.08
   coverage:
     artifact_dirs: 44
     catalog_earned: 74.8
@@ -524,11 +554,11 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.8
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
-    contract_quality: 62.8
+    contract_quality: 64.5
     developer_ergonomics: 36.5
     discoverability: 73.2
     operational_transparency: 19.0
@@ -538,7 +568,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.9
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -554,9 +584,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

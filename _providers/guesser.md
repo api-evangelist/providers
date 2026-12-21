@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Gemini
   type: ParentCompany
   url: https://apis.io/providers/gemini/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Guesser
 nav: Providers
 network: true
 overview: Guesser is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Acquired, Predictions, Gemini, and Version One Ventures.
-random_paper: 10
+random_paper: 6
 slug: guesser
 tags:
 - Company

@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.9
-  scored_at: '2026-12-12'
+  score: 64.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -199,22 +203,22 @@ asyncapis:
 common:
 - group: design
   href: https://artifacts.apis.io/routebase/rules/routebase-provider-rules.yaml
-  title: ''
+  title: Provider-published copy (first-party)
   type: SpectralRules
   url: rules/routebase-provider-rules.yaml
 - group: design
   href: https://artifacts.apis.io/routebase/vocabulary/routebase-provider-vocabulary.yaml
-  title: ''
+  title: Provider-published copy (first-party)
   type: Vocabulary
   url: vocabulary/routebase-provider-vocabulary.yaml
 - group: design
   href: https://artifacts.apis.io/routebase/conformance/routebase-provider-conformance.yaml
-  title: ''
+  title: Provider-published copy (first-party)
   type: Conformance
   url: conformance/routebase-provider-conformance.yaml
 - group: other
   href: https://artifacts.apis.io/routebase/overlays/routebase-provider-overlay.yaml
-  title: ''
+  title: Provider-published copy (first-party)
   type: Overlay
   url: overlays/routebase-provider-overlay.yaml
 - group: design
@@ -333,7 +337,7 @@ common:
   url: plans/routebase-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/routebase/capabilities/routebase-capability-edges.yml
-  title: ''
+  title: Routebase Business Capability Map
   type: CapabilityMap
   url: capabilities/routebase-capability-edges.yml
 - group: agent
@@ -644,7 +648,7 @@ plans:
 - name: Routebase Price Estimates
   plan_count: 0
   slug: routebase-price-estimates
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Routebase Rate Limits
@@ -669,24 +673,24 @@ scopes:
   summary_line: 42 scopes
 score:
   band: exemplar
-  composite: 90.5
+  composite: 88.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.35
+      contribution: 4.65
       facet: regulatory
       mean: 15.1
-      score: 44.1
+      score: 46.1
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
     base: 82.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 90.51
+    uncapped: 88.03
   coverage:
     artifact_dirs: 46
     catalog_earned: 111.0
@@ -694,7 +698,7 @@ score:
     catalog_gap: 4.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.8
+  delta: -2.5
   facets:
     access_clarity: 68.1
     contract_governance: 100.0
@@ -702,7 +706,7 @@ score:
     developer_ergonomics: 85.5
     discoverability: 91.7
     operational_transparency: 71.4
-  previous_composite: 78.7
+  previous_composite: 90.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -718,13 +722,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 44.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 46.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/routebase/routebase-2026-10-11T125425.png
 security:
 - kind: authentication

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-12-12'
+  score: 49.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Remote, OAuth-protected MCP Gateway (Streamable HTTP) that aggregates the MCP servers, SpecLink-converted OpenAPI tools, Agent Skills repositories and Airia-deployed agents an administrator has approv
@@ -1620,6 +1624,32 @@ apis:
   baseurl_source: declared
   description: The GovernanceInstances API from Airia — 27 operation(s) for governanceinstances.
   name: Airia Governance Instances API
+  phrasing_intents:
+  - id: GovernanceInstances_StartWorkflow2
+    intent: Start a governance workflow
+    question: How do I kick off a governance workflow for a use case?
+  - id: GovernanceInstances_GetInstances2
+    intent: List governance workflow instances
+    question: Which governance workflow instances are running?
+  - id: GovernanceInstances_GetInstance2
+    intent: Get a governance workflow instance
+    question: What is the current state of a governance workflow instance?
+  - id: GovernanceInstances_GetActiveInstanceByUseCaseId2
+    intent: Get the active governance instance for a use case
+    question: Is there an active governance workflow running for a use case?
+  - id: GovernanceInstances_GetProgressionByUseCaseId2
+    intent: Get a use case's governance progression
+    question: How far along is a governance workflow for a use case?
+  - id: GovernanceInstances_GetProgressions2
+    intent: Get governance progression for several use cases
+    question: Can I see the progression of several governance workflows at once?
+  - id: GovernanceInstances_AdvanceStage2
+    intent: Advance a governance workflow to the next stage
+    question: How do I move a governance workflow to the next stage?
+  - id: GovernanceInstances_SuspendWorkflow2
+    intent: Suspend a governance workflow
+    question: How do I pause a governance workflow?
+  phrasing_ops: 28
   slug: airia-governanceinstances-api
 - baseURL: https://api.airia.ai
   baseurl_source: declared
@@ -2991,6 +3021,32 @@ apis:
   baseurl_source: declared
   description: The ShadowAi API from Airia — 7 operation(s) for shadowai.
   name: Airia Shadow AI API
+  phrasing_intents:
+  - id: ShadowAi_GetShadowAiBrowserExtensionRule
+    intent: Get the browser extension rule
+    question: What does the current Shadow AI browser extension rule block and warn?
+  - id: ShadowAi_UpsertShadowAiBrowserExtensionRule
+    intent: Create or update a browser extension rule
+    question: How do I block domains for the browser extension rule?
+  - id: ShadowAi_DeleteShadowAiBrowserExtensionRule
+    intent: Delete the browser extension rule
+    question: How do I remove the browser extension rule?
+  - id: ShadowAi_GetEffectiveShadowAiPolicy
+    intent: Get the effective Shadow AI policy
+    question: What does the effective Shadow AI policy currently enforce?
+  - id: ShadowAi_GetEffectiveShadowAiUnifiedPolicy
+    intent: Get the unified Shadow AI policy
+    question: What does the unified Shadow AI policy enforce?
+  - id: ShadowAi_GetShadowAiBrowserExtensionRules
+    intent: List browser extension rules
+    question: Which browser extension rules are configured?
+  - id: ShadowAi_UpsertShadowAiBrowserExtensionPolicy
+    intent: Create or update a browser extension policy
+    question: How do I create a browser extension policy for users and groups?
+  - id: ShadowAi_GetShadowAiBrowserExtensionRuleById
+    intent: Get one browser extension policy
+    question: Can I look up one browser extension rule by id?
+  phrasing_ops: 14
   slug: airia-shadowai-api
 - baseURL: https://api.airia.ai
   baseurl_source: declared
@@ -3898,7 +3954,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/airia/capabilities/airia-capability-edges.yml
-  title: ''
+  title: Airia Business Capability Map
   type: CapabilityMap
   url: capabilities/airia-capability-edges.yml
 - group: other
@@ -4112,7 +4168,7 @@ plans:
 - name: Airia Plans Pricing
   plan_count: 3
   slug: airia-plans-pricing
-random_paper: 14
+random_paper: 38
 rate_limits:
 - limit_count: 3
   name: Airia Rate Limits
@@ -4137,24 +4193,24 @@ scopes:
   summary_line: 15 scopes
 score:
   band: strong
-  composite: 62.6
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 55.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.62
+    uncapped: 59.94
   coverage:
     artifact_dirs: 36
     catalog_earned: 65.5
@@ -4162,7 +4218,7 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: -2.7
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
@@ -4170,7 +4226,7 @@ score:
     developer_ergonomics: 61.0
     discoverability: 71.7
     operational_transparency: 61.9
-  previous_composite: 63.6
+  previous_composite: 62.6
   provenance:
     conformance: derived
     contracts:
@@ -4189,13 +4245,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/airia/airia-2026-10-11T093410.png
 security:
 - kind: authentication

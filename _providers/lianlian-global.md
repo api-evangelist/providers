@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 154
   human_in_the_loop: 0
@@ -430,7 +434,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lianlian-global/capabilities/lianlian-global-capability-edges.yml
-  title: ''
+  title: LianLian Global Business Capability Map
   type: CapabilityMap
   url: capabilities/lianlian-global-capability-edges.yml
 - group: agent
@@ -578,122 +582,122 @@ common:
   url: data-model/lianlian-global-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/_index.yml
-  title: ''
+  title: LianLian Global Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/lianlian-global-b2c-openapi-integration.md
-  title: ''
+  title: LianLian B2C OpenAPI — Docs Search & Integration Skill
   type: AgentSkill
   url: skills/lianlian-global-b2c-openapi-integration.md
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/lianlian-global-vcc-openapi-integration.md
-  title: ''
+  title: LianLian VCC OpenAPI Integration Skill
   type: AgentSkill
   url: skills/lianlian-global-vcc-openapi-integration.md
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/lianlian-global-lppe-payout.md
-  title: ''
+  title: Create and track a cross-border payout
   type: AgentSkill
   url: skills/lianlian-global-lppe-payout.md
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/lianlian-global-lppe-receive.md
-  title: ''
+  title: Open a receiving account and settle a deposit
   type: AgentSkill
   url: skills/lianlian-global-lppe-receive.md
 - group: agent
   href: https://artifacts.apis.io/lianlian-global/skills/lianlian-global-b2c-collection.md
-  title: ''
+  title: Collect marketplace settlements and withdraw (B2C Services API)
   type: AgentSkill
   url: skills/lianlian-global-b2c-collection.md
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-b2b-inflow-payout-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for B2B-inflow-payout
   type: Overlay
   url: overlays/lianlian-global-b2b-inflow-payout-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-b2b-cross-border-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for b2b-cross-border
   type: Overlay
   url: overlays/lianlian-global-b2b-cross-border-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-cards-open-api-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for cards-open-api
   type: Overlay
   url: overlays/lianlian-global-cards-open-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-connect-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for connect
   type: Overlay
   url: overlays/lianlian-global-connect-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-connect-ota-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for connect-ota
   type: Overlay
   url: overlays/lianlian-global-connect-ota-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-e-wallet-openapi-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for e-wallet-openapi
   type: Overlay
   url: overlays/lianlian-global-e-wallet-openapi-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-global-payout-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for global-payout
   type: Overlay
   url: overlays/lianlian-global-global-payout-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-global-payout-fx-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for global-payout-fx
   type: Overlay
   url: overlays/lianlian-global-global-payout-fx-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-global-payout-tuition-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for global-payout-tuition
   type: Overlay
   url: overlays/lianlian-global-global-payout-tuition-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-llg-payments-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for llg-payments
   type: Overlay
   url: overlays/lianlian-global-llg-payments-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-llp-api-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for llp-api
   type: Overlay
   url: overlays/lianlian-global-llp-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-lppe-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for lppe
   type: Overlay
   url: overlays/lianlian-global-lppe-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-outbound-payout-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for outbound-payout
   type: Overlay
   url: overlays/lianlian-global-outbound-payout-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-outbound-payout-ka-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for outbound-payout-ka
   type: Overlay
   url: overlays/lianlian-global-outbound-payout-ka-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-outbound-payout-service-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for outbound-payout-service
   type: Overlay
   url: overlays/lianlian-global-outbound-payout-service-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-outbound-payout-verification-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for outbound-payout-verification
   type: Overlay
   url: overlays/lianlian-global-outbound-payout-verification-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-standard-remittance-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for standard-remittance
   type: Overlay
   url: overlays/lianlian-global-standard-remittance-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/lianlian-global/overlays/lianlian-global-triplink-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for triplink
   type: Overlay
   url: overlays/lianlian-global-triplink-overlay.yaml
 - group: commercial
@@ -717,15 +721,15 @@ common:
   type: DataLicense
   url: data-license/lianlian-global-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/llglobal/lianlian-docs-search-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/llglobal/vcc-openapi-integration
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/llglobal/b2c-openapi-integration
 created: '2026-07-17'
@@ -744,7 +748,7 @@ overview: 'LianLian Global publishes 173 API contracts, indexed on the [APIs.io]
 
 
   LianLian Global''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 56 more developer resources.'
-random_paper: 26
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -765,14 +769,14 @@ scopes:
   summary_line: 1 scope · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 45.9
+  composite: 46.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.1
+      contribution: 0.05
       facet: regulatory
       mean: 19.5
-      score: 18.8
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -782,7 +786,7 @@ score:
       weight: 0.1
     base: 46.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.92
+    uncapped: 46.07
   coverage:
     artifact_dirs: 37
     catalog_earned: 44.5
@@ -790,7 +794,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
@@ -821,9 +825,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

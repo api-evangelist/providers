@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -33,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-12-12'
+  score: 38.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 1
@@ -62,164 +67,693 @@ apis:
   baseurl_source: declared
   description: The Agent API from Helicone — 8 operation(s) for agent.
   name: Helicone Agent API
+  phrasing_intents:
+  - id: Generate
+    intent: Generate an agent response to a prompt
+    question: How do I get an agent to answer a prompt with a specific model and temperature?
+  - id: UpsertThreadMessage
+    intent: Add or replace messages in an agent thread
+    question: How do I append a message to an existing agent thread?
+  - id: DeleteThread
+    intent: Delete an agent thread
+    question: How do I clear out an old agent thread?
+  - id: GetThread
+    intent: Get an agent thread
+    question: What messages are in a particular agent thread?
+  - id: EscalateThread
+    intent: Escalate an agent thread
+    question: How do I escalate an agent thread to a human?
+  - id: CreateAndEscalateThread
+    intent: Create a new agent thread and escalate it
+    question: Can I start a new agent thread and escalate it in one call?
+  - id: ReopenThread
+    intent: Reopen a closed agent thread
+    question: How do I reopen an agent thread that was closed?
+  - id: GetAllThreads
+    intent: List all agent threads
+    question: Which agent threads exist in my account?
+  phrasing_ops: 9
   slug: helicone-agent-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The API Key API from Helicone — 6 operation(s) for api key.
   name: Helicone API Key API
+  phrasing_intents:
+  - id: DeleteProviderKey
+    intent: Delete a provider key
+    question: How do I delete a provider key?
+  - id: GetProviderKey
+    intent: Get a provider key
+    question: Can I read the metadata of a provider key?
+  - id: UpdateProviderKey
+    intent: Update a provider key
+    question: Can I rotate the secret of a provider key?
+  - id: CreateProviderKey
+    intent: Create a provider key
+    question: How do I add a new provider key to my organization?
+  - id: GetProviderKeys
+    intent: List provider API key metadata
+    question: Which provider keys are registered for my account?
+  - id: GetAPIKeys
+    intent: List API keys
+    question: What API keys does my organization have?
+  - id: CreateAPIKey
+    intent: Create an API key
+    question: How do I generate a new API key for my organization?
+  - id: CreateProxyKey
+    intent: Create a proxy key
+    question: How do I create a proxy key for a provider key?
+  phrasing_ops: 10
   slug: helicone-api-key-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Comparison API from Helicone — 1 operation(s) for comparison.
   name: Helicone Comparison API
+  phrasing_intents:
+  - id: GetModelComparison
+    intent: Compare two models side by side
+    question: How do I compare two LLMs side by side?
+  phrasing_ops: 1
   slug: helicone-comparison-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Credits API from Helicone — 6 operation(s) for credits.
   name: Helicone Credits API
+  phrasing_intents:
+  - id: GetCreditsBalance
+    intent: Check my remaining credit balance
+    question: How many Helicone credits do I have left?
+  - id: ListTokenUsagePayments
+    intent: List token usage payments
+    question: Which token usage payments have been charged to my account?
+  - id: GetTotalSpend
+    intent: Get my total credit spend
+    question: How much have I spent on credits overall?
+  - id: GetSpendBreakdown
+    intent: Break down credit spend by time range
+    question: How is my credit spend distributed over time?
+  - id: ListInvoices
+    intent: List my credit invoices
+    question: Which invoices have been issued for my credit usage?
+  - id: GetDiscounts
+    intent: Get my applied discounts
+    question: What discounts are applied to my account?
+  phrasing_ops: 6
   slug: helicone-credits-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Customer API from Helicone — 2 operation(s) for customer.
   name: Helicone Customer API
+  phrasing_intents:
+  - id: GetCustomerUsage
+    intent: Query a customer's usage
+    question: How much has a particular customer used?
+  - id: GetCustomers
+    intent: List customers
+    question: Which customers exist?
+  phrasing_ops: 2
   slug: helicone-customer-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Dashboard API from Helicone — 1 operation(s) for dashboard.
   name: Helicone Dashboard API
+  phrasing_intents:
+  - id: GetScoresOverTime
+    intent: Get scores over time for a user
+    question: Can I see a user's scores over time?
+  phrasing_ops: 1
   slug: helicone-dashboard-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Dataset API from Helicone — 14 operation(s) for dataset.
   name: Helicone Dataset API
+  phrasing_intents:
+  - id: AddHeliconeDataset
+    intent: Add a dataset from request IDs
+    question: How do I create a dataset from a batch of request IDs?
+  - id: MutateHeliconeDataset
+    intent: Add and remove requests from a dataset
+    question: How do I add new requests to an existing dataset?
+  - id: QueryHeliconeDatasetRows
+    intent: Query rows in a dataset
+    question: How do I fetch a page of rows from a dataset?
+  - id: CountHeliconeDatasetRows
+    intent: Count rows in a dataset
+    question: How many rows are in a dataset?
+  - id: QueryHeliconeDataset
+    intent: Query datasets by ID
+    question: Can I query several datasets by their IDs at once?
+  - id: UpdateHeliconeDatasetRequest
+    intent: Update a request in a dataset
+    question: How do I update the response on a request inside a dataset?
+  - id: DeleteHeliconeDataset
+    intent: Delete a dataset
+    question: How do I delete a dataset I no longer need?
+  phrasing_ops: 7
   slug: helicone-dataset-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Evals API from Helicone — 4 operation(s) for evals.
   name: Helicone Evals API
+  phrasing_intents:
+  - id: QueryEvals
+    intent: Query evaluation results
+    question: How do I find eval results that match a filter?
+  - id: GetEvalScores
+    intent: Get evaluation scores
+    question: What scores have been recorded for my evals?
+  - id: AddEval
+    intent: Record an evaluation score
+    question: How do I record a score for a model's response?
+  - id: QueryScoreDistributions
+    intent: Query score distributions
+    question: How are eval scores distributed over time?
+  phrasing_ops: 4
   slug: helicone-evals-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Evaluator API from Helicone — 10 operation(s) for evaluator.
   name: Helicone Evaluator API
+  phrasing_intents:
+  - id: CreateEvaluator
+    intent: Create a scoring evaluator
+    question: How do I create a new evaluator to score prompts?
+  - id: GetEvaluator
+    intent: Get an evaluator
+    question: What scoring type and template does a given evaluator use?
+  - id: UpdateEvaluator
+    intent: Update an evaluator
+    question: Can I change the scoring type of an existing evaluator?
+  - id: DeleteEvaluator
+    intent: Delete an evaluator
+    question: How do I delete an evaluator I no longer need?
+  - id: QueryEvaluators
+    intent: Look up evaluators
+    question: How do I find the evaluator names and metadata?
+  - id: GetOnlineEvaluators
+    intent: List an evaluator's online evaluators
+    question: Which online evaluators are attached to a given evaluator?
+  - id: CreateOnlineEvaluator
+    intent: Attach an online evaluator to an evaluator
+    question: How do I attach an online evaluator to an existing evaluator?
+  - id: DeleteOnlineEvaluator
+    intent: Detach an online evaluator from an evaluator
+    question: How do I detach an online evaluator from an evaluator?
+  phrasing_ops: 12
   slug: helicone-evaluator-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The HeliconeSql API from Helicone — 7 operation(s) for heliconesql.
   name: Helicone HeliconeSql API
+  phrasing_intents:
+  - id: GetClickHouseSchema
+    intent: Get the ClickHouse database schema
+    question: What tables and columns does the ClickHouse database have?
+  - id: ExecuteSql
+    intent: Run a SQL query against ClickHouse
+    question: How do I run a SQL query on my ClickHouse database?
+  - id: DownloadCsv
+    intent: Run a query and download results as CSV
+    question: Can I export query results as a CSV file?
+  - id: GetSavedQueries
+    intent: List saved queries
+    question: Which SQL queries have I saved?
+  - id: GetSavedQuery
+    intent: Get a saved query
+    question: What SQL is in a particular saved query?
+  - id: DeleteSavedQuery
+    intent: Delete a saved query
+    question: How do I delete a saved query?
+  - id: UpdateSavedQuery
+    intent: Update a saved query
+    question: Can I rename or change the SQL of a saved query?
+  - id: BulkDeleteSavedQueries
+    intent: Delete several saved queries at once
+    question: Can I delete multiple saved queries in one request?
+  phrasing_ops: 9
   slug: helicone-heliconesql-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Integration API from Helicone — 6 operation(s) for integration.
   name: Helicone Integration API
+  phrasing_intents:
+  - id: CreateIntegration
+    intent: Create an integration
+    question: How do I add a new integration to my account?
+  - id: GetIntegrations
+    intent: List integrations
+    question: Which integrations are configured in my account?
+  - id: UpdateIntegration
+    intent: Update an integration
+    question: How do I change the settings of an existing integration?
+  - id: GetIntegration
+    intent: Get an integration
+    question: How do I look up one integration by its ID?
+  - id: GetIntegrationByType
+    intent: Find an integration by type
+    question: Which integration of a given type is configured in my account?
+  - id: GetSlackSettings
+    intent: Get Slack integration settings
+    question: What are the current settings of my Slack integration?
+  - id: GetSlackChannels
+    intent: List Slack channels
+    question: Which Slack channels can I send events to?
+  - id: TestStripeMeterEvent
+    intent: Test a Stripe meter event
+    question: How do I test a metered billing event against a Stripe integration?
+  phrasing_ops: 8
   slug: helicone-integration-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Metrics API from Helicone — 20 operation(s) for metrics.
   name: Helicone Metrics API
+  phrasing_intents:
+  - id: GetTotalRequests
+    intent: Get total requests over time
+    question: How many requests did my account make over a time period?
+  - id: GetTotalCost
+    intent: Get total cost over time
+    question: What has my account spent in total over a time period?
+  - id: GetAverageLatency
+    intent: Get average latency over time
+    question: What is the average latency of my requests over a time period?
+  - id: GetAverageTimeToFirstToken
+    intent: Get average time to first token over time
+    question: How long does it take for the first token to come back on average?
+  - id: GetAverageTokensPerRequest
+    intent: Get average tokens per request over time
+    question: How many tokens does each of my requests return on average?
+  - id: GetTotalThreats
+    intent: Get total threats over time
+    question: How many threats has my account seen over a time period?
+  - id: GetActiveUsers
+    intent: Get active users over time
+    question: How many active users does my account have over a time period?
+  - id: GetRequestsOverTime
+    intent: Get request count over time
+    question: How has my request volume changed day by day?
+  phrasing_ops: 20
   slug: helicone-metrics-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   conformant_ops: 1
   description: The Model Registry API from Helicone — 1 operation(s) for model registry.
   name: Helicone Model Registry API
+  phrasing_intents:
+  - id: GetModelRegistry
+    intent: List all models in the model registry
+    question: Which AI models are available in the model registry?
+  phrasing_ops: 1
   slug: helicone-model-registry-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   conformant_ops: 1
   description: The Models API from Helicone — 2 operation(s) for models.
   name: Helicone Models API
+  phrasing_intents:
+  - id: GetModels
+    intent: List all models
+    question: Which models are available for my requests?
+  - id: GetMultimodalModels
+    intent: List multimodal models
+    question: Which models support both text and images?
+  phrasing_ops: 2
   slug: helicone-models-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The PI API from Helicone — 6 operation(s) for pi.
   name: Helicone PI API
+  phrasing_intents:
+  - id: CreateSession
+    intent: Start a device-link session
+    question: How do I start a session so a user can link their device?
+  - id: GetApiKey
+    intent: Redeem a session for a short-lived API key
+    question: Can I get a short-lived write-only API key from a linked session?
+  - id: AddSession
+    intent: Link a device session to the organization
+    question: How do I link a device session to my organization?
+  - id: GetOrgName
+    intent: Get the organization name
+    question: What is the name of my organization?
+  - id: GetTotalCosts
+    intent: Get total costs for the organization
+    question: What are my organization's total costs?
+  - id: PiGetTotalRequests
+    intent: Get total requests for the organization
+    question: How many requests has my organization made?
+  - id: GetCostsOverTime
+    intent: Get costs over time for the organization
+    question: How have our costs changed over time?
+  phrasing_ops: 7
   slug: helicone-pi-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Playground API from Helicone — 2 operation(s) for playground.
   name: Helicone Playground API
+  phrasing_intents:
+  - id: Generate
+    intent: Play with a model in the playground
+    question: Can I try a model in the playground with my own messages and temperature?
+  - id: RequestsThroughHelicone
+    intent: Send requests through the playground
+    question: Can I send a batch of requests through the playground?
+  - id: GetRequestsThroughHelicone
+    intent: List requests sent through the playground
+    question: Which requests have gone through the playground?
+  phrasing_ops: 3
   slug: helicone-playground-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Prompt API from Helicone — 17 operation(s) for prompt.
   name: Helicone Prompt API
+  phrasing_intents:
+  - id: HasPrompts
+    intent: Check whether I have any prompts
+    question: Do I have any prompts stored in Helicone?
+  - id: GetPrompts
+    intent: List prompts matching a filter
+    question: Which of my prompts match a given filter?
+  - id: GetPrompt
+    intent: Get a prompt's template and metadata
+    question: What template and metadata does a specific prompt have?
+  - id: DeletePrompt
+    intent: Delete a prompt
+    question: How do I delete a prompt I no longer need?
+  - id: CreatePrompt
+    intent: Create a prompt with a user-defined ID
+    question: How do I create a new prompt with a user-defined ID?
+  - id: UpdatePromptUserDefinedId
+    intent: Change a prompt's user-defined ID
+    question: Can I change the user-defined ID of an existing prompt?
+  - id: EditPromptVersionLabel
+    intent: Rename a prompt version
+    question: How do I rename a version of a prompt?
+  - id: EditPromptVersionTemplate
+    intent: Edit a prompt version's template
+    question: Can I change the template of a prompt version?
+  phrasing_ops: 17
   slug: helicone-prompt-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Prompt2025 API from Helicone — 20 operation(s) for prompt2025.
   name: Helicone Prompt2025 API
+  phrasing_intents:
+  - id: GetPrompt2025
+    intent: Get a prompt version
+    question: What does a specific prompt version contain?
+  - id: RenamePrompt2025
+    intent: Rename a prompt version
+    question: How do I rename a prompt version?
+  - id: UpdatePrompt2025Tags
+    intent: Update a prompt version's tags
+    question: Can I change the tags on a prompt version?
+  - id: DeletePrompt2025
+    intent: Delete a prompt version
+    question: How do I delete a prompt version?
+  - id: DeletePrompt2025Version
+    intent: Delete a prompt version
+    question: Can I delete one specific version of a prompt?
+  - id: GetPrompt2025Inputs
+    intent: Get a prompt version's inputs
+    question: What inputs did a prompt version receive for a given request?
+  - id: GetPrompt2025Tags
+    intent: List prompt version tags
+    question: Which tags are used on prompt versions?
+  - id: GetPrompt2025Environments
+    intent: List prompt environments
+    question: Which environments are prompt versions deployed to?
+  phrasing_ops: 20
   slug: helicone-prompt2025-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Prompt2025V2 API from Helicone — 3 operation(s) for prompt2025v2.
   name: Helicone Prompt2025V2 API
+  phrasing_intents:
+  - id: GetPrompt2025Version
+    intent: Get the Prompt 2025 version
+    question: Which Prompt 2025 version is my prompt using?
+  - id: GetPrompt2025EnvironmentVersion
+    intent: Get a prompt's Prompt 2025 version in an environment
+    question: What Prompt 2025 version does a prompt use in a given environment?
+  - id: GetPrompt2025ProductionVersion
+    intent: Get a prompt's Prompt 2025 production version
+    question: Which Prompt 2025 version is a prompt running in production?
+  phrasing_ops: 3
   slug: helicone-prompt2025v2-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Property API from Helicone — 8 operation(s) for property.
   name: Helicone Property API
+  phrasing_intents:
+  - id: GetPropertiesOverTime
+    intent: Get a property's values over time
+    question: How has a property's value changed over a date range?
+  - id: GetProperties
+    intent: List all properties
+    question: Which properties are defined in my account?
+  - id: HideProperty
+    intent: Hide a property
+    question: How do I hide a property so it's no longer returned?
+  - id: GetHiddenProperties
+    intent: List hidden properties
+    question: Which properties have I hidden?
+  - id: RestoreProperty
+    intent: Restore a hidden property
+    question: How do I bring back a property I hid?
+  - id: SearchProperties
+    intent: Search a property's values
+    question: How do I search the values of a property for a term?
+  - id: GetTopCosts
+    intent: Get a property's top costs
+    question: What are the most expensive requests for a property?
+  - id: GetTopRequests
+    intent: Get a property's top requests
+    question: Which requests use the most of a property?
+  phrasing_ops: 8
   slug: helicone-property-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Providers API from Helicone — 1 operation(s) for providers.
   name: Helicone Providers API
+  phrasing_intents:
+  - id: GetProviders
+    intent: List providers
+    question: Which providers have I connected to Helicone?
+  phrasing_ops: 1
   slug: helicone-providers-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Request API from Helicone — 10 operation(s) for request.
   name: Helicone Request API
+  phrasing_intents:
+  - id: GetRequestCount
+    intent: Count requests matching a filter
+    question: How many requests match a given filter?
+  - id: GetRequests
+    intent: Search requests
+    question: How do I search requests by filter?
+  - id: GetRequestsClickhouse
+    intent: Query requests via ClickHouse
+    question: Can I query requests through ClickHouse for faster results?
+  - id: GetRequestById
+    intent: Get a request by ID
+    question: How do I fetch one request by its ID?
+  - id: GetRequestInputs
+    intent: Get a request's inputs
+    question: How do I see the inputs a request was made with?
+  - id: GetRequestsByIds
+    intent: Get several requests by ID
+    question: How do I fetch multiple requests at once by their IDs?
+  - id: FeedbackRequest
+    intent: Rate a request
+    question: How do I give a rating to a request?
+  - id: PutProperty
+    intent: Set a custom property on a request
+    question: How do I attach a custom property to a request?
+  phrasing_ops: 10
   slug: helicone-request-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Security API from Helicone — 1 operation(s) for security.
   name: Helicone Security API
+  phrasing_intents:
+  - id: GetSecurity
+    intent: Check text for security issues
+    question: Can I scan a piece of text for security issues?
+  phrasing_ops: 1
   slug: helicone-security-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Session API from Helicone — 6 operation(s) for session.
   name: Helicone Session API
+  phrasing_intents:
+  - id: GetSessions
+    intent: Search API sessions
+    question: Can I find the sessions of a particular user over a time range?
+  - id: GetSessionsCount
+    intent: Count API sessions
+    question: How many sessions match a given search?
+  - id: GetNames
+    intent: Suggest session names
+    question: Can I get session name suggestions that contain a string?
+  - id: GetMetrics
+    intent: Get session metrics
+    question: How do I get metrics for sessions whose name contains a string?
+  - id: UpdateSessionFeedback
+    intent: Rate a session
+    question: How do I rate a session with a star rating?
+  - id: GetSessionTag
+    intent: Get a session's tag
+    question: What tag is set on a session?
+  - id: UpdateSessionTag
+    intent: Set a session's tag
+    question: How do I set a tag on a session?
+  phrasing_ops: 7
   slug: helicone-session-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   conformant_ops: 0
   description: The Status API from Helicone — 2 operation(s) for status.
   name: Helicone Status API
+  phrasing_intents:
+  - id: GetAllProviderStatus
+    intent: Get the status of all connected providers
+    question: Is every connected provider up and responding?
+  - id: GetProviderStatus
+    intent: Get one provider's status
+    question: Is a specific provider up right now?
+  phrasing_ops: 2
   slug: helicone-status-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Stripe API from Helicone — 22 operation(s) for stripe.
   name: Helicone Stripe API
+  phrasing_intents:
+  - id: GetFreeUsage
+    intent: Get my free usage
+    question: How much of my free usage have I used?
+  - id: CreateCloudGatewayCheckoutSession
+    intent: Buy cloud gateway access
+    question: How do I buy access to the cloud gateway?
+  - id: ManageSubscription
+    intent: Manage my subscription
+    question: How do I change my subscription plan?
+  - id: UndoCancelSubscription
+    intent: Undo a canceled subscription
+    question: Can I undo a subscription cancellation?
+  - id: PreviewInvoice
+    intent: Preview the next invoice
+    question: What will my next invoice look like?
+  - id: CancelSubscription
+    intent: Cancel my subscription
+    question: How do I cancel my subscription?
+  - id: SearchPaymentIntents
+    intent: Search payment intents
+    question: Can I search my payment intents by kind?
+  - id: GetSubscription
+    intent: Get my subscription
+    question: What subscription plan am I on?
+  phrasing_ops: 15
   slug: helicone-stripe-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Test API from Helicone — 1 operation(s) for test.
   name: Helicone Test API
+  phrasing_intents:
+  - id: SendTestRequest
+    intent: Send a test request to the gateway
+    question: Can I send a test request to the Helicone gateway to check it's working?
+  phrasing_ops: 1
   slug: helicone-test-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Trace API from Helicone — 5 operation(s) for trace.
   name: Helicone Trace API
+  phrasing_intents:
+  - id: LogCustomTraceLegacy
+    intent: Log a custom trace (legacy)
+    question: How do I log a custom trace with the older v1/trace/custom/v1 endpoint?
+  - id: LogCustomTrace
+    intent: Log a custom trace
+    question: How do I send a custom trace to Helicone?
+  - id: LogCustomTraceTyped
+    intent: Log a custom trace with typed request and response
+    question: How do I log a custom trace with the request and response typed as specific types?
+  - id: LogTrace
+    intent: Log a trace with resource spans
+    question: How do I log a trace using resource spans?
+  - id: LogPythonTrace
+    intent: Log a Python trace
+    question: How do I log a trace from a Python application?
+  phrasing_ops: 5
   slug: helicone-trace-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The User API from Helicone — 3 operation(s) for user.
   name: Helicone User API
+  phrasing_intents:
+  - id: GetUserMetricsOverview
+    intent: Get a user's metrics overview
+    question: How do I get an overview of my usage metrics?
+  - id: GetUserMetrics
+    intent: Get a user's usage metrics
+    question: How do I pull my usage metrics for a time range?
+  - id: GetUsers
+    intent: Look up users by ID or time range
+    question: Can I fetch several Helicone users by their IDs in one call?
+  phrasing_ops: 3
   slug: helicone-user-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Vault API from Helicone — 4 operation(s) for vault.
   name: Helicone Vault API
+  phrasing_intents:
+  - id: AddKey
+    intent: Add a provider key to the vault
+    question: How do I store a provider API key in the vault?
+  - id: GetKeys
+    intent: List keys in the vault
+    question: Which keys are stored in the vault?
+  - id: GetKeyById
+    intent: Get a stored key by id
+    question: How do I look up a key in the vault by its id?
+  - id: UpdateKey
+    intent: Update a stored key
+    question: Can I deactivate a key stored in the vault?
+  phrasing_ops: 4
   slug: helicone-vault-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Webhooks API from Helicone — 3 operation(s) for webhooks.
   name: Helicone Webhooks API
+  phrasing_intents:
+  - id: NewWebhook
+    intent: Create a webhook
+    question: How do I send webhook events to a URL?
+  - id: GetWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for my account?
+  - id: DeleteWebhook
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer need?
+  - id: TestWebhook
+    intent: Send a test event to a webhook
+    question: Can I send a test event to a webhook to check it works?
+  phrasing_ops: 4
   slug: helicone-webhooks-api
 - baseURL: https://ai-gateway.helicone.ai
   baseurl_source: declared
   description: The Wrapped API from Helicone — 2 operation(s) for wrapped.
   name: Helicone Wrapped API
+  phrasing_intents:
+  - id: GetWrapped2025Stats
+    intent: Get the Wrapped 2025 stats
+    question: What were my Wrapped 2025 stats for the year?
+  - id: CheckHasWrapped2025Data
+    intent: Check whether Wrapped 2025 data exists
+    question: Do I have Wrapped 2025 data yet?
+  phrasing_ops: 2
   slug: helicone-wrapped-api
 artifact_total: 778
 collections:
@@ -531,7 +1065,7 @@ common:
   url: https://www.helicone.ai/
 - group: other
   href: https://artifacts.apis.io/helicone/capabilities/helicone-capability-edges.yml
-  title: ''
+  title: Helicone Business Capability Map
   type: CapabilityMap
   url: capabilities/helicone-capability-edges.yml
 - group: build
@@ -633,6 +1167,10 @@ common:
   title: ''
   type: OpenSource
   url: https://docs.helicone.ai/references/open-source
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.helicone.ai/integrations/tools/curl
 - group: agent
   title: ''
   type: LlmsText
@@ -2691,7 +3229,7 @@ overview: 'Helicone publishes 2 API contracts, indexed on the [APIs.io](https://
   The Helicone catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Helicone''s developer surface includes authentication, documentation, getting-started guide, signup flow, developer portal, pricing, engineering blog, and 45 more developer resources.'
+  Helicone''s developer surface includes authentication, documentation, getting-started guide, signup flow, developer portal, pricing, engineering blog, and 46 more developer resources.'
 plans:
 - name: Helicone Plans Pricing
   plan_count: 4
@@ -2699,7 +3237,7 @@ plans:
 - name: Helicone Price Estimates
   plan_count: 0
   slug: helicone-price-estimates
-random_paper: 27
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Helicone Rate Limits
@@ -2734,10 +3272,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.38
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 24.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -2747,7 +3285,7 @@ score:
       weight: 0.1
     base: 63.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.1
+    uncapped: 66.07
   coverage:
     artifact_dirs: 45
     catalog_earned: 77.8
@@ -2755,7 +3293,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.7
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
@@ -2763,7 +3301,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 75.0
     operational_transparency: 40.5
-  previous_composite: 56.4
+  previous_composite: 66.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2779,10 +3317,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

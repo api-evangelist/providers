@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: HKBU's own SAML 2.0 identity provider, entityID https://buidp01.hkbu.edu.hk/idp/shibboleth, registered in eduGAIN by the Hong Kong Access Federation (HKAF) since 2018-03-14 with scope hkbu.edu.hk. The
@@ -221,25 +225,25 @@ plans:
 - name: Hong Kong Baptist University Plans Pricing
   plan_count: 2
   slug: hong-kong-baptist-university-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 1
   name: Hong Kong Baptist University Rate Limits
   slug: hong-kong-baptist-university-rate-limits
 score:
   band: emerging
-  composite: 22.6
+  composite: 22.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.92
+      contribution: 0.89
       facet: regulatory
       mean: 18.4
-      score: 24.5
+      score: 24.3
       weight: 0.15
     base: 21.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.56
+    uncapped: 22.53
   coverage:
     artifact_dirs: 13
     catalog_earned: 39.0
@@ -260,7 +264,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 22.7
+  previous_composite: 22.6
   provenance:
     conformance: first-party
   regulatory:
@@ -268,9 +272,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

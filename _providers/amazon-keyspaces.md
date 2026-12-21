@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-12-12'
+  score: 31.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -170,7 +174,7 @@ arazzos:
 - description: Add columns to an existing table and wait for it to return to ACTIVE.
   name: Amazon Keyspaces Update Table Schema
   slug: amazon-keyspaces-update-table-schema-workflow
-artifact_total: 55
+artifact_total: 59
 collections:
 - collection_type: postman
   name: Amazon Keyspaces API
@@ -294,7 +298,7 @@ common:
   url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: other
   href: https://artifacts.apis.io/amazon-keyspaces/capabilities/amazon-keyspaces-capability-edges.yml
-  title: ''
+  title: Amazon Keyspaces Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-keyspaces-capability-edges.yml
 - group: commercial
@@ -347,32 +351,32 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-keyspaces/overview
 - group: design
   href: https://artifacts.apis.io/amazon-keyspaces/arazzo/amazon-keyspaces-clone-table-workflow.yml
-  title: ''
+  title: Amazon Keyspaces Clone Table Schema
   type: Arazzo
   url: arazzo/amazon-keyspaces-clone-table-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-keyspaces/arazzo/amazon-keyspaces-decommission-keyspace-workflow.yml
-  title: ''
+  title: Amazon Keyspaces Decommission Keyspace
   type: Arazzo
   url: arazzo/amazon-keyspaces-decommission-keyspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-keyspaces/arazzo/amazon-keyspaces-keyspace-inventory-workflow.yml
-  title: ''
+  title: Amazon Keyspaces Keyspace Inventory
   type: Arazzo
   url: arazzo/amazon-keyspaces-keyspace-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-keyspaces/arazzo/amazon-keyspaces-provision-table-workflow.yml
-  title: ''
+  title: Amazon Keyspaces Provision Table
   type: Arazzo
   url: arazzo/amazon-keyspaces-provision-table-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-keyspaces/arazzo/amazon-keyspaces-restore-table-workflow.yml
-  title: ''
+  title: Amazon Keyspaces Restore Table
   type: Arazzo
   url: arazzo/amazon-keyspaces-restore-table-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-keyspaces/arazzo/amazon-keyspaces-update-table-schema-workflow.yml
-  title: ''
+  title: Amazon Keyspaces Update Table Schema
   type: Arazzo
   url: arazzo/amazon-keyspaces-update-table-schema-workflow.yml
 - group: operate
@@ -445,6 +449,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-keyspaces-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-keyspaces/terms/amazon-keyspaces-terms-of-service.yml
   title: ''
@@ -491,6 +499,15 @@ finops:
   slug: amazon-keyspaces-finops
   template: true
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Use customer-managed keys for encryption with AWS Key Management Service.
+  name: AWS KMS
+- description: Audit all API calls to Amazon Keyspaces for security and compliance.
+  name: AWS CloudTrail
+- description: Access Keyspaces securely from within your VPC using VPC endpoints.
+  name: Amazon VPC
+- description: Control access to Keyspaces resources using IAM policies and roles.
+  name: AWS Identity and Access Management
 json_schemas:
 - name: CreateTypeRequest
   property_count: 3
@@ -561,12 +578,12 @@ overview: 'Amazon Keyspaces is listed with 4 APIs on the [APIs.io](https://apis.
   The Amazon Keyspaces catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Keyspaces'' developer surface includes changelog, signup flow, authentication, support, developer console, CLI, developer portal, and 52 more developer resources.'
+  Amazon Keyspaces'' developer surface includes changelog, signup flow, authentication, support, developer console, CLI, developer portal, and 53 more developer resources.'
 plans:
 - name: Amazon Keyspaces Plans Pricing
   plan_count: 0
   slug: amazon-keyspaces-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 6
   name: Amazon Keyspaces Rate Limits
@@ -609,14 +626,14 @@ rules:
   slug: amazon-keyspaces-spectral-rules
 score:
   band: exemplar
-  composite: 71.0
+  composite: 71.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -626,7 +643,7 @@ score:
       weight: 0.1
     base: 68.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.0
+    uncapped: 71.21
   coverage:
     artifact_dirs: 45
     catalog_earned: 75.0
@@ -634,7 +651,7 @@ score:
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.2
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -647,7 +664,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.6
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -662,9 +679,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

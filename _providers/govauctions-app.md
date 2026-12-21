@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Gov Auctions API as documented publicly: 18 operations. Contract generated from the documentation by API Evangelist (2026-11-10); not the provider''s own document.'
@@ -182,7 +186,7 @@ overview: 'Gov Auctions is listed with 1 API on the [APIs.io](https://apis.io/) 
 
 
   Gov Auctions'' developer surface includes documentation, support, and 18 more developer resources.'
-random_paper: 0
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -198,26 +202,26 @@ rules:
   slug: govauctions-app-rules
 score:
   band: thin
-  composite: 28.0
+  composite: 28.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.97
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 33.1
       weight: 0.15
     base: 25.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.98
+    uncapped: 28.39
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
@@ -231,7 +235,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.1
+  previous_composite: 28.0
   provenance:
     conformance: derived
     contracts:
@@ -244,9 +248,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

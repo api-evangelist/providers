@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 3
@@ -1085,7 +1089,7 @@ common:
   url: finops/fusio-finops.yml
 - group: other
   href: https://artifacts.apis.io/fusio/capabilities/fusio-capability-edges.yml
-  title: ''
+  title: Fusio Business Capability Map
   type: CapabilityMap
   url: capabilities/fusio-capability-edges.yml
 - group: other
@@ -1261,7 +1265,7 @@ common:
   type: ContributionGuide
   url: https://github.com/apioo/fusio/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apioo/fusio/blob/master/LICENSE
 - group: auth
@@ -1872,7 +1876,7 @@ plans:
 - name: Fusio Plans Pricing
   plan_count: 0
   slug: fusio-plans-pricing
-random_paper: 18
+random_paper: 30
 rate_limits:
 - limit_count: 1
   name: Fusio Rate Limits
@@ -1897,14 +1901,14 @@ scopes:
   summary_line: 58 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 61.0
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 2.49
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 31.7
       weight: 0.15
     - against: base
       contribution: -0.71
@@ -1912,14 +1916,14 @@ score:
       score: 50.0
       weight: 0.1
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 57.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.05
+    uncapped: 58.16
   coverage:
     artifact_dirs: 44
     catalog_earned: 73.8
@@ -1927,7 +1931,7 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.8
   facets:
     access_clarity: 6.4
     contract_governance: 35.6
@@ -1954,13 +1958,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/fusio/fusio-2026-06-20T181622.png
 security:
 - kind: authentication

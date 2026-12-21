@@ -27,34 +27,47 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/kakeai/llms/kakeai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kakeai-llms.txt
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://kakeai.co.jp/news/
 - group: other
   href: https://artifacts.apis.io/kakeai/hosts/kakeai-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/kakeai-hosts.yml
 - group: other
   href: https://artifacts.apis.io/kakeai/vendors/kakeai-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/kakeai-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/kakeai/security/kakeai-domain-security.yml
@@ -64,7 +77,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/kakeai
+  url: https://kakeai.co.jp
 coverage:
   checked: '2026-12-05'
   detail: The provider's website offers a language learning service with no public API documentation.
@@ -74,41 +87,43 @@ coverage:
   reason: not-a-software-company
   state: none
 created: '2026-12-04'
-description: 'Kakeai is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Kakeai provides an AI‑powered 1‑on‑1 coaching service for managers, offering personalized interview preparation and performance support. The platform uses natural‑language processing to simulate realistic conversations, giving managers practice and feedback to improve their leadership communication. Based in Japan, Kakeai targets corporate teams seeking scalable, data‑driven coaching solutions.
+image: https://kakeai.co.jp/wp-content/themes/kakeai/assets/corporate/images/ogp.png
 layout: provider
 modified: '2026-12-04'
 name: Kakeai
 nav: Providers
 network: true
-overview: Kakeai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 26
+overview: Kakeai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Coaching, 1 on 1, and Japan.
+random_paper: 14
 score:
   band: minimal
-  composite: 0.4
+  composite: 3.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.11
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.0
       weight: 0.15
-    base: 2.68
+    base: 5.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 3.6
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 15.0
+    artifact_dirs: 9
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 3.2
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -116,8 +131,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
+  previous_composite: 0.4
   provenance:
     mcp: unknown
   regulatory:
@@ -125,9 +139,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -141,5 +156,9 @@ security:
 slug: kakeai
 tags:
 - Company
-website: https://equityzen.com/company/kakeai
+- Artificial Intelligence
+- Coaching
+- 1 on 1
+- Japan
+website: https://kakeai.co.jp
 ---

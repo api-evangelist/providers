@@ -4,6 +4,6 @@ layout: provider
 name: scrum
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 34
 slug: scrum
 ---

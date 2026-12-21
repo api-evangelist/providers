@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.1
-  scored_at: '2026-12-12'
+  score: 58.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://editalmd.com/api/
@@ -317,7 +321,7 @@ common:
   url: https://editalmd.com/feed.xml
 - group: other
   href: https://artifacts.apis.io/editalmd/capabilities/editalmd-capability-edges.yml
-  title: ''
+  title: EditalMD Business Capability Map
   type: CapabilityMap
   url: capabilities/editalmd-capability-edges.yml
 - group: agent
@@ -406,11 +410,11 @@ common:
   type: DataLicense
   url: data-license/editalmd-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://editalmd.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://editalmd.com/.well-known/skills/index.json
 created: '2026-09-05'
@@ -447,7 +451,7 @@ plans:
 - name: EditalMD Price Estimates
   plan_count: 0
   slug: editalmd-price-estimates
-random_paper: 24
+random_paper: 36
 rate_limits:
 - limit_count: 2
   name: EditalMD Rate Limits
@@ -467,14 +471,14 @@ rules:
   slug: editalmd-rules
 score:
   band: developing
-  composite: 52.6
+  composite: 52.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.81
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -484,7 +488,7 @@ score:
       weight: 0.1
     base: 50.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.6
+    uncapped: 52.84
   coverage:
     artifact_dirs: 35
     catalog_earned: 64.5
@@ -492,7 +496,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -528,9 +532,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -544,7 +548,7 @@ security:
 - kind: domain-security
   name: EditalMD Domain Security
   slug: editalmd-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: EditalMD Vulnerability Disclosure
   slug: editalmd-vulnerability-disclosure

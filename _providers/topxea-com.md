@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -78,7 +82,7 @@ artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/topxea-com/capabilities/topxea-com-capability-edges.yml
-  title: ''
+  title: topxea-com Business Capability Map
   type: CapabilityMap
   url: capabilities/topxea-com-capability-edges.yml
 - group: agent
@@ -204,7 +208,7 @@ common:
   type: Eligibility
   url: eligibility/topxea-com-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://ai.topxea.com/.well-known/agent-skills/index.json
 created: '2026-10-29'
@@ -246,7 +250,7 @@ overview: 'topxea-com publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   topxea-com''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, engineering blog, and 22 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -262,14 +266,14 @@ rules:
   slug: topxea-com-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 50.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -279,7 +283,7 @@ score:
       weight: 0.1
     base: 50.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.0
+    uncapped: 50.16
   coverage:
     artifact_dirs: 34
     catalog_earned: 62.0
@@ -301,7 +305,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.8
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -317,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

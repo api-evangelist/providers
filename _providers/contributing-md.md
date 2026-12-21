@@ -74,7 +74,7 @@ plans:
 - name: CONTRIBUTING.md Plans Pricing
   plan_count: 3
   slug: contributing-md-plans-pricing
-random_paper: 18
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: CONTRIBUTING.md Rate Limits

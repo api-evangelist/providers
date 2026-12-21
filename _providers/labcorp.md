@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Labcorp supports HL7 FHIR-based exchange of laboratory orders, results, and diagnostic reports with provider and health-system EHR systems. The interface typically exposes FHIR resources such as Servi
@@ -230,7 +234,7 @@ plans:
 - name: Labcorp Plans Pricing
   plan_count: 2
   slug: labcorp-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Labcorp Rate Limits
@@ -250,18 +254,18 @@ rules:
   slug: labcorp-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 30.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.41
+      contribution: 0.59
       facet: regulatory
       mean: 12.1
-      score: 14.8
+      score: 16.0
       weight: 0.15
     base: 30.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.65
+    uncapped: 30.83
   coverage:
     artifact_dirs: 25
     catalog_earned: 52.2
@@ -269,7 +273,7 @@ score:
     catalog_gap: 62.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.5
+  delta: 0.1
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
@@ -277,7 +281,7 @@ score:
     developer_ergonomics: 39.5
     discoverability: 67.9
     operational_transparency: 9.5
-  previous_composite: 12.2
+  previous_composite: 30.7
   provenance:
     conformance: derived
     contracts:
@@ -291,10 +295,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -308,7 +312,7 @@ security:
 - kind: domain-security
   name: Labcorp Domain Security
   slug: labcorp-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: labcorp
 tags:
 - Diagnostics

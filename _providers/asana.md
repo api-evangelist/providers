@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-12-12'
+  score: 58.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 0
@@ -1095,7 +1099,7 @@ common:
   url: finops/asana-finops.yml
 - group: other
   href: https://artifacts.apis.io/asana/capabilities/asana-capability-edges.yml
-  title: ''
+  title: Asana Business Capability Map
   type: CapabilityMap
   url: capabilities/asana-capability-edges.yml
 - group: agent
@@ -1134,112 +1138,112 @@ common:
   url: https://www.postman.com/kinlaneapi/asana/overview
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-add-custom-field-to-project-workflow.yml
-  title: ''
+  title: Asana Add a Custom Field to a Project
   type: Arazzo
   url: arazzo/asana-add-custom-field-to-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-add-existing-task-to-project-workflow.yml
-  title: ''
+  title: Asana Add an Existing Task to a Project Section
   type: Arazzo
   url: arazzo/asana-add-existing-task-to-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-assign-and-follow-task-workflow.yml
-  title: ''
+  title: Asana Assign and Add Followers to a Task
   type: Arazzo
   url: arazzo/asana-assign-and-follow-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-attach-file-to-task-workflow.yml
-  title: ''
+  title: Asana Attach a File to a New Task
   type: Arazzo
   url: arazzo/asana-attach-file-to-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-bootstrap-project-board-workflow.yml
-  title: ''
+  title: Asana Bootstrap a Project Board
   type: Arazzo
   url: arazzo/asana-bootstrap-project-board-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-build-enum-custom-field-workflow.yml
-  title: ''
+  title: Asana Build an Enum Custom Field With Options
   type: Arazzo
   url: arazzo/asana-build-enum-custom-field-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-complete-task-with-comment-workflow.yml
-  title: ''
+  title: Asana Find, Comment On, and Complete a Task
   type: Arazzo
   url: arazzo/asana-complete-task-with-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-create-task-with-subtasks-workflow.yml
-  title: ''
+  title: Asana Create a Task With Subtasks
   type: Arazzo
   url: arazzo/asana-create-task-with-subtasks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-create-team-with-project-workflow.yml
-  title: ''
+  title: Asana Create a Team With a First Project
   type: Arazzo
   url: arazzo/asana-create-team-with-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-duplicate-project-and-poll-workflow.yml
-  title: ''
+  title: Asana Duplicate a Project and Poll the Job
   type: Arazzo
   url: arazzo/asana-duplicate-project-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-insert-section-into-project-workflow.yml
-  title: ''
+  title: Asana Insert a Section Into a Project
   type: Arazzo
   url: arazzo/asana-insert-section-into-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-link-task-dependencies-workflow.yml
-  title: ''
+  title: Asana Create Dependent Tasks
   type: Arazzo
   url: arazzo/asana-link-task-dependencies-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-offboard-user-workflow.yml
-  title: ''
+  title: Asana Offboard a User
   type: Arazzo
   url: arazzo/asana-offboard-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-onboard-user-to-workspace-and-team-workflow.yml
-  title: ''
+  title: Asana Onboard a User to a Workspace and Team
   type: Arazzo
   url: arazzo/asana-onboard-user-to-workspace-and-team-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-post-project-status-update-workflow.yml
-  title: ''
+  title: Asana Post a Project Status Update
   type: Arazzo
   url: arazzo/asana-post-project-status-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-promote-task-to-subtask-workflow.yml
-  title: ''
+  title: Asana Create a Task and Nest It Under a Parent
   type: Arazzo
   url: arazzo/asana-promote-task-to-subtask-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-provision-tag-and-label-task-workflow.yml
-  title: ''
+  title: Asana Provision a Tag and Label a Task
   type: Arazzo
   url: arazzo/asana-provision-tag-and-label-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-provision-workspace-project-workflow.yml
-  title: ''
+  title: Asana Provision a Workspace Project With a First Task
   type: Arazzo
   url: arazzo/asana-provision-workspace-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-refresh-project-status-update-workflow.yml
-  title: ''
+  title: Asana Refresh a Project's Status Update
   type: Arazzo
   url: arazzo/asana-refresh-project-status-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-review-and-reply-comment-thread-workflow.yml
-  title: ''
+  title: Asana Review and Reply on a Task Comment Thread
   type: Arazzo
   url: arazzo/asana-review-and-reply-comment-thread-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-search-and-reassign-task-workflow.yml
-  title: ''
+  title: Asana Search and Reassign a Task
   type: Arazzo
   url: arazzo/asana-search-and-reassign-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/asana/arazzo/asana-triage-and-tag-task-workflow.yml
-  title: ''
+  title: Asana Triage and Tag a Task
   type: Arazzo
   url: arazzo/asana-triage-and-tag-task-workflow.yml
 - group: company
@@ -1247,97 +1251,101 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/asana
 - group: docs
-  title: ''
+  title: Asana Specifications
   type: Specification
   url: https://github.com/Asana/openapi
 - group: design
   href: https://artifacts.apis.io/asana/json-ld/asana-context.jsonld
-  title: ''
+  title: Asana JSON-LD Context
   type: JSONLD
   url: json-ld/asana-context.jsonld
 - group: docs
   href: https://artifacts.apis.io/asana/openapi/_original/asana-openapi.yml
-  title: ''
+  title: Asana Complete OpenAPI
   type: OpenAPI
   url: openapi/_original/asana-openapi.yml
 - group: other
-  title: ''
+  title: API explorer
   type: Explorer
   url: https://developers.asana.com/docs/api-explorer
 - group: start
-  title: ''
+  title: Developer sandbox
   type: Sandbox
   url: https://developers.asana.com/docs/developer-sandbox
 - group: start
-  title: ''
+  title: Quick Start Guide
   type: GettingStarted
   url: https://developers.asana.com/docs/quick-start
 - group: operate
-  title: ''
+  title: FAQ
   type: FAQ
   url: https://developers.asana.com/docs/faq
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://developers.asana.com/docs/authentication
 - group: other
-  title: ''
+  title: OpenID Connect
   type: OpenIDConnect
   url: https://developers.asana.com/docs/openid-connect
+- group: other
+  title: Common use cases
+  type: UseCases
+  url: https://developers.asana.com/docs/common-use-cases
 - group: docs
-  title: ''
+  title: Overview
   type: Documentation
   url: https://developers.asana.com/docs/ac-api-reference
 - group: build
-  title: ''
+  title: Client libraries
   type: SDKs
   url: https://developers.asana.com/docs/client-libraries
 - group: build
-  title: ''
+  title: Examples
   type: Examples
   url: https://developers.asana.com/docs/examples
 - group: build
-  title: ''
+  title: Postman Collection
   type: PostmanCollection
   url: https://developers.asana.com/docs/postman-collection
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://developers.asana.com/docs/change-log
 - group: design
-  title: ''
+  title: App components
   type: Components
   url: https://developers.asana.com/docs/app-components
 - group: other
-  title: ''
+  title: Manage your app
   type: Applications
   url: https://developers.asana.com/docs/manage-and-share-your-app
 - group: other
-  title: ''
+  title: Asana Apps and Integrations " Asana
   type: ApplicationDirectory
   url: https://developers.asana.com/docs/apps?category=all-apps
 - group: docs
-  title: ''
+  title: Build an app with Asana
   type: Guide
   url: https://developers.asana.com/docs/overview
 - group: company
-  title: ''
+  title: Asana Partnerships Program " Asana
   type: Partners
   url: https://developers.asana.com/docs/partners
 - group: company
-  title: ''
+  title: The Inside Asana Blog
   type: Blog
   url: https://developers.asana.com/docs/inside-asana
 - group: other
-  title: ''
+  title: Feedback for developers.asana.com
   type: Feedback
   url: https://developers.asana.com/docs/?k=C4sELCq6hAUsoWEY0kJwAA&d=15793206719
 - group: commercial
-  title: ''
+  title: Asana User Terms of Service
   type: TermsOfService
   url: https://developers.asana.com/docs/terms
 - group: commercial
-  title: ''
+  title: Asana Privacy Statement
   type: PrivacyPolicy
   url: https://developers.asana.com/docs/privacy-statement
 - group: start
@@ -1365,63 +1373,63 @@ common:
   type: Login
   url: https://app.asana.com
 - group: auth
-  title: ''
+  title: OAuth
   type: OAuth
   url: https://developers.asana.com/docs/oauth
 - group: auth
-  title: ''
+  title: OAuth Scopes
   type: OAuthScopes
   url: https://developers.asana.com/docs/oauth-scopes
 - group: operate
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: https://developers.asana.com/docs/rate-limits
 - group: design
-  title: ''
+  title: Pagination
   type: Pagination
   url: https://developers.asana.com/docs/pagination
 - group: design
-  title: ''
+  title: Errors
   type: ErrorCodes
   url: https://developers.asana.com/docs/errors
 - group: other
-  title: ''
+  title: Input/Output Options
   type: InputOutputOptions
   url: https://developers.asana.com/docs/input-output-options
 - group: other
-  title: ''
+  title: Rich Text
   type: RichText
   url: https://developers.asana.com/docs/rich-text
 - group: other
-  title: ''
+  title: SCIM
   type: SCIM
   url: https://developers.asana.com/docs/scim
 - group: other
-  title: ''
+  title: Audit Log Events
   type: AuditLogEvents
   url: https://developers.asana.com/docs/audit-log-events
 - group: operate
-  title: ''
+  title: Deprecations
   type: Deprecations
   url: https://developers.asana.com/docs/deprecations
 - group: docs
-  title: ''
+  title: Object Hierarchy
   type: Documentation
   url: https://developers.asana.com/docs/object-hierarchy
 - group: design
-  title: ''
+  title: Webhooks Guide
   type: Webhooks
   url: https://developers.asana.com/docs/webhooks
 - group: docs
-  title: ''
+  title: API Features
   type: Documentation
   url: https://developers.asana.com/docs/api-features
 - group: docs
-  title: ''
+  title: Building App Components
   type: Guide
   url: https://developers.asana.com/docs/building-app-components
 - group: docs
-  title: ''
+  title: App Listing Guidelines
   type: Guide
   url: https://developers.asana.com/docs/app-listing-guidelines
 - group: company
@@ -1452,6 +1460,10 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@asana
+- group: build
+  title: ''
+  type: Integrations
+  url: https://asana.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -1467,7 +1479,7 @@ common:
   type: Attestations
   url: compliance/asana-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/asana/cursor-marketplace-plugin
 coverage:
@@ -2361,7 +2373,7 @@ overview: 'Asana publishes 2 API contracts, indexed on the [APIs.io](https://api
   The Asana catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Asana''s developer surface includes API reference, changelog, authentication, sandbox, getting-started guide, FAQ, documentation, and 106 more developer resources.'
+  Asana''s developer surface includes API reference, changelog, authentication, sandbox, getting-started guide, FAQ, documentation, and 108 more developer resources.'
 plans:
 - name: Asana Plans Pricing
   plan_count: 9
@@ -2369,7 +2381,7 @@ plans:
 - name: Asana Price Estimates
   plan_count: 0
   slug: asana-price-estimates
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 4
   name: Asana Rate Limits
@@ -2417,14 +2429,14 @@ scopes:
   summary_line: 18 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 79.1
+  composite: 79.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -2432,9 +2444,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 74.25
+    base: 74.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.15
+    uncapped: 79.58
   coverage:
     artifact_dirs: 47
     catalog_earned: 76.0
@@ -2442,11 +2454,11 @@ score:
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.6
+  delta: 0.5
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 86.3
+    contract_quality: 88.2
     developer_ergonomics: 76.2
     discoverability: 70.0
     operational_transparency: 73.8
@@ -2455,7 +2467,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.5
+  previous_composite: 79.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2471,10 +2483,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

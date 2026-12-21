@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-12-12'
+  score: 48.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -57,7 +61,7 @@ agentic_access:
   operation_count: 14
   slug: jam-agentic-access
   summary_line: 14 operations · 7 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - description: Hosted Model Context Protocol server that pipes a Jam's recording, console logs, network requests, user events, transcript, and metadata into AI coding tools (Claude, Cursor, VS Code). OAuth2 (PKCE) o
   name: Jam MCP Server
@@ -223,16 +227,6 @@ common:
   type: WellKnown
   url: well-known/jam-well-known.yml
 - group: build
-  href: https://artifacts.apis.io/jam/packages/jam-packages.yml
-  title: ''
-  type: Packages
-  url: packages/jam-packages.yml
-- group: build
-  href: https://artifacts.apis.io/jam/packages/jam-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/jam-packages.yml
-- group: build
   href: https://artifacts.apis.io/jam/cli/jam-cli.yml
   title: ''
   type: CLI
@@ -277,16 +271,6 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/jam-vulnerability-disclosure.yml
-- group: agent
-  href: https://artifacts.apis.io/jam/skills/jam-bug-to-fix.md
-  title: ''
-  type: AgentSkill
-  url: skills/jam-bug-to-fix.md
-- group: agent
-  href: https://artifacts.apis.io/jam/skills/jam-collect-recordings.md
-  title: ''
-  type: AgentSkill
-  url: skills/jam-collect-recordings.md
 - group: commercial
   href: https://artifacts.apis.io/jam/terms/jam-terms-of-service.yml
   title: ''
@@ -332,13 +316,13 @@ modified: '2026-10-06'
 name: Jam
 nav: Providers
 network: true
-overview: 'Jam publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Discovery API, Health API, Identity API, and 3 more. Tagged areas include Company, Developer Tools, Bug Reporting, Debugging, and Quality Assurance.
+overview: 'Jam publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Discovery API, Health API, Identity API, and 3 more. Tagged areas include Company, Developer Tools, Bug Reporting, Debugging, and Quality Assurance.
 
 
   The Jam catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Jam''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, CLI, and 40 more developer resources.'
+  Jam''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, CLI, and 36 more developer resources.'
 plans:
 - name: Jam Plans Pricing
   plan_count: 3
@@ -346,19 +330,19 @@ plans:
 - name: Jam Price Estimates
   plan_count: 0
   slug: jam-price-estimates
-random_paper: 4
+random_paper: 32
 rules:
 - authorship: generated
-  effective_rule_count: 79
+  effective_rule_count: 85
   extends:
   - spectral:oas
   name: Jam API Rules
-  rule_count: 38
+  rule_count: 44
   severity_counts:
-    error: 30
+    error: 35
     hint: 0
     info: 3
-    warn: 5
+    warn: 6
   slug: jam-rules
 scopes:
 - name: Jam Scopes
@@ -366,15 +350,15 @@ scopes:
   slug: jam-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: exemplar
-  composite: 66.5
+  band: strong
+  composite: 66.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -382,9 +366,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.7
+    base: 62.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.5
+    uncapped: 66.13
   coverage:
     artifact_dirs: 38
     catalog_earned: 57.8
@@ -392,22 +376,22 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.4
+  delta: -0.4
   facets:
     access_clarity: 95.7
     contract_governance: 35.6
-    contract_quality: 54.5
-    developer_ergonomics: 73.8
+    contract_quality: 59.5
+    developer_ergonomics: 65.1
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 61.1
+  previous_composite: 66.5
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 5
     mcp: first-party
     skills: derived
@@ -420,10 +404,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

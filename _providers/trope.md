@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -133,7 +137,7 @@ common:
   type: Eligibility
   url: eligibility/trope-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tropeai/trope-cua
 created: '2026-07-17'
@@ -152,21 +156,21 @@ overview: 'Trope is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   Trope''s developer surface includes CLI, changelog, support, engineering blog, and 16 more developer resources.'
-random_paper: 22
+random_paper: 34
 score:
   band: emerging
-  composite: 20.5
+  composite: 21.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: 0.03
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 15.3
       weight: 0.15
     base: 20.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.46
+    uncapped: 20.98
   coverage:
     artifact_dirs: 15
     catalog_earned: 27.0
@@ -174,7 +178,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.5
   facets:
     access_clarity: 44.7
     contract_governance: 0.0
@@ -189,7 +193,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.3
+  previous_composite: 20.5
   provenance:
     mcp: first-party
   regulatory:
@@ -197,9 +201,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -210,7 +214,7 @@ security:
 - kind: domain-security
   name: Trope Domain Security
   slug: trope-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: Trope Trust Center
   slug: trope-trust-center

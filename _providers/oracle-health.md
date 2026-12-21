@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-12-12'
+  score: 41.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -58,7 +62,7 @@ agentic_access:
   operation_count: 135
   slug: cerner-agentic-access
   summary_line: 135 operations · 41 acting
-api_count: 51
+api_count: 48
 apis:
 - description: The Cerner Millennium DSTU2 FHIR API supports legacy SMART on FHIR applications and integrations with Meaningful Use 2015 CEHRT certification criteria, and remains available alongside the newer R4 imp
   name: Oracle Health Millennium FHIR DSTU2 API
@@ -492,11 +496,11 @@ common:
   url: scopes/oracle-health-scopes.yml
 - group: other
   href: https://artifacts.apis.io/oracle-health/capabilities/cerner-capability-edges.yml
-  title: ''
+  title: Oracle Health (Cerner) Business Capability Map
   type: CapabilityMap
   url: capabilities/cerner-capability-edges.yml
 - group: other
-  title: ''
+  title: Oracle
   type: ParentCompany
   url: https://apis.io/providers/oracle/
 - group: agent
@@ -684,7 +688,7 @@ common:
   url: collections/cerner-oracle-health-fhir-r4-api.postman_collection.json
 - group: design
   href: https://artifacts.apis.io/oracle-health/arazzo/_index.yml
-  title: ''
+  title: Cerner Oracle Health Arazzo workflow catalog
   type: Arazzo
   url: arazzo/_index.yml
 - group: commercial
@@ -752,7 +756,7 @@ modified: '2026-08-21'
 name: Oracle Health (Cerner)
 nav: Providers
 network: true
-overview: 'Oracle Health (Cerner) publishes 51 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Account API, Appointment API, Basic API, and 60 more. Tagged areas include Bulk FHIR, Capability Statement, Care Aware, Cerner Millennium, and Clinical Data.
+overview: 'Oracle Health (Cerner) publishes 48 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Account API, Appointment API, Basic API, and 60 more. Tagged areas include Bulk FHIR, Capability Statement, Care Aware, Cerner Millennium, and Clinical Data.
 
 
   The Oracle Health (Cerner) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -779,7 +783,7 @@ press:
 - date: ''
   title: Oracle must stop kicking the Cerner can down the road— ...
   url: https://www.hfsresearch.com/research/oracle-kicking-cerner-decisive/
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Cerner Rate Limits
@@ -808,14 +812,14 @@ scopes:
   summary_line: 308 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 55.8
+  composite: 57.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.93
+      contribution: 6.18
       facet: regulatory
       mean: 12.1
-      score: 51.6
+      score: 53.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -823,25 +827,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.57
+    base: 51.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.79
+    uncapped: 57.15
   coverage:
-    artifact_dirs: 50
+    artifact_dirs: 52
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 1.3
   facets:
     access_clarity: 59.6
     contract_governance: 35.6
-    contract_quality: 34.0
+    contract_quality: 38.4
     developer_ergonomics: 66.9
     discoverability: 78.6
     operational_transparency: 35.7
-  previous_composite: 56.1
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -854,12 +858,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: us-core
+    - jurisdiction: US
+      standard: uscdi
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 51.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 53.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

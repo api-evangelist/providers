@@ -21,33 +21,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-21'
+  score: 29.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 202
   human_in_the_loop: 0
@@ -1366,7 +1373,7 @@ common:
   url: https://www.adobe.com/
 - group: other
   href: https://artifacts.apis.io/marketo/capabilities/marketo-capability-edges.yml
-  title: ''
+  title: Marketo Business Capability Map
   type: CapabilityMap
   url: capabilities/marketo-capability-edges.yml
 - group: other
@@ -1451,7 +1458,7 @@ common:
   url: packages/marketo-packages.yml
 - group: build
   href: https://artifacts.apis.io/marketo/packages/marketo-packages.yml
-  title: ''
+  title: First-party Marketo SDKs (Mobile Engagement iOS/Android) and the community client-library index
   type: SDKs
   url: packages/marketo-packages.yml
 - group: auth
@@ -1461,7 +1468,7 @@ common:
   url: authentication/marketo-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/marketo/scopes/marketo-scopes.yml
-  title: ''
+  title: Access API role permissions (Marketo has no OAuth scope vocabulary)
   type: OAuthScopes
   url: scopes/marketo-scopes.yml
 - group: design
@@ -1499,7 +1506,7 @@ common:
   type: StatusPage
   url: https://status.adobe.com/
 - group: operate
-  title: ''
+  title: Dated breaking-change announcements (access_token parameter removal 2026-08-31, SOAP retired 2026-07-31)
   type: Deprecation
   url: https://experienceleague.adobe.com/en/docs/marketo/using/release-notes/current
 - group: operate
@@ -1609,7 +1616,7 @@ modified: '2026-08-13'
 name: Marketo
 nav: Providers
 network: true
-overview: 'Marketo publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Channels API, Email  Templates API, and 42 more. Tagged areas include Adobe, Automation, Marketing, Marketing Automation, and Email Marketing.
+overview: 'Marketo publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Campaigns API, Channels API, Email  Templates API, and 42 more. Tagged areas include Adobe, Automation, Marketing, Marketing Automation, and Email Marketing.
 
 
   The Marketo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -1620,7 +1627,7 @@ plans:
 - name: Marketo Plans Pricing
   plan_count: 0
   slug: marketo-plans-pricing
-random_paper: 27
+random_paper: 35
 rate_limits:
 - limit_count: 6
   name: Marketo Rate Limits
@@ -1645,7 +1652,7 @@ scopes:
   summary_line: 24 scopes
 score:
   band: strong
-  composite: 57.2
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1660,22 +1667,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 50.2
+    base: 50.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.15
+    uncapped: 57.83
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 45.8
-    developer_ergonomics: 63.7
+    contract_quality: 49.7
+    developer_ergonomics: 62.2
     discoverability: 89.3
     operational_transparency: 78.6
   jurisdiction:
@@ -1683,12 +1690,12 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.4
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 45
@@ -1700,8 +1707,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

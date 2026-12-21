@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 3
@@ -1130,7 +1134,7 @@ common:
   url: https://logz.io/newsroom/
 - group: other
   href: https://artifacts.apis.io/logz-io/capabilities/logz-io-capability-edges.yml
-  title: ''
+  title: Logz.io Business Capability Map
   type: CapabilityMap
   url: capabilities/logz-io-capability-edges.yml
 - group: company
@@ -1153,324 +1157,336 @@ common:
   url: https://www.postman.com/kinlaneapi/logzio/overview
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-account-verify-workflow.yml
-  title: ''
+  title: Logz.io Verify Token And Discover Accounts
   type: Arazzo
   url: arazzo/logz-io-account-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-alert-create-update-list-workflow.yml
-  title: ''
+  title: Logz.io Alert Create, Update, And List
   type: Arazzo
   url: arazzo/logz-io-alert-create-update-list-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-alert-lifecycle-workflow.yml
-  title: ''
+  title: Logz.io Alert Enable/Disable Lifecycle
   type: Arazzo
   url: arazzo/logz-io-alert-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-custom-endpoint-then-alert-workflow.yml
-  title: ''
+  title: Logz.io Custom Webhook Endpoint Then Alert
   type: Arazzo
   url: arazzo/logz-io-custom-endpoint-then-alert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-dashboard-in-folder-workflow.yml
-  title: ''
+  title: Logz.io Grafana Dashboard In New Folder
   type: Arazzo
   url: arazzo/logz-io-dashboard-in-folder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-endpoint-cleanup-workflow.yml
-  title: ''
+  title: Logz.io Notification Endpoint Cleanup
   type: Arazzo
   url: arazzo/logz-io-endpoint-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-endpoint-then-alert-workflow.yml
-  title: ''
+  title: Logz.io Notification Endpoint Then Alert
   type: Arazzo
   url: arazzo/logz-io-endpoint-then-alert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-grafana-contact-point-workflow.yml
-  title: ''
+  title: Logz.io Grafana Contact Point Setup
   type: Arazzo
   url: arazzo/logz-io-grafana-contact-point-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-metrics-explore-workflow.yml
-  title: ''
+  title: Logz.io Metrics Explore And Query
   type: Arazzo
   url: arazzo/logz-io-metrics-explore-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-search-then-scroll-workflow.yml
-  title: ''
+  title: Logz.io Search Then Scroll Logs
   type: Arazzo
   url: arazzo/logz-io-search-then-scroll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-subaccount-cleanup-workflow.yml
-  title: ''
+  title: Logz.io Sub Account Cleanup
   type: Arazzo
   url: arazzo/logz-io-subaccount-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-subaccount-provision-workflow.yml
-  title: ''
+  title: Logz.io Provision a Sub Account
   type: Arazzo
   url: arazzo/logz-io-subaccount-provision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/arazzo/logz-io-upsert-alert-workflow.yml
-  title: ''
+  title: Logz.io Upsert an Alert
   type: Arazzo
   url: arazzo/logz-io-upsert-alert-workflow.yml
 - group: start
-  title: ''
+  title: Logz.io
   type: Portal
   url: https://logz.io/
 - group: start
-  title: ''
+  title: Logz.io App
   type: Login
   url: https://app.logz.io/
 - group: docs
-  title: ''
+  title: Logz.io Documentation
   type: Documentation
   url: https://docs.logz.io/
 - group: docs
-  title: ''
+  title: Logz.io API Documentation
   type: Documentation
   url: https://docs.logz.io/api/
 - group: docs
-  title: ''
+  title: Logz.io API Reference
   type: Documentation
   url: https://api-docs.logz.io/docs/logz/logz-io-api
 - group: auth
-  title: ''
+  title: API Token Management
   type: Authentication
   url: https://app.logz.io/#/dashboard/settings/manage-tokens/api
 - group: other
-  title: ''
+  title: Account Region
   type: Regions
   url: https://docs.logz.io/user-guide/accounts/account-region.html
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.logz.io/user-guide/giveittome/
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://logz.io/about-us/terms-of-use/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://logz.io/about-us/privacy-policy/
 - group: auth
-  title: ''
+  title: Security and Compliance
   type: Security
   url: https://logz.io/learn/security-and-compliance/
 - group: auth
-  title: ''
+  title: Trust Center
   type: TrustCenter
   url: https://logz.io/trust-center/
 - group: operate
-  title: ''
+  title: Logz.io Status
   type: StatusPage
   url: https://status.logz.io/
 - group: company
-  title: ''
+  title: Logz.io Blog
   type: Blog
   url: https://logz.io/blog/
 - group: operate
-  title: ''
+  title: Logz.io Release Notes
   type: ChangeLog
   url: https://logz.io/blog/category/news/
 - group: operate
-  title: ''
+  title: Logz.io Support
   type: Support
   url: https://logz.io/support/
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://docs.logz.io/contact-support.html
 - group: operate
-  title: ''
+  title: Contact Us
   type: ContactUs
   url: https://logz.io/about/contact-us/
 - group: build
-  title: ''
+  title: Logz.io GitHub Organization
   type: GitHubOrganization
   url: https://github.com/logzio
 - group: company
-  title: ''
+  title: Logz.io LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/logz.io/
 - group: company
-  title: ''
+  title: Logz.io Twitter
   type: Twitter
   url: https://twitter.com/logzio
 - group: learn
-  title: ''
+  title: Logz.io YouTube
   type: YouTube
   url: https://www.youtube.com/channel/UCRtxh4MS8gWQ8mTCnTcLZ-Q
 - group: company
-  title: ''
+  title: Logz.io Careers
   type: Careers
   url: https://logz.io/about-us/careers/
 - group: company
-  title: ''
+  title: About Logz.io
   type: AboutUs
   url: https://logz.io/about-us/
 - group: commercial
-  title: ''
+  title: Forked Statement
   type: License
   url: https://logz.io/about-us/forked-statement/
 - group: other
-  title: ''
+  title: Logz.io Customers
   type: CaseStudies
   url: https://logz.io/customers/
 - group: company
-  title: ''
+  title: Logz.io Partners
   type: Partners
   url: https://logz.io/partners/
 - group: other
-  title: ''
+  title: Logz.io Events
   type: Events
   url: https://logz.io/events/
+- group: build
+  title: Logz.io Integrations
+  type: Integrations
+  url: https://docs.logz.io/integrations/
 - group: other
-  title: ''
+  title: Logz.io Docker Hub
   type: Containers
   url: https://hub.docker.com/u/logzio
 - group: docs
-  title: ''
+  title: Terraform Provider Documentation
   type: Documentation
   url: https://docs.logz.io/integrations/terraform/
 - group: build
-  title: ''
+  title: Terraform Provider for Logz.io
   type: Tools
   url: https://github.com/logzio/terraform-provider-logzio
 - group: build
-  title: ''
+  title: Logz.io Go Terraform Client
   type: SDKs
   url: https://github.com/logzio/logzio_terraform_client
 - group: build
-  title: ''
+  title: Logz.io Go SDK
   type: SDKs
   url: https://github.com/logzio/logzio-go
 - group: build
-  title: ''
+  title: Logz.io Node.js Logger
   type: SDKs
   url: https://github.com/logzio/logzio-nodejs
 - group: build
-  title: ''
+  title: Logz.io Browser SDK
   type: SDKs
   url: https://github.com/logzio/logzio-browser
 - group: build
-  title: ''
+  title: Logz.io Java Sender
   type: SDKs
   url: https://github.com/logzio/logzio-java-sender
 - group: build
-  title: ''
+  title: Logz.io .NET Logger
   type: SDKs
   url: https://github.com/logzio/logzio-dotnet
 - group: build
-  title: ''
+  title: Logz.io Python Handler
   type: SDKs
   url: https://github.com/logzio/logzio-python-handler
 - group: build
-  title: ''
+  title: Logz.io Ruby Client
   type: SDKs
   url: https://github.com/logzio/logzio-ruby
 - group: build
-  title: ''
+  title: Logz.io Bunyan Stream
   type: SDKs
   url: https://github.com/logzio/logzio-bunyan
 - group: build
-  title: ''
+  title: Logz.io Log4j2 Appender
   type: SDKs
   url: https://github.com/logzio/logzio-log4j2-appender
 - group: build
-  title: ''
+  title: Logz.io Logback Appender
   type: SDKs
   url: https://github.com/logzio/logzio-logback-appender
 - group: build
-  title: ''
+  title: Jaeger Storage Integration
+  type: Integrations
+  url: https://github.com/logzio/jaeger-logzio
+- group: build
+  title: Zipkin Storage Integration
+  type: Integrations
+  url: https://github.com/logzio/zipkin-logzio
+- group: build
+  title: Logz.io Helm Charts
   type: Tools
   url: https://github.com/logzio/logzio-helm
 - group: build
-  title: ''
+  title: Logz.io Kubernetes Integration
   type: Tools
   url: https://github.com/logzio/logzio-k8s
 - group: build
-  title: ''
+  title: Logz.io AWS Serverless Lambda Shipper
   type: Tools
   url: https://github.com/logzio/logzio_aws_serverless
 - group: build
-  title: ''
+  title: Logz.io Azure Serverless Shipper
   type: Tools
   url: https://github.com/logzio/logzio-azure-serverless
 - group: build
-  title: ''
+  title: Grafana Logz.io Data Source
   type: Tools
   url: https://github.com/logzio/grafana-logzio-datasource
 - group: build
-  title: ''
+  title: Docker Logs Collector
   type: Tools
   url: https://github.com/logzio/docker-collector-logs
 - group: build
-  title: ''
+  title: Docker Metrics Collector
   type: Tools
   url: https://github.com/logzio/docker-collector-metrics
 - group: build
-  title: ''
+  title: Docker Logging Driver Plugin
   type: Tools
   url: https://github.com/logzio/docker-logging-plugin
 - group: build
-  title: ''
+  title: Fluent Bit Logz.io Output
   type: Tools
   url: https://github.com/logzio/fluent-bit-logzio-output
 - group: build
-  title: ''
+  title: Sawmill JSON Transformation Engine
   type: Tools
   url: https://github.com/logzio/sawmill
 - group: docs
-  title: ''
+  title: Logz.io Documentation Repository
   type: Documentation
   url: https://github.com/logzio/logz-docs
 - group: operate
-  title: ''
+  title: Logz.io Community Integrations
   type: Community
   url: https://github.com/logzio/community
 - group: learn
-  title: ''
+  title: Complete Guide to the ELK Stack
   type: Learning
   url: https://logz.io/learn/complete-guide-elk-stack/
 - group: learn
-  title: ''
+  title: Logz.io Learn
   type: Learning
   url: https://logz.io/learn/
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://logz.io/pricing/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://logz.io/pricing/
 - group: docs
   href: https://artifacts.apis.io/logz-io/openapi/_original/logz-io-api-openapi.yml
-  title: ''
+  title: Logz.io OpenAPI
   type: OpenAPI
   url: openapi/_original/logz-io-api-openapi.yml
 - group: commercial
   href: https://artifacts.apis.io/logz-io/plans/logz-io-plans-pricing.yml
-  title: ''
+  title: Logz.io Plans (API Commons Plans 0.1)
   type: Plans
   url: plans/logz-io-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/logz-io/rate-limits/logz-io-rate-limits.yml
-  title: ''
+  title: Logz.io Rate Limits (API Commons Rate Limits 0.1)
   type: RateLimits
   url: rate-limits/logz-io-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/logz-io/finops/logz-io-finops.yml
-  title: ''
+  title: Logz.io FinOps (FOCUS aligned)
   type: FinOps
   url: finops/logz-io-finops.yml
 - group: design
   href: https://artifacts.apis.io/logz-io/json-ld/logz-io-context.jsonld
-  title: ''
+  title: Logz.io JSON-LD Context
   type: JSONLD
   url: json-ld/logz-io-context.jsonld
 - group: commercial
@@ -1561,12 +1577,12 @@ overview: 'Logz.io publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Logz.io catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Logz.io''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, engineering blog, support, and 96 more developer resources.'
+  Logz.io''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, engineering blog, support, and 99 more developer resources.'
 plans:
 - name: Logz.io Plans Pricing
   plan_count: 9
   slug: logz-io-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Logz.io Rate Limits
@@ -1597,14 +1613,14 @@ rules:
   slug: logz-io-rules
 score:
   band: exemplar
-  composite: 67.6
+  composite: 67.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.4
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 31.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1612,9 +1628,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 65.01
+    base: 65.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.56
+    uncapped: 67.91
   coverage:
     artifact_dirs: 43
     catalog_earned: 76.8
@@ -1622,11 +1638,11 @@ score:
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.3
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 64.2
+    contract_quality: 64.6
     developer_ergonomics: 71.0
     discoverability: 67.9
     operational_transparency: 47.6
@@ -1635,7 +1651,7 @@ score:
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.7
+  previous_composite: 67.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1651,9 +1667,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

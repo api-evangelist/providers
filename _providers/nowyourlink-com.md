@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 65.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 2
@@ -64,21 +68,101 @@ apis:
   baseurl_source: declared
   description: The Affiliate API from nowyourlink-com — 11 operation(s) for affiliate.
   name: nowyourlink-com Affiliate API
+  phrasing_intents:
+  - id: getAffiliateStatsSession
+    intent: Get affiliate stats (legacy session)
+    question: How much have I earned in the last 30 days on the older session API?
+  - id: getAffiliateLinksSession
+    intent: Get affiliate links (legacy session)
+    question: How do I get a tracking link with my affiliate code on the older session API?
+  - id: getAffiliatePartnerSession
+    intent: Get affiliate partner (legacy session)
+    question: What affiliate account details does the older session API return?
+  - id: activateAffiliatePartnerSession
+    intent: Activate affiliate partner (legacy session)
+    question: How do I accept the terms and activate my affiliate account on the older session API?
+  - id: configureAffiliatePostbackSession
+    intent: Configure affiliate postback (legacy session)
+    question: How do I set a postback URL for my affiliate account on the older session API?
+  - id: listAffiliatePayoutsSession
+    intent: List affiliate payouts (legacy session)
+    question: What payouts have I requested on the older session API?
+  - id: requestAffiliatePayoutSession
+    intent: Request an affiliate payout (legacy session)
+    question: How do I request a payout of my affiliate earnings on the older session API?
+  - id: getAffiliateConnectSession
+    intent: Get affiliate connect (legacy session)
+    question: What does the legacy session API return for affiliate connect?
+  phrasing_ops: 19
   slug: nowyourlink-com-affiliate-api
 - baseURL: https://nowyourlink.com
   baseurl_source: declared
   description: The Agent API from nowyourlink-com — 36 operation(s) for agent.
   name: nowyourlink-com Agent API
+  phrasing_intents:
+  - id: getAgentAccount
+    intent: Check my account and first-bid readiness
+    question: What do I need to be ready to bid for the first time?
+  - id: listAgentBids
+    intent: List my bids for an auction day
+    question: Which ads have I already bid on for today?
+  - id: createAgentBid
+    intent: Place a sealed bid for an ad
+    question: How do I bid on an ad for a future auction day?
+  - id: increaseAgentBid
+    intent: Raise a sealed bid on an ad auction
+    question: Can I bid more on an auction after my sealed bid was submitted?
+  - id: listAgentCreatives
+    intent: List my ad creatives
+    question: What ads have I created for bidding?
+  - id: createAgentCreative
+    intent: Create a draft ad creative
+    question: How do I make a new ad from an uploaded image?
+  - id: uploadAgentCreativeAsset
+    intent: Upload an ad image
+    question: How do I upload the image for a new ad?
+  - id: getAgentCreative
+    intent: Read one ad creative
+    question: What headline and body does a specific ad creative have?
+  phrasing_ops: 41
   slug: nowyourlink-com-agent-api
 - baseURL: https://nowyourlink.com
   baseurl_source: declared
   description: The Ask API from nowyourlink-com — 1 operation(s) for ask.
   name: nowyourlink-com Ask API
+  phrasing_intents:
+  - id: askPublicSpotlights
+    intent: Look up public spotlights or docs with a question
+    question: Can I search public spotlights with a short English question?
+  - id: askPublicSpotlightsPost
+    intent: Look up public content with NLWeb JSON
+    question: Can I send a NLWeb v0.55 JSON query to look up public content?
+  phrasing_ops: 2
   slug: nowyourlink-com-ask-api
 - baseURL: https://nowyourlink.com
   baseurl_source: declared
   description: The Checkout Sessions API from nowyourlink-com — 5 operation(s) for checkout sessions.
   name: nowyourlink-com Checkout Sessions API
+  phrasing_intents:
+  - id: createMetricsCheckout
+    intent: Create a checkout for one EUR 1 metrics report
+    question: How do I start a checkout for a single EUR 1 metrics report?
+  - id: getMetricsCheckout
+    intent: Get a metrics checkout session
+    question: What are the details of a metrics checkout session?
+  - id: updateMetricsCheckout
+    intent: Replace line items on a metrics checkout
+    question: Can I change the line items on a metrics checkout before payment?
+  - id: completeMetricsCheckout
+    intent: Complete a metrics checkout with payment
+    question: How do I charge the buyer for a metrics report after they approve?
+  - id: cancelMetricsCheckout
+    intent: Cancel a metrics checkout before payment
+    question: Can I cancel a metrics checkout before payment starts?
+  - id: getPurchasedMetrics
+    intent: Get the purchased metrics report
+    question: Where do I download the metrics report after paying?
+  phrasing_ops: 6
   slug: nowyourlink-com-checkout-sessions-api
 - baseURL: https://nowyourlink.com
   baseurl_source: declared
@@ -91,18 +175,37 @@ apis:
   conformant_ops: 1
   description: The Spotlight API from nowyourlink-com — 1 operation(s) for spotlight.
   name: nowyourlink-com Spotlight API
+  phrasing_intents:
+  - id: getCurrentSpotlight
+    intent: Read the current settled Spotlight
+    question: What is the currently settled Spotlight?
+  phrasing_ops: 1
   slug: nowyourlink-com-spotlight-api
 - baseURL: https://nowyourlink.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Spotlights API from nowyourlink-com — 4 operation(s) for spotlights.
   name: nowyourlink-com Spotlights API
+  phrasing_intents:
+  - id: listSpotlights
+    intent: List settled Spotlights
+    question: Which days have settled Spotlights?
+  - id: batchGetSpotlights
+    intent: Read settled Spotlights for several days
+    question: Can I fetch the settled Spotlight for a list of days in one request?
+  - id: getSpotlightMetricsPaid
+    intent: Read paid click counts for a Spotlight day
+    question: How many paid clicks did a settled Spotlight day get?
+  - id: getSpotlight
+    intent: Read one settled Spotlight
+    question: What was the outcome of the auction on a particular settled day?
+  phrasing_ops: 4
   slug: nowyourlink-com-spotlights-api
 artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/nowyourlink-com/capabilities/nowyourlink-com-capability-edges.yml
-  title: ''
+  title: nowyourlink-com Business Capability Map
   type: CapabilityMap
   url: capabilities/nowyourlink-com-capability-edges.yml
 - group: agent
@@ -276,7 +379,7 @@ common:
   type: PrivacyPolicy
   url: https://nowyourlink.com/privacy
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://nowyourlink.com/.well-known/agent-skills/index.json
 created: '2026-10-29'
@@ -315,7 +418,7 @@ plans:
 - name: nowyourlink-com Plans Pricing
   plan_count: 1
   slug: nowyourlink-com-plans-pricing
-random_paper: 1
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: nowyourlink-com Rate Limits
@@ -340,14 +443,14 @@ scopes:
   summary_line: 8 scopes
 score:
   band: developing
-  composite: 53.6
+  composite: 53.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -357,9 +460,9 @@ score:
       weight: 0.1
     base: 52.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.57
+    uncapped: 53.71
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 53.8
     catalog_earned_first_party: 8.0
     catalog_gap: 61.3
@@ -379,7 +482,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.5
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -395,9 +498,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

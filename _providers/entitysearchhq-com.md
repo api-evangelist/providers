@@ -38,7 +38,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/entitysearchhq-com/capabilities/entitysearchhq-com-capability-edges.yml
-  title: ''
+  title: EntitySearch HQ Business Capability Map
   type: CapabilityMap
   url: capabilities/entitysearchhq-com-capability-edges.yml
 - group: agent
@@ -160,7 +160,7 @@ overview: 'EntitySearch HQ publishes 1 API contract, indexed on the [APIs.io](ht
 
 
   EntitySearch HQ''s developer surface includes signup flow, authentication, and 20 more developer resources.'
-random_paper: 4
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 94

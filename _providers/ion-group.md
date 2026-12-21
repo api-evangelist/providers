@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -124,6 +128,10 @@ common:
   title: ''
   type: Portal
   url: https://iongroup.com/analytics/data-portal/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://iongroup.com/partners/
 created: '2024-04-14'
 description: ION Group is a visionary innovator delivering mission-critical trading and workflow automation software to financial institutions, corporations, central banks, and governments. ION helps customers improve decision-making, simplify complex processes, and empower people through automation.
 finops:
@@ -146,12 +154,12 @@ overview: 'Ion Group publishes 1 API contract, indexed on the [APIs.io](https://
   The Ion Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ion Group''s developer surface includes authentication, developer portal, and 9 more developer resources.'
+  Ion Group''s developer surface includes authentication, developer portal, and 10 more developer resources.'
 plans:
 - name: Ion Group Plans Pricing
   plan_count: 3
   slug: ion-group-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Ion Group Rate Limits
@@ -171,18 +179,18 @@ rules:
   slug: ion-group-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.43
+      contribution: -1.2
       facet: regulatory
       mean: 20.6
-      score: 11.1
+      score: 12.6
       weight: 0.15
     base: 29.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.79
+    uncapped: 28.01
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.5
@@ -190,7 +198,7 @@ score:
     catalog_gap: 77.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
@@ -198,7 +206,7 @@ score:
     developer_ergonomics: 30.2
     discoverability: 55.4
     operational_transparency: 11.9
-  previous_composite: 27.9
+  previous_composite: 27.8
   provenance:
     agentic_access: derived
     contracts:
@@ -211,9 +219,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 11.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

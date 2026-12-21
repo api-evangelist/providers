@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -137,25 +141,25 @@ plans:
 - name: Tessryx Plans Pricing
   plan_count: 3
   slug: tessryx-io-plans-pricing
-random_paper: 27
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Tessryx Rate Limits
   slug: tessryx-io-rate-limits
 score:
-  band: thin
-  composite: 26.2
+  band: emerging
+  composite: 26.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.45
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 12.1
       weight: 0.15
     base: 26.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.15
+    uncapped: 26.06
   coverage:
     artifact_dirs: 11
     catalog_earned: 45.0
@@ -171,7 +175,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 51.8
     operational_transparency: 19.0
-  previous_composite: 26.3
+  previous_composite: 26.2
   provenance:
     mcp: derived
   regulatory:
@@ -179,9 +183,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

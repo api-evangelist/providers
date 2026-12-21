@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,51 +61,51 @@ common:
   url: security/dwelly-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/dwelly/llms/dwelly-llms.txt
-  title: ''
+  title: Dwelly llms.txt
   type: LLMsTxt
   url: llms/dwelly-llms.txt
 - group: company
-  title: ''
+  title: Dwelly
   type: Website
   url: https://www.dwelly.group/
 - group: company
-  title: ''
+  title: About Dwelly
   type: About
   url: https://www.dwelly.group/about
 - group: other
-  title: ''
+  title: Dwelly AI lettings platform
   type: Platform
   url: https://www.dwelly.group/platform
 - group: build
-  title: ''
+  title: Dwelly Group on GitHub
   type: GitHubOrganization
   url: https://github.com/DwellyGroup
 - group: company
-  title: ''
+  title: Dwelly Group on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/dwellygroup/
 - group: company
-  title: ''
+  title: Careers at Dwelly
   type: Careers
   url: https://www.dwelly.group/careers
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://dwelly.group/docs/tnc.pdf
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://dwelly.group/docs/priv.pdf
 - group: other
-  title: ''
+  title: Cookie Policy
   type: CookiePolicy
   url: https://dwelly.group/docs/cookies.pdf
 - group: company
-  title: ''
+  title: Dwelly Group on Crunchbase
   type: Crunchbase
   url: https://www.crunchbase.com/organization/dwelly-group
 - group: company
-  title: ''
+  title: Dwelly on the General Catalyst portfolio
   type: Investor
   url: https://www.generalcatalyst.com/companies/dwelly
 - group: commercial
@@ -142,21 +146,21 @@ overview: 'Dwelly is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Dwelly''s developer surface includes engineering blog and 18 more developer resources.'
-random_paper: 13
+random_paper: 17
 score:
   band: emerging
-  composite: 11.8
+  composite: 12.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 7.3
+      score: 10.0
       weight: 0.15
     base: 13.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.83
+    uncapped: 12.24
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -164,7 +168,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
@@ -180,16 +184,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 11.9
+  previous_composite: 11.8
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: The backend half of the Truecaller OAuth SDK flow. After the mobile SDK returns an authorization code, partners exchange it at POST /v1/token (authorization_code grant with PKCE code_verifier; refresh
@@ -71,7 +75,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/truecaller-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Truecaller Responsible Disclosure & Bug Bounty
   type: Security
   url: https://www.truecaller.com/responsible-disclosure
 - group: auth
@@ -81,130 +85,130 @@ common:
   url: security/truecaller-domain-security.yml
 - group: build
   href: https://artifacts.apis.io/truecaller/packages/truecaller-packages.yml
-  title: ''
+  title: Truecaller Packages and SDKs
   type: Packages
   url: packages/truecaller-packages.yml
 - group: build
   href: https://artifacts.apis.io/truecaller/packages/truecaller-packages.yml
-  title: ''
+  title: Truecaller SDKs (Android, iOS, Flutter)
   type: SDKs
   url: packages/truecaller-packages.yml
 - group: agent
   href: https://artifacts.apis.io/truecaller/well-known/truecaller-well-known.yml
-  title: ''
+  title: Truecaller Well-Known Index
   type: WellKnown
   url: well-known/truecaller-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/truecaller/well-known/truecaller-security.txt
-  title: ''
+  title: Truecaller security.txt
   type: SecurityTxt
   url: well-known/truecaller-security.txt
 - group: other
   href: https://artifacts.apis.io/truecaller/well-known/truecaller-openid-configuration.json
-  title: ''
+  title: Truecaller OAuth OpenID Configuration
   type: OpenIDConnect
   url: well-known/truecaller-openid-configuration.json
 - group: agent
   href: https://artifacts.apis.io/truecaller/llms/truecaller-llms.txt
-  title: ''
+  title: Truecaller llms.txt (Truecaller SDK docs)
   type: LLMsTxt
   url: llms/truecaller-llms.txt
 - group: agent
   href: https://artifacts.apis.io/truecaller/llms/truecaller-business-llms.txt
-  title: ''
+  title: Truecaller for Business llms.txt
   type: LLMsTxt
   url: llms/truecaller-business-llms.txt
 - group: auth
   href: https://artifacts.apis.io/truecaller/authentication/truecaller-authentication.yml
-  title: ''
+  title: Truecaller Authentication Profile
   type: Authentication
   url: authentication/truecaller-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/truecaller/scopes/truecaller-scopes.yml
-  title: ''
+  title: Truecaller OAuth Scopes
   type: OAuthScopes
   url: scopes/truecaller-scopes.yml
 - group: design
   href: https://artifacts.apis.io/truecaller/conventions/truecaller-conventions.yml
-  title: ''
+  title: Truecaller API Conventions
   type: Conventions
   url: conventions/truecaller-conventions.yml
 - group: design
   href: https://artifacts.apis.io/truecaller/errors/truecaller-error-codes.yml
-  title: ''
+  title: Truecaller Error Catalog
   type: ErrorCatalog
   url: errors/truecaller-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/truecaller/lifecycle/truecaller-lifecycle.yml
-  title: ''
+  title: Truecaller Lifecycle
   type: Lifecycle
   url: lifecycle/truecaller-lifecycle.yml
 - group: operate
-  title: ''
+  title: Truecaller Deprecated APIs
   type: Deprecation
   url: https://docs.truecaller.com/truecaller-for-business/verified-business-api-documentation/deprecated-apis
 - group: design
   href: https://artifacts.apis.io/truecaller/conformance/truecaller-conformance.yml
-  title: ''
+  title: Truecaller Conformance
   type: Conformance
   url: conformance/truecaller-conformance.yml
 - group: operate
   href: https://artifacts.apis.io/truecaller/changelog/truecaller-changelog.yml
-  title: ''
+  title: Truecaller SDK Change Log
   type: ChangeLog
   url: changelog/truecaller-changelog.yml
 - group: design
   href: https://artifacts.apis.io/truecaller/components/truecaller-components.yml
-  title: ''
+  title: Truecaller Embedded Components
   type: Components
   url: components/truecaller-components.yml
 - group: design
   href: https://artifacts.apis.io/truecaller/asyncapi/truecaller-webhooks.yml
-  title: ''
+  title: Truecaller Webhooks
   type: Webhooks
   url: asyncapi/truecaller-webhooks.yml
 - group: company
-  title: ''
+  title: Truecaller
   type: Website
   url: https://www.truecaller.com
 - group: start
-  title: ''
+  title: Truecaller for Developers
   type: DeveloperPortal
   url: https://developer.truecaller.com
 - group: docs
-  title: ''
+  title: Truecaller SDK Documentation
   type: Documentation
   url: https://docs.truecaller.com/truecaller-sdk
 - group: docs
-  title: ''
+  title: Truecaller for Business API Reference
   type: APIReference
   url: https://docs.truecaller.com/truecaller-for-business/verified-business-api-documentation/getting-started
 - group: start
-  title: ''
+  title: Truecaller SDK Getting Started
   type: GettingStarted
   url: https://docs.truecaller.com/truecaller-sdk/getting-started
 - group: operate
-  title: ''
+  title: Truecaller Developer Support
   type: Support
   url: https://developer.truecaller.com/support
 - group: company
-  title: ''
+  title: Truecaller Developer Blog
   type: Blog
   url: https://developer.truecaller.com/blog
 - group: build
-  title: ''
+  title: Truecaller on GitHub
   type: GitHubOrganization
   url: https://github.com/truecaller
 - group: start
-  title: ''
+  title: Truecaller Developer Portal Sign Up
   type: SignUp
   url: https://sdk-console-noneu.truecaller.com/sign-up
 - group: commercial
-  title: ''
+  title: Truecaller Terms of Service
   type: TermsOfService
   url: https://www.truecaller.com/terms-of-service
 - group: commercial
-  title: ''
+  title: Truecaller Privacy Policy
   type: PrivacyPolicy
   url: https://www.truecaller.com/privacy-policy
 - group: commercial
@@ -247,7 +251,7 @@ overview: 'Truecaller is listed with 4 APIs on the [APIs.io](https://apis.io/) n
 
 
   Truecaller''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 29 more developer resources.'
-random_paper: 11
+random_paper: 35
 scopes:
 - name: Truecaller Scopes
   scope_count: 6
@@ -274,7 +278,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -290,7 +294,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 50.5
+  previous_composite: 50.2
   provenance:
     conformance: first-party
   regulatory:
@@ -299,8 +303,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

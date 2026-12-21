@@ -20,7 +20,7 @@ modified: '2026-12-06'
 name: Radical Ventures
 nav: Providers
 network: true
-random_paper: 5
+random_paper: 17
 slug: radical-ventures
 tags:
 - Venture Capital

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -260,7 +264,7 @@ artifact_total: 36
 common:
 - group: other
   href: https://artifacts.apis.io/mercury-hq-com/capabilities/mercury-hq-com-capability-edges.yml
-  title: ''
+  title: MERCURY Business Capability Map
   type: CapabilityMap
   url: capabilities/mercury-hq-com-capability-edges.yml
 - group: auth
@@ -496,19 +500,19 @@ rules:
     warn: 4
   slug: mercury-hq-com-rules
 score:
-  band: strong
+  band: developing
   composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.08
+      contribution: 1.07
       facet: regulatory
       mean: 19.5
-      score: 26.7
+      score: 26.6
       weight: 0.15
     base: 53.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.3
+    uncapped: 54.29
   coverage:
     artifact_dirs: 37
     catalog_earned: 68.5
@@ -516,7 +520,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
     access_clarity: 69.1
     contract_governance: 31.8
@@ -524,7 +528,7 @@ score:
     developer_ergonomics: 39.0
     discoverability: 85.0
     operational_transparency: 47.6
-  previous_composite: 63.9
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -540,10 +544,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 26.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -557,7 +561,7 @@ security:
 - kind: domain-security
   name: MERCURY Domain Security
   slug: mercury-hq-com-domain-security
-  summary_line: TLSv1.3
+  summary_line: no transport/DNS hardening detected
 - kind: vulnerability-disclosure
   name: MERCURY Vulnerability Disclosure
   slug: mercury-hq-com-vulnerability-disclosure

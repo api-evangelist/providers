@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-12-12'
+  score: 57.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -232,7 +236,7 @@ common:
   url: integrations/bump-sh-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/bump-sh/capabilities/bump-sh-capability-edges.yml
-  title: ''
+  title: Bump.sh Business Capability Map
   type: CapabilityMap
   url: capabilities/bump-sh-capability-edges.yml
 - group: commercial
@@ -357,7 +361,7 @@ common:
   type: DeveloperPortal
   url: https://developers.bump.sh/
 - group: start
-  title: ''
+  title: Bump.sh Business Capability Map
   type: GettingStarted
   url: https://docs.bump.sh/help/getting-started/concepts/
 - group: operate
@@ -373,7 +377,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/bump-sh/.github/blob/main/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/bump-sh/cli/blob/main/LICENSE
 - group: build
@@ -493,7 +497,7 @@ common:
   type: DataLicense
   url: data-license/bump-sh-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/bump-sh/skills
 created: '2026-03-16'
@@ -622,7 +626,7 @@ plans:
 - name: Bump.sh Price Estimates
   plan_count: 0
   slug: bump-sh-price-estimates
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Bump.sh Rate Limits
@@ -665,19 +669,19 @@ rules:
   slug: bump-sh-rules
 score:
   band: exemplar
-  composite: 68.2
+  composite: 67.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: base
-      contribution: -0.44
+      contribution: -0.96
       facet: open_source
-      score: 62.6
+      score: 57.5
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -685,9 +689,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.04
+    base: 67.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.19
+    uncapped: 67.8
   coverage:
     artifact_dirs: 46
     catalog_earned: 72.9
@@ -695,18 +699,18 @@ score:
     catalog_gap: 42.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: -0.4
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 80.3
+    contract_quality: 80.5
     developer_ergonomics: 63.4
     discoverability: 85.0
     operational_transparency: 57.1
   open_source:
     applies: true
-    score: 62.6
-  previous_composite: 66.6
+    score: 57.5
+  previous_composite: 68.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -722,9 +726,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

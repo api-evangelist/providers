@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -206,7 +210,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/usps/capabilities/usps-capability-edges.yml
-  title: ''
+  title: United States Postal Service Business Capability Map
   type: CapabilityMap
   url: capabilities/usps-capability-edges.yml
 - group: operate
@@ -1017,7 +1021,7 @@ plans:
 - name: United States Postal Service Plans Pricing
   plan_count: 2
   slug: usps-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: United States Postal Service Rate Limits
@@ -1068,14 +1072,14 @@ scopes:
   summary_line: 44 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 50.8
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.26
+      contribution: 2.37
       facet: regulatory
       mean: 13.3
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1083,9 +1087,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.24
+    base: 49.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.8
+    uncapped: 50.93
   coverage:
     artifact_dirs: 42
     catalog_earned: 73.0
@@ -1093,15 +1097,15 @@ score:
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.1
   facets:
     access_clarity: 31.9
     contract_governance: 45.5
-    contract_quality: 50.0
+    contract_quality: 50.1
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 45.2
-  previous_composite: 53.2
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1117,9 +1121,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

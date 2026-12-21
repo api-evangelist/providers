@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Provides utility APIs such as business‑day calculations, DNS over HTTPS, RDAP domain data, and other infrastructure data.
@@ -143,7 +147,7 @@ overview: 'Toolvend is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
 
   Toolvend''s developer surface includes documentation, getting-started guide, and 10 more developer resources.'
-random_paper: 7
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -159,18 +163,18 @@ rules:
   slug: toolvend-dev-rules
 score:
   band: emerging
-  composite: 16.5
+  composite: 16.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.37
+      contribution: -0.97
       facet: regulatory
       mean: 13.2
-      score: 4.1
+      score: 6.7
       weight: 0.15
     base: 17.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.46
+    uncapped: 16.85
   coverage:
     artifact_dirs: 16
     catalog_earned: 44.2
@@ -178,7 +182,7 @@ score:
     catalog_gap: 70.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -192,7 +196,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 16.6
+  previous_composite: 16.5
   provenance:
     conformance: derived
     contracts:
@@ -206,9 +210,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

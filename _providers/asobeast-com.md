@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-12-12'
+  score: 43.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 115
   human_in_the_loop: 9
@@ -378,11 +382,11 @@ common:
   type: DataLicense
   url: data-license/asobeast-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.asobeast.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.asobeast.com/.well-known/skills/index.json
 coverage:
@@ -399,7 +403,7 @@ finops:
 - has_sources: true
   method: derived
   name: AsoBeast Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: asobeast-com-finops
   template: false
@@ -556,7 +560,7 @@ plans:
 - name: AsoBeast Plans Pricing
   plan_count: 4
   slug: asobeast-com-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 6
   name: AsoBeast Rate Limits
@@ -581,14 +585,14 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 52.3
+  composite: 52.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -598,7 +602,7 @@ score:
       weight: 0.1
     base: 51.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.29
+    uncapped: 52.4
   coverage:
     artifact_dirs: 45
     catalog_earned: 78.8
@@ -606,7 +610,7 @@ score:
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -620,7 +624,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.5
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -636,9 +640,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

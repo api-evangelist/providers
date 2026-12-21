@@ -23,7 +23,7 @@ agent_readiness:
     agentic_commerce: self
     auth_clarity: bearer
     cli: half
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-12-12'
+  score: 24.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 8
@@ -106,7 +110,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/palmyr-ai/capabilities/palmyr-ai-capability-edges.yml
-  title: ''
+  title: Palmyr Business Capability Map
   type: CapabilityMap
   url: capabilities/palmyr-ai-capability-edges.yml
 - group: agent
@@ -220,7 +224,7 @@ plans:
 - name: Palmyr Plans Pricing
   plan_count: 5
   slug: palmyr-ai-plans-pricing
-random_paper: 12
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -236,14 +240,14 @@ rules:
   slug: palmyr-ai-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 39.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.05
+      contribution: -0.85
       facet: regulatory
       mean: 19.5
-      score: 12.5
+      score: 13.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -253,9 +257,9 @@ score:
       weight: 0.1
     base: 41.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.45
+    uncapped: 39.64
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 52.8
     catalog_earned_first_party: 12.0
     catalog_gap: 62.3
@@ -275,7 +279,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.2
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -290,9 +294,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

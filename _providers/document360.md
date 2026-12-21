@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -62,31 +66,88 @@ apis:
   baseurl_source: declared
   description: The Articles API from Document360 — 2 operation(s) for articles.
   name: Document360 Articles API
+  phrasing_intents:
+  - id: listArticles
+    intent: List knowledge base articles
+    question: Which articles are in my knowledge base?
+  - id: createArticle
+    intent: Create a knowledge base article
+    question: How do I add a new article to my knowledge base?
+  - id: getArticle
+    intent: Get a knowledge base article
+    question: What is the content of one article?
+  - id: updateArticle
+    intent: Update a knowledge base article
+    question: How do I edit an existing article?
+  - id: deleteArticle
+    intent: Delete a knowledge base article
+    question: How do I remove an article from my knowledge base?
+  phrasing_ops: 5
   slug: document360-articles-api
 - baseURL: https://apihub.document360.io/v2
   baseurl_source: declared
   description: The Categories API from Document360 — 2 operation(s) for categories.
   name: Document360 Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List knowledge base categories
+    question: What categories exist in my knowledge base project version?
+  - id: createCategory
+    intent: Create a knowledge base category
+    question: How do I add a new category to my knowledge base?
+  - id: getCategory
+    intent: Get a knowledge base category
+    question: What title and parent does a knowledge base category have?
+  - id: updateCategory
+    intent: Update a knowledge base category
+    question: How do I rename a knowledge base category?
+  - id: deleteCategory
+    intent: Delete a knowledge base category
+    question: How do I remove a category from my knowledge base?
+  phrasing_ops: 5
   slug: document360-categories-api
 - baseURL: https://apihub.document360.io/v2
   baseurl_source: declared
   description: The Drive API from Document360 — 2 operation(s) for drive.
   name: Document360 Drive API
+  phrasing_intents:
+  - id: listDriveFolders
+    intent: List folders in the Document360 Drive
+    question: What folders exist in our knowledge base drive?
+  - id: listDriveFiles
+    intent: List files in the Document360 Drive
+    question: Which files are stored in the Document360 Drive?
+  phrasing_ops: 2
   slug: document360-drive-api
 - baseURL: https://apihub.document360.io/v2
   baseurl_source: declared
   description: The Project Versions API from Document360 — 1 operation(s) for project versions.
   name: Document360 Project Versions API
+  phrasing_intents:
+  - id: listProjectVersions
+    intent: List knowledge base project versions
+    question: Which versions exist for my knowledge base?
+  phrasing_ops: 1
   slug: document360-project-versions-api
 - baseURL: https://apihub.document360.io/v2
   baseurl_source: declared
   description: The Teams API from Document360 — 1 operation(s) for teams.
   name: Document360 Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List knowledge base teams
+    question: Which teams exist in my knowledge base?
+  phrasing_ops: 1
   slug: document360-teams-api
 - baseURL: https://apihub.document360.io/v2
   baseurl_source: declared
   description: The Users API from Document360 — 1 operation(s) for users.
   name: Document360 Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in the project
+    question: Who are the users in my Document360 project?
+  phrasing_ops: 1
   slug: document360-users-api
 artifact_total: 31
 collections:
@@ -131,64 +192,24 @@ collections:
   slug: open-document360-users-api
 common:
 - group: design
-  href: https://artifacts.apis.io/document360/rules/document360-rules.yml
-  title: ''
-  type: Spectral
-  url: rules/document360-rules.yml
-- group: design
   href: https://artifacts.apis.io/document360/rules/document360-jsonschema-spectral-rules.yml
   title: ''
   type: Spectral
   url: rules/document360-jsonschema-spectral-rules.yml
-- group: design
-  href: https://artifacts.apis.io/document360/vocabulary/document360-vocabulary.yml
-  title: ''
-  type: Vocabulary
-  url: vocabulary/document360-vocabulary.yml
-- group: design
-  href: https://artifacts.apis.io/document360/data-model/document360-data-model.yml
-  title: ''
-  type: DataModel
-  url: data-model/document360-data-model.yml
 - group: auth
   title: ''
   type: Compliance
   url: https://document360.com/compliance/soc2/
-- group: design
-  href: https://artifacts.apis.io/document360/conformance/document360-conformance.yml
-  title: ''
-  type: Conformance
-  url: conformance/document360-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/document360/llms/document360-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/document360-llms.txt
 - group: agent
   href: https://artifacts.apis.io/document360/mcp/document360-mcp.yml
   title: ''
   type: MCPServer
   url: mcp/document360-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/document360/well-known/document360-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/document360-well-known.yml
-- group: other
-  href: https://artifacts.apis.io/document360/hosts/document360-hosts.yml
-  title: ''
-  type: Hosts
-  url: hosts/document360-hosts.yml
 - group: build
   href: https://artifacts.apis.io/document360/integrations/document360-integration-edges.yml
   title: ''
   type: IntegrationEdges
   url: integrations/document360-integration-edges.yml
-- group: other
-  href: https://artifacts.apis.io/document360/vendors/document360-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/document360-vendors.yml
 - group: operate
   title: ''
   type: StatusPage
@@ -234,7 +255,7 @@ common:
   url: finops/document360-finops.yml
 - group: other
   href: https://artifacts.apis.io/document360/capabilities/document360-capability-edges.yml
-  title: ''
+  title: Document360 Business Capability Map
   type: CapabilityMap
   url: capabilities/document360-capability-edges.yml
 - group: company
@@ -297,6 +318,10 @@ common:
   title: ''
   type: Support
   url: https://support.document360.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://document360.com/integrations/
 - group: other
   href: https://artifacts.apis.io/document360/privacy/document360-privacy-policy.yml
   title: ''
@@ -308,11 +333,11 @@ common:
   type: Attestations
   url: compliance/document360-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.document360.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://document360.com/.well-known/agent-skills/index.json
 created: '2026-03-16'
@@ -353,12 +378,12 @@ overview: 'Document360 publishes 1 API contract, indexed on the [APIs.io](https:
   The Document360 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Document360''s developer surface includes signup flow, getting-started guide, changelog, API reference, authentication, developer portal, documentation, and 34 more developer resources.'
+  Document360''s developer surface includes signup flow, getting-started guide, changelog, API reference, authentication, developer portal, documentation, and 27 more developer resources.'
 plans:
 - name: Document360 Plans Pricing
   plan_count: 3
   slug: document360-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Document360 Rate Limits
@@ -377,14 +402,14 @@ rules:
   slug: document360-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.84
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 27.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -394,15 +419,15 @@ score:
       weight: 0.1
     base: 56.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.81
+    uncapped: 58.1
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 63.3
     catalog_earned_first_party: 0.0
     catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 0.3
   facets:
     access_clarity: 55.3
     contract_governance: 9.8
@@ -410,7 +435,7 @@ score:
     developer_ergonomics: 60.9
     discoverability: 76.7
     operational_transparency: 54.8
-  previous_composite: 54.5
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     contracts:
@@ -424,9 +449,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -440,7 +465,7 @@ security:
 - kind: domain-security
   name: Document360 Domain Security
   slug: document360-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: Document360 Trust Center
   slug: document360-trust-center

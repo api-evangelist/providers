@@ -7,14 +7,16 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -28,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-12-12'
+  score: 28.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -111,7 +117,7 @@ apis:
   description: Voucher, promo, and payment-method voucher events.
   name: Ravelin Vouchers API
   slug: ravelin-vouchers-api
-artifact_total: 55
+artifact_total: 77
 collections:
 - collection_type: open
   name: Ravelin Server 3D Secure API
@@ -156,10 +162,102 @@ collections:
   name: Ravelin Server 3D Secure Vouchers API
   slug: open-ravelin-vouchers-api
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ravelin.com/privacy-notice
+- group: operate
+  href: https://artifacts.apis.io/ravelin/rate-limits/ravelin-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/ravelin-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/ravelin/rules/ravelin-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ravelin-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ravelin/json-ld/ravelin-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ravelin-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ravelin/vocabulary/ravelin-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ravelin-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ravelin/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ravelin/data-model/ravelin-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ravelin-data-model.yml
+- group: start
+  href: https://artifacts.apis.io/ravelin/sandbox/ravelin-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/ravelin-sandbox.yml
+- group: auth
+  href: https://artifacts.apis.io/ravelin/security/ravelin-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/ravelin-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/ravelin/errors/ravelin-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ravelin-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ravelin/conformance/ravelin-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ravelin-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ravelin/llms/ravelin-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ravelin-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/ravelin/well-known/ravelin-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ravelin-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/ravelin/well-known/ravelin-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ravelin-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ravelin/well-known/ravelin-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ravelin-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ravelin/hosts/ravelin-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/ravelin-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ravelin/packages/ravelin-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ravelin-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ravelin.com/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.ravelin.com/merchant/guides/payment-fraud-integration/getting-started/
 - group: other
   href: https://artifacts.apis.io/ravelin/capabilities/ravelin-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Ravelin Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/ravelin-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ravelin/agentic-access/ravelin-agentic-access.yml
@@ -205,14 +303,6 @@ common:
   title: ''
   type: Pricing
   url: https://www.ravelin.com/contact-us
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.ravelin.com/legal/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.ravelin.com/legal/privacy-policy
 - group: operate
   title: ''
   type: Support
@@ -254,43 +344,43 @@ common:
   type: Twitter
   url: https://twitter.com/ravelinhq
 - group: build
-  title: ''
+  title: RavelinJS
   type: SDKs
   url: https://github.com/unravelin/ravelinjs
 - group: build
-  title: ''
+  title: Ravelin Ruby
   type: SDKs
   url: https://github.com/unravelin/ravelin-ruby
 - group: build
-  title: ''
+  title: Ravelin iOS Core SDK
   type: SDKs
   url: https://github.com/unravelin/ravelin-core-ios-xcframework-distribution
 - group: build
-  title: ''
+  title: Ravelin iOS Encrypt SDK
   type: SDKs
   url: https://github.com/unravelin/ravelin-encrypt-ios-xcframework-distribution
 - group: build
-  title: ''
+  title: Ravelin iOS 3DS SDK
   type: SDKs
   url: https://github.com/unravelin/ravelin-3ds-sdk-ios-xcframework-distribution
 - group: build
-  title: ''
+  title: Ravelin Android (Core and 3DS)
   type: SDKs
   url: https://developer.ravelin.com/merchant/libraries-and-sdks/android/core-sdk/android/
 - group: docs
-  title: ''
+  title: Ravelin 3DS Server Reference Integration
   type: ReferenceImplementation
   url: https://github.com/unravelin/ravelin-3ds-demo
 - group: auth
-  title: ''
+  title: PCI-DSS
   type: Compliance
   url: https://www.ravelin.com/
 - group: auth
-  title: ''
+  title: PCI 3DS
   type: Compliance
   url: https://www.ravelin.com/
 - group: auth
-  title: ''
+  title: ISO 27001:2022
   type: Compliance
   url: https://www.ravelin.com/
 - group: other
@@ -329,6 +419,66 @@ integrations:
   name: Android Applications
 - description: RavelinJS browser SDK for device fingerprinting, encryption, and 3DS browser flows.
   name: Web Applications
+json_schemas:
+- name: AuthenticateRequest
+  property_count: 4
+  slug: ravelin-authenticate-request
+- name: AuthenticateResponse
+  property_count: 8
+  slug: ravelin-authenticate-response
+- name: CheckoutRequest
+  property_count: 7
+  slug: ravelin-checkout-request
+- name: ConnectRequest
+  property_count: 3
+  slug: ravelin-connect-request
+- name: CustomerLabelRequest
+  property_count: 3
+  slug: ravelin-customer-label-request
+- name: CustomerRequest
+  property_count: 4
+  slug: ravelin-customer-request
+- name: DecisionResponse
+  property_count: 4
+  slug: ravelin-decision-response
+- name: DisputeRequest
+  property_count: 4
+  slug: ravelin-dispute-request
+- name: LoginRequest
+  property_count: 3
+  slug: ravelin-login-request
+- name: PaymentMethodRequest
+  property_count: 3
+  slug: ravelin-payment-method-request
+- name: PayoutRequest
+  property_count: 2
+  slug: ravelin-payout-request
+- name: ReclaimRequest
+  property_count: 4
+  slug: ravelin-reclaim-request
+- name: RefundRequest
+  property_count: 4
+  slug: ravelin-refund-request
+- name: RegistrationRequest
+  property_count: 5
+  slug: ravelin-registration-request
+- name: SupplierLabelRequest
+  property_count: 3
+  slug: ravelin-supplier-label-request
+- name: SupplierRequest
+  property_count: 3
+  slug: ravelin-supplier-request
+- name: TransactionRequest
+  property_count: 7
+  slug: ravelin-transaction-request
+- name: VoucherRequest
+  property_count: 3
+  slug: ravelin-voucher-request
+jsonld:
+- class_count: 23
+  name: Ravelin Context
+  property_count: 60
+  slug: ravelin-context
 layout: provider
 modified: '2026-05-25'
 name: Ravelin
@@ -337,11 +487,15 @@ network: true
 overview: 'Ravelin publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including 3D Secure API, Authentication API, Checkout API, and 9 more. Tagged areas include Fraud Prevention, Chargeback Prevention, Account Takeover, 3D Secure, and Risk Scoring.
 
 
-  The Ravelin catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Ravelin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ravelin''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, support, engineering blog, and 27 more developer resources.'
-random_paper: 25
+  Ravelin''s developer surface includes sandbox, getting-started guide, authentication, developer portal, documentation, signup flow, pricing, and 44 more developer resources.'
+random_paper: 33
+rate_limits:
+- limit_count: 1
+  name: Ravelin Rate Limits
+  slug: ravelin-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -356,15 +510,15 @@ rules:
     warn: 3
   slug: ravelin-rules
 score:
-  band: developing
-  composite: 40.2
+  band: strong
+  composite: 56.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.05
+      contribution: 1.65
       facet: regulatory
       mean: 19.5
-      score: 19.2
+      score: 30.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -372,24 +526,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.0
+    base: 55.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.25
+    uncapped: 56.06
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 35
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 15.9
   facets:
     access_clarity: 21.3
-    contract_governance: 13.6
-    contract_quality: 55.3
-    developer_ergonomics: 60.5
-    discoverability: 73.2
-    operational_transparency: 14.3
+    contract_governance: 35.6
+    contract_quality: 70.1
+    developer_ergonomics: 80.8
+    discoverability: 85.7
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -404,23 +558,26 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.5
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 30.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -438,6 +595,12 @@ security:
   name: Ravelin Vulnerability Disclosure
   slug: ravelin-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: ravelin-create-customer-with-label
+  slug: ravelin-create-customer-with-label
+- name: ravelin-record-transaction-with-payment-method
+  slug: ravelin-record-transaction-with-payment-method
 slug: ravelin
 solutions:
 - description: End-to-end protection of the checkout and transaction surface for online merchants.

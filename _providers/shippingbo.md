@@ -1,11 +1,15 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Self-serve signup
+  onboarding: self-serve
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
@@ -27,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'Shippingbo''s primary REST/JSON API for managing the full e-commerce logistics lifecycle: orders, order items, products, stocks, customers, shipments, sources, and warehouse pickings. Documentation is '
@@ -51,8 +59,47 @@ apis:
 - description: Dedicated Transport Management System API for multi-carrier shipment execution. Supports carrier selection rules, label generation, tracking, and post-shipment customer notifications across 40+ pre-in
   name: Shippingbo TMS API
   slug: shippingbo-tms-api
-artifact_total: 19
+artifact_total: 22
 common:
+- group: design
+  href: https://artifacts.apis.io/shippingbo/rules/shippingbo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shippingbo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shippingbo/json-ld/shippingbo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/shippingbo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/shippingbo/vocabulary/shippingbo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/shippingbo-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/shippingbo/data-model/shippingbo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/shippingbo-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/shippingbo/conventions/shippingbo-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/shippingbo-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/shippingbo/authentication/shippingbo-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/shippingbo-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/shippingbo/conformance/shippingbo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/shippingbo-conformance.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.shippingbo.com/docs/label-api/branches/external-api/bvfmvrasceoal-application-setup
 - group: agent
   href: https://artifacts.apis.io/shippingbo/llms/shippingbo-llms.txt
   title: ''
@@ -140,6 +187,10 @@ common:
   title: ''
   type: WMS
   url: https://www.shippingbo.com/en/produits/wms/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.shippingbo.com/en/integrations/
 - group: other
   title: ''
   type: Customers
@@ -181,6 +232,11 @@ features:
 - Reported developer scale: 500+ developers, 10M+ orders, 500M+ webhooks
 - 2,500+ warehouses equipped across France and Europe
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/shippingbo.png
+jsonld:
+- class_count: 4
+  name: Shippingbo Context
+  property_count: 9
+  slug: shippingbo-context
 layout: provider
 modified: '2026-05-25'
 name: Shippingbo
@@ -189,35 +245,51 @@ network: true
 overview: 'Shippingbo is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Shipping, Logistics, E-Commerce, Order Management, and Warehouse Management.
 
 
-  Shippingbo''s developer surface includes support, signup flow, documentation, YouTube channel, and 19 more developer resources.'
-random_paper: 11
+  The Shippingbo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Shippingbo''s developer surface includes authentication, getting-started guide, support, signup flow, documentation, YouTube channel, and 26 more developer resources.'
+random_paper: 35
+rules:
+- authorship: generated
+  effective_rule_count: 85
+  extends:
+  - spectral:oas
+  name: Shippingbo API Rules
+  rule_count: 44
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 1
+    warn: 3
+  slug: shippingbo-rules
 score:
-  band: emerging
-  composite: 20.7
+  band: thin
+  composite: 30.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.55
+      contribution: 1.38
       facet: regulatory
-      mean: 20.4
-      score: 16.7
+      mean: 15.1
+      score: 24.3
       weight: 0.15
-    base: 21.26
+    base: 28.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.7
+    uncapped: 30.07
   coverage:
-    artifact_dirs: 11
-    catalog_earned: 32.0
+    artifact_dirs: 20
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.4
+  delta: 9.4
   facets:
     access_clarity: 27.7
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 34.9
+    contract_governance: 22.0
+    contract_quality: 9.9
+    developer_ergonomics: 46.5
     discoverability: 75.0
     operational_transparency: 9.5
   jurisdiction:
@@ -228,17 +300,23 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 10.3
+  previous_composite: 20.7
   provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: unknown
   regulatory:
     applies: true
-    matched_via: tags
-    regime: Telecommunications
-    regime_id: telecommunications
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: rising
   upsert:
     applies: false
@@ -246,6 +324,10 @@ score:
     reason: no_specs
 screenshot: https://apis.io/screenshots/shippingbo/shippingbo-2026-06-20T193820.png
 security:
+- kind: authentication
+  name: Shippingbo Authentication
+  slug: shippingbo-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Shippingbo Domain Security
   slug: shippingbo-domain-security

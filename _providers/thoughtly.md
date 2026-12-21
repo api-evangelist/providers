@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -207,6 +211,10 @@ common:
   title: ''
   type: VideoLibrary
   url: https://docs.thoughtly.com/resources/video-library
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/getting-started
 - group: design
   title: ''
   type: Webhooks
@@ -232,7 +240,7 @@ common:
   type: Voices
   url: https://docs.thoughtly.com/agents/voices
 - group: company
-  title: ''
+  title: Thoughtly Blog
   type: BlogPost
   url: https://thoughtly.com/blog
 - group: company
@@ -260,6 +268,102 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/thoughtly-vocabulary.yml
+- group: build
+  title: Salesforce
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/salesforce
+- group: build
+  title: HubSpot
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/hubspot
+- group: build
+  title: Zoho CRM
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/zoho
+- group: build
+  title: GoHighLevel
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/highlevel
+- group: build
+  title: Pipedrive
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/pipedrive
+- group: build
+  title: Attio
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/attio
+- group: build
+  title: Keap
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/crm/keap
+- group: build
+  title: Calendly
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/scheduling/calendly
+- group: build
+  title: Acuity Scheduling
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/scheduling/acuity
+- group: build
+  title: Cal.com
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/scheduling/cal-com
+- group: build
+  title: Mindbody
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/scheduling/mindbody
+- group: build
+  title: Gmail
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/communication/gmail
+- group: build
+  title: Slack
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/communication/slack
+- group: build
+  title: WhatsApp Business
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/communication/whatsapp-business
+- group: build
+  title: Zendesk
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/ticketing/zendesk
+- group: build
+  title: Shopify
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/e-commerce/shopify
+- group: build
+  title: Google Sheets
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/productivity/google-sheets
+- group: build
+  title: Airtable
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/productivity/airtable
+- group: build
+  title: Typeform
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/productivity/typeform
+- group: build
+  title: Trello
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/productivity/trello
+- group: build
+  title: Smartsheet
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/productivity/smartsheet
+- group: build
+  title: Zoom
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/productivity/zoom
+- group: build
+  title: Zapier
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/automations/zapier
+- group: build
+  title: Make
+  type: Integrations
+  url: https://docs.thoughtly.com/integrations/automations/make
 created: '2026-05-24'
 description: Thoughtly is an AI voice and chat agent platform that helps revenue and support teams contact every lead across every channel — voice, SMS, email, WhatsApp, and iMessage. The product combines a no-code agent designer (decision-tree builder, Vibes AI assistant, Genius knowledge base), a managed telephony layer (purchased numbers, branded calling, BYOC, voice cloning), and a public REST API for programmatically creating contacts, triggering outbound calls, and subscribing to call-completion webhooks. Thoughtly integrates natively with Salesforce, HubSpot, Zoho, GoHighLevel, Keap, Pipedrive, Attio, Calendly, Acuity, Cal.com, Mindbody, Gmail, Slack, Zendesk, Shopify, Zapier, and Make.
 examples:
@@ -341,12 +445,12 @@ overview: 'Thoughtly publishes 1 API contract, indexed on the [APIs.io](https://
   The Thoughtly catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Thoughtly''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, changelog, and 29 more developer resources.'
+  Thoughtly''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, changelog, and 54 more developer resources.'
 plans:
 - name: Thoughtly Plans Pricing
   plan_count: 4
   slug: thoughtly-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Thoughtly Rate Limits
@@ -377,14 +481,14 @@ rules:
   slug: thoughtly-rules
 score:
   band: developing
-  composite: 47.1
+  composite: 47.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.06
+      contribution: -0.72
       facet: regulatory
       mean: 20.4
-      score: 13.3
+      score: 15.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -394,7 +498,7 @@ score:
       weight: 0.1
     base: 48.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.12
+    uncapped: 47.47
   coverage:
     artifact_dirs: 26
     catalog_earned: 74.0
@@ -402,7 +506,7 @@ score:
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 51.1
     contract_governance: 27.3
@@ -410,7 +514,7 @@ score:
     developer_ergonomics: 47.7
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 47.3
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     contracts:
@@ -424,9 +528,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 13.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

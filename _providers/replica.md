@@ -16,33 +16,37 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.0
-  scored_at: '2026-12-12'
+  score: 26.8
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 21
 common:
@@ -97,7 +101,7 @@ common:
   url: https://studio.replicahq.com/
 - group: operate
   href: https://artifacts.apis.io/replica/changelog/replica-changelog.yml
-  title: ''
+  title: Replica release notes (structured)
   type: ChangeLog
   url: changelog/replica-changelog.yml
 - group: agent
@@ -107,7 +111,7 @@ common:
   url: llms/replica-llms.txt
 - group: design
   href: https://artifacts.apis.io/replica/vocabulary/replica-data-dictionary.yml
-  title: ''
+  title: Replica Data Dictionary
   type: Vocabulary
   url: vocabulary/replica-data-dictionary.yml
 - group: design
@@ -132,97 +136,97 @@ common:
   url: packages/replica-packages.yml
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-active-transportation.json
-  title: ''
+  title: Active Transportation Trips
   type: JSONSchema
   url: json-schema/replica-active-transportation.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-annual-average-daily-traffic-aadt.json
-  title: ''
+  title: Annual Average Daily Traffic (AADT)
   type: JSONSchema
   url: json-schema/replica-annual-average-daily-traffic-aadt.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-auto-tnc-trips.json
-  title: ''
+  title: Auto and TNC Trips
   type: JSONSchema
   url: json-schema/replica-auto-tnc-trips.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-commercial-freight.json
-  title: ''
+  title: Commercial Freight Trips
   type: JSONSchema
   url: json-schema/replica-commercial-freight.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-consumer-spending-by-county-to-county-flows.json
-  title: ''
+  title: '[Discontinued] Spend County-to-County Flows'
   type: JSONSchema
   url: json-schema/replica-consumer-spending-by-county-to-county-flows.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-consumer-spending-by-home-merchant-location.json
-  title: ''
+  title: '[Discontinued] Weekly Spend (by home location)'
   type: JSONSchema
   url: json-schema/replica-consumer-spending-by-home-merchant-location.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-crash-data.json
-  title: ''
+  title: Crash Data
   type: JSONSchema
   url: json-schema/replica-crash-data.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-daily-network-link-volumes.json
-  title: ''
+  title: Daily Network Link Volumes
   type: JSONSchema
   url: json-schema/replica-daily-network-link-volumes.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-daily-o-d-data.json
-  title: ''
+  title: Daily O-D Pairs
   type: JSONSchema
   url: json-schema/replica-daily-o-d-data.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-daily-vmt.json
-  title: ''
+  title: Daily VMT
   type: JSONSchema
   url: json-schema/replica-daily-vmt.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-demographics-employment.json
-  title: ''
+  title: Demographics and Employment
   type: JSONSchema
   url: json-schema/replica-demographics-employment.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-disaggregate-trip-tables.json
-  title: ''
+  title: Seasonal Trip Table
   type: JSONSchema
   url: json-schema/replica-disaggregate-trip-tables.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-free-flow-speed-per-network-link.json
-  title: ''
+  title: Annual Speeds per Network Link
   type: JSONSchema
   url: json-schema/replica-free-flow-speed-per-network-link.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-hourly-auto-volume-profile.json
-  title: ''
+  title: Hourly Auto Volume Profile
   type: JSONSchema
   url: json-schema/replica-hourly-auto-volume-profile.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-network-links.json
-  title: ''
+  title: Network Links
   type: JSONSchema
   url: json-schema/replica-network-links.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-quarter-hourly-speed-profile-per-network-link-annual.json
-  title: ''
+  title: Annual Quarter-Hourly Speed Profiles
   type: JSONSchema
   url: json-schema/replica-quarter-hourly-speed-profile-per-network-link-annual.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-transit.json
-  title: ''
+  title: Transit Trips
   type: JSONSchema
   url: json-schema/replica-transit.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-turning-movement-counts-tmcs.json
-  title: ''
+  title: Turning Movement Counts
   type: JSONSchema
   url: json-schema/replica-turning-movement-counts-tmcs.json
 - group: docs
   href: https://artifacts.apis.io/replica/json-schema/replica-weekly-spend-by-merchant-location.json
-  title: ''
+  title: '[Discontinued] Weekly Spend (by merchant location)'
   type: JSONSchema
   url: json-schema/replica-weekly-spend-by-merchant-location.json
 - group: commercial
@@ -320,21 +324,21 @@ overview: 'Replica is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   Replica''s developer surface includes documentation, getting-started guide, support, engineering blog, changelog, and 37 more developer resources.'
-random_paper: 8
+random_paper: 16
 score:
   band: emerging
-  composite: 19.9
+  composite: 20.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.26
+      contribution: -0.63
       facet: regulatory
       mean: 13.3
-      score: 4.9
+      score: 9.1
       weight: 0.15
     base: 21.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.9
+    uncapped: 20.53
   coverage:
     artifact_dirs: 20
     catalog_earned: 32.0
@@ -342,7 +346,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.6
   facets:
     access_clarity: 23.4
     contract_governance: 33.3
@@ -357,7 +361,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.0
+  previous_composite: 19.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -366,9 +370,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

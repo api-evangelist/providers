@@ -28,79 +28,83 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 10
 common:
 - group: company
-  title: ''
+  title: AIG Aviation & Aerospace Insurance
   type: Website
   url: https://www.aig.com/home/risk-solutions/business/specialty-risks/aviation
 - group: docs
-  title: ''
+  title: Airline Insurance
   type: Documentation
   url: https://www.aig.com/home/risk-solutions/business/specialty-risks/aerospace-and-aviation/airline
 - group: docs
-  title: ''
+  title: Unmanned Aircraft Systems Insurance
   type: Documentation
   url: https://www.aig.com/home/risk-solutions/business/specialty-risks/aerospace-and-aviation/unmanned-aircraft-systems
 - group: docs
-  title: ''
+  title: AIG Aviation (UK)
   type: Documentation
   url: https://www.aig.co.uk/home/risk-solutions/business/aviation
 - group: operate
-  title: ''
+  title: Report an Aerospace Claim
   type: Support
   url: https://www.aig.com/home/claims/report-a-claim/specialty-aerospace
 - group: start
-  title: ''
+  title: AIG Claims Portal
   type: Portal
   url: https://www-249.aig.com/
 - group: start
-  title: ''
+  title: myAIG Broker Portal
   type: Portal
   url: https://www.myaig.com
 - group: operate
-  title: ''
+  title: AIG Contact
   type: Support
   url: https://www.aig.com/home/contact
 - group: docs
-  title: ''
+  title: AIG Aerospace Highlight Sheet
   type: Documentation
   url: https://www.aig.com/content/dam/aig/america-canada/us/documents/business/highlight-sheet/aig-aerospace-highlight-sheet.pdf
 - group: company
-  title: ''
+  title: AIG Newsroom
   type: Blog
   url: https://www.aig.com/home/newsroom/stories
 - group: company
-  title: ''
+  title: AIG on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/aig
 - group: auth
-  title: ''
+  title: AIG Vulnerability Disclosure Program
   type: Security
   url: https://www.aig.com/home/about/cyber-and-information-security/vulnerability-disclosure
 - group: commercial
-  title: ''
+  title: AIG Privacy Policy
   type: PrivacyPolicy
   url: https://www.aig.com/privacy-policy
 - group: commercial
-  title: ''
+  title: AIG Terms of Use
   type: TermsOfService
   url: https://www.aig.com/terms-of-use
 - group: auth
@@ -203,25 +207,25 @@ plans:
 - name: AIG Aerospace Plans Pricing
   plan_count: 0
   slug: aig-aerospace-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: AIG Aerospace Rate Limits
   slug: aig-aerospace-rate-limits
 score:
   band: emerging
-  composite: 17.7
+  composite: 18.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.13
+      contribution: 0.46
       facet: regulatory
       mean: 16.6
-      score: 17.5
+      score: 19.7
       weight: 0.15
     base: 17.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.69
+    uncapped: 18.02
   coverage:
     artifact_dirs: 15
     catalog_earned: 27.0
@@ -229,7 +233,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
@@ -237,16 +241,16 @@ score:
     developer_ergonomics: 25.6
     discoverability: 48.2
     operational_transparency: 9.5
-  previous_composite: 17.8
+  previous_composite: 17.7
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 17.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

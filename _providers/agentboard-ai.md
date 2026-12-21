@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-12-12'
+  score: 47.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -76,7 +80,7 @@ artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/agentboard-ai/capabilities/agentboard-ai-capability-edges.yml
-  title: ''
+  title: Agentboard.ai Business Capability Map
   type: CapabilityMap
   url: capabilities/agentboard-ai-capability-edges.yml
 - group: agent
@@ -210,7 +214,7 @@ overview: 'Agentboard.ai publishes 1 API contract, indexed on the [APIs.io](http
 
 
   Agentboard.ai''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 6
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -226,14 +230,14 @@ rules:
   slug: agentboard-ai-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 29.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.69
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 10.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -243,7 +247,7 @@ score:
       weight: 0.1
     base: 30.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.19
+    uncapped: 29.27
   coverage:
     artifact_dirs: 24
     catalog_earned: 53.8
@@ -251,7 +255,7 @@ score:
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
@@ -259,7 +263,7 @@ score:
     developer_ergonomics: 13.4
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 29.3
+  previous_composite: 29.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -275,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

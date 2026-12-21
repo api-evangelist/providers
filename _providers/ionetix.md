@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Ionetix website at ionetix.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -167,25 +171,25 @@ plans:
 - name: Ionetix Plans Pricing
   plan_count: 0
   slug: ionetix-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Ionetix Rate Limits
   slug: ionetix-rate-limits
 score:
   band: emerging
-  composite: 21.9
+  composite: 22.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.14
       facet: regulatory
       mean: 12.1
-      score: 11.7
+      score: 13.0
       weight: 0.15
     base: 21.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.89
+    uncapped: 22.08
   coverage:
     artifact_dirs: 22
     catalog_earned: 32.0
@@ -193,7 +197,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.2
   facets:
     access_clarity: 12.8
     contract_governance: 4.5
@@ -201,7 +205,7 @@ score:
     developer_ergonomics: 20.3
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 23.9
+  previous_composite: 21.9
   provenance:
     conformance: derived
     mcp: derived
@@ -211,9 +215,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -228,7 +232,7 @@ security:
 - kind: domain-security
   name: Ionetix Domain Security
   slug: ionetix-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: ionetix-harvest-media-and-datasheets

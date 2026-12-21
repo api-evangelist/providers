@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -33,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-12-12'
+  score: 40.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -441,7 +446,7 @@ common:
   url: authentication/geoapify-authentication.yml
 - group: other
   href: https://artifacts.apis.io/geoapify/capabilities/geoapify-capability-edges.yml
-  title: ''
+  title: Geoapify Business Capability Map
   type: CapabilityMap
   url: capabilities/geoapify-capability-edges.yml
 - group: commercial
@@ -486,11 +491,11 @@ common:
   type: Signup
   url: https://myprojects.geoapify.com/register
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://api.geoapify.com/v1/mcp
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://www.geoapify.com/mcp/
 - group: design
@@ -782,10 +787,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -795,7 +800,7 @@ score:
       weight: 0.1
     base: 63.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.48
+    uncapped: 63.49
   coverage:
     artifact_dirs: 46
     catalog_earned: 90.3
@@ -803,7 +808,7 @@ score:
     catalog_gap: 24.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
     access_clarity: 80.9
     contract_governance: 28.0
@@ -811,7 +816,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 80.0
     operational_transparency: 54.8
-  previous_composite: 65.6
+  previous_composite: 63.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -831,9 +836,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

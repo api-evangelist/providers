@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-12-12'
+  score: 32.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 96
   human_in_the_loop: 1
@@ -62,111 +66,371 @@ apis:
   baseurl_source: declared
   description: The Account API from Microsoft Purview — 5 operation(s) for account.
   name: Microsoft Purview Account API
+  phrasing_intents:
+  - id: Accounts_ListByResourceGroup
+    intent: List Purview accounts in a resource group
+    question: Which Purview accounts exist in my resource group?
+  - id: Accounts_ListBySubscription
+    intent: List Purview accounts in a subscription
+    question: Which Purview accounts exist in my subscription?
+  - id: Accounts_Get
+    intent: Get a Purview account
+    question: How do I look up one Purview account by name?
+  - id: Accounts_CreateOrUpdate
+    intent: Create or update a Purview account
+    question: How do I create a Purview account in a resource group?
+  - id: Accounts_Delete
+    intent: Delete a Purview account
+    question: How do I delete a Purview account?
+  - id: Accounts_Update
+    intent: Patch a Purview account's tags or identity
+    question: Can I change the tags on an existing Purview account?
+  - id: Accounts_ListKeys
+    intent: List authorization keys for a Purview account
+    question: Where do I get the authorization keys for a Purview account?
+  - id: Accounts_AddRootCollectionAdmin
+    intent: Add a root collection admin to a Purview account
+    question: How do I make a user a root collection admin on a Purview account?
+  phrasing_ops: 8
   slug: microsoft-purview-account-api
 - baseURL: https://{account-name}.purview.azure.com
   baseurl_source: declared
   description: The Atlas API from Microsoft Purview — 58 operation(s) for atlas.
   name: Microsoft Purview Atlas API
+  phrasing_intents:
+  - id: Entity_CreateOrUpdate
+    intent: Create or update a data entity
+    question: How do I register a new table or database in Atlas?
+  - id: Entity_ListByGuids
+    intent: Look up entities by GUID
+    question: How do I fetch several entities when I already have their GUIDs?
+  - id: Entity_BulkCreateOrUpdate
+    intent: Create or update many entities at once
+    question: Can I register a batch of tables into Atlas in one call?
+  - id: Entity_BulkDelete
+    intent: Delete entities by GUID
+    question: How do I delete several entities at once using their GUIDs?
+  - id: Entity_AddClassification
+    intent: Classify several entities at once
+    question: Can I tag a batch of entities with a classification in one request?
+  - id: Entity_BulkSetClassifications
+    intent: Set classifications on many entities
+    question: Can I set classifications on a large number of entities in one call?
+  - id: Entity_ListByUniqueAttributes
+    intent: Find entities by unique attributes
+    question: How do I find a database by its qualified name across collections?
+  - id: Entity_ImportBusinessMetadata
+    intent: Import business metadata from a file
+    question: How do I bulk load business metadata for entities from a file?
+  phrasing_ops: 89
   slug: microsoft-purview-atlas-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
   description: The AzureKeyVaults API from Microsoft Purview — 2 operation(s) for azurekeyvaults.
   name: Microsoft Purview Azure Key Vaults API
+  phrasing_intents:
+  - id: KeyVaultConnections_Get
+    intent: Get an Azure Key Vault connection
+    question: How do I look up the connection details for one Azure Key Vault?
+  - id: KeyVaultConnections_CreateOrReplace
+    intent: Connect to an Azure Key Vault
+    question: How do I connect Purview to an Azure Key Vault?
+  - id: KeyVaultConnections_Delete
+    intent: Delete an Azure Key Vault connection
+    question: How do I disconnect Purview from a Key Vault?
+  - id: KeyVaultConnections_List
+    intent: List Azure Key Vault connections
+    question: Which Azure Key Vaults are connected to my Purview account?
+  phrasing_ops: 4
   slug: microsoft-purview-azurekeyvaults-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
   description: The Credential API from Microsoft Purview — 2 operation(s) for credential.
   name: Microsoft Purview Credential API
+  phrasing_intents:
+  - id: Credential_Get
+    intent: Get a credential
+    question: What kind of credential is stored under a given name?
+  - id: Credential_CreateOrReplace
+    intent: Create or replace a credential
+    question: How do I store a new credential for scanning?
+  - id: Credential_Delete
+    intent: Delete a credential
+    question: How do I remove a credential from my account?
+  - id: Credential_List
+    intent: List account credentials
+    question: Which credentials are stored in my account?
+  phrasing_ops: 4
   slug: microsoft-purview-credential-api
 - baseURL: https://{account-name}.purview.azure.com
   baseurl_source: declared
   description: The DatasourcePreferences API from Microsoft Purview — 1 operation(s) for datasourcepreferences.
   name: Microsoft Purview Datasource Preferences API
+  phrasing_intents:
+  - id: DatasourcePreferences_List
+    intent: List data source preferences for a scope
+    question: What data source preferences are set for a given scope?
+  phrasing_ops: 1
   slug: microsoft-purview-datasourcepreferences-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The DefaultAccount API from Microsoft Purview — 3 operation(s) for defaultaccount.
   name: Microsoft Purview Default Account API
+  phrasing_intents:
+  - id: DefaultAccounts_Get
+    intent: Get the default Purview account for a scope
+    question: Which Purview account is set as the default for my subscription?
+  - id: DefaultAccounts_Set
+    intent: Set the default Purview account for a scope
+    question: How do I make a Purview account the default for a subscription?
+  - id: DefaultAccounts_Remove
+    intent: Remove the default Purview account from a scope
+    question: How do I clear the default Purview account from a scope?
+  phrasing_ops: 3
   slug: microsoft-purview-defaultaccount-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Feature API from Microsoft Purview — 2 operation(s) for feature.
   name: Microsoft Purview Feature API
+  phrasing_intents:
+  - id: Features_AccountGet
+    intent: List Purview account features and status
+    question: Which Purview account features are enabled and what is their status?
+  - id: Features_SubscriptionGet
+    intent: List Purview features for a location
+    question: What Purview features are available in a given region?
+  phrasing_ops: 2
   slug: microsoft-purview-feature-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
   description: The Filters API from Microsoft Purview — 1 operation(s) for filters.
   name: Microsoft Purview Filters API
+  phrasing_intents:
+  - id: Filters_Get
+    intent: Get a custom filter on a scan
+    question: What custom filters are applied to a Purview scan?
+  - id: Filters_CreateOrReplace
+    intent: Create or replace a custom filter on a scan
+    question: How do I add a custom filter to a scan?
+  phrasing_ops: 2
   slug: microsoft-purview-filters-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
   description: The IntegrationRuntimes API from Microsoft Purview — 7 operation(s) for integrationruntimes.
   name: Microsoft Purview Integration Runtimes API
+  phrasing_intents:
+  - id: IntegrationRuntimes_ListByAccount
+    intent: List integration runtimes in an account
+    question: Which integration runtimes exist in my Purview account?
+  - id: IntegrationRuntimes_Get
+    intent: Get an integration runtime
+    question: What kind and status is a particular integration runtime?
+  - id: IntegrationRuntimes_Delete
+    intent: Delete an integration runtime
+    question: How do I delete an integration runtime I no longer use?
+  - id: IntegrationRuntimes_CreateOrReplace
+    intent: Create or replace an integration runtime
+    question: How do I create a self-hosted integration runtime?
+  - id: IntegrationRuntimes_Status
+    intent: Get an integration runtime's status
+    question: Is my integration runtime running and healthy?
+  - id: IntegrationRuntimes_ListAuthKeys
+    intent: List an integration runtime's auth keys
+    question: Which authentication keys are set on my integration runtime?
+  - id: IntegrationRuntimes_RegenerateAuthKey
+    intent: Regenerate an integration runtime's auth key
+    question: How do I rotate the authentication key on an integration runtime?
+  - id: IntegrationRuntimes_DisableInteractiveQuery
+    intent: Disable interactive querying on a runtime
+    question: How do I stop interactive querying on a self-hosted runtime?
+  phrasing_ops: 9
   slug: microsoft-purview-integrationruntimes-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The KafkaConfiguration API from Microsoft Purview — 2 operation(s) for kafkaconfiguration.
   name: Microsoft Purview Kafka Configuration API
+  phrasing_intents:
+  - id: KafkaConfigurations_Get
+    intent: Get a Purview Kafka configuration
+    question: What Kafka configuration is attached to my Purview account?
+  - id: KafkaConfigurations_CreateOrUpdate
+    intent: Create or update a Purview Kafka configuration
+    question: How do I attach a Kafka configuration to my Purview account?
+  - id: KafkaConfigurations_Delete
+    intent: Delete a Purview Kafka configuration
+    question: Can I remove a Kafka configuration from my Purview account?
+  - id: KafkaConfigurations_ListByAccount
+    intent: List Kafka configurations on a Purview account
+    question: Which Kafka configurations are attached to my Purview account?
+  phrasing_ops: 4
   slug: microsoft-purview-kafkaconfiguration-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
   description: The ManagedPrivateEndpoints API from Microsoft Purview — 2 operation(s) for managedprivateendpoints.
   name: Microsoft Purview Managed Private Endpoints API
+  phrasing_intents:
+  - id: ManagedPrivateEndpoints_ListByAccount
+    intent: List managed private endpoints in a managed virtual network
+    question: Which managed private endpoints exist in my Purview managed virtual network?
+  - id: ManagedPrivateEndpoints_Get
+    intent: Get a managed private endpoint
+    question: How do I look up one managed private endpoint by name?
+  - id: ManagedPrivateEndpoints_Delete
+    intent: Delete a managed private endpoint
+    question: How do I remove a managed private endpoint from a managed virtual network?
+  - id: ManagedPrivateEndpoints_CreateOrReplace
+    intent: Create or replace a managed private endpoint
+    question: How do I create a managed private endpoint for Purview scanning?
+  phrasing_ops: 4
   slug: microsoft-purview-managedprivateendpoints-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
   description: The ManagedVirtualNetworks API from Microsoft Purview — 2 operation(s) for managedvirtualnetworks.
   name: Microsoft Purview Managed Virtual Networks API
+  phrasing_intents:
+  - id: ManagedVirtualNetworks_ListByAccount
+    intent: List managed virtual networks
+    question: Which managed virtual networks exist in my Purview account?
+  - id: ManagedVirtualNetworks_Get
+    intent: Get a managed virtual network
+    question: How do I view the settings of one managed virtual network?
+  - id: ManagedVirtualNetworks_CreateOrReplace
+    intent: Create or replace a managed virtual network
+    question: How do I create a managed virtual network for Purview scanning?
+  phrasing_ops: 3
   slug: microsoft-purview-managedvirtualnetworks-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Operation API from Microsoft Purview — 1 operation(s) for operation.
   name: Microsoft Purview Operation API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List Purview management operations
+    question: Which operations does the Purview management client support?
+  phrasing_ops: 1
   slug: microsoft-purview-operation-api
 - baseURL: https://{account-name}.purview.azure.com
   baseurl_source: declared
   description: The PolicyElements API from Microsoft Purview — 1 operation(s) for policyelements.
   name: Microsoft Purview Policy Elements API
+  phrasing_intents:
+  - id: PolicyElements_List
+    intent: List policy elements for a scope
+    question: What policies are defined for a given scope?
+  phrasing_ops: 1
   slug: microsoft-purview-policyelements-api
 - baseURL: https://{account-name}.purview.azure.com
   baseurl_source: declared
   description: The PolicyEvents API from Microsoft Purview — 1 operation(s) for policyevents.
   name: Microsoft Purview Policy Events API
+  phrasing_intents:
+  - id: PolicyEvents_List
+    intent: List policy events for a scope
+    question: What policy events have happened for a given scope?
+  phrasing_ops: 1
   slug: microsoft-purview-policyevents-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PrivateLinkResource API from Microsoft Purview — 2 operation(s) for privatelinkresource.
   name: Microsoft Purview Private Link Resource API
+  phrasing_intents:
+  - id: PrivateLinkResources_ListByAccount
+    intent: List private link resources for a Purview account
+    question: Which resources can I privately link to my Purview account?
+  - id: PrivateLinkResources_GetByGroupId
+    intent: Get a private link resource by group ID
+    question: How do I look up one private link resource by its group ID?
+  phrasing_ops: 2
   slug: microsoft-purview-privatelinkresource-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Provider API from Microsoft Purview — 1 operation(s) for provider.
   name: Microsoft Purview Provider API
+  phrasing_intents:
+  - id: Accounts_CheckNameAvailability
+    intent: Check whether a Purview account name is available
+    question: Is a Purview account name still available to use?
+  phrasing_ops: 1
   slug: microsoft-purview-provider-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
   description: The Scan API from Microsoft Purview — 2 operation(s) for scan.
   name: Microsoft Purview Scan API
+  phrasing_intents:
+  - id: Scans_CreateOrReplace
+    intent: Create or replace a scan on a data source
+    question: How do I create a scan on a data source?
+  - id: Scans_Get
+    intent: Get a scan on a data source
+    question: What is the status of a scan I created on a data source?
+  - id: Scans_Delete
+    intent: Delete a scan from a data source
+    question: How do I delete a scan from a data source?
+  - id: Scans_ListByDataSource
+    intent: List scans on a data source
+    question: Which scans have been run on a data source?
+  phrasing_ops: 4
   slug: microsoft-purview-scan-api
 - baseURL: https://{account-name}.purview.azure.com
   baseurl_source: declared
   description: The Search API from Microsoft Purview — 3 operation(s) for search.
   name: Microsoft Purview Search API
+  phrasing_intents:
+  - id: Discovery_AutoComplete
+    intent: Suggest search terms for discovery
+    question: What autocomplete suggestions come up when I type a data source name?
+  - id: Discovery_Query
+    intent: Search data sources
+    question: How do I search all my data sources for a term?
+  - id: Discovery_Suggest
+    intent: Get search suggestions
+    question: What search suggestions appear when I start typing in discovery?
+  phrasing_ops: 3
   slug: microsoft-purview-search-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
   description: The SystemScanRulesets API from Microsoft Purview — 5 operation(s) for systemscanrulesets.
   name: Microsoft Purview System Scan Rulesets API
+  phrasing_intents:
+  - id: SystemScanRulesets_List
+    intent: List system scan rulesets
+    question: Which system scan rulesets are available for my account?
+  - id: SystemScanRulesets_Get
+    intent: Get a system scan ruleset for a data source
+    question: What rules does Purview use to scan a particular data source type?
+  - id: SystemScanRulesets_GetByVersion
+    intent: Get a system scan ruleset by version
+    question: Can I fetch an older version of a system scan ruleset?
+  - id: SystemScanRulesets_GetLatest
+    intent: Get the latest system scan ruleset version
+    question: What is the newest version of the system scan ruleset?
+  - id: SystemScanRulesets_ListVersionsByDataSource
+    intent: List system scan ruleset versions for a data source
+    question: Which versions of the system scan ruleset exist for a data source?
+  phrasing_ops: 5
   slug: microsoft-purview-systemscanrulesets-api
 - baseURL: https://{account-name}.purview.azure.com
   baseurl_source: declared
   description: The Types API from Microsoft Purview — 2 operation(s) for types.
   name: Microsoft Purview Types API
+  phrasing_intents:
+  - id: Type_GetTermTemplateDefByGuid
+    intent: Get a term template definition by GUID
+    question: How do I look up a term template definition from its GUID?
+  - id: Type_GetTermTemplateDefByName
+    intent: Get a term template definition by name
+    question: How do I find a term template definition by its name?
+  phrasing_ops: 2
   slug: microsoft-purview-types-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Usages API from Microsoft Purview — 1 operation(s) for usages.
   name: Microsoft Purview Usages API
+  phrasing_intents:
+  - id: Usages_Get
+    intent: Get Purview usage quota configuration
+    question: What are the usage quotas for my Purview account in a region?
+  phrasing_ops: 1
   slug: microsoft-purview-usages-api
 - baseURL: https://purview.azure.com/scan
   baseurl_source: declared
@@ -770,6 +1034,20 @@ apis:
   baseurl_source: declared
   description: The Private Endpoint Connection API from Microsoft Purview, for private endpoint connection.
   name: Microsoft Purview Private Endpoint Connection API
+  phrasing_intents:
+  - id: PrivateEndpointConnections_ListByAccount
+    intent: List private endpoint connections on a Purview account
+    question: Which private endpoint connections are attached to my Purview account?
+  - id: PrivateEndpointConnections_Get
+    intent: Get a private endpoint connection
+    question: What is the approval state of one private endpoint connection?
+  - id: PrivateEndpointConnections_CreateOrUpdate
+    intent: Approve or reject a private endpoint connection
+    question: How do I approve a pending private endpoint connection request?
+  - id: PrivateEndpointConnections_Delete
+    intent: Delete a private endpoint connection
+    question: Can I remove a private endpoint connection from my Purview account?
+  phrasing_ops: 4
   slug: microsoft-purview-private-endpoint-connection-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -1202,7 +1480,7 @@ common:
   url: plans/microsoft-purview-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/capabilities/microsoft-purview-capability-edges.yml
-  title: ''
+  title: Microsoft Purview Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-purview-capability-edges.yml
 - group: agent
@@ -1287,62 +1565,62 @@ common:
   url: changelog/microsoft-purview-changelog.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-account-overlay.yaml
-  title: ''
+  title: Microsoft Purview Account API enhancements
   type: Overlay
   url: overlays/microsoft-purview-account-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-catalog-overlay.yaml
-  title: ''
+  title: Microsoft Purview Catalog API enhancements
   type: Overlay
   url: overlays/microsoft-purview-catalog-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-data-map-overlay.yaml
-  title: ''
+  title: Microsoft Purview Data Map API enhancements
   type: Overlay
   url: overlays/microsoft-purview-data-map-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-data-quality-overlay.yaml
-  title: ''
+  title: Microsoft Purview Data Quality API enhancements
   type: Overlay
   url: overlays/microsoft-purview-data-quality-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-data-security-governance-overlay.yaml
-  title: ''
+  title: Microsoft Purview Data Security and Governance API enhancements
   type: Overlay
   url: overlays/microsoft-purview-data-security-governance-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-ediscovery-overlay.yaml
-  title: ''
+  title: Microsoft Purview eDiscovery API enhancements
   type: Overlay
   url: overlays/microsoft-purview-ediscovery-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-information-protection-overlay.yaml
-  title: ''
+  title: Microsoft Purview Information Protection API enhancements
   type: Overlay
   url: overlays/microsoft-purview-information-protection-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-metadata-policies-overlay.yaml
-  title: ''
+  title: Microsoft Purview Metadata Policies API enhancements
   type: Overlay
   url: overlays/microsoft-purview-metadata-policies-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-records-management-overlay.yaml
-  title: ''
+  title: Microsoft Purview Records Management API enhancements
   type: Overlay
   url: overlays/microsoft-purview-records-management-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-scanning-overlay.yaml
-  title: ''
+  title: Microsoft Purview Scanning API enhancements
   type: Overlay
   url: overlays/microsoft-purview-scanning-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-unified-catalog-overlay.yaml
-  title: ''
+  title: Microsoft Purview Unified Catalog API enhancements
   type: Overlay
   url: overlays/microsoft-purview-unified-catalog-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/overlays/microsoft-purview-workflow-overlay.yaml
-  title: ''
+  title: Microsoft Purview Workflow API enhancements
   type: Overlay
   url: overlays/microsoft-purview-workflow-overlay.yaml
 - group: build
@@ -1351,87 +1629,87 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-purview/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-assign-term-to-entities-workflow.yml
-  title: ''
+  title: Microsoft Purview Assign a Glossary Term to Entities
   type: Arazzo
   url: arazzo/microsoft-purview-assign-term-to-entities-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-categorize-glossary-term-workflow.yml
-  title: ''
+  title: Microsoft Purview Categorize a Glossary Term
   type: Arazzo
   url: arazzo/microsoft-purview-categorize-glossary-term-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-classify-entity-workflow.yml
-  title: ''
+  title: Microsoft Purview Classify a Data Asset Entity
   type: Arazzo
   url: arazzo/microsoft-purview-classify-entity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-define-and-apply-classification-type-workflow.yml
-  title: ''
+  title: Microsoft Purview Define a Classification Type and Apply It
   type: Arazzo
   url: arazzo/microsoft-purview-define-and-apply-classification-type-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-define-rule-and-scan-quality-workflow.yml
-  title: ''
+  title: Microsoft Purview Define a Data Quality Rule and Scan
   type: Arazzo
   url: arazzo/microsoft-purview-define-rule-and-scan-quality-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-move-entities-to-collection-workflow.yml
-  title: ''
+  title: Microsoft Purview Move Found Entities into a Collection
   type: Arazzo
   url: arazzo/microsoft-purview-move-entities-to-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-onboard-entity-to-collection-workflow.yml
-  title: ''
+  title: Microsoft Purview Onboard an Entity into a Collection
   type: Arazzo
   url: arazzo/microsoft-purview-onboard-entity-to-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-profile-asset-and-poll-workflow.yml
-  title: ''
+  title: Microsoft Purview Profile a Data Asset and Poll for Results
   type: Arazzo
   url: arazzo/microsoft-purview-profile-asset-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-provision-scan-ruleset-workflow.yml
-  title: ''
+  title: Microsoft Purview Provision a Custom Scan Ruleset
   type: Arazzo
   url: arazzo/microsoft-purview-provision-scan-ruleset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-publish-data-product-workflow.yml
-  title: ''
+  title: Microsoft Purview Publish a Data Product
   type: Arazzo
   url: arazzo/microsoft-purview-publish-data-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-publish-glossary-term-workflow.yml
-  title: ''
+  title: Microsoft Purview Publish a Glossary Term
   type: Arazzo
   url: arazzo/microsoft-purview-publish-glossary-term-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-register-source-and-scan-workflow.yml
-  title: ''
+  title: Microsoft Purview Register a Data Source and Launch a Scan
   type: Arazzo
   url: arazzo/microsoft-purview-register-source-and-scan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-relate-entities-workflow.yml
-  title: ''
+  title: Microsoft Purview Relate Two Catalog Entities
   type: Arazzo
   url: arazzo/microsoft-purview-relate-entities-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-run-and-poll-scan-workflow.yml
-  title: ''
+  title: Microsoft Purview Run a Scan and Poll to Completion
   type: Arazzo
   url: arazzo/microsoft-purview-run-and-poll-scan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-schedule-recurring-scan-workflow.yml
-  title: ''
+  title: Microsoft Purview Schedule a Recurring Scan
   type: Arazzo
   url: arazzo/microsoft-purview-schedule-recurring-scan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-search-and-classify-workflow.yml
-  title: ''
+  title: Microsoft Purview Search and Classify a Found Asset
   type: Arazzo
   url: arazzo/microsoft-purview-search-and-classify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-purview/arazzo/microsoft-purview-trace-asset-lineage-workflow.yml
-  title: ''
+  title: Microsoft Purview Trace Data Asset Lineage
   type: Arazzo
   url: arazzo/microsoft-purview-trace-asset-lineage-workflow.yml
 - group: start
@@ -1507,6 +1785,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/microsoft-purview-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: other
   href: https://artifacts.apis.io/microsoft-purview/privacy/microsoft-purview-privacy-policy.yml
   title: ''
@@ -2276,12 +2558,12 @@ overview: 'Microsoft Purview publishes 16 API contracts, indexed on the [APIs.io
   The Microsoft Purview catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Microsoft Purview''s developer surface includes getting-started guide, pricing, authentication, CLI, changelog, developer portal, documentation, and 75 more developer resources.'
+  Microsoft Purview''s developer surface includes getting-started guide, pricing, authentication, CLI, changelog, developer portal, documentation, and 76 more developer resources.'
 plans:
 - name: Microsoft Purview Plans Pricing
   plan_count: 10
   slug: microsoft-purview-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: Microsoft Purview Rate Limits
@@ -2317,24 +2599,24 @@ scopes:
   summary_line: 8 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 71.5
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 63.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.46
+    uncapped: 68.85
   coverage:
     artifact_dirs: 45
     catalog_earned: 75.8
@@ -2342,7 +2624,7 @@ score:
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.7
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -2350,7 +2632,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 70.0
     operational_transparency: 61.9
-  previous_composite: 71.4
+  previous_composite: 71.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2372,13 +2654,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/microsoft-purview/microsoft-purview-2026-08-17T124207.png
 security:
 - kind: authentication

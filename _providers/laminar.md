@@ -21,33 +21,37 @@ agent_readiness:
     agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: three_quarters
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-12-12'
+  score: 27.8
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Run SELECT-only ClickHouse SQL over a project's observability data via POST /v1/sql/query. Authenticates with a project API key as a bearer token, accepts a query plus typed {name:Type} parameters, an
@@ -74,7 +78,7 @@ common:
   type: ContributionGuide
   url: https://github.com/lmnr-ai/lmnr/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/lmnr-ai/lmnr/blob/main/LICENSE
 - group: auth
@@ -264,17 +268,17 @@ plans:
 - name: Laminar Price Estimates
   plan_count: 0
   slug: laminar-price-estimates
-random_paper: 12
+random_paper: 20
 score:
   band: developing
-  composite: 47.3
+  composite: 47.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 19.5
       weight: 0.15
     - against: base
       contribution: 0.34
@@ -283,7 +287,7 @@ score:
       weight: 0.1
     base: 46.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.3
+    uncapped: 47.63
   coverage:
     artifact_dirs: 28
     catalog_earned: 55.0
@@ -291,7 +295,7 @@ score:
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -302,7 +306,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 47.2
+  previous_composite: 47.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -312,9 +316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -329,7 +333,7 @@ security:
 - kind: domain-security
   name: Laminar Domain Security
   slug: laminar-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: laminar

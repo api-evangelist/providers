@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 79.7
-  scored_at: '2026-12-12'
+  score: 79.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
@@ -108,7 +112,7 @@ common:
   url: packages/blueping-dev-packages.yml
 - group: other
   href: https://artifacts.apis.io/blueping-dev/capabilities/blueping-dev-capability-edges.yml
-  title: ''
+  title: Blueping Business Capability Map
   type: CapabilityMap
   url: capabilities/blueping-dev-capability-edges.yml
 - group: commercial
@@ -269,6 +273,10 @@ common:
   title: ''
   type: Login
   url: https://blueping.dev/login
+- group: build
+  title: ''
+  type: Integrations
+  url: https://blueping.dev/integrations
 - group: operate
   title: ''
   type: Deprecation
@@ -326,19 +334,19 @@ common:
   type: SBOM
   url: https://blueping.dev/sbom.json
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/blueping-dev/blueping-agents
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/blueping-dev/blueping-py
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/blueping-dev/blueping-js
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://blueping.dev/.well-known/agent-skills/index.json
 created: '2026-12-02'
@@ -608,12 +616,12 @@ overview: 'Blueping publishes 2 API contracts indexed on the [APIs.io](https://a
   The Blueping catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Blueping''s developer surface includes CLI, changelog, authentication, support, pricing, signup flow, documentation, and 54 more developer resources.'
+  Blueping''s developer surface includes CLI, changelog, authentication, support, pricing, signup flow, documentation, and 55 more developer resources.'
 plans:
 - name: Blueping Plans Pricing
   plan_count: 4
   slug: blueping-dev-plans-pricing
-random_paper: 14
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 115
@@ -640,14 +648,14 @@ rules:
   slug: blueping-dev-spectral
 score:
   band: exemplar
-  composite: 85.1
+  composite: 84.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 8.1
+      contribution: 7.95
       facet: regulatory
       mean: 15.1
-      score: 69.1
+      score: 68.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -657,15 +665,15 @@ score:
       weight: 0.1
     base: 77.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 85.08
+    uncapped: 84.93
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 84.7
     catalog_earned_first_party: 30.0
     catalog_gap: 30.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 26.0
+  delta: -0.2
   facets:
     access_clarity: 72.3
     contract_governance: 62.9
@@ -679,7 +687,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.1
+  previous_composite: 85.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -695,10 +703,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 69.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 68.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -710,23 +718,23 @@ security:
 - kind: domain-security
   name: Blueping Domain Security
   slug: blueping-dev-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Blueping Vulnerability Disclosure
   slug: blueping-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5
 skills:
-- name: blueping-dev-create-inbox
-  slug: blueping-dev-create-inbox
-- name: blueping-dev-create-org-agent-with-key
-  slug: blueping-dev-create-org-agent-with-key
-- name: blueping-dev-manage-webhooks
-  slug: blueping-dev-manage-webhooks
-- name: blueping-dev-send-and-list-messages
-  slug: blueping-dev-send-and-list-messages
-- name: blueping-dev-send-draft
-  slug: blueping-dev-send-draft
+- name: blueping-cli
+  slug: blueping-cli
+- name: blueping-manage-inboxes
+  slug: blueping-manage-inboxes
+- name: blueping-send-and-reply
+  slug: blueping-send-and-reply
+- name: blueping-verification-codes
+  slug: blueping-verification-codes
+- name: blueping
+  slug: blueping
 slug: blueping-dev
 tags:
 - Company

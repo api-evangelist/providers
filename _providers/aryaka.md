@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 asyncapis:
@@ -82,11 +86,11 @@ common:
   type: Support
   url: https://docs.aryaka.com/space/KNOW/1542320/Contact+Aryaka+Customer+Support
 - group: start
-  title: ''
+  title: MyAryaka customer portal
   type: Login
   url: https://my.aryaka.com/
 - group: company
-  title: ''
+  title: MyAryaka Partner Portal
   type: Partners
   url: https://aryaka.my.site.com/partnercommunity/CommunityLogin
 - group: company
@@ -114,7 +118,7 @@ common:
   type: PrivacyPolicy
   url: https://www.aryaka.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Aryaka Services Description and Terms
   type: Legal
   url: https://www.aryaka.com/services-terms/
 - group: operate
@@ -126,7 +130,7 @@ common:
   type: Careers
   url: https://www.aryaka.com/company/careers/
 - group: auth
-  title: ''
+  title: SOC 2 Type II and ISO 27001 recertification
   type: Compliance
   url: https://www.aryaka.com/blog/aryaka-has-successfully-completed-soc-2-and-iso-27001-recertification-audits/
 - group: agent
@@ -160,7 +164,7 @@ common:
   type: ChangeLog
   url: changelog/aryaka-changelog.yml
 - group: company
-  title: ''
+  title: Forge Global secondary-market listing
   type: Investors
   url: https://forgeglobal.com/aryaka_stock/
 - group: other
@@ -193,21 +197,21 @@ overview: 'Aryaka is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Aryaka''s developer surface includes documentation, getting-started guide, support, engineering blog, FAQ, legal docs, authentication, and 21 more developer resources.'
-random_paper: 17
+random_paper: 33
 score:
   band: thin
-  composite: 35.9
+  composite: 36.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.09
       facet: regulatory
       mean: 20.4
-      score: 20.0
+      score: 21.0
       weight: 0.15
     base: 35.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.86
+    uncapped: 36.01
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -215,7 +219,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -223,7 +227,7 @@ score:
     developer_ergonomics: 39.5
     discoverability: 57.1
     operational_transparency: 14.3
-  previous_composite: 36.1
+  previous_composite: 35.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -238,9 +242,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -255,7 +259,7 @@ security:
 - kind: domain-security
   name: Aryaka Domain Security
   slug: aryaka-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: aryaka
 tags:
 - Company

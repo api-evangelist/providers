@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.7
-  scored_at: '2026-12-12'
+  score: 61.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 0
@@ -527,7 +531,7 @@ apis:
     question: What tracking number did the buyer use for a transaction?
   phrasing_ops: 5
   slug: paypal-trackers-api
-artifact_total: 818
+artifact_total: 819
 asyncapis:
 - description: ''
   name: Paypal Webhooks
@@ -756,6 +760,10 @@ collections:
   name: Paypal Subscriptions Authorizations Webhooks-Lookup API
   slug: open-paypal-webhooks-lookup-api
 common:
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/paypal/AI-Toolkit
 - group: design
   href: https://artifacts.apis.io/paypal/rules/paypal-paypal-rest-api-specifications-spectral-rules.yml
   title: ''
@@ -885,15 +893,15 @@ common:
   url: plans/paypal-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/paypal/capabilities/paypal-capability-edges.yml
-  title: ''
+  title: PayPal Business Capability Map
   type: CapabilityMap
   url: capabilities/paypal-capability-edges.yml
 - group: other
-  title: ''
+  title: Braintree
   type: Subsidiary
   url: https://www.braintreepayments.com/
 - group: other
-  title: ''
+  title: Venmo
   type: Subsidiary
   url: https://venmo.com/
 - group: operate
@@ -1020,10 +1028,6 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/paypal/paypal-rest-api-specifications/blob/90e8041ffe02d80c452d2b476bedd59a8d219bdc/.spectral.yaml
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/paypal/AI-Toolkit
 created: '2024-04-14'
 description: PayPal is a global online payment system that lets individuals and businesses send and receive money electronically. PayPal exposes a broad surface of REST APIs covering payments, orders, subscriptions, invoicing, payouts, disputes, payment tokens, shipping tracking, transaction reporting, partner referrals, payment experience, and webhook notifications.
 examples:
@@ -3114,7 +3118,7 @@ plans:
 - name: PayPal Price Estimates
   plan_count: 0
   slug: paypal-price-estimates
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: PayPal Rate Limits
@@ -3163,14 +3167,14 @@ scopes:
   summary_line: 39 scopes · clientCredentials
 score:
   band: strong
-  composite: 63.9
+  composite: 65.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.03
       facet: regulatory
       mean: 19.5
-      score: 44.6
+      score: 46.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -3178,25 +3182,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.82
+    base: 61.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.88
+    uncapped: 65.17
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 78.5
     catalog_earned_first_party: 12.0
     catalog_gap: 36.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.4
+  delta: 1.3
   facets:
     access_clarity: 70.2
     contract_governance: 30.3
-    contract_quality: 78.3
-    developer_ergonomics: 54.1
+    contract_quality: 78.8
+    developer_ergonomics: 58.6
     discoverability: 71.7
     operational_transparency: 42.9
-  previous_composite: 57.5
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3206,16 +3210,16 @@ score:
       marker_coverage: 78.6
       total: 28
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 44.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 46.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -3237,12 +3241,14 @@ security:
   name: PayPal Trust Center
   slug: paypal-trust-center
   summary_line: PCI DSS (Level 1 service provider), PCI P2PE (Point-to-point encryption for in-person card acceptance), ISO/IEC 27001 (Information Security Management System certification), SOC 1 (gated), SOC 2 Type II (gated)
-skill_count: 8
+skill_count: 9
 skills:
 - name: paypal-authorize-then-capture
   slug: paypal-authorize-then-capture
 - name: paypal-checkout-order
   slug: paypal-checkout-order
+- name: create-order
+  slug: paypal-create-order
 - name: paypal-invoice-send
   slug: paypal-invoice-send
 - name: paypal-payout-batch

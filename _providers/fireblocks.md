@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 255
   human_in_the_loop: 4
@@ -2077,7 +2081,7 @@ common:
   url: https://www.fireblocks.com/
 - group: other
   href: https://artifacts.apis.io/fireblocks/capabilities/fireblocks-capability-edges.yml
-  title: ''
+  title: fireblocks Business Capability Map
   type: CapabilityMap
   url: capabilities/fireblocks-capability-edges.yml
 - group: operate
@@ -2133,11 +2137,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/fireblocks
 - group: docs
-  title: ''
+  title: Fireblocks OpenAPI Spec
   type: OpenAPI
   url: https://github.com/fireblocks/fireblocks-openapi-spec
 - group: docs
-  title: ''
+  title: Fireblocks NCW OpenAPI Spec
   type: OpenAPI
   url: https://github.com/fireblocks/fireblocks-ncw-open-api-spec
 - group: operate
@@ -2189,7 +2193,7 @@ common:
   type: YouTube
   url: https://www.youtube.com/c/Fireblocks
 - group: other
-  title: ''
+  title: Customer Stories
   type: CaseStudies
   url: https://www.fireblocks.com/customer-stories/
 - group: other
@@ -2201,171 +2205,171 @@ common:
   type: Training
   url: https://academy.fireblocks.com/
 - group: build
-  title: ''
+  title: TypeScript / JavaScript SDK
   type: SDKs
   url: https://github.com/fireblocks/fireblocks-sdk-js
 - group: build
-  title: ''
+  title: TypeScript SDK (next-gen)
   type: SDKs
   url: https://github.com/fireblocks/ts-sdk
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/fireblocks/fireblocks-sdk-py
 - group: build
-  title: ''
+  title: Python SDK (next-gen)
   type: SDKs
   url: https://github.com/fireblocks/py-sdk
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/fireblocks/java-sdk
 - group: build
-  title: ''
+  title: EIP-1193 Web3 Provider
   type: SDKs
   url: https://github.com/fireblocks/fireblocks-web3-provider
 - group: build
-  title: ''
+  title: Hardhat plugin
   type: SDKs
   url: https://github.com/fireblocks/hardhat-fireblocks
 - group: build
-  title: ''
+  title: DeFi SDK
   type: SDKs
   url: https://github.com/fireblocks/fireblocks-defi-sdk
 - group: build
-  title: ''
+  title: DeFi Python SDK
   type: SDKs
   url: https://github.com/fireblocks/fireblocks-defi-sdk-py
 - group: build
-  title: ''
+  title: JSON-RPC adapter
   type: SDKs
   url: https://github.com/fireblocks/fireblocks-json-rpc
 - group: build
-  title: ''
+  title: Solana Web3.js adapter
   type: SDKs
   url: https://github.com/fireblocks/solana-web3-adapter
 - group: build
-  title: ''
+  title: XRPL SDK
   type: SDKs
   url: https://github.com/fireblocks/fireblocks-xrp-sdk
 - group: build
-  title: ''
+  title: Hedera SDK
   type: SDKs
   url: https://github.com/fireblocks/hbar-fireblocks-sdk
 - group: build
-  title: ''
+  title: Cardano RAW SDK
   type: SDKs
   url: https://github.com/fireblocks/cardano-raw-sdk
 - group: build
-  title: ''
+  title: Movement SDK
   type: SDKs
   url: https://github.com/fireblocks/move-fireblocks-sdk
 - group: build
-  title: ''
+  title: Stacks SDK
   type: SDKs
   url: https://github.com/fireblocks/stacks-fireblocks-sdk
 - group: build
-  title: ''
+  title: Seismic SDK
   type: SDKs
   url: https://github.com/fireblocks/seismic-sdk
 - group: build
-  title: ''
+  title: Fireblocks CLI
   type: CLI
   url: https://github.com/fireblocks/fireblocks-cli
 - group: build
-  title: ''
+  title: Fireblocks CLI (Homebrew tap)
   type: CLI
   url: https://github.com/fireblocks/homebrew-fireblocks-cli
 - group: build
-  title: ''
+  title: Fireblocks Recovery Utility
   type: Tools
   url: https://github.com/fireblocks/recovery
 - group: build
-  title: ''
+  title: Key Recovery Tool
   type: Tools
   url: https://github.com/fireblocks/fireblocks-key-recovery-tool
 - group: build
-  title: ''
+  title: On-prem agent for external key management
   type: Tools
   url: https://github.com/fireblocks/fireblocks-agent
 - group: build
-  title: ''
+  title: Fireblocks MCP Server
   type: Tools
   url: https://github.com/fireblocks/fireblocks-mcp
 - group: build
-  title: ''
+  title: x402 Payment Facilitator
   type: Tools
   url: https://github.com/fireblocks/x402-facilitator
 - group: build
-  title: ''
+  title: x402 Payment Agent
   type: Tools
   url: https://github.com/fireblocks/x402-agent
 - group: build
-  title: ''
+  title: MPC Cryptography Library
   type: Tools
   url: https://github.com/fireblocks/mpc-lib
 - group: build
-  title: ''
+  title: Developers Hub (mono-repo of snippets)
   type: CodeExamples
   url: https://github.com/fireblocks/developers-hub
 - group: build
-  title: ''
+  title: Retail Demo Application
   type: CodeExamples
   url: https://github.com/fireblocks/retail-demo
 - group: build
-  title: ''
+  title: Tokenization Lab
   type: CodeExamples
   url: https://github.com/fireblocks/tokenization-lab
 - group: build
-  title: ''
+  title: NCW Web Demo
   type: CodeExamples
   url: https://github.com/fireblocks/ncw-web-demo
 - group: build
-  title: ''
+  title: NCW Web Demo V2
   type: CodeExamples
   url: https://github.com/fireblocks/ncw-web-demo-v2
 - group: build
-  title: ''
+  title: NCW Backend Demo
   type: CodeExamples
   url: https://github.com/fireblocks/ncw-backend-demo
 - group: build
-  title: ''
+  title: NCW Android Demo
   type: CodeExamples
   url: https://github.com/fireblocks/android-ncw-demo
 - group: build
-  title: ''
+  title: NCW iOS SDK
   type: SDKs
   url: https://github.com/fireblocks/ncw-ios-sdk
 - group: build
-  title: ''
+  title: NCW iOS Demo
   type: CodeExamples
   url: https://github.com/fireblocks/ncw-ios-demo
 - group: build
-  title: ''
+  title: React Native NCW SDK
   type: SDKs
   url: https://github.com/fireblocks/react-native-ncw-sdk
 - group: build
-  title: ''
+  title: Embedded Wallets iOS SDK
   type: SDKs
   url: https://github.com/fireblocks/ew-ios-sdk
 - group: build
-  title: ''
+  title: Embedded Wallets Node Demo
   type: CodeExamples
   url: https://github.com/fireblocks/ew-node-demo
 - group: build
-  title: ''
+  title: Embedded Wallets Backend Demo
   type: CodeExamples
   url: https://github.com/fireblocks/ew-backend-demo
 - group: build
-  title: ''
+  title: API Cosigner Callback Handler Boilerplate
   type: CodeExamples
   url: https://github.com/fireblocks/plugin-based-callback-handler
 - group: build
-  title: ''
+  title: BTC RAW TX Validation
   type: CodeExamples
   url: https://github.com/fireblocks/btc_tx_validation
 - group: build
-  title: ''
+  title: ETH RAW TX Validation
   type: CodeExamples
   url: https://github.com/fireblocks/eth_tx_validation
 - group: commercial
@@ -3189,7 +3193,7 @@ plans:
 - name: Fireblocks Price Estimates
   plan_count: 0
   slug: fireblocks-price-estimates
-random_paper: 24
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: Fireblocks Rate Limits
@@ -3220,14 +3224,14 @@ rules:
   slug: fireblocks-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 79.1
+  composite: 79.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: 1.2
       facet: regulatory
       mean: 19.5
-      score: 26.8
+      score: 27.5
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -3235,21 +3239,21 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 72.61
+    base: 72.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.11
+    uncapped: 79.24
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 87.3
     catalog_earned_first_party: 26.0
     catalog_gap: 27.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.0
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 62.9
-    contract_quality: 78.7
+    contract_quality: 78.8
     developer_ergonomics: 79.7
     discoverability: 87.5
     operational_transparency: 64.3
@@ -3258,7 +3262,7 @@ score:
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 68.1
+  previous_composite: 79.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3274,10 +3278,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 27.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

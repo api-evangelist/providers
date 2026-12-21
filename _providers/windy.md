@@ -28,30 +28,34 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-12-12'
+  score: 24.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Windy Agentic Access
+  name: Windy.com Agentic Access
   operation_count: 3
   slug: windy-agentic-access
   summary_line: 3 operations
@@ -67,7 +71,7 @@ apis:
   description: The Webcams API from Windy — 2 operation(s) for webcams.
   name: Windy Webcams API
   slug: windy-webcams-api
-artifact_total: 13
+artifact_total: 18
 collections:
 - collection_type: open
   name: Windy Point Forecast API
@@ -79,6 +83,77 @@ collections:
   name: Windy API
   slug: open-windy
 common:
+- group: design
+  href: https://artifacts.apis.io/windy/rules/windy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/windy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/windy/json-ld/windy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/windy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/windy/vocabulary/windy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/windy-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/windy/data-model/windy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/windy-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/windy/security/windy-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/windy-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/windy/errors/windy-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/windy-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/windy/conformance/windy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/windy-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/windy/well-known/windy-windy-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/windy-windy-security.txt
+- group: auth
+  href: https://artifacts.apis.io/windy/well-known/windy-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/windy-security.txt
+- group: agent
+  href: https://artifacts.apis.io/windy/well-known/windy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/windy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/windy/hosts/windy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/windy-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://api.windy.com/webcams/terms
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://api.windy.com/webcams/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://community.windy.com/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://community.windy.com/category/30/developers
 - group: company
   title: ''
   type: Blog
@@ -113,12 +188,12 @@ common:
   url: https://github.com/windycom
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/windy-com
-- group: company
-  title: ''
   type: Website
   url: https://www.windy.com
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://account.windy.com/agreements/windy-privacy-policy
 - group: docs
   title: ''
   type: Documentation
@@ -138,44 +213,70 @@ common:
   title: ''
   type: FinOps
   url: finops/windy-finops.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Documentation pages are served as JavaScript shells with no machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://api.windy.com/webcams/docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-21'
-description: Windy.com is a weather visualization platform serving high-resolution forecast models, animated weather maps, and a global webcam network. The Windy API exposes three developer products - a Point Forecast API for multi-model numerical weather data at a coordinate, an embeddable Map Forecast API based on Leaflet, and a Webcams API for the world's largest webcam repository.
+description: Windy.com is a weather visualization platform offering high‑resolution forecast models, animated weather maps, and the world’s largest network of webcams. It provides developers with three APIs – a Point Forecast API delivering multi‑model numerical weather data for any coordinate, an embeddable Map Forecast API built on Leaflet for interactive maps, and a Webcams API giving access to live webcam imagery worldwide. The service supports freemium access, detailed documentation, and real‑time weather layers for aviation, marine, and outdoor activities.
 finops:
 - has_sources: true
   method: generated
-  name: Windy Finops
+  name: Windy.com Finops
   primary_unit: ''
   service_category: Analytics
   slug: windy-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/windy.png
+json_schemas:
+- name: PointForecastRequest
+  property_count: 6
+  slug: windy-point-forecast-request
+- name: PointForecastResponse
+  property_count: 3
+  slug: windy-point-forecast-response
+- name: WebcamList
+  property_count: 2
+  slug: windy-webcam-list
+- name: Webcam
+  property_count: 10
+  slug: windy-webcam
+jsonld:
+- class_count: 4
+  name: Windy Context
+  property_count: 21
+  slug: windy-context
 layout: provider
 modified: '2026-10-06'
-name: Windy
+name: Windy.com
 nav: Providers
 network: true
-overview: 'Windy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Point Forecast API and Webcams API. Tagged areas include Weather, Forecast, Maps, Webcams, and Visualization.
+overview: 'Windy.com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Windy Point Forecast API and Windy Webcams API. Tagged areas include Weather, Forecast, Maps, Webcams, and Visualization.
 
 
-  The Windy catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Windy.com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Windy''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
+  Windy.com''s developer surface includes pricing, engineering blog, authentication, documentation, and 24 more developer resources.'
 plans:
-- name: Windy Plans Pricing
+- name: Windy.com Plans Pricing
   plan_count: 6
   slug: windy-plans-pricing
-random_paper: 23
+random_paper: 35
 rate_limits:
 - limit_count: 8
-  name: Windy Rate Limits
+  name: Windy.com Rate Limits
   slug: windy-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 101
   extends:
   - spectral:oas
-  name: Windy API Rules
+  name: Windy.com API Rules
   rule_count: 60
   severity_counts:
     error: 58
@@ -184,15 +285,15 @@ rules:
     warn: 1
   slug: windy-rules
 score:
-  band: thin
-  composite: 30.6
+  band: developing
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -200,56 +301,58 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.93
+    base: 45.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.6
+    uncapped: 46.93
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 47.5
+    artifact_dirs: 30
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 16.3
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 55.0
-    developer_ergonomics: 24.4
-    discoverability: 66.1
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 67.6
+    developer_ergonomics: 33.7
+    discoverability: 76.8
     operational_transparency: 21.4
-  previous_composite: 30.7
+  previous_composite: 30.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/windy/windy-2026-09-02T170810.png
 security:
 - kind: authentication
-  name: Windy Authentication
+  name: Windy.com Authentication
   slug: windy-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Windy Domain Security
+  name: Windy.com Domain Security
   slug: windy-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Windy Vulnerability Disclosure
+  name: Windy.com Vulnerability Disclosure
   slug: windy-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: windy

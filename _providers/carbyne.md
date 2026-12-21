@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -72,13 +76,17 @@ common:
   type: Support
   url: https://carbyne.com/contact/
 - group: operate
-  title: ''
+  title: Customer Portal
   type: HelpCenter
   url: https://carbyne.zendesk.com/hc/en-us/
 - group: company
   title: ''
   type: Partners
   url: https://carbyne.com/partners/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://carbyne.com/cloud-advantage/carbyne-integrations/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -88,7 +96,7 @@ common:
   type: TermsOfService
   url: https://carbyne.com/terms-of-use/
 - group: commercial
-  title: ''
+  title: API Terms of Use
   type: TermsOfService
   url: https://carbyne.com/wp-content/uploads/2023/03/Carbyne-API-Terms-of-Use.final_.3.23.23.pdf
 - group: commercial
@@ -198,8 +206,8 @@ network: true
 overview: 'Carbyne is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Emergency Services, Public Safety, Communications, and Telecommunications.
 
 
-  Carbyne''s developer surface includes engineering blog, support, legal docs, authentication, and 28 more developer resources.'
-random_paper: 12
+  Carbyne''s developer surface includes engineering blog, support, legal docs, authentication, and 29 more developer resources.'
+random_paper: 20
 score:
   band: emerging
   composite: 22.0
@@ -238,8 +246,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 18.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

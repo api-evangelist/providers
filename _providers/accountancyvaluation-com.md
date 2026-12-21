@@ -34,7 +34,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/accountancyvaluation-com/capabilities/accountancyvaluation-com-capability-edges.yml
-  title: ''
+  title: Accountancy Valuation Business Capability Map
   type: CapabilityMap
   url: capabilities/accountancyvaluation-com-capability-edges.yml
 - group: agent
@@ -176,7 +176,7 @@ overview: 'Accountancy Valuation publishes 2 API contracts indexed on the [APIs.
 
 
   Accountancy Valuation''s developer surface includes authentication and 25 more developer resources.'
-random_paper: 27
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 53

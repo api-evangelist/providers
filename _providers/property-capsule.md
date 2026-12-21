@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Property Capsule''s Developer API, announced live on 2020-06-18 in the company''s public release notes: "Our robust API is now live! Now your developers can access PropertyCapsule data outside of our pl'
@@ -57,56 +61,56 @@ common:
   type: DomainSecurity
   url: security/property-capsule-domain-security.yml
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://propertycapsule.com/
 - group: docs
-  title: ''
+  title: Product Details
   type: Documentation
   url: https://propertycapsule.com/details
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: http://support.propertycapsule.com/
 - group: operate
-  title: ''
+  title: Contact
   type: Contact
   url: https://propertycapsule.com/contact
 - group: operate
-  title: ''
+  title: Help Center
   type: HelpCenter
   url: https://propertycapsule.zendesk.com/hc/en-us
 - group: operate
   href: https://artifacts.apis.io/property-capsule/changelog/property-capsule-changelog.yml
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: changelog/property-capsule-changelog.yml
 - group: design
   href: https://artifacts.apis.io/property-capsule/lifecycle/property-capsule-lifecycle.yml
-  title: ''
+  title: Lifecycle
   type: Lifecycle
   url: lifecycle/property-capsule-lifecycle.yml
 - group: commercial
   href: https://artifacts.apis.io/property-capsule/plans/property-capsule-plans-pricing.yml
-  title: ''
+  title: Plans and Pricing
   type: Plans
   url: plans/property-capsule-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/property-capsule/rate-limits/property-capsule-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/property-capsule-rate-limits.yml
 - group: agent
   href: https://artifacts.apis.io/property-capsule/llms/property-capsule-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/property-capsule-llms.txt
 - group: start
-  title: ''
+  title: Enterprise Login
   type: Login
   url: https://admin.propertycapsule.com
 - group: start
-  title: ''
+  title: Retail Marketplace Sign Up
   type: SignUp
   url: https://maps.propertycapsule.com/map/sign-up
 coverage:
@@ -148,18 +152,18 @@ rate_limits:
   slug: property-capsule-rate-limits
 score:
   band: emerging
-  composite: 11.1
+  composite: 11.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
     base: 13.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.12
+    uncapped: 11.45
   coverage:
     artifact_dirs: 9
     catalog_earned: 37.0
@@ -167,7 +171,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
@@ -175,16 +179,16 @@ score:
     developer_ergonomics: 14.0
     discoverability: 66.1
     operational_transparency: 14.3
-  previous_composite: 11.2
+  previous_composite: 11.1
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

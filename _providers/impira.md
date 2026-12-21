@@ -16,7 +16,7 @@ common:
   type: IssueTracker
   url: https://github.com/impira/impira-python/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/impira/impira-python/blob/main/LICENSE
 - group: build
@@ -44,7 +44,7 @@ name: Impira
 nav: Providers
 network: true
 overview: Impira is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Document AI, Intelligent Document Processing, Machine Learning, and Data Extraction.
-random_paper: 26
+random_paper: 2
 screenshot: https://apis.io/screenshots/impira/impira-2026-07-25T222159.png
 slug: impira
 tags:

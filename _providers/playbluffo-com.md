@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.1
-  scored_at: '2026-12-12'
+  score: 9.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API reference for Bluffo game services
@@ -124,21 +128,21 @@ overview: 'Felis AI LLC is listed with 1 API on the [APIs.io](https://apis.io/) 
 
 
   Felis AI LLC''s developer surface includes support, documentation, and 9 more developer resources.'
-random_paper: 12
+random_paper: 0
 score:
   band: emerging
-  composite: 11.7
+  composite: 11.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 7.3
+      score: 6.9
       weight: 0.15
     base: 12.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.7
+    uncapped: 11.64
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -160,7 +164,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 11.8
+  previous_composite: 11.7
   provenance:
     mcp: first-party
   regulatory:
@@ -168,9 +172,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-21'
+  score: 48.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 217
   human_in_the_loop: 6
@@ -160,6 +167,11 @@ apis:
   slug: mahastrategies-com-x402-microproducts-api
 artifact_total: 33
 common:
+- group: other
+  href: https://artifacts.apis.io/mahastrategies-com/capabilities/mahastrategies-com-capability-edges.yml
+  title: mahastrategies-com Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mahastrategies-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mahastrategies-com/mcp/mahastrategies-com-hosted-mcp.yml
   title: ''
@@ -293,6 +305,10 @@ common:
   title: ''
   type: UsageTerms
   url: terms/mahastrategies-com-terms-of-service.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/maha-strategies/maha-mcp-bridge
 created: '2026-10-30'
 description: Maha Strategies LLC develops context and evidence software, publishes research and educational products, and explores new technologies through bounded research and simulation. The company focuses on evidence and provenance systems, AI‑assisted publishing infrastructure, semiconductor and supply‑chain decision research, on‑device artificial intelligence, and educational technology.
 image: https://www.mahastrategies.com/og-master.png
@@ -328,14 +344,14 @@ modified: '2026-10-30'
 name: mahastrategies-com
 nav: Providers
 network: true
-overview: 'mahastrategies-com publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agentic Commerce API, Books API, Buyer Brief API, and 17 more. Tagged areas include Company, Technology, Artificial Intelligence, Research, and Software.
+overview: 'mahastrategies-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Agentic Commerce API, Books API, Buyer Brief API, and 17 more. Tagged areas include Company, Technology, Artificial Intelligence, Research, and Software.
 
 
   The mahastrategies-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  mahastrategies-com''s developer surface includes sandbox, changelog, authentication, documentation, support, pricing, and 23 more developer resources.'
-random_paper: 6
+  mahastrategies-com''s developer surface includes sandbox, changelog, authentication, documentation, support, pricing, and 25 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -351,14 +367,14 @@ rules:
   slug: mahastrategies-com-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 48.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.65
+      contribution: 0.78
       facet: regulatory
       mean: 18.4
-      score: 22.7
+      score: 23.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -366,22 +382,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.02
+    base: 48.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.96
+    uncapped: 48.44
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 59.7
-    developer_ergonomics: 56.4
+    contract_quality: 70.1
+    developer_ergonomics: 55.1
     discoverability: 75.0
     operational_transparency: 28.6
   needs_work:
@@ -390,12 +406,12 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.0
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 20
@@ -406,9 +422,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 22.7
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

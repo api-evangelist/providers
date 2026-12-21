@@ -30,59 +30,114 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.compactif.ai
   baseurl_source: declared
   description: The audio API from Multiverse Computing — 1 operation(s) for audio.
   name: Multiverse Computing Audio API
+  phrasing_intents:
+  - id: create_transcription_v1_audio_transcriptions_post
+    intent: Transcribe an audio file to text
+    question: How do I turn a voice recording into text?
+  phrasing_ops: 1
   slug: multiverse-computing-audio-api
 - baseURL: https://api.compactif.ai
   baseurl_source: declared
   description: The batches API from Multiverse Computing — 3 operation(s) for batches.
   name: Multiverse Computing Batches API
+  phrasing_intents:
+  - id: create_batch_v1_batches_post
+    intent: Submit a batch for async inference
+    question: How do I send a large prompt file to the model for async processing?
+  - id: get_batches_v1_batches_get
+    intent: List batch inference jobs
+    question: Which batch jobs have I submitted for async inference?
+  - id: get_batch_v1_batches__batch_id__get
+    intent: Check a batch job's status
+    question: Has my batch job finished yet?
+  - id: cancel_batch_v1_batches__batch_id__cancel_post
+    intent: Cancel a batch job
+    question: Can I stop a batch job that is still running?
+  phrasing_ops: 4
   slug: multiverse-computing-batches-api
 - baseURL: https://api.compactif.ai
   baseurl_source: declared
   description: The completions API from Multiverse Computing — 2 operation(s) for completions.
   name: Multiverse Computing Completions API
+  phrasing_intents:
+  - id: chat_completions_v1_chat_completions_post
+    intent: Chat with a model over a conversation history
+    question: How do I send a chat history to a model and get a reply?
+  - id: complete_prompt_v1_completions_post
+    intent: Complete a prompt with a model
+    question: How do I get a model to finish a prompt I give it?
+  phrasing_ops: 2
   slug: multiverse-computing-completions-api
 - baseURL: https://api.compactif.ai
   baseurl_source: declared
   description: The files API from Multiverse Computing — 2 operation(s) for files.
   name: Multiverse Computing Files API
+  phrasing_intents:
+  - id: get_file_content_v1_files__file_id__content_get
+    intent: Download a file's raw content
+    question: How do I get the raw bytes of a file I uploaded?
+  - id: post_files_v1_files_post
+    intent: Upload a file
+    question: How do I upload a file to the file store?
+  phrasing_ops: 2
   slug: multiverse-computing-files-api
 - baseURL: https://api.compactif.ai
   baseurl_source: declared
   description: The Model info API from Multiverse Computing — 2 operation(s) for model info.
   name: Multiverse Computing Model info API
+  phrasing_intents:
+  - id: get_model_info_v1_models__model__get
+    intent: Get information about a model
+    question: What does a particular model's information include?
+  - id: get_model_info_list_v1_models_get
+    intent: List available models
+    question: Which models are available to call?
+  phrasing_ops: 2
   slug: multiverse-computing-model-info-api
 - baseURL: https://api.compactif.ai
   baseurl_source: declared
   description: The responses API from Multiverse Computing — 2 operation(s) for responses.
   name: Multiverse Computing Responses API
+  phrasing_intents:
+  - id: get_response_v1_responses__response_id__get
+    intent: Retrieve a stored chatbot response
+    question: How do I fetch a chatbot response I stored earlier?
+  - id: post_responses_v1_responses_post
+    intent: Generate a chatbot response
+    question: How do I get the model to generate a chatbot response?
+  phrasing_ops: 2
   slug: multiverse-computing-responses-api
 artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/multiverse-computing/capabilities/multiverse-computing-capability-edges.yml
-  title: ''
+  title: Multiverse Computing Business Capability Map
   type: CapabilityMap
   url: capabilities/multiverse-computing-capability-edges.yml
 - group: auth
@@ -275,7 +330,7 @@ plans:
 - name: Multiverse Computing Price Estimates
   plan_count: 0
   slug: multiverse-computing-price-estimates
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Multiverse Computing Rate Limits
@@ -295,14 +350,14 @@ rules:
   slug: multiverse-computing-rules
 score:
   band: developing
-  composite: 52.6
+  composite: 52.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -312,7 +367,7 @@ score:
       weight: 0.1
     base: 53.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.64
+    uncapped: 52.81
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -320,7 +375,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
@@ -336,7 +391,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 52.9
+  previous_composite: 52.6
   provenance:
     conformance: derived
     contracts:
@@ -351,9 +406,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

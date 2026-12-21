@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 1
@@ -58,91 +62,322 @@ apis:
   baseurl_source: declared
   description: The Application API from ThreatLocker — 6 operation(s) for application.
   name: ThreatLocker Application API
+  phrasing_intents:
+  - id: getPortalapiApplicationApplicationGetById
+    intent: Get an application by ID
+    question: How do I look up an application by its ID?
+  - id: getPortalapiApplicationApplicationGetForNetworkPolicyProcessById
+    intent: Get an application for network policy
+    question: How do I get an application's details for a network policy process?
+  - id: getPortalapiApplicationApplicationGetResearchDetailsById
+    intent: Get research details for an application
+    question: How do I get research details for an application?
+  - id: getPortalapiApplicationApplicationGetForMaintenanceMode
+    intent: Get maintenance options for an OS
+    question: Which applications can I schedule maintenance for on Windows?
+  - id: postPortalapiApplicationApplicationGetMatchingList
+    intent: Find applications matching a file
+    question: How do I find applications that match a file hash or path?
+  - id: postPortalapiApplicationApplicationGetForApplicationOptions
+    intent: Load application options for a host
+    question: How do I load the application options for a host?
+  phrasing_ops: 6
   slug: threatlocker-application-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The Computer API from ThreatLocker — 21 operation(s) for computer.
   name: ThreatLocker Computer API
+  phrasing_intents:
+  - id: postPortalapiComputerComputerGetByAllParameters
+    intent: Search computers by name, group or action
+    question: How do I find computers in a specific group that are in learning mode?
+  - id: getPortalapiComputerComputerGetForEditById
+    intent: Get a computer's details for editing
+    question: What settings does a specific computer have before I edit it?
+  - id: patchPortalapiComputerComputerUpdateForEdit
+    intent: Update a computer's settings
+    question: How do I change a computer's proxy settings or aliases?
+  - id: postPortalapiComputerComputerUpdateBaselineRescan
+    intent: Rescan a computer's baseline
+    question: How do I force a computer to re-scan its baseline?
+  - id: postPortalapiComputerComputerUpdateShouldRestartByIds
+    intent: Restart the service on selected computers
+    question: How do I restart the ThreatLocker service on several computers at once?
+  - id: postPortalapiComputerComputerUpdateShouldRestartByOrganization
+    intent: Restart the service on all computers in an organization
+    question: How do I restart the service on every computer in an organization?
+  - id: postPortalapiComputerComputerMoveToOtherOrganization
+    intent: Move computers to another organization
+    question: How do I move computers to a different organization?
+  - id: postPortalapiComputerComputerEnableProtection
+    intent: Enable protection on a computer
+    question: Can I turn on protection for a computer through the API?
+  phrasing_ops: 21
   slug: threatlocker-computer-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The ComputerCheckin API from ThreatLocker — 1 operation(s) for computercheckin.
   name: ThreatLocker Computer Checkin API
+  phrasing_intents:
+  - id: postPortalapiComputerCheckinComputerCheckinGetByParameters
+    intent: Get a computer's check-in history
+    question: When did a computer last check in to ThreatLocker?
+  phrasing_ops: 1
   slug: threatlocker-computercheckin-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The ComputerGroup API from ThreatLocker — 4 operation(s) for computergroup.
   name: ThreatLocker Computer Group API
+  phrasing_intents:
+  - id: getPortalapiComputerGroupComputerGroupGetGroupAndComputer
+    intent: Get a computer group with its computers
+    question: Which computers are in a particular computer group?
+  - id: getPortalapiComputerGroupComputerGroupGetDropdownByOrganizationId
+    intent: Get computer groups for an organization
+    question: Which computer groups does ThreatLocker manage for my organization?
+  - id: getPortalapiComputerGroupComputerGroupGetForPermitApplication
+    intent: Get computer groups for a permit application
+    question: Which computer groups can I select for a permit application?
+  - id: getPortalapiComputerGroupComputerGroupGetForDownload
+    intent: Get installers for a computer group
+    question: How do I download installers for a computer group?
+  phrasing_ops: 4
   slug: threatlocker-computergroup-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The MaintenanceMode API from ThreatLocker — 4 operation(s) for maintenancemode.
   name: ThreatLocker Maintenance Mode API
+  phrasing_intents:
+  - id: getPortalapiMaintenanceModeMaintenanceModeGetByComputerId
+    intent: Get a computer's maintenance schedule
+    question: Is a particular computer on maintenance right now?
+  - id: postPortalapiMaintenanceModeMaintenanceModeInsert
+    intent: Add a computer to maintenance
+    question: How do I put a computer into maintenance mode?
+  - id: patchPortalapiMaintenanceModeMaintenanceModeEndById
+    intent: End a computer's maintenance mode
+    question: How do I end maintenance mode on a computer early?
+  - id: postPortalapiMaintenanceModeMaintenanceModeUpdateEndDateTimeForSpecificDate
+    intent: Change a computer's maintenance end date
+    question: Can I push back the end date of maintenance on one computer?
+  phrasing_ops: 4
   slug: threatlocker-maintenancemode-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The OnlineDevices API from ThreatLocker — 1 operation(s) for onlinedevices.
   name: ThreatLocker Online Devices API
+  phrasing_intents:
+  - id: getPortalapiOnlineDevicesOnlineDevicesGetByParameters
+    intent: List online devices
+    question: Which devices are currently online?
+  phrasing_ops: 1
   slug: threatlocker-onlinedevices-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The Organization API from ThreatLocker — 3 operation(s) for organization.
   name: ThreatLocker Organization API
+  phrasing_intents:
+  - id: getPortalapiOrganizationOrganizationGetAuthKeyById
+    intent: Get the organization's auth key
+    question: What is my organization's auth key?
+  - id: postPortalapiOrganizationOrganizationUpdateAuthKeyById
+    intent: Generate a new auth key
+    question: How do I rotate the organization's auth key?
+  - id: getPortalapiOrganizationOrganizationGetForMoveComputers
+    intent: List organizations for moving computers
+    question: Which organizations can I move computers into?
+  phrasing_ops: 3
   slug: threatlocker-organization-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The Policy API from ThreatLocker — 1 operation(s) for policy.
   name: ThreatLocker Policy API
+  phrasing_intents:
+  - id: getPortalapiPolicyPolicyGetById
+    intent: Get a policy by ID
+    question: How do I look up a single policy by its ID?
+  phrasing_ops: 1
   slug: threatlocker-policy-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The Report API from ThreatLocker — 2 operation(s) for report.
   name: ThreatLocker Report API
+  phrasing_intents:
+  - id: getPortalapiReportReportGetByOrganizationId
+    intent: Get report data for an organization
+    question: Can I fetch the report data for one organization?
+  - id: postPortalapiReportReportGetDynamicData
+    intent: Generate report data for a date range
+    question: How do I generate report data for a specific date range?
+  phrasing_ops: 2
   slug: threatlocker-report-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The SaveSearch API from ThreatLocker — 3 operation(s) for savesearch.
   name: ThreatLocker Save Search API
+  phrasing_intents:
+  - id: postPortalapiSaveSearchSaveSearchGetByPage
+    intent: Get a saved search
+    question: How do I fetch the results of a saved search?
+  - id: postPortalapiSaveSearchSaveSearchInsert
+    intent: Save a search
+    question: How do I save a search so I can run it again?
+  - id: deletePortalapiSaveSearchSaveSearchDeleteById
+    intent: Delete a saved search
+    question: How do I delete a saved search?
+  phrasing_ops: 3
   slug: threatlocker-savesearch-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The ScheduledAgentAction API from ThreatLocker — 6 operation(s) for scheduledagentaction.
   name: ThreatLocker Scheduled Agent Action API
+  phrasing_intents:
+  - id: getPortalapiScheduledAgentActionList
+    intent: List scheduled agent actions
+    question: Which scheduled agent actions are set up in ThreatLocker?
+  - id: getPortalapiScheduledAgentActionAppliesTo
+    intent: List valid Applies To records
+    question: Which operating systems can a scheduled agent action apply to?
+  - id: getPortalapiScheduledAgentActionGetForHydration
+    intent: Get a scheduled agent action
+    question: How do I see the details of one scheduled agent action?
+  - id: postPortalapiScheduledAgentActionGetByParameters
+    intent: Filter scheduled agent actions
+    question: Can I sort scheduled agent actions by schedule date?
+  - id: postPortalapiScheduledAgentAction
+    intent: Schedule an agent action
+    question: How do I schedule a version update for my agents?
+  - id: postPortalapiScheduledAgentActionAbort
+    intent: Abort scheduled agent actions
+    question: How do I stop a scheduled agent action before it runs?
+  phrasing_ops: 6
   slug: threatlocker-scheduledagentaction-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The SystemAudit API from ThreatLocker — 3 operation(s) for systemaudit.
   name: ThreatLocker System Audit API
+  phrasing_intents:
+  - id: postPortalapiSystemAuditSystemAuditGetForHealthCenter
+    intent: Search system audit login attempts
+    question: Which users failed to log in to the portal in the last 30 days?
+  - id: getPortalapiSystemAuditSystemAuditGetLoginAttemptFiltersForHealthCenter
+    intent: Get login attempt filters for audit
+    question: Which email addresses and IP addresses have shown up in system audit login attempts?
+  - id: postPortalapiSystemAuditSystemAuditGetByParameters
+    intent: Search system audit records
+    question: Can I search system audit records by username, action or IP address?
+  phrasing_ops: 3
   slug: threatlocker-systemaudit-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The Tag API from ThreatLocker — 3 operation(s) for tag.
   name: ThreatLocker Tag API
+  phrasing_intents:
+  - id: getPortalapiTagTagGetById
+    intent: Look up a tag by ID
+    question: How do I fetch a tag's details when I know its ID?
+  - id: getPortalapiTagTagGetDowndownOptionsByOrganizationId
+    intent: Get dropdown options for tags
+    question: What tags appear in the tag dropdown for my organization?
+  - id: postPortalapiTagTagUpdate
+    intent: Update a tag
+    question: How do I rename an existing tag?
+  phrasing_ops: 3
   slug: threatlocker-tag-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The ThreatLockerVersion API from ThreatLocker — 1 operation(s) for threatlockerversion.
   name: ThreatLocker Threat Locker Version API
+  phrasing_intents:
+  - id: getPortalapiThreatLockerVersionThreatLockerVersionGetForDropdownList
+    intent: List ThreatLocker versions for a dropdown
+    question: Which ThreatLocker versions can I choose from in the portal?
+  phrasing_ops: 1
   slug: threatlocker-threatlockerversion-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The UploadRequest API from ThreatLocker — 2 operation(s) for uploadrequest.
   name: ThreatLocker Upload Request API
+  phrasing_intents:
+  - id: postPortalapiUploadRequestUploadRequestInsert
+    intent: Submit a file for upload
+    question: How do I submit a file to the ThreatLocker portal for upload?
+  - id: postPortalapiUploadRequestUploadRequestGet
+    intent: Look up an upload request
+    question: Has the portal already received an upload request for a file?
+  phrasing_ops: 2
   slug: threatlocker-uploadrequest-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The VDIHyperV API from ThreatLocker — 1 operation(s) for vdihyperv.
   name: ThreatLocker VDI Hyper V API
+  phrasing_intents:
+  - id: postPortalapiVDIHyperVVDIHyperVGetTestingEnvironmentDetails
+    intent: Get details of a VDI Hyper-V testing environment
+    question: What details are available for a VDI Hyper-V testing environment?
+  phrasing_ops: 1
   slug: threatlocker-vdihyperv-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The Action Log API from ThreatLocker — 9 operation(s) for action log.
   name: ThreatLocker Action Log API
+  phrasing_intents:
+  - id: postPortalapiActionLogActionLogGetByParametersV2
+    intent: Search action logs by type and filter
+    question: How do I find every file write or registry change made on a computer?
+  - id: getPortalapiActionLogActionLogGetAllForFileHistory
+    intent: Get file access history for a hostname
+    question: Who was allowed or blocked access to a file on a specific host?
+  - id: getPortalapiActionLogActionLogGetAllForFileHistoryV2
+    intent: List file history for a computer ID
+    question: Can I get the file history for a computer by its ID?
+  - id: getPortalapiActionLogActionLogGetById
+    intent: Get an action log by ID
+    question: How do I look up one action log by its ID?
+  - id: getPortalapiActionLogActionLogGetByIdV2
+    intent: Get an action log by its E ID
+    question: How do I fetch an action log using its E ID?
+  - id: postPortalapiActionLogActionLogGetTestingEnvironmentDetailsById
+    intent: Get testing environment details for a file
+    question: How do I see the testing environment details for a file approval request?
+  - id: postPortalapiActionLogActionLogGetPolicyConditionsForPermitApplication
+    intent: Get policy conditions for a permit request
+    question: What policy conditions apply to a permit application?
+  - id: postPortalapiActionLogActionLogGetSearchString
+    intent: Get a saved search string for action logs
+    question: How do I retrieve the search string saved for a search?
+  phrasing_ops: 9
   slug: threatlocker-action-log-api
 - baseURL: https://portalapi.threatlocker.com/portalapi/
   baseurl_source: declared
   description: The Approval Request API from ThreatLocker — 12 operation(s) for approval request.
   name: ThreatLocker Approval Request API
+  phrasing_intents:
+  - id: getPortalapiApprovalRequestApprovalRequestGetById
+    intent: Get an approval request by ID
+    question: How do I look up one approval request by its ID?
+  - id: getPortalapiApprovalRequestApprovalRequestGetFileDownloadDetailsById
+    intent: Get file download details for an approval request
+    question: How do I get the file download details for an approval request?
+  - id: getPortalapiApprovalRequestApprovalRequestGetPermitApplicationById
+    intent: Get a permit application for an approval request
+    question: How do I see the permit application details behind an approval request?
+  - id: postPortalapiApprovalRequestApprovalRequestPermitApplication
+    intent: Approve a permit application request
+    question: How do I approve a permit application request?
+  - id: getPortalapiApprovalRequestApprovalRequestGetStorageApprovalById
+    intent: Get a storage approval request
+    question: How do I look up a storage approval request by ID?
+  - id: postPortalapiApprovalRequestApprovalRequestPermitStorageApproval
+    intent: Approve a storage approval request
+    question: How do I approve a storage approval request?
+  - id: postPortalapiApprovalRequestApprovalRequestGetByParameters
+    intent: Search approval requests
+    question: How do I find approval requests by status or request type?
+  - id: getPortalapiApprovalRequestApprovalRequestGetCount
+    intent: Count pending approval requests
+    question: How many approval requests are pending?
+  phrasing_ops: 12
   slug: threatlocker-approval-request-api
 artifact_total: 48
 asyncapis:
@@ -219,7 +454,7 @@ common:
   url: https://www.threatlocker.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/threatlocker/capabilities/threatlocker-capability-edges.yml
-  title: ''
+  title: ThreatLocker Business Capability Map
   type: CapabilityMap
   url: capabilities/threatlocker-capability-edges.yml
 - group: agent
@@ -408,7 +643,7 @@ plans:
 - name: ThreatLocker Plans Pricing
   plan_count: 1
   slug: threatlocker-plans-pricing
-random_paper: 0
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -424,14 +659,14 @@ rules:
   slug: threatlocker-rules
 score:
   band: developing
-  composite: 52.8
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -441,7 +676,7 @@ score:
       weight: 0.1
     base: 52.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.8
+    uncapped: 52.93
   coverage:
     artifact_dirs: 36
     catalog_earned: 49.5
@@ -449,7 +684,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -457,7 +692,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 53.1
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -473,9 +708,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -489,7 +724,7 @@ security:
 - kind: domain-security
   name: ThreatLocker Domain Security
   slug: threatlocker-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
   name: ThreatLocker Trust Center
   slug: threatlocker-trust-center

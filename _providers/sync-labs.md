@@ -12,8 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
@@ -24,28 +23,32 @@ agent_readiness:
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
-    idempotency: false
-    markdown_negotiation: true
+    event_surface_described: verified
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: partial
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    openapi_examples: partial
+    operation_distinctiveness: mostly
     oss_agent_tooling: na
-    pagination_ratio: na
+    oss_license_coverage: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: verified
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.7
-  scored_at: '2026-12-12'
+  score: 66.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 10
   slug: sync-labs-agentic-access
   summary_line: 10 operations · 2 acting
-api_count: 1
+api_count: 2
 apis:
 - description: Official Python SDK for integrating the Sync Labs lip-sync API into Python applications. Supports Python 3.8+. Install via pip install syncsdk.
   name: Sync Labs Python SDK
@@ -81,7 +84,116 @@ apis:
   description: Available AI model listing
   name: Sync Labs Models API
   slug: sync-labs-models-api
-artifact_total: 30
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Account API from Sync Labs, for account.
+  name: Sync Labs Account API
+  slug: sync-labs-account-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Analytics API from Sync Labs, for analytics.
+  name: Sync Labs Analytics API
+  slug: sync-labs-analytics-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Asset analysis API from Sync Labs, for asset analysis.
+  name: Sync Labs Asset analysis API
+  slug: sync-labs-asset-analysis-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Audio trims API from Sync Labs, for audio trims.
+  name: Sync Labs Audio trims API
+  slug: sync-labs-audio-trims-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Billing API from Sync Labs, for billing.
+  name: Sync Labs Billing API
+  slug: sync-labs-billing-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Dialogue Edits API from Sync Labs, for dialogue edits.
+  name: Sync Labs Dialogue Edits API
+  slug: sync-labs-dialogue-edits-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Dubbing API from Sync Labs, for dubbing.
+  name: Sync Labs Dubbing API
+  slug: sync-labs-dubbing-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Dubbing drafts API from Sync Labs, for dubbing drafts.
+  name: Sync Labs Dubbing drafts API
+  slug: sync-labs-dubbing-drafts-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Errors API from Sync Labs, for errors.
+  name: Sync Labs Errors API
+  slug: sync-labs-errors-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Feedback API from Sync Labs, for feedback.
+  name: Sync Labs Feedback API
+  slug: sync-labs-feedback-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Generation Health API from Sync Labs, for generation health.
+  name: Sync Labs Generation Health API
+  slug: sync-labs-generation-health-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Generations API from Sync Labs, for generations.
+  name: Sync Labs Generations API
+  slug: sync-labs-generations-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Invitations API from Sync Labs, for invitations.
+  name: Sync Labs Invitations API
+  slug: sync-labs-invitations-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Organizations API from Sync Labs, for organizations.
+  name: Sync Labs Organizations API
+  slug: sync-labs-organizations-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Projects API from Sync Labs, for projects.
+  name: Sync Labs Projects API
+  slug: sync-labs-projects-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Reviewed dubbing API from Sync Labs, for reviewed dubbing.
+  name: Sync Labs Reviewed dubbing API
+  slug: sync-labs-reviewed-dubbing-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Text-to-Speech API from Sync Labs, for text-to-speech.
+  name: Sync Labs Text To Speech API
+  slug: sync-labs-text-to-speech-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Transcriptions API from Sync Labs, for transcriptions.
+  name: Sync Labs Transcriptions API
+  slug: sync-labs-transcriptions-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Usage API from Sync Labs, for usage.
+  name: Sync Labs Usage API
+  slug: sync-labs-usage-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Voices API from Sync Labs, for voices.
+  name: Sync Labs Voices API
+  slug: sync-labs-voices-api
+- baseURL: https://api.sync.so
+  baseurl_source: declared
+  description: The Health Check API from Sync Labs, for health check.
+  name: Sync Labs Health Check API
+  slug: sync-labs-health-check-api
+artifact_total: 58
+asyncapis:
+- description: ''
+  name: Sync Labs Webhooks
+  slug: sync-labs-webhooks
 collections:
 - collection_type: open
   name: Sync Labs Assets API
@@ -99,6 +211,21 @@ collections:
   name: Sync Labs API
   slug: open-sync-labs
 common:
+- group: design
+  href: https://artifacts.apis.io/sync-labs/asyncapi/sync-labs-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/sync-labs-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/sync-labs/conventions/sync-labs-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/sync-labs-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/sync-labs/conventions/sync-labs-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/sync-labs-conventions.yml
 - group: design
   href: https://artifacts.apis.io/sync-labs/rules/sync-labs-rules.yml
   title: ''
@@ -223,7 +350,7 @@ common:
   url: finops/sync-labs-finops.yml
 - group: other
   href: https://artifacts.apis.io/sync-labs/capabilities/sync-labs-capability-edges.yml
-  title: ''
+  title: Sync Labs Business Capability Map
   type: CapabilityMap
   url: capabilities/sync-labs-capability-edges.yml
 - group: agent
@@ -286,7 +413,7 @@ common:
   type: Blog
   url: https://sync.so/blog/rss.xml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/synchronicity-labs/skills
 created: '2026-05-03'
@@ -305,12 +432,21 @@ finops:
   template: false
 image: https://sync.so/favicon.ico
 json_schemas:
+- name: AccountOverviewDto
+  property_count: 14
+  slug: sync-labs-account-overview-dto
 - name: BatchRequest
   property_count: 2
   slug: sync-labs-batch-request
 - name: BatchResponse
   property_count: 8
   slug: sync-labs-batch-response
+- name: DialogueEditJobDto
+  property_count: 20
+  slug: sync-labs-dialogue-edit-job-dto
+- name: GenerationDto
+  property_count: 32
+  slug: sync-labs-generation-dto
 - name: GenerationRequest
   property_count: 9
   slug: sync-labs-generation-request
@@ -323,6 +459,15 @@ json_schemas:
 - name: Model
   property_count: 7
   slug: sync-labs-model
+- name: PaginatedProjectsResponseDto
+  property_count: 2
+  slug: sync-labs-paginated-projects-response-dto
+- name: ProjectDto
+  property_count: 13
+  slug: sync-labs-project-dto
+- name: ReviewProductionDto
+  property_count: 14
+  slug: sync-labs-review-production-dto
 json_structures:
 - name: Sync Labs Generation Structure
   property_count: 0
@@ -341,18 +486,18 @@ modified: '2026-05-19'
 name: Sync Labs
 nav: Providers
 network: true
-overview: 'Sync Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Assets API, Batch API, Generate API, and 3 more. Tagged areas include Artificial Intelligence, Content Localization, Dubbing, Lip Sync, and Media.
+overview: 'Sync Labs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Assets API, Batch API, Generate API, and 24 more. Tagged areas include Artificial Intelligence, Content Localization, Dubbing, Lip Sync, and Media.
 
 
-  The Sync Labs catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Sync Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Sync Labs'' developer surface includes changelog, support, API reference, authentication, documentation, getting-started guide, pricing, and 35 more developer resources.'
+  Sync Labs'' developer surface includes changelog, support, API reference, authentication, documentation, getting-started guide, pricing, and 38 more developer resources.'
 plans:
 - name: Sync Labs Plans Pricing
   plan_count: 5
   slug: sync-labs-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 7
   name: Sync Labs Rate Limits
@@ -383,14 +528,14 @@ rules:
   slug: sync-labs-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.16
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -398,25 +543,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.14
+    base: 53.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.44
+    uncapped: 53.94
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.5
+  delta: 1.5
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 67.8
+    contract_quality: 69.5
     developer_ergonomics: 57.6
     discoverability: 66.7
-    operational_transparency: 26.2
-  previous_composite: 35.9
+    operational_transparency: 33.3
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -424,7 +569,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 25
     mcp: first-party
     skills: derived
   regulatory:
@@ -432,10 +577,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-12-12'
+  score: 40.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -124,7 +128,7 @@ apis:
   description: The Eks Updates API from Amazon EKS — 2 operation(s) for eks updates.
   name: Amazon EKS Eks Updates API
   slug: amazon-eks-updates-api
-artifact_total: 219
+artifact_total: 224
 collections:
 - collection_type: open
   name: Amazon EKS Addons API
@@ -301,7 +305,7 @@ common:
   url: finops/amazon-eks-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-eks/capabilities/amazon-eks-capability-edges.yml
-  title: ''
+  title: Amazon EKS Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-eks-capability-edges.yml
 - group: agent
@@ -406,6 +410,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-eks-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-eks/terms/amazon-eks-terms-of-service.yml
   title: ''
@@ -552,6 +560,17 @@ finops:
   slug: amazon-eks-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-eks.png
+integrations:
+- description: Pull container images from ECR for Kubernetes workloads with native IAM authentication.
+  name: Amazon ECR
+- description: Manage Application and Network Load Balancers for Kubernetes Ingress resources.
+  name: AWS Load Balancer Controller
+- description: Mount EFS file systems as Kubernetes persistent volumes for stateful applications.
+  name: Amazon EFS CSI Driver
+- description: Grant Kubernetes pods fine-grained IAM permissions using OIDC-based service account annotations.
+  name: AWS IAM Roles for Service Accounts
+- description: Collect and analyze metrics, logs, and traces from EKS clusters and workloads.
+  name: Amazon CloudWatch Container Insights
 json_schemas:
 - name: AssociateAccessPolicyRequest
   property_count: 4
@@ -1003,12 +1022,12 @@ overview: 'Amazon EKS is listed with 14 APIs on the [APIs.io](https://apis.io/) 
   The Amazon EKS catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon EKS''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, terms of service, and 56 more developer resources.'
+  Amazon EKS''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, terms of service, and 57 more developer resources.'
 plans:
 - name: Amazon EKS Plans Pricing
   plan_count: 11
   slug: amazon-eks-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Amazon EKS Rate Limits
@@ -1051,14 +1070,14 @@ rules:
   slug: amazon-eks-spectral-rules
 score:
   band: exemplar
-  composite: 73.9
+  composite: 74.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1068,7 +1087,7 @@ score:
       weight: 0.1
     base: 72.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.91
+    uncapped: 74.15
   coverage:
     artifact_dirs: 46
     catalog_earned: 83.0
@@ -1076,7 +1095,7 @@ score:
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.3
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
@@ -1084,7 +1103,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 85.0
     operational_transparency: 54.8
-  previous_composite: 73.7
+  previous_composite: 73.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1100,9 +1119,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

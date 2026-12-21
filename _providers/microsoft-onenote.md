@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 384
   human_in_the_loop: 0
@@ -73,21 +77,80 @@ apis:
   baseurl_source: declared
   description: The Notebooks API from Microsoft OneNote, for notebooks.
   name: Microsoft OneNote Notebooks API
+  phrasing_intents:
+  - id: listNotebooks
+    intent: List my OneNote notebooks
+    question: Which OneNote notebooks do I have?
+  - id: createNotebook
+    intent: Create a OneNote notebook
+    question: How do I create a new notebook in OneNote?
+  - id: getNotebook
+    intent: Get a OneNote notebook
+    question: How do I open a specific notebook in OneNote?
+  phrasing_ops: 3
   slug: microsoft-onenote-notebooks-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Pages API from Microsoft OneNote, for pages.
   name: Microsoft OneNote Pages API
+  phrasing_intents:
+  - id: listSectionPages
+    intent: List pages in a section
+    question: Which pages are in a particular section of my OneNote notebook?
+  - id: createSectionPage
+    intent: Create a page in a section
+    question: How do I add a new page to a section?
+  - id: listPages
+    intent: List my OneNote pages
+    question: What pages do I have across all my notebooks?
+  - id: getPage
+    intent: Get a page's metadata
+    question: What are the metadata details of a page?
+  - id: deletePage
+    intent: Delete a page
+    question: How do I delete a page from my notebook?
+  - id: getPageContent
+    intent: Get a page's HTML content
+    question: How do I read the actual text and markup of a page?
+  - id: updatePageContent
+    intent: Update a page's content
+    question: How do I edit the text of an existing page?
+  phrasing_ops: 7
   slug: microsoft-onenote-pages-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The SectionGroups API from Microsoft OneNote, for sectiongroups.
   name: Microsoft OneNote Section Groups API
+  phrasing_intents:
+  - id: listNotebookSectionGroups
+    intent: List section groups in a notebook
+    question: What section groups are in a particular notebook?
+  - id: createNotebookSectionGroup
+    intent: Create a section group in a notebook
+    question: How do I create a new section group inside a notebook?
+  - id: listSectionGroups
+    intent: List section groups across the account
+    question: Which section groups exist across my whole account?
+  phrasing_ops: 3
   slug: microsoft-onenote-sectiongroups-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Sections API from Microsoft OneNote, for sections.
   name: Microsoft OneNote Sections API
+  phrasing_intents:
+  - id: listNotebookSections
+    intent: List sections in a notebook
+    question: What sections are in a particular notebook?
+  - id: createNotebookSection
+    intent: Create a section in a notebook
+    question: How do I add a new section to a notebook?
+  - id: listSections
+    intent: List my OneNote sections
+    question: Which sections do I have in OneNote?
+  - id: getSection
+    intent: Get a section
+    question: How do I read the details of one section?
+  phrasing_ops: 4
   slug: microsoft-onenote-sections-api
 - baseURL: https://graph.microsoft.com/v1.0/
   baseurl_source: declared
@@ -306,6 +369,10 @@ common:
   title: ''
   type: Support
   url: https://support.microsoft.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: commercial
   href: https://artifacts.apis.io/microsoft-onenote/terms/microsoft-onenote-terms-of-service.yml
   title: ''
@@ -388,12 +455,12 @@ overview: 'Microsoft OneNote publishes 2 API contracts, indexed on the [APIs.io]
   The Microsoft OneNote catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft OneNote''s developer surface includes engineering blog, getting-started guide, authentication, developer portal, documentation, changelog, support, and 39 more developer resources.'
+  Microsoft OneNote''s developer surface includes engineering blog, getting-started guide, authentication, developer portal, documentation, changelog, support, and 40 more developer resources.'
 plans:
 - name: Microsoft OneNote Plans Pricing
   plan_count: 3
   slug: microsoft-onenote-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 6
   name: Microsoft OneNote Rate Limits
@@ -418,14 +485,14 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.9
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -435,15 +502,15 @@ score:
       weight: 0.1
     base: 55.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.86
+    uncapped: 59.02
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
@@ -451,7 +518,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 76.8
     operational_transparency: 69.0
-  previous_composite: 59.2
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -467,9 +534,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

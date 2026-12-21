@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 0
@@ -133,11 +137,51 @@ apis:
   baseurl_source: declared
   description: The Identity Providers API from Amazon WorkSpaces Web — 2 operation(s) for identity providers.
   name: Amazon WorkSpaces Web Identity Providers API
+  phrasing_intents:
+  - id: CreateIdentityProvider
+    intent: Create an identity provider for a web portal
+    question: How do I add a Google or SAML identity provider to a WorkSpaces Web portal?
+  - id: GetIdentityProvider
+    intent: Get a web portal's identity provider
+    question: How do I see which identity provider an existing web portal uses?
+  - id: UpdateIdentityProvider
+    intent: Update a web portal's identity provider
+    question: How do I rename an identity provider on my web portal?
+  - id: DeleteIdentityProvider
+    intent: Delete a web portal's identity provider
+    question: How do I stop a web portal from using an identity provider?
+  - id: ListIdentityProviders
+    intent: List identity providers for a web portal
+    question: Which identity providers are configured for my web portal?
+  phrasing_ops: 5
   slug: amazon-workspaces-web-identity-providers-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
   description: The Ip Access Settings API from Amazon WorkSpaces Web — 2 operation(s) for ip access settings.
   name: Amazon WorkSpaces Web Ip Access Settings API
+  phrasing_intents:
+  - id: CreateIpAccessSettings
+    intent: Create IP access settings
+    question: How do I restrict which IP addresses can reach my web portals?
+  - id: ListIpAccessSettings
+    intent: List IP access settings
+    question: Which IP access settings are configured for my web portals?
+  - id: GetIpAccessSettings
+    intent: Get IP access settings by ARN
+    question: What IP rules does a specific IP access settings resource contain?
+  - id: UpdateIpAccessSettings
+    intent: Update IP access settings
+    question: Can I change the IP rules in existing access settings?
+  - id: DeleteIpAccessSettings
+    intent: Delete IP access settings
+    question: Can I permanently delete an IP access settings resource I no longer need?
+  - id: AssociateIpAccessSettings
+    intent: Associate IP access settings with a portal
+    question: How do I apply IP access settings to a web portal?
+  - id: DisassociateIpAccessSettings
+    intent: Remove IP access settings from a portal
+    question: Can I detach IP access settings from a web portal without deleting the settings?
+  phrasing_ops: 7
   slug: amazon-workspaces-web-ip-access-settings-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
@@ -171,6 +215,11 @@ apis:
   baseurl_source: declared
   description: The Portal Idp API from Amazon WorkSpaces Web — 1 operation(s) for portal idp.
   name: Amazon WorkSpaces Web Portal Idp API
+  phrasing_intents:
+  - id: GetPortalServiceProviderMetadata
+    intent: Get a web portal's service provider metadata
+    question: What service provider metadata does a WorkSpaces Web portal publish for SAML setup?
+  phrasing_ops: 1
   slug: amazon-workspaces-web-portal-idp-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
@@ -350,7 +399,7 @@ apis:
     question: Which secure browser sessions are active on a portal?
   phrasing_ops: 3
   slug: amazon-workspaces-web-sessions-api
-artifact_total: 600
+artifact_total: 605
 collections:
 - collection_type: postman
   name: Amazon WorkSpaces Web BrowserSettings API
@@ -550,7 +599,7 @@ common:
   url: finops/amazon-workspaces-web-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-workspaces-web/capabilities/amazon-workspaces-web-capability-edges.yml
-  title: ''
+  title: Amazon WorkSpaces Web Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-workspaces-web-capability-edges.yml
 - group: build
@@ -640,6 +689,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-workspaces-web-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-workspaces-web/terms/amazon-workspaces-web-terms-of-service.yml
   title: ''
@@ -921,6 +974,17 @@ finops:
   slug: amazon-workspaces-web-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-workspaces-web.png
+integrations:
+- description: Single sign-on integration for WorkSpaces Web portal authentication.
+  name: AWS IAM Identity Center
+- description: User access logging integration to stream session data for analysis.
+  name: Amazon Kinesis
+- description: Encryption key management for browser settings and data at rest.
+  name: AWS KMS
+- description: VPC integration for network isolation of browser sessions.
+  name: Amazon VPC
+- description: Certificate management for trust store and SSL configurations.
+  name: AWS Certificate Manager
 json_schemas:
 - name: AssociateBrowserSettingsRequest
   property_count: 2
@@ -2322,7 +2386,7 @@ overview: 'Amazon WorkSpaces Web is listed with 14 APIs on the [APIs.io](https:/
   The Amazon WorkSpaces Web catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon WorkSpaces Web''s developer surface includes CLI, changelog, getting-started guide, authentication, engineering blog, developer portal, documentation, and 45 more developer resources.'
+  Amazon WorkSpaces Web''s developer surface includes CLI, changelog, getting-started guide, authentication, engineering blog, developer portal, documentation, and 46 more developer resources.'
 plans:
 - name: Amazon WorkSpaces Web Plans Pricing
   plan_count: 12
@@ -2330,7 +2394,7 @@ plans:
 - name: Amazon WorkSpaces Web Price Estimates
   plan_count: 0
   slug: amazon-workspaces-web-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Amazon WorkSpaces Web Rate Limits
@@ -2373,14 +2437,14 @@ rules:
   slug: amazon-workspaces-web-spectral-rules
 score:
   band: exemplar
-  composite: 78.0
+  composite: 78.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2390,7 +2454,7 @@ score:
       weight: 0.1
     base: 75.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.97
+    uncapped: 78.18
   coverage:
     artifact_dirs: 46
     catalog_earned: 87.0
@@ -2411,7 +2475,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.8
+  previous_composite: 78.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2426,9 +2490,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The only public, unauthenticated, machine-readable API surface AiDASH exposes. It is the standard Atlassian Statuspage Status API v2 served from the AiDASH status page, returning JSON for overall stat
@@ -71,7 +75,7 @@ common:
   type: Lifecycle
   url: lifecycle/aidash-lifecycle.yml
 - group: operate
-  title: ''
+  title: AiDASH Status
   type: StatusPage
   url: https://aidash.statuspage.io/
 - group: agent
@@ -81,7 +85,7 @@ common:
   url: llms/aidash-llms.txt
 - group: agent
   href: https://artifacts.apis.io/aidash/well-known/aidash-well-known.yml
-  title: ''
+  title: /.well-known/ probe results (no documents published)
   type: WellKnownProbe
   url: well-known/aidash-well-known.yml
 - group: company
@@ -93,15 +97,15 @@ common:
   type: About
   url: https://www.aidash.com/about/
 - group: other
-  title: ''
+  title: AiDASH Platform
   type: Platform
   url: https://www.aidash.com/platform/
 - group: start
-  title: ''
+  title: Get a Demo
   type: SignUp
   url: https://www.aidash.com/get-a-demo-all/
 - group: operate
-  title: ''
+  title: Contact Us
   type: Support
   url: https://www.aidash.com/contact-us/
 - group: company
@@ -117,7 +121,7 @@ common:
   type: News
   url: https://www.aidash.com/news/
 - group: other
-  title: ''
+  title: Learning Center
   type: Resources
   url: https://www.aidash.com/resources/
 - group: other
@@ -141,7 +145,7 @@ common:
   type: PrivacyPolicy
   url: https://www.aidash.com/policy/privacy-policy/
 - group: auth
-  title: ''
+  title: Security, Compliance and Responsible AI
   type: Compliance
   url: https://www.aidash.com/security-compliance-and-responsible-ai/
 - group: company
@@ -161,7 +165,7 @@ common:
   type: Crunchbase
   url: https://www.crunchbase.com/organization/aidash
 - group: other
-  title: ''
+  title: Forge Global secondary listing
   type: StockMarket
   url: https://forgeglobal.com/aidash_stock/
 - group: commercial
@@ -197,21 +201,21 @@ overview: 'AiDASH is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   AiDASH''s developer surface includes signup flow, support, engineering blog, product news, YouTube channel, and 26 more developer resources.'
-random_paper: 2
+random_paper: 18
 score:
   band: emerging
-  composite: 24.7
+  composite: 25.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.41
       facet: regulatory
       mean: 13.2
-      score: 13.8
+      score: 15.9
       weight: 0.15
     base: 24.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.7
+    uncapped: 25.02
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -219,7 +223,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
@@ -242,9 +246,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

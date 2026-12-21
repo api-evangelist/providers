@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 0
@@ -273,6 +277,14 @@ common:
   title: ''
   type: Pricing
   url: https://apex27.co.uk/estate-agent-software-pricing
+- group: other
+  title: ''
+  type: Features
+  url: https://apex27.co.uk/estate-agent-software-features
+- group: build
+  title: ''
+  type: Integrations
+  url: https://apex27.co.uk/integrations
 - group: operate
   title: ''
   type: ChangeLog
@@ -294,7 +306,7 @@ common:
   type: PrivacyPolicy
   url: https://apex27.co.uk/privacy-policy
 - group: other
-  title: ''
+  title: Acceptable Use Policy
   type: AcceptableUsePolicy
   url: https://apex27.co.uk/acceptable-use-policy
 - group: company
@@ -303,57 +315,57 @@ common:
   url: https://www.linkedin.com/company/apex27
 - group: build
   href: https://artifacts.apis.io/apex27/packages/apex27-packages.yml
-  title: ''
+  title: Client libraries published by Apex27
   type: Packages
   url: packages/apex27-packages.yml
 - group: agent
   href: https://artifacts.apis.io/apex27/llms/apex27-llms.txt
-  title: ''
+  title: llms.txt for Apex27
   type: LLMsTxt
   url: llms/apex27-llms.txt
 - group: design
   href: https://artifacts.apis.io/apex27/conformance/apex27-conformance.yml
-  title: ''
+  title: Standards conformance assessment
   type: Conformance
   url: conformance/apex27-conformance.yml
 - group: design
   href: https://artifacts.apis.io/apex27/errors/apex27-problem-types.yml
-  title: ''
+  title: Observed error catalog
   type: ErrorCatalog
   url: errors/apex27-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/apex27/lifecycle/apex27-lifecycle.yml
-  title: ''
+  title: Versioning, deprecation, SLA and status posture
   type: Lifecycle
   url: lifecycle/apex27-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/apex27/conventions/apex27-conventions.yml
-  title: ''
+  title: Cross-cutting API conventions
   type: Conventions
   url: conventions/apex27-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/apex27/changelog/apex27-changelog.yml
-  title: ''
+  title: Structured CRM changelog
   type: ChangeLog
   url: changelog/apex27-changelog.yml
 - group: design
   href: https://artifacts.apis.io/apex27/data-model/apex27-data-model.yml
-  title: ''
+  title: Derived entity-relationship model
   type: DataModel
   url: data-model/apex27-data-model.yml
 - group: design
   href: https://artifacts.apis.io/apex27/vocabulary/apex27-vocabulary.yml
-  title: ''
+  title: Controlled vocabularies accepted on the wire
   type: Vocabulary
   url: vocabulary/apex27-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/apex27/asyncapi/apex27-webhooks.yml
-  title: ''
+  title: Webhook subscription surface
   type: Webhooks
   url: asyncapi/apex27-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/apex27/skills/_index.yml
-  title: ''
+  title: Packaged agent skills for the marquee Apex27 flows
   type: AgentSkill
   url: skills/_index.yml
 - group: commercial
@@ -396,8 +408,8 @@ overview: 'Apex27 publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The Apex27 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Apex27''s developer surface includes authentication, signup flow, pricing, changelog, engineering blog, support, and 26 more developer resources.'
-random_paper: 3
+  Apex27''s developer surface includes authentication, signup flow, pricing, changelog, engineering blog, support, and 28 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -413,14 +425,14 @@ rules:
   slug: apex27-rules
 score:
   band: thin
-  composite: 35.3
+  composite: 35.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -430,7 +442,7 @@ score:
       weight: 0.1
     base: 35.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.35
+    uncapped: 35.53
   coverage:
     artifact_dirs: 31
     catalog_earned: 42.8
@@ -438,7 +450,7 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -460,7 +472,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.5
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -476,9 +488,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

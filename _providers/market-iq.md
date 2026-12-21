@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -26,20 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -72,7 +79,7 @@ overview: 'Market IQ is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   Market IQ''s developer surface includes support and 3 more developer resources.'
-random_paper: 11
+random_paper: 27
 score:
   band: minimal
   composite: 4.8
@@ -84,9 +91,9 @@ score:
       mean: 20.4
       score: 0.0
       weight: 0.15
-    base: 7.9
+    base: 7.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.84
+    uncapped: 4.82
   coverage:
     artifact_dirs: 4
     catalog_earned: 27.0
@@ -99,18 +106,19 @@ score:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 4.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 0.0
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

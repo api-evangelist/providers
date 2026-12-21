@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 20
 common:
@@ -80,7 +84,7 @@ common:
   type: GitHubOrg
   url: https://github.com/chipsalliance
 - group: other
-  title: ''
+  title: Linux Foundation
   type: ParentOrganization
   url: https://www.linuxfoundation.org/
 - group: start
@@ -108,7 +112,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/chips-alliance/
 - group: commercial
-  title: ''
+  title: Apache License 2.0
   type: License
   url: https://www.apache.org/licenses/LICENSE-2.0
 - group: auth
@@ -116,23 +120,23 @@ common:
   type: AntitrustPolicy
   url: https://chipsalliance.org/antitrust-policy/
 - group: other
-  title: ''
+  title: Projects
   type: Projects
   url: ''
 - group: other
-  title: ''
+  title: MemberTiers
   type: MemberTiers
   url: ''
 - group: other
-  title: ''
+  title: Workgroups
   type: Workgroups
   url: ''
 - group: other
-  title: ''
+  title: Standards
   type: Standards
   url: ''
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/chipsalliance/mjolnir
 created: '2026-03-16'
@@ -175,18 +179,18 @@ rate_limits:
   slug: chips-alliance-rate-limits
 score:
   band: minimal
-  composite: 7.1
+  composite: 7.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.1
       weight: 0.15
     base: 9.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.1
+    uncapped: 7.27
   coverage:
     artifact_dirs: 8
     catalog_earned: 33.0
@@ -194,7 +198,7 @@ score:
     catalog_gap: 82.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
@@ -202,16 +206,16 @@ score:
     developer_ergonomics: 8.6
     discoverability: 48.2
     operational_transparency: 11.9
-  previous_composite: 5.9
+  previous_composite: 7.1
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

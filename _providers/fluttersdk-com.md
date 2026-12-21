@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'FlutterSDK API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-08); not the provider''s own document.'
@@ -136,7 +140,7 @@ overview: 'FlutterSDK is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   FlutterSDK''s developer surface includes CLI, signup flow, API reference, getting-started guide, and 10 more developer resources.'
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 61
@@ -152,18 +156,18 @@ rules:
   slug: fluttersdk-com-rules
 score:
   band: emerging
-  composite: 22.3
+  composite: 22.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.19
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 13.8
       weight: 0.15
     base: 22.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.27
+    uncapped: 22.57
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.8
@@ -171,7 +175,7 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.3
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
@@ -179,7 +183,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 57.1
     operational_transparency: 4.8
-  previous_composite: 21.9
+  previous_composite: 22.3
   provenance:
     conformance: derived
     contracts:
@@ -193,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

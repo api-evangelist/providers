@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -307,7 +311,7 @@ plans:
 - name: SWAPI - Star Wars API Plans Pricing
   plan_count: 1
   slug: swapi-plans-pricing
-random_paper: 16
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: SWAPI - Star Wars API Rate Limits
@@ -338,14 +342,14 @@ rules:
   slug: swapi-spectral-rules
 score:
   band: emerging
-  composite: 21.6
+  composite: 21.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.58
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 4.6
       weight: 0.15
     - against: base
       contribution: 0.21
@@ -354,7 +358,7 @@ score:
       weight: 0.1
     base: 22.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.57
+    uncapped: 21.52
   coverage:
     artifact_dirs: 17
     catalog_earned: 59.5
@@ -373,7 +377,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 21.7
+  previous_composite: 21.6
   provenance:
     agentic_access: derived
     contracts:
@@ -386,9 +390,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

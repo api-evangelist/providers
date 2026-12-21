@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-12-12'
+  score: 30.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 1
@@ -261,7 +265,7 @@ arazzos:
 - description: Create a query session, verify it is active, then close it.
   name: Teradata Session Lifecycle
   slug: teradata-session-lifecycle-workflow
-artifact_total: 133
+artifact_total: 142
 collections:
 - collection_type: postman
   name: Teradata Query Service API
@@ -343,57 +347,57 @@ common:
   url: https://www.postman.com/kinlaneapi/teradata/overview
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-auto-install-node-software-workflow.yml
-  title: ''
+  title: Teradata Auto-Install Node Software
   type: Arazzo
   url: arazzo/teradata-auto-install-node-software-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-build-data-fabric-workflow.yml
-  title: ''
+  title: Teradata Build a Data Fabric
   type: Arazzo
   url: arazzo/teradata-build-data-fabric-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-cancel-running-query-workflow.yml
-  title: ''
+  title: Teradata Cancel a Running Query
   type: Arazzo
   url: arazzo/teradata-cancel-running-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-import-and-verify-system-workflow.yml
-  title: ''
+  title: Teradata Import and Verify a Remote System
   type: Arazzo
   url: arazzo/teradata-import-and-verify-system-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-poll-query-results-workflow.yml
-  title: ''
+  title: Teradata Submit Query and Poll for Results
   type: Arazzo
   url: arazzo/teradata-poll-query-results-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-provision-cross-system-link-workflow.yml
-  title: ''
+  title: Teradata Provision a Cross-System Link
   type: Arazzo
   url: arazzo/teradata-provision-cross-system-link-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-register-system-in-datacenter-workflow.yml
-  title: ''
+  title: Teradata Register a System in a New Data Center
   type: Arazzo
   url: arazzo/teradata-register-system-in-datacenter-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-review-environment-health-workflow.yml
-  title: ''
+  title: Teradata Review QueryGrid Environment Health
   type: Arazzo
   url: arazzo/teradata-review-environment-health-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-run-connectivity-diagnostic-workflow.yml
-  title: ''
+  title: Teradata Run a Connectivity Diagnostic
   type: Arazzo
   url: arazzo/teradata-run-connectivity-diagnostic-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-run-query-session-workflow.yml
-  title: ''
+  title: Teradata Run Query in a Session
   type: Arazzo
   url: arazzo/teradata-run-query-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/teradata/arazzo/teradata-session-lifecycle-workflow.yml
-  title: ''
+  title: Teradata Session Lifecycle
   type: Arazzo
   url: arazzo/teradata-session-lifecycle-workflow.yml
 - group: company
@@ -482,8 +486,12 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/teradata-vocabulary.yaml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.teradata.com/partners
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/Teradata/teradata-mcp-server
 - group: agent
@@ -511,11 +519,11 @@ common:
   type: DataLicense
   url: data-license/teradata-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/teradata/teradata-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/teradata/ai-native-data-products
 created: '2026-04-18'
@@ -558,6 +566,25 @@ finops:
   slug: teradata-finops
   template: true
 image: /assets/icons/teradata.png
+integrations:
+- description: dbt adapter for Teradata Vantage enabling data transformations using dbt workflows.
+  name: dbt
+- description: Airflow provider for orchestrating Teradata data pipeline workflows.
+  name: Apache Airflow
+- description: Dagster integration for Teradata data orchestration and observability.
+  name: Dagster
+- description: Airbyte connector for ELT data pipelines to and from Teradata.
+  name: Airbyte
+- description: Fivetran destination connector for automated data loading into Teradata.
+  name: Fivetran
+- description: MuleSoft connector for integrating Teradata with enterprise application networks.
+  name: MuleSoft
+- description: Dataiku plugin for running analytics within the Teradata Vantage environment.
+  name: Dataiku
+- description: LangChain integration for using Teradata as a vector store and data source in AI applications.
+  name: LangChain
+- description: Teradata support for Apache Iceberg open table format for lakehouse analytics.
+  name: Apache Iceberg
 json_schemas:
 - name: QueryResult
   property_count: 6
@@ -711,7 +738,7 @@ overview: 'Teradata publishes 1 API contract, indexed on the [APIs.io](https://a
   The Teradata catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Teradata''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, training material, and 41 more developer resources.'
+  Teradata''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, training material, and 42 more developer resources.'
 plans:
 - name: Teradata Plans Pricing
   plan_count: 3
@@ -741,7 +768,7 @@ press:
 - date: ''
   title: Teradata Accelerates AI Innovation with More than 150 Enterprise AI Engagements in 2025
   url: https://www.teradata.com/press-releases/2026/teradata-accelerates-150-enterprise-ai-engage
-random_paper: 26
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Teradata Rate Limits
@@ -784,14 +811,14 @@ rules:
   slug: teradata-spectral-rules
 score:
   band: developing
-  composite: 53.5
+  composite: 54.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.81
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 20.5
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -799,21 +826,21 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 51.65
+    base: 51.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.5
+    uncapped: 54.0
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 57.7
+    contract_quality: 57.8
     developer_ergonomics: 75.0
     discoverability: 83.9
     operational_transparency: 21.4
@@ -839,9 +866,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

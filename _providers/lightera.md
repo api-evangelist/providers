@@ -15,7 +15,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Ciena Corporation
   type: Acquirer
   url: https://www.ciena.com/
 created: '2026-07-17'

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 54.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 6
@@ -862,6 +866,32 @@ apis:
   baseurl_source: contract
   description: Jobs in your CloudRanger Account
   name: Druva Jobs API
+  phrasing_intents:
+  - id: getOrganizationsByOrganizationIdAccountsByAccountIdJobCount
+    intent: Count jobs running in an account
+    question: How many jobs are currently running in a CloudRanger account?
+  - id: getOrganizationsByOrganizationIdAccountsByAccountIdJobs
+    intent: List jobs in an account
+    question: What jobs are running in a CloudRanger account?
+  - id: getOrganizationsByOrganizationIdAccountsByAccountIdJobsByJobId
+    intent: Get one job
+    question: How do I see the details of a single job?
+  - id: postOrganizationsByOrganizationIdAccountsByAccountIdJobsByJobIdRetry
+    intent: Retry a failed job
+    question: How do I retry a job that failed?
+  - id: getOrganizationsByOrganizationIdAccountsByAccountIdJobsByJobIdTasks
+    intent: List tasks of a job
+    question: Which tasks make up a job?
+  - id: getOrganizationsByOrganizationIdAccountsByAccountIdJobsByJobIdTasksByTaskId
+    intent: Get one task of a job
+    question: How do I see the details of one task in a job?
+  - id: postOrganizationsByOrganizationIdAccountsByAccountIdJobsByJobIdTasksByTaskIdStepsByStepIdRetry
+    intent: Retry a failed step in a task
+    question: How do I retry just one step of a task?
+  - id: getOrganizationsByOrganizationIdAccountsByAccountIdJobsTagsByTagKey
+    intent: Get a job tag
+    question: What tag key is set on a job?
+  phrasing_ops: 8
   slug: druva-jobs-api
 - baseURL: https://apis.druva.com
   baseurl_source: declared
@@ -1048,6 +1078,26 @@ apis:
   baseurl_source: declared
   description: The PBS API from Druva — 6 operation(s) for pbs.
   name: Druva PBS API
+  phrasing_intents:
+  - id: PBSGetBackupsetsRequest
+    intent: List backup sets for Phoenix Backup Stores
+    question: Which backup sets exist in our Phoenix Backup Stores?
+  - id: PBSListBackupstoreRequest
+    intent: List backup stores
+    question: What backup stores are available in my organization?
+  - id: PBSGetAllJobsReportRequest
+    intent: List all backup store jobs
+    question: What backup, restore and log request jobs have run on my backup stores?
+  - id: PBSGetBackupJobReportRequest
+    intent: List backup jobs
+    question: What backup jobs have run on our Phoenix Backup Stores?
+  - id: PBSGetRestoreJobReportRequest
+    intent: List restore jobs
+    question: What file restores have been run on our Phoenix Backup Stores?
+  - id: PBSGetUploadLogJobReportRequest
+    intent: List upload logs jobs
+    question: What log upload jobs have been run on our Phoenix Backup Stores?
+  phrasing_ops: 6
   slug: druva-pbs-api
 - baseURL: https://apis.druva.com
   baseurl_source: declared
@@ -1854,7 +1904,7 @@ artifact_total: 101
 common:
 - group: other
   href: https://artifacts.apis.io/druva/capabilities/druva-capability-edges.yml
-  title: ''
+  title: Druva Business Capability Map
   type: CapabilityMap
   url: capabilities/druva-capability-edges.yml
 - group: auth
@@ -1910,6 +1960,10 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/druvainc
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.druva.com/partners/ecosystem/technology-alliance-program
 - group: agent
   title: ''
   type: LlmsText
@@ -2130,12 +2184,12 @@ overview: 'Druva publishes 19 API contracts, indexed on the [APIs.io](https://ap
   The Druva catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Druva''s developer surface includes authentication, documentation, API reference, support, GitHub presence, engineering blog, changelog, and 47 more developer resources.'
+  Druva''s developer surface includes authentication, documentation, API reference, support, GitHub presence, engineering blog, changelog, and 48 more developer resources.'
 plans:
 - name: Druva Plans Pricing
   plan_count: 0
   slug: druva-plans-pricing
-random_paper: 14
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Druva Rate Limits
@@ -2160,24 +2214,24 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 59.9
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.0
+      contribution: 3.22
       facet: regulatory
       mean: 13.3
-      score: 33.3
+      score: 34.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 54.81
+    base: 54.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.89
+    uncapped: 57.38
   coverage:
     artifact_dirs: 39
     catalog_earned: 44.5
@@ -2185,11 +2239,11 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.5
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 62.1
+    contract_quality: 62.3
     developer_ergonomics: 61.0
     discoverability: 90.0
     operational_transparency: 40.5
@@ -2199,7 +2253,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.2
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2215,13 +2269,13 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/druva/druva-2026-06-20T180253.png
 security:
 - kind: authentication

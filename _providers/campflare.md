@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Real-time campground availability data at the campsite level across all public campgrounds Campflare tracks. Developers can query current and upcoming availability, inspect amenities (hookups, facilit
@@ -197,25 +201,25 @@ plans:
 - name: Campflare Plans Pricing
   plan_count: 2
   slug: campflare-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Campflare Rate Limits
   slug: campflare-rate-limits
 score:
   band: thin
-  composite: 27.6
+  composite: 27.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -1.15
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 7.4
       weight: 0.15
     base: 28.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.6
+    uncapped: 27.54
   coverage:
     artifact_dirs: 17
     catalog_earned: 45.0
@@ -231,7 +235,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 27.7
+  previous_composite: 27.6
   provenance:
     mcp: first-party
   regulatory:
@@ -239,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

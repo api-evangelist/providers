@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.1
-  scored_at: '2026-12-12'
+  score: 43.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -263,11 +267,6 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/mulesoft-llms.txt
-- group: auth
-  href: https://artifacts.apis.io/mulesoft/well-known/mulesoft-apis-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/mulesoft-apis-security.txt
 - group: agent
   href: https://artifacts.apis.io/mulesoft/well-known/mulesoft-well-known.yml
   title: ''
@@ -329,7 +328,7 @@ common:
   type: Website
   url: https://mulesoft.com
 - group: other
-  title: ''
+  title: Salesforce
   type: ParentCompany
   url: https://apis.io/providers/salesforce/
 - group: agent
@@ -353,52 +352,52 @@ common:
   url: https://www.postman.com/kinlaneapi/mulesoft/overview
 - group: design
   href: https://artifacts.apis.io/mulesoft/arazzo/mulesoft-audit-application-inventory-workflow.yml
-  title: ''
+  title: MuleSoft Audit Application Inventory
   type: Arazzo
   url: arazzo/mulesoft-audit-application-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mulesoft/arazzo/mulesoft-decommission-app-workflow.yml
-  title: ''
+  title: MuleSoft Decommission Application
   type: Arazzo
   url: arazzo/mulesoft-decommission-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mulesoft/arazzo/mulesoft-deploy-app-and-poll-status-workflow.yml
-  title: ''
+  title: MuleSoft Deploy Application and Poll Until Started
   type: Arazzo
   url: arazzo/mulesoft-deploy-app-and-poll-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mulesoft/arazzo/mulesoft-harden-organization-security-workflow.yml
-  title: ''
+  title: MuleSoft Harden Organization Security
   type: Arazzo
   url: arazzo/mulesoft-harden-organization-security-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mulesoft/arazzo/mulesoft-promote-app-between-environments-workflow.yml
-  title: ''
+  title: MuleSoft Promote Application Between Environments
   type: Arazzo
   url: arazzo/mulesoft-promote-app-between-environments-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mulesoft/arazzo/mulesoft-provision-environment-and-deploy-app-workflow.yml
-  title: ''
+  title: MuleSoft Provision Environment and Deploy Application
   type: Arazzo
   url: arazzo/mulesoft-provision-environment-and-deploy-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mulesoft/arazzo/mulesoft-resolve-org-and-list-environments-workflow.yml
-  title: ''
+  title: MuleSoft Resolve Organization and List Environments
   type: Arazzo
   url: arazzo/mulesoft-resolve-org-and-list-environments-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mulesoft/arazzo/mulesoft-teardown-environment-workflow.yml
-  title: ''
+  title: MuleSoft Tear Down Environment
   type: Arazzo
   url: arazzo/mulesoft-teardown-environment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mulesoft/arazzo/mulesoft-update-app-runtime-and-verify-workflow.yml
-  title: ''
+  title: MuleSoft Update Application Runtime and Verify
   type: Arazzo
   url: arazzo/mulesoft-update-app-runtime-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mulesoft/arazzo/mulesoft-upsert-environment-workflow.yml
-  title: ''
+  title: MuleSoft Upsert Environment
   type: Arazzo
   url: arazzo/mulesoft-upsert-environment-workflow.yml
 - group: company
@@ -779,12 +778,12 @@ overview: 'MuleSoft publishes 1 API contract, indexed on the [APIs.io](https://a
   The MuleSoft catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  MuleSoft''s developer surface includes CLI, changelog, pricing, authentication, developer portal, documentation, getting-started guide, and 60 more developer resources.'
+  MuleSoft''s developer surface includes CLI, changelog, pricing, authentication, developer portal, documentation, getting-started guide, and 59 more developer resources.'
 plans:
 - name: MuleSoft Plans Pricing
   plan_count: 4
   slug: mulesoft-plans-pricing
-random_paper: 11
+random_paper: 39
 rate_limits:
 - limit_count: 3
   name: MuleSoft Rate Limits
@@ -832,14 +831,14 @@ scopes:
   summary_line: 14 scopes
 score:
   band: strong
-  composite: 59.8
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -849,15 +848,15 @@ score:
       weight: 0.1
     base: 57.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.84
+    uncapped: 60.21
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 47
     catalog_earned: 52.4
     catalog_earned_first_party: 0.0
     catalog_gap: 62.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
@@ -865,7 +864,7 @@ score:
     developer_ergonomics: 73.3
     discoverability: 61.7
     operational_transparency: 42.9
-  previous_composite: 59.7
+  previous_composite: 59.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -880,9 +879,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

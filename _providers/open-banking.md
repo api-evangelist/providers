@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Unified API to access bank account data across European banks under PSD2. Docs at the developer portal provide usage details but no machine‑readable contract was found.
@@ -56,7 +60,7 @@ artifact_total: 6
 common:
 - group: other
   href: https://artifacts.apis.io/open-banking/capabilities/open-banking-capability-edges.yml
-  title: ''
+  title: Tatic Business Capability Map
   type: CapabilityMap
   url: capabilities/open-banking-capability-edges.yml
 - group: commercial
@@ -178,27 +182,27 @@ description: Tatic ApS operates the open-banking.io platform, providing a unifie
 image: https://open-banking.io/og-image.png
 layout: provider
 modified: '2026-10-18'
-name: Tatic
+name: Open Banking .io
 nav: Providers
 network: true
-overview: 'Tatic is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: 'Open Banking .io is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Tatic API, and 1 more. Tagged areas include Company.
 
 
-  The Tatic catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Open Banking .io catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tatic''s developer surface includes CLI, engineering blog, documentation, getting-started guide, pricing, and 19 more developer resources.'
+  Open Banking .io''s developer surface includes CLI, engineering blog, documentation, getting-started guide, pricing, and 19 more developer resources.'
 plans:
-- name: Tatic Plans Pricing
+- name: Open Banking .io Plans Pricing
   plan_count: 2
   slug: open-banking-plans-pricing
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 51
   extends:
   - spectral:oas
-  name: Tatic API Rules
+  name: Open Banking .io API Rules
   rule_count: 10
   severity_counts:
     error: 8
@@ -208,18 +212,18 @@ rules:
   slug: open-banking-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 34.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     base: 31.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.01
+    uncapped: 34.25
   coverage:
     artifact_dirs: 21
     catalog_earned: 40.8
@@ -227,7 +231,7 @@ score:
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.3
   facets:
     access_clarity: 44.7
     contract_governance: 35.6
@@ -235,7 +239,7 @@ score:
     developer_ergonomics: 41.9
     discoverability: 58.9
     operational_transparency: 9.5
-  previous_composite: 35.4
+  previous_composite: 34.0
   provenance:
     conformance: first-party
     contracts:
@@ -253,9 +257,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -264,11 +268,11 @@ score:
 screenshot: https://apis.io/screenshots/open-banking/open-banking-2026-11-03T140620.png
 security:
 - kind: domain-security
-  name: Tatic Domain Security
+  name: Open Banking .io Domain Security
   slug: open-banking-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tatic Vulnerability Disclosure
+  name: Open Banking .io Vulnerability Disclosure
   slug: open-banking-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: open-banking

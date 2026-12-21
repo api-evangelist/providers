@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.4
-  scored_at: '2026-12-12'
+  score: 50.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 78
   human_in_the_loop: 14
@@ -276,7 +280,7 @@ plans:
 - name: Percia Plans Pricing
   plan_count: 2
   slug: percia-ai-plans-pricing
-random_paper: 7
+random_paper: 35
 rate_limits:
 - limit_count: 2
   name: Percia Rate Limits
@@ -300,33 +304,33 @@ scopes:
   slug: percia-ai-scopes
   summary_line: 12 scopes · authorizationCode
 score:
-  band: exemplar
-  composite: 66.9
+  band: strong
+  composite: 64.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.8
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 27.1
       weight: 0.15
     - against: peer mean
-      contribution: 8.18
+      contribution: 5.4
       facet: upsert
       mean: 7.06
-      score: 88.9
+      score: 61.1
       weight: 0.1
     base: 57.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.94
+    uncapped: 64.27
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.6
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -340,7 +344,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.8
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -355,13 +359,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 88.9
+    score: 61.1
 security:
 - kind: authentication
   name: Percia Authentication

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 5
@@ -478,7 +482,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/celonis/capabilities/celonis-capability-edges.yml
-  title: ''
+  title: Celonis Business Capability Map
   type: CapabilityMap
   url: capabilities/celonis-capability-edges.yml
 - group: other
@@ -685,7 +689,7 @@ overview: 'Celonis publishes 7 API contracts, indexed on the [APIs.io](https://a
 
 
   Celonis'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
-random_paper: 21
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -706,14 +710,14 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 63.2
+  composite: 63.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.59
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 32.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -723,7 +727,7 @@ score:
       weight: 0.1
     base: 61.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.18
+    uncapped: 63.41
   coverage:
     artifact_dirs: 37
     catalog_earned: 44.5
@@ -731,7 +735,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -744,7 +748,7 @@ score:
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.9
+  previous_composite: 63.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -760,9 +764,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

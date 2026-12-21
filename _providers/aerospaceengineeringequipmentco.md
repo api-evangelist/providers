@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Aerospace Engineering Equipment website at a-fsw.com: the route index of the site''s content management system, catalogued as one site surface rather than'
@@ -161,7 +165,7 @@ plans:
 - name: Aerospace Engineering Equipment Plans Pricing
   plan_count: 0
   slug: aerospaceengineeringequipmentco-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Aerospace Engineering Equipment Rate Limits
@@ -172,14 +176,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 15.0
       weight: 0.15
     base: 14.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.45
+    uncapped: 14.5
   coverage:
     artifact_dirs: 22
     catalog_earned: 32.0
@@ -187,7 +191,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
@@ -202,7 +206,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 16.5
+  previous_composite: 14.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -212,9 +216,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -229,7 +233,7 @@ security:
 - kind: domain-security
   name: Aerospace Engineering Equipment Domain Security
   slug: aerospaceengineeringequipmentco-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 skill_count: 2
 skills:
 - name: browse-aee-fsw-catalog

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -143,7 +147,7 @@ common:
   type: ContributionGuide
   url: https://github.com/fluent/fluent-bit/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/fluent/fluent-bit/blob/master/LICENSE
 - group: agent
@@ -176,6 +180,10 @@ common:
   title: ''
   type: Community
   url: https://fluentbit.io/community/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://fluentbit.io/integrations
 - group: company
   title: ''
   type: Blog
@@ -212,12 +220,12 @@ overview: 'Fluent Bit publishes 1 API contract, indexed on the [APIs.io](https:/
   The Fluent Bit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fluent Bit''s developer surface includes documentation, engineering blog, and 17 more developer resources.'
+  Fluent Bit''s developer surface includes documentation, engineering blog, and 18 more developer resources.'
 plans:
 - name: Fluent Bit Plans Pricing
   plan_count: 3
   slug: fluent-bit-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Fluent Bit Rate Limits
@@ -241,10 +249,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.43
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 5.6
       weight: 0.15
     - against: base
       contribution: 7.18
@@ -259,7 +267,7 @@ score:
       weight: 0.1
     base: 28.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.3
+    uncapped: 33.25
   coverage:
     artifact_dirs: 17
     catalog_earned: 42.5
@@ -267,7 +275,7 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
@@ -278,7 +286,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 33.4
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     contracts:
@@ -291,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Podwise provides AI-powered podcast summarization APIs as documented in their developer docs.
@@ -212,7 +216,7 @@ plans:
 - name: Podwise Plans Pricing
   plan_count: 2
   slug: podwise-ai-plans-pricing
-random_paper: 2
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -228,20 +232,20 @@ rules:
   slug: podwise-ai-rules
 score:
   band: thin
-  composite: 38.0
+  composite: 38.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 19.5
       weight: 0.15
     base: 37.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.96
+    uncapped: 38.29
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
@@ -261,7 +265,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.7
+  previous_composite: 38.0
   provenance:
     conformance: derived
     contracts:
@@ -275,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

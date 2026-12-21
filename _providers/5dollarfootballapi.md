@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -367,7 +371,7 @@ plans:
 - name: 5DollarFootballAPI Price Estimates
   plan_count: 0
   slug: 5dollarfootballapi-price-estimates
-random_paper: 8
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -383,18 +387,18 @@ rules:
   slug: 5dollarfootballapi-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 62.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.89
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 34.4
       weight: 0.15
     base: 59.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.88
+    uncapped: 62.75
   coverage:
     artifact_dirs: 37
     catalog_earned: 65.2
@@ -410,7 +414,7 @@ score:
     developer_ergonomics: 39.5
     discoverability: 91.1
     operational_transparency: 42.9
-  previous_composite: 63.1
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -425,9 +429,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

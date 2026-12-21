@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-12-12'
+  score: 38.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -53,7 +57,7 @@ agentic_access:
   operation_count: 75
   slug: azure-service-bus-agentic-access
   summary_line: 75 operations · 44 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://management.azure.com
   baseurl_source: spec
@@ -292,29 +296,7 @@ apis:
     question: Can I remove a private endpoint connection from my namespace?
   phrasing_ops: 4
   slug: azure-service-bus-private-endpoint-connections-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Messages API from Azure Service Bus, for messages.
-  name: Azure Service Bus Messages API
-  phrasing_intents:
-  - id: sendMessage
-    intent: Send a message to a queue or topic
-    question: How do I post a message onto an Azure Service Bus queue over REST?
-  - id: receiveAndDelete
-    intent: Receive and delete the next queued message
-    question: How do I pull the next message off a queue and remove it in one step?
-  - id: peekLockMessage
-    intent: Peek and lock the next message for processing
-    question: How do I read the next message but keep it on the queue until I finish processing it?
-  - id: completeMessage
-    intent: Complete a peek-locked message
-    question: How do I mark a locked message as successfully processed so it leaves the queue?
-  - id: renewLock
-    intent: Renew the lock on a locked message
-    question: How do I extend the lock on a message that is taking a long time to process?
-  phrasing_ops: 5
-  slug: azure-service-bus-messages-api
-artifact_total: 94
+artifact_total: 93
 asyncapis:
 - description: 'Azure Service Bus is a fully managed enterprise message broker with message queues and publish-subscribe topics. This AsyncAPI spec describes the messaging patterns for sending and receiving messages '
   name: Azure Service Bus Messaging
@@ -540,7 +522,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/azure-service-bus/capabilities/azure-service-bus-capability-edges.yml
-  title: ''
+  title: Azure Service Bus Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-service-bus-capability-edges.yml
 - group: operate
@@ -564,7 +546,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Azure/azure-sdk-for-net/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Azure/azure-sdk-for-net/blob/main/LICENSE
 - group: build
@@ -808,7 +790,7 @@ modified: '2026-05-19'
 name: Azure Service Bus
 nav: Providers
 network: true
-overview: 'Azure Service Bus publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Namespaces API, Queues API, Subscriptions API, and 11 more. Tagged areas include Microsoft Azure, Cloud, Enterprise, Message Broker, and Messaging.
+overview: 'Azure Service Bus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Namespaces API, Queues API, Subscriptions API, and 10 more. Tagged areas include Microsoft Azure, Cloud, Enterprise, Message Broker, and Messaging.
 
 
   The Azure Service Bus catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
@@ -819,7 +801,7 @@ plans:
 - name: Azure Service Bus Plans Pricing
   plan_count: 8
   slug: azure-service-bus-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Azure Service Bus Rate Limits
@@ -879,17 +861,17 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 77.1
+  composite: 76.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: base
-      contribution: 3.21
+      contribution: 3.33
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -899,28 +881,28 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 67.93
+    base: 66.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.15
+    uncapped: 76.17
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 48
     catalog_earned: 82.0
     catalog_earned_first_party: 24.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.9
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 64.6
+    contract_quality: 59.7
     developer_ergonomics: 75.0
     discoverability: 75.0
     operational_transparency: 71.4
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 77.0
+  previous_composite: 77.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -928,7 +910,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 13
+      total: 12
     mcp: first-party
     skills: derived
   regulatory:
@@ -936,9 +918,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

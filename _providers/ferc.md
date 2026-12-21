@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -146,12 +150,12 @@ common:
   url: https://www.ferc.gov/news-events/news/decisions-notices?new=
 - group: docs
   href: https://artifacts.apis.io/ferc/openapi/_original/ferc-data-api-openapi.json
-  title: ''
+  title: FERC Open Data API — OpenAPI 3.0 published by FERC
   type: OpenAPI
   url: openapi/_original/ferc-data-api-openapi.json
 - group: docs
   href: https://artifacts.apis.io/ferc/openapi/_ae-authored/ferc-eforms-api-openapi-derived.yml
-  title: ''
+  title: FERC eForms API — OpenAPI 3.1 derived by API Evangelist
   type: OpenAPI
   url: openapi/_ae-authored/ferc-eforms-api-openapi-derived.yml
 - group: other
@@ -206,7 +210,7 @@ common:
   url: lifecycle/ferc-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/ferc/changelog/ferc-changelog.yml
-  title: ''
+  title: FERC eForms XBRL taxonomy release history
   type: ChangeLog
   url: changelog/ferc-changelog.yml
 - group: design
@@ -225,7 +229,7 @@ common:
   type: Sandbox
   url: sandbox/ferc-sandbox.yml
 - group: start
-  title: ''
+  title: No official SDKs — registries probed, community packages recorded
   type: Console
   url: https://data.ferc.gov/developer/apiendpoints/
 - group: agent
@@ -235,12 +239,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/ferc/arazzo/ferc-dataset-discovery-and-retrieval.yml
-  title: ''
+  title: Discover a FERC dataset and retrieve it
   type: Arazzo
   url: arazzo/ferc-dataset-discovery-and-retrieval.yml
 - group: build
   href: https://artifacts.apis.io/ferc/collections/ferc-xbrl-submission-api.postman_collection.json
-  title: ''
+  title: FERC-XBRL submission collection published by FERC
   type: Postman
   url: collections/ferc-xbrl-submission-api.postman_collection.json
 - group: company
@@ -296,7 +300,7 @@ common:
   type: PrivacyPolicy
   url: https://www.ferc.gov/privacy
 - group: auth
-  title: ''
+  title: FERC Vulnerability Disclosure Policy v3.0 (CISA BOD 20-01)
   type: Security
   url: https://www.ferc.gov/media/ferc-vulnerability-disclosure-policy
 - group: auth
@@ -317,11 +321,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/federal-energy-regulatory-commission
 - group: docs
-  title: ''
+  title: eLibrary document repository (web only, no public API)
   type: Documentation
   url: https://www.ferc.gov/ferc-online/elibrary
 - group: docs
-  title: ''
+  title: Electric Quarterly Reports (EQR) — bulk download, no public API
   type: Documentation
   url: https://www.ferc.gov/power-sales-and-markets/electric-quarterly-reports-eqr
 - group: commercial
@@ -376,7 +380,7 @@ overview: 'FERC publishes 2 API contracts, indexed on the [APIs.io](https://apis
 
 
   FERC''s developer surface includes authentication, code examples, changelog, sandbox, developer console, developer portal, documentation, and 43 more developer resources.'
-random_paper: 24
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: FERC Rate Limits
@@ -396,14 +400,14 @@ rules:
   slug: ferc-rules
 score:
   band: developing
-  composite: 51.9
+  composite: 50.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.44
+      contribution: 2.22
       facet: regulatory
       mean: 13.2
-      score: 36.1
+      score: 28.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -413,7 +417,7 @@ score:
       weight: 0.1
     base: 49.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.87
+    uncapped: 50.66
   coverage:
     artifact_dirs: 37
     catalog_earned: 70.8
@@ -421,7 +425,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -1.2
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
@@ -436,7 +440,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.2
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -452,9 +456,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 36.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

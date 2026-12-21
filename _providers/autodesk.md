@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-12-12'
+  score: 46.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 1
@@ -1883,7 +1887,7 @@ common:
   url: finops/autodesk-finops.yml
 - group: other
   href: https://artifacts.apis.io/autodesk/capabilities/autodesk-capability-edges.yml
-  title: ''
+  title: Autodesk Business Capability Map
   type: CapabilityMap
   url: capabilities/autodesk-capability-edges.yml
 - group: build
@@ -1911,7 +1915,7 @@ common:
   type: OAuthScopes
   url: scopes/autodesk-scopes.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/autodesk-platform-services/skills
 - group: company
@@ -2121,87 +2125,87 @@ common:
   url: overlays/autodesk-webhooks-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-two-legged-token-lifecycle-workflow.yml
-  title: ''
+  title: Autodesk Two-Legged Token Lifecycle
   type: Arazzo
   url: arazzo/autodesk-two-legged-token-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-three-legged-user-login-workflow.yml
-  title: ''
+  title: Autodesk Three-Legged User Login
   type: Arazzo
   url: arazzo/autodesk-three-legged-user-login-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-model-translation-workflow.yml
-  title: ''
+  title: Autodesk Upload and Translate a Model for the Viewer
   type: Arazzo
   url: arazzo/autodesk-model-translation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-model-properties-extraction-workflow.yml
-  title: ''
+  title: Autodesk Extract Model Properties
   type: Arazzo
   url: arazzo/autodesk-model-properties-extraction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-oss-signed-url-distribution-workflow.yml
-  title: ''
+  title: Autodesk Distribute an OSS Object via Signed URL
   type: Arazzo
   url: arazzo/autodesk-oss-signed-url-distribution-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-project-file-upload-workflow.yml
-  title: ''
+  title: Autodesk Publish a File into a Project Folder
   type: Arazzo
   url: arazzo/autodesk-project-file-upload-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-item-new-version-workflow.yml
-  title: ''
+  title: Autodesk Add a New Version to an Existing File
   type: Arazzo
   url: arazzo/autodesk-item-new-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-design-automation-workitem-workflow.yml
-  title: ''
+  title: Autodesk Run a Design Automation WorkItem
   type: Arazzo
   url: arazzo/autodesk-design-automation-workitem-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-reality-capture-photoscene-workflow.yml
-  title: ''
+  title: Autodesk Photogrammetry Reconstruction
   type: Arazzo
   url: arazzo/autodesk-reality-capture-photoscene-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-webhook-subscription-workflow.yml
-  title: ''
+  title: Autodesk Subscribe to Events with a Signed Webhook
   type: Arazzo
   url: arazzo/autodesk-webhook-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-acc-project-onboarding-workflow.yml
-  title: ''
+  title: Autodesk Onboard a Project and Its First Member
   type: Arazzo
   url: arazzo/autodesk-acc-project-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-bim360-issue-triage-workflow.yml
-  title: ''
+  title: Autodesk Open, Comment On, and Close a BIM 360 Issue
   type: Arazzo
   url: arazzo/autodesk-bim360-issue-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-flow-graph-evaluation-workflow.yml
-  title: ''
+  title: Autodesk Evaluate a Bifrost Graph in the Cloud
   type: Arazzo
   url: arazzo/autodesk-flow-graph-evaluation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-tandem-element-properties-workflow.yml
-  title: ''
+  title: Autodesk Write Facility Data Back to a Tandem Twin
   type: Arazzo
   url: arazzo/autodesk-tandem-element-properties-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-tandem-iot-stream-workflow.yml
-  title: ''
+  title: Autodesk Push Sensor Readings into a Tandem Stream
   type: Arazzo
   url: arazzo/autodesk-tandem-iot-stream-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-sustainability-carbon-calculation-workflow.yml
-  title: ''
+  title: Autodesk Calculate Embodied Carbon from a Regional Dataset
   type: Arazzo
   url: arazzo/autodesk-sustainability-carbon-calculation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/autodesk/arazzo/autodesk-parameters-collection-setup-workflow.yml
-  title: ''
+  title: Autodesk Define a Shared Parameter in a Collection
   type: Arazzo
   url: arazzo/autodesk-parameters-collection-setup-workflow.yml
 created: '2024-11-13'
@@ -3267,14 +3271,14 @@ scopes:
   summary_line: 15 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 79.0
+  composite: 79.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -3282,9 +3286,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 71.87
+    base: 71.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.99
+    uncapped: 79.14
   coverage:
     artifact_dirs: 50
     catalog_earned: 89.8
@@ -3292,11 +3296,11 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 80.1
+    contract_quality: 80.2
     developer_ergonomics: 72.7
     discoverability: 80.0
     operational_transparency: 90.5
@@ -3305,7 +3309,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.8
+  previous_composite: 79.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3321,9 +3325,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

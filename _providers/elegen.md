@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -60,31 +64,31 @@ common:
   type: Website
   url: https://elegenbio.com/
 - group: start
-  title: ''
+  title: ENFINIA Ordering Portal
   type: Portal
   url: https://ecommerce.elegen.com/
 - group: docs
-  title: ''
+  title: Elegen Support & Product Documentation
   type: Documentation
   url: https://support.elegenbio.com/
 - group: operate
-  title: ''
+  title: Elegen Help Center
   type: Support
   url: https://support.elegenbio.com/
 - group: company
-  title: ''
+  title: Elegen News
   type: Blog
   url: https://elegenbio.com/news/
 - group: build
-  title: ''
+  title: ElegenBio on GitHub
   type: GitHubOrganization
   url: https://github.com/ElegenBio
 - group: commercial
-  title: ''
+  title: ENFINIA GEN II Pricing
   type: Pricing
   url: https://elegenbio.com/technology/gen-ii-pricing-announcement/
 - group: start
-  title: ''
+  title: ENFINIA Portal Sign Up / Login
   type: SignUp
   url: https://ecommerce.elegen.com/auth/login
 - group: commercial
@@ -92,7 +96,7 @@ common:
   type: PrivacyPolicy
   url: https://elegenbio.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Terms and Conditions of Sale
   type: TermsOfService
   url: https://support.elegenbio.com/en/kb/terms-and-conditions-of-sale
 - group: company
@@ -105,7 +109,7 @@ common:
   url: https://x.com/ElegenBio
 - group: agent
   href: https://artifacts.apis.io/elegen/llms/elegen-llms.txt
-  title: ''
+  title: Elegen llms.txt
   type: LLMsTxt
   url: llms/elegen-llms.txt
 - group: other
@@ -126,21 +130,21 @@ overview: 'Elegen is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Elegen''s developer surface includes developer portal, documentation, support, engineering blog, pricing, signup flow, and 10 more developer resources.'
-random_paper: 8
+random_paper: 24
 score:
   band: emerging
-  composite: 18.5
+  composite: 18.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.87
+      contribution: -0.78
       facet: regulatory
       mean: 12.1
-      score: 6.3
+      score: 6.9
       weight: 0.15
     base: 19.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.49
+    uncapped: 18.58
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -148,7 +152,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
@@ -163,16 +167,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.6
+  previous_composite: 18.5
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 6.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

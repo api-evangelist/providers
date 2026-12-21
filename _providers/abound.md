@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -118,11 +122,6 @@ apis:
   description: The W-9 API from Abound — 2 operation(s) for w-9.
   name: Abound W-9 API
   slug: abound-w-9-api
-- baseURL: https://production-api.withabound.com
-  baseurl_source: declared
-  description: The Abound API V4 API from Abound, for abound api v4.
-  name: Abound Abound API V4 API
-  slug: abound-abound-api-v4-api
 arazzos:
 - description: Create a user, collect their Form W-9, then run and read back a real-time TIN verification against the IRS.
   name: Collect a W-9 and verify the payee TIN
@@ -133,7 +132,7 @@ arazzos:
 - description: Run the full 1099-NEC lifecycle - create the document, file it with federal and state authorities, then mail the payee copy.
   name: Create, file and mail a Form 1099-NEC
   slug: abound-file-1099-nec.arazzo
-artifact_total: 68
+artifact_total: 67
 asyncapis:
 - description: 'The Abound webhook event surface: 44 HMAC-signed events covering Users, TIN Verifications, Mailings, Form 1099-INT/K/MISC/NEC and Forms W-9, W-8BEN and W-8BEN-E. Derived from the first-party Fern API '
   name: Abound API v4 - Webhooks
@@ -215,7 +214,7 @@ common:
   url: integrations/abound-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/abound/capabilities/abound-capability-edges.yml
-  title: ''
+  title: Abound Business Capability Map
   type: CapabilityMap
   url: capabilities/abound-capability-edges.yml
 - group: other
@@ -305,17 +304,17 @@ common:
   url: agentic-access/abound-agentic-access.yml
 - group: design
   href: https://artifacts.apis.io/abound/arazzo/abound-collect-w9-and-verify-tin.arazzo.yml
-  title: ''
+  title: Collect a W-9 and verify the payee TIN
   type: Arazzo
   url: arazzo/abound-collect-w9-and-verify-tin.arazzo.yml
 - group: design
   href: https://artifacts.apis.io/abound/arazzo/abound-file-1099-nec.arazzo.yml
-  title: ''
+  title: Create, file and mail a Form 1099-NEC
   type: Arazzo
   url: arazzo/abound-file-1099-nec.arazzo.yml
 - group: design
   href: https://artifacts.apis.io/abound/arazzo/abound-correct-or-void-1099.arazzo.yml
-  title: ''
+  title: Correct or void a filed 1099-NEC
   type: Arazzo
   url: arazzo/abound-correct-or-void-1099.arazzo.yml
 coverage:
@@ -424,14 +423,14 @@ modified: '2026-09-16'
 name: Abound
 nav: Providers
 network: true
-overview: 'Abound publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including 1099-INT API, 1099-K API, 1099-MISC API, and 11 more. Tagged areas include Company, Tax, Tax Compliance, Regulatory Compliance, and Financial Services.
+overview: 'Abound publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including 1099-INT API, 1099-K API, 1099-MISC API, and 10 more. Tagged areas include Company, Tax, Tax Compliance, Regulatory Compliance, and Financial Services.
 
 
   The Abound catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Abound''s developer surface includes authentication, sandbox, and 26 more developer resources.'
-random_paper: 17
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -449,7 +448,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -472,7 +471,7 @@ score:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 14
+      total: 13
     mcp: derived
     skills: derived
   regulatory:
@@ -480,9 +479,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

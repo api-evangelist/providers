@@ -19,7 +19,7 @@ name: Bluedata Software Inc
 nav: Providers
 network: true
 overview: Bluedata Software Inc is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Acquired, Big Data, Containers, and Analytics.
-random_paper: 13
+random_paper: 33
 slug: bluedata-software-inc
 tags:
 - Company

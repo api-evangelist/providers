@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The University of Reading's own SAML identity provider entity, registered in the UK Access Management Federation and published in eduGAIN. entityID https://reading.ac.uk/oala/metadata, OrganizationNam
@@ -90,7 +94,7 @@ artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/university-of-reading/capabilities/university-of-reading-capability-edges.yml
-  title: ''
+  title: University of Reading Business Capability Map
   type: CapabilityMap
   url: capabilities/university-of-reading-capability-edges.yml
 - group: company
@@ -246,7 +250,7 @@ plans:
 - name: University of Reading Plans Pricing
   plan_count: 2
   slug: university-of-reading-plans-pricing
-random_paper: 27
+random_paper: 35
 rate_limits:
 - limit_count: 1
   name: University of Reading Rate Limits
@@ -266,18 +270,18 @@ rules:
   slug: university-of-reading-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 41.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.97
+      contribution: 2.82
       facet: regulatory
       mean: 18.4
-      score: 38.2
+      score: 37.2
       weight: 0.15
     base: 38.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.11
+    uncapped: 40.96
   coverage:
     artifact_dirs: 20
     catalog_earned: 56.5
@@ -301,7 +305,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 41.2
+  previous_composite: 41.1
   provenance:
     conformance: derived
     contracts:
@@ -314,9 +318,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 38.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

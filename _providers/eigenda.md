@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: gRPC API exposed by the EigenDA Disperser. Rollups submit raw blobs to DisperseBlob, then poll GetBlobStatus until the blob is confirmed and dispersed across the operator set. v2 adds GetBlobCommitmen
@@ -121,47 +125,47 @@ common:
   type: SourceCode
   url: https://github.com/Layr-Labs/eigenda
 - group: build
-  title: ''
+  title: EigenDA TypeScript SDK (beta)
   type: SDKs
   url: https://github.com/Layr-Labs/eigenda-sdk
 - group: build
-  title: ''
+  title: EigenDA Rust Tooling
   type: SDKs
   url: https://github.com/Layr-Labs/eigenda-rs
 - group: build
-  title: ''
+  title: EigenDA Rust Client
   type: SDKs
   url: https://github.com/Layr-Labs/eigenda-client-rs
 - group: build
-  title: ''
+  title: EigenLayer Go SDK
   type: SDKs
   url: https://github.com/Layr-Labs/eigensdk-go
 - group: build
-  title: ''
+  title: EigenLayer Rust SDK
   type: SDKs
   url: https://github.com/Layr-Labs/eigensdk-rs
 - group: build
-  title: ''
+  title: EigenDA Proxy
   type: Tools
   url: https://github.com/Layr-Labs/eigenda-proxy
 - group: build
-  title: ''
+  title: EigenDA Orbit SDK (Arbitrum Orbit fork)
   type: Tools
   url: https://github.com/Layr-Labs/eigenda-orbit-sdk
 - group: build
-  title: ''
+  title: EigenDA Orbit Setup Script
   type: Tools
   url: https://github.com/Layr-Labs/eigenda-orbit-setup-script
 - group: build
-  title: ''
+  title: Arbitrum Nitro for EigenDA
   type: Tools
   url: https://github.com/Layr-Labs/nitro
 - group: build
-  title: ''
+  title: EigenDA Operator Setup Guide
   type: Tools
   url: https://github.com/Layr-Labs/eigenda-operator-setup
 - group: build
-  title: ''
+  title: Hokulea (OP Stack EigenDA fault proofs)
   type: Tools
   url: https://github.com/Layr-Labs/hokulea
 - group: build
@@ -219,21 +223,21 @@ overview: 'EigenDA is listed with 5 APIs on the [APIs.io](https://apis.io/) netw
 
 
   EigenDA''s developer surface includes developer portal, documentation, engineering blog, tooling, code examples, support, and 29 more developer resources.'
-random_paper: 17
+random_paper: 37
 score:
   band: emerging
-  composite: 20.2
+  composite: 20.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.93
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 8.9
       weight: 0.15
     base: 21.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.2
+    uncapped: 20.65
   coverage:
     artifact_dirs: 6
     catalog_earned: 35.0
@@ -241,7 +245,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
@@ -256,9 +260,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

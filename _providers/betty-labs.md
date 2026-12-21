@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Spotify
   type: ParentCompany
   url: https://apis.io/providers/spotify/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Betty Labs
 nav: Providers
 network: true
 overview: Betty Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Live Audio, Social Audio, Sports, and Consumer.
-random_paper: 7
+random_paper: 15
 slug: betty-labs
 tags:
 - Company

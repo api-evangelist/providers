@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -27,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://atlas.hellosafe.com/api/v1/travel
@@ -65,11 +70,16 @@ apis:
   description: Coverage gaps and ranked sell arguments from a traveller profile and a bank card.
   name: HelloSafe Coach API
   slug: hellosafe-coach-api
-artifact_total: 6
+artifact_total: 7
 common:
+- group: auth
+  href: https://artifacts.apis.io/hellosafe/security/hellosafe-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/hellosafe-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/hellosafe/capabilities/hellosafe-capability-edges.yml
-  title: ''
+  title: HelloSafe Business Capability Map
   type: CapabilityMap
   url: capabilities/hellosafe-capability-edges.yml
 - group: other
@@ -125,7 +135,7 @@ overview: 'HelloSafe publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   The HelloSafe catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 23
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -141,14 +151,14 @@ rules:
   slug: hellosafe-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 36.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.65
+      contribution: -0.14
       facet: regulatory
       mean: 16.6
-      score: 12.3
+      score: 15.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -158,15 +168,15 @@ score:
       weight: 0.1
     base: 37.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.39
+    uncapped: 36.9
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 34.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.5
   facets:
     access_clarity: 38.3
     contract_governance: 13.6
@@ -174,7 +184,7 @@ score:
     developer_ergonomics: 25.6
     discoverability: 63.3
     operational_transparency: 0.0
-  previous_composite: 35.6
+  previous_composite: 36.4
   provenance:
     contracts:
       callable: 100.0
@@ -187,14 +197,19 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/hellosafe/hellosafe-2026-09-02T145720.png
+security:
+- kind: domain-security
+  name: HelloSafe Domain Security
+  slug: hellosafe-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: hellosafe
 tags:
 - Travel Insurance

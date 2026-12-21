@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Pocus core API is a GraphQL endpoint at https://api.pocus.com/graphql, confirmed live and authoritatively named as POCUS_CORE_API_ENDPOINT in Pocus' own published @pocus/cli package. Introspection
@@ -57,7 +61,7 @@ apis:
 artifact_total: 8
 common:
 - group: other
-  title: ''
+  title: Apollo
   type: ParentCompany
   url: https://apis.io/providers/apollo/
 - group: company
@@ -203,7 +207,7 @@ plans:
 - name: Pocus Plans Pricing
   plan_count: 0
   slug: pocus-plans-pricing
-random_paper: 22
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: Pocus Rate Limits
@@ -215,18 +219,18 @@ scopes:
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 32.8
+  composite: 32.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.8
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 27.1
       weight: 0.15
     base: 31.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.83
+    uncapped: 32.93
   coverage:
     artifact_dirs: 25
     catalog_earned: 37.0
@@ -242,7 +246,7 @@ score:
     developer_ergonomics: 65.1
     discoverability: 75.0
     operational_transparency: 19.0
-  previous_composite: 32.7
+  previous_composite: 32.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -251,9 +255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -91,31 +95,94 @@ apis:
   baseurl_source: declared
   description: Manage API projects within the Sideko platform. Projects organize OpenAPI specifications and the tooling generated from them.
   name: Sideko API Projects API
+  phrasing_intents:
+  - id: listApiProjects
+    intent: List API projects
+    question: Which API projects exist in my organization?
+  - id: createApiProject
+    intent: Create an API project
+    question: How do I create a new API project to hold my OpenAPI specs?
+  - id: getApiProject
+    intent: Get an API project
+    question: What versions and tooling does a particular API project have?
+  - id: updateApiProject
+    intent: Update an API project's metadata
+    question: How do I rename an existing API project?
+  - id: deleteApiProject
+    intent: Delete an API project
+    question: How do I permanently delete an API project and everything in it?
+  phrasing_ops: 5
   slug: sideko-api-projects-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
   description: Manage versioned OpenAPI specifications inside an API project. Each version is the source of truth that drives SDK, MCP, mock-server, and documentation generation.
   name: Sideko API Versions API
+  phrasing_intents:
+  - id: listApiVersions
+    intent: List versions of an API project
+    question: What versions of my API project have been uploaded?
+  - id: createApiVersion
+    intent: Upload a new API version
+    question: How do I upload a new OpenAPI spec to an API project?
+  - id: downloadApiVersionSpec
+    intent: Download an API version's spec
+    question: Can I download the raw OpenAPI spec for an API version?
+  phrasing_ops: 3
   slug: sideko-api-versions-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
   description: Manage API keys and authentication for the Sideko platform.
   name: Sideko Authentication API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List API keys
+    question: Which API keys exist for my organization?
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I generate a new API key for my organization?
+  - id: deleteApiKey
+    intent: Revoke an API key
+    question: How do I permanently revoke an API key?
+  phrasing_ops: 3
   slug: sideko-authentication-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
   description: Publish and manage API documentation sites generated from OpenAPI specifications, including on-brand themes, custom domains, and AI-ready MCP documentation surfaces.
   name: Sideko Documentation API
+  phrasing_intents:
+  - id: listDocumentationSites
+    intent: List an API project's deployed docs sites
+    question: Which documentation sites are deployed for my API project?
+  - id: deployDocumentationSite
+    intent: Deploy documentation for an API version
+    question: How do I publish documentation for a specific API version?
+  phrasing_ops: 2
   slug: sideko-documentation-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
   description: Lint OpenAPI specifications against Sideko's generation-readiness rules and surface errors before SDK, MCP, or mock generation.
   name: Sideko Linting API
+  phrasing_intents:
+  - id: lintApiProject
+    intent: Lint an API project's OpenAPI spec
+    question: Does my API project's OpenAPI spec pass Sideko's linting rules?
+  phrasing_ops: 1
   slug: sideko-linting-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
   description: Generate and manage Model Context Protocol (MCP) servers from an OpenAPI specification so AI agents can call the API through structured MCP tools.
   name: Sideko MCP Generation API
+  phrasing_intents:
+  - id: listMcpGenerations
+    intent: List MCP server generation jobs
+    question: Which Model Context Protocol server generations have run for my API project?
+  - id: triggerMcpGeneration
+    intent: Generate an MCP server for an API version
+    question: How do I generate an MCP server so AI agents can call my API?
+  - id: getMcpGeneration
+    intent: Get an MCP generation job
+    question: Has my MCP server generation finished, and where do I download it?
+  phrasing_ops: 3
   slug: sideko-mcp-generation-api
 - baseURL: https://api.sideko.dev/v1
   baseurl_source: declared
@@ -126,6 +193,17 @@ apis:
   baseurl_source: declared
   description: Trigger and manage SDK generation jobs for the six supported languages Python, TypeScript, Java, Go, C#, and Rust, with optional GitHub Actions and LLM coding-assistant rule files (Claude Code, Cursor
   name: Sideko SDK Generation API
+  phrasing_intents:
+  - id: listSdkGenerations
+    intent: List SDK generation jobs for a project
+    question: Which SDK generation jobs have run for my API project?
+  - id: triggerSdkGeneration
+    intent: Generate an SDK for an API version
+    question: How do I generate an SDK for a specific API version?
+  - id: getSdkGeneration
+    intent: Check an SDK generation job
+    question: Has my SDK generation finished?
+  phrasing_ops: 3
   slug: sideko-sdk-generation-api
 artifact_total: 53
 collections:
@@ -198,7 +276,7 @@ common:
   url: finops/sideko-finops.yml
 - group: other
   href: https://artifacts.apis.io/sideko/capabilities/sideko-capability-edges.yml
-  title: ''
+  title: Sideko Business Capability Map
   type: CapabilityMap
   url: capabilities/sideko-capability-edges.yml
 - group: other
@@ -327,7 +405,7 @@ plans:
 - name: Sideko Price Estimates
   plan_count: 0
   slug: sideko-price-estimates
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 1
   name: Sideko Rate Limits
@@ -358,14 +436,14 @@ rules:
   slug: sideko-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.53
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 11.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -375,15 +453,15 @@ score:
       weight: 0.1
     base: 47.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.0
+    uncapped: 46.23
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 27.3
@@ -391,7 +469,7 @@ score:
     developer_ergonomics: 31.4
     discoverability: 64.3
     operational_transparency: 9.5
-  previous_composite: 46.1
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     contracts:
@@ -404,9 +482,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

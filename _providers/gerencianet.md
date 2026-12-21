@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-12-12'
+  score: 34.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 107
   human_in_the_loop: 1
@@ -1022,7 +1026,7 @@ common:
   url: packages/gerencianet-packages.yml
 - group: other
   href: https://artifacts.apis.io/gerencianet/capabilities/gerencianet-capability-edges.yml
-  title: ''
+  title: Efí Pay (Gerencianet) Business Capability Map
   type: CapabilityMap
   url: capabilities/gerencianet-capability-edges.yml
 - group: agent
@@ -1051,62 +1055,62 @@ common:
   url: https://www.postman.com/kinlaneapi/ef-pay-gerencianet/overview
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-account-onboarding-workflow.yml
-  title: ''
+  title: Efí Account Onboarding
   type: Arazzo
   url: arazzo/gerencianet-account-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-account-webhook-setup-workflow.yml
-  title: ''
+  title: Efí Account Webhook Setup
   type: Arazzo
   url: arazzo/gerencianet-account-webhook-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-bill-payment-workflow.yml
-  title: ''
+  title: Efí Bill Payment by Bar Code
   type: Arazzo
   url: arazzo/gerencianet-bill-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-boleto-charge-issue-workflow.yml
-  title: ''
+  title: Efí Boleto Charge Issue
   type: Arazzo
   url: arazzo/gerencianet-boleto-charge-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-card-charge-refund-workflow.yml
-  title: ''
+  title: Efí Card Charge Refund
   type: Arazzo
   url: arazzo/gerencianet-card-charge-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-charge-qrcode-workflow.yml
-  title: ''
+  title: Efí Pix Immediate Charge to QR Code
   type: Arazzo
   url: arazzo/gerencianet-pix-charge-qrcode-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-charge-revise-workflow.yml
-  title: ''
+  title: Efí Pix Charge Revise
   type: Arazzo
   url: arazzo/gerencianet-pix-charge-revise-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-charge-status-refund-workflow.yml
-  title: ''
+  title: Efí Pix Charge Status and Refund
   type: Arazzo
   url: arazzo/gerencianet-pix-charge-status-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-due-charge-qrcode-workflow.yml
-  title: ''
+  title: Efí Pix Due Charge to QR Code
   type: Arazzo
   url: arazzo/gerencianet-pix-due-charge-qrcode-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-send-cashout-workflow.yml
-  title: ''
+  title: Efí Pix Cash-Out Send
   type: Arazzo
   url: arazzo/gerencianet-pix-send-cashout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-pix-webhook-setup-workflow.yml
-  title: ''
+  title: Efí Pix Webhook Setup
   type: Arazzo
   url: arazzo/gerencianet-pix-webhook-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gerencianet/arazzo/gerencianet-statement-schedule-workflow.yml
-  title: ''
+  title: Efí CNAB Statement Schedule
   type: Arazzo
   url: arazzo/gerencianet-statement-schedule-workflow.yml
 - group: company
@@ -1170,83 +1174,83 @@ common:
   type: Discord
   url: https://discord.gg/efipay
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/efipay/sdk-php-apis-efi
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://github.com/efipay/sdk-node-apis-efi
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/efipay/sdk-python-apis-efi
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/efipay/sdk-java-apis-efi
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/efipay/sdk-go-apis-efi
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/efipay/sdk-ruby-apis-efi
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/efipay/sdk-dotnet-apis-efi
 - group: build
-  title: ''
+  title: TypeScript SDK
   type: SDKs
   url: https://github.com/efipay/sdk-typescript-apis-efi
 - group: build
-  title: ''
+  title: Dart/Flutter SDK
   type: SDKs
   url: https://github.com/efipay/sdk-dart-apis-efi
 - group: build
-  title: ''
+  title: Delphi SDK
   type: SDKs
   url: https://github.com/efipay/sdk-delphi-apis-efi
 - group: build
-  title: ''
+  title: WordPress / WooCommerce Plugin
   type: Plugin
   url: https://github.com/efipay/Plugin-Wordpress-Efi
 - group: build
-  title: ''
+  title: Magento 2 Plugin
   type: Plugin
   url: https://github.com/efipay/Plugin-Magento2-Efi
 - group: build
-  title: ''
+  title: PrestaShop Module
   type: Plugin
   url: https://github.com/efipay/prestashop-efi-module
 - group: build
-  title: ''
+  title: OpenCart Module
   type: Plugin
   url: https://github.com/efipay/opencart-efi-module
 - group: build
-  title: ''
+  title: WHMCS Module
   type: Plugin
   url: https://github.com/efipay/whmcs-efi-module
 - group: build
-  title: ''
+  title: n8n Custom Node
   type: Tools
   url: https://github.com/efipay/n8n-nodes-efibank
 - group: build
-  title: ''
+  title: MCP Server (Model Context Protocol)
   type: Tools
   url: https://github.com/efipay/mcp-server-efi-bank
 - group: build
-  title: ''
+  title: Browser Card Tokenization Library
   type: Tools
   url: https://github.com/efipay/js-payment-token-efi
 - group: build
-  title: ''
+  title: P12 to PEM Certificate Converter
   type: Tools
   url: https://github.com/efipay/conversor-p12-efi
 - group: build
-  title: ''
+  title: mTLS Webhook Proxy (Nginx)
   type: Tools
   url: https://github.com/efipay/mtls-webhook
 - group: commercial
@@ -1389,7 +1393,7 @@ plans:
 - name: Efí Pay (Gerencianet) Price Estimates
   plan_count: 0
   slug: gerencianet-price-estimates
-random_paper: 9
+random_paper: 37
 rate_limits:
 - limit_count: 39
   name: Efí Pay (Gerencianet) Cobrancas Rate Limits
@@ -1440,14 +1444,14 @@ scopes:
   summary_line: 40 scopes · clientCredentials
 score:
   band: strong
-  composite: 61.7
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 1.74
       facet: regulatory
       mean: 20.4
-      score: 36.2
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1457,7 +1461,7 @@ score:
       weight: 0.1
     base: 60.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.7
+    uncapped: 61.07
   coverage:
     artifact_dirs: 39
     catalog_earned: 79.8
@@ -1465,7 +1469,7 @@ score:
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -0.6
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -1480,7 +1484,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 62.1
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1496,9 +1500,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 36.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1512,7 +1516,7 @@ security:
 - kind: domain-security
   name: Efí Pay (Gerencianet) Domain Security
   slug: gerencianet-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: gerencianet-bill-payment

@@ -156,7 +156,7 @@ overview: 'Exit Tax Estimator publishes 1 API contract, indexed on the [APIs.io]
 
 
   Exit Tax Estimator''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 17 more developer resources.'
-random_paper: 23
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 90

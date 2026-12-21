@@ -12,19 +12,19 @@ api_count: 0
 artifact_total: 0
 common:
 - group: company
-  title: ''
+  title: Earlybird portfolio profile
   type: InvestorProfile
   url: https://earlybird.com/companies/bridgeco
 - group: company
-  title: ''
+  title: Crunchbase profile
   type: Crunchbase
   url: https://www.crunchbase.com/organization/bridgeco
 - group: other
-  title: ''
+  title: SMSC acquires BridgeCo Inc.
   type: Acquisition
   url: https://www.kroll.com/en/transactions/smsc-acquires-bridgeco
 - group: other
-  title: ''
+  title: Earlybird Venture Capital exits BridgeCo to SMSC
   type: Acquisition
   url: https://www.prnewswire.com/news-releases/earlybird-venture-capital-exits-bridgeco-to-smsc-122302168.html
 created: '2026-07-17'
@@ -36,7 +36,7 @@ name: Bridgeco
 nav: Providers
 network: true
 overview: Bridgeco is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Consumer Electronics, Audio, and Wireless Audio.
-random_paper: 19
+random_paper: 31
 screenshot: https://apis.io/screenshots/bridgeco/bridgeco-2026-07-25T203813.png
 slug: bridgeco
 tags:

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: RSS feed providing the latest articles and news from The New Stack covering cloud native, DevOps, AI, and open source technologies. Feed follows RSS 2.0 with Dublin Core and WordPress content extensio
@@ -79,71 +83,71 @@ common:
   type: GitHubOrganization
   url: https://github.com/thenewstack
 - group: company
-  title: ''
+  title: The New Stack Website
   type: Website
   url: https://thenewstack.io/
 - group: company
-  title: ''
+  title: About
   type: About
   url: https://thenewstack.io/about-and-contact-info/
 - group: other
-  title: ''
+  title: RSS Feeds
   type: RSS
   url: https://thenewstack.io/rss-feeds/
 - group: other
-  title: ''
+  title: Main RSS Feed
   type: RSS
   url: https://thenewstack.io/feed/
 - group: company
-  title: ''
+  title: Newsletter
   type: Newsletter
   url: https://thenewstack.io/newsletter/
 - group: other
-  title: ''
+  title: Podcasts
   type: Podcast
   url: https://thenewstack.io/podcasts/
 - group: other
-  title: ''
+  title: Podcast on Simplecast
   type: Podcast
   url: https://thenewstack.simplecast.com/
 - group: other
-  title: ''
+  title: Podcast on Spotify
   type: Podcast
   url: https://open.spotify.com/show/2nj1mpDb9jxHxi9vjZvDdk
 - group: other
-  title: ''
+  title: Contribute
   type: Contribute
   url: https://thenewstack.io/contributions/
 - group: other
-  title: ''
+  title: Sponsorship
   type: Sponsorship
   url: https://thenewstack.io/sponsorship/
 - group: other
-  title: ''
+  title: Events
   type: Events
   url: https://thenewstack.io/events/
 - group: learn
-  title: ''
+  title: Webinars
   type: Webinars
   url: https://thenewstack.io/webinars/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://thenewstack.io/privacy-policy/
 - group: other
-  title: ''
+  title: X (Twitter)
   type: X
   url: https://x.com/thenewstack
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/the-new-stack
 - group: company
-  title: ''
+  title: Facebook
   type: Facebook
   url: https://www.facebook.com/thenewstack/
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/thenewstack
 - group: other
@@ -195,7 +199,7 @@ plans:
 - name: The New Stack Plans Pricing
   plan_count: 3
   slug: the-new-stack-plans-pricing
-random_paper: 15
+random_paper: 35
 rate_limits:
 - limit_count: 5
   name: The New Stack Rate Limits
@@ -214,18 +218,18 @@ rules:
   slug: the-new-stack-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 15.5
+  composite: 16.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -0.34
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 12.8
       weight: 0.15
     base: 16.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.45
+    uncapped: 16.05
   coverage:
     artifact_dirs: 15
     catalog_earned: 44.3
@@ -233,7 +237,7 @@ score:
     catalog_gap: 70.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 19.1
     contract_governance: 9.8
@@ -248,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

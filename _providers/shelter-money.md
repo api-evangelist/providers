@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Official read-only MCP agent surface for the Shelter budgeting product — ten tools covering status, runway, forecast, alerts, opportunities, context, affordability, coaching, and Guardian Q&A, shipped
@@ -207,25 +211,25 @@ plans:
 - name: Shelter Price Estimates
   plan_count: 0
   slug: shelter-money-price-estimates
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 6
   name: Shelter Rate Limits
   slug: shelter-money-rate-limits
 score:
   band: developing
-  composite: 40.6
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.89
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 34.4
       weight: 0.15
     base: 37.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.56
+    uncapped: 40.42
   coverage:
     artifact_dirs: 25
     catalog_earned: 55.0
@@ -241,7 +245,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 68.3
     operational_transparency: 42.9
-  previous_composite: 40.8
+  previous_composite: 40.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -250,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

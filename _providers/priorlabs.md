@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -62,11 +66,36 @@ apis:
   baseurl_source: declared
   description: The Prediction API from Prior Labs — 3 operation(s) for prediction.
   name: Prior Labs Prediction API
+  phrasing_intents:
+  - id: tabpfn_prepare_test_set_upload
+    intent: Prepare a test set for TabPFN predictions
+    question: How do I get signed URLs to upload test features after fitting a TabPFN model?
+  - id: tabpfn_predict
+    intent: Run TabPFN predictions on a prepared test set
+    question: How do I get predictions from a fitted TabPFN model using the JSON API?
+  - id: predict_v1_deprecated
+    intent: Run predictions with the legacy v1 multipart endpoint
+    question: Can I still run predictions with the deprecated v1 multipart endpoint?
+  phrasing_ops: 3
   slug: priorlabs-prediction-api
 - baseURL: https://api.priorlabs.ai
   baseurl_source: declared
   description: The Training API from Prior Labs — 4 operation(s) for training.
   name: Prior Labs Training API
+  phrasing_intents:
+  - id: tabpfn_prepare_train_set_upload
+    intent: Prepare a train set for TabPFN
+    question: How do I upload my training data before fitting a TabPFN model?
+  - id: tabpfn_get_model_limits
+    intent: Check TabPFN model limits
+    question: What is the maximum number of rows and cells a TabPFN dataset can have?
+  - id: tabpfn_fit
+    intent: Fit a TabPFN model on uploaded data
+    question: How do I train a TabPFN classifier or regressor on my uploaded data?
+  - id: fit_v1_deprecated
+    intent: Fit a model (legacy multipart)
+    question: Can I still fit a model on a single dataset file with the legacy multipart endpoint?
+  phrasing_ops: 4
   slug: priorlabs-training-api
 artifact_total: 13
 collections:
@@ -88,7 +117,7 @@ common:
   url: plans/priorlabs-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/priorlabs/capabilities/priorlabs-capability-edges.yml
-  title: ''
+  title: Prior Labs Business Capability Map
   type: CapabilityMap
   url: capabilities/priorlabs-capability-edges.yml
 - group: docs
@@ -240,7 +269,7 @@ common:
   type: DataLicense
   url: data-license/priorlabs-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/priorlabs/autofit
 created: '2026-07-17'
@@ -274,7 +303,7 @@ plans:
 - name: Prior Labs Plans Pricing
   plan_count: 7
   slug: priorlabs-plans-pricing
-random_paper: 22
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -290,14 +319,14 @@ rules:
   slug: priorlabs-rules
 score:
   band: developing
-  composite: 53.6
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.17
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 19.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -307,7 +336,7 @@ score:
       weight: 0.1
     base: 54.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.63
+    uncapped: 53.88
   coverage:
     artifact_dirs: 37
     catalog_earned: 53.5
@@ -315,7 +344,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
@@ -323,7 +352,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 53.9
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -339,9 +368,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

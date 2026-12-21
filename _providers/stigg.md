@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-12-12'
+  score: 43.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -109,7 +113,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/stigg/capabilities/stigg-capability-edges.yml
-  title: ''
+  title: Stigg Business Capability Map
   type: CapabilityMap
   url: capabilities/stigg-capability-edges.yml
 - group: agent
@@ -133,7 +137,7 @@ common:
   type: Authentication
   url: authentication/stigg-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stiggio/skills
 - group: company
@@ -176,6 +180,10 @@ common:
   title: ''
   type: Signup
   url: https://app.stigg.io/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.stigg.io/partners
 - group: agent
   title: ''
   type: LlmsText
@@ -196,7 +204,7 @@ common:
   type: FinOps
   url: finops/stigg-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stiggio/stigg-agent-sdk-ts
 created: '2026-03-27'
@@ -288,7 +296,7 @@ overview: 'Stigg publishes 2 API contracts, indexed on the [APIs.io](https://api
   The Stigg catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Stigg''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, and 15 more developer resources.'
+  Stigg''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, and 16 more developer resources.'
 plans:
 - name: Stigg Plans Pricing
   plan_count: 9
@@ -296,7 +304,7 @@ plans:
 - name: Stigg Price Estimates
   plan_count: 0
   slug: stigg-price-estimates
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Stigg Rate Limits
@@ -327,14 +335,14 @@ rules:
   slug: stigg-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 45.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.29
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -344,15 +352,15 @@ score:
       weight: 0.1
     base: 45.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.02
+    uncapped: 45.22
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 57.4
     contract_governance: 13.6
@@ -360,7 +368,7 @@ score:
     developer_ergonomics: 29.5
     discoverability: 66.7
     operational_transparency: 31.0
-  previous_composite: 45.2
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     contracts:
@@ -374,9 +382,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

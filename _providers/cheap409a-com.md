@@ -42,7 +42,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/cheap409a-com/capabilities/cheap409a-com-capability-edges.yml
-  title: ''
+  title: Cheap 409A Business Capability Map
   type: CapabilityMap
   url: capabilities/cheap409a-com-capability-edges.yml
 - group: agent

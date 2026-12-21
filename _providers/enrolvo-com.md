@@ -37,7 +37,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/enrolvo-com/capabilities/enrolvo-com-capability-edges.yml
-  title: ''
+  title: Enrolvo Business Capability Map
   type: CapabilityMap
   url: capabilities/enrolvo-com-capability-edges.yml
 - group: agent

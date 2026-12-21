@@ -31,23 +31,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-12-12'
+  score: 29.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 2
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 17
   slug: temporal-io-agentic-access
   summary_line: 17 operations · 6 acting · 2 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - description: The gRPC OperatorService for cluster-level administration - managing custom search attributes (add/remove/list), Nexus endpoints (create/get/update/ delete/list), remote clusters, and namespace deleti
   name: Temporal Operator Service API
@@ -101,7 +105,7 @@ apis:
   description: WorkflowService API defines how Temporal SDKs and other clients interact with the Temporal server to create and interact with workflows and activities. Users are expected to call `StartWorkflowExecuti
   name: Temporal Workflow Service API
   slug: temporal-io-workflowservice-api
-artifact_total: 38
+artifact_total: 49
 collections:
 - collection_type: open
   name: Temporal HTTP Cluster API
@@ -122,6 +126,10 @@ collections:
   name: Temporal HTTP API
   slug: open-temporal-io
 common:
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.temporal.io/
 - group: design
   href: https://artifacts.apis.io/temporal-io/rules/temporal-io-rules.yml
   title: ''
@@ -304,39 +312,39 @@ common:
   type: Attestations
   url: compliance/temporal-io-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/temporalio/skill-temporal-design
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/temporalio/skill-temporal-serverless
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/temporalio/skill-temporal-cloud
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/temporalio/skill-temporal-ops
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/temporalio/skill-temporal-observability
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/temporalio/skill-temporal-workertuning
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/temporalio/claude-temporal-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/temporalio/codex-temporal-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/temporalio/cursor-temporal-plugin
 created: '2026-07-02'
@@ -351,12 +359,27 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/temporal-io.png
 json_schemas:
+- name: CreateNexusEndpointRequest
+  property_count: 1
+  slug: temporal-io-create-nexus-endpoint-request
+- name: CreateNexusEndpointResponse
+  property_count: 1
+  slug: temporal-io-create-nexus-endpoint-response
+- name: DescribeTaskQueueResponse
+  property_count: 10
+  slug: temporal-io-describe-task-queue-response
 - name: DescribeWorkflowExecutionResponse
   property_count: 2
   slug: temporal-io-describe-workflow-execution-response
 - name: GetWorkflowExecutionHistoryResponse
   property_count: 3
   slug: temporal-io-get-workflow-execution-history-response
+- name: ListNexusEndpointsResponse
+  property_count: 2
+  slug: temporal-io-list-nexus-endpoints-response
+- name: ListSearchAttributesResponse
+  property_count: 3
+  slug: temporal-io-list-search-attributes-response
 - name: ListWorkflowExecutionsResponse
   property_count: 2
   slug: temporal-io-list-workflow-executions-response
@@ -366,9 +389,21 @@ json_schemas:
 - name: QueryWorkflowResponse
   property_count: 2
   slug: temporal-io-query-workflow-response
+- name: SignalWithStartWorkflowExecutionRequest
+  property_count: 26
+  slug: temporal-io-signal-with-start-workflow-execution-request
 - name: SignalWorkflowExecutionRequest
   property_count: 4
   slug: temporal-io-signal-workflow-execution-request
+- name: StartActivityExecutionRequest
+  property_count: 24
+  slug: temporal-io-start-activity-execution-request
+- name: StartBatchOperationRequest
+  property_count: 22
+  slug: temporal-io-start-batch-operation-request
+- name: StartNexusOperationExecutionRequest
+  property_count: 19
+  slug: temporal-io-start-nexus-operation-execution-request
 - name: StartWorkflowExecutionRequest
   property_count: 10
   slug: temporal-io-start-workflow-execution-request
@@ -378,6 +413,12 @@ json_schemas:
 - name: TerminateWorkflowExecutionRequest
   property_count: 4
   slug: temporal-io-terminate-workflow-execution-request
+- name: UpdateNexusEndpointRequest
+  property_count: 3
+  slug: temporal-io-update-nexus-endpoint-request
+- name: UpdateNexusEndpointResponse
+  property_count: 1
+  slug: temporal-io-update-nexus-endpoint-response
 jsonld:
 - class_count: 120
   name: Temporal Io Context
@@ -388,13 +429,13 @@ modified: '2026-07-02'
 name: Temporal
 nav: Providers
 network: true
-overview: 'Temporal publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Cluster API, Namespaces API, Workflow Lifecycle API, and 7 more. Tagged areas include Durable Execution, Workflow Orchestration, gRPC, Workflows, and Open Source.
+overview: 'Temporal publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Cluster API, Namespaces API, Workflow Lifecycle API, and 7 more. Tagged areas include Durable Execution, Workflow Orchestration, gRPC, Workflows, and Open Source.
 
 
   The Temporal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Temporal''s developer surface includes changelog, pricing, getting-started guide, authentication, documentation, engineering blog, and 42 more developer resources.'
+  Temporal''s developer surface includes support, changelog, pricing, getting-started guide, authentication, documentation, engineering blog, and 42 more developer resources.'
 plans:
 - name: Temporal Plans Pricing
   plan_count: 5
@@ -406,27 +447,27 @@ rate_limits:
   slug: temporal-io-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 95
   extends:
   - spectral:oas
   name: Temporal API Rules
-  rule_count: 62
+  rule_count: 54
   severity_counts:
-    error: 47
+    error: 42
     hint: 0
-    info: 7
-    warn: 8
+    info: 5
+    warn: 7
   slug: temporal-io-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -434,25 +475,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.01
+    base: 54.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.33
+    uncapped: 56.74
   coverage:
     artifact_dirs: 32
-    catalog_earned: 68.8
+    catalog_earned: 71.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 46.3
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 21.4
+  delta: 1.4
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 59.7
-    developer_ergonomics: 44.8
-    discoverability: 85.7
+    contract_quality: 59.3
+    developer_ergonomics: 49.4
+    discoverability: 91.1
     operational_transparency: 50.0
-  previous_composite: 33.9
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -474,10 +515,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

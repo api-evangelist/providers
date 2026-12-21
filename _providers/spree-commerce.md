@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 310
   human_in_the_loop: 5
@@ -773,7 +777,7 @@ common:
   url: finops/spree-commerce-finops.yml
 - group: other
   href: https://artifacts.apis.io/spree-commerce/capabilities/spree-commerce-capability-edges.yml
-  title: ''
+  title: Spree Commerce Business Capability Map
   type: CapabilityMap
   url: capabilities/spree-commerce-capability-edges.yml
 - group: operate
@@ -789,7 +793,7 @@ common:
   type: ContributionGuide
   url: https://github.com/spree/spree/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: BSD-3-Clause
   type: License
   url: https://github.com/spree/spree/blob/main/LICENSE
 - group: agent
@@ -882,7 +886,7 @@ plans:
 - name: Spree Commerce Plans Pricing
   plan_count: 2
   slug: spree-commerce-plans-pricing
-random_paper: 3
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: Spree Commerce Rate Limits
@@ -902,14 +906,14 @@ rules:
   slug: spree-commerce-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 33.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.26
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 6.7
       weight: 0.15
     - against: base
       contribution: 0.64
@@ -924,7 +928,7 @@ score:
       weight: 0.1
     base: 33.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.29
+    uncapped: 33.41
   coverage:
     artifact_dirs: 17
     catalog_earned: 48.5
@@ -932,7 +936,7 @@ score:
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
@@ -943,7 +947,7 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 33.4
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     contracts:
@@ -956,9 +960,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -972,7 +976,7 @@ security:
 - kind: domain-security
   name: Spree Commerce Domain Security
   slug: spree-commerce-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: spree-commerce
 tags:
 - Commerce

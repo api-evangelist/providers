@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -52,47 +56,47 @@ common:
   type: DomainSecurity
   url: security/goodfirms-domain-security.yml
 - group: company
-  title: ''
+  title: GoodFirms Website
   type: Website
   url: https://www.goodfirms.co/
 - group: company
-  title: ''
+  title: GoodFirms Blog
   type: Blog
   url: https://www.goodfirms.co/blog
 - group: other
-  title: ''
+  title: Service Categories
   type: Directory
   url: https://www.goodfirms.co/directories
 - group: other
-  title: ''
+  title: GoodBox Widgets
   type: Widget
   url: https://www.goodfirms.co/featured-goodbox
 - group: other
-  title: ''
+  title: Featured Badge
   type: Badge
   url: https://www.goodfirms.co/featured-badge
 - group: commercial
-  title: ''
+  title: Boost Your Profile
   type: Pricing
   url: https://www.goodfirms.co/boost-your-profile
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://help.goodfirms.co/
 - group: operate
-  title: ''
+  title: Contact GoodFirms
   type: Contact
   url: https://www.goodfirms.co/contact-us
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.goodfirms.co/terms-of-use
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.goodfirms.co/privacy
 - group: company
-  title: ''
+  title: GoodFirms on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/goodfirms
 - group: commercial
@@ -132,21 +136,21 @@ overview: 'GoodFirms is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   GoodFirms'' developer surface includes engineering blog, pricing, support, and 14 more developer resources.'
-random_paper: 18
+random_paper: 10
 score:
   band: emerging
-  composite: 11.6
+  composite: 12.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.66
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 10.7
       weight: 0.15
     base: 12.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.6
+    uncapped: 12.03
   coverage:
     artifact_dirs: 10
     catalog_earned: 14.0
@@ -154,7 +158,7 @@ score:
     catalog_gap: 101.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
@@ -169,9 +173,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

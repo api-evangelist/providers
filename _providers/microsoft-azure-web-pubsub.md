@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 2
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 88
   slug: microsoft-azure-web-pubsub-agentic-access
   summary_line: 88 operations · 56 acting · 2 human-in-the-loop
-api_count: 5
+api_count: 2
 apis:
 - baseURL: wss://{instance}.webpubsub.azure.com
   baseurl_source: declared
@@ -104,21 +108,6 @@ apis:
     question: How do I send a private message to a single client connection?
   phrasing_ops: 68
   slug: microsoft-azure-web-pubsub-webpubsub-api
-- baseURL: wss://{instance}.webpubsub.azure.com
-  baseurl_source: declared
-  description: Generate JWT tokens for client connections
-  name: Azure Web PubSub Client Token API
-  slug: microsoft-azure-web-pubsub-client-token-api
-- baseURL: wss://{instance}.webpubsub.azure.com
-  baseurl_source: declared
-  description: Send messages and manage connections, groups, and users in a hub
-  name: Azure Web PubSub Hub API
-  slug: microsoft-azure-web-pubsub-hub-api
-- baseURL: wss://{instance}.webpubsub.azure.com
-  baseurl_source: declared
-  description: Permission management for client connections
-  name: Azure Web PubSub Permission API
-  slug: microsoft-azure-web-pubsub-permission-api
 arazzos:
 - description: Verify a connection exists before closing it, branching on whether it is present.
   name: Azure Web PubSub Check then Close Connection
@@ -156,7 +145,7 @@ arazzos:
 - description: Add a user to a group and welcome them with a targeted message in one flow.
   name: Azure Web PubSub Onboard User to Group
   slug: microsoft-azure-web-pubsub-user-onboard-to-group-workflow
-artifact_total: 50
+artifact_total: 47
 asyncapis:
 - description: Azure Web PubSub is a fully managed real-time messaging service from Microsoft Azure that lets clients exchange publish/subscribe messages over WebSockets without operating WebSocket infrastructure. C
   name: Azure Web PubSub
@@ -186,7 +175,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/capabilities/microsoft-azure-web-pubsub-capability-edges.yml
-  title: ''
+  title: Azure Web PubSub Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-web-pubsub-capability-edges.yml
 - group: auth
@@ -338,62 +327,62 @@ common:
   url: authentication/microsoft-azure-web-pubsub-authentication.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-check-then-close-connection-workflow.yml
-  title: ''
+  title: Azure Web PubSub Check then Close Connection
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-check-then-close-connection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-direct-connection-message-workflow.yml
-  title: ''
+  title: Azure Web PubSub Direct Connection Message
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-direct-connection-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-grant-permission-and-send-to-user-workflow.yml
-  title: ''
+  title: Azure Web PubSub Grant Permission then Send to User
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-grant-permission-and-send-to-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-grant-permission-if-missing-workflow.yml
-  title: ''
+  title: Azure Web PubSub Grant Permission if Missing
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-grant-permission-if-missing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-group-broadcast-if-active-workflow.yml
-  title: ''
+  title: Azure Web PubSub Broadcast to Group if Active
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-group-broadcast-if-active-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-group-warn-and-teardown-workflow.yml
-  title: ''
+  title: Azure Web PubSub Warn Group and Tear Down
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-group-warn-and-teardown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-join-group-and-send-workflow.yml
-  title: ''
+  title: Azure Web PubSub Join Group, Send, then Leave
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-join-group-and-send-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-notify-user-if-online-workflow.yml
-  title: ''
+  title: Azure Web PubSub Notify User if Online
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-notify-user-if-online-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-provision-client-and-join-group-workflow.yml
-  title: ''
+  title: Azure Web PubSub Provision Client and Join Group
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-provision-client-and-join-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-revoke-permission-and-evict-workflow.yml
-  title: ''
+  title: Azure Web PubSub Revoke Permission and Evict Connection
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-revoke-permission-and-evict-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-token-then-broadcast-workflow.yml
-  title: ''
+  title: Azure Web PubSub Generate Token then Broadcast
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-token-then-broadcast-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/arazzo/microsoft-azure-web-pubsub-user-onboard-to-group-workflow.yml
-  title: ''
+  title: Azure Web PubSub Onboard User to Group
   type: Arazzo
   url: arazzo/microsoft-azure-web-pubsub-user-onboard-to-group-workflow.yml
 - group: start
@@ -564,7 +553,7 @@ modified: '2026-11-05'
 name: Azure Web PubSub
 nav: Providers
 network: true
-overview: 'Azure Web PubSub publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Client and Upstream Events, General API, Webpubsub API, and 3 more. Tagged areas include Messaging, Pub/Sub, Real-Time, Serverless, and WebSocket.
+overview: 'Azure Web PubSub publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Client and Upstream Events, General API, and Webpubsub API. Tagged areas include Messaging, Pub/Sub, Real-Time, Serverless, and WebSocket.
 
 
   The Azure Web PubSub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -575,7 +564,7 @@ plans:
 - name: Azure Web PubSub Plans Pricing
   plan_count: 3
   slug: microsoft-azure-web-pubsub-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 9
   name: Azure Web PubSub Rate Limits
@@ -612,14 +601,14 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: exemplar
-  composite: 70.9
+  composite: 69.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -627,33 +616,33 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 65.6
+    base: 63.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.88
+    uncapped: 69.03
   coverage:
-    artifact_dirs: 41
-    catalog_earned: 89.8
+    artifact_dirs: 43
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.3
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: -1.9
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 64.5
+    contract_quality: 58.6
     developer_ergonomics: 75.0
-    discoverability: 89.3
+    discoverability: 83.9
     operational_transparency: 71.4
-  previous_composite: 72.8
+  previous_composite: 70.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 60.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 5
+      total: 2
     mcp: derived
     skills: derived
   regulatory:
@@ -661,9 +650,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

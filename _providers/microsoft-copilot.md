@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -67,26 +71,54 @@ apis:
   baseurl_source: declared
   description: Subscribe to change notifications for Copilot interactions across Microsoft 365.
   name: Microsoft Copilot Change Notifications API
+  phrasing_intents:
+  - id: copilot.changeNotifications.createSubscription
+    intent: Subscribe to Copilot interaction changes
+    question: How do I get notified in real time when Copilot is used across my tenant?
+  phrasing_ops: 1
   slug: microsoft-copilot-change-notifications-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Programmatically start and continue conversations with Microsoft 365 Copilot using enterprise search and web search grounding. Preview API.
   name: Microsoft Copilot Chat API
+  phrasing_intents:
+  - id: copilot.chat.startConversation
+    intent: Start a Copilot chat conversation
+    question: How do I start a new multi-turn chat with Copilot?
+  - id: copilot.chat.continueConversation
+    intent: Send a follow-up in a Copilot chat
+    question: How do I send a follow-up message in an existing Copilot conversation?
+  phrasing_ops: 2
   slug: microsoft-copilot-chat-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Export and archive user interactions with Copilot across Microsoft 365 applications for compliance and auditing.
   name: Microsoft Copilot Interaction Export API
+  phrasing_intents:
+  - id: copilot.interactionHistory.getAllEnterpriseInteractions
+    intent: List all Copilot interactions across the org
+    question: Can a compliance admin pull every Copilot prompt and response across the company?
+  phrasing_ops: 1
   slug: microsoft-copilot-interaction-export-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Retrieve relevant text chunks from SharePoint, OneDrive, and Copilot connectors content for Retrieval Augmented Generation (RAG) scenarios.
   name: Microsoft Copilot Retrieval API
+  phrasing_intents:
+  - id: copilot.retrieval
+    intent: Retrieve grounding text extracts for Copilot
+    question: How do I pull relevant text snippets from SharePoint or OneDrive for a Copilot agent?
+  phrasing_ops: 1
   slug: microsoft-copilot-retrieval-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Perform hybrid search (semantic and lexical) across OneDrive for work or school content using natural language queries. Preview API.
   name: Microsoft Copilot Search API
+  phrasing_intents:
+  - id: copilot.search
+    intent: Search files with Copilot
+    question: How do I find files in OneDrive using a natural language question?
+  phrasing_ops: 1
   slug: microsoft-copilot-search-api
 artifact_total: 159
 collections:
@@ -231,7 +263,7 @@ common:
   url: security/microsoft-copilot-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-copilot/capabilities/microsoft-copilot-capability-edges.yml
-  title: ''
+  title: Microsoft Copilot Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-copilot-capability-edges.yml
 - group: commercial
@@ -369,55 +401,55 @@ common:
   type: DataLicense
   url: data-license/microsoft-copilot-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/GitHub-Copilot-for-Azure
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/copilot-brag-sheet
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/copilot-camp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/copilot-for-eclipse
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/vscode-copilotstudio
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/GitHubCopilot_Customized
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/frontiersquad-copilot
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/ConsumptionCentral-for-Microsoft-Copilot
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/ValueLens-for-Microsoft-Copilot
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/Copilot-Managed-Runtime
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/copilot-studio-gallery
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/dragon-copilot-extension-samples
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots
 created: '2024-01-15'
@@ -814,7 +846,7 @@ plans:
 - name: Microsoft Copilot Plans Pricing
   plan_count: 7
   slug: microsoft-copilot-plans-pricing
-random_paper: 25
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Microsoft Copilot Rate Limits
@@ -862,14 +894,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.0
+  composite: 63.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.58
+      contribution: 3.73
       facet: regulatory
       mean: 17.9
-      score: 41.8
+      score: 42.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -879,15 +911,15 @@ score:
       weight: 0.1
     base: 60.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.01
+    uncapped: 63.16
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 60.4
     catalog_earned_first_party: 0.0
     catalog_gap: 54.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
@@ -895,7 +927,7 @@ score:
     developer_ergonomics: 58.7
     discoverability: 76.8
     operational_transparency: 42.9
-  previous_composite: 63.3
+  previous_composite: 63.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -911,9 +943,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

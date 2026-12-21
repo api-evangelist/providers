@@ -12,6 +12,6 @@ layout: provider
 name: crave
 nav: Providers
 network: true
-random_paper: 25
+random_paper: 9
 slug: crave
 ---

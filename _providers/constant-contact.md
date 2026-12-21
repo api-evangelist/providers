@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -591,7 +595,7 @@ common:
   url: finops/constant-contact-finops.yml
 - group: other
   href: https://artifacts.apis.io/constant-contact/capabilities/constant-contact-capability-edges.yml
-  title: ''
+  title: Constant Contact Business Capability Map
   type: CapabilityMap
   url: capabilities/constant-contact-capability-edges.yml
 - group: auth
@@ -835,7 +839,7 @@ plans:
 - name: Constant Contact Price Estimates
   plan_count: 0
   slug: constant-contact-price-estimates
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 3
   name: Constant Contact Rate Limits
@@ -870,25 +874,25 @@ scopes:
   slug: constant-contact-scopes
   summary_line: 6 scopes · implicit/authorizationCode
 score:
-  band: exemplar
-  composite: 67.7
+  band: strong
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.44
+      contribution: 0.68
       facet: regulatory
       mean: 20.4
-      score: 30.0
+      score: 24.9
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
-    base: 60.88
+    base: 61.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.72
+    uncapped: 64.4
   coverage:
     artifact_dirs: 40
     catalog_earned: 73.5
@@ -896,11 +900,11 @@ score:
     catalog_gap: 41.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -3.3
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 67.7
+    contract_quality: 68.6
     developer_ergonomics: 65.7
     discoverability: 73.2
     operational_transparency: 69.0
@@ -909,7 +913,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 68.0
+  previous_composite: 67.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -925,13 +929,13 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/constant-contact/constant-contact-2026-06-20T175012.png
 security:
 - kind: authentication

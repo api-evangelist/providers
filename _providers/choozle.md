@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -58,11 +62,24 @@ apis:
   baseurl_source: declared
   description: The token exchange. POST an API profile email, an ISO 8601 timestamp within five minutes of server time, and an HMAC-SHA256 hex signature to receive a token valid two hours. One operation, the API's o
   name: Choozle Authorization API
+  phrasing_intents:
+  - id: getAuthorizationToken
+    intent: Get an API authorization token
+    question: How do I get an API token to call Choozle?
+  phrasing_ops: 1
   slug: choozle-authorization-api
 - baseURL: https://app.choozle.com/api
   baseurl_source: declared
   description: Account structure and campaign performance reporting.
   name: Choozle Reporting API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List accounts, campaigns and ad groups
+    question: Which Choozle accounts can my API token reach?
+  - id: getReports
+    intent: Get daily performance reports
+    question: How do I pull daily performance reports for an account?
+  phrasing_ops: 2
   slug: choozle-reporting-api
 artifact_total: 19
 collections:
@@ -78,7 +95,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/choozle/capabilities/choozle-capability-edges.yml
-  title: ''
+  title: Choozle Business Capability Map
   type: CapabilityMap
   url: capabilities/choozle-capability-edges.yml
 - group: other
@@ -93,7 +110,7 @@ common:
   url: overlays/choozle-reports-api-overlay.yaml
 - group: docs
   href: https://artifacts.apis.io/choozle/openapi/_original/openapi.yml
-  title: ''
+  title: Choozle Outbound Reporting API (full)
   type: OpenAPI
   url: openapi/_original/openapi.yml
 - group: agent
@@ -305,7 +322,7 @@ plans:
 - name: Choozle Plans Pricing
   plan_count: 2
   slug: choozle-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Choozle Rate Limits
@@ -324,14 +341,14 @@ rules:
   slug: choozle-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 55.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -341,7 +358,7 @@ score:
       weight: 0.1
     base: 54.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.93
+    uncapped: 55.06
   coverage:
     artifact_dirs: 40
     catalog_earned: 61.2
@@ -349,7 +366,7 @@ score:
     catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 41.7
@@ -364,7 +381,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.1
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -380,9 +397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -396,7 +413,7 @@ security:
 - kind: domain-security
   name: Choozle Domain Security
   slug: choozle-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
 - name: Authenticate to the Choozle Reporting API

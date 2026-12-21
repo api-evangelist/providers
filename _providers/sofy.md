@@ -29,33 +29,56 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://public.sofy.ai
   baseurl_source: declared
   description: Upload and manage application builds under test.
   name: SOFY Applications API
+  phrasing_intents:
+  - id: uploadApplication
+    intent: Upload an app build for testing
+    question: How do I upload an APK or IPA for testing?
+  phrasing_ops: 1
   slug: sofy-applications-api
 - baseURL: https://public.sofy.ai
   baseurl_source: declared
   description: Trigger, monitor, and abort scheduled test runs.
   name: SOFY Scheduled Runs API
+  phrasing_intents:
+  - id: triggerScheduledRun
+    intent: Queue a scheduled run for a build
+    question: How do I kick off a scheduled run against a specific build and device list?
+  - id: getScheduledRunStatus
+    intent: Get a scheduled run's group status
+    question: Has a particular test run group in my scheduled run finished yet?
+  - id: fetchTestRunGroupIds
+    intent: List a scheduled run's test run groups
+    question: Which test run groups does a scheduled run contain?
+  - id: abortScheduledRun
+    intent: Abort a scheduled run
+    question: How do I stop a scheduled run that is still running?
+  phrasing_ops: 4
   slug: sofy-scheduled-runs-api
 artifact_total: 13
 asyncapis:
@@ -77,7 +100,7 @@ common:
   url: plans/sofy-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/sofy/capabilities/sofy-capability-edges.yml
-  title: ''
+  title: SOFY Business Capability Map
   type: CapabilityMap
   url: capabilities/sofy-capability-edges.yml
 - group: auth
@@ -183,6 +206,10 @@ common:
   title: ''
   type: Blog
   url: https://sofy.ai/blog/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://sofy.ai/integrations/
 - group: commercial
   title: ''
   type: Pricing
@@ -246,7 +273,7 @@ overview: 'SOFY publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The SOFY catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SOFY''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 26 more developer resources.'
+  SOFY''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 27 more developer resources.'
 plans:
 - name: SOFY Plans Pricing
   plan_count: 6
@@ -254,7 +281,7 @@ plans:
 - name: SOFY Price Estimates
   plan_count: 0
   slug: sofy-price-estimates
-random_paper: 1
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -274,10 +301,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -287,7 +314,7 @@ score:
       weight: 0.1
     base: 55.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.86
+    uncapped: 54.88
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -295,7 +322,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
@@ -303,7 +330,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 21.4
-  previous_composite: 54.3
+  previous_composite: 54.9
   provenance:
     conformance: derived
     contracts:
@@ -318,9 +345,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -334,7 +361,7 @@ security:
 - kind: domain-security
   name: SOFY Domain Security
   slug: sofy-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 skill_count: 2
 skills:
 - name: Monitor and abort a scheduled run

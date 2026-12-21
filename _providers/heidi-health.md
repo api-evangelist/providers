@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -65,56 +69,174 @@ apis:
   baseurl_source: spec
   description: Streamed AI-assistant responses scoped to a session.
   name: Heidi Health Ask Heidi API
+  phrasing_intents:
+  - id: askHeidi
+    intent: Ask Heidi to summarize a session
+    question: Can I ask Heidi to summarize a session's notes?
+  phrasing_ops: 1
   slug: heidi-health-ask-heidi-api
 - baseURL: https://registrar.api.heidihealth.com/api/v2/ml-scribe/open-api
   baseurl_source: spec
   description: Token exchange.
   name: Heidi Health Authentication API
+  phrasing_intents:
+  - id: getJwt
+    intent: Exchange an API key for a JWT
+    question: How do I get a short-lived bearer token for an EHR user?
+  phrasing_ops: 1
   slug: heidi-health-authentication-api
 - baseURL: https://registrar.api.heidihealth.com/api/v2/ml-scribe/open-api
   baseurl_source: spec
   description: ICD/SNOMED/CPT and related code generation.
   name: Heidi Health Clinical Coding API
+  phrasing_intents:
+  - id: getSessionClinicalCodes
+    intent: Get clinical codes for a session
+    question: How do I get ICD-10 codes for a session?
+  phrasing_ops: 1
   slug: heidi-health-clinical-coding-api
 - baseURL: https://registrar.api.heidihealth.com/api/v2/ml-scribe/open-api
   baseurl_source: spec
   description: Streamed consult-note generation.
   name: Heidi Health Consult Notes API
+  phrasing_intents:
+  - id: generateConsultNote
+    intent: Generate a consult note from a session
+    question: How do I turn a session's transcript into a clinical consult note?
+  - id: generateCustomTemplateConsultNote
+    intent: Generate a consult note from a client JSON template
+    question: Can I generate a consult note from a JSON template my practice supplied?
+  phrasing_ops: 2
   slug: heidi-health-consult-notes-api
 - baseURL: https://registrar.api.heidihealth.com/api/v2/ml-scribe/open-api
   baseurl_source: spec
   description: Auxiliary template-driven documents.
   name: Heidi Health Documents API
+  phrasing_intents:
+  - id: generateDocument
+    intent: Generate a clinical document for a session
+    question: How do I generate a discharge note or consult note for a session?
+  - id: listSessionDocuments
+    intent: List documents generated for a session
+    question: What clinical documents has Heidi generated for a session?
+  phrasing_ops: 2
   slug: heidi-health-documents-api
 - baseURL: https://registrar.api.heidihealth.com/api/v2/ml-scribe/open-api
   baseurl_source: spec
   description: Longitudinal patient records.
   name: Heidi Health Patient Profiles API
+  phrasing_intents:
+  - id: createPatientProfile
+    intent: Create a patient profile
+    question: How do I create a patient profile for a new patient?
+  - id: listPatientProfiles
+    intent: List patient profiles
+    question: Which patients have profiles in Heidi for a given EHR patient ID?
+  - id: getPatientProfile
+    intent: Get a patient profile
+    question: What are the demographics on a patient profile?
+  - id: updatePatientProfile
+    intent: Update a patient profile
+    question: How do I correct a patient's birth date in their profile?
+  - id: batchDeletePatientProfiles
+    intent: Delete several patient profiles
+    question: Can I delete multiple patient profiles at once?
+  - id: linkSessionToPatientProfile
+    intent: Link a session to a patient profile
+    question: How do I attach a session to a patient profile?
+  phrasing_ops: 6
   slug: heidi-health-patient-profiles-api
 - baseURL: https://registrar.api.heidihealth.com/api/v2/ml-scribe/open-api
   baseurl_source: spec
   description: Notes, linked sessions, and context document attachments.
   name: Heidi Health Session Context API
+  phrasing_intents:
+  - id: uploadContextDocument
+    intent: Attach a document to a session
+    question: How do I attach a PDF or note to a session?
+  - id: listContextDocuments
+    intent: List documents attached to a session
+    question: What documents have been attached to a session?
+  - id: deleteContextDocuments
+    intent: Delete context documents from a session
+    question: Can I remove specific documents from a session?
+  phrasing_ops: 3
   slug: heidi-health-session-context-api
 - baseURL: https://registrar.api.heidihealth.com/api/v2/ml-scribe/open-api
   baseurl_source: spec
   description: Clinical session lifecycle.
   name: Heidi Health Sessions API
+  phrasing_intents:
+  - id: createSession
+    intent: Create a clinical session
+    question: How do I start a session for a patient profile?
+  - id: getSession
+    intent: Get a session
+    question: What happened in a specific session?
+  - id: updateSession
+    intent: Update a session
+    question: Can I change the duration or language of a session?
+  - id: listLinkedUserSessions
+    intent: List sessions for the linked user
+    question: Which sessions belong to the user I'm signed in as?
+  phrasing_ops: 4
   slug: heidi-health-sessions-api
 - baseURL: https://registrar.api.heidihealth.com/api/v2/ml-scribe/open-api
   baseurl_source: spec
   description: Consult-note templates.
   name: Heidi Health Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List consult note templates
+    question: Which consult note templates can I use for clinical documentation?
+  phrasing_ops: 1
   slug: heidi-health-templates-api
 - baseURL: https://registrar.api.heidihealth.com/api/v2/ml-scribe/open-api
   baseurl_source: spec
   description: Audio upload and transcript retrieval.
   name: Heidi Health Transcription API
+  phrasing_intents:
+  - id: uploadSessionAudio
+    intent: Upload audio for a session to transcribe
+    question: How do I upload a patient session's audio for transcription?
+  - id: getSessionTranscript
+    intent: Get the final transcript of a session
+    question: What did the patient say in a session?
+  - id: getLiveSessionTranscript
+    intent: Get the live transcript of a session
+    question: Can I see the session transcript as it's being spoken?
+  phrasing_ops: 3
   slug: heidi-health-transcription-api
 - baseURL: https://au.api.heidihealth.com
   baseurl_source: declared
   description: The Heidi API API from Heidi Health, for heidi api.
   name: Heidi Health Heidi API
+  phrasing_intents:
+  - id: generate_jwt_api_v2_ml_scribe_open_api_jwt_get
+    intent: Get an API JWT for a clinician
+    question: How do I get an API key to call the clinician scribe endpoints?
+  - id: create_session_api_v2_ml_scribe_open_api_sessions_post
+    intent: Start a scribe session
+    question: How do I start a new scribe session for a patient?
+  - id: get_session_details_api_v2_ml_scribe_open_api_sessions__session_id__get
+    intent: Get a scribe session's details
+    question: What are the details of a scribe session?
+  - id: update_session_api_v2_ml_scribe_open_api_sessions__session_id__patch
+    intent: Update a scribe session
+    question: Can I change the language or duration of a session?
+  - id: delete_session_api_v2_ml_scribe_open_api_sessions__session_id__delete
+    intent: Delete a scribe session
+    question: How do I delete a scribe session?
+  - id: generate_consult_note_api_v2_ml_scribe_open_api_sessions__session_id__consult_note_post
+    intent: Generate a session consult note
+    question: How do I generate a consult note from a session?
+  - id: update_latest_consult_note_api_v2_ml_scribe_open_api_sessions__session_id__consult_note_patch
+    intent: Edit the latest consult note
+    question: Can I edit the most recent consult note on a session?
+  - id: get_documents_api_v2_ml_scribe_open_api_sessions__session_id__documents_get
+    intent: List documents in a session
+    question: What documents exist for a session?
+  phrasing_ops: 38
   slug: heidi-health-heidi-api-api
 artifact_total: 81
 asyncapis:
@@ -277,7 +399,7 @@ common:
   url: security/heidi-health-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/heidi-health/capabilities/heidi-health-capability-edges.yml
-  title: ''
+  title: Heidi Health Business Capability Map
   type: CapabilityMap
   url: capabilities/heidi-health-capability-edges.yml
 - group: build
@@ -412,6 +534,10 @@ common:
   title: ''
   type: Partners
   url: https://www.heidihealth.com/partners
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.heidihealth.com/integrations
 - group: other
   title: ''
   type: Downloads
@@ -553,12 +679,12 @@ overview: 'Heidi Health publishes 2 API contracts, indexed on the [APIs.io](http
   The Heidi Health catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Heidi Health''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, changelog, and 56 more developer resources.'
+  Heidi Health''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, changelog, and 57 more developer resources.'
 plans:
 - name: Heidi Health Plans Pricing
   plan_count: 4
   slug: heidi-health-plans-pricing
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: Heidi Health Rate Limits
@@ -589,14 +715,14 @@ rules:
   slug: heidi-health-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 49.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 1.39
       facet: regulatory
       mean: 12.1
-      score: 20.6
+      score: 21.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -606,15 +732,15 @@ score:
       weight: 0.1
     base: 48.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.25
+    uncapped: 49.37
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.2
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
@@ -629,7 +755,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 45.2
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -645,9 +771,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

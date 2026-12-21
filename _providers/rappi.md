@@ -1,48 +1,57 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Self-serve signup
+  onboarding: self-serve
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-12-12'
+  score: 44.0
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Rappi Partners REST API is the integration surface used by approved restaurants, grocery and retail merchants, and middleware/POS providers to operate on the Rappi marketplace. Authentication is O
@@ -53,8 +62,37 @@ apis:
   description: Rappi API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-10); not the provider's own document.
   name: Rappi API
   slug: rappi-api
-artifact_total: 31
+artifact_total: 36
+asyncapis:
+- description: ''
+  name: Rappi Webhooks
+  slug: rappi-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/rappi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/rappi/asyncapi/rappi-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/rappi-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/rappi/changelog/rappi-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/rappi-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/rappi/authentication/rappi-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/rappi-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/rappi/scopes/rappi-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/rappi-scopes.yml
 - group: design
   href: https://artifacts.apis.io/rappi/rules/rappi-rules.yml
   title: ''
@@ -249,53 +287,58 @@ network: true
 overview: 'Rappi is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Delivery, Food Delivery, Grocery Delivery, On-Demand, and Last Mile Delivery.
 
 
-  The Rappi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Rappi catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Rappi''s developer surface includes getting-started guide, API reference, authentication, FAQ, engineering blog, and 25 more developer resources.'
-random_paper: 8
+  Rappi''s developer surface includes changelog, authentication, getting-started guide, API reference, FAQ, engineering blog, and 29 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
-  effective_rule_count: 79
+  effective_rule_count: 87
   extends:
   - spectral:oas
   name: Rappi API Rules
-  rule_count: 38
+  rule_count: 46
   severity_counts:
-    error: 34
+    error: 42
     hint: 0
     info: 1
     warn: 3
   slug: rappi-rules
+scopes:
+- name: Rappi Scopes
+  scope_count: 3
+  slug: rappi-scopes
+  summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: emerging
-  composite: 16.2
+  composite: 22.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -0.1
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 18.8
       weight: 0.15
-    base: 17.68
+    base: 22.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.22
+    uncapped: 22.35
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.9
+  delta: 6.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 26.5
-    developer_ergonomics: 1.2
+    contract_quality: 36.8
+    developer_ergonomics: 2.9
     discoverability: 60.0
-    operational_transparency: 16.7
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -303,7 +346,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 6.3
+  previous_composite: 16.2
   provenance:
     conformance: derived
     contracts:
@@ -312,14 +355,15 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: rising
   upsert:
     applies: false
@@ -327,10 +371,20 @@ score:
     reason: no_specs
 screenshot: https://apis.io/screenshots/rappi/rappi-2026-06-20T192604.png
 security:
+- kind: authentication
+  name: Rappi Authentication
+  slug: rappi-authentication
+  summary_line: 3 schemes
 - kind: domain-security
   name: Rappi Domain Security
   slug: rappi-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 2
+skills:
+- name: rappi-stores-provision-check-deprovision
+  slug: rappi-stores-provision-check-deprovision
+- name: rappi-upsert-menu
+  slug: rappi-upsert-menu
 slug: rappi
 solutions:
 - description: Onboarding, menu management, order capture, and reconciliation tools for restaurant brands on the Rappi marketplace.

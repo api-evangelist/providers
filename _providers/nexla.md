@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://dataops.nexla.io/nexla-api
@@ -1444,7 +1448,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/nexla/capabilities/nexla-capability-edges.yml
-  title: ''
+  title: Nexla Business Capability Map
   type: CapabilityMap
   url: capabilities/nexla-capability-edges.yml
 - group: other
@@ -1640,7 +1644,7 @@ common:
   type: DataLicense
   url: data-license/nexla-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nexla-opensource/nexla-agent-cli
 created: '2026-08-26'
@@ -1675,7 +1679,7 @@ plans:
 - name: Nexla Plans Pricing
   plan_count: 3
   slug: nexla-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Nexla Rate Limits
@@ -1695,14 +1699,14 @@ rules:
   slug: nexla-rules
 score:
   band: exemplar
-  composite: 66.8
+  composite: 66.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1710,9 +1714,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 61.58
+    base: 61.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.84
+    uncapped: 66.93
   coverage:
     artifact_dirs: 40
     catalog_earned: 61.5
@@ -1724,7 +1728,7 @@ score:
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 56.6
+    contract_quality: 56.7
     developer_ergonomics: 73.8
     discoverability: 68.3
     operational_transparency: 54.8
@@ -1735,7 +1739,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 66.7
+  previous_composite: 66.8
   provenance:
     conformance: first-party
     contracts:
@@ -1750,9 +1754,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

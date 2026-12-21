@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -247,14 +251,14 @@ rules:
   slug: uphealth-us-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 2.36
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 27.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -264,7 +268,7 @@ score:
       weight: 0.1
     base: 44.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.59
+    uncapped: 46.54
   coverage:
     artifact_dirs: 21
     catalog_earned: 57.8
@@ -286,7 +290,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.7
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,9 +306,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

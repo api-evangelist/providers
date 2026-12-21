@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -127,7 +131,7 @@ common:
   type: Overlay
   url: overlays/rics-digitalcommunity-api-overlay.yaml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/RICS-Data-Standard/RDS/blob/main/LICENSE
 - group: agent
@@ -142,62 +146,62 @@ common:
   url: security/rics-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/rics/authentication/rics-authentication.yml
-  title: ''
+  title: Derived auth profile - one Bearer scheme (apiKey in the Authorization header), credentials issued by RICS
   type: Authentication
   url: authentication/rics-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/rics/scopes/rics-scopes.yml
-  title: ''
+  title: The single OIDC scope RICS advertises (openid, member sign-in) and why the API itself has no scope model
   type: OAuthScopes
   url: scopes/rics-scopes.yml
 - group: agent
   href: https://artifacts.apis.io/rics/well-known/rics-well-known.yml
-  title: ''
+  title: Every /.well-known/ probe across the RICS estate with status - one hit, the Azure AD B2C OIDC discovery document
   type: WellKnown
   url: well-known/rics-well-known.yml
 - group: design
   href: https://artifacts.apis.io/rics/conventions/rics-conventions.yml
-  title: ''
+  title: Cross-cutting semantics of the DigitalCommunity API - bearer auth, no idempotency, no pagination, no rate-limit signalling
   type: Conventions
   url: conventions/rics-conventions.yml
 - group: design
   href: https://artifacts.apis.io/rics/errors/rics-problem-types.yml
-  title: ''
+  title: The ProblemDetails envelope and every declared 4xx/5xx, plus the undeclared 500 observed on /token
   type: ErrorCatalog
   url: errors/rics-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/rics/data-model/rics-data-model.yml
-  title: ''
+  title: Derived entity-relationship graph of the 52 DigitalCommunity schemas, hubbed on RegulationScheme
   type: DataModel
   url: data-model/rics-data-model.yml
 - group: design
   href: https://artifacts.apis.io/rics/lifecycle/rics-lifecycle.yml
-  title: ''
+  title: Versioning and maintenance posture - unversioned v1 API with no deprecation policy, SLA or status page
   type: Lifecycle
   url: lifecycle/rics-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/rics/changelog/rics-changelog.yml
-  title: ''
+  title: RICS Data Standard release history from GitHub Releases (v3.3.3 March 2022, v3.2.1 April 2021)
   type: ChangeLog
   url: changelog/rics-changelog.yml
 - group: design
   href: https://artifacts.apis.io/rics/conformance/rics-conformance.yml
-  title: ''
+  title: Standards conformance - OpenAPI 3.0.1, JSON Schema draft-04, OIDC, IVS/IPMS/ICMS/ILMS/IBOS; no RESO, no OData, no OAuth on the API
   type: Conformance
   url: conformance/rics-conformance.yml
 - group: agent
   href: https://artifacts.apis.io/rics/mcp/rics-mcp.yml
-  title: ''
+  title: Candidate MCP tool list derived from the OpenAPI - RICS publishes no MCP server (api.rics.org/mcp returns 404)
   type: X-MCPServerCandidate
   url: mcp/rics-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/rics/skills/_index.yml
-  title: ''
+  title: Three generated agent skills grounded in the real read operations of the DigitalCommunity API
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/rics/llms/rics-llms.txt
-  title: ''
+  title: Generated llms.txt for RICS - no /llms.txt is published on any RICS host
   type: LLMsTxt
   url: llms/rics-llms.txt
 - group: company
@@ -209,53 +213,53 @@ common:
   type: About
   url: https://www.rics.org/about-rics
 - group: other
-  title: ''
+  title: RICS Standards and Guidance
   type: Standards
   url: https://www.rics.org/profession-standards/rics-standards-and-guidance
 - group: other
-  title: ''
+  title: RICS Valuation - Global Standards (the Red Book), incorporating IVS
   type: Standards
   url: https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/valuation-standards/red-book
 - group: other
-  title: ''
+  title: RICS Property Measurement, 2nd edition (IPMS)
   type: Standards
   url: https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/real-estate-standards/rics-property-measurement-2nd-edition
 - group: other
-  title: ''
+  title: RICS Data Standards
   type: Standards
   url: https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-data-standards
 - group: docs
   href: https://artifacts.apis.io/rics/openapi/rics-data-standard-3.3.3-schema.json
-  title: ''
+  title: RICS Data Standard (RDS) 3.3.3 JSON Schema (draft-04), MIT licensed
   type: JSONSchema
   url: openapi/rics-data-standard-3.3.3-schema.json
 - group: docs
   href: https://artifacts.apis.io/rics/openapi/rics-data-standard-3.3.3-schema.xsd
-  title: ''
+  title: RICS Data Standard (RDS) 3.3.3 XSD, MIT licensed
   type: XMLSchema
   url: openapi/rics-data-standard-3.3.3-schema.xsd
 - group: design
   href: https://artifacts.apis.io/rics/openapi/rics-data-standard-3.3.3-description.json
-  title: ''
+  title: RICS Data Standard 3.3.3 schema description, licence and contact block
   type: DataModel
   url: openapi/rics-data-standard-3.3.3-description.json
 - group: build
   href: https://artifacts.apis.io/rics/openapi/rics-data-standard-3.3.3-example.json
-  title: ''
+  title: RICS Data Standard 3.3.3 reference example instance (rics:DataTransfer)
   type: Examples
   url: openapi/rics-data-standard-3.3.3-example.json
 - group: build
   href: https://artifacts.apis.io/rics/openapi/rics-data-standard-3.3.3-ipms-example.json
-  title: ''
+  title: RICS Data Standard 3.3.3 IPMS example instance
   type: Examples
   url: openapi/rics-data-standard-3.3.3-ipms-example.json
 - group: build
   href: https://artifacts.apis.io/rics/openapi/rics-data-standard-3.3.3-icms-example.json
-  title: ''
+  title: RICS Data Standard 3.3.3 ICMS example instance
   type: Examples
   url: openapi/rics-data-standard-3.3.3-icms-example.json
 - group: build
-  title: ''
+  title: RICS Data Standard canonical repository (MIT licence, latest release v3.3.3, March 2022)
   type: SourceCode
   url: https://github.com/RICS-Data-Standard/RDS
 - group: build
@@ -264,71 +268,71 @@ common:
   url: https://github.com/RICS-Data-Standard
 - group: other
   href: https://artifacts.apis.io/rics/openapi/rics-azure-ad-b2c-openid-configuration.json
-  title: ''
+  title: RICS Azure AD B2C OpenID Connect discovery document (member sign-in, tenant ricsb2clive.onmicrosoft.com, policy B2C_1A_RICS_signup_signin) fetched anonymously 2026-07-26
   type: OpenIDConnect
   url: openapi/rics-azure-ad-b2c-openid-configuration.json
 - group: auth
-  title: ''
+  title: Live OIDC discovery endpoint for RICS member sign-in
   type: Authentication
   url: https://b2clogin.rics.org/ricsb2clive.onmicrosoft.com/B2C_1A_RICS_signup_signin/v2.0/.well-known/openid-configuration
 - group: start
-  title: ''
+  title: RICS Intermediary Identity Service sign-in (Azure AD B2C)
   type: Login
   url: https://services.rics.org/Rics.IntermediaryIdentityService/
 - group: other
-  title: ''
+  title: RICS regulation of members and regulated firms
   type: Regulation
   url: https://www.rics.org/regulation
 - group: other
-  title: ''
+  title: Find a Surveyor - public directory of RICS-regulated firms (no documented API)
   type: Directory
   url: https://www.ricsfirms.com/
 - group: other
-  title: ''
+  title: isurv - RICS subscription platform carrying the standards, guidance and document downloads
   type: KnowledgeBase
   url: https://www.isurv.com/
 - group: company
-  title: ''
+  title: RICS Tech Partner Programme
   type: Partners
   url: https://www.rics.org/get-involved/rics-tech-partner-programme
 - group: company
-  title: ''
+  title: RICS news and insights - the professional body's editorial and research publishing
   type: Blog
   url: https://www.rics.org/news-insights
 - group: operate
-  title: ''
+  title: Contact RICS - the only published support route; there is no developer support channel
   type: Support
   url: https://www.rics.org/footer/contact-us
 - group: operate
-  title: ''
+  title: myRICS community - member discussion platform
   type: Community
   url: https://community.rics.org/home
 - group: start
-  title: ''
+  title: Apply to join RICS - membership signup (there is no API signup of any kind)
   type: SignUp
   url: https://www.rics.org/join-rics/apply-to-join-rics
 - group: commercial
-  title: ''
+  title: RICS join fees - published membership pricing (no API pricing exists)
   type: Pricing
   url: https://www.rics.org/join-rics/join-fees
 - group: commercial
-  title: ''
+  title: RICS professional fees - annual subscription rates by region
   type: Pricing
   url: https://www.rics.org/renew-my-membership/professional-fees
 - group: commercial
-  title: ''
+  title: rics.org terms and conditions
   type: TermsOfService
   url: https://www.rics.org/footer/rics-org-terms-and-conditions
 - group: commercial
-  title: ''
+  title: RICS privacy policy
   type: PrivacyPolicy
   url: https://www.rics.org/footer/rics-privacy-policy
 - group: other
-  title: ''
+  title: RICS Data Standard support contact, per the RDS schema description block
   type: Email
   url: mailto:datastandards@rics.org
 - group: other
-  title: ''
+  title: RICS membership enquiries
   type: Email
   url: mailto:join@rics.org
 - group: company
@@ -375,7 +379,7 @@ overview: 'RICS (Royal Institution of Chartered Surveyors) publishes 1 API contr
 
 
   RICS (Royal Institution of Chartered Surveyors)''s developer surface includes authentication, changelog, code examples, engineering blog, support, signup flow, pricing, and 48 more developer resources.'
-random_paper: 13
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -396,14 +400,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 39.3
+  composite: 39.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: base
       contribution: -1.44
@@ -418,7 +422,7 @@ score:
       weight: 0.1
     base: 39.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.26
+    uncapped: 39.36
   coverage:
     artifact_dirs: 30
     catalog_earned: 39.5
@@ -426,7 +430,7 @@ score:
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -445,7 +449,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 39.4
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -461,9 +465,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -477,7 +481,7 @@ security:
 - kind: domain-security
   name: RICS (Royal Institution of Chartered Surveyors) Domain Security
   slug: rics-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Authenticate with RICS and read a firm's regulation scheme

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -683,7 +687,7 @@ common:
   url: https://www.jetbrains.com/
 - group: other
   href: https://artifacts.apis.io/jetbrains/capabilities/jetbrains-capability-edges.yml
-  title: ''
+  title: JetBrains Business Capability Map
   type: CapabilityMap
   url: capabilities/jetbrains-capability-edges.yml
 - group: agent
@@ -715,19 +719,19 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/jetbrains
 - group: docs
-  title: ''
+  title: JetBrains Documentation
   type: Documentation
   url: https://www.jetbrains.com/help/
 - group: company
-  title: ''
+  title: JetBrains Blog
   type: Blog
   url: https://blog.jetbrains.com/
 - group: operate
-  title: ''
+  title: JetBrains Support
   type: Support
   url: https://www.jetbrains.com/support/
 - group: operate
-  title: ''
+  title: JetBrains Issue Tracker
   type: Issues
   url: https://youtrack.jetbrains.com/
 - group: other
@@ -736,71 +740,71 @@ common:
   type: DataProcessing
   url: privacy/jetbrains-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/thinkrail
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/rider-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/youtrack-cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/datalore-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/teamcity-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/kotlin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/ideavim
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/koog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/go-modern-guidelines
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/godot-support
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/roer
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/phpstorm-claude-marketplace
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/junie
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/sbt-structure
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/context
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jetbrains/hexana
 created: '2025-01-01'
@@ -861,7 +865,7 @@ plans:
 - name: JetBrains Price Estimates
   plan_count: 0
   slug: jetbrains-price-estimates
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: JetBrains Rate Limits
@@ -892,14 +896,14 @@ rules:
   slug: jetbrains-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.82
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 27.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -909,7 +913,7 @@ score:
       weight: 0.1
     base: 54.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.15
+    uncapped: 55.25
   coverage:
     artifact_dirs: 35
     catalog_earned: 79.0
@@ -917,7 +921,7 @@ score:
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -925,7 +929,7 @@ score:
     developer_ergonomics: 41.3
     discoverability: 80.4
     operational_transparency: 35.7
-  previous_composite: 55.3
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -941,9 +945,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

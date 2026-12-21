@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 22
 common:
@@ -123,43 +127,43 @@ common:
   type: VulnerabilityDisclosure
   url: security/american-international-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: AIG Vulnerability Disclosure Program
   type: Security
   url: https://www.aig.com/home/about/cyber-and-information-security/vulnerability-disclosure
 - group: docs
-  title: ''
+  title: AIG Business Insurance
   type: Documentation
   url: https://www.aig.com/business
 - group: docs
-  title: ''
+  title: AIG Individuals and Families
   type: Documentation
   url: https://www.aig.com/individual
 - group: start
-  title: ''
+  title: myAIG Broker Portal
   type: Portal
   url: https://www.myaig.com
 - group: start
-  title: ''
+  title: AIG Producer Management Portal
   type: Portal
   url: https://www.producermanagementportal.aig.com
 - group: start
-  title: ''
+  title: AIG IntelliRisk
   type: Portal
   url: https://www.aig.com/home/claims/intellirisk
 - group: operate
-  title: ''
+  title: Contact AIG
   type: Support
   url: https://www.aig.com/home/contact
 - group: company
-  title: ''
+  title: AIG Newsroom Stories
   type: Blog
   url: https://www.aig.com/home/newsroom/stories
 - group: commercial
-  title: ''
+  title: AIG Privacy Policy
   type: PrivacyPolicy
   url: https://www.aig.com/privacy-policy
 - group: commercial
-  title: ''
+  title: AIG Terms of Use
   type: TermsOfService
   url: https://www.aig.com/terms-of-use
 - group: commercial
@@ -228,7 +232,7 @@ plans:
 - name: American International Group (AIG) Plans Pricing
   plan_count: 0
   slug: american-international-plans-pricing
-random_paper: 9
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: American International Group (AIG) Rate Limits
@@ -240,18 +244,18 @@ scopes:
   summary_line: 13 scopes
 score:
   band: emerging
-  composite: 25.9
+  composite: 25.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.83
+      contribution: 3.09
       facet: regulatory
       mean: 16.6
-      score: 42.1
+      score: 37.2
       weight: 0.15
     base: 22.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.88
+    uncapped: 25.15
   coverage:
     artifact_dirs: 21
     catalog_earned: 27.0
@@ -259,7 +263,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.8
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -272,7 +276,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.1
+  previous_composite: 25.9
   provenance:
     conformance: first-party
   regulatory:
@@ -280,9 +284,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 42.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

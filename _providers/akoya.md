@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 12
 apis:
 - description: FDX-aligned REST endpoints returning the list of a consumer's permissioned accounts and detailed account information (account identifiers, type, status, nickname, and product details) for the accounts
@@ -98,6 +102,11 @@ asyncapis:
   name: Akoya Webhooks
   slug: akoya-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/akoya/capabilities/akoya-capability-edges.yml
+  title: Akoya Business Capability Map
+  type: CapabilityMap
+  url: capabilities/akoya-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/akoya/skills/_index.yml
   title: ''
@@ -382,12 +391,12 @@ overview: 'Akoya is listed with 12 APIs on the [APIs.io](https://apis.io/) netwo
   The Akoya catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Akoya''s developer surface includes engineering blog, developer portal, documentation, support, pricing, API reference, getting-started guide, and 43 more developer resources.'
+  Akoya''s developer surface includes engineering blog, developer portal, documentation, support, pricing, API reference, getting-started guide, and 44 more developer resources.'
 plans:
 - name: Akoya Plans Pricing
   plan_count: 2
   slug: akoya-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Akoya Rate Limits
@@ -407,26 +416,26 @@ rules:
   slug: akoya-rules
 score:
   band: strong
-  composite: 60.0
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.43
+      contribution: 2.4
       facet: regulatory
       mean: 20.4
-      score: 29.9
+      score: 36.4
       weight: 0.15
     base: 58.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.97
+    uncapped: 60.94
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 75.8
     catalog_earned_first_party: 8.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: 0.9
   facets:
     access_clarity: 85.1
     contract_governance: 35.6
@@ -441,7 +450,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.4
+  previous_composite: 60.0
   provenance:
     conformance: first-party
     contracts:
@@ -453,12 +462,16 @@ score:
     skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: fdx
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 29.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

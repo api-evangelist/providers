@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.0
-  scored_at: '2026-12-12'
+  score: 66.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -63,11 +67,24 @@ apis:
   baseurl_source: declared
   description: Search upcoming events and look up a single event across 85 US and UK metros.
   name: FindLocal Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: Search upcoming events in a metro
+    question: What concerts and readings are happening in Boston this weekend?
+  - id: getEvent
+    intent: Get one event
+    question: What are the details of a single event?
+  phrasing_ops: 2
   slug: findlocal-events-api
 - baseURL: https://findlocal.community/api
   baseurl_source: declared
   description: The Venues API from FindLocal — 1 operation(s) for venues.
   name: FindLocal Venues API
+  phrasing_intents:
+  - id: listVenues
+    intent: List active venues in a city
+    question: Which active music venues are in Austin?
+  phrasing_ops: 1
   slug: findlocal-venues-api
 artifact_total: 15
 common:
@@ -313,7 +330,7 @@ plans:
 - name: FindLocal Plans Pricing
   plan_count: 4
   slug: findlocal-plans-pricing
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: FindLocal Rate Limits
@@ -333,18 +350,18 @@ rules:
   slug: findlocal-rules
 score:
   band: strong
-  composite: 64.2
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.8
+      contribution: 0.98
       facet: regulatory
       mean: 13.3
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 63.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.19
+    uncapped: 64.37
   coverage:
     artifact_dirs: 42
     catalog_earned: 83.2
@@ -352,7 +369,7 @@ score:
     catalog_gap: 31.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
@@ -360,7 +377,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 75.0
     operational_transparency: 50.0
-  previous_composite: 64.4
+  previous_composite: 64.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -382,9 +399,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -399,7 +416,7 @@ security:
 - kind: domain-security
   name: FindLocal Domain Security
   slug: findlocal-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: discover-venues-in-a-metro

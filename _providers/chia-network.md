@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-12-12'
+  score: 20.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Local JSON-over-HTTPS RPC surface exposed by the chia-blockchain reference node. Each service (full_node, wallet, farmer, harvester, datalayer, crawler, timelord, solver) listens on its own port and i
@@ -82,7 +86,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Chia-Network/chia-blockchain/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/Chia-Network/chia-blockchain/blob/main/LICENSE
 - group: company
@@ -215,34 +219,34 @@ overview: 'Chia Network is listed with 1 API on the [APIs.io](https://apis.io/) 
 
 
   Chia Network''s developer surface includes sandbox, documentation, API reference, getting-started guide, engineering blog, changelog, CLI, and 27 more developer resources.'
-random_paper: 24
+random_paper: 28
 score:
   band: developing
-  composite: 41.5
+  composite: 41.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.88
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 27.6
       weight: 0.15
     - against: base
-      contribution: 6.66
+      contribution: 6.61
       facet: open_source
-      score: 100.0
+      score: 99.5
       weight: 0.1
     base: 33.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.46
+    uncapped: 41.87
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
     access_clarity: 29.8
     contract_governance: 4.5
@@ -252,8 +256,8 @@ score:
     operational_transparency: 42.9
   open_source:
     applies: true
-    score: 100.0
-  previous_composite: 41.4
+    score: 99.5
+  previous_composite: 41.5
   provenance:
     conformance: derived
   regulatory:
@@ -261,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -278,7 +282,7 @@ security:
 - kind: domain-security
   name: Chia Network Domain Security
   slug: chia-network-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: chia-network
 tags:
 - Company

@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://studio.edgeimpulse.com/v1
@@ -1134,7 +1138,7 @@ common:
   url: authentication/edge-impulse-authentication.yml
 - group: other
   href: https://artifacts.apis.io/edge-impulse/capabilities/edge-impulse-capability-edges.yml
-  title: ''
+  title: Edge Impulse Business Capability Map
   type: CapabilityMap
   url: capabilities/edge-impulse-capability-edges.yml
 - group: auth
@@ -1152,59 +1156,59 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/edgeimpulse
 - group: company
-  title: ''
+  title: Edge Impulse - The Leading Edge AI Platform
   type: Website
   url: https://edgeimpulse.com/
 - group: docs
-  title: ''
+  title: Edge Impulse Documentation
   type: Documentation
   url: https://docs.edgeimpulse.com/docs
 - group: company
-  title: ''
+  title: Edge Impulse Blog
   type: Blog
   url: https://www.edgeimpulse.com/blog/
 - group: operate
-  title: ''
+  title: Edge Impulse FAQ
   type: FAQ
   url: https://edgeimpulse.com/faqs
 - group: company
-  title: ''
+  title: About Edge Impulse
   type: About
   url: https://edgeimpulse.com/about
 - group: other
-  title: ''
+  title: Events
   type: Events
   url: https://edgeimpulse.com/events
 - group: operate
-  title: ''
+  title: Edge Impulse Developer Community
   type: Forums
   url: https://forum.edgeimpulse.com/
 - group: other
-  title: ''
+  title: Case Studies
   type: CaseStudies
   url: https://edgeimpulse.com/case-studies
 - group: commercial
-  title: ''
+  title: Pricing
   type: Plans
   url: https://edgeimpulse.com/pricing
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://studio.edgeimpulse.com/login
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://studio.edgeimpulse.com/signup
 - group: auth
-  title: ''
+  title: SOC2 Security
   type: Security
   url: https://edgeimpulse.com/security
 - group: other
-  title: ''
+  title: Branding
   type: Branding
   url: https://edgeimpulse.com/branding
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/edgeimpulse
 - group: agent
@@ -1213,131 +1217,131 @@ common:
   url: https://docs.edgeimpulse.com/llms.txt
 - group: build
   href: https://artifacts.apis.io/edge-impulse/packages/edge-impulse-packages.yml
-  title: ''
+  title: Edge Impulse Client Libraries and CLIs
   type: Packages
   url: packages/edge-impulse-packages.yml
 - group: build
   href: https://artifacts.apis.io/edge-impulse/packages/edge-impulse-packages.yml
-  title: ''
+  title: Edge Impulse SDKs
   type: SDKs
   url: packages/edge-impulse-packages.yml
 - group: build
   href: https://artifacts.apis.io/edge-impulse/cli/edge-impulse-cli.yml
-  title: ''
+  title: Edge Impulse CLI
   type: CLI
   url: cli/edge-impulse-cli.yml
 - group: agent
   href: https://artifacts.apis.io/edge-impulse/mcp/edge-impulse-mcp.yml
-  title: ''
+  title: Edge Impulse MCP Servers
   type: MCPServer
   url: mcp/edge-impulse-mcp.yml
 - group: build
   href: https://artifacts.apis.io/edge-impulse/mcp/edge-impulse-tool-crosswalk.yml
-  title: ''
+  title: MCP Tool to OpenAPI Crosswalk
   type: ToolCrosswalk
   url: mcp/edge-impulse-tool-crosswalk.yml
 - group: other
   href: https://artifacts.apis.io/edge-impulse/a2a/edge-impulse-a2a.yml
-  title: ''
+  title: Edge Impulse A2A Agent Card
   type: AgentCard
   url: a2a/edge-impulse-a2a.yml
 - group: agent
   href: https://artifacts.apis.io/edge-impulse/skills/_index.yml
-  title: ''
+  title: Edge Impulse Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/edge-impulse/well-known/edge-impulse-well-known.yml
-  title: ''
+  title: Well-Known Document Probe
   type: WellKnown
   url: well-known/edge-impulse-well-known.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/conformance/edge-impulse-conformance.yml
-  title: ''
+  title: Standards Conformance
   type: Conformance
   url: conformance/edge-impulse-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/edge-impulse/conformance/edge-impulse-conformance.yml
-  title: ''
+  title: Compliance and Certifications
   type: Compliance
   url: conformance/edge-impulse-conformance.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/errors/edge-impulse-problem-types.yml
-  title: ''
+  title: Error Model
   type: ErrorCatalog
   url: errors/edge-impulse-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/lifecycle/edge-impulse-lifecycle.yml
-  title: ''
+  title: API Lifecycle, Versioning and Deprecation
   type: Lifecycle
   url: lifecycle/edge-impulse-lifecycle.yml
 - group: operate
-  title: ''
+  title: Edge Impulse Status
   type: StatusPage
   url: https://edgeimpulse.statuspage.io
 - group: auth
   href: https://artifacts.apis.io/edge-impulse/scopes/edge-impulse-scopes.yml
-  title: ''
+  title: OAuth Scopes
   type: OAuthScopes
   url: scopes/edge-impulse-scopes.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/conventions/edge-impulse-conventions.yml
-  title: ''
+  title: API Conventions and Runtime Semantics
   type: Conventions
   url: conventions/edge-impulse-conventions.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/data-model/edge-impulse-data-model.yml
-  title: ''
+  title: Entity Relationship Model
   type: DataModel
   url: data-model/edge-impulse-data-model.yml
 - group: docs
   href: https://artifacts.apis.io/edge-impulse/asyncapi/edge-impulse-remote-management-asyncapi.yml
-  title: ''
+  title: Remote Management AsyncAPI (derived)
   type: AsyncAPI
   url: asyncapi/edge-impulse-remote-management-asyncapi.yml
 - group: design
   href: https://artifacts.apis.io/edge-impulse/asyncapi/edge-impulse-webhooks.yml
-  title: ''
+  title: Webhooks and Event Surfaces
   type: Webhooks
   url: asyncapi/edge-impulse-webhooks.yml
 - group: build
-  title: ''
+  title: Edge Impulse API Postman Collection
   type: Postman
   url: https://raw.githubusercontent.com/edgeimpulse/ei-agentic-claude/main/Edge%20Impulse%20API.postman_collection.json
 - group: start
-  title: ''
+  title: Edge Impulse Developer Documentation
   type: DeveloperPortal
   url: https://docs.edgeimpulse.com/
 - group: docs
-  title: ''
+  title: Edge Impulse Studio API Reference
   type: APIReference
   url: https://docs.edgeimpulse.com/apis/studio
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.edgeimpulse.com/knowledge/guides/getting-started-for-beginners
 - group: operate
-  title: ''
+  title: Edge Impulse Developer Forum
   type: Support
   url: https://forum.edgeimpulse.com/
 - group: start
-  title: ''
+  title: In-Documentation API Request Console
   type: Console
   url: https://docs.edgeimpulse.com/apis/studio#test-api-requests
 - group: commercial
-  title: ''
+  title: Edge Impulse Pricing
   type: Pricing
   url: https://www.edgeimpulse.com/pricing
 - group: start
-  title: ''
+  title: Sign Up for Edge Impulse
   type: SignUp
   url: https://studio.edgeimpulse.com/signup
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.edgeimpulse.com/legal/terms-of-service
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.edgeimpulse.com/legal/privacy-policy
 - group: commercial
@@ -1371,7 +1375,7 @@ common:
   type: DataLicense
   url: data-license/edge-impulse-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/edgeimpulse/agent-skills
 created: '2024-11-07'
@@ -1405,7 +1409,7 @@ plans:
 - name: Edge Impulse Plans Pricing
   plan_count: 2
   slug: edge-impulse-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Edge Impulse Rate Limits
@@ -1430,14 +1434,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode/implicit/password/clientCredentials
 score:
   band: exemplar
-  composite: 71.4
+  composite: 71.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.19
+      contribution: 3.38
       facet: regulatory
       mean: 15.1
-      score: 36.4
+      score: 37.6
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1445,9 +1449,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 65.53
+    base: 65.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.35
+    uncapped: 71.66
   coverage:
     artifact_dirs: 42
     catalog_earned: 52.5
@@ -1455,15 +1459,15 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.3
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 56.3
+    contract_quality: 56.8
     developer_ergonomics: 86.0
     discoverability: 75.0
     operational_transparency: 35.7
-  previous_composite: 72.3
+  previous_composite: 71.4
   provenance:
     conformance: first-party
     contracts:
@@ -1475,12 +1479,18 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

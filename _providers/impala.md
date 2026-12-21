@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - security
   - sandbox
   trial: false
   try_now: false
@@ -28,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.impala.travel/v1
@@ -61,7 +66,7 @@ apis:
   description: Getting rates for future dates.
   name: Impala Rate Calendar API
   slug: impala-rate-calendar-api
-artifact_total: 10
+artifact_total: 11
 collections:
 - collection_type: open
   name: Impala Hotel Booking Bookings API
@@ -73,13 +78,18 @@ collections:
   name: Impala Hotel Booking Bookings Rate Calendar API
   slug: open-impala-rate-calendar-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/impala/security/impala-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/impala-domain-security.yml
 - group: company
   title: ''
   type: Website
   url: https://impala.travel
 - group: other
   href: https://artifacts.apis.io/impala/capabilities/impala-capability-edges.yml
-  title: ''
+  title: Impala Business Capability Map
   type: CapabilityMap
   url: capabilities/impala-capability-edges.yml
 - group: other
@@ -169,8 +179,8 @@ overview: 'Impala publishes 1 API contract, indexed on the [APIs.io](https://api
   The Impala catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Impala''s developer surface includes authentication, sandbox, and 15 more developer resources.'
-random_paper: 12
+  Impala''s developer surface includes authentication, sandbox, and 16 more developer resources.'
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -188,7 +198,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -218,9 +228,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -231,6 +241,10 @@ security:
   name: Impala Authentication
   slug: impala-authentication
   summary_line: apiKey/http · 2 schemes
+- kind: domain-security
+  name: Impala Domain Security
+  slug: impala-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Retrieve, amend, or cancel a booking

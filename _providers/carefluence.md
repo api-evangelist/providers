@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The ONC-certified § 170.315(g)(10) Standardized API for Patient and Population Services. A HL7 FHIR R4 (4.0.1) RESTful server conforming to the US Core Implementation Guide v3.1.1, exposing 24 resourc
@@ -241,7 +245,7 @@ plans:
 - name: Carefluence Plans Pricing
   plan_count: 0
   slug: carefluence-plans-pricing
-random_paper: 1
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: Carefluence Rate Limits
@@ -253,18 +257,18 @@ scopes:
   summary_line: 51 scopes
 score:
   band: developing
-  composite: 42.2
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.76
+      contribution: 3.06
       facet: regulatory
       mean: 12.1
-      score: 30.5
+      score: 32.5
       weight: 0.15
     base: 39.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.22
+    uncapped: 42.52
   coverage:
     artifact_dirs: 29
     catalog_earned: 37.0
@@ -272,7 +276,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.3
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -280,19 +284,23 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 44.7
+  previous_composite: 42.2
   provenance:
     conformance: first-party
     mcp: first-party
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: us-core
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 30.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

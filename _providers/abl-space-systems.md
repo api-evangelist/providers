@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.lever.co
@@ -56,6 +60,11 @@ apis:
   slug: abl-space-systems-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/abl-space-systems/capabilities/abl-space-systems-capability-edges.yml
+  title: ABL Space Systems Business Capability Map
+  type: CapabilityMap
+  url: capabilities/abl-space-systems-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/abl-space-systems/rules/abl-space-systems-rules.yml
   title: ''
@@ -106,11 +115,11 @@ common:
   type: DomainSecurity
   url: security/abl-space-systems-domain-security.yml
 - group: company
-  title: ''
+  title: ABL Space Systems (legacy site, still live)
   type: Website
   url: https://ablspacesystems.com/
 - group: company
-  title: ''
+  title: Long Wall (successor company, rebranded February 2025)
   type: Website
   url: https://www.lwall.com/
 - group: other
@@ -122,11 +131,11 @@ common:
   type: About
   url: https://ablspacesystems.com/company/
 - group: other
-  title: ''
+  title: RS1 launch vehicle
   type: Products
   url: https://ablspacesystems.com/rs1/
 - group: other
-  title: ''
+  title: GS0 containerized ground system
   type: Products
   url: https://ablspacesystems.com/gs0/
 - group: company
@@ -146,11 +155,11 @@ common:
   type: PressRSS
   url: https://ablspacesystems.com/feed/
 - group: company
-  title: ''
+  title: Long Wall news
   type: News
   url: https://www.lwall.com/news
 - group: operate
-  title: ''
+  title: General inquiries
   type: Contact
   url: mailto:hi@ablspacesystems.com
 - group: company
@@ -158,7 +167,7 @@ common:
   type: Careers
   url: https://ablspacesystems.com/careers/
 - group: company
-  title: ''
+  title: Long Wall open roles
   type: Careers
   url: https://jobs.lever.co/longwall
 - group: commercial
@@ -174,7 +183,7 @@ common:
   type: Twitter
   url: https://twitter.com/ablspacesystems
 - group: company
-  title: ''
+  title: Long Wall
   type: Twitter
   url: https://x.com/longwalldefense
 - group: company
@@ -260,8 +269,8 @@ overview: 'ABL Space Systems is listed with 1 API on the [APIs.io](https://apis.
   The ABL Space Systems catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ABL Space Systems'' developer surface includes authentication, documentation, engineering blog, product news, and 31 more developer resources.'
-random_paper: 1
+  ABL Space Systems'' developer surface includes authentication, documentation, engineering blog, product news, and 32 more developer resources.'
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -281,22 +290,22 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     base: 28.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.6
+    uncapped: 28.62
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 17.1
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
@@ -311,7 +320,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.5
+  previous_composite: 28.6
   provenance:
     conformance: derived
     contracts:
@@ -325,10 +334,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

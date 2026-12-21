@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -68,43 +72,43 @@ common:
   type: Industries
   url: https://www.pwc.com/us/en/industries.html
 - group: other
-  title: ''
+  title: PwC Insights
   type: KnowledgeCenter
   url: https://www.pwc.com/us/en/library.html
 - group: other
-  title: ''
+  title: Global Insights
   type: KnowledgeCenter
   url: https://www.pwc.com/gx/en/issues.html
 - group: other
-  title: ''
+  title: Global CEO Survey
   type: Research
   url: https://www.pwc.com/gx/en/issues/c-suite-insights/ceo-survey.html
 - group: other
-  title: ''
+  title: Hopes and Fears Survey
   type: Research
   url: https://www.pwc.com/gx/en/issues/workforce/hopes-and-fears.html
 - group: other
-  title: ''
+  title: PwC Halo
   type: Product
   url: https://www.pwc.com/gx/en/audit-services/the-future-of-audit/halo.html
 - group: other
-  title: ''
+  title: ProEdge
   type: Product
   url: https://www.pwc.com/us/en/products/proedge.html
 - group: other
-  title: ''
+  title: Trusted AI
   type: Hub
   url: https://www.pwc.com/us/en/tech-effect/ai-analytics/responsible-ai.html
 - group: company
-  title: ''
+  title: OpenAI Alliance
   type: Partner
   url: https://www.pwc.com/us/en/about-us/newsroom/press-releases/2024/pwc-and-openai-form-strategic-alliance.html
 - group: company
-  title: ''
+  title: US Newsroom
   type: News
   url: https://www.pwc.com/us/en/about-us/newsroom.html
 - group: company
-  title: ''
+  title: Global Press Room
   type: News
   url: https://www.pwc.com/gx/en/news-room.html
 - group: operate
@@ -112,11 +116,11 @@ common:
   type: PressRelease
   url: https://www.pwc.com/us/en/about-us/newsroom/press-releases.html
 - group: company
-  title: ''
+  title: Email Subscriptions
   type: Newsletter
   url: https://www.pwc.com/us/en/library/take-on-tomorrow/subscribe.html
 - group: other
-  title: ''
+  title: Take on Tomorrow
   type: Podcast
   url: https://www.pwc.com/gx/en/issues/take-on-tomorrow.html
 - group: learn
@@ -144,7 +148,7 @@ common:
   type: ContactUs
   url: https://www.pwc.com/gx/en/contacts.html
 - group: auth
-  title: ''
+  title: Global Annual Review
   type: Compliance
   url: https://www.pwc.com/gx/en/about/global-annual-review.html
 - group: commercial
@@ -172,21 +176,21 @@ overview: 'PwC (PricewaterhouseCoopers) is profiled on the [APIs.io](https://api
 
 
   PwC (PricewaterhouseCoopers)''s developer surface includes product news, YouTube channel, legal docs, and 25 more developer resources.'
-random_paper: 9
+random_paper: 29
 score:
   band: minimal
-  composite: 8.8
+  composite: 9.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.91
+      contribution: -0.39
       facet: regulatory
       mean: 17.9
-      score: 11.8
+      score: 15.3
       weight: 0.15
     base: 9.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.77
+    uncapped: 9.29
   coverage:
     artifact_dirs: 4
     catalog_earned: 27.0
@@ -194,7 +198,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: 0.5
   facets:
     access_clarity: 23.4
     contract_governance: 0.0
@@ -202,16 +206,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 4.3
+  previous_composite: 8.8
   provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -222,7 +226,7 @@ security:
 - kind: domain-security
   name: PwC (PricewaterhouseCoopers) Domain Security
   slug: pricewaterhousecoopers-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: pricewaterhousecoopers
 tags:
 - Consulting

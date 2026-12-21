@@ -1,0 +1,143 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/ogq/hosts/ogq-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ogq-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/ogq/security/ogq-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/ogq-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.ogqcorp.com
+coverage:
+  checked: '2026-12-17'
+  detail: The provider's documentation site loads content via JavaScript, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://www.ogqcorp.com
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-12-17'
+description: OGQ는 크리에이터를 위한 생태계 조성과 더 나은 리소스 저작권 시장을 위해 나아갑니다. 이 회사는 크리에이터와 콘텐츠 제작자를 위한 플랫폼을 제공하며, 저작권 관리, 수익 배분, 그리고 커뮤니티 구축을 지원합니다. 또한 다양한 도구와 API를 통해 파트너가 자체 서비스를 확장할 수 있도록 돕습니다.
+image: https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQf3d6DwaL9uEIgoi3Wg4-9YXgGeaHpkStlrYKbKZsy7YN-T5MKVP9gV7lc7OZ2OGPrekzF0Xb_e0mlMDaLe3K0RO_pNHfj7A1b2oaafxw_jZE0IFmxlspZJG6nXLaQeFyVIIciEh2nO3bIDSpHLJFp4j6TCinhhy4BEc--RqNZehSyRm1m4nCE6cWPo=w16383
+layout: provider
+modified: '2026-12-17'
+name: Ogq
+nav: Providers
+network: true
+overview: Ogq is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Creator Platform and Social Creators.
+random_paper: 7
+score:
+  band: minimal
+  composite: 0.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.1
+      facet: regulatory
+      mean: 15.1
+      score: 1.1
+      weight: 0.15
+    base: 3.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 0.94
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 17.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 98.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 30.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Ogq Domain Security
+  slug: ogq-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: ogq
+tags:
+- Creator Platform
+- Social Creators
+website: https://www.ogqcorp.com
+---

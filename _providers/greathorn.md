@@ -22,7 +22,7 @@ name: GreatHorn
 nav: Providers
 network: true
 overview: GreatHorn is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Email Security, Anti-Phishing, Cloud Email, and Business Email Compromise.
-random_paper: 18
+random_paper: 10
 slug: greathorn
 tags:
 - Company

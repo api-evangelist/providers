@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -187,7 +191,7 @@ artifact_total: 44
 common:
 - group: other
   href: https://artifacts.apis.io/everbary-com/capabilities/everbary-com-capability-edges.yml
-  title: ''
+  title: eVerbary Business Capability Map
   type: CapabilityMap
   url: capabilities/everbary-com-capability-edges.yml
 - group: agent
@@ -369,7 +373,7 @@ plans:
 - name: eVerbary Plans Pricing
   plan_count: 1
   slug: everbary-com-plans-pricing
-random_paper: 24
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -385,14 +389,14 @@ rules:
   slug: everbary-com-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.89
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -402,7 +406,7 @@ score:
       weight: 0.1
     base: 37.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.62
+    uncapped: 39.49
   coverage:
     artifact_dirs: 24
     catalog_earned: 63.8
@@ -425,7 +429,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 39.7
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -440,9 +444,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

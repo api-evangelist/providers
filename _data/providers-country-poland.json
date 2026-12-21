@@ -1,12 +1,12 @@
 {
- "total": 56,
- "shown": 56,
+ "total": 58,
+ "shown": 58,
  "limit": 1000,
  "bands": [
   {
    "band": "strong",
    "label": "Strong",
-   "range": "54.3 – 66.4",
+   "range": "54.4 – 66.5",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
    "count": 3,
    "shown": 3,
@@ -16,7 +16,7 @@
      "slug": "znanylekarz",
      "description": "ZnanyLekarz is the Polish healthcare marketplace and practice-management platform operated by Docplanner Group, connecting patients with over 146,000 listed doctors and equipping medical practices with online booking, calendar management, appointment reminders, patient reviews, e-prescriptions, video consultations and online payments. ZnanyLekarz.pl is the founding brand of the Docplanner Group and the Polish locale of the group's marketplace, which also trades as Doctoralia, MioDottore, Jameda, Doktor Takvimi and Znamylekar. Its public developer surface is the Docplanner Integrations API — an OAuth 2.0 REST API served on the www.znanylekarz.pl host that lets medical-software vendors synchronise facilities, doctors, addresses, services, insurance providers, calendars, breaks, slots and bookings, and receive push or pull event notifications when patients book, move, confirm or cancel visits.",
      "screenshot": "https://artifacts.apis.io/znanylekarz/screenshots/znanylekarz-2026-10-11T195534.png",
-     "score": 65.5,
+     "score": 64.7,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -27,13 +27,13 @@
       "developer_ergonomics": 71.5,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 31.3,
+      "score": 26.4,
       "matched_via": "tags"
      },
      "agent_score": 42.7,
@@ -66,7 +66,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 1
     },
@@ -75,7 +79,7 @@
      "slug": "przypominamy-com",
      "description": "Przypominamy.com is a Polish SMS gateway platform offering businesses a web panel and a RESTful API for sending SMS, MMS, voice messages, and managing contacts. Founded in 2010, it provides prepaid pricing starting at 0.15 PLN per message, with volume discounts, webhook delivery reports signed with HMAC, and SDKs for Node.js and Python. The service supports two‑way SMS on request, number lookup, templates, and integrates with AI assistants via its MCP server. Documentation, pricing, and support are available in Polish.",
      "screenshot": "https://artifacts.apis.io/przypominamy-com/screenshots/przypominamy-com-2026-11-03T141659.png",
-     "score": 60.4,
+     "score": 59.8,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -86,13 +90,13 @@
       "developer_ergonomics": 48.1,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
       "regime_id": "telecommunications",
-      "score": 30.0,
+      "score": 25.9,
       "matched_via": "tags"
      },
      "agent_score": 47.1,
@@ -125,7 +129,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 2
     },
@@ -134,7 +142,7 @@
      "slug": "apstal",
      "description": "AI-first website analytics and visitor tracking platform that replaces traditional dashboards with a natural-language chatbot interface, offering conversational analytics, cookieless tracking, session replays, heatmaps, funnels, error tracking, Core Web Vitals and AI-agent traffic detection. Apstal is agent-native by design: its primary programmatic surface is a hosted MCP server at https://apstal.com/api/mcp (JSON-RPC 2.0 over Streamable HTTP, protocol 2025-06-18) whose tools/list is answerable anonymously, backed by a documented REST ingestion and stats API, a WebSocket real-time stream, an SSE natural-language query endpoint, an A2A agent card, two provider-authored Agent Skills, an llms.txt, OAuth 2.0 authorization-server and protected-resource metadata, and an MCP server card. The company is based in Poland and publishes a GDPR Data Processing Agreement.",
      "screenshot": "https://artifacts.apis.io/apstal/screenshots/apstal-2026-07-25T200912.png",
-     "score": 54.3,
+     "score": 54.5,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -145,13 +153,13 @@
       "developer_ergonomics": 69.8,
       "access_clarity": 63.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 33.3,
+      "score": 34.8,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -191,7 +199,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 3
     }
@@ -201,17 +213,17 @@
   {
    "band": "developing",
    "label": "Developing",
-   "range": "39.3 – 54.2",
+   "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 9,
-   "shown": 9,
+   "count": 8,
+   "shown": 8,
    "providers": [
     {
      "name": "inFakt",
      "slug": "infakt",
      "description": "inFakt is a Polish fintech platform that combines invoicing software, online accounting, and dedicated bookkeeper services for sole proprietors (JDG), limited-liability companies (sp. z o.o.), foundations and other business types operating in Poland. Used by over 460,000 companies and headquartered in Kraków, inFakt offers a web app, iOS/Android mobile apps, deep KSeF (Poland's National e-Invoice System) integration, and a REST API (v3, JSON) for third-party integrations. The API exposes invoices, clients, products, costs, bank accounts, VAT exemptions, payment methods and business-activity data so e-commerce shops, CRMs and accounting tools can automate invoicing, cost booking and tax compliance. inFakt also publishes a hosted MCP server so AI agents can operate a company's accounting through Claude and other MCP clients.",
      "screenshot": "https://artifacts.apis.io/infakt/screenshots/infakt-2026-07-25T222350.png",
-     "score": 50.2,
+     "score": 51.1,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -219,16 +231,16 @@
       "contract_quality": 18.6,
       "contract_governance": 22.0,
       "operational_transparency": 57.1,
-      "developer_ergonomics": 69.8,
+      "developer_ergonomics": 71.5,
       "access_clarity": 63.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 30.4,
+      "score": 34.3,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -238,7 +250,7 @@
        }
       ]
      },
-     "agent_score": 20.6,
+     "agent_score": 21.0,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -251,7 +263,7 @@
       "openapi_examples": false,
       "rate_limit_signal": false,
       "event_surface_described": "verified",
-      "agent_skills": false,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -268,7 +280,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 4
     },
@@ -276,7 +292,7 @@
      "name": "SubmitMap",
      "slug": "submitmap-com",
      "description": "SubmitMap (submitmap.com) is a directory of roughly 850 launch platforms and startup directories, with eligibility rules, submission steps and honest outcomes for each, so founders can see where a product qualifies before submitting. It also connects to AI agents over an MCP server, with documented MCP tools and static endpoints for agents, so an agent knows where a product qualifies, how each submission form is filled and what has been sent. Per its terms, SubmitMap is operated by one individual based in Poland.",
-     "score": 49.3,
+     "score": 49.5,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -287,16 +303,16 @@
       "developer_ergonomics": 48.3,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 28.4,
+      "score": 29.1,
       "matched_via": "fallback"
      },
-     "agent_score": 46.2,
+     "agent_score": 46.9,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -326,7 +342,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 5
     },
@@ -335,7 +355,7 @@
      "slug": "przelewy24",
      "description": "Przelewy24 is Poland's leading online payment gateway, providing REST APIs for bank transfer payments, card processing, BLIK mobile payments, and multi-currency payment processing for e-commerce merchants. With 91% brand recognition among Polish online customers, the platform connects merchants to over 165 Polish banks and supports payment methods including online bank transfers, credit and debit cards, BLIK, Google Pay, digital wallets, and prepaid cards. The API supports PLN and EUR currencies and enables transaction registration, payment verification, refunds, and real-time webhook notifications for payment events.",
      "screenshot": "https://artifacts.apis.io/przelewy24/screenshots/przelewy24-2026-06-20T192230.png",
-     "score": 47.6,
+     "score": 48.5,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -343,19 +363,19 @@
       "contract_quality": 77.0,
       "contract_governance": 22.0,
       "operational_transparency": 35.7,
-      "developer_ergonomics": 52.9,
+      "developer_ergonomics": 57.4,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 15.2,
+      "score": 15.4,
       "matched_via": "tags"
      },
-     "agent_score": 31.3,
+     "agent_score": 32.1,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -385,7 +405,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 6
     },
@@ -394,7 +418,7 @@
      "slug": "justidea-agency",
      "description": "JustIdea is a Polish e‑commerce agency that helps online stores grow through development, design, SEO, advertising, analytics and AI‑driven tools. They specialize in PrestaShop and WooCommerce platforms, offering services such as custom module development, migrations, integrations, performance optimisation, and post‑launch support. The agency also provides AI visibility checking, analytics scanning, and consulting to improve store performance and sales.",
      "screenshot": "https://artifacts.apis.io/justidea-agency/screenshots/justidea-agency-2026-12-08T222230.png",
-     "score": 44.8,
+     "score": 45.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -405,16 +429,16 @@
       "developer_ergonomics": 15.7,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 36.3,
+      "score": 38.7,
       "matched_via": "fallback"
      },
-     "agent_score": 59.6,
+     "agent_score": 60.2,
      "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
@@ -444,7 +468,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 7
     },
@@ -452,24 +480,24 @@
      "name": "Statistics Poland (GUS)",
      "slug": "stat-gov-pl",
      "description": "Statistics Poland (Główny Urząd Statystyczny, GUS) is the Polish central statistical office. Through the API GUS portal (api.stat.gov.pl) it publishes free public APIs: BDL (Local Data Bank), SDP (Dissemination Knowledge Base), DBW (Knowledge Databases), TranStat (transport statistics), STRATEG (development strategy monitoring), SMUP (public services monitoring), and SOAP services for the TERYT territorial register and the REGON business register (BIR1).",
-     "score": 44.1,
+     "score": 44.7,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
       "discoverability": 67.9,
-      "contract_quality": 62.9,
+      "contract_quality": 63.1,
       "contract_governance": 22.0,
       "operational_transparency": 28.6,
       "developer_ergonomics": 30.2,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 14.7,
+      "score": 18.3,
       "matched_via": "tags"
      },
      "agent_score": 32.1,
@@ -502,7 +530,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 8
     },
@@ -511,7 +543,7 @@
      "slug": "another-directory",
      "description": "Another Directory is a directory of new software tools, offering listings across 57 tools in 21 categories. It provides free and paid (Pro) listings, with AI‑generated summaries and optional badge links. Operators can submit tools, manage listings, and access an API for automated submissions. Based in Poland, the service includes pricing details, terms of use, and a privacy policy.",
      "screenshot": "https://artifacts.apis.io/another-directory/screenshots/another-directory-2026-12-08T192310.png",
-     "score": 42.6,
+     "score": 42.8,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -522,13 +554,13 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 14.3,
       "matched_via": "fallback"
      },
      "agent_score": 16.2,
@@ -561,7 +593,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 9
     },
@@ -570,7 +606,7 @@
      "slug": "university-of-warsaw",
      "description": "The University of Warsaw (Uniwersytet Warszawski) is Poland's largest and highest-ranked university and a member of the 4EU+ European University Alliance. Unusually for this cohort it operates real first-party programmable surfaces rather than only vendor tenancies: the USOS API at usosapps.uw.edu.pl, a documented OAuth 1.0a REST-like protocol over the institution's own academic database (courses, faculties, calendar, users, payments), and two springdoc services that publish their own OpenAPI and Swagger UI — the Student Portal 4EU+ API at api.sp4eu.uw.edu.pl (OpenAPI 3.1, 74 paths, read endpoints answer anonymously) and Jaskier at api.jaskier.uw.edu.pl, the university's central institutional API (OpenAPI 3.0.1, 729 paths, 458 schemas, bearer-gated data). Research data is handled by two institution-hosted repositories — Dane Badawcze UW (Dataverse, DOI prefix 10.58132) and ReIn UW (DSpace-CRIS 8.1) — each with a native REST API and an OAI-PMH 2.0 endpoint. The university runs its own Shibboleth SAML identity provider at login.uw.edu.pl, registered in eduGAIN through the Polish PIONIER.Id federation, and it is a DataCite repository client and a Crossref member with 31 DOI prefixes. What it does NOT have is a single central developer portal: the USOS developers site is the only signup surface, the library discovery layer is an Ex Libris Alma/Primo tenancy, and the LMS is a Moodle install with no public LTI advertisement.",
      "screenshot": "https://artifacts.apis.io/university-of-warsaw/screenshots/university-of-warsaw-2026-06-20T200305.png",
-     "score": 42.1,
+     "score": 42.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -581,13 +617,13 @@
       "developer_ergonomics": 44.2,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 22.5,
+      "score": 22.4,
       "matched_via": "tags"
      },
      "agent_score": 27.9,
@@ -620,74 +656,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 10
-    },
-    {
-     "name": "MODIVO",
-     "slug": "modivo",
-     "description": "MODIVO is a Polish multibrand fashion and lifestyle retailer that operates one of the largest fashion e-commerce platforms in Central and Eastern Europe, selling clothing, footwear, accessories, beauty and home products from more than a thousand brands across Poland, the Czech Republic, Slovakia, Romania, Hungary, Ukraine, the Baltics and Western Europe. MODIVO S.A. is the listed parent of the former CCC Group (renamed MODIVO S.A. in February 2026) and the group behind the eobuwie.pl, CCC, HalfPrice, worldbox and DeeZee retail brands; the MODIVO storefront company itself is the former eobuwie.pl S.A., a consumer-technology investment of SoftBank Vision Fund. MODIVO does not run a developer portal, but its storefront is an Adobe Commerce (Magento 2.4) deployment that serves two live, publicly readable machine contracts from its own domain: a self-describing Swagger 2.0 REST schema at https://modivo.pl/rest/all/schema?services=all and an openly introspectable GraphQL endpoint at https://modivo.pl/graphql. Third-party sellers integrate through a Mirakl-hosted marketplace tenant, and brands buy sponsored placements through MODIVO Ads, the group's retail-media platform spanning MODIVO and eobuwie.",
-     "screenshot": "https://artifacts.apis.io/modivo/screenshots/modivo-2026-08-07T184029.png",
-     "score": 41.3,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 78.6,
-      "contract_quality": 58.4,
-      "contract_governance": 18.2,
-      "operational_transparency": 7.1,
-      "developer_ergonomics": 29.7,
-      "access_clarity": 40.4
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
-      "score": 17.0,
-      "matched_via": "tags"
-     },
-     "agent_score": 25.9,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": "documented",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "mostly",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 11
     },
     {
      "name": "Hurtownia danych CEIDG i Biznes.gov.pl",
      "slug": "dane-biznes-gov-pl",
      "description": "Hurtownia danych CEIDG i Biznes.gov.pl is the Polish government data warehouse for the Centralna Ewidencja i Informacja o Działalności Gospodarczej (CEIDG, the Central Registration and Information on Business), run on the Biznes.gov.pl portal supervised by the Ministerstwo Rozwoju i Technologii. Registered users download data, statistics and reports on sole traders registered in CEIDG, and integrators query the read-only REST API v3 (firmy, firma, raporty, zmiana) with a JWT Bearer token, limited to 1000 requests per 60 minutes. Biznes.gov.pl also publishes an informational OpenAPI for the Firma Bezpieczna Cyfrowo (FBC) services.",
-     "score": 39.8,
+     "score": 40.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -698,13 +679,13 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 18.6,
+      "score": 20.9,
       "matched_via": "tags"
      },
      "agent_score": 27.1,
@@ -737,9 +718,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 12
+     "rank": 11
     }
    ],
    "open": true
@@ -747,17 +732,80 @@
   {
    "band": "thin",
    "label": "Thin",
-   "range": "26.2 – 39.2",
+   "range": "26.4 – 39.3",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 8,
-   "shown": 8,
+   "count": 9,
+   "shown": 9,
    "providers": [
+    {
+     "name": "MODIVO",
+     "slug": "modivo",
+     "description": "MODIVO is a Polish multibrand fashion and lifestyle retailer that operates one of the largest fashion e-commerce platforms in Central and Eastern Europe, selling clothing, footwear, accessories, beauty and home products from more than a thousand brands across Poland, the Czech Republic, Slovakia, Romania, Hungary, Ukraine, the Baltics and Western Europe. MODIVO S.A. is the listed parent of the former CCC Group (renamed MODIVO S.A. in February 2026) and the group behind the eobuwie.pl, CCC, HalfPrice, worldbox and DeeZee retail brands; the MODIVO storefront company itself is the former eobuwie.pl S.A., a consumer-technology investment of SoftBank Vision Fund. MODIVO does not run a developer portal, but its storefront is an Adobe Commerce (Magento 2.4) deployment that serves two live, publicly readable machine contracts from its own domain: a self-describing Swagger 2.0 REST schema at https://modivo.pl/rest/all/schema?services=all and an openly introspectable GraphQL endpoint at https://modivo.pl/graphql. Third-party sellers integrate through a Mirakl-hosted marketplace tenant, and brands buy sponsored placements through MODIVO Ads, the group's retail-media platform spanning MODIVO and eobuwie.",
+     "screenshot": "https://artifacts.apis.io/modivo/screenshots/modivo-2026-08-07T184029.png",
+     "score": 38.5,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 78.6,
+      "contract_quality": 58.4,
+      "contract_governance": 18.2,
+      "operational_transparency": 7.1,
+      "developer_ergonomics": 29.7,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 17.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 25.9,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 12
+    },
     {
      "name": "RS Performance",
      "slug": "rsperformance-online",
      "description": "RS Performance Sp. z o.o. is a single-location automotive diagnostics and repair workshop at Al. Grunwaldzka 303B in Gdańsk, Poland (the Premio Ring site, rebranded 2021-09-14), serving Gdańsk, Sopot, Gdynia and the Tricity with 19 workshop services from computer diagnostics, DPF/AdBlue, turbo and gearbox work to tyre storage and B2B fleet service. What makes it an API provider is the machine-readable layer it has built over its knowledge base: an anonymous A2A agent (nine skills, JSON-RPC 2.0 and HTTP+JSON on rsperformance.online, agent card at the canonical well-known path), a remote FastMCP server \"Diagnosta RS\" with 14 tools over a Qdrant vector store of services, FAQ, repair reports and 12,000+ OBD-II fault codes, and a three-operation OpenAPI 3.1 \"AI Gateway\" on ai.rsperformance.online for answer-first semantic search, freshness and answer routing — plus llms.txt, security.txt, an ai-plugin manifest, JSON/Atom change feeds and a DTC JSON feed. Every surface is free and unauthenticated under a fair-use, attribution-required policy.",
      "screenshot": "https://artifacts.apis.io/rsperformance-online/screenshots/rsperformance-online-2026-10-11T125440.png",
-     "score": 38.7,
+     "score": 38.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -768,13 +816,13 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 34.3,
+      "score": 32.4,
       "matched_via": "fallback"
      },
      "agent_score": 48.0,
@@ -807,7 +855,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 13
     },
@@ -826,13 +878,13 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 17.3,
+      "score": 17.4,
       "matched_via": "fallback"
      },
      "agent_score": 15.1,
@@ -865,7 +917,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 14
     },
@@ -873,7 +929,7 @@
      "name": "Cenogram",
      "slug": "cenogram-pl",
      "description": "Cenogram provides a comprehensive database of real estate transaction prices across Poland, offering over 8 million transaction records from 2003 onward. Users can filter by region, date, and property type, view maps, and download comparable transaction sets for appraisal reports. The platform targets appraisers, analysts, and real estate professionals seeking accurate market data.",
-     "score": 33.2,
+     "score": 33.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -884,13 +940,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 12.4,
       "matched_via": "fallback"
      },
      "agent_score": 41.7,
@@ -923,7 +979,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 15
     },
@@ -932,7 +992,7 @@
      "slug": "smsapi",
      "description": "SMSAPI is a European bulk business-messaging provider headquartered in Poland and part of LINK Mobility. Its REST API delivers SMS, MMS, and voice (VMS) messaging, email marketing, two-factor authentication, contact and group management, sender field registration, subuser administration, and account/profile operations, authenticated with OAuth 2.0 bearer tokens over api.smsapi.com and api.smsapi.eu.",
      "screenshot": "https://artifacts.apis.io/smsapi/screenshots/smsapi-2026-09-02T155955.png",
-     "score": 31.0,
+     "score": 31.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -943,13 +1003,13 @@
       "developer_ergonomics": 31.4,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
       "regime_id": "telecommunications",
-      "score": 9.2,
+      "score": 10.6,
       "matched_via": "tags"
      },
      "agent_score": 18.6,
@@ -982,7 +1042,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 16
     },
@@ -991,7 +1055,7 @@
      "slug": "tropia-pl",
      "description": "Tropia.pl provides programmatic access to Polish public register data, including company registration (KRS), relationships, financial statements, public aid, and public contracts. The API offers a prepaid model where request costs are returned in response headers, with free error responses for not‑found entities. Documentation and authentication details are available on the site, and the service targets developers needing comprehensive corporate data for analysis and compliance.",
      "screenshot": "https://artifacts.apis.io/tropia-pl/screenshots/tropia-pl-2026-11-03T145103.png",
-     "score": 29.1,
+     "score": 29.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1002,13 +1066,13 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 14.3,
       "matched_via": "fallback"
      },
      "agent_score": 22.2,
@@ -1041,7 +1105,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 17
     },
@@ -1050,7 +1118,7 @@
      "slug": "stooq",
      "description": "Stooq is a Poland-based financial data platform offering free access to historical and current market data for global equities, indices, currencies, cryptocurrencies, commodities, bonds, and economic indicators. Data is delivered as CSV via a simple REST-style URL interface at https://stooq.com/q/d/l/ using query parameters for ticker symbol, date range, and interval. As of early 2026 an API key (obtained via CAPTCHA on the site) is required. A known daily request quota applies; exceeding it returns an \"Exceeded the daily hits limit\" message. Bulk point-in-time snapshots of the full database (12,000+ securities) are also available as ZIP-compressed CSVs from https://stooq.com/db/h/.",
      "screenshot": "https://artifacts.apis.io/stooq/screenshots/stooq-2026-06-20T194600.png",
-     "score": 28.5,
+     "score": 28.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1061,13 +1129,13 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
       "regime_id": "securities_market_data",
-      "score": 10.2,
+      "score": 12.8,
       "matched_via": "tags"
      },
      "agent_score": 23.9,
@@ -1100,7 +1168,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 18
     },
@@ -1109,7 +1181,7 @@
      "slug": "liendeadline-com",
      "description": "LienDeadline is an independent software company founded in 2025, based in Poland, providing a web application and REST API for construction finance teams to calculate mechanics lien and preliminary notice deadlines across all 50 US states and DC. The platform offers fast, state‑accurate deadline calculations, integrates with tools like QuickBooks and Zapier, and aims to prevent costly missed filing windows for construction credit and finance projects.",
      "screenshot": "https://artifacts.apis.io/liendeadline-com/screenshots/liendeadline-com-2026-12-08T224617.png",
-     "score": 27.6,
+     "score": 27.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1120,16 +1192,16 @@
       "developer_ergonomics": 22.6,
       "access_clarity": 66.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 25.4,
       "matched_via": "fallback"
      },
-     "agent_score": 6.0,
+     "agent_score": 7.0,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -1144,7 +1216,7 @@
       "event_surface_described": false,
       "agent_skills": "verified",
       "well_known_catalog": true,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": false,
@@ -1159,7 +1231,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 19
     },
@@ -1168,7 +1244,7 @@
      "slug": "jawnestawki-pl",
      "description": "Jawne Stawki provides a public API delivering aggregated salary data for occupations in Poland, sourced from job postings over the past 90 days and updated daily. The service offers endpoints to search occupations, retrieve salary details by occupation, city, and contract type, all without requiring authentication. Data is provided in JSON format and can be used freely with attribution to jawnestawki.pl.",
      "screenshot": "https://artifacts.apis.io/jawnestawki-pl/screenshots/jawnestawki-pl-2026-12-08T221633.png",
-     "score": 27.1,
+     "score": 27.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1179,13 +1255,13 @@
       "developer_ergonomics": 13.3,
       "access_clarity": 17.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 8.8,
+      "score": 11.7,
       "matched_via": "tags"
      },
      "agent_score": 28.5,
@@ -1218,7 +1294,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 20
     }
@@ -1227,7 +1307,7 @@
   {
    "band": "emerging",
    "label": "Emerging",
-   "range": "11 – 26.1",
+   "range": "11.2 – 26.3",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
    "count": 13,
    "shown": 13,
@@ -1237,7 +1317,7 @@
      "slug": "globkurier-pl",
      "description": "GlobKurier offers a low-cost courier service aggregating major carriers like DPD, DHL, InPost, GLS, and UPS. It provides nationwide and international parcel and pallet shipping in Poland, with a platform to quickly order couriers at up to 70% cheaper rates. The service focuses on fast, affordable logistics solutions for businesses and individuals.",
      "screenshot": "https://artifacts.apis.io/globkurier-pl/screenshots/globkurier-pl-2026-12-08T212534.png",
-     "score": 22.5,
+     "score": 22.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1248,13 +1328,13 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 12.4,
       "matched_via": "fallback"
      },
      "agent_score": 17.5,
@@ -1287,7 +1367,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 21
     },
@@ -1296,7 +1380,7 @@
      "slug": "symmetrical",
      "description": "Symmetrical.ai is a Polish-British HR and payroll fintech, founded in 2019 in Warsaw with offices in London and Barcelona and backed by Partech. It provides payroll and HR bureau outsourcing plus an HR platform automating wage calculation, digital document management, onboarding, leave and time tracking, and real-time analytics, alongside employee financial wellbeing tools such as earned-wage / salary-on-demand access. Symmetrical is ISO/IEC 27001 certified. The company operates an authentication-gated developer documentation portal (developer.symmetrical.ai) but publishes no public OpenAPI, API reference, or SDKs; this profile captures its public identity plus probed security posture.",
      "screenshot": "https://artifacts.apis.io/symmetrical/screenshots/symmetrical-2026-09-02T161447.png",
-     "score": 20.6,
+     "score": 20.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1307,23 +1391,23 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Employment & Payroll",
       "regime_id": "employment_payroll",
-      "score": 17.6,
+      "score": 20.0,
       "matched_via": "tags"
      },
-     "agent_score": 12.0,
+     "agent_score": 26.8,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
       "agentic_access": false,
       "reversibility_documented": false,
       "mcp_server": "verified",
-      "auth_clarity": false,
+      "auth_clarity": "served",
       "idempotency": false,
       "error_semantics": false,
       "openapi_examples": false,
@@ -1334,9 +1418,9 @@
       "consent_identity": false,
       "agent_card": false,
       "dry_run_mode": false,
-      "delegated_identity": false,
+      "delegated_identity": "served",
       "protected_resource_metadata": "verified",
-      "dynamic_client_registration": false,
+      "dynamic_client_registration": true,
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "na",
@@ -1346,7 +1430,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 22
     },
@@ -1354,7 +1442,7 @@
      "name": "Przetargowy Janusz",
      "slug": "przetargowyjanusz-pl",
      "description": "Przetargowy Janusz is a Polish AI‑powered platform that assists businesses and contractors in public procurement processes. It aggregates tender announcements, analyzes tender documents (SWZ), fills offer forms, detects irregularities, and provides risk assessments. The service offers chat‑based assistance via OpenAI and Anthropic models, pricing starting at 249 zł per month with a 14‑day free trial, and aims to streamline public tender participation for both buyers and suppliers.",
-     "score": 19.2,
+     "score": 19.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1365,16 +1453,16 @@
       "developer_ergonomics": 14.0,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 17.2,
       "matched_via": "fallback"
      },
-     "agent_score": 25.0,
+     "agent_score": 26.1,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -1404,7 +1492,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 23
     },
@@ -1412,7 +1504,7 @@
      "name": "Mobilna Faktura",
      "slug": "mobilna-faktura-pl",
      "description": "Mobilna Faktura is a modern online invoicing application integrated with the Polish KSeF (National e-Invoicing System). It offers free invoicing for up to three invoices per month, with paid plans for businesses and accounting firms. Features include multi‑client management, tax calculations, payroll, inventory, CRM, and API access for developers. The service targets freelancers, small businesses, and accounting offices seeking cloud‑based billing and compliance with KSeF regulations.",
-     "score": 17.9,
+     "score": 18.4,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1423,13 +1515,13 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1462,15 +1554,82 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 24
+    },
+    {
+     "name": "Agent Rynku",
+     "slug": "agentrynku-pl",
+     "description": "Agent Rynku provides AI-driven analysis of ESPI and EBI communications for companies listed on the Warsaw Stock Exchange (GPW). It monitors quarterly results, price movements, and alerts via email or Telegram, offering free and paid plans. Users can add companies to a portfolio, receive contextual insights, and interact with an AI chat for personalized evaluations.",
+     "screenshot": "https://artifacts.apis.io/agentrynku-pl/screenshots/agentrynku-pl-2026-12-08T091829.png",
+     "score": 17.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 30.2,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 25.2,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
+     },
+     "rank": 25
     },
     {
      "name": "Subletka",
      "slug": "subletka-com",
      "description": "Subletka is an online platform that connects users looking for short‑term subleases of rooms and apartments in Warsaw and Krakow. It offers searchable listings, direct contact with landlords, and tools to manage bookings, catering to both locals and travelers seeking flexible housing solutions.",
-     "score": 17.9,
+     "score": 17.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1481,13 +1640,13 @@
       "developer_ergonomics": 6.3,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 24.3,
       "matched_via": "fallback"
      },
      "agent_score": 4.1,
@@ -1520,66 +1679,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 25
-    },
-    {
-     "name": "Agent Rynku",
-     "slug": "agentrynku-pl",
-     "description": "Agent Rynku provides AI-driven analysis of ESPI and EBI communications for companies listed on the Warsaw Stock Exchange (GPW). It monitors quarterly results, price movements, and alerts via email or Telegram, offering free and paid plans. Users can add companies to a portfolio, receive contextual insights, and interact with an AI chat for personalized evaluations.",
-     "screenshot": "https://artifacts.apis.io/agentrynku-pl/screenshots/agentrynku-pl-2026-12-08T091829.png",
-     "score": 17.6,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 75.0,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 30.2,
-      "access_clarity": 27.7
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 5.5,
-      "matched_via": "fallback"
-     },
-     "agent_score": 24.2,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": "documented",
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 26
     },
@@ -1588,7 +1692,7 @@
      "slug": "iteon-pl",
      "description": "ITEON is a Warsaw‑based software house specializing in B2B automation and integration solutions. Founded by experienced developers, it builds custom systems for banking, insurance, healthcare and other sectors, offering rapid prototyping, dedicated development, and ongoing support to help businesses digitalize their processes.",
      "screenshot": "https://artifacts.apis.io/iteon-pl/screenshots/iteon-pl-2026-12-08T221418.png",
-     "score": 16.9,
+     "score": 17.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1599,13 +1703,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 27.6,
       "matched_via": "fallback"
      },
      "agent_score": 4.6,
@@ -1638,7 +1742,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 27
     },
@@ -1647,7 +1755,7 @@
      "slug": "fakto-app",
      "description": "Fakto.app provides an AI-driven integration platform that connects Polish accounting software wFirma and Fakturownia with large language models like ChatGPT and Claude. It automates invoicing, client management, and payment tracking through natural language commands, offering a no‑code assistant for businesses to streamline bookkeeping tasks.",
      "screenshot": "https://artifacts.apis.io/fakto-app/screenshots/fakto-app-2026-11-03T131815.png",
-     "score": 16.5,
+     "score": 16.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1658,13 +1766,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 15.2,
       "matched_via": "fallback"
      },
      "agent_score": 26.8,
@@ -1697,7 +1805,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 28
     },
@@ -1706,7 +1818,7 @@
      "slug": "oferteo",
      "description": "Oferteo (oferteo.pl) is a Polish online services marketplace that connects people and businesses seeking services (Zlecający) with local contractors and service providers (Wykonawcy). Clients post a request across hundreds of categories — construction and renovation, IT, legal, health, events, transport and more — and matched providers respond with competitive quotes. The platform layers on verified reviews, a buyer-protection program (Ochrona Zlecających), and native iOS/Android apps for both sides of the marketplace. Oferteo operates nationwide across Poland and reports tens of millions of submitted requests and offers, millions of registered clients, and hundreds of thousands of registered providers. It was surfaced as a portfolio company of Point Nine and added to the API Evangelist network. No public developer API surface was found during enrichment; this profile currently carries verified identity, website link-properties, and infrastructure/security probes.",
      "screenshot": "https://artifacts.apis.io/oferteo/screenshots/oferteo-2026-10-11T191219.png",
-     "score": 14.7,
+     "score": 15.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1717,13 +1829,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 46.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 1.1,
@@ -1756,7 +1868,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 29
     },
@@ -1764,7 +1880,7 @@
      "name": "Biurko",
      "slug": "biurko-io",
      "description": "Biurko provides online accounting services for sole proprietors and companies in Poland, offering invoicing, KSeF integration, VAT registers, JPK_V7 reporting, and advance tax calculations in one platform. It supports JDG and limited liability companies, including ZUS contributions for flat-rate taxpayers, streamlining financial compliance and bookkeeping.",
-     "score": 13.4,
+     "score": 13.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1775,13 +1891,13 @@
       "developer_ergonomics": 14.0,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 13.3,
       "matched_via": "fallback"
      },
      "agent_score": 14.8,
@@ -1814,7 +1930,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 30
     },
@@ -1822,7 +1942,7 @@
      "name": "NumerTel",
      "slug": "numertel-pl",
      "description": "NumerTel.pl provides a free service for Polish users to look up phone numbers, identify callers, and detect spam, telemarketing, or fraudulent calls. The platform aggregates a database of over 130 million numbers across all operators and MVNOs, offering search, SMS scanner, fraud warnings, white‑list, and detailed number information sourced from public regulator data (UKE). It aims to help users avoid unwanted calls and scams by providing opinions, ratings, and verification tools.",
-     "score": 13.1,
+     "score": 13.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1833,16 +1953,16 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Telecommunications",
       "regime_id": "telecommunications",
-      "score": 10.8,
+      "score": 12.2,
       "matched_via": "tags"
      },
-     "agent_score": 5.8,
+     "agent_score": 7.2,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
@@ -1872,7 +1992,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 31
     },
@@ -1880,7 +2004,7 @@
      "name": "People Can Build",
      "slug": "peoplecanbuild-com",
      "description": "People Can Build is a Poland‑based general contractor specializing in design, fabrication, logistics and on‑site assembly of exhibition stands for agencies across Europe, the Middle East, East Asia and the United States. With over 500 stands delivered in 16 years, they operate white‑label, offering fixed opening‑day guarantees, multilingual support and end‑to‑end project management for trade‑show clients. Their portfolio includes large‑scale pavilions such as GITEX Eur, serving a global client base while maintaining a lean core team in Poznań.",
-     "score": 12.6,
+     "score": 12.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1891,13 +2015,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 8.8,
+      "score": 10.6,
       "matched_via": "fallback"
      },
      "agent_score": 2.8,
@@ -1930,7 +2054,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 32
     },
@@ -1949,13 +2077,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 13.7,
+      "score": 14.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1988,7 +2116,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 33
     }
@@ -1997,17 +2129,141 @@
   {
    "band": "minimal",
    "label": "Minimal",
-   "range": "0 – 10.9",
+   "range": "0 – 11.1",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 23,
-   "shown": 23,
+   "count": 25,
+   "shown": 25,
    "providers": [
+    {
+     "name": "PZU",
+     "slug": "pzu",
+     "description": "PZU (Powszechny Zaklad Ubezpieczen SA) is the largest insurance group in Poland and Central and Eastern Europe, offering property, motor, life and health insurance, pensions and investment products to individuals and businesses through pzu.pl, its Moje PZU customer portal and an agent network. It publishes no public developer program, API documentation or machine-readable contract.",
+     "score": 10.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Insurance",
+      "regime_id": "insurance",
+      "score": 9.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 34
+    },
+    {
+     "name": "Nalegalu",
+     "slug": "nalegalu-org",
+     "description": "Nalegalu provides open, structured Polish legal data for humans and AI. It aggregates statutes, regulations, and court decisions, normalizes them, and offers them via various formats (Markdown, CSV, JSON) and a live semantic search API for AI assistants. The service is free, CC0‑licensed, and integrates with Claude, ChatGPT, Gemini, and other models, aiming to make public law accessible and machine‑readable.",
+     "score": 10.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 9.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 1.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 35
+    },
     {
      "name": "Pstryk",
      "slug": "pstryk",
      "description": "Pstryk is a Polish energy technology company offering dynamic electricity pricing plans through its mobile application. It guarantees a maximum price, provides real‑time monitoring of consumption and costs, and enables users to switch electricity suppliers in three simple online steps. The service combines dynamic tariffs with optional solar storage and electric vehicle integration, aiming to reduce household energy bills.",
      "screenshot": "https://artifacts.apis.io/pstryk/screenshots/pstryk-2026-11-03T141701.png",
-     "score": 10.6,
+     "score": 10.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2018,13 +2274,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 3.3,
+      "score": 4.1,
       "matched_via": "tags"
      },
      "agent_score": 2.5,
@@ -2057,161 +2313,49 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 34
-    },
-    {
-     "name": "Nalegalu",
-     "slug": "nalegalu-org",
-     "description": "Nalegalu provides open, structured Polish legal data for humans and AI. It aggregates statutes, regulations, and court decisions, normalizes them, and offers them via various formats (Markdown, CSV, JSON) and a live semantic search API for AI assistants. The service is free, CC0‑licensed, and integrates with Claude, ChatGPT, Gemini, and other models, aiming to make public law accessible and machine‑readable.",
-     "score": 10.5,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 55.4,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 9.3,
-      "access_clarity": 17.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Government & Public Sector",
-      "regime_id": "government",
-      "score": 7.3,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 35
-    },
-    {
-     "name": "PZU",
-     "slug": "pzu",
-     "description": "PZU (Powszechny Zaklad Ubezpieczen SA) is the largest insurance group in Poland and Central and Eastern Europe, offering property, motor, life and health insurance, pensions and investment products to individuals and businesses through pzu.pl, its Moje PZU customer portal and an agent network. It publishes no public developer program, API documentation or machine-readable contract.",
-     "score": 10.5,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 50.0,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 7.0,
-      "access_clarity": 27.7
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Insurance",
-      "regime_id": "insurance",
-      "score": 7.0,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 36
     },
     {
-     "name": "Krajowy Rejestr Sądowy (National Court Register), Poland",
-     "slug": "api-krs-ms-gov-pl",
-     "description": "The Krajowy Rejestr Sądowy (KRS, National Court Register) is Poland's court-kept register of businesses, associations and other legal entities, operated by the Ministry of Justice (Ministerstwo Sprawiedliwości). Through the Portal Rejestrów Sądowych it publishes the Open KRS API (Otwarte API KRS), a keyless RESTful JSON API that returns current and full register extracts for an entity by its KRS number and daily and hourly bulletins of changes entered into the register.",
-     "screenshot": "https://artifacts.apis.io/api-krs-ms-gov-pl/screenshots/api-krs-ms-gov-pl-2026-12-08T192404.png",
-     "score": 9.3,
+     "name": "Opolskie Open Data",
+     "slug": "maps-opolskie-pl",
+     "description": "Opolskie Open Data is a regional government open-data portal for the Opole Voivodeship in Poland. It provides public access to a wide range of geospatial and statistical datasets through a DKAN-based catalog. Users can explore maps, land parcel information, infrastructure data, and environmental resources via an interactive geoportal. The service supports open data standards such as DCAT and offers JSON APIs for developers to retrieve dataset metadata and content programmatically.",
+     "screenshot": "https://artifacts.apis.io/maps-opolskie-pl/screenshots/maps-opolskie-pl-2026-06-20T184952.png",
+     "score": 9.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 62.5,
+      "discoverability": 66.1,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 20.9,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 5.9,
+      "score": 14.4,
       "matched_via": "tags"
      },
-     "agent_score": 12.3,
-     "agent_band": "agent-aware",
+     "agent_score": 3.1,
+     "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
       "agentic_access": false,
       "reversibility_documented": false,
       "mcp_server": false,
-      "auth_clarity": "open",
+      "auth_clarity": false,
       "idempotency": false,
-      "error_semantics": "documented",
+      "error_semantics": false,
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
@@ -2229,10 +2373,14 @@
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
-      "markdown_negotiation": "na",
+      "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 37
     },
@@ -2241,7 +2389,7 @@
      "slug": "jmiszewicz-com",
      "description": "jmiszewicz provides web design and digital marketing services for businesses in Poznań, Wielkopolska and across Poland. The site offers AI‑assisted brief creation, project estimates, and contact handling without forms. It showcases portfolios, pricing tiers for starter sites, corporate sites, landing pages, and e‑commerce solutions, and includes client testimonials and a blog.",
      "screenshot": "https://artifacts.apis.io/jmiszewicz-com/screenshots/jmiszewicz-com-2026-12-08T221901.png",
-     "score": 9.2,
+     "score": 9.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2252,13 +2400,13 @@
       "developer_ergonomics": 6.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 15.6,
       "matched_via": "fallback"
      },
      "agent_score": 5.8,
@@ -2291,16 +2439,83 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 38
+    },
+    {
+     "name": "Krajowy Rejestr Sądowy (National Court Register), Poland",
+     "slug": "api-krs-ms-gov-pl",
+     "description": "The Krajowy Rejestr Sądowy (KRS, National Court Register) is Poland's court-kept register of businesses, associations and other legal entities, operated by the Ministry of Justice (Ministerstwo Sprawiedliwości). Through the Portal Rejestrów Sądowych it publishes the Open KRS API (Otwarte API KRS), a keyless RESTful JSON API that returns current and full register extracts for an entity by its KRS number and daily and hourly bulletins of changes entered into the register.",
+     "screenshot": "https://artifacts.apis.io/api-krs-ms-gov-pl/screenshots/api-krs-ms-gov-pl-2026-12-08T192404.png",
+     "score": 9.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 62.5,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 20.9,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 7.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 12.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "open",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 39
     },
     {
      "name": "IleZa.pl",
      "slug": "ileza-pl",
      "description": "IleZa.pl is a Polish price‑comparison service that tracks product prices, price ranges and historical changes for configurations in Poland. It offers a public read‑only MCP server allowing users to retrieve price history without authentication. The site provides tools for users to suggest new products and view market trends, focusing on transparent pricing information for consumers.",
      "screenshot": "https://artifacts.apis.io/ileza-pl/screenshots/ileza-pl-2026-12-08T220009.png",
-     "score": 8.8,
+     "score": 9.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2311,13 +2526,13 @@
       "developer_ergonomics": 5.8,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 11.8,
+      "score": 13.3,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -2350,66 +2565,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 39
-    },
-    {
-     "name": "Opolskie Open Data",
-     "slug": "maps-opolskie-pl",
-     "description": "Opolskie Open Data is a regional government open-data portal for Poland running DKAN.",
-     "screenshot": "https://artifacts.apis.io/maps-opolskie-pl/screenshots/maps-opolskie-pl-2026-06-20T184952.png",
-     "score": 8.6,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 9.5,
-      "developer_ergonomics": 9.3,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Government & Public Sector",
-      "regime_id": "government",
-      "score": 11.8,
-      "matched_via": "tags"
-     },
-     "agent_score": 1.3,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 40
     },
@@ -2418,7 +2578,7 @@
      "slug": "imgw-pl",
      "description": "Instytut Meteorologii i Gospodarki Wodnej - Panstwowy Instytut Badawczy (IMGW-PIB) is Poland's national meteorological and hydrological service. Through danepubliczne.imgw.pl it publishes a free, keyless public data API returning current synoptic, meteorological and hydrological station observations, meteorological and hydrological warnings and a file-product catalog in JSON, XML, CSV or HTML, under its data-sharing regulations based on the Polish open-data act and EU high-value datasets regulation 2023/138.",
      "screenshot": "https://artifacts.apis.io/imgw-pl/screenshots/imgw-pl-2026-12-08T220120.png",
-     "score": 8.4,
+     "score": 8.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2429,13 +2589,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 3.9,
+      "score": 7.0,
       "matched_via": "tags"
      },
      "agent_score": 2.5,
@@ -2468,9 +2628,76 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 41
+    },
+    {
+     "name": "IDF Metale",
+     "slug": "idfmetale-pl",
+     "description": "IDF Metale is a Polish company offering physical gold and silver investment products, backed by LBMA-certified minting, guaranteed buyback, insured delivery, and a network of branches in Katowice, Warsaw, and Krakow. With over 21 years on the market, they provide secure precious metal investments for individuals and institutions.",
+     "screenshot": "https://artifacts.apis.io/idfmetale-pl/screenshots/idfmetale-pl-2026-12-08T215848.png",
+     "score": 8.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 14.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 4.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 42
     },
     {
      "name": "ASAPDEVS sp. z o.o.",
@@ -2523,72 +2750,13 @@
       "operation_distinctiveness": "na",
       "mcp_tool_quality": "na"
      },
-     "rank": 42
-    },
-    {
-     "name": "IDF Metale",
-     "slug": "idfmetale-pl",
-     "description": "IDF Metale is a Polish company offering physical gold and silver investment products, backed by LBMA-certified minting, guaranteed buyback, insured delivery, and a network of branches in Katowice, Warsaw, and Krakow. With over 21 years on the market, they provide secure precious metal investments for individuals and institutions.",
-     "screenshot": "https://artifacts.apis.io/idfmetale-pl/screenshots/idfmetale-pl-2026-12-08T215848.png",
-     "score": 7.8,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 66.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 9.5,
-      "developer_ergonomics": 2.3,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 11.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 4.5,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": true,
-      "consent_identity": "signal",
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
      "rank": 43
     },
     {
      "name": "Wygodne Zwroty",
      "slug": "wygodne-zwroty",
      "description": "Wygodne Zwroty is a Polish service that provides a convenient returns platform for online shoppers. It allows users to locate participating e‑commerce stores, generate return labels, and ship items back easily via partnered couriers. The platform also offers subscription packages for frequent returns, a mobile app for on‑the‑go management, and integrates with over 50 000 online shops across Poland. Operated by AlleKurier Sp. z o.o., it complies with Polish consumer protection laws and provides transparent pricing and tracking for all return shipments.",
-     "score": 7.6,
+     "score": 7.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2599,13 +2767,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2638,7 +2806,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 44
     },
@@ -2646,7 +2818,7 @@
      "name": "Sondaze.pro",
      "slug": "sondaze-pro",
      "description": "Sondaze.pro provides dynamic polling data and statistical forecasts for Polish elections and public opinion. The platform aggregates recent poll results, calculates weighted averages, and offers tools such as a voting calculator and regional forecasts. It presents up-to-date charts, tables, and downloadable JSON data for analysts and the public.",
-     "score": 7.3,
+     "score": 7.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2657,13 +2829,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 5.9,
       "matched_via": "fallback"
      },
      "agent_score": 2.8,
@@ -2696,16 +2868,82 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 45
+    },
+    {
+     "name": "Finture",
+     "slug": "finture",
+     "description": "Finture is a financial technology company offering innovative solutions for personal finance management, budgeting, and investment tracking. The platform provides users with tools to set financial goals, monitor spending, and receive personalized advice. While detailed public information is limited, the company positions itself as a modern fintech aimed at simplifying financial planning for consumers.",
+     "score": 7.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 46
     },
     {
      "name": "otwarteapi-pl",
      "slug": "otwarteapi-pl",
      "description": "otwarteapi.pl is a Polish public API catalog that aggregates open government and international datasets. It provides machine‑readable listings of APIs across 40 jurisdictions, covering tax registers, company registries, statistical data, weather, and more, all without mandatory authentication for most endpoints. The platform offers an AI‑friendly llms.txt and a .well-known/ai-catalog.json manifest, enabling agents to discover and query APIs automatically.",
      "screenshot": "https://artifacts.apis.io/otwarteapi-pl/screenshots/otwarteapi-pl-2026-11-03T140755.png",
-     "score": 6.8,
+     "score": 7.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2716,13 +2954,13 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -2755,65 +2993,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 46
-    },
-    {
-     "name": "Finture",
-     "slug": "finture",
-     "description": "Finture is a financial technology company offering innovative solutions for personal finance management, budgeting, and investment tracking. The platform provides users with tools to set financial goals, monitor spending, and receive personalized advice. While detailed public information is limited, the company positions itself as a modern fintech aimed at simplifying financial planning for consumers.",
-     "score": 6.6,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 55.4,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 2.3,
-      "access_clarity": 8.5
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 3.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 47
     },
@@ -2821,7 +3005,7 @@
      "name": "Institute of Bioorganic Chemistry of the Polish Academy of Sciences - Poznan Supercomputing and Networking Center",
      "slug": "psnc",
      "description": "Institute of Bioorganic Chemistry of the Polish Academy of Sciences - Poznan Supercomputing and Networking Center is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio) and added to the network as a stub for full-pipeline profiling.",
-     "score": 5.4,
+     "score": 5.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2832,13 +3016,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 3.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2871,7 +3055,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 48
     },
@@ -2880,7 +3068,7 @@
      "slug": "lubimyczytac",
      "description": "LubimyCzytac is a Polish online platform dedicated to books, offering price comparisons, reviews, recommendations, author interviews, and the latest news in the literary world. It aggregates data from multiple retailers, provides detailed book information, and helps readers discover new titles through curated lists and community insights.",
      "screenshot": "https://artifacts.apis.io/lubimyczytac/screenshots/lubimyczytac-2026-11-03T135107.png",
-     "score": 3.3,
+     "score": 3.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2891,13 +3079,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2930,7 +3118,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 49
     },
@@ -2938,7 +3130,7 @@
      "name": "Noclegowo",
      "slug": "noclegowo-pl",
      "description": "Noclegowo is a Polish online platform that helps users find and book accommodation across Poland. Offering a wide range of rooms, apartments, and holiday homes, the service provides detailed listings, photos, and pricing, enabling travelers to easily compare options and secure reservations for vacations, business trips, or short stays. With over 20 years of experience, Noclegowo connects property owners with guests, ensuring a smooth booking process and reliable customer support.",
-     "score": 3.3,
+     "score": 3.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2949,13 +3141,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2988,33 +3180,36 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 50
     },
     {
-     "name": "Aplanet",
-     "slug": "aplanet",
-     "description": "Aplanet, operating under the brand Adventure Planet Group, is a Polish company specializing in organizing corporate events, meetings, incentives, conferences and team‑building activities. They offer a wide range of services from event planning to execution, targeting businesses seeking professional MICE solutions. Their portfolio includes incentive travel, conferences, online events, and custom event experiences, positioning them as a leader in the regional events industry.",
-     "screenshot": "https://artifacts.apis.io/aplanet/screenshots/aplanet-2026-10-11T095940.png",
-     "score": 2.6,
+     "name": "Polski Światłowód Otwarty",
+     "slug": "swiatlowodotwarty",
+     "description": "Polski Światłowód Otwarty (PSO) is a wholesale broadband operator in Poland, providing open‑access fiber‑optic internet to over 5.2 million households across 16 voivodeships. The company is backed by investors P4 sp. z o.o., the iliad Group, and InfraVia Capital Partners, and aims to expand coverage to more than 6 million households. PSO focuses on building digital infrastructure, fostering teamwork, and delivering reliable high‑speed connectivity for homes and businesses.",
+     "score": 3.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 48.2,
+      "discoverability": 44.6,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 4.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3047,7 +3242,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 51
     },
@@ -3056,7 +3255,7 @@
      "slug": "crazyduck",
      "description": "CrazyDuck is an adult-oriented social networking platform based in Poland, offering a space for real conversations and connections among adults over 18. The service emphasizes privacy, profile verification, and a censorship-free environment where users can meet new people locally or globally. With over 350,000 active members, CrazyDuck provides features such as secure messaging, profile safety tools, and community guidelines to foster authentic interactions. The platform is accessible via web and mobile apps, focusing on user-driven experiences and safe, genuine connections.",
      "screenshot": "https://artifacts.apis.io/crazyduck/screenshots/crazyduck-2026-11-03T125532.png",
-     "score": 2.6,
+     "score": 3.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3067,13 +3266,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 3.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3106,7 +3305,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 52
     },
@@ -3115,6 +3318,193 @@
      "slug": "polish-geological-institute-national-research-institute",
      "description": "The Polish Geological Institute – National Research Institute (PGI) is Poland’s leading state‑run organization for geological research, monitoring, and resource assessment. It conducts scientific studies, provides expert advice on mineral resources, groundwater, and environmental protection, and publishes data and reports for government, industry, and the public. The institute operates a network of laboratories, field stations, and a comprehensive digital library, supporting sustainable development and safety in the mining and construction sectors.",
      "screenshot": "https://artifacts.apis.io/polish-geological-institute-national-research-institute/screenshots/polish-geological-institute-national-research-institute-2026-11-03T141345.png",
+     "score": 2.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 2.2,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 53
+    },
+    {
+     "name": "Aplanet",
+     "slug": "aplanet",
+     "description": "Aplanet, operating under the brand Adventure Planet Group, is a Polish company specializing in organizing corporate events, meetings, incentives, conferences and team‑building activities. They offer a wide range of services from event planning to execution, targeting businesses seeking professional MICE solutions. Their portfolio includes incentive travel, conferences, online events, and custom event experiences, positioning them as a leader in the regional events industry.",
+     "screenshot": "https://artifacts.apis.io/aplanet/screenshots/aplanet-2026-10-11T095940.png",
+     "score": 2.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 1.1,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 54
+    },
+    {
+     "name": "Światłowód Inwestycje",
+     "slug": "swiatlowodinwestycje",
+     "description": "Światłowód Inwestycje jest spółką działającą na rynku hurtowym, oferującą usługi wyłącznie operatorom telekomunikacyjnym, którzy na bazie naszej infrastruktury dostarczają internet użytkownikom. Dzięki temu końcowi odbiorcy mają możliwość wyboru dostawcy internetu i usług dodatkowych, co zwiększa swobodę wyboru. Firma buduje i rozwija sieć światłowodową w całej Polsce, dążąc do zwiększenia dostępności szybkiego internetu w regionach dotychczas słabo obsłużonych. Nasze plany i oferty są skierowane do operatorów, a także do partnerów biznesowych zainteresowanych współpracą w zakresie infrastruktury telekomunikacyjnej.",
+     "score": 2.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 53.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Telecommunications",
+      "regime_id": "telecommunications",
+      "score": 2.4,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 55
+    },
+    {
+     "name": "Barwa Białystok",
+     "slug": "barwa-pl",
+     "description": "Barwa Białystok is a digital printing company based in Białystok, Poland, offering online printing services for business cards, flyers, posters, stickers, calendars, and more. They provide small and large print runs with nationwide shipping, catering to both personal and corporate needs. The company emphasizes fast turnaround, high-quality digital prints, and a user-friendly online ordering platform.",
      "score": 2.5,
      "band": "minimal",
      "band_label": "Minimal",
@@ -3126,71 +3516,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Government & Public Sector",
-      "regime_id": "government",
-      "score": 0.0,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 53
-    },
-    {
-     "name": "Barwa Białystok",
-     "slug": "barwa-pl",
-     "description": "Barwa Białystok is a digital printing company based in Białystok, Poland, offering online printing services for business cards, flyers, posters, stickers, calendars, and more. They provide small and large print runs with nationwide shipping, catering to both personal and corporate needs. The company emphasizes fast turnaround, high-quality digital prints, and a user-friendly online ordering platform.",
-     "score": 2.2,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 44.6,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3223,16 +3555,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 54
+     "rank": 56
     },
     {
      "name": "DOIT-BI",
      "slug": "doit-bi",
      "description": "DOIT-BI Sp. z o.o. is a Polish business intelligence company based in Wrocław, offering data analytics and reporting solutions. The company provides a platform for integrating, visualizing, and analyzing data from various sources, helping enterprises make data‑driven decisions. Established with a paid‑up capital of 5,000 PLN, DOIT‑BI operates under KRS 0001034827 and serves clients across multiple industries.",
      "screenshot": "https://artifacts.apis.io/doit-bi/screenshots/doit-bi-2026-11-03T130910.png",
-     "score": 2.2,
+     "score": 2.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3243,13 +3579,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3282,16 +3618,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 55
+     "rank": 57
     },
     {
      "name": "Anmet",
      "slug": "anmet",
      "description": "Anmet is a Poland‑based enterprise specializing in waste management and recycling of metallic and composite materials. It offers comprehensive solutions for metal scrap handling, recycling of wind‑turbine blade composites, and innovative projects for recovering carbon and glass fibers. The company participates in EU‑funded research, collaborates internationally, and provides services to industrial clients across Europe.",
      "screenshot": "https://artifacts.apis.io/anmet/screenshots/anmet-2026-10-11T094117.png",
-     "score": 1.3,
+     "score": 1.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3302,13 +3642,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3341,9 +3681,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 56
+     "rank": 58
     }
    ]
   }

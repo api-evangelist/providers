@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.7
-  scored_at: '2026-12-12'
+  score: 46.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 780
   human_in_the_loop: 121
@@ -3886,7 +3890,7 @@ common:
   url: https://konghq.com
 - group: other
   href: https://artifacts.apis.io/kong/capabilities/kong-capability-edges.yml
-  title: ''
+  title: Kong Business Capability Map
   type: CapabilityMap
   url: capabilities/kong-capability-edges.yml
 - group: operate
@@ -3910,7 +3914,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Kong/kong/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/Kong/kong/blob/master/LICENSE
 - group: auth
@@ -3957,11 +3961,11 @@ common:
   type: Documentation
   url: https://developer.konghq.com/
 - group: start
-  title: ''
+  title: Kong Developer Portal
   type: Portal
   url: https://developer.konghq.com/
 - group: start
-  title: ''
+  title: Kong Konnect Sign Up
   type: SignUp
   url: https://konghq.com/products/kong-konnect/register
 - group: start
@@ -3985,15 +3989,15 @@ common:
   type: GitHubRepository
   url: https://github.com/Kong/kong
 - group: build
-  title: ''
+  title: Kong Konnect Go SDK
   type: SDKs
   url: https://github.com/Kong/sdk-konnect-go
 - group: build
-  title: ''
+  title: Kong Portal JS SDK
   type: SDKs
   url: https://github.com/Kong/sdk-portal-js
 - group: build
-  title: ''
+  title: Kong Developer CLI
   type: CLI
   url: https://github.com/Kong/kongctl
 - group: operate
@@ -4030,7 +4034,7 @@ common:
   type: JSONLD
   url: json-ld/kong-context.jsonld
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/Kong/mcp-konnect
 - group: agent
@@ -4067,19 +4071,19 @@ common:
   type: DataLicense
   url: data-license/kong-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kong/ai-marketplace
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kong/volcano-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kong/volcano-agentic-plugins
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://developer.konghq.com/.well-known/agent-skills/index.json
 created: '2026-03-18'
@@ -8189,7 +8193,7 @@ plans:
 - name: Kong Price Estimates
   plan_count: 0
   slug: kong-price-estimates
-random_paper: 11
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Kong Rate Limits
@@ -8232,19 +8236,19 @@ rules:
   slug: kong-spectral-rules
 score:
   band: exemplar
-  composite: 73.9
+  composite: 74.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 2.09
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 29.0
       weight: 0.15
     - against: base
-      contribution: 2.28
+      contribution: 2.14
       facet: open_source
-      score: 91.1
+      score: 89.8
       weight: 0.1
     - against: peer mean
       contribution: 1.51
@@ -8252,9 +8256,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 68.27
+    base: 68.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.89
+    uncapped: 74.13
   coverage:
     artifact_dirs: 50
     catalog_earned: 66.4
@@ -8262,18 +8266,18 @@ score:
     catalog_gap: 48.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.2
   facets:
     access_clarity: 91.5
     contract_governance: 45.5
-    contract_quality: 71.3
+    contract_quality: 71.8
     developer_ergonomics: 63.4
     discoverability: 75.0
     operational_transparency: 50.0
   open_source:
     applies: true
-    score: 91.1
-  previous_composite: 74.6
+    score: 89.8
+  previous_composite: 73.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -8289,9 +8293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

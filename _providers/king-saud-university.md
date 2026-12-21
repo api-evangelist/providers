@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
@@ -179,10 +183,6 @@ common:
   title: ''
   type: Authentication
   url: https://iam.ksu.edu.sa/.well-known/openid-configuration
-- group: other
-  title: ''
-  type: AIPolicy
-  url: https://aio.ksu.edu.sa/ar/node/2976
 - group: build
   title: ''
   type: AITooling
@@ -263,7 +263,7 @@ common:
   type: DataLicense
   url: data-license/king-saud-university-data-license.yml
 coverage:
-  checked: '2026-12-10'
+  checked: '2026-12-12'
   detail: Provider's open-data portal and identity docs are HTML only, no published spec.
   evidence:
   - status: 200
@@ -302,25 +302,25 @@ overview: 'King Saud University is listed with 6 APIs on the [APIs.io](https://a
   The King Saud University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  King Saud University''s developer surface includes API reference, documentation, authentication, engineering blog, support, and 35 more developer resources.'
+  King Saud University''s developer surface includes API reference, documentation, authentication, engineering blog, support, and 34 more developer resources.'
 plans:
 - name: King Saud University Plans Pricing
   plan_count: 2
   slug: king-saud-university-plans-pricing
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: King Saud University Rate Limits
   slug: king-saud-university-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: King Saud University API Rules
-  rule_count: 62
+  rule_count: 63
   severity_counts:
-    error: 56
+    error: 57
     hint: 0
     info: 3
     warn: 3
@@ -331,15 +331,15 @@ scopes:
   slug: king-saud-university-scopes
   summary_line: 6 scopes
 score:
-  band: developing
-  composite: 39.4
+  band: thin
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.68
+      contribution: 2.88
       facet: regulatory
       mean: 18.4
-      score: 36.3
+      score: 37.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -347,23 +347,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.46
+    base: 36.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.44
+    uncapped: 38.93
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 38
     catalog_earned: 66.3
     catalog_earned_first_party: 16.0
     catalog_gap: 48.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: -0.5
   facets:
     access_clarity: 46.8
     contract_governance: 35.6
     contract_quality: 27.6
     developer_ergonomics: 36.6
-    discoverability: 71.4
+    discoverability: 64.3
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -373,7 +373,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 37.2
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -389,9 +389,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

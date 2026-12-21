@@ -12,11 +12,11 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Cisco Secure Network Analytics (successor to Lancope StealthWatch)
   type: SuccessorProduct
   url: https://www.cisco.com/site/us/en/products/security/security-analytics/secure-network-analytics/index.html
 - group: docs
-  title: ''
+  title: Cisco Secure Network Analytics / Stealthwatch developer documentation
   type: SuccessorDocumentation
   url: https://developer.cisco.com/docs/stealthwatch/enterprise/
 created: '2026-07-17'
@@ -29,7 +29,7 @@ name: Lancope
 nav: Providers
 network: true
 overview: Lancope is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Acquired, Network Security, Security Analytics, and Network Visibility.
-random_paper: 10
+random_paper: 18
 screenshot: https://apis.io/screenshots/lancope/lancope-2026-07-25T224457.png
 slug: lancope
 tags:

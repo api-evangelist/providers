@@ -34,48 +34,149 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.0
-  scored_at: '2026-12-12'
+  score: 50.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://tester.army/api/v1
   baseurl_source: declared
   description: The Groups API from Testerarmy — 5 operation(s) for groups.
   name: Testerarmy Groups API
+  phrasing_intents:
+  - id: getV1Groups
+    intent: List test groups in a project
+    question: Which test groups exist in my project?
+  - id: postV1Groups
+    intent: Create a test group
+    question: How do I create a new test group in a project?
+  - id: getV1GroupsByGroupId
+    intent: Get a test group
+    question: What is the name and run mode of a test group?
+  - id: patchV1GroupsByGroupId
+    intent: Update a test group
+    question: How do I rename a test group?
+  - id: deleteV1GroupsByGroupId
+    intent: Delete a test group
+    question: Can I delete a test group I no longer use?
+  - id: postV1GroupsByGroupIdTests
+    intent: Add a test to a test group
+    question: How do I put an existing test into a test group?
+  - id: deleteV1GroupsByGroupIdTestsByTestId
+    intent: Remove a test from a test group
+    question: How do I take a test out of a test group?
+  - id: postV1GroupsByGroupIdRuns
+    intent: Run all tests in a test group
+    question: How do I trigger every runnable test in a group?
+  phrasing_ops: 8
   slug: testerarmy-groups-api
 - baseURL: https://tester.army/api/v1
   baseurl_source: declared
   description: The Projects API from Testerarmy — 13 operation(s) for projects.
   name: Testerarmy Projects API
+  phrasing_intents:
+  - id: getV1Projects
+    intent: List projects
+    question: Which projects does my team have access to?
+  - id: postV1Projects
+    intent: Create a project
+    question: How do I create a new project for my team?
+  - id: getV1ProjectsByProjectId
+    intent: Get a project
+    question: What are the details of one project?
+  - id: patchV1ProjectsByProjectId
+    intent: Update a project
+    question: Can I rename a project or change its URL?
+  - id: deleteV1ProjectsByProjectId
+    intent: Delete a project
+    question: How do I delete a project and everything in it?
+  - id: postV1ProjectsByProjectIdPullRequestRuns
+    intent: Trigger a dynamic PR run
+    question: How do I kick off the dynamic pull request agent from CI?
+  - id: getV1ProjectsByProjectIdEnvironments
+    intent: List a project's environments
+    question: What environments exist for my project?
+  - id: postV1ProjectsByProjectIdEnvironments
+    intent: Create a static project environment
+    question: How do I add a static environment with a stable HTTPS URL?
+  phrasing_ops: 20
   slug: testerarmy-projects-api
 - baseURL: https://tester.army/api/v1
   baseurl_source: declared
   description: The Test Runs API from Testerarmy — 5 operation(s) for test runs.
   name: Testerarmy Test Runs API
+  phrasing_intents:
+  - id: getV1Runs
+    intent: List test runs
+    question: Which browser tests have run on my team's site recently?
+  - id: getV1RunsById
+    intent: Check a test run's status
+    question: Has my browser test run finished yet?
+  - id: postV1RunsByIdCancel
+    intent: Cancel a test run
+    question: How do I stop a browser test run that's still queued?
+  - id: postV1BatchesByBatchIdCancel
+    intent: Cancel all runs in a batch
+    question: Can I cancel every test run in a group-run batch at once?
+  - id: postV1BatchesByBatchIdRerun
+    intent: Re-run a batch of tests
+    question: How do I re-run all the tests from a batch that failed?
+  phrasing_ops: 5
   slug: testerarmy-test-runs-api
 - baseURL: https://tester.army/api/v1
   baseurl_source: declared
   description: The Tests API from Testerarmy — 3 operation(s) for tests.
   name: Testerarmy Tests API
+  phrasing_intents:
+  - id: getV1Tests
+    intent: List a project's tests
+    question: Which tests are defined in my project?
+  - id: postV1Tests
+    intent: Create a test
+    question: How do I define a new automated test for a project?
+  - id: getV1TestsByTestId
+    intent: Get a test definition
+    question: What steps and settings does a particular test have?
+  - id: patchV1TestsByTestId
+    intent: Update a test
+    question: Can I change the steps of an existing test?
+  - id: deleteV1TestsByTestId
+    intent: Delete a test
+    question: How do I remove a test I no longer need?
+  - id: postV1TestsByTestIdRuns
+    intent: Trigger a test run
+    question: How do I run a saved test remotely with an API key?
+  phrasing_ops: 6
   slug: testerarmy-tests-api
 - baseURL: https://tester.army/api/v1
   baseurl_source: declared
   description: The Webhooks API from Testerarmy — 2 operation(s) for webhooks.
   name: Testerarmy Webhooks API
+  phrasing_intents:
+  - id: postV1WebhookByWebhookIdBySecret
+    intent: Trigger a project webhook
+    question: How do I trigger a project's webhook from a deployment?
+  - id: postV1GroupsWebhookByWebhookIdBySecret
+    intent: Trigger all tests in a group
+    question: How do I kick off every runnable test in a group from a signed URL?
+  phrasing_ops: 2
   slug: testerarmy-webhooks-api
 artifact_total: 21
 asyncapis:
@@ -110,7 +211,7 @@ common:
   url: https://tester.army/blog/feed.xml
 - group: other
   href: https://artifacts.apis.io/testerarmy/capabilities/testerarmy-capability-edges.yml
-  title: ''
+  title: Testerarmy Business Capability Map
   type: CapabilityMap
   url: capabilities/testerarmy-capability-edges.yml
 - group: company
@@ -301,7 +402,7 @@ plans:
 - name: Testerarmy Price Estimates
   plan_count: 0
   slug: testerarmy-price-estimates
-random_paper: 12
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -317,14 +418,14 @@ rules:
   slug: testerarmy-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -334,7 +435,7 @@ score:
       weight: 0.1
     base: 57.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.97
+    uncapped: 57.31
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -342,7 +443,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
@@ -350,7 +451,7 @@ score:
     developer_ergonomics: 85.3
     discoverability: 71.7
     operational_transparency: 11.9
-  previous_composite: 56.9
+  previous_composite: 57.0
   provenance:
     conformance: derived
     contracts:
@@ -365,9 +466,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

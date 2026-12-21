@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -140,6 +144,32 @@ apis:
   baseurl_source: declared
   description: The Course API from Epignosis (TalentLMS, eFront, TalentCards) — 11 operation(s) for course.
   name: Epignosis (TalentLMS, eFront, TalentCards) Course API
+  phrasing_intents:
+  - id: getCourseById
+    intent: Get a course by ID
+    question: What details are stored for one course?
+  - id: getCourseByCourseIdUserProgressByUserId
+    intent: Get a user's progress in a course
+    question: How far has a particular user progressed in a course?
+  - id: getCourseUserStatusByCourseId},{UserId
+    intent: Get a user's status in a course
+    question: Has a user completed a course or is it still in progress?
+  - id: postCourseUserStatusByCourseId},{UserId
+    intent: Update a user's status in a course
+    question: Can I mark a user as passed or failed in a course?
+  - id: getCourseUserTestAttemptsByCourseId},{UserId
+    intent: List a user's test attempts in a course
+    question: What test attempts has a user made in a course?
+  - id: getCourses
+    intent: List all courses
+    question: What courses are available?
+  - id: getCourseByIdContent
+    intent: Get the content IDs of a course
+    question: Which content items belong to a course?
+  - id: postCourse
+    intent: Create a course
+    question: How do I create a new course?
+  phrasing_ops: 12
   slug: epignosis-talentlms-efront-talentcards-course-api
 - baseURL: https://samples.talentlms.com/api/v1/
   baseurl_source: declared
@@ -380,7 +410,7 @@ common:
   url: https://www.epignosishq.com/category/news/feed/
 - group: other
   href: https://artifacts.apis.io/epignosis-talentlms-efront-talentcards/capabilities/epignosis-talentlms-efront-talentcards-capability-edges.yml
-  title: ''
+  title: Epignosis (TalentLMS, eFront, TalentCards) Business Capability Map
   type: CapabilityMap
   url: capabilities/epignosis-talentlms-efront-talentcards-capability-edges.yml
 - group: other
@@ -568,7 +598,7 @@ plans:
 - name: Epignosis (TalentLMS, eFront, TalentCards) Price Estimates
   plan_count: 0
   slug: epignosis-talentlms-efront-talentcards-price-estimates
-random_paper: 27
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Epignosis (TalentLMS, eFront, TalentCards) Talentlms Rate Limits
@@ -588,14 +618,14 @@ rules:
   slug: epignosis-talentlms-efront-talentcards-rules
 score:
   band: strong
-  composite: 57.5
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.53
+      contribution: 2.91
       facet: regulatory
       mean: 18.4
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -603,9 +633,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.67
+    base: 55.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.5
+    uncapped: 58.08
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -613,15 +643,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.6
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 54.0
+    contract_quality: 54.8
     developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 28.6
-  previous_composite: 58.4
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -634,12 +664,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

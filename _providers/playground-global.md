@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: Playground Global
 nav: Providers
 network: true
-random_paper: 27
+random_paper: 3
 slug: playground-global
 tags:
 - Venture Capital

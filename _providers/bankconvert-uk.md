@@ -158,7 +158,7 @@ plans:
 - name: Bank Convert Plans Pricing
   plan_count: 0
   slug: bankconvert-uk-plans-pricing
-random_paper: 22
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 90

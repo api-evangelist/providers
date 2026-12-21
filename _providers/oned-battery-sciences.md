@@ -1,0 +1,173 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/oned-battery-sciences/hosts/oned-battery-sciences-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oned-battery-sciences-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/oned-battery-sciences/vendors/oned-battery-sciences-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oned-battery-sciences-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/oned-battery-sciences/security/oned-battery-sciences-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/oned-battery-sciences-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://onedsinanode.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://onedsinanode.com/sinanode/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://onedsinanode.com/terms-of-service/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://onedsinanode.com/privacy-policy/
+- group: company
+  title: ''
+  type: Blog
+  url: https://onedsinanode.com/news-and-press/
+- group: operate
+  title: ''
+  type: Contact
+  url: https://onedsinanode.com/contact/
+coverage:
+  checked: '2026-12-18'
+  detail: No public developer program or API documentation was found; attempts to fetch OpenAPI spec from the API host returned no response.
+  evidence:
+  - status: error
+    url: https://api.onedsinanode.com/openapi.json
+  reason: no-developer-program
+  state: none
+created: '2026-12-17'
+description: OneD Battery Sciences develops the SINANODE silicon‑anode technology platform that boosts electric‑vehicle battery performance while lowering cost. The company focuses on integrating silicon nanowires into graphite anodes to increase energy density, reduce material usage, and improve thermal management. Their solutions aim to accelerate EV adoption by offering higher‑capacity, faster‑charging, and more affordable battery packs for automotive manufacturers and energy storage applications.
+image: https://onedsinanode.com/wp-content/uploads/2021/04/Home.jpg
+layout: provider
+modified: '2026-12-17'
+name: OneD Battery Sciences
+nav: Providers
+network: true
+overview: 'OneD Battery Sciences is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Battery, Silicon Anode, Electric Vehicles, and Energy Storage.
+
+
+  OneD Battery Sciences'' developer surface includes documentation, engineering blog, and 7 more developer resources.'
+random_paper: 0
+score:
+  band: minimal
+  composite: 9.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 13.2
+      score: 8.1
+      weight: 0.15
+    base: 10.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.78
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.6
+    discoverability: 48.2
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 8.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: OneD Battery Sciences Domain Security
+  slug: oned-battery-sciences-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: oned-battery-sciences
+tags:
+- Company
+- Battery
+- Silicon Anode
+- Electric Vehicles
+- Energy Storage
+website: https://onedsinanode.com
+---

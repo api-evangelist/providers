@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 190
   human_in_the_loop: 1
@@ -1592,7 +1596,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/avaya/capabilities/avaya-capability-edges.yml
-  title: ''
+  title: Avaya Business Capability Map
   type: CapabilityMap
   url: capabilities/avaya-capability-edges.yml
 - group: company
@@ -1990,147 +1994,147 @@ common:
   url: overlays/avaya-infinity-workflow-sessions-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-sessionserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — SessionService (43 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-sessionserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-contactserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — ContactService (25 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-contactserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-addressserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — AddressService (22 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-addressserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-terminalconnectionserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — TerminalConnectionService (20 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-terminalconnectionserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-agentserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — AgentService (18 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-agentserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-terminalserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — TerminalService (17 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-terminalserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-agentterminalserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — AgentTerminalService (16 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-agentterminalserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-connectionserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — ConnectionService (16 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-connectionserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-contactmanagerserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — ContactManagerService (15 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-contactmanagerserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-openqinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — OpenQ (15 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-openqinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-dalcallbackserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — DALCallbackService (13 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-dalcallbackserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-agentterminalconnectionserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — AgentTerminalConnectionService (12 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-agentterminalconnectionserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-userserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — UserService (10 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-userserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-routepointconnectionserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — RoutePointConnectionService (5 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-routepointconnectionserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-metricsserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — MetricsService (5 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-metricsserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-routepointaddressserviceinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — RoutePointAddressService (4 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-routepointaddressserviceinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-notificationproducerinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — NotificationProducer (WS-BaseNotification, 4 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-notificationproducerinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-opennetworkinginterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — OpenNetworking (3 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-opennetworkinginterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-open-interfaces-statsnotificationproducerinterface.wsdl
-  title: ''
+  title: AACC Open Interfaces — StatsNotificationProducer (3 operations)
   type: WSDL
   url: wsdl/avaya-aacc-open-interfaces-statsnotificationproducerinterface.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-ccmm-agent-agentemailws.wsdl
-  title: ''
+  title: AACC CCMM Agent Web Services — Email (17 operations)
   type: WSDL
   url: wsdl/avaya-aacc-ccmm-agent-agentemailws.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-ccmm-agent-agentwebcommws.wsdl
-  title: ''
+  title: AACC CCMM Agent Web Services — Web Communication (5 operations)
   type: WSDL
   url: wsdl/avaya-aacc-ccmm-agent-agentwebcommws.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-ccmm-agent-agentcontactws.wsdl
-  title: ''
+  title: AACC CCMM Agent Web Services — Contact (3 operations)
   type: WSDL
   url: wsdl/avaya-aacc-ccmm-agent-agentcontactws.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-ccmm-agent-agentutilityws.wsdl
-  title: ''
+  title: AACC CCMM Agent Web Services — Utility (2 operations)
   type: WSDL
   url: wsdl/avaya-aacc-ccmm-agent-agentutilityws.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-ccmm-outbound-outboundcontactws.wsdl
-  title: ''
+  title: AACC CCMM Outbound Web Services — Contact (5 operations)
   type: WSDL
   url: wsdl/avaya-aacc-ccmm-outbound-outboundcontactws.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-ccmm-outbound-outboundcampaignws.wsdl
-  title: ''
+  title: AACC CCMM Outbound Web Services — Campaign (3 operations)
   type: WSDL
   url: wsdl/avaya-aacc-ccmm-outbound-outboundcampaignws.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-aacc-ccmm-outbound-outboundutilityws.wsdl
-  title: ''
+  title: AACC CCMM Outbound Web Services — Utility (2 operations)
   type: WSDL
   url: wsdl/avaya-aacc-ccmm-outbound-outboundutilityws.wsdl
 - group: other
   href: https://artifacts.apis.io/avaya/wsdl/avaya-wsdl.yml
-  title: ''
+  title: SOAP contract inventory — 56 WSDLs, 25 services, 307 operations (provenance + harvest record)
   type: WSDL
   url: wsdl/avaya-wsdl.yml
 - group: other
   href: https://artifacts.apis.io/avaya/grpc/avaya-ip-office-mtcti3.proto
-  title: ''
+  title: IP Office MTCTI-3 message schema (proto3, 68 messages, 12 enums, no rpc services)
   type: Protobuf
   url: grpc/avaya-ip-office-mtcti3.proto
 - group: other
   href: https://artifacts.apis.io/avaya/grpc/avaya-protobuf.yml
-  title: ''
+  title: Protobuf harvest record
   type: Protobuf
   url: grpc/avaya-protobuf.yml
 - group: other
@@ -2182,7 +2186,7 @@ press:
 - date: ''
   title: Artificial Intelligence | Avaya Trust Center
   url: https://www.avaya.com/en/trust-center/artificial-intelligence/
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Avaya Rate Limits
@@ -2207,14 +2211,14 @@ scopes:
   summary_line: 1 scope · clientCredentials/password
 score:
   band: strong
-  composite: 64.5
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.3
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 43.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -2222,9 +2226,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 60.14
+    base: 60.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.55
+    uncapped: 64.87
   coverage:
     artifact_dirs: 41
     catalog_earned: 44.5
@@ -2232,15 +2236,15 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 64.4
+    contract_quality: 64.5
     developer_ergonomics: 71.5
     discoverability: 78.6
     operational_transparency: 57.1
-  previous_composite: 64.7
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2256,9 +2260,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 43.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

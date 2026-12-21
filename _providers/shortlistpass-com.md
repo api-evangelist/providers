@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -76,8 +80,8 @@ coverage:
   evidence:
   - status: 200
     url: https://portal.shortlistpass.com/login
-  reason: js-rendered-docs
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-11-24'
 description: Shortlist Pass provides a smart digital assistant named Shorty that helps small businesses manage customer interactions via text. It integrates with payment platforms like Square and Stripe, offering order taking, booking, and customer service without handling money directly. The service targets businesses such as shops, restaurants, HOAs, and food trucks, enabling them to automate replies, manage schedules, and improve customer satisfaction. Shortlist Pass emphasizes privacy, does not store payment data, and aims to keep revenue with the business owners.
 image: https://www.shortlistpass.com/og-shorty.jpg
@@ -87,21 +91,21 @@ name: Shortlist Pass
 nav: Providers
 network: true
 overview: Shortlist Pass is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Digital Assistant, Small Business, Booking, and Food Truck.
-random_paper: 15
+random_paper: 7
 score:
   band: minimal
-  composite: 2.4
+  composite: 2.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.77
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 3.3
       weight: 0.15
     base: 4.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.38
+    uncapped: 2.87
   coverage:
     artifact_dirs: 7
     catalog_earned: 22.0
@@ -109,7 +113,7 @@ score:
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -131,9 +135,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

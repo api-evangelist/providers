@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Envoy Gateway's configuration API is a set of Kubernetes Custom Resource Definitions in the gateway.envoyproxy.io/v1alpha1 group — Backend, BackendTrafficPolicy, ClientTrafficPolicy, EnvoyExtensionPol
@@ -243,25 +247,25 @@ plans:
 - name: Envoy Gateway Plans Pricing
   plan_count: 0
   slug: envoy-gateway-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Envoy Gateway Rate Limits
   slug: envoy-gateway-rate-limits
 score:
   band: developing
-  composite: 43.8
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
     base: 42.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.76
+    uncapped: 43.91
   coverage:
     artifact_dirs: 27
     catalog_earned: 49.0
@@ -277,7 +281,7 @@ score:
     developer_ergonomics: 76.7
     discoverability: 78.6
     operational_transparency: 40.5
-  previous_composite: 43.7
+  previous_composite: 43.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -287,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - description: The HPE Aruba Networking Central REST API is the primary programmatic surface for the Aruba Central cloud network management platform. It exposes configuration, monitoring, AIOps, troubleshooting, App
@@ -91,11 +95,11 @@ common:
   type: Documentation
   url: https://devhub.arubanetworks.com/
 - group: docs
-  title: ''
+  title: HPE Aruba Networking Developer Hub
   type: Documentation
   url: https://developer.arubanetworks.com
 - group: docs
-  title: ''
+  title: Aruba Central API Documentation
   type: Documentation
   url: https://devhub.arubanetworks.com/docs/aruba-central
 - group: build
@@ -103,43 +107,43 @@ common:
   type: GitHubOrganization
   url: https://github.com/aruba
 - group: build
-  title: ''
+  title: HPE Networking on GitHub (also aruba/)
   type: GitHubOrganization
   url: https://github.com/aruba
 - group: start
-  title: ''
+  title: HPE Aruba Networking
   type: Portal
   url: https://www.hpe.com/us/en/aruba-networking.html
 - group: start
-  title: ''
+  title: Hewlett Packard Enterprise
   type: Portal
   url: https://www.hpe.com
 - group: operate
-  title: ''
+  title: Airheads Community
   type: Forums
   url: https://community.arubanetworks.com/
 - group: operate
-  title: ''
+  title: Aruba Support
   type: Support
   url: https://www.arubanetworks.com/support-services/
 - group: operate
-  title: ''
+  title: Aruba Support Portal
   type: Support
   url: https://asp.arubanetworks.com/
 - group: design
-  title: ''
+  title: End of Life Policy
   type: Versioning
   url: https://www.arubanetworks.com/support-services/end-of-life/
 - group: company
-  title: ''
+  title: Aruba Blog
   type: Blog
   url: https://www.arubanetworks.com/blog/
 - group: docs
-  title: ''
+  title: Resource Library
   type: Documentation
   url: https://www.arubanetworks.com/resource/
 - group: docs
-  title: ''
+  title: Security Bulletins
   type: Documentation
   url: https://www.arubanetworks.com/about-us/security-bulletins/
 - group: commercial
@@ -155,7 +159,7 @@ common:
   type: Support
   url: https://www.arubanetworks.com/contact-us/
 - group: docs
-  title: ''
+  title: About Aruba
   type: Documentation
   url: https://www.arubanetworks.com/company/about-us/
 - group: company
@@ -171,111 +175,111 @@ common:
   type: YouTube
   url: https://www.youtube.com/@HPENetworking
 - group: build
-  title: ''
+  title: pycentral — Aruba Central Python SDK
   type: SDKs
   url: https://github.com/aruba/pycentral
 - group: build
-  title: ''
+  title: pyaoscx — AOS-CX Python SDK
   type: SDKs
   url: https://github.com/aruba/pyaoscx
 - group: build
-  title: ''
+  title: pyclearpass — ClearPass Python SDK
   type: SDKs
   url: https://github.com/aruba/pyclearpass
 - group: build
-  title: ''
+  title: pyedgeconnect — EdgeConnect / Orchestrator Python SDK
   type: SDKs
   url: https://github.com/aruba/pyedgeconnect
 - group: build
-  title: ''
+  title: pyafc — Fabric Composer Python SDK
   type: SDKs
   url: https://github.com/aruba/pyafc
 - group: build
-  title: ''
+  title: pyhpeuxi — UXI Python SDK
   type: SDKs
   url: https://github.com/aruba/pyhpeuxi
 - group: build
-  title: ''
+  title: pyhpesse — HPE SSE Python SDK
   type: SDKs
   url: https://github.com/aruba/pyhpesse
 - group: build
-  title: ''
+  title: pyarubaimc — Aruba IMC Python SDK
   type: SDKs
   url: https://github.com/aruba/pyarubaimc
 - group: build
-  title: ''
+  title: aoscxgo — AOS-CX Go SDK
   type: SDKs
   url: https://github.com/aruba/aoscxgo
 - group: build
-  title: ''
+  title: aruba-central-ansible-collection
   type: Tools
   url: https://github.com/aruba/aruba-central-ansible-collection
 - group: build
-  title: ''
+  title: aoscx-ansible-collection
   type: Tools
   url: https://github.com/aruba/aoscx-ansible-collection
 - group: build
-  title: ''
+  title: aos-switch-ansible-collection
   type: Tools
   url: https://github.com/aruba/aos-switch-ansible-collection
 - group: build
-  title: ''
+  title: hpeanfc-ansible-collection — Fabric Composer
   type: Tools
   url: https://github.com/aruba/hpeanfc-ansible-collection
 - group: build
-  title: ''
+  title: terraform-provider-aoscx
   type: Tools
   url: https://github.com/aruba/terraform-provider-aoscx
 - group: build
-  title: ''
+  title: central-python-workflows
   type: CodeExamples
   url: https://github.com/aruba/central-python-workflows
 - group: build
-  title: ''
+  title: Central Automation Studio
   type: Tools
   url: https://github.com/aruba/central-automation-studio
 - group: build
-  title: ''
+  title: AOS-CX Network Analytics Engine scripts
   type: CodeExamples
   url: https://github.com/aruba/nae-scripts
 - group: docs
-  title: ''
+  title: AOS-CX YANG models
   type: Schema
   url: https://github.com/aruba/aoscx-yang
 - group: build
-  title: ''
+  title: ClearPass Exchange integration snippets
   type: CodeExamples
   url: https://github.com/aruba/clearpass-exchange-snippets
 - group: build
-  title: ''
+  title: clearpass-csv2api CLI
   type: Tools
   url: https://github.com/aruba/clearpass-csv2api
 - group: build
-  title: ''
+  title: EdgeConnect performance monitoring scripts
   type: CodeExamples
   url: https://github.com/aruba/sdwan-edgeconnect-performance-monitoring
 - group: build
-  title: ''
+  title: aoscx-ansible-workflows
   type: CodeExamples
   url: https://github.com/aruba/aoscx-ansible-workflows
 - group: build
-  title: ''
+  title: aoscx-ansible-dcn-workflows — Data Center
   type: CodeExamples
   url: https://github.com/aruba/aoscx-ansible-dcn-workflows
 - group: build
-  title: ''
+  title: central-integration-snippets
   type: CodeExamples
   url: https://github.com/aruba/central-integration-snippets
 - group: build
-  title: ''
+  title: Central large public-venue monitoring dashboard
   type: CodeExamples
   url: https://github.com/aruba/central-large-public-venue-monitoring-dashboard
 - group: build
-  title: ''
+  title: Aruba IoT Operations BLE example
   type: CodeExamples
   url: https://github.com/aruba/aruba-iotops-example-ble
 - group: docs
-  title: ''
+  title: OpenLocate BLE beacon specification
   type: Documentation
   url: https://github.com/aruba/openlocate-ble-beacons
 created: '2026-05-25T00:00:00.000Z'
@@ -314,21 +318,21 @@ overview: 'HPE Aruba Networking is listed with 10 APIs on the [APIs.io](https://
 
 
   HPE Aruba Networking''s developer surface includes developer portal, documentation, support, engineering blog, YouTube channel, tooling, code examples, and 43 more developer resources.'
-random_paper: 17
+random_paper: 5
 score:
   band: emerging
-  composite: 20.9
+  composite: 21.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.59
+      contribution: -1.15
       facet: regulatory
       mean: 18.4
-      score: 7.8
+      score: 10.7
       weight: 0.15
     base: 22.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.86
+    uncapped: 21.3
   coverage:
     artifact_dirs: 4
     catalog_earned: 35.0
@@ -336,7 +340,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -344,16 +348,16 @@ score:
     developer_ergonomics: 41.9
     discoverability: 62.5
     operational_transparency: 19.0
-  previous_composite: 21.1
+  previous_composite: 20.9
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

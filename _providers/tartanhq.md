@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -68,7 +72,7 @@ common:
   url: https://www.tartanhq.com/product-update
 - group: operate
   href: https://artifacts.apis.io/tartanhq/changelog/tartanhq-changelog.yml
-  title: ''
+  title: Product-update changelog (structured)
   type: ChangeLog
   url: changelog/tartanhq-changelog.yml
 - group: commercial
@@ -103,7 +107,7 @@ common:
   url: security/tartanhq-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/tartanhq/security/tartanhq-trust-center.yml
-  title: ''
+  title: Compliance & certifications (ISO 27001, ISO 27701, SOC 2 Type II)
   type: TrustCenter
   url: security/tartanhq-trust-center.yml
 - group: design
@@ -156,18 +160,18 @@ overview: 'TartanHQ is profiled on the [APIs.io](https://apis.io/) network. Tagg
 random_paper: 27
 score:
   band: emerging
-  composite: 20.6
+  composite: 21.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.12
+      contribution: 0.21
       facet: regulatory
       mean: 16.6
-      score: 15.8
+      score: 18.0
       weight: 0.15
     base: 20.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.64
+    uncapped: 20.97
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -175,7 +179,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
@@ -190,7 +194,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 20.7
+  previous_composite: 20.6
   provenance:
     conformance: first-party
   regulatory:
@@ -198,9 +202,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 15.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

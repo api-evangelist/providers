@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.4
-  scored_at: '2026-12-12'
+  score: 66.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 1
@@ -453,75 +457,75 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/cdatasoftware
 - group: company
-  title: ''
+  title: CData Software - About Us
   type: About
   url: https://www.cdata.com/company/
 - group: company
-  title: ''
+  title: CData Partnerships by Industry | Become One Today
   type: Partners
   url: https://www.cdata.com/embedded/customers/
 - group: other
-  title: ''
+  title: CData Success Stories & Case Studies
   type: CaseStudies
   url: https://www.cdata.com/case-study/
 - group: operate
-  title: ''
+  title: CData Software - Technical Support
   type: Support
   url: https://www.cdata.com/support/
 - group: other
-  title: ''
+  title: CData Software - Knowledge Base
   type: Knowledgebase
   url: https://www.cdata.com/kb/
 - group: company
-  title: ''
+  title: CData Software - Blog
   type: Blog
   url: https://www.cdata.com/blog/
 - group: other
-  title: ''
+  title: Learn from Our E-Books, Whitepapers, Webinars, and More
   type: WhitePapers
   url: https://www.cdata.com/resources/
 - group: learn
-  title: ''
+  title: Learn from Our E-Books, Whitepapers, Webinars, and More
   type: Webinars
   url: https://www.cdata.com/resources/
 - group: other
-  title: ''
+  title: Join Us at These Upcoming In-Person and Virtual CData Events
   type: Events
   url: https://www.cdata.com/events/
 - group: start
-  title: ''
+  title: CData Developer Center
   type: Portal
   url: https://www.cdata.com/developers/
 - group: other
-  title: ''
+  title: CData Glossary Archive
   type: Glossary
   url: https://www.cdata.com/glossary/
 - group: learn
-  title: ''
+  title: CData Software - Video Gallery
   type: Videos
   url: https://www.cdata.com/kb/video/
 - group: operate
-  title: ''
+  title: Read the Latest News from CData
   type: PressReleases
   url: https://www.cdata.com/company/press.aspx
 - group: commercial
-  title: ''
+  title: CData Software - Terms of use
   type: TermsOfService
   url: https://www.cdata.com/company/legal/terms/
 - group: commercial
-  title: ''
+  title: CData Software - Privacy Policy
   type: PrivacyPolicy
   url: https://www.cdata.com/company/legal/privacy/
 - group: auth
-  title: ''
+  title: Security & Privacy - CData Software Trust Center
   type: Security
   url: https://www.cdata.com/security/
 - group: auth
-  title: ''
+  title: Security & Privacy - CData Software Trust Center
   type: Compliance
   url: https://www.cdata.com/security/
 - group: other
-  title: ''
+  title: AWS Marketplace
   type: AWSMarketplace
   url: https://aws.amazon.com/marketplace/pp/prodview-jizwvan7n7sn6
 - group: build
@@ -575,7 +579,7 @@ common:
   type: Lifecycle
   url: lifecycle/cdata-lifecycle.yml
 - group: operate
-  title: ''
+  title: CData Cloud Status
   type: StatusPage
   url: https://status.cdata.com/
 - group: design
@@ -634,40 +638,40 @@ common:
   type: Webhooks
   url: asyncapi/cdata-audit-event-forwarding.yml
 - group: docs
-  title: ''
+  title: CData Connect AI Documentation
   type: Documentation
   url: https://docs.cloud.cdata.com/
 - group: docs
-  title: ''
+  title: CData Connect AI API Reference
   type: APIReference
   url: https://docs.cloud.cdata.com/en/API/API
 - group: start
-  title: ''
+  title: CData Developer Center
   type: DeveloperPortal
   url: https://www.cdata.com/developers/
 - group: start
-  title: ''
+  title: Connect AI Quickstart
   type: GettingStarted
   url: https://www.cdata.com/developers/ai/quickstart/
 - group: commercial
-  title: ''
+  title: CData Connect AI Pricing
   type: Pricing
   url: https://www.cdata.com/ai/pricing/
 - group: start
-  title: ''
+  title: Start free with Connect AI Developer Edition
   type: SignUp
   url: https://cloud.cdata.com/developer
 - group: operate
-  title: ''
+  title: CData Community Forum
   type: Community
   url: https://community.cdata.com/
 - group: operate
-  title: ''
+  title: Connect AI Release Notes
   type: ReleaseNotes
   url: https://docs.cloud.cdata.com/en/ReleaseNotes
 - group: other
   href: https://artifacts.apis.io/cdata/capabilities/cdata-capability-edges.yml
-  title: ''
+  title: CData Business Capability Map
   type: CapabilityMap
   url: capabilities/cdata-capability-edges.yml
 - group: commercial
@@ -701,19 +705,19 @@ common:
   type: DataLicense
   url: data-license/cdata-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cdatasoftware/connect-ai-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cdatasoftware/cli-skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.cloud.cdata.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.cloud.cdata.com/.well-known/skills/index.json
 created: '2025-06-05'
@@ -1156,7 +1160,7 @@ plans:
 - name: CData Price Estimates
   plan_count: 0
   slug: cdata-price-estimates
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 3
   name: CData Rate Limits
@@ -1181,14 +1185,14 @@ scopes:
   summary_line: 4 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 84.7
+  composite: 84.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 3.79
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 40.4
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -1198,7 +1202,7 @@ score:
       weight: 0.1
     base: 76.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 84.75
+    uncapped: 84.93
   coverage:
     artifact_dirs: 49
     catalog_earned: 92.8
@@ -1206,7 +1210,7 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 35.6
@@ -1220,7 +1224,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 84.0
+  previous_composite: 84.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1236,9 +1240,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

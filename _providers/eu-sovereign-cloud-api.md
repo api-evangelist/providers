@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 1
@@ -172,7 +176,7 @@ artifact_total: 73
 common:
 - group: other
   href: https://artifacts.apis.io/eu-sovereign-cloud-api/capabilities/eu-sovereign-cloud-api-capability-edges.yml
-  title: ''
+  title: Sovereign European Cloud API (SECA) Business Capability Map
   type: CapabilityMap
   url: capabilities/eu-sovereign-cloud-api-capability-edges.yml
 - group: agent
@@ -455,7 +459,7 @@ plans:
 - name: Sovereign European Cloud API (SECA) Plans Pricing
   plan_count: 0
   slug: eu-sovereign-cloud-api-plans-pricing
-random_paper: 24
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Sovereign European Cloud API (SECA) Rate Limits
@@ -486,14 +490,14 @@ rules:
   slug: eu-sovereign-cloud-api-spec-spectral-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -503,7 +507,7 @@ score:
       weight: 0.1
     base: 48.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.15
+    uncapped: 49.22
   coverage:
     artifact_dirs: 33
     catalog_earned: 74.3
@@ -524,7 +528,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 49.0
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -540,9 +544,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -10,11 +10,11 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
     cli: na
@@ -23,33 +23,81 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-12'
+  score: 21.7
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 2
+  human_in_the_loop: 0
+  name: Bunch Agentic Access
+  operation_count: 2
+  slug: bunch-agentic-access
+  summary_line: 2 operations · 2 acting
 api_count: 1
 apis:
-- description: The files API from Bunch — 2 operation(s) for files.
+- baseURL: https://ai.bunch.capital
+  baseurl_source: declared
+  description: The files API from Bunch, for files.
   name: Bunch Files API
-  slug: joinbunch-com-files-api
-artifact_total: 2
+  slug: bunch-files-api
+artifact_total: 9
 common:
+- group: agent
+  href: https://artifacts.apis.io/bunch/agentic-access/bunch-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/bunch-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/bunch/rules/bunch-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bunch-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bunch/json-ld/bunch-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bunch-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bunch/vocabulary/bunch-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bunch-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/bunch/data-model/bunch-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bunch-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/bunch/errors/bunch-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bunch-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bunch/conformance/bunch-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bunch-conformance.yml
 - group: other
   href: https://artifacts.apis.io/bunch/hosts/bunch-hosts.yml
   title: ''
@@ -137,42 +185,82 @@ common:
 created: '2026-07-17'
 description: Bunch is a Berlin-based financial technology company building AI-native infrastructure for private markets. Its all-in-one platform combines secure data infrastructure, AI-powered workflows, and expert fund services so venture capital and private equity funds and investors can seamlessly transact, close, and securely operate — spanning fund administration, SPV and vehicle setup, investor onboarding and KYC, capital calls, and reporting. Bunch was surfaced as a portfolio company of 500 Global and Northzone and profiled into the API Evangelist network. Bunch operates a private, customer-facing product at app.bunch.capital and does not publish a public API, developer portal, or SDKs at this time.
 image: https://cdn.prod.website-files.com/66768f27014cdc6878a27095/68f1ef65b00c7d1da8e88167_bunch.capital.webp
+json_schemas:
+- name: Body_extract_data_model_v1_files_extract__post
+  property_count: 2
+  slug: bunch-body-extract-data-model-v1-files-extract-post
+- name: Body_map_columns_v1_files_map_columns__post
+  property_count: 1
+  slug: bunch-body-map-columns-v1-files-map-columns-post
+- name: ExtractResponse
+  property_count: 3
+  slug: bunch-extract-response
+- name: MappingResponse
+  property_count: 2
+  slug: bunch-mapping-response
+jsonld:
+- class_count: 10
+  name: Bunch Context
+  property_count: 14
+  slug: bunch-context
 layout: provider
 modified: '2026-10-06'
 name: Bunch
 nav: Providers
 network: true
-overview: 'Bunch is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Private Markets, Fund Administration, and Fund Operations.
+overview: 'Bunch publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Files API. Tagged areas include Company, Fintech, Private Markets, Fund Administration, and Fund Operations.
 
 
-  Bunch''s developer surface includes pricing, engineering blog, documentation, and 16 more developer resources.'
-random_paper: 24
+  The Bunch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Bunch''s developer surface includes pricing, engineering blog, documentation, and 23 more developer resources.'
+random_paper: 8
+rules:
+- authorship: generated
+  effective_rule_count: 85
+  extends:
+  - spectral:oas
+  name: Bunch API Rules
+  rule_count: 44
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 1
+    warn: 1
+  slug: bunch-rules
 score:
-  band: emerging
-  composite: 18.6
+  band: thin
+  composite: 39.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -0.27
       facet: regulatory
       mean: 15.1
-      score: 7.3
+      score: 13.3
       weight: 0.15
-    base: 19.77
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.6
+    uncapped: 39.04
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 37.0
+    artifact_dirs: 30
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 20.4
   facets:
     access_clarity: 51.1
-    contract_governance: 0.0
-    contract_quality: 0.0
+    contract_governance: 22.0
+    contract_quality: 70.4
     developer_ergonomics: 11.6
     discoverability: 66.1
     operational_transparency: 4.8
@@ -184,22 +272,28 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 27.7
+  previous_composite: 18.6
   provenance:
-    mcp: derived
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 13.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/bunch/bunch-2026-07-25T204103.png
 security:
 - kind: domain-security

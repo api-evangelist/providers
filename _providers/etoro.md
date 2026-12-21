@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 60.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 3
@@ -390,14 +394,9 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/etoro-scopes.yml
-- group: docs
-  href: https://artifacts.apis.io/etoro/openapi/etoro-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/etoro-openapi.json
 - group: other
   href: https://artifacts.apis.io/etoro/capabilities/etoro-capability-edges.yml
-  title: ''
+  title: eToro Business Capability Map
   type: CapabilityMap
   url: capabilities/etoro-capability-edges.yml
 - group: company
@@ -453,11 +452,6 @@ common:
   title: ''
   type: MCPServer
   url: https://api-portal.etoro.com/mcp
-- group: docs
-  href: https://artifacts.apis.io/etoro/openapi/_original/openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/openapi.json
 - group: docs
   href: https://artifacts.apis.io/etoro/openapi/_original/deprecated-openapi.json
   title: ''
@@ -1746,12 +1740,12 @@ overview: 'eToro publishes 2 API contracts, indexed on the [APIs.io](https://api
   The eToro catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  eToro''s developer surface includes authentication, support, API reference, developer portal, documentation, getting-started guide, engineering blog, and 35 more developer resources.'
+  eToro''s developer surface includes authentication, support, API reference, developer portal, documentation, getting-started guide, engineering blog, and 33 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 21
+random_paper: 33
 rate_limits:
 - limit_count: 2
   name: eToro Rate Limits
@@ -1790,14 +1784,14 @@ scopes:
   summary_line: 33 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.8
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.21
+      contribution: 1.47
       facet: regulatory
       mean: 20.6
-      score: 28.7
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1807,7 +1801,7 @@ score:
       weight: 0.1
     base: 51.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.81
+    uncapped: 53.06
   coverage:
     artifact_dirs: 33
     catalog_earned: 76.8
@@ -1815,7 +1809,7 @@ score:
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 22.5
+  delta: 0.3
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
@@ -1823,7 +1817,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 86.7
     operational_transparency: 33.3
-  previous_composite: 30.3
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1839,10 +1833,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

@@ -1,5 +1,15 @@
 [
   {
+    "slug": "agent-readiness-without-a-gateway",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/agent-readiness-without-a-gateway/",
+    "title": "Agent Readiness Without a Gateway",
+    "tagline": "Making the behaviours agents depend on consistent across APIs that run on several clouds, belong to several teams, and share no gateway.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/agent-readiness-without-a-gateway.png"
+  },
+  {
     "slug": "agent-skills-design-guide",
     "kind": "paper",
     "url": "https://papers.apievangelist.com/papers/agent-skills-design-guide/",
@@ -30,6 +40,26 @@
     "cover": "https://papers.apievangelist.com/assets/covers/arazzo-api-integration-page.png"
   },
   {
+    "slug": "authorizing-agents",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/authorizing-agents/",
+    "title": "Authorizing Agents: OAuth, scopes and least privilege for MCP",
+    "tagline": "How to hand software acting for a person a key that only opens the right doors.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/authorizing-agents.png"
+  },
+  {
+    "slug": "carrying-api-governance-forward",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/carrying-api-governance-forward/",
+    "title": "Carrying API Governance Forward to MCP and Agent Skills",
+    "tagline": "The policy is the constant, the rules change shape. Extend the API governance program you have to MCP servers and Agent Skills.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/carrying-api-governance-forward.png"
+  },
+  {
     "slug": "change-on-the-agent-surface",
     "kind": "paper",
     "url": "https://papers.apievangelist.com/papers/change-on-the-agent-surface/",
@@ -50,6 +80,16 @@
     "cover": "https://papers.apievangelist.com/assets/covers/cli-design-guide.png"
   },
   {
+    "slug": "composing-mcp-tools",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/composing-mcp-tools/",
+    "title": "Composing MCP Tools",
+    "tagline": "Designing an MCP server's tools from an API around the jobs an agent is handed, instead of mirroring every operation one-to-one.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/composing-mcp-tools.png"
+  },
+  {
     "slug": "conversational-api-governance",
     "kind": "paper",
     "url": "https://papers.apievangelist.com/papers/conversational-api-governance/",
@@ -60,6 +100,16 @@
     "cover": "https://papers.apievangelist.com/assets/covers/conversational-api-governance.png"
   },
   {
+    "slug": "errors-and-limits-for-agents",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/errors-and-limits-for-agents/",
+    "title": "Errors and Limits for Agents",
+    "tagline": "What an API has to say when it says no, so a caller with no judgment can decide to retry, back off, or give up.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/errors-and-limits-for-agents.png"
+  },
+  {
     "slug": "explicit-agent-boundaries",
     "kind": "paper",
     "url": "https://papers.apievangelist.com/papers/explicit-agent-boundaries/",
@@ -68,6 +118,16 @@
     "area": "Fundamentals",
     "price": "",
     "cover": "https://papers.apievangelist.com/assets/covers/explicit-agent-boundaries.png"
+  },
+  {
+    "slug": "from-spectral-to-openlint",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/from-spectral-to-openlint/",
+    "title": "From Spectral to OpenLint",
+    "tagline": "Why an open ruleset specification matters to a governance program, and how to move without breaking a gate.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/from-spectral-to-openlint.png"
   },
   {
     "slug": "fundamentals-of-api-discovery",
@@ -140,6 +200,46 @@
     "cover": "https://papers.apievangelist.com/assets/covers/fundamentals-of-the-api-lifecycle.png"
   },
   {
+    "slug": "governing-agent-skills",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/governing-agent-skills/",
+    "title": "Governing Agent Skills",
+    "tagline": "Skills pass the structural rules and fail the ones that matter. Govern routing and safety first.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/governing-agent-skills.png"
+  },
+  {
+    "slug": "governing-mcp-servers",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/governing-mcp-servers/",
+    "title": "Governing MCP Servers",
+    "tagline": "The policy is the constant. The rules change shape across the source, the deployment and the running server.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/governing-mcp-servers.png"
+  },
+  {
+    "slug": "idempotency-for-agents",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/idempotency-for-agents/",
+    "title": "Idempotency for Agents",
+    "tagline": "Why a caller that retries needs an API that remembers, and what it takes to promise that honestly.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/idempotency-for-agents.png"
+  },
+  {
+    "slug": "making-the-case-for-agent-readiness",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/making-the-case-for-agent-readiness/",
+    "title": "Making the Case for Agent Readiness",
+    "tagline": "For the person asked to make the company's APIs agent ready, and the leaders who asked.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/making-the-case-for-agent-readiness.png"
+  },
+  {
     "slug": "mcp-documentation-beyond-reference",
     "kind": "paper",
     "url": "https://papers.apievangelist.com/papers/mcp-documentation-beyond-reference/",
@@ -198,6 +298,16 @@
     "area": "Fundamentals",
     "price": "",
     "cover": "https://papers.apievangelist.com/assets/covers/running-a-local-food-business-on-apis.png"
+  },
+  {
+    "slug": "sensitive-operations-and-human-checkpoints",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/sensitive-operations-and-human-checkpoints/",
+    "title": "Sensitive Operations and Human Checkpoints",
+    "tagline": "Which operations an agent should not run unattended, and how an API says so in a form a machine can act on.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/sensitive-operations-and-human-checkpoints.png"
   },
   {
     "slug": "state-of-open-source-in-api-operations",
@@ -278,5 +388,15 @@
     "area": "Fundamentals",
     "price": "",
     "cover": "https://papers.apievangelist.com/assets/covers/the-state-of-openapi-3-2-support.png"
+  },
+  {
+    "slug": "where-you-fit",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/where-you-fit/",
+    "title": "Where You Fit: Designing for Agents Against Your Market",
+    "tagline": "Before you design an MCP server and agent skills, read what your market has already shipped for agents, and decide where you will catch up and where you will lead.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/where-you-fit.png"
   }
 ]

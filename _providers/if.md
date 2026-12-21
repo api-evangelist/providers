@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
@@ -63,141 +67,479 @@ apis:
   baseurl_source: declared
   description: The Account Statements API from IF — 4 operation(s) for account statements.
   name: IF Account Statements API
+  phrasing_intents:
+  - id: accounts.statement.list
+    intent: List an account's statements
+    question: What statements exist for a given account?
+  - id: transaction-accounts.statements.list
+    intent: List a transaction account's statements
+    question: How do I pull all the statement lines for a transaction account?
+  - id: transaction-accounts.statements.create
+    intent: Create a transaction account statement
+    question: How do I request a statement for a transaction account?
+  - id: transaction-accounts.statements.get
+    intent: Get a transaction account statement
+    question: Has my transaction account statement finished processing?
+  - id: transaction-accounts.statements.file.get
+    intent: Download a transaction account statement CSV
+    question: Can I download the CSV of a completed transaction account statement?
+  phrasing_ops: 5
   slug: if-account-statements-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Accounts API from IF — 3 operation(s) for accounts.
   name: IF Accounts API
+  phrasing_intents:
+  - id: accounts.list
+    intent: List bank accounts
+    question: Which bank accounts do I hold?
+  - id: accounts.create
+    intent: Create a bank account
+    question: How do I open a new bank account?
+  - id: accounts.get
+    intent: Get a bank account
+    question: What are the details of one bank account?
+  - id: accounts.update
+    intent: Update a bank account
+    question: How do I change the details of an existing bank account?
+  - id: accounts.deposit-information.get
+    intent: Get an account's deposit information
+    question: Where do I find the deposit details for a bank account?
+  phrasing_ops: 5
   slug: if-accounts-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Balance Adjustments API from IF — 1 operation(s) for balance adjustments.
   name: IF Balance Adjustments API
+  phrasing_intents:
+  - id: accounts.balance-adjustments.create
+    intent: Create an account balance adjustment
+    question: How do I adjust an account's balance with a workflow?
+  phrasing_ops: 1
   slug: if-balance-adjustments-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Beneficiaries API from IF — 2 operation(s) for beneficiaries.
   name: IF Beneficiaries API
+  phrasing_intents:
+  - id: beneficiaries.list
+    intent: List beneficiaries
+    question: Which beneficiaries are set up for outgoing transfers?
+  - id: beneficiaries.create
+    intent: Add a beneficiary
+    question: How do I add a new payee for outgoing transfers?
+  - id: beneficiaries.get
+    intent: Get a beneficiary
+    question: How do I look up one beneficiary by ID?
+  - id: beneficiaries.update
+    intent: Update a beneficiary
+    question: How do I change an existing beneficiary?
+  phrasing_ops: 4
   slug: if-beneficiaries-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Beneficiary Bank Accounts API from IF — 2 operation(s) for beneficiary bank accounts.
   name: IF Beneficiary Bank Accounts API
+  phrasing_intents:
+  - id: beneficiaries.bankAccounts.list
+    intent: List a beneficiary's bank accounts
+    question: Which bank accounts are on file for a beneficiary?
+  - id: beneficiaries.bankAccounts.create
+    intent: Add a bank account to a beneficiary
+    question: How do I add a bank account to a beneficiary?
+  - id: beneficiaries.bankAccounts.get
+    intent: Get one beneficiary bank account
+    question: What account number and bank name are on a specific beneficiary bank account?
+  - id: beneficiaries.bankAccounts.update
+    intent: Update a beneficiary bank account
+    question: Can I change the account number on a beneficiary's bank account?
+  phrasing_ops: 4
   slug: if-beneficiary-bank-accounts-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Beneficiary Bank Accounts Metadata API from IF — 1 operation(s) for beneficiary bank accounts metadata.
   name: IF Beneficiary Bank Accounts Metadata API
+  phrasing_intents:
+  - id: beneficiaries.bankAccounts.requirements.get
+    intent: Get beneficiary bank account requirements
+    question: What bank account details does a beneficiary need to provide for a transfer?
+  phrasing_ops: 1
   slug: if-beneficiary-bank-accounts-metadata-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Beneficiary Verifications API from IF — 1 operation(s) for beneficiary verifications.
   name: IF Beneficiary Verifications API
+  phrasing_intents:
+  - id: beneficiary-verifications.create
+    intent: Verify a beneficiary
+    question: How do I verify a beneficiary before sending money?
+  phrasing_ops: 1
   slug: if-beneficiary-verifications-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Card Transaction Authentications API from IF — 2 operation(s) for card transaction authentications.
   name: IF Card Transaction Authentications API
+  phrasing_intents:
+  - id: card-transaction-authentications.list
+    intent: List card transaction authentications
+    question: Which card transaction authentications have been recorded?
+  - id: card-transaction-authentications.get
+    intent: Get a card transaction authentication
+    question: What details are stored for one card transaction authentication?
+  - id: card-transaction-authentications.update
+    intent: Update a card transaction authentication
+    question: How do I change the workflow of a card transaction authentication?
+  phrasing_ops: 3
   slug: if-card-transaction-authentications-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Card Transactions API from IF — 2 operation(s) for card transactions.
   name: IF Card Transactions API
+  phrasing_intents:
+  - id: card-transactions.list
+    intent: List card transactions
+    question: What transactions have been made on a card?
+  - id: card-transactions.get
+    intent: Get a card transaction
+    question: How do I look up one card transaction by ID?
+  phrasing_ops: 2
   slug: if-card-transactions-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Cards API from IF — 5 operation(s) for cards.
   name: IF Cards API
+  phrasing_intents:
+  - id: cards.list
+    intent: List cards
+    question: Which cards have been issued to a user?
+  - id: cards.create
+    intent: Issue a card
+    question: How do I issue a new card for a user?
+  - id: cards.linkedAccount.list
+    intent: List accounts linked to a card
+    question: Which accounts are linked to a card?
+  - id: cards.linkedAccount.add
+    intent: Link an account to a card
+    question: How do I link a bank account to a card?
+  - id: cards.linkedAccount.remove
+    intent: Unlink an account from a card
+    question: How do I unlink a bank account from a card?
+  - id: cards.otp.create
+    intent: Generate a one-time password for a card
+    question: How do I generate a one-time password for a card?
+  - id: cards.get
+    intent: Get a card
+    question: What are the details of a card?
+  - id: cards.update
+    intent: Update a card
+    question: How do I update a card's details?
+  phrasing_ops: 8
   slug: if-cards-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Client Relations API from IF — 2 operation(s) for client relations.
   name: IF Client Relations API
+  phrasing_intents:
+  - id: client-relations.list
+    intent: List a client's relations
+    question: Which relations are set up for a client?
+  - id: client-relations.create
+    intent: Create a client relation
+    question: How do I add a relation to a client?
+  - id: client-relations.get
+    intent: Get a client relation
+    question: What are the details of one relation on a client?
+  - id: client-relations.delete
+    intent: Delete a client relation
+    question: How do I remove a relation from a client?
+  - id: client-relations.update
+    intent: Update a client relation
+    question: How do I change an existing relation on a client?
+  phrasing_ops: 5
   slug: if-client-relations-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Clients API from IF — 2 operation(s) for clients.
   name: IF Clients API
+  phrasing_intents:
+  - id: clients.list
+    intent: List clients
+    question: Which clients have a given status?
+  - id: clients.create
+    intent: Create a client
+    question: How do I add a new client to IF?
+  - id: clients.get
+    intent: Get a client
+    question: How do I look up a client by ID?
+  - id: clients.update
+    intent: Update a client
+    question: How do I change a client's details?
+  phrasing_ops: 4
   slug: if-clients-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Direct Debit Mandates API from IF — 2 operation(s) for direct debit mandates.
   name: IF Direct Debit Mandates API
+  phrasing_intents:
+  - id: direct-debit-mandates.list
+    intent: List direct debit mandates
+    question: Which direct debit mandates have I set up?
+  - id: direct-debit-mandates.create
+    intent: Create a direct debit mandate
+    question: How do I set up a direct debit mandate for a customer?
+  - id: direct-debit-mandates.get
+    intent: Get a direct debit mandate
+    question: What are the details of one direct debit mandate?
+  - id: direct-debit-mandates.update
+    intent: Update a direct debit mandate
+    question: How do I change an existing direct debit mandate?
+  phrasing_ops: 4
   slug: if-direct-debit-mandates-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Direct Debit Payments API from IF — 2 operation(s) for direct debit payments.
   name: IF Direct Debit Payments API
+  phrasing_intents:
+  - id: direct-debit-payments.list
+    intent: List direct debit payments
+    question: Which direct debit payments have I made?
+  - id: direct-debit-payments.get
+    intent: Get a direct debit payment
+    question: What is the status of one direct debit payment?
+  - id: direct-debit-payments.update
+    intent: Update a direct debit payment
+    question: Can I change the workflow of an existing direct debit payment?
+  phrasing_ops: 3
   slug: if-direct-debit-payments-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Exchange Quotes API from IF — 2 operation(s) for exchange quotes.
   name: IF Exchange Quotes API
+  phrasing_intents:
+  - id: exchanges.quote.create
+    intent: Request an exchange quote
+    question: How do I get a quote for exchanging one asset for another?
+  - id: exchanges.quote.refresh
+    intent: Refresh an existing exchange quote
+    question: Can I update an exchange quote I already created?
+  phrasing_ops: 2
   slug: if-exchange-quotes-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Exchange Transactions API from IF — 2 operation(s) for exchange transactions.
   name: IF Exchange Transactions API
+  phrasing_intents:
+  - id: exchanges.transaction.list
+    intent: List exchange transactions
+    question: What exchange transactions have I run?
+  - id: exchanges.transaction.create
+    intent: Create an exchange transaction
+    question: How do I start an exchange transaction?
+  - id: exchanges.transaction.get
+    intent: Get an exchange transaction
+    question: How do I look up one exchange transaction?
+  - id: exchanges.transaction.update
+    intent: Update an exchange transaction
+    question: Can I change the workflow or data of an exchange transaction?
+  phrasing_ops: 4
   slug: if-exchange-transactions-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Generic Transactions API from IF — 2 operation(s) for generic transactions.
   name: IF Generic Transactions API
+  phrasing_intents:
+  - id: generic-transactions.list
+    intent: List generic transactions
+    question: What generic transactions have I created?
+  - id: generic-transactions.create
+    intent: Create a generic transaction
+    question: How do I create a generic transaction?
+  - id: generic-transactions.get
+    intent: Get a generic transaction
+    question: How do I look up one generic transaction?
+  - id: generic-transactions.update
+    intent: Update a generic transaction
+    question: How do I update an existing generic transaction?
+  phrasing_ops: 4
   slug: if-generic-transactions-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Incoming Transfers API from IF — 2 operation(s) for incoming transfers.
   name: IF Incoming Transfers API
+  phrasing_intents:
+  - id: incoming-transfers.list
+    intent: List incoming transfers
+    question: Which incoming transfers have been received?
+  - id: incoming-transfers.get
+    intent: Get an incoming transfer
+    question: How do I look up one incoming transfer?
+  - id: incoming-transfers.update
+    intent: Update an incoming transfer
+    question: Can I change the workflow of an incoming transfer?
+  phrasing_ops: 3
   slug: if-incoming-transfers-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Incoming Transfers - Compliance API from IF — 1 operation(s) for incoming transfers - compliance.
   name: IF Incoming Transfers - Compliance API
+  phrasing_intents:
+  - id: incoming-transfers.compliance-check.get
+    intent: Get an incoming transfer's compliance check
+    question: Has the compliance check passed for an incoming transfer?
+  - id: incoming-transfers.compliance-check.update
+    intent: Update an incoming transfer's compliance check
+    question: Can I update the compliance check on an incoming transfer?
+  phrasing_ops: 2
   slug: if-incoming-transfers-compliance-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Open Banking Consents API from IF — 2 operation(s) for open banking consents.
   name: IF Open Banking Consents API
+  phrasing_intents:
+  - id: open-banking-consent.list
+    intent: List open banking consents
+    question: Which open banking consents exist for a country code?
+  - id: open-banking-consent.get
+    intent: Get an open banking consent
+    question: What are the details of one open banking consent?
+  - id: open-banking-consent.update
+    intent: Update an open banking consent
+    question: How do I change the workflow of an open banking consent?
+  phrasing_ops: 3
   slug: if-open-banking-consents-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Outgoing Transfers API from IF — 2 operation(s) for outgoing transfers.
   name: IF Outgoing Transfers API
+  phrasing_intents:
+  - id: outgoing-transfers.list
+    intent: List outgoing transfers
+    question: Which outgoing transfers have I sent?
+  - id: outgoing-transfers.create
+    intent: Send an outgoing transfer
+    question: How do I send money out of my account?
+  - id: outgoing-transfers.get
+    intent: Get an outgoing transfer
+    question: What is the status of one outgoing transfer?
+  - id: outgoing-transfers.update
+    intent: Update an outgoing transfer
+    question: Can I change the workflow or metadata of an outgoing transfer?
+  phrasing_ops: 4
   slug: if-outgoing-transfers-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Outgoing Transfers - Compliance API from IF — 1 operation(s) for outgoing transfers - compliance.
   name: IF Outgoing Transfers - Compliance API
+  phrasing_intents:
+  - id: outgoing-transfers.compliance-check.get
+    intent: Get an outgoing transfer's compliance check
+    question: Is a particular outgoing transfer compliant?
+  - id: outgoing-transfers.compliance-check.update
+    intent: Update an outgoing transfer's compliance check
+    question: Can I change the compliance check result on an outgoing transfer?
+  phrasing_ops: 2
   slug: if-outgoing-transfers-compliance-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Outgoing Transfers Metadata API from IF — 2 operation(s) for outgoing transfers metadata.
   name: IF Outgoing Transfers Metadata API
+  phrasing_intents:
+  - id: outgoing-transfers.date-metadata.get
+    intent: Get outgoing transfer date metadata
+    question: When are outgoing transfers scheduled for a given scope and scheme?
+  - id: outgoing-transfers.date-metadata.get_1
+    intent: Get outgoing transfer date metadata
+    question: When will a transfer scheduled for a particular scope and scheme go out?
+  phrasing_ops: 2
   slug: if-outgoing-transfers-metadata-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Provisioned Account Credits API from IF — 2 operation(s) for provisioned account credits.
   name: IF Provisioned Account Credits API
+  phrasing_intents:
+  - id: provisioned-account-credit.list
+    intent: List provisioned account credits
+    question: Which provisioned account credits have been issued?
+  - id: provisioned-account-credit.create
+    intent: Create a provisioned account credit
+    question: How do I provision a credit for a connected account?
+  - id: provisioned-account-credit.get
+    intent: Get a provisioned account credit
+    question: What are the details of one provisioned credit?
+  phrasing_ops: 3
   slug: if-provisioned-account-credits-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Transaction Accounts API from IF — 2 operation(s) for transaction accounts.
   name: IF Transaction Accounts API
+  phrasing_intents:
+  - id: transaction-accounts.list
+    intent: List transaction accounts
+    question: Which bank accounts are connected to my IF client?
+  - id: transaction-accounts.create
+    intent: Create a transaction account
+    question: How do I connect a bank account as a transaction account?
+  - id: transaction-accounts.get
+    intent: Get a transaction account
+    question: What status and balance does a specific transaction account have?
+  - id: transaction-accounts.update
+    intent: Update a transaction account
+    question: Can I change the details of an existing transaction account?
+  phrasing_ops: 4
   slug: if-transaction-accounts-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The User & Client Relations API from IF — 2 operation(s) for user & client relations.
   name: IF User & Client Relations API
+  phrasing_intents:
+  - id: user-client-relations.list
+    intent: List a user's client relations
+    question: Which clients are linked to a user?
+  - id: user-client-relations.create
+    intent: Link a client to a user
+    question: How do I connect a client to a user?
+  - id: user-client-relations.get
+    intent: Get a user client relation
+    question: What are the details of one client relation?
+  - id: user-client-relations.update
+    intent: Update a user client relation
+    question: Can I change the workflow on an existing client relation?
+  phrasing_ops: 4
   slug: if-user-client-relations-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The User Invitations API from IF — 2 operation(s) for user invitations.
   name: IF User Invitations API
+  phrasing_intents:
+  - id: users.list_1
+    intent: List a user's invitations
+    question: Which invitations have been sent to a user?
+  - id: user-invitations.get
+    intent: Get a user invitation
+    question: What are the details of one invitation sent to a user?
+  - id: user-invitations.update
+    intent: Update a user invitation
+    question: Can I change the workflow of an invitation already sent?
+  phrasing_ops: 3
   slug: if-user-invitations-api
 - baseURL: https://api.integrated.finance
   baseurl_source: declared
   description: The Users API from IF — 2 operation(s) for users.
   name: IF Users API
+  phrasing_intents:
+  - id: users.list
+    intent: List users in a category
+    question: How do I list users who belong to a particular category?
+  - id: users.create
+    intent: Create a user
+    question: How do I create a new user with a workflow and connection?
+  - id: users.get
+    intent: Get a user
+    question: How do I look up one user by ID?
+  - id: users.update
+    intent: Update a user
+    question: How do I update an existing user's data?
+  phrasing_ops: 4
   slug: if-users-api
 artifact_total: 128
 asyncapis:
@@ -207,7 +549,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/if/capabilities/if-capability-edges.yml
-  title: ''
+  title: IF Business Capability Map
   type: CapabilityMap
   url: capabilities/if-capability-edges.yml
 - group: agent
@@ -703,7 +1045,7 @@ overview: 'IF publishes 11 API contracts, indexed on the [APIs.io](https://apis.
 
 
   IF''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 36 more developer resources.'
-random_paper: 11
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -728,10 +1070,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.7
+      contribution: 2.72
       facet: regulatory
       mean: 19.5
-      score: 37.5
+      score: 37.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -741,15 +1083,15 @@ score:
       weight: 0.1
     base: 56.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.32
+    uncapped: 58.34
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 33.3
@@ -757,7 +1099,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 80.4
     operational_transparency: 52.4
-  previous_composite: 58.6
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -776,9 +1118,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 37.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

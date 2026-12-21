@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -86,21 +90,21 @@ name: MyCardfolio
 nav: Providers
 network: true
 overview: MyCardfolio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Sports, Cards, Database, and Collectibles.
-random_paper: 1
+random_paper: 21
 score:
   band: minimal
   composite: 3.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.39
+      contribution: -2.42
       facet: regulatory
       mean: 19.5
-      score: 3.6
+      score: 3.4
       weight: 0.15
     base: 5.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 3.25
+    uncapped: 3.22
   coverage:
     artifact_dirs: 7
     catalog_earned: 22.0
@@ -130,9 +134,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 3.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

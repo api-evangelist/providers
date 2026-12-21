@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -293,7 +297,7 @@ artifact_total: 58
 common:
 - group: other
   href: https://artifacts.apis.io/digi-key/capabilities/digi-key-capability-edges.yml
-  title: ''
+  title: Digi-Key Business Capability Map
   type: CapabilityMap
   url: capabilities/digi-key-capability-edges.yml
 - group: design
@@ -607,7 +611,7 @@ plans:
 - name: Digi-Key Plans Pricing
   plan_count: 0
   slug: digi-key-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 9
   name: Digi-Key Rate Limits
@@ -632,14 +636,14 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 54.7
+  composite: 54.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -647,9 +651,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 51.15
+    base: 51.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.65
+    uncapped: 54.91
   coverage:
     artifact_dirs: 39
     catalog_earned: 77.8
@@ -657,11 +661,11 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 64.6
+    contract_quality: 65.2
     developer_ergonomics: 57.6
     discoverability: 71.4
     operational_transparency: 59.5
@@ -671,7 +675,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.9
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -687,9 +691,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -703,7 +707,7 @@ security:
 - kind: domain-security
   name: Digi-Key Domain Security
   slug: digi-key-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: digi-key-find-part-pricing

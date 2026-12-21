@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Shipvela provides an AI‑powered website builder and static‑site hosting platform with a CLI for deployment.
@@ -153,7 +157,7 @@ overview: 'Shipvela is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
 
   Shipvela''s developer surface includes CLI, authentication, getting-started guide, documentation, support, and 11 more developer resources.'
-random_paper: 20
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 66
@@ -169,18 +173,18 @@ rules:
   slug: shipvela-com-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 27.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 19.5
       weight: 0.15
     base: 26.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.71
+    uncapped: 27.04
   coverage:
     artifact_dirs: 16
     catalog_earned: 35.8
@@ -202,7 +206,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.4
+  previous_composite: 26.7
   provenance:
     conformance: derived
     contracts:
@@ -216,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

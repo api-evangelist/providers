@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
-    mcp_server: documented
+    mcp_registry_listing: listed
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-12-12'
+  score: 45.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 253
   human_in_the_loop: 8
@@ -2023,7 +2027,7 @@ arazzos:
 - description: Read a user, update their identity information, then re-read to confirm the change.
   name: Amazon Connect Update User Identity Info
   slug: amazon-connect-update-user-identity-workflow
-artifact_total: 868
+artifact_total: 876
 collections:
 - collection_type: postman
   name: Amazon Connect Service API
@@ -2070,7 +2074,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/amazon-connect/capabilities/amazon-connect-capability-edges.yml
-  title: ''
+  title: Amazon Connect Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-connect-capability-edges.yml
 - group: agent
@@ -2261,62 +2265,62 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-connect/overview
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-create-queue-and-place-call-workflow.yml
-  title: ''
+  title: Amazon Connect Create Queue and Place Outbound Call
   type: Arazzo
   url: arazzo/amazon-connect-create-queue-and-place-call-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-create-routing-profile-and-assign-workflow.yml
-  title: ''
+  title: Amazon Connect Create Routing Profile and Assign to User
   type: Arazzo
   url: arazzo/amazon-connect-create-routing-profile-and-assign-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-instance-overview-workflow.yml
-  title: ''
+  title: Amazon Connect Instance Configuration Overview
   type: Arazzo
   url: arazzo/amazon-connect-instance-overview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-provision-queue-with-hours-workflow.yml
-  title: ''
+  title: Amazon Connect Provision Queue with Hours of Operation
   type: Arazzo
   url: arazzo/amazon-connect-provision-queue-with-hours-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-provision-user-workflow.yml
-  title: ''
+  title: Amazon Connect Provision Agent User
   type: Arazzo
   url: arazzo/amazon-connect-provision-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-publish-contact-flow-workflow.yml
-  title: ''
+  title: Amazon Connect Publish and Verify Contact Flow
   type: Arazzo
   url: arazzo/amazon-connect-publish-contact-flow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-queue-realtime-health-workflow.yml
-  title: ''
+  title: Amazon Connect Queue Real-Time Health
   type: Arazzo
   url: arazzo/amazon-connect-queue-realtime-health-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-search-and-inspect-contact-workflow.yml
-  title: ''
+  title: Amazon Connect Search and Inspect Contact
   type: Arazzo
   url: arazzo/amazon-connect-search-and-inspect-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-start-chat-and-set-attributes-workflow.yml
-  title: ''
+  title: Amazon Connect Start Chat Contact and Set Attributes
   type: Arazzo
   url: arazzo/amazon-connect-start-chat-and-set-attributes-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-start-outbound-contact-and-track-workflow.yml
-  title: ''
+  title: Amazon Connect Start Outbound Voice Contact and Track
   type: Arazzo
   url: arazzo/amazon-connect-start-outbound-contact-and-track-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-start-task-and-stop-workflow.yml
-  title: ''
+  title: Amazon Connect Start Task Contact and Stop It
   type: Arazzo
   url: arazzo/amazon-connect-start-task-and-stop-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-connect/arazzo/amazon-connect-update-user-identity-workflow.yml
-  title: ''
+  title: Amazon Connect Update User Identity Info
   type: Arazzo
   url: arazzo/amazon-connect-update-user-identity-workflow.yml
 - group: start
@@ -2417,6 +2421,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-connect-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-connect/terms/amazon-connect-terms-of-service.yml
   title: ''
@@ -2740,6 +2748,23 @@ finops:
   slug: amazon-connect-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-connect.png
+integrations:
+- description: Pre-built AppFlow connector to sync Salesforce customer data into Amazon Connect Customer Profiles.
+  name: Salesforce CRM
+- description: ITSM integration via AppFlow to bring ServiceNow customer and case data into the Amazon Connect agent workspace.
+  name: ServiceNow
+- description: Native integration with AWS Lambda for custom automation within contact flows and agent events.
+  name: AWS Lambda
+- description: Built-in integration with Amazon Lex for building conversational AI bots for voice and chat self-service.
+  name: Amazon Lex
+- description: Foundation for Amazon Q in Connect generative AI features, providing real-time agent recommendations and answers.
+  name: Amazon Bedrock
+- description: Storage integration for call recordings, contact transcripts, exported reports, and Contact Lens output data.
+  name: Amazon S3
+- description: Real-time streaming of contact trace records (CTRs) and agent events to data lakes and analytics pipelines.
+  name: Amazon Kinesis
+- description: Native channel integration to handle customer messaging through WhatsApp Business within the Amazon Connect platform.
+  name: WhatsApp Business
 json_schemas:
 - name: AgentStatusSummary
   property_count: 4
@@ -4598,7 +4623,7 @@ overview: 'Amazon Connect is listed with 98 APIs on the [APIs.io](https://apis.i
   The Amazon Connect catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Connect''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 72 more developer resources.'
+  Amazon Connect''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 73 more developer resources.'
 plans:
 - name: Amazon Connect Plans Pricing
   plan_count: 4
@@ -4606,7 +4631,7 @@ plans:
 - name: Amazon Connect Price Estimates
   plan_count: 0
   slug: amazon-connect-price-estimates
-random_paper: 9
+random_paper: 37
 rate_limits:
 - limit_count: 15
   name: Amazon Connect Rate Limits
@@ -4649,14 +4674,14 @@ rules:
   slug: amazon-connect-spectral-rules
 score:
   band: exemplar
-  composite: 86.4
+  composite: 86.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -4666,7 +4691,7 @@ score:
       weight: 0.1
     base: 80.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 86.4
+    uncapped: 86.61
   coverage:
     artifact_dirs: 51
     catalog_earned: 96.0
@@ -4687,7 +4712,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 86.2
+  previous_composite: 86.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4703,9 +4728,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

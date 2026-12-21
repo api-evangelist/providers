@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.9
-  scored_at: '2026-12-12'
+  score: 52.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
@@ -538,7 +542,7 @@ common:
   url: https://e2b.dev/rss.xml
 - group: other
   href: https://artifacts.apis.io/e2b-dev/capabilities/e2b-dev-capability-edges.yml
-  title: ''
+  title: E2B Business Capability Map
   type: CapabilityMap
   url: capabilities/e2b-dev-capability-edges.yml
 - group: company
@@ -590,7 +594,7 @@ common:
   type: Authentication
   url: https://e2b.dev/docs/api-key
 - group: docs
-  title: ''
+  title: E2B CLI
   type: Documentation
   url: https://e2b.dev/docs/cli
 - group: start
@@ -598,7 +602,7 @@ common:
   type: Portal
   url: https://e2b.dev/dashboard
 - group: auth
-  title: ''
+  title: API Keys
   type: Authentication
   url: https://e2b.dev/dashboard?tab=keys
 - group: start
@@ -646,91 +650,91 @@ common:
   type: GitHubOrganization
   url: https://github.com/e2b-dev
 - group: build
-  title: ''
+  title: E2B Core
   type: GitHubRepository
   url: https://github.com/e2b-dev/E2B
 - group: build
-  title: ''
+  title: E2B Cloud Infrastructure
   type: GitHubRepository
   url: https://github.com/e2b-dev/infra
 - group: build
-  title: ''
+  title: E2B Firecracker Fork
   type: GitHubRepository
   url: https://github.com/e2b-dev/firecracker
 - group: build
-  title: ''
+  title: Code Interpreter SDK
   type: GitHubRepository
   url: https://github.com/e2b-dev/code-interpreter
 - group: build
-  title: ''
+  title: Desktop Sandbox
   type: GitHubRepository
   url: https://github.com/e2b-dev/desktop
 - group: build
-  title: ''
+  title: Surf Computer Use Agent
   type: GitHubRepository
   url: https://github.com/e2b-dev/surf
 - group: build
-  title: ''
+  title: Fragments
   type: GitHubRepository
   url: https://github.com/e2b-dev/fragments
 - group: build
-  title: ''
+  title: AI Analyst
   type: GitHubRepository
   url: https://github.com/e2b-dev/ai-analyst
 - group: build
-  title: ''
+  title: Open Computer Use
   type: GitHubRepository
   url: https://github.com/e2b-dev/open-computer-use
 - group: build
-  title: ''
+  title: E2B Cookbook
   type: CodeExamples
   url: https://github.com/e2b-dev/e2b-cookbook
 - group: build
-  title: ''
+  title: E2B Dashboard
   type: GitHubRepository
   url: https://github.com/e2b-dev/dashboard
 - group: build
-  title: ''
+  title: E2B Documentation
   type: GitHubRepository
   url: https://github.com/e2b-dev/docs
 - group: build
-  title: ''
+  title: Awesome AI Agents
   type: GitHubRepository
   url: https://github.com/e2b-dev/awesome-ai-agents
 - group: build
-  title: ''
+  title: Awesome AI SDKs
   type: GitHubRepository
   url: https://github.com/e2b-dev/awesome-ai-sdks
 - group: build
-  title: ''
+  title: Awesome MCP Gateways
   type: GitHubRepository
   url: https://github.com/e2b-dev/awesome-mcp-gateways
 - group: build
-  title: ''
+  title: e2b npm
   type: SDKs
   url: https://www.npmjs.com/package/e2b
 - group: build
-  title: ''
+  title: '@e2b/code-interpreter npm'
   type: SDKs
   url: https://www.npmjs.com/package/@e2b/code-interpreter
 - group: build
-  title: ''
+  title: e2b PyPI
   type: SDKs
   url: https://pypi.org/project/e2b/
 - group: build
-  title: ''
+  title: e2b-code-interpreter PyPI
   type: SDKs
   url: https://pypi.org/project/e2b-code-interpreter/
 - group: build
-  title: ''
+  title: e2b-desktop PyPI
   type: SDKs
   url: https://pypi.org/project/e2b-desktop/
 - group: build
-  title: ''
+  title: '@e2b/desktop npm'
   type: SDKs
   url: https://www.npmjs.com/package/@e2b/desktop
 - group: build
-  title: ''
+  title: '@e2b/cli'
   type: CLI
   url: https://www.npmjs.com/package/@e2b/cli
 - group: commercial
@@ -774,7 +778,7 @@ common:
   type: DataLicense
   url: data-license/e2b-dev-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/e2b-dev/herdr-e2b-sandbox
 created: '2026-05-25'
@@ -848,7 +852,7 @@ plans:
 - name: E2B Price Estimates
   plan_count: 0
   slug: e2b-dev-price-estimates
-random_paper: 25
+random_paper: 13
 rate_limits:
 - limit_count: 9
   name: E2B Rate Limits
@@ -879,14 +883,14 @@ rules:
   slug: e2b-dev-rules
 score:
   band: exemplar
-  composite: 79.9
+  composite: 80.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -896,7 +900,7 @@ score:
       weight: 0.1
     base: 76.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.95
+    uncapped: 80.01
   coverage:
     artifact_dirs: 49
     catalog_earned: 78.8
@@ -904,7 +908,7 @@ score:
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.1
+  delta: 0.1
   facets:
     access_clarity: 97.9
     contract_governance: 35.6
@@ -917,7 +921,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.8
+  previous_composite: 79.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -933,10 +937,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

@@ -23,29 +23,33 @@ agent_readiness:
     cli: three_quarters
     consent_identity: signal
     delegated_identity: served
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.3
-  scored_at: '2026-12-12'
+  score: 58.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 3
@@ -604,7 +608,7 @@ common:
   url: https://www.postman.com/kinlaneapi/dash0/overview
 - group: other
   href: https://artifacts.apis.io/dash0/capabilities/dash0-capability-edges.yml
-  title: ''
+  title: Dash0 Business Capability Map
   type: CapabilityMap
   url: capabilities/dash0-capability-edges.yml
 - group: other
@@ -614,7 +618,7 @@ common:
   url: overlays/dash0-openapi-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dash0/a2a/dash0-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/dash0-a2a.yml
 - group: operate
@@ -821,23 +825,23 @@ common:
   type: DataLicense
   url: data-license/dash0-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dash0hq/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dash0hq/dash0-agent-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dash0hq/ditt0-cli-design-system
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.dash0.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://dash0.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -874,7 +878,7 @@ plans:
 - name: Dash0 Price Estimates
   plan_count: 0
   slug: dash0-price-estimates
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -895,14 +899,14 @@ scopes:
   summary_line: 1 scope · authorizationCode/refreshToken
 score:
   band: exemplar
-  composite: 73.6
+  composite: 73.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -910,9 +914,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 66.48
+    base: 66.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.6
+    uncapped: 73.87
   coverage:
     artifact_dirs: 44
     catalog_earned: 56.5
@@ -920,15 +924,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.3
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 61.2
+    contract_quality: 61.8
     developer_ergonomics: 68.0
     discoverability: 75.0
     operational_transparency: 54.8
-  previous_composite: 72.9
+  previous_composite: 73.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -948,9 +952,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

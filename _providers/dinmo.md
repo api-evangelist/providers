@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Real-time read API for retrieving an activated model record (customer profile and its mapped activation attributes) by lookup key, for personalization use cases in apps and websites. Authenticated wit
@@ -135,7 +139,7 @@ common:
   url: lifecycle/dinmo-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/dinmo/changelog/dinmo-changelog.yml
-  title: ''
+  title: DinMo Changelog (structured)
   type: ChangeLog
   url: changelog/dinmo-changelog.yml
 - group: auth
@@ -165,7 +169,7 @@ common:
   url: conformance/dinmo-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/dinmo/conformance/dinmo-conformance.yml
-  title: ''
+  title: SOC 2 Type 2, GDPR, CCPA (published in DinMo security and privacy docs)
   type: Compliance
   url: conformance/dinmo-conformance.yml
 - group: design
@@ -175,9 +179,13 @@ common:
   url: data-model/dinmo-data-model.yml
 - group: design
   href: https://artifacts.apis.io/dinmo/asyncapi/dinmo-webhooks.yml
-  title: ''
+  title: Webhook destination connector (DinMo is the sender; no AsyncAPI published)
   type: Webhooks
   url: asyncapi/dinmo-webhooks.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.dinmo.com/integrations/
 - group: learn
   title: ''
   type: Tutorials
@@ -231,7 +239,7 @@ overview: 'DinMo is listed with 1 API on the [APIs.io](https://apis.io/) network
   The DinMo catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  DinMo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 27 more developer resources.'
+  DinMo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 28 more developer resources.'
 plans:
 - name: DinMo Plans Pricing
   plan_count: 4
@@ -239,25 +247,25 @@ plans:
 - name: DinMo Price Estimates
   plan_count: 0
   slug: dinmo-price-estimates
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: DinMo Rate Limits
   slug: dinmo-rate-limits
 score:
   band: developing
-  composite: 54.0
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     base: 52.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.96
+    uncapped: 54.09
   coverage:
     artifact_dirs: 27
     catalog_earned: 60.0
@@ -265,7 +273,7 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
@@ -281,7 +289,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 54.2
+  previous_composite: 54.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -290,9 +298,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

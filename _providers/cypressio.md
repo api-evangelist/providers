@@ -11,39 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.3
-  scored_at: '2026-12-12'
+  score: 31.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Enterprise reporting API that returns test and run analytics and raw test-result data from Cypress Cloud. Requests are HTTP GET with an organization API key passed as the token query parameter, and da
@@ -170,7 +174,7 @@ common:
   type: DomainSecurity
   url: security/cypressio-domain-security.yml
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://on.cypress.io/cloud-mcp
 - group: commercial
@@ -204,11 +208,11 @@ common:
   type: DataLicense
   url: data-license/cypressio-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cypress-io/ai-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cypress-io/cypress
 created: '2026-07-17'
@@ -227,21 +231,21 @@ overview: 'Cypress.io is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Cypress.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
-random_paper: 13
+random_paper: 33
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 0.18
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 16.3
       weight: 0.15
     base: 39.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.07
+    uncapped: 39.46
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -249,7 +253,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.4
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
@@ -257,7 +261,7 @@ score:
     developer_ergonomics: 78.4
     discoverability: 75.0
     operational_transparency: 45.2
-  previous_composite: 37.7
+  previous_composite: 39.1
   provenance:
     mcp: first-party
   regulatory:
@@ -265,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

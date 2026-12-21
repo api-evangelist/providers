@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -100,7 +104,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/rtbhouse/capabilities/rtbhouse-capability-edges.yml
-  title: ''
+  title: RTB House Business Capability Map
   type: CapabilityMap
   url: capabilities/rtbhouse-capability-edges.yml
 - group: agent
@@ -276,7 +280,7 @@ plans:
 - name: RTB House Plans Pricing
   plan_count: 1
   slug: rtbhouse-plans-pricing
-random_paper: 8
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: RTB House Rate Limits
@@ -295,14 +299,14 @@ rules:
   slug: rtbhouse-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.9
+  composite: 43.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -312,7 +316,7 @@ score:
       weight: 0.1
     base: 43.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.91
+    uncapped: 43.12
   coverage:
     artifact_dirs: 38
     catalog_earned: 59.3
@@ -328,7 +332,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 42.7
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,9 +352,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -364,7 +368,7 @@ security:
 - kind: domain-security
   name: RTB House Domain Security
   slug: rtbhouse-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 4
 skills:
 - name: Authenticate against the RTB House Client Panel API and keep the token alive

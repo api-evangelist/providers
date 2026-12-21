@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-12-12'
+  score: 35.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -422,52 +426,52 @@ common:
   url: https://www.postman.com/kinlaneapi/abstract-api/overview
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-company-to-screenshot-and-avatar-workflow.yml
-  title: ''
+  title: Abstract API Company Enrichment to Screenshot and Avatar
   type: Arazzo
   url: arazzo/abstract-api-company-to-screenshot-and-avatar-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-currency-live-and-convert-workflow.yml
-  title: ''
+  title: Abstract API Live Exchange Rate and Conversion
   type: Arazzo
   url: arazzo/abstract-api-currency-live-and-convert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-email-to-company-enrichment-workflow.yml
-  title: ''
+  title: Abstract API Email to Company Enrichment
   type: Arazzo
   url: arazzo/abstract-api-email-to-company-enrichment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-iban-and-company-verification-workflow.yml
-  title: ''
+  title: Abstract API IBAN and Company Verification
   type: Arazzo
   url: arazzo/abstract-api-iban-and-company-verification-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-ip-geolocation-to-currency-conversion-workflow.yml
-  title: ''
+  title: Abstract API IP Geolocation to Currency Conversion
   type: Arazzo
   url: arazzo/abstract-api-ip-geolocation-to-currency-conversion-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-ip-geolocation-to-timezone-holidays-workflow.yml
-  title: ''
+  title: Abstract API IP Geolocation to Timezone and Holidays
   type: Arazzo
   url: arazzo/abstract-api-ip-geolocation-to-timezone-holidays-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-ip-security-and-geolocation-workflow.yml
-  title: ''
+  title: Abstract API IP Security and Geolocation
   type: Arazzo
   url: arazzo/abstract-api-ip-security-and-geolocation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-phone-to-timezone-workflow.yml
-  title: ''
+  title: Abstract API Phone Validation to Local Time
   type: Arazzo
   url: arazzo/abstract-api-phone-to-timezone-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-screenshot-scrape-and-process-workflow.yml
-  title: ''
+  title: Abstract API Screenshot, Scrape, and Image Processing
   type: Arazzo
   url: arazzo/abstract-api-screenshot-scrape-and-process-workflow.yml
 - group: design
   href: https://artifacts.apis.io/abstract-api/arazzo/abstract-api-vat-validation-to-rates-and-calculation-workflow.yml
-  title: ''
+  title: Abstract API VAT Validation to Rates and Calculation
   type: Arazzo
   url: arazzo/abstract-api-vat-validation-to-rates-and-calculation-workflow.yml
 - group: company
@@ -516,6 +520,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/abstract-api-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.abstractapi.com/integrations
 - group: other
   href: https://artifacts.apis.io/abstract-api/a2a/abstract-api-a2a.yml
   title: ''
@@ -1212,7 +1220,7 @@ overview: 'Abstract API publishes 13 API contracts, indexed on the [APIs.io](htt
   The Abstract API catalog on APIs.io includes 13 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Abstract API''s developer surface includes authentication, developer portal, signup flow, documentation, getting-started guide, API reference, support, and 62 more developer resources.'
+  Abstract API''s developer surface includes authentication, developer portal, signup flow, documentation, getting-started guide, API reference, support, and 63 more developer resources.'
 plans:
 - name: Abstract API Plans Pricing
   plan_count: 5
@@ -1220,7 +1228,7 @@ plans:
 - name: Abstract API Price Estimates
   plan_count: 0
   slug: abstract-api-price-estimates
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Abstract API Rate Limits
@@ -1251,14 +1259,14 @@ rules:
   slug: abstract-api-spectral-rules
 score:
   band: strong
-  composite: 62.2
+  composite: 62.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.07
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 22.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1268,7 +1276,7 @@ score:
       weight: 0.1
     base: 61.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.22
+    uncapped: 62.03
   coverage:
     artifact_dirs: 43
     catalog_earned: 96.0
@@ -1276,7 +1284,7 @@ score:
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -0.2
   facets:
     access_clarity: 78.7
     contract_governance: 45.5
@@ -1290,7 +1298,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.6
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1306,9 +1314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

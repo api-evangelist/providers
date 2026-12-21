@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: The XS2A API is the server-side endpoint set used by TPPs and merchants to create and control Open Banking sessions and flows under PSD2. The XS2A API drives Account Information Services (AIS) for ret
@@ -84,71 +88,71 @@ common:
   type: Portal
   url: https://www.klarna.com/kosma/
 - group: docs
-  title: ''
+  title: Klarna Open Banking Documentation
   type: Documentation
   url: https://docs.openbanking.klarna.com/
 - group: start
-  title: ''
+  title: Klarna Open Banking Introduction
   type: GettingStarted
   url: https://docs.openbanking.klarna.com/index.html
 - group: docs
-  title: ''
+  title: XS2A API URLs and Environments
   type: Documentation
   url: https://docs.openbanking.klarna.com/xs2a/urls.html
 - group: auth
-  title: ''
+  title: XS2A Authentication
   type: Authentication
   url: https://docs.openbanking.klarna.com/xs2a/authentication.html
 - group: start
-  title: ''
+  title: PSD2 Test Bank
   type: Sandbox
   url: https://docs.openbanking.klarna.com/xs2a/test-bank-psd2.html
 - group: start
-  title: ''
+  title: Test Banks
   type: Sandbox
   url: https://docs.openbanking.klarna.com/xs2a/test-banks.html
 - group: docs
-  title: ''
+  title: ASPSP Onboarding
   type: Documentation
   url: https://docs.openbanking.klarna.com/xs2a/onboarding_aspsps.html
 - group: docs
-  title: ''
+  title: Go-Live Guide
   type: Documentation
   url: https://docs.openbanking.klarna.com/xs2a/branded-go-live.html
 - group: docs
-  title: ''
+  title: Components Overview
   type: Documentation
   url: https://docs.openbanking.klarna.com/xs2a/components.html
 - group: docs
-  title: ''
+  title: XS2A App
   type: Documentation
   url: https://docs.openbanking.klarna.com/xs2a/xs2a-app.html
 - group: build
-  title: ''
+  title: Form Examples
   type: CodeExamples
   url: https://docs.openbanking.klarna.com/xs2a/xs2a-form/examples.html
 - group: operate
-  title: ''
+  title: Klarna Kosma Launch Announcement (March 2022)
   type: PressRelease
   url: https://www.klarna.com/international/press/klarna-launches-klarna-kosma-sub-brand-and-business-unit-to-harness-rapid-growth-of-open-banking-platform/
 - group: operate
-  title: ''
+  title: Klarna Open Banking Platform Launch
   type: PressRelease
   url: https://www.klarna.com/international/press/klarna-launches-open-banking-platform/
 - group: operate
-  title: ''
+  title: Klarna Press
   type: PressRelease
   url: https://www.klarna.com/international/press/
 - group: docs
-  title: ''
+  title: Klarna AB Open Banking UK Listing
   type: Documentation
   url: https://www.openbanking.org.uk/regulated-providers/klarna-kosma/
 - group: company
-  title: ''
+  title: Klarna Kosma LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/klarna-kosma/
 - group: build
-  title: ''
+  title: Klarna GitHub Organization
   type: GitHubOrganization
   url: https://github.com/klarna
 - group: commercial
@@ -160,7 +164,7 @@ common:
   type: PrivacyPolicy
   url: https://www.klarna.com/international/privacy-notice/
 - group: operate
-  title: ''
+  title: Contact Kosma Sales
   type: Support
   url: https://www.klarna.com/kosma/
 created: '2026-05-25T00:00:00.000Z'
@@ -192,21 +196,21 @@ overview: 'Klarna Kosma is listed with 6 APIs on the [APIs.io](https://apis.io/)
 
 
   Klarna Kosma''s developer surface includes developer portal, documentation, getting-started guide, authentication, sandbox, code examples, support, and 17 more developer resources.'
-random_paper: 13
+random_paper: 17
 score:
   band: emerging
-  composite: 25.8
+  composite: 26.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.02
+      contribution: 0.29
       facet: regulatory
       mean: 20.4
-      score: 20.5
+      score: 22.3
       weight: 0.15
     base: 25.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.78
+    uncapped: 26.05
   coverage:
     artifact_dirs: 5
     catalog_earned: 40.0
@@ -214,7 +218,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -222,16 +226,16 @@ score:
     developer_ergonomics: 53.5
     discoverability: 78.6
     operational_transparency: 14.3
-  previous_composite: 26.0
+  previous_composite: 25.8
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 20.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

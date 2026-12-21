@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Cycode's REST API and webhooks for the ASPM / software supply chain security platform, including the Risk Intelligence Graph (RIG) reporting API. JWT bearer authentication obtained by exchanging a Cli
@@ -238,21 +242,21 @@ plans:
 - name: Cycode Plans Pricing
   plan_count: 0
   slug: cycode-plans-pricing
-random_paper: 15
+random_paper: 31
 score:
   band: thin
-  composite: 35.7
+  composite: 36.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     base: 32.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.67
+    uncapped: 36.05
   coverage:
     artifact_dirs: 25
     catalog_earned: 37.0
@@ -268,7 +272,7 @@ score:
     developer_ergonomics: 30.2
     discoverability: 73.3
     operational_transparency: 33.3
-  previous_composite: 35.4
+  previous_composite: 35.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -281,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 97
   human_in_the_loop: 2
@@ -323,6 +327,32 @@ apis:
   baseurl_source: declared
   description: The BillControllerV2 API from FIS Global — 7 operation(s) for billcontrollerv2.
   name: FIS Global Bill Controller V2 API
+  phrasing_intents:
+  - id: getBills
+    intent: List bills across accounting connections
+    question: Which bills have I recorded across my accounting connections?
+  - id: push-bills
+    intent: Create a bill in an accounting connection
+    question: How do I record a new bill in QuickBooks or Xero?
+  - id: put-bills
+    intent: Update a bill in an accounting connection
+    question: Can I edit a bill I already pushed to QuickBooks?
+  - id: delete-bills
+    intent: Delete a bill from an accounting connection
+    question: How do I remove a bill from QuickBooks?
+  - id: billsPayments
+    intent: List bill payments across accounting connections
+    question: Which payments have been made against my bills?
+  - id: push-bills-payments
+    intent: Record a bill payment in an accounting connection
+    question: How do I record a payment made against a bill?
+  - id: put-bills-payments
+    intent: Update a bill payment in an accounting connection
+    question: Can I correct a payment I already recorded against a bill?
+  - id: delete-bill-payments
+    intent: Delete a bill payment from an accounting connection
+    question: How do I reverse a payment made against a bill?
+  phrasing_ops: 13
   slug: fis-billcontrollerv2-api
 - baseURL: https://api.fisglobal.com
   baseurl_source: declared
@@ -1326,7 +1356,7 @@ common:
   url: finops/fis-finops.yml
 - group: other
   href: https://artifacts.apis.io/fis/capabilities/fis-capability-edges.yml
-  title: ''
+  title: FIS Global Business Capability Map
   type: CapabilityMap
   url: capabilities/fis-capability-edges.yml
 - group: other
@@ -1920,7 +1950,7 @@ plans:
 - name: FIS Global Plans Pricing
   plan_count: 2
   slug: fis-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: FIS Global Rate Limits
@@ -1956,14 +1986,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: strong
-  composite: 60.9
+  composite: 59.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.14
+      contribution: 2.53
       facet: regulatory
       mean: 20.4
-      score: 48.0
+      score: 37.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1973,7 +2003,7 @@ score:
       weight: 0.1
     base: 57.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.88
+    uncapped: 59.28
   coverage:
     artifact_dirs: 43
     catalog_earned: 65.8
@@ -1981,7 +2011,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -1.6
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
@@ -1994,7 +2024,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.1
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2010,9 +2040,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.1
-  scored_at: '2026-12-12'
+  score: 54.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 6
@@ -434,7 +438,7 @@ artifact_total: 59
 common:
 - group: other
   href: https://artifacts.apis.io/actionbox-cloud/capabilities/actionbox-cloud-capability-edges.yml
-  title: ''
+  title: actionbox-cloud Business Capability Map
   type: CapabilityMap
   url: capabilities/actionbox-cloud-capability-edges.yml
 - group: agent
@@ -636,11 +640,11 @@ common:
   type: DataLicense
   url: data-license/actionbox-cloud-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://actionbox.cloud/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://actionbox.cloud/.well-known/skills/index.json
 created: '2026-10-30'
@@ -768,7 +772,7 @@ plans:
 - name: actionbox-cloud Plans Pricing
   plan_count: 0
   slug: actionbox-cloud-plans-pricing
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: actionbox-cloud Rate Limits
@@ -788,14 +792,14 @@ rules:
   slug: actionbox-cloud-rules
 score:
   band: strong
-  composite: 61.0
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.06
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 28.8
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -805,7 +809,7 @@ score:
       weight: 0.1
     base: 56.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.97
+    uncapped: 61.06
   coverage:
     artifact_dirs: 43
     catalog_earned: 62.8
@@ -813,7 +817,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.1
   facets:
     access_clarity: 40.4
     contract_governance: 35.6
@@ -827,7 +831,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.2
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -843,9 +847,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

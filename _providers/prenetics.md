@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Agent-native commerce surface for the IM8 Health (Prenetics) Shopify storefront, implemented with the Universal Commerce Protocol (UCP, 2026-04-08) over MCP. Agents discover capabilities at /.well-kno
@@ -55,7 +59,7 @@ common:
   type: Website
   url: https://prenetics.com
 - group: other
-  title: ''
+  title: IM8 Health (flagship product)
   type: Portfolio
   url: https://im8health.com
 - group: company
@@ -124,21 +128,21 @@ overview: 'Prenetics is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Prenetics'' developer surface includes engineering blog and 12 more developer resources.'
-random_paper: 21
+random_paper: 13
 score:
   band: emerging
-  composite: 13.3
+  composite: 13.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.29
+      contribution: 0.05
       facet: regulatory
       mean: 12.1
-      score: 10.2
+      score: 12.4
       weight: 0.15
     base: 13.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.26
+    uncapped: 13.59
   coverage:
     artifact_dirs: 10
     catalog_earned: 37.0
@@ -154,7 +158,7 @@ score:
     developer_ergonomics: 2.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 13.0
+  previous_composite: 13.3
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -163,9 +167,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -151,11 +155,11 @@ common:
   type: Blog
   url: https://altixia.com/blog
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://altixia.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://books.altixia.com/.well-known/agent-skills/index.json
 coverage:
@@ -183,29 +187,29 @@ overview: 'Altixia LLC is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   Altixia LLC''s developer surface includes authentication, support, documentation, pricing, engineering blog, and 19 more developer resources.'
-random_paper: 20
+random_paper: 32
 score:
   band: emerging
-  composite: 18.6
+  composite: 19.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 1.88
       facet: regulatory
       mean: 15.1
-      score: 23.6
+      score: 27.6
       weight: 0.15
     base: 17.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.58
+    uncapped: 19.18
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.6
   facets:
     access_clarity: 21.3
     contract_governance: 0.0
@@ -219,7 +223,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 20.2
+  previous_composite: 18.6
   provenance:
     mcp: first-party
   regulatory:
@@ -227,9 +231,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

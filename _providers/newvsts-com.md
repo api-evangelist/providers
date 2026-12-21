@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for NewVSTs marketplace, providing access to plugin listings, filters, and guides.
@@ -135,7 +139,7 @@ overview: 'NewVSTs is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
 
   NewVSTs'' developer surface includes API reference, documentation, and 11 more developer resources.'
-random_paper: 10
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -151,18 +155,18 @@ rules:
   slug: newvsts-com-rules
 score:
   band: emerging
-  composite: 19.9
+  composite: 19.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.46
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 12.0
       weight: 0.15
     base: 20.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.91
+    uncapped: 19.8
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.8
@@ -178,7 +182,7 @@ score:
     developer_ergonomics: 25.6
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 20.0
+  previous_composite: 19.9
   provenance:
     conformance: derived
     contracts:
@@ -192,9 +196,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -24,29 +24,33 @@ agent_readiness:
     cli: three_quarters
     consent_identity: signal
     delegated_identity: served
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-12-12'
+  score: 55.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: A live remote MCP server over streamable HTTP that gives an AI assistant operator-level control of a Revnu store — 49 documented tools across store, products, coupons, analytics, purchases, affiliates
@@ -61,165 +65,170 @@ asyncapis:
   name: Revnu Webhooks
   slug: revnu-webhooks
 common:
-- group: company
-  title: ''
-  type: Website
-  url: https://revnu.com
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://revnu.com/pricing
-- group: company
-  title: ''
-  type: Blog
-  url: https://revnu.com/blog
-- group: company
-  title: ''
-  type: About
-  url: https://revnu.com/about
-- group: operate
-  title: ''
-  type: Support
-  url: https://revnu.com/faq
-- group: operate
-  title: ''
-  type: Support
-  url: https://discord.gg/MBsVQ9eFKg
-- group: start
-  title: ''
-  type: SignUp
-  url: https://revnu.com/book
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://revnu.com/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://revnu.com/privacy
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/revnu-app
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://auth.revnu.app/docs
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://auth.revnu.app/docs/mcp
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://auth.revnu.app/docs/getting-started
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://auth.revnu.app/changelog
-- group: agent
-  href: https://artifacts.apis.io/revnu/llms/revnu-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/revnu-llms.txt
-- group: agent
-  href: https://artifacts.apis.io/revnu/llms/revnu-app-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/revnu-app-llms.txt
-- group: agent
-  href: https://artifacts.apis.io/revnu/well-known/revnu-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/revnu-well-known.yml
-- group: agent
-  href: https://artifacts.apis.io/revnu/mcp/revnu-mcp.yml
-  title: ''
-  type: MCPServer
-  url: mcp/revnu-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/revnu/mcp/revnu-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/revnu-tool-crosswalk.yml
-- group: build
-  href: https://artifacts.apis.io/revnu/packages/revnu-packages.yml
-  title: ''
-  type: Packages
-  url: packages/revnu-packages.yml
-- group: build
-  href: https://artifacts.apis.io/revnu/packages/revnu-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/revnu-packages.yml
-- group: build
-  href: https://artifacts.apis.io/revnu/cli/revnu-cli.yml
-  title: ''
-  type: CLI
-  url: cli/revnu-cli.yml
-- group: design
-  href: https://artifacts.apis.io/revnu/components/revnu-components.yml
-  title: ''
-  type: Components
-  url: components/revnu-components.yml
-- group: auth
-  href: https://artifacts.apis.io/revnu/authentication/revnu-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/revnu-authentication.yml
-- group: design
-  href: https://artifacts.apis.io/revnu/conventions/revnu-conventions.yml
-  title: ''
-  type: Conventions
-  url: conventions/revnu-conventions.yml
-- group: design
-  href: https://artifacts.apis.io/revnu/errors/revnu-problem-types.yml
-  title: ''
-  type: ErrorCatalog
-  url: errors/revnu-problem-types.yml
-- group: design
-  href: https://artifacts.apis.io/revnu/asyncapi/revnu-webhooks.yml
-  title: ''
-  type: Webhooks
-  url: asyncapi/revnu-webhooks.yml
-- group: operate
-  href: https://artifacts.apis.io/revnu/changelog/revnu-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/revnu-changelog.yml
-- group: design
-  href: https://artifacts.apis.io/revnu/lifecycle/revnu-lifecycle.yml
-  title: ''
-  type: Lifecycle
-  url: lifecycle/revnu-lifecycle.yml
-- group: commercial
-  href: https://artifacts.apis.io/revnu/plans/revnu-plans-pricing.yml
-  title: ''
-  type: Plans
-  url: plans/revnu-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/revnu/rate-limits/revnu-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/revnu-rate-limits.yml
-- group: design
-  href: https://artifacts.apis.io/revnu/conformance/revnu-conformance.yml
-  title: ''
-  type: Conformance
-  url: conformance/revnu-conformance.yml
-- group: design
-  href: https://artifacts.apis.io/revnu/data-model/revnu-data-model.yml
-  title: ''
-  type: DataModel
-  url: data-model/revnu-data-model.yml
 - group: auth
   href: https://artifacts.apis.io/revnu/security/revnu-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/revnu-domain-security.yml
+- group: company
+  title: Website
+  type: Website
+  url: https://revnu.com
+- group: commercial
+  title: Pricing
+  type: Pricing
+  url: https://revnu.com/pricing
+- group: company
+  title: Blog
+  type: Blog
+  url: https://revnu.com/blog
+- group: company
+  title: About
+  type: About
+  url: https://revnu.com/about
+- group: operate
+  title: FAQ
+  type: Support
+  url: https://revnu.com/faq
+- group: operate
+  title: Discord Community
+  type: Support
+  url: https://discord.gg/MBsVQ9eFKg
+- group: start
+  title: Book a Demo
+  type: SignUp
+  url: https://revnu.com/book
+- group: commercial
+  title: Terms of Service
+  type: TermsOfService
+  url: https://revnu.com/terms
+- group: commercial
+  title: Privacy Policy
+  type: PrivacyPolicy
+  url: https://revnu.com/privacy
+- group: build
+  title: GitHub Organization
+  type: GitHubOrganization
+  url: https://github.com/revnu-app
+- group: docs
+  title: Documentation
+  type: Documentation
+  url: https://auth.revnu.app/docs
+- group: docs
+  title: MCP Server Reference
+  type: APIReference
+  url: https://auth.revnu.app/docs/mcp
+- group: start
+  title: Getting Started
+  type: GettingStarted
+  url: https://auth.revnu.app/docs/getting-started
+- group: operate
+  title: Changelog
+  type: ChangeLog
+  url: https://auth.revnu.app/changelog
+- group: agent
+  href: https://artifacts.apis.io/revnu/llms/revnu-llms.txt
+  title: LLMs.txt
+  type: LLMsTxt
+  url: llms/revnu-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/revnu/llms/revnu-app-llms.txt
+  title: LLMs.txt (application + docs host)
+  type: LLMsTxt
+  url: llms/revnu-app-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/revnu/well-known/revnu-well-known.yml
+  title: Well-Known Discovery
+  type: WellKnown
+  url: well-known/revnu-well-known.yml
+- group: agent
+  href: https://artifacts.apis.io/revnu/mcp/revnu-mcp.yml
+  title: MCP Server
+  type: MCPServer
+  url: mcp/revnu-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/revnu/mcp/revnu-tool-crosswalk.yml
+  title: MCP Tool Crosswalk
+  type: ToolCrosswalk
+  url: mcp/revnu-tool-crosswalk.yml
+- group: build
+  href: https://artifacts.apis.io/revnu/packages/revnu-packages.yml
+  title: Packages
+  type: Packages
+  url: packages/revnu-packages.yml
+- group: build
+  href: https://artifacts.apis.io/revnu/packages/revnu-packages.yml
+  title: SDKs
+  type: SDKs
+  url: packages/revnu-packages.yml
+- group: build
+  href: https://artifacts.apis.io/revnu/cli/revnu-cli.yml
+  title: CLI
+  type: CLI
+  url: cli/revnu-cli.yml
+- group: design
+  href: https://artifacts.apis.io/revnu/components/revnu-components.yml
+  title: Embedded Components
+  type: Components
+  url: components/revnu-components.yml
+- group: auth
+  href: https://artifacts.apis.io/revnu/authentication/revnu-authentication.yml
+  title: Authentication
+  type: Authentication
+  url: authentication/revnu-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/revnu/conventions/revnu-conventions.yml
+  title: API Conventions
+  type: Conventions
+  url: conventions/revnu-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/revnu/errors/revnu-problem-types.yml
+  title: Error Catalog
+  type: ErrorCatalog
+  url: errors/revnu-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/revnu/asyncapi/revnu-webhooks.yml
+  title: Webhooks
+  type: Webhooks
+  url: asyncapi/revnu-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/revnu/changelog/revnu-changelog.yml
+  title: Changelog Artifact
+  type: ChangeLog
+  url: changelog/revnu-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/revnu/lifecycle/revnu-lifecycle.yml
+  title: Lifecycle
+  type: Lifecycle
+  url: lifecycle/revnu-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/revnu/plans/revnu-plans-pricing.yml
+  title: Plans and Pricing
+  type: Plans
+  url: plans/revnu-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/revnu/rate-limits/revnu-rate-limits.yml
+  title: Rate Limits
+  type: RateLimits
+  url: rate-limits/revnu-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/revnu/conformance/revnu-conformance.yml
+  title: Conformance
+  type: Conformance
+  url: conformance/revnu-conformance.yml
+- group: design
+  href: https://artifacts.apis.io/revnu/data-model/revnu-data-model.yml
+  title: Data Model
+  type: DataModel
+  url: data-model/revnu-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/revnu/security/revnu-domain-security.yml
+  title: Domain Security
+  type: DomainSecurity
+  url: security/revnu-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/revnu/skills/_index.yml
-  title: ''
+  title: Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: commercial
@@ -248,11 +257,11 @@ common:
   type: DataLicense
   url: data-license/revnu-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/revnu-app/revnu-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/revnu-app/cursor-plugin
 created: '2026-07-17'
@@ -281,7 +290,7 @@ overview: 'Revnu is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Revnu catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Revnu''s developer surface includes pricing, engineering blog, support, signup flow, documentation, API reference, getting-started guide, and 35 more developer resources.'
+  Revnu''s developer surface includes pricing, engineering blog, support, signup flow, documentation, API reference, getting-started guide, and 36 more developer resources.'
 plans:
 - name: Revnu Plans Pricing
   plan_count: 2
@@ -296,18 +305,18 @@ rate_limits:
   slug: revnu-rate-limits
 score:
   band: developing
-  composite: 48.5
+  composite: 48.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     base: 48.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.47
+    uncapped: 48.63
   coverage:
     artifact_dirs: 32
     catalog_earned: 48.0
@@ -315,7 +324,7 @@ score:
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 4.5
@@ -328,7 +337,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.2
+  previous_composite: 48.5
   provenance:
     conformance: derived
     mcp: first-party
@@ -338,9 +347,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -355,7 +364,7 @@ security:
 - kind: domain-security
   name: Revnu Domain Security
   slug: revnu-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Connect to Revnu and inspect a store

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -96,7 +100,7 @@ artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/gameshot-games/capabilities/gameshot-games-capability-edges.yml
-  title: ''
+  title: Gameshot Business Capability Map
   type: CapabilityMap
   url: capabilities/gameshot-games-capability-edges.yml
 - group: agent
@@ -258,18 +262,18 @@ rules:
   slug: gameshot-games-rules
 score:
   band: thin
-  composite: 39.1
+  composite: 39.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.46
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 12.0
       weight: 0.15
     base: 39.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.14
+    uncapped: 39.03
   coverage:
     artifact_dirs: 22
     catalog_earned: 62.8
@@ -291,7 +295,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.2
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,9 +311,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

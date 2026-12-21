@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -138,21 +142,21 @@ overview: 'Kyverna Therapeutics is profiled on the [APIs.io](https://apis.io/) n
 
 
   Kyverna Therapeutics'' developer surface includes engineering blog and 18 more developer resources.'
-random_paper: 10
+random_paper: 30
 score:
   band: minimal
-  composite: 7.4
+  composite: 7.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.35
+      contribution: -1.1
       facet: regulatory
       mean: 12.1
-      score: 3.1
+      score: 4.8
       weight: 0.15
     base: 8.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.38
+    uncapped: 7.64
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -175,16 +179,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 7.2
+  previous_composite: 7.4
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 3.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

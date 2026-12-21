@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Enrow API provides endpoints for contact data lookup, email verification, and phone number retrieval. Documentation is at the Enrow docs site.
@@ -65,7 +69,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/enrow-io/capabilities/enrow-io-capability-edges.yml
-  title: ''
+  title: Enrow Business Capability Map
   type: CapabilityMap
   url: capabilities/enrow-io-capability-edges.yml
 - group: operate
@@ -211,11 +215,11 @@ common:
   type: Website
   url: https://enrow.io/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.enrow.io/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.enrow.io/.well-known/skills/index.json
 coverage:
@@ -269,7 +273,7 @@ plans:
 - name: Enrow Plans Pricing
   plan_count: 3
   slug: enrow-io-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Enrow Rate Limits
@@ -289,26 +293,26 @@ rules:
   slug: enrow-io-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     base: 51.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.72
+    uncapped: 53.81
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -336,9 +340,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -352,7 +356,7 @@ security:
 - kind: domain-security
   name: Enrow Domain Security
   slug: enrow-io-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Enrow Trust Center
   slug: enrow-io-trust-center

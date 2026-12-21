@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -156,7 +160,7 @@ common:
   url: https://marginalia.polycode.co.uk/blog/
 - group: other
   href: https://artifacts.apis.io/polycode-co-uk/capabilities/polycode-co-uk-capability-edges.yml
-  title: ''
+  title: Polycode Business Capability Map
   type: CapabilityMap
   url: capabilities/polycode-co-uk-capability-edges.yml
 - group: other
@@ -169,7 +173,7 @@ common:
   type: Website
   url: https://marginalia.polycode.co.uk/
 - group: start
-  title: ''
+  title: 'developers page (client-rendered: model, deployed commit, Swagger UI at /developers/api)'
   type: DeveloperPortal
   url: https://marginalia.polycode.co.uk/developers
 - group: docs
@@ -181,31 +185,31 @@ common:
   type: APIReference
   url: https://marginalia.polycode.co.uk/api/openapi.json
 - group: start
-  title: ''
+  title: 'README — Talk to it: the A2A API (curl examples)'
   type: GettingStarted
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/README.md#talk-to-it--the-a2a-api
 - group: start
-  title: ''
+  title: Tier-1 login (Google via Amazon Cognito)
   type: Login
   url: https://marginalia.polycode.co.uk/auth/login
 - group: operate
-  title: ''
+  title: Operator contact (email) — issues, security disclosures, GDPR requests
   type: Support
   url: mailto:antony@polycode.co.uk
 - group: commercial
-  title: ''
+  title: Terms (inline dialog on the chat surface, static HTML)
   type: TermsOfService
   url: https://marginalia.polycode.co.uk/#legal-text-terms
 - group: commercial
-  title: ''
+  title: Privacy (inline dialog on the chat surface, static HTML)
   type: PrivacyPolicy
   url: https://marginalia.polycode.co.uk/#legal-text-privacy
 - group: commercial
-  title: ''
+  title: ETHICS.md — redact-at-ingest privacy policy and visitor rights
   type: PrivacyPolicy
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/_developers/ETHICS.md
 - group: commercial
-  title: ''
+  title: AGPL-3.0-only (code); CC-BY-SA 4.0 (visitor contributions)
   type: License
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/LICENSE
 - group: other
@@ -221,7 +225,7 @@ common:
   type: GitLabOrganizations
   url: https://gitlab.com/polycode-projects
 - group: operate
-  title: ''
+  title: NEXT.md — living handover and open items
   type: RoadMap
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/NEXT.md
 - group: other
@@ -315,23 +319,23 @@ common:
   type: VulnerabilityDisclosure
   url: security/polycode-co-uk-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Security disclosures — email channel stated in ETHICS.md ("Issues, security disclosures, GDPR requests")
   type: Security
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/_developers/ETHICS.md
 - group: other
-  title: ''
+  title: UK GDPR access / rectification / erasure by email with the session UUID
   type: DataSubjectRequest
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/_developers/ETHICS.md
 - group: other
-  title: ''
+  title: AI-system disclaimer shown before the first message (model, region, operator)
   type: AITransparency
   url: https://marginalia.polycode.co.uk/
 - group: other
-  title: ''
+  title: Flag this memory (dialog + POST /api/flag) — operator review flow
   type: NoticeAndAction
   url: https://marginalia.polycode.co.uk/
 - group: other
-  title: ''
+  title: Hosting/inference region statement (Amazon Bedrock, eu-west-2)
   type: DataResidency
   url: https://gitlab.com/polycode-projects/marginalia/-/blob/main/README.md#operating
 - group: other
@@ -367,7 +371,7 @@ plans:
 - name: Polycode Plans Pricing
   plan_count: 0
   slug: polycode-co-uk-plans-pricing
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 3
   name: Polycode Rate Limits
@@ -387,14 +391,14 @@ rules:
   slug: polycode-co-uk-rules
 score:
   band: developing
-  composite: 47.9
+  composite: 47.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.87
+      contribution: 3.75
       facet: regulatory
       mean: 15.1
-      score: 40.9
+      score: 40.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -404,15 +408,15 @@ score:
       weight: 0.1
     base: 44.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.89
+    uncapped: 47.77
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: -0.1
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -428,7 +432,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 49.4
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,9 +448,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -460,7 +464,7 @@ security:
 - kind: domain-security
   name: Polycode Domain Security
   slug: polycode-co-uk-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: DMARC
 - kind: vulnerability-disclosure
   name: Polycode Vulnerability Disclosure
   slug: polycode-co-uk-vulnerability-disclosure

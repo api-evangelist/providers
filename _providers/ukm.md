@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: EPrints repository of journal articles published by UKM faculties, institutes and UKM Press, registered in OpenDOAR (record 2122) and ROAR as supporting OAI-PMH 2.0 via its EPrints oai2 interface. The
@@ -86,7 +90,7 @@ common:
   type: Website
   url: https://www.ukm.my/portal/
 - group: company
-  title: ''
+  title: Berita UKM — the university news site, a second self-hosted WordPress installation
   type: Blog
   url: https://www.ukm.my/beritaukm/
 - group: company
@@ -94,23 +98,23 @@ common:
   type: BlogRSS
   url: https://www.ukm.my/beritaukm/feed/
 - group: docs
-  title: ''
+  title: WordPress wp/v2 route index — the only self-describing document UKM serves. It is not documentation the university wrote.
   type: APIReference
   url: https://www.ukm.my/portal/wp-json/
 - group: other
-  title: ''
+  title: SSO@UKM SAML 2.0 identity provider metadata (self-published; not in eduGAIN)
   type: IdentityFederation
   url: https://sso.ukm.my/saml2/idp/metadata.php
 - group: other
-  title: ''
+  title: UKM Learning and Research Repository — self-hosted DSpace 6.3
   type: ResearchRepository
   url: https://ptsldigital.ukm.my/
 - group: other
-  title: ''
+  title: UKM e-Journal System — self-hosted Open Journal Systems 2.4.8.1
   type: ResearchRepository
   url: https://ejournal.ukm.my/
 - group: build
-  title: ''
+  title: Perpustakaan Tun Seri Lanang — the library's web presence. No catalog or discovery API was found. The GEMILANG discovery service at gemilang.ukm.my did not answer on 2026-09-01.
   type: LibraryCatalog
   url: https://www.ukm.my/ptsl/
 - group: company
@@ -214,7 +218,7 @@ plans:
 - name: Universiti Kebangsaan Malaysia Plans Pricing
   plan_count: 2
   slug: ukm-plans-pricing
-random_paper: 25
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Universiti Kebangsaan Malaysia Rate Limits
@@ -234,30 +238,30 @@ rules:
   slug: ukm-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 30.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.14
+      contribution: -0.73
       facet: regulatory
       mean: 18.4
-      score: 10.8
+      score: 13.5
       weight: 0.15
-    base: 28.98
+    base: 30.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.84
+    uncapped: 30.24
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 62.5
     catalog_earned_first_party: 11.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 2.4
   facets:
     access_clarity: 4.3
     contract_governance: 28.8
-    contract_quality: 47.0
+    contract_quality: 55.0
     developer_ergonomics: 30.2
     discoverability: 62.5
     operational_transparency: 4.8
@@ -274,12 +278,12 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.8
+  previous_composite: 27.8
   provenance:
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 0
       marker_coverage: 100.0
       total: 5
   regulatory:
@@ -287,9 +291,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

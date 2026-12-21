@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -157,6 +161,10 @@ common:
   title: ''
   type: Website
   url: https://www.metrotransit.org/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.metrotransit.org/integrations
 created: '2025-05-02'
 description: Metro Transit provides real-time departure information, service alerts, trip planning, and schedule data APIs for the Minneapolis-Saint Paul metropolitan transit system. The APIs support creating transit departure displays and accessing real-time bus and train arrival data for the Twin Cities.
 finops:
@@ -179,12 +187,12 @@ overview: 'Metro Transit publishes 4 API contracts indexed on the [APIs.io](http
   The Metro Transit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Metro Transit''s developer surface includes engineering blog, developer portal, documentation, and 9 more developer resources.'
+  Metro Transit''s developer surface includes engineering blog, developer portal, documentation, and 10 more developer resources.'
 plans:
 - name: Metro Transit Plans Pricing
   plan_count: 1
   slug: metro-transit-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Metro Transit Rate Limits
@@ -204,14 +212,14 @@ rules:
   slug: metro-transit-rules
 score:
   band: emerging
-  composite: 25.4
+  composite: 25.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.1
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 14.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -221,7 +229,7 @@ score:
       weight: 0.1
     base: 26.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.39
+    uncapped: 25.78
   coverage:
     artifact_dirs: 15
     catalog_earned: 49.5
@@ -229,7 +237,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 4.3
     contract_governance: 13.6
@@ -237,7 +245,7 @@ score:
     developer_ergonomics: 20.9
     discoverability: 71.4
     operational_transparency: 21.4
-  previous_composite: 25.5
+  previous_composite: 25.4
   provenance:
     agentic_access: derived
     contracts:
@@ -250,9 +258,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -262,7 +270,7 @@ security:
 - kind: domain-security
   name: Metro Transit Domain Security
   slug: metro-transit-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Metro Transit Vulnerability Disclosure
   slug: metro-transit-vulnerability-disclosure

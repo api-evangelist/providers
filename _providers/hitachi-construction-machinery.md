@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Hitachi Construction Machinery Telematics API provides operational data about construction equipment including location, fuel consumption, operating hours, and diagnostic information, compliant wi
@@ -171,18 +175,18 @@ rate_limits:
   slug: hitachi-construction-machinery-rate-limits
 score:
   band: emerging
-  composite: 19.1
+  composite: 19.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.38
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 24.3
       weight: 0.15
     base: 17.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.08
+    uncapped: 19.05
   coverage:
     artifact_dirs: 15
     catalog_earned: 32.0
@@ -198,7 +202,7 @@ score:
     developer_ergonomics: 16.3
     discoverability: 58.9
     operational_transparency: 9.5
-  previous_composite: 19.2
+  previous_composite: 19.1
   provenance:
     conformance: first-party
   regulatory:
@@ -206,9 +210,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

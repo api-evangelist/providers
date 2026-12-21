@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: HCSS provides construction software APIs for its platform. Documentation requires authentication.
@@ -241,7 +245,7 @@ overview: 'Heavy Construction Systems Specialists is listed with 2 APIs on the [
 
 
   Heavy Construction Systems Specialists'' developer surface includes authentication, support, pricing, getting-started guide, documentation, engineering blog, and 25 more developer resources.'
-random_paper: 13
+random_paper: 33
 rate_limits:
 - limit_count: 2
   name: Heavy Construction Systems Specialists Rate Limits
@@ -261,26 +265,26 @@ rules:
   slug: hcss-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 40.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.4
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 31.1
       weight: 0.15
     base: 37.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.04
+    uncapped: 40.3
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 59.8
     catalog_earned_first_party: 8.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.3
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
@@ -301,7 +305,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.3
+  previous_composite: 40.0
   provenance:
     conformance: derived
     contracts:
@@ -315,9 +319,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

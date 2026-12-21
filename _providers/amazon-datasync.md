@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -315,7 +319,7 @@ apis:
     question: Can I throttle the bandwidth of a DataSync task that's already running?
   phrasing_ops: 5
   slug: amazon-datasync-task-execution-api
-artifact_total: 162
+artifact_total: 168
 collections:
 - collection_type: postman
   name: Amazon DataSync REST Amazon DataSync REST API API
@@ -480,7 +484,7 @@ common:
   url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: other
   href: https://artifacts.apis.io/amazon-datasync/capabilities/amazon-datasync-capability-edges.yml
-  title: ''
+  title: Amazon DataSync Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-datasync-capability-edges.yml
 - group: commercial
@@ -601,6 +605,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-datasync-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-datasync/terms/amazon-datasync-terms-of-service.yml
   title: ''
@@ -683,6 +691,19 @@ finops:
   slug: amazon-datasync-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-datasync.png
+integrations:
+- description: Primary cloud storage destination supporting all S3 storage classes including Glacier for cost-effective data archival.
+  name: Amazon S3
+- description: Transfer data to and from Amazon Elastic File System for shared file storage accessible from multiple EC2 instances.
+  name: Amazon EFS
+- description: Integrate with FSx for Windows, FSx for Lustre, and FSx for NetApp ONTAP as high-performance managed file system destinations.
+  name: Amazon FSx
+- description: Receive DataSync task execution metrics, transfer rates, and error alerts in CloudWatch for monitoring and incident response.
+  name: Amazon CloudWatch
+- description: Use Snowball for initial bulk data transfer followed by DataSync for ongoing incremental synchronization after migration.
+  name: AWS Snowball
+- description: Combine Storage Gateway for cache-based hybrid access with DataSync for bulk data movement between on-premises and cloud.
+  name: AWS Storage Gateway
 json_schemas:
 - name: Agent
   property_count: 4
@@ -998,12 +1019,12 @@ overview: 'Amazon DataSync is listed with 14 APIs on the [APIs.io](https://apis.
   The Amazon DataSync catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon DataSync''s developer surface includes getting-started guide, CLI, changelog, authentication, developer portal, documentation, support, and 51 more developer resources.'
+  Amazon DataSync''s developer surface includes getting-started guide, CLI, changelog, authentication, developer portal, documentation, support, and 52 more developer resources.'
 plans:
 - name: Amazon DataSync Plans Pricing
   plan_count: 3
   slug: amazon-datasync-plans-pricing
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Amazon DataSync Rate Limits
@@ -1046,14 +1067,14 @@ rules:
   slug: amazon-datasync-spectral-rules
 score:
   band: exemplar
-  composite: 80.7
+  composite: 80.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1063,7 +1084,7 @@ score:
       weight: 0.1
     base: 78.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.7
+    uncapped: 80.91
   coverage:
     artifact_dirs: 48
     catalog_earned: 90.0
@@ -1084,7 +1105,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 80.5
+  previous_composite: 80.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1100,9 +1121,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

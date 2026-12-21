@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The ECS Management REST API provides programmatic access to manage Dell EMC Elastic Cloud Storage (ECS) object storage platform. It supports namespace management, user management, storage pool configu
@@ -72,11 +76,11 @@ common:
   type: Vendors
   url: vendors/emc-vendors.yml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/dell/PyU4V/blob/master/LICENSE
 - group: other
-  title: ''
+  title: Dell Technologies
   type: ParentCompany
   url: https://apis.io/providers/dell-technologies/
 - group: auth
@@ -294,33 +298,33 @@ press:
 - date: ''
   title: Comparative Study of AI Methods for EMC Prediction in ...
   url: https://www.mdpi.com/2079-9292/15/1/165
-random_paper: 1
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: EMC Rate Limits
   slug: emc-rate-limits
 score:
   band: thin
-  composite: 31.4
+  composite: 31.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.13
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 29.3
       weight: 0.15
     base: 29.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.42
+    uncapped: 31.69
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
@@ -328,7 +332,7 @@ score:
     developer_ergonomics: 51.2
     discoverability: 83.9
     operational_transparency: 28.6
-  previous_composite: 31.7
+  previous_composite: 31.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -337,9 +341,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

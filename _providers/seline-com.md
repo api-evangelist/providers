@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public API for Seline Analytics providing analytics data endpoints.
@@ -161,7 +165,7 @@ plans:
 - name: Seline Analytics Plans Pricing
   plan_count: 12
   slug: seline-com-plans-pricing
-random_paper: 24
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 72
@@ -181,16 +185,16 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     base: 30.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.85
+    uncapped: 30.87
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
@@ -225,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-12-12'
+  score: 33.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 158
   human_in_the_loop: 0
@@ -664,7 +668,7 @@ common:
   url: https://www.mplify.net/news/
 - group: other
   href: https://artifacts.apis.io/mef/capabilities/mef-capability-edges.yml
-  title: ''
+  title: MEF Business Capability Map
   type: CapabilityMap
   url: capabilities/mef-capability-edges.yml
 - group: other
@@ -703,19 +707,19 @@ common:
   type: SDK
   url: https://lso.mplify.net/lso-api-sdk-releases
 - group: build
-  title: ''
+  title: LSO Tools
   type: Tools
   url: https://lso.mplify.net/lso-tools
 - group: build
-  title: ''
+  title: LSO API Blender
   type: Tools
   url: https://lso.mef.net/api-blender
 - group: docs
-  title: ''
+  title: LSO Payload Catalog
   type: Documentation
   url: https://lso.mplify.net/lso-payload-catalog
 - group: docs
-  title: ''
+  title: Network APIs
   type: Documentation
   url: https://lso.mplify.net/network-apis
 - group: start
@@ -731,11 +735,11 @@ common:
   type: Support
   url: https://lso.mplify.net/support
 - group: auth
-  title: ''
+  title: MEF 3.0 LSO API Certification Program
   type: Certification
   url: https://www.mplify.net/certification/testing-certifications-for-lso-apis/lso-api-certification/
 - group: design
-  title: ''
+  title: LSO API Onboarding & Interop Test (OIT) Service
   type: Testing
   url: https://www.mplify.net/certification/testing-certifications-for-lso-apis/lso-api-test-service/
 - group: company
@@ -743,11 +747,11 @@ common:
   type: Partners
   url: https://www.mplify.net/service-automation/lso-api-implementation/lso-partners-directory/
 - group: other
-  title: ''
+  title: MEF LSO APIs for Business Automation
   type: Overview
   url: https://www.mplify.net/lso/
 - group: other
-  title: ''
+  title: Mplify Wiki (member-gated content)
   type: Wiki
   url: https://wiki.mplify.net/
 - group: other
@@ -755,7 +759,7 @@ common:
   type: Membership
   url: https://www.mplify.net/join-mplify/
 - group: commercial
-  title: ''
+  title: Apache License 2.0
   type: License
   url: https://github.com/MEF-GIT/MEF-LSO-Sonata-SDK/blob/kylie/LICENSE
 - group: company
@@ -768,12 +772,12 @@ common:
   url: https://bsky.app/profile/mplifyalliance.bsky.social
 - group: agent
   href: https://artifacts.apis.io/mef/mcp/mef-mcp.yml
-  title: ''
+  title: Mplify LSO MCP servers (self-hosted, one per Seller-side API)
   type: MCPServer
   url: mcp/mef-mcp.yml
 - group: build
   href: https://artifacts.apis.io/mef/mcp/mef-tool-crosswalk.yml
-  title: ''
+  title: MCP tool to OpenAPI operation crosswalk
   type: ToolCrosswalk
   url: mcp/mef-tool-crosswalk.yml
 - group: agent
@@ -783,7 +787,7 @@ common:
   url: llms/mef-llms.txt
 - group: auth
   href: https://artifacts.apis.io/mef/scopes/mef-scopes.yml
-  title: ''
+  title: LSO OAuth 2.0 client-credentials scopes (218)
   type: OAuthScopes
   url: scopes/mef-scopes.yml
 - group: auth
@@ -793,7 +797,7 @@ common:
   url: authentication/mef-authentication.yml
 - group: design
   href: https://artifacts.apis.io/mef/errors/mef-problem-types.yml
-  title: ''
+  title: LSO Error envelope and enumerated error codes
   type: ErrorCatalog
   url: errors/mef-problem-types.yml
 - group: design
@@ -813,12 +817,12 @@ common:
   url: lifecycle/mef-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/mef/changelog/mef-changelog.yml
-  title: ''
+  title: LSO SDK release train (aretha through kylie)
   type: ChangeLog
   url: changelog/mef-changelog.yml
 - group: start
   href: https://artifacts.apis.io/mef/sandbox/mef-sandbox.yml
-  title: ''
+  title: LSO API Test Service and API Blending Tool
   type: Sandbox
   url: sandbox/mef-sandbox.yml
 - group: build
@@ -828,7 +832,7 @@ common:
   url: packages/mef-packages.yml
 - group: build
   href: https://artifacts.apis.io/mef/cli/mef-cli.yml
-  title: ''
+  title: mplify-mcp-server runner CLI
   type: CLI
   url: cli/mef-cli.yml
 - group: design
@@ -838,49 +842,49 @@ common:
   url: data-model/mef-data-model.yml
 - group: design
   href: https://artifacts.apis.io/mef/asyncapi/mef-webhooks.yml
-  title: ''
+  title: TM Forum hub/listener event catalog (39 notification APIs)
   type: Webhooks
   url: asyncapi/mef-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/mef/skills/mef-sonata-quote-to-order.md
-  title: ''
+  title: LSO Sonata quote-to-order
   type: AgentSkill
   url: skills/mef-sonata-quote-to-order.md
 - group: agent
   href: https://artifacts.apis.io/mef/skills/mef-trouble-ticket-lifecycle.md
-  title: ''
+  title: LSO trouble ticket lifecycle
   type: AgentSkill
   url: skills/mef-trouble-ticket-lifecycle.md
 - group: agent
   href: https://artifacts.apis.io/mef/skills/mef-legato-service-order-and-inventory.md
-  title: ''
+  title: LSO Legato service order and inventory
   type: AgentSkill
   url: skills/mef-legato-service-order-and-inventory.md
 - group: agent
   href: https://artifacts.apis.io/mef/skills/mef-performance-and-fault-jobs.md
-  title: ''
+  title: LSO performance and fault management jobs
   type: AgentSkill
   url: skills/mef-performance-and-fault-jobs.md
 - group: agent
   href: https://artifacts.apis.io/mef/skills/mef-subscribe-to-lso-events.md
-  title: ''
+  title: Subscribe to LSO events
   type: AgentSkill
   url: skills/mef-subscribe-to-lso-events.md
 - group: agent
   href: https://artifacts.apis.io/mef/skills/mef-run-lso-mcp-server.md
-  title: ''
+  title: Run an LSO API as an MCP server
   type: AgentSkill
   url: skills/mef-run-lso-mcp-server.md
 - group: docs
-  title: ''
+  title: LSO API Catalog
   type: APIReference
   url: https://lso.mplify.net/api-catalog
 - group: build
-  title: ''
+  title: MEF 99.1 / MEF 101 Service Ordering Management Postman collection
   type: Postman
   url: https://raw.githubusercontent.com/MEF-GIT/MEF-LSO-Interlude-SDK/kylie/documentation/serviceSchema/carrierEthernet/Postman/MEF%2099_1_with_MEF%20101%20Service%20Ordering%20Management.postman_collection.json
 - group: company
-  title: ''
+  title: Edge VIEW Blog
   type: Blog
   url: https://www.mplify.net/edge-view-blog/
 - group: company
@@ -896,11 +900,11 @@ common:
   type: TermsOfService
   url: https://www.mplify.net/terms-of-use/
 - group: operate
-  title: ''
+  title: LSO Developer Community
   type: Community
   url: https://www.mplify.net/service-automation/lso-api-implementation/lso-developer-community/
 - group: start
-  title: ''
+  title: Join Mplify (membership registration)
   type: SignUp
   url: https://www.mplify.net/join-mplify/
 - group: operate
@@ -1316,7 +1320,7 @@ overview: 'MEF publishes 94 API contracts, indexed on the [APIs.io](https://apis
 
 
   MEF''s developer surface includes documentation, SDKs, tooling, getting-started guide, support, authentication, changelog, and 60 more developer resources.'
-random_paper: 4
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -1337,32 +1341,32 @@ scopes:
   summary_line: 218 scopes · clientCredentials
 score:
   band: strong
-  composite: 59.5
+  composite: 54.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.82
+      contribution: 0.68
       facet: regulatory
       mean: 20.4
-      score: 39.2
+      score: 24.9
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 54.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.52
+    uncapped: 54.6
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.9
+  delta: -4.9
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
@@ -1377,7 +1381,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 53.6
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1393,13 +1397,13 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 24.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/mef/mef-2026-08-07T172427.png
 security:
 - kind: authentication

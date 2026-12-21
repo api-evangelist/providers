@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-12-12'
+  score: 53.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6530
   human_in_the_loop: 347
@@ -38774,7 +38778,7 @@ common:
   url: https://azure.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/microsoft-azure/capabilities/microsoft-azure-capability-edges.yml
-  title: ''
+  title: Microsoft Azure Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-capability-edges.yml
 - group: agent
@@ -38863,72 +38867,72 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-azure/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-audit-subscription-resources-workflow.yml
-  title: ''
+  title: Microsoft Azure Audit Subscription Resources
   type: Arazzo
   url: arazzo/microsoft-azure-audit-subscription-resources-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-create-resource-group-and-deploy-from-link-workflow.yml
-  title: ''
+  title: Microsoft Azure Create Resource Group and Deploy From Template Link
   type: Arazzo
   url: arazzo/microsoft-azure-create-resource-group-and-deploy-from-link-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-create-resource-group-and-verify-workflow.yml
-  title: ''
+  title: Microsoft Azure Create Resource Group and Verify
   type: Arazzo
   url: arazzo/microsoft-azure-create-resource-group-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-deploy-template-to-resource-group-workflow.yml
-  title: ''
+  title: Microsoft Azure Deploy Template to a New Resource Group
   type: Arazzo
   url: arazzo/microsoft-azure-deploy-template-to-resource-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-deploy-then-delete-resource-group-workflow.yml
-  title: ''
+  title: Microsoft Azure Deploy Then Tear Down a Resource Group
   type: Arazzo
   url: arazzo/microsoft-azure-deploy-then-delete-resource-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-deployment-status-and-resource-list-workflow.yml
-  title: ''
+  title: Microsoft Azure Deployment Status and Resulting Resources
   type: Arazzo
   url: arazzo/microsoft-azure-deployment-status-and-resource-list-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-find-resources-by-type-and-inspect-group-workflow.yml
-  title: ''
+  title: Microsoft Azure Find Resources by Type and Inspect Their Group
   type: Arazzo
   url: arazzo/microsoft-azure-find-resources-by-type-and-inspect-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-list-providers-and-resources-workflow.yml
-  title: ''
+  title: Microsoft Azure List Providers and Resources
   type: Arazzo
   url: arazzo/microsoft-azure-list-providers-and-resources-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-list-resource-groups-and-inventory-resources-workflow.yml
-  title: ''
+  title: Microsoft Azure List Resource Groups and Inventory Resources
   type: Arazzo
   url: arazzo/microsoft-azure-list-resource-groups-and-inventory-resources-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-redeploy-into-existing-group-workflow.yml
-  title: ''
+  title: Microsoft Azure Redeploy Into an Existing Resource Group
   type: Arazzo
   url: arazzo/microsoft-azure-redeploy-into-existing-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-relocate-resource-group-deployment-workflow.yml
-  title: ''
+  title: Microsoft Azure Provision a Region-Specific Deployment
   type: Arazzo
   url: arazzo/microsoft-azure-relocate-resource-group-deployment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-resource-group-lifecycle-tag-and-inventory-workflow.yml
-  title: ''
+  title: Microsoft Azure Resource Group Lifecycle Tag and Inventory
   type: Arazzo
   url: arazzo/microsoft-azure-resource-group-lifecycle-tag-and-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-select-subscription-and-list-resource-groups-workflow.yml
-  title: ''
+  title: Microsoft Azure Select Subscription and List Resource Groups
   type: Arazzo
   url: arazzo/microsoft-azure-select-subscription-and-list-resource-groups-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure/arazzo/microsoft-azure-tag-resource-group-workflow.yml
-  title: ''
+  title: Microsoft Azure Tag an Existing Resource Group
   type: Arazzo
   url: arazzo/microsoft-azure-tag-resource-group-workflow.yml
 - group: company
@@ -42152,7 +42156,7 @@ plans:
 - name: Microsoft Azure Plans Pricing
   plan_count: 0
   slug: microsoft-azure-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Microsoft Azure Rate Limits
@@ -42200,24 +42204,24 @@ scopes:
   summary_line: 25 scopes · implicit/authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 76.1
+  composite: 73.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
-      contribution: 9.29
+      contribution: 6.51
       facet: upsert
       mean: 7.06
-      score: 100.0
+      score: 72.2
       weight: 0.1
-    base: 62.28
+    base: 62.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.08
+    uncapped: 73.44
   coverage:
     artifact_dirs: 46
     catalog_earned: 58.0
@@ -42225,15 +42229,15 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -2.7
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 71.3
+    contract_quality: 71.4
     developer_ergonomics: 75.0
     discoverability: 63.3
     operational_transparency: 66.7
-  previous_composite: 75.8
+  previous_composite: 76.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -42249,13 +42253,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 100.0
+    score: 72.2
 screenshot: https://apis.io/screenshots/microsoft-azure/microsoft-azure-2026-06-20T185349.png
 security:
 - kind: authentication

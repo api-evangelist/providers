@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: OBIE Read/Write Account and Transaction Information (AIS) API for authorised AISPs. FAPI-secured (OAuth2/OIDC, PSD2 SCA, mTLS, OBIE/eIDAS certificates); onboarded via the Lloyds Banking Group Develope
@@ -102,7 +106,7 @@ common:
   url: https://www.halifax.co.uk/blog/
 - group: other
   href: https://artifacts.apis.io/halifax/capabilities/halifax-capability-edges.yml
-  title: ''
+  title: Halifax Business Capability Map
   type: CapabilityMap
   url: capabilities/halifax-capability-edges.yml
 - group: auth
@@ -227,7 +231,7 @@ overview: 'Halifax publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Halifax''s developer surface includes engineering blog, documentation, support, getting-started guide, authentication, sandbox, and 19 more developer resources.'
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -248,18 +252,18 @@ scopes:
   summary_line: 4 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 37.1
+  composite: 36.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.55
+      contribution: 0.96
       facet: regulatory
       mean: 20.4
-      score: 30.7
+      score: 26.8
       weight: 0.15
     base: 35.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.1
+    uncapped: 36.52
   coverage:
     artifact_dirs: 23
     catalog_earned: 41.5
@@ -267,7 +271,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.6
   facets:
     access_clarity: 13.0
     contract_governance: 31.8
@@ -283,7 +287,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 37.4
+  previous_composite: 37.1
   provenance:
     conformance: first-party
     contracts:
@@ -304,9 +308,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 30.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

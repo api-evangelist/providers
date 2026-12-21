@@ -1,18 +1,22 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Self-serve signup
+  onboarding: self-serve
+  pricing: free
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -25,26 +29,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-12-12'
+  score: 30.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -223,6 +231,41 @@ collections:
   name: GroqCloud API
   slug: open-groq
 common:
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://groq.com/privacy-policy
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://groq.com/privacy-policy
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://console.groq.com/docs/your-data
+- group: design
+  href: https://artifacts.apis.io/groq/conventions/groq-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/groq-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://console.groq.com/docs/deprecations
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://groqstatus.com/
+- group: design
+  href: https://artifacts.apis.io/groq/lifecycle/groq-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/groq-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/groq/errors/groq-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/groq-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/groq/rules/groq-rules.yml
   title: ''
@@ -354,7 +397,7 @@ common:
   url: https://api.groq.com\
 - group: other
   href: https://artifacts.apis.io/groq/capabilities/groq-capability-edges.yml
-  title: ''
+  title: Groq Business Capability Map
   type: CapabilityMap
   url: capabilities/groq-capability-edges.yml
 - group: agent
@@ -523,14 +566,14 @@ overview: 'Groq publishes 2 API contracts, indexed on the [APIs.io](https://apis
   The Groq catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Groq''s developer surface includes changelog, sandbox, API reference, getting-started guide, authentication, documentation, engineering blog, and 35 more developer resources.'
+  Groq''s developer surface includes changelog, sandbox, API reference, getting-started guide, authentication, documentation, engineering blog, and 43 more developer resources.'
 plans:
 - name: Groq Plans Pricing
-  plan_count: 4
+  plan_count: 2
   slug: groq-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
-- limit_count: 6
+- limit_count: 40
   name: Groq Rate Limits
   slug: groq-rate-limits
 rules:
@@ -547,27 +590,27 @@ rules:
     warn: 7
   slug: groq-asyncapi-spectral-rules
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Groq API Rules
-  rule_count: 61
+  rule_count: 60
   severity_counts:
-    error: 52
+    error: 51
     hint: 0
     info: 2
     warn: 7
   slug: groq-rules
 score:
-  band: strong
-  composite: 58.0
+  band: exemplar
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 4.41
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 44.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -575,25 +618,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.11
+    base: 63.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.04
+    uncapped: 66.83
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 68.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 46.3
+    artifact_dirs: 36
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 25.3
+  delta: 8.8
   facets:
-    access_clarity: 46.8
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 72.9
+    contract_quality: 70.2
     developer_ergonomics: 66.9
     discoverability: 78.6
-    operational_transparency: 35.7
-  previous_composite: 32.7
+    operational_transparency: 78.6
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -609,9 +652,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: rising
   upsert:
     applies: true

@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-12-12'
+  score: 17.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.crawlhub.ai
@@ -52,8 +56,18 @@ apis:
   description: Crawlhub API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-09); not the provider's own document.
   name: Crawlhub API
   slug: crawlhub-ai-api
-artifact_total: 12
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/crawlhub-ai/capabilities/crawlhub-ai-capability-edges.yml
+  title: Crawlhub Business Capability Map
+  type: CapabilityMap
+  url: capabilities/crawlhub-ai-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/crawlhub-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: commercial
   href: https://artifacts.apis.io/crawlhub-ai/plans/crawlhub-ai-plans-pricing.yml
   title: ''
@@ -149,7 +163,7 @@ coverage:
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-09'
-description: Crawlhub provides a web data platform offering residential, ISP, and data center proxies, along with SERP and web scraping APIs. Users can run their own scrapers on the proxy network or leverage ready‑made APIs to collect prices, rankings, reviews, and other public web data at scale. The service focuses on high‑volume, low‑latency data extraction for businesses needing reliable, geo‑distributed web access.
+description: Crawlhub provides a web data platform offering residential, ISP, and data center proxies, along with SERP and web scraping APIs. Users can run their own scrapers on the proxy network or leverage ready‑made APIs to collect prices, rankings, reviews, and other public web data at scale. The service focuses on high‑volume, low‑latency data extraction for businesses needing reliable, geo‑distributed web access. It supports flexible pricing plans, real‑time proxy rotation, and comprehensive documentation for developers to integrate scraping and proxy services into their applications efficiently.
 image: https://crawlhub.ai/images/og-crawlhub-v1.png
 json_schemas:
 - name: GetV1QueriesJobidResponse
@@ -180,18 +194,18 @@ modified: '2026-12-09'
 name: Crawlhub
 nav: Providers
 network: true
-overview: 'Crawlhub is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Proxies, and Web Scraping.
+overview: 'Crawlhub is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Proxies, Web Scraping, and Proxy.
 
 
   The Crawlhub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Crawlhub''s developer surface includes changelog, authentication, support, engineering blog, getting-started guide, documentation, and 13 more developer resources.'
+  Crawlhub''s developer surface includes changelog, authentication, support, engineering blog, getting-started guide, documentation, and 15 more developer resources.'
 plans:
 - name: Crawlhub Plans Pricing
   plan_count: 16
   slug: crawlhub-ai-plans-pricing
-random_paper: 11
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -207,32 +221,34 @@ rules:
   slug: crawlhub-ai-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 37.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 15.0
       weight: 0.15
-    base: 36.63
+    base: 37.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.57
+    uncapped: 37.86
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 69.8
+    artifact_dirs: 24
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
     access_clarity: 44.7
     contract_governance: 35.6
     contract_quality: 28.9
-    developer_ergonomics: 39.5
-    discoverability: 64.3
+    developer_ergonomics: 41.3
+    discoverability: 73.2
     operational_transparency: 14.3
+  previous_composite: 36.6
   provenance:
     conformance: first-party
     contracts:
@@ -241,6 +257,7 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -250,9 +267,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -266,11 +284,16 @@ security:
   name: Crawlhub Domain Security
   slug: crawlhub-ai-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: serp-query
+  slug: serp-query-skill
 slug: crawlhub-ai
 tags:
 - Company
 - Data
 - Proxies
 - Web Scraping
+- Proxy
 website: https://crawlhub.ai
 ---

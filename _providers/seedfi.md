@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Cross River Bank
   type: ParentCompany
   url: https://apis.io/providers/crossriver/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: SeedFi
 nav: Providers
 network: true
 overview: SeedFi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Financial Services, Lending, and Credit Building.
-random_paper: 8
+random_paper: 24
 slug: seedfi
 tags:
 - Company

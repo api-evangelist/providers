@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -80,7 +84,7 @@ common:
   url: https://www.rightmove.co.uk/news/feed/
 - group: other
   href: https://artifacts.apis.io/rightmove/capabilities/rightmove-capability-edges.yml
-  title: ''
+  title: Rightmove Business Capability Map
   type: CapabilityMap
   url: capabilities/rightmove-capability-edges.yml
 - group: agent
@@ -100,67 +104,67 @@ common:
   url: security/rightmove-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/rightmove/scopes/rightmove-scopes.yml
-  title: ''
+  title: No scope model - scopes are not implemented (recorded absence)
   type: OAuthScopes
   url: scopes/rightmove-scopes.yml
 - group: auth
   href: https://artifacts.apis.io/rightmove/authentication/rightmove-authentication.yml
-  title: ''
+  title: OAuth2 client credentials (Commercial) + mutual TLS (RTDF)
   type: Authentication
   url: authentication/rightmove-authentication.yml
 - group: design
   href: https://artifacts.apis.io/rightmove/conventions/rightmove-conventions.yml
-  title: ''
+  title: Auth, idempotency, pagination, versioning, tracing, media and error semantics
   type: Conventions
   url: conventions/rightmove-conventions.yml
 - group: design
   href: https://artifacts.apis.io/rightmove/conventions/rightmove-conventions.yml
-  title: ''
+  title: Idempotent upsert keyed on the client-supplied reference (PUT) / Agent_Ref (RTDF) - no Idempotency-Key header
   type: Idempotency
   url: conventions/rightmove-conventions.yml
 - group: design
   href: https://artifacts.apis.io/rightmove/errors/rightmove-problem-types.yml
-  title: ''
+  title: Commercial Listings ProblemDetail catalogue (RFC 7807-shaped)
   type: ErrorCatalog
   url: errors/rightmove-problem-types.yml
 - group: operate
   href: https://artifacts.apis.io/rightmove/rate-limits/rightmove-rate-limits.yml
-  title: ''
+  title: 429 with a 60-second quota window; quota value not published
   type: RateLimits
   url: rate-limits/rightmove-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/rightmove/lifecycle/rightmove-lifecycle.yml
-  title: ''
+  title: Versioning, deprecation practice, maturity and SLA posture
   type: Lifecycle
   url: lifecycle/rightmove-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/rightmove/changelog/rightmove-changelog.yml
-  title: ''
+  title: Dated release history for both APIs (v0.1.0 to v2.1.6)
   type: ChangeLog
   url: changelog/rightmove-changelog.yml
 - group: design
   href: https://artifacts.apis.io/rightmove/data-model/rightmove-data-model.yml
-  title: ''
+  title: Building/Space entity graph derived from the OpenAPI
   type: DataModel
   url: data-model/rightmove-data-model.yml
 - group: design
   href: https://artifacts.apis.io/rightmove/conformance/rightmove-conformance.yml
-  title: ''
+  title: Standards conformance incl. the RESO/OData absence
   type: Conformance
   url: conformance/rightmove-conformance.yml
 - group: start
   href: https://artifacts.apis.io/rightmove/sandbox/rightmove-sandbox.yml
-  title: ''
+  title: api-test staging environment and the supervised testing cycle
   type: Sandbox
   url: sandbox/rightmove-sandbox.yml
 - group: build
   href: https://artifacts.apis.io/rightmove/packages/rightmove-packages.yml
-  title: ''
+  title: Community libraries only - Rightmove publishes no first-party SDK
   type: Packages
   url: packages/rightmove-packages.yml
 - group: agent
   href: https://artifacts.apis.io/rightmove/skills/_index.yml
-  title: ''
+  title: Packaged agent skills for the Commercial Listings API
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -170,7 +174,7 @@ common:
   url: llms/rightmove-llms.txt
 - group: other
   href: https://artifacts.apis.io/rightmove/overlays/rightmove-commercial-listings-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for the Commercial Listings OpenAPI
   type: Overlay
   url: overlays/rightmove-commercial-listings-overlay.yaml
 - group: company
@@ -178,19 +182,19 @@ common:
   type: Website
   url: https://www.rightmove.co.uk/
 - group: start
-  title: ''
+  title: Rightmove APIs - Early adopters
   type: DeveloperPortal
   url: https://api-docs.rightmove.co.uk/
 - group: docs
-  title: ''
+  title: Rightmove Automated Datafeed (ADF) Specifications
   type: Documentation
   url: https://www.rightmove.co.uk/adf.html
 - group: docs
-  title: ''
+  title: Rightmove Automated Data Feed v4.0n (New Homes bulk XML file feed, not an HTTP API)
   type: Specification
   url: https://media.rightmove.co.uk/ps/pdf/guides/ADF_V4n_specification.pdf
 - group: commercial
-  title: ''
+  title: RTDF End User Licence Agreement
   type: License
   url: https://media.rightmove.co.uk/ps/pdf/guides/adf/RTDF_EULA.pdf
 - group: commercial
@@ -210,15 +214,15 @@ common:
   type: GettingStarted
   url: https://api-docs.rightmove.co.uk/get-started
 - group: start
-  title: ''
+  title: Portal account registration (does NOT yield working API credentials - those come from the Data Feed Team)
   type: SignUp
   url: https://api-docs.rightmove.co.uk/accounts/create
 - group: start
-  title: ''
+  title: ADF Provider Contact Form
   type: Onboarding
   url: https://media.rightmove.co.uk/ps/pdf/guides/adf/Provider_Contact_Form.pdf
 - group: build
-  title: ''
+  title: 15 public repos, all hiring/interview exercises - no SDK, spec or client library
   type: GitHubOrganization
   url: https://github.com/rightmove
 - group: company
@@ -278,7 +282,7 @@ overview: 'Rightmove publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   Rightmove''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, signup flow, and 34 more developer resources.'
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Rightmove Rate Limits
@@ -303,14 +307,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: thin
-  composite: 35.9
+  composite: 36.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -320,7 +324,7 @@ score:
       weight: 0.1
     base: 34.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.93
+    uncapped: 36.03
   coverage:
     artifact_dirs: 33
     catalog_earned: 41.5
@@ -328,7 +332,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -344,7 +348,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 36.0
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -360,9 +364,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -376,7 +380,7 @@ security:
 - kind: domain-security
   name: Rightmove Domain Security
   slug: rightmove-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Publish or update a commercial property listing

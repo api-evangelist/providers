@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -89,7 +93,7 @@ apis:
   description: Operations for retrieving dataset and indicator metadata
   name: FAO FAOSTAT Metadata API
   slug: unfao-metadata-api
-artifact_total: 25
+artifact_total: 36
 collections:
 - collection_type: open
   name: FAOSTAT Bulk Download Catalog API
@@ -110,6 +114,61 @@ collections:
   name: FAOSTAT Bulk Download Catalog Metadata API
   slug: open-unfao-metadata-api
 common:
+- group: design
+  href: https://artifacts.apis.io/unfao/rules/unfao-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unfao-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unfao/rules/unfao-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unfao-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unfao/json-ld/unfao-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/unfao-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/unfao/json-ld/faostat-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/faostat-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/unfao/vocabulary/unfao-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/unfao-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/unfao/data-model/unfao-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/unfao-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/unfao/errors/unfao-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/unfao-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/unfao/conformance/unfao-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/unfao-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/unfao/overlays/unfao-catalog-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/unfao-catalog-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/unfao/hosts/unfao-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/unfao-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/unfao/vendors/unfao-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/unfao-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/unfao/plans/plans.yml
   title: ''
@@ -135,6 +194,10 @@ common:
   title: ''
   type: DomainSecurity
   url: security/unfao-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.fao.org/home/en/
 created: '2026-06-13'
 description: The Food and Agriculture Organization (FAO) of the United Nations operates FAOSTAT, the world's largest freely accessible database for food and agriculture statistics. FAOSTAT provides REST APIs for programmatic access to agricultural production data, food security indicators, trade flows, land use, environmental indicators, food balances, and prices covering 180+ countries from 1961 to present across 70+ thematic domains.
 examples:
@@ -160,6 +223,33 @@ json_schemas:
 - name: FAOSTAT Domain
   property_count: 5
   slug: domain
+- name: AreaDetail
+  property_count: 5
+  slug: unfao-area-detail
+- name: AreaListResponse
+  property_count: 1
+  slug: unfao-area-list-response
+- name: CatalogResponse
+  property_count: 2
+  slug: unfao-catalog-response
+- name: DimensionMembersResponse
+  property_count: 1
+  slug: unfao-dimension-members-response
+- name: DimensionsResponse
+  property_count: 1
+  slug: unfao-dimensions-response
+- name: DomainListResponse
+  property_count: 1
+  slug: unfao-domain-list-response
+- name: DomainMetadata
+  property_count: 1
+  slug: unfao-domain-metadata
+- name: FlagListResponse
+  property_count: 1
+  slug: unfao-flag-list-response
+- name: GroupsAndDomainsResponse
+  property_count: 1
+  slug: unfao-groups-and-domains-response
 jsonld:
 - class_count: 7
   name: Faostat Context
@@ -169,6 +259,10 @@ jsonld:
   name: Faostat Dataset Context
   property_count: 0
   slug: faostat-dataset
+- class_count: 16
+  name: Unfao Context
+  property_count: 18
+  slug: unfao-context
 layout: provider
 modified: '2026-06-13'
 name: FAO FAOSTAT
@@ -177,14 +271,14 @@ network: true
 overview: 'FAO FAOSTAT publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Catalog API, Data API, Dimensions API, and 4 more. Tagged areas include Agriculture, Food Security, Statistics, Trade, and Land Use.
 
 
-  The FAO FAOSTAT catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.'
+  The FAO FAOSTAT catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 5
+random_paper: 17
 rate_limits:
-- limit_count: 0
+- limit_count: 2
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -199,57 +293,71 @@ rules:
     info: 1
     warn: 3
   slug: unfao-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: FAO FAOSTAT API Rules
+  rule_count: 60
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 3
+  slug: unfao-rules
 score:
-  band: emerging
-  composite: 24.3
+  band: thin
+  composite: 28.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.26
+      contribution: -1.14
       facet: regulatory
       mean: 13.3
-      score: 4.9
+      score: 5.7
       weight: 0.15
-    base: 25.58
+    base: 29.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.32
+    uncapped: 28.38
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 53.3
+    artifact_dirs: 24
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.8
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 4.1
   facets:
     access_clarity: 4.3
-    contract_governance: 9.8
-    contract_quality: 60.3
+    contract_governance: 22.0
+    contract_quality: 67.7
     developer_ergonomics: 9.3
     discoverability: 66.1
-    operational_transparency: 0.0
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.4
+  previous_composite: 24.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -271,5 +379,5 @@ tags:
 - Environment
 - UN
 - Open Data
-website: https://www.fao.org/faostat/en/
+website: https://www.fao.org/home/en/
 ---

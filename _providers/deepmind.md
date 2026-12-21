@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'Google DeepMind''s AlphaGenome API, a gRPC service at gdmscience.googleapis.com that predicts genomic tracks from DNA sequence (DnaModelService: PredictSequence, PredictInterval, PredictVariant, ScoreI'
@@ -307,19 +311,19 @@ common:
   type: DataLicense
   url: data-license/deepmind-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google-deepmind/science-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google-deepmind/robotics-antigravity-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google-deepmind/agentic_ecology
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google-deepmind/amplio
 created: '2026-07-17'
@@ -338,25 +342,25 @@ plans:
 - name: DeepMind Plans Pricing
   plan_count: 21
   slug: deepmind-plans-pricing
-random_paper: 26
+random_paper: 38
 rate_limits:
 - limit_count: 1
   name: DeepMind Rate Limits
   slug: deepmind-rate-limits
 score:
   band: developing
-  composite: 45.1
+  composite: 45.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.78
+      contribution: -0.57
       facet: regulatory
       mean: 17.9
-      score: 12.7
+      score: 14.1
       weight: 0.15
     base: 45.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.09
+    uncapped: 45.3
   coverage:
     artifact_dirs: 22
     catalog_earned: 52.0
@@ -364,7 +368,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.2
   facets:
     access_clarity: 72.3
     contract_governance: 0.0
@@ -372,16 +376,16 @@ score:
     developer_ergonomics: 64.4
     discoverability: 64.3
     operational_transparency: 38.1
-  previous_composite: 44.1
+  previous_composite: 45.1
   provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

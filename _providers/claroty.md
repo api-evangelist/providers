@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -182,11 +186,11 @@ common:
   type: DomainSecurity
   url: security/claroty-domain-security.yml
 - group: auth
-  title: ''
+  title: Trust Center (SOC 2, ISO 27001, HIPAA, GDPR, CSA STAR)
   type: Compliance
   url: https://www.claroty.com/trust
 - group: build
-  title: ''
+  title: Claroty on GitHub (Team82 open-source tooling)
   type: GitHubOrganization
   url: https://github.com/claroty
 - group: company
@@ -194,11 +198,11 @@ common:
   type: Blog
   url: https://www.claroty.com/blog
 - group: operate
-  title: ''
+  title: Contact Claroty
   type: Support
   url: https://www.claroty.com/contact-us
 - group: start
-  title: ''
+  title: Claroty Partner Portal
   type: Login
   url: https://portal.claroty.com/#/page/login
 - group: commercial
@@ -214,7 +218,7 @@ common:
   type: Website
   url: https://www.claroty.com/
 - group: company
-  title: ''
+  title: Claroty blog (blog host)
   type: Blog
   url: https://blog.claroty.com/
 - group: company
@@ -226,7 +230,7 @@ common:
   type: Leadership
   url: https://www.claroty.com/leadership
 - group: start
-  title: ''
+  title: Claroty Community
   type: Login
   url: https://community.claroty.com/User/Login
 - group: commercial
@@ -297,7 +301,7 @@ overview: 'Claroty publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Claroty''s developer surface includes engineering blog, support, and 31 more developer resources.'
-random_paper: 10
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -313,14 +317,14 @@ rules:
   slug: claroty-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 40.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.28
       facet: regulatory
       mean: 12.1
-      score: 18.8
+      score: 20.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -330,7 +334,7 @@ score:
       weight: 0.1
     base: 40.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.56
+    uncapped: 40.83
   coverage:
     artifact_dirs: 26
     catalog_earned: 62.8
@@ -338,7 +342,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -361,9 +365,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

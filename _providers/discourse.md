@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 2
@@ -467,7 +471,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/discourse/capabilities/discourse-capability-edges.yml
-  title: ''
+  title: Discourse Business Capability Map
   type: CapabilityMap
   url: capabilities/discourse-capability-edges.yml
 - group: operate
@@ -486,7 +490,7 @@ common:
   type: VendorFacets
   url: vendor-facets/discourse-vendor-facets.yml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/discourse/discourse_api/blob/main/LICENSE
 - group: agent
@@ -539,6 +543,10 @@ common:
   url: https://www.discourse.org/plugins
 - group: build
   title: ''
+  type: Integrations
+  url: https://www.discourse.org/integrations
+- group: build
+  title: ''
   type: GitHubRepo
   url: https://github.com/discourse/discourse
 - group: build
@@ -572,11 +580,11 @@ common:
   type: Attestations
   url: compliance/discourse-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/discourse/discourse-theme-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/discourse/skills
 created: '2023-11-13'
@@ -601,12 +609,12 @@ overview: 'Discourse publishes 1 API contract, indexed on the [APIs.io](https://
   The Discourse catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Discourse''s developer surface includes documentation, engineering blog, support, and 23 more developer resources.'
+  Discourse''s developer surface includes documentation, engineering blog, support, and 24 more developer resources.'
 plans:
 - name: Discourse Plans Pricing
   plan_count: 3
   slug: discourse-plans-pricing
-random_paper: 25
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Discourse Rate Limits
@@ -626,14 +634,14 @@ rules:
   slug: discourse-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 33.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.88
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 27.6
       weight: 0.15
     - against: base
       contribution: -3.61
@@ -641,14 +649,14 @@ score:
       score: 0.0
       weight: 0.1
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 36.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.96
+    uncapped: 33.65
   coverage:
     artifact_dirs: 20
     catalog_earned: 42.5
@@ -667,7 +675,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 38.4
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
@@ -680,13 +688,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/discourse/discourse-2026-06-20T180038.png
 security:
 - kind: domain-security

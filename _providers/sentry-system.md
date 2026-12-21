@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-12-12'
+  score: 55.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 90
   human_in_the_loop: 0
@@ -1221,7 +1225,7 @@ common:
   url: plans/sentry-system-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/sentry-system/capabilities/sentry-system-capability-edges.yml
-  title: ''
+  title: Sentry Business Capability Map
   type: CapabilityMap
   url: capabilities/sentry-system-capability-edges.yml
 - group: other
@@ -1326,12 +1330,12 @@ common:
   url: components/sentry-system-components.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/asyncapi/sentry-system-webhooks.yml
-  title: ''
+  title: Sentry Integration Platform Webhook Catalog
   type: Webhooks
   url: asyncapi/sentry-system-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/sentry-system/skills/_index.yml
-  title: ''
+  title: Sentry Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: build
@@ -1340,44 +1344,44 @@ common:
   type: ToolCrosswalk
   url: mcp/sentry-system-tool-crosswalk.yml
 - group: start
-  title: ''
+  title: Sentry Sandbox (hosted, no signup)
   type: Sandbox
   url: https://sandbox.sentry.io/
 - group: start
   href: https://artifacts.apis.io/sentry-system/sandbox/sentry-system-sandbox.yml
-  title: ''
+  title: Sentry sandbox / test-data profile
   type: Sandbox
   url: sandbox/sentry-system-sandbox.yml
 - group: auth
-  title: ''
+  title: Sentry Security & Compliance (SOC 2 Type I/II, ISO 27001, HIPAA BAA)
   type: Compliance
   url: https://sentry.io/security/
 - group: other
-  title: ''
+  title: RFC 9727 API catalog linkset
   type: APICatalog
   url: https://sentry.io/.well-known/api-catalog
 - group: build
-  title: ''
+  title: Sentry JavaScript SDK
   type: SDKs
   url: https://www.npmjs.com/package/@sentry/node
 - group: build
-  title: ''
+  title: Sentry Python SDK
   type: SDKs
   url: https://pypi.org/project/sentry-sdk/
 - group: build
-  title: ''
+  title: Sentry Java SDK
   type: SDKs
   url: https://central.sonatype.com/artifact/io.sentry/sentry
 - group: build
-  title: ''
+  title: Sentry Go SDK
   type: SDKs
   url: https://pkg.go.dev/github.com/getsentry/sentry-go
 - group: build
-  title: ''
+  title: Sentry PHP SDK
   type: SDKs
   url: https://packagist.org/packages/sentry/sentry
 - group: build
-  title: ''
+  title: Sentry .NET SDK
   type: SDKs
   url: https://www.nuget.org/packages/Sentry
 - group: build
@@ -1386,62 +1390,62 @@ common:
   url: https://www.postman.com/kinlaneapi/sentry/overview
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-capture-user-feedback-workflow.yml
-  title: ''
+  title: Sentry Capture User Feedback for an Event
   type: Arazzo
   url: arazzo/sentry-system-capture-user-feedback-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-create-cron-monitor-workflow.yml
-  title: ''
+  title: Sentry Create a Cron Monitor and Verify Check-ins
   type: Arazzo
   url: arazzo/sentry-system-create-cron-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-create-metric-alert-workflow.yml
-  title: ''
+  title: Sentry Create a Metric Alert Rule
   type: Arazzo
   url: arazzo/sentry-system-create-metric-alert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-create-team-add-member-workflow.yml
-  title: ''
+  title: Sentry Create a Team and Add a Member
   type: Arazzo
   url: arazzo/sentry-system-create-team-add-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-cut-release-deploy-workflow.yml
-  title: ''
+  title: Sentry Cut a Release and Record a Deploy
   type: Arazzo
   url: arazzo/sentry-system-cut-release-deploy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-grant-team-project-access-workflow.yml
-  title: ''
+  title: Sentry Grant a Team Access to a Project
   type: Arazzo
   url: arazzo/sentry-system-grant-team-project-access-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-investigate-issue-tags-workflow.yml
-  title: ''
+  title: Sentry Investigate an Issue's Tags
   type: Arazzo
   url: arazzo/sentry-system-investigate-issue-tags-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-invite-member-onboard-team-workflow.yml
-  title: ''
+  title: Sentry Invite a Member and Onboard to a Team
   type: Arazzo
   url: arazzo/sentry-system-invite-member-onboard-team-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-provision-project-key-workflow.yml
-  title: ''
+  title: Sentry Provision a Project and Client Key
   type: Arazzo
   url: arazzo/sentry-system-provision-project-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-seer-autofix-issue-workflow.yml
-  title: ''
+  title: Sentry Run a Seer AI Autofix on an Issue
   type: Arazzo
   url: arazzo/sentry-system-seer-autofix-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-sync-prevent-repos-workflow.yml
-  title: ''
+  title: Sentry Sync Prevent Repositories
   type: Arazzo
   url: arazzo/sentry-system-sync-prevent-repos-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sentry-system/arazzo/sentry-system-triage-resolve-issue-workflow.yml
-  title: ''
+  title: Sentry Triage and Resolve an Issue
   type: Arazzo
   url: arazzo/sentry-system-triage-resolve-issue-workflow.yml
 - group: start
@@ -1532,6 +1536,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://sentry.io/privacy/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://sentry.io/integrations/
 - group: agent
   title: ''
   type: LlmsText
@@ -1767,7 +1775,7 @@ overview: 'Sentry publishes 21 API contracts, indexed on the [APIs.io](https://a
   The Sentry catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Sentry''s developer surface includes authentication, CLI, changelog, sandbox, developer portal, documentation, getting-started guide, and 73 more developer resources.'
+  Sentry''s developer surface includes authentication, CLI, changelog, sandbox, developer portal, documentation, getting-started guide, and 74 more developer resources.'
 plans:
 - name: Sentry Plans Pricing
   plan_count: 4
@@ -1775,7 +1783,7 @@ plans:
 - name: Sentry Price Estimates
   plan_count: 0
   slug: sentry-system-price-estimates
-random_paper: 27
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Sentry Rate Limits
@@ -1799,14 +1807,14 @@ scopes:
   summary_line: 26 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 80.5
+  composite: 80.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1816,7 +1824,7 @@ score:
       weight: 0.1
     base: 74.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.5
+    uncapped: 80.78
   coverage:
     artifact_dirs: 49
     catalog_earned: 75.3
@@ -1824,7 +1832,7 @@ score:
     catalog_gap: 39.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 97.9
     contract_governance: 28.0
@@ -1853,9 +1861,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: Bonfire Ventures
 nav: Providers
 network: true
-random_paper: 26
+random_paper: 38
 slug: bonfire-ventures
 tags:
 - Venture Capital

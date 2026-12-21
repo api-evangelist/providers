@@ -1,20 +1,24 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -24,26 +28,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-12-12'
+  score: 23.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -157,7 +165,7 @@ apis:
     question: How do I stop following a user?
   phrasing_ops: 3
   slug: disqus-users-api
-artifact_total: 16
+artifact_total: 21
 collections:
 - collection_type: open
   name: Disqus Public Categories API
@@ -178,10 +186,99 @@ collections:
   name: Disqus Public API
   slug: open-disqus
 common:
+- group: commercial
+  href: https://artifacts.apis.io/disqus/plans/disqus-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/disqus-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/disqus/rules/disqus-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/disqus-rules.yml
+- group: design
+  href: https://artifacts.apis.io/disqus/vocabulary/disqus-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/disqus-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/disqus/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/disqus/changelog/disqus-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/disqus-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/disqus/conventions/disqus-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/disqus-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/disqus/errors/disqus-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/disqus-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/disqus/conformance/disqus-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/disqus-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/disqus/overlays/disqus-categories-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/disqus-categories-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/disqus/llms/disqus-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/disqus-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/disqus/well-known/disqus-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/disqus-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/disqus/well-known/disqus-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/disqus-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/disqus/hosts/disqus-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/disqus-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/disqus/integrations/disqus-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/disqus-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/disqus/vendors/disqus-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/disqus-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/disqus/packages/disqus-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/disqus-packages.yml
+- group: build
+  href: https://artifacts.apis.io/disqus/packages/disqus-packages.yml
+  title: ''
+  type: Packages
+  url: packages/disqus-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.disqus.com/en/articles/1717056-publisher-quick-start-guide
 - group: other
   href: https://artifacts.apis.io/disqus/capabilities/disqus-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Disqus Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/disqus-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/disqus/agentic-access/disqus-agentic-access.yml
@@ -288,8 +385,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/disqus-data-license.yml
+coverage:
+  checked: '2026-12-19'
+  detail: API documentation is HTML without a machine‑readable OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://disqus.com/api/docs/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-11'
-description: Disqus is a hosted web comments and community discussion service used by publishers and bloggers to add threaded commenting, social sharing, and audience engagement features to their sites without running their own backend. The Disqus Public API lets developers read and write comments, threads, forums, users, and category data and integrate Disqus communities into custom applications. Authentication uses OAuth 2.0 plus an API key and secret, with all REST endpoints served from disqus.com/api/3.0/.
+description: Disqus is on a mission to help publishers engage, grow, and monetize their audiences. It provides a hosted web comments and community discussion service that enables publishers and bloggers to add threaded commenting, social sharing, and audience engagement features without maintaining their own backend. The Disqus Public API allows developers to read and write comments, threads, forums, users, and category data, integrating Disqus communities into custom applications. Authentication uses OAuth 2.0 with an API key and secret, and all REST endpoints are served from disqus.com/api/3.0/. The platform supports extensive moderation tools, analytics, and customization options to foster vibrant online discussions.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/disqus.png
 layout: provider
 modified: '2026-05-11'
@@ -302,8 +407,12 @@ overview: 'Disqus publishes 1 API contract, indexed on the [APIs.io](https://api
   The Disqus catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Disqus'' developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 19 more developer resources.'
-random_paper: 21
+  Disqus'' developer surface includes changelog, getting-started guide, authentication, documentation, pricing, signup flow, support, and 36 more developer resources.'
+plans:
+- name: Disqus Plans Pricing
+  plan_count: 13
+  slug: disqus-plans-pricing
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -323,15 +432,15 @@ scopes:
   slug: disqus-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: thin
-  composite: 38.8
+  band: strong
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -339,41 +448,48 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.2
+    base: 54.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.76
+    uncapped: 57.28
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 35
+    catalog_earned: 54.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 18.5
   facets:
-    access_clarity: 51.1
-    contract_governance: 13.6
+    access_clarity: 76.6
+    contract_governance: 35.6
     contract_quality: 46.7
-    developer_ergonomics: 37.2
-    discoverability: 66.1
-    operational_transparency: 4.8
-  previous_composite: 38.9
+    developer_ergonomics: 57.6
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -387,6 +503,16 @@ security:
   name: Disqus Domain Security
   slug: disqus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: disqus-forums-manage-moderators
+  slug: disqus-forums-manage-moderators
+- name: disqus-manage-user-follow
+  slug: disqus-manage-user-follow
+- name: disqus-posts-create-approve-list
+  slug: disqus-posts-create-approve-list
+- name: disqus-threads-create-and-get-details
+  slug: disqus-threads-create-and-get-details
 slug: disqus
 tags:
 - Comments

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 167
   human_in_the_loop: 5
@@ -1276,7 +1280,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/acronis/capabilities/acronis-capability-edges.yml
-  title: ''
+  title: Acronis Business Capability Map
   type: CapabilityMap
   url: capabilities/acronis-capability-edges.yml
 - group: design
@@ -2247,7 +2251,7 @@ plans:
 - name: Acronis Plans Pricing
   plan_count: 4
   slug: acronis-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: Acronis Rate Limits
@@ -2295,24 +2299,24 @@ scopes:
   summary_line: 90 scopes · client_credentials/authorization_code/password
 score:
   band: exemplar
-  composite: 87.2
+  composite: 84.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
-    base: 78.38
+    base: 78.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 87.17
+    uncapped: 84.56
   coverage:
     artifact_dirs: 51
     catalog_earned: 93.0
@@ -2320,15 +2324,15 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: -2.6
   facets:
     access_clarity: 91.5
     contract_governance: 45.5
-    contract_quality: 73.0
+    contract_quality: 73.2
     developer_ergonomics: 86.6
     discoverability: 88.3
     operational_transparency: 78.6
-  previous_composite: 86.4
+  previous_composite: 87.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2344,13 +2348,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/acronis/acronis-2026-06-20T164007.png
 security:
 - kind: authentication

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-12-12'
+  score: 38.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -483,9 +487,24 @@ apis:
   slug: apidirect-io-truthsocial-api
 artifact_total: 89
 common:
+- group: commercial
+  href: https://artifacts.apis.io/apidirect-io/finops/apidirect-io-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/apidirect-io-finops.yml
+- group: other
+  href: https://artifacts.apis.io/apidirect-io/overlays/apidirect-io-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/apidirect-io-account-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/apidirect-io/integrations/apidirect-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/apidirect-io-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/apidirect-io/capabilities/apidirect-io-capability-edges.yml
-  title: ''
+  title: apidirect-io Business Capability Map
   type: CapabilityMap
   url: capabilities/apidirect-io-capability-edges.yml
 - group: agent
@@ -660,7 +679,7 @@ common:
   type: AIPreferences
   url: ai-preferences/apidirect-io-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apidirect/agent-kit
 created: '2026-10-30'
@@ -875,39 +894,39 @@ overview: 'apidirect-io publishes 2 API contracts, indexed on the [APIs.io](http
   The apidirect-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  apidirect-io''s developer surface includes changelog, authentication, API reference, documentation, pricing, getting-started guide, support, and 32 more developer resources.'
+  apidirect-io''s developer surface includes changelog, authentication, API reference, documentation, pricing, getting-started guide, support, and 35 more developer resources.'
 plans:
 - name: apidirect-io Plans Pricing
   plan_count: 0
   slug: apidirect-io-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: apidirect-io Rate Limits
   slug: apidirect-io-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 60
+  effective_rule_count: 117
   extends:
   - spectral:oas
   name: apidirect-io API Rules
-  rule_count: 19
+  rule_count: 76
   severity_counts:
-    error: 16
+    error: 66
     hint: 0
     info: 1
-    warn: 2
+    warn: 9
   slug: apidirect-io-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.79
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -917,15 +936,15 @@ score:
       weight: 0.1
     base: 57.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.08
+    uncapped: 57.35
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -939,7 +958,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.4
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -955,9 +974,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

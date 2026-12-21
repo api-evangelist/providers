@@ -11,18 +11,33 @@ access_model:
 api_count: 0
 artifact_total: 0
 common:
+- group: operate
+  href: https://artifacts.apis.io/aerohive/lifecycle/aerohive-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/aerohive-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/aerohive/lifecycle/aerohive-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/aerohive-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/aerohive/hosts/aerohive-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/aerohive-hosts.yml
 - group: build
   title: ''
   type: GitHubOrganization
   url: https://github.com/aerohive
-- group: design
-  title: ''
-  type: Lifecycle
-  url: https://raw.githubusercontent.com/api-evangelist/aerohive/refs/heads/main/lifecycle/aerohive-lifecycle.yml
-- group: operate
-  title: ''
-  type: Deprecation
-  url: https://raw.githubusercontent.com/api-evangelist/aerohive/refs/heads/main/lifecycle/aerohive-lifecycle.yml
+coverage:
+  checked: '2026-12-19'
+  detail: 'Marked dead 2026-12-19: aerohive.com does not respond; Aerohive was acquired by Extreme Networks in 2019 and no company site remains.'
+  evidence:
+  - status: no response
+    url: https://www.aerohive.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Aerohive Networks was a cloud-managed networking company founded in 2006 by Changming Liu and headquartered in Milpitas, California. It pioneered controller-less, cloud-managed Wi-Fi and edge networking, managed through its HiveManager NG (later ExtremeCloud IQ) platform and access points. Aerohive went public on the NYSE under the ticker HIVE and was acquired by Extreme Networks in a deal that closed on 2019-08-09 for approximately $272 million. The company operated an Aerohive Developer Program with a public developer portal (developer.aerohive.com) and REST APIs for the HiveManager NG / ACS platform, plus a GitHub organization of reference applications. Following the acquisition the products were folded into ExtremeCloud IQ, and the legacy Aerohive API and its developer portal were retired (shutdown dated 2026-07-12), with integrators directed to migrate to the Extreme Platform ONE Developer Portal. This profile enriches the historical Aerohive API surface; it is a retired/acquired
   provider.

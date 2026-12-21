@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -208,7 +212,7 @@ common:
   url: https://blog.bitstamp.net/category/getting-started/
 - group: other
   href: https://artifacts.apis.io/bitstamp/capabilities/bitstamp-capability-edges.yml
-  title: ''
+  title: Bitstamp Business Capability Map
   type: CapabilityMap
   url: capabilities/bitstamp-capability-edges.yml
 - group: commercial
@@ -421,7 +425,7 @@ plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 0
+random_paper: 28
 rate_limits:
 - limit_count: 3
   name: Rate Limits
@@ -451,19 +455,19 @@ rules:
     warn: 1
   slug: bitstamp-rules
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 54.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.94
+      contribution: 1.2
       facet: regulatory
       mean: 20.6
-      score: 26.9
+      score: 28.6
       weight: 0.15
     base: 53.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.1
+    uncapped: 54.35
   coverage:
     artifact_dirs: 38
     catalog_earned: 68.8
@@ -471,7 +475,7 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 19.5
+  delta: 0.3
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
@@ -479,7 +483,7 @@ score:
     developer_ergonomics: 45.8
     discoverability: 67.9
     operational_transparency: 52.4
-  previous_composite: 34.6
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -495,10 +499,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 26.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 28.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

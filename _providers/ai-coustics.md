@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-12-12'
+  score: 26.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Real-time speech-enhancement SDK (Quail, Rook, Quail VAD, Quail Voice Focus, Tyto) with a JWT token-minting API for client authentication. Delivered as native language bindings.
@@ -194,16 +198,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/ai-coustics-authentication.yml
-- group: build
-  href: https://artifacts.apis.io/ai-coustics/packages/ai-coustics-packages.yml
-  title: ''
-  type: Packages
-  url: packages/ai-coustics-packages.yml
-- group: build
-  href: https://artifacts.apis.io/ai-coustics/packages/ai-coustics-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/ai-coustics-packages.yml
 - group: agent
   href: https://artifacts.apis.io/ai-coustics/llms/ai-coustics-llms.txt
   title: ''
@@ -255,21 +249,22 @@ common:
   type: DataLicense
   url: data-license/ai-coustics-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ai-coustics/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ai-coustics/tyto-real-time-demo
 coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  checked: '2026-12-12'
+  detail: Documentation is served through Mintlify with JavaScript rendering, and OpenAPI endpoints return Cloudflare challenge pages.
   evidence:
-  - status: null
-    url: https://docs.ai-coustics.com/mcp
   - status: 200
-    url: https://ai-coustics.com/
-  reason: no-machine-readable-spec
+    url: https://docs.ai-coustics.com/
+  - status: 404
+    url: https://api.ai-coustics.com/openapi.json
+  reason: js-rendered-docs
   state: unreadable
 created: '2026-07-17'
 description: ai-coustics is a Berlin-based audio-intelligence company providing a real-time speech-enhancement SDK for Voice AI systems. Its Quail, Rook, Quail VAD, Quail Voice Focus, and Tyto models remove background noise, isolate the primary speaker, detect voice activity, and score audio risk to make automatic speech recognition (ASR) more accurate and voice-activity detection steadier in the real world. The SDK runs on the proprietary AirTen CPU-first inference runtime (no GPU, no ONNX dependency) with sub-30ms latency, and ships official bindings for Python, Rust, Node.js, C, C++, and WebAssembly, plus LiveKit and Pipecat integrations. Authentication uses self-service license keys or short-lived JWTs; a legacy REST API was sunset in favor of the SDK. Backed by Partech.
@@ -309,7 +304,7 @@ overview: 'ai-coustics is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The ai-coustics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ai-coustics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 37 more developer resources.'
+  ai-coustics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 35 more developer resources.'
 plans:
 - name: ai-coustics Plans Pricing
   plan_count: 4
@@ -332,32 +327,32 @@ rules:
     warn: 1
   slug: ai-coustics-rules
 score:
-  band: strong
-  composite: 55.1
+  band: developing
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: 0.74
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 22.8
       weight: 0.15
-    base: 54.49
+    base: 53.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.07
+    uncapped: 53.82
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 41
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.5
+  delta: -1.3
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 71.4
+    developer_ergonomics: 64.4
     discoverability: 75.0
     operational_transparency: 38.1
   jurisdiction:
@@ -368,7 +363,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 41.6
+  previous_composite: 55.1
   provenance:
     conformance: derived
     contracts:
@@ -382,10 +377,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

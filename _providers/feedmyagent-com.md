@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -198,7 +202,7 @@ overview: 'FeedMyAgent publishes 1 API contract, indexed on the [APIs.io](https:
 
 
   FeedMyAgent''s developer surface includes authentication and 17 more developer resources.'
-random_paper: 13
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -218,10 +222,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.06
+      contribution: 0.09
       facet: regulatory
       mean: 15.1
-      score: 15.5
+      score: 15.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -231,9 +235,9 @@ score:
       weight: 0.1
     base: 29.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.57
+    uncapped: 28.6
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
     catalog_gap: 66.3
@@ -268,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

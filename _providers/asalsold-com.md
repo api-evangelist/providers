@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.5
-  scored_at: '2026-12-12'
+  score: 6.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Mortgage tools including rate hold deadline calculator.
@@ -124,25 +128,25 @@ plans:
 - name: Asal Matinsadeghy Plans Pricing
   plan_count: 0
   slug: asalsold-com-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Asal Matinsadeghy Rate Limits
   slug: asalsold-com-rate-limits
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 11.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.7
+      contribution: -1.31
       facet: regulatory
       mean: 20.6
-      score: 9.3
+      score: 11.9
       weight: 0.15
     base: 12.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.95
+    uncapped: 11.34
   coverage:
     artifact_dirs: 25
     catalog_earned: 37.0
@@ -150,7 +154,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.4
   facets:
     access_clarity: 23.4
     contract_governance: 0.0
@@ -171,7 +175,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 12.3
+  previous_composite: 10.9
   provenance:
     conformance: unknown
     mcp: first-party
@@ -180,9 +184,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 9.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

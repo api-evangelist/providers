@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -138,7 +142,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/kickbox/capabilities/kickbox-capability-edges.yml
-  title: ''
+  title: Kickbox Business Capability Map
   type: CapabilityMap
   url: capabilities/kickbox-capability-edges.yml
 - group: agent
@@ -198,7 +202,7 @@ common:
   url: https://docs.kickbox.com/llms.txt
 - group: agent
   href: https://artifacts.apis.io/kickbox/llms/kickbox-llms.txt
-  title: ''
+  title: llms.txt (harvested verbatim from docs.kickbox.com)
   type: LLMsTxt
   url: llms/kickbox-llms.txt
 - group: company
@@ -236,12 +240,12 @@ common:
   url: packages/kickbox-packages.yml
 - group: build
   href: https://artifacts.apis.io/kickbox/packages/kickbox-packages.yml
-  title: ''
+  title: Official Kickbox client libraries (Node.js, PHP, Python, Ruby)
   type: SDKs
   url: packages/kickbox-packages.yml
 - group: agent
   href: https://artifacts.apis.io/kickbox/mcp/kickbox-mcp.yml
-  title: ''
+  title: Kickbox documentation MCP server (auth-gated)
   type: MCPServer
   url: mcp/kickbox-mcp.yml
 - group: build
@@ -293,7 +297,7 @@ common:
   url: https://docs.kickbox.com/docs/security-and-compliance
 - group: design
   href: https://artifacts.apis.io/kickbox/asyncapi/kickbox-batch-webhooks.yml
-  title: ''
+  title: Batch verification completion callback
   type: Webhooks
   url: asyncapi/kickbox-batch-webhooks.yml
 - group: agent
@@ -362,7 +366,7 @@ plans:
 - name: Kickbox Plans Pricing
   plan_count: 14
   slug: kickbox-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: Kickbox Rate Limits
@@ -382,14 +386,14 @@ rules:
   slug: kickbox-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.98
+      contribution: 1.46
       facet: regulatory
       mean: 15.1
-      score: 21.6
+      score: 24.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -399,7 +403,7 @@ score:
       weight: 0.1
     base: 61.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.33
+    uncapped: 61.81
   coverage:
     artifact_dirs: 38
     catalog_earned: 59.5
@@ -407,7 +411,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.5
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
@@ -421,7 +425,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.5
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -437,9 +441,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

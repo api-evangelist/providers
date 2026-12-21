@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -106,7 +110,7 @@ artifact_total: 25
 common:
 - group: other
   href: https://artifacts.apis.io/ecomscout-com/capabilities/ecomscout-com-capability-edges.yml
-  title: ''
+  title: EcomScout Business Capability Map
   type: CapabilityMap
   url: capabilities/ecomscout-com-capability-edges.yml
 - group: auth
@@ -275,7 +279,7 @@ plans:
 - name: EcomScout Plans Pricing
   plan_count: 3
   slug: ecomscout-com-plans-pricing
-random_paper: 26
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -291,14 +295,14 @@ rules:
   slug: ecomscout-com-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 46.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -308,7 +312,7 @@ score:
       weight: 0.1
     base: 45.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.7
+    uncapped: 46.61
   coverage:
     artifact_dirs: 27
     catalog_earned: 74.8
@@ -316,7 +320,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: -0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -330,7 +334,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.0
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

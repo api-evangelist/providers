@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-12-12'
+  score: 36.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 2
@@ -591,7 +595,7 @@ arazzos:
 - description: Create an HTTP API, attach an authorizer, and add a route that uses it.
   name: AWS API Gateway Secure an HTTP API with an Authorizer
   slug: aws-api-gateway-secure-http-api-authorizer-workflow
-artifact_total: 388
+artifact_total: 405
 asyncapis:
 - description: Amazon API Gateway WebSocket APIs enable real-time two-way communication between clients and backend services. Clients connect via WebSocket protocol and exchange messages through routes that map to L
   name: Amazon API Gateway WebSocket API
@@ -939,7 +943,7 @@ common:
   url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: other
   href: https://artifacts.apis.io/aws-api-gateway/capabilities/aws-api-gateway-capability-edges.yml
-  title: ''
+  title: Amazon API Gateway Business Capability Map
   type: CapabilityMap
   url: capabilities/aws-api-gateway-capability-edges.yml
 - group: other
@@ -994,62 +998,62 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-api-gateway/overview
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-add-method-and-redeploy-workflow.yml
-  title: ''
+  title: AWS API Gateway Add a Method and Redeploy
   type: Arazzo
   url: arazzo/aws-api-gateway-add-method-and-redeploy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-audit-http-api-workflow.yml
-  title: ''
+  title: AWS API Gateway Audit an HTTP API Surface
   type: Arazzo
   url: arazzo/aws-api-gateway-audit-http-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-build-http-api-workflow.yml
-  title: ''
+  title: AWS API Gateway Build an HTTP API
   type: Arazzo
   url: arazzo/aws-api-gateway-build-http-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-build-websocket-api-workflow.yml
-  title: ''
+  title: AWS API Gateway Build a WebSocket API
   type: Arazzo
   url: arazzo/aws-api-gateway-build-websocket-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-create-api-key-and-usage-plan-workflow.yml
-  title: ''
+  title: AWS API Gateway Create an API Key and Usage Plan
   type: Arazzo
   url: arazzo/aws-api-gateway-create-api-key-and-usage-plan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-decommission-http-api-workflow.yml
-  title: ''
+  title: AWS API Gateway Decommission an HTTP API
   type: Arazzo
   url: arazzo/aws-api-gateway-decommission-http-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-deploy-http-api-stage-workflow.yml
-  title: ''
+  title: AWS API Gateway Deploy an HTTP API to a New Stage
   type: Arazzo
   url: arazzo/aws-api-gateway-deploy-http-api-stage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-inspect-rest-api-method-workflow.yml
-  title: ''
+  title: AWS API Gateway Inspect a REST API Method
   type: Arazzo
   url: arazzo/aws-api-gateway-inspect-rest-api-method-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-metered-rest-api-workflow.yml
-  title: ''
+  title: AWS API Gateway Provision a Metered REST API
   type: Arazzo
   url: arazzo/aws-api-gateway-metered-rest-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-provision-rest-api-workflow.yml
-  title: ''
+  title: AWS API Gateway Provision and Deploy a REST API
   type: Arazzo
   url: arazzo/aws-api-gateway-provision-rest-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-redeploy-rest-api-stage-workflow.yml
-  title: ''
+  title: AWS API Gateway Redeploy a REST API Stage
   type: Arazzo
   url: arazzo/aws-api-gateway-redeploy-rest-api-stage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/aws-api-gateway/arazzo/aws-api-gateway-secure-http-api-authorizer-workflow.yml
-  title: ''
+  title: AWS API Gateway Secure an HTTP API with an Authorizer
   type: Arazzo
   url: arazzo/aws-api-gateway-secure-http-api-authorizer-workflow.yml
 - group: company
@@ -1141,6 +1145,10 @@ common:
   title: ''
   type: FinOps
   url: finops/aws-api-gateway-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/aws-api-gateway/terms/aws-api-gateway-terms-of-service.yml
   title: ''
@@ -1330,6 +1338,41 @@ finops:
   slug: aws-api-gateway-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aws-api-gateway.png
+integrations:
+- description: Invoke Lambda functions as API backends for fully serverless request handling.
+  name: AWS Lambda
+- description: Authenticate and authorize API requests using Cognito user pools and identity pools. Also used to gate access to API Gateway Portals.
+  name: Amazon Cognito
+- description: Monitor API performance metrics, error rates, and latency with CloudWatch dashboards and alarms.
+  name: Amazon CloudWatch
+- description: Audit all API Gateway management API calls for compliance and security monitoring.
+  name: AWS CloudTrail
+- description: Distribute APIs globally through CloudFront edge locations for reduced latency.
+  name: Amazon CloudFront
+- description: Apply web application firewall rules to protect APIs from malicious traffic.
+  name: AWS WAF
+- description: Trace requests end-to-end through API Gateway and backend services for performance analysis.
+  name: AWS X-Ray
+- description: Control API access using IAM policies and resource-based policies for fine-grained authorization.
+  name: AWS IAM
+- description: Provision and manage TLS certificates for custom domain names on API Gateway.
+  name: AWS Certificate Manager
+- description: Create private APIs accessible only within a VPC using VPC endpoint integration.
+  name: Amazon VPC
+- description: Expose API Gateway REST API stages as MCP-compatible tools for AI agents. AgentCore Gateway translates MCP tools/list and tools/call into HTTP requests against API Gateway. Public REST APIs only; supports API_KEY, NO_AUTH, or GATEWAY_IAM_ROLE outbound auth. Same-account / same-Region required.
+  name: Amazon Bedrock AgentCore Gateway
+- description: Trigger workflows from API events and integrate APIs with event-driven backends. EventBridge can also drive asynchronous backends behind HTTP APIs via service integrations.
+  name: Amazon EventBridge
+- description: Pair API Gateway HTTP / WebSocket APIs with AppSync GraphQL APIs to combine REST/MCP front doors with realtime GraphQL subscriptions over the same backend services.
+  name: AWS AppSync
+- description: REST APIs can use private integration to route to internal ALBs inside a VPC (added November 21, 2025) without requiring NLB or AWS Cloud Map.
+  name: Application Load Balancer
+- description: Custom request and token authorizers for REST and HTTP APIs that delegate authorization decisions to a Lambda function.
+  name: AWS Lambda Authorizers
+- description: Expose APIs privately via Interface VPC endpoints; underlies the Private REST API endpoint type.
+  name: AWS PrivateLink
+- description: Stream access logs to S3, Redshift, or OpenSearch for long-term analysis via Firehose log destinations.
+  name: Amazon Data Firehose
 json_schemas:
 - name: AccessLogSettings
   property_count: 2
@@ -2079,7 +2122,7 @@ overview: 'Amazon API Gateway is listed with 39 APIs on the [APIs.io](https://ap
   The Amazon API Gateway catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 32 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Amazon API Gateway''s developer surface includes CLI, changelog, signup flow, API reference, authentication, documentation, getting-started guide, and 98 more developer resources.'
+  Amazon API Gateway''s developer surface includes CLI, changelog, signup flow, API reference, authentication, documentation, getting-started guide, and 99 more developer resources.'
 plans:
 - name: Amazon API Gateway Plans Pricing
   plan_count: 6
@@ -2087,7 +2130,7 @@ plans:
 - name: Amazon API Gateway Price Estimates
   plan_count: 0
   slug: aws-api-gateway-price-estimates
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 12
   name: Amazon API Gateway Rate Limits
@@ -2142,14 +2185,14 @@ rules:
   slug: aws-api-gateway-spectral-rules
 score:
   band: exemplar
-  composite: 76.8
+  composite: 77.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2159,7 +2202,7 @@ score:
       weight: 0.1
     base: 74.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.84
+    uncapped: 77.05
   coverage:
     artifact_dirs: 52
     catalog_earned: 87.0
@@ -2167,7 +2210,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.2
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -2180,7 +2223,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.4
+  previous_composite: 76.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2196,9 +2239,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

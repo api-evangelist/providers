@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -194,7 +198,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/aptly/capabilities/aptly-capability-edges.yml
-  title: ''
+  title: Aptly Business Capability Map
   type: CapabilityMap
   url: capabilities/aptly-capability-edges.yml
 - group: commercial
@@ -382,7 +386,7 @@ plans:
 - name: Aptly Plans Pricing
   plan_count: 0
   slug: aptly-plans-pricing
-random_paper: 22
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -398,14 +402,14 @@ rules:
   slug: aptly-rules
 score:
   band: developing
-  composite: 51.9
+  composite: 52.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -415,7 +419,7 @@ score:
       weight: 0.1
     base: 48.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.86
+    uncapped: 52.37
   coverage:
     artifact_dirs: 37
     catalog_earned: 41.5
@@ -431,7 +435,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 51.4
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -447,9 +451,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

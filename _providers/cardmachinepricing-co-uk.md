@@ -148,7 +148,7 @@ overview: 'cardmachinepricing-co-uk is listed with 1 API on the [APIs.io](https:
 
 
   cardmachinepricing-co-uk''s developer surface includes authentication, support, and 20 more developer resources.'
-random_paper: 27
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 57

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -107,6 +111,16 @@ collections:
   name: Candis Core Data Reimbursements API
   slug: open-candis-reimbursements-api
 common:
+- group: build
+  href: https://artifacts.apis.io/candis/packages/candis-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/candis-packages.yml
+- group: build
+  href: https://artifacts.apis.io/candis/packages/candis-packages.yml
+  title: ''
+  type: Packages
+  url: packages/candis-packages.yml
 - group: agent
   href: https://artifacts.apis.io/candis/agentic-access/candis-agentic-access.yml
   title: ''
@@ -153,7 +167,7 @@ common:
   url: https://www.candis.io/en/legal-notice
 - group: other
   href: https://artifacts.apis.io/candis/capabilities/candis-capability-edges.yml
-  title: ''
+  title: Candis Business Capability Map
   type: CapabilityMap
   url: capabilities/candis-capability-edges.yml
 - group: company
@@ -299,6 +313,16 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/candis-privacy-policy.yml
+coverage:
+  checked: '2026-12-14'
+  detail: Access to the API requires authentication, evidenced by 403 on the MCP endpoint and 429 rate limits on the developer portal.
+  evidence:
+  - status: 403
+    url: https://hilfe.candis.io/mcp
+  - status: 429
+    url: https://developer.candis.io/
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: Candis is a Berlin-based fintech (founded 2015) offering an AI-driven financial process automation and accounts-payable platform for SMEs. It captures incoming invoices, reads invoice data via OCR (business partner, amount, date, IBAN), routes them through approval workflows, and exports approved postings to accounting systems and ERPs. As a licensed DATEV interface partner it also integrates with Sage and Wolters Kluwer, and supports three-way matching of invoices against purchase orders and goods receipts. Candis exposes a public REST API (developer.candis.io) with an Export API, Core Data API, and read-only Invoice, Reimbursement Item, and Purchase Request Data APIs, secured with OAuth2/OIDC and fronted by an official MCP server.
 image: https://assets.my.candis.io/open_graph/CANDIS-UI.jpg
@@ -317,12 +341,12 @@ overview: 'Candis publishes 1 API contract, indexed on the [APIs.io](https://api
   The Candis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Candis'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 34 more developer resources.'
+  Candis'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 36 more developer resources.'
 plans:
 - name: Candis Plans Pricing
   plan_count: 3
   slug: candis-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: Candis Rate Limits
@@ -347,37 +371,37 @@ scopes:
   summary_line: 13 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.1
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 56.02
+    base: 56.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.09
+    uncapped: 58.3
   coverage:
     artifact_dirs: 37
-    catalog_earned: 62.8
-    catalog_earned_first_party: 20.0
-    catalog_gap: 52.3
+    catalog_earned: 61.6
+    catalog_earned_first_party: 8.0
+    catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.6
+  delta: -1.8
   facets:
-    access_clarity: 57.4
+    access_clarity: 54.9
     contract_governance: 35.6
     contract_quality: 61.5
-    developer_ergonomics: 57.6
+    developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 45.2
   jurisdiction:
@@ -388,7 +412,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 52.5
+  previous_composite: 60.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -404,13 +428,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/candis/candis-2026-07-25T204341.png
 security:
 - kind: authentication

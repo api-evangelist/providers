@@ -24,26 +24,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-12-12'
+  score: 33.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -351,7 +355,7 @@ plans:
 - name: University of Twente Plans Pricing
   plan_count: 2
   slug: university-of-twente-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: University of Twente Rate Limits
@@ -369,44 +373,44 @@ rules:
     warn: 6
   slug: university-of-twente-openapi-spectral-rules
 - authorship: generated
-  effective_rule_count: 77
+  effective_rule_count: 78
   extends:
   - spectral:oas
   name: University of Twente API Rules
-  rule_count: 36
+  rule_count: 37
   severity_counts:
-    error: 34
+    error: 35
     hint: 0
     info: 1
     warn: 1
   slug: university-of-twente-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.97
+      contribution: 3.5
       facet: regulatory
       mean: 18.4
-      score: 38.2
+      score: 41.7
       weight: 0.15
-    base: 44.88
+    base: 42.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.85
+    uncapped: 46.03
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 42
     catalog_earned: 55.2
     catalog_earned_first_party: 0.0
     catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.8
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
     contract_quality: 59.9
-    developer_ergonomics: 41.2
+    developer_ergonomics: 29.5
     discoverability: 76.8
     operational_transparency: 19.0
   jurisdiction:
@@ -417,7 +421,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 46.5
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -433,9 +437,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 38.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,6 +12,7 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
@@ -22,7 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: na
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.8
-  scored_at: '2026-12-12'
+  score: 63.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,8 +60,11 @@ agentic_access:
   operation_count: 12
   slug: ramp-agentic-access
   summary_line: 12 operations
-api_count: 2
+api_count: 3
 apis:
+- description: Machine-readable contract interface for Ramp MCP tools.
+  name: Ramp MCP API
+  slug: ramp-mcp-api
 - baseURL: https://api.ramp.com/developer/v1
   baseurl_source: declared
   description: General ledger account resources used to map Ramp activity to accounting systems.
@@ -250,11 +258,14 @@ arazzos:
 - description: List transactions, retrieve the first in full, then pull GL accounts for coding.
   name: Ramp Trace Transaction To Account Detail
   slug: ramp-trace-transaction-to-account-detail-workflow
-artifact_total: 72
+artifact_total: 87
 asyncapis:
 - description: Event-driven surface for the Ramp Developer API. Ramp delivers webhook events to subscriber-provided HTTPS endpoints whenever state changes occur on resources such as transactions, bills, reimbursemen
   name: Ramp Developer API Webhooks
   slug: ramp-developer-api-webhooks-asyncapi
+- description: ''
+  name: Ramp Webhooks
+  slug: ramp-webhooks
 collections:
 - collection_type: postman
   name: Ramp Developer API
@@ -296,6 +307,31 @@ collections:
   name: Ramp Developer Accounts Vendors API
   slug: open-ramp-vendors-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/ramp/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ramp/asyncapi/ramp-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/ramp-webhooks.yml
+- group: build
+  href: https://artifacts.apis.io/ramp/cli/ramp-cli.yml
+  title: ''
+  type: CLI
+  url: cli/ramp-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/ramp/changelog/ramp-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/ramp-changelog.yml
+- group: start
+  href: https://artifacts.apis.io/ramp/sandbox/ramp-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/ramp-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/ramp/rules/ramp-rules.yml
   title: ''
@@ -420,16 +456,6 @@ common:
   title: ''
   type: Vendors
   url: vendors/ramp-vendors.yml
-- group: build
-  href: https://artifacts.apis.io/ramp/packages/ramp-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/ramp-packages.yml
-- group: build
-  href: https://artifacts.apis.io/ramp/packages/ramp-packages.yml
-  title: ''
-  type: Packages
-  url: packages/ramp-packages.yml
 - group: auth
   title: ''
   type: Security
@@ -455,7 +481,7 @@ common:
   url: finops/ramp-finops.yml
 - group: other
   href: https://artifacts.apis.io/ramp/capabilities/ramp-capability-edges.yml
-  title: ''
+  title: Ramp Business Capability Map
   type: CapabilityMap
   url: capabilities/ramp-capability-edges.yml
 - group: agent
@@ -494,92 +520,92 @@ common:
   url: https://www.postman.com/kinlaneapi/ramp/overview
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-attribute-transaction-to-cardholder-workflow.yml
-  title: ''
+  title: Ramp Attribute Transaction To Cardholder
   type: Arazzo
   url: arazzo/ramp-attribute-transaction-to-cardholder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-audit-event-target-lookup-workflow.yml
-  title: ''
+  title: Ramp Audit Event Target Lookup
   type: Arazzo
   url: arazzo/ramp-audit-event-target-lookup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-card-inventory-by-cardholder-workflow.yml
-  title: ''
+  title: Ramp Card Inventory By Cardholder
   type: Arazzo
   url: arazzo/ramp-card-inventory-by-cardholder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-categorize-transaction-to-account-workflow.yml
-  title: ''
+  title: Ramp Categorize Transaction To Account
   type: Arazzo
   url: arazzo/ramp-categorize-transaction-to-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-export-spend-snapshot-workflow.yml
-  title: ''
+  title: Ramp Export Spend Snapshot
   type: Arazzo
   url: arazzo/ramp-export-spend-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-find-cardholder-recent-spend-workflow.yml
-  title: ''
+  title: Ramp Find Cardholder Recent Spend
   type: Arazzo
   url: arazzo/ramp-find-cardholder-recent-spend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-flag-large-transaction-workflow.yml
-  title: ''
+  title: Ramp Flag Large Transaction
   type: Arazzo
   url: arazzo/ramp-flag-large-transaction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-flag-open-bill-vendor-workflow.yml
-  title: ''
+  title: Ramp Flag Open Bill Vendor
   type: Arazzo
   url: arazzo/ramp-flag-open-bill-vendor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-inspect-transaction-detail-workflow.yml
-  title: ''
+  title: Ramp Inspect Transaction Detail
   type: Arazzo
   url: arazzo/ramp-inspect-transaction-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-locate-department-spend-workflow.yml
-  title: ''
+  title: Ramp Locate Department Spend
   type: Arazzo
   url: arazzo/ramp-locate-department-spend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-locate-location-spend-workflow.yml
-  title: ''
+  title: Ramp Locate Location Spend
   type: Arazzo
   url: arazzo/ramp-locate-location-spend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-map-users-to-departments-workflow.yml
-  title: ''
+  title: Ramp Map Users To Departments
   type: Arazzo
   url: arazzo/ramp-map-users-to-departments-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-paginate-accounting-accounts-workflow.yml
-  title: ''
+  title: Ramp Paginate Accounting Accounts
   type: Arazzo
   url: arazzo/ramp-paginate-accounting-accounts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-reconcile-bills-with-vendors-workflow.yml
-  title: ''
+  title: Ramp Reconcile Bills With Vendors
   type: Arazzo
   url: arazzo/ramp-reconcile-bills-with-vendors-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-reconcile-reimbursements-to-users-workflow.yml
-  title: ''
+  title: Ramp Reconcile Reimbursements To Users
   type: Arazzo
   url: arazzo/ramp-reconcile-reimbursements-to-users-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-review-pending-reimbursement-detail-workflow.yml
-  title: ''
+  title: Ramp Review Pending Reimbursement Detail
   type: Arazzo
   url: arazzo/ramp-review-pending-reimbursement-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-statement-close-detail-workflow.yml
-  title: ''
+  title: Ramp Statement Close Detail
   type: Arazzo
   url: arazzo/ramp-statement-close-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ramp/arazzo/ramp-trace-transaction-to-account-detail-workflow.yml
-  title: ''
+  title: Ramp Trace Transaction To Account Detail
   type: Arazzo
   url: arazzo/ramp-trace-transaction-to-account-detail-workflow.yml
 - group: build
@@ -639,6 +665,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/ramp-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://ramp.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -669,11 +699,11 @@ common:
   type: DataLicense
   url: data-license/ramp-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ramp-public/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ramp-public/cursor-plugin
 created: '2025-02-17'
@@ -698,9 +728,45 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ramp.png
 json_schemas:
+- name: AiIndexMetricRequest
+  property_count: 5
+  slug: ramp-ai-index-metric-request
+- name: AiIndexRequest
+  property_count: 2
+  slug: ramp-ai-index-request
+- name: ApplyBlankCanvasWorkflowEditsRequestBody
+  property_count: 5
+  slug: ramp-apply-blank-canvas-workflow-edits-request-body
+- name: Body_ramp_audit_logs_list
+  property_count: 4
+  slug: ramp-body-ramp-audit-logs-list
 - name: Ramp Card
   property_count: 7
   slug: ramp-card
+- name: CompareVendorsRequest
+  property_count: 2
+  slug: ramp-compare-vendors-request
+- name: DraftProcurementRequestRequestBody
+  property_count: 17
+  slug: ramp-draft-procurement-request-request-body
+- name: GetCategorySummaryRequest
+  property_count: 2
+  slug: ramp-get-category-summary-request
+- name: GetCategoryVendorsRequest
+  property_count: 5
+  slug: ramp-get-category-vendors-request
+- name: GetVendorProfileRequest
+  property_count: 2
+  slug: ramp-get-vendor-profile-request
+- name: QueryReportingDatasetRequestBody
+  property_count: 8
+  slug: ramp-query-reporting-dataset-request-body
+- name: ReportingCreateReportMCPRequest
+  property_count: 18
+  slug: ramp-reporting-create-report-mcprequest
+- name: SearchFlightsRequestBody
+  property_count: 37
+  slug: ramp-search-flights-request-body
 - name: Ramp Transaction
   property_count: 11
   slug: ramp-transaction
@@ -731,13 +797,13 @@ modified: '2026-05-30'
 name: Ramp
 nav: Providers
 network: true
-overview: 'Ramp publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Audit Logs API, Bills API, and 13 more. Tagged areas include Finance, Spend Management, Corporate Cards, Expense Management, and Accounts Payable.
+overview: 'Ramp publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Accounts API, Audit Logs API, Bills API, and 14 more. Tagged areas include Finance, Spend Management, Corporate Cards, Expense Management, and Accounts Payable.
 
 
-  The Ramp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Ramp catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Ramp''s developer surface includes getting-started guide, authentication, documentation, signup flow, pricing, engineering blog, support, and 73 more developer resources.'
+  Ramp''s developer surface includes CLI, changelog, sandbox, getting-started guide, authentication, documentation, signup flow, and 77 more developer resources.'
 plans:
 - name: Ramp Plans Pricing
   plan_count: 3
@@ -745,7 +811,7 @@ plans:
 - name: Ramp Price Estimates
   plan_count: 0
   slug: ramp-price-estimates
-random_paper: 12
+random_paper: 32
 rate_limits:
 - limit_count: 5
   name: Ramp Rate Limits
@@ -793,14 +859,14 @@ scopes:
   summary_line: 12 scopes · clientCredentials
 score:
   band: strong
-  composite: 62.9
+  composite: 66.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.03
       facet: regulatory
       mean: 19.5
-      score: 44.6
+      score: 46.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -808,25 +874,25 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 58.7
+    base: 62.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.87
+    uncapped: 66.44
   coverage:
-    artifact_dirs: 47
-    catalog_earned: 81.0
+    artifact_dirs: 51
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.2
+  delta: 3.5
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
     contract_quality: 67.7
-    developer_ergonomics: 28.4
-    discoverability: 85.0
-    operational_transparency: 35.7
-  previous_composite: 53.7
+    developer_ergonomics: 33.1
+    discoverability: 90.0
+    operational_transparency: 50.0
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -836,15 +902,16 @@ score:
       marker_coverage: 0.0
       total: 16
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 44.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 46.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
@@ -866,6 +933,10 @@ security:
   name: Ramp Trust Center
   slug: ramp-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, FedRAMP
+skill_count: 1
+skills:
+- name: ramp-list-category-vendors
+  slug: ramp-list-category-vendors
 slug: ramp
 tags:
 - Finance

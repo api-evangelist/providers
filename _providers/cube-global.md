@@ -12,6 +12,6 @@ layout: provider
 name: cube-global
 nav: Providers
 network: true
-random_paper: 21
+random_paper: 5
 slug: cube-global
 ---

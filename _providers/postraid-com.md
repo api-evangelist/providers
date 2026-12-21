@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Postraid API provides endpoints for content automation and video generation.
@@ -143,23 +147,23 @@ plans:
 - name: Postraid Plans Pricing
   plan_count: 4
   slug: postraid-com-plans-pricing
-random_paper: 2
+random_paper: 34
 score:
   band: emerging
   composite: 20.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.78
+      contribution: -0.72
       facet: regulatory
       mean: 17.9
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 21.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.47
+    uncapped: 20.53
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
@@ -188,9 +192,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

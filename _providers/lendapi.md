@@ -30,88 +30,178 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Amortization API from LendAPI — 1 operation(s) for amortization.
   name: LendAPI Amortization API
+  phrasing_intents:
+  - id: lendapi-amortization
+    intent: Calculate a loan's amortization schedule
+    question: How much of each loan payment goes to principal versus interest?
+  phrasing_ops: 1
   slug: lendapi-amortization-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Application API from LendAPI — 3 operation(s) for application.
   name: LendAPI Application API
+  phrasing_intents:
+  - id: create-application
+    intent: Apply for a loan
+    question: How do I apply for a loan with my name, email and SSN?
+  - id: get-an-application
+    intent: Check an application's status
+    question: Has my application been approved or declined?
+  - id: put_application
+    intent: Update an application's data
+    question: Can I change the variables on an application I already submitted?
+  phrasing_ops: 3
   slug: lendapi-application-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Credit Risk API from LendAPI — 1 operation(s) for credit risk.
   name: LendAPI Credit Risk API
+  phrasing_intents:
+  - id: integrated-function
+    intent: Score a loan application with a machine learning model
+    question: How do I get a subprime risk score for a loan application?
+  phrasing_ops: 1
   slug: lendapi-credit-risk-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Decision API from LendAPI — 3 operation(s) for decision.
   name: LendAPI Decision API
+  phrasing_intents:
+  - id: list-decision-versions
+    intent: List versions of a decision tree
+    question: Which versions of a decision tree have been published?
+  - id: list-decision-parameters
+    intent: List the parameters a decision needs
+    question: What parameters does a decision require for a given version?
+  - id: run-decision
+    intent: Run a decision tree
+    question: How do I run a decision tree with my own parameters?
+  phrasing_ops: 3
   slug: lendapi-decision-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Decisions API from LendAPI — 1 operation(s) for decisions.
   name: LendAPI Decisions API
+  phrasing_intents:
+  - id: list-all-decision-trees
+    intent: List decision trees
+    question: Which decision trees exist under my tenant?
+  phrasing_ops: 1
   slug: lendapi-decisions-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Get App Credit Report API from LendAPI — 1 operation(s) for get app credit report.
   name: LendAPI Get App Credit Report API
+  phrasing_intents:
+  - id: get-an-application-1
+    intent: Get an application's credit report
+    question: Has the rules engine approved my application?
+  phrasing_ops: 1
   slug: lendapi-get-app-credit-report-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Outcomes API from LendAPI — 1 operation(s) for outcomes.
   name: LendAPI Outcomes API
+  phrasing_intents:
+  - id: list-outcomes-by-action
+    intent: List outcomes tied to an action
+    question: Which outcomes are tied to a particular action?
+  phrasing_ops: 1
   slug: lendapi-outcomes-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Page Submit API from LendAPI — 1 operation(s) for page submit.
   name: LendAPI Page Submit API
+  phrasing_intents:
+  - id: post_page-submit
+    intent: Submit a product referral page
+    question: How do I submit a referral code from a product studio tab?
+  phrasing_ops: 1
   slug: lendapi-page-submit-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Pricing Engine API from LendAPI — 3 operation(s) for pricing engine.
   name: LendAPI Pricing Engine API
+  phrasing_intents:
+  - id: list-pricing-engine-versions
+    intent: List versions of a pricing engine
+    question: What versions of a pricing engine are available?
+  - id: list-pricing-engine-parameters
+    intent: List a pricing engine version's parameters
+    question: Which parameters does a specific pricing engine version need?
+  - id: run-pricing-engine
+    intent: Run a pricing engine with parameters
+    question: How do I price a product using a pricing engine?
+  phrasing_ops: 3
   slug: lendapi-pricing-engine-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Pricing Engines API from LendAPI — 1 operation(s) for pricing engines.
   name: LendAPI Pricing Engines API
+  phrasing_intents:
+  - id: list-all-pricing-engines
+    intent: List pricing engines
+    question: Which pricing engines are available for my tenant?
+  phrasing_ops: 1
   slug: lendapi-pricing-engines-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Sub Tenant API from LendAPI — 2 operation(s) for sub tenant.
   name: LendAPI Sub Tenant API
+  phrasing_intents:
+  - id: get-sub-tenant
+    intent: Get a sub tenant
+    question: What information is stored for one of my sub tenants?
+  - id: create-sub-tenant
+    intent: Create a sub tenant
+    question: How do I create a sub tenant for my tenant?
+  phrasing_ops: 2
   slug: lendapi-sub-tenant-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Sub Tenants API from LendAPI — 1 operation(s) for sub tenants.
   name: LendAPI Sub Tenants API
+  phrasing_intents:
+  - id: list-all-sub-tenants
+    intent: List sub-tenants of the parent tenant
+    question: Which sub-tenants belong to my parent tenant?
+  phrasing_ops: 1
   slug: lendapi-sub-tenants-api
 - baseURL: https://app.lendapi.com/api/v1/
   baseurl_source: declared
   description: The Variable API from LendAPI — 1 operation(s) for variable.
   name: LendAPI Variable API
+  phrasing_intents:
+  - id: create-a-variable
+    intent: Create a variable
+    question: How do I create a variable for my tenant?
+  phrasing_ops: 1
   slug: lendapi-variable-api
 artifact_total: 36
 asyncapis:
@@ -166,7 +256,7 @@ common:
   url: plans/lendapi-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/lendapi/capabilities/lendapi-capability-edges.yml
-  title: ''
+  title: LendAPI Business Capability Map
   type: CapabilityMap
   url: capabilities/lendapi-capability-edges.yml
 - group: company
@@ -386,7 +476,7 @@ plans:
 - name: LendAPI Plans Pricing
   plan_count: 2
   slug: lendapi-plans-pricing
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -401,15 +491,15 @@ rules:
     warn: 6
   slug: lendapi-rules
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 54.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.44
       facet: regulatory
       mean: 16.6
-      score: 21.1
+      score: 26.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -419,7 +509,7 @@ score:
       weight: 0.1
     base: 54.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.13
+    uncapped: 54.89
   coverage:
     artifact_dirs: 36
     catalog_earned: 49.5
@@ -427,7 +517,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.8
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -435,7 +525,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 11.9
-  previous_composite: 54.4
+  previous_composite: 54.1
   provenance:
     conformance: first-party
     contracts:
@@ -450,9 +540,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

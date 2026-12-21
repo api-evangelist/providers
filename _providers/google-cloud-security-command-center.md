@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-12-12'
+  score: 38.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 108
   human_in_the_loop: 1
@@ -59,16 +63,94 @@ apis:
   baseurl_source: declared
   description: The Folders API from Google Cloud Security Command Center — 31 operation(s) for folders.
   name: Google Cloud Security Command Center Folders API
+  phrasing_intents:
+  - id: securitycenter.folders.eventThreatDetectionSettings.validateCustomModule
+    intent: Validate an Event Threat Detection custom module
+    question: How do I check a custom module config for event threat detection?
+  - id: securitycenter.folders.eventThreatDetectionSettings.customModules.patch
+    intent: Update an event threat detection custom module
+    question: How do I change the config of an event threat detection custom module?
+  - id: securitycenter.folders.eventThreatDetectionSettings.customModules.delete
+    intent: Delete an event threat detection custom module
+    question: How do I delete a custom module from event threat detection settings?
+  - id: securitycenter.folders.eventThreatDetectionSettings.customModules.get
+    intent: Get an event threat detection custom module
+    question: How do I read one custom module for event threat detection settings?
+  - id: securitycenter.folders.eventThreatDetectionSettings.customModules.listDescendant
+    intent: List custom modules in event threat detection settings
+    question: Which custom modules are configured in event threat detection settings?
+  - id: securitycenter.folders.eventThreatDetectionSettings.customModules.list
+    intent: List folder Event Threat Detection custom modules
+    question: Which custom detectors have been defined for threat detection directly on my folder?
+  - id: securitycenter.folders.eventThreatDetectionSettings.customModules.create
+    intent: Create an event threat detection custom module
+    question: How do I add a new custom module to event threat detection settings?
+  - id: securitycenter.folders.eventThreatDetectionSettings.effectiveCustomModules.list
+    intent: List effective Event Threat Detection modules for a folder
+    question: Which threat detection modules actually apply to my folder once inherited settings are counted?
+  phrasing_ops: 48
   slug: google-cloud-security-command-center-folders-api
 - baseURL: https://securitycenter.googleapis.com
   baseurl_source: declared
   description: The Organizations API from Google Cloud Security Command Center — 68 operation(s) for organizations.
   name: Google Cloud Security Command Center Organizations API
+  phrasing_intents:
+  - id: securitycenter.organizations.updateOrganizationSettings
+    intent: Update organization settings
+    question: How do I turn on asset discovery for my whole organization?
+  - id: securitycenter.organizations.getOrganizationSettings
+    intent: Get organization settings
+    question: What asset discovery settings are configured for my organization?
+  - id: securitycenter.organizations.bigQueryExports.delete
+    intent: Delete a BigQuery export
+    question: How do I stop exporting findings to a BigQuery dataset?
+  - id: securitycenter.organizations.bigQueryExports.get
+    intent: Get a BigQuery export
+    question: Where is a specific BigQuery export pointing?
+  - id: securitycenter.organizations.bigQueryExports.patch
+    intent: Update a BigQuery export
+    question: Can I change the dataset of an existing BigQuery export?
+  - id: securitycenter.organizations.bigQueryExports.list
+    intent: List BigQuery exports
+    question: Which BigQuery exports exist for my organization?
+  - id: securitycenter.organizations.bigQueryExports.create
+    intent: Create a BigQuery export
+    question: How do I export findings to a BigQuery dataset?
+  - id: securitycenter.organizations.notificationConfigs.delete
+    intent: Delete a notification config
+    question: How do I stop notifications going to a topic?
+  phrasing_ops: 99
   slug: google-cloud-security-command-center-organizations-api
 - baseURL: https://securitycenter.googleapis.com
   baseurl_source: declared
   description: The Projects API from Google Cloud Security Command Center — 41 operation(s) for projects.
   name: Google Cloud Security Command Center Projects API
+  phrasing_intents:
+  - id: securitycenter.projects.findings.bulkMute
+    intent: Mute many findings at once
+    question: How do I mute a batch of findings across my whole project?
+  - id: securitycenter.projects.eventThreatDetectionSettings.validateCustomModule
+    intent: Validate an Event Threat Detection custom module
+    question: How do I check a custom Event Threat Detection module for syntax errors before saving it?
+  - id: securitycenter.projects.eventThreatDetectionSettings.customModules.listDescendant
+    intent: List custom modules in Event Threat Detection
+    question: Which custom modules are defined in Event Threat Detection for this project?
+  - id: securitycenter.projects.eventThreatDetectionSettings.customModules.list
+    intent: List event threat detection custom modules
+    question: Which custom modules are configured for Event Threat Detection in my project?
+  - id: securitycenter.projects.eventThreatDetectionSettings.customModules.create
+    intent: Create an Event Threat Detection custom module
+    question: How do I add a custom module to Event Threat Detection?
+  - id: securitycenter.projects.eventThreatDetectionSettings.customModules.delete
+    intent: Delete an Event Threat Detection custom module
+    question: How do I remove a custom module from Event Threat Detection?
+  - id: securitycenter.projects.eventThreatDetectionSettings.customModules.get
+    intent: Get an Event Threat Detection custom module
+    question: What config does a particular Event Threat Detection custom module have?
+  - id: securitycenter.projects.eventThreatDetectionSettings.customModules.patch
+    intent: Update an Event Threat Detection custom module
+    question: How do I change the enablement state of an Event Threat Detection custom module?
+  phrasing_ops: 61
   slug: google-cloud-security-command-center-projects-api
 artifact_total: 44
 collections:
@@ -223,7 +305,7 @@ common:
   url: finops/google-cloud-security-command-center-finops.yml
 - group: other
   href: https://artifacts.apis.io/google-cloud-security-command-center/capabilities/google-cloud-security-command-center-capability-edges.yml
-  title: ''
+  title: Google Cloud Security Command Center Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-security-command-center-capability-edges.yml
 - group: company
@@ -304,6 +386,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-security-command-center-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: company
   title: ''
   type: Blog
@@ -409,12 +495,12 @@ overview: 'Google Cloud Security Command Center publishes 5 API contracts, index
   The Google Cloud Security Command Center catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Security Command Center''s developer surface includes sandbox, CLI, changelog, authentication, developer portal, getting-started guide, documentation, and 41 more developer resources.'
+  Google Cloud Security Command Center''s developer surface includes sandbox, CLI, changelog, authentication, developer portal, getting-started guide, documentation, and 42 more developer resources.'
 plans:
 - name: Google Cloud Security Command Center Plans Pricing
   plan_count: 17
   slug: google-cloud-security-command-center-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Google Cloud Security Command Center Rate Limits
@@ -450,14 +536,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.1
+  composite: 72.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -467,15 +553,15 @@ score:
       weight: 0.1
     base: 69.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.11
+    uncapped: 72.27
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
@@ -483,7 +569,7 @@ score:
     developer_ergonomics: 78.0
     discoverability: 76.7
     operational_transparency: 78.6
-  previous_composite: 71.1
+  previous_composite: 72.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -499,9 +585,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

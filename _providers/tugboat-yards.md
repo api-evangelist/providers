@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Publisher-scoped REST API for the Tugboat audience-funding platform, covering API-key verification, pages, offers and offer issues, subscribers, orders, the deprecated WePay checkouts interface, per-k
@@ -55,24 +59,29 @@ asyncapis:
   name: Tugboat Yards Webhooks
   slug: tugboat-yards-webhooks
 common:
+- group: auth
+  href: https://artifacts.apis.io/tugboat-yards/security/tugboat-yards-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/tugboat-yards-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/tugboat-yards/llms/tugboat-yards-llms.txt
-  title: ''
+  title: LLMs.txt
   type: LLMsTxt
   url: llms/tugboat-yards-llms.txt
 - group: build
   href: https://artifacts.apis.io/tugboat-yards/packages/tugboat-yards-packages.yml
-  title: ''
+  title: Packages - pytugboat Python client (defunct)
   type: Packages
   url: packages/tugboat-yards-packages.yml
 - group: design
   href: https://artifacts.apis.io/tugboat-yards/lifecycle/tugboat-yards-lifecycle.yml
-  title: ''
+  title: Lifecycle (defunct-company record)
   type: Lifecycle
   url: lifecycle/tugboat-yards-lifecycle.yml
 - group: auth
   href: https://artifacts.apis.io/tugboat-yards/security/tugboat-yards-domain-security.yml
-  title: ''
+  title: Domain Security probe
   type: DomainSecurity
   url: security/tugboat-yards-domain-security.yml
 created: '2026-07-17'
@@ -87,7 +96,7 @@ overview: 'Tugboat Yards is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   The Tugboat Yards catalog on APIs.io includes 1 event-driven AsyncAPI specification.'
-random_paper: 6
+random_paper: 30
 score:
   band: minimal
   composite: 0.0
@@ -114,9 +123,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -131,7 +140,7 @@ security:
 - kind: domain-security
   name: Tugboat Yards Domain Security
   slug: tugboat-yards-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.3 · DMARC
 slug: tugboat-yards
 tags:
 - Company

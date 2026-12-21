@@ -1,11 +1,8 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Paid · Self-serve signup
-  onboarding: self-serve
+  label: Paid
+  onboarding: unknown
   pricing: paid
   public: false
   source:
@@ -32,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -129,22 +130,7 @@ apis:
     question: How do I remove products from PIM?
   phrasing_ops: 27
   slug: bolt-eu-pim-api
-- baseURL: https://node.bolt.eu/delivery-provider-pos
-  baseurl_source: declared
-  description: The Bolt Delivery API API from Bolt, for bolt delivery api.
-  name: Bolt Bolt Delivery API
-  slug: bolt-eu-bolt-delivery-api-api
-- baseURL: https://node.bolt.eu/delivery-provider-pos
-  baseurl_source: declared
-  description: The Bolt Food API API from Bolt, for bolt food api.
-  name: Bolt Bolt Food API
-  slug: bolt-eu-bolt-food-api-api
-- baseURL: https://node.bolt.eu/delivery-provider-pos
-  baseurl_source: declared
-  description: The Bolt Stores API API from Bolt, for bolt stores api.
-  name: Bolt Bolt Stores API
-  slug: bolt-eu-bolt-stores-api-api
-artifact_total: 21
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Bolt Eu Webhooks
@@ -247,7 +233,7 @@ common:
   url: https://bolt.eu/en/company/leadership/
 - group: other
   href: https://artifacts.apis.io/bolt-eu/capabilities/bolt-eu-capability-edges.yml
-  title: ''
+  title: Bolt Business Capability Map
   type: CapabilityMap
   url: capabilities/bolt-eu-capability-edges.yml
 - group: agent
@@ -332,7 +318,7 @@ modified: '2026-09-16'
 name: Bolt
 nav: Providers
 network: true
-overview: 'Bolt publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including ValidateLoyaltyCard API, Generic Client API, Pim API, and 3 more. Tagged areas include Ride Booking, Ride Hailing, Mobility, Transportation, and Food Delivery.
+overview: 'Bolt publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: ValidateLoyaltyCard API, Generic Client API, and Pim API. Tagged areas include Ride Booking, Ride Hailing, Mobility, Transportation, and Food Delivery.
 
 
   The Bolt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -343,7 +329,7 @@ plans:
 - name: Bolt Plans Pricing
   plan_count: 3
   slug: bolt-eu-plans-pricing
-random_paper: 24
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -359,14 +345,14 @@ rules:
   slug: bolt-eu-rules
 score:
   band: developing
-  composite: 46.3
+  composite: 46.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.52
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 31.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -374,9 +360,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 42.37
+    base: 42.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.33
+    uncapped: 46.36
   coverage:
     artifact_dirs: 28
     catalog_earned: 57.8
@@ -384,11 +370,11 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.5
+  delta: 0.1
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 65.2
+    contract_quality: 65.0
     developer_ergonomics: 28.5
     discoverability: 85.7
     operational_transparency: 21.4
@@ -397,7 +383,7 @@ score:
     countries:
     - estonia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 33.8
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -405,7 +391,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 3
     mcp: derived
     skills: derived
   regulatory:
@@ -413,10 +399,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

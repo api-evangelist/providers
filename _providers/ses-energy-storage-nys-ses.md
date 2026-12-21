@@ -1,0 +1,167 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/ses-energy-storage-nys-ses/hosts/ses-energy-storage-nys-ses-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ses-energy-storage-nys-ses-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ses-energy-storage-nys-ses/vendors/ses-energy-storage-nys-ses-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ses-energy-storage-nys-ses-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.ses.ai/support/home
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ses.ai/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://investors.ses.ai/news/news-details/2026/SES-Signs-Letter-of-Intent-to-Supply-Up-to-2-Million-Battery-Cells-to-European-Pack-Distributor/default.aspx
+- group: auth
+  href: https://artifacts.apis.io/ses-energy-storage-nys-ses/security/ses-energy-storage-nys-ses-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/ses-energy-storage-nys-ses-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://ses.ai
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 401
+    url: https://support.ses.ai/mcp
+  - status: 200
+    url: https://ses.ai
+  reason: no-developer-program
+  state: none
+created: '2026-12-15'
+description: SES AI specializes in developing and manufacturing high‑performance lithium‑metal rechargeable batteries for electric vehicles and other applications. The company leverages artificial intelligence to accelerate material discovery, battery management, and energy‑density improvements, aiming to advance the global energy transition. Based in New York State, SES AI offers advanced battery solutions, research services, and AI‑driven analytics for the clean‑energy sector.
+image: https://cdn.prod.website-files.com/671b8da8cb402b2908cb39f0/69a94fb0cf0d63cdb577fdbf_OG.avif
+layout: provider
+modified: '2026-12-15'
+name: SES AI
+nav: Providers
+network: true
+overview: 'SES AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Batteries, Artificial Intelligence, and Storage.
+
+
+  SES AI''s developer surface includes support and 6 more developer resources.'
+random_paper: 35
+score:
+  band: minimal
+  composite: 6.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.21
+      facet: regulatory
+      mean: 13.2
+      score: 5.1
+      weight: 0.15
+    base: 7.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.43
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 4.7
+    discoverability: 50.0
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 5.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: SES AI Domain Security
+  slug: ses-energy-storage-nys-ses-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: ses-energy-storage-nys-ses
+tags:
+- Company
+- Energy
+- Batteries
+- Artificial Intelligence
+- Storage
+website: https://ses.ai
+---

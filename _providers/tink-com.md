@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
@@ -683,7 +687,7 @@ common:
   url: https://www.tink.com/
 - group: other
   href: https://artifacts.apis.io/tink-com/capabilities/tink-com-capability-edges.yml
-  title: ''
+  title: Tink Business Capability Map
   type: CapabilityMap
   url: capabilities/tink-com-capability-edges.yml
 - group: agent
@@ -712,162 +716,162 @@ common:
   url: https://www.postman.com/kinlaneapi/tink/overview
 - group: design
   href: https://artifacts.apis.io/tink-com/arazzo/tink-com-account-transactions-overview-workflow.yml
-  title: ''
+  title: Tink Account And Transactions Overview
   type: Arazzo
   url: arazzo/tink-com-account-transactions-overview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tink-com/arazzo/tink-com-account-verification-report-workflow.yml
-  title: ''
+  title: Tink Account Check Verification And Report Retrieval
   type: Arazzo
   url: arazzo/tink-com-account-verification-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tink-com/arazzo/tink-com-balance-refresh-poll-workflow.yml
-  title: ''
+  title: Tink Trigger A Balance Refresh And Poll It
   type: Arazzo
   url: arazzo/tink-com-balance-refresh-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tink-com/arazzo/tink-com-initiate-payment-poll-status-workflow.yml
-  title: ''
+  title: Tink Initiate A Payment And Poll Its Status
   type: Arazzo
   url: arazzo/tink-com-initiate-payment-poll-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tink-com/arazzo/tink-com-mandate-setup-workflow.yml
-  title: ''
+  title: Tink Create A Payment Mandate And Confirm It
   type: Arazzo
   url: arazzo/tink-com-mandate-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tink-com/arazzo/tink-com-payment-refund-poll-workflow.yml
-  title: ''
+  title: Tink Refund An Executed Payment And Poll The Refund
   type: Arazzo
   url: arazzo/tink-com-payment-refund-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tink-com/arazzo/tink-com-provider-consent-cleanup-workflow.yml
-  title: ''
+  title: Tink Review And Revoke A Bank Consent
   type: Arazzo
   url: arazzo/tink-com-provider-consent-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tink-com/arazzo/tink-com-recurring-spend-budget-workflow.yml
-  title: ''
+  title: Tink Build A Budget From Recurring Spend
   type: Arazzo
   url: arazzo/tink-com-recurring-spend-budget-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tink-com/arazzo/tink-com-user-data-access-workflow.yml
-  title: ''
+  title: Tink Onboard A User And Access Their Bank Data
   type: Arazzo
   url: arazzo/tink-com-user-data-access-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tink-com/arazzo/tink-com-webhook-endpoint-setup-workflow.yml
-  title: ''
+  title: Tink Register And Verify A Webhook Endpoint
   type: Arazzo
   url: arazzo/tink-com-webhook-endpoint-setup-workflow.yml
 - group: start
-  title: ''
+  title: Tink Home
   type: Portal
   url: https://tink.com/
 - group: docs
-  title: ''
+  title: Tink Developer Docs
   type: Documentation
   url: https://docs.tink.com/
 - group: start
-  title: ''
+  title: Tink Console
   type: Console
   url: https://console.tink.com/
 - group: start
-  title: ''
+  title: Contact Sales
   type: Signup
   url: https://tink.com/contact-sales/
 - group: commercial
-  title: ''
+  title: Tink Pricing
   type: Pricing
   url: https://tink.com/pricing/
 - group: operate
-  title: ''
+  title: Tink Status
   type: StatusPage
   url: https://status.tink.com/
 - group: operate
-  title: ''
+  title: Tink Changelog
   type: ChangeLog
   url: https://docs.tink.com/changelog
 - group: company
-  title: ''
+  title: Tink Blog
   type: Blog
   url: https://tink.com/blog/
 - group: commercial
-  title: ''
+  title: Terms and Conditions
   type: TermsOfService
   url: https://tink.com/terms-and-conditions/
 - group: docs
-  title: ''
+  title: Tink API Reference
   type: APIReference
   url: https://docs.tink.com/api
 - group: start
-  title: ''
+  title: Set up your Tink account
   type: GettingStarted
   url: https://docs.tink.com/resources/getting-started/set-up-your-account
 - group: build
-  title: ''
+  title: Tink on GitHub
   type: GitHubOrganization
   url: https://github.com/tink-ab
 - group: company
-  title: ''
+  title: Tink on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/tink-ab/
 - group: build
-  title: ''
+  title: Tink Postman Collections (EU)
   type: Postman
   url: https://github.com/tink-ab/tink-postman
 - group: build
-  title: ''
+  title: Tink Postman Collections (US)
   type: Postman
   url: https://github.com/tink-ab/tink-postman-us
 - group: build
-  title: ''
+  title: Tink Link Android SDK
   type: SDKs
   url: https://github.com/tink-ab/tink-link-android
 - group: build
-  title: ''
+  title: Tink Link iOS SDK
   type: SDKs
   url: https://github.com/tink-ab/tink-link-ios
 - group: build
-  title: ''
+  title: Tink Money Manager Android SDK
   type: SDKs
   url: https://github.com/tink-ab/tink-money-manager-android
 - group: build
-  title: ''
+  title: Tink Money Manager iOS SDK
   type: SDKs
   url: https://github.com/tink-ab/tink-money-manager-ios
 - group: build
-  title: ''
+  title: Tink Terraform Provider for Buildkite
   type: Tools
   url: https://github.com/tink-ab/terraform-provider-buildkite
 - group: design
   href: https://artifacts.apis.io/tink-com/rules/tink-rules.yml
-  title: ''
+  title: Tink Spectral Ruleset
   type: SpectralRules
   url: rules/tink-rules.yml
 - group: design
   href: https://artifacts.apis.io/tink-com/vocabulary/tink-com-vocabulary.yml
-  title: ''
+  title: Tink Vocabulary
   type: Vocabulary
   url: vocabulary/tink-com-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/tink-com/json-ld/tink-com-context.jsonld
-  title: ''
+  title: Tink JSON-LD Context
   type: JSONLD
   url: json-ld/tink-com-context.jsonld
 - group: commercial
   href: https://artifacts.apis.io/tink-com/plans/tink-com-plans-pricing.yml
-  title: ''
+  title: Tink Plans and Pricing
   type: Plans
   url: plans/tink-com-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/tink-com/rate-limits/tink-com-rate-limits.yml
-  title: ''
+  title: Tink Rate Limits
   type: RateLimits
   url: rate-limits/tink-com-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/tink-com/finops/tink-com-finops.yml
-  title: ''
+  title: Tink FinOps Surface
   type: FinOps
   url: finops/tink-com-finops.yml
 - group: commercial
@@ -968,7 +972,7 @@ plans:
 - name: Tink Plans Pricing
   plan_count: 2
   slug: tink-com-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Tink Rate Limits
@@ -1016,14 +1020,14 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 63.1
+  composite: 62.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.61
+      contribution: 2.1
       facet: regulatory
       mean: 20.4
-      score: 37.8
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1033,7 +1037,7 @@ score:
       weight: 0.1
     base: 61.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.08
+    uncapped: 62.57
   coverage:
     artifact_dirs: 42
     catalog_earned: 78.8
@@ -1041,7 +1045,7 @@ score:
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.5
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -1054,7 +1058,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 63.4
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1069,9 +1073,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

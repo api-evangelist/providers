@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -90,7 +94,7 @@ artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/ingest0r-com/capabilities/ingest0r-com-capability-edges.yml
-  title: ''
+  title: ingest0r Business Capability Map
   type: CapabilityMap
   url: capabilities/ingest0r-com-capability-edges.yml
 - group: auth
@@ -99,7 +103,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/ingest0r-com-vulnerability-disclosure.yml
 - group: company
-  title: ''
+  title: API host landing page (the apex ingest0r.com has no DNS A record)
   type: Website
   url: https://api.ingest0r.com/
 - group: docs
@@ -111,7 +115,7 @@ common:
   type: Pricing
   url: https://api.ingest0r.com/pricing
 - group: operate
-  title: ''
+  title: Changelog (provider-hosted JSON)
   type: ChangeLog
   url: https://api.ingest0r.com/changelog.json
 - group: other
@@ -171,7 +175,7 @@ common:
   url: lifecycle/ingest0r-com-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/ingest0r-com/lifecycle/ingest0r-com-lifecycle.yml
-  title: ''
+  title: Additive-only /v1 compatibility policy with /v1 kept alive across a /v2 break (changelog.json)
   type: Deprecation
   url: lifecycle/ingest0r-com-lifecycle.yml
 - group: auth
@@ -191,7 +195,7 @@ common:
   url: security/ingest0r-com-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/ingest0r-com/security/ingest0r-com-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability disclosure contact (RFC 9116 security.txt)
   type: Security
   url: security/ingest0r-com-vulnerability-disclosure.yml
 - group: start
@@ -236,7 +240,7 @@ common:
   url: rate-limits/ingest0r-com-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/ingest0r-com/arazzo/ingest0r-com-address-to-valuation-workflow.yml
-  title: ''
+  title: Address to dossier and comps
   type: Arazzo
   url: arazzo/ingest0r-com-address-to-valuation-workflow.yml
 created: '2026-09-19'
@@ -271,7 +275,7 @@ plans:
 - name: ingest0r Plans Pricing
   plan_count: 4
   slug: ingest0r-com-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: ingest0r Rate Limits
@@ -291,18 +295,18 @@ rules:
   slug: ingest0r-com-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.38
+      contribution: 1.36
       facet: regulatory
       mean: 13.3
-      score: 22.5
+      score: 22.4
       weight: 0.15
     base: 46.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.76
+    uncapped: 47.75
   coverage:
     artifact_dirs: 34
     catalog_earned: 64.5
@@ -310,7 +314,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: -0.1
   facets:
     access_clarity: 36.2
     contract_governance: 31.8
@@ -318,7 +322,7 @@ score:
     developer_ergonomics: 28.5
     discoverability: 85.0
     operational_transparency: 42.9
-  previous_composite: 51.3
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -334,9 +338,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -351,7 +355,7 @@ security:
 - kind: domain-security
   name: ingest0r Domain Security
   slug: ingest0r-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: ingest0r Vulnerability Disclosure
   slug: ingest0r-com-vulnerability-disclosure

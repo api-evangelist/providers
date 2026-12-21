@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -272,7 +276,7 @@ common:
   url: https://octopus.energy
 - group: other
   href: https://artifacts.apis.io/octopus-energy/capabilities/octopus-energy-capability-edges.yml
-  title: ''
+  title: Octopus Energy Business Capability Map
   type: CapabilityMap
   url: capabilities/octopus-energy-capability-edges.yml
 - group: agent
@@ -300,115 +304,115 @@ common:
   type: Portal
   url: https://octopus.energy
 - group: start
-  title: ''
+  title: Octopus Energy Developer Portal
   type: Portal
   url: https://developer.octopus.energy/
 - group: docs
-  title: ''
+  title: Octopus Energy Public API Docs
   type: Documentation
   url: https://developer.octopus.energy/docs/api/
 - group: docs
-  title: ''
+  title: Kraken REST API Docs
   type: Documentation
   url: https://developer.octopus.energy/rest/
 - group: docs
-  title: ''
+  title: Kraken GraphQL API Docs
   type: Documentation
   url: https://developer.octopus.energy/graphql/
 - group: operate
-  title: ''
+  title: API Announcements
   type: ChangeLog
   url: https://developer.octopus.energy/announcements/
 - group: start
-  title: ''
+  title: Developer Portal Login
   type: Signup
   url: https://developer.octopus.energy/auth/login/
 - group: start
-  title: ''
+  title: My Octopus Account
   type: Signup
   url: https://octopus.energy/dashboard/
 - group: operate
-  title: ''
+  title: API Information FAQ
   type: Support
   url: https://octopus.energy/help-and-faqs/articles/api-information/
 - group: auth
-  title: ''
+  title: Security at Octopus Energy
   type: Security
   url: https://octopus.energy/help-and-faqs/articles/security-at-octopus-energy/
 - group: docs
-  title: ''
+  title: Policies
   type: Documentation
   url: https://octopus.energy/policies/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://octopus.energy/privacy/
 - group: company
-  title: ''
+  title: Octopus Energy Blog
   type: Blog
   url: https://octopus.energy/blog/
 - group: company
-  title: ''
+  title: Press
   type: Press
   url: https://octopus.energy/press/
 - group: company
-  title: ''
+  title: Careers
   type: Careers
   url: https://octopus.energy/careers/
 - group: company
-  title: ''
+  title: About Us
   type: AboutUs
   url: https://octopus.energy/about-us/
 - group: operate
-  title: ''
+  title: Contact Us
   type: ContactUs
   url: https://octopus.energy/contact-us/
 - group: start
-  title: ''
+  title: Kraken Technologies
   type: Portal
   url: https://kraken.tech/
 - group: company
-  title: ''
+  title: Kraken News
   type: Blog
   url: https://kraken.tech/news
 - group: docs
-  title: ''
+  title: Kraken Customer Management
   type: Documentation
   url: https://kraken.tech/customer-management
 - group: docs
-  title: ''
+  title: Kraken Residential Flexibility
   type: Documentation
   url: https://kraken.tech/residential-flexibility
 - group: docs
-  title: ''
+  title: Kraken Field Operations
   type: Documentation
   url: https://kraken.tech/field-operations
 - group: docs
-  title: ''
+  title: Kraken Infrastructure Flexibility
   type: Documentation
   url: https://kraken.tech/infrastructure-flexibility
 - group: docs
-  title: ''
+  title: Octopus Agile
   type: Documentation
   url: https://octopus.energy/agile/
 - group: docs
-  title: ''
+  title: Octopus Tracker
   type: Documentation
   url: https://octopus.energy/smart/tracker/
 - group: docs
-  title: ''
+  title: Intelligent Octopus Go
   type: Documentation
   url: https://octopus.energy/smart/intelligent-octopus-go/
 - group: docs
-  title: ''
+  title: Octopus Electroverse
   type: Documentation
   url: https://octopus.energy/electric-vehicles/electroverse/
 - group: docs
-  title: ''
+  title: Cosy Octopus (Heat Pumps)
   type: Documentation
   url: https://octopus.energy/heat-pumps/
 - group: docs
-  title: ''
+  title: Octopus Electric Vehicles
   type: Documentation
   url: https://octopusev.com/
 - group: build
@@ -416,31 +420,31 @@ common:
   type: GitHubOrganization
   url: https://github.com/octoenergy
 - group: build
-  title: ''
+  title: Octopus Energy Public Conventions
   type: Tools
   url: https://github.com/octoenergy/public-conventions
 - group: build
-  title: ''
+  title: xocto - Python/Django Utilities from Kraken Technologies
   type: SDKs
   url: https://github.com/octoenergy/xocto
 - group: build
-  title: ''
+  title: Octopus Energy Japan API Example
   type: CodeExamples
   url: https://github.com/octoenergy/oejp-api-example
 - group: build
-  title: ''
+  title: octotools - UK Energy Market Utilities
   type: Tools
   url: https://github.com/octoenergy/octotools
 - group: build
-  title: ''
+  title: Tech Zero Hackathon 2024
   type: CodeExamples
   url: https://github.com/octoenergy/techzero-hackathon-2024
 - group: build
-  title: ''
+  title: timeserio - Time Series Models
   type: Tools
   url: https://github.com/octoenergy/timeserio
 - group: build
-  title: ''
+  title: Terraform Provider for Split Policies
   type: Tools
   url: https://github.com/octoenergy/terraform-provider-splitpolicies
 - group: company
@@ -448,7 +452,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/octopus-energy
 - group: company
-  title: ''
+  title: Kraken Technologies LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/krakentech
 - group: company
@@ -552,7 +556,7 @@ plans:
 - name: Octopus Energy Plans Pricing
   plan_count: 2
   slug: octopus-energy-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 3
   name: Octopus Energy Rate Limits
@@ -583,18 +587,18 @@ rules:
   slug: octopus-energy-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 49.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 1.94
       facet: regulatory
       mean: 13.2
-      score: 25.4
+      score: 26.1
       weight: 0.15
     base: 47.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.57
+    uncapped: 49.67
   coverage:
     artifact_dirs: 36
     catalog_earned: 63.0
@@ -602,7 +606,7 @@ score:
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.1
   facets:
     access_clarity: 36.2
     contract_governance: 31.8
@@ -618,7 +622,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 45.5
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -633,9 +637,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 25.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

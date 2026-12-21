@@ -11,6 +11,36 @@ access_model:
   try_now: false
 api_count: 6
 apis:
+- baseURL_template: https://{issuer}
+  baseurl_source: spec_template
+  description: Endpoints for authenticating end-users and obtaining authorization grants.
+  name: OpenID Connect Authentication API
+  slug: openid-connect-authentication-api
+- baseURL_template: https://{issuer}
+  baseurl_source: spec_template
+  description: OpenID Connect Discovery endpoints for provider metadata.
+  name: OpenID Connect Discovery API
+  slug: openid-connect-discovery-api
+- baseURL_template: https://{issuer}
+  baseurl_source: spec_template
+  description: JSON Web Key Set endpoint for token signature verification.
+  name: OpenID Connect JWKS API
+  slug: openid-connect-jwks-api
+- baseURL_template: https://{issuer}
+  baseurl_source: spec_template
+  description: Session management endpoints including logout.
+  name: OpenID Connect Session API
+  slug: openid-connect-session-api
+- baseURL_template: https://{issuer}
+  baseurl_source: spec_template
+  description: Token endpoint for exchanging authorization codes for tokens.
+  name: OpenID Connect Token API
+  slug: openid-connect-token-api
+- baseURL_template: https://{issuer}
+  baseurl_source: spec_template
+  description: Endpoint for retrieving claims about the authenticated end-user.
+  name: OpenID Connect User Info API
+  slug: openid-connect-user-info-api
 - description: Endpoints for authenticating end-users and obtaining authorization grants.
   name: OIDC Authentication API
   slug: oidc-authentication-api
@@ -29,11 +59,11 @@ apis:
 - description: Endpoint for retrieving claims about the authenticated end-user.
   name: OIDC User Info API
   slug: oidc-user-info-api
-artifact_total: 8
+artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/openid-connect/capabilities/openid-connect-capability-edges.yml
-  title: ''
+  title: OpenID Connect Business Capability Map
   type: CapabilityMap
   url: capabilities/openid-connect-capability-edges.yml
 - group: auth
@@ -69,14 +99,14 @@ modified: '2026-04-28'
 name: OpenID Connect
 nav: Providers
 network: true
-overview: 'OpenID Connect publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Authentication, Identity, JWT, OAuth, and OpenID Connect.
+overview: 'OpenID Connect publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Authentication API, Discovery API, JWKS API, and 9 more. Tagged areas include Authentication, Identity, JWT, OAuth, and OpenID Connect.
 
 
   The OpenID Connect catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   OpenID Connect''s developer surface includes documentation, engineering blog, and 5 more developer resources.'
-random_paper: 2
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 103

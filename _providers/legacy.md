@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -52,7 +56,7 @@ common:
   url: https://www.givelegacy.com/
 - group: agent
   href: https://artifacts.apis.io/legacy/llms/legacy-llms.txt
-  title: ''
+  title: Legacy llms.txt
   type: LLMsTxt
   url: llms/legacy-llms.txt
 - group: auth
@@ -66,27 +70,27 @@ common:
   type: Conformance
   url: conformance/legacy-conformance.yml
 - group: auth
-  title: ''
+  title: CLIA 31D2285605, CLEP PFI 6002, HIPAA
   type: Compliance
   url: https://www.givelegacy.com/resources/legacy-our-views-on-privacy-and-data-collection
 - group: company
-  title: ''
+  title: Resources
   type: Blog
   url: https://www.givelegacy.com/resources/
 - group: operate
-  title: ''
+  title: Contact
   type: Support
   url: https://www.givelegacy.com/contact/
 - group: operate
-  title: ''
+  title: FAQ
   type: HelpCenter
   url: https://www.givelegacy.com/faq/
 - group: start
-  title: ''
+  title: Client portal
   type: Login
   url: https://client.givelegacy.com/
 - group: commercial
-  title: ''
+  title: Sperm testing kit pricing
   type: Pricing
   url: https://www.givelegacy.com/sperm-testing-kit/
 - group: commercial
@@ -120,11 +124,11 @@ common:
   type: Attestations
   url: compliance/legacy-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.givelegacy.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://givelegacy.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -140,21 +144,21 @@ overview: 'Legacy is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Legacy''s developer surface includes engineering blog, support, pricing, and 16 more developer resources.'
-random_paper: 13
+random_paper: 29
 score:
   band: emerging
-  composite: 19.3
+  composite: 19.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.18
+      contribution: 0.01
       facet: regulatory
       mean: 12.1
-      score: 10.9
+      score: 12.2
       weight: 0.15
     base: 19.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.35
+    uncapped: 19.54
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -162,7 +166,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -170,17 +174,21 @@ score:
     developer_ergonomics: 13.3
     discoverability: 55.4
     operational_transparency: 4.8
-  previous_composite: 18.1
+  previous_composite: 19.3
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

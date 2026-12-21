@@ -15,39 +15,44 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-12-12'
+  score: 40.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -95,7 +100,7 @@ apis:
   description: Search and retrieve venue information
   name: Ticketmaster Venues API
   slug: ticketmaster-venues-api
-artifact_total: 31
+artifact_total: 39
 collections:
 - collection_type: open
   name: Ticketmaster Discovery Attractions API
@@ -122,6 +127,84 @@ collections:
   name: Ticketmaster Discovery Venues API
   slug: open-ticketmaster-venues-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ticketmaster/rules/ticketmaster-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ticketmaster-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ticketmaster/rules/ticketmaster-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ticketmaster-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ticketmaster/vocabulary/ticketmaster-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ticketmaster-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ticketmaster/data-model/ticketmaster-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ticketmaster-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/ticketmaster/changelog/ticketmaster-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/ticketmaster-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/ticketmaster/errors/ticketmaster-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ticketmaster-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ticketmaster/conformance/ticketmaster-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ticketmaster-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ticketmaster/llms/ticketmaster-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ticketmaster-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/ticketmaster/well-known/ticketmaster-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ticketmaster-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ticketmaster/hosts/ticketmaster-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ticketmaster-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ticketmaster/integrations/ticketmaster-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ticketmaster-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ticketmaster/vendors/ticketmaster-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ticketmaster-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ticketmaster/packages/ticketmaster-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ticketmaster-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ticketmaster/packages/ticketmaster-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ticketmaster-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.ticketmaster.com
+- group: start
+  title: ''
+  type: Login
+  url: https://developer-account.ticketmaster.com/user/login
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -235,6 +318,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ticketmaster-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Developer portal pages are rendered via JavaScript, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://developer.ticketmaster.com/products/and-docs/apis/discovery-api/v2/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-08'
 description: Ticketmaster is the world's largest live entertainment ticketing company, providing access to tickets for concerts, sports, theater, and other live events globally. Their developer platform offers APIs for event discovery, ticket commerce, venue data, and partner integrations, giving developers access to over 230,000 events across dozens of countries.
 examples:
@@ -257,12 +348,36 @@ finops:
   template: false
 image: https://www.ticketmaster.com/favicon.ico
 json_schemas:
+- name: Attraction
+  property_count: 9
+  slug: ticketmaster-attraction
+- name: AttractionSearchResponse
+  property_count: 3
+  slug: ticketmaster-attraction-search-response
+- name: ClassificationSearchResponse
+  property_count: 3
+  slug: ticketmaster-classification-search-response
+- name: EventAvailability
+  property_count: 4
+  slug: ticketmaster-event-availability
+- name: EventImages
+  property_count: 3
+  slug: ticketmaster-event-images
+- name: EventOffers
+  property_count: 4
+  slug: ticketmaster-event-offers
 - name: Ticketmaster Event
   property_count: 9
   slug: ticketmaster-event
+- name: EventSearchResponse
+  property_count: 3
+  slug: ticketmaster-event-search-response
 - name: Ticketmaster Venue
   property_count: 12
   slug: ticketmaster-venue
+- name: VenueSearchResponse
+  property_count: 3
+  slug: ticketmaster-venue-search-response
 json_structures:
 - name: Ticketmaster Event Structure
   property_count: 0
@@ -283,12 +398,12 @@ overview: 'Ticketmaster publishes 2 API contracts, indexed on the [APIs.io](http
   The Ticketmaster catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ticketmaster''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 20 more developer resources.'
+  Ticketmaster''s developer surface includes changelog, support, authentication, developer portal, documentation, getting-started guide, engineering blog, and 34 more developer resources.'
 plans:
 - name: Ticketmaster Plans Pricing
   plan_count: 2
   slug: ticketmaster-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Ticketmaster Rate Limits
@@ -319,56 +434,58 @@ rules:
   slug: ticketmaster-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 49.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
-    base: 40.18
+    base: 48.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.7
+    uncapped: 49.65
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 54.5
+    artifact_dirs: 38
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.5
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 9.0
   facets:
     access_clarity: 36.2
-    contract_governance: 13.6
-    contract_quality: 58.2
-    developer_ergonomics: 43.0
-    discoverability: 66.1
-    operational_transparency: 11.9
+    contract_governance: 31.8
+    contract_quality: 64.9
+    developer_ergonomics: 54.7
+    discoverability: 73.2
+    operational_transparency: 26.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.9
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

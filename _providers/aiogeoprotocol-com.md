@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.7
-  scored_at: '2026-12-12'
+  score: 50.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -229,11 +233,11 @@ common:
   type: DataLicense
   url: data-license/aiogeoprotocol-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://aiogeoprotocol.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.aiogeoprotocol.com/.well-known/agent-skills/index.json
 created: '2026-11-01'
@@ -276,7 +280,7 @@ plans:
 - name: AIO.GEO Protocol Plans Pricing
   plan_count: 4
   slug: aiogeoprotocol-com-plans-pricing
-random_paper: 26
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -292,14 +296,14 @@ rules:
   slug: aiogeoprotocol-com-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 19.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -309,7 +313,7 @@ score:
       weight: 0.1
     base: 51.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.05
+    uncapped: 51.38
   coverage:
     artifact_dirs: 36
     catalog_earned: 68.2
@@ -331,7 +335,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.8
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

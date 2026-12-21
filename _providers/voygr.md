@@ -19,39 +19,69 @@ agent_readiness:
     agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: three_quarters
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-12-12'
+  score: 60.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.voygr.tech
   baseurl_source: declared
   description: Programmatic outbound phone calls executed by an AI voice agent. Submit a task either as a plain-language brief or as a structured intent plus slots (inquiry, info_gathering, issue_resolution, booking
   name: Voygr Calls API
+  phrasing_intents:
+  - id: create_call
+    intent: Place an outbound AI phone call
+    question: How do I get an AI agent to call a customer?
+  - id: list_calls
+    intent: List my outbound calls
+    question: What outbound calls have I placed recently?
+  - id: get_call
+    intent: Get a call's full details
+    question: What happened during a specific call, including the full transcript?
+  - id: answer_call
+    intent: Answer a mid-call question
+    question: How do I answer a question the agent asked during a call?
+  - id: get_call_events
+    intent: Poll a call's event log
+    question: Can I read the event log of a call as server-sent events?
+  - id: get_transcript_merged
+    intent: Get a call's merged post-call transcript
+    question: What does the post-call merged transcript contain that the live transcript doesn't?
+  - id: rebuild_transcript_merged
+    intent: Rebuild a call's merged transcript
+    question: Why would a call's merged transcript be missing or stale?
+  - id: cancel_call
+    intent: Cancel a queued or active call
+    question: Can I cancel a call that is still queued or in progress?
+  phrasing_ops: 11
   slug: voygr-calls-api
 - description: Business existence and operating-status validation. POST /v1/business-status takes a business name and a full street address and returns existence_status (exists, not_exists, uncertain) and open_close
   name: Voygr Business Validation API
@@ -60,6 +90,14 @@ apis:
   baseurl_source: declared
   description: The core API from VOYGR — 2 operation(s) for core.
   name: VOYGR Core API
+  phrasing_intents:
+  - id: health_check_health_get
+    intent: Check the API server health
+    question: Is the Voygr API server up and running?
+  - id: get_usage_v1_usage_get
+    intent: Check API usage and quota
+    question: How much of my API quota have I used?
+  phrasing_ops: 2
   slug: voygr-core-api
 artifact_total: 10
 common:
@@ -73,7 +111,7 @@ common:
   type: Blog
   url: https://voygr.tech/blog/
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/voygr-tech/dev-tools/blob/main/LICENSE
 - group: company
@@ -200,7 +238,7 @@ common:
   type: DataLicense
   url: data-license/voygr-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/voygr-tech/placecall
 created: '2026-07-17'
@@ -251,14 +289,14 @@ rules:
   slug: voygr-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.11
+      contribution: 0.45
       facet: regulatory
       mean: 17.9
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -268,7 +306,7 @@ score:
       weight: 0.1
     base: 57.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.63
+    uncapped: 56.97
   coverage:
     artifact_dirs: 35
     catalog_earned: 65.5
@@ -276,7 +314,7 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
@@ -291,7 +329,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.5
+  previous_composite: 56.6
   provenance:
     conformance: derived
     contracts:
@@ -306,9 +344,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -322,7 +360,7 @@ security:
 - kind: domain-security
   name: VOYGR Domain Security
   slug: voygr-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: callwright

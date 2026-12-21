@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.3
-  scored_at: '2026-12-12'
+  score: 48.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,12 +62,6 @@ api_count: 2
 apis:
 - baseURL: https://api.sunrise-sunset.org
   baseurl_source: declared
-  conformant_ops: 0
-  description: The Json API from Sunrise Sunset, for json.
-  name: Sunrise Sunset JSON API
-  slug: sunrise-sunset-json-api
-- baseURL: https://api.sunrise-sunset.org
-  baseurl_source: declared
   description: The Sunrise Sunset.org API API from Sunrise Sunset, for sunrise sunset.org api.
   name: Sunrise Sunset Sunrise Sunset.org API
   slug: sunrise-sunset-sunrise-sunset-org-api-api
@@ -73,7 +71,7 @@ apis:
   description: The Json API from Sunrise Sunset — 1 operation(s) for json.
   name: Sunrise Sunset JSON API
   slug: sunrise-sunset-json-api
-artifact_total: 20
+artifact_total: 19
 collections:
 - collection_type: open
   name: Sunrise Sunset Json API
@@ -304,7 +302,7 @@ modified: '2026-06-13'
 name: Sunrise Sunset
 nav: Providers
 network: true
-overview: 'Sunrise Sunset publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including JSON API, Sunrise Sunset.org API, and 1 more. Tagged areas include Sunrise, Sunset, Solar, Astronomy, and Twilight.
+overview: 'Sunrise Sunset publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Sunrise Sunset.org API and JSON API. Tagged areas include Sunrise, Sunset, Solar, Astronomy, and Twilight.
 
 
   The Sunrise Sunset catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -315,7 +313,7 @@ plans:
 - name: Sunrise Sunset Plans Pricing
   plan_count: 1
   slug: sunrise-sunset-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Sunrise Sunset Rate Limits
@@ -346,26 +344,26 @@ rules:
   slug: sunrise-sunset-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.3
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 55.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.7
+    uncapped: 54.76
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 21.2
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
@@ -373,7 +371,7 @@ score:
     developer_ergonomics: 41.3
     discoverability: 81.7
     operational_transparency: 42.9
-  previous_composite: 33.5
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -389,10 +387,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

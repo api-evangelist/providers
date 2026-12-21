@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-12-12'
+  score: 45.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -352,7 +356,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/diffbot/capabilities/diffbot-capability-edges.yml
-  title: ''
+  title: Diffbot Business Capability Map
   type: CapabilityMap
   url: capabilities/diffbot-capability-edges.yml
 - group: other
@@ -382,7 +386,7 @@ common:
   url: overlays/diffbot-account-overlay.yaml
 - group: docs
   href: https://artifacts.apis.io/diffbot/openapi/_original/diffbot-extract-openapi.json
-  title: ''
+  title: Diffbot Extract APIs (first-party OpenAPI 3.1.0)
   type: OpenAPI
   url: openapi/_original/diffbot-extract-openapi.json
 - group: build
@@ -392,12 +396,12 @@ common:
   url: packages/diffbot-packages.yml
 - group: build
   href: https://artifacts.apis.io/diffbot/packages/diffbot-packages.yml
-  title: ''
+  title: Diffbot client libraries
   type: SDKs
   url: packages/diffbot-packages.yml
 - group: agent
   href: https://artifacts.apis.io/diffbot/mcp/diffbot-mcp.yml
-  title: ''
+  title: Diffbot MCP Server
   type: MCPServer
   url: mcp/diffbot-mcp.yml
 - group: build
@@ -407,7 +411,7 @@ common:
   url: mcp/diffbot-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/diffbot/skills/_index.yml
-  title: ''
+  title: Diffbot Agent Skills (provider-published)
   type: AgentSkill
   url: skills/_index.yml
 - group: design
@@ -426,30 +430,30 @@ common:
   type: Lifecycle
   url: lifecycle/diffbot-lifecycle.yml
 - group: operate
-  title: ''
+  title: Diffbot Status
   type: StatusPage
   url: https://status.diffbot.com/
 - group: operate
-  title: ''
+  title: Migrating from the legacy DQL API
   type: Deprecation
   url: https://www.diffbot.com/docs/dql/migrating-from-legacy-api
 - group: operate
   href: https://artifacts.apis.io/diffbot/changelog/diffbot-changelog.yml
-  title: ''
+  title: Diffbot changelog (structured)
   type: ChangeLog
   url: changelog/diffbot-changelog.yml
 - group: build
   href: https://artifacts.apis.io/diffbot/cli/diffbot-cli.yml
-  title: ''
+  title: db (Diffbot CLI)
   type: CLI
   url: cli/diffbot-cli.yml
 - group: start
   href: https://artifacts.apis.io/diffbot/sandbox/diffbot-sandbox.yml
-  title: ''
+  title: Diffbot Test Drive
   type: Sandbox
   url: sandbox/diffbot-sandbox.yml
 - group: start
-  title: ''
+  title: Test Drive Extract
   type: Console
   url: https://www.diffbot.com/products/extract/testdrive
 - group: design
@@ -459,7 +463,7 @@ common:
   url: conformance/diffbot-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/diffbot/conformance/diffbot-conformance.yml
-  title: ''
+  title: Diffbot GDPR and CCPA program
   type: Compliance
   url: conformance/diffbot-conformance.yml
 - group: design
@@ -469,7 +473,7 @@ common:
   url: data-model/diffbot-data-model.yml
 - group: design
   href: https://artifacts.apis.io/diffbot/asyncapi/diffbot-webhooks.yml
-  title: ''
+  title: Crawl and Bulk notifyWebhook callbacks
   type: Webhooks
   url: asyncapi/diffbot-webhooks.yml
 - group: operate
@@ -489,39 +493,39 @@ common:
   url: finops/diffbot-finops.yml
 - group: other
   href: https://artifacts.apis.io/diffbot/overlays/diffbot-extract-overlay.yaml
-  title: ''
+  title: API Evangelist overlay (Extract APIs)
   type: Overlay
   url: overlays/diffbot-extract-overlay.yaml
 - group: build
-  title: ''
+  title: Diffbot on Postman
   type: Postman
   url: https://www.postman.com/diffbotai
 - group: start
-  title: ''
+  title: Diffbot Developer Documentation
   type: DeveloperPortal
   url: https://www.diffbot.com/docs/
 - group: docs
-  title: ''
+  title: Diffbot API reference
   type: APIReference
   url: https://www.diffbot.com/docs/interfaces/api
 - group: start
-  title: ''
+  title: Products overview
   type: GettingStarted
   url: https://www.diffbot.com/docs/products-overview
 - group: auth
-  title: ''
+  title: Authenticating Diffbot API requests
   type: Authentication
   url: https://www.diffbot.com/docs/authentication
 - group: start
-  title: ''
+  title: Get started with a free Diffbot token
   type: SignUp
   url: https://app.diffbot.com/get-started
 - group: start
-  title: ''
+  title: Diffbot Dashboard
   type: Login
   url: https://app.diffbot.com/
 - group: operate
-  title: ''
+  title: Diffbot support
   type: Support
   url: mailto:support@diffbot.com
 - group: company
@@ -552,60 +556,60 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/diffbot
 - group: operate
-  title: ''
+  title: Diffbot Changelog
   type: ChangeLog
   url: https://www.diffbot.com/changelog
 - group: company
-  title: ''
+  title: Diffbot - Knowledge Graph, AI Web Data Extraction and Crawling
   type: Website
   url: https://www.diffbot.com/
 - group: commercial
-  title: ''
+  title: Diffbot - Plans and Pricing
   type: Pricing
   url: https://www.diffbot.com/pricing/
 - group: other
-  title: ''
+  title: Diffbot - Customer Stories
   type: Customers
   url: https://www.diffbot.com/customer-stories/
 - group: docs
-  title: ''
+  title: Diffbot Documentation
   type: Documentation
   url: https://www.diffbot.com/docs/
 - group: company
-  title: ''
+  title: Diffbot - Company News
   type: News
   url: https://www.diffbot.com/company/news/
 - group: company
-  title: ''
+  title: Diffblog - Intelligent applications start here
   type: Blog
   url: https://blog.diffbot.com/
 - group: other
-  title: ''
+  title: Knowledge Graph Glossary - Diffblog
   type: Glossary
   url: https://blog.diffbot.com/knowledge-graph-glossary/
 - group: learn
-  title: ''
+  title: Webinars - Diffblog
   type: Webinars
   url: https://blog.diffbot.com/webinars/
 - group: commercial
-  title: ''
+  title: Diffbot - Terms and Conditions
   type: TermsOfService
   url: https://www.diffbot.com/company/terms/
 - group: commercial
-  title: ''
+  title: Diffbot - Our Commitment to Your Privacy
   type: PrivacyPolicy
   url: https://www.diffbot.com/company/privacy/
 - group: other
-  title: ''
+  title: Is Diffbot Compliant with GDPR/EU Data Laws?
   type: DataLicensing
   url: https://www.diffbot.com/docs/account-billing/gdpr
 - group: agent
   href: https://artifacts.apis.io/diffbot/llms/diffbot-llms.txt
-  title: ''
+  title: Diffbot llms.txt
   type: LlmsText
   url: llms/diffbot-llms.txt
 - group: agent
-  title: ''
+  title: Diffbot llms.txt (served)
   type: LLMsTxt
   url: https://www.diffbot.com/llms.txt
 - group: commercial
@@ -639,15 +643,15 @@ common:
   type: DataLicense
   url: data-license/diffbot-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/diffbot/diffbot-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/diffbot/diffbot-pi
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/diffbot/diffbot-openclaw
 created: '2024-11-13'
@@ -684,7 +688,7 @@ plans:
 - name: Diffbot Price Estimates
   plan_count: 0
   slug: diffbot-price-estimates
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 12
   name: Diffbot Rate Limits
@@ -704,14 +708,14 @@ rules:
   slug: diffbot-rules
 score:
   band: exemplar
-  composite: 76.4
+  composite: 76.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.16
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -719,9 +723,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 73.91
+    base: 73.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.43
+    uncapped: 76.65
   coverage:
     artifact_dirs: 42
     catalog_earned: 71.5
@@ -729,11 +733,11 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 61.5
+    contract_quality: 61.8
     developer_ergonomics: 90.7
     discoverability: 81.7
     operational_transparency: 81.0
@@ -764,9 +768,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

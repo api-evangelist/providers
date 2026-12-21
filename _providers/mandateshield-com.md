@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,20 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-21'
+  score: 45.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -325,7 +332,7 @@ artifact_total: 39
 common:
 - group: other
   href: https://artifacts.apis.io/mandateshield-com/capabilities/mandateshield-com-capability-edges.yml
-  title: ''
+  title: MandateShield Business Capability Map
   type: CapabilityMap
   url: capabilities/mandateshield-com-capability-edges.yml
 - group: agent
@@ -364,11 +371,11 @@ common:
   type: GettingStarted
   url: https://mandateshield.com/connect
 - group: operate
-  title: ''
+  title: Contact (legal notice and operator page)
   type: Support
   url: https://mandateshield.com/legal
 - group: company
-  title: ''
+  title: Resources
   type: Blog
   url: https://mandateshield.com/resources
 - group: company
@@ -380,7 +387,7 @@ common:
   type: Pricing
   url: https://mandateshield.com/pricing
 - group: start
-  title: ''
+  title: Dashboard sign-in (Sign in with ChatGPT)
   type: SignUp
   url: https://mandateshield.com/dashboard
 - group: commercial
@@ -396,7 +403,7 @@ common:
   type: StatusPage
   url: https://mandateshield.com/status
 - group: auth
-  title: ''
+  title: Responsible disclosure policy
   type: Security
   url: https://mandateshield.com/responsible-disclosure
 - group: auth
@@ -405,7 +412,7 @@ common:
   type: TrustCenter
   url: security/mandateshield-com-trust-center.yml
 - group: auth
-  title: ''
+  title: Trust and due-diligence page
   type: TrustCenter
   url: https://mandateshield.com/trust
 - group: agent
@@ -414,7 +421,7 @@ common:
   type: LLMsTxt
   url: llms/mandateshield-com-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://mandateshield.com/llms.txt
 - group: agent
@@ -448,7 +455,7 @@ common:
   type: Sandbox
   url: sandbox/mandateshield-com-sandbox.yml
 - group: start
-  title: ''
+  title: Zero-account lifecycle sandbox
   type: Sandbox
   url: https://mandateshield.com/sandbox
 - group: commercial
@@ -472,7 +479,7 @@ common:
   type: ChangeLog
   url: changelog/mandateshield-com-changelog.yml
 - group: operate
-  title: ''
+  title: Current release (machine-readable)
   type: ChangeLog
   url: https://mandateshield.com/current-release.json
 - group: auth
@@ -590,7 +597,7 @@ modified: '2026-09-19'
 name: MandateShield
 nav: Providers
 network: true
-overview: 'MandateShield publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account execution control API, Advisory intelligence API, Analysis only API, and 19 more. Tagged areas include Company, Payments, Agentic Commerce, AI Agents, and Payment Authorization.
+overview: 'MandateShield publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account execution control API, Advisory intelligence API, Analysis only API, and 19 more. Tagged areas include Company, Payments, Agentic Commerce, AI Agents, and Payment Authorization.
 
 
   The MandateShield catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -604,7 +611,7 @@ plans:
 - name: MandateShield Price Estimates
   plan_count: 0
   slug: mandateshield-com-price-estimates
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: MandateShield Rate Limits
@@ -624,37 +631,37 @@ rules:
   slug: mandateshield-com-rules
 score:
   band: exemplar
-  composite: 78.1
+  composite: 77.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.58
+      contribution: 4.5
       facet: regulatory
       mean: 19.5
-      score: 50.0
+      score: 49.5
       weight: 0.15
     - against: peer mean
-      contribution: 5.96
+      contribution: 3.18
       facet: upsert
       mean: 7.06
-      score: 66.7
+      score: 38.9
       weight: 0.1
-    base: 67.51
+    base: 69.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.05
+    uncapped: 77.13
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 39
     catalog_earned: 73.5
     catalog_earned_first_party: 20.0
     catalog_gap: 41.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 58.7
-    developer_ergonomics: 80.4
+    contract_quality: 66.1
+    developer_ergonomics: 80.8
     discoverability: 85.0
     operational_transparency: 57.1
   jurisdiction:
@@ -665,7 +672,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 78.1
+  previous_composite: 77.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -681,13 +688,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 50.0
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 49.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 66.7
+    score: 38.9
 screenshot: https://apis.io/screenshots/mandateshield-com/mandateshield-com-2026-10-11T110655.png
 security:
 - kind: authentication

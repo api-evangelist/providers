@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -62,46 +66,136 @@ apis:
   baseurl_source: declared
   description: The account API from Adapt — 1 operation(s) for account.
   name: Adapt Account API
+  phrasing_intents:
+  - id: getCompanyEmailDomain
+    intent: Find a company's email domain
+    question: What email domain does a company use?
+  phrasing_ops: 1
   slug: adapt-io-account-api
 - baseURL: https://api.adapt.io/v3
   baseurl_source: declared
   description: The company API from Adapt — 1 operation(s) for company.
   name: Adapt Company API
+  phrasing_intents:
+  - id: search
+    intent: Search and filter companies
+    question: How do I find companies in a certain industry or revenue range?
+  phrasing_ops: 1
   slug: adapt-io-company-api
 - baseURL: https://api.adapt.io/v3
   baseurl_source: declared
   description: The contact API from Adapt — 7 operation(s) for contact.
   name: Adapt Contact API
+  phrasing_intents:
+  - id: asyncContactPreview
+    intent: Preview a contact's data points asynchronously
+    question: Can I preview what data is available for a person from their LinkedIn URL and get a callback?
+  - id: enrichContact
+    intent: Enrich a contact with more data
+    question: Can I get a person's first name, title and department from their email or company domain?
+  - id: purchase
+    intent: Get an email address from a contact ID
+    question: How do I get the email address of a contact when I have its contact ID?
+  - id: contactPreview
+    intent: Preview a contact's data points
+    question: Can I check which fields are available for a person before buying them?
+  - id: search
+    intent: Search and filter contacts
+    question: Can I find contacts by title, department or company size?
+  - id: subscribeContact
+    intent: Subscribe a purchased contact
+    question: How do I subscribe a contact I've already purchased?
+  - id: verifySubscribe
+    intent: Verify the contact subscription webhook
+    question: How do I confirm my contact subscription webhook is working?
+  phrasing_ops: 7
   slug: adapt-io-contact-api
 - baseURL: https://api.adapt.io/v3
   baseurl_source: declared
   description: The contribution API from Adapt — 1 operation(s) for contribution.
   name: Adapt Contribution API
+  phrasing_intents:
+  - id: saveInstantlyEmailValidationStatusRequest
+    intent: Save Instantly email validation status
+    question: How do I store the email validation status from Instantly?
+  phrasing_ops: 1
   slug: adapt-io-contribution-api
 - baseURL: https://api.adapt.io/v3
   baseurl_source: declared
   description: The email API from Adapt — 2 operation(s) for email.
   name: Adapt Email API
+  phrasing_intents:
+  - id: findEmail
+    intent: Find a person's email from name and domain
+    question: Can I find a person's email address from just their first name, last name and company domain?
+  - id: findLNEmail
+    intent: Find an email from a LinkedIn profile
+    question: Can I find someone's email from their LinkedIn profile URL?
+  phrasing_ops: 2
   slug: adapt-io-email-api
 - baseURL: https://api.adapt.io/v3
   baseurl_source: declared
   description: The emailid API from Adapt — 6 operation(s) for emailid.
   name: Adapt Emailid API
+  phrasing_intents:
+  - id: enrich
+    intent: Enrich a single email address
+    question: How do I get the first name, title and department for one email address?
+  - id: enrichBulk
+    intent: Enrich many email addresses
+    question: Can I enrich a whole list of email addresses at once?
+  - id: find
+    intent: Find an email from a person and company
+    question: How do I find the email address of someone at a company from their first and last name?
+  - id: findBulkEmail
+    intent: Find many emails from people and companies
+    question: Can I find several email addresses from a list of people and company domains?
+  - id: get
+    intent: Get an email address by contact ID
+    question: How do I get an email address when I have the contact ID?
+  - id: getContactFromLiURL
+    intent: Get contact details from a social profile URL
+    question: How do I get a person's contact details from their LinkedIn profile URL?
+  phrasing_ops: 6
   slug: adapt-io-emailid-api
 - baseURL: https://api.adapt.io/v3
   baseurl_source: declared
   description: The filter API from Adapt — 3 operation(s) for filter.
   name: Adapt Filter API
+  phrasing_intents:
+  - id: getCompanyId
+    intent: Search contacts by company
+    question: How do I find the company ID for a given email address?
+  - id: getContactsByDomain
+    intent: Get contacts by domain
+    question: How do I pull all contacts for a specific company domain?
+  - id: searchContact
+    intent: Search contacts by title, department or level
+    question: How do I find contacts with a given title or department?
+  phrasing_ops: 3
   slug: adapt-io-filter-api
 - baseURL: https://api.adapt.io/v3
   baseurl_source: declared
   description: The health API from Adapt — 1 operation(s) for health.
   name: Adapt Health API
+  phrasing_intents:
+  - id: healthCheck
+    intent: Check the service health
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: adapt-io-health-api
 - baseURL: https://api.adapt.io/v3
   baseurl_source: declared
   description: The webhooks API from Adapt — 2 operation(s) for webhooks.
   name: Adapt Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Subscribe a contact to a webhook
+    question: How do I get notified when a contact is added or updated?
+  - id: updateWebhook
+    intent: Update a webhook subscription
+    question: Can I change the URL a contact's webhook posts to?
+  phrasing_ops: 2
   slug: adapt-io-webhooks-api
 artifact_total: 48
 collections:
@@ -135,7 +229,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/adapt-io/capabilities/adapt-io-capability-edges.yml
-  title: ''
+  title: Adapt Business Capability Map
   type: CapabilityMap
   url: capabilities/adapt-io-capability-edges.yml
 - group: other
@@ -237,7 +331,7 @@ common:
   type: Product
   url: https://www.adapt.io/our-data
 - group: build
-  title: ''
+  title: Adapt Prospector Chrome Extension
   type: Extension
   url: https://chromewebstore.google.com/detail/adapt-prospector/lkfklokpfbpcmpdacencdkjncpojdgff
 - group: other
@@ -413,7 +507,7 @@ plans:
 - name: Adapt Price Estimates
   plan_count: 0
   slug: adapt-io-price-estimates
-random_paper: 27
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Adapt Rate Limits
@@ -432,14 +526,14 @@ rules:
   slug: adapt-io-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 51.6
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -447,9 +541,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.81
+    base: 51.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.63
+    uncapped: 51.84
   coverage:
     artifact_dirs: 38
     catalog_earned: 77.3
@@ -457,15 +551,15 @@ score:
     catalog_gap: 37.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 14.4
-    contract_quality: 51.7
+    contract_quality: 51.8
     developer_ergonomics: 61.7
     discoverability: 66.1
     operational_transparency: 19.0
-  previous_composite: 52.4
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -481,9 +575,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

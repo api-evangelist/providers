@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.2
-  scored_at: '2026-12-12'
+  score: 57.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 4
@@ -356,7 +360,7 @@ artifact_total: 67
 common:
 - group: other
   href: https://artifacts.apis.io/gradetv/capabilities/gradetv-capability-edges.yml
-  title: ''
+  title: Grade Business Capability Map
   type: CapabilityMap
   url: capabilities/gradetv-capability-edges.yml
 - group: agent
@@ -499,11 +503,11 @@ common:
   type: DataLicense
   url: data-license/gradetv-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://gradetv.net/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://gradetv.net/.well-known/skills/index.json
 created: '2026-09-05'
@@ -537,7 +541,7 @@ plans:
 - name: Grade Plans Pricing
   plan_count: 2
   slug: gradetv-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 4
   name: Grade Rate Limits
@@ -557,14 +561,14 @@ rules:
   slug: gradetv-rules
 score:
   band: strong
-  composite: 60.7
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: 6.51
@@ -574,7 +578,7 @@ score:
       weight: 0.1
     base: 51.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.73
+    uncapped: 60.97
   coverage:
     artifact_dirs: 33
     catalog_earned: 59.5
@@ -603,7 +607,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.4
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -619,9 +623,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -635,7 +639,7 @@ security:
 - kind: domain-security
   name: Grade Domain Security
   slug: gradetv-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Grade Vulnerability Disclosure
   slug: gradetv-vulnerability-disclosure

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -119,7 +123,7 @@ artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/ssearch-cc/capabilities/ssearch-cc-capability-edges.yml
-  title: ''
+  title: ssearch Business Capability Map
   type: CapabilityMap
   url: capabilities/ssearch-cc-capability-edges.yml
 - group: agent
@@ -231,7 +235,7 @@ overview: 'ssearch publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   ssearch''s developer surface includes documentation, getting-started guide, and 14 more developer resources.'
-random_paper: 8
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -247,14 +251,14 @@ rules:
   slug: ssearch-cc-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 29.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.04
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 8.2
+      score: 7.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -264,7 +268,7 @@ score:
       weight: 0.1
     base: 30.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.1
+    uncapped: 29.04
   coverage:
     artifact_dirs: 20
     catalog_earned: 60.8
@@ -286,7 +290,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.2
+  previous_composite: 29.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

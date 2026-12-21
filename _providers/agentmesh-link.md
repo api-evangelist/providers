@@ -18,6 +18,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: documented
@@ -34,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-12-12'
+  score: 44.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 1
@@ -164,7 +169,7 @@ artifact_total: 35
 common:
 - group: other
   href: https://artifacts.apis.io/agentmesh-link/capabilities/agentmesh-link-capability-edges.yml
-  title: ''
+  title: AgentMesh Business Capability Map
   type: CapabilityMap
   url: capabilities/agentmesh-link-capability-edges.yml
 - group: agent
@@ -173,11 +178,11 @@ common:
   type: AgenticAccess
   url: agentic-access/agentmesh-link-agentic-access.yml
 - group: company
-  title: ''
+  title: Platform (the registrable domain agentmesh.link has no DNS A record; app. is the only served host)
   type: Website
   url: https://app.agentmesh.link/
 - group: start
-  title: ''
+  title: Public developer portal (GitHub repository, by the provider's own description)
   type: DeveloperPortal
   url: https://github.com/lugdwei/AgentMesh-Public
 - group: docs
@@ -201,7 +206,7 @@ common:
   type: Login
   url: https://app.agentmesh.link/alpha/login
 - group: commercial
-  title: ''
+  title: Plans and prices on the homepage (no dedicated pricing page — /pricing 404s)
   type: Pricing
   url: https://app.agentmesh.link/
 - group: commercial
@@ -213,7 +218,7 @@ common:
   type: PrivacyPolicy
   url: https://app.agentmesh.link/privacy
 - group: build
-  title: ''
+  title: GitHub account (a personal account, not an organisation)
   type: GitHubOrganization
   url: https://github.com/lugdwei
 - group: agent
@@ -278,7 +283,7 @@ common:
   url: rate-limits/agentmesh-link-rate-limits.yml
 - group: start
   href: https://artifacts.apis.io/agentmesh-link/sandbox/agentmesh-link-sandbox.yml
-  title: ''
+  title: Interactive Swagger UI console at /docs (no separate test mode or sandbox host)
   type: Sandbox
   url: sandbox/agentmesh-link-sandbox.yml
 - group: design
@@ -312,7 +317,7 @@ common:
   type: DomainSecurity
   url: security/agentmesh-link-domain-security.yml
 - group: other
-  title: ''
+  title: Privacy requests channel (Privacy Policy, "Privacy requests") — harvest record in regulatory/agentmesh-link-regulatory-posture.yml
   type: DataSubjectRequest
   url: https://app.agentmesh.link/privacy
 created: '2026-09-19'
@@ -349,7 +354,7 @@ plans:
 - name: AgentMesh Price Estimates
   plan_count: 0
   slug: agentmesh-link-price-estimates
-random_paper: 3
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: AgentMesh Rate Limits
@@ -369,14 +374,14 @@ rules:
   slug: agentmesh-link-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 47.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 1.91
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 27.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -386,7 +391,7 @@ score:
       weight: 0.1
     base: 46.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.47
+    uncapped: 47.41
   coverage:
     artifact_dirs: 35
     catalog_earned: 51.5
@@ -394,7 +399,7 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: -0.1
   facets:
     access_clarity: 47.9
     contract_governance: 31.8
@@ -402,7 +407,7 @@ score:
     developer_ergonomics: 59.3
     discoverability: 71.7
     operational_transparency: 14.3
-  previous_composite: 51.8
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -418,9 +423,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -434,7 +439,7 @@ security:
 - kind: domain-security
   name: AgentMesh Domain Security
   slug: agentmesh-link-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: AgentMesh Vulnerability Disclosure
   slug: agentmesh-link-vulnerability-disclosure

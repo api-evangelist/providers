@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -523,7 +527,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/iso-new-england/capabilities/iso-new-england-capability-edges.yml
-  title: ''
+  title: ISO New England Business Capability Map
   type: CapabilityMap
   url: capabilities/iso-new-england-capability-edges.yml
 - group: agent
@@ -543,7 +547,7 @@ common:
   url: authentication/iso-new-england-authentication.yml
 - group: docs
   href: https://artifacts.apis.io/iso-new-england/openapi/_original/iso-new-england-web-services-openapi.yml
-  title: ''
+  title: ISO New England Web Services API v1.1 (derived)
   type: OpenAPI
   url: openapi/_original/iso-new-england-web-services-openapi.yml
 - group: docs
@@ -587,7 +591,7 @@ common:
   type: Conformance
   url: conformance/iso-new-england-conformance.yml
 - group: auth
-  title: ''
+  title: NERC and NPCC Compliance (mandatory reliability standards - no infosec certification is published)
   type: Compliance
   url: https://www.iso-ne.com/participate/rules-procedures/nerc-npcc
 - group: build
@@ -602,7 +606,7 @@ common:
   url: well-known/iso-new-england-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/iso-new-england/mcp/iso-new-england-mcp.yml
-  title: ''
+  title: Candidate MCP tool set derived from the OpenAPI (no server is published by ISO New England)
   type: X-MCPServerCandidate
   url: mcp/iso-new-england-mcp.yml
 - group: design
@@ -627,12 +631,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/iso-new-england/arazzo/iso-new-england-grid-snapshot.yml
-  title: ''
+  title: ISO New England grid snapshot
   type: Arazzo
   url: arazzo/iso-new-england-grid-snapshot.yml
 - group: design
   href: https://artifacts.apis.io/iso-new-england/arazzo/iso-new-england-price-spike-diagnosis.yml
-  title: ''
+  title: ISO New England price spike diagnosis
   type: Arazzo
   url: arazzo/iso-new-england-price-spike-diagnosis.yml
 - group: company
@@ -696,7 +700,7 @@ common:
   type: DeveloperPortal
   url: https://www.iso-ne.com/participate/support/web-services-data
 - group: start
-  title: ''
+  title: Requests to Access Software and Systems - the data-feeds access rule
   type: GettingStarted
   url: https://www.iso-ne.com/participate/applications-status-changes/access-software-systems#data-feeds
 - group: operate
@@ -708,15 +712,15 @@ common:
   type: Glossary
   url: https://www.iso-ne.com/participate/support/glossary-acronyms
 - group: operate
-  title: ''
+  title: Key Projects - the ISO's published forward work programme
   type: Roadmap
   url: https://www.iso-ne.com/committees/key-projects/
 - group: commercial
-  title: ''
+  title: Legal and Privacy (terms of use and website conditions)
   type: TermsOfService
   url: https://www.iso-ne.com/legal-privacy
 - group: commercial
-  title: ''
+  title: Legal and Privacy (cookies and website data collection)
   type: PrivacyPolicy
   url: https://www.iso-ne.com/legal-privacy
 - group: commercial
@@ -796,7 +800,7 @@ overview: 'ISO New England publishes 1 API contract, indexed on the [APIs.io](ht
 
 
   ISO New England''s developer surface includes authentication, code examples, changelog, developer portal, API reference, documentation, signup flow, and 40 more developer resources.'
-random_paper: 24
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -812,18 +816,18 @@ rules:
   slug: iso-new-england-rules
 score:
   band: developing
-  composite: 53.9
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.95
+      contribution: 1.26
       facet: regulatory
       mean: 13.2
-      score: 26.2
+      score: 21.6
       weight: 0.15
     base: 51.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.86
+    uncapped: 53.17
   coverage:
     artifact_dirs: 35
     catalog_earned: 46.0
@@ -831,7 +835,7 @@ score:
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.7
   facets:
     access_clarity: 44.7
     contract_governance: 33.3
@@ -846,7 +850,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.1
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -862,9 +866,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 26.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

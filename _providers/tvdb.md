@@ -14,7 +14,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -24,26 +24,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-12-12'
+  score: 24.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -51,7 +55,7 @@ agentic_access:
   operation_count: 67
   slug: tvdb-agentic-access
   summary_line: 67 operations · 2 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api4.thetvdb.com/v4
   baseurl_source: declared
@@ -198,7 +202,7 @@ apis:
   description: The User info API from TheTVDB — 2 operation(s) for user info.
   name: TheTVDB User info API
   slug: tvdb-user-info-api
-artifact_total: 269
+artifact_total: 270
 collections:
 - collection_type: open
   name: TVDB API V4 Artwork API
@@ -291,13 +295,71 @@ collections:
   name: TVDB API V4
   slug: open-tvdb
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://thetvdb.com/tos
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://thetvdb.com/privacy-policy
+- group: design
+  href: https://artifacts.apis.io/tvdb/rules/tvdb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tvdb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tvdb/rules/tvdb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tvdb-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/tvdb/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tvdb/data-model/tvdb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tvdb-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tvdb/errors/tvdb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tvdb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tvdb/conformance/tvdb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tvdb-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tvdb/hosts/tvdb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tvdb-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tvdb/integrations/tvdb-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tvdb-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tvdb/vendors/tvdb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tvdb-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tvdb/packages/tvdb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tvdb-packages.yml
 - group: build
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/thetvdb/overview
 - group: other
   href: https://artifacts.apis.io/tvdb/capabilities/tvdb-capability-edges.yml
-  title: ''
+  title: TheTVDB Business Capability Map
   type: CapabilityMap
   url: capabilities/tvdb-capability-edges.yml
 - group: operate
@@ -347,14 +409,6 @@ common:
   title: ''
   type: Support
   url: https://support.thetvdb.com/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://thetvdb.com/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://thetvdb.com/privacy
 - group: auth
   title: ''
   type: APIKeys
@@ -974,18 +1028,18 @@ modified: '2026-05-30'
 name: TheTVDB
 nav: Providers
 network: true
-overview: 'TheTVDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Artwork API, Artwork Statuses API, Artwork Types API, and 26 more. Tagged areas include Entertainment, Movies, Television, Media Metadata, and Public APIs.
+overview: 'TheTVDB publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Artwork API, Artwork Statuses API, Artwork Types API, and 26 more. Tagged areas include Entertainment, Movies, Television, Media Metadata, and Public APIs.
 
 
   The TheTVDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TheTVDB''s developer surface includes authentication, documentation, API reference, signup flow, pricing, support, tooling, and 14 more developer resources.'
+  TheTVDB''s developer surface includes authentication, documentation, API reference, signup flow, pricing, support, tooling, and 24 more developer resources.'
 plans:
 - name: TheTVDB Plans Pricing
   plan_count: 0
   slug: tvdb-plans-pricing
-random_paper: 12
+random_paper: 32
 rate_limits:
 - limit_count: 3
   name: TheTVDB Rate Limits
@@ -1016,14 +1070,14 @@ rules:
   slug: tvdb-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1031,40 +1085,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.23
+    base: 46.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.88
+    uncapped: 45.48
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 60.0
+    artifact_dirs: 36
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 3.6
   facets:
     access_clarity: 19.1
-    contract_governance: 27.3
-    contract_quality: 69.1
-    developer_ergonomics: 44.2
+    contract_governance: 31.8
+    contract_quality: 76.0
+    developer_ergonomics: 50.5
     discoverability: 66.1
     operational_transparency: 26.2
-  previous_composite: 42.1
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 29
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1079,6 +1136,10 @@ security:
   name: TheTVDB Domain Security
   slug: tvdb-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: series
+  slug: tvdb-series
 slug: tvdb
 tags:
 - Entertainment

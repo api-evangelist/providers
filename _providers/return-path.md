@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 11
 apis:
 - baseURL: https://api.everest.validity.com/api
@@ -146,7 +150,7 @@ common:
   type: TermsOfService
   url: https://www.validity.com/legal/terms-of-service/
 - group: start
-  title: ''
+  title: Everest API developer portal
   type: DeveloperPortal
   url: https://developer.everest.validity.com/
 - group: docs
@@ -158,11 +162,11 @@ common:
   type: APIReference
   url: https://developer.everest.validity.com/
 - group: build
-  title: ''
+  title: Everest by Validity public Postman workspace
   type: Postman
   url: https://www.postman.com/two50okay/workspace/everest-by-validity-s-public-workspace/overview
 - group: start
-  title: ''
+  title: Everest sign in
   type: Login
   url: https://everest.validity.com/login
 - group: auth
@@ -179,12 +183,12 @@ common:
   url: https://trust.validity.com/
 - group: auth
   href: https://artifacts.apis.io/return-path/security/return-path-trust-center.yml
-  title: ''
+  title: Trust Center (artifact)
   type: TrustCenter
   url: security/return-path-trust-center.yml
 - group: auth
   href: https://artifacts.apis.io/return-path/security/return-path-trust-center.yml
-  title: ''
+  title: Published compliance program (SOC 2, ISO 27001/27701)
   type: Compliance
   url: security/return-path-trust-center.yml
 - group: auth
@@ -194,7 +198,7 @@ common:
   url: security/return-path-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/return-path/security/return-path-vulnerability-disclosure.yml
-  title: ''
+  title: Security contact / disclosure
   type: Security
   url: security/return-path-vulnerability-disclosure.yml
 - group: auth
@@ -234,7 +238,7 @@ common:
   url: lifecycle/return-path-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/return-path/asyncapi/return-path-webhooks.yml
-  title: ''
+  title: Everest Universal Endpoint webhook surface
   type: Webhooks
   url: asyncapi/return-path-webhooks.yml
 - group: design
@@ -259,7 +263,7 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/return-path/llms/return-path-llms.txt
-  title: ''
+  title: llms.txt served by validity.com, the host that now serves Return Path
   type: LLMsTxt
   url: llms/return-path-llms.txt
 created: '2026-07-17'
@@ -310,24 +314,24 @@ rules:
   slug: return-path-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 42.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 39.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.56
+    uncapped: 41.99
   coverage:
     artifact_dirs: 29
     catalog_earned: 52.5
@@ -335,7 +339,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.6
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -343,7 +347,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 78.6
     operational_transparency: 35.7
-  previous_composite: 44.8
+  previous_composite: 44.6
   provenance:
     conformance: derived
     contracts:
@@ -362,13 +366,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/return-path/return-path-2026-08-17T081538.png
 security:
 - kind: authentication

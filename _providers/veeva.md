@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -161,7 +165,7 @@ apis:
   description: Veeva Vault Safety (pharmacovigilance) API for adverse event case intake from E2B files and Safety JSON, inbox item and imported case intake, intake status and E2B acknowledgement (ACK) retrieval, and
   name: Veeva Vault Safety API
   slug: veeva-vault-safety-api
-artifact_total: 94
+artifact_total: 99
 asyncapis:
 - description: ''
   name: Veeva Spark Messaging Webhooks
@@ -351,6 +355,10 @@ common:
   title: Veeva Vocabulary
   type: Vocabulary
   url: vocabulary/veeva-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.veeva.com/meet-veeva/partners/
 - group: build
   href: https://artifacts.apis.io/veeva/packages/veeva-packages.yml
   title: Veeva first-party packages
@@ -581,6 +589,17 @@ finops:
   slug: veeva-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/veeva.png
+integrations:
+- description: Bidirectional integration between Vault and Veeva CRM for commercial content lifecycle management and promotional material approval workflows.
+  name: Veeva CRM
+- description: Connect Vault document approval workflows with Salesforce opportunities, accounts, and contacts via REST API integration.
+  name: Salesforce
+- description: Synchronize quality events, deviations, and regulatory submissions between Vault and SAP ERP using REST API and Direct Data API.
+  name: SAP
+- description: Pre-built MuleSoft connectors for Vault REST API integration with enterprise middleware platforms and iPaaS solutions.
+  name: MuleSoft
+- description: Deploy Vault integrations on Azure using Logic Apps, Azure Functions, or Azure Data Factory with Vault REST API support.
+  name: Microsoft Azure
 json_schemas:
 - name: GetApiVersionAppSafetyImportNarrativeBatchImportidResponse
   property_count: 15
@@ -696,12 +715,12 @@ overview: 'Veeva publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Veeva catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Veeva''s developer surface includes signup flow, pricing, authentication, developer portal, documentation, getting-started guide, changelog, and 61 more developer resources.'
+  Veeva''s developer surface includes signup flow, pricing, authentication, developer portal, documentation, getting-started guide, changelog, and 62 more developer resources.'
 plans:
 - name: Veeva Plans Pricing
   plan_count: 1
   slug: veeva-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Veeva Rate Limits
@@ -744,14 +763,14 @@ rules:
   slug: veeva-spectral-rules
 score:
   band: exemplar
-  composite: 72.0
+  composite: 72.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.28
       facet: regulatory
       mean: 12.1
-      score: 18.8
+      score: 20.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -761,7 +780,7 @@ score:
       weight: 0.1
     base: 71.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.98
+    uncapped: 72.25
   coverage:
     artifact_dirs: 50
     catalog_earned: 79.8
@@ -769,7 +788,7 @@ score:
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
@@ -782,7 +801,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.4
+  previous_composite: 72.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -798,9 +817,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

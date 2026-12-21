@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.0
-  scored_at: '2026-12-12'
+  score: 61.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -432,7 +436,7 @@ arazzos:
 - description: Walk a team to its first project, list that project's files, and read one file's version history.
   name: Figma Snapshot Team Project Versions
   slug: figma-snapshot-team-project-versions-workflow
-artifact_total: 582
+artifact_total: 589
 asyncapis:
 - description: Figma Webhooks allow applications to receive real-time notifications when events occur in Figma files and projects. Webhooks are configured at the team level and send HTTP POST requests with JSON payl
   name: Figma Webhooks
@@ -639,7 +643,7 @@ common:
   url: https://www.figma.com/
 - group: other
   href: https://artifacts.apis.io/figma/capabilities/figma-capability-edges.yml
-  title: ''
+  title: Figma Business Capability Map
   type: CapabilityMap
   url: capabilities/figma-capability-edges.yml
 - group: operate
@@ -651,7 +655,7 @@ common:
   type: ContributionGuide
   url: https://github.com/figma/rest-api-spec/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/figma/rest-api-spec/blob/main/LICENSE
 - group: agent
@@ -795,62 +799,62 @@ common:
   url: https://www.postman.com/kinlaneapi/figma/overview
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-attach-dev-resource-to-node-workflow.yml
-  title: ''
+  title: Figma Attach Dev Resource to Node
   type: Arazzo
   url: arazzo/figma-attach-dev-resource-to-node-workflow.yml
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-audit-team-component-workflow.yml
-  title: ''
+  title: Figma Audit Team Component
   type: Arazzo
   url: arazzo/figma-audit-team-component-workflow.yml
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-audit-team-webhooks-workflow.yml
-  title: ''
+  title: Figma Audit Team Webhooks
   type: Arazzo
   url: arazzo/figma-audit-team-webhooks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-browse-project-file-comments-workflow.yml
-  title: ''
+  title: Figma Browse Project File Comments
   type: Arazzo
   url: arazzo/figma-browse-project-file-comments-workflow.yml
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-catalog-file-components-workflow.yml
-  title: ''
+  title: Figma Catalog File Components
   type: Arazzo
   url: arazzo/figma-catalog-file-components-workflow.yml
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-inventory-team-component-sets-workflow.yml
-  title: ''
+  title: Figma Inventory Team Component Sets
   type: Arazzo
   url: arazzo/figma-inventory-team-component-sets-workflow.yml
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-inventory-team-styles-workflow.yml
-  title: ''
+  title: Figma Inventory Team Styles
   type: Arazzo
   url: arazzo/figma-inventory-team-styles-workflow.yml
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-post-and-verify-comment-workflow.yml
-  title: ''
+  title: Figma Post and Verify Comment
   type: Arazzo
   url: arazzo/figma-post-and-verify-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-react-to-latest-comment-workflow.yml
-  title: ''
+  title: Figma React to Latest Comment
   type: Arazzo
   url: arazzo/figma-react-to-latest-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-render-file-node-images-workflow.yml
-  title: ''
+  title: Figma Render File Node Images
   type: Arazzo
   url: arazzo/figma-render-file-node-images-workflow.yml
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-report-library-usage-workflow.yml
-  title: ''
+  title: Figma Report Library Usage
   type: Arazzo
   url: arazzo/figma-report-library-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/figma/arazzo/figma-snapshot-team-project-versions-workflow.yml
-  title: ''
+  title: Figma Snapshot Team Project Versions
   type: Arazzo
   url: arazzo/figma-snapshot-team-project-versions-workflow.yml
 - group: company
@@ -987,8 +991,12 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/figma-vocabulary.yaml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.figma.com/partners/
+- group: agent
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/figma/community-resources
 - group: agent
@@ -1493,6 +1501,21 @@ finops:
   slug: figma-finops
   template: false
 image: https://cdn.sanity.io/images/599r6htc/regionalized/b08d37520f7d5ad8d6562975b5932dd2d9a862bb-1200x630.gif?w=1200&q=70&fit=max&auto=format
+integrations:
+- description: Receive Figma file update notifications and preview designs directly in Slack channels.
+  name: Slack
+- description: Embed Figma designs in Jira issues and link design tasks to development tickets.
+  name: Jira
+- description: Link Figma designs to pull requests and track design-to-code implementation.
+  name: GitHub
+- description: Connect Figma components to Storybook stories using Code Connect for design-code parity.
+  name: Storybook
+- description: Export designs from Figma to Zeplin for detailed developer handoff and style guides.
+  name: Zeplin
+- description: Version control and branching for Figma design files with Abstract integration.
+  name: Abstract
+- description: Share and preview Figma designs within Microsoft Teams conversations and channels.
+  name: Microsoft Teams
 json_schemas:
 - name: ActivityLogAction
   property_count: 2
@@ -2472,7 +2495,7 @@ overview: 'Figma publishes 4 API contracts, indexed on the [APIs.io](https://api
   The Figma catalog on APIs.io includes 1 event-driven AsyncAPI specification, 13 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Figma''s developer surface includes authentication, changelog, CLI, developer portal, documentation, API reference, YouTube channel, and 98 more developer resources.'
+  Figma''s developer surface includes authentication, changelog, CLI, developer portal, documentation, API reference, YouTube channel, and 99 more developer resources.'
 plans:
 - name: Figma Plans Pricing
   plan_count: 11
@@ -2480,7 +2503,7 @@ plans:
 - name: Figma Price Estimates
   plan_count: 0
   slug: figma-price-estimates
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 13
   name: Figma Rate Limits
@@ -2540,19 +2563,19 @@ scopes:
   summary_line: 31 scopes
 score:
   band: exemplar
-  composite: 76.9
+  composite: 76.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.1
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 42.4
       weight: 0.15
     - against: base
-      contribution: -2.22
+      contribution: -2.86
       facet: open_source
-      score: 53.8
+      score: 47.4
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -2562,7 +2585,7 @@ score:
       weight: 0.1
     base: 76.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.86
+    uncapped: 76.55
   coverage:
     artifact_dirs: 53
     catalog_earned: 90.0
@@ -2570,7 +2593,7 @@ score:
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: -0.3
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -2591,8 +2614,8 @@ score:
       reason: not_a_repo
   open_source:
     applies: true
-    score: 53.8
-  previous_composite: 75.4
+    score: 47.4
+  previous_composite: 76.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2608,9 +2631,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

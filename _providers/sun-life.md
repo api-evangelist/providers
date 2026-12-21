@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://api.dentaquest.com/FhirPatientAccess/v1
@@ -143,7 +147,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sun-life/capabilities/sun-life-capability-edges.yml
-  title: ''
+  title: Sun Life Business Capability Map
   type: CapabilityMap
   url: capabilities/sun-life-capability-edges.yml
 - group: other
@@ -257,7 +261,7 @@ common:
   type: GettingStarted
   url: https://www.dentaquest.com/en/interoperability-api
 - group: start
-  title: ''
+  title: Request DentaQuest API access
   type: SignUp
   url: https://dentaquest.logicmanager.com/incidents/?t=1241&p=215&k=F0E3BD92F157F9B73EDE82834286E7CEA4044134B39D92AC3EE7E56392194241
 - group: operate
@@ -323,7 +327,7 @@ common:
   url: data-model/sun-life-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/sun-life/mcp/sun-life-mcp.yml
-  title: ''
+  title: Candidate MCP tool list (derived, not provider-published)
   type: X-MCPServerCandidate
   url: mcp/sun-life-mcp.yml
 - group: agent
@@ -352,7 +356,7 @@ overview: 'Sun Life publishes 3 API contracts, indexed on the [APIs.io](https://
 
 
   Sun Life''s developer surface includes product news, documentation, API reference, getting-started guide, signup flow, support, authentication, and 37 more developer resources.'
-random_paper: 19
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -373,14 +377,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 42.4
+  composite: 41.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 2.05
       facet: regulatory
       mean: 16.6
-      score: 36.0
+      score: 30.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -390,7 +394,7 @@ score:
       weight: 0.1
     base: 40.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.38
+    uncapped: 41.52
   coverage:
     artifact_dirs: 26
     catalog_earned: 44.5
@@ -398,7 +402,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.9
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
@@ -419,7 +423,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.6
+  previous_composite: 42.4
   provenance:
     conformance: first-party
     contracts:
@@ -434,13 +438,15 @@ score:
     jurisdictions:
     - jurisdiction: US
       standard: hipaa
+    - jurisdiction: US
+      standard: us-core
     jurisdictions_satisfied: 1
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -25,7 +25,7 @@ agent_readiness:
     auth_clarity: served
     cli: half
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.3
-  scored_at: '2026-12-12'
+  score: 57.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.brale.xyz
@@ -224,7 +228,7 @@ common:
   url: https://www.brale.xyz/
 - group: other
   href: https://artifacts.apis.io/brale/capabilities/brale-capability-edges.yml
-  title: ''
+  title: Brale Business Capability Map
   type: CapabilityMap
   url: capabilities/brale-capability-edges.yml
 - group: build
@@ -233,7 +237,7 @@ common:
   url: https://www.postman.com/kinlaneapi/brale/overview
 - group: other
   href: https://artifacts.apis.io/brale/a2a/brale-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/brale-a2a.yml
 - group: docs
@@ -288,11 +292,6 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/brale-xyz/brale-api/overview
-- group: docs
-  href: https://artifacts.apis.io/brale/openapi/_original/brale-openapi-original.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/brale-openapi-original.yml
 - group: auth
   href: https://artifacts.apis.io/brale/authentication/brale-authentication.yml
   title: ''
@@ -437,11 +436,11 @@ common:
   type: DataLicense
   url: data-license/brale-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.brale.xyz/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://brale.xyz/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -470,7 +469,7 @@ overview: 'Brale publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Brale catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Brale''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 44 more developer resources.'
+  Brale''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 43 more developer resources.'
 plans:
 - name: Brale Plans Pricing
   plan_count: 15
@@ -478,7 +477,7 @@ plans:
 - name: Brale Price Estimates
   plan_count: 0
   slug: brale-price-estimates
-random_paper: 14
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -499,14 +498,14 @@ scopes:
   summary_line: 20 scopes · clientCredentials
 score:
   band: strong
-  composite: 66.3
+  composite: 66.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.57
+      contribution: 2.74
       facet: regulatory
       mean: 19.5
-      score: 36.6
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -516,7 +515,7 @@ score:
       weight: 0.1
     base: 64.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.28
+    uncapped: 66.46
   coverage:
     artifact_dirs: 42
     catalog_earned: 56.5
@@ -524,7 +523,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -532,7 +531,7 @@ score:
     developer_ergonomics: 76.2
     discoverability: 75.0
     operational_transparency: 57.1
-  previous_composite: 65.5
+  previous_composite: 66.3
   provenance:
     conformance: derived
     contracts:
@@ -547,9 +546,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 36.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

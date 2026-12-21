@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -131,7 +135,7 @@ overview: 'AI Cortex is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   AI Cortex''s developer surface includes authentication and 11 more developer resources.'
-random_paper: 22
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -146,19 +150,19 @@ rules:
     warn: 1
   slug: aic0rt3x-dev-rules
 score:
-  band: emerging
+  band: minimal
   composite: 11.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.69
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 10.5
       weight: 0.15
     base: 11.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.06
+    uncapped: 11.13
   coverage:
     artifact_dirs: 13
     catalog_earned: 39.5
@@ -185,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -178,7 +182,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/fitbit/capabilities/fitbit-capability-edges.yml
-  title: ''
+  title: Fitbit Business Capability Map
   type: CapabilityMap
   url: capabilities/fitbit-capability-edges.yml
 - group: design
@@ -297,91 +301,91 @@ common:
   type: Portal
   url: https://www.fitbit.com
 - group: start
-  title: ''
+  title: Fitbit Developer Portal
   type: Portal
   url: https://dev.fitbit.com/
 - group: docs
-  title: ''
+  title: Web API Reference
   type: Documentation
   url: https://dev.fitbit.com/build/reference/web-api/
 - group: docs
-  title: ''
+  title: Device API Reference (Fitbit OS SDK)
   type: Documentation
   url: https://dev.fitbit.com/build/reference/device-api/
 - group: start
-  title: ''
+  title: Getting Started with the Fitbit Web API
   type: GettingStarted
   url: https://dev.fitbit.com/getting-started/
 - group: docs
-  title: ''
+  title: OAuth 2.0 Authorization
   type: Documentation
   url: https://dev.fitbit.com/build/reference/web-api/authorization/
 - group: operate
-  title: ''
+  title: Troubleshooting Guide
   type: Support
   url: https://dev.fitbit.com/build/reference/web-api/troubleshooting-guide/
 - group: design
-  title: ''
+  title: Error Handling
   type: ErrorCodes
   url: https://dev.fitbit.com/build/reference/web-api/troubleshooting-guide/error-handling/
 - group: design
-  title: ''
+  title: HTTP Status Codes
   type: ErrorCodes
   url: https://dev.fitbit.com/build/reference/web-api/troubleshooting-guide/error-messages/
 - group: docs
-  title: ''
+  title: Intraday Access
   type: Documentation
   url: https://dev.fitbit.com/build/reference/web-api/intraday/
 - group: docs
-  title: ''
+  title: Subscriptions (Webhooks)
   type: Documentation
   url: https://dev.fitbit.com/build/reference/web-api/subscription/
 - group: start
-  title: ''
+  title: Application Management
   type: Signup
   url: https://dev.fitbit.com/apps/
 - group: build
-  title: ''
+  title: Fitbit GitHub Organization
   type: GitHubOrganization
   url: https://github.com/Fitbit
 - group: build
-  title: ''
+  title: Fitbit SDK Toolchain
   type: SDKs
   url: https://github.com/Fitbit/fitbit-sdk-toolchain
 - group: build
-  title: ''
+  title: create-fitbit-app
   type: SDKs
   url: https://github.com/Fitbit/create-fitbit-app
 - group: build
-  title: ''
+  title: Fitbit Developer Bridge
   type: Tools
   url: https://github.com/Fitbit/developer-bridge
 - group: build
-  title: ''
+  title: Fitbit SDK OAuth Sample
   type: CodeExamples
   url: https://github.com/Fitbit/sdk-oauth
 - group: build
-  title: ''
+  title: Fitbit SDK Heart Rate Meter Sample
   type: CodeExamples
   url: https://github.com/Fitbit/sdk-hr-meter
 - group: build
-  title: ''
+  title: Open Source Fitbit Apps
   type: CodeExamples
   url: https://github.com/Fitbit/ossapps
 - group: build
-  title: ''
+  title: Golden Gate (BLE IP stack)
   type: Tools
   url: https://github.com/Fitbit/golden-gate
 - group: build
-  title: ''
+  title: BitGatt (Android BLE state machine)
   type: Tools
   url: https://github.com/Fitbit/bitgatt
 - group: commercial
-  title: ''
+  title: Fitbit Premium
   type: Plans
   url: https://www.fitbit.com/global/us/products/premium
 - group: commercial
-  title: ''
+  title: Fitbit Devices at Google Store
   type: Pricing
   url: https://store.google.com/category/watches_trackers
 - group: company
@@ -393,15 +397,15 @@ common:
   type: Twitter
   url: https://twitter.com/fitbit
 - group: operate
-  title: ''
+  title: Fitbit Help Center
   type: Support
   url: https://help.fitbit.com/
 - group: operate
-  title: ''
+  title: Fitbit Community
   type: Forums
   url: https://community.fitbit.com/
 - group: operate
-  title: ''
+  title: Fitbit Web API Development Forum
   type: Forums
   url: https://community.fitbit.com/t5/Web-API-Development/bd-p/dev
 - group: commercial
@@ -413,27 +417,27 @@ common:
   type: PrivacyPolicy
   url: https://www.fitbit.com/global/us/legal/privacy-policy
 - group: commercial
-  title: ''
+  title: Fitbit Platform Terms of Service
   type: TermsOfService
   url: https://dev.fitbit.com/legal/platform-terms-of-service/
 - group: docs
-  title: ''
+  title: Google Health API (Successor Platform)
   type: Documentation
   url: https://developers.google.com/health
 - group: docs
-  title: ''
+  title: Google Health API Migration Guide
   type: Documentation
   url: https://developers.google.com/health/migration
 - group: operate
-  title: ''
+  title: Google Health API Release Notes
   type: ChangeLog
   url: https://developers.google.com/health/release-notes
 - group: company
-  title: ''
+  title: Introducing the Next Phase of the Fitbit Web API
   type: Blog
   url: https://community.fitbit.com/t5/Web-API-Development/Introducing-the-next-phase-of-the-Fitbit-Web-API/td-p/5821061
 - group: company
-  title: ''
+  title: The Keyword — Fitbit Blog
   type: Blog
   url: https://blog.google/products/fitbit/
 - group: commercial
@@ -555,7 +559,7 @@ plans:
 - name: Fitbit Plans Pricing
   plan_count: 6
   slug: fitbit-plans-pricing
-random_paper: 26
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Fitbit Rate Limits
@@ -603,14 +607,14 @@ scopes:
   summary_line: 15 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.4
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 1.83
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 24.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -620,7 +624,7 @@ score:
       weight: 0.1
     base: 60.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.35
+    uncapped: 61.78
   coverage:
     artifact_dirs: 48
     catalog_earned: 71.8
@@ -628,7 +632,7 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -0.6
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
@@ -641,7 +645,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.2
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -657,9 +661,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

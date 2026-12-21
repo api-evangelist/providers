@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: An OAuth-protected Model Context Protocol server RunBuggy operates on its application host. Discovered by probe — it is not referenced from the public developer documentation. tools/list returns 401 i
@@ -55,26 +59,111 @@ apis:
   baseurl_source: contract
   description: Companies operations.
   name: RunBuggy Companies API
+  phrasing_intents:
+  - id: getCompaniesThatAuthorizedCompanyUsingGET
+    intent: List companies that authorized the user
+    question: Which companies have authorized my account?
+  - id: getCompaniesThatAuthorizedCompanyIdByUserIdUsingGET
+    intent: List companies that authorized a user
+    question: Which companies authorized a given user?
+  phrasing_ops: 2
   slug: runbuggy-companies-api
 - baseURL: https://ng-staging.runbuggy.com/staging/api
   baseurl_source: declared
   description: The Order operations.
   name: RunBuggy Orders API
+  phrasing_intents:
+  - id: createOrderUsingPOST
+    intent: Place a vehicle transfer order
+    question: How do I transfer a car from one owner to another?
+  - id: findOrderPaginatedUsingGET
+    intent: List vehicle transfer orders
+    question: Which vehicle transfer orders have been placed?
+  - id: getOrderUsingGET
+    intent: Retrieve a vehicle transfer order
+    question: What are the details of one transfer order?
+  - id: patchOrderUsingPATCH
+    intent: Update an order's notes or labels
+    question: Can I add notes to an order after placing it?
+  - id: cancelOrderUsingPOST
+    intent: Cancel a vehicle transfer order
+    question: Can I cancel a transfer order that hasn't shipped yet?
+  - id: replaceOrderUsingPOST
+    intent: Cancel and replace a transfer order
+    question: Can I cancel an old transfer order and place a new one with the same vehicles?
+  - id: getFullOrderWithIdUsingGET
+    intent: Get an order with full vehicle transfers
+    question: Can I see every vehicle transfer included in an order?
+  - id: getPaginatedFullOrdersUsingGET
+    intent: Search expanded transfer orders
+    question: Which vehicle transfer orders were placed in a date range?
+  phrasing_ops: 10
   slug: runbuggy-orders-api
 - baseURL: https://ng-staging.runbuggy.com/staging/api
   baseurl_source: declared
   description: The Token API from RunBuggy — 1 operation(s) for token.
   name: RunBuggy Token API
+  phrasing_intents:
+  - id: login
+    intent: Get a bearer token for the API
+    question: How do I get a bearer token to call the Runbuggy API?
+  phrasing_ops: 1
   slug: runbuggy-token-api
 - baseURL: https://ng-staging.runbuggy.com/staging/api
   baseurl_source: declared
   description: The Vehicle Transfer Order operations.
   name: RunBuggy Vehicle Transfer Orders API
+  phrasing_intents:
+  - id: findVehicleTransferOrdersPaginatedUsingGET
+    intent: List vehicle transfer orders
+    question: Which vehicle transfer orders have been created?
+  - id: getVehicleTransferOrderUsingGET
+    intent: Get a vehicle transfer order
+    question: What are the details of one vehicle transfer order?
+  - id: updateVehicleTransferOrderUsingPATCH
+    intent: Update a vehicle transfer order
+    question: Can I change the directions on a vehicle transfer order?
+  - id: getExpandedUsingGET
+    intent: Get a transfer order with its vehicle
+    question: Can I see the vehicle details along with a transfer order?
+  - id: findVehicleTransferOrdersExpandedPaginatedUsingGET
+    intent: List expanded vehicle transfer orders
+    question: Can I page through transfer orders with vehicle details?
+  - id: createGatePassUsingPOST
+    intent: Create a gate pass
+    question: How do I generate a gate pass for a vehicle transfer?
+  - id: getGatePassesUsingGET
+    intent: List gate passes on a transfer order
+    question: What gate passes are attached to a transfer order?
+  - id: addGatePassUsingPOST
+    intent: Add a gate pass to a transfer order
+    question: Can I attach a gate pass file to a transfer order?
+  phrasing_ops: 9
   slug: runbuggy-vehicle-transfer-orders-api
 - baseURL: https://ng-staging.runbuggy.com/staging/api
   baseurl_source: declared
   description: Webhook operations.
   name: RunBuggy Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Register a webhook URL
+    question: How do I receive order events by posting to my own URL?
+  - id: getWebhooksPaginated
+    intent: List webhooks
+    question: Which webhooks are registered for my account?
+  - id: testWebhook
+    intent: Send a test event to a webhook
+    question: Can I send a test event to a webhook I registered?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What URL and authorization does a specific webhook use?
+  - id: patchWebhook
+    intent: Update a webhook URL
+    question: Can I change the URL a webhook posts to?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events?
+  phrasing_ops: 6
   slug: runbuggy-webhooks-api
 artifact_total: 23
 asyncapis:
@@ -100,7 +189,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/runbuggy/capabilities/runbuggy-capability-edges.yml
-  title: ''
+  title: RunBuggy Business Capability Map
   type: CapabilityMap
   url: capabilities/runbuggy-capability-edges.yml
 - group: other
@@ -288,7 +377,7 @@ overview: 'RunBuggy publishes 3 API contracts, indexed on the [APIs.io](https://
 
 
   RunBuggy''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 30 more developer resources.'
-random_paper: 15
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -309,14 +398,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 48.3
+  composite: 48.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.34
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 30.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -326,7 +415,7 @@ score:
       weight: 0.1
     base: 46.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.26
+    uncapped: 48.15
   coverage:
     artifact_dirs: 35
     catalog_earned: 44.5
@@ -334,7 +423,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.1
   facets:
     access_clarity: 19.1
     contract_governance: 18.2
@@ -348,7 +437,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.6
+  previous_composite: 48.3
   provenance:
     conformance: derived
     contracts:
@@ -363,9 +452,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

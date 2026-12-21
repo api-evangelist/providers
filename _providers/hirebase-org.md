@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.hirebase.org
@@ -305,11 +309,11 @@ common:
   type: Pricing
   url: https://www.hirebase.org/pricing
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.hirebase.org/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.hirebase.org/.well-known/skills/index.json
 created: '2026-12-06'
@@ -331,17 +335,17 @@ plans:
 - name: Hirebase Plans Pricing
   plan_count: 6
   slug: hirebase-org-plans-pricing
-random_paper: 4
+random_paper: 8
 score:
   band: developing
-  composite: 40.8
+  composite: 40.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: -0.15
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 14.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -349,9 +353,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.74
+    base: 41.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.83
+    uncapped: 40.91
   coverage:
     artifact_dirs: 19
     catalog_earned: 44.0
@@ -359,10 +363,11 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
-    contract_quality: 52.6
+    contract_quality: 52.7
     developer_ergonomics: 45.8
     discoverability: 64.3
     operational_transparency: 21.4
@@ -372,6 +377,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 40.8
   provenance:
     contracts:
       callable: 0.0
@@ -384,9 +390,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

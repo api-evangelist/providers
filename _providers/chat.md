@@ -4,6 +4,6 @@ layout: provider
 name: chat
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 16
 slug: chat
 ---

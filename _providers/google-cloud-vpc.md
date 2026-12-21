@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-12-12'
+  score: 43.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 2
@@ -239,7 +243,7 @@ common:
   url: https://www.google.com/
 - group: other
   href: https://artifacts.apis.io/google-cloud-vpc/capabilities/google-cloud-vpc-capability-edges.yml
-  title: ''
+  title: Google Cloud VPC Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-vpc-capability-edges.yml
 - group: agent
@@ -284,6 +288,10 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/json-ld.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: company
   title: ''
   type: Blog
@@ -319,7 +327,7 @@ overview: 'Google Cloud VPC publishes 6 API contracts, indexed on the [APIs.io](
   The Google Cloud VPC catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud VPC''s developer surface includes CLI, changelog, sandbox, documentation, authentication, getting-started guide, pricing, and 34 more developer resources.'
+  Google Cloud VPC''s developer surface includes CLI, changelog, sandbox, documentation, authentication, getting-started guide, pricing, and 35 more developer resources.'
 plans:
 - name: Google Cloud VPC Plans Pricing
   plan_count: 23
@@ -327,7 +335,7 @@ plans:
 - name: Google Cloud VPC Price Estimates
   plan_count: 0
   slug: google-cloud-vpc-price-estimates
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 3
   name: Google Cloud VPC Rate Limits
@@ -363,14 +371,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 67.9
+  composite: 68.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 3.38
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 37.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -380,7 +388,7 @@ score:
       weight: 0.1
     base: 65.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.88
+    uncapped: 68.08
   coverage:
     artifact_dirs: 38
     catalog_earned: 89.2
@@ -388,7 +396,7 @@ score:
     catalog_gap: 25.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.2
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
@@ -396,7 +404,7 @@ score:
     developer_ergonomics: 67.4
     discoverability: 80.0
     operational_transparency: 78.6
-  previous_composite: 66.8
+  previous_composite: 67.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,9 +419,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Air Products and Chemicals provides industrial, specialty, and process gases including hydrogen, helium, nitrogen, oxygen, argon, and carbon dioxide. The company also offers gas generation equipment, '
@@ -76,65 +80,65 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/air-products
 - group: company
-  title: ''
+  title: Air Products Website
   type: Website
   url: https://www.airproducts.com/
 - group: docs
-  title: ''
+  title: Air Products Industrial Gases
   type: Documentation
   url: https://www.airproducts.com/gases
 - group: docs
-  title: ''
+  title: Air Products Hydrogen Solutions
   type: Documentation
   url: https://www.airproducts.com/hydrogen
 - group: start
-  title: ''
+  title: Air Products Investor Relations
   type: Portal
   url: https://investors.airproducts.com/
 - group: docs
-  title: ''
+  title: Air Products Sustainability
   type: Documentation
   url: https://www.airproducts.com/company/sustainability
 - group: commercial
-  title: ''
+  title: Air Products Privacy Notice
   type: PrivacyPolicy
   url: https://www.airproducts.com/privacy-notice
 - group: start
-  title: ''
+  title: Air Products Careers
   type: Portal
   url: https://www.airproducts.com/careers
 - group: operate
-  title: ''
+  title: Air Products Customer Support
   type: Support
   url: https://www.airproducts.com/customer-support
 - group: company
-  title: ''
+  title: Air Products News Center
   type: Blog
   url: https://www.airproducts.com/company/news-center
 - group: commercial
-  title: ''
+  title: Air Products Terms and Conditions
   type: TermsOfService
   url: https://www.airproducts.com/legal-documents/air-products-terms-and-conditions
 - group: start
-  title: ''
+  title: MyAirProducts Sign In
   type: Login
   url: https://account.airproducts.com/login
 - group: docs
-  title: ''
+  title: Air Products Smart Technology
   type: Documentation
   url: https://www.airproducts.com/services/smart-technology
 - group: auth
-  title: ''
+  title: Air Products ISO Certifications
   type: Compliance
   url: https://www.airproducts.com/company/sustainability/certifications
 - group: design
   href: https://artifacts.apis.io/air-products-and-chemicals/conformance/air-products-and-chemicals-conformance.yml
-  title: ''
+  title: Air Products Conformance Record
   type: Conformance
   url: conformance/air-products-and-chemicals-conformance.yml
 - group: agent
   href: https://artifacts.apis.io/air-products-and-chemicals/llms/air-products-and-chemicals-llms.txt
-  title: ''
+  title: Air Products llms.txt
   type: LLMsTxt
   url: llms/air-products-and-chemicals-llms.txt
 - group: other
@@ -265,7 +269,7 @@ press:
 - date: ''
   title: Air Products & Chemicals Inc. APD
   url: https://decarbonfuse.com/companies/air-products-chemicals-inc
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Air Products and Chemicals Rate Limits
@@ -284,18 +288,18 @@ rules:
   slug: air-products-and-chemicals-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 26.1
+  composite: 26.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.41
       facet: regulatory
       mean: 13.2
-      score: 14.8
+      score: 15.9
       weight: 0.15
     base: 25.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.13
+    uncapped: 26.29
   coverage:
     artifact_dirs: 22
     catalog_earned: 47.3
@@ -303,7 +307,7 @@ score:
     catalog_gap: 67.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 46.8
     contract_governance: 9.8
@@ -316,7 +320,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 26.2
+  previous_composite: 26.1
   provenance:
     conformance: first-party
   regulatory:
@@ -324,9 +328,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 14.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

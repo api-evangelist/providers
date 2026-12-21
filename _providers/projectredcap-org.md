@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The token-authenticated API built into each REDCap installation, used to move data to and from projects. External modules can add actions to it. It is one /api/ endpoint per installation; the host bel
@@ -199,25 +203,25 @@ plans:
 - name: REDCap (Vanderbilt) Plans Pricing
   plan_count: 1
   slug: projectredcap-org-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 0
   name: REDCap (Vanderbilt) Rate Limits
   slug: projectredcap-org-rate-limits
 score:
   band: thin
-  composite: 33.4
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.94
+      contribution: 1.91
       facet: regulatory
       mean: 12.1
-      score: 25.0
+      score: 24.8
       weight: 0.15
     base: 31.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.36
+    uncapped: 33.33
   coverage:
     artifact_dirs: 21
     catalog_earned: 43.0
@@ -239,7 +243,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.5
+  previous_composite: 33.4
   provenance:
     conformance: first-party
     mcp: unknown
@@ -248,9 +252,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 25.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -264,7 +268,7 @@ security:
 - kind: domain-security
   name: REDCap (Vanderbilt) Domain Security
   slug: projectredcap-org-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: REDCap (Vanderbilt) Trust Center
   slug: projectredcap-org-trust-center

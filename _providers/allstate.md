@@ -27,25 +27,33 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 14
 common:
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.allstate.com/
 - group: other
   href: https://artifacts.apis.io/allstate/hosts/allstate-hosts.yml
   title: ''
@@ -124,22 +132,6 @@ common:
   title: ''
   type: DataLicense
   url: data-license/allstate-data-license.yml
-coverage:
-  checked: '2026-09-01'
-  detail: The Allstate Developer Portal at developer.allstate.com is a credential wall that states "Log in to access the APIs" and declares itself a private computer facility, and it answers HTTP 200 with that same 30,309-byte login page for every path requested — including /openapi.json, /swagger.json, /api-docs and a control path that cannot exist — so no contract, reference or discovery document is reachable without partner credentials.
-  evidence:
-  - status: 200
-    url: https://developer.allstate.com/
-  - status: 200
-    url: https://developer.allstate.com/openapi.json
-  - status: 200
-    url: https://developer.allstate.com/.well-known/allstate-negative-control-7f3ab91c.json
-  - status: 404
-    url: https://www.allstate.com/.well-known/api-catalog
-  - status: 200
-    url: https://www.allstate.com/b2b/embedded-insurance
-  reason: partner-login
-  state: gated
 created: '2024-01-01'
 description: Allstate is a personal lines insurer in the United States offering auto, home, life, and other insurance products through agents, call centers, and direct channels. The Allstate Developer Portal provides partner APIs for agency management, policy quoting, claims integration, and telematics data exchange for authorized business partners.
 features:
@@ -169,7 +161,7 @@ network: true
 overview: 'Allstate is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Auto Insurance, Home Insurance, Life Insurance, and Personal Lines.
 
 
-  Allstate''s developer surface includes developer portal, support, engineering blog, and 14 more developer resources.'
+  Allstate''s developer surface includes documentation, developer portal, support, engineering blog, and 14 more developer resources.'
 plans:
 - name: Allstate Plans Pricing
   plan_count: 0
@@ -197,31 +189,31 @@ rate_limits:
   slug: allstate-rate-limits
 score:
   band: emerging
-  composite: 14.4
+  composite: 16.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -1.04
       facet: regulatory
       mean: 16.6
-      score: 7.0
+      score: 9.7
       weight: 0.15
-    base: 15.8
+    base: 17.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.36
+    uncapped: 16.63
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.2
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.3
+    developer_ergonomics: 25.6
     discoverability: 55.4
     operational_transparency: 4.8
   previous_composite: 14.4
@@ -232,9 +224,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 7.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

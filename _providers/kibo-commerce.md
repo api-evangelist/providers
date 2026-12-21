@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 989
   human_in_the_loop: 12
@@ -2067,6 +2071,17 @@ apis:
   baseurl_source: declared
   description: The LocationGroupConfiguration API from Kibo Commerce — 2 operation(s) for locationgroupconfiguration.
   name: Kibo Commerce Location Group Configuration API
+  phrasing_intents:
+  - id: getCommerceAdminLocationGroupConfigurationLocationByLocationCode
+    intent: Get a location group's configuration by location code
+    question: What does a specific location's group configuration allow, like returns and carriers?
+  - id: getCommerceAdminLocationGroupConfigurationByLocationGroupCode
+    intent: Get a location group's configuration by group code
+    question: How do I look up the configuration values for a location group using its group code?
+  - id: putCommerceAdminLocationGroupConfigurationByLocationGroupCode
+    intent: Set a location group's configuration
+    question: How do I set the default carrier and return settings for a location group?
+  phrasing_ops: 3
   slug: kibo-commerce-locationgroupconfiguration-api
 - baseURL: https://t1000000.sb.usc1.gcp.kibocommerce.com/api
   baseurl_source: declared
@@ -2201,6 +2216,32 @@ apis:
   baseurl_source: declared
   description: The Order API from Kibo Commerce — 91 operation(s) for order.
   name: Kibo Commerce Order API
+  phrasing_intents:
+  - id: putCommerceOrdersByOrderIdUpsertalternatecontact
+    intent: Add or update an alternate contact on an order
+    question: How do I add a secondary contact email to an order?
+  - id: deleteCommerceOrdersByOrderIdAdjustment
+    intent: Remove a general price adjustment from an order
+    question: How do I remove an adjustment I added to an order?
+  - id: putCommerceOrdersByOrderIdAdjustment
+    intent: Apply a general price adjustment to an order
+    question: How do I add a discount or fee to an order?
+  - id: deleteCommerceOrdersByOrderIdCouponsByCouponCode
+    intent: Remove a coupon from an order
+    question: How do I remove a coupon I applied to an order?
+  - id: putCommerceOrdersByOrderIdCouponsByCouponCode
+    intent: Apply a coupon to an order
+    question: How do I apply a discount coupon to an order?
+  - id: deleteCommerceOrdersByOrderIdAdjustmentHandling
+    intent: Remove a handling fee adjustment from an order
+    question: How do I remove a handling fee I added to an order?
+  - id: putCommerceOrdersByOrderIdAdjustmentHandling
+    intent: Apply a handling fee adjustment to an order
+    question: How do I add a handling fee to an order?
+  - id: postCommerceOrdersByOrderIdPackages
+    intent: Apply a package to an order
+    question: How do I add a physical package to an order?
+  phrasing_ops: 127
   slug: kibo-commerce-order-api
 - baseURL: https://t1000000.sb.usc1.gcp.kibocommerce.com/api
   baseurl_source: declared
@@ -2686,6 +2727,32 @@ apis:
   baseurl_source: declared
   description: The ProductAttributes API from Kibo Commerce — 9 operation(s) for productattributes.
   name: Kibo Commerce Product Attributes API
+  phrasing_intents:
+  - id: getCommerceCatalogAdminAttributedefinitionAttributesTyperules
+    intent: List attribute type rules
+    question: What type rules govern how attributes can be used?
+  - id: getCommerceCatalogAdminAttributedefinitionAttributesByAttributeFQNLocalizedContent
+    intent: Get all localized content for an attribute
+    question: How do I see every language version of an attribute's name and description?
+  - id: postCommerceCatalogAdminAttributedefinitionAttributesByAttributeFQNLocalizedContent
+    intent: Add a language version of an attribute
+    question: How do I add a name and description for an attribute in a new language?
+  - id: putCommerceCatalogAdminAttributedefinitionAttributesByAttributeFQNLocalizedContent
+    intent: Replace all localized content of a product attribute
+    question: How do I replace the localized names and descriptions of a product attribute in every language at once?
+  - id: deleteCommerceCatalogAdminAttributedefinitionAttributesByAttributeFQNLocalizedContentByLocaleCode
+    intent: Delete one language version of an attribute
+    question: How do I remove the name and description of an attribute in one language?
+  - id: getCommerceCatalogAdminAttributedefinitionAttributesByAttributeFQNLocalizedContentByLocaleCode
+    intent: Get one language version of an attribute
+    question: What is the name and description of an attribute in a single language?
+  - id: putCommerceCatalogAdminAttributedefinitionAttributesByAttributeFQNLocalizedContentByLocaleCode
+    intent: Update one language version of an attribute
+    question: How do I change the name of an attribute in one language?
+  - id: deleteCommerceCatalogAdminAttributedefinitionAttributesByAttributeFQN
+    intent: Delete a product attribute
+    question: How do I delete a product attribute I no longer use?
+  phrasing_ops: 24
   slug: kibo-commerce-productattributes-api
 - baseURL: https://t1000000.sb.usc1.gcp.kibocommerce.com/api
   baseurl_source: declared
@@ -4731,7 +4798,7 @@ common:
   url: https://www.kibocommerce.com/terms-of-service/
 - group: other
   href: https://artifacts.apis.io/kibo-commerce/capabilities/kibo-commerce-capability-edges.yml
-  title: ''
+  title: Kibo Commerce Business Capability Map
   type: CapabilityMap
   url: capabilities/kibo-commerce-capability-edges.yml
 - group: agent
@@ -4977,11 +5044,11 @@ common:
   type: DataLicense
   url: data-license/kibo-commerce-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.kibocommerce.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.kibocommerce.com/.well-known/skills/index.json
 created: '2026-10-18'
@@ -5378,7 +5445,7 @@ plans:
 - name: Kibo Commerce Plans Pricing
   plan_count: 6
   slug: kibo-commerce-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 9
   name: Kibo Commerce Rate Limits
@@ -5398,14 +5465,14 @@ rules:
   slug: kibo-commerce-rules
 score:
   band: exemplar
-  composite: 70.7
+  composite: 70.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -5413,9 +5480,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 64.02
+    base: 64.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.68
+    uncapped: 70.84
   coverage:
     artifact_dirs: 45
     catalog_earned: 89.8
@@ -5423,11 +5490,11 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.1
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 72.8
+    contract_quality: 72.9
     developer_ergonomics: 66.7
     discoverability: 83.3
     operational_transparency: 47.6
@@ -5437,7 +5504,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.3
+  previous_composite: 70.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -5452,9 +5519,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -5468,7 +5535,7 @@ security:
 - kind: domain-security
   name: Kibo Commerce Domain Security
   slug: kibo-commerce-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 slug: kibo-commerce
 tags:
 - Company

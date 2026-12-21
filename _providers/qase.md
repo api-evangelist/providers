@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - security
   trial: false
   try_now: true
 agent_readiness:
@@ -31,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -91,7 +96,7 @@ apis:
   description: Test suites that group and organize test cases.
   name: Qase Suites API
   slug: qase-suites-api
-artifact_total: 21
+artifact_total: 22
 collections:
 - collection_type: open
   name: Qase TestOps API v1 cases API
@@ -118,9 +123,14 @@ collections:
   name: Qase TestOps API v1
   slug: open-qase
 common:
+- group: auth
+  href: https://artifacts.apis.io/qase/security/qase-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/qase-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/qase/capabilities/qase-capability-edges.yml
-  title: ''
+  title: Qase Business Capability Map
   type: CapabilityMap
   url: capabilities/qase-capability-edges.yml
 - group: operate
@@ -132,7 +142,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/qase-tms/.github/blob/master/.github/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/qase-tms/specs/blob/master/LICENSE
 - group: agent
@@ -195,7 +205,7 @@ common:
   type: DataLicense
   url: data-license/qase-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/qase-tms/qase-quality-supervisor
 created: '2026-07-11'
@@ -220,12 +230,12 @@ overview: 'Qase publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Qase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Qase''s developer surface includes authentication, documentation, engineering blog, and 15 more developer resources.'
+  Qase''s developer surface includes authentication, documentation, engineering blog, and 16 more developer resources.'
 plans:
 - name: Qase Plans Pricing
   plan_count: 4
   slug: qase-plans-pricing
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 3
   name: Qase Rate Limits
@@ -245,14 +255,14 @@ rules:
   slug: qase-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 31.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.93
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 8.9
       weight: 0.15
     - against: base
       contribution: -2.04
@@ -267,15 +277,15 @@ score:
       weight: 0.1
     base: 35.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.3
+    uncapped: 31.75
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.4
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
@@ -286,7 +296,7 @@ score:
   open_source:
     applies: true
     score: 15.0
-  previous_composite: 30.3
+  previous_composite: 31.3
   provenance:
     agentic_access: derived
     contracts:
@@ -299,9 +309,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -312,6 +322,10 @@ security:
   name: Qase Authentication
   slug: qase-authentication
   summary_line: apiKey · 1 scheme
+- kind: domain-security
+  name: Qase Domain Security
+  slug: qase-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: qase
 tags:
 - Test Runs

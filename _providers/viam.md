@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 8
@@ -1250,7 +1254,7 @@ common:
   url: https://www.viam.com/
 - group: other
   href: https://artifacts.apis.io/viam/capabilities/viam-capability-edges.yml
-  title: ''
+  title: Viam Business Capability Map
   type: CapabilityMap
   url: capabilities/viam-capability-edges.yml
 - group: agent
@@ -1274,62 +1278,62 @@ common:
   url: https://www.postman.com/kinlaneapi/viam/overview
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-add-machine-with-part-workflow.yml
-  title: ''
+  title: Viam Add a Machine With a Part
   type: Arazzo
   url: arazzo/viam-add-machine-with-part-workflow.yml
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-arm-move-and-verify-workflow.yml
-  title: ''
+  title: Viam Arm Move and Verify
   type: Arazzo
   url: arazzo/viam-arm-move-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-bill-customer-location-workflow.yml
-  title: ''
+  title: Viam Bill a Customer Location
   type: Arazzo
   url: arazzo/viam-bill-customer-location-workflow.yml
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-curate-dataset-workflow.yml
-  title: ''
+  title: Viam Curate a Training Dataset
   type: Arazzo
   url: arazzo/viam-curate-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-data-pipeline-lifecycle-workflow.yml
-  title: ''
+  title: Viam Data Pipeline Lifecycle
   type: Arazzo
   url: arazzo/viam-data-pipeline-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-fragment-rollout-workflow.yml
-  title: ''
+  title: Viam Roll Out a Configuration Fragment
   type: Arazzo
   url: arazzo/viam-fragment-rollout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-machine-health-check-workflow.yml
-  title: ''
+  title: Viam Machine Health Check
   type: Arazzo
   url: arazzo/viam-machine-health-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-onboard-org-member-workflow.yml
-  title: ''
+  title: Viam Onboard an Organization Member
   type: Arazzo
   url: arazzo/viam-onboard-org-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-provision-fleet-workflow.yml
-  title: ''
+  title: Viam Provision a New Fleet
   type: Arazzo
   url: arazzo/viam-provision-fleet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-provision-smart-machine-workflow.yml
-  title: ''
+  title: Viam Provision a Smart Machine
   type: Arazzo
   url: arazzo/viam-provision-smart-machine-workflow.yml
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-saved-query-lifecycle-workflow.yml
-  title: ''
+  title: Viam Saved Query Lifecycle
   type: Arazzo
   url: arazzo/viam-saved-query-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/viam/arazzo/viam-train-and-monitor-model-workflow.yml
-  title: ''
+  title: Viam Train and Monitor an ML Model
   type: Arazzo
   url: arazzo/viam-train-and-monitor-model-workflow.yml
 - group: start
@@ -1337,175 +1341,175 @@ common:
   type: Portal
   url: https://www.viam.com
 - group: docs
-  title: ''
+  title: Viam Documentation
   type: Documentation
   url: https://docs.viam.com
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://docs.viam.com/dev/reference/apis/
 - group: docs
-  title: ''
+  title: SDKs
   type: Documentation
   url: https://docs.viam.com/sdks/
 - group: start
-  title: ''
+  title: Viam App
   type: Signup
   url: https://app.viam.com
 - group: start
-  title: ''
+  title: Viam Cloud Console
   type: Sandbox
   url: https://app.viam.com
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.viam.com/pricing
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://docs.viam.com/dev/reference/changelog/
 - group: operate
-  title: ''
+  title: Status
   type: StatusPage
   url: https://status.viam.com
 - group: docs
-  title: ''
+  title: Viam CLI
   type: Documentation
   url: https://docs.viam.com/manage/cli/
 - group: build
-  title: ''
+  title: Viam Robotics GitHub
   type: GitHubOrganization
   url: https://github.com/viamrobotics
 - group: other
-  title: ''
+  title: Viam API Protobuf Definitions
   type: Protobuf
   url: https://github.com/viamrobotics/api
 - group: build
-  title: ''
+  title: Viam RDK (viam-server, Go)
   type: SDKs
   url: https://github.com/viamrobotics/rdk
 - group: build
-  title: ''
+  title: Viam Micro-RDK (microcontroller, Rust)
   type: SDKs
   url: https://github.com/viamrobotics/micro-rdk
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/viamrobotics/viam-python-sdk
 - group: build
-  title: ''
+  title: TypeScript SDK
   type: SDKs
   url: https://github.com/viamrobotics/viam-typescript-sdk
 - group: build
-  title: ''
+  title: Rust SDK
   type: SDKs
   url: https://github.com/viamrobotics/viam-rust-sdk
 - group: build
-  title: ''
+  title: C++ SDK
   type: SDKs
   url: https://github.com/viamrobotics/viam-cpp-sdk
 - group: build
-  title: ''
+  title: Flutter SDK
   type: SDKs
   url: https://github.com/viamrobotics/viam-flutter-sdk
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/viamrobotics/viam-java-sdk
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/viamrobotics/viam-dotnet-sdk
 - group: build
-  title: ''
+  title: Svelte SDK
   type: SDKs
   url: https://github.com/viamrobotics/viam-svelte-sdk
 - group: build
-  title: ''
+  title: Viam Agent
   type: Tools
   url: https://github.com/viamrobotics/agent
 - group: build
-  title: ''
+  title: Viam Module Build GitHub Action
   type: Tools
   url: https://github.com/viamrobotics/build-action
 - group: build
-  title: ''
+  title: Upload Module to Registry
   type: Tools
   url: https://github.com/viamrobotics/upload-module
 - group: build
-  title: ''
+  title: Motion and Spatial Visualization
   type: Tools
   url: https://github.com/viamrobotics/visualization
 - group: build
-  title: ''
+  title: Sample Apps and Templates
   type: CodeExamples
   url: https://github.com/viamrobotics/samples
 - group: build
-  title: ''
+  title: Can Inspection Simulation (Tutorial)
   type: CodeExamples
   url: https://github.com/viamrobotics/can-inspection-simulation
 - group: build
-  title: ''
+  title: Inspection Module Starter (Tutorial)
   type: CodeExamples
   url: https://github.com/viamrobotics/inspection-module-starter
 - group: docs
-  title: ''
+  title: docs.viam.com source
   type: Documentation
   url: https://github.com/viamrobotics/docs
 - group: build
-  title: ''
+  title: Prime UI Library
   type: Tools
   url: https://github.com/viamrobotics/prime
 - group: build
-  title: ''
+  title: Three.js Viam Utilities
   type: Tools
   url: https://github.com/viamrobotics/three
 - group: start
-  title: ''
+  title: Viam Registry (modular components and ML models)
   type: Portal
   url: https://app.viam.com/registry
 - group: operate
-  title: ''
+  title: Viam Discord
   type: Forums
   url: https://discord.gg/viam
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.viam.com/blog
 - group: company
-  title: ''
+  title: Engineering Posts
   type: Blog
   url: https://www.viam.com/post
 - group: other
-  title: ''
+  title: Customer Stories
   type: CaseStudies
   url: https://www.viam.com/customers
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.viam.com/legal/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.viam.com/legal/privacy
 - group: auth
-  title: ''
+  title: Security
   type: TrustCenter
   url: https://www.viam.com/security
 - group: operate
-  title: ''
+  title: Contact
   type: Support
   url: https://www.viam.com/contact
 - group: company
-  title: ''
+  title: Viam on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/viamrobotics
 - group: company
-  title: ''
+  title: Viam on X
   type: Twitter
   url: https://twitter.com/viamrobotics
 - group: learn
-  title: ''
+  title: Viam on YouTube
   type: YouTube
   url: https://www.youtube.com/@ViamRobotics
 - group: commercial
@@ -1524,7 +1528,7 @@ common:
   type: FinOps
   url: finops/viam-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/viamrobotics/viam-agentic-kit
 created: '2026-05-25'
@@ -1629,7 +1633,7 @@ plans:
 - name: Viam Price Estimates
   plan_count: 0
   slug: viam-price-estimates
-random_paper: 9
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: Viam Rate Limits
@@ -1660,14 +1664,14 @@ rules:
   slug: viam-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.46
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 24.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1677,7 +1681,7 @@ score:
       weight: 0.1
     base: 59.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.51
+    uncapped: 59.96
   coverage:
     artifact_dirs: 27
     catalog_earned: 71.5
@@ -1685,7 +1689,7 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.5
   facets:
     access_clarity: 74.5
     contract_governance: 13.6
@@ -1693,7 +1697,7 @@ score:
     developer_ergonomics: 67.9
     discoverability: 62.5
     operational_transparency: 38.1
-  previous_composite: 58.6
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     contracts:
@@ -1706,9 +1710,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

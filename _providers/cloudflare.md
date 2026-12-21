@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 73.1
-  scored_at: '2026-12-12'
+  score: 73.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2606
   human_in_the_loop: 93
@@ -10125,6 +10129,32 @@ apis:
   baseurl_source: declared
   description: The Resource Sharing API from Cloudflare — 9 operation(s) for resource sharing.
   name: Cloudflare Resource Sharing API
+  phrasing_intents:
+  - id: shares-list
+    intent: List account resource shares
+    question: Which Cloudflare accounts have I shared resources with?
+  - id: share-create
+    intent: Share resources with another account
+    question: How do I share my DNS zone with another Cloudflare account?
+  - id: share-delete
+    intent: Delete a share
+    question: How do I stop sharing resources with another account?
+  - id: shares-get-by-id
+    intent: Get an account share
+    question: What resources and recipients does a particular share include?
+  - id: share-update
+    intent: Rename a share
+    question: Can I rename an existing resource share?
+  - id: share-excluded-recipients-list
+    intent: List accounts excluded from an org share
+    question: Which accounts are excluded from an organization-targeted share?
+  - id: share-excluded-recipient-create
+    intent: Exclude an account from an org share
+    question: How do I stop one account from receiving an organization-targeted share?
+  - id: share-excluded-recipients-update
+    intent: Set excluded accounts on an org share
+    question: How do I reconcile an organization-targeted share's excluded accounts?
+  phrasing_ops: 21
   slug: cloudflare-resource-sharing-api
 - baseURL: https://api.cloudflare.com
   baseurl_source: declared
@@ -13396,6 +13426,10 @@ apis:
     question: What did the AI Gateway reply for a log entry?
   phrasing_ops: 6
   slug: cloudflare-ai-gateway-logs-api
+- description: Agent utility routes (Base mainnet analysis, weather, web fetch and more) paid per call in USDC on Base mainnet via x402. Built by Beggar Bot and hosted on Cloudflare Workers.
+  name: Beggar Bot Agent Utilities
+  provenance: marketplace-listing
+  slug: beggar-bot-agent-utilities
 arazzos:
 - description: Create a zone IP access rule, list the rules, then remove it.
   name: Cloudflare Block IP Access Rule
@@ -13466,7 +13500,7 @@ arazzos:
 - description: Find a DNS record by name and update it if present, otherwise create it.
   name: Cloudflare Upsert DNS Record
   slug: cloudflare-upsert-dns-record-workflow
-artifact_total: 1162
+artifact_total: 1177
 asyncapis:
 - description: Cloudflare Notifications sends webhook events to configured endpoints when various alerts fire across your account. Webhooks deliver JSON payloads for events including DDoS attacks, SSL certificate ex
   name: Cloudflare Notifications Webhooks
@@ -13983,12 +14017,12 @@ common:
   url: https://www.cloudflare.com/
 - group: other
   href: https://artifacts.apis.io/cloudflare/capabilities/cloudflare-capability-edges.yml
-  title: ''
+  title: Cloudflare Business Capability Map
   type: CapabilityMap
   url: capabilities/cloudflare-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/cloudflare/a2a/cloudflare-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/cloudflare-a2a.yml
 - group: agent
@@ -14012,7 +14046,7 @@ common:
   type: Authentication
   url: authentication/cloudflare-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudflare/skills
 - group: build
@@ -14021,117 +14055,117 @@ common:
   url: https://www.postman.com/kinlaneapi/cloudflare/overview
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-block-ip-access-rule-workflow.yml
-  title: ''
+  title: Cloudflare Block IP Access Rule
   type: Arazzo
   url: arazzo/cloudflare-block-ip-access-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-configure-ssl-mode-workflow.yml
-  title: ''
+  title: Cloudflare Configure SSL Mode
   type: Arazzo
   url: arazzo/cloudflare-configure-ssl-mode-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-create-and-activate-zone-workflow.yml
-  title: ''
+  title: Cloudflare Create and Activate Zone
   type: Arazzo
   url: arazzo/cloudflare-create-and-activate-zone-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-create-dns-record-and-verify-workflow.yml
-  title: ''
+  title: Cloudflare Create DNS Record and Verify
   type: Arazzo
   url: arazzo/cloudflare-create-dns-record-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-create-firewall-rule-workflow.yml
-  title: ''
+  title: Cloudflare Create Firewall Rule
   type: Arazzo
   url: arazzo/cloudflare-create-firewall-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-create-load-balancer-workflow.yml
-  title: ''
+  title: Cloudflare Create Load Balancer
   type: Arazzo
   url: arazzo/cloudflare-create-load-balancer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-create-page-rule-workflow.yml
-  title: ''
+  title: Cloudflare Create Page Rule
   type: Arazzo
   url: arazzo/cloudflare-create-page-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-create-ruleset-with-rule-workflow.yml
-  title: ''
+  title: Cloudflare Create Ruleset with Rule
   type: Arazzo
   url: arazzo/cloudflare-create-ruleset-with-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-create-waf-override-workflow.yml
-  title: ''
+  title: Cloudflare Create WAF Override
   type: Arazzo
   url: arazzo/cloudflare-create-waf-override-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-deploy-worker-route-workflow.yml
-  title: ''
+  title: Cloudflare Deploy Worker Route
   type: Arazzo
   url: arazzo/cloudflare-deploy-worker-route-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-enable-universal-ssl-workflow.yml
-  title: ''
+  title: Cloudflare Enable Universal SSL
   type: Arazzo
   url: arazzo/cloudflare-enable-universal-ssl-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-provision-zone-with-dns-workflow.yml
-  title: ''
+  title: Cloudflare Provision Zone with DNS
   type: Arazzo
   url: arazzo/cloudflare-provision-zone-with-dns-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-purge-cache-workflow.yml
-  title: ''
+  title: Cloudflare Purge Cache
   type: Arazzo
   url: arazzo/cloudflare-purge-cache-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-replace-page-rule-workflow.yml
-  title: ''
+  title: Cloudflare Replace Page Rule
   type: Arazzo
   url: arazzo/cloudflare-replace-page-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-rotate-dns-record-workflow.yml
-  title: ''
+  title: Cloudflare Rotate DNS Record
   type: Arazzo
   url: arazzo/cloudflare-rotate-dns-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-rotate-load-balancer-workflow.yml
-  title: ''
+  title: Cloudflare Rotate Load Balancer
   type: Arazzo
   url: arazzo/cloudflare-rotate-load-balancer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-rotate-page-rule-workflow.yml
-  title: ''
+  title: Cloudflare Rotate Page Rule
   type: Arazzo
   url: arazzo/cloudflare-rotate-page-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-rotate-worker-route-workflow.yml
-  title: ''
+  title: Cloudflare Rotate Worker Route
   type: Arazzo
   url: arazzo/cloudflare-rotate-worker-route-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-rotate-worker-workflow.yml
-  title: ''
+  title: Cloudflare Rotate Worker
   type: Arazzo
   url: arazzo/cloudflare-rotate-worker-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-toggle-waf-setting-workflow.yml
-  title: ''
+  title: Cloudflare Toggle WAF Setting
   type: Arazzo
   url: arazzo/cloudflare-toggle-waf-setting-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-update-entrypoint-ruleset-workflow.yml
-  title: ''
+  title: Cloudflare Update Entrypoint Ruleset
   type: Arazzo
   url: arazzo/cloudflare-update-entrypoint-ruleset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-upload-custom-ssl-certificate-workflow.yml
-  title: ''
+  title: Cloudflare Upload Custom SSL Certificate
   type: Arazzo
   url: arazzo/cloudflare-upload-custom-ssl-certificate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cloudflare/arazzo/cloudflare-upsert-dns-record-workflow.yml
-  title: ''
+  title: Cloudflare Upsert DNS Record
   type: Arazzo
   url: arazzo/cloudflare-upsert-dns-record-workflow.yml
 - group: company
@@ -14267,11 +14301,11 @@ common:
   type: X
   url: https://x.com/CloudflareDev
 - group: build
-  title: ''
+  title: Terraform Provider
   type: SDKs
   url: https://developers.cloudflare.com/terraform/
 - group: build
-  title: ''
+  title: Pulumi Provider
   type: SDKs
   url: https://developers.cloudflare.com/pulumi/
 - group: build
@@ -14279,59 +14313,59 @@ common:
   type: CLI
   url: https://developers.cloudflare.com/workers/wrangler/
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/cloudflare/cloudflare-python
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/cloudflare/cloudflare-go
 - group: build
-  title: ''
+  title: TypeScript SDK (Stainless-generated)
   type: SDKs
   url: https://github.com/cloudflare/cloudflare-typescript
 - group: build
-  title: ''
+  title: Node.js SDK (npm)
   type: SDKs
   url: https://www.npmjs.com/package/cloudflare
 - group: build
-  title: ''
+  title: Python SDK (PyPI)
   type: SDKs
   url: https://pypi.org/project/cloudflare/
 - group: build
-  title: ''
+  title: Agents SDK (npm:agents)
   type: SDKs
   url: https://github.com/cloudflare/agents
 - group: build
-  title: ''
+  title: Agents SDK (npm)
   type: SDKs
   url: https://www.npmjs.com/package/agents
 - group: build
-  title: ''
+  title: workers-sdk (Wrangler CLI monorepo)
   type: GitHubRepository
   url: https://github.com/cloudflare/workers-sdk
 - group: build
-  title: ''
+  title: workerd (Workers runtime)
   type: GitHubRepository
   url: https://github.com/cloudflare/workerd
 - group: build
-  title: ''
+  title: workers-rs (Rust on Workers)
   type: GitHubRepository
   url: https://github.com/cloudflare/workers-rs
 - group: build
-  title: ''
+  title: quiche (QUIC / HTTP3)
   type: GitHubRepository
   url: https://github.com/cloudflare/quiche
 - group: build
-  title: ''
+  title: cloudflared (Tunnel client)
   type: GitHubRepository
   url: https://github.com/cloudflare/cloudflared
 - group: other
-  title: ''
+  title: Cloudflare Blog RSS
   type: RSS
   url: https://blog.cloudflare.com/rss/
 - group: other
-  title: ''
+  title: Developer Changelog RSS
   type: RSS
   url: https://developers.cloudflare.com/changelog/rss/index.xml
 - group: other
@@ -14342,60 +14376,64 @@ common:
   title: ''
   type: Documentation
   url: https://developers.cloudflare.com/products/
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://developers.cloudflare.com/fundamentals/reference/partners/
+- group: agent
+  title: MCP Server (monorepo)
   type: MCPServer
   url: https://github.com/cloudflare/mcp-server-cloudflare
 - group: agent
-  title: ''
+  title: Observability MCP
   type: MCPServer
   url: https://observability.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: Workers Bindings MCP
   type: MCPServer
   url: https://bindings.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: Workers Builds MCP
   type: MCPServer
   url: https://builds.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: Radar MCP
   type: MCPServer
   url: https://radar.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: DNS Analytics MCP
   type: MCPServer
   url: https://dns-analytics.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: AI Gateway MCP
   type: MCPServer
   url: https://ai-gateway.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: Browser Rendering MCP
   type: MCPServer
   url: https://browser.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: Logpush MCP
   type: MCPServer
   url: https://logpush.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: GraphQL MCP
   type: MCPServer
   url: https://graphql.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: CASB MCP
   type: MCPServer
   url: https://casb.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: Container Sandbox MCP
   type: MCPServer
   url: https://containers.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: Audit Logs MCP
   type: MCPServer
   url: https://auditlogs.mcp.cloudflare.com/mcp
 - group: agent
-  title: ''
+  title: DEM MCP
   type: MCPServer
   url: https://dex.mcp.cloudflare.com/mcp
 - group: agent
@@ -14440,67 +14478,67 @@ common:
   type: APIReference
   url: https://developers.cloudflare.com/ai-gateway/usage/providers/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudflare/security-audit-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudflare/moltworker
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudflare/vibesdk
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudflare/kitesurf
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudflare/cloudflare-os
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudflare/computer
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudflare/vinext
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudflare/nimbus
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudflare/artifact-fs
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudflare/polystella
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://cloudflare.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://developers.cloudflare.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://developers.cloudflare.com/.well-known/skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.cloudflare.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.cloudflare.com/.well-known/skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.cloudflare.com/.well-known/agent-skills/index.json
 created: 2024/04/14
@@ -14759,6 +14797,21 @@ graphqls:
   name: Cloudflare GraphQL API
   slug: cloudflare-graphql
 image: /assets/icons/cloudflare.png
+integrations:
+- Terraform provider for infrastructure as code
+- Pulumi provider for cloud engineering
+- GitHub Actions for CI/CD deployments
+- S3-compatible API for R2 storage
+- OpenAI-compatible API for Workers AI
+- Iceberg table format for R2 SQL analytic queries
+- Wrangler CLI for Workers, Containers, Artifacts development
+- Puppeteer, Playwright, Stagehand, and Chrome DevTools Protocol for Browser Run
+- SIEM and log management integrations via Logpush
+- 14+ remote MCP servers for AI agent access to Cloudflare control plane
+- Claude Managed Agents partnership with Anthropic (May 2026)
+- Claude Compliance API support in Cloudflare CASB (May 2026)
+- Deepgram speech-to-text models hosted on Workers AI
+- Stainless-generated SDKs (TypeScript v6.x, Go v7.x, Python)
 json_schemas:
 - name: aaa_audit_logs_response_collection
   property_count: 0
@@ -15565,18 +15618,18 @@ modified: '2026-05-22'
 name: Cloudflare
 nav: Providers
 network: true
-overview: 'Cloudflare publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 648 APIs, including Workers AI Clef Decision Models API, Waiting Room API, Workflows API, and 645 more. Tagged areas include AI Gateway, API Gateway, Artificial Intelligence, CDN, and Cloud.
+overview: 'Cloudflare publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 649 APIs, including Workers AI Clef Decision Models API, Waiting Room API, Workflows API, and 646 more. Tagged areas include AI Gateway, API Gateway, Artificial Intelligence, CDN, and Cloud.
 
 
   The Cloudflare catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 17 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Cloudflare''s developer surface includes signup flow, API reference, authentication, developer portal, getting-started guide, engineering blog, pricing, and 157 more developer resources.'
+  Cloudflare''s developer surface includes signup flow, API reference, authentication, developer portal, getting-started guide, engineering blog, pricing, and 158 more developer resources.'
 plans:
 - name: Cloudflare Plans Pricing
   plan_count: 6
   slug: cloudflare-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Cloudflare Rate Limits
@@ -15631,14 +15684,14 @@ rules:
   slug: cloudflare-spectral-rules
 score:
   band: exemplar
-  composite: 83.0
+  composite: 83.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.52
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 31.9
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -15646,21 +15699,21 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 75.6
+    base: 75.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.97
+    uncapped: 83.55
   coverage:
-    artifact_dirs: 55
+    artifact_dirs: 57
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.5
   facets:
     access_clarity: 83.0
     contract_governance: 45.5
-    contract_quality: 82.1
+    contract_quality: 82.2
     developer_ergonomics: 91.3
     discoverability: 73.3
     operational_transparency: 57.1
@@ -15669,7 +15722,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 82.9
+  previous_composite: 83.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -15685,9 +15738,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

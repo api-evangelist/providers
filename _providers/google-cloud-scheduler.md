@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -272,6 +276,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/json-ld.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 created: '2026-03-13'
 description: Google Cloud Scheduler is a fully managed enterprise-grade cron job scheduler. It allows you to schedule virtually any job, including batch, big data jobs, cloud infrastructure operations, and more. Cloud Scheduler reliably sends requests to HTTP endpoints, Pub/Sub topics, or App Engine applications on a recurring schedule, with automatic retries in case of failure and configurable retry policies.
 finops:
@@ -299,12 +307,12 @@ overview: 'Google Cloud Scheduler is listed with 1 API on the [APIs.io](https://
   The Google Cloud Scheduler catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Scheduler''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, support, and 36 more developer resources.'
+  Google Cloud Scheduler''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, support, and 37 more developer resources.'
 plans:
 - name: Google Cloud Scheduler Plans Pricing
   plan_count: 2
   slug: google-cloud-scheduler-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: Google Cloud Scheduler Rate Limits
@@ -340,14 +348,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 68.7
+  composite: 68.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -357,7 +365,7 @@ score:
       weight: 0.1
     base: 65.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.72
+    uncapped: 68.88
   coverage:
     artifact_dirs: 35
     catalog_earned: 79.2
@@ -365,7 +373,7 @@ score:
     catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -373,7 +381,7 @@ score:
     developer_ergonomics: 78.5
     discoverability: 73.2
     operational_transparency: 71.4
-  previous_composite: 67.8
+  previous_composite: 68.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -389,9 +397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

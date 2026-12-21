@@ -34,7 +34,7 @@ name: LICENSE.md
 nav: Providers
 network: true
 overview: LICENSE.md is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Compliance, Legal, Licensing, Open Source, and SPDX.
-random_paper: 13
+random_paper: 33
 screenshot: https://apis.io/screenshots/license-md/license-md-2026-06-20T184504.png
 security:
 - kind: domain-security

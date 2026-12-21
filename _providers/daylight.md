@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Daylight's partner/product API surface at api.daylight.ai, protected by OAuth2 / OpenID Connect (Bearer token, authorization server at auth.app.daylight.ai). Access is authenticated (returns 401 witho
@@ -92,6 +96,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://daylight.ai/privacy-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://daylight.ai/daylight-integrations
 - group: agent
   href: https://artifacts.apis.io/daylight/mcp/daylight-mcp.yml
   title: ''
@@ -163,7 +171,7 @@ network: true
 overview: 'Daylight is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Managed Detection and Response, and MDR.
 
 
-  Daylight''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, and 15 more developer resources.'
+  Daylight''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, and 16 more developer resources.'
 random_paper: 14
 scopes:
 - name: Daylight Scopes
@@ -172,18 +180,18 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: emerging
-  composite: 22.6
+  composite: 22.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.63
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 32.6
       weight: 0.15
     base: 19.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.6
+    uncapped: 22.5
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -199,7 +207,7 @@ score:
     developer_ergonomics: 18.6
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 22.7
+  previous_composite: 22.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -208,9 +216,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

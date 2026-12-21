@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -468,7 +472,7 @@ common:
   url: overlays/athenahealth-medicationrequest-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/athenahealth/capabilities/athenahealth-capability-edges.yml
-  title: ''
+  title: athenahealth Business Capability Map
   type: CapabilityMap
   url: capabilities/athenahealth-capability-edges.yml
 - group: operate
@@ -476,7 +480,7 @@ common:
   type: IssueTracker
   url: https://github.com/athenahealth/aone-fhir-subscriptions/issues
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/athenahealth/aone-fhir-subscriptions/blob/main/LICENSE
 - group: auth
@@ -555,55 +559,55 @@ common:
   type: OAuthScopes
   url: scopes/athenahealth-scopes.yml
 - group: start
-  title: ''
+  title: athenahealth Homepage
   type: Portal
   url: https://www.athenahealth.com/
 - group: docs
-  title: ''
+  title: APIs at athenahealth
   type: Documentation
   url: https://docs.athenahealth.com/api/
 - group: docs
-  title: ''
+  title: Welcome to APIs at athenahealth
   type: Documentation
   url: https://docs.athenahealth.com/api/guides/overview
 - group: start
-  title: ''
+  title: athenahealth Developer Portal
   type: Portal
   url: https://mydata.athenahealth.com/access-the-apis
 - group: start
-  title: ''
+  title: API Solutions Sandbox
   type: Sandbox
   url: https://docs.athenahealth.com/api/sandbox
 - group: docs
-  title: ''
+  title: athenaOne Environments
   type: Documentation
   url: https://docs.athenahealth.com/api/guides/athenaone-environments
 - group: docs
-  title: ''
+  title: FHIR Base URLs
   type: Documentation
   url: https://docs.athenahealth.com/api/guides/base-fhir-urls
 - group: docs
-  title: ''
+  title: Onboarding Overview
   type: Documentation
   url: https://docs.athenahealth.com/api/guides/onboarding-overview
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://docs.athenahealth.com/api/support
 - group: company
-  title: ''
+  title: athenahealth Knowledge Hub
   type: Blog
   url: https://www.athenahealth.com/knowledge-hub
 - group: other
-  title: ''
+  title: athenahealth GitHub
   type: Source
   url: https://github.com/athenahealth
 - group: docs
-  title: ''
+  title: Athena Core FHIR Implementation Guide
   type: Documentation
   url: https://fhir.athena.io/athenacoreext/index.html
 - group: docs
-  title: ''
+  title: R4 API Documentation
   type: Documentation
   url: https://mydata.athenahealth.com/fhirapidoc/r4
 - group: commercial
@@ -632,23 +636,23 @@ common:
   type: Spectral
   url: rules/athenahealth-rules.yml
 - group: build
-  title: ''
+  title: MDP API Samples
   type: Examples
   url: https://github.com/athenahealth/mdp
 - group: build
-  title: ''
+  title: athenaPractice/athenaFlow FHIR Sample
   type: Examples
   url: https://github.com/athenahealth/apiserver-athenaFlex
 - group: build
-  title: ''
+  title: athenaOne FHIR Subscriptions Sample
   type: Examples
   url: https://github.com/athenahealth/aone-fhir-subscriptions
 - group: build
-  title: ''
+  title: VSCode CQL Extension
   type: Tools
   url: https://github.com/athenahealth/vscode-cql-extension
 - group: build
-  title: ''
+  title: Go athenahealth SDK (community)
   type: SDKs
   url: https://github.com/eleanorhealth/go-athenahealth
 - group: agent
@@ -748,7 +752,7 @@ common:
   url: data-model/athenahealth-data-model.yml
 - group: start
   href: https://artifacts.apis.io/athenahealth/sandbox/athenahealth-sandbox.yml
-  title: ''
+  title: athenahealth Preview Environment
   type: Sandbox
   url: sandbox/athenahealth-sandbox.yml
 - group: agent
@@ -772,11 +776,11 @@ common:
   type: CapabilityStatement
   url: conformance/athenahealth-fhir-capabilitystatement.json
 - group: docs
-  title: ''
+  title: athenahealth API Reference
   type: APIReference
   url: https://docs.athenahealth.com/api/api-ref
 - group: start
-  title: ''
+  title: Welcome to APIs at athenahealth
   type: GettingStarted
   url: https://docs.athenahealth.com/api/guides/overview
 - group: build
@@ -792,11 +796,11 @@ common:
   type: PrivacyPolicy
   url: https://www.athenahealth.com/privacy-rights
 - group: start
-  title: ''
+  title: Request API access
   type: SignUp
   url: https://mydata.athenahealth.com/access-the-apis
 - group: operate
-  title: ''
+  title: Release Notes and Change Logs
   type: ChangeLog
   url: https://docs.athenahealth.com/api/resources/release-notes-and-change-logs
 - group: commercial
@@ -881,7 +885,7 @@ plans:
 - name: athenahealth Plans Pricing
   plan_count: 0
   slug: athenahealth-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: athenahealth Rate Limits
@@ -929,17 +933,17 @@ scopes:
   summary_line: 1 scope · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 60.9
+  composite: 61.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.22
+      contribution: 4.73
       facet: regulatory
       mean: 12.1
-      score: 46.9
+      score: 43.6
       weight: 0.15
     - against: base
-      contribution: -6.27
+      contribution: -6.36
       facet: open_source
       score: 0.0
       weight: 0.1
@@ -949,9 +953,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.67
+    base: 63.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.91
+    uncapped: 61.23
   coverage:
     artifact_dirs: 47
     catalog_earned: 62.8
@@ -959,11 +963,11 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.3
   facets:
     access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 65.7
+    contract_quality: 69.3
     developer_ergonomics: 71.5
     discoverability: 78.6
     operational_transparency: 47.6
@@ -975,7 +979,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 67.5
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -988,13 +992,19 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    - jurisdiction: US
+      standard: us-core
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 46.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 43.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

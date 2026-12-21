@@ -20,7 +20,7 @@ modified: '2026-10-18'
 name: Boldstart Ventures
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 32
 slug: boldstart-ventures
 tags:
 - Venture Capital

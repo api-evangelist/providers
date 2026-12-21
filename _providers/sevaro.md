@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -156,25 +160,25 @@ plans:
 - name: Sevaro Plans Pricing
   plan_count: 0
   slug: sevaro-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Sevaro Rate Limits
   slug: sevaro-rate-limits
 score:
   band: emerging
-  composite: 15.2
+  composite: 15.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.29
+      contribution: 0.2
       facet: regulatory
       mean: 12.1
-      score: 14.0
+      score: 13.4
       weight: 0.15
     base: 14.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.24
+    uncapped: 15.15
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -190,7 +194,7 @@ score:
     developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 19.0
-  previous_composite: 15.3
+  previous_composite: 15.2
   provenance:
     conformance: first-party
   regulatory:
@@ -198,9 +202,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

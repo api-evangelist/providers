@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-12-12'
+  score: 37.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -571,7 +575,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/microsoft-dynamics-365/capabilities/microsoft-dynamics-365-capability-edges.yml
-  title: ''
+  title: Microsoft Dynamics 365 Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-dynamics-365-capability-edges.yml
 - group: build
@@ -769,7 +773,7 @@ plans:
 - name: Microsoft Dynamics 365 Plans Pricing
   plan_count: 19
   slug: microsoft-dynamics-365-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Microsoft Dynamics 365 Rate Limits
@@ -805,14 +809,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 68.0
+  composite: 68.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -822,7 +826,7 @@ score:
       weight: 0.1
     base: 64.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.01
+    uncapped: 68.13
   coverage:
     artifact_dirs: 40
     catalog_earned: 80.8
@@ -838,7 +842,7 @@ score:
     developer_ergonomics: 77.3
     discoverability: 85.0
     operational_transparency: 78.6
-  previous_composite: 67.9
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -854,9 +858,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

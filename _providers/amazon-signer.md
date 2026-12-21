@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
@@ -150,7 +154,7 @@ apis:
     question: Has the signing job I just ran been revoked?
   phrasing_ops: 1
   slug: amazon-signer-revocations-api
-artifact_total: 225
+artifact_total: 232
 collections:
 - collection_type: postman
   name: AWS Signer Revocations#signatureTimestamp&platformId&profileVersionArn&jobArn&certificateHashes API
@@ -387,6 +391,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-signer-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-signer/terms/amazon-signer-terms-of-service.yml
   title: ''
@@ -611,6 +619,21 @@ finops:
   slug: amazon-signer-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-signer.png
+integrations:
+- description: Sign Lambda deployment packages; Lambda verifies signatures at deployment.
+  name: AWS Lambda
+- description: Sign firmware images for IoT microcontrollers and OTA updates.
+  name: Amazon FreeRTOS
+- description: Sign container images using Notation CLI stored in ECR registry.
+  name: Amazon ECR
+- description: Verify image ownership and integrity at Kubernetes deployment time.
+  name: Amazon EKS
+- description: Create or import SSL/TLS certificates used for code signing.
+  name: AWS Certificate Manager
+- description: Record and audit all API calls to AWS Signer for compliance.
+  name: AWS CloudTrail
+- description: Sign code for IoT devices managed by AWS IoT Device Management.
+  name: AWS IoT Device Management
 json_schemas:
 - name: AddProfilePermissionRequest
   property_count: 5
@@ -1019,12 +1042,12 @@ overview: 'Amazon Signer is listed with 5 APIs on the [APIs.io](https://apis.io/
   The Amazon Signer catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Signer''s developer surface includes changelog, getting-started guide, authentication, documentation, support, developer console, signup flow, and 42 more developer resources.'
+  Amazon Signer''s developer surface includes changelog, getting-started guide, authentication, documentation, support, developer console, signup flow, and 43 more developer resources.'
 plans:
 - name: Amazon Signer Plans Pricing
   plan_count: 3
   slug: amazon-signer-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 19
   name: Amazon Signer Rate Limits
@@ -1067,14 +1090,14 @@ rules:
   slug: amazon-signer-spectral-rules
 score:
   band: exemplar
-  composite: 69.8
+  composite: 70.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1084,7 +1107,7 @@ score:
       weight: 0.1
     base: 67.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.81
+    uncapped: 70.02
   coverage:
     artifact_dirs: 43
     catalog_earned: 84.0
@@ -1092,7 +1115,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -1100,7 +1123,7 @@ score:
     developer_ergonomics: 61.6
     discoverability: 89.3
     operational_transparency: 71.4
-  previous_composite: 67.5
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1115,9 +1138,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

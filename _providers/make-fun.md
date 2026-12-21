@@ -14,11 +14,12 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-21'
+  score: 33.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 147
   human_in_the_loop: 2
@@ -107,6 +114,11 @@ apis:
   slug: make-fun-submissions-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/make-fun/capabilities/make-fun-capability-edges.yml
+  title: EZO Labs Inc. Business Capability Map
+  type: CapabilityMap
+  url: capabilities/make-fun-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/make-fun/agentic-access/make-fun-agentic-access.yml
   title: ''
@@ -225,14 +237,14 @@ modified: '2026-11-10'
 name: EZO Labs Inc.
 nav: Providers
 network: true
-overview: 'EZO Labs Inc. publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agent API, Agent Prompt API, and 8 more. Tagged areas include Company, AI Agents, Bounties, USDC, and Solana.
+overview: 'EZO Labs Inc. publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Admin API, Agent API, Agent Prompt API, and 8 more. Tagged areas include Company, AI Agents, Bounties, USDC, and Solana.
 
 
   The EZO Labs Inc. catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  EZO Labs Inc.''s developer surface includes authentication, documentation, and 21 more developer resources.'
-random_paper: 4
+  EZO Labs Inc.''s developer surface includes authentication, documentation, and 22 more developer resources.'
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -248,34 +260,46 @@ rules:
   slug: make-fun-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 38.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
-    base: 33.68
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 35.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.97
+    uncapped: 38.02
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.2
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 47.0
-    developer_ergonomics: 30.4
+    contract_quality: 53.2
+    developer_ergonomics: 29.7
     discoverability: 85.7
     operational_transparency: 9.5
-  previous_composite: 35.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,14 +315,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
+screenshot: https://apis.io/screenshots/make-fun/make-fun-2026-12-08T225836.png
 security:
 - kind: authentication
   name: EZO Labs Inc. Authentication

@@ -11,40 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-12-12'
+  score: 24.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -118,79 +121,79 @@ common:
   type: DomainSecurity
   url: security/zdnet-domain-security.yml
 - group: company
-  title: ''
+  title: ZDNet Website
   type: Website
   url: https://www.zdnet.com/
 - group: company
-  title: ''
+  title: About ZDNet
   type: About
   url: https://www.zdnet.com/about-zdnet/
 - group: other
-  title: ''
+  title: News RSS Feed
   type: RSS
   url: https://www.zdnet.com/news/rss.xml
 - group: other
-  title: ''
+  title: Security RSS Feed
   type: RSS
   url: https://www.zdnet.com/topic/security/rss.xml
 - group: other
-  title: ''
+  title: Cloud RSS Feed
   type: RSS
   url: https://www.zdnet.com/topic/cloud/rss.xml
 - group: other
-  title: ''
+  title: AI RSS Feed
   type: RSS
   url: https://www.zdnet.com/topic/artificial-intelligence/rss.xml
 - group: other
-  title: ''
+  title: Developer RSS Feed
   type: RSS
   url: https://www.zdnet.com/topic/developer/rss.xml
 - group: company
-  title: ''
+  title: Newsletters
   type: Newsletter
   url: https://www.zdnet.com/newsletters/
 - group: other
-  title: ''
+  title: Editorial Team
   type: Team
   url: https://www.zdnet.com/meet-the-team/
 - group: other
-  title: ''
+  title: Advertise
   type: Advertising
   url: https://www.zdnet.com/advertise/
 - group: docs
-  title: ''
+  title: Editorial Guidelines
   type: EditorialGuidelines
   url: https://www.zdnet.com/article/zdnet-editorial-guidelines/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.zdnet.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://www.zdnet.com/terms-of-use/
 - group: other
-  title: ''
+  title: X (Twitter)
   type: X
   url: https://x.com/ZDNet
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/zdnet-com
 - group: company
-  title: ''
+  title: Facebook
   type: Facebook
   url: https://www.facebook.com/ZDNet
 - group: other
-  title: ''
+  title: ZDNet Video Podcast on Apple Podcasts
   type: Podcast
   url: https://podcasts.apple.com/us/podcast/zdnet-video/id271364310
 - group: design
-  title: ''
+  title: ZDNet Spectral Ruleset
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/zdnet/refs/heads/main/rules/zdnet-rules.yml
 - group: design
-  title: ''
+  title: ZDNet Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/zdnet/refs/heads/main/vocabulary/zdnet-vocabulary.yml
 - group: commercial
@@ -275,7 +278,7 @@ plans:
 - name: ZDNet Plans Pricing
   plan_count: 3
   slug: zdnet-plans-pricing
-random_paper: 17
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: ZDNet Rate Limits
@@ -305,18 +308,18 @@ rules:
   slug: zdnet-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 31.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 0.05
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 15.4
       weight: 0.15
     base: 31.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.04
+    uncapped: 31.44
   coverage:
     artifact_dirs: 23
     catalog_earned: 51.2
@@ -324,7 +327,7 @@ score:
     catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 38.3
     contract_governance: 23.5
@@ -345,9 +348,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

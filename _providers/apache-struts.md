@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -106,7 +110,7 @@ common:
   type: ContributionGuide
   url: https://github.com/apache/struts/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/struts/blob/main/LICENSE
 - group: agent
@@ -218,7 +222,7 @@ plans:
 - name: Apache Struts Plans Pricing
   plan_count: 3
   slug: apache-struts-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: Apache Struts Rate Limits
@@ -238,14 +242,14 @@ rules:
   slug: apache-struts-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.98
+      contribution: 1.46
       facet: regulatory
       mean: 15.1
-      score: 21.6
+      score: 24.8
       weight: 0.15
     - against: base
       contribution: 6.2
@@ -260,7 +264,7 @@ score:
       weight: 0.1
     base: 38.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.49
+    uncapped: 44.97
   coverage:
     artifact_dirs: 19
     catalog_earned: 42.5
@@ -279,7 +283,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 44.0
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     contracts:
@@ -292,9 +296,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

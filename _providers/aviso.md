@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -162,21 +166,13 @@ common:
   type: DataLicense
   url: data-license/aviso-data-license.yml
 coverage:
-  checked: '2026-08-13'
-  detail: Aviso ships only an end-user SaaS product — its help center at dochelp.aviso.com documents how to connect Aviso to other vendors' APIs (Google Workspace, Microsoft 365, Gong, Outreach) and contains no article about an Aviso API, token, or webhook, while aviso.com/developers and aviso.com/api both 404 and no api./developer./docs. subdomain resolves.
+  checked: '2026-12-12'
+  detail: Docs pages (e.g., https://www.aviso.com/pricing) are rendered via Framer and contain no discoverable spec files.
   evidence:
-  - status: 404
-    url: https://www.aviso.com/developers
-  - status: 404
-    url: https://www.aviso.com/api
-  - status: 404
-    url: https://app.aviso.com/openapi.json
-  - status: 404
-    url: https://www.aviso.com/.well-known/agent-card.json
   - status: 200
-    url: https://dochelp.aviso.com/search?query=API
-  reason: no-developer-program
-  state: none
+    url: https://www.aviso.com/pricing
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Aviso is an end-to-end AI revenue platform that combines agentic AI, revenue forecasting, conversation intelligence, relationship intelligence, pipeline inspection, and unified RevOps capabilities to help go-to-market teams predict, guide, and simplify every revenue action. It offers role-specific AI agents, a no-code GTM Agent Studio, sales engagement and coaching, and a mobile revenue command center, with vertical solutions for Pharma and Life Sciences, Financial Services, and Technology. Aviso is SOC 2 Type II audited and GDPR compliant, and is backed by Bloomberg Beta and Cowboy Ventures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aviso.png
@@ -193,29 +189,29 @@ plans:
 - name: Aviso Plans Pricing
   plan_count: 0
   slug: aviso-plans-pricing
-random_paper: 14
+random_paper: 26
 score:
   band: emerging
-  composite: 25.0
+  composite: 25.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.19
+      contribution: 0.38
       facet: regulatory
       mean: 15.1
-      score: 16.4
+      score: 17.6
       weight: 0.15
     base: 24.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.97
+    uncapped: 25.15
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
@@ -223,18 +219,22 @@ score:
     developer_ergonomics: 16.3
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 23.0
+  previous_composite: 25.0
   provenance:
     conformance: first-party
     mcp: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

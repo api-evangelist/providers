@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
-    mcp_server: documented
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.5
-  scored_at: '2026-12-12'
+  score: 48.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'Hosted, anonymous, read-mostly MCP server over the published TypeSafe documentation corpus. Three tools: search_type_safe_ai (knowledge-base search), query_docs_filesystem_type_safe_ai (read-only rg/t'
@@ -76,7 +80,7 @@ artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/typesafe-ai/capabilities/typesafe-ai-capability-edges.yml
-  title: ''
+  title: TypeSafe AI Business Capability Map
   type: CapabilityMap
   url: capabilities/typesafe-ai-capability-edges.yml
 - group: auth
@@ -110,7 +114,7 @@ common:
   type: GettingStarted
   url: https://docs.typesafe.ai/introduction/quickstart
 - group: start
-  title: ''
+  title: Console sign-up / sign-in (passwordless — Continue with Google or emailed code)
   type: SignUp
   url: https://console.typesafe.ai/
 - group: start
@@ -142,7 +146,7 @@ common:
   type: StatusPage
   url: https://status.typesafe.ai/
 - group: auth
-  title: ''
+  title: Trust center (provider-hosted, Vanta)
   type: TrustCenter
   url: https://trust.typesafe.ai/
 - group: agent
@@ -256,23 +260,23 @@ common:
   url: security/typesafe-ai-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/typesafe-ai/security/typesafe-ai-trust-center.yml
-  title: ''
+  title: Trust center probe (artifact)
   type: TrustCenter
   url: security/typesafe-ai-trust-center.yml
 - group: operate
-  title: ''
+  title: 72-hour security-incident notification (DPA 5.2) — harvest record in regulatory/typesafe-ai-regulatory-posture.yml
   type: IncidentNotification
   url: https://typesafe.ai/legal/data-processing
 - group: other
-  title: ''
+  title: Subprocessor list named by the DPA (Vanta trust center; table is JS-rendered)
   type: Subprocessors
   url: https://trust.typesafe.ai/subprocessors
 - group: other
-  title: ''
+  title: Hosted in the United States (Privacy Policy, International Visitors)
   type: DataResidency
   url: https://typesafe.ai/legal/privacy-policy
 - group: other
-  title: ''
+  title: Per-version model limitations (jev-1.13 jaggedness)
   type: AITransparency
   url: https://docs.typesafe.ai/model-jaggedness/jev-1.13
 - group: commercial
@@ -306,11 +310,11 @@ common:
   type: DataLicense
   url: data-license/typesafe-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/typesafe-ai/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/typesafe-ai/n8n-nodes-typesafe-ai
 created: '2026-09-19'
@@ -345,7 +349,7 @@ plans:
 - name: TypeSafe AI Plans Pricing
   plan_count: 0
   slug: typesafe-ai-plans-pricing
-random_paper: 20
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: TypeSafe AI Rate Limits
@@ -365,14 +369,14 @@ rules:
   slug: typesafe-ai-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 62.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.83
+      contribution: 5.09
       facet: regulatory
       mean: 15.1
-      score: 47.3
+      score: 49.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -382,7 +386,7 @@ score:
       weight: 0.1
     base: 58.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.58
+    uncapped: 62.84
   coverage:
     artifact_dirs: 42
     catalog_earned: 41.5
@@ -390,7 +394,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
@@ -398,7 +402,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 86.7
     operational_transparency: 40.5
-  previous_composite: 62.0
+  previous_composite: 62.6
   provenance:
     conformance: first-party
     contracts:
@@ -413,9 +417,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 47.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 49.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

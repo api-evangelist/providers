@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 22.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Cashback monitoring and comparison API
@@ -101,7 +105,7 @@ common:
   type: Website
   url: https://gotcashback.com/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://gotcashback.com/.well-known/agent-skills/index.json
 created: '2026-11-10'
@@ -116,21 +120,21 @@ overview: 'GotCashback is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   GotCashback''s developer surface includes API reference and 11 more developer resources.'
-random_paper: 26
+random_paper: 30
 score:
   band: emerging
-  composite: 17.7
+  composite: 18.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     base: 17.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.65
+    uncapped: 18.0
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -138,7 +142,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.3
   facets:
     access_clarity: 27.7
     contract_governance: 4.5
@@ -152,7 +156,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 16.4
+  previous_composite: 17.7
   provenance:
     conformance: derived
     mcp: unknown
@@ -161,9 +165,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

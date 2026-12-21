@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.6
-  scored_at: '2026-12-12'
+  score: 43.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 1
@@ -447,7 +451,7 @@ arazzos:
 - description: Atomically write a group of items, then atomically read them back.
   name: Amazon DynamoDB Transactional Write Then Transactional Read
   slug: amazon-dynamodb-transaction-write-then-read-workflow
-artifact_total: 242
+artifact_total: 247
 collections:
 - collection_type: postman
   name: Amazon DynamoDB API
@@ -521,7 +525,7 @@ common:
   url: vendors/amazon-dynamodb-vendors.yml
 - group: other
   href: https://artifacts.apis.io/amazon-dynamodb/capabilities/amazon-dynamodb-capability-edges.yml
-  title: ''
+  title: Amazon DynamoDB Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-dynamodb-capability-edges.yml
 - group: commercial
@@ -531,7 +535,7 @@ common:
   url: finops/amazon-dynamodb-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-dynamodb/smithy/dynamodb-2012-08-10.json
-  title: ''
+  title: Amazon DynamoDB Smithy 2.0 model (AWS first-party, 58 operations)
   type: Smithy
   url: smithy/dynamodb-2012-08-10.json
 - group: build
@@ -668,47 +672,47 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-dynamodb/overview
 - group: design
   href: https://artifacts.apis.io/amazon-dynamodb/arazzo/amazon-dynamodb-batch-write-then-batch-get-workflow.yml
-  title: ''
+  title: Amazon DynamoDB Batch Write Then Batch Get
   type: Arazzo
   url: arazzo/amazon-dynamodb-batch-write-then-batch-get-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-dynamodb/arazzo/amazon-dynamodb-conditional-update-item-workflow.yml
-  title: ''
+  title: Amazon DynamoDB Conditional Update of an Existing Item
   type: Arazzo
   url: arazzo/amazon-dynamodb-conditional-update-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-dynamodb/arazzo/amazon-dynamodb-create-index-and-wait-workflow.yml
-  title: ''
+  title: Amazon DynamoDB Add a Global Secondary Index and Wait
   type: Arazzo
   url: arazzo/amazon-dynamodb-create-index-and-wait-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-dynamodb/arazzo/amazon-dynamodb-drain-and-delete-table-workflow.yml
-  title: ''
+  title: Amazon DynamoDB Drain and Delete a Table
   type: Arazzo
   url: arazzo/amazon-dynamodb-drain-and-delete-table-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-dynamodb/arazzo/amazon-dynamodb-provision-table-and-seed-workflow.yml
-  title: ''
+  title: Amazon DynamoDB Provision Table and Seed First Item
   type: Arazzo
   url: arazzo/amazon-dynamodb-provision-table-and-seed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-dynamodb/arazzo/amazon-dynamodb-provision-table-workflow.yml
-  title: ''
+  title: Amazon DynamoDB Provision a Table
   type: Arazzo
   url: arazzo/amazon-dynamodb-provision-table-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-dynamodb/arazzo/amazon-dynamodb-put-then-query-workflow.yml
-  title: ''
+  title: Amazon DynamoDB Put Item Then Query
   type: Arazzo
   url: arazzo/amazon-dynamodb-put-then-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-dynamodb/arazzo/amazon-dynamodb-scan-paginate-workflow.yml
-  title: ''
+  title: Amazon DynamoDB Scan With Pagination
   type: Arazzo
   url: arazzo/amazon-dynamodb-scan-paginate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-dynamodb/arazzo/amazon-dynamodb-transaction-write-then-read-workflow.yml
-  title: ''
+  title: Amazon DynamoDB Transactional Write Then Transactional Read
   type: Arazzo
   url: arazzo/amazon-dynamodb-transaction-write-then-read-workflow.yml
 - group: start
@@ -793,6 +797,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-dynamodb-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-dynamodb/terms/amazon-dynamodb-terms-of-service.yml
   title: ''
@@ -952,6 +960,17 @@ finops:
   slug: amazon-dynamodb-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Event-driven processing of DynamoDB Streams with Lambda functions for real-time workflows.
+  name: AWS Lambda
+- description: Monitor DynamoDB table metrics, set alarms, and view consumption and performance data.
+  name: Amazon CloudWatch
+- description: Fine-grained access control for tables, items, and attributes using IAM policies.
+  name: AWS IAM
+- description: Export DynamoDB changes to Kinesis for real-time analytics and archiving.
+  name: Amazon Kinesis Data Streams
+- description: Export DynamoDB data to S3 for analysis with Athena, Redshift Spectrum, or SageMaker.
+  name: AWS Glue
 json_schemas:
 - name: CancelBulkOperationInput
   property_count: 1
@@ -1400,12 +1419,12 @@ overview: 'Amazon DynamoDB is listed with 19 APIs on the [APIs.io](https://apis.
   The Amazon DynamoDB catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon DynamoDB''s developer surface includes getting-started guide, CLI, sandbox, changelog, pricing, authentication, developer portal, and 67 more developer resources.'
+  Amazon DynamoDB''s developer surface includes getting-started guide, CLI, sandbox, changelog, pricing, authentication, developer portal, and 68 more developer resources.'
 plans:
 - name: Amazon DynamoDB Plans Pricing
   plan_count: 12
   slug: amazon-dynamodb-plans-pricing
-random_paper: 25
+random_paper: 17
 rate_limits:
 - limit_count: 8
   name: Amazon DynamoDB Rate Limits
@@ -1448,14 +1467,14 @@ rules:
   slug: amazon-dynamodb-spectral-rules
 score:
   band: exemplar
-  composite: 84.1
+  composite: 84.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1465,7 +1484,7 @@ score:
       weight: 0.1
     base: 80.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 84.12
+    uncapped: 84.33
   coverage:
     artifact_dirs: 50
     catalog_earned: 96.0
@@ -1486,7 +1505,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 83.9
+  previous_composite: 84.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1502,9 +1521,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

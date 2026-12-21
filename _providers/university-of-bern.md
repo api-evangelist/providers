@@ -10,40 +10,51 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: na
+    oss_license_coverage: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-12-12'
-api_count: 10
+  score: 25.9
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 16
+  human_in_the_loop: 1
+  name: University of Bern Agentic Access
+  operation_count: 46
+  slug: university-of-bern-agentic-access
+  summary_line: 46 operations · 16 acting · 1 human-in-the-loop
+api_count: 3
 apis:
 - description: OAI-PMH 2.0 metadata-harvesting endpoint for BORIS Portal, the University of Bern's institutional repository and current research information system. Runs on a Bern-operated host under the university'
   name: BORIS Portal OAI-PMH Endpoint
@@ -75,8 +86,183 @@ apis:
 - description: Library discovery for the University of Bern runs on swisscovery, the Swiss Library Service Platform's shared Ex Libris Alma / Primo VE installation. Bern has an institution-specific tenant view at ht
   name: swisscovery — University Library of Bern tenant view
   slug: swisscovery-tenant
-artifact_total: 16
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: Activities
+  name: University of Bern Activities API
+  slug: university-of-bern-activities-api
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: Client Prefixes
+  name: University of Bern Client Prefixes API
+  slug: university-of-bern-client-prefixes-api
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: Clients
+  name: University of Bern Clients API
+  slug: university-of-bern-clients-api
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: The credentials API from University of Bern, for credentials.
+  name: University of Bern Credentials API
+  slug: university-of-bern-credentials-api
+- baseURL: https://mds.test.datacite.org
+  baseurl_source: declared
+  description: The Doi API from University of Bern, for doi.
+  name: University of Bern Doi API
+  slug: university-of-bern-doi-api
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: DOIs
+  name: University of Bern Dois API
+  slug: university-of-bern-dois-api
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: Events
+  name: University of Bern Events API
+  slug: university-of-bern-events-api
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: Heartbeat
+  name: University of Bern Heartbeat API
+  slug: university-of-bern-heartbeat-api
+- baseURL: https://mds.test.datacite.org
+  baseurl_source: declared
+  description: The Media API from University of Bern, for media.
+  name: University of Bern Media API
+  slug: university-of-bern-media-api
+- baseURL: https://mds.test.datacite.org
+  baseurl_source: declared
+  description: The Metadata API from University of Bern, for metadata.
+  name: University of Bern Metadata API
+  slug: university-of-bern-metadata-api
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: Prefixes
+  name: University of Bern Prefixes API
+  slug: university-of-bern-prefixes-api
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: Provider Prefixes
+  name: University of Bern Provider Prefixes API
+  slug: university-of-bern-provider-prefixes-api
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: Providers
+  name: University of Bern Providers API
+  slug: university-of-bern-providers-api
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: Reports
+  name: University of Bern Reports API
+  slug: university-of-bern-reports-api
+- baseURL: https://api.test.datacite.org
+  baseurl_source: declared
+  description: The repositories API from University of Bern, for repositories.
+  name: University of Bern Repositories API
+  slug: university-of-bern-repositories-api
+- baseURL: https://analytics.datacite.org
+  baseurl_source: declared
+  description: Usage Tracker Metric API
+  name: University of Bern Usage Tracker API
+  slug: university-of-bern-usage-tracker-api
+artifact_total: 57
 common:
+- group: auth
+  href: https://artifacts.apis.io/university-of-bern/well-known/university-of-bern-junioracademics-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-bern-junioracademics-security.txt
+- group: agent
+  href: https://artifacts.apis.io/university-of-bern/agentic-access/university-of-bern-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/university-of-bern-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-bern/rules/university-of-bern-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/university-of-bern-rules.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-bern/json-ld/university-of-bern-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/university-of-bern-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/university-of-bern/vocabulary/university-of-bern-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/university-of-bern-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/university-of-bern/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-bern/data-model/university-of-bern-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/university-of-bern-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/university-of-bern/security/university-of-bern-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/university-of-bern-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-bern/errors/university-of-bern-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/university-of-bern-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/university-of-bern/well-known/university-of-bern-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-bern-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/university-of-bern/well-known/university-of-bern-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-bern-security.txt
+- group: auth
+  href: https://artifacts.apis.io/university-of-bern/well-known/university-of-bern-intern-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-bern-intern-security.txt
+- group: auth
+  href: https://artifacts.apis.io/university-of-bern/well-known/university-of-bern-initiativeafrique-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-bern-initiativeafrique-security.txt
+- group: auth
+  href: https://artifacts.apis.io/university-of-bern/well-known/university-of-bern-beratungswegweiser-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/university-of-bern-beratungswegweiser-security.txt
+- group: agent
+  href: https://artifacts.apis.io/university-of-bern/well-known/university-of-bern-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/university-of-bern-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-bern/hosts/university-of-bern-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/university-of-bern-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/university-of-bern/integrations/university-of-bern-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/university-of-bern-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-bern/vendors/university-of-bern-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/university-of-bern-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/university-of-bern/authentication/university-of-bern-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/university-of-bern-authentication.yml
 - group: company
   title: ''
   type: Website
@@ -231,6 +417,70 @@ finops:
   slug: university-of-bern-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/university-of-bern.png
+json_schemas:
+- name: Activity
+  property_count: 3
+  slug: university-of-bern-activity
+- name: ApiKeyCreated
+  property_count: 1
+  slug: university-of-bern-api-key-created
+- name: ApiKey
+  property_count: 4
+  slug: university-of-bern-api-key
+- name: certificate
+  property_count: 0
+  slug: university-of-bern-certificate
+- name: ClientPrefix
+  property_count: 4
+  slug: university-of-bern-client-prefix
+- name: Client
+  property_count: 4
+  slug: university-of-bern-client
+- name: client-type
+  property_count: 0
+  slug: university-of-bern-client-type
+- name: DoiDetailItem
+  property_count: 1
+  slug: university-of-bern-doi-detail-item
+- name: DoiListItem
+  property_count: 4
+  slug: university-of-bern-doi-list-item
+- name: Event
+  property_count: 3
+  slug: university-of-bern-event
+- name: Links
+  property_count: 2
+  slug: university-of-bern-links
+- name: MetaArray
+  property_count: 0
+  slug: university-of-bern-meta-array
+- name: MetaCore
+  property_count: 3
+  slug: university-of-bern-meta-core
+- name: Prefix
+  property_count: 4
+  slug: university-of-bern-prefix
+- name: ProviderPrefix
+  property_count: 4
+  slug: university-of-bern-provider-prefix
+- name: Provider
+  property_count: 4
+  slug: university-of-bern-provider
+- name: Report
+  property_count: 4
+  slug: university-of-bern-report
+- name: RepositoryResponse
+  property_count: 3
+  slug: university-of-bern-repository-response
+- name: repositoryType
+  property_count: 0
+  slug: university-of-bern-repository-type
+- name: subject
+  property_count: 6
+  slug: university-of-bern-subject
+- name: TotalsObject
+  property_count: 5
+  slug: university-of-bern-totals-object
 jsonld:
 - class_count: 13
   name: University Of Bern Context
@@ -241,50 +491,69 @@ modified: '2026-09-01'
 name: University of Bern
 nav: Providers
 network: true
-overview: 'University of Bern is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, Switzerland, and Public Research University.
+overview: 'University of Bern publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Activities API, Client Prefixes API, Clients API, and 23 more. Tagged areas include University, Higher Education, Education, Switzerland, and Public Research University.
 
 
-  The University of Bern catalog on APIs.io includes 1 JSON-LD context.
+  The University of Bern catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Bern''s developer surface includes documentation, status page, GitHub presence, support, engineering blog, and 22 more developer resources.'
+  University of Bern''s developer surface includes authentication, documentation, status page, GitHub presence, support, engineering blog, and 40 more developer resources.'
 plans:
 - name: University of Bern Plans Pricing
   plan_count: 2
   slug: university-of-bern-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: University of Bern Rate Limits
   slug: university-of-bern-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: University of Bern API Rules
+  rule_count: 61
+  severity_counts:
+    error: 44
+    hint: 0
+    info: 9
+    warn: 8
+  slug: university-of-bern-rules
 score:
-  band: emerging
-  composite: 24.1
+  band: developing
+  composite: 45.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 2.6
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 35.7
       weight: 0.15
-    base: 22.62
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.12
+    uncapped: 45.03
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 47.0
+    artifact_dirs: 29
+    catalog_earned: 61.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.0
+    catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 20.9
   facets:
     access_clarity: 21.3
-    contract_governance: 18.2
-    contract_quality: 16.8
-    developer_ergonomics: 16.3
-    discoverability: 62.5
+    contract_governance: 35.6
+    contract_quality: 75.5
+    developer_ergonomics: 29.7
+    discoverability: 73.2
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -294,24 +563,35 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 24.2
+  previous_composite: 24.1
   provenance:
+    agentic_access: derived
     conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 16
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/university-of-bern/university-of-bern-2026-06-20T200135.png
 security:
+- kind: authentication
+  name: University of Bern Authentication
+  slug: university-of-bern-authentication
+  summary_line: http · 2 schemes
 - kind: domain-security
   name: University of Bern Domain Security
   slug: university-of-bern-domain-security
@@ -320,6 +600,10 @@ security:
   name: University of Bern Vulnerability Disclosure
   slug: university-of-bern-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: university-of-bern-create-doi-with-metadata-and-media
+  slug: university-of-bern-create-doi-with-metadata-and-media
 slug: university-of-bern
 tags:
 - University

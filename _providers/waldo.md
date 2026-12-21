@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - security
   - '{''url'': ''https://www.waldo.com/'', ''status'': 301, ''note'': ''declared website redirects to https://www.tricentis.com/ — a different registrable domain (waldo.com -> tricentis.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: false
@@ -28,29 +29,38 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: W3C WebDriver + Appium-compatible endpoint for creating sessions on Waldo cloud devices and driving native, hybrid, and mobile-web apps programmatically.
   name: Waldo Scripting (Core) API
   slug: waldo-scripting-core-api
-artifact_total: 2
+artifact_total: 3
 common:
+- group: auth
+  href: https://artifacts.apis.io/waldo/security/waldo-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/waldo-domain-security.yml
 - group: company
   title: ''
   type: Website
@@ -138,24 +148,24 @@ network: true
 overview: 'Waldo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DevOps, Testing, Mobile, and Test Automation.
 
 
-  Waldo''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, CLI, and 10 more developer resources.'
-random_paper: 3
+  Waldo''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, CLI, and 11 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 17.2
+  composite: 17.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 17.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.22
+    uncapped: 17.46
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -169,7 +179,7 @@ score:
     developer_ergonomics: 30.2
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 16.9
+  previous_composite: 17.2
   provenance:
     conformance: first-party
   regulatory:
@@ -177,9 +187,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -191,6 +201,10 @@ security:
   name: Waldo Authentication
   slug: waldo-authentication
   summary_line: apiKey · 1 scheme
+- kind: domain-security
+  name: Waldo Domain Security
+  slug: waldo-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: waldo
 tags:
 - Company

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://inferenceindex-skills-25534459979.us-east4.run.app/v1
@@ -54,7 +58,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/inferenceindex-com/capabilities/inferenceindex-com-capability-edges.yml
-  title: ''
+  title: InferenceIndex Business Capability Map
   type: CapabilityMap
   url: capabilities/inferenceindex-com-capability-edges.yml
 - group: design
@@ -127,7 +131,7 @@ common:
   type: Website
   url: https://inferenceindex.com
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: Documentation
   url: https://inferenceindex.com/docs
 coverage:
@@ -177,7 +181,7 @@ overview: 'InferenceIndex is listed with 1 API on the [APIs.io](https://apis.io/
 
 
   InferenceIndex''s developer surface includes engineering blog, API reference, getting-started guide, documentation, and 13 more developer resources.'
-random_paper: 23
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -193,20 +197,20 @@ rules:
   slug: inferenceindex-com-rules
 score:
   band: emerging
-  composite: 24.8
+  composite: 24.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.48
+      contribution: -0.6
       facet: regulatory
       mean: 17.9
-      score: 14.7
+      score: 13.9
       weight: 0.15
     base: 25.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.79
+    uncapped: 24.67
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -226,7 +230,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.9
+  previous_composite: 24.8
   provenance:
     conformance: derived
     contracts:
@@ -240,9 +244,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -253,7 +257,7 @@ security:
 - kind: domain-security
   name: InferenceIndex Domain Security
   slug: inferenceindex-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: inferenceindex-com
 tags:
 - AI Agents

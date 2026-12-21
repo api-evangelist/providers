@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-12-12'
+  score: 23.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Vidreno provides video hosting and on-demand film publishing services.
@@ -166,20 +170,20 @@ plans:
 random_paper: 3
 score:
   band: emerging
-  composite: 25.8
+  composite: 26.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 15.2
       weight: 0.15
     base: 25.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.78
+    uncapped: 26.01
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
@@ -199,7 +203,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.6
+  previous_composite: 25.8
   provenance:
     mcp: first-party
   regulatory:
@@ -207,9 +211,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

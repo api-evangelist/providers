@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.3
-  scored_at: '2026-12-12'
+  score: 4.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Nysa provides a shared, secure memory platform with AI agent integration. Documentation is available at the developer portal.
@@ -151,18 +155,18 @@ overview: 'Nysa is listed with 1 API on the [APIs.io](https://apis.io/) network.
 random_paper: 20
 score:
   band: emerging
-  composite: 20.6
+  composite: 20.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.46
+      contribution: 0.63
       facet: regulatory
       mean: 15.1
-      score: 18.2
+      score: 19.3
       weight: 0.15
     base: 20.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.61
+    uncapped: 20.77
   coverage:
     artifact_dirs: 12
     catalog_earned: 32.0
@@ -184,7 +188,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 20.4
+  previous_composite: 20.6
   provenance:
     mcp: derived
   regulatory:
@@ -192,9 +196,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -26,55 +26,59 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
 - group: build
-  title: ''
+  title: Upsight GitHub Organization
   type: GitHubOrganization
   url: https://github.com/upsight
 - group: build
   href: https://artifacts.apis.io/upsight/packages/upsight-packages.yml
-  title: ''
+  title: Upsight Packages
   type: Packages
   url: packages/upsight-packages.yml
 - group: build
   href: https://artifacts.apis.io/upsight/packages/upsight-packages.yml
-  title: ''
+  title: Upsight SDKs
   type: SDKs
   url: packages/upsight-packages.yml
 - group: agent
   href: https://artifacts.apis.io/upsight/llms/upsight-llms.txt
-  title: ''
+  title: Upsight LLMs.txt
   type: LLMsTxt
   url: llms/upsight-llms.txt
 - group: design
   href: https://artifacts.apis.io/upsight/lifecycle/upsight-lifecycle.yml
-  title: ''
+  title: Upsight Platform Lifecycle
   type: Lifecycle
   url: lifecycle/upsight-lifecycle.yml
 - group: docs
-  title: ''
+  title: Upsight Documentation (archived)
   type: Documentation
   url: http://web.archive.org/web/20180314231023/http://help.upsight.com/
 - group: docs
-  title: ''
+  title: Upsight API & SDK Reference (archived)
   type: APIReference
   url: http://web.archive.org/web/20180314231023/http://help.upsight.com/api_sdk_reference/
 created: '2026-07-17'
@@ -89,7 +93,7 @@ overview: 'Upsight is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   Upsight''s developer surface includes documentation, API reference, and 5 more developer resources.'
-random_paper: 16
+random_paper: 12
 score:
   band: minimal
   composite: 0.0
@@ -117,8 +121,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

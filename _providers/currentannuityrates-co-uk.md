@@ -39,7 +39,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/currentannuityrates-co-uk/capabilities/currentannuityrates-co-uk-capability-edges.yml
-  title: ''
+  title: Current Annuity Rates Business Capability Map
   type: CapabilityMap
   url: capabilities/currentannuityrates-co-uk-capability-edges.yml
 - group: agent
@@ -194,7 +194,7 @@ plans:
 - name: Current Annuity Rates Plans Pricing
   plan_count: 0
   slug: currentannuityrates-co-uk-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Current Annuity Rates Rate Limits

@@ -1,0 +1,206 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 21.1
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: Remote MCP server for integration, requires OAuth 2.1 and API keys.
+  name: Anima AI MCP
+  slug: anima-ai-mcp
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/animaai-art/plans/animaai-art-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/animaai-art-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/animaai-art/llms/animaai-art-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/animaai-art-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/animaai-art/well-known/animaai-art-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/animaai-art-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/animaai-art/hosts/animaai-art-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/animaai-art-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/animaai-art/vendors/animaai-art-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/animaai-art-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://animaai.art/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://animaai.art/support
+- group: start
+  title: ''
+  type: SignUp
+  url: https://animaai.art/sign-up
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://animaai.art/privacy-policy
+- group: company
+  title: ''
+  type: Blog
+  url: https://animaai.art/blog
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://animaai.art/pricing
+- group: auth
+  href: https://artifacts.apis.io/animaai-art/security/animaai-art-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/animaai-art-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://animaai.art
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://animaai.art/mcp-server
+coverage:
+  checked: '2026-12-13'
+  detail: Documentation provides only HTML pages and llms.txt, with no OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contracts.
+  evidence:
+  - status: 200
+    url: https://animaai.art/mcp-server
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-13'
+description: Anima AI provides an AI-powered generator for anime-style scenes and wallpapers. Users describe a setting, time, weather, and artistic style to receive high‑resolution images suitable for phones, 4K displays, ultrawide monitors, and dual‑screen setups. The service includes a remote MCP server for integration via OAuth 2.1 and API keys.
+image: https://animaai.art/og.jpg
+layout: provider
+modified: '2026-12-13'
+name: Anima AI
+nav: Providers
+network: true
+overview: 'Anima AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Image Generation, Anime, and Wallpapers.
+
+
+  Anima AI''s developer surface includes support, signup flow, engineering blog, pricing, documentation, and 9 more developer resources.'
+plans:
+- name: Anima AI Plans Pricing
+  plan_count: 13
+  slug: animaai-art-plans-pricing
+random_paper: 12
+score:
+  band: emerging
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.48
+      facet: regulatory
+      mean: 17.9
+      score: 14.7
+      weight: 0.15
+    base: 22.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.55
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 61.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 16.3
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: residual_tags
+    regime: AI & Biometrics
+    regime_id: ai_biometrics
+    score: 14.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Anima AI Domain Security
+  slug: animaai-art-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: animaai-art
+tags:
+- Company
+- Artificial Intelligence
+- Image Generation
+- Anime
+- Wallpapers
+website: https://animaai.art
+---

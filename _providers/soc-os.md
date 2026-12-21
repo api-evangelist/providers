@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Sophos
   type: ParentCompany
   url: https://apis.io/providers/sophos/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Soc Os
 nav: Providers
 network: true
 overview: Soc Os is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, and Acquired.
-random_paper: 8
+random_paper: 36
 slug: soc-os
 tags:
 - Company

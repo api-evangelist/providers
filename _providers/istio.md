@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -188,7 +192,7 @@ common:
   url: finops/istio-finops.yml
 - group: other
   href: https://artifacts.apis.io/istio/capabilities/istio-capability-edges.yml
-  title: ''
+  title: Istio Business Capability Map
   type: CapabilityMap
   url: capabilities/istio-capability-edges.yml
 - group: agent
@@ -231,31 +235,35 @@ common:
   type: JSONSchema
   url: json-schema/gateway.json
 - group: company
-  title: ''
+  title: Istio
   type: Website
   url: https://istio.io/
 - group: company
-  title: ''
+  title: Istio / Blog
   type: Blog
   url: https://istio.io/latest/blog/
 - group: company
-  title: ''
+  title: Istio / News
   type: News
   url: https://istio.io/latest/news/
 - group: docs
-  title: ''
+  title: Istio / Documentation
   type: Documentation
   url: https://istio.io/latest/docs/
+- group: build
+  title: Istio / Integrations
+  type: Integrations
+  url: https://istio.io/latest/docs/ops/integrations/
 - group: other
-  title: ''
+  title: Istio / Glossary
   type: Glossary
   url: https://istio.io/latest/docs/reference/glossary/
 - group: build
-  title: ''
+  title: Istio / GitHub
   type: GitHub
   url: https://github.com/istio/istio
 - group: build
-  title: ''
+  title: Istio / API Repository
   type: GitHub
   url: https://github.com/istio/api
 - group: start
@@ -351,12 +359,12 @@ overview: 'Istio publishes 3 API contracts, indexed on the [APIs.io](https://api
   The Istio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Istio''s developer surface includes authentication, engineering blog, product news, documentation, GitHub presence, getting-started guide, changelog, and 20 more developer resources.'
+  Istio''s developer surface includes authentication, engineering blog, product news, documentation, GitHub presence, getting-started guide, changelog, and 21 more developer resources.'
 plans:
 - name: Istio Plans Pricing
   plan_count: 1
   slug: istio-plans-pricing
-random_paper: 20
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Istio Rate Limits
@@ -375,14 +383,14 @@ rules:
   slug: istio-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.2
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.44
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 18.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -392,7 +400,7 @@ score:
       weight: 0.1
     base: 36.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.17
+    uncapped: 36.36
   coverage:
     artifact_dirs: 18
     catalog_earned: 59.3
@@ -400,7 +408,7 @@ score:
     catalog_gap: 55.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 4.3
     contract_governance: 9.8
@@ -408,7 +416,7 @@ score:
     developer_ergonomics: 37.2
     discoverability: 64.3
     operational_transparency: 33.3
-  previous_composite: 36.3
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     contracts:
@@ -421,9 +429,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

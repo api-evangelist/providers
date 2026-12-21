@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 9.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Client-side JavaScript/TypeScript SDK (@series-inc/rundot-game-sdk) that gives an HTML5 game access to RUN.world platform services through a single RundotGameAPI import: storage scopes, profiles, lead'
@@ -175,21 +179,21 @@ overview: 'Series AI is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Series AI''s developer surface includes documentation, API reference, getting-started guide, CLI, sandbox, changelog, authentication, and 16 more developer resources.'
-random_paper: 2
+random_paper: 18
 score:
   band: thin
-  composite: 28.7
+  composite: 28.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.32
+      contribution: 0.47
       facet: regulatory
       mean: 17.9
-      score: 20.0
+      score: 21.0
       weight: 0.15
     base: 28.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.67
+    uncapped: 28.82
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -205,7 +209,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 28.6
-  previous_composite: 28.6
+  previous_composite: 28.7
   provenance:
     skills: derived
   regulatory:
@@ -213,9 +217,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

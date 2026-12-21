@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 1
@@ -91,51 +95,245 @@ apis:
   baseurl_source: declared
   description: AutoREST object management. AutoREST enables automatic REST access to database tables and views.
   name: Oracle APEX AutoREST API
+  phrasing_intents:
+  - id: listAutoRestObjects
+    intent: List AutoREST-enabled database objects
+    question: Which tables and views in my schema have AutoREST enabled?
+  - id: enableAutoRest
+    intent: Enable AutoREST on a table or view
+    question: How do I get REST endpoints for a table without writing modules and handlers?
+  - id: getAutoRestObject
+    intent: Get a REST-enabled object
+    question: What are the configuration details of one AutoREST object?
+  - id: updateAutoRestObject
+    intent: Update or disable a REST-enabled object
+    question: How do I turn off REST access for a table I no longer expose?
+  - id: getAutoRestObjectMetadata
+    intent: Get metadata of a REST-enabled object
+    question: What columns and data types does a REST-enabled table have?
+  - id: getAutoRestSummary
+    intent: Count REST-enabled objects in the schema
+    question: How many objects have AutoREST enabled in my schema?
+  phrasing_ops: 6
   slug: oracle-apex-autorest-api
 - baseURL: https://apex.oracle.com/pls/apex/
   baseurl_source: declared
   description: REST template handler management. A handler implements an HTTP method on a template with source code.
   name: Oracle APEX Handlers API
+  phrasing_intents:
+  - id: listHandlers
+    intent: List REST template handlers
+    question: Which REST handlers are defined in my schema?
+  - id: createHandler
+    intent: Create a REST handler on a template
+    question: How do I add a new handler to an existing REST template?
+  - id: getHandler
+    intent: Get a REST template handler
+    question: What source and method does a particular REST handler use?
+  - id: updateHandler
+    intent: Update a REST template handler
+    question: How do I change the source code of an existing REST handler?
+  - id: deleteHandler
+    intent: Delete a REST template handler
+    question: How do I remove a REST handler from a template?
+  - id: getHandlerSource
+    intent: Get a REST handler's source code
+    question: What SQL or PL/SQL is a REST handler actually running?
+  phrasing_ops: 6
   slug: oracle-apex-handlers-api
 - baseURL: https://apex.oracle.com/pls/apex/
   baseurl_source: declared
   description: REST module management. A module is a container for one or more templates with an associated base path.
   name: Oracle APEX Modules API
+  phrasing_intents:
+  - id: listModules
+    intent: List REST service modules
+    question: Which REST modules are defined in my schema?
+  - id: createModule
+    intent: Create a REST module
+    question: How do I define a new REST module with its own base path?
+  - id: getModule
+    intent: Get a REST module
+    question: What base path and status does a given REST module have?
+  - id: updateModule
+    intent: Update a REST module
+    question: Can I change the base path of an existing REST module?
+  - id: getModuleSource
+    intent: Get a REST module's PL/SQL source
+    question: Where can I see the PL/SQL code behind a REST module?
+  phrasing_ops: 5
   slug: oracle-apex-modules-api
 - baseURL: https://apex.oracle.com/pls/apex/
   baseurl_source: declared
   description: ORDS OAuth client management. OAuth clients enable third-party applications to access protected resources.
   name: Oracle APEX OAuth Clients API
+  phrasing_intents:
+  - id: listOAuthClients
+    intent: List OAuth clients
+    question: Which OAuth clients are registered in my ORDS schema?
+  - id: createOAuthClient
+    intent: Create an OAuth client
+    question: How do I register a third-party app to call my ORDS REST services with OAuth?
+  - id: getOAuthClient
+    intent: Get an OAuth client
+    question: What privileges and redirect URI does a given OAuth client have?
+  - id: updateOAuthClient
+    intent: Update an OAuth client
+    question: Can I change the redirect URI of an existing OAuth client?
+  - id: deleteOAuthClient
+    intent: Delete an OAuth client
+    question: Does deleting an OAuth client revoke its tokens?
+  - id: listOAuthClientPrivileges
+    intent: List privileges assigned to an OAuth client
+    question: Which privileges has a particular OAuth client been granted?
+  - id: listOAuthClientRoles
+    intent: List roles assigned to an OAuth client
+    question: What roles does a specific OAuth client hold?
+  - id: updateOAuthClientLogo
+    intent: Upload an avatar image for an OAuth client
+    question: Can I upload a logo so users recognize my OAuth client during approval?
+  phrasing_ops: 8
   slug: oracle-apex-oauth-clients-api
 - baseURL: https://apex.oracle.com/pls/apex/
   baseurl_source: declared
   description: ORDS schema overview and REST object summaries.
   name: Oracle APEX Overview API
+  phrasing_intents:
+  - id: getOverview
+    intent: Get counts of REST objects in the schema
+    question: How many REST modules, handlers and OAuth clients does my schema have?
+  - id: getRecentObjects
+    intent: List recently created or modified REST objects
+    question: Which REST objects were created or changed most recently?
+  phrasing_ops: 2
   slug: oracle-apex-overview-api
 - baseURL: https://apex.oracle.com/pls/apex/
   baseurl_source: declared
   description: REST handler parameter management. Parameters define input bindings for handlers.
   name: Oracle APEX Parameters API
+  phrasing_intents:
+  - id: listParameters
+    intent: List REST handler parameters
+    question: Which parameters are bound to my REST handlers?
+  - id: createParameter
+    intent: Add a parameter binding to a REST handler
+    question: How do I bind a request parameter to a bind variable in a REST handler?
+  - id: getParameter
+    intent: Get a REST handler parameter
+    question: What source type and access method does one REST handler parameter use?
+  - id: updateParameter
+    intent: Update a REST handler parameter
+    question: Can I change the source type of an existing REST handler parameter?
+  - id: deleteParameter
+    intent: Delete a REST handler parameter
+    question: How do I remove a parameter binding from a REST handler?
+  phrasing_ops: 5
   slug: oracle-apex-parameters-api
 - baseURL: https://apex.oracle.com/pls/apex/
   baseurl_source: declared
   description: ORDS privilege management. Privileges control access to REST modules and URL patterns.
   name: Oracle APEX Privileges API
+  phrasing_intents:
+  - id: listPrivileges
+    intent: List ORDS privileges
+    question: Which ORDS privileges are defined in my schema?
+  - id: createPrivilege
+    intent: Create an ORDS privilege
+    question: How do I create a new ORDS privilege that protects certain URL patterns?
+  - id: getPrivilege
+    intent: Get an ORDS privilege
+    question: What roles and patterns does a particular ORDS privilege cover?
+  - id: updatePrivilege
+    intent: Update an ORDS privilege
+    question: Can I change the label or description of an existing ORDS privilege?
+  - id: deletePrivilege
+    intent: Delete an ORDS privilege
+    question: How do I remove an ORDS privilege I no longer need?
+  - id: listPrivilegeRoles
+    intent: List roles in a privilege
+    question: Which roles are assigned to a given ORDS privilege?
+  - id: listPrivilegeModules
+    intent: List modules protected by a privilege
+    question: Which REST modules does a particular ORDS privilege protect?
+  - id: listPrivilegePatterns
+    intent: List URL patterns protected by a privilege
+    question: What URL patterns does a given ORDS privilege cover?
+  phrasing_ops: 9
   slug: oracle-apex-privileges-api
 - baseURL: https://apex.oracle.com/pls/apex/
   baseurl_source: declared
   description: ORDS configuration property management.
   name: Oracle APEX Properties API
+  phrasing_intents:
+  - id: listProperties
+    intent: List all ORDS configuration properties
+    question: What ORDS configuration properties are set on my instance?
+  - id: getProperty
+    intent: Get an ORDS instance property value
+    question: What is the value of a specific ORDS property on the instance?
+  - id: setProperty
+    intent: Set an ORDS instance property value
+    question: How do I change an ORDS configuration property on the instance?
+  - id: unsetProperty
+    intent: Unset an ORDS instance property
+    question: How do I remove a custom ORDS property so it reverts to the default?
+  - id: getSchemaProperty
+    intent: Get an ORDS schema property value
+    question: What is the value of an ORDS property scoped to one schema?
+  - id: setSchemaProperty
+    intent: Set an ORDS schema property value
+    question: How do I set an ORDS property value for a single schema?
+  - id: unsetSchemaProperty
+    intent: Unset an ORDS schema property value
+    question: How do I clear a schema-scoped ORDS property so it uses the default?
+  phrasing_ops: 7
   slug: oracle-apex-properties-api
 - baseURL: https://apex.oracle.com/pls/apex/
   baseurl_source: declared
   description: ORDS role management. Roles group privileges for assignment to users and OAuth clients.
   name: Oracle APEX Roles API
+  phrasing_intents:
+  - id: listRoles
+    intent: List roles defined in the schema
+    question: Which roles are defined in my ORDS schema?
+  - id: createRole
+    intent: Create an ORDS role
+    question: How do I create a new role for my REST services?
+  - id: getRole
+    intent: Get an ORDS role
+    question: What are the details of one ORDS role?
+  - id: updateRole
+    intent: Update an ORDS role
+    question: How do I rename an existing ORDS role?
+  - id: deleteRole
+    intent: Delete an ORDS role
+    question: How do I delete a role I no longer need?
+  - id: listRolePrivileges
+    intent: List privileges assigned to a role
+    question: Which privileges are granted to a particular role?
+  phrasing_ops: 6
   slug: oracle-apex-roles-api
 - baseURL: https://apex.oracle.com/pls/apex/
   baseurl_source: declared
   description: REST module template management. A template defines a URI pattern within a module for routing requests.
   name: Oracle APEX Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List REST module templates
+    question: Which REST module templates are defined in my schema?
+  - id: createTemplate
+    intent: Create a REST module template
+    question: How do I define a URI pattern for a REST module?
+  - id: getTemplate
+    intent: Get a REST module template
+    question: What URI pattern and priority does a template have?
+  - id: updateTemplate
+    intent: Update a REST module template
+    question: How do I change a template's URI pattern or priority?
+  - id: deleteTemplate
+    intent: Delete a REST module template
+    question: Does deleting a template also remove its handlers?
+  phrasing_ops: 5
   slug: oracle-apex-templates-api
 artifact_total: 81
 collections:
@@ -205,7 +403,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/oracle-apex/capabilities/oracle-apex-capability-edges.yml
-  title: ''
+  title: Oracle APEX Business Capability Map
   type: CapabilityMap
   url: capabilities/oracle-apex-capability-edges.yml
 - group: commercial
@@ -432,7 +630,7 @@ plans:
 - name: Oracle APEX Plans Pricing
   plan_count: 7
   slug: oracle-apex-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 4
   name: Oracle APEX Rate Limits
@@ -456,14 +654,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.2
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 1.53
       facet: regulatory
       mean: 17.9
-      score: 26.4
+      score: 28.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -473,15 +671,15 @@ score:
       weight: 0.1
     base: 49.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.18
+    uncapped: 50.43
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 64.3
     catalog_earned_first_party: 12.0
     catalog_gap: 50.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 9.8
@@ -489,7 +687,7 @@ score:
     developer_ergonomics: 33.7
     discoverability: 57.1
     operational_transparency: 26.2
-  previous_composite: 50.3
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     contracts:
@@ -502,9 +700,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

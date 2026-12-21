@@ -20,31 +20,35 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: half
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.6
-  scored_at: '2026-12-12'
+  score: 67.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 402
   human_in_the_loop: 20
@@ -353,7 +357,7 @@ artifact_total: 75
 common:
 - group: other
   href: https://artifacts.apis.io/mnemom-ai/capabilities/mnemom-ai-capability-edges.yml
-  title: ''
+  title: Mnemom Business Capability Map
   type: CapabilityMap
   url: capabilities/mnemom-ai-capability-edges.yml
 - group: agent
@@ -576,7 +580,7 @@ overview: 'Mnemom publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Mnemom''s developer surface includes CLI, changelog, sandbox, authentication, pricing, engineering blog, getting-started guide, and 33 more developer resources.'
-random_paper: 0
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -591,15 +595,15 @@ rules:
     warn: 18
   slug: mnemom-ai-rules
 score:
-  band: strong
-  composite: 66.4
+  band: exemplar
+  composite: 66.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: 6.51
@@ -609,9 +613,9 @@ score:
       weight: 0.1
     base: 57.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.42
+    uncapped: 66.63
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -631,7 +635,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.2
+  previous_composite: 66.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -653,9 +657,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

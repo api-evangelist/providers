@@ -12,8 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -26,26 +25,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: mostly
+    operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.9
-  scored_at: '2026-12-12'
+  score: 57.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 235
   human_in_the_loop: 2
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 368
   slug: campfire-agentic-access
   summary_line: 368 operations · 235 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.meetcampfire.com
   baseurl_source: declared
@@ -425,6 +428,11 @@ collections:
   name: Campfire Developer APIs Accounts Payable Settings API
   slug: open-campfire-settings-api
 common:
+- group: build
+  href: https://artifacts.apis.io/campfire/mcp/campfire-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/campfire-tool-crosswalk.yml
 - group: design
   href: https://artifacts.apis.io/campfire/rules/campfire-rules.yml
   title: ''
@@ -445,11 +453,6 @@ common:
   title: ''
   type: AgentCard
   url: a2a/campfire-a2a.yml
-- group: build
-  href: https://artifacts.apis.io/campfire/mcp/campfire-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/campfire-tool-crosswalk.yml
 - group: other
   href: https://artifacts.apis.io/campfire/hosts/campfire-hosts.yml
   title: ''
@@ -475,7 +478,7 @@ common:
   url: https://campfire.ai/rss.xml
 - group: other
   href: https://artifacts.apis.io/campfire/capabilities/campfire-capability-edges.yml
-  title: ''
+  title: Campfire Business Capability Map
   type: CapabilityMap
   url: capabilities/campfire-capability-edges.yml
 - group: company
@@ -645,6 +648,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/campfire-data-license.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Docs at https://docs.campfire.ai are a JavaScript‑rendered SPA, providing no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.campfire.ai
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Campfire is an AI-native ERP built for high-growth startups and mid-market finance teams outgrowing QuickBooks or Xero, or replacing NetSuite and Sage Intacct. It automates core accounting work — general ledger, bank reconciliation, accounts payable and receivable, revenue recognition, close management, and financial reporting — with an AI assistant (Ember). Campfire ships developer-first REST APIs (188 paths / 362 operations across Cash Management, Core Accounting, Accounts Payable/Receivable, Revenue Recognition, Financial Statements, and Integrations), an official hosted Model Context Protocol (MCP) server, and outbound webhooks. Founded 2023; backed by Accel, Ribbit Capital, Foundation Capital, Capital49, and Y Combinator.
 image: https://cdn.sanity.io/images/zu7n19wi/production/97e3241f607c6a5bfab50ffb0bcdb75b63fd5071-9781x5136.png?rect=0,13,9781,5111&w=1200&h=627&fit=crop&auto=format
@@ -816,26 +827,26 @@ modified: '2026-10-06'
 name: Campfire
 nav: Providers
 network: true
-overview: 'Campfire publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Accounts Payable API, Accounts Receivable API, Bank Reconciliation API, and 9 more. Tagged areas include Company, Accounting, ERP, Finance, and Revenue Recognition.
+overview: 'Campfire publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Accounts Payable API, Accounts Receivable API, Bank Reconciliation API, and 9 more. Tagged areas include Company, Accounting, ERP, Finance, and Revenue Recognition.
 
 
   The Campfire catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Campfire''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 40 more developer resources.'
-random_paper: 27
+random_paper: 39
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 94
   extends:
   - spectral:oas
   name: Campfire API Rules
-  rule_count: 54
+  rule_count: 53
   severity_counts:
-    error: 45
+    error: 41
     hint: 0
     info: 2
-    warn: 7
+    warn: 10
   slug: campfire-rules
 scopes:
 - name: Campfire Scopes
@@ -844,14 +855,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 60.5
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.44
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -859,25 +870,25 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 54.92
+    base: 54.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.48
+    uncapped: 60.6
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 46
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.4
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 35.6
-    contract_quality: 65.4
+    contract_quality: 65.6
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 35.7
-  previous_composite: 55.1
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -893,10 +904,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 31.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

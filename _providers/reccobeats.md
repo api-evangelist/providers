@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -170,7 +174,7 @@ common:
   url: https://reccobeats.com/docs/changelog
 - group: other
   href: https://artifacts.apis.io/reccobeats/capabilities/reccobeats-capability-edges.yml
-  title: ''
+  title: ReccoBeats Business Capability Map
   type: CapabilityMap
   url: capabilities/reccobeats-capability-edges.yml
 - group: agent
@@ -210,8 +214,20 @@ common:
   title: ''
   type: FinOps
   url: finops/reccobeats-finops.yml
+- group: operate
+  title: ''
+  type: Support
+  url: mailto:support@lattebits.com
+coverage:
+  checked: '2026-12-12'
+  detail: The OpenAPI spec at https://api.reccobeats.com/openapi.json returns 401 Unauthorized, indicating the API contracts are behind authentication.
+  evidence:
+  - status: 401
+    url: https://api.reccobeats.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-07-03'
-description: ReccoBeats is a free music recommendation and database API service. It exposes a REST API over a database of millions of tracks, artists, and albums, and a machine-learning recommendation engine that suggests tracks from seed tracks, artists, or albums. ReccoBeats also extracts Spotify-style audio features - acousticness, danceability, energy, instrumentalness, liveness, loudness, speechiness, tempo, and valence - either for a catalog track by ID or directly from an uploaded audio file. Resources can be addressed by ReccoBeats UUID or by Spotify ID, and the API requires no API key or authentication.
+description: ReccoBeats is a free music recommendation and database API service that provides developers with a RESTful interface to a massive catalog of music tracks, artists, and albums. The platform includes a machine‑learning recommendation engine that can suggest tracks based on seed tracks, artists, or albums, and offers Spotify‑style audio feature extraction such as acousticness, danceability, energy, instrumentalness, liveness, loudness, speechiness, tempo, and valence. Users can query resources using ReccoBeats UUIDs or Spotify IDs, and the API operates without requiring any API key or authentication, making it fully open and free for both personal and commercial use.
 finops:
 - has_sources: true
   method: generated
@@ -250,12 +266,12 @@ overview: 'ReccoBeats publishes 1 API contract, indexed on the [APIs.io](https:/
   The ReccoBeats catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ReccoBeats'' developer surface includes changelog, engineering blog, documentation, and 18 more developer resources.'
+  ReccoBeats'' developer surface includes changelog, engineering blog, documentation, support, and 18 more developer resources.'
 plans:
 - name: ReccoBeats Plans Pricing
   plan_count: 1
   slug: reccobeats-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: ReccoBeats Rate Limits
@@ -275,14 +291,14 @@ rules:
   slug: reccobeats-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 34.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -0.85
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 9.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -290,25 +306,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.44
+    base: 36.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.79
+    uncapped: 34.82
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.2
+  delta: 1.0
   facets:
     access_clarity: 12.8
     contract_governance: 22.0
     contract_quality: 62.6
-    developer_ergonomics: 26.0
+    developer_ergonomics: 30.7
     discoverability: 66.1
     operational_transparency: 21.4
-  previous_composite: 23.6
+  previous_composite: 33.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,10 +340,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 9.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

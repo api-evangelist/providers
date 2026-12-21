@@ -17,7 +17,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/delphina/capabilities/delphina-capability-edges.yml
-  title: ''
+  title: Delphina Business Capability Map
   type: CapabilityMap
   url: capabilities/delphina-capability-edges.yml
 - group: other
@@ -77,7 +77,7 @@ plans:
 - name: Delphina Plans Pricing
   plan_count: 3
   slug: delphina-plans-pricing
-random_paper: 25
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: Delphina Rate Limits

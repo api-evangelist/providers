@@ -22,10 +22,10 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.7
-  scored_at: '2026-12-12'
+  score: 42.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -388,7 +392,7 @@ apis:
     question: How do I stop following an artist or user?
   phrasing_ops: 10
   slug: spotify-users-api
-artifact_total: 61
+artifact_total: 62
 collections:
 - collection_type: postman
   name: Spotify Web Albums API
@@ -481,9 +485,110 @@ collections:
   name: Spotify Web Albums Users API
   slug: open-spotify-users-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/spotify/rate-limits/spotify-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/spotify-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/spotify/rules/spotify-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/spotify-rules.yml
+- group: design
+  href: https://artifacts.apis.io/spotify/rules/spotify-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/spotify-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/spotify/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/spotify/data-model/spotify-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/spotify-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/spotify/changelog/spotify-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/spotify-changelog.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.spotify.com/bounty
+- group: design
+  href: https://artifacts.apis.io/spotify/errors/spotify-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/spotify-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/spotify/conformance/spotify-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/spotify-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/spotify/overlays/spotify-albums-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/spotify-albums-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/spotify/llms/spotify-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/spotify-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/spotify/well-known/spotify-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/spotify-security.txt
+- group: agent
+  href: https://artifacts.apis.io/spotify/well-known/spotify-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/spotify-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/spotify/hosts/spotify-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/spotify-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/spotify/integrations/spotify-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/spotify-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/spotify/vendors/spotify-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/spotify-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/spotify/packages/spotify-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/spotify-packages.yml
+- group: build
+  href: https://artifacts.apis.io/spotify/packages/spotify-packages.yml
+  title: ''
+  type: Packages
+  url: packages/spotify-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://portal.spotify.com/privacy-policy
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.spotify.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.spotify.com`
 - group: other
   href: https://artifacts.apis.io/spotify/capabilities/spotify-capability-edges.yml
-  title: ''
+  title: Spotify Business Capability Map
   type: CapabilityMap
   url: capabilities/spotify-capability-edges.yml
 - group: commercial
@@ -610,15 +715,15 @@ common:
   type: DataLicense
   url: data-license/spotify-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/spotify/portal-ai-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/spotify/ads-agentic-tools
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/spotify/confidence-ai-plugins
 created: '2023-11-15'
@@ -666,12 +771,12 @@ overview: 'Spotify publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Spotify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Spotify''s developer surface includes authentication, getting-started guide, changelog, engineering blog, and 28 more developer resources.'
+  Spotify''s developer surface includes changelog, documentation, authentication, getting-started guide, engineering blog, and 48 more developer resources.'
 plans:
 - name: Spotify Plans Pricing
   plan_count: 3
   slug: spotify-plans-pricing
-random_paper: 26
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Spotify Rate Limits
@@ -706,15 +811,15 @@ scopes:
   slug: spotify-scopes
   summary_line: 19 scopes · authorizationCode
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -722,41 +827,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.35
+    base: 58.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.83
+    uncapped: 61.87
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 45
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 8.1
   facets:
-    access_clarity: 36.2
-    contract_governance: 27.3
+    access_clarity: 44.7
+    contract_governance: 45.5
     contract_quality: 77.9
-    developer_ergonomics: 47.0
-    discoverability: 73.2
+    developer_ergonomics: 58.7
+    discoverability: 83.9
     operational_transparency: 35.7
-  previous_composite: 52.8
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 15
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -774,6 +882,10 @@ security:
   name: Spotify Vulnerability Disclosure
   slug: spotify-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: spotify-start-playback-set-volume
+  slug: spotify-start-playback-set-volume
 slug: spotify
 tags:
 - Music

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.0
-  scored_at: '2026-12-12'
+  score: 54.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 242
   human_in_the_loop: 8
@@ -1318,7 +1322,7 @@ common:
   url: plans/zoom-phone-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/zoom-phone/capabilities/zoom-phone-capability-edges.yml
-  title: ''
+  title: Zoom Phone Business Capability Map
   type: CapabilityMap
   url: capabilities/zoom-phone-capability-edges.yml
 - group: agent
@@ -1428,7 +1432,7 @@ common:
   type: TermsOfService
   url: https://www.zoom.com/en/trust/terms/
 - group: commercial
-  title: ''
+  title: Zoom API License and Terms of Use
   type: TermsOfService
   url: https://zoom.us/docs/en-us/zoom_api_license_and_tou.html
 - group: commercial
@@ -1461,7 +1465,7 @@ common:
   url: https://www.zoom.com/en/trust/
 - group: build
   href: https://artifacts.apis.io/zoom-phone/packages/zoom-phone-packages.yml
-  title: ''
+  title: Zoom Rivet for JavaScript (Phone module)
   type: SDKs
   url: packages/zoom-phone-packages.yml
 - group: agent
@@ -1501,17 +1505,17 @@ common:
   url: llms/zoom-phone-llms.txt
 - group: other
   href: https://artifacts.apis.io/zoom-phone/overlays/zoom-phone-api-overlay.yaml
-  title: ''
+  title: Zoom Phone API overlay
   type: Overlay
   url: overlays/zoom-phone-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/zoom-phone/overlays/zoom-phone-number-management-overlay.yaml
-  title: ''
+  title: Number Management API overlay
   type: Overlay
   url: overlays/zoom-phone-number-management-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/zoom-phone/overlays/zoom-phone-webhooks-overlay.yaml
-  title: ''
+  title: Zoom Phone Webhooks overlay
   type: Overlay
   url: overlays/zoom-phone-webhooks-overlay.yaml
 - group: design
@@ -1531,7 +1535,7 @@ common:
   url: lifecycle/zoom-phone-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/zoom-phone/changelog/zoom-phone-changelog.yml
-  title: ''
+  title: Zoom Phone changelog (captured)
   type: ChangeLog
   url: changelog/zoom-phone-changelog.yml
 - group: design
@@ -1590,11 +1594,11 @@ common:
   type: DataLicense
   url: data-license/zoom-phone-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.zoom.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://zoom.com/.well-known/agent-skills/index.json
 created: '2026-07-25'
@@ -1629,7 +1633,7 @@ plans:
 - name: Zoom Phone Plans Pricing
   plan_count: 0
   slug: zoom-phone-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 8
   name: Zoom Phone Rate Limits
@@ -1654,14 +1658,14 @@ scopes:
   summary_line: 435 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.8
+  composite: 68.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.32
+      contribution: 3.68
       facet: regulatory
       mean: 20.4
-      score: 49.2
+      score: 44.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1669,9 +1673,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.22
+    base: 65.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.84
+    uncapped: 68.22
   coverage:
     artifact_dirs: 40
     catalog_earned: 53.5
@@ -1679,11 +1683,11 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -0.6
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 63.2
+    contract_quality: 63.3
     developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 90.5
@@ -1694,7 +1698,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 69.2
+  previous_composite: 68.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1710,9 +1714,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 49.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

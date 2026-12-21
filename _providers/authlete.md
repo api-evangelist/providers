@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 1
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 86
   slug: authlete-agentic-access
   summary_line: 86 operations · 63 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://us.authlete.com
   baseurl_source: declared
@@ -417,7 +421,7 @@ apis:
     question: Can I validate a batch of verifiable credentials at once?
   phrasing_ops: 11
   slug: authlete-verifiable-credential-issuer-api
-artifact_total: 63
+artifact_total: 106
 collections:
 - collection_type: open
   name: Authlete Authorization Endpoint API
@@ -548,7 +552,7 @@ common:
   url: plans/authlete-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/authlete/capabilities/authlete-capability-edges.yml
-  title: ''
+  title: Authlete Business Capability Map
   type: CapabilityMap
   url: capabilities/authlete-capability-edges.yml
 - group: start
@@ -731,7 +735,7 @@ common:
   type: Eligibility
   url: eligibility/authlete-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/authlete/authlete-skills
 created: '2026-07-17'
@@ -746,24 +750,150 @@ finops:
   template: false
 image: https://avatars.githubusercontent.com/u/8684109?v=4
 json_schemas:
+- name: audit_entries_get_response
+  property_count: 3
+  slug: authlete-audit-entries-get-response
 - name: authorization_response
   property_count: 40
   slug: authlete-authorization-response
 - name: backchannel_authentication_response
   property_count: 37
   slug: authlete-backchannel-authentication-response
+- name: backchannel_logout_token_request
+  property_count: 3
+  slug: authlete-backchannel-logout-token-request
+- name: backchannel_logout_token_response
+  property_count: 5
+  slug: authlete-backchannel-logout-token-response
 - name: client
   property_count: 109
   slug: authlete-client
+- name: device_authorization_request
+  property_count: 8
+  slug: authlete-device-authorization-request
+- name: device_authorization_response
+  property_count: 32
+  slug: authlete-device-authorization-response
+- name: device_complete_request
+  property_count: 17
+  slug: authlete-device-complete-request
+- name: device_complete_response
+  property_count: 3
+  slug: authlete-device-complete-response
+- name: device_verification_request
+  property_count: 1
+  slug: authlete-device-verification-request
+- name: device_verification_response
+  property_count: 24
+  slug: authlete-device-verification-response
+- name: g_m_request
+  property_count: 8
+  slug: authlete-g-m-request
+- name: g_m_response
+  property_count: 5
+  slug: authlete-g-m-response
+- name: hsk_create_request
+  property_count: 5
+  slug: authlete-hsk-create-request
+- name: hsk_create_response
+  property_count: 4
+  slug: authlete-hsk-create-response
+- name: hsk_delete_response
+  property_count: 4
+  slug: authlete-hsk-delete-response
+- name: hsk_get_list_response
+  property_count: 4
+  slug: authlete-hsk-get-list-response
+- name: hsk_get_response
+  property_count: 4
+  slug: authlete-hsk-get-response
+- name: info_response
+  property_count: 4
+  slug: authlete-info-response
+- name: introspection_request
+  property_count: 17
+  slug: authlete-introspection-request
+- name: introspection_response
+  property_count: 39
+  slug: authlete-introspection-response
+- name: jose_verify_request
+  property_count: 5
+  slug: authlete-jose-verify-request
+- name: jose_verify_response
+  property_count: 7
+  slug: authlete-jose-verify-response
+- name: native_sso_logout_request
+  property_count: 1
+  slug: authlete-native-sso-logout-request
+- name: native_sso_logout_response
+  property_count: 4
+  slug: authlete-native-sso-logout-response
+- name: native_sso_request
+  property_count: 8
+  slug: authlete-native-sso-request
+- name: native_sso_response
+  property_count: 5
+  slug: authlete-native-sso-response
+- name: pushed_authorization_request
+  property_count: 11
+  slug: authlete-pushed-authorization-request
+- name: pushed_authorization_response
+  property_count: 7
+  slug: authlete-pushed-authorization-response
+- name: revocation_request
+  property_count: 7
+  slug: authlete-revocation-request
+- name: revocation_response
+  property_count: 4
+  slug: authlete-revocation-response
+- name: service_jwks_get_response
+  property_count: 1
+  slug: authlete-service-jwks-get-response
 - name: service
   property_count: 199
   slug: authlete-service
+- name: standard_introspection_request
+  property_count: 10
+  slug: authlete-standard-introspection-request
+- name: standard_introspection_response
+  property_count: 4
+  slug: authlete-standard-introspection-response
 - name: token_create_request
   property_count: 23
   slug: authlete-token-create-request
 - name: token_response
   property_count: 53
   slug: authlete-token-response
+- name: userinfo_issue_request
+  property_count: 7
+  slug: authlete-userinfo-issue-request
+- name: userinfo_issue_response
+  property_count: 7
+  slug: authlete-userinfo-issue-response
+- name: userinfo_request
+  property_count: 11
+  slug: authlete-userinfo-request
+- name: userinfo_response
+  property_count: 24
+  slug: authlete-userinfo-response
+- name: vci_batch_parse_response
+  property_count: 5
+  slug: authlete-vci-batch-parse-response
+- name: vci_deferred_parse_response
+  property_count: 5
+  slug: authlete-vci-deferred-parse-response
+- name: vci_jwtissuer_response
+  property_count: 4
+  slug: authlete-vci-jwtissuer-response
+- name: vci_metadata_response
+  property_count: 4
+  slug: authlete-vci-metadata-response
+- name: vci_offer_create_request
+  property_count: 14
+  slug: authlete-vci-offer-create-request
+- name: vci_single_issue_response
+  property_count: 5
+  slug: authlete-vci-single-issue-response
 jsonld:
 - class_count: 120
   name: Authlete Context
@@ -774,7 +904,7 @@ modified: '2026-07-18'
 name: Authlete
 nav: Providers
 network: true
-overview: 'Authlete publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Audit Logs API, Authorization Endpoint API, Back-Channel Logout API, and 20 more. Tagged areas include Company, OAuth, OpenID Connect, Authentication, and Authorization.
+overview: 'Authlete publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Audit Logs API, Authorization Endpoint API, Back-Channel Logout API, and 20 more. Tagged areas include Company, OAuth, OpenID Connect, Authentication, and Authorization.
 
 
   The Authlete catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -795,27 +925,27 @@ rate_limits:
   slug: authlete-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: Authlete API Rules
-  rule_count: 66
+  rule_count: 67
   severity_counts:
-    error: 46
+    error: 45
     hint: 0
     info: 1
-    warn: 19
+    warn: 21
   slug: authlete-rules
 score:
   band: exemplar
-  composite: 70.6
+  composite: 70.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -823,32 +953,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.03
+    base: 69.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.62
+    uncapped: 70.71
   coverage:
     artifact_dirs: 47
-    catalog_earned: 89.8
+    catalog_earned: 92.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.3
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.1
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 75.5
+    contract_quality: 76.3
     developer_ergonomics: 73.8
-    discoverability: 76.8
+    discoverability: 75.0
     operational_transparency: 88.1
-  previous_composite: 61.5
+  previous_composite: 70.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 82.6
+      marker_coverage: 100.0
       total: 23
     mcp: derived
     skills: derived
@@ -857,10 +987,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -878,7 +1008,7 @@ security:
   name: Authlete Vulnerability Disclosure
   slug: authlete-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 3
+skill_count: 4
 skills:
 - name: drive-an-authorization-code-flow-at-the-runtime-endpoints
   slug: authlete-authorization-code-flow
@@ -886,6 +1016,8 @@ skills:
   slug: authlete-issue-verifiable-credential
 - name: provision-a-service-and-register-a-client
   slug: authlete-provision-service-and-client
+- name: service-list
+  slug: authlete-service-list-skill
 slug: authlete
 tags:
 - Company

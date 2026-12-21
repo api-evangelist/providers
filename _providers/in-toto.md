@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: The in-toto specification defines the metadata format for recording software supply chain steps. It includes layout metadata that defines the expected steps and their authorized functionaries, and lin
@@ -141,6 +145,10 @@ common:
   title: ''
   type: Rules
   url: rules/in-toto-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://in-toto.io/ecosystem/
 created: '2026-03-16'
 description: in-toto is a CNCF graduated framework for securing the integrity of software supply chains. It provides a specification for generating and verifying metadata about each step in a software supply chain, from source code to deployment. in-toto ensures that each step is performed by the authorized party and that materials and products are not tampered with between steps.
 finops:
@@ -178,12 +186,12 @@ overview: 'In-Toto is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
   The In-Toto catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  In-Toto''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, and 14 more developer resources.'
+  In-Toto''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, and 15 more developer resources.'
 plans:
 - name: In-Toto Plans Pricing
   plan_count: 3
   slug: in-toto-plans-pricing
-random_paper: 14
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: In-Toto Rate Limits
@@ -213,18 +221,18 @@ rules:
   slug: in-toto-rules
 score:
   band: emerging
-  composite: 25.5
+  composite: 25.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.41
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 5.7
       weight: 0.15
     base: 27.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.49
+    uncapped: 25.61
   coverage:
     artifact_dirs: 12
     catalog_earned: 64.3
@@ -232,7 +240,7 @@ score:
     catalog_gap: 50.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 6.4
     contract_governance: 9.8
@@ -240,16 +248,16 @@ score:
     developer_ergonomics: 34.9
     discoverability: 62.5
     operational_transparency: 26.2
-  previous_composite: 25.6
+  previous_composite: 25.5
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

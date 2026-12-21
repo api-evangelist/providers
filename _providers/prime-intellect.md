@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-12-12'
+  score: 46.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -119,29 +123,14 @@ apis:
   slug: prime-intellect-hosted-evaluations-api
 - baseURL: https://api.primeintellect.ai
   baseurl_source: declared
-  description: The Images API from Prime Intellect — 7 operation(s) for images.
-  name: Prime Intellect Images API
-  slug: prime-intellect-images-api
-- baseURL: https://api.primeintellect.ai
-  baseurl_source: declared
   description: The Pods API from Prime Intellect — 5 operation(s) for pods.
   name: Prime Intellect Pods API
   slug: prime-intellect-pods-api
 - baseURL: https://api.primeintellect.ai
   baseurl_source: declared
-  description: The Secrets API from Prime Intellect — 2 operation(s) for secrets.
-  name: Prime Intellect Secrets API
-  slug: prime-intellect-secrets-api
-- baseURL: https://api.primeintellect.ai
-  baseurl_source: declared
   description: The SSH Keys API from Prime Intellect — 2 operation(s) for ssh keys.
   name: Prime Intellect SSH Keys API
   slug: prime-intellect-ssh-keys-api
-- baseURL: https://api.primeintellect.ai
-  baseurl_source: declared
-  description: The teams API from Prime Intellect — 1 operation(s) for teams.
-  name: Prime Intellect Teams API
-  slug: prime-intellect-teams-api
 - baseURL: https://api.primeintellect.ai
   baseurl_source: declared
   description: The Template API from Prime Intellect — 2 operation(s) for template.
@@ -152,11 +141,6 @@ apis:
   description: The Tunnel API from Prime Intellect — 2 operation(s) for tunnel.
   name: Prime Intellect Tunnel API
   slug: prime-intellect-tunnel-api
-- baseURL: https://api.primeintellect.ai
-  baseurl_source: declared
-  description: The user API from Prime Intellect — 3 operation(s) for user.
-  name: Prime Intellect User API
-  slug: prime-intellect-user-api
 - baseURL: https://api.primeintellect.ai
   baseurl_source: declared
   description: The API Keys API from Prime Intellect, for api keys.
@@ -197,7 +181,27 @@ apis:
   description: The slurm-clusters API from Prime Intellect, for slurm-clusters.
   name: Prime Intellect Slurm Clusters API
   slug: prime-intellect-slurm-clusters-api
-artifact_total: 93
+- baseURL: https://api.primeintellect.ai
+  baseurl_source: declared
+  description: The Images API from Prime Intellect, for images.
+  name: Prime Intellect Images API
+  slug: prime-intellect-images-api
+- baseURL: https://api.primeintellect.ai
+  baseurl_source: declared
+  description: The Secrets API from Prime Intellect, for secrets.
+  name: Prime Intellect Secrets API
+  slug: prime-intellect-secrets-api
+- baseURL: https://api.primeintellect.ai
+  baseurl_source: declared
+  description: The Teams API from Prime Intellect, for teams.
+  name: Prime Intellect Teams API
+  slug: prime-intellect-teams-api
+- baseURL: https://api.primeintellect.ai
+  baseurl_source: declared
+  description: The User API from Prime Intellect, for user.
+  name: Prime Intellect User API
+  slug: prime-intellect-user-api
+artifact_total: 118
 collections:
 - collection_type: postman
   name: Prime Intellect Compute admin-clusters API
@@ -445,7 +449,7 @@ common:
   url: security/prime-intellect-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/prime-intellect/capabilities/prime-intellect-capability-edges.yml
-  title: ''
+  title: Prime Intellect Business Capability Map
   type: CapabilityMap
   url: capabilities/prime-intellect-capability-edges.yml
 - group: build
@@ -501,35 +505,35 @@ common:
   type: CLI
   url: https://docs.primeintellect.ai/cli-reference/introduction
 - group: build
-  title: ''
+  title: Prime CLI & Python SDK
   type: SDKs
   url: https://github.com/PrimeIntellect-ai/prime
 - group: build
-  title: ''
+  title: prime (PyPI)
   type: SDKs
   url: https://pypi.org/project/prime/
 - group: build
-  title: ''
+  title: prime-sandboxes (PyPI)
   type: SDKs
   url: https://pypi.org/project/prime-sandboxes/
 - group: other
-  title: ''
+  title: verifiers — RL environments + evals library
   type: OpenSource
   url: https://github.com/PrimeIntellect-ai/verifiers
 - group: other
-  title: ''
+  title: prime-rl — async RL training framework
   type: OpenSource
   url: https://github.com/PrimeIntellect-ai/prime-rl
 - group: other
-  title: ''
+  title: renderers — programmable chat templates
   type: OpenSource
   url: https://github.com/PrimeIntellect-ai/renderers
 - group: other
-  title: ''
+  title: research-environments
   type: OpenSource
   url: https://github.com/PrimeIntellect-ai/research-environments
 - group: other
-  title: ''
+  title: community-environments
   type: OpenSource
   url: https://github.com/PrimeIntellect-ai/community-environments
 - group: build
@@ -588,11 +592,11 @@ common:
   type: Contact
   url: https://www.primeintellect.ai/contact
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/primeintellect-ai/prime-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/primeintellect-ai/prime-rl
 created: '2026-05-25'
@@ -608,24 +612,99 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/prime-intellect.png
 json_schemas:
+- name: AddMemberRequest
+  property_count: 3
+  slug: prime-intellect-add-member-request
+- name: AddPoolMembersRequest
+  property_count: 1
+  slug: prime-intellect-add-pool-members-request
+- name: Body_request_cluster_node_reboot_api_v1_model_factory_clusters__cluster_id__nodes__node_name__reboot_post
+  property_count: 1
+  slug: prime-intellect-body-request-cluster-node-reboot-api-v1-model-factory-clusters-cluster-id-nodes-node-name-reboot-post
 - name: ChatCompletionRequest
   property_count: 7
   slug: prime-intellect-chat-completion-request
 - name: ChatCompletionResponse
   property_count: 6
   slug: prime-intellect-chat-completion-response
+- name: ClusterMemberResponse
+  property_count: 8
+  slug: prime-intellect-cluster-member-response
+- name: ClusterNodeMetricsResponse
+  property_count: 11
+  slug: prime-intellect-cluster-node-metrics-response
+- name: DeployClusterRequest
+  property_count: 10
+  slug: prime-intellect-deploy-cluster-request
 - name: Prime Intellect Evaluation
   property_count: 10
   slug: prime-intellect-evaluation
+- name: ExecCredential
+  property_count: 3
+  slug: prime-intellect-exec-credential
+- name: FactoryNodesResponse
+  property_count: 4
+  slug: prime-intellect-factory-nodes-response
+- name: FactoryStatusResponse
+  property_count: 3
+  slug: prime-intellect-factory-status-response
+- name: FactoryUtilizationResponse
+  property_count: 5
+  slug: prime-intellect-factory-utilization-response
+- name: FactoryWorkloadsResponse
+  property_count: 5
+  slug: prime-intellect-factory-workloads-response
+- name: GenericPaginationResponse[List[APITokenConfig]]
+  property_count: 5
+  slug: prime-intellect-generic-pagination-response-list-apitoken-config
+- name: MetricsAccepted
+  property_count: 2
+  slug: prime-intellect-metrics-accepted
 - name: ModelList
   property_count: 2
   slug: prime-intellect-model-list
+- name: PackageDetail
+  property_count: 25
+  slug: prime-intellect-package-detail
+- name: PackageResolution
+  property_count: 11
+  slug: prime-intellect-package-resolution
 - name: Prime Intellect Pod
   property_count: 12
   slug: prime-intellect-pod
+- name: PublicTailscaleCredential
+  property_count: 3
+  slug: prime-intellect-public-tailscale-credential
+- name: ReleaseCreate
+  property_count: 5
+  slug: prime-intellect-release-create
+- name: ReleaseDetail
+  property_count: 15
+  slug: prime-intellect-release-detail
+- name: ReserveK8sPoolRequest
+  property_count: 6
+  slug: prime-intellect-reserve-k8s-pool-request
+- name: ResizeClusterRequest
+  property_count: 1
+  slug: prime-intellect-resize-cluster-request
+- name: ResizeClusterResponse
+  property_count: 3
+  slug: prime-intellect-resize-cluster-response
 - name: Prime Intellect Sandbox
   property_count: 8
   slug: prime-intellect-sandbox
+- name: ScaleK8sPoolRequest
+  property_count: 2
+  slug: prime-intellect-scale-k8s-pool-request
+- name: SlurmClusterConnectionResponse
+  property_count: 4
+  slug: prime-intellect-slurm-cluster-connection-response
+- name: TaskDetail
+  property_count: 13
+  slug: prime-intellect-task-detail
+- name: TaskUploadStart
+  property_count: 8
+  slug: prime-intellect-task-upload-start
 - name: Prime Intellect Training Run
   property_count: 10
   slug: prime-intellect-training-run
@@ -650,7 +729,7 @@ plans:
 - name: Prime Intellect Plans Pricing
   plan_count: 12
   slug: prime-intellect-plans-pricing
-random_paper: 10
+random_paper: 30
 rate_limits:
 - limit_count: 3
   name: Prime Intellect Rate Limits
@@ -668,27 +747,27 @@ rules:
     warn: 4
   slug: prime-intellect-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 99
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Prime Intellect API Rules
-  rule_count: 58
+  rule_count: 55
   severity_counts:
     error: 35
     hint: 0
-    info: 1
-    warn: 22
+    info: 4
+    warn: 16
   slug: prime-intellect-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 65.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.22
+      contribution: 2.28
       facet: regulatory
       mean: 17.9
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -696,9 +775,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.27
+    base: 64.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.78
+    uncapped: 65.79
   coverage:
     artifact_dirs: 39
     catalog_earned: 77.8
@@ -706,15 +785,15 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.0
+  delta: 1.0
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 68.9
-    developer_ergonomics: 84.3
+    contract_quality: 69.1
+    developer_ergonomics: 88.8
     discoverability: 78.6
     operational_transparency: 35.7
-  previous_composite: 50.8
+  previous_composite: 64.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -724,16 +803,16 @@ score:
       marker_coverage: 0.0
       total: 28
     mcp: unknown
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

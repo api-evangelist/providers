@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.0
-  scored_at: '2026-12-12'
+  score: 55.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 227
   human_in_the_loop: 4
@@ -58,6 +62,9 @@ agentic_access:
   summary_line: 301 operations · 227 acting · 4 human-in-the-loop
 api_count: 2
 apis:
+- description: Core services for Scalar as defined in the OpenAPI spec.
+  name: Scalar Core API
+  slug: scalar-core
 - description: Scalar API References renders modern, interactive API documentation from OpenAPI and Swagger specifications. Features include multiple themes, custom styling, dark mode, mobile responsiveness, built-i
   name: Scalar API References
   slug: scalar-api-references
@@ -801,7 +808,7 @@ apis:
     question: How do I check that a webhook is working?
   phrasing_ops: 7
   slug: scalar-webhooks-api
-artifact_total: 137
+artifact_total: 138
 asyncapis:
 - description: ''
   name: Scalar Webhooks
@@ -895,7 +902,7 @@ common:
   url: integrations/scalar-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/scalar/capabilities/scalar-capability-edges.yml
-  title: ''
+  title: Scalar Business Capability Map
   type: CapabilityMap
   url: capabilities/scalar-capability-edges.yml
 - group: build
@@ -1083,39 +1090,39 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/scalar
 - group: company
-  title: ''
+  title: Scalar Website
   type: Website
   url: https://scalar.com/
 - group: docs
-  title: ''
+  title: Scalar Documentation
   type: Documentation
   url: https://guides.scalar.com/scalar/introduction
 - group: commercial
-  title: ''
+  title: Scalar Pricing
   type: Pricing
   url: https://guides.scalar.com/scalar/pricing
 - group: build
-  title: ''
+  title: Scalar GitHub Repository
   type: GitHub
   url: https://github.com/scalar/scalar
 - group: operate
-  title: ''
+  title: Scalar Discord Community
   type: Discord
   url: https://discord.gg/scalar
 - group: company
-  title: ''
+  title: Scalar Blog
   type: Blog
   url: https://scalar.com/blog
 - group: operate
-  title: ''
+  title: Scalar Changelog
   type: ChangeLog
   url: https://github.com/scalar/scalar/releases
 - group: operate
-  title: ''
+  title: Scalar Support
   type: Support
   url: mailto:support@scalar.com
 - group: other
-  title: ''
+  title: Scalar Dashboard
   type: Dashboard
   url: https://dashboard.scalar.com/
 - group: agent
@@ -1161,11 +1168,11 @@ common:
   type: DataLicense
   url: data-license/scalar-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://scalar.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://guides.scalar.com/.well-known/agent-skills/index.json
 created: '2025-01-08'
@@ -1375,7 +1382,7 @@ plans:
 - name: Scalar Price Estimates
   plan_count: 0
   slug: scalar-price-estimates
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Scalar Rate Limits
@@ -1422,10 +1429,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1435,7 +1442,7 @@ score:
       weight: 0.1
     base: 74.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.1
+    uncapped: 77.14
   coverage:
     artifact_dirs: 50
     catalog_earned: 76.0
@@ -1443,7 +1450,7 @@ score:
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
@@ -1451,7 +1458,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 78.3
     operational_transparency: 57.1
-  previous_composite: 77.0
+  previous_composite: 77.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1471,9 +1478,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

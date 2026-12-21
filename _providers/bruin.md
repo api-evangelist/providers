@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 7
 common:
@@ -163,7 +167,7 @@ common:
   type: ChangeLog
   url: changelog/bruin-changelog.yml
 - group: operate
-  title: ''
+  title: Bruin CLI GitHub Releases
   type: ChangeLog
   url: https://github.com/bruin-data/bruin/releases
 - group: commercial
@@ -192,11 +196,11 @@ common:
   type: DataLicense
   url: data-license/bruin-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/bruin-data/dac
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://getbruin.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -215,21 +219,21 @@ overview: 'Bruin is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   Bruin''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 27 more developer resources.'
-random_paper: 12
+random_paper: 24
 score:
   band: thin
-  composite: 36.4
+  composite: 36.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.4
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 31.1
       weight: 0.15
     base: 34.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.39
+    uncapped: 36.64
   coverage:
     artifact_dirs: 19
     catalog_earned: 27.0
@@ -245,7 +249,7 @@ score:
     developer_ergonomics: 67.4
     discoverability: 55.0
     operational_transparency: 28.6
-  previous_composite: 36.2
+  previous_composite: 36.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -259,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -272,7 +276,7 @@ security:
 - kind: domain-security
   name: Bruin Domain Security
   slug: bruin-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Bruin Vulnerability Disclosure
   slug: bruin-vulnerability-disclosure

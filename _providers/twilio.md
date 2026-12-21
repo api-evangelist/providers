@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 579
   human_in_the_loop: 22
@@ -3670,7 +3674,7 @@ common:
   url: https://www.twilio.com/
 - group: other
   href: https://artifacts.apis.io/twilio/capabilities/twilio-capability-edges.yml
-  title: ''
+  title: Twilio Business Capability Map
   type: CapabilityMap
   url: capabilities/twilio-capability-edges.yml
 - group: agent
@@ -3739,144 +3743,149 @@ common:
   url: https://www.postman.com/kinlaneapi/twilio/overview
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-conference-find-and-add-participant-workflow.yml
-  title: ''
+  title: Twilio Find an In-Progress Conference and Add a Participant
   type: Arazzo
   url: arazzo/twilio-conference-find-and-add-participant-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-conversation-reply-and-track-receipts-workflow.yml
-  title: ''
+  title: Twilio Reply to a Conversation and Track Delivery Receipts
   type: Arazzo
   url: arazzo/twilio-conversation-reply-and-track-receipts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-create-and-confirm-queue-workflow.yml
-  title: ''
+  title: Twilio Create a Call Queue and Confirm It
   type: Arazzo
   url: arazzo/twilio-create-and-confirm-queue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-create-conversation-add-participant-send-message-workflow.yml
-  title: ''
+  title: Twilio Create a Conversation, Add a Participant, and Send a Message
   type: Arazzo
   url: arazzo/twilio-create-conversation-add-participant-send-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-create-conversation-with-webhook-workflow.yml
-  title: ''
+  title: Twilio Create a Conversation and Attach a Scoped Webhook
   type: Arazzo
   url: arazzo/twilio-create-conversation-with-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-end-active-call-workflow.yml
-  title: ''
+  title: Twilio Inspect a Call and Hang It Up If Live
   type: Arazzo
   url: arazzo/twilio-end-active-call-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-lookup-then-send-message-workflow.yml
-  title: ''
+  title: Twilio Validate a Number then Send a Message
   type: Arazzo
   url: arazzo/twilio-lookup-then-send-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-lookup-then-start-verification-workflow.yml
-  title: ''
+  title: Twilio Validate a Number then Start a Verification
   type: Arazzo
   url: arazzo/twilio-lookup-then-start-verification-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-make-call-track-status-workflow.yml
-  title: ''
+  title: Twilio Make a Call and Track Its Status
   type: Arazzo
   url: arazzo/twilio-make-call-track-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-provision-messaging-service-add-number-workflow.yml
-  title: ''
+  title: Twilio Provision a Messaging Service and Attach a Sender Number
   type: Arazzo
   url: arazzo/twilio-provision-messaging-service-add-number-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-record-active-call-workflow.yml
-  title: ''
+  title: Twilio Place a Call and Record It
   type: Arazzo
   url: arazzo/twilio-record-active-call-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-schedule-and-cancel-message-workflow.yml
-  title: ''
+  title: Twilio Schedule a Message and Cancel It Before Send
   type: Arazzo
   url: arazzo/twilio-schedule-and-cancel-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-send-and-redact-message-workflow.yml
-  title: ''
+  title: Twilio Send a Message and Redact Its Body
   type: Arazzo
   url: arazzo/twilio-send-and-redact-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-send-message-track-status-workflow.yml
-  title: ''
+  title: Twilio Send a Message and Track Delivery Status
   type: Arazzo
   url: arazzo/twilio-send-message-track-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-send-mms-and-list-media-workflow.yml
-  title: ''
+  title: Twilio Send an MMS and List Its Media
   type: Arazzo
   url: arazzo/twilio-send-mms-and-list-media-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-studio-create-flow-and-execute-workflow.yml
-  title: ''
+  title: Twilio Studio Create a Flow and Run an Execution
   type: Arazzo
   url: arazzo/twilio-studio-create-flow-and-execute-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-studio-trigger-execution-track-steps-workflow.yml
-  title: ''
+  title: Twilio Studio Trigger a Flow Execution and Track Its Steps
   type: Arazzo
   url: arazzo/twilio-studio-trigger-execution-track-steps-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-verify-provision-service-and-verify-workflow.yml
-  title: ''
+  title: Twilio Verify Provision a Service and Run a Verification
   type: Arazzo
   url: arazzo/twilio-verify-provision-service-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-verify-start-and-check-workflow.yml
-  title: ''
+  title: Twilio Verify Start and Check a Verification
   type: Arazzo
   url: arazzo/twilio-verify-start-and-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-verify-start-poll-and-cancel-workflow.yml
-  title: ''
+  title: Twilio Verify Start, Poll, and Cancel a Verification
   type: Arazzo
   url: arazzo/twilio-verify-start-poll-and-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-verify-phone-number-workflow.yml
-  title: ''
+  title: Twilio Verify a Phone Number
   type: Arazzo
   url: arazzo/twilio-verify-phone-number-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-lookup-phone-number-workflow.yml
-  title: ''
+  title: Twilio Look Up a Phone Number
   type: Arazzo
   url: arazzo/twilio-lookup-phone-number-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-send-via-messaging-service-workflow.yml
-  title: ''
+  title: Twilio Send via Messaging Service
   type: Arazzo
   url: arazzo/twilio-send-via-messaging-service-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-search-and-buy-number-workflow.yml
-  title: ''
+  title: Twilio Search and Buy a Number
   type: Arazzo
   url: arazzo/twilio-search-and-buy-number-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-create-video-room-workflow.yml
-  title: ''
+  title: Twilio Create a Video Room
   type: Arazzo
   url: arazzo/twilio-create-video-room-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-taskrouter-workspace-and-task-workflow.yml
-  title: ''
+  title: Twilio Create a TaskRouter Workspace and Task
   type: Arazzo
   url: arazzo/twilio-taskrouter-workspace-and-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-sync-document-lifecycle-workflow.yml
-  title: ''
+  title: Twilio Sync Document Lifecycle
   type: Arazzo
   url: arazzo/twilio-sync-document-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/twilio/arazzo/twilio-trigger-studio-execution-workflow.yml
-  title: ''
+  title: Twilio Trigger a Studio Flow Execution
   type: Arazzo
   url: arazzo/twilio-trigger-studio-execution-workflow.yml
+- group: build
+  href: https://artifacts.apis.io/twilio/integrations/_index.yml
+  title: Twilio integrations as forkable Arazzo workflows
+  type: Integrations
+  url: integrations/_index.yml
 - group: company
   title: ''
   type: LinkedIn
@@ -4061,17 +4070,17 @@ common:
   type: JSONStructure
   url: json-structure/twilio-call-structure.json
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://www.twilio.com/en-us/blog/developers/introducing-twilio-mcp-skills
 - group: agent
   href: https://artifacts.apis.io/twilio/mcp/twilio-mcp.yml
-  title: ''
+  title: Twilio MCP servers (hosted twilio-docs + executing @twilio-alpha/mcp)
   type: MCPServer
   url: mcp/twilio-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/twilio/skills/_index.yml
-  title: ''
+  title: Twilio Agent Skills (official SKILL.md set from github.com/twilio/ai)
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -4232,15 +4241,15 @@ common:
   type: DataLicense
   url: data-license/twilio-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/twilio/twilio-agent-connect-python
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/twilio/twilio-agent-connect-typescript
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/twilio/ai
 created: 2024/04/14
@@ -4850,7 +4859,7 @@ overview: 'Twilio publishes 55 API contracts, indexed on the [APIs.io](https://a
   The Twilio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 5 Spectral governance rulesets.
 
 
-  Twilio''s developer surface includes sandbox, changelog, CLI, authentication, signup flow, support, engineering blog, and 133 more developer resources.'
+  Twilio''s developer surface includes sandbox, changelog, CLI, authentication, signup flow, support, engineering blog, and 134 more developer resources.'
 plans:
 - name: Twilio Plans Pricing
   plan_count: 13
@@ -4858,7 +4867,7 @@ plans:
 - name: Twilio Price Estimates
   plan_count: 0
   slug: twilio-price-estimates
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Twilio Rate Limits
@@ -4930,14 +4939,14 @@ scopes:
   summary_line: 11 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 90.9
+  composite: 89.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 7.56
+      contribution: 6.51
       facet: regulatory
       mean: 20.4
-      score: 70.8
+      score: 63.8
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -4947,7 +4956,7 @@ score:
       weight: 0.1
     base: 77.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 90.91
+    uncapped: 89.86
   coverage:
     artifact_dirs: 54
     catalog_earned: 84.8
@@ -4955,7 +4964,7 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -1.0
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
@@ -4974,7 +4983,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 90.8
+  previous_composite: 90.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4990,9 +4999,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 70.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 63.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

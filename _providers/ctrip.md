@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Partner-gated B2B travel distribution API documented at openapi.ctrip.com
@@ -50,6 +54,10 @@ apis:
   slug: ctrip-open-platform
 artifact_total: 2
 common:
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.ctrip.com/
 - group: agent
   href: https://artifacts.apis.io/ctrip/llms/ctrip-llms.txt
   title: ''
@@ -75,15 +83,15 @@ common:
   type: Website
   url: https://www.ctrip.com/
 - group: start
-  title: ''
+  title: Ctrip Open Platform
   type: DeveloperPortal
   url: https://openapi.ctrip.com/
 - group: docs
-  title: ''
+  title: Trip.com Group Open Platform Documentation
   type: Documentation
   url: https://connect.trip.com/doc/trip
 coverage:
-  checked: '2026-12-08'
+  checked: '2026-12-12'
   detail: Developer portal requires partner login, no public baseURL or OpenAPI spec is accessible.
   evidence:
   - status: 200
@@ -101,35 +109,35 @@ network: true
 overview: 'Ctrip is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Technology, Travel, Online Travel Agency, and Hotels.
 
 
-  Ctrip''s developer surface includes documentation and 6 more developer resources.'
-random_paper: 14
+  Ctrip''s developer surface includes support, documentation, and 6 more developer resources.'
+random_paper: 26
 score:
   band: minimal
-  composite: 7.9
+  composite: 9.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
-    base: 10.15
+    base: 11.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.89
+    uncapped: 9.16
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 1.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 18.6
+    developer_ergonomics: 23.3
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -139,16 +147,17 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 7.1
-  provenance: null
+  previous_composite: 7.9
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -159,7 +168,7 @@ security:
 - kind: domain-security
   name: Ctrip Domain Security
   slug: ctrip-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: ctrip
 tags:
 - Company

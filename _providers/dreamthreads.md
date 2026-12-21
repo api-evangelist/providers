@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-12-12'
+  score: 40.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -94,39 +98,39 @@ common:
   type: MCPServer
   url: mcp/dreamthreads-mcp.yml
 - group: start
-  title: ''
+  title: DreamGraph developer portal
   type: DeveloperPortal
   url: https://mydreamthreads.xyz/dream-interpretation-api
 - group: docs
-  title: ''
+  title: Dream interpretation API guide
   type: Documentation
   url: https://mydreamthreads.xyz/dream-interpretation-api
 - group: docs
-  title: ''
+  title: Interactive Redoc API reference
   type: APIReference
   url: https://abdulrahimiqbal.github.io/dreamthreads-developer/
 - group: start
-  title: ''
+  title: No-key parser quickstart
   type: GettingStarted
   url: https://mydreamthreads.xyz/dream-interpretation-api#free-parser
 - group: operate
-  title: ''
+  title: DreamThreads API support (email; declared in the provider's AOD descriptor)
   type: Support
   url: mailto:ariqbal@mun.ca
 - group: build
-  title: ''
+  title: Public developer toolkit repository (personal account; no GitHub organization exists)
   type: GitHub
   url: https://github.com/abdulrahimiqbal/dreamthreads-developer
 - group: commercial
-  title: ''
+  title: API access and pricing surface (partner pricing scoped during review, not published)
   type: Pricing
   url: https://mydreamthreads.xyz/dream-interpretation-api#request-access
 - group: commercial
-  title: ''
+  title: DreamThreads Pro consumer subscription pricing (journal app, not an API plan)
   type: Pricing
   url: https://mydreamthreads.xyz/pricing
 - group: start
-  title: ''
+  title: Request reviewed partner API access
   type: SignUp
   url: https://mydreamthreads.xyz/dream-interpretation-api#request-access
 - group: commercial
@@ -139,15 +143,15 @@ common:
   url: https://mydreamthreads.xyz/privacy
 - group: build
   href: https://artifacts.apis.io/dreamthreads/collections/dreamthreads-postman.json
-  title: ''
+  title: DreamGraph Postman collection (v2.1.0)
   type: Postman
   url: collections/dreamthreads-postman.json
 - group: other
-  title: ''
+  title: Provider-published APIs.json 0.21 discovery index
   type: APIsJSON
   url: https://mydreamthreads.xyz/apis.json
 - group: agent
-  title: ''
+  title: Public DreamGraph MCP server (streamable-http, keyless)
   type: MCPServer
   url: https://mydreamthreads.xyz/mcp
 - group: agent
@@ -157,7 +161,7 @@ common:
   url: llms/dreamthreads-llms.txt
 - group: agent
   href: https://artifacts.apis.io/dreamthreads/well-known/dreamthreads-well-known.yml
-  title: ''
+  title: /.well-known probe (ai-plugin.json, mcp/server.json, api-onboarding all 200)
   type: WellKnown
   url: well-known/dreamthreads-well-known.yml
 - group: auth
@@ -191,7 +195,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/dreamthreads-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Vulnerability disclosure policy (SECURITY.md in the first-party developer toolkit)
   type: Security
   url: https://github.com/abdulrahimiqbal/dreamthreads-developer/blob/main/SECURITY.md
 - group: operate
@@ -216,17 +220,17 @@ common:
   url: agentic-access/dreamthreads-agentic-access.yml
 - group: design
   href: https://artifacts.apis.io/dreamthreads/vocabulary/dreamthreads-dreamgraph-vocabulary.yml
-  title: ''
+  title: DreamGraph concept vocabulary (49 concepts, 9 types, harvested via MCP)
   type: Vocabulary
   url: vocabulary/dreamthreads-dreamgraph-vocabulary.yml
 - group: docs
   href: https://artifacts.apis.io/dreamthreads/json-schema/_index.yml
-  title: ''
+  title: Verbatim MCP tool JSON Schema 2020-12 documents
   type: JSONSchema
   url: json-schema/_index.yml
 - group: design
   href: https://artifacts.apis.io/dreamthreads/components/dreamthreads-components.yml
-  title: ''
+  title: Hosted interpreter embed (documented; access by partner review)
   type: Components
   url: components/dreamthreads-components.yml
 - group: design
@@ -298,7 +302,7 @@ plans:
 - name: DreamThreads Plans Pricing
   plan_count: 2
   slug: dreamthreads-plans-pricing
-random_paper: 8
+random_paper: 28
 rate_limits:
 - limit_count: 4
   name: DreamThreads Rate Limits
@@ -318,14 +322,14 @@ rules:
   slug: dreamthreads-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.04
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 28.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -335,7 +339,7 @@ score:
       weight: 0.1
     base: 55.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.43
+    uncapped: 57.18
   coverage:
     artifact_dirs: 33
     catalog_earned: 66.5
@@ -343,7 +347,7 @@ score:
     catalog_gap: 48.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.2
   facets:
     access_clarity: 53.2
     contract_governance: 33.3
@@ -351,7 +355,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 75.0
     operational_transparency: 42.9
-  previous_composite: 57.7
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -367,9 +371,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -383,7 +387,7 @@ security:
 - kind: domain-security
   name: DreamThreads Domain Security
   slug: dreamthreads-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: DMARC
 - kind: vulnerability-disclosure
   name: DreamThreads Vulnerability Disclosure
   slug: dreamthreads-vulnerability-disclosure

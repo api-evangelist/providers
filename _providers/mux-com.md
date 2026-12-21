@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.1
-  scored_at: '2026-12-12'
+  score: 62.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 2
@@ -628,11 +632,6 @@ apis:
     question: Can the deprecated real-time API still give me concurrent viewers over time?
   phrasing_ops: 5
   slug: mux-com-realtime-api
-- baseURL: https://api.mux.com
-  baseurl_source: declared
-  description: The Mux API API from Mux, for mux api.
-  name: Mux Mux API
-  slug: mux-com-mux-api-api
 arazzos:
 - description: Confirm the active environment with whoami, then list per-asset delivery usage for a timeframe to audit billed delivery.
   name: Mux Account Delivery Usage Audit
@@ -712,7 +711,7 @@ arazzos:
 - description: List recent video views in a timeframe, then fetch the full detail of the first matching view.
   name: Mux Video View Drilldown
   slug: mux-com-video-view-drilldown-workflow
-artifact_total: 235
+artifact_total: 234
 asyncapis:
 - description: ''
   name: Mux Com Webhooks
@@ -937,7 +936,7 @@ common:
   url: https://www.mux.com/team
 - group: other
   href: https://artifacts.apis.io/mux-com/capabilities/mux-com-capability-edges.yml
-  title: ''
+  title: Mux Business Capability Map
   type: CapabilityMap
   url: capabilities/mux-com-capability-edges.yml
 - group: agent
@@ -971,268 +970,268 @@ common:
   url: https://www.postman.com/kinlaneapi/mux/overview
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-account-delivery-usage-workflow.yml
-  title: ''
+  title: Mux Account Delivery Usage Audit
   type: Arazzo
   url: arazzo/mux-com-account-delivery-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-ai-summarize-asset-workflow.yml
-  title: ''
+  title: Mux AI Summarize Asset
   type: Arazzo
   url: arazzo/mux-com-ai-summarize-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-annotation-manage-workflow.yml
-  title: ''
+  title: Mux Manage Data Annotation
   type: Arazzo
   url: arazzo/mux-com-annotation-manage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-asset-add-caption-track-workflow.yml
-  title: ''
+  title: Mux Add Caption Track to Asset
   type: Arazzo
   url: arazzo/mux-com-asset-add-caption-track-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-asset-add-playback-id-workflow.yml
-  title: ''
+  title: Mux Add Playback ID to Asset
   type: Arazzo
   url: arazzo/mux-com-asset-add-playback-id-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-asset-library-drilldown-workflow.yml
-  title: ''
+  title: Mux Asset Library Drilldown
   type: Arazzo
   url: arazzo/mux-com-asset-library-drilldown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-asset-mp4-rendition-workflow.yml
-  title: ''
+  title: Mux Generate Downloadable Static Rendition
   type: Arazzo
   url: arazzo/mux-com-asset-mp4-rendition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-asset-tag-and-cleanup-workflow.yml
-  title: ''
+  title: Mux Asset Tag and Cleanup
   type: Arazzo
   url: arazzo/mux-com-asset-tag-and-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-create-asset-from-url-workflow.yml
-  title: ''
+  title: Mux Create Asset From URL
   type: Arazzo
   url: arazzo/mux-com-create-asset-from-url-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-dimension-exploration-workflow.yml
-  title: ''
+  title: Mux Dimension Exploration
   type: Arazzo
   url: arazzo/mux-com-dimension-exploration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-direct-upload-to-asset-workflow.yml
-  title: ''
+  title: Mux Direct Upload to Ready Asset
   type: Arazzo
   url: arazzo/mux-com-direct-upload-to-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-errors-impact-analysis-workflow.yml
-  title: ''
+  title: Mux Errors Impact Analysis
   type: Arazzo
   url: arazzo/mux-com-errors-impact-analysis-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-incident-drilldown-workflow.yml
-  title: ''
+  title: Mux Incident Drilldown
   type: Arazzo
   url: arazzo/mux-com-incident-drilldown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-live-stream-add-playback-id-workflow.yml
-  title: ''
+  title: Mux Add Playback ID to Live Stream
   type: Arazzo
   url: arazzo/mux-com-live-stream-add-playback-id-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-live-stream-generated-subtitles-workflow.yml
-  title: ''
+  title: Mux Live Stream Generated Subtitles
   type: Arazzo
   url: arazzo/mux-com-live-stream-generated-subtitles-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-live-stream-lifecycle-workflow.yml
-  title: ''
+  title: Mux Live Stream Lifecycle Control
   type: Arazzo
   url: arazzo/mux-com-live-stream-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-live-stream-with-simulcast-workflow.yml
-  title: ''
+  title: Mux Live Stream With Simulcast Target
   type: Arazzo
   url: arazzo/mux-com-live-stream-with-simulcast-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-metric-breakdown-analysis-workflow.yml
-  title: ''
+  title: Mux Metric Breakdown Analysis
   type: Arazzo
   url: arazzo/mux-com-metric-breakdown-analysis-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-metric-timeseries-trend-workflow.yml
-  title: ''
+  title: Mux Metric Timeseries Trend
   type: Arazzo
   url: arazzo/mux-com-metric-timeseries-trend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-monitoring-breakdown-workflow.yml
-  title: ''
+  title: Mux Monitoring Metric Breakdown
   type: Arazzo
   url: arazzo/mux-com-monitoring-breakdown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-playback-restriction-setup-workflow.yml
-  title: ''
+  title: Mux Configure Playback Restriction
   type: Arazzo
   url: arazzo/mux-com-playback-restriction-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-realtime-breakdown-workflow.yml
-  title: ''
+  title: Mux Real-Time Metric Breakdown
   type: Arazzo
   url: arazzo/mux-com-realtime-breakdown-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-reset-stream-key-workflow.yml
-  title: ''
+  title: Mux Rotate Live Stream Key
   type: Arazzo
   url: arazzo/mux-com-reset-stream-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-system-signing-key-rotation-workflow.yml
-  title: ''
+  title: Mux Rotate System Signing Key
   type: Arazzo
   url: arazzo/mux-com-system-signing-key-rotation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-url-signing-key-rotation-workflow.yml
-  title: ''
+  title: Mux Rotate URL Signing Key
   type: Arazzo
   url: arazzo/mux-com-url-signing-key-rotation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mux-com/arazzo/mux-com-video-view-drilldown-workflow.yml
-  title: ''
+  title: Mux Video View Drilldown
   type: Arazzo
   url: arazzo/mux-com-video-view-drilldown-workflow.yml
 - group: company
-  title: ''
+  title: Mux
   type: Website
   url: https://www.mux.com/
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://www.mux.com/docs
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://www.mux.com/docs/api-reference
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://www.mux.com/docs/core/make-your-first-api-request
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://www.mux.com/docs/guides/signing-jwts
 - group: start
-  title: ''
+  title: Dashboard
   type: Console
   url: https://dashboard.mux.com/
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://dashboard.mux.com/signup
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.mux.com/pricing/video
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://www.mux.com/docs/changelog
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.mux.com/blog
 - group: operate
-  title: ''
+  title: Status Page
   type: StatusPage
   url: https://status.mux.com/
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://www.mux.com/support
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.mux.com/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.mux.com/privacy
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://www.mux.com/security
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/muxinc
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/mux/
 - group: company
-  title: ''
+  title: X
   type: X-Twitter
   url: https://x.com/MuxHQ
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/@MuxHQ
 - group: build
-  title: ''
+  title: Node SDK
   type: SDKs
   url: https://github.com/muxinc/mux-node-sdk
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/muxinc/mux-python
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/muxinc/mux-ruby
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/muxinc/mux-php
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/muxinc/mux-go
 - group: build
-  title: ''
+  title: Elixir SDK
   type: SDKs
   url: https://github.com/muxinc/mux-elixir
 - group: build
-  title: ''
+  title: Mux CLI
   type: CLI
   url: https://github.com/muxinc/cli
 - group: build
-  title: ''
+  title: UpChunk (Chunked Upload Library)
   type: SDKs
   url: https://github.com/muxinc/upchunk
 - group: build
-  title: ''
+  title: Mux Elements (Web Components)
   type: SDKs
   url: https://github.com/muxinc/elements
 - group: build
-  title: ''
+  title: Media Chrome (Player Controls)
   type: SDKs
   url: https://github.com/muxinc/media-chrome
 - group: build
-  title: ''
+  title: next-video (Next.js Integration)
   type: SDKs
   url: https://github.com/muxinc/next-video
 - group: build
-  title: ''
+  title: Mux Data SDK for AVPlayer (iOS)
   type: SDKs
   url: https://github.com/muxinc/mux-stats-sdk-avplayer
 - group: build
-  title: ''
+  title: Mux Data SDK for ExoPlayer (Android)
   type: SDKs
   url: https://github.com/muxinc/mux-stats-sdk-exoplayer
 - group: build
-  title: ''
+  title: Swift Upload SDK
   type: SDKs
   url: https://github.com/muxinc/swift-upload-sdk
 - group: build
-  title: ''
+  title: Mux Player Swift
   type: SDKs
   url: https://github.com/muxinc/mux-player-swift
 - group: design
@@ -1617,7 +1616,7 @@ modified: '2026-09-16'
 name: Mux
 nav: Providers
 network: true
-overview: 'Mux publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Animated Images API, Annotations API, Ask Questions API, and 35 more. Tagged areas include Video Infrastructure, Video Streaming, Live Streaming, Video Analytics, and Video AI.
+overview: 'Mux publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Animated Images API, Annotations API, Ask Questions API, and 34 more. Tagged areas include Video Infrastructure, Video Streaming, Live Streaming, Video Analytics, and Video AI.
 
 
   The Mux catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -1631,7 +1630,7 @@ plans:
 - name: Mux Price Estimates
   plan_count: 0
   slug: mux-com-price-estimates
-random_paper: 10
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Mux Rate Limits
@@ -1651,32 +1650,32 @@ rules:
   slug: mux-com-rules
 score:
   band: exemplar
-  composite: 79.7
+  composite: 76.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 74.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.68
+    uncapped: 76.95
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 80.3
     catalog_earned_first_party: 12.0
     catalog_gap: 34.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.0
+  delta: -2.8
   facets:
     access_clarity: 93.6
     contract_governance: 29.5
@@ -1689,7 +1688,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.7
+  previous_composite: 79.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1697,7 +1696,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 37
+      total: 36
     mcp: first-party
     skills: unknown
   regulatory:
@@ -1705,13 +1704,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/mux-com/mux-com-2026-08-07T184502.png
 security:
 - kind: authentication

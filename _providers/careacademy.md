@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://go.careacademy.com/api/v1
@@ -96,7 +100,7 @@ common:
   url: https://careacademy.com/feed/
 - group: other
   href: https://artifacts.apis.io/careacademy/capabilities/careacademy-capability-edges.yml
-  title: ''
+  title: CareAcademy Business Capability Map
   type: CapabilityMap
   url: capabilities/careacademy-capability-edges.yml
 - group: other
@@ -206,6 +210,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/careacademy/integrations/_index.yml
+  title: ''
+  type: Integrations
+  url: integrations/_index.yml
 - group: auth
   href: https://artifacts.apis.io/careacademy/security/careacademy-domain-security.yml
   title: ''
@@ -225,7 +234,7 @@ overview: 'CareAcademy publishes 1 API contract, indexed on the [APIs.io](https:
   The CareAcademy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CareAcademy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+  CareAcademy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
 random_paper: 15
 rules:
 - authorship: generated
@@ -242,14 +251,14 @@ rules:
   slug: careacademy-rules
 score:
   band: thin
-  composite: 37.9
+  composite: 38.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.41
+      contribution: 0.59
       facet: regulatory
       mean: 12.1
-      score: 14.8
+      score: 16.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -257,9 +266,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.22
+    base: 38.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.92
+    uncapped: 38.17
   coverage:
     artifact_dirs: 26
     catalog_earned: 41.5
@@ -271,11 +280,11 @@ score:
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 49.7
+    contract_quality: 50.0
     developer_ergonomics: 43.6
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 37.6
+  previous_composite: 37.9
   provenance:
     conformance: derived
     contracts:
@@ -290,9 +299,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

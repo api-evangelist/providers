@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -296,11 +300,11 @@ common:
   url: finops/sap-integration-suite-finops.yml
 - group: other
   href: https://artifacts.apis.io/sap-integration-suite/capabilities/sap-integration-suite-capability-edges.yml
-  title: ''
+  title: SAP Integration Suite Business Capability Map
   type: CapabilityMap
   url: capabilities/sap-integration-suite-capability-edges.yml
 - group: other
-  title: ''
+  title: Sap
   type: ParentCompany
   url: https://apis.io/providers/sap/
 - group: agent
@@ -329,62 +333,62 @@ common:
   url: https://www.postman.com/kinlaneapi/sap-integration-suite/overview
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-catalog-runtime-endpoints-workflow.yml
-  title: ''
+  title: SAP Integration Suite Catalog Runtime Endpoints
   type: Arazzo
   url: arazzo/sap-integration-suite-catalog-runtime-endpoints-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-deploy-and-verify-flow-workflow.yml
-  title: ''
+  title: SAP Integration Suite Deploy And Verify Flow
   type: Arazzo
   url: arazzo/sap-integration-suite-deploy-and-verify-flow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-deploy-flow-from-package-workflow.yml
-  title: ''
+  title: SAP Integration Suite Deploy Flow From Package
   type: Arazzo
   url: arazzo/sap-integration-suite-deploy-flow-from-package-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-monitor-failed-messages-workflow.yml
-  title: ''
+  title: SAP Integration Suite Monitor Failed Messages
   type: Arazzo
   url: arazzo/sap-integration-suite-monitor-failed-messages-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-package-deployment-drift-workflow.yml
-  title: ''
+  title: SAP Integration Suite Package Deployment Drift
   type: Arazzo
   url: arazzo/sap-integration-suite-package-deployment-drift-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-provision-key-value-map-workflow.yml
-  title: ''
+  title: SAP Integration Suite Provision Key Value Map
   type: Arazzo
   url: arazzo/sap-integration-suite-provision-key-value-map-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-publish-api-product-workflow.yml
-  title: ''
+  title: SAP Integration Suite Publish API Product
   type: Arazzo
   url: arazzo/sap-integration-suite-publish-api-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-retire-api-proxy-workflow.yml
-  title: ''
+  title: SAP Integration Suite Retire API Proxy
   type: Arazzo
   url: arazzo/sap-integration-suite-retire-api-proxy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-review-application-access-workflow.yml
-  title: ''
+  title: SAP Integration Suite Review Application Access
   type: Arazzo
   url: arazzo/sap-integration-suite-review-application-access-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-trace-message-by-guid-workflow.yml
-  title: ''
+  title: SAP Integration Suite Trace Message By GUID
   type: Arazzo
   url: arazzo/sap-integration-suite-trace-message-by-guid-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-undeploy-runtime-artifact-workflow.yml
-  title: ''
+  title: SAP Integration Suite Undeploy Runtime Artifact
   type: Arazzo
   url: arazzo/sap-integration-suite-undeploy-runtime-artifact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-integration-suite/arazzo/sap-integration-suite-upsert-api-proxy-workflow.yml
-  title: ''
+  title: SAP Integration Suite Upsert API Proxy
   type: Arazzo
   url: arazzo/sap-integration-suite-upsert-api-proxy-workflow.yml
 - group: start
@@ -549,7 +553,7 @@ plans:
 - name: SAP Integration Suite Plans Pricing
   plan_count: 0
   slug: sap-integration-suite-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 1
   name: SAP Integration Suite Rate Limits
@@ -604,13 +608,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.55
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 61.8
     catalog_earned_first_party: 0.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
@@ -618,7 +622,7 @@ score:
     developer_ergonomics: 45.3
     discoverability: 83.9
     operational_transparency: 33.3
-  previous_composite: 48.0
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -634,8 +638,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

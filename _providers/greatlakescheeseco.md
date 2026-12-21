@@ -27,34 +27,46 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.greatlakescheese.com/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.greatlakescheese.com/privacy-policy
 - group: other
   href: https://artifacts.apis.io/greatlakescheeseco/hosts/greatlakescheeseco-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/greatlakescheeseco-hosts.yml
 - group: other
   href: https://artifacts.apis.io/greatlakescheeseco/vendors/greatlakescheeseco-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/greatlakescheeseco-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/greatlakescheeseco/security/greatlakescheeseco-domain-security.yml
@@ -64,7 +76,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/greatlakescheeseco
+  url: https://www.greatlakescheese.com
 coverage:
   checked: '2026-12-03'
   detail: The company website provides only a marketing landing page with no developer documentation or API references.
@@ -74,49 +86,43 @@ coverage:
   reason: no-developer-program
   state: none
 created: '2026-12-02'
-description: 'Greatlakescheeseco is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Great Lakes Cheese Co. is a leading natural and processed cheese manufacturer and packager based in Hiram, Ohio. With over 65 years of growth, the company offers a wide range of cheese products, including natural, shredded, sliced, and snack cheeses, serving retail, foodservice, and industrial customers nationwide. The site highlights its award‑winning products, extensive distribution network, state‑of‑the‑art manufacturing facilities, and commitment to food safety, sustainability, and community involvement.
 layout: provider
 modified: '2026-12-02'
 name: Great Lakes Cheese Co
 nav: Providers
 network: true
-overview: Great Lakes Cheese Co is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 14
+overview: Great Lakes Cheese Co is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cheese, Food Production, Manufacturing, and Ohio.
+random_paper: 10
 score:
   band: minimal
-  composite: 0.4
+  composite: 7.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -0.66
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 10.7
       weight: 0.15
-    base: 2.68
+    base: 7.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 7.2
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 15.0
+    artifact_dirs: 8
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.8
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 44.6
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
   previous_composite: 0.4
   provenance:
     mcp: derived
@@ -125,10 +131,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 10.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -138,9 +144,13 @@ security:
 - kind: domain-security
   name: Great Lakes Cheese Co Domain Security
   slug: greatlakescheeseco-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: greatlakescheeseco
 tags:
 - Company
-website: https://equityzen.com/company/greatlakescheeseco
+- Cheese
+- Food Production
+- Manufacturing
+- Ohio
+website: https://www.greatlakescheese.com
 ---

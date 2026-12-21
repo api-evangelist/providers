@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-12-12'
+  score: 33.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -216,7 +220,7 @@ common:
   url: finops/advanced-micro-devices-finops.yml
 - group: other
   href: https://artifacts.apis.io/advanced-micro-devices/capabilities/advanced-micro-devices-capability-edges.yml
-  title: ''
+  title: Advanced Micro Devices Business Capability Map
   type: CapabilityMap
   url: capabilities/advanced-micro-devices-capability-edges.yml
 - group: build
@@ -602,7 +606,7 @@ press:
 - date: ''
   title: Advanced Micro Devices, Inc. (AMD) Stock Price, News ...
   url: https://finance.yahoo.com/quote/AMD/
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 1
   name: Advanced Micro Devices Rate Limits
@@ -644,14 +648,14 @@ rules:
   slug: amd-spectral-rules
 score:
   band: developing
-  composite: 53.6
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.69
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -661,7 +665,7 @@ score:
       weight: 0.1
     base: 52.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.56
+    uncapped: 53.84
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.4
@@ -683,7 +687,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.4
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -698,9 +702,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

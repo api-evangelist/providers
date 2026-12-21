@@ -134,7 +134,7 @@ overview: 'No Vig Calculator is listed with 1 API on the [APIs.io](https://apis.
 
 
   No Vig Calculator''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 6
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 91

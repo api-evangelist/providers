@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Submit customer profile and onboarding signals (KYC, KYB, document verification, sanctions/PEP screening, identity fraud, synthetic ID detection, behavioral biometrics, device intelligence) and receiv
@@ -139,99 +143,99 @@ common:
   type: Documentation
   url: https://docs.sardine.ai
 - group: docs
-  title: ''
+  title: Sardine Docs LLMs.txt Index
   type: Documentation
   url: https://docs.sardine.ai/llms.txt
 - group: docs
-  title: ''
+  title: Sardine Docs Home
   type: Documentation
   url: https://docs.sardine.ai/home
 - group: start
-  title: ''
+  title: Getting Started With Risk
   type: GettingStarted
   url: https://docs.sardine.ai/guides/public/getting-started/getting-started
 - group: docs
-  title: ''
+  title: Get Full Documentation Access
   type: Documentation
   url: https://docs.sardine.ai/guides/public/getting-started/apiaccess
 - group: docs
-  title: ''
+  title: Integration Overview
   type: Documentation
   url: https://docs.sardine.ai/guides/public/getting-started/integration-overview
 - group: docs
-  title: ''
+  title: What Powers Sardine
   type: Documentation
   url: https://docs.sardine.ai/guides/public/getting-started/what-powers-sardine
 - group: docs
-  title: ''
+  title: How Sardine Bills
   type: Documentation
   url: https://docs.sardine.ai/guides/public/getting-started/how-sardine-bills
 - group: docs
-  title: ''
+  title: Common Risk Problems
   type: Documentation
   url: https://docs.sardine.ai/guides/public/getting-started/common-risk-problems
 - group: docs
-  title: ''
+  title: Risk Categories Overview
   type: Documentation
   url: https://docs.sardine.ai/guides/public/risk/overview
 - group: docs
-  title: ''
+  title: Identity Fraud, KYC and AML
   type: Documentation
   url: https://docs.sardine.ai/guides/public/risk/account-risk/account-risk
 - group: docs
-  title: ''
+  title: Account Takeover
   type: Documentation
   url: https://docs.sardine.ai/guides/public/risk/account-risk/account-takeover
 - group: docs
-  title: ''
+  title: Business Verification (KYB)
   type: Documentation
   url: https://docs.sardine.ai/guides/public/risk/account-risk/kyb
 - group: docs
-  title: ''
+  title: Business Risk Operating System
   type: Documentation
   url: https://docs.sardine.ai/guides/public/risk/business-risk/about-business-risk
 - group: docs
-  title: ''
+  title: Issued Card Fraud
   type: Documentation
   url: https://docs.sardine.ai/guides/public/risk/card-spending-risk/card-spending
 - group: docs
-  title: ''
+  title: Payment Fraud
   type: Documentation
   url: https://docs.sardine.ai/guides/public/risk/funding-risk/funding-risk
 - group: docs
-  title: ''
+  title: ACH Indemnification
   type: Documentation
   url: https://docs.sardine.ai/guides/public/risk/funding-risk/ach-indemnification
 - group: docs
-  title: ''
+  title: Card Chargeback Guarantee
   type: Documentation
   url: https://docs.sardine.ai/guides/public/risk/funding-risk/card-indemnification
 - group: docs
-  title: ''
+  title: Transaction Monitoring
   type: Documentation
   url: https://docs.sardine.ai/guides/public/risk/transaction-monitoring/transaction-monitoring
 - group: operate
-  title: ''
+  title: Sardine Status
   type: StatusPage
   url: https://status.sardine.ai
 - group: auth
-  title: ''
+  title: Sardine Security Portal
   type: TrustCenter
   url: https://security.sardine.ai
 - group: operate
-  title: ''
+  title: Contact Sardine
   type: Support
   url: https://www.sardine.ai/contact
 - group: operate
-  title: ''
+  title: Risk Support Email
   type: Support
   url: mailto:risksupport@sardine.ai
 - group: company
-  title: ''
+  title: About Sardine
   type: AboutUs
   url: https://www.sardine.ai/about
 - group: other
-  title: ''
+  title: Sardine Customers
   type: CustomerCaseStudies
   url: https://www.sardine.ai/customers
 - group: company
@@ -255,23 +259,23 @@ common:
   type: GitHubOrganization
   url: https://github.com/sardine-ai
 - group: build
-  title: ''
+  title: Sardine OpenAPI MCP Server
   type: Tools
   url: https://github.com/sardine-ai/openapi-mcp-server
 - group: build
-  title: ''
+  title: Sardine MCP Server Manager
   type: Tools
   url: https://github.com/sardine-ai/mcp-server-manager
 - group: build
-  title: ''
+  title: Chronon (data platform for AI/ML)
   type: Tools
   url: https://github.com/sardine-ai/chronon
 - group: docs
-  title: ''
+  title: Sardine Mintlify Docs Source
   type: Documentation
   url: https://github.com/sardine-ai/mintlify-docs
 - group: commercial
-  title: ''
+  title: Pricing (contact sales)
   type: Pricing
   url: https://www.sardine.ai/pricing
 - group: other
@@ -324,29 +328,29 @@ overview: 'Sardine is listed with 6 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Sardine''s developer surface includes developer portal, documentation, getting-started guide, support, engineering blog, tooling, pricing, and 44 more developer resources.'
-random_paper: 9
+random_paper: 29
 score:
   band: thin
-  composite: 27.3
+  composite: 27.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.58
       facet: regulatory
       mean: 17.9
-      score: 25.5
+      score: 28.4
       weight: 0.15
     base: 26.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.31
+    uncapped: 27.74
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.5
+  delta: 0.4
   facets:
     access_clarity: 34.0
     contract_governance: 0.0
@@ -361,18 +365,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.8
+  previous_composite: 27.3
   provenance:
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 28.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -27,107 +27,108 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
-  href: https://artifacts.apis.io/greatpoint-energy-1/hosts/greatpoint-energy-1-hosts.yml
-  title: ''
-  type: Hosts
-  url: hosts/greatpoint-energy-1-hosts.yml
-- group: other
   href: https://artifacts.apis.io/greatpoint-energy-1/vendors/greatpoint-energy-1-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/greatpoint-energy-1-vendors.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.greatpointenergy.com
+- group: other
+  href: https://artifacts.apis.io/greatpoint-energy-1/hosts/greatpoint-energy-1-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/greatpoint-energy-1-hosts.yml
 - group: auth
   href: https://artifacts.apis.io/greatpoint-energy-1/security/greatpoint-energy-1-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/greatpoint-energy-1-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://forgeglobal.com/greatpoint-energy-1_stock/
 coverage:
-  checked: '2026-12-03'
-  detail: The provider's website redirects to a generic WordPress site with no machine‑readable API documentation.
+  checked: '2026-12-18'
+  detail: The provider's website and API hosts provide no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
   evidence:
-  - status: 301
-    url: https://www.greatpointenergy.com
-  reason: js-rendered-docs
+  - status: 0
+    url: https://api.greatpointenergy.com/openapi.json
+  - status: 0
+    url: https://api.qh88w.com/openapi.json
+  reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-02'
-description: 'GreatPoint Energy is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: GreatPoint Energy is a clean‑energy technology company focused on developing and commercializing innovative processes to convert natural gas into low‑carbon liquid fuels and chemicals. The firm aims to reduce greenhouse‑gas emissions while providing economically viable alternatives to traditional fossil‑fuel production. Through proprietary catalytic technologies, GreatPoint Energy seeks to capture carbon at the source and transform it into valuable products, supporting a transition to a more sustainable energy landscape.
+image: https://qh88w.com/wp-content/uploads/2026/02/qh88-thumbnail.webp
 layout: provider
 modified: '2026-12-02'
 name: GreatPoint Energy
 nav: Providers
 network: true
-overview: GreatPoint Energy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 26
+overview: GreatPoint Energy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Cleantech, Carbon Capture, and Renewables.
+random_paper: 34
 score:
   band: minimal
-  composite: 0.4
+  composite: 2.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.98
       facet: regulatory
-      mean: 15.1
+      mean: 13.2
       score: 0.0
       weight: 0.15
-    base: 2.68
+    base: 4.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 2.84
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 15.0
+    artifact_dirs: 7
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 48.2
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
   previous_composite: 0.4
   provenance:
     mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -137,9 +138,13 @@ security:
 - kind: domain-security
   name: GreatPoint Energy Domain Security
   slug: greatpoint-energy-1-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3
 slug: greatpoint-energy-1
 tags:
 - Company
-website: https://forgeglobal.com/greatpoint-energy-1_stock/
+- Energy
+- Cleantech
+- Carbon Capture
+- Renewables
+website: https://www.greatpointenergy.com
 ---

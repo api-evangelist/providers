@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Agent2Agent (A2A) protocol surface: a public agent card at https://api.clix.so/.well-known/agent-card.json (0.3.0 shape by default, 1.0 shape under the A2A-Version: 1.0 header; graded conformant) and '
@@ -97,7 +101,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/clix-so/capabilities/clix-so-capability-edges.yml
-  title: ''
+  title: Clix Business Capability Map
   type: CapabilityMap
   url: capabilities/clix-so-capability-edges.yml
 - group: other
@@ -171,7 +175,7 @@ common:
   type: LLMsTxt
   url: llms/clix-so-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://docs.clix.so/llms.txt
 - group: other
@@ -341,7 +345,7 @@ plans:
 - name: Clix Price Estimates
   plan_count: 0
   slug: clix-so-price-estimates
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Clix Rate Limits
@@ -361,14 +365,14 @@ rules:
   slug: clix-so-rules
 score:
   band: developing
-  composite: 52.0
+  composite: 52.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -378,7 +382,7 @@ score:
       weight: 0.1
     base: 49.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.98
+    uncapped: 52.13
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.5
@@ -386,7 +390,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -17.8
+  delta: 0.1
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -401,7 +405,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 69.8
+  previous_composite: 52.0
   provenance:
     conformance: first-party
     contracts:
@@ -416,10 +420,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,20 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-21'
+  score: 31.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Hosted, OAuth-secured Model Context Protocol server that lets supported AI assistants work inside Martini projects using the signed-in user''s account permissions — browse projects, canvases, subjects '
@@ -169,6 +176,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/martini-data-license.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/martini-film/skills
 created: '2026-07-17'
 description: Martini is a collaborative, AI-native filmmaking platform — "Figma for filmmaking" — that lets teams generate, direct, and edit AI video in real time and export to professional editing software (Adobe Premiere Pro, DaVinci Resolve) via XML. Filmmakers compose shots with virtual camera control, keep characters consistent across shots using reusable Subjects, and generate footage across leading models (Google Veo 3.1, Kling 3.0 Pro, OpenAI Sora 2, MiniMax Hailuo 02, ByteDance Seedance, Nano Banana Pro, Flux 2). Its developer surface is a hosted, OAuth-secured Model Context Protocol (MCP) connector at https://www.martini.film/mcp that lets AI assistants (Claude Desktop/Code, Gemini CLI, ChatGPT, Cursor) browse projects, organize canvases and subjects, upload references, and run approved generation inside a user's own account. Martini also publishes open Agent Skills on GitHub, including a Blender-to-Martini camera-faithful handoff. Built by C47 Inc.; Y Combinator Winter 2026.
 image: https://www.martini.film/marketing/uisample-3.jpg
@@ -184,26 +195,26 @@ network: true
 overview: 'Martini is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Video, Filmmaking, and Generative AI.
 
 
-  Martini''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, support, authentication, and 19 more developer resources.'
+  Martini''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, support, authentication, and 20 more developer resources.'
 plans:
 - name: Martini Plans Pricing
   plan_count: 5
   slug: martini-plans-pricing
-random_paper: 0
+random_paper: 36
 score:
   band: emerging
-  composite: 24.8
+  composite: 24.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.45
+      contribution: 0.75
       facet: regulatory
       mean: 17.9
-      score: 20.9
+      score: 22.9
       weight: 0.15
-    base: 24.36
+    base: 24.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.81
+    uncapped: 24.93
   coverage:
     artifact_dirs: 18
     catalog_earned: 49.0
@@ -211,15 +222,15 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 75.0
     operational_transparency: 4.8
-  previous_composite: 24.8
+  previous_composite: 24.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -229,9 +240,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.9
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 22.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

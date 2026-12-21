@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 252
   human_in_the_loop: 11
@@ -434,6 +438,32 @@ apis:
   baseurl_source: contract
   description: E-Service Templates routes
   name: PagoPA Eservice Templates API
+  phrasing_intents:
+  - id: getEServiceTemplates
+    intent: List e-service templates
+    question: Which e-service templates are available to publish?
+  - id: createEServiceTemplate
+    intent: Create an e-service template
+    question: How do I create a new e-service template for an API?
+  - id: getEServiceTemplate
+    intent: Get an e-service template
+    question: What are the details of one e-service template?
+  - id: updateDraftEServiceTemplate
+    intent: Update a draft e-service template
+    question: How do I change the description of a draft e-service template?
+  - id: deleteEServiceTemplate
+    intent: Delete an e-service template in draft
+    question: Can I delete an e-service template that hasn't been published yet?
+  - id: updatePublishedEServiceTemplateDescription
+    intent: Update an e-service template's description after publication
+    question: Can I edit the description of an e-service template after it's published?
+  - id: updatePublishedEServiceTemplateIntendedTarget
+    intent: Change an e-service template's target after publication
+    question: How do I redirect an e-service template I already published to a different target?
+  - id: updatePublishedEServiceTemplateName
+    intent: Rename an e-service template after publication
+    question: Can I rename an e-service template after it has been published?
+  phrasing_ops: 37
   slug: pagopa-eservicetemplates-api
 - baseURL: https://api.interop.pagopa.it/v3
   baseurl_source: contract
@@ -1172,6 +1202,32 @@ apis:
   baseurl_source: contract
   description: Invocazioni utilizzabili dai mittenti per verificare lo stato delle richieste di notifica inviate e delle notifiche accettate.
   name: PagoPA Sender Read B2B API
+  phrasing_intents:
+  - id: retrieveNotificationRequestStatusV26
+    intent: Check a notification request's status (v2.6)
+    question: Has my v2.6 notification request been accepted yet?
+  - id: retrieveSentNotificationV29
+    intent: Read an accepted notification's details (v2.9)
+    question: What are the details of a notification accepted through v2.9?
+  - id: retrieveSentNotificationDocument
+    intent: Download a document attached to a notification
+    question: How do I download one of the documents attached to a notification?
+  - id: retrieveSentNotificationAttachment
+    intent: Download a payment attachment from a notification
+    question: How do I download the PagoPA or F24 payment file attached to a notification?
+  - id: retrieveNotificationRequestStatus
+    intent: Check a notification request's status (v2.1)
+    question: Has my notification request been accepted, using the v2.1 endpoint?
+  - id: retrieveNotificationRequestStatusV21
+    intent: Check a notification request's status (v2.1)
+    question: Has my notification request been accepted, using the v2.1 endpoint?
+  - id: retrieveNotificationRequestStatusV23
+    intent: Check a notification request's status (v2.3)
+    question: Has my notification request been accepted, using the v2.3 endpoint?
+  - id: retrieveNotificationRequestStatusV24
+    intent: Check a notification request's status (v2.4)
+    question: Has my notification request been accepted, using the v2.4 endpoint?
+  phrasing_ops: 18
   slug: pagopa-senderreadb2b-api
 - baseURL: https://api.io.pagopa.it/api/v1
   baseurl_source: contract
@@ -1426,7 +1482,7 @@ artifact_total: 194
 common:
 - group: other
   href: https://artifacts.apis.io/pagopa/capabilities/pagopa-capability-edges.yml
-  title: ''
+  title: PagoPA Business Capability Map
   type: CapabilityMap
   url: capabilities/pagopa-capability-edges.yml
 - group: agent
@@ -1495,7 +1551,7 @@ common:
   type: Sandbox
   url: sandbox/pagopa-sandbox.yml
 - group: operate
-  title: ''
+  title: SEND (Servizio Notifiche Digitali) health endpoint - covers SEND only, not pagoPA, IO or PDND
   type: StatusPage
   url: https://api.notifichedigitali.it/status
 - group: design
@@ -1554,23 +1610,23 @@ common:
   type: Packages
   url: packages/pagopa-packages.yml
 - group: start
-  title: ''
+  title: Quick Start - Piattaforma pagoPA
   type: GettingStarted
   url: https://developer.pagopa.it/it/pago-pa/quick-start
 - group: start
-  title: ''
+  title: Quick Start - SEND (Servizio Notifiche Digitali)
   type: GettingStarted
   url: https://developer.pagopa.it/it/send/quick-start
 - group: start
-  title: ''
+  title: Quick Start - IO, l'app dei servizi pubblici
   type: GettingStarted
   url: https://developer.pagopa.it/it/app-io/quick-start
 - group: start
-  title: ''
+  title: Quick Start - PDND Interoperabilità
   type: GettingStarted
   url: https://developer.pagopa.it/it/pdnd-interoperabilita/quick-start
 - group: start
-  title: ''
+  title: SEND onboarding (processo di adesione) - Manuale operativo v1.1.4
   type: GettingStarted
   url: https://developer.pagopa.it/it/send/guides/manuale-operativo/v1.1.4/mittente/funzionario-autorizzato-del-mittente/richiesta-di-onboarding-processo-di-adesione
 - group: auth
@@ -1593,7 +1649,7 @@ common:
   type: Website
   url: https://www.pagopa.it/it/
 - group: company
-  title: ''
+  title: pagoPA payments platform site (pagopa.gov.it)
   type: Website
   url: https://www.pagopa.gov.it/
 - group: auth
@@ -1672,7 +1728,7 @@ common:
   type: Attestations
   url: compliance/pagopa-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pagopa/DOS68kSlack
 created: '2026-10-09'
@@ -1992,7 +2048,7 @@ plans:
 - name: PagoPA Plans Pricing
   plan_count: 0
   slug: pagopa-plans-pricing
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 2
   name: PagoPA Rate Limits
@@ -2045,10 +2101,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.77
+      contribution: 4.73
       facet: regulatory
       mean: 13.3
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -2056,9 +2112,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 62.41
+    base: 62.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.8
+    uncapped: 69.78
   coverage:
     artifact_dirs: 38
     catalog_earned: 82.3
@@ -2066,11 +2122,11 @@ score:
     catalog_gap: 32.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 62.9
-    contract_quality: 75.7
+    contract_quality: 75.8
     developer_ergonomics: 64.5
     discoverability: 73.3
     operational_transparency: 61.9
@@ -2088,7 +2144,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 70.1
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2104,9 +2160,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -2120,7 +2176,7 @@ security:
 - kind: domain-security
   name: PagoPA Domain Security
   slug: pagopa-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: PagoPA Vulnerability Disclosure
   slug: pagopa-vulnerability-disclosure

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 177
   human_in_the_loop: 32
@@ -1225,7 +1229,7 @@ artifact_total: 154
 common:
 - group: other
   href: https://artifacts.apis.io/axonflow/capabilities/axonflow-capability-edges.yml
-  title: ''
+  title: AxonFlow Business Capability Map
   type: CapabilityMap
   url: capabilities/axonflow-capability-edges.yml
 - group: auth
@@ -1463,19 +1467,19 @@ common:
   type: Eligibility
   url: eligibility/axonflow-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getaxonflow/axonflow-openclaw-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getaxonflow/axonflow-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getaxonflow/axonflow-codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getaxonflow/axonflow-cursor-plugin
 created: '2026-10-09'
@@ -1770,7 +1774,7 @@ plans:
 - name: AxonFlow Price Estimates
   plan_count: 0
   slug: axonflow-price-estimates
-random_paper: 10
+random_paper: 38
 rate_limits:
 - limit_count: 4
   name: AxonFlow Rate Limits
@@ -1802,14 +1806,14 @@ rules:
   slug: axonflow-rules
 score:
   band: exemplar
-  composite: 69.2
+  composite: 69.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1819,15 +1823,15 @@ score:
       weight: 0.1
     base: 67.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.23
+    uncapped: 69.32
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 90.3
     catalog_earned_first_party: 24.0
     catalog_gap: 24.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.1
   facets:
     access_clarity: 85.1
     contract_governance: 28.0
@@ -1835,7 +1839,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 90.0
     operational_transparency: 64.3
-  previous_composite: 69.6
+  previous_composite: 69.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1851,9 +1855,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1867,7 +1871,7 @@ security:
 - kind: domain-security
   name: AxonFlow Domain Security
   slug: axonflow-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 5
 skills:
 - name: axonflow-explain-a-blocked-decision

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Aftershoot does not expose a public web API; documentation is limited to support articles.
@@ -51,6 +55,16 @@ apis:
   slug: aftershoot-api
 artifact_total: 3
 common:
+- group: build
+  href: https://artifacts.apis.io/aftershoot/packages/aftershoot-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/aftershoot-packages.yml
+- group: build
+  href: https://artifacts.apis.io/aftershoot/packages/aftershoot-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aftershoot-packages.yml
 - group: operate
   href: https://artifacts.apis.io/aftershoot/changelog/aftershoot-changelog.yml
   title: ''
@@ -131,6 +145,10 @@ common:
   title: ''
   type: Login
   url: https://account.aftershoot.com/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://account.aftershoot.com/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -173,7 +191,7 @@ common:
   type: DataLicense
   url: data-license/aftershoot-data-license.yml
 coverage:
-  checked: '2026-12-07'
+  checked: '2026-12-12'
   detail: Support site renders via JavaScript, preventing machine-readable API discovery.
   evidence:
   - status: 200
@@ -181,7 +199,7 @@ coverage:
   reason: js-rendered-docs
   state: unreadable
 created: '2026-07-17'
-description: Aftershoot is a Techstars-backed company building desktop AI software for professional photographers that automates the post-shoot workflow. Its applications cull large photo sets by detecting duplicates, blinks, blur, and composition to pick the best frames, apply personalized AI editing that learns a photographer's style, and perform AI retouching, plus tools for building client galleries and selects. Aftershoot integrates with Adobe Lightroom Classic and Capture One and runs locally on macOS and Windows. There is no public web API, developer portal, or OpenAPI surface; the public code presence is internal Rust/Kotlin tooling on GitHub.
+description: Aftershoot is a Techstars‑backed company that builds desktop AI‑powered software for professional photographers, automating the post‑shoot workflow. Its applications intelligently cull large photo sets by detecting duplicates, blinks, blur, and composition to select the best frames. The platform then applies personalized AI editing that learns a photographer’s style, performs AI retouching, and provides tools for building client galleries and selections. Aftershoot integrates with Adobe Lightroom Classic and Capture One, running locally on macOS and Windows. While the product offers powerful on‑device capabilities, there is no public web API, developer portal, or OpenAPI surface; the underlying codebase includes internal Rust and Kotlin tooling hosted on GitHub.
 image: https://aftershoot.com/wp-content/uploads/2025/10/Meta-Image-about-us.webp
 layout: provider
 modified: '2026-07-17'
@@ -191,53 +209,53 @@ network: true
 overview: 'AfterShoot is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Photography, Artificial Intelligence, Machine Learning, and Image Processing.
 
 
-  AfterShoot''s developer surface includes changelog, getting-started guide, documentation, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+  AfterShoot''s developer surface includes changelog, getting-started guide, documentation, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
 plans:
 - name: AfterShoot Plans Pricing
   plan_count: 4
   slug: aftershoot-plans-pricing
-random_paper: 23
+random_paper: 7
 score:
   band: thin
-  composite: 30.4
+  composite: 34.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 0.16
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 16.2
       weight: 0.15
-    base: 30.79
+    base: 34.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.43
+    uncapped: 34.21
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.3
+  delta: 3.8
   facets:
     access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 27.9
+    developer_ergonomics: 44.2
     discoverability: 76.8
     operational_transparency: 33.3
-  previous_composite: 22.1
+  previous_composite: 30.4
   provenance:
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 16.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -247,7 +265,7 @@ security:
 - kind: domain-security
   name: AfterShoot Domain Security
   slug: aftershoot-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: aftershoot
 tags:
 - Company

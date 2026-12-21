@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: The Rental business line of the EHI API Marketplace, covering Enterprise Rent-A-Car's network of neighborhood and airport branches. The public overview page describes the capabilities as vehicle renta
@@ -190,26 +194,26 @@ overview: 'Enterprise Mobility is listed with 4 APIs on the [APIs.io](https://ap
 
 
   Enterprise Mobility''s developer surface includes developer portal, documentation, authentication, support, engineering blog, and 20 more developer resources.'
-random_paper: 19
+random_paper: 7
 scopes:
 - name: Enterprise Mobility Scopes
   scope_count: 14
   slug: enterprise-mobility-scopes
   summary_line: 14 scopes · authorizationCode
 score:
-  band: thin
-  composite: 26.9
+  band: emerging
+  composite: 26.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.83
+      contribution: 2.94
       facet: regulatory
       mean: 16.6
-      score: 42.1
+      score: 36.2
       weight: 0.15
     base: 23.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.89
+    uncapped: 26.01
   coverage:
     artifact_dirs: 16
     catalog_earned: 35.0
@@ -217,7 +221,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.9
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
@@ -232,7 +236,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.1
+  previous_composite: 26.9
   provenance:
     conformance: first-party
   regulatory:
@@ -240,9 +244,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 42.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -257,7 +261,7 @@ security:
 - kind: domain-security
   name: Enterprise Mobility Domain Security
   slug: enterprise-mobility-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Enterprise Mobility Vulnerability Disclosure
   slug: enterprise-mobility-vulnerability-disclosure

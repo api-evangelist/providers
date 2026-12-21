@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 514
   human_in_the_loop: 4
@@ -576,7 +580,7 @@ artifact_total: 125
 common:
 - group: other
   href: https://artifacts.apis.io/finbourne/capabilities/finbourne-capability-edges.yml
-  title: ''
+  title: Finbourne Business Capability Map
   type: CapabilityMap
   url: capabilities/finbourne-capability-edges.yml
 - group: agent
@@ -758,7 +762,7 @@ overview: 'Finbourne publishes 2 API contracts, indexed on the [APIs.io](https:/
 
 
   Finbourne''s developer surface includes documentation, authentication, and 25 more developer resources.'
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 119
@@ -779,14 +783,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.1
+  composite: 44.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 3.79
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 40.4
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -796,15 +800,15 @@ score:
       weight: 0.1
     base: 37.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.12
+    uncapped: 44.3
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
@@ -818,7 +822,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.1
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -834,9 +838,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -849,7 +853,7 @@ security:
 - kind: domain-security
   name: Finbourne Domain Security
   slug: finbourne-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: Finbourne Trust Center
   slug: finbourne-trust-center

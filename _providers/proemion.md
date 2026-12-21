@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,30 +22,34 @@ agent_readiness:
     auth_clarity: served
     cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-12-12'
+  score: 38.7
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Obtain and configure machine data from the DataPlatform, Proemion's API-first telematics cloud. Secured with OAuth2 client credentials (OpenID Connect / Keycloak).
@@ -118,7 +123,7 @@ common:
   url: https://trust.proemion.com/
 - group: other
   href: https://artifacts.apis.io/proemion/grpc/proemion-clmapi.proto
-  title: ''
+  title: CANlink mobile 10000 protobuf definition
   type: Protobuf
   url: grpc/proemion-clmapi.proto
 - group: build
@@ -202,7 +207,7 @@ overview: 'Proemion is listed with 3 APIs on the [APIs.io](https://apis.io/) net
 
 
   Proemion''s developer surface includes documentation, API reference, engineering blog, support, CLI, authentication, and 22 more developer resources.'
-random_paper: 5
+random_paper: 33
 scopes:
 - name: Proemion Scopes
   scope_count: 12
@@ -214,14 +219,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 3.21
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 36.5
       weight: 0.15
     base: 36.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.48
+    uncapped: 39.51
   coverage:
     artifact_dirs: 18
     catalog_earned: 35.0
@@ -229,7 +234,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 22.3
     contract_governance: 18.2
@@ -237,7 +242,7 @@ score:
     developer_ergonomics: 58.1
     discoverability: 71.7
     operational_transparency: 28.6
-  previous_composite: 39.3
+  previous_composite: 39.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -246,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

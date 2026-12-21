@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-12-12'
+  score: 46.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 208
   human_in_the_loop: 8
@@ -1845,7 +1849,7 @@ common:
   url: https://www.avalara.com/
 - group: other
   href: https://artifacts.apis.io/avalara/capabilities/avalara-capability-edges.yml
-  title: ''
+  title: Avalara Business Capability Map
   type: CapabilityMap
   url: capabilities/avalara-capability-edges.yml
 - group: agent
@@ -1930,318 +1934,322 @@ common:
   url: security/avalara-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-avatax-rest-overlay.yaml
-  title: ''
+  title: AvaTax REST enhancements
   type: Overlay
   url: overlays/avalara-avatax-rest-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-avatax-apis-overlay.yaml
-  title: ''
+  title: AvaTax APIs enhancements
   type: Overlay
   url: overlays/avalara-avatax-apis-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-avatax-brazil-overlay.yaml
-  title: ''
+  title: AvaTax Brazil enhancements
   type: Overlay
   url: overlays/avalara-avatax-brazil-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-communications-overlay.yaml
-  title: ''
+  title: Communications Tax enhancements
   type: Overlay
   url: overlays/avalara-communications-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-excise-overlay.yaml
-  title: ''
+  title: Excise Platform enhancements
   type: Overlay
   url: overlays/avalara-excise-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-item-classification-overlay.yaml
-  title: ''
+  title: Item Classification enhancements
   type: Overlay
   url: overlays/avalara-item-classification-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-hs-code-classification-overlay.yaml
-  title: ''
+  title: HS Code Classification enhancements
   type: Overlay
   url: overlays/avalara-hs-code-classification-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-vat-reporting-overlay.yaml
-  title: ''
+  title: VAT Reporting enhancements
   type: Overlay
   url: overlays/avalara-vat-reporting-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-mylodgetax-overlay.yaml
-  title: ''
+  title: MyLodgeTax enhancements
   type: Overlay
   url: overlays/avalara-mylodgetax-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-certcapture-overlay.yaml
-  title: ''
+  title: CertCapture enhancements
   type: Overlay
   url: overlays/avalara-certcapture-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-e-invoicing-overlay.yaml
-  title: ''
+  title: E-Invoicing enhancements
   type: Overlay
   url: overlays/avalara-e-invoicing-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-activation-service-overlay.yaml
-  title: ''
+  title: Activation Service enhancements
   type: Overlay
   url: overlays/avalara-activation-service-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-business-overlay.yaml
-  title: ''
+  title: Business API enhancements
   type: Overlay
   url: overlays/avalara-business-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-portal-oauth-overlay.yaml
-  title: ''
+  title: Portal OAuth enhancements
   type: Overlay
   url: overlays/avalara-portal-oauth-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-shared-company-service-overlay.yaml
-  title: ''
+  title: Shared Company Service enhancements
   type: Overlay
   url: overlays/avalara-shared-company-service-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/avalara/overlays/avalara-1099-w9-overlay.yaml
-  title: ''
+  title: 1099 & W-9 enhancements
   type: Overlay
   url: overlays/avalara-1099-w9-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-adjust-committed-transaction-workflow.yml
-  title: ''
+  title: Avalara Adjust a Committed Transaction
   type: Arazzo
   url: arazzo/avalara-adjust-committed-transaction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-calculate-and-commit-transaction-workflow.yml
-  title: ''
+  title: Avalara Calculate and Commit a Transaction
   type: Arazzo
   url: arazzo/avalara-calculate-and-commit-transaction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-classify-item-and-test-tax-workflow.yml
-  title: ''
+  title: Avalara Classify an Item and Test Its Tax
   type: Arazzo
   url: arazzo/avalara-classify-item-and-test-tax-workflow.yml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-create-company-with-nexus-workflow.yml
-  title: ''
+  title: Avalara Create Company With Nexus
   type: Arazzo
   url: arazzo/avalara-create-company-with-nexus-workflow.yml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-estimate-then-quote-workflow.yml
-  title: ''
+  title: Avalara Estimate Rate Then Quote
   type: Arazzo
   url: arazzo/avalara-estimate-then-quote-workflow.yml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-initialize-company-workflow.yml
-  title: ''
+  title: Avalara Initialize Company With Defaults
   type: Arazzo
   url: arazzo/avalara-initialize-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-onboard-exempt-customer-workflow.yml
-  title: ''
+  title: Avalara Onboard an Exempt Customer
   type: Arazzo
   url: arazzo/avalara-onboard-exempt-customer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-quick-tax-quote-workflow.yml
-  title: ''
+  title: Avalara Quick Tax Quote
   type: Arazzo
   url: arazzo/avalara-quick-tax-quote-workflow.yml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-refund-transaction-workflow.yml
-  title: ''
+  title: Avalara Refund a Transaction
   type: Arazzo
   url: arazzo/avalara-refund-transaction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-retrieve-company-report-workflow.yml
-  title: ''
+  title: Avalara Retrieve a Company Report
   type: Arazzo
   url: arazzo/avalara-retrieve-company-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-submit-transaction-batch-workflow.yml
-  title: ''
+  title: Avalara Submit a Transaction Batch
   type: Arazzo
   url: arazzo/avalara-submit-transaction-batch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/avalara/arazzo/avalara-void-and-recreate-transaction-workflow.yml
-  title: ''
+  title: Avalara Void and Recreate a Transaction
   type: Arazzo
   url: arazzo/avalara-void-and-recreate-transaction-workflow.yml
 - group: build
-  title: ''
+  title: AvaTax Software Development Kit | Avalara Developer
   type: SDKs
   url: https://developer.avalara.com/sdk/
 - group: operate
-  title: ''
+  title: Avalara Developer Communities | Avalara Developer
   type: Community
   url: https://developer.avalara.com/developer-community/
 - group: company
-  title: ''
+  title: Avalara Blog
   type: Blog
   url: https://www.avalara.com/blog/en/north-america.html
 - group: operate
-  title: ''
+  title: Avalara Help Center
   type: Support
   url: https://help.avalara.com
 - group: operate
-  title: ''
+  title: Contact Avalara Support
   type: Contact
   url: https://knowledge.avalara.com/bundle/xti1670300535545/page/contact_avalara_support.html
 - group: other
-  title: ''
+  title: Avalara Developer Community
   type: AskQuestions
   url: https://developercommunity.avalara.com/s/
 - group: auth
-  title: ''
+  title: Avalara Certification | Avalara Developer
   type: Certifications
   url: https://developer.avalara.com/certification/avatax/
 - group: learn
-  title: ''
+  title: Sales & Use Tax Compliance Webinars - Avalara
   type: Webinars
   url: https://www.avalara.com/us/en/learn/webinars.html#developerwebinars
 - group: learn
-  title: ''
+  title: Avalara University
   type: Learning
   url: https://training.avalara.com/pages/product-training
 - group: docs
-  title: ''
+  title: E-Invoicing Mandate Definitions | Avalara Developer
   type: Schema
   url: https://developer.avalara.com/elr-usecases/
 - group: start
-  title: ''
+  title: Avalara Developer
   type: Portal
   url: https://developer.avalara.com/
 - group: other
-  title: ''
+  title: Avalara APIs | Avalara Developer
   type: Explorer
   url: https://developer.avalara.com/api-reference/
 - group: agent
-  title: ''
+  title: MCP Servers | Avalara Developer
   type: MCPServers
   url: https://developer.avalara.com/mcp-servers/
 - group: start
-  title: ''
+  title: Start Your 90-Day AvaTax Free Trial | Avalara Developer
   type: Trial
   url: https://developer.avalara.com/freeTrial/
 - group: docs
-  title: ''
+  title: Tax API Integration Guide | Avalara Developer
   type: Guide
   url: https://developer.avalara.com/documentation/
+- group: build
+  title: Search or Browse all Avalara Partner Integrations
+  type: Integrations
+  url: https://www.avalara.com/us/en/products/integrations-browse-all.html
 - group: commercial
-  title: ''
+  title: Avalara Legal Center
   type: TermsOfService
   url: https://legal.avalara.com/#siteterms
 - group: commercial
-  title: ''
+  title: Avalara Legal Center
   type: PrivacyPolicy
   url: https://legal.avalara.com/dpa#privacynotice
 - group: other
-  title: ''
+  title: Customer Stories & Testimonials - Avalara
   type: Customers
   url: https://www.avalara.com/us/en/about/customer-stories.html
 - group: company
-  title: ''
+  title: Avalara North America
   type: Careers
   url: https://careers.avalara.com/north-america
 - group: company
-  title: ''
+  title: Partners
   type: Partners
   url: https://www.avalara.com/us/en/partners/partner-programs.html
 - group: company
-  title: ''
+  title: Avalara - Newsroom
   type: Newsroom
   url: https://newsroom.avalara.com/
 - group: other
-  title: ''
+  title: Sales & Use Tax Whitepapers - Avalara
   type: WhitePapers
   url: https://www.avalara.com/us/en/learn/whitepapers.html
 - group: other
-  title: ''
+  title: Learning and Training Events - Avalara
   type: Events
   url: https://www.avalara.com/us/en/learn/events.html
 - group: learn
-  title: ''
+  title: Avalara University
   type: Training
   url: https://training.avalara.com/pages/product-training
 - group: start
-  title: ''
+  title: Avalara Login - Product Login for Free & Paid Services
   type: Login
   url: https://www.avalara.com/us/en/signin.html
 - group: docs
-  title: ''
+  title: Avalara APIs | Avalara Developer
   type: Documentation
   url: https://developer.avalara.com/api-reference/
 - group: operate
-  title: ''
+  title: Patch Notes | Avalara Developer
   type: ChangeLog
   url: https://developer.avalara.com/patch-notes/
 - group: design
-  title: ''
+  title: Avalara API Versioning | Avalara Developer
   type: Versioning
   url: https://developer.avalara.com/api-versioning/
 - group: start
-  title: ''
+  title: Buy | Avalara
   type: Signup
   url: https://buy.avalara.com/
 - group: auth
-  title: ''
+  title: Avalara Legal Center
   type: Compliance
   url: https://legal.avalara.com/compliance
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/avalara/
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/c/Avalara
 - group: build
-  title: ''
+  title: Postman Workspace
   type: PostmanWorkspace
   url: https://www.postman.com/api-evangelist/avalara/overview
 - group: build
-  title: ''
+  title: GitHub Organization (avadev)
   type: GitHubOrganization
   url: https://github.com/avadev
 - group: build
-  title: ''
+  title: GitHub Organization (Avalara)
   type: GitHubOrganization
   url: https://github.com/Avalara
 - group: start
-  title: ''
+  title: AvaTax Developer Implementation Guide
   type: GettingStarted
   url: https://developer.avalara.com/avatax/dev-guide/
 - group: operate
-  title: ''
+  title: Avalara Status
   type: StatusPage
   url: https://status.avalara.com/
 - group: auth
-  title: ''
+  title: Authentication in AvaTax REST v2 | Avalara Developer
   type: Authentication
   url: https://developer.avalara.com/avatax/authentication-in-rest/
 - group: design
-  title: ''
+  title: REST Error Codes | Avalara Developer
   type: ErrorCodes
   url: https://developer.avalara.com/avatax/errors/
 - group: start
-  title: ''
+  title: Sandbox vs Production Environments | Avalara Developer
   type: Sandbox
   url: https://developer.avalara.com/ecommerce-integration-guide/sales-tax-badge/authentication-in-avatax/sandbox-vs-production/
 - group: operate
-  title: ''
+  title: API FAQ - Avalara Help Center
   type: FAQ
   url: https://help.avalara.com/Frequently_Asked_Questions/API_FAQ
 - group: design
-  title: ''
+  title: Errors and Outages | Avalara Developer
   type: ErrorsAndOutages
   url: https://developer.avalara.com/avatax/errors-and-outages/
 - group: operate
-  title: ''
+  title: Avalara Release Notes
   type: ReleaseNotes
   url: https://knowledge.avalara.com/category/release_notes
 - group: other
-  title: ''
+  title: X (Twitter)
   type: X
   url: https://twitter.com/avalara
 - group: design
@@ -4260,7 +4268,7 @@ overview: 'Avalara publishes 17 API contracts, indexed on the [APIs.io](https://
   The Avalara catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Avalara''s developer surface includes API reference, pricing, authentication, sandbox, changelog, engineering blog, support, and 108 more developer resources.'
+  Avalara''s developer surface includes API reference, pricing, authentication, sandbox, changelog, engineering blog, support, and 109 more developer resources.'
 plans:
 - name: Avalara Plans Pricing
   plan_count: 4
@@ -4268,7 +4276,7 @@ plans:
 - name: Avalara Price Estimates
   plan_count: 0
   slug: avalara-price-estimates
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Avalara Rate Limits
@@ -4328,14 +4336,14 @@ scopes:
   summary_line: 24 scopes
 score:
   band: exemplar
-  composite: 73.5
+  composite: 73.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.63
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 32.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -4345,7 +4353,7 @@ score:
       weight: 0.1
     base: 70.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.49
+    uncapped: 73.38
   coverage:
     artifact_dirs: 50
     catalog_earned: 73.5
@@ -4353,7 +4361,7 @@ score:
     catalog_gap: 41.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: -0.1
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
@@ -4361,7 +4369,7 @@ score:
     developer_ergonomics: 80.7
     discoverability: 73.3
     operational_transparency: 45.2
-  previous_composite: 69.3
+  previous_composite: 73.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4377,9 +4385,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

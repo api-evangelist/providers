@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 63.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 234
   human_in_the_loop: 39
@@ -1383,7 +1387,7 @@ common:
   url: https://www.launchdarkly.com/
 - group: other
   href: https://artifacts.apis.io/launchdarkly/capabilities/launchdarkly-capability-edges.yml
-  title: ''
+  title: LaunchDarkly Business Capability Map
   type: CapabilityMap
   url: capabilities/launchdarkly-capability-edges.yml
 - group: auth
@@ -1433,11 +1437,6 @@ common:
   title: ''
   type: Blog
   url: https://launchdarkly.com/blog/feed/
-- group: docs
-  href: https://artifacts.apis.io/launchdarkly/openapi/launchdarkly-rest-api-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/launchdarkly-rest-api-openapi.json
 - group: agent
   href: https://artifacts.apis.io/launchdarkly/llms/launchdarkly-llms.txt
   title: ''
@@ -1636,15 +1635,15 @@ common:
   type: Eligibility
   url: eligibility/launchdarkly-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/launchdarkly/ai-tooling
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/launchdarkly/experimental-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/launchdarkly/launchdarkly-github-agent
 created: 2024/04/14
@@ -1910,12 +1909,12 @@ overview: 'LaunchDarkly publishes 4 API contracts, indexed on the [APIs.io](http
   The LaunchDarkly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  LaunchDarkly''s developer surface includes authentication, engineering blog, CLI, changelog, sandbox, documentation, API reference, and 52 more developer resources.'
+  LaunchDarkly''s developer surface includes authentication, engineering blog, CLI, changelog, sandbox, documentation, API reference, and 51 more developer resources.'
 plans:
 - name: LaunchDarkly Plans Pricing
   plan_count: 4
   slug: launchdarkly-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: LaunchDarkly Rate Limits
@@ -1951,14 +1950,14 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 84.9
+  composite: 85.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1968,7 +1967,7 @@ score:
       weight: 0.1
     base: 77.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 84.9
+    uncapped: 85.03
   coverage:
     artifact_dirs: 46
     catalog_earned: 79.5
@@ -1995,7 +1994,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 84.8
+  previous_composite: 84.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2011,9 +2010,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

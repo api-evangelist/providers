@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -119,7 +123,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/tenet-healthcare/capabilities/tenet-healthcare-capability-edges.yml
-  title: ''
+  title: Tenet Healthcare Business Capability Map
   type: CapabilityMap
   url: capabilities/tenet-healthcare-capability-edges.yml
 - group: commercial
@@ -285,7 +289,7 @@ press:
 - date: ''
   title: Artificial Intelligence at Tenet Healthcare
   url: https://emerj.com/artificial-intelligence-at-tenet-healthcare/
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 1
   name: Tenet Healthcare Rate Limits
@@ -321,18 +325,18 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: thin
-  composite: 32.7
+  composite: 32.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.47
+      contribution: 1.34
       facet: regulatory
       mean: 12.1
-      score: 21.9
+      score: 21.0
       weight: 0.15
     base: 31.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.72
+    uncapped: 32.58
   coverage:
     artifact_dirs: 22
     catalog_earned: 61.0
@@ -348,7 +352,7 @@ score:
     developer_ergonomics: 20.9
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 32.8
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     contracts:
@@ -361,9 +365,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -378,7 +382,7 @@ security:
 - kind: domain-security
   name: Tenet Healthcare Domain Security
   slug: tenet-healthcare-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: tenet-healthcare
 tags:
 - Healthcare

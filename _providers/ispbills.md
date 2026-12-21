@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 59.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -68,7 +72,7 @@ apis:
 - description: Read-only remote MCP server (streamable HTTP, no authentication) for ISPbills public product information, documentation, pricing, support links and visitor locale/currency.
   name: ISPbills Public MCP Server
   slug: ispbills-public-mcp-server
-artifact_total: 15
+artifact_total: 14
 common:
 - group: operate
   href: https://artifacts.apis.io/ispbills/rate-limits/ispbills-rate-limits.yml
@@ -256,7 +260,7 @@ common:
   type: Documentation
   url: https://ispbills.com/docs/en/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://ispbills.com/.well-known/agent-skills/index.json
 created: '2026-11-11'
@@ -274,7 +278,7 @@ network: true
 overview: 'ISPbills publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Public API, and 1 more. Tagged areas include Company, ISP, Billing, RADIUS, and Network Operations.
 
 
-  The ISPbills catalog on APIs.io includes 2 Spectral governance rulesets.
+  The ISPbills catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   ISPbills'' developer surface includes authentication, changelog, support, pricing, API reference, engineering blog, getting-started guide, and 34 more developer resources.'
@@ -300,26 +304,14 @@ rules:
     info: 1
     warn: 2
   slug: ispbills-provider-rules
-- authorship: generated
-  effective_rule_count: 101
-  extends:
-  - spectral:oas
-  name: ISPbills API Rules
-  rule_count: 60
-  severity_counts:
-    error: 58
-    hint: 0
-    info: 1
-    warn: 1
-  slug: ispbills-rules
 scopes:
 - name: ISPbills Scopes
   scope_count: 11
   slug: ispbills-scopes
   summary_line: 11 scopes
 score:
-  band: strong
-  composite: 65.1
+  band: exemplar
+  composite: 70.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -334,23 +326,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.0
+    base: 66.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.06
+    uncapped: 69.98
   coverage:
     artifact_dirs: 29
-    catalog_earned: 62.8
+    catalog_earned: 74.5
     catalog_earned_first_party: 20.0
-    catalog_gap: 52.3
+    catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 4.9
   facets:
     access_clarity: 61.7
-    contract_governance: 35.6
+    contract_governance: 71.1
     contract_quality: 71.1
     developer_ergonomics: 57.6
-    discoverability: 86.7
+    discoverability: 93.3
     operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -358,7 +350,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.0
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -379,8 +371,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 9.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -161,59 +165,59 @@ common:
   type: FinOps
   url: finops/tegna-finops.yml
 - group: company
-  title: ''
+  title: TEGNA
   type: Website
   url: https://www.tegna.com
 - group: company
-  title: ''
+  title: Nexstar Media Group
   type: Website
   url: https://www.nexstar.tv/
 - group: other
-  title: ''
+  title: Advertise With TEGNA
   type: Advertising
   url: https://www.tegna.com/advertise/
 - group: docs
-  title: ''
+  title: TEGNA Digital Advertising Solutions
   type: Documentation
   url: https://www.tegna.com/advertise/solutions/digital/
 - group: docs
-  title: ''
+  title: TEGNA Broadcast Advertising
   type: Documentation
   url: https://www.tegna.com/advertise/solutions/broadcast/
 - group: docs
-  title: ''
+  title: TEGNA Streaming/OTT Advertising
   type: Documentation
   url: https://www.tegna.com/advertise/solutions/streaming/
 - group: company
-  title: ''
+  title: Premion OTT Advertising
   type: Website
   url: https://premion.com/
 - group: operate
-  title: ''
+  title: Contact TEGNA
   type: Support
   url: https://www.tegna.com/contact/
 - group: operate
-  title: ''
+  title: Premion Central Service Desk
   type: HelpCenter
   url: https://tegnadigital.atlassian.net/servicedesk/customer/portal/17
 - group: commercial
-  title: ''
+  title: TEGNA Terms of Service
   type: TermsOfService
   url: https://www.tegna.com/terms-of-service/
 - group: commercial
-  title: ''
+  title: TEGNA Privacy Policy
   type: PrivacyPolicy
   url: https://www.tegna.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Premion Privacy Policy
   type: PrivacyPolicy
   url: https://premion.com/privacy-policy/
 - group: company
-  title: ''
+  title: TEGNA on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/tegna
 - group: company
-  title: ''
+  title: TEGNA Press
   type: Blog
   url: https://www.tegna.com/press/
 - group: company
@@ -284,7 +288,7 @@ press:
 - date: ''
   title: Nexstar Media Group, Inc. Enters into Definitive Agreement ...
   url: https://www.nexstar.tv/nexstar-media-group-inc-enters-into-definitive-agreement-to-acquire-tegna-inc-for-6-2-billion-in-accretive-transaction/
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: TEGNA Rate Limits
@@ -315,14 +319,14 @@ rules:
   slug: tegna-rules
 score:
   band: thin
-  composite: 26.3
+  composite: 26.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -332,7 +336,7 @@ score:
       weight: 0.1
     base: 26.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.31
+    uncapped: 26.49
   coverage:
     artifact_dirs: 34
     catalog_earned: 54.0
@@ -340,7 +344,7 @@ score:
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
@@ -355,7 +359,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.4
+  previous_composite: 26.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -371,9 +375,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

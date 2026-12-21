@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-12-12'
+  score: 30.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -235,7 +239,7 @@ plans:
 - name: VibeRaven Plans Pricing
   plan_count: 3
   slug: viberaven-dev-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: VibeRaven Rate Limits
@@ -255,20 +259,20 @@ rules:
   slug: viberaven-dev-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 45.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.44
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 24.7
       weight: 0.15
     base: 44.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.45
+    uncapped: 45.75
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 67.8
     catalog_earned_first_party: 20.0
     catalog_gap: 47.3
@@ -288,7 +292,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.2
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -303,9 +307,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

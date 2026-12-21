@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-12-12'
+  score: 33.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -202,7 +206,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sendbird/capabilities/sendbird-capability-edges.yml
-  title: ''
+  title: Sendbird Business Capability Map
   type: CapabilityMap
   url: capabilities/sendbird-capability-edges.yml
 - group: commercial
@@ -306,77 +310,77 @@ common:
   url: https://www.postman.com/kinlaneapi/sendbird/overview
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-add-members-to-existing-channel-workflow.yml
-  title: ''
+  title: Sendbird Add Members to an Existing Channel
   type: Arazzo
   url: arazzo/sendbird-add-members-to-existing-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-archive-and-delete-channel-workflow.yml
-  title: ''
+  title: Sendbird Archive and Delete a Channel
   type: Arazzo
   url: arazzo/sendbird-archive-and-delete-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-audit-channel-membership-workflow.yml
-  title: ''
+  title: Sendbird Audit a Channel and Its Recent Activity
   type: Arazzo
   url: arazzo/sendbird-audit-channel-membership-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-ban-user-from-channel-workflow.yml
-  title: ''
+  title: Sendbird Ban a User from a Channel
   type: Arazzo
   url: arazzo/sendbird-ban-user-from-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-create-channel-and-broadcast-workflow.yml
-  title: ''
+  title: Sendbird Create a Channel and Broadcast a Message
   type: Arazzo
   url: arazzo/sendbird-create-channel-and-broadcast-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-deactivate-user-cleanup-workflow.yml
-  title: ''
+  title: Sendbird Deactivate and Clean Up a User
   type: Arazzo
   url: arazzo/sendbird-deactivate-user-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-direct-message-between-users-workflow.yml
-  title: ''
+  title: Sendbird Open a Direct Message Between Two Users
   type: Arazzo
   url: arazzo/sendbird-direct-message-between-users-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-find-or-create-user-workflow.yml
-  title: ''
+  title: Sendbird Find or Create a User
   type: Arazzo
   url: arazzo/sendbird-find-or-create-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-issue-access-token-and-greet-workflow.yml
-  title: ''
+  title: Sendbird Issue an Access Token and Greet the User
   type: Arazzo
   url: arazzo/sendbird-issue-access-token-and-greet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-moderate-channel-message-author-workflow.yml
-  title: ''
+  title: Sendbird Moderate the Author of the Latest Channel Message
   type: Arazzo
   url: arazzo/sendbird-moderate-channel-message-author-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-mute-then-warn-user-workflow.yml
-  title: ''
+  title: Sendbird Mute a User and Post a Moderation Notice
   type: Arazzo
   url: arazzo/sendbird-mute-then-warn-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-onboard-user-and-start-channel-workflow.yml
-  title: ''
+  title: Sendbird Onboard a User and Start a Group Channel
   type: Arazzo
   url: arazzo/sendbird-onboard-user-and-start-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-rename-user-and-notify-channel-workflow.yml
-  title: ''
+  title: Sendbird Rename a User and Notify a Channel
   type: Arazzo
   url: arazzo/sendbird-rename-user-and-notify-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-reply-to-latest-message-workflow.yml
-  title: ''
+  title: Sendbird Reply to the Latest Message in a Channel
   type: Arazzo
   url: arazzo/sendbird-reply-to-latest-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendbird/arazzo/sendbird-update-user-metadata-workflow.yml
-  title: ''
+  title: Sendbird Update User Metadata
   type: Arazzo
   url: arazzo/sendbird-update-user-metadata-workflow.yml
 - group: build
@@ -454,6 +458,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/sendbird-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://sendbird.com/partners
 - group: agent
   title: ''
   type: LlmsText
@@ -484,15 +492,15 @@ common:
   type: DataLicense
   url: data-license/sendbird-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sendbird/cc-plugin-codex
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sendbird/sendbird-client-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sendbird/codex-marketplace
 created: '2025-01-14'
@@ -543,7 +551,7 @@ overview: 'Sendbird publishes 1 API contract, indexed on the [APIs.io](https://a
   The Sendbird catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sendbird''s developer surface includes authentication, developer portal, changelog, support, pricing, engineering blog, and 57 more developer resources.'
+  Sendbird''s developer surface includes authentication, developer portal, changelog, support, pricing, engineering blog, and 58 more developer resources.'
 plans:
 - name: Sendbird Plans Pricing
   plan_count: 8
@@ -582,14 +590,14 @@ rules:
   slug: sendbird-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.44
+      contribution: 1.65
       facet: regulatory
       mean: 20.4
-      score: 30.0
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -599,15 +607,15 @@ score:
       weight: 0.1
     base: 55.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.54
+    uncapped: 56.75
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
@@ -615,7 +623,7 @@ score:
     developer_ergonomics: 33.0
     discoverability: 73.2
     operational_transparency: 50.0
-  previous_composite: 51.9
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -630,9 +638,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

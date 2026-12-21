@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.6
-  scored_at: '2026-12-12'
+  score: 63.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -627,7 +631,7 @@ common:
   type: Eligibility
   url: eligibility/serpkite-com-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/serpkite/serpkite-mcp
 created: '2026-10-31'
@@ -750,7 +754,7 @@ plans:
 - name: SerpKite Plans Pricing
   plan_count: 5
   slug: serpkite-com-plans-pricing
-random_paper: 3
+random_paper: 35
 rate_limits:
 - limit_count: 5
   name: SerpKite Rate Limits
@@ -775,14 +779,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 65.5
+  composite: 65.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.34
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 37.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -790,9 +794,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.91
+    base: 63.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.53
+    uncapped: 65.87
   coverage:
     artifact_dirs: 39
     catalog_earned: 86.8
@@ -800,11 +804,11 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.4
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 69.0
+    contract_quality: 70.3
     developer_ergonomics: 64.4
     discoverability: 73.2
     operational_transparency: 64.3
@@ -814,7 +818,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.8
+  previous_composite: 65.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -830,9 +834,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

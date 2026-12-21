@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 2.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -53,7 +57,7 @@ common:
   url: security/pseg-domain-security.yml
 - group: build
   href: https://artifacts.apis.io/pseg/packages/pseg-packages.yml
-  title: ''
+  title: No first-party SDKs; two community packages recorded
   type: Packages
   url: packages/pseg-packages.yml
 - group: agent
@@ -66,7 +70,7 @@ common:
   type: Website
   url: https://www.pseg.com/
 - group: company
-  title: ''
+  title: PSEG Long Island
   type: Website
   url: https://www.psegliny.com/
 - group: company
@@ -82,7 +86,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/pseg
 - group: build
-  title: ''
+  title: PSEG Long Island — first-party org, zero public repositories
   type: GitHubOrganization
   url: https://github.com/PSEGLI
 - group: start
@@ -90,11 +94,11 @@ common:
   type: Login
   url: https://nj.myaccount.pseg.com/user/login
 - group: operate
-  title: ''
+  title: Customer support, PSE&G New Jersey
   type: Support
   url: https://nj.myaccount.pseg.com/customersupport
 - group: operate
-  title: ''
+  title: Customer support, PSEG Long Island
   type: Support
   url: https://www.psegliny.com/en/myaccount/customersupport
 - group: commercial
@@ -102,11 +106,11 @@ common:
   type: TermsOfService
   url: https://corporate.pseg.com/websitetermsandconditions
 - group: commercial
-  title: ''
+  title: Privacy Policy, published on the Website Terms & Conditions page (last updated 2025-01-15)
   type: PrivacyPolicy
   url: https://corporate.pseg.com/websitetermsandconditions
 - group: other
-  title: ''
+  title: PSE&G New Jersey electric tariffs — filed rate schedules, not data
   type: Rates
   url: https://nj.pseg.com/aboutpseg/regulatorypage/electrictariffs
 - group: docs
@@ -140,21 +144,21 @@ overview: 'PSEG is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
 
   PSEG''s developer surface includes engineering blog, support, documentation, and 16 more developer resources.'
-random_paper: 11
+random_paper: 31
 score:
   band: minimal
-  composite: 5.2
+  composite: 5.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.98
+      contribution: -1.69
       facet: regulatory
       mean: 13.2
-      score: 0.0
+      score: 1.9
       weight: 0.15
     base: 7.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.16
+    uncapped: 5.45
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -162,7 +166,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 8.5
     contract_governance: 0.0
@@ -184,9 +188,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

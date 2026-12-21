@@ -22,7 +22,7 @@ modified: '2026-07-17'
 name: Techstars
 nav: Providers
 network: true
-random_paper: 25
+random_paper: 17
 slug: techstars
 tags:
 - Venture Capital

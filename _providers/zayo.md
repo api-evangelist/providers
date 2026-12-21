@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -146,6 +150,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/zayo-group
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.zayo.com/partners/
 - group: auth
   title: ''
   type: Security
@@ -181,7 +189,7 @@ common:
   url: rate-limits/zayo-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/zayo/capabilities/zayo-capability-edges.yml
-  title: ''
+  title: Zayo Business Capability Map
   type: CapabilityMap
   url: capabilities/zayo-capability-edges.yml
 - group: agent
@@ -297,12 +305,12 @@ overview: 'Zayo publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Zayo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zayo''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, signup flow, and 26 more developer resources.'
+  Zayo''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, signup flow, and 27 more developer resources.'
 plans:
 - name: Zayo Plans Pricing
   plan_count: 0
   slug: zayo-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Zayo Rate Limits
@@ -327,14 +335,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 51.8
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.57
+      contribution: 2.7
       facet: regulatory
       mean: 20.4
-      score: 44.2
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -344,7 +352,7 @@ score:
       weight: 0.1
     base: 48.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.81
+    uncapped: 50.94
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -352,7 +360,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.9
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
@@ -360,7 +368,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 16.7
-  previous_composite: 52.1
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,9 +384,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -392,7 +400,7 @@ security:
 - kind: domain-security
   name: Zayo Domain Security
   slug: zayo-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Zayo Vulnerability Disclosure
   slug: zayo-vulnerability-disclosure

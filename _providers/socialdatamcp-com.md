@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 43.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 0
@@ -407,7 +411,7 @@ plans:
 - name: Social Data MCP Plans Pricing
   plan_count: 5
   slug: socialdatamcp-com-plans-pricing
-random_paper: 21
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -423,14 +427,14 @@ rules:
   slug: socialdatamcp-com-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -440,14 +444,15 @@ score:
       weight: 0.1
     base: 49.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.19
+    uncapped: 51.6
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.4
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -461,6 +466,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -476,9 +482,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -490,7 +497,7 @@ security:
 - kind: domain-security
   name: Social Data MCP Domain Security
   slug: socialdatamcp-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Social Data MCP Vulnerability Disclosure
   slug: socialdatamcp-com-vulnerability-disclosure

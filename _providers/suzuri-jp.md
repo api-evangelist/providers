@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for SUZURI e‑commerce platform
@@ -208,7 +212,7 @@ overview: 'SUZURI is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   SUZURI''s developer surface includes documentation and 22 more developer resources.'
-random_paper: 1
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -228,16 +232,16 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     base: 28.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.37
+    uncapped: 30.44
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
@@ -276,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

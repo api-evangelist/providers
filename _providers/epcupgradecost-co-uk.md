@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/epcupgradecost-co-uk/capabilities/epcupgradecost-co-uk-capability-edges.yml
-  title: ''
+  title: EPC Upgrade Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/epcupgradecost-co-uk-capability-edges.yml
 - group: agent
@@ -151,7 +151,7 @@ overview: 'EPC Upgrade Cost publishes 1 API contract, indexed on the [APIs.io](h
 
 
   EPC Upgrade Cost''s developer surface includes authentication and 20 more developer resources.'
-random_paper: 5
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 89

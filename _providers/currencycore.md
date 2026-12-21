@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 71.2
-  scored_at: '2026-12-12'
+  score: 71.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,7 +62,9 @@ agentic_access:
   summary_line: 15 operations
 api_count: 2
 apis:
-- description: Edge-native currency exchange, PPP, and FX analytics API.
+- baseURL: https://api.currency-core.com/v1
+  baseurl_source: declared
+  description: Edge-native, read-only currency API covering reference FX rates, dense historical series, IMF PPP conversion factors, PPP-adjusted conversion, FX analytics and natural-language answers, served from ap
   name: CurrencyCore API
   slug: currencycore-api
 - baseURL: https://api.currency-core.com/v1
@@ -76,11 +82,6 @@ apis:
   description: Convert an amount between two currencies, optionally adjusted for purchasing power parity.
   name: CurrencyCore Conversion API
   slug: currencycore-conversion-api
-- baseURL: https://api.currency-core.com/v1
-  baseurl_source: declared
-  description: The CurrencyCore API from CurrencyCore — 15 operation(s) for currencycore.
-  name: CurrencyCore Currency Core API
-  slug: currencycore-currencycore-api
 - baseURL: https://api.currency-core.com/v1
   baseurl_source: declared
   description: Dense historical FX series and analysis (trend, change, strength, movers) back to 1949 where the pair exists.
@@ -101,8 +102,13 @@ apis:
   description: Public, unmetered ISO 4217 currencies and ISO 3166 countries with their official currencies.
   name: CurrencyCore Reference data API
   slug: currencycore-reference-data-api
-artifact_total: 31
+artifact_total: 33
 common:
+- group: design
+  href: https://artifacts.apis.io/currencycore/conventions/currencycore-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/currencycore-conventions.yml
 - group: agent
   href: https://artifacts.apis.io/currencycore/agentic-access/currencycore-agentic-access.yml
   title: ''
@@ -130,146 +136,146 @@ common:
   url: security/currencycore-vulnerability-disclosure.yml
 - group: design
   href: https://artifacts.apis.io/currencycore/rules/currencycore-provider-rules.yml
-  title: ''
+  title: Provider-published copy (first-party)
   type: Spectral
   url: rules/currencycore-provider-rules.yml
 - group: design
   href: https://artifacts.apis.io/currencycore/vocabulary/currencycore-provider-vocabulary.yml
-  title: ''
+  title: Provider-published copy (first-party)
   type: Vocabulary
   url: vocabulary/currencycore-provider-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/currencycore/conformance/currencycore-provider-conformance.yml
-  title: ''
+  title: Provider-published copy (first-party)
   type: Conformance
   url: conformance/currencycore-provider-conformance.yml
 - group: other
   href: https://artifacts.apis.io/currencycore/overlays/currencycore-provider-overlay.yaml
-  title: ''
+  title: Provider-published copy (first-party)
   type: Overlay
   url: overlays/currencycore-provider-overlay.yaml
 - group: start
-  title: ''
+  title: CurrencyCore Dashboard
   type: DeveloperPortal
   url: https://app.currency-core.com
 - group: docs
-  title: ''
+  title: API reference
   type: APIReference
   url: https://currency-core.com/docs/openapi/
 - group: auth
-  title: ''
+  title: Authentication model
   type: Authentication
   url: https://currency-core.com/authentication/currencycore-authentication.yml
 - group: auth
-  title: ''
+  title: OAuth scopes
   type: OAuthScopes
   url: https://currency-core.com/authentication/currencycore-oauth-scopes.yml
 - group: operate
-  title: ''
+  title: Rate limits
   type: RateLimits
   url: https://currency-core.com/rate-limits/currencycore-rate-limits.yml
 - group: design
-  title: ''
+  title: Error catalog
   type: ErrorCatalog
   url: https://currency-core.com/errors/currencycore-problem-types.yml
 - group: commercial
-  title: ''
+  title: Plans and pricing
   type: Plans
   url: https://currency-core.com/plans/currencycore-plans-pricing.yml
 - group: start
-  title: ''
+  title: Self-service sign-up
   type: SignUp
   url: https://app.currency-core.com/signup
 - group: start
-  title: ''
+  title: Sign in
   type: Login
   url: https://app.currency-core.com/login
 - group: start
-  title: ''
+  title: API playground
   type: Console
   url: https://app.currency-core.com/dashboard
 - group: operate
-  title: ''
+  title: Deprecation policy
   type: Deprecation
   url: https://currency-core.com/deprecation/
 - group: operate
-  title: ''
+  title: Deprecation schedule
   type: DeprecationSchedule
   url: https://currency-core.com/deprecation/currencycore-deprecation-schedule.yml
 - group: auth
-  title: ''
+  title: Security policy
   type: Security
   url: https://currency-core.com/security/
 - group: auth
-  title: ''
+  title: Vulnerability disclosure
   type: VulnerabilityDisclosure
   url: https://currency-core.com/.well-known/security.txt
 - group: auth
-  title: ''
+  title: Trust center
   type: TrustCenter
   url: https://currency-core.com/trust/
 - group: auth
-  title: ''
+  title: Compliance posture
   type: Compliance
   url: https://currency-core.com/trust/#compliance
 - group: build
-  title: ''
+  title: CurrencyCore on GitHub
   type: GitHubOrganization
   url: https://github.com/CurrencyCore
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://currency-core.com/docs/guides/support/
 - group: build
-  title: ''
+  title: TypeScript SDK
   type: SDK
   url: https://www.npmjs.com/package/@currencycore/sdk
 - group: build
-  title: ''
+  title: Python SDK
   type: SDK
   url: https://pypi.org/project/currencycore/
 - group: build
-  title: ''
+  title: Dart and Flutter SDK
   type: SDK
   url: https://pub.dev/packages/currencycore
 - group: build
-  title: ''
+  title: Kotlin and JVM SDK
   type: SDK
   url: https://jitpack.io/#CurrencyCore/currencycore-kotlin
 - group: build
-  title: ''
+  title: Swift SDK
   type: SDK
   url: https://github.com/CurrencyCore/currencycore-swift
 - group: build
-  title: ''
+  title: Postman collection
   type: Postman
   url: https://currency-core.com/postman_collection.json
 - group: agent
-  title: ''
+  title: Convert and quote currencies
   type: AgentSkill
   url: https://currency-core.com/skills/currencycore-fx-convert.md
 - group: agent
-  title: ''
+  title: Localize prices with PPP
   type: AgentSkill
   url: https://currency-core.com/skills/currencycore-ppp-localize.md
 - group: agent
-  title: ''
+  title: Analyze FX risk
   type: AgentSkill
   url: https://currency-core.com/skills/currencycore-fx-analyze.md
 - group: agent
-  title: ''
+  title: Agent Skills index
   type: AgentSkills
   url: https://currency-core.com/skills/_index.yml
 - group: agent
-  title: ''
+  title: CurrencyCore MCP server
   type: MCPServer
   url: https://mcp.currency-core.com/mcp
 - group: agent
-  title: ''
+  title: CurrencyCore MCP manifest
   type: MCPServer
   url: https://currency-core.com/mcp/currencycore-mcp.yml
 - group: other
-  title: ''
+  title: API catalog linkset
   type: APICatalog
   url: https://currency-core.com/.well-known/api-catalog
 - group: agent
@@ -277,80 +283,80 @@ common:
   type: LLMsTxt
   url: https://currency-core.com/llms.txt
 - group: build
-  title: ''
+  title: Worked examples
   type: Examples
   url: https://currency-core.com/examples/
 - group: design
-  title: ''
+  title: Spectral ruleset
   type: Spectral
   url: https://currency-core.com/rules/currencycore-rules.yml
 - group: design
-  title: ''
+  title: Domain vocabulary
   type: Vocabulary
   url: https://currency-core.com/vocabulary/currencycore-vocabulary.yml
 - group: design
-  title: ''
+  title: Conformance profile
   type: Conformance
   url: https://currency-core.com/conformance/currencycore-conformance.yml
 - group: other
-  title: ''
+  title: OpenAPI Overlay
   type: Overlay
   url: https://currency-core.com/overlays/currencycore-overlay.yaml
 - group: design
-  title: ''
+  title: JSON-LD context
   type: JSONLD
   url: https://currency-core.com/json-ld/currencycore-context.jsonld
 - group: design
-  title: ''
+  title: Idempotency and retry semantics
   type: Idempotency
   url: https://currency-core.com/idempotency/currencycore-idempotency.yml
 - group: commercial
-  title: ''
+  title: Data license and redistribution terms
   type: DataLicense
   url: https://currency-core.com/data-license/
 - group: other
-  title: ''
+  title: Eligibility and acceptable use
   type: Eligibility
   url: https://currency-core.com/terms/#acceptable-use
 - group: docs
-  title: ''
+  title: AI usage preferences
   type: AIPreferences
   url: https://currency-core.com/ai-preferences/
 - group: other
-  title: ''
+  title: Data-subject request route
   type: DataSubjectRequest
   url: https://currency-core.com/privacy/#your-rights
 - group: other
-  title: ''
+  title: Subprocessor list
   type: Subprocessors
   url: https://currency-core.com/privacy/#subprocessors
 - group: other
-  title: ''
+  title: Data residency and transfers
   type: DataResidency
   url: https://currency-core.com/privacy/#international-transfers
 - group: operate
-  title: ''
+  title: Incident notification commitment
   type: IncidentNotification
   url: https://currency-core.com/trust/#incident-notification
 - group: other
-  title: ''
+  title: Exit assistance
   type: ExitAssistance
   url: https://currency-core.com/trust/#exit
 - group: operate
-  title: ''
+  title: Support lifetime
   type: SupportLifetime
   url: https://currency-core.com/deprecation/#support-lifetime
 - group: learn
-  title: ''
+  title: Training-data summary
   type: TrainingDataSummary
   url: https://currency-core.com/ai-preferences/#training-data
 - group: other
-  title: ''
+  title: AI interaction disclosure
   type: AITransparency
   url: https://currency-core.com/docs/ai-grounding/
 - group: other
   href: https://artifacts.apis.io/currencycore/capabilities/currencycore-capability-edges.yml
-  title: ''
+  title: CurrencyCore Business Capability Map
   type: CapabilityMap
   url: capabilities/currencycore-capability-edges.yml
 - group: design
@@ -429,11 +435,7 @@ common:
   type: Packages
   url: packages/currencycore-packages.yml
 - group: company
-  title: ''
-  type: Website
-  url: https://currency-core.com
-- group: company
-  title: ''
+  title: CurrencyCore website
   type: Website
   url: https://currency-core.com
 - group: commercial
@@ -473,10 +475,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/currencycore-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://currency-core.com
 - group: docs
   title: ''
   type: Documentation
@@ -531,22 +529,22 @@ mcp_servers:
 - description: ''
   name: CurrencyCore MCP manifest
   slug: currencycore-mcp-manifest
-modified: '2026-12-04'
+modified: '2026-12-19'
 name: CurrencyCore
 nav: Providers
 network: true
-overview: 'CurrencyCore publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including AI API, Analytics API, Conversion API, and 6 more. Tagged areas include Finance, Currency, Exchange, and Analytics.
+overview: 'CurrencyCore publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AI API, Analytics API, and 6 more. Tagged areas include Finance, Currency, Exchange, and Analytics.
 
 
   The CurrencyCore catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CurrencyCore''s developer surface includes API reference, authentication, signup flow, developer console, support, SDKs, code examples, and 81 more developer resources.'
+  CurrencyCore''s developer surface includes API reference, authentication, signup flow, developer console, support, SDKs, code examples, and 80 more developer resources.'
 plans:
 - name: CurrencyCore Plans Pricing
   plan_count: 6
   slug: currencycore-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 12
   name: CurrencyCore Rate Limits
@@ -565,26 +563,26 @@ rules:
   slug: currencycore-provider-rules
 score:
   band: exemplar
-  composite: 91.1
+  composite: 90.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 7.47
+      contribution: 7.3
       facet: regulatory
       mean: 20.6
-      score: 70.4
+      score: 69.3
       weight: 0.15
     base: 83.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 91.08
+    uncapped: 90.92
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 95.0
     catalog_earned_first_party: 39.0
     catalog_gap: 20.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 37.6
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 75.8
@@ -592,7 +590,7 @@ score:
     developer_ergonomics: 90.0
     discoverability: 83.3
     operational_transparency: 83.3
-  previous_composite: 53.5
+  previous_composite: 91.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -608,10 +606,10 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 70.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 69.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -633,6 +631,14 @@ security:
   name: CurrencyCore Trust Center
   slug: currencycore-trust-center
   summary_line: trust center published
+skill_count: 3
+skills:
+- name: currencycore-fx-analyze
+  slug: currencycore-fx-analyze
+- name: currencycore-fx-convert
+  slug: currencycore-fx-convert
+- name: currencycore-ppp-localize
+  slug: currencycore-ppp-localize
 slug: currencycore
 tags:
 - Finance

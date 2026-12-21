@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.8
-  scored_at: '2026-12-12'
+  score: 13.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server (streamable HTTP) that connects Claude, ChatGPT or Codex to a user's Cornelius memory - a cited knowledge graph of people, projects, organizations and topics. Publ
@@ -181,7 +185,7 @@ plans:
 - name: Cornelius Plans Pricing
   plan_count: 1
   slug: cornelius-bot-plans-pricing
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: Cornelius Rate Limits
@@ -193,18 +197,18 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 26.8
+  composite: 26.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.55
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 32.1
       weight: 0.15
     base: 24.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.81
+    uncapped: 26.72
   coverage:
     artifact_dirs: 19
     catalog_earned: 45.0
@@ -226,7 +230,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.9
+  previous_composite: 26.8
   provenance:
     mcp: first-party
   regulatory:
@@ -234,9 +238,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

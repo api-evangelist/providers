@@ -12,6 +12,6 @@ layout: provider
 name: draytechnologies
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 36
 slug: draytechnologies
 ---

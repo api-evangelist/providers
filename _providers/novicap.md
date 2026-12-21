@@ -19,7 +19,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-12-12'
+  score: 23.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.novicap.com/v1
@@ -56,7 +60,7 @@ apis:
   description: Dynamic discounting suppliers, invoices, payment instructions and adjustments.
   name: Novicap Dynamic Discounting API
   slug: novicap-dynamic-discounting-api
-artifact_total: 9
+artifact_total: 10
 collections:
 - collection_type: open
   name: Novicap Confirming Standard API
@@ -65,6 +69,11 @@ collections:
   name: Novicap Confirming Standard Dynamic Discounting API
   slug: open-novicap-dynamic-discounting-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/novicap/security/novicap-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/novicap-domain-security.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -191,8 +200,8 @@ overview: 'Novicap publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Novicap catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Novicap''s developer surface includes engineering blog, support, authentication, and 21 more developer resources.'
-random_paper: 24
+  Novicap''s developer surface includes engineering blog, support, authentication, and 22 more developer resources.'
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -208,14 +217,14 @@ rules:
   slug: novicap-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 29.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.65
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 26.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -225,7 +234,7 @@ score:
       weight: 0.1
     base: 28.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.38
+    uncapped: 29.32
   coverage:
     artifact_dirs: 24
     catalog_earned: 41.5
@@ -233,7 +242,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.1
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -249,7 +258,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 29.6
+  previous_composite: 29.4
   provenance:
     conformance: derived
     contracts:
@@ -264,9 +273,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -277,6 +286,10 @@ security:
   name: Novicap Authentication
   slug: novicap-authentication
   summary_line: http/oauth2 · 2 schemes
+- kind: domain-security
+  name: Novicap Domain Security
+  slug: novicap-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Novicap Vulnerability Disclosure
   slug: novicap-vulnerability-disclosure

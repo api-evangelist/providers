@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -221,6 +225,10 @@ common:
   title: ''
   type: Website
   url: https://handwrite.io/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.handwrite.io/integrations
 created: '2024-11-14'
 description: 'Handwrite is a South Carolina based direct-mail service that writes and mails real handwritten cards on demand, and exposes that fulfillment as a small REST API at https://api.handwrite.io/v1. Four operations cover the whole surface: list the handwriting styles on the account, list the stationery and card options, send a card to between one and ten US recipients (or up to 1,000 orders in a single batch request), and fetch an order to follow it from processing through written to complete and retrieve proof images of the finished card and envelope. Authentication is a single static API key sent raw in the Authorization header, prefixed test_hw for unbilled test-mode calls or live_hw for calls that actually mail and bill. Pricing is per mailed card rather than per API call, from $2.99 down to $2.45 by volume, with the card, envelope, handwriting and postage included. The API is rate limited to 60 requests per minute per key. Handwrite also ships a Zapier integration for teams
   that do not want to write code.'
@@ -244,12 +252,12 @@ overview: 'Handwrite IO publishes 1 API contract, indexed on the [APIs.io](https
   The Handwrite IO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Handwrite IO''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
+  Handwrite IO''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
 plans:
 - name: Handwrite IO Plans Pricing
   plan_count: 5
   slug: handwrite-io-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Handwrite IO Rate Limits
@@ -269,14 +277,14 @@ rules:
   slug: handwrite-io-rules
 score:
   band: developing
-  composite: 44.2
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.21
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 11.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -286,7 +294,7 @@ score:
       weight: 0.1
     base: 46.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.2
+    uncapped: 44.44
   coverage:
     artifact_dirs: 32
     catalog_earned: 61.3
@@ -294,7 +302,7 @@ score:
     catalog_gap: 53.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -302,7 +310,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 66.1
     operational_transparency: 23.8
-  previous_composite: 44.4
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -318,9 +326,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

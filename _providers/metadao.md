@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://market-api.metadao.fi
@@ -116,7 +120,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/metadao/capabilities/metadao-capability-edges.yml
-  title: ''
+  title: MetaDAO Business Capability Map
   type: CapabilityMap
   url: capabilities/metadao-capability-edges.yml
 - group: company
@@ -218,7 +222,7 @@ overview: 'MetaDAO publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   MetaDAO''s developer surface includes documentation, API reference, getting-started guide, authentication, and 15 more developer resources.'
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: MetaDAO Rate Limits
@@ -238,18 +242,18 @@ rules:
   slug: metadao-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 38.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.56
+      contribution: -1.17
       facet: regulatory
       mean: 20.6
-      score: 10.2
+      score: 12.8
       weight: 0.15
-    base: 38.0
+    base: 39.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.44
+    uncapped: 38.08
   coverage:
     artifact_dirs: 21
     catalog_earned: 49.5
@@ -257,21 +261,21 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 1.7
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 54.6
+    contract_quality: 59.6
     developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 36.7
+  previous_composite: 36.4
   provenance:
     conformance: first-party
     contracts:
       callable: 45.5
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 81.8
       total: 11
     mcp: derived
     skills: derived
@@ -280,9 +284,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -297,7 +301,7 @@ security:
 - kind: domain-security
   name: MetaDAO Domain Security
   slug: metadao-domain-security
-  summary_line: DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: Pull MetaDAO Futarchy market data

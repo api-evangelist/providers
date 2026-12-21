@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -61,16 +65,40 @@ apis:
   baseurl_source: contract
   description: The Account API from D-Wave — 3 operation(s) for account.
   name: D-Wave Account API
+  phrasing_intents:
+  - id: getActiveProject
+    intent: Get the active Leap project
+    question: Which Leap project is my user account currently active on?
+  - id: listProjects
+    intent: List Leap projects I can access
+    question: What Leap projects can I access with my account?
+  - id: getProjectToken
+    intent: Get a SAPI token for a Leap project
+    question: How do I get a SAPI token for a specific Leap project?
+  phrasing_ops: 3
   slug: d-wave-account-api
 - baseURL: https://cloud.dwavesys.com/sapi/v2
   baseurl_source: declared
   description: The Hybrid API from D-Wave — 1 operation(s) for hybrid.
   name: D-Wave Hybrid API
+  phrasing_intents:
+  - id: submitHybridProblem
+    intent: Submit a hybrid quantum-classical problem
+    question: How do I send a large-scale CQM or BQM to a Leap hybrid solver?
+  phrasing_ops: 1
   slug: d-wave-hybrid-api
 - baseURL: https://api.dwavesys.com/metadata/v1
   baseurl_source: contract
   description: The Regions API from D-Wave — 2 operation(s) for regions.
   name: D-Wave Regions API
+  phrasing_intents:
+  - id: listRegions
+    intent: List Leap regions and SAPI endpoints
+    question: Which Leap regions are available for submitting problems?
+  - id: getRegion
+    intent: Get a Leap region's SAPI endpoint
+    question: What SAPI endpoint does a specific Leap region use?
+  phrasing_ops: 2
   slug: d-wave-regions-api
 artifact_total: 74
 collections:
@@ -160,15 +188,15 @@ common:
   type: Documentation
   url: https://docs.dwavequantum.com/en/latest/
 - group: docs
-  title: ''
+  title: Industrial Optimization Getting Started
   type: Documentation
   url: https://docs.dwavequantum.com/en/industrial_optimization/index_get_started.html
 - group: docs
-  title: ''
+  title: Quantum Research Getting Started
   type: Documentation
   url: https://docs.dwavequantum.com/en/quantum_research/index_get_started.html
 - group: docs
-  title: ''
+  title: Concepts and Terminology
   type: Documentation
   url: https://docs.dwavequantum.com/en/concepts/index.html
 - group: start
@@ -180,11 +208,11 @@ common:
   type: Signup
   url: https://www.dwavequantum.com/get-started-with-d-wave/
 - group: start
-  title: ''
+  title: Leap Sign Up
   type: Signup
   url: https://cloud.dwavesys.com/leap/signup/
 - group: start
-  title: ''
+  title: Leap Cloud Service
   type: Sandbox
   url: https://cloud.dwavesys.com/leap/
 - group: build
@@ -192,155 +220,155 @@ common:
   type: GitHubOrganization
   url: https://github.com/dwavesystems
 - group: build
-  title: ''
+  title: D-Wave Examples
   type: GitHubOrganization
   url: https://github.com/dwave-examples
 - group: build
-  title: ''
+  title: Ocean SDK
   type: SDKs
   url: https://github.com/dwavesystems/dwave-ocean-sdk
 - group: build
-  title: ''
+  title: D-Wave Cloud Client (SAPI REST)
   type: SDKs
   url: https://github.com/dwavesystems/dwave-cloud-client
 - group: build
-  title: ''
+  title: dwave-system (sampler composites)
   type: SDKs
   url: https://github.com/dwavesystems/dwave-system
 - group: build
-  title: ''
+  title: dimod (QUBO/Ising sampler API)
   type: SDKs
   url: https://github.com/dwavesystems/dimod
 - group: build
-  title: ''
+  title: dwave-hybrid (decomposition framework)
   type: SDKs
   url: https://github.com/dwavesystems/dwave-hybrid
 - group: build
-  title: ''
+  title: dwave-samplers (classical solvers)
   type: SDKs
   url: https://github.com/dwavesystems/dwave-samplers
 - group: build
-  title: ''
+  title: dwave-optimization (nonlinear models)
   type: SDKs
   url: https://github.com/dwavesystems/dwave-optimization
 - group: build
-  title: ''
+  title: dwave-neal (simulated annealing)
   type: SDKs
   url: https://github.com/dwavesystems/dwave-neal
 - group: build
-  title: ''
+  title: dwave-tabu (tabu solver)
   type: SDKs
   url: https://github.com/dwavesystems/dwave-tabu
 - group: build
-  title: ''
+  title: dwave-greedy (steepest-descent)
   type: SDKs
   url: https://github.com/dwavesystems/dwave-greedy
 - group: build
-  title: ''
+  title: dwave-preprocessing
   type: SDKs
   url: https://github.com/dwavesystems/dwave-preprocessing
 - group: build
-  title: ''
+  title: D-Wave Problem Inspector
   type: Tools
   url: https://github.com/dwavesystems/dwave-inspector
 - group: build
-  title: ''
+  title: minorminer (minor-embedding)
   type: SDKs
   url: https://github.com/dwavesystems/minorminer
 - group: build
-  title: ''
+  title: dwave-graphs (Chimera/Pegasus/Zephyr graphs)
   type: SDKs
   url: https://github.com/dwavesystems/dwave-graphs
 - group: build
-  title: ''
+  title: dwave-gate (gate-model simulator)
   type: SDKs
   url: https://github.com/dwavesystems/dwave-gate
 - group: build
-  title: ''
+  title: penaltymodel
   type: SDKs
   url: https://github.com/dwavesystems/penaltymodel
 - group: build
-  title: ''
+  title: D-Wave PyTorch Plugin
   type: Plugins
   url: https://github.com/dwavesystems/dwave-pytorch-plugin
 - group: build
-  title: ''
+  title: D-Wave scikit-learn Plugin
   type: Plugins
   url: https://github.com/dwavesystems/dwave-scikit-learn-plugin
 - group: build
-  title: ''
+  title: D-Wave Qiskit Plugin
   type: Plugins
   url: https://github.com/dwavesystems/dwave-qiskit-plugin
 - group: build
-  title: ''
+  title: Ocean Docker Images
   type: Tools
   url: https://github.com/dwavesystems/ocean-docker
 - group: build
-  title: ''
+  title: Ocean Devcontainer
   type: Tools
   url: https://github.com/dwavesystems/ocean-devcontainer
 - group: docs
-  title: ''
+  title: Leap IDE Documentation
   type: Documentation
   url: https://github.com/dwavesystems/leapide-docs
 - group: build
-  title: ''
+  title: D-Wave Examples (60+ reference projects)
   type: CodeExamples
   url: https://github.com/dwave-examples
 - group: build
-  title: ''
+  title: D-Wave Example Template
   type: CodeExamples
   url: https://github.com/dwave-examples/template
 - group: build
-  title: ''
+  title: Simple Ocean Programs (intro)
   type: CodeExamples
   url: https://github.com/dwave-examples/simple-ocean-programs
 - group: build
-  title: ''
+  title: Hybrid Computing Notebook
   type: CodeExamples
   url: https://github.com/dwave-examples/hybrid-computing-notebook
 - group: build
-  title: ''
+  title: Pegasus Notebook
   type: CodeExamples
   url: https://github.com/dwave-examples/pegasus-notebook
 - group: build
-  title: ''
+  title: Reverse Annealing Notebook
   type: CodeExamples
   url: https://github.com/dwave-examples/reverse-annealing-notebook
 - group: build
-  title: ''
+  title: Factoring Notebook
   type: CodeExamples
   url: https://github.com/dwave-examples/factoring-notebook
 - group: build
-  title: ''
+  title: Feature Selection Notebook
   type: CodeExamples
   url: https://github.com/dwave-examples/feature-selection-notebook
 - group: build
-  title: ''
+  title: Ocean SDK on PyPI
   type: SDKs
   url: https://pypi.org/project/dwave-ocean-sdk/
 - group: build
-  title: ''
+  title: dwave-cloud-client on PyPI
   type: SDKs
   url: https://pypi.org/project/dwave-cloud-client/
 - group: build
-  title: ''
+  title: dwave-system on PyPI
   type: SDKs
   url: https://pypi.org/project/dwave-system/
 - group: build
-  title: ''
+  title: dimod on PyPI
   type: SDKs
   url: https://pypi.org/project/dimod/
 - group: start
-  title: ''
+  title: Leap Quantum Cloud Service
   type: Portal
   url: https://www.dwavequantum.com/solutions-and-products/cloud-platform/
 - group: start
-  title: ''
+  title: Advantage / Advantage2 Quantum Systems
   type: Portal
   url: https://www.dwavequantum.com/solutions-and-products/systems/
 - group: start
-  title: ''
+  title: D-Wave Launch Program
   type: Portal
   url: https://www.dwavequantum.com/solutions-and-products/professional-services/
 - group: company
@@ -348,23 +376,23 @@ common:
   type: Blog
   url: https://www.dwavequantum.com/learn/blog/
 - group: docs
-  title: ''
+  title: Resource Library
   type: Documentation
   url: https://www.dwavequantum.com/learn/resource-library/
 - group: docs
-  title: ''
+  title: Featured Applications
   type: Documentation
   url: https://www.dwavequantum.com/learn/featured-applications/
 - group: operate
-  title: ''
+  title: D-Wave Community Forums
   type: Forums
   url: https://support.dwavesys.com/hc/en-us/community/topics
 - group: operate
-  title: ''
+  title: D-Wave Support Center
   type: Support
   url: https://support.dwavesys.com/hc/en-us
 - group: operate
-  title: ''
+  title: Contact D-Wave
   type: Support
   url: https://www.dwavequantum.com/contact-us/
 - group: commercial
@@ -376,11 +404,11 @@ common:
   type: TermsOfService
   url: https://www.dwavequantum.com/legal/terms/
 - group: docs
-  title: ''
+  title: Patent Notice
   type: Documentation
   url: https://www.dwavequantum.com/legal/patent-notice/
 - group: docs
-  title: ''
+  title: Investor Relations (NYSE QBTS)
   type: Documentation
   url: https://investor.dwavequantum.com
 - group: company
@@ -557,14 +585,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 51.9
+  composite: 52.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -572,21 +600,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.59
+    base: 50.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.88
+    uncapped: 52.2
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.3
   facets:
     access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 65.8
+    contract_quality: 66.0
     developer_ergonomics: 73.3
     discoverability: 78.6
     operational_transparency: 11.9
@@ -596,7 +624,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.3
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     contracts:
@@ -609,9 +637,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -625,7 +653,7 @@ security:
 - kind: domain-security
   name: D-Wave Domain Security
   slug: d-wave-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: d-wave
 tags:
 - Quantum Computing

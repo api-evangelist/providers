@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST Client is a Visual Studio Code extension for sending HTTP requests and viewing responses directly within the editor. It supports .http and .rest file formats, GraphQL, cURL, multiple auth schemes
@@ -79,7 +83,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/Huachao/vscode-restclient/blob/master/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Huachao/vscode-restclient/blob/master/LICENSE
 - group: auth
@@ -181,15 +185,15 @@ rules:
     warn: 3
   slug: rest-client-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 26.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     - against: base
       contribution: 1.37
@@ -198,7 +202,7 @@ score:
       weight: 0.1
     base: 26.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.11
+    uncapped: 26.41
   coverage:
     artifact_dirs: 15
     catalog_earned: 62.2
@@ -206,7 +210,7 @@ score:
     catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 8.5
     contract_governance: 23.5
@@ -217,16 +221,16 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 26.2
+  previous_composite: 26.1
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

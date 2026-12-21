@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-12-12'
+  score: 48.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -365,7 +369,7 @@ common:
   url: plans/up-bank-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/up-bank/capabilities/up-bank-capability-edges.yml
-  title: ''
+  title: Up Business Capability Map
   type: CapabilityMap
   url: capabilities/up-bank-capability-edges.yml
 - group: operate
@@ -378,7 +382,7 @@ common:
   type: Overlay
   url: overlays/up-bank-cds-banking-products-overlay.yaml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/up-banking/api/blob/master/LICENSE
 - group: agent
@@ -703,7 +707,7 @@ plans:
 - name: Up Plans Pricing
   plan_count: 6
   slug: up-bank-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Up Rate Limits
@@ -728,17 +732,17 @@ scopes:
   summary_line: 10 scopes
 score:
   band: strong
-  composite: 61.1
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.21
+      contribution: 4.59
       facet: regulatory
       mean: 20.4
-      score: 55.1
+      score: 51.0
       weight: 0.15
     - against: base
-      contribution: -6.29
+      contribution: -6.3
       facet: open_source
       score: 0.0
       weight: 0.1
@@ -748,9 +752,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.93
+    base: 63.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.14
+    uncapped: 60.61
   coverage:
     artifact_dirs: 44
     catalog_earned: 85.8
@@ -758,11 +762,11 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.5
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 71.4
+    contract_quality: 71.8
     developer_ergonomics: 51.7
     discoverability: 75.0
     operational_transparency: 71.4
@@ -776,7 +780,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 61.4
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -791,14 +795,14 @@ score:
     applies: true
     jurisdictions:
     - jurisdiction: AU
-      standard: cdr-consumer-data-standards
+      standard: consumer-data-standards
     jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 55.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 51.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: RealPage
   type: ParentCompany
   url: https://apis.io/providers/realpage/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Rentlytics
 nav: Providers
 network: true
 overview: Rentlytics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Analytics, Multifamily, and PropTech.
-random_paper: 13
+random_paper: 25
 slug: rentlytics
 tags:
 - Company

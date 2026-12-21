@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-12-12'
+  score: 25.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Agent2Agent 1.0 surface of Co-Legal's public legal/fiscal assistant. The agent card at https://agent.co-legal.be/.well-known/agent-card.json (version 1.27.9, JWS ES256-signed, verified against /.well-
@@ -65,7 +69,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/co-legal-be-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Security & data page (RFC 9116 Policy target)
   type: Security
   url: https://co-legal.be/security
 - group: auth
@@ -86,11 +90,11 @@ common:
   type: Documentation
   url: https://co-legal.be/agent
 - group: docs
-  title: ''
+  title: Signed A2A Agent Card (skills, schemes, per-skill JSON Schemas)
   type: APIReference
   url: https://agent.co-legal.be/.well-known/agent-card.json
 - group: start
-  title: ''
+  title: Invocation quickstart (curl) on the agent landing page
   type: GettingStarted
   url: https://agent.co-legal.be/
 - group: operate
@@ -110,7 +114,7 @@ common:
   type: BlogRSS
   url: https://co-legal.be/feed.xml
 - group: commercial
-  title: ''
+  title: Machine-readable payment options (free tier live; subscription and x402 announced)
   type: Pricing
   url: https://agent.co-legal.be/.well-known/payment-options.json
 - group: commercial
@@ -118,7 +122,7 @@ common:
   type: TermsOfService
   url: https://co-legal.be/legal
 - group: commercial
-  title: ''
+  title: Public Assistant terms (Legal Context Protocol)
   type: TermsOfService
   url: https://agent.co-legal.be/legal/terms
 - group: commercial
@@ -126,7 +130,7 @@ common:
   type: PrivacyPolicy
   url: https://co-legal.be/legal
 - group: commercial
-  title: ''
+  title: Platform privacy (processor role)
   type: PrivacyPolicy
   url: https://co-legal.be/platform-privacy
 - group: auth
@@ -293,7 +297,7 @@ plans:
 - name: Co-Legal Plans Pricing
   plan_count: 1
   slug: co-legal-be-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Co-Legal Rate Limits
@@ -304,14 +308,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 6.33
+      contribution: 6.35
       facet: regulatory
       mean: 15.1
-      score: 57.3
+      score: 57.4
       weight: 0.15
     base: 37.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.73
+    uncapped: 43.75
   coverage:
     artifact_dirs: 26
     catalog_earned: 53.0
@@ -319,7 +323,7 @@ score:
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
@@ -336,7 +340,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 44.0
+  previous_composite: 43.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -346,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 57.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 57.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

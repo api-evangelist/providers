@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Retasc API provides endpoints for managing AI agent work queues, tasks, and organizations. Documentation is at https://docs.retasc.com.
@@ -59,7 +63,7 @@ artifact_total: 6
 common:
 - group: other
   href: https://artifacts.apis.io/retasc-com/capabilities/retasc-com-capability-edges.yml
-  title: ''
+  title: Retasc Business Capability Map
   type: CapabilityMap
   url: capabilities/retasc-com-capability-edges.yml
 - group: commercial
@@ -182,7 +186,7 @@ plans:
 - name: Retasc Plans Pricing
   plan_count: 6
   slug: retasc-com-plans-pricing
-random_paper: 26
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -198,20 +202,20 @@ rules:
   slug: retasc-com-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 19.5
       weight: 0.15
     base: 35.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.11
+    uncapped: 36.44
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
@@ -231,7 +235,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.8
+  previous_composite: 36.1
   provenance:
     conformance: derived
     contracts:
@@ -245,9 +249,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

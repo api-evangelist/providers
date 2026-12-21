@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -61,6 +65,32 @@ apis:
   baseurl_source: declared
   description: The Cloud Assured Workloads Organizations API from Google Cloud Assured Workloads — 14 operation(s) for cloud assured workloads organizations.
   name: Google Cloud Assured Workloads Cloud Assured Workloads Organizations API
+  phrasing_intents:
+  - id: assuredworkloads.organizations.locations.workloads.enableResourceMonitoring
+    intent: Enable resource violation monitoring
+    question: How do I turn on resource violation monitoring for an Assured Workload?
+  - id: assuredworkloads.organizations.locations.workloads.create
+    intent: Create an Assured Workload
+    question: How do I create a new Assured Workload for a compliance regime?
+  - id: assuredworkloads.organizations.locations.workloads.list
+    intent: List Assured Workloads
+    question: Which Assured Workloads exist under a given CRM node?
+  - id: assuredworkloads.organizations.locations.workloads.delete
+    intent: Delete an Assured Workload
+    question: How do I delete an Assured Workload?
+  - id: assuredworkloads.organizations.locations.workloads.get
+    intent: Get an Assured Workload
+    question: What compliance regime and status does a given Assured Workload have?
+  - id: assuredworkloads.organizations.locations.workloads.patch
+    intent: Update an Assured Workload
+    question: Can I rename an existing Assured Workload or change its labels?
+  - id: assuredworkloads.organizations.locations.workloads.restrictAllowedResources
+    intent: Restrict allowed resources in a workload
+    question: How do I limit which GCP products can be used in an Assured Workload?
+  - id: assuredworkloads.organizations.locations.workloads.enableComplianceUpdates
+    intent: Enable compliance updates for a workload
+    question: How do I get compliance updates for an Assured Workload?
+  phrasing_ops: 17
   slug: google-cloud-assured-workloads-organizations-api
 artifact_total: 25
 collections:
@@ -183,7 +213,7 @@ common:
   url: https://www.google.com/
 - group: other
   href: https://artifacts.apis.io/google-cloud-assured-workloads/capabilities/google-cloud-assured-workloads-capability-edges.yml
-  title: ''
+  title: Google Cloud Assured Workloads Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-assured-workloads-capability-edges.yml
 - group: build
@@ -256,6 +286,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-assured-workloads-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: company
   title: ''
   type: Blog
@@ -329,7 +363,7 @@ overview: 'Google Cloud Assured Workloads is listed with 1 API on the [APIs.io](
   The Google Cloud Assured Workloads catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Assured Workloads'' developer surface includes CLI, changelog, sandbox, authentication, developer portal, documentation, pricing, and 36 more developer resources.'
+  Google Cloud Assured Workloads'' developer surface includes CLI, changelog, sandbox, authentication, developer portal, documentation, pricing, and 37 more developer resources.'
 plans:
 - name: Google Cloud Assured Workloads Plans Pricing
   plan_count: 3
@@ -337,7 +371,7 @@ plans:
 - name: Google Cloud Assured Workloads Price Estimates
   plan_count: 0
   slug: google-cloud-assured-workloads-price-estimates
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Google Cloud Assured Workloads Rate Limits
@@ -373,14 +407,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 71.7
+  composite: 71.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -390,15 +424,15 @@ score:
       weight: 0.1
     base: 65.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.67
+    uncapped: 71.84
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
@@ -406,7 +440,7 @@ score:
     developer_ergonomics: 64.7
     discoverability: 83.9
     operational_transparency: 50.0
-  previous_composite: 70.2
+  previous_composite: 71.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -421,9 +455,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -28,20 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-21'
+  score: 31.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The machine0 control plane for creating, managing, snapshotting and connecting to persistent cloud VMs. Exposed as a CLI (npm @machine0/cli) and a remote MCP server (Streamable HTTP, OAuth 2.0 + API k
@@ -150,7 +157,7 @@ overview: 'Machine0 is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Machine0''s developer surface includes documentation, quickstart, pricing, changelog, CLI, and 14 more developer resources.'
-random_paper: 17
+random_paper: 13
 scopes:
 - name: Machine0 Scopes
   scope_count: 4
@@ -158,18 +165,18 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 33.6
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
-    base: 31.65
+    base: 31.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.64
+    uncapped: 33.79
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -182,10 +189,10 @@ score:
     access_clarity: 46.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 58.9
+    developer_ergonomics: 59.9
     discoverability: 75.0
     operational_transparency: 19.0
-  previous_composite: 33.6
+  previous_composite: 33.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -195,9 +202,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

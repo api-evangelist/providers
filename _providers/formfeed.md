@@ -22,33 +22,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.9
-  scored_at: '2026-12-12'
+  score: 68.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
@@ -279,7 +283,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/formfeed/capabilities/formfeed-capability-edges.yml
-  title: ''
+  title: Formfeed Business Capability Map
   type: CapabilityMap
   url: capabilities/formfeed-capability-edges.yml
 - group: agent
@@ -487,7 +491,7 @@ common:
   url: https://formfeed.dev/.well-known/apis.json
 - group: agent
   href: https://artifacts.apis.io/formfeed/mcp/formfeed-mcp.yml
-  title: ''
+  title: Formfeed MCP server (hosted https://mcp.formfeed.dev/mcp + local @formfeed/mcp)
   type: MCPServer
   url: mcp/formfeed-mcp.yml
 - group: build
@@ -495,11 +499,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/formfeed-dev
 - group: build
-  title: ''
+  title: SDKs, CLI, template engine and MCP server (MIT)
   type: GitHubRepository
   url: https://github.com/formfeed-dev/formfeed
 - group: build
-  title: ''
+  title: Example templates (MIT)
   type: GitHubRepository
   url: https://github.com/formfeed-dev/templates
 - group: company
@@ -507,7 +511,7 @@ common:
   type: BlogRSS
   url: https://formfeed.dev/rss.xml
 - group: agent
-  title: ''
+  title: The documentation as one plain-text file
   type: LLMsTxt
   url: https://docs.formfeed.dev/llms-full.txt
 - group: commercial
@@ -543,7 +547,7 @@ common:
   type: Eligibility
   url: eligibility/formfeed-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/formfeed-dev/skills
 created: '2026-09-28'
@@ -639,14 +643,14 @@ rules:
   slug: formfeed-rules
 score:
   band: exemplar
-  composite: 79.8
+  composite: 79.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.78
+      contribution: 3.6
       facet: regulatory
       mean: 17.9
-      score: 43.1
+      score: 41.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -656,7 +660,7 @@ score:
       weight: 0.1
     base: 73.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.84
+    uncapped: 79.66
   coverage:
     artifact_dirs: 42
     catalog_earned: 89.8
@@ -664,7 +668,7 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: -0.1
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
@@ -672,7 +676,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 91.7
     operational_transparency: 76.2
-  previous_composite: 80.6
+  previous_composite: 79.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -688,9 +692,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 43.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

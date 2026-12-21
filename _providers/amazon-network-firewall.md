@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 0
@@ -58,6 +62,32 @@ apis:
   baseurl_source: declared
   description: The AWS Network Firewall API from Amazon Network Firewall — 36 operation(s) for aws network firewall.
   name: Amazon Network Firewall AWS Network Firewall API
+  phrasing_intents:
+  - id: AssociateFirewallPolicy
+    intent: Attach a firewall policy to a firewall
+    question: How do I attach a firewall policy to an existing firewall?
+  - id: CreateFirewallPolicy
+    intent: Create a firewall policy
+    question: How do I define the inspection behavior of a firewall with a firewall policy?
+  - id: DeleteFirewallPolicy
+    intent: Delete a firewall policy
+    question: How do I delete a firewall policy I no longer use?
+  - id: DescribeFirewallPolicy
+    intent: Get a firewall policy's settings
+    question: What rule groups and settings make up a firewall policy?
+  - id: ListFirewallPolicies
+    intent: List firewall policies
+    question: Which firewall policies have I defined in Network Firewall?
+  - id: UpdateFirewallPolicy
+    intent: Update a firewall policy
+    question: How do I change the rule groups in an existing firewall policy?
+  - id: AssociateSubnets
+    intent: Add subnets to a firewall
+    question: How do I enable a firewall by associating it with VPC subnets?
+  - id: DisassociateSubnets
+    intent: Remove subnets from a firewall
+    question: How do I stop a firewall from protecting a subnet?
+  phrasing_ops: 36
   slug: amazon-network-firewall-aws-network-firewall-api
 - baseURL: https://network-firewall.amazonaws.com
   baseurl_source: declared
@@ -598,7 +628,7 @@ common:
   url: finops/amazon-network-firewall-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-network-firewall/capabilities/amazon-network-firewall-capability-edges.yml
-  title: ''
+  title: Amazon Network Firewall Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-network-firewall-capability-edges.yml
 - group: build
@@ -722,6 +752,10 @@ common:
   title: Openapi Addresses
   type: JSONSchema
   url: json-schema/openapi-addresses-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-network-firewall/terms/amazon-network-firewall-terms-of-service.yml
   title: ''
@@ -3025,12 +3059,12 @@ overview: 'Amazon Network Firewall is listed with 10 APIs on the [APIs.io](https
   The Amazon Network Firewall catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Network Firewall''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 52 more developer resources.'
+  Amazon Network Firewall''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 53 more developer resources.'
 plans:
 - name: Amazon Network Firewall Plans Pricing
   plan_count: 6
   slug: amazon-network-firewall-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Amazon Network Firewall Rate Limits
@@ -3073,14 +3107,14 @@ rules:
   slug: amazon-network-firewall-spectral-rules
 score:
   band: exemplar
-  composite: 74.8
+  composite: 75.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -3090,7 +3124,7 @@ score:
       weight: 0.1
     base: 72.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.85
+    uncapped: 75.06
   coverage:
     artifact_dirs: 48
     catalog_earned: 87.0
@@ -3098,7 +3132,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.3
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -3106,7 +3140,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 91.1
     operational_transparency: 35.7
-  previous_composite: 74.6
+  previous_composite: 74.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3122,9 +3156,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

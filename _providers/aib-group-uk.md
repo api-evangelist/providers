@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -118,7 +122,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/aib-group-uk/capabilities/aib-group-uk-capability-edges.yml
-  title: ''
+  title: AIB Group (UK) Business Capability Map
   type: CapabilityMap
   url: capabilities/aib-group-uk-capability-edges.yml
 - group: agent
@@ -261,7 +265,7 @@ overview: 'AIB Group (UK) publishes 1 API contract, indexed on the [APIs.io](htt
 
 
   AIB Group (UK)''s developer surface includes authentication, getting-started guide, signup flow, engineering blog, documentation, support, and 22 more developer resources.'
-random_paper: 23
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -277,18 +281,18 @@ rules:
   slug: aib-group-uk-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 43.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.31
+      contribution: 1.5
       facet: regulatory
       mean: 20.4
-      score: 29.1
+      score: 30.4
       weight: 0.15
     base: 41.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.0
+    uncapped: 43.19
   coverage:
     artifact_dirs: 28
     catalog_earned: 41.5
@@ -296,7 +300,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -312,7 +316,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 43.3
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -327,13 +331,15 @@ score:
     jurisdictions:
     - jurisdiction: EU
       standard: psd2-sca
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: obie
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 29.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -348,7 +354,7 @@ security:
 - kind: domain-security
   name: AIB Group (UK) Domain Security
   slug: aib-group-uk-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 1
 skills:
 - name: Discover AIB Group (UK) branches, ATMs, and products via Open Data

@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-12-12'
+  score: 45.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Hosted remote MCP over stateless Streamable HTTP. The canonical /mcp/v2 facade exposes eight action-routed tools — find, read, create, edit, share, message, publish, connect (1000+ external integratio
@@ -169,7 +173,7 @@ common:
   type: LLMsTxt
   url: llms/dokki-one-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://dokki.one/llms.txt
 - group: agent
@@ -286,39 +290,39 @@ common:
   type: DataLicense
   url: data-license/dokki-one-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dokki-lab/community-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dokki-lab/context-token-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dokki-lab/writing-research-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dokki-lab/marketing-seo-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dokki-lab/dokki-charts
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dokki-lab/dokki-slides
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dokki-lab/dokki-codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dokki-lab/dokki-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://dokki.one/.well-known/agent-skills/index.json
 created: '2026-09-19'
@@ -355,7 +359,7 @@ plans:
 - name: Dokki Price Estimates
   plan_count: 0
   slug: dokki-one-price-estimates
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Dokki Rate Limits
@@ -375,14 +379,14 @@ rules:
   slug: dokki-one-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.78
+      contribution: 2.83
       facet: regulatory
       mean: 15.1
-      score: 33.6
+      score: 34.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -392,15 +396,15 @@ score:
       weight: 0.1
     base: 47.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.55
+    uncapped: 49.61
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
@@ -415,7 +419,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 49.8
+  previous_composite: 49.5
   provenance:
     conformance: first-party
     contracts:
@@ -430,9 +434,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

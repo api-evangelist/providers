@@ -12,6 +12,6 @@ layout: provider
 name: codiak-biosciences
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 23
 slug: codiak-biosciences
 ---

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-12-12'
+  score: 54.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -90,7 +94,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/coupondroid-es/capabilities/coupondroid-es-capability-edges.yml
-  title: ''
+  title: Coupondroid España Business Capability Map
   type: CapabilityMap
   url: capabilities/coupondroid-es-capability-edges.yml
 - group: design
@@ -257,7 +261,7 @@ plans:
 - name: Coupondroid España Plans Pricing
   plan_count: 0
   slug: coupondroid-es-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Coupondroid España Rate Limits
@@ -282,14 +286,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 39.8
+  composite: 39.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -299,7 +303,7 @@ score:
       weight: 0.1
     base: 38.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.8
+    uncapped: 39.74
   coverage:
     artifact_dirs: 31
     catalog_earned: 50.8
@@ -323,7 +327,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 39.9
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -339,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

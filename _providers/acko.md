@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -51,7 +55,7 @@ agentic_access:
   operation_count: 3
   slug: acko-agentic-access
   summary_line: 3 operations · 3 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://apisetu.gov.in/acko/v3
   baseurl_source: declared
@@ -149,7 +153,7 @@ apis:
   description: The Trip Insurance APIs are designed for on-demand travel coverage. These endpoints allow partners to issue policies for single trips, multi-city itineraries, or annual travel plans. Integration requi
   name: Acko Trip API
   slug: acko-trip-api
-artifact_total: 27
+artifact_total: 58
 collections:
 - collection_type: open
   name: Acko General Insurance Limited APIs API
@@ -196,7 +200,7 @@ common:
   url: https://www.acko.com/life-insurance/glossary/trust/
 - group: other
   href: https://artifacts.apis.io/acko/capabilities/acko-capability-edges.yml
-  title: ''
+  title: Acko Business Capability Map
   type: CapabilityMap
   url: capabilities/acko-capability-edges.yml
 - group: other
@@ -322,8 +326,8 @@ common:
   type: DataLicense
   url: data-license/acko-data-license.yml
 coverage:
-  checked: '2026-12-08'
-  detail: The enterprise documentation page is a static HTML list without any published OpenAPI or other machine‑readable contract.
+  checked: '2026-12-12'
+  detail: Enterprise documentation page is a static HTML list without any published machine‑readable contract.
   evidence:
   - status: 200
     url: https://www.acko.com/enterprise/documentation/enterprise.html
@@ -333,9 +337,102 @@ created: '2026-07-17'
 description: Acko (ACKO Technology & Services Private Limited) is an Indian digital-first general insurance company founded in 2016 and headquartered in Bengaluru, Karnataka. Acko sells car, bike, health, term life and travel insurance entirely online, along with group health and personal-accident cover and embedded insurance for partners. It is a portfolio company of Accel. Acko exposes insurance policy certificates to citizens through India's government API Setu / DigiLocker platform (car, health and two-wheeler certificate fetch), and operates a separate enterprise/partner issuance API covering token generation, Loan-Shield, Trip, GIG, Health, House, Credit Life, Fire, Cyber and Electronics products plus policy and claims management.
 image: https://www.acko.com/favicon.ico
 json_schemas:
+- name: CentralAuthResponse
+  property_count: 6
+  slug: acko-central-auth-response
 - name: ConsentArtifactSchema
   property_count: 2
   slug: acko-consent-artifact-schema
+- name: CreateClaimRequest
+  property_count: 10
+  slug: acko-create-claim-request
+- name: CreditLifePolicyRequestDTO
+  property_count: 16
+  slug: acko-credit-life-policy-request-dto
+- name: CreditLifePolicyResponseDTO
+  property_count: 15
+  slug: acko-credit-life-policy-response-dto
+- name: EndorsementDependentUpdationDTO
+  property_count: 51
+  slug: acko-endorsement-dependent-updation-dto
+- name: EndorsementGIGSessionCreationDTO
+  property_count: 51
+  slug: acko-endorsement-gigsession-creation-dto
+- name: EndorsementNomineeUpdationDTO
+  property_count: 44
+  slug: acko-endorsement-nominee-updation-dto
+- name: EndorsementResponse
+  property_count: 15
+  slug: acko-endorsement-response
+- name: ExternalCreateClaimResponse
+  property_count: 3
+  slug: acko-external-create-claim-response
+- name: HealthPolicyRequestDTO
+  property_count: 16
+  slug: acko-health-policy-request-dto
+- name: HousePolicyRequestDTO
+  property_count: 16
+  slug: acko-house-policy-request-dto
+- name: IssuanceResponse
+  property_count: 5
+  slug: acko-issuance-response
+- name: JarvisClaimsResponse
+  property_count: 2
+  slug: acko-jarvis-claims-response
+- name: LifeEndorsementRequestDTO
+  property_count: 44
+  slug: acko-life-endorsement-request-dto
+- name: LifePolicyRequestDTO
+  property_count: 16
+  slug: acko-life-policy-request-dto
+- name: LoanPolicyRequestDTO
+  property_count: 16
+  slug: acko-loan-policy-request-dto
+- name: LoanPolicyResponseDTO
+  property_count: 16
+  slug: acko-loan-policy-response-dto
+- name: PartnershipCancellationRequestDTO
+  property_count: 8
+  slug: acko-partnership-cancellation-request-dto
+- name: PartnershipCreditLifePolicyRequest
+  property_count: 3
+  slug: acko-partnership-credit-life-policy-request
+- name: PartnershipEndorsementRequestDTO
+  property_count: 9
+  slug: acko-partnership-endorsement-request-dto
+- name: PartnershipLoanPolicyRequest
+  property_count: 3
+  slug: acko-partnership-loan-policy-request
+- name: PartnershipOneCyberProtectionPolicyIssuanceRequestDTO
+  property_count: 3
+  slug: acko-partnership-one-cyber-protection-policy-issuance-request-dto
+- name: PartnershipOneElectronicsRequestDTOPolicyMetaDataInsured
+  property_count: 1
+  slug: acko-partnership-one-electronics-request-dtopolicy-meta-data-insured
+- name: PartnershipOneFireIssuancePolicyRequestDTO
+  property_count: 3
+  slug: acko-partnership-one-fire-issuance-policy-request-dto
+- name: PartnershipOneGIGPolicyRequestDTO
+  property_count: 3
+  slug: acko-partnership-one-gigpolicy-request-dto
+- name: PartnershipOneHealthPolicyRequestDTO
+  property_count: 3
+  slug: acko-partnership-one-health-policy-request-dto
+- name: PartnershipOneTripPolicyRequest
+  property_count: 3
+  slug: acko-partnership-one-trip-policy-request
+- name: PartnershipSessionExtensionRequestDTO
+  property_count: 7
+  slug: acko-partnership-session-extension-request-dto
+- name: SwaggerPolicyResponseDTO
+  property_count: 25
+  slug: acko-swagger-policy-response-dto
+- name: UpdateProposalStatusRequest
+  property_count: 6
+  slug: acko-update-proposal-status-request
+- name: UpdateProposalStatusResponse
+  property_count: 5
+  slug: acko-update-proposal-status-response
 jsonld:
 - class_count: 120
   name: Acko Context
@@ -346,37 +443,37 @@ modified: '2026-07-18'
 name: Acko
 nav: Providers
 network: true
-overview: 'Acko publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including APIs API, Authentication API, Create Claims API, and 14 more. Tagged areas include Company, Consumer, Insurance, Insurtech, and Financial Services.
+overview: 'Acko publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including APIs API, Authentication API, Create Claims API, and 14 more. Tagged areas include Company, Consumer, Insurance, Insurtech, and Financial Services.
 
 
   The Acko catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Acko''s developer surface includes authentication, documentation, API reference, engineering blog, support, and 30 more developer resources.'
-random_paper: 22
+random_paper: 14
 rules:
 - authorship: generated
-  effective_rule_count: 91
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Acko API Rules
-  rule_count: 50
+  rule_count: 57
   severity_counts:
-    error: 35
+    error: 37
     hint: 0
-    info: 2
-    warn: 13
+    info: 1
+    warn: 19
   slug: acko-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 47.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.59
+      contribution: 1.83
       facet: regulatory
       mean: 16.6
-      score: 27.2
+      score: 28.8
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -384,23 +481,23 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 40.64
+    base: 43.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.3
+    uncapped: 47.01
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 59.2
+    artifact_dirs: 37
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.9
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.7
+  delta: 2.7
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 60.8
+    contract_quality: 68.5
     developer_ergonomics: 41.2
-    discoverability: 73.2
+    discoverability: 78.6
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -409,14 +506,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 39.6
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 94.1
       total: 17
     mcp: derived
     skills: unknown
@@ -425,9 +522,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 27.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

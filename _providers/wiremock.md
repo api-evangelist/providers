@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-12-12'
+  score: 23.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 6
@@ -124,7 +128,7 @@ common:
   url: finops/wiremock-finops.yml
 - group: other
   href: https://artifacts.apis.io/wiremock/capabilities/wiremock-capability-edges.yml
-  title: ''
+  title: WireMock Business Capability Map
   type: CapabilityMap
   url: capabilities/wiremock-capability-edges.yml
 - group: agent
@@ -142,67 +146,67 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/wiremock
 - group: company
-  title: ''
+  title: WireMock
   type: Website
   url: https://wiremock.org/
 - group: docs
-  title: ''
+  title: WireMock Documentation
   type: Documentation
   url: https://wiremock.org/docs/
 - group: docs
-  title: ''
+  title: WireMock Admin API Reference
   type: Reference
   url: https://wiremock.org/docs/standalone/admin-api-reference/
 - group: build
-  title: ''
+  title: WireMock GitHub Repository
   type: GitHubRepository
   url: https://github.com/wiremock/wiremock
 - group: build
-  title: ''
+  title: WireMock GitHub Organization
   type: GitHubOrganization
   url: https://github.com/wiremock
 - group: build
-  title: ''
+  title: WireMock Python Client
   type: SDKs
   url: https://github.com/wiremock/python-wiremock
 - group: build
-  title: ''
+  title: WireMock JavaScript Client
   type: SDKs
   url: https://github.com/wiremock/wiremock-js
 - group: build
-  title: ''
+  title: WireMock.Net
   type: SDKs
   url: https://github.com/wiremock/WireMock.Net
 - group: build
-  title: ''
+  title: WireMock Go Client
   type: SDKs
   url: https://github.com/wiremock/go-wiremock
 - group: build
-  title: ''
+  title: WireMock PHP Client
   type: SDKs
   url: https://github.com/wiremock/wiremock-php
 - group: build
-  title: ''
+  title: WireMock Kotlin Client
   type: SDKs
   url: https://github.com/wiremock/kotlin-wiremock
 - group: other
-  title: ''
+  title: WireMock Docker
   type: Docker
   url: https://github.com/wiremock/wiremock-docker
 - group: other
-  title: ''
+  title: WireMock Helm Charts
   type: HelmChart
   url: https://github.com/wiremock/helm-charts
 - group: build
-  title: ''
+  title: WireMock npm Package
   type: SDKs
   url: https://github.com/wiremock/wiremock-npm
 - group: design
-  title: ''
+  title: WireMock JSON-LD Context
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/wiremock/refs/heads/main/json-ld/wiremock-context.jsonld
 - group: design
-  title: ''
+  title: WireMock Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/wiremock/refs/heads/main/vocabulary/wiremock-vocabulary.yml
 - group: agent
@@ -291,10 +295,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.58
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 4.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -302,7 +306,7 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.45
+    base: 32.5
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 30.22
   coverage:
@@ -312,15 +316,15 @@ score:
     catalog_gap: 54.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 53.6
+    contract_quality: 53.8
     developer_ergonomics: 32.6
     discoverability: 64.3
     operational_transparency: 11.9
-  previous_composite: 30.4
+  previous_composite: 30.2
   provenance:
     agentic_access: derived
     contracts:
@@ -333,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

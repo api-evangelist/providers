@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -697,7 +701,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/dataiku/capabilities/dataiku-capability-edges.yml
-  title: ''
+  title: Dataiku Business Capability Map
   type: CapabilityMap
   url: capabilities/dataiku-capability-edges.yml
 - group: commercial
@@ -783,7 +787,7 @@ common:
   type: Newsroom
   url: https://www.dataiku.com/company/news
 - group: company
-  title: ''
+  title: Dataiku Business Capability Map
   type: Website
   url: https://www.dataiku.com/
 - group: agent
@@ -812,92 +816,92 @@ common:
   url: https://www.postman.com/kinlaneapi/dataiku/overview
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-audit-recipe-and-jobs-workflow.yml
-  title: ''
+  title: Dataiku Audit Recipe and Project Jobs
   type: Arazzo
   url: arazzo/dataiku-audit-recipe-and-jobs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-bootstrap-project-workflow.yml
-  title: ''
+  title: Dataiku Bootstrap Project with First Dataset
   type: Arazzo
   url: arazzo/dataiku-bootstrap-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-browse-managed-folder-workflow.yml
-  title: ''
+  title: Dataiku Browse Managed Folder Contents
   type: Arazzo
   url: arazzo/dataiku-browse-managed-folder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-build-dataset-job-workflow.yml
-  title: ''
+  title: Dataiku Build Dataset and Poll Job
   type: Arazzo
   url: arazzo/dataiku-build-dataset-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-create-dataset-set-schema-build-workflow.yml
-  title: ''
+  title: Dataiku Create Dataset, Set Schema, and Build
   type: Arazzo
   url: arazzo/dataiku-create-dataset-set-schema-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-create-govern-artifact-workflow.yml
-  title: ''
+  title: Dataiku Create Govern Artifact with Custom Fields
   type: Arazzo
   url: arazzo/dataiku-create-govern-artifact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-create-govern-blueprint-version-workflow.yml
-  title: ''
+  title: Dataiku Create Govern Blueprint and Version
   type: Arazzo
   url: arazzo/dataiku-create-govern-blueprint-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-export-project-bundle-workflow.yml
-  title: ''
+  title: Dataiku Export Project Bundle
   type: Arazzo
   url: arazzo/dataiku-export-project-bundle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-import-and-preload-generation-workflow.yml
-  title: ''
+  title: Dataiku Import and Preload API Node Generation
   type: Arazzo
   url: arazzo/dataiku-import-and-preload-generation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-inspect-and-read-dataset-workflow.yml
-  title: ''
+  title: Dataiku Inspect and Read a Dataset
   type: Arazzo
   url: arazzo/dataiku-inspect-and-read-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-inspect-saved-model-workflow.yml
-  title: ''
+  title: Dataiku Inspect Saved Model
   type: Arazzo
   url: arazzo/dataiku-inspect-saved-model-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-promote-apinode-generation-workflow.yml
-  title: ''
+  title: Dataiku Promote API Node Generation
   type: Arazzo
   url: arazzo/dataiku-promote-apinode-generation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-provision-user-workflow.yml
-  title: ''
+  title: Dataiku Provision DSS User
   type: Arazzo
   url: arazzo/dataiku-provision-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-review-artifact-signoff-workflow.yml
-  title: ''
+  title: Dataiku Review Artifact Sign-Off
   type: Arazzo
   url: arazzo/dataiku-review-artifact-signoff-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-run-scenario-and-poll-workflow.yml
-  title: ''
+  title: Dataiku Run Scenario and Poll to Completion
   type: Arazzo
   url: arazzo/dataiku-run-scenario-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-run-sql-query-workflow.yml
-  title: ''
+  title: Dataiku Resolve Connection and Run SQL Query
   type: Arazzo
   url: arazzo/dataiku-run-sql-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-tag-project-metadata-workflow.yml
-  title: ''
+  title: Dataiku Tag Project Metadata
   type: Arazzo
   url: arazzo/dataiku-tag-project-metadata-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dataiku/arazzo/dataiku-teardown-project-workflow.yml
-  title: ''
+  title: Dataiku Teardown Project
   type: Arazzo
   url: arazzo/dataiku-teardown-project-workflow.yml
 - group: start
@@ -997,6 +1001,10 @@ common:
   title: ''
   type: Rules
   url: rules/dataiku-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.dataiku.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/dataiku/terms/dataiku-terms-of-service.yml
   title: ''
@@ -1415,12 +1423,12 @@ overview: 'Dataiku publishes 3 API contracts, indexed on the [APIs.io](https://a
   The Dataiku catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Dataiku''s developer surface includes authentication, getting-started guide, documentation, academy / training, engineering blog, GitHub presence, developer portal, and 64 more developer resources.'
+  Dataiku''s developer surface includes authentication, getting-started guide, documentation, academy / training, engineering blog, GitHub presence, developer portal, and 65 more developer resources.'
 plans:
 - name: Dataiku Plans Pricing
   plan_count: 3
   slug: dataiku-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Dataiku Rate Limits
@@ -1451,14 +1459,14 @@ rules:
   slug: dataiku-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1468,7 +1476,7 @@ score:
       weight: 0.1
     base: 58.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.95
+    uncapped: 60.01
   coverage:
     artifact_dirs: 44
     catalog_earned: 70.0
@@ -1476,7 +1484,7 @@ score:
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -1484,7 +1492,7 @@ score:
     developer_ergonomics: 47.1
     discoverability: 82.1
     operational_transparency: 35.7
-  previous_composite: 60.2
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1500,9 +1508,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

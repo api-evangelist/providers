@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 9
 common:
@@ -239,7 +243,7 @@ plans:
 - name: TestSprite Price Estimates
   plan_count: 0
   slug: testsprite-price-estimates
-random_paper: 19
+random_paper: 31
 scopes:
 - name: TestSprite Scopes
   scope_count: 5
@@ -247,18 +251,18 @@ scopes:
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 41.1
+  composite: 41.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.8
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 27.1
       weight: 0.15
     base: 39.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.14
+    uncapped: 41.24
   coverage:
     artifact_dirs: 28
     catalog_earned: 42.0
@@ -274,7 +278,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 58.3
     operational_transparency: 23.8
-  previous_composite: 41.0
+  previous_composite: 41.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -284,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -301,7 +305,7 @@ security:
 - kind: domain-security
   name: TestSprite Domain Security
   slug: testsprite-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Gate CI on TestSprite results with the CLI

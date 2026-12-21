@@ -16,36 +16,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-21'
+  score: 38.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Real-time streaming service for MAX Exchange. Public channels cover order book (book), trade, ticker, kline, market_status and m-wallet pool_quota; private channels stream order snapshots/updates, tra
@@ -58,37 +65,162 @@ apis:
   baseurl_source: declared
   description: Operations about Converts
   name: MaiCoin Convert API
+  phrasing_intents:
+  - id: postApiV3Convert
+    intent: Convert currency between two currencies
+    question: How do I swap one currency for another instantly?
+  - id: getApiV3Convert
+    intent: Get a currency convert order
+    question: How do I check the status of a specific currency conversion I placed?
+  - id: getApiV3Converts
+    intent: List currency convert orders
+    question: What currency conversions have I made recently?
+  phrasing_ops: 3
   slug: maicoin-convert-api
 - baseURL: https://max-api.maicoin.com
   baseurl_source: declared
   description: Requires authentication
   name: MaiCoin Order API
+  phrasing_intents:
+  - id: getApiV3WalletPathWalletTypeOrdersOpen
+    intent: List my open orders in a wallet
+    question: Which of my orders are still open and unfilled?
+  - id: getApiV3WalletPathWalletTypeOrdersClosed
+    intent: List my closed orders in a wallet
+    question: What orders of mine have already closed?
+  - id: getApiV3WalletPathWalletTypeOrdersHistory
+    intent: Page order history from an order id
+    question: Can I page through my order history starting from a given order id?
+  - id: postApiV3WalletPathWalletTypeOrder
+    intent: Place a buy or sell order
+    question: How do I buy or sell an asset on MAX?
+  - id: deleteApiV3WalletPathWalletTypeOrders
+    intent: Cancel all orders in a wallet
+    question: How do I cancel all my orders at once?
+  - id: getApiV3Order
+    intent: Get an order's details
+    question: What is the status of a specific order?
+  - id: deleteApiV3Order
+    intent: Cancel an order
+    question: How do I cancel one open order?
+  phrasing_ops: 7
   slug: maicoin-order-api
 - baseURL: https://max-api.maicoin.com
   baseurl_source: declared
   conformant_ops: 3
   description: Public endpoints
   name: MaiCoin Public API
+  phrasing_intents:
+  - id: getApiV3WalletMIndexPrices
+    intent: Get the latest index prices of m-wallet
+    question: What is the current index price of my m-wallet?
+  - id: getApiV3WalletMHistoricalIndexPrices
+    intent: Get historical index prices for m-wallet
+    question: Can I pull historical index prices for m-wallet over a time range?
+  - id: getApiV3WalletMLimits
+    intent: Get my total available loan amount
+    question: How much can I borrow on m-wallet right now?
+  - id: getApiV3WalletMInterestRates
+    intent: Get the latest interest rates of m-wallet
+    question: What are the current interest rates on m-wallet?
+  - id: getApiV3Markets
+    intent: List all available markets
+    question: Which markets are available on MAX?
+  - id: getApiV3Currencies
+    intent: List all available currencies
+    question: Which currencies can I trade on MAX?
+  - id: getApiV3Timestamp
+    intent: Get the server's current time
+    question: What is the current server time in seconds since Unix epoch?
+  - id: getApiV3K
+    intent: Get OHLC k-line data for a market
+    question: Can I get candlestick data for a market over a period?
+  phrasing_ops: 12
   slug: maicoin-public-api
 - baseURL: https://max-api.maicoin.com
   baseurl_source: declared
   description: Requires authentication
   name: MaiCoin Trade API
+  phrasing_intents:
+  - id: getApiV3WalletPathWalletTypeTrades
+    intent: List my wallet trades
+    question: How do I see my trade history for a wallet?
+  - id: getApiV3OrderTrades
+    intent: Get trades for an order
+    question: Which trades filled my order?
+  phrasing_ops: 2
   slug: maicoin-trade-api
 - baseURL: https://max-api.maicoin.com
   baseurl_source: declared
   description: Requires authentication
   name: MaiCoin Transaction API
+  phrasing_intents:
+  - id: postApiV3WalletMTransfer
+    intent: Move funds between spot and M wallets
+    question: How do I move crypto from my spot wallet into my M wallet?
+  - id: getApiV3WalletMTransfers
+    intent: List spot-to-M wallet transfers
+    question: What transfers have I made between my spot and M wallets?
+  - id: getApiV3Withdrawal
+    intent: Get a single withdrawal
+    question: How do I check the status of one withdrawal?
+  - id: postApiV3Withdrawal
+    intent: Withdraw crypto
+    question: How do I withdraw crypto from my MAX account?
+  - id: postApiV3WithdrawalTwd
+    intent: Withdraw TWD to a bank account
+    question: How do I withdraw New Taiwan Dollars to my bank account?
+  - id: getApiV3Withdrawals
+    intent: List withdrawals
+    question: What crypto withdrawals have I made?
+  - id: getApiV3Deposit
+    intent: Get a single deposit
+    question: How do I check the status of one deposit?
+  - id: getApiV3Deposits
+    intent: List deposits
+    question: What deposits have I made?
+  phrasing_ops: 18
   slug: maicoin-transaction-api
 - baseURL: https://max-api.maicoin.com
   baseurl_source: declared
   description: Operations about Users
   name: MaiCoin User API
+  phrasing_intents:
+  - id: getApiV3Info
+    intent: Get my user information
+    question: How do I fetch my user account details with the v3 API?
+  phrasing_ops: 1
   slug: maicoin-user-api
 - baseURL: https://max-api.maicoin.com
   baseurl_source: declared
   description: Requires authentication
   name: MaiCoin Wallet API
+  phrasing_intents:
+  - id: getApiV3WalletPathWalletTypeAccounts
+    intent: Get account balances for a wallet type
+    question: What is my balance across all supported currencies for a given wallet type?
+  - id: getApiV3WalletMAdRatio
+    intent: Get my m-wallet AD ratio
+    question: What is the current AD ratio of my m-wallet?
+  - id: postApiV3WalletMLoan
+    intent: Borrow against my m-wallet
+    question: How do I take out a loan against my m-wallet?
+  - id: getApiV3WalletMLoans
+    intent: List my m-wallet loan history
+    question: What loans have I taken out on my m-wallet?
+  - id: getApiV3WalletMInterests
+    intent: List my m-wallet interest history
+    question: How much interest has my m-wallet earned?
+  - id: postApiV3WalletMRepayment
+    intent: Repay a loan on my m-wallet
+    question: How do I repay a loan on my m-wallet?
+  - id: getApiV3WalletMRepayments
+    intent: List my m-wallet repayment history
+    question: What repayments have I made on my m-wallet?
+  - id: getApiV3WalletMLiquidations
+    intent: List my m-wallet liquidation history
+    question: Has my m-wallet been liquidated?
+  phrasing_ops: 11
   slug: maicoin-wallet-api
 artifact_total: 19
 asyncapis:
@@ -102,7 +234,7 @@ common:
   url: https://blog.maicoin.com/feed/
 - group: other
   href: https://artifacts.apis.io/maicoin/capabilities/maicoin-capability-edges.yml
-  title: ''
+  title: MaiCoin Business Capability Map
   type: CapabilityMap
   url: capabilities/maicoin-capability-edges.yml
 - group: auth
@@ -293,7 +425,7 @@ modified: '2026-10-06'
 name: MaiCoin
 nav: Providers
 network: true
-overview: 'MaiCoin publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Convert API, Order API, Public API, and 6 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Exchange, and Trading.
+overview: 'MaiCoin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Convert API, Order API, Public API, and 6 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Exchange, and Trading.
 
 
   The MaiCoin catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -304,7 +436,7 @@ plans:
 - name: MaiCoin Plans Pricing
   plan_count: 10
   slug: maicoin-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 6
   name: MaiCoin Rate Limits
@@ -324,14 +456,14 @@ rules:
   slug: maicoin-rules
 score:
   band: strong
-  composite: 58.6
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.83
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 26.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -339,22 +471,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.94
+    base: 60.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.61
+    uncapped: 60.52
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 37
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 51.4
-    developer_ergonomics: 66.1
+    contract_quality: 58.5
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 61.9
   jurisdiction:
@@ -364,7 +496,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 58.6
+  previous_composite: 59.8
   provenance:
     conformance: derived
     contracts:
@@ -379,9 +511,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

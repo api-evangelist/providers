@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -58,6 +62,10 @@ common:
   title: ''
   type: Product
   url: https://www.acturis.com/product/
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.acturis.com/sector-specific-solutions/
 - group: operate
   title: ''
   type: Contact
@@ -95,15 +103,15 @@ common:
   type: PrivacyPolicy
   url: https://www.acturis.com/acturis-privacy-policy/
 - group: auth
-  title: ''
+  title: Independent audit and accreditations — PCI DSS, SOC 1 ISAE 3402
   type: Compliance
   url: https://www.acturis.com/product/
 - group: auth
-  title: ''
+  title: CSIO API Security Standards Certification + Gold Standards Certification Rating (Acturis Canada, 2026-01-26)
   type: Certifications
   url: https://acturis.ca/blog/2026/01/26/acturis-canada-inc-earns-csios-api-security-standards-certification-and-a-gold-standards-certification-rating/
 - group: other
-  title: ''
+  title: Polaris imarket — Acturis for Brokers
   type: Standards
   url: https://www.polaris.co.uk/acturis/
 - group: design
@@ -156,22 +164,22 @@ network: true
 overview: 'Acturis is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Brokerage, Agency Management, and Policy Administration.
 
 
-  Acturis'' developer surface includes FAQ, engineering blog, and 21 more developer resources.'
-random_paper: 7
+  Acturis'' developer surface includes FAQ, engineering blog, and 22 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 12.2
+  composite: 12.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.65
+      contribution: -0.59
       facet: regulatory
       mean: 16.6
-      score: 12.3
+      score: 12.7
       weight: 0.15
     base: 12.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.22
+    uncapped: 12.28
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -179,7 +187,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
@@ -207,9 +215,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

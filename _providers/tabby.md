@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -198,7 +202,7 @@ common:
   url: https://tabby.ai/newsroom
 - group: other
   href: https://artifacts.apis.io/tabby/capabilities/tabby-capability-edges.yml
-  title: ''
+  title: Tabby Business Capability Map
   type: CapabilityMap
   url: capabilities/tabby-capability-edges.yml
 - group: agent
@@ -217,327 +221,327 @@ common:
   type: Authentication
   url: authentication/tabby-authentication.yml
 - group: company
-  title: ''
+  title: Tabby
   type: Website
   url: https://tabby.ai
 - group: company
-  title: ''
+  title: Tabby for Business
   type: Website
   url: https://tabby.ai/en-AE/business
 - group: start
-  title: ''
+  title: Tabby Developer Docs
   type: Portal
   url: https://docs.tabby.ai
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://docs.tabby.ai/api-reference/overview
 - group: start
-  title: ''
+  title: Quick Start
   type: GettingStarted
   url: https://docs.tabby.ai/introduction/quick-start
 - group: docs
-  title: ''
+  title: Tabby OpenAPI Specification
   type: OpenAPI
   url: https://docs.tabby.ai/openapi.yaml
 - group: docs
-  title: ''
+  title: Testing Credentials
   type: Documentation
   url: https://docs.tabby.ai/testing-guidelines/testing-credentials
 - group: docs
-  title: ''
+  title: Testing Checklist
   type: Documentation
   url: https://docs.tabby.ai/pay-in-4-custom-integration/full-testing-checklist
 - group: docs
-  title: ''
+  title: Webhooks Integration Guide
   type: Documentation
   url: https://docs.tabby.ai/pay-in-4-custom-integration/webhooks
 - group: docs
-  title: ''
+  title: Payment Statuses
   type: Documentation
   url: https://docs.tabby.ai/pay-in-4-custom-integration/payment-statuses
 - group: build
-  title: ''
+  title: Tabby GitHub Organization
   type: GitHubOrganization
   url: https://github.com/tabby-ai
 - group: build
-  title: ''
+  title: Tabby iOS SDK (Swift)
   type: SDKs
   url: https://github.com/tabby-ai/tabby-ios-sdk
 - group: build
-  title: ''
+  title: Tabby Android SDK (Kotlin)
   type: SDKs
   url: https://github.com/tabby-ai/tabby-android-sdk
 - group: build
-  title: ''
+  title: Tabby Flutter In-App SDK (Dart, MIT)
   type: SDKs
   url: https://github.com/tabby-ai/tabby_flutter_inapp_sdk
 - group: build
-  title: ''
+  title: Tabby React Native Example
   type: SDKs
   url: https://github.com/tabby-ai/react-native-example
 - group: build
-  title: ''
+  title: Tabby Magento 2 Checkout Plugin
   type: Plugin
   url: https://github.com/tabby-ai/m2-checkout
 - group: build
-  title: ''
+  title: Tabby Magento 2 Payments Metamodule
   type: Plugin
   url: https://github.com/tabby-ai/m2-payments
 - group: build
-  title: ''
+  title: Tabby Magento 2 Marketplace Feed
   type: Plugin
   url: https://github.com/tabby-ai/m2-feed
 - group: build
-  title: ''
+  title: Tabby Magento 2 Additional Merchant ID
   type: Plugin
   url: https://github.com/tabby-ai/m2-sub
 - group: build
-  title: ''
+  title: Tabby Odoo Payment Provider
   type: Plugin
   url: https://github.com/tabby-ai/odoo
 - group: build
-  title: ''
+  title: Tabby Hijri Converter (TypeScript, MIT)
   type: SDKs
   url: https://github.com/tabby-ai/hijri-converter
 - group: build
-  title: ''
+  title: Tabby Shopify Plugin
   type: Plugin
   url: https://docs.tabby.ai/e-commerce-platforms/shopify/shopify-plugin-installation
 - group: build
-  title: ''
+  title: Tabby WooCommerce Plugin
   type: Plugin
   url: https://docs.tabby.ai/e-commerce-platforms/woocommerce
 - group: build
-  title: ''
+  title: Tabby Salla Plugin
   type: Plugin
   url: https://docs.tabby.ai/e-commerce-platforms/salla
 - group: build
-  title: ''
+  title: Tabby Zid Plugin
   type: Plugin
   url: https://docs.tabby.ai/e-commerce-platforms/zid
 - group: build
-  title: ''
+  title: Tabby OpenCart Plugin
   type: Plugin
   url: https://docs.tabby.ai/e-commerce-platforms/opencart/opencart-plugin-installation
 - group: build
-  title: ''
+  title: Tabby ExpandCart Plugin
   type: Plugin
   url: https://docs.tabby.ai/e-commerce-platforms/expandcart
 - group: build
-  title: ''
+  title: Tabby Matjrah Plugin
   type: Plugin
   url: https://docs.tabby.ai/e-commerce-platforms/matjrah
 - group: build
-  title: ''
+  title: Tabby Salesforce Plugin
   type: Plugin
   url: https://docs.tabby.ai/e-commerce-platforms/salesforce
 - group: docs
-  title: ''
+  title: Tabby POS Integration
   type: Documentation
   url: https://docs.tabby.ai/offline-payment-methods/pos-integration
 - group: docs
-  title: ''
+  title: Tabby Custom Payment Links
   type: Documentation
   url: https://docs.tabby.ai/offline-payment-methods/custom-payment-links
 - group: docs
-  title: ''
+  title: Tabby Mobile SDK Docs
   type: Documentation
   url: https://docs.tabby.ai/pay-in-4-custom-integration/mobile-apps/sdk-all
 - group: other
-  title: ''
+  title: Brand Assets
   type: Logos
   url: https://docs.tabby.ai/marketing/brand-assets
 - group: company
-  title: ''
+  title: Tabby on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/tabbypay
 - group: company
-  title: ''
+  title: Tabby on X
   type: Twitter
   url: https://twitter.com/paywithtabby
 - group: company
-  title: ''
+  title: Tabby on Instagram
   type: Instagram
   url: https://www.instagram.com/tabby.uae
 - group: company
-  title: ''
+  title: Tabby Newsroom
   type: Blog
   url: https://tabby.ai/en-AE/newsroom
 - group: commercial
-  title: ''
+  title: Merchant Pricing FAQ
   type: Pricing
   url: https://tabby.ai/en-AE/help-business/about-tabby/pricing
 - group: commercial
   href: https://artifacts.apis.io/tabby/plans/tabby-plans-pricing.yml
-  title: ''
+  title: Tabby Plans (API Commons Plans 0.1)
   type: Plans
   url: plans/tabby-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/tabby/rate-limits/tabby-rate-limits.yml
-  title: ''
+  title: Tabby Rate Limits (API Commons Rate Limits 0.1)
   type: RateLimits
   url: rate-limits/tabby-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/tabby/finops/tabby-finops.yml
-  title: ''
+  title: Tabby FinOps (FOCUS 1.3)
   type: FinOps
   url: finops/tabby-finops.yml
 - group: design
   href: https://artifacts.apis.io/tabby/rules/tabby-rules.yml
-  title: ''
+  title: Tabby Spectral Ruleset
   type: SpectralRules
   url: rules/tabby-rules.yml
 - group: design
   href: https://artifacts.apis.io/tabby/vocabulary/tabby-vocabulary.yml
-  title: ''
+  title: Tabby Vocabulary
   type: Vocabulary
   url: vocabulary/tabby-vocabulary.yml
 - group: docs
-  title: ''
+  title: Tabby API Reference
   type: APIReference
   url: https://docs.tabby.ai/api-reference/overview
 - group: operate
-  title: ''
+  title: Tabby Support Center
   type: Support
   url: https://support.tabby.ai/l/en
 - group: start
-  title: ''
+  title: Tabby Merchant Dashboard Sign Up
   type: SignUp
   url: https://merchant.tabby.ai/signup
 - group: commercial
-  title: ''
+  title: Merchant Terms and Conditions (B2B)
   type: TermsOfService
   url: https://tabby.ai/en-AE/legal/merchant-terms-and-conditions-b2b/latest
 - group: commercial
-  title: ''
+  title: Tabby Privacy Policy
   type: PrivacyPolicy
   url: https://tabby.ai/en-AE/legal/privacy-policy/latest
 - group: build
-  title: ''
+  title: Tabby Pay in 4 API Postman Collection
   type: Postman
   url: https://docs.tabby.ai/custom-api.json
 - group: operate
-  title: ''
+  title: Tabby Status Page
   type: StatusPage
   url: https://www.tabby-status.com/
 - group: docs
-  title: ''
+  title: Tabby docs for AI and LLMs
   type: Documentation
   url: https://docs.tabby.ai/introduction/ai-tools
 - group: build
   href: https://artifacts.apis.io/tabby/packages/tabby-packages.yml
-  title: ''
+  title: Tabby Packages and SDKs
   type: Packages
   url: packages/tabby-packages.yml
 - group: build
   href: https://artifacts.apis.io/tabby/packages/tabby-packages.yml
-  title: ''
+  title: Tabby First-Party SDKs
   type: SDKs
   url: packages/tabby-packages.yml
 - group: agent
   href: https://artifacts.apis.io/tabby/well-known/tabby-well-known.yml
-  title: ''
+  title: Tabby Well-Known Discovery Probe
   type: WellKnown
   url: well-known/tabby-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/tabby/mcp/tabby-mcp.yml
-  title: ''
+  title: Tabby Docs MCP Server
   type: MCPServer
   url: mcp/tabby-mcp.yml
 - group: build
   href: https://artifacts.apis.io/tabby/mcp/tabby-tool-crosswalk.yml
-  title: ''
+  title: Tabby MCP to OpenAPI Tool Crosswalk
   type: ToolCrosswalk
   url: mcp/tabby-tool-crosswalk.yml
 - group: other
   href: https://artifacts.apis.io/tabby/a2a/tabby-a2a.yml
-  title: ''
+  title: Tabby A2A Agent Card
   type: AgentCard
   url: a2a/tabby-a2a.yml
 - group: agent
   href: https://artifacts.apis.io/tabby/llms/tabby-llms.txt
-  title: ''
+  title: Tabby llms.txt
   type: LLMsTxt
   url: llms/tabby-llms.txt
 - group: agent
   href: https://artifacts.apis.io/tabby/skills/_index.yml
-  title: ''
+  title: Tabby Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/tabby/conventions/tabby-conventions.yml
-  title: ''
+  title: Tabby API Conventions
   type: Conventions
   url: conventions/tabby-conventions.yml
 - group: design
   href: https://artifacts.apis.io/tabby/conventions/tabby-conventions.yml
-  title: ''
+  title: Tabby Idempotency (reference_id on captures and refunds)
   type: Idempotency
   url: conventions/tabby-conventions.yml
 - group: design
   href: https://artifacts.apis.io/tabby/errors/tabby-problem-types.yml
-  title: ''
+  title: Tabby Error Catalog
   type: ErrorCatalog
   url: errors/tabby-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/tabby/lifecycle/tabby-lifecycle.yml
-  title: ''
+  title: Tabby API Lifecycle
   type: Lifecycle
   url: lifecycle/tabby-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/tabby/conformance/tabby-conformance.yml
-  title: ''
+  title: Tabby Standards Conformance
   type: Conformance
   url: conformance/tabby-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/tabby/conformance/tabby-conformance.yml
-  title: ''
+  title: Tabby Published Compliance and Regulatory Statements
   type: Compliance
   url: conformance/tabby-conformance.yml
 - group: start
   href: https://artifacts.apis.io/tabby/sandbox/tabby-sandbox.yml
-  title: ''
+  title: Tabby Test Environment and Credentials
   type: Sandbox
   url: sandbox/tabby-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/tabby/components/tabby-components.yml
-  title: ''
+  title: Tabby Embedded Components
   type: Components
   url: components/tabby-components.yml
 - group: design
   href: https://artifacts.apis.io/tabby/data-model/tabby-data-model.yml
-  title: ''
+  title: Tabby Data Model
   type: DataModel
   url: data-model/tabby-data-model.yml
 - group: design
   href: https://artifacts.apis.io/tabby/asyncapi/tabby-webhooks.yml
-  title: ''
+  title: Tabby Webhook Event Catalog
   type: Webhooks
   url: asyncapi/tabby-webhooks.yml
 - group: docs
   href: https://artifacts.apis.io/tabby/errors/tabby-decline-codes.yml
-  title: ''
+  title: Tabby Rejection Handling (no decline-code catalogue is published)
   type: Documentation
   url: errors/tabby-decline-codes.yml
 - group: other
   href: https://artifacts.apis.io/tabby/overlays/tabby-checkout-api-overlay.yaml
-  title: ''
+  title: Tabby Checkout API Enrichment Overlay
   type: Overlay
   url: overlays/tabby-checkout-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/tabby/overlays/tabby-payments-api-overlay.yaml
-  title: ''
+  title: Tabby Payments API Enrichment Overlay
   type: Overlay
   url: overlays/tabby-payments-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/tabby/overlays/tabby-webhooks-api-overlay.yaml
-  title: ''
+  title: Tabby Webhooks API Enrichment Overlay
   type: Overlay
   url: overlays/tabby-webhooks-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/tabby/overlays/tabby-disputes-api-overlay.yaml
-  title: ''
+  title: Tabby Disputes API Enrichment Overlay
   type: Overlay
   url: overlays/tabby-disputes-api-overlay.yaml
 - group: operate
@@ -545,11 +549,11 @@ common:
   type: Contact
   url: mailto:help@tabby.ai
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.tabby.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.tabby.ai/.well-known/skills/index.json
 created: '2026-05-24'
@@ -627,7 +631,7 @@ plans:
 - name: Tabby Plans Pricing
   plan_count: 3
   slug: tabby-plans-pricing
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: Tabby Rate Limits
@@ -658,14 +662,14 @@ rules:
   slug: tabby-rules
 score:
   band: exemplar
-  composite: 71.4
+  composite: 71.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: 1.2
       facet: regulatory
       mean: 19.5
-      score: 26.8
+      score: 27.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -675,7 +679,7 @@ score:
       weight: 0.1
     base: 70.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.38
+    uncapped: 71.48
   coverage:
     artifact_dirs: 41
     catalog_earned: 87.0
@@ -683,7 +687,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 45.5
@@ -700,7 +704,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 71.8
+  previous_composite: 71.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -716,9 +720,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

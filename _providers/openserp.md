@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-12-12'
+  score: 38.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -162,7 +166,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/openserp/capabilities/openserp-capability-edges.yml
-  title: ''
+  title: OpenSERP Business Capability Map
   type: CapabilityMap
   url: capabilities/openserp-capability-edges.yml
 - group: commercial
@@ -183,7 +187,7 @@ common:
   type: ContributionGuide
   url: https://github.com/karust/openserp/blob/main/docs/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/karust/openserp/blob/main/LICENSE
 - group: agent
@@ -438,7 +442,7 @@ plans:
 - name: OpenSERP Price Estimates
   plan_count: 0
   slug: openserp-price-estimates
-random_paper: 8
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -454,17 +458,17 @@ rules:
   slug: openserp-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: base
-      contribution: -0.84
+      contribution: -0.85
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -474,9 +478,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.45
+    base: 58.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.42
+    uncapped: 57.48
   coverage:
     artifact_dirs: 40
     catalog_earned: 56.5
@@ -488,14 +492,14 @@ score:
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 47.7
+    contract_quality: 47.9
     developer_ergonomics: 80.8
     discoverability: 81.7
     operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 57.3
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -511,9 +515,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

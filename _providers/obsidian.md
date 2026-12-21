@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-12-12'
+  score: 30.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -210,7 +214,7 @@ apis:
     question: How do I create a new note in my vault or overwrite an existing one?
   phrasing_ops: 5
   slug: obsidian-vault-files-api
-artifact_total: 29
+artifact_total: 32
 collections:
 - collection_type: open
   name: Local REST API for Obsidian Active File API
@@ -240,6 +244,11 @@ collections:
   name: Local REST API for Obsidian Active File Vault Files API
   slug: open-obsidian-vault-files-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/obsidian/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/obsidian/rules/obsidian-rules.yml
   title: ''
@@ -330,7 +339,7 @@ common:
   url: https://obsidian.md/changelog
 - group: other
   href: https://artifacts.apis.io/obsidian/capabilities/obsidian-capability-edges.yml
-  title: ''
+  title: Obsidian Business Capability Map
   type: CapabilityMap
   url: capabilities/obsidian-capability-edges.yml
 - group: agent
@@ -404,10 +413,6 @@ common:
   title: ''
   type: ProductPage
   url: https://obsidian.md/publish
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/obsidianmd/obsidian-skills
 coverage:
   checked: '2026-12-10'
   detail: Docs site returns HTML shell for openapi.json, no machine-readable spec.
@@ -417,7 +422,7 @@ coverage:
   reason: js-rendered-docs
   state: unreadable
 created: '2026-05-08'
-description: Obsidian is a local-first knowledge base and note-taking app built on plain Markdown files. Obsidian itself does not publish a hosted SaaS API; programmatic access is provided through (1) the in-app Plugin API for community plugins, (2) the community-built Local REST API plugin that exposes vault operations over localhost HTTPS, and (3) optional paid add-on services Obsidian Sync and Obsidian Publish.
+description: Obsidian is a local‑first knowledge base and note‑taking application that stores your notes as plain Markdown files, giving you full control over your data. The company emphasizes privacy, durability, and flexibility, offering a free core app that runs on Windows, macOS, Linux, iOS, and Android. While Obsidian does not provide a hosted SaaS API, developers can interact programmatically via the in‑app Plugin API for community‑built extensions, the community‑maintained Local REST API plugin that exposes vault operations over a local HTTPS endpoint, and optional paid services such as Obsidian Sync for encrypted cloud synchronization and Obsidian Publish for public website hosting. These tools enable both offline and online workflows while keeping user data under the owner’s control.
 finops:
 - has_sources: true
   method: generated
@@ -472,14 +477,14 @@ rules:
   slug: obsidian-rules
 score:
   band: developing
-  composite: 50.6
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -487,25 +492,25 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 47.91
+    base: 47.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.61
+    uncapped: 50.11
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.6
+  delta: -0.5
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 59.3
-    developer_ergonomics: 48.1
+    developer_ergonomics: 43.6
     discoverability: 73.2
     operational_transparency: 54.8
-  previous_composite: 36.0
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -515,15 +520,16 @@ score:
       marker_coverage: 0.0
       total: 9
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
@@ -541,6 +547,14 @@ security:
   name: Obsidian Vulnerability Disclosure
   slug: obsidian-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 3
+skills:
+- name: obsidian-execute-command
+  slug: obsidian-execute-command
+- name: obsidian-update-active-file
+  slug: obsidian-update-active-file
+- name: obsidian-vault-file-create-or-update
+  slug: obsidian-vault-file-create-or-update
 slug: obsidian
 tags:
 - Productivity

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
@@ -406,7 +410,7 @@ arazzos:
 - description: Assign tags to a Fraud Detector resource and read its tags back to confirm they were applied.
   name: Amazon Fraud Detector Tag and Audit Resource
   slug: amazon-fraud-detector-tag-and-audit-resource-workflow
-artifact_total: 141
+artifact_total: 148
 collections:
 - collection_type: postman
   name: Amazon Fraud Detector API
@@ -542,7 +546,7 @@ common:
   url: finops/amazon-fraud-detector-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-fraud-detector/capabilities/amazon-fraud-detector-capability-edges.yml
-  title: ''
+  title: Amazon Fraud Detector Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-fraud-detector-capability-edges.yml
 - group: agent
@@ -576,42 +580,42 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-fraud-detector/overview
 - group: design
   href: https://artifacts.apis.io/amazon-fraud-detector/arazzo/amazon-fraud-detector-author-rule-workflow.yml
-  title: ''
+  title: Amazon Fraud Detector Author Rule
   type: Arazzo
   url: arazzo/amazon-fraud-detector-author-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fraud-detector/arazzo/amazon-fraud-detector-bootstrap-event-type-workflow.yml
-  title: ''
+  title: Amazon Fraud Detector Bootstrap Event Type
   type: Arazzo
   url: arazzo/amazon-fraud-detector-bootstrap-event-type-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fraud-detector/arazzo/amazon-fraud-detector-decommission-detector-workflow.yml
-  title: ''
+  title: Amazon Fraud Detector Decommission Detector
   type: Arazzo
   url: arazzo/amazon-fraud-detector-decommission-detector-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fraud-detector/arazzo/amazon-fraud-detector-detector-pipeline-workflow.yml
-  title: ''
+  title: Amazon Fraud Detector Detector Pipeline
   type: Arazzo
   url: arazzo/amazon-fraud-detector-detector-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fraud-detector/arazzo/amazon-fraud-detector-inventory-models-detectors-workflow.yml
-  title: ''
+  title: Amazon Fraud Detector Inventory Models and Detectors
   type: Arazzo
   url: arazzo/amazon-fraud-detector-inventory-models-detectors-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fraud-detector/arazzo/amazon-fraud-detector-provision-model-detector-workflow.yml
-  title: ''
+  title: Amazon Fraud Detector Provision Model and Detector
   type: Arazzo
   url: arazzo/amazon-fraud-detector-provision-model-detector-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fraud-detector/arazzo/amazon-fraud-detector-score-event-and-tag-workflow.yml
-  title: ''
+  title: Amazon Fraud Detector Score Event and Tag
   type: Arazzo
   url: arazzo/amazon-fraud-detector-score-event-and-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-fraud-detector/arazzo/amazon-fraud-detector-tag-and-audit-resource-workflow.yml
-  title: ''
+  title: Amazon Fraud Detector Tag and Audit Resource
   type: Arazzo
   url: arazzo/amazon-fraud-detector-tag-and-audit-resource-workflow.yml
 - group: start
@@ -681,6 +685,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-fraud-detector-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-fraud-detector/terms/amazon-fraud-detector-terms-of-service.yml
   title: ''
@@ -743,6 +751,21 @@ finops:
   slug: amazon-fraud-detector-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-fraud-detector.png
+integrations:
+- description: Store training datasets and export labeled event data to S3 for model training.
+  name: Amazon S3
+- description: Control access to detectors, models, and predictions using IAM roles and policies.
+  name: AWS IAM
+- description: Combine Fraud Detector with SageMaker for custom ML pipelines and model integration.
+  name: Amazon SageMaker
+- description: Monitor prediction volumes, model performance, and API error rates.
+  name: Amazon CloudWatch
+- description: Encrypt training data and model artifacts with customer-managed KMS keys.
+  name: AWS KMS
+- description: Route fraud detection outcomes to downstream systems for automated response workflows.
+  name: Amazon EventBridge
+- description: Send real-time fraud alert notifications to operations teams via SNS topics.
+  name: Amazon SNS
 json_schemas:
 - name: BatchCreateVariableRequest
   property_count: 2
@@ -989,12 +1012,12 @@ overview: 'Amazon Fraud Detector is listed with 18 APIs on the [APIs.io](https:/
   The Amazon Fraud Detector catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Fraud Detector''s developer surface includes signup flow, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 50 more developer resources.'
+  Amazon Fraud Detector''s developer surface includes signup flow, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 51 more developer resources.'
 plans:
 - name: Amazon Fraud Detector Plans Pricing
   plan_count: 7
   slug: amazon-fraud-detector-plans-pricing
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Amazon Fraud Detector Rate Limits
@@ -1037,14 +1060,14 @@ rules:
   slug: amazon-fraud-detector-spectral-rules
 score:
   band: exemplar
-  composite: 73.7
+  composite: 73.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1054,7 +1077,7 @@ score:
       weight: 0.1
     base: 71.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.68
+    uncapped: 73.89
   coverage:
     artifact_dirs: 44
     catalog_earned: 87.0
@@ -1062,7 +1085,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
@@ -1075,7 +1098,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.5
+  previous_composite: 73.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1090,9 +1113,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

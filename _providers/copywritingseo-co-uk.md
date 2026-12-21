@@ -34,7 +34,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/copywritingseo-co-uk/capabilities/copywritingseo-co-uk-capability-edges.yml
-  title: ''
+  title: Copywriting for SEO Business Capability Map
   type: CapabilityMap
   url: capabilities/copywritingseo-co-uk-capability-edges.yml
 - group: agent
@@ -199,7 +199,7 @@ plans:
 - name: Copywriting for SEO Plans Pricing
   plan_count: 0
   slug: copywritingseo-co-uk-plans-pricing
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Copywriting for SEO Rate Limits

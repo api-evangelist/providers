@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -85,44 +89,44 @@ common:
   type: DomainSecurity
   url: security/valueray-domain-security.yml
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.valueray.com/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://www.valueray.com/api
 - group: other
-  title: ''
+  title: Field Definitions and Scoring Logic
   type: FieldDefinitions
   url: https://www.valueray.com/prompts/_explanations.md
 - group: other
-  title: ''
+  title: Stocks and ETFs Screener Presets
   type: Screener
   url: https://www.valueray.com/presets/long-setups
 - group: commercial
   href: https://artifacts.apis.io/valueray/plans/valueray-plans-pricing.yml
-  title: ''
+  title: Plans and Pricing
   type: Plans
   url: plans/valueray-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/valueray/rate-limits/valueray-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/valueray-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/valueray/finops/valueray-finops.yml
-  title: ''
+  title: FinOps
   type: FinOps
   url: finops/valueray-finops.yml
 - group: design
   href: https://artifacts.apis.io/valueray/vocabulary/valueray-vocabulary.yml
-  title: ''
+  title: Vocabulary
   type: Vocabulary
   url: vocabulary/valueray-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/valueray/json-ld/valueray-context.jsonld
-  title: ''
+  title: JSON-LD Context
   type: JSONLD
   url: json-ld/valueray-context.jsonld
 - group: agent
@@ -177,7 +181,7 @@ plans:
 - name: ValueRay Plans Pricing
   plan_count: 2
   slug: valueray-plans-pricing
-random_paper: 5
+random_paper: 33
 rate_limits:
 - limit_count: 1
   name: ValueRay Rate Limits
@@ -208,18 +212,18 @@ rules:
   slug: valueray-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 30.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.1
+      contribution: 0.4
       facet: regulatory
       mean: 20.6
-      score: 21.3
+      score: 23.3
       weight: 0.15
     base: 30.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.61
+    uncapped: 30.91
   coverage:
     artifact_dirs: 18
     catalog_earned: 58.0
@@ -227,7 +231,7 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 4.3
     contract_governance: 27.3
@@ -235,7 +239,7 @@ score:
     developer_ergonomics: 9.3
     discoverability: 75.0
     operational_transparency: 14.3
-  previous_composite: 30.7
+  previous_composite: 30.6
   provenance:
     agentic_access: derived
     contracts:
@@ -249,9 +253,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.6
-  scored_at: '2026-12-12'
+  score: 47.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://clonekit.ai/api/v1
@@ -287,7 +291,7 @@ plans:
 - name: CloneKit Plans Pricing
   plan_count: 4
   slug: clonekit-ai-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: CloneKit Rate Limits
@@ -307,18 +311,18 @@ rules:
   slug: clonekit-ai-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     base: 48.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.19
+    uncapped: 51.4
   coverage:
     artifact_dirs: 28
     catalog_earned: 62.8
@@ -340,7 +344,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.0
+  previous_composite: 51.2
   provenance:
     conformance: derived
     contracts:
@@ -355,9 +359,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-12-12'
+  score: 39.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -64,42 +68,116 @@ apis:
   baseurl_source: declared
   description: The Apple API from Litescrape — 2 operation(s) for apple.
   name: Litescrape Apple API
+  phrasing_intents:
+  - id: apple_maps_places
+    intent: Resolve Apple Maps place IDs to results
+    question: How do I turn Apple Maps place IDs into place results?
+  - id: apple_maps_reviews
+    intent: Get ratings and reviews for a place
+    question: What ratings and reviews does Apple Maps show for a place?
+  phrasing_ops: 2
   slug: litescrape-apple-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Bing API from Litescrape — 2 operation(s) for bing.
   name: Litescrape Bing API
+  phrasing_intents:
+  - id: bing_maps
+    intent: Search Bing Maps places
+    question: How do I find a restaurant on a map with Bing Maps?
+  - id: bing_search
+    intent: Search the web with Bing
+    question: How do I get Bing web results with ads and answer boxes?
+  phrasing_ops: 2
   slug: litescrape-bing-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Duckduckgo API from Litescrape — 2 operation(s) for duckduckgo.
   name: Litescrape Duckduckgo API
+  phrasing_intents:
+  - id: duckduckgo_maps
+    intent: Search local places on a map
+    question: Where are restaurants near a given latitude and longitude?
+  - id: duckduckgo_search
+    intent: Search the web with DuckDuckGo
+    question: How do I get ranked web results for a keyword?
+  phrasing_ops: 2
   slug: litescrape-duckduckgo-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Google API from Litescrape — 11 operation(s) for google.
   name: Litescrape Google API
+  phrasing_intents:
+  - id: google_ai_mode
+    intent: Ask Google AI Mode a question
+    question: Can I ask Google AI Mode a follow-up question with a previous token?
+  - id: google_ai_overview
+    intent: Get the AI Overview from a Google search
+    question: Does Google show an AI Overview for a search query?
+  - id: google_contributor_reviews
+    intent: Get a Google Maps contributor's reviews
+    question: How do I see the public review history of a Google Maps contributor?
+  - id: google_maps
+    intent: Search Google Maps places
+    question: Can I search Google Maps for places near a location?
+  - id: google_maps_photo_meta
+    intent: Get the metadata of a Google Maps photo
+    question: Who contributed a Google Maps photo and when was it taken?
+  - id: google_maps_popular_times
+    intent: Get live foot traffic for a place
+    question: How busy is a place right now compared with its usual pattern?
+  - id: google_maps_posts
+    intent: Get a business's Google Maps posts
+    question: How do I read the posts a business published on Google Maps?
+  - id: google_reviews
+    intent: Get Google Maps reviews for a place
+    question: How do I read the reviews Google Maps has for a place?
+  phrasing_ops: 11
   slug: litescrape-google-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Tripadvisor API from Litescrape — 3 operation(s) for tripadvisor.
   name: Litescrape Tripadvisor API
+  phrasing_intents:
+  - id: tripadvisor_place
+    intent: Get details of one Tripadvisor place
+    question: What is the rating and location of a specific Tripadvisor place?
+  - id: tripadvisor_reviews
+    intent: Get public reviews for a place
+    question: What do guests say about a restaurant or hotel on Tripadvisor?
+  - id: tripadvisor_search
+    intent: Search Tripadvisor hotels, restaurants and attractions
+    question: Which hotels and restaurants are near a location I'm visiting?
+  phrasing_ops: 3
   slug: litescrape-tripadvisor-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Yelp API from Litescrape — 2 operation(s) for yelp.
   name: Litescrape Yelp API
+  phrasing_intents:
+  - id: yelp_reviews
+    intent: Get reviews for a business
+    question: What are the reviews for a business on Yelp?
+  - id: yelp_search
+    intent: Search for businesses on Yelp
+    question: Which businesses are near a location on Yelp?
+  phrasing_ops: 2
   slug: litescrape-yelp-api
 - baseURL: https://api.litescrape.com
   baseurl_source: declared
   description: The Zeroclick API from Litescrape — 1 operation(s) for zeroclick.
   name: Litescrape Zeroclick API
+  phrasing_intents:
+  - id: sellerAgentQuote
+    intent: Get a free API quote and purchase guide
+    question: How do I get a price quote for an API before buying it?
+  phrasing_ops: 1
   slug: litescrape-zeroclick-api
 artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/litescrape/capabilities/litescrape-capability-edges.yml
-  title: ''
+  title: Litescrape Business Capability Map
   type: CapabilityMap
   url: capabilities/litescrape-capability-edges.yml
 - group: agent
@@ -340,7 +418,7 @@ plans:
 - name: Litescrape Price Estimates
   plan_count: 0
   slug: litescrape-price-estimates
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: Litescrape Rate Limits
@@ -360,14 +438,14 @@ rules:
   slug: litescrape-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -377,7 +455,7 @@ score:
       weight: 0.1
     base: 55.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.15
+    uncapped: 57.22
   coverage:
     artifact_dirs: 42
     catalog_earned: 63.8
@@ -385,7 +463,7 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -393,7 +471,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 75.0
     operational_transparency: 59.5
-  previous_composite: 56.4
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -409,9 +487,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -11,6 +11,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: false
@@ -18,7 +19,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: false
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
@@ -27,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-12-12'
+  score: 39.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -220,7 +225,7 @@ overview: 'Mission for HIRE publishes 1 API contract, indexed on the [APIs.io](h
 
 
   Mission for HIRE''s developer surface includes documentation, API reference, pricing, engineering blog, and 18 more developer resources.'
-random_paper: 9
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -236,26 +241,26 @@ rules:
   slug: missionforhire-com-rules
 score:
   band: emerging
-  composite: 23.6
+  composite: 23.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.09
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 15.7
       weight: 0.15
     base: 23.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.62
+    uncapped: 23.47
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: -0.1
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -269,7 +274,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.5
+  previous_composite: 23.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -284,10 +289,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 15.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

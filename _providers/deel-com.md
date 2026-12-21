@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: high
+  confidence: medium
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -9,7 +9,6 @@ access_model:
   - plans
   - authentication
   - security
-  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -30,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 66.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 261
   human_in_the_loop: 1
@@ -2230,12 +2233,7 @@ apis:
     question: Has this worker passed identity verification?
   phrasing_ops: 9
   slug: deel-com-screenings-api
-- baseURL: https://api.letsdeel.com/rest
-  baseurl_source: declared
-  description: The Endpoints API from Deel, for endpoints.
-  name: Deel Endpoints API
-  slug: deel-com-endpoints-api
-artifact_total: 258
+artifact_total: 257
 asyncapis:
 - description: ''
   name: Deel Com Webhooks
@@ -2565,7 +2563,7 @@ common:
   url: https://www.deel.com/
 - group: other
   href: https://artifacts.apis.io/deel-com/capabilities/deel-com-capability-edges.yml
-  title: ''
+  title: Deel Business Capability Map
   type: CapabilityMap
   url: capabilities/deel-com-capability-edges.yml
 - group: agent
@@ -2592,7 +2590,7 @@ common:
   type: Documentation
   url: https://developer.deel.com/
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://developer.deel.com/reference
 - group: start
@@ -2604,7 +2602,7 @@ common:
   type: Authentication
   url: https://developer.deel.com/api/authentication
 - group: auth
-  title: ''
+  title: OAuth2
   type: Authentication
   url: https://developer.deel.com/api/oauth
 - group: operate
@@ -2612,7 +2610,7 @@ common:
   type: RateLimits
   url: https://developer.deel.com/api/rate-limits
 - group: docs
-  title: ''
+  title: Idempotency
   type: Documentation
   url: https://developer.deel.com/api/idempotency
 - group: other
@@ -2632,31 +2630,31 @@ common:
   type: Webhooks
   url: https://developer.deel.com/api/webhooks/introduction
 - group: design
-  title: ''
+  title: Webhook Events Catalog
   type: Webhooks
   url: https://developer.deel.com/api/webhooks/events
 - group: company
-  title: ''
+  title: Deel App Store / Partners
   type: Partner
   url: https://developer.deel.com/api/partners/introduction
 - group: other
-  title: ''
+  title: Deel as a Service (Embedded)
   type: Embedded
   url: https://developer.deel.com/api/embedded/introduction
 - group: docs
-  title: ''
+  title: Deel MCP Server
   type: Documentation
   url: https://developer.deel.com/mcp/introduction
 - group: docs
-  title: ''
+  title: MCP Connecting Clients
   type: Documentation
   url: https://developer.deel.com/mcp/connecting-clients
 - group: docs
-  title: ''
+  title: MCP Tools Reference
   type: Documentation
   url: https://developer.deel.com/mcp/reference/tools-reference
 - group: operate
-  title: ''
+  title: Stack by Deel
   type: Community
   url: https://stack.deel.com
 - group: company
@@ -2901,7 +2899,7 @@ modified: '2026-09-16'
 name: Deel
 nav: Providers
 network: true
-overview: 'Deel publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 121 APIs, including Candidates API, Contracts API, IT API, and 118 more. Tagged areas include Human Resources, Payroll, Global Payroll, Employer of Record, and Contractors.
+overview: 'Deel publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 120 APIs, including Candidates API, Contracts API, IT API, and 117 more. Tagged areas include Human Resources, Payroll, Global Payroll, Employer of Record, and Contractors.
 
 
   The Deel catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -2912,7 +2910,7 @@ plans:
 - name: Deel Plans Pricing
   plan_count: 5
   slug: deel-com-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Deel Rate Limits
@@ -2943,14 +2941,14 @@ rules:
   slug: deel-com-rules
 score:
   band: exemplar
-  composite: 77.4
+  composite: 77.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.74
+      contribution: 2.15
       facet: regulatory
       mean: 18.8
-      score: 30.4
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: 7.07
@@ -2960,7 +2958,7 @@ score:
       weight: 0.1
     base: 68.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.43
+    uncapped: 77.83
   coverage:
     artifact_dirs: 41
     catalog_earned: 76.8
@@ -2968,7 +2966,7 @@ score:
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.0
+  delta: 0.4
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
@@ -2982,15 +2980,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.4
+  previous_composite: 77.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 86.8
-      total: 121
+      marker_coverage: 87.5
+      total: 120
     mcp: first-party
     skills: derived
   regulatory:
@@ -2998,10 +2996,10 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 77.8

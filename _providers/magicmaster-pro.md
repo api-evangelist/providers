@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.9
-  scored_at: '2026-11-21'
+  score: 52.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -73,6 +80,11 @@ apis:
   slug: magicmaster-pro-version-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/magicmaster-pro/capabilities/magicmaster-pro-capability-edges.yml
+  title: Magic Master Business Capability Map
+  type: CapabilityMap
+  url: capabilities/magicmaster-pro-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/magicmaster-pro/agentic-access/magicmaster-pro-agentic-access.yml
   title: ''
@@ -235,18 +247,18 @@ modified: '2026-11-17'
 name: Magic Master
 nav: Providers
 network: true
-overview: 'Magic Master publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Auth API, Health API, and 4 more. Tagged areas include Audio, Artificial Intelligence, Mastering, OnlineService, and Free.
+overview: 'Magic Master publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Agents API, Auth API, Health API, and 4 more. Tagged areas include Audio, Artificial Intelligence, Mastering, Online Service, and Free.
 
 
   The Magic Master catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Magic Master''s developer surface includes documentation, API reference, pricing, engineering blog, and 23 more developer resources.'
+  Magic Master''s developer surface includes documentation, API reference, pricing, engineering blog, and 24 more developer resources.'
 plans:
 - name: Magic Master Plans Pricing
   plan_count: 8
   slug: magicmaster-pro-plans-pricing
-random_paper: 7
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -262,32 +274,46 @@ rules:
   slug: magicmaster-pro-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.06
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 28.8
       weight: 0.15
-    base: 39.97
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.94
+    uncapped: 43.91
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 52.5
-    developer_ergonomics: 19.0
-    discoverability: 68.3
+    contract_quality: 59.2
+    developer_ergonomics: 18.6
+    discoverability: 78.3
     operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,13 +328,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/magicmaster-pro/magicmaster-pro-2026-12-08T225736.png
 security:
 - kind: domain-security
   name: Magic Master Domain Security
@@ -323,7 +350,7 @@ tags:
 - Audio
 - Artificial Intelligence
 - Mastering
-- OnlineService
+- Online Service
 - Free
 website: https://magicmaster.pro/
 ---

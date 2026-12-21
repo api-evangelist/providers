@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Autumn provides an open-source billing API built on top of Stripe, offering usage‑based billing, credits, entitlements, and subscription management.
@@ -140,19 +144,19 @@ common:
   type: DataProcessing
   url: privacy/autumn-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/useautumn/skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://useautumn.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.useautumn.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.useautumn.com/.well-known/skills/index.json
 coverage:
@@ -175,21 +179,21 @@ overview: 'Autumn (autumn-js, billing) is listed with 1 API on the [APIs.io](htt
 
 
   Autumn (autumn-js, billing)''s developer surface includes getting-started guide, changelog, documentation, API reference, engineering blog, pricing, and 18 more developer resources.'
-random_paper: 22
+random_paper: 26
 score:
   band: emerging
-  composite: 26.0
+  composite: 26.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.7
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 10.4
       weight: 0.15
     base: 26.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.98
+    uncapped: 26.07
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -205,16 +209,16 @@ score:
     developer_ergonomics: 48.1
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 25.9
+  previous_composite: 26.0
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

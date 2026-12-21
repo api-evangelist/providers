@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
@@ -612,100 +616,100 @@ common:
   type: SDKs
   url: https://www.moesif.com/docs/server-integration/
 - group: build
-  title: ''
+  title: Node.js Middleware
   type: SDKs
   url: https://github.com/Moesif/moesif-nodejs
 - group: build
-  title: ''
+  title: Python Django Middleware
   type: SDKs
   url: https://github.com/Moesif/moesifdjango
 - group: build
-  title: ''
+  title: Python WSGI Middleware
   type: SDKs
   url: https://github.com/Moesif/moesifwsgi
 - group: build
-  title: ''
+  title: Python Tornado Middleware
   type: SDKs
   url: https://github.com/Moesif/moesiftornado
 - group: build
-  title: ''
+  title: Python Requests Middleware
   type: SDKs
   url: https://github.com/Moesif/moesifpythonrequest
 - group: build
-  title: ''
+  title: Java Servlet SDK
   type: SDKs
   url: https://github.com/Moesif/moesif-servlet
 - group: build
-  title: ''
+  title: .NET Middleware
   type: SDKs
   url: https://github.com/Moesif/moesif-dotnet
 - group: build
-  title: ''
+  title: Go Middleware
   type: SDKs
   url: https://github.com/Moesif/moesifmiddleware-go
 - group: build
-  title: ''
+  title: PHP Laravel Middleware
   type: SDKs
   url: https://github.com/Moesif/moesif-laravel
 - group: build
-  title: ''
+  title: PHP Slim Middleware
   type: SDKs
   url: https://github.com/Moesif/moesif-slim
 - group: build
-  title: ''
+  title: Ruby Rack Middleware
   type: SDKs
   url: https://github.com/Moesif/moesif-rack
 - group: build
-  title: ''
+  title: Scala Play Filter
   type: SDKs
   url: https://github.com/Moesif/moesif-play-filter
 - group: build
-  title: ''
+  title: Android SDK
   type: SDKs
   url: https://github.com/Moesif/moesif-android
 - group: build
-  title: ''
+  title: Browser JavaScript Library
   type: SDKs
   url: https://github.com/Moesif/moesif-browser-js
 - group: build
-  title: ''
+  title: AWS Lambda Node.js
   type: SDKs
   url: https://github.com/Moesif/moesif-aws-lambda-nodejs
 - group: build
-  title: ''
+  title: AWS Lambda Python
   type: SDKs
   url: https://github.com/Moesif/moesif-aws-lambda-python
 - group: build
-  title: ''
+  title: AWS Lambda Go
   type: SDKs
   url: https://github.com/Moesif/moesif-aws-lambda-go
 - group: build
-  title: ''
+  title: Cloudflare Workers
   type: Plugin
   url: https://github.com/Moesif/moesif-cloudflare
 - group: build
-  title: ''
+  title: Kong Gateway
   type: Plugin
   url: https://github.com/Moesif/kong-plugin-moesif
 - group: build
-  title: ''
+  title: NGINX / OpenResty
   type: Plugin
   url: https://github.com/Moesif/lua-resty-moesif
 - group: build
-  title: ''
+  title: Express Gateway
   type: Plugin
   url: https://github.com/Moesif/express-gateway-plugin-moesif
 - group: build
-  title: ''
+  title: Auth0 Logs to Moesif
   type: Tools
   url: https://github.com/Moesif/auth0-logs-to-moesif
 - group: build
-  title: ''
+  title: Developer Portal Reference Implementation
   type: Sample
   url: https://github.com/Moesif/moesif-developer-portal
 - group: other
   href: https://artifacts.apis.io/moesif/capabilities/moesif-capability-edges.yml
-  title: ''
+  title: Moesif Business Capability Map
   type: CapabilityMap
   url: capabilities/moesif-capability-edges.yml
 - group: commercial
@@ -869,7 +873,7 @@ plans:
 - name: Moesif Price Estimates
   plan_count: 0
   slug: moesif-price-estimates
-random_paper: 27
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Moesif Rate Limits
@@ -894,14 +898,14 @@ scopes:
   summary_line: 71 scopes · password
 score:
   band: exemplar
-  composite: 72.4
+  composite: 72.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 2.93
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 34.6
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -911,7 +915,7 @@ score:
       weight: 0.1
     base: 65.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.41
+    uncapped: 72.45
   coverage:
     artifact_dirs: 41
     catalog_earned: 80.0
@@ -919,7 +923,7 @@ score:
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 33.3
@@ -927,7 +931,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 76.7
     operational_transparency: 33.3
-  previous_composite: 74.6
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -949,9 +953,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

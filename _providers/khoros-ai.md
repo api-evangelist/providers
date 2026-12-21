@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 37.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 121
 apis:
 - description: The Lithium/Khoros Community platform API. Version 2 is driven by LiQL (Lithium Query Language), a SQL-like query language over community objects such as messages, users, boards and categories; the le
@@ -1063,7 +1067,7 @@ apis:
     question: What work queues exist in Khoros Care and how are they set up?
   phrasing_ops: 1
   slug: khoros-ai-work-queues-api
-artifact_total: 187
+artifact_total: 188
 asyncapis:
 - description: ''
   name: Lithium Webhooks
@@ -1367,9 +1371,14 @@ collections:
   name: agent-states-api-v2 AccountSet Workqueues API
   slug: open-lithium-workqueues-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/khoros-ai/security/khoros-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/khoros-ai-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/khoros-ai/capabilities/khoros-ai-capability-edges.yml
-  title: ''
+  title: Khoros Business Capability Map
   type: CapabilityMap
   url: capabilities/khoros-ai-capability-edges.yml
 - group: other
@@ -1387,7 +1396,7 @@ common:
   url: https://khoros.ai/feed/
 - group: other
   href: https://artifacts.apis.io/khoros-ai/capabilities/lithium-capability-edges.yml
-  title: ''
+  title: Lithium Business Capability Map
   type: CapabilityMap
   url: capabilities/lithium-capability-edges.yml
 - group: auth
@@ -1578,27 +1587,27 @@ common:
   url: https://developer.khoros.com/.well-known/api-catalog
 - group: agent
   href: https://artifacts.apis.io/khoros-ai/skills/lithium-register-and-run-a-care-bot.md
-  title: ''
+  title: Register and run a Khoros Care bot
   type: AgentSkill
   url: skills/lithium-register-and-run-a-care-bot.md
 - group: agent
   href: https://artifacts.apis.io/khoros-ai/skills/lithium-look-up-a-care-author.md
-  title: ''
+  title: Look up a Khoros Care author and their conversations
   type: AgentSkill
   url: skills/lithium-look-up-a-care-author.md
 - group: agent
   href: https://artifacts.apis.io/khoros-ai/skills/lithium-subscribe-to-marketing-events.md
-  title: ''
+  title: Subscribe to Khoros Marketing events
   type: AgentSkill
   url: skills/lithium-subscribe-to-marketing-events.md
 - group: agent
   href: https://artifacts.apis.io/khoros-ai/skills/lithium-handle-a-flow-conversation.md
-  title: ''
+  title: Handle a Khoros Flow conversation
   type: AgentSkill
   url: skills/lithium-handle-a-flow-conversation.md
 - group: agent
   href: https://artifacts.apis.io/khoros-ai/skills/lithium-process-a-gdpr-request.md
-  title: ''
+  title: Process a GDPR data-subject request in Khoros Care
   type: AgentSkill
   url: skills/lithium-process-a-gdpr-request.md
 - group: commercial
@@ -1649,12 +1658,12 @@ overview: 'Khoros publishes 121 API contracts, indexed on the [APIs.io](https://
   The Khoros catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Khoros'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 49 more developer resources.'
+  Khoros'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 50 more developer resources.'
 plans:
 - name: Lithium Plans Pricing
   plan_count: 0
   slug: lithium-plans-pricing
-random_paper: 13
+random_paper: 29
 rate_limits:
 - limit_count: 3
   name: Lithium Rate Limits
@@ -1683,10 +1692,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.08
+      contribution: 4.03
       facet: regulatory
       mean: 17.9
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -1696,7 +1705,7 @@ score:
       weight: 0.1
     base: 61.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.02
+    uncapped: 67.97
   coverage:
     artifact_dirs: 42
     catalog_earned: 56.5
@@ -1704,7 +1713,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -1712,7 +1721,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 89.3
     operational_transparency: 78.6
-  previous_composite: 67.8
+  previous_composite: 68.0
   provenance:
     conformance: first-party
     contracts:
@@ -1727,9 +1736,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1740,6 +1749,10 @@ security:
   name: Lithium Authentication
   slug: lithium-authentication
   summary_line: http/oauth2 · 3 schemes
+- kind: domain-security
+  name: Khoros Domain Security
+  slug: khoros-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: domain-security
   name: Lithium Domain Security
   slug: lithium-domain-security

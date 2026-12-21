@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: UMPASS, the university's single sign-on, is served by UM's own AD FS farm. It publishes federation metadata as application/samlmetadata+xml — 71 KB, signed, carrying both an IDPSSODescriptor and an SP
@@ -153,7 +157,7 @@ artifact_total: 32
 common:
 - group: other
   href: https://artifacts.apis.io/university-of-macau/capabilities/university-of-macau-capability-edges.yml
-  title: ''
+  title: University of Macau Business Capability Map
   type: CapabilityMap
   url: capabilities/university-of-macau-capability-edges.yml
 - group: company
@@ -184,11 +188,6 @@ common:
   title: ''
   type: APIReference
   url: https://data.um.edu.mo/data-dictionary
-- group: docs
-  href: https://artifacts.apis.io/university-of-macau/openapi/university-of-macau-open-data-api-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/university-of-macau-open-data-api-openapi.yml
 - group: learn
   title: ''
   type: CourseCatalog
@@ -383,12 +382,12 @@ overview: 'University of Macau publishes 1 API contract, indexed on the [APIs.io
   The University of Macau catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Macau''s developer surface includes engineering blog, documentation, API reference, authentication, signup flow, support, and 27 more developer resources.'
+  University of Macau''s developer surface includes engineering blog, documentation, API reference, authentication, signup flow, support, and 26 more developer resources.'
 plans:
 - name: University of Macau Plans Pricing
   plan_count: 1
   slug: university-of-macau-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: University of Macau Rate Limits
@@ -411,14 +410,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.92
+      contribution: 0.89
       facet: regulatory
       mean: 18.4
-      score: 24.5
+      score: 24.3
       weight: 0.15
     base: 50.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.92
+    uncapped: 50.89
   coverage:
     artifact_dirs: 28
     catalog_earned: 65.2
@@ -426,7 +425,7 @@ score:
     catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 29.5
@@ -441,7 +440,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 51.2
+  previous_composite: 50.9
   provenance:
     conformance: first-party
     contracts:
@@ -454,9 +453,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.infrahq.com
@@ -123,7 +127,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/infra/capabilities/infra-capability-edges.yml
-  title: ''
+  title: Infra Business Capability Map
   type: CapabilityMap
   url: capabilities/infra-capability-edges.yml
 - group: agent
@@ -244,12 +248,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/infra/arazzo/infra-onboard-and-grant.yml
-  title: ''
+  title: Onboard a user and grant destination access
   type: Arazzo
   url: arazzo/infra-onboard-and-grant.yml
 - group: design
   href: https://artifacts.apis.io/infra/arazzo/infra-issue-access-key.yml
-  title: ''
+  title: Create a user and issue an access key
   type: Arazzo
   url: arazzo/infra-issue-access-key.yml
 created: '2026-07-17'
@@ -267,7 +271,7 @@ overview: 'Infra publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Infra''s developer surface includes documentation, API reference, getting-started guide, CLI, authentication, changelog, and 22 more developer resources.'
-random_paper: 24
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -283,14 +287,14 @@ rules:
   slug: infra-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -300,7 +304,7 @@ score:
       weight: 0.1
     base: 34.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.09
+    uncapped: 33.33
   coverage:
     artifact_dirs: 25
     catalog_earned: 41.5
@@ -316,7 +320,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 32.9
+  previous_composite: 33.1
   provenance:
     conformance: derived
     contracts:
@@ -331,9 +335,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

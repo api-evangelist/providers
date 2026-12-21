@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.6
-  scored_at: '2026-12-12'
+  score: 66.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -657,7 +661,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/vaquill-ai/capabilities/vaquill-ai-capability-edges.yml
-  title: ''
+  title: Vaquill AI Business Capability Map
   type: CapabilityMap
   url: capabilities/vaquill-ai-capability-edges.yml
 - group: commercial
@@ -944,15 +948,15 @@ common:
   type: DataLicense
   url: data-license/vaquill-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vaquill-ai/vaquill-antigravity-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vaquill-ai/vaquill-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vaquill-ai/vaquill-mcp
 created: '2026-10-07'
@@ -1220,7 +1224,7 @@ plans:
 - name: Vaquill AI Plans Pricing
   plan_count: 1
   slug: vaquill-ai-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Vaquill AI Rate Limits
@@ -1248,14 +1252,14 @@ scopes:
   summary_line: 38 scopes
 score:
   band: exemplar
-  composite: 75.8
+  composite: 75.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.77
+      contribution: 4.89
       facet: regulatory
       mean: 13.3
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1265,7 +1269,7 @@ score:
       weight: 0.1
     base: 71.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.77
+    uncapped: 75.89
   coverage:
     artifact_dirs: 45
     catalog_earned: 85.8
@@ -1273,7 +1277,7 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -1288,7 +1292,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 74.9
+  previous_composite: 75.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1304,9 +1308,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

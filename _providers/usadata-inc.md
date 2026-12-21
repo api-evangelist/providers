@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Publicly served SOAP 1.1 / 1.2 web service behind the USADATA Leads Portal and Leads Module. The WSDL is served anonymously from the production API host and declares 24 operations covering the full li
@@ -69,106 +73,106 @@ common:
   url: security/usadata-inc-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/usadata-inc/authentication/usadata-inc-authentication.yml
-  title: ''
+  title: Authentication
   type: Authentication
   url: authentication/usadata-inc-authentication.yml
 - group: design
   href: https://artifacts.apis.io/usadata-inc/errors/usadata-inc-error-codes.yml
-  title: ''
+  title: Error Catalog
   type: ErrorCatalog
   url: errors/usadata-inc-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/usadata-inc/conventions/usadata-inc-conventions.yml
-  title: ''
+  title: API Conventions
   type: Conventions
   url: conventions/usadata-inc-conventions.yml
 - group: design
   href: https://artifacts.apis.io/usadata-inc/data-model/usadata-inc-data-model.yml
-  title: ''
+  title: Data Model
   type: DataModel
   url: data-model/usadata-inc-data-model.yml
 - group: design
   href: https://artifacts.apis.io/usadata-inc/lifecycle/usadata-inc-lifecycle.yml
-  title: ''
+  title: Lifecycle
   type: Lifecycle
   url: lifecycle/usadata-inc-lifecycle.yml
 - group: commercial
   href: https://artifacts.apis.io/usadata-inc/plans/usadata-inc-plans-pricing.yml
-  title: ''
+  title: Plans and Pricing
   type: Plans
   url: plans/usadata-inc-plans-pricing.yml
 - group: agent
   href: https://artifacts.apis.io/usadata-inc/mcp/usadata-inc-mcp.yml
-  title: ''
+  title: MCP Server (candidate, derived from the Leads Engine WSDL)
   type: MCPServer
   url: mcp/usadata-inc-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/usadata-inc/skills/_index.yml
-  title: ''
+  title: Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: start
-  title: ''
+  title: Sign Up
   type: SignUp
   url: https://www.sl360.com/signup
 - group: docs
-  title: ''
+  title: Leads Engine API Reference (ASP.NET service help page)
   type: APIReference
   url: https://leadsengine.usadata.com/service.asmx
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.usadata.com/
 - group: other
-  title: ''
+  title: APIs and Integrations
   type: APIs
   url: https://www.usadata.com/products/apis
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.usadata.com/resources/news
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://www.usadata.com/contact
 - group: operate
-  title: ''
+  title: Help Center
   type: HelpCenter
   url: https://www.usadata.com/resources/learning-lab
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.usadata.com/termsofuse
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.usadata.com/privacy-policy
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://www.sl360.com/signin/
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/usadata
 - group: agent
   href: https://artifacts.apis.io/usadata-inc/llms/usadata-inc-llms.txt
-  title: ''
+  title: LLMs.txt
   type: LLMsTxt
   url: llms/usadata-inc-llms.txt
 - group: design
   href: https://artifacts.apis.io/usadata-inc/conformance/usadata-inc-conformance.yml
-  title: ''
+  title: Conformance
   type: Conformance
   url: conformance/usadata-inc-conformance.yml
 - group: design
   href: https://artifacts.apis.io/usadata-inc/components/usadata-inc-components.yml
-  title: ''
+  title: Embedded Components (Leads Module)
   type: Components
   url: components/usadata-inc-components.yml
 - group: start
   href: https://artifacts.apis.io/usadata-inc/sandbox/usadata-inc-sandbox.yml
-  title: ''
+  title: Sandbox
   type: Sandbox
   url: sandbox/usadata-inc-sandbox.yml
 - group: commercial
@@ -212,25 +216,25 @@ plans:
 - name: USADATA Plans Pricing
   plan_count: 0
   slug: usadata-inc-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: USADATA Rate Limits
   slug: usadata-inc-rate-limits
 score:
   band: thin
-  composite: 32.7
+  composite: 32.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 32.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.74
+    uncapped: 32.92
   coverage:
     artifact_dirs: 25
     catalog_earned: 37.0
@@ -238,7 +242,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -253,7 +257,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.9
+  previous_composite: 32.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -269,9 +273,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,28 +33,40 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.7
-  scored_at: '2026-12-12'
+  score: 65.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://control.patronus.studio/api/v1
   baseurl_source: declared
   description: The Scan API from Patronus Protect — 2 operation(s) for scan.
   name: Patronus Protect Scan API
+  phrasing_intents:
+  - id: createScan
+    intent: Scan text, webpages or MCP server metadata
+    question: How do I scan a public webpage for security issues?
+  - id: getScan
+    intent: Get the result of a scan job
+    question: Where do I read the results of a scan I submitted?
+  phrasing_ops: 2
   slug: patronus-protect-scan-api
 artifact_total: 13
 common:
@@ -65,7 +77,7 @@ common:
   url: rate-limits/patronus-protect-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/patronus-protect/capabilities/patronus-protect-capability-edges.yml
-  title: ''
+  title: Patronus Protect Business Capability Map
   type: CapabilityMap
   url: capabilities/patronus-protect-capability-edges.yml
 - group: other
@@ -173,11 +185,11 @@ common:
   type: DomainSecurity
   url: security/patronus-protect-domain-security.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/patronus-protect/patronus-security-cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/patronus-protect/webmcp-demo
 created: '2026-09-20'
@@ -242,14 +254,14 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 56.5
+  composite: 56.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.24
+      contribution: 2.31
       facet: regulatory
       mean: 15.1
-      score: 30.0
+      score: 30.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -259,7 +271,7 @@ score:
       weight: 0.1
     base: 54.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.49
+    uncapped: 56.57
   coverage:
     artifact_dirs: 34
     catalog_earned: 54.5
@@ -275,7 +287,7 @@ score:
     developer_ergonomics: 74.4
     discoverability: 81.7
     operational_transparency: 28.6
-  previous_composite: 56.4
+  previous_composite: 56.5
   provenance:
     conformance: first-party
     contracts:
@@ -290,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -306,7 +318,7 @@ security:
 - kind: domain-security
   name: Patronus Protect Domain Security
   slug: patronus-protect-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Patronus Protect Vulnerability Disclosure
   slug: patronus-protect-vulnerability-disclosure

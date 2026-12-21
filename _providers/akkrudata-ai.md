@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-12-12'
+  score: 22.8
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: AkkruData HTTP API providing financial data, metrics, ownership, corporate events and screening.
@@ -62,7 +66,7 @@ artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/akkrudata-ai/capabilities/akkrudata-ai-capability-edges.yml
-  title: ''
+  title: AkkruData Business Capability Map
   type: CapabilityMap
   url: capabilities/akkrudata-ai-capability-edges.yml
 - group: commercial
@@ -171,11 +175,11 @@ common:
   type: DataProcessing
   url: privacy/akkrudata-ai-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://akkrudata.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.akkrudata.ai/.well-known/agent-skills/index.json
 coverage:
@@ -233,7 +237,7 @@ plans:
 - name: AkkruData Plans Pricing
   plan_count: 3
   slug: akkrudata-ai-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: AkkruData Rate Limits
@@ -253,18 +257,18 @@ rules:
   slug: akkrudata-ai-rules
 score:
   band: thin
-  composite: 37.3
+  composite: 37.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 15.0
       weight: 0.15
     base: 37.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.25
+    uncapped: 37.46
   coverage:
     artifact_dirs: 31
     catalog_earned: 69.8
@@ -286,7 +290,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.1
+  previous_composite: 37.3
   provenance:
     conformance: derived
     contracts:
@@ -300,9 +304,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 0
@@ -180,6 +184,11 @@ collections:
   name: Bohrium Open AI 科学小导师 (bohrium-mentor) AI 科学小导师 (bohrium-mentor) PDF 解析 (bohrium-pdf-parser) API
   slug: open-dp-pdf-bohrium-pdf-parser-api
 common:
+- group: other
+  href: https://artifacts.apis.io/dp/vendors/dp-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dp-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/dp/finops/dp-finops.yml
   title: ''
@@ -230,7 +239,7 @@ common:
   url: plans/dp-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/dp/capabilities/dp-capability-edges.yml
-  title: ''
+  title: DP Technology (Bohrium) Business Capability Map
   type: CapabilityMap
   url: capabilities/dp-capability-edges.yml
 - group: docs
@@ -263,16 +272,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/dp-conformance.yml
-- group: build
-  href: https://artifacts.apis.io/dp/packages/dp-packages.yml
-  title: ''
-  type: Packages
-  url: packages/dp-packages.yml
-- group: build
-  href: https://artifacts.apis.io/dp/packages/dp-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/dp-packages.yml
 - group: build
   href: https://artifacts.apis.io/dp/cli/dp-cli.yml
   title: ''
@@ -336,6 +335,14 @@ common:
   title: ''
   type: Website
   url: https://dp.tech
+coverage:
+  checked: '2026-12-14'
+  detail: Front page returns a JavaScript shell with no machine‑readable API spec.
+  evidence:
+  - status: 200
+    url: https://dp.tech
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: DP Technology (Deep Potential Technology, 深势科技) is a global pioneer of the "AI for Science" research paradigm, founded in 2018 with offices in Beijing, Shanghai, Shenzhen, and Yibin. Its Bohrium platform is a research cloud for microscale scientific computing and industrial design — compute jobs, development nodes, datasets, container images, projects, knowledge bases, large knowledge models, paper/patent/scholar search, PDF parsing, a scientific-tools library, and web search — all reachable through the Bohrium OpenAPI (Bearer AccessKey auth, base URL https://open.bohrium.com). DP Technology also founds and maintains the open-source DeepModeling molecular-simulation toolchain (DeePMD-kit, DP-GEN, dpdispatcher, dpdata) and ships a first-party Python SDK, agent SDK, CLI, and 17 official Agent Skills.
 finops:
@@ -367,12 +374,12 @@ overview: 'DP Technology (Bohrium) publishes 1 API contract, indexed on the [API
   The DP Technology (Bohrium) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DP Technology (Bohrium)''s developer surface includes getting-started guide, pricing, authentication, CLI, documentation, API reference, signup flow, and 26 more developer resources.'
+  DP Technology (Bohrium)''s developer surface includes getting-started guide, pricing, authentication, CLI, documentation, API reference, signup flow, and 25 more developer resources.'
 plans:
 - name: DP Technology (Bohrium) Plans Pricing
   plan_count: 11
   slug: dp-plans-pricing
-random_paper: 16
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -388,14 +395,14 @@ rules:
   slug: dp-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 44.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.69
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 10.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -403,25 +410,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.63
+    base: 46.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.16
+    uncapped: 44.86
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 68.2
     catalog_earned_first_party: 12.0
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.9
+  delta: -1.3
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 53.4
-    developer_ergonomics: 67.4
+    developer_ergonomics: 60.5
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 41.3
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -437,9 +444,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

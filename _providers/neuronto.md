@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.2
-  scored_at: '2026-12-12'
+  score: 52.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://neuronto.com
@@ -335,7 +339,7 @@ plans:
 - name: Neuronto ARD Registry Plans Pricing
   plan_count: 7
   slug: neuronto-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Neuronto ARD Registry Rate Limits
@@ -355,14 +359,14 @@ rules:
   slug: neuronto-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 47.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -372,7 +376,7 @@ score:
       weight: 0.1
     base: 48.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.7
+    uncapped: 47.91
   coverage:
     artifact_dirs: 32
     catalog_earned: 60.5
@@ -388,7 +392,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 68.3
     operational_transparency: 33.3
-  previous_composite: 47.5
+  previous_composite: 47.7
   provenance:
     conformance: first-party
     contracts:
@@ -403,9 +407,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

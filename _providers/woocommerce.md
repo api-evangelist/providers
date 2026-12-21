@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
@@ -825,7 +829,7 @@ common:
   url: finops/woocommerce-finops.yml
 - group: other
   href: https://artifacts.apis.io/woocommerce/capabilities/woocommerce-capability-edges.yml
-  title: ''
+  title: WooCommerce Business Capability Map
   type: CapabilityMap
   url: capabilities/woocommerce-capability-edges.yml
 - group: agent
@@ -854,82 +858,82 @@ common:
   url: https://www.postman.com/kinlaneapi/woocommerce/overview
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-category-variable-product-variation-workflow.yml
-  title: ''
+  title: WooCommerce Category, Variable Product, and Variation
   type: Arazzo
   url: arazzo/woocommerce-category-variable-product-variation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-create-category-and-product-workflow.yml
-  title: ''
+  title: WooCommerce Create Category and Product
   type: Arazzo
   url: arazzo/woocommerce-create-category-and-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-create-customer-and-order-workflow.yml
-  title: ''
+  title: WooCommerce Create Customer and Order
   type: Arazzo
   url: arazzo/woocommerce-create-customer-and-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-create-customer-with-billing-order-workflow.yml
-  title: ''
+  title: WooCommerce Create Customer with Billing and Order
   type: Arazzo
   url: arazzo/woocommerce-create-customer-with-billing-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-create-nested-category-product-workflow.yml
-  title: ''
+  title: WooCommerce Create Nested Category and Product
   type: Arazzo
   url: arazzo/woocommerce-create-nested-category-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-create-order-and-refund-workflow.yml
-  title: ''
+  title: WooCommerce Create Order and Refund
   type: Arazzo
   url: arazzo/woocommerce-create-order-and-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-create-order-with-note-workflow.yml
-  title: ''
+  title: WooCommerce Create Order with Note
   type: Arazzo
   url: arazzo/woocommerce-create-order-with-note-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-create-product-coupon-workflow.yml
-  title: ''
+  title: WooCommerce Create Product and Targeted Coupon
   type: Arazzo
   url: arazzo/woocommerce-create-product-coupon-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-create-variable-product-with-variation-workflow.yml
-  title: ''
+  title: WooCommerce Create Variable Product with Variation
   type: Arazzo
   url: arazzo/woocommerce-create-variable-product-with-variation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-customer-order-refund-lifecycle-workflow.yml
-  title: ''
+  title: WooCommerce Customer Order Refund Lifecycle
   type: Arazzo
   url: arazzo/woocommerce-customer-order-refund-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-guest-order-note-refund-workflow.yml
-  title: ''
+  title: WooCommerce Guest Order with Note and Refund
   type: Arazzo
   url: arazzo/woocommerce-guest-order-note-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-register-order-webhook-workflow.yml
-  title: ''
+  title: WooCommerce Register Order Webhook
   type: Arazzo
   url: arazzo/woocommerce-register-order-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-upsert-category-workflow.yml
-  title: ''
+  title: WooCommerce Upsert Product Category
   type: Arazzo
   url: arazzo/woocommerce-upsert-category-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-upsert-coupon-by-code-workflow.yml
-  title: ''
+  title: WooCommerce Upsert Coupon by Code
   type: Arazzo
   url: arazzo/woocommerce-upsert-coupon-by-code-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-upsert-customer-by-email-workflow.yml
-  title: ''
+  title: WooCommerce Upsert Customer by Email
   type: Arazzo
   url: arazzo/woocommerce-upsert-customer-by-email-workflow.yml
 - group: design
   href: https://artifacts.apis.io/woocommerce/arazzo/woocommerce-upsert-product-by-sku-workflow.yml
-  title: ''
+  title: WooCommerce Upsert Product by SKU
   type: Arazzo
   url: arazzo/woocommerce-upsert-product-by-sku-workflow.yml
 - group: company
@@ -1012,7 +1016,7 @@ common:
   type: SDKs
   url: https://www.npmjs.com/package/@woocommerce/woocommerce-rest-api
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/woocommerce/wc-mcp-ability
 - group: agent
@@ -1030,27 +1034,27 @@ common:
   type: DeprecationSchedule
   url: deprecation/woocommerce-deprecation-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/woocommerce/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/woocommerce/wccom-feature-requests-triage-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/woocommerce/woocommerce-claude
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/woocommerce/agent-apps
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/woocommerce/woocommerce-google-analytics-integration
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/woocommerce/qit-cli
 created: '2026-05-03'
@@ -1835,7 +1839,7 @@ plans:
 - name: WooCommerce Price Estimates
   plan_count: 0
   slug: woocommerce-price-estimates
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: WooCommerce Rate Limits
@@ -1890,14 +1894,14 @@ rules:
   slug: woocommerce-spectral-rules
 score:
   band: strong
-  composite: 55.7
+  composite: 55.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.98
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 28.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1907,7 +1911,7 @@ score:
       weight: 0.1
     base: 54.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.67
+    uncapped: 55.94
   coverage:
     artifact_dirs: 44
     catalog_earned: 77.0
@@ -1915,7 +1919,7 @@ score:
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.2
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
@@ -1928,7 +1932,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 54.7
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1943,9 +1947,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

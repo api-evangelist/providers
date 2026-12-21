@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 1
@@ -1235,7 +1239,7 @@ common:
   url: https://www.jpmorganchase.com/about/leadership
 - group: other
   href: https://artifacts.apis.io/jp-morgan-chase/capabilities/jp-morgan-chase-capability-edges.yml
-  title: ''
+  title: JPMorgan Chase Business Capability Map
   type: CapabilityMap
   url: capabilities/jp-morgan-chase-capability-edges.yml
 - group: auth
@@ -1307,7 +1311,7 @@ common:
   type: SignUp
   url: https://developer.payments.jpmorgan.com/docs/become-a-client
 - group: start
-  title: ''
+  title: Mock environment
   type: Sandbox
   url: https://developer.payments.jpmorgan.com/api/environments
 - group: commercial
@@ -1350,7 +1354,7 @@ common:
   type: Webhooks
   url: asyncapi/jp-morgan-chase-webhooks.yml
 - group: start
-  title: ''
+  title: Legacy J.P. Morgan Developer Portal (login-gated)
   type: Portal
   url: https://developer.jpmorgan.com/
 - group: company
@@ -1939,7 +1943,7 @@ press:
 - date: ''
   title: JPMorganChase doubles down on community banking to expand affordable access and financial health education through the American Dream Initiative
   url: https://www.jpmorganchase.com/newsroom/press-releases/2026/american-dream-initiative-doubling-down-on-community-banking
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: JPMorgan Chase Rate Limits
@@ -1959,14 +1963,14 @@ rules:
   slug: jp-morgan-chase-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.1
+      contribution: 0.98
       facet: regulatory
       mean: 20.4
-      score: 19.7
+      score: 26.9
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -1974,9 +1978,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 55.42
+    base: 55.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.5
+    uncapped: 59.6
   coverage:
     artifact_dirs: 45
     catalog_earned: 69.8
@@ -1984,11 +1988,11 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.2
+  delta: 1.1
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 82.1
+    contract_quality: 82.2
     developer_ergonomics: 59.9
     discoverability: 82.1
     operational_transparency: 40.5
@@ -1998,7 +2002,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.3
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2014,10 +2018,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 26.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

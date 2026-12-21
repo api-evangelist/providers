@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://api.us-west-1.on.fusebit.io
@@ -144,7 +148,7 @@ common:
   url: finops/fusebit-finops.yml
 - group: other
   href: https://artifacts.apis.io/fusebit/capabilities/fusebit-capability-edges.yml
-  title: ''
+  title: Fusebit Business Capability Map
   type: CapabilityMap
   url: capabilities/fusebit-capability-edges.yml
 - group: company
@@ -279,7 +283,7 @@ plans:
 - name: Fusebit Plans Pricing
   plan_count: 0
   slug: fusebit-plans-pricing
-random_paper: 26
+random_paper: 34
 rate_limits:
 - limit_count: 2
   name: Fusebit Rate Limits
@@ -330,9 +334,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

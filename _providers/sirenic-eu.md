@@ -13,6 +13,7 @@ access_model:
   - authentication
   - scopes
   - rate-limits
+  - security
   - sandbox
   trial: false
   try_now: false
@@ -34,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 77.4
-  scored_at: '2026-12-12'
+  score: 78.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -438,15 +443,20 @@ apis:
     question: Is a VAT number valid across the EU before I invoice or pay?
   phrasing_ops: 1
   slug: sirenic-eu-tva-api
-artifact_total: 46
+artifact_total: 47
 asyncapis:
 - description: ''
   name: Sirenic Eu Webhooks
   slug: sirenic-eu-webhooks
 common:
+- group: auth
+  href: https://artifacts.apis.io/sirenic-eu/security/sirenic-eu-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/sirenic-eu-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/sirenic-eu/capabilities/sirenic-eu-capability-edges.yml
-  title: ''
+  title: Sirenic Business Capability Map
   type: CapabilityMap
   url: capabilities/sirenic-eu-capability-edges.yml
 - group: company
@@ -486,7 +496,7 @@ common:
   type: LegalNotice
   url: https://api.sirenic.eu/mentions-legales
 - group: operate
-  title: ''
+  title: 'contact@sirenic.eu (security.txt Contact; GDPR: rgpd@sirenic.eu)'
   type: Support
   url: mailto:contact@sirenic.eu
 - group: agent
@@ -495,7 +505,7 @@ common:
   type: LLMsTxt
   url: llms/sirenic-eu-llms.txt
 - group: agent
-  title: ''
+  title: provider-hosted llms.txt
   type: LLMsTxt
   url: https://api.sirenic.eu/llms.txt
 - group: agent
@@ -505,7 +515,7 @@ common:
   url: well-known/sirenic-eu-well-known.yml
 - group: other
   href: https://artifacts.apis.io/sirenic-eu/well-known/sirenic-eu-api-catalog.json
-  title: ''
+  title: /.well-known/api-catalog (RFC 9727, verbatim)
   type: APICatalog
   url: well-known/sirenic-eu-api-catalog.json
 - group: auth
@@ -515,7 +525,7 @@ common:
   url: well-known/sirenic-eu-security.txt
 - group: other
   href: https://artifacts.apis.io/sirenic-eu/well-known/sirenic-eu-robots.txt
-  title: ''
+  title: 'robots.txt with Content-Signal: search=yes, ai-input=yes, ai-train=yes'
   type: ContentSignal
   url: well-known/sirenic-eu-robots.txt
 - group: auth
@@ -530,7 +540,7 @@ common:
   url: well-known/sirenic-eu-oauth-protected-resource.json
 - group: other
   href: https://artifacts.apis.io/sirenic-eu/well-known/sirenic-eu-x402.json
-  title: ''
+  title: /.well-known/x402 discovery document (v2, resource-server)
   type: X402
   url: well-known/sirenic-eu-x402.json
 - group: build
@@ -575,7 +585,7 @@ common:
   url: conformance/sirenic-eu-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/sirenic-eu/conformance/sirenic-eu-conformance.yml
-  title: ''
+  title: GDPR posture, Etalab 2.0 licence, RFC 8414/9728/9727/9116 + x402/MCP/A2A conformance
   type: Compliance
   url: conformance/sirenic-eu-conformance.yml
 - group: design
@@ -656,7 +666,7 @@ common:
   type: DataProcessing
   url: privacy/sirenic-eu-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://sirenic.eu/.well-known/agent-skills/index.json
 created: '2026-09-19'
@@ -684,12 +694,12 @@ overview: 'Sirenic publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Sirenic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sirenic''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 39 more developer resources.'
+  Sirenic''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 40 more developer resources.'
 plans:
 - name: Sirenic Plans Pricing
   plan_count: 5
   slug: sirenic-eu-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Sirenic Rate Limits
@@ -714,26 +724,26 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 62.3
+  composite: 62.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.07
+      contribution: 5.18
       facet: regulatory
       mean: 13.3
-      score: 47.1
+      score: 47.8
       weight: 0.15
     base: 57.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.32
+    uncapped: 62.42
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 62.5
     catalog_earned_first_party: 20.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
@@ -749,7 +759,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 62.7
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -769,9 +779,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 47.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -783,6 +793,10 @@ security:
   name: Sirenic Authentication
   slug: sirenic-eu-authentication
   summary_line: x402 payment (no credential)/apiKey/http bearer/oauth2 (MCP connector only) · 4 schemes
+- kind: domain-security
+  name: Sirenic Domain Security
+  slug: sirenic-eu-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
 skills:
 - name: Build a KYB decision file for a French company

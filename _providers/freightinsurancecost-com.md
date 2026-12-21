@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/freightinsurancecost-com/capabilities/freightinsurancecost-com-capability-edges.yml
-  title: ''
+  title: freightinsurancecost-com Business Capability Map
   type: CapabilityMap
   url: capabilities/freightinsurancecost-com-capability-edges.yml
 - group: agent
@@ -146,7 +146,7 @@ overview: 'freightinsurancecost-com publishes 1 API contract, indexed on the [AP
 
 
   freightinsurancecost-com''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 26
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 89

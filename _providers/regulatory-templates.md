@@ -4,6 +4,6 @@ layout: provider
 name: regulatory-templates
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 2
 slug: regulatory-templates
 ---

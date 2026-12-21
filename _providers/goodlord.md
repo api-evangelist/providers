@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -59,76 +63,253 @@ apis:
   baseurl_source: contract
   description: Resource 'Agent' operations.
   name: Goodlord Agent API
+  phrasing_intents:
+  - id: api_agents_get_collection
+    intent: List agents
+    question: Which agents have access to the insurance app?
+  - id: api_agents_post
+    intent: Create an agent
+    question: How do I add a new agent to the app?
+  - id: api_agents_id_get
+    intent: Get an agent
+    question: What roles and companies does a particular agent have?
+  - id: api_agents_id_patch
+    intent: Update an agent
+    question: How do I change an agent's roles or companies?
+  - id: get_me
+    intent: Get my own agent record
+    question: Which agent record is my own?
+  phrasing_ops: 5
   slug: goodlord-agent-api
 - baseURL: https://api.goodoverlord.com
   baseurl_source: declared
   description: An application contains rental information and all of the applicants/guarantors which are applying for a tenancy.
   name: Goodlord Application API
+  phrasing_intents:
+  - id: createApplication
+    intent: Start a new referencing application
+    question: How do I start a referencing application for a tenant?
+  - id: getApplication
+    intent: Get a referencing application
+    question: What are the details of a referencing application I created?
+  - id: patchApplication
+    intent: Update a referencing application
+    question: How do I change the move-in date or monthly cost on a referencing application?
+  - id: deleteApplication
+    intent: Delete a referencing application
+    question: Can I delete a referencing application I no longer need?
+  phrasing_ops: 4
   slug: goodlord-application-api
 - baseURL: https://api.goodoverlord.com
   baseurl_source: declared
   description: Authentication operations
   name: Goodlord Authentication API
+  phrasing_intents:
+  - id: getAuthToken
+    intent: Get a JWT access token
+    question: How do I get a bearer token to call the Goodlord Referencing API?
+  phrasing_ops: 1
   slug: goodlord-authentication-api
 - baseURL: https://insurance-app.goodlord.co
   baseurl_source: contract
   description: Resource 'Company' operations.
   name: Goodlord Company API
+  phrasing_intents:
+  - id: api_companies_get_collection
+    intent: List companies
+    question: Which companies are set up in the insurance app?
+  - id: api_companies_id_get
+    intent: Get a company
+    question: What details are stored for one company?
+  phrasing_ops: 2
   slug: goodlord-company-api
 - baseURL: https://insurance-app.goodlord.co
   baseurl_source: contract
   description: Resource 'File' operations.
   name: Goodlord File API
+  phrasing_intents:
+  - id: api_insurance_claims_insuranceClaimIdfiles_get_collection
+    intent: List files on an insurance claim
+    question: Which documents have been uploaded to an insurance claim?
+  - id: api_insurance_claims_insuranceClaimIdfiles_post
+    intent: Upload a document to an insurance claim
+    question: How do I attach a tenancy agreement or rent schedule to an insurance claim?
+  - id: api_insurance_claims_insuranceClaimIdfiles_id_get
+    intent: Get a file on an insurance claim
+    question: Can I download one document attached to an insurance claim?
+  - id: api_insurance_claims_insuranceClaimIdfiles_id_delete
+    intent: Remove a file from an insurance claim
+    question: Can I delete a document from an insurance claim?
+  phrasing_ops: 4
   slug: goodlord-file-api
 - baseURL: https://insurance-app.goodlord.co
   baseurl_source: contract
   description: Resource 'InsuranceClaim' operations.
   name: Goodlord Insurance Claim API
+  phrasing_intents:
+  - id: api_insurance_claims_get_collection
+    intent: List insurance claims
+    question: Which insurance claims have been filed for a policy?
+  - id: api_insurance_claims_post
+    intent: Create an insurance claim
+    question: How do I file a new insurance claim?
+  - id: api_insurance_claims_id_get
+    intent: Get an insurance claim
+    question: What are the details of one insurance claim?
+  - id: api_insurance_claims_id_patch
+    intent: Update an insurance claim
+    question: Can I partially update an insurance claim's details?
+  - id: api_insurance_claims_idsubmit_post
+    intent: Submit an insurance claim
+    question: How do I submit a claim for processing?
+  phrasing_ops: 5
   slug: goodlord-insuranceclaim-api
 - baseURL: https://api.goodoverlord.com
   baseurl_source: declared
   description: Operations which are concerned around retrieving files
   name: Goodlord Media API
+  phrasing_intents:
+  - id: getAuthenticatedFile
+    intent: Get a temporary link to a referencing document
+    question: How do I get a temporary link to a tenant's referencing document?
+  phrasing_ops: 1
   slug: goodlord-media-api
 - baseURL: https://insurance-app.goodlord.co
   baseurl_source: contract
   description: Resource 'Payment' operations.
   name: Goodlord Payment API
+  phrasing_intents:
+  - id: api_insurance_claims_insuranceClaimIdpayments_get_collection
+    intent: List payments on an insurance claim
+    question: What payments have been made on an insurance claim?
+  - id: api_insurance_claims_insuranceClaimIdpayments_id_get
+    intent: Get one payment on an insurance claim
+    question: How do I look up a single payment on an insurance claim?
+  phrasing_ops: 2
   slug: goodlord-payment-api
 - baseURL: https://insurance-app.goodlord.co
   baseurl_source: contract
   description: Resource 'RentSchedule' operations.
   name: Goodlord Rent Schedule API
+  phrasing_intents:
+  - id: api_insurance_claims_insuranceClaimIdrent_schedule_get
+    intent: Get a rent schedule for an insurance claim
+    question: What rent payments are due under one claim?
+  - id: api_insurance_claims_insuranceClaimIdrent_schedule_rentScheduleIdrent_schedule_rows_post
+    intent: Add many rent schedule rows
+    question: How do I bulk add rent schedule rows for an insurance claim?
+  - id: api_insurance_claims_insuranceClaimIdrent_schedule_rentScheduleIdsubmit_post
+    intent: Submit a rent schedule for an insurance claim
+    question: How do I submit a rent schedule for an insurance claim?
+  phrasing_ops: 3
   slug: goodlord-rentschedule-api
 - baseURL: https://insurance-app.goodlord.co
   baseurl_source: contract
   description: Resource 'RentScheduleRow' operations.
   name: Goodlord Rent Schedule Row API
+  phrasing_intents:
+  - id: api_insurance_claims_insuranceClaimIdrent_schedule_rentScheduleIdrent_schedule_row_id_get
+    intent: Get a row from a rent schedule
+    question: What are the details of one row in a rent schedule?
+  - id: api_insurance_claims_insuranceClaimIdrent_schedule_rentScheduleIdrent_schedule_row_id_delete
+    intent: Remove a row from a rent schedule
+    question: How do I delete a row from a rent schedule?
+  phrasing_ops: 2
   slug: goodlord-rentschedulerow-api
 - baseURL: https://insurance-app.goodlord.co
   baseurl_source: contract
   description: Resource 'RentScheduleRowPostDto' operations.
   name: Goodlord Rent Schedule Row Post Dto API
+  phrasing_intents:
+  - id: api_insurance_claims_insuranceClaimIdrent_schedule_rentScheduleIdrent_schedule_row_post
+    intent: Add a row to a rent schedule
+    question: How do I add a row to a rent schedule for an insurance claim?
+  phrasing_ops: 1
   slug: goodlord-rentschedulerowpostdto-api
 - baseURL: https://insurance-app.goodlord.co
   baseurl_source: contract
   description: Resource 'RentScheduleRowUpdate' operations.
   name: Goodlord Rent Schedule Row Update API
+  phrasing_intents:
+  - id: api_insurance_claims_insuranceClaimIdrent_schedule_rentScheduleIdrent_schedule_row_id_patch
+    intent: Update a rent schedule row on an insurance claim
+    question: How do I change the amount or date of a rent row on an insurance claim?
+  phrasing_ops: 1
   slug: goodlord-rentschedulerowupdate-api
 - baseURL: https://insurance-app.goodlord.co
   baseurl_source: contract
   description: Resource 'Role' operations.
   name: Goodlord Role API
+  phrasing_intents:
+  - id: api_roles_get_collection
+    intent: List user roles
+    question: Which user roles exist in the app?
+  - id: api_roles_post
+    intent: Create a user role
+    question: How do I create a new role for a user group?
+  - id: api_roles_id_get
+    intent: Get a user role
+    question: What role groups does a given role have?
+  - id: api_roles_id_delete
+    intent: Delete a user role
+    question: How do I remove a role that is no longer used?
+  - id: api_roles_id_patch
+    intent: Update a user role
+    question: Can I rename an existing role?
+  phrasing_ops: 5
   slug: goodlord-role-api
 - baseURL: https://insurance-app.goodlord.co
   baseurl_source: contract
   description: Resource 'RoleGroup' operations.
   name: Goodlord Role Group API
+  phrasing_intents:
+  - id: api_role_groups_get_collection
+    intent: List role groups
+    question: Which role groups exist in the insurance app?
+  - id: api_role_groups_post
+    intent: Create a role group
+    question: How do I create a new role group?
+  - id: api_role_groups_id_get
+    intent: Get a role group
+    question: What roles does a particular role group have?
+  - id: api_role_groups_id_delete
+    intent: Delete a role group
+    question: How do I delete a role group?
+  - id: api_role_groups_id_patch
+    intent: Update a role group
+    question: How do I change the roles in an existing role group?
+  phrasing_ops: 5
   slug: goodlord-rolegroup-api
 - baseURL: https://api.goodoverlord.com
   baseurl_source: declared
   description: A person who exists on an application.
   name: Goodlord Subject API
+  phrasing_intents:
+  - id: getBotToken
+    intent: Get a JWT token for the referencing bot (deprecated)
+    question: Is there still a deprecated GET method for the referencing bot token?
+  - id: createBotToken
+    intent: Generate a JWT token for the referencing bot
+    question: How do I send a tenant down the referencing bot flow with a JWT token?
+  - id: getSubject
+    intent: Get a referencing subject
+    question: What details are stored for a referencing subject?
+  - id: patchSubject
+    intent: Update a referencing subject
+    question: Can I change the rental details of a referencing subject?
+  - id: deleteSubject
+    intent: Soft delete a referencing subject
+    question: How do I remove a referencing subject I created?
+  - id: createSubject
+    intent: Create a referencing subject on an application
+    question: How do I add a new referencing subject to an application?
+  - id: getSubjectTouchpoints
+    intent: List touchpoints for a referencing subject
+    question: What communications and interactions has a referencing subject had?
+  - id: patchSubjectOutcomeConditions
+    intent: Confirm outcome conditions for a referencing subject
+    question: How do I confirm the ID and address proof for a referencing subject?
+  phrasing_ops: 9
   slug: goodlord-subject-api
 artifact_total: 30
 asyncapis:
@@ -157,7 +338,7 @@ common:
   url: plans/goodlord-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/goodlord/capabilities/goodlord-capability-edges.yml
-  title: ''
+  title: Goodlord Business Capability Map
   type: CapabilityMap
   url: capabilities/goodlord-capability-edges.yml
 - group: other
@@ -323,6 +504,10 @@ common:
   title: ''
   type: Partners
   url: https://www.goodlord.com/about/our-partners
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.goodlord.com/platform/integrations
 - group: commercial
   title: ''
   type: Pricing
@@ -388,7 +573,7 @@ overview: 'Goodlord publishes 3 API contracts, indexed on the [APIs.io](https://
   The Goodlord catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Goodlord''s developer surface includes sandbox, API reference, getting-started guide, support, authentication, documentation, engineering blog, and 41 more developer resources.'
+  Goodlord''s developer surface includes sandbox, API reference, getting-started guide, support, authentication, documentation, engineering blog, and 42 more developer resources.'
 plans:
 - name: Goodlord Plans Pricing
   plan_count: 0
@@ -414,24 +599,24 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 61.0
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 2.05
       facet: regulatory
       mean: 16.6
-      score: 36.0
+      score: 30.3
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 55.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.98
+    uncapped: 57.34
   coverage:
     artifact_dirs: 38
     catalog_earned: 44.5
@@ -439,7 +624,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -3.7
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
@@ -461,7 +646,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.3
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -481,13 +666,13 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/goodlord/goodlord-2026-08-07T165804.png
 security:
 - kind: authentication

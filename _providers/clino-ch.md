@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.1
-  scored_at: '2026-12-12'
+  score: 15.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Free, no-sign-up remote MCP server from Clino that answers questions about employing a cleaner, nanny or carer in Switzerland with Clino''s sourced figures for all 26 cantons (documented example tools '
@@ -336,25 +340,25 @@ plans:
 - name: Clino Plans Pricing
   plan_count: 1
   slug: clino-ch-plans-pricing
-random_paper: 25
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Clino Rate Limits
   slug: clino-ch-rate-limits
 score:
   band: developing
-  composite: 43.3
+  composite: 43.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.74
+      contribution: 1.81
       facet: regulatory
       mean: 18.8
-      score: 30.4
+      score: 30.9
       weight: 0.15
     base: 41.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.28
+    uncapped: 43.36
   coverage:
     artifact_dirs: 24
     catalog_earned: 62.0
@@ -362,7 +366,7 @@ score:
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
@@ -384,7 +388,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.4
+  previous_composite: 43.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -393,9 +397,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

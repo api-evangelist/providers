@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -81,7 +85,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/clearspeed/capabilities/clearspeed-capability-edges.yml
-  title: ''
+  title: Clearspeed Business Capability Map
   type: CapabilityMap
   url: capabilities/clearspeed-capability-edges.yml
 - group: company
@@ -281,7 +285,7 @@ overview: 'Clearspeed publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   Clearspeed''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 32 more developer resources.'
-random_paper: 12
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -297,14 +301,14 @@ rules:
   slug: clearspeed-rules
 score:
   band: developing
-  composite: 53.0
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.55
+      contribution: 1.88
       facet: regulatory
       mean: 16.6
-      score: 33.6
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -314,7 +318,7 @@ score:
       weight: 0.1
     base: 51.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.01
+    uncapped: 52.34
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -322,7 +326,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.7
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -330,7 +334,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 16.7
-  previous_composite: 53.3
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,9 +350,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 33.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

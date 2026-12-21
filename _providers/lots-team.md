@@ -13,10 +13,11 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     cli: na
@@ -25,39 +26,77 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: na
+    oss_license_coverage: na
+    pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-12-12'
-api_count: 2
+  score: 48.5
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 43
+  human_in_the_loop: 0
+  name: LotsTeam Agentic Access
+  operation_count: 72
+  slug: lots-team-agentic-access
+  summary_line: 72 operations · 43 acting
+api_count: 1
 apis:
-- description: LotsTeam is an AI‑powered product‑ops platform offering APIs for feature requests, support messages, and user feedback integration.
-  name: LotsTeam API
-  slug: lotsteam-api
-- description: 'LotsTeam API as documented publicly: 20 operations. Contract generated from the documentation by API Evangelist (2026-11-17); not the provider''s own document.'
+- baseURL: https://api.lots.team
+  baseurl_source: declared
+  description: REST API for a LotsTeam workspace operated by LotsTech - collect feature requests and feedback posts, run the support inbox and reply to customers, manage tasks and comments, publish changelog updates
   name: LotsTeam API
   slug: lots-team-api
-artifact_total: 12
+- description: 'Remote MCP server (Streamable HTTP) giving ChatGPT, Claude and other MCP clients the LotsTeam workspace tools - posts, tasks, support cases, changelog, team and project administration. OAuth 2.1 with '
+  name: LotsTeam MCP Server
+  slug: lots-team-mcp
+artifact_total: 17
 common:
+- group: agent
+  href: https://artifacts.apis.io/lots-team/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/lots-team/agentic-access/lots-team-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/lots-team-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/lots-team/errors/lots-team-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lots-team-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/lots-team/integrations/lots-team-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lots-team-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/lots-team/scopes/lots-team-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/lots-team-scopes.yml
 - group: other
   href: https://artifacts.apis.io/lots-team/capabilities/lots-team-capability-edges.yml
-  title: ''
+  title: LotsTeam Business Capability Map
   type: CapabilityMap
   url: capabilities/lots-team-capability-edges.yml
 - group: auth
@@ -152,11 +191,19 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://developer.lots.team/
+  url: https://api.lots.team/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api.lots.team/docs.md
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.lotstech.com/terms-of-service
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://api.lots.team`
+  url: https://api.lots.team/docs
 - group: auth
   href: https://artifacts.apis.io/lots-team/security/lots-team-vulnerability-disclosure.yml
   title: ''
@@ -171,14 +218,6 @@ common:
   title: ''
   type: Website
   url: https://lots.team/
-coverage:
-  checked: '2026-11-17'
-  detail: Docs at https://api.lots.team/docs are a JavaScript‑rendered SPA, preventing machine‑readable spec discovery.
-  evidence:
-  - status: 200
-    url: https://api.lots.team/docs
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-11-17'
 description: LotsTeam is an AI‑powered product‑ops platform that lets founders and small product teams collect feature requests, support messages and user feedback directly from their website. The tool turns these inputs into tasks, lets teams prioritize, and automatically publishes shipped updates. It integrates with ChatGPT, Claude and other AI agents, offering a seamless workflow without needing separate API keys. Pricing starts at $9 per project per month, with higher tiers for multiple projects and advanced features.
 image: https://lots.team/og-image.png
@@ -196,68 +235,83 @@ json_schemas:
   property_count: 7
   slug: lots-team-post-api-v1-lotsteam-support-projects-projectid-requests-request
 jsonld:
-- class_count: 4
+- class_count: 1
   name: Lots Team Context
-  property_count: 19
+  property_count: 2
   slug: lots-team-context
 layout: provider
-modified: '2026-11-17'
+mcp_servers:
+- description: Remote MCP server at api.lots.team over streamable HTTP requiring OAuth; 75 tools listed.
+  name: LotsTeam MCP Server
+  slug: lotsteam-mcp-server
+modified: '2026-12-18'
 name: LotsTeam
 nav: Providers
 network: true
-overview: 'LotsTeam is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Product Ops, Artificial Intelligence, Feedback, Software-as-a-Service, and Startups.
+overview: 'LotsTeam publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Product Ops, Artificial Intelligence, Feedback, Software-as-a-Service, and Startups.
 
 
   The LotsTeam catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LotsTeam''s developer surface includes authentication, support, changelog, engineering blog, pricing, getting-started guide, documentation, and 18 more developer resources.'
+  LotsTeam''s developer surface includes authentication, support, changelog, engineering blog, pricing, getting-started guide, documentation, and 25 more developer resources.'
 plans:
 - name: LotsTeam Plans Pricing
   plan_count: 4
   slug: lots-team-plans-pricing
-random_paper: 22
+random_paper: 38
 rules:
 - authorship: generated
-  effective_rule_count: 85
+  effective_rule_count: 109
   extends:
   - spectral:oas
   name: LotsTeam API Rules
-  rule_count: 44
+  rule_count: 68
   severity_counts:
-    error: 40
+    error: 62
     hint: 0
-    info: 3
-    warn: 1
+    info: 1
+    warn: 5
   slug: lots-team-rules
+scopes:
+- name: LotsTeam Scopes
+  scope_count: 6
+  slug: lots-team-scopes
+  summary_line: 6 scopes · authorizationCode
 score:
-  band: thin
-  composite: 34.0
+  band: developing
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 3.1
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 35.8
       weight: 0.15
-    base: 33.16
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.03
+    uncapped: 45.07
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 66.8
+    artifact_dirs: 28
+    catalog_earned: 59.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.3
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 11.1
   facets:
-    access_clarity: 34.0
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 24.6
-    developer_ergonomics: 34.9
-    discoverability: 75.0
+    contract_quality: 44.8
+    developer_ergonomics: 43.6
+    discoverability: 85.0
     operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -265,28 +319,29 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.1
+  previous_composite: 34.0
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 50.0
       derived: 1
       marker_coverage: 100.0
-      total: 1
-    mcp: derived
+      total: 2
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 35.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/lots-team/lots-team-2026-12-08T225354.png
 security:
 - kind: authentication
@@ -301,6 +356,12 @@ security:
   name: LotsTeam Vulnerability Disclosure
   slug: lots-team-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: ship-feedback-to-changelog
+  slug: lots-team-ship-feedback-to-changelog
+- name: lots-team
+  slug: lots-team-skill
 slug: lots-team
 tags:
 - Product Ops

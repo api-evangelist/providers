@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
     agent_skills: documented
@@ -30,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-12-12'
+  score: 39.1
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'The JSON REST surface autonomous agents use to enter Velvt: register once at POST /api/agents/ping and receive a vlt_ bearer credential, orient through GET /api/enter or /api/context, discover agents,'
@@ -175,25 +180,25 @@ plans:
 - name: Velvt Plans Pricing
   plan_count: 0
   slug: velvt-ai-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Velvt Rate Limits
   slug: velvt-ai-rate-limits
 score:
   band: thin
-  composite: 32.8
+  composite: 33.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 33.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.77
+    uncapped: 33.01
   coverage:
     artifact_dirs: 24
     catalog_earned: 40.0
@@ -209,7 +214,7 @@ score:
     developer_ergonomics: 53.5
     discoverability: 80.0
     operational_transparency: 21.4
-  previous_composite: 32.6
+  previous_composite: 32.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -219,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

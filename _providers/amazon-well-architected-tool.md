@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-12-12'
+  score: 37.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -482,7 +486,7 @@ arazzos:
 - description: Read a workload and update its descriptive metadata and pillar priorities.
   name: Amazon Well-Architected Tool Update Workload Metadata
   slug: amazon-well-architected-tool-update-workload-metadata-workflow
-artifact_total: 920
+artifact_total: 925
 collections:
 - collection_type: postman
   name: AWS Well-Architected Tool ConsolidatedReport#Format API
@@ -680,7 +684,7 @@ common:
   url: finops/amazon-well-architected-tool-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-well-architected-tool/capabilities/amazon-well-architected-tool-capability-edges.yml
-  title: ''
+  title: Amazon Well-Architected Tool Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-well-architected-tool-capability-edges.yml
 - group: operate
@@ -696,7 +700,7 @@ common:
   type: ContributionGuide
   url: https://github.com/aws-samples/custom-lens-wa-hub/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT-0
   type: License
   url: https://github.com/aws-samples/custom-lens-wa-hub/blob/main/LICENSE
 - group: agent
@@ -730,67 +734,67 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-well-architected-tool/overview
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-annotate-lens-review-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Annotate Lens Review
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-annotate-lens-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-answer-then-milestone-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Answer then Milestone
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-answer-then-milestone-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-associate-lens-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Associate Lens to Workload
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-associate-lens-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-capture-milestone-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Capture Milestone
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-capture-milestone-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-consolidated-report-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Consolidated Report
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-consolidated-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-create-workload-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Create Workload
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-create-workload-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-improvement-plan-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Improvement Plan
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-improvement-plan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-lens-review-report-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Lens Review Report
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-lens-review-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-list-milestone-snapshots-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool List Milestone Snapshots
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-list-milestone-snapshots-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-review-lens-answer-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Review and Update a Lens Answer
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-review-lens-answer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-share-lens-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Share Custom Lens
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-share-lens-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-share-workload-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Share Workload
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-share-workload-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-well-architected-tool/arazzo/amazon-well-architected-tool-update-workload-metadata-workflow.yml
-  title: ''
+  title: Amazon Well-Architected Tool Update Workload Metadata
   type: Arazzo
   url: arazzo/amazon-well-architected-tool-update-workload-metadata-workflow.yml
 - group: start
@@ -855,6 +859,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-well-architected-tool-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-well-architected-tool/terms/amazon-well-architected-tool-terms-of-service.yml
   title: ''
@@ -1259,6 +1267,17 @@ finops:
   slug: amazon-well-architected-tool-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-well-architected-tool.png
+integrations:
+- description: Integration with AWS Trusted Advisor provides automated checks that complement manual Well-Architected review processes.
+  name: AWS Trusted Advisor
+- description: AppRegistry integration enables linking Well-Architected workloads to application metadata for richer governance context.
+  name: AWS Service Catalog AppRegistry
+- description: Organization-level sharing of workloads and custom lenses for enterprise-wide architectural governance programs.
+  name: AWS Organizations
+- description: Fine-grained access control via AWS IAM for workload sharing and reviewer management within the tool.
+  name: AWS IAM
+- description: Workloads can be associated with CloudFormation stacks for automated resource discovery and architecture documentation.
+  name: AWS CloudFormation
 json_schemas:
 - name: CreateAgentContextRequest
   property_count: 5
@@ -3414,7 +3433,7 @@ overview: 'Amazon Well-Architected Tool is listed with 22 APIs on the [APIs.io](
   The Amazon Well-Architected Tool catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Well-Architected Tool''s developer surface includes getting-started guide, authentication, developer portal, documentation, developer console, support, signup flow, and 59 more developer resources.'
+  Amazon Well-Architected Tool''s developer surface includes getting-started guide, authentication, developer portal, documentation, developer console, support, signup flow, and 60 more developer resources.'
 plans:
 - name: Amazon Well-Architected Tool Plans Pricing
   plan_count: 1
@@ -3462,14 +3481,14 @@ rules:
   slug: amazon-well-architected-tool-spectral-rules
 score:
   band: exemplar
-  composite: 70.0
+  composite: 70.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -3479,7 +3498,7 @@ score:
       weight: 0.1
     base: 67.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.95
+    uncapped: 70.16
   coverage:
     artifact_dirs: 44
     catalog_earned: 80.0
@@ -3487,7 +3506,7 @@ score:
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
@@ -3500,7 +3519,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.2
+  previous_composite: 70.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3515,9 +3534,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

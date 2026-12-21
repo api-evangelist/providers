@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -111,7 +115,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/ordo/capabilities/ordo-capability-edges.yml
-  title: ''
+  title: Ordo Business Capability Map
   type: CapabilityMap
   url: capabilities/ordo-capability-edges.yml
 - group: other
@@ -251,7 +255,7 @@ overview: 'Ordo publishes 6 API contracts, indexed on the [APIs.io](https://apis
 
 
   Ordo''s developer surface includes authentication, API reference, getting-started guide, support, and 23 more developer resources.'
-random_paper: 16
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -320,9 +324,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 26.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 1
@@ -438,7 +442,7 @@ common:
   url: vendors/bigtincan-vendors.yml
 - group: other
   href: https://artifacts.apis.io/bigtincan/capabilities/bigtincan-capability-edges.yml
-  title: ''
+  title: Bigtincan Business Capability Map
   type: CapabilityMap
   url: capabilities/bigtincan-capability-edges.yml
 - group: agent
@@ -595,7 +599,7 @@ common:
   type: Security
   url: https://www.bigtincan.com/platform/security/
 - group: operate
-  title: ''
+  title: What's New (Bigtincan Help Center)
   type: ChangeLog
   url: https://help.bigtincan.com/hc/en-us/articles/38235442565010
 - group: company
@@ -610,6 +614,10 @@ common:
   title: ''
   type: Partners
   url: https://www.bigtincan.com/company/partners/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.bigtincan.com/integrations/
 - group: learn
   title: ''
   type: YouTube
@@ -749,12 +757,12 @@ overview: 'Bigtincan publishes 2 API contracts, indexed on the [APIs.io](https:/
   The Bigtincan catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bigtincan''s developer surface includes authentication, documentation, API reference, changelog, engineering blog, pricing, signup flow, and 47 more developer resources.'
+  Bigtincan''s developer surface includes authentication, documentation, API reference, changelog, engineering blog, pricing, signup flow, and 48 more developer resources.'
 plans:
 - name: Bigtincan Plans Pricing
   plan_count: 5
   slug: bigtincan-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Bigtincan Rate Limits
@@ -779,24 +787,24 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 65.5
+  composite: 63.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 3.96
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 41.5
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 59.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.47
+    uncapped: 63.03
   coverage:
     artifact_dirs: 42
     catalog_earned: 74.8
@@ -804,7 +812,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.5
   facets:
     access_clarity: 89.4
     contract_governance: 22.0
@@ -812,7 +820,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 67.9
     operational_transparency: 45.2
-  previous_composite: 65.7
+  previous_composite: 65.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -828,13 +836,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/bigtincan/bigtincan-2026-06-20T173235.png
 security:
 - kind: authentication

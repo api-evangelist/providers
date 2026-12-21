@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-12-12'
+  score: 28.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.futuresenseai.com
@@ -99,7 +103,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/futuresenseai-com/capabilities/futuresenseai-com-capability-edges.yml
-  title: ''
+  title: FutureSense AI Business Capability Map
   type: CapabilityMap
   url: capabilities/futuresenseai-com-capability-edges.yml
 - group: design
@@ -223,17 +227,17 @@ overview: 'FutureSense AI publishes 2 API contracts, indexed on the [APIs.io](ht
 
 
   FutureSense AI''s developer surface includes engineering blog, API reference, documentation, pricing, signup flow, and 20 more developer resources.'
-random_paper: 11
+random_paper: 15
 score:
   band: thin
   composite: 31.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.85
+      contribution: 0.83
       facet: regulatory
       mean: 18.8
-      score: 24.5
+      score: 24.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -243,7 +247,7 @@ score:
       weight: 0.1
     base: 31.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.22
+    uncapped: 31.19
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -251,7 +255,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
@@ -265,7 +269,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.9
+  previous_composite: 31.2
   provenance:
     contracts:
       callable: 100.0
@@ -278,10 +282,10 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -290,7 +294,7 @@ security:
 - kind: domain-security
   name: FutureSense AI Domain Security
   slug: futuresenseai-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: FutureSense AI Vulnerability Disclosure
   slug: futuresenseai-com-vulnerability-disclosure

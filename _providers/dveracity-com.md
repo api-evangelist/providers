@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
     agent_skills: false
@@ -32,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-12-12'
+  score: 39.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.dveracity.com
@@ -188,7 +193,7 @@ finops:
 - has_sources: true
   method: derived
   name: dVeracity Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: dveracity-com-finops
   template: false
@@ -227,7 +232,7 @@ plans:
 - name: dVeracity Plans Pricing
   plan_count: 7
   slug: dveracity-com-plans-pricing
-random_paper: 19
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -248,18 +253,18 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.8
+  composite: 41.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     base: 37.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.78
+    uncapped: 41.74
   coverage:
     artifact_dirs: 23
     catalog_earned: 69.8
@@ -281,7 +286,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.9
+  previous_composite: 41.8
   provenance:
     conformance: derived
     contracts:
@@ -295,9 +300,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -311,7 +316,7 @@ security:
 - kind: domain-security
   name: dVeracity Domain Security
   slug: dveracity-com-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: dVeracity Vulnerability Disclosure
   slug: dveracity-com-vulnerability-disclosure

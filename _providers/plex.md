@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 62.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 130
   human_in_the_loop: 9
@@ -792,7 +796,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/plex/capabilities/plex-capability-edges.yml
-  title: ''
+  title: Plex Business Capability Map
   type: CapabilityMap
   url: capabilities/plex-capability-edges.yml
 - group: company
@@ -1025,7 +1029,7 @@ overview: 'Plex publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Plex''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
-random_paper: 21
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -1046,14 +1050,14 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.7
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.26
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 43.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1063,7 +1067,7 @@ score:
       weight: 0.1
     base: 54.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.68
+    uncapped: 58.18
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -1079,7 +1083,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 57.1
-  previous_composite: 57.2
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1095,9 +1099,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 43.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1111,7 +1115,7 @@ security:
 - kind: domain-security
   name: Plex Domain Security
   slug: plex-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Plex Vulnerability Disclosure
   slug: plex-vulnerability-disclosure

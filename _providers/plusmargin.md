@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the PlusMargin website at plusmargin.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate API'
@@ -160,25 +164,25 @@ plans:
 - name: PlusMargin Plans Pricing
   plan_count: 0
   slug: plusmargin-plans-pricing
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: PlusMargin Rate Limits
   slug: plusmargin-rate-limits
 score:
   band: emerging
-  composite: 11.7
+  composite: 11.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.87
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 9.3
       weight: 0.15
     base: 12.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.66
+    uncapped: 11.58
   coverage:
     artifact_dirs: 15
     catalog_earned: 32.0
@@ -201,16 +205,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 11.8
+  previous_composite: 11.7
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

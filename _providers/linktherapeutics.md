@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -26,65 +27,88 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/linktherapeutics/hosts/linktherapeutics-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/linktherapeutics-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/linktherapeutics/security/linktherapeutics-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/linktherapeutics-domain-security.yml
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/linktherapeutics
-created: '2026-12-05'
-description: 'Linktherapeutics is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+  url: https://link-therapeutics.com
+coverage:
+  checked: '2026-12-15'
+  detail: The company’s website (https://www.link-therapeutics.com) returns a static HTML page with no developer portal, API reference, or downloadable spec.
+  evidence:
+  - status: 200
+    url: https://www.link-therapeutics.com
+  reason: no-developer-program
+  state: none
+created: '2026-12-15'
+description: Linktherapeutics is a biotechnology company focused on developing innovative gene‑therapy delivery platforms. The firm aims to create next‑generation treatments for rare genetic disorders by leveraging proprietary viral vector technologies and advanced manufacturing processes. While detailed product information is limited publicly, the company positions itself at the intersection of molecular medicine and cutting‑edge delivery systems, seeking collaborations with pharmaceutical partners and research institutions to advance its pipeline.
 layout: provider
-modified: '2026-12-05'
+modified: '2026-12-15'
 name: Linktherapeutics
 nav: Providers
 network: true
-overview: Linktherapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 19
+overview: Linktherapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Biotechnology, Gene Therapy, Healthcare, Life Sciences, and Innovation.
+random_paper: 7
 score:
   band: minimal
-  composite: 0.4
+  composite: 3.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.48
       facet: regulatory
-      mean: 15.1
-      score: 0.0
+      mean: 12.1
+      score: 2.2
       weight: 0.15
-    base: 2.68
+    base: 4.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 2.98
   coverage:
-    artifact_dirs: 1
-    catalog_earned: 15.0
+    artifact_dirs: 7
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 2.6
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 44.6
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -92,26 +116,34 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
-    - owner: catalog
-      reason: never_enriched
-  provenance: null
+  previous_composite: 0.4
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/linktherapeutics/linktherapeutics-2026-12-08T224841.png
+security:
+- kind: domain-security
+  name: Linktherapeutics Domain Security
+  slug: linktherapeutics-domain-security
+  summary_line: DNSSEC
 slug: linktherapeutics
 tags:
-- Company
-website: https://equityzen.com/company/linktherapeutics
+- Biotechnology
+- Gene Therapy
+- Healthcare
+- Life Sciences
+- Innovation
+website: https://link-therapeutics.com
 ---

@@ -119,7 +119,7 @@ common:
   type: ContributionGuide
   url: https://github.com/microsoft/TypeScript/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt
 - group: auth
@@ -197,7 +197,7 @@ common:
   type: JSONStructure
   url: json-structure/typescript-diagnostic-structure.json
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/TypeScript-Maintainer-Skills
 coverage:
@@ -257,7 +257,7 @@ plans:
 - name: TypeScript Plans Pricing
   plan_count: 3
   slug: typescript-plans-pricing
-random_paper: 19
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: TypeScript Rate Limits

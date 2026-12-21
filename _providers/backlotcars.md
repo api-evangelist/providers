@@ -6,7 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
-  - '{''url'': ''https://backlotcars.com'', ''status'': 301, ''note'': ''declared website redirects to https://app.openlane.com/ — a different registrable domain (backlotcars.com -> openlane.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -27,39 +27,48 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
+- group: auth
+  href: https://artifacts.apis.io/backlotcars/security/backlotcars-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/backlotcars-domain-security.yml
 - group: company
   title: ''
   type: Website
   url: https://backlotcars.com
 - group: start
-  title: ''
+  title: OPENLANE Connect – dealer integration API
   type: DeveloperPortal
   url: https://info.openlane.eu/en/start-to-sell/openlane-connect/
 - group: company
-  title: ''
+  title: OPENLANE Insights
   type: Blog
   url: https://www.openlane.com/insights/
 - group: operate
-  title: ''
+  title: Contact OPENLANE
   type: Support
   url: https://www.openlane.com/contact-us/
 - group: start
@@ -89,30 +98,30 @@ network: true
 overview: 'Backlotcars is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automotive, Wholesale, Vehicle Auctions, and Marketplace.
 
 
-  Backlotcars'' developer surface includes engineering blog, support, signup flow, and 5 more developer resources.'
-random_paper: 13
+  Backlotcars'' developer surface includes engineering blog, support, signup flow, and 6 more developer resources.'
+random_paper: 1
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 11.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.68
+      contribution: -1.38
       facet: regulatory
       mean: 15.1
-      score: 3.9
+      score: 5.9
       weight: 0.15
     base: 12.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.94
+    uncapped: 11.24
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 19.1
     contract_governance: 0.0
@@ -120,22 +129,27 @@ score:
     developer_ergonomics: 16.3
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 11.0
+  previous_composite: 10.9
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/backlotcars/backlotcars-2026-07-25T202228.png
+security:
+- kind: domain-security
+  name: Backlotcars Domain Security
+  slug: backlotcars-domain-security
+  summary_line: TLSv1.3 · DMARC
 slug: backlotcars
 tags:
 - Company

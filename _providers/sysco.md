@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -9,6 +9,7 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -28,23 +29,27 @@ agent_readiness:
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-12-12'
+  score: 21.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -143,6 +148,15 @@ collections:
   name: Sysco Food Distribution Accounts Products API
   slug: open-sysco-products-api
 common:
+- group: start
+  href: https://artifacts.apis.io/sysco/sandbox/sysco-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/sysco-sandbox.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://studio.apollographql.com/signup?referrer=docs-content
 - group: design
   href: https://artifacts.apis.io/sysco/rules/sysco-rules.yml
   title: ''
@@ -168,11 +182,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/sysco-data-model.yml
-- group: build
-  href: https://artifacts.apis.io/sysco/cli/sysco-cli.yml
-  title: ''
-  type: CLI
-  url: cli/sysco-cli.yml
 - group: operate
   href: https://artifacts.apis.io/sysco/changelog/sysco-changelog.yml
   title: ''
@@ -254,7 +263,7 @@ common:
   url: https://www.sysco.com/blog
 - group: other
   href: https://artifacts.apis.io/sysco/capabilities/sysco-capability-edges.yml
-  title: ''
+  title: Sysco Business Capability Map
   type: CapabilityMap
   url: capabilities/sysco-capability-edges.yml
 - group: agent
@@ -313,8 +322,8 @@ coverage:
   evidence:
   - status: 200
     url: https://apic-devportal.sysco.com/
-  reason: no-machine-readable-spec
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-05-03'
 description: Sysco is the global leader in selling, marketing, and distributing food products to restaurants, healthcare and educational facilities, lodging establishments, and other foodservice customers. Sysco operates the Sysco Shop ecommerce platform (US, Canada, Bahamas) backed by an Apollo GraphQL supergraph composed of domain subgraphs for ordering, product, pricing, delivery, and accounts. Programmatic access is partner/customer-gated through the login-only APIC Developer Portal and through traditional EDI (X12) trading-partner integration; Sysco does not publish a self-serve public developer API, OpenAPI specification, or open GitHub presence.
 examples:
@@ -381,7 +390,7 @@ overview: 'Sysco publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Sysco catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sysco''s developer surface includes CLI, changelog, getting-started guide, documentation, engineering blog, authentication, and 29 more developer resources.'
+  Sysco''s developer surface includes sandbox, signup flow, changelog, getting-started guide, documentation, engineering blog, authentication, and 29 more developer resources.'
 plans:
 - name: Sysco Plans Pricing
   plan_count: 1
@@ -433,14 +442,14 @@ rules:
   slug: sysco-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -448,25 +457,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.35
+    base: 48.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.94
+    uncapped: 50.41
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 59.0
     catalog_earned_first_party: 0.0
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.2
+  delta: 1.5
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
     contract_quality: 65.7
-    developer_ergonomics: 55.2
+    developer_ergonomics: 62.2
     discoverability: 53.6
     operational_transparency: 33.3
-  previous_composite: 35.7
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -482,10 +491,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

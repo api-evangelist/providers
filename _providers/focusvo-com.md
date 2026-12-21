@@ -37,7 +37,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/focusvo-com/capabilities/focusvo-com-capability-edges.yml
-  title: ''
+  title: Focusvo Business Capability Map
   type: CapabilityMap
   url: capabilities/focusvo-com-capability-edges.yml
 - group: agent

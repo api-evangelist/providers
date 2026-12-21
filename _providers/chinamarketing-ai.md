@@ -1,23 +1,26 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
-    agentic_access: false
-    agentic_commerce: false
+    agentic_access: derived
+    agentic_commerce: platform
     auth_clarity: bearer
     cli: na
     consent_identity: false
@@ -29,31 +32,67 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
-    operation_distinctiveness: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-12-12'
-api_count: 1
+  score: 37.2
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: China Marketing AI Agentic Access
+  operation_count: 26
+  slug: chinamarketing-ai-agentic-access
+  summary_line: 26 operations
+api_count: 2
 apis:
 - baseURL: https://api.chinamarketing.ai
   baseurl_source: declared
-  description: 'Pay-per-request China market intelligence API at api.chinamarketing.ai: trend, sentiment and KOL routes, weekly signal snapshots, market-data routes and agent-first capability wrappers (brand visibili'
-  name: China Marketing AI API
-  slug: chinamarketing-ai-api
-artifact_total: 18
+  description: Pay-per-request REST API at api.chinamarketing.ai for China card spending indicators, flight schedule capacity and passenger estimates, China retail and HS8 import observations, and published CTD evid
+  name: China Marketing AI Market Data and Research API
+  slug: chinamarketing-ai-market-data-research-api
+- description: 'Remote Streamable HTTP MCP server (registry name ai.chinamarketing/intelligence) exposing the same research, retail and imports, spending and flight catalogue as tools: free discovery and listing tool'
+  name: China Marketing AI Intelligence MCP
+  slug: chinamarketing-ai-intelligence-mcp
+- description: Free remote MCP server for searching published China Trading Desk surveys, guides and forecasts on outbound travel and consumers, and reading issued outbound forecasts, in English and Simplified Chine
+  name: China Marketing AI Public Intelligence MCP
+  slug: chinamarketing-ai-public-intelligence-mcp
+- baseURL: https://www.chinamarketing.ai
+  baseurl_source: declared
+  description: Public read-only search endpoint returning Markdown passages and source URLs from approved public pages on chinamarketing.ai covering products, APTRA research and selected case studies.
+  name: China Marketing AI Site Search API
+  slug: chinamarketing-ai-site-search-api
+artifact_total: 31
 common:
+- group: agent
+  href: https://artifacts.apis.io/chinamarketing-ai/agentic-access/chinamarketing-ai-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/chinamarketing-ai-agentic-access.yml
+- group: build
+  href: https://artifacts.apis.io/chinamarketing-ai/integrations/chinamarketing-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/chinamarketing-ai-integration-edges.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.chinamarketing.ai/mcp/trust
 - group: commercial
   href: https://artifacts.apis.io/chinamarketing-ai/plans/chinamarketing-ai-plans-pricing.yml
   title: ''
@@ -109,11 +148,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/chinamarketing-ai-conformance.yml
-- group: other
-  href: https://artifacts.apis.io/chinamarketing-ai/overlays/chinamarketing-ai-openapi-generated-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/chinamarketing-ai-openapi-generated-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/chinamarketing-ai/llms/chinamarketing-ai-llms.txt
   title: ''
@@ -226,8 +260,12 @@ common:
   title: ''
   type: DataLicense
   url: data-license/chinamarketing-ai-data-license.yml
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://www.chinamarketing.ai/.well-known/api-catalog
 created: '2026-11-03'
-description: China Marketing AI ("China Marketing AI By China Trading Desk") is an intelligence and diagnostic product by China Trading Desk that helps brands, destinations, hospitality groups, agencies and commercial teams understand China-facing visibility, demand signals, conversion friction and execution readiness across China's digital ecosystem. Its self-service GEO Workspace tests how an organisation appears across major Chinese AI engines, alongside China social visibility, conversion and activation solutions, market intelligence briefings, and agent-facing surfaces including a public MCP server and developer documentation.
+description: China Marketing AI ("China Marketing AI By China Trading Desk") is an intelligence and diagnostic product by China Trading Desk that helps brands, destinations, hospitality groups and commercial teams understand China-facing demand and execution readiness. Its current agent and developer catalogue covers published CTD evidence research, China retail and import indicators, card spending indicators and flight schedule data, served over a pay-per-call REST API and remote MCP servers settled in USDC on Base via x402, alongside a free Public Intelligence MCP for published research and forecasts and a GEO Workspace for testing visibility across Chinese AI engines.
 examples:
 - key_count: 4
   name: China Marketing AI Brand Visibility Example
@@ -240,94 +278,118 @@ examples:
   slug: chinamarketing-ai-kol-shortlist-example
 image: https://www.chinamarketing.ai/CTD_Button.jpg
 json_schemas:
+- name: Assessment
+  property_count: 10
+  slug: chinamarketing-ai-assessment
 - name: Chinamarketing Ai Brand Visibility Input
   property_count: 0
   slug: chinamarketing-ai-brand-visibility-input
 - name: Chinamarketing Ai Brand Visibility Output
   property_count: 0
   slug: chinamarketing-ai-brand-visibility-output
+- name: Coverage
+  property_count: 6
+  slug: chinamarketing-ai-coverage
 - name: Chinamarketing Ai Destination Demand Input
   property_count: 0
   slug: chinamarketing-ai-destination-demand-input
 - name: Chinamarketing Ai Destination Demand Output
   property_count: 0
   slug: chinamarketing-ai-destination-demand-output
+- name: Finding
+  property_count: 6
+  slug: chinamarketing-ai-finding
 - name: Chinamarketing Ai Kol Shortlist Input
   property_count: 0
   slug: chinamarketing-ai-kol-shortlist-input
 - name: Chinamarketing Ai Kol Shortlist Output
   property_count: 0
   slug: chinamarketing-ai-kol-shortlist-output
+- name: Page
+  property_count: 5
+  slug: chinamarketing-ai-page
+- name: Pending
+  property_count: 3
+  slug: chinamarketing-ai-pending
+- name: Preview
+  property_count: 12
+  slug: chinamarketing-ai-preview
 jsonld:
-- class_count: 1
+- class_count: 10
   name: Chinamarketing Ai Context
-  property_count: 4
+  property_count: 50
   slug: chinamarketing-ai-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server for China brand visibility, destination demand, and KOL discovery workflows (provider's registry description). Paid per call with x402; no API key.
+- description: Remote MCP servers for China retail and imports, published CTD evidence research, card spending indicators and flight schedule data. The paid Intelligence server (v1.4.0) offers free discovery tools a
   name: China Marketing AI Intelligence MCP
   slug: china-marketing-ai-intelligence-mcp
-modified: '2026-11-03'
+modified: '2026-12-17'
 name: China Marketing AI
 nav: Providers
 network: true
-overview: 'China Marketing AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, China, Generative Engine Optimization, and Market Intelligence.
+overview: 'China Marketing AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Market Data and Research API, Site Search API, and 2 more. Tagged areas include Company, Marketing, China, Generative Engine Optimization, and Market Intelligence.
 
 
   The China Marketing AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  China Marketing AI''s developer surface includes authentication, documentation, pricing, signup flow, FAQ, and 32 more developer resources.'
+  China Marketing AI''s developer surface includes authentication, documentation, pricing, signup flow, FAQ, and 35 more developer resources.'
 plans:
 - name: China Marketing AI Plans Pricing
-  plan_count: 24
+  plan_count: 22
   slug: chinamarketing-ai-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: China Marketing AI Rate Limits
   slug: chinamarketing-ai-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 83
+  effective_rule_count: 95
   extends:
   - spectral:oas
   name: China Marketing AI API Rules
-  rule_count: 42
+  rule_count: 54
   severity_counts:
-    error: 40
+    error: 36
     hint: 0
-    info: 1
-    warn: 1
+    info: 4
+    warn: 14
   slug: chinamarketing-ai-rules
 score:
-  band: developing
-  composite: 40.1
+  band: strong
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.17
       facet: regulatory
-      mean: 15.1
-      score: 18.6
+      mean: 20.6
+      score: 28.4
       weight: 0.15
-    base: 39.61
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.14
+    uncapped: 54.8
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 68.8
+    artifact_dirs: 34
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 14.7
   facets:
-    access_clarity: 76.6
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 27.0
-    developer_ergonomics: 32.0
+    contract_quality: 71.5
+    developer_ergonomics: 43.6
     discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
@@ -343,29 +405,29 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.3
+  previous_composite: 40.1
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 0
       marker_coverage: 100.0
-      total: 1
+      total: 2
     mcp: first-party
     skills: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    matched_via: tags
+    regime: Securities & Market Data
+    regime_id: securities_market_data
+    score: 28.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/chinamarketing-ai/chinamarketing-ai-2026-12-08T195938.png
 security:
 - kind: authentication
@@ -375,11 +437,17 @@ security:
 - kind: domain-security
   name: China Marketing AI Domain Security
   slug: chinamarketing-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
-skill_count: 1
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
 skills:
+- name: china-evidence-research
+  slug: chinamarketing-ai-china-research
 - name: china-trends-lookup
   slug: chinamarketing-ai-china-trends-lookup
+- name: china-flight-demand
+  slug: chinamarketing-ai-flight-demand
+- name: china-spending-summary
+  slug: chinamarketing-ai-spending-summary
 slug: chinamarketing-ai
 tags:
 - Company
@@ -389,6 +457,7 @@ tags:
 - Market Intelligence
 - MCP
 - AI Agents
-- Brand Visibility
+- Market Data
+- x402
 website: https://www.chinamarketing.ai/
 ---

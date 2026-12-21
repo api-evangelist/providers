@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -74,15 +78,15 @@ common:
   type: News
   url: https://www.bluecross.ca/news/
 - group: company
-  title: ''
+  title: Association news and articles
   type: Blog
   url: https://www.bluecross.ca/news/
 - group: company
-  title: ''
+  title: WordPress RSS feed (HTTP 200, application/rss+xml)
   type: BlogRSS
   url: https://www.bluecross.ca/feed/
 - group: operate
-  title: ''
+  title: Regional office contact directory — the only published support channel
   type: Support
   url: https://www.bluecross.ca/contact/
 - group: commercial
@@ -106,42 +110,42 @@ common:
   type: Sitemap
   url: https://www.bluecross.ca/sitemap_index.xml
 - group: start
-  title: ''
+  title: Member sign-in and claims entry point (authenticated, per member plan)
   type: Login
   url: https://www.bluecross.ca/memberweb/
 - group: agent
   href: https://artifacts.apis.io/canadian-blue-cross/well-known/canadian-blue-cross-well-known.yml
-  title: ''
+  title: /.well-known/ discovery index across the association site and six member-plan hosts
   type: WellKnown
   url: well-known/canadian-blue-cross-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/canadian-blue-cross/authentication/canadian-blue-cross-authentication.yml
-  title: ''
+  title: Authentication profile — OIDC/OAuth2 member sign-in (Pacific Blue Cross); no public API auth
   type: Authentication
   url: authentication/canadian-blue-cross-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/canadian-blue-cross/scopes/canadian-blue-cross-scopes.yml
-  title: ''
+  title: Published OAuth scopes (openid, offline_access) from the Pacific Blue Cross discovery document
   type: OAuthScopes
   url: scopes/canadian-blue-cross-scopes.yml
 - group: design
   href: https://artifacts.apis.io/canadian-blue-cross/errors/canadian-blue-cross-problem-types.yml
-  title: ''
+  title: Problem types observed live (RFC 9457 problem+json and RFC 6749 OAuth errors)
   type: ErrorCatalog
   url: errors/canadian-blue-cross-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/canadian-blue-cross/conformance/canadian-blue-cross-conformance.yml
-  title: ''
+  title: Standards conformance assessed from live probes and discovery documents
   type: Conformance
   url: conformance/canadian-blue-cross-conformance.yml
 - group: design
   href: https://artifacts.apis.io/canadian-blue-cross/conventions/canadian-blue-cross-conventions.yml
-  title: ''
+  title: Cross-cutting HTTP semantics observed on the federation's public surfaces
   type: Conventions
   url: conventions/canadian-blue-cross-conventions.yml
 - group: agent
   href: https://artifacts.apis.io/canadian-blue-cross/llms/canadian-blue-cross-llms.txt
-  title: ''
+  title: Generated llms.txt — the provider publishes none
   type: LLMsTxt
   url: llms/canadian-blue-cross-llms.txt
 - group: other
@@ -177,7 +181,7 @@ overview: 'Blue Cross Canada is profiled on the [APIs.io](https://apis.io/) netw
 
 
   Blue Cross Canada''s developer surface includes product news, engineering blog, support, authentication, and 21 more developer resources.'
-random_paper: 7
+random_paper: 3
 scopes:
 - name: Blue Cross Canada Scopes
   scope_count: 2
@@ -185,18 +189,18 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: emerging
-  composite: 20.8
+  composite: 20.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.25
+      contribution: 1.51
       facet: regulatory
       mean: 16.6
-      score: 31.6
+      score: 26.7
       weight: 0.15
     base: 18.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.81
+    uncapped: 20.08
   coverage:
     artifact_dirs: 15
     catalog_earned: 27.0
@@ -204,7 +208,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -0.7
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
@@ -219,7 +223,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.9
+  previous_composite: 20.8
   provenance:
     conformance: first-party
   regulatory:
@@ -227,9 +231,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 31.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

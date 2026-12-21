@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-12-12'
+  score: 25.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Remote MCP server (streamable HTTP) that lets students and teachers connect Claude, ChatGPT or Gemini to their CoverTheGaps account to list and save homework, run daily lessons, review flashcards, cre
@@ -106,7 +110,7 @@ common:
   type: Website
   url: https://coverthegaps.com/
 - group: docs
-  title: ''
+  title: Connect Your AI Assistant (MCP)
   type: Documentation
   url: https://coverthegaps.com/agents/
 - group: company
@@ -198,7 +202,7 @@ plans:
 - name: CoverTheGaps Plans Pricing
   plan_count: 1
   slug: coverthegaps-com-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: CoverTheGaps Rate Limits
@@ -210,18 +214,18 @@ scopes:
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 29.7
+  composite: 29.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 1.28
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 26.9
       weight: 0.15
     base: 28.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.71
+    uncapped: 29.49
   coverage:
     artifact_dirs: 19
     catalog_earned: 45.0
@@ -237,7 +241,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 29.9
+  previous_composite: 29.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -246,9 +250,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

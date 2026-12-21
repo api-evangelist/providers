@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,11 +66,24 @@ apis:
   baseurl_source: declared
   description: Programmatic retrieval of licensed SDK packages and model files.
   name: Krisp SDK Distribution API
+  phrasing_intents:
+  - id: getSdkVersionDownloadUrls
+    intent: Get download URLs for an SDK version
+    question: Where do I get temporary links to download an SDK version and its models?
+  phrasing_ops: 1
   slug: krisp-sdk-distribution-api
 - baseURL: https://api.developers.krisp.ai
   baseurl_source: declared
   description: Session minting and language discovery for the real-time voice translation service.
   name: Krisp Voice Translation API
+  phrasing_intents:
+  - id: createVoiceTranslationSessionToken
+    intent: Mint a short-lived session key for voice translation
+    question: How do I get a short-lived key for the voice translation WebSocket?
+  - id: listVoiceTranslationLanguages
+    intent: List languages available for voice translation
+    question: Which languages can I translate between for voice translation?
+  phrasing_ops: 2
   slug: krisp-voice-translation-api
 artifact_total: 16
 asyncapis:
@@ -174,7 +191,7 @@ common:
   url: https://sdk-docs.krisp.ai/changelog
 - group: operate
   href: https://artifacts.apis.io/krisp/changelog/krisp-changelog.yml
-  title: ''
+  title: Krisp SDK changelog artifact
   type: ChangeLog
   url: changelog/krisp-changelog.yml
 - group: start
@@ -316,7 +333,7 @@ plans:
 - name: Krisp Price Estimates
   plan_count: 0
   slug: krisp-price-estimates
-random_paper: 21
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -332,18 +349,18 @@ rules:
   slug: krisp-rules
 score:
   band: developing
-  composite: 53.8
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.22
+      contribution: 2.28
       facet: regulatory
       mean: 17.9
-      score: 32.7
+      score: 33.1
       weight: 0.15
     base: 51.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.82
+    uncapped: 53.88
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -351,7 +368,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -359,7 +376,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 73.2
     operational_transparency: 28.6
-  previous_composite: 54.1
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -375,9 +392,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

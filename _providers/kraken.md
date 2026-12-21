@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -550,7 +554,7 @@ common:
   url: https://docs.kraken.com/exchange/api-reference/unified-websocket
 - group: other
   href: https://artifacts.apis.io/kraken/capabilities/kraken-capability-edges.yml
-  title: ''
+  title: Kraken Business Capability Map
   type: CapabilityMap
   url: capabilities/kraken-capability-edges.yml
 - group: agent
@@ -584,52 +588,52 @@ common:
   url: https://www.postman.com/kinlaneapi/kraken/overview
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-amend-open-order-workflow.yml
-  title: ''
+  title: Kraken Amend an Open Order
   type: Arazzo
   url: arazzo/kraken-amend-open-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-balance-aware-buy-workflow.yml
-  title: ''
+  title: Kraken Balance-Aware Spot Buy
   type: Arazzo
   url: arazzo/kraken-balance-aware-buy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-cancel-and-replace-order-workflow.yml
-  title: ''
+  title: Kraken Cancel and Replace a Spot Order
   type: Arazzo
   url: arazzo/kraken-cancel-and-replace-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-earn-allocate-and-confirm-workflow.yml
-  title: ''
+  title: Kraken Allocate Earn Funds and Confirm
   type: Arazzo
   url: arazzo/kraken-earn-allocate-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-fund-futures-wallet-workflow.yml
-  title: ''
+  title: Kraken Fund the Futures Wallet from Spot
   type: Arazzo
   url: arazzo/kraken-fund-futures-wallet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-futures-account-snapshot-workflow.yml
-  title: ''
+  title: Kraken Futures Account Snapshot
   type: Arazzo
   url: arazzo/kraken-futures-account-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-place-futures-order-workflow.yml
-  title: ''
+  title: Kraken Place a Futures Order
   type: Arazzo
   url: arazzo/kraken-place-futures-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-preflight-place-spot-order-workflow.yml
-  title: ''
+  title: Kraken Preflight and Place Spot Order
   type: Arazzo
   url: arazzo/kraken-preflight-place-spot-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-reconcile-trade-history-workflow.yml
-  title: ''
+  title: Kraken Reconcile Spot Trade History
   type: Arazzo
   url: arazzo/kraken-reconcile-trade-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kraken/arazzo/kraken-withdraw-funds-workflow.yml
-  title: ''
+  title: Kraken Withdraw Funds with Fee Preview
   type: Arazzo
   url: arazzo/kraken-withdraw-funds-workflow.yml
 - group: agent
@@ -654,12 +658,12 @@ common:
   url: llms/kraken-llms.txt
 - group: other
   href: https://artifacts.apis.io/kraken/overlays/kraken-spot-rest-overlay.yaml
-  title: ''
+  title: Kraken Spot REST enhancements
   type: Overlay
   url: overlays/kraken-spot-rest-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/kraken/overlays/kraken-futures-rest-overlay.yaml
-  title: ''
+  title: Kraken Futures REST enhancements
   type: Overlay
   url: overlays/kraken-futures-rest-overlay.yaml
 - group: design
@@ -694,7 +698,7 @@ common:
   url: data-model/kraken-data-model.yml
 - group: build
   href: https://artifacts.apis.io/kraken/cli/kraken-cli.yml
-  title: ''
+  title: Kraken CLI command surface
   type: CLI
   url: cli/kraken-cli.yml
 - group: company
@@ -750,63 +754,63 @@ common:
   type: GitHubOrganization
   url: https://github.com/CryptoFacilities
 - group: build
-  title: ''
+  title: Kraken Go SDK (Spot + Derivatives)
   type: SDKs
   url: https://github.com/krakenfx/api-go
 - group: build
-  title: ''
+  title: Kraken PHP API Client (Spot)
   type: SDKs
   url: https://github.com/krakenfx/kraken-api-client
 - group: build
-  title: ''
+  title: Kraken Python WebSocket Client
   type: SDKs
   url: https://github.com/krakenfx/kraken-wsclient-py
 - group: build
-  title: ''
+  title: Crypto Facilities REST v3 Python (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/REST-v3-Python
 - group: build
-  title: ''
+  title: Crypto Facilities REST v3 Java (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/REST-v3-Java
 - group: build
-  title: ''
+  title: Crypto Facilities REST v3 C# (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/REST-v3-CSharp
 - group: build
-  title: ''
+  title: Crypto Facilities REST v3 Node.js (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/REST-v3-NodeJs
 - group: build
-  title: ''
+  title: Crypto Facilities REST v3 Kotlin (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/REST-v3-kotlin
 - group: build
-  title: ''
+  title: Crypto Facilities WebSocket v1 Python (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/WebSocket-v1-Python
 - group: build
-  title: ''
+  title: Crypto Facilities WebSocket v1 C# (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/WebSocket-v1-CSharp
 - group: build
-  title: ''
+  title: Crypto Facilities WebSocket v1 Rust (Futures)
   type: SDKs
   url: https://github.com/CryptoFacilities/WebSocket-v1-Rust
 - group: build
-  title: ''
+  title: Kraken CLI (Rust, AI-native, MCP-capable)
   type: CLI
   url: https://github.com/krakenfx/kraken-cli
 - group: build
-  title: ''
+  title: Kraken CLI MCP Server (official)
   type: Tools
   url: https://github.com/krakenfx/kraken-cli
 - group: build
-  title: ''
+  title: oilst/kraken-mcp (community FastMCP server)
   type: Tools
   url: https://github.com/oilst/kraken-mcp
 - group: build
-  title: ''
+  title: Kraken Wallet (self-custody)
   type: Tools
   url: https://github.com/krakenfx/wallet
 - group: design
@@ -1973,7 +1977,7 @@ plans:
 - name: Kraken Plans Pricing
   plan_count: 8
   slug: kraken-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 16
   name: Kraken Rate Limits
@@ -2016,14 +2020,14 @@ rules:
   slug: kraken-rules
 score:
   band: exemplar
-  composite: 68.6
+  composite: 68.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.85
+      contribution: 4.13
       facet: regulatory
       mean: 20.6
-      score: 46.3
+      score: 48.1
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -2033,7 +2037,7 @@ score:
       weight: 0.1
     base: 61.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.61
+    uncapped: 68.88
   coverage:
     artifact_dirs: 48
     catalog_earned: 72.0
@@ -2041,7 +2045,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.1
+  delta: 0.3
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
@@ -2060,7 +2064,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.5
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2076,10 +2080,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 46.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 48.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

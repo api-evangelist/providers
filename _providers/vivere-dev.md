@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://vivere.dev
@@ -191,7 +195,7 @@ overview: 'Vivere is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Vivere''s developer surface includes CLI, documentation, getting-started guide, signup flow, and 15 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -207,18 +211,18 @@ rules:
   slug: vivere-dev-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 30.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.29
+      contribution: 0.05
       facet: regulatory
       mean: 12.1
-      score: 10.2
+      score: 12.4
       weight: 0.15
     base: 30.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.49
+    uncapped: 30.82
   coverage:
     artifact_dirs: 19
     catalog_earned: 57.8
@@ -240,7 +244,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.2
+  previous_composite: 30.5
   provenance:
     conformance: derived
     contracts:
@@ -254,9 +258,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -129,7 +133,7 @@ common:
   type: Eligibility
   url: eligibility/speero-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://speero.net/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -144,21 +148,21 @@ overview: 'Speero is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Speero''s developer surface includes engineering blog, support, and 17 more developer resources.'
-random_paper: 10
+random_paper: 14
 score:
   band: emerging
-  composite: 17.8
+  composite: 18.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.35
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 24.1
       weight: 0.15
     base: 17.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.77
+    uncapped: 18.45
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -166,7 +170,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.6
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
@@ -182,16 +186,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 16.5
+  previous_composite: 17.8
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -202,7 +206,7 @@ security:
 - kind: domain-security
   name: Speero Domain Security
   slug: speero-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Speero Vulnerability Disclosure
   slug: speero-vulnerability-disclosure

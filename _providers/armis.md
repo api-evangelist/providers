@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -62,62 +66,186 @@ apis:
   baseurl_source: declared
   description: The Alerts API from Armis — 1 operation(s) for alerts.
   name: Armis Alerts API
+  phrasing_intents:
+  - id: get_alerts__alert_id__get
+    intent: Get an alert by ID
+    question: How do I look up a single alert by its ID?
+  phrasing_ops: 1
   slug: armis-alerts-api
 - baseURL: https://api.armis.com/v3
   baseurl_source: declared
   description: The ARP API from Armis — 1 operation(s) for arp.
   name: Armis ARP API
+  phrasing_intents:
+  - id: post_arps_post
+    intent: Upload IP/MAC ARP records
+    question: How do I upload a CSV of IP and MAC addresses as ARP records?
+  phrasing_ops: 1
   slug: armis-arp-api
 - baseURL: https://api.armis.com/v3
   baseurl_source: declared
   description: The Assets API from Armis — 3 operation(s) for assets.
   name: Armis Assets API
+  phrasing_intents:
+  - id: post_assets__bulk_post
+    intent: Update assets in bulk
+    question: How do I update many assets at once?
+  - id: search_assets__search_post
+    intent: Search assets
+    question: Which devices match a filter?
+  - id: fields_assets__search_fields_get
+    intent: List fields for asset search
+    question: What fields can I search assets by?
+  phrasing_ops: 3
   slug: armis-assets-api
 - baseURL: https://api.armis.com/v3
   baseurl_source: declared
   description: Manage authentication of the API.
   name: Armis Authentication API
+  phrasing_intents:
+  - id: post_oauth_token_post
+    intent: Get an access token for the API
+    question: How do I get a bearer token to call the Armis API?
+  phrasing_ops: 1
   slug: armis-authentication-api
 - baseURL: https://api.armis.com/v3
   baseurl_source: declared
   description: The Boundaries API from Armis — 2 operation(s) for boundaries.
   name: Armis Boundaries API
+  phrasing_intents:
+  - id: post_settings_boundaries_post
+    intent: Create a boundary
+    question: How do I define a new boundary for my sites?
+  - id: get_settings_boundaries_get
+    intent: List boundaries
+    question: Which boundaries are defined in my settings?
+  - id: delete_settings_boundaries__boundary_id__delete
+    intent: Delete a boundary
+    question: How do I remove a boundary?
+  - id: get_settings_boundaries__boundary_id__get
+    intent: Get a boundary
+    question: What ASQ rule and sites does a boundary have?
+  - id: patch_settings_boundaries__boundary_id__patch
+    intent: Update a boundary
+    question: Can I change the name or sites of a boundary?
+  phrasing_ops: 5
   slug: armis-boundaries-api
 - baseURL: https://api.armis.com/v3
   baseurl_source: declared
   description: The Collectors API from Armis — 3 operation(s) for collectors.
   name: Armis Collectors API
+  phrasing_intents:
+  - id: get_collectors_get
+    intent: List data collectors
+    question: Which data collectors are registered in Armis?
+  - id: get_collectors__image_get
+    intent: Get a collector image download link
+    question: How do I download the image to run a collector?
+  - id: get_collectors__collector_number__get
+    intent: Get a collector by number
+    question: What is the status of a specific collector?
+  phrasing_ops: 3
   slug: armis-collectors-api
 - baseURL: https://api.armis.com/v3
   baseurl_source: declared
   description: The Data Export API from Armis — 2 operation(s) for data export.
   name: Armis Data Export API
+  phrasing_intents:
+  - id: get_data_export__entity__get
+    intent: Get the URLs of a data export
+    question: Where do I download the latest device delete events export?
+  - id: toggle_data_export__entity__patch
+    intent: Enable or disable a data export
+    question: How do I turn off the applications data export?
+  - id: enable_data_export__entity___enable_post
+    intent: Enable a data export
+    question: How do I turn on the device delete events export?
+  phrasing_ops: 3
   slug: armis-data-export-api
 - baseURL: https://api.armis.com/v3
   baseurl_source: declared
   description: The Device Custom Properties API from Armis — 2 operation(s) for device custom properties.
   name: Armis Device Custom Properties API
+  phrasing_intents:
+  - id: post_settings_device_custom_properties_post
+    intent: Create a device custom property configuration
+    question: How do I add a custom field to devices?
+  - id: get_settings_device_custom_properties_get
+    intent: List device custom property configurations
+    question: Which custom property fields are configured for devices?
+  - id: delete_settings_device_custom_properties__config_id__delete
+    intent: Delete a device custom property configuration
+    question: How do I remove a custom property from devices?
+  - id: get_settings_device_custom_properties__config_id__get
+    intent: Get a device custom property configuration
+    question: What type and allowed values does one custom property have?
+  - id: patch_settings_device_custom_properties__config_id__patch
+    intent: Update a device custom property configuration
+    question: Can I change the allowed values of an existing custom property?
+  phrasing_ops: 5
   slug: armis-device-custom-properties-api
 - baseURL: https://api.armis.com/v3
   baseurl_source: declared
   description: The Integrations API from Armis — 3 operation(s) for integrations.
   name: Armis Integrations API
+  phrasing_intents:
+  - id: get_settings_integrations_get
+    intent: List integrations
+    question: Which integrations are configured in Armis?
+  - id: post_settings_integrations_post
+    intent: Create an integration
+    question: How do I add a new integration instance?
+  - id: search_settings_integrations__search_post
+    intent: Search integrations
+    question: How do I find integrations matching a filter?
+  - id: get_settings_integrations__integration_id__get
+    intent: Get an integration
+    question: What are the settings of one integration?
+  - id: delete_settings_integrations__integration_id__delete
+    intent: Delete an integration
+    question: How do I remove an integration?
+  - id: patch_settings_integrations__integration_id__patch
+    intent: Update an integration
+    question: How do I change an integration's instance name or parameters?
+  phrasing_ops: 6
   slug: armis-integrations-api
 - baseURL: https://api.armis.com/v3
   baseurl_source: declared
   description: The Policies API from Armis — 1 operation(s) for policies.
   name: Armis Policies API
+  phrasing_intents:
+  - id: get_policies_get
+    intent: List policies
+    question: Which policies are configured in my Armis tenant?
+  phrasing_ops: 1
   slug: armis-policies-api
 - baseURL: https://api.armis.com/v3
   baseurl_source: declared
   description: The Sites API from Armis — 2 operation(s) for sites.
   name: Armis Sites API
+  phrasing_intents:
+  - id: post_settings_sites_post
+    intent: Create a site
+    question: How do I add a new site?
+  - id: get_settings_sites_get
+    intent: List sites
+    question: Which sites are configured in Armis?
+  - id: delete_settings_sites__site_id__delete
+    intent: Delete a site
+    question: How do I delete a site?
+  - id: get_settings_sites__site_id__get
+    intent: Get a site
+    question: What are the details of a site?
+  - id: patch_settings_sites__site_id__patch
+    intent: Update a site
+    question: How do I rename a site?
+  phrasing_ops: 5
   slug: armis-sites-api
 artifact_total: 38
 common:
 - group: other
   href: https://artifacts.apis.io/armis/capabilities/armis-capability-edges.yml
-  title: ''
+  title: Armis Business Capability Map
   type: CapabilityMap
   url: capabilities/armis-capability-edges.yml
 - group: agent
@@ -360,7 +488,7 @@ overview: 'Armis publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Armis'' developer surface includes documentation, engineering blog, support, authentication, CLI, API reference, changelog, and 29 more developer resources.'
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Armis Rate Limits
@@ -380,14 +508,14 @@ rules:
   slug: armis-rules
 score:
   band: strong
-  composite: 55.9
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.3
+      contribution: 3.51
       facet: regulatory
       mean: 13.3
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -395,25 +523,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.34
+    base: 53.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.93
+    uncapped: 56.27
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.4
   facets:
     access_clarity: 12.8
     contract_governance: 35.6
-    contract_quality: 83.8
+    contract_quality: 84.3
     developer_ergonomics: 58.1
     discoverability: 86.7
     operational_transparency: 40.5
-  previous_composite: 58.6
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -433,9 +561,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

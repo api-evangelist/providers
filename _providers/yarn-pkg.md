@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - description: 'The Yarn command-line interface — `yarn` — provides install, add, remove, up, run, exec, dlx, info, why, pack, rebuild, dedupe, node, bin, search, upgrade-interactive, and stage commands for managing '
@@ -99,131 +103,131 @@ common:
   type: Documentation
   url: https://yarnpkg.com/getting-started/install
 - group: docs
-  title: ''
+  title: Yarn CLI Reference
   type: Documentation
   url: https://yarnpkg.com/cli
 - group: docs
-  title: ''
+  title: Yarn Programmatic API
   type: Documentation
   url: https://yarnpkg.com/api
 - group: docs
-  title: ''
+  title: Migration Guide
   type: Documentation
   url: https://yarnpkg.com/migration/guide
 - group: docs
-  title: ''
+  title: Workspaces
   type: Documentation
   url: https://yarnpkg.com/features/workspaces
 - group: docs
-  title: ''
+  title: Plug'n'Play
   type: Documentation
   url: https://yarnpkg.com/features/pnp
 - group: docs
-  title: ''
+  title: Zero-Installs
   type: Documentation
   url: https://yarnpkg.com/features/zero-installs
 - group: docs
-  title: ''
+  title: Constraints
   type: Documentation
   url: https://yarnpkg.com/features/constraints
 - group: docs
-  title: ''
+  title: Protocols
   type: Documentation
   url: https://yarnpkg.com/features/protocols
 - group: docs
-  title: ''
+  title: Plugins
   type: Documentation
   url: https://yarnpkg.com/features/plugins
 - group: docs
-  title: ''
+  title: Editor SDKs
   type: Documentation
   url: https://yarnpkg.com/features/editor-sdks
 - group: docs
-  title: ''
+  title: .yarnrc.yml Reference
   type: Documentation
   url: https://yarnpkg.com/configuration/yarnrc
 - group: docs
-  title: ''
+  title: package.json Manifest
   type: Documentation
   url: https://yarnpkg.com/configuration/manifest
 - group: build
-  title: ''
+  title: yarnpkg/berry
   type: SourceCode
   url: https://github.com/yarnpkg/berry
 - group: build
-  title: ''
+  title: Yarn GitHub Repo
   type: GitHubOrganization
   url: https://github.com/yarnpkg/berry
 - group: build
-  title: ''
+  title: yarnpkg
   type: GitHubOrganization
   url: https://github.com/yarnpkg
 - group: commercial
-  title: ''
+  title: BSD-2-Clause License
   type: License
   url: https://github.com/yarnpkg/berry/blob/master/LICENSE.md
 - group: docs
-  title: ''
+  title: Project Governance
   type: Documentation
   url: https://github.com/yarnpkg/berry/blob/master/GOVERNANCE.md
 - group: docs
-  title: ''
+  title: Contributing Guide
   type: Documentation
   url: https://github.com/yarnpkg/berry/blob/master/CONTRIBUTING.md
 - group: build
-  title: ''
+  title: Code of Conduct
   type: CodeOfConduct
   url: https://github.com/yarnpkg/berry/blob/master/CODE_OF_CONDUCT.md
 - group: operate
-  title: ''
+  title: Releases
   type: ChangeLog
   url: https://github.com/yarnpkg/berry/releases
 - group: docs
-  title: ''
+  title: Yarn RFCs
   type: Documentation
   url: https://github.com/yarnpkg/rfcs
 - group: operate
-  title: ''
+  title: Discord
   type: Forums
   url: https://discord.gg/yarnpkg
 - group: other
-  title: ''
+  title: Open Collective
   type: Funding
   url: https://opencollective.com/yarnpkg
 - group: build
-  title: ''
+  title: setup-action
   type: GitHubAction
   url: https://github.com/yarnpkg/setup-action
 - group: build
-  title: ''
+  title: yarn on npm
   type: Package
   url: https://www.npmjs.com/package/yarn
 - group: build
-  title: ''
+  title: '@yarnpkg/core'
   type: Package
   url: https://www.npmjs.com/package/@yarnpkg/core
 - group: build
-  title: ''
+  title: '@yarnpkg/cli'
   type: Package
   url: https://www.npmjs.com/package/@yarnpkg/cli
 - group: build
-  title: ''
+  title: '@yarnpkg/pnp'
   type: Package
   url: https://www.npmjs.com/package/@yarnpkg/pnp
 - group: build
-  title: ''
+  title: '@yarnpkg/fslib'
   type: Package
   url: https://www.npmjs.com/package/@yarnpkg/fslib
 - group: build
-  title: ''
+  title: '@yarnpkg/shell'
   type: Package
   url: https://www.npmjs.com/package/@yarnpkg/shell
 - group: build
-  title: ''
+  title: '@yarnpkg/sdks'
   type: SDKs
   url: https://www.npmjs.com/package/@yarnpkg/sdks
 - group: build
-  title: ''
+  title: Monorepo Packages
   type: SourceCode
   url: https://github.com/yarnpkg/berry/tree/master/packages
 - group: commercial
@@ -282,7 +286,7 @@ overview: 'Yarn is listed with 10 APIs on the [APIs.io](https://apis.io/) networ
 
 
   Yarn''s developer surface includes developer portal, getting-started guide, documentation, changelog, and 35 more developer resources.'
-random_paper: 25
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -296,19 +300,19 @@ rules:
     warn: 3
   slug: yarn-pkg-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 26.2
+  band: emerging
+  composite: 26.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.41
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 5.7
       weight: 0.15
     base: 27.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.17
+    uncapped: 26.29
   coverage:
     artifact_dirs: 11
     catalog_earned: 59.2
@@ -316,7 +320,7 @@ score:
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 6.4
     contract_governance: 23.5
@@ -324,16 +328,16 @@ score:
     developer_ergonomics: 41.9
     discoverability: 62.5
     operational_transparency: 19.0
-  previous_composite: 26.4
+  previous_composite: 26.2
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

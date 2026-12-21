@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-12-12'
+  score: 27.8
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The University's own Shibboleth 3.x Identity Provider, entityID https://webauth.soton.ac.uk/shibboleth, asserting shibmd:Scope soton.ac.uk. Its entity descriptor is published both by the IdP itself an
@@ -262,7 +266,7 @@ plans:
 - name: University of Southampton Plans Pricing
   plan_count: 3
   slug: university-of-southampton-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: University of Southampton Rate Limits
@@ -281,18 +285,18 @@ rules:
   slug: university-of-southampton-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 33.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.03
+      contribution: 0.21
       facet: regulatory
       mean: 18.4
-      score: 18.6
+      score: 19.8
       weight: 0.15
-    base: 32.89
+    base: 32.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.92
+    uncapped: 33.15
   coverage:
     artifact_dirs: 23
     catalog_earned: 73.3
@@ -300,11 +304,11 @@ score:
     catalog_gap: 41.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.2
   facets:
     access_clarity: 48.9
     contract_governance: 3.8
-    contract_quality: 22.4
+    contract_quality: 22.6
     developer_ergonomics: 27.9
     discoverability: 71.4
     operational_transparency: 33.3
@@ -322,7 +326,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.5
+  previous_composite: 32.9
   provenance:
     conformance: first-party
     contracts:
@@ -335,9 +339,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

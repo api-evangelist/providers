@@ -1,18 +1,15 @@
 ---
 access_model:
   confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium
+  onboarding: unknown
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -31,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -257,7 +258,7 @@ common:
   type: Releases
   url: https://github.com/r-spacex/SpaceX-API/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/r-spacex/SpaceX-API/blob/master/LICENSE
 - group: agent
@@ -298,7 +299,7 @@ common:
   type: DataLicense
   url: data-license/spacex-api-data-license.yml
 created: '2024-11-07'
-description: The SpaceX API is an open-source REST API providing comprehensive data about SpaceX missions, rockets, capsules, cores, crew, launchpads, landing pads, payloads, and the Starlink satellite constellation. It offers endpoints for all past and upcoming launches, real-time mission data, and vehicle telemetry. No authentication is required.
+description: The SpaceX API is an open-source REST API that delivers extensive, publicly available data on SpaceX’s spaceflight activities. It covers a wide range of resources including missions, rockets, Dragon capsules, first‑stage cores, crew members, launch and landing pads, payloads, and the growing Starlink satellite constellation. The API provides endpoints for historical launches as well as upcoming missions, offering real‑time telemetry and detailed vehicle specifications. All data is freely accessible without authentication, enabling developers, researchers, and enthusiasts to build applications, visualizations, and analyses of SpaceX’s operations and achievements.
 examples:
 - key_count: 4
   name: SpaceX API List Launches Example
@@ -330,7 +331,7 @@ modified: '2026-10-06'
 name: SpaceX API
 nav: Providers
 network: true
-overview: 'SpaceX API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Capsules API, Cores API, Crew API, and 8 more. Tagged areas include Space, Aerospace, Launches, and SpaceX.
+overview: 'SpaceX API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Capsules API, Cores API, Crew API, and 8 more. Tagged areas include Space, Aerospace, Launches, SpaceX, and Rockets.
 
 
   The SpaceX API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -341,7 +342,7 @@ plans:
 - name: SpaceX API Plans Pricing
   plan_count: 3
   slug: spacex-api-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: SpaceX API Rate Limits
@@ -371,42 +372,42 @@ rules:
   slug: spacex-api-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 37.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.43
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 24.6
       weight: 0.15
     - against: base
-      contribution: -1.13
+      contribution: -1.22
       facet: open_source
       score: 25.0
       weight: 0.1
-    base: 36.33
+    base: 37.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.31
+    uncapped: 37.45
   coverage:
     artifact_dirs: 30
-    catalog_earned: 62.2
+    catalog_earned: 67.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.9
+    catalog_gap: 47.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.5
+  delta: 1.1
   facets:
     access_clarity: 23.4
     contract_governance: 28.0
-    contract_quality: 60.0
+    contract_quality: 60.1
     developer_ergonomics: 9.3
-    discoverability: 67.9
+    discoverability: 76.8
     operational_transparency: 35.7
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 30.8
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -421,10 +422,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -445,5 +446,7 @@ tags:
 - Aerospace
 - Launches
 - SpaceX
+- Rockets
+- Satellite
 website: https://www.spacex.com
 ---

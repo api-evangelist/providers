@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -515,7 +519,7 @@ common:
   url: https://apim-api.apic4e.faa.gov/portal/environments/DEFAULT/apis/{id}/plans
 - group: other
   href: https://artifacts.apis.io/faa/capabilities/faa-capability-edges.yml
-  title: ''
+  title: Federal Aviation Administration Business Capability Map
   type: CapabilityMap
   url: capabilities/faa-capability-edges.yml
 - group: other
@@ -564,7 +568,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/faa-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: FAA Vulnerability Disclosure Policy
   type: Security
   url: https://www.faa.gov/web_policies/vulnerability_disclosure_policy
 - group: design
@@ -583,11 +587,11 @@ common:
   type: Lifecycle
   url: lifecycle/faa-lifecycle.yml
 - group: operate
-  title: ''
+  title: FAA NMS system metrics — the only published operational dashboard for an FAA API
   type: StatusPage
   url: https://nms.aim.faa.gov/#system-metrics
 - group: operate
-  title: ''
+  title: NOTAM modernization — USNS and FNS retirement and transition schedule
   type: Deprecation
   url: https://nms.aim.faa.gov/
 - group: design
@@ -617,7 +621,7 @@ common:
   url: packages/faa-packages.yml
 - group: build
   href: https://artifacts.apis.io/faa/packages/faa-packages.yml
-  title: ''
+  title: FAA SWIM first-party Java clients (fns-client, jms-client, aixm-5.1, swim-utilities)
   type: SDKs
   url: packages/faa-packages.yml
 - group: agent
@@ -626,12 +630,12 @@ common:
   type: WellKnown
   url: well-known/faa-well-known.yml
 - group: other
-  title: ''
+  title: FAA Gravitee developer-portal catalog API (unauthenticated, machine-readable)
   type: APICatalog
   url: https://apim-api.apic4e.faa.gov/portal/environments/DEFAULT/apis
 - group: agent
   href: https://artifacts.apis.io/faa/mcp/faa-mcp.yml
-  title: ''
+  title: Candidate MCP tool manifest derived from the FAA CC0 OpenAPIs — not published by the FAA
   type: X-MCPServerCandidate
   url: mcp/faa-mcp.yml
 - group: agent
@@ -641,15 +645,15 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/faa/asyncapi/faa-swim-event-surface.yml
-  title: ''
+  title: FAA SWIM event surface (Solace JMS; no AsyncAPI published)
   type: Events
   url: asyncapi/faa-swim-event-surface.yml
 - group: docs
-  title: ''
+  title: FAA developer portal API reference (Gravitee Swagger pages)
   type: APIReference
   url: https://api.faa.gov/
 - group: start
-  title: ''
+  title: FAA Data Portal — "Get started by creating an API key"
   type: GettingStarted
   url: https://www.faa.gov/data
 - group: start
@@ -661,11 +665,11 @@ common:
   type: Support
   url: https://www.faa.gov/contact
 - group: company
-  title: ''
+  title: Cleared for Takeoff
   type: Blog
   url: https://www.faa.gov/blog/cleared_for_takeoff
 - group: build
-  title: ''
+  title: FAA SWIM
   type: GitHubOrganization
   url: https://github.com/faa-swim
 - group: commercial
@@ -673,11 +677,11 @@ common:
   type: PrivacyPolicy
   url: https://www.faa.gov/privacy/
 - group: commercial
-  title: ''
+  title: FAA Web Policies and Notices
   type: TermsOfService
   url: https://www.faa.gov/web_policies
 - group: commercial
-  title: ''
+  title: Creative Commons Zero (CC0) — declared in the ASWS and APRA OpenAPI
   type: License
   url: https://creativecommons.org/publicdomain/zero/1.0/legalcode
 - group: company
@@ -829,14 +833,14 @@ rules:
   slug: faa-rules
 score:
   band: strong
-  composite: 57.9
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.81
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -846,7 +850,7 @@ score:
       weight: 0.1
     base: 56.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.93
+    uncapped: 58.17
   coverage:
     artifact_dirs: 41
     catalog_earned: 80.8
@@ -854,7 +858,7 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.3
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -875,7 +879,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.0
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -891,9 +895,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

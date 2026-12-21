@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 64.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 206
   human_in_the_loop: 3
@@ -1357,7 +1361,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/losant/capabilities/losant-capability-edges.yml
-  title: ''
+  title: Losant Business Capability Map
   type: CapabilityMap
   url: capabilities/losant-capability-edges.yml
 - group: company
@@ -1388,119 +1392,119 @@ common:
   type: Portal
   url: https://www.losant.com/
 - group: docs
-  title: ''
+  title: Losant Documentation
   type: Documentation
   url: https://docs.losant.com/
 - group: start
-  title: ''
+  title: Getting Started Walkthrough
   type: GettingStarted
   url: https://docs.losant.com/getting-started/walkthrough/
 - group: docs
-  title: ''
+  title: REST API Overview
   type: Documentation
   url: https://docs.losant.com/rest-api/overview/
 - group: docs
-  title: ''
+  title: MQTT Specification
   type: Documentation
   url: https://docs.losant.com/mqtt/overview/
 - group: docs
-  title: ''
+  title: Losant CLI
   type: Documentation
   url: https://docs.losant.com/cli/overview/
 - group: other
-  title: ''
+  title: Losant University
   type: Education
   url: https://docs.losant.com/university/overview/
 - group: other
-  title: ''
+  title: Application Template Library
   type: Templates
   url: https://docs.losant.com/template-library/overview/
 - group: docs
-  title: ''
+  title: Workflow Lab
   type: Documentation
   url: https://docs.losant.com/workflow-lab/overview/
 - group: docs
-  title: ''
+  title: Solution Guides
   type: Guides
   url: https://docs.losant.com/guides/overview/
 - group: build
-  title: ''
+  title: Losant on GitHub
   type: SourceCode
   url: https://github.com/Losant
 - group: build
-  title: ''
+  title: Node.js / JavaScript REST Client
   type: SDKs
   url: https://github.com/Losant/losant-rest-js
 - group: build
-  title: ''
+  title: Python REST Client
   type: SDKs
   url: https://github.com/Losant/losant-rest-python
 - group: build
-  title: ''
+  title: Ruby REST Client
   type: SDKs
   url: https://github.com/Losant/losant-rest-ruby
 - group: build
-  title: ''
+  title: Node.js MQTT Client
   type: SDKs
   url: https://github.com/Losant/losant-mqtt-js
 - group: build
-  title: ''
+  title: Python MQTT Client
   type: SDKs
   url: https://github.com/Losant/losant-mqtt-python
 - group: build
-  title: ''
+  title: Ruby MQTT Client
   type: SDKs
   url: https://github.com/Losant/losant-mqtt-ruby
 - group: build
-  title: ''
+  title: Arduino MQTT Client
   type: SDKs
   url: https://github.com/Losant/losant-mqtt-arduino
 - group: build
-  title: ''
+  title: ESP-IDF (ESP32) MQTT Client
   type: SDKs
   url: https://github.com/Losant/losant-esp-idf-esp32
 - group: build
-  title: ''
+  title: Losant CLI Source
   type: CLI
   url: https://github.com/Losant/losant-cli
 - group: build
-  title: ''
+  title: Embedded Edge Agent (EEA) Examples
   type: SourceCode
   url: https://github.com/Losant/eea-examples
 - group: build
-  title: ''
+  title: Notebook Examples
   type: SourceCode
   url: https://github.com/Losant/notebook-examples
 - group: build
-  title: ''
+  title: Application Templates
   type: SourceCode
   url: https://github.com/Losant/application-templates
 - group: build
-  title: ''
+  title: Community Workflow Node Catalog
   type: SourceCode
   url: https://github.com/Losant/workflow-node-catalog
 - group: company
-  title: ''
+  title: Losant Blog
   type: Blog
   url: https://www.losant.com/blog
 - group: operate
-  title: ''
+  title: Losant Status
   type: StatusPage
   url: https://status.losant.com/
 - group: commercial
-  title: ''
+  title: Pricing (Custom / Contact Sales)
   type: Pricing
   url: https://www.losant.com/pricing
 - group: operate
-  title: ''
+  title: Contact Losant
   type: Support
   url: https://www.losant.com/contact
 - group: company
-  title: ''
+  title: Losant on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/losant/
 - group: company
-  title: ''
+  title: Losant on X
   type: Twitter
   url: https://x.com/losantiot
 - group: commercial
@@ -1535,26 +1539,26 @@ common:
   url: json-ld/losant-context.jsonld
 - group: build
   href: https://artifacts.apis.io/losant/packages/losant-packages.yml
-  title: ''
+  title: Losant first-party SDKs and packages
   type: Packages
   url: packages/losant-packages.yml
 - group: agent
   href: https://artifacts.apis.io/losant/well-known/losant-well-known.yml
-  title: ''
+  title: Losant .well-known discovery documents
   type: WellKnown
   url: well-known/losant-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/losant/mcp/losant-mcp.yml
-  title: ''
+  title: Losant MCP Server
   type: MCPServer
   url: mcp/losant-mcp.yml
 - group: agent
-  title: ''
+  title: Losant hosted MCP endpoint
   type: MCPServer
   url: https://mcp.losant.com/mcp
 - group: build
   href: https://artifacts.apis.io/losant/mcp/losant-tool-crosswalk.yml
-  title: ''
+  title: MCP tools to REST operations crosswalk
   type: ToolCrosswalk
   url: mcp/losant-tool-crosswalk.yml
 - group: agent
@@ -1568,7 +1572,7 @@ common:
   type: Conformance
   url: conformance/losant-conformance.yml
 - group: auth
-  title: ''
+  title: Losant Security Overview (SOC 2, ISO 27001)
   type: Compliance
   url: https://docs.losant.com/references/security/
 - group: design
@@ -1582,7 +1586,7 @@ common:
   type: Lifecycle
   url: lifecycle/losant-lifecycle.yml
 - group: operate
-  title: ''
+  title: Gateway Edge Agent version support and end-of-life policy
   type: Deprecation
   url: https://docs.losant.com/edge-compute/gateway-edge-agent/changelog/
 - group: auth
@@ -1596,17 +1600,17 @@ common:
   type: VulnerabilityDisclosure
   url: security/losant-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Losant security policy and vulnerability reporting
   type: Security
   url: https://github.com/Losant/losant-mcp-server/blob/main/SECURITY.md
 - group: start
   href: https://artifacts.apis.io/losant/sandbox/losant-sandbox.yml
-  title: ''
+  title: Losant Developer Sandbox and test facilities
   type: Sandbox
   url: sandbox/losant-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/losant/conventions/losant-conventions.yml
-  title: ''
+  title: Losant API conventions and reversibility
   type: Conventions
   url: conventions/losant-conventions.yml
 - group: operate
@@ -1616,7 +1620,7 @@ common:
   url: changelog/losant-changelog.yml
 - group: build
   href: https://artifacts.apis.io/losant/cli/losant-cli.yml
-  title: ''
+  title: Losant CLI command surface
   type: CLI
   url: cli/losant-cli.yml
 - group: design
@@ -1626,69 +1630,69 @@ common:
   url: data-model/losant-data-model.yml
 - group: design
   href: https://artifacts.apis.io/losant/asyncapi/losant-event-surface.yml
-  title: ''
+  title: Losant event surface - MQTT topics and application webhooks
   type: Webhooks
   url: asyncapi/losant-event-surface.yml
 - group: agent
   href: https://artifacts.apis.io/losant/skills/_index.yml
-  title: ''
+  title: Losant Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/losant/overlays/losant-application-api-overlay.yaml
-  title: ''
+  title: Application API overlay
   type: Overlay
   url: overlays/losant-application-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/losant/overlays/losant-authentication-and-account-api-overlay.yaml
-  title: ''
+  title: Authentication and Account API overlay
   type: Overlay
   url: overlays/losant-authentication-and-account-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/losant/overlays/losant-data-and-data-tables-api-overlay.yaml
-  title: ''
+  title: Data and Data Tables API overlay
   type: Overlay
   url: overlays/losant-data-and-data-tables-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/losant/overlays/losant-device-api-overlay.yaml
-  title: ''
+  title: Device API overlay
   type: Overlay
   url: overlays/losant-device-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/losant/overlays/losant-edge-and-embedded-compute-api-overlay.yaml
-  title: ''
+  title: Edge and Embedded Compute API overlay
   type: Overlay
   url: overlays/losant-edge-and-embedded-compute-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/losant/overlays/losant-enterprise-instance-api-overlay.yaml
-  title: ''
+  title: Enterprise Instance API overlay
   type: Overlay
   url: overlays/losant-enterprise-instance-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/losant/overlays/losant-experience-api-overlay.yaml
-  title: ''
+  title: Experience API overlay
   type: Overlay
   url: overlays/losant-experience-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/losant/overlays/losant-notebooks-api-overlay.yaml
-  title: ''
+  title: Notebooks API overlay
   type: Overlay
   url: overlays/losant-notebooks-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/losant/overlays/losant-workflow-engine-api-overlay.yaml
-  title: ''
+  title: Workflow Engine API overlay
   type: Overlay
   url: overlays/losant-workflow-engine-api-overlay.yaml
 - group: docs
-  title: ''
+  title: Losant REST API reference
   type: APIReference
   url: https://docs.losant.com/rest-api/overview/
 - group: build
-  title: ''
+  title: Losant on GitHub
   type: GitHubOrganization
   url: https://github.com/Losant
 - group: start
-  title: ''
+  title: Create a free Losant account
   type: SignUp
   url: https://accounts.losant.com/create-account
 - group: commercial
@@ -1700,15 +1704,15 @@ common:
   type: PrivacyPolicy
   url: https://www.losant.com/legal/privacy-policy
 - group: operate
-  title: ''
+  title: Losant Forums
   type: Community
   url: https://forums.losant.com/
 - group: start
-  title: ''
+  title: Losant
   type: DeveloperPortal
   url: https://www.losant.com/
 - group: other
-  title: ''
+  title: SUSE (acquired Losant)
   type: ParentCompany
   url: https://www.suse.com/news/suse-acquires-losant
 - group: commercial
@@ -1742,7 +1746,7 @@ common:
   type: DataLicense
   url: data-license/losant-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/losant/losant-mcp-server
 created: '2026-05-25'
@@ -1857,7 +1861,7 @@ plans:
 - name: Losant Plans Pricing
   plan_count: 4
   slug: losant-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 17
   name: Losant Rate Limits
@@ -1897,10 +1901,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1910,7 +1914,7 @@ score:
       weight: 0.1
     base: 66.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.1
+    uncapped: 76.06
   coverage:
     artifact_dirs: 48
     catalog_earned: 68.0
@@ -1942,9 +1946,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

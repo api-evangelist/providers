@@ -34,7 +34,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/commercialheatpumpcost-co-uk/capabilities/commercialheatpumpcost-co-uk-capability-edges.yml
-  title: ''
+  title: Commercial Heat Pump Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/commercialheatpumpcost-co-uk-capability-edges.yml
 - group: agent
@@ -198,7 +198,7 @@ plans:
 - name: Commercial Heat Pump Cost Plans Pricing
   plan_count: 0
   slug: commercialheatpumpcost-co-uk-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Commercial Heat Pump Cost Rate Limits

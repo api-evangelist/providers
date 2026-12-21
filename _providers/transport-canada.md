@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Transport Canada's only first-party public REST API. Returns safety-related recall records for vehicles, tires and child restraints recorded by the Defect Investigations and Recalls Division. The serv
@@ -143,15 +147,15 @@ common:
   type: PrivacyPolicy
   url: https://www.canada.ca/en/transparency/privacy.html
 - group: operate
-  title: ''
+  title: Contact Transport Canada
   type: Support
   url: https://tc.canada.ca/en/corporate-services/contact-transport-canada
 - group: company
-  title: ''
+  title: Transport Canada newsroom
   type: News
   url: https://www.canada.ca/en/transport-canada/news.html
 - group: other
-  title: ''
+  title: Acts and Regulations
   type: Regulations
   url: https://tc.canada.ca/en/corporate-services/acts-regulations
 - group: build
@@ -159,27 +163,27 @@ common:
   type: GitHubOrganization
   url: https://github.com/tc-ca
 - group: start
-  title: ''
+  title: Canadian Civil Aircraft Register (CCARCS)
   type: Registry
   url: https://wwwapps.tc.gc.ca/saf-sec-sur/2/ccarcs-riacc/RchSimp.aspx
 - group: start
-  title: ''
+  title: Civil Aviation Daily Occurrence Reporting System (CADORS)
   type: Registry
   url: https://wwwapps.tc.gc.ca/saf-sec-sur/2/cadors-screaq/
 - group: other
-  title: ''
+  title: Civil Aviation Daily Occurrence Report System
   type: Dataset
   url: https://open.canada.ca/data/en/dataset/a348c1d1-2392-4595-b5e2-c6a244a7e87f
 - group: other
-  title: ''
+  title: Air Cargo Security (ACS) Program - Members List
   type: Dataset
   url: https://open.canada.ca/data/en/dataset/d9391250-c2fa-47ed-9216-aa38eb449aaf
 - group: other
-  title: ''
+  title: Drone Flight School
   type: Dataset
   url: https://open.canada.ca/data/en/dataset/de913542-af6f-418c-b63f-77bcf2c72393
 - group: docs
-  title: ''
+  title: Open Government CKAN Action API
   type: Documentation
   url: https://open.canada.ca/en/access-our-application-programming-interface-api
 - group: commercial
@@ -205,21 +209,21 @@ overview: 'Transport Canada is listed with 3 APIs on the [APIs.io](https://apis.
 
 
   Transport Canada''s developer surface includes authentication, documentation, support, product news, and 26 more developer resources.'
-random_paper: 26
+random_paper: 10
 score:
   band: emerging
   composite: 22.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.8
+      contribution: 0.81
       facet: regulatory
       mean: 13.3
-      score: 18.6
+      score: 18.7
       weight: 0.15
     base: 21.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.05
+    uncapped: 22.07
   coverage:
     artifact_dirs: 17
     catalog_earned: 40.0
@@ -227,7 +231,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 23.4
     contract_governance: 4.5
@@ -242,7 +246,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.2
+  previous_composite: 22.1
   provenance:
     conformance: derived
   regulatory:
@@ -250,9 +254,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -267,7 +271,7 @@ security:
 - kind: domain-security
   name: Transport Canada Domain Security
   slug: transport-canada-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: transport-canada
 tags:
 - Travel

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 2
@@ -413,12 +417,7 @@ apis:
   description: The Recovery Points API from Azure Backup — 5 operation(s) for recovery points.
   name: Azure Backup Recovery Points API
   slug: microsoft-azure-backup-recovery-points-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Vaults operations
-  name: Azure Backup Vaults API
-  slug: microsoft-azure-backup-vaults-api
-artifact_total: 178
+artifact_total: 177
 collections:
 - collection_type: open
   name: Azure Backup REST Operations API
@@ -432,7 +431,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-backup/capabilities/microsoft-azure-backup-capability-edges.yml
-  title: ''
+  title: Azure Backup Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-backup-capability-edges.yml
 - group: design
@@ -946,7 +945,7 @@ modified: '2026-05-19'
 name: Azure Backup
 nav: Providers
 network: true
-overview: 'Azure Backup publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 72 APIs, including Azure Backup Job Resources API, Azure Backup Recovery Point Resources API, Backup Engines API, and 69 more. Tagged areas include Backup, Data Protection, Disaster Recovery, and Recovery Services.
+overview: 'Azure Backup publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 71 APIs, including Azure Backup Job Resources API, Azure Backup Recovery Point Resources API, Backup Engines API, and 68 more. Tagged areas include Backup, Data Protection, Disaster Recovery, and Recovery Services.
 
 
   The Azure Backup catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -982,14 +981,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 69.1
+  composite: 69.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -999,9 +998,9 @@ score:
       weight: 0.1
     base: 63.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.12
+    uncapped: 69.24
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 76.8
     catalog_earned_first_party: 24.0
     catalog_gap: 38.3
@@ -1015,7 +1014,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 67.9
     operational_transparency: 71.4
-  previous_composite: 69.0
+  previous_composite: 69.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1023,7 +1022,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 73
+      total: 71
     mcp: derived
     skills: derived
   regulatory:
@@ -1031,9 +1030,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

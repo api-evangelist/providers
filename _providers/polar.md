@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -537,7 +541,7 @@ common:
   url: https://www.polar.com/
 - group: other
   href: https://artifacts.apis.io/polar/capabilities/polar-capability-edges.yml
-  title: ''
+  title: Polar Business Capability Map
   type: CapabilityMap
   url: capabilities/polar-capability-edges.yml
 - group: agent
@@ -566,103 +570,103 @@ common:
   type: OAuthScopes
   url: scopes/polar-scopes.yml
 - group: start
-  title: ''
+  title: Polar
   type: Portal
   url: https://www.polar.com/en
 - group: start
-  title: ''
+  title: Polar Developers
   type: Portal
   url: https://www.polar.com/en/developers
 - group: start
-  title: ''
+  title: Polar API for Business
   type: Portal
   url: https://www.polar.com/en/business/api
 - group: docs
-  title: ''
+  title: AccessLink API Documentation
   type: Documentation
   url: https://www.polar.com/accesslink-api/
 - group: docs
-  title: ''
+  title: TeamPro API Documentation
   type: Documentation
   url: https://www.polar.com/teampro-api/
 - group: start
-  title: ''
+  title: AccessLink Partner Admin Console
   type: Signup
   url: https://admin.polaraccesslink.com/
 - group: build
-  title: ''
+  title: Polar SDK
   type: SDKs
   url: https://www.polar.com/en/business/sdk
 - group: build
-  title: ''
+  title: Polar Official GitHub
   type: GitHubOrganization
   url: https://github.com/polarofficial
 - group: build
-  title: ''
+  title: Polar BLE SDK
   type: SDKs
   url: https://github.com/polarofficial/polar-ble-sdk
 - group: build
-  title: ''
+  title: AccessLink Python Example
   type: CodeExamples
   url: https://github.com/polarofficial/accesslink-example-python
 - group: build
-  title: ''
+  title: Mobile App Starter for Polar Sensors
   type: CodeExamples
   url: https://github.com/polarofficial/create-mobile-app-for-polar-sensors
 - group: start
-  title: ''
+  title: Polar Flow
   type: Portal
   url: https://flow.polar.com/
 - group: operate
-  title: ''
+  title: Polar Support
   type: Support
   url: https://support.polar.com/en
 - group: docs
-  title: ''
+  title: Compatible Apps
   type: Documentation
   url: https://www.polar.com/en/compatible-apps
 - group: company
-  title: ''
+  title: Research Collaboration
   type: Partners
   url: https://www.polar.com/en/science/collaborate-with-us
 - group: commercial
-  title: ''
+  title: AccessLink Limited License Agreement
   type: TermsOfService
   url: https://www.polar.com/en/legal/polar-api-agreement
 - group: commercial
-  title: ''
+  title: Privacy Notice
   type: PrivacyPolicy
   url: https://www.polar.com/en/legal/privacy-notice
 - group: commercial
-  title: ''
+  title: Legal
   type: TermsOfService
   url: https://www.polar.com/en/legal
 - group: company
-  title: ''
+  title: Polar on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/polar-electro
 - group: company
-  title: ''
+  title: Polar on X
   type: Twitter
   url: https://twitter.com/PolarGlobal
 - group: learn
-  title: ''
+  title: Polar on YouTube
   type: YouTube
   url: https://www.youtube.com/user/PolarGlobalOfficial
 - group: company
-  title: ''
+  title: Polar on Facebook
   type: Facebook
   url: https://www.facebook.com/polarglobal
 - group: company
-  title: ''
+  title: Polar on Instagram
   type: Instagram
   url: https://www.instagram.com/polarglobal/
 - group: company
-  title: ''
+  title: Polar Blog
   type: Blog
   url: https://www.polar.com/blog/
 - group: docs
-  title: ''
+  title: Polar Products
   type: Documentation
   url: https://www.polar.com/en/products
 - group: commercial
@@ -879,7 +883,7 @@ overview: 'Polar publishes 2 API contracts, indexed on the [APIs.io](https://api
 
 
   Polar''s developer surface includes authentication, developer portal, documentation, signup flow, code examples, support, YouTube channel, and 46 more developer resources.'
-random_paper: 10
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -900,14 +904,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 53.8
+  composite: 53.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.81
+      contribution: 3.18
       facet: regulatory
       mean: 12.1
-      score: 37.5
+      score: 33.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -915,21 +919,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.68
+    base: 50.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.78
+    uncapped: 53.38
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.7
+  delta: -0.4
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 72.8
+    contract_quality: 73.7
     developer_ergonomics: 45.9
     discoverability: 67.9
     operational_transparency: 28.6
@@ -944,7 +948,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.1
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -953,7 +957,7 @@ score:
       derived: 0
       marker_coverage: 78.9
       total: 19
-    mcp: derived
+    mcp: unknown
     skills: derived
   regulatory:
     applies: true
@@ -964,10 +968,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 37.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

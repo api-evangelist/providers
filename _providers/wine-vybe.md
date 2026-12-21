@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'The Wine Vybe Wine API provides access to thousands of wines with data including wine regions, grape varieties, tasting notes, food pairing recommendations, awards, producer details, and custom taste '
@@ -82,31 +86,31 @@ common:
   type: DomainSecurity
   url: security/wine-vybe-domain-security.yml
 - group: company
-  title: ''
+  title: Wine Vybe
   type: Website
   url: https://winevybe.com/
 - group: docs
-  title: ''
+  title: Wine API Documentation
   type: Documentation
   url: https://winevybe.com/wine-api/
 - group: docs
-  title: ''
+  title: Beer API Documentation
   type: Documentation
   url: https://winevybe.com/beer-api/
 - group: start
-  title: ''
+  title: Wine Vybe APIs Portal
   type: Portal
   url: https://winevybe.com/apis/
 - group: other
-  title: ''
+  title: Wine Vybe on RapidAPI
   type: RapidAPI
   url: https://rapidapi.com/user/winevybe
 - group: design
-  title: ''
+  title: Wine Vybe JSON-LD Context
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/wine-vybe/refs/heads/main/json-ld/wine-vybe-context.jsonld
 - group: design
-  title: ''
+  title: Wine Vybe Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/wine-vybe/refs/heads/main/vocabulary/wine-vybe-vocabulary.yml
 created: '2026-03-16'
@@ -162,7 +166,7 @@ plans:
 - name: Wine Vybe Plans Pricing
   plan_count: 3
   slug: wine-vybe-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Wine Vybe Rate Limits
@@ -181,18 +185,18 @@ rules:
   slug: wine-vybe-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 21.2
+  composite: 21.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.41
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 5.7
       weight: 0.15
     base: 22.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.17
+    uncapped: 21.29
   coverage:
     artifact_dirs: 13
     catalog_earned: 62.2
@@ -200,7 +204,7 @@ score:
     catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 6.4
     contract_governance: 23.5
@@ -208,16 +212,16 @@ score:
     developer_ergonomics: 20.9
     discoverability: 62.5
     operational_transparency: 7.1
-  previous_composite: 21.3
+  previous_composite: 21.2
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

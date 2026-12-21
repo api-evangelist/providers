@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for Viite AI platform, documented at developer.viite.ai
@@ -156,21 +160,21 @@ plans:
 - name: Viite Plans Pricing
   plan_count: 10
   slug: viite-ai-plans-pricing
-random_paper: 8
+random_paper: 32
 score:
   band: thin
-  composite: 30.4
+  composite: 30.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.15
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 14.1
       weight: 0.15
     base: 30.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.41
+    uncapped: 30.62
   coverage:
     artifact_dirs: 11
     catalog_earned: 44.0
@@ -192,7 +196,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.2
+  previous_composite: 30.4
   provenance:
     mcp: unknown
   regulatory:
@@ -200,9 +204,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

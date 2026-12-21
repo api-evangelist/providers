@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: documented
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -198,15 +202,15 @@ common:
   type: Website
   url: https://geckovision.tech/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://geckovision.tech/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.geckovision.tech/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.geckovision.tech/.well-known/skills/index.json
 created: '2026-11-09'
@@ -229,7 +233,7 @@ overview: 'Gecko publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Gecko''s developer surface includes authentication, engineering blog, documentation, API reference, and 27 more developer resources.'
-random_paper: 26
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -245,14 +249,14 @@ rules:
   slug: geckovision-tech-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 41.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.53
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -262,7 +266,7 @@ score:
       weight: 0.1
     base: 40.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.89
+    uncapped: 41.01
   coverage:
     artifact_dirs: 22
     catalog_earned: 47.8
@@ -270,7 +274,7 @@ score:
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.1
   facets:
     access_clarity: 19.1
     contract_governance: 22.0
@@ -278,7 +282,7 @@ score:
     developer_ergonomics: 36.6
     discoverability: 83.9
     operational_transparency: 23.8
-  previous_composite: 42.0
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -294,9 +298,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

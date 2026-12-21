@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -62,26 +66,87 @@ apis:
   baseurl_source: declared
   description: Analyze files such as PDFs for text and features
   name: Google Cloud Vision Files API
+  phrasing_intents:
+  - id: vision.files.annotate
+    intent: Annotate images in a batch of files
+    question: How do I detect and annotate images in a PDF or TIFF file in one request?
+  - id: vision.files.asyncBatchAnnotate
+    intent: Run async annotation on a batch of files
+    question: How do I annotate many images across several PDFs asynchronously?
+  phrasing_ops: 2
   slug: google-cloud-vision-files-api
 - baseURL: https://vision.googleapis.com/v1
   baseurl_source: declared
   description: Analyze images for various features
   name: Google Cloud Vision Images API
+  phrasing_intents:
+  - id: vision.images.asyncBatchAnnotate
+    intent: Annotate many images in the background
+    question: How do I send a batch of images off for annotation and get results later?
+  - id: vision.images.annotate
+    intent: Annotate images synchronously
+    question: Can I get image annotations back right away instead of later?
+  phrasing_ops: 2
   slug: google-cloud-vision-images-api
 - baseURL: https://vision.googleapis.com
   baseurl_source: declared
   description: The Cloud Vision Locations API from Google Cloud Vision — 1 operation(s) for cloud vision locations.
   name: Google Cloud Vision Cloud Vision Locations API
+  phrasing_intents:
+  - id: vision.locations.operations.get
+    intent: Check a long-running Vision operation
+    question: Has my long-running Vision operation finished?
+  phrasing_ops: 1
   slug: google-cloud-vision-locations-api
 - baseURL: https://vision.googleapis.com
   baseurl_source: declared
   description: The Cloud Vision Operations API from Google Cloud Vision — 3 operation(s) for cloud vision operations.
   name: Google Cloud Vision Cloud Vision Operations API
+  phrasing_intents:
+  - id: vision.operations.get
+    intent: Get a long-running operation
+    question: How do I check the result of a long-running operation?
+  - id: vision.operations.delete
+    intent: Delete a long-running operation
+    question: Can I delete a long-running operation I no longer care about?
+  - id: vision.operations.cancel
+    intent: Cancel a long-running operation
+    question: How do I cancel a long-running operation that is still running?
+  - id: vision.operations.list
+    intent: List long-running operations
+    question: Which long-running operations have I started?
+  phrasing_ops: 4
   slug: google-cloud-vision-operations-api
 - baseURL: https://vision.googleapis.com
   baseurl_source: declared
   description: The Cloud Vision Projects API from Google Cloud Vision — 21 operation(s) for cloud vision projects.
   name: Google Cloud Vision Cloud Vision Projects API
+  phrasing_intents:
+  - id: vision.projects.operations.get
+    intent: Get a long-running operation
+    question: How do I check the status of a long-running operation?
+  - id: vision.projects.locations.products.delete
+    intent: Delete a product and its images
+    question: How do I permanently remove a product and all its reference images?
+  - id: vision.projects.locations.products.patch
+    intent: Update a product's name, description or labels
+    question: Can I rename a product or change its description?
+  - id: vision.projects.locations.products.get
+    intent: Get a product
+    question: How do I look up a product by its ID?
+  - id: vision.projects.locations.products.purge
+    intent: Delete all products in a product set
+    question: How do I delete every product in a product set?
+  - id: vision.projects.locations.products.list
+    intent: List products in a location
+    question: Which products exist in a given location?
+  - id: vision.projects.locations.products.create
+    intent: Create a product
+    question: How do I add a new product to a product set?
+  - id: vision.projects.locations.products.referenceImages.list
+    intent: List reference images of a product
+    question: Which reference images belong to a product?
+  phrasing_ops: 29
   slug: google-cloud-vision-projects-api
 artifact_total: 26
 collections:
@@ -215,7 +280,7 @@ common:
   url: packages/google-cloud-vision-packages.yml
 - group: other
   href: https://artifacts.apis.io/google-cloud-vision/capabilities/google-cloud-vision-capability-edges.yml
-  title: ''
+  title: Google Cloud Vision Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-vision-capability-edges.yml
 - group: commercial
@@ -311,6 +376,10 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/json-ld.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: company
   title: ''
   type: Blog
@@ -352,12 +421,12 @@ overview: 'Google Cloud Vision is listed with 5 APIs on the [APIs.io](https://ap
   The Google Cloud Vision catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Vision''s developer surface includes sandbox, CLI, changelog, authentication, developer portal, getting-started guide, documentation, and 40 more developer resources.'
+  Google Cloud Vision''s developer surface includes sandbox, CLI, changelog, authentication, developer portal, getting-started guide, documentation, and 41 more developer resources.'
 plans:
 - name: Google Cloud Vision Plans Pricing
   plan_count: 6
   slug: google-cloud-vision-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 11
   name: Google Cloud Vision Rate Limits
@@ -393,14 +462,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 74.3
+  composite: 74.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.49
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -410,15 +479,15 @@ score:
       weight: 0.1
     base: 71.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.29
+    uncapped: 74.45
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 89.2
     catalog_earned_first_party: 24.0
     catalog_gap: 25.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -426,7 +495,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 89.3
     operational_transparency: 78.6
-  previous_composite: 73.7
+  previous_composite: 74.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -442,9 +511,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

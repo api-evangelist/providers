@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Prestige Consumer Healthcare API provides access to platform services and data for enterprise integration and automation.
@@ -101,7 +105,7 @@ plans:
 - name: Prestige Consumer Healthcare Plans Pricing
   plan_count: 1
   slug: prestige-consumer-healthcare-plans-pricing
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 1
   name: Prestige Consumer Healthcare Rate Limits
@@ -112,14 +116,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.25
+      contribution: -2.3
       facet: regulatory
       mean: 20.6
-      score: 5.6
+      score: 5.3
       weight: 0.15
     base: 9.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 6.8
+    uncapped: 6.76
   coverage:
     artifact_dirs: 6
     catalog_earned: 36.0
@@ -142,9 +146,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 5.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

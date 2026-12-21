@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 2
@@ -58,17 +62,54 @@ apis:
   conformant_ops: 2
   description: The Агент API from apihubs-ru — 57 operation(s) for агент.
   name: apihubs-ru Агент API
+  phrasing_intents:
+  - id: AgentController_visibility
+    intent: Check agent visibility
+    question: Is my agent currently visible to users?
+  - id: AgentController_getSettings
+    intent: Get agent settings
+    question: What settings are configured for my agent?
+  - id: AgentController_putSettings
+    intent: Update agent settings
+    question: How do I change the agent's settings?
+  - id: AgentController_projectList
+    intent: List agent projects
+    question: Which agent projects do I have?
+  - id: AgentController_projectCreate
+    intent: Create an agent project
+    question: How do I create a new agent project?
+  - id: AgentController_importProjectArtifact
+    intent: Import an artifact into a project
+    question: How do I import an existing artifact into an agent project?
+  - id: AgentController_profiles
+    intent: List agent profiles
+    question: What agent profiles are available?
+  - id: AgentController_projectUpload
+    intent: Upload an asset to a project
+    question: How do I upload a file to an agent project?
+  phrasing_ops: 68
   slug: apihubs-ru-default-api
 - baseURL: https://api.apihubs.ru
   baseurl_source: declared
   description: The LLM API from apihubs-ru — 3 operation(s) for llm.
   name: apihubs-ru LLM API
+  phrasing_intents:
+  - id: LlmController_createChatCompletion
+    intent: Complete a chat with an LLM model
+    question: How do I send a chat message to an LLM and get a reply?
+  - id: LlmController_createMessage
+    intent: Send a message to an Anthropic Claude model
+    question: Can I send a message to a Claude model through the API?
+  - id: LlmController_listModels
+    intent: List available LLM models and token prices
+    question: Which LLM models are available and what do they cost per million tokens?
+  phrasing_ops: 3
   slug: apihubs-ru-llm-api
 artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/apihubs-ru/capabilities/apihubs-ru-capability-edges.yml
-  title: ''
+  title: apihubs-ru Business Capability Map
   type: CapabilityMap
   url: capabilities/apihubs-ru-capability-edges.yml
 - group: agent
@@ -264,7 +305,7 @@ plans:
 - name: apihubs-ru Plans Pricing
   plan_count: 0
   slug: apihubs-ru-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: apihubs-ru Rate Limits
@@ -288,10 +329,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -301,15 +342,15 @@ score:
       weight: 0.1
     base: 46.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.61
+    uncapped: 46.62
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -323,7 +364,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.7
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -339,9 +380,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

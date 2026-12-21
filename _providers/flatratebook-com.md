@@ -37,7 +37,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/flatratebook-com/capabilities/flatratebook-com-capability-edges.yml
-  title: ''
+  title: FlatRateBook Business Capability Map
   type: CapabilityMap
   url: capabilities/flatratebook-com-capability-edges.yml
 - group: agent
@@ -177,7 +177,7 @@ plans:
 - name: FlatRateBook Plans Pricing
   plan_count: 2
   slug: flatratebook-com-plans-pricing
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 90

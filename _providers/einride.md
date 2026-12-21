@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-12-12'
+  score: 26.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -65,7 +69,7 @@ apis:
   slug: einride-shipmentservice-api
 - baseURL: https://api.saga.einride.tech
   baseurl_source: declared
-  description: The Authentication Service API from Einride, for authentication service.
+  description: Authentication service.
   name: Einride Authentication Service API
   slug: einride-authentication-service-api
 artifact_total: 28
@@ -121,7 +125,7 @@ common:
   url: https://www.einride.tech/press
 - group: other
   href: https://artifacts.apis.io/einride/capabilities/einride-capability-edges.yml
-  title: ''
+  title: Einride Business Capability Map
   type: CapabilityMap
   url: capabilities/einride-capability-edges.yml
 - group: other
@@ -146,7 +150,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/einride/extend/blob/master/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/einride/extend/blob/master/LICENSE
 - group: agent
@@ -343,35 +347,35 @@ overview: 'Einride publishes 4 API contracts, indexed on the [APIs.io](https://a
 
 
   Einride''s developer surface includes authentication, changelog, CLI, documentation, API reference, engineering blog, signup flow, and 37 more developer resources.'
-random_paper: 8
+random_paper: 16
 rules:
 - authorship: generated
-  effective_rule_count: 87
+  effective_rule_count: 88
   extends:
   - spectral:oas
   name: Einride API Rules
-  rule_count: 46
+  rule_count: 47
   severity_counts:
-    error: 36
+    error: 41
     hint: 0
-    info: 3
-    warn: 7
+    info: 2
+    warn: 4
   slug: einride-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 47.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.98
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 28.3
       weight: 0.15
     - against: base
-      contribution: 3.29
+      contribution: 4.07
       facet: open_source
-      score: 75.0
+      score: 82.8
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -381,15 +385,15 @@ score:
       weight: 0.1
     base: 42.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.38
+    uncapped: 47.43
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 43
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.9
+  delta: 1.0
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
@@ -407,8 +411,8 @@ score:
     - nordics
   open_source:
     applies: true
-    score: 75.0
-  previous_composite: 40.5
+    score: 82.8
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -424,10 +428,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 28.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

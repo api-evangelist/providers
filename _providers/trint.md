@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -29,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -84,7 +89,7 @@ apis:
   description: Register callbacks for transcription lifecycle events.
   name: Trint Webhooks API
   slug: trint-webhooks-api
-artifact_total: 21
+artifact_total: 22
 collections:
 - collection_type: open
   name: Trint Export API
@@ -108,13 +113,18 @@ collections:
   name: Trint API
   slug: open-trint
 common:
+- group: auth
+  href: https://artifacts.apis.io/trint/security/trint-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/trint-domain-security.yml
 - group: commercial
   title: ''
   type: Pricing
   url: https://app.trint.com/plans
 - group: other
   href: https://artifacts.apis.io/trint/capabilities/trint-capability-edges.yml
-  title: ''
+  title: Trint Business Capability Map
   type: CapabilityMap
   url: capabilities/trint-capability-edges.yml
 - group: agent
@@ -184,7 +194,7 @@ overview: 'Trint publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Trint catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Trint''s developer surface includes pricing, authentication, documentation, engineering blog, and 7 more developer resources.'
+  Trint''s developer surface includes pricing, authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
 - name: Trint Plans Pricing
   plan_count: 5
@@ -212,14 +222,14 @@ rules:
   slug: trint-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 32.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -1.02
       facet: regulatory
       mean: 15.1
-      score: 5.5
+      score: 8.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -229,15 +239,15 @@ score:
       weight: 0.1
     base: 34.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.37
+    uncapped: 32.79
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.4
   facets:
     access_clarity: 25.5
     contract_governance: 13.6
@@ -245,7 +255,7 @@ score:
     developer_ergonomics: 31.4
     discoverability: 68.3
     operational_transparency: 7.1
-  previous_composite: 34.2
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     contracts:
@@ -259,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -272,6 +282,10 @@ security:
   name: Trint Authentication
   slug: trint-authentication
   summary_line: http/apiKey · 2 schemes
+- kind: domain-security
+  name: Trint Domain Security
+  slug: trint-domain-security
+  summary_line: TLSv1.3 · DMARC
 slug: trint
 tags:
 - Audio Transcription

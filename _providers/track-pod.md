@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-12-12'
+  score: 27.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -58,41 +62,159 @@ apis:
   baseurl_source: declared
   description: The Address API from Track-POD — 1 operation(s) for address.
   name: Track-POD Address API
+  phrasing_intents:
+  - id: AddAddress
+    intent: Add or update an address
+    question: How do I add a new delivery address for a customer?
+  phrasing_ops: 1
   slug: track-pod-address-api
 - baseURL: https://api.track-pod.com
   baseurl_source: declared
   description: The Driver API from Track-POD — 3 operation(s) for driver.
   name: Track-POD Driver API
+  phrasing_intents:
+  - id: GetDriverById
+    intent: Get a driver by ID
+    question: How do I look up a driver's record by its Track-POD ID?
+  - id: DeleteDriverById
+    intent: Delete a driver by ID
+    question: How do I remove a driver from Track-POD using their ID?
+  - id: GetDriverByUsername
+    intent: Get a driver by username
+    question: How do I find a driver's record using their username?
+  - id: DeleteDriverByUsername
+    intent: Delete a driver by username
+    question: How do I delete a driver using their username?
+  - id: GetDrivers
+    intent: List all drivers
+    question: Which drivers are registered in Track-POD?
+  - id: AddDriver
+    intent: Add a new driver
+    question: How do I add a new driver with a username and password?
+  - id: UpdateDriver
+    intent: Update a driver's record
+    question: How do I change a driver's vehicle number or depot?
+  phrasing_ops: 7
   slug: track-pod-driver-api
 - baseURL: https://api.track-pod.com
   baseurl_source: declared
   description: The Order API from Track-POD — 23 operation(s) for order.
   name: Track-POD Order API
+  phrasing_intents:
+  - id: AddOrder
+    intent: Add an unscheduled order
+    question: How do I add a new delivery order without scheduling it into a route?
+  - id: UpdateOrder
+    intent: Update an unscheduled order
+    question: Can I change the delivery address on an order that's already planned into a route?
+  - id: AddOrderBulk
+    intent: Add up to 500 unscheduled orders at once
+    question: What is the maximum number of unscheduled orders I can add in one request?
+  - id: GetOrderByNumber
+    intent: Get an order by its number
+    question: What is the status of the order with a given number?
+  - id: DeleteOrderByNumber
+    intent: Delete an unscheduled order by number
+    question: Can I delete an unscheduled order that hasn't arrived yet?
+  - id: GetOrderById
+    intent: Get an order by its ID
+    question: Can I fetch an order using its unique ID from my accounting system?
+  - id: DeleteOrderById
+    intent: Delete an order by ID
+    question: Can I delete an order by its ID instead of its number?
+  - id: GetOrderByTrackId
+    intent: Get an order by its TrackId
+    question: Can I look up an order using its TrackId?
+  phrasing_ops: 27
   slug: track-pod-order-api
 - baseURL: https://api.track-pod.com
   baseurl_source: declared
   description: The Route API from Track-POD — 24 operation(s) for route.
   name: Track-POD Route API
+  phrasing_intents:
+  - id: AddRoute
+    intent: Create a delivery route
+    question: How do I create a new delivery route for a depot?
+  - id: UpdateRouteByCode
+    intent: Update a route by its code
+    question: Can I change the driver or depot on a route I already created?
+  - id: GetRouteByCode
+    intent: Get a route by its code
+    question: What orders are on a route with a given code?
+  - id: DeleteRouteByCode
+    intent: Delete a route by its code
+    question: Can I delete a route using its code?
+  - id: UpdateRouteById
+    intent: Update a route by its id
+    question: Can I edit a route's driver or vehicle using its id?
+  - id: GetRouteById
+    intent: Get a route by its internal id
+    question: What information does Track-POD return when I request a route by its numeric id?
+  - id: DeleteRouteById
+    intent: Delete a route by its internal id
+    question: How do I remove a route when I have its id and not its code?
+  - id: UpdateRouteCustomValuesByCode
+    intent: Update custom fields on a route by code
+    question: Can I add custom fields to a route when I only know its route code?
+  phrasing_ops: 28
   slug: track-pod-route-api
 - baseURL: https://api.track-pod.com
   baseurl_source: declared
   description: The Test API from Track-POD — 1 operation(s) for test.
   name: Track-POD Test API
+  phrasing_intents:
+  - id: Test
+    intent: Test authorization and rate limits
+    question: Can I check that my API key works before I start sending real requests?
+  phrasing_ops: 1
   slug: track-pod-test-api
 - baseURL: https://api.track-pod.com
   baseurl_source: declared
   description: The Vehicle API from Track-POD — 2 operation(s) for vehicle.
   name: Track-POD Vehicle API
+  phrasing_intents:
+  - id: GetVehicle
+    intent: Get a vehicle by ID
+    question: How do I look up a vehicle's details using its Track-POD ID?
+  - id: DeleteVehicle
+    intent: Delete a vehicle
+    question: How do I remove a vehicle from Track-POD?
+  - id: GetVehicles
+    intent: List vehicles
+    question: Which vehicles are registered in Track-POD?
+  - id: AddVehicle
+    intent: Add a vehicle
+    question: How do I add a new vehicle with a driver and depot?
+  - id: UpdateVehicle
+    intent: Update a vehicle
+    question: How do I change a vehicle's capacity or depot?
+  phrasing_ops: 5
   slug: track-pod-vehicle-api
 - baseURL: https://api.track-pod.com
   baseurl_source: declared
   description: The VehicleCheck API from Track-POD — 3 operation(s) for vehiclecheck.
   name: Track-POD VehicleCheck API
+  phrasing_intents:
+  - id: GetCheckByVehicle
+    intent: Get the latest check for a vehicle
+    question: What was the most recent vehicle check for a number?
+  - id: GetChecksByVehicle
+    intent: Get vehicle checks on a date
+    question: What checks were done on a vehicle on a specific date?
+  - id: GetVehicleChecksByDate
+    intent: List vehicle checks on a date
+    question: How do I see all vehicle checks that happened on a specific day?
+  phrasing_ops: 3
   slug: track-pod-vehiclecheck-api
 - baseURL: https://api.track-pod.com
   baseurl_source: declared
   description: The Reject Reason API from Track-POD — 1 operation(s) for reject reason.
   name: Track-POD Reject Reason API
+  phrasing_intents:
+  - id: GetRejectReasonsList
+    intent: List reasons for rejecting a POD
+    question: What rejection reasons can I use for a proof of delivery?
+  phrasing_ops: 1
   slug: track-pod-reject-reason-api
 artifact_total: 60
 collections:
@@ -150,7 +272,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/track-pod/capabilities/track-pod-capability-edges.yml
-  title: ''
+  title: Track-POD Business Capability Map
   type: CapabilityMap
   url: capabilities/track-pod-capability-edges.yml
 - group: build
@@ -192,6 +314,10 @@ common:
   title: ''
   type: Authentication
   url: https://track-pod.freshdesk.com/support/solutions/articles/103000049813-track-pod-api-integration
+- group: other
+  title: ''
+  type: Features
+  url: https://www.track-pod.com/features/
 - group: commercial
   title: ''
   type: Pricing
@@ -215,6 +341,10 @@ common:
   title: ''
   type: Webhooks
   url: https://www.track-pod.com/blog/webhooks-api-integration/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.track-pod.com/integrations/
 - group: other
   title: ''
   type: Zapier
@@ -341,7 +471,7 @@ overview: 'Track-POD publishes 1 API contract, indexed on the [APIs.io](https://
   The Track-POD catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Track-POD''s developer surface includes authentication, documentation, sandbox, getting-started guide, pricing, engineering blog, signup flow, and 22 more developer resources.'
+  Track-POD''s developer surface includes authentication, documentation, sandbox, getting-started guide, pricing, engineering blog, signup flow, and 24 more developer resources.'
 plans:
 - name: Track-POD Plans Pricing
   plan_count: 8
@@ -349,7 +479,7 @@ plans:
 - name: Track-POD Price Estimates
   plan_count: 0
   slug: track-pod-price-estimates
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Track-POD Rate Limits
@@ -380,14 +510,14 @@ rules:
   slug: track-pod-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -395,25 +525,25 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 48.62
+    base: 48.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.07
+    uncapped: 50.48
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 63.8
     contract_governance: 27.3
-    contract_quality: 58.3
+    contract_quality: 59.1
     developer_ergonomics: 47.7
     discoverability: 66.1
     operational_transparency: 14.3
-  previous_composite: 50.3
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     contracts:
@@ -426,9 +556,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -442,7 +572,7 @@ security:
 - kind: domain-security
   name: Track-POD Domain Security
   slug: track-pod-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: track-pod
 tags:
 - Delivery

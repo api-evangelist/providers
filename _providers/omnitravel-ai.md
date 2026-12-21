@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -139,7 +143,7 @@ overview: 'OmniTravel publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   The OmniTravel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 20
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -159,14 +163,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.59
+      contribution: -1.62
       facet: regulatory
       mean: 15.1
-      score: 4.5
+      score: 4.3
       weight: 0.15
     base: 23.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.61
+    uncapped: 21.58
   coverage:
     artifact_dirs: 17
     catalog_earned: 48.8
@@ -203,9 +207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

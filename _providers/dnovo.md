@@ -12,6 +12,6 @@ layout: provider
 name: dnovo
 nav: Providers
 network: true
-random_paper: 18
+random_paper: 30
 slug: dnovo
 ---

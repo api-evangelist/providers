@@ -39,7 +39,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/homecoverhq-com/capabilities/homecoverhq-com-capability-edges.yml
-  title: ''
+  title: homecoverhq-com Business Capability Map
   type: CapabilityMap
   url: capabilities/homecoverhq-com-capability-edges.yml
 - group: agent
@@ -203,7 +203,7 @@ plans:
 - name: homecoverhq-com Plans Pricing
   plan_count: 0
   slug: homecoverhq-com-plans-pricing
-random_paper: 9
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: homecoverhq-com Rate Limits

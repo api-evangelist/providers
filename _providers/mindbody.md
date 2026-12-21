@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 3
@@ -52,7 +56,7 @@ agentic_access:
   operation_count: 154
   slug: mindbody-agentic-access
   summary_line: 154 operations · 73 acting · 3 human-in-the-loop
-api_count: 2
+api_count: 13
 apis:
 - baseURL: https://api.mindbodyonline.com
   baseurl_source: declared
@@ -554,7 +558,7 @@ common:
   url: https://www.mindbodyonline.com/business/education/blog
 - group: other
   href: https://artifacts.apis.io/mindbody/capabilities/mindbody-capability-edges.yml
-  title: ''
+  title: Mindbody Business Capability Map
   type: CapabilityMap
   url: capabilities/mindbody-capability-edges.yml
 - group: operate
@@ -592,82 +596,82 @@ common:
   url: https://www.postman.com/kinlaneapi/mindbody/overview
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-add-client-book-class-workflow.yml
-  title: ''
+  title: Mindbody Add Client and Book Class
   type: Arazzo
   url: arazzo/mindbody-add-client-book-class-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-book-appointment-workflow.yml
-  title: ''
+  title: Mindbody Book Appointment
   type: Arazzo
   url: arazzo/mindbody-book-appointment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-browse-services-checkout-workflow.yml
-  title: ''
+  title: Mindbody Browse Services and Checkout
   type: Arazzo
   url: arazzo/mindbody-browse-services-checkout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-checkout-cart-confirm-sale-workflow.yml
-  title: ''
+  title: Mindbody Checkout Cart and Confirm Sale
   type: Arazzo
   url: arazzo/mindbody-checkout-cart-confirm-sale-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-client-arrival-checkin-workflow.yml
-  title: ''
+  title: Mindbody Client Arrival Check-In
   type: Arazzo
   url: arazzo/mindbody-client-arrival-checkin-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-client-membership-review-workflow.yml
-  title: ''
+  title: Mindbody Client Membership Review
   type: Arazzo
   url: arazzo/mindbody-client-membership-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-client-visit-history-workflow.yml
-  title: ''
+  title: Mindbody Client Visit History
   type: Arazzo
   url: arazzo/mindbody-client-visit-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-enroll-client-in-program-workflow.yml
-  title: ''
+  title: Mindbody Enroll Client in Program
   type: Arazzo
   url: arazzo/mindbody-enroll-client-in-program-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-find-client-purchases-workflow.yml
-  title: ''
+  title: Mindbody Find Client Purchases
   type: Arazzo
   url: arazzo/mindbody-find-client-purchases-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-issue-token-list-clients-workflow.yml
-  title: ''
+  title: Mindbody Issue User Token and List Clients
   type: Arazzo
   url: arazzo/mindbody-issue-token-list-clients-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-log-client-contact-workflow.yml
-  title: ''
+  title: Mindbody Log Client Contact
   type: Arazzo
   url: arazzo/mindbody-log-client-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-resolve-site-list-classes-workflow.yml
-  title: ''
+  title: Mindbody Resolve Site and List Classes
   type: Arazzo
   url: arazzo/mindbody-resolve-site-list-classes-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-schedule-items-by-location-workflow.yml
-  title: ''
+  title: Mindbody Schedule Items by Location
   type: Arazzo
   url: arazzo/mindbody-schedule-items-by-location-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-session-type-book-appointment-workflow.yml
-  title: ''
+  title: Mindbody Session Type Book Appointment
   type: Arazzo
   url: arazzo/mindbody-session-type-book-appointment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-staff-class-schedule-workflow.yml
-  title: ''
+  title: Mindbody Staff Class Schedule
   type: Arazzo
   url: arazzo/mindbody-staff-class-schedule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindbody/arazzo/mindbody-staff-schedule-lookup-workflow.yml
-  title: ''
+  title: Mindbody Staff Schedule Lookup
   type: Arazzo
   url: arazzo/mindbody-staff-schedule-lookup-workflow.yml
 - group: company
@@ -4067,7 +4071,7 @@ modified: '2026-10-06'
 name: Mindbody
 nav: Providers
 network: true
-overview: 'Mindbody publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Appointment API, Class API, Client API, and 10 more. Tagged areas include Fitness, Wellness, Beauty, Scheduling, and Booking.
+overview: 'Mindbody is listed with 13 APIs on the [APIs.io](https://apis.io/) network, including Appointment API, Class API, Client API, and 10 more. Tagged areas include Fitness, Wellness, Beauty, Scheduling, and Booking.
 
 
   The Mindbody catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -4129,14 +4133,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.4
+  composite: 72.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 3.79
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 40.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -4144,23 +4148,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.51
+    base: 69.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.42
+    uncapped: 72.78
   coverage:
     artifact_dirs: 41
-    catalog_earned: 84.0
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 31.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.4
+  delta: 2.4
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 76.9
+    contract_quality: 83.5
     developer_ergonomics: 75.0
-    discoverability: 67.9
+    discoverability: 73.2
     operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -4173,7 +4177,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.0
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4189,10 +4193,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 40.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

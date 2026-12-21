@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.0
-  scored_at: '2026-12-12'
+  score: 52.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 4
@@ -101,7 +105,7 @@ artifact_total: 41
 common:
 - group: other
   href: https://artifacts.apis.io/getsocialclaw-com/capabilities/getsocialclaw-com-capability-edges.yml
-  title: ''
+  title: SocialClaw Business Capability Map
   type: CapabilityMap
   url: capabilities/getsocialclaw-com-capability-edges.yml
 - group: agent
@@ -331,7 +335,7 @@ plans:
 - name: SocialClaw Plans Pricing
   plan_count: 3
   slug: getsocialclaw-com-plans-pricing
-random_paper: 6
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -347,14 +351,14 @@ rules:
   slug: getsocialclaw-com-rules
 score:
   band: strong
-  composite: 54.3
+  composite: 54.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -364,7 +368,7 @@ score:
       weight: 0.1
     base: 54.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.29
+    uncapped: 54.47
   coverage:
     artifact_dirs: 26
     catalog_earned: 74.8
@@ -380,7 +384,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 14.3
-  previous_composite: 54.1
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -396,9 +400,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -34,7 +34,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/concretepumpinghire-co-uk/capabilities/concretepumpinghire-co-uk-capability-edges.yml
-  title: ''
+  title: Concrete Pumping Hire Business Capability Map
   type: CapabilityMap
   url: capabilities/concretepumpinghire-co-uk-capability-edges.yml
 - group: agent
@@ -202,7 +202,7 @@ plans:
 - name: Concrete Pumping Hire Plans Pricing
   plan_count: 0
   slug: concretepumpinghire-co-uk-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Concrete Pumping Hire Rate Limits

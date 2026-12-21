@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The Beamer REST API provides programmatic access to changelog posts, user management, segmentation, and notification feeds. Key endpoints include unread count retrieval, post creation and management, '
@@ -109,6 +113,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.getbeamer.com
+- group: build
+  title: Make (Integromat) Integration
+  type: Integrations
+  url: https://apps.make.com/beamer
 - group: start
   title: ''
   type: DeveloperPortal
@@ -252,7 +260,7 @@ overview: 'Beamer is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Beamer catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Beamer''s developer surface includes engineering blog, documentation, getting-started guide, support, pricing, signup flow, changelog, and 25 more developer resources.'
+  Beamer''s developer surface includes engineering blog, documentation, getting-started guide, support, pricing, signup flow, changelog, and 26 more developer resources.'
 plans:
 - name: Beamer Plans Pricing
   plan_count: 11
@@ -260,25 +268,25 @@ plans:
 - name: Beamer Price Estimates
   plan_count: 0
   slug: beamer-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: Beamer Rate Limits
   slug: beamer-rate-limits
 score:
   band: strong
-  composite: 59.7
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     base: 56.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.66
+    uncapped: 60.03
   coverage:
     artifact_dirs: 31
     catalog_earned: 64.0
@@ -286,7 +294,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 97.9
     contract_governance: 0.0
@@ -294,7 +302,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 73.2
     operational_transparency: 78.6
-  previous_composite: 59.9
+  previous_composite: 59.7
   provenance:
     conformance: derived
     mcp: derived
@@ -307,9 +315,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

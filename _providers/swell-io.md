@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-12-12'
+  score: 25.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 1
@@ -829,7 +833,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/swell-io/capabilities/swell-io-capability-edges.yml
-  title: ''
+  title: Swell Business Capability Map
   type: CapabilityMap
   url: capabilities/swell-io-capability-edges.yml
 - group: agent
@@ -853,67 +857,67 @@ common:
   url: https://www.postman.com/kinlaneapi/swell/overview
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-apply-coupon-to-cart-workflow.yml
-  title: ''
+  title: Swell Create Cart and Apply Coupon
   type: Arazzo
   url: arazzo/swell-io-apply-coupon-to-cart-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-build-cart-convert-order-workflow.yml
-  title: ''
+  title: Swell Build Cart and Convert to Order
   type: Arazzo
   url: arazzo/swell-io-build-cart-convert-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-cancel-subscription-workflow.yml
-  title: ''
+  title: Swell Find and Cancel Active Subscription
   type: Arazzo
   url: arazzo/swell-io-cancel-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-capture-refund-payment-workflow.yml
-  title: ''
+  title: Swell Capture and Refund Payment
   type: Arazzo
   url: arazzo/swell-io-capture-refund-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-categorize-product-workflow.yml
-  title: ''
+  title: Swell Create Category and Product
   type: Arazzo
   url: arazzo/swell-io-categorize-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-create-product-workflow.yml
-  title: ''
+  title: Swell Create and Verify Product
   type: Arazzo
   url: arazzo/swell-io-create-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-create-subscription-workflow.yml
-  title: ''
+  title: Swell Create and Verify Subscription
   type: Arazzo
   url: arazzo/swell-io-create-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-find-or-create-customer-order-workflow.yml
-  title: ''
+  title: Swell Find-or-Create Customer and Order
   type: Arazzo
   url: arazzo/swell-io-find-or-create-customer-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-onboard-customer-order-workflow.yml
-  title: ''
+  title: Swell Onboard Customer and Place Order
   type: Arazzo
   url: arazzo/swell-io-onboard-customer-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-storefront-apply-coupon-workflow.yml
-  title: ''
+  title: Swell Storefront Validate and Apply Coupon
   type: Arazzo
   url: arazzo/swell-io-storefront-apply-coupon-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-storefront-checkout-workflow.yml
-  title: ''
+  title: Swell Storefront Add Item and Submit Order
   type: Arazzo
   url: arazzo/swell-io-storefront-checkout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-storefront-register-login-workflow.yml
-  title: ''
+  title: Swell Storefront Register and Log In
   type: Arazzo
   url: arazzo/swell-io-storefront-register-login-workflow.yml
 - group: design
   href: https://artifacts.apis.io/swell-io/arazzo/swell-io-storefront-update-cart-item-workflow.yml
-  title: ''
+  title: Swell Storefront Adjust Cart Item Quantity
   type: Arazzo
   url: arazzo/swell-io-storefront-update-cart-item-workflow.yml
 - group: company
@@ -936,6 +940,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://developers.swell.is/guides/core-concepts/platform-overview
+- group: other
+  title: Features Overview
+  type: Features
+  url: https://www.swell.is/features
 - group: commercial
   title: ''
   type: Pricing
@@ -985,7 +993,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/swellstores
 - group: operate
-  title: ''
+  title: Swell Community Discussions
   type: Forums
   url: https://github.com/orgs/swellstores/discussions
 - group: other
@@ -997,79 +1005,79 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/swellcommerce/
 - group: build
-  title: ''
+  title: Swell Node.js SDK
   type: SDKs
   url: https://github.com/swellstores/swell-node
 - group: build
-  title: ''
+  title: Swell PHP SDK
   type: SDKs
   url: https://github.com/swellstores/swell-php
 - group: build
-  title: ''
+  title: Swell.js Universal Storefront SDK
   type: SDKs
   url: https://github.com/swellstores/swell-js
 - group: build
-  title: ''
+  title: Swellpy (community Python SDK)
   type: SDKs
   url: https://github.com/swellstores/swellpy
 - group: build
-  title: ''
+  title: Swell Apps SDK
   type: SDKs
   url: https://github.com/swellstores/apps-sdk
 - group: build
-  title: ''
+  title: Swell Apps TypeScript Bindings
   type: SDKs
   url: https://github.com/swellstores/app-types
 - group: other
-  title: ''
+  title: Horizon — Headless Next.js Storefront Starter
   type: Resources
   url: https://github.com/swellstores/horizon
 - group: other
-  title: ''
+  title: Origin — Headless Nuxt 2 Storefront Starter
   type: Resources
   url: https://github.com/swellstores/origin-theme
 - group: other
-  title: ''
+  title: verswell-commerce — Next.js Commerce Fork
   type: Resources
   url: https://github.com/swellstores/verswell-commerce
 - group: other
-  title: ''
+  title: Swell Next.js Commerce
   type: Resources
   url: https://github.com/swellstores/nextjs-commerce
 - group: other
-  title: ''
+  title: Swell Next.js Builder.io Starter
   type: Resources
   url: https://github.com/swellstores/nextjs-builder
 - group: other
-  title: ''
+  title: Swell Storefront React AI Template
   type: Resources
   url: https://github.com/swellstores/storefront-react-ai-template
 - group: other
-  title: ''
+  title: Official Claude Code Plugins for Swell
   type: Resources
   url: https://github.com/swellstores/swell-claude-plugins
 - group: other
-  title: ''
+  title: Swell AI Coding-Agent Skills
   type: Resources
   url: https://github.com/swellstores/skills
 - group: other
-  title: ''
+  title: EasyBlocks — Visual Builder Framework
   type: Resources
   url: https://github.com/swellstores/easyblocks
 - group: other
-  title: ''
+  title: Proxima — Liquid Storefront App
   type: Resources
   url: https://github.com/swellstores/proxima-app
 - group: other
-  title: ''
+  title: Swell Contentful CMS App
   type: Resources
   url: https://github.com/swellstores/contentful-app
 - group: other
-  title: ''
+  title: Honest Reviews Example App
   type: Resources
   url: https://github.com/swellstores/honest-reviews-app
 - group: other
-  title: ''
+  title: Swell Community Discussion Hub
   type: Resources
   url: https://github.com/swellstores/community
 - group: design
@@ -1272,7 +1280,7 @@ overview: 'Swell publishes 2 API contracts, indexed on the [APIs.io](https://api
   The Swell catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Swell''s developer surface includes authentication, documentation, getting-started guide, pricing, signup flow, developer console, changelog, and 59 more developer resources.'
+  Swell''s developer surface includes authentication, documentation, getting-started guide, pricing, signup flow, developer console, changelog, and 60 more developer resources.'
 plans:
 - name: Swell Plans Pricing
   plan_count: 5
@@ -1280,7 +1288,7 @@ plans:
 - name: Swell Price Estimates
   plan_count: 0
   slug: swell-io-price-estimates
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Swell Rate Limits
@@ -1311,14 +1319,14 @@ rules:
   slug: swell-rules
 score:
   band: strong
-  composite: 61.6
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 18.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1328,7 +1336,7 @@ score:
       weight: 0.1
     base: 62.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.59
+    uncapped: 61.75
   coverage:
     artifact_dirs: 33
     catalog_earned: 75.0
@@ -1336,7 +1344,7 @@ score:
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 27.3
@@ -1344,7 +1352,7 @@ score:
     developer_ergonomics: 80.2
     discoverability: 57.1
     operational_transparency: 38.1
-  previous_composite: 62.0
+  previous_composite: 61.6
   provenance:
     agentic_access: derived
     contracts:
@@ -1357,9 +1365,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

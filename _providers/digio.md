@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 0
@@ -65,41 +69,138 @@ apis:
   baseurl_source: declared
   description: DigiDocs - template-based document and agreement creation with eStamp.
   name: Digio Documents API
+  phrasing_intents:
+  - id: createSignRequestFromTemplate
+    intent: Generate and send a signed document from a template
+    question: How do I generate a document from a DigiDocs template and send it out for eSign?
+  phrasing_ops: 1
   slug: digio-documents-api
 - baseURL: https://api.digio.in
   baseurl_source: declared
   description: DigiCollect - eNACH / NACH electronic mandates for recurring debit.
   name: Digio eMandate API
+  phrasing_intents:
+  - id: createMandate
+    intent: Create an eNACH or NACH mandate
+    question: How do I set up an eNACH mandate for a customer's recurring debit?
+  - id: getMandate
+    intent: Get an eNACH or NACH mandate
+    question: What is the status of a mandate I created?
+  - id: cancelMandate
+    intent: Cancel an eNACH or NACH mandate
+    question: How do I stop a customer's recurring debit by cancelling their mandate?
+  phrasing_ops: 3
   slug: digio-emandate-api
 - baseURL: https://api.digio.in
   baseurl_source: declared
   description: DigiKYC - identity verification via CKYC, KRA, DigiLocker, and offline Aadhaar.
   name: Digio KYC API
+  phrasing_intents:
+  - id: signExtractionV2_1
+    intent: Extract signatures from an image
+    question: How do I pull the signature out of a scanned document image?
+  - id: livenessCheck_1
+    intent: Do a passive liveness check on a photo
+    question: Can I confirm a selfie is of a live person without them moving?
+  - id: maskAadhaarFile_2
+    intent: Mask an Aadhaar card image for privacy
+    question: How do I get a masked image of an Aadhaar card to protect the numbers?
+  - id: analyzeMultipleFileOcr_1
+    intent: OCR and verify an ID card
+    question: How do I extract and verify the details on both sides of an ID card?
+  - id: maskAadhaarImageBase64_2
+    intent: Mask an Aadhaar card from a base64 image
+    question: Can I mask an Aadhaar card from a base64-encoded image?
+  - id: createKycRequest
+    intent: Start a KYC verification with a template
+    question: How do I start a KYC verification for a customer using a template?
+  - id: getKycResponse
+    intent: Get the result of a completed KYC request
+    question: What identity data and verification result came back for a completed KYC request?
+  phrasing_ops: 7
   slug: digio-kyc-api
 - baseURL: https://api.digio.in
   baseurl_source: declared
   description: The Client API from Digio — 74 operation(s) for client.
   name: Digio Client API
+  phrasing_intents:
+  - id: getKycResponse
+    intent: Get the details of a KYC form request
+    question: How do I see what information a customer submitted on a KYC form?
+  - id: requestForm
+    intent: Request a KYC form for a customer
+    question: How do I send a KYC form to a customer?
+  - id: getFormData
+    intent: Get the data collected on a KYC form
+    question: How do I download the data a customer filled in on a KYC form?
+  - id: uploadPdfFile
+    intent: Create a signature request from a PDF
+    question: How do I send a PDF for signature?
+  - id: cancelSignRequest
+    intent: Cancel a signature request
+    question: How do I cancel a signature request that hasn't been signed yet?
+  - id: getDocumentAuditLogV2
+    intent: Download a document's audit trail
+    question: How do I see the signing history of a document?
+  - id: uploadFile
+    intent: Create a signature request from a multipart PDF upload
+    question: How do I upload a PDF for signature using a multipart form?
+  - id: getDocumentObject
+    intent: Get a document's details
+    question: How do I check the status of a signature request?
+  phrasing_ops: 79
   slug: digio-client-api
 - baseURL: https://api.digio.in
   baseurl_source: declared
   description: The Form API from Digio — 1 operation(s) for form.
   name: Digio Form API
+  phrasing_intents:
+  - id: getFilteredFilledFormResponseData
+    intent: Get responses for a form
+    question: Can I pull the filled-in responses for a form?
+  phrasing_ops: 1
   slug: digio-form-api
 - baseURL: https://api.digio.in
   baseurl_source: declared
   description: The Sign API from Digio — 2 operation(s) for sign.
   name: Digio Sign API
+  phrasing_intents:
+  - id: verifySignedPdf
+    intent: Verify a signed PDF (v1)
+    question: How do I check that a signed PDF was actually signed?
+  - id: verifySignedPdfV2
+    intent: Verify a signed PDF (v2)
+    question: How do I verify a signed PDF with the v2 endpoint?
+  phrasing_ops: 2
   slug: digio-sign-api
 - baseURL: https://api.digio.in
   baseurl_source: declared
   description: The User API from Digio — 1 operation(s) for user.
   name: Digio User API
+  phrasing_intents:
+  - id: generateGatewayToken
+    intent: Regenerate a user access token
+    question: How do I get a new access token for a user?
+  phrasing_ops: 1
   slug: digio-user-api
 - baseURL: https://api.digio.in
   baseurl_source: declared
   description: DigiSign - Aadhaar and OTP based legally-valid electronic signatures.
   name: Digiotech Solutions Private Limited e Sign API
+  phrasing_intents:
+  - id: uploadDocumentForSign
+    intent: Upload a PDF and send it out for signature
+    question: How do I send a PDF out for signature with eSign?
+  - id: uploadPdfForSign
+    intent: Create a signature request from a base64 PDF
+    question: Can I create an eSign request from a base64-encoded PDF without a multipart upload?
+  - id: getDocument
+    intent: Check the status of an eSign request
+    question: Has the person I sent a signature request to signed it yet?
+  - id: downloadSignedDocument
+    intent: Download a signed document
+    question: Where do I download the completed, signed PDF of an eSign request?
+  phrasing_ops: 4
   slug: digio-e-sign-api
 artifact_total: 52
 asyncapis:
@@ -174,7 +275,7 @@ common:
   url: vendors/digio-vendors.yml
 - group: other
   href: https://artifacts.apis.io/digio/capabilities/digio-capability-edges.yml
-  title: ''
+  title: Digio Business Capability Map
   type: CapabilityMap
   url: capabilities/digio-capability-edges.yml
 - group: build
@@ -435,7 +536,7 @@ plans:
 - name: Digiotech Solutions Private Limited Plans Pricing
   plan_count: 1
   slug: digio-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Digiotech Solutions Private Limited Rate Limits
@@ -455,14 +556,14 @@ rules:
   slug: digio-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -472,15 +573,15 @@ score:
       weight: 0.1
     base: 49.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.51
+    uncapped: 51.55
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 67.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
@@ -501,7 +602,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.5
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -517,10 +618,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

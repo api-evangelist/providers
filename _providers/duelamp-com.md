@@ -12,6 +12,6 @@ layout: provider
 name: duelamp-com
 nav: Providers
 network: true
-random_paper: 16
+random_paper: 28
 slug: duelamp-com
 ---

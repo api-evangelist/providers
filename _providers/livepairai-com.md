@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-12-12'
+  score: 25.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Agent API from LivePair AI — 13 operation(s) for agent.
@@ -53,7 +57,7 @@ artifact_total: 6
 common:
 - group: other
   href: https://artifacts.apis.io/livepairai-com/capabilities/livepairai-com-capability-edges.yml
-  title: ''
+  title: LivePair AI Business Capability Map
   type: CapabilityMap
   url: capabilities/livepairai-com-capability-edges.yml
 - group: build
@@ -202,14 +206,14 @@ overview: 'LivePair AI publishes 1 API contract indexed on the [APIs.io](https:/
 random_paper: 26
 score:
   band: developing
-  composite: 47.4
+  composite: 47.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.22
+      contribution: 2.28
       facet: regulatory
       mean: 17.9
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -219,9 +223,9 @@ score:
       weight: 0.1
     base: 45.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.44
+    uncapped: 47.5
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -235,7 +239,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 78.3
     operational_transparency: 23.8
-  previous_composite: 47.3
+  previous_composite: 47.4
   provenance:
     conformance: first-party
     contracts:
@@ -253,9 +257,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

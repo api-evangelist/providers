@@ -27,38 +27,87 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api-sandbox.c008-m008-us.fraud.net
   baseurl_source: declared
   description: The Banking / Fintech API from Fraud.net — 3 operation(s) for banking / fintech.
   name: Fraud.net Banking / Fintech API
+  phrasing_intents:
+  - id: check-transaction-bank
+    intent: Score a bank transaction for fraud
+    question: What risk score does a bank transaction get before I approve it?
+  - id: update-bank-transaction
+    intent: Update a bank transaction
+    question: Can I update a bank transaction after scoring it?
+  - id: POST_v2-risk-account-loan
+    intent: Score a loan application
+    question: What risk score does a loan application get?
+  - id: PATCH_v2-risk-account-loan
+    intent: Update a loan application
+    question: Can I update a loan application after scoring it?
+  - id: post-v2-risk-transaction-banking_marketplace
+    intent: Score a marketplace transaction
+    question: What risk score does a marketplace transaction get?
+  - id: patch-v2-risk-transaction-banking_marketplace
+    intent: Update a marketplace transaction
+    question: Can I update a marketplace transaction after scoring it?
+  phrasing_ops: 6
   slug: fraud-net-banking-fintech-api
 - baseURL: https://api-sandbox.c008-m008-us.fraud.net
   baseurl_source: declared
   description: The Commerce API from Fraud.net — 4 operation(s) for commerce.
   name: Fraud.net Commerce API
+  phrasing_intents:
+  - id: POST_v2-risk-order-ecommerce
+    intent: Check the fraud risk of an ecommerce order
+    question: Is this ecommerce order a fraud risk?
+  - id: PATCH_risk-order
+    intent: Update an order's status
+    question: How do I tell Fraud.net the status of an order changed?
+  - id: POST_v2-risk-order-marketplace
+    intent: Check the fraud risk of a marketplace order
+    question: Is this peer-to-peer marketplace order a fraud risk?
+  - id: POST_travel-check
+    intent: Check the fraud risk of a travel order
+    question: Is this travel ticket order a fraud risk?
+  phrasing_ops: 4
   slug: fraud-net-commerce-api
 - baseURL: https://api-sandbox.c008-m008-us.fraud.net
   baseurl_source: declared
   description: The Identity API from Fraud.net — 2 operation(s) for identity.
   name: Fraud.net Identity API
+  phrasing_intents:
+  - id: POST_v2-transaction-account-application
+    intent: Check an account application for fraud
+    question: How do I check a new account application for fraud risk?
+  - id: PATCH_v2-transaction-account-application
+    intent: Update an account application
+    question: How do I update an account application after a fraud check?
+  - id: POST_v2-account-login
+    intent: Check a login for fraud
+    question: How do I check a login for fraud risk?
+  phrasing_ops: 3
   slug: fraud-net-identity-api
 artifact_total: 15
 asyncapis:
@@ -68,7 +117,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/fraud-net/capabilities/fraud-net-capability-edges.yml
-  title: ''
+  title: Fraud.net Business Capability Map
   type: CapabilityMap
   url: capabilities/fraud-net-capability-edges.yml
 - group: commercial
@@ -287,7 +336,7 @@ plans:
 - name: Fraud.net Plans Pricing
   plan_count: 0
   slug: fraud-net-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Fraud.net Rate Limits
@@ -306,14 +355,14 @@ rules:
   slug: fraud-net-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 51.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.93
+      contribution: 0.39
       facet: regulatory
       mean: 20.4
-      score: 33.3
+      score: 23.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -323,7 +372,7 @@ score:
       weight: 0.1
     base: 51.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.07
+    uncapped: 51.52
   coverage:
     artifact_dirs: 38
     catalog_earned: 37.0
@@ -331,7 +380,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -1.6
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
@@ -339,7 +388,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 53.4
+  previous_composite: 53.1
   provenance:
     conformance: first-party
     contracts:
@@ -354,9 +403,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -304,7 +308,7 @@ apis:
     question: Is the server running and healthy?
   phrasing_ops: 2
   slug: apiable-server-info-api
-artifact_total: 37
+artifact_total: 40
 asyncapis:
 - description: ''
   name: Apiable Webhooks
@@ -347,12 +351,12 @@ common:
   url: finops/apiable-finops.yml
 - group: other
   href: https://artifacts.apis.io/apiable/capabilities/apiable-capability-edges.yml
-  title: ''
+  title: Apiable Business Capability Map
   type: CapabilityMap
   url: capabilities/apiable-capability-edges.yml
 - group: docs
   href: https://artifacts.apis.io/apiable/openapi/_original/apiable-platform-api-openapi.json
-  title: ''
+  title: Apiable Platform API v2
   type: OpenAPI
   url: openapi/_original/apiable-platform-api-openapi.json
 - group: docs
@@ -500,6 +504,10 @@ common:
   title: ''
   type: Blog
   url: https://www.apiable.io/resources/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.apiable.io/partners/
 - group: commercial
   href: https://artifacts.apis.io/apiable/terms/apiable-terms-of-service.yml
   title: ''
@@ -546,6 +554,13 @@ finops:
   slug: apiable-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apiable.png
+integrations:
+- description: Native integration with Amazon API Gateway for managing API products and subscriptions.
+  name: Amazon API Gateway
+- description: Integration with Kong API Gateway for portal-driven API access management.
+  name: Kong
+- description: Deploy analytics, tracking, and marketing tags into developer portals via Google Tag Manager.
+  name: Google Tag Manager
 layout: provider
 modified: '2026-09-16'
 name: Apiable
@@ -557,12 +572,12 @@ overview: 'Apiable publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Apiable catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Apiable''s developer surface includes API reference, documentation, getting-started guide, support, signup flow, authentication, pricing, and 38 more developer resources.'
+  Apiable''s developer surface includes API reference, documentation, getting-started guide, support, signup flow, authentication, pricing, and 39 more developer resources.'
 plans:
 - name: Apiable Plans Pricing
   plan_count: 0
   slug: apiable-plans-pricing
-random_paper: 18
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Apiable Rate Limits
@@ -587,14 +602,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: strong
-  composite: 58.4
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 3.45
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 38.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -604,7 +619,7 @@ score:
       weight: 0.1
     base: 55.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.4
+    uncapped: 58.24
   coverage:
     artifact_dirs: 41
     catalog_earned: 37.8
@@ -612,7 +627,7 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.2
   facets:
     access_clarity: 53.2
     contract_governance: 35.6
@@ -620,7 +635,7 @@ score:
     developer_ergonomics: 69.1
     discoverability: 64.3
     operational_transparency: 33.3
-  previous_composite: 58.7
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -640,9 +655,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

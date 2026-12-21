@@ -11,14 +11,15 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-21'
+  score: 29.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -77,6 +84,11 @@ apis:
   slug: maddog-finance-service-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/maddog-finance/capabilities/maddog-finance-capability-edges.yml
+  title: MADDOG Business Capability Map
+  type: CapabilityMap
+  url: capabilities/maddog-finance-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/maddog-finance/agentic-access/maddog-finance-agentic-access.yml
   title: ''
@@ -188,14 +200,14 @@ modified: '2026-11-17'
 name: MADDOG
 nav: Providers
 network: true
-overview: 'MADDOG publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Backtesting API, Market data API, and 2 more. Tagged areas include Artificial Intelligence, Trading, Finance, Analytics, and Price-Action.
+overview: 'MADDOG publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Access API, Backtesting API, Market data API, and 2 more. Tagged areas include Artificial Intelligence, Trading, Finance, Analytics, and Price-Action.
 
 
   The MADDOG catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MADDOG''s developer surface includes documentation, engineering blog, API reference, authentication, and 15 more developer resources.'
-random_paper: 17
+  MADDOG''s developer surface includes documentation, engineering blog, API reference, authentication, and 16 more developer resources.'
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -211,32 +223,46 @@ rules:
   slug: maddog-finance-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 31.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.67
+      contribution: -1.59
       facet: regulatory
       mean: 20.6
-      score: 9.5
+      score: 10.0
       weight: 0.15
-    base: 31.62
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.95
+    uncapped: 30.97
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 57.5
-    developer_ergonomics: 40.5
-    discoverability: 65.0
+    contract_quality: 64.6
+    developer_ergonomics: 34.9
+    discoverability: 75.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -251,13 +277,14 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 9.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/maddog-finance/maddog-finance-2026-12-08T225720.png
 security:
 - kind: authentication
   name: MADDOG Authentication

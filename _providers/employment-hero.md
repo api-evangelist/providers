@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 509
   human_in_the_loop: 13
@@ -958,6 +962,32 @@ apis:
   baseurl_source: declared
   description: Employee Self Setup
   name: Employment Hero Ess API
+  phrasing_intents:
+  - id: EssDeviceToken_Register
+    intent: Register an employee's device token
+    question: How do I register a mobile device so an employee can receive ESS notifications?
+  - id: EssDeviceToken_Unregister
+    intent: Unregister an employee's device token
+    question: How do I stop an employee's device from receiving ESS push notifications?
+  - id: EssSecurity_Employees
+    intent: List employees an ESS user can access
+    question: Which employees can an ESS user see in the employee self-service portal?
+  - id: EssSecurity_ForgottenPassword
+    intent: Send an ESS password reset email
+    question: How does an employee reset their forgotten ESS password?
+  - id: AuEssBankAccount_List
+    intent: List an Australian employee's bank accounts
+    question: What bank accounts does an Australian employee have on file?
+  - id: AuEssBankAccount_Post
+    intent: Add a bank account for an Australian employee
+    question: How do I add a new bank account for an Australian employee?
+  - id: AuEssBankAccount_Get_2
+    intent: Get one Australian bank account
+    question: How do I look up a single Australian bank account by ID?
+  - id: AuEssBankAccount_Delete_3
+    intent: Delete an Australian bank account
+    question: How do I remove a bank account from an Australian employee?
+  phrasing_ops: 127
   slug: employment-hero-ess-api
 - baseURL: https://api.employmenthero.com/api/v1
   baseurl_source: declared
@@ -1140,6 +1170,32 @@ apis:
   baseurl_source: declared
   description: Manager
   name: Employment Hero Manager API
+  phrasing_intents:
+  - id: Manager_GetDashboard
+    intent: Get the manager dashboard
+    question: What summary information does the manager dashboard show?
+  - id: ManagerEmployeeProfileImage_Get
+    intent: Get an employee's profile image
+    question: How do I download an employee's profile photo?
+  - id: ManagerEmployeeProfileImage_Post_2
+    intent: Upload an employee's profile image
+    question: How do I upload a new photo for an employee?
+  - id: ManagerEmployeeProfileImage_Delete_3
+    intent: Delete an employee's profile image
+    question: How do I remove an employee's profile photo?
+  - id: ManagerLocation_GetLocations
+    intent: List an employee's locations
+    question: Which locations are set up for an employee?
+  - id: AuManagerEmployeeOnboarding_ManagerInitiateSelfService
+    intent: Start an employee's self setup
+    question: How do I kick off the self-service onboarding for a new hire?
+  - id: Manager_GetEmployees
+    intent: List the manager's employees
+    question: Who are the employees a manager can access?
+  - id: ManagerExpense_Get
+    intent: Get expense requests for a manager
+    question: Which expense requests can a manager approve?
+  phrasing_ops: 94
   slug: employment-hero-manager-api
 - baseURL: https://api.employmenthero.com/api/v1
   baseurl_source: declared
@@ -1511,6 +1567,29 @@ apis:
   baseurl_source: declared
   description: Roster Shifts
   name: Employment Hero Roster Shift API
+  phrasing_intents:
+  - id: AuRosterShift_Get
+    intent: List roster shifts
+    question: Which shifts are rostered for a given employee at a location?
+  - id: AuRosterShift_Post_2
+    intent: Create or update a roster shift
+    question: How do I create a new roster shift for an employee, including breaks?
+  - id: AuRosterShift_MatchingClockOffRosterShift
+    intent: Find a shift to clock an employee off
+    question: Which roster shift matches when an employee clocks off at a kiosk?
+  - id: AuRosterShift_MatchingClockOnRosterShift
+    intent: Find a shift to clock an employee on
+    question: Can I find the rostered shift an employee is clocking on to?
+  - id: AuRosterShift_NearbyRosterShifts
+    intent: Find shifts near a time
+    question: What shifts are close to a given local time for an employee?
+  - id: AuRosterShift_Put_3
+    intent: Update a roster shift
+    question: How do I change the time or employee on an existing roster shift?
+  - id: AuRosterShift_StubShiftTimesheets
+    intent: Generate timesheets for a shift
+    question: How do I generate timesheets for a roster shift?
+  phrasing_ops: 7
   slug: employment-hero-rostershift-api
 - baseURL: https://api.employmenthero.com/api/v1
   baseurl_source: declared
@@ -1904,7 +1983,7 @@ common:
   url: https://employmenthero.com/solutions/onboarding-software/
 - group: other
   href: https://artifacts.apis.io/employment-hero/capabilities/employment-hero-capability-edges.yml
-  title: ''
+  title: Employment Hero Business Capability Map
   type: CapabilityMap
   url: capabilities/employment-hero-capability-edges.yml
 - group: agent
@@ -2040,7 +2119,7 @@ finops:
 - has_sources: true
   method: derived
   name: Employment Hero Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: employment-hero-finops
   template: false
@@ -2061,7 +2140,7 @@ plans:
 - name: Employment Hero Plans Pricing
   plan_count: 5
   slug: employment-hero-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Employment Hero Rate Limits
@@ -2090,10 +2169,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 2.92
       facet: regulatory
       mean: 18.8
-      score: 38.2
+      score: 38.3
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -2103,7 +2182,7 @@ score:
       weight: 0.1
     base: 59.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.76
+    uncapped: 67.77
   coverage:
     artifact_dirs: 43
     catalog_earned: 67.5
@@ -2111,7 +2190,7 @@ score:
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
@@ -2126,7 +2205,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 72.4
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2142,9 +2221,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 38.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

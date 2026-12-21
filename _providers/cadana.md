@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 0
@@ -314,7 +318,7 @@ common:
   url: https://blog.cadanapay.com/rss/
 - group: other
   href: https://artifacts.apis.io/cadana/capabilities/cadana-capability-edges.yml
-  title: ''
+  title: Cadana Business Capability Map
   type: CapabilityMap
   url: capabilities/cadana-capability-edges.yml
 - group: other
@@ -456,12 +460,12 @@ common:
   url: security/cadana-domain-security.yml
 - group: design
   href: https://artifacts.apis.io/cadana/arazzo/cadana-pay-contractor.yml
-  title: ''
+  title: Pay a contractor end-to-end
   type: Arazzo
   url: arazzo/cadana-pay-contractor.yml
 - group: design
   href: https://artifacts.apis.io/cadana/arazzo/cadana-calculate-tax.yml
-  title: ''
+  title: Discover and calculate payroll tax
   type: Arazzo
   url: arazzo/cadana-calculate-tax.yml
 - group: other
@@ -484,7 +488,7 @@ overview: 'Cadana publishes 5 API contracts, indexed on the [APIs.io](https://ap
 
 
   Cadana''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 28 more developer resources.'
-random_paper: 12
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -515,9 +519,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 46.64
+    base: 46.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.0
+    uncapped: 49.05
   coverage:
     artifact_dirs: 33
     catalog_earned: 44.5
@@ -525,15 +529,15 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 64.5
+    contract_quality: 64.7
     developer_ergonomics: 66.9
     discoverability: 78.6
     operational_transparency: 11.9
-  previous_composite: 49.3
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -550,8 +554,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

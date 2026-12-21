@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Core REST API for managing users, groups, modules, learner details, and reporting within the Mindtickle revenue productivity platform. Supports SCIM-based user provisioning and returns JSON responses.
@@ -58,21 +62,59 @@ apis:
   baseurl_source: declared
   description: The Assethub API from Mindtickle — 4 operation(s) for assethub.
   name: Mindtickle Assethub API
+  phrasing_intents:
+  - id: post_api_assethub_v2_assets_async
+    intent: Create assets in Asset Hub asynchronously
+    question: How do I bulk-create assets in Asset Hub from files in Content Center?
+  - id: get_api_assethub_v2_assets_async_executionId
+    intent: Check an asynchronous asset creation job
+    question: Has my bulk asset creation job finished?
+  - id: post_api_assethub_v2_hub
+    intent: Create an Asset Hub hub
+    question: How do I create a new hub in Asset Hub?
+  - id: post_api_assethub_v2_hub_hubId_users_manage
+    intent: Share or revoke access to a restricted hub
+    question: How do I give a specific user access to a restricted hub?
+  phrasing_ops: 4
   slug: mindtickle-assethub-api
 - baseURL: https://api.mindtickle.com
   baseurl_source: declared
   description: The Public API from Mindtickle — 1 operation(s) for public.
   name: Mindtickle Public API
+  phrasing_intents:
+  - id: post_public_graphapi
+    intent: Run a GraphQL query against the public API
+    question: Can I run a GraphQL query against the public API?
+  phrasing_ops: 1
   slug: mindtickle-public-api
 - baseURL: https://api.mindtickle.com
   baseurl_source: declared
   description: The Reports API from Mindtickle — 1 operation(s) for reports.
   name: Mindtickle Reports API
+  phrasing_intents:
+  - id: put_reports_reportid_annual_pdf
+    intent: Generate an annual PDF report
+    question: How do I generate a PDF of my annual report?
+  phrasing_ops: 1
   slug: mindtickle-reports-api
 - baseURL: https://api.mindtickle.com
   baseurl_source: declared
   description: The Services API from Mindtickle — 4 operation(s) for services.
   name: Mindtickle Services API
+  phrasing_intents:
+  - id: post_services_data_auth_token
+    intent: Get a bearer token for the data service
+    question: How do I exchange my credentials for a bearer token to use the data service?
+  - id: get_services_data_v1_0_content_management_executionId
+    intent: Check a content management job
+    question: Has my content management job finished?
+  - id: get_services_data_v1_0_content_upload_url
+    intent: Get a URL to upload content
+    question: How do I get a signed upload URL for a file?
+  - id: post_services_data_v1_0_content_contentid
+    intent: Upload content to the data service
+    question: How do I upload content to the data service?
+  phrasing_ops: 4
   slug: mindtickle-services-api
 artifact_total: 26
 common:
@@ -372,7 +414,7 @@ plans:
 - name: Mindtickle Plans Pricing
   plan_count: 0
   slug: mindtickle-plans-pricing
-random_paper: 24
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Mindtickle Rate Limits
@@ -397,14 +439,14 @@ scopes:
   summary_line: 7 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 56.7
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.01
+      contribution: 5.07
       facet: regulatory
       mean: 18.4
-      score: 45.1
+      score: 52.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -414,15 +456,15 @@ score:
       weight: 0.1
     base: 53.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.73
+    uncapped: 57.8
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 1.1
   facets:
     access_clarity: 68.1
     contract_governance: 35.6
@@ -430,7 +472,7 @@ score:
     developer_ergonomics: 51.2
     discoverability: 80.4
     operational_transparency: 59.5
-  previous_composite: 57.5
+  previous_composite: 56.7
   provenance:
     conformance: first-party
     contracts:
@@ -444,9 +486,9 @@ score:
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 52.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -37,7 +37,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/disclovo-com/capabilities/disclovo-com-capability-edges.yml
-  title: ''
+  title: Disclovo Business Capability Map
   type: CapabilityMap
   url: capabilities/disclovo-com-capability-edges.yml
 - group: agent
@@ -176,7 +176,7 @@ plans:
 - name: Disclovo Plans Pricing
   plan_count: 2
   slug: disclovo-com-plans-pricing
-random_paper: 27
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 90

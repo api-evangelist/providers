@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Johnson & Johnson
   type: ParentCompany
   url: https://apis.io/providers/johnson-and-johnson/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Halda Therapeutics
 nav: Providers
 network: true
 overview: Halda Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Oncology, and Cancer Therapeutics.
-random_paper: 0
+random_paper: 8
 slug: halda-therapeutics
 tags:
 - Company

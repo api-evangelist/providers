@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -107,21 +111,21 @@ overview: 'exein is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   exein''s developer surface includes documentation, engineering blog, CLI, and 8 more developer resources.'
-random_paper: 5
+random_paper: 17
 score:
   band: emerging
-  composite: 13.3
+  composite: 13.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.68
+      contribution: -1.38
       facet: regulatory
       mean: 15.1
-      score: 3.9
+      score: 5.9
       weight: 0.15
     base: 15.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.34
+    uncapped: 13.64
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -137,16 +141,16 @@ score:
     developer_ergonomics: 20.9
     discoverability: 55.4
     operational_transparency: 4.8
-  previous_composite: 13.0
+  previous_composite: 13.3
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

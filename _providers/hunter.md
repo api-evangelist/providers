@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.0
-  scored_at: '2026-12-12'
+  score: 66.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 110
   human_in_the_loop: 0
@@ -289,6 +293,32 @@ apis:
   baseurl_source: declared
   description: The Lists API from Hunter — 20 operation(s) for lists.
   name: Hunter Lists API
+  phrasing_intents:
+  - id: listLeadLists
+    intent: List lead lists
+    question: Which lead lists do I have in Hunter?
+  - id: createLeadList
+    intent: Create a lead list
+    question: How do I create a new lead list?
+  - id: getLeadList
+    intent: Get a lead list
+    question: What leads are in a particular lead list?
+  - id: updateLeadList
+    intent: Update a lead list
+    question: Can I change the name or description of a lead list?
+  - id: replaceLeadList
+    intent: Replace a lead list
+    question: How do I overwrite a lead list's contents?
+  - id: deleteLeadList
+    intent: Delete a lead list
+    question: How do I delete a lead list?
+  - id: listLeadListFolders
+    intent: List lead list folders
+    question: Which folders hold my lead lists?
+  - id: createLeadListFolder
+    intent: Create a lead list folder
+    question: How do I create a folder for my lead lists?
+  phrasing_ops: 47
   slug: hunter-lists-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
@@ -605,7 +635,7 @@ common:
   url: overlays/hunter-leads-lists-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/hunter/capabilities/hunter-capability-edges.yml
-  title: ''
+  title: Hunter Business Capability Map
   type: CapabilityMap
   url: capabilities/hunter-capability-edges.yml
 - group: company
@@ -633,52 +663,52 @@ common:
   url: https://www.postman.com/kinlaneapi/hunter/overview
 - group: design
   href: https://artifacts.apis.io/hunter/arazzo/hunter-account-guarded-domain-search-workflow.yml
-  title: ''
+  title: Hunter Account-Guarded Domain Search
   type: Arazzo
   url: arazzo/hunter-account-guarded-domain-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hunter/arazzo/hunter-combined-enrich-upsert-lead-workflow.yml
-  title: ''
+  title: Hunter Combined Enrich and Upsert Lead
   type: Arazzo
   url: arazzo/hunter-combined-enrich-upsert-lead-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hunter/arazzo/hunter-create-list-add-lead-workflow.yml
-  title: ''
+  title: Hunter Create List and Add Lead
   type: Arazzo
   url: arazzo/hunter-create-list-add-lead-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hunter/arazzo/hunter-discover-search-count-workflow.yml
-  title: ''
+  title: Hunter Discover, Search, and Count
   type: Arazzo
   url: arazzo/hunter-discover-search-count-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hunter/arazzo/hunter-domain-search-build-list-workflow.yml
-  title: ''
+  title: Hunter Domain Search to Build a Verified List
   type: Arazzo
   url: arazzo/hunter-domain-search-build-list-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hunter/arazzo/hunter-domain-search-find-verify-workflow.yml
-  title: ''
+  title: Hunter Domain Search, Find, and Verify
   type: Arazzo
   url: arazzo/hunter-domain-search-find-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hunter/arazzo/hunter-enrich-verify-create-lead-workflow.yml
-  title: ''
+  title: Hunter Enrich, Verify, and Create Lead
   type: Arazzo
   url: arazzo/hunter-enrich-verify-create-lead-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hunter/arazzo/hunter-find-verify-add-recipient-workflow.yml
-  title: ''
+  title: Hunter Find, Verify, and Add Campaign Recipient
   type: Arazzo
   url: arazzo/hunter-find-verify-add-recipient-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hunter/arazzo/hunter-find-verify-create-lead-workflow.yml
-  title: ''
+  title: Hunter Find, Verify, and Create Lead
   type: Arazzo
   url: arazzo/hunter-find-verify-create-lead-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hunter/arazzo/hunter-verify-add-to-campaign-workflow.yml
-  title: ''
+  title: Hunter Verify and Add to Campaign
   type: Arazzo
   url: arazzo/hunter-verify-add-to-campaign-workflow.yml
 - group: company
@@ -693,11 +723,6 @@ common:
   title: ''
   type: Documentation
   url: https://hunter.io/api-documentation/v2
-- group: docs
-  href: https://artifacts.apis.io/hunter/openapi/_original/hunter-api-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/hunter-api-openapi.yml
 - group: other
   href: https://artifacts.apis.io/hunter/overlays/hunter-full-overlay.yaml
   title: ''
@@ -755,6 +780,10 @@ common:
   url: https://hunter.io/changelog
 - group: build
   title: ''
+  type: Integrations
+  url: https://hunter.io/integrations
+- group: build
+  title: ''
   type: GitHubOrganization
   url: https://github.com/hunter-io
 - group: operate
@@ -767,11 +796,11 @@ common:
   url: https://help.hunter.io
 - group: agent
   href: https://artifacts.apis.io/hunter/mcp/hunter-mcp.yml
-  title: ''
+  title: Hunter Remote MCP Server
   type: MCPServer
   url: mcp/hunter-mcp.yml
 - group: agent
-  title: ''
+  title: Hunter Remote MCP Endpoint
   type: MCPServer
   url: https://mcp.hunter.io/mcp
 - group: build
@@ -781,7 +810,7 @@ common:
   url: mcp/hunter-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/hunter/skills/_index.yml
-  title: ''
+  title: Hunter Agent Skills (published by Hunter)
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -1263,7 +1292,7 @@ plans:
 - name: Hunter Price Estimates
   plan_count: 0
   slug: hunter-price-estimates
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 15
   name: Hunter Rate Limits
@@ -1299,14 +1328,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: exemplar
-  composite: 76.3
+  composite: 76.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1316,7 +1345,7 @@ score:
       weight: 0.1
     base: 70.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.32
+    uncapped: 76.6
   coverage:
     artifact_dirs: 48
     catalog_earned: 83.4
@@ -1324,7 +1353,7 @@ score:
     catalog_gap: 31.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.3
   facets:
     access_clarity: 91.5
     contract_governance: 45.5
@@ -1337,7 +1366,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.8
+  previous_composite: 76.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1357,9 +1386,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

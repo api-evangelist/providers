@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -103,21 +107,21 @@ name: Voxcars
 nav: Providers
 network: true
 overview: Voxcars is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketplace, Automotive, Artificial Intelligence, and Portugal.
-random_paper: 11
+random_paper: 7
 score:
   band: minimal
-  composite: 5.8
+  composite: 6.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.73
+      contribution: -1.44
       facet: regulatory
       mean: 15.1
-      score: 3.6
+      score: 5.5
       weight: 0.15
     base: 7.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.81
+    uncapped: 6.09
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -147,7 +151,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 5.5
+  previous_composite: 5.8
   provenance:
     mcp: first-party
   regulatory:
@@ -155,9 +159,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

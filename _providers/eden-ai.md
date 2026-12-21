@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: half
+    model_metadata: full
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-12-12'
+  score: 49.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 0
@@ -1289,7 +1293,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/eden-ai/capabilities/eden-ai-capability-edges.yml
-  title: ''
+  title: Eden AI Business Capability Map
   type: CapabilityMap
   url: capabilities/eden-ai-capability-edges.yml
 - group: other
@@ -1330,55 +1334,59 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/edenai
 - group: commercial
-  title: ''
+  title: Pricing | Eden AI
   type: Pricing
   url: https://www.edenai.co/pricing
 - group: docs
-  title: ''
+  title: Eden AI Documentation
   type: Documentation
   url: https://www.edenai.co/docs
 - group: operate
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: https://www.edenai.co/docs/v3/overview/rate-limits
 - group: company
-  title: ''
+  title: Blog | Eden AI
   type: Blog
   url: https://www.edenai.co/blog
+- group: build
+  title: Intergrations | Eden AI
+  type: Integrations
+  url: https://www.edenai.co/integrations
 - group: commercial
-  title: ''
+  title: Terms & Conditions | Eden AI
   type: TermsOfService
   url: https://www.edenai.co/terms-conditions
 - group: commercial
-  title: ''
+  title: Privacy Policy | Eden AI
   type: PrivacyPolicy
   url: https://www.edenai.co/privacy-policy
 - group: start
-  title: ''
+  title: Eden AI Developer Docs
   type: DeveloperPortal
   url: https://www.edenai.co/docs
 - group: docs
-  title: ''
+  title: Eden AI API Reference
   type: APIReference
   url: https://www.edenai.co/docs/api-reference/chat/chat-completions
 - group: start
-  title: ''
+  title: First LLM Call
   type: GettingStarted
   url: https://www.edenai.co/docs/v3/quickstart/first-llm-call
 - group: operate
-  title: ''
+  title: Eden AI Help Center
   type: Support
   url: https://help.edenai.co/en/
 - group: start
-  title: ''
+  title: Create an Eden AI account
   type: SignUp
   url: https://app.edenai.run/register
 - group: operate
-  title: ''
+  title: Eden AI Status
   type: StatusPage
   url: https://app-edenai.instatus.com/
 - group: auth
-  title: ''
+  title: Eden AI Trust Center
   type: TrustCenter
   url: https://trust.edenai.co/
 - group: agent
@@ -1492,19 +1500,19 @@ common:
   type: DataLicense
   url: data-license/eden-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/edenai/edenai-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/edenai/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.edenai.co/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://edenai.co/.well-known/agent-skills/index.json
 created: '2025-02-09'
@@ -1533,7 +1541,7 @@ overview: 'Eden AI publishes 13 API contracts, indexed on the [APIs.io](https://
   The Eden AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Eden AI''s developer surface includes authentication, pricing, documentation, engineering blog, API reference, getting-started guide, support, and 41 more developer resources.'
+  Eden AI''s developer surface includes authentication, pricing, documentation, engineering blog, API reference, getting-started guide, support, and 42 more developer resources.'
 plans:
 - name: Eden AI Plans Pricing
   plan_count: 2
@@ -1541,7 +1549,7 @@ plans:
 - name: Eden AI Price Estimates
   plan_count: 0
   slug: eden-ai-price-estimates
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Eden AI Rate Limits
@@ -1566,14 +1574,14 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 63.2
+  composite: 63.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.59
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 32.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1583,7 +1591,7 @@ score:
       weight: 0.1
     base: 61.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.19
+    uncapped: 63.41
   coverage:
     artifact_dirs: 42
     catalog_earned: 63.5
@@ -1591,7 +1599,7 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
@@ -1610,7 +1618,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.5
+  previous_composite: 63.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1623,12 +1631,16 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1642,7 +1654,7 @@ security:
 - kind: domain-security
   name: Eden AI Domain Security
   slug: eden-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Eden AI Vulnerability Disclosure
   slug: eden-ai-vulnerability-disclosure

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 2
@@ -286,7 +290,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/terminal-use/capabilities/terminal-use-capability-edges.yml
-  title: ''
+  title: Terminal Use Business Capability Map
   type: CapabilityMap
   url: capabilities/terminal-use-capability-edges.yml
 - group: agent
@@ -417,7 +421,7 @@ overview: 'Terminal Use publishes 1 API contract, indexed on the [APIs.io](https
 
 
   Terminal Use''s developer surface includes developer portal, documentation, API reference, getting-started guide, signup flow, authentication, CLI, and 18 more developer resources.'
-random_paper: 6
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -433,14 +437,14 @@ rules:
   slug: terminal-use-rules
 score:
   band: developing
-  composite: 42.3
+  composite: 42.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.08
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 14.6
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -448,9 +452,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 39.78
+    base: 39.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.32
+    uncapped: 42.92
   coverage:
     artifact_dirs: 27
     catalog_earned: 41.5
@@ -458,15 +462,15 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.6
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 61.4
+    contract_quality: 61.5
     developer_ergonomics: 66.9
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 42.2
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -482,9 +486,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -498,7 +502,7 @@ security:
 - kind: domain-security
   name: Terminal Use Domain Security
   slug: terminal-use-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Deploy an agent and roll back a bad version

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-12-12'
+  score: 36.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 165
   human_in_the_loop: 0
@@ -1698,7 +1702,7 @@ common:
   url: plans/leaflink-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/leaflink/capabilities/leaflink-capability-edges.yml
-  title: ''
+  title: LeafLink Business Capability Map
   type: CapabilityMap
   url: capabilities/leaflink-capability-edges.yml
 - group: other
@@ -1767,6 +1771,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.leaflink.com/privacy-policy/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.leaflink.com/integrations/
 - group: company
   title: ''
   type: About
@@ -1908,12 +1916,12 @@ overview: 'LeafLink publishes 2 API contracts, indexed on the [APIs.io](https://
   The LeafLink catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LeafLink''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 37 more developer resources.'
+  LeafLink''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: LeafLink Plans Pricing
   plan_count: 2
   slug: leaflink-plans-pricing
-random_paper: 26
+random_paper: 38
 rate_limits:
 - limit_count: 3
   name: LeafLink Rate Limits
@@ -1958,7 +1966,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
@@ -1972,7 +1980,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.2
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1989,8 +1997,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

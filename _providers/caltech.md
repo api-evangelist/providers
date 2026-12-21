@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-12-12'
+  score: 25.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: OAI-PMH 2.0 metadata harvesting endpoint for CaltechDATA. Verified live 2026-08-19 via the Identify verb (repositoryName CaltechDATA, protocolVersion 2.0) and via ListMetadataFormats, which advertises
@@ -289,7 +293,7 @@ plans:
 - name: California Institute of Technology Plans Pricing
   plan_count: 2
   slug: caltech-plans-pricing
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: California Institute of Technology Rate Limits
@@ -308,18 +312,18 @@ rules:
   slug: caltech-rules
 score:
   band: emerging
-  composite: 22.9
+  composite: 23.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.55
+      contribution: -0.34
       facet: regulatory
       mean: 18.4
-      score: 14.7
+      score: 16.1
       weight: 0.15
-    base: 23.45
+    base: 23.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.9
+    uncapped: 23.13
   coverage:
     artifact_dirs: 22
     catalog_earned: 46.8
@@ -327,11 +331,11 @@ score:
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 19.1
     contract_governance: 3.8
-    contract_quality: 26.6
+    contract_quality: 26.7
     developer_ergonomics: 27.9
     discoverability: 57.1
     operational_transparency: 9.5
@@ -342,7 +346,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.0
+  previous_composite: 22.9
   provenance:
     conformance: first-party
     contracts:
@@ -355,9 +359,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

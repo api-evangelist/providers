@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -102,12 +106,7 @@ apis:
   description: 'Thema, the international book subject scheme maintained by EDItEUR. Every code has a type: `subject` codes say what a book is about, and qualifier codes (`place`, `language`, `time`, `education`, `int'
   name: ISBNdb Thema API
   slug: isbndb-thema-api
-- baseURL: https://api2.isbndb.com
-  baseurl_source: declared
-  description: API key management
-  name: ISBNdb Key API
-  slug: isbndb-key-api
-artifact_total: 47
+artifact_total: 46
 collections:
 - collection_type: open
   name: ISBNdb API v2 Author API
@@ -201,7 +200,7 @@ common:
   url: packages/isbndb-packages.yml
 - group: other
   href: https://artifacts.apis.io/isbndb/capabilities/isbndb-capability-edges.yml
-  title: ''
+  title: ISBNdb Business Capability Map
   type: CapabilityMap
   url: capabilities/isbndb-capability-edges.yml
 - group: build
@@ -342,7 +341,7 @@ modified: '2026-06-13'
 name: ISBNdb
 nav: Providers
 network: true
-overview: 'ISBNdb publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Books API, Feed API, Publisher API, and 7 more. Tagged areas include Books, ISBN, Publishing, Metadata, and Library.
+overview: 'ISBNdb publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Books API, Feed API, Publisher API, and 6 more. Tagged areas include Books, ISBN, Publishing, Metadata, and Library.
 
 
   The ISBNdb catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -353,7 +352,7 @@ plans:
 - name: ISBNdb Plans Pricing
   plan_count: 5
   slug: isbndb-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 10
   name: ISBNdb Rate Limits
@@ -384,14 +383,14 @@ rules:
   slug: isbndb-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 36.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.14
+      contribution: -0.9
       facet: regulatory
       mean: 18.4
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -399,25 +398,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.98
+    base: 38.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.13
+    uncapped: 36.55
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 68.8
     catalog_earned_first_party: 0.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.4
+  delta: 0.4
   facets:
     access_clarity: 14.9
     contract_governance: 22.0
-    contract_quality: 67.9
+    contract_quality: 68.6
     developer_ergonomics: 36.6
     discoverability: 71.4
     operational_transparency: 7.1
-  previous_composite: 29.7
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -425,7 +424,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 10
+      total: 9
     mcp: derived
     skills: derived
   regulatory:
@@ -433,10 +432,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

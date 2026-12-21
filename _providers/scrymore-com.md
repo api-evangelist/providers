@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API reference for Scry platform providing access to link collection and analysis features.
@@ -175,7 +179,7 @@ overview: 'Scry is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   Scry''s developer surface includes CLI, engineering blog, getting-started guide, documentation, and 12 more developer resources.'
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -191,20 +195,20 @@ rules:
   slug: scrymore-com-rules
 score:
   band: emerging
-  composite: 24.0
+  composite: 24.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.12
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 14.3
       weight: 0.15
     base: 24.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.02
+    uncapped: 24.26
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 45.8
     catalog_earned_first_party: 0.0
     catalog_gap: 69.3
@@ -224,7 +228,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.7
+  previous_composite: 24.0
   provenance:
     conformance: derived
     contracts:
@@ -238,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

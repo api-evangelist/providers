@@ -26,24 +26,36 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
+coverage:
+  checked: '2026-12-20'
+  detail: 'Marked dead 2026-12-20: beechwooddata.com does not respond and no other company site was found.'
+  evidence:
+  - status: no response
+    url: https://beechwooddata.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Beechwood Data Systems is an IT and software services company historically focused on the telecommunications sector, providing systems that enable telecom companies to exchange and integrate data. It was surfaced as a portfolio company associated with Insight Partners and added to the API Evangelist network as a lead. The enrichment pipeline found no live developer portal, documentation host, public API, or machine-readable API specification for this provider, so no API artifacts could be searched, generated, or derived without fabrication. This profile remains an identity-only stub pending a confirmed active developer surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/beechwood-data-systems.png
@@ -53,7 +65,7 @@ name: Beechwood Data Systems
 nav: Providers
 network: true
 overview: Beechwood Data Systems is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Telecommunications, Systems Integration, and Enterprise Software.
-random_paper: 24
+random_paper: 36
 score:
   band: minimal
   composite: 1.8
@@ -99,8 +111,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

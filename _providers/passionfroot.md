@@ -18,33 +18,37 @@ agent_readiness:
     agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.3
-  scored_at: '2026-12-12'
+  score: 23.1
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -99,36 +103,36 @@ common:
   type: DomainSecurity
   url: security/passionfroot-domain-security.yml
 - group: operate
-  title: ''
+  title: Passionfroot status (Checkly)
   type: StatusPage
   url: https://status.passionfroot.me/
 - group: auth
-  title: ''
+  title: GDPR & Passionfroot
   type: Compliance
   url: https://help.passionfroot.me/en/articles/11570259-gdpr-passionfroot
 - group: agent
   href: https://artifacts.apis.io/passionfroot/llms/passionfroot-llms.txt
-  title: ''
+  title: Help centre llms.txt (provider-published)
   type: LLMsTxt
   url: llms/passionfroot-llms.txt
 - group: build
   href: https://artifacts.apis.io/passionfroot/packages/passionfroot-packages.yml
-  title: ''
+  title: First-party open-source npm packages
   type: Packages
   url: packages/passionfroot-packages.yml
 - group: agent
   href: https://artifacts.apis.io/passionfroot/mcp/passionfroot-mcp.yml
-  title: ''
+  title: PostgreSQL MCP server (first-party open source; NOT a Passionfroot platform surface)
   type: MCPServer
   url: mcp/passionfroot-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/passionfroot/skills/_index.yml
-  title: ''
+  title: postgres-query (provider-published skill for its own MCP server)
   type: AgentSkill
   url: skills/_index.yml
 - group: operate
   href: https://artifacts.apis.io/passionfroot/changelog/passionfroot-changelog.yml
-  title: ''
+  title: '@passionfroot/postgres-mcp release history'
   type: ChangeLog
   url: changelog/passionfroot-changelog.yml
 - group: design
@@ -211,25 +215,25 @@ plans:
 - name: Passionfroot Plans Pricing
   plan_count: 1
   slug: passionfroot-plans-pricing
-random_paper: 3
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Passionfroot Rate Limits
   slug: passionfroot-rate-limits
 score:
   band: thin
-  composite: 30.7
+  composite: 30.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.51
+      contribution: -0.33
       facet: regulatory
       mean: 19.5
-      score: 16.1
+      score: 17.3
       weight: 0.15
     base: 31.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.67
+    uncapped: 30.85
   coverage:
     artifact_dirs: 23
     catalog_earned: 35.0
@@ -237,7 +241,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
@@ -267,9 +271,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 16.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

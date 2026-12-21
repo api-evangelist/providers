@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -28,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -81,7 +86,7 @@ apis:
   description: Technical documentation (docs-like-code) metadata and static content. Modeled from Backstage.
   name: Roadie TechDocs API
   slug: roadie-io-techdocs-api
-artifact_total: 18
+artifact_total: 19
 collections:
 - collection_type: open
   name: Roadie Catalog API
@@ -102,9 +107,14 @@ collections:
   name: Roadie API
   slug: open-roadie-io
 common:
+- group: auth
+  href: https://artifacts.apis.io/roadie-io/security/roadie-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/roadie-io-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/roadie-io/capabilities/roadie-io-capability-edges.yml
-  title: ''
+  title: Roadie Business Capability Map
   type: CapabilityMap
   url: capabilities/roadie-io-capability-edges.yml
 - group: agent
@@ -170,12 +180,12 @@ overview: 'Roadie publishes 1 API contract, indexed on the [APIs.io](https://api
   The Roadie catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Roadie''s developer surface includes authentication, documentation, engineering blog, and 7 more developer resources.'
+  Roadie''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
 - name: Roadie Plans Pricing
   plan_count: 3
   slug: roadie-io-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Roadie Rate Limits
@@ -195,14 +205,14 @@ rules:
   slug: roadie-io-rules
 score:
   band: thin
-  composite: 28.6
+  composite: 28.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 7.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -210,25 +220,25 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 28.44
+    base: 28.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.57
+    uncapped: 28.93
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 44.0
+    contract_quality: 44.3
     developer_ergonomics: 31.4
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 28.7
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     contracts:
@@ -241,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -254,6 +264,10 @@ security:
   name: Roadie Authentication
   slug: roadie-io-authentication
   summary_line: http · 1 scheme
+- kind: domain-security
+  name: Roadie Domain Security
+  slug: roadie-io-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: roadie-io
 tags:
 - Software Catalog

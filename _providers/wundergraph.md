@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -313,19 +317,19 @@ common:
   type: Plans
   url: plans/wundergraph-plans-pricing.yml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/wundergraph/cosmo/blob/main/LICENSE
 - group: operate
-  title: ''
+  title: WunderGraph Status
   type: StatusPage
   url: https://status.wundergraph.com/
 - group: operate
-  title: ''
+  title: WunderGraph Cosmo Changelog
   type: ChangeLog
   url: https://github.com/wundergraph/cosmo/releases
 - group: design
-  title: ''
+  title: WunderGraph Cosmo Webhooks
   type: Webhooks
   url: https://cosmo-docs.wundergraph.com/control-plane/webhooks
 - group: build
@@ -352,92 +356,92 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/wundergraph
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/wundergraph
 - group: company
-  title: ''
+  title: 'WunderGraph Cosmo: The Open-Source GraphQL Federation Solution - WunderGraph'
   type: Website
   url: https://wundergraph.com/
 - group: commercial
-  title: ''
+  title: Pricing - WunderGraph
   type: Pricing
   url: https://wundergraph.com/pricing
 - group: other
-  title: ''
+  title: Meet our Customers - WunderGraph
   type: Customers
   url: https://wundergraph.com/customers
 - group: company
-  title: ''
+  title: Blog - WunderGraph
   type: Blog
   url: https://wundergraph.com/blog
 - group: learn
-  title: ''
+  title: Learn GraphQL Federation - WunderGraph
   type: Learning
   url: https://wundergraph.com/learn
 - group: other
-  title: ''
+  title: Architecture - WunderGraph
   type: Architecture
   url: https://cosmo-docs.wundergraph.com/architecture
 - group: auth
-  title: ''
+  title: Security & Compliance - WunderGraph
   type: Security
   url: https://cosmo-docs.wundergraph.com/security-and-compliance
 - group: auth
-  title: ''
+  title: Security & Compliance - WunderGraph
   type: Compliance
   url: https://cosmo-docs.wundergraph.com/security-and-compliance
 - group: learn
-  title: ''
+  title: Tutorial - WunderGraph
   type: Tutorials
   url: https://cosmo-docs.wundergraph.com/tutorial
 - group: build
-  title: ''
+  title: Cosmo CLI - WunderGraph
   type: CLI
   url: https://cosmo-docs.wundergraph.com/cli/intro
 - group: start
-  title: ''
+  title: none
   type: Login
   url: https://cosmo.wundergraph.com/login
 - group: commercial
-  title: ''
+  title: WunderGraph, Inc. Website Privacy Policy - WunderGraph
   type: PrivacyPolicy
   url: https://wundergraph.com/privacy-policy
 - group: auth
-  title: ''
+  title: Trust Center
   type: Trust
   url: https://trust.wundergraph.com/
 - group: operate
-  title: ''
+  title: Talk to GraphQL Federation Experts - WunderGraph
   type: Support
   url: https://wundergraph.com/contact/sales
 - group: docs
-  title: ''
+  title: WunderGraph Cosmo Documentation
   type: Documentation
   url: https://cosmo-docs.wundergraph.com/overview
 - group: start
-  title: ''
+  title: WunderGraph Cosmo Cloud Onboarding
   type: GettingStarted
   url: https://cosmo-docs.wundergraph.com/getting-started/cosmo-cloud-onboarding
 - group: commercial
-  title: ''
+  title: WunderGraph Cosmo Managed Service Terms of Use
   type: TermsOfService
   url: https://wundergraph.com/cosmo-managed-service-terms
 - group: build
-  title: ''
+  title: WunderGraph Cosmo
   type: GitHubRepository
   url: https://github.com/wundergraph/cosmo
 - group: build
-  title: ''
+  title: WunderGraph Cosmo Federation Demos
   type: Examples
   url: https://github.com/wundergraph/cosmo-federation-demos
 - group: agent
   href: https://artifacts.apis.io/wundergraph/mcp/wundergraph-mcp.yml
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: mcp/wundergraph-mcp.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wundergraph/graphql-federation-skill
 - group: agent
@@ -504,7 +508,7 @@ common:
   type: DataLicense
   url: data-license/wundergraph-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wundergraph/cosmo-connect-skill
 created: '2025-06-05T00:00:00.000Z'
@@ -609,7 +613,7 @@ plans:
 - name: WunderGraph Price Estimates
   plan_count: 0
   slug: wundergraph-price-estimates
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: WunderGraph Rate Limits
@@ -632,10 +636,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -645,7 +649,7 @@ score:
       weight: 0.1
     base: 56.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.76
+    uncapped: 57.85
   coverage:
     artifact_dirs: 34
     catalog_earned: 73.3
@@ -653,7 +657,7 @@ score:
     catalog_gap: 41.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 97.9
     contract_governance: 9.8
@@ -661,7 +665,7 @@ score:
     developer_ergonomics: 63.3
     discoverability: 68.3
     operational_transparency: 61.9
-  previous_composite: 57.6
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     contracts:
@@ -675,9 +679,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

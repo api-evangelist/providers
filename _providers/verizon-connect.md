@@ -11,13 +11,13 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-12-12'
+  score: 8.8
+  scored_at: '2026-12-20'
 api_count: 18
 apis:
 - description: Exchanges Base64-encoded Reveal REST credentials for a short-lived bearer authorization token (valid ~20 minutes) via GET /token. Subsequent API calls send an Atmosphere authorization header combining
@@ -102,15 +106,71 @@ apis:
   slug: verizon-connect-webhooks
 artifact_total: 21
 common:
+- group: design
+  href: https://artifacts.apis.io/verizon-connect/conformance/verizon-connect-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/verizon-connect-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/verizon-connect/llms/verizon-connect-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/verizon-connect-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/verizon-connect/well-known/verizon-connect-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/verizon-connect-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/verizon-connect/hosts/verizon-connect-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/verizon-connect-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/verizon-connect/integrations/verizon-connect-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/verizon-connect-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/verizon-connect/vendors/verizon-connect-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/verizon-connect-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/verizon-connect/packages/verizon-connect-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/verizon-connect-packages.yml
+- group: build
+  href: https://artifacts.apis.io/verizon-connect/packages/verizon-connect-packages.yml
+  title: ''
+  type: Packages
+  url: packages/verizon-connect-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.verizonconnect.com/terms/
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.verizonconnect.com/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.verizonconnect.com/company/news/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.verizonconnect.com/onboarding/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/verizonconnect
 - group: auth
   href: https://artifacts.apis.io/verizon-connect/security/verizon-connect-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/verizon-connect-domain-security.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/verizonconnect
 - group: company
   title: ''
   type: Website
@@ -132,11 +192,18 @@ common:
   title: ''
   type: Plans
   url: plans/verizon-connect-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/verizon-connect/rate-limits/verizon-connect-rate-limits.yml
+- group: company
   title: ''
-  type: RateLimits
-  url: rate-limits/verizon-connect-rate-limits.yml
+  type: Website
+  url: https://www.verizonconnect.com/solutions/gps-fleet-tracking-software/#fleetmatics
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://reveal-help.verizonconnect.com/hc/en-us/articles/10933751995539-Developer-portal-overview
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://fim.us.fleetmatics.com/apis
 created: '2026-07-04'
 description: Verizon Connect is the fleet management, telematics, and GPS vehicle tracking business of Verizon (it grew out of Verizon's acquisitions of Fleetmatics and Telogis). Its Reveal platform exposes a documented suite of REST APIs and webhooks - the Reveal Integration Services / Fleetmatics Integration Manager (FIM) APIs - covering vehicles, drivers, GPS positions and history, trips (segments), driver status and safety, hours-of-service logbooks, geofences (places), groups, work orders, non-powered asset tracking, fleet inspections, and dash-cam video events. The API is not openly self-service - access is gated to Reveal customers and their approved integration partners, who request Integration Manager and Reveal REST credentials through the Reveal marketplace before they can call the documented endpoints.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/verizon-connect.png
@@ -148,56 +215,58 @@ network: true
 overview: 'Verizon Connect is listed with 18 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Fleet Management, Telematics, GPS Tracking, Vehicle Tracking, and Fleet Tracking.
 
 
-  Verizon Connect''s developer surface includes documentation, signup flow, and 6 more developer resources.'
+  Verizon Connect''s developer surface includes support, getting-started guide, documentation, signup flow, API reference, and 17 more developer resources.'
 plans:
 - name: Verizon Connect Plans Pricing
   plan_count: 3
   slug: verizon-connect-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Verizon Connect Rate Limits
   slug: verizon-connect-rate-limits
 score:
   band: emerging
-  composite: 14.1
+  composite: 23.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 16.1
       weight: 0.15
-    base: 16.38
+    base: 23.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.12
+    uncapped: 23.67
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 14
     catalog_earned: 43.0
     catalog_earned_first_party: 0.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 9.6
   facets:
-    access_clarity: 17.0
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.6
-    discoverability: 78.6
-    operational_transparency: 0.0
-  previous_composite: 14.2
-  provenance: null
+    developer_ergonomics: 48.8
+    discoverability: 80.4
+    operational_transparency: 4.8
+  previous_composite: 14.1
+  provenance:
+    conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -217,5 +286,6 @@ tags:
 - Fleet Tracking
 - Verizon
 - Fleetmatics
+- Logistics
 website: https://www.verizonconnect.com
 ---

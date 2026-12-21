@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 asyncapis:
@@ -51,6 +55,11 @@ asyncapis:
   name: Kubeark Webhooks
   slug: kubeark-webhooks
 common:
+- group: auth
+  href: https://artifacts.apis.io/kubeark/security/kubeark-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kubeark-domain-security.yml
 - group: company
   title: ''
   type: Website
@@ -72,7 +81,7 @@ common:
   type: Support
   url: https://kubeark.com/contact-us/
 - group: operate
-  title: ''
+  title: Support Policy
   type: Support
   url: https://kubeark.com/support-policy/
 - group: commercial
@@ -92,51 +101,51 @@ common:
   type: CaseStudies
   url: https://kubeark.com/success-stories/
 - group: operate
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: https://docs.kubeark.com/release-notes
 - group: operate
   href: https://artifacts.apis.io/kubeark/changelog/kubeark-changelog.yml
-  title: ''
+  title: Change Log Artifact
   type: ChangeLog
   url: changelog/kubeark-changelog.yml
 - group: design
   href: https://artifacts.apis.io/kubeark/lifecycle/kubeark-lifecycle.yml
-  title: ''
+  title: Product Lifecycle Artifact
   type: Lifecycle
   url: lifecycle/kubeark-lifecycle.yml
 - group: operate
-  title: ''
+  title: Product Lifecycle and Support Policy
   type: Deprecation
   url: https://docs.kubeark.com/product-lifecycle
 - group: auth
   href: https://artifacts.apis.io/kubeark/authentication/kubeark-authentication.yml
-  title: ''
+  title: Authentication Profile
   type: Authentication
   url: authentication/kubeark-authentication.yml
 - group: design
   href: https://artifacts.apis.io/kubeark/conformance/kubeark-conformance.yml
-  title: ''
+  title: Standards Conformance
   type: Conformance
   url: conformance/kubeark-conformance.yml
 - group: design
   href: https://artifacts.apis.io/kubeark/conventions/kubeark-conventions.yml
-  title: ''
+  title: Platform Conventions
   type: Conventions
   url: conventions/kubeark-conventions.yml
 - group: design
   href: https://artifacts.apis.io/kubeark/asyncapi/kubeark-webhooks.yml
-  title: ''
+  title: Webhook and Trigger Catalog
   type: Webhooks
   url: asyncapi/kubeark-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/kubeark/data-model/kubeark-data-model.yml
-  title: ''
+  title: Entity Model
   type: DataModel
   url: data-model/kubeark-data-model.yml
 - group: auth
   href: https://artifacts.apis.io/kubeark/security/kubeark-domain-security.yml
-  title: ''
+  title: Domain Security Probe
   type: DomainSecurity
   url: security/kubeark-domain-security.yml
 - group: agent
@@ -164,22 +173,22 @@ overview: 'Kubeark is profiled on the [APIs.io](https://apis.io/) network. Tagge
   The Kubeark catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Kubeark''s developer surface includes documentation, getting-started guide, engineering blog, support, changelog, authentication, and 16 more developer resources.'
-random_paper: 13
+  Kubeark''s developer surface includes documentation, getting-started guide, engineering blog, support, changelog, authentication, and 17 more developer resources.'
+random_paper: 21
 score:
   band: thin
-  composite: 32.1
+  composite: 32.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 16.1
       weight: 0.15
     base: 32.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.12
+    uncapped: 32.33
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -187,7 +196,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
@@ -195,7 +204,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 55.4
     operational_transparency: 33.3
-  previous_composite: 32.3
+  previous_composite: 32.1
   provenance:
     conformance: first-party
   regulatory:
@@ -203,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: The APHIS Public Search Tool provides public access to search APHIS program data, permits, and regulatory information related to animal and plant health programs.
@@ -73,75 +77,75 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/usda-aphis
 - group: company
-  title: ''
+  title: APHIS Website
   type: Website
   url: https://www.aphis.usda.gov/
 - group: start
-  title: ''
+  title: APHIS eFile Permitting Portal
   type: Portal
   url: https://www.aphis.usda.gov/efile
 - group: start
-  title: ''
+  title: APHIS eFile Application
   type: Portal
   url: https://efile.aphis.usda.gov/s/
 - group: start
-  title: ''
+  title: Agricultural Commodity Import Requirements
   type: Portal
   url: https://acir.aphis.usda.gov/s/
 - group: start
-  title: ''
+  title: APHIS Public Search Tool
   type: Portal
   url: https://aphis.my.site.com/PublicSearchTool/s/
 - group: start
-  title: ''
+  title: APHIS Geospatial Hub
   type: GISPortal
   url: https://www.aphis.usda.gov/aphis-ams-geospatial-hub
 - group: other
-  title: ''
+  title: APHIS Data Visualization Tools
   type: DataVisualization
   url: https://www.aphis.usda.gov/data-visualization-tools
 - group: other
-  title: ''
+  title: APHIS Wildlife Services Program Data Reports
   type: Reports
   url: https://www.aphis.usda.gov/wildlife-services/publications/pdr
 - group: other
-  title: ''
+  title: FOIA Requests
   type: FOIA
   url: https://www.aphis.usda.gov/freedom-information-act
 - group: commercial
-  title: ''
+  title: USDA Privacy Policy
   type: PrivacyPolicy
   url: https://www.usda.gov/privacy-policy
 - group: other
-  title: ''
+  title: USDA Datasets on Data.gov
   type: OpenData
   url: https://catalog.data.gov/organization/usda
 - group: operate
-  title: ''
+  title: Contact APHIS
   type: Support
   url: https://www.aphis.usda.gov/contact-us
 - group: operate
-  title: ''
+  title: APHIS Help Portal
   type: HelpCenter
   url: https://help.aphis.usda.gov
 - group: docs
-  title: ''
+  title: APHIS eFile Documentation
   type: Documentation
   url: https://www.aphis.usda.gov/efile
 - group: start
-  title: ''
+  title: APHIS eFile Training and First-Time User Guides
   type: GettingStarted
   url: https://www.aphis.usda.gov/efile/training
 - group: start
-  title: ''
+  title: USDA eAuthentication Registration
   type: SignUp
   url: https://www.eauth.usda.gov/eauth/b/usda/registration
 - group: start
-  title: ''
+  title: USDA eAuthentication
   type: Login
   url: https://www.eauth.usda.gov/home
 - group: commercial
-  title: ''
+  title: MRP Map and Data Disclaimer
   type: TermsOfService
   url: https://www.aphis.usda.gov/map-data-disclaimer
 - group: agent
@@ -243,7 +247,7 @@ plans:
 - name: Animal and Plant Health Inspection Service Plans Pricing
   plan_count: 0
   slug: animal-and-plant-health-inspection-service-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Animal and Plant Health Inspection Service Rate Limits
@@ -255,18 +259,18 @@ scopes:
   summary_line: 36 scopes
 score:
   band: thin
-  composite: 31.8
+  composite: 32.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.26
+      contribution: 2.7
       facet: regulatory
       mean: 13.3
-      score: 28.4
+      score: 31.3
       weight: 0.15
     base: 29.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.83
+    uncapped: 32.26
   coverage:
     artifact_dirs: 20
     catalog_earned: 52.0
@@ -274,7 +278,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.5
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
@@ -287,7 +291,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.1
+  previous_composite: 31.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -296,9 +300,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -313,7 +317,7 @@ security:
 - kind: domain-security
   name: Animal and Plant Health Inspection Service Domain Security
   slug: animal-and-plant-health-inspection-service-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: animal-and-plant-health-inspection-service
 tags:
 - Agriculture

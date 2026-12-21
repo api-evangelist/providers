@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-12-12'
+  score: 22.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Meal‑planning API (no public contract discovered)
@@ -157,21 +161,21 @@ plans:
 - name: noshup-ca Plans Pricing
   plan_count: 3
   slug: noshup-ca-plans-pricing
-random_paper: 14
+random_paper: 30
 score:
   band: emerging
   composite: 24.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: -0.15
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 14.1
       weight: 0.15
     base: 24.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.18
+    uncapped: 24.24
   coverage:
     artifact_dirs: 15
     catalog_earned: 44.0
@@ -208,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

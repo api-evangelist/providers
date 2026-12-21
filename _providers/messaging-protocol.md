@@ -19,7 +19,7 @@ name: Messaging Protocol
 nav: Providers
 network: true
 overview: Messaging Protocol is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AMQP, Messaging Protocol, MQTT, Networking, and Protocol.
-random_paper: 9
+random_paper: 5
 slug: messaging-protocol
 tags:
 - AMQP

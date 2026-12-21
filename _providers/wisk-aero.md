@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -52,71 +56,71 @@ common:
   type: DomainSecurity
   url: security/wisk-aero-domain-security.yml
 - group: company
-  title: ''
+  title: Wisk Aero Website
   type: Website
   url: https://wisk.aero/
 - group: company
-  title: ''
+  title: About Wisk
   type: About
   url: https://wisk.aero/about/
 - group: company
-  title: ''
+  title: Newsroom
   type: Blog
   url: https://wisk.aero/news/
 - group: other
-  title: ''
+  title: Aircraft (Generation 6)
   type: Product
   url: https://wisk.aero/aircraft/
 - group: other
-  title: ''
+  title: Autonomy
   type: Technology
   url: https://wisk.aero/autonomy/
 - group: other
-  title: ''
+  title: Safety
   type: Safety
   url: https://wisk.aero/safety/
 - group: start
-  title: ''
+  title: Communities
   type: Portal
   url: https://wisk.aero/community/
 - group: company
-  title: ''
+  title: Careers
   type: Careers
   url: https://wisk.aero/careers/
 - group: operate
-  title: ''
+  title: Contact
   type: Contact
   url: https://wisk.aero/contact/
 - group: other
-  title: ''
+  title: Boeing (Parent Company)
   type: Parent
   url: https://www.boeing.com/
 - group: other
-  title: ''
+  title: FAA Newsroom (Certification Tracking)
   type: Regulator
   url: https://www.faa.gov/newsroom
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/wisk-aero/
 - group: other
-  title: ''
+  title: X (Twitter)
   type: X
   url: https://x.com/wiskaero
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/@WiskAero
 - group: company
-  title: ''
+  title: Instagram
   type: Instagram
   url: https://www.instagram.com/wiskaero/
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://wisk.aero/terms-of-use/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://wisk.aero/privacy-policy/
 created: '2026-05-23'
@@ -131,21 +135,21 @@ overview: 'Wisk Aero is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   Wisk Aero''s developer surface includes engineering blog, developer portal, YouTube channel, and 15 more developer resources.'
-random_paper: 18
+random_paper: 34
 score:
   band: minimal
-  composite: 9.4
+  composite: 9.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.83
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 9.6
       weight: 0.15
     base: 10.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.45
+    uncapped: 9.72
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -153,7 +157,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -161,16 +165,16 @@ score:
     developer_ergonomics: 11.6
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.5
+  previous_composite: 9.4
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

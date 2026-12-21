@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -89,7 +93,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/bazel-build/capabilities/bazel-build-capability-edges.yml
-  title: ''
+  title: Bazel Business Capability Map
   type: CapabilityMap
   url: capabilities/bazel-build-capability-edges.yml
 - group: company
@@ -203,87 +207,87 @@ common:
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/bazel
 - group: build
-  title: ''
+  title: Bazelisk (Bazel version launcher)
   type: Tools
   url: https://github.com/bazelbuild/bazelisk
 - group: build
-  title: ''
+  title: Buildifier, Buildozer, Unused_deps formatters
   type: Tools
   url: https://github.com/bazelbuild/buildtools
 - group: build
-  title: ''
+  title: Gazelle BUILD file generator
   type: Tools
   url: https://github.com/bazelbuild/bazel-gazelle
 - group: build
-  title: ''
+  title: rules_java
   type: SDKs
   url: https://github.com/bazelbuild/rules_java
 - group: build
-  title: ''
+  title: rules_cc
   type: SDKs
   url: https://github.com/bazelbuild/rules_cc
 - group: build
-  title: ''
+  title: rules_python
   type: SDKs
   url: https://github.com/bazelbuild/rules_python
 - group: build
-  title: ''
+  title: rules_go
   type: SDKs
   url: https://github.com/bazelbuild/rules_go
 - group: build
-  title: ''
+  title: rules_rust
   type: SDKs
   url: https://github.com/bazelbuild/rules_rust
 - group: build
-  title: ''
+  title: rules_swift
   type: SDKs
   url: https://github.com/bazelbuild/rules_swift
 - group: build
-  title: ''
+  title: rules_apple
   type: SDKs
   url: https://github.com/bazelbuild/rules_apple
 - group: build
-  title: ''
+  title: rules_kotlin
   type: SDKs
   url: https://github.com/bazelbuild/rules_kotlin
 - group: build
-  title: ''
+  title: rules_scala
   type: SDKs
   url: https://github.com/bazelbuild/rules_scala
 - group: build
-  title: ''
+  title: rules_nodejs
   type: SDKs
   url: https://github.com/bazelbuild/rules_nodejs
 - group: build
-  title: ''
+  title: rules_docker
   type: SDKs
   url: https://github.com/bazelbuild/rules_docker
 - group: build
-  title: ''
+  title: rules_oci
   type: SDKs
   url: https://github.com/bazelbuild/rules_oci
 - group: build
-  title: ''
+  title: rules_proto
   type: SDKs
   url: https://github.com/bazelbuild/rules_proto
 - group: build
-  title: ''
+  title: rules_pkg
   type: SDKs
   url: https://github.com/bazelbuild/rules_pkg
 - group: build
-  title: ''
+  title: bazel-skylib (common Starlark functions)
   type: SDKs
   url: https://github.com/bazelbuild/bazel-skylib
 - group: build
-  title: ''
+  title: IntelliJ / CLion / Android Studio plugin
   type: Plugins
   url: https://github.com/bazelbuild/intellij
 - group: build
-  title: ''
+  title: VS Code Bazel extension
   type: Plugins
   url: https://github.com/bazelbuild/vscode-bazel
 - group: build
-  title: ''
+  title: Bazel examples repository
   type: CodeExamples
   url: https://github.com/bazelbuild/examples
 - group: design
@@ -302,7 +306,7 @@ common:
   type: SpectralRules
   url: rules/bazel-build-rules.yml
 - group: commercial
-  title: ''
+  title: Apache License 2.0
   type: License
   url: https://github.com/bazelbuild/bazel/blob/master/LICENSE
 - group: commercial
@@ -316,11 +320,11 @@ common:
   type: DataLicense
   url: data-license/bazel-build-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://bazel.build/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://bazel.build/.well-known/skills/index.json
 created: '2026-05-25'
@@ -389,7 +393,7 @@ overview: 'Bazel publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Bazel''s developer surface includes developer portal, documentation, getting-started guide, API reference, engineering blog, changelog, Stack Overflow tag, and 50 more developer resources.'
-random_paper: 7
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -416,18 +420,18 @@ rules:
   slug: bazel-build-rules
 score:
   band: developing
-  composite: 48.8
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.31
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 17.2
       weight: 0.15
     base: 48.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.75
+    uncapped: 49.13
   coverage:
     artifact_dirs: 22
     catalog_earned: 58.0
@@ -435,7 +439,7 @@ score:
     catalog_gap: 42.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.3
   facets:
     access_clarity: 30.4
     contract_governance: 27.3
@@ -443,7 +447,7 @@ score:
     developer_ergonomics: 66.7
     discoverability: 66.7
     operational_transparency: 19.0
-  previous_composite: 48.4
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     contracts:
@@ -457,9 +461,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

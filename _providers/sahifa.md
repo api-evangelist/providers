@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -61,17 +65,35 @@ apis:
   baseurl_source: declared
   description: HTML or a URL to PDF, PDFShift v3 compatible
   name: Sahifa PDF API
+  phrasing_intents:
+  - id: convertPdf
+    intent: Convert HTML or a URL to PDF
+    question: How do I turn a web page into a PDF?
+  phrasing_ops: 1
   slug: sahifa-pdf-api
 - baseURL: https://api.sahifa.dev
   baseurl_source: declared
   description: Screenshots of a URL or HTML, ScreenshotOne compatible
   name: Sahifa Screenshots API
+  phrasing_intents:
+  - id: takeScreenshot
+    intent: Take a screenshot of a URL or HTML
+    question: How do I capture a screenshot of a public website?
+  - id: takeScreenshotPost
+    intent: Take a screenshot of long HTML
+    question: How do I screenshot a long HTML document that won't fit in a URL?
+  phrasing_ops: 2
   slug: sahifa-screenshots-api
 - baseURL: https://api.sahifa.dev
   baseurl_source: declared
   conformant_ops: 1
   description: Service health
   name: Sahifa Status API
+  phrasing_intents:
+  - id: health
+    intent: Check the rendering service status
+    question: Is the Sahifa rendering service up and running?
+  phrasing_ops: 1
   slug: sahifa-status-api
 artifact_total: 10
 common:
@@ -244,7 +266,7 @@ plans:
 - name: Sahifa Plans Pricing
   plan_count: 4
   slug: sahifa-plans-pricing
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -260,14 +282,14 @@ rules:
   slug: sahifa-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 1.79
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 27.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -277,15 +299,15 @@ score:
       weight: 0.1
     base: 55.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.59
+    uncapped: 56.51
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.1
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -301,7 +323,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 56.8
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -316,9 +338,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

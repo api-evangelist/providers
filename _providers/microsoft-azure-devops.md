@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-12-12'
+  score: 44.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 0
@@ -1112,7 +1116,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-devops/capabilities/microsoft-azure-devops-capability-edges.yml
-  title: ''
+  title: Azure DevOps Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-devops-capability-edges.yml
 - group: operate
@@ -1132,7 +1136,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/microsoft/.github/blob/main/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/microsoft/azure-devops-python-api/blob/dev/LICENSE
 - group: agent
@@ -1156,92 +1160,92 @@ common:
   url: https://www.postman.com/kinlaneapi/azure-devops/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-board-bug-comment-workflow.yml
-  title: ''
+  title: Azure DevOps Board Bug Acknowledgement
   type: Arazzo
   url: arazzo/microsoft-azure-devops-board-bug-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-build-artifacts-retrieval-workflow.yml
-  title: ''
+  title: Azure DevOps Retrieve Artifacts of the Latest Successful Build
   type: Arazzo
   url: arazzo/microsoft-azure-devops-build-artifacts-retrieval-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-build-definition-provision-workflow.yml
-  title: ''
+  title: Azure DevOps Provision a Build Definition and Run It
   type: Arazzo
   url: arazzo/microsoft-azure-devops-build-definition-provision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-build-queue-monitor-workflow.yml
-  title: ''
+  title: Azure DevOps Queue and Monitor a Build
   type: Arazzo
   url: arazzo/microsoft-azure-devops-build-queue-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-git-push-commit-workflow.yml
-  title: ''
+  title: Azure DevOps Commit a File via a Git Push
   type: Arazzo
   url: arazzo/microsoft-azure-devops-git-push-commit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-pipeline-create-run-workflow.yml
-  title: ''
+  title: Azure DevOps Create a YAML Pipeline and Start Its First Run
   type: Arazzo
   url: arazzo/microsoft-azure-devops-pipeline-create-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-pipeline-run-monitor-workflow.yml
-  title: ''
+  title: Azure DevOps Run and Monitor a Pipeline
   type: Arazzo
   url: arazzo/microsoft-azure-devops-pipeline-run-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-project-repository-inventory-workflow.yml
-  title: ''
+  title: Azure DevOps Project Repository Inventory
   type: Arazzo
   url: arazzo/microsoft-azure-devops-project-repository-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-pull-request-complete-workflow.yml
-  title: ''
+  title: Azure DevOps Complete a Pull Request
   type: Arazzo
   url: arazzo/microsoft-azure-devops-pull-request-complete-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-pull-request-create-comment-workflow.yml
-  title: ''
+  title: Azure DevOps Open a Pull Request and Start a Review Thread
   type: Arazzo
   url: arazzo/microsoft-azure-devops-pull-request-create-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-pull-request-review-cycle-workflow.yml
-  title: ''
+  title: Azure DevOps Review the Oldest Active Pull Request
   type: Arazzo
   url: arazzo/microsoft-azure-devops-pull-request-review-cycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-release-create-monitor-workflow.yml
-  title: ''
+  title: Azure DevOps Create and Monitor a Release
   type: Arazzo
   url: arazzo/microsoft-azure-devops-release-create-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-release-definition-provision-workflow.yml
-  title: ''
+  title: Azure DevOps Provision a Release Definition and Cut a Release
   type: Arazzo
   url: arazzo/microsoft-azure-devops-release-definition-provision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-release-from-definition-workflow.yml
-  title: ''
+  title: Azure DevOps Inspect a Release Definition and Cut a Release
   type: Arazzo
   url: arazzo/microsoft-azure-devops-release-from-definition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-repository-provision-init-workflow.yml
-  title: ''
+  title: Azure DevOps Provision and Inspect a Git Repository
   type: Arazzo
   url: arazzo/microsoft-azure-devops-repository-provision-init-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-work-item-bug-triage-workflow.yml
-  title: ''
+  title: Azure DevOps Bug Triage by WIQL Query
   type: Arazzo
   url: arazzo/microsoft-azure-devops-work-item-bug-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-work-item-create-linked-child-workflow.yml
-  title: ''
+  title: Azure DevOps Create a Parent and Linked Child Work Item
   type: Arazzo
   url: arazzo/microsoft-azure-devops-work-item-create-linked-child-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-devops/arazzo/microsoft-azure-devops-work-item-create-update-comment-workflow.yml
-  title: ''
+  title: Azure DevOps Create, Update, and Comment on a Work Item
   type: Arazzo
   url: arazzo/microsoft-azure-devops-work-item-create-update-comment-workflow.yml
 - group: start
@@ -1364,7 +1368,7 @@ common:
   type: JSONLD
   url: json-ld/azure-devops-context.jsonld
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/microsoft/azure-devops-mcp
 - group: commercial
@@ -1879,7 +1883,7 @@ plans:
 - name: Azure DevOps Price Estimates
   plan_count: 0
   slug: microsoft-azure-devops-price-estimates
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 4
   name: Azure DevOps Rate Limits
@@ -1939,17 +1943,17 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 82.1
+  composite: 82.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: base
-      contribution: -0.12
+      contribution: -0.14
       facet: open_source
       score: 75.0
       weight: 0.1
@@ -1959,9 +1963,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 76.24
+    base: 76.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.13
+    uncapped: 82.43
   coverage:
     artifact_dirs: 48
     catalog_earned: 82.0
@@ -1969,11 +1973,11 @@ score:
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 75.7
+    contract_quality: 76.5
     developer_ergonomics: 84.3
     discoverability: 66.7
     operational_transparency: 83.3
@@ -1996,9 +2000,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

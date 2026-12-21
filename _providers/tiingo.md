@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: high
+  confidence: medium
   gated: none
   gated_source:
   - onboarding
@@ -12,7 +12,6 @@ access_model:
   - plans
   - authentication
   - security
-  - sandbox
   trial: false
   try_now: true
 agent_readiness:
@@ -33,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-12-12'
+  score: 29.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -124,7 +127,7 @@ apis:
   description: The Utilities API from Tiingo — 2 operation(s) for utilities.
   name: Tiingo Utilities API
   slug: tiingo-utilities-api
-artifact_total: 28
+artifact_total: 62
 asyncapis:
 - description: Tiingo's WebSocket streaming interface for real-time market data. Clients subscribe and unsubscribe to data feeds by sending a JSON request containing eventName, an authorization API token, and eventD
   name: Tiingo WebSocket API
@@ -137,6 +140,41 @@ collections:
   name: Tiingo API
   slug: open-tiingo
 common:
+- group: build
+  href: https://artifacts.apis.io/tiingo/packages/tiingo-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/tiingo-packages.yml
+- group: build
+  href: https://artifacts.apis.io/tiingo/packages/tiingo-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tiingo-packages.yml
+- group: design
+  href: https://artifacts.apis.io/tiingo/rules/tiingo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tiingo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tiingo/json-ld/tiingo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tiingo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tiingo/vocabulary/tiingo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tiingo-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/tiingo/hosts/tiingo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tiingo-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tiingo/vendors/tiingo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tiingo-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -199,11 +237,6 @@ common:
   title: ''
   type: AsyncAPI
   url: asyncapi/tiingo-websockets-asyncapi.yml
-- group: build
-  href: https://artifacts.apis.io/tiingo/packages/tiingo-packages.yml
-  title: ''
-  type: Packages
-  url: packages/tiingo-packages.yml
 - group: agent
   href: https://artifacts.apis.io/tiingo/mcp/tiingo-mcp.yml
   title: ''
@@ -248,11 +281,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/tiingo-authentication.yml
-- group: start
-  href: https://artifacts.apis.io/tiingo/sandbox/tiingo-sandbox.yml
-  title: ''
-  type: Sandbox
-  url: sandbox/tiingo-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/tiingo/conventions/tiingo-conventions.yml
   title: ''
@@ -317,8 +345,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tiingo-data-license.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Documentation is public but no machine‑readable OpenAPI/AsyncAPI contract is published; only generated specs exist.
+  evidence:
+  - status: 200
+    url: https://www.tiingo.com/documentation/forex
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-08'
-description: Tiingo provides high-quality financial market data APIs across US equities, crypto, FX, fundamentals, and news, popular among quantitative researchers. APIs include End-of-Day prices, IEX intraday data, Crypto, Forex, Fundamentals, and News, with REST and WebSocket access at api.tiingo.com.
+description: Tiingo offers a comprehensive suite of financial market data APIs covering US equities, cryptocurrency, foreign exchange, fundamentals, and news. The platform provides both REST and WebSocket endpoints for end‑of‑day prices, intraday IEX data, crypto market data, forex rates, fundamental company information, and real‑time news feeds. Designed for quantitative researchers, developers, and traders, Tiingo’s APIs enable seamless integration of high‑quality, low‑latency data into applications and trading strategies.
 finops:
 - has_sources: true
   method: derived
@@ -328,6 +364,111 @@ finops:
   slug: tiingo-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tiingo.png
+json_schemas:
+- name: BoatsPriceBar
+  property_count: 6
+  slug: tiingo-boats-price-bar
+- name: BoatsTopOfBook
+  property_count: 17
+  slug: tiingo-boats-top-of-book
+- name: CryptoMeta
+  property_count: 5
+  slug: tiingo-crypto-meta
+- name: CryptoPrices
+  property_count: 5
+  slug: tiingo-crypto-prices
+- name: CryptoTopOfBook
+  property_count: 5
+  slug: tiingo-crypto-top-of-book
+- name: DailyMeta
+  property_count: 6
+  slug: tiingo-daily-meta
+- name: DailyPriceBar
+  property_count: 13
+  slug: tiingo-daily-price-bar
+- name: Distribution
+  property_count: 8
+  slug: tiingo-distribution
+- name: DistributionYield
+  property_count: 2
+  slug: tiingo-distribution-yield
+- name: EquityRealtimePriceBar
+  property_count: 6
+  slug: tiingo-equity-realtime-price-bar
+- name: EquityRealtimeTopOfBook
+  property_count: 14
+  slug: tiingo-equity-realtime-top-of-book
+- name: ForexPriceBar
+  property_count: 6
+  slug: tiingo-forex-price-bar
+- name: ForexTopOfBook
+  property_count: 7
+  slug: tiingo-forex-top-of-book
+- name: FundFeeMetrics
+  property_count: 22
+  slug: tiingo-fund-fee-metrics
+- name: FundFees
+  property_count: 6
+  slug: tiingo-fund-fees
+- name: FundamentalsDaily
+  property_count: 6
+  slug: tiingo-fundamentals-daily
+- name: FundamentalsDefinition
+  property_count: 5
+  slug: tiingo-fundamentals-definition
+- name: FundamentalsMeta
+  property_count: 16
+  slug: tiingo-fundamentals-meta
+- name: FundamentalsStatement
+  property_count: 4
+  slug: tiingo-fundamentals-statement
+- name: IexPriceBar
+  property_count: 6
+  slug: tiingo-iex-price-bar
+- name: IexTopOfBook
+  property_count: 17
+  slug: tiingo-iex-top-of-book
+- name: NewsArticle
+  property_count: 9
+  slug: tiingo-news-article
+- name: NewsBulkFile
+  property_count: 7
+  slug: tiingo-news-bulk-file
+- name: SearchResult
+  property_count: 6
+  slug: tiingo-search-result
+- name: SmallXEodBar
+  property_count: 8
+  slug: tiingo-small-xeod-bar
+- name: SmallXMeta
+  property_count: 12
+  slug: tiingo-small-xmeta
+- name: SmallXPriceBar
+  property_count: 6
+  slug: tiingo-small-xprice-bar
+- name: SmallXTopOfBook
+  property_count: 18
+  slug: tiingo-small-xtop-of-book
+- name: Split
+  property_count: 7
+  slug: tiingo-split
+- name: YieldMetrics
+  property_count: 34
+  slug: tiingo-yield-metrics
+- name: YieldPlatform
+  property_count: 3
+  slug: tiingo-yield-platform
+- name: YieldPool
+  property_count: 7
+  slug: tiingo-yield-pool
+- name: YieldTick
+  property_count: 9
+  slug: tiingo-yield-tick
+jsonld:
+- class_count: 36
+  name: Tiingo Context
+  property_count: 181
+  slug: tiingo-context
 layout: provider
 modified: '2026-07-22'
 name: Tiingo
@@ -336,10 +477,10 @@ network: true
 overview: 'Tiingo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including BOATS API, Corporate Actions API, Crypto API, and 10 more. Tagged areas include Fintech, Market Data, Stocks, Cryptocurrency, and Foreign Exchange.
 
 
-  The Tiingo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Tiingo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Tiingo''s developer surface includes developer portal, documentation, pricing, engineering blog, changelog, authentication, sandbox, and 32 more developer resources.'
+  Tiingo''s developer surface includes developer portal, documentation, pricing, engineering blog, changelog, authentication, API reference, and 37 more developer resources.'
 plans:
 - name: Tiingo Plans Pricing
   plan_count: 5
@@ -347,7 +488,7 @@ plans:
 - name: Tiingo Price Estimates
   plan_count: 0
   slug: tiingo-price-estimates
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: Tiingo Rate Limits
@@ -366,35 +507,35 @@ rules:
     warn: 6
   slug: tiingo-rules
 score:
-  band: developing
-  composite: 49.7
+  band: strong
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.68
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 25.1
       weight: 0.15
-    base: 49.3
+    base: 54.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.67
+    uncapped: 54.68
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 59.5
+    artifact_dirs: 47
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 5.0
   facets:
     access_clarity: 83.0
-    contract_governance: 18.2
-    contract_quality: 20.4
-    developer_ergonomics: 65.7
+    contract_governance: 22.0
+    contract_quality: 33.8
+    developer_ergonomics: 70.2
     discoverability: 73.2
     operational_transparency: 38.1
-  previous_composite: 50.0
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -404,16 +545,16 @@ score:
       marker_coverage: 100.0
       total: 13
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 25.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

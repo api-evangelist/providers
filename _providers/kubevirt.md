@@ -14,7 +14,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
@@ -24,26 +24,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-12-12'
+  score: 25.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -93,7 +97,7 @@ apis:
   description: Operations for managing VirtualMachine (VM) resources. A VirtualMachine defines the desired state and configuration of a virtual machine, providing lifecycle management and persistence across restarts
   name: KubeVirt Virtual Machines API
   slug: kubevirt-virtual-machines-api
-artifact_total: 26
+artifact_total: 29
 collections:
 - collection_type: open
   name: KubeVirt Containerized Data Importer API
@@ -126,6 +130,68 @@ collections:
   name: KubeVirt Containerized Data Importer DataSources VMLifecycle API
   slug: open-kubevirt-vmlifecycle-api
 common:
+- group: design
+  href: https://artifacts.apis.io/kubevirt/rules/kubevirt-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kubevirt-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kubevirt/rules/kubevirt-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kubevirt-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kubevirt/vocabulary/kubevirt-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kubevirt-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/kubevirt/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/kubevirt/data-model/kubevirt-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/kubevirt-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/kubevirt/errors/kubevirt-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/kubevirt-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/kubevirt/conformance/kubevirt-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kubevirt-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/kubevirt/hosts/kubevirt-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/kubevirt-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kubevirt/integrations/kubevirt-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/kubevirt-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kubevirt/vendors/kubevirt-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/kubevirt-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://kubevirt.io/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://kubevirt.io//blogs/news
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://kubevirt.io/quickstart_minikube
 - group: commercial
   href: https://artifacts.apis.io/kubevirt/plans/kubevirt-plans-pricing.yml
   title: ''
@@ -143,8 +209,8 @@ common:
   url: finops/kubevirt-finops.yml
 - group: other
   href: https://artifacts.apis.io/kubevirt/capabilities/kubevirt-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: KubeVirt Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/kubevirt-capability-edges.yml
 - group: operate
   title: ''
@@ -167,7 +233,7 @@ common:
   type: ContributionGuide
   url: https://github.com/kubevirt/containerized-data-importer/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/kubevirt/containerized-data-importer/blob/main/LICENSE
 - group: agent
@@ -242,15 +308,15 @@ network: true
 overview: 'KubeVirt publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including StorageProfiles API, VirtualMachineInstanceMigrations API, VirtualMachineInstances API, and 5 more. Tagged areas include Cloud-Native, Incubating, Kubernetes, Migration, and Virtual Machines.
 
 
-  The KubeVirt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The KubeVirt catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  KubeVirt''s developer surface includes documentation, engineering blog, and 18 more developer resources.'
+  KubeVirt''s developer surface includes getting-started guide, documentation, engineering blog, and 30 more developer resources.'
 plans:
 - name: KubeVirt Plans Pricing
   plan_count: 3
   slug: kubevirt-plans-pricing
-random_paper: 8
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: KubeVirt Rate Limits
@@ -267,21 +333,33 @@ rules:
     info: 2
     warn: 4
   slug: kubevirt-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: KubeVirt API Rules
+  rule_count: 57
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 2
+  slug: kubevirt-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 47.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.18
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.9
       weight: 0.15
     - against: base
-      contribution: 6.75
+      contribution: 5.97
       facet: open_source
-      score: 100.0
+      score: 98.2
       weight: 0.1
     - against: peer mean
       contribution: 3.18
@@ -289,44 +367,47 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 32.54
+    base: 38.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.83
+    uncapped: 47.52
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 54.7
+    artifact_dirs: 33
+    catalog_earned: 57.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.4
+    catalog_gap: 57.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 5.7
   facets:
-    access_clarity: 6.4
-    contract_governance: 9.8
+    access_clarity: 14.9
+    contract_governance: 22.0
     contract_quality: 60.3
-    developer_ergonomics: 23.3
-    discoverability: 57.1
+    developer_ergonomics: 36.6
+    discoverability: 58.9
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 100.0
-  previous_composite: 41.9
+    score: 98.2
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 13.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
@@ -336,6 +417,12 @@ security:
   name: KubeVirt Domain Security
   slug: kubevirt-domain-security
   summary_line: TLSv1.3
+skill_count: 2
+skills:
+- name: kubevirt-create-data-source
+  slug: kubevirt-create-data-source
+- name: kubevirt-migrate-virtualmachineinstance
+  slug: kubevirt-migrate-virtualmachineinstance
 slug: kubevirt
 tags:
 - Cloud-Native

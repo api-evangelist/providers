@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -152,7 +156,7 @@ apis:
     question: How can I see the SQL Hasura generates for a GraphQL query?
   phrasing_ops: 2
   slug: hasura-graph-ql-api
-artifact_total: 51
+artifact_total: 113
 asyncapis:
 - description: AsyncAPI definition for Hasura GraphQL Engine real-time subscriptions delivered over WebSocket at the `/v1/graphql` endpoint. Hasura supports two WebSocket subprotocols, negotiated via the `Sec-WebSoc
   name: Hasura GraphQL Subscriptions over WebSocket
@@ -339,199 +343,207 @@ common:
   type: Authentication
   url: authentication/hasura-authentication.yml
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/hasura
 - group: company
-  title: ''
+  title: 'Hasura: Meet PromptQL - Reliable AI on your data'
   type: Website
   url: https://hasura.io/
 - group: commercial
-  title: ''
+  title: Pricing that scales with your needs - Hasura
   type: Plans
   url: https://hasura.io/pricing
+- group: other
+  title: Hasura use cases overview | Hasura GraphQL Docs
+  type: UseCases
+  url: https://hasura.io/docs/2.0/getting-started/use-case/overview/
 - group: auth
-  title: ''
+  title: Authentication and Authorization Overview | Hasura GraphQL Docs
   type: Authentication
   url: https://hasura.io/docs/2.0/auth/overview/
 - group: start
-  title: ''
+  title: Get started with Hasura Overview | Hasura GraphQL Docs
   type: GettingStarted
   url: https://hasura.io/docs/2.0/getting-started/overview/
 - group: start
-  title: ''
+  title: Get started with Hasura Overview | Hasura GraphQL Docs
   type: GettingStarted
   url: https://hasura.io/docs/2.0/getting-started/overview/
 - group: auth
-  title: ''
+  title: 'Cloud & Enterprise Edition: API Security | Hasura GraphQL Docs'
   type: Security
   url: https://hasura.io/docs/2.0/security/overview/
 - group: build
-  title: ''
+  title: Hasura CLI | Hasura GraphQL Docs
   type: CLI
   url: https://hasura.io/docs/2.0/hasura-cli/overview/
 - group: other
-  title: ''
+  title: Continuous Integration and Continuous Deployment with Hasura Cloud | Hasura GraphQL Docs
   type: CI/CD
   url: https://hasura.io/docs/2.0/cloud-ci-cd/index/
 - group: operate
-  title: ''
+  title: Troubleshooting Hasura GraphQL Engine errors | Hasura GraphQL Docs
   type: Support
   url: https://hasura.io/docs/2.0/get-support/
 - group: operate
-  title: ''
+  title: FAQs | Hasura GraphQL Docs
   type: FAQ
   url: https://hasura.io/docs/2.0/faq/index/
 - group: operate
-  title: ''
+  title: Discord
   type: Discord
   url: https://discord.com/invite/hasura
 - group: other
-  title: ''
+  title: Glossary | Hasura GraphQL Docs
   type: Glossary
   url: https://hasura.io/docs/2.0/glossary/index/
 - group: company
-  title: ''
+  title: 'The Hasura Blog: The latest best from Hasura! - Hasura GraphQL Engine Blog'
   type: Blog
   url: https://hasura.io/blog
 - group: commercial
-  title: ''
+  title: Pricing that scales with your needs - Hasura
   type: Pricing
   url: https://hasura.io/pricing
 - group: other
-  title: ''
+  title: 'Hasura Customers: Case Studies & Community Stories'
   type: Customers
   url: https://hasura.io/customers
 - group: learn
-  title: ''
+  title: Hasura Events | Hasura GraphQL Engine
   type: Webinars
   url: https://hasura.io/events?category=Webinar#wall-section
 - group: other
-  title: ''
+  title: A Comprehensive Guide to GraphQL with Hasura
   type: Hub
   url: https://hasura.io/graphql/
 - group: other
-  title: ''
+  title: Hasura Events | Hasura GraphQL Engine
   type: Events
   url: https://hasura.io/events
 - group: other
-  title: ''
+  title: Hasura Whitepapers
   type: WhitePapers
   url: https://hasura.io/resources
 - group: start
-  title: ''
+  title: Login | Signup - Hasura Cloud
   type: Login
   url: https://cloud.hasura.io/signup
 - group: start
-  title: ''
+  title: Hasura Cloud
   type: Signup
   url: https://cloud.hasura.io/signup/new_user
 - group: commercial
-  title: ''
+  title: 'Hasura, Inc.: Hasura Cloud Terms of Service'
   type: TermsOfService
   url: https://hasura.io/legal/hasura-cloud-terms-of-service
+- group: build
+  title: Connector Hub | Explore Hasura Features & Integration
+  type: Integrations
+  url: https://hasura.io/connectors#connectors-list
 - group: learn
-  title: ''
+  title: Fullstack GraphQL Tutorial Series | Learn GraphQL & Hasura
   type: Tutorials
   url: https://hasura.io/learn/
 - group: operate
-  title: ''
+  title: Fullstack GraphQL Tutorial Series | Learn GraphQL & Hasura
   type: FAQ
   url: https://hasura.io/learn/#learn-faq
 - group: company
-  title: ''
+  title: About Hasura
   type: AboutPage
   url: https://hasura.io/about/
 - group: operate
-  title: ''
+  title: Hasura Status
   type: StatusPage
   url: https://status.hasura.io/
 - group: operate
-  title: ''
+  title: Hasura Changelog
   type: ChangeLog
   url: https://hasura.io/changelog
 - group: build
-  title: ''
+  title: Hasura GraphQL Engine GitHub Repository
   type: GitHubRepository
   url: https://github.com/hasura/graphql-engine
 - group: build
-  title: ''
+  title: Hasura GitHub Discussions
   type: GitHubDiscussions
   url: https://github.com/hasura/graphql-engine/discussions
 - group: build
-  title: ''
+  title: Hasura GraphQL Engine Releases
   type: GitHubReleases
   url: https://github.com/hasura/graphql-engine/releases
 - group: company
-  title: ''
+  title: Hasura on Twitter
   type: Twitter
   url: https://twitter.com/hasurahq
 - group: company
-  title: ''
+  title: Hasura on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/hasura/
 - group: learn
-  title: ''
+  title: Hasura on YouTube
   type: YouTube
   url: https://www.youtube.com/channel/UCZo1ciR8pZvdD3Wxp9aSNhQ
 - group: other
-  title: ''
+  title: Hasura on Reddit
   type: Reddit
   url: https://www.reddit.com/r/Hasura/
 - group: operate
-  title: ''
+  title: Hasura on Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/hasura
 - group: commercial
-  title: ''
+  title: Hasura Privacy Policy
   type: PrivacyPolicy
   url: https://hasura.io/legal/hasura-privacy-policy
 - group: commercial
-  title: ''
+  title: Hasura Terms of Use
   type: TermsOfService
   url: https://hasura.io/legal/website-terms-of-use
 - group: operate
-  title: ''
+  title: Contact Hasura
   type: Contact
   url: https://hasura.io/contact-us
 - group: operate
-  title: ''
+  title: Get Help from the Hasura Team
   type: Help
   url: https://hasura.io/help/
 - group: operate
-  title: ''
+  title: Hasura Community
   type: Community
   url: https://hasura.io/community
 - group: other
-  title: ''
+  title: Hasura Data Delivery Network
   type: ProductPage
   url: https://hasura.io/ddn
 - group: docs
-  title: ''
+  title: Hasura v2 API Reference Overview
   type: APIReference
   url: https://hasura.io/docs/2.0/api-reference/overview/
 - group: docs
-  title: ''
+  title: Hasura DDN Documentation
   type: Documentation
   url: https://hasura.io/docs/3.0/index/
 - group: other
-  title: ''
+  title: Hasura User Stories and Case Studies
   type: CaseStudies
   url: https://hasura.io/user-stories/
 - group: commercial
-  title: ''
+  title: Hasura Legal
   type: Legal
   url: https://hasura.io/legal
 - group: operate
-  title: ''
+  title: Hasura Enterprise Edition Release Notes
   type: ReleaseNotes
   url: https://hasura.io/docs/2.0/enterprise/release-notes/
 - group: other
-  title: ''
+  title: Hasura Data API Platform Overview
   type: ProductPage
   url: https://hasura.io/learn-more
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/hasura/promptql-mcp
 - group: agent
@@ -569,7 +581,7 @@ common:
   type: DataLicense
   url: data-license/hasura-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hasura/founder-ops-pack
 coverage:
@@ -583,6 +595,68 @@ coverage:
 created: '2025-06-10T00:00:00.000Z'
 description: We've spent years perfecting products that make it effortless to access and use data.PromptQL for AIAccurate AI by continuously learning the unique context of your business.
 features:
+- name: Build GraphQL APIs
+- name: Deploy GraphQL APIs
+- name: Run GraphQL APIs
+- name: Govern GraphQL APIs
+- name: Evolve GraphQL APIs
+- name: Scale GraphQL APIs
+- name: GraphQL API
+- name: Relay API
+- name: Nested filtering
+- name: Nested aggregations
+- name: Nested pagination
+- name: Nested sorting
+- name: API versioning
+- name: Field & entity level
+- name: authorization
+- name: API requests/month
+- name: Concurrent API users
+- name: Autoscaling
+- name: Zero cold-start
+- name: Global Edge network
+- name: Intelligent geo routing
+- name: DDoS protection
+- name: Database connectors
+- name: Code connectors
+- name: API connectors
+- name: Supergraph Explorer
+- name: Supergraph Registry
+- name: Query Plan
+- name: Trace Viewer
+- name: Model Usage Statistics
+- name: Field Usage Statistics
+- name: CI/CD
+- name: Breaking change detection
+- name: Immutable builds & build URLs
+- name: Local development
+- name: Self-hosting with
+- name: v3 graphql-engine
+- name: Schema registry
+- name: Schema changelog
+- name: Independent subgraph development
+- name: Number of supergraph developers
+- name: Multi-repo CI/CD
+- name: Traces Retention time
+- name: API performance metrics
+- name: Model Usage Statistics
+- name: Field Usage Statistics
+- name: Dedicated VPC
+- name: Choice of cloud
+- name: Choice of Regions
+- name: VPC peering
+- name: PrivateLink/Private
+- name: Service Connect
+- name: Private/Internal-only
+- name: GraphQL API endpoints
+- name: Custom firewall rules
+- name: Audit logs
+- name: Single sign-on (SSO)
+- name: SOC2 Type 2
+- name: GDPR Compliance
+- name: Data processing agreement
+- name: Business associate agreement
+- name: HIPAA compliance
 - name: Use Cases
 - name: GraphQL backend
 - name: Data Access Layer
@@ -633,12 +707,12 @@ overview: 'Hasura publishes 1 API contract, indexed on the [APIs.io](https://api
   The Hasura catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Hasura''s developer surface includes authentication, getting-started guide, CLI, support, FAQ, engineering blog, pricing, and 76 more developer resources.'
+  Hasura''s developer surface includes authentication, getting-started guide, CLI, support, FAQ, engineering blog, pricing, and 78 more developer resources.'
 plans:
 - name: Hasura Plans Pricing
   plan_count: 4
   slug: hasura-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Hasura Rate Limits
@@ -669,15 +743,15 @@ rules:
     warn: 1
   slug: hasura-rules
 score:
-  band: strong
-  composite: 66.3
+  band: exemplar
+  composite: 66.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 3.02
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 35.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -687,7 +761,7 @@ score:
       weight: 0.1
     base: 64.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.32
+    uncapped: 66.7
   coverage:
     artifact_dirs: 45
     catalog_earned: 59.8
@@ -695,7 +769,7 @@ score:
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.0
+  delta: 0.4
   facets:
     access_clarity: 100.0
     contract_governance: 22.0
@@ -703,7 +777,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 57.1
     operational_transparency: 54.8
-  previous_composite: 58.3
+  previous_composite: 66.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -719,10 +793,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

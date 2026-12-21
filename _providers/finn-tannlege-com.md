@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 37.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -277,10 +281,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.41
+      contribution: 0.45
       facet: regulatory
       mean: 12.1
-      score: 14.8
+      score: 15.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -290,7 +294,7 @@ score:
       weight: 0.1
     base: 43.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.99
+    uncapped: 43.04
   coverage:
     artifact_dirs: 31
     catalog_earned: 57.5
@@ -298,7 +302,7 @@ score:
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
@@ -314,7 +318,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 43.2
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -330,9 +334,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -346,7 +350,7 @@ security:
 - kind: domain-security
   name: Finn-tannlege Domain Security
   slug: finn-tannlege-com-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Find a dental clinic and read its profile

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -124,7 +128,7 @@ common:
   url: finops/zipkin-finops.yml
 - group: other
   href: https://artifacts.apis.io/zipkin/capabilities/zipkin-capability-edges.yml
-  title: ''
+  title: Zipkin Business Capability Map
   type: CapabilityMap
   url: capabilities/zipkin-capability-edges.yml
 - group: operate
@@ -144,7 +148,7 @@ common:
   type: ContributionGuide
   url: https://github.com/openzipkin/zipkin/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/openzipkin/zipkin/blob/master/LICENSE
 - group: agent
@@ -170,19 +174,19 @@ common:
   type: GitHubOrganization
   url: https://github.com/openzipkin
 - group: build
-  title: ''
+  title: Brave (Java)
   type: SDKs
   url: https://github.com/openzipkin/brave
 - group: build
-  title: ''
+  title: zipkin-go (Go)
   type: SDKs
   url: https://github.com/openzipkin/zipkin-go
 - group: build
-  title: ''
+  title: zipkin-js (JavaScript/Node.js)
   type: SDKs
   url: https://github.com/openzipkin/zipkin-js
 - group: build
-  title: ''
+  title: zipkin-ruby (Ruby)
   type: SDKs
   url: https://github.com/openzipkin/zipkin-ruby
 - group: design
@@ -305,7 +309,7 @@ plans:
 - name: Zipkin Plans Pricing
   plan_count: 3
   slug: zipkin-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Zipkin Rate Limits
@@ -336,14 +340,14 @@ rules:
   slug: zipkin-spectral
 score:
   band: developing
-  composite: 39.7
+  composite: 39.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.74
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 10.2
       weight: 0.15
     - against: base
       contribution: 4.89
@@ -358,7 +362,7 @@ score:
       weight: 0.1
     base: 36.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.68
+    uncapped: 39.59
   coverage:
     artifact_dirs: 21
     catalog_earned: 59.0
@@ -377,7 +381,7 @@ score:
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 39.8
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     contracts:
@@ -390,9 +394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Real-time verification of law enforcement requesters. Pass a requester email address to the lookup endpoint and receive the agent's standing, their agency's status, and the domain's risk level, checke
@@ -179,6 +183,11 @@ common:
   title: ''
   type: Components
   url: components/kodex-components.yml
+- group: build
+  href: https://artifacts.apis.io/kodex/integrations/_index.yml
+  title: ''
+  type: Integrations
+  url: integrations/_index.yml
 - group: agent
   href: https://artifacts.apis.io/kodex/mcp/kodex-mcp.yml
   title: ''
@@ -233,22 +242,22 @@ overview: 'Kodex is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Kodex catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Kodex''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, changelog, and 28 more developer resources.'
-random_paper: 7
+  Kodex''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, changelog, and 29 more developer resources.'
+random_paper: 19
 score:
   band: developing
-  composite: 48.1
+  composite: 48.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.3
+      contribution: 3.67
       facet: regulatory
       mean: 13.3
-      score: 35.3
+      score: 37.8
       weight: 0.15
     base: 44.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.07
+    uncapped: 48.45
   coverage:
     artifact_dirs: 26
     catalog_earned: 37.0
@@ -256,7 +265,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
@@ -264,7 +273,7 @@ score:
     developer_ergonomics: 41.9
     discoverability: 73.2
     operational_transparency: 50.0
-  previous_composite: 48.3
+  previous_composite: 48.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -277,9 +286,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

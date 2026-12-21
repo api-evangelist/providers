@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: HBKU's research information system, Elmi, runs Elsevier Pure on the university's own subdomain and exposes a public, unauthenticated OAI-PMH 2.0 harvesting endpoint at elmi.hbku.edu.qa/ws/oai. Confirm
@@ -120,7 +124,7 @@ common:
   type: Blog
   url: https://www.hbku.edu.qa/en/news
 - group: build
-  title: ''
+  title: Fanar — Qatar's Arabic generative-AI platform, built by QCRI at HBKU
   type: AITooling
   url: https://fanar.qa/en
 - group: start
@@ -128,19 +132,19 @@ common:
   type: DeveloperPortal
   url: https://api.fanar.qa/docs
 - group: other
-  title: ''
+  title: Qatar Computing Research Institute
   type: ResearchComputing
   url: https://www.hbku.edu.qa/en/qcri
 - group: learn
-  title: ''
+  title: HBKU Academic Catalog (CourseLeaf)
   type: CourseCatalog
   url: https://catalog.hbku.edu.qa/
 - group: other
-  title: ''
+  title: Elmi — HBKU research portal (tenant; Elsevier Pure, with a public OAI-PMH endpoint)
   type: ResearchRepository
   url: https://elmi.hbku.edu.qa/
 - group: other
-  title: ''
+  title: Manara — Qatar Research Repository (tenant; operated by Qatar National Library on Figshare)
   type: ResearchRepository
   url: https://manara.qnl.qa/hbku
 - group: build
@@ -288,7 +292,7 @@ plans:
 - name: Hamad Bin Khalifa University Plans Pricing
   plan_count: 2
   slug: hbku-plans-pricing
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Hamad Bin Khalifa University Rate Limits
@@ -312,10 +316,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.16
+      contribution: -0.15
       facet: regulatory
       mean: 18.4
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -325,7 +329,7 @@ score:
       weight: 0.1
     base: 43.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.52
+    uncapped: 42.54
   coverage:
     artifact_dirs: 29
     catalog_earned: 49.5
@@ -333,7 +337,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 15.2
@@ -355,7 +359,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.6
+  previous_composite: 42.5
   provenance:
     conformance: derived
     contracts:
@@ -368,9 +372,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

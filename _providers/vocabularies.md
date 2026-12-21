@@ -4,6 +4,6 @@ layout: provider
 name: vocabularies
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 0
 slug: vocabularies
 ---

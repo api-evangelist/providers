@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: Stellation Capital
 nav: Providers
 network: true
-random_paper: 23
+random_paper: 7
 slug: stellation
 tags:
 - Venture Capital

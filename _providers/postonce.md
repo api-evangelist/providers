@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.0
-  scored_at: '2026-12-12'
+  score: 66.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -183,7 +187,7 @@ common:
   url: integrations/postonce-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/postonce/capabilities/postonce-capability-edges.yml
-  title: ''
+  title: PostOnce Business Capability Map
   type: CapabilityMap
   url: capabilities/postonce-capability-edges.yml
 - group: design
@@ -341,55 +345,55 @@ common:
   type: DataLicense
   url: data-license/postonce-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postoncehq/tiktok-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postoncehq/instagram-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postoncehq/pinterest-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postoncehq/facebook-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postoncehq/threads-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postoncehq/linkedin-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postoncehq/youtube-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postoncehq/x-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postoncehq/postonce-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postoncehq/bluesky-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postoncehq/sortviral-skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.postonce.to/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.postonce.to/.well-known/skills/index.json
 coverage:
@@ -411,7 +415,7 @@ finops:
 - has_sources: true
   method: derived
   name: PostOnce Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: postonce-finops
   template: false
@@ -468,7 +472,7 @@ plans:
 - name: PostOnce Price Estimates
   plan_count: 0
   slug: postonce-price-estimates
-random_paper: 7
+random_paper: 35
 rate_limits:
 - limit_count: 2
   name: PostOnce Rate Limits
@@ -488,24 +492,24 @@ rules:
   slug: postonce-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 59.93
+    base: 60.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.53
+    uncapped: 60.43
   coverage:
     artifact_dirs: 40
     catalog_earned: 80.8
@@ -513,15 +517,15 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: -2.1
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 75.7
+    contract_quality: 77.7
     developer_ergonomics: 52.8
     discoverability: 66.7
     operational_transparency: 38.1
-  previous_composite: 61.5
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -536,13 +540,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/postonce/postonce-2026-11-03T141425.png
 security:
 - kind: authentication

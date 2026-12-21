@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -202,7 +206,7 @@ apis:
   description: The Contacts Custom Fields API from WildApricot — 2 operation(s) for contacts custom fields.
   name: WildApricot Contacts Custom Fields API
   slug: wildapricot-contacts-custom-fields-api
-artifact_total: 151
+artifact_total: 157
 collections:
 - collection_type: postman
   name: WildApricot Admin Accounts API
@@ -476,6 +480,10 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/wildapricot/refs/heads/main/vocabulary/wildapricot-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.wildapricot.com/features/integrations
 - group: commercial
   href: https://artifacts.apis.io/wildapricot/terms/wildapricot-terms-of-service.yml
   title: ''
@@ -559,6 +567,19 @@ finops:
   slug: wildapricot-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wildapricot.png
+integrations:
+- description: WildApricot has a native QuickBooks integration for financial data sync and accounting workflows.
+  name: QuickBooks
+- description: WildApricot integrates with Zapier enabling no-code workflows connecting to 5000+ apps.
+  name: Zapier
+- description: Payments can be processed through Stripe as a payment gateway for online transactions.
+  name: Stripe
+- description: WildApricot supports PayPal as a payment gateway for member and event payments.
+  name: PayPal
+- description: WildApricot offers a WordPress integration for embedding member login and event lists.
+  name: WordPress
+- description: Member contact lists can be synced to Mailchimp for external email marketing campaigns.
+  name: Mailchimp
 json_schemas:
 - name: Account
   property_count: 13
@@ -655,12 +676,12 @@ overview: 'WildApricot is listed with 29 APIs on the [APIs.io](https://apis.io/)
   The WildApricot catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  WildApricot''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, support, engineering blog, and 18 more developer resources.'
+  WildApricot''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, support, engineering blog, and 19 more developer resources.'
 plans:
 - name: WildApricot Plans Pricing
   plan_count: 3
   slug: wildapricot-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: WildApricot Rate Limits
@@ -696,14 +717,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 32.5
+  composite: 32.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 1.07
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 26.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -713,7 +734,7 @@ score:
       weight: 0.1
     base: 32.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.51
+    uncapped: 32.62
   coverage:
     artifact_dirs: 25
     catalog_earned: 66.0
@@ -721,7 +742,7 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 27.3
@@ -729,7 +750,7 @@ score:
     developer_ergonomics: 24.4
     discoverability: 78.6
     operational_transparency: 11.9
-  previous_composite: 33.4
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     contracts:
@@ -742,9 +763,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

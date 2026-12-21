@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -180,7 +184,7 @@ common:
   url: finops/cmic-finops.yml
 - group: other
   href: https://artifacts.apis.io/cmic/capabilities/cmic-capability-edges.yml
-  title: ''
+  title: CMiC Business Capability Map
   type: CapabilityMap
   url: capabilities/cmic-capability-edges.yml
 - group: agent
@@ -247,6 +251,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://developers.cmicglobal.com/docs/developer-api-account
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cmicglobal.com/integrations/api-bundles/
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -290,12 +298,12 @@ overview: 'CMiC publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The CMiC catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  CMiC''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 17 more developer resources.'
+  CMiC''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 18 more developer resources.'
 plans:
 - name: CMiC Plans Pricing
   plan_count: 3
   slug: cmic-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: CMiC Rate Limits
@@ -330,15 +338,15 @@ scopes:
   slug: cmic-scopes
   summary_line: 1 scope · clientCredentials
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -348,7 +356,7 @@ score:
       weight: 0.1
     base: 38.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.25
+    uncapped: 39.55
   coverage:
     artifact_dirs: 21
     catalog_earned: 56.9
@@ -356,7 +364,7 @@ score:
     catalog_gap: 58.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 19.1
     contract_governance: 13.6
@@ -364,7 +372,7 @@ score:
     developer_ergonomics: 52.3
     discoverability: 53.6
     operational_transparency: 7.1
-  previous_composite: 39.5
+  previous_composite: 39.2
   provenance:
     agentic_access: derived
     contracts:
@@ -377,9 +385,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

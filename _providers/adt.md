@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
@@ -109,7 +113,7 @@ apis:
   description: Manage camera recordings and live video
   name: ADT Video API
   slug: adt-video-api
-artifact_total: 124
+artifact_total: 131
 collections:
 - collection_type: open
   name: ADT Business Access Codes API
@@ -282,6 +286,10 @@ common:
   title: ''
   type: Signup
   url: https://www.adt.com/get-a-quote
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.adt.com/apps
 - group: agent
   href: https://artifacts.apis.io/adt/well-known/adt-well-known.yml
   title: ''
@@ -407,6 +415,21 @@ finops:
   slug: adt-finops
   template: false
 image: /assets/icons/adt.png
+integrations:
+- description: Integration with Google Nest thermostats, cameras, and smart displays through ADT+ with Google partnership.
+  name: Google Nest
+- description: Voice control of ADT security system including arm, disarm, and status queries via Amazon Alexa.
+  name: Amazon Alexa
+- description: Voice control and smart home automation via Google Assistant and Nest Hub displays.
+  name: Google Assistant
+- description: Z-Wave wireless protocol support for smart locks, lights, thermostats, and other smart home devices.
+  name: Z-Wave
+- description: HomeKit-compatible devices that integrate with ADT security ecosystem.
+  name: Apple HomeKit
+- description: Integration with Ring video doorbells and cameras as complementary security devices.
+  name: Ring
+- description: Smart lighting control integration with Lutron Caseta and RadioRA systems.
+  name: Lutron
 json_schemas:
 - name: CredentialInput
   property_count: 3
@@ -577,7 +600,7 @@ overview: 'ADT is listed with 10 APIs on the [APIs.io](https://apis.io/) network
   The ADT catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  ADT''s developer surface includes getting-started guide, authentication, developer portal, support, engineering blog, signup flow, and 28 more developer resources.'
+  ADT''s developer surface includes getting-started guide, authentication, developer portal, support, engineering blog, signup flow, and 29 more developer resources.'
 plans:
 - name: ADT Plans Pricing
   plan_count: 0
@@ -598,7 +621,7 @@ press:
 - date: ''
   title: How ADT embraces AI to make every second count.
   url: https://sierra.ai/customers/adt
-random_paper: 5
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: ADT Rate Limits
@@ -646,14 +669,14 @@ scopes:
   summary_line: 36 scopes · authorizationCode
 score:
   band: thin
-  composite: 38.1
+  composite: 38.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -663,7 +686,7 @@ score:
       weight: 0.1
     base: 36.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.07
+    uncapped: 38.17
   coverage:
     artifact_dirs: 36
     catalog_earned: 65.4
@@ -671,7 +694,7 @@ score:
     catalog_gap: 49.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.1
   facets:
     access_clarity: 27.7
     contract_governance: 45.5
@@ -685,7 +708,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.7
+  previous_composite: 38.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -701,9 +724,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

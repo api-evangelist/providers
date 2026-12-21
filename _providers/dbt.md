@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -214,7 +218,7 @@ common:
   url: https://docs.getdbt.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/dbt/capabilities/dbt-capability-edges.yml
-  title: ''
+  title: dbt Business Capability Map
   type: CapabilityMap
   url: capabilities/dbt-capability-edges.yml
 - group: agent
@@ -243,62 +247,62 @@ common:
   url: https://www.postman.com/kinlaneapi/dbt/overview
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-account-project-job-inventory-workflow.yml
-  title: ''
+  title: dbt Cloud Account, Project and Job Inventory
   type: Arazzo
   url: arazzo/dbt-account-project-job-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-bootstrap-account-and-run-workflow.yml
-  title: ''
+  title: dbt Cloud Bootstrap From Account to First Run
   type: Arazzo
   url: arazzo/dbt-bootstrap-account-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-create-job-and-run-workflow.yml
-  title: ''
+  title: dbt Cloud Create Job and Run It
   type: Arazzo
   url: arazzo/dbt-create-job-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-create-run-poll-artifacts-workflow.yml
-  title: ''
+  title: dbt Cloud Create, Run, Poll and Collect Artifacts
   type: Arazzo
   url: arazzo/dbt-create-run-poll-artifacts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-environment-job-run-workflow.yml
-  title: ''
+  title: dbt Cloud Environment-Scoped Job Run
   type: Arazzo
   url: arazzo/dbt-environment-job-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-find-job-and-run-workflow.yml
-  title: ''
+  title: dbt Cloud Find Job and Trigger Run
   type: Arazzo
   url: arazzo/dbt-find-job-and-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-job-run-history-workflow.yml
-  title: ''
+  title: dbt Cloud Job Run History and Latest Artifacts
   type: Arazzo
   url: arazzo/dbt-job-run-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-provision-job-in-environment-workflow.yml
-  title: ''
+  title: dbt Cloud Provision a Job in a Project Environment
   type: Arazzo
   url: arazzo/dbt-provision-job-in-environment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-rerun-latest-failed-run-workflow.yml
-  title: ''
+  title: dbt Cloud Re-run the Latest Failed Run
   type: Arazzo
   url: arazzo/dbt-rerun-latest-failed-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-run-and-fetch-artifacts-workflow.yml
-  title: ''
+  title: dbt Cloud Get Run and Fetch Its Artifacts
   type: Arazzo
   url: arazzo/dbt-run-and-fetch-artifacts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-run-to-semantic-metrics-workflow.yml
-  title: ''
+  title: dbt Cloud Run Completion to Semantic Layer Metrics
   type: Arazzo
   url: arazzo/dbt-run-to-semantic-metrics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dbt/arazzo/dbt-trigger-run-and-poll-workflow.yml
-  title: ''
+  title: dbt Cloud Trigger Run and Poll to Completion
   type: Arazzo
   url: arazzo/dbt-trigger-run-and-poll-workflow.yml
 - group: company
@@ -351,6 +355,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/dbt-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.getdbt.com/partners
 - group: commercial
   href: https://artifacts.apis.io/dbt/terms/dbt-terms-of-service.yml
   title: ''
@@ -414,7 +422,7 @@ overview: 'dbt publishes 3 API contracts, indexed on the [APIs.io](https://apis.
   The dbt catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  dbt''s developer surface includes engineering blog, authentication, documentation, developer portal, pricing, GitHub presence, and 34 more developer resources.'
+  dbt''s developer surface includes engineering blog, authentication, documentation, developer portal, pricing, GitHub presence, and 35 more developer resources.'
 plans:
 - name: dbt Plans Pricing
   plan_count: 6
@@ -422,7 +430,7 @@ plans:
 - name: dbt Price Estimates
   plan_count: 0
   slug: dbt-price-estimates
-random_paper: 6
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: dbt Rate Limits
@@ -453,14 +461,14 @@ rules:
   slug: dbt-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 53.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -470,7 +478,7 @@ score:
       weight: 0.1
     base: 52.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.07
+    uncapped: 53.38
   coverage:
     artifact_dirs: 31
     catalog_earned: 87.0
@@ -478,7 +486,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 78.7
     contract_governance: 27.3
@@ -492,7 +500,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.2
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     contracts:
@@ -505,9 +513,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

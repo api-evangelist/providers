@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-12-12'
+  score: 24.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -77,7 +81,7 @@ apis:
   description: Access job execution logs
   name: 42Crunch Logs API
   slug: 42crunch-logs-api
-artifact_total: 47
+artifact_total: 56
 collections:
 - collection_type: open
   name: 42Crunch API Conformance Scan Jobs Manager Health API
@@ -109,7 +113,7 @@ common:
   type: IssueTracker
   url: https://github.com/42Crunch/vscode-openapi/issues
 - group: commercial
-  title: ''
+  title: AGPL-3.0
   type: License
   url: https://github.com/42Crunch/vscode-openapi/blob/master/LICENSE
 - group: agent
@@ -217,6 +221,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/42crunch-scand-manager-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://42crunch.com/partners/
 created: '2025-01-08'
 description: 42Crunch is a leading API security company that specializes in protecting and securing APIs. They provide innovative solutions that help organizations safeguard their sensitive data and critical assets from potential cyber threats. With their comprehensive API security platform, 42Crunch offers a range of services such as API scanning, traffic monitoring, and runtime protection to ensure that APIs are secure and compliant with industry standards. Their platform covers the full API security lifecycle from design and audit through dynamic testing and runtime firewall protection.
 examples:
@@ -261,6 +269,25 @@ finops:
   slug: 42crunch-finops
   template: false
 image: /assets/icons/42crunch.png
+integrations:
+- description: Native GitHub Actions for API Security Audit and API Scan, enabling automated security checks in GitHub CI/CD workflows.
+  name: GitHub Actions
+- description: OpenAPI extension for Visual Studio Code providing real-time API editing, validation, and security feedback with 42Crunch integration.
+  name: VS Code
+- description: OpenAPI/Swagger Editor plugin for IntelliJ IDEA and other JetBrains IDEs.
+  name: IntelliJ / JetBrains
+- description: Scand Manager provides Kubernetes-native deployment of API Scan for containerized API security testing.
+  name: Kubernetes
+- description: Tekton Pipelines catalog integration for CI/CD security scanning tasks.
+  name: Tekton
+- description: SonarQube plugin that integrates 42Crunch API security audit results into code quality dashboards.
+  name: SonarQube
+- description: API Firewall integrates with API gateway infrastructure to enforce contract compliance at the network edge.
+  name: API Gateways
+- description: Runtime protection events can be forwarded to SIEM and SOC platforms for centralized threat monitoring and alerting.
+  name: SIEM / SOC Systems
+- description: Data Center App Performance Toolkit support for Atlassian platform integration.
+  name: Atlassian
 json_schemas:
 - name: Error
   property_count: 1
@@ -309,12 +336,12 @@ overview: '42Crunch is listed with 6 APIs on the [APIs.io](https://apis.io/) net
   The 42Crunch catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  42Crunch''s developer surface includes documentation, engineering blog, support, pricing, and 26 more developer resources.'
+  42Crunch''s developer surface includes documentation, engineering blog, support, pricing, and 27 more developer resources.'
 plans:
 - name: 42Crunch Plans Pricing
   plan_count: 4
   slug: 42crunch-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: 42Crunch Rate Limits
@@ -345,19 +372,19 @@ rules:
   slug: 42crunch-spectral-rules
 score:
   band: thin
-  composite: 27.4
+  composite: 27.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -0.9
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 9.1
       weight: 0.15
     - against: base
-      contribution: 0.28
+      contribution: -0.66
       facet: open_source
-      score: 32.1
+      score: 22.7
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -367,7 +394,7 @@ score:
       weight: 0.1
     base: 29.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.35
+    uncapped: 27.04
   coverage:
     artifact_dirs: 20
     catalog_earned: 70.0
@@ -375,7 +402,7 @@ score:
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.4
   facets:
     access_clarity: 31.9
     contract_governance: 27.3
@@ -385,8 +412,8 @@ score:
     operational_transparency: 11.9
   open_source:
     applies: true
-    score: 32.1
-  previous_composite: 27.7
+    score: 22.7
+  previous_composite: 27.4
   provenance:
     agentic_access: derived
     contracts:
@@ -399,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

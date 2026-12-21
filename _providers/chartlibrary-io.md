@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -117,21 +121,21 @@ overview: 'Chart Library is profiled on the [APIs.io](https://apis.io/) network.
 
 
   Chart Library''s developer surface includes documentation and 10 more developer resources.'
-random_paper: 8
+random_paper: 28
 score:
   band: emerging
   composite: 11.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.14
+      contribution: -1.1
       facet: regulatory
       mean: 20.6
-      score: 13.0
+      score: 13.3
       weight: 0.15
     base: 12.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.5
+    uncapped: 11.55
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -161,9 +165,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 13.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

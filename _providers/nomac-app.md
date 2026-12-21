@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for NoMac cloud macOS environments
@@ -227,7 +231,7 @@ plans:
 - name: NoMac Plans Pricing
   plan_count: 1
   slug: nomac-app-plans-pricing
-random_paper: 24
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -243,20 +247,20 @@ rules:
   slug: nomac-app-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 42.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.28
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 23.6
       weight: 0.15
     base: 40.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.93
+    uncapped: 42.06
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
@@ -276,7 +280,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.7
+  previous_composite: 41.9
   provenance:
     conformance: derived
     contracts:
@@ -290,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

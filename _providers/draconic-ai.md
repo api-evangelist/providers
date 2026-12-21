@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API reference for Draconic AI platform.
@@ -112,21 +116,21 @@ plans:
 - name: Draconic AI Plans Pricing
   plan_count: 3
   slug: draconic-ai-plans-pricing
-random_paper: 18
+random_paper: 2
 score:
   band: emerging
-  composite: 15.8
+  composite: 15.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.28
+      contribution: -1.37
       facet: regulatory
       mean: 20.6
-      score: 12.1
+      score: 11.5
       weight: 0.15
     base: 17.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.84
+    uncapped: 15.75
   coverage:
     artifact_dirs: 10
     catalog_earned: 44.0
@@ -142,7 +146,7 @@ score:
     developer_ergonomics: 2.3
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 15.9
+  previous_composite: 15.8
   provenance:
     mcp: derived
   regulatory:
@@ -150,9 +154,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 12.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -162,7 +166,7 @@ security:
 - kind: domain-security
   name: Draconic AI Domain Security
   slug: draconic-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: draconic-ai
 tags:
 - Company

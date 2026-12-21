@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Useanything API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-10-21); not the provider''s own document.'
@@ -152,7 +156,7 @@ overview: 'Useanything is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Useanything''s developer surface includes changelog, engineering blog, getting-started guide, documentation, and 15 more developer resources.'
-random_paper: 23
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -168,18 +172,18 @@ rules:
   slug: useanything-rules
 score:
   band: emerging
-  composite: 22.9
+  composite: 22.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.46
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 12.0
       weight: 0.15
     base: 23.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.87
+    uncapped: 22.76
   coverage:
     artifact_dirs: 20
     catalog_earned: 32.8
@@ -201,7 +205,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.0
+  previous_composite: 22.9
   provenance:
     conformance: derived
     contracts:
@@ -215,9 +219,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -228,7 +232,7 @@ security:
 - kind: domain-security
   name: Useanything Domain Security
   slug: useanything-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: useanything
 tags:
 - Company

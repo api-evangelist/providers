@@ -16,38 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: false
+    oss_license_coverage: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-12-12'
+  score: 49.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -55,7 +60,7 @@ agentic_access:
   operation_count: 41
   slug: songstats-agentic-access
   summary_line: 41 operations · 10 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.songstats.com/enterprise/v1
   baseurl_source: declared
@@ -82,7 +87,12 @@ apis:
   description: The Tracks API from Songstats — 7 operation(s) for tracks.
   name: Songstats Tracks API
   slug: songstats-tracks-api
-artifact_total: 26
+- baseURL: https://api.songstats.com/enterprise/v1
+  baseurl_source: declared
+  description: The Stations API from Songstats, for stations.
+  name: Songstats Stations API
+  slug: songstats-stations-api
+artifact_total: 29
 collections:
 - collection_type: open
   name: Songstats Enterprise Artists API
@@ -103,6 +113,84 @@ collections:
   name: Songstats Enterprise API
   slug: open-songstats
 common:
+- group: design
+  href: https://artifacts.apis.io/songstats/rules/songstats-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/songstats-rules.yml
+- group: design
+  href: https://artifacts.apis.io/songstats/rules/songstats-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/songstats-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/songstats/json-ld/songstats-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/songstats-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/songstats/vocabulary/songstats-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/songstats-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/songstats/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/songstats/data-model/songstats-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/songstats-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/songstats/errors/songstats-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/songstats-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/songstats/conformance/songstats-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/songstats-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/songstats/llms/songstats-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/songstats-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/songstats/mcp/songstats-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/songstats-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/songstats/well-known/songstats-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/songstats-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/songstats/hosts/songstats-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/songstats-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/songstats/integrations/songstats-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/songstats-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/songstats/vendors/songstats-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/songstats-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.stats.company/mcp?product=songstats
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.stats.company/llms.txt
 - group: commercial
   href: https://artifacts.apis.io/songstats/plans/songstats-plans-pricing.yml
   title: ''
@@ -162,15 +250,15 @@ common:
   type: Signup
   url: https://songstats.com/for/developers
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/songstats/socialstats-ai-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/songstats/songstats-ai-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/songstats/claude-plugins
 created: '2025-02-12'
@@ -216,18 +304,18 @@ modified: '2026-05-19'
 name: Songstats
 nav: Providers
 network: true
-overview: 'Songstats publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Artists API, Collaborators API, Info API, and 2 more. Tagged areas include Analytics, Music, Streaming, Artists, and Tracks.
+overview: 'Songstats publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Artists API, Collaborators API, Info API, and 3 more. Tagged areas include Analytics, Music, Streaming, Artists, and Tracks.
 
 
   The Songstats catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Songstats'' developer surface includes authentication, developer portal, documentation, GitHub presence, engineering blog, signup flow, and 10 more developer resources.'
+  Songstats'' developer surface includes getting-started guide, API reference, authentication, developer portal, documentation, GitHub presence, engineering blog, and 25 more developer resources.'
 plans:
 - name: Songstats Plans Pricing
   plan_count: 3
   slug: songstats-plans-pricing
-random_paper: 18
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Songstats Rate Limits
@@ -257,15 +345,15 @@ rules:
     warn: 5
   slug: songstats-rules
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 44.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -273,42 +361,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.81
+    base: 45.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.46
+    uncapped: 44.12
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 63.9
+    artifact_dirs: 31
+    catalog_earned: 68.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.1
+    catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 5.6
   facets:
     access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 66.3
-    developer_ergonomics: 45.8
-    discoverability: 75.0
+    contract_governance: 31.8
+    contract_quality: 68.9
+    developer_ergonomics: 52.9
+    discoverability: 85.0
     operational_transparency: 11.9
-  previous_composite: 37.4
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 5
+      total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -322,6 +412,12 @@ security:
   name: Songstats Domain Security
   slug: songstats-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: songstats-add-collaborator-link
+  slug: songstats-add-collaborator-link
+- name: songstats-get-track-details
+  slug: songstats-get-track-details
 slug: songstats
 tags:
 - Analytics

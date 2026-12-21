@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-12-12'
+  score: 42.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 549
   human_in_the_loop: 0
@@ -449,6 +453,32 @@ apis:
   baseurl_source: declared
   description: The me.chat API from Microsoft Teams — 82 operation(s) for me.chat.
   name: Microsoft Teams Me.chat API
+  phrasing_intents:
+  - id: me.ListChats
+    intent: List my chats
+    question: Which chats do I have in Teams?
+  - id: me.CreateChats
+    intent: Start a new chat
+    question: How do I start a new chat with a colleague?
+  - id: me.GetChats
+    intent: Get a chat
+    question: What are the details of one of my chats?
+  - id: me.UpdateChats
+    intent: Update a chat
+    question: Can I rename an existing chat?
+  - id: me.DeleteChats
+    intent: Delete a chat
+    question: How do I delete a chat I no longer need?
+  - id: me.chats.ListInstalledApps
+    intent: List apps installed in a chat
+    question: Which apps are installed in a chat?
+  - id: me.chats.CreateInstalledApps
+    intent: Install an app in a chat
+    question: How do I add an app to a personal chat in Teams?
+  - id: me.chats.GetInstalledApps
+    intent: Get an installed app in a chat
+    question: What are the details of one app installed in a chat?
+  phrasing_ops: 134
   slug: microsoft-teams-me-chat-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -504,6 +534,32 @@ apis:
   baseurl_source: declared
   description: The teams.channel API from Microsoft Teams — 130 operation(s) for teams.channel.
   name: Microsoft Teams Teams.channel API
+  phrasing_intents:
+  - id: teams.ListAllChannels
+    intent: List channels shared with a team
+    question: Which channels are shared with a team, not just hosted in it?
+  - id: teams.GetAllChannels
+    intent: Get one channel shared with a team
+    question: How do I look up a single incoming channel on a team?
+  - id: teams.allChannels.GetCount-f86a
+    intent: Count channels shared with a team
+    question: How many channels has a team been shared into?
+  - id: teams.ListChannels
+    intent: List channels hosted in a team
+    question: What channels are hosted in this team?
+  - id: teams.CreateChannels
+    intent: Create a channel in a team
+    question: How do I create a new channel in a team?
+  - id: teams.GetChannels
+    intent: Get a channel hosted in a team
+    question: How do I look up one channel in a team?
+  - id: teams.UpdateChannels
+    intent: Rename or update a channel
+    question: How do I rename a channel in a team?
+  - id: teams.DeleteChannels
+    intent: Delete a channel from a team
+    question: How do I delete a channel from a team?
+  phrasing_ops: 195
   slug: microsoft-teams-teams-channel-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -841,6 +897,32 @@ apis:
   baseurl_source: declared
   description: The teamwork.deletedTeam API from Microsoft Teams — 68 operation(s) for teamwork.deletedteam.
   name: Microsoft Teams Teamwork.deleted Team API
+  phrasing_intents:
+  - id: teamwork.ListDeletedTeams
+    intent: List deleted Teams
+    question: Which Teams were deleted from our tenant?
+  - id: teamwork.CreateDeletedTeams
+    intent: Create a deleted Team entry
+    question: Can I create a deleted Team object for a team that was removed?
+  - id: teamwork.GetDeletedTeams
+    intent: Get a deleted Team
+    question: What channels were created in a deleted Team?
+  - id: teamwork.UpdateDeletedTeams
+    intent: Update a deleted Team entry
+    question: Can I rename a deleted Team entry?
+  - id: teamwork.DeleteDeletedTeams
+    intent: Delete a deleted Team entry
+    question: Can I remove a deleted Team entry from the list?
+  - id: teamwork.deletedTeams.ListChannels
+    intent: List channels in a deleted Team
+    question: Which channels were created in a deleted Team?
+  - id: teamwork.deletedTeams.CreateChannels
+    intent: Create a channel in a deleted Team
+    question: Can I create a new channel inside a deleted Team?
+  - id: teamwork.deletedTeams.GetChannels
+    intent: Get a channel in a deleted Team
+    question: What are the details of one channel in a deleted Team?
+  phrasing_ops: 104
   slug: microsoft-teams-teamwork-deletedteam-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -910,6 +992,32 @@ apis:
   baseurl_source: declared
   description: The users.chat API from Microsoft Teams — 82 operation(s) for users.chat.
   name: Microsoft Teams Users.chat API
+  phrasing_intents:
+  - id: users.ListChats
+    intent: List a user's chats
+    question: Which chats is a given user part of?
+  - id: users.CreateChats
+    intent: Create a chat
+    question: How do I start a new chat with a colleague?
+  - id: users.GetChats
+    intent: Get a chat
+    question: What are the details of one chat a user is in?
+  - id: users.UpdateChats
+    intent: Update a chat
+    question: How do I rename a chat or change its topic?
+  - id: users.DeleteChats
+    intent: Delete a chat
+    question: How do I delete a chat a user is in?
+  - id: users.chats.ListInstalledApps
+    intent: List apps installed in a chat
+    question: Which apps are installed in a chat?
+  - id: users.chats.CreateInstalledApps
+    intent: Install an app in a chat
+    question: How do I install a Teams app in a chat?
+  - id: users.chats.GetInstalledApps
+    intent: Get an app installed in a chat
+    question: What are the details of one app installed in a chat?
+  phrasing_ops: 134
   slug: microsoft-teams-users-chat-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -961,46 +1069,6 @@ apis:
     question: How do I disassociate a team from a user?
   phrasing_ops: 23
   slug: microsoft-teams-users-userteamwork-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing app installations in teams.
-  name: Microsoft Teams Apps API
-  slug: microsoft-teams-apps-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for initiating and managing calls.
-  name: Microsoft Teams Calls API
-  slug: microsoft-teams-calls-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing channels within teams.
-  name: Microsoft Teams Channels API
-  slug: microsoft-teams-channels-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing team and channel members.
-  name: Microsoft Teams Members API
-  slug: microsoft-teams-members-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for sending and receiving chat messages.
-  name: Microsoft Teams Messages API
-  slug: microsoft-teams-messages-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for creating and managing online meetings.
-  name: Microsoft Teams Online Meetings API
-  slug: microsoft-teams-online-meetings-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing tabs in channels.
-  name: Microsoft Teams Tabs API
-  slug: microsoft-teams-tabs-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing teams.
-  name: Microsoft Teams Teams API
-  slug: microsoft-teams-teams-api
 arazzos:
 - description: Add a member to a team and post a welcome message to a chosen channel.
   name: Microsoft Teams Add Member and Welcome
@@ -1044,7 +1112,7 @@ arazzos:
 - description: List a team's channels and read the recent messages in a chosen channel.
   name: Microsoft Teams Review Channel Conversation
   slug: microsoft-teams-review-channel-conversation-workflow
-artifact_total: 208
+artifact_total: 205
 asyncapis:
 - description: 'AsyncAPI 2.6 description of the asynchronous event surface for Microsoft Teams. Two distinct delivery channels are modeled: 1. Microsoft Graph change notifications - HTTPS webhook deliveries that Micr'
   name: Microsoft Teams Event Surface
@@ -1080,7 +1148,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/microsoft-teams/capabilities/microsoft-teams-capability-edges.yml
-  title: ''
+  title: Microsoft Teams Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-teams-capability-edges.yml
 - group: design
@@ -1278,72 +1346,72 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-teams/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-add-member-and-welcome-workflow.yml
-  title: ''
+  title: Microsoft Teams Add Member and Welcome
   type: Arazzo
   url: arazzo/microsoft-teams-add-member-and-welcome-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-archive-team-workflow.yml
-  title: ''
+  title: Microsoft Teams Archive Team
   type: Arazzo
   url: arazzo/microsoft-teams-archive-team-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-audit-team-channels-workflow.yml
-  title: ''
+  title: Microsoft Teams Audit Team Channels
   type: Arazzo
   url: arazzo/microsoft-teams-audit-team-channels-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-broadcast-to-joined-team-channel-workflow.yml
-  title: ''
+  title: Microsoft Teams Broadcast to Joined Team Channel
   type: Arazzo
   url: arazzo/microsoft-teams-broadcast-to-joined-team-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-create-team-workflow.yml
-  title: ''
+  title: Microsoft Teams Create Team
   type: Arazzo
   url: arazzo/microsoft-teams-create-team-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-discover-channel-tabs-workflow.yml
-  title: ''
+  title: Microsoft Teams Discover Channel Tabs
   type: Arazzo
   url: arazzo/microsoft-teams-discover-channel-tabs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-inventory-team-collaboration-workflow.yml
-  title: ''
+  title: Microsoft Teams Inventory Team Collaboration
   type: Arazzo
   url: arazzo/microsoft-teams-inventory-team-collaboration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-offboard-team-member-workflow.yml
-  title: ''
+  title: Microsoft Teams Offboard Team Member
   type: Arazzo
   url: arazzo/microsoft-teams-offboard-team-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-onboard-team-member-workflow.yml
-  title: ''
+  title: Microsoft Teams Onboard Team Member
   type: Arazzo
   url: arazzo/microsoft-teams-onboard-team-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-post-channel-announcement-workflow.yml
-  title: ''
+  title: Microsoft Teams Post Channel Announcement
   type: Arazzo
   url: arazzo/microsoft-teams-post-channel-announcement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-promote-team-member-workflow.yml
-  title: ''
+  title: Microsoft Teams Promote Team Member
   type: Arazzo
   url: arazzo/microsoft-teams-promote-team-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-provision-channel-workflow.yml
-  title: ''
+  title: Microsoft Teams Provision Channel
   type: Arazzo
   url: arazzo/microsoft-teams-provision-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-rename-team-workflow.yml
-  title: ''
+  title: Microsoft Teams Rename Team
   type: Arazzo
   url: arazzo/microsoft-teams-rename-team-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-teams/arazzo/microsoft-teams-review-channel-conversation-workflow.yml
-  title: ''
+  title: Microsoft Teams Review Channel Conversation
   type: Arazzo
   url: arazzo/microsoft-teams-review-channel-conversation-workflow.yml
 - group: start
@@ -1392,6 +1460,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/microsoft-teams-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: commercial
   href: https://artifacts.apis.io/microsoft-teams/terms/microsoft-teams-terms-of-service.yml
   title: ''
@@ -1423,7 +1495,7 @@ common:
   type: DataLicense
   url: data-license/microsoft-teams-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/teams-sdk
 created: '2024'
@@ -1510,6 +1582,17 @@ finops:
   slug: microsoft-teams-finops
   template: false
 image: https://learn.microsoft.com/en-us/graph/images/teams-logo.png
+integrations:
+- description: Automate Teams workflows with Power Automate connectors.
+  name: Microsoft Power Automate
+- description: Teams channels with SharePoint document libraries.
+  name: SharePoint
+- description: Share and collaborate on files in Teams via OneDrive.
+  name: OneDrive
+- description: Build and deploy bots using Azure Bot Service.
+  name: Azure Bot Service
+- description: Rich interactive cards for messaging and notifications.
+  name: Adaptive Cards
 json_schemas:
 - name: AppInstallationCollection
   property_count: 1
@@ -1770,18 +1853,18 @@ modified: '2026-09-16'
 name: Microsoft Teams
 nav: Providers
 network: true
-overview: 'Microsoft Teams publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including Bot Framework API, Admin.teams Admin Root API, App Catalogs.teams App API, and 49 more. Tagged areas include Microsoft Teams, Chat, Collaboration, Communications, and Microsoft 365.
+overview: 'Microsoft Teams publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Bot Framework API, Admin.teams Admin Root API, App Catalogs.teams App API, and 41 more. Tagged areas include Microsoft Teams, Chat, Collaboration, Communications, and Microsoft 365.
 
 
   The Microsoft Teams catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Microsoft Teams'' developer surface includes documentation, authentication, changelog, CLI, sandbox, getting-started guide, engineering blog, and 66 more developer resources.'
+  Microsoft Teams'' developer surface includes documentation, authentication, changelog, CLI, sandbox, getting-started guide, engineering blog, and 67 more developer resources.'
 plans:
 - name: Microsoft Teams Plans Pricing
   plan_count: 3
   slug: microsoft-teams-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Microsoft Teams Rate Limits
@@ -1841,61 +1924,61 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.2
+  composite: 69.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
-    base: 61.42
+    base: 63.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.22
+    uncapped: 69.43
   coverage:
-    artifact_dirs: 50
+    artifact_dirs: 52
     catalog_earned: 71.0
     catalog_earned_first_party: 0.0
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.8
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 65.1
-    developer_ergonomics: 86.5
+    contract_quality: 70.2
+    developer_ergonomics: 89.5
     discoverability: 70.0
     operational_transparency: 52.4
-  previous_composite: 68.9
+  previous_composite: 70.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 9
-      marker_coverage: 18.4
-      total: 49
+      derived: 0
+      marker_coverage: 0.0
+      total: 40
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/microsoft-teams/microsoft-teams-2026-08-07T172844.png
 security:
 - kind: authentication

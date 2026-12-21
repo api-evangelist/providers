@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -119,21 +123,21 @@ overview: 'Multiplayer is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   Multiplayer''s developer surface includes pricing, documentation, changelog, engineering blog, getting-started guide, and 7 more developer resources.'
-random_paper: 4
+random_paper: 8
 score:
   band: emerging
-  composite: 15.3
+  composite: 15.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: -0.31
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 13.0
       weight: 0.15
     base: 15.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.34
+    uncapped: 15.23
   coverage:
     artifact_dirs: 9
     catalog_earned: 22.0
@@ -155,7 +159,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.4
+  previous_composite: 15.3
   provenance:
     mcp: derived
   regulatory:
@@ -163,9 +167,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

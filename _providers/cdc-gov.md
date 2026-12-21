@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-12-12'
+  score: 27.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -57,6 +61,9 @@ agentic_access:
   summary_line: 33 operations · 20 acting
 api_count: 12
 apis:
+- description: API for the DIBBs eCR Refiner tool providing user and configuration management.
+  name: DIBBs eCR Refiner API
+  slug: dibbs-ecr-refiner
 - description: The CDC WONDER (Wide-ranging Online Data for Epidemiologic Research) API enables automated data queries in XML format over HTTP. Supports access to online databases covering mortality, natality, cance
   name: CDC WONDER API
   slug: cdc-wonder-api
@@ -125,7 +132,7 @@ apis:
   description: The user API from CDC — 1 operation(s) for user.
   name: CDC User API
   slug: cdc-gov-user-api
-artifact_total: 53
+artifact_total: 54
 collections:
 - collection_type: open
   name: DIBBs eCR Refiner app-notifications API
@@ -158,6 +165,16 @@ collections:
   name: DIBBs eCR Refiner app-notifications user API
   slug: open-cdc-user-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/cdc-gov/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/cdc-gov/changelog/cdc-gov-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/cdc-gov-changelog.yml
 - group: design
   href: https://artifacts.apis.io/cdc-gov/rules/cdc-gov-rules.yml
   title: ''
@@ -371,18 +388,18 @@ modified: '2026-06-13'
 name: CDC
 nav: Providers
 network: true
-overview: 'CDC publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including App Notifications API, Code Systems API, Conditions API, and 13 more. Tagged areas include Public Health, Disease Surveillance, Vaccination, Health Statistics, and Government.
+overview: 'CDC publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including App Notifications API, Code Systems API, Conditions API, and 14 more. Tagged areas include Public Health, Disease Surveillance, Vaccination, Health Statistics, and Government.
 
 
   The CDC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CDC''s developer surface includes authentication, getting-started guide, developer portal, GitHub presence, documentation, API reference, and 22 more developer resources.'
+  CDC''s developer surface includes changelog, authentication, getting-started guide, developer portal, GitHub presence, documentation, API reference, and 23 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 3
+random_paper: 35
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -395,21 +412,21 @@ rules:
   name: CDC API Rules
   rule_count: 48
   severity_counts:
-    error: 36
+    error: 34
     hint: 0
-    info: 7
+    info: 9
     warn: 5
   slug: cdc-gov-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.8
+      contribution: 0.98
       facet: regulatory
       mean: 13.3
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -417,30 +434,30 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.15
+    base: 45.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.23
+    uncapped: 45.53
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.4
+  delta: 3.3
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 63.7
-    developer_ergonomics: 48.8
+    developer_ergonomics: 55.1
     discoverability: 62.5
-    operational_transparency: 19.0
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.8
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -450,15 +467,16 @@ score:
       marker_coverage: 0.0
       total: 10
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

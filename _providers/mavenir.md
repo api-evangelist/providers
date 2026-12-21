@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -200,7 +204,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/mavenir/arazzo/mavenir-byon-place-and-manage-call.yml
-  title: ''
+  title: Place and manage a 1-1 VVoIP call (Mavenir BYON)
   type: Arazzo
   url: arazzo/mavenir-byon-place-and-manage-call.yml
 - group: company
@@ -340,7 +344,7 @@ overview: 'Mavenir publishes 2 API contracts, indexed on the [APIs.io](https://a
 
 
   Mavenir''s developer surface includes authentication, support, engineering blog, privacy policy, and 41 more developer resources.'
-random_paper: 26
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -356,14 +360,14 @@ rules:
   slug: mavenir-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.69
+      contribution: 2.04
       facet: regulatory
       mean: 20.4
-      score: 25.0
+      score: 34.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -373,7 +377,7 @@ score:
       weight: 0.1
     base: 44.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.08
+    uncapped: 45.43
   coverage:
     artifact_dirs: 35
     catalog_earned: 57.8
@@ -381,7 +385,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 1.3
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
@@ -396,7 +400,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 39.3
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -412,9 +416,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

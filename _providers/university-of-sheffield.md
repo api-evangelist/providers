@@ -11,11 +11,11 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: verified
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
@@ -28,22 +28,33 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-12-12'
+  score: 29.2
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 21
+  human_in_the_loop: 3
+  name: University of Sheffield Agentic Access
+  operation_count: 51
+  slug: university-of-sheffield-agentic-access
+  summary_line: 51 operations · 21 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - description: The institution's own SAML 2.0 identity provider, entityID https://idp.shef.ac.uk/shibboleth, serving live Shibboleth metadata from Sheffield's own domain. Machine-readable, institution-operated by de
@@ -108,14 +119,75 @@ apis:
   description: The users API from University of Sheffield — 2 operation(s) for users.
   name: University of Sheffield Users API
   slug: university-of-sheffield-users-api
-artifact_total: 28
+artifact_total: 32
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.hpc.shef.ac.uk/en/latest/quickstart/index.html
+- group: agent
+  href: https://artifacts.apis.io/university-of-sheffield/agentic-access/university-of-sheffield-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/university-of-sheffield-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-sheffield/rules/university-of-sheffield-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/university-of-sheffield-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/university-of-sheffield/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/university-of-sheffield/data-model/university-of-sheffield-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/university-of-sheffield-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/university-of-sheffield/lifecycle/university-of-sheffield-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/university-of-sheffield-lifecycle.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://api.solar.sheffield.ac.uk/pvlive/uptime
+- group: design
+  href: https://artifacts.apis.io/university-of-sheffield/errors/university-of-sheffield-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/university-of-sheffield-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-sheffield/hosts/university-of-sheffield-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/university-of-sheffield-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/university-of-sheffield/integrations/university-of-sheffield-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/university-of-sheffield-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-sheffield/vendors/university-of-sheffield-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/university-of-sheffield-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://sheffield.ac.uk/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://sheffield.ac.uk/international/contact/team
 - group: company
   title: ''
   type: Blog
   url: https://sheffield.ac.uk/news
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/SheffieldSolar/PV_Live-API/blob/main/LICENSE
 - group: company
@@ -215,11 +287,6 @@ common:
   type: Authentication
   url: authentication/university-of-sheffield-authentication.yml
 - group: auth
-  href: https://artifacts.apis.io/university-of-sheffield/scopes/university-of-sheffield-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/university-of-sheffield-scopes.yml
-- group: auth
   href: https://artifacts.apis.io/university-of-sheffield/security/university-of-sheffield-domain-security.yml
   title: ''
   type: DomainSecurity
@@ -265,9 +332,17 @@ common:
   type: DataLicense
   url: data-license/university-of-sheffield-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/rcgsheffield/skills
+coverage:
+  checked: '2026-12-11'
+  detail: The only discovered OpenAPI spec is for Sheffield Solar, not the university, so no API contract belongs to University of Sheffield.
+  evidence:
+  - status: 200
+    url: https://api.solar.sheffield.ac.uk/openapi.json
+  reason: not-a-software-company
+  state: none
 created: '2026-06-03'
 description: 'The University of Sheffield is a public research university in Sheffield, United Kingdom, and a member of the Russell Group. Its programmable footprint is small, decentralised and mostly indirect, and this profile says so rather than padding it. There is no central developer portal, no API gateway, no self-service key issuance and no documented course, timetable or student-information API. What the institution genuinely operates is one first-party research API — the Sheffield Solar API at api.solar.sheffield.ac.uk, which publishes its own OpenAPI 3.1 document and serves keyless PV_Live estimates of GB solar generation — and its own Shibboleth SAML identity provider at idp.shef.ac.uk, the authentication surface through which every bought platform is reached. Everything else that looks like a Sheffield API is a vendor''s contract running under Sheffield''s name: ORDA is figshare, White Rose Research Online and White Rose eTheses Online are EPrints instances shared with Leeds
   and York, and library discovery is Ex Libris Primo. Those are recorded here as tenant relationships, which they are, and not as Sheffield engineering, which they are not.'
@@ -316,12 +391,12 @@ overview: 'University of Sheffield publishes 1 API contract, indexed on the [API
   The University of Sheffield catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Sheffield''s developer surface includes engineering blog, API reference, documentation, support, status page, authentication, and 30 more developer resources.'
+  University of Sheffield''s developer surface includes getting-started guide, engineering blog, API reference, documentation, support, status page, authentication, and 41 more developer resources.'
 plans:
 - name: University of Sheffield Plans Pricing
   plan_count: 2
   slug: university-of-sheffield-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: University of Sheffield Rate Limits
@@ -345,14 +420,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.1
+  composite: 48.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 1.61
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -360,24 +435,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.29
+    base: 47.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.08
+    uncapped: 48.82
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 7.7
   facets:
     access_clarity: 34.0
-    contract_governance: 11.4
+    contract_governance: 29.5
     contract_quality: 56.7
-    developer_ergonomics: 50.5
-    discoverability: 66.1
-    operational_transparency: 9.5
+    developer_ergonomics: 62.1
+    discoverability: 69.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -386,23 +461,26 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 40.0
+  previous_composite: 41.1
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 100.0
       total: 10
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -416,6 +494,14 @@ security:
   name: University of Sheffield Domain Security
   slug: university-of-sheffield-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: university-of-sheffield-admin-submit-user
+  slug: university-of-sheffield-admin-submit-user
+- name: university-of-sheffield-auth-register-login
+  slug: university-of-sheffield-auth-register-login
+- name: university-of-sheffield-login
+  slug: university-of-sheffield-login
 slug: university-of-sheffield
 tags:
 - University

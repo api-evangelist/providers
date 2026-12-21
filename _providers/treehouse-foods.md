@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -57,40 +61,40 @@ common:
   url: https://www.linkedin.com/company/treehouse-foods
 - group: design
   href: https://artifacts.apis.io/treehouse-foods/json-ld/treehouse-foods-context.jsonld
-  title: ''
+  title: TreeHouse Foods JSON-LD Context
   type: JSONLD
   url: json-ld/treehouse-foods-context.jsonld
 - group: design
   href: https://artifacts.apis.io/treehouse-foods/vocabulary/treehouse-foods-vocabulary.yml
-  title: ''
+  title: TreeHouse Foods Vocabulary
   type: Vocabulary
   url: vocabulary/treehouse-foods-vocabulary.yml
 - group: company
-  title: ''
+  title: TreeHouse Foods Website
   type: Website
   url: https://www.treehousefoods.com
 - group: company
-  title: ''
+  title: About TreeHouse Foods
   type: About
   url: https://www.treehousefoods.com/company/about-us/default.aspx
 - group: company
-  title: ''
+  title: TreeHouse Foods Investors
   type: InvestorRelations
   url: https://www.treehousefoods.com/investors/investor-overview/default.aspx
 - group: other
-  title: ''
+  title: Annual Reports
   type: AnnualReport
   url: https://www.treehousefoods.com/investors/financials/annual-reports/default.aspx
 - group: other
-  title: ''
+  title: SEC Filings
   type: SECFilings
   url: https://www.treehousefoods.com/investors/financials/sec-filings/default.aspx
 - group: other
-  title: ''
+  title: 'Stock Information (NYSE: THS)'
   type: StockInformation
   url: https://www.treehousefoods.com/investors/stock-information/default.aspx
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.treehousefoods.com/privacy-policy/default.aspx
 - group: other
@@ -131,21 +135,21 @@ press:
 - date: ''
   title: Investindustrial Completes Acquisition of TreeHouse Foods
   url: https://www.stocktitan.net/news/THS/investindustrial-completes-acquisition-of-tree-house-e2404f5eln85.html
-random_paper: 24
+random_paper: 4
 score:
   band: emerging
-  composite: 11.2
+  composite: 11.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -0.51
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 11.7
       weight: 0.15
     base: 12.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.24
+    uncapped: 11.68
   coverage:
     artifact_dirs: 9
     catalog_earned: 39.5
@@ -153,7 +157,7 @@ score:
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
@@ -173,9 +177,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

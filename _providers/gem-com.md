@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -316,6 +320,10 @@ common:
   title: ''
   type: APIReference
   url: https://api.gem.com/v0/reference
+- group: build
+  title: ''
+  type: Integrations
+  url: https://integrations.gem.com/gem
 - group: operate
   title: ''
   type: Help
@@ -480,12 +488,12 @@ overview: 'Gem publishes 1 API contract, indexed on the [APIs.io](https://apis.i
   The Gem catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Gem''s developer surface includes changelog, support, authentication, engineering blog, documentation, API reference, academy / training, and 33 more developer resources.'
+  Gem''s developer surface includes changelog, support, authentication, engineering blog, documentation, API reference, academy / training, and 34 more developer resources.'
 plans:
 - name: Gem Plans Pricing
   plan_count: 1
   slug: gem-com-plans-pricing
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 2
   name: Gem Rate Limits
@@ -509,10 +517,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.47
+      contribution: 2.52
       facet: regulatory
       mean: 18.8
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -522,7 +530,7 @@ score:
       weight: 0.1
     base: 52.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.97
+    uncapped: 54.01
   coverage:
     artifact_dirs: 29
     catalog_earned: 66.8
@@ -530,7 +538,7 @@ score:
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 39.1
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
@@ -538,7 +546,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 75.0
     operational_transparency: 35.7
-  previous_composite: 14.9
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -554,10 +562,10 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

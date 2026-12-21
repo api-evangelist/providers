@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.7
-  scored_at: '2026-12-12'
+  score: 49.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -980,6 +984,32 @@ apis:
   baseurl_source: declared
   description: The Email module for UAPI.
   name: cPanel Email API
+  phrasing_intents:
+  - id: Email-account_name
+    intent: Get the current user's email account name
+    question: What is my cPanel account's email address?
+  - id: Email-add_auto_responder
+    intent: Create an autoresponder for an email account
+    question: How do I set up an autoresponder for a user's email?
+  - id: Email-add_domain_forwarder
+    intent: Forward all mail for a domain
+    question: How do I forward every email address on a domain to another domain?
+  - id: Email-add_forwarder
+    intent: Forward an email address
+    question: How do I forward a single email address to another address?
+  - id: Email-add_list
+    intent: Create a mailing list
+    question: How do I create a Mailman mailing list?
+  - id: Email-add_mailman_delegates
+    intent: Add administrators to a mailing list
+    question: How do I give mailing list admin privileges to users?
+  - id: Email-add_pop
+    intent: Create an email account
+    question: How do I create a new email address?
+  - id: Email-add_spam_filter
+    intent: Set the spam score threshold for an account
+    question: How do I change the spam score threshold for an email account?
+  phrasing_ops: 92
   slug: cpanel-email-api
 - baseURL: https://{host}:2083/execute
   baseurl_source: declared
@@ -2227,6 +2257,32 @@ apis:
   baseurl_source: declared
   description: The SSL module for UAPI.
   name: cPanel SSL API
+  phrasing_intents:
+  - id: SSL-add_autossl_excluded_domains
+    intent: Exclude domains from AutoSSL
+    question: How do I stop AutoSSL from running on certain domains?
+  - id: SSL-can_ssl_redirect
+    intent: Check if domains redirect to HTTPS
+    question: Can the system automatically redirect my domains to HTTPS?
+  - id: SSL-check_shared_cert
+    intent: Check for a shared SSL certificate
+    question: Is a shared SSL certificate available on this account?
+  - id: SSL-delete_cert
+    intent: Delete an SSL certificate
+    question: How do I delete an SSL certificate from storage?
+  - id: SSL-delete_csr
+    intent: Delete a certificate signing request
+    question: How do I delete a certificate signing request?
+  - id: SSL-delete_key
+    intent: Delete a private key
+    question: How do I delete a private key?
+  - id: SSL-delete_ssl
+    intent: Remove SSL from a domain
+    question: How do I turn off SSL for a domain?
+  - id: SSL-disable_mail_sni
+    intent: Disable SNI mail services on domains
+    question: How do I disable SNI mail services on my domains?
+  phrasing_ops: 84
   slug: cpanel-ssl-api
 - baseURL: https://{host}:2083/execute
   baseurl_source: declared
@@ -2968,7 +3024,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/cpanel/capabilities/cpanel-capability-edges.yml
-  title: ''
+  title: cPanel Business Capability Map
   type: CapabilityMap
   url: capabilities/cpanel-capability-edges.yml
 - group: other
@@ -3203,6 +3259,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/cpanel
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.cpanel.net/partners/
 - group: learn
   title: ''
   type: Training
@@ -3238,7 +3298,7 @@ overview: 'cPanel publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The cPanel catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  cPanel''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, sandbox, changelog, and 47 more developer resources.'
+  cPanel''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, sandbox, changelog, and 48 more developer resources.'
 plans:
 - name: cPanel Plans Pricing
   plan_count: 15
@@ -3246,7 +3306,7 @@ plans:
 - name: cPanel Price Estimates
   plan_count: 0
   slug: cpanel-price-estimates
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: cPanel Rate Limits
@@ -3266,14 +3326,14 @@ rules:
   slug: cpanel-rules
 score:
   band: exemplar
-  composite: 67.0
+  composite: 67.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -3281,9 +3341,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 62.88
+    base: 62.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.04
+    uncapped: 67.28
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -3291,15 +3351,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.3
   facets:
     access_clarity: 72.3
     contract_governance: 13.6
-    contract_quality: 62.8
+    contract_quality: 63.1
     developer_ergonomics: 80.8
     discoverability: 75.0
     operational_transparency: 57.1
-  previous_composite: 66.2
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3315,9 +3375,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -3331,7 +3391,7 @@ security:
 - kind: domain-security
   name: cPanel Domain Security
   slug: cpanel-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: cPanel Vulnerability Disclosure
   slug: cpanel-vulnerability-disclosure

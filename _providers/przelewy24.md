@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-12-12'
+  score: 32.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 2
@@ -52,8 +56,11 @@ agentic_access:
   operation_count: 47
   slug: przelewy24-agentic-access
   summary_line: 47 operations · 22 acting · 2 human-in-the-loop
-api_count: 5
+api_count: 6
 apis:
+- description: Primary Przelewy24 API covering core payment operations.
+  name: Przelewy24 Main API
+  slug: przelewy24-main-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Additional API functionality API from Przelewy24 — 9 operation(s) for additional api functionality.
@@ -277,7 +284,7 @@ apis:
     question: How do I verify a transaction after the customer completes it?
   phrasing_ops: 2
   slug: przelewy24-transaction-service-api-api
-artifact_total: 497
+artifact_total: 498
 collections:
 - collection_type: open
   name: Ekspres Przelewy24 REST API Documentation Additional API functionality API
@@ -403,7 +410,7 @@ common:
   url: https://github.com/przelewy24
 - group: other
   href: https://artifacts.apis.io/przelewy24/capabilities/przelewy24-capability-edges.yml
-  title: ''
+  title: Przelewy24 Business Capability Map
   type: CapabilityMap
   url: capabilities/przelewy24-capability-edges.yml
 - group: company
@@ -1893,7 +1900,7 @@ modified: '2026-09-16'
 name: Przelewy24
 nav: Providers
 network: true
-overview: 'Przelewy24 publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Additional API functionality API, Additional services Mass Payments Transactions API, APay API, and 10 more. Tagged areas include Payments, Payment Gateway, Bank Transfers, BLIK, and Card Payments.
+overview: 'Przelewy24 publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Additional API functionality API, Additional services Mass Payments Transactions API, APay API, and 11 more. Tagged areas include Payments, Payment Gateway, Bank Transfers, BLIK, and Card Payments.
 
 
   The Przelewy24 catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -1904,7 +1911,7 @@ plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 6
   name: Rate Limits
@@ -1935,14 +1942,14 @@ rules:
   slug: przelewy24-rules
 score:
   band: developing
-  composite: 47.6
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.65
+      contribution: -0.61
       facet: regulatory
       mean: 19.5
-      score: 15.2
+      score: 15.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1950,9 +1957,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.93
+    base: 49.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.58
+    uncapped: 48.51
   coverage:
     artifact_dirs: 32
     catalog_earned: 70.8
@@ -1960,12 +1967,12 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.8
+  delta: 0.9
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
     contract_quality: 77.0
-    developer_ergonomics: 52.9
+    developer_ergonomics: 57.4
     discoverability: 71.4
     operational_transparency: 35.7
   jurisdiction:
@@ -1976,7 +1983,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 38.8
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1986,16 +1993,16 @@ score:
       marker_coverage: 92.3
       total: 13
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

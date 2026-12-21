@@ -7,11 +7,13 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -28,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-12-12'
+  score: 39.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -192,7 +198,7 @@ apis:
   description: Convert, Deposit, Withdraw, Transfers, and Sub Account Transfer operations.
   name: Coins.ph Wallet API
   slug: coinsph-wallet-api
-artifact_total: 105
+artifact_total: 106
 asyncapis:
 - description: ''
   name: Coinsph Webhooks
@@ -277,6 +283,11 @@ collections:
   name: TRADING Account Wallet API
   slug: open-coinsph-wallet-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/coinsph/rate-limits/coinsph-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/coinsph-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/coinsph/rules/coinsph-rules.yml
   title: ''
@@ -327,7 +338,7 @@ common:
   url: https://www.coins.ph/en-ph/login
 - group: other
   href: https://artifacts.apis.io/coinsph/capabilities/coinsph-capability-edges.yml
-  title: ''
+  title: Coins.ph Business Capability Map
   type: CapabilityMap
   url: capabilities/coinsph-capability-edges.yml
 - group: start
@@ -632,8 +643,12 @@ overview: 'Coins.ph publishes 11 API contracts, indexed on the [APIs.io](https:/
   The Coins.ph catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Coins.ph''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 38 more developer resources.'
-random_paper: 0
+  Coins.ph''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 39 more developer resources.'
+random_paper: 36
+rate_limits:
+- limit_count: 1
+  name: Coins.ph Rate Limits
+  slug: coinsph-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -649,14 +664,14 @@ rules:
   slug: coinsph-rules
 score:
   band: strong
-  composite: 62.0
+  composite: 64.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.23
+      contribution: 1.32
       facet: regulatory
       mean: 19.5
-      score: 27.7
+      score: 28.3
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -664,24 +679,24 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 57.54
+    base: 60.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.95
+    uncapped: 64.59
   coverage:
-    artifact_dirs: 41
-    catalog_earned: 65.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 49.3
+    artifact_dirs: 44
+    catalog_earned: 73.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.4
+  delta: 2.6
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 72.4
+    contract_quality: 72.7
     developer_ergonomics: 64.5
     discoverability: 80.4
-    operational_transparency: 50.0
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -689,7 +704,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 57.6
+  previous_composite: 62.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -705,9 +720,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -721,7 +736,7 @@ security:
 - kind: domain-security
   name: Coins.ph Domain Security
   slug: coinsph-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Coins.ph Vulnerability Disclosure
   slug: coinsph-vulnerability-disclosure

@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-12-12'
+  score: 45.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 154
   human_in_the_loop: 3
@@ -517,7 +521,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/amazon-ses/capabilities/amazon-ses-capability-edges.yml
-  title: ''
+  title: Amazon SES Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-ses-capability-edges.yml
 - group: design
@@ -590,11 +594,11 @@ common:
   url: security/amazon-ses-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/amazon-ses/skills/_index.yml
-  title: ''
+  title: Amazon SES Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: Amazon SES Agent Skills (provider repository)
   type: AgentSkill
   url: https://github.com/amazon-ses/skills
 - group: start
@@ -747,9 +751,13 @@ common:
   url: openapi/_superseded/amazon-ses-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/amazon-ses/openapi/_superseded/amazon-ses-sesv2-openapi.yml
-  title: ''
+  title: Amazon SES v2 OpenAPI (86 operations)
   type: OpenAPI
   url: openapi/_superseded/amazon-ses-sesv2-openapi.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace/
 - group: build
   href: https://artifacts.apis.io/amazon-ses/packages/amazon-ses-packages.yml
   title: ''
@@ -827,7 +835,7 @@ common:
   url: llms/amazon-ses-llms.txt
 - group: agent
   href: https://artifacts.apis.io/amazon-ses/llms/amazon-ses-api-reference-llms.txt
-  title: ''
+  title: Amazon SES API v2 Reference llms.txt
   type: LLMsTxt
   url: llms/amazon-ses-api-reference-llms.txt
 - group: agent
@@ -1306,7 +1314,7 @@ overview: 'Amazon SES is listed with 31 APIs on the [APIs.io](https://apis.io/) 
   The Amazon SES catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Amazon SES''s developer surface includes developer portal, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 75 more developer resources.'
+  Amazon SES''s developer surface includes developer portal, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 76 more developer resources.'
 plans:
 - name: Amazon SES Plans Pricing
   plan_count: 12
@@ -1314,7 +1322,7 @@ plans:
 - name: Amazon SES Price Estimates
   plan_count: 0
   slug: amazon-ses-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 24
   name: Amazon SES Rate Limits
@@ -1357,14 +1365,14 @@ rules:
   slug: amazon-ses-spectral-rules
 score:
   band: exemplar
-  composite: 84.1
+  composite: 84.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1374,7 +1382,7 @@ score:
       weight: 0.1
     base: 80.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 84.1
+    uncapped: 84.31
   coverage:
     artifact_dirs: 47
     catalog_earned: 83.0
@@ -1395,7 +1403,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 83.9
+  previous_composite: 84.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1419,9 +1427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

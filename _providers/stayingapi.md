@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.3
-  scored_at: '2026-12-12'
+  score: 75.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -135,7 +139,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/stayingapi/capabilities/stayingapi-capability-edges.yml
-  title: ''
+  title: StayingAPI Business Capability Map
   type: CapabilityMap
   url: capabilities/stayingapi-capability-edges.yml
 - group: company
@@ -235,7 +239,7 @@ common:
   type: ChangeLog
   url: changelog/stayingapi-changelog.yml
 - group: operate
-  title: ''
+  title: Public changelog
   type: ChangeLog
   url: https://stayingapi.com/changelog
 - group: start
@@ -244,7 +248,7 @@ common:
   type: Sandbox
   url: sandbox/stayingapi-sandbox.yml
 - group: start
-  title: ''
+  title: Try-It console
   type: Console
   url: https://stayingapi.com/docs/try-it
 - group: design
@@ -274,12 +278,12 @@ common:
   url: plans/stayingapi-plans.yml
 - group: design
   href: https://artifacts.apis.io/stayingapi/arazzo/stayingapi-cross-ota-price-comparison.yml
-  title: ''
+  title: Cross-OTA price comparison
   type: Arazzo
   url: arazzo/stayingapi-cross-ota-price-comparison.yml
 - group: design
   href: https://artifacts.apis.io/stayingapi/arazzo/stayingapi-availability-then-price.yml
-  title: ''
+  title: Check availability, then price the stay
   type: Arazzo
   url: arazzo/stayingapi-availability-then-price.yml
 - group: start
@@ -352,31 +356,31 @@ common:
   type: DataLicense
   url: data-license/stayingapi-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stayingapi/airbnb-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stayingapi/vrbo-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stayingapi/google-hotels-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stayingapi/booking-com-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stayingapi/hotel-vacation-rental-mcp
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.stayingapi.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://stayingapi.com/.well-known/agent-skills/index.json
 created: '2026-08-03'
@@ -413,7 +417,7 @@ plans:
 - name: StayingAPI Price Estimates
   plan_count: 0
   slug: stayingapi-price-estimates
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: StayingAPI Rate Limits
@@ -438,18 +442,18 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 70.1
+  composite: 70.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
-    base: 68.06
+    base: 68.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.06
+    uncapped: 70.75
   coverage:
     artifact_dirs: 41
     catalog_earned: 68.5
@@ -457,15 +461,15 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.6
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 64.4
+    contract_quality: 67.4
     developer_ergonomics: 74.4
     discoverability: 85.0
     operational_transparency: 78.6
-  previous_composite: 70.4
+  previous_composite: 70.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -481,9 +485,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

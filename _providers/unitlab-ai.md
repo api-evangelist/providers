@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.unitlab.ai
@@ -219,7 +223,7 @@ plans:
 - name: Unitlab AI Plans Pricing
   plan_count: 6
   slug: unitlab-ai-plans-pricing
-random_paper: 18
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -235,14 +239,14 @@ rules:
   slug: unitlab-ai-rules
 score:
   band: thin
-  composite: 37.0
+  composite: 37.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -252,7 +256,7 @@ score:
       weight: 0.1
     base: 37.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.01
+    uncapped: 37.18
   coverage:
     artifact_dirs: 30
     catalog_earned: 56.5
@@ -268,7 +272,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 36.8
+  previous_composite: 37.0
   provenance:
     conformance: derived
     contracts:
@@ -283,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

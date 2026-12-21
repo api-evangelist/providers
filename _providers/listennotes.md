@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 58.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -306,7 +310,7 @@ common:
   url: https://www.listennotes.com/blog/
 - group: other
   href: https://artifacts.apis.io/listennotes/capabilities/listennotes-capability-edges.yml
-  title: ''
+  title: Listen Notes Business Capability Map
   type: CapabilityMap
   url: capabilities/listennotes-capability-edges.yml
 - group: agent
@@ -367,11 +371,6 @@ common:
   title: ''
   type: ApiCatalog
   url: https://www.podcastapi.com/.well-known/api-catalog
-- group: docs
-  href: https://artifacts.apis.io/listennotes/openapi/listennotes-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/listennotes-openapi.json
 - group: docs
   title: ''
   type: OpenAPIYaml
@@ -435,7 +434,7 @@ overview: 'Listen Notes publishes 2 API contracts, indexed on the [APIs.io](http
   The Listen Notes catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Listen Notes'' developer surface includes support, pricing, engineering blog, authentication, documentation, and 39 more developer resources.'
+  Listen Notes'' developer surface includes support, pricing, engineering blog, authentication, documentation, and 38 more developer resources.'
 plans:
 - name: Listen Notes Plans Pricing
   plan_count: 3
@@ -443,7 +442,7 @@ plans:
 - name: Listen Notes Price Estimates
   plan_count: 0
   slug: listennotes-price-estimates
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 8
   name: Listen Notes Rate Limits
@@ -463,14 +462,14 @@ rules:
   slug: listennotes-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -480,7 +479,7 @@ score:
       weight: 0.1
     base: 57.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.17
+    uncapped: 57.68
   coverage:
     artifact_dirs: 39
     catalog_earned: 71.8
@@ -502,7 +501,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.7
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -518,9 +517,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

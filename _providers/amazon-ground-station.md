@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -275,7 +279,7 @@ apis:
     question: How do I remove a dataflow endpoint group I no longer use?
   phrasing_ops: 4
   slug: amazon-ground-station-dataflow-endpoint-group-api
-artifact_total: 640
+artifact_total: 645
 collections:
 - collection_type: postman
   name: AWS Ground Station Agent API
@@ -567,6 +571,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-ground-station-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace/
 - group: commercial
   href: https://artifacts.apis.io/amazon-ground-station/terms/amazon-ground-station-terms-of-service.yml
   title: ''
@@ -956,6 +964,17 @@ finops:
   slug: amazon-ground-station-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-ground-station.png
+integrations:
+- description: Store downlinked satellite data directly in S3 for archival and processing.
+  name: Amazon S3
+- description: Stream real-time satellite data into Kinesis for immediate processing.
+  name: Amazon Kinesis
+- description: Process satellite data on EC2 compute instances co-located with ground station endpoints.
+  name: Amazon EC2
+- description: Trigger Lambda functions when satellite contact data arrives for automated processing.
+  name: AWS Lambda
+- description: Apply machine learning to satellite imagery and telemetry data.
+  name: Amazon SageMaker
 json_schemas:
 - name: CancelContactRequest
   property_count: 1
@@ -2372,12 +2391,12 @@ overview: 'Amazon Ground Station is listed with 14 APIs on the [APIs.io](https:/
   The Amazon Ground Station catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Ground Station''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 45 more developer resources.'
+  Amazon Ground Station''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 46 more developer resources.'
 plans:
 - name: Amazon Ground Station Plans Pricing
   plan_count: 0
   slug: amazon-ground-station-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 9
   name: Amazon Ground Station Rate Limits
@@ -2420,14 +2439,14 @@ rules:
   slug: amazon-ground-station-spectral-rules
 score:
   band: exemplar
-  composite: 74.9
+  composite: 75.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2437,7 +2456,7 @@ score:
       weight: 0.1
     base: 72.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.95
+    uncapped: 75.16
   coverage:
     artifact_dirs: 46
     catalog_earned: 81.0
@@ -2445,7 +2464,7 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.3
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -2458,7 +2477,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.7
+  previous_composite: 74.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2473,9 +2492,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

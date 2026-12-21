@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -28,26 +28,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
-    operation_distinctiveness: distinct
+    openapi_examples: partial
+    operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-12-12'
+  score: 32.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 2
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 89
   slug: trakt-agentic-access
   summary_line: 89 operations · 31 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
@@ -413,6 +417,36 @@ apis:
   slug: trakt-oauth-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
+  description: The awards API from Trakt, for awards.
+  name: Trakt Awards API
+  slug: trakt-awards-api
+- baseURL: https://api.trakt.tv
+  baseurl_source: declared
+  description: The media API from Trakt, for media.
+  name: Trakt Media API
+  slug: trakt-media-api
+- baseURL: https://api.trakt.tv
+  baseurl_source: declared
+  description: The smart_lists API from Trakt, for smart_lists.
+  name: Trakt Smart Lists API
+  slug: trakt-smart-lists-api
+- baseURL: https://api.trakt.tv
+  baseurl_source: declared
+  description: The team API from Trakt, for team.
+  name: Trakt Team API
+  slug: trakt-team-api
+- baseURL: https://api.trakt.tv
+  baseurl_source: declared
+  description: The watchnow API from Trakt, for watchnow.
+  name: Trakt Watchnow API
+  slug: trakt-watchnow-api
+- baseURL: https://api.trakt.tv
+  baseurl_source: declared
+  description: The younify API from Trakt, for younify.
+  name: Trakt Younify API
+  slug: trakt-younify-api
+- baseURL: https://api.trakt.tv
+  baseurl_source: declared
   description: Lightweight social "now watching" check-ins.
   name: Trakt Check In API
   phrasing_intents:
@@ -424,7 +458,7 @@ apis:
     question: How do I clear my active check-ins?
   phrasing_ops: 2
   slug: trakt-check-in-api
-artifact_total: 121
+artifact_total: 133
 collections:
 - collection_type: postman
   name: Trakt Calendars API
@@ -562,6 +596,89 @@ collections:
   name: Trakt API
   slug: open-trakt
 common:
+- group: design
+  href: https://artifacts.apis.io/trakt/rules/trakt-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trakt-rules.yml
+- group: design
+  href: https://artifacts.apis.io/trakt/rules/trakt-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trakt-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/trakt/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/trakt/data-model/trakt-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/trakt-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/trakt/conventions/trakt-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/trakt-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/trakt/errors/trakt-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/trakt-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/trakt/conformance/trakt-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/trakt-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/trakt/overlays/trakt-calendars-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/trakt-calendars-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/trakt/well-known/trakt-authjs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/trakt-authjs-security.txt
+- group: agent
+  href: https://artifacts.apis.io/trakt/well-known/trakt-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/trakt-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/trakt/hosts/trakt-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trakt-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/trakt/integrations/trakt-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/trakt-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/trakt/vendors/trakt-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trakt-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/trakt/packages/trakt-packages.yml
+  title: ''
+  type: Packages
+  url: packages/trakt-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.trakt.tv/docs/getting-started
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.trakt.tv/apps
+- group: auth
+  href: https://artifacts.apis.io/trakt/scopes/trakt-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/trakt-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/trakt/finops/trakt-finops.yml
   title: ''
@@ -580,7 +697,7 @@ common:
   type: ContributionGuide
   url: https://github.com/trakt/trakt-api/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/trakt/trakt-api/blob/master/LICENSE
 - group: build
@@ -689,75 +806,75 @@ common:
   type: Resources
   url: finops/trakt-finops.yml
 - group: build
-  title: ''
+  title: trakt-api (TypeScript / Deno)
   type: SDKs
   url: https://github.com/trakt/trakt-api
 - group: build
-  title: ''
+  title: PyTrakt (Python)
   type: SDKs
   url: https://github.com/moogar0880/PyTrakt
 - group: build
-  title: ''
+  title: nodeless-trakt (JavaScript)
   type: SDKs
   url: https://github.com/trakt/nodeless-trakt
 - group: build
-  title: ''
+  title: oauth2-trakt (PHP)
   type: SDKs
   url: https://github.com/Bogstag/oauth2-trakt
 - group: build
-  title: ''
+  title: Auth.js Trakt provider
   type: SDKs
   url: https://authjs.dev/reference/core/providers/trakt
 - group: build
-  title: ''
+  title: trakt-android (Official Android client)
   type: Tools
   url: https://github.com/trakt/trakt-android
 - group: build
-  title: ''
+  title: trakt-apple (Official iOS / tvOS client)
   type: Tools
   url: https://github.com/trakt/trakt-apple
 - group: build
-  title: ''
+  title: trakt-rippple (Open source iOS/iPadOS/macOS client)
   type: Tools
   url: https://github.com/trakt/trakt-rippple
 - group: build
-  title: ''
+  title: Plex-Trakt-Scrobbler
   type: Tools
   url: https://github.com/trakt/Plex-Trakt-Scrobbler
 - group: build
-  title: ''
+  title: Showly (Kotlin movie/TV manager)
   type: Tools
   url: https://github.com/trakt/showly
 - group: build
-  title: ''
+  title: trakt-web
   type: Tools
   url: https://github.com/trakt/trakt-web
 - group: build
-  title: ''
+  title: discord-presence (Rich presence for Trakt)
   type: Tools
   url: https://github.com/trakt/discord-presence
 - group: build
-  title: ''
+  title: kud/mcp-trakt — community MCP server (36 tools)
   type: Tools
   url: https://github.com/kud/mcp-trakt
 - group: build
-  title: ''
+  title: kofort9/trakt-mcp-go — community MCP server (Go)
   type: Tools
   url: https://github.com/kofort9/trakt-mcp-go
 - group: build
-  title: ''
+  title: fab-codes/trakt-mcp-server — community MCP server
   type: Tools
   url: https://github.com/fab-codes/trakt-mcp-server
 - group: build
-  title: ''
+  title: phhusson/trakt-mcp-server — community MCP server
   type: Tools
   url: https://github.com/phhusson/trakt-mcp-server
 - group: build
-  title: ''
+  title: popcornemil/trakt-mcp — community MCP server
   type: Tools
   url: https://github.com/popcornemil/trakt-mcp
 - group: build
-  title: ''
+  title: pipeworx-io/mcp-trakt — community MCP server
   type: Tools
   url: https://github.com/pipeworx-io/mcp-trakt
 - group: commercial
@@ -890,18 +1007,18 @@ modified: '2026-05-30'
 name: Trakt
 nav: Providers
 network: true
-overview: 'Trakt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Calendars API, Certifications API, Comments API, and 19 more. Tagged areas include Video, Movies, Television, Media Tracking, and Scrobble.
+overview: 'Trakt publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Calendars API, Certifications API, Comments API, and 25 more. Tagged areas include Video, Movies, Television, Media Tracking, and Scrobble.
 
 
   The Trakt catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Trakt''s developer surface includes authentication, documentation, signup flow, pricing, support, FAQ, engineering blog, and 44 more developer resources.'
+  Trakt''s developer surface includes getting-started guide, API reference, authentication, documentation, signup flow, pricing, support, and 61 more developer resources.'
 plans:
 - name: Trakt Plans Pricing
   plan_count: 3
   slug: trakt-plans-pricing
-random_paper: 18
+random_paper: 30
 rate_limits:
 - limit_count: 2
   name: Trakt Rate Limits
@@ -930,19 +1047,24 @@ rules:
     info: 0
     warn: 7
   slug: trakt-rules
+scopes:
+- name: Trakt Scopes
+  scope_count: 1
+  slug: trakt-scopes
+  summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 48.2
+  band: strong
+  composite: 55.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 2.93
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 34.6
       weight: 0.15
     - against: base
-      contribution: -0.93
+      contribution: -1.44
       facet: open_source
       score: 40.0
       weight: 0.1
@@ -952,44 +1074,47 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.3
+    base: 54.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.18
+    uncapped: 55.18
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 42
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 7.0
   facets:
     access_clarity: 55.3
-    contract_governance: 27.3
-    contract_quality: 67.5
-    developer_ergonomics: 41.9
-    discoverability: 66.1
-    operational_transparency: 23.8
+    contract_governance: 31.8
+    contract_quality: 65.9
+    developer_ergonomics: 55.2
+    discoverability: 76.8
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 49.2
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 22
+      total: 28
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 34.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1003,6 +1128,18 @@ security:
   name: Trakt Domain Security
   slug: trakt-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: trakt-episodes-watch-and-report
+  slug: trakt-episodes-watch-and-report
+- name: trakt-follow-user
+  slug: trakt-follow-user
+- name: trakt-movie-full-details
+  slug: trakt-movie-full-details
+- name: trakt-shows-summary-and-ratings
+  slug: trakt-shows-summary-and-ratings
+- name: trakt-sync-add-to-watchlist
+  slug: trakt-sync-add-to-watchlist
 slug: trakt
 solutions:
 - description: Personal use with the 2026 limits — 250 watchlist items, 5 personal lists, 100k history items, 10k ratings, 100 notes.

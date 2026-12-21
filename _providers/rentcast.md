@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-12-12'
+  score: 39.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -207,7 +211,7 @@ common:
   url: finops/rentcast-finops.yml
 - group: other
   href: https://artifacts.apis.io/rentcast/capabilities/rentcast-capability-edges.yml
-  title: ''
+  title: RentCast Business Capability Map
   type: CapabilityMap
   url: capabilities/rentcast-capability-edges.yml
 - group: agent
@@ -226,31 +230,31 @@ common:
   type: Authentication
   url: authentication/rentcast-authentication.yml
 - group: company
-  title: ''
+  title: RentCast
   type: Website
   url: https://www.rentcast.io
 - group: start
-  title: ''
+  title: RentCast Developer Portal
   type: Portal
   url: https://developers.rentcast.io
 - group: start
-  title: ''
+  title: RentCast API Dashboard
   type: Portal
   url: https://app.rentcast.io/app/api
 - group: docs
-  title: ''
+  title: RentCast API
   type: Documentation
   url: https://www.rentcast.io/api
 - group: operate
-  title: ''
+  title: RentCast Help Center
   type: Support
   url: https://help.rentcast.io
 - group: company
-  title: ''
+  title: RentCast Blog
   type: Blog
   url: https://www.rentcast.io/blog
 - group: build
-  title: ''
+  title: RentCast GitHub
   type: GitHubOrganization
   url: https://github.com/RentCast
 - group: agent
@@ -258,11 +262,11 @@ common:
   type: LlmsText
   url: https://developers.rentcast.io/llms.txt
 - group: docs
-  title: ''
+  title: OpenAPI (provider-hosted)
   type: OpenAPI
   url: https://developers.rentcast.io/openapi/rentcast-api.json
 - group: docs
-  title: ''
+  title: AI Tools and MCP
   type: Documentation
   url: https://developers.rentcast.io/reference/ai-tools
 created: '2025-03-01'
@@ -319,7 +323,7 @@ plans:
 - name: RentCast Plans Pricing
   plan_count: 3
   slug: rentcast-plans-pricing
-random_paper: 0
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: RentCast Rate Limits
@@ -350,18 +354,18 @@ rules:
   slug: rentcast-rules
 score:
   band: developing
-  composite: 50.5
+  composite: 50.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.4
       weight: 0.15
     base: 49.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.55
+    uncapped: 50.68
   coverage:
     artifact_dirs: 31
     catalog_earned: 62.2
@@ -369,7 +373,7 @@ score:
     catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.2
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
@@ -377,7 +381,7 @@ score:
     developer_ergonomics: 46.5
     discoverability: 85.0
     operational_transparency: 28.6
-  previous_composite: 53.6
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -392,9 +396,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -37,7 +37,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/excurvo-com/capabilities/excurvo-com-capability-edges.yml
-  title: ''
+  title: Excurvo Business Capability Map
   type: CapabilityMap
   url: capabilities/excurvo-com-capability-edges.yml
 - group: agent

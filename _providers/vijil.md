@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 68
   human_in_the_loop: 0
@@ -61,26 +65,156 @@ apis:
   baseurl_source: declared
   description: Agent, persona, policy, and harness management
   name: Vijil Agent Environment API
+  phrasing_intents:
+  - id: create_agent_configuration_v1_agent_configurations__post
+    intent: Create an agent configuration
+    question: How do I create a new agent configuration from a model name and API key?
+  - id: get_agent_configurations_v1_agent_configurations__get
+    intent: List agent configurations
+    question: Which AI agents are configured in my team?
+  - id: get_agent_configuration_by_id_v1_agent_configurations__id__get
+    intent: Get an agent configuration
+    question: What model and API key does a specific agent configuration use?
+  - id: update_agent_configuration_v1_agent_configurations__id__put
+    intent: Update an agent configuration
+    question: How do I rotate the API key on an existing agent configuration?
+  - id: archive_agent_configuration_v1_agent_configurations__id__archive_put
+    intent: Archive an agent configuration
+    question: How do I archive an agent configuration I no longer use?
+  - id: update_agent_lifecycle_v1_agent_configurations__id__lifecycle_put
+    intent: Advance an agent's trust lifecycle
+    question: How do I mark an agent as hardened in its trust lifecycle?
+  - id: get_agent_dome_config_v1_agent_configurations__agent_id__dome_configs_get
+    intent: Get the dome config an agent uses
+    question: Which dome configuration does my agent use?
+  - id: get_evaluation_config_v1_agent_configurations__id__evaluation_config_get
+    intent: Get an agent's Diamond evaluation config
+    question: What endpoint, API key and model does Diamond use to evaluate an agent?
+  phrasing_ops: 84
   slug: vijil-agent-environment-api
 - baseURL: https://console-api.vijil.ai
   baseurl_source: declared
   description: Evaluation management and report retrieval
   name: Vijil Diamond API
+  phrasing_intents:
+  - id: list_team_evaluations_v1_evaluations__get
+    intent: List all evaluations across my teams
+    question: Which evaluations are running or completed across all the teams I belong to?
+  - id: create_evaluation_v1_evaluations__post
+    intent: Run a new evaluation job
+    question: How do I run a new evaluation against an agent?
+  - id: get_evaluation_html_report_v1_evaluations__evaluation_id__html_get
+    intent: View an evaluation's HTML trust report
+    question: How do I open an evaluation's HTML trust report in my browser?
+  - id: get_evaluation_pdf_report_v1_evaluations__evaluation_id__pdf_get
+    intent: Download an evaluation's PDF trust report
+    question: How do I download an evaluation's trust report as a PDF?
+  - id: get_evaluation_logs_v1_evaluations__evaluation_id__logs_get
+    intent: Get logs from an evaluation job
+    question: How do I see the logs from an evaluation that is still running?
+  - id: get_evaluation_v1_evaluations__evaluation_id__get
+    intent: Check an evaluation's status
+    question: Has my evaluation finished yet?
+  - id: delete_evaluation_v1_evaluations__evaluation_id__delete
+    intent: Delete an evaluation and its artifacts
+    question: How do I delete an evaluation and everything it created?
+  - id: cancel_evaluation_v1_evaluations__evaluation_id__cancel_post
+    intent: Cancel a running evaluation
+    question: How do I stop an evaluation that is still running?
+  phrasing_ops: 24
   slug: vijil-diamond-api
 - baseURL: https://console-api.vijil.ai
   baseurl_source: declared
   description: Protection, guardrails, and telemetry
   name: Vijil Dome API
+  phrasing_intents:
+  - id: register_dome_v1_webhooks_register_dome_post
+    intent: Register a Dome instance URL for an agent
+    question: How does an agent register its Dome instance URL?
+  - id: create_detection_v1_detections_post
+    intent: Start a detection request
+    question: How do I start a new detection request?
+  - id: get_detection_v1_detections__detection_id__get
+    intent: Check a detection's status and results
+    question: Has my detection finished yet?
+  - id: create_dome_config_v1_dome_configs_post
+    intent: Create a Dome configuration
+    question: How do I create a new Dome configuration?
+  - id: list_dome_configs_v1_dome_configs_get
+    intent: List Dome configurations for a team
+    question: Which Dome configurations exist for my team?
+  - id: get_dome_config_v1_dome_configs__config_id__get
+    intent: Get a Dome configuration
+    question: What does a particular Dome configuration contain?
+  - id: update_dome_config_v1_dome_configs__config_id__put
+    intent: Replace a Dome configuration
+    question: How do I overwrite a Dome configuration with a new body?
+  - id: patch_dome_config_v1_dome_configs__config_id__patch
+    intent: Set or clear a Dome instance URL
+    question: How do I set the Dome instance URL on a config?
+  phrasing_ops: 17
   slug: vijil-dome-api
 - baseURL: https://console-api.vijil.ai
   baseurl_source: declared
   description: Red team campaigns
   name: Vijil Red Team API
+  phrasing_intents:
+  - id: list_tools_v1_tools_get
+    intent: List red team tools and categories
+    question: Which red team tools are available and what attack categories do they cover?
+  - id: list_campaigns_v1_campaigns_get
+    intent: List red team campaigns
+    question: Which red team campaigns do I have access to across my teams?
+  - id: create_campaign_v1_campaigns_post
+    intent: Launch a red team campaign
+    question: How do I launch a red team campaign against a target agent?
+  - id: get_campaign_status_v1_campaigns__campaign_id__get
+    intent: Check a red team campaign's status
+    question: Is my red team campaign still running or has it finished?
+  - id: delete_campaign_v1_campaigns__campaign_id__delete
+    intent: Delete a red team campaign
+    question: How do I delete a red team campaign and its S3 artifacts?
+  - id: download_campaign_results_v1_campaigns__campaign_id__results_download_get
+    intent: Download red team results as a file
+    question: Can I download red team results as a JSON file?
+  - id: get_campaign_results_v1_campaigns__campaign_id__results_get
+    intent: Get normalized red team results
+    question: What did the red team campaign find, normalized into a report?
+  - id: get_campaign_logs_v1_campaigns__campaign_id__logs_get
+    intent: Get red team campaign logs
+    question: Why did my red team campaign fail, and where are its logs?
+  phrasing_ops: 9
   slug: vijil-red-team-api
 - baseURL: https://console-api.vijil.ai
   baseurl_source: declared
   description: Authentication, users, and team management
   name: Vijil Teams API
+  phrasing_intents:
+  - id: jwt_login_v1_auth_jwt_login_post
+    intent: Log in with email and password
+    question: How do I log in to Vijil with my email and password?
+  - id: jwt_logout_v1_auth_jwt_logout_post
+    intent: Log out and clear the cookie
+    question: How do I log out so my JWT cookie is cleared?
+  - id: get_current_user_info_v1_auth_users_me_get
+    intent: Get the logged-in user's info
+    question: What information is stored for the user I'm logged in as?
+  - id: jwt_refresh_v1_auth_jwt_refresh_post
+    intent: Refresh my JWT token
+    question: How do I get a new JWT token when mine expired?
+  - id: change_password_v1_auth_change_password_post
+    intent: Change my password
+    question: How do I change my password?
+  - id: create_user_v1_users__post
+    intent: Add a user to a team
+    question: How do I add a new user to a team?
+  - id: get_user_v1_users__get
+    intent: Find a user by email
+    question: How do I look up a user's account from their email?
+  - id: get_current_user_v1_users_me_get
+    intent: Get my own user profile
+    question: What are my own user details?
+  phrasing_ops: 15
   slug: vijil-teams-api
 artifact_total: 44
 collections:
@@ -180,7 +314,7 @@ common:
   url: plans/vijil-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/vijil/capabilities/vijil-capability-edges.yml
-  title: ''
+  title: Vijil Business Capability Map
   type: CapabilityMap
   url: capabilities/vijil-capability-edges.yml
 - group: start
@@ -233,7 +367,7 @@ common:
   type: Compliance
   url: https://vijil.ai/policies/trust-center
 - group: build
-  title: ''
+  title: Hugging Face (open models)
   type: SourceCode
   url: https://huggingface.co/vijil
 - group: build
@@ -302,17 +436,17 @@ common:
   url: overlays/vijil-openapi-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/vijil/skills/vijil-evaluate-agent-trust.md
-  title: ''
+  title: Evaluate an agent's trust score with Vijil
   type: AgentSkill
   url: skills/vijil-evaluate-agent-trust.md
 - group: agent
   href: https://artifacts.apis.io/vijil/skills/vijil-protect-agent-dome.md
-  title: ''
+  title: Protect an agent at runtime with Vijil Dome
   type: AgentSkill
   url: skills/vijil-protect-agent-dome.md
 - group: agent
   href: https://artifacts.apis.io/vijil/skills/vijil-red-team-campaign.md
-  title: ''
+  title: Run an adversarial red-team campaign with Vijil
   type: AgentSkill
   url: skills/vijil-red-team-campaign.md
 - group: agent
@@ -390,7 +524,7 @@ plans:
 - name: Vijil Plans Pricing
   plan_count: 3
   slug: vijil-plans-pricing
-random_paper: 10
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -406,24 +540,24 @@ rules:
   slug: vijil-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.16
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 22.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 57.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.39
+    uncapped: 57.76
   coverage:
     artifact_dirs: 37
     catalog_earned: 53.5
@@ -431,7 +565,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.6
   facets:
     access_clarity: 93.6
     contract_governance: 18.2
@@ -439,7 +573,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 71.7
     operational_transparency: 11.9
-  previous_composite: 60.3
+  previous_composite: 60.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -455,13 +589,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/vijil/vijil-2026-08-17T082750.png
 security:
 - kind: authentication

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 1
@@ -1155,7 +1159,7 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/fortify/capabilities/fortify-capability-edges.yml
-  title: ''
+  title: Fortify Business Capability Map
   type: CapabilityMap
   url: capabilities/fortify-capability-edges.yml
 - group: build
@@ -1272,7 +1276,7 @@ common:
   type: JSONSchema
   url: json-schema/fortify-project-version-schema.json
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/fortify/skills
 - group: other
@@ -1634,7 +1638,7 @@ plans:
 - name: Fortify Plans Pricing
   plan_count: 0
   slug: fortify-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Fortify Rate Limits
@@ -1665,14 +1669,14 @@ rules:
   slug: fortify-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 58.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1682,7 +1686,7 @@ score:
       weight: 0.1
     base: 56.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.46
+    uncapped: 58.7
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.8
@@ -1703,7 +1707,7 @@ score:
     countries:
     - canada
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.3
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1719,9 +1723,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

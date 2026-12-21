@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -57,107 +61,107 @@ common:
   type: DomainSecurity
   url: security/dzone-domain-security.yml
 - group: company
-  title: ''
+  title: DZone Website
   type: Website
   url: https://dzone.com/
 - group: company
-  title: ''
+  title: About DZone
   type: About
   url: https://dzone.com/pages/about
 - group: other
-  title: ''
+  title: Contribute to DZone
   type: Contributing
   url: https://dzone.com/pages/contribute
 - group: docs
-  title: ''
+  title: Article Submission Guidelines
   type: Guidelines
   url: https://dzone.com/articles/dzones-article-submission-guidelines
 - group: company
-  title: ''
+  title: Most Valuable Blogger (MVB) Program
   type: Partners
   url: https://dzone.com/pages/mvb
 - group: other
-  title: ''
+  title: Advertise with DZone
   type: Advertising
   url: https://advertise.dzone.com/
 - group: other
-  title: ''
+  title: Advertising Solutions
   type: Advertising
   url: https://advertise.dzone.com/solutions/
 - group: other
-  title: ''
+  title: RSS Feeds
   type: RSS
   url: https://dzone.com/pages/feeds
 - group: other
-  title: ''
+  title: DZone Main RSS Feed
   type: RSS
   url: https://feeds.dzone.com/home
 - group: other
-  title: ''
+  title: Java Zone RSS Feed
   type: RSS
   url: https://feeds.dzone.com/java
 - group: other
-  title: ''
+  title: Cloud Architecture RSS Feed
   type: RSS
   url: https://feeds.dzone.com/cloud-architecture
 - group: other
-  title: ''
+  title: Integration Zone RSS Feed
   type: RSS
   url: https://feeds.dzone.com/integration
 - group: other
-  title: ''
+  title: Data Zone RSS Feed
   type: RSS
   url: https://feeds.dzone.com/data
 - group: other
-  title: ''
+  title: Containers Zone RSS Feed
   type: RSS
   url: https://feeds.dzone.com/containers
 - group: other
-  title: ''
+  title: Microservices Zone RSS Feed
   type: RSS
   url: https://feeds.dzone.com/microservices
 - group: other
-  title: ''
+  title: JavaScript Zone RSS Feed
   type: RSS
   url: https://feeds.dzone.com/javascript
 - group: other
-  title: ''
+  title: Open Source Zone RSS Feed
   type: RSS
   url: https://feeds.dzone.com/open-source
 - group: other
-  title: ''
+  title: Performance Zone RSS Feed
   type: RSS
   url: https://feeds.dzone.com/performance
 - group: other
-  title: ''
+  title: Deployment Zone RSS Feed
   type: RSS
   url: https://feeds.dzone.com/deployment
 - group: other
-  title: ''
+  title: Monitoring and Observability Zone RSS Feed
   type: RSS
   url: https://feeds.dzone.com/monitoring-and-observability
 - group: docs
-  title: ''
+  title: Refcards
   type: Documentation
   url: https://dzone.com/refcardz
 - group: docs
-  title: ''
+  title: Research Guides
   type: Documentation
   url: https://dzone.com/guides
 - group: operate
-  title: ''
+  title: Writers Zone
   type: Community
   url: https://dzone.com/writers-zone
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://dzone.com/pages/privacy
 - group: commercial
-  title: ''
+  title: GDPR FAQ
   type: TermsOfService
   url: https://dzone.com/pages/gdpr/faq
 - group: company
-  title: ''
+  title: DZone on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/dzone
 description: DZone is one of the world's largest online communities and a leading publisher of knowledge resources for software engineering professionals. Founded in 1997 with roots in Javalobby, DZone reaches millions of developers each month with articles, tutorials, research guides, and Refcards covering topics including cloud architecture, Java, JavaScript, microservices, containers, data, DevOps, AI, and more.
@@ -171,21 +175,21 @@ overview: 'DZone is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   DZone''s developer surface includes documentation and 27 more developer resources.'
-random_paper: 12
+random_paper: 24
 score:
   band: emerging
-  composite: 12.9
+  composite: 13.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 0.84
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 20.7
       weight: 0.15
     base: 12.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.93
+    uncapped: 13.1
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -193,7 +197,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -201,16 +205,16 @@ score:
     developer_ergonomics: 14.0
     discoverability: 48.2
     operational_transparency: 9.5
-  previous_composite: 13.0
+  previous_composite: 12.9
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

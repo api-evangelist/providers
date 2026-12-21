@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-12-12'
+  score: 59.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -184,7 +188,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/mrscraper/capabilities/mrscraper-capability-edges.yml
-  title: ''
+  title: MrScraper Business Capability Map
   type: CapabilityMap
   url: capabilities/mrscraper-capability-edges.yml
 - group: start
@@ -387,6 +391,10 @@ common:
   title: ''
   type: Login
   url: https://app.mrscraper.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://mrscraper.com/integrations
 - group: commercial
   href: https://artifacts.apis.io/mrscraper/terms/mrscraper-terms-of-service.yml
   title: ''
@@ -403,43 +411,43 @@ common:
   type: Attestations
   url: compliance/mrscraper-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mrscraper-com/mrscraper-gemini-cli-extension
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mrscraper-com/mrscraper-antigravity-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mrscraper-com/mrscraper-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mrscraper-com/mrscraper-copilot-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mrscraper-com/mrscraper-kiro-power
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mrscraper-com/mrscraper-goose
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mrscraper-com/mrscraper-opencode-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mrscraper-com/mrscraper-grok-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mrscraper-com/mrscraper-cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mrscraper-com/mrscraper-chatgpt-plugin
 created: '2026-10-07'
@@ -498,7 +506,7 @@ overview: 'MrScraper publishes 2 API contracts, indexed on the [APIs.io](https:/
   The MrScraper catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  MrScraper''s developer surface includes CLI, changelog, authentication, API reference, engineering blog, documentation, getting-started guide, and 50 more developer resources.'
+  MrScraper''s developer surface includes CLI, changelog, authentication, API reference, engineering blog, documentation, getting-started guide, and 51 more developer resources.'
 plans:
 - name: MrScraper Plans Pricing
   plan_count: 4
@@ -506,7 +514,7 @@ plans:
 - name: MrScraper Price Estimates
   plan_count: 0
   slug: mrscraper-price-estimates
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: MrScraper Rate Limits
@@ -531,14 +539,14 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 68.6
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.79
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 33.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -546,9 +554,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.62
+    base: 66.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.64
+    uncapped: 68.75
   coverage:
     artifact_dirs: 43
     catalog_earned: 89.8
@@ -556,11 +564,11 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
-    contract_quality: 50.3
+    contract_quality: 50.5
     developer_ergonomics: 74.4
     discoverability: 75.0
     operational_transparency: 66.7
@@ -570,7 +578,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 70.4
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -586,9 +594,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -602,7 +610,7 @@ security:
 - kind: domain-security
   name: MrScraper Domain Security
   slug: mrscraper-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
   name: MrScraper Trust Center
   slug: mrscraper-trust-center

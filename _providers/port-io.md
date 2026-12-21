@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-12-12'
+  score: 35.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 0
@@ -216,7 +220,7 @@ apis:
   description: The Workflows API from Port, for workflows.
   name: Port Workflows API
   slug: port-io-workflows-api
-artifact_total: 58
+artifact_total: 72
 collections:
 - collection_type: open
   name: Port REST Blueprints API
@@ -228,6 +232,11 @@ collections:
   name: Port REST API
   slug: open-port-io
 common:
+- group: agent
+  href: https://artifacts.apis.io/port-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/port-io/rules/port-io-rules.yml
   title: ''
@@ -333,7 +342,7 @@ common:
   url: https://docs.port.io/api-reference/port-api/
 - group: other
   href: https://artifacts.apis.io/port-io/capabilities/port-io-capability-edges.yml
-  title: ''
+  title: Port Business Capability Map
   type: CapabilityMap
   url: capabilities/port-io-capability-edges.yml
 - group: docs
@@ -357,7 +366,7 @@ common:
   type: ContributionGuide
   url: https://github.com/port-labs/ocean/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/port-labs/ocean/blob/main/LICENSE
 - group: agent
@@ -425,6 +434,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/port-io-compliance.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Docs are rendered via Docusaurus JavaScript and no OpenAPI spec was discoverable despite probing common endpoints.
+  evidence:
+  - status: 404
+    url: https://api.port.io/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: Port is an Internal Developer Portal built around an API-first software catalog, customizable blueprints and entities, self-service actions, and scorecards. Platform teams model their own domain (services, environments, pipelines, AI agents, cloud resources) as blueprints, ingest data from integrations (GitHub, GitLab, AWS, Azure, GCP, Kubernetes, Datadog, PagerDuty, Snyk, ServiceNow), and expose developer workflows as self-service actions backed by GitHub Actions, GitLab pipelines, Jenkins, Argo, or webhooks. Everything in Port - blueprints, entities, actions, runs, scorecards, integrations, pages, webhooks, AI agents - is reachable via the public REST API.
 finops:
@@ -437,6 +454,15 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/port-io.png
 json_schemas:
+- name: api.GetLogsResponse
+  property_count: 3
+  slug: port-io-api-get-logs-response
+- name: createAndGetPluginUploadUrlResponse
+  property_count: 2
+  slug: port-io-create-and-get-plugin-upload-url-response
+- name: createWorkflowBodyInput
+  property_count: 9
+  slug: port-io-create-workflow-body-input
 - name: Entities query
   property_count: 2
   slug: port-io-def-1
@@ -461,6 +487,36 @@ json_schemas:
 - name: Entities query
   property_count: 2
   slug: port-io-docs-e12114b533d7eb4d-schema1
+- name: finalizePluginUploadBodyInput
+  property_count: 4
+  slug: port-io-finalize-plugin-upload-body-input
+- name: getPluginByIdentifierResponse
+  property_count: 2
+  slug: port-io-get-plugin-by-identifier-response
+- name: listPluginsResponse
+  property_count: 2
+  slug: port-io-list-plugins-response
+- name: updatePluginMetadataBodyInput
+  property_count: 3
+  slug: port-io-update-plugin-metadata-body-input
+- name: updatePluginMetadataResponse
+  property_count: 2
+  slug: port-io-update-plugin-metadata-response
+- name: updateWorkflowBodyInput
+  property_count: 9
+  slug: port-io-update-workflow-body-input
+- name: userInputs
+  property_count: 6
+  slug: port-io-user-inputs
+- name: workflowRunListItem
+  property_count: 13
+  slug: port-io-workflow-run-list-item
+- name: workflowRun
+  property_count: 14
+  slug: port-io-workflow-run
+- name: workflow
+  property_count: 15
+  slug: port-io-workflow
 jsonld:
 - class_count: 94
   name: Port Io Context
@@ -477,12 +533,12 @@ overview: 'Port publishes 3 API contracts, indexed on the [APIs.io](https://apis
   The Port catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Port''s developer surface includes support, pricing, engineering blog, getting-started guide, API reference, authentication, documentation, and 37 more developer resources.'
+  Port''s developer surface includes support, pricing, engineering blog, getting-started guide, API reference, authentication, documentation, and 38 more developer resources.'
 plans:
 - name: Port Plans Pricing
   plan_count: 1
   slug: port-io-plans-pricing
-random_paper: 14
+random_paper: 34
 rate_limits:
 - limit_count: 2
   name: Port Rate Limits
@@ -495,26 +551,26 @@ rules:
   name: Port API Rules
   rule_count: 55
   severity_counts:
-    error: 34
+    error: 36
     hint: 0
-    info: 5
-    warn: 16
+    info: 6
+    warn: 13
   slug: port-io-rules
 score:
   band: exemplar
-  composite: 68.0
+  composite: 68.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: base
-      contribution: 2.7
+      contribution: 1.61
       facet: open_source
-      score: 85.0
+      score: 76.0
       weight: 0.1
     - against: peer mean
       contribution: 4.29
@@ -522,46 +578,47 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 57.98
+    base: 59.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.01
+    uncapped: 68.92
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 69.8
     catalog_earned_first_party: 0.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 23.7
+  delta: 0.9
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 75.6
-    developer_ergonomics: 55.8
+    contract_quality: 78.4
+    developer_ergonomics: 62.1
     discoverability: 91.1
     operational_transparency: 52.4
   open_source:
     applies: true
-    score: 85.0
-  previous_composite: 44.3
+    score: 76.0
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
+      marker_coverage: 95.8
       total: 24
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 50.0
@@ -583,6 +640,10 @@ security:
   name: Port Trust Center
   slug: port-io-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 1
+skills:
+- name: get-apps
+  slug: port-io-get-apps
 slug: port-io
 tags:
 - Internal Developer Portal

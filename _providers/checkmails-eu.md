@@ -16,39 +16,44 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-12-12'
+  score: 48.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -214,6 +219,10 @@ common:
   title: ''
   type: SubProcessors
   url: https://checkmails.eu/subprocessors
+- group: build
+  title: ''
+  type: Integrations
+  url: https://checkmails.eu/odoo
 - group: commercial
   href: https://artifacts.apis.io/checkmails-eu/terms/checkmails-eu-terms-of-service.yml
   title: ''
@@ -261,12 +270,12 @@ overview: 'checkmails publishes 1 API contract, indexed on the [APIs.io](https:/
   The checkmails catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  checkmails'' developer surface includes authentication, documentation, pricing, signup flow, legal docs, and 28 more developer resources.'
+  checkmails'' developer surface includes authentication, documentation, pricing, signup flow, legal docs, and 29 more developer resources.'
 plans:
 - name: checkmails Plans Pricing
   plan_count: 6
   slug: checkmails-eu-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: checkmails Rate Limits
@@ -286,14 +295,14 @@ rules:
   slug: checkmails-eu-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -303,7 +312,7 @@ score:
       weight: 0.1
     base: 50.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.24
+    uncapped: 51.38
   coverage:
     artifact_dirs: 31
     catalog_earned: 80.2
@@ -311,7 +320,7 @@ score:
     catalog_gap: 34.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.2
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
@@ -330,7 +339,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.2
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,9 +354,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

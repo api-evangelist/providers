@@ -31,108 +31,311 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Affiliates API from Getty Images — 2 operation(s) for affiliates.
   name: Getty Images Affiliates API
+  phrasing_intents:
+  - id: getV3AffiliatesSearchImages
+    intent: Search affiliate images
+    question: How do I find stock photos for an affiliate site?
+  - id: getV3AffiliatesSearchVideos
+    intent: Search affiliate videos
+    question: How do I find stock videos for an affiliate site?
+  phrasing_ops: 2
   slug: getty-images-affiliates-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Ai API from Getty Images — 17 operation(s) for ai.
   name: Getty Images Ai API
+  phrasing_intents:
+  - id: postV3AiImageGenerations
+    intent: Generate images from a text prompt
+    question: How do I generate a new image from a text prompt?
+  - id: getV3AiImageGenerationsByGenerationRequestId
+    intent: Get images from a completed generation request
+    question: Where do I get the images after a generation request finishes?
+  - id: postV3AiImageGenerationsByGenerationRequestIdImagesByIndexVariations
+    intent: Generate variations of a generated image
+    question: Can I create variations of an image I already generated?
+  - id: postBetaAiFileRegistrations
+    intent: Register a file for image generation
+    question: How do I register a file I uploaded so I can use it in image generation?
+  - id: getBetaAiFileRegistrationsByFileRegistrationId
+    intent: Get a registered file's details
+    question: What details were stored when I registered a file?
+  - id: postV3AiImageGenerationsRefine
+    intent: Refine a creative image with a prompt and mask
+    question: How do I edit content inside a creative image with a prompt and mask?
+  - id: postV3AiImageGenerationsExtend
+    intent: Extend a creative image beyond its borders
+    question: Can I extend a creative image so it fills more of the frame?
+  - id: postV3AiImageGenerationsBackgroundRemoval
+    intent: Remove the background from a creative image
+    question: How do I remove the background from a creative image?
+  phrasing_ops: 18
   slug: getty-images-ai-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Artists API from Getty Images — 2 operation(s) for artists.
   name: Getty Images Artists API
+  phrasing_intents:
+  - id: getV3ArtistsImages
+    intent: Search a photographer's images
+    question: How do I find the photos taken by a particular photographer?
+  - id: getV3ArtistsVideos
+    intent: Search a photographer's videos
+    question: How do I find the videos a photographer has shot?
+  phrasing_ops: 2
   slug: getty-images-artists-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Assets API from Getty Images — 8 operation(s) for assets.
   name: Getty Images Assets API
+  phrasing_intents:
+  - id: putV3AssetChangesChangeSets
+    intent: Get asset change notifications
+    question: How do I get notified about new, updated or deleted assets for my channel?
+  - id: deleteV3AssetChangesChangeSetsByChangeSetId
+    intent: Confirm asset change notifications
+    question: How do I acknowledge receipt of asset change notifications?
+  - id: getV3AssetChangesChannels
+    intent: List asset change notification channels
+    question: Which channels can I receive asset change notifications for?
+  - id: postV3AssetLicensingByAssetId
+    intent: License an asset with iStock credits
+    question: How do I license an asset using my iStock credits?
+  - id: getV3AssetManagementAssetsSendEvents
+    intent: Get asset management send events
+    question: What asset management events have been sent for my account?
+  phrasing_ops: 5
   slug: getty-images-assets-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Boards API from Getty Images — 6 operation(s) for boards.
   name: Getty Images Boards API
+  phrasing_intents:
+  - id: getV3Boards
+    intent: List my boards
+    question: Which boards have I been invited to as an editor?
+  - id: postV3Boards
+    intent: Create a board
+    question: How do I create a new board to organize images?
+  - id: getV3BoardsByBoardId
+    intent: Get a board's assets and metadata
+    question: What images are on a particular board?
+  - id: deleteV3BoardsByBoardId
+    intent: Delete a board
+    question: How do I delete a board I no longer need?
+  - id: putV3BoardsByBoardId
+    intent: Rename or edit a board
+    question: How do I rename an existing board?
+  - id: putV3BoardsByBoardIdAssets
+    intent: Add several images to a board
+    question: How do I add multiple images to a board at once?
+  - id: deleteV3BoardsByBoardIdAssets
+    intent: Remove several images from a board
+    question: How do I remove specific images from a board?
+  - id: putV3BoardsByBoardIdAssetsByAssetId
+    intent: Add one image to a board
+    question: How do I add a single image to a board?
+  phrasing_ops: 14
   slug: getty-images-boards-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Collections API from Getty Images — 1 operation(s) for collections.
   name: Getty Images Collections API
+  phrasing_intents:
+  - id: getV3Collections
+    intent: List collections on my account
+    question: Which image collections are available to my Getty Images account?
+  phrasing_ops: 1
   slug: getty-images-collections-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Countries API from Getty Images — 1 operation(s) for countries.
   name: Getty Images Countries API
+  phrasing_intents:
+  - id: getV3Countries
+    intent: List countries with codes
+    question: Which countries and their two-letter codes does Getty Images support?
+  phrasing_ops: 1
   slug: getty-images-countries-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Customers API from Getty Images — 1 operation(s) for customers.
   name: Getty Images Customers API
+  phrasing_intents:
+  - id: getV3CustomersCurrent
+    intent: Get the current authenticated user's name
+    question: What first, middle and last name does the authenticated user have?
+  phrasing_ops: 1
   slug: getty-images-customers-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Downloads API from Getty Images — 5 operation(s) for downloads.
   name: Getty Images Downloads API
+  phrasing_intents:
+  - id: getV3Downloads
+    intent: List my downloaded assets
+    question: Which images and videos have I downloaded?
+  - id: postV3DownloadsImagesById
+    intent: Download an image
+    question: How do I download a licensed image?
+  - id: postV3DownloadsVideosById
+    intent: Download a video
+    question: How do I download a licensed video?
+  phrasing_ops: 3
   slug: getty-images-downloads-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Events API from Getty Images — 4 operation(s) for events.
   name: Getty Images Events API
+  phrasing_intents:
+  - id: getV3Events
+    intent: Get metadata for several events
+    question: Can I fetch the full metadata for a list of events at once?
+  - id: getV3EventsById
+    intent: Get metadata for one event
+    question: What details are returned for a single event?
+  phrasing_ops: 2
   slug: getty-images-events-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Images API from Getty Images — 15 operation(s) for images.
   name: Getty Images API
+  phrasing_intents:
+  - id: getV3Images
+    intent: Get metadata for several images at once
+    question: Can I fetch the metadata for a batch of image IDs in one call?
+  - id: getV3ImagesById
+    intent: Get metadata for one image
+    question: How do I look up the metadata for a single image?
+  - id: getV3ImagesByIdDownloadhistory
+    intent: See who in my company downloaded an image
+    question: Can I see the download history of an image across my whole company?
+  - id: getV3ImagesByIdSameSeries
+    intent: Find other images from the same shoot
+    question: Which other images were shot in the same series as this one?
+  - id: getV3ImagesByIdSimilar
+    intent: Find images similar to one
+    question: Can I find images similar to a given asset?
+  phrasing_ops: 5
   slug: getty-images-images-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Orders API from Getty Images — 1 operation(s) for orders.
   name: Getty Images Orders API
+  phrasing_intents:
+  - id: getV3OrdersById
+    intent: Get an order's metadata
+    question: How do I look up the details of an order by its ID?
+  phrasing_ops: 1
   slug: getty-images-orders-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Products API from Getty Images — 1 operation(s) for products.
   name: Getty Images Products API
+  phrasing_intents:
+  - id: getV3Products
+    intent: List products available to my account
+    question: Which products can I license through my Getty Images account?
+  phrasing_ops: 1
   slug: getty-images-products-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Purchased API from Getty Images — 1 operation(s) for purchased.
   name: Getty Images Purchased API
+  phrasing_intents:
+  - id: getV3PurchasedAssets
+    intent: List previously purchased images and video
+    question: Which images and videos have I purchased on Getty?
+  phrasing_ops: 1
   slug: getty-images-purchased-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Search API from Getty Images — 11 operation(s) for search.
   name: Getty Images Search API
+  phrasing_intents:
+  - id: getV3SearchEvents
+    intent: Search news, sports and entertainment events
+    question: Which events have Getty Images coverage for a given phrase?
+  - id: getV3SearchImagesCreative
+    intent: Search creative stock images
+    question: How do I find royalty-free photos by keyword?
+  - id: getV3SearchImagesCreativeByImage
+    intent: Find creative images similar to a photo
+    question: Can I upload an image and find similar creative photos?
+  - id: getV3SearchImagesEditorial
+    intent: Search editorial stock images
+    question: How do I find photos of a celebrity or event for a news story?
+  - id: getV3SearchVideosCreative
+    intent: Search creative stock video
+    question: How do I find royalty-free video clips of a location?
+  - id: getV3SearchVideosCreativeByImage
+    intent: Find creative videos similar to a frame
+    question: Can I upload a frame grab and find similar creative videos?
+  - id: getV3SearchVideosEditorial
+    intent: Search editorial video clips
+    question: How do I find news or sports video clips of a person?
+  - id: putV3SearchByImageUploadsByFileName
+    intent: Upload an image for search by image
+    question: How do I upload a photo before searching similar creative images?
+  phrasing_ops: 9
   slug: getty-images-search-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Usage API from Getty Images — 1 operation(s) for usage.
   name: Getty Images Usage API
+  phrasing_intents:
+  - id: putV3UsageBatchesById
+    intent: Report usage for a batch of assets
+    question: How do I report how many times a set of assets were used?
+  phrasing_ops: 1
   slug: getty-images-usage-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Videos API from Getty Images — 11 operation(s) for videos.
   name: Getty Images Videos API
+  phrasing_intents:
+  - id: getV3Videos
+    intent: Get metadata for several videos at once
+    question: Can I fetch detailed metadata for a batch of video IDs in one call?
+  - id: getV3VideosById
+    intent: Get metadata for one video
+    question: How do I get the full details of a single video by its ID?
+  - id: getV3VideosByIdDownloadhistory
+    intent: See a customer's download history for a video
+    question: Which users in my company have downloaded a particular video?
+  - id: getV3VideosByIdSameSeries
+    intent: Find other videos from the same series
+    question: Which other videos come from the same shoot as this one?
+  - id: getV3VideosByIdSimilar
+    intent: Find videos similar to one
+    question: What videos are similar to a given video?
+  phrasing_ops: 5
   slug: getty-images-videos-api
 - description: The Downloads API from Getty Images — 1 operation(s) for downloads.
   name: Getty Images Downloads API
@@ -159,31 +362,91 @@ apis:
   baseurl_source: declared
   description: The AffiliateSearch API from Getty Images — 2 operation(s) for affiliatesearch.
   name: Getty Images Affiliate Search API
+  phrasing_intents:
+  - id: getV3AffiliatesSearchImages
+    intent: Search affiliate images
+    question: How do I find royalty-free images for my website through the affiliate program?
+  - id: getV3AffiliatesSearchVideos
+    intent: Search affiliate videos
+    question: How do I find royalty-free videos for my website through the affiliate program?
+  phrasing_ops: 2
   slug: getty-images-affiliatesearch-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The AiGenerator API from Getty Images — 19 operation(s) for aigenerator.
   name: Getty Images AI Generator API
+  phrasing_intents:
+  - id: postV3AiImageGenerations
+    intent: Generate images from a text prompt
+    question: How do I generate a set of AI images from a text prompt?
+  - id: getV3AiImageGenerationsByGenerationRequestId
+    intent: Get images from a completed generation request
+    question: How do I retrieve the images a generation request produced?
+  - id: postV3AiImageGenerationsByGenerationRequestIdImagesByIndexVariations
+    intent: Generate variations of a generated image
+    question: Can I create variations of an image I already generated?
+  - id: postV3AiFileRegistrations
+    intent: Register a file for image generation
+    question: How do I register an uploaded image so I can use it as a reference?
+  - id: getV3AiFileRegistrations
+    intent: List registered files for image generation
+    question: Which files have I registered for image generation?
+  - id: getV3AiFileRegistrationsByFileRegistrationId
+    intent: Get a registered file
+    question: What details are stored for one registered file?
+  - id: deleteV3AiFileRegistrationsByFileRegistrationId
+    intent: Archive a registered file
+    question: How do I archive a file I no longer want to use for generation?
+  - id: postV3AiImageGenerationsRefine
+    intent: Refine an image with a prompt and mask
+    question: Can I edit a generated image with a prompt and a mask?
+  phrasing_ops: 22
   slug: getty-images-aigenerator-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The AssetChanges API from Getty Images — 3 operation(s) for assetchanges.
   name: Getty Images Asset Changes API
+  phrasing_intents:
+  - id: putV3AssetChangesChangeSets
+    intent: Get asset change notifications
+    question: How do I pull new, updated or deleted asset notifications for my channel?
+  - id: deleteV3AssetChangesChangeSetsByChangeSetId
+    intent: Confirm asset change notifications
+    question: How do I acknowledge I've received asset change notifications?
+  - id: getV3AssetChangesChannels
+    intent: List asset change notification channels
+    question: Which channels receive asset change notifications?
+  phrasing_ops: 3
   slug: getty-images-assetchanges-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The AssetLicensing API from Getty Images — 1 operation(s) for assetlicensing.
   name: Getty Images Asset Licensing API
+  phrasing_intents:
+  - id: postV3AssetLicensingByAssetId
+    intent: Buy extended licenses for an asset with iStock credits
+    question: How do I buy an extended license for an image using my iStock credits?
+  phrasing_ops: 1
   slug: getty-images-assetlicensing-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The ImageMatch API from Getty Images — 1 operation(s) for imagematch.
   name: Getty Images Image Match API
+  phrasing_intents:
+  - id: getV3ImageMatchSearch
+    intent: Find a matching image in the catalog
+    question: Can I check whether a given image already exists in the Getty Images catalog?
+  phrasing_ops: 1
   slug: getty-images-imagematch-api
 - baseURL: https://api.gettyimages.com
   baseurl_source: declared
   description: The Purchases API from Getty Images — 1 operation(s) for purchases.
   name: Getty Images Purchases API
+  phrasing_intents:
+  - id: getV3PurchasedAssets
+    intent: List previously purchased images and video
+    question: Which images and videos have I bought before?
+  phrasing_ops: 1
   slug: getty-images-purchases-api
 artifact_total: 94
 collections:
@@ -539,7 +802,7 @@ common:
   url: authentication/getty-images-authentication.yml
 - group: other
   href: https://artifacts.apis.io/getty-images/capabilities/getty-images-capability-edges.yml
-  title: ''
+  title: Getty Images Business Capability Map
   type: CapabilityMap
   url: capabilities/getty-images-capability-edges.yml
 - group: auth
@@ -574,7 +837,7 @@ common:
   url: https://developer.gettyimages.com/
 - group: docs
   href: https://artifacts.apis.io/getty-images/openapi/_original/getty-images-swagger-v3-openapi.json
-  title: ''
+  title: Getty Images API v3 — provider-published OpenAPI 3.0.4 (harvested verbatim)
   type: OpenAPI
   url: openapi/_original/getty-images-swagger-v3-openapi.json
 - group: docs
@@ -763,7 +1026,7 @@ plans:
 - name: Getty Images Plans Pricing
   plan_count: 0
   slug: getty-images-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 3
   name: Getty Images Rate Limits
@@ -788,14 +1051,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 55.7
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.49
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -805,7 +1068,7 @@ score:
       weight: 0.1
     base: 53.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.66
+    uncapped: 55.83
   coverage:
     artifact_dirs: 40
     catalog_earned: 58.9
@@ -813,7 +1076,7 @@ score:
     catalog_gap: 56.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -821,7 +1084,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 75.0
     operational_transparency: 66.7
-  previous_composite: 55.9
+  previous_composite: 55.7
   provenance:
     conformance: first-party
     contracts:
@@ -836,9 +1099,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

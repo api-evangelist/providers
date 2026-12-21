@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Robot Web Services is the canonical REST/HTTP(S) API exposed by ABB OmniCore (RobotWare 7) and IRC5 controllers. It provides programmatic access to RAPID program data and execution, IO signals, motion
@@ -125,51 +129,51 @@ common:
   type: Portal
   url: https://new.abb.com/products/robotics
 - group: start
-  title: ''
+  title: ABB Developer Center
   type: Portal
   url: https://developercenter.robotstudio.com/
 - group: docs
-  title: ''
+  title: ABB Developer Center - RWS
   type: Documentation
   url: https://developercenter.robotstudio.com/api/rwsApi/
 - group: docs
-  title: ''
+  title: ABB Developer Center - PC SDK
   type: Documentation
   url: https://developercenter.robotstudio.com/api/pcsdk/
 - group: docs
-  title: ''
+  title: ABB Developer Center - RobotStudio SDK
   type: Documentation
   url: https://developercenter.robotstudio.com/api/robotstudio/index.html
 - group: operate
-  title: ''
+  title: ABB Robotics User Forums
   type: Forums
   url: https://forums.robotstudio.com/
 - group: operate
-  title: ''
+  title: ABB Robotics Community
   type: Forums
   url: https://tech-community.robotics.abb.com/
 - group: other
-  title: ''
+  title: OmniCore Controllers
   type: Product
   url: https://new.abb.com/products/robotics/controllers/omnicore
 - group: other
-  title: ''
+  title: RobotStudio Suite
   type: Product
   url: https://new.abb.com/products/robotics/software-and-digital/robotstudio
 - group: other
-  title: ''
+  title: RobotStudio Cloud
   type: Product
   url: https://new.abb.com/products/robotics/software-and-digital/robotstudio/robotstudio-cloud
 - group: other
-  title: ''
+  title: Industrial Robots
   type: Product
   url: https://new.abb.com/products/robotics/industrial-robots
 - group: other
-  title: ''
+  title: Collaborative Robots
   type: Product
   url: https://new.abb.com/products/robotics/collaborative-robots
 - group: other
-  title: ''
+  title: Autonomous Mobile Robots
   type: Product
   url: https://new.abb.com/products/robotics/autonomous-mobile-robots
 - group: other
@@ -181,43 +185,43 @@ common:
   type: GitHubOrganization
   url: https://github.com/ABB-Robotics
 - group: build
-  title: ''
+  title: PC SDK
   type: SDKs
   url: https://developercenter.robotstudio.com/api/pcsdk/
 - group: build
-  title: ''
+  title: RobotStudio SDK
   type: SDKs
   url: https://developercenter.robotstudio.com/api/robotstudio/index.html
 - group: build
-  title: ''
+  title: abb_librws (ROS-Industrial C++)
   type: SDKs
   url: https://github.com/ros-industrial/abb_librws
 - group: build
-  title: ''
+  title: abb_libegm (ROS-Industrial C++ EGM)
   type: SDKs
   url: https://github.com/ros-industrial/abb_libegm
 - group: build
-  title: ''
+  title: abb_robot_client (Python)
   type: SDKs
   url: https://abb-robot-client.readthedocs.io/
 - group: build
-  title: ''
+  title: A3br (AR/PLC library for RWS)
   type: SDKs
   url: https://github.com/loupeteam/A3br
 - group: docs
-  title: ''
+  title: OmniCore Application Manual
   type: Documentation
   url: https://search.abb.com/library/Download.aspx?DocumentID=3HAC066554-001&LanguageCode=en&DocumentPartId=&Action=Launch
 - group: docs
-  title: ''
+  title: OmniCore Robot User Documentation (RobotWare 7)
   type: Documentation
   url: https://search.abb.com/library/Download.aspx?DocumentID=3HAC065042-001&LanguageCode=en&DocumentPartId=&Action=Launch
 - group: docs
-  title: ''
+  title: OmniCore Integrator Guide
   type: Documentation
   url: https://www.uzivatelskadokumentace.cz/Controllers/OmniCore/en/3HAC065037-001.pdf
 - group: company
-  title: ''
+  title: ABB News Center
   type: Blog
   url: https://new.abb.com/news
 - group: company
@@ -237,7 +241,7 @@ common:
   type: Sustainability
   url: https://global.abb/group/en/sustainability
 - group: commercial
-  title: ''
+  title: ABB Terms of Use
   type: TermsOfService
   url: https://global.abb/group/en/legal/general-terms-of-use
 - group: company
@@ -306,7 +310,7 @@ overview: 'ABB Robotics is listed with 5 APIs on the [APIs.io](https://apis.io/)
 
 
   ABB Robotics'' developer surface includes changelog, getting-started guide, developer portal, documentation, engineering blog, YouTube channel, and 38 more developer resources.'
-random_paper: 3
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -322,18 +326,18 @@ rules:
   slug: abb-robotics-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 30.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -0.68
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 10.6
       weight: 0.15
     base: 31.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.34
+    uncapped: 30.61
   coverage:
     artifact_dirs: 22
     catalog_earned: 64.0
@@ -341,7 +345,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.5
+  delta: 0.3
   facets:
     access_clarity: 8.5
     contract_governance: 31.8
@@ -357,7 +361,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 19.8
+  previous_composite: 30.3
   provenance:
     conformance: derived
     contracts:
@@ -371,10 +375,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

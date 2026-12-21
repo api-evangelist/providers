@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.pathmind.com
@@ -84,7 +88,7 @@ common:
   type: Overlay
   url: overlays/skymind-pathmind-overlay.yaml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/PathmindAI/pathmind-webapp/blob/dev/LICENSE
 - group: company
@@ -167,7 +171,7 @@ overview: 'Pathmind publishes 1 API contract, indexed on the [APIs.io](https://a
 
 
   Pathmind''s developer surface includes documentation, API reference, changelog, and 16 more developer resources.'
-random_paper: 11
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -217,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -233,7 +237,7 @@ security:
 - kind: domain-security
   name: Pathmind Domain Security
   slug: skymind-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 skill_count: 1
 skills:
 - name: Upload an AnyLogic model to Pathmind

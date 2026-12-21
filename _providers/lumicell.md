@@ -1,26 +1,162 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-12-11'
   label: Unknown
-  method: derived
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 0
-created: '2026-12-06'
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/lumicell/llms/lumicell-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lumicell-llms.txt
+- group: other
+  href: https://artifacts.apis.io/lumicell/hosts/lumicell-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lumicell-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/lumicell/vendors/lumicell-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lumicell-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://lumicell.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://lumicell.com/category/press/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/forgeglobal
+- group: auth
+  href: https://artifacts.apis.io/lumicell/security/lumicell-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/lumicell-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://lumicell.com/
+coverage:
+  checked: '2026-12-15'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other contract files were found on api.lumicell.com or lumicell.com despite probing common spec endpoints.
+  evidence:
+  - status: 0
+    url: https://api.lumicell.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-15'
 description: 'Lumicell is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+image: https://lumicell.com/wp-content/uploads/2023/04/Lumicell_CancerCell.jpg
 layout: provider
-modified: '2026-12-06'
+modified: '2026-12-15'
 name: Lumicell
 nav: Providers
 network: true
+overview: Lumicell is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fluorescence Imaging and Cancer Surgery.
 random_paper: 15
+score:
+  band: minimal
+  composite: 4.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.55
+      facet: regulatory
+      mean: 15.1
+      score: 4.8
+      weight: 0.15
+    base: 6.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.71
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 17.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 98.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 4.3
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 39.3
+    operational_transparency: 4.8
+  previous_composite: 0.4
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 4.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Lumicell Domain Security
+  slug: lumicell-domain-security
+  summary_line: TLSv1.3 · DMARC
 slug: lumicell
 tags:
-- Company
+- Fluorescence Imaging
+- Cancer Surgery
+website: https://lumicell.com/
 ---

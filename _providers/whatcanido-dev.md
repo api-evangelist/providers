@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-12-12'
+  score: 19.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for Whatcanido platform enabling AI agents to perform business tasks.
@@ -58,7 +62,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/whatcanido-dev/capabilities/whatcanido-dev-capability-edges.yml
-  title: ''
+  title: Whatcanido Business Capability Map
   type: CapabilityMap
   url: capabilities/whatcanido-dev-capability-edges.yml
 - group: commercial
@@ -231,18 +235,18 @@ rules:
   slug: whatcanido-dev-rules
 score:
   band: thin
-  composite: 36.2
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.04
+      contribution: -0.79
       facet: regulatory
       mean: 15.1
-      score: 8.2
+      score: 9.8
       weight: 0.15
     base: 37.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.19
+    uncapped: 36.43
   coverage:
     artifact_dirs: 18
     catalog_earned: 69.8
@@ -264,7 +268,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.0
+  previous_composite: 36.2
   provenance:
     conformance: derived
     contracts:
@@ -278,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

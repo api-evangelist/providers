@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -73,17 +77,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/honestbank/hosts/honestbank-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/honestbank-hosts.yml
 - group: other
   href: https://artifacts.apis.io/honestbank/vendors/honestbank-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/honestbank-vendors.yml
 - group: commercial
   title: ''
   type: TermsOfService
-  url: https://www.honest.co.id/en/terms-and-conditions
+  url: https://www.honest.co.iden/terms-and-conditions
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -119,45 +123,45 @@ coverage:
   reason: no-developer-program
   state: none
 created: '2026-12-03'
-description: 'Honestbank is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Honestbank is an Indonesian digital banking platform offering a range of financial services including savings accounts, payments, and cash‑back rewards. The company focuses on providing seamless, mobile‑first experiences for consumers and businesses, integrating QRIS, Visa, and other payment methods. While currently the public API documentation is not openly available, Honestbank’s services are built on modern APIs that enable secure transactions and real‑time account management. This profile reflects the company’s public presence and available information as of 2026.
 layout: provider
 modified: '2026-12-03'
 name: Honestbank
 nav: Providers
 network: true
-overview: 'Honestbank is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Cashback, QRIS, Visa, and Indonesia.
+overview: 'Honestbank is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Cashback, QRIS, Visa, Banking, and Indonesia.
 
 
   Honestbank''s developer surface includes engineering blog and 13 more developer resources.'
-random_paper: 5
+random_paper: 29
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 11.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: -0.27
       facet: regulatory
-      mean: 15.1
-      score: 19.6
+      mean: 20.4
+      score: 18.6
       weight: 0.15
-    base: 9.74
+    base: 11.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.41
+    uncapped: 11.26
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 15.0
+    artifact_dirs: 11
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.3
-    discoverability: 46.4
+    discoverability: 64.3
     operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -168,15 +172,15 @@ score:
     - southeast-asia
   previous_composite: 10.4
   provenance:
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    matched_via: tags
+    regime: Banking & Open Finance
+    regime_id: banking_open_finance
+    score: 18.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -197,6 +201,7 @@ tags:
 - Cashback
 - QRIS
 - Visa
+- Banking
 - Indonesia
 website: https://www.honest.co.id/
 ---

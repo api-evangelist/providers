@@ -26,22 +26,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 7
 common:
@@ -50,23 +54,23 @@ common:
   type: Website
   url: https://www.chevron-reg.com
 - group: company
-  title: ''
+  title: Legacy Renewable Energy Group Website
   type: LegacyWebsite
   url: https://www.regi.com
 - group: other
-  title: ''
+  title: Chevron Corporation
   type: ParentCompany
   url: https://www.chevron.com
 - group: other
-  title: ''
+  title: Chevron in API Evangelist Network
   type: ParentCompanyProfile
   url: https://github.com/api-evangelist/chevron
 - group: other
-  title: ''
+  title: Chevron Announces Agreement to Acquire Renewable Energy Group
   type: AcquisitionAnnouncement
   url: https://www.chevron.com/newsroom/2022/q1/chevron-announces-agreement-to-acquire-renewable-energy-group
 - group: other
-  title: ''
+  title: Chevron Completes Acquisition of Renewable Energy Group
   type: AcquisitionClose
   url: https://www.chevron.com/newsroom/2022/q2/chevron-completes-acquisition-of-renewable-energy-group
 - group: other
@@ -90,7 +94,7 @@ common:
   type: LowerCarbonAtChevron
   url: https://www.chevron.com/what-we-do/lower-carbon
 - group: company
-  title: ''
+  title: Chevron Careers
   type: Careers
   url: https://careers.chevron.com/
 - group: company
@@ -102,19 +106,19 @@ common:
   type: WikipediaPage
   url: https://en.wikipedia.org/wiki/Renewable_Energy_Group
 - group: other
-  title: ''
+  title: AcquisitionFacts
   type: AcquisitionFacts
   url: ''
 - group: other
-  title: ''
+  title: ProductLines
   type: ProductLines
   url: ''
 - group: other
-  title: ''
+  title: Feedstocks
   type: Feedstocks
   url: ''
 - group: other
-  title: ''
+  title: DeveloperResources
   type: DeveloperResources
   url: ''
 created: '2026-05-05'
@@ -171,8 +175,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

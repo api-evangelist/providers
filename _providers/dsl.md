@@ -4,6 +4,6 @@ layout: provider
 name: dsl
 nav: Providers
 network: true
-random_paper: 15
+random_paper: 3
 slug: dsl
 ---

@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -28,23 +28,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: false
     idempotency: na
-    markdown_negotiation: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.9
-  scored_at: '2026-12-12'
+  score: 61.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -134,11 +138,24 @@ apis:
   description: The Votes Near Trades API from OQRO — 1 operation(s) for votes near trades.
   name: OQRO Votes Near Trades API
   slug: oqro-io-votes-near-trades-api
-artifact_total: 23
+- description: The primary OQRO API providing disclosures and data.
+  name: OQRO API
+  slug: oqro-io-main-api
+artifact_total: 24
 common:
+- group: agent
+  href: https://artifacts.apis.io/oqro-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/oqro-io/integrations/oqro-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/oqro-io-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/oqro-io/capabilities/oqro-io-capability-edges.yml
-  title: ''
+  title: OQRO Business Capability Map
   type: CapabilityMap
   url: capabilities/oqro-io-capability-edges.yml
 - group: agent
@@ -270,7 +287,7 @@ common:
   type: Login
   url: https://oqro.io/login
 created: '2026-11-20'
-description: OQRO is a free public data service that aggregates US company, fund, congressional, and government disclosures, turning each filing into a plain‑line summary with a link to the official source. It provides insider trades, fund moves, politician trades, federal contracts, lobbying, M&A, and other filings in an accessible, searchable format for the public.
+description: 'Free: insider trades, Congress stock trades, hedge fund 13F holdings and federal contracts for US‑listed companies, each linked to the official filing. OQRO aggregates US company, fund, congressional, and government disclosures, turning each filing into a plain‑line summary with a link to the official source. It provides insider trades, fund moves, politician trades, federal contracts, lobbying, M&A, and other filings in an accessible, searchable format for the public.'
 image: https://oqro.io/opengraph-image?78b45d024353e2b9
 jsonld:
 - class_count: 1
@@ -282,58 +299,58 @@ modified: '2026-11-20'
 name: OQRO
 nav: Providers
 network: true
-overview: 'OQRO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Baskets API, Calendar API, Companies API, and 13 more. Tagged areas include Insider Trades, Politician Trades, Fund Moves, Federal Contracts, and Mergers and Acquisitions.
+overview: 'OQRO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Baskets API, Calendar API, Companies API, and 14 more. Tagged areas include Insider Trades, Politician Trades, Fund Moves, Federal Contracts, and Mergers and Acquisitions.
 
 
   The OQRO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OQRO''s developer surface includes authentication, documentation, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  OQRO''s developer surface includes authentication, documentation, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: OQRO Plans Pricing
-  plan_count: 2
+  plan_count: 3
   slug: oqro-io-plans-pricing
-random_paper: 10
+random_paper: 30
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: OQRO API Rules
-  rule_count: 61
+  rule_count: 67
   severity_counts:
-    error: 58
+    error: 64
     hint: 0
     info: 1
     warn: 2
   slug: oqro-io-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 53.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.48
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 29.8
       weight: 0.15
-    base: 47.56
+    base: 50.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.13
+    uncapped: 52.98
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 55.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 59.3
+    artifact_dirs: 24
+    catalog_earned: 59.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 2.9
   facets:
-    access_clarity: 53.2
+    access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 64.4
-    developer_ergonomics: 32.6
+    developer_ergonomics: 38.8
     discoverability: 85.7
     operational_transparency: 23.8
   needs_work:
@@ -342,7 +359,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.3
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,14 +369,15 @@ score:
       marker_coverage: 0.0
       total: 16
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

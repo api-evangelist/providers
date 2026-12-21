@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Chord's hosted Model Context Protocol server — a remote, OAuth-protected, read-only window into a customer's Chord data warehouse. Fourteen documented tools cover schema search, saved views, prior que
@@ -65,7 +69,7 @@ asyncapis:
   slug: chord-commerce-events
 common:
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/chordcommerce/chord-copilot/blob/main/LICENSE
 - group: auth
@@ -231,6 +235,10 @@ common:
   title: ''
   type: CaseStudies
   url: https://www.chordcommerce.com/resources/case-studies
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.chordcommerce.com/integrations
 - group: company
   title: ''
   type: About
@@ -309,7 +317,7 @@ common:
   type: DataLicense
   url: data-license/chord-commerce-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/chordcommerce/community-skills
 created: '2026-05-25'
@@ -340,7 +348,7 @@ overview: 'Chord is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
   The Chord catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Chord''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, release notes, engineering blog, and 49 more developer resources.'
+  Chord''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, release notes, engineering blog, and 50 more developer resources.'
 plans:
 - name: Chord Plans Pricing
   plan_count: 0
@@ -357,18 +365,18 @@ scopes:
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 46.1
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 2.82
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 33.9
       weight: 0.15
     base: 43.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.07
+    uncapped: 46.3
   coverage:
     artifact_dirs: 32
     catalog_earned: 40.0
@@ -376,7 +384,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.2
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -384,7 +392,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 80.0
     operational_transparency: 40.5
-  previous_composite: 48.7
+  previous_composite: 46.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -394,9 +402,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

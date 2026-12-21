@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 404
   human_in_the_loop: 7
@@ -749,6 +753,32 @@ apis:
   baseurl_source: declared
   description: The Reports API from Mend — 43 operation(s) for reports.
   name: Mend Reports API
+  phrasing_intents:
+  - id: exportUnifiedFindingsReport
+    intent: Export a unified findings report for a project
+    question: How do I export all findings across a project's engines in one report?
+  - id: exportImgFindingsReport
+    intent: Export an image due diligence report
+    question: How do I generate a due diligence report for a container image project?
+  - id: exportImgAttributionReport
+    intent: Export an image attribution report
+    question: How do I get a license attribution report for a container image project?
+  - id: exportImgSbomReport
+    intent: Export an image SBOM report
+    question: How do I export the SBOM for a container image project?
+  - id: exportCodeSuppressionsReport
+    intent: Export a code suppression report
+    question: How do I export the suppression list for a code project?
+  - id: exportCodeResolvedReport
+    intent: Export resolved code findings
+    question: How do I export findings that were resolved in a code project?
+  - id: exportCodeFindingsReport
+    intent: Export code findings
+    question: How do I export all findings from a code project?
+  - id: exportCodeComplianceReport
+    intent: Export a code compliance report
+    question: How do I export a code compliance report against a standard?
+  phrasing_ops: 63
   slug: mend-reports-api
 - baseURL: https://api-saas.mend.io
   baseurl_source: declared
@@ -1335,6 +1365,32 @@ apis:
   baseurl_source: declared
   description: The Entities - Code Configurations API from Mend — 10 operation(s) for entities - code configurations.
   name: Mend Entities - Code Configurations API
+  phrasing_intents:
+  - id: renameConfiguration_1
+    intent: Rename a configuration by namespace (legacy path)
+    question: How do I rename a configuration through the legacy path that takes a namespace?
+  - id: deleteConfiguration_2
+    intent: Delete a configuration by namespace (legacy path)
+    question: How do I remove a configuration definition with the legacy endpoint?
+  - id: renameConfiguration_2
+    intent: Rename a configuration in the code namespace
+    question: How do I rename a code configuration object?
+  - id: deleteConfiguration_3
+    intent: Delete a configuration in the code namespace
+    question: How do I delete a code configuration object?
+  - id: assignProjectConfigurations_1
+    intent: Assign a configuration to projects (legacy endpoint)
+    question: How do I assign a configuration to several projects through the legacy endpoint?
+  - id: assignProductConfigurations
+    intent: Assign a configuration to products (legacy endpoint)
+    question: How do I assign a configuration to several products through the legacy endpoint?
+  - id: changeDefaultConfiguration_1
+    intent: Change the default configuration
+    question: How do I make a different configuration the default for my organization?
+  - id: assignProjectConfigurations_2
+    intent: Assign a configuration to projects in the code namespace
+    question: How do I assign a configuration to projects using the code namespace endpoint?
+  phrasing_ops: 14
   slug: mend-entities-code-configurations-api
 - baseURL: https://api-saas.mend.io
   baseurl_source: declared
@@ -2998,7 +3054,7 @@ common:
   url: plans/mend-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/mend/capabilities/mend-capability-edges.yml
-  title: ''
+  title: Mend Business Capability Map
   type: CapabilityMap
   url: capabilities/mend-capability-edges.yml
 - group: other
@@ -3108,6 +3164,10 @@ common:
   title: ''
   type: Pricing
   url: https://www.mend.io/pricing/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.mend.io/integrations/
 - group: start
   title: ''
   type: Login
@@ -3611,12 +3671,12 @@ overview: 'Mend publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Mend catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mend''s developer surface includes pricing, authentication, changelog, CLI, documentation, API reference, getting-started guide, and 38 more developer resources.'
+  Mend''s developer surface includes pricing, authentication, changelog, CLI, documentation, API reference, getting-started guide, and 39 more developer resources.'
 plans:
 - name: Mend Plans Pricing
   plan_count: 3
   slug: mend-plans-pricing
-random_paper: 0
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -3632,14 +3692,14 @@ rules:
   slug: mend-rules
 score:
   band: exemplar
-  composite: 69.8
+  composite: 69.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -3649,7 +3709,7 @@ score:
       weight: 0.1
     base: 65.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.8
+    uncapped: 69.93
   coverage:
     artifact_dirs: 43
     catalog_earned: 77.8
@@ -3657,7 +3717,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.1
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
@@ -3671,7 +3731,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.2
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3687,9 +3747,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -39,7 +39,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/comparetradesoftware-com/capabilities/comparetradesoftware-com-capability-edges.yml
-  title: ''
+  title: Compare Trade Software Business Capability Map
   type: CapabilityMap
   url: capabilities/comparetradesoftware-com-capability-edges.yml
 - group: agent
@@ -213,7 +213,7 @@ plans:
 - name: Compare Trade Software Plans Pricing
   plan_count: 0
   slug: comparetradesoftware-com-plans-pricing
-random_paper: 18
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: Compare Trade Software Rate Limits

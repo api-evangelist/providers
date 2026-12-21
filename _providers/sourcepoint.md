@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - baseURL: https://portal.sourcepoint.com/api/external/v1/reports
@@ -161,7 +165,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sourcepoint/capabilities/sourcepoint-capability-edges.yml
-  title: ''
+  title: Sourcepoint Business Capability Map
   type: CapabilityMap
   url: capabilities/sourcepoint-capability-edges.yml
 - group: other
@@ -218,71 +222,91 @@ common:
   type: Portal
   url: https://docs.sourcepoint.com/hc/en-us
 - group: docs
-  title: ''
+  title: Sourcepoint Public API Hub
   type: Documentation
   url: https://sourcepoint-public-api.readme.io/reference
 - group: docs
-  title: ''
+  title: GDPR TCF implementation guide (web)
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/4416092045587-GDPR-TCF-implementation-guide-web
 - group: docs
-  title: ''
+  title: Event callbacks (CMP)
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/4405397484307-Event-callbacks-CMP
 - group: docs
-  title: ''
+  title: Client configuration parameters
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/4405412419731-Client-configuration-parameters
 - group: docs
-  title: ''
+  title: Authenticated consent
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/4403274791699-Authenticated-consent
 - group: docs
-  title: ''
+  title: Native App Messages - App setup
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/6490142709139-Native-App-Messages-App-setup
 - group: docs
-  title: ''
+  title: Google Consent Mode 2.0 (GDPR TCF - web)
   type: Documentation
   url: https://docs.sourcepoint.com/hc/en-us/articles/25872524725267-Google-Consent-Mode-2-0-GDPR-TCF-web
 - group: other
-  title: ''
+  title: Consent Management Platform
   type: Product
   url: https://sourcepoint.com/cmp-2/
 - group: other
-  title: ''
+  title: Diagnose - Compliance Monitoring
   type: Product
   url: https://sourcepoint.com/diagnose/
 - group: other
-  title: ''
+  title: DSAR Handling
   type: Product
   url: https://sourcepoint.com/dsar/
 - group: other
-  title: ''
+  title: Marketing Preferences
   type: Product
   url: https://sourcepoint.com/marketing-preferences/
 - group: other
-  title: ''
+  title: Universal Consent & Preferences
   type: Product
   url: https://sourcepoint.com/universal-consent-and-preferences
 - group: other
-  title: ''
+  title: Privacy Lens
   type: Product
   url: https://sourcepoint.com/privacy-lens/
 - group: other
-  title: ''
+  title: CMP for OTT / CTV
   type: Product
   url: https://sourcepoint.com/ott-ctv/
 - group: other
-  title: ''
+  title: CMP for Mobile Apps
   type: Product
   url: https://sourcepoint.com/cmp-for-mobile-apps/
+- group: other
+  title: GDPR Compliance
+  type: Solutions
+  url: https://sourcepoint.com/gdpr-compliance/
+- group: other
+  title: CCPA Compliance
+  type: Solutions
+  url: https://sourcepoint.com/ccpa-compliance/
+- group: other
+  title: For Publishers
+  type: Solutions
+  url: https://sourcepoint.com/publishers/
+- group: other
+  title: For Brands
+  type: Solutions
+  url: https://sourcepoint.com/brands/
+- group: other
+  title: For Gaming
+  type: Solutions
+  url: https://sourcepoint.com/gaming
 - group: commercial
   title: ''
   type: Pricing
   url: https://hs.sourcepoint.com/pricing
 - group: start
-  title: ''
+  title: Schedule a Demo
   type: Signup
   url: https://www.sourcepoint.com/schedule-a-demo/
 - group: company
@@ -302,59 +326,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/SourcePointUSA
 - group: build
-  title: ''
+  title: iOS CMP SDK (Swift, ConsentViewController, CocoaPods / Carthage / SPM / XCFramework)
   type: SDKs
   url: https://github.com/SourcePointUSA/ios-cmp-app
 - group: build
-  title: ''
+  title: Android CMP SDK (Kotlin, com.sourcepoint.cmplibrary:cmplibrary on Maven Central)
   type: SDKs
   url: https://github.com/SourcePointUSA/android-cmp-app
 - group: build
-  title: ''
+  title: React Native CMP bridge (@sourcepoint/react-native-cmp)
   type: SDKs
   url: https://github.com/SourcePointUSA/react-native-sourcepoint-cmp
 - group: build
-  title: ''
+  title: Unity CMP SDK (C#, iOS + Android)
   type: SDKs
   url: https://github.com/SourcePointUSA/unity-sdk
 - group: build
-  title: ''
+  title: Roku SDK (BrighterScript)
   type: SDKs
   url: https://github.com/SourcePointUSA/sp-roku-sdk
 - group: build
-  title: ''
+  title: HTML5 OTT SDK
   type: SDKs
   url: https://github.com/SourcePointUSA/SP_HTML5_OTT
 - group: build
-  title: ''
+  title: Mobile Core (network and data layers for native mobile SDKs)
   type: SDKs
   url: https://github.com/SourcePointUSA/mobile-core
 - group: build
-  title: ''
+  title: Diagnose SDK (Swift)
   type: SDKs
   url: https://github.com/SourcePointUSA/diagnose-sdk
 - group: build
-  title: ''
+  title: ES3 QR Code SDK (JavaScript - CTV authentication via QR)
   type: SDKs
   url: https://github.com/SourcePointUSA/es3-QR-SDK-develop
 - group: build
-  title: ''
+  title: Sourcepoint WordPress Plugin
   type: Plugin
   url: https://github.com/SourcePointUSA/sp-wordpress-plugin
 - group: build
-  title: ''
+  title: Sourcepoint Magento Plugin
   type: Plugin
   url: https://github.com/SourcePointUSA/sp-magento-plugin
 - group: build
-  title: ''
+  title: Google Tag Manager Google Consent Mode Template
   type: Plugin
   url: https://github.com/SourcePointUSA/GTM-GCM-Template
 - group: build
-  title: ''
+  title: Authenticated Consent SDK Test Page
   type: Tools
   url: https://github.com/SourcePointUSA/sdks-auth-consent-test-page
 - group: build
-  title: ''
+  title: iabgpp-es fork (IAB Global Privacy Platform encoder/decoder)
   type: Tools
   url: https://github.com/SourcePointUSA/FORK-iabgpp-es
 - group: company
@@ -377,7 +401,7 @@ common:
   url: well-known/sourcepoint-well-known.yml
 - group: other
   href: https://artifacts.apis.io/sourcepoint/well-known/sourcepoint-api-catalog.json
-  title: ''
+  title: RFC 9727 api-catalog served by the Sourcepoint API hub
   type: APICatalog
   url: well-known/sourcepoint-api-catalog.json
 - group: agent
@@ -397,7 +421,7 @@ common:
   url: packages/sourcepoint-packages.yml
 - group: build
   href: https://artifacts.apis.io/sourcepoint/packages/sourcepoint-packages.yml
-  title: ''
+  title: First-party SDK and package inventory with registry versions
   type: SDKs
   url: packages/sourcepoint-packages.yml
 - group: design
@@ -406,7 +430,7 @@ common:
   type: Conformance
   url: conformance/sourcepoint-conformance.yml
 - group: auth
-  title: ''
+  title: ISO/IEC 27001 and ISO/IEC 27701 certification, audited annually
   type: Compliance
   url: https://www.sourcepoint.com/trust-and-security/
 - group: auth
@@ -420,7 +444,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/sourcepoint-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Security contact - informationsecurity@sourcepoint.com
   type: Security
   url: https://www.sourcepoint.com/trust-and-security/
 - group: design
@@ -469,15 +493,15 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: docs
-  title: ''
+  title: Sourcepoint Public API Hub reference
   type: APIReference
   url: https://sourcepoint-public-api.readme.io/reference
 - group: start
-  title: ''
+  title: Welcome to the Sourcepoint API Hub
   type: GettingStarted
   url: https://sourcepoint-public-api.readme.io/reference/welcome-to-the-sourcepoint-api-hub
 - group: operate
-  title: ''
+  title: Sourcepoint Help Center
   type: HelpCenter
   url: https://docs.sourcepoint.com/hc/en-us
 - group: commercial
@@ -489,11 +513,11 @@ common:
   type: PrivacyPolicy
   url: https://www.sourcepoint.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Sourcepoint Services Privacy Notice
   type: PrivacyNotice
   url: https://www.sourcepoint.com/privacy-notice/
 - group: start
-  title: ''
+  title: Sourcepoint portal sign-in
   type: Login
   url: https://portal.sourcepoint.com
 - group: company
@@ -569,7 +593,7 @@ overview: 'Sourcepoint publishes 7 API contracts, indexed on the [APIs.io](https
   The Sourcepoint catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sourcepoint''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, engineering blog, product news, and 77 more developer resources.'
+  Sourcepoint''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, engineering blog, product news, and 82 more developer resources.'
 plans:
 - name: Sourcepoint Plans Pricing
   plan_count: 3
@@ -577,7 +601,7 @@ plans:
 - name: Sourcepoint Price Estimates
   plan_count: 0
   slug: sourcepoint-price-estimates
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Sourcepoint Rate Limits
@@ -597,14 +621,14 @@ rules:
   slug: sourcepoint-rules
 score:
   band: strong
-  composite: 65.0
+  composite: 65.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -612,9 +636,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.64
+    base: 62.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.97
+    uncapped: 65.21
   coverage:
     artifact_dirs: 39
     catalog_earned: 59.5
@@ -622,11 +646,11 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 49.6
+    contract_quality: 50.4
     developer_ergonomics: 72.7
     discoverability: 81.7
     operational_transparency: 28.6
@@ -645,7 +669,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.3
+  previous_composite: 65.0
   provenance:
     conformance: first-party
     contracts:
@@ -664,9 +688,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

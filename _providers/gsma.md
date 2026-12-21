@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 1
@@ -58,101 +62,333 @@ apis:
   baseurl_source: declared
   description: The **Accounts** APIs are used to support a range of operations on a financial account resource and associated resources. Types of accounts include mobile wallets, financial institution accounts and u
   name: GSMA Accounts API
+  phrasing_intents:
+  - id: accountsPOST
+    intent: Create a mobile money account
+    question: How do I open a new mobile money account for a customer?
+  - id: accountsAccountIdGET
+    intent: View a mobile money account
+    question: What are the details of a mobile money account?
+  - id: accountsAccountIdPATCH
+    intent: Update an account's status
+    question: Can I deactivate a mobile money account by setting its status to closed?
+  - id: accountsIdentifierTypeIdentifierGET
+    intent: View an account by ID
+    question: What are the details of an account when I look it up by its account number?
+  - id: accountsIdentifierTypeIdentifierPATCH
+    intent: Update an account by ID
+    question: Can I update a mobile money account identified by its account number?
+  - id: accountIdentitiesAccountIdPATCH
+    intent: Update an identity on an account
+    question: Can I mark an identity proof as verified for a specific user account?
+  - id: accountIdentitiesIdentifierTypeIdentifierPATCH
+    intent: Update an identity by account reference
+    question: Can I update an identity attached to an account when I look it up by its account reference?
+  - id: accountsAccountIdStatusGET
+    intent: Check a mobile money account's status
+    question: Is a mobile money account active or closed?
+  phrasing_ops: 19
   slug: gsma-accounts-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: The **Authorisation** Codes APIs allow a payer to generate a payment code which when presented to the payee, can be redeemed for an amount associated with the code. Authorisation codes can be set to e
   name: GSMA Authorisation Codes API
+  phrasing_intents:
+  - id: accountsAccountIdAuthorisationcodesPOST
+    intent: Create an authorisation code for an account
+    question: How do I generate a code a recipient can redeem for a set amount?
+  - id: accountsAccountIdAuthorisationcodesGET
+    intent: List authorisation codes for an account
+    question: Which authorisation codes have been issued to a mobile money account?
+  - id: accountsIdentifierTypeIdentifierAuthorisationCodesPOST
+    intent: Create an authorisation code for an account by identifier
+    question: How do I issue a redeemable code for a recipient's phone number?
+  - id: accountsIdentifierTypeIdentifierAuthorisationCodesGET
+    intent: List authorisation codes for an account by identifier
+    question: Can I see authorisation codes for an account using its MSISDN?
+  - id: accountsAccountIdAuthorisationCodeAuthorisationCodeGET
+    intent: View an authorisation code
+    question: What are the details of one authorisation code on an account?
+  - id: accountsAccountIdAuthorisationCodesAuthorisationCodePATCH
+    intent: Cancel an authorisation code
+    question: How do I cancel an authorisation code that was issued by mistake?
+  - id: accountsIdentifierTypeIdentifierAuthorisationCodesAuthorisationCodeGET
+    intent: View an authorisation code by identifier
+    question: Can I fetch a single authorisation code using an account identifier?
+  - id: accountsIdentifierTypeIdentifierAuthorisationCodesAuthorisationCodePATCH
+    intent: Cancel an authorisation code by identifier
+    question: How do I cancel a code issued to a phone number?
+  phrasing_ops: 8
   slug: gsma-authorisation-codes-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: 'The **Bills** APIs allow a mobile money provider to allow customers to retrieve and pay bills. Specific use cases include: - Retrieving information on service providers (bill companies) that accept bi'
   name: GSMA Bills API
+  phrasing_intents:
+  - id: billCompaniesGET
+    intent: List bill payment service providers
+    question: Which service providers accept bill payments?
+  - id: billCompaniesServiceProviderGET
+    intent: Get one bill payment service provider
+    question: What details are available for a specific bill company?
+  - id: accountsAccountIdBillCompaniesGET
+    intent: List bill companies for an account
+    question: Which bill companies accept payments for my account?
+  - id: accountsIdentifierTypeIdentifierBillCompaniesGET
+    intent: List bill companies for an account by identifier type
+    question: Which service providers accept bill payments for a mobile money account identified by type and identifier?
+  - id: accountsAccountIdBillsGET
+    intent: List bills for an account
+    question: What bills are outstanding on my account?
+  - id: accountsIdentifierTypeIdentifierBillsGET
+    intent: List bills linked to an account by identifier type
+    question: What bills are linked to a mobile money account identified by type and identifier?
+  - id: accountsAccountIdBillsBillReferencePaymentsPOST
+    intent: Pay a bill
+    question: How do I pay a bill from my account?
+  - id: accountsAccountIdBillsBillReferencePaymentsGET
+    intent: List payments made on a bill
+    question: Which payments have been made on a specific bill?
+  phrasing_ops: 16
   slug: gsma-bills-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Provides information on Call Forwarding settings for the provided phone number (PhoneNumber).
   name: GSMA Call Forwarding information retrieval API
+  phrasing_intents:
+  - id: retrieveCallForwarding
+    intent: Check call forwarding status for a number
+    question: Is call forwarding active on a phone number?
+  phrasing_ops: 1
   slug: gsma-call-forwarding-information-retrieval-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Validate if the SIM of the end-user has been installed in a different device during a past period
   name: GSMA Check Device Swap API
+  phrasing_intents:
+  - id: checkDeviceSwap
+    intent: Check whether a phone number was swapped to another device
+    question: Has the SIM card for this phone number been moved to a different device recently?
+  phrasing_ops: 1
   slug: gsma-check-device-swap-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: The **Debit Mandates** APIs allow a mobile money customer to provide prior approval for payments to be taken from their account by a requesting payee. If the amount limit field is not supplied, the pa
   name: GSMA Debit Mandates API
+  phrasing_intents:
+  - id: accountsAccountIdDebitmandatesPOST
+    intent: Create a debit mandate for an account
+    question: How do I set up a recurring debit mandate for a customer's mobile money account?
+  - id: accountsIdentifierTypeIdentifierDebitmandatesPOST
+    intent: Create a debit mandate by account identifier
+    question: How do I let a payee collect recurring payments from a mobile money account identified by MSISDN or wallet ID?
+  - id: accountsAccountIdDebitmandatesDebitMandateReferenceGET
+    intent: View a debit mandate
+    question: What are the start date, end date and frequency of a customer's debit mandate?
+  - id: accountsAccountIdDebitmandatesDebitMandateReferencePATCH
+    intent: Update a debit mandate on an account
+    question: How do I change the status or dates of a mandate on an account I already hold the account ID for?
+  - id: accountsIdentifierTypeIdentifierDebitmandatesDebitMandateReferenceGET
+    intent: View a debit mandate by account identifier
+    question: Can I fetch a mobile money mandate using the customer's MSISDN?
+  - id: accountsIdentifierTypeIdentifierDebitmandatesDebitMandateReferencePATCH
+    intent: Update a debit mandate by account identifier
+    question: How do I modify an existing mandate when I only know the account's identifier type and identifier?
+  phrasing_ops: 6
   slug: gsma-debit-mandates-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: QoD control operations for home devices
   name: GSMA Home Devices QoD API
+  phrasing_intents:
+  - id: setQos
+    intent: Set QoS for a home device
+    question: How do I give a home device better QoS on my WiFi?
+  phrasing_ops: 1
   slug: gsma-home-devices-qod-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: The **Links** APIs are used to establish a link between two separate accounts on the client and provider systems. The API can be used for example to link a mobile wallet account to a Microfinance Inst
   name: GSMA Links API
+  phrasing_intents:
+  - id: accountsAccountIdLinksPOST
+    intent: Create a link between accounts
+    question: How do I link two mobile money accounts together?
+  - id: accountsIdentifierTypeIdentifierLinksPOST
+    intent: Create a link using an account identifier
+    question: Can I create a link using an MSISDN or wallet ID instead of an account ID?
+  - id: accountsAccountIdLinksLinkReferenceGET
+    intent: View a link
+    question: What status is a specific link on an account?
+  - id: accountsAccountIdLinksLinkReferencePATCH
+    intent: Update a link on a mobile money account (by account id)
+    question: How do I change the status of a link on a mobile money account?
+  - id: accountsIdentifierTypeIdentifierLinksLinkReferenceGET
+    intent: View a link by identifier
+    question: Can I fetch a link using an MSISDN or wallet ID?
+  - id: accountsIdentifierTypeIdentifierLinksLinkReferencePATCH
+    intent: Update a link by account identifier type
+    question: How do I update a link if I have the account owner's phone number?
+  phrasing_ops: 6
   slug: gsma-links-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Retrieve the location of a device
   name: GSMA Location Retrieval API
+  phrasing_intents:
+  - id: retrieveLocation
+    intent: Get a user device's location area
+    question: How do I find out where a user's device is located?
+  phrasing_ops: 1
   slug: gsma-location-retrieval-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Operations to match a customer identity against the account data bound to their phone number.
   name: GSMA Match API
+  phrasing_intents:
+  - id: KYC_Match
+    intent: Check a mobile number's KYC match
+    question: Can I confirm a customer's birth date and address against their phone number?
+  phrasing_ops: 1
   slug: gsma-match-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Operations to manage One Step Payment procedure
   name: GSMA One Step Payment API
+  phrasing_intents:
+  - id: createPayment
+    intent: Charge a mobile line for a purchase
+    question: How do I charge a customer's mobile line for a digital purchase?
+  phrasing_ops: 1
   slug: gsma-one-step-payment-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: API operations to manage OTP codes
   name: GSMA OTP Management API
+  phrasing_intents:
+  - id: sendCode
+    intent: Send an SMS OTP to a phone number
+    question: How do I send a one-time password to a user's phone by SMS?
+  - id: validateCode
+    intent: Verify an OTP against a verification attempt
+    question: How do I check that the code a user typed is valid for their phone number?
+  phrasing_ops: 2
   slug: gsma-otp-management-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Operations to obtain information about payments
   name: GSMA Payment API
+  phrasing_intents:
+  - id: retrievePayments
+    intent: List my carrier billing payments
+    question: Which carrier billing payments have I made?
+  - id: retrievePayment
+    intent: Get a carrier billing payment
+    question: What are the details of one carrier billing payment?
+  phrasing_ops: 2
   slug: gsma-payment-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: API operation to return the phone number associated to the access token.
   name: GSMA Phone Number Share API
+  phrasing_intents:
+  - id: phoneNumberShare
+    intent: Get the phone number of the authenticated user
+    question: Which phone number does the network operator have on file for the user who just logged in?
+  phrasing_ops: 1
   slug: gsma-phone-number-share-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: API operation to verify a phone number received as input. It can be received either in plain text or hashed format.
   name: GSMA Phone Number Verify API
+  phrasing_intents:
+  - id: phoneNumberVerify
+    intent: Verify a user's phone number matches their device
+    question: Can I check whether the phone number a user typed matches the one in their SIM card?
+  phrasing_ops: 1
   slug: gsma-phone-number-verify-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Manage QoS sessions
   name: GSMA QoS Sessions API
+  phrasing_intents:
+  - id: createSession
+    intent: Request a QoS session for latency or throughput
+    question: How do I get a stable latency connection for a VR or gaming app?
+  - id: getSession
+    intent: Get a QoS session's status
+    question: Has my QoS session been established yet?
+  - id: deleteSession
+    intent: Release a QoS session
+    question: How do I release a QoS session early?
+  - id: extendQosSessionDuration
+    intent: Extend an active QoS session
+    question: Can I extend a QoS session before it expires?
+  - id: retrieveSessionsByDevice
+    intent: List QoS sessions for a device
+    question: Which QoS sessions are running on a particular device?
+  phrasing_ops: 5
   slug: gsma-qos-sessions-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: The **Quotations** APIs are used to obtain one or multiple quotes for a mobile money customer who wishes to transfer money. The creation of a quote involves returning any fees that will be levied on t
   name: GSMA Quotations API
+  phrasing_intents:
+  - id: quotationsPOST
+    intent: Request a money transfer quotation
+    question: How do I get a quote for sending money from one mobile wallet to another?
+  - id: quotationsQuotationReferenceGET
+    intent: View a money transfer quotation
+    question: What fee and exchange rate does a particular transfer quote show?
+  phrasing_ops: 2
   slug: gsma-quotations-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Operations to manage Refund procedure
   name: GSMA Refund API
+  phrasing_intents:
+  - id: createRefund
+    intent: Refund a payment
+    question: How do I refund a customer's carrier billing payment?
+  - id: retrieveRefunds
+    intent: List refunds on a payment
+    question: Which refunds have been issued against a given payment?
+  - id: retrieveRefund
+    intent: Get a refund's details
+    question: What is the status of a specific refund?
+  - id: retrievePaymentRemainingAmount
+    intent: Check how much of a payment remains refundable
+    question: How much of a payment has not been refunded yet?
+  phrasing_ops: 4
   slug: gsma-refund-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Receive the last date in which the device of the end-user was swapped
   name: GSMA Retrieve Device Swap Date API
+  phrasing_intents:
+  - id: retrieveDeviceSwapDate
+    intent: Get the last device swap date for a phone number
+    question: When was the SIM card for a phone number last moved to a different device?
+  phrasing_ops: 1
   slug: gsma-retrieve-device-swap-date-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: 'Supporting APIs consist of the following: - **Heartbeat API:** Used for monitoring purposes and establishes whether the system of an API provider is in a state that enables a client to submit a reques'
   name: GSMA Supporting API
+  phrasing_intents:
+  - id: heartbeatGET
+    intent: Check the API is up
+    question: Is the mobile money API up right now?
+  - id: requeststatesServerCorrelationIdGET
+    intent: Check a request state
+    question: Has my request been processed yet?
+  - id: requeststatesServerCorrelationIdPATCH
+    intent: Update a request state (deprecated)
+    question: Can I still update a request state with the older PATCH method?
+  - id: responsesClientCorrelationIdGET
+    intent: Get a client response
+    question: Where do I fetch the result of a request I sent?
+  phrasing_ops: 4
   slug: gsma-supporting-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
@@ -163,11 +399,30 @@ apis:
   baseurl_source: declared
   description: Operations to manage Two Step Payment procedure
   name: GSMA Two Step Payment API
+  phrasing_intents:
+  - id: preparePayment
+    intent: Prepare a carrier billing payment
+    question: How do I reserve a payment against a mobile user's carrier bill?
+  - id: validatePayment
+    intent: Validate a carrier billing payment
+    question: How do I confirm a carrier billing payment with an SMS code?
+  - id: confirmPayment
+    intent: Confirm a carrier billing payment
+    question: How do I charge a mobile user's carrier bill for a payment?
+  - id: cancelPayment
+    intent: Cancel a carrier billing payment
+    question: How do I cancel a carrier billing reservation?
+  phrasing_ops: 4
   slug: gsma-two-step-payment-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Provides information on Unconditional Call Forwarding settings for the provided phone number (PhoneNumber)
   name: GSMA Unconditional Call Forwarding information retrieval API
+  phrasing_intents:
+  - id: retrieveUnconditionalCallForwarding
+    intent: Check whether unconditional call forwarding is on
+    question: Is unconditional call forwarding turned on for a number?
+  phrasing_ops: 1
   slug: gsma-unconditional-call-forwarding-information-retrieval-api
 - description: The GSMA Operator Platform Group East/Westbound Interface (OPG.04) defines the Federation Management Service, the operator-to-operator API an Operator Platform exposes to partner operators to establis
   name: GSMA Operator Platform East/Westbound Interface (Federation Management) API
@@ -179,86 +434,282 @@ apis:
   baseurl_source: declared
   description: Operations for ApiProduct Resource
   name: GSMA Api Product API
+  phrasing_intents:
+  - id: listApiProduct
+    intent: List API products
+    question: Which API products are available to order?
+  - id: retrieveApiProduct
+    intent: Get an API product
+    question: What are the details of one API product?
+  phrasing_ops: 2
   slug: gsma-api-product-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Operations for ApiProductOrder Resource
   name: GSMA API Product Order API
+  phrasing_intents:
+  - id: listApiProductOrder
+    intent: List API product orders
+    question: Which API product orders have I created?
+  - id: createApiProductOrder
+    intent: Order an API product
+    question: How do I order an API product for my application?
+  - id: retrieveApiProductOrder
+    intent: Get an API product order
+    question: What status is a particular API product order in?
+  phrasing_ops: 3
   slug: gsma-apiproductorder-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Operations to define, read and manage an application's thresholds for network quality (latency, jitter, loss, throughput)
   name: GSMA Application Profiles API
+  phrasing_intents:
+  - id: createApplicationProfile
+    intent: Create an application profile
+    question: How do I define network quality thresholds for my app?
+  - id: updateApplicationProfile
+    intent: Update an application profile
+    question: How do I change the network quality thresholds of an existing app profile?
+  - id: readApplicationProfile
+    intent: Read an application profile
+    question: What network quality thresholds does an app profile define?
+  - id: deleteApplicationProfile
+    intent: Delete an application profile
+    question: How do I remove an application profile?
+  phrasing_ops: 4
   slug: gsma-application-profiles-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Operations for ApplicationOwner Resource
   name: GSMA Application Owner API
+  phrasing_intents:
+  - id: createApplicationOwner
+    intent: Register an application owner
+    question: How do I register a new application owner?
+  - id: listApplicationOwner
+    intent: List application owners
+    question: Which application owners have been registered?
+  - id: retrieveApplicationOwner
+    intent: Get an application owner
+    question: What details are stored for one application owner?
+  - id: patchApplicationOwner
+    intent: Update an application owner
+    question: Can I change the status of an application owner?
+  phrasing_ops: 4
   slug: gsma-applicationowner-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Check details about the length of tenure of the subscriber
   name: GSMA Check Subscriber Tenure API
+  phrasing_intents:
+  - id: checkTenure
+    intent: Check a subscriber's tenure
+    question: Has this customer been with their carrier for at least a year?
+  phrasing_ops: 1
   slug: gsma-check-subscriber-tenure-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Create and manage a subscription to receive periodic connectivity insights
   name: GSMA Connectivity Insights Subscriptions API
+  phrasing_intents:
+  - id: createSubscription
+    intent: Subscribe to connectivity insights events
+    question: How do I get notified when a device fails a connectivity test?
+  - id: getSubscriptionList
+    intent: List my Connectivity Insights subscriptions
+    question: Which Connectivity Insights subscriptions have I authorized?
+  - id: getSubscription
+    intent: Get a connectivity insights subscription
+    question: What event types and sink does an existing subscription have?
+  - id: deleteSubscription
+    intent: Delete a connectivity insights subscription
+    question: How do I stop getting connectivity test notifications?
+  phrasing_ops: 4
   slug: gsma-connectivity-insights-subscriptions-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Endpoints to register and terminate an Event Listener
   name: GSMA events subscription API
+  phrasing_intents:
+  - id: createHub
+    intent: Subscribe to receive events
+    question: How do I get events pushed to my endpoint?
+  - id: hubGet
+    intent: Get an event subscription
+    question: Is my event subscription still active?
+  - id: hubDelete
+    intent: Remove an event subscription
+    question: How do I stop receiving events?
+  phrasing_ops: 3
   slug: gsma-events-subscription-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Retrieve details about the device being used by a mobile subscriber
   name: GSMA Get Device Identifiers API
+  phrasing_intents:
+  - id: retrieveIdentifier
+    intent: Get the device a subscriber is using
+    question: Which actual phone or IoT device is a subscriber currently on?
+  - id: retrieveType
+    intent: Get the device type a subscriber uses
+    question: What type of device, like a smartphone or IoT sensor, is a subscriber on?
+  - id: retrievePPID
+    intent: Get a pseudonymous device identifier
+    question: Can I get a pseudonymous ID for a subscriber's device instead of the real one?
+  phrasing_ops: 3
   slug: gsma-get-device-identifiers-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Operations for Monitor Resource
   name: GSMA Monitor API
+  phrasing_intents:
+  - id: listMonitor
+    intent: List or find monitors
+    question: Which monitors are set up for my channel partner?
+  - id: retrieveMonitor
+    intent: Get a monitor
+    question: What does a specific monitor record contain?
+  phrasing_ops: 2
   slug: gsma-monitor-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Read the network's level of confidence that it can meet the quality thresholds for a given application profile and end user device.
   name: GSMA Network Quality API
+  phrasing_intents:
+  - id: checkNetworkQuality
+    intent: Check if the network can meet an app's quality needs
+    question: Can I check whether the network will meet my application's quality thresholds before I start a session?
+  phrasing_ops: 1
   slug: gsma-network-quality-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Notifications for Resource Lifecycle and event notifications
   name: GSMA notification listener API
+  phrasing_intents:
+  - id: apiProductOrderAttributeValueChangeEvent
+    intent: Listen for API product order attribute changes
+    question: How do I get notified when an attribute of an API product order changes?
+  - id: apiProductOrderCreateEvent
+    intent: Listen for new API product orders
+    question: How do I get notified when a new API product order is placed?
+  - id: apiProductOrderStateChangeEvent
+    intent: Listen for API product order state changes
+    question: How do I get notified when an API product order's state changes?
+  - id: applicationApprovalStatusChangeEvent
+    intent: Listen for application approval status changes
+    question: How do I get notified when an application's approval status changes?
+  - id: applicationAttributeValueChangeEvent
+    intent: Listen for application attribute changes
+    question: How do I get notified when an application attribute changes?
+  - id: applicationCreateEvent
+    intent: Listen for new applications
+    question: How do I get notified when a new application is created?
+  - id: applicationOwnerApprovalStatusChangeEvent
+    intent: Listen for owner approval status changes
+    question: How does my client receive the approval status of an application owner?
+  - id: applicationOwnerAttributeValueChangeEvent
+    intent: Listen for owner attribute value changes
+    question: How is my client notified when an application owner's attribute value changes?
+  phrasing_ops: 10
   slug: gsma-notification-listener-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Manage QoS Profiles
   name: GSMA QoS Profiles API
+  phrasing_intents:
+  - id: retrieveQoSProfiles
+    intent: List QoS profiles matching criteria
+    question: Which QoS profiles are available to my device?
+  - id: getQosProfile
+    intent: Get a QoS profile by name
+    question: What latency and throughput does a named QoS profile define?
+  phrasing_ops: 2
   slug: gsma-qos-profiles-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: The Send SMS API from GSMA — 1 operation(s) for send sms.
   name: GSMA Send SMS API
+  phrasing_intents:
+  - id: send-sms
+    intent: Send an SMS to a mobile number
+    question: How do I send an SMS to a mobile phone number?
+  phrasing_ops: 1
   slug: gsma-send-sms-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Reads existing TrafficInfluence resources
   name: GSMA Traffic Influence API Read API
+  phrasing_intents:
+  - id: getTrafficInfluence
+    intent: List traffic influence resources
+    question: Which Edge Application Server is best for my device right now?
+  - id: getAllTrafficInfluences
+    intent: Get a traffic influence resource
+    question: How do I look up one traffic influence resource by ID?
+  phrasing_ops: 2
   slug: gsma-traffic-influence-api-read-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Creates of modifies a TrafficInfluence resource
   name: GSMA Traffic Influence API Write API
+  phrasing_intents:
+  - id: postTrafficInfluence
+    intent: Influence traffic routing for an app instance
+    question: How do I get my app's traffic routed to the nearest Edge Application Server?
+  - id: patchTrafficInfluence
+    intent: Update an existing traffic influence
+    question: How do I change the EAS zone a traffic influence points to?
+  - id: deleteTrafficInfluence
+    intent: Stop influencing traffic routing
+    question: How do I stop traffic influencing for an app instance?
+  phrasing_ops: 3
   slug: gsma-traffic-influence-api-write-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: Application and Application Instance Lice Cycle Management
   name: GSMA Application API
+  phrasing_intents:
+  - id: submitApp
+    intent: Submit an application to the edge cloud
+    question: How do I register a new application with its provider and version?
+  - id: getApps
+    intent: List applications in the edge cloud
+    question: Which applications have I submitted to the edge cloud?
+  - id: getApp
+    intent: Get an application's definition
+    question: What are the details of a submitted application?
+  - id: deleteApp
+    intent: Delete an application from the edge cloud
+    question: How do I remove an application I no longer need?
+  - id: createAppInstance
+    intent: Instantiate an application in edge zones
+    question: How do I deploy an application to specific edge zones?
+  - id: getAppInstance
+    intent: List application instances in a region
+    question: Which instances of an application are running in a region?
+  - id: deleteAppInstance
+    intent: Terminate an application instance
+    question: How do I stop a running application instance?
+  - id: createApplication
+    intent: Create an application in the application registry
+    question: How do I register an application with its owner and redirect URL?
+  phrasing_ops: 11
   slug: gsma-application-api
 - baseURL: https://sandbox.mobilemoneyapi.io/simulator/v1.2/passthrough/mm
   baseurl_source: declared
   description: The Discovery API from GSMA — 3 operation(s) for discovery.
   name: GSMA Discovery API
+  phrasing_intents:
+  - id: getAppEndpoints
+    intent: Find the app endpoint closest to a user
+    question: Which app instance is nearest to a user's device?
+  - id: readClosestEdgeCloudZone
+    intent: Find the closest Edge Cloud Zone
+    question: Which Edge Cloud Zone is closest to a user's device?
+  - id: postRetrieveClosestEdgeCloudZone
+    intent: Find the closest Edge Cloud Zone for a device
+    question: Can I find the nearest Edge Cloud Zone for a device by its IP address?
+  phrasing_ops: 3
   slug: gsma-discovery-api
 artifact_total: 149
 asyncapis:
@@ -360,7 +811,7 @@ common:
   url: https://www.gsma.com/newsroom/feed/
 - group: other
   href: https://artifacts.apis.io/gsma/capabilities/gsma-capability-edges.yml
-  title: ''
+  title: GSMA Business Capability Map
   type: CapabilityMap
   url: capabilities/gsma-capability-edges.yml
 - group: other
@@ -838,7 +1289,7 @@ overview: 'GSMA publishes 37 API contracts, indexed on the [APIs.io](https://api
 
 
   GSMA''s developer surface includes authentication, documentation, sandbox, YouTube channel, changelog, API reference, getting-started guide, and 54 more developer resources.'
-random_paper: 4
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -859,14 +1310,14 @@ scopes:
   summary_line: 30 scopes
 score:
   band: strong
-  composite: 61.9
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.7
+      contribution: 3.92
       facet: regulatory
       mean: 20.4
-      score: 51.7
+      score: 46.5
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -874,9 +1325,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 55.1
+    base: 55.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.87
+    uncapped: 61.11
   coverage:
     artifact_dirs: 42
     catalog_earned: 65.8
@@ -884,11 +1335,11 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: -0.8
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 74.4
+    contract_quality: 74.5
     developer_ergonomics: 76.2
     discoverability: 75.0
     operational_transparency: 42.9
@@ -900,7 +1351,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 60.0
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -916,9 +1367,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 51.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 46.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

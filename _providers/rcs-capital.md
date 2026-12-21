@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 7
 common:
@@ -56,39 +60,39 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/rcs-capital-inc
 - group: company
-  title: ''
+  title: RCS Capital SEC Filing Reference
   type: Website
   url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001568832&type=&dateb=&owner=include&count=40
 - group: company
-  title: ''
+  title: Cetera Financial Group
   type: Website
   url: https://www.cetera.com
 - group: docs
-  title: ''
+  title: RCS Capital Chapter 11 Case Information
   type: Documentation
   url: https://cases.ra.kroll.com/rcscapital/
 - group: docs
-  title: ''
+  title: Financial Advisor Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/json-schema/rcs-capital-financial-advisor-schema.json
 - group: docs
-  title: ''
+  title: Broker-Dealer Entity Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/json-schema/rcs-capital-broker-dealer-schema.json
 - group: design
-  title: ''
+  title: Financial Advisor Structure
   type: JSONStructure
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/json-structure/rcs-capital-financial-advisor-structure.json
 - group: design
-  title: ''
+  title: RCS Capital JSON-LD Context
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/json-ld/rcs-capital-context.jsonld
 - group: build
-  title: ''
+  title: Financial Advisor Example
   type: Examples
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/examples/rcs-capital-financial-advisor-example.json
 - group: design
-  title: ''
+  title: RCS Capital Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/rcs-capital/refs/heads/main/vocabulary/rcs-capital-vocabulary.yml
 created: '2025-01-01'
@@ -142,7 +146,7 @@ press:
 - date: ''
   title: 'Rcs: capital increase from 27 June to 5 July - FIRSTonline'
   url: https://www.firstonline.info/en/rcs-capital-increase-from-27-June-to-5-July/
-random_paper: 15
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -181,9 +185,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 4.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-12-12'
+  score: 49.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -76,28 +80,7 @@ apis:
   description: The Ping API from Luma AI, for ping.
   name: Luma AI Ping API
   slug: luma-labs-ping-api
-- baseURL: https://api.lumalabs.ai/dream-machine/v1
-  baseurl_source: declared
-  description: The Concepts API from Luma AI, for concepts.
-  name: Luma AI Concepts API
-  slug: luma-labs-concepts-api
-- baseURL: https://api.lumalabs.ai/dream-machine/v1
-  baseurl_source: declared
-  description: The Image API from Luma AI, for image.
-  name: Luma AI Image API
-  slug: luma-labs-image-api
-- baseURL: https://api.lumalabs.ai/dream-machine/v1
-  baseurl_source: declared
-  conformant_ops: 0
-  description: The System API from Luma AI, for system.
-  name: Luma AI System API
-  slug: luma-labs-system-api
-- baseURL: https://api.lumalabs.ai/dream-machine/v1
-  baseurl_source: declared
-  description: The Video API from Luma AI, for video.
-  name: Luma AI Video API
-  slug: luma-labs-video-api
-artifact_total: 34
+artifact_total: 30
 collections:
 - collection_type: open
   name: Luma Dream Machine Concepts API
@@ -362,7 +345,7 @@ modified: '2026-05-23'
 name: Luma AI
 nav: Providers
 network: true
-overview: 'Luma AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Credits API, Generations API, Ping API, and 5 more. Tagged areas include Artificial Intelligence, Generative AI, Video, Image, and Video Generation.
+overview: 'Luma AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Credits API, Generations API, Ping API, and 1 more. Tagged areas include Artificial Intelligence, Generative AI, Video, Image, and Video Generation.
 
 
   The Luma AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -373,7 +356,7 @@ plans:
 - name: Luma AI Plans Pricing
   plan_count: 1
   slug: luma-labs-plans-pricing
-random_paper: 26
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Luma AI Rate Limits
@@ -393,14 +376,14 @@ rules:
   slug: luma-labs-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 51.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.08
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -408,25 +391,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.69
+    base: 52.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.89
+    uncapped: 51.73
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 41
     catalog_earned: 66.8
     catalog_earned_first_party: 0.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.6
+  delta: 0.8
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 68.1
+    contract_quality: 70.8
     developer_ergonomics: 55.2
     discoverability: 76.7
     operational_transparency: 23.8
-  previous_composite: 41.3
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -434,7 +417,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 7
+      total: 3
     mcp: first-party
     skills: derived
   regulatory:
@@ -442,10 +425,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

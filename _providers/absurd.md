@@ -1,11 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: medium
+  label: Freemium
   onboarding: unknown
-  pricing: unknown
+  pricing: freemium
   public: false
   source:
+  - plans
   - rate-limits
   - security
   trial: false
@@ -28,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -169,37 +174,37 @@ overview: 'Absurd is profiled on the [APIs.io](https://apis.io/) network. Tagged
   Absurd''s developer surface includes support, pricing, and 18 more developer resources.'
 plans:
 - name: Absurd Plans Pricing
-  plan_count: 0
+  plan_count: 2
   slug: absurd-plans-pricing
-random_paper: 25
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Absurd Rate Limits
   slug: absurd-rate-limits
 score:
   band: emerging
-  composite: 15.0
+  composite: 18.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.05
+      contribution: 0.53
       facet: regulatory
       mean: 17.9
-      score: 18.2
+      score: 21.4
       weight: 0.15
-    base: 14.96
+    base: 18.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.0
+    uncapped: 18.88
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 27.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    artifact_dirs: 16
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.1
+  delta: 3.9
   facets:
-    access_clarity: 36.2
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.7
@@ -212,18 +217,18 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 2.9
+  previous_composite: 15.0
   provenance:
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

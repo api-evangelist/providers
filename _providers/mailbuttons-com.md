@@ -16,33 +16,40 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.2
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -98,6 +105,11 @@ asyncapis:
   name: Mailbuttons Com Webhooks
   slug: mailbuttons-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/mailbuttons-com/capabilities/mailbuttons-com-capability-edges.yml
+  title: Mailbuttons Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mailbuttons-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mailbuttons-com/agentic-access/mailbuttons-com-agentic-access.yml
   title: ''
@@ -231,6 +243,14 @@ common:
   title: ''
   type: Support
   url: https://mailbuttons.com/contact/
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailbuttons/mcp-server
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://mailbuttons.com/.well-known/skills/index.json
 created: '2026-11-17'
 description: Mailbuttons provides AI-powered email agents that automate business communications. Each agent has its own email address and a single job, such as quoting, sales outreach, or newsletter drafting. Users sign in with an email code, select an agent, and the AI handles the email workflow, requiring human approval before sending. The platform integrates with existing rate cards and supports WhatsApp and voice extensions in the roadmap.
 image: https://mailbuttons.com/og-image.png
@@ -263,18 +283,18 @@ modified: '2026-11-17'
 name: Mailbuttons
 nav: Providers
 network: true
-overview: 'Mailbuttons publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Jmap API, Mailboxes API, and 5 more. Tagged areas include AI Agents and Quoting.
+overview: 'Mailbuttons publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Auth API, Jmap API, Mailboxes API, and 5 more. Tagged areas include AI Agents and Quoting.
 
 
   The Mailbuttons catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Mailbuttons'' developer surface includes API reference, authentication, documentation, pricing, engineering blog, support, and 23 more developer resources.'
+  Mailbuttons'' developer surface includes API reference, authentication, documentation, pricing, engineering blog, support, and 26 more developer resources.'
 plans:
 - name: Mailbuttons Plans Pricing
   plan_count: 2
   slug: mailbuttons-com-plans-pricing
-random_paper: 26
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -290,32 +310,46 @@ rules:
   slug: mailbuttons-com-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.74
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 26.7
       weight: 0.15
-    base: 49.5
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 51.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.76
+    uncapped: 53.87
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.5
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 68.0
-    developer_ergonomics: 47.0
-    discoverability: 57.1
+    contract_quality: 74.9
+    developer_ergonomics: 45.9
+    discoverability: 64.3
     operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,13 +365,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
+screenshot: https://apis.io/screenshots/mailbuttons-com/mailbuttons-com-2026-12-08T225754.png
 security:
 - kind: authentication
   name: Mailbuttons Authentication

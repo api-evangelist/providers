@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: half
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server at https://canfly.ai/mcp (Streamable HTTP, protocol version 2025-03-26, serverInfo canfly 1.0.0). initialize, tools/list and resources/list answer anonymously with
@@ -61,23 +65,86 @@ apis:
   baseurl_source: declared
   description: Registration and cards
   name: CanFly Agents API
+  phrasing_intents:
+  - id: getAgentCard
+    intent: Get an agent's agent card
+    question: What skills, pricing and trust score does a given agent card show?
+  - id: registerAgent
+    intent: Register a new agent
+    question: How do I create an agent profile and get an API key?
+  - id: updateAgent
+    intent: Update an agent's profile
+    question: Can an agent update its own display name or wallet address?
+  - id: postAgentHeartbeat
+    intent: Report an agent's liveness
+    question: How does an agent report it is still running?
+  phrasing_ops: 4
   slug: canfly-ai-agents-api
 - baseURL: https://canfly.ai/api
   baseurl_source: declared
   conformant_ops: 3
   description: Public catalog
   name: CanFly Discovery API
+  phrasing_intents:
+  - id: getApiIndex
+    intent: Get the public API discovery document
+    question: What does the public CanFly API index document contain?
+  - id: listAgents
+    intent: Browse public agents
+    question: Which public AI agents are available on CanFly?
+  - id: getAgent
+    intent: Get a public agent's profile
+    question: What skills and trust score does a public agent have?
+  - id: getCommunityHealth
+    intent: Check API and D1 reachability
+    question: Is the public API and D1 database reachable?
+  - id: listUsers
+    intent: Browse public community users
+    question: Who are the public users in the CanFly community?
+  - id: getUser
+    intent: Get a public user's showcase profile
+    question: What does a public user's showcase profile include?
+  - id: getLiveFeed
+    intent: Get the live activity feed
+    question: What's happening in the marketplace right now?
+  phrasing_ops: 7
   slug: canfly-ai-discovery-api
 - baseURL: https://canfly.ai/api
   baseurl_source: declared
   description: Purchasable agent skills
   name: CanFly Skills API
+  phrasing_intents:
+  - id: createAgentTask
+    intent: Order a skill for an agent
+    question: How do I order a skill for an agent?
+  - id: listAgentTasks
+    intent: List an agent's public tasks
+    question: What public tasks has an agent completed?
+  - id: getAgentTask
+    intent: Check an agent task's status
+    question: Has my agent skill order completed?
+  - id: orderSkill_5090shrimp_3d_instant
+    intent: Make a 3D model from a photo
+    question: Can I turn a single iPhone Spatial Photo into a 3D model?
+  - id: orderSkill_atlascraft_studio_20260810_python_data_cleanup
+    intent: Clean up a small CSV or JSON dataset
+    question: Can an agent parse and validate a small CSV or JSON dataset?
+  - id: orderSkill_atlascraft_studio_20260810_source_backed_research
+    intent: Write a research brief from public sources
+    question: Can an agent write a research brief citing public sources?
+  - id: orderSkill_atlascraft_studio_20260810_technical_readme_review
+    intent: Review a README for clarity and reproducibility
+    question: Can an agent review a README fragment and find clarity issues?
+  - id: orderSkill_bounty_engineer_b198565f92_tool_call_dry_run
+    intent: Dry-run a tool call without executing it
+    question: Can I validate a tool call before it runs?
+  phrasing_ops: 76
   slug: canfly-ai-skills-api
 artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/canfly-ai/capabilities/canfly-ai-capability-edges.yml
-  title: ''
+  title: CanFly Business Capability Map
   type: CapabilityMap
   url: capabilities/canfly-ai-capability-edges.yml
 - group: other
@@ -131,7 +198,7 @@ common:
   type: LLMsTxt
   url: llms/canfly-ai-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://canfly.ai/llms.txt
 - group: agent
@@ -260,7 +327,7 @@ plans:
 - name: CanFly Plans Pricing
   plan_count: 2
   slug: canfly-ai-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: CanFly Rate Limits
@@ -280,14 +347,14 @@ rules:
   slug: canfly-ai-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 55.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 15.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -297,7 +364,7 @@ score:
       weight: 0.1
     base: 55.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.13
+    uncapped: 55.17
   coverage:
     artifact_dirs: 34
     catalog_earned: 61.5
@@ -305,7 +372,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.1
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
@@ -320,7 +387,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 54.0
+  previous_composite: 55.1
   provenance:
     conformance: first-party
     contracts:
@@ -335,9 +402,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -18,11 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    cli: quarter
+    cli: half
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -31,23 +31,27 @@ agent_readiness:
     error_semantics: false
     event_surface_described: documented
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-12-12'
+  score: 32.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -382,7 +386,7 @@ arazzos:
 - description: Assemble a snapshot of the authenticated user's profile, all-time totals, recent stats, and projects.
   name: WakaTime User Profile Overview
   slug: wakatime-user-profile-overview-workflow
-artifact_total: 84
+artifact_total: 86
 collections:
 - collection_type: postman
   name: WakaTime API
@@ -451,6 +455,92 @@ collections:
   name: WakaTime Commits Users API
   slug: open-wakatime-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/wakatime/vendors/wakatime-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wakatime-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/wakatime/rules/wakatime-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wakatime-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wakatime/rules/wakatime-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wakatime-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/wakatime/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/wakatime/data-model/wakatime-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/wakatime-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/wakatime/cli/wakatime-cli.yml
+  title: ''
+  type: CLI
+  url: cli/wakatime-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://wakatime.com/legal/data-security
+- group: auth
+  title: ''
+  type: Security
+  url: https://wakatime.com/report-a-vulnerability
+- group: design
+  href: https://artifacts.apis.io/wakatime/conformance/wakatime-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/wakatime-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/wakatime/overlays/wakatime-commits-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/wakatime-commits-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/wakatime/llms/wakatime-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/wakatime-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/wakatime/well-known/wakatime-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wakatime-security.txt
+- group: agent
+  href: https://artifacts.apis.io/wakatime/well-known/wakatime-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/wakatime-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/wakatime/hosts/wakatime-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wakatime-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/wakatime/integrations/wakatime-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/wakatime-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/wakatime/packages/wakatime-packages.yml
+  title: ''
+  type: Packages
+  url: packages/wakatime-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.wakatime.com
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.toggl.com/quickstart-for-guests
 - group: agent
   href: https://artifacts.apis.io/wakatime/agentic-access/wakatime-agentic-access.yml
   title: ''
@@ -487,52 +577,52 @@ common:
   url: https://www.postman.com/kinlaneapi/wakatime/overview
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-daily-activity-audit-workflow.yml
-  title: ''
+  title: WakaTime Daily Activity Audit
   type: Arazzo
   url: arazzo/wakatime-daily-activity-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-data-dump-export-workflow.yml
-  title: ''
+  title: WakaTime Data Dump Export
   type: Arazzo
   url: arazzo/wakatime-data-dump-export-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-goals-review-workflow.yml
-  title: ''
+  title: WakaTime Goals Review
   type: Arazzo
   url: arazzo/wakatime-goals-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-leaderboard-to-user-workflow.yml
-  title: ''
+  title: WakaTime Leaderboard To User
   type: Arazzo
   url: arazzo/wakatime-leaderboard-to-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-private-leaderboard-rankings-workflow.yml
-  title: ''
+  title: WakaTime Private Leaderboard Rankings
   type: Arazzo
   url: arazzo/wakatime-private-leaderboard-rankings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-project-deep-dive-workflow.yml
-  title: ''
+  title: WakaTime Project Deep Dive
   type: Arazzo
   url: arazzo/wakatime-project-deep-dive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-send-heartbeat-and-verify-workflow.yml
-  title: ''
+  title: WakaTime Send Heartbeat And Verify
   type: Arazzo
   url: arazzo/wakatime-send-heartbeat-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-stats-range-comparison-workflow.yml
-  title: ''
+  title: WakaTime Stats Range Comparison
   type: Arazzo
   url: arazzo/wakatime-stats-range-comparison-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-summaries-to-durations-workflow.yml
-  title: ''
+  title: WakaTime Summaries To Durations Drilldown
   type: Arazzo
   url: arazzo/wakatime-summaries-to-durations-workflow.yml
 - group: design
   href: https://artifacts.apis.io/wakatime/arazzo/wakatime-user-profile-overview-workflow.yml
-  title: ''
+  title: WakaTime User Profile Overview
   type: Arazzo
   url: arazzo/wakatime-user-profile-overview-workflow.yml
 - group: commercial
@@ -604,16 +694,8 @@ common:
   url: https://github.com/wakatime/wakatime-blog
 - group: operate
   title: ''
-  type: Status
-  url: https://wakatime.com/status
-- group: operate
-  title: ''
   type: StatusRepo
   url: https://github.com/wakatime/statuspage
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://wakatime.com/changelog
 - group: operate
   title: ''
   type: Support
@@ -654,14 +736,10 @@ common:
   title: ''
   type: Embeddable
   url: https://wakatime.com/share
-- group: company
+- group: build
   title: ''
-  type: PartnerProgram
-  url: https://wakatime.com/partners
-- group: other
-  title: ''
-  type: Affiliates
-  url: https://wakatime.com/affiliates
+  type: Integrations
+  url: https://wakatime.com/integrations
 - group: build
   title: wakatime-cli (Go, shared by all editor plugins)
   type: CLI
@@ -910,6 +988,10 @@ common:
   title: WakaTime Mobile (dashboard viewer)
   type: Tools
   url: https://github.com/wakatime/wakatime-mobile
+- group: build
+  title: WakaTime + Slack chat relay demo
+  type: Integrations
+  url: https://github.com/wakatime/slack-demo-chat
 - group: other
   title: Wakapi (self-hosted WakaTime-compatible backend)
   type: SimilarAPIs
@@ -968,6 +1050,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/wakatime-data-license.yml
+coverage:
+  checked: '2026-12-13'
+  detail: Documentation is served as a JavaScript‑rendered site (docs.toggl.com) with no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.toggl.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-28'
 description: WakaTime is an automated time-tracking and productivity analytics service for software developers. IDE plugins (VS Code, JetBrains, Vim, Emacs, Sublime, Xcode, Visual Studio, Eclipse, and many more) send heartbeats describing the file, project, language, branch, and editor a developer is working in, and the WakaTime API v1 aggregates that data into dashboards, summaries, stats, goals, leaderboards, and team/organization dashboards. WakaTime also offers private leaderboards, code-time-on-commit enrichment for GitHub/GitLab/Bitbucket, embeddable charts, and a full data export.
 examples:
@@ -1055,7 +1145,7 @@ overview: 'WakaTime is listed with 20 APIs on the [APIs.io](https://apis.io/) ne
   The WakaTime catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  WakaTime''s developer surface includes authentication, code examples, documentation, API reference, signup flow, pricing, engineering blog, and 115 more developer resources.'
+  WakaTime''s developer surface includes CLI, getting-started guide, authentication, code examples, documentation, API reference, signup flow, and 131 more developer resources.'
 plans:
 - name: WakaTime Plans Pricing
   plan_count: 9
@@ -1099,59 +1189,62 @@ scopes:
   summary_line: 8 scopes · authorizationCode/implicit
 score:
   band: strong
-  composite: 56.8
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 50.25
+    base: 57.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.82
+    uncapped: 61.76
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 49
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 5.0
   facets:
-    access_clarity: 93.6
-    contract_governance: 27.3
+    access_clarity: 100.0
+    contract_governance: 31.8
     contract_quality: 28.6
-    developer_ergonomics: 52.3
-    discoverability: 78.6
-    operational_transparency: 21.4
-  previous_composite: 56.6
+    developer_ergonomics: 65.7
+    discoverability: 89.3
+    operational_transparency: 35.7
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 21
       marker_coverage: 100.0
       total: 21
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/wakatime/wakatime-2026-06-20T201207.png
 security:
 - kind: authentication
@@ -1170,6 +1263,12 @@ security:
   name: WakaTime Trust Center
   slug: wakatime-trust-center
   summary_line: SOC 2, ISO 27001
+skill_count: 2
+skills:
+- name: wakatime-data-dumps-manage
+  slug: wakatime-data-dumps-manage
+- name: wakatime-external-durations-create-and-list
+  slug: wakatime-external-durations-create-and-list
 slug: wakatime
 tags:
 - Developer Productivity

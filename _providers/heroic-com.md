@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API documentation for Heroic's dark web monitoring and breach detection services.
@@ -61,7 +65,7 @@ common:
   url: https://heroic.com
 - group: other
   href: https://artifacts.apis.io/heroic-com/capabilities/heroic-com-capability-edges.yml
-  title: ''
+  title: Heroic Business Capability Map
   type: CapabilityMap
   url: capabilities/heroic-com-capability-edges.yml
 - group: agent
@@ -184,7 +188,7 @@ overview: 'HEROIC is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   HEROIC''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 14 more developer resources.'
-random_paper: 18
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -200,25 +204,26 @@ rules:
   slug: heroic-com-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 29.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.12
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 14.3
       weight: 0.15
     base: 29.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.74
+    uncapped: 28.98
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 35.6
@@ -232,6 +237,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 28.7
   provenance:
     conformance: first-party
     contracts:
@@ -245,9 +251,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

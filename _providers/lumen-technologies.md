@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -187,7 +191,7 @@ common:
   url: finops/lumen-technologies-finops.yml
 - group: other
   href: https://artifacts.apis.io/lumen-technologies/capabilities/lumen-technologies-capability-edges.yml
-  title: ''
+  title: Lumen Technologies Business Capability Map
   type: CapabilityMap
   url: capabilities/lumen-technologies-capability-edges.yml
 - group: agent
@@ -242,6 +246,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.lumen.com/en-us/about/legal/api-developer-terms-and-conditions.html
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.lumen.com/en-us/partner/channel-partner-program.html
 - group: agent
   title: ''
   type: LlmsText
@@ -310,12 +318,12 @@ overview: 'Lumen Technologies publishes 1 API contract, indexed on the [APIs.io]
   The Lumen Technologies catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lumen Technologies'' developer surface includes pricing, changelog, getting-started guide, authentication, developer portal, documentation, FAQ, and 32 more developer resources.'
+  Lumen Technologies'' developer surface includes pricing, changelog, getting-started guide, authentication, developer portal, documentation, FAQ, and 33 more developer resources.'
 plans:
 - name: Lumen Technologies Plans Pricing
   plan_count: 2
   slug: lumen-technologies-plans-pricing
-random_paper: 26
+random_paper: 34
 rate_limits:
 - limit_count: 2
   name: Lumen Technologies Rate Limits
@@ -340,14 +348,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 51.5
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.19
+      contribution: 1.53
       facet: regulatory
       mean: 20.4
-      score: 35.0
+      score: 30.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -357,7 +365,7 @@ score:
       weight: 0.1
     base: 50.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.53
+    uncapped: 50.87
   coverage:
     artifact_dirs: 32
     catalog_earned: 60.8
@@ -365,7 +373,7 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 17.7
+  delta: -0.6
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -373,7 +381,7 @@ score:
     developer_ergonomics: 43.5
     discoverability: 75.0
     operational_transparency: 33.3
-  previous_composite: 33.8
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -389,10 +397,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

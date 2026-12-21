@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -171,7 +175,7 @@ common:
   type: FinOps
   url: finops/varian-medical-systems-finops.yml
 - group: other
-  title: ''
+  title: Siemens Healthineers
   type: ParentCompany
   url: https://apis.io/providers/siemens-healthineers/
 - group: agent
@@ -199,39 +203,39 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/varian-medical-systems
 - group: start
-  title: ''
+  title: ARIA FHIR Developer Portal
   type: Portal
   url: https://varian.dynamicfhir.com/varian/basepractice/r4
 - group: docs
-  title: ''
+  title: ARIA FHIR API Documentation
   type: Documentation
   url: https://varian.dynamicfhir.com/varian/basepractice/r4/Home/ApiDocumentation
 - group: other
-  title: ''
+  title: FHIR Capability Statement
   type: CapabilityStatement
   url: https://varian.dynamicfhir.com/fhir/varian/basepractice/r4/metadata
 - group: docs
-  title: ''
+  title: ARIA API Overview
   type: Documentation
   url: https://www.gatewayscripts.com/post/webinars-revisited-a-review-of-aria-apis
 - group: other
-  title: ''
+  title: ARIA Oncology Information System
   type: Product
   url: https://cancercare.siemens-healthineers.com/products/software/digital-oncology/oncology-management-systems/aria-oncology-information-system
 - group: company
-  title: ''
+  title: Varian Website
   type: Website
   url: https://www.varian.com
 - group: company
-  title: ''
+  title: Siemens Healthineers Cancer Care
   type: Website
   url: https://cancercare.siemens-healthineers.com
 - group: other
-  title: ''
+  title: HL7 FHIR Standard
   type: Standards
   url: https://hl7.org/fhir/R4/
 - group: other
-  title: ''
+  title: DICOM Standard
   type: Standards
   url: https://www.dicomstandard.org
 created: '2026-05-03'
@@ -333,18 +337,18 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: thin
-  composite: 33.5
+  composite: 33.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.47
+      contribution: 1.61
       facet: regulatory
       mean: 12.1
-      score: 21.9
+      score: 22.8
       weight: 0.15
     base: 32.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.53
+    uncapped: 33.67
   coverage:
     artifact_dirs: 22
     catalog_earned: 51.5
@@ -352,7 +356,7 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 4.3
     contract_governance: 13.6
@@ -360,7 +364,7 @@ score:
     developer_ergonomics: 30.2
     discoverability: 64.3
     operational_transparency: 4.8
-  previous_composite: 33.7
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     contracts:
@@ -373,9 +377,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-12-12'
+  score: 36.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 7
@@ -760,7 +764,7 @@ apis:
     question: Which serverless workgroups exist in my namespace?
   phrasing_ops: 5
   slug: amazon-redshift-workgroup-api
-artifact_total: 340
+artifact_total: 345
 collections:
 - collection_type: postman
   name: Amazon Redshift Data Metadata API
@@ -920,7 +924,7 @@ common:
   url: https://github.com/aws
 - group: other
   href: https://artifacts.apis.io/amazon-redshift/capabilities/amazon-redshift-capability-edges.yml
-  title: ''
+  title: Amazon Redshift Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-redshift-capability-edges.yml
 - group: operate
@@ -1011,6 +1015,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.aws.amazon.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-redshift/terms/amazon-redshift-terms-of-service.yml
   title: ''
@@ -1146,6 +1154,17 @@ finops:
   slug: amazon-redshift-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Load data from and query data in S3 using COPY commands, Redshift Spectrum, and data lake integration.
+  name: Amazon S3
+- description: Automated ETL job orchestration and data catalog integration for data warehouse loading.
+  name: AWS Glue
+- description: Connect QuickSight directly to Redshift for serverless BI dashboards and visualizations.
+  name: Amazon QuickSight
+- description: Trigger Lambda functions from Redshift Data API results for event-driven data processing workflows.
+  name: AWS Lambda
+- description: Provision and manage Redshift clusters and serverless workgroups using Terraform infrastructure-as-code.
+  name: Terraform
 json_schemas:
 - name: BatchExecuteStatementInput
   property_count: 15
@@ -1895,12 +1914,12 @@ overview: 'Amazon Redshift is listed with 35 APIs on the [APIs.io](https://apis.
   The Amazon Redshift catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Redshift''s developer surface includes CLI, signup flow, changelog, authentication, engineering blog, support, documentation, and 45 more developer resources.'
+  Amazon Redshift''s developer surface includes CLI, signup flow, changelog, authentication, engineering blog, support, documentation, and 46 more developer resources.'
 plans:
 - name: Amazon Redshift Plans Pricing
   plan_count: 11
   slug: amazon-redshift-plans-pricing
-random_paper: 8
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: Amazon Redshift Rate Limits
@@ -1943,14 +1962,14 @@ rules:
   slug: amazon-redshift-spectral-rules
 score:
   band: exemplar
-  composite: 77.9
+  composite: 78.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1960,7 +1979,7 @@ score:
       weight: 0.1
     base: 74.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.94
+    uncapped: 78.15
   coverage:
     artifact_dirs: 44
     catalog_earned: 81.0
@@ -1968,7 +1987,7 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -1981,7 +2000,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.8
+  previous_composite: 77.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1996,9 +2015,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

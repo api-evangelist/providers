@@ -14,11 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    cli: half
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-12-12'
+  score: 21.6
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Dework runs a public GraphQL API (Apollo Server) at api.dework.xyz/graphql that powers the Dework web app, plus a NestJS health endpoint at api.dework.xyz/health. The endpoint is live but undocumented
@@ -55,8 +59,13 @@ apis:
 - description: Dework API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-09); not the provider's own document.
   name: Dework API
   slug: dework-api
-artifact_total: 13
+artifact_total: 17
 common:
+- group: agent
+  href: https://artifacts.apis.io/dework/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/dework/rules/dework-rules.yml
   title: ''
@@ -154,8 +163,8 @@ common:
   type: DomainSecurity
   url: security/dework-domain-security.yml
 coverage:
-  checked: '2026-12-09'
-  detail: OpenAPI spec is hosted on Paragraph domain and cannot be verified as Dework's.
+  checked: '2026-12-12'
+  detail: OpenAPI spec is hosted on docs.paragraph.com and describes Paragraph’s API, not Dework’s, so Dework has no owned machine‑readable contract.
   evidence:
   - status: 200
     url: https://docs.paragraph.com/openapi.json
@@ -199,8 +208,8 @@ overview: 'Dework is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Dework catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dework''s developer surface includes CLI, authentication, API reference, documentation, getting-started guide, signup flow, support, and 14 more developer resources.'
-random_paper: 8
+  Dework''s developer surface includes CLI, authentication, API reference, documentation, getting-started guide, signup flow, support, and 15 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -216,34 +225,34 @@ rules:
   slug: dework-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 31.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
-    base: 30.27
+    base: 31.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.62
+    uncapped: 30.96
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.6
+  delta: 1.4
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 53.5
+    developer_ergonomics: 59.8
     discoverability: 69.6
     operational_transparency: 4.8
-  previous_composite: 13.0
+  previous_composite: 29.6
   provenance:
     conformance: derived
     contracts:
@@ -252,15 +261,16 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -275,6 +285,16 @@ security:
   name: Dework Domain Security
   slug: dework-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: dework-chat-interaction
+  slug: dework-chat-interaction
+- name: dework-launch-agent-run
+  slug: dework-launch-agent-run
+- name: dework-posts-create-and-retrieve
+  slug: dework-posts-create-and-retrieve
+- name: dework-schedule-approve-string
+  slug: dework-schedule-approve-string
 slug: dework
 tags:
 - Company

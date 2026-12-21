@@ -12,11 +12,11 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Alterya by Chainalysis (product)
   type: Product
   url: https://www.chainalysis.com/product/alterya/
 - group: company
-  title: ''
+  title: Chainalysis acquisition announcement
   type: About
   url: https://www.chainalysis.com/blog/chainalysis-alterya-announcement/
 created: '2026-07-17'
@@ -28,7 +28,7 @@ name: Alterya
 nav: Providers
 network: true
 overview: Alterya is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fraud Prevention, Cryptocurrency, Blockchain, and Financial Services.
-random_paper: 26
+random_paper: 34
 screenshot: https://apis.io/screenshots/alterya/alterya-2026-07-25T195839.png
 slug: alterya
 tags:

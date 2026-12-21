@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1041
   human_in_the_loop: 3
@@ -105,6 +109,32 @@ apis:
   baseurl_source: declared
   description: The drives.list API from Microsoft OneDrive — 87 operation(s) for drives.list.
   name: Microsoft OneDrive Drives.list API
+  phrasing_intents:
+  - id: drives.GetList
+    intent: Get the SharePoint list behind a drive
+    question: What SharePoint document library list sits behind a OneDrive for Business drive?
+  - id: drives.UpdateList
+    intent: Rename or update a drive's SharePoint list
+    question: How do I rename the SharePoint document library behind a OneDrive drive?
+  - id: drives.DeleteList
+    intent: Delete the SharePoint list behind a drive
+    question: Can I delete the SharePoint document library behind a OneDrive drive?
+  - id: drives.list.ListColumns
+    intent: List the columns of a drive's SharePoint list
+    question: What columns are in the SharePoint document library behind a OneDrive drive?
+  - id: drives.list.CreateColumns
+    intent: Add a column to a drive's SharePoint list
+    question: How do I add a new column to the SharePoint document library behind a OneDrive drive?
+  - id: drives.list.GetColumns
+    intent: Get one column of a drive's SharePoint list
+    question: What type and settings does a specific column on a drive's list have?
+  - id: drives.list.UpdateColumns
+    intent: Rename or update a column on a drive's SharePoint list
+    question: How do I rename a column on the SharePoint document library behind a OneDrive drive?
+  - id: drives.list.DeleteColumns
+    intent: Delete a column from a drive's SharePoint list
+    question: Can I delete a column from the SharePoint document library behind a OneDrive drive?
+  phrasing_ops: 134
   slug: microsoft-onedrive-drives-list-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -223,22 +253,7 @@ apis:
     question: How many drives does a user have?
   phrasing_ops: 3
   slug: microsoft-onedrive-users-drive-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Drive Items API from Microsoft OneDrive, for drive items.
-  name: Microsoft OneDrive Drive Items API
-  slug: microsoft-onedrive-drive-items-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Drives API from Microsoft OneDrive, for drives.
-  name: Microsoft OneDrive Drives API
-  slug: microsoft-onedrive-drives-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Sharing API from Microsoft OneDrive, for sharing.
-  name: Microsoft OneDrive Sharing API
-  slug: microsoft-onedrive-sharing-api
-artifact_total: 46
+artifact_total: 43
 collections:
 - collection_type: open
   name: Microsoft OneDrive API (Microsoft Graph) DriveItems API
@@ -432,6 +447,10 @@ common:
   title: ''
   type: Support
   url: https://support.microsoft.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: commercial
   href: https://artifacts.apis.io/microsoft-onedrive/terms/microsoft-onedrive-terms-of-service.yml
   title: ''
@@ -529,18 +548,18 @@ modified: '2026-05-19'
 name: Microsoft OneDrive
 nav: Providers
 network: true
-overview: 'Microsoft OneDrive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Drives.drive.Actions API, Drives.drive API, Drives.drive.Functions API, and 13 more. Tagged areas include Cloud Storage, File Storage, File, Microsoft, and Microsoft 365.
+overview: 'Microsoft OneDrive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Drives.drive.Actions API, Drives.drive API, Drives.drive.Functions API, and 10 more. Tagged areas include Cloud Storage, File Storage, File, Microsoft, and Microsoft 365.
 
 
   The Microsoft OneDrive catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft OneDrive''s developer surface includes changelog, engineering blog, getting-started guide, authentication, developer portal, documentation, support, and 38 more developer resources.'
+  Microsoft OneDrive''s developer surface includes changelog, engineering blog, getting-started guide, authentication, developer portal, documentation, support, and 39 more developer resources.'
 plans:
 - name: Microsoft OneDrive Plans Pricing
   plan_count: 3
   slug: microsoft-onedrive-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Microsoft OneDrive Rate Limits
@@ -560,14 +579,14 @@ rules:
   slug: microsoft-onedrive-rules
 score:
   band: developing
-  composite: 53.8
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -577,15 +596,15 @@ score:
       weight: 0.1
     base: 51.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.84
+    uncapped: 54.08
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.3
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
@@ -593,7 +612,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 76.8
     operational_transparency: 40.5
-  previous_composite: 54.2
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -601,7 +620,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 15
+      total: 11
     mcp: derived
     skills: derived
   regulatory:
@@ -609,9 +628,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

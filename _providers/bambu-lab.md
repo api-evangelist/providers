@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Bambu Lab provides a cloud API documented on their wiki, but no public OpenAPI or other machine‑readable contract is available.
@@ -149,12 +153,12 @@ common:
   type: DataLicense
   url: data-license/bambu-lab-data-license.yml
 coverage:
-  checked: '2026-12-08'
-  detail: The provider's documentation on the wiki does not publish an OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract.
+  checked: '2026-12-12'
+  detail: Documentation at https://wiki.bambulab.com returns HTML with JavaScript rendering and no discoverable OpenAPI or other spec.
   evidence:
   - status: 200
     url: https://wiki.bambulab.com/en/software/third-party-integration
-  reason: no-machine-readable-spec
+  reason: js-rendered-docs
   state: unreadable
 created: '2026-07-17'
 description: 'Bambu Lab is a consumer 3D-printing company (X-series, P-series, and A-series printers, the AMS multi-material system, and the MakerWorld model platform) that connects its printers to the Bambu Handy app and Bambu Studio slicer over a cloud and LAN control plane. There is no open, self-service public REST API: machine control runs over an MQTT interface (us/cn.mqtt.bambulab.com:8883, TLS, authenticated with a Bambu account user id and MQTT token), and a firmware-level "printer control authorization" mechanism now gates binding, firmware updates, camera streams, and print/movement commands. Third parties integrate through Bambu Connect, LAN Developer Mode, or by applying for SDK access; the practical API surface today is community-reverse-engineered (OpenBambuAPI, Bambu-Lab-Cloud-API, and Python/Rust client libraries). Added to the API Evangelist network from the IDG Capital portfolio and enriched from public sources.'
@@ -171,26 +175,26 @@ overview: 'Bambu Lab is listed with 1 API on the [APIs.io](https://apis.io/) net
 random_paper: 27
 score:
   band: emerging
-  composite: 22.6
+  composite: 23.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 0.21
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 16.5
       weight: 0.15
     base: 23.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.64
+    uncapped: 23.21
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 0.6
   facets:
     access_clarity: 42.6
     contract_governance: 0.0
@@ -198,7 +202,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 64.3
     operational_transparency: 19.0
-  previous_composite: 19.3
+  previous_composite: 22.6
   provenance:
     mcp: derived
   regulatory:
@@ -206,9 +210,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

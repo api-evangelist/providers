@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 648
   human_in_the_loop: 12
@@ -1588,7 +1592,7 @@ artifact_total: 544
 common:
 - group: other
   href: https://artifacts.apis.io/folio/capabilities/folio-capability-edges.yml
-  title: ''
+  title: FOLIO Business Capability Map
   type: CapabilityMap
   url: capabilities/folio-capability-edges.yml
 - group: agent
@@ -1606,11 +1610,6 @@ common:
   title: ''
   type: Spectral
   url: rules/folio-mod-record-specifications-spectral-rules.yml
-- group: design
-  href: https://artifacts.apis.io/folio/rules/folio-mod-quick-marc-spectral-rules.yml
-  title: ''
-  type: Spectral
-  url: rules/folio-mod-quick-marc-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/folio/json-ld/folio-context.jsonld
   title: ''
@@ -1797,7 +1796,7 @@ common:
   type: DataProcessing
   url: privacy/folio-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/folio-org/folio-eureka-ai-dev
 created: '2026-10-09'
@@ -2359,12 +2358,12 @@ overview: 'FOLIO publishes 101 API contracts, indexed on the [APIs.io](https://a
   The FOLIO catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  FOLIO''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 39 more developer resources.'
+  FOLIO''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 38 more developer resources.'
 plans:
 - name: FOLIO Plans Pricing
   plan_count: 0
   slug: folio-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: FOLIO Rate Limits
@@ -2421,7 +2420,7 @@ score:
     catalog_gap: 49.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 12.8
     contract_governance: 76.5
@@ -2429,7 +2428,7 @@ score:
     developer_ergonomics: 78.5
     discoverability: 75.0
     operational_transparency: 40.5
-  previous_composite: 60.0
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2446,8 +2445,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

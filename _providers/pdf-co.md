@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
@@ -203,87 +207,87 @@ common:
   type: Authentication
   url: authentication/pdf-co-authentication.yml
 - group: start
-  title: ''
+  title: PDF.co Home
   type: Portal
   url: https://pdf.co
 - group: docs
-  title: ''
+  title: PDF.co Docs
   type: Documentation
   url: https://docs.pdf.co
 - group: docs
-  title: ''
+  title: PDF.co API Reference
   type: Documentation
   url: https://docs.pdf.co/api-reference
 - group: docs
-  title: ''
+  title: PDF.co OpenAPI Spec
   type: OpenAPI
   url: https://docs.pdf.co/openapi.json
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://app.pdf.co/signup
 - group: start
-  title: ''
+  title: PDF.co Dashboard
   type: Login
   url: https://app.pdf.co/account/dashboard
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://pdf.co/pricing
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://support.pdf.co/en
 - group: docs
-  title: ''
+  title: Integrations
   type: Documentation
   url: https://pdf.co/integrations
 - group: build
-  title: ''
+  title: PDF.co GitHub
   type: GitHub
   url: https://github.com/pdfdotco
 - group: build
-  title: ''
+  title: API Code Samples
   type: SourceCode
   url: https://github.com/pdfdotco/pdf-co-api-samples
 - group: docs
-  title: ''
+  title: PDF.co MCP Server
   type: Documentation
   url: https://github.com/pdfdotco/pdfco-mcp
 - group: build
-  title: ''
+  title: PDF.co n8n Node
   type: Plugin
   url: https://github.com/pdfdotco/n8n-nodes-pdfco
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://pdf.co/resources/blog
 - group: docs
-  title: ''
+  title: Tutorials
   type: Documentation
   url: https://pdf.co/tutorials
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://docs.pdf.co/knowledgebase/security
 - group: commercial
-  title: ''
+  title: Terms
   type: TermsOfService
   url: https://pdf.co/terms
 - group: commercial
-  title: ''
+  title: Privacy
   type: Privacy
   url: https://pdf.co/privacy
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://docs.pdf.co/api-reference/authentication
 - group: design
-  title: ''
+  title: Webhooks and Callbacks
   type: Webhooks
   url: https://docs.pdf.co/glossary/webhook-and-callbacks
 - group: company
-  title: ''
+  title: About PDF.co
   type: About
   url: https://pdf.co/about
 - group: commercial
@@ -377,14 +381,14 @@ rules:
   slug: pdf-co-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 2.09
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 29.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -394,7 +398,7 @@ score:
       weight: 0.1
     base: 49.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.07
+    uncapped: 51.32
   coverage:
     artifact_dirs: 24
     catalog_earned: 57.7
@@ -402,7 +406,7 @@ score:
     catalog_gap: 57.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 9.8
@@ -410,7 +414,7 @@ score:
     developer_ergonomics: 38.4
     discoverability: 58.9
     operational_transparency: 21.4
-  previous_composite: 51.2
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     contracts:
@@ -423,9 +427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

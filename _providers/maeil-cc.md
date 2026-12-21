@@ -18,7 +18,8 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    cli: na
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: na
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-21'
+  score: 15.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for sending calendar invites via phone number and retrieving email on acceptance.
@@ -132,35 +139,43 @@ plans:
 - name: maeil Plans Pricing
   plan_count: 5
   slug: maeil-cc-plans-pricing
-random_paper: 7
+random_paper: 3
 score:
   band: emerging
-  composite: 18.9
+  composite: 19.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.31
+      contribution: -1.11
       facet: regulatory
       mean: 20.4
-      score: 11.7
+      score: 13.0
       weight: 0.15
-    base: 20.17
+    base: 20.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.87
+    uncapped: 19.69
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 66.1
+    developer_ergonomics: 16.3
+    discoverability: 73.2
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.5
   provenance:
     mcp: unknown
   regulatory:
@@ -168,13 +183,15 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 11.7
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/maeil-cc/maeil-cc-2026-12-08T225727.png
 security:
 - kind: domain-security
   name: maeil Domain Security

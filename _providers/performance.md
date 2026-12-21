@@ -4,6 +4,6 @@ layout: provider
 name: performance
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 10
 slug: performance
 ---

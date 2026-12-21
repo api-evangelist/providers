@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 1
@@ -146,7 +150,7 @@ artifact_total: 23
 common:
 - group: other
   href: https://artifacts.apis.io/bombbomb/capabilities/bombbomb-capability-edges.yml
-  title: ''
+  title: BombBomb Business Capability Map
   type: CapabilityMap
   url: capabilities/bombbomb-capability-edges.yml
 - group: agent
@@ -288,7 +292,7 @@ plans:
 - name: BombBomb Plans Pricing
   plan_count: 3
   slug: bombbomb-plans-pricing
-random_paper: 20
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -309,14 +313,14 @@ scopes:
   summary_line: 23 scopes · implicit
 score:
   band: developing
-  composite: 43.7
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.44
+      contribution: 1.55
       facet: regulatory
       mean: 18.8
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -326,15 +330,15 @@ score:
       weight: 0.1
     base: 41.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.65
+    uncapped: 43.76
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -342,7 +346,7 @@ score:
     developer_ergonomics: 46.5
     discoverability: 75.0
     operational_transparency: 4.8
-  previous_composite: 43.9
+  previous_composite: 43.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +361,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -372,7 +376,7 @@ security:
 - kind: domain-security
   name: BombBomb Domain Security
   slug: bombbomb-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: bombbomb
 tags:
 - Company

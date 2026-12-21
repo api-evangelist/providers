@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.6
-  scored_at: '2026-12-12'
+  score: 64.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -959,7 +963,7 @@ common:
   url: https://www.zoominfo.com/
 - group: other
   href: https://artifacts.apis.io/zoominfo/capabilities/zoominfo-capability-edges.yml
-  title: ''
+  title: ZoomInfo Business Capability Map
   type: CapabilityMap
   url: capabilities/zoominfo-capability-edges.yml
 - group: other
@@ -1149,42 +1153,42 @@ common:
   url: https://www.postman.com/kinlaneapi/zoominfo/overview
 - group: design
   href: https://artifacts.apis.io/zoominfo/arazzo/zoominfo-authenticate-contact-search-workflow.yml
-  title: ''
+  title: ZoomInfo Authenticate and Search Contacts
   type: Arazzo
   url: arazzo/zoominfo-authenticate-contact-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoominfo/arazzo/zoominfo-company-master-data-enrich-workflow.yml
-  title: ''
+  title: ZoomInfo Resolve a Company from a URL
   type: Arazzo
   url: arazzo/zoominfo-company-master-data-enrich-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoominfo/arazzo/zoominfo-company-search-enrich-workflow.yml
-  title: ''
+  title: ZoomInfo Search and Enrich a Company
   type: Arazzo
   url: arazzo/zoominfo-company-search-enrich-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoominfo/arazzo/zoominfo-company-search-intent-enrich-workflow.yml
-  title: ''
+  title: ZoomInfo Search a Company and Pull Its Intent
   type: Arazzo
   url: arazzo/zoominfo-company-search-intent-enrich-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoominfo/arazzo/zoominfo-contact-search-enrich-workflow.yml
-  title: ''
+  title: ZoomInfo Search and Enrich a Contact
   type: Arazzo
   url: arazzo/zoominfo-contact-search-enrich-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoominfo/arazzo/zoominfo-intent-search-enrich-company-workflow.yml
-  title: ''
+  title: ZoomInfo Find Intent Signals and Enrich the Account
   type: Arazzo
   url: arazzo/zoominfo-intent-search-enrich-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoominfo/arazzo/zoominfo-scoop-search-enrich-company-workflow.yml
-  title: ''
+  title: ZoomInfo Find Scoops and Enrich the Company
   type: Arazzo
   url: arazzo/zoominfo-scoop-search-enrich-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoominfo/arazzo/zoominfo-scoop-search-then-enrich-workflow.yml
-  title: ''
+  title: ZoomInfo Discover Scoops then Refine by Department
   type: Arazzo
   url: arazzo/zoominfo-scoop-search-then-enrich-workflow.yml
 - group: company
@@ -1192,31 +1196,31 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/zoominfo
 - group: commercial
-  title: ''
+  title: Pricing | ZoomInfo
   type: Pricing
   url: https://www.zoominfo.com/pricing
 - group: company
-  title: ''
+  title: B2B Sales and Marketing Content | ZoomInfo Blog
   type: Blog
   url: https://pipeline.zoominfo.com/
 - group: other
-  title: ''
+  title: Case Studies | Customer Success | ZoomInfo
   type: Customers
   url: https://www.zoominfo.com/about/case-studies
 - group: company
-  title: ''
+  title: Program Partnership Benefits | Partner with ZoomInfo
   type: Partners
   url: https://www.zoominfo.com/partner
 - group: operate
-  title: ''
+  title: Help Center | ZoomInfo
   type: Support
   url: https://www.zoominfo.com/about/help-center
 - group: operate
-  title: ''
+  title: Frequently Asked Questions About ZoomInfos Business
   type: FAQ
   url: https://www.zoominfo.com/faqs/business
 - group: other
-  title: ''
+  title: Go-to-Market Glossary | ZoomInfo Blog
   type: Glossary
   url: https://pipeline.zoominfo.com/glossary
 - group: auth
@@ -1270,7 +1274,7 @@ common:
   type: Vocabulary
   url: vocabulary/zoominfo-vocabulary.yaml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/Zoominfo/zoominfo-mcp-plugin
 - group: commercial
@@ -1304,11 +1308,11 @@ common:
   type: DataLicense
   url: data-license/zoominfo-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zoominfo/zoominfo-mcp-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zoominfo/gtm-ai-cli
 created: '2025-02-09'
@@ -4064,7 +4068,7 @@ plans:
 - name: ZoomInfo Plans Pricing
   plan_count: 3
   slug: zoominfo-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 6
   name: ZoomInfo Rate Limits
@@ -4112,14 +4116,14 @@ scopes:
   summary_line: 24 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 85.1
+  composite: 85.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -4129,7 +4133,7 @@ score:
       weight: 0.1
     base: 78.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 85.13
+    uncapped: 85.25
   coverage:
     artifact_dirs: 51
     catalog_earned: 90.0
@@ -4137,7 +4141,7 @@ score:
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -4166,9 +4170,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -4182,7 +4186,7 @@ security:
 - kind: domain-security
   name: ZoomInfo Domain Security
   slug: zoominfo-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: ZoomInfo Vulnerability Disclosure
   slug: zoominfo-vulnerability-disclosure

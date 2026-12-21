@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://{project-id}.api.apoxy.dev
@@ -69,6 +73,11 @@ apis:
   slug: mcp-server
 artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/apoxy/capabilities/apoxy-capability-edges.yml
+  title: Apoxy Business Capability Map
+  type: CapabilityMap
+  url: capabilities/apoxy-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/apoxy/cli/apoxy-cli.yml
   title: ''
@@ -328,7 +337,7 @@ overview: 'Apoxy publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Apoxy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Apoxy''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 36 more developer resources.'
+  Apoxy''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 37 more developer resources.'
 plans:
 - name: Apoxy Plans Pricing
   plan_count: 3
@@ -371,12 +380,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 58.2
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 32
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -384,6 +394,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 85.0
     operational_transparency: 71.4
+  previous_composite: 58.2
   provenance:
     conformance: derived
     contracts:
@@ -399,8 +410,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

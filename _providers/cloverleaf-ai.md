@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: A remote, OAuth-protected Model Context Protocol server that exposes Cloverleaf AI's government meeting intelligence to AI agents and assistants. Found by host discovery (mcp.cloverleaf.ai) rather tha
@@ -216,7 +220,7 @@ plans:
 - name: Cloverleaf AI Plans Pricing
   plan_count: 0
   slug: cloverleaf-ai-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Cloverleaf AI Rate Limits
@@ -228,18 +232,18 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.2
+  composite: 28.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.96
+      contribution: 1.9
       facet: regulatory
       mean: 13.3
-      score: 26.4
+      score: 26.0
       weight: 0.15
     base: 26.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.18
+    uncapped: 28.12
   coverage:
     artifact_dirs: 24
     catalog_earned: 37.0
@@ -262,7 +266,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.3
+  previous_composite: 28.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -271,9 +275,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -288,7 +292,7 @@ security:
 - kind: domain-security
   name: Cloverleaf AI Domain Security
   slug: cloverleaf-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Cloverleaf AI Trust Center
   slug: cloverleaf-ai-trust-center

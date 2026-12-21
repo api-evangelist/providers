@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: True Ventures
 nav: Providers
 network: true
-random_paper: 13
+random_paper: 25
 slug: true-ventures
 tags:
 - Venture Capital

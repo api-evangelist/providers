@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -26,20 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The one public, callable API MAI publishes. A single unauthenticated write-only endpoint, POST /api/collect, that ingests first-party commerce events from a merchant's storefront — product views, cart
@@ -47,6 +54,11 @@ apis:
   slug: mai-pixel-event-collection-api
 artifact_total: 7
 common:
+- group: auth
+  href: https://artifacts.apis.io/mai/security/mai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/mai-domain-security.yml
 - group: company
   title: ''
   type: Website
@@ -93,75 +105,75 @@ common:
   url: https://x.com/Mai_Agents
 - group: auth
   href: https://artifacts.apis.io/mai/security/mai-trust-center.yml
-  title: ''
+  title: MAI Trust Center
   type: TrustCenter
   url: security/mai-trust-center.yml
 - group: auth
   href: https://artifacts.apis.io/mai/security/mai-domain-security.yml
-  title: ''
+  title: MAI Domain Security
   type: DomainSecurity
   url: security/mai-domain-security.yml
 - group: build
-  title: ''
+  title: MAI on GitHub
   type: GitHubOrganization
   url: https://github.com/mai-co
 - group: operate
-  title: ''
+  title: MAI app support (Shopify App Store)
   type: Support
   url: https://apps.shopify.com/mai-marketing-ai-agents
 - group: build
   href: https://artifacts.apis.io/mai/packages/mai-packages.yml
-  title: ''
+  title: MAI Packages
   type: Packages
   url: packages/mai-packages.yml
 - group: build
   href: https://artifacts.apis.io/mai/packages/mai-packages.yml
-  title: ''
+  title: MAI SDKs
   type: SDKs
   url: packages/mai-packages.yml
 - group: docs
   href: https://artifacts.apis.io/mai/json-schema/mai-pixel-event.schema.json
-  title: ''
+  title: MAI Pixel Event Payload Schema
   type: JSONSchema
   url: json-schema/mai-pixel-event.schema.json
 - group: auth
   href: https://artifacts.apis.io/mai/authentication/mai-authentication.yml
-  title: ''
+  title: MAI Authentication
   type: Authentication
   url: authentication/mai-authentication.yml
 - group: design
   href: https://artifacts.apis.io/mai/conventions/mai-conventions.yml
-  title: ''
+  title: MAI API Conventions
   type: Conventions
   url: conventions/mai-conventions.yml
 - group: design
   href: https://artifacts.apis.io/mai/data-model/mai-data-model.yml
-  title: ''
+  title: MAI Data Model
   type: DataModel
   url: data-model/mai-data-model.yml
 - group: design
   href: https://artifacts.apis.io/mai/conformance/mai-conformance.yml
-  title: ''
+  title: MAI Conformance
   type: Conformance
   url: conformance/mai-conformance.yml
 - group: design
   href: https://artifacts.apis.io/mai/lifecycle/mai-lifecycle.yml
-  title: ''
+  title: MAI Lifecycle
   type: Lifecycle
   url: lifecycle/mai-lifecycle.yml
 - group: commercial
   href: https://artifacts.apis.io/mai/plans/mai-plans-pricing.yml
-  title: ''
+  title: MAI Plans and Pricing
   type: Plans
   url: plans/mai-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/mai/rate-limits/mai-rate-limits.yml
-  title: ''
+  title: MAI Rate Limits
   type: RateLimits
   url: rate-limits/mai-rate-limits.yml
 - group: agent
   href: https://artifacts.apis.io/mai/llms/mai-llms.txt
-  title: ''
+  title: MAI llms.txt
   type: LLMsTxt
   url: llms/mai-llms.txt
 - group: commercial
@@ -205,30 +217,30 @@ network: true
 overview: 'MAI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Marketing, Advertising, and Performance Marketing.
 
 
-  MAI''s developer surface includes pricing, signup flow, FAQ, support, authentication, and 26 more developer resources.'
+  MAI''s developer surface includes pricing, signup flow, FAQ, support, authentication, and 27 more developer resources.'
 plans:
 - name: MAI Plans Pricing
   plan_count: 2
   slug: mai-plans-pricing
-random_paper: 3
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: MAI Rate Limits
   slug: mai-rate-limits
 score:
   band: thin
-  composite: 29.1
+  composite: 29.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
-    base: 28.72
+    base: 28.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.05
+    uncapped: 29.18
   coverage:
     artifact_dirs: 21
     catalog_earned: 46.5
@@ -236,15 +248,15 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 0.0
-    contract_quality: 2.0
-    developer_ergonomics: 33.3
+    contract_quality: 2.4
+    developer_ergonomics: 32.6
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 29.1
+  previous_composite: 29.0
   provenance:
     conformance: derived
   regulatory:
@@ -252,9 +264,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -269,7 +281,7 @@ security:
 - kind: domain-security
   name: MAI Domain Security
   slug: mai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: MAI Trust Center
   slug: mai-trust-center

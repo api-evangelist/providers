@@ -34,7 +34,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/costseo-co-uk/capabilities/costseo-co-uk-capability-edges.yml
-  title: ''
+  title: Cost SEO Business Capability Map
   type: CapabilityMap
   url: capabilities/costseo-co-uk-capability-edges.yml
 - group: agent
@@ -194,7 +194,7 @@ overview: 'Cost SEO publishes 1 API contract, indexed on the [APIs.io](https://a
 
 
   Cost SEO''s developer surface includes authentication, support, and 28 more developer resources.'
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Cost SEO Rate Limits

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - conformant_ops: 0
@@ -143,7 +147,7 @@ overview: 'Colainsight is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Colainsight''s developer surface includes documentation, engineering blog, and 13 more developer resources.'
-random_paper: 25
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 61
@@ -163,14 +167,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.3
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 19.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.89
+    uncapped: 18.95
   coverage:
     artifact_dirs: 17
     catalog_earned: 35.8
@@ -200,9 +204,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

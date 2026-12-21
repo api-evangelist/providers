@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -160,7 +164,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/crates-io/capabilities/crates-io-capability-edges.yml
-  title: ''
+  title: crates.io Business Capability Map
   type: CapabilityMap
   url: capabilities/crates-io-capability-edges.yml
 - group: agent
@@ -184,135 +188,135 @@ common:
   type: Authentication
   url: authentication/crates-io-authentication.yml
 - group: start
-  title: ''
+  title: crates.io
   type: Portal
   url: https://crates.io
 - group: docs
-  title: ''
+  title: The Cargo Book
   type: Documentation
   url: https://doc.rust-lang.org/cargo/
 - group: docs
-  title: ''
+  title: Registry Web API Reference
   type: Documentation
   url: https://doc.rust-lang.org/cargo/reference/registry-web-api.html
 - group: docs
-  title: ''
+  title: Registry Index (Sparse + Git) Reference
   type: Documentation
   url: https://doc.rust-lang.org/cargo/reference/registry-index.html
 - group: docs
-  title: ''
+  title: Cargo Registries Overview
   type: Documentation
   url: https://doc.rust-lang.org/cargo/reference/registries.html
 - group: docs
-  title: ''
+  title: Registry Authentication
   type: Documentation
   url: https://doc.rust-lang.org/cargo/reference/registry-authentication.html
 - group: start
-  title: ''
+  title: Publishing on crates.io
   type: GettingStarted
   url: https://doc.rust-lang.org/cargo/reference/publishing.html
 - group: build
-  title: ''
+  title: rust-lang/crates.io Source Code
   type: GitHubOrganization
   url: https://github.com/rust-lang/crates.io
 - group: build
-  title: ''
+  title: rust-lang/crates.io-index (legacy git index)
   type: SourceCode
   url: https://github.com/rust-lang/crates.io-index
 - group: build
-  title: ''
+  title: crates.io-index Archive
   type: SourceCode
   url: https://github.com/rust-lang/crates.io-index-archive
 - group: build
-  title: ''
+  title: rust-lang/cargo
   type: SourceCode
   url: https://github.com/rust-lang/cargo
 - group: build
-  title: ''
+  title: crates-io-auth-action (Trusted Publishing)
   type: Tools
   url: https://github.com/rust-lang/crates-io-auth-action
 - group: build
-  title: ''
+  title: crates.io and Cargo Teams Home
   type: GitHubOrganization
   url: https://github.com/rust-lang/crates-io-cargo-teams
 - group: build
-  title: ''
+  title: crates-io-ops-bot
   type: Tools
   url: https://github.com/rust-lang/crates-io-ops-bot
 - group: build
-  title: ''
+  title: crates.io OpenGraph image generator
   type: Tools
   url: https://github.com/rust-lang/crates_io_og_image
 - group: build
-  title: ''
+  title: crates.io Heroku metrics collector
   type: Tools
   url: https://github.com/rust-lang/crates-io-heroku-metrics
 - group: operate
-  title: ''
+  title: crates.io Status
   type: StatusPage
   url: https://status.crates.io/
 - group: company
-  title: ''
+  title: Inside Rust Blog
   type: Blog
   url: https://blog.rust-lang.org/inside-rust/
 - group: operate
-  title: ''
+  title: Rust 1.68 — Sparse registry protocol
   type: ChangeLog
   url: https://blog.rust-lang.org/2023/03/09/Rust-1.68.0.html
 - group: docs
-  title: ''
+  title: Contributing to crates.io
   type: Documentation
   url: https://github.com/rust-lang/crates.io/blob/main/CONTRIBUTING.md
 - group: auth
-  title: ''
+  title: Security Policy
   type: SecurityPolicy
   url: https://github.com/rust-lang/crates.io/blob/main/SECURITY.md
 - group: build
-  title: ''
+  title: Code of Conduct
   type: CodeOfConduct
   url: https://github.com/rust-lang/crates.io/blob/main/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache 2.0 License
   type: License
   url: https://github.com/rust-lang/crates.io/blob/main/LICENSE-APACHE
 - group: commercial
-  title: ''
+  title: MIT License
   type: License
   url: https://github.com/rust-lang/crates.io/blob/main/LICENSE-MIT
 - group: operate
-  title: ''
+  title: help@crates.io
   type: Support
   url: mailto:help@crates.io
 - group: operate
-  title: ''
+  title: Zulip —
   type: Forums
   url: https://rust-lang.zulipchat.com/#narrow/stream/318791-t-crates-io
 - group: operate
-  title: ''
+  title: GitHub Discussions
   type: Forums
   url: https://github.com/rust-lang/crates.io/discussions
 - group: docs
-  title: ''
+  title: Policies
   type: Documentation
   url: https://crates.io/policies
 - group: docs
-  title: ''
+  title: Data Access
   type: Documentation
   url: https://crates.io/data-access
 - group: docs
-  title: ''
+  title: docs.rs (companion documentation host)
   type: Documentation
   url: https://docs.rs
 - group: other
-  title: ''
+  title: Rust Foundation
   type: Sponsor
   url: https://foundation.rust-lang.org/
 - group: other
-  title: ''
+  title: Amazon Web Services (infrastructure)
   type: Sponsor
   url: https://aws.amazon.com/
 - group: other
-  title: ''
+  title: Fastly (CDN)
   type: Sponsor
   url: https://www.fastly.com/
 - group: commercial
@@ -379,7 +383,7 @@ overview: 'crates.io publishes 2 API contracts, indexed on the [APIs.io](https:/
 
 
   crates.io''s developer surface includes authentication, developer portal, documentation, getting-started guide, tooling, engineering blog, changelog, and 32 more developer resources.'
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -410,10 +414,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.09
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 22.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -423,7 +427,7 @@ score:
       weight: 0.1
     base: 40.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.93
+    uncapped: 40.91
   coverage:
     artifact_dirs: 22
     catalog_earned: 50.5
@@ -431,7 +435,7 @@ score:
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 2.1
     contract_governance: 13.6
@@ -439,7 +443,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 57.1
     operational_transparency: 42.9
-  previous_composite: 41.2
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     contracts:
@@ -452,9 +456,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

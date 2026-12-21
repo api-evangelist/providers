@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -75,7 +79,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Deloitte/beacon/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MPL-2.0
   type: License
   url: https://github.com/Deloitte/beacon/blob/main/LICENSE
 - group: auth
@@ -100,27 +104,27 @@ common:
   type: Industries
   url: https://www.deloitte.com/global/en/industries.html
 - group: other
-  title: ''
+  title: Deloitte Insights
   type: KnowledgeCenter
   url: https://www.deloitte.com/us/en/insights.html
 - group: other
-  title: ''
+  title: Deloitte Digital
   type: Hub
   url: https://www.deloittedigital.com/
 - group: other
-  title: ''
+  title: Deloitte AI Institute
   type: KnowledgeCenter
   url: https://www.deloitte.com/us/en/services/consulting/research/ai-institute.html
 - group: company
-  title: ''
+  title: MyDeloitte
   type: Newsletter
   url: https://my.deloitte.com/
 - group: learn
-  title: ''
+  title: Dbriefs
   type: Webinars
   url: https://www.deloitte.com/us/en/about/people/alliances/dbriefs-webcasts.html
 - group: learn
-  title: ''
+  title: Deloitte Insights
   type: YouTube
   url: https://www.youtube.com/@DeloitteInsights
 - group: company
@@ -132,15 +136,15 @@ common:
   type: X
   url: https://x.com/Deloitte
 - group: build
-  title: ''
+  title: Deloitte US Consulting
   type: GitHubOrganization
   url: https://github.com/Deloitte
 - group: build
-  title: ''
+  title: beacon (first-party web analytics)
   type: GitHubRepository
   url: https://github.com/Deloitte/beacon
 - group: auth
-  title: ''
+  title: Global Impact / Sustainability
   type: Compliance
   url: https://www.deloitte.com/global/en/about/impact.html
 - group: commercial
@@ -152,7 +156,7 @@ common:
   type: PrivacyPolicy
   url: https://www.deloitte.com/global/en/legal/privacy.html
 - group: operate
-  title: ''
+  title: Press Room
   type: Contact
   url: https://www.deloitte.com/global/en/about/press-room.html
 - group: other
@@ -201,14 +205,14 @@ rate_limits:
   slug: deloitte-rate-limits
 score:
   band: emerging
-  composite: 18.8
+  composite: 19.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 15.2
       weight: 0.15
     - against: base
       contribution: 3.42
@@ -217,7 +221,7 @@ score:
       weight: 0.1
     base: 15.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.83
+    uncapped: 19.21
   coverage:
     artifact_dirs: 11
     catalog_earned: 39.0
@@ -225,7 +229,7 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 23.4
     contract_governance: 0.0
@@ -243,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -256,7 +260,7 @@ security:
 - kind: domain-security
   name: Deloitte Domain Security
   slug: deloitte-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: deloitte
 tags:
 - Consulting

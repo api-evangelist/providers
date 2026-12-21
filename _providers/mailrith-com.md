@@ -15,33 +15,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.4
-  scored_at: '2026-11-21'
+  score: 61.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
@@ -157,6 +164,11 @@ asyncapis:
   name: Mailrith Com Webhooks
   slug: mailrith-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/mailrith-com/capabilities/mailrith-com-capability-edges.yml
+  title: Mailrith Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mailrith-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mailrith-com/agentic-access/mailrith-com-agentic-access.yml
   title: ''
@@ -302,6 +314,14 @@ common:
   title: ''
   type: Support
   url: https://support.mailrith.com
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://mailrith.com/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://mailrith.com/.well-known/skills/index.json
 created: '2026-11-18'
 description: Mailrith is an affordable email marketing automation platform that helps businesses grow their subscriber lists and engage customers through visual automations, AI‑generated content, and unlimited subscriber plans. It offers features such as unlimited subscribers, visual workflow builder, team management, and integrations, targeting marketers, agencies, and developers looking for cost‑effective email solutions.
 image: https://mailrith.com/og/index.png
@@ -338,18 +358,18 @@ modified: '2026-11-18'
 name: Mailrith
 nav: Providers
 network: true
-overview: 'Mailrith publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Automations API, Broadcasts API, and 17 more. Tagged areas include Email Marketing, Automation, Software-as-a-Service, Marketing, and Platform.
+overview: 'Mailrith publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Analytics API, Automations API, Broadcasts API, and 17 more. Tagged areas include Email Marketing, Automation, Software-as-a-Service, Marketing, and Platform.
 
 
   The Mailrith catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Mailrith''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, and 25 more developer resources.'
+  Mailrith''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, and 28 more developer resources.'
 plans:
 - name: Mailrith Plans Pricing
   plan_count: 11
   slug: mailrith-com-plans-pricing
-random_paper: 18
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -364,33 +384,41 @@ rules:
     warn: 11
   slug: mailrith-com-rules
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
-    base: 51.86
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 54.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.16
+    uncapped: 59.59
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 70.8
-    developer_ergonomics: 54.8
-    discoverability: 81.7
+    contract_quality: 76.4
+    developer_ergonomics: 59.8
+    discoverability: 85.0
     operational_transparency: 16.7
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -405,13 +433,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
+screenshot: https://apis.io/screenshots/mailrith-com/mailrith-com-2026-12-08T225810.png
 security:
 - kind: authentication
   name: Mailrith Authentication

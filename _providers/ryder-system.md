@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -263,7 +267,7 @@ common:
   url: finops/ryder-system-finops.yml
 - group: other
   href: https://artifacts.apis.io/ryder-system/capabilities/ryder-system-capability-edges.yml
-  title: ''
+  title: Ryder System Business Capability Map
   type: CapabilityMap
   url: capabilities/ryder-system-capability-edges.yml
 - group: agent
@@ -406,7 +410,7 @@ press:
 - date: ''
   title: Ryder and Terminal Digitize Yard; Achieve 99% Accuracy ...
   url: https://www.businesswire.com/news/home/20240821139395/en/Ryder-and-Terminal-Digitize-Yard-Achieve-99-Accuracy-with-AI-Computer-Vision
-random_paper: 12
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Ryder System Rate Limits
@@ -454,14 +458,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 36.1
+  composite: 36.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.99
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 21.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -471,7 +475,7 @@ score:
       weight: 0.1
     base: 35.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.06
+    uncapped: 36.22
   coverage:
     artifact_dirs: 25
     catalog_earned: 56.0
@@ -493,7 +497,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.0
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     contracts:
@@ -506,9 +510,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

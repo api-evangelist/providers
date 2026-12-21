@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-12-12'
+  score: 34.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -81,16 +85,67 @@ apis:
   baseurl_source: declared
   description: The Drive API from Microsoft Office — 4 operation(s) for drive.
   name: Microsoft Office Drive API
+  phrasing_intents:
+  - id: getMyDrive
+    intent: Get my OneDrive
+    question: How do I find the root of my OneDrive?
+  - id: listMyDriveRootChildren
+    intent: List items in my OneDrive root
+    question: Which files and folders are in the root of my OneDrive?
+  - id: getMyDriveItem
+    intent: Get a file or folder in my OneDrive
+    question: How do I look up a file or folder in my OneDrive by ID?
+  - id: downloadMyDriveItemContent
+    intent: Download a file from my OneDrive
+    question: How do I download the content of a file in my OneDrive?
+  - id: uploadMyDriveItemContent
+    intent: Replace a file's content in my OneDrive
+    question: How do I overwrite the content of a file in my OneDrive?
+  phrasing_ops: 5
   slug: microsoft-office-drive-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Mail API from Microsoft Office — 4 operation(s) for mail.
   name: Microsoft Office Mail API
+  phrasing_intents:
+  - id: listMyMessages
+    intent: List my signed-in user's messages
+    question: How do I see all the emails in my inbox?
+  - id: getMyMessage
+    intent: Get one of my messages
+    question: How do I read a single email by its id?
+  - id: sendMyMail
+    intent: Send an email as the signed-in user
+    question: How do I send an email from my own account?
+  - id: listMyMailFolders
+    intent: List my mail folders
+    question: What mail folders do I have in Outlook?
+  phrasing_ops: 4
   slug: microsoft-office-mail-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Teams API from Microsoft Office — 4 operation(s) for teams.
   name: Microsoft Office Teams API
+  phrasing_intents:
+  - id: listMyJoinedTeams
+    intent: List Teams I belong to
+    question: Which Teams am I a member of?
+  - id: getTeam
+    intent: Get a Team by ID
+    question: How do I look up a team's details from its ID?
+  - id: listTeamChannels
+    intent: List channels in a team
+    question: What channels exist in a team?
+  - id: createTeamChannel
+    intent: Create a channel in a team
+    question: How do I add a new channel to a team?
+  - id: listChannelMessages
+    intent: List messages in a team channel
+    question: What messages have been sent in a team channel?
+  - id: sendChannelMessage
+    intent: Send a message to a team channel
+    question: How do I post a message into a team channel?
+  phrasing_ops: 6
   slug: microsoft-office-teams-api
 - description: JavaScript API for building add-ins for Word, Excel, PowerPoint, and Outlook.
   name: Office Add-ins API
@@ -297,42 +352,42 @@ common:
   url: scopes/microsoft-office-scopes.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office/arazzo/microsoft-office-mail-triage-and-respond-workflow.yml
-  title: ''
+  title: Microsoft Office Triage Inbox Messages and Respond
   type: Arazzo
   url: arazzo/microsoft-office-mail-triage-and-respond-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office/arazzo/microsoft-office-mail-folder-message-export-workflow.yml
-  title: ''
+  title: Microsoft Office Inventory Mail Folders and Export Messages
   type: Arazzo
   url: arazzo/microsoft-office-mail-folder-message-export-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office/arazzo/microsoft-office-mail-to-teams-alert-workflow.yml
-  title: ''
+  title: Microsoft Office Escalate an Inbox Message to a Teams Channel
   type: Arazzo
   url: arazzo/microsoft-office-mail-to-teams-alert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office/arazzo/microsoft-office-drive-file-discovery-download-workflow.yml
-  title: ''
+  title: Microsoft Office Discover and Download a OneDrive File
   type: Arazzo
   url: arazzo/microsoft-office-drive-file-discovery-download-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office/arazzo/microsoft-office-drive-file-update-roundtrip-workflow.yml
-  title: ''
+  title: Microsoft Office Update a OneDrive File and Verify the Write
   type: Arazzo
   url: arazzo/microsoft-office-drive-file-update-roundtrip-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office/arazzo/microsoft-office-drive-file-to-teams-notification-workflow.yml
-  title: ''
+  title: Microsoft Office Announce a New OneDrive File in a Teams Channel
   type: Arazzo
   url: arazzo/microsoft-office-drive-file-to-teams-notification-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office/arazzo/microsoft-office-teams-channel-provisioning-workflow.yml
-  title: ''
+  title: Microsoft Office Provision a Teams Channel and Announce It
   type: Arazzo
   url: arazzo/microsoft-office-teams-channel-provisioning-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-office/arazzo/microsoft-office-teams-channel-message-digest-workflow.yml
-  title: ''
+  title: Microsoft Office Build a Teams Channel Message Digest
   type: Arazzo
   url: arazzo/microsoft-office-teams-channel-message-digest-workflow.yml
 - group: company
@@ -379,6 +434,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/OfficeDev
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: commercial
   href: https://artifacts.apis.io/microsoft-office/terms/microsoft-office-terms-of-service.yml
   title: ''
@@ -415,11 +474,11 @@ common:
   type: DataLicense
   url: data-license/microsoft-office-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officedev/microsoft-365-agents-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officedev/microsoft-365-agents-toolkit-samples
 created: '2024-01-01'
@@ -472,7 +531,7 @@ overview: 'Microsoft Office is listed with 10 APIs on the [APIs.io](https://apis
   The Microsoft Office catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Office''s developer surface includes getting-started guide, changelog, CLI, sandbox, authentication, developer portal, documentation, and 54 more developer resources.'
+  Microsoft Office''s developer surface includes getting-started guide, changelog, CLI, sandbox, authentication, developer portal, documentation, and 55 more developer resources.'
 plans:
 - name: Microsoft Office Plans Pricing
   plan_count: 13
@@ -480,7 +539,7 @@ plans:
 - name: Microsoft Office Price Estimates
   plan_count: 0
   slug: microsoft-office-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Microsoft Office Rate Limits
@@ -505,14 +564,14 @@ scopes:
   summary_line: 16 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 74.1
+  composite: 74.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -522,7 +581,7 @@ score:
       weight: 0.1
     base: 70.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.12
+    uncapped: 74.24
   coverage:
     artifact_dirs: 46
     catalog_earned: 83.8
@@ -530,7 +589,7 @@ score:
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 22.0
@@ -538,7 +597,7 @@ score:
     developer_ergonomics: 85.3
     discoverability: 81.7
     operational_transparency: 54.8
-  previous_composite: 72.8
+  previous_composite: 74.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -553,9 +612,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

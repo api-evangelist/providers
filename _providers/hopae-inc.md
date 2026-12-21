@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-12-12'
+  score: 36.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 2
@@ -59,46 +63,175 @@ apis:
   baseurl_source: declared
   description: Workspace API key management (Console)
   name: Hopae, Inc. Console - API Keys API
+  phrasing_intents:
+  - id: ConsoleController_createApiKey
+    intent: Create a workspace API key
+    question: How do I get a new API key for my workspace?
+  - id: ConsoleController_listApiKeys
+    intent: List workspace API keys
+    question: Which API keys exist in my workspace?
+  - id: ConsoleController_revokeApiKey
+    intent: Revoke an API key
+    question: How do I stop an API key from being used?
+  - id: ConsoleController_deleteApiKey
+    intent: Delete an API key
+    question: How do I permanently remove an API key?
+  phrasing_ops: 4
   slug: hopae-inc-console-api-keys-api
 - baseURL: https://sandbox.api.hopae.com/connect
   baseurl_source: declared
   description: eID provider discovery
   name: Hopae, Inc. Providers API
+  phrasing_intents:
+  - id: getProviders
+    intent: List eID providers
+    question: Which electronic identity providers are available for verification?
+  - id: ProvidersController_getProviderConfiguration
+    intent: Get a provider's configuration
+    question: What user data fields does a specific eID provider require?
+  phrasing_ops: 2
   slug: hopae-inc-providers-api
 - baseURL: https://sandbox.api.hopae.com/connect
   baseurl_source: declared
   description: OAuth 2.0 token exchange
   name: Hopae, Inc. Token API
+  phrasing_intents:
+  - id: exchangeCodeForToken
+    intent: Exchange an authorization code for an ID token
+    question: How do I turn an authorization code from a verification into an ID token?
+  phrasing_ops: 1
   slug: hopae-inc-token-api
 - baseURL: https://sandbox.api.hopae.com/connect
   baseurl_source: declared
   description: Identity verification sessions
   name: Hopae, Inc. Verifications API
+  phrasing_intents:
+  - id: createVerification
+    intent: Start an identity verification with an eID provider
+    question: How do I start a new identity verification with a government eID provider?
+  - id: getVerification
+    intent: Check the status of a verification
+    question: Has the user finished their identity verification yet?
+  - id: deleteVerification
+    intent: Cancel an ongoing verification
+    question: Can I cancel a verification a user is still working on?
+  - id: VerificationController_getVerificationEvidence
+    intent: Get verification evidence
+    question: How do I fetch the evidence collected during a verification?
+  - id: VerificationController_getVerificationUserinfo
+    intent: Get the user info from a verification
+    question: What user claims did the verification return?
+  - id: VerificationController_createDcRequest
+    intent: Create a verifier request for a digital credentials flow
+    question: How do I create the verifier request for a digital credentials QR code flow?
+  phrasing_ops: 6
   slug: hopae-inc-verifications-api
 - baseURL: https://sandbox.api.hopae.com/connect
   baseurl_source: declared
   description: Provider activation per app
   name: Hopae, Inc. Workspace API - Activation API
+  phrasing_intents:
+  - id: WorkspaceActivationController_getActivationSteps
+    intent: Get the activation steps for a provider
+    question: What steps does my workspace need to activate a specific eID provider?
+  - id: WorkspaceActivationController_enableProvider
+    intent: Enable or disable a provider
+    question: How do I turn on a provider in my workspace?
+  - id: WorkspaceActivationController_submitActivationForm
+    intent: Submit the activation form for a provider
+    question: How do I submit the activation form for a provider?
+  - id: WorkspaceActivationController_uploadDocuments
+    intent: Upload documents for provider activation
+    question: How do I upload the documents needed to activate a provider?
+  - id: WorkspaceActivationController_deleteDocument
+    intent: Delete an uploaded activation document
+    question: How do I remove an activation document I uploaded by mistake?
+  phrasing_ops: 5
   slug: hopae-inc-workspace-api-activation-api
 - baseURL: https://sandbox.api.hopae.com/connect
   baseurl_source: declared
   description: App management
   name: Hopae, Inc. Workspace API - Apps API
+  phrasing_intents:
+  - id: WorkspaceAppsController_createApp
+    intent: Create an application
+    question: How do I create a new application in the workspace?
+  - id: WorkspaceAppsController_listApps
+    intent: List applications in the workspace
+    question: Which applications exist in my hConnect workspace?
+  - id: WorkspaceAppsController_batchCreateApps
+    intent: Create several applications at once
+    question: Can I create multiple apps in one request?
+  - id: WorkspaceAppsController_getRedirectUris
+    intent: Get an app's redirect URIs
+    question: Which redirect URIs are configured for my app?
+  - id: WorkspaceAppsController_updateRedirectUris
+    intent: Update an app's redirect URIs
+    question: How do I change the redirect URIs on an existing app?
+  - id: WorkspaceAppsController_getWebhookConfig
+    intent: Get an app's webhook configuration
+    question: What webhook URL and events are configured for my app?
+  - id: WorkspaceAppsController_updateWebhookConfig
+    intent: Update an app's webhook configuration
+    question: How do I turn on the webhook for an app?
+  - id: WorkspaceAppsController_rotateWebhookSecret
+    intent: Rotate an app's webhook secret
+    question: How do I rotate the webhook secret on an app?
+  phrasing_ops: 13
   slug: hopae-inc-workspace-api-apps-api
 - baseURL: https://sandbox.api.hopae.com/connect
   baseurl_source: declared
   description: Production test challenges
   name: Hopae, Inc. Workspace API - Production Tests API
+  phrasing_intents:
+  - id: WorkspaceProductionTestController_listChallenges
+    intent: List an app's production test challenges
+    question: Which production test challenges have been created for my app?
+  - id: WorkspaceProductionTestController_createChallenge
+    intent: Create a production test challenge
+    question: How do I create a new production test challenge for my app?
+  - id: WorkspaceProductionTestController_getChallengeReport
+    intent: Get a production test challenge's report
+    question: How many users completed each provider in a test challenge?
+  phrasing_ops: 3
   slug: hopae-inc-workspace-api-production-tests-api
 - baseURL: https://sandbox.api.hopae.com/connect
   baseurl_source: declared
   description: Workflow configuration per app
   name: Hopae, Inc. Workspace API - Workflows API
+  phrasing_intents:
+  - id: WorkspaceWorkflowController_getNodeTypes
+    intent: List the node types available in a workflow
+    question: What node types can I place in a workflow?
+  - id: WorkspaceWorkflowController_createWorkflow
+    intent: Create a workflow
+    question: How do I create a new workflow for my app?
+  - id: WorkspaceWorkflowController_listWorkflows
+    intent: List all workflows for an app
+    question: Which workflows exist for my app?
+  - id: WorkspaceWorkflowController_getWorkflow
+    intent: Get a workflow
+    question: How do I view one workflow's nodes?
+  - id: WorkspaceWorkflowController_updateWorkflow
+    intent: Update a workflow
+    question: Can I change just the entry node of an existing workflow?
+  - id: WorkspaceWorkflowController_deleteWorkflow
+    intent: Delete a workflow
+    question: How do I delete a workflow?
+  - id: WorkspaceWorkflowController_setDefault
+    intent: Set a workflow as the app default
+    question: How do I make a workflow the default?
+  phrasing_ops: 7
   slug: hopae-inc-workspace-api-workflows-api
 - baseURL: https://sandbox.api.hopae.com/connect
   baseurl_source: declared
   description: Workspace information
   name: Hopae, Inc. Workspace API - Workspace API
+  phrasing_intents:
+  - id: WorkspaceController_getWorkspace
+    intent: Get my workspace details
+    question: How many apps are in my hConnect workspace?
+  phrasing_ops: 1
   slug: hopae-inc-workspace-api-workspace-api
 artifact_total: 27
 asyncapis:
@@ -136,7 +269,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/hopae-inc/capabilities/hopae-inc-capability-edges.yml
-  title: ''
+  title: Hopae Business Capability Map
   type: CapabilityMap
   url: capabilities/hopae-inc-capability-edges.yml
 - group: other
@@ -321,7 +454,7 @@ overview: 'Hopae publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Hopae''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, support, and 30 more developer resources.'
-random_paper: 16
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -342,14 +475,14 @@ scopes:
   summary_line: 7 scopes
 score:
   band: developing
-  composite: 47.7
+  composite: 47.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -357,9 +490,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.01
+    base: 47.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.71
+    uncapped: 47.9
   coverage:
     artifact_dirs: 34
     catalog_earned: 41.5
@@ -367,15 +500,15 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.2
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
-    contract_quality: 66.5
+    contract_quality: 66.7
     developer_ergonomics: 62.2
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 51.3
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -395,9 +528,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

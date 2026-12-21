@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for the EasyPay/Fawaterak payment gateway. Authenticated with a vendor Bearer token, it lists available payment methods, creates invoice and payment links, initiates payment on an invoice, an
@@ -148,25 +152,25 @@ overview: 'EasyPay is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   EasyPay''s developer surface includes documentation, API reference, signup flow, pricing, engineering blog, support, authentication, and 12 more developer resources.'
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: EasyPay Rate Limits
   slug: easypay-rate-limits
 score:
   band: emerging
-  composite: 22.3
+  composite: 22.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.05
+      contribution: -0.99
       facet: regulatory
       mean: 19.5
-      score: 12.5
+      score: 12.9
       weight: 0.15
     base: 23.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.31
+    uncapped: 22.37
   coverage:
     artifact_dirs: 12
     catalog_earned: 45.0
@@ -174,7 +178,7 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
@@ -191,7 +195,7 @@ score:
     - africa
     - mena
     - north-africa
-  previous_composite: 22.5
+  previous_composite: 22.3
   provenance:
     mcp: derived
   regulatory:
@@ -199,9 +203,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

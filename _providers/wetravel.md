@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-12-12'
+  score: 38.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -213,7 +217,7 @@ common:
   url: https://academy.wetravel.com/rss.xml
 - group: other
   href: https://artifacts.apis.io/wetravel/capabilities/wetravel-capability-edges.yml
-  title: ''
+  title: WeTravel Business Capability Map
   type: CapabilityMap
   url: capabilities/wetravel-capability-edges.yml
 - group: other
@@ -375,7 +379,7 @@ plans:
 - name: WeTravel Price Estimates
   plan_count: 0
   slug: wetravel-price-estimates
-random_paper: 6
+random_paper: 34
 rate_limits:
 - limit_count: 1
   name: WeTravel Rate Limits
@@ -395,14 +399,14 @@ rules:
   slug: wetravel-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 56.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.15
+      contribution: 0.62
       facet: regulatory
       mean: 19.5
-      score: 20.5
+      score: 23.6
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -410,9 +414,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 53.54
+    base: 53.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.21
+    uncapped: 56.02
   coverage:
     artifact_dirs: 35
     catalog_earned: 64.5
@@ -420,15 +424,15 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.8
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 62.7
+    contract_quality: 64.1
     developer_ergonomics: 58.7
     discoverability: 75.0
     operational_transparency: 77.4
-  previous_composite: 55.5
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,9 +448,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Launchable (CloudBees Smart Tests) service API that the Launchable CLI calls to record builds, create test sessions, upload test results, request predictive test subsets and split subsets for para
@@ -53,6 +57,11 @@ apis:
   slug: launchable-api
 artifact_total: 7
 common:
+- group: auth
+  href: https://artifacts.apis.io/launchable/security/launchable-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/launchable-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/launchable/plans/launchable-plans-pricing.yml
   title: ''
@@ -212,26 +221,26 @@ network: true
 overview: 'Launchable is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Continuous Integration, Testing, Test Automation, and Developer Tools.
 
 
-  Launchable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 24 more developer resources.'
+  Launchable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 25 more developer resources.'
 plans:
 - name: Launchable Plans Pricing
   plan_count: 1
   slug: launchable-plans-pricing
-random_paper: 3
+random_paper: 39
 score:
   band: developing
-  composite: 41.4
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.1
+      contribution: 2.34
       facet: regulatory
       mean: 15.1
-      score: 29.1
+      score: 30.7
       weight: 0.15
     base: 39.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.38
+    uncapped: 41.62
   coverage:
     artifact_dirs: 21
     catalog_earned: 45.0
@@ -247,17 +256,23 @@ score:
     developer_ergonomics: 72.1
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 41.2
+  previous_composite: 41.4
   provenance:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

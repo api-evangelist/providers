@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Agent2Agent (A2A 0.3.0) surface of the same service - a conformant agent card at /.well-known/agent-card.json declaring two text/plain skills, free-scan and paid-checkup, and an anonymous JSON-RPC 2.0
@@ -153,7 +157,7 @@ artifact_total: 30
 common:
 - group: other
   href: https://artifacts.apis.io/agentcheck-care/capabilities/agentcheck-care-capability-edges.yml
-  title: ''
+  title: AgentCheck Business Capability Map
   type: CapabilityMap
   url: capabilities/agentcheck-care-capability-edges.yml
 - group: company
@@ -308,7 +312,7 @@ plans:
 - name: AgentCheck Plans Pricing
   plan_count: 4
   slug: agentcheck-care-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: AgentCheck Rate Limits
@@ -328,14 +332,14 @@ rules:
   slug: agentcheck-care-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 33.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.11
+      contribution: -0.04
       facet: regulatory
       mean: 17.9
-      score: 18.6
+      score: 17.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -345,7 +349,7 @@ score:
       weight: 0.1
     base: 33.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.28
+    uncapped: 33.13
   coverage:
     artifact_dirs: 30
     catalog_earned: 64.5
@@ -353,7 +357,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: -0.2
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
@@ -361,7 +365,7 @@ score:
     developer_ergonomics: 18.0
     discoverability: 66.1
     operational_transparency: 19.0
-  previous_composite: 42.1
+  previous_composite: 33.3
   provenance:
     conformance: first-party
     contracts:
@@ -376,10 +380,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

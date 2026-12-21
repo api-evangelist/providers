@@ -1,12 +1,12 @@
 {
- "total": 68,
- "shown": 68,
+ "total": 70,
+ "shown": 70,
  "limit": 1000,
  "bands": [
   {
    "band": "developing",
    "label": "Developing",
-   "range": "39.3 – 54.2",
+   "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
    "count": 5,
    "shown": 5,
@@ -16,7 +16,7 @@
      "slug": "picarro",
      "description": "Picarro, Inc. is a Santa Clara, California company that builds high-precision gas concentration and stable-isotope analyzers based on Cavity Ring-Down Spectroscopy (CRDS), together with the cloud software and mobile platforms that turn those measurements into operational decisions. Its instruments measure more than 700 compounds — methane, ethane, CO2, N2O, ammonia, ethylene oxide, hydrogen peroxide, water isotopes and cleanroom-level airborne molecular contamination — at parts-per- billion and parts-per-trillion sensitivity. Picarro serves natural gas utilities (mobile methane leak detection and the Picarro Surveyor programme), sterilization and EtO facilities, refinery and chemical-plant fenceline monitoring, semiconductor cleanrooms and FOUP contamination control, pharmaceutical manufacturing, and atmospheric and earth-science research. The company reports 25+ years of operation, 5,000+ instruments installed in about 100 countries, and 77 patents. Its software side is P-Cubed, a cloud data-processing and storage platform with a customer-facing API for custom data transformation routines, a companion mobile app for field leak investigations, and — for semiconductor deployments — a publicly published gRPC/ProtoBuf interface (picarro/sam-foup-public) for external control and monitoring of Picarro Edge systems.",
      "screenshot": "https://artifacts.apis.io/picarro/screenshots/picarro-2026-08-17T081215.png",
-     "score": 47.9,
+     "score": 47.1,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -27,13 +27,13 @@
       "developer_ergonomics": 43.6,
       "access_clarity": 66.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 33.6,
+      "score": 28.4,
       "matched_via": "tags"
      },
      "agent_score": 29.3,
@@ -66,7 +66,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 1
     },
@@ -75,7 +79,7 @@
      "slug": "elemental-machines",
      "description": "Elemental Machines is a Cambridge, Massachusetts LabOps connectivity company that instruments laboratories and manufacturing floors with IoT sensors and a vendor-agnostic cloud platform for environmental monitoring, cold-storage and freezer health, equipment utilization, alerting, calibration and compliance reporting across life sciences R&D, biomanufacturing, academia and government facilities. The platform ingests sensor and third-party equipment data at 15-second resolution and exposes it through a public REST API at api.elementalmachines.io covering machines, machine samples and sample statistics, utilization (aggregated, hourly and status), alert logs, alert rules, users, user activities, customer groups, release notes and a server status check, authenticated with OAuth 2.0 access tokens. The same data is pushed into ELN/LIMS/SDMS, QMS, MES, BMS and CMMS systems and data warehouses through the company's data-integration services. The company is ISO 9001:2015 certified, operates calibration to ISO 17025, and positions the platform as a 21 CFR Part 11 / ALCOA+ compliant recording system for GxP-regulated laboratories.",
      "screenshot": "https://artifacts.apis.io/elemental-machines/screenshots/elemental-machines-2026-08-17T080912.png",
-     "score": 47.5,
+     "score": 46.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -86,13 +90,13 @@
       "developer_ergonomics": 45.9,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 35.9,
+      "score": 27.2,
       "matched_via": "tags"
      },
      "agent_score": 37.9,
@@ -125,7 +129,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 2
     },
@@ -134,7 +142,7 @@
      "slug": "xylem",
      "description": "Xylem Inc. (NYSE: XYL) is a global water technology company that moves, treats, analyzes, monitors and returns water to the environment across the full water cycle. Its brands include Sensus smart metering and AMI networks, Xylem Vue utility operations software built with Idrica's GoAigua platform, YSI water quality instrumentation, HYPACK hydrographic survey software, and the Flygt, Godwin, WEDECO and Aanderaa product lines. Xylem operates live, first-party API hosts for Xylem Cloud, the Xylem Vue services and its product selector, but publishes no API contract, developer portal or reference for any of them; the one machine-readable document it serves anonymously is the OpenID Connect discovery metadata for the Xylem Cloud identity realm.",
      "screenshot": "https://artifacts.apis.io/xylem/screenshots/xylem-2026-06-20T201717.png",
-     "score": 47.3,
+     "score": 46.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -145,13 +153,13 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 47.5,
+      "score": 38.8,
       "matched_via": "tags"
      },
      "agent_score": 33.9,
@@ -184,7 +192,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "served",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 3
     },
@@ -193,7 +205,7 @@
      "slug": "aquabyte",
      "description": "Aquabyte AS is a Norwegian-American aquaculture technology company, founded in 2017 with offices in Bergen (Laksevåg), Norway, San Francisco and Chile, that applies computer vision and machine learning to salmon and trout farming. Underwater cameras (Hydra 360, Hammerhead, Atlas) stream imagery into a cloud platform that produces biomass and weight estimation, sea-lice counting, welfare scoring, swim-speed and breathing-index behaviour metrics, environmental readings and feeding decision support, from smolt through harvest. Customers reach that data either through the Aquabyte customer portal at app.aquabyte.ai or through the Aquabyte Public API — a documented, API-key-authenticated REST service at api.aquabyte.ai/v3 whose OpenAPI 3.1 definition is served publicly at api.aquabyte.ai/openapi.json and rendered with ReDoc at /v3/docs.",
      "screenshot": "https://artifacts.apis.io/aquabyte/screenshots/aquabyte-2026-08-07T161729.png",
-     "score": 41.4,
+     "score": 41.6,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -204,13 +216,13 @@
       "developer_ergonomics": 36.6,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 17.3,
+      "score": 18.4,
       "matched_via": "fallback"
      },
      "agent_score": 27.7,
@@ -243,7 +255,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 4
     },
@@ -252,7 +268,7 @@
      "slug": "bitfinder",
      "description": "Bitfinder, Inc., doing business as Awair, builds indoor air quality (IAQ) monitors and a cloud platform used across homes, offices, schools, and commercial spaces. Its devices (Awair Element, Awair Omni, and 2nd Edition) measure the Awair Score along with temperature, humidity, CO2, chemicals (VOC), and fine dust (PM2.5). The Awair Home & OAuth Developer API lets developers, partners, and hobbyists read a user's registered devices and their air-data time series (latest, raw per-second, 5-minute-average, and 15-minute-average) on behalf of Awair users, authorized with an OAuth 2.0 or Developer Console Bearer token. Bitfinder was a Techstars portfolio company.",
      "screenshot": "https://artifacts.apis.io/bitfinder/screenshots/bitfinder-2026-07-25T203146.png",
-     "score": 40.7,
+     "score": 40.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -263,13 +279,13 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 28.1,
+      "score": 23.4,
       "matched_via": "tags"
      },
      "agent_score": 34.0,
@@ -302,7 +318,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 5
     }
@@ -312,7 +332,7 @@
   {
    "band": "thin",
    "label": "Thin",
-   "range": "26.2 – 39.2",
+   "range": "26.4 – 39.3",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
    "count": 5,
    "shown": 5,
@@ -322,7 +342,7 @@
      "slug": "li-cor-intermediate",
      "description": "LI-COR Intermediate, Inc. is the Battery Ventures-backed holding entity for LI-COR, a Lincoln, Nebraska environmental and life-science instrumentation maker founded more than fifty years ago. The group operates under two brands: LI-COR Environmental (licor.com), which builds greenhouse-gas analyzers, eddy-covariance flux systems, photosynthesis and soil-gas instruments, and the HOBO line of data loggers; and LICORbio (licorbio.com), which builds Western blot imaging systems and infrared fluorescent dyes and reagents. Its instruments are cited in more than 73,000 research publications and used across 1,200+ universities in 150+ countries. The connected-device side of the business runs through LI-COR Cloud (licor.cloud, formerly HOBOlink), which exposes a public read-only HOBOLINK External API for pulling logger and sensor observations into customer systems.",
      "screenshot": "https://artifacts.apis.io/li-cor-intermediate/screenshots/li-cor-intermediate-2026-07-25T225010.png",
-     "score": 37.6,
+     "score": 38.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -333,13 +353,13 @@
       "developer_ergonomics": 36.6,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 14.8,
+      "score": 17.8,
       "matched_via": "tags"
      },
      "agent_score": 22.7,
@@ -372,7 +392,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 6
     },
@@ -381,7 +405,7 @@
      "slug": "clean-harbors",
      "description": "Clean Harbors is the largest provider of environmental and industrial services in North America — hazardous and non-hazardous waste management, emergency response, industrial cleaning, remediation, and used-oil and solvent recycling through its Safety-Kleen subsidiary. It runs no developer programme: no developer portal, no API documentation, no SDK in any registry, no GitHub organisation, and no /.well-known/ document on any host. Customers use the authenticated Clean Harbors Online Services portal at clhsaas.cleanharbors.com and the EPA's RCRA e-Manifest programme, whose machine-readable surface belongs to the EPA. Two callable contracts nonetheless run on Clean Harbors hosts, both found by direct probing: an anonymous, fully introspectable GraphQL endpoint at store.safety-kleen.com fronting six brand storefronts on one Adobe Commerce instance, and an unauthenticated Job Query API at careers.cleanharbors.com that the company documents in a published llms.txt.",
      "screenshot": "https://artifacts.apis.io/clean-harbors/screenshots/clean-harbors-2026-06-20T174450.png",
-     "score": 37.5,
+     "score": 37.9,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -392,13 +416,13 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 20.9,
       "matched_via": "fallback"
      },
      "agent_score": 21.7,
@@ -431,7 +455,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 7
     },
@@ -440,7 +468,7 @@
      "slug": "waste-management",
      "description": "Waste Management (WM) is the largest environmental services company in North America, providing waste collection, transfer, disposal, and recycling services to over 20 million residential, commercial, industrial, and municipal customers across the United States. WM provides RESTful APIs for customers and third-party integrators to access account data including balance, services, invoices, pickup schedules, and ETAs via JWT authentication.",
      "screenshot": "https://artifacts.apis.io/waste-management/screenshots/waste-management-2026-06-20T201242.png",
-     "score": 31.8,
+     "score": 32.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -451,13 +479,13 @@
       "developer_ergonomics": 30.2,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 12.4,
       "matched_via": "fallback"
      },
      "agent_score": 24.7,
@@ -490,7 +518,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 8
     },
@@ -510,8 +542,8 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -549,7 +581,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 9
     },
@@ -558,7 +594,7 @@
      "slug": "wm",
      "description": "WM (formerly Waste Management, Inc.) is North America's largest integrated environmental solutions company, serving nearly 20 million municipal, commercial, industrial, and residential customers through collection, transfer, recycling, landfill, and waste-to-energy operations. WM does not run a self-serve, publicly-signup developer platform. It publishes a documented partner/customer REST API at api.wm.com covering account-level service and billing data - service details and pickup schedules, live service status and truck ETA, routing and hauling material information, pricing, invoices and aging balance, communication preferences, contacts, cases, tickets, and account activity notes. Access requires a WM-issued ClientId plus a JSON Web Token (JWT) and is granted on request to existing commercial/enterprise customers and integration partners by emailing apiaccess@wm.com; there is no open, self-serve API key signup.",
      "screenshot": "https://artifacts.apis.io/wm/screenshots/wm-2026-09-02T170901.png",
-     "score": 26.9,
+     "score": 27.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -569,13 +605,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 7.8,
       "matched_via": "fallback"
      },
      "agent_score": 24.7,
@@ -608,7 +644,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 10
     }
@@ -618,17 +658,17 @@
   {
    "band": "emerging",
    "label": "Emerging",
-   "range": "11 – 26.1",
+   "range": "11.2 – 26.3",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 24,
-   "shown": 24,
+   "count": 25,
+   "shown": 25,
    "providers": [
     {
      "name": "Too Good To Go",
      "slug": "too-good-to-go",
      "description": "Too Good To Go is a Danish certified B Corporation, founded in Copenhagen in 2015, that operates the world's largest marketplace for surplus food. Consumers use its mobile app to buy discounted \"Surprise Bags\" of unsold food from bakeries, restaurants, supermarkets and hotels near closing time, and partner businesses list that surplus through the MyStore partner portal at store.toogoodtogo.com. Alongside the consumer marketplace the company sells Too Good To Go Platform, a modular AI-assisted surplus-management product for grocery retailers that tracks near-expiry inventory, sets automated markdowns, routes unsold stock to charity and pushes the remainder onto the marketplace. It also runs the Look-Smell-Taste date-label campaign and Too Good To Go Parcels. Too Good To Go publishes no public API, developer portal, or machine-readable contract: its developer subdomain answers 401 behind a JumpCloud SSO login, and the live backends at api.toogoodtogo.com and apptoogoodtogo.com serve only the mobile app and the partner portal.",
      "screenshot": "https://artifacts.apis.io/too-good-to-go/screenshots/too-good-to-go-2026-10-11T193313.png",
-     "score": 22.4,
+     "score": 22.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -639,14 +679,21 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 25.5,
-      "matched_via": "fallback"
+      "score": 27.4,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
      },
      "agent_score": 5.3,
      "agent_band": "agent-aware",
@@ -678,7 +725,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 11
     },
@@ -687,7 +738,7 @@
      "slug": "aecom",
      "description": "AECOM is a global infrastructure consulting firm providing professional services across planning, design, engineering, program management, and construction management for clients in transportation, water, energy, and the environment. AECOM operates in over 150 countries and is listed on the NYSE as ACM. The firm serves governments, businesses, and organizations worldwide, delivering integrated lifecycle solutions from advisory and design through construction and operations.",
      "screenshot": "https://artifacts.apis.io/aecom/screenshots/aecom-2026-06-20T165431.png",
-     "score": 21.5,
+     "score": 21.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -698,13 +749,13 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 14.3,
       "matched_via": "fallback"
      },
      "agent_score": 2.5,
@@ -737,7 +788,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 12
     },
@@ -746,7 +801,7 @@
      "slug": "adionics",
      "description": "Adionics is a French cleantech company founded in 2012 in Paris by Guillaume de Souza, out of research into liquid-liquid salt extraction started in 2007. It develops and licenses a patented Direct Lithium Extraction (DLE) process built on Flionex, a proprietary, thermally regenerated and highly selective liquid salt absorbent that captures lithium salts from brine at ambient temperature and releases them at higher temperature in a closed loop, with no traditional reagents and more than 90% less water than evaporation ponds. The company sells a staged engagement to mining operators — a proprietary modeling study, a lab-scale bench test, an on-site pilot plant, and basic engineering plus commissioning support for a commercial plant — targeting lithium-rich salars, geothermal brines, oil-and-gas produced water, industrial effluents and battery recycling streams. It has run 1,500 hours of continuous lithium extraction in the Salar de Atacama, opened a pilot test centre in Salta Province, Argentina, and raised roughly $40M across four rounds. Adionics is a process-technology and engineering company, not a software vendor, and publishes no developer portal, no product API, no SDKs and no OpenAPI. The only machine-readable interface it exposes is the WordPress REST content API behind www.adionics.com, which is anonymously readable, read-only for the public, and captured here for discovery.",
      "screenshot": "https://artifacts.apis.io/adionics/screenshots/adionics-2026-10-11T092806.png",
-     "score": 19.6,
+     "score": 19.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -757,13 +812,13 @@
       "developer_ergonomics": 25.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 20.9,
       "matched_via": "fallback"
      },
      "agent_score": 25.2,
@@ -796,7 +851,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 13
     },
@@ -805,7 +864,7 @@
      "slug": "american-water-works",
      "description": "American Water Works Company is the largest publicly traded U.S. water and wastewater utility company, providing drinking water, wastewater, and other related services to approximately 14 million people in more than 1,700 communities across 14 states. The company operates through regulated utility subsidiaries and offers customer self-service through its MyWater online portal and mobile app.",
      "screenshot": "https://artifacts.apis.io/american-water-works/screenshots/american-water-works-2026-06-20T171919.png",
-     "score": 18.1,
+     "score": 18.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -816,13 +875,13 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 16.4,
+      "score": 17.5,
       "matched_via": "tags"
      },
      "agent_score": 2.5,
@@ -855,7 +914,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 14
     },
@@ -875,13 +938,13 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 16.4,
+      "score": 16.6,
       "matched_via": "tags"
      },
      "agent_score": 4.9,
@@ -914,7 +977,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 15
     },
@@ -923,7 +990,7 @@
      "slug": "ao-smith",
      "description": "A. O. Smith Corporation (NYSE: AOS) is a global manufacturer of residential and commercial water heaters, boilers, water treatment and air purification products, headquartered in Milwaukee, Wisconsin. Its connected-product line runs on the iCOMM platform, which lets homeowners and plumbing professionals monitor and control compatible water heaters — temperature, vacation mode, leak and maintenance alerts, energy-use history — from a mobile app. A. O. Smith operates no public developer program: there is no developer portal, API reference, OpenAPI, SDK or MCP server, and the iCOMM backend is an undocumented GraphQL endpoint reachable only by the mobile apps and by community clients that reverse-engineered it.",
      "screenshot": "https://artifacts.apis.io/ao-smith/screenshots/ao-smith-2026-06-20T172035.png",
-     "score": 17.0,
+     "score": 17.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -934,13 +1001,13 @@
       "developer_ergonomics": 25.6,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 2.5,
@@ -973,7 +1040,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 16
     },
@@ -982,7 +1053,7 @@
      "slug": "hula-earth",
      "description": "Hula Earth is a Munich-based environmental technology company providing real-time biodiversity monitoring. It combines solar-powered, maintenance-free Hula BioT IoT sensors with AI-powered species detection, satellite-based Earth Observation, and the Hula Platform dashboard so organizations can monitor, manage, and report on biodiversity at landscape scale. Hula Earth serves renewables (solar and wind), agriculture, nature conservation, and urban development, turning environmental uncertainty into operational confidence and compliance-ready reporting.",
      "screenshot": "https://artifacts.apis.io/hula-earth/screenshots/hula-earth-2026-07-25T221634.png",
-     "score": 16.3,
+     "score": 16.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -993,13 +1064,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.3,
+      "score": 9.0,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1032,7 +1103,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 17
     },
@@ -1041,7 +1116,7 @@
      "slug": "upciti",
      "description": "Upciti is a French smart-city company that equips cities with intelligent computer-vision sensors and the Upciti OS platform, turning streets into clear, anonymous data for informed municipal decisions across parking, mobility, energy, water, gas, lighting, temperature, weather, air quality, pollen, illegal dumping, and noise. Sensors process video 100% locally with no image storage (GDPR-native, DTPR-supporting), and the platform advertises an open API for connecting GIS, BI, and business tools with no proprietary lock-in. Product documentation is customer-gated.",
      "screenshot": "https://artifacts.apis.io/upciti/screenshots/upciti-2026-09-02T165011.png",
-     "score": 16.3,
+     "score": 16.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1052,13 +1127,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 34.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 14.1,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -1098,7 +1173,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 18
     },
@@ -1107,7 +1186,7 @@
      "slug": "spoiler-alert",
      "description": "Spoiler Alert is a Boston-based software company (a Techstars portfolio company) that helps consumer packaged goods (CPG) manufacturers, wholesalers, and retailers manage and sell excess, short-dated, and obsolete inventory. Its purpose-built platform digitizes discounting and liquidation processes, matching surplus inventory with the right buyers at the right price through a secondary marketplace, with automated listing generation, dynamic pricing optimization, freight cost management, and performance analytics to recover margin and reduce food and product waste. The platform is delivered as a closed SaaS application (app.spoileralert.com); no public developer API, SDK, or developer portal is currently published.",
      "screenshot": "https://artifacts.apis.io/spoiler-alert/screenshots/spoiler-alert-2026-09-02T160533.png",
-     "score": 15.9,
+     "score": 16.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1118,13 +1197,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 15.4,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1157,7 +1236,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 19
     },
@@ -1166,7 +1249,7 @@
      "slug": "goodr",
      "description": "Goodr is an Atlanta-based sustainable surplus food management and hunger-relief logistics company founded in 2016 by Jasmine Crowe-Houston. Goodr helps businesses divert edible and inedible food waste from landfills by scheduling pickups, donating surplus edible food to local nonprofits, and providing donors with the tax deductions and impact reporting tied to those donations. Alongside its food-waste solutions, Goodr runs hunger-relief programs including pop-up grocery markets, meal delivery, student snackpacks, and community grocery stores. The company reports more than 30 million meals served and 4 million pounds of food diverted from landfills for enterprise partners such as Amazon, Google, NASA, and Fulton County. Goodr operates through a partner portal rather than a public developer API; this profile tracks its public web properties in the API Evangelist network.",
      "screenshot": "https://artifacts.apis.io/goodr/screenshots/goodr-2026-07-25T220051.png",
-     "score": 15.5,
+     "score": 15.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1177,13 +1260,13 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 8.5,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1216,7 +1299,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 20
     },
@@ -1225,7 +1312,7 @@
      "slug": "kitro",
      "description": "KITRO is a Swiss company founded in 2017 in Zurich that helps professional kitchens measure and reduce food waste through AI-powered automation. Its KITRO TARE device pairs an IoT scale with a camera and computer vision to automatically identify, weigh and categorize discarded food with no change to kitchen workflow, feeding a cloud analytics dashboard that surfaces waste trends by time, item and station, compares performance across properties, and exports reports for sustainability and EU food-waste compliance reporting. KITRO serves hotel groups and resorts, hospitals and care homes, corporate canteens, universities and schools, and river and ocean cruise operators in 20+ countries, with customers including Marriott, Hyatt, TUI BLUE, Pestana, 25hours Hotels and Sydney Opera Bar. KITRO publishes no public developer API, SDKs or developer portal — the only customer-facing software surface is the authenticated dashboard at my.kitro.ch — but it does publish an llms.txt agent-readable company description at www.kitro.ch/llms.txt.",
      "screenshot": "https://artifacts.apis.io/kitro/screenshots/kitro-2026-07-25T223912.png",
-     "score": 15.0,
+     "score": 15.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1236,13 +1323,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.6,
+      "score": 7.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.7,
@@ -1275,7 +1362,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 21
     },
@@ -1284,7 +1375,7 @@
      "slug": "matsmart",
      "description": "Matsmart (operating internationally as Motatos) is a Swedish e-commerce company that fights food waste by selling surplus, short-dated, and overstocked groceries and household goods at a discount, with average savings of up to 50%. Its catalog spans pantry staples, beverages, snacks, candy, baby food, health and beauty, cleaning supplies, pet food, and non-food surplus, sourced from manufacturers and retailers and shipped across Sweden and other European markets via partners including Bring, Airmee, and PostNord. The company runs a consumer web storefront and iOS/Android apps. It was surfaced as a portfolio company of Northzone and added to the API Evangelist network; it publishes no public developer API or documentation, so this profile captures its public web, security, and identity surface.",
      "screenshot": "https://artifacts.apis.io/matsmart/screenshots/matsmart-2026-07-25T230429.png",
-     "score": 14.8,
+     "score": 15.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1295,13 +1386,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 19.6,
+      "score": 23.0,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1334,7 +1425,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 22
     },
@@ -1343,7 +1438,7 @@
      "slug": "waste-connections",
      "description": "Waste Connections is the third-largest integrated provider of solid waste services in North America, serving approximately nine million residential, commercial, and industrial customers across 46 U.S. states and six Canadian provinces. The company provides non-hazardous waste collection, transfer, disposal, and recycling services, primarily in exclusive and secondary markets. Waste Connections is investing in AI-powered dynamic routing and expanding customer connectivity features through its online customer portal.",
      "screenshot": "https://artifacts.apis.io/waste-connections/screenshots/waste-connections-2026-06-20T201242.png",
-     "score": 14.3,
+     "score": 14.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1354,13 +1449,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 4.9,
+      "score": 6.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -1393,7 +1488,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 23
     },
@@ -1402,7 +1501,7 @@
      "slug": "stericycle",
      "description": "Stericycle is a Fortune 500 compliance company specializing in regulated medical waste disposal, sharps management, pharmaceutical waste, secure information destruction, and healthcare compliance training. In November 2024, Stericycle was acquired by Waste Management (WM) for approximately $7.2 billion. The company operates as WM Healthcare Solutions division, serving hospitals, clinics, medical offices, dental practices, veterinary facilities, and other healthcare organizations. Stericycle's MyStericycle customer portal enables online account management, scheduling, compliance training, and billing.",
      "screenshot": "https://artifacts.apis.io/stericycle/screenshots/stericycle-2026-06-20T194548.png",
-     "score": 14.0,
+     "score": 14.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1413,13 +1512,13 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 3.9,
+      "score": 5.5,
       "matched_via": "tags"
      },
      "agent_score": 1.7,
@@ -1452,16 +1551,82 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 24
+    },
+    {
+     "name": "Newomics",
+     "slug": "newomics",
+     "description": "Newomics provides the UniESI unified multiomics platform, an ion source with swappable nanoflow and microflow modules for low‑flow electrospray mass spectrometry. The system is compatible with Thermo, Bruker, Agilent, Shimadzu and Waters instruments and is used in clinical diagnostics, biomarker discovery, drug development, food and environmental monitoring, and forensic analysis.",
+     "score": 13.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 8.2,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 25
     },
     {
      "name": "Mill",
      "slug": "mill",
      "description": "Mill is a consumer sustainability company that makes a smart kitchen bin which dries and grinds household food scraps overnight into dry, nutrient-rich \"Food Grounds,\" keeping food waste out of landfills and cutting the methane it would otherwise produce. Sold as a membership starting around $799 or roughly $66/month, the bin is odorless, reduces food-waste volume by about 80%, and the resulting grounds are reused in gardens, as chicken feed, or through farm partnerships. Mill also runs a commercial line for grocery, offices, food service, and municipalities. Backed by GV (Google Ventures), Mill is a consumer hardware and subscription business with a companion mobile app; it exposes no public developer API — its /api/ path is an internal app backend disallowed in robots.txt.",
      "screenshot": "https://artifacts.apis.io/mill/screenshots/mill-2026-08-07T172915.png",
-     "score": 13.3,
+     "score": 13.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1472,13 +1637,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1511,16 +1676,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 25
+     "rank": 26
     },
     {
      "name": "Innovaprep",
      "slug": "innovaprep",
      "description": "InnovaPrep provides innovative sample recovery and workflow technologies for environmental monitoring, public health, and industrial applications. Their product portfolio includes FluidPrep, AirPrep, and specialized aerosol generators designed to enable efficient sample collection, concentration, and analysis across a range of sectors such as wastewater-based epidemiology, air quality monitoring, and biopharma research. The company focuses on delivering reliable, scalable solutions that support disease surveillance, outbreak monitoring, and quality assurance in food, beverage, and pharmaceutical industries.",
      "screenshot": "https://artifacts.apis.io/innovaprep/screenshots/innovaprep-2026-12-08T220646.png",
-     "score": 12.9,
+     "score": 13.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1531,13 +1700,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 4.4,
@@ -1570,16 +1739,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 26
+     "rank": 27
     },
     {
      "name": "Imperfect Foods",
      "slug": "imperfectfoods",
      "description": "Imperfect Foods is a consumer grocery delivery service focused on reducing food waste. It sources surplus, cosmetically imperfect, and excess-inventory food — produce that is too large or small, packaging overstock, near best-by-date items, and manufacturing byproducts — and delivers them to members at a discount through a weekly, customizable grocery order of produce, meat, seafood, dairy, pantry staples, and snacks. Imperfect Foods was acquired by Misfits Market in 2022 and now operates as part of that company; its consumer web and mobile apps remain live. No public developer API, OpenAPI, or documentation surface was found during enrichment — this profile is maintained as a company identity record in the API Evangelist network.",
      "screenshot": "https://artifacts.apis.io/imperfectfoods/screenshots/imperfectfoods-2026-07-25T222150.png",
-     "score": 12.8,
+     "score": 13.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1590,13 +1763,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1629,16 +1802,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 27
+     "rank": 28
     },
     {
      "name": "Gradiant",
      "slug": "gradiant",
      "description": "Gradiant is a global water and wastewater infrastructure company founded in 2013 out of MIT and headquartered in Boston, Massachusetts, that designs, builds and operates end-to-end industrial water systems from intake to discharge. It positions itself as \"the Water Layer of the AI Economy\", supplying ultrapure water, process water, wastewater recycling, minimal- and zero-liquid-discharge and resource-recovery systems to semiconductor fabs, AI data centers, energy producers and applied industries including pharmaceuticals, mining, food and beverage, refining and chemicals, textiles and renewables. Its proprietary technology portfolio includes Counterflow Reverse Osmosis (CFRO), Semi-Batch Reverse Osmosis (SBRO), Carrier Gas Extraction (CGE), Selective Contaminant Extraction (SCE), Free Radical Oxidation (FRO), Bio Infinity, the ForeverGone PFAS destruction process, the HyperSolved data-center cooling-water platform, the CURE Chemicals specialty-chemicals line and SmartOps AI, a machine-learning platform for optimizing and predicting plant operations. Gradiant raised a Series E at a $2 billion valuation in May 2026. It is an industrial equipment, chemicals and build-own-operate services company: it publishes no public developer portal, no developer API, no SDK and no machine-readable API contract, and SmartOps AI is delivered as a customer-facing operations platform rather than as a public API.",
      "screenshot": "https://artifacts.apis.io/gradiant/screenshots/gradiant-2026-08-07T165814.png",
-     "score": 12.4,
+     "score": 12.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1649,13 +1826,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1688,16 +1865,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 28
+     "rank": 29
     },
     {
      "name": "Apeel",
      "slug": "apeel-sciences",
      "description": "Apeel (Apeel Sciences) is a food technology company founded in 2012 and headquartered in Goleta, California. It produces a plant-derived, edible coating, made from lipids and glycerolipids found in the peels, seeds and pulp of produce, that is applied to fresh fruit and vegetables at packing houses to slow water loss and oxidation, extending shelf life and reducing food waste across the supply chain. Apeel-treated produce is sold through grocery retailers in multiple countries. In 2021 Apeel acquired ImpactVision and added hyperspectral imaging to its supplier installations to grade interior quality, ripeness and freshness. Apeel is a materials-science and supply-chain operator: as of this profile it publishes no public developer portal, API documentation, machine-readable API contract, or self-serve developer sign-up.",
      "screenshot": "https://artifacts.apis.io/apeel-sciences/screenshots/apeel-sciences-2026-08-07T161438.png",
-     "score": 12.3,
+     "score": 12.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1708,13 +1889,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1747,16 +1928,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 29
+     "rank": 30
     },
     {
      "name": "Cheaf",
      "slug": "cheaf",
      "description": "Cheaf is a mobile food-rescue marketplace that connects supermarkets, restaurants, bakeries, and food retailers holding surplus inventory with consumers who buy it as discounted \"surprise packages\" at pickup, cutting food waste while helping merchants recover value on stock that would otherwise be thrown away. Founded in Mexico in 2020, the consumer app operates across Mexico, Chile, and Argentina, has more than 3.5 million users, and reports millions of kilograms of food rescued and greenhouse-gas emissions avoided. Businesses list surplus through a merchant onboarding portal and pay a commission on sales; consumers browse and reserve packages through the mobile app. This API Evangelist profile tracks Cheaf's public web and developer surface; Cheaf is a consumer/merchant mobile platform and does not currently publish a public developer API, SDKs, or documentation.",
      "screenshot": "https://artifacts.apis.io/cheaf/screenshots/cheaf-2026-07-25T205129.png",
-     "score": 12.3,
+     "score": 12.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1767,13 +1952,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.7,
@@ -1806,16 +1991,20 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 30
+     "rank": 31
     },
     {
      "name": "Moleaer",
      "slug": "moleaer",
      "description": "Moleaer Inc. is a Hawthorne, California nanobubble technology company that designs and manufactures nanobubble generators — Clear, Bloom, Lotus, Neo, Nexus, Trinity, Freya, Indalo, Titan and XTB, plus the NanoShield service — used to raise dissolved oxygen, act as a chemical-free oxidant, and control algae and biofilm in aquaculture, horticulture and irrigation water, lakes and ponds, wastewater treatment, food and beverage, car washes, mining, and oil and gas. Its only digital surface is a customer-only remote monitoring service, launched in 2020 with industrial IoT provider AMI Global, that reports equipment status and water-quality readings (DO, pH, ORP, temperature, conductivity) into a login-gated portal at www.monitoring-moleaer.com. Moleaer publishes no public API, SDK, developer portal or machine-readable specification; equipment-level integration is offered through industrial control protocols (SCADA/Modbus/EtherNet-IP) on the generators themselves, not through a web API.",
      "screenshot": "https://artifacts.apis.io/moleaer/screenshots/moleaer-2026-09-02T150652.png",
-     "score": 12.1,
+     "score": 12.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1826,13 +2015,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 2.5,
@@ -1865,66 +2054,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 31
-    },
-    {
-     "name": "PreciTaste",
-     "slug": "precitaste",
-     "description": "PreciTaste is an AI kitchen management platform for restaurants and foodservice operators. Founded as PreciBake by Ingo and Laura Stork-Wersborg, with offices in New York City, Munich, and India, the company applies demand forecasting and computer vision to kitchen operations: forecasting demand from sales, weather and event signals, telling crews what to prep and cook and how much, planning hourly production, driving predictive inventory ordering, and tracking food levels on the line in real time. Its modules include Do'Cast demand forecasting, Daily Prep Management, Hourly Production Planning, Predictive Ordering, Recipe Viewer, Checklist, Label Printer, Real-Time Food Tracking and Data Analytics, sold into QSR, fast-casual, full-service, c-store and in-store bakery operations and deployed across 5,000+ locations. PreciTaste consumes restaurant point-of-sale data through partner integrations such as Toast rather than publishing a developer API of its own.",
-     "screenshot": "https://artifacts.apis.io/precitaste/screenshots/precitaste-2026-09-02T151910.png",
-     "score": 11.7,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 55.4,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 7.0,
-      "access_clarity": 29.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 7.3,
-      "matched_via": "fallback"
-     },
-     "agent_score": 2.5,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 32
     },
@@ -1933,7 +2067,7 @@
      "slug": "flashfood",
      "description": "Flashfood is a Toronto-based mobile marketplace that connects shoppers with heavily discounted groceries nearing their best-by date at partner grocery stores across the United States and Canada. Through its iOS and Android apps, shoppers browse deals of up to 50% off on fresh produce, meat, dairy, and packaged goods, pay in-app, and pick the items up at a dedicated Flashfood Zone in-store. By routing surplus food away from landfills and onto dinner tables, the company reduces grocery-retail food waste while helping families save on their grocery bills. Flashfood is a consumer-facing app and does not currently publish a public developer API, SDK, or developer portal; this profile captures its public web, legal, and security surface.",
      "screenshot": "https://artifacts.apis.io/flashfood/screenshots/flashfood-2026-07-25T214714.png",
-     "score": 11.5,
+     "score": 11.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1944,13 +2078,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 1.1,
@@ -1983,16 +2117,83 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 33
+    },
+    {
+     "name": "PreciTaste",
+     "slug": "precitaste",
+     "description": "PreciTaste is an AI kitchen management platform for restaurants and foodservice operators. Founded as PreciBake by Ingo and Laura Stork-Wersborg, with offices in New York City, Munich, and India, the company applies demand forecasting and computer vision to kitchen operations: forecasting demand from sales, weather and event signals, telling crews what to prep and cook and how much, planning hourly production, driving predictive inventory ordering, and tracking food levels on the line in real time. Its modules include Do'Cast demand forecasting, Daily Prep Management, Hourly Production Planning, Predictive Ordering, Recipe Viewer, Checklist, Label Printer, Real-Time Food Tracking and Data Analytics, sold into QSR, fast-casual, full-service, c-store and in-store bakery operations and deployed across 5,000+ locations. PreciTaste consumes restaurant point-of-sale data through partner integrations such as Toast rather than publishing a developer API of its own.",
+     "screenshot": "https://artifacts.apis.io/precitaste/screenshots/precitaste-2026-09-02T151910.png",
+     "score": 11.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 34
     },
     {
      "name": "XOCEAN",
      "slug": "xocean",
      "description": "XOCEAN is an Irish ocean-data company, founded in 2017 and headquartered at the Rathcor Technical Centre in Co. Louth, Ireland, with offices in the UK, US, Canada, Norway and Australia and over 240 staff. It collects turnkey marine data using a fleet of low-carbon Uncrewed Surface Vessels (USVs) piloted over satellite from onshore operations centres, carrying multibeam echosounder, sub-bottom profiler, side-scan sonar, magnetometer and USBL payloads for seabed mapping, geophysical survey and environmental monitoring. Its customers are offshore wind developers, subsea cable operators, national hydrographic offices, oil and gas operators and carbon capture and storage projects, and its proprietary CyberDeck cloud environment monitors and controls the fleet in real time. XOCEAN sells survey data as a service — project deliverables, not a programmable product — and publishes no public API, developer portal, SDK or machine-readable contract of any kind.",
      "screenshot": "https://artifacts.apis.io/xocean/screenshots/xocean-2026-10-11T195811.png",
-     "score": 11.0,
+     "score": 11.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2003,13 +2204,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2042,26 +2243,30 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 34
+     "rank": 35
     }
    ]
   },
   {
    "band": "minimal",
    "label": "Minimal",
-   "range": "0 – 10.9",
+   "range": "0 – 11.1",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 34,
-   "shown": 34,
+   "count": 35,
+   "shown": 35,
    "providers": [
     {
      "name": "Better Origin",
      "slug": "betterorigin",
      "description": "Better Origin is a UK-based agritech company decarbonizing the food chain by converting food waste into sustainable, locally produced animal feed. Its core technology is a fully automated, AI-controlled containerized insect farm that breeds black soldier fly larvae to consume food waste and produce nutrient-rich insect-based ingredients for pet food, poultry feed, and aquaculture. The systems are remotely monitored and controlled by software and require no specialist knowledge from operators. Better Origin is a portfolio company of Balderton Capital and was added to the API Evangelist network as a company profile; it does not currently publish a public API, developer portal, or technical documentation.",
      "screenshot": "https://artifacts.apis.io/betterorigin/screenshots/betterorigin-2026-07-25T202819.png",
-     "score": 9.7,
+     "score": 10.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2072,13 +2277,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2111,16 +2316,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 35
+     "rank": 36
     },
     {
      "name": "Amentum",
      "slug": "amentum",
      "description": "Amentum Holdings, Inc. (NYSE: AMTM) is a global advanced engineering and technology solutions company serving U.S. federal customers across defense, intelligence, energy, space, and civilian missions, with allied work in the United Kingdom and Australia. The company was created from the spin-off of AECOM's Management Services business in 2020, and on September 27, 2024 completed a Reverse Morris Trust transaction with Jacobs Solutions to merge Jacobs' Critical Mission Solutions (CMS) and Cyber & Intelligence (C&I) businesses into Amentum. Post-merger Amentum reports approximately $14.4 billion in fiscal year 2025 revenue, a $47.1 billion backlog, ~53,000 employees in 80 countries, and is headquartered in Chantilly, Virginia. The business is organized around six capability areas — Mission Modernization & Sustainment, Space Systems, Digital Transformation, Sustainability & Environment, Advanced Energy Solutions, and Data Analytics & Cyber. Most delivery occurs under contract through classified, CAC-gated, or program portals; no public developer portal, OpenAPI, or REST API has been identified.",
      "screenshot": "https://artifacts.apis.io/amentum/screenshots/amentum-2026-06-20T171901.png",
-     "score": 9.1,
+     "score": 9.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2131,13 +2340,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 7.4,
+      "score": 10.8,
       "matched_via": "tags"
      },
      "agent_score": 18.3,
@@ -2170,16 +2379,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 36
+     "rank": 37
     },
     {
      "name": "Afresh Technologies",
      "slug": "afresh-technologies",
      "description": "Afresh Technologies builds an AI platform for grocery retail that helps supermarkets and distributors manage fresh food, reducing shrink, improving in-stock rates, and cutting food waste across store ordering, inventory management, production planning, recipe management, and distribution-center buying. Its machine-learning decision engine forecasts demand for perishable, random-weight, and bulk items where operational data is inherently messy, and is also offered as a backend Replenishment API that plugs Afresh's forecasting and ordering logic into a retailer's existing front-end systems without changing in-store associate workflows. The company is based in San Francisco and is backed by Insight Partners.",
      "screenshot": "https://artifacts.apis.io/afresh-technologies/screenshots/afresh-technologies-2026-07-25T181744.png",
-     "score": 8.9,
+     "score": 9.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2190,13 +2403,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.6,
+      "score": 6.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.7,
@@ -2229,16 +2442,20 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 37
+     "rank": 38
     },
     {
      "name": "Pillar Technologies",
      "slug": "pillar-technologies",
      "description": "Pillar Technologies provides construction jobsite risk management through environmental monitoring and data analytics. Its wireless, rugged \"Pod\" sensors measure eight environmental metrics on the jobsite (temperature, humidity, carbon monoxide, VOCs, particulates, noise, light, and pressure) with cellular connectivity and a one-year battery life, feeding a real-time software platform with customizable dashboards, floorplan integration, and drill-down reporting by site, floor, or sensor. A configurable alert system notifies teams via text, email, or phone. Pillar serves data centers, hospitality and multi-family housing, and science and healthcare construction projects to improve safety and protect schedules and budgets. Surfaced as a Techstars portfolio company. No public developer API, documentation, or developer portal was found as of this enrichment pass.",
      "screenshot": "https://artifacts.apis.io/pillar-technologies/screenshots/pillar-technologies-2026-09-02T151249.png",
-     "score": 8.8,
+     "score": 8.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2249,13 +2466,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 4.8,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2288,16 +2505,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 38
+     "rank": 39
     },
     {
      "name": "Fazla Gida",
      "slug": "fazla-gida",
      "description": "Fazla (formerly Fazla Gida / Whole Surplus) is a Turkish technology-driven waste management and circular-economy company founded in 2017 in Istanbul. Its digital, decision-support platform helps B2B clients across the supply chain — manufacturers, retailers, e-commerce, distributors, HoReCa, food banks and municipalities — prevent waste at the source and recover value from surplus inventory through a food-recovery hierarchy of secondary-sales marketplace, donation, animal-feed conversion and recycling modules, backed by logistics support, a smart-scale IoT inventory system and an AI analysis tool that reports financial, CO2 and social impact. The company operates the Fazla Iyi surprise-box consumer app, is the first B Corp-certified waste-management organization in Turkey, and is backed by 500 Global among other investors.",
      "screenshot": "https://artifacts.apis.io/fazla-gida/screenshots/fazla-gida-2026-07-25T214323.png",
-     "score": 7.8,
+     "score": 8.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2308,13 +2529,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 5.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2347,16 +2568,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 39
+     "rank": 40
     },
     {
      "name": "Aclarity Water",
      "slug": "aclarity-water",
      "description": "Aclarity, Inc. (Aclarity Water) is a Medway, Massachusetts cleantech company that designs and manufactures on-site PFAS destruction technology. Its flagship Aclarity Octa system uses electrochemical oxidation to break the carbon-fluorine bond in per- and polyfluoroalkyl substances (PFAS), destroying these \"forever chemicals\" at landfills, centralized waste-treatment facilities, industrial sites (laundry, pulp and paper, automotive), municipal and industrial wastewater, drinking-water treatment, and AFFF-contaminated aviation sites. Aclarity is a portfolio company of DCVC. It is a physical water-treatment hardware and services business with no public developer API surface; this profile is maintained in the API Evangelist network for company intelligence.",
      "screenshot": "https://artifacts.apis.io/aclarity-water/screenshots/aclarity-water-2026-07-25T181501.png",
-     "score": 7.1,
+     "score": 7.4,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2367,13 +2592,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 5.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2406,16 +2631,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 40
+     "rank": 41
     },
     {
      "name": "HONESS (Shanghai Hongji Environmental Protection)",
      "slug": "honess",
      "description": "HONESS (泓济环保 / Shanghai Hongji Environmental Protection, honess.cn) is a Chinese environmental services provider founded in 2006, specializing in industrial wastewater treatment and the broader treatment of the \"three wastes\" (wastewater, waste gas, and hazardous waste). It offers customized environmental solutions, environmental equipment manufacturing and integration, EPC delivery for energy and chemical full-water systems, fine-chemical waste treatment, process packages for new and upgraded wastewater plants, and technology-enabled (\"smart\") digital operations and maintenance. The company holds top-grade design and contracting qualifications, has delivered 500+ design/build/operation projects for 300+ clients across China and abroad, and operates manufacturing and R&D bases in Shanghai and Anhui. It is not a developer/API company; the public surface is a WordPress corporate site with no developer portal, API documentation, SDKs, or OAuth. Surfaced as a portfolio company of Qiming Venture Partners and profiled in the API Evangelist network.",
      "screenshot": "https://artifacts.apis.io/honess/screenshots/honess-2026-07-25T221407.png",
-     "score": 7.1,
+     "score": 7.4,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2426,13 +2655,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 5.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2465,16 +2694,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 41
+     "rank": 42
     },
     {
      "name": "Veolia",
      "slug": "veolia",
      "description": "A French multinational corporation and the global leader in environmental services including water management, waste management, and energy services. Operates in nearly 50 countries providing solutions for water treatment, waste recycling, and pollution remediation.",
      "screenshot": "https://artifacts.apis.io/veolia/screenshots/veolia-2026-06-20T200919.png",
-     "score": 6.7,
+     "score": 7.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2485,16 +2718,16 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 3.3,
+      "score": 5.0,
       "matched_via": "tags"
      },
-     "agent_score": 1.7,
+     "agent_score": 0.7,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -2509,7 +2742,7 @@
       "event_surface_described": false,
       "agent_skills": false,
       "well_known_catalog": false,
-      "consent_identity": "signal",
+      "consent_identity": false,
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": false,
@@ -2524,16 +2757,20 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 42
+     "rank": 43
     },
     {
      "name": "Republic Services",
      "slug": "republic-services",
      "description": "Republic Services is one of the largest providers of non-hazardous solid waste disposal, recycling, and environmental services in the United States. As a Fortune 500 company, Republic Services serves millions of customers across residential, commercial, industrial, and environmental segments. The company offers waste collection, recycling processing, composting, landfill operations, and digital customer tools for account management, service scheduling, and environmental reporting.",
      "screenshot": "https://artifacts.apis.io/republic-services/screenshots/republic-services-2026-06-20T192914.png",
-     "score": 6.4,
+     "score": 6.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2544,13 +2781,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 4.9,
+      "score": 6.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2583,16 +2820,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 43
+     "rank": 44
     },
     {
      "name": "Rollins",
      "slug": "rollins",
      "description": "Rollins is a major US corporation and Fortune 1000 company. The Rollins API provides programmatic access to its platform services, data, and integrations for enterprise customers and partners.",
      "screenshot": "https://artifacts.apis.io/rollins/screenshots/rollins-2026-06-20T193207.png",
-     "score": 6.4,
+     "score": 6.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2603,13 +2844,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -2642,16 +2883,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 44
+     "rank": 45
     },
     {
      "name": "Aquamembranes",
      "slug": "aquamembranes",
      "description": "Aquamembranes provides optimized reverse osmosis technology with patented, precision printed elements that improve industrial RO systems. Their solutions lower energy costs, reduce cleaning cycles, and boost water recovery without retrofits. The company serves global leaders in water treatment, offering products, resources, and design software to enhance system performance.",
      "screenshot": "https://artifacts.apis.io/aquamembranes/screenshots/aquamembranes-2026-10-11T100105.png",
-     "score": 6.2,
+     "score": 6.4,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2662,13 +2907,13 @@
       "developer_ergonomics": 14.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2701,16 +2946,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 45
+     "rank": 46
     },
     {
      "name": "Barakah",
      "slug": "barakah",
      "description": "Barakah is a Saudi foodtech company operating a consumer mobile marketplace that fights food waste by connecting restaurants, cafes, hotels, bakeries, and grocery retailers with consumers who buy their surplus, still-fresh meals and food products at discounts of up to 70 percent for pickup or delivery. Founded in Jeddah and backed by 500 Global, FoodLabs, and Salica Investments, Barakah has grown into one of the most downloaded food and drink apps in Saudi Arabia with partnerships across more than 800 merchants, including global brands. Barakah is a business-to-consumer mobile application and does not currently publish a public developer platform, API, or SDK; this profile captures its identity and public web surface.",
      "screenshot": "https://artifacts.apis.io/barakah/screenshots/barakah-2026-07-25T202356.png",
-     "score": 5.1,
+     "score": 5.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2721,13 +2970,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 3.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2760,9 +3009,75 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 46
+     "rank": 47
+    },
+    {
+     "name": "NG Nordic",
+     "slug": "ngnordic",
+     "description": "NG Nordic is a Nordic provider of circular solutions and environmental services, tackling the urgent challenges of climate change and resource scarcity. By transforming waste into valuable resources and removing hazardous substances from circulation, they avoid emissions and protect natural ecosystems. Through reuse, collection, recycling and depollution, they scale access to circular raw materials and help decarbonize society.",
+     "score": 5.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 51.8,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 6.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 48
     },
     {
      "name": "Sample6",
@@ -2804,14 +3119,14 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 47
+     "rank": 49
     },
     {
-     "name": "Aquafortus",
-     "slug": "aquafortus",
-     "description": "Aquafortus Technologies is a New Zealand-based deep-tech water treatment company that develops patented non-thermal, zero-liquid-discharge (ZLD) desalination technology for high-salinity industrial brines. Its ABX system uses a solvent-extraction and membrane-filtration process at ambient temperatures to turn up to 98% of high-salinity brine into fresh water while using significantly less energy than thermal alternatives, and can expose, isolate and extract valuable metals and minerals (lithium, copper, magnesium salts and others) from the treated brine. The company targets cooling towers, mining, oil and gas, inland desalination, flue-gas desulphurisation and other high-volume, high-salinity industrial processes. Aquafortus is backed by deep tech venture firm DCVC and Novo Holdings, and was added to the API Evangelist network as a portfolio-lead stub; it publishes no public API or developer surface.",
-     "screenshot": "https://artifacts.apis.io/aquafortus/screenshots/aquafortus-2026-07-25T200949.png",
-     "score": 4.0,
+     "name": "TripleW",
+     "slug": "3plw",
+     "description": "TripleW Ltd. (Belgian operating entity TripleW NV) is an industrial biotechnology and specialty-chemicals company founded in 2016, headquartered at Innovatiestraat 1, 2030 Antwerpen, Belgium, with a US office in Shorewood, Wisconsin and R&D split between Israel and Belgium. Its patented process treats food waste as a third-generation renewable feedstock: hydrolysis, fermentation and purification yield pure lactic acid, sold under the Circulac brand in grades for personal care, home care, food and beverage and industrial use, and as the building block of polylactic acid (PLA) bioplastic. The same process chemically recycles discarded PLA back into feedstock, and can be installed inside existing waste-management infrastructure. Its flagship commercial Circulac facility is at the Port of Antwerp. TripleW sells industrial chemical product and engineering services, not software: no developer program, no public API, and no machine-readable API contract of any kind.",
+     "screenshot": "https://artifacts.apis.io/3plw/screenshots/3plw-2026-10-11T092050.png",
+     "score": 4.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2822,13 +3137,139 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 3.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 50
+    },
+    {
+     "name": "Whole Surplus",
+     "slug": "whole-surplus",
+     "description": "Whole Surplus (now operating as Fazla) is a Turkish technology-based waste management and circular-economy company backed by Techstars. It prevents waste at its source and recovers surplus products back into the circular economy with maximum environmental, social, and economic benefit across the entire supply chain from producers to consumers. Its platform combines an AI-powered analysis tool that identifies the optimal recovery path for each product with services including Fazla Market (discounted resale), donations to food banks, animal-feed conversion, recycling, a smart-scale detection system, and sustainability consultancy. Fazla is the first B Corp certified waste-management company in Turkey and is supported by the UN Development Programme (UNDP). The company operates a customer web application (app.fazla.com) but publishes no public API, developer portal, SDKs, or machine-readable specification at this time.",
+     "screenshot": "https://artifacts.apis.io/whole-surplus/screenshots/whole-surplus-2026-09-02T170735.png",
+     "score": 4.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 2.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 51
+    },
+    {
+     "name": "Aquafortus",
+     "slug": "aquafortus",
+     "description": "Aquafortus Technologies is a New Zealand-based deep-tech water treatment company that develops patented non-thermal, zero-liquid-discharge (ZLD) desalination technology for high-salinity industrial brines. Its ABX system uses a solvent-extraction and membrane-filtration process at ambient temperatures to turn up to 98% of high-salinity brine into fresh water while using significantly less energy than thermal alternatives, and can expose, isolate and extract valuable metals and minerals (lithium, copper, magnesium salts and others) from the treated brine. The company targets cooling towers, mining, oil and gas, inland desalination, flue-gas desulphurisation and other high-volume, high-salinity industrial processes. Aquafortus is backed by deep tech venture firm DCVC and Novo Holdings, and was added to the API Evangelist network as a portfolio-lead stub; it publishes no public API or developer surface.",
+     "screenshot": "https://artifacts.apis.io/aquafortus/screenshots/aquafortus-2026-07-25T200949.png",
+     "score": 4.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.7,
@@ -2861,16 +3302,20 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 48
+     "rank": 52
     },
     {
      "name": "Hydroleap",
      "slug": "hydroleap",
      "description": "Hydroleap is a Singapore-based greentech company revolutionizing industrial water and wastewater treatment through proprietary electrochemical technology. Its chemical-free, modularized systems - electro-coagulation (HL-EC), electro-oxidation (HL-EO), and electro-oxidation for cooling towers (HL-EO-CT) - replace conventional chemical-intensive processes with automated, energy-efficient alternatives. Hydroleap serves data centers, palm oil mills, food and beverage production, pharmaceuticals manufacturing, and municipal wastewater operators, helping businesses cut operating costs, improve regulatory compliance, and reduce environmental impact. Backed by 500 Global, the company is profiled in the API Evangelist network; it publishes a product and marketing website but no public API or developer platform.",
      "screenshot": "https://artifacts.apis.io/hydroleap/screenshots/hydroleap-2026-07-25T221833.png",
-     "score": 4.0,
+     "score": 4.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2881,13 +3326,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2920,134 +3365,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 49
-    },
-    {
-     "name": "TripleW",
-     "slug": "3plw",
-     "description": "TripleW Ltd. (Belgian operating entity TripleW NV) is an industrial biotechnology and specialty-chemicals company founded in 2016, headquartered at Innovatiestraat 1, 2030 Antwerpen, Belgium, with a US office in Shorewood, Wisconsin and R&D split between Israel and Belgium. Its patented process treats food waste as a third-generation renewable feedstock: hydrolysis, fermentation and purification yield pure lactic acid, sold under the Circulac brand in grades for personal care, home care, food and beverage and industrial use, and as the building block of polylactic acid (PLA) bioplastic. The same process chemically recycles discarded PLA back into feedstock, and can be installed inside existing waste-management infrastructure. Its flagship commercial Circulac facility is at the Port of Antwerp. TripleW sells industrial chemical product and engineering services, not software: no developer program, no public API, and no machine-readable API contract of any kind.",
-     "screenshot": "https://artifacts.apis.io/3plw/screenshots/3plw-2026-10-11T092050.png",
-     "score": 4.0,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 7.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 50
-    },
-    {
-     "name": "Whole Surplus",
-     "slug": "whole-surplus",
-     "description": "Whole Surplus (now operating as Fazla) is a Turkish technology-based waste management and circular-economy company backed by Techstars. It prevents waste at its source and recovers surplus products back into the circular economy with maximum environmental, social, and economic benefit across the entire supply chain from producers to consumers. Its platform combines an AI-powered analysis tool that identifies the optimal recovery path for each product with services including Fazla Market (discounted resale), donations to food banks, animal-feed conversion, recycling, a smart-scale detection system, and sustainability consultancy. Fazla is the first B Corp certified waste-management company in Turkey and is supported by the UN Development Programme (UNDP). The company operates a customer web application (app.fazla.com) but publishes no public API, developer portal, SDKs, or machine-readable specification at this time.",
-     "screenshot": "https://artifacts.apis.io/whole-surplus/screenshots/whole-surplus-2026-09-02T170735.png",
-     "score": 4.0,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 7.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 51
+     "rank": 53
     },
     {
      "name": "Tidal Vision",
      "slug": "tidal-vision",
      "description": "Tidal Vision Products, Inc. is a Bellingham, Washington biotechnology and specialty-chemicals manufacturer, and the only commercial-scale US producer of chitosan — a non-toxic, non-hazmat, biodegradable industrial biopolymer upcycled from crab and shrimp shell waste. Its zero-waste Chitofining process extracts, modifies and formulates chitosan chemistries that displace PFAS, halogenated chemicals, toxic antimicrobials and persistent plastics across three business lines: Tidal Clear water and wastewater treatment, Tidal Grow AgriScience crop and soil inputs, and Tidal-Tec Biomaterial Science performance materials. The company closed an oversubscribed $140M+ Series B in 2025 and acquired Clear Water Services. It is a materials-science manufacturer and publishes no public developer program, API, or machine-readable API contract.",
      "screenshot": "https://artifacts.apis.io/tidal-vision/screenshots/tidal-vision-2026-09-02T163718.png",
-     "score": 3.8,
+     "score": 4.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3058,13 +3389,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3097,16 +3428,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 52
+     "rank": 54
     },
     {
      "name": "Phood Solutions",
      "slug": "phood-solutions",
      "description": "Phood Solutions is a New York City-based food-waste technology company founded in 2015 by Luc Dang and Nick Kruczek. Its computer-vision platform, PhoodX, pairs a countertop scale and camera system with a waste-analytics dashboard to automatically identify, weigh, and categorize discarded food in commercial kitchens, grocery prepared-foods operations, and food-service venues. The platform reports product-level margins, recommends demand-based production volumes, and helps operators cut food waste by up to 50 percent, reduce kitchen labor, and lower food-inventory costs. Phood also offers Phood Lab, custom digital solutions built by its food technologists. The company is backed by Techstars. Phood publishes no public API or developer program at this time.",
      "screenshot": "https://artifacts.apis.io/phood-solutions/screenshots/phood-solutions-2026-09-02T151150.png",
-     "score": 3.7,
+     "score": 3.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3117,13 +3452,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.0,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3156,15 +3491,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 53
+     "rank": 55
     },
     {
      "name": "Kintep (Jiangsu Kintep Environmental Protection Co., Ltd.)",
      "slug": "kintep",
      "description": "Jiangsu Kintep Environmental Protection Co., Ltd. (江苏康泰环保股份有限公司), founded in 2011 and headquartered in Taizhou, Jiangsu, China, is a national high-tech enterprise that designs, manufactures, sells, and services new-type environmental-protection equipment and complete turnkey solutions. Kintep focuses on solid-liquid separation and intelligent sludge / pollutant collection and treatment. Its KINTEP product line includes multi-disc (stacked-screw) sludge dewatering machines, integrated automatic chemical dosing units, dense-phase belt sludge deep-dewatering machines, high-efficiency fully-automatic filter-press systems, Lamella sedimentation tanks, and screw presses. The company operates seven national customer-service centers (Shenzhen, Wuhan, Chongqing, Xi'an, Tianjin, Shanghai, Yixing) and exports to customers worldwide. Kintep is a physical industrial-equipment manufacturer and does not publish a public web API, developer portal, or developer documentation.",
-     "score": 3.5,
+     "score": 3.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3175,13 +3514,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3214,16 +3553,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 54
+     "rank": 56
     },
     {
      "name": "Enviri (formerly Harsco)",
      "slug": "harsco",
      "description": "Enviri Corporation, formerly known as Harsco Corporation, is a trusted global leader in environmental solutions, developing and refining methods of recycling and beneficial reuse for industrial customers. Enviri operates through three divisions: Clean Earth (hazardous waste management and recycling), Harsco Environmental (services to the global steel industry), and Harsco Rail (rail-track maintenance equipment and services). Enviri does not currently publish a public developer portal or open APIs.",
      "screenshot": "https://artifacts.apis.io/harsco/screenshots/harsco-2026-06-20T182524.png",
-     "score": 3.0,
+     "score": 3.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3234,13 +3577,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3273,16 +3616,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 55
+     "rank": 57
     },
     {
      "name": "Zwitterco",
      "slug": "zwitterco",
      "description": "ZwitterCo is an advanced water treatment company that manufactures filtration membranes based on zwitterionic chemistry, a surface science that makes membranes attract water rather than organic compounds and thereby resist the organic fouling that limits conventional membranes. Its product families target food and dairy processing (Evolution membranes for whey and milk concentration), industrial and municipal wastewater (Elevation membranes for landfill leachate, refinery streams, and produced water), and extreme high-fouling waste streams (Expedition superfiltration). ZwitterCo is a DCVC portfolio company. It sells physical membrane hardware and treatment systems through direct sales and does not currently publish any public developer portal, API, SDKs, or machine-readable interface; this profile is a company record in the API Evangelist network rather than an API producer.",
      "screenshot": "https://artifacts.apis.io/zwitterco/screenshots/zwitterco-2026-09-02T171914.png",
-     "score": 3.0,
+     "score": 3.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3293,13 +3640,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 18.3,
@@ -3332,15 +3679,145 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 56
+     "rank": 58
+    },
+    {
+     "name": "Ecolab",
+     "slug": "ecolab",
+     "description": "Ecolab is a Fortune 500 global leader in water, hygiene, and infection prevention solutions and services. The company helps customers in food, healthcare, hospitality, industrial, and energy markets keep their environments clean, safe, and healthy while protecting people and vital resources.",
+     "screenshot": "https://artifacts.apis.io/ecolab/screenshots/ecolab-2026-06-20T180448.png",
+     "score": 3.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 2.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 59
+    },
+    {
+     "name": "Wupperverband",
+     "slug": "wupperverband",
+     "description": "Wupperverband is a public-law corporation (Körperschaft des öffentlichen Rechts) responsible for water management, flood protection, and environmental stewardship in the Wupper river basin in Germany. It oversees water supply, wastewater treatment, dam and reservoir operations, and implements climate adaptation projects. The organization provides data and services related to water quality, flood forecasting, and infrastructure, serving municipalities, businesses, and the public with sustainable water resource management.",
+     "screenshot": "https://artifacts.apis.io/wupperverband/screenshots/wupperverband-2026-11-03T150252.png",
+     "score": 3.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 60
     },
     {
      "name": "AerNos",
      "slug": "aernos-inc",
      "description": "AerNos, Inc. is a San Diego, California nanotechnology company founded in 2016 by Sundip Doshi that develops application-specific nano gas sensor modules capable of detecting multiple harmful gases — carbon monoxide, ozone, formaldehyde, nitrogen oxides and other volatile organic compounds — at parts-per-billion concentrations. Its proprietary AerCNT / AerN2S technology combines multi-layer hybrid nanostructures, materials science, nanoengineering and predictive analytics into low-power sensor systems intended for plug-and-play integration into third-party smart products. Product lines announced between 2017 and 2021 include AerIoT (an IoT nano gas sensor module and development kit, a CES 2019 Innovation Award Honoree), AerBand (a wearable research unit), AerHome and AerCity (smart-home and smart-city air quality monitors) and SmartAer (a monitoring solution for commercial buildings, industrial sites and schools). Frost & Sullivan named AerNos its 2018 Global Gas Sensor Industry Entrepreneurial Company of the Year. AerNos is a hardware company that never operated a developer program: across its entire published and archived web surface the only mention of an API is a single marketing clause on the products page — \"organizational access to data via the AerBand Data Cloud Auto API\" — with no developer portal, API reference, base URL, authentication documentation or machine-readable specification of any kind, and its cloud offering was sold as a $12/year WooCommerce \"Annual Subscription to Cloud Data Services\" rather than as a metered developer product. Its GitHub organization contains only forks of third-party projects. As of September 2026 the company's public web presence is dark — aernos.com serves nameserver and Microsoft 365 mail records but no address record, and aerband.com resolves to an AWS address with no listening web port.",
-     "score": 2.8,
+     "score": 3.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3351,13 +3828,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.4,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3390,133 +3867,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 57
-    },
-    {
-     "name": "Ecolab",
-     "slug": "ecolab",
-     "description": "Ecolab is a Fortune 500 global leader in water, hygiene, and infection prevention solutions and services. The company helps customers in food, healthcare, hospitality, industrial, and energy markets keep their environments clean, safe, and healthy while protecting people and vital resources.",
-     "screenshot": "https://artifacts.apis.io/ecolab/screenshots/ecolab-2026-06-20T180448.png",
-     "score": 2.7,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 50.0,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 58
-    },
-    {
-     "name": "Ecopolymer",
-     "slug": "ecopolymer",
-     "description": "Ecopolymer is a Russian manufacturing company specializing in equipment for wastewater treatment and water preparation. With over 35 years of experience, the plant produces a wide range of products from stainless steel and polymer materials, offering modern equipment, quality service, and installation support. The company emphasizes reliable, innovative solutions made in Russia for water infrastructure projects.",
-     "score": 2.7,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 50.0,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 59
+     "rank": 61
     },
     {
      "name": "East Range Group",
      "slug": "eastrangegroup",
      "description": "East Range Group is a team of high purity water systems and service companies serving North America. The group is dedicated to building phenomenal places to work for its employees and to building the best high purity water service company on the continent, delivering proactive customer service and deep technical expertise across the most intricate complexities of high purity water technology. Its operating companies include Atlas High Purity Filter & Water Technologies, Pure Flow High Purity Water Services, and H2O Solutions. Surfaced as a portfolio company of norwest-venture-partners and profiled in the API Evangelist network. No public developer/API surface was found at the time of enrichment.",
      "screenshot": "https://artifacts.apis.io/eastrangegroup/screenshots/eastrangegroup-2026-07-25T212712.png",
-     "score": 2.6,
+     "score": 2.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3527,13 +3891,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3566,16 +3930,82 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 60
+     "rank": 62
+    },
+    {
+     "name": "Ecopolymer",
+     "slug": "ecopolymer",
+     "description": "Ecopolymer is a Russian manufacturing company specializing in equipment for wastewater treatment and water preparation. With over 35 years of experience, the plant produces a wide range of products from stainless steel and polymer materials, offering modern equipment, quality service, and installation support. The company emphasizes reliable, innovative solutions made in Russia for water infrastructure projects.",
+     "score": 2.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 1.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 63
     },
     {
      "name": "Hanqi Group",
      "slug": "hanqigroup",
      "description": "Beijing Hanqi Environmental Technology Co., Ltd. (Hanqi Group) is a Beijing-based environmental technology company specializing in full-process chemical and oily wastewater treatment for the petrochemical, coal-chemical, new-energy, industrial-park, and municipal sectors. With roughly 17 years of operating history, 140+ client references, and 80+ patents across physicochemical, biochemical, and oxidation process categories, Hanqi delivers engineered water-treatment technologies and services rather than software. It was surfaced as a portfolio company of Qiming Venture Partners and added to the API Evangelist network. Public research confirms no developer, API, SDK, or agent surface exists for this provider.",
      "screenshot": "https://artifacts.apis.io/hanqigroup/screenshots/hanqigroup-2026-07-25T220635.png",
-     "score": 2.6,
+     "score": 2.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3586,13 +4016,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3625,16 +4055,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 61
+     "rank": 64
     },
     {
      "name": "OceanWise Ltd",
      "slug": "oceanwise-ltd",
      "description": "OceanWise Ltd provides marine environmental monitoring, mapping, and data management solutions. They deliver customized, reliable tools for ports, harbours, energy providers, governments, and agencies, focusing on safety, sustainability, and smart maritime operations. Their global presence includes services in compliance, asset management, and training, aiming to enable safer and smarter management of marine data and operations.",
      "screenshot": "https://artifacts.apis.io/oceanwise-ltd/screenshots/oceanwise-ltd-2026-11-03T140421.png",
-     "score": 2.6,
+     "score": 2.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3645,13 +4079,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3684,16 +4118,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 62
+     "rank": 65
     },
     {
      "name": "Shelf Engine",
      "slug": "shelf-engine",
      "description": "Shelf Engine was a Seattle-based technology company that used machine learning and AI-driven demand forecasting to help grocery retailers reduce food waste and optimize ordering of perishable and fresh food items. It offered a guaranteed-order model where its forecasting engine predicted demand and absorbed the risk of unsold inventory. Shelf Engine was acquired by / merged into Crisp (gocrisp.com), the retail data platform, and its independent brand is now defunct: shelfengine.com 301-redirects to gocrisp.com. No independent public API, developer portal, SDKs, or OpenAPI surface is published under the Shelf Engine brand.",
      "screenshot": "https://artifacts.apis.io/shelf-engine/screenshots/shelf-engine-2026-09-02T155133.png",
-     "score": 2.6,
+     "score": 2.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3704,13 +4142,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.0,
       "matched_via": "fallback"
      },
      "agent_score": 14.8,
@@ -3743,184 +4181,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 63
-    },
-    {
-     "name": "Wupperverband",
-     "slug": "wupperverband",
-     "description": "Wupperverband is a public-law corporation (Körperschaft des öffentlichen Rechts) responsible for water management, flood protection, and environmental stewardship in the Wupper river basin in Germany. It oversees water supply, wastewater treatment, dam and reservoir operations, and implements climate adaptation projects. The organization provides data and services related to water quality, flood forecasting, and infrastructure, serving municipalities, businesses, and the public with sustainable water resource management.",
-     "screenshot": "https://artifacts.apis.io/wupperverband/screenshots/wupperverband-2026-11-03T150252.png",
-     "score": 2.6,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 64
-    },
-    {
-     "name": "Aquafibertechnologies",
-     "slug": "aquafibertechnologies",
-     "description": "Aquafibertechnologies is a technology company focused on developing advanced fiber solutions for water treatment, infrastructure, and sustainability applications. The firm appears in multiple business intelligence sources such as EquityZen, Crunchbase, and social media profiles, indicating activity in the fiber technology sector. While a dedicated corporate website was not located, the company is referenced across industry listings, suggesting a presence in the market for innovative fiber-based products and services.",
-     "screenshot": "https://artifacts.apis.io/aquafibertechnologies/screenshots/aquafibertechnologies-2026-10-11T100114.png",
-     "score": 2.2,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 44.6,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 65
-    },
-    {
-     "name": "Benhuatechnology",
-     "slug": "benhuatechnology",
-     "description": "Benhuatechnology, operating as Beijing Ben-Hua Technology Co., Ltd., specializes in water treatment solutions, providing instruments and comprehensive systems for domestic sewage and water purification plants. Established in 2009, the company partners with leading UK manufacturers to deliver high‑quality equipment and services, including filtration, sampling, and analysis devices, serving projects across China.",
-     "screenshot": "https://artifacts.apis.io/benhuatechnology/screenshots/benhuatechnology-2026-10-11T101911.png",
-     "score": 2.2,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 44.6,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 66
     },
@@ -3929,7 +4194,7 @@
      "slug": "tcarta-marine-llc",
      "description": "TCarta Marine LLC provides high‑precision satellite‑derived bathymetry and earth observation data, turning complex marine data into actionable intelligence for coastal resilience, national security, and environmental stewardship. The company offers accessible products and services to empower users with marine insights.",
      "screenshot": "https://artifacts.apis.io/tcarta-marine-llc/screenshots/tcarta-marine-llc-2026-11-03T144340.png",
-     "score": 2.2,
+     "score": 2.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3940,13 +4205,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 3.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3979,7 +4244,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 67
     },
@@ -3988,7 +4257,7 @@
      "slug": "fazlagida-com",
      "description": "Fazla Gida is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by 500-global) and added to the network as a stub for full-pipeline profiling.",
      "screenshot": "https://artifacts.apis.io/fazlagida-com/screenshots/fazlagida-com-2026-11-03T131941.png",
-     "score": 2.1,
+     "score": 2.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -3999,13 +4268,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 3.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -4038,9 +4307,139 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 68
+    },
+    {
+     "name": "Aquafibertechnologies",
+     "slug": "aquafibertechnologies",
+     "description": "Aquafibertechnologies is a technology company focused on developing advanced fiber solutions for water treatment, infrastructure, and sustainability applications. The firm appears in multiple business intelligence sources such as EquityZen, Crunchbase, and social media profiles, indicating activity in the fiber technology sector. While a dedicated corporate website was not located, the company is referenced across industry listings, suggesting a presence in the market for innovative fiber-based products and services.",
+     "screenshot": "https://artifacts.apis.io/aquafibertechnologies/screenshots/aquafibertechnologies-2026-10-11T100114.png",
+     "score": 2.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 2.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 69
+    },
+    {
+     "name": "Benhuatechnology",
+     "slug": "benhuatechnology",
+     "description": "Benhuatechnology, operating as Beijing Ben-Hua Technology Co., Ltd., specializes in water treatment solutions, providing instruments and comprehensive systems for domestic sewage and water purification plants. Established in 2009, the company partners with leading UK manufacturers to deliver high‑quality equipment and services, including filtration, sampling, and analysis devices, serving projects across China.",
+     "screenshot": "https://artifacts.apis.io/benhuatechnology/screenshots/benhuatechnology-2026-10-11T101911.png",
+     "score": 2.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 1.1,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 70
     }
    ]
   }

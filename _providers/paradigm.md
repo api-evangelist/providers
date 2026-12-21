@@ -20,7 +20,7 @@ modified: '2026-11-24'
 name: Paradigm
 nav: Providers
 network: true
-random_paper: 25
+random_paper: 37
 slug: paradigm
 tags:
 - Venture Capital

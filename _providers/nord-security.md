@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: Remote MCP server that lets any MCP-compatible assistant query the NordStellar platform in natural language. Clients connect through the open-source nordstellar-mcp auth proxy (PyPI, run via uvx, or a
@@ -318,6 +322,32 @@ apis:
   baseurl_source: declared
   description: The Events API from Nord Security — 36 operation(s) for events.
   name: Nord Security Events API
+  phrasing_intents:
+  - id: getV1EventsComboListsByEventId
+    intent: Get a dark web combo list event
+    question: What did the dark web combo list event reveal about leaked credentials?
+  - id: getV1EventsDarkWebForumPostsByEventId
+    intent: Get a dark web forum post event
+    question: What did the dark web forum post event say about a leaked account?
+  - id: getV1EventsDarkWebMarketplacePostsByEventId
+    intent: Get a dark web marketplace post event
+    question: What did the dark web marketplace post event reveal about stolen goods?
+  - id: getV1EventsDarkWebRansomwarePostsByEventId
+    intent: Get a dark web ransomware post event
+    question: What did the dark web ransomware post event say about a data leak?
+  - id: getV1EventsDarkWebTelegramPostsByEventId
+    intent: Get a dark web Telegram post event
+    question: What did the dark web Telegram post event reveal about a leaked account?
+  - id: getV1EventsDataBreachesByEventId
+    intent: Get a data breach event
+    question: What did the data breach event reveal about leaked records?
+  - id: getV1EventsDomainPermutationsByEventId
+    intent: Get a domain permutation event
+    question: What domain permutations did the domain permutation event find?
+  - id: getV1EventsMalwareInfectionsByEventId
+    intent: Get a malware infection event
+    question: What malware infections did the malware infection event report?
+  phrasing_ops: 36
   slug: nord-security-events-api
 - baseURL: https://enterprise-data-api.nordstellar.com
   baseurl_source: declared
@@ -704,7 +734,7 @@ common:
   url: https://nordsecurity.com/blog/feed/
 - group: other
   href: https://artifacts.apis.io/nord-security/capabilities/nord-security-capability-edges.yml
-  title: ''
+  title: Nord Security Business Capability Map
   type: CapabilityMap
   url: capabilities/nord-security-capability-edges.yml
 - group: other
@@ -738,7 +768,7 @@ common:
   type: ContributionGuide
   url: https://github.com/NordStellar/nordstellar-mcp/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/NordStellar/nordstellar-mcp/blob/main/LICENSE
 - group: company
@@ -960,7 +990,7 @@ common:
   type: AIPreferences
   url: ai-preferences/nord-security-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nordstellar/nordstellar-mcp
 created: '2026-08-01'
@@ -997,7 +1027,7 @@ plans:
 - name: Nord Security Price Estimates
   plan_count: 0
   slug: nord-security-price-estimates
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Nord Security Rate Limits
@@ -1017,17 +1047,17 @@ rules:
   slug: nord-security-rules
 score:
   band: strong
-  composite: 66.2
+  composite: 66.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: base
-      contribution: 4.01
+      contribution: 4.0
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -1037,9 +1067,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.91
+    base: 59.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.24
+    uncapped: 66.5
   coverage:
     artifact_dirs: 38
     catalog_earned: 59.5
@@ -1047,11 +1077,11 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 58.1
+    contract_quality: 58.3
     developer_ergonomics: 69.8
     discoverability: 80.0
     operational_transparency: 35.7
@@ -1063,7 +1093,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 66.5
+  previous_composite: 66.2
   provenance:
     conformance: derived
     contracts:
@@ -1078,9 +1108,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

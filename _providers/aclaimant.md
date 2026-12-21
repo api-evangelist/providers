@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-12-12'
+  score: 25.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Callback API for TPAs, carriers, brokers and other Aclaimant partners working claims on behalf of an Aclaimant customer. Base URL https://api.aclaimant.com/partner, bearer-token authorization issued b
@@ -56,42 +60,128 @@ apis:
   baseurl_source: declared
   description: The answers API from Aclaimant — 15 operation(s) for answers.
   name: Aclaimant Answers API
+  phrasing_intents:
+  - id: getV1AnswersByCompanyIdentByExternalIdent
+    intent: Get an answer bundle by external ID
+    question: How do I fetch a customer's answer bundle from a given external ID?
+  - id: patchV1EventsByExternalIdent
+    intent: Update an event on an existing item
+    question: How do I update an event that already exists on an item?
+  - id: postV1Events
+    intent: Create an event for an existing item
+    question: How do I record an event on an item that already exists?
+  - id: postV1AnswersPrototype
+    intent: Preview the specification for a workflow
+    question: What will the specification look like for a workflow given a particular input map?
+  - id: patchV1ClaimsByPolicyExternalIdentByClaimNumber
+    intent: Update a claim by policy external ID and claim number
+    question: How do I update a claim when I know the policy's external ID and claim number?
+  - id: postV2Answers
+    intent: Create or update a response bundle (v2)
+    question: How do I submit a completed answer bundle to a workflow?
+  - id: postV1Answers
+    intent: Create an answer bundle (v1)
+    question: How do I create an answer bundle for a workflow through the v1 API?
+  - id: patchV1Answers
+    intent: Update an existing answer bundle
+    question: How do I change the answers in an answer bundle that already exists?
+  phrasing_ops: 16
   slug: aclaimant-answers-api
 - baseURL: https://api.aclaimant.com/api
   baseurl_source: declared
   description: The bulk API from Aclaimant — 8 operation(s) for bulk.
   name: Aclaimant Bulk API
+  phrasing_intents:
+  - id: postV2BulkExposureSummations
+    intent: Upsert many exposure summations
+    question: How do I load a batch of exposure summations into a claimant?
+  - id: getV1BulkStatusById
+    intent: Check a bulk job's status
+    question: Has my bulk exposure summation job finished?
+  - id: postV2BulkPolicies
+    intent: Upsert many policies
+    question: How do I bulk upsert policy records?
+  - id: postV2BulkExposures
+    intent: Upsert many exposures to assets and locations
+    question: How do I bulk upsert exposures for assets and locations?
+  - id: postV2BulkPrograms
+    intent: Upsert many policy programs
+    question: How do I bulk upsert policy programs?
+  - id: postV2BulkAnswers
+    intent: Upsert many answers to workflows
+    question: How do I bulk upsert answers to workflows?
+  - id: postV1BulkAnswers
+    intent: Create many answers to workflows
+    question: How do I create a batch of answers to workflows in the older v1 endpoint?
+  - id: postV1BulkAnswerUpdates
+    intent: Update many answers to workflows
+    question: How do I update a batch of answers to workflows?
+  phrasing_ops: 8
   slug: aclaimant-bulk-api
 - baseURL: https://api.aclaimant.com/api
   baseurl_source: declared
   description: The companies API from Aclaimant — 1 operation(s) for companies.
   name: Aclaimant Companies API
+  phrasing_intents:
+  - id: postV2Company
+    intent: Create or update a company
+    question: How do I create a company with a logo and authentication policy?
+  phrasing_ops: 1
   slug: aclaimant-companies-api
 - baseURL: https://api.aclaimant.com/api
   baseurl_source: declared
   description: The exposures API from Aclaimant — 2 operation(s) for exposures.
   name: Aclaimant Exposures API
+  phrasing_intents:
+  - id: postV2BulkExposureSummations
+    intent: Upsert many exposure summations in bulk
+    question: How do I load a batch of exposure summations into the platform?
+  - id: postV2BulkExposures
+    intent: Upsert many exposures to assets and locations
+    question: How do I bulk upsert exposures for assets and locations?
+  phrasing_ops: 2
   slug: aclaimant-exposures-api
 - baseURL: https://api.aclaimant.com/api
   baseurl_source: declared
   description: The incidents API from Aclaimant — 1 operation(s) for incidents.
   name: Aclaimant Incidents API
+  phrasing_intents:
+  - id: postV1Incidents
+    intent: Report a new incident
+    question: How do I report a new incident through the API?
+  phrasing_ops: 1
   slug: aclaimant-incidents-api
 - baseURL: https://api.aclaimant.com/api
   baseurl_source: declared
   description: The policies API from Aclaimant — 2 operation(s) for policies.
   name: Aclaimant Policies API
+  phrasing_intents:
+  - id: postV2BulkPolicies
+    intent: Upsert many policies in bulk
+    question: How do I load a batch of policies into aclaimant at once?
+  - id: postV2Policy
+    intent: Create or update a policy
+    question: How do I create a new policy for a company?
+  phrasing_ops: 2
   slug: aclaimant-policies-api
 - baseURL: https://api.aclaimant.com/api
   baseurl_source: declared
   description: The policy-programs API from Aclaimant — 2 operation(s) for policy-programs.
   name: Aclaimant Policy Programs API
+  phrasing_intents:
+  - id: postV2Program
+    intent: Create or update a policy program
+    question: How do I create a new policy program for a company?
+  - id: postV2BulkPrograms
+    intent: Upsert many policy programs in bulk
+    question: How do I create or update many policy programs at once?
+  phrasing_ops: 2
   slug: aclaimant-policy-programs-api
 artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/aclaimant/capabilities/aclaimant-capability-edges.yml
-  title: ''
+  title: Aclaimant Business Capability Map
   type: CapabilityMap
   url: capabilities/aclaimant-capability-edges.yml
 - group: auth
@@ -305,7 +395,7 @@ plans:
 - name: Aclaimant Plans Pricing
   plan_count: 3
   slug: aclaimant-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Aclaimant Rate Limits
@@ -325,14 +415,14 @@ rules:
   slug: aclaimant-rules
 score:
   band: strong
-  composite: 59.0
+  composite: 59.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.25
+      contribution: 2.31
       facet: regulatory
       mean: 16.6
-      score: 31.6
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -340,9 +430,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 55.2
+    base: 55.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.96
+    uncapped: 59.45
   coverage:
     artifact_dirs: 38
     catalog_earned: 53.5
@@ -350,11 +440,11 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 42.5
+    contract_quality: 44.2
     developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 47.6
@@ -365,7 +455,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 59.2
+  previous_composite: 59.0
   provenance:
     conformance: derived
     contracts:
@@ -380,9 +470,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 31.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

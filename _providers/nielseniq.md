@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 2
@@ -59,132 +63,368 @@ apis:
   baseurl_source: declared
   description: The Batches API from NielsenIQ — 3 operation(s) for batches.
   name: NielsenIQ Batches API
+  phrasing_intents:
+  - id: 688cd23dbe4114127cd8747f
+    intent: List OpenAI batches
+    question: Which OpenAI batches have been run on my resource?
+  - id: 688cd23dbe4114127cd87480
+    intent: Run a batch of requests
+    question: How do I send a large batch of requests to OpenAI?
+  - id: 688cd23dbe4114127cd87481
+    intent: Get an OpenAI batch
+    question: What is the status of one OpenAI batch?
+  - id: 688cd23dbe4114127cd87482
+    intent: Cancel an OpenAI batch
+    question: Can I stop a batch that is still processing?
+  phrasing_ops: 4
   slug: nielseniq-batches-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: BDA Meta Data Controller
   name: NielsenIQ Bdametadata Controller API
+  phrasing_intents:
+  - id: getCataloguesRespUsingPOST
+    intent: List available data catalogues
+    question: What data catalogues are available to me in the Buy Data Access metadata?
+  phrasing_ops: 1
   slug: nielseniq-bdametadata-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CDARBARTER Controller
   name: NielsenIQ Cdarbarter Controller API
+  phrasing_intents:
+  - id: postBarterRespUsingPOST
+    intent: Send a barter response
+    question: How do I send a barter response back to the barter service?
+  phrasing_ops: 1
   slug: nielseniq-cdarbarter-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CDARBARTER ControllerApi
   name: NielsenIQ Cdarbarter Controllerapi API
+  phrasing_intents:
+  - id: postBarterRespUsingPOSTApi
+    intent: Send a barter response
+    question: How do I send a barter response back to the barter service?
+  phrasing_ops: 1
   slug: nielseniq-cdarbarter-controllerapi-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CDARECOLLECTION Controller
   name: NielsenIQ Cdarecollection Controller API
+  phrasing_intents:
+  - id: getEcollectionRespUsingGET
+    intent: Get a vendor report response
+    question: How do I fetch the response for a vendor report?
+  phrasing_ops: 1
   slug: nielseniq-cdarecollection-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CDARECOLLECTION ControllerApi
   name: NielsenIQ Cdarecollection Controllerapi API
+  phrasing_intents:
+  - id: getEcollectionRespUsingGETApi
+    intent: Get a vendor report
+    question: How do I fetch a vendor report for a client?
+  phrasing_ops: 1
   slug: nielseniq-cdarecollection-controllerapi-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CDARGETTOKEN Controller
   name: NielsenIQ Cdargettoken Controller API
+  phrasing_intents:
+  - id: postGettokenRespUsingPOST
+    intent: Get an auth token for an external vendor
+    question: How does an external vendor get an auth token to call NielsenIQ?
+  phrasing_ops: 1
   slug: nielseniq-cdargettoken-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CDARGETTOKENPRODNA Controller
   name: NielsenIQ Cdargettokenprodna Controller API
+  phrasing_intents:
+  - id: postGettokenprodnaRespUsingPOST
+    intent: Get a vendor authentication token
+    question: How do I get an auth token for an external vendor?
+  phrasing_ops: 1
   slug: nielseniq-cdargettokenprodna-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CDARGNIC Controller
   name: NielsenIQ Cdargnic Controller API
+  phrasing_intents:
+  - id: postGnicRespUsingPOST
+    intent: Send a GNIC response
+    question: How do I send a GNIC response back to the vendor service?
+  phrasing_ops: 1
   slug: nielseniq-cdargnic-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CDARGNIC ControllerApi
   name: NielsenIQ Cdargnic Controllerapi API
+  phrasing_intents:
+  - id: postGnicRespUsingPOSTApi
+    intent: Send a GNIC response to Nielsen IQ
+    question: How do I send a GNIC response back to Nielsen IQ?
+  phrasing_ops: 1
   slug: nielseniq-cdargnic-controllerapi-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CDARGNICUS Controller
   name: NielsenIQ Cdargnicus Controller API
+  phrasing_intents:
+  - id: postGnicUSRespUsingPOST
+    intent: Return the CN response to the GN for US scripts
+    question: How do I send the Commercial Navigator response back for a US script?
+  phrasing_ops: 1
   slug: nielseniq-cdargnicus-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CDARGNICUS ControllerApi
   name: NielsenIQ Cdargnicus Controllerapi API
+  phrasing_intents:
+  - id: postGnicUSRespUsingPOSTApi
+    intent: Send a GNICUS response to the vendor
+    question: How do I send a GNICUS response back to a vendor?
+  phrasing_ops: 1
   slug: nielseniq-cdargnicus-controllerapi-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CDARVendorReports Controller
   name: NielsenIQ Cdarvendorreports Controller API
+  phrasing_intents:
+  - id: getAuditSummaryReportRespUsingGET
+    intent: Get a vendor audit summary report
+    question: How do I pull a vendor audit summary report for a client?
+  phrasing_ops: 1
   slug: nielseniq-cdarvendorreports-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CIP GALAXY Controller
   name: NielsenIQ Cipgalaxy Controller API
+  phrasing_intents:
+  - id: getFunctionRespUsingGET
+    intent: Read a CIP Galaxy function response
+    question: How do I read the response from a CIP Galaxy function call?
+  - id: putFunctionRespUsingPUT
+    intent: Replace a CIP Galaxy function response
+    question: How do I overwrite a CIP Galaxy function response?
+  - id: postFunctionRespUsingPOST
+    intent: Create a CIP Galaxy function response
+    question: How do I create a new CIP Galaxy function response?
+  - id: delFunctionRespUsingDELETE
+    intent: Delete a CIP Galaxy function response
+    question: How do I delete a CIP Galaxy function response?
+  - id: patchFunctionRespUsingPATCH
+    intent: Update a CIP Galaxy function response
+    question: How do I partially update a CIP Galaxy function response?
+  phrasing_ops: 5
   slug: nielseniq-cipgalaxy-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: CIP GALAXY FORM Controller
   name: NielsenIQ Cipgalaxyform Controller API
+  phrasing_intents:
+  - id: getFormFunctionRespUsingGET
+    intent: Get a form function response
+    question: How do I fetch the response from a CIP Galaxy form function?
+  phrasing_ops: 1
   slug: nielseniq-cipgalaxyform-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: The Deployments API from NielsenIQ — 6 operation(s) for deployments.
   name: NielsenIQ Deployments API
+  phrasing_intents:
+  - id: 688cd23dbe4114127cd8747c
+    intent: Chat with a deployment
+    question: Can I send a chat message to an Azure OpenAI deployment and get a reply?
+  - id: 688cd23dbe4114127cd8747d
+    intent: Complete a prompt on a deployment
+    question: Can I get a text completion for a prompt on a specific deployment?
+  - id: 688cd23dbe4114127cd8747e
+    intent: Embed text into vectors
+    question: Can I turn a piece of text into a vector embedding for a machine learning model?
+  - id: 688cd23dbe4114127cd87494
+    intent: Generate images from a caption
+    question: Can I generate images from a text caption on a DALL-E deployment?
+  - id: 688cd23dbe4114127cd87495
+    intent: Transcribe and translate audio
+    question: Can I transcribe an audio file and translate it into English?
+  - id: 688cd23dbe4114127cd87496
+    intent: Transcribe audio into its language
+    question: Can I transcribe an audio file into the language it was spoken in?
+  phrasing_ops: 6
   slug: nielseniq-deployments-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: The Discoverdmevents API from NielsenIQ — 1 operation(s) for discoverdmevents.
   name: NielsenIQ Discoverdmevents API
+  phrasing_intents:
+  - id: postDISCOVERNotificationRespUsingPOST
+    intent: Send a Discovery event notification
+    question: How do I post a Discovery events notification to Nielseniq?
+  phrasing_ops: 1
   slug: nielseniq-discoverdmevents-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: The Files API from NielsenIQ — 4 operation(s) for files.
   name: NielsenIQ Files API
+  phrasing_intents:
+  - id: 688cd23dbe4114127cd87483
+    intent: List files in the Azure OpenAI resource
+    question: What files are currently stored in my Azure OpenAI resource?
+  - id: 688cd23dbe4114127cd87484
+    intent: Upload a file from my machine
+    question: How do I upload a local file to my Azure OpenAI resource?
+  - id: 688cd23dbe4114127cd87485
+    intent: Get details and status of a file
+    question: How can I check the status of a specific file I uploaded?
+  - id: 688cd23dbe4114127cd87486
+    intent: Download the content of a file
+    question: How do I download the contents of a file I uploaded?
+  - id: 688cd23dbe4114127cd87487
+    intent: Import a file from a URL
+    question: Can I create a file by importing data from a URL?
+  phrasing_ops: 5
   slug: nielseniq-files-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: The Fine Tuning API from NielsenIQ — 5 operation(s) for fine tuning.
   name: NielsenIQ Fine Tuning API
+  phrasing_intents:
+  - id: 688cd23dbe4114127cd87488
+    intent: List fine-tuning jobs
+    question: Which fine-tuning jobs have been run on my Azure OpenAI resource?
+  - id: 688cd23dbe4114127cd87489
+    intent: Get a fine-tuning job
+    question: What is the status of one fine-tuning job?
+  - id: 688cd23dbe4114127cd8748a
+    intent: Delete a fine-tuning job
+    question: How do I permanently delete a fine-tuning job?
+  - id: 688cd23dbe4114127cd8748b
+    intent: List events for a fine-tuning job
+    question: What events have happened during a fine-tuning job?
+  - id: 688cd23dbe4114127cd8748c
+    intent: Cancel a fine-tuning job
+    question: How do I stop a fine-tuning job that is still running?
+  - id: 688cd23dbe4114127cd8748d
+    intent: List checkpoints of a fine-tuning job
+    question: Which checkpoints were saved during a fine-tuning job?
+  phrasing_ops: 6
   slug: nielseniq-fine-tuning-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: The Jiraevents API from NielsenIQ — 1 operation(s) for jiraevents.
   name: NielsenIQ Jiraevents API
+  phrasing_intents:
+  - id: postJIRAUpdatesRespUsingPOST
+    intent: Send Jira update events to Nielsen IQ
+    question: How do I push Jira update events into Nielsen IQ?
+  phrasing_ops: 1
   slug: nielseniq-jiraevents-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: The Models API from NielsenIQ — 2 operation(s) for models.
   name: NielsenIQ Models API
+  phrasing_intents:
+  - id: 688cd23dbe4114127cd8748e
+    intent: List accessible Azure OpenAI models
+    question: Which Azure OpenAI models can I use with my resource?
+  - id: 688cd23dbe4114127cd8748f
+    intent: Get an Azure OpenAI model's details
+    question: What are the details of a specific Azure OpenAI model?
+  phrasing_ops: 2
   slug: nielseniq-models-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: RDecoSystem Controller
   name: NielsenIQ Rdecosystem Controller API
+  phrasing_intents:
+  - id: getRdDispatchRespUsingGET
+    intent: List dispatch records
+    question: How do I list dispatch records for a provider?
+  - id: getRdimageDispatchRespUsingGET
+    intent: Get an image dispatch record
+    question: How do I retrieve an image dispatch record by image ID?
+  - id: rejectImageRespUsingPOST
+    intent: Reject an image dispatch record
+    question: How do I reject an image dispatch record?
+  - id: getRdICVDispatchforNanKeyRespUsingGET
+    intent: Get ICV dispatch records by nan key
+    question: How do I list ICV dispatch records for a nan key?
+  - id: getRdICVDispatchforExtrncodeRespUsingGET
+    intent: Get ICV dispatch records by external code
+    question: How do I list ICV dispatch records for an external code?
+  - id: postackRdICVDispatchforIDRespUsingPOST
+    intent: Acknowledge an ICV dispatch record by ID
+    question: How do I acknowledge an ICV dispatch record by its ID?
+  - id: postackRdICVDispatchRespUsingPOST
+    intent: Acknowledge an ICV dispatch response
+    question: How do I send an acknowledgement for an ICV dispatch response in the R&D ecosystem?
+  - id: getRdICVDispatchRespUsingGET
+    intent: List ICV dispatches awaiting ack
+    question: Which ICV dispatches are waiting to be acknowledged?
+  phrasing_ops: 9
   slug: nielseniq-rdecosystem-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: RDecoSystem BB Controller
   name: NielsenIQ Rdecosystembb Controller API
+  phrasing_intents:
+  - id: getRdFoundationalFeedRespUsingGET
+    intent: List foundational feed records
+    question: Which foundational feed records are available for a country?
+  - id: updateBbProcessingStatusRespUsingPOST
+    intent: Update a business block's processing status
+    question: How do I mark a business block as processed or not?
+  - id: resetBbProcessingStatusRespUsingPOST
+    intent: Reset a BB processing status
+    question: Can I reset a BB record's processing status to its initial state?
+  - id: getRdimageDispatchRespUsingGET
+    intent: Get an image dispatch record
+    question: How do I look up an image dispatch record by image id?
+  phrasing_ops: 4
   slug: nielseniq-rdecosystembb-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: Store Availability Bulk Controller
   name: NielsenIQ Storeavailabilitybulk Controller API
+  phrasing_intents:
+  - id: getBatchStoreAvailabilityRespUsingPOST
+    intent: Check store availability for a batch of products
+    question: Can I check whether a batch of products is in stock at stores near a location?
+  - id: getAddCheckDigitRespUsingPOST
+    intent: Add a check digit to a GTIN
+    question: How do I validate a GTIN by checking its check digit?
+  - id: getJobStatusRespUsingGET
+    intent: Check the status of a store availability job
+    question: Has my batch store availability job finished?
+  phrasing_ops: 3
   slug: nielseniq-storeavailabilitybulk-controller-api
 - baseURL: https://api.developer.nielseniq.com/data-access/v1
   baseurl_source: declared
   description: The Uploads API from NielsenIQ — 4 operation(s) for uploads.
   name: NielsenIQ Uploads API
+  phrasing_intents:
+  - id: 688cd23dbe4114127cd87490
+    intent: Start an upload session
+    question: How do I begin uploading a large file in parts?
+  - id: 688cd23dbe4114127cd87491
+    intent: Add a part to an upload
+    question: How do I upload one segment of a large file?
+  - id: 688cd23dbe4114127cd87492
+    intent: Complete an upload
+    question: How do I finalize an upload and get its result?
+  - id: 688cd23dbe4114127cd87493
+    intent: Cancel an upload
+    question: Can I cancel an upload that's still in progress?
+  phrasing_ops: 4
   slug: nielseniq-uploads-api
 artifact_total: 84
 common:
 - group: other
   href: https://artifacts.apis.io/nielseniq/capabilities/nielseniq-capability-edges.yml
-  title: ''
+  title: NielsenIQ Business Capability Map
   type: CapabilityMap
   url: capabilities/nielseniq-capability-edges.yml
 - group: agent
@@ -547,7 +787,7 @@ plans:
 - name: NielsenIQ Plans Pricing
   plan_count: 21
   slug: nielseniq-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 21
   name: NielsenIQ Rate Limits
@@ -567,14 +807,14 @@ rules:
   slug: nielseniq-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -584,7 +824,7 @@ score:
       weight: 0.1
     base: 55.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.6
+    uncapped: 56.67
   coverage:
     artifact_dirs: 43
     catalog_earned: 89.8
@@ -592,7 +832,7 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -606,7 +846,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.8
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -622,9 +862,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -638,7 +878,7 @@ security:
 - kind: domain-security
   name: NielsenIQ Domain Security
   slug: nielseniq-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: NielsenIQ Vulnerability Disclosure
   slug: nielseniq-vulnerability-disclosure

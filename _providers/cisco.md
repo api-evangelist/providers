@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 659
   human_in_the_loop: 122
@@ -2010,12 +2014,12 @@ common:
   url: https://www.postman.com/kinlaneapi/cisco/overview
 - group: design
   href: https://artifacts.apis.io/cisco/arazzo/cisco-meraki-network-inventory-workflow.yml
-  title: ''
+  title: Cisco Meraki Network Inventory Snapshot
   type: Arazzo
   url: arazzo/cisco-meraki-network-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cisco/arazzo/cisco-provision-meraki-network-workflow.yml
-  title: ''
+  title: Cisco Meraki Provision an Organization Network
   type: Arazzo
   url: arazzo/cisco-provision-meraki-network-workflow.yml
 - group: agent
@@ -2141,115 +2145,115 @@ common:
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/cisco
 - group: other
-  title: ''
+  title: Acacia Communications
   type: Subsidiary
   url: https://apis.io/providers/acacia/
 - group: other
-  title: ''
+  title: AGNTCY
   type: Subsidiary
   url: https://apis.io/providers/agntcy/
 - group: other
-  title: ''
+  title: AppDynamics
   type: Subsidiary
   url: https://apis.io/providers/appdynamics/
 - group: other
-  title: ''
+  title: BroadSoft
   type: Subsidiary
   url: https://apis.io/providers/broadsoft/
 - group: other
-  title: ''
+  title: Cisco ACI
   type: Subsidiary
   url: https://apis.io/providers/cisco-aci/
 - group: other
-  title: ''
+  title: Cisco Catalyst Center
   type: Subsidiary
   url: https://apis.io/providers/cisco-catalyst-center/
 - group: other
-  title: ''
+  title: Cisco Catalyst SD-WAN
   type: Subsidiary
   url: https://apis.io/providers/cisco-catalyst-sdwan/
 - group: other
-  title: ''
+  title: Cisco Crosswork
   type: Subsidiary
   url: https://apis.io/providers/cisco-crosswork/
 - group: other
-  title: ''
+  title: Cisco Hardware
   type: Subsidiary
   url: https://apis.io/providers/cisco-hardware/
 - group: other
-  title: ''
+  title: Cisco Identity Services Engine
   type: Subsidiary
   url: https://apis.io/providers/cisco-ise/
 - group: other
-  title: ''
+  title: Cisco Meraki
   type: Subsidiary
   url: https://apis.io/providers/cisco-meraki/
 - group: other
-  title: ''
+  title: Cisco Nexus Dashboard
   type: Subsidiary
   url: https://apis.io/providers/cisco-nexus/
 - group: other
-  title: ''
+  title: Cisco PSIRT openVuln
   type: Subsidiary
   url: https://apis.io/providers/cisco-psirt/
 - group: other
-  title: ''
+  title: Cisco Secure Client
   type: Subsidiary
   url: https://apis.io/providers/cisco-secure-client/
 - group: other
-  title: ''
+  title: Cisco Secure Firewall
   type: Subsidiary
   url: https://apis.io/providers/cisco-secure-firewall/
 - group: other
-  title: ''
+  title: Cisco Support APIs
   type: Subsidiary
   url: https://apis.io/providers/cisco-support-apis/
 - group: other
-  title: ''
+  title: Cisco Umbrella
   type: Subsidiary
   url: https://apis.io/providers/cisco-umbrella/
 - group: other
-  title: ''
+  title: Cisco Voice Portal
   type: Subsidiary
   url: https://apis.io/providers/cisco-voice-portal/
 - group: other
-  title: ''
+  title: Cisco XDR
   type: Subsidiary
   url: https://apis.io/providers/cisco-xdr/
 - group: other
-  title: ''
+  title: Duo Security
   type: Subsidiary
   url: https://apis.io/providers/duo-security/
 - group: other
-  title: ''
+  title: Epsagon
   type: Subsidiary
   url: https://apis.io/providers/epsagon/
 - group: other
-  title: ''
+  title: Cisco Intersight
   type: Subsidiary
   url: https://apis.io/providers/intersight/
 - group: other
-  title: ''
+  title: Isovalent
   type: Subsidiary
   url: https://apis.io/providers/isovalent/
 - group: other
-  title: ''
+  title: Kenna Security
   type: Subsidiary
   url: https://apis.io/providers/kenna-security/
 - group: other
-  title: ''
+  title: Splunk
   type: Subsidiary
   url: https://apis.io/providers/splunk/
 - group: other
-  title: ''
+  title: ThousandEyes
   type: Subsidiary
   url: https://apis.io/providers/thousandeyes/
 - group: other
-  title: ''
+  title: Valtix
   type: Subsidiary
   url: https://apis.io/providers/valtix/
 - group: other
-  title: ''
+  title: Webex
   type: Subsidiary
   url: https://apis.io/providers/webex/
 - group: design
@@ -2349,7 +2353,7 @@ plans:
 - name: Cisco Plans Pricing
   plan_count: 3
   slug: cisco-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Cisco Rate Limits
@@ -2410,14 +2414,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 65.7
+  composite: 65.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -2427,15 +2431,15 @@ score:
       weight: 0.1
     base: 61.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.69
+    uncapped: 65.85
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 48
     catalog_earned: 77.9
     catalog_earned_first_party: 18.0
     catalog_gap: 37.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 27.7
     contract_governance: 86.4
@@ -2443,7 +2447,7 @@ score:
     developer_ergonomics: 74.0
     discoverability: 75.0
     operational_transparency: 52.4
-  previous_composite: 66.0
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2458,9 +2462,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

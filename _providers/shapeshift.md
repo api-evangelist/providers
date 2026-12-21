@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -118,7 +122,7 @@ common:
   type: ContributionGuide
   url: https://github.com/shapeshift/unchained/blob/develop/CONTRIBUTING.MD
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/shapeshift/unchained/blob/develop/LICENSE
 - group: auth
@@ -274,7 +278,7 @@ overview: 'Shapeshift publishes 3 API contracts, indexed on the [APIs.io](https:
 
 
   Shapeshift''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 26 more developer resources.'
-random_paper: 7
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -290,14 +294,14 @@ rules:
   slug: shapeshift-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 42.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.05
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 19.2
       weight: 0.15
     - against: base
       contribution: -2.0
@@ -312,7 +316,7 @@ score:
       weight: 0.1
     base: 45.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.92
+    uncapped: 42.25
   coverage:
     artifact_dirs: 30
     catalog_earned: 44.5
@@ -320,7 +324,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
@@ -331,7 +335,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 42.2
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,9 +351,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

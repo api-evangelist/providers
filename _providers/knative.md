@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -214,7 +218,7 @@ common:
   url: finops/knative-finops.yml
 - group: other
   href: https://artifacts.apis.io/knative/capabilities/knative-capability-edges.yml
-  title: ''
+  title: Knative Business Capability Map
   type: CapabilityMap
   url: capabilities/knative-capability-edges.yml
 - group: operate
@@ -238,7 +242,7 @@ common:
   type: ContributionGuide
   url: https://github.com/knative/func/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/knative/func/blob/main/LICENSE
 - group: build
@@ -266,39 +270,39 @@ common:
   url: https://www.linkedin.com/company/knative
 - group: design
   href: https://artifacts.apis.io/knative/json-ld/knative-context.jsonld
-  title: ''
+  title: Knative JSON-LD Context
   type: JSONLD
   url: json-ld/knative-context.jsonld
 - group: company
-  title: ''
+  title: Knative Website
   type: Website
   url: https://knative.dev/
 - group: docs
-  title: ''
+  title: Knative Documentation
   type: Documentation
   url: https://knative.dev/docs/
 - group: start
-  title: ''
+  title: Knative Getting Started
   type: GettingStarted
   url: https://knative.dev/docs/getting-started/
 - group: company
-  title: ''
+  title: Knative Blog
   type: Blog
   url: https://knative.dev/blog/
 - group: operate
-  title: ''
+  title: Knative Release Notes
   type: ChangeLog
   url: https://knative.dev/docs/reference/relnotes/
 - group: build
-  title: ''
+  title: Knative GitHub Organization
   type: GitHubOrganization
   url: https://github.com/knative
 - group: build
-  title: ''
+  title: Knative Docs Repository
   type: GitHubRepository
   url: https://github.com/knative/docs
 - group: operate
-  title: ''
+  title: Knative Community
   type: Community
   url: https://knative.dev/community/
 - group: commercial
@@ -350,7 +354,7 @@ plans:
 - name: Knative Plans Pricing
   plan_count: 3
   slug: knative-plans-pricing
-random_paper: 26
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: Knative Rate Limits
@@ -381,14 +385,14 @@ rules:
   slug: knative-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.1
+  composite: 47.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.6
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 19.1
       weight: 0.15
     - against: base
       contribution: 5.83
@@ -403,7 +407,7 @@ score:
       weight: 0.1
     base: 41.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.09
+    uncapped: 47.45
   coverage:
     artifact_dirs: 25
     catalog_earned: 59.5
@@ -411,7 +415,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
@@ -422,7 +426,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 47.3
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     contracts:
@@ -435,9 +439,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

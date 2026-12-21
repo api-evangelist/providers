@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-12-12'
+  score: 28.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 347
   human_in_the_loop: 32
@@ -839,7 +843,7 @@ common:
   url: finops/microsoft-azure-functions-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-functions/capabilities/microsoft-azure-functions-capability-edges.yml
-  title: ''
+  title: Microsoft Azure Functions Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-functions-capability-edges.yml
 - group: design
@@ -879,7 +883,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Azure/azure-functions-host/blob/dev/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Azure/azure-functions-host/blob/dev/LICENSE
 - group: agent
@@ -908,57 +912,57 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-azure-functions/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-functions/arazzo/microsoft-azure-functions-create-function-and-verify-workflow.yml
-  title: ''
+  title: Create a Function in a Function App and Verify It
   type: Arazzo
   url: arazzo/microsoft-azure-functions-create-function-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-functions/arazzo/microsoft-azure-functions-deploy-function-and-sync-triggers-workflow.yml
-  title: ''
+  title: Deploy a Function and Sync Its Triggers
   type: Arazzo
   url: arazzo/microsoft-azure-functions-deploy-function-and-sync-triggers-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-functions/arazzo/microsoft-azure-functions-inspect-app-and-issue-admin-token-workflow.yml
-  title: ''
+  title: Inspect a Function App and Issue an Admin Token
   type: Arazzo
   url: arazzo/microsoft-azure-functions-inspect-app-and-issue-admin-token-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-functions/arazzo/microsoft-azure-functions-provision-function-app-workflow.yml
-  title: ''
+  title: Provision an Azure Function App and Confirm It Is Running
   type: Arazzo
   url: arazzo/microsoft-azure-functions-provision-function-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-functions/arazzo/microsoft-azure-functions-provision-staging-slot-workflow.yml
-  title: ''
+  title: Provision a Staging Deployment Slot
   type: Arazzo
   url: arazzo/microsoft-azure-functions-provision-staging-slot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-functions/arazzo/microsoft-azure-functions-record-deployment-workflow.yml
-  title: ''
+  title: Record a Deployment and Verify the Deployment Log
   type: Arazzo
   url: arazzo/microsoft-azure-functions-record-deployment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-functions/arazzo/microsoft-azure-functions-rotate-function-key-workflow.yml
-  title: ''
+  title: Rotate a Function Key and Confirm It
   type: Arazzo
   url: arazzo/microsoft-azure-functions-rotate-function-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-functions/arazzo/microsoft-azure-functions-rotate-host-key-workflow.yml
-  title: ''
+  title: Rotate a Host-Level Key and List All Host Keys
   type: Arazzo
   url: arazzo/microsoft-azure-functions-rotate-host-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-functions/arazzo/microsoft-azure-functions-swap-slot-to-production-workflow.yml
-  title: ''
+  title: Preview and Swap a Slot Into Production
   type: Arazzo
   url: arazzo/microsoft-azure-functions-swap-slot-to-production-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-functions/arazzo/microsoft-azure-functions-update-app-settings-workflow.yml
-  title: ''
+  title: Update Function App Settings and Confirm Them
   type: Arazzo
   url: arazzo/microsoft-azure-functions-update-app-settings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-functions/arazzo/microsoft-azure-functions-update-site-config-workflow.yml
-  title: ''
+  title: Update Function App Site Configuration and Restart
   type: Arazzo
   url: arazzo/microsoft-azure-functions-update-site-config-workflow.yml
 - group: start
@@ -1050,7 +1054,7 @@ common:
   type: X
   url: https://x.com/AzureFunctions
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/Azure/azure-functions-mcp-extension
 - group: commercial
@@ -1626,7 +1630,7 @@ plans:
 - name: Microsoft Azure Functions Plans Pricing
   plan_count: 6
   slug: microsoft-azure-functions-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Microsoft Azure Functions Rate Limits
@@ -1685,14 +1689,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 77.4
+  composite: 77.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: base
       contribution: 3.31
@@ -1707,7 +1711,7 @@ score:
       weight: 0.1
     base: 66.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.37
+    uncapped: 77.49
   coverage:
     artifact_dirs: 46
     catalog_earned: 81.0
@@ -1726,7 +1730,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 77.3
+  previous_composite: 77.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1741,9 +1745,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

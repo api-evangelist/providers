@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -342,7 +346,7 @@ common:
   url: https://developer.adobe.com/lightroom/
 - group: other
   href: https://artifacts.apis.io/lightroom/capabilities/lightroom-capability-edges.yml
-  title: ''
+  title: Adobe Lightroom Business Capability Map
   type: CapabilityMap
   url: capabilities/lightroom-capability-edges.yml
 - group: build
@@ -374,6 +378,18 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/lightroom-scopes.yml
+- group: other
+  title: ''
+  type: Features
+  url: https://developer.adobe.com/firefly-services/docs/lightroom/
+- group: other
+  title: ''
+  type: UseCases
+  url: https://developer.adobe.com/lightroom/lightroom-api-docs/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://developer.adobe.com/firefly-services/docs/lightroom/
 - group: docs
   title: ''
   type: Documentation
@@ -885,12 +901,12 @@ overview: 'Adobe Lightroom publishes 5 API contracts, indexed on the [APIs.io](h
   The Adobe Lightroom catalog on APIs.io includes 6 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Adobe Lightroom''s developer surface includes changelog, getting-started guide, authentication, documentation, developer console, signup flow, engineering blog, and 41 more developer resources.'
+  Adobe Lightroom''s developer surface includes changelog, getting-started guide, authentication, documentation, developer console, signup flow, engineering blog, and 44 more developer resources.'
 plans:
 - name: Adobe Lightroom Plans Pricing
   plan_count: 3
   slug: lightroom-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Adobe Lightroom Rate Limits
@@ -963,7 +979,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.0
+  delta: 0.0
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
@@ -971,7 +987,7 @@ score:
     developer_ergonomics: 56.3
     discoverability: 80.4
     operational_transparency: 50.0
-  previous_composite: 54.8
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -988,9 +1004,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
@@ -1003,7 +1019,7 @@ security:
 - kind: domain-security
   name: Adobe Lightroom Domain Security
   slug: lightroom-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Adobe Lightroom Vulnerability Disclosure
   slug: lightroom-vulnerability-disclosure

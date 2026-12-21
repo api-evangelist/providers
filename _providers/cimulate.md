@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -65,7 +69,7 @@ common:
   type: Leadership
   url: https://cimulate.ai/team/
 - group: other
-  title: ''
+  title: Salesforce
   type: ParentCompany
   url: https://apis.io/providers/salesforce/
 - group: company
@@ -85,12 +89,12 @@ common:
   type: Support
   url: https://cimulate.ai/contact/
 - group: start
-  title: ''
+  title: Request a Demo
   type: SignUp
   url: https://cimulate.ai/request-a-demo/
 - group: agent
   href: https://artifacts.apis.io/cimulate/mcp/cimulate-mcp.yml
-  title: ''
+  title: Cimulate MCP Server (advertised)
   type: MCPServer
   url: mcp/cimulate-mcp.yml
 - group: auth
@@ -107,6 +111,8 @@ coverage:
   checked: '2026-11-25'
   detail: Cimulate's product page advertises an API-first platform and a per-customer MCP server, but publishes no docs, reference, endpoint or tool list; access runs through the Request a Demo form (no docs/api hosts resolve).
   evidence:
+  - status: 200
+    url: https://cimulate.ai/
   - status: 200
     url: https://cimulate.ai/product/
   - status: 301
@@ -134,26 +140,26 @@ overview: 'Cimulate is profiled on the [APIs.io](https://apis.io/) network. Tagg
 random_paper: 12
 score:
   band: minimal
-  composite: 9.1
+  composite: 9.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.14
+      contribution: -1.86
       facet: regulatory
       mean: 17.9
-      score: 3.6
+      score: 5.5
       weight: 0.15
     base: 11.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.12
+    uncapped: 9.4
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 23.4
     contract_governance: 0.0
@@ -169,9 +175,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 3.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

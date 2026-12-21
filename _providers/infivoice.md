@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-12-12'
+  score: 34.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -105,7 +109,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/infivoice/capabilities/infivoice-capability-edges.yml
-  title: ''
+  title: InfiVoice Business Capability Map
   type: CapabilityMap
   url: capabilities/infivoice-capability-edges.yml
 - group: agent
@@ -249,7 +253,7 @@ plans:
 - name: InfiVoice Plans Pricing
   plan_count: 2
   slug: infivoice-plans-pricing
-random_paper: 4
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -265,14 +269,14 @@ rules:
   slug: infivoice-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 41.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 13.6
+      score: 15.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -282,7 +286,7 @@ score:
       weight: 0.1
     base: 42.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.09
+    uncapped: 41.3
   coverage:
     artifact_dirs: 25
     catalog_earned: 70.8
@@ -290,7 +294,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.2
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
@@ -304,7 +308,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.5
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,9 +324,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

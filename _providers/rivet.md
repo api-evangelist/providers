@@ -16,38 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-12-12'
+  score: 47.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -223,19 +228,19 @@ common:
   type: ChangeLog
   url: changelog/rivet-changelog.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/rivet-dev/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/rivet-dev/agentos
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/rivet-dev/agents
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/rivet-dev/riveter
 created: '2026-07-17'
@@ -268,7 +273,7 @@ plans:
 - name: Rivet Price Estimates
   plan_count: 0
   slug: rivet-price-estimates
-random_paper: 22
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -284,14 +289,14 @@ rules:
   slug: rivet-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 47.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -301,9 +306,9 @@ score:
       weight: 0.1
     base: 44.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.19
+    uncapped: 47.27
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -317,7 +322,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 19.0
-  previous_composite: 47.1
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -333,9 +338,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

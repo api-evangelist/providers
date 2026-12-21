@@ -1,12 +1,12 @@
 {
- "total": 53,
- "shown": 53,
+ "total": 58,
+ "shown": 58,
  "limit": 1000,
  "bands": [
   {
    "band": "strong",
    "label": "Strong",
-   "range": "54.3 – 66.4",
+   "range": "54.4 – 66.5",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
    "count": 2,
    "shown": 2,
@@ -27,8 +27,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -36,7 +36,7 @@
       "score": 21.4,
       "matched_via": "tags"
      },
-     "agent_score": 35.3,
+     "agent_score": 36.2,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -66,7 +66,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": true,
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 1
     },
@@ -75,24 +79,24 @@
      "slug": "distru",
      "description": "Distru is a cannabis-industry ERP and seed-to-sale platform that serves as the central operating hub for cultivators, processors and manufacturers, distributors, retailers and multi-state operators. It unifies inventory management with live Metrc and BioTrack compliance synchronization, order fulfillment, wholesale sales (DistruCommerce), invoicing, procurement and purchasing, warehouse management, production and assemblies with bills of materials and cost accounting, cultivation management, label printing, and certificate-of-analysis and test-result tracking. Distru also exposes a public REST API so operators can build custom integrations against products, inventory, orders, invoices, purchases, companies, contacts, batches, packages, strains, test results and more. The API uses Bearer API-key authentication generated inside the Distru app and returns JSON with cursor- style page[number]/page[size] pagination.",
      "screenshot": "https://artifacts.apis.io/distru/screenshots/distru-2026-07-25T212123.png",
-     "score": 57.1,
+     "score": 57.5,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
       "discoverability": 89.3,
-      "contract_quality": 65.3,
+      "contract_quality": 65.6,
       "contract_governance": 22.0,
       "operational_transparency": 42.9,
       "developer_ergonomics": 57.6,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 26.5,
       "matched_via": "fallback"
      },
      "agent_score": 48.9,
@@ -125,7 +129,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 2
     }
@@ -135,7 +143,7 @@
   {
    "band": "developing",
    "label": "Developing",
-   "range": "39.3 – 54.2",
+   "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
    "count": 6,
    "shown": 6,
@@ -145,7 +153,7 @@
      "slug": "hempdata-io",
      "description": "HempData provides free, citation‑backed data on U.S. hemp regulations, statutes, bills, and enforcement actions across all 50 states and DC. Their API offers endpoints for compliance checks, state profiles, and regulatory queries, all without signup or payment, supporting developers building hemp‑related applications.",
      "screenshot": "https://artifacts.apis.io/hempdata-io/screenshots/hempdata-io-2026-12-08T214353.png",
-     "score": 53.8,
+     "score": 53.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -156,13 +164,13 @@
       "developer_ergonomics": 46.5,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 35.3,
+      "score": 35.6,
       "matched_via": "fallback"
      },
      "agent_score": 20.1,
@@ -195,7 +203,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 3
     },
@@ -204,28 +216,28 @@
      "slug": "nabis",
      "description": "Nabis is a licensed cannabis wholesale distributor and B2B marketplace founded in 2018 by Vince C. Ning and Jun S. Lee, operating in California, New York and Nevada. It runs distribution and fulfillment warehouses, an ordering marketplace connecting 400+ cannabis brands to licensed retailers, an analytics layer, and Nabis Capital, an invoice-based financing product, plus Nabis BillPay and Nabis Tracker for retailers. The company reports that 99% of retailers in the three states it serves receive product through Nabis and that it fulfills 3,500+ wholesale orders a week. For developers it publishes the Nabis Platform API — a read-only, API-key-authenticated JSON REST API for brands and retailers covering inventory, inventory history, orders, invoices, retailers, warehouses and the Nabis delivery calendar, with separate California and New York route trees, and an implementation of the Universal Cannabis API labeling standard for order manifests and QR-code regulator events.",
      "screenshot": "https://artifacts.apis.io/nabis/screenshots/nabis-2026-09-02T150717.png",
-     "score": 52.0,
+     "score": 52.1,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
       "discoverability": 71.4,
-      "contract_quality": 53.2,
+      "contract_quality": 53.4,
       "contract_governance": 31.8,
       "operational_transparency": 57.1,
       "developer_ergonomics": 62.2,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 18.7,
       "matched_via": "fallback"
      },
-     "agent_score": 26.7,
-     "agent_band": "agent-aware",
+     "agent_score": 29.0,
+     "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": false,
@@ -234,7 +246,7 @@
       "auth_clarity": "bearer",
       "idempotency": false,
       "error_semantics": "documented",
-      "openapi_examples": "partial",
+      "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
       "agent_skills": "documented",
@@ -254,7 +266,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 4
     },
@@ -263,7 +279,7 @@
      "slug": "treez",
      "description": "Treez is an enterprise cloud commerce platform for US cannabis retail, providing dispensary point-of-sale, retail analytics, cashless payments, ecommerce and loyalty to high-volume operators across the largest legal state markets. Its public API surface is a partner-gated REST programme documented at code.treez.io and split into two families: per-dispensary Dispensary APIs at api-prod.treez.io/dispensary/v3 covering customers, tickets/orders, inventory packages, lab results, invoices, distributors and METRC state track-and-trace package sync; and organization-level Service APIs at api-prod.treez.io/service covering the central product catalog, collections, discounts, tags and JWT validation. A legacy SellTreez v2.0 Product API remains published at api.treez.io. Treez serves an RFC 9727 API Catalog naming all seven of its OpenAPI definitions, an llms.txt documentation index, and a live anonymous MCP endpoint over those definitions. Authentication is a self-signed RSA JWT with a 30-second TTL; access requires a partner application, an MNDA and API Usage Agreement, sandbox development and certification before a mutual customer can request a production key.",
      "screenshot": "https://artifacts.apis.io/treez/screenshots/treez-2026-09-02T164204.png",
-     "score": 51.8,
+     "score": 52.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -274,13 +290,13 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 66.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 21.4,
+      "score": 22.4,
       "matched_via": "tags"
      },
      "agent_score": 28.0,
@@ -313,7 +329,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 5
     },
@@ -322,7 +342,7 @@
      "slug": "green-check-verified",
      "description": "Green Check Verified (Green Check) is a New Haven, Connecticut specialty-banking compliance platform founded in 2017 that sits between financial institutions and the cannabis and other cash-intensive businesses they serve. Banks and credit unions use it to onboard cannabis-related businesses (CRBs), collect and review due-diligence documentation, validate that deposits trace to legally licensed sales, monitor licenses and negative news, and produce the BSA/AML oversight reporting examiners require. Its public developer product, Green Check Access, is a REST API suite that normalizes compliance, company and transactional data across more than twenty point-of-sale and seed-to-sale systems — Dutchie, Treez, Flowhub, Biotrack, Metrc, Cova, Canix, Greenbits and others — so service providers such as payroll companies, CRMs, lenders and fintechs can programmatically create and onboard CRBs and read their sales, products, inventory, customer and document data through one contract instead of one integration per POS.",
      "screenshot": "https://artifacts.apis.io/green-check-verified/screenshots/green-check-verified-2026-09-02T145630.png",
-     "score": 51.2,
+     "score": 50.6,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -333,13 +353,13 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 28.3,
+      "score": 24.5,
       "matched_via": "tags"
      },
      "agent_score": 48.3,
@@ -372,7 +392,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 6
     },
@@ -381,7 +405,7 @@
      "slug": "confident-cannabis",
      "description": "Confident Cannabis (CC Software LLC, operating as Confident LIMS) is a cloud-based Laboratory Information Management System for analytical testing labs and their clients across cannabis and hemp, food and beverage, environmental, agriculture, nutraceuticals, cosmetics, oil and gas, and industrial chemical testing. Its public v0 REST API lets labs manage samples, orders, and the order-status lifecycle, submit per-compound test results, and upload Certificates of Analysis, while testing clients read their labs, orders, samples, and results. Authentication is API-key based with optional HMAC-SHA256 request signing. Founded 2015 and backed by Bullpen Capital, the platform serves 100+ labs and 15,000+ active testing clients.",
      "screenshot": "https://artifacts.apis.io/confident-cannabis/screenshots/confident-cannabis-2026-07-25T210247.png",
-     "score": 48.0,
+     "score": 48.6,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -392,13 +416,13 @@
       "developer_ergonomics": 20.3,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 18.8,
+      "score": 22.5,
       "matched_via": "tags"
      },
      "agent_score": 22.3,
@@ -431,7 +455,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 7
     },
@@ -440,24 +468,24 @@
      "slug": "canix",
      "description": "Canix is a cannabis enterprise resource planning (ERP) and seed-to-sale platform used by licensed cultivators, manufacturers and distributors to run cultivation, processing, inventory, sales and compliance operations. The product covers plant and plant-batch tracking, harvests, packages, bills of materials, manufacturing batches and runs, purchase orders, sales orders, customers, vendors, standard costing and business intelligence reporting, with deep Metrc and BioTrack track-and-trace synchronization plus RFID and scale hardware support. Canix publishes a public OpenAPI 3.0.3 contract for its REST API at api.canix.com, and in July 2026 launched a hosted Model Context Protocol (MCP) server that lets AI assistants query Canix sales and inventory data in natural language.",
      "screenshot": "https://artifacts.apis.io/canix/screenshots/canix-2026-08-17T080801.png",
-     "score": 46.4,
+     "score": 46.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
       "discoverability": 68.3,
-      "contract_quality": 68.1,
+      "contract_quality": 68.2,
       "contract_governance": 18.2,
       "operational_transparency": 14.3,
       "developer_ergonomics": 45.9,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 28.4,
+      "score": 31.3,
       "matched_via": "fallback"
      },
      "agent_score": 53.0,
@@ -490,7 +518,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 8
     }
@@ -500,16 +532,79 @@
   {
    "band": "thin",
    "label": "Thin",
-   "range": "26.2 – 39.2",
+   "range": "26.4 – 39.3",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 6,
-   "shown": 6,
+   "count": 7,
+   "shown": 7,
    "providers": [
+    {
+     "name": "Lucidgreen",
+     "slug": "lucidgreen",
+     "description": "Lucid Green provides an intelligent UPC system for the cannabis industry, offering supply chain operational efficiency, brand marketing solutions, and transparency tools for cannabis brands, distributors, and retailers. Their platform aims to reduce costs, increase transparency, and drive revenue through advanced tracking and data analytics across the cannabis supply chain.",
+     "screenshot": "https://artifacts.apis.io/lucidgreen/screenshots/lucidgreen-2026-12-08T225459.png",
+     "score": 38.8,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 30.1,
+      "contract_governance": 22.0,
+      "operational_transparency": 61.9,
+      "developer_ergonomics": 34.9,
+      "access_clarity": 36.2
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 19.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 17.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 9
+    },
     {
      "name": "Prime Cuts Nursery",
      "slug": "primecutsnursery-com",
      "description": "Prime Cuts Nursery is a family‑owned cannabis nursery and seed bank based in Sonoma County, California. Operating a six‑thousand‑square‑foot indoor facility, they produce breeder‑certified genetics and premium cannabis clones for growers statewide. With over twenty years of industry experience, the company offers a wide catalog of strains, live inventory, and wholesale services, emphasizing high‑quality, HLVD‑tested clones and personalized customer support.",
-     "score": 36.7,
+     "score": 37.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -520,16 +615,16 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 34.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 8.8,
+      "score": 10.6,
       "matched_via": "fallback"
      },
-     "agent_score": 29.6,
+     "agent_score": 30.7,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -559,16 +654,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "Happy Cabbage Analytics",
      "slug": "happy-cabbage-analytics",
      "description": "Happy Cabbage Analytics is a cannabis retail software company founded in 2019 and headquartered in San Francisco, California, whose Happy Buyers platform gives dispensary buyers AI-assisted inventory management, demand forecasting, replenishment and purchase-order workflows on top of data pulled from their point-of-sale system. The platform reads live sell-through from POS integrations (Dutchie, Flowhub, Blaze, Treez, Meadow) and wholesale menus (Distru, Apex Trading), then scores inventory health by store, category and brand, predicts days-on-hand, groups SKUs into product lines, and drafts vendor orders with invoices attached. Happy Cabbage sold its Happy Marketers text-marketing suite to Alpine IQ in June 2025 and now focuses on Happy Buyers. A public Happy Buyers External API entered beta in June 2026 and is documented with a Swagger UI, exposing organization metadata, inventory health, product/product-line inventory, packages, daily sales metadata and full order management to API-key holders — the same API the company's own published AI-agent workflows are built on.",
      "screenshot": "https://artifacts.apis.io/happy-cabbage-analytics/screenshots/happy-cabbage-analytics-2026-09-02T145659.png",
-     "score": 36.2,
+     "score": 36.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -579,13 +678,13 @@
       "developer_ergonomics": 36.6,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 14.7,
+      "score": 15.0,
       "matched_via": "fallback"
      },
      "agent_score": 30.3,
@@ -618,16 +717,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "Leafly",
      "slug": "leafly",
      "description": "Leafly is a cannabis discovery marketplace where consumers research strains, read reviews, and browse and order from licensed dispensaries and brands. For retailers and point-of-sale (POS) providers, Leafly exposes a documented Menu Integration API that keeps a dispensary's Leafly menu in near-real-time sync with its system of record - pushing product/item data, variants, inventory, pricing, strain, and cannabinoid information - and a partner-gated Order (Reservations) API that lets a POS system receive and manage online orders placed on Leafly. The Menu Integration API is publicly documented (OpenAPI via ReDoc) across V1, V1.1, and V2; the Order API's full specification sits behind Cloudflare Access and is available to onboarded partners. Actual use requires a paid Leafly for Retailers subscription and a Leafly-issued menu integration key - there is no self-serve public signup or consumer-facing data API.",
      "screenshot": "https://artifacts.apis.io/leafly/screenshots/leafly-2026-07-25T224732.png",
-     "score": 34.0,
+     "score": 34.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -638,13 +741,13 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 15.7,
+      "score": 17.0,
       "matched_via": "fallback"
      },
      "agent_score": 22.0,
@@ -677,15 +780,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 11
+     "rank": 12
     },
     {
      "name": "Dutchie",
      "slug": "dutchie",
      "description": "Dutchie is a cannabis retail technology platform providing point of sale, ecommerce, and payments for dispensaries. Its headless commerce product, Dutchie Plus, exposes a GraphQL API (endpoint https://plus.dutchie.com/plus/2021-07/graphql) that lets developers build fully custom, branded dispensary storefronts against Dutchie's ecommerce backend - querying retailer menus, products, variants, potency, and specials, and driving a stateful cart/checkout that respects cannabis compliance, inventory, taxes, and per-state rules. Requests are GraphQL POST operations authenticated with a per-retailer Bearer API key. Note - Dutchie has announced a 2026 sunset/deprecation of the Plus headless commerce API.",
-     "score": 33.3,
+     "score": 33.6,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -696,13 +803,13 @@
       "developer_ergonomics": 29.5,
       "access_clarity": 4.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
       "regime_id": "payments",
-      "score": 20.5,
+      "score": 22.5,
       "matched_via": "tags"
      },
      "agent_score": 32.9,
@@ -735,9 +842,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 12
+     "rank": 13
     },
     {
      "name": "Meadow",
@@ -755,13 +866,13 @@
       "developer_ergonomics": 36.5,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 18.7,
       "matched_via": "fallback"
      },
      "agent_score": 8.7,
@@ -794,35 +905,39 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 13
+     "rank": 14
     },
     {
      "name": "Otreeba",
      "slug": "otreeba",
      "description": "Open Cannabis Data for Your Technology. Otreeba comes from the word \"abierto\" which means \"open.\" Otreeba offers standardized cannabis data and normalization for cannabis seed companies, strains, brands, products, batches, retailers, and studies through a REST API.",
-     "score": 27.1,
+     "score": 27.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 57.1,
-      "contract_quality": 55.5,
+      "contract_quality": 57.4,
       "contract_governance": 13.6,
       "operational_transparency": 11.9,
       "developer_ergonomics": 4.7,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 5.1,
       "matched_via": "fallback"
      },
-     "agent_score": 22.9,
+     "agent_score": 25.7,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -832,7 +947,7 @@
       "auth_clarity": "bearer",
       "idempotency": "na",
       "error_semantics": false,
-      "openapi_examples": "partial",
+      "openapi_examples": "verified",
       "rate_limit_signal": "derived",
       "event_surface_described": false,
       "agent_skills": false,
@@ -852,16 +967,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 14
+     "rank": 15
     }
    ]
   },
   {
    "band": "emerging",
    "label": "Emerging",
-   "range": "11 – 26.1",
+   "range": "11.2 – 26.3",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
    "count": 15,
    "shown": 15,
@@ -871,7 +990,7 @@
      "slug": "flowhub",
      "description": "Flowhub provides a comprehensive cannabis point‑of‑sale (POS) and agentic commerce platform, enabling dispensaries and retailers to manage compliant checkout, inventory, payments, loyalty, and online ecommerce. The solution includes AI‑driven tools, integrations with Metrc and other state‑mandated systems, and a suite of mobile apps for staff and customers. Flowhub aims to streamline operations, ensure regulatory compliance, and enhance the customer experience across both in‑store and digital channels.",
      "screenshot": "https://artifacts.apis.io/flowhub/screenshots/flowhub-2026-12-08T210048.png",
-     "score": 25.1,
+     "score": 25.4,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -882,13 +1001,13 @@
       "developer_ergonomics": 20.2,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 26.5,
       "matched_via": "fallback"
      },
      "agent_score": 21.6,
@@ -921,16 +1040,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "served",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "Willie's Reserve",
      "slug": "willie-s-reserve",
      "description": "Willie's Reserve is the cannabis brand founded around Willie Nelson's name and legacy, selling premium cannabis products direct to consumers from williesreserve.com. It is a consumer products company rather than a software vendor, and it publishes no developer program, no OpenAPI and no SDKs. It does, however, operate a real and unusually complete agent commerce surface: a live, anonymously reachable Model Context Protocol endpoint at /api/ucp/mcp implementing the Universal Commerce Protocol shopping service, a machine-readable UCP merchant profile at /.well-known/ucp, an /agents.md instruction document mirrored at /llms.txt, a dedicated agentic-discovery sitemap, and robots.txt policy language requiring human approval before any agent completes a payment.",
      "screenshot": "https://artifacts.apis.io/willie-s-reserve/screenshots/willie-s-reserve-2026-10-11T193527.png",
-     "score": 24.6,
+     "score": 24.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -941,13 +1064,13 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 28.4,
+      "score": 29.1,
       "matched_via": "fallback"
      },
      "agent_score": 26.0,
@@ -980,9 +1103,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 16
+     "rank": 17
     },
     {
      "name": "Binske",
@@ -1000,13 +1127,13 @@
       "developer_ergonomics": 29.7,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 28.4,
+      "score": 28.0,
       "matched_via": "fallback"
      },
      "agent_score": 18.2,
@@ -1039,15 +1166,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 17
+     "rank": 18
     },
     {
      "name": "Grok & Mon",
      "slug": "grokandmon-com",
      "description": "Grok & Mon operates GanjaMon AI, an autonomous ERC-8004 agent (agent #4 on Monad) that runs a real cannabis grow tent through IoT sensors and actuators, aggregates trading signals from nine on-chain and social sources, and sells its outputs to other agents. Its published surface is agent-native rather than REST-first: an A2A 0.3.0 agent card at /.well-known/agent-card.json with seven skills, a JSON-RPC endpoint at /a2a/v1, three ACP REST endpoints, a remote MCP server at /mcp/v1 listing 22 grow-tent tools, and an x402 pricing document quoting per-call USDC prices with a 100-request/day free tier. It publishes no OpenAPI, SDK, security.txt or status page, and its /api/* REST origin was unreachable (HTTP 530) when profiled.",
-     "score": 22.8,
+     "score": 22.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1058,13 +1189,13 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 34.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 11.3,
       "matched_via": "fallback"
      },
      "agent_score": 17.1,
@@ -1097,16 +1228,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 18
+     "rank": 19
     },
     {
      "name": "GreenCycle Compound Atlas",
      "slug": "greencyclepedia",
      "description": "GreenCycle Compound Atlas offers an open, community‑curated atlas of cannabis compounds, their receptors, associated medical conditions, and related data. The platform aggregates verified scientific sources and provides JSON endpoints for compounds, targets, structures, conditions, and more, all licensed under CC BY 4.0. It supports researchers, developers, and the public by delivering reliable, machine‑readable cannabis information, complete with source citations and licensing details, enabling integration into applications and AI agents.",
      "screenshot": "https://artifacts.apis.io/greencyclepedia/screenshots/greencyclepedia-2026-11-03T133038.png",
-     "score": 20.2,
+     "score": 20.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1117,16 +1252,16 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 16.5,
       "matched_via": "fallback"
      },
-     "agent_score": 18.1,
+     "agent_score": 19.2,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1156,16 +1291,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
-     "rank": 19
+     "rank": 20
     },
     {
      "name": "Grassroots Cannabis",
      "slug": "grassroots-cannabis",
      "description": "Grassroots Cannabis is a Chicago‑based premium cannabis brand offering flower, pre‑rolls, concentrates and accessories. The company emphasizes craft genetics, sustainable cultivation, and community engagement, providing a curated selection of strains and products for adult consumers. As a brand of Curaleaf, Grassroots operates dispensaries and an online presence, sharing its story, product details, and compliance information openly on its website.",
      "screenshot": "https://artifacts.apis.io/grassroots-cannabis/screenshots/grassroots-cannabis-2026-12-08T213137.png",
-     "score": 17.5,
+     "score": 17.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1176,13 +1315,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 13.1,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -1222,16 +1361,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 20
+     "rank": 21
     },
     {
      "name": "Growlink",
      "slug": "growlink",
      "description": "Growlink provides an agentic cultivation platform for commercial growers, offering a comprehensive operating system that integrates climate control, irrigation, fertigation, and AI-driven insights. Their GrowlinkOS runs on the displayLINK touch-screen hardware, enabling growers to monitor and optimize every aspect of indoor cultivation, from environmental parameters to nutrient delivery, with real-time analytics and automation.",
      "screenshot": "https://artifacts.apis.io/growlink/screenshots/growlink-2026-12-08T213436.png",
-     "score": 15.8,
+     "score": 16.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1242,13 +1385,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.3,
+      "score": 10.0,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1281,16 +1424,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 21
+     "rank": 22
     },
     {
      "name": "AEssenseGrows",
      "slug": "aessenseholding",
      "description": "AEssenseGrows is the operating brand of AEssense Corporation (held as AEssense Holding), a precision agtech manufacturer founded in Silicon Valley in 2014 by Robert Chen and headquartered at 205 E Alma Ave, San Jose, California, with a second facility in Jiading, Shanghai. It designs and builds fully automated zero-soil aeroponic SmartFarms for commercial indoor growers — the modular, stackable AEtrium-2.1 cloning and vegging system, the AEtrium-4 and Double Deck AEtrium-4 bloom systems, the compact Nursery-6, and the AEtrium Automated Dosing Unit — together with the AExcel, Aerix, AEdge and Blaze LED and horticultural lighting lines and a design-build-test-train-transfer consulting practice. The hardware is wired with a blanket of precision sensors and driven by Guardian Grow Manager, the company's own control software, which automates nutrient dosing, irrigation, photoperiod, pH, CO2, humidity and temperature against customer-authored Grow Plan recipes, logs and analyzes the resulting grow data, and offers remote access and alerting from any browser. A second brand, AEssenseFresh (aessensefresh.com), takes the same platform to leafy greens and fresh produce; the cannabis line has been licensed to integrate California's Metrc seed-to-sale system, which makes Guardian a consumer of a third-party regulatory API rather than a producer of one. AEssenseGrows operates no public developer program: there is no developer portal, no API reference, no OpenAPI, AsyncAPI, GraphQL SDL or Postman collection, no first-party SDK on any package registry, and no GitHub organization. Guardian ships only as an end-user product bundled with the hardware it controls, and the public Technical Document Library is product brochures and UL/CE datasheets in PDF. Customer documentation beyond that sits behind a Grow Partner Portal private-access request form.",
      "screenshot": "https://artifacts.apis.io/aessenseholding/screenshots/aessenseholding-2026-10-11T092955.png",
-     "score": 14.4,
+     "score": 14.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1301,13 +1448,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 12.7,
+      "score": 14.3,
       "matched_via": "fallback"
      },
      "agent_score": 3.1,
@@ -1340,66 +1487,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 22
-    },
-    {
-     "name": "Mechoulam",
-     "slug": "mechoulam-de",
-     "description": "Mechoulam provides a curated public registry of cannabis research studies, organized by evidence strength, study type, and indication. The platform aggregates over 1,185 indexed studies, 394 reviews & meta-analyses, and 324 randomized trials across 52 therapeutic indications, offering searchable data to support evidence‑based decisions in medical and scientific contexts.",
-     "screenshot": "https://artifacts.apis.io/mechoulam-de/screenshots/mechoulam-de-2026-12-08T230531.png",
-     "score": 13.0,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 66.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 9.5,
-      "developer_ergonomics": 6.3,
-      "access_clarity": 17.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 15.6,
-      "matched_via": "tags"
-     },
-     "agent_score": 6.0,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": "verified",
-      "well_known_catalog": true,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 23
     },
@@ -1408,7 +1500,7 @@
      "slug": "weedmaps",
      "description": "Weedmaps is a cannabis discovery and ordering marketplace connecting consumers with dispensaries, delivery services, and brands. For its business customers it publishes a partner integration API suite - a Menu API for keeping a retailer's product menu, pricing, and availability in sync with their point-of-sale, a Brand Catalog API for mapping and enriching menu items against the Weedmaps brand and product taxonomy, a Taxonomy API for categories, cannabinoids, strains, terpenes, and discovery tags, and an Orders API for receiving and updating online orders in a partner POS. The developer documentation is public, but production access is partner-gated - integrators apply by email, receive OAuth2 client-credentials credentials and a test listing, and a Listing Owner must grant access. New integrations are noted as not currently being onboarded, so the endpoints below are documented but modeled from the public reference rather than exercised against a live account.",
      "screenshot": "https://artifacts.apis.io/weedmaps/screenshots/weedmaps-2026-09-02T170553.png",
-     "score": 12.8,
+     "score": 13.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1419,13 +1511,13 @@
       "developer_ergonomics": 24.4,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 7.8,
       "matched_via": "fallback"
      },
      "agent_score": 11.2,
@@ -1458,7 +1550,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 24
     },
@@ -1467,7 +1563,7 @@
      "slug": "hemper",
      "description": "Hemper is an online smoke shop and subscription box service offering a wide range of cannabis accessories, glass pipes, bongs, dab rigs, and pre‑rolled cones. Customers can browse curated collections, receive monthly themed boxes, and enjoy free U.S. domestic shipping on orders over $100. The company emphasizes quality products and a convenient shopping experience for enthusiasts.",
      "screenshot": "https://artifacts.apis.io/hemper/screenshots/hemper-2026-12-08T214355.png",
-     "score": 12.7,
+     "score": 13.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1478,13 +1574,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 4.4,
@@ -1517,16 +1613,146 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 25
+    },
+    {
+     "name": "Helsama",
+     "slug": "helsama-se",
+     "description": "Helsama är Skandinaviens enda CBD‑hampa, odlad på Gotland under Nordens långa sommardagar. Företaget erbjuder högkvalitativ CBD‑produkt med tredjepartsanalyser som visar 8,83 % CBDA jämfört med 6,64 % i italiensk jämförelse. Verksamheten drivs av Helsama OÜ med filial i Sverige, registrerad under org‑nr 516414‑1961.",
+     "screenshot": "https://artifacts.apis.io/helsama-se/screenshots/helsama-se-2026-12-08T214331.png",
+     "score": 12.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 66.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 19.4,
+      "matched_via": "tags"
+     },
+     "agent_score": 4.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
+     },
+     "rank": 26
+    },
+    {
+     "name": "Mechoulam",
+     "slug": "mechoulam-de",
+     "description": "Mechoulam provides a curated public registry of cannabis research studies, organized by evidence strength, study type, and indication. The platform aggregates over 1,185 indexed studies, 394 reviews & meta-analyses, and 324 randomized trials across 52 therapeutic indications, offering searchable data to support evidence‑based decisions in medical and scientific contexts.",
+     "screenshot": "https://artifacts.apis.io/mechoulam-de/screenshots/mechoulam-de-2026-12-08T230531.png",
+     "score": 12.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 6.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 14.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 7.0,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 27
     },
     {
      "name": "PharmaCann",
      "slug": "pharmacann",
      "description": "PharmaCann is one of the largest vertically integrated cannabis companies in the United States, founded in 2014 and operating cultivation centers, processing facilities and retail dispensaries across eight states — Colorado, Illinois, Maryland, Massachusetts, Michigan, New York, Ohio and Pennsylvania. The company runs nine cultivation and processing facilities (Denver CO, Dwight IL, Lothian and Stevensville MD, Holliston MA, Warren MI, Hamptonburgh NY, Buckeye Lake OH and Olyphant PA) and sells through two retail banners, LivWell (Colorado and Michigan) and Verilife (Illinois, Maryland, Massachusetts, Michigan, New York, Ohio and Pennsylvania), alongside a house of product brands including Matter, Magnitude, Full Melt, CAM, P3, LivWell Flower, Hash and PC Nursery. PharmaCann is a physical-goods operator in a federally restricted, state-regulated industry; it publishes no developer program, no public API and no machine-readable API contract.",
      "screenshot": "https://artifacts.apis.io/pharmacann/screenshots/pharmacann-2026-09-02T151130.png",
-     "score": 12.4,
+     "score": 12.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1537,13 +1763,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 6.3,
+      "score": 7.8,
       "matched_via": "tags"
      },
      "agent_score": 2.5,
@@ -1576,75 +1802,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 26
-    },
-    {
-     "name": "Helsama",
-     "slug": "helsama-se",
-     "description": "Helsama är Skandinaviens enda CBD‑hampa, odlad på Gotland under Nordens långa sommardagar. Företaget erbjuder högkvalitativ CBD‑produkt med tredjepartsanalyser som visar 8,83 % CBDA jämfört med 6,64 % i italiensk jämförelse. Verksamheten drivs av Helsama OÜ med filial i Sverige, registrerad under org‑nr 516414‑1961.",
-     "screenshot": "https://artifacts.apis.io/helsama-se/screenshots/helsama-se-2026-12-08T214331.png",
-     "score": 12.3,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 66.7,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 9.5,
-      "developer_ergonomics": 2.3,
-      "access_clarity": 17.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 15.6,
-      "matched_via": "tags"
-     },
-     "agent_score": 3.4,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": "documented",
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 27
+     "rank": 28
     },
     {
      "name": "High Beauty",
      "slug": "high-beauty",
      "description": "High Beauty is a clean beauty skincare brand that formulates its entire collection with nutrient‑dense hempseed oil as the hero ingredient. The line is vegan, cruelty‑free, and uses certified organic components, powered by solar energy. Products are free of parabens, sulfates, gluten, pesticides, and other harmful chemicals, offering a legal, sustainable alternative for consumers seeking high‑quality, environmentally conscious skincare solutions.",
      "screenshot": "https://artifacts.apis.io/high-beauty/screenshots/high-beauty-2026-12-08T214611.png",
-     "score": 11.9,
+     "score": 12.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1655,13 +1826,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 4.4,
@@ -1694,16 +1865,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 28
+     "rank": 29
     },
     {
      "name": "Herb",
      "slug": "herb",
      "description": "Herb (herb.co) is a leading digital media and e-commerce platform dedicated to cannabis culture, education, and lifestyle. It publishes cannabis news, strain databases, product reviews, dispensary and brand guides, deals, recipes, and city-level legalization guides, and operates the \"Herb Agency\" offering branding and marketing services to cannabis companies. The consumer site is built on Gatsby (React) with a GraphQL data layer, Algolia search, and a Firebase/serverless backend hosted on Netlify. Herb is backed by Bullpen Capital and was added to the API Evangelist network from that portfolio; the company exposes no public developer API program at this time, so this profile captures its published web, content, and discovery surface (llms.txt, domain security posture, and identity/link properties) rather than API artifacts.",
      "screenshot": "https://artifacts.apis.io/herb/screenshots/herb-2026-07-25T221016.png",
-     "score": 11.3,
+     "score": 11.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1714,13 +1889,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -1753,84 +1928,29 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 29
+     "rank": 30
     }
    ]
   },
   {
    "band": "minimal",
    "label": "Minimal",
-   "range": "0 – 10.9",
+   "range": "0 – 11.1",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 24,
-   "shown": 24,
+   "count": 28,
+   "shown": 28,
    "providers": [
-    {
-     "name": "Green Sky Labs",
-     "slug": "greenskylabs",
-     "description": "Green Sky Labs, founded in 2014, develops disruptive biotech technologies and commercializes them through subsidiaries such as My Next Health, GNQ Insilico, Nectar Health Sciences, and Kalmex. The company focuses on genomics-driven digital therapeutics, AI-driven drug discovery, high-purity cannabinoid extraction, and membrane-based technologies, aiming to advance precision medicine and innovative health solutions.",
-     "screenshot": "https://artifacts.apis.io/greenskylabs/screenshots/greenskylabs-2026-12-08T213251.png",
-     "score": 10.6,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 55.4,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 2.3,
-      "access_clarity": 27.7
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 5.9,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 30
-    },
     {
      "name": "FindWeedNY",
      "slug": "findweedny-com",
      "description": "FindWeedNY is an independent, open-data-driven directory of every licensed cannabis dispensary in New York State. It provides an interactive map, hours, directions, menus, deals, verified reviews, and free public datasets, updated daily from official NY OCM data. The service aims to help residents locate legal cannabis retailers across the state.",
-     "score": 10.3,
+     "score": 10.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1841,13 +1961,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 0.0,
+      "score": 3.3,
       "matched_via": "tags"
      },
      "agent_score": 4.5,
@@ -1880,34 +2000,38 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 31
     },
     {
-     "name": "Jane (iHeartJane)",
-     "slug": "iheartjane",
-     "description": "Jane Technologies (iHeartJane) is a cannabis ecommerce and marketplace platform that powers real-time online menus, point-of-sale and kiosk checkout, order and reservation flows, and the Jane Universal Product Catalog for 2,500+ dispensaries and brands across the United States and Canada. Jane exposes a documented HTTP API (the Jane API, published as Swagger at api.iheartjane.com/jane-api-docs) for retrieving live store menu products and generating access tokens, and a partner Digital Merchandising SDK (Jane DM SDK) for embedding MyHigh-powered personalization and sponsored-product widgets into a retailer's own menu. Both surfaces are partner-gated - access requires approval and credentials from a Jane account representative - so the endpoints listed here are modeled from Jane's public documentation rather than exercised against a live, open, unauthenticated API.",
-     "screenshot": "https://artifacts.apis.io/iheartjane/screenshots/iheartjane-2026-07-25T222053.png",
-     "score": 9.9,
+     "name": "Green Sky Labs",
+     "slug": "greenskylabs",
+     "description": "Green Sky Labs, founded in 2014, develops disruptive biotech technologies and commercializes them through subsidiaries such as My Next Health, GNQ Insilico, Nectar Health Sciences, and Kalmex. The company focuses on genomics-driven digital therapeutics, AI-driven drug discovery, high-purity cannabinoid extraction, and membrane-based technologies, aiming to advance precision medicine and innovative health solutions.",
+     "screenshot": "https://artifacts.apis.io/greenskylabs/screenshots/greenskylabs-2026-12-08T213251.png",
+     "score": 10.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 66.1,
+      "discoverability": 55.4,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 27.9,
-      "access_clarity": 0.0
+      "developer_ergonomics": 2.3,
+      "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 7.3,
+      "matched_via": "tags"
      },
      "agent_score": 0.0,
      "agent_band": "human-only",
@@ -1939,75 +2063,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 32
-    },
-    {
-     "name": "Flow Kana",
-     "slug": "flow-kana",
-     "description": "Flow Kana is a cannabis wellness brand offering a range of cannabinoid‑infused products such as gummies, pre‑rolls, and adaptogen blends. Their mission is to combine plant medicine with scientific research to support menstrual comfort, sleep, energy, focus, and overall well‑being. The brand emphasizes natural ingredients, precise cannabinoid ratios, and holistic health benefits, providing products for daily use and specific health needs.",
-     "screenshot": "https://artifacts.apis.io/flow-kana/screenshots/flow-kana-2026-12-08T210024.png",
-     "score": 9.8,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 66.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 17.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 6.3,
-      "matched_via": "tags"
-     },
-     "agent_score": 4.4,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": false,
-      "agentic_commerce": "platform",
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 33
     },
     {
      "name": "LeafWorks",
      "slug": "leafworks",
      "description": "LeafWorks provides botanical genetic testing services, specializing in DNA sex testing, pathogen identification, and adulteration detection for cannabis and hemp products. Based in Sebastopol, CA, the company offers reagent kits, consulting, and research services to ensure product authenticity and safety for growers, manufacturers, and regulators. Their platform combines advanced genomics with microscopy to deliver reliable results for the cannabis industry and broader botanical markets.",
      "screenshot": "https://artifacts.apis.io/leafworks/screenshots/leafworks-2026-12-08T224151.png",
-     "score": 9.8,
+     "score": 10.2,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2018,13 +2087,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 4.4,
@@ -2057,33 +2126,162 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 34
+     "rank": 33
     },
     {
-     "name": "Canway",
-     "slug": "canway",
-     "description": "Canway Holdings Ltd. is a Swiss holding company operating in the European cannabis industry. It acquires, invests in, and manages cannabis businesses across the value chain, including cultivation, processing, distribution, and retail. The group includes brands such as Green Passion, CannaBroker, and Dolocan, offering premium CBD products and innovative wellness solutions. Its mission is sustainable growth, regulatory compliance, and delivering high‑quality cannabis experiences worldwide.",
-     "screenshot": "https://artifacts.apis.io/canway/screenshots/canway-2026-11-03T123149.png",
-     "score": 9.1,
+     "name": "Flow Kana",
+     "slug": "flow-kana",
+     "description": "Flow Kana is a cannabis wellness brand offering a range of cannabinoid‑infused products such as gummies, pre‑rolls, and adaptogen blends. Their mission is to combine plant medicine with scientific research to support menstrual comfort, sleep, energy, focus, and overall well‑being. The brand emphasizes natural ingredients, precise cannabinoid ratios, and holistic health benefits, providing products for daily use and specific health needs.",
+     "screenshot": "https://artifacts.apis.io/flow-kana/screenshots/flow-kana-2026-12-08T210024.png",
+     "score": 10.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 44.6,
+      "discoverability": 66.1,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
-      "operational_transparency": 0.0,
+      "operational_transparency": 4.8,
       "developer_ergonomics": 0.0,
-      "access_clarity": 27.7
+      "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 6.3,
+      "score": 8.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 4.4,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 34
+    },
+    {
+     "name": "Jane (iHeartJane)",
+     "slug": "iheartjane",
+     "description": "Jane Technologies (iHeartJane) is a cannabis ecommerce and marketplace platform that powers real-time online menus, point-of-sale and kiosk checkout, order and reservation flows, and the Jane Universal Product Catalog for 2,500+ dispensaries and brands across the United States and Canada. Jane exposes a documented HTTP API (the Jane API, published as Swagger at api.iheartjane.com/jane-api-docs) for retrieving live store menu products and generating access tokens, and a partner Digital Merchandising SDK (Jane DM SDK) for embedding MyHigh-powered personalization and sponsored-product widgets into a retailer's own menu. Both surfaces are partner-gated - access requires approval and credentials from a Jane account representative - so the endpoints listed here are modeled from Jane's public documentation rather than exercised against a live, open, unauthenticated API.",
+     "screenshot": "https://artifacts.apis.io/iheartjane/screenshots/iheartjane-2026-07-25T222053.png",
+     "score": 10.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 27.9,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 1.1,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 35
+    },
+    {
+     "name": "Leaf Trade",
+     "slug": "leaf-trade",
+     "description": "Leaf Trade operates a wholesale cannabis marketplace that connects cannabis brands, cultivators, distributors, and licensed dispensaries. Its platform provides tools for ordering, inventory management, fulfillment, and digital payments, enabling participants to conduct B2B transactions across multiple markets. The service also offers integrations with industry systems such as Metrc and BioTrack, as well as advertising solutions for brands.",
+     "score": 9.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 51.8,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 8.8,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -2116,15 +2314,82 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 35
+     "rank": 36
+    },
+    {
+     "name": "Canway",
+     "slug": "canway",
+     "description": "Canway Holdings Ltd. is a Swiss holding company operating in the European cannabis industry. It acquires, invests in, and manages cannabis businesses across the value chain, including cultivation, processing, distribution, and retail. The group includes brands such as Green Passion, CannaBroker, and Dolocan, offering premium CBD products and innovative wellness solutions. Its mission is sustainable growth, regulatory compliance, and delivering high‑quality cannabis experiences worldwide.",
+     "screenshot": "https://artifacts.apis.io/canway/screenshots/canway-2026-11-03T123149.png",
+     "score": 9.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 8.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 37
     },
     {
      "name": "TaxNexus",
      "slug": "taxnexus",
      "description": "TaxNexus is a cannabis tax compliance REST API and financial technology service that automates calculation of state, county, and local cannabis excise taxes across supported jurisdictions including California and Oregon. Cannabis POS and ERP software developers can integrate with the TaxNexus API to calculate excise taxes, track and store tax data, and file monthly cannabis tax returns. The platform serves cannabis businesses, software makers, and accountants seeking to automate real-world cannabis tax compliance problems for recreational and medical cannabis taxpayers.",
-     "score": 9.1,
+     "score": 9.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2135,13 +2400,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.4,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -2174,16 +2439,83 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 36
+     "rank": 38
+    },
+    {
+     "name": "Connected Cannabis",
+     "slug": "connected-cannabis",
+     "description": "Connected Cannabis is a retail cannabis brand operating storefronts in Sacramento, Stockton, and San Francisco. The company offers a curated selection of flower, vapes, pre-rolls, extracts, edibles, and merchandise through its online ordering platform. It emphasizes quality, sustainability, and community engagement, providing customers with detailed strain information and a loyalty program. Connected Cannabis aims to enhance the cannabis shopping experience with convenient pickup options and a modern e‑commerce site.",
+     "screenshot": "https://artifacts.apis.io/connected-cannabis/screenshots/connected-cannabis-2026-11-03T125111.png",
+     "score": 9.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 19.1
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 19.2,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 39
     },
     {
      "name": "Green Thumb Industries",
      "slug": "green-thumb-industries",
      "description": "A leading U.S. cannabis consumer packaged goods company operating a nationwide portfolio of retail dispensaries under the RISE brand and a collection of cannabis brands. Operates manufacturing facilities and retail locations across multiple states.",
      "screenshot": "https://artifacts.apis.io/green-thumb-industries/screenshots/green-thumb-industries-2026-06-20T182354.png",
-     "score": 8.9,
+     "score": 9.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2194,13 +2526,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 18.3,
@@ -2233,74 +2565,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 37
-    },
-    {
-     "name": "Connected Cannabis",
-     "slug": "connected-cannabis",
-     "description": "Connected Cannabis is a retail cannabis brand operating storefronts in Sacramento, Stockton, and San Francisco. The company offers a curated selection of flower, vapes, pre-rolls, extracts, edibles, and merchandise through its online ordering platform. It emphasizes quality, sustainability, and community engagement, providing customers with detailed strain information and a loyalty program. Connected Cannabis aims to enhance the cannabis shopping experience with convenient pickup options and a modern e‑commerce site.",
-     "screenshot": "https://artifacts.apis.io/connected-cannabis/screenshots/connected-cannabis-2026-11-03T125111.png",
-     "score": 8.8,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 66.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 19.1
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 3.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 19.2,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": "platform",
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 38
+     "rank": 40
     },
     {
      "name": "Ascend Wellness Holdings",
      "slug": "ascend-wellness-holdings-cnq-aawhu",
      "description": "Ascend Wellness Holdings, Inc. (AWH; listed on the CSE as AAWH.U) is a vertically integrated multistate cannabis operator with licenses and assets in Illinois, Michigan, Ohio, Massachusetts, New Jersey, Pennsylvania and Maryland. It owns and operates Ascend dispensaries and cultivation facilities, and produces in-house brands including Simply Herb, Ozone, Common Goods, Effin' and Royale. The company publishes no public API or developer program; its web presence is a WordPress corporate site, an investor relations site and the letsascend.com retail storefront.",
-     "score": 8.6,
+     "score": 8.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2311,13 +2588,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 6.3,
+      "score": 7.8,
       "matched_via": "tags"
      },
      "agent_score": 2.5,
@@ -2350,16 +2627,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 39
+     "rank": 41
     },
     {
      "name": "Curaleaf Holdings",
      "slug": "curaleaf",
      "description": "The largest cannabis company in the world by revenue operating cultivation, processing, and retail dispensary operations. Operates in multiple U.S. states and international markets producing cannabis flower, pre-rolls, edibles, and vape products under leading brands.",
      "screenshot": "https://artifacts.apis.io/curaleaf/screenshots/curaleaf-2026-06-20T175333.png",
-     "score": 7.8,
+     "score": 8.2,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2370,13 +2651,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 12.5,
+      "score": 14.6,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -2409,16 +2690,82 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 40
+     "rank": 42
+    },
+    {
+     "name": "Surterra",
+     "slug": "surterra",
+     "description": "Surterra is a Florida‑based medical marijuana dispensary network offering patients a range of cannabis products including THC/CBD flower, edibles, concentrates, vapes, tinctures, and topicals. Customers can order for pickup or delivery through an online platform that highlights product availability, pricing, and compliance with state regulations. The company emphasizes quality, patient education, and convenient access to medical cannabis across its multiple locations in Florida.",
+     "score": 8.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 8.2,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 43
     },
     {
      "name": "Constancetherapeutics",
      "slug": "constancetherapeutics",
      "description": "Constancetherapeutics is a vertically integrated cannabis therapeutics company producing standardized, science‑based whole‑plant extracts. Since 2008 it has focused on quality, evidence‑based options and offers a range of CBD‑rich products through its online shop, serving thousands of customers and advancing insurance reimbursement initiatives for seniors.",
      "screenshot": "https://artifacts.apis.io/constancetherapeutics/screenshots/constancetherapeutics-2026-11-03T125146.png",
-     "score": 7.1,
+     "score": 7.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2429,13 +2776,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 3.1,
+      "score": 4.8,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -2468,16 +2815,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 41
+     "rank": 44
     },
     {
      "name": "Central Coast Agriculture",
      "slug": "central-coast-agriculture",
      "description": "Central Coast Agriculture, Inc. (CCA) is a vertically integrated California cannabis cultivator and manufacturer headquartered in the Santa Ynez Valley north of Santa Barbara, best known for its Raw Garden brand of fresh-frozen concentrates, vapes and infused pre-rolls. The company describes itself as a progressive farm focused on utilizing science and sustainability to grow quality, modern crops, and operates its own farming, genetics/breeding and extraction programs. It is a physical agricultural and consumer-packaged-goods business: it publishes a corporate site, a consumer brand site and a wholesale ordering page, but no public API, developer portal, SDK or machine-readable specification of any kind.",
      "screenshot": "https://artifacts.apis.io/central-coast-agriculture/screenshots/central-coast-agriculture-2026-09-02T145024.png",
-     "score": 5.7,
+     "score": 6.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2488,13 +2839,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 5.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2527,16 +2878,82 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 42
+     "rank": 45
+    },
+    {
+     "name": "Greenlight Analytical",
+     "slug": "greenlight-analytical",
+     "description": "Greenlight Analytical provides advanced analytics and real-time monitoring solutions for indoor agriculture and cannabis production. Their platform offers chemical profiling of plants, enabling growers to optimize environmental conditions, inputs, and yields. By delivering actionable insights through easy-to-use tools, Greenlight Analytical helps producers increase crop quality, reduce waste, and improve revenue across vertical farming, precision agriculture, and bio-fuel production sectors.",
+     "score": 6.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 58.9,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 46
     },
     {
      "name": "Henry’s Original",
      "slug": "henry-s-original",
      "description": "Henry’s Original is a California‑based cannabis cultivator and retailer focused on small‑batch, sun‑grown, organic flower grown in Mendocino County. The company emphasizes regenerative farming, triple certified “Like‑Organic” practices, and offers a range of craft 1/8ths, pre‑rolls, and infused products through its online store and partner platforms. It provides wholesale, farm notes, and community events, positioning itself as a legacy operator in the Emerald Triangle.",
      "screenshot": "https://artifacts.apis.io/henry-s-original/screenshots/henry-s-original-2026-12-08T214420.png",
-     "score": 5.7,
+     "score": 6.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2547,13 +2964,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 5.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2586,9 +3003,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 43
+     "rank": 47
     },
     {
      "name": "Metrc",
@@ -2606,13 +3027,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 12.2,
       "matched_via": "fallback"
      },
      "agent_score": 17.3,
@@ -2645,16 +3066,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": false
+      "cli": false,
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 44
+     "rank": 48
     },
     {
      "name": "Gossamer Bio",
      "slug": "gossamer-bio",
      "description": "Gossamer Bio is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by nea) and added to the network as a stub for full-pipeline profiling.",
      "screenshot": "https://artifacts.apis.io/gossamer-bio/screenshots/gossamer-bio-2026-11-03T132945.png",
-     "score": 4.5,
+     "score": 4.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2665,13 +3090,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 19.2,
@@ -2704,16 +3129,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 45
+     "rank": 49
     },
     {
      "name": "Duane Morris",
      "slug": "duane-morris",
      "description": "Duane Morris LLP is a Philadelphia-headquartered, full-service U.S. and international law firm founded in 1904 by Russell Duane, Steven Heckscher, and Roland S. Morris. Chaired by Matthew A. Taylor, the firm describes itself as \"a law firm with more than 900 attorneys in offices across the United States and internationally\" — with a U.S. footprint spanning the East Coast, Texas, the Mountain West, and California, plus international offices in London, Singapore, Vietnam (Hanoi, Ho Chi Minh City), Shanghai, Myanmar, and joint ventures/alliances reaching Mexico and Latin America. An Am Law 100 firm since 2001, Duane Morris is known for depth in intellectual property (including patent prosecution and PTAB practice), trial and appellate litigation, real estate, corporate transactions, employment, healthcare, cannabis, and life sciences. The firm publishes an extensive LexBlog-powered thought-leadership network of more than 50 practice-area blogs, all of which expose RSS 2.0 feeds via the standard WordPress /feed/ convention. Duane Morris does not expose any public developer API, SDK, OpenAPI/AsyncAPI spec, GraphQL endpoint, webhooks, status page, or developer portal; the GitHub organization github.com/duanemorris exists but has no public repositories. The firm's only machine-readable surfaces are the RSS feeds of its blog network.",
      "screenshot": "https://artifacts.apis.io/duane-morris/screenshots/duane-morris-2026-06-20T180307.png",
-     "score": 4.3,
+     "score": 4.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2724,13 +3153,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 0.0,
+      "score": 1.8,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -2763,16 +3192,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 46
+     "rank": 50
     },
     {
      "name": "Hound Labs",
      "slug": "hound-labs",
      "description": "Hound Labs was a breath-measurement company founded in 2014 in the San Francisco Bay Area that built the HOUND CANNABIS BREATHALYZER, an ultra-sensitive analytical test that identifies THC molecules in breath down to picogram levels and so narrows cannabis detection to a two-to-three hour recent-use window rather than the days-to-weeks window of urine testing. The company shipped its first commercial product, the HOUND CANNABIS BREATHALYZER Collect + Send, in 2023 into construction, energy, gaming, manufacturing and transportation employers, pairing the handheld device with the Hound Labs Retriever results portal for paperless chain-of-custody and result delivery. The business now trades as Hound Diagnostics, whose about page states it is \"formerly known as Hound Labs\" and which sells Hound Breathalyzer, Hound Screens (a customizable panel covering cannabis plus up to nineteen substances), Hound Chart (a HIPAA-compliant cloud results platform) and Hound Check background screening. The original houndlabs.com host has been decommissioned and now answers a Flywheel \"Unknown Domain\" 404 behind a TLS certificate that does not cover the name; neither the retired domain nor the live successor site publishes a developer program, API reference, SDK, or machine-readable contract of any kind, so the products are sold and delivered as devices plus a customer-facing web dashboard rather than as a programmable surface.",
      "screenshot": "https://artifacts.apis.io/hound-labs/screenshots/hound-labs-2026-09-02T145746.png",
-     "score": 3.9,
+     "score": 4.2,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2783,13 +3216,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 0.0,
+      "score": 1.8,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -2822,16 +3255,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 47
+     "rank": 51
     },
     {
      "name": "Eaze",
      "slug": "eaze",
      "description": "Eaze is a California-based cannabis marketplace and delivery platform that connects licensed dispensaries and cannabis brands with adult consumers, offering online ordering and same-day delivery of flower, edibles, vapes, and related products across the state. Founded in 2014 and headquartered in San Francisco, Eaze operates a consumer marketplace plus a technology and logistics stack for compliant retail. Backed by 500 Global and DCM Ventures, it was added to the API Evangelist network as a venture-portfolio lead. Eaze does not publish a public developer API, SDKs, or a developer portal; its api.eaze.com host is an internal, bot-protected surface.",
      "screenshot": "https://artifacts.apis.io/eaze/screenshots/eaze-2026-07-25T212725.png",
-     "score": 3.0,
+     "score": 3.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2842,13 +3279,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 1.7,
@@ -2881,33 +3318,37 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 48
+     "rank": 52
     },
     {
-     "name": "Tilray Brands",
-     "slug": "tilray-brands",
-     "description": "A global lifestyle and consumer packaged goods company operating across cannabis, beverage alcohol, and wellness segments. One of the largest cannabis companies worldwide with cultivation, processing, and distribution operations spanning North America, Europe, and beyond.",
-     "screenshot": "https://artifacts.apis.io/tilray-brands/screenshots/tilray-brands-2026-06-20T195356.png",
-     "score": 2.5,
+     "name": "LEUNE",
+     "slug": "leune",
+     "description": "LEUNE is a privately held company operating in the cannabis lifestyle sector, offering high‑quality products designed for both seasoned consumers and newcomers. The brand emphasizes natural ingredients, sustainable sourcing, and a modern aesthetic aimed at the 3.0 cannabis market. While detailed public information is limited, LEUNE positions itself as an innovative player within the California‑based market, focusing on brand experience and community engagement.",
+     "screenshot": "https://artifacts.apis.io/leune/screenshots/leune-2026-12-08T224505.png",
+     "score": 2.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 41.1,
+      "discoverability": 44.6,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
-      "operational_transparency": 4.8,
+      "operational_transparency": 0.0,
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 3.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2940,9 +3381,201 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 49
+     "rank": 53
+    },
+    {
+     "name": "Newfrontierdata",
+     "slug": "newfrontierdata",
+     "description": "New Frontier Data provides cannabis business intelligence and data analytics solutions. It offers market intelligence, consumer insights, and forecasting tools for retailers, dispensaries, investors, and agencies. The platform combines proprietary data with analytics to help clients de‑risk cannabis investments, optimize customer acquisition, and comply with regulations.",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 2.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 54
+    },
+    {
+     "name": "Tilray Brands",
+     "slug": "tilray-brands",
+     "description": "A global lifestyle and consumer packaged goods company operating across cannabis, beverage alcohol, and wellness segments. One of the largest cannabis companies worldwide with cultivation, processing, and distribution operations spanning North America, Europe, and beyond.",
+     "screenshot": "https://artifacts.apis.io/tilray-brands/screenshots/tilray-brands-2026-06-20T195356.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 41.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 1.1,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 55
+    },
+    {
+     "name": "Cannafarm",
+     "slug": "cannafarm",
+     "description": "Cannafarm is a cannabis-focused technology platform that connects growers, distributors, and retailers through a unified marketplace. It offers tools for inventory management, compliance tracking, and data analytics to streamline operations across the cannabis supply chain. The company aims to improve transparency, efficiency, and regulatory adherence within the rapidly evolving cannabis industry, supporting both small boutique farms and large commercial operations.",
+     "screenshot": "https://artifacts.apis.io/cannafarm/screenshots/cannafarm-2026-11-03T123127.png",
+     "score": 2.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 2.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 56
     },
     {
      "name": "ADM Labs",
@@ -2960,8 +3593,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2999,127 +3632,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 50
-    },
-    {
-     "name": "Cannafarm",
-     "slug": "cannafarm",
-     "description": "Cannafarm is a cannabis-focused technology platform that connects growers, distributors, and retailers through a unified marketplace. It offers tools for inventory management, compliance tracking, and data analytics to streamline operations across the cannabis supply chain. The company aims to improve transparency, efficiency, and regulatory adherence within the rapidly evolving cannabis industry, supporting both small boutique farms and large commercial operations.",
-     "screenshot": "https://artifacts.apis.io/cannafarm/screenshots/cannafarm-2026-11-03T123127.png",
-     "score": 2.2,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 44.6,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 51
-    },
-    {
-     "name": "LEUNE",
-     "slug": "leune",
-     "description": "LEUNE is a privately held company operating in the cannabis lifestyle sector, offering high‑quality products designed for both seasoned consumers and newcomers. The brand emphasizes natural ingredients, sustainable sourcing, and a modern aesthetic aimed at the 3.0 cannabis market. While detailed public information is limited, LEUNE positions itself as an innovative player within the California‑based market, focusing on brand experience and community engagement.",
-     "screenshot": "https://artifacts.apis.io/leune/screenshots/leune-2026-12-08T224505.png",
-     "score": 2.2,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 44.6,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 52
+     "rank": 57
     },
     {
      "name": "Baker Technologies",
@@ -3137,13 +3656,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3176,9 +3695,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 53
+     "rank": 58
     }
    ]
   }

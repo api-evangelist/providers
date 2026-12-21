@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.5
-  scored_at: '2026-12-12'
+  score: 43.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 4
@@ -1521,14 +1525,14 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://slack.dev
+  url: https://slack.com
 - group: other
   href: https://artifacts.apis.io/slack/capabilities/slack-capability-edges.yml
-  title: ''
+  title: Slack Business Capability Map
   type: CapabilityMap
   url: capabilities/slack-capability-edges.yml
 - group: other
-  title: ''
+  title: Salesforce
   type: ParentCompany
   url: https://apis.io/providers/salesforce/
 - group: agent
@@ -1567,112 +1571,112 @@ common:
   url: https://www.postman.com/kinlaneapi/slack/overview
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-add-bookmark-announce-workflow.yml
-  title: ''
+  title: Slack Add a Channel Bookmark and Announce It
   type: Arazzo
   url: arazzo/slack-add-bookmark-announce-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-add-reminder-for-user-workflow.yml
-  title: ''
+  title: Slack Add a Reminder and Confirm It
   type: Arazzo
   url: arazzo/slack-add-reminder-for-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-archive-channel-announce-workflow.yml
-  title: ''
+  title: Slack Announce and Archive a Channel
   type: Arazzo
   url: arazzo/slack-archive-channel-announce-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-audit-channels-post-summary-workflow.yml
-  title: ''
+  title: Slack Audit Channels and Post a Summary
   type: Arazzo
   url: arazzo/slack-audit-channels-post-summary-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-create-channel-invite-announce-workflow.yml
-  title: ''
+  title: Slack Create Channel, Invite Members, and Announce
   type: Arazzo
   url: arazzo/slack-create-channel-invite-announce-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-create-usergroup-assign-members-workflow.yml
-  title: ''
+  title: Slack Create a User Group and Assign Members
   type: Arazzo
   url: arazzo/slack-create-usergroup-assign-members-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-find-user-dm-message-workflow.yml
-  title: ''
+  title: Slack Find User by Email and Direct Message Them
   type: Arazzo
   url: arazzo/slack-find-user-dm-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-lookup-invite-to-channel-workflow.yml
-  title: ''
+  title: Slack Look Up a User and Invite Them to a Channel
   type: Arazzo
   url: arazzo/slack-lookup-invite-to-channel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-permalink-share-to-dm-workflow.yml
-  title: ''
+  title: Slack Share a Message Permalink in a Direct Message
   type: Arazzo
   url: arazzo/slack-permalink-share-to-dm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-post-message-get-reactions-workflow.yml
-  title: ''
+  title: Slack Post a Poll Message, Seed Reactions, and Read Tally
   type: Arazzo
   url: arazzo/slack-post-message-get-reactions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-post-react-pin-workflow.yml
-  title: ''
+  title: Slack Post a Message, React, and Pin It
   type: Arazzo
   url: arazzo/slack-post-react-pin-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-post-thread-reply-workflow.yml
-  title: ''
+  title: Slack Post a Message and Reply in Thread
   type: Arazzo
   url: arazzo/slack-post-thread-reply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-post-update-message-workflow.yml
-  title: ''
+  title: Slack Post a Message and Update It Later
   type: Arazzo
   url: arazzo/slack-post-update-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-read-history-mark-read-workflow.yml
-  title: ''
+  title: Slack Read Channel History and Mark It Read
   type: Arazzo
   url: arazzo/slack-read-history-mark-read-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-remove-member-announce-workflow.yml
-  title: ''
+  title: Slack Remove a Member from a Channel and Log It
   type: Arazzo
   url: arazzo/slack-remove-member-announce-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-rename-channel-announce-workflow.yml
-  title: ''
+  title: Slack Rename a Channel and Announce the Change
   type: Arazzo
   url: arazzo/slack-rename-channel-announce-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-schedule-message-verify-workflow.yml
-  title: ''
+  title: Slack Schedule a Message and Verify It
   type: Arazzo
   url: arazzo/slack-schedule-message-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-search-message-react-workflow.yml
-  title: ''
+  title: Slack Search Messages and React to the Top Match
   type: Arazzo
   url: arazzo/slack-search-message-react-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-set-channel-topic-purpose-workflow.yml
-  title: ''
+  title: Slack Set Channel Topic and Purpose
   type: Arazzo
   url: arazzo/slack-set-channel-topic-purpose-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-set-status-snooze-notify-workflow.yml
-  title: ''
+  title: Slack Set Status, Snooze Notifications, and Notify a Channel
   type: Arazzo
   url: arazzo/slack-set-status-snooze-notify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-upload-file-share-workflow.yml
-  title: ''
+  title: Slack Upload a File and Announce It
   type: Arazzo
   url: arazzo/slack-upload-file-share-workflow.yml
 - group: design
   href: https://artifacts.apis.io/slack/arazzo/slack-user-info-dm-greeting-workflow.yml
-  title: ''
+  title: Slack Look Up a User and Send a Personalized Greeting
   type: Arazzo
   url: arazzo/slack-user-info-dm-greeting-workflow.yml
 - group: company
@@ -1680,47 +1684,47 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/tiny-spec-inc
 - group: operate
-  title: ''
+  title: Status
   type: StatusPage
   url: https://slack-status.com/
 - group: start
-  title: ''
+  title: Unlock your productivity potential with Slack Platform | Slack
   type: Portal
   url: https://api.slack.com/
 - group: start
-  title: ''
+  title: Quickstart guide for developing automations | Slack
   type: GettingStarted
   url: https://api.slack.com/automation/quickstart
 - group: build
-  title: ''
+  title: Samples and templates | Slack
   type: CodeExamples
   url: https://api.slack.com/samples
 - group: start
-  title: ''
+  title: Developer sandboxes | Slack
   type: Sandbox
   url: https://api.slack.com/docs/developer-sandbox
 - group: auth
-  title: ''
+  title: Authentication | Slack
   type: Authentication
   url: https://api.slack.com/authentication
 - group: learn
-  title: ''
+  title: Guided tutorials | Slack
   type: Tutorials
   url: https://api.slack.com/tutorials
 - group: commercial
-  title: ''
+  title: Slack App Developer Policy | Slack
   type: TermsOfService
   url: https://api.slack.com/developer-policy
 - group: commercial
-  title: ''
+  title: Slack API Terms of Service | Legal | Slack
   type: TermsOfService
   url: https://slack.com/intl/en-gb/terms-of-service/api-updated
 - group: company
-  title: ''
+  title: Slack blog | Slack
   type: Blog
   url: https://slack.com/intl/en-gb/blog
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://slack.com/pricing
 - group: auth
@@ -1922,7 +1926,7 @@ common:
   type: Vocabulary
   url: vocabulary/slack-vocabulary.yaml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/slackapi/slack-mcp-plugin
 - group: agent
@@ -1955,11 +1959,11 @@ common:
   type: DataLicense
   url: data-license/slack-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/slackapi/slack-skills-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.slack.dev/.well-known/skills/index.json
 created: '2024-04-04'
@@ -2093,7 +2097,7 @@ plans:
 - name: Slack Price Estimates
   plan_count: 0
   slug: slack-price-estimates
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Slack Rate Limits
@@ -2153,40 +2157,40 @@ scopes:
   summary_line: 12 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 83.6
+  composite: 81.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 77.05
+    base: 77.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.62
+    uncapped: 81.15
   coverage:
-    artifact_dirs: 53
+    artifact_dirs: 55
     catalog_earned: 85.0
     catalog_earned_first_party: 24.0
     catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -2.4
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 66.8
+    contract_quality: 66.9
     developer_ergonomics: 95.8
     discoverability: 81.7
     operational_transparency: 90.5
-  previous_composite: 82.3
+  previous_composite: 83.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2201,13 +2205,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/slack/slack-2026-06-20T165933.png
 security:
 - kind: authentication
@@ -2245,5 +2249,5 @@ use_cases:
 - name: Engineering teams integrating CI/CD pipelines and code review notifications
 - name: IT admins provisioning users and managing workspace security at scale
 - name: Product teams collecting feedback with interactive surveys and polls
-website: https://slack.dev
+website: https://slack.com
 ---

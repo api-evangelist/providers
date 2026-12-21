@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -62,6 +66,32 @@ apis:
   baseurl_source: declared
   description: The Analyses API from Underly — 7 operation(s) for analyses.
   name: Underly Analyses API
+  phrasing_intents:
+  - id: getAnalyses
+    intent: List analyses
+    question: Which analyses have I run?
+  - id: postAnalyses
+    intent: Start an analysis from statements
+    question: How do I send a merchant's statements to start an analysis?
+  - id: getAnalysesByAnalysisId
+    intent: Get an analysis
+    question: What is the status of an analysis?
+  - id: postAnalysesByAnalysisIdStatements
+    intent: Add statements to an analysis
+    question: Can I add more statements to an analysis after it started?
+  - id: getAnalysesByAnalysisIdPositions
+    intent: List debt positions in an analysis
+    question: Which debt positions were found in an analysis?
+  - id: getAnalysesByAnalysisIdTransactions
+    intent: List transactions in an analysis
+    question: Can I filter an analysis's transactions by date or amount?
+  - id: getAnalysesByAnalysisIdWorkbook
+    intent: Download an analysis's Excel workbook
+    question: Can I download the Excel workbook of an analysis?
+  - id: getAnalysesByAnalysisIdReport
+    intent: Download an analysis's PDF report
+    question: Can I download a PDF report of an analysis?
+  phrasing_ops: 8
   slug: underly-analyses-api
 artifact_total: 15
 asyncapis:
@@ -71,7 +101,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/underly/capabilities/underly-capability-edges.yml
-  title: ''
+  title: Underly Business Capability Map
   type: CapabilityMap
   url: capabilities/underly-capability-edges.yml
 - group: agent
@@ -280,7 +310,7 @@ plans:
 - name: Underly Plans Pricing
   plan_count: 2
   slug: underly-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Underly Rate Limits
@@ -304,10 +334,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.81
+      contribution: -0.78
       facet: regulatory
       mean: 20.4
-      score: 15.0
+      score: 15.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -317,7 +347,7 @@ score:
       weight: 0.1
     base: 54.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.09
+    uncapped: 53.12
   coverage:
     artifact_dirs: 43
     catalog_earned: 78.8
@@ -325,7 +355,7 @@ score:
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 35.6
@@ -339,7 +369,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.5
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -355,9 +385,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 140
   human_in_the_loop: 4
@@ -59,236 +63,921 @@ apis:
   conformant_ops: 2
   description: The about API from Genialis — 3 operation(s) for about.
   name: Genialis About API
+  phrasing_intents:
+  - id: about_process_resources_retrieve
+    intent: List the installed platform resources
+    question: Which resources are installed on my Genialis platform?
+  - id: about_resdk_minimal_supported_version_retrieve
+    intent: Get the minimum resdk version
+    question: What is the minimum resdk version my client must use?
+  - id: about_versions_retrieve
+    intent: List installed package versions
+    question: Which versions of the Genialis packages are installed?
+  phrasing_ops: 3
   slug: genialis-about-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The health_check API from Genialis — 1 operation(s) for health_check.
   name: Genialis Health Check API
+  phrasing_intents:
+  - id: health_check_retrieve
+    intent: Check database and Redis health
+    question: Is the database and Redis up?
+  phrasing_ops: 1
   slug: genialis-health-check-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The rest-auth API from Genialis — 6 operation(s) for rest-auth.
   name: Genialis Rest Auth API
+  phrasing_intents:
+  - id: rest_auth_login_create
+    intent: Log in with email and password
+    question: How do I log in to the platform with my email and password?
+  - id: rest_auth_logout_create
+    intent: Log out the current user
+    question: How do I log myself out of the platform?
+  - id: rest_auth_password_change_create
+    intent: Change my password
+    question: How do I change my password?
+  - id: rest_auth_password_reset_create
+    intent: Request a password reset
+    question: How do I reset my forgotten password?
+  - id: rest_auth_password_reset_confirm_create
+    intent: Confirm a password reset link
+    question: How do I confirm a password reset link and set the new password?
+  - id: rest_auth_user_retrieve
+    intent: Get my user profile
+    question: What username, email and name are on my account?
+  - id: rest_auth_user_update
+    intent: Update my user profile
+    question: How do I change my username and email on my account?
+  - id: rest_auth_user_partial_update
+    intent: Edit some user profile fields
+    question: Can I change just my first name or last name?
+  phrasing_ops: 8
   slug: genialis-rest-auth-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 1
   description: The saml-auth API from Genialis — 3 operation(s) for saml-auth.
   name: Genialis Saml Auth API
+  phrasing_intents:
+  - id: saml_auth_api_login_create
+    intent: Start an automatic SAML login
+    question: How do I log in to the platform with email and password?
+  - id: saml_auth_remote_login_auth_id_retrieve
+    intent: Generate a remote login auth_id token
+    question: How do I get a secure auth_id token for remote login?
+  - id: saml_auth_remote_login_poll_retrieve
+    intent: Poll remote login status
+    question: How do I check whether a remote SAML login has finished?
+  phrasing_ops: 3
   slug: genialis-saml-auth-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Annotation API from Genialis — 1 operation(s) for annotation.
   name: Genialis Annotation API
+  phrasing_intents:
+  - id: api_annotation_retrieve
+    intent: Download an annotation template
+    question: How do I download an empty template for a given annotation type?
+  - id: api_annotation_create
+    intent: Annotate samples with an uploaded file
+    question: How do I upload an annotation file to annotate samples?
+  phrasing_ops: 2
   slug: genialis-annotation-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Annotation Field API from Genialis — 2 operation(s) for annotation field.
   name: Genialis Annotation Field API
+  phrasing_intents:
+  - id: api_annotation_field_list
+    intent: List annotation fields
+    question: Which annotation fields are defined in a collection?
+  - id: api_annotation_field_retrieve
+    intent: Get an annotation field
+    question: What type and label does a specific annotation field have?
+  phrasing_ops: 2
   slug: genialis-annotation-field-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Annotation Preset API from Genialis — 3 operation(s) for annotation preset.
   name: Genialis Annotation Preset API
+  phrasing_intents:
+  - id: api_annotation_preset_list
+    intent: List annotation presets
+    question: Which annotation presets are available for annotating data?
+  - id: api_annotation_preset_create
+    intent: Create an annotation preset
+    question: How do I create a new annotation preset with a set of fields?
+  - id: api_annotation_preset_retrieve
+    intent: Get an annotation preset
+    question: What fields does a particular annotation preset define?
+  - id: api_annotation_preset_update
+    intent: Replace an annotation preset
+    question: How do I overwrite an existing annotation preset with new fields?
+  - id: api_annotation_preset_partial_update
+    intent: Change some fields of an annotation preset
+    question: Can I rename an annotation preset without resending all its fields?
+  - id: api_annotation_preset_permissions_retrieve
+    intent: Get an annotation preset's permissions
+    question: Who has permission to view or edit an annotation preset?
+  - id: api_annotation_preset_permissions_create
+    intent: Set permissions on an annotation preset
+    question: How do I share an annotation preset with a user or group?
+  phrasing_ops: 7
   slug: genialis-annotation-preset-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Annotation Value API from Genialis — 2 operation(s) for annotation value.
   name: Genialis Annotation Value API
+  phrasing_intents:
+  - id: api_annotation_value_list
+    intent: List annotation values
+    question: Which annotation values exist?
+  - id: api_annotation_value_create
+    intent: Create an annotation value
+    question: How do I add a value to a field on an entity?
+  - id: api_annotation_value_retrieve
+    intent: Get an annotation value
+    question: How do I read one annotation value by ID?
+  - id: api_annotation_value_update
+    intent: Replace an annotation value
+    question: How do I overwrite an existing annotation value?
+  - id: api_annotation_value_partial_update
+    intent: Update a label on an annotation value
+    question: How do I change the label on an annotation value?
+  - id: api_annotation_value_destroy
+    intent: Delete an annotation value
+    question: How do I delete an annotation value?
+  phrasing_ops: 6
   slug: genialis-annotation-value-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The App State API from Genialis — 2 operation(s) for app state.
   name: Genialis App State API
+  phrasing_intents:
+  - id: api_app_state_create
+    intent: Create an app state record
+    question: How do I save an app state record with its state and contributor?
+  - id: api_app_state_retrieve
+    intent: Get an app state record
+    question: What state is stored in an app state record?
+  phrasing_ops: 2
   slug: genialis-app-state-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Base API from Genialis — 2 operation(s) for base.
   name: Genialis Base API
+  phrasing_intents:
+  - id: api_base_csrf_retrieve
+    intent: Get a CSRF token for the web app
+    question: Where do I get a CSRF cookie for the Genialis web interface?
+  - id: api_base_data_usage_retrieve
+    intent: Get data usage for the web app
+    question: How much data is the web app using?
+  phrasing_ops: 2
   slug: genialis-base-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Basespace API from Genialis — 12 operation(s) for basespace.
   name: Genialis Basespace API
+  phrasing_intents:
+  - id: api_basespace_callback_retrieve
+    intent: Complete the BaseSpace OAuth callback
+    question: How does my app finish the BaseSpace OAuth flow after the user logs in?
+  - id: api_basespace_current_user_retrieve
+    intent: Get the logged-in BaseSpace user
+    question: Which BaseSpace user is my app logged in as?
+  - id: api_basespace_files_retrieve
+    intent: List files in a BaseSpace sample
+    question: What files are in a BaseSpace sample?
+  - id: api_basespace_logout_url_retrieve
+    intent: Get the BaseSpace logout URL
+    question: Where do I send a user to log them out of BaseSpace?
+  - id: api_basespace_oauth_browse_url_retrieve
+    intent: Get the BaseSpace browse permissions URL
+    question: What URL requests BaseSpace browse permissions?
+  - id: api_basespace_oauth_read_projects_url_retrieve
+    intent: Get the BaseSpace read-projects permissions URL
+    question: What URL requests BaseSpace read-projects permissions?
+  - id: api_basespace_projects_retrieve
+    intent: List my BaseSpace projects
+    question: Which BaseSpace projects do I have access to?
+  - id: api_basespace_read_projects_handle_retrieve
+    intent: Get a handle to read BaseSpace projects
+    question: How do I get a secret handle to read BaseSpace projects?
+  phrasing_ops: 12
   slug: genialis-basespace-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Basket API from Genialis — 17 operation(s) for basket.
   name: Genialis Basket API
+  phrasing_intents:
+  - id: api_basket_create
+    intent: Create a sample basket
+    question: How do I create a new basket to hold samples?
+  - id: api_basket_retrieve
+    intent: Get a basket
+    question: What samples and sources are in a particular basket?
+  - id: api_basket_add_samples_create
+    intent: Add samples to a basket
+    question: How do I add new samples to an existing basket?
+  - id: api_basket_breadcrumbs_list
+    intent: List breadcrumbs in a basket
+    question: What breadcrumbs have been added to a basket?
+  - id: api_basket_clone_create
+    intent: Clone a basket
+    question: How do I make a copy of a basket?
+  - id: api_basket_data_types_retrieve
+    intent: List data types in a basket
+    question: Which data types are in a basket?
+  - id: api_basket_deselect_samples_create
+    intent: Deselect samples in a basket
+    question: How do I deselect samples I selected by mistake?
+  - id: api_basket_empty_basket_create
+    intent: Empty a basket
+    question: How do I clear all samples out of a basket?
+  phrasing_ops: 17
   slug: genialis-basket-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Billingaccount API from Genialis — 4 operation(s) for billingaccount.
   name: Genialis Billingaccount API
+  phrasing_intents:
+  - id: api_billingaccount_list
+    intent: List billing accounts
+    question: Which billing accounts exist in my Genialis account?
+  - id: api_billingaccount_retrieve
+    intent: Get a billing account
+    question: What are the details of one billing account?
+  - id: api_billingaccount_collection_create
+    intent: Assign a collection to a billing account
+    question: How do I assign a collection to a billing account?
+  - id: api_billingaccount_estimated_usage_list
+    intent: List estimated usage for a billing account
+    question: How much is estimated to cost for a billing account?
+  phrasing_ops: 4
   slug: genialis-billingaccount-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Billingstatistics API from Genialis — 3 operation(s) for billingstatistics.
   name: Genialis Billingstatistics API
+  phrasing_intents:
+  - id: api_billingstatistics_billing_accounts_usage_list
+    intent: Get usage statistics for billing accounts
+    question: What were the minimum, maximum and average usage numbers for my billing account?
+  - id: api_billingstatistics_collections_usage_list
+    intent: Get usage statistics for collections
+    question: How much storage did each collection use over a date range?
+  - id: api_billingstatistics_excel_report_retrieve
+    intent: Download a storage usage Excel report
+    question: Can I download a monthly storage usage report as an Excel file?
+  phrasing_ops: 3
   slug: genialis-billingstatistics-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Collection API from Genialis — 11 operation(s) for collection.
   name: Genialis Collection API
+  phrasing_intents:
+  - id: api_collection_list
+    intent: List collections
+    question: Which collections have been created by a particular contributor?
+  - id: api_collection_create
+    intent: Create a collection
+    question: How do I create a new collection with a name and description?
+  - id: api_collection_retrieve
+    intent: Get a collection
+    question: What are the details of one collection?
+  - id: api_collection_update
+    intent: Replace a collection's details
+    question: How do I overwrite a collection's name, description and tags in one call?
+  - id: api_collection_partial_update
+    intent: Update a collection's fields
+    question: Can I change just a collection's name or tags without resending everything?
+  - id: api_collection_destroy
+    intent: Delete a collection
+    question: How do I delete a collection?
+  - id: api_collection_permissions_retrieve
+    intent: Get a collection's permissions
+    question: Who has access to a collection and what permissions do they hold?
+  - id: api_collection_permissions_create
+    intent: Set permissions on a collection
+    question: How do I grant a user or group edit access to a collection?
+  phrasing_ops: 16
   slug: genialis-collection-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Community API from Genialis — 1 operation(s) for community.
   name: Genialis Community API
+  phrasing_intents:
+  - id: api_community_list
+    intent: List community objects
+    question: Which community objects exist in the platform?
+  phrasing_ops: 1
   slug: genialis-community-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Configuration API from Genialis — 2 operation(s) for configuration.
   name: Genialis Configuration API
+  phrasing_intents:
+  - id: api_configuration_list
+    intent: List API configuration objects
+    question: Which API configuration objects exist in my community?
+  - id: api_configuration_retrieve
+    intent: Get API configuration for a community
+    question: What API configuration is set up for a community?
+  phrasing_ops: 2
   slug: genialis-configuration-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Data API from Genialis — 13 operation(s) for data.
   name: Genialis Data API
+  phrasing_intents:
+  - id: api_data_list
+    intent: List data objects
+    question: Which data objects have a given status, like processing or error?
+  - id: api_data_create
+    intent: Create a data object
+    question: How do I create a new data object with its own process and status?
+  - id: api_data_retrieve
+    intent: Get a data object
+    question: What are the details of one data object?
+  - id: api_data_update
+    intent: Replace a data object
+    question: How do I overwrite a data object's full record?
+  - id: api_data_partial_update
+    intent: Update fields of a data object
+    question: Can I change just the status of a data object without resending everything?
+  - id: api_data_destroy
+    intent: Delete a data object
+    question: How do I delete a data object?
+  - id: api_data_children_retrieve
+    intent: List children of a data object
+    question: What child objects belong to a given data object?
+  - id: api_data_parents_list
+    intent: List parents of a data object
+    question: Which parent objects link to a given data object?
+  phrasing_ops: 18
   slug: genialis-data-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Descriptorschema API from Genialis — 3 operation(s) for descriptorschema.
   name: Genialis Descriptorschema API
+  phrasing_intents:
+  - id: api_descriptorschema_list
+    intent: List descriptor schemas
+    question: Which descriptor schemas exist in Genialis?
+  - id: api_descriptorschema_retrieve
+    intent: Get a descriptor schema
+    question: What does a specific descriptor schema contain?
+  - id: api_descriptorschema_permissions_retrieve
+    intent: Get a descriptor schema's permissions
+    question: Who has access to a descriptor schema?
+  - id: api_descriptorschema_permissions_create
+    intent: Set permissions on a descriptor schema
+    question: How do I share a descriptor schema with a user or group?
+  phrasing_ops: 4
   slug: genialis-descriptorschema-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Group API from Genialis — 4 operation(s) for group.
   name: Genialis Group API
+  phrasing_intents:
+  - id: api_group_list
+    intent: List user groups
+    question: Which user groups exist in Genialis?
+  - id: api_group_create
+    intent: Create a user group
+    question: How do I create a new group of users?
+  - id: api_group_update
+    intent: Replace a user group's users
+    question: How do I overwrite the users in a group?
+  - id: api_group_partial_update
+    intent: Add or remove users from a group
+    question: How do I add users to an existing group?
+  - id: api_group_add_users_create
+    intent: Add users to a group by user ID
+    question: How do I add several people to a Genialis group using their user IDs in a single call?
+  - id: api_group_remove_users_create
+    intent: Remove users from a group by user ID
+    question: How can I take several members out of a Genialis group by their user IDs at once?
+  phrasing_ops: 6
   slug: genialis-group-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Kb API from Genialis — 5 operation(s) for kb.
   name: Genialis Kb API
+  phrasing_intents:
+  - id: api_kb_feature_list
+    intent: Search the knowledge base for features
+    question: How do I find a gene or transcript in the knowledge base by name?
+  - id: api_kb_feature_create
+    intent: Create a feature in the knowledge base
+    question: How do I add a new gene to the knowledge base?
+  - id: api_kb_feature_paste_create
+    intent: Paste genes from aliases to a source
+    question: Can I paste a list of gene aliases into the knowledge base for a species?
+  - id: api_kb_feature_search_list
+    intent: Search knowledge base features
+    question: Which genes match a species and source in the knowledge base?
+  - id: api_kb_feature_search_create
+    intent: Search the knowledge base for features by attributes
+    question: Can I search features in the knowledge base by name and species?
+  - id: api_kb_feature_search_paste_create
+    intent: Paste genes from aliases into the feature search
+    question: Can I paste gene aliases into the feature search endpoint?
+  - id: api_kb_mapping_search_list
+    intent: Search knowledge base mappings by source and target
+    question: Which cross-database mappings exist between two species?
+  - id: api_kb_mapping_search_create
+    intent: Create a knowledge base mapping
+    question: How do I record a cross-database mapping between two species?
+  phrasing_ops: 8
   slug: genialis-kb-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Modules API from Genialis — 17 operation(s) for modules.
   name: Genialis Modules API
+  phrasing_intents:
+  - id: api__modules_differential_expression_geneset_search_list
+    intent: Search combined differential expression and gene set results
+    question: Can I search differential expression results and gene sets together by gene list?
+  - id: api__modules_differential_expression_geneset_search_create
+    intent: Search differential expression and gene sets by POST
+    question: How do I search differential expression results and gene sets together with a POST request?
+  - id: api__modules_differential_expression_list_list
+    intent: List differential expression results
+    question: Which differential expression results exist for a species?
+  - id: api__modules_differential_expression_list_create
+    intent: Create a differential expression result list
+    question: How do I get a list of differential expression results for a basket?
+  - id: api__modules_gene_list_list_list
+    intent: List a gene list by data object
+    question: How do I get the genes in a gene list data object?
+  - id: api__modules_gene_list_list_by_ids_list
+    intent: Look up genes by ID
+    question: How do I fetch gene features by a list of gene IDs?
+  - id: api__modules_gene_list_list_by_ids_create
+    intent: Look up genes by ID with a POST
+    question: How do I fetch gene features by ID using a POST request?
+  - id: api__modules_jbrowse_genome_list
+    intent: Get JBrowse reference sequence for a sample
+    question: How do I get the reference sequence for a sample to load in JBrowse?
+  phrasing_ops: 24
   slug: genialis-modules-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Prediction Field API from Genialis — 2 operation(s) for prediction field.
   name: Genialis Prediction Field API
+  phrasing_intents:
+  - id: api_prediction_field_list
+    intent: List prediction fields
+    question: How do I list the prediction fields in a collection?
+  - id: api_prediction_field_create
+    intent: Create a prediction field
+    question: How do I add a new prediction field to a group?
+  - id: api_prediction_field_retrieve
+    intent: Get a prediction field
+    question: What inputs and label does a specific prediction field have?
+  - id: api_prediction_field_update
+    intent: Replace a prediction field
+    question: How do I overwrite a prediction field's inputs and label?
+  - id: api_prediction_field_partial_update
+    intent: Change some fields of a prediction field
+    question: Can I make a prediction field optional without recreating it?
+  - id: api_prediction_field_destroy
+    intent: Delete a prediction field
+    question: Can I delete a prediction field I no longer use?
+  phrasing_ops: 6
   slug: genialis-prediction-field-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Prediction Group API from Genialis — 2 operation(s) for prediction group.
   name: Genialis Prediction Group API
+  phrasing_intents:
+  - id: api_prediction_group_list
+    intent: List prediction groups
+    question: Which prediction groups exist in my Genialis account?
+  - id: api_prediction_group_create
+    intent: Create a prediction group
+    question: How do I create a prediction group with a label and sort order?
+  - id: api_prediction_group_retrieve
+    intent: Get a prediction group
+    question: What label and sort order does a specific prediction group have?
+  - id: api_prediction_group_update
+    intent: Replace a prediction group
+    question: How do I overwrite a prediction group's label and sort order?
+  - id: api_prediction_group_partial_update
+    intent: Change a prediction group's label or sort order
+    question: Can I change just the label of a prediction group?
+  - id: api_prediction_group_destroy
+    intent: Delete a prediction group
+    question: How do I delete a prediction group?
+  phrasing_ops: 6
   slug: genialis-prediction-group-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Prediction Preset API from Genialis — 3 operation(s) for prediction preset.
   name: Genialis Prediction Preset API
+  phrasing_intents:
+  - id: api_prediction_preset_list
+    intent: List prediction presets
+    question: Which prediction presets are available to me?
+  - id: api_prediction_preset_create
+    intent: Create a prediction preset
+    question: How do I save a new prediction preset?
+  - id: api_prediction_preset_retrieve
+    intent: Get a prediction preset
+    question: How do I view one prediction preset?
+  - id: api_prediction_preset_update
+    intent: Replace a prediction preset
+    question: How do I overwrite a prediction preset's fields?
+  - id: api_prediction_preset_partial_update
+    intent: Update a prediction preset's fields
+    question: Can I change just the fields of a prediction preset?
+  - id: api_prediction_preset_destroy
+    intent: Delete a prediction preset
+    question: How do I delete a prediction preset?
+  - id: api_prediction_preset_permissions_retrieve
+    intent: Get a preset's permissions
+    question: Who has access to a prediction preset?
+  - id: api_prediction_preset_permissions_create
+    intent: Share a prediction preset
+    question: How do I share a prediction preset with a user or group?
+  phrasing_ops: 8
   slug: genialis-prediction-preset-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Prediction Value API from Genialis — 2 operation(s) for prediction value.
   name: Genialis Prediction Value API
+  phrasing_intents:
+  - id: api_prediction_value_list
+    intent: List prediction values
+    question: Which predictive values were generated for a given field?
+  - id: api_prediction_value_create
+    intent: Create a prediction value
+    question: How do I add a prediction value for a field on an entity?
+  - id: api_prediction_value_retrieve
+    intent: Get a prediction value
+    question: How do I read one prediction value?
+  - id: api_prediction_value_update
+    intent: Replace a prediction value
+    question: How do I overwrite a prediction value completely?
+  - id: api_prediction_value_partial_update
+    intent: Edit a prediction value
+    question: Can I change just the value of a prediction value?
+  - id: api_prediction_value_destroy
+    intent: Delete a prediction value
+    question: How do I delete a prediction value?
+  phrasing_ops: 6
   slug: genialis-prediction-value-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Process API from Genialis — 4 operation(s) for process.
   name: Genialis Process API
+  phrasing_intents:
+  - id: api_process_list
+    intent: List process templates
+    question: Which process templates are available to me?
+  - id: api_process_create
+    intent: Create a process template
+    question: How do I create a new process template?
+  - id: api_process_retrieve
+    intent: Get a process template
+    question: What are the details of a process template?
+  - id: api_process_permissions_retrieve
+    intent: Get a process template's permissions
+    question: Who has permissions on a process template?
+  - id: api_process_permissions_create
+    intent: Set permissions on a process template
+    question: How do I share a process template with a group?
+  - id: api_process_slug_exists_retrieve
+    intent: Check if a process template slug is taken
+    question: Is a process template slug already in use?
+  phrasing_ops: 6
   slug: genialis-process-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Relation API from Genialis — 2 operation(s) for relation.
   name: Genialis Relation API
+  phrasing_intents:
+  - id: api_relation_list
+    intent: List relation objects
+    question: Which relations have a given descriptor schema?
+  - id: api_relation_create
+    intent: Create a relation object
+    question: How do I create a relation between a descriptor and a collection?
+  - id: api_relation_retrieve
+    intent: Get a relation object
+    question: How do I look up one relation by ID?
+  - id: api_relation_update
+    intent: Replace a relation object
+    question: How do I overwrite a relation's descriptor and partitions?
+  - id: api_relation_partial_update
+    intent: Edit some fields of a relation
+    question: Can I change just the descriptor of a relation?
+  - id: api_relation_destroy
+    intent: Delete a relation object
+    question: How do I delete a relation?
+  phrasing_ops: 6
   slug: genialis-relation-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Resdk Minimal Supported Version API from Genialis — 1 operation(s) for resdk minimal supported version.
   name: Genialis Resdk Minimal Supported Version API
+  phrasing_intents:
+  - id: api_resdk_minimal_supported_version_retrieve
+    intent: Get the minimal resdk version
+    question: Which version of the resdk is the minimum supported?
+  phrasing_ops: 1
   slug: genialis-resdk-minimal-supported-version-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Sample API from Genialis — 11 operation(s) for sample.
   name: Genialis Sample API
+  phrasing_intents:
+  - id: api_sample_list
+    intent: List sample collections
+    question: Which sample collections do I have access to?
+  - id: api_sample_create
+    intent: Create a sample collection
+    question: How do I create a new sample collection?
+  - id: api_sample_retrieve
+    intent: Get a sample collection
+    question: What are the details of one sample collection?
+  - id: api_sample_update
+    intent: Replace a sample collection
+    question: How do I fully replace a sample collection's details?
+  - id: api_sample_partial_update
+    intent: Update a sample collection
+    question: Can I rename a collection without resending everything?
+  - id: api_sample_destroy
+    intent: Delete a sample collection
+    question: How do I delete a sample collection?
+  - id: api_sample_permissions_retrieve
+    intent: Get a collection's permissions
+    question: Who has access to a sample collection?
+  - id: api_sample_permissions_create
+    intent: Share a collection with users or groups
+    question: How do I share a sample collection with a colleague?
+  phrasing_ops: 16
   slug: genialis-sample-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Search Table File Columns API from Genialis — 1 operation(s) for search table file columns.
   name: Genialis Search Table File Columns API
+  phrasing_intents:
+  - id: api_search_table_file_columns_list
+    intent: List columns of a search table file
+    question: Which columns are in a search table file?
+  phrasing_ops: 1
   slug: genialis-search-table-file-columns-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Storage API from Genialis — 1 operation(s) for storage.
   name: Genialis Storage API
+  phrasing_intents:
+  - id: api_storage_retrieve
+    intent: Get a storage object
+    question: How do I fetch a storage object by ID?
+  phrasing_ops: 1
   slug: genialis-storage-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Task API from Genialis — 4 operation(s) for task.
   name: Genialis Task API
+  phrasing_intents:
+  - id: api_task_list
+    intent: List background tasks
+    question: Which background tasks has my user account got running?
+  - id: api_task_retrieve
+    intent: Get a background task
+    question: How do I check the status of one background task?
+  - id: api_task_subscribe_create
+    intent: Subscribe to background tasks
+    question: How do I get notified when background tasks finish?
+  - id: api_task_unsubscribe_create
+    intent: Unsubscribe from background tasks
+    question: How do I stop receiving notifications about background tasks?
+  phrasing_ops: 4
   slug: genialis-task-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Upload API from Genialis — 2 operation(s) for upload.
   name: Genialis Upload API
+  phrasing_intents:
+  - id: api_upload_config_retrieve
+    intent: Get the upload configuration
+    question: Which upload connector types does the platform support?
+  - id: api_upload_credentials_retrieve
+    intent: Get the upload credentials
+    question: How do I get the credentials needed to upload data?
+  phrasing_ops: 2
   slug: genialis-upload-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Upload Config API from Genialis — 1 operation(s) for upload config.
   name: Genialis Upload Config API
+  phrasing_intents:
+  - id: api_upload_config_retrieve_2
+    intent: Get the upload configuration
+    question: What type of upload connector is configured and what credentials are used?
+  phrasing_ops: 1
   slug: genialis-upload-config-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The User API from Genialis — 2 operation(s) for user.
   name: Genialis User API
+  phrasing_intents:
+  - id: api_user_list
+    intent: List users
+    question: Which users belong to a particular company?
+  - id: api_user_create
+    intent: Create a user
+    question: How do I add a new user with a password?
+  - id: api_user_update
+    intent: Replace a user's record
+    question: How do I overwrite a user's full profile?
+  - id: api_user_partial_update
+    intent: Update a user's fields
+    question: Can I change just a user's phone number?
+  phrasing_ops: 4
   slug: genialis-user-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The User Settings API from Genialis — 2 operation(s) for user settings.
   name: Genialis User Settings API
+  phrasing_intents:
+  - id: api_user_settings_parameter_preset_list
+    intent: List user parameter presets
+    question: Which parameter presets have I saved for my processes?
+  - id: api_user_settings_parameter_preset_create
+    intent: Create a user parameter preset
+    question: How do I save a reusable set of process parameters for myself?
+  - id: api_user_settings_parameter_preset_retrieve
+    intent: Get a user parameter preset
+    question: What input preset does a particular parameter preset use?
+  - id: api_user_settings_parameter_preset_update
+    intent: Replace a user parameter preset
+    question: How do I overwrite an existing parameter preset with new values?
+  - id: api_user_settings_parameter_preset_partial_update
+    intent: Edit fields of a user parameter preset
+    question: Can I change just the name of a parameter preset without resending everything?
+  - id: api_user_settings_parameter_preset_destroy
+    intent: Delete a user parameter preset
+    question: How do I delete a parameter preset I no longer use?
+  phrasing_ops: 6
   slug: genialis-user-settings-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Usertag API from Genialis — 2 operation(s) for usertag.
   name: Genialis Usertag API
+  phrasing_intents:
+  - id: api_usertag_list
+    intent: List user tags
+    question: Which user tags have been created by a particular contributor?
+  - id: api_usertag_create
+    intent: Create a user tag
+    question: How do I tag a user with a word like 'researcher'?
+  - id: api_usertag_retrieve
+    intent: Get a user tag
+    question: What word and start date does a specific user tag have?
+  - id: api_usertag_update
+    intent: Replace a user tag
+    question: How do I overwrite a user tag's word and start date in full?
+  - id: api_usertag_partial_update
+    intent: Edit fields of a user tag
+    question: Can I change just the start date of a user tag?
+  - id: api_usertag_destroy
+    intent: Delete a user tag
+    question: How do I remove a user tag?
+  phrasing_ops: 6
   slug: genialis-usertag-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Variant Annotations API from Genialis — 1 operation(s) for variant annotations.
   name: Genialis Variant Annotations API
+  phrasing_intents:
+  - id: api_variant_annotations_list
+    intent: List variant annotations
+    question: Which variants have a given clinical significance?
+  phrasing_ops: 1
   slug: genialis-variant-annotations-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Variant API from Genialis — 2 operation(s) for variant.
   name: Genialis Variant API
+  phrasing_intents:
+  - id: api_variant_list
+    intent: List genetic variants
+    question: Which variants are annotated with a given clinical significance?
+  - id: api_variant_create
+    intent: Create a genomic variant
+    question: How do I add a new SNP to the database?
+  - id: api_variant_update
+    intent: Update a genomic variant
+    question: How do I change the reference or alternative allele of an existing variant?
+  - id: api_variant_partial_update
+    intent: Edit a variant's annotation
+    question: Can I change just the annotation on a variant?
+  - id: api_variant_destroy
+    intent: Delete a variant
+    question: How do I remove a variant from the database?
+  phrasing_ops: 5
   slug: genialis-variant-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Variant Calls API from Genialis — 2 operation(s) for variant calls.
   name: Genialis Variant Calls API
+  phrasing_intents:
+  - id: api_variant_calls_list
+    intent: List variant calls
+    question: Which variant calls have a genotype quality below a threshold?
+  - id: api_variant_calls_create
+    intent: Create a variant call
+    question: How do I add a new variant call for a sample?
+  - id: api_variant_calls_update
+    intent: Replace a variant call
+    question: How do I overwrite an existing variant call record?
+  - id: api_variant_calls_partial_update
+    intent: Update fields of a variant call
+    question: Can I change just the genotype of an existing variant call?
+  - id: api_variant_calls_destroy
+    intent: Delete a variant call
+    question: How do I delete a variant call I no longer need?
+  phrasing_ops: 5
   slug: genialis-variant-calls-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Variant Experiment API from Genialis — 2 operation(s) for variant experiment.
   name: Genialis Variant Experiment API
+  phrasing_intents:
+  - id: api_variant_experiment_list
+    intent: List variant experiments
+    question: Which variant experiments have been run on a particular sample?
+  - id: api_variant_experiment_create
+    intent: Create a variant experiment
+    question: How do I register a new variant experiment with its data source?
+  - id: api_variant_experiment_update
+    intent: Replace a variant experiment
+    question: Can I overwrite a variant experiment's full record in one call?
+  - id: api_variant_experiment_partial_update
+    intent: Update a variant experiment
+    question: Can I change just the data source of an existing variant experiment?
+  - id: api_variant_experiment_destroy
+    intent: Delete a variant experiment
+    question: How do I delete a variant experiment?
+  phrasing_ops: 5
   slug: genialis-variant-experiment-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Versions API from Genialis — 1 operation(s) for versions.
   name: Genialis Versions API
+  phrasing_intents:
+  - id: api_versions_retrieve
+    intent: List installed Genialis package versions
+    question: Which versions of the Genialis packages are installed?
+  phrasing_ops: 1
   slug: genialis-versions-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
   description: The Access Token API from Genialis — 2 operation(s) for access token.
   name: Genialis Access Token API
+  phrasing_intents:
+  - id: api_accesstoken_data_list
+    intent: List data access tokens
+    question: Which data access tokens have been revoked?
+  - id: api_accesstoken_data_create
+    intent: Create a data access token
+    question: How do I create a data access token for a user with specific permissions?
+  - id: api_accesstoken_data_retrieve
+    intent: Get a data access token
+    question: What permissions and expiry does a specific data access token have?
+  - id: api_accesstoken_data_update
+    intent: Replace a data access token
+    question: How do I fully replace an existing data access token's permissions and expiry?
+  - id: api_accesstoken_data_partial_update
+    intent: Update a data access token's expiry or description
+    question: Can I extend the expiry of an existing data access token without resending everything?
+  - id: api_accesstoken_data_destroy
+    intent: Revoke a data access token
+    question: How do I revoke a data access token so it can no longer be used?
+  phrasing_ops: 6
   slug: genialis-access-token-api
 artifact_total: 175
 common:
@@ -347,7 +1036,7 @@ common:
   url: https://www.genialis.com/feed/
 - group: other
   href: https://artifacts.apis.io/genialis/capabilities/genialis-capability-edges.yml
-  title: ''
+  title: Genialis Business Capability Map
   type: CapabilityMap
   url: capabilities/genialis-capability-edges.yml
 - group: other
@@ -905,14 +1594,14 @@ rules:
   slug: genialis-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 54.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.38
+      contribution: 0.98
       facet: regulatory
       mean: 12.1
-      score: 21.3
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -922,7 +1611,7 @@ score:
       weight: 0.1
     base: 54.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.9
+    uncapped: 54.49
   coverage:
     artifact_dirs: 42
     catalog_earned: 62.8
@@ -930,7 +1619,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.4
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
@@ -938,7 +1627,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 67.9
     operational_transparency: 26.2
-  previous_composite: 55.2
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -954,9 +1643,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

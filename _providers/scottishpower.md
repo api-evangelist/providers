@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The legacy Opendatasoft Search API v1.0 still served alongside Explore v2.1 on the SP Energy Networks Open Data Portal. Verified anonymously on 2026-07-27: GET /api/datasets/1.0/search/?rows=1 returne'
@@ -79,7 +83,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/scottishpower-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: RFC 9116 security.txt served on the API host (Opendatasoft platform contact)
   type: Security
   url: https://spenergynetworks.opendatasoft.com/.well-known/security.txt
 - group: auth
@@ -109,7 +113,7 @@ common:
   url: conventions/scottishpower-conventions.yml
 - group: design
   href: https://artifacts.apis.io/scottishpower/conventions/scottishpower-conventions.yml
-  title: ''
+  title: Read-only contract — GET only, so every operation is safe and idempotent
   type: Idempotency
   url: conventions/scottishpower-conventions.yml
 - group: design
@@ -128,7 +132,7 @@ common:
   type: Lifecycle
   url: lifecycle/scottishpower-lifecycle.yml
 - group: operate
-  title: ''
+  title: Versioning and deprecation policy (ODS-Explore-API-Deprecation header)
   type: Deprecation
   url: https://help.opendatasoft.com/apis/ods-explore-v2/
 - group: operate
@@ -163,7 +167,7 @@ common:
   url: components/scottishpower-components.yml
 - group: agent
   href: https://artifacts.apis.io/scottishpower/mcp/scottishpower-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface derived from the OpenAPI (no provider-operated server)
   type: X-MCPServerCandidate
   url: mcp/scottishpower-mcp.yml
 - group: build
@@ -292,7 +296,7 @@ overview: 'ScottishPower publishes 1 API contract, indexed on the [APIs.io](http
 
 
   ScottishPower''s developer surface includes authentication, changelog, code examples, API reference, getting-started guide, signup flow, documentation, and 36 more developer resources.'
-random_paper: 10
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: ScottishPower Rate Limits
@@ -312,18 +316,18 @@ rules:
   slug: scottishpower-rules
 score:
   band: developing
-  composite: 42.7
+  composite: 41.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.82
+      contribution: 1.94
       facet: regulatory
       mean: 13.2
-      score: 32.0
+      score: 26.1
       weight: 0.15
     base: 39.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.67
+    uncapped: 41.78
   coverage:
     artifact_dirs: 32
     catalog_earned: 49.5
@@ -331,7 +335,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.9
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -347,7 +351,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 42.9
+  previous_composite: 42.7
   provenance:
     conformance: derived
     contracts:
@@ -362,9 +366,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 32.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

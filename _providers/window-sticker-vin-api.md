@@ -1,54 +1,53 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
-  onboarding: open
-  pricing: unknown
+  confidence: high
+  label: Free API key, paid plans
+  onboarding: self-serve
+  pricing: freemium
   public: true
   source:
-  - authentication
-  - rate-limits
-  - security
+  - https://windowsticker.org/llms.txt
+  - https://windowsticker.org/api-keys
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: open
+    auth_clarity: bearer
     cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: na
+    idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: na
+    rate_limit_signal: verified
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.0
-  scored_at: '2026-12-12'
+  score: 34.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,17 +58,22 @@ agentic_access:
 api_count: 1
 apis:
 - baseURL: https://windowsticker.org
-  baseurl_source: spec
-  description: The Sticker API from Window Sticker VIN API — 1 operation(s) for sticker.
+  baseurl_source: declared
+  description: Returns the manufacturer's original window sticker PDF for a VIN (GET /api/sticker/{vin}); declared keyless in the OpenAPI.
   name: Window Sticker VIN API Sticker API
   slug: window-sticker-vin-api-sticker-api
 - baseURL: https://windowsticker.org
-  baseurl_source: spec
-  description: The Vin API from Window Sticker VIN API — 1 operation(s) for vin.
+  baseurl_source: declared
+  description: Decodes a VIN and reports window-sticker availability (GET /api/v1/vin/{vin}), with batch lookups, watches and webhooks on Pro and Scale; requires an API key since 2026-12-02.
   name: Window Sticker VIN API Vin API
   slug: window-sticker-vin-api-vin-api
 artifact_total: 12
 common:
+- group: build
+  href: https://artifacts.apis.io/window-sticker-vin-api/integrations/window-sticker-vin-api-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/window-sticker-vin-api-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/window-sticker-vin-api/agentic-access/window-sticker-vin-api-agentic-access.yml
   title: ''
@@ -114,6 +118,14 @@ common:
   title: ''
   type: TermsOfService
   url: https://windowsticker.org/terms
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://windowsticker.org/api-keys
+- group: start
+  title: ''
+  type: SignUp
+  url: https://windowsticker.org/api-keys
 - group: other
   href: https://artifacts.apis.io/window-sticker-vin-api/overlays/window-sticker-vin-api-openapi-overlay.yaml
   title: ''
@@ -214,7 +226,7 @@ common:
   type: DataLicense
   url: data-license/window-sticker-vin-api-data-license.yml
 created: '2026-09-19'
-description: A free, keyless VIN-lookup service that returns the original factory window sticker (Monroney label) PDF plus an NHTSA vPIC specification decode for any 17-character US VIN. Serves decoded vehicle specs, EPA fuel economy, crash ratings, and recalls over an open, CORS-enabled JSON API with no registration, no API key and no paid tiers. Factory PDFs are available for 20 makes (Ford, Lincoln, the GM and Stellantis brands, Subaru, Kia, Hyundai, Genesis, Toyota and Lexus from model year 2025, and Nissan and Infiniti as Nissan's copy stamped "Unofficial Copy"); every other make still returns a full specification decode. A remote MCP server at https://windowsticker.org/mcp exposes the same lookup to agents.
+description: A VIN-lookup service that returns the original factory window sticker (Monroney label) PDF plus an NHTSA vPIC specification decode for a 17-character US VIN, with decoded vehicle specs, EPA fuel economy, crash ratings and recalls over a CORS-enabled JSON API. Since December 2, 2026 the REST API at https://windowsticker.org/api/v1 requires an API key (Bearer or X-API-Key), issued with an email address at https://windowsticker.org/api-keys on a free plan or one of four paid monthly plans (Options, Team, Pro, Scale) priced by stickers found per month; Pro and Scale add batch lookups and webhooks. Factory PDFs cover the Ford, GM, Stellantis, Subaru, Kia, Hyundai, Genesis, Toyota, Lexus, Nissan, Infiniti and Mitsubishi brands; every other make still returns a specification decode. A remote MCP server at https://windowsticker.org/mcp exposes the same lookup to agents, with a separate keyless allowance per IP address per day.
 image: https://windowsticker.org/og.png
 json_schemas:
 - name: VinResponse
@@ -227,10 +239,10 @@ jsonld:
   slug: window-sticker-vin-api-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at windowsticker.org; 3 tools listed.
+- description: Remote MCP server at windowsticker.org requiring an API key; 3 tools listed.
   name: Window Sticker VIN API MCP Server
   slug: windowsticker
-modified: '2026-10-03'
+modified: '2026-12-18'
 name: Window Sticker VIN API
 nav: Providers
 network: true
@@ -240,59 +252,65 @@ overview: 'Window Sticker VIN API publishes 1 API contract, indexed on the [APIs
   The Window Sticker VIN API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Window Sticker VIN API''s developer surface includes documentation, API reference, authentication, and 27 more developer resources.'
+  Window Sticker VIN API''s developer surface includes pricing, signup flow, documentation, API reference, authentication, and 28 more developer resources.'
 plans:
 - name: Window Sticker VIN API Plans Pricing
-  plan_count: 0
+  plan_count: 5
   slug: window-sticker-vin-api-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
-- limit_count: 0
+- limit_count: 10
   name: Window Sticker VIN API Rate Limits
   slug: window-sticker-vin-api-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 53
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Window Sticker VIN API API Rules
-  rule_count: 12
+  rule_count: 57
   severity_counts:
-    error: 10
+    error: 51
     hint: 0
-    info: 1
-    warn: 1
+    info: 2
+    warn: 4
   slug: window-sticker-vin-api-rules
 score:
-  band: developing
-  composite: 40.4
+  band: strong
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.8
+      contribution: 1.06
       facet: regulatory
       mean: 13.3
-      score: 18.6
+      score: 20.4
       weight: 0.15
-    base: 39.61
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.41
+    uncapped: 54.76
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 45.2
-    catalog_earned_first_party: 0.0
-    catalog_gap: 69.9
+    artifact_dirs: 36
+    catalog_earned: 74.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 14.4
   facets:
-    access_clarity: 31.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 62.5
+    contract_quality: 67.7
     developer_ergonomics: 29.7
-    discoverability: 71.7
-    operational_transparency: 14.3
-  previous_composite: 40.5
+    discoverability: 80.0
+    operational_transparency: 42.9
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,24 +326,23 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 20.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/window-sticker-vin-api/window-sticker-vin-api-2026-10-11T194432.png
 security:
 - kind: authentication
   name: Window Sticker VIN API Authentication
   slug: window-sticker-vin-api-authentication
-  summary_line: 1 scheme
+  summary_line: 3 schemes
 - kind: domain-security
   name: Window Sticker VIN API Domain Security
   slug: window-sticker-vin-api-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: lookup-window-sticker

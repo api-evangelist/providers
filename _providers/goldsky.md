@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - description: Managed subgraph hosting compatible with The Graph - deploy subgraph definitions and get a hosted GraphQL endpoint per subgraph for querying indexed onchain data. Includes sync acceleration and direct
@@ -126,15 +130,15 @@ common:
   type: LlmsText
   url: https://docs.goldsky.com/llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/goldsky-io/goldsky-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/goldsky-io/goldsky-compose-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/goldsky-io/streamling
 created: '2026-05-23'
@@ -169,25 +173,25 @@ plans:
 - name: Goldsky Plans Pricing
   plan_count: 1
   slug: goldsky-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Goldsky Rate Limits
   slug: goldsky-rate-limits
 score:
   band: emerging
-  composite: 11.4
+  composite: 11.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.77
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 3.3
       weight: 0.15
     base: 13.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.41
+    uncapped: 11.91
   coverage:
     artifact_dirs: 12
     catalog_earned: 44.0
@@ -195,7 +199,7 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.5
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
@@ -203,7 +207,7 @@ score:
     developer_ergonomics: 17.9
     discoverability: 80.0
     operational_transparency: 9.5
-  previous_composite: 10.2
+  previous_composite: 11.4
   provenance:
     mcp: first-party
   regulatory:
@@ -211,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

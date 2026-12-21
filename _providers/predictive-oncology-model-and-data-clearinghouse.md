@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -220,7 +224,7 @@ common:
   url: https://www.cancer.gov/
 - group: other
   href: https://artifacts.apis.io/predictive-oncology-model-and-data-clearinghouse/capabilities/predictive-oncology-model-and-data-clearinghouse-capability-edges.yml
-  title: ''
+  title: Predictive Oncology Model and Data Clearinghouse Business Capability Map
   type: CapabilityMap
   url: capabilities/predictive-oncology-model-and-data-clearinghouse-capability-edges.yml
 - group: agent
@@ -280,7 +284,7 @@ plans:
 - name: Predictive Oncology Model and Data Clearinghouse Plans Pricing
   plan_count: 26
   slug: predictive-oncology-model-and-data-clearinghouse-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Predictive Oncology Model and Data Clearinghouse Rate Limits
@@ -300,14 +304,14 @@ rules:
   slug: predictive-oncology-model-and-data-clearinghouse-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 28.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.82
+      contribution: -1.31
       facet: regulatory
       mean: 12.1
-      score: 0.0
+      score: 3.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -317,7 +321,7 @@ score:
       weight: 0.1
     base: 30.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.33
+    uncapped: 28.84
   coverage:
     artifact_dirs: 13
     catalog_earned: 51.5
@@ -325,7 +329,7 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.5
   facets:
     access_clarity: 44.7
     contract_governance: 13.6
@@ -333,7 +337,7 @@ score:
     developer_ergonomics: 18.6
     discoverability: 57.1
     operational_transparency: 7.1
-  previous_composite: 28.4
+  previous_composite: 28.3
   provenance:
     agentic_access: derived
     contracts:
@@ -346,9 +350,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -358,7 +362,7 @@ security:
 - kind: domain-security
   name: Predictive Oncology Model and Data Clearinghouse Domain Security
   slug: predictive-oncology-model-and-data-clearinghouse-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: predictive-oncology-model-and-data-clearinghouse
 tags:
 - Cancer Research

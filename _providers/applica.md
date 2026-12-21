@@ -8,51 +8,31 @@ access_model:
   source: []
   trial: false
   try_now: false
-agent_readiness:
-  band: human-only
-  dimensions:
-    agent_card: false
-    agent_skills: false
-    agentic_access: false
-    agentic_commerce: false
-    auth_clarity: false
-    cli: na
-    consent_identity: false
-    delegated_identity: false
-    dns_aid_index: na
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
-    idempotency: false
-    markdown_negotiation: na
-    mcp_server: false
-    mcp_tool_quality: na
-    onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
-    oss_agent_tooling: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
-    unattended_agent_grants: na
-    well_known_catalog: false
-  schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 0
 common:
-- group: company
+- group: other
+  href: https://artifacts.apis.io/applica/hosts/applica-hosts.yml
   title: ''
-  type: Website
-  url: https://applica.ai/
+  type: X-Hosts
+  url: hosts/applica-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/applica/integrations/applica-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/applica-integration-edges.yml
 - group: build
   title: ''
   type: GitHubOrganization
   url: https://github.com/applicaai
+coverage:
+  checked: '2026-12-20'
+  detail: 'Marked dead 2026-12-20: applica.ai does not respond; Applica was acquired by Snowflake in 2022.'
+  evidence:
+  - status: no response
+    url: https://applica.ai
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Applica was an AI-based document understanding and text automation company founded in Warsaw, Poland, built on deep-learning research in natural language processing for unstructured documents. Its platform read, interpreted, and extracted information from documents such as invoices, contracts, insurance claims, legal documents, and financial filings across the finance, insurance, legal, and media industries. Applica went through the Barclays Accelerator powered by Techstars and raised a Series A led by Cogito Capital Partners in 2020. Snowflake announced its intent to acquire Applica in August 2022 and absorbed the technology into the Snowflake platform. Applica no longer operates as an independent product or API provider, and applica.ai is no longer a live developer surface; this profile is retained for historical/network provenance.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/applica.png
@@ -62,57 +42,7 @@ name: Applica
 nav: Providers
 network: true
 overview: Applica is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Natural Language Processing, Document Understanding, and Text Automation.
-random_paper: 2
-score:
-  band: minimal
-  composite: 3.2
-  composite_breakdown:
-    adjustments:
-    - against: peer mean
-      contribution: -2.26
-      facet: regulatory
-      mean: 15.1
-      score: 0.0
-      weight: 0.15
-    base: 5.44
-    formula: base + sum(contribution), clamped to 0-100
-    uncapped: 3.18
-  coverage:
-    artifact_dirs: 3
-    catalog_earned: 27.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
-  facets:
-    access_clarity: 0.0
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 48.2
-    operational_transparency: 4.8
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
-  previous_composite: 3.2
-  provenance: null
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+random_paper: 10
 slug: applica
 tags:
 - Company
@@ -123,5 +53,4 @@ tags:
 - Machine Learning
 - Document Processing
 - Acquired
-website: https://applica.ai/
 ---

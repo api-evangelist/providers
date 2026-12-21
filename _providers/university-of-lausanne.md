@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -106,6 +110,10 @@ collections:
   name: IRIS Repository (DSpace REST API) Core Projects.json API
   slug: open-university-of-lausanne-projects-json-api
 common:
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.unil.ch/
 - group: design
   href: https://artifacts.apis.io/university-of-lausanne/rules/university-of-lausanne-rules.yml
   title: ''
@@ -297,6 +305,14 @@ common:
   title: ''
   type: UsageTerms
   url: terms/university-of-lausanne-terms-of-service.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Provider documentation offers only JSON endpoints without a published OpenAPI or other machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://spica.unil.ch/home/api
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-03'
 description: 'The University of Lausanne (UNIL) is a public research university in Lausanne, Switzerland, founded in 1537, with roughly 17,000 students across seven faculties and ROR identifier https://ror.org/019whta54. UNIL publishes no developer portal, no API key programme, no API terms and no changelog, and no central catalogue of its own interfaces exists — but unlike most of this cohort its small programmable footprint is genuinely its own rather than a vendor''s contract wearing its name. Three surfaces answer anonymously on UNIL''s own registrable domain: the SPICA single-cell / spatial atlas JSON API at spica.unil.ch; the IRIS institutional research repository''s DSpace-CRIS REST API at api.unil.ch/iris/server/api, behind a Kong gateway, with 253,799 indexed objects reachable through Discovery search while /core/items and /core/bitstreams answer 401; and two anonymous OAI-PMH 2.0 harvesting contexts on the same host, one of them declaring OpenAIRE Guidelines for CRIS Managers v1.1.
   Beyond the contracts, UNIL operates its own Shibboleth identity provider (entityID https://aai.unil.ch/idp/shibboleth, scope unil.ch) registered in SWITCHaai and exported to eduGAIN, and holds a DataCite repository registration minting DOIs under prefix 10.48657. Everything else — student information, timetables, course registration — sits behind the my.unil.ch SSO gateway and is not documented as an API anywhere. No OpenAPI, AsyncAPI or MCP server is published by UNIL itself; every contract in this repository was written by API Evangelist from live probes and is marked as such.'
@@ -367,12 +383,12 @@ overview: 'University of Lausanne is listed with 8 APIs on the [APIs.io](https:/
   The University of Lausanne catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Lausanne''s developer surface includes documentation, API reference, engineering blog, support, and 38 more developer resources.'
+  University of Lausanne''s developer surface includes documentation, API reference, engineering blog, support, and 39 more developer resources.'
 plans:
 - name: University of Lausanne Plans Pricing
   plan_count: 2
   slug: university-of-lausanne-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: University of Lausanne Rate Limits
@@ -403,33 +419,33 @@ rules:
   slug: university-of-lausanne-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 50.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.1
+      contribution: 2.49
       facet: regulatory
       mean: 18.4
-      score: 32.4
+      score: 35.0
       weight: 0.15
-    base: 46.0
+    base: 48.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.1
+    uncapped: 50.65
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 37
     catalog_earned: 66.8
     catalog_earned_first_party: 0.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 2.6
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
-    contract_quality: 77.8
+    contract_quality: 79.0
     developer_ergonomics: 20.9
     discoverability: 83.9
-    operational_transparency: 19.0
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -438,7 +454,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 47.0
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -453,9 +469,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

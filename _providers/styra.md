@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -27,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -77,7 +82,7 @@ apis:
   description: The Health API from Styra — 1 operation(s) for health.
   name: Styra Health API
   slug: styra-health-api
-artifact_total: 15
+artifact_total: 16
 collections:
 - collection_type: open
   name: Enterprise OPA REST Batch API
@@ -95,9 +100,14 @@ collections:
   name: Enterprise OPA REST Batch Health API
   slug: open-styra-health-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/styra/security/styra-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/styra-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/styra/capabilities/styra-capability-edges.yml
-  title: ''
+  title: Styra Business Capability Map
   type: CapabilityMap
   url: capabilities/styra-capability-edges.yml
 - group: other
@@ -158,17 +168,17 @@ common:
   url: llms/styra-llms.txt
 - group: other
   href: https://artifacts.apis.io/styra/grpc/styra-data-v1.proto
-  title: ''
+  title: Data service (gRPC)
   type: Protobuf
   url: grpc/styra-data-v1.proto
 - group: other
   href: https://artifacts.apis.io/styra/grpc/styra-bulk-v1-bulk.proto
-  title: ''
+  title: Bulk service (gRPC)
   type: Protobuf
   url: grpc/styra-bulk-v1-bulk.proto
 - group: other
   href: https://artifacts.apis.io/styra/grpc/styra-policy-v1-policy.proto
-  title: ''
+  title: Policy service (gRPC)
   type: Protobuf
   url: grpc/styra-policy-v1-policy.proto
 - group: design
@@ -224,7 +234,7 @@ overview: 'Styra publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Styra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Styra''s developer surface includes documentation, API reference, authentication, CLI, changelog, and 19 more developer resources.'
+  Styra''s developer surface includes documentation, API reference, authentication, CLI, changelog, and 20 more developer resources.'
 random_paper: 3
 rules:
 - authorship: generated
@@ -241,14 +251,14 @@ rules:
   slug: styra-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 32.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -258,15 +268,15 @@ score:
       weight: 0.1
     base: 33.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.35
+    uncapped: 32.59
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -274,7 +284,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 64.3
     operational_transparency: 19.0
-  previous_composite: 32.1
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -290,9 +300,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -303,6 +313,10 @@ security:
   name: Styra Authentication
   slug: styra-authentication
   summary_line: http · 1 scheme
+- kind: domain-security
+  name: Styra Domain Security
+  slug: styra-domain-security
+  summary_line: TLSv1.3 · HSTS
 skill_count: 2
 skills:
 - name: Push authorization down to the database with OPA data filtering

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -67,6 +71,14 @@ common:
   type: About
   url: https://www.acqu.co/about-us
 - group: other
+  title: Sellerfusion — Acquco's Amazon seller operations platform
+  type: Solutions
+  url: https://sellerfusion.io/
+- group: build
+  title: Sellerfusion integrations (Amazon SP-API, Shopify, Walmart, Target Plus, NetSuite)
+  type: Integrations
+  url: https://sellerfusion.io/integrations
+- group: other
   title: ''
   type: Services
   url: https://sellerfusion.io/services
@@ -84,7 +96,7 @@ common:
   type: Plans
   url: plans/acquco-plans-pricing.yml
 - group: start
-  title: ''
+  title: Sellerfusion application sign-in (no public self-service sign-up)
   type: Login
   url: https://app.sellerfusion.io/auth/sign_in
 - group: operate
@@ -140,7 +152,7 @@ common:
   type: YouTube
   url: https://www.youtube.com/channel/UCadvoB17oc15G-YTc5sXvEQ
 - group: other
-  title: ''
+  title: EquityZen pre-IPO listing (third-party venue, not an Acquco page)
   type: x-secondary-market-listing
   url: https://equityzen.com/company/acquco/
 - group: auth
@@ -175,17 +187,17 @@ common:
   url: llms/acquco-llms.txt
 - group: agent
   href: https://artifacts.apis.io/acquco/well-known/acquco-well-known.yml
-  title: ''
+  title: Well-known document probe (all paths 404 — recorded absence, not a served surface)
   type: x-well-known-probe
   url: well-known/acquco-well-known.yml
 - group: build
   href: https://artifacts.apis.io/acquco/packages/acquco-packages.yml
-  title: ''
+  title: Package registry search (no first-party SDK exists)
   type: x-packages-probe
   url: packages/acquco-packages.yml
 - group: other
   href: https://artifacts.apis.io/acquco/rate-limits/acquco-rate-limits.yml
-  title: ''
+  title: Rate-limit search (no public API, so no published limits)
   type: x-rate-limits-probe
   url: rate-limits/acquco-rate-limits.yml
 - group: commercial
@@ -250,30 +262,30 @@ network: true
 overview: 'Acquco is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Amazon, Marketplace, and Amazon FBA.
 
 
-  Acquco''s developer surface includes pricing, support, engineering blog, YouTube channel, and 34 more developer resources.'
+  Acquco''s developer surface includes pricing, support, engineering blog, YouTube channel, and 36 more developer resources.'
 plans:
 - name: Acquco Plans Pricing
   plan_count: 3
   slug: acquco-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Acquco Rate Limits
   slug: acquco-rate-limits
 score:
   band: thin
-  composite: 32.0
+  composite: 32.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     base: 29.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.02
+    uncapped: 32.11
   coverage:
     artifact_dirs: 18
     catalog_earned: 39.0
@@ -281,7 +293,7 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 93.6
     contract_governance: 18.2
@@ -294,12 +306,18 @@ score:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -310,7 +328,7 @@ security:
 - kind: domain-security
   name: Acquco Domain Security
   slug: acquco-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
   name: Acquco Vulnerability Disclosure
   slug: acquco-vulnerability-disclosure

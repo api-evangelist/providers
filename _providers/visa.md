@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.0
-  scored_at: '2026-12-12'
+  score: 56.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 85
   human_in_the_loop: 6
@@ -877,7 +881,11 @@ apis:
     question: How do I send a payment reminder notification to a buyer?
   phrasing_ops: 5
   slug: visa-workflows-api
-artifact_total: 177
+artifact_total: 297
+asyncapis:
+- description: ''
+  name: Visa Webhooks
+  slug: visa-webhooks
 collections:
 - collection_type: open
   name: B2B Virtual Account Payment Method
@@ -1087,6 +1095,101 @@ collections:
   name: Foreign Exchange Rates Workflows API
   slug: open-visa-workflows-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/visa/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/visa/changelog/visa-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/visa-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/visa/rules/visa-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/visa-rules.yml
+- group: design
+  href: https://artifacts.apis.io/visa/rules/visa-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/visa-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/visa/asyncapi/visa-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/visa-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/visa/data-model/visa-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/visa-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/visa/errors/visa-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/visa-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/visa/conformance/visa-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/visa-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/visa/overlays/visa-account-management-service-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/visa-account-management-service-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/visa/well-known/visa-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/visa-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/visa/hosts/visa-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/visa-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/visa/integrations/visa-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/visa-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/visa/vendors/visa-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/visa-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/visa/packages/visa-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/visa-packages.yml
+- group: build
+  href: https://artifacts.apis.io/visa/packages/visa-packages.yml
+  title: ''
+  type: Packages
+  url: packages/visa-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.visa.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://visa.com/privacy
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.visa.com/docs/release-notes
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.visa.com/api-reference
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.visa.com/
 - group: operate
   href: https://artifacts.apis.io/visa/rate-limits/visa-rate-limits.yml
   title: ''
@@ -1108,7 +1211,7 @@ common:
   url: plans/visa-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/visa/capabilities/visa-capability-edges.yml
-  title: ''
+  title: Visa Business Capability Map
   type: CapabilityMap
   url: capabilities/visa-capability-edges.yml
 - group: start
@@ -1139,7 +1242,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/visa
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://developer.visa.com/capabilities/vdp-pilot-program/docs
 - group: company
@@ -1201,13 +1304,21 @@ common:
   type: Eligibility
   url: eligibility/visa-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/visa/ai
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/visa/visa-vulnerability-agentic-harness
+coverage:
+  checked: '2026-12-12'
+  detail: Visa's developer documentation is publicly accessible but the OpenAPI specifications are gated behind authentication, preventing unauthenticated retrieval of machine‑readable contracts.
+  evidence:
+  - status: 200
+    url: https://developer.visa.com
+  reason: auth-required
+  state: gated
 created: '2024-11-15T00:00:00.000Z'
 description: Visa is a global payment technology company that facilitates electronic funds transfers by providing consumers, businesses, and governments with secure, convenient, and reliable payment solutions. Through its network of financial institutions and partners, Visa enables individuals to make purchases, transfer money, and access other financial services in over 200 countries and territories worldwide. The Visa Developer platform provides APIs for money movement (Visa Direct), merchant intelligence, account validation, transaction controls, foreign exchange, digital wallets, tokenization, and more.
 examples:
@@ -1246,12 +1357,360 @@ json_schemas:
 - name: Visa Payment Account
   property_count: 16
   slug: visa-account
+- name: AddCredentialRequest
+  property_count: 4
+  slug: visa-add-credential-request
+- name: AddCredentialResponse
+  property_count: 3
+  slug: visa-add-credential-response
+- name: AlertHistoryRequest
+  property_count: 3
+  slug: visa-alert-history-request
+- name: AlertHistoryResponse
+  property_count: 1
+  slug: visa-alert-history-response
+- name: AlertsPreferenceRequest
+  property_count: 5
+  slug: visa-alerts-preference-request
+- name: AlertsPreferenceResponse
+  property_count: 2
+  slug: visa-alerts-preference-response
+- name: ApplePayProvisioningRequest
+  property_count: 7
+  slug: visa-apple-pay-provisioning-request
+- name: ApplePayProvisioningResponse
+  property_count: 5
+  slug: visa-apple-pay-provisioning-response
+- name: AuthRequestBody
+  property_count: 10
+  slug: visa-auth-request-body
+- name: AuthResponseBody
+  property_count: 2
+  slug: visa-auth-response-body
+- name: AuthTransactionFormat
+  property_count: 41
+  slug: visa-auth-transaction-format
+- name: BasicCardInfo
+  property_count: 4
+  slug: visa-basic-card-info-3
+- name: BasicCardInfo
+  property_count: 4
+  slug: visa-basic-card-info-4
+- name: BasicCardInfo
+  property_count: 4
+  slug: visa-basic-card-info-5
+- name: BinFileTransferRequest
+  property_count: 2
+  slug: visa-bin-file-transfer-request
+- name: BinFileTransferResponse
+  property_count: 0
+  slug: visa-bin-file-transfer-response
+- name: BinFilesMetadataRequest
+  property_count: 2
+  slug: visa-bin-files-metadata-request
+- name: BinFilesMetadataResponse
+  property_count: 3
+  slug: visa-bin-files-metadata-response
+- name: BinRangeDetailsRequest
+  property_count: 2
+  slug: visa-bin-range-details-request-v1-1
+- name: BinRangeDetailsRequest
+  property_count: 2
+  slug: visa-bin-range-details-request-v2
+- name: BinRangeDetailsResponse
+  property_count: 6
+  slug: visa-bin-range-details-response-v1-1
+- name: BinRangeDetailsResponse
+  property_count: 6
+  slug: visa-bin-range-details-response-v2
+- name: CancelPaymentRequest
+  property_count: 9
+  slug: visa-cancel-payment-request
+- name: CardOnFileInquiryRequest
+  property_count: 3
+  slug: visa-card-on-file-inquiry-request
+- name: CardOnFileInquiryResponse
+  property_count: 3
+  slug: visa-card-on-file-inquiry-response
+- name: CardValidationRequest
+  property_count: 18
+  slug: visa-card-validation-request
+- name: CardValidationResponse
+  property_count: 13
+  slug: visa-card-validation-response
+- name: CategoriesResponse
+  property_count: 1
+  slug: visa-categories-response
+- name: CheckoutRequest
+  property_count: 6
+  slug: visa-checkout-request
+- name: CheckoutResponse
+  property_count: 3
+  slug: visa-checkout-response
+- name: CheckoutStatusResponse
+  property_count: 4
+  slug: visa-checkout-status-response
+- name: ConsumerEnrollmentRequest
+  property_count: 5
+  slug: visa-consumer-enrollment-request
+- name: ConsumerEnrollmentResponse
+  property_count: 2
+  slug: visa-consumer-enrollment-response
+- name: CountriesResponse
+  property_count: 1
+  slug: visa-countries-response
+- name: CreateBuyerRequest-3
+  property_count: 21
+  slug: visa-create-buyer-request-3
+- name: CreateBuyerTemplateRequest
+  property_count: 23
+  slug: visa-create-buyer-template-request
+- name: CreateUrlRequest
+  property_count: 3
+  slug: visa-create-url-request
+- name: CreateUrlResponse
+  property_count: 2
+  slug: visa-create-url-response
+- name: CustomerRequest
+  property_count: 9
+  slug: visa-customer-request
+- name: CustomerResponse
+  property_count: 12
+  slug: visa-customer-response
+- name: CustomerRulesRequest
+  property_count: 2
+  slug: visa-customer-rules-request
+- name: CustomerRulesResponse
+  property_count: 3
+  slug: visa-customer-rules-response
+- name: DataTokenDetailResponse
+  property_count: 6
+  slug: visa-data-token-detail-response
+- name: DataTokenRequest
+  property_count: 5
+  slug: visa-data-token-request
+- name: DataTokenResponse
+  property_count: 4
+  slug: visa-data-token-response
+- name: EnrollCardRequest
+  property_count: 4
+  slug: visa-enroll-card-request
+- name: FindGeocodesRequest
+  property_count: 2
+  slug: visa-find-geocodes-request
+- name: FindGeocodesResponse
+  property_count: 2
+  slug: visa-find-geocodes-response
+- name: FindNearbyAtmsRequest
+  property_count: 2
+  slug: visa-find-nearby-atms-request
+- name: FindNearbyAtmsResponse
+  property_count: 2
+  slug: visa-find-nearby-atms-response
+- name: FindNearbyTotalsRequest
+  property_count: 2
+  slug: visa-find-nearby-totals-request
+- name: FindNearbyTotalsResponse
+  property_count: 2
+  slug: visa-find-nearby-totals-response
+- name: ForeignExchangeRatesRequest
+  property_count: 9
+  slug: visa-foreign-exchange-rates-request
+- name: ForeignExchangeRatesResponse
+  property_count: 4
+  slug: visa-foreign-exchange-rates-response
+- name: FundsTransferInquiryResponse-1
+  property_count: 16
+  slug: visa-funds-transfer-inquiry-response-1
+- name: FundsTransferInquiryResponse
+  property_count: 2
+  slug: visa-funds-transfer-inquiry-response
+- name: FXRequest_using_rateProductCode_A_or_B
+  property_count: 0
+  slug: visa-fxrequest-using-rate-product-code-a-or-b
+- name: FXRequest_using_rateProductCode_BANK_or_WALLET
+  property_count: 0
+  slug: visa-fxrequest-using-rate-product-code-bank-or-wallet
+- name: FXResponse_using_rateProductCode_A_or_B
+  property_count: 0
+  slug: visa-fxresponse-using-rate-product-code-a-or-b
+- name: FXResponse_using_rateProductCode_BANK_or_WALLET
+  property_count: 0
+  slug: visa-fxresponse-using-rate-product-code-bank-or-wallet
+- name: GetBuyerRequest
+  property_count: 3
+  slug: visa-get-buyer-request
+- name: GetBuyerTemplateRequest
+  property_count: 3
+  slug: visa-get-buyer-template-request
+- name: GetPaymentDetailsRequest
+  property_count: 10
+  slug: visa-get-payment-details-request
+- name: GetPaymentDetailsResponse
+  property_count: 7
+  slug: visa-get-payment-details-response
+- name: GooglePayProvisioningRequest
+  property_count: 7
+  slug: visa-google-pay-provisioning-request
+- name: GooglePayProvisioningResponse
+  property_count: 7
+  slug: visa-google-pay-provisioning-response
+- name: merchantEnrolmentRequest
+  property_count: 2
+  slug: visa-merchant-enrolment-request
+- name: MerchantEnrolmentResponse
+  property_count: 2
+  slug: visa-merchant-enrolment-response
 - name: Visa Merchant
   property_count: 17
   slug: visa-merchant
+- name: MerchantSearchRequest
+  property_count: 2
+  slug: visa-merchant-search-request
+- name: MerchantSearchResponse
+  property_count: 1
+  slug: visa-merchant-search-response
+- name: MerchantsResponse
+  property_count: 1
+  slug: visa-merchants-response
+- name: NearbyMerchantsRequest
+  property_count: 6
+  slug: visa-nearby-merchants-request
+- name: NearbyMerchantsResponse
+  property_count: 1
+  slug: visa-nearby-merchants-response
+- name: NotificationRequest
+  property_count: 13
+  slug: visa-notification-request
+- name: OfferDetailResponse
+  property_count: 1
+  slug: visa-offer-detail-response
+- name: OffersResponse
+  property_count: 3
+  slug: visa-offers-response
+- name: paymentAccountLookupRequest-1
+  property_count: 2
+  slug: visa-payment-account-lookup-request-1
+- name: paymentAccountLookupRequest
+  property_count: 2
+  slug: visa-payment-account-lookup-request
+- name: paymentAccountLookupResponseV1
+  property_count: 1
+  slug: visa-payment-account-lookup-response-v1
+- name: paymentAccountLookupResponseV2-1
+  property_count: 1
+  slug: visa-payment-account-lookup-response-v2-1
+- name: PaymentInitiationRequest
+  property_count: 10
+  slug: visa-payment-initiation-request
+- name: PaymentInitiationResponse
+  property_count: 3
+  slug: visa-payment-initiation-response
+- name: PaymentStatusResponse
+  property_count: 8
+  slug: visa-payment-status-response
 - name: Visa Payment Transaction
   property_count: 17
   slug: visa-payment-transaction
+- name: ProcessPaymentRequestDTO
+  property_count: 4
+  slug: visa-process-payment-request-dto
+- name: ProcessPaymentRequest
+  property_count: 10
+  slug: visa-process-payment-request
+- name: PullFundsRequest
+  property_count: 9
+  slug: visa-pull-funds-request
+- name: PullFundsResponse
+  property_count: 5
+  slug: visa-pull-funds-response
+- name: PushFundsRequest
+  property_count: 14
+  slug: visa-push-funds-request
+- name: PushFundsResponse
+  property_count: 5
+  slug: visa-push-funds-response
+- name: RequestPayload
+  property_count: 10
+  slug: visa-request-payload
+- name: RequestPutPayload
+  property_count: 7
+  slug: visa-request-put-payload
+- name: Request
+  property_count: 5
+  slug: visa-request
+- name: ResendPaymentRequest
+  property_count: 13
+  slug: visa-resend-payment-request
+- name: ResponsePayload
+  property_count: 7
+  slug: visa-response-payload
+- name: Response
+  property_count: 6
+  slug: visa-response
+- name: RetroActive Alert for Terminated Merchant or Agent API Request
+  property_count: 1
+  slug: visa-retro-alert-terminated-request
+- name: RetroActive Alert for Terminated Merchant or Agent API Response
+  property_count: 2
+  slug: visa-retro-alert-terminated-response
+- name: ReverseFundsRequest
+  property_count: 8
+  slug: visa-reverse-funds-request
+- name: ReverseFundsResponse
+  property_count: 5
+  slug: visa-reverse-funds-response
+- name: SamsungPayProvisioningRequest
+  property_count: 7
+  slug: visa-samsung-pay-provisioning-request
+- name: SamsungPayProvisioningResponse
+  property_count: 5
+  slug: visa-samsung-pay-provisioning-response
+- name: Search Terminated Merchant or Agent API Request
+  property_count: 1
+  slug: visa-search-terminated-request-request
+- name: Search Terminated Merchant or Agent API Response
+  property_count: 2
+  slug: visa-search-terminated-request-response
+- name: stopAdviceRequest
+  property_count: 2
+  slug: visa-stop-advice-request
+- name: StopAdviceResponse
+  property_count: 3
+  slug: visa-stop-advice-response
+- name: TransRequest
+  property_count: 8
+  slug: visa-trans-request
+- name: TransactionEnrichmentRequest
+  property_count: 4
+  slug: visa-transaction-enrichment-request
+- name: TransactionEnrichmentResponse
+  property_count: 1
+  slug: visa-transaction-enrichment-response
+- name: TransactionResponse
+  property_count: 1
+  slug: visa-transaction-response
+- name: trxnRequest
+  property_count: 3
+  slug: visa-trxn-request
+- name: UpdateBuyerRequest-1
+  property_count: 21
+  slug: visa-update-buyer-request-1
+- name: UpdateBuyerTemplateRequest
+  property_count: 22
+  slug: visa-update-buyer-template-request
+- name: vbassFileTransferRequest
+  property_count: 2
+  slug: visa-vbass-file-transfer-request
+- name: vbassFileTransferResponse
+  property_count: 0
+  slug: visa-vbass-file-transfer-response
+- name: VBASSFilesMetadataRequest
+  property_count: 2
+  slug: visa-vbass-files-metadata-request
+- name: VBASSFilesMetadataResponse
+  property_count: 3
+  slug: visa-vbass-files-metadata-response
 json_structures:
 - name: Visa Merchant Structure
   property_count: 0
@@ -1269,13 +1728,13 @@ modified: '2026-09-16'
 name: Visa
 nav: Providers
 network: true
-overview: 'Visa publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 84 APIs, including Government Insights Hub, Payment Account Reference Inquiry, Pilot Program Enablement, and 81 more. Tagged areas include Visa, Account, Banking, Credit Cards, and Digital Commerce.
+overview: 'Visa publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 84 APIs, including Account Management service API, Alert History API, Alerts Preference Management API, and 81 more. Tagged areas include Visa, Account, Banking, Credit Cards, and Digital Commerce.
 
 
-  The Visa catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Visa catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Visa''s developer surface includes pricing, authentication, getting-started guide, support, and 22 more developer resources.'
+  Visa''s developer surface includes changelog, API reference, documentation, pricing, authentication, getting-started guide, support, and 39 more developer resources.'
 plans:
 - name: Visa Plans Pricing
   plan_count: 4
@@ -1299,7 +1758,7 @@ press:
 - date: ''
   title: Visa's 30-Year AI Legacy Fuels Launch of New Global AI ...
   url: https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.20076.html
-random_paper: 15
+random_paper: 35
 rate_limits:
 - limit_count: 1
   name: Visa Rate Limits
@@ -1330,14 +1789,14 @@ rules:
   slug: visa-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 0.45
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 22.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1345,41 +1804,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.98
+    base: 54.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.9
+    uncapped: 54.29
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 43
     catalog_earned: 66.0
     catalog_earned_first_party: 12.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 8.4
   facets:
-    access_clarity: 55.3
-    contract_governance: 27.3
-    contract_quality: 58.4
-    developer_ergonomics: 52.8
+    access_clarity: 63.8
+    contract_governance: 31.8
+    contract_quality: 61.0
+    developer_ergonomics: 62.2
     discoverability: 62.5
-    operational_transparency: 9.5
-  previous_composite: 44.9
+    operational_transparency: 31.0
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 48
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 22.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1393,6 +1855,14 @@ security:
   name: Visa Domain Security
   slug: visa-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: visa-account-management-update-controls
+  slug: visa-account-management-update-controls
+- name: visa-ctp-checkout
+  slug: visa-ctp-checkout
+- name: visa-process-payment-and-get-details
+  slug: visa-process-payment-and-get-details
 slug: visa
 tags:
 - Visa

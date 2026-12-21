@@ -11,39 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.6
-  scored_at: '2026-12-12'
+  score: 33.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -146,7 +150,7 @@ common:
   url: security/dott-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/dott/capabilities/dott-capability-edges.yml
-  title: ''
+  title: Dott Business Capability Map
   type: CapabilityMap
   url: capabilities/dott-capability-edges.yml
 - group: company
@@ -265,6 +269,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dott-data-license.yml
+coverage:
+  checked: '2026-12-14'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or gRPC contracts were found on any discovered host.
+  evidence:
+  - status: 0
+    url: https://api.ridedott.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: 'Dott is a European shared micromobility operator running fleets of electric scooters and e-bikes across 250+ cities in Europe and the Middle East. Formed from the 2024 merger of Dott and TIER (the TIER brand was retired into the Dott app that year), the company is headquartered in Amsterdam, Berlin and Paris. For developers and mobility-data partners, Dott publishes its fleet data through the open GBFS 2.3 standard: real-time vehicle locations, vehicle types, per-city pricing plans, geofencing zones and station data are served from gbfs.api.ridedott.com, with an authenticated partner variant carrying stable (non-rotating) vehicle IDs. Originally added to the API Evangelist network as a SoftBank Vision Fund portfolio lead, enriched from its live public developer surface.'
 examples:
@@ -308,7 +320,7 @@ overview: 'Dott publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Dott''s developer surface includes documentation, getting-started guide, engineering blog, code examples, authentication, and 30 more developer resources.'
-random_paper: 23
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -324,30 +336,30 @@ rules:
   slug: dott-rules
 score:
   band: developing
-  composite: 52.3
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 33.1
       weight: 0.15
-    base: 50.04
+    base: 50.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.33
+    uncapped: 52.89
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 40
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 43.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.8
+  delta: 0.6
   facets:
     access_clarity: 60.9
     contract_governance: 35.6
-    contract_quality: 60.9
+    contract_quality: 61.5
     developer_ergonomics: 45.9
     discoverability: 73.2
     operational_transparency: 14.3
@@ -359,7 +371,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 46.5
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -375,10 +387,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

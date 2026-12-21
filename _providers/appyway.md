@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 0
@@ -577,7 +581,7 @@ common:
   url: https://appyway.com/
 - group: other
   href: https://artifacts.apis.io/appyway/capabilities/appyway-capability-edges.yml
-  title: ''
+  title: AppyWay Business Capability Map
   type: CapabilityMap
   url: capabilities/appyway-capability-edges.yml
 - group: agent
@@ -609,37 +613,41 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/appyway
 - group: company
-  title: ''
+  title: AppyWay | Blog - Latest Mobility, Parking & Appy News
   type: Blog
   url: https://appyway.com/blog/
 - group: other
-  title: ''
+  title: '[IN-PERSON WORKSHOP] Empowering stakeholders of Londons TMOsAppyWay'
   type: Events
   url: https://appyway.com/london-council-workshop-oct-22/
 - group: other
-  title: ''
+  title: AppyWay | Case Studies on Mobility, Parking & Kerbside Data
   type: CaseStudies
   url: https://appyway.com/case-studies/
 - group: operate
-  title: ''
+  title: AppyWay | Press - Latest News & AppyWays Press Kit
   type: PressReleases
   url: https://appyway.com/press/
 - group: learn
-  title: ''
+  title: Resources Hub | eBooks, Webinars & more on Mobility & Traffic | AppyWay
   type: Webinars
   url: https://appyway.com/resources/#webinars
 - group: company
-  title: ''
+  title: Appyway - Our partners - AppyWay
   type: Partners
   url: https://appyway.com/partnerships/
 - group: auth
-  title: ''
+  title: Authentication | Appyway Platform
   type: Authentication
   url: https://docs.appyway.com/docs/public-docs/50055c042f423-authentication
 - group: operate
-  title: ''
+  title: Rate Limiting | Appyway Platform
   type: RateLimits
   url: https://docs.appyway.com/docs/public-docs/319adf4695d05-rate-limiting
+- group: build
+  title: ''
+  type: Integrations
+  url: https://appyway.com/integrations
 - group: agent
   href: https://artifacts.apis.io/appyway/well-known/appyway-well-known.yml
   title: ''
@@ -948,12 +956,12 @@ overview: 'AppyWay publishes 4 API contracts, indexed on the [APIs.io](https://a
   The AppyWay catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AppyWay''s developer surface includes authentication, engineering blog, changelog, sandbox, API reference, getting-started guide, support, and 40 more developer resources.'
+  AppyWay''s developer surface includes authentication, engineering blog, changelog, sandbox, API reference, getting-started guide, support, and 41 more developer resources.'
 plans:
 - name: AppyWay Plans Pricing
   plan_count: 1
   slug: appyway-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: AppyWay Rate Limits
@@ -989,14 +997,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 55.3
+  composite: 54.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.95
+      contribution: 1.23
       facet: regulatory
       mean: 13.2
-      score: 26.2
+      score: 21.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1006,7 +1014,7 @@ score:
       weight: 0.1
     base: 54.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.3
+    uncapped: 54.58
   coverage:
     artifact_dirs: 41
     catalog_earned: 82.0
@@ -1014,7 +1022,7 @@ score:
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.7
   facets:
     access_clarity: 29.8
     contract_governance: 45.5
@@ -1028,7 +1036,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.6
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1044,9 +1052,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 26.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,10 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-12-12'
+  score: 28.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -72,7 +76,7 @@ apis:
   description: Commercial insurance quoting and policy pricing
   name: Travelers Quoting API
   slug: travelers-quoting-api
-artifact_total: 21
+artifact_total: 23
 collections:
 - collection_type: open
   name: Travelers Claims API
@@ -87,6 +91,51 @@ collections:
   name: Travelers API
   slug: open-travelers
 common:
+- group: design
+  href: https://artifacts.apis.io/travelers/rules/travelers-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/travelers-rules.yml
+- group: design
+  href: https://artifacts.apis.io/travelers/rules/travelers-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/travelers-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/travelers/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/travelers/data-model/travelers-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/travelers-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/travelers/errors/travelers-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/travelers-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/travelers/conformance/travelers-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/travelers-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/travelers/hosts/travelers-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/travelers-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/travelers/integrations/travelers-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/travelers-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/travelers/vendors/travelers-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/travelers-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/travelers/plans/travelers-plans-pricing.yml
   title: ''
@@ -104,7 +153,7 @@ common:
   url: finops/travelers-finops.yml
 - group: other
   href: https://artifacts.apis.io/travelers/capabilities/travelers-capability-edges.yml
-  title: ''
+  title: Travelers Business Capability Map
   type: CapabilityMap
   url: capabilities/travelers-capability-edges.yml
 - group: agent
@@ -151,16 +200,30 @@ common:
   title: ''
   type: Signup
   url: https://developer.travelers.com/s/
-- group: start
+- group: build
   title: ''
+  type: Integrations
+  url: https://piaffinity.travelers.com/affinity/sponsor/partners
+- group: start
+  title: Travelers Developer Portal
   type: DeveloperPortal
   url: https://developer.travelers.com
 - group: build
-  title: ''
+  title: Travelers Technology on GitHub
   type: GitHubOrganization
   url: https://github.com/travelers
+coverage:
+  checked: '2026-12-11'
+  detail: Developer portal pages return HTML shells and 403 responses, providing no parseable OpenAPI/GraphQL/AsyncAPI contracts.
+  evidence:
+  - status: 200
+    url: https://developer.travelers.com/api-docs
+  - status: 403
+    url: https://developer.travelers.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-03'
-description: Travelers is one of the largest property casualty insurance companies in the United States and a Fortune 500 company. Through their developer portal, Travelers provides APIs for business insurance claim reporting, commercial quoting, and policy management to enable agents, brokers, and partners to programmatically manage insurance workflows.
+description: Travelers is a leading U.S. property‑casualty insurer and a Fortune 500 company offering a broad portfolio of personal and commercial insurance solutions. Its developer portal exposes APIs that let agents, brokers, and partners programmatically submit and track business insurance claims, retrieve policy details, and generate commercial insurance quotes. The APIs support integration with agency management systems, underwriting platforms, and partner services, enabling automated insurance workflows across multiple lines of business.
 examples:
 - key_count: 2
   name: Travelers Report Claim Example
@@ -201,7 +264,7 @@ overview: 'Travelers publishes 1 API contract, indexed on the [APIs.io](https://
   The Travelers catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Travelers'' developer surface includes authentication, documentation, signup flow, and 13 more developer resources.'
+  Travelers'' developer surface includes authentication, documentation, signup flow, and 23 more developer resources.'
 plans:
 - name: Travelers Plans Pricing
   plan_count: 1
@@ -222,7 +285,7 @@ press:
 - date: ''
   title: Travelers partners with Anthropic to expand AI assistants ...
   url: https://hartfordbusiness.com/article/travelers-partners-with-anthropic-to-expand-ai-assistants-companywide/
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Travelers Rate Limits
@@ -258,14 +321,14 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: thin
-  composite: 33.4
+  composite: 33.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.2
+      contribution: 0.43
       facet: regulatory
       mean: 16.6
-      score: 24.6
+      score: 19.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -273,40 +336,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.9
+    base: 33.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.39
+    uncapped: 33.53
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 63.4
     catalog_earned_first_party: 0.0
     catalog_gap: 51.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.1
   facets:
     access_clarity: 14.9
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 65.9
-    developer_ergonomics: 11.6
+    developer_ergonomics: 13.4
     discoverability: 66.1
     operational_transparency: 9.5
-  previous_composite: 37.3
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 24.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -321,6 +387,12 @@ security:
   name: Travelers Domain Security
   slug: travelers-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: travelers-claim-report-and-retrieve
+  slug: travelers-claim-report-and-retrieve
+- name: travelers-quote-flow
+  slug: travelers-quote-flow
 slug: travelers
 tags:
 - Insurance

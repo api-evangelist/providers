@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-12-12'
+  score: 32.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -88,7 +92,7 @@ artifact_total: 21
 common:
 - group: other
   href: https://artifacts.apis.io/falpha-ai/capabilities/falpha-ai-capability-edges.yml
-  title: ''
+  title: fAlpha Business Capability Map
   type: CapabilityMap
   url: capabilities/falpha-ai-capability-edges.yml
 - group: agent
@@ -260,18 +264,18 @@ rules:
   slug: falpha-ai-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 44.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.17
+      contribution: 1.11
       facet: regulatory
       mean: 20.6
-      score: 28.4
+      score: 28.0
       weight: 0.15
     base: 43.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.99
+    uncapped: 44.93
   coverage:
     artifact_dirs: 22
     catalog_earned: 74.8
@@ -293,7 +297,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.1
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,9 +313,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

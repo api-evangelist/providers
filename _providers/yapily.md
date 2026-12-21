@@ -25,25 +25,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.7
-  scored_at: '2026-12-12'
+  score: 44.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 2
@@ -51,7 +55,7 @@ agentic_access:
   operation_count: 97
   slug: yapily-agentic-access
   summary_line: 97 operations · 51 acting · 2 human-in-the-loop
-api_count: 5
+api_count: 6
 apis:
 - baseURL: https://api.yapily.com
   baseurl_source: declared
@@ -133,7 +137,16 @@ apis:
   description: Webhook endpoints
   name: Yapily Webhooks API
   slug: yapily-webhooks-api
-artifact_total: 57
+- baseURL: https://api.yapily.com
+  baseurl_source: declared
+  description: Hosted Variable Recurring Payment Pages endpoints for payments products
+  name: Yapily Hosted VRP Pages API
+  slug: yapily-hosted-vrp-pages-api
+artifact_total: 72
+asyncapis:
+- description: ''
+  name: Yapily Webhooks
+  slug: yapily-webhooks
 collections:
 - collection_type: open
   name: Yapily Beneficiaries Application Beneficiaries API
@@ -199,9 +212,115 @@ collections:
   name: Yapily Beneficiaries Application Beneficiaries Webhooks API
   slug: open-yapily-webhooks-api
 common:
+- group: build
+  href: https://artifacts.apis.io/yapily/packages/yapily-packages.yml
+  title: ''
+  type: Packages
+  url: packages/yapily-packages.yml
+- group: design
+  href: https://artifacts.apis.io/yapily/rules/yapily-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/yapily-rules.yml
+- group: design
+  href: https://artifacts.apis.io/yapily/rules/yapily-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/yapily-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/yapily/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/yapily/asyncapi/yapily-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/yapily-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/yapily/data-model/yapily-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/yapily-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/yapily/changelog/yapily-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/yapily-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/yapily/conventions/yapily-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/yapily-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/yapily/conventions/yapily-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/yapily-conventions.yml
+- group: build
+  href: https://artifacts.apis.io/yapily/errors/yapily-decline-codes.yml
+  title: ''
+  type: DeclineCodes
+  url: errors/yapily-decline-codes.yml
+- group: design
+  href: https://artifacts.apis.io/yapily/errors/yapily-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/yapily-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/yapily/conformance/yapily-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/yapily-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/yapily/llms/yapily-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/yapily-llms.txt
+- group: other
+  href: https://artifacts.apis.io/yapily/a2a/yapily-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/yapily-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/yapily/well-known/yapily-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/yapily-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/yapily/hosts/yapily-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/yapily-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/yapily/integrations/yapily-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/yapily-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/yapily/vendors/yapily-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/yapily-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.yapily.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.yapily.com/legal/privacy-policy
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.yapily.com/resources/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.yapily.com/api-reference/introduction
 - group: other
   href: https://artifacts.apis.io/yapily/capabilities/yapily-capability-edges.yml
-  title: ''
+  title: Yapily Business Capability Map
   type: CapabilityMap
   url: capabilities/yapily-capability-edges.yml
 - group: agent
@@ -301,11 +420,11 @@ common:
   type: Blog
   url: https://www.yapily.com/blog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/yapily/yapily-agent-plugin
 created: 2026-05-25 00:00:00+00:00
-description: Yapily is a UK-headquartered Open Banking platform that exposes a single REST API across 2,000+ banks in the UK and 18+ European countries. The platform provides AISP (Account Information) and PISP (Payment Initiation) capabilities, Variable Recurring Payments (VRP), transaction enrichment (Data Plus), Account Validation, and Hosted Payment/Consent Pages. Yapily Connect Ltd is FCA-authorised in the UK and Yapily Connect UAB is authorised by the Bank of Lithuania for EU coverage, allowing customers to launch without holding their own PSD2 permissions.
+description: Yapily provides a unified Open Banking API connecting to over 2,000 banks across the United Kingdom and Europe. The platform supports Account Information (AISP) and Payment Initiation (PISP) services, including variable recurring payments, transaction enrichment, and hosted consent pages. It is FCA‑authorised in the UK and regulated by the Bank of Lithuania for EU coverage, enabling enterprises to integrate banking data and payments without holding their own PSD2 licences. countries. The platform provides AISP (Account Information) and PISP (Payment Initiation) capabilities, Variable Recurring Payments (VRP), transaction enrichment (Data Plus), Account Validation, and Hosted Payment/Consent Pages. Yapily Connect Ltd is FCA-authorised in the UK and Yapily Connect UAB is authorised by the Bank of Lithuania for EU coverage, allowing customers to launch without holding their own PSD2 permissions.
 examples:
 - key_count: 3
   name: Yapily Create Payment Example
@@ -332,12 +451,36 @@ json_schemas:
 - name: Yapily Account
   property_count: 13
   slug: yapily-account
+- name: ApiResponseOfCreateTransactionsCategorisationRequest
+  property_count: 2
+  slug: yapily-api-response-of-create-transactions-categorisation-request
+- name: ApiResponseOfGetCategorisedTransactionsRequest
+  property_count: 3
+  slug: yapily-api-response-of-get-categorised-transactions-request
 - name: Yapily Consent
   property_count: 20
   slug: yapily-consent
+- name: GetCategoriesResponse
+  property_count: 1
+  slug: yapily-get-categories-response
+- name: HostedVrpCommercialRiskDetails
+  property_count: 6
+  slug: yapily-hosted-vrp-commercial-risk-details
+- name: HostedVrpControlParameters
+  property_count: 4
+  slug: yapily-hosted-vrp-control-parameters
+- name: HostedVrpInitiationDetails
+  property_count: 5
+  slug: yapily-hosted-vrp-initiation-details
 - name: Yapily Institution
   property_count: 8
   slug: yapily-institution
+- name: Payee Details
+  property_count: 6
+  slug: yapily-payee
+- name: Payer Details
+  property_count: 3
+  slug: yapily-payer
 - name: Yapily PaymentResponse
   property_count: 32
   slug: yapily-payment-response
@@ -361,18 +504,18 @@ modified: '2026-05-25'
 name: Yapily
 nav: Providers
 network: true
-overview: 'Yapily publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Institutions API, Consents and Authorisations API, Payments API (PIS), and 13 more. Tagged areas include Open Banking, AISP, PISP, Payments, and Account Information.
+overview: 'Yapily publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Institutions API, Consents and Authorisations API, Payments API (PIS), and 14 more. Tagged areas include Open Banking, AISP, PISP, Payments, and Account Information.
 
 
-  The Yapily catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Yapily catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Yapily''s developer surface includes authentication, documentation, getting-started guide, tooling, code examples, pricing, engineering blog, and 17 more developer resources.'
+  Yapily''s developer surface includes changelog, API reference, authentication, documentation, getting-started guide, tooling, code examples, and 39 more developer resources.'
 plans:
 - name: Yapily Plans Pricing
   plan_count: 0
   slug: yapily-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Yapily Rate Limits
@@ -403,14 +546,14 @@ rules:
   slug: yapily-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.29
+      contribution: -0.51
       facet: regulatory
       mean: 20.4
-      score: 11.8
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -418,24 +561,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.79
+    base: 53.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.8
+    uncapped: 52.3
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 43
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 10.5
   facets:
-    access_clarity: 8.5
-    contract_governance: 27.3
-    contract_quality: 74.6
-    developer_ergonomics: 57.4
-    discoverability: 71.4
-    operational_transparency: 11.9
+    access_clarity: 17.0
+    contract_governance: 31.8
+    contract_quality: 81.1
+    developer_ergonomics: 59.9
+    discoverability: 78.6
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -444,23 +587,26 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 40.8
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 16
+      marker_coverage: 88.2
+      total: 17
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -474,6 +620,18 @@ security:
   name: Yapily Domain Security
   slug: yapily-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: yapily-create-and-approve-beneficiary
+  slug: yapily-create-and-approve-beneficiary
+- name: yapily-create-and-list-application-beneficiaries
+  slug: yapily-create-and-list-application-beneficiaries
+- name: yapily-create-and-retrieve-user
+  slug: yapily-create-and-retrieve-user
+- name: yapily-payments-create-and-retrieve
+  slug: yapily-payments-create-and-retrieve
+- name: yapily-webhook-management
+  slug: yapily-webhook-management
 slug: yapily
 tags:
 - Open Banking

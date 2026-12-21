@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 39.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app.usecanopy.com/api/v1.0.0
@@ -320,7 +324,7 @@ common:
   url: rate-limits/canopy-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/canopy/capabilities/canopy-capability-edges.yml
-  title: ''
+  title: Canopy Connect Business Capability Map
   type: CapabilityMap
   url: capabilities/canopy-capability-edges.yml
 - group: other
@@ -469,6 +473,10 @@ common:
   title: ''
   type: Careers
   url: https://www.usecanopy.com/company/careers
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.usecanopy.com/integrations
 - group: commercial
   href: https://artifacts.apis.io/canopy/terms/canopy-terms-of-service.yml
   title: ''
@@ -525,12 +533,12 @@ overview: 'Canopy Connect publishes 1 API contract, indexed on the [APIs.io](htt
   The Canopy Connect catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Canopy Connect''s developer surface includes sandbox, documentation, API reference, getting-started guide, signup flow, pricing, support, and 34 more developer resources.'
+  Canopy Connect''s developer surface includes sandbox, documentation, API reference, getting-started guide, signup flow, pricing, support, and 35 more developer resources.'
 plans:
 - name: Canopy Connect Plans Pricing
   plan_count: 3
   slug: canopy-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Canopy Connect Rate Limits
@@ -555,14 +563,14 @@ scopes:
   summary_line: 12 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.4
+  composite: 68.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.15
+      contribution: 3.85
       facet: regulatory
       mean: 16.6
-      score: 50.9
+      score: 42.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -570,9 +578,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.99
+    base: 65.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.43
+    uncapped: 68.17
   coverage:
     artifact_dirs: 40
     catalog_earned: 53.5
@@ -580,15 +588,15 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -1.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 67.5
+    contract_quality: 67.6
     developer_ergonomics: 71.5
     discoverability: 85.0
     operational_transparency: 21.4
-  previous_composite: 69.8
+  previous_composite: 69.4
   provenance:
     conformance: first-party
     contracts:
@@ -603,9 +611,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 50.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

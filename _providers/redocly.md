@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-12-12'
+  score: 43.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -267,122 +271,122 @@ common:
   type: DomainSecurity
   url: security/redocly-domain-security.yml
 - group: docs
-  title: ''
+  title: About Redocly Documentation
   type: Documentation
   url: https://redocly.com/docs
 - group: start
-  title: ''
+  title: Redocly Developer Portal (built on Realm)
   type: Portal
   url: https://redocly.com/docs
 - group: other
-  title: ''
+  title: Customers
   type: Customers
   url: https://redocly.com/customers
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://redocly.com/pricing
 - group: company
-  title: ''
+  title: Redocly Blog
   type: Blog
   url: https://redocly.com/blog
 - group: learn
-  title: ''
+  title: Webinars
   type: Webinars
   url: https://redocly.com/webinars
 - group: auth
-  title: ''
+  title: Security at Redocly
   type: Security
   url: https://redocly.com/security
 - group: operate
-  title: ''
+  title: Redocly Status Page
   type: StatusPage
   url: https://status.redocly.com/
 - group: commercial
-  title: ''
+  title: Service Level Agreement
   type: ServiceLevelAgreement
   url: https://redocly.com/sla
 - group: build
-  title: ''
+  title: Redocly CLI
   type: CLI
   url: https://redocly.com/redocly-cli
 - group: company
-  title: ''
+  title: About Redocly
   type: About
   url: https://redocly.com/about
 - group: operate
-  title: ''
+  title: Contact Redocly
   type: Support
   url: https://redocly.com/contact-us
 - group: other
-  title: ''
+  title: Redocly Products
   type: Products
   url: https://redocly.com/products
 - group: start
-  title: ''
+  title: Redocly Login
   type: Login
   url: https://auth.cloud.redocly.com/login
 - group: start
-  title: ''
+  title: Redocly Sign Up
   type: Signup
   url: https://redocly.com/billing/signup
 - group: commercial
-  title: ''
+  title: Redocly Privacy Notice
   type: PrivacyPolicy
   url: https://redocly.com/privacy-notice
 - group: commercial
-  title: ''
+  title: Redocly Subscription Agreement
   type: TermsOfService
   url: https://redocly.com/subscription-agreement
 - group: company
-  title: ''
+  title: Redocly Careers
   type: Careers
   url: https://redocly.com/careers
 - group: build
-  title: ''
+  title: Redocly on GitHub
   type: GitHubOrg
   url: https://github.com/Redocly
 - group: other
-  title: ''
+  title: Redocly on X
   type: X
   url: https://twitter.com/Redocly
 - group: company
-  title: ''
+  title: Redocly on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/redocly
 - group: other
-  title: ''
+  title: Redocly API Governance
   type: Governance
   url: https://redocly.com/api-governance
 - group: operate
-  title: ''
+  title: Redocly Changelog
   type: ChangeLog
   url: https://redocly.com/docs/realm/changelog
 - group: auth
-  title: ''
+  title: Redocly Vulnerability Disclosure Policy
   type: VulnerabilityDisclosure
   url: https://redocly.com/vulnerability-disclosure-policy
 - group: other
-  title: ''
+  title: Redocly Data Processing Addendum
   type: DataProcessingAddendum
   url: https://redocly.com/dpa
 - group: docs
-  title: ''
+  title: Redocly OpenAPI Reference Docs
   type: Reference
   url: https://redocly.com/reference
 - group: commercial
   href: https://artifacts.apis.io/redocly/plans/redocly-plans-pricing.yml
-  title: ''
+  title: Plans and Pricing (API Commons)
   type: Plans
   url: plans/redocly-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/redocly/rate-limits/redocly-rate-limits.yml
-  title: ''
+  title: Rate Limits (API Commons)
   type: RateLimits
   url: rate-limits/redocly-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/redocly/finops/redocly-finops.yml
-  title: ''
+  title: FinOps (FOCUS-aligned)
   type: FinOps
   url: finops/redocly-finops.yml
 - group: agent
@@ -391,117 +395,117 @@ common:
   url: https://redocly.com/llms.txt
 - group: build
   href: https://artifacts.apis.io/redocly/packages/redocly-packages.yml
-  title: ''
+  title: Client and tooling packages (npm, Docker)
   type: Packages
   url: packages/redocly-packages.yml
 - group: agent
   href: https://artifacts.apis.io/redocly/well-known/redocly-well-known.yml
-  title: ''
+  title: /.well-known probe index
   type: WellKnown
   url: well-known/redocly-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/redocly/mcp/redocly-mcp.yml
-  title: ''
+  title: Redocly Docs MCP server
   type: MCPServer
   url: mcp/redocly-mcp.yml
 - group: build
   href: https://artifacts.apis.io/redocly/mcp/redocly-tool-crosswalk.yml
-  title: ''
+  title: MCP tool to OpenAPI operation crosswalk
   type: ToolCrosswalk
   url: mcp/redocly-tool-crosswalk.yml
 - group: other
   href: https://artifacts.apis.io/redocly/a2a/redocly-a2a.yml
-  title: ''
+  title: A2A agent card (served by Redocly)
   type: AgentCard
   url: a2a/redocly-a2a.yml
 - group: agent
   href: https://artifacts.apis.io/redocly/skills/_index.yml
-  title: ''
+  title: Agent Skills published by Redocly
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/redocly/llms/redocly-llms.txt
-  title: ''
+  title: llms.txt (saved verbatim)
   type: LLMsTxt
   url: llms/redocly-llms.txt
 - group: design
   href: https://artifacts.apis.io/redocly/conformance/redocly-conformance.yml
-  title: ''
+  title: Standards conformance
   type: Conformance
   url: conformance/redocly-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/redocly/security/redocly-trust-center.yml
-  title: ''
+  title: Published certifications (SOC 2 Type II, CSA STAR)
   type: Compliance
   url: security/redocly-trust-center.yml
 - group: auth
   href: https://artifacts.apis.io/redocly/security/redocly-trust-center.yml
-  title: ''
+  title: Security at Redocly
   type: TrustCenter
   url: security/redocly-trust-center.yml
 - group: auth
   href: https://artifacts.apis.io/redocly/security/redocly-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability disclosure programme
   type: VulnerabilityDisclosure
   url: security/redocly-vulnerability-disclosure.yml
 - group: design
   href: https://artifacts.apis.io/redocly/errors/redocly-problem-types.yml
-  title: ''
+  title: RFC 9457 problem types
   type: ErrorCatalog
   url: errors/redocly-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/redocly/lifecycle/redocly-lifecycle.yml
-  title: ''
+  title: Versioning, SLA and status
   type: Lifecycle
   url: lifecycle/redocly-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/redocly/conventions/redocly-conventions.yml
-  title: ''
+  title: Runtime conventions and reversibility
   type: Conventions
   url: conventions/redocly-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/redocly/changelog/redocly-changelog.yml
-  title: ''
+  title: Structured changelog
   type: ChangeLog
   url: changelog/redocly-changelog.yml
 - group: build
   href: https://artifacts.apis.io/redocly/cli/redocly-cli.yml
-  title: ''
+  title: Redocly CLI command surface
   type: CLI
   url: cli/redocly-cli.yml
 - group: design
   href: https://artifacts.apis.io/redocly/components/redocly-components.yml
-  title: ''
+  title: Embeddable and client-side components
   type: Components
   url: components/redocly-components.yml
 - group: design
   href: https://artifacts.apis.io/redocly/data-model/redocly-data-model.yml
-  title: ''
+  title: Entity graph derived from the OpenAPIs
   type: DataModel
   url: data-model/redocly-data-model.yml
 - group: design
   href: https://artifacts.apis.io/redocly/asyncapi/redocly-webhooks.yml
-  title: ''
+  title: Webhook surface (inbound Scout receivers)
   type: Webhooks
   url: asyncapi/redocly-webhooks.yml
 - group: operate
-  title: ''
+  title: Feature requests and roadmap
   type: Roadmap
   url: https://redocly.com/roadmap
 - group: start
-  title: ''
+  title: Get started with Realm
   type: GettingStarted
   url: https://redocly.com/docs/realm/get-started
 - group: start
-  title: ''
+  title: Redocly CLI quickstart
   type: Quickstart
   url: https://redocly.com/docs/cli/quickstart
 - group: learn
-  title: ''
+  title: Redocly Learn
   type: Learn
   url: https://redocly.com/learn
 - group: other
-  title: ''
+  title: List of sub-processors
   type: SubProcessors
   url: https://redocly.com/sub-processors
 - group: operate
@@ -534,11 +538,11 @@ common:
   type: DataLicense
   url: data-license/redocly-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/redocly/redocly-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://redocly.com/.well-known/agent-skills/index.json
 created: '2026-01-05'
@@ -667,7 +671,7 @@ plans:
 - name: Redocly Price Estimates
   plan_count: 0
   slug: redocly-price-estimates
-random_paper: 26
+random_paper: 34
 rate_limits:
 - limit_count: 9
   name: Redocly Rate Limits
@@ -703,14 +707,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 83.0
+  composite: 83.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -720,7 +724,7 @@ score:
       weight: 0.1
     base: 77.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.04
+    uncapped: 83.49
   coverage:
     artifact_dirs: 50
     catalog_earned: 85.0
@@ -728,7 +732,7 @@ score:
     catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.5
   facets:
     access_clarity: 95.7
     contract_governance: 45.5
@@ -736,7 +740,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 71.7
     operational_transparency: 95.2
-  previous_composite: 82.2
+  previous_composite: 83.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -756,9 +760,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

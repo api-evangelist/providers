@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Agent tools and services offered via a Model Context Protocol (MCP) server. Documentation at the developer portal.
@@ -160,7 +164,7 @@ overview: 'Tomorrow Central is listed with 2 APIs on the [APIs.io](https://apis.
 
 
   The Tomorrow Central catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 26
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -176,18 +180,18 @@ rules:
   slug: tomorrowcentral-com-rules
 score:
   band: emerging
-  composite: 22.4
+  composite: 22.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.19
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 16.4
       weight: 0.15
     base: 22.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.45
+    uncapped: 22.32
   coverage:
     artifact_dirs: 17
     catalog_earned: 51.8
@@ -209,7 +213,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 22.5
+  previous_composite: 22.4
   provenance:
     conformance: derived
     contracts:
@@ -223,9 +227,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

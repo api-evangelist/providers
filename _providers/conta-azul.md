@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -306,7 +310,7 @@ common:
   url: https://contaazul.com/blog/
 - group: other
   href: https://artifacts.apis.io/conta-azul/capabilities/conta-azul-capability-edges.yml
-  title: ''
+  title: Conta Azul Business Capability Map
   type: CapabilityMap
   url: capabilities/conta-azul-capability-edges.yml
 - group: other
@@ -585,7 +589,7 @@ plans:
 - name: Conta Azul Plans Pricing
   plan_count: 4
   slug: conta-azul-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Dvpj Rate Limits
@@ -614,14 +618,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.3
+  composite: 62.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 1.22
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 27.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -629,21 +633,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.05
+    base: 62.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.3
+    uncapped: 62.58
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.3
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 72.1
+    contract_quality: 72.2
     developer_ergonomics: 64.5
     discoverability: 78.6
     operational_transparency: 57.1
@@ -654,7 +658,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 58.0
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -674,9 +678,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

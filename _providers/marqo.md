@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.4
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -114,7 +121,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/marqo/capabilities/marqo-capability-edges.yml
-  title: ''
+  title: Marqo Business Capability Map
   type: CapabilityMap
   url: capabilities/marqo-capability-edges.yml
 - group: operate
@@ -204,43 +211,43 @@ common:
   type: FinOps
   url: finops/marqo-finops.yml
 - group: build
-  title: ''
+  title: py-marqo (Python client)
   type: SDKs
   url: https://github.com/marqo-ai/py-marqo
 - group: build
-  title: ''
+  title: marqo-instantsearch-client (TypeScript)
   type: SDKs
   url: https://github.com/marqo-ai/marqo-instantsearch-client
 - group: build
-  title: ''
+  title: terraform-provider-marqo
   type: Tools
   url: https://github.com/marqo-ai/terraform-provider-marqo
 - group: build
-  title: ''
+  title: marqo-base (Docker base image)
   type: Tools
   url: https://github.com/marqo-ai/marqo-base
 - group: build
-  title: ''
+  title: ingrain_server (Sentence Transformers / CLIP serving)
   type: Tools
   url: https://github.com/marqo-ai/ingrain_server
 - group: other
-  title: ''
+  title: marqo-ecommerce-embeddings
   type: Models
   url: https://github.com/marqo-ai/marqo-ecommerce-embeddings
 - group: other
-  title: ''
+  title: marqo-FashionCLIP
   type: Models
   url: https://github.com/marqo-ai/marqo-FashionCLIP
 - group: other
-  title: ''
+  title: Generalised Contrastive Learning (GCL)
   type: Research
   url: https://github.com/marqo-ai/GCL
 - group: build
-  title: ''
+  title: local-image-search-demo
   type: Examples
   url: https://github.com/marqo-ai/local-image-search-demo
 - group: learn
-  title: ''
+  title: Fine-Tuning Embedding Models for Semantic Search
   type: Course
   url: https://github.com/marqo-ai/fine-tuning-embedding-models-course
 created: '2026-05-08'
@@ -293,7 +300,7 @@ modified: '2026-05-25'
 name: Marqo
 nav: Providers
 network: true
-overview: 'Marqo publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Embeddings API, Indexes API, and 4 more. Tagged areas include Vector Search, Multi-Modal, Semantic Search, Embeddings, and Artificial Intelligence.
+overview: 'Marqo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Documents API, Embeddings API, Indexes API, and 4 more. Tagged areas include Vector Search, Multi-Modal, Semantic Search, Embeddings, and Artificial Intelligence.
 
 
   The Marqo catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -304,7 +311,7 @@ plans:
 - name: Marqo Plans Pricing
   plan_count: 0
   slug: marqo-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Marqo Rate Limits
@@ -324,17 +331,17 @@ rules:
   slug: marqo-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 43.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.05
+      contribution: -0.82
       facet: regulatory
       mean: 17.9
-      score: 10.9
+      score: 12.4
       weight: 0.15
     - against: base
-      contribution: 6.51
+      contribution: 6.38
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -344,28 +351,28 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 34.86
+    base: 36.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.84
+    uncapped: 43.23
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 38.5
     catalog_earned_first_party: 0.0
     catalog_gap: 76.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.2
   facets:
     access_clarity: 8.5
     contract_governance: 13.6
-    contract_quality: 45.0
-    developer_ergonomics: 42.9
+    contract_quality: 51.0
+    developer_ergonomics: 41.9
     discoverability: 64.3
     operational_transparency: 40.5
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 41.2
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     contracts:
@@ -378,9 +385,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.9
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -394,7 +401,7 @@ security:
 - kind: domain-security
   name: Marqo Domain Security
   slug: marqo-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: marqo
 tags:
 - Vector Search

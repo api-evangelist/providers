@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 25.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Gold, silver and copper spot prices, with delayed futures settlement prices and gold conversion across 31 currencies using exchangerate.dev FX.
@@ -210,7 +214,7 @@ common:
   type: DataLicense
   url: data-license/goldprice-dev-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://goldprice.dev/.well-known/agent-skills/index.json
 created: '2026-10-30'
@@ -232,21 +236,21 @@ plans:
 - name: goldprice-dev Plans Pricing
   plan_count: 4
   slug: goldprice-dev-plans-pricing
-random_paper: 1
+random_paper: 37
 score:
   band: developing
-  composite: 49.8
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.5
       weight: 0.15
     base: 48.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.82
+    uncapped: 50.12
   coverage:
     artifact_dirs: 22
     catalog_earned: 44.0
@@ -254,7 +258,7 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.3
   facets:
     access_clarity: 76.6
     contract_governance: 4.5
@@ -268,7 +272,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.6
+  previous_composite: 49.8
   provenance:
     conformance: derived
     mcp: derived
@@ -278,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

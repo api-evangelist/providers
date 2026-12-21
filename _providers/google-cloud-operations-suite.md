@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-12-12'
+  score: 39.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -59,16 +63,94 @@ apis:
   baseurl_source: declared
   description: The Projects API from Google Cloud Operations Suite — 4 operation(s) for projects.
   name: Google Cloud Operations Suite Projects API
+  phrasing_intents:
+  - id: observability.projects.locations.getSettings
+    intent: Get a location's observability settings
+    question: What Cloud KMS key is configured for observability in a region?
+  - id: observability.projects.locations.updateSettings
+    intent: Update a location's observability settings
+    question: How do I change the Cloud KMS key used for observability?
+  - id: observability.projects.locations.get
+    intent: Get a location's details
+    question: What is the display name of a Cloud Observability location?
+  - id: observability.projects.locations.list
+    intent: List observability locations
+    question: Which regions support Cloud Observability?
+  - id: observability.projects.locations.buckets.list
+    intent: List buckets in a location
+    question: What data buckets exist in a region?
+  - id: observability.projects.locations.buckets.create
+    intent: Create a data bucket
+    question: How do I create a new bucket to hold logs or metrics?
+  - id: observability.projects.locations.buckets.patch
+    intent: Update a data bucket
+    question: How do I rename a bucket or change its description?
+  - id: observability.projects.locations.buckets.get
+    intent: Get a data bucket
+    question: What are the settings of one bucket?
+  phrasing_ops: 29
   slug: google-cloud-operations-suite-projects-api
 - baseURL: https://observability.googleapis.com
   baseurl_source: declared
   description: The Cloud Operations Suite Folders API from Google Cloud Observability — 6 operation(s) for cloud operations suite folders.
   name: Google Cloud Observability Cloud Operations Suite Folders API
+  phrasing_intents:
+  - id: observability.folders.locations.get
+    intent: Get an observability location
+    question: What does a Cloud Observability location cover?
+  - id: observability.folders.locations.list
+    intent: List observability locations
+    question: Which regions can I enable Cloud Observability in?
+  - id: observability.folders.locations.updateSettings
+    intent: Update observability location settings
+    question: How do I change the default storage location of a folder location?
+  - id: observability.folders.locations.getSettings
+    intent: Get observability location settings
+    question: What settings are configured for an observability location?
+  - id: observability.folders.locations.operations.delete
+    intent: Delete a long-running operation
+    question: Can I delete an old operation record?
+  - id: observability.folders.locations.operations.get
+    intent: Get a long-running operation
+    question: Has my long-running operation finished?
+  - id: observability.folders.locations.operations.cancel
+    intent: Cancel a long-running operation
+    question: Can I cancel a long-running operation I no longer care about?
+  - id: observability.folders.locations.operations.list
+    intent: List long-running operations
+    question: Which long-running operations are in progress for a folder location?
+  phrasing_ops: 8
   slug: google-cloud-operations-suite-folders-api
 - baseURL: https://observability.googleapis.com
   baseurl_source: declared
   description: The Cloud Operations Suite Organizations API from Google Cloud Observability — 6 operation(s) for cloud operations suite organizations.
   name: Google Cloud Observability Cloud Operations Suite Organizations API
+  phrasing_intents:
+  - id: observability.organizations.locations.getSettings
+    intent: Get the Observability settings for a location
+    question: What default storage location is set for observability in my organization?
+  - id: observability.organizations.locations.updateSettings
+    intent: Update the Observability settings for a location
+    question: How do I change the default storage location for observability in a region?
+  - id: observability.organizations.locations.list
+    intent: List observability locations in an organization
+    question: Which regions support observability in my organization?
+  - id: observability.organizations.locations.get
+    intent: Get an observability location
+    question: What details are stored for one observability location?
+  - id: observability.organizations.locations.operations.get
+    intent: Get an observability operation
+    question: Has my long-running observability operation finished?
+  - id: observability.organizations.locations.operations.delete
+    intent: Delete an observability operation
+    question: Can I delete an observability operation I no longer care about?
+  - id: observability.organizations.locations.operations.cancel
+    intent: Cancel an observability operation
+    question: Can I stop a long-running observability operation?
+  - id: observability.organizations.locations.operations.list
+    intent: List observability operations
+    question: What long-running observability operations are in progress?
+  phrasing_ops: 8
   slug: google-cloud-operations-suite-organizations-api
 artifact_total: 23
 collections:
@@ -203,7 +285,7 @@ common:
   url: finops/google-cloud-operations-suite-finops.yml
 - group: other
   href: https://artifacts.apis.io/google-cloud-operations-suite/capabilities/google-cloud-operations-suite-capability-edges.yml
-  title: ''
+  title: Google Cloud Observability Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-operations-suite-capability-edges.yml
 - group: company
@@ -274,6 +356,10 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/json-ld.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: start
   title: ''
   type: DeveloperPortal
@@ -339,7 +425,7 @@ overview: 'Google Cloud Observability is listed with 3 APIs on the [APIs.io](htt
   The Google Cloud Observability catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Observability''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, pricing, support, and 40 more developer resources.'
+  Google Cloud Observability''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, pricing, support, and 41 more developer resources.'
 plans:
 - name: Google Cloud Observability Plans Pricing
   plan_count: 18
@@ -347,7 +433,7 @@ plans:
 - name: Google Cloud Observability Price Estimates
   plan_count: 0
   slug: google-cloud-operations-suite-price-estimates
-random_paper: 13
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Google Cloud Observability Rate Limits
@@ -383,14 +469,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 69.4
+  composite: 69.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -400,15 +486,15 @@ score:
       weight: 0.1
     base: 66.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.35
+    uncapped: 69.52
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 80.2
     catalog_earned_first_party: 12.0
     catalog_gap: 34.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -416,7 +502,7 @@ score:
     developer_ergonomics: 70.9
     discoverability: 80.0
     operational_transparency: 50.0
-  previous_composite: 68.8
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -431,9 +517,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

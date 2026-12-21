@@ -34,144 +34,351 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   description: Job applications management
   name: Get On Board Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List applications
+    question: How do I see all applications for a hiring process?
+  - id: createApplication
+    intent: Apply a candidate to a job
+    question: How do I submit a candidate's application to a job?
+  - id: listApplicationDiscardReasons
+    intent: List reasons to discard applications
+    question: What reasons can I give when discarding an application?
+  - id: moveApplicationPhase
+    intent: Move an application to another phase
+    question: How do I advance an application to the next hiring phase?
+  - id: retrieveApplication
+    intent: Get an application
+    question: How do I look up one application's details?
+  - id: updateApplication
+    intent: Update an application
+    question: How do I edit a candidate's application?
+  phrasing_ops: 6
   slug: get-on-board-applications-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   description: Token-based authentication
   name: Get On Board Authentication API
+  phrasing_intents:
+  - id: refreshAuthToken
+    intent: Exchange a refresh token for a new JWT
+    question: How do I get a fresh short-lived JWT after my current one expired?
+  phrasing_ops: 1
   slug: get-on-board-authentication-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   description: Private board integration
   name: Get On Board+ API
+  phrasing_intents:
+  - id: removeBoardProfessionals
+    intent: Enqueue removal of professionals from the whitelist
+    question: How do I remove a developer from the Board+ whitelist?
+  - id: retrieveBoardProfessional
+    intent: Check whether a professional is on the Board+ whitelist
+    question: Is a given email address on the Board+ whitelist?
+  - id: whitelistBoardProfessionals
+    intent: Enqueue Board+ whitelisting for professionals
+    question: How do I add a developer to the Board+ whitelist?
+  phrasing_ops: 3
   slug: get-on-board-board-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   conformant_ops: 1
   description: Job categories
   name: Get On Board Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List job categories
+    question: What job categories are available on Get on Board?
+  - id: listCategoryJobs
+    intent: List jobs in a category
+    question: Which jobs are listed under a particular category?
+  phrasing_ops: 2
   slug: get-on-board-categories-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   conformant_ops: 0
   description: Company profiles and their jobs
   name: Get On Board Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List companies
+    question: Which companies are hiring on Get on Board?
+  - id: listCompanyJobs
+    intent: List a company's jobs
+    question: What jobs does a specific company have open?
+  - id: retrieveCompany
+    intent: Get a company's details
+    question: How do I see the profile of one company?
+  phrasing_ops: 3
   slug: get-on-board-companies-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   description: Post jobs under your client companies' brands from a single account. A company shell is a lightweight public company profile (name, logo, description, its own `/companies/<slug>` page) owned by your p
   name: Get On Board Company shells API
+  phrasing_intents:
+  - id: listCompanyShells
+    intent: List company shells
+    question: Which company shells are registered in Get on Board?
+  - id: createCompanyShell
+    intent: Create a company shell
+    question: How do I register a new company shell?
+  - id: retrieveCompanyShell
+    intent: Get a company shell
+    question: What details are stored for one company shell?
+  - id: updateCompanyShell
+    intent: Update a company shell
+    question: How do I edit an existing company shell?
+  phrasing_ops: 4
   slug: get-on-board-company-shells-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   conformant_ops: 1
   description: Available countries
   name: Get On Board Countries API
+  phrasing_intents:
+  - id: listCountries
+    intent: List countries
+    question: Which countries are available on Get on Board?
+  phrasing_ops: 1
   slug: get-on-board-countries-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   conformant_ops: 0
   description: Company headcount ranges
   name: Get On Board Headcounts API
+  phrasing_intents:
+  - id: listHeadcounts
+    intent: List headcount requests
+    question: What headcount requests have been submitted?
+  phrasing_ops: 1
   slug: get-on-board-headcounts-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   conformant_ops: 1
   description: Industry classifications
   name: Get On Board Industries API
+  phrasing_intents:
+  - id: listIndustries
+    intent: List industries
+    question: What industries are available for tech roles?
+  phrasing_ops: 1
   slug: get-on-board-industries-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   description: Market insights and analytics
   name: Get On Board Insights API
+  phrasing_intents:
+  - id: retrieveInsight
+    intent: Get a talent insight
+    question: What does a talent insight say about a given year?
+  phrasing_ops: 1
   slug: get-on-board-insights-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   description: Job posting CRUD operations
   name: Get On Board Jobs API
+  phrasing_intents:
+  - id: listCompanyPrivateJobs
+    intent: List my company's private jobs
+    question: Which private jobs have I posted for my company?
+  - id: createCompanyPrivateJob
+    intent: Create a private job
+    question: How do I post a new private job for my company?
+  - id: deleteCompanyPrivateJob
+    intent: Delete a private job
+    question: How do I delete a private job I no longer need?
+  - id: retrieveCompanyPrivateJob
+    intent: Get a private job
+    question: What are the details of one private job?
+  - id: updateCompanyPrivateJob
+    intent: Update a private company job
+    question: How do I change the title or description of a job I posted?
+  - id: listJobProcesses
+    intent: List the hiring processes for a job
+    question: What hiring processes exist for a given job?
+  - id: publishCompanyPrivateJob
+    intent: Republish a private job
+    question: How do I republish a private job that was unpublished?
+  - id: deleteJobQuestion
+    intent: Delete a screening question from a job
+    question: Can I remove a screening question from a private job?
+  phrasing_ops: 10
   slug: get-on-board-jobs-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   description: Job matching for professionals
   name: Get On Board Matching API
+  phrasing_intents:
+  - id: listMatchingJobs
+    intent: List jobs that match my profile
+    question: Which jobs on Get on Board match my skills and location?
+  phrasing_ops: 1
   slug: get-on-board-matching-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   conformant_ops: 1
   description: Employment modality reference data (full-time, part-time, freelance, etc.)
   name: Get On Board Modalities API
+  phrasing_intents:
+  - id: listModalities
+    intent: List hiring modalities
+    question: What hiring modalities does Get on Board support?
+  phrasing_ops: 1
   slug: get-on-board-modalities-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   conformant_ops: 1
   description: Job perks and benefits
   name: Get On Board Perks API
+  phrasing_intents:
+  - id: listPerks
+    intent: List perks
+    question: What perks are available to new hires?
+  phrasing_ops: 1
   slug: get-on-board-perks-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   description: Hiring process management
   name: Get On Board Processes API
+  phrasing_intents:
+  - id: listProcesses
+    intent: List hiring processes
+    question: Which hiring processes are available?
+  - id: retrieveProcess
+    intent: Get a hiring process
+    question: What are the details of one hiring process?
+  - id: listProcessPhases
+    intent: List the phases of a hiring process
+    question: What phases make up a hiring process?
+  phrasing_ops: 3
   slug: get-on-board-processes-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   description: Professional profiles within processes
   name: Get On Board Professionals API
+  phrasing_intents:
+  - id: listProfessionals
+    intent: List professionals in a hiring process
+    question: Which developers are in a particular hiring process?
+  - id: retrieveProfessional
+    intent: Get one professional's profile
+    question: What are the skills and experience of a specific developer?
+  phrasing_ops: 2
   slug: get-on-board-professionals-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   conformant_ops: 2
   description: Geographic regions
   name: Get On Board Regions API
+  phrasing_intents:
+  - id: listRegions
+    intent: List recruitment regions
+    question: Which regions does Get on Board cover for tech recruitment?
+  - id: retrieveRegion
+    intent: Get a recruitment region
+    question: What does a single region's profile include?
+  phrasing_ops: 2
   slug: get-on-board-regions-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   description: Full-text job search
   name: Get On Board Search API
+  phrasing_intents:
+  - id: searchJobs
+    intent: Search tech jobs in Latin America
+    question: Which tech jobs are hiring in Latin America?
+  phrasing_ops: 1
   slug: get-on-board-search-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   conformant_ops: 1
   description: Seniority levels
   name: Get On Board Seniorities API
+  phrasing_intents:
+  - id: listSeniorities
+    intent: List job seniority levels
+    question: What seniority levels are available for jobs on Get on Board?
+  phrasing_ops: 1
   slug: get-on-board-seniorities-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   conformant_ops: 2
   description: Skill and technology tags
   name: Get On Board Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List job tags
+    question: What tags are used to group jobs on Get on Board?
+  - id: retrieveTag
+    intent: Get a job tag
+    question: What does a single job tag contain?
+  - id: listTagJobs
+    intent: List jobs for a tag
+    question: Which jobs are tagged with a given tag?
+  phrasing_ops: 3
   slug: get-on-board-tags-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   conformant_ops: 1
   description: Cities with active job markets
   name: Get On Board Tenant Cities API
+  phrasing_intents:
+  - id: listTenantCities
+    intent: List cities available to tenants
+    question: Which cities are available for tenants to apply to?
+  phrasing_ops: 1
   slug: get-on-board-tenant-cities-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
   description: Webhook endpoints and events
   name: Get On Board Webhooks API
+  phrasing_intents:
+  - id: listWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I subscribed to?
+  - id: createWebhookEndpoint
+    intent: Create a webhook endpoint
+    question: How do I start receiving webhook notifications for job events?
+  - id: deleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop a webhook endpoint from sending notifications?
+  - id: retrieveWebhookEndpoint
+    intent: Get a webhook endpoint
+    question: What URL and events does a specific webhook endpoint use?
+  - id: updateWebhookEndpoint
+    intent: Update a webhook endpoint
+    question: Can I change the URL or events of an existing webhook endpoint?
+  - id: listWebhookEvents
+    intent: List webhook events
+    question: Which events can I subscribe a webhook to?
+  phrasing_ops: 6
   slug: get-on-board-webhooks-api
 artifact_total: 55
 asyncapis:
@@ -258,7 +465,7 @@ common:
   url: plans/get-on-board-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/get-on-board/capabilities/get-on-board-capability-edges.yml
-  title: ''
+  title: Get On Board Business Capability Map
   type: CapabilityMap
   url: capabilities/get-on-board-capability-edges.yml
 - group: other
@@ -450,7 +657,7 @@ plans:
 - name: Get On Board Price Estimates
   plan_count: 0
   slug: get-on-board-price-estimates
-random_paper: 3
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -466,14 +673,14 @@ rules:
   slug: get-on-board-rules
 score:
   band: developing
-  composite: 54.0
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -483,7 +690,7 @@ score:
       weight: 0.1
     base: 52.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.99
+    uncapped: 54.06
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -491,7 +698,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -504,7 +711,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 54.2
+  previous_composite: 54.0
   provenance:
     conformance: derived
     contracts:
@@ -519,9 +726,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

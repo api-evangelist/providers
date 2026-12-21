@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -52,7 +56,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/tractive-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Vulnerability Disclosure Policy
   type: Security
   url: https://tractive.com/en/l/vulnerability-disclosure
 - group: auth
@@ -71,20 +75,20 @@ common:
   type: SecurityTxt
   url: well-known/tractive-security.txt
 - group: company
-  title: ''
+  title: Tractive Website
   type: Website
   url: https://tractive.com/
 - group: company
-  title: ''
+  title: Tractive Blog
   type: Blog
   url: https://tractive.com/blog/en
 - group: build
-  title: ''
+  title: Tractive on GitHub
   type: GitHubOrganization
   url: https://github.com/Tractive
 - group: build
   href: https://artifacts.apis.io/tractive/packages/tractive-packages.yml
-  title: ''
+  title: Community client libraries (unofficial)
   type: Packages
   url: packages/tractive-packages.yml
 created: '2026-07-17'
@@ -102,18 +106,18 @@ overview: 'Tractive is profiled on the [APIs.io](https://apis.io/) network. Tagg
 random_paper: 26
 score:
   band: minimal
-  composite: 7.5
+  composite: 7.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.4
+      contribution: 0.06
       facet: regulatory
       mean: 12.1
-      score: 9.4
+      score: 12.5
       weight: 0.15
     base: 7.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.45
+    uncapped: 7.92
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -121,7 +125,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -141,9 +145,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

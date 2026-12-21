@@ -27,25 +27,34 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/arrailgroup/hosts/arrailgroup-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/arrailgroup-hosts.yml
 - group: auth
   href: https://artifacts.apis.io/arrailgroup/security/arrailgroup-domain-security.yml
   title: ''
@@ -55,6 +64,13 @@ common:
   title: ''
   type: Website
   url: https://www.arrailgroup.com
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://www.arrailgroup.com
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Arrail Group (瑞尔集团) is one of the largest privately owned dental service providers in China, operating premium Arrail Dental clinics and the Rytime Dental (瑞泰口腔) network across major Chinese cities. The company delivers general dentistry, orthodontics, implants, and pediatric dental care through directly operated clinics and hospitals. It is listed on the Hong Kong Stock Exchange and counts Qiming Venture Partners among its investors. Arrail Group was added to the API Evangelist network as a Qiming portfolio company; it is a consumer healthcare provider and publishes no public developer API, SDK, or documentation surface at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/arrailgroup.png
@@ -64,29 +80,29 @@ name: Arrail Group
 nav: Providers
 network: true
 overview: Arrail Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Dental, Healthcare, Dental Services, and China.
-random_paper: 16
+random_paper: 32
 score:
   band: minimal
-  composite: 3.0
+  composite: 3.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.82
+      contribution: -1.54
       facet: regulatory
       mean: 12.1
-      score: 0.0
+      score: 1.8
       weight: 0.15
     base: 4.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 3.01
+    uncapped: 3.28
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -102,15 +118,16 @@ score:
     regions:
     - greater-china
   previous_composite: 3.0
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -121,7 +138,7 @@ security:
 - kind: domain-security
   name: Arrail Group Domain Security
   slug: arrailgroup-domain-security
-  summary_line: DNSSEC
+  summary_line: TLSv1.3 · DNSSEC
 slug: arrailgroup
 tags:
 - Company

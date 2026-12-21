@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.airudder.com
@@ -206,7 +210,7 @@ overview: 'AI Rudder is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   AI Rudder''s developer surface includes authentication, engineering blog, getting-started guide, documentation, and 19 more developer resources.'
-random_paper: 25
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -226,14 +230,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: -0.08
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 17.4
       weight: 0.15
     base: 28.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.66
+    uncapped: 28.67
   coverage:
     artifact_dirs: 24
     catalog_earned: 60.0
@@ -241,7 +245,7 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 19.7
@@ -255,7 +259,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.4
+  previous_composite: 28.7
   provenance:
     conformance: derived
     contracts:
@@ -269,9 +273,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -286,7 +290,7 @@ security:
 - kind: domain-security
   name: AI Rudder Domain Security
   slug: ai-rudder-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: ai-rudder
 tags:
 - Artificial Intelligence

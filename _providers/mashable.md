@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,20 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.2
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -107,59 +114,59 @@ common:
   type: Authentication
   url: authentication/mashable-authentication.yml
 - group: company
-  title: ''
+  title: Mashable Website
   type: Website
   url: https://mashable.com/
 - group: company
-  title: ''
+  title: About Mashable
   type: About
   url: https://mashable.com/about
 - group: other
-  title: ''
+  title: Advertise with Mashable
   type: Advertising
   url: https://mashable.com/advertise
 - group: company
-  title: ''
+  title: Mashable Newsletter
   type: Newsletter
   url: https://mashable.com/newsletter
 - group: docs
-  title: ''
+  title: Mashable API via News API
   type: Documentation
   url: https://newsapi.org/s/mashable-api
 - group: other
-  title: ''
+  title: Mashable RSS Feed
   type: RSS
   url: http://feeds.mashable.com/mashable
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://mashable.com/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://mashable.com/terms
 - group: other
-  title: ''
+  title: Mashable on X (Twitter)
   type: X
   url: https://twitter.com/mashable
 - group: company
-  title: ''
+  title: Mashable on Facebook
   type: Facebook
   url: https://www.facebook.com/mashable/
 - group: company
-  title: ''
+  title: Mashable on Instagram
   type: Instagram
   url: https://www.instagram.com/mashable/
 - group: learn
-  title: ''
+  title: Mashable on YouTube
   type: YouTube
   url: https://www.youtube.com/user/mashable
 - group: company
-  title: ''
+  title: Mashable on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/mashable
 - group: build
-  title: ''
+  title: Mashable on GitHub
   type: GitHub
   url: https://github.com/mashable
 created: '2026-03-24'
@@ -178,7 +185,7 @@ modified: '2026-05-19'
 name: Mashable
 nav: Providers
 network: true
-overview: 'Mashable publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Articles API and Headlines API. Tagged areas include Articles, Digital Culture, Headlines, Media, and News.
+overview: 'Mashable publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Articles API and Headlines API. Tagged areas include Articles, Digital Culture, Headlines, Media, and News.
 
 
   The Mashable catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -189,7 +196,7 @@ plans:
 - name: Mashable Plans Pricing
   plan_count: 3
   slug: mashable-plans-pricing
-random_paper: 17
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Mashable Rate Limits
@@ -209,18 +216,18 @@ rules:
   slug: mashable-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 34.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 15.2
       weight: 0.15
-    base: 33.08
+    base: 33.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.87
+    uncapped: 34.0
   coverage:
     artifact_dirs: 15
     catalog_earned: 47.5
@@ -228,15 +235,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 47.8
-    developer_ergonomics: 33.3
+    contract_quality: 52.0
+    developer_ergonomics: 32.6
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 32.9
+  previous_composite: 33.8
   provenance:
     agentic_access: derived
     contracts:
@@ -249,9 +256,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

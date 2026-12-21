@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: quarter
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -137,7 +141,7 @@ common:
   type: LLMsTxt
   url: llms/rsperformance-online-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://rsperformance.online/llms.txt
 - group: other
@@ -225,7 +229,7 @@ common:
   type: ChangeLog
   url: changelog/rsperformance-online-changelog.yml
 - group: operate
-  title: ''
+  title: Changes feed (JSON Feed 1.1, provider-hosted)
   type: ChangeLog
   url: https://rsperformance.online/feeds/changes.json
 - group: build
@@ -286,7 +290,7 @@ plans:
 - name: RS Performance Plans Pricing
   plan_count: 0
   slug: rsperformance-online-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: RS Performance Rate Limits
@@ -306,18 +310,18 @@ rules:
   slug: rsperformance-online-rules
 score:
   band: thin
-  composite: 38.7
+  composite: 38.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 2.59
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 32.4
       weight: 0.15
     base: 35.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.71
+    uncapped: 38.43
   coverage:
     artifact_dirs: 28
     catalog_earned: 44.5
@@ -325,7 +329,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: -0.3
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
@@ -341,7 +345,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 45.7
+  previous_composite: 38.7
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -357,10 +361,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 32.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -374,7 +378,7 @@ security:
 - kind: domain-security
   name: RS Performance Domain Security
   slug: rsperformance-online-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: DMARC
 - kind: vulnerability-disclosure
   name: RS Performance Vulnerability Disclosure
   slug: rsperformance-online-vulnerability-disclosure

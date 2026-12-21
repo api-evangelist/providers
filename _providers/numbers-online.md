@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 3
@@ -307,7 +311,7 @@ artifact_total: 31
 common:
 - group: other
   href: https://artifacts.apis.io/numbers-online/capabilities/numbers-online-capability-edges.yml
-  title: ''
+  title: Numbers Online Business Capability Map
   type: CapabilityMap
   url: capabilities/numbers-online-capability-edges.yml
 - group: company
@@ -387,7 +391,7 @@ common:
   type: AgentCard
   url: a2a/numbers-online-a2a.yml
 - group: other
-  title: ''
+  title: Provider-served A2A agent card (protocolVersion 0.3.0)
   type: AgentCard
   url: https://numbers.online/.well-known/agent-card.json
 - group: agent
@@ -427,7 +431,7 @@ common:
   url: lifecycle/numbers-online-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/numbers-online/lifecycle/numbers-online-lifecycle.yml
-  title: ''
+  title: Frozen-permanent-alias deprecation posture, stated in the OpenAPI at /api/spec
   type: Deprecation
   url: lifecycle/numbers-online-lifecycle.yml
 - group: design
@@ -437,7 +441,7 @@ common:
   url: conventions/numbers-online-conventions.yml
 - group: design
   href: https://artifacts.apis.io/numbers-online/conventions/numbers-online-conventions.yml
-  title: ''
+  title: Idempotency-Key on lookup, batch lookup, scrub and SBC redirect (at-most-once billing; coverage partial)
   type: Idempotency
   url: conventions/numbers-online-conventions.yml
 - group: operate
@@ -456,7 +460,7 @@ common:
   type: ChangeLog
   url: changelog/numbers-online-changelog.yml
 - group: operate
-  title: ''
+  title: Version changelog table inside the OpenAPI description
   type: ChangeLog
   url: https://numbers.online/api/spec
 - group: design
@@ -471,27 +475,27 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/numbers-online/skills/numbers-online-inbound-caller-intelligence.md
-  title: ''
+  title: Assess an inbound caller and file a receipt-backed report
   type: AgentSkill
   url: skills/numbers-online-inbound-caller-intelligence.md
 - group: agent
   href: https://artifacts.apis.io/numbers-online/skills/numbers-online-outbound-precall-scrub.md
-  title: ''
+  title: Scrub a destination before dialing and enrol your caller ID
   type: AgentSkill
   url: skills/numbers-online-outbound-precall-scrub.md
 - group: agent
   href: https://artifacts.apis.io/numbers-online/skills/numbers-online-pbx-caller-id.md
-  title: ''
+  title: Label inbound calls on a PBX or softphone
   type: AgentSkill
   url: skills/numbers-online-pbx-caller-id.md
 - group: agent
   href: https://artifacts.apis.io/numbers-online/skills/numbers-online-key-lifecycle.md
-  title: ''
+  title: Sign up, fund and rotate API keys safely
   type: AgentSkill
   url: skills/numbers-online-key-lifecycle.md
 - group: agent
   href: https://artifacts.apis.io/numbers-online/skills/numbers-online-msp-tenants.md
-  title: ''
+  title: Run multi-tenant customers under one prepaid balance
   type: AgentSkill
   url: skills/numbers-online-msp-tenants.md
 - group: other
@@ -574,7 +578,7 @@ plans:
 - name: Numbers Online Price Estimates
   plan_count: 0
   slug: numbers-online-price-estimates
-random_paper: 26
+random_paper: 14
 rate_limits:
 - limit_count: 11
   name: Numbers Online Rate Limits
@@ -594,14 +598,14 @@ rules:
   slug: numbers-online-rules
 score:
   band: strong
-  composite: 62.4
+  composite: 62.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.34
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 30.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -611,7 +615,7 @@ score:
       weight: 0.1
     base: 60.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.4
+    uncapped: 62.29
   coverage:
     artifact_dirs: 38
     catalog_earned: 68.5
@@ -619,7 +623,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -627,7 +631,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 75.0
     operational_transparency: 54.8
-  previous_composite: 62.7
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -643,9 +647,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -659,7 +663,7 @@ security:
 - kind: domain-security
   name: Numbers Online Domain Security
   slug: numbers-online-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 skill_count: 5
 skills:
 - name: Assess an inbound caller and file a receipt-backed report

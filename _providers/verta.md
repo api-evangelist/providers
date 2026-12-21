@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -27,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 178
   human_in_the_loop: 0
@@ -107,7 +112,7 @@ apis:
   description: The VersioningService API from Verta — 40 operation(s) for versioningservice.
   name: Verta VersioningService API
   slug: verta-versioningservice-api
-artifact_total: 27
+artifact_total: 28
 collections:
 - collection_type: open
   name: deployment/APISync.proto AuthzService API
@@ -143,13 +148,18 @@ collections:
   name: deployment/APISync.proto AuthzService VersioningService API
   slug: open-verta-versioningservice-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/verta/security/verta-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/verta-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/verta/capabilities/verta-capability-edges.yml
-  title: ''
+  title: Verta Business Capability Map
   type: CapabilityMap
   url: capabilities/verta-capability-edges.yml
 - group: other
-  title: ''
+  title: Cloudera
   type: ParentCompany
   url: https://apis.io/providers/cloudera/
 - group: company
@@ -170,7 +180,7 @@ common:
   type: Overlay
   url: overlays/verta-apisync-overlay.yaml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/VertaAI/modeldb/blob/main/LICENSE
 - group: agent
@@ -274,8 +284,8 @@ overview: 'Verta publishes 12 API contracts, indexed on the [APIs.io](https://ap
   The Verta catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Verta''s developer surface includes authentication, changelog, documentation, and 22 more developer resources.'
-random_paper: 14
+  Verta''s developer surface includes authentication, changelog, documentation, and 23 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -291,14 +301,14 @@ rules:
   slug: verta-rules
 score:
   band: thin
-  composite: 26.6
+  composite: 26.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.53
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 11.6
       weight: 0.15
     - against: base
       contribution: -0.22
@@ -313,15 +323,15 @@ score:
       weight: 0.1
     base: 27.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.6
+    uncapped: 26.84
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 6.4
     contract_governance: 18.2
@@ -332,7 +342,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 26.7
+  previous_composite: 26.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,9 +358,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -361,6 +371,10 @@ security:
   name: Verta Authentication
   slug: verta-authentication
   summary_line: custom · 0 schemes
+- kind: domain-security
+  name: Verta Domain Security
+  slug: verta-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: Register and version a model in Verta ModelDB

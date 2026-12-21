@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: mostly
-    oss_agent_tooling: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-12-12'
+  score: 42.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -99,11 +103,6 @@ apis:
   description: Read-only market metadata.
   name: Polymarket Gamma Markets API
   slug: polymarket-gamma-markets-api
-- baseURL: https://clob.polymarket.com
-  baseurl_source: declared
-  description: Account and authentication endpoints
-  name: Polymarket Account API
-  slug: polymarket-account-api
 - baseURL: https://api.perpetuals.polymarket.com
   baseurl_source: declared
   description: The Blp API from Polymarket, for blp.
@@ -146,10 +145,15 @@ apis:
   slug: polymarket-rewards-api
 - baseURL: https://clob.polymarket.com
   baseurl_source: declared
+  description: Account and authentication endpoints
+  name: Polymarket Account API
+  slug: polymarket-account-api
+- baseURL: https://api.perpetuals.polymarket.com
+  baseurl_source: declared
   description: Trade endpoints
   name: Polymarket Trade API
   slug: polymarket-trade-api
-artifact_total: 52
+artifact_total: 80
 asyncapis:
 - description: 'Real-time streaming feed for Polymarket''s central-limit order book (CLOB). Two channels are exposed: a public market channel that streams order book snapshots, price level updates, tick size changes, '
   name: Polymarket CLOB WebSocket API
@@ -174,6 +178,21 @@ collections:
   name: Polymarket APIs (CLOB and Gamma)
   slug: open-polymarket
 common:
+- group: design
+  href: https://artifacts.apis.io/polymarket/conventions/polymarket-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/polymarket-conventions.yml
+- group: build
+  href: https://artifacts.apis.io/polymarket/packages/polymarket-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/polymarket-packages.yml
+- group: build
+  href: https://artifacts.apis.io/polymarket/packages/polymarket-packages.yml
+  title: ''
+  type: Packages
+  url: packages/polymarket-packages.yml
 - group: design
   href: https://artifacts.apis.io/polymarket/rules/polymarket-rules.yml
   title: ''
@@ -318,7 +337,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Polymarket/py-clob-client/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Polymarket/py-clob-client/blob/main/LICENSE
 - group: agent
@@ -383,11 +402,19 @@ common:
   type: DataLicense
   url: data-license/polymarket-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/polymarket/agent-skills
+coverage:
+  checked: '2026-12-11'
+  detail: Provider's public documentation contains no retrievable OpenAPI, AsyncAPI, or GraphQL spec.
+  evidence:
+  - status: 0
+    url: https://api.polymarket.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
-description: Polymarket is a decentralized prediction-market platform built on Polygon where users buy and sell binary outcome shares in real-world events. Settlement is on-chain via the UMA optimistic oracle, while order matching runs through a hybrid central-limit order book (CLOB). Developer surface includes the CLOB API for order placement and market data, the Gamma API for market and event metadata, a Data API for historical and analytical reads, a WebSocket stream, and official CLOB client SDKs in TypeScript, Python, and Rust.
+description: Polymarket is a decentralized prediction‑market platform built on Polygon that enables users to buy and sell binary outcome shares for real‑world events. The platform settles outcomes on‑chain using the UMA optimistic oracle and matches orders through a hybrid central‑limit order book (CLOB). Its developer surface includes a RESTful CLOB API for order placement and market data, a Gamma API for market and event metadata, a Data API for historical and analytical reads, a WebSocket stream for real‑time updates, and official client SDKs in TypeScript, Python, and Rust. Polymarket aims to provide transparent, trustless market mechanisms for forecasting and speculation across a wide range of topics, leveraging blockchain security and decentralized governance.
 finops:
 - has_sources: false
   method: generated
@@ -401,9 +428,27 @@ json_schemas:
 - name: AccountLimits
   property_count: 8
   slug: polymarket-account-limits
+- name: BlpEnrollRequest
+  property_count: 2
+  slug: polymarket-blp-enroll-request
+- name: BlpEnrollment
+  property_count: 2
+  slug: polymarket-blp-enrollment
+- name: BlpLiquidations
+  property_count: 2
+  slug: polymarket-blp-liquidations
+- name: BookRequest
+  property_count: 2
+  slug: polymarket-book-request
 - name: BuilderEarningsSummary
   property_count: 6
   slug: polymarket-builder-earnings-summary
+- name: BuilderTradesResponse
+  property_count: 4
+  slug: polymarket-builder-trades-response
+- name: ClobMarketDetails
+  property_count: 12
+  slug: polymarket-clob-market-details
 - name: CompetitionAccount
   property_count: 25
   slug: polymarket-competition-account
@@ -413,12 +458,36 @@ json_schemas:
 - name: Event
   property_count: 15
   slug: polymarket-event
+- name: FeeRate
+  property_count: 1
+  slug: polymarket-fee-rate
+- name: GenericAccepted
+  property_count: 1
+  slug: polymarket-generic-accepted
 - name: Instrument
   property_count: 22
   slug: polymarket-instrument
+- name: LiveActivityMarket
+  property_count: 9
+  slug: polymarket-live-activity-market
+- name: MarketByTokenResponse
+  property_count: 3
+  slug: polymarket-market-by-token-response
 - name: Market
   property_count: 16
   slug: polymarket-market
+- name: NegRisk
+  property_count: 1
+  slug: polymarket-neg-risk
+- name: Notification
+  property_count: 5
+  slug: polymarket-notification
+- name: OpenOrder
+  property_count: 15
+  slug: polymarket-open-order
+- name: OrderBookSummary
+  property_count: 10
+  slug: polymarket-order-book-summary
 - name: OrderData
   property_count: 16
   slug: polymarket-order-data
@@ -428,6 +497,48 @@ json_schemas:
 - name: OrderResponse
   property_count: 5
   slug: polymarket-order-response
+- name: OrdersResponse
+  property_count: 4
+  slug: polymarket-orders-response
+- name: PaginatedCurrentReward
+  property_count: 4
+  slug: polymarket-paginated-current-reward
+- name: PaginatedMarketReward
+  property_count: 4
+  slug: polymarket-paginated-market-reward
+- name: PaginatedMarkets
+  property_count: 4
+  slug: polymarket-paginated-markets
+- name: PaginatedMultiMarketInfo
+  property_count: 4
+  slug: polymarket-paginated-multi-market-info
+- name: PaginatedSimplifiedMarkets
+  property_count: 4
+  slug: polymarket-paginated-simplified-markets
+- name: PaginatedUserEarnings
+  property_count: 4
+  slug: polymarket-paginated-user-earnings
+- name: PaginatedUserRewardsMarkets
+  property_count: 5
+  slug: polymarket-paginated-user-rewards-markets
+- name: RebatedFees
+  property_count: 5
+  slug: polymarket-rebated-fees
+- name: SendOrderResponse
+  property_count: 8
+  slug: polymarket-send-order-response
+- name: SendOrder
+  property_count: 5
+  slug: polymarket-send-order
+- name: TickSize
+  property_count: 1
+  slug: polymarket-tick-size
+- name: TotalUserEarning
+  property_count: 7
+  slug: polymarket-total-user-earning
+- name: TradesResponse
+  property_count: 4
+  slug: polymarket-trades-response
 jsonld:
 - class_count: 120
   name: Polymarket Context
@@ -444,12 +555,12 @@ overview: 'Polymarket publishes 3 API contracts, indexed on the [APIs.io](https:
   The Polymarket catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Polymarket''s developer surface includes getting-started guide, API reference, authentication, documentation, GitHub presence, support, status page, and 40 more developer resources.'
+  Polymarket''s developer surface includes getting-started guide, API reference, authentication, documentation, GitHub presence, support, status page, and 43 more developer resources.'
 plans:
 - name: Polymarket Plans Pricing
   plan_count: 1
   slug: polymarket-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Polymarket Rate Limits
@@ -468,32 +579,32 @@ rules:
     warn: 5
   slug: polymarket-asyncapi-spectral-rules
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Polymarket API Rules
-  rule_count: 65
+  rule_count: 66
   severity_counts:
-    error: 48
+    error: 49
     hint: 0
     info: 2
     warn: 15
   slug: polymarket-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.9
+      contribution: 2.43
       facet: regulatory
       mean: 20.6
-      score: 33.3
+      score: 36.8
       weight: 0.15
     - against: base
-      contribution: 4.82
+      contribution: 3.68
       facet: open_source
-      score: 100.0
+      score: 89.9
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -501,28 +612,28 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.77
+    base: 53.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.79
+    uncapped: 58.54
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 69.8
     catalog_earned_first_party: 0.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 17.5
+  delta: 0.7
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 70.2
-    developer_ergonomics: 55.2
+    contract_quality: 70.1
+    developer_ergonomics: 62.2
     discoverability: 78.6
     operational_transparency: 45.2
   open_source:
     applies: true
-    score: 100.0
-  previous_composite: 40.3
+    score: 89.9
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -538,10 +649,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 36.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

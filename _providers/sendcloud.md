@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 63.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -823,12 +827,12 @@ common:
   url: https://account.sendcloud.com/login/
 - group: other
   href: https://artifacts.apis.io/sendcloud/capabilities/sendcloud-capability-edges.yml
-  title: ''
+  title: Sendcloud Business Capability Map
   type: CapabilityMap
   url: capabilities/sendcloud-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/sendcloud/a2a/sendcloud-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/sendcloud-a2a.yml
 - group: agent
@@ -862,62 +866,62 @@ common:
   url: https://www.postman.com/kinlaneapi/sendcloud/overview
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-announce-shipment-return-portal-workflow.yml
-  title: ''
+  title: Sendcloud Announce a Shipment and Get its Return Portal URL
   type: Arazzo
   url: arazzo/sendcloud-announce-shipment-return-portal-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-announce-shipment-with-label-workflow.yml
-  title: ''
+  title: Sendcloud Announce a Shipment with Label
   type: Arazzo
   url: arazzo/sendcloud-announce-shipment-with-label-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-bulk-print-labels-workflow.yml
-  title: ''
+  title: Sendcloud Bulk Print Labels for Recent Parcels
   type: Arazzo
   url: arazzo/sendcloud-bulk-print-labels-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-cancel-shipment-workflow.yml
-  title: ''
+  title: Sendcloud Cancel a Shipment with Confirmation
   type: Arazzo
   url: arazzo/sendcloud-cancel-shipment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-create-parcel-fetch-label-workflow.yml
-  title: ''
+  title: Sendcloud Create a Parcel and Fetch its Label
   type: Arazzo
   url: arazzo/sendcloud-create-parcel-fetch-label-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-create-parcel-return-portal-workflow.yml
-  title: ''
+  title: Sendcloud Create a Parcel and Get its Return Portal URL
   type: Arazzo
   url: arazzo/sendcloud-create-parcel-return-portal-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-create-parcel-track-shipment-workflow.yml
-  title: ''
+  title: Sendcloud Create a Parcel and Track its Shipment
   type: Arazzo
   url: arazzo/sendcloud-create-parcel-track-shipment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-create-return-cancel-if-cancellable-workflow.yml
-  title: ''
+  title: Sendcloud Create a Return and Cancel It If Cancellable
   type: Arazzo
   url: arazzo/sendcloud-create-return-cancel-if-cancellable-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-register-external-parcel-track-workflow.yml
-  title: ''
+  title: Sendcloud Register an External Parcel and Track It
   type: Arazzo
   url: arazzo/sendcloud-register-external-parcel-track-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-ship-order-async-poll-parcel-workflow.yml
-  title: ''
+  title: Sendcloud Ship an Order Asynchronously and Poll the Parcel
   type: Arazzo
   url: arazzo/sendcloud-ship-order-async-poll-parcel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-ship-order-sync-track-workflow.yml
-  title: ''
+  title: Sendcloud Ship an Order Synchronously and Track It
   type: Arazzo
   url: arazzo/sendcloud-ship-order-sync-track-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sendcloud/arazzo/sendcloud-validate-create-return-workflow.yml
-  title: ''
+  title: Sendcloud Validate and Create a Return
   type: Arazzo
   url: arazzo/sendcloud-validate-create-return-workflow.yml
 - group: company
@@ -1046,6 +1050,26 @@ common:
   title: ''
   type: SDKs
   url: https://github.com/Sendcloud/api-integration-example
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/Sendcloud/prestashop-thirtybees-module
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/Sendcloud/sendcloud
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/Sendcloud/salesforce-b2c-commerce-cartridge
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/Sendcloud/spp-integration-example
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.sendcloud.com/integrations/
 created: '2026-05-25'
 description: Sendcloud is Europe's leading shipping platform for e-commerce, headquartered in Eindhoven, Netherlands. The platform connects 30,000+ merchants to 160+ carriers (DHL, DPD, UPS, GLS, FedEx, PostNL, bpost, La Poste, Royal Mail, Hermes, and many more) and 100+ commerce / WMS / marketplace integrations across the UK, Netherlands, Belgium, France, Germany, Austria, Italy, and Spain. The Sendcloud APIs cover the full fulfillment lifecycle — Orders, Ship an Order, Shipments, Service Points, Parcel Tracking, Parcel Documents, Returns, Event Subscriptions, Webhooks, Integrations, Analytics, and Reporting — over a versioned v2 / v3 REST surface on https://panel.sendcloud.sc, authenticated with HTTP Basic (public + private key) or OAuth 2.0 client credentials.
 examples:
@@ -1153,7 +1177,7 @@ overview: 'Sendcloud publishes 20 API contracts, indexed on the [APIs.io](https:
   The Sendcloud catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Sendcloud''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, pricing, engineering blog, and 66 more developer resources.'
+  Sendcloud''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, pricing, engineering blog, and 71 more developer resources.'
 plans:
 - name: Sendcloud Plans Pricing
   plan_count: 6
@@ -1161,7 +1185,7 @@ plans:
 - name: Sendcloud Price Estimates
   plan_count: 0
   slug: sendcloud-price-estimates
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 3
   name: Sendcloud Rate Limits
@@ -1197,14 +1221,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 82.3
+  composite: 81.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.82
+      contribution: 2.28
       facet: regulatory
       mean: 20.4
-      score: 39.2
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1212,21 +1236,21 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 74.1
+    base: 74.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.32
+    uncapped: 81.81
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.4
+  delta: -0.5
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 83.5
+    contract_quality: 83.6
     developer_ergonomics: 69.2
     discoverability: 91.7
     operational_transparency: 78.6
@@ -1244,7 +1268,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.9
+  previous_composite: 82.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1260,10 +1284,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

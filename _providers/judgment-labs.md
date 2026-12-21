@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The backend platform API behind Judgeval — ingests agent traces/spans, runs evaluations and judges, and serves traces, sessions, behaviors, datasets, and automations. Consumed through the Judgeval SDK
@@ -184,19 +188,19 @@ common:
   type: DataLicense
   url: data-license/judgment-labs-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/judgmentlabs/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/judgmentlabs/judgeval-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/judgmentlabs/judgment-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/judgmentlabs/judgeval-coding-agent
 created: '2026-07-17'
@@ -215,21 +219,21 @@ overview: 'Judgment Labs is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   Judgment Labs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 26 more developer resources.'
-random_paper: 9
+random_paper: 5
 score:
   band: thin
-  composite: 38.4
+  composite: 38.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     base: 38.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.38
+    uncapped: 38.55
   coverage:
     artifact_dirs: 22
     catalog_earned: 37.0
@@ -245,7 +249,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 31.0
-  previous_composite: 38.3
+  previous_composite: 38.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -255,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

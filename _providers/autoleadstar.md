@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: A first-party Model Context Protocol tool manifest published by Fullpath for AI assistants. Thirteen tools with real JSON Schema inputSchemas covering consent management, shoppers, audiences, tasks, l
@@ -121,7 +125,7 @@ common:
   url: https://www.fullpath.com/feed/
 - group: other
   href: https://artifacts.apis.io/autoleadstar/capabilities/autoleadstar-capability-edges.yml
-  title: ''
+  title: AutoLeadStar Business Capability Map
   type: CapabilityMap
   url: capabilities/autoleadstar-capability-edges.yml
 - group: other
@@ -170,6 +174,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.fullpath.com/legal-and-trust/?nav=privacypolicy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.fullpath.com/integrations/
 - group: operate
   title: ''
   type: ChangeLog
@@ -294,12 +302,12 @@ overview: 'AutoLeadStar publishes 2 API contracts, indexed on the [APIs.io](http
   The AutoLeadStar catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AutoLeadStar''s developer surface includes documentation, API reference, engineering blog, support, signup flow, changelog, and 28 more developer resources.'
+  AutoLeadStar''s developer surface includes documentation, API reference, engineering blog, support, signup flow, changelog, and 29 more developer resources.'
 plans:
 - name: AutoLeadStar Plans Pricing
   plan_count: 0
   slug: autoleadstar-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: AutoLeadStar Rate Limits
@@ -319,14 +327,14 @@ rules:
   slug: autoleadstar-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 56.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -334,9 +342,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.65
+    base: 54.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.58
+    uncapped: 56.87
   coverage:
     artifact_dirs: 38
     catalog_earned: 49.5
@@ -344,11 +352,11 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 63.5
+    contract_quality: 64.4
     developer_ergonomics: 54.1
     discoverability: 75.0
     operational_transparency: 42.9
@@ -360,7 +368,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 56.8
+  previous_composite: 56.6
   provenance:
     conformance: first-party
     contracts:
@@ -379,9 +387,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

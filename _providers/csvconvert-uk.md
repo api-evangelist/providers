@@ -39,7 +39,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/csvconvert-uk/capabilities/csvconvert-uk-capability-edges.yml
-  title: ''
+  title: CSV Convert Business Capability Map
   type: CapabilityMap
   url: capabilities/csvconvert-uk-capability-edges.yml
 - group: agent
@@ -205,7 +205,7 @@ plans:
 - name: CSV Convert Plans Pricing
   plan_count: 0
   slug: csvconvert-uk-plans-pricing
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: CSV Convert Rate Limits

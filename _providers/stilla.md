@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Programmatic access to Stilla's capabilities. The REST API and the remote MCP server are protected by OAuth 2.0 / OIDC (WorkOS AuthKit). The OpenAPI document is served at api.stilla.ai/openapi.json bu
@@ -88,7 +92,7 @@ common:
   type: ChangeLog
   url: changelog/stilla-changelog.yml
 - group: operate
-  title: ''
+  title: Changelog (site)
   type: ChangeLog
   url: https://stilla.ai/changelog
 - group: operate
@@ -145,7 +149,7 @@ common:
   url: well-known/stilla-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/stilla/well-known/stilla-well-known.yml
-  title: ''
+  title: OAuth protected-resource + authorization-server metadata
   type: SecurityTxt
   url: well-known/stilla-well-known.yml
 - group: agent
@@ -244,7 +248,7 @@ plans:
 - name: Stilla Plans Pricing
   plan_count: 2
   slug: stilla-plans-pricing
-random_paper: 5
+random_paper: 9
 scopes:
 - name: Stilla Scopes
   scope_count: 4
@@ -252,18 +256,18 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode
 score:
   band: developing
-  composite: 43.5
+  composite: 43.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.19
+      contribution: 3.38
       facet: regulatory
       mean: 15.1
-      score: 36.4
+      score: 37.6
       weight: 0.15
     base: 40.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.54
+    uncapped: 43.72
   coverage:
     artifact_dirs: 27
     catalog_earned: 48.0
@@ -271,7 +275,7 @@ score:
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
@@ -279,7 +283,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 75.0
     operational_transparency: 42.9
-  previous_composite: 43.8
+  previous_composite: 43.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -288,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

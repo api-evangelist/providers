@@ -38,7 +38,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/endpointo-com/capabilities/endpointo-com-capability-edges.yml
-  title: ''
+  title: Endpointo Business Capability Map
   type: CapabilityMap
   url: capabilities/endpointo-com-capability-edges.yml
 - group: agent
@@ -188,7 +188,7 @@ plans:
 - name: Endpointo Plans Pricing
   plan_count: 2
   slug: endpointo-com-plans-pricing
-random_paper: 24
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Endpointo Rate Limits

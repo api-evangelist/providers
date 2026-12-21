@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: wss://ws.gemini.com
@@ -460,7 +464,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/gemini-trust/capabilities/gemini-trust-capability-edges.yml
-  title: ''
+  title: Gemini Trust Company Business Capability Map
   type: CapabilityMap
   url: capabilities/gemini-trust-capability-edges.yml
 - group: other
@@ -530,7 +534,7 @@ common:
   type: ChangeLog
   url: changelog/gemini-trust-changelog.yml
 - group: operate
-  title: ''
+  title: Revision History (provider-hosted)
   type: ChangeLog
   url: https://developer.gemini.com/changelog/revision-history
 - group: agent
@@ -610,7 +614,7 @@ common:
   url: errors/gemini-trust-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/gemini-trust/errors/gemini-trust-error-codes.yml
-  title: ''
+  title: Error code registry
   type: ErrorCatalog
   url: errors/gemini-trust-error-codes.yml
 - group: operate
@@ -719,7 +723,7 @@ plans:
 - name: Gemini Trust Company Plans Pricing
   plan_count: 0
   slug: gemini-trust-plans-pricing
-random_paper: 24
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Gemini Trust Company Rate Limits
@@ -744,14 +748,14 @@ scopes:
   summary_line: 32 scopes
 score:
   band: exemplar
-  composite: 69.4
+  composite: 70.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.13
+      contribution: 5.28
       facet: regulatory
       mean: 20.6
-      score: 48.1
+      score: 55.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -761,7 +765,7 @@ score:
       weight: 0.1
     base: 65.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.37
+    uncapped: 70.52
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -769,7 +773,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.1
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
@@ -784,7 +788,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 69.3
+  previous_composite: 69.4
   provenance:
     conformance: first-party
     contracts:
@@ -796,12 +800,16 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: fdx
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 48.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 55.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

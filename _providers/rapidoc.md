@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -99,7 +103,7 @@ common:
   type: ContributionGuide
   url: https://github.com/rapi-doc/RapiDoc/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/rapi-doc/RapiDoc/blob/master/LICENSE
 - group: agent
@@ -117,15 +121,15 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/rapidoc-app
 - group: docs
-  title: ''
+  title: RapiDoc API Reference
   type: Documentation
   url: https://rapidocweb.com/api.html
 - group: build
-  title: ''
+  title: RapiDoc Examples and Demos
   type: Examples
   url: https://rapidocweb.com/examples.html
 - group: start
-  title: ''
+  title: RapiDoc Quick Start
   type: GettingStarted
   url: https://rapidocweb.com/quickstart.html
 - group: build
@@ -203,7 +207,7 @@ plans:
 - name: RapiDoc Plans Pricing
   plan_count: 3
   slug: rapidoc-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: RapiDoc Rate Limits
@@ -234,14 +238,14 @@ rules:
   slug: rapidoc-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.58
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 4.6
       weight: 0.15
     - against: base
       contribution: 1.69
@@ -250,7 +254,7 @@ score:
       weight: 0.1
     base: 33.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.29
+    uncapped: 33.25
   coverage:
     artifact_dirs: 17
     catalog_earned: 56.0
@@ -269,7 +273,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 33.4
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     contracts:
@@ -282,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -295,7 +299,7 @@ security:
 - kind: domain-security
   name: RapiDoc Domain Security
   slug: rapidoc-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 slug: rapidoc
 tags:
 - Documentation

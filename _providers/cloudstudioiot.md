@@ -1,16 +1,4 @@
 ---
-access_model:
-  confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
-  public: false
-  source:
-  - plans
-  - authentication
-  - security
-  trial: false
-  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -30,22 +18,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-12-12'
+  score: 41.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -59,31 +51,91 @@ apis:
   baseurl_source: declared
   description: Create and delete the persistent access tokens the rest of the API uses.
   name: Cloud Studio IoT Access tokens API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Create a persistent access token
+    question: How do I get a long-lived access token for my integration?
+  - id: deleteAccessToken
+    intent: Delete a persistent access token
+    question: How do I revoke an access token I no longer use?
+  phrasing_ops: 2
   slug: cloudstudioiot-access-tokens-api
 - baseURL: https://{host}
   baseurl_source: declared
   description: Alarms recorded by the platform, open and closed.
   name: Cloud Studio IoT Alarms API
+  phrasing_intents:
+  - id: listAlarms
+    intent: List alarms
+    question: What alarms are active at a facility?
+  - id: listAlarmsIncremental
+    intent: List alarms changed since a sequence number
+    question: How do I get alarms that changed since my last sync?
+  - id: getAlarm
+    intent: Get an alarm by ID
+    question: What details are stored for one alarm?
+  phrasing_ops: 3
   slug: cloudstudioiot-alarms-api
 - baseURL: https://{host}
   baseurl_source: declared
   description: Alert definitions (the rules that open alarms).
   name: Cloud Studio IoT Alerts API
+  phrasing_intents:
+  - id: listAlerts
+    intent: List device alerts
+    question: Which device alerts have been raised across my facilities?
+  - id: listAlertsIncremental
+    intent: List alerts changed since a sequence number
+    question: How do I get only the alerts that changed since my last sync?
+  - id: getAlert
+    intent: Get a device alert
+    question: What are the details of one specific alert?
+  phrasing_ops: 3
   slug: cloudstudioiot-alerts-api
 - baseURL: https://{host}
   baseurl_source: declared
   description: Readings reported by endpoints (sensors and actuators).
   name: Cloud Studio IoT Endpoint data API
+  phrasing_intents:
+  - id: listEndpointData
+    intent: Get data for one endpoint
+    question: How do I read the recorded data for a single endpoint?
+  - id: listEndpointDataIncremental
+    intent: Get new readings since a sequence number
+    question: How do I fetch readings recorded after a given sequence number?
+  - id: getLatestEndpointData
+    intent: Get the latest reading for several endpoints
+    question: Can I get the most recent reading for several endpoints in one call?
+  phrasing_ops: 3
   slug: cloudstudioiot-endpoint-data-api
 - baseURL: https://{host}
   baseurl_source: declared
   description: Geozones of a client and the vehicles inside them.
   name: Cloud Studio IoT Geozones API
+  phrasing_intents:
+  - id: listGeozones
+    intent: List a client's geo zones
+    question: Which geo zones are configured for my client?
+  - id: listGeozonesIncremental
+    intent: List geo zones changed since a sequence number
+    question: Which geo zones changed since my last sync sequence number?
+  - id: getGeozone
+    intent: Get a geo zone by ID
+    question: How do I look up one geo zone's configuration?
+  phrasing_ops: 3
   slug: cloudstudioiot-geozones-api
 - baseURL: https://{host}
   baseurl_source: declared
   description: Map of clients, facilities, devices and endpoints.
   name: Cloud Studio IoT Instance API
+  phrasing_intents:
+  - id: getInstanceMapping
+    intent: Map clients, facilities, devices and endpoints
+    question: How do I get the full instance tree of clients, facilities, devices and endpoints?
+  - id: getInstanceDetails
+    intent: Get instance details as flat lists (deprecated)
+    question: Is the flat instance details call still supported?
+  phrasing_ops: 2
   slug: cloudstudioiot-instance-api
 - baseURL: https://gear.cloud.studio
   baseurl_source: declared
@@ -291,11 +343,11 @@ common:
   type: DataProcessing
   url: privacy/cloudstudioiot-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cloudstudioiot/gear-api-skill
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://cloudstudioiot.com/.well-known/agent-skills/index.json
 created: '2026-10-05'
@@ -304,10 +356,10 @@ finops:
 - has_sources: true
   method: derived
   name: Cloud Studio IoT Finops
-  primary_unit: seat
+  primary_unit: ''
   service_category: ''
   slug: cloudstudioiot-finops
-  template: false
+  template: true
 image: https://cloudstudioiot.com/og?title=Industrial+AI+Software+for+IoT&subtitle=Industrial+AI+software+on+your+IoT+platform%3A+an+AI+Copilot+that+answers+questions+about+your+real-time+telemetry%2C+under+your+own%E2%80%A6
 json_schemas:
 - name: Alarm
@@ -356,7 +408,7 @@ plans:
 - name: Cloud Studio IoT Price Estimates
   plan_count: 0
   slug: cloudstudioiot-price-estimates
-random_paper: 19
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -372,14 +424,14 @@ rules:
   slug: cloudstudioiot-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 61.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 1.91
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 27.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -387,25 +439,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.82
+    base: 60.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.08
+    uncapped: 61.74
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 73.8
+    artifact_dirs: 36
+    catalog_earned: 70.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 41.3
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: -1.4
   facets:
-    access_clarity: 68.1
+    access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 73.8
     developer_ergonomics: 55.8
     discoverability: 88.3
     operational_transparency: 54.8
-  previous_composite: 64.1
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -421,9 +473,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

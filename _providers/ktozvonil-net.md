@@ -20,7 +20,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-12-12'
+  score: 45.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -180,7 +184,7 @@ common:
   type: TermsOfService
   url: https://ktozvonil.net/rules
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://ktozvonil.net/.well-known/agent-skills/index.json
 created: '2026-11-14'
@@ -222,7 +226,7 @@ overview: 'Кто звонил? publishes 1 API contract, indexed on the [APIs.i
 
 
   Кто звонил?''s developer surface includes engineering blog, authentication, documentation, and 19 more developer resources.'
-random_paper: 8
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -238,14 +242,14 @@ rules:
   slug: ktozvonil-net-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 37.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.69
+      contribution: -0.22
       facet: regulatory
       mean: 20.4
-      score: 15.8
+      score: 18.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -255,15 +259,15 @@ score:
       weight: 0.1
     base: 37.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.55
+    uncapped: 37.02
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.4
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
@@ -277,7 +281,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.4
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,9 +296,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 15.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

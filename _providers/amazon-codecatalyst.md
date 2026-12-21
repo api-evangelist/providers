@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 2
@@ -62,36 +66,128 @@ apis:
   baseurl_source: declared
   description: The Session API from Amazon CodeCatalyst — 1 operation(s) for session.
   name: Amazon CodeCatalyst Session API
+  phrasing_intents:
+  - id: VerifySession
+    intent: Check my CodeCatalyst login session
+    question: Is my CodeCatalyst session still valid?
+  - id: ListDevEnvironmentSessions
+    intent: List active sessions on a dev environment
+    question: Which users are currently connected to my dev environment?
+  - id: StartDevEnvironmentSession
+    intent: Start a session on a dev environment
+    question: How do I open a new session on a dev environment?
+  - id: StopDevEnvironmentSession
+    intent: Stop a session on a dev environment
+    question: How do I end a session on a dev environment?
+  phrasing_ops: 4
   slug: amazon-codecatalyst-session-api
 - baseURL: https://codecatalyst.global.api.aws
   baseurl_source: declared
   description: The Spaces API from Amazon CodeCatalyst — 18 operation(s) for spaces.
   name: Amazon CodeCatalyst Spaces API
+  phrasing_intents:
+  - id: GetSpace
+    intent: Get a CodeCatalyst space
+    question: What are the details of a CodeCatalyst space?
+  - id: UpdateSpace
+    intent: Update a CodeCatalyst space
+    question: Can I change the description of a CodeCatalyst space?
+  - id: DeleteSpace
+    intent: Delete a CodeCatalyst space
+    question: How do I delete a CodeCatalyst space?
+  - id: ListSpaces
+    intent: List spaces in CodeCatalyst
+    question: How do I list the developer spaces in my account?
+  - id: ListDevEnvironmentSessions
+    intent: List active sessions of a Dev Environment
+    question: Which users are currently connected to a Dev Environment?
+  - id: StartDevEnvironmentSession
+    intent: Start a session on a Dev Environment
+    question: How do I open a new session on a Dev Environment?
+  - id: StopDevEnvironmentSession
+    intent: Stop a Dev Environment session
+    question: How do I end a user's session on a Dev Environment?
+  - id: ListDevEnvironments
+    intent: List Dev Environments in a project
+    question: What Dev Environments exist in a project?
+  phrasing_ops: 28
   slug: amazon-codecatalyst-spaces-api
 - baseURL: https://codecatalyst.global.api.aws
   baseurl_source: declared
   description: The Codecatalyst Devenvironments API from Amazon CodeCatalyst — 3 operation(s) for codecatalyst devenvironments.
   name: Amazon CodeCatalyst Codecatalyst Devenvironments API
+  phrasing_intents:
+  - id: ListDevEnvironments
+    intent: List a project's dev environments
+    question: Which development environments exist in my CodeCatalyst project?
+  - id: CreateDevEnvironment
+    intent: Create a dev environment
+    question: How do I spin up a new development environment in a project?
+  - id: GetDevEnvironment
+    intent: Get a dev environment
+    question: What instance type and IDE is a particular dev environment using?
+  - id: UpdateDevEnvironment
+    intent: Update a dev environment
+    question: Can I change the instance type of a running dev environment?
+  - id: DeleteDevEnvironment
+    intent: Delete a dev environment
+    question: How do I tear down a dev environment I no longer need?
+  phrasing_ops: 5
   slug: amazon-codecatalyst-devenvironments-api
 - baseURL: https://codecatalyst.global.api.aws
   baseurl_source: declared
   description: The Codecatalyst Operations API from Amazon CodeCatalyst — 9 operation(s) for codecatalyst operations.
   name: Amazon CodeCatalyst Codecatalyst Operations API
+  phrasing_intents:
+  - id: GetWorkflow
+    intent: Get a workflow in a project
+    question: How do I see the details of one workflow in a CodeCatalyst project?
+  - id: ListWorkflows
+    intent: List workflows in a project
+    question: Which workflows are defined in a CodeCatalyst project?
+  phrasing_ops: 2
   slug: amazon-codecatalyst-operations-api
 - baseURL: https://codecatalyst.global.api.aws
   baseurl_source: declared
   description: The Codecatalyst Workflowruns API from Amazon CodeCatalyst — 2 operation(s) for codecatalyst workflowruns.
   name: Amazon CodeCatalyst Codecatalyst Workflowruns API
+  phrasing_intents:
+  - id: StartWorkflowRun
+    intent: Start a workflow run
+    question: How do I kick off a CodeCatalyst workflow run?
+  - id: ListWorkflowRuns
+    intent: List a workflow's runs
+    question: Which runs have been executed for a workflow?
+  - id: GetWorkflowRun
+    intent: Get a workflow run
+    question: What status and logs does one workflow run have?
+  phrasing_ops: 3
   slug: amazon-codecatalyst-workflowruns-api
 - baseURL: http://codecatalyst.global.api.aws
   baseurl_source: declared
   description: The Access Tokens API from Amazon CodeCatalyst — 2 operation(s) for access tokens.
   name: Amazon CodeCatalyst Access Tokens API
+  phrasing_intents:
+  - id: CreateAccessToken
+    intent: Create a personal access token
+    question: How do I generate a personal access token for my IDE?
+  - id: ListAccessTokens
+    intent: List my personal access tokens
+    question: Which personal access tokens have I created?
+  - id: DeleteAccessToken
+    intent: Delete a personal access token
+    question: How do I revoke a personal access token I no longer use?
+  phrasing_ops: 3
   slug: amazon-codecatalyst-access-tokens-api
 - baseURL: http://codecatalyst.global.api.aws
   baseurl_source: declared
   description: The User Details API from Amazon CodeCatalyst — 1 operation(s) for user details.
   name: Amazon CodeCatalyst User Details API
+  phrasing_intents:
+  - id: GetUserDetails
+    intent: Get a user's details
+    question: What details are stored for a user in CodeCatalyst?
+  phrasing_ops: 1
   slug: amazon-codecatalyst-user-details-api
 artifact_total: 479
 collections:
@@ -213,7 +309,7 @@ common:
   url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: other
   href: https://artifacts.apis.io/amazon-codecatalyst/capabilities/amazon-codecatalyst-capability-edges.yml
-  title: ''
+  title: Amazon CodeCatalyst Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-codecatalyst-capability-edges.yml
 - group: company
@@ -1789,10 +1885,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1802,7 +1898,7 @@ score:
       weight: 0.1
     base: 69.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.15
+    uncapped: 72.2
   coverage:
     artifact_dirs: 46
     catalog_earned: 92.0
@@ -1810,7 +1906,7 @@ score:
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
@@ -1818,7 +1914,7 @@ score:
     developer_ergonomics: 64.0
     discoverability: 80.4
     operational_transparency: 69.0
-  previous_composite: 72.3
+  previous_composite: 72.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1833,9 +1929,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

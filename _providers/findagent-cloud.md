@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'FindAgent API as documented publicly: 6 operations. Contract generated from the documentation by API Evangelist (2026-11-08); not the provider''s own document.'
@@ -53,7 +57,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/findagent-cloud/capabilities/findagent-cloud-capability-edges.yml
-  title: ''
+  title: FindAgent Business Capability Map
   type: CapabilityMap
   url: capabilities/findagent-cloud-capability-edges.yml
 - group: commercial
@@ -212,7 +216,7 @@ plans:
 - name: FindAgent Plans Pricing
   plan_count: 5
   slug: findagent-cloud-plans-pricing
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -228,18 +232,18 @@ rules:
   slug: findagent-cloud-rules
 score:
   band: thin
-  composite: 38.0
+  composite: 38.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 29.8
       weight: 0.15
     base: 36.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.04
+    uncapped: 38.28
   coverage:
     artifact_dirs: 21
     catalog_earned: 66.8
@@ -255,7 +259,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 37.7
+  previous_composite: 38.0
   provenance:
     conformance: derived
     contracts:
@@ -269,9 +273,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -132,15 +136,15 @@ common:
   url: https://kimetsu.dev/docs/changelog/
 - group: operate
   href: https://artifacts.apis.io/kimetsu-dev/changelog/kimetsu-dev-changelog.yml
-  title: ''
+  title: Structured recent entries
   type: ChangeLog
   url: changelog/kimetsu-dev-changelog.yml
 - group: commercial
-  title: ''
+  title: MIT OR Apache-2.0 (LICENSE-MIT / LICENSE-APACHE)
   type: License
   url: https://github.com/RodCor/kimetsu/blob/main/LICENSE-MIT
 - group: auth
-  title: ''
+  title: Security policy (private GitHub advisory reporting; agent gateway threat model)
   type: Security
   url: https://github.com/RodCor/kimetsu.dev/blob/main/SECURITY.md
 - group: other
@@ -153,7 +157,7 @@ common:
   type: LLMsTxt
   url: llms/kimetsu-dev-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://kimetsu.dev/llms.txt
 - group: agent
@@ -163,7 +167,7 @@ common:
   url: well-known/kimetsu-dev-well-known.yml
 - group: docs
   href: https://artifacts.apis.io/kimetsu-dev/json-schema/kimetsu-dev-well-known-agent-directory-v1.schema.json
-  title: ''
+  title: well-known-agent-directory-v1 (/.well-known/kimetsu-agents.json)
   type: JSONSchema
   url: json-schema/kimetsu-dev-well-known-agent-directory-v1.schema.json
 - group: other
@@ -203,7 +207,7 @@ common:
   url: packages/kimetsu-dev-packages.yml
 - group: build
   href: https://artifacts.apis.io/kimetsu-dev/packages/kimetsu-dev-packages.yml
-  title: ''
+  title: '@kimetsu-ai/sdk (TypeScript) and kimetsu (Python) clients for Kimetsu Remote'
   type: SDKs
   url: packages/kimetsu-dev-packages.yml
 - group: build
@@ -343,14 +347,14 @@ rules:
   slug: kimetsu-dev-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 49.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -360,7 +364,7 @@ score:
       weight: 0.1
     base: 49.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.67
+    uncapped: 49.82
   coverage:
     artifact_dirs: 37
     catalog_earned: 53.9
@@ -376,7 +380,7 @@ score:
     developer_ergonomics: 76.7
     discoverability: 63.3
     operational_transparency: 57.1
-  previous_composite: 49.6
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -392,9 +396,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

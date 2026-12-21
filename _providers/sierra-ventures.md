@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: Sierra Ventures
 nav: Providers
 network: true
-random_paper: 15
+random_paper: 23
 slug: sierra-ventures
 tags:
 - Venture Capital

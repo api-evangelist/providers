@@ -28,118 +28,122 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
 - group: company
-  title: ''
+  title: Too Good To Go
   type: Website
   url: https://www.toogoodtogo.com/en-us
 - group: start
-  title: ''
+  title: MyStore partner portal login
   type: Login
   url: https://store.toogoodtogo.com/
 - group: operate
-  title: ''
+  title: Too Good To Go status page
   type: StatusPage
   url: https://status.toogoodtogo.com/
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/security/too-good-to-go-trust-center.yml
-  title: ''
+  title: Trust center — SOC 2 Type 2, PCI DSS v4.0.1
   type: TrustCenter
   url: security/too-good-to-go-trust-center.yml
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/security/too-good-to-go-trust-center.yml
-  title: ''
+  title: Published certifications (SOC 2 Type 2, PCI DSS v4.0.1)
   type: Compliance
   url: security/too-good-to-go-trust-center.yml
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/security/too-good-to-go-vulnerability-disclosure.yml
-  title: ''
+  title: Security vulnerability disclosure
   type: Security
   url: security/too-good-to-go-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/security/too-good-to-go-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability disclosure profile
   type: VulnerabilityDisclosure
   url: security/too-good-to-go-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/security/too-good-to-go-domain-security.yml
-  title: ''
+  title: Domain security posture
   type: DomainSecurity
   url: security/too-good-to-go-domain-security.yml
 - group: commercial
-  title: ''
+  title: Terms and conditions for using the app
   type: TermsOfService
   url: https://www.toogoodtogo.com/en-gb/terms-and-conditions-using-the-app
 - group: commercial
-  title: ''
+  title: Privacy policy
   type: PrivacyPolicy
   url: https://www.toogoodtogo.com/en-us/privacy-policy
 - group: agent
   href: https://artifacts.apis.io/too-good-to-go/well-known/too-good-to-go-well-known.yml
-  title: ''
+  title: Well-known document probe
   type: WellKnown
   url: well-known/too-good-to-go-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/too-good-to-go/well-known/too-good-to-go-security.txt
-  title: ''
+  title: security.txt (RFC 9116)
   type: SecurityTxt
   url: well-known/too-good-to-go-security.txt
 - group: design
   href: https://artifacts.apis.io/too-good-to-go/lifecycle/too-good-to-go-lifecycle.yml
-  title: ''
+  title: Lifecycle and operational posture
   type: Lifecycle
   url: lifecycle/too-good-to-go-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/too-good-to-go/conformance/too-good-to-go-conformance.yml
-  title: ''
+  title: Standards conformance
   type: Conformance
   url: conformance/too-good-to-go-conformance.yml
 - group: design
   href: https://artifacts.apis.io/too-good-to-go/errors/too-good-to-go-problem-types.yml
-  title: ''
+  title: Observed error envelopes
   type: ErrorCatalog
   url: errors/too-good-to-go-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/too-good-to-go/conventions/too-good-to-go-conventions.yml
-  title: ''
+  title: API conventions and reversibility
   type: Conventions
   url: conventions/too-good-to-go-conventions.yml
 - group: build
   href: https://artifacts.apis.io/too-good-to-go/packages/too-good-to-go-packages.yml
-  title: ''
+  title: Client packages (no first-party SDK)
   type: Packages
   url: packages/too-good-to-go-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/too-good-to-go/plans/too-good-to-go-plans-pricing.yml
-  title: ''
+  title: Plans and pricing
   type: Plans
   url: plans/too-good-to-go-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/too-good-to-go/rate-limits/too-good-to-go-rate-limits.yml
-  title: ''
+  title: Rate limits
   type: RateLimits
   url: rate-limits/too-good-to-go-rate-limits.yml
 - group: agent
   href: https://artifacts.apis.io/too-good-to-go/llms/too-good-to-go-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/too-good-to-go-llms.txt
 - group: commercial
@@ -192,25 +196,25 @@ plans:
 - name: Too Good To Go Plans Pricing
   plan_count: 0
   slug: too-good-to-go-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Too Good To Go Rate Limits
   slug: too-good-to-go-rate-limits
 score:
   band: emerging
-  composite: 22.4
+  composite: 22.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.84
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 27.4
       weight: 0.15
     base: 20.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.39
+    uncapped: 22.67
   coverage:
     artifact_dirs: 17
     catalog_earned: 27.0
@@ -218,7 +222,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
@@ -240,12 +244,16 @@ score:
     mcp: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

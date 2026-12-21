@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for Mimiq AI platform, documented at the Guides page.
@@ -182,7 +186,7 @@ plans:
 - name: Mimiq AI Plans Pricing
   plan_count: 5
   slug: mimiqai-com-plans-pricing
-random_paper: 15
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 72
@@ -198,18 +202,18 @@ rules:
   slug: mimiqai-com-rules
 score:
   band: thin
-  composite: 37.6
+  composite: 37.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.55
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 32.1
       weight: 0.15
     base: 34.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.6
+    uncapped: 37.51
   coverage:
     artifact_dirs: 15
     catalog_earned: 49.8
@@ -231,7 +235,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.7
+  previous_composite: 37.6
   provenance:
     conformance: derived
     contracts:
@@ -246,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

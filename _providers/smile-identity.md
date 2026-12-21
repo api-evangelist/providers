@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-12-12'
+  score: 29.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -59,62 +63,131 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Smile Identity — 1 operation(s) for authentication.
   name: Smile Identity Authentication API
+  phrasing_intents:
+  - id: getV3Token
+    intent: Get a short-lived JWT for v3 API calls
+    question: How do I get a JWT to authenticate my v3 API requests?
+  phrasing_ops: 1
   slug: smile-identity-authentication-api
 - baseURL: https://api.smileidentity.com
   baseurl_source: declared
   description: The Biometric Authentication API from Smile Identity — 1 operation(s) for biometric authentication.
   name: Smile Identity Biometric Authentication API
+  phrasing_intents:
+  - id: v3BiometricAuthentication
+    intent: Authenticate a user's selfie biometrically
+    question: How do I verify a user by comparing a selfie to their enrolled image?
+  phrasing_ops: 1
   slug: smile-identity-biometric-authentication-api
 - baseURL: https://api.smileidentity.com
   baseurl_source: declared
   description: The Biometric Enrollment API from Smile Identity — 1 operation(s) for biometric enrollment.
   name: Smile Identity Biometric Enrollment API
+  phrasing_intents:
+  - id: v3BiometricEnrollment
+    intent: Enroll a user's biometric selfie
+    question: How do I enroll a user's selfie for future biometric authentication?
+  phrasing_ops: 1
   slug: smile-identity-biometric-enrollment-api
 - baseURL: https://api.smileidentity.com
   baseurl_source: declared
   description: The Biometric KYC API from Smile Identity — 1 operation(s) for biometric kyc.
   name: Smile Identity Biometric KYC API
+  phrasing_intents:
+  - id: v3BiometricKycEntry
+    intent: Submit a biometric KYC verification
+    question: How do I verify a customer's identity with a selfie and liveness check?
+  phrasing_ops: 1
   slug: smile-identity-biometric-kyc-api
 - baseURL: https://api.smileidentity.com
   baseurl_source: declared
   description: The Callback Replay API from Smile Identity — 1 operation(s) for callback replay.
   name: Smile Identity Callback Replay API
+  phrasing_intents:
+  - id: replayCallback
+    intent: Replay a verification callback
+    question: How do I resend the callback for a completed verification?
+  phrasing_ops: 1
   slug: smile-identity-callback-replay-api
 - baseURL: https://api.smileidentity.com
   baseurl_source: declared
   description: The Document Verification API from Smile Identity — 1 operation(s) for document verification.
   name: Smile Identity Document Verification API
+  phrasing_intents:
+  - id: v3DocumentVerificationEntry
+    intent: Verify a user's identity with a selfie and ID
+    question: How do I verify a user's identity by comparing their selfie to their ID photo?
+  phrasing_ops: 1
   slug: smile-identity-document-verification-api
 - baseURL: https://api.smileidentity.com
   baseurl_source: declared
   description: The Enhanced Document Verification API from Smile Identity — 1 operation(s) for enhanced document verification.
   name: Smile Identity Enhanced Document Verification API
+  phrasing_intents:
+  - id: v3EnhancedDocumentVerificationEntry
+    intent: Verify a user's identity with a selfie and ID
+    question: How do I verify a customer's identity by comparing their selfie to their ID photo?
+  phrasing_ops: 1
   slug: smile-identity-enhanced-document-verification-api
 - baseURL: https://api.smileidentity.com
   baseurl_source: declared
   description: The Enhanced KYC API from Smile Identity — 1 operation(s) for enhanced kyc.
   name: Smile Identity Enhanced KYC API
+  phrasing_intents:
+  - id: submitEnhancedKyc
+    intent: Submit an Enhanced KYC verification
+    question: How do I verify a user's national ID against the ID authority?
+  phrasing_ops: 1
   slug: smile-identity-enhanced-kyc-api
 - baseURL: https://api.smileidentity.com
   baseurl_source: declared
   conformant_ops: 3
   description: The Services API from Smile Identity — 4 operation(s) for services.
   name: Smile Identity Services API
+  phrasing_intents:
+  - id: getBankCodes
+    intent: List bank codes for account verification
+    question: Which bank codes can I use for bank-account-based identity verification?
+  - id: getSupportedIdTypes
+    intent: List KYC ID types and their fields
+    question: What ID types can I verify a customer with, and what fields does each need?
+  - id: getIdStatus
+    intent: Check availability of an ID type in a country
+    question: Is the BVN ID type currently available in Nigeria?
+  - id: getSupportedDocuments
+    intent: List supported identity documents
+    question: Which documents can I verify a customer's identity with?
+  phrasing_ops: 4
   slug: smile-identity-services-api
 - baseURL: https://api.smileidentity.com
   baseurl_source: declared
   description: The Smart Selfie Compare API from Smile Identity — 1 operation(s) for smart selfie compare.
   name: Smile Identity Smart Selfie Compare API
+  phrasing_intents:
+  - id: v3SmartSelfieCompare
+    intent: Compare a selfie against an ID photo
+    question: How do I verify a customer's face matches their ID photo?
+  phrasing_ops: 1
   slug: smile-identity-smart-selfie-compare-api
 - baseURL: https://api.smileidentity.com
   baseurl_source: declared
   description: The Users API from Smile Identity — 1 operation(s) for users.
   name: Smile Identity Users API
+  phrasing_intents:
+  - id: reportUserFraud
+    intent: Flag or clear a user as fraudulent
+    question: How do I mark a user as fraudulent after a fake account is caught?
+  phrasing_ops: 1
   slug: smile-identity-users-api
 - baseURL: https://api.smileidentity.com
   baseurl_source: declared
   description: The Verification Status API from Smile Identity — 1 operation(s) for verification status.
   name: Smile Identity Verification Status API
+  phrasing_intents:
+  - id: getVerificationStatus
+    intent: Check a verification job's status
+    question: Has my verification job finished processing?
+  phrasing_ops: 1
   slug: smile-identity-verification-status-api
 artifact_total: 33
 asyncapis:
@@ -161,7 +234,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/smile-identity/capabilities/smile-identity-capability-edges.yml
-  title: ''
+  title: Smile Identity Business Capability Map
   type: CapabilityMap
   url: capabilities/smile-identity-capability-edges.yml
 - group: other
@@ -325,7 +398,7 @@ overview: 'Smile Identity publishes 1 API contract, indexed on the [APIs.io](htt
 
 
   Smile Identity''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, changelog, and 26 more developer resources.'
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: provider
   effective_rule_count: 42
@@ -341,14 +414,14 @@ rules:
   slug: smile-identity-api-reference-spectral-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.0
+      contribution: 0.18
       facet: regulatory
       mean: 17.9
-      score: 17.9
+      score: 19.1
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -358,15 +431,15 @@ score:
       weight: 0.1
     base: 45.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.51
+    uncapped: 47.69
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 52.0
     catalog_earned_first_party: 15.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 25.5
     contract_governance: 50.0
@@ -379,7 +452,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 47.7
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -395,9 +468,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

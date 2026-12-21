@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.6
-  scored_at: '2026-12-12'
+  score: 59.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -353,7 +357,7 @@ artifact_total: 42
 common:
 - group: other
   href: https://artifacts.apis.io/politicalcomms-com/capabilities/politicalcomms-com-capability-edges.yml
-  title: ''
+  title: politicalcomms-com Business Capability Map
   type: CapabilityMap
   url: capabilities/politicalcomms-com-capability-edges.yml
 - group: agent
@@ -581,15 +585,15 @@ common:
   type: DataLicense
   url: data-license/politicalcomms-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://politicalcomms.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.politicalcomms.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.politicalcomms.com/.well-known/skills/index.json
 created: '2026-10-30'
@@ -659,7 +663,7 @@ plans:
 - name: politicalcomms-com Plans Pricing
   plan_count: 4
   slug: politicalcomms-com-plans-pricing
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: politicalcomms-com Rate Limits
@@ -679,14 +683,14 @@ rules:
   slug: politicalcomms-com-rules
 score:
   band: exemplar
-  composite: 72.5
+  composite: 72.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.44
+      contribution: 1.65
       facet: regulatory
       mean: 20.4
-      score: 30.0
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -696,7 +700,7 @@ score:
       weight: 0.1
     base: 70.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.48
+    uncapped: 72.69
   coverage:
     artifact_dirs: 49
     catalog_earned: 82.8
@@ -704,7 +708,7 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -718,7 +722,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 76.6
+  previous_composite: 72.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -734,9 +738,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

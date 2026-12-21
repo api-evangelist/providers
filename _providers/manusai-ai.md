@@ -11,6 +11,6 @@ layout: provider
 name: manusai-ai
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 37
 slug: manusai-ai
 ---

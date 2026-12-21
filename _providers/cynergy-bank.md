@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -200,7 +204,7 @@ artifact_total: 36
 common:
 - group: other
   href: https://artifacts.apis.io/cynergy-bank/capabilities/cynergy-bank-capability-edges.yml
-  title: ''
+  title: Cynergy Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/cynergy-bank-capability-edges.yml
 - group: other
@@ -359,7 +363,7 @@ overview: 'Cynergy Bank publishes 3 API contracts, indexed on the [APIs.io](http
 
 
   Cynergy Bank''s developer surface includes authentication, documentation, support, and 28 more developer resources.'
-random_paper: 22
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -380,14 +384,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 29.3
+  composite: 29.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.67
+      contribution: 1.83
       facet: regulatory
       mean: 20.4
-      score: 31.5
+      score: 32.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -397,7 +401,7 @@ score:
       weight: 0.1
     base: 28.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.34
+    uncapped: 29.51
   coverage:
     artifact_dirs: 25
     catalog_earned: 39.5
@@ -405,7 +409,7 @@ score:
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.2
   facets:
     access_clarity: 12.8
     contract_governance: 18.2
@@ -421,7 +425,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 37.8
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -439,14 +443,18 @@ score:
       standard: eidas
     - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: obie
+    - jurisdiction: UK
+      standard: uk-open-banking
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 31.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 32.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -459,7 +467,7 @@ security:
 - kind: domain-security
   name: Cynergy Bank Domain Security
   slug: cynergy-bank-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
 - name: Access Cynergy Bank account & transaction information

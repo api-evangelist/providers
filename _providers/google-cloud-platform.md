@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 0
@@ -555,7 +559,7 @@ arazzos:
 - description: Find an organization, list its folders, then list the projects directly under it.
   name: Google Cloud Platform Walk Resource Hierarchy
   slug: google-cloud-platform-walk-resource-hierarchy-workflow
-artifact_total: 272
+artifact_total: 277
 collections:
 - collection_type: postman
   name: Google Cloud Platform Google Cloud Resource Manager API
@@ -665,7 +669,7 @@ common:
   url: https://cloud.google.com/cpp/docs/reference/gkehub/2.19.0
 - group: other
   href: https://artifacts.apis.io/google-cloud-platform/capabilities/google-cloud-platform-capability-edges.yml
-  title: ''
+  title: Google Cloud Platform Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-platform-capability-edges.yml
 - group: commercial
@@ -814,112 +818,112 @@ common:
   url: https://www.postman.com/kinlaneapi/google-cloud-platform/overview
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-audit-folder-and-projects-workflow.yml
-  title: ''
+  title: Google Cloud Platform Audit Folder and Projects
   type: Arazzo
   url: arazzo/google-cloud-platform-audit-folder-and-projects-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-bind-tag-to-project-workflow.yml
-  title: ''
+  title: Google Cloud Platform Bind Tag to Project
   type: Arazzo
   url: arazzo/google-cloud-platform-bind-tag-to-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-copy-project-iam-policy-workflow.yml
-  title: ''
+  title: Google Cloud Platform Copy Project IAM Policy
   type: Arazzo
   url: arazzo/google-cloud-platform-copy-project-iam-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-create-folder-and-poll-workflow.yml
-  title: ''
+  title: Google Cloud Platform Create Folder and Poll Operation
   type: Arazzo
   url: arazzo/google-cloud-platform-create-folder-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-create-project-and-poll-workflow.yml
-  title: ''
+  title: Google Cloud Platform Create Project and Poll Operation
   type: Arazzo
   url: arazzo/google-cloud-platform-create-project-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-create-tag-key-and-value-workflow.yml
-  title: ''
+  title: Google Cloud Platform Create Tag Key and Value
   type: Arazzo
   url: arazzo/google-cloud-platform-create-tag-key-and-value-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-delete-and-restore-folder-workflow.yml
-  title: ''
+  title: Google Cloud Platform Delete and Restore Folder
   type: Arazzo
   url: arazzo/google-cloud-platform-delete-and-restore-folder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-delete-and-restore-project-workflow.yml
-  title: ''
+  title: Google Cloud Platform Delete and Restore Project
   type: Arazzo
   url: arazzo/google-cloud-platform-delete-and-restore-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-delete-empty-folder-workflow.yml
-  title: ''
+  title: Google Cloud Platform Delete Empty Folder
   type: Arazzo
   url: arazzo/google-cloud-platform-delete-empty-folder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-inspect-organization-access-workflow.yml
-  title: ''
+  title: Google Cloud Platform Inspect Organization Access
   type: Arazzo
   url: arazzo/google-cloud-platform-inspect-organization-access-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-inventory-organization-tags-workflow.yml
-  title: ''
+  title: Google Cloud Platform Inventory Organization Tags
   type: Arazzo
   url: arazzo/google-cloud-platform-inventory-organization-tags-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-label-project-and-poll-workflow.yml
-  title: ''
+  title: Google Cloud Platform Label Project and Poll Operation
   type: Arazzo
   url: arazzo/google-cloud-platform-label-project-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-move-folder-and-poll-workflow.yml
-  title: ''
+  title: Google Cloud Platform Move Folder and Poll Operation
   type: Arazzo
   url: arazzo/google-cloud-platform-move-folder-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-provision-folder-with-project-workflow.yml
-  title: ''
+  title: Google Cloud Platform Provision Folder with Project
   type: Arazzo
   url: arazzo/google-cloud-platform-provision-folder-with-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-rename-folder-and-poll-workflow.yml
-  title: ''
+  title: Google Cloud Platform Rename Folder and Poll Operation
   type: Arazzo
   url: arazzo/google-cloud-platform-rename-folder-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-rename-project-and-poll-workflow.yml
-  title: ''
+  title: Google Cloud Platform Rename Project and Poll Operation
   type: Arazzo
   url: arazzo/google-cloud-platform-rename-project-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-reset-project-iam-policy-workflow.yml
-  title: ''
+  title: Google Cloud Platform Reset Project IAM Policy
   type: Arazzo
   url: arazzo/google-cloud-platform-reset-project-iam-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-review-project-governance-workflow.yml
-  title: ''
+  title: Google Cloud Platform Review Project Governance
   type: Arazzo
   url: arazzo/google-cloud-platform-review-project-governance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-search-and-inspect-project-workflow.yml
-  title: ''
+  title: Google Cloud Platform Search and Inspect Project
   type: Arazzo
   url: arazzo/google-cloud-platform-search-and-inspect-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-update-organization-iam-policy-workflow.yml
-  title: ''
+  title: Google Cloud Platform Update Organization IAM Policy
   type: Arazzo
   url: arazzo/google-cloud-platform-update-organization-iam-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-update-project-iam-policy-workflow.yml
-  title: ''
+  title: Google Cloud Platform Update Project IAM Policy
   type: Arazzo
   url: arazzo/google-cloud-platform-update-project-iam-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/arazzo/google-cloud-platform-walk-resource-hierarchy-workflow.yml
-  title: ''
+  title: Google Cloud Platform Walk Resource Hierarchy
   type: Arazzo
   url: arazzo/google-cloud-platform-walk-resource-hierarchy-workflow.yml
 - group: start
@@ -1019,6 +1023,10 @@ common:
   title: ''
   type: SpectralRules
   url: rules/google-cloud-platform-spectral-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-platform/terms/google-cloud-platform-terms-of-service.yml
   title: ''
@@ -1055,95 +1063,95 @@ common:
   type: DataLicense
   url: data-license/google-cloud-platform-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/knowledge-compiler
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/bigquery-data-analytics-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/alloydb-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/conversational-insights-devkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/alloydb-omni-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/generative-ai
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/data-agent-kit-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/race-condition
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/sre-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/BigQuery-Agent-Analytics-SDK
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/cortex-framework
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/agent-substrate-workshop
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/apf
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/google-secops-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/BigQuery-Agent-Analytics-Plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/genmedia-creative-studio
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/vertex-ai-samples
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/cluster-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/genai-factory
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/cxas-scrapi
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/evalbench
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/gemini-cloud-assist-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/googlecloudplatform/db-context-enrichment
 created: '2024-01-15'
@@ -1334,6 +1342,18 @@ finops:
   service_category: ''
   slug: google-cloud-platform-finops
   template: true
+image: https://cloud.google.com/_static/cloud/images/social-icon-google-cloud-1200-630.png
+integrations:
+- description: Provision and manage GCP infrastructure as code using the Google Cloud Terraform provider.
+  name: Terraform
+- description: Deploy containerized applications to Google Kubernetes Engine with native Kubernetes integration.
+  name: Kubernetes
+- description: Integrate with GitHub for source code management, CI/CD triggers, and code deployment.
+  name: GitHub
+- description: Monitor GCP resources and applications with Datadog's native integration.
+  name: Datadog
+- description: Receive GCP alerts and notifications directly in Slack channels.
+  name: Slack
 json_schemas:
 - name: Binding
   property_count: 2
@@ -1762,12 +1782,12 @@ overview: 'Google Cloud Platform publishes 31 API contracts, indexed on the [API
   The Google Cloud Platform catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Cloud Platform''s developer surface includes API reference, authentication, changelog, CLI, sandbox, developer portal, documentation, and 116 more developer resources.'
+  Google Cloud Platform''s developer surface includes API reference, authentication, changelog, CLI, sandbox, developer portal, documentation, and 117 more developer resources.'
 plans:
 - name: Google Cloud Platform Plans Pricing
   plan_count: 0
   slug: google-cloud-platform-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 7
   name: Google Cloud Platform Rate Limits
@@ -1815,14 +1835,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.6
+  composite: 69.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1830,25 +1850,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.8
+    base: 65.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.59
+    uncapped: 69.04
   coverage:
     artifact_dirs: 55
-    catalog_earned: 53.0
+    catalog_earned: 55.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.0
+    catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
     contract_quality: 73.7
     developer_ergonomics: 84.3
-    discoverability: 61.7
+    discoverability: 65.0
     operational_transparency: 61.9
-  previous_composite: 68.8
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1864,9 +1884,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

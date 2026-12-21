@@ -37,7 +37,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/energyauditcost-co-uk/capabilities/energyauditcost-co-uk-capability-edges.yml
-  title: ''
+  title: Energy Audit Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/energyauditcost-co-uk-capability-edges.yml
 - group: agent
@@ -179,7 +179,7 @@ overview: 'Energy Audit Cost publishes 1 API contract, indexed on the [APIs.io](
 
 
   Energy Audit Cost''s developer surface includes authentication, support, and 24 more developer resources.'
-random_paper: 22
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 89

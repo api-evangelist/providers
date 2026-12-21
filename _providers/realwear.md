@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -59,7 +63,7 @@ common:
   type: Documentation
   url: https://developer.ari-os.com/device_docs/docs/Basics/intro
 - group: docs
-  title: ''
+  title: WearHF Directive Reference
   type: APIReference
   url: https://developer.ari-os.com/device_docs/docs/wear-ml/embedded-api
 - group: start
@@ -83,12 +87,12 @@ common:
   type: PrivacyPolicy
   url: https://developer.ari-os.com/ari/privacy
 - group: operate
-  title: ''
+  title: Ari Changelog
   type: ChangeLog
   url: https://developer.ari-os.com/ari/changelog
 - group: operate
   href: https://artifacts.apis.io/realwear/changelog/realwear-changelog.yml
-  title: ''
+  title: Ari Changelog (artifact)
   type: ChangeLog
   url: changelog/realwear-changelog.yml
 - group: agent
@@ -126,18 +130,18 @@ overview: 'RealWear is profiled on the [APIs.io](https://apis.io/) network. Tagg
 random_paper: 11
 score:
   band: emerging
-  composite: 17.3
+  composite: 17.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.1
+      contribution: -1.63
       facet: regulatory
       mean: 17.9
-      score: 3.9
+      score: 7.0
       weight: 0.15
     base: 19.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.31
+    uncapped: 17.78
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -145,7 +149,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.5
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
@@ -153,16 +157,16 @@ score:
     developer_ergonomics: 44.2
     discoverability: 55.4
     operational_transparency: 19.0
-  previous_composite: 17.5
+  previous_composite: 17.3
   provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 3.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

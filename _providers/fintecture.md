@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -397,7 +401,7 @@ common:
   url: https://www.fintecture.com/
 - group: other
   href: https://artifacts.apis.io/fintecture/capabilities/fintecture-capability-edges.yml
-  title: ''
+  title: Fintecture Business Capability Map
   type: CapabilityMap
   url: capabilities/fintecture-capability-edges.yml
 - group: agent
@@ -421,67 +425,67 @@ common:
   url: https://www.postman.com/kinlaneapi/fintecture/overview
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-account-holders-identity-workflow.yml
-  title: ''
+  title: Fintecture Account Holders and Identity Verification
   type: Arazzo
   url: arazzo/fintecture-account-holders-identity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-connect-accounts-transactions-workflow.yml
-  title: ''
+  title: Fintecture Connect, List Accounts, and Pull Transactions
   type: Arazzo
   url: arazzo/fintecture-connect-accounts-transactions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-customer-onboard-payment-workflow.yml
-  title: ''
+  title: Fintecture Onboard Customer and Initiate Payment
   type: Arazzo
   url: arazzo/fintecture-customer-onboard-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-customer-verification-poll-workflow.yml
-  title: ''
+  title: Fintecture Customer Verification with Polling
   type: Arazzo
   url: arazzo/fintecture-customer-verification-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-decoupled-auth-accounts-workflow.yml
-  title: ''
+  title: Fintecture Decoupled Authentication then List Accounts
   type: Arazzo
   url: arazzo/fintecture-decoupled-auth-accounts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-list-providers-initiate-payment-workflow.yml
-  title: ''
+  title: Fintecture List Providers and Initiate Payment
   type: Arazzo
   url: arazzo/fintecture-list-providers-initiate-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-payment-refund-workflow.yml
-  title: ''
+  title: Fintecture Refund a Completed Payment
   type: Arazzo
   url: arazzo/fintecture-payment-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-payment-status-poll-workflow.yml
-  title: ''
+  title: Fintecture Create Payment and Poll Status
   type: Arazzo
   url: arazzo/fintecture-payment-status-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-request-to-pay-status-workflow.yml
-  title: ''
+  title: Fintecture Request To Pay and Track Status
   type: Arazzo
   url: arazzo/fintecture-request-to-pay-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-sandbox-test-payment-workflow.yml
-  title: ''
+  title: Fintecture Sandbox Test Payment
   type: Arazzo
   url: arazzo/fintecture-sandbox-test-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-settlement-reconciliation-workflow.yml
-  title: ''
+  title: Fintecture Settlement Reconciliation
   type: Arazzo
   url: arazzo/fintecture-settlement-reconciliation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-token-then-payment-workflow.yml
-  title: ''
+  title: Fintecture Mint Token then Initiate Payment
   type: Arazzo
   url: arazzo/fintecture-token-then-payment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fintecture/arazzo/fintecture-update-payment-communication-workflow.yml
-  title: ''
+  title: Fintecture Update Payment Communication
   type: Arazzo
   url: arazzo/fintecture-update-payment-communication-workflow.yml
 - group: company
@@ -497,7 +501,7 @@ common:
   type: Documentation
   url: https://doc.fintecture.com
 - group: docs
-  title: ''
+  title: API Overview
   type: Documentation
   url: https://doc.fintecture.com/docs/api-overview
 - group: start
@@ -505,19 +509,19 @@ common:
   type: GettingStarted
   url: https://doc.fintecture.com/docs/api-overview
 - group: docs
-  title: ''
+  title: HTTP Signature Guide
   type: Documentation
   url: https://doc.fintecture.com/docs/api-http-signature
 - group: docs
-  title: ''
+  title: Webhooks Guide
   type: Documentation
   url: https://doc.fintecture.com/docs/api-webhooks
 - group: docs
-  title: ''
+  title: Demo Bank Sandbox
   type: Documentation
   url: https://doc.fintecture.com/docs/demo-bank
 - group: docs
-  title: ''
+  title: Testing Payment Flows in Sandbox
   type: Documentation
   url: https://doc.fintecture.com/docs/testing-complete-payment-flows-in-sandbox
 - group: operate
@@ -525,15 +529,15 @@ common:
   type: ChangeLog
   url: https://doc.fintecture.com/changelog
 - group: start
-  title: ''
+  title: Fintecture Console
   type: Signup
   url: https://console.fintecture.com/
 - group: start
-  title: ''
+  title: Sandbox Console
   type: Sandbox
   url: https://console-sandbox.fintecture.com/
 - group: build
-  title: ''
+  title: Postman Collection
   type: Postman
   url: https://doc.fintecture.com/docs/api-take-on-our-postman-collection
 - group: build
@@ -541,49 +545,53 @@ common:
   type: GitHubOrganization
   url: https://github.com/Fintecture
 - group: build
-  title: ''
+  title: JavaScript / TypeScript SDK
   type: SDKs
   url: https://github.com/Fintecture/fintecture-sdk-javascript
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/Fintecture/fintecture-sdk-python
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/Fintecture/fintecture-sdk-php
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/Fintecture/fintecture-sdk-ruby
 - group: build
-  title: ''
+  title: Node.js Express sample app
   type: SampleCode
   url: https://github.com/Fintecture/sample-nodejs
 - group: build
-  title: ''
+  title: Ruby on Rails sample app
   type: SampleCode
   url: https://github.com/Fintecture/sample-ror
 - group: build
-  title: ''
+  title: HTTP Signature Implementation Guide
   type: SampleCode
   url: https://github.com/Fintecture/signature-guide
 - group: build
-  title: ''
+  title: Magento 2 Payment Module
   type: Plugins
   url: https://github.com/Fintecture/magento
 - group: build
-  title: ''
+  title: Magento Hyva Theme Module
   type: Plugins
   url: https://github.com/Fintecture/magento-hyva
 - group: build
-  title: ''
+  title: Magento 1.9 Payment Module
   type: Plugins
   url: https://github.com/Fintecture/magento19
 - group: build
-  title: ''
+  title: Odoo Payment Module
   type: Plugins
   url: https://github.com/Fintecture/odoo
+- group: build
+  title: CMS Integrations (PrestaShop, Magento, Shopify, WordPress, Odoo, Intershop, Oasis)
+  type: Integrations
+  url: https://doc.fintecture.com/docs/cms-overview
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -605,7 +613,7 @@ common:
   type: Regions
   url: ''
 - group: other
-  title: ''
+  title: ACPR — Autorite de Controle Prudentiel et de Resolution
   type: Regulator
   url: https://acpr.banque-france.fr/
 - group: other
@@ -697,12 +705,12 @@ overview: 'Fintecture publishes 5 API contracts, indexed on the [APIs.io](https:
   The Fintecture catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Fintecture''s developer surface includes changelog, sandbox, authentication, developer portal, documentation, getting-started guide, signup flow, and 58 more developer resources.'
+  Fintecture''s developer surface includes changelog, sandbox, authentication, developer portal, documentation, getting-started guide, signup flow, and 59 more developer resources.'
 plans:
 - name: Fintecture Plans Pricing
   plan_count: 9
   slug: fintecture-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Fintecture Rate Limits
@@ -733,24 +741,24 @@ rules:
   slug: fintecture-rules
 score:
   band: developing
-  composite: 53.4
+  composite: 51.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.29
+      contribution: -0.82
       facet: regulatory
       mean: 20.4
-      score: 11.8
+      score: 14.9
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 52.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.41
+    uncapped: 51.1
   coverage:
     artifact_dirs: 38
     catalog_earned: 63.8
@@ -758,7 +766,7 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.3
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
@@ -774,7 +782,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 53.7
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -789,13 +797,13 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/fintecture/fintecture-2026-06-20T181225.png
 security:
 - kind: authentication

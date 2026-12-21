@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Agent-driven commerce over the official 52TOYS Shopify storefront via the Universal Commerce Protocol MCP endpoint — catalog search, cart, and buyer-approved checkout. Read-only catalog browsing is un
@@ -52,10 +56,25 @@ apis:
   slug: 52toys-agentic-commerce-ucp
 artifact_total: 6
 common:
+- group: build
+  href: https://artifacts.apis.io/52toys/mcp/52toys-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/52toys-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/52toys/hosts/52toys-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/52toys-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/52toys/vendors/52toys-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/52toys-vendors.yml
 - group: company
   title: ''
   type: Website
-  url: https://52toys.com
+  url: https://hi52toys.com
 - group: start
   title: ''
   type: DeveloperPortal
@@ -145,6 +164,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/52toys-data-license.yml
+coverage:
+  checked: '2026-12-13'
+  detail: No OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contracts were found despite accessible markdown documentation.
+  evidence:
+  - status: 200
+    url: https://hi52toys.com/llms.txt
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: '52TOYS is a leading IP-driven toy and collectibles company founded in Beijing in 2015 on the brand proposition "Play for Fun." It designs and produces blind boxes, articulated figures, mechanical and model kits, plush, keychains, and lifestyle merchandise across 100+ owned and licensed IPs — original hits like BEASTBOX, Panda Roll, Nook, and POUKAPOUKA alongside global licenses such as Crayon Shin-chan, Minions, and Tom and Jerry. Its official global storefront runs on Shopify at hi52toys.com (52toys.com redirects there) and is notably agent-native: it publishes an llms.txt, a Universal Commerce Protocol (UCP) merchant profile, a hosted UCP MCP endpoint for agent-driven commerce, and Shopify customer-account OpenID Connect discovery. Surfaced in the API Evangelist network as a Qiming portfolio company.'
 image: https://hi52toys.com/cdn/shop/files/52Toys_Logo.png?v=1763377030&width=2048
@@ -160,7 +187,7 @@ network: true
 overview: '52TOYS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Collectibles, Toys, and Retail.
 
 
-  52TOYS''s developer surface includes authentication, signup flow, support, and 17 more developer resources.'
+  52TOYS''s developer surface includes authentication, signup flow, support, and 20 more developer resources.'
 random_paper: 6
 scopes:
 - name: 52TOYS Scopes
@@ -169,18 +196,18 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 22.7
+  composite: 22.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     base: 21.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.74
+    uncapped: 22.88
   coverage:
     artifact_dirs: 22
     catalog_earned: 37.0
@@ -188,7 +215,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 42.6
     contract_governance: 0.0
@@ -196,7 +223,7 @@ score:
     developer_ergonomics: 27.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 22.9
+  previous_composite: 22.7
   provenance:
     mcp: platform-generated
     skills: derived
@@ -205,9 +232,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -222,10 +249,10 @@ security:
 - kind: domain-security
   name: 52TOYS Domain Security
   slug: 52toys-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
-- name: Shop the 52TOYS store as an agent (UCP)
+- name: shop-the-52toys-store-as-an-agent-ucp
   slug: 52toys-agentic-shopping
 slug: 52toys
 tags:
@@ -237,5 +264,5 @@ tags:
 - E-Commerce
 - Shopify
 - Agentic Commerce
-website: https://52toys.com
+website: https://hi52toys.com
 ---

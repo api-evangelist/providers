@@ -34,7 +34,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/compressedairservicing-co-uk/capabilities/compressedairservicing-co-uk-capability-edges.yml
-  title: ''
+  title: Compressed Air Servicing Business Capability Map
   type: CapabilityMap
   url: capabilities/compressedairservicing-co-uk-capability-edges.yml
 - group: agent
@@ -195,7 +195,7 @@ overview: 'Compressed Air Servicing publishes 1 API contract, indexed on the [AP
 
 
   Compressed Air Servicing''s developer surface includes authentication, support, and 28 more developer resources.'
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Compressed Air Servicing Rate Limits

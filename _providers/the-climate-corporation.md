@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -30,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-12-12'
+  score: 39.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -124,7 +129,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/the-climate-corporation/capabilities/the-climate-corporation-capability-edges.yml
-  title: ''
+  title: The Climate Corporation Business Capability Map
   type: CapabilityMap
   url: capabilities/the-climate-corporation-capability-edges.yml
 - group: other
@@ -244,7 +249,7 @@ overview: 'The Climate Corporation publishes 1 API contract, indexed on the [API
 
 
   The Climate Corporation''s developer surface includes documentation, API reference, signup flow, support, authentication, sandbox, and 17 more developer resources.'
-random_paper: 22
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -269,10 +274,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.77
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 26.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -280,9 +285,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.54
+    base: 41.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.83
+    uncapped: 42.75
   coverage:
     artifact_dirs: 25
     catalog_earned: 41.5
@@ -290,15 +295,15 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 63.0
+    contract_quality: 63.6
     developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 43.1
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -314,9 +319,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -38,7 +38,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/cyprusgrosstonet-com/capabilities/cyprusgrosstonet-com-capability-edges.yml
-  title: ''
+  title: Cyprus Gross to Net Business Capability Map
   type: CapabilityMap
   url: capabilities/cyprusgrosstonet-com-capability-edges.yml
 - group: agent
@@ -159,7 +159,7 @@ overview: 'Cyprus Gross to Net publishes 1 API contract, indexed on the [APIs.io
 
 
   Cyprus Gross to Net''s developer surface includes authentication and 21 more developer resources.'
-random_paper: 26
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 90

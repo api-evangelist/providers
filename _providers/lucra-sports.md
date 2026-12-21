@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://forge.lucrasports.com
@@ -53,46 +57,172 @@ apis:
   conformant_ops: 0
   description: The Health API from Lucra Sports — 1 operation(s) for health.
   name: Lucra Sports Health API
+  phrasing_intents:
+  - id: HealthController_check
+    intent: Check the service health
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: lucra-sports-health-api
 - baseURL: https://forge.lucrasports.com
   baseurl_source: declared
   description: The Locations API from Lucra Sports — 1 operation(s) for locations.
   name: Lucra Sports Locations API
+  phrasing_intents:
+  - id: LocationsController_create_v1
+    intent: Create a location
+    question: How do I add a new location to my account?
+  - id: LocationsController_findAll_v1
+    intent: List locations
+    question: Which of my locations are in a given state or city?
+  phrasing_ops: 2
   slug: lucra-sports-locations-api
 - baseURL: https://forge.lucrasports.com
   baseurl_source: declared
   description: The Recreational Games API from Lucra Sports — 5 operation(s) for recreational games.
   name: Lucra Sports Recreational Games API
+  phrasing_intents:
+  - id: RecreationalGamesController_getRecreationalGame
+    intent: Get a recreational game
+    question: How do I see the details of a recreational game?
+  - id: RecreationalGamesController_cancelRecreationalGame
+    intent: Cancel a recreational game and refund participants
+    question: Can I cancel a recreational game and get everyone their entry fee back?
+  - id: RecreationalGamesController_ingestScores
+    intent: Submit scores for recreational games
+    question: How do I submit scores for a recreational game?
+  - id: RecreationalGamesController_completeRecreationalGame
+    intent: Declare the outcome of a recreational game
+    question: How do I mark a recreational game as tied or declare a winner?
+  - id: RecreationalGamesController_getRecreationalGameUsers
+    intent: List participants in a recreational game
+    question: Who are the participants in a recreational game?
+  phrasing_ops: 5
   slug: lucra-sports-recreational-games-api
 - baseURL: https://forge.lucrasports.com
   baseurl_source: declared
   description: The States API from Lucra Sports — 1 operation(s) for states.
   name: Lucra Sports States API
+  phrasing_intents:
+  - id: StatesController_findAll_v1
+    intent: List states with allowed play types
+    question: Which play types are allowed in each state?
+  phrasing_ops: 1
   slug: lucra-sports-states-api
 - baseURL: https://forge.lucrasports.com
   baseurl_source: declared
   description: The TenantTagGroups API from Lucra Sports — 4 operation(s) for tenanttaggroups.
   name: Lucra Sports Tenant Tag Groups API
+  phrasing_intents:
+  - id: TenantTagsApiController_createTagGroup
+    intent: Create a tenant tag group
+    question: How do I add a new filter group like Skill Level?
+  - id: TenantTagsApiController_getTagGroups
+    intent: List tenant tag groups and their tags
+    question: What tag groups and tags are configured for my tenant?
+  - id: TenantTagsApiController_updateTagGroup
+    intent: Rename a tag group or change its selection type
+    question: Can I rename an existing tag group?
+  - id: TenantTagsApiController_deleteTagGroup
+    intent: Delete a tag group and its tags
+    question: How do I remove a tag group and all its tags?
+  - id: TenantTagsApiController_addTag
+    intent: Add a tag to a tag group
+    question: How do I add a new tag like Pro to a group?
+  - id: TenantTagsApiController_removeTag
+    intent: Remove a tag from a tag group
+    question: How do I take a tag out of a group?
+  phrasing_ops: 6
   slug: lucra-sports-tenanttaggroups-api
 - baseURL: https://forge.lucrasports.com
   baseurl_source: declared
   description: 'Modular tournament management endpoints. Unlike the legacy API which returns everything in a single call, the v2 API separates concerns into dedicated resources: | Resource | Path | Purpose | |-------'
   name: Lucra Sports Tournaments API
+  phrasing_intents:
+  - id: TournamentsApiController_createTournament
+    intent: Create a pool tournament
+    question: How do I create a cash tournament with a fixed buy-in?
+  - id: TournamentsApiController_getTournaments
+    intent: List tournaments
+    question: Which tournaments are running for a particular game?
+  - id: TournamentsApiController_updateMatchingTournament
+    intent: Update a tournament by metadata
+    question: Can I change the buy-in on a tournament without knowing its ID?
+  - id: TournamentsApiController_completeMatchingTournament
+    intent: Complete a tournament by metadata
+    question: Can I finalize a tournament using only its matchup metadata?
+  - id: TournamentsApiController_updateTournament
+    intent: Update a tournament's properties
+    question: Can I change the start date of a tournament after it's created?
+  - id: TournamentsApiController_getTournament
+    intent: Get a tournament's details
+    question: What are the current participant count and entry fee of a tournament?
+  - id: TournamentsApiController_cancelTournament
+    intent: Cancel a tournament and refund participants
+    question: How do I cancel a tournament and get everyone's entry fees back?
+  - id: TournamentsApiController_completeTournament
+    intent: Complete a tournament and distribute payouts
+    question: How do I finalize a tournament and pay out the winners?
+  phrasing_ops: 14
   slug: lucra-sports-tournaments-api
 - baseURL: https://forge.lucrasports.com
   baseurl_source: declared
   description: 'Drop-in replacement endpoints for the original tournament API operations. Request/response shapes are identical. --- ## Tournament Types ### CASH_FIXED The total prize pool is defined upfront and has '
   name: Lucra Sports Tournaments (Legacy) API
+  phrasing_intents:
+  - id: TournamentsLegacyController_createTournament
+    intent: Create a pool tournament
+    question: How do I create a new pool tournament with a buy-in and prize structure?
+  - id: TournamentsLegacyController_ingestScores
+    intent: Submit a player's score to a tournament
+    question: How do I record a player's score in a pool tournament?
+  - id: TournamentsLegacyController_getActiveTournaments
+    intent: List active pool tournaments
+    question: Which pool tournaments are currently active?
+  - id: TournamentsLegacyController_getTournament
+    intent: Get a pool tournament's details
+    question: What are the participants and standings in a pool tournament?
+  - id: TournamentsLegacyController_updateTournament
+    intent: Update a pool tournament's properties
+    question: Can I change a pool tournament's title or description before it starts?
+  - id: TournamentsLegacyController_updateUserScores
+    intent: Update participant scores during a tournament
+    question: How do I submit a player's score during a pool tournament?
+  - id: TournamentsLegacyController_cancel
+    intent: Cancel a pool tournament and refund players
+    question: How do I cancel a pool tournament and get refunds for participants?
+  - id: TournamentsLegacyController_complete
+    intent: Complete a pool tournament and distribute payouts
+    question: How do I finalize a pool tournament and pay out the winners?
+  phrasing_ops: 8
   slug: lucra-sports-tournaments-legacy-api
 - baseURL: https://forge.lucrasports.com
   baseurl_source: declared
   description: The User Score API from Lucra Sports — 1 operation(s) for user score.
   name: Lucra Sports User Score API
+  phrasing_intents:
+  - id: ScoreIngestionController_ingestScores
+    intent: Submit user scores for a game
+    question: How do I submit scores for a recreational game?
+  phrasing_ops: 1
   slug: lucra-sports-user-score-api
 - baseURL: https://forge.lucrasports.com
   baseurl_source: declared
   description: 'Manage webhook configurations to receive real-time event notifications via HTTP POST requests. --- ## Available Event Types | Event | Description | |-------|-------------| | `UserSignedUp` | New user '
   name: Lucra Sports Webhooks API
+  phrasing_intents:
+  - id: WebhooksController_createWebhook
+    intent: Create a webhook configuration
+    question: How do I start receiving webhooks for events like C2C withdrawals?
+  - id: WebhooksController_listWebhooks
+    intent: List webhook configurations
+    question: Which webhook configurations are set up for my tenant?
+  - id: WebhooksController_updateWebhook
+    intent: Update a webhook configuration
+    question: Can I change the URL a webhook posts to?
+  - id: WebhooksController_deleteWebhook
+    intent: Delete a webhook configuration
+    question: How do I permanently remove a webhook configuration?
+  phrasing_ops: 4
   slug: lucra-sports-webhooks-api
 artifact_total: 24
 asyncapis:
@@ -102,7 +232,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/lucra-sports/capabilities/lucra-sports-capability-edges.yml
-  title: ''
+  title: Lucra Sports Business Capability Map
   type: CapabilityMap
   url: capabilities/lucra-sports-capability-edges.yml
 - group: other
@@ -318,7 +448,7 @@ plans:
 - name: Lucra Sports Plans Pricing
   plan_count: 0
   slug: lucra-sports-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Lucra Sports Rate Limits
@@ -338,14 +468,14 @@ rules:
   slug: lucra-sports-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 55.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: 1.2
       facet: regulatory
       mean: 19.5
-      score: 26.8
+      score: 27.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -353,9 +483,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.7
+    base: 54.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.09
+    uncapped: 55.24
   coverage:
     artifact_dirs: 39
     catalog_earned: 49.5
@@ -363,15 +493,15 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.1
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 56.8
+    contract_quality: 57.0
     developer_ergonomics: 76.7
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 55.5
+  previous_composite: 55.1
   provenance:
     conformance: derived
     contracts:
@@ -386,9 +516,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -102,7 +106,7 @@ artifact_total: 21
 common:
 - group: other
   href: https://artifacts.apis.io/bithot-news/capabilities/bithot-news-capability-edges.yml
-  title: ''
+  title: BITHOT Business Capability Map
   type: CapabilityMap
   url: capabilities/bithot-news-capability-edges.yml
 - group: agent
@@ -284,18 +288,18 @@ rules:
   slug: bithot-news-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 43.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.46
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 12.0
       weight: 0.15
     base: 44.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.64
+    uncapped: 43.53
   coverage:
     artifact_dirs: 29
     catalog_earned: 62.8
@@ -311,7 +315,7 @@ score:
     developer_ergonomics: 8.7
     discoverability: 73.2
     operational_transparency: 14.3
-  previous_composite: 43.7
+  previous_composite: 43.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -327,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

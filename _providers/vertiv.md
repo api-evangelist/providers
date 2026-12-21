@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -171,35 +175,35 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/vertiv
 - group: company
-  title: ''
+  title: Vertiv
   type: Website
   url: https://www.vertiv.com/
 - group: docs
-  title: ''
+  title: Vertiv Monitoring and Management
   type: Documentation
   url: https://www.vertiv.com/en-us/products-catalog/monitoring-control-and-management/
 - group: company
-  title: ''
+  title: Vertiv Geist
   type: Website
   url: https://www.geistglobal.com/
 - group: docs
-  title: ''
+  title: Geist Open API and Software Integration
   type: Documentation
   url: https://www.geistglobal.com/open-api-and-software-integration
 - group: other
-  title: ''
+  title: Vertiv Software Downloads
   type: Downloads
   url: https://www.vertiv.com/en-us/support/software-downloads/
 - group: operate
-  title: ''
+  title: Vertiv Support
   type: Support
   url: https://www.vertiv.com/en-us/support/
 - group: build
-  title: ''
+  title: Vertiv IS/IT GitHub
   type: GitHubOrganization
   url: https://github.com/enp-isit
 - group: company
-  title: ''
+  title: Vertiv News and Insights
   type: Blog
   url: https://www.vertiv.com/en-us/about/news-and-insights/
 created: '2026-05-03'
@@ -285,7 +289,7 @@ plans:
 - name: Vertiv Plans Pricing
   plan_count: 1
   slug: vertiv-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Vertiv Rate Limits
@@ -316,14 +320,14 @@ rules:
   slug: vertiv-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 31.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.63
+      contribution: -0.4
       facet: regulatory
       mean: 13.2
-      score: 9.0
+      score: 10.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -333,7 +337,7 @@ score:
       weight: 0.1
     base: 32.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.05
+    uncapped: 31.28
   coverage:
     artifact_dirs: 20
     catalog_earned: 56.9
@@ -341,7 +345,7 @@ score:
     catalog_gap: 58.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 4.3
     contract_governance: 13.6
@@ -349,7 +353,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 64.3
     operational_transparency: 9.5
-  previous_composite: 31.2
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -362,9 +366,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

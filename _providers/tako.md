@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-12-12'
+  score: 49.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 2
@@ -60,11 +64,54 @@ apis:
   baseurl_source: declared
   description: The agent API from Tako — 4 operation(s) for agent.
   name: Tako Agent API
+  phrasing_intents:
+  - id: listAnswerAgentRuns
+    intent: List answer agent runs
+    question: Which answer agent runs have I dispatched recently?
+  - id: createAnswerAgentRun
+    intent: Ask the answer agent a question
+    question: How do I ask the answer agent to find the answer to a question?
+  - id: getAnswerAgentRun
+    intent: Poll an answer agent run
+    question: Has my answer agent run finished yet?
+  - id: listRetrievalAgentRuns
+    intent: List retrieval agent runs
+    question: Which retrieval agent runs have I dispatched?
+  - id: createRetrievalAgentRun
+    intent: Ask the retrieval agent to find data
+    question: How do I ask the retrieval agent to find data for me?
+  - id: getRetrievalAgentRun
+    intent: Poll a retrieval agent run
+    question: Has my retrieval agent run finished?
+  phrasing_ops: 6
   slug: tako-agent-api
 - baseURL: https://tako.com/api
   baseurl_source: declared
   description: The tako API from Tako — 7 operation(s) for tako.
   name: Tako API
+  phrasing_intents:
+  - id: search
+    intent: Search knowledge cards and web results
+    question: Can I search Tako cards and web results with a natural language query?
+  - id: answer
+    intent: Answer a question with a synthesized answer
+    question: Can I get a confidence-scored answer to a question instead of raw cards?
+  - id: graphSearch
+    intent: Resolve a metric or entity in the data graph
+    question: What metrics and entities exist in Tako's data graph?
+  - id: graphRelated
+    intent: Explore what a graph node connects to
+    question: What metrics and entities does a given node cover?
+  - id: graphNode
+    intent: Get a graph node by its id
+    question: Can I look up a single node by its opaque public id?
+  - id: contents
+    intent: Download a card's underlying data or a web page
+    question: Can I download the CSV behind a Tako card?
+  - id: createCard
+    intent: Create a visualization card from components
+    question: Can I build a chart card directly from component configurations?
+  phrasing_ops: 7
   slug: tako-tako-api
 artifact_total: 16
 collections:
@@ -283,7 +330,7 @@ plans:
 - name: Tako Price Estimates
   plan_count: 0
   slug: tako-price-estimates
-random_paper: 11
+random_paper: 31
 rate_limits:
 - limit_count: 1
   name: Tako Rate Limits
@@ -303,14 +350,14 @@ rules:
   slug: tako-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -318,9 +365,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.44
+    base: 57.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.06
+    uncapped: 57.35
   coverage:
     artifact_dirs: 37
     catalog_earned: 61.5
@@ -328,11 +375,11 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 58.5
+    contract_quality: 59.0
     developer_ergonomics: 76.7
     discoverability: 75.0
     operational_transparency: 19.0
@@ -341,7 +388,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.4
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +404,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

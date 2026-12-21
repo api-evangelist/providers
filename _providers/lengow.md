@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -58,21 +62,65 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Lengow — 2 operation(s) for authentication.
   name: Lengow Authentication API
+  phrasing_intents:
+  - id: GetAuthenticationToken
+    intent: Get a session token for API requests
+    question: How do I get a session token to authenticate my requests to the Lengow API?
+  - id: GetCurrentSession
+    intent: Check the current session
+    question: When does my current session token expire?
+  phrasing_ops: 2
   slug: lengow-authentication-api
 - baseURL: https://api.lengow.io
   baseurl_source: declared
   description: The Catalogues API from Lengow — 5 operation(s) for catalogues.
   name: Lengow Catalogues API
+  phrasing_intents:
+  - id: list_catalogues_public_catalogues_get
+    intent: List catalogues
+    question: Which catalogues are linked to my account?
+  - id: get_catalogue_public_catalogues__catalogue_id__get
+    intent: Get a catalogue
+    question: How do I look up one catalogue by its ID?
+  - id: list_attributes_public_catalogues__catalogue_id__attributes_get
+    intent: List a catalogue's attributes
+    question: Which attribute keys does a catalogue accept for products?
+  - id: delete_products_public_catalogues__catalogue_id__products_delete
+    intent: Delete several products from a catalogue
+    question: How do I remove many products from a catalogue at once?
+  - id: list_products_public_catalogues__catalogue_id__products_get
+    intent: List products in a catalogue
+    question: What products are in a given catalogue?
+  - id: update_products_public_catalogues__catalogue_id__products_patch
+    intent: Update attributes of many catalogue products
+    question: How do I change the price of many products in a catalogue?
+  - id: upsert_products_public_catalogues__catalogue_id__products_post
+    intent: Create or replace catalogue products
+    question: How do I push a full product feed into a catalogue?
+  - id: delete_product_public_catalogues__catalogue_id__products__product_id_value__delete
+    intent: Delete a product from a catalogue
+    question: How do I delete one product from a catalogue?
+  phrasing_ops: 10
   slug: lengow-catalogues-api
 - baseURL: https://api.lengow.io
   baseurl_source: declared
   description: The Marketplaces API from Lengow — 1 operation(s) for marketplaces.
   name: Lengow Marketplaces API
+  phrasing_intents:
+  - id: GetProductReports
+    intent: Export a feed's product errors as CSV
+    question: How do I export the errors for an ads feed as CSV?
+  phrasing_ops: 1
   slug: lengow-marketplaces-api
 - baseURL: https://api.lengow.io
   baseurl_source: declared
   description: The Rate limits API from Lengow — 1 operation(s) for rate limits.
   name: Lengow Rate limits API
+  phrasing_intents:
+  - id: GetRateLimits
+    intent: Get API rate limits
+    question: What is my current API quota and how much remains?
+  phrasing_ops: 1
   slug: lengow-rate-limits-api
 artifact_total: 15
 common:
@@ -82,7 +130,7 @@ common:
   url: https://blog.lengow.com/rss.xml
 - group: other
   href: https://artifacts.apis.io/lengow/capabilities/lengow-capability-edges.yml
-  title: ''
+  title: Lengow Business Capability Map
   type: CapabilityMap
   url: capabilities/lengow-capability-edges.yml
 - group: agent
@@ -281,7 +329,7 @@ plans:
 - name: Lengow Plans Pricing
   plan_count: 0
   slug: lengow-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Lengow Rate Limits
@@ -301,14 +349,14 @@ rules:
   slug: lengow-rules
 score:
   band: strong
-  composite: 55.0
+  composite: 55.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.13
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 29.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -318,7 +366,7 @@ score:
       weight: 0.1
     base: 51.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.96
+    uncapped: 55.23
   coverage:
     artifact_dirs: 33
     catalog_earned: 49.5
@@ -326,7 +374,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 31.8
@@ -342,7 +390,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 59.8
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -362,9 +410,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

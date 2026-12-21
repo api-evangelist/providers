@@ -12,11 +12,11 @@ api_count: 0
 artifact_total: 8
 common:
 - group: docs
-  title: ''
+  title: GitHub Repository Licensing Guide
   type: Documentation
   url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
 - group: start
-  title: ''
+  title: CONTRIBUTING.md Open Source Guides
   type: GettingStarted
   url: https://contributing.md/
 created: '2025-01-01'
@@ -40,7 +40,7 @@ overview: 'ACKNOWLEDGMENTS.md is profiled on the [APIs.io](https://apis.io/) net
 
 
   ACKNOWLEDGMENTS.md''s developer surface includes documentation and getting-started guide.'
-random_paper: 12
+random_paper: 20
 screenshot: https://apis.io/screenshots/acknowledgments-md/acknowledgments-md-2026-06-20T163856.png
 slug: acknowledgments-md
 tags:

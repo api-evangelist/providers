@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 11.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Kudobuzz Developer API lets merchants and integration developers create customer reviews and sync customers and orders into the After Purchase Mail (APM) product for segmentation and post-purchase
@@ -276,25 +280,25 @@ plans:
 - name: Kudobuzz Plans Pricing
   plan_count: 0
   slug: kudobuzz-plans-pricing
-random_paper: 26
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Kudobuzz Rate Limits
   slug: kudobuzz-rate-limits
 score:
   band: thin
-  composite: 37.1
+  composite: 36.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.89
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 34.4
       weight: 0.15
     base: 34.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.05
+    uncapped: 36.92
   coverage:
     artifact_dirs: 23
     catalog_earned: 37.0
@@ -310,19 +314,23 @@ score:
     developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 21.4
-  previous_composite: 37.3
+  previous_composite: 37.1
   provenance:
     conformance: derived
     mcp: derived
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

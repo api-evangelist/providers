@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -94,96 +98,96 @@ common:
   url: agentic-access/serbia-company-data-agentic-access.yml
 - group: auth
   href: https://artifacts.apis.io/serbia-company-data/authentication/serbia-company-data-authentication.yml
-  title: ''
+  title: x402 payment-gated access profile (no accounts, no API keys)
   type: Authentication
   url: authentication/serbia-company-data-authentication.yml
 - group: design
   href: https://artifacts.apis.io/serbia-company-data/conventions/serbia-company-data-conventions.yml
-  title: ''
+  title: Cross-cutting request/response semantics
   type: Conventions
   url: conventions/serbia-company-data-conventions.yml
 - group: design
   href: https://artifacts.apis.io/serbia-company-data/errors/serbia-company-data-problem-types.yml
-  title: ''
+  title: Error catalog (402 payment challenge + observed failure modes)
   type: ErrorCatalog
   url: errors/serbia-company-data-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/serbia-company-data/lifecycle/serbia-company-data-lifecycle.yml
-  title: ''
+  title: Versioning, dataset currency, and upstream APR provenance
   type: Lifecycle
   url: lifecycle/serbia-company-data-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/serbia-company-data/conformance/serbia-company-data-conformance.yml
-  title: ''
+  title: Standards conformance (OpenAPI 3.1, APIs.json 0.21, x402 v2, JSON Schema 2020-12)
   type: Conformance
   url: conformance/serbia-company-data-conformance.yml
 - group: design
   href: https://artifacts.apis.io/serbia-company-data/data-model/serbia-company-data-data-model.yml
-  title: ''
+  title: Company / FinancialStatement / Municipality entity graph
   type: DataModel
   url: data-model/serbia-company-data-data-model.yml
 - group: start
   href: https://artifacts.apis.io/serbia-company-data/sandbox/serbia-company-data-sandbox.yml
-  title: ''
+  title: Free /api/sample route, published example identifiers, and the 402 dry run
   type: Sandbox
   url: sandbox/serbia-company-data-sandbox.yml
 - group: build
   href: https://artifacts.apis.io/serbia-company-data/examples/serbia-company-data-sample-response.json
-  title: ''
+  title: Free sample company profile response (captured verbatim)
   type: Examples
   url: examples/serbia-company-data-sample-response.json
 - group: build
   href: https://artifacts.apis.io/serbia-company-data/examples/serbia-company-data-402-payment-required.json
-  title: ''
+  title: Decoded x402 PAYMENT-REQUIRED challenges for all three priced operations
   type: Examples
   url: examples/serbia-company-data-402-payment-required.json
 - group: docs
   href: https://artifacts.apis.io/serbia-company-data/json-schema/serbia-company-data-getSerbianCompany-bazaar-schema.json
-  title: ''
+  title: JSON Schema 2020-12 documents published in the x402 bazaar extension
   type: JSONSchema
   url: json-schema/serbia-company-data-getSerbianCompany-bazaar-schema.json
 - group: agent
   href: https://artifacts.apis.io/serbia-company-data/well-known/serbia-company-data-well-known.yml
-  title: ''
+  title: /.well-known probe index (apis.json 200; everything else 404)
   type: WellKnown
   url: well-known/serbia-company-data-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/serbia-company-data/llms/serbia-company-data-llms.txt
-  title: ''
+  title: Generated llms.txt (the provider publishes none)
   type: LLMsTxt
   url: llms/serbia-company-data-llms.txt
 - group: other
   href: https://artifacts.apis.io/serbia-company-data/overlays/serbia-company-data-openapi-overlay.yaml
-  title: ''
+  title: API Evangelist overlay — tags, descriptions, and the two undeclared free routes
   type: Overlay
   url: overlays/serbia-company-data-openapi-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/serbia-company-data/mcp/serbia-company-data-mcp.yml
-  title: ''
+  title: Candidate MCP tool list derived from the OpenAPI — no server is published
   type: X-MCPServerCandidate
   url: mcp/serbia-company-data-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/serbia-company-data/skills/_index.yml
-  title: ''
+  title: Packaged agent skills grounded in the published operationIds
   type: AgentSkill
   url: skills/_index.yml
 - group: commercial
   href: https://artifacts.apis.io/serbia-company-data/plans/serbia-company-data-plans-pricing.yml
-  title: ''
+  title: Pay-per-call pricing — no tiers; price published per route and carried in the 402 challenge
   type: Plans
   url: plans/serbia-company-data-plans-pricing.yml
 - group: commercial
-  title: ''
+  title: Published per-route USDC pricing on the landing page
   type: Pricing
   url: https://serbia-company-x402.vercel.app/
 - group: operate
   href: https://artifacts.apis.io/serbia-company-data/rate-limits/serbia-company-data-rate-limits.yml
-  title: ''
+  title: Rate-limit probe — none published, no RateLimit headers observed
   type: RateLimits
   url: rate-limits/serbia-company-data-rate-limits.yml
 - group: build
   href: https://artifacts.apis.io/serbia-company-data/examples/serbia-company-data-health-response.json
-  title: ''
+  title: Health + dataset provenance metadata response (captured verbatim)
   type: Examples
   url: examples/serbia-company-data-health-response.json
 created: '2026-07-28'
@@ -225,7 +229,7 @@ plans:
 - name: Serbia Company Data Plans Pricing
   plan_count: 0
   slug: serbia-company-data-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Serbia Company Data Rate Limits
@@ -245,18 +249,18 @@ rules:
   slug: serbia-company-data-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 0.19
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 14.6
       weight: 0.15
     base: 32.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.59
+    uncapped: 33.16
   coverage:
     artifact_dirs: 27
     catalog_earned: 33.5
@@ -264,7 +268,7 @@ score:
     catalog_gap: 81.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.6
   facets:
     access_clarity: 8.5
     contract_governance: 18.2
@@ -280,7 +284,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 32.8
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -296,9 +300,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

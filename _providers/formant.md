@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -101,7 +105,7 @@ common:
   type: IssueTracker
   url: https://github.com/FormantIO/toolkit/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/FormantIO/toolkit/blob/master/LICENSE
 - group: agent
@@ -128,7 +132,7 @@ common:
   type: Documentation
   url: https://docs.formant.io
 - group: docs
-  title: ''
+  title: API & SDK Reference
   type: Documentation
   url: https://docs.formant.io/reference
 - group: start
@@ -136,91 +140,91 @@ common:
   type: GettingStarted
   url: https://docs.formant.io/docs/getting-started-overview
 - group: docs
-  title: ''
+  title: System Requirements
   type: Documentation
   url: https://docs.formant.io/docs/system-requirements
 - group: docs
-  title: ''
+  title: Formant Agent
   type: Documentation
   url: https://docs.formant.io/docs/the-formant-agent
 - group: docs
-  title: ''
+  title: Adapters Overview
   type: Documentation
   url: https://docs.formant.io/docs/adapters
 - group: docs
-  title: ''
+  title: ROS 2 Adapter
   type: Documentation
   url: https://docs.formant.io/docs/ros-2-adapter
 - group: docs
-  title: ''
+  title: Cloud SDK
   type: Documentation
   url: https://docs.formant.io/reference/cloud-sdk-installation-and-overview
 - group: docs
-  title: ''
+  title: Agent SDK
   type: Documentation
   url: https://docs.formant.io/reference/agent-sdk-installation-and-overview
 - group: docs
-  title: ''
+  title: Data SDK
   type: Documentation
   url: https://docs.formant.io/reference/data-sdk-1
 - group: docs
-  title: ''
+  title: fctl CLI Overview
   type: Documentation
   url: https://docs.formant.io/reference/fctl-overview-and-installation
 - group: docs
-  title: ''
+  title: Teleoperation Getting Started
   type: Documentation
   url: https://docs.formant.io/docs/getting-started-teleoperation
 - group: docs
-  title: ''
+  title: Advanced Teleoperation
   type: Documentation
   url: https://docs.formant.io/docs/advanced-teleoperation-introduction
 - group: docs
-  title: ''
+  title: Fleet Observability
   type: Documentation
   url: https://docs.formant.io/docs/fleet-observability
 - group: docs
-  title: ''
+  title: Incident Management
   type: Documentation
   url: https://docs.formant.io/docs/incident-management
 - group: docs
-  title: ''
+  title: Analytics
   type: Documentation
   url: https://docs.formant.io/docs/analytics
 - group: docs
-  title: ''
+  title: Annotations
   type: Documentation
   url: https://docs.formant.io/docs/annotations
 - group: docs
-  title: ''
+  title: Embedded Views
   type: Documentation
   url: https://docs.formant.io/docs/embedded-views
 - group: docs
-  title: ''
+  title: Integrations Overview
   type: Documentation
   url: https://docs.formant.io/docs/integrations-overview
 - group: docs
-  title: ''
+  title: Configure Google SSO
   type: Documentation
   url: https://docs.formant.io/docs/configure-google-sso
 - group: docs
-  title: ''
+  title: Configure OIDC SSO
   type: Documentation
   url: https://docs.formant.io/docs/configure-openid-connect-oidc-sso
 - group: docs
-  title: ''
+  title: Send Events to PagerDuty
   type: Documentation
   url: https://docs.formant.io/docs/send-events-to-pagerduty
 - group: docs
-  title: ''
+  title: Send Events to Slack
   type: Documentation
   url: https://docs.formant.io/docs/send-events-to-slack
 - group: docs
-  title: ''
+  title: Trigger Webhooks from Events
   type: Documentation
   url: https://docs.formant.io/docs/trigger-webhooks-from-events
 - group: docs
-  title: ''
+  title: SDK Versions, Distributions, Changelogs and Licensing
   type: Documentation
   url: https://docs.formant.io/docs/sdk-versions-distributions-changelogs-and-licensing
 - group: learn
@@ -236,7 +240,7 @@ common:
   type: RoadMap
   url: https://feedback.formant.io/feedback
 - group: other
-  title: ''
+  title: llms.txt
   type: AIIndex
   url: https://docs.formant.io/llms.txt
 - group: start
@@ -252,127 +256,127 @@ common:
   type: GitHubOrganization
   url: https://github.com/FormantIO
 - group: build
-  title: ''
+  title: Software releases & development resources
   type: SourceCode
   url: https://github.com/FormantIO/formant
 - group: build
-  title: ''
+  title: FormantIO/toolkit — open libraries and docs for building on Formant APIs
   type: SourceCode
   url: https://github.com/FormantIO/toolkit
 - group: build
-  title: ''
+  title: FormantIO/ros2-adapter
   type: SourceCode
   url: https://github.com/FormantIO/ros2-adapter
 - group: build
-  title: ''
+  title: FormantIO/formant-ros — ROS 1 adapter
   type: SourceCode
   url: https://github.com/FormantIO/formant-ros
 - group: build
-  title: ''
+  title: FormantIO/adapters — all Formant agent adapters
   type: SourceCode
   url: https://github.com/FormantIO/adapters
 - group: build
-  title: ''
+  title: FormantIO/formant-spot-adapter — Boston Dynamics Spot adapter
   type: SourceCode
   url: https://github.com/FormantIO/formant-spot-adapter
 - group: build
-  title: ''
+  title: FormantIO/formant-onvif-adapter — ONVIF camera adapter
   type: SourceCode
   url: https://github.com/FormantIO/formant-onvif-adapter
 - group: build
-  title: ''
+  title: FormantIO/formant-p2p-adapter
   type: SourceCode
   url: https://github.com/FormantIO/formant-p2p-adapter
 - group: build
-  title: ''
+  title: FormantIO/Cradlepoint_adapter
   type: SourceCode
   url: https://github.com/FormantIO/Cradlepoint_adapter
 - group: build
-  title: ''
+  title: FormantIO/ping-adapter
   type: SourceCode
   url: https://github.com/FormantIO/ping-adapter
 - group: build
-  title: ''
+  title: FormantIO/formant-proxy-adapter
   type: SourceCode
   url: https://github.com/FormantIO/formant-proxy-adapter
 - group: build
-  title: ''
+  title: FormantIO/formant-speak-robot-adapter
   type: SourceCode
   url: https://github.com/FormantIO/formant-speak-robot-adapter
 - group: build
-  title: ''
+  title: FormantIO/formant-agent-plugins
   type: SourceCode
   url: https://github.com/FormantIO/formant-agent-plugins
 - group: build
-  title: ''
+  title: FormantIO/3d-viewer-module
   type: SourceCode
   url: https://github.com/FormantIO/3d-viewer-module
 - group: build
-  title: ''
+  title: FormantIO/custom-module-boilerplate
   type: SourceCode
   url: https://github.com/FormantIO/custom-module-boilerplate
 - group: build
-  title: ''
+  title: FormantIO/build-a-module — module-building example
   type: SourceCode
   url: https://github.com/FormantIO/build-a-module
 - group: build
-  title: ''
+  title: FormantIO/node-data-sdk — Data SDK usage in Node.js
   type: SourceCode
   url: https://github.com/FormantIO/node-data-sdk
 - group: build
-  title: ''
+  title: FormantIO/FormantMobile — React Native example
   type: SourceCode
   url: https://github.com/FormantIO/FormantMobile
 - group: build
-  title: ''
+  title: FormantIO/realtime-sdk-template
   type: SourceCode
   url: https://github.com/FormantIO/realtime-sdk-template
 - group: build
-  title: ''
+  title: FormantIO/realtime-sdk-guide
   type: SourceCode
   url: https://github.com/FormantIO/realtime-sdk-guide
 - group: build
-  title: ''
+  title: FormantIO/realtime-video-demo
   type: SourceCode
   url: https://github.com/FormantIO/realtime-video-demo
 - group: build
-  title: ''
+  title: FormantIO/view-embed-react-wrapper
   type: SourceCode
   url: https://github.com/FormantIO/view-embed-react-wrapper
 - group: build
-  title: ''
+  title: FormantIO/universe-localization-example
   type: SourceCode
   url: https://github.com/FormantIO/universe-localization-example
 - group: build
-  title: ''
+  title: FormantIO/schemas — JSON schemas used by Formant modules
   type: SourceCode
   url: https://github.com/FormantIO/schemas
 - group: build
-  title: ''
+  title: FormantIO/homebrew-formant — Homebrew tap for fctl
   type: SourceCode
   url: https://github.com/FormantIO/homebrew-formant
 - group: build
-  title: ''
+  title: FormantIO/OfflineCommands
   type: SourceCode
   url: https://github.com/FormantIO/OfflineCommands
 - group: build
-  title: ''
+  title: FormantIO/dataviz-chatgpt — ChatGPT prompts for Formant dataviz
   type: SourceCode
   url: https://github.com/FormantIO/dataviz-chatgpt
 - group: build
-  title: ''
+  title: FormantIO/formant-institutional-skills — Formant skills for Claude Code
   type: SourceCode
   url: https://github.com/FormantIO/formant-institutional-skills
 - group: build
-  title: ''
+  title: FormantIO/formant-style-guide — Formant Brand Style Guide 2026
   type: SourceCode
   url: https://github.com/FormantIO/formant-style-guide
 - group: build
-  title: ''
+  title: Python (PyPI)
   type: SDKs
   url: https://pypi.org/project/formant/
 - group: build
-  title: ''
+  title: fctl CLI
   type: Tools
   url: https://docs.formant.io/reference/fctl-overview-and-installation
 - group: start
@@ -384,7 +388,7 @@ common:
   type: Pricing
   url: https://formant.io/pricing
 - group: company
-  title: ''
+  title: Notes
   type: Blog
   url: https://formant.io/notes
 - group: other
@@ -408,11 +412,11 @@ common:
   type: Customers
   url: ''
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/formantio/formant-institutional-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/formantio/formant-agent-plugins
 created: '2026-05-25'
@@ -526,7 +530,7 @@ overview: 'Formant publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Formant''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, signup flow, tooling, and 72 more developer resources.'
-random_paper: 3
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -552,17 +556,17 @@ rules:
   slug: formant-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 30.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: base
-      contribution: -3.52
+      contribution: -3.53
       facet: open_source
       score: 0.0
       weight: 0.1
@@ -572,9 +576,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.19
+    base: 35.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.32
+    uncapped: 30.65
   coverage:
     artifact_dirs: 17
     catalog_earned: 46.3
@@ -582,18 +586,18 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.3
   facets:
     access_clarity: 10.6
     contract_governance: 9.8
-    contract_quality: 64.4
+    contract_quality: 64.8
     developer_ergonomics: 45.8
     discoverability: 57.1
     operational_transparency: 7.1
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 32.8
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     contracts:
@@ -606,9 +610,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

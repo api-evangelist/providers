@@ -183,7 +183,7 @@ plans:
 - name: consentvia-com Plans Pricing
   plan_count: 2
   slug: consentvia-com-plans-pricing
-random_paper: 18
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 57

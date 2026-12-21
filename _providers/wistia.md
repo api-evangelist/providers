@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.6
-  scored_at: '2026-12-12'
+  score: 57.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 120
   human_in_the_loop: 0
@@ -985,7 +989,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/wistia/capabilities/wistia-capability-edges.yml
-  title: ''
+  title: Wistia Business Capability Map
   type: CapabilityMap
   url: capabilities/wistia-capability-edges.yml
 - group: agent
@@ -1207,11 +1211,11 @@ common:
   type: DataLicense
   url: data-license/wistia-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wistia/agent-plugins
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://wistia.com/.well-known/agent-skills/index.json
 created: '2026-05-11'
@@ -1248,7 +1252,7 @@ plans:
 - name: Wistia Price Estimates
   plan_count: 0
   slug: wistia-price-estimates
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: Wistia Rate Limits
@@ -1273,14 +1277,14 @@ scopes:
   summary_line: 7 scopes
 score:
   band: exemplar
-  composite: 76.1
+  composite: 76.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.79
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 33.7
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1290,7 +1294,7 @@ score:
       weight: 0.1
     base: 72.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.1
+    uncapped: 76.16
   coverage:
     artifact_dirs: 44
     catalog_earned: 70.8
@@ -1317,7 +1321,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 76.0
+  previous_composite: 76.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1339,9 +1343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -18,7 +18,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: false
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.1
-  scored_at: '2026-12-12'
+  score: 6.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -134,7 +138,7 @@ overview: 'Kurashigram is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   The Kurashigram catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 6
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 68
@@ -154,14 +158,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -1.02
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 8.3
       weight: 0.15
     base: 11.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.44
+    uncapped: 10.36
   coverage:
     artifact_dirs: 14
     catalog_earned: 41.5
@@ -200,9 +204,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

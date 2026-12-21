@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -164,7 +168,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lalal-ai/capabilities/lalal-ai-capability-edges.yml
-  title: ''
+  title: LALAL.AI Business Capability Map
   type: CapabilityMap
   url: capabilities/lalal-ai-capability-edges.yml
 - group: company
@@ -207,7 +211,7 @@ common:
   type: Documentation
   url: https://www.lalal.ai/api/v1/docs/
 - group: start
-  title: ''
+  title: API overview and integration guide
   type: GettingStarted
   url: https://www.lalal.ai/api/
 - group: commercial
@@ -239,7 +243,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/OmniSaleGmbH
 - group: build
-  title: ''
+  title: Official LALAL.AI API Examples (Python)
   type: GitHubRepository
   url: https://github.com/OmniSaleGmbH/lalalai
 - group: operate
@@ -247,7 +251,7 @@ common:
   type: ContactUs
   url: mailto:support@lalal.ai
 - group: build
-  title: ''
+  title: Python Example Client
   type: SDKs
   url: https://github.com/OmniSaleGmbH/lalalai/tree/main/api-v1/python
 - group: commercial
@@ -271,7 +275,7 @@ common:
   url: https://www.lalal.ai/api/v1/docs/
 - group: agent
   href: https://artifacts.apis.io/lalal-ai/llms/lalal-ai-llms.txt
-  title: ''
+  title: Provider-published llms.txt (verbatim, www.lalal.ai/llms.txt)
   type: LLMsTxt
   url: llms/lalal-ai-llms.txt
 - group: build
@@ -281,7 +285,7 @@ common:
   url: packages/lalal-ai-packages.yml
 - group: agent
   href: https://artifacts.apis.io/lalal-ai/mcp/lalal-ai-mcp.yml
-  title: ''
+  title: API Evangelist candidate — LALAL.AI publishes no MCP server
   type: X-MCPServerCandidate
   url: mcp/lalal-ai-mcp.yml
 - group: design
@@ -291,7 +295,7 @@ common:
   url: conventions/lalal-ai-conventions.yml
 - group: design
   href: https://artifacts.apis.io/lalal-ai/conventions/lalal-ai-conventions.yml
-  title: ''
+  title: uuid4 idempotency_key on every mutating split and voice-change operation
   type: Idempotency
   url: conventions/lalal-ai-conventions.yml
 - group: design
@@ -305,7 +309,7 @@ common:
   type: Lifecycle
   url: lifecycle/lalal-ai-lifecycle.yml
 - group: operate
-  title: ''
+  title: API v0 deprecation notice
   type: Deprecation
   url: https://www.lalal.ai/api/help/
 - group: operate
@@ -325,7 +329,7 @@ common:
   url: data-model/lalal-ai-data-model.yml
 - group: start
   href: https://artifacts.apis.io/lalal-ai/sandbox/lalal-ai-sandbox.yml
-  title: ''
+  title: Scalar interactive API reference at /api/v1/docs/ (live-fire, no test mode)
   type: Console
   url: sandbox/lalal-ai-sandbox.yml
 - group: agent
@@ -437,7 +441,7 @@ plans:
 - name: LALAL.AI Plans Pricing
   plan_count: 9
   slug: lalal-ai-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: LALAL.AI Rate Limits
@@ -468,14 +472,14 @@ rules:
   slug: lalal-ai-rules
 score:
   band: strong
-  composite: 61.0
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.18
+      contribution: 0.14
       facet: regulatory
       mean: 17.9
-      score: 16.7
+      score: 18.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -485,7 +489,7 @@ score:
       weight: 0.1
     base: 61.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.96
+    uncapped: 61.28
   coverage:
     artifact_dirs: 42
     catalog_earned: 70.0
@@ -493,7 +497,7 @@ score:
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -501,7 +505,7 @@ score:
     developer_ergonomics: 72.7
     discoverability: 64.3
     operational_transparency: 31.0
-  previous_composite: 61.3
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -517,9 +521,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

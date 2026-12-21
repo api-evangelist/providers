@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 520
   human_in_the_loop: 15
@@ -1169,12 +1173,7 @@ apis:
   description: Zone Policies are Org-level policies that allow or deny traffic from source zones to destination zones for tenants and services. This tag provides the Zone Policies derived for a Site
   name: Juniper Mist AI Sites Zone Policies API
   slug: mist-ai-sites-zone-policies-api
-- baseURL: https://api.mist.com
-  baseurl_source: declared
-  description: The Mist API API from Juniper Mist AI, for mist api.
-  name: Juniper Mist AI Mist API
-  slug: mist-ai-mist-api-api
-artifact_total: 672
+artifact_total: 671
 asyncapis:
 - description: ''
   name: Mist Ai Webhooks
@@ -1886,7 +1885,7 @@ common:
   url: https://www.juniper.net/
 - group: other
   href: https://artifacts.apis.io/mist-ai/capabilities/mist-ai-capability-edges.yml
-  title: ''
+  title: Juniper Mist AI Business Capability Map
   type: CapabilityMap
   url: capabilities/mist-ai-capability-edges.yml
 - group: operate
@@ -1894,7 +1893,7 @@ common:
   type: IssueTracker
   url: https://github.com/mistsys/mist_openapi/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/mistsys/mist_openapi/blob/master/LICENSE
 - group: agent
@@ -1921,7 +1920,7 @@ common:
   type: Documentation
   url: https://www.juniper.net/documentation/product/us/en/mist/
 - group: docs
-  title: ''
+  title: Mist API Reference
   type: Documentation
   url: https://www.juniper.net/documentation/us/en/software/mist/api/http/api/
 - group: start
@@ -1937,83 +1936,83 @@ common:
   type: Support
   url: https://www.mist.com/support/
 - group: docs
-  title: ''
+  title: Mist Configuration Guides
   type: Documentation
   url: https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/index.html
 - group: docs
-  title: ''
+  title: Mist Wired Assurance Configuration
   type: Documentation
   url: https://www.juniper.net/documentation/us/en/software/mist/mist-wired/index.html
 - group: docs
-  title: ''
+  title: Mist WAN Assurance Configuration
   type: Documentation
   url: https://www.juniper.net/documentation/us/en/software/mist/mist-wan-assurance/index.html
 - group: docs
-  title: ''
+  title: Mist Access Assurance Configuration
   type: Documentation
   url: https://www.juniper.net/documentation/us/en/software/mist/mist-access-assurance/index.html
 - group: learn
-  title: ''
+  title: Mist Training Portal
   type: Training
   url: https://learningportal.juniper.net/juniper/user_activity_info.aspx?id=11584
 - group: operate
-  title: ''
+  title: Mist Community
   type: Forums
   url: https://community.juniper.net/communities/community-home?CommunityKey=eef41fa9-dd0c-4eaf-93b6-94f08a0bf09a
 - group: build
-  title: ''
+  title: Mist Systems GitHub
   type: GitHubOrganization
   url: https://github.com/mistsys
 - group: build
-  title: ''
+  title: Mist Automation & Programmability
   type: GitHubOrganization
   url: https://github.com/Mist-Automation-Programmability
 - group: build
-  title: ''
+  title: Juniper Networks GitHub
   type: GitHubOrganization
   url: https://github.com/Juniper
 - group: build
-  title: ''
+  title: Mist OpenAPI 3.1 Specification
   type: SourceCode
   url: https://github.com/mistsys/mist_openapi
 - group: build
-  title: ''
+  title: Terraform Provider for Juniper Mist
   type: SDKs
   url: https://github.com/Juniper/terraform-provider-mist
 - group: build
-  title: ''
+  title: Terraform Mist Modules
   type: SDKs
   url: https://github.com/Juniper/terraform-mist-modules
 - group: build
-  title: ''
+  title: Mist iOS Indoor Location SDK (VBLE)
   type: SDKs
   url: https://github.com/mistsys/mist-vble-ios-sdk
 - group: build
-  title: ''
+  title: Mist Android Indoor Location SDK (VBLE)
   type: SDKs
   url: https://github.com/mistsys/mist-vble-android-sdk
 - group: build
-  title: ''
+  title: Mist Browser Extension
   type: Tools
   url: https://github.com/Mist-Automation-Programmability/mist_browser_extension
 - group: build
-  title: ''
+  title: Mist PSK Manager
   type: Tools
   url: https://github.com/Mist-Automation-Programmability/mist_psk
 - group: build
-  title: ''
+  title: Mist Switch Operator
   type: Tools
   url: https://github.com/Mist-Automation-Programmability/mist_switch_operator
 - group: build
-  title: ''
+  title: Mist Switch Converter
   type: Tools
   url: https://github.com/Mist-Automation-Programmability/mist_switch_converter
 - group: build
-  title: ''
+  title: Mist API Cookbook
   type: CodeExamples
   url: https://github.com/Mist-Automation-Programmability/Mist-API-Cookbook
 - group: build
-  title: ''
+  title: Mist WebSocket Examples
   type: CodeExamples
   url: https://github.com/Mist-Automation-Programmability/mist_websocket_examples
 - group: commercial
@@ -2029,11 +2028,11 @@ common:
   type: Blog
   url: https://blogs.juniper.net/category/mist
 - group: operate
-  title: ''
+  title: Mist API Changelog
   type: ChangeLog
   url: https://github.com/mistsys/mist_openapi/blob/master/CHANGELOG.md
 - group: docs
-  title: ''
+  title: Mist Regional Clouds
   type: Documentation
   url: https://www.juniper.net/documentation/us/en/software/mist/api/http/getting-started/regions
 created: '2026-05-25T00:00:00.000Z'
@@ -2682,14 +2681,14 @@ modified: '2026-05-25'
 name: Juniper Mist AI
 nav: Providers
 network: true
-overview: 'Juniper Mist AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 224 APIs, including Admins API, Admins Login API, Admins Login - OAuth2 API, and 221 more. Tagged areas include Artificial Intelligence, AIOps, Networking, Wi-Fi, and Wireless LAN.
+overview: 'Juniper Mist AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 223 APIs, including Admins API, Admins Login API, Admins Login - OAuth2 API, and 220 more. Tagged areas include Artificial Intelligence, AIOps, Networking, Wi-Fi, and Wireless LAN.
 
 
   The Juniper Mist AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Juniper Mist AI''s developer surface includes changelog, API reference, authentication, developer portal, documentation, getting-started guide, support, and 45 more developer resources.'
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -2710,14 +2709,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.0
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.95
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 28.1
       weight: 0.15
     - against: base
       contribution: -5.19
@@ -2732,15 +2731,15 @@ score:
       weight: 0.1
     base: 51.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.01
+    uncapped: 51.26
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
@@ -2751,7 +2750,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 47.7
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2759,7 +2758,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 222
+      total: 221
     mcp: derived
     skills: derived
   regulatory:
@@ -2767,9 +2766,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

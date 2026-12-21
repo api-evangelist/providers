@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Flex
   type: ParentCompany
   url: https://apis.io/providers/flex/
 coverage:
@@ -30,7 +30,7 @@ name: Maza
 nav: Providers
 network: true
 overview: Maza is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Financial Services, Banking, and Immigration.
-random_paper: 5
+random_paper: 25
 slug: maza
 tags:
 - Company

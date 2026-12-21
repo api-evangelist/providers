@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-12-12'
+  score: 24.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -87,7 +91,7 @@ apis:
   description: Account lookup data - branches, users, service types, referral sources.
   name: SmartMoving Reference Data API
   slug: smartmoving-reference-data-api
-artifact_total: 31
+artifact_total: 33
 collections:
 - collection_type: open
   name: SmartMoving Open Customers API
@@ -111,6 +115,11 @@ collections:
   name: SmartMoving Open API
   slug: open-smartmoving
 common:
+- group: agent
+  href: https://artifacts.apis.io/smartmoving/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/smartmoving/rules/smartmoving-rules.yml
   title: ''
@@ -184,7 +193,7 @@ common:
   url: http://help.smartmoving.com/en/articles/13553177-how-to-prepare-for-smartmoving-onboarding-and-kickoff
 - group: other
   href: https://artifacts.apis.io/smartmoving/capabilities/smartmoving-capability-edges.yml
-  title: ''
+  title: SmartMoving Business Capability Map
   type: CapabilityMap
   url: capabilities/smartmoving-capability-edges.yml
 - group: agent
@@ -237,6 +246,14 @@ common:
   title: ''
   type: Blog
   url: https://www.smartmoving.com/blog/rss.xml
+coverage:
+  checked: '2026-12-12'
+  detail: Developer portal pages are JavaScript-rendered and no machine‑readable OpenAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://developer.smartmoving.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-04'
 description: SmartMoving is an all-in-one CRM and operations platform for moving companies, covering lead capture, sales and estimating, booking, dispatch and scheduling, storage, and customer follow-up. SmartMoving exposes a documented Open API (Azure API Management) to Growth Plan customers, authenticated with an x-api-key header, that reads and writes the platform's core CRM objects - customers, opportunities (quotes/estimates), leads, jobs/moves, payments, and follow-ups - plus a free, universally available Lead API for pushing new leads into an account from any lead provider or website. The API is offered in two tiers - Basic (read-only, for reporting and analytics) and Premium (read/write plus webhooks, for full integration and automation).
 finops:
@@ -295,12 +312,12 @@ overview: 'SmartMoving publishes 1 API contract, indexed on the [APIs.io](https:
   The SmartMoving catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SmartMoving''s developer surface includes support, pricing, getting-started guide, authentication, documentation, engineering blog, and 21 more developer resources.'
+  SmartMoving''s developer surface includes support, pricing, getting-started guide, authentication, documentation, engineering blog, and 22 more developer resources.'
 plans:
 - name: SmartMoving Plans Pricing
   plan_count: 3
   slug: smartmoving-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: SmartMoving Rate Limits
@@ -320,7 +337,7 @@ rules:
   slug: smartmoving-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 33.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -335,25 +352,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.98
+    base: 33.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.1
+    uncapped: 33.44
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 68.8
     catalog_earned_first_party: 0.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 0.3
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
     contract_quality: 14.8
-    developer_ergonomics: 57.0
+    developer_ergonomics: 58.7
     discoverability: 83.9
     operational_transparency: 16.7
-  previous_composite: 28.1
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -363,15 +380,16 @@ score:
       marker_coverage: 0.0
       total: 6
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -385,6 +403,12 @@ security:
   name: SmartMoving Domain Security
   slug: smartmoving-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: smartmoving-create-and-retrieve-customer
+  slug: smartmoving-create-and-retrieve-customer
+- name: smartmoving-get-opportunity-with-payments
+  slug: smartmoving-get-opportunity-with-payments
 slug: smartmoving
 tags:
 - Moving Software

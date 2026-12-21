@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -394,7 +398,7 @@ common:
   url: https://www.commbank.com.au/about-us/our-company/management/emma-bunnell.html
 - group: other
   href: https://artifacts.apis.io/commonwealth-bank/capabilities/commonwealth-bank-capability-edges.yml
-  title: ''
+  title: Commonwealth Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/commonwealth-bank-capability-edges.yml
 - group: other
@@ -693,7 +697,7 @@ overview: 'Commonwealth Bank publishes 8 API contracts, indexed on the [APIs.io]
 
 
   Commonwealth Bank''s developer surface includes documentation, authentication, developer portal, API reference, support, engineering blog, and 40 more developer resources.'
-random_paper: 15
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -714,18 +718,18 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: developing
-  composite: 53.3
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.14
+      contribution: 2.4
       facet: regulatory
       mean: 20.4
-      score: 48.0
+      score: 36.4
       weight: 0.15
-    base: 49.19
+    base: 49.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.33
+    uncapped: 51.62
   coverage:
     artifact_dirs: 40
     catalog_earned: 60.8
@@ -733,11 +737,11 @@ score:
     catalog_gap: 39.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: -1.7
   facets:
     access_clarity: 78.3
     contract_governance: 35.6
-    contract_quality: 28.8
+    contract_quality: 28.9
     developer_ergonomics: 50.5
     discoverability: 73.2
     operational_transparency: 35.7
@@ -748,7 +752,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 50.4
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -764,9 +768,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

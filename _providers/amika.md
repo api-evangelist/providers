@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 139
   human_in_the_loop: 5
@@ -61,31 +65,124 @@ apis:
   baseurl_source: declared
   description: The API keys API from Amika — 2 operation(s) for api keys.
   name: Amika API keys API
+  phrasing_intents:
+  - id: getApiV0beta1ApiKeys
+    intent: List API keys (v0beta1)
+    question: Which API keys have I created?
+  - id: postApiV0beta1ApiKeys
+    intent: Create an API key (v0beta1)
+    question: How do I create an API key for my organization?
+  - id: deleteApiV0beta1ApiKeysById
+    intent: Delete an API key (v0beta1)
+    question: How do I revoke an API key?
+  - id: getApiKeys
+    intent: List API keys
+    question: Which API keys exist across my organization and my user account?
+  - id: postApiKeys
+    intent: Create an API key
+    question: How can I mint a new API key with a name?
+  - id: deleteApiKeysById
+    intent: Delete an API key (legacy)
+    question: How do I delete an API key through the legacy endpoint?
+  phrasing_ops: 6
   slug: amika-api-keys-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Docker registries API from Amika — 2 operation(s) for docker registries.
   name: Amika Docker registries API
+  phrasing_intents:
+  - id: getApiV0beta1DockerRegistries
+    intent: List Docker registries
+    question: Which Docker registries are registered for my organization?
+  - id: postApiV0beta1DockerRegistries
+    intent: Register a Docker registry
+    question: How do I add a private Docker registry so my agents can pull images from it?
+  - id: deleteApiV0beta1DockerRegistriesById
+    intent: Delete a Docker registry
+    question: How do I remove a Docker registry from our configuration?
+  phrasing_ops: 3
   slug: amika-docker-registries-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Downloads API from Amika — 1 operation(s) for downloads.
   name: Amika Downloads API
+  phrasing_intents:
+  - id: getApiV0beta1StorageDownloads
+    intent: List signed download URLs for bucket objects
+    question: How do I get download links for every file in my org's storage bucket?
+  - id: postApiV0beta1StorageDownloads
+    intent: Create a signed download URL for a file
+    question: How do I generate a temporary download link for a file in my org's storage?
+  phrasing_ops: 2
   slug: amika-downloads-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Git user settings API from Amika — 1 operation(s) for git user settings.
   name: Amika Git user settings API
+  phrasing_intents:
+  - id: getApiV0beta1GitUserSettings
+    intent: Read the v0beta1 git user settings
+    question: What git user name and email does the v0beta1 API return for me?
+  - id: postApiV0beta1GitUserSettings
+    intent: Set git user name and email (v0beta1)
+    question: How do I set my git user name and email with the v0beta1 API?
+  - id: getGitUserSettings
+    intent: Read the git user settings
+    question: What git user name and email does the current git-user-settings endpoint return?
+  - id: postGitUserSettings
+    intent: Set git user name and email
+    question: How do I set my git user name and email on the git-user-settings endpoint?
+  phrasing_ops: 4
   slug: amika-git-user-settings-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Integrations API from Amika — 2 operation(s) for integrations.
   name: Amika Integrations API
+  phrasing_intents:
+  - id: getApiV0beta1IntegrationsCredentials
+    intent: List connected integrations (v0beta1)
+    question: Which integrations are connected to my account on the v0beta1 API?
+  - id: deleteApiV0beta1IntegrationsByProviderCredentials
+    intent: Disconnect an integration (v0beta1)
+    question: How do I disconnect a connected integration on the v0beta1 API?
+  - id: getIntegrationsCredentials
+    intent: List connected integrations (legacy)
+    question: Which integrations are connected to my account on the legacy endpoint?
+  - id: deleteIntegrationsByProviderCredentials
+    intent: Disconnect an integration
+    question: How do I disconnect a third-party integration for my account?
+  phrasing_ops: 4
   slug: amika-integrations-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Repositories API from Amika — 5 operation(s) for repositories.
   name: Amika Repositories API
+  phrasing_intents:
+  - id: getApiV0beta1Repositories
+    intent: List repositories (v0beta1)
+    question: Which repositories does my organization have in the v0beta1 API?
+  - id: postApiV0beta1Repositories
+    intent: Create or update a repository (v0beta1)
+    question: How do I register a new repository in the v0beta1 API?
+  - id: getApiV0beta1RepositoriesById
+    intent: Read a repository (v0beta1)
+    question: What are the details of one repository in the v0beta1 API?
+  - id: deleteApiV0beta1RepositoriesByIdImage
+    intent: Clear a repository's image config (v0beta1)
+    question: How do I remove the image configuration from a v0beta1 repository?
+  - id: getApiV0beta1RepositoriesByIdIntegrations
+    intent: List a repository's MCP integrations (v0beta1)
+    question: Which MCP integrations are attached to a v0beta1 repository?
+  - id: putApiV0beta1RepositoriesByIdIntegrations
+    intent: Replace a repository's MCP integrations (v0beta1)
+    question: How do I replace all MCP integrations on a v0beta1 repository?
+  - id: getApiV0beta1RepositoriesByIdWorkflow
+    intent: Read a repository's workflow (v0beta1)
+    question: What workflow does a v0beta1 repository use?
+  - id: putApiV0beta1RepositoriesByIdWorkflow
+    intent: Replace a repository's workflow (v0beta1)
+    question: How do I replace the workflow of a v0beta1 repository?
+  phrasing_ops: 15
   slug: amika-repositories-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
@@ -96,46 +193,223 @@ apis:
   baseurl_source: declared
   description: The SandboxSnapshots API from Amika — 3 operation(s) for sandboxsnapshots.
   name: Amika SandboxSnapshots API
+  phrasing_intents:
+  - id: getApiV0beta1SandboxSnapshots
+    intent: List sandbox snapshots (v0beta1)
+    question: Which snapshots captured from a sandbox are in my org?
+  - id: postApiV0beta1SandboxSnapshots
+    intent: Capture a sandbox snapshot (v0beta1)
+    question: How do I capture a snapshot of a running sandbox?
+  - id: getApiV0beta1SandboxSnapshotsScrubPreview
+    intent: Preview secrets scrubbed from a sandbox (v0beta1)
+    question: Which injected secrets would a scrub-and-delete capture remove?
+  - id: getApiV0beta1SandboxSnapshotsByRef
+    intent: Read a sandbox snapshot (v0beta1)
+    question: How do I read a v0beta1 sandbox snapshot by name?
+  - id: deleteApiV0beta1SandboxSnapshotsByRef
+    intent: Delete a sandbox snapshot (v0beta1)
+    question: How do I delete a v0beta1 sandbox snapshot?
+  - id: getApiV0beta1RigSnapshots
+    intent: List captured sandbox snapshots (beta)
+    question: Which snapshots of running sandboxes did my org capture?
+  - id: postApiV0beta1RigSnapshots
+    intent: Capture a snapshot of a running sandbox
+    question: How do I take a snapshot of a running sandbox that includes secrets?
+  - id: getApiV0beta1RigSnapshotsScrubPreview
+    intent: Preview secrets scrubbed by snapshot mode
+    question: Which injected secrets would scrub_and_delete remove from my sandbox?
+  phrasing_ops: 20
   slug: amika-sandboxsnapshots-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Secrets API from Amika — 11 operation(s) for secrets.
   name: Amika Secrets API
+  phrasing_intents:
+  - id: postApiV0beta1SecretsSshPublicKeys
+    intent: Add or replace an SSH public key
+    question: How do I add a public key so I can SSH into my sandboxes?
+  - id: getApiV0beta1SecretsSshPublicKeys
+    intent: List my SSH public keys
+    question: Which SSH public keys have I uploaded for sandbox access?
+  - id: deleteApiV0beta1SecretsSshPublicKeysById
+    intent: Delete an SSH public key
+    question: How do I remove an SSH public key I no longer use?
+  - id: getApiV0beta1Secrets
+    intent: List all my secrets
+    question: What secrets do I have stored in Amika?
+  - id: postApiV0beta1Secrets
+    intent: Create a generic secret
+    question: How do I store a generic secret like a database password?
+  - id: putApiV0beta1SecretsById
+    intent: Update a generic secret
+    question: How do I change the value of a secret I already have?
+  - id: deleteApiV0beta1SecretsById
+    intent: Delete a generic secret
+    question: How do I delete a secret I no longer need?
+  - id: getApiV0beta1SecretsClaude
+    intent: List Claude credentials
+    question: Which Claude API credentials do I have stored?
+  phrasing_ops: 41
   slug: amika-secrets-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Services API from Amika — 2 operation(s) for services.
   name: Amika Services API
+  phrasing_intents:
+  - id: postApiV0beta1Services
+    intent: Create a service definition for a repo
+    question: How do I define a service for a repository in the v0beta1 API?
+  - id: putApiV0beta1ServicesById
+    intent: Update a service definition
+    question: How do I change the ports of a service I already defined?
+  - id: deleteApiV0beta1ServicesById
+    intent: Delete a service definition
+    question: How do I remove a service definition from the v0beta1 API?
+  - id: postServices
+    intent: Create a service definition for a repository
+    question: How do I register a new service for a git repository using the legacy /services endpoint?
+  - id: putServicesById
+    intent: Update a service definition
+    question: How do I change the ports of a service defined under the legacy /services path?
+  - id: deleteServicesById
+    intent: Delete a service definition
+    question: How do I delete a service definition using the legacy /services path?
+  phrasing_ops: 6
   slug: amika-services-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Slack API from Amika — 2 operation(s) for slack.
   name: Amika Slack API
+  phrasing_intents:
+  - id: getApiV0beta1SlackSettings
+    intent: Read the beta Slack settings
+    question: What channels and features are configured for Slack in the beta API?
+  - id: putApiV0beta1SlackSettings
+    intent: Set the v0beta1 Slack settings
+    question: How do I set the v0beta1 Slack settings for a repository and agent?
+  - id: getApiV0beta1SlackChannelSettings
+    intent: List v0beta1 per-channel Slack settings
+    question: Which channels have v0beta1 Slack settings configured?
+  - id: putApiV0beta1SlackChannelSettings
+    intent: Set the v0beta1 per-channel Slack settings
+    question: How do I set v0beta1 Slack settings for a specific channel?
+  - id: deleteApiV0beta1SlackChannelSettings
+    intent: Delete the v0beta1 per-channel Slack settings
+    question: How do I remove v0beta1 Slack settings for a channel?
+  - id: getSlackSettings
+    intent: Read the Slack workspace settings
+    question: What are the current Slack workspace settings?
+  - id: putSlackSettings
+    intent: Set the Slack settings
+    question: How do I set the Slack settings for a repository and agent?
+  - id: getSlackChannelSettings
+    intent: List per-channel Slack settings
+    question: Which channels have per-channel Slack settings configured?
+  phrasing_ops: 10
   slug: amika-slack-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Uploads API from Amika — 2 operation(s) for uploads.
   name: Amika Uploads API
+  phrasing_intents:
+  - id: postApiV0beta1StorageUploads
+    intent: Create a signed upload URL for one file
+    question: How do I get a one-time signed URL to upload a single file to my org's storage bucket?
+  - id: postApiV0beta1StorageUploadsBatch
+    intent: Create signed upload URLs for several files
+    question: How can I get signed upload URLs for many files at once instead of one at a time?
+  phrasing_ops: 2
   slug: amika-uploads-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The AgentSessions API from Amika — 4 operation(s) for agentsessions.
   name: Amika Agent Sessions API
+  phrasing_intents:
+  - id: postApiV0beta1AgentSessions
+    intent: Message a coding agent (v0beta1)
+    question: How do I ask a coding agent to write code for me through the v0beta1 API?
+  - id: getApiV0beta1AgentSessions
+    intent: List agent sessions (v0beta1)
+    question: Which agent sessions have my team been running in the v0beta1 API?
+  - id: postApiV0beta1AgentSessionsStream
+    intent: Stream a coding agent reply (v0beta1)
+    question: Can I stream a coding agent's reply as it comes in, v0beta1?
+  - id: getApiV0beta1AgentSessionsById
+    intent: Read an agent session (v0beta1)
+    question: What did a particular agent session do in the v0beta1 API?
+  - id: getApiV0beta1AgentSessionsByIdEvents
+    intent: Stream an agent session's events (v0beta1)
+    question: Can I stream the events of an agent session in real time with v0beta1?
+  - id: postAgentSessions
+    intent: Message a coding agent (legacy)
+    question: How do I ask a coding agent to write code for me on the legacy agent-sessions path?
+  - id: getAgentSessions
+    intent: List agent sessions (legacy)
+    question: Which agent sessions has my team been running on the legacy agent-sessions path?
+  - id: postAgentSessionsStream
+    intent: Stream a coding agent reply (legacy)
+    question: Can I stream a coding agent's reply as it comes in on the legacy path?
+  phrasing_ops: 10
   slug: amika-agentsessions-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Hosts API from Amika — 3 operation(s) for hosts.
   name: Amika Hosts API
+  phrasing_intents:
+  - id: getApiV0beta1Hosts
+    intent: List hosts on the v0beta1 API
+    question: Which hosts are registered on my organization's v0beta1 API?
+  - id: postApiV0beta1Hosts
+    intent: Register a host on the v0beta1 API
+    question: How do I register a new host on the v0beta1 API?
+  - id: getApiV0beta1HostsById
+    intent: Get a host on the v0beta1 API
+    question: What URL and sizes does a v0beta1 host have?
+  - id: putApiV0beta1HostsById
+    intent: Replace a host on the v0beta1 API
+    question: How do I rotate a v0beta1 host's secret?
+  - id: deleteApiV0beta1HostsById
+    intent: Delete a host on the v0beta1 API
+    question: How do I delete a v0beta1 host and its secret?
+  - id: postApiV0beta1HostsByIdReveal
+    intent: Reveal a host's secret on v0beta1
+    question: How do I read a v0beta1 host's secret?
+  - id: getHosts
+    intent: List the organization's host machines
+    question: Which host machines are registered to my organization?
+  - id: postHosts
+    intent: Register a host machine
+    question: How do I register a server machine as a host in my organization?
+  phrasing_ops: 14
   slug: amika-hosts-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Linear API from Amika — 1 operation(s) for linear.
   name: Amika Linear API
+  phrasing_intents:
+  - id: getApiV0beta1LinearSettings
+    intent: Get the Linear default repo and agent settings (v0beta1)
+    question: What default Linear repository and agent settings does my org use?
+  - id: putApiV0beta1LinearSettings
+    intent: Set the Linear default repo and agent settings (v0beta1)
+    question: How do I set my org's default Linear repository and agent name?
+  - id: getLinearSettings
+    intent: Get the Linear default repo and agent settings
+    question: Which Linear repository and agent does my org use?
+  - id: putLinearSettings
+    intent: Set the Linear default repo and agent settings
+    question: How do I change my org's default Linear repository and agent?
+  phrasing_ops: 4
   slug: amika-linear-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: The Meta API from Amika — 1 operation(s) for meta.
   name: Amika Meta API
+  phrasing_intents:
+  - id: getApiVersions
+    intent: List supported API release tiers
+    question: Which API release tiers does the server support?
+  phrasing_ops: 1
   slug: amika-meta-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
@@ -151,26 +425,108 @@ apis:
   baseurl_source: declared
   description: A cloud account is the organization's own account with a sandbox provider. Amika stores its API key and never returns it. Each route takes the account's id or name.
   name: Amika Cloud accounts API
+  phrasing_intents:
+  - id: getCloudAccounts
+    intent: List cloud accounts
+    question: Which cloud accounts does my organization have connected?
+  - id: postCloudAccounts
+    intent: Connect a cloud account
+    question: How do I connect my sandbox provider account?
+  - id: postCloudAccountsRegions
+    intent: List regions a key can create rigs in
+    question: Which regions can my provider key create rigs in?
+  - id: getCloudAccountsByRef
+    intent: Get a cloud account
+    question: What are the details of one of my cloud accounts?
+  - id: patchCloudAccountsByRef
+    intent: Update a cloud account
+    question: Can I rename a cloud account or change its API key?
+  - id: deleteCloudAccountsByRef
+    intent: Delete a cloud account
+    question: How do I disconnect and delete a cloud account?
+  - id: getCloudAccountsByRefSizes
+    intent: List rig sizes allowed for an account
+    question: Which rig sizes can I create with a cloud account?
+  phrasing_ops: 7
   slug: amika-cloud-accounts-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: 'A command run runs one shell command on a rig, and records its output and exit code. Runs in one session on a rig start one at a time, in order. Runs in different sessions run in parallel. If the rig '
   name: Amika Command runs API
+  phrasing_intents:
+  - id: getCommandRuns
+    intent: List command runs on rigs
+    question: Which commands have run on my rigs recently?
+  - id: postCommandRuns
+    intent: Run a shell command on a rig
+    question: How do I run a shell command on a rig?
+  - id: getCommandRunsById
+    intent: Get a command run
+    question: What was the exit code of a specific command run?
+  - id: getCommandRunsByIdEvents
+    intent: Read command output after a sequence number
+    question: How do I stream a command's output as it runs?
+  - id: postCommandRunsByIdCancel
+    intent: Cancel a queued or running command run
+    question: How do I cancel a command that's still queued?
+  phrasing_ops: 5
   slug: amika-command-runs-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: Act for your own product's end-users. Mint a short-lived principal token for an end-user, and give it to that end-user's client app. Requests with the token act as the end-user, who reaches only its o
   name: Amika IAM API
+  phrasing_intents:
+  - id: postIamPrincipalTokens
+    intent: Mint a principal token for an end-user
+    question: How do I give a client app a short-lived token that acts as one of my end-users?
+  - id: deleteIamPrincipalTokensById
+    intent: Revoke a principal token
+    question: How do I make an end-user's principal token stop working immediately?
+  - id: postIamEndUsersByExternalIdDisable
+    intent: Disable an end-user
+    question: How do I disable an end-user so its principal tokens stop working?
+  phrasing_ops: 3
   slug: amika-iam-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: A job run is one execution of a job. It runs the job's steps in order, one command run per step, and stops at the first step that fails. Start a job run now with `POST /job-runs`.
   name: Amika Job runs API
+  phrasing_intents:
+  - id: postJobRuns
+    intent: Start a job run now
+    question: How do I kick off a job outside its schedule?
+  - id: getJobRuns
+    intent: List job runs
+    question: Which jobs ran on a particular rig?
+  - id: getJobRunsById
+    intent: Get a job run
+    question: What happened in each step of a job run?
+  - id: postJobRunsByIdCancel
+    intent: Cancel a job run
+    question: Can I stop a job run that is still pending?
+  phrasing_ops: 4
   slug: amika-job-runs-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
   description: 'A job runs a list of commands on one rig on a cron schedule. Each time the schedule fires, the job starts a job run. Set `enabled: false` to pause a job, and `enabled: true` to resume it. Each route t'
   name: Amika Jobs API
+  phrasing_intents:
+  - id: postJobs
+    intent: Create a cron job with steps
+    question: How do I schedule a series of commands on a rig at regular intervals?
+  - id: getJobs
+    intent: List jobs
+    question: Which jobs in my organization are scheduled to run?
+  - id: getJobsByJob
+    intent: Get a job
+    question: When does a particular job run next?
+  - id: patchJobsByJob
+    intent: Pause, resume or change a job
+    question: How do I pause a job so it stops running?
+  - id: deleteJobsByJob
+    intent: Delete a job and its runs
+    question: How do I delete a job and all of its runs?
+  phrasing_ops: 5
   slug: amika-jobs-api
 - baseURL: https://app.amika.dev/api/v0beta1
   baseurl_source: declared
@@ -282,7 +638,7 @@ common:
   url: https://www.amika.dev/blog
 - group: other
   href: https://artifacts.apis.io/amika/capabilities/amika-capability-edges.yml
-  title: ''
+  title: Amika Business Capability Map
   type: CapabilityMap
   url: capabilities/amika-capability-edges.yml
 - group: other
@@ -303,7 +659,7 @@ common:
   type: ContributionGuide
   url: https://github.com/gofixpoint/amika/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/gofixpoint/amika/blob/main/LICENSE
 - group: start
@@ -733,7 +1089,7 @@ plans:
 - name: Amika Price Estimates
   plan_count: 0
   slug: amika-price-estimates
-random_paper: 11
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -749,14 +1105,14 @@ rules:
   slug: amika-rules
 score:
   band: exemplar
-  composite: 68.1
+  composite: 68.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: base
       contribution: 2.53
@@ -769,9 +1125,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 59.66
+    base: 59.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.12
+    uncapped: 68.51
   coverage:
     artifact_dirs: 43
     catalog_earned: 77.8
@@ -779,18 +1135,18 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.8
+  delta: 0.4
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 66.3
+    contract_quality: 66.5
     developer_ergonomics: 78.4
     discoverability: 73.2
     operational_transparency: 26.2
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 60.3
+  previous_composite: 68.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -806,10 +1162,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

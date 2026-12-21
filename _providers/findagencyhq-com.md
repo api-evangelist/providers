@@ -121,7 +121,7 @@ overview: 'findagencyhq-com publishes 1 API contract indexed on the [APIs.io](ht
 
 
   The findagencyhq-com catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 5
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 57

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.usehatchapp.com
@@ -78,7 +82,7 @@ common:
   url: plans/hatch-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/hatch/capabilities/hatch-capability-edges.yml
-  title: ''
+  title: Hatch Business Capability Map
   type: CapabilityMap
   url: capabilities/hatch-capability-edges.yml
 - group: agent
@@ -255,7 +259,7 @@ plans:
 - name: Hatch Plans Pricing
   plan_count: 3
   slug: hatch-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Hatch Rate Limits
@@ -275,14 +279,14 @@ rules:
   slug: hatch-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 59.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.69
+      contribution: -0.51
       facet: regulatory
       mean: 20.4
-      score: 15.8
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -292,7 +296,7 @@ score:
       weight: 0.1
     base: 54.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.21
+    uncapped: 59.39
   coverage:
     artifact_dirs: 36
     catalog_earned: 61.5
@@ -300,7 +304,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
@@ -308,7 +312,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 59.5
+  previous_composite: 59.2
   provenance:
     conformance: derived
     contracts:
@@ -323,9 +327,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 15.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

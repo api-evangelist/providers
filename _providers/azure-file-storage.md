@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 0
@@ -53,7 +57,7 @@ agentic_access:
   operation_count: 66
   slug: azure-file-storage-agentic-access
   summary_line: 66 operations · 45 acting
-api_count: 5
+api_count: 2
 apis:
 - description: Azure Resource Manager REST API for managing storage accounts, FileService settings, and FileShare resources at the control-plane level. Authentication uses Microsoft Entra ID OAuth 2.0 bearer tokens.
   name: Azure Storage Resource Provider API (File Services / Shares)
@@ -63,47 +67,7 @@ apis:
   description: The Azure Files FileREST data-plane API (version 2027-03-07, from Microsoft's azure-rest-api-specs) for operating on shares, directories and files in a storage account over HTTPS, addressed per accoun
   name: Azure Files Azure File Storage API
   slug: azure-file-storage-azure-file-storage-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Account-level file service operations
-  name: Azure Files Account API
-  slug: azure-file-storage-account-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Directory operations within a share
-  name: Azure Files Directories API
-  slug: azure-file-storage-directories-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Directory API from Azure Files, for directory.
-  name: Azure Files Directory API
-  slug: azure-file-storage-directory-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The File API from Azure Files, for file.
-  name: Azure Files File API
-  slug: azure-file-storage-file-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: File operations
-  name: Azure Files Files API
-  slug: azure-file-storage-files-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Service API from Azure Files, for service.
-  name: Azure Files Service API
-  slug: azure-file-storage-service-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Share API from Azure Files, for share.
-  name: Azure Files Share API
-  slug: azure-file-storage-share-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: File share operations
-  name: Azure Files Shares API
-  slug: azure-file-storage-shares-api
-artifact_total: 35
+artifact_total: 27
 collections:
 - collection_type: open
   name: Azure Files FileREST Account API
@@ -123,7 +87,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/azure-file-storage/capabilities/azure-file-storage-capability-edges.yml
-  title: ''
+  title: Azure Files Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-file-storage-capability-edges.yml
 - group: agent
@@ -368,7 +332,7 @@ modified: '2026-09-16'
 name: Azure Files
 nav: Providers
 network: true
-overview: 'Azure Files publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Azure File Storage API, Account API, Directories API, and 7 more. Tagged areas include Storage, File Storage, File Shares, NFS, and Cloud.
+overview: 'Azure Files publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Azure File Storage API, and 1 more. Tagged areas include Storage, File Storage, File Shares, NFS, and Cloud.
 
 
   The Azure Files catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -379,7 +343,7 @@ plans:
 - name: Azure Files Plans Pricing
   plan_count: 3
   slug: azure-file-storage-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 7
   name: Azure Files Rate Limits
@@ -404,14 +368,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 63.8
+  composite: 61.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -419,33 +383,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.78
+    base: 58.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.84
+    uncapped: 61.39
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 80.8
+    artifact_dirs: 41
+    catalog_earned: 77.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 34.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.4
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 55.8
+    contract_quality: 47.5
     developer_ergonomics: 57.6
-    discoverability: 89.3
+    discoverability: 83.9
     operational_transparency: 71.4
-  previous_composite: 64.1
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 88.9
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 9
+      total: 1
     mcp: derived
     skills: derived
   regulatory:
@@ -453,9 +417,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

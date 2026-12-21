@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -88,47 +92,164 @@ apis:
   baseurl_source: contract
   description: Available currencies, regions, and payment methods for the partner account.
   name: Blockchain.com Eligibility API
+  phrasing_intents:
+  - id: GetCurrencies
+    intent: List currencies enabled on my account
+    question: Which crypto and fiat currencies are enabled on my account?
+  - id: GetRegions
+    intent: List countries and states supported by BcPay
+    question: Which countries and states can I sell crypto in?
+  - id: GetPaymentMethods
+    intent: List payment methods enabled on my account
+    question: Which payment methods are enabled on my account?
+  phrasing_ops: 3
   slug: blockchain.com-eligibility-api
 - baseURL: https://api.blockchain.info/nft-market-api
   baseurl_source: contract
   description: The nft API from Blockchain.com — 1 operation(s) for nft.
   name: Blockchain.com Nft API
+  phrasing_intents:
+  - id: getPublicNftAccountAssetsByOwnerAddress
+    intent: List NFTs owned by an address
+    question: Which NFTs does a wallet own?
+  phrasing_ops: 1
   slug: blockchain.com-nft-api
 - baseURL: https://api.blockchain.info/nft-market-api
   baseurl_source: contract
   description: The nft_v2 API from Blockchain.com — 2 operation(s) for nft_v2.
   name: Blockchain.com Nft V2 API
+  phrasing_intents:
+  - id: getPublicNftV2AssetByNetworkByContractAddressByTokenId
+    intent: Get an NFT asset
+    question: What are the details of a specific NFT on a blockchain?
+  - id: getPublicNftV2AccountAssetsByOwnerAddress
+    intent: List NFTs owned by an address
+    question: Which NFTs does a wallet own?
+  phrasing_ops: 2
   slug: blockchain.com-nft-v2-api
 - baseURL: https://api.blockchain.info/partner-gateway/partner-api
   baseurl_source: contract
   description: Order listing and lookup.
   name: Blockchain.com Orders API
+  phrasing_intents:
+  - id: ListOrders
+    intent: List partner orders
+    question: Which crypto purchase orders has my partner account placed?
+  - id: GetOrderById
+    intent: Get a partner order
+    question: What are the details of one partner order?
+  phrasing_ops: 2
   slug: blockchain.com-orders-api
 - baseURL: https://api.blockchain.com/v3/exchange
   baseurl_source: declared
   description: Get account status and initiate deposits and withdrawals
   name: Blockchain.com Payments API
+  phrasing_intents:
+  - id: getAccounts
+    intent: Get my account balances
+    question: What balances do I have across all my accounts?
+  - id: getAccountByTypeAndCurrency
+    intent: Get an account balance for a currency
+    question: How much of a specific currency is in one of my accounts?
+  - id: getDepositAddress
+    intent: Get a deposit address for a currency
+    question: How do I get a deposit address for a cryptocurrency?
+  - id: getDeposits
+    intent: List my deposits
+    question: What deposits have I received?
+  - id: getDepositById
+    intent: Check a deposit's status
+    question: Has my funds deposit cleared?
+  - id: getWhitelist
+    intent: List whitelisted withdrawal accounts
+    question: Which withdrawal accounts are whitelisted?
+  - id: getWhitelistByCurrency
+    intent: List whitelisted withdrawal accounts for a currency
+    question: Which withdrawal accounts are whitelisted for a given currency?
+  - id: getWithdrawals
+    intent: List my withdrawals
+    question: What withdrawals have I requested?
+  phrasing_ops: 10
   slug: blockchain.com-payments-api
 - baseURL: https://api.blockchain.info/nft-market-api
   baseurl_source: contract
   description: The Public API from Blockchain.com — 3 operation(s) for public.
   name: Blockchain.com Public API
+  phrasing_intents:
+  - id: getPublicNftAccountAssetsByOwnerAddress
+    intent: List NFTs owned by an address (legacy)
+    question: Which NFTs does a wallet own, using the older v1 endpoint?
+  - id: getPublicNftV2AccountAssetsByOwnerAddress
+    intent: List NFTs owned by an address (v2)
+    question: What NFTs does a wallet hold, using the v2 endpoint?
+  - id: getPublicNftV2AssetByNetworkByContractAddressByTokenId
+    intent: Get an NFT by network, contract and token ID
+    question: How do I look up a single NFT by its contract address and token ID?
+  phrasing_ops: 3
   slug: blockchain.com-public-api
 - baseURL: https://api.blockchain.info/partner-gateway/partner-api
   baseurl_source: contract
   description: Real-time buy quotes.
   name: Blockchain.com Quote API
+  phrasing_intents:
+  - id: GetQuoteBuy
+    intent: Get a real-time buy quote for crypto
+    question: How many Bitcoin will I get for $100 right now?
+  phrasing_ops: 1
   slug: blockchain.com-quote-api
 - baseURL: https://api.blockchain.com/v3/exchange
   baseurl_source: declared
   description: Post orders and get information about historical trades
   name: Blockchain.com Trading API
+  phrasing_intents:
+  - id: getFees
+    intent: Get the current trading fee level
+    question: What are the current trading fees on Blockchain.com?
+  - id: getOrders
+    intent: List my open and filled orders
+    question: Which of my orders are still open?
+  - id: createOrder
+    intent: Place a buy or sell order
+    question: How do I buy or sell a cryptocurrency on the exchange?
+  - id: deleteAllOrders
+    intent: Cancel all my open orders
+    question: How do I cancel every open order at once?
+  - id: getOrderById
+    intent: Get one order by ID
+    question: What is the status of a specific order?
+  - id: deleteOrder
+    intent: Cancel a single order
+    question: How do I cancel one open order?
+  - id: getFills
+    intent: List filled trades
+    question: Which of my trades have actually filled?
+  phrasing_ops: 7
   slug: blockchain.com-trading-api
 - baseURL: https://api.blockchain.com/v3/exchange
   baseurl_source: declared
   conformant_ops: 1
   description: Retrieve current prices and markets
   name: Blockchain.com Unauthenticated API
+  phrasing_intents:
+  - id: getL2OrderBook
+    intent: Get level 2 order book for a symbol
+    question: Can I see the aggregated buy and sell levels for a currency pair?
+  - id: getL3OrderBook
+    intent: Get level 3 order book for a symbol
+    question: Can I see every individual order on the book instead of aggregated levels?
+  - id: getTickers
+    intent: Get price ticker for all symbols
+    question: What is the current price and volume for every trading pair?
+  - id: getTickerBySymbol
+    intent: Get price ticker for one symbol
+    question: What is the current bid, ask and volume for BTC/USD?
+  - id: getSymbols
+    intent: List all trading symbols
+    question: Which symbols are currently trading?
+  - id: getSymbolByName
+    intent: Get status of one symbol
+    question: Is a particular symbol halted from trading?
+  phrasing_ops: 6
   slug: blockchain.com-unauthenticated-api
 - description: Real-time WebSocket APIs covering two distinct surfaces — the Bitcoin / blockchain.info explorer socket (unconfirmed transactions, new blocks, per-address activity) and the Blockchain.com Exchange mer
   name: Blockchain.com WebSocket APIs
@@ -140,44 +261,138 @@ apis:
   baseurl_source: declared
   description: Bitcoin address summaries and unspent outputs.
   name: Blockchain.com Addresses API
+  phrasing_intents:
+  - id: getAddress
+    intent: Get a single Bitcoin address
+    question: How much BTC has a Bitcoin address received and sent?
+  - id: getMultiAddress
+    intent: Summarize several addresses
+    question: What is the balance and recent activity of several addresses at once?
+  - id: getUnspentOutputs
+    intent: List unspent outputs for addresses
+    question: Which UTXOs are available to spend for my addresses?
+  phrasing_ops: 3
   slug: blockchain.com-addresses-api
 - baseURL: https://api.blockchain.info
   baseurl_source: declared
   description: Bitcoin block lookups and the latest block.
   name: Blockchain.com Blocks API
+  phrasing_intents:
+  - id: getBlock
+    intent: Get a single block by hash
+    question: How do I see the details of one Bitcoin block?
+  - id: getBlocksByHeight
+    intent: Get blocks at a height
+    question: Which blocks were mined at a given height?
+  - id: getLatestBlock
+    intent: Get the latest block
+    question: What is the hash of the most recent block?
+  phrasing_ops: 3
   slug: blockchain.com-blocks-api
 - baseURL: https://api.blockchain.info
   baseurl_source: declared
   description: Historical time-series datasets for Bitcoin network metrics.
   name: Blockchain.com Charts API
+  phrasing_intents:
+  - id: getChart
+    intent: Get a chart's time-series data
+    question: How has the Bitcoin hash rate changed over the last year?
+  phrasing_ops: 1
   slug: blockchain.com-charts-api
 - baseURL: https://api.blockchain.info
   baseurl_source: declared
   conformant_ops: 0
   description: Bitcoin exchange rates and fiat conversion.
   name: Blockchain.com Market Data API
+  phrasing_intents:
+  - id: getTicker
+    intent: Get the Bitcoin price ticker
+    question: What is the current price of Bitcoin in USD and EUR?
+  - id: convertToBtc
+    intent: Convert fiat to Bitcoin
+    question: How many Bitcoin is 100 US dollars worth right now?
+  - id: listSymbols
+    intent: List all trading symbols
+    question: Which trading pairs are available on the exchange?
+  - id: getSymbol
+    intent: Get details for one trading symbol
+    question: What does the BTC-USD trading pair include?
+  - id: listTickers
+    intent: List prices and 24-hour metrics for all pairs
+    question: What are the current prices and 24-hour changes for every trading pair?
+  - id: getTickersBySymbol
+    intent: Get the ticker for one trading pair
+    question: What is the current price of BTC-GBP?
+  - id: getL2OrderBook
+    intent: Get the aggregated level-2 order book
+    question: What are the best bid and ask prices for BTC-USD, aggregated by price level?
+  - id: getL3OrderBook
+    intent: Get the full per-order level-3 book
+    question: Can I see every single bid and ask order on BTC-USD?
+  phrasing_ops: 8
   slug: blockchain.com-market-data-api
 - baseURL: https://api.blockchain.info
   baseurl_source: declared
   description: Simple network metrics — difficulty, block height, supply, ETA, averages.
   name: Blockchain.com Network API
+  phrasing_intents:
+  - id: getDifficulty
+    intent: Get the current mining difficulty
+    question: What is the current Bitcoin mining difficulty?
+  - id: getBlockCount
+    intent: Get the current block height
+    question: What block height is the Bitcoin chain at?
+  - id: getLatestHash
+    intent: Get the hash of the latest block
+    question: What is the hash of the most recently mined block?
+  - id: getBcPerBlock
+    intent: Get the current block reward
+    question: How many bitcoins does a miner get per block right now?
+  - id: getTotalBc
+    intent: Get total bitcoins in circulation
+    question: How many bitcoins are in circulation?
+  - id: getProbability
+    intent: Get the chance of a hash solving a block
+    question: What is the probability that a single hash attempt finds the next block?
+  - id: getHashesToWin
+    intent: Get hashes needed to solve a block
+    question: How many hashes on average does it take to solve a block?
+  - id: getNextRetarget
+    intent: Get the next difficulty retarget block
+    question: When is the next difficulty retarget scheduled?
+  phrasing_ops: 13
   slug: blockchain.com-network-api
 - baseURL: https://api.blockchain.info
   baseurl_source: declared
   conformant_ops: 0
   description: Mining pool distribution.
   name: Blockchain.com Pools API
+  phrasing_intents:
+  - id: getPools
+    intent: Get mining pool block distribution
+    question: Which mining pools have mined the most blocks over the last week?
+  phrasing_ops: 1
   slug: blockchain.com-pools-api
 - baseURL: https://api.blockchain.info
   baseurl_source: declared
   conformant_ops: 1
   description: Real-time blockchain statistics.
   name: Blockchain.com Stats API
+  phrasing_intents:
+  - id: getStats
+    intent: Get real-time Bitcoin network statistics
+    question: What is the current Bitcoin price and hash rate?
+  phrasing_ops: 1
   slug: blockchain.com-stats-api
 - baseURL: https://api.blockchain.info
   baseurl_source: declared
   description: Bitcoin transaction lookups.
   name: Blockchain.com Transactions API
+  phrasing_intents:
+  - id: getTransaction
+    intent: Get a Bitcoin transaction
+    question: What inputs and outputs made up a Bitcoin transaction?
+  phrasing_ops: 1
   slug: blockchain.com-transactions-api
 artifact_total: 49
 asyncapis:
@@ -441,14 +656,14 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 52.2
+  composite: 52.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.24
+      contribution: 3.38
       facet: regulatory
       mean: 19.5
-      score: 41.1
+      score: 42.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -456,9 +671,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.71
+    base: 49.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.25
+    uncapped: 52.41
   coverage:
     artifact_dirs: 36
     catalog_earned: 57.9
@@ -466,11 +681,11 @@ score:
     catalog_gap: 57.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 44.5
+    contract_quality: 44.6
     developer_ergonomics: 64.5
     discoverability: 78.6
     operational_transparency: 54.8
@@ -480,7 +695,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.6
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -496,9 +711,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 41.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

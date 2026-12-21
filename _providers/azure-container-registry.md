@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-12-12'
+  score: 29.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
@@ -53,7 +57,7 @@ agentic_access:
   operation_count: 101
   slug: azure-container-registry-agentic-access
   summary_line: 101 operations · 59 acting
-api_count: 4
+api_count: 3
 apis:
 - baseURL: https://management.azure.com
   baseurl_source: spec
@@ -445,22 +449,7 @@ apis:
     question: Can I remove a private endpoint connection from my registry?
   phrasing_ops: 4
   slug: azure-container-registry-private-endpoint-connections-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Operation API from Azure Container Registry, for operation.
-  name: Azure Container Registry Operation API
-  slug: azure-container-registry-operation-api
-- baseURL: https://{registry}.azurecr.io/
-  baseurl_source: declared
-  description: The Repositories API from Azure Container Registry, for repositories.
-  name: Azure Container Registry Repositories API
-  slug: azure-container-registry-repositories-api
-- baseURL: https://{registry}.azurecr.io/
-  baseurl_source: declared
-  description: The Tags API from Azure Container Registry, for tags.
-  name: Azure Container Registry Tags API
-  slug: azure-container-registry-tags-api
-artifact_total: 173
+artifact_total: 170
 collections:
 - collection_type: open
   name: ContainerRegistryManagementClient Operation API
@@ -610,7 +599,7 @@ common:
   url: finops/azure-container-registry-finops.yml
 - group: other
   href: https://artifacts.apis.io/azure-container-registry/capabilities/azure-container-registry-capability-edges.yml
-  title: ''
+  title: Azure Container Registry Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-container-registry-capability-edges.yml
 - group: start
@@ -1135,7 +1124,7 @@ modified: '2026-05-19'
 name: Azure Container Registry
 nav: Providers
 network: true
-overview: 'Azure Container Registry publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Registries API, Replications API, Webhooks API, and 18 more. Tagged areas include Microsoft Azure, Container Images, Containers, Docker, and Registry.
+overview: 'Azure Container Registry publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Registries API, Replications API, Webhooks API, and 15 more. Tagged areas include Microsoft Azure, Container Images, Containers, Docker, and Registry.
 
 
   The Azure Container Registry catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -1146,7 +1135,7 @@ plans:
 - name: Azure Container Registry Plans Pricing
   plan_count: 3
   slug: azure-container-registry-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 22
   name: Azure Container Registry Rate Limits
@@ -1194,14 +1183,14 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: exemplar
-  composite: 70.1
+  composite: 70.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1209,33 +1198,33 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 64.83
+    base: 64.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.11
+    uncapped: 70.17
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 88.0
     catalog_earned_first_party: 24.0
     catalog_gap: 27.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.1
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 60.8
+    contract_quality: 60.4
     developer_ergonomics: 66.9
     discoverability: 78.3
     operational_transparency: 71.4
-  previous_composite: 69.8
+  previous_composite: 70.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 76.2
+      callable: 72.2
       derived: 0
-      marker_coverage: 19.0
-      total: 21
+      marker_coverage: 16.7
+      total: 18
     mcp: first-party
     skills: derived
   regulatory:
@@ -1243,9 +1232,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

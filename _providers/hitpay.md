@@ -22,7 +22,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: three_quarters
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: half
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-12-12'
+  score: 43.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 0
@@ -644,7 +648,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/hitpay/capabilities/hitpay-capability-edges.yml
-  title: ''
+  title: HitPay Business Capability Map
   type: CapabilityMap
   url: capabilities/hitpay-capability-edges.yml
 - group: build
@@ -711,11 +715,6 @@ common:
   title: ''
   type: Blog
   url: https://www.hitpayapp.com/blog
-- group: docs
-  href: https://artifacts.apis.io/hitpay/openapi/_original/hitpay-openapi-original.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/hitpay-openapi-original.json
 - group: agent
   href: https://artifacts.apis.io/hitpay/mcp/hitpay-mcp.yml
   title: ''
@@ -844,7 +843,7 @@ common:
   type: DataLicense
   url: data-license/hitpay-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hit-pay/claude-code-plugin
 created: '2026-07-17'
@@ -873,7 +872,7 @@ overview: 'HitPay publishes 1 API contract, indexed on the [APIs.io](https://api
   The HitPay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HitPay''s developer surface includes authentication, documentation, engineering blog, CLI, sandbox, changelog, getting-started guide, and 37 more developer resources.'
+  HitPay''s developer surface includes authentication, documentation, engineering blog, CLI, sandbox, changelog, getting-started guide, and 36 more developer resources.'
 plans:
 - name: HitPay Plans Pricing
   plan_count: 12
@@ -881,7 +880,7 @@ plans:
 - name: HitPay Price Estimates
   plan_count: 0
   slug: hitpay-price-estimates
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: HitPay Rate Limits
@@ -901,14 +900,14 @@ rules:
   slug: hitpay-rules
 score:
   band: strong
-  composite: 66.1
+  composite: 66.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.29
+      contribution: 2.49
       facet: regulatory
       mean: 19.5
-      score: 34.8
+      score: 36.1
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -918,7 +917,7 @@ score:
       weight: 0.1
     base: 61.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.13
+    uncapped: 66.33
   coverage:
     artifact_dirs: 42
     catalog_earned: 58.5
@@ -926,7 +925,7 @@ score:
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
@@ -941,7 +940,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 65.3
+  previous_composite: 66.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -957,9 +956,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 34.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -973,7 +972,7 @@ security:
 - kind: domain-security
   name: HitPay Domain Security
   slug: hitpay-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: HitPay Vulnerability Disclosure
   slug: hitpay-vulnerability-disclosure

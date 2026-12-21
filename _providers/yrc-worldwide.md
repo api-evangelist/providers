@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 13
 common:
@@ -60,55 +64,55 @@ common:
   type: Website
   url: https://www.myyellow.com
 - group: docs
-  title: ''
+  title: YRC Freight Customer Portal
   type: Documentation
   url: https://my.yrc.com
 - group: docs
-  title: ''
+  title: Holland Regional Customer Portal
   type: Documentation
   url: https://my.hollandregional.com
 - group: docs
-  title: ''
+  title: Reddaway Regional Customer Portal
   type: Documentation
   url: https://my.reddawayregional.com
 - group: docs
-  title: ''
+  title: New Penn Customer Portal
   type: Documentation
   url: https://tools.newpenn.com
 - group: docs
-  title: ''
+  title: Yellow Logistics
   type: Documentation
   url: https://myyellow.com/yellow-logistics/
 - group: docs
-  title: ''
+  title: Yellow Corporation Investor Relations
   type: Documentation
   url: https://investors.myyellow.com
 - group: operate
-  title: ''
+  title: Yellow Corporation Customer FAQ
   type: FAQ
   url: https://myyellow.com/customer-faq/
 - group: commercial
-  title: ''
+  title: Yellow Corporation Privacy Policy
   type: PrivacyPolicy
   url: https://myyellow.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Notice and Legal Disclaimer
   type: Legal
   url: https://myyellow.com/notice-and-legal-disclaimer/
 - group: commercial
-  title: ''
+  title: Yellow Corporation Chapter 11 Case Information (Epiq)
   type: Legal
   url: https://dm.epiq11.com/case/yellowcorporation/info
 - group: operate
-  title: ''
+  title: Yellow Customer Care
   type: Support
   url: mailto:customer.care@myyellow.com
 - group: operate
-  title: ''
+  title: Yellow Corporation Wind-Down Information
   type: StatusPage
   url: https://www.myyellow.com
 - group: other
-  title: ''
+  title: Ritchie Bros. Equipment Auctions
   type: ProfessionalServices
   url: https://www.rbauction.com
 - group: other
@@ -161,7 +165,7 @@ press:
 - date: ''
   title: Yellow is shutting down and headed for bankruptcy, the ...
   url: https://fox5sandiego.com/news/business/ap-business/ap-yellow-is-shutting-down-and-headed-for-bankruptcy-the-teamsters-union-says-heres-what-to-know/
-random_paper: 12
+random_paper: 36
 score:
   band: minimal
   composite: 0.0
@@ -188,9 +192,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

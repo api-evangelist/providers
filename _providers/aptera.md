@@ -12,12 +12,12 @@ api_count: 0
 artifact_total: 0
 common:
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/aptera
 - group: agent
   href: https://artifacts.apis.io/aptera/llms/aptera-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/aptera-llms.txt
 created: '2026-07-17'
@@ -30,7 +30,7 @@ name: Aptera
 nav: Providers
 network: true
 overview: Aptera is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software Development, Consulting, Application Modernization, and Microsoft.
-random_paper: 21
+random_paper: 37
 screenshot: https://apis.io/screenshots/aptera/aptera-2026-07-25T200928.png
 slug: aptera
 tags:

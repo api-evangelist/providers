@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 71.2
-  scored_at: '2026-12-12'
+  score: 71.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 6
@@ -212,7 +216,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/seomatic-ai/capabilities/seomatic-ai-capability-edges.yml
-  title: ''
+  title: SEOmatic Business Capability Map
   type: CapabilityMap
   url: capabilities/seomatic-ai-capability-edges.yml
 - group: start
@@ -426,7 +430,7 @@ plans:
 - name: SEOmatic Plans Pricing
   plan_count: 2
   slug: seomatic-ai-plans-pricing
-random_paper: 8
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -442,14 +446,14 @@ rules:
   slug: seomatic-ai-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 60.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 3.17
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 36.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -459,15 +463,15 @@ score:
       weight: 0.1
     base: 57.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.53
+    uncapped: 60.06
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 58.8
     catalog_earned_first_party: 8.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.6
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
@@ -481,7 +485,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.8
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -497,9 +501,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

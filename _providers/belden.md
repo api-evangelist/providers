@@ -27,24 +27,28 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 15
+artifact_total: 18
 common:
 - group: auth
   href: https://artifacts.apis.io/belden/security/belden-domain-security.yml
@@ -67,6 +71,10 @@ common:
   title: Hirschmann Technical Support
   type: Support
   url: https://hirschmann-support.belden.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.belden.com/partners
 - group: auth
   href: https://artifacts.apis.io/belden/security/belden-vulnerability-disclosure.yml
   title: Belden PSIRT vulnerability disclosure
@@ -143,6 +151,13 @@ features:
 - description: Hirschmann industrial switches support command-line interface (CLI), SNMP, and REST API management interfaces for programmatic device configuration and monitoring via HiOS software.
   name: Hirschmann CLI and SNMP
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/belden.png
+integrations:
+- description: Belden IO-Link masters and Hirschmann devices support OPC UA for secure, platform-independent data exchange between field devices and industrial applications.
+  name: OPC UA
+- description: MQTT protocol support in Belden IIoT devices for lightweight sensor data publishing to cloud platforms and industrial IoT brokers.
+  name: MQTT
+- description: SNMP v1, v2c, and v3 support across Hirschmann industrial switch product lines for integration with network management systems and monitoring tools.
+  name: SNMP
 jsonld:
 - class_count: 4
   name: Belden Context
@@ -159,7 +174,7 @@ overview: 'Belden is profiled on the [APIs.io](https://apis.io/) network. Tagged
   The Belden catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Belden''s developer surface includes documentation, support, engineering blog, and 11 more developer resources.'
+  Belden''s developer surface includes documentation, support, engineering blog, and 12 more developer resources.'
 press:
 - date: ''
   title: Belden Inc. - Financials - Quarterly Results
@@ -176,21 +191,21 @@ press:
 - date: ''
   title: Belden earnings up next as investors eye Physical AI push
   url: https://www.investing.com/news/earnings/belden-earnings-up-next-as-investors-eye-physical-ai-push-93CH-4500853
-random_paper: 2
+random_paper: 18
 score:
   band: emerging
-  composite: 18.9
+  composite: 19.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.5
       weight: 0.15
     base: 17.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.92
+    uncapped: 19.22
   coverage:
     artifact_dirs: 14
     catalog_earned: 35.0
@@ -198,7 +213,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
@@ -206,16 +221,16 @@ score:
     developer_ergonomics: 11.6
     discoverability: 48.2
     operational_transparency: 9.5
-  previous_composite: 19.0
+  previous_composite: 18.9
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

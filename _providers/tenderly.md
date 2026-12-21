@@ -12,38 +12,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-12-12'
+  score: 42.2
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Core REST API for managing Tenderly projects including smart contract simulations, alerts, Web3 Actions, contract management, wallet tracking, and virtual test environments.
@@ -201,25 +206,25 @@ plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 3
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Rate Limits
   slug: rate-limits
 score:
   band: thin
-  composite: 31.2
+  composite: 31.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.54
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 11.5
       weight: 0.15
     base: 31.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.2
+    uncapped: 31.45
   coverage:
     artifact_dirs: 15
     catalog_earned: 42.0
@@ -235,7 +240,7 @@ score:
     developer_ergonomics: 40.7
     discoverability: 80.0
     operational_transparency: 4.8
-  previous_composite: 30.9
+  previous_composite: 31.2
   provenance:
     mcp: first-party
   regulatory:
@@ -243,9 +248,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

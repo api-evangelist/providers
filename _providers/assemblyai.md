@@ -1,14 +1,12 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
+  label: Freemium
   onboarding: unknown
-  pricing: paid
+  pricing: freemium
   public: false
   source:
   - plans
-  - authentication
-  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -19,33 +17,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
-    mcp_server: false
+    mcp_registry_listing: hosted
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-12-12'
+  score: 66.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -57,10 +59,13 @@ api_count: 2
 apis:
 - baseURL: https://api.assemblyai.com
   baseurl_source: declared
-  description: Transcript related operations
+  description: Asynchronous pre-recorded speech-to-text. Upload or reference audio by URL, submit a transcription job with options such as speaker labels, language detection and PII redaction, then poll or receive a
   name: AssemblyAI Transcript API
   slug: assemblyai-transcript-api
-artifact_total: 36
+- description: Official hosted Model Context Protocol server (Streamable HTTP) that lets AI clients submit transcriptions of public audio URLs, read and delete transcripts, run Speech Understanding and summarize com
+  name: AssemblyAI MCP Server
+  slug: assemblyai-mcp-server
+artifact_total: 38
 asyncapis:
 - description: AssemblyAI Streaming Speech-to-Text API
   name: AssemblyAI Streaming Speech-to-Text API
@@ -76,6 +81,21 @@ collections:
   name: AssemblyAI LeMUR Transcript API
   slug: open-assemblyai-transcript-api
 common:
+- group: design
+  href: https://artifacts.apis.io/assemblyai/conventions/assemblyai-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/assemblyai-conventions.yml
+- group: build
+  href: https://artifacts.apis.io/assemblyai/mcp/assemblyai-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/assemblyai-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/assemblyai/mcp/assemblyai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/assemblyai-mcp.yml
 - group: design
   href: https://artifacts.apis.io/assemblyai/rules/assemblyai-rules.yml
   title: ''
@@ -216,7 +236,7 @@ common:
   url: https://www.assemblyai.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/assemblyai/capabilities/assemblyai-capability-edges.yml
-  title: ''
+  title: AssemblyAI Business Capability Map
   type: CapabilityMap
   url: capabilities/assemblyai-capability-edges.yml
 - group: operate
@@ -234,6 +254,14 @@ common:
   title: ''
   type: Plans
   url: plans/assemblyai-plans-pricing.yml
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://www.assemblyai.com/legal/privacy-policy
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://www.assemblyai.com/docs/pre-recorded-audio/select-the-region
 - group: company
   title: ''
   type: Website
@@ -290,7 +318,7 @@ common:
   type: StatusPage
   url: https://status.assemblyai.com/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/AssemblyAI/assemblyai-skill
 - group: other
@@ -299,15 +327,15 @@ common:
   type: Attestations
   url: compliance/assemblyai-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/assemblyai/assemblyai-livekit-reference-voice-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/assemblyai/assemblyai-pipecat-reference-voice-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/assemblyai/assemblyai-mcp
 created: '2024-06-06'
@@ -366,24 +394,28 @@ jsonld:
   property_count: 126
   slug: assemblyai-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.assemblyai.com requiring OAuth; 7 tools listed.
+  name: AssemblyAI MCP Server
+  slug: assemblyai-mcp-server
 modified: '2026-05-19'
 name: AssemblyAI
 nav: Providers
 network: true
-overview: 'AssemblyAI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Transcript API. Tagged areas include Artificial Intelligence, Audio, Speech, Transcription, and Speech-to-Text.
+overview: 'AssemblyAI publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Transcript API, and 1 more. Tagged areas include Artificial Intelligence, Audio, Speech, Transcription, and Speech-to-Text.
 
 
   The AssemblyAI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  AssemblyAI''s developer surface includes changelog, authentication, support, sandbox, getting-started guide, API reference, developer portal, and 45 more developer resources.'
+  AssemblyAI''s developer surface includes changelog, authentication, support, sandbox, getting-started guide, API reference, developer portal, and 50 more developer resources.'
 plans:
 - name: AssemblyAI Plans Pricing
-  plan_count: 9
+  plan_count: 8
   slug: assemblyai-plans-pricing
-random_paper: 2
+random_paper: 26
 rate_limits:
-- limit_count: 5
+- limit_count: 4
   name: AssemblyAI Rate Limits
   slug: assemblyai-rate-limits
 rules:
@@ -400,27 +432,27 @@ rules:
     warn: 5
   slug: assemblyai-asyncapi-spectral-rules
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: AssemblyAI API Rules
-  rule_count: 66
+  rule_count: 67
   severity_counts:
-    error: 62
+    error: 63
     hint: 0
     info: 1
     warn: 3
   slug: assemblyai-rules
 score:
   band: exemplar
-  composite: 67.3
+  composite: 72.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 2.53
       facet: regulatory
       mean: 17.9
-      score: 27.3
+      score: 34.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -428,31 +460,31 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.59
+    base: 70.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.29
+    uncapped: 72.38
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 80.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.3
+    artifact_dirs: 41
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 20.0
+  delta: 5.1
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
     contract_quality: 80.1
     developer_ergonomics: 59.9
-    discoverability: 75.0
-    operational_transparency: 57.1
+    discoverability: 86.7
+    operational_transparency: 78.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.3
+  previous_composite: 67.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -461,16 +493,16 @@ score:
       derived: 0
       marker_coverage: 50.0
       total: 2
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: rising
   upsert:
     applies: true

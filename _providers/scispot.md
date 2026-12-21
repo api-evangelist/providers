@@ -1,16 +1,16 @@
 ---
 access_model:
   confidence: medium
-  label: Enterprise
-  onboarding: unknown
-  pricing: enterprise
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -26,26 +26,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-12-12'
+  score: 50.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 0
@@ -53,7 +57,7 @@ agentic_access:
   operation_count: 192
   slug: scispot-agentic-access
   summary_line: 192 operations · 124 acting
-api_count: 3
+api_count: 2
 apis:
 - baseURL: https://cloudlab.scispot.io
   baseurl_source: declared
@@ -128,32 +132,7 @@ apis:
 - description: Hosted remote Model Context Protocol server that lets an AI assistant work with a Scispot workspace conversationally across Labsheets, ELN, inventory, Labflows and media, with per-user OAuth sign-in a
   name: Scispot MCP Server
   slug: scispot-mcp-server
-- baseURL: https://api.scispot.com/v1
-  baseurl_source: declared
-  description: Electronic Lab Notebook protocols and experimental records
-  name: Scispot ELN API
-  slug: scispot-eln-api
-- baseURL: https://api.scispot.com/v1
-  baseurl_source: declared
-  description: LIMS-style structured data tables for registries, sample tracking, and assay data
-  name: Scispot Labsheets API
-  slug: scispot-labsheets-api
-- baseURL: https://api.scispot.com/v1
-  baseurl_source: declared
-  description: Physical container management including plates, boxes, and racks
-  name: Scispot Manifests API
-  slug: scispot-manifests-api
-- baseURL: https://api.scispot.com/v1
-  baseurl_source: declared
-  description: Sample lifecycle management including barcoding and metadata
-  name: Scispot Samples API
-  slug: scispot-samples-api
-- baseURL: https://api.scispot.com/v1
-  baseurl_source: declared
-  description: Biological sequence management for DNA, RNA, and protein sequences
-  name: Scispot Sequences API
-  slug: scispot-sequences-api
-artifact_total: 46
+artifact_total: 41
 collections:
 - collection_type: open
   name: Scispot ELN API
@@ -176,7 +155,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/scispot/capabilities/scispot-capability-edges.yml
-  title: ''
+  title: Scispot Business Capability Map
   type: CapabilityMap
   url: capabilities/scispot-capability-edges.yml
 - group: design
@@ -313,16 +292,20 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://www.scispot.com/compbio
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.scispot.com/integrations
 - group: company
   title: ''
   type: Blog
   url: https://www.scispot.com/blog
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.scispot.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.scispot.com/.well-known/skills/index.json
 created: '2026-05-02'
@@ -368,18 +351,18 @@ modified: '2026-05-19'
 name: Scispot
 nav: Providers
 network: true
-overview: 'Scispot publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Scispot API - ELN API - Create API, Scispot API - ELN API - Delete API, Scispot API - ELN API - Find API, and 17 more. Tagged areas include Laboratory, Life Sciences, LIMS, ELN, and Biotechnology.
+overview: 'Scispot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Scispot API - ELN API - Create API, Scispot API - ELN API - Delete API, Scispot API - ELN API - Find API, and 12 more. Tagged areas include Laboratory, Life Sciences, LIMS, ELN, and Biotechnology.
 
 
   The Scispot catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Scispot''s developer surface includes changelog, getting-started guide, API reference, authentication, pricing, documentation, engineering blog, and 26 more developer resources.'
+  Scispot''s developer surface includes changelog, getting-started guide, API reference, authentication, pricing, documentation, engineering blog, and 27 more developer resources.'
 plans:
 - name: Scispot Plans Pricing
   plan_count: 4
   slug: scispot-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Scispot Rate Limits
@@ -409,8 +392,8 @@ rules:
     warn: 9
   slug: scispot-rules
 score:
-  band: strong
-  composite: 54.3
+  band: developing
+  composite: 53.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -425,33 +408,33 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 50.97
+    base: 49.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.28
+    uncapped: 53.03
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 65.8
+    artifact_dirs: 35
+    catalog_earned: 62.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.3
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -1.3
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 62.7
+    contract_quality: 59.7
     developer_ergonomics: 52.9
-    discoverability: 90.0
+    discoverability: 85.0
     operational_transparency: 28.6
-  previous_composite: 54.0
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 73.7
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 19
+      total: 14
     mcp: first-party
     skills: derived
   regulatory:
@@ -460,8 +443,8 @@ score:
     regime: Health
     regime_id: health
     score: 20.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

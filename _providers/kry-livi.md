@@ -27,27 +27,36 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
 - group: auth
+  href: https://artifacts.apis.io/kry-livi/security/kry-livi-domain-security.yml
   title: ''
+  type: DomainSecurity
+  url: security/kry-livi-domain-security.yml
+- group: auth
+  title: Vulnerability disclosure policy
   type: Security
   url: https://www.kry.se/vulnerability-disclosure/
 - group: auth
@@ -60,7 +69,7 @@ common:
   type: Website
   url: https://www.kry.se/en/
 - group: company
-  title: ''
+  title: Livi (UK)
   type: Website
   url: https://www.livi.co.uk/
 - group: company
@@ -72,7 +81,7 @@ common:
   type: Support
   url: https://support.kry.se/hc/en-us
 - group: operate
-  title: ''
+  title: Livi help centre
   type: HelpCenter
   url: https://support.livi.co.uk/hc/en-us
 - group: company
@@ -80,7 +89,7 @@ common:
   type: Blog
   url: https://www.livi.co.uk/news/
 - group: company
-  title: ''
+  title: Press and media
   type: Press
   url: https://www.kry.se/press/
 - group: commercial
@@ -88,7 +97,7 @@ common:
   type: Pricing
   url: https://www.kry.se/en/prices-payment/
 - group: start
-  title: ''
+  title: Get the app
   type: SignUp
   url: https://app.kry.se/app-link/all
 - group: commercial
@@ -100,34 +109,34 @@ common:
   type: PrivacyPolicy
   url: https://www.kry.se/en/legal/privacy-policy/
 - group: other
-  title: ''
+  title: Cookie policy
   type: Cookies
   url: https://www.kry.se/en/legal/cookies/
 - group: company
-  title: ''
+  title: Partner solutions (NHS, insurers, employers)
   type: Partners
   url: https://uk-partners.livi.co.uk/
 - group: company
-  title: ''
+  title: Careers
   type: Careers
   url: https://kry-1719827697.teamtailor.com/
 - group: auth
-  title: ''
+  title: Data security and AI
   type: Compliance
   url: https://www.kry.se/en/information-on-data-ai/
 - group: design
   href: https://artifacts.apis.io/kry-livi/conformance/kry-livi-conformance.yml
-  title: ''
+  title: Regulatory and data-protection conformance
   type: Conformance
   url: conformance/kry-livi-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/kry-livi/security/kry-livi-domain-security.yml
-  title: ''
+  title: Domain security probe
   type: DomainSecurity
   url: security/kry-livi-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/kry-livi/llms/kry-livi-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/kry-livi-llms.txt
 - group: company
@@ -169,22 +178,22 @@ network: true
 overview: 'KRY | LIVI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Digital Health, Telehealth, and Primary Care.
 
 
-  KRY | LIVI''s developer surface includes support, engineering blog, pricing, signup flow, and 22 more developer resources.'
-random_paper: 11
+  KRY | LIVI''s developer surface includes support, engineering blog, pricing, signup flow, and 23 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 23.7
+  composite: 24.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.95
       facet: regulatory
       mean: 12.1
-      score: 23.4
+      score: 25.1
       weight: 0.15
     base: 22.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.7
+    uncapped: 23.96
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -192,7 +201,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
@@ -222,9 +231,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

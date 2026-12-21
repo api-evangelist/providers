@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -58,6 +62,14 @@ apis:
   baseurl_source: declared
   description: Real-time email-address verification operations.
   name: Email Verifier API Verification API
+  phrasing_intents:
+  - id: verifyEmailGet
+    intent: Verify an email address (GET)
+    question: Is this email address deliverable according to the 16-point verification engine?
+  - id: verifyEmailPost
+    intent: Verify an email address (POST)
+    question: How do I verify an email address in a production server-to-server call?
+  phrasing_ops: 2
   slug: email-verifier-api-verification-api
 artifact_total: 44
 collections:
@@ -137,6 +149,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://emailverifierapi.com/privacy-policy/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://emailverifierapi.com/integrations/
 - group: build
   title: ''
   type: FreeTool
@@ -319,12 +335,12 @@ overview: 'Email Verifier API publishes 1 API contract indexed on the [APIs.io](
   The Email Verifier API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Email Verifier API''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, API reference, and 27 more developer resources.'
+  Email Verifier API''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, API reference, and 28 more developer resources.'
 plans:
 - name: Email Verifier API Plans Pricing
   plan_count: 14
   slug: email-verifier-api-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Email Verifier API Rate Limits
@@ -355,14 +371,14 @@ rules:
   slug: email-verifier-api-rules
 score:
   band: strong
-  composite: 54.4
+  composite: 54.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -372,7 +388,7 @@ score:
       weight: 0.1
     base: 54.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.45
+    uncapped: 54.46
   coverage:
     artifact_dirs: 39
     catalog_earned: 77.4
@@ -380,7 +396,7 @@ score:
     catalog_gap: 37.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
@@ -388,7 +404,7 @@ score:
     developer_ergonomics: 44.8
     discoverability: 80.4
     operational_transparency: 7.1
-  previous_composite: 54.6
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -404,9 +420,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -456,7 +460,7 @@ common:
   type: IssueTracker
   url: https://github.com/pingidentity/pingone-openapi-specifications/issues
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/pingidentity/pingone-openapi-specifications/blob/main/LICENSE
 - group: agent
@@ -527,7 +531,7 @@ common:
   url: https://www.pingidentity.com/en/legal/privacy.html
 - group: other
   href: https://artifacts.apis.io/ping-identity/capabilities/ping-identity-capability-edges.yml
-  title: ''
+  title: Ping Identity Business Capability Map
   type: CapabilityMap
   url: capabilities/ping-identity-capability-edges.yml
 - group: commercial
@@ -545,15 +549,15 @@ common:
   type: Attestations
   url: compliance/ping-identity-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pingidentity/agent-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pingidentity/ping-sdk-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pingidentity/aic-mcp-server
 created: '2025-02-08'
@@ -727,7 +731,7 @@ plans:
 - name: Ping Identity Price Estimates
   plan_count: 0
   slug: ping-identity-price-estimates
-random_paper: 5
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Ping Identity Rate Limits
@@ -756,10 +760,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: base
       contribution: -5.97
@@ -774,7 +778,7 @@ score:
       weight: 0.1
     base: 59.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.51
+    uncapped: 57.47
   coverage:
     artifact_dirs: 39
     catalog_earned: 80.8
@@ -782,7 +786,7 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
@@ -793,7 +797,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 57.7
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -809,9 +813,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free trial · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: free-trial
+  pricing: paid
   public: false
   source:
   - plans
@@ -24,33 +24,37 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
-    onboarding_descriptor: false
+    model_metadata: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-12-12'
+  score: 60.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -58,21 +62,71 @@ agentic_access:
   operation_count: 26
   slug: smsvertpro-com-agentic-access
   summary_line: 26 operations · 17 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://www.smsvertpro.com/api/v2
-  baseurl_source: declared
-  description: REST API V2 to send SMS, read delivery reports and replies, generate and verify OTP codes, manage contact lists, the STOP blacklist, credits and sub-accounts. Every action is a JSON POST with bearer t
-  name: SMS Vert Pro API
-  slug: sms-vert-pro-api
 - description: Hosted remote MCP server (streamable HTTP) letting AI assistants send SMS, check credits, read reports and replies, and run OTP flows; Bearer token or OAuth with dynamic client registration.
   name: SMS Vert Pro MCP Server
   slug: sms-vert-pro-mcp-server
-artifact_total: 18
+- baseURL: https://www.smsvertpro.com/api/v2
+  baseurl_source: declared
+  description: Obtenir ou renouveler le token d'API.
+  name: SMS Vert Pro Authentification API
+  slug: smsvertpro-com-authentification-api
+- baseURL: https://www.smsvertpro.com/api/v2
+  baseurl_source: declared
+  description: Solde, informations, tarif, sous-comptes et transferts de crédits.
+  name: SMS Vert Pro Compte API
+  slug: smsvertpro-com-compte-api
+- baseURL: https://www.smsvertpro.com/api/v2
+  baseurl_source: declared
+  description: Listes de contacts et contacts, avec champs personnalisés.
+  name: SMS Vert Pro Contacts API
+  slug: smsvertpro-com-contacts-api
+- baseURL: https://www.smsvertpro.com/api/v2
+  baseurl_source: declared
+  description: Envoyer des SMS, immédiatement ou en différé, et annuler un envoi programmé.
+  name: SMS Vert Pro Envoi API
+  slug: smsvertpro-com-envoi-api
+- baseURL: https://www.smsvertpro.com/api/v2
+  baseurl_source: declared
+  description: Numéros désinscrits (STOP), exclus de tous les envois.
+  name: SMS Vert Pro Liste noire API
+  slug: smsvertpro-com-liste-noire-api
+- baseURL: https://www.smsvertpro.com/api/v2
+  baseurl_source: declared
+  description: Codes de vérification à usage unique envoyés par SMS.
+  name: SMS Vert Pro OTP API
+  slug: smsvertpro-com-otp-api
+- baseURL: https://www.smsvertpro.com/api/v2
+  baseurl_source: declared
+  description: Statut de remise de chaque SMS et réponses reçues.
+  name: SMS Vert Pro Rapports et réponses API
+  slug: smsvertpro-com-rapports-et-reponses-api
+artifact_total: 26
 common:
+- group: auth
+  href: https://artifacts.apis.io/smsvertpro-com/security/smsvertpro-com-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/smsvertpro-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/smsvertpro-com/well-known/smsvertpro-com-smsvertpro-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/smsvertpro-com-smsvertpro-security.txt
+- group: auth
+  href: https://artifacts.apis.io/smsvertpro-com/well-known/smsvertpro-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/smsvertpro-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/smsvertpro-com/security/smsvertpro-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/smsvertpro-com-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/smsvertpro-com/capabilities/smsvertpro-com-capability-edges.yml
-  title: ''
+  title: SMS Vert Pro Business Capability Map
   type: CapabilityMap
   url: capabilities/smsvertpro-com-capability-edges.yml
 - group: agent
@@ -222,12 +276,19 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/3-bees-online
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.smsvertpro.com/integration-ia/
 created: '2026-11-24'
 description: SMS Vert Pro is a French professional SMS platform published since 2009 by 3 Bees Online SAS. It offers marketing and transactional SMS, RCS, OTP codes, contact lists and sub-accounts through a REST API (OpenAPI 3.1, bearer token), a hosted remote MCP server with OAuth, and open-source MCP servers in Python, TypeScript and PHP. Pricing is prepaid per SMS with no subscription, 10 free SMS to test, and online signup with business accounts validated by the team before activation.
 json_schemas:
 - name: CampaignReport
   property_count: 7
   slug: smsvertpro-com-campaign-report
+- name: ContactRef
+  property_count: 2
+  slug: smsvertpro-com-contact-ref
 - name: Contact
   property_count: 7
   slug: smsvertpro-com-contact
@@ -257,45 +318,45 @@ modified: '2026-12-03'
 name: SMS Vert Pro
 nav: Providers
 network: true
-overview: 'SMS Vert Pro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include SMS, Marketing, Messaging, France, and MCP.
+overview: 'SMS Vert Pro publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentification API, Compte API, Contacts API, and 5 more. Tagged areas include SMS, Marketing, Messaging, France, and MCP.
 
 
   The SMS Vert Pro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SMS Vert Pro''s developer surface includes sandbox, authentication, documentation, API reference, pricing, support, and 26 more developer resources.'
+  SMS Vert Pro''s developer surface includes sandbox, authentication, documentation, API reference, pricing, support, and 31 more developer resources.'
 plans:
 - name: SMS Vert Pro Plans Pricing
-  plan_count: 7
+  plan_count: 6
   slug: smsvertpro-com-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: SMS Vert Pro Rate Limits
   slug: smsvertpro-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: SMS Vert Pro API Rules
-  rule_count: 56
+  rule_count: 59
   severity_counts:
-    error: 52
+    error: 54
     hint: 0
     info: 1
-    warn: 3
+    warn: 4
   slug: smsvertpro-com-rules
 score:
-  band: developing
-  composite: 52.0
+  band: strong
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.69
+      contribution: 0.92
       facet: regulatory
       mean: 20.4
-      score: 15.8
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -303,24 +364,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.43
+    base: 56.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.03
+    uncapped: 56.96
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 80.8
     catalog_earned_first_party: 20.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 5.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 78.9
+    contract_quality: 80.6
     developer_ergonomics: 52.9
-    discoverability: 71.7
-    operational_transparency: 23.8
+    discoverability: 88.3
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -329,13 +390,7 @@ score:
     regions:
     - europe
     - france-iberia
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 53.0
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -343,7 +398,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 1
+      total: 7
     mcp: first-party
     skills: derived
   regulatory:
@@ -351,10 +406,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 15.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -362,11 +417,15 @@ security:
 - kind: authentication
   name: SMS Vert Pro Authentication
   slug: smsvertpro-com-authentication
-  summary_line: http · 1 scheme
+  summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
   name: SMS Vert Pro Domain Security
   slug: smsvertpro-com-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: SMS Vert Pro Vulnerability Disclosure
+  slug: smsvertpro-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 2
 skills:
 - name: otp-verification

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-12-12'
+  score: 26.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 14
@@ -171,6 +175,11 @@ collections:
   name: Tesla Authentication Vehicles API
   slug: open-tesla-vehicles-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/tesla/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/tesla/rules/tesla-rules.yml
   title: ''
@@ -191,11 +200,6 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/tesla-vocabulary.yml
-- group: agent
-  href: https://artifacts.apis.io/tesla/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/tesla/data-model/tesla-data-model.yml
   title: ''
@@ -263,7 +267,7 @@ common:
   url: finops/tesla-finops.yml
 - group: other
   href: https://artifacts.apis.io/tesla/capabilities/tesla-capability-edges.yml
-  title: ''
+  title: Tesla Business Capability Map
   type: CapabilityMap
   url: capabilities/tesla-capability-edges.yml
 - group: operate
@@ -275,7 +279,7 @@ common:
   type: Releases
   url: https://github.com/timdorr/tesla-api/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/timdorr/tesla-api/blob/master/LICENSE
 - group: agent
@@ -298,55 +302,47 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/tesla-motors
 - group: start
-  title: ''
+  title: Tesla Developer Portal
   type: Portal
   url: https://developer.tesla.com/
 - group: other
-  title: ''
+  title: Tesla Fleet API Announcements
   type: Announcements
   url: https://developer.tesla.com/docs/fleet-api/announcements
 - group: operate
-  title: ''
+  title: Tesla Fleet API FAQ
   type: FAQ
   url: https://developer.tesla.com/docs/fleet-api/support/faq
 - group: operate
-  title: ''
+  title: Tesla Developer Support
   type: Contact
   url: https://developer.tesla.com/docs/fleet-api/support/contact
 - group: other
-  title: ''
+  title: Tesla GitHub Organization
   type: Repository
   url: https://github.com/teslamotors
 - group: company
-  title: ''
+  title: Tesla Website
   type: Website
   url: https://www.tesla.com
 - group: build
-  title: ''
+  title: TeslaPy SDK
   type: SDKs
   url: https://github.com/tdorssers/TeslaPy
 - group: build
-  title: ''
+  title: Tesla API Ruby Gem
   type: SDKs
   url: https://github.com/timdorr/tesla-api
 - group: build
-  title: ''
+  title: Tesla Postman Collection
   type: Postman
   url: https://documenter.getpostman.com/view/781424/2s9YRCWB4f
 - group: agent
   title: ''
   type: LlmsText
   url: https://tesla-api.timdorr.com/llms.txt
-coverage:
-  checked: '2026-12-11'
-  detail: Developer portal pages are blocked by bot protection, preventing machine-readable access.
-  evidence:
-  - status: 403
-    url: https://developer.tesla.com
-  reason: js-rendered-docs
-  state: unreadable
 created: '2025-02-25'
-description: Tesla, Inc. is an American electric vehicle and clean energy company founded in 2003. Tesla offers the Fleet API for partners to access Tesla vehicles and energy devices with owner-granted permissions, covering vehicle telemetry, remote commands, charging management, energy site management, and fleet management capabilities.
+description: Tesla, Inc. is an American electric vehicle and clean energy company founded in 2003. Through its publicly documented Developer Portal (https://developer.tesla.com), Tesla provides the Fleet API suite that enables partners to programmatically access vehicle telemetry, remote commands, charging management, energy site data, and fleet management capabilities. The portal offers onboarding guides, API reference documentation, authentication details, rate‑limit information, and SDKs, allowing developers to integrate Tesla’s EV and energy products into applications while respecting owner‑granted permissions.
 examples:
 - key_count: 2
   name: Tesla List Vehicles Example
@@ -359,6 +355,7 @@ finops:
   service_category: API
   slug: tesla-finops
   template: true
+image: https://developer.tesla.com/favicon.ico
 json_schemas:
 - name: Adjust Volume request
   property_count: 1
@@ -436,7 +433,7 @@ plans:
 - name: Tesla Plans Pricing
   plan_count: 3
   slug: tesla-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Tesla Rate Limits
@@ -466,18 +463,18 @@ rules:
     warn: 5
   slug: tesla-rules
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 40.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.85
+      contribution: 0.99
       facet: regulatory
       mean: 13.2
-      score: 18.9
+      score: 19.8
       weight: 0.15
     - against: base
-      contribution: -1.53
+      contribution: -1.66
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -487,23 +484,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.32
+    base: 41.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.93
+    uncapped: 40.2
   coverage:
     artifact_dirs: 30
-    catalog_earned: 67.0
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 48.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: 1.3
   facets:
     access_clarity: 6.4
     contract_governance: 31.8
     contract_quality: 59.6
-    developer_ergonomics: 43.6
-    discoverability: 69.6
+    developer_ergonomics: 48.1
+    discoverability: 73.2
     operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -513,7 +510,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 35.3
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -523,15 +520,15 @@ score:
       marker_coverage: 0.0
       total: 4
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 18.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 68.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1364
   human_in_the_loop: 65
@@ -9763,7 +9767,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/harness/capabilities/harness-capability-edges.yml
-  title: ''
+  title: Harness Business Capability Map
   type: CapabilityMap
   url: capabilities/harness-capability-edges.yml
 - group: design
@@ -9905,11 +9909,11 @@ common:
   url: https://www.harness.io/security
 - group: agent
   href: https://artifacts.apis.io/harness/mcp/harness-mcp.yml
-  title: ''
+  title: Harness MCP Server 2.0
   type: MCPServer
   url: mcp/harness-mcp.yml
 - group: build
-  title: ''
+  title: Harness MCP Server repository
   type: SourceCode
   url: https://github.com/harness/mcp-server
 - group: build
@@ -9919,11 +9923,11 @@ common:
   url: mcp/harness-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/harness/skills/_index.yml
-  title: ''
+  title: Harness Agent Skills (44, provider-published)
   type: AgentSkill
   url: skills/_index.yml
 - group: build
-  title: ''
+  title: Harness Agent Skills repository
   type: SourceCode
   url: https://github.com/harness/harness-skills
 - group: agent
@@ -9937,7 +9941,7 @@ common:
   url: https://developer.harness.io/llms.txt
 - group: docs
   href: https://artifacts.apis.io/harness/openapi/_original/harness-apis-openapi.yaml
-  title: ''
+  title: Harness Platform API (bundled, 2,883 operations)
   type: OpenAPI
   url: openapi/_original/harness-apis-openapi.yaml
 - group: other
@@ -10084,15 +10088,15 @@ common:
   type: DataLicense
   url: data-license/harness-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/harness/post-quantum-crypto-migration-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/harness/harness-ai
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/harness/cli
 created: '2026-01-02'
@@ -10923,7 +10927,7 @@ plans:
 - name: Harness Plans Pricing
   plan_count: 3
   slug: harness-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 7
   name: Harness Rate Limits
@@ -10960,24 +10964,24 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 87.9
+  composite: 85.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
-      contribution: 9.29
+      contribution: 6.51
       facet: upsert
       mean: 7.06
-      score: 100.0
+      score: 72.2
       weight: 0.1
-    base: 74.07
+    base: 74.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 87.86
+    uncapped: 85.06
   coverage:
     artifact_dirs: 47
     catalog_earned: 80.8
@@ -10985,11 +10989,11 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -2.8
   facets:
     access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 70.6
+    contract_quality: 70.7
     developer_ergonomics: 75.0
     discoverability: 75.0
     operational_transparency: 90.5
@@ -11004,7 +11008,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 87.7
+  previous_composite: 87.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -11020,13 +11024,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 100.0
+    score: 72.2
 screenshot: https://apis.io/screenshots/harness/harness-2026-06-20T182519.png
 security:
 - kind: authentication

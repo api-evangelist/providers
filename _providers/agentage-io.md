@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-12-12'
+  score: 41.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Read and write your memories over plain HTTPS, using the same OAuth token your MCP clients already use. No SDK, no API key.
@@ -63,7 +67,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/agentage-io/capabilities/agentage-io-capability-edges.yml
-  title: ''
+  title: agentage-io Business Capability Map
   type: CapabilityMap
   url: capabilities/agentage-io-capability-edges.yml
 - group: design
@@ -259,7 +263,7 @@ overview: 'agentage-io is listed with 2 APIs on the [APIs.io](https://apis.io/) 
 
 
   agentage-io''s developer surface includes authentication, documentation, engineering blog, support, getting-started guide, and 26 more developer resources.'
-random_paper: 25
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -284,14 +288,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.64
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 26.0
       weight: 0.15
     base: 32.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.61
+    uncapped: 34.55
   coverage:
     artifact_dirs: 32
     catalog_earned: 62.0
@@ -299,7 +303,7 @@ score:
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 19.7
@@ -313,7 +317,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.8
+  previous_composite: 34.6
   provenance:
     conformance: derived
     contracts:
@@ -327,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

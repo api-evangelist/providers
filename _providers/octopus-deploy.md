@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -311,7 +315,7 @@ common:
   type: SDKs
   url: https://github.com/OctopusDeploy/OctopusClients
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/OctopusDeploy/mcp-server
 - group: agent
@@ -320,7 +324,7 @@ common:
   url: https://octopus.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/octopus-deploy/capabilities/octopus-deploy-capability-edges.yml
-  title: ''
+  title: Octopus Deploy Business Capability Map
   type: CapabilityMap
   url: capabilities/octopus-deploy-capability-edges.yml
 - group: other
@@ -334,15 +338,15 @@ common:
   type: Attestations
   url: compliance/octopus-deploy-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/octopusdeploy/OctopusTentacle
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/octopusdeploy/github-agent-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/octopusdeploy/octopus-claude-plugins
 coverage:
@@ -359,7 +363,7 @@ finops:
 - has_sources: true
   method: derived
   name: Octopus Deploy Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: octopus-deploy-finops
   template: false
@@ -387,7 +391,7 @@ plans:
 - name: Octopus Deploy Price Estimates
   plan_count: 0
   slug: octopus-deploy-price-estimates
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 2
   name: Octopus Deploy Rate Limits
@@ -412,18 +416,18 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 67.6
+  composite: 67.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     base: 63.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.61
+    uncapped: 67.73
   coverage:
     artifact_dirs: 34
     catalog_earned: 64.5
@@ -431,7 +435,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -446,7 +450,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 66.9
+  previous_composite: 67.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -467,9 +471,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

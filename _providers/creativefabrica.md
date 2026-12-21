@@ -25,7 +25,7 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-12-12'
+  score: 43.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -86,10 +90,15 @@ apis:
   slug: creativefabrica-voices-api
 artifact_total: 27
 common:
+- group: commercial
+  href: https://artifacts.apis.io/creativefabrica/finops/creativefabrica-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/creativefabrica-finops.yml
 - group: other
   href: https://artifacts.apis.io/creativefabrica/capabilities/creativefabrica-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Creative Fabrica Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/creativefabrica-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/creativefabrica/agentic-access/creativefabrica-agentic-access.yml
@@ -159,7 +168,7 @@ common:
 - group: build
   href: https://artifacts.apis.io/creativefabrica/mcp/creativefabrica-tool-crosswalk.yml
   title: ''
-  type: ToolCrosswalk
+  type: X-ToolCrosswalk
   url: mcp/creativefabrica-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/creativefabrica/mcp/creativefabrica-mcp.yml
@@ -189,7 +198,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.creativefabrica.com/
+  url: https://www.creativefabrica.com
 - group: operate
   title: ''
   type: HelpCenter
@@ -221,12 +230,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/creativefabrica/hosts/creativefabrica-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/creativefabrica-hosts.yml
 - group: other
   href: https://artifacts.apis.io/creativefabrica/vendors/creativefabrica-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/creativefabrica-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/creativefabrica/security/creativefabrica-domain-security.yml
@@ -254,7 +263,7 @@ common:
   type: DataLicense
   url: data-license/creativefabrica-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/creativefabrica/CF-Second-Brain
 created: '2026-10-11'
@@ -310,25 +319,25 @@ overview: 'Creative Fabrica publishes 1 API contract, indexed on the [APIs.io](h
   The Creative Fabrica catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Creative Fabrica''s developer surface includes sandbox, authentication, engineering blog, pricing, and 32 more developer resources.'
+  Creative Fabrica''s developer surface includes sandbox, authentication, engineering blog, pricing, and 33 more developer resources.'
 plans:
 - name: Creative Fabrica Plans Pricing
   plan_count: 3
   slug: creativefabrica-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Creative Fabrica Rate Limits
   slug: creativefabrica-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 105
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Creative Fabrica API Rules
-  rule_count: 64
+  rule_count: 65
   severity_counts:
-    error: 58
+    error: 59
     hint: 0
     info: 2
     warn: 4
@@ -340,14 +349,14 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 53.1
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -357,7 +366,7 @@ score:
       weight: 0.1
     base: 51.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.09
+    uncapped: 53.19
   coverage:
     artifact_dirs: 42
     catalog_earned: 74.8
@@ -365,7 +374,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -381,7 +390,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 53.3
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -397,9 +406,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -412,7 +421,7 @@ security:
 - kind: domain-security
   name: Creative Fabrica Domain Security
   slug: creativefabrica-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
 skills:
 - name: creativefabrica-generate-speech-with-voice
@@ -437,5 +446,5 @@ tags:
 - Design Tools
 - Subscription Service
 - Amsterdam
-website: https://www.creativefabrica.com/
+website: https://www.creativefabrica.com
 ---

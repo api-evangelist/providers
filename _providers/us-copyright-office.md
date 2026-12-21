@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: The Copyright Public Records System (CPRS) provides access to U.S. copyright registration and recordation data with advanced search capabilities and improved interfaces. Replaced the Online Public Cat
@@ -60,6 +64,48 @@ apis:
   slug: dmca-designated-agent
 artifact_total: 32
 common:
+- group: design
+  href: https://artifacts.apis.io/us-copyright-office/rules/us-copyright-office-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/us-copyright-office-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/us-copyright-office/json-ld/us-copyright-office-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/us-copyright-office-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/us-copyright-office/vocabulary/us-copyright-office-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/us-copyright-office-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/us-copyright-office/well-known/us-copyright-office-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/us-copyright-office-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/us-copyright-office/hosts/us-copyright-office-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/us-copyright-office-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/us-copyright-office/vendors/us-copyright-office-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/us-copyright-office-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.copyright.gov/help/faq/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.copyright.gov/about/privacy-policy.html
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.copyright.gov/about/leadership/
 - group: commercial
   href: https://artifacts.apis.io/us-copyright-office/plans/us-copyright-office-plans-pricing.yml
   title: ''
@@ -108,14 +154,6 @@ common:
   title: Online Registration FAQs
   type: FAQ
   url: https://www.copyright.gov/eco/faq.html
-- group: commercial
-  title: Website Policies
-  type: TermsOfService
-  url: https://www.copyright.gov/en/about/policies/
-- group: operate
-  title: Contact the Copyright Office
-  type: Contact
-  url: https://www.copyright.gov/about/contact/
 - group: design
   title: US Copyright Office Vocabulary
   type: Vocabulary
@@ -124,6 +162,14 @@ common:
   title: US Copyright Office JSON-LD Context
   type: JSONLD
   url: https://raw.githubusercontent.com/api-evangelist/us-copyright-office/refs/heads/main/json-ld/us-copyright-office-context.jsonld
+coverage:
+  checked: '2026-12-11'
+  detail: The provider's documentation site renders content via JavaScript, preventing machine‑readable contract discovery.
+  evidence:
+  - status: 200
+    url: https://www.copyright.gov/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-12-03'
 description: The US Copyright Office is a government agency responsible for administering and enforcing copyright laws in the United States. The office is responsible for registering and documenting copyright claims, maintaining the public catalog of copyright records, providing bulk data downloads of registration records, and administering licensing programs. The Copyright Office provides open bulk datasets of approximately 22 million registration records and is modernizing its systems through the Enterprise Copyright System (ECS) program.
 examples:
@@ -193,18 +239,18 @@ modified: '2026-05-03'
 name: US Copyright Office
 nav: Providers
 network: true
-overview: 'US Copyright Office is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Copyright, Federal Government, Intellectual Property, and Open Data.
+overview: 'US Copyright Office is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Copyright, Federal Government, Intellectual Property, Open Data, and Copyright Registration.
 
 
   The US Copyright Office catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  US Copyright Office''s developer surface includes engineering blog, documentation, getting-started guide, FAQ, and 11 more developer resources.'
+  US Copyright Office''s developer surface includes support, engineering blog, documentation, getting-started guide, FAQ, and 17 more developer resources.'
 plans:
 - name: US Copyright Office Plans Pricing
   plan_count: 3
   slug: us-copyright-office-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: US Copyright Office Rate Limits
@@ -222,50 +268,51 @@ rules:
     warn: 4
   slug: us-copyright-office-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 21.7
+  band: thin
+  composite: 27.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.26
+      contribution: 0.42
       facet: regulatory
       mean: 13.3
-      score: 4.9
+      score: 16.1
       weight: 0.15
-    base: 22.97
+    base: 26.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.71
+    uncapped: 27.08
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 63.8
+    artifact_dirs: 19
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 5.4
   facets:
-    access_clarity: 6.4
+    access_clarity: 14.9
     contract_governance: 23.5
     contract_quality: 31.7
-    developer_ergonomics: 23.3
-    discoverability: 53.6
+    developer_ergonomics: 27.9
+    discoverability: 64.3
     operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.8
-  provenance: null
+  previous_composite: 21.7
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -282,6 +329,12 @@ tags:
 - Federal Government
 - Intellectual Property
 - Open Data
+- Copyright Registration
+- Recordation
+- Licensing
+- Legal Policy
+- Research Services
+- Public Records - Copyright - Federal Government - Intellectual Property - Open Data
 use_cases:
 - description: Searching copyright records to determine ownership, registration status, and rights information for works before licensing or use.
   name: Copyright Research and Due Diligence

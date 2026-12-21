@@ -16,13 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    cli: na
+    cli: half
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -32,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-12-12'
+  score: 40.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -62,37 +67,9 @@ apis:
   description: EventSub is Twitch's webhook-based subscription service for receiving real-time notifications about events on Twitch.
   name: Twitch EventSub
   slug: twitch-eventsub
-- baseURL: wss://irc-ws.chat.twitch.tv:443
-  baseurl_source: declared
-  description: IRC and WebSocket-based APIs for integrating with Twitch chat.
+- description: IRC and WebSocket-based APIs for integrating with Twitch chat.
   name: Twitch Chat API
-  phrasing_intents:
-  - id: getChannelEmotes
-    intent: List a channel's emotes
-    question: Which emotes does a specific streamer have in their chat?
-  - id: getGlobalEmotes
-    intent: List global Twitch emotes
-    question: What global emotes can anyone use in Twitch chat?
-  - id: getEmoteSets
-    intent: Get emotes for emote sets
-    question: Can I fetch emotes for several emote sets at once?
-  - id: getChannelChatBadges
-    intent: List a channel's chat badges
-    question: Which chat badges does a streamer have?
-  - id: getGlobalChatBadges
-    intent: List global Twitch chat badges
-    question: What global chat badges does Twitch offer?
-  - id: getChatSettings
-    intent: Get a channel's chat settings
-    question: What chat settings are enabled on a streamer's channel?
-  - id: updateChatSettings
-    intent: Update a channel's chat settings
-    question: How do I turn on follower-only chat for a streamer?
-  - id: sendChatAnnouncement
-    intent: Send an announcement to a streamer's chat
-    question: Can I post a colored announcement in a streamer's chat?
-  phrasing_ops: 10
-  slug: twitch-chat-api
+  slug: twitch-chat-api-2
 - description: APIs for embedding Twitch live streams, video on demand, clips, and chat into external websites.
   name: Twitch Embed API
   slug: twitch-embed-api
@@ -294,19 +271,6 @@ apis:
   slug: twitch-configuration-api
 - baseURL: https://api.twitch.tv/helix
   baseurl_source: declared
-  description: Manage Drops entitlements and fulfillment
-  name: Twitch Entitlements API
-  phrasing_intents:
-  - id: getDropsEntitlements
-    intent: List drops entitlements for a game
-    question: Which drops rewards have been granted to players of my game?
-  - id: updateDropsEntitlements
-    intent: Mark drops entitlements as fulfilled
-    question: How do I mark a player's drops reward as delivered?
-  phrasing_ops: 2
-  slug: twitch-entitlements-api
-- baseURL: https://api.twitch.tv/helix
-  baseurl_source: declared
   description: Manage EventSub subscriptions
   name: Twitch EventSub API
   phrasing_intents:
@@ -369,28 +333,6 @@ apis:
     question: How many hours did a game's viewership watch over a date range?
   phrasing_ops: 1
   slug: twitch-game-analytics-api
-- baseURL: https://api.twitch.tv/helix
-  baseurl_source: declared
-  description: Retrieve game/category information
-  name: Twitch Games API
-  phrasing_intents:
-  - id: getGames
-    intent: Look up games by name or IGDB ID
-    question: How do I get the Twitch game ID for a game by its name?
-  - id: queryGames
-    intent: Search the games catalog with a custom query
-    question: Can I search Twitch's game catalog with my own Apicalypse query?
-  - id: getTopGames
-    intent: List the most-watched games
-    question: Which games are currently the most-watched on Twitch?
-  - id: countGames
-    intent: Count games matching a query
-    question: Can I get just the number of games that match my query?
-  - id: queryReleaseDates
-    intent: Look up game release dates by platform and region
-    question: Which platforms and regions is a game releasing on, and when?
-  phrasing_ops: 5
-  slug: twitch-games-api
 - baseURL: https://api.igdb.com/v4
   baseurl_source: contract
   description: Game genre data
@@ -556,22 +498,6 @@ apis:
   slug: twitch-schedule-api
 - baseURL: https://api.twitch.tv/helix
   baseurl_source: declared
-  description: Search for channels and categories
-  name: Twitch Search API
-  phrasing_intents:
-  - id: searchCategories
-    intent: Search games and categories by keyword
-    question: Which games or categories match a search term?
-  - id: searchChannels
-    intent: Search live and VOD channels by keyword
-    question: How do I find a live stream by keyword?
-  - id: multiSearch
-    intent: Search several IGDB resources at once
-    question: Can I search several IGDB game database resources in a single request?
-  phrasing_ops: 3
-  slug: twitch-search-api
-- baseURL: https://api.twitch.tv/helix
-  baseurl_source: declared
   description: Retrieve stream information and markers
   name: Twitch Streams API
   phrasing_intents:
@@ -689,11 +615,65 @@ apis:
     question: How do I send a private message to a Twitch user?
   phrasing_ops: 1
   slug: twitch-whispers-api
-artifact_total: 115
+- baseURL: https://api.twitch.tv/helix
+  baseurl_source: declared
+  description: Manage Drops entitlements and fulfillment
+  name: Twitch Entitlements API
+  phrasing_intents:
+  - id: getDropsEntitlements
+    intent: List drops entitlements for a game
+    question: Which drops rewards have been granted to players of my game?
+  - id: updateDropsEntitlements
+    intent: Mark drops entitlements as fulfilled
+    question: How do I mark a player's drops reward as delivered?
+  phrasing_ops: 2
+  slug: twitch-entitlements-api
+- baseURL: https://api.twitch.tv/helix
+  baseurl_source: declared
+  description: Retrieve game/category information
+  name: Twitch Games API
+  phrasing_intents:
+  - id: getGames
+    intent: Look up games by name or IGDB ID
+    question: How do I get the Twitch game ID for a game by its name?
+  - id: queryGames
+    intent: Search the games catalog with a custom query
+    question: Can I search Twitch's game catalog with my own Apicalypse query?
+  - id: getTopGames
+    intent: List the most-watched games
+    question: Which games are currently the most-watched on Twitch?
+  - id: countGames
+    intent: Count games matching a query
+    question: Can I get just the number of games that match my query?
+  - id: queryReleaseDates
+    intent: Look up game release dates by platform and region
+    question: Which platforms and regions is a game releasing on, and when?
+  phrasing_ops: 5
+  slug: twitch-games-api
+- baseURL: https://api.twitch.tv/helix
+  baseurl_source: declared
+  description: Search for channels and categories
+  name: Twitch Search API
+  phrasing_intents:
+  - id: searchCategories
+    intent: Search games and categories by keyword
+    question: Which games or categories match a search term?
+  - id: searchChannels
+    intent: Search live and VOD channels by keyword
+    question: How do I find a live stream by keyword?
+  - id: multiSearch
+    intent: Search several IGDB resources at once
+    question: Can I search several IGDB game database resources in a single request?
+  phrasing_ops: 3
+  slug: twitch-search-api
+artifact_total: 179
 asyncapis:
 - description: EventSub is Twitch's event-driven subscription service for receiving real-time notifications about events on Twitch. Supports webhook, WebSocket, and conduit transport methods. Subscribe to events suc
   name: Twitch EventSub
   slug: twitch-eventsub-asyncapi
+- description: ''
+  name: Twitch Webhooks
+  slug: twitch-webhooks
 collections:
 - collection_type: open
   name: Twitch Drops Ads API
@@ -834,6 +814,93 @@ collections:
   name: Twitch Drops Ads Whispers API
   slug: open-twitch-whispers-api
 common:
+- group: design
+  href: https://artifacts.apis.io/twitch/rules/twitch-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/twitch-rules.yml
+- group: design
+  href: https://artifacts.apis.io/twitch/rules/twitch-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/twitch-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/twitch/rules/twitch-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/twitch-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/twitch/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/twitch/asyncapi/twitch-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/twitch-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/twitch/data-model/twitch-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/twitch-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/twitch/cli/twitch-cli.yml
+  title: ''
+  type: CLI
+  url: cli/twitch-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/twitch/changelog/twitch-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/twitch-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/twitch/errors/twitch-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/twitch-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/twitch/conformance/twitch-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/twitch-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/twitch/overlays/twitch-ads-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/twitch-ads-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/twitch/llms/twitch-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/twitch-llms.txt
+- group: other
+  href: https://artifacts.apis.io/twitch/hosts/twitch-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/twitch-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/twitch/integrations/twitch-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/twitch-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/twitch/vendors/twitch-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/twitch-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.twitch.tv/p/security/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.twitch.tv/p/about/news/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://dev.twitch.tv/docs/game-engine-plugins/unity-guide
 - group: commercial
   href: https://artifacts.apis.io/twitch/plans/twitch-plans-pricing.yml
   title: ''
@@ -855,7 +922,7 @@ common:
   url: https://www.twitch.tv/
 - group: other
   href: https://artifacts.apis.io/twitch/capabilities/twitch-capability-edges.yml
-  title: ''
+  title: Twitch Business Capability Map
   type: CapabilityMap
   url: capabilities/twitch-capability-edges.yml
 - group: agent
@@ -930,10 +997,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://dev.twitch.tv/docs/change-log/
-- group: design
-  title: ''
-  type: Product Lifecycle
-  url: https://dev.twitch.tv/docs/product-lifecycle/
 - group: auth
   title: ''
   type: Authentication
@@ -1015,7 +1078,7 @@ common:
   type: SpectralRules
   url: rules/twitch-rules.yml
 created: '2024'
-description: Twitch is a live streaming platform for gamers, content creators, and communities.
+description: Twitch is a live streaming platform where millions of people gather daily to watch, chat, and create entertainment. It supports gaming, music, talk shows, sports, and various community events, offering tools for creators, advertisers, and developers to build and engage audiences worldwide.
 examples:
 - key_count: 2
   name: Twitch Create Clip Example
@@ -1042,18 +1105,198 @@ finops:
   template: false
 image: https://www.twitch.tv/favicon.ico
 json_schemas:
+- name: ActiveExtensions
+  property_count: 3
+  slug: twitch-active-extensions
+- name: Artwork
+  property_count: 6
+  slug: twitch-artwork
+- name: BanResponse
+  property_count: 5
+  slug: twitch-ban-response
+- name: BannedUser
+  property_count: 9
+  slug: twitch-banned-user
+- name: BitsLeaderboardEntry
+  property_count: 5
+  slug: twitch-bits-leaderboard-entry
+- name: BitsProductInput
+  property_count: 6
+  slug: twitch-bits-product-input
+- name: BitsProduct
+  property_count: 6
+  slug: twitch-bits-product
+- name: BlockedUser
+  property_count: 3
+  slug: twitch-blocked-user
+- name: ChannelEditor
+  property_count: 3
+  slug: twitch-channel-editor
 - name: Twitch Channel
   property_count: 11
   slug: twitch-channel
+- name: ChannelSearchResult
+  property_count: 11
+  slug: twitch-channel-search-result
+- name: Character
+  property_count: 11
+  slug: twitch-character
+- name: CharityCampaign
+  property_count: 10
+  slug: twitch-charity-campaign
+- name: ChatBadgeSet
+  property_count: 2
+  slug: twitch-chat-badge-set
+- name: ChatSettings
+  property_count: 11
+  slug: twitch-chat-settings
+- name: ChatSettingsUpdate
+  property_count: 9
+  slug: twitch-chat-settings-update
+- name: Chatter
+  property_count: 3
+  slug: twitch-chatter
+- name: Cheermote
+  property_count: 6
+  slug: twitch-cheermote
 - name: Twitch Clip
   property_count: 16
   slug: twitch-clip
+- name: Collection
+  property_count: 7
+  slug: twitch-collection
+- name: Commercial
+  property_count: 3
+  slug: twitch-commercial
+- name: Company
+  property_count: 13
+  slug: twitch-company
+- name: Conduit
+  property_count: 2
+  slug: twitch-conduit
+- name: ConduitShard
+  property_count: 3
+  slug: twitch-conduit-shard
+- name: Cover
+  property_count: 6
+  slug: twitch-cover
+- name: CreatorGoal
+  property_count: 9
+  slug: twitch-creator-goal
+- name: CustomRewardInput
+  property_count: 13
+  slug: twitch-custom-reward-input
+- name: CustomReward
+  property_count: 19
+  slug: twitch-custom-reward
+- name: DropsEntitlement
+  property_count: 7
+  slug: twitch-drops-entitlement
+- name: Emote
+  property_count: 9
+  slug: twitch-emote
+- name: EventSubSubscriptionInput
+  property_count: 4
+  slug: twitch-event-sub-subscription-input
+- name: EventSubSubscription
+  property_count: 8
+  slug: twitch-event-sub-subscription
+- name: ExtensionAnalyticsReport
+  property_count: 4
+  slug: twitch-extension-analytics-report
+- name: ExtensionConfigurationSegment
+  property_count: 4
+  slug: twitch-extension-configuration-segment
+- name: Extension
+  property_count: 21
+  slug: twitch-extension
+- name: ExtensionTransaction
+  property_count: 10
+  slug: twitch-extension-transaction
+- name: Follower
+  property_count: 4
+  slug: twitch-follower
+- name: Franchise
+  property_count: 7
+  slug: twitch-franchise
+- name: Game_2
+  property_count: 28
+  slug: twitch-game-2
+- name: GameAnalyticsReport
+  property_count: 4
+  slug: twitch-game-analytics-report
+- name: Game
+  property_count: 4
+  slug: twitch-game
+- name: GameVideo
+  property_count: 4
+  slug: twitch-game-video
+- name: Genre
+  property_count: 6
+  slug: twitch-genre
+- name: HypeTrainEvent
+  property_count: 5
+  slug: twitch-hype-train-event
+- name: IngestServer
+  property_count: 7
+  slug: twitch-ingest-server
+- name: InstalledExtension
+  property_count: 5
+  slug: twitch-installed-extension
+- name: InvolvedCompany
+  property_count: 9
+  slug: twitch-involved-company
+- name: Moderator
+  property_count: 3
+  slug: twitch-moderator
+- name: Pagination
+  property_count: 1
+  slug: twitch-pagination
+- name: Platform
+  property_count: 13
+  slug: twitch-platform
+- name: PollInput
+  property_count: 6
+  slug: twitch-poll-input
+- name: Poll
+  property_count: 14
+  slug: twitch-poll
+- name: PredictionInput
+  property_count: 4
+  slug: twitch-prediction-input
+- name: Prediction
+  property_count: 12
+  slug: twitch-prediction
+- name: ReleaseDate
+  property_count: 9
+  slug: twitch-release-date
+- name: Screenshot
+  property_count: 6
+  slug: twitch-screenshot
+- name: StreamMarkerGroup
+  property_count: 4
+  slug: twitch-stream-marker-group
+- name: StreamMarker
+  property_count: 4
+  slug: twitch-stream-marker
+- name: StreamSchedule
+  property_count: 5
+  slug: twitch-stream-schedule
 - name: Twitch Stream
   property_count: 14
   slug: twitch-stream
+- name: StreamTag
+  property_count: 4
+  slug: twitch-stream-tag
 - name: Twitch Subscription
   property_count: 12
   slug: twitch-subscription
+- name: Team
+  property_count: 10
+  slug: twitch-team
+- name: Theme
+  property_count: 6
+  slug: twitch-theme
 - name: Twitch User
   property_count: 10
   slug: twitch-user
@@ -1080,18 +1323,18 @@ modified: '2026-05-19'
 name: Twitch
 nav: Providers
 network: true
-overview: 'Twitch publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including EventSub, Chat API, Ads API, and 40 more. Tagged areas include Entertainment, Gaming, Live Streaming, Streaming, and Video.
+overview: 'Twitch publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including EventSub, Ads API, Analytics API, and 40 more. Tagged areas include Entertainment, Gaming, Live Streaming, Streaming, and Video.
 
 
-  The Twitch catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Twitch catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Twitch''s developer surface includes authentication, developer console, engineering blog, GitHub presence, support, changelog, and 34 more developer resources.'
+  Twitch''s developer surface includes CLI, changelog, getting-started guide, authentication, developer console, engineering blog, GitHub presence, and 50 more developer resources.'
 plans:
 - name: Twitch Plans Pricing
   plan_count: 1
   slug: twitch-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Twitch Rate Limits
@@ -1138,15 +1381,15 @@ scopes:
   slug: twitch-scopes
   summary_line: 42 scopes · clientCredentials/authorizationCode
 score:
-  band: developing
-  composite: 47.6
+  band: strong
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.93
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 34.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1154,47 +1397,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.28
+    base: 53.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.56
+    uncapped: 55.62
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 57.0
+    artifact_dirs: 40
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.0
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 8.0
   facets:
     access_clarity: 21.3
-    contract_governance: 27.3
-    contract_quality: 62.4
-    developer_ergonomics: 62.8
-    discoverability: 62.5
-    operational_transparency: 33.3
+    contract_governance: 31.8
+    contract_quality: 67.8
+    developer_ergonomics: 73.8
+    discoverability: 80.4
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.9
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 40
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 34.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1208,6 +1454,14 @@ security:
   name: Twitch Domain Security
   slug: twitch-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 3
+skills:
+- name: twitch-get-stream-and-key
+  slug: twitch-get-stream-and-key
+- name: twitch-manage-eventsub-subscription
+  slug: twitch-manage-eventsub-subscription
+- name: twitch-manage-user-extensions
+  slug: twitch-manage-user-extensions
 slug: twitch
 tags:
 - Entertainment

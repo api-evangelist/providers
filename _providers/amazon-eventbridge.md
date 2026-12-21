@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-12-12'
+  score: 35.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 1
@@ -539,47 +543,47 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-eventbridge/overview
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge/arazzo/amazon-eventbridge-archive-event-bus-workflow.yml
-  title: ''
+  title: Amazon EventBridge Archive Event Bus
   type: Arazzo
   url: arazzo/amazon-eventbridge-archive-event-bus-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge/arazzo/amazon-eventbridge-audit-bus-rules-workflow.yml
-  title: ''
+  title: Amazon EventBridge Audit Bus Rules
   type: Arazzo
   url: arazzo/amazon-eventbridge-audit-bus-rules-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge/arazzo/amazon-eventbridge-create-and-verify-archive-workflow.yml
-  title: ''
+  title: Amazon EventBridge Create and Verify Archive
   type: Arazzo
   url: arazzo/amazon-eventbridge-create-and-verify-archive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge/arazzo/amazon-eventbridge-create-rule-with-targets-workflow.yml
-  title: ''
+  title: Amazon EventBridge Create Rule with Targets
   type: Arazzo
   url: arazzo/amazon-eventbridge-create-rule-with-targets-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge/arazzo/amazon-eventbridge-decommission-rule-workflow.yml
-  title: ''
+  title: Amazon EventBridge Decommission Rule
   type: Arazzo
   url: arazzo/amazon-eventbridge-decommission-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge/arazzo/amazon-eventbridge-inspect-rule-and-targets-workflow.yml
-  title: ''
+  title: Amazon EventBridge Inspect Rule and Targets
   type: Arazzo
   url: arazzo/amazon-eventbridge-inspect-rule-and-targets-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge/arazzo/amazon-eventbridge-provision-event-bus-routing-workflow.yml
-  title: ''
+  title: Amazon EventBridge Provision Event Bus Routing
   type: Arazzo
   url: arazzo/amazon-eventbridge-provision-event-bus-routing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge/arazzo/amazon-eventbridge-route-and-emit-event-workflow.yml
-  title: ''
+  title: Amazon EventBridge Route and Emit Event
   type: Arazzo
   url: arazzo/amazon-eventbridge-route-and-emit-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-eventbridge/arazzo/amazon-eventbridge-teardown-event-bus-workflow.yml
-  title: ''
+  title: Amazon EventBridge Teardown Event Bus
   type: Arazzo
   url: arazzo/amazon-eventbridge-teardown-event-bus-workflow.yml
 - group: start
@@ -1131,7 +1135,7 @@ plans:
 - name: Amazon EventBridge Price Estimates
   plan_count: 0
   slug: amazon-eventbridge-price-estimates
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 8
   name: Amazon EventBridge Rate Limits
@@ -1186,14 +1190,14 @@ rules:
   slug: amazon-eventbridge-spectral-rules
 score:
   band: exemplar
-  composite: 78.9
+  composite: 79.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1203,7 +1207,7 @@ score:
       weight: 0.1
     base: 75.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.86
+    uncapped: 79.07
   coverage:
     artifact_dirs: 46
     catalog_earned: 93.0
@@ -1211,7 +1215,7 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -1224,7 +1228,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.3
+  previous_composite: 78.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1240,9 +1244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

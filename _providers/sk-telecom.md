@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-12-12'
+  score: 42.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -251,7 +255,7 @@ common:
   url: vendors/sk-telecom-vendors.yml
 - group: other
   href: https://artifacts.apis.io/sk-telecom/capabilities/sk-telecom-capability-edges.yml
-  title: ''
+  title: SK Telecom Business Capability Map
   type: CapabilityMap
   url: capabilities/sk-telecom-capability-edges.yml
 - group: company
@@ -328,7 +332,7 @@ common:
   type: Website
   url: https://www.sktelecom.com/
 - group: start
-  title: ''
+  title: SK open API — operated by SK Telecom Co., Ltd.
   type: DeveloperPortal
   url: https://openapi.sk.com/
 - group: start
@@ -376,7 +380,7 @@ common:
   type: Email
   url: mailto:skopenapi@sktelecom.com
 - group: company
-  title: ''
+  title: T Open API via SK Telecom Open2U partner programme
   type: PartnerProgram
   url: https://open2u.sktelecom.com/web/WWO01N051X01.do
 - group: other
@@ -384,27 +388,27 @@ common:
   type: Enterprise
   url: https://www.sktenterprise.com/
 - group: other
-  title: ''
+  title: SK Telecom listed as a CAMARA Project participant
   type: Standards
   url: https://github.com/camaraproject/Governance/blob/main/PARTICIPANTS.MD
 - group: other
-  title: ''
+  title: GSMA Open Gateway organisation page for SK Telecom (HTTP 403 to anonymous probe)
   type: Standards
   url: https://www.gsma.com/solutions-and-impact/gsma-open-gateway/gsma_orgs/sk-telecom/
 - group: other
-  title: ''
+  title: Bridge Alliance API Exchange — SK Telecom is an endorsing operator
   type: Aggregator
   url: https://www.bridgealliance.com/baex/
 - group: other
-  title: ''
+  title: Aduna / SK telink MoU, 8 September 2025
   type: Aggregator
   url: https://adunaglobal.com/resources/news-aduna-and-sk-telink-announce-collaboration-to-bring-korea-into-the-global-network-api-ecosystem/
 - group: docs
-  title: ''
+  title: SK open API product catalog and documentation
   type: Documentation
   url: https://openapi.sk.com/products/detail?linkMenuSeq=61
 - group: operate
-  title: ''
+  title: SK open API 공지사항 — dated notice board where API changes are announced
   type: ChangeLog
   url: https://openapi.sk.com/support/notice/listView
 - group: operate
@@ -419,7 +423,7 @@ common:
   url: lifecycle/sk-telecom-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/sk-telecom/lifecycle/sk-telecom-lifecycle.yml
-  title: ''
+  title: Deprecations are announced on the portal notice board with no written policy and, on the 2026 evidence, roughly one day of notice; captured with the sunset events.
   type: Deprecation
   url: lifecycle/sk-telecom-lifecycle.yml
 - group: design
@@ -429,12 +433,12 @@ common:
   url: conventions/sk-telecom-conventions.yml
 - group: design
   href: https://artifacts.apis.io/sk-telecom/errors/sk-telecom-error-codes.yml
-  title: ''
+  title: SK open API gateway common error codes plus per-product error registries
   type: ErrorCatalog
   url: errors/sk-telecom-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/sk-telecom/errors/sk-telecom-problem-types.yml
-  title: ''
+  title: Error responses derived from the six OpenAPI documents
   type: ErrorCatalog
   url: errors/sk-telecom-problem-types.yml
 - group: operate
@@ -449,12 +453,12 @@ common:
   url: conformance/sk-telecom-conformance.yml
 - group: design
   href: https://artifacts.apis.io/sk-telecom/data-model/sk-telecom-data-model.yml
-  title: ''
+  title: No first-party SDK is published for any SK Telecom API (registries probed 2026-07-25)
   type: DataModel
   url: data-model/sk-telecom-data-model.yml
 - group: start
   href: https://artifacts.apis.io/sk-telecom/sandbox/sk-telecom-sandbox.yml
-  title: ''
+  title: Try-it consoles only — no sandbox environment and no test credentials
   type: Sandbox
   url: sandbox/sk-telecom-sandbox.yml
 - group: agent
@@ -464,12 +468,12 @@ common:
   url: well-known/sk-telecom-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/sk-telecom/mcp/sk-telecom-mcp.yml
-  title: ''
+  title: Five live MCP endpoints on the SK Telecom documentation hubs (ReadMe-provided, tools/list auth-gated); no MCP server for the SK open API gateway itself
   type: MCPServer
   url: mcp/sk-telecom-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/sk-telecom/skills/_index.yml
-  title: ''
+  title: Four packaged Agent Skills grounded in verified operationIds
   type: AgentSkill
   url: skills/_index.yml
 - group: other
@@ -589,7 +593,7 @@ overview: 'SK Telecom publishes 6 API contracts, indexed on the [APIs.io](https:
 
 
   SK Telecom''s developer surface includes authentication, signup flow, support, FAQ, engineering blog, documentation, changelog, and 49 more developer resources.'
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: SK Telecom Rate Limits
@@ -609,14 +613,14 @@ rules:
   slug: sk-telecom-rules
 score:
   band: developing
-  composite: 49.3
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.13
+      contribution: -0.76
       facet: regulatory
       mean: 20.4
-      score: 19.5
+      score: 15.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -624,9 +628,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.12
+    base: 51.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.28
+    uncapped: 49.57
   coverage:
     artifact_dirs: 37
     catalog_earned: 60.8
@@ -634,12 +638,12 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.3
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 70.5
-    developer_ergonomics: 64.5
+    developer_ergonomics: 69.1
     discoverability: 71.7
     operational_transparency: 26.2
   jurisdiction:
@@ -655,7 +659,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.4
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -665,15 +669,15 @@ score:
       marker_coverage: 0.0
       total: 23
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 19.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

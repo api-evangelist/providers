@@ -4,6 +4,6 @@ layout: provider
 name: curtismathesinc
 nav: Providers
 network: true
-random_paper: 26
+random_paper: 22
 slug: curtismathesinc
 ---

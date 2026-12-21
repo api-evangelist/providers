@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - description: Browser-side JavaScript API (also called the External API) that embeds a Jitsi Meet conference into any web page through an iframe. Exposes the JitsiMeetExternalAPI constructor with commands (executeC
@@ -107,11 +111,11 @@ common:
   type: Website
   url: https://jitsi.org
 - group: start
-  title: ''
+  title: meet.jit.si
   type: Sandbox
   url: https://meet.jit.si
 - group: docs
-  title: ''
+  title: Jitsi Handbook
   type: Documentation
   url: https://jitsi.github.io/handbook/
 - group: start
@@ -119,19 +123,19 @@ common:
   type: GettingStarted
   url: https://jitsi.github.io/handbook/docs/intro
 - group: docs
-  title: ''
+  title: Jitsi Projects Overview
   type: Documentation
   url: https://jitsi.org/projects/
 - group: docs
-  title: ''
+  title: JaaS Developer Portal
   type: Documentation
   url: https://developer.8x8.com/jaas/docs
 - group: start
-  title: ''
+  title: JaaS Console
   type: Signup
   url: https://jaas.8x8.vc/
 - group: commercial
-  title: ''
+  title: JaaS Pricing
   type: Pricing
   url: https://jaas.8x8.vc/#/pricing
 - group: build
@@ -139,71 +143,71 @@ common:
   type: GitHubOrganization
   url: https://github.com/jitsi
 - group: build
-  title: ''
+  title: jitsi-meet
   type: GitHubRepository
   url: https://github.com/jitsi/jitsi-meet
 - group: build
-  title: ''
+  title: jitsi-videobridge
   type: GitHubRepository
   url: https://github.com/jitsi/jitsi-videobridge
 - group: build
-  title: ''
+  title: lib-jitsi-meet
   type: GitHubRepository
   url: https://github.com/jitsi/lib-jitsi-meet
 - group: build
-  title: ''
+  title: jicofo
   type: GitHubRepository
   url: https://github.com/jitsi/jicofo
 - group: build
-  title: ''
+  title: jigasi
   type: GitHubRepository
   url: https://github.com/jitsi/jigasi
 - group: build
-  title: ''
+  title: jibri
   type: GitHubRepository
   url: https://github.com/jitsi/jibri
 - group: build
-  title: ''
+  title: docker-jitsi-meet
   type: GitHubRepository
   url: https://github.com/jitsi/docker-jitsi-meet
 - group: build
-  title: ''
+  title: handbook
   type: GitHubRepository
   url: https://github.com/jitsi/handbook
 - group: build
-  title: ''
+  title: jitsi-meet-electron
   type: GitHubRepository
   url: https://github.com/jitsi/jitsi-meet-electron
 - group: build
-  title: ''
+  title: jitsi-meet-sdk-samples
   type: GitHubRepository
   url: https://github.com/jitsi/jitsi-meet-sdk-samples
 - group: build
-  title: ''
+  title: lib-jitsi-meet (npm)
   type: SDKs
   url: https://www.npmjs.com/package/lib-jitsi-meet
 - group: build
-  title: ''
+  title: '@jitsi/react-sdk (npm)'
   type: SDKs
   url: https://www.npmjs.com/package/@jitsi/react-sdk
 - group: build
-  title: ''
+  title: react-native-jitsi-meet
   type: SDKs
   url: https://github.com/jitsi/jitsi-meet
 - group: build
-  title: ''
+  title: Docker Jitsi Meet
   type: Tools
   url: https://github.com/jitsi/docker-jitsi-meet
 - group: build
-  title: ''
+  title: Jitsi Meet Desktop (Electron)
   type: Tools
   url: https://github.com/jitsi/jitsi-meet-electron
 - group: build
-  title: ''
+  title: Mobile SDK Samples
   type: CodeExamples
   url: https://github.com/jitsi/jitsi-meet-sdk-samples
 - group: operate
-  title: ''
+  title: Jitsi Community
   type: Support
   url: https://community.jitsi.org/
 - group: operate
@@ -215,15 +219,15 @@ common:
   type: Blog
   url: https://jitsi.org/blog/
 - group: operate
-  title: ''
+  title: Jitsi Meet Release Notes
   type: ReleaseNotes
   url: https://github.com/jitsi/jitsi-meet-release-notes
 - group: commercial
-  title: ''
+  title: Apache 2.0
   type: License
   url: https://github.com/jitsi/jitsi-meet/blob/master/LICENSE
 - group: auth
-  title: ''
+  title: JaaS JWT
   type: Authentication
   url: https://developer.8x8.com/jaas/docs/jwt-overview
 - group: commercial
@@ -235,7 +239,7 @@ common:
   type: PrivacyPolicy
   url: https://www.8x8.com/terms-and-conditions/privacy-policy
 - group: other
-  title: ''
+  title: 8x8, Inc.
   type: Company
   url: https://www.8x8.com
 - group: commercial
@@ -302,21 +306,21 @@ overview: 'Jitsi is listed with 10 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Jitsi''s developer surface includes developer portal, sandbox, documentation, getting-started guide, signup flow, pricing, tooling, and 35 more developer resources.'
-random_paper: 24
+random_paper: 0
 score:
   band: thin
-  composite: 33.2
+  composite: 33.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.29
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 17.0
       weight: 0.15
     base: 33.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.23
+    uncapped: 33.42
   coverage:
     artifact_dirs: 8
     catalog_earned: 35.0
@@ -324,7 +328,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 34.0
     contract_governance: 0.0
@@ -332,16 +336,16 @@ score:
     developer_ergonomics: 72.1
     discoverability: 62.5
     operational_transparency: 28.6
-  previous_composite: 33.6
+  previous_composite: 33.2
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

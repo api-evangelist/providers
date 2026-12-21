@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - plans
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -28,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: https://index.chromatic.com/graphql
@@ -66,12 +71,17 @@ apis:
   description: Read the published Storybook and its structure. The `storybook(url)` query and the Story and Component node types expose the components and stories captured in a build, their CSF story IDs, test param
   name: Chromatic Storybook and Stories API
   slug: chromatic-storybook-stories-api
-artifact_total: 10
+artifact_total: 11
 collections:
 - collection_type: open
   name: Chromatic Public GraphQL API
   slug: open-chromatic
 common:
+- group: auth
+  href: https://artifacts.apis.io/chromatic/security/chromatic-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/chromatic-domain-security.yml
 - group: build
   title: ''
   type: GitHubOrganization
@@ -134,38 +144,38 @@ network: true
 overview: 'Chromatic is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Builds API, Tests and Review API, Projects and Accounts API, and 1 more. Tagged areas include Visual Testing, Visual Regression, Storybook, UI Testing, and Snapshot Testing.
 
 
-  Chromatic''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
+  Chromatic''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
 plans:
 - name: Chromatic Plans Pricing
   plan_count: 4
   slug: chromatic-plans-pricing
-random_paper: 2
+random_paper: 34
 rate_limits:
 - limit_count: 3
   name: Chromatic Rate Limits
   slug: chromatic-rate-limits
 score:
   band: emerging
-  composite: 22.3
+  composite: 22.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
     base: 24.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.33
+    uncapped: 22.66
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
@@ -173,7 +183,7 @@ score:
     developer_ergonomics: 15.8
     discoverability: 73.3
     operational_transparency: 11.9
-  previous_composite: 22.4
+  previous_composite: 22.3
   provenance:
     mcp: first-party
   regulatory:
@@ -181,15 +191,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/chromatic/chromatic-2026-07-25T205300.png
+security:
+- kind: domain-security
+  name: Chromatic Domain Security
+  slug: chromatic-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: chromatic
 tags:
 - Visual Testing

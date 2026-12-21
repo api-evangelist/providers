@@ -1,16 +1,6 @@
 ---
-access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
-  public: false
-  source:
-  - security
-  trial: false
-  try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -21,28 +11,32 @@ agent_readiness:
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-12-12'
+  score: 22.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,21 +56,11 @@ apis:
   description: 'Where an agent starts: the site index and this document.'
   name: Tabnas Index API
   slug: tabnas-dev-index-api
-- baseURL: https://tabnas.dev
-  baseurl_source: declared
-  description: Documentation pages as markdown.
-  name: Tabnas Content API
-  slug: tabnas-dev-content-api
-- baseURL: https://tabnas.dev
-  baseurl_source: declared
-  description: 'Model Context Protocol: the manifest here, and the hosted server.'
-  name: Tabnas MCP API
-  slug: tabnas-dev-mcp-api
-artifact_total: 17
+artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/tabnas-dev/capabilities/tabnas-dev-capability-edges.yml
-  title: ''
+  title: Tabnas Business Capability Map
   type: CapabilityMap
   url: capabilities/tabnas-dev-capability-edges.yml
 - group: design
@@ -213,14 +197,14 @@ modified: '2026-11-26'
 name: Tabnas
 nav: Providers
 network: true
-overview: 'Tabnas publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Catalogue API, Index API, Content API, and 1 more. Tagged areas include Parsing Engine, ABNF, Grammar Compiler, Extensible Parsing, and TypeScript.
+overview: 'Tabnas publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Catalogue API and Index API. Tagged areas include Parsing Engine, ABNF, Grammar Compiler, Extensible Parsing, and TypeScript.
 
 
   The Tabnas catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Tabnas'' developer surface includes support, sandbox, documentation, changelog, getting-started guide, API reference, and 16 more developer resources.'
-random_paper: 17
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -236,40 +220,34 @@ rules:
   slug: tabnas-dev-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 41.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -0.85
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 9.4
       weight: 0.15
-    - against: peer mean
-      contribution: -0.71
-      facet: upsert
-      mean: 7.06
-      score: 0.0
-      weight: 0.1
-    base: 41.07
+    base: 42.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.42
+    uncapped: 41.37
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
-    catalog_max: 115.0
+    catalog_gap: 37.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 2.0
   facets:
-    access_clarity: 8.5
+    access_clarity: 17.4
     contract_governance: 22.0
-    contract_quality: 68.0
+    contract_quality: 65.5
     developer_ergonomics: 39.5
     discoverability: 75.0
     operational_transparency: 33.3
-  previous_composite: 39.0
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -277,7 +255,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 2
     mcp: derived
     skills: derived
   regulatory:
@@ -285,13 +263,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
   name: Tabnas Domain Security

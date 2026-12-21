@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -89,7 +93,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/seamless-ai/capabilities/seamless-ai-capability-edges.yml
-  title: ''
+  title: Seamless.AI Business Capability Map
   type: CapabilityMap
   url: capabilities/seamless-ai-capability-edges.yml
 - group: commercial
@@ -103,67 +107,67 @@ common:
   type: MCPServer
   url: mcp/seamless-ai-mcp.yml
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://seamless.ai
 - group: start
-  title: ''
+  title: Developer Portal
   type: DeveloperPortal
   url: https://docs.seamless.ai/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://docs.seamless.ai/
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://docs.seamless.ai/searchcontacts
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.seamless.ai/authenticate-and-make-your-first-request
 - group: other
-  title: ''
+  title: API Overview
   type: Overview
   url: https://seamless.ai/products/api
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://seamless.ai/customers/education
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://seamless.ai/customers/blog
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://seamless.ai/pricing
 - group: start
-  title: ''
+  title: Sign Up
   type: SignUp
   url: https://login.seamless.ai/register
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://login.seamless.ai/login
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://seamless.ai/policies/terms-of-use
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://seamless.ai/policies/privacy-policy
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/SeamlessAI
 - group: other
-  title: ''
+  title: API Terms Glossary
   type: Glossary
   url: https://seamless.ai/customers/education/articles/api-terms-glossary
 - group: other
-  title: ''
+  title: API Launch Announcement
   type: Announcement
   url: https://seamless.ai/news/releases/api
 - group: company
@@ -172,17 +176,17 @@ common:
   url: https://www.linkedin.com/company/seamlessai
 - group: other
   href: https://artifacts.apis.io/seamless-ai/a2a/seamless-ai-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/seamless-ai-a2a.yml
 - group: agent
   href: https://artifacts.apis.io/seamless-ai/skills/_index.yml
-  title: ''
+  title: Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/seamless-ai/llms/seamless-ai-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/seamless-ai-llms.txt
 - group: agent
@@ -196,7 +200,7 @@ common:
   url: agentic-access/seamless-ai-agentic-access.yml
 - group: agent
   href: https://artifacts.apis.io/seamless-ai/well-known/seamless-ai-well-known.yml
-  title: ''
+  title: Well-Known Discovery
   type: WellKnown
   url: well-known/seamless-ai-well-known.yml
 - group: auth
@@ -265,42 +269,42 @@ common:
   type: TrustCenter
   url: security/seamless-ai-trust-center.yml
 - group: auth
-  title: ''
+  title: Trust Center
   type: Compliance
   url: https://trust.seamless.ai/
 - group: other
   href: https://artifacts.apis.io/seamless-ai/overlays/seamless-ai-contact-search-overlay.yaml
-  title: ''
+  title: Contact Search Overlay
   type: Overlay
   url: overlays/seamless-ai-contact-search-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/seamless-ai/overlays/seamless-ai-company-search-overlay.yaml
-  title: ''
+  title: Company Search Overlay
   type: Overlay
   url: overlays/seamless-ai-company-search-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/seamless-ai/overlays/seamless-ai-contact-research-overlay.yaml
-  title: ''
+  title: Contact Research Overlay
   type: Overlay
   url: overlays/seamless-ai-contact-research-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/seamless-ai/overlays/seamless-ai-company-research-overlay.yaml
-  title: ''
+  title: Company Research Overlay
   type: Overlay
   url: overlays/seamless-ai-company-research-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/seamless-ai/overlays/seamless-ai-org-contacts-overlay.yaml
-  title: ''
+  title: Org Contacts Overlay
   type: Overlay
   url: overlays/seamless-ai-org-contacts-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/seamless-ai/overlays/seamless-ai-org-companies-overlay.yaml
-  title: ''
+  title: Org Companies Overlay
   type: Overlay
   url: overlays/seamless-ai-org-companies-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/seamless-ai/overlays/seamless-ai-oauth-overlay.yaml
-  title: ''
+  title: OAuth Overlay
   type: Overlay
   url: overlays/seamless-ai-oauth-overlay.yaml
 - group: docs
@@ -355,12 +359,12 @@ common:
   url: vocabulary/seamless-ai-vocabulary.yml
 - group: build
   href: https://artifacts.apis.io/seamless-ai/collections/seamless-ai-contact-search-api.postman_collection.json
-  title: ''
+  title: Contact Search Postman Collection
   type: PostmanCollection
   url: collections/seamless-ai-contact-search-api.postman_collection.json
 - group: build
   href: https://artifacts.apis.io/seamless-ai/collections/seamless-ai-company-search-api.postman_collection.json
-  title: ''
+  title: Company Search Postman Collection
   type: PostmanCollection
   url: collections/seamless-ai-company-search-api.postman_collection.json
 - group: commercial
@@ -471,7 +475,7 @@ plans:
 - name: Seamless.AI Plans Pricing
   plan_count: 3
   slug: seamless-ai-plans-pricing
-random_paper: 16
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: Seamless.AI Rate Limits
@@ -507,14 +511,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 65.5
+  composite: 65.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -524,7 +528,7 @@ score:
       weight: 0.1
     base: 63.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.49
+    uncapped: 65.72
   coverage:
     artifact_dirs: 45
     catalog_earned: 74.0
@@ -532,7 +536,7 @@ score:
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -546,7 +550,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.8
+  previous_composite: 65.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -562,9 +566,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

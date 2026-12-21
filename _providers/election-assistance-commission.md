@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The EAC''s federal open-data inventory, served at https://www.eac.gov/data.json and declaring conformance to the Project Open Data / DCAT-US v1.1 schema in the document itself. Probed 2026-09-06: HTTP '
@@ -159,63 +163,63 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: company
-  title: ''
+  title: EAC Website
   type: Website
   url: https://www.eac.gov
 - group: other
-  title: ''
+  title: EAC Research and Data
   type: ResearchAndData
   url: https://www.eac.gov/research-and-data
 - group: docs
-  title: ''
+  title: EAC Research and Data
   type: Documentation
   url: https://www.eac.gov/research-and-data
 - group: other
-  title: ''
+  title: Election Administration and Voting Survey
   type: Datasets
   url: https://www.eac.gov/research-and-data/studies-and-reports
 - group: other
-  title: ''
+  title: Voluntary Voting System Guidelines
   type: Standards
   url: https://www.eac.gov/voting-equipment/voluntary-voting-system-guidelines
 - group: other
-  title: ''
+  title: EAC News RSS Feed
   type: RSS
   url: https://www.eac.gov/rss.xml
 - group: company
-  title: ''
+  title: EAC News
   type: Newsroom
   url: https://www.eac.gov/news
 - group: company
-  title: ''
+  title: EAC Blogs
   type: Blog
   url: https://www.eac.gov/blogs
 - group: operate
-  title: ''
+  title: Contact the EAC
   type: Contact
   url: https://www.eac.gov/contact
 - group: operate
-  title: ''
+  title: Contact the EAC
   type: Support
   url: https://www.eac.gov/contact
 - group: build
-  title: ''
+  title: EAC on GitHub
   type: GitHubOrganization
   url: https://github.com/eacgov
 - group: commercial
-  title: ''
+  title: EAC Privacy Statement
   type: PrivacyPolicy
   url: https://www.eac.gov/main/privacy-statement
 - group: other
-  title: ''
+  title: EAC Accessibility Statement
   type: Accessibility
   url: https://www.eac.gov/accessibility-statement
 - group: other
-  title: ''
+  title: Freedom of Information Act (FOIA)
   type: FOIA
   url: https://www.eac.gov/foia/freedom-information-act-foia
 - group: auth
-  title: ''
+  title: EAC Vulnerability Disclosure Policy
   type: Security
   url: https://www.eac.gov/vulnerability-disclosure-policy
 - group: auth
@@ -316,18 +320,18 @@ rules:
   slug: election-assistance-commission-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 38.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.98
+      contribution: 2.41
       facet: regulatory
       mean: 13.3
-      score: 26.5
+      score: 29.4
       weight: 0.15
     base: 35.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.52
+    uncapped: 37.95
   coverage:
     artifact_dirs: 28
     catalog_earned: 41.5
@@ -335,7 +339,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.5
   facets:
     access_clarity: 12.8
     contract_governance: 47.0
@@ -348,7 +352,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.7
+  previous_composite: 37.5
   provenance:
     conformance: first-party
     contracts:
@@ -363,9 +367,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

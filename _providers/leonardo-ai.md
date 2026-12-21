@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-12-12'
+  score: 42.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -594,7 +598,7 @@ common:
   url: https://leonardo.ai
 - group: other
   href: https://artifacts.apis.io/leonardo-ai/capabilities/leonardo-ai-capability-edges.yml
-  title: ''
+  title: Leonardo.AI Business Capability Map
   type: CapabilityMap
   url: capabilities/leonardo-ai-capability-edges.yml
 - group: build
@@ -621,64 +625,64 @@ common:
   type: Portal
   url: https://leonardo.ai
 - group: start
-  title: ''
+  title: Leonardo.AI API
   type: Portal
   url: https://leonardo.ai/api
 - group: docs
-  title: ''
+  title: Leonardo.AI Documentation
   type: Documentation
   url: https://docs.leonardo.ai/
 - group: start
-  title: ''
+  title: Quick Start Guide
   type: GettingStarted
   url: https://docs.leonardo.ai/docs/getting-started
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://docs.leonardo.ai/reference
 - group: docs
-  title: ''
+  title: llms.txt index
   type: Documentation
   url: https://docs.leonardo.ai/llms.txt
 - group: docs
-  title: ''
+  title: API FAQ
   type: Documentation
   url: https://docs.leonardo.ai/docs/api-faq
 - group: design
-  title: ''
+  title: API Error Messages
   type: ErrorCodes
   url: https://docs.leonardo.ai/docs/api-error-messages
 - group: operate
-  title: ''
+  title: Concurrency, Queue, and Rate Limiting
   type: RateLimits
   url: https://docs.leonardo.ai/docs/guide-to-concurrency-queue-and-rate-limit
 - group: design
-  title: ''
+  title: Guide to the Webhook Callback Feature
   type: Webhooks
   url: https://docs.leonardo.ai/docs/guide-to-the-webhook-callback-feature
 - group: docs
   href: https://artifacts.apis.io/leonardo-ai/asyncapi/leonardo-ai-webhooks-asyncapi.yml
-  title: ''
+  title: Leonardo.AI Webhook Callbacks (AsyncAPI 2.6)
   type: AsyncAPI
   url: asyncapi/leonardo-ai-webhooks-asyncapi.yml
 - group: commercial
-  title: ''
+  title: Pay-As-You-Go (PAYG) Guide
   type: Pricing
   url: https://docs.leonardo.ai/docs/payg-guide
 - group: commercial
-  title: ''
+  title: Pricing Calculator Guide
   type: Pricing
   url: https://docs.leonardo.ai/docs/plan-with-the-pricing-calculator
 - group: build
-  title: ''
+  title: Official SDKs
   type: SDKs
   url: https://docs.leonardo.ai/docs/leonardoai-official-sdks
 - group: docs
-  title: ''
+  title: MCP Server Integration
   type: Documentation
   url: https://docs.leonardo.ai/docs/connect-to-leonardoai-mcp
 - group: docs
-  title: ''
+  title: NSFW Handling
   type: Documentation
   url: https://docs.leonardo.ai/docs/guide-to-handling-not-safe-for-work-image-generation-nsfw
 - group: build
@@ -686,43 +690,43 @@ common:
   type: GitHubOrganization
   url: https://github.com/Leonardo-Interactive
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/Leonardo-Interactive/leonardo-python-sdk
 - group: build
-  title: ''
+  title: TypeScript SDK
   type: SDKs
   url: https://github.com/Leonardo-Interactive/leonardo-ts-sdk
 - group: build
-  title: ''
+  title: agent-browser
   type: Tools
   url: https://github.com/Leonardo-Interactive/agent-browser
 - group: build
-  title: ''
+  title: background-removal-js
   type: Tools
   url: https://github.com/Leonardo-Interactive/background-removal-js
 - group: build
-  title: ''
+  title: Blender Texturing Plugin
   type: Plugins
   url: https://github.com/Leonardo-Interactive/leonardo-texturing-blender-plugin
 - group: build
-  title: ''
+  title: PyPI — leonardoai
   type: SDKs
   url: https://pypi.org/project/leonardoai/
 - group: build
-  title: ''
+  title: npm — @leonardo-ai/sdk
   type: SDKs
   url: https://www.npmjs.com/package/@leonardo-ai/sdk
 - group: start
-  title: ''
+  title: API Access Dashboard
   type: Signup
   url: https://app.leonardo.ai/api-access
 - group: start
-  title: ''
+  title: Leonardo App
   type: Portal
   url: https://app.leonardo.ai/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://leonardo.ai/pricing/
 - group: company
@@ -730,11 +734,11 @@ common:
   type: Blog
   url: https://leonardo.ai/news/
 - group: company
-  title: ''
+  title: Joining Canva announcement
   type: Press
   url: https://leonardo.ai/news/supercharging-leonardo-with-canva/
 - group: company
-  title: ''
+  title: Welcome to Canva, Leonardo!
   type: Press
   url: https://www.canva.com/newsroom/news/leonardo-ai/
 - group: commercial
@@ -750,11 +754,11 @@ common:
   type: AcceptableUsePolicy
   url: https://leonardo.ai/legal/acceptable-use-policy/
 - group: operate
-  title: ''
+  title: Leonardo.Ai Help Center
   type: Support
   url: https://intercom.help/leonardo-ai/
 - group: docs
-  title: ''
+  title: API Reference and Guides (Help Center)
   type: Documentation
   url: https://intercom.help/leonardo-ai/en/articles/8973587-api-reference-and-guides-for-developers
 - group: company
@@ -781,11 +785,11 @@ common:
   type: FinOps
   url: finops/leonardo-ai-finops.yml
 - group: operate
-  title: ''
+  title: Need More Support?
   type: Support
   url: https://docs.leonardo.ai/docs/need-more-support
 - group: commercial
-  title: ''
+  title: Pricing & Plans FAQs
   type: Pricing
   url: https://docs.leonardo.ai/docs/pricing-and-plans-faq
 - group: commercial
@@ -919,7 +923,7 @@ plans:
 - name: Leonardo.AI Plans Pricing
   plan_count: 2
   slug: leonardo-ai-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Leonardo.AI Rate Limits
@@ -966,10 +970,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.72
+      contribution: 0.71
       facet: regulatory
       mean: 17.9
-      score: 22.7
+      score: 22.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -977,9 +981,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.54
+    base: 64.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.56
+    uncapped: 64.57
   coverage:
     artifact_dirs: 48
     catalog_earned: 79.0
@@ -987,11 +991,11 @@ score:
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 66.1
+    contract_quality: 66.2
     developer_ergonomics: 68.0
     discoverability: 91.7
     operational_transparency: 66.7
@@ -1006,7 +1010,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.7
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1022,9 +1026,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1038,7 +1042,7 @@ security:
 - kind: domain-security
   name: Leonardo.AI Domain Security
   slug: leonardo-ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
 skills:
 - name: animate-an-image

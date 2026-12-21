@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -88,11 +92,11 @@ common:
   type: Leadership
   url: https://ir.carters.com/corporate-governance/leadership-team
 - group: commercial
-  title: ''
+  title: Privacy policy states the Global Privacy Control signal is honored ("We will respond to this signal in a frictionless manner")
   type: GlobalPrivacyControl
   url: https://www.carters.com/customerservice/privacy-policy
 - group: other
-  title: ''
+  title: Carter's Privacy Portal (OneTrust web form) for privacy-rights requests
   type: DataSubjectRequest
   url: https://privacyportal.onetrust.com/webform/c8e445f2-2518-4426-b49b-47c75e7fff21/94ab12c1-228a-478d-81a0-5fd4ee246d19
 - group: other
@@ -168,25 +172,25 @@ plans:
 - name: Carter's Plans Pricing
   plan_count: 0
   slug: carter-plans-pricing
-random_paper: 25
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Carter's Rate Limits
   slug: carter-rate-limits
 score:
   band: emerging
-  composite: 12.6
+  composite: 13.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.63
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 19.3
       weight: 0.15
     base: 12.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.59
+    uncapped: 13.13
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -194,7 +198,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
@@ -209,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

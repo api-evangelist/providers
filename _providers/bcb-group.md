@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -127,7 +131,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/bcb-group/capabilities/bcb-group-capability-edges.yml
-  title: ''
+  title: BCB Group Business Capability Map
   type: CapabilityMap
   url: capabilities/bcb-group-capability-edges.yml
 - group: other
@@ -294,17 +298,17 @@ common:
   url: security/bcb-group-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/bcb-group/skills/bcb-group-authenticate-and-check-balances.md
-  title: ''
+  title: Authenticate and check BCB account balances
   type: AgentSkill
   url: skills/bcb-group-authenticate-and-check-balances.md
 - group: agent
   href: https://artifacts.apis.io/bcb-group/skills/bcb-group-authorise-a-payment.md
-  title: ''
+  title: Authorise a BCB payment with idempotency
   type: AgentSkill
   url: skills/bcb-group-authorise-a-payment.md
 - group: agent
   href: https://artifacts.apis.io/bcb-group/skills/bcb-group-manage-virtual-accounts.md
-  title: ''
+  title: Manage BCB virtual accounts
   type: AgentSkill
   url: skills/bcb-group-manage-virtual-accounts.md
 created: '2026-07-17'
@@ -322,7 +326,7 @@ overview: 'BCB Group publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   BCB Group''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 32 more developer resources.'
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -338,14 +342,14 @@ rules:
   slug: bcb-group-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 50.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.19
+      contribution: 1.55
       facet: regulatory
       mean: 20.4
-      score: 28.3
+      score: 30.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -355,7 +359,7 @@ score:
       weight: 0.1
     base: 49.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.87
+    uncapped: 50.23
   coverage:
     artifact_dirs: 34
     catalog_earned: 41.5
@@ -363,7 +367,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
@@ -371,7 +375,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 50.2
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -387,9 +391,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

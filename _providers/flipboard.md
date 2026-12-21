@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Flipboard supports RSS feeds as the primary integration mechanism for publishers and content creators. Publishers can submit RSS feeds to be featured as Flipboard Magazines, enabling content distribut
@@ -75,71 +79,71 @@ common:
   type: DomainSecurity
   url: security/flipboard-domain-security.yml
 - group: company
-  title: ''
+  title: Flipboard Website
   type: Website
   url: https://flipboard.com/
 - group: company
-  title: ''
+  title: About Flipboard
   type: About
   url: https://about.flipboard.com/
 - group: start
-  title: ''
+  title: For Publishers
   type: Portal
   url: https://about.flipboard.com/forpublishers/
 - group: docs
-  title: ''
+  title: RSS Guidelines
   type: Documentation
   url: https://about.flipboard.com/rss-guidelines/
 - group: other
-  title: ''
+  title: Feed Validator
   type: Validator
   url: https://feedvalidator.flipboard.com/
 - group: company
-  title: ''
+  title: Flipboard Engineering Blog
   type: Blog
   url: https://engineering.flipboard.com/
 - group: build
-  title: ''
+  title: Flipboard on GitHub
   type: GitHubOrganization
   url: https://github.com/Flipboard
 - group: build
-  title: ''
+  title: ActivityPub Implementation
   type: GitHubRepository
   url: https://github.com/Flipboard/activitypub
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://flipboard.helpshift.com/hc/en/
 - group: operate
-  title: ''
+  title: Contact Us
   type: Contact
   url: https://flipboard.helpshift.com/hc/en/1-flipboard/contact-us/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://about.flipboard.com/terms-of-service/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://about.flipboard.com/privacy-policy/
 - group: other
-  title: ''
+  title: Cookie Policy
   type: CookiePolicy
   url: https://about.flipboard.com/cookie-policy/
 - group: docs
-  title: ''
+  title: Community Guidelines
   type: CommunityGuidelines
   url: https://about.flipboard.com/community-guidelines/
 - group: other
-  title: ''
+  title: X (Twitter)
   type: X
   url: https://x.com/flipboard
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/flipboard
 - group: company
-  title: ''
+  title: Facebook
   type: Facebook
   url: https://www.facebook.com/flipboard
 - group: commercial
@@ -181,25 +185,25 @@ plans:
 - name: Flipboard Plans Pricing
   plan_count: 3
   slug: flipboard-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Flipboard Rate Limits
   slug: flipboard-rate-limits
 score:
   band: emerging
-  composite: 19.9
+  composite: 20.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.66
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 10.7
       weight: 0.15
     base: 20.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.87
+    uncapped: 20.31
   coverage:
     artifact_dirs: 13
     catalog_earned: 35.0
@@ -207,7 +211,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 34.0
     contract_governance: 0.0
@@ -215,16 +219,16 @@ score:
     developer_ergonomics: 37.2
     discoverability: 51.8
     operational_transparency: 11.9
-  previous_composite: 20.1
+  previous_composite: 19.9
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

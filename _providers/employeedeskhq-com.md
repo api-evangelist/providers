@@ -124,7 +124,7 @@ plans:
 - name: EmployeeDeskHQ Plans Pricing
   plan_count: 2
   slug: employeedeskhq-com-plans-pricing
-random_paper: 20
+random_paper: 28
 security:
 - kind: domain-security
   name: EmployeeDeskHQ Domain Security

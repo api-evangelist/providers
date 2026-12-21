@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -634,7 +638,7 @@ common:
   url: https://www.fieldwire.com/
 - group: other
   href: https://artifacts.apis.io/fieldwire/capabilities/fieldwire-capability-edges.yml
-  title: ''
+  title: Fieldwire Business Capability Map
   type: CapabilityMap
   url: capabilities/fieldwire-capability-edges.yml
 - group: build
@@ -657,123 +661,123 @@ common:
   type: Authentication
   url: authentication/fieldwire-authentication.yml
 - group: start
-  title: ''
+  title: Fieldwire
   type: Portal
   url: https://www.fieldwire.com
 - group: docs
-  title: ''
+  title: Fieldwire Developer Portal
   type: Documentation
   url: https://developers.fieldwire.com
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://developers.fieldwire.com/docs/getting-started
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://developers.fieldwire.com/docs/authentication
 - group: operate
-  title: ''
+  title: Rate Limiting
   type: RateLimits
   url: https://developers.fieldwire.com/docs/rate-limiting
 - group: docs
-  title: ''
+  title: Pagination
   type: Documentation
   url: https://developers.fieldwire.com/docs/pagination
 - group: docs
-  title: ''
+  title: Filtering
   type: Documentation
   url: https://developers.fieldwire.com/docs/filtering
 - group: design
-  title: ''
+  title: Versioning
   type: Versioning
   url: https://developers.fieldwire.com/docs/versioning
 - group: operate
-  title: ''
+  title: API FAQ
   type: FAQ
   url: https://developers.fieldwire.com/docs/frequently-asked-questions
 - group: operate
-  title: ''
+  title: API Changelog
   type: ChangeLog
   url: https://developers.fieldwire.com/changelog
 - group: other
-  title: ''
+  title: API Changelog RSS
   type: RSS
   url: https://developers.fieldwire.com/changelog.rss
 - group: operate
-  title: ''
+  title: Product Changelog
   type: ChangeLog
   url: https://www.fieldwire.com/changelog/
 - group: operate
-  title: ''
+  title: Fieldwire Status
   type: StatusPage
   url: https://status.fieldwire.com/
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://help.fieldwire.com/hc/en-us
 - group: docs
-  title: ''
+  title: Introduction to the Fieldwire API
   type: Documentation
   url: https://help.fieldwire.com/hc/en-us/articles/205097173-Introduction-to-the-Fieldwire-API
 - group: docs
-  title: ''
+  title: Integrations
   type: Documentation
   url: https://www.fieldwire.com/integrations/
 - group: docs
-  title: ''
+  title: Fieldwire API Integration Page
   type: Documentation
   url: https://www.fieldwire.com/integrations/fieldwire/api/
 - group: build
-  title: ''
+  title: Fieldwire on GitHub
   type: GitHubOrganization
   url: https://github.com/Fieldwire
 - group: build
-  title: ''
+  title: Ruby Sample Client
   type: SDKs
   url: https://github.com/Fieldwire/fieldwire_ruby_sample
 - group: build
-  title: ''
+  title: Java Sample Client
   type: SDKs
   url: https://github.com/Fieldwire/fieldwire_java_sample
 - group: commercial
-  title: ''
+  title: Fieldwire Pricing
   type: Pricing
   url: https://www.fieldwire.com/pricing/
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://www.fieldwire.com/pricing/
 - group: docs
-  title: ''
+  title: About Fieldwire
   type: Documentation
   url: https://www.fieldwire.com/about/
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://www.fieldwire.com/security/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.fieldwire.com/privacy/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.fieldwire.com/terms/
 - group: company
-  title: ''
+  title: Fieldwire on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/fieldwire
 - group: company
-  title: ''
+  title: Fieldwire on X
   type: Twitter
   url: https://twitter.com/Fieldwire
 - group: learn
-  title: ''
+  title: Fieldwire on YouTube
   type: YouTube
   url: https://www.youtube.com/@fieldwire
 - group: docs
-  title: ''
+  title: Hilti (Parent Company)
   type: Documentation
   url: https://www.hilti.com
 coverage:
@@ -926,7 +930,7 @@ plans:
 - name: Fieldwire Price Estimates
   plan_count: 0
   slug: fieldwire-price-estimates
-random_paper: 3
+random_paper: 35
 rate_limits:
 - limit_count: 1
   name: Fieldwire Rate Limits
@@ -969,14 +973,14 @@ rules:
   slug: fieldwire-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 61.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -986,7 +990,7 @@ score:
       weight: 0.1
     base: 60.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.08
+    uncapped: 61.21
   coverage:
     artifact_dirs: 41
     catalog_earned: 75.0
@@ -994,7 +998,7 @@ score:
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.4
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
@@ -1002,7 +1006,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 71.4
     operational_transparency: 61.9
-  previous_composite: 52.7
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1018,10 +1022,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

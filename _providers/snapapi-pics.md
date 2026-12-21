@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -26,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-12-12'
+  score: 34.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.snapapi.pics
@@ -109,7 +114,7 @@ apis:
   description: Paddle billing webhooks (server-to-server)
   name: SnapAPI Webhooks API
   slug: snapapi-pics-webhooks-api
-artifact_total: 27
+artifact_total: 28
 collections:
 - collection_type: open
   name: SnapAPI - Screenshot & Web Data Analyze API
@@ -151,6 +156,11 @@ collections:
   name: SnapAPI - Screenshot & Web Data Analyze Webhooks API
   slug: open-snapapi-pics-webhooks-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/snapapi-pics/security/snapapi-pics-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/snapapi-pics-domain-security.yml
 - group: company
   title: ''
   type: Website
@@ -202,8 +212,8 @@ overview: 'SnapAPI publishes 1 API contract, indexed on the [APIs.io](https://ap
   The SnapAPI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SnapAPI''s developer surface includes documentation, API reference, signup flow, pricing, changelog, engineering blog, and 3 more developer resources.'
-random_paper: 20
+  SnapAPI''s developer surface includes documentation, API reference, signup flow, pricing, changelog, engineering blog, and 4 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -219,14 +229,14 @@ rules:
   slug: snapapi-pics-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 31.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.07
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -234,25 +244,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.08
+    base: 34.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.1
+    uncapped: 31.32
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 58.3
+    contract_quality: 58.4
     developer_ergonomics: 18.6
     discoverability: 66.1
     operational_transparency: 28.6
-  previous_composite: 31.2
+  previous_composite: 31.1
   provenance:
     contracts:
       callable: 100.0
@@ -264,14 +274,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/snapapi-pics/snapapi-pics-2026-09-02T155954.png
+security:
+- kind: domain-security
+  name: SnapAPI Domain Security
+  slug: snapapi-pics-domain-security
+  summary_line: DMARC
 slug: snapapi-pics
 tags:
 - Screenshots

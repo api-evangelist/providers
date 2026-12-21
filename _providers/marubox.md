@@ -16,33 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-21'
+  score: 33.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -56,26 +63,72 @@ apis:
   baseurl_source: declared
   description: Who the token belongs to
   name: Business Box Account API
+  phrasing_intents:
+  - id: getMe
+    intent: Get the authenticated account
+    question: Which account does my API key belong to?
+  phrasing_ops: 1
   slug: marubox-account-api
 - baseURL: https://api.marubox.jp/v1
   baseurl_source: declared
   description: Read, create and cancel bookings
   name: Business Box Bookings API
+  phrasing_intents:
+  - id: listBookings
+    intent: List my bookings
+    question: Which appointments have I booked?
+  - id: createBooking
+    intent: Book a time for a customer
+    question: How do I book a time on my calendar for a customer?
+  - id: getBooking
+    intent: Get a booking
+    question: What are the details of one booking?
+  - id: cancelBooking
+    intent: Cancel a booking and refund
+    question: How do I cancel a booking and refund the customer?
+  phrasing_ops: 4
   slug: marubox-bookings-api
 - baseURL: https://api.marubox.jp/v1
   baseurl_source: declared
   description: What people can book, and when
   name: Business Box Event types API
+  phrasing_intents:
+  - id: listEventTypes
+    intent: List event types
+    question: What event types can people book?
+  - id: listAvailableSlots
+    intent: List available booking slots
+    question: When are slots available for an event type?
+  phrasing_ops: 2
   slug: marubox-event-types-api
 - baseURL: https://api.marubox.jp/v1
   baseurl_source: declared
   description: Single-use booking links
   name: Business Box Invites API
+  phrasing_intents:
+  - id: createInviteLink
+    intent: Create a single-use booking link
+    question: How do I send a one-time booking link to a client?
+  phrasing_ops: 1
   slug: marubox-invites-api
 - baseURL: https://api.marubox.jp/v1
   baseurl_source: declared
   description: Subscribe to events
   name: Business Box Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Subscribe an endpoint to events
+    question: How do I start receiving events at my own endpoint?
+  - id: listWebhooks
+    intent: List webhook subscriptions
+    question: Which endpoints am I subscribed to receive events on?
+  - id: getWebhook
+    intent: Check a webhook subscription
+    question: Is a particular webhook subscription still active?
+  - id: deleteWebhook
+    intent: Unsubscribe an endpoint from events
+    question: How do I stop events being sent to an endpoint?
+  phrasing_ops: 4
   slug: marubox-webhooks-api
 artifact_total: 16
 asyncapis:
@@ -85,7 +138,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/marubox/capabilities/marubox-capability-edges.yml
-  title: ''
+  title: Business Box Business Capability Map
   type: CapabilityMap
   url: capabilities/marubox-capability-edges.yml
 - group: agent
@@ -277,7 +330,7 @@ modified: '2026-10-02'
 name: Business Box
 nav: Providers
 network: true
-overview: 'Business Box publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Bookings API, Event types API, and 2 more. Tagged areas include Company, Booking, Payments, Calendar, and Japan.
+overview: 'Business Box publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Bookings API, Event types API, and 2 more. Tagged areas include Company, Booking, Payments, Calendar, and Japan.
 
 
   The Business Box catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -288,7 +341,7 @@ plans:
 - name: Business Box Plans Pricing
   plan_count: 2
   slug: marubox-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Business Box Rate Limits
@@ -307,15 +360,15 @@ rules:
     warn: 1
   slug: marubox-rules
 score:
-  band: strong
-  composite: 54.7
+  band: developing
+  composite: 52.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.36
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 17.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -323,11 +376,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.74
+    base: 53.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.66
+    uncapped: 52.71
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 66.8
     catalog_earned_first_party: 16.0
     catalog_gap: 48.3
@@ -335,10 +388,10 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 63.7
-    developer_ergonomics: 63.7
+    contract_quality: 65.5
+    developer_ergonomics: 62.2
     discoverability: 75.0
     operational_transparency: 45.2
   jurisdiction:
@@ -348,7 +401,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 54.7
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -364,9 +417,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 17.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

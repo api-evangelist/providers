@@ -1,0 +1,158 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/induction-labs/hosts/induction-labs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/induction-labs-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/induction-labs/vendors/induction-labs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/induction-labs-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.inductionlabs.com/news
+- group: auth
+  href: https://artifacts.apis.io/induction-labs/security/induction-labs-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/induction-labs-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/induction-labs/security/induction-labs-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/induction-labs-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.inductionlabs.com
+coverage:
+  checked: '2026-12-17'
+  detail: The provider’s website serves only a JavaScript‑rendered homepage with no machine‑readable API documentation.
+  evidence:
+  - status: 200
+    url: https://inductionlabs.com
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-12-17'
+description: Induction Labs is a research lab building environments that turn AI models into curious, capable researchers. They focus on developing AI systems with intellectual curiosity, creating tools and platforms that enable models to explore, learn, and generate insights autonomously. Backed by Y Combinator, the lab aims to advance the state of AI research through innovative experimentation and open collaboration.
+image: https://www.inductionlabs.com/art/share.jpg
+layout: provider
+modified: '2026-12-17'
+name: Induction Labs
+nav: Providers
+network: true
+overview: Induction Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Research, Machine Learning, and Innovation.
+random_paper: 36
+score:
+  band: minimal
+  composite: 4.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.43
+      facet: regulatory
+      mean: 15.1
+      score: 5.6
+      weight: 0.15
+    base: 6.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.86
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 6.4
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 50.0
+    operational_transparency: 0.0
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 5.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Induction Labs Domain Security
+  slug: induction-labs-domain-security
+  summary_line: TLSv1.3 · HSTS
+- kind: trust-center
+  name: Induction Labs Trust Center
+  slug: induction-labs-trust-center
+  summary_line: trust center published
+slug: induction-labs
+tags:
+- Company
+- Artificial Intelligence
+- Research
+- Machine Learning
+- Innovation
+website: https://www.inductionlabs.com
+---

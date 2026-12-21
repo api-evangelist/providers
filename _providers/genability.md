@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -59,11 +63,42 @@ apis:
   baseurl_source: declared
   description: The GET API from Genability — 1 operation(s) for get.
   name: Genability GET API
+  phrasing_intents:
+  - id: get-utility-taxes
+    intent: List utility taxes
+    question: What taxes apply to a given territory?
+  phrasing_ops: 1
   slug: genability-get-api
 - baseURL: https://api.genability.com
   baseurl_source: declared
   description: The Rest API from Genability — 32 operation(s) for rest.
   name: Genability Rest API
+  phrasing_intents:
+  - id: echo
+    intent: Echo an error code back
+    question: How do I test my API credentials by echoing an error code?
+  - id: echo-api-hello
+    intent: Say hello with valid credentials
+    question: How do I confirm my appId and appKey are valid?
+  - id: echo-api-errors
+    intent: Simulate API error messages
+    question: How do I test how my app handles a 404 error?
+  - id: echo-api-authenticate
+    intent: Check that my app credentials work
+    question: Is the app key and app ID I'm sending valid?
+  - id: echo-api-validate
+    intent: Validate input formats
+    question: How do I check that a date string is in ISO 8601 format?
+  - id: calculate
+    intent: Run one on-demand cost calculation
+    question: How do I calculate the cost of a tariff over a date range for a property?
+  - id: mass-calculate
+    intent: Run multiple on-demand scenarios
+    question: How do I run several cost scenarios in one request?
+  - id: smart-price-api
+    intent: Get marginal prices for a location
+    question: What are the marginal electricity prices for a zip code over a time window?
+  phrasing_ops: 32
   slug: genability-rest-api
 artifact_total: 11
 collections:
@@ -265,7 +300,7 @@ overview: 'Genability publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   Genability''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, signup flow, and 33 more developer resources.'
-random_paper: 0
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -281,14 +316,14 @@ rules:
   slug: genability-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 49.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.32
+      contribution: 1.32
       facet: regulatory
       mean: 13.2
-      score: 28.7
+      score: 22.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -298,7 +333,7 @@ score:
       weight: 0.1
     base: 49.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.76
+    uncapped: 49.75
   coverage:
     artifact_dirs: 29
     catalog_earned: 41.5
@@ -306,7 +341,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -1.0
   facets:
     access_clarity: 19.1
     contract_governance: 18.2
@@ -321,7 +356,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.1
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -337,9 +372,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 28.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

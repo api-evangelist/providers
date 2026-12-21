@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-12-12'
+  score: 26.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -112,7 +116,7 @@ apis:
   description: OpenID AuthZEN standards-compliant evaluation endpoints.
   name: Cerbos Auth ZEN API
   slug: cerbos-auth-zen-api
-artifact_total: 70
+artifact_total: 91
 collections:
 - collection_type: open
   name: Cerbos PDP REST Admin Audit API
@@ -261,7 +265,7 @@ common:
   url: finops/cerbos-finops.yml
 - group: other
   href: https://artifacts.apis.io/cerbos/capabilities/cerbos-capability-edges.yml
-  title: ''
+  title: Cerbos Business Capability Map
   type: CapabilityMap
   url: capabilities/cerbos-capability-edges.yml
 - group: build
@@ -376,11 +380,15 @@ common:
   type: DockerHub
   url: https://hub.docker.com/r/cerbos/cerbos
 - group: build
-  title: ''
+  title: SDKs
   type: SDKs
   url: ''
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.cerbos.dev/ecosystem
+- group: agent
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cerbos/skills
 - group: agent
@@ -413,19 +421,19 @@ common:
   type: DataLicense
   url: data-license/cerbos-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.cerbos.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.cerbos.dev/.well-known/skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://cerbos.dev/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://cerbos.dev/.well-known/skills/index.json
 created: '2026-03-25'
@@ -459,6 +467,28 @@ finops:
   slug: cerbos-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cerbos.png
+integrations:
+- name: Kong
+- name: Gravitee
+- name: Kubernetes
+- name: Envoy
+- name: Neo4j
+- name: Trino
+- name: Model Context Protocol
+- name: Anthropic
+- name: Chroma
+- name: Pinecone
+- name: Okta
+- name: Microsoft Entra ID
+- name: AWS Cognito
+- name: Keycloak
+- name: Auth0
+- name: Clerk
+- name: Stytch
+- name: WorkOS
+- name: Zitadel
+- name: Prisma
+- name: SQLAlchemy
 json_schemas:
 - name: AuthZenEvaluationRequest
   property_count: 4
@@ -497,7 +527,7 @@ overview: 'Cerbos publishes 1 API contract, indexed on the [APIs.io](https://api
   The Cerbos catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cerbos'' developer surface includes CLI, authentication, documentation, getting-started guide, GitHub presence, release notes, engineering blog, and 56 more developer resources.'
+  Cerbos'' developer surface includes CLI, authentication, documentation, getting-started guide, GitHub presence, release notes, engineering blog, and 57 more developer resources.'
 plans:
 - name: Cerbos Plans Pricing
   plan_count: 5
@@ -505,7 +535,7 @@ plans:
 - name: Cerbos Price Estimates
   plan_count: 0
   slug: cerbos-price-estimates
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Cerbos Rate Limits
@@ -525,19 +555,19 @@ rules:
   slug: cerbos-rules
 score:
   band: exemplar
-  composite: 71.3
+  composite: 71.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: base
-      contribution: 3.69
+      contribution: 3.15
       facet: open_source
-      score: 100.0
+      score: 94.6
       weight: 0.1
     - against: peer mean
       contribution: 1.51
@@ -547,15 +577,15 @@ score:
       weight: 0.1
     base: 63.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.35
+    uncapped: 71.18
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 19.3
+  delta: -0.1
   facets:
     access_clarity: 85.1
     contract_governance: 22.0
@@ -565,8 +595,8 @@ score:
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 100.0
-  previous_composite: 52.0
+    score: 94.6
+  previous_composite: 71.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -582,10 +612,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

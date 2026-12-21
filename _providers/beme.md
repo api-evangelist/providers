@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
@@ -57,30 +61,30 @@ common:
   type: Releases
   url: https://github.com/beme/abide/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/beme/abide/blob/master/LICENSE
 - group: build
-  title: ''
+  title: Beme on GitHub
   type: GitHubOrganization
   url: https://github.com/beme
 - group: build
-  title: ''
+  title: beme/abide
   type: SourceCode
   url: https://github.com/beme/abide
 - group: build
   href: https://artifacts.apis.io/beme/packages/beme-packages.yml
-  title: ''
+  title: Beme Packages
   type: Packages
   url: packages/beme-packages.yml
 - group: design
   href: https://artifacts.apis.io/beme/lifecycle/beme-lifecycle.yml
-  title: ''
+  title: Beme Lifecycle
   type: Lifecycle
   url: lifecycle/beme-lifecycle.yml
 - group: agent
   href: https://artifacts.apis.io/beme/llms/beme-llms.txt
-  title: ''
+  title: Beme llms.txt
   type: LLMsTxt
   url: llms/beme-llms.txt
 created: '2026-07-17'
@@ -92,7 +96,7 @@ name: Beme
 nav: Providers
 network: true
 overview: Beme is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Video, Social Media, Mobile App, and Media.
-random_paper: 17
+random_paper: 9
 score:
   band: minimal
   composite: 0.0
@@ -134,8 +138,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

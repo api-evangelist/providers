@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-12-12'
+  score: 46.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 331
   human_in_the_loop: 8
@@ -254,7 +258,7 @@ artifact_total: 50
 common:
 - group: other
   href: https://artifacts.apis.io/coachwatts-com/capabilities/coachwatts-com-capability-edges.yml
-  title: ''
+  title: Coach Watts Business Capability Map
   type: CapabilityMap
   url: capabilities/coachwatts-com-capability-edges.yml
 - group: agent
@@ -481,7 +485,7 @@ plans:
 - name: Coach Watts Plans Pricing
   plan_count: 3
   slug: coachwatts-com-plans-pricing
-random_paper: 9
+random_paper: 37
 rate_limits:
 - limit_count: 2
   name: Coach Watts Rate Limits
@@ -506,14 +510,14 @@ scopes:
   summary_line: 17 scopes
 score:
   band: strong
-  composite: 59.5
+  composite: 58.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.16
+      contribution: 1.5
       facet: regulatory
       mean: 12.1
-      score: 26.5
+      score: 22.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -523,7 +527,7 @@ score:
       weight: 0.1
     base: 56.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.53
+    uncapped: 58.87
   coverage:
     artifact_dirs: 31
     catalog_earned: 76.2
@@ -531,7 +535,7 @@ score:
     catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.6
   facets:
     access_clarity: 70.2
     contract_governance: 35.6
@@ -545,7 +549,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.8
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -560,9 +564,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

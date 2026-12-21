@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Native GraphQL API served by the Mina daemon (default port 3085) to query blockchain data — accounts, blocks, transactions, pending pool, daemon status — and submit signed transactions including zkApp
@@ -134,7 +138,7 @@ common:
   type: LLMsTxt
   url: llms/mina-protocol-llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/minaprotocol/mina-mcp-server
 created: '2026-07-17'
@@ -149,21 +153,21 @@ overview: 'Mina Protocol is listed with 2 APIs on the [APIs.io](https://apis.io/
 
 
   Mina Protocol''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, CLI, sandbox, and 11 more developer resources.'
-random_paper: 4
+random_paper: 28
 score:
   band: thin
-  composite: 26.6
+  composite: 27.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     base: 27.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.58
+    uncapped: 26.98
   coverage:
     artifact_dirs: 14
     catalog_earned: 32.0
@@ -171,7 +175,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -179,7 +183,7 @@ score:
     developer_ergonomics: 80.7
     discoverability: 64.3
     operational_transparency: 19.0
-  previous_composite: 25.2
+  previous_composite: 26.6
   provenance:
     conformance: first-party
   regulatory:
@@ -187,9 +191,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

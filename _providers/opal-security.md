@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-12-12'
+  score: 49.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.opal.dev/v1
@@ -572,7 +576,7 @@ common:
   url: plans/opal-security-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/opal-security/capabilities/opal-security-capability-edges.yml
-  title: ''
+  title: Opal Security Business Capability Map
   type: CapabilityMap
   url: capabilities/opal-security-capability-edges.yml
 - group: other
@@ -713,7 +717,7 @@ common:
   type: Attestations
   url: compliance/opal-security-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/opalsecurity/claude-skills
 created: '2026-07-17'
@@ -747,7 +751,7 @@ plans:
 - name: Opal Security Plans Pricing
   plan_count: 0
   slug: opal-security-plans-pricing
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -763,14 +767,14 @@ rules:
   slug: opal-security-rules
 score:
   band: strong
-  composite: 54.3
+  composite: 54.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 1.95
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 28.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -778,9 +782,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 52.01
+    base: 52.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.28
+    uncapped: 54.39
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -792,11 +796,11 @@ score:
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 65.2
+    contract_quality: 65.3
     developer_ergonomics: 73.7
     discoverability: 75.0
     operational_transparency: 47.6
-  previous_composite: 54.2
+  previous_composite: 54.3
   provenance:
     conformance: derived
     contracts:
@@ -811,9 +815,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

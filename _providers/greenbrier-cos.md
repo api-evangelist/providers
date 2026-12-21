@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-12-12'
+  score: 27.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://tankcar.gbrx.com
@@ -97,7 +101,7 @@ common:
   type: Overlay
   url: overlays/greenbrier-cos-site-content-api-overlay.yaml
 - group: company
-  title: ''
+  title: Greenbrier Website
   type: Website
   url: https://www.gbrx.com
 - group: company
@@ -109,11 +113,11 @@ common:
   type: Blog
   url: https://www.gbrx.com/feed/
 - group: operate
-  title: ''
+  title: Contact Us
   type: Support
   url: https://www.gbrx.com/contact-us/
 - group: commercial
-  title: ''
+  title: Legal & Terms of Use
   type: TermsOfService
   url: https://www.gbrx.com/legal/
 - group: commercial
@@ -121,7 +125,7 @@ common:
   type: PrivacyPolicy
   url: https://www.gbrx.com/privacy-policy/
 - group: auth
-  title: ''
+  title: Certifications
   type: Compliance
   url: https://www.gbrx.com/certifications/
 - group: design
@@ -219,7 +223,7 @@ press:
 - date: ''
   title: Greenbrier Cos. (GBX,N) reports earnings for Qtr to Aug 31
   url: https://www.nytimes.com/1994/11/11/business/greenbrier-cos-gbxn-reports-earnings-for-qtr-to-aug-31.html
-random_paper: 3
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Greenbrier Companies Rate Limits
@@ -239,18 +243,18 @@ rules:
   slug: greenbrier-cos-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
-    base: 26.39
+    base: 26.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.65
+    uncapped: 27.99
   coverage:
     artifact_dirs: 27
     catalog_earned: 36.5
@@ -258,11 +262,11 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 15.3
+    contract_quality: 15.4
     developer_ergonomics: 29.7
     discoverability: 64.3
     operational_transparency: 0.0
@@ -281,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -298,7 +302,7 @@ security:
 - kind: domain-security
   name: Greenbrier Companies Domain Security
   slug: greenbrier-cos-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
 skills:
 - name: greenbrier-aftermarket-parts-lookup

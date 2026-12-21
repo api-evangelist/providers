@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The hosted Crawl4AI API. One key, plain JSON, one fast endpoint per job: POST /scrape turns a URL into clean Markdown or HTML, GET /search runs a browser-free multi-engine web search, GET /answer retu'
@@ -77,11 +81,11 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/crawl4ai/capabilities/crawl4ai-capability-edges.yml
-  title: ''
+  title: Crawl4AI Business Capability Map
   type: CapabilityMap
   url: capabilities/crawl4ai-capability-edges.yml
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/unclecode/crawl4ai-cloud-sdk/blob/main/LICENSE
 - group: company
@@ -128,6 +132,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/crawl4ai
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.crawl4ai.com/marketplace/
 - group: commercial
   title: ''
   type: Pricing
@@ -319,7 +327,7 @@ overview: 'Crawl4AI publishes 1 API contract, indexed on the [APIs.io](https://a
   The Crawl4AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Crawl4AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 40 more developer resources.'
+  Crawl4AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 41 more developer resources.'
 plans:
 - name: Crawl4AI Plans Pricing
   plan_count: 5
@@ -327,7 +335,7 @@ plans:
 - name: Crawl4AI Price Estimates
   plan_count: 0
   slug: crawl4ai-price-estimates
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 8
   name: Crawl4AI Rate Limits
@@ -347,14 +355,14 @@ rules:
   slug: crawl4ai-rules
 score:
   band: exemplar
-  composite: 70.1
+  composite: 70.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -364,7 +372,7 @@ score:
       weight: 0.1
     base: 68.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.08
+    uncapped: 70.15
   coverage:
     artifact_dirs: 39
     catalog_earned: 68.5
@@ -380,7 +388,7 @@ score:
     developer_ergonomics: 86.0
     discoverability: 75.0
     operational_transparency: 95.2
-  previous_composite: 70.0
+  previous_composite: 70.1
   provenance:
     conformance: first-party
     contracts:
@@ -395,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -411,7 +419,7 @@ security:
 - kind: domain-security
   name: Crawl4AI Domain Security
   slug: crawl4ai-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Crawl4AI Vulnerability Disclosure
   slug: crawl4ai-vulnerability-disclosure

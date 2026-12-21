@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: GoFundMe Pro's single sign-on service, implemented against OpenID Connect, letting third-party apps register and log people in with their Classy/GoFundMe Pro account. Authorization endpoint at login.c
@@ -120,6 +124,32 @@ apis:
   baseurl_source: declared
   description: 'Answer objects represent an answer to a Question that is associated with an answerable_type (referenced by answerable_id and answerable_type), supported types include: fundraising_page, fundraising_te'
   name: GoFundMe Answer API
+  phrasing_intents:
+  - id: listFundraisingPageAnswers
+    intent: List answers on a fundraising page
+    question: What answers have been given to questions on a fundraising page?
+  - id: createFundraisingPageAnswer
+    intent: Answer a question on a fundraising page
+    question: How do I answer a question asked on a fundraising page?
+  - id: listFundraisingTeamAnswers
+    intent: List answers on a fundraising team
+    question: What answers have been given to questions on a fundraising team?
+  - id: createFundraisingTeamAnswer
+    intent: Answer a question on a fundraising team
+    question: How do I answer a question asked on a fundraising team?
+  - id: listOrganizationAnswers
+    intent: List answers on an organization
+    question: What answers have been given to questions on an organization?
+  - id: listQuestionAnswers
+    intent: List answers to a question
+    question: Which answers have been given to a particular question?
+  - id: listRegistrationAnswers
+    intent: List answers on a registration
+    question: What answers have been given to questions on a registration?
+  - id: createRegistrationAnswer
+    intent: Answer a question on a registration
+    question: How do I answer a question on a registration?
+  phrasing_ops: 9
   slug: gofundme-answer-api
 - baseURL: https://pro.gofundme.com/api/2.0
   baseurl_source: declared
@@ -1610,7 +1640,7 @@ common:
   url: plans/gofundme-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/gofundme/capabilities/gofundme-capability-edges.yml
-  title: ''
+  title: GoFundMe Business Capability Map
   type: CapabilityMap
   url: capabilities/gofundme-capability-edges.yml
 - group: other
@@ -1840,24 +1870,24 @@ scopes:
   summary_line: 2 scopes · clientCredentials/password
 score:
   band: strong
-  composite: 62.7
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.31
+      contribution: 4.24
       facet: regulatory
       mean: 19.5
-      score: 48.2
+      score: 47.8
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 54.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.74
+    uncapped: 59.9
   coverage:
     artifact_dirs: 41
     catalog_earned: 57.5
@@ -1865,7 +1895,7 @@ score:
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.8
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -1878,7 +1908,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.0
+  previous_composite: 62.7
   provenance:
     conformance: derived
     contracts:
@@ -1893,13 +1923,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 48.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/gofundme/gofundme-2026-08-07T165756.png
 security:
 - kind: authentication
@@ -1909,7 +1939,7 @@ security:
 - kind: domain-security
   name: GoFundMe Domain Security
   slug: gofundme-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: GoFundMe Vulnerability Disclosure
   slug: gofundme-vulnerability-disclosure

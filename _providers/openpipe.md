@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: full
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-12-12'
+  score: 22.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -146,7 +150,7 @@ common:
   url: https://openpipe.ai/rss.xml
 - group: other
   href: https://artifacts.apis.io/openpipe/capabilities/openpipe-capability-edges.yml
-  title: ''
+  title: OpenPipe Business Capability Map
   type: CapabilityMap
   url: capabilities/openpipe-capability-edges.yml
 - group: agent
@@ -200,7 +204,7 @@ common:
   type: LlmsText
   url: https://docs.openpipe.ai/llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openpipe/ART
 created: '2026-05-08'
@@ -250,14 +254,14 @@ rules:
   slug: openpipe-rules
 score:
   band: thin
-  composite: 28.0
+  composite: 28.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -1.18
       facet: regulatory
       mean: 15.1
-      score: 5.5
+      score: 7.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -267,7 +271,7 @@ score:
       weight: 0.1
     base: 30.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.96
+    uncapped: 28.22
   coverage:
     artifact_dirs: 18
     catalog_earned: 45.5
@@ -275,7 +279,7 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 14.9
     contract_governance: 13.6
@@ -283,7 +287,7 @@ score:
     developer_ergonomics: 27.2
     discoverability: 73.2
     operational_transparency: 9.5
-  previous_composite: 26.8
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     contracts:
@@ -296,9 +300,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -312,7 +316,7 @@ security:
 - kind: domain-security
   name: OpenPipe Domain Security
   slug: openpipe-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: openpipe
 tags:
 - Artificial Intelligence

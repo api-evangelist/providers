@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -151,7 +155,7 @@ common:
   type: ContributionGuide
   url: https://github.com/dagster-io/dagster/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/dagster-io/dagster/blob/master/LICENSE
 - group: agent
@@ -175,17 +179,17 @@ common:
   url: https://www.postman.com/kinlaneapi/dagster/overview
 - group: design
   href: https://artifacts.apis.io/dagster/arazzo/dagster-external-asset-event-pipeline-workflow.yml
-  title: ''
+  title: Dagster External Asset Event Pipeline
   type: Arazzo
   url: arazzo/dagster-external-asset-event-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dagster/arazzo/dagster-materialize-and-check-asset-workflow.yml
-  title: ''
+  title: Dagster Materialize and Check External Asset
   type: Arazzo
   url: arazzo/dagster-materialize-and-check-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dagster/arazzo/dagster-observe-then-materialize-asset-workflow.yml
-  title: ''
+  title: Dagster Observe and Materialize External Asset
   type: Arazzo
   url: arazzo/dagster-observe-then-materialize-asset-workflow.yml
 - group: company
@@ -246,6 +250,10 @@ common:
   url: https://github.com/dagster-io/dagster
 - group: build
   title: ''
+  type: Integrations
+  url: https://docs.dagster.io/integrations/libraries
+- group: build
+  title: ''
   type: Python SDK
   url: https://pypi.org/project/dagster/
 - group: commercial
@@ -303,7 +311,7 @@ common:
   type: DataLicense
   url: data-license/dagster-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/dagster-io/skills
 created: '2026-03-03'
@@ -347,7 +355,7 @@ overview: 'Dagster publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Dagster catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Dagster''s developer surface includes authentication, developer portal, signup flow, documentation, API reference, getting-started guide, engineering blog, and 37 more developer resources.'
+  Dagster''s developer surface includes authentication, developer portal, signup flow, documentation, API reference, getting-started guide, engineering blog, and 38 more developer resources.'
 plans:
 - name: Dagster Plans Pricing
   plan_count: 3
@@ -355,7 +363,7 @@ plans:
 - name: Dagster Price Estimates
   plan_count: 0
   slug: dagster-price-estimates
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Dagster Rate Limits
@@ -386,19 +394,19 @@ rules:
   slug: dagster-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 62.0
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.5
       weight: 0.15
     - against: base
-      contribution: 1.3
+      contribution: 0.93
       facet: open_source
-      score: 73.0
+      score: 69.3
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -408,7 +416,7 @@ score:
       weight: 0.1
     base: 59.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.0
+    uncapped: 61.93
   coverage:
     artifact_dirs: 32
     catalog_earned: 69.4
@@ -416,7 +424,7 @@ score:
     catalog_gap: 45.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: -0.1
   facets:
     access_clarity: 80.9
     contract_governance: 27.3
@@ -426,8 +434,8 @@ score:
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 73.0
-  previous_composite: 60.4
+    score: 69.3
+  previous_composite: 62.0
   provenance:
     agentic_access: derived
     contracts:
@@ -440,9 +448,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

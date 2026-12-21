@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 10
@@ -73,16 +77,31 @@ apis:
   baseurl_source: declared
   description: Publisher-side REST API for finding advertisers in the CJ network by CID, program name, program URL or keywords, joined or not joined, returning account status, 7-day and 3-month EPC, primary category
   name: CJ Affiliate Advertiser Lookup API
+  phrasing_intents:
+  - id: advertiserLookup
+    intent: Look up advertisers and program details
+    question: How do I find an advertiser's program details by name or URL?
+  phrasing_ops: 1
   slug: cj-affiliate-advertiser-lookup-api
 - baseURL: https://link-search.api.cj.com
   baseurl_source: declared
   description: Publisher-side REST API for finding placeable advertiser links across the whole CJ network in one call - by keyword, sub-category, link type, promotion type and dates, language, targeted country, rela
   name: CJ Affiliate Link Search API
+  phrasing_intents:
+  - id: linkSearch
+    intent: Search advertiser links
+    question: How do I find links for a particular advertiser?
+  phrasing_ops: 1
   slug: cj-affiliate-link-search-api
 - baseURL: https://publisher-lookup.api.cj.com
   baseurl_source: declared
   description: Advertiser-side REST API for looking up the publishers joined to a program - program terms with accept and expiry dates and join status, promotional methods, websites and PIDs with categories, country
   name: CJ Affiliate Publisher Lookup API
+  phrasing_intents:
+  - id: publisherLookup
+    intent: Look up joined publishers in a program
+    question: Which publishers have joined my program and accepted the terms?
+  phrasing_ops: 1
   slug: cj-affiliate-publisher-lookup-api
 - description: GraphQL API through which advertisers submit the full transaction lifecycle - createOrders for new orders, restateOrders for changes and additions, cancelOrders for full corrections. CJ takes a determ
   name: CJ Affiliate Advertiser Tracking API
@@ -91,16 +110,34 @@ apis:
   baseurl_source: declared
   description: Server-to-server JSON REST API through which CJ partners register a consumer click and receive back the final landing-page URL carrying the cjevent tracking parameter. Supports bounceless tracking exp
   name: CJ Affiliate Click Events API
+  phrasing_intents:
+  - id: createClickEvent
+    intent: Register a click and get a tracked URL
+    question: How do I track a consumer click on a publisher link server-side?
+  phrasing_ops: 1
   slug: cj-affiliate-click-events-api
 - baseURL: https://publishertracking.api.cj.com
   baseurl_source: declared
   description: Server-to-server JSON REST API through which publishers exchange a standard CJ tracking link for a final destination URL, taking the consumer straight to the advertiser where a bounceless journey is a
   name: CJ Affiliate Publisher Tracking API
+  phrasing_intents:
+  - id: resolveClickDestination
+    intent: Resolve a publisher click to a bounceless destination
+    question: How do I turn a publisher click URL into a bounceless advertiser destination?
+  phrasing_ops: 1
   slug: cj-affiliate-publisher-tracking-api
 - baseURL: https://commission-detail.api.cj.com
   baseurl_source: declared
   description: DEPRECATED XML REST API for near-real-time commission and item-detail data. CJ's own documentation states it was to be removed on 1 June 2019 and directs integrators to the GraphQL Commission Detail A
   name: CJ Affiliate Commission Detail API (Legacy)
+  phrasing_intents:
+  - id: commissionDetailLegacy
+    intent: Get near-real-time commission records (legacy)
+    question: Can I still pull near-real-time commission data with the legacy v3 endpoint?
+  - id: commissionItemDetailLegacy
+    intent: Get item-level detail for a commission (legacy)
+    question: Can I still see the item-level detail behind a commission with the legacy endpoint?
+  phrasing_ops: 2
   slug: cj-affiliate-commission-detail-legacy-api
 artifact_total: 29
 asyncapis:
@@ -348,7 +385,7 @@ plans:
 - name: CJ Affiliate Plans Pricing
   plan_count: 2
   slug: cj-affiliate-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 6
   name: CJ Affiliate Rate Limits
@@ -368,14 +405,14 @@ rules:
   slug: cj-affiliate-rules
 score:
   band: developing
-  composite: 46.8
+  composite: 47.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -385,7 +422,7 @@ score:
       weight: 0.1
     base: 46.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.79
+    uncapped: 47.13
   coverage:
     artifact_dirs: 38
     catalog_earned: 61.5
@@ -393,7 +430,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -401,7 +438,7 @@ score:
     developer_ergonomics: 16.9
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 46.9
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -417,9 +454,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

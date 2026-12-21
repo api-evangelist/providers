@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Honor Education provides custom learning solutions and may expose APIs for integration, but no public machine‑readable API specification was found.
@@ -53,7 +57,7 @@ common:
 - group: other
   href: https://artifacts.apis.io/honor-education/vendors/honor-education-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/honor-education-vendors.yml
 - group: agent
   href: https://artifacts.apis.io/honor-education/well-known/honor-education-well-known.yml
@@ -63,12 +67,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/honor-education/hosts/honor-education-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/honor-education-hosts.yml
 - group: commercial
   title: ''
   type: TermsOfService
-  url: https://www.honor.education/terms-of-use
+  url: https://www.honor.educationterms-of-use
 - group: operate
   title: ''
   type: Support
@@ -110,51 +114,51 @@ modified: '2026-12-03'
 name: Honor Education
 nav: Providers
 network: true
-overview: 'Honor Education is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Learning, Curriculum Design, Organizational Judgment, and Compliance.
+overview: 'Honor Education is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Learning, Curriculum Design, Organizational Judgment, Compliance, and AI Coaching.
 
 
   Honor Education''s developer surface includes support, engineering blog, and 8 more developer resources.'
-random_paper: 11
+random_paper: 31
 score:
   band: minimal
-  composite: 9.6
+  composite: 10.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 15.2
       weight: 0.15
-    base: 9.8
+    base: 10.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.59
+    uncapped: 10.71
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 27.0
+    artifact_dirs: 10
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.0
-    discoverability: 50.0
+    discoverability: 58.9
     operational_transparency: 0.0
   previous_composite: 9.6
   provenance:
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -172,5 +176,6 @@ tags:
 - Curriculum Design
 - Organizational Judgment
 - Compliance
+- AI Coaching
 website: https://www.honor.education/
 ---

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 3
@@ -141,11 +145,11 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/simplivity/capabilities/simplivity-capability-edges.yml
-  title: ''
+  title: SimpliVity Business Capability Map
   type: CapabilityMap
   url: capabilities/simplivity-capability-edges.yml
 - group: other
-  title: ''
+  title: Hewlett Packard Enterprise
   type: ParentCompany
   url: https://apis.io/providers/hewlett-packard-enterprise/
 - group: operate
@@ -161,7 +165,7 @@ common:
   type: ContributionGuide
   url: https://github.com/HewlettPackard/simplivity-python/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/HewlettPackard/simplivity-python/blob/master/LICENSE
 - group: auth
@@ -269,7 +273,7 @@ overview: 'SimpliVity publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   SimpliVity''s developer surface includes documentation, API reference, and 23 more developer resources.'
-random_paper: 22
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -290,14 +294,14 @@ scopes:
   summary_line: 2 scopes · password
 score:
   band: thin
-  composite: 32.5
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.99
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 21.7
       weight: 0.15
     - against: base
       contribution: 1.96
@@ -310,9 +314,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.41
+    base: 30.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.48
+    uncapped: 32.67
   coverage:
     artifact_dirs: 23
     catalog_earned: 41.5
@@ -320,18 +324,18 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 40.7
+    contract_quality: 40.8
     developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 32.6
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

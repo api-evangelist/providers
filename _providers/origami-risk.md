@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -244,7 +248,7 @@ common:
   type: TrustCenter
   url: security/origami-risk-trust-center.yml
 - group: auth
-  title: ''
+  title: Origami Risk Trust Center (Vanta)
   type: Compliance
   url: https://trust.origamirisk.com/
 - group: auth
@@ -269,7 +273,7 @@ common:
   url: errors/origami-risk-problem-types.yml
 - group: operate
   href: https://artifacts.apis.io/origami-risk/rate-limits/origami-risk-rate-limits.yml
-  title: ''
+  title: Published limits and the runtime limits endpoint
   type: RateLimits
   url: rate-limits/origami-risk-rate-limits.yml
 - group: design
@@ -278,11 +282,11 @@ common:
   type: Lifecycle
   url: lifecycle/origami-risk-lifecycle.yml
 - group: operate
-  title: ''
+  title: Origami Risk system status (client authenticated)
   type: StatusPage
   url: https://status.origamirisk.com/
 - group: operate
-  title: ''
+  title: Service Level Agreement — 99.9% availability
   type: SLA
   url: https://www.origamirisk.com/serviceterms/sla/
 - group: operate
@@ -291,12 +295,12 @@ common:
   type: ChangeLog
   url: changelog/origami-risk-changelog.yml
 - group: operate
-  title: ''
+  title: Product Updates (seasonal release train)
   type: ChangeLog
   url: https://www.origamirisk.com/platform/product-updates/
 - group: start
   href: https://artifacts.apis.io/origami-risk/sandbox/origami-risk-sandbox.yml
-  title: ''
+  title: Environment matrix (preprod / staging / live, US, Gov and EU)
   type: Sandbox
   url: sandbox/origami-risk-sandbox.yml
 - group: design
@@ -316,12 +320,12 @@ common:
   url: asyncapi/origami-risk-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/origami-risk/mcp/origami-risk-mcp.yml
-  title: ''
+  title: Candidate MCP tool list (no official server published)
   type: X-MCPServerCandidate
   url: mcp/origami-risk-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/origami-risk/skills/_index.yml
-  title: ''
+  title: Origami Risk agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: company
@@ -361,11 +365,11 @@ common:
   type: Partners
   url: https://www.origamirisk.com/partners/
 - group: start
-  title: ''
+  title: Developer portal login
   type: Login
   url: https://developers.origamirisk.com/login?redirect_uri=/
 - group: operate
-  title: ''
+  title: Contact (support@origamirisk.com for P0/P1 incidents)
   type: Support
   url: https://www.origamirisk.com/contact/
 - group: company
@@ -373,7 +377,7 @@ common:
   type: Blog
   url: https://www.origamirisk.com/resources/insights/
 - group: commercial
-  title: ''
+  title: Origami AI Pricing Schedule (token consumption model)
   type: Pricing
   url: https://www.origamirisk.com/serviceterms/aipricing/
 - group: commercial
@@ -385,7 +389,7 @@ common:
   type: PrivacyPolicy
   url: https://www.origamirisk.com/privacy-policy/
 - group: build
-  title: ''
+  title: Origami Risk LLC on GitHub (no public repositories)
   type: GitHubOrganization
   url: https://github.com/origamirisk
 - group: commercial
@@ -408,14 +412,6 @@ common:
   title: ''
   type: DataLicense
   url: data-license/origami-risk-data-license.yml
-coverage:
-  checked: '2026-12-10'
-  detail: Developer portal at https://developers.origamirisk.com returns a bot‑challenge page to simple GETs, blocking access to any OpenAPI or other spec files.
-  evidence:
-  - status: 200
-    url: https://developers.origamirisk.com
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-07-25'
 description: Origami Risk is a Chicago-headquartered risk, safety and insurance SaaS company founded in 2009 that began as a single-version cloud RMIS (risk management information system) and grew into a core-systems platform for the United States property and casualty market. It sells policy administration, digital underwriting, rating, billing, premium audit, claims administration, compliance and EHS/GRC modules to carriers, MGAs, program administrators, third-party administrators, risk pools, brokers, healthcare systems and large self-insureds, across workers' compensation, medical professional liability, personal auto and homeowners lines. Unlike most US insurance organizations, Origami Risk sits in the software layer between carriers and distribution and therefore does publish a genuinely public, self-serve developer portal at developers.origamirisk.com — a ReadMe-hosted reference readable without login, covering quote and proposal creation, rating, bind, policy issue/endorse/cancel,
   billing and payments, claims-from-incident and first-report actions, files, reports, domain metadata and outbound webhooks. Four OpenAPI definitions are downloadable from the portal's spec registry, though three of the four are thin scaffolds and the bulk of the reference is hand-authored per-endpoint documentation rather than a complete machine-readable spec. Access to a live tenant is still commercial — the base URL is a per-customer https://{environment}.origamirisk.com host and authentication is token-based or HMAC against a provisioned account — and no ACORD, AL3, IVANS or NGDS conformance is claimed anywhere in the marketing site or the developer portal.
@@ -462,7 +458,7 @@ plans:
 - name: Origami Risk Plans Pricing
   plan_count: 0
   slug: origami-risk-plans-pricing
-random_paper: 26
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Origami Risk Rate Limits
@@ -482,14 +478,14 @@ rules:
   slug: origami-risk-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 61.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.11
       facet: regulatory
       mean: 16.6
-      score: 21.1
+      score: 24.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -499,7 +495,7 @@ score:
       weight: 0.1
     base: 61.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.11
+    uncapped: 61.54
   coverage:
     artifact_dirs: 45
     catalog_earned: 77.8
@@ -507,7 +503,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.2
+  delta: 0.4
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
@@ -522,7 +518,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.9
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -538,10 +534,10 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 24.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -77,7 +77,7 @@ overview: 'SNMP is listed with 5 APIs on the [APIs.io](https://apis.io/) network
 
 
   SNMP''s developer surface includes documentation and 6 more developer resources.'
-random_paper: 26
+random_paper: 6
 screenshot: https://apis.io/screenshots/snmp/snmp-2026-06-20T194107.png
 security:
 - kind: domain-security

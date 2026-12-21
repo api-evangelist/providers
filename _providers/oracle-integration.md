@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 1
@@ -701,62 +705,62 @@ common:
   url: https://www.postman.com/kinlaneapi/oracle-integration/overview
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-abort-process-with-comment-workflow.yml
-  title: ''
+  title: Oracle Integration Abort a Process with an Audit Comment
   type: Arazzo
   url: arazzo/oracle-integration-abort-process-with-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-abort-running-instance-workflow.yml
-  title: ''
+  title: Oracle Integration Abort a Running Instance
   type: Arazzo
   url: arazzo/oracle-integration-abort-running-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-activate-integration-workflow.yml
-  title: ''
+  title: Oracle Integration Activate an Integration
   type: Arazzo
   url: arazzo/oracle-integration-activate-integration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-clone-and-activate-integration-workflow.yml
-  title: ''
+  title: Oracle Integration Clone and Activate an Integration
   type: Arazzo
   url: arazzo/oracle-integration-clone-and-activate-integration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-deactivate-integration-workflow.yml
-  title: ''
+  title: Oracle Integration Deactivate an Integration
   type: Arazzo
   url: arazzo/oracle-integration-deactivate-integration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-provision-connection-workflow.yml
-  title: ''
+  title: Oracle Integration Configure and Test a Connection
   type: Arazzo
   url: arazzo/oracle-integration-provision-connection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-provision-decision-model-workflow.yml
-  title: ''
+  title: Oracle Integration Provision a Decision Model
   type: Arazzo
   url: arazzo/oracle-integration-provision-decision-model-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-resubmit-errored-instance-workflow.yml
-  title: ''
+  title: Oracle Integration Triage and Resubmit an Errored Instance
   type: Arazzo
   url: arazzo/oracle-integration-resubmit-errored-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-review-and-action-task-workflow.yml
-  title: ''
+  title: Oracle Integration Review and Action a User Task
   type: Arazzo
   url: arazzo/oracle-integration-review-and-action-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-run-scheduled-integration-workflow.yml
-  title: ''
+  title: Oracle Integration Start Schedule and Run Now
   type: Arazzo
   url: arazzo/oracle-integration-run-scheduled-integration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-start-process-and-handle-task-workflow.yml
-  title: ''
+  title: Oracle Integration Start a Process and Handle Its Task
   type: Arazzo
   url: arazzo/oracle-integration-start-process-and-handle-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-integration/arazzo/oracle-integration-upsert-lookup-workflow.yml
-  title: ''
+  title: Oracle Integration Upsert a Lookup Table
   type: Arazzo
   url: arazzo/oracle-integration-upsert-lookup-workflow.yml
 - group: start
@@ -1148,7 +1152,7 @@ plans:
 - name: Oracle Integration Plans Pricing
   plan_count: 7
   slug: oracle-integration-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 24
   name: Oracle Integration Rate Limits
@@ -1184,14 +1188,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 59.5
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1201,7 +1205,7 @@ score:
       weight: 0.1
     base: 55.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.48
+    uncapped: 59.69
   coverage:
     artifact_dirs: 32
     catalog_earned: 87.0
@@ -1217,7 +1221,7 @@ score:
     developer_ergonomics: 73.3
     discoverability: 71.4
     operational_transparency: 50.0
-  previous_composite: 59.3
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     contracts:
@@ -1230,9 +1234,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

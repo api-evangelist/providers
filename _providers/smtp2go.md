@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 68
   human_in_the_loop: 0
@@ -446,7 +450,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/smtp2go/capabilities/smtp2go-capability-edges.yml
-  title: ''
+  title: SMTP2GO Business Capability Map
   type: CapabilityMap
   url: capabilities/smtp2go-capability-edges.yml
 - group: agent
@@ -521,27 +525,27 @@ common:
   url: finops/smtp2go-finops.yml
 - group: build
   href: https://artifacts.apis.io/smtp2go/packages/smtp2go-packages.yml
-  title: ''
+  title: SMTP2GO client libraries
   type: Packages
   url: packages/smtp2go-packages.yml
 - group: build
   href: https://artifacts.apis.io/smtp2go/packages/smtp2go-packages.yml
-  title: ''
+  title: SMTP2GO official SDKs
   type: SDKs
   url: packages/smtp2go-packages.yml
 - group: agent
   href: https://artifacts.apis.io/smtp2go/mcp/smtp2go-mcp.yml
-  title: ''
+  title: SMTP2GO remote MCP server
   type: MCPServer
   url: mcp/smtp2go-mcp.yml
 - group: build
   href: https://artifacts.apis.io/smtp2go/mcp/smtp2go-tool-crosswalk.yml
-  title: ''
+  title: SMTP2GO MCP tool to REST operation crosswalk
   type: ToolCrosswalk
   url: mcp/smtp2go-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/smtp2go/skills/_index.yml
-  title: ''
+  title: SMTP2GO Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -575,7 +579,7 @@ common:
   type: ChangeLog
   url: changelog/smtp2go-changelog.yml
 - group: operate
-  title: ''
+  title: SMTP2GO API changelog
   type: ChangeLog
   url: https://developers.smtp2go.com/reference/changelog
 - group: design
@@ -584,17 +588,17 @@ common:
   type: Conformance
   url: conformance/smtp2go-conformance.yml
 - group: auth
-  title: ''
+  title: Security and Privacy at SMTP2GO
   type: Compliance
   url: https://www.smtp2go.com/blog/security-and-privacy-at-smtp2go/
 - group: design
   href: https://artifacts.apis.io/smtp2go/asyncapi/smtp2go-webhooks.yml
-  title: ''
+  title: SMTP2GO webhook event surface
   type: Webhooks
   url: asyncapi/smtp2go-webhooks.yml
 - group: start
   href: https://artifacts.apis.io/smtp2go/sandbox/smtp2go-sandbox.yml
-  title: ''
+  title: SMTP2GO Sandbox Mode
   type: Sandbox
   url: sandbox/smtp2go-sandbox.yml
 - group: design
@@ -647,7 +651,7 @@ common:
   type: Eligibility
   url: eligibility/smtp2go-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/smtp2go-oss/skills
 created: '2026-06-13'
@@ -706,7 +710,7 @@ plans:
 - name: SMTP2GO Price Estimates
   plan_count: 0
   slug: smtp2go-price-estimates
-random_paper: 16
+random_paper: 36
 rate_limits:
 - limit_count: 9
   name: SMTP2GO Rate Limits
@@ -725,14 +729,14 @@ rules:
   slug: smtp2go-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 69.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.09
       facet: regulatory
       mean: 20.4
-      score: 20.0
+      score: 21.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -742,7 +746,7 @@ score:
       weight: 0.1
     base: 70.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.27
+    uncapped: 69.42
   coverage:
     artifact_dirs: 42
     catalog_earned: 78.3
@@ -750,7 +754,7 @@ score:
     catalog_gap: 36.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 28.0
@@ -758,7 +762,7 @@ score:
     developer_ergonomics: 76.7
     discoverability: 75.0
     operational_transparency: 69.0
-  previous_composite: 71.6
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -774,9 +778,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -790,7 +794,7 @@ security:
 - kind: domain-security
   name: SMTP2GO Domain Security
   slug: smtp2go-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: smtp2go-send-email

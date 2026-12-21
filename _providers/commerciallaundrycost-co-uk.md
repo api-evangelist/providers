@@ -39,7 +39,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/commerciallaundrycost-co-uk/capabilities/commerciallaundrycost-co-uk-capability-edges.yml
-  title: ''
+  title: Commercial Laundry Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/commerciallaundrycost-co-uk-capability-edges.yml
 - group: agent
@@ -205,7 +205,7 @@ plans:
 - name: Commercial Laundry Cost Plans Pricing
   plan_count: 1
   slug: commerciallaundrycost-co-uk-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Commercial Laundry Cost Rate Limits

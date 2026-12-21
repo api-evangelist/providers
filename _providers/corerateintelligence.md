@@ -4,6 +4,6 @@ layout: provider
 name: corerateintelligence
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 0
 slug: corerateintelligence
 ---

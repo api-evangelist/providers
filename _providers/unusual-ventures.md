@@ -20,7 +20,7 @@ modified: '2026-12-06'
 name: Unusual Ventures
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 38
 slug: unusual-ventures
 tags:
 - Venture Capital

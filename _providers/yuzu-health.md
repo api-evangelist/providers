@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-12-12'
+  score: 24.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 1
@@ -139,7 +143,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/yuzu-health/capabilities/yuzu-health-capability-edges.yml
-  title: ''
+  title: Yuzu Health Business Capability Map
   type: CapabilityMap
   url: capabilities/yuzu-health-capability-edges.yml
 - group: company
@@ -318,7 +322,7 @@ overview: 'Yuzu Health publishes 1 API contract, indexed on the [APIs.io](https:
 
 
   Yuzu Health''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 29 more developer resources.'
-random_paper: 4
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -334,14 +338,14 @@ rules:
   slug: yuzu-health-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 46.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.41
+      contribution: 0.59
       facet: regulatory
       mean: 12.1
-      score: 14.8
+      score: 16.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -349,9 +353,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.68
+    base: 46.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.38
+    uncapped: 46.74
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -359,15 +363,15 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 44.8
+    contract_quality: 45.5
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 28.6
-  previous_composite: 46.7
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -383,9 +387,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

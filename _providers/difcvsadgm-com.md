@@ -44,7 +44,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/difcvsadgm-com/capabilities/difcvsadgm-com-capability-edges.yml
-  title: ''
+  title: DIFC vs ADGM Business Capability Map
   type: CapabilityMap
   url: capabilities/difcvsadgm-com-capability-edges.yml
 - group: agent

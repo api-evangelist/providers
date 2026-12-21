@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -61,70 +65,70 @@ common:
   type: DomainSecurity
   url: security/admera-health-domain-security.yml
 - group: company
-  title: ''
+  title: Admera Health
   type: Website
   url: https://www.admerahealth.com/
 - group: company
-  title: ''
+  title: Admera Health Blog
   type: Blog
   url: https://www.admerahealth.com/blog
 - group: operate
-  title: ''
+  title: Admera Health Help Center
   type: Support
   url: https://admerahealth.zendesk.com/hc/en-us
 - group: operate
-  title: ''
+  title: Contact Admera Health
   type: ContactUs
   url: https://www.admerahealth.com/contact
 - group: operate
-  title: ''
+  title: Frequently Asked Questions
   type: FAQ
   url: https://www.admerahealth.com/faqs
 - group: start
-  title: ''
+  title: EraTrack Customer Portal Login
   type: Login
   url: https://www.admerahealth.com/eratrack-customer-portal
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.admerahealth.com/terms-of-service
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.admerahealth.com/privacy-policy
 - group: auth
-  title: ''
+  title: Certifications and Accreditations
   type: Certification
   url: https://www.admerahealth.com/certifications
 - group: auth
-  title: ''
+  title: CLIA certification, CAP accreditation and state licensure
   type: Compliance
   url: https://www.admerahealth.com/certifications
 - group: company
-  title: ''
+  title: Careers at Admera Health
   type: Careers
   url: https://www.admerahealth.com/careers
 - group: company
-  title: ''
+  title: Admera Health on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/admera-health/
 - group: company
-  title: ''
+  title: Admera Health on X
   type: Twitter
   url: https://x.com/AdmeraHealth
 - group: agent
   href: https://artifacts.apis.io/admera-health/llms/admera-health-llms.txt
-  title: ''
+  title: Admera Health llms.txt
   type: LLMsTxt
   url: llms/admera-health-llms.txt
 - group: design
   href: https://artifacts.apis.io/admera-health/conformance/admera-health-conformance.yml
-  title: ''
+  title: Standards and accreditation conformance
   type: Conformance
   url: conformance/admera-health-conformance.yml
 - group: commercial
   href: https://artifacts.apis.io/admera-health/plans/admera-health-plans-pricing.yml
-  title: ''
+  title: Plans and pricing posture
   type: Plans
   url: plans/admera-health-plans-pricing.yml
 - group: commercial
@@ -189,21 +193,21 @@ plans:
 - name: Admera Health Plans Pricing
   plan_count: 0
   slug: admera-health-plans-pricing
-random_paper: 5
+random_paper: 13
 score:
   band: emerging
-  composite: 20.1
+  composite: 20.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.3
+      contribution: 0.87
       facet: regulatory
       mean: 12.1
-      score: 14.1
+      score: 17.9
       weight: 0.15
     base: 19.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.06
+    uncapped: 20.63
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -211,7 +215,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
@@ -234,9 +238,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

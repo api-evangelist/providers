@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,20 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-21'
+  score: 36.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -63,36 +70,107 @@ apis:
   baseurl_source: declared
   description: Banking Account Balance endpoints
   name: Macquarie Bank Banking Account Balances API
+  phrasing_intents:
+  - id: listBankingBalancesBulk
+    intent: Get balances for many accounts at once
+    question: How do I get the balances of all my accounts in one call?
+  - id: listBankingBalancesSpecificAccounts
+    intent: Get balances for a list of account IDs
+    question: How do I fetch balances for a specific set of account IDs?
+  - id: getBankingBalance
+    intent: Get the balance of one account
+    question: What is the current balance of a single bank account?
+  phrasing_ops: 3
   slug: macquarie-bank-banking-account-balances-api
 - baseURL: https://api.macquariebank.io/cds-au/v1
   baseurl_source: declared
   description: Banking Account Direct Debit endpoints
   name: Macquarie Bank Banking Account Direct Debits API
+  phrasing_intents:
+  - id: listDirectDebits
+    intent: List direct debit authorisations for one account
+    question: Which direct debit authorisations are set up on a single bank account?
+  - id: listDirectDebitsBulk
+    intent: List direct debit authorisations across accounts
+    question: What direct debit authorisations exist across all my accounts?
+  - id: listDirectDebitsSpecificAccounts
+    intent: List direct debit authorisations for a list of accounts
+    question: Can I fetch direct debit authorisations for several specific accounts at once?
+  phrasing_ops: 3
   slug: macquarie-bank-banking-account-direct-debits-api
 - baseURL: https://api.macquariebank.io/cds-au/v1
   baseurl_source: declared
   description: Banking Account Scheduled Payment endpoints
   name: Macquarie Bank Banking Account Scheduled Payments API
+  phrasing_intents:
+  - id: listScheduledPayments
+    intent: List scheduled payments on an account
+    question: What payments are scheduled to go out from one of my accounts?
+  - id: listScheduledPaymentsBulk
+    intent: List scheduled payments across several accounts
+    question: Which accounts have scheduled payments that I can see across my whole bank?
+  - id: listScheduledPaymentsSpecificAccounts
+    intent: List scheduled payments for a list of accounts
+    question: Can I get scheduled payments for a specific set of accounts in one request?
+  - id: listInstalmentPlans
+    intent: List instalment plans on an account
+    question: What instalment plans are set up on one of my accounts?
+  - id: listInstalmentPlansBulk
+    intent: List instalment plans across several accounts
+    question: Which accounts have instalment plans I can see across my bank?
+  phrasing_ops: 5
   slug: macquarie-bank-banking-account-scheduled-payments-api
 - baseURL: https://api.macquariebank.io/cds-au/v1
   baseurl_source: declared
   description: Banking Account Transaction endpoints
   name: Macquarie Bank Banking Account Transactions API
+  phrasing_intents:
+  - id: listBankingTransactions
+    intent: List transactions on an account
+    question: How do I see all transactions on a bank account?
+  - id: getBankingTransactionDetail
+    intent: Get a transaction's details
+    question: How do I see the full details of one transaction?
+  phrasing_ops: 2
   slug: macquarie-bank-banking-account-transactions-api
 - baseURL: https://api.macquariebank.io/cds-au/v1
   baseurl_source: declared
   description: Banking Account endpoints
   name: Macquarie Bank Banking Accounts API
+  phrasing_intents:
+  - id: listBankingAccounts
+    intent: List the customer's bank accounts
+    question: Which bank accounts does the customer hold?
+  - id: getBankingAccountDetail
+    intent: Get a bank account's details
+    question: What are the details of a specific bank account?
+  phrasing_ops: 2
   slug: macquarie-bank-banking-accounts-api
 - baseURL: https://api.macquariebank.io/cds-au/v1
   baseurl_source: declared
   description: Banking Payee endpoints
   name: Macquarie Bank Banking Payees API
+  phrasing_intents:
+  - id: listBankingPayees
+    intent: List registered payees
+    question: Which payees have I registered for future payments?
+  - id: getBankingPayeeDetail
+    intent: Get a registered payee's details
+    question: What details are stored for a specific payee?
+  phrasing_ops: 2
   slug: macquarie-bank-banking-payees-api
 - baseURL: https://api.macquariebank.io/cds-au/v1
   baseurl_source: declared
   description: Banking Product endpoints
   name: Macquarie Bank Banking Products API
+  phrasing_intents:
+  - id: listBankingProducts
+    intent: List products openly offered to the market
+    question: Which bank accounts and cards are currently on offer to consumers?
+  - id: getBankingProductDetail
+    intent: Get detailed information on one product
+    question: What features and fees does a specific product have?
+  phrasing_ops: 2
   slug: macquarie-bank-banking-products-api
 artifact_total: 43
 collections:
@@ -160,7 +238,7 @@ common:
   url: vendors/macquarie-bank-vendors.yml
 - group: other
   href: https://artifacts.apis.io/macquarie-bank/capabilities/macquarie-bank-capability-edges.yml
-  title: ''
+  title: Macquarie Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/macquarie-bank-capability-edges.yml
 - group: auth
@@ -373,7 +451,7 @@ modified: '2026-10-20'
 name: Macquarie Bank
 nav: Providers
 network: true
-overview: 'Macquarie Bank publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 6 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
+overview: 'Macquarie Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 6 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
 
 
   The Macquarie Bank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -409,31 +487,31 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: strong
-  composite: 54.7
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.92
+      contribution: 3.97
       facet: regulatory
       mean: 20.4
-      score: 46.5
+      score: 46.9
       weight: 0.15
-    base: 50.78
+    base: 52.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.69
+    uncapped: 56.46
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 41
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.1
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 58.3
-    developer_ergonomics: 51.8
+    contract_quality: 66.1
+    developer_ergonomics: 50.6
     discoverability: 66.1
     operational_transparency: 52.4
   jurisdiction:
@@ -443,7 +521,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 54.0
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -456,12 +534,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: AU
+      standard: cdr-banking
+    - jurisdiction: AU
+      standard: consumer-data-standards
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 46.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 46.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

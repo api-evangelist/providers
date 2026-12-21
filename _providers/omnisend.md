@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 61.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 2
@@ -485,7 +489,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/omnisend/capabilities/omnisend-capability-edges.yml
-  title: ''
+  title: Omnisend Business Capability Map
   type: CapabilityMap
   url: capabilities/omnisend-capability-edges.yml
 - group: agent
@@ -519,67 +523,67 @@ common:
   url: https://www.postman.com/kinlaneapi/omnisend/overview
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-copy-and-send-campaign-workflow.yml
-  title: ''
+  title: Omnisend Copy and Send Campaign
   type: Arazzo
   url: arazzo/omnisend-copy-and-send-campaign-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-create-and-send-campaign-workflow.yml
-  title: ''
+  title: Omnisend Create and Send Campaign
   type: Arazzo
   url: arazzo/omnisend-create-and-send-campaign-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-create-and-verify-category-workflow.yml
-  title: ''
+  title: Omnisend Create and Verify Product Category
   type: Arazzo
   url: arazzo/omnisend-create-and-verify-category-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-create-and-verify-contact-workflow.yml
-  title: ''
+  title: Omnisend Create and Verify Contact
   type: Arazzo
   url: arazzo/omnisend-create-and-verify-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-create-and-verify-product-workflow.yml
-  title: ''
+  title: Omnisend Create and Verify Product
   type: Arazzo
   url: arazzo/omnisend-create-and-verify-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-create-segment-and-stats-workflow.yml
-  title: ''
+  title: Omnisend Create Segment and Read Statistics
   type: Arazzo
   url: arazzo/omnisend-create-segment-and-stats-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-replace-product-workflow.yml
-  title: ''
+  title: Omnisend Refresh Product Catalog Entry
   type: Arazzo
   url: arazzo/omnisend-replace-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-subscribe-and-welcome-workflow.yml
-  title: ''
+  title: Omnisend Subscribe and Trigger Welcome
   type: Arazzo
   url: arazzo/omnisend-subscribe-and-welcome-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-tag-contact-workflow.yml
-  title: ''
+  title: Omnisend Create and Tag Contact
   type: Arazzo
   url: arazzo/omnisend-tag-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-track-cart-event-workflow.yml
-  title: ''
+  title: Omnisend Track Added-to-Cart Event
   type: Arazzo
   url: arazzo/omnisend-track-cart-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-track-order-event-workflow.yml
-  title: ''
+  title: Omnisend Track Placed Order Event
   type: Arazzo
   url: arazzo/omnisend-track-order-event-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-update-category-workflow.yml
-  title: ''
+  title: Omnisend Update Product Category
   type: Arazzo
   url: arazzo/omnisend-update-category-workflow.yml
 - group: design
   href: https://artifacts.apis.io/omnisend/arazzo/omnisend-upsert-contact-workflow.yml
-  title: ''
+  title: Omnisend Upsert a Contact
   type: Arazzo
   url: arazzo/omnisend-upsert-contact-workflow.yml
 - group: company
@@ -682,29 +686,33 @@ common:
   type: TermsOfService
   url: https://www.omnisend.com/terms
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/omnisend/php-sdk
 - group: build
-  title: ''
+  title: WordPress Plugin
   type: Plugin
   url: https://github.com/omnisend/wp-omnisend
 - group: build
-  title: ''
+  title: Magento 2 Plugin
   type: Plugin
   url: https://github.com/omnisend/magento2-plugin
 - group: build
-  title: ''
+  title: WooCommerce Integration
   type: Plugin
   url: https://www.omnisend.com/integrations/woocommerce
 - group: build
-  title: ''
+  title: Shopify Integration
   type: Plugin
   url: https://www.omnisend.com/integrations/shopify
 - group: build
-  title: ''
+  title: BigCommerce Integration
   type: Plugin
   url: https://www.omnisend.com/integrations/bigcommerce
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.omnisend.com/integrations
 - group: other
   title: ''
   type: AppMarket
@@ -804,77 +812,77 @@ common:
   url: https://api-docs.omnisend.com
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-analytics-api-overlay.yaml
-  title: ''
+  title: analytics-api
   type: Overlay
   url: overlays/omnisend-analytics-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-automations-api-overlay.yaml
-  title: ''
+  title: automations-api
   type: Overlay
   url: overlays/omnisend-automations-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-batches-api-overlay.yaml
-  title: ''
+  title: batches-api
   type: Overlay
   url: overlays/omnisend-batches-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-brands-api-overlay.yaml
-  title: ''
+  title: brands-api
   type: Overlay
   url: overlays/omnisend-brands-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-campaigns-api-overlay.yaml
-  title: ''
+  title: campaigns-api
   type: Overlay
   url: overlays/omnisend-campaigns-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-contacts-api-overlay.yaml
-  title: ''
+  title: contacts-api
   type: Overlay
   url: overlays/omnisend-contacts-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-emailcontent-api-overlay.yaml
-  title: ''
+  title: emailcontent-api
   type: Overlay
   url: overlays/omnisend-emailcontent-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-emailtemplates-api-overlay.yaml
-  title: ''
+  title: emailtemplates-api
   type: Overlay
   url: overlays/omnisend-emailtemplates-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-emailuniversallayouts-api-overlay.yaml
-  title: ''
+  title: emailuniversallayouts-api
   type: Overlay
   url: overlays/omnisend-emailuniversallayouts-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-event-metadata-api-overlay.yaml
-  title: ''
+  title: event-metadata-api
   type: Overlay
   url: overlays/omnisend-event-metadata-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-events-api-overlay.yaml
-  title: ''
+  title: events-api
   type: Overlay
   url: overlays/omnisend-events-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-images-api-overlay.yaml
-  title: ''
+  title: images-api
   type: Overlay
   url: overlays/omnisend-images-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-productcategories-api-overlay.yaml
-  title: ''
+  title: productcategories-api
   type: Overlay
   url: overlays/omnisend-productcategories-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-products-api-overlay.yaml
-  title: ''
+  title: products-api
   type: Overlay
   url: overlays/omnisend-products-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/omnisend/overlays/omnisend-segments-api-overlay.yaml
-  title: ''
+  title: segments-api
   type: Overlay
   url: overlays/omnisend-segments-api-overlay.yaml
 - group: commercial
@@ -960,7 +968,7 @@ overview: 'Omnisend publishes 19 API contracts, indexed on the [APIs.io](https:/
   The Omnisend catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Omnisend''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, changelog, pricing, and 83 more developer resources.'
+  Omnisend''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, changelog, pricing, and 84 more developer resources.'
 plans:
 - name: Omnisend Plans Pricing
   plan_count: 9
@@ -1017,7 +1025,7 @@ score:
     catalog_gap: 30.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 72.3
     contract_governance: 28.0
@@ -1030,7 +1038,7 @@ score:
     countries:
     - lithuania
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.4
+  previous_composite: 75.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1047,8 +1055,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

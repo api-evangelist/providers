@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for managing AI employees, projects, and communications.
@@ -59,7 +63,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/hiveclaw-ai/capabilities/hiveclaw-ai-capability-edges.yml
-  title: ''
+  title: HiveClaw Business Capability Map
   type: CapabilityMap
   url: capabilities/hiveclaw-ai-capability-edges.yml
 - group: commercial
@@ -209,7 +213,7 @@ plans:
 - name: HiveClaw Plans Pricing
   plan_count: 9
   slug: hiveclaw-ai-plans-pricing
-random_paper: 6
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -225,20 +229,20 @@ rules:
   slug: hiveclaw-ai-rules
 score:
   band: thin
-  composite: 38.6
+  composite: 38.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 29.8
       weight: 0.15
     base: 36.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.56
+    uncapped: 38.47
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
@@ -258,7 +262,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.7
+  previous_composite: 38.6
   provenance:
     conformance: derived
     contracts:
@@ -272,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -289,7 +293,7 @@ security:
 - kind: domain-security
   name: HiveClaw Domain Security
   slug: hiveclaw-ai-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
   name: HiveClaw Vulnerability Disclosure
   slug: hiveclaw-ai-vulnerability-disclosure

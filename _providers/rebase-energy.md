@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://grid.rebase.energy/api/v1
@@ -119,7 +123,7 @@ artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/rebase-energy/capabilities/rebase-energy-capability-edges.yml
-  title: ''
+  title: Rebase Energy Business Capability Map
   type: CapabilityMap
   url: capabilities/rebase-energy-capability-edges.yml
 - group: operate
@@ -208,21 +212,21 @@ overview: 'Rebase Energy publishes 2 API contracts, indexed on the [APIs.io](htt
 
 
   Rebase Energy''s developer surface includes authentication, getting-started guide, API reference, documentation, and 13 more developer resources.'
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Rebase Energy Rate Limits
   slug: rebase-energy-rate-limits
 score:
   band: thin
-  composite: 34.4
+  composite: 35.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.24
+      contribution: -1.14
       facet: regulatory
       mean: 13.2
-      score: 4.9
+      score: 5.6
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -230,23 +234,23 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 31.37
+    base: 32.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.42
+    uncapped: 35.27
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 38.0
     catalog_earned_first_party: 8.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 55.8
+    contract_quality: 55.9
     developer_ergonomics: 41.3
-    discoverability: 60.7
+    discoverability: 67.9
     operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -254,7 +258,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.6
+  previous_composite: 34.4
   provenance:
     contracts:
       callable: 30.8
@@ -268,9 +272,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

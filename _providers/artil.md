@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
-    mcp_server: documented
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.3
-  scored_at: '2026-12-12'
+  score: 65.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 2
@@ -123,6 +127,11 @@ asyncapis:
   name: Artil Webhooks
   slug: artil-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/artil/capabilities/artil-capability-edges.yml
+  title: Artil Business Capability Map
+  type: CapabilityMap
+  url: capabilities/artil-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/artil/agentic-access/artil-agentic-access.yml
   title: ''
@@ -377,12 +386,12 @@ overview: 'Artil publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Artil catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Artil''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 38 more developer resources.'
+  Artil''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Artil Plans Pricing
   plan_count: 3
   slug: artil-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Artil Rate Limits
@@ -407,14 +416,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 65.8
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.94
+      contribution: 2.1
       facet: regulatory
       mean: 20.4
-      score: 40.0
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -424,14 +433,15 @@ score:
       weight: 0.1
     base: 63.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.8
+    uncapped: 64.96
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 79.2
     catalog_earned_first_party: 20.0
     catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.8
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -439,6 +449,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 85.0
     operational_transparency: 61.9
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -454,9 +465,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 40.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

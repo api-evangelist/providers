@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: TranslateSheet provides AI‑powered translation APIs for Google Workspace and design tools. Documentation is available at the website but no machine‑readable contract was found.
@@ -112,21 +116,21 @@ plans:
 - name: TranslateSheet Plans Pricing
   plan_count: 3
   slug: translatesheet-com-plans-pricing
-random_paper: 27
+random_paper: 35
 score:
   band: emerging
   composite: 15.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.06
+      contribution: 0.09
       facet: regulatory
       mean: 15.1
-      score: 15.5
+      score: 15.7
       weight: 0.15
     base: 15.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.39
+    uncapped: 15.42
   coverage:
     artifact_dirs: 10
     catalog_earned: 44.0
@@ -156,9 +160,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

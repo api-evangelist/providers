@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-12-12'
+  score: 26.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -202,7 +206,7 @@ apis:
   phrasing_ops: 1
   slug: toyota-trips-api
 - baseURL: https://api.toyota.com/connected/v1
-  baseurl_source: spec
+  baseurl_source: declared
   description: Vehicle registration and management
   name: Toyota Vehicles API
   phrasing_intents:
@@ -217,7 +221,7 @@ apis:
     question: How do I change the nickname of one of my connected cars?
   phrasing_ops: 3
   slug: toyota-vehicles-api
-artifact_total: 44
+artifact_total: 66
 collections:
 - collection_type: open
   name: Toyota Connected Services Climate API
@@ -265,6 +269,84 @@ collections:
   name: Toyota Connected Services Climate Vehicles API
   slug: open-toyota-vehicles-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/toyota/well-known/toyota-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/toyota-security.txt
+- group: agent
+  href: https://artifacts.apis.io/toyota/well-known/toyota-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/toyota-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/toyota/vendors/toyota-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/toyota-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.toyota.com/s/?language=en_US
+- group: design
+  href: https://artifacts.apis.io/toyota/rules/toyota-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/toyota-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/toyota/rules/toyota-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/toyota-rules.yml
+- group: design
+  href: https://artifacts.apis.io/toyota/rules/toyota-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/toyota-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/toyota/json-ld/toyota-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/toyota-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/toyota/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/toyota/data-model/toyota-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/toyota-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://hackerone.com/toyota
+- group: design
+  href: https://artifacts.apis.io/toyota/errors/toyota-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/toyota-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/toyota/conformance/toyota-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/toyota-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/toyota/overlays/toyota-climate-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/toyota-climate-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/toyota/hosts/toyota-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/toyota-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/toyota/integrations/toyota-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/toyota-integration-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/toyota/plans/toyota-plans-pricing.yml
   title: ''
@@ -282,7 +364,7 @@ common:
   url: finops/toyota-finops.yml
 - group: other
   href: https://artifacts.apis.io/toyota/capabilities/toyota-capability-edges.yml
-  title: ''
+  title: Toyota Business Capability Map
   type: CapabilityMap
   url: capabilities/toyota-capability-edges.yml
 - group: agent
@@ -312,7 +394,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://developer.eig.toyota.com/
+  url: https://www.toyota.com
 - group: other
   title: ''
   type: Developer
@@ -321,10 +403,10 @@ common:
   title: ''
   type: Documentation
   url: https://developer.eig.toyota.com/apis
-- group: company
+- group: docs
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/toyota-motor-corporation
+  type: APIReference
+  url: https://developer.eig.toyota.com/apis
 - group: design
   href: https://artifacts.apis.io/toyota/rules/toyota-spectral-rules.yml
   title: ''
@@ -344,6 +426,14 @@ common:
   title: ''
   type: Blog
   url: https://pressroom.toyota.com/feed/
+coverage:
+  checked: '2026-12-13'
+  detail: Developer documentation at https://developer.eig.toyota.com returns 403 Forbidden, blocking access to API specs.
+  evidence:
+  - status: 403
+    url: https://developer.eig.toyota.com/
+  reason: auth-required
+  state: gated
 created: '2025-02-25'
 description: Toyota Motor Corporation is a Japanese multinational automotive manufacturer that designs, manufactures, and sells vehicles, including cars, trucks, and buses. Founded in 1937, Toyota has become one of the largest automakers in the world, known for its reliability, innovation, and commitment to sustainability. Toyota's developer platform (developer.eig.toyota.com) provides APIs for vehicle lifecycle management, telematics and connected services, dealer data, and fleet management for business partners, dealers, fleet operators, and developers building mobility applications. Toyota's product lineup includes hybrids like the Prius, trucks like the Tacoma, and EVs including the bZ4X.
 examples:
@@ -363,12 +453,69 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/toyota.png
 json_schemas:
+- name: ClimateCommand
+  property_count: 2
+  slug: toyota-climate-command
+- name: ClimateSettings
+  property_count: 3
+  slug: toyota-climate-settings
+- name: ClimateStatus
+  property_count: 6
+  slug: toyota-climate-status
+- name: ConnectedVehicleList
+  property_count: 1
+  slug: toyota-connected-vehicle-list
+- name: ConnectedVehicle
+  property_count: 10
+  slug: toyota-connected-vehicle
 - name: Toyota Electric Status
   property_count: 10
   slug: toyota-electric-status
+- name: NotificationList
+  property_count: 3
+  slug: toyota-notification-list
+- name: RefreshStatus
+  property_count: 4
+  slug: toyota-refresh-status
+- name: RemoteCommand
+  property_count: 2
+  slug: toyota-remote-command
+- name: ServiceHistoryList
+  property_count: 1
+  slug: toyota-service-history-list
+- name: TripHistoryList
+  property_count: 4
+  slug: toyota-trip-history-list
+- name: TripList
+  property_count: 4
+  slug: toyota-trip-list
+- name: VehicleEnrollmentRequest
+  property_count: 3
+  slug: toyota-vehicle-enrollment-request
+- name: VehicleHealth
+  property_count: 7
+  slug: toyota-vehicle-health
+- name: VehicleList
+  property_count: 4
+  slug: toyota-vehicle-list
+- name: VehicleLocation
+  property_count: 7
+  slug: toyota-vehicle-location
+- name: VehiclePosition
+  property_count: 5
+  slug: toyota-vehicle-position
 - name: Toyota Vehicle
   property_count: 10
   slug: toyota-vehicle
+- name: VehicleStatus
+  property_count: 6
+  slug: toyota-vehicle-status
+- name: VehicleSubscriptions
+  property_count: 3
+  slug: toyota-vehicle-subscriptions
+- name: VehicleTelemetry
+  property_count: 6
+  slug: toyota-vehicle-telemetry
 json_structures:
 - name: Toyota Vehicle Structure
   property_count: 0
@@ -386,15 +533,15 @@ network: true
 overview: 'Toyota publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Climate API, Electric API, Fleet API, and 11 more. Tagged areas include Automobiles, Cars, Vehicles, Connected Vehicles, and Telematics.
 
 
-  The Toyota catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Toyota catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Toyota''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
+  Toyota''s developer surface includes support, authentication, documentation, API reference, engineering blog, and 28 more developer resources.'
 plans:
 - name: Toyota Plans Pricing
   plan_count: 1
   slug: toyota-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Toyota Rate Limits
@@ -412,6 +559,18 @@ rules:
     warn: 3
   slug: toyota-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Toyota API Rules
+  rule_count: 64
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 4
+  slug: toyota-rules
+- authorship: generated
   effective_rule_count: 59
   extends:
   - spectral:oas
@@ -425,14 +584,14 @@ rules:
   slug: toyota-spectral-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 39.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -440,23 +599,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.68
+    base: 38.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.08
+    uncapped: 39.16
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 53.0
+    artifact_dirs: 32
+    catalog_earned: 62.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.0
+    catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 7.1
   facets:
     access_clarity: 4.3
-    contract_governance: 27.3
-    contract_quality: 58.8
-    developer_ergonomics: 23.3
-    discoverability: 57.1
+    contract_governance: 31.8
+    contract_quality: 65.7
+    developer_ergonomics: 41.2
+    discoverability: 67.9
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -465,23 +624,26 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 32.2
+  previous_composite: 32.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 69.2
       derived: 0
       marker_coverage: 0.0
       total: 13
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -499,6 +661,12 @@ security:
   name: Toyota Vulnerability Disclosure
   slug: toyota-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
+skill_count: 2
+skills:
+- name: toyota-get-electric-status-and-refresh
+  slug: toyota-get-electric-status-and-refresh
+- name: toyota-vehicle-status-check
+  slug: toyota-vehicle-status-check
 slug: toyota
 tags:
 - Automobiles
@@ -508,5 +676,5 @@ tags:
 - Telematics
 - Fleet Management
 - Electric Vehicles
-website: https://developer.eig.toyota.com/
+website: https://www.toyota.com
 ---

@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bound
@@ -25,26 +25,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-12-12'
+  score: 25.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -76,18 +80,69 @@ apis:
   baseurl_source: spec
   description: The Query API from Vespa — 1 operation(s) for query.
   name: Vespa Query API
+  phrasing_intents:
+  - id: queryGet
+    intent: Search documents with a GET query
+    question: How do I run a simple text search against my Vespa application?
+  - id: queryPost
+    intent: Run a complex search with a JSON body
+    question: Can I send a long YQL query or complex grouping in a JSON body?
+  phrasing_ops: 2
   slug: vespa-ai-query-api
 - baseURL_template: http://{vespa_endpoint}/document/v1
   baseurl_source: spec_template
   description: Single-document GET, POST, PUT, DELETE operations
   name: Vespa Documents API
+  phrasing_intents:
+  - id: getDocument
+    intent: Get a document by ID
+    question: How do I fetch one document by its docid in a document type?
+  - id: putDocument
+    intent: Create or overwrite a document
+    question: How do I create a document or replace an existing one in a namespace?
+  - id: updateDocument
+    intent: Partial update a document
+    question: How do I partially update an existing document without replacing it?
+  - id: deleteDocument
+    intent: Delete a document
+    question: How do I delete a document by its ID?
+  - id: visitAllDocuments
+    intent: Stream all documents across the cluster
+    question: How do I stream every document in my Vespa cluster regardless of type?
+  - id: getDocumentV1ByNamespaceByDocumentTypeDocidByDocumentId
+    intent: Get a document by id (v1 path)
+    question: How do I fetch one document by its id on the v1 /document/v1 path?
+  - id: postDocumentV1ByNamespaceByDocumentTypeDocidByDocumentId
+    intent: Create or overwrite a document (v1 path)
+    question: How do I create a document with the v1 /document/v1 path?
+  - id: putDocumentV1ByNamespaceByDocumentTypeDocidByDocumentId
+    intent: Partially update a document (v1 path)
+    question: How do I partially update a document with assign, add and remove operators on the v1 path?
+  phrasing_ops: 11
   slug: vespa-ai-documents-api
 - baseURL_template: http://{vespa_endpoint}/document/v1
   baseurl_source: spec_template
   description: Bulk visit (iteration) operations
   name: Vespa Visit API
+  phrasing_intents:
+  - id: visitNamespaceDoctype
+    intent: Visit all documents of a namespace and doctype
+    question: How do I stream every document of one document type in a namespace?
+  - id: visitCluster
+    intent: Visit all documents in a content cluster
+    question: How do I visit every document across all namespaces in a cluster?
+  - id: visitAllDocuments
+    intent: Stream documents from a content cluster
+    question: How do I stream every document out of a Vespa cluster?
+  - id: visitDocumentsByType
+    intent: Visit documents of a namespace and doctype
+    question: How do I visit only the documents of one document type in a namespace?
+  - id: deleteWhere
+    intent: Bulk-delete documents matching a selection
+    question: How do I bulk-delete documents matching a selection expression?
+  phrasing_ops: 5
   slug: vespa-ai-visit-api
-artifact_total: 68
+artifact_total: 78
 collections:
 - collection_type: postman
   name: Vespa Query API
@@ -108,6 +163,84 @@ collections:
   name: Vespa Document API
   slug: open-vespa
 common:
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.vespa.ai/en/reference/api/api.html
+- group: design
+  href: https://artifacts.apis.io/vespa-ai/rules/vespa-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vespa-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vespa-ai/rules/vespa-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vespa-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vespa-ai/json-ld/vespa-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/vespa-ai-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/vespa-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/vespa-ai/data-model/vespa-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/vespa-ai-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/vespa-ai/errors/vespa-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/vespa-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/vespa-ai/conformance/vespa-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/vespa-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/vespa-ai/llms/vespa-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/vespa-ai-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/vespa-ai/well-known/vespa-ai-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/vespa-ai-security.txt
+- group: auth
+  href: https://artifacts.apis.io/vespa-ai/well-known/vespa-ai-console-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/vespa-ai-console-security.txt
+- group: agent
+  href: https://artifacts.apis.io/vespa-ai/well-known/vespa-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/vespa-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/vespa-ai/hosts/vespa-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vespa-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/vespa-ai/integrations/vespa-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/vespa-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/vespa-ai/vendors/vespa-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vespa-ai-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://vespa.ai/privacy-policy/
 - group: auth
   title: ''
   type: SecurityPolicy
@@ -197,23 +330,23 @@ common:
   type: ChangeLog
   url: https://github.com/vespa-engine/vespa/releases
 - group: build
-  title: ''
+  title: Vespa CLI (Go)
   type: SDKs
   url: https://github.com/vespa-engine/vespa/tree/master/client/go
 - group: build
-  title: ''
+  title: pyvespa (Python)
   type: SDKs
   url: https://github.com/vespa-engine/pyvespa
 - group: build
-  title: ''
+  title: pyvespa Documentation
   type: SDKs
   url: https://vespa-engine.github.io/pyvespa/
 - group: build
-  title: ''
+  title: vespa-feed-client (Java)
   type: SDKs
   url: https://github.com/vespa-engine/vespa/tree/master/vespa-feed-client
 - group: build
-  title: ''
+  title: vespa-search (JavaScript)
   type: SDKs
   url: https://github.com/vespa-engine/vespa-search
 - group: build
@@ -283,7 +416,7 @@ common:
   type: LlmsText
   url: https://docs.vespa.ai/llms.txt
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://blog.vespa.ai/public-mcp-interns/
 - group: commercial
@@ -296,6 +429,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/vespa-ai-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Documentation is served as HTML pages without a downloadable OpenAPI/AsyncAPI/GraphQL spec.
+  evidence:
+  - status: error
+    url: https://api.vespa.ai/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: Vespa is an open-source AI search engine, big-data serving engine, and vector database originally developed inside Yahoo and spun out as Vespa.ai AS. Vespa combines vector search, text search (BM25), structured filtering, and machine-learned ranking — including native tensor inference — into a single distributed serving engine that scales to billions of documents with sub-100ms latency. Vespa Cloud is the fully managed commercial offering operated by the Vespa.ai team across AWS and GCP, with Startup, Basic, Commercial, and Enterprise plans plus a Self-Managed option for customers running the open-source engine on their own infrastructure. Vespa is widely used at Spotify, Perplexity, Yahoo, Farfetch, and Elicit for search, recommendation, personalization, and Retrieval-Augmented Generation (RAG).
 examples:
@@ -349,12 +490,36 @@ integrations:
 - name: LlamaIndex
 - name: Haystack
 json_schemas:
+- name: Document_2
+  property_count: 3
+  slug: vespa-ai-document-2
+- name: DocumentBody
+  property_count: 1
+  slug: vespa-ai-document-body
 - name: VespaDocument
   property_count: 3
   slug: vespa-ai-document
+- name: DocumentUpdateBody
+  property_count: 1
+  slug: vespa-ai-document-update-body
+- name: DocumentWriteResponse
+  property_count: 3
+  slug: vespa-ai-document-write-response
+- name: QueryRequest
+  property_count: 10
+  slug: vespa-ai-query-request
+- name: QueryResult
+  property_count: 1
+  slug: vespa-ai-query-result
 - name: VespaQuery
   property_count: 10
   slug: vespa-ai-query
+- name: VisitResponse
+  property_count: 5
+  slug: vespa-ai-visit-response
+- name: VisitResult
+  property_count: 3
+  slug: vespa-ai-visit-result
 json_structures:
 - name: Vespa Document Structure
   property_count: 0
@@ -375,12 +540,12 @@ overview: 'Vespa publishes 3 API contracts, indexed on the [APIs.io](https://api
   The Vespa catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Vespa''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, developer console, support, and 37 more developer resources.'
+  Vespa''s developer surface includes API reference, authentication, documentation, getting-started guide, engineering blog, pricing, developer console, and 53 more developer resources.'
 plans:
 - name: Vespa Plans Pricing
   plan_count: 5
   slug: vespa-ai-plans-pricing
-random_paper: 6
+random_paper: 30
 rate_limits:
 - limit_count: 6
   name: Vespa Rate Limits
@@ -410,18 +575,18 @@ rules:
     warn: 7
   slug: vespa-ai-rules
 score:
-  band: developing
-  composite: 52.6
+  band: strong
+  composite: 61.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 1.38
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 24.3
       weight: 0.15
     - against: base
-      contribution: 3.62
+      contribution: 2.69
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -431,44 +596,47 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.8
+    base: 58.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.58
+    uncapped: 61.44
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 70.0
+    artifact_dirs: 38
+    catalog_earned: 79.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 8.8
   facets:
-    access_clarity: 46.8
-    contract_governance: 27.3
-    contract_quality: 56.4
-    developer_ergonomics: 52.3
-    discoverability: 69.6
+    access_clarity: 55.3
+    contract_governance: 45.5
+    contract_quality: 63.0
+    developer_ergonomics: 65.6
+    discoverability: 80.4
     operational_transparency: 35.7
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 52.8
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -481,11 +649,17 @@ security:
 - kind: domain-security
   name: Vespa Domain Security
   slug: vespa-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Vespa Vulnerability Disclosure
   slug: vespa-ai-vulnerability-disclosure
   summary_line: Intigriti · security.txt · contact published
+skill_count: 2
+skills:
+- name: vespa-ai-document-crud
+  slug: vespa-ai-document-crud
+- name: vespa-ai-execute-query
+  slug: vespa-ai-execute-query
 slug: vespa-ai
 tags:
 - Artificial Intelligence

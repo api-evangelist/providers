@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://mcp.planwright.tools
@@ -59,7 +63,7 @@ artifact_total: 5
 common:
 - group: other
   href: https://artifacts.apis.io/planwright-tools/capabilities/planwright-tools-capability-edges.yml
-  title: ''
+  title: PlanWright Business Capability Map
   type: CapabilityMap
   url: capabilities/planwright-tools-capability-edges.yml
 - group: commercial
@@ -198,20 +202,20 @@ rules:
   slug: planwright-tools-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 0.84
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 20.7
       weight: 0.15
     base: 39.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.58
+    uncapped: 40.41
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
@@ -231,7 +235,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.8
+  previous_composite: 40.6
   provenance:
     conformance: first-party
     contracts:
@@ -245,9 +249,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -577,7 +581,7 @@ common:
   url: finops/1password-finops.yml
 - group: other
   href: https://artifacts.apis.io/1password/capabilities/1password-capability-edges.yml
-  title: ''
+  title: 1Password Business Capability Map
   type: CapabilityMap
   url: capabilities/1password-capability-edges.yml
 - group: other
@@ -676,42 +680,42 @@ common:
   url: https://www.postman.com/kinlaneapi/1password/overview
 - group: design
   href: https://artifacts.apis.io/1password/arazzo/1password-decommission-item-workflow.yml
-  title: ''
+  title: 1Password Decommission an Item
   type: Arazzo
   url: arazzo/1password-decommission-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/1password/arazzo/1password-download-item-file-workflow.yml
-  title: ''
+  title: 1Password Download an Item File
   type: Arazzo
   url: arazzo/1password-download-item-file-workflow.yml
 - group: design
   href: https://artifacts.apis.io/1password/arazzo/1password-provision-item-workflow.yml
-  title: ''
+  title: 1Password Provision an Item
   type: Arazzo
   url: arazzo/1password-provision-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/1password/arazzo/1password-provision-partner-billing-workflow.yml
-  title: ''
+  title: 1Password Provision Partner Billing
   type: Arazzo
   url: arazzo/1password-provision-partner-billing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/1password/arazzo/1password-read-item-secret-workflow.yml
-  title: ''
+  title: 1Password Read an Item Secret
   type: Arazzo
   url: arazzo/1password-read-item-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/1password/arazzo/1password-rotate-item-password-workflow.yml
-  title: ''
+  title: 1Password Rotate an Item Password
   type: Arazzo
   url: arazzo/1password-rotate-item-password-workflow.yml
 - group: design
   href: https://artifacts.apis.io/1password/arazzo/1password-stream-audit-events-workflow.yml
-  title: ''
+  title: 1Password Stream Audit Events
   type: Arazzo
   url: arazzo/1password-stream-audit-events-workflow.yml
 - group: design
   href: https://artifacts.apis.io/1password/arazzo/1password-stream-item-usages-workflow.yml
-  title: ''
+  title: 1Password Stream Item Usages
   type: Arazzo
   url: arazzo/1password-stream-item-usages-workflow.yml
 - group: company
@@ -834,23 +838,23 @@ common:
   type: DataLicense
   url: data-license/1password-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/1password/cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/1password/aws-marketplace-1password-saas-manager
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/1password/1password-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/1password/1password-codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/1password/SCAM
 created: '2025-02-08'
@@ -1308,7 +1312,7 @@ plans:
 - name: 1Password Plans Pricing
   plan_count: 5
   slug: 1password-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: 1Password Rate Limits
@@ -1355,14 +1359,14 @@ scopes:
   summary_line: 17 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 80.4
+  composite: 80.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -1372,7 +1376,7 @@ score:
       weight: 0.1
     base: 71.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.38
+    uncapped: 80.5
   coverage:
     artifact_dirs: 51
     catalog_earned: 73.0
@@ -1380,7 +1384,7 @@ score:
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.0
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
@@ -1401,7 +1405,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 70.4
+  previous_composite: 80.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1417,10 +1421,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 50.0

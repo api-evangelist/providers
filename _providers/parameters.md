@@ -4,6 +4,6 @@ layout: provider
 name: parameters
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 36
 slug: parameters
 ---

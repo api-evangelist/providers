@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -123,7 +127,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/engagedly/capabilities/engagedly-capability-edges.yml
-  title: ''
+  title: Engagedly Business Capability Map
   type: CapabilityMap
   url: capabilities/engagedly-capability-edges.yml
 - group: agent
@@ -234,7 +238,7 @@ plans:
 - name: Engagedly Plans Pricing
   plan_count: 8
   slug: engagedly-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Engagedly Rate Limits
@@ -253,14 +257,14 @@ rules:
   slug: engagedly-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 35.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.14
+      contribution: -0.9
       facet: regulatory
       mean: 18.4
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -270,7 +274,7 @@ score:
       weight: 0.1
     base: 37.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.18
+    uncapped: 35.42
   coverage:
     artifact_dirs: 21
     catalog_earned: 54.3
@@ -278,7 +282,7 @@ score:
     catalog_gap: 60.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
     access_clarity: 14.9
     contract_governance: 9.8
@@ -286,7 +290,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 34.4
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     contracts:
@@ -299,9 +303,9 @@ score:
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

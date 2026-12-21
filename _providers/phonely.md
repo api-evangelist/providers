@@ -30,24 +30,28 @@ agent_readiness:
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: na
+    oss_license_coverage: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-12-12'
+  score: 36.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -55,17 +59,87 @@ agentic_access:
   operation_count: 3
   slug: phonely-agentic-access
   summary_line: 3 operations · 1 acting
-api_count: 2
+api_count: 1
 apis:
-- baseURL: https://app.phonely.ai/api
-  baseurl_source: declared
-  description: Manage Phonely voice agents programmatically. Retrieve a single agent or list all agents for a user, and update agent configuration including voice, greeting message, name, conversation style (Casual,
-  name: Phonely Agents API
-  slug: phonely-agents-api
 - description: Receive structured post-call event data from Phonely after each AI voice interaction completes. The Send Call Data post-call workflow action POSTs a JSON payload containing call metadata, full transcr
   name: Phonely Webhooks API
   slug: phonely-webhooks-api
-artifact_total: 59
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Agent Block List API from Phonely, for agent block list.
+  name: Phonely Agent Block List API
+  slug: phonely-agent-block-list-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Agent Documents API from Phonely, for agent documents.
+  name: Phonely Agent Documents API
+  slug: phonely-agent-documents-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Agent Generations API from Phonely, for agent generations.
+  name: Phonely Agent Generations API
+  slug: phonely-agent-generations-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Agent Websites API from Phonely, for agent websites.
+  name: Phonely Agent Websites API
+  slug: phonely-agent-websites-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Calls API from Phonely, for calls.
+  name: Phonely Calls API
+  slug: phonely-calls-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Duplicate Agent API from Phonely, for duplicate agent.
+  name: Phonely Duplicate Agent API
+  slug: phonely-duplicate-agent-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Get Agent API from Phonely, for get agent.
+  name: Phonely Get Agent API
+  slug: phonely-get-agent-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Get Agents API from Phonely, for get agents.
+  name: Phonely Get Agents API
+  slug: phonely-get-agents-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Get Call API from Phonely, for get call.
+  name: Phonely Get Call API
+  slug: phonely-get-call-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Get Orgs API from Phonely, for get orgs.
+  name: Phonely Get Orgs API
+  slug: phonely-get-orgs-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Import Number API from Phonely, for import number.
+  name: Phonely Import Number API
+  slug: phonely-import-number-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The List Voices API from Phonely, for list voices.
+  name: Phonely List Voices API
+  slug: phonely-list-voices-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Report Call Error API from Phonely, for report call error.
+  name: Phonely Report Call Error API
+  slug: phonely-report-call-error-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: The Update Agent API from Phonely, for update agent.
+  name: Phonely Update Agent API
+  slug: phonely-update-agent-api
+- baseURL: https://app.phonely.ai/api
+  baseurl_source: declared
+  description: Retrieve and update Phonely voice agents.
+  name: Phonely Agents API
+  slug: phonely-agents-api
+artifact_total: 73
 asyncapis:
 - description: Phonely delivers post-call event data to any HTTPS endpoint configured via the "Send Call Data" post-call action in the workflow builder. The event is delivered as an HTTP POST with a JSON body contai
   name: Phonely Webhooks
@@ -75,6 +149,21 @@ collections:
   name: Phonely Agents API
   slug: open-phonely-agents-api
 common:
+- group: design
+  href: https://artifacts.apis.io/phonely/conventions/phonely-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/phonely-conventions.yml
+- group: build
+  href: https://artifacts.apis.io/phonely/packages/phonely-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/phonely-packages.yml
+- group: build
+  href: https://artifacts.apis.io/phonely/packages/phonely-packages.yml
+  title: ''
+  type: Packages
+  url: packages/phonely-packages.yml
 - group: commercial
   title: ''
   type: TermsOfService
@@ -220,7 +309,7 @@ common:
   type: GettingStarted
   url: https://docs.phonely.ai/get-started/quick-start
 - group: docs
-  title: ''
+  title: Developer Platform
   type: Documentation
   url: https://www.phonely.ai/developer
 - group: operate
@@ -232,7 +321,7 @@ common:
   type: Blog
   url: https://www.phonely.ai/blogs
 - group: start
-  title: ''
+  title: Phonely App
   type: Signup
   url: https://app.phonely.ai
 - group: company
@@ -240,11 +329,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/phonely-ai
 - group: other
-  title: ''
+  title: Phonely + Twilio Case Study
   type: Customers
   url: https://customers.twilio.com/en-us/phonely
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://www.phonely.ai/pricing
 - group: commercial
@@ -341,18 +430,18 @@ modified: '2026-05-24'
 name: Phonely
 nav: Providers
 network: true
-overview: 'Phonely is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Agents API and Webhooks API. Tagged areas include Artificial Intelligence, Voice AI, Voice Agents, Conversational AI, and Telephony.
+overview: 'Phonely publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Webhooks API, Agent Block List API, Agent Documents API, and 13 more. Tagged areas include Artificial Intelligence, Voice AI, Voice Agents, Conversational AI, and Telephony.
 
 
   The Phonely catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Phonely''s developer surface includes changelog, support, pricing, API reference, authentication, developer portal, documentation, and 34 more developer resources.'
+  Phonely''s developer surface includes changelog, support, pricing, API reference, authentication, developer portal, documentation, and 37 more developer resources.'
 plans:
 - name: Phonely Plans Pricing
   plan_count: 4
   slug: phonely-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Phonely Rate Limits
@@ -395,14 +484,14 @@ rules:
   slug: phonely-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 49.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.77
+      contribution: -1.29
       facet: regulatory
       mean: 20.4
-      score: 8.6
+      score: 11.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -410,25 +499,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.85
+    base: 51.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.37
+    uncapped: 49.66
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 36
     catalog_earned: 60.4
     catalog_earned_first_party: 0.0
     catalog_gap: 54.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.0
+  delta: -0.7
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 76.5
-    developer_ergonomics: 57.6
+    contract_quality: 66.2
+    developer_ergonomics: 64.5
     discoverability: 64.3
     operational_transparency: 42.9
-  previous_composite: 39.4
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -436,18 +525,18 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 1
-    mcp: derived
+      total: 15
+    mcp: unknown
     skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 8.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 11.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

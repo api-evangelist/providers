@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 3
@@ -61,54 +65,177 @@ apis:
   baseurl_source: declared
   description: The authentication API from Brightfield Software — 1 operation(s) for authentication.
   name: Brightfield Software Authentication API
+  phrasing_intents:
+  - id: rotateApiKey
+    intent: Rotate the current API key
+    question: How do I rotate my API key with a 14-day overlap?
+  phrasing_ops: 1
   slug: distyra-authentication-api
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   description: The billing API from Brightfield Software — 2 operation(s) for billing.
   name: Brightfield Software Billing API
+  phrasing_intents:
+  - id: getBillingInvoicePdf
+    intent: Download an invoice or credit note PDF
+    question: Can I download the PDF of an invoice or credit note?
+  - id: getBillingPayment
+    intent: Check the Mollie payment behind a ledger entry
+    question: What is the Mollie payment status behind a ledger entry?
+  phrasing_ops: 2
   slug: distyra-billing-api
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   description: Read access to merchant catalog + taxonomy
   name: Brightfield Software Catalog API
+  phrasing_intents:
+  - id: getMerchant
+    intent: Look up a merchant by catalog id
+    question: How do I find the canonical merchant row for a catalog id?
+  - id: getCategories
+    intent: List the industry and subindustry categories
+    question: What industry and subindustry categories can merchant enrichment return?
+  phrasing_ops: 2
   slug: distyra-catalog-api
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   conformant_ops: 1
   description: 'Live PSD2/AIS bank connections (Distyra Connect). Fetch normalized transactions from a bank account on demand. Nothing is stored. `mode` says whose account it is: `own` (your organization’s), `end_use'
   name: Brightfield Software Connect API
+  phrasing_intents:
+  - id: connectCoverage
+    intent: List the banks Connect covers
+    question: Which European banks can Connect connect to?
+  - id: listAspsps
+    intent: List banks available in a country
+    question: Which banks can I open a connection to in a given country?
+  - id: createConnection
+    intent: Open a bank connection
+    question: How do I open a PSD2 connection to a bank for a user?
+  - id: listConnections
+    intent: List my bank connections
+    question: Which of my bank connections are still active?
+  - id: getConnection
+    intent: Check a bank connection's status
+    question: Has the user finished authorizing their bank connection?
+  - id: revokeConnection
+    intent: Revoke a bank connection
+    question: How do I end a bank connection so the user's consent is withdrawn?
+  - id: getConnectionAccounts
+    intent: List the accounts on a connection
+    question: Which accounts did the user authorize on a connection?
+  - id: getConnectionIdentity
+    intent: Verify account-holder identity
+    question: How do I confirm the bank-reported name matches the applicant's name?
+  phrasing_ops: 11
   slug: distyra-connect-api
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   description: Single + batch enrichment
   name: Brightfield Software Enrichment API
+  phrasing_intents:
+  - id: enrichSingle
+    intent: Enrich one bank transaction descriptor
+    question: How do I identify the merchant behind a single bank descriptor?
+  - id: enrichBatch
+    intent: Enrich up to 100 transactions at once
+    question: Can I enrich a batch of transactions in one call?
+  - id: enrichBatchAsync
+    intent: Submit a large batch for background enrichment
+    question: How do I submit a huge batch of transactions for enrichment?
+  - id: enrichBatchAsyncStatus
+    intent: Check a submitted batch enrichment job
+    question: Has my submitted batch enrichment finished?
+  phrasing_ops: 4
   slug: distyra-enrichment-api
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   description: Customer corrections + confirmations
   name: Brightfield Software Feedback API
+  phrasing_intents:
+  - id: submitCorrection
+    intent: Submit a correction to a transaction enrichment
+    question: A customer says the merchant name on a transaction was wrong; how do I record that?
+  - id: submitConfirmation
+    intent: Confirm a transaction enrichment was correct
+    question: How do I tell Distyra the merchant name on a transaction was right?
+  phrasing_ops: 2
   slug: distyra-feedback-api
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   conformant_ops: 1
   description: Health, version, status
   name: Brightfield Software System API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check liveness and dependency health
+    question: Is the transaction enrichment service up?
+  phrasing_ops: 1
   slug: distyra-system-api
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   description: 'Applicant-level underwriting feature layer: turnover, recurring revenue, debt service, customer concentration, tax payments, statutory contributions. Lender-side persistence only (7-day re-fetch windo'
   name: Brightfield Software Underwriting API
+  phrasing_intents:
+  - id: analyzeApplicant
+    intent: Run underwriting on pre-enriched transactions
+    question: How do I run underwriting on transactions I already enriched?
+  - id: analyzeApplicantFromStatement
+    intent: Run underwriting on uploaded bank statement files
+    question: Can I upload a CAMT.053 or MT940 bank statement and get underwriting in one go?
+  - id: analyzeApplicantFromStatementAsync
+    intent: Submit a PDF for async underwriting
+    question: Can I submit a large PDF bank statement for underwriting in the background?
+  - id: analyzeApplicantFromStatementAsyncStatus
+    intent: Poll an async statement analysis job
+    question: Has my submitted async PDF analysis finished?
+  - id: analyzeApplicantFromParsedStatement
+    intent: Run underwriting on a parsed PDF statement
+    question: Can I submit a PDF statement that was parsed client-side?
+  - id: analyzeApplicantFromParsedStatementAsync
+    intent: Submit a parsed PDF for async analysis
+    question: Can I submit a parsed PDF statement from a browser client?
+  - id: submitUnderwritingFeedback
+    intent: Correct a previous underwriting analysis
+    question: Can I correct a counterparty role in an underwriting result?
+  - id: getUnderwritingAnalysis
+    intent: Re-fetch an underwriting analysis
+    question: Can I re-pull an underwriting result after a network drop?
+  phrasing_ops: 20
   slug: distyra-underwriting-api
 - baseURL: https://api.distyra.com
   baseurl_source: declared
   description: 'Webhook endpoint management (register, list, rotate signing secret). What arrives at your URL is the `WebhookDelivery` schema: the envelope, the fields on each event, the retry schedule, and how to ve'
   name: Brightfield Software Webhooks API
+  phrasing_intents:
+  - id: createWebhookEndpoint
+    intent: Register a webhook endpoint
+    question: How do I get transaction enrichment events pushed to my server?
+  - id: listWebhookEndpoints
+    intent: List my webhook endpoints
+    question: Which webhook endpoints have I registered for event delivery?
+  - id: getWebhookEndpoint
+    intent: Get a webhook endpoint
+    question: What events does a specific endpoint subscribe to?
+  - id: updateWebhookEndpoint
+    intent: Update a webhook endpoint
+    question: Can I change the URL an endpoint delivers to?
+  - id: deleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop event deliveries to an endpoint for good?
+  - id: rotateWebhookEndpointSecret
+    intent: Rotate a webhook endpoint's signing secret
+    question: How do I rotate the signing secret on an existing endpoint?
+  - id: listWebhookDeliveries
+    intent: List webhook delivery attempts
+    question: Did my webhook endpoint receive any deliveries, and did they succeed?
+  phrasing_ops: 7
   slug: distyra-webhooks-api
 artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/distyra/capabilities/distyra-capability-edges.yml
-  title: ''
+  title: Brightfield Software Business Capability Map
   type: CapabilityMap
   url: capabilities/distyra-capability-edges.yml
 - group: agent
@@ -315,7 +442,7 @@ plans:
 - name: Brightfield Software Price Estimates
   plan_count: 0
   slug: distyra-price-estimates
-random_paper: 12
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -331,14 +458,14 @@ rules:
   slug: distyra-rules
 score:
   band: strong
-  composite: 57.7
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.43
+      contribution: 0.95
       facet: regulatory
       mean: 20.4
-      score: 29.9
+      score: 26.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -348,7 +475,7 @@ score:
       weight: 0.1
     base: 56.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.67
+    uncapped: 57.19
   coverage:
     artifact_dirs: 34
     catalog_earned: 57.8
@@ -356,7 +483,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.5
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
@@ -371,7 +498,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 57.9
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -393,9 +520,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 29.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

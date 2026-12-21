@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
-    onboarding_descriptor: false
+    model_metadata: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 82.2
-  scored_at: '2026-12-12'
+  score: 83.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 793
   human_in_the_loop: 69
@@ -71,6 +75,7 @@ apis:
   slug: telnyx-access-tokens-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Operations to work with Address records. Address records are emergency-validated addresses meant to be associated with phone numbers. They are validated for emergency usage purposes at creation time, '
   name: Telnyx Addresses API
   phrasing_intents:
@@ -115,6 +120,7 @@ apis:
   slug: telnyx-advanced-number-orders-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Configure AI assistant specifications
   name: Telnyx Assistants API
   phrasing_intents:
@@ -156,6 +162,7 @@ apis:
   slug: telnyx-audio-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Audit log operations.
   name: Telnyx Audit Logs API
   phrasing_intents:
@@ -166,6 +173,7 @@ apis:
   slug: telnyx-audit-logs-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Authentication Providers API from Telnyx — 2 operation(s) for authentication providers.
   name: Telnyx Authentication Providers API
   phrasing_intents:
@@ -188,6 +196,7 @@ apis:
   slug: telnyx-authentication-providers-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: V2 Auto Recharge Preferences API
   name: Telnyx AutoRechargePreferences API
   phrasing_intents:
@@ -201,6 +210,7 @@ apis:
   slug: telnyx-autorechargepreferences-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Billing operations
   name: Telnyx Billing API
   phrasing_intents:
@@ -211,6 +221,7 @@ apis:
   slug: telnyx-billing-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Billing groups operations
   name: Telnyx Billing Groups API
   phrasing_intents:
@@ -375,6 +386,7 @@ apis:
   slug: telnyx-call-commands-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Call Control applications operations
   name: Telnyx Call Control Applications API
   phrasing_intents:
@@ -410,6 +422,7 @@ apis:
   slug: telnyx-call-information-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Call Recordings operations.
   name: Telnyx Call Recordings API
   phrasing_intents:
@@ -472,6 +485,7 @@ apis:
   slug: telnyx-campaign-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Voice batch detail records
   name: Telnyx CDR Reports API
   phrasing_intents:
@@ -503,6 +517,7 @@ apis:
   slug: telnyx-cdr-reports-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Voice usage reports
   name: Telnyx CDR Usage Reports API
   phrasing_intents:
@@ -534,6 +549,7 @@ apis:
   slug: telnyx-cdr-usage-reports-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Charges Breakdown API from Telnyx — 1 operation(s) for charges breakdown.
   name: Telnyx Charges Breakdown API
   phrasing_intents:
@@ -544,6 +560,7 @@ apis:
   slug: telnyx-charges-breakdown-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Charges Summary API from Telnyx — 1 operation(s) for charges summary.
   name: Telnyx Charges Summary API
   phrasing_intents:
@@ -554,6 +571,7 @@ apis:
   slug: telnyx-charges-summary-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Generate text with LLMs
   name: Telnyx Chat API
   phrasing_intents:
@@ -573,6 +591,7 @@ apis:
   slug: telnyx-chat-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Identify common themes and patterns in your embedded documents
   name: Telnyx Clusters API
   phrasing_intents:
@@ -595,6 +614,7 @@ apis:
   slug: telnyx-clusters-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Conference command operations
   name: Telnyx Conference Commands API
   phrasing_intents:
@@ -626,6 +646,7 @@ apis:
   slug: telnyx-conference-commands-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Connections operations
   name: Telnyx Connections API
   phrasing_intents:
@@ -642,6 +663,7 @@ apis:
   slug: telnyx-connections-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage historical AI assistant conversations
   name: Telnyx Conversations API
   phrasing_intents:
@@ -673,6 +695,7 @@ apis:
   slug: telnyx-conversations-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Country Coverage
   name: Telnyx Country Coverage API
   phrasing_intents:
@@ -686,6 +709,7 @@ apis:
   slug: telnyx-country-coverage-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Coverage API from Telnyx — 1 operation(s) for coverage.
   name: Telnyx Coverage API
   phrasing_intents:
@@ -696,6 +720,7 @@ apis:
   slug: telnyx-coverage-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Credential connection operations
   name: Telnyx Credential Connections API
   phrasing_intents:
@@ -721,6 +746,7 @@ apis:
   slug: telnyx-credential-connections-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Credentials operations
   name: Telnyx Credentials API
   phrasing_intents:
@@ -809,6 +835,7 @@ apis:
   slug: telnyx-data-migration-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Call Control debugging
   name: Telnyx Debugging API
   phrasing_intents:
@@ -848,6 +875,7 @@ apis:
   slug: telnyx-dialogflow-integration-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Documents
   name: Telnyx Documents API
   phrasing_intents:
@@ -879,6 +907,7 @@ apis:
   slug: telnyx-documents-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Dynamic emergency address operations
   name: Telnyx Dynamic Emergency Addresses API
   phrasing_intents:
@@ -898,6 +927,7 @@ apis:
   slug: telnyx-dynamic-emergency-addresses-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Dynamic Emergency Endpoints
   name: Telnyx Dynamic Emergency Endpoints API
   phrasing_intents:
@@ -917,6 +947,7 @@ apis:
   slug: telnyx-dynamic-emergency-endpoints-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Embed documents and perform text searches
   name: Telnyx Embeddings API
   phrasing_intents:
@@ -1033,6 +1064,7 @@ apis:
   slug: telnyx-fine-tuning-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: FQDN connection operations
   name: Telnyx FQDN Connections API
   phrasing_intents:
@@ -1061,6 +1093,7 @@ apis:
   slug: telnyx-fqdn-connections-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: FQDN operations
   name: Telnyx FQDNs API
   phrasing_intents:
@@ -1083,6 +1116,7 @@ apis:
   slug: telnyx-fqdns-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 3
   description: Global IPs
   name: Telnyx Global IPs API
   phrasing_intents:
@@ -1161,6 +1195,7 @@ apis:
   slug: telnyx-inexplicit-number-orders-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Store and retrieve integration secrets
   name: Telnyx Integration Secrets API
   phrasing_intents:
@@ -1177,6 +1212,7 @@ apis:
   slug: telnyx-integration-secrets-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Integrations API from Telnyx — 4 operation(s) for integrations.
   name: Telnyx Integrations API
   phrasing_intents:
@@ -1209,6 +1245,7 @@ apis:
   slug: telnyx-inventory-level-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Invoices API from Telnyx — 2 operation(s) for invoices.
   name: Telnyx Invoices API
   phrasing_intents:
@@ -1241,6 +1278,7 @@ apis:
   slug: telnyx-ip-addresses-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: IP connection operations
   name: Telnyx IP Connections API
   phrasing_intents:
@@ -1310,6 +1348,7 @@ apis:
   slug: telnyx-managed-accounts-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The MCP Servers API from Telnyx — 2 operation(s) for mcp servers.
   name: Telnyx MCP Servers API
   phrasing_intents:
@@ -1342,6 +1381,7 @@ apis:
   slug: telnyx-mdr-detail-reports-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Messaging batch detail records
   name: Telnyx MDR Detailed Reports API
   phrasing_intents:
@@ -1373,6 +1413,7 @@ apis:
   slug: telnyx-mdr-detailed-reports-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Messaging usage reports
   name: Telnyx MDR Usage Reports API
   phrasing_intents:
@@ -1404,6 +1445,7 @@ apis:
   slug: telnyx-mdr-usage-reports-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Media Storage operations
   name: Telnyx Media Storage API
   phrasing_intents:
@@ -1460,6 +1502,7 @@ apis:
   slug: telnyx-messages-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Messaging API from Telnyx — 8 operation(s) for messaging.
   name: Telnyx Messaging API
   phrasing_intents:
@@ -1491,6 +1534,7 @@ apis:
   slug: telnyx-messaging-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Messaging URL Domains
   name: Telnyx Messaging URL Domains API
   phrasing_intents:
@@ -1501,6 +1545,7 @@ apis:
   slug: telnyx-messaging-url-domains-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Missions API from Telnyx — 23 operation(s) for missions.
   name: Telnyx Missions API
   phrasing_intents:
@@ -1532,6 +1577,7 @@ apis:
   slug: telnyx-missions-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Mobile network operators operations
   name: Telnyx Mobile Network Operators API
   phrasing_intents:
@@ -1542,6 +1588,7 @@ apis:
   slug: telnyx-mobile-network-operators-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mobile Number Settings API from Telnyx — 2 operation(s) for mobile number settings.
   name: Telnyx Mobile Number Settings API
   phrasing_intents:
@@ -1593,6 +1640,7 @@ apis:
   slug: telnyx-mobile-voice-connections-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Network operations
   name: Telnyx Networks API
   phrasing_intents:
@@ -1624,6 +1672,7 @@ apis:
   slug: telnyx-networks-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Notification settings operations
   name: Telnyx Notifications API
   phrasing_intents:
@@ -1715,6 +1764,7 @@ apis:
   slug: telnyx-number-reputation-settings-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Configure your phone numbers
   name: Telnyx Number Settings API
   phrasing_intents:
@@ -1753,6 +1803,7 @@ apis:
   slug: telnyx-numbers-features-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The OAuth Clients API from Telnyx — 2 operation(s) for oauth clients.
   name: Telnyx OAuth Clients API
   phrasing_intents:
@@ -1797,6 +1848,7 @@ apis:
   slug: telnyx-oauth-discovery-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The OAuth Grants API from Telnyx — 2 operation(s) for oauth grants.
   name: Telnyx OAuth Grants API
   phrasing_intents:
@@ -1822,6 +1874,7 @@ apis:
   slug: telnyx-oauth-grants-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The OAuth Protocol API from Telnyx — 7 operation(s) for oauth protocol.
   name: Telnyx OAuth Protocol API
   phrasing_intents:
@@ -1850,6 +1903,7 @@ apis:
   slug: telnyx-oauth-protocol-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The OpenAI Chat API from Telnyx — 2 operation(s) for openai chat.
   name: Telnyx OpenAI Chat API
   phrasing_intents:
@@ -1866,6 +1920,7 @@ apis:
   slug: telnyx-openai-chat-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: OpenAI-compatible embeddings endpoints for generating vector representations of text
   name: Telnyx OpenAI Embeddings API
   phrasing_intents:
@@ -1936,6 +1991,7 @@ apis:
   slug: telnyx-ota-updates-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Outbound voice profiles operations
   name: Telnyx Outbound Voice Profiles API
   phrasing_intents:
@@ -2012,6 +2068,7 @@ apis:
   slug: telnyx-phone-number-campaigns-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Configure your phone numbers
   name: Telnyx Phone Number Configurations API
   phrasing_intents:
@@ -2043,6 +2100,7 @@ apis:
   slug: telnyx-phone-number-configurations-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Number orders
   name: Telnyx Phone Number Orders API
   phrasing_intents:
@@ -2103,6 +2161,7 @@ apis:
   slug: telnyx-phone-number-reservations-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Number search
   name: Telnyx Phone Number Search API
   phrasing_intents:
@@ -2176,6 +2235,7 @@ apis:
   slug: telnyx-private-wireless-gateways-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Messaging profiles
   name: Telnyx Profiles API
   phrasing_intents:
@@ -2207,6 +2267,7 @@ apis:
   slug: telnyx-profiles-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Fax Applications operations
   name: Telnyx Programmable Fax Applications API
   phrasing_intents:
@@ -2229,6 +2290,7 @@ apis:
   slug: telnyx-programmable-fax-applications-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Programmable fax command operations
   name: Telnyx Programmable Fax Commands API
   phrasing_intents:
@@ -2254,6 +2316,7 @@ apis:
   slug: telnyx-programmable-fax-commands-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage pronunciation dictionaries for text-to-speech synthesis. Dictionaries contain alias items (text replacement) and phoneme items (IPA pronunciation notation) that control how specific words are s
   name: Telnyx Pronunciation Dictionaries API
   phrasing_intents:
@@ -2276,6 +2339,7 @@ apis:
   slug: telnyx-pronunciation-dictionaries-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Public Internet Gateway operations
   name: Telnyx Public Internet Gateways API
   phrasing_intents:
@@ -2295,6 +2359,7 @@ apis:
   slug: telnyx-public-internet-gateways-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Mobile push credential management
   name: Telnyx Push Credentials API
   phrasing_intents:
@@ -2314,6 +2379,7 @@ apis:
   slug: telnyx-push-credentials-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Queue commands operations
   name: Telnyx Queue Commands API
   phrasing_intents:
@@ -2376,6 +2442,7 @@ apis:
   slug: telnyx-rcs-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Regions
   name: Telnyx Regions API
   phrasing_intents:
@@ -2386,6 +2453,7 @@ apis:
   slug: telnyx-regions-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Regulatory Requirements
   name: Telnyx Regulatory Requirements API
   phrasing_intents:
@@ -2402,6 +2470,7 @@ apis:
   slug: telnyx-regulatory-requirements-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Wireless reporting operations
   name: Telnyx Reporting API
   phrasing_intents:
@@ -2474,6 +2543,7 @@ apis:
   slug: telnyx-reputation-phone-numbers-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Requirement Groups
   name: Telnyx Requirement Groups API
   phrasing_intents:
@@ -2505,6 +2575,7 @@ apis:
   slug: telnyx-requirement-groups-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Types of requirements for international numbers and porting orders
   name: Telnyx Requirement Types API
   phrasing_intents:
@@ -2518,6 +2589,7 @@ apis:
   slug: telnyx-requirement-types-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Requirements for international numbers and porting orders
   name: Telnyx Requirements API
   phrasing_intents:
@@ -2537,6 +2609,7 @@ apis:
   slug: telnyx-requirements-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Rooms Compositions operations.
   name: Telnyx Room Compositions API
   phrasing_intents:
@@ -2556,6 +2629,7 @@ apis:
   slug: telnyx-room-compositions-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Rooms Participants operations.
   name: Telnyx Room Participants API
   phrasing_intents:
@@ -2569,6 +2643,7 @@ apis:
   slug: telnyx-room-participants-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Rooms Recordings operations.
   name: Telnyx Room Recordings API
   phrasing_intents:
@@ -2588,6 +2663,7 @@ apis:
   slug: telnyx-room-recordings-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Rooms Sessions operations.
   name: Telnyx Room Sessions API
   phrasing_intents:
@@ -2616,6 +2692,7 @@ apis:
   slug: telnyx-room-sessions-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Rooms operations.
   name: Telnyx Rooms API
   phrasing_intents:
@@ -2654,6 +2731,7 @@ apis:
   slug: telnyx-rooms-client-tokens-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Analyze voice AI sessions, costs, and event hierarchies across Telnyx products.
   name: Telnyx Session Analysis API
   phrasing_intents:
@@ -2670,6 +2748,7 @@ apis:
   slug: telnyx-session-analysis-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Observability into Telnyx platform stability and performance.
   name: Telnyx SETI Observability API
   phrasing_intents:
@@ -2850,6 +2929,7 @@ apis:
   slug: telnyx-siprec-connectors-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Speech to text batch detail records
   name: Telnyx Speech to Text Batch Reports API
   phrasing_intents:
@@ -2914,6 +2994,7 @@ apis:
   slug: telnyx-stored-payment-transactions-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Number lookup usage reports
   name: Telnyx Telco Data Usage Reports API
   phrasing_intents:
@@ -2970,6 +3051,7 @@ apis:
   slug: telnyx-terms-of-service-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: TeXML Applications operations
   name: Telnyx TeXML Applications API
   phrasing_intents:
@@ -3039,6 +3121,7 @@ apis:
   slug: telnyx-text-to-speech-commands-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Traffic Policy Profiles operations
   name: Telnyx Traffic Policy Profiles API
   phrasing_intents:
@@ -3070,6 +3153,7 @@ apis:
   slug: telnyx-traffic-policy-profiles-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: UAC connection operations
   name: Telnyx UAC Connections API
   phrasing_intents:
@@ -3095,6 +3179,7 @@ apis:
   slug: telnyx-uac-connections-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Usage data reporting across Telnyx products
   name: Telnyx Usage Reports (BETA) API
   phrasing_intents:
@@ -3108,6 +3193,7 @@ apis:
   slug: telnyx-usage-reports-beta-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The User Bundles API from Telnyx — 5 operation(s) for user bundles.
   name: Telnyx User Bundles API
   phrasing_intents:
@@ -3133,6 +3219,7 @@ apis:
   slug: telnyx-user-bundles-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: User-defined tags for Telnyx resources
   name: Telnyx User Tags API
   phrasing_intents:
@@ -3143,6 +3230,7 @@ apis:
   slug: telnyx-user-tags-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations for working with UserAddress records. UserAddress records are stored addresses that users can use for non-emergency-calling purposes, such as for shipping addresses for orders of wireless S
   name: Telnyx UserAddresses API
   phrasing_intents:
@@ -3196,6 +3284,7 @@ apis:
   slug: telnyx-verification-requests-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Verified Numbers operations
   name: Telnyx Verified Numbers API
   phrasing_intents:
@@ -3218,6 +3307,7 @@ apis:
   slug: telnyx-verified-numbers-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Two factor authentication API
   name: Telnyx Verify API
   phrasing_intents:
@@ -3249,6 +3339,7 @@ apis:
   slug: telnyx-verify-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Virtual Cross Connect operations
   name: Telnyx Virtual Cross Connects API
   phrasing_intents:
@@ -3302,6 +3393,7 @@ apis:
   slug: telnyx-voice-channels-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Capture and manage voice identities as clones for use in text-to-speech synthesis.
   name: Telnyx Voice Clones API
   phrasing_intents:
@@ -3327,6 +3419,7 @@ apis:
   slug: telnyx-voice-clones-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Create and manage AI-generated voice designs using natural language prompts.
   name: Telnyx Voice Designs API
   phrasing_intents:
@@ -3381,6 +3474,7 @@ apis:
   slug: telnyx-wdr-detail-reports-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Webhooks operations
   name: Telnyx Webhooks API
   phrasing_intents:
@@ -3497,6 +3591,7 @@ apis:
   slug: telnyx-whatsapp-phone-numbers-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: WireGuard Interface operations
   name: Telnyx WireGuard Interfaces API
   phrasing_intents:
@@ -3528,6 +3623,7 @@ apis:
   slug: telnyx-wireguard-interfaces-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Wireless Blocklists operations
   name: Telnyx Wireless Blocklists API
   phrasing_intents:
@@ -3593,6 +3689,7 @@ apis:
   slug: telnyx-callbacks-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: IP operations
   name: Telnyx I Ps API
   phrasing_intents:
@@ -3615,6 +3712,7 @@ apis:
   slug: telnyx-ips-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Create and manage logical collections of your Telnyx data, tune retrieval settings, manage sources, and run collection-scoped semantic search.
   name: Telnyx AI Collections API
   phrasing_intents:
@@ -3675,6 +3773,7 @@ apis:
   slug: telnyx-bot-signup-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage CloudFS filesystems — JuiceFS-compatible filesystems backed by Telnyx Cloud Storage
   name: Telnyx cloudfs filesystems API
   phrasing_intents:
@@ -3723,6 +3822,7 @@ apis:
   slug: telnyx-contents-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Semantic vector search over ingested conversation history records with multi-region fan-out.
   name: Telnyx Conversation Histories API
   phrasing_intents:
@@ -3803,6 +3903,7 @@ apis:
   slug: telnyx-email-domain-dns-records-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Email domain CRUD operations
   name: Telnyx Email Domains API
   phrasing_intents:
@@ -3862,6 +3963,7 @@ apis:
   slug: telnyx-email-drafts-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Retrieve account-level email events and event statistics.
   name: Telnyx Email Events API
   phrasing_intents:
@@ -3875,6 +3977,7 @@ apis:
   slug: telnyx-email-events-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Create and manage agent inboxes, retrieve inbound messages and threads, and reply to or forward messages.
   name: Telnyx Email Inboxes API
   phrasing_intents:
@@ -3906,6 +4009,7 @@ apis:
   slug: telnyx-email-inboxes-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Send and manage email messages. Legacy `/v2/emails` routes are aliases for these endpoints.
   name: Telnyx Email Messages API
   phrasing_intents:
@@ -3950,6 +4054,7 @@ apis:
   slug: telnyx-email-suppression-imports-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Recipient suppression records (`/v2/email_blocks`).
   name: Telnyx Email Suppressions API
   phrasing_intents:
@@ -3975,6 +4080,7 @@ apis:
   slug: telnyx-email-suppressions-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Create, list, retrieve, update, delete, and render Liquid email templates.
   name: Telnyx Email Templates API
   phrasing_intents:
@@ -4003,6 +4109,7 @@ apis:
   slug: telnyx-email-templates-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Account-wide conversation threads across every inbox, for agents operating many inboxes at once.
   name: Telnyx Email Threads API
   phrasing_intents:
@@ -4016,6 +4123,7 @@ apis:
   slug: telnyx-email-threads-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Named groups and group-scoped suppressions.
   name: Telnyx Email Unsubscribe Groups API
   phrasing_intents:
@@ -4107,6 +4215,7 @@ apis:
   slug: telnyx-email-webhooks-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The functions API from Telnyx — 5 operation(s) for functions.
   name: Telnyx Functions API
   phrasing_intents:
@@ -4173,6 +4282,7 @@ apis:
   slug: telnyx-kv-keys-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage KV storage namespaces
   name: Telnyx kv namespaces API
   phrasing_intents:
@@ -4258,6 +4368,7 @@ apis:
   slug: telnyx-meeting-session-webhooks-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Create, list, retrieve, update, and stop meeting sessions.
   name: Telnyx Meeting Sessions API
   phrasing_intents:
@@ -4299,6 +4410,7 @@ apis:
   slug: telnyx-memory-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Namespaces API from Telnyx — 2 operation(s) for namespaces.
   name: Telnyx Namespaces API
   phrasing_intents:
@@ -4315,6 +4427,7 @@ apis:
   slug: telnyx-namespaces-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Noise suppression engines that can be selected when configuring noise suppression on voice connections.
   name: Telnyx Noise Suppression Engines API
   phrasing_intents:
@@ -4364,6 +4477,7 @@ apis:
   slug: telnyx-phone-numbers-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Public pricing operations
   name: Telnyx Pricing API
   phrasing_intents:
@@ -4529,6 +4643,7 @@ apis:
   slug: telnyx-speech-to-text-capabilities-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Daily and monthly spend limits per product. A limit applies to the organization of the authenticated user, or to the user's own account when they belong to no organization; every user of the organizat
   name: Telnyx Spend Limits API
   phrasing_intents:
@@ -4548,6 +4663,7 @@ apis:
   slug: telnyx-spend-limits-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage SQL databases and run SQL against them
   name: Telnyx sql databases API
   phrasing_intents:
@@ -4570,6 +4686,7 @@ apis:
   slug: telnyx-sql-databases-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Retrieve raw Voice SDK call report stats payloads for WebRTC call troubleshooting.
   name: Telnyx Voice SDK Stats API
   phrasing_intents:
@@ -4622,6 +4739,7 @@ apis:
   slug: telnyx-actions-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage and report AI Gateway traffic.
   name: Telnyx AI Gateway API
   phrasing_intents:
@@ -4653,6 +4771,7 @@ apis:
   slug: telnyx-ai-gateway-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 5
   description: Test agents, evaluator scenarios, metrics, and run results for the AI test framework.
   name: Telnyx AI Tests API
   phrasing_intents:
@@ -4697,6 +4816,7 @@ apis:
   slug: telnyx-artifacts-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Create and manage real-time AI avatars
   name: Telnyx Avatars API
   phrasing_intents:
@@ -4716,6 +4836,7 @@ apis:
   slug: telnyx-avatars-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Create, list, get, and close browser sessions.
   name: Telnyx Browser Sessions API
   phrasing_intents:
@@ -4735,6 +4856,7 @@ apis:
   slug: telnyx-browser-sessions-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Purchase and manage dedicated sending IP addresses for your Telnyx email traffic.
   name: Telnyx Dedicated IPs API
   phrasing_intents:
@@ -4766,6 +4888,7 @@ apis:
   slug: telnyx-dedicated-ips-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Group dedicated IPs into pools for sending.
   name: Telnyx IP Pools API
   phrasing_intents:
@@ -4813,6 +4936,7 @@ apis:
   slug: telnyx-network-routes-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Generic payment connector configuration.
   name: Telnyx Pay Connectors API
   phrasing_intents:
@@ -4845,6 +4969,7 @@ apis:
   slug: telnyx-stateful-actors-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Tailscale Subnet Router operations
   name: Telnyx Tailscale Subnet Routers API
   phrasing_intents:
@@ -4867,6 +4992,7 @@ apis:
   slug: telnyx-tailscale-subnet-routers-api
 - baseURL: https://api.telnyx.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Tunnels connect a Network to hosts behind a tunnel process within the user's network.
   name: Telnyx Tunnels API
   phrasing_intents:
@@ -4909,7 +5035,7 @@ apis:
     question: Is my WhatsApp Embedded Signup session still in progress?
   phrasing_ops: 5
   slug: telnyx-whatsapp-signup-api
-artifact_total: 828
+artifact_total: 838
 asyncapis:
 - description: ''
   name: Telnyx Webhooks
@@ -5428,11 +5554,11 @@ common:
   type: About
   url: https://telnyx.com/why-telnyx
 - group: build
-  title: ''
+  title: OpenAPI source of truth
   type: GitHubRepository
   url: https://github.com/team-telnyx/openapi
 - group: start
-  title: ''
+  title: Bot-challenge signup runbook for AI agents
   type: AgentSignUp
   url: https://telnyx.com/agent-signup.md
 - group: start
@@ -5452,7 +5578,7 @@ common:
   type: Webhooks
   url: https://developers.telnyx.com/docs/development/api-fundamentals/webhooks
 - group: operate
-  title: ''
+  title: API versions and deprecations
   type: DeprecationPolicy
   url: https://developers.telnyx.com/docs/development/api-fundamentals/api-versions
 - group: design
@@ -5464,31 +5590,31 @@ common:
   type: SDKs
   url: https://developers.telnyx.com/docs/development/sdk
 - group: build
-  title: ''
+  title: Node.js / TypeScript
   type: SDKs
   url: https://github.com/team-telnyx/telnyx-node
 - group: build
-  title: ''
+  title: Python
   type: SDKs
   url: https://github.com/team-telnyx/telnyx-python
 - group: build
-  title: ''
+  title: Go
   type: SDKs
   url: https://github.com/team-telnyx/telnyx-go
 - group: build
-  title: ''
+  title: Java
   type: SDKs
   url: https://github.com/team-telnyx/telnyx-java
 - group: build
-  title: ''
+  title: Ruby
   type: SDKs
   url: https://github.com/team-telnyx/telnyx-ruby
 - group: build
-  title: ''
+  title: PHP
   type: SDKs
   url: https://github.com/team-telnyx/telnyx-php
 - group: build
-  title: ''
+  title: .NET
   type: SDKs
   url: https://github.com/team-telnyx/telnyx-dotnet
 - group: build
@@ -5496,11 +5622,11 @@ common:
   type: CLI
   url: https://developers.telnyx.com/docs/development/cli
 - group: build
-  title: ''
+  title: Telnyx Postman collections (21)
   type: Postman
   url: https://developers.telnyx.com/docs/development/development-tools/postman-setup/collections-list
 - group: agent
-  title: ''
+  title: Developer docs
   type: LLMsTxt
   url: https://developers.telnyx.com/llms.txt
 - group: agent
@@ -5540,11 +5666,11 @@ common:
   type: ProtectedResourceMetadata
   url: https://telnyx.com/.well-known/oauth-protected-resource
 - group: agent
-  title: ''
+  title: ACP discovery document
   type: AgenticCommerce
   url: https://telnyx.com/.well-known/acp.json
 - group: agent
-  title: ''
+  title: UCP discovery document
   type: AgenticCommerce
   url: https://telnyx.com/.well-known/ucp
 - group: operate
@@ -5552,7 +5678,7 @@ common:
   type: RateLimits
   url: https://telnyx.com/ai/rate-limits.json
 - group: commercial
-  title: ''
+  title: Pricing JSON for agents
   type: Plans
   url: https://telnyx.com/ai/pricing.json
 - group: other
@@ -5564,15 +5690,15 @@ common:
   type: DataProcessingAddendum
   url: https://telnyx.com/legal/data-processing-addendum
 - group: operate
-  title: ''
+  title: 'DPA section 7: personal-data breach notice without undue delay'
   type: IncidentNotification
   url: https://telnyx.com/legal/data-processing-addendum
 - group: other
-  title: ''
+  title: 'DPA section 11: data subject requests'
   type: DataSubjectRequest
   url: https://telnyx.com/legal/data-processing-addendum
 - group: other
-  title: ''
+  title: AI-Enabled Services Addendum
   type: AITransparency
   url: https://telnyx.com/legal/ai-services-addendum
 - group: design
@@ -5718,7 +5844,7 @@ common:
   url: https://telnyx.com/pricing
 - group: other
   href: https://artifacts.apis.io/telnyx/capabilities/telnyx-capability-edges.yml
-  title: ''
+  title: Telnyx Business Capability Map
   type: CapabilityMap
   url: capabilities/telnyx-capability-edges.yml
 - group: agent
@@ -5778,6 +5904,10 @@ common:
   title: ''
   type: FinOps
   url: finops/telnyx-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://telnyx.com/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -5855,61 +5985,80 @@ common:
   type: DataLicense
   url: data-license/telnyx-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/ai
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/skill-mac-remote-access
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/openclaw-skill-video-creator
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/clawtalk-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/clawtalk-plugin-hermes
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/telnyx-hermes-intelligence
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/telnyx-openclaw-voice-call
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/telnyx-hermes-sms
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/telnyx-hermes-stt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/telnyx-hermes-tts
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/telnyx-openclaw-intelligence
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/team-telnyx/adgen
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://developers.telnyx.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://developers.telnyx.com/.well-known/skills/index.json
+- group: start
+  href: https://artifacts.apis.io/telnyx/well-known/telnyx-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-19)
+  type: APIOnboarding
+  url: well-known/telnyx-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 40 operations, 2026-12-19)
+  type: Certification
+  url: https://artifacts.apis.io/telnyx/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/telnyx/json-ld/telnyx-agent-onboarding-howto.jsonld
+  title: 'HowTo: onboard an AI agent with Telnyx SMS'
+  type: JSONLD
+  url: json-ld/telnyx-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/telnyx/json-ld/telnyx-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Telnyx'
+  type: JSONLD
+  url: json-ld/telnyx-agent-onboarding-faq.jsonld
 created: '2026-05-08'
 description: Telnyx is a carrier-owned, private-IP cloud communications and AI infrastructure platform. Its REST API (api.telnyx.com/v2, ~1,400 operations) covers programmable voice and SIP trunking, SMS/MMS/RCS/WhatsApp messaging, email, fax, phone numbers and porting, IoT SIM and private wireless, networking, storage, AI inference, embeddings, voice AI assistants and agent memory, plus a hosted MCP server, OAuth 2.0 and x402 pay-per-call access for agents.
 finops:
@@ -7114,6 +7263,14 @@ json_schemas:
   property_count: 1
   slug: telnyx-x402-transaction-response
 jsonld:
+- class_count: 0
+  name: Telnyx Agent Onboarding Faq Context
+  property_count: 0
+  slug: telnyx-agent-onboarding-faq
+- class_count: 0
+  name: Telnyx Agent Onboarding Howto Context
+  property_count: 0
+  slug: telnyx-agent-onboarding-howto
 - class_count: 120
   name: Telnyx Context
   property_count: 261
@@ -7133,10 +7290,10 @@ network: true
 overview: 'Telnyx publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 237 APIs, including Access Tokens API, Addresses API, Advanced Number Orders API, and 234 more. Tagged areas include Communications, CPaaS, Voice, SMS, and IoT.
 
 
-  The Telnyx catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Telnyx catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  Telnyx''s developer surface includes authentication, CLI, changelog, pricing, engineering blog, documentation, API reference, and 105 more developer resources.'
+  Telnyx''s developer surface includes authentication, CLI, changelog, pricing, engineering blog, documentation, API reference, and 110 more developer resources.'
 plans:
 - name: Telnyx Plans Pricing
   plan_count: 19
@@ -7144,7 +7301,7 @@ plans:
 - name: Telnyx Price Estimates
   plan_count: 0
   slug: telnyx-price-estimates
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 7
   name: Telnyx Rate Limits
@@ -7169,14 +7326,14 @@ scopes:
   summary_line: 33 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 93.5
+  composite: 93.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.02
+      contribution: 4.43
       facet: regulatory
       mean: 20.4
-      score: 53.9
+      score: 49.9
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -7184,21 +7341,21 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 84.21
+    base: 84.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 93.53
+    uncapped: 92.95
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 51
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.5
   facets:
     access_clarity: 91.5
     contract_governance: 35.6
-    contract_quality: 86.4
+    contract_quality: 86.5
     developer_ergonomics: 93.0
     discoverability: 96.7
     operational_transparency: 90.5
@@ -7207,7 +7364,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 92.2
+  previous_composite: 93.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -7220,12 +7377,18 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 53.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 49.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -7248,7 +7411,7 @@ security:
   name: Telnyx Trust Center
   slug: telnyx-trust-center
   summary_line: SOC 2, ISO 27001
-skill_count: 10
+skill_count: 12
 skills:
 - name: telnyx-ai-assistants-curl
   slug: telnyx-ai-assistants-curl
@@ -7262,6 +7425,10 @@ skills:
   slug: telnyx-numbers-curl
 - name: telnyx-oauth-curl
   slug: telnyx-oauth-curl
+- name: telnyx-provision-number
+  slug: telnyx-provision-number
+- name: telnyx-send-sms
+  slug: telnyx-send-sms
 - name: telnyx-verify-curl
   slug: telnyx-verify-curl
 - name: telnyx-voice-curl
@@ -7294,5 +7461,18 @@ tags:
 - CNAM
 - Identity
 - Fraud Prevention
+use_cases:
+- description: Let an agent send and receive text messages through one API, with a clear error code for every refusal and a per-message delivery status from the carrier.
+  name: Send SMS from an AI agent
+- description: Send one-time passcodes by SMS or voice and check them with the Verify API, without building code storage yourself.
+  name: Verification codes and 2FA
+- description: Send transactional texts such as reminders, alerts and order updates from registered numbers, with delivery webhooks.
+  name: Appointment reminders and notifications
+- description: Run AI assistants that answer and place phone calls, with call control, speech-to-text and text-to-speech on the same network.
+  name: Voice AI agents
+- description: Search, order, configure and port local, toll-free and international numbers programmatically.
+  name: Phone number provisioning
+- description: Receive inbound SMS, MMS and WhatsApp messages by webhook and reply from the same number, for support and conversational flows.
+  name: Two-way support messaging
 website: https://telnyx.com/
 ---

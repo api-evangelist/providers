@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Unified API for AI agents providing pay‑per‑call tools.
@@ -105,21 +109,21 @@ name: Superpowers.tools
 nav: Providers
 network: true
 overview: Superpowers.tools is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI Agents, DATA LOOKUP, Compliance, Legal Research, and Finance.
-random_paper: 17
+random_paper: 37
 score:
   band: minimal
   composite: 9.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.41
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 17.8
       weight: 0.15
     base: 8.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.11
+    uncapped: 9.14
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -143,9 +147,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

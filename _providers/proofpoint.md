@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 9.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: 'The TAP v2 API exposes the Threat Insight Dashboard to machines: SIEM event download (blocked/permitted clicks, blocked/delivered messages, issues, all), campaign identifiers and detail, forensic evid'
@@ -246,25 +250,25 @@ plans:
 - name: Proofpoint Plans Pricing
   plan_count: 0
   slug: proofpoint-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 14
   name: Proofpoint Rate Limits
   slug: proofpoint-rate-limits
 score:
   band: developing
-  composite: 41.5
+  composite: 41.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     base: 38.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.51
+    uncapped: 41.72
   coverage:
     artifact_dirs: 29
     catalog_earned: 52.0
@@ -280,7 +284,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 71.4
     operational_transparency: 42.9
-  previous_composite: 41.3
+  previous_composite: 41.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -289,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

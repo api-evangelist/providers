@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Standard oEmbed endpoint that returns a rich embed payload (iframe HTML, thumbnail URL, author metadata) for any public CodePen Pen URL. Supports JSON and JSONP response formats and an optional height
@@ -109,7 +113,7 @@ common:
   type: FinOps
   url: finops/codepen-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/codepen/codepen-plugin
 created: '2026-06-12'
@@ -144,25 +148,25 @@ plans:
 - name: CodePen Plans Pricing
   plan_count: 5
   slug: codepen-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: CodePen Rate Limits
   slug: codepen-rate-limits
 score:
   band: emerging
-  composite: 16.4
+  composite: 16.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.02
+      contribution: -1.56
       facet: regulatory
       mean: 18.4
-      score: 4.9
+      score: 8.0
       weight: 0.15
     base: 18.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.4
+    uncapped: 16.86
   coverage:
     artifact_dirs: 10
     catalog_earned: 54.0
@@ -170,7 +174,7 @@ score:
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.5
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
@@ -178,16 +182,16 @@ score:
     developer_ergonomics: 17.9
     discoverability: 71.4
     operational_transparency: 11.9
-  previous_composite: 15.2
+  previous_composite: 16.4
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

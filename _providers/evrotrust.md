@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 0
@@ -161,6 +165,32 @@ apis:
   baseurl_source: declared
   description: The One-time Signatures (Hash) API from Evrotrust — 28 operation(s) for one-time signatures (hash).
   name: Evrotrust One-time Signatures (Hash) API
+  phrasing_intents:
+  - id: post_hash-certificate-check
+    intent: Check a one-time certificate's status
+    question: Is the one-time signing certificate for a transaction ready yet?
+  - id: post_hash-certificate-check-1
+    intent: Check a one-time certificate status (check-1)
+    question: Is there a second check-1 variant for one-time certificate status?
+  - id: post_hash-certificate-get
+    intent: Get a one-time signing certificate
+    question: How do I retrieve the one-time certificate issued for a transaction?
+  - id: post_hash-certificate-get-1
+    intent: Get a one-time signing certificate (get-1)
+    question: Is there a get-1 variant for fetching a one-time certificate?
+  - id: post_hash-group-certificate-check
+    intent: Check a group certificate's status
+    question: Has the certificate for a group signing transaction been issued?
+  - id: post_hash-group-certificate-check-1
+    intent: Check a group certificate status (check-1)
+    question: Is there a group certificate check-1 variant?
+  - id: post_hash-group-certificate-get
+    intent: Get a group of certificates
+    question: How do I download all certificates in a group?
+  - id: post_hash-group-certificate-get-1
+    intent: Get a group of certificates (legacy)
+    question: Is there an older bulk endpoint for certificates?
+  phrasing_ops: 28
   slug: evrotrust-one-time-signatures-hash-api
 - baseURL: https://v.evrotrust.com/vendor
   baseurl_source: declared
@@ -205,7 +235,7 @@ common:
   url: integrations/evrotrust-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/evrotrust/capabilities/evrotrust-capability-edges.yml
-  title: ''
+  title: Evrotrust Business Capability Map
   type: CapabilityMap
   url: capabilities/evrotrust-capability-edges.yml
 - group: agent
@@ -454,7 +484,7 @@ plans:
 - name: Evrotrust Plans Pricing
   plan_count: 4
   slug: evrotrust-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Evrotrust Rate Limits
@@ -474,14 +504,14 @@ rules:
   slug: evrotrust-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.19
+      contribution: 1.5
       facet: regulatory
       mean: 15.1
-      score: 23.0
+      score: 25.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -491,7 +521,7 @@ score:
       weight: 0.1
     base: 59.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.35
+    uncapped: 60.67
   coverage:
     artifact_dirs: 43
     catalog_earned: 74.8
@@ -499,7 +529,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.3
   facets:
     access_clarity: 69.1
     contract_governance: 35.6
@@ -513,7 +543,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.0
+  previous_composite: 60.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -535,10 +565,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 25.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -551,7 +581,7 @@ security:
 - kind: domain-security
   name: Evrotrust Domain Security
   slug: evrotrust-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 7
 skills:
 - name: evrotrust-deliver-document

@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
@@ -30,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-12-12'
+  score: 40.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
@@ -102,10 +107,15 @@ asyncapis:
   name: Coverwhaleinsurancesolutions Webhooks
   slug: coverwhaleinsurancesolutions-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/coverwhaleinsurancesolutions/finops/coverwhaleinsurancesolutions-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/coverwhaleinsurancesolutions-finops.yml
 - group: other
   href: https://artifacts.apis.io/coverwhaleinsurancesolutions/capabilities/coverwhaleinsurancesolutions-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Cover Whale Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/coverwhaleinsurancesolutions-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/coverwhaleinsurancesolutions/agentic-access/coverwhaleinsurancesolutions-agentic-access.yml
@@ -285,12 +295,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/coverwhaleinsurancesolutions/hosts/coverwhaleinsurancesolutions-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/coverwhaleinsurancesolutions-hosts.yml
 - group: other
   href: https://artifacts.apis.io/coverwhaleinsurancesolutions/vendors/coverwhaleinsurancesolutions-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/coverwhaleinsurancesolutions-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/coverwhaleinsurancesolutions/security/coverwhaleinsurancesolutions-domain-security.yml
@@ -323,13 +333,21 @@ common:
   type: DataLicense
   url: data-license/coverwhaleinsurancesolutions-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.coverwhale.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.coverwhale.com/.well-known/skills/index.json
+coverage:
+  checked: '2026-12-18'
+  detail: Cover Whale website provides no developer portal or API documentation.
+  evidence:
+  - status: 200
+    url: https://coverwhale.com
+  reason: no-developer-program
+  state: none
 created: '2026-10-11'
 description: Cover Whale is a commercial auto insurtech that quotes, binds, and issues policies through an always-on underwriting engine called DriveSmart. The platform pre-fills DOT and fleet data, pulls real-time driver and vehicle records, analyzes telematics for safety trends, and reviews loss runs so brokers can produce a bindable quote in an average of eighteen minutes rather than two to five days. It pairs instant policy issuance with continuous underwriting, digital driver coaching for more than sixteen thousand drivers, and A-rated carrier partnerships. The company (legally Cover Whale Insurance Solutions, founded 2019) publishes a public REST API at docs.coverwhale.com covering authentication, quoting, submissions, policy lifecycle, endorsements, and webhook subscriptions.
 finops:
@@ -340,7 +358,7 @@ finops:
   service_category: ''
   slug: coverwhaleinsurancesolutions-finops
   template: true
-image: https://coverwhale.com/og-image.png
+image: https://coverwhale.comog-image.png
 json_schemas:
 - name: CancellationNoticeDecision
   property_count: 29
@@ -361,12 +379,12 @@ overview: 'Cover Whale publishes 1 API contract, indexed on the [APIs.io](https:
   The Cover Whale catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cover Whale''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, signup flow, and 42 more developer resources.'
+  Cover Whale''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, signup flow, and 43 more developer resources.'
 plans:
 - name: Cover Whale Plans Pricing
   plan_count: 0
   slug: coverwhaleinsurancesolutions-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Cover Whale Rate Limits
@@ -386,14 +404,14 @@ rules:
   slug: coverwhaleinsurancesolutions-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.59
+      contribution: 1.98
       facet: regulatory
       mean: 16.6
-      score: 27.2
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -401,9 +419,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.48
+    base: 56.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.36
+    uncapped: 58.15
   coverage:
     artifact_dirs: 42
     catalog_earned: 68.2
@@ -411,15 +429,15 @@ score:
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.3
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 70.6
+    contract_quality: 68.2
     developer_ergonomics: 55.2
     discoverability: 85.7
     operational_transparency: 57.1
-  previous_composite: 58.6
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -435,9 +453,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 27.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -450,7 +468,7 @@ security:
 - kind: domain-security
   name: Cover Whale Domain Security
   slug: coverwhaleinsurancesolutions-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Cover Whale Vulnerability Disclosure
   slug: coverwhaleinsurancesolutions-vulnerability-disclosure

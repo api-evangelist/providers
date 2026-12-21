@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 119
   human_in_the_loop: 1
@@ -744,7 +748,7 @@ common:
   url: overlays/iterable-webpush-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/iterable/capabilities/iterable-capability-edges.yml
-  title: ''
+  title: Iterable Business Capability Map
   type: CapabilityMap
   url: capabilities/iterable-capability-edges.yml
 - group: other
@@ -754,7 +758,7 @@ common:
   url: overlays/iterable-experimentmetrics-api-overlay.yaml
 - group: docs
   href: https://artifacts.apis.io/iterable/openapi/_original/iterable-api-openapi.json
-  title: ''
+  title: Iterable API (harvested Swagger 2.0 source, 129 paths)
   type: OpenAPI
   url: openapi/_original/iterable-api-openapi.json
 - group: build
@@ -764,17 +768,17 @@ common:
   url: packages/iterable-packages.yml
 - group: build
   href: https://artifacts.apis.io/iterable/packages/iterable-packages.yml
-  title: ''
+  title: Iterable first-party SDKs and client libraries
   type: SDKs
   url: packages/iterable-packages.yml
 - group: build
   href: https://artifacts.apis.io/iterable/cli/iterable-cli.yml
-  title: ''
+  title: Iterable CLI (@iterable/cli)
   type: CLI
   url: cli/iterable-cli.yml
 - group: agent
   href: https://artifacts.apis.io/iterable/mcp/iterable-mcp.yml
-  title: ''
+  title: Iterable MCP Server (@iterable/mcp, local stdio)
   type: MCPServer
   url: mcp/iterable-mcp.yml
 - group: build
@@ -784,7 +788,7 @@ common:
   url: mcp/iterable-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/iterable/skills/_index.yml
-  title: ''
+  title: Iterable Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -799,12 +803,12 @@ common:
   url: conventions/iterable-conventions.yml
 - group: design
   href: https://artifacts.apis.io/iterable/errors/iterable-error-codes.yml
-  title: ''
+  title: Iterable named error codes
   type: ErrorCatalog
   url: errors/iterable-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/iterable/errors/iterable-problem-types.yml
-  title: ''
+  title: Iterable HTTP problem types
   type: ErrorCatalog
   url: errors/iterable-problem-types.yml
 - group: operate
@@ -823,11 +827,11 @@ common:
   type: Lifecycle
   url: lifecycle/iterable-lifecycle.yml
 - group: operate
-  title: ''
+  title: Iterable Status
   type: StatusPage
   url: https://status.iterable.com/
 - group: operate
-  title: ''
+  title: Iterable SDK Support Policy (12-month end-of-life; SDK-scoped)
   type: Deprecation
   url: https://support.iterable.com/hc/en-us/articles/360046136171-SDK-Support-Policy
 - group: design
@@ -836,7 +840,7 @@ common:
   type: Conformance
   url: conformance/iterable-conformance.yml
 - group: auth
-  title: ''
+  title: Iterable Trust Center (SOC 2, ISO 27001, HIPAA, GDPR)
   type: Compliance
   url: https://trust.iterable.com/
 - group: operate
@@ -845,11 +849,11 @@ common:
   type: ChangeLog
   url: changelog/iterable-changelog.yml
 - group: operate
-  title: ''
+  title: Iterable 2026 Release Notes
   type: ChangeLog
   url: https://support.iterable.com/hc/en-us/articles/44900665796628-2026-Release-Notes
 - group: design
-  title: ''
+  title: Iterable System Webhooks
   type: Webhooks
   url: https://support.iterable.com/hc/en-us/articles/208013936-System-Webhooks
 - group: design
@@ -858,15 +862,15 @@ common:
   type: Vocabulary
   url: vocabulary/iterable-vocabulary.yml
 - group: start
-  title: ''
+  title: Iterable Developer Documentation
   type: DeveloperPortal
   url: https://support.iterable.com/hc/en-us/categories/360002288712
 - group: docs
-  title: ''
+  title: Iterable API Reference (USDC)
   type: APIReference
   url: https://api.iterable.com/api/docs
 - group: start
-  title: ''
+  title: Getting Started with Iterable's API
   type: GettingStarted
   url: https://support.iterable.com/hc/en-us/articles/41044692130196-Getting-Started-with-Iterable-s-API
 - group: build
@@ -874,7 +878,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/Iterable
 - group: operate
-  title: ''
+  title: Iterable Community
   type: Community
   url: https://community.iterable.com/
 - group: build
@@ -936,31 +940,31 @@ common:
   type: JSONSchema
   url: json-schema/iterable-commerce-item-schema.json
 - group: company
-  title: ''
+  title: Iterable
   type: Website
   url: https://iterable.com/
 - group: docs
-  title: ''
+  title: Iterable Developer Documentation
   type: Documentation
   url: https://api.iterable.com/api/docs
 - group: operate
-  title: ''
+  title: Iterable Support Center
   type: Support
   url: https://support.iterable.com/hc/en-us
 - group: company
-  title: ''
+  title: Iterable Blog
   type: Blog
   url: https://iterable.com/blog/
 - group: start
-  title: ''
+  title: Iterable Login
   type: Login
   url: https://app.iterable.com/login
 - group: commercial
-  title: ''
+  title: Iterable Privacy Policy
   type: PrivacyPolicy
   url: https://iterable.com/trust/privacy-policy/
 - group: commercial
-  title: ''
+  title: Iterable Terms of Service
   type: TermsOfService
   url: https://iterable.com/legal/terms/
 - group: commercial
@@ -994,7 +998,7 @@ common:
   type: DataLicense
   url: data-license/iterable-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/iterable/iterable-sdk-skill
 created: '2026-03-20'
@@ -1137,14 +1141,14 @@ rules:
   slug: iterable-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 68.8
+  composite: 69.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.09
       facet: regulatory
       mean: 20.4
-      score: 20.0
+      score: 21.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1154,7 +1158,7 @@ score:
       weight: 0.1
     base: 66.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.83
+    uncapped: 68.98
   coverage:
     artifact_dirs: 45
     catalog_earned: 66.0
@@ -1162,7 +1166,7 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -1170,7 +1174,7 @@ score:
     developer_ergonomics: 80.2
     discoverability: 71.7
     operational_transparency: 81.0
-  previous_composite: 68.7
+  previous_composite: 68.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1186,9 +1190,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -15,40 +15,47 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-21'
+  score: 49.1
+  scored_at: '2026-12-20'
 agentic_access:
-- acting_count: 4
+- acting_count: 77
   human_in_the_loop: 0
   name: maddegen-art Agentic Access
-  operation_count: 4
+  operation_count: 81
   slug: maddegen-art-agentic-access
-  summary_line: 4 operations · 4 acting
+  summary_line: 81 operations · 77 acting
 api_count: 2
 apis:
 - baseURL: https://augur-trade.com
@@ -58,56 +65,61 @@ apis:
   slug: maddegen-art-pump-cortex-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Chain Cortex API from maddegen-art — 17 operation(s) for chain cortex.
+  description: The Chain Cortex API from maddegen-art, for chain cortex.
   name: maddegen-art Chain Cortex API
   slug: maddegen-art-chain-cortex-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Forensics Lobe API from maddegen-art — 4 operation(s) for forensics lobe.
+  description: The Forensics Lobe API from maddegen-art, for forensics lobe.
   name: maddegen-art Forensics Lobe API
   slug: maddegen-art-forensics-lobe-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Hub API from maddegen-art — 5 operation(s) for hub.
+  description: The Hub API from maddegen-art, for hub.
   name: maddegen-art Hub API
   slug: maddegen-art-hub-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Knowledge Cortex API from maddegen-art — 7 operation(s) for knowledge cortex.
+  description: The Knowledge Cortex API from maddegen-art, for knowledge cortex.
   name: maddegen-art Knowledge Cortex API
   slug: maddegen-art-knowledge-cortex-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Liquidity Lobe API from maddegen-art — 3 operation(s) for liquidity lobe.
+  description: The Liquidity Lobe API from maddegen-art, for liquidity lobe.
   name: maddegen-art Liquidity Lobe API
   slug: maddegen-art-liquidity-lobe-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Market Stem API from maddegen-art — 7 operation(s) for market stem.
+  description: The Market Stem API from maddegen-art, for market stem.
   name: maddegen-art Market Stem API
   slug: maddegen-art-market-stem-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Risk Amygdala API from maddegen-art — 6 operation(s) for risk amygdala.
+  description: The Risk Amygdala API from maddegen-art, for risk amygdala.
   name: maddegen-art Risk Amygdala API
   slug: maddegen-art-risk-amygdala-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Utility Cerebellum API from maddegen-art — 10 operation(s) for utility cerebellum.
+  description: The Utility Cerebellum API from maddegen-art, for utility cerebellum.
   name: maddegen-art Utility Cerebellum API
   slug: maddegen-art-utility-cerebellum-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The Web Senses API from maddegen-art — 8 operation(s) for web senses.
+  description: The Web Senses API from maddegen-art, for web senses.
   name: maddegen-art Web Senses API
   slug: maddegen-art-web-senses-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
-  description: The World Map API from maddegen-art — 8 operation(s) for world map.
+  description: The World Map API from maddegen-art, for world map.
   name: maddegen-art World Map API
   slug: maddegen-art-world-map-api
-artifact_total: 20
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/maddegen-art/capabilities/maddegen-art-capability-edges.yml
+  title: maddegen-art Business Capability Map
+  type: CapabilityMap
+  url: capabilities/maddegen-art-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/maddegen-art/mcp/maddegen-art-hosted-mcp.yml
   title: ''
@@ -189,14 +201,14 @@ modified: '2026-10-29'
 name: maddegen-art
 nav: Providers
 network: true
-overview: 'maddegen-art publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pump Cortex API, Chain Cortex API, Forensics Lobe API, and 8 more. Tagged areas include Company.
+overview: 'maddegen-art publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Pump Cortex API, Chain Cortex API, Forensics Lobe API, and 8 more. Tagged areas include Company.
 
 
   The maddegen-art catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  maddegen-art''s developer surface includes authentication, documentation, and 13 more developer resources.'
-random_paper: 17
+  maddegen-art''s developer surface includes authentication, documentation, and 14 more developer resources.'
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -210,21 +222,16 @@ rules:
     info: 1
     warn: 1
   slug: maddegen-art-rules
-scopes:
-- name: maddegen-art Scopes
-  scope_count: 0
-  slug: maddegen-art-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.0
+  composite: 27.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -232,22 +239,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.92
+    base: 28.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.04
+    uncapped: 27.3
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 32.8
     catalog_earned_first_party: 0.0
     catalog_gap: 82.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 51.5
-    developer_ergonomics: 27.9
+    contract_quality: 58.0
+    developer_ergonomics: 27.2
     discoverability: 58.3
     operational_transparency: 0.0
   needs_work:
@@ -256,7 +263,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.0
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -272,13 +279,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/maddegen-art/maddegen-art-2026-12-08T225721.png
 security:
 - kind: authentication
   name: maddegen-art Authentication

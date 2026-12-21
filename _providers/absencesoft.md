@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API-first REST API powering leave and accommodations case management, employee data, employer configuration, and communications. OpenAPI 3.1, OAuth2 (password and client credentials flows), HTTPS-only
@@ -78,6 +82,10 @@ common:
   title: ''
   type: APIReference
   url: https://absencesoft.stoplight.io/docs/api-specs/46b38f624d360-welcome-to-the-absence-soft-api
+- group: build
+  title: ''
+  type: Integrations
+  url: https://absencesoft.com/integrations/
 - group: company
   title: ''
   type: Blog
@@ -162,22 +170,22 @@ overview: 'AbsenceSoft is listed with 1 API on the [APIs.io](https://apis.io/) n
   The AbsenceSoft catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  AbsenceSoft''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, and 14 more developer resources.'
-random_paper: 17
+  AbsenceSoft''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, and 15 more developer resources.'
+random_paper: 5
 score:
   band: thin
-  composite: 37.2
+  composite: 37.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.12
+      contribution: 0.28
       facet: regulatory
       mean: 18.8
-      score: 19.6
+      score: 20.7
       weight: 0.15
     base: 37.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.22
+    uncapped: 37.38
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -185,7 +193,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -193,7 +201,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 37.4
+  previous_composite: 37.2
   provenance:
     conformance: first-party
   regulatory:
@@ -201,9 +209,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

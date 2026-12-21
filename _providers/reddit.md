@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-12-12'
+  score: 45.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -1042,7 +1046,7 @@ common:
   url: vendor-facets/reddit-vendor-facets.yml
 - group: other
   href: https://artifacts.apis.io/reddit/capabilities/reddit-capability-edges.yml
-  title: ''
+  title: Reddit Business Capability Map
   type: CapabilityMap
   url: capabilities/reddit-capability-edges.yml
 - group: agent
@@ -1087,7 +1091,7 @@ common:
   type: APIReference
   url: https://www.reddit.com/dev/api
 - group: docs
-  title: ''
+  title: Devvit Developer Platform Docs
   type: Documentation
   url: https://developers.reddit.com/docs
 - group: start
@@ -1103,7 +1107,7 @@ common:
   type: LLMsTxt
   url: https://developers.reddit.com/docs/llms.txt
 - group: docs
-  title: ''
+  title: Reddit Ads API Documentation
   type: Documentation
   url: https://ads-api.reddit.com/docs/
 - group: docs
@@ -1115,11 +1119,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/reddit
 - group: build
-  title: ''
+  title: The Reddit Archives
   type: GitHubOrganization
   url: https://github.com/reddit-archive
 - group: commercial
-  title: ''
+  title: Developer Terms
   type: TermsOfService
   url: https://www.redditinc.com/policies/developer-terms
 - group: company
@@ -1217,11 +1221,11 @@ common:
   type: DataLicense
   url: data-license/reddit-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/reddit/devvit-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/reddit/suitereact-mcp
 created: '2026-01-01'
@@ -1485,7 +1489,7 @@ plans:
 - name: Reddit Plans Pricing
   plan_count: 2
   slug: reddit-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 21
   name: Reddit Ads Api Rate Limits
@@ -1524,14 +1528,14 @@ scopes:
   summary_line: 23 scopes · authorizationCode
 score:
   band: strong
-  composite: 65.0
+  composite: 65.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 3.38
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 37.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1539,9 +1543,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.56
+    base: 62.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.04
+    uncapped: 65.53
   coverage:
     artifact_dirs: 50
     catalog_earned: 74.8
@@ -1549,15 +1553,15 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.5
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 69.4
+    contract_quality: 70.6
     developer_ergonomics: 66.9
     discoverability: 78.3
     operational_transparency: 85.7
-  previous_composite: 64.9
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1573,9 +1577,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

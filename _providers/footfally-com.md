@@ -149,7 +149,7 @@ plans:
 - name: Footfally Plans Pricing
   plan_count: 2
   slug: footfally-com-plans-pricing
-random_paper: 24
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 90

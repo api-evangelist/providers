@@ -39,7 +39,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/cqcregistrationchecker-co-uk/capabilities/cqcregistrationchecker-co-uk-capability-edges.yml
-  title: ''
+  title: CQC Registration Checker Business Capability Map
   type: CapabilityMap
   url: capabilities/cqcregistrationchecker-co-uk-capability-edges.yml
 - group: auth
@@ -214,7 +214,7 @@ plans:
 - name: CQC Registration Checker Plans Pricing
   plan_count: 0
   slug: cqcregistrationchecker-co-uk-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: CQC Registration Checker Rate Limits

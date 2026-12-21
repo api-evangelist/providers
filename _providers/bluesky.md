@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 5
@@ -737,7 +741,7 @@ common:
   url: finops/bluesky-finops.yml
 - group: other
   href: https://artifacts.apis.io/bluesky/capabilities/bluesky-capability-edges.yml
-  title: ''
+  title: Bluesky Business Capability Map
   type: CapabilityMap
   url: capabilities/bluesky-capability-edges.yml
 - group: agent
@@ -765,95 +769,95 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/bluesky-pbc
 - group: other
-  title: ''
+  title: Bots | Bluesky
   type: Bots
   url: https://docs.bsky.app/docs/starter-templates/bots
 - group: operate
-  title: ''
+  title: Support | Bluesky
   type: Support
   url: https://docs.bsky.app/docs/category/support
 - group: company
-  title: ''
+  title: Blog | Bluesky
   type: Blog
   url: https://docs.bsky.app/blog
 - group: start
-  title: ''
+  title: Get Started | Bluesky
   type: GettingStarted
   url: https://docs.bsky.app/docs/get-started
 - group: other
-  title: ''
+  title: Starter Templates | Bluesky
   type: Templates
   url: https://docs.bsky.app/docs/category/starter-templates
 - group: learn
-  title: ''
+  title: Tutorials | Bluesky
   type: Tutorials
   url: https://docs.bsky.app/docs/category/tutorials
 - group: company
-  title: ''
+  title: Developer Mailing List | Bluesky
   type: Newsletter
   url: https://docs.bsky.app/docs/support/mailing-list
 - group: build
-  title: ''
+  title: Postman Workspace
   type: PostmanWorkspace
   url: https://www.postman.com/api-evangelist/bluesky/overview
 - group: docs
-  title: ''
+  title: Developer Guidelines | Bluesky
   type: Guidelines
   url: https://docs.bsky.app/docs/support/developer-guidelines
 - group: other
-  title: ''
+  title: Custom Feeds | Bluesky
   type: CustomFeeds
   url: https://docs.bsky.app/docs/starter-templates/custom-feeds
 - group: other
-  title: ''
+  title: AT Protocol Guide | Bluesky
   type: Protocol
   url: https://docs.bsky.app/docs/advanced-guides/atproto
 - group: docs
-  title: ''
+  title: Advanced Guides | Bluesky
   type: AdvancedGuides
   url: https://docs.bsky.app/docs/category/advanced-guides
 - group: commercial
-  title: ''
+  title: Terms of Service | Bluesky
   type: TermsOfService
   url: https://bsky.social/about/support/tos
 - group: commercial
-  title: ''
+  title: Privacy Policy | Bluesky
   type: PrivacyPolicy
   url: https://bsky.social/about/support/privacy-policy
 - group: docs
-  title: ''
+  title: Community Guidelines | Bluesky
   type: CommunityGuidelines
   url: https://bsky.social/about/support/community-guidelines
 - group: build
-  title: ''
+  title: AT Protocol SDKs
   type: SDKs
   url: https://atproto.com/sdks
 - group: other
-  title: ''
+  title: AT Protocol Overview
   type: ProtocolOverview
   url: https://atproto.com/guides/overview
 - group: docs
-  title: ''
+  title: AT Protocol Specifications
   type: Specification
   url: https://atproto.com/
 - group: build
-  title: ''
+  title: Bluesky GitHub Organization
   type: GitHubOrg
   url: https://github.com/bluesky-social
 - group: build
-  title: ''
+  title: AT Protocol Reference Implementation
   type: GitHubRepository
   url: https://github.com/bluesky-social/atproto
 - group: build
-  title: ''
+  title: Feed Generator Starter Kit
   type: GitHubRepository
   url: https://github.com/bluesky-social/feed-generator
 - group: build
-  title: ''
+  title: Ozone Moderation Tool
   type: GitHubRepository
   url: https://github.com/bluesky-social/ozone
 - group: operate
-  title: ''
+  title: GitHub Discussions | AT Protocol
   type: Forums
   url: https://github.com/bluesky-social/atproto/discussions
 - group: other
@@ -881,7 +885,7 @@ common:
   type: DataLicense
   url: data-license/bluesky-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/bluesky-social/diderot
 created: '2024-11-16'
@@ -1097,7 +1101,7 @@ plans:
 - name: Bluesky Plans Pricing
   plan_count: 3
   slug: bluesky-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Bluesky Rate Limits
@@ -1133,10 +1137,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1146,15 +1150,15 @@ score:
       weight: 0.1
     base: 47.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.77
+    uncapped: 51.85
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 58.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.1
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
@@ -1162,7 +1166,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 48.2
     operational_transparency: 21.4
-  previous_composite: 46.7
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1178,10 +1182,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

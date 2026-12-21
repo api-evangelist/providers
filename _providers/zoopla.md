@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-12-12'
+  score: 35.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -88,7 +92,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/zoopla/capabilities/zoopla-capability-edges.yml
-  title: ''
+  title: Zoopla Business Capability Map
   type: CapabilityMap
   url: capabilities/zoopla-capability-edges.yml
 - group: other
@@ -172,19 +176,19 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/zoopla
 - group: start
-  title: ''
+  title: Zoopla Developer Docs
   type: DeveloperPortal
   url: https://developers.zoopla.co.uk/
 - group: start
-  title: ''
+  title: Getting Started with Zoopla
   type: GettingStarted
   url: https://developers.zoopla.co.uk/
 - group: docs
-  title: ''
+  title: Zoopla APIs index
   type: APIReference
   url: https://developers.zoopla.co.uk/pages/zoopla-apis
 - group: auth
-  title: ''
+  title: Vulnerability disclosure
   type: Security
   url: https://www.zoopla.co.uk/vulnerability-disclosure/
 - group: auth
@@ -203,17 +207,17 @@ common:
   type: Packages
   url: packages/zoopla-packages.yml
 - group: build
-  title: ''
+  title: Official "01. Products API" Postman collection
   type: Postman
   url: https://support.zoopla.co.uk/hc/en-gb/article_attachments/360016811117/Products-API.json
 - group: build
   href: https://artifacts.apis.io/zoopla/postman/zoopla-products-api.postman_collection.json
-  title: ''
+  title: Archived copy of the official Postman collection
   type: Postman
   url: postman/zoopla-products-api.postman_collection.json
 - group: agent
   href: https://artifacts.apis.io/zoopla/mcp/zoopla-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface (no hosted server published)
   type: X-MCPServerCandidate
   url: mcp/zoopla-mcp.yml
 - group: build
@@ -233,12 +237,12 @@ common:
   url: conformance/zoopla-conformance.yml
 - group: design
   href: https://artifacts.apis.io/zoopla/errors/zoopla-error-codes.yml
-  title: ''
+  title: Published numeric error registers
   type: ErrorCatalog
   url: errors/zoopla-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/zoopla/errors/zoopla-problem-types.yml
-  title: ''
+  title: Error responses derived from the specs
   type: ErrorCatalog
   url: errors/zoopla-problem-types.yml
 - group: design
@@ -258,42 +262,42 @@ common:
   url: data-model/zoopla-data-model.yml
 - group: docs
   href: https://artifacts.apis.io/zoopla/asyncapi/zoopla-leads-push-asyncapi.yml
-  title: ''
+  title: Lead Push Service (derived AsyncAPI 3.0.0)
   type: AsyncAPI
   url: asyncapi/zoopla-leads-push-asyncapi.yml
 - group: design
   href: https://artifacts.apis.io/zoopla/asyncapi/zoopla-leads-webhooks.yml
-  title: ''
+  title: Lead Push Service webhook catalog
   type: Webhooks
   url: asyncapi/zoopla-leads-webhooks.yml
 - group: build
   href: https://artifacts.apis.io/zoopla/examples/_index.yml
-  title: ''
+  title: Example payloads published in the Zoopla docs
   type: Examples
   url: examples/_index.yml
 - group: agent
   href: https://artifacts.apis.io/zoopla/skills/_index.yml
-  title: ''
+  title: Zoopla agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/zoopla/skills/zoopla-poll-leads.md
-  title: ''
+  title: Poll Zoopla for new applicant and appraisal leads
   type: AgentSkill
   url: skills/zoopla-poll-leads.md
 - group: agent
   href: https://artifacts.apis.io/zoopla/skills/zoopla-receive-lead-push.md
-  title: ''
+  title: Receive Zoopla leads in real time over the Push Service
   type: AgentSkill
   url: skills/zoopla-receive-lead-push.md
 - group: agent
   href: https://artifacts.apis.io/zoopla/skills/zoopla-activate-premium-listing.md
-  title: ''
+  title: Activate a Zoopla Premium Listing from a CRM
   type: AgentSkill
   url: skills/zoopla-activate-premium-listing.md
 - group: agent
   href: https://artifacts.apis.io/zoopla/skills/zoopla-activate-weekly-featured-property.md
-  title: ''
+  title: Activate a Zoopla Weekly Featured Property from a CRM
   type: AgentSkill
   url: skills/zoopla-activate-weekly-featured-property.md
 - group: commercial
@@ -373,7 +377,7 @@ overview: 'Zoopla publishes 3 API contracts, indexed on the [APIs.io](https://ap
 
 
   Zoopla''s developer surface includes authentication, documentation, signup flow, support, getting-started guide, API reference, code examples, and 40 more developer resources.'
-random_paper: 17
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -394,14 +398,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: thin
-  composite: 38.9
+  composite: 39.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 2.82
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 33.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -409,9 +413,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.02
+    base: 37.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.91
+    uncapped: 39.23
   coverage:
     artifact_dirs: 28
     catalog_earned: 42.5
@@ -419,11 +423,11 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 58.1
+    contract_quality: 58.5
     developer_ergonomics: 41.3
     discoverability: 67.9
     operational_transparency: 14.3
@@ -435,7 +439,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 39.1
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -451,9 +455,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

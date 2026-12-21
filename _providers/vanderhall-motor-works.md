@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: An OAuth-protected Model Context Protocol endpoint served from the Vanderhall Admin Portal at https://portal.vanderhallusa.com/mcp. The endpoint is live and speaks JSON-RPC 2.0, but every method — inc
@@ -170,7 +174,7 @@ plans:
 - name: Vanderhall Motor Works Plans Pricing
   plan_count: 0
   slug: vanderhall-motor-works-plans-pricing
-random_paper: 6
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: Vanderhall Motor Works Rate Limits
@@ -182,18 +186,18 @@ scopes:
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 20.0
+  composite: 19.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.95
+      contribution: 1.23
       facet: regulatory
       mean: 13.2
-      score: 26.2
+      score: 21.4
       weight: 0.15
     base: 18.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.99
+    uncapped: 19.27
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -201,7 +205,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -0.7
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
@@ -216,7 +220,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.1
+  previous_composite: 20.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -225,9 +229,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 26.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -242,7 +246,7 @@ security:
 - kind: domain-security
   name: Vanderhall Motor Works Domain Security
   slug: vanderhall-motor-works-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: vanderhall-motor-works
 tags:
 - Company

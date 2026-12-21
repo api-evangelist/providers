@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 79.7
-  scored_at: '2026-12-12'
+  score: 79.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 2
@@ -196,7 +200,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/trusteed-xyz/capabilities/trusteed-xyz-capability-edges.yml
-  title: ''
+  title: Trusteed Business Capability Map
   type: CapabilityMap
   url: capabilities/trusteed-xyz-capability-edges.yml
 - group: agent
@@ -495,7 +499,7 @@ plans:
 - name: Trusteed Plans Pricing
   plan_count: 2
   slug: trusteed-xyz-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 7
   name: Trusteed Rate Limits
@@ -515,14 +519,14 @@ rules:
   slug: trusteed-xyz-rules
 score:
   band: strong
-  composite: 54.6
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -530,25 +534,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.23
+    base: 52.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.55
+    uncapped: 55.26
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.2
+  delta: 0.7
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 50.0
     developer_ergonomics: 34.3
-    discoverability: 86.7
+    discoverability: 93.3
     operational_transparency: 64.3
-  previous_composite: 45.4
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -564,10 +568,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

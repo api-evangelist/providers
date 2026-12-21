@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.webapp.prod.blv.foodcase-services.com/BLV_WebApp_WS
@@ -128,7 +132,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/swiss-food-composition-database/capabilities/swiss-food-composition-database-capability-edges.yml
-  title: ''
+  title: Swiss Food Composition Database Business Capability Map
   type: CapabilityMap
   url: capabilities/swiss-food-composition-database-capability-edges.yml
 - group: auth
@@ -292,7 +296,7 @@ plans:
 - name: Swiss Food Composition Database Plans Pricing
   plan_count: 1
   slug: swiss-food-composition-database-plans-pricing
-random_paper: 17
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: Swiss Food Composition Database Rate Limits
@@ -312,18 +316,18 @@ rules:
   slug: swiss-food-composition-database-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 40.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.31
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 28.7
       weight: 0.15
     base: 37.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.33
+    uncapped: 40.07
   coverage:
     artifact_dirs: 32
     catalog_earned: 49.5
@@ -347,7 +351,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 40.5
+  previous_composite: 40.3
   provenance:
     conformance: derived
     contracts:
@@ -362,9 +366,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

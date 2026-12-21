@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API documentation for SPLIDIA services as described in the developer guides.
@@ -102,21 +106,21 @@ overview: 'SPLIDIA is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   SPLIDIA''s developer surface includes documentation, getting-started guide, support, and 6 more developer resources.'
-random_paper: 14
+random_paper: 26
 score:
   band: minimal
-  composite: 10.7
+  composite: 10.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.59
+      contribution: -2.61
       facet: regulatory
       mean: 20.4
-      score: 3.1
+      score: 3.0
       weight: 0.15
     base: 13.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.66
+    uncapped: 10.64
   coverage:
     artifact_dirs: 8
     catalog_earned: 32.0
@@ -138,7 +142,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 10.8
+  previous_composite: 10.7
   provenance:
     mcp: unknown
   regulatory:
@@ -146,9 +150,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 3.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

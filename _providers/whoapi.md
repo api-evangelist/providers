@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -256,7 +260,7 @@ plans:
 - name: WhoAPI Plans Pricing
   plan_count: 5
   slug: whoapi-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: WhoAPI Rate Limits
@@ -276,18 +280,18 @@ rules:
   slug: whoapi-rules
 score:
   band: developing
-  composite: 53.9
+  composite: 54.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 53.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.87
+    uncapped: 54.05
   coverage:
     artifact_dirs: 37
     catalog_earned: 68.5
@@ -303,7 +307,7 @@ score:
     developer_ergonomics: 80.8
     discoverability: 66.1
     operational_transparency: 54.8
-  previous_composite: 53.8
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

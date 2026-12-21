@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -66,27 +70,100 @@ apis:
   baseurl_source: declared
   description: Real-time bank account verification / ownership checks.
   name: Prometeo Account Validation API
+  phrasing_intents:
+  - id: validateAccount
+    intent: Check a bank account is valid and reachable
+    question: Is a given bank account number valid and reachable in a country?
+  phrasing_ops: 1
   slug: prometeo-account-validation-api
 - baseURL: https://banking.prometeoapi.net
   baseurl_source: declared
   conformant_ops: 0
   description: Bank account access, movements, transfers, credit cards, providers.
   name: Prometeo Banking API
+  phrasing_intents:
+  - id: login
+    intent: Start a session with a bank
+    question: How do I log in to a bank account through Prometeo?
+  - id: loginProcedure
+    intent: Answer an MFA challenge
+    question: How do I finish the multi-factor challenge after logging in?
+  - id: getClientInfo
+    intent: Get the logged-in user's preferences
+    question: What user preferences are saved for my session?
+  - id: listClients
+    intent: List clients available on the session
+    question: Which clients are available on my current session?
+  - id: selectClient
+    intent: Switch the session to a client account
+    question: How do I switch which bank account my session uses?
+  - id: listAccounts
+    intent: List accounts for the session
+    question: Which bank accounts does my session have access to?
+  - id: listMovements
+    intent: List account transactions for a period
+    question: How do I pull the transactions for an account over a date range?
+  - id: listCreditCards
+    intent: List credit cards for the session
+    question: Which credit cards are enrolled on my session?
+  phrasing_ops: 15
   slug: prometeo-banking-api
 - baseURL: https://banking.prometeoapi.net
   baseurl_source: declared
   description: Pay-in intents, payouts over local rails, and FX exchange.
   name: Prometeo Cross-Border API
+  phrasing_intents:
+  - id: createPayinIntent
+    intent: Create a cross-border pay-in intent
+    question: How do I create a virtual account or QR for a cross-border pay-in?
+  - id: listPayinIntents
+    intent: List cross-border pay-in intents
+    question: Which cross-border pay-in intents have I created?
+  - id: getPayinIntent
+    intent: Get a cross-border pay-in intent
+    question: What are the details of one cross-border pay-in intent?
+  - id: refundPayin
+    intent: Refund a settled cross-border pay-in
+    question: How do I refund a cross-border pay-in that was already settled?
+  - id: createPayout
+    intent: Send a cross-border payout over local rails
+    question: How do I send money to a recipient in another country?
+  - id: listPayouts
+    intent: List cross-border payouts
+    question: Which cross-border payouts have I sent?
+  - id: getPayout
+    intent: Get a cross-border payout
+    question: What is the status of one cross-border payout?
+  - id: exchangeFx
+    intent: Exchange currency for a cross-border flow
+    question: How do I convert one currency to another for a cross-border payment?
+  phrasing_ops: 8
   slug: prometeo-cross-border-api
 - baseURL: https://banking.prometeoapi.net
   baseurl_source: declared
   description: Mexico CURP query and reverse query.
   name: Prometeo Identity API
+  phrasing_intents:
+  - id: curpQuery
+    intent: Look up a person's CURP
+    question: How do I validate a Mexican CURP code?
+  - id: curpReverseQuery
+    intent: Find a CURP from a person's details
+    question: Can I find a CURP from a person's name and birth date?
+  phrasing_ops: 2
   slug: prometeo-identity-api
 - baseURL: https://banking.prometeoapi.net
   baseurl_source: declared
   description: Account-to-account (open banking initiated) payment intents.
   name: Prometeo Payment API
+  phrasing_intents:
+  - id: createPaymentIntent
+    intent: Create an account-to-account payment intent
+    question: How do I send an account-to-account payment in Latin America?
+  - id: getPaymentIntent
+    intent: Get an account-to-account payment intent
+    question: Has my account-to-account payment intent been processed?
+  phrasing_ops: 2
   slug: prometeo-payment-api
 artifact_total: 39
 asyncapis:
@@ -125,6 +202,11 @@ collections:
   name: Prometeo Account Validation Payment API
   slug: open-prometeo-payment-api
 common:
+- group: build
+  href: https://artifacts.apis.io/prometeo/mcp/prometeo-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/prometeo-tool-crosswalk.yml
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -171,7 +253,7 @@ common:
   url: vendors/prometeo-vendors.yml
 - group: other
   href: https://artifacts.apis.io/prometeo/capabilities/prometeo-capability-edges.yml
-  title: ''
+  title: Prometeo Business Capability Map
   type: CapabilityMap
   url: capabilities/prometeo-capability-edges.yml
 - group: build
@@ -421,12 +503,12 @@ overview: 'Prometeo publishes 1 API contract, indexed on the [APIs.io](https://a
   The Prometeo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Prometeo''s developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 43 more developer resources.'
+  Prometeo''s developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 44 more developer resources.'
 plans:
 - name: Prometeo Plans Pricing
   plan_count: 2
   slug: prometeo-plans-pricing
-random_paper: 7
+random_paper: 35
 rate_limits:
 - limit_count: 2
   name: Prometeo Rate Limits
@@ -446,14 +528,14 @@ rules:
   slug: prometeo-rules
 score:
   band: developing
-  composite: 52.0
+  composite: 52.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.72
+      contribution: 1.5
       facet: regulatory
       mean: 20.4
-      score: 25.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -463,15 +545,15 @@ score:
       weight: 0.1
     base: 51.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.0
+    uncapped: 52.78
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 66.8
     catalog_earned_first_party: 0.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.4
+  delta: 0.8
   facets:
     access_clarity: 38.3
     contract_governance: 35.6
@@ -484,7 +566,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 47.6
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -504,9 +586,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 25.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -539,7 +621,7 @@ skills:
   slug: prometeo-crossborder-payout
 - name: look-up-mexican-curp-identity-data
   slug: prometeo-curp-identity
-- name: Verify a bank account before paying it
+- name: verify-a-bank-account-before-paying-it
   slug: prometeo-verify-bank-account
 slug: prometeo
 tags:

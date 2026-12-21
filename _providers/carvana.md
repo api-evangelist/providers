@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: REST API that enables deep integration between Carvana and authorized partners (car rental companies, wholesalers, and fleet operators) for posting, updating, and managing used-vehicle inventory. Requ
@@ -97,7 +101,7 @@ common:
   type: Website
   url: https://www.carvana.com
 - group: start
-  title: ''
+  title: Carvana Developer Portal
   type: Portal
   url: https://api-developer.carvana.com/
 - group: start
@@ -141,20 +145,20 @@ common:
   type: PrivacyPolicy
   url: https://www.carvana.com/privacy-policy
 - group: company
-  title: ''
+  title: Partner With Us
   type: Partners
   url: https://www.carvana.com/partner-with-us
 - group: docs
-  title: ''
+  title: Partner Inventory Help Center
   type: Documentation
   url: https://www.carvana.com/help/carvana-inventory/where-is-partner-inventory
 - group: start
-  title: ''
+  title: Carvana Developer Portal sign-up
   type: SignUp
   url: https://api-developer.carvana.com/signup
 - group: auth
   href: https://artifacts.apis.io/carvana/security/carvana-vulnerability-disclosure.yml
-  title: ''
+  title: Carvana Responsible Disclosure Policy
   type: Security
   url: security/carvana-vulnerability-disclosure.yml
 - group: auth
@@ -164,7 +168,7 @@ common:
   url: authentication/carvana-authentication.yml
 - group: agent
   href: https://artifacts.apis.io/carvana/llms/carvana-llms.txt
-  title: ''
+  title: Carvana llms.txt
   type: LLMsTxt
   url: llms/carvana-llms.txt
 - group: commercial
@@ -256,7 +260,7 @@ plans:
 - name: Carvana Plans Pricing
   plan_count: 0
   slug: carvana-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Carvana Rate Limits
@@ -267,14 +271,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     base: 27.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.96
+    uncapped: 30.03
   coverage:
     artifact_dirs: 22
     catalog_earned: 46.5
@@ -282,7 +286,7 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 13.6
@@ -290,7 +294,7 @@ score:
     developer_ergonomics: 34.9
     discoverability: 73.2
     operational_transparency: 9.5
-  previous_composite: 30.1
+  previous_composite: 30.0
   provenance:
     mcp: derived
   regulatory:
@@ -298,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

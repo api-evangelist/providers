@@ -19,7 +19,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: signal
+    consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.7
-  scored_at: '2026-12-12'
+  score: 64.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 3
@@ -106,7 +110,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/inboxguard-io/capabilities/inboxguard-io-capability-edges.yml
-  title: ''
+  title: InboxGuard Business Capability Map
   type: CapabilityMap
   url: capabilities/inboxguard-io-capability-edges.yml
 - group: agent
@@ -209,7 +213,7 @@ common:
   type: Website
   url: https://inboxguard.io/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://inboxguard.io/.well-known/agent-skills/index.json
 created: '2026-11-12'
@@ -251,7 +255,7 @@ overview: 'InboxGuard publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   InboxGuard''s developer surface includes authentication and 21 more developer resources.'
-random_paper: 20
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 117
@@ -322,8 +326,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

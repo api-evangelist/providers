@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.5
-  scored_at: '2026-12-12'
+  score: 65.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 168
   human_in_the_loop: 3
@@ -1419,7 +1423,7 @@ common:
   url: https://www.squareup.com/
 - group: other
   href: https://artifacts.apis.io/square/capabilities/square-capability-edges.yml
-  title: ''
+  title: Square Business Capability Map
   type: CapabilityMap
   url: capabilities/square-capability-edges.yml
 - group: operate
@@ -1620,71 +1624,71 @@ common:
   type: JSONLD
   url: json-ld/square-context.jsonld
 - group: build
-  title: ''
+  title: Square Python SDK
   type: SDKs
   url: https://github.com/square/square-python-sdk
 - group: build
-  title: ''
+  title: Square Node.js SDK
   type: SDKs
   url: https://github.com/square/square-nodejs-sdk
 - group: build
-  title: ''
+  title: Square Java SDK
   type: SDKs
   url: https://github.com/square/square-java-sdk
 - group: build
-  title: ''
+  title: Square .NET SDK
   type: SDKs
   url: https://github.com/square/square-dotnet-sdk
 - group: build
-  title: ''
+  title: Square Ruby SDK
   type: SDKs
   url: https://github.com/square/square-ruby-sdk
 - group: build
-  title: ''
+  title: Square PHP SDK
   type: SDKs
   url: https://github.com/square/square-php-sdk
 - group: build
-  title: ''
+  title: Square Go SDK
   type: SDKs
   url: https://github.com/square/square-go-sdk
 - group: build
-  title: ''
+  title: Square Web SDK
   type: SDKs
   url: https://github.com/square/web-sdk
 - group: build
-  title: ''
+  title: Square Web Payments SDK Quickstart
   type: CodeExamples
   url: https://github.com/square/web-payments-quickstart
 - group: build
-  title: ''
+  title: Square Mobile Payments SDK (iOS)
   type: SDKs
   url: https://github.com/square/mobile-payments-sdk-ios
 - group: build
-  title: ''
+  title: Square Mobile Payments SDK (Android)
   type: SDKs
   url: https://github.com/square/mobile-payments-sdk-android
 - group: build
-  title: ''
+  title: Square Mobile Payments SDK (Flutter)
   type: SDKs
   url: https://github.com/square/mobile-payments-sdk-flutter
 - group: build
-  title: ''
+  title: Square Mobile Payments SDK (React Native)
   type: SDKs
   url: https://github.com/square/mobile-payments-sdk-react-native
 - group: build
-  title: ''
+  title: Square In-App Payments React Native Plugin
   type: SDKs
   url: https://github.com/square/in-app-payments-react-native-plugin
 - group: build
-  title: ''
+  title: Square In-App Payments Quickstart (iOS)
   type: CodeExamples
   url: https://github.com/square/in-app-payments-ios-quickstart
 - group: build
-  title: ''
+  title: Square In-App Payments Quickstart (Android)
   type: CodeExamples
   url: https://github.com/square/in-app-payments-android-quickstart
 - group: docs
-  title: ''
+  title: Connect API Specification
   type: OpenAPI
   url: https://github.com/square/connect-api-specification
 - group: design
@@ -1698,7 +1702,7 @@ common:
   type: Vocabulary
   url: vocabulary/square-vocabulary.yaml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/square/square-mcp-server
 - group: build
@@ -2605,7 +2609,7 @@ plans:
 - name: Square Price Estimates
   plan_count: 0
   slug: square-price-estimates
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Square Rate Limits
@@ -2665,14 +2669,14 @@ scopes:
   summary_line: 58 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 75.5
+  composite: 75.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.16
+      contribution: 2.37
       facet: regulatory
       mean: 19.5
-      score: 33.9
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -2682,7 +2686,7 @@ score:
       weight: 0.1
     base: 70.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.48
+    uncapped: 75.69
   coverage:
     artifact_dirs: 51
     catalog_earned: 68.0
@@ -2690,7 +2694,7 @@ score:
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
@@ -2703,7 +2707,7 @@ score:
     countries:
     - ireland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.9
+  previous_composite: 75.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2718,9 +2722,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

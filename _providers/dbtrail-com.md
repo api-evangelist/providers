@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public API documented at https://dbtrail.com/docs/, providing access to analytical replica features.
@@ -129,7 +133,7 @@ overview: 'DBTrail is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
 
   DBTrail''s developer surface includes pricing, changelog, getting-started guide, documentation, engineering blog, and 9 more developer resources.'
-random_paper: 10
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 63
@@ -145,18 +149,18 @@ rules:
   slug: dbtrail-com-rules
 score:
   band: emerging
-  composite: 23.6
+  composite: 23.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.46
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 12.0
       weight: 0.15
     base: 23.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.57
+    uncapped: 23.46
   coverage:
     artifact_dirs: 14
     catalog_earned: 35.8
@@ -178,7 +182,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.7
+  previous_composite: 23.6
   provenance:
     conformance: first-party
     contracts:
@@ -198,9 +202,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

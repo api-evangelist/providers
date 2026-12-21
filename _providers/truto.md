@@ -16,38 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-12-12'
+  score: 49.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -237,7 +242,7 @@ common:
   url: finops/truto-finops.yml
 - group: other
   href: https://artifacts.apis.io/truto/capabilities/truto-capability-edges.yml
-  title: ''
+  title: Truto Business Capability Map
   type: CapabilityMap
   url: capabilities/truto-capability-edges.yml
 - group: agent
@@ -265,47 +270,51 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/gettruto
 - group: company
-  title: ''
+  title: Truto Website
   type: Website
   url: https://truto.one/
 - group: docs
-  title: ''
+  title: Developer Documentation
   type: Documentation
   url: https://truto.one/docs/
 - group: docs
-  title: ''
+  title: API Reference Introduction
   type: Documentation
   url: https://truto.one/docs/api-reference/overview/introduction
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://truto.one/docs/getting-started
+- group: build
+  title: Integration Directory
+  type: Integrations
+  url: https://truto.one/integrations/
 - group: docs
-  title: ''
+  title: Unified APIs
   type: Documentation
   url: https://truto.one/unified-apis/
 - group: company
-  title: ''
+  title: Truto Blog
   type: Blog
   url: https://truto.one/blog/
 - group: build
-  title: ''
+  title: Truto on GitHub
   type: GitHub
   url: https://github.com/trutohq
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://truto.one/docs/api-reference/overview/introduction
 - group: design
-  title: ''
+  title: Spectral Rules
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/truto/refs/heads/main/rules/truto-rules.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://truto.one/blog/announcing-truto-docs-mcp-stop-ai-hallucinations-in-api-integrations/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://truto.one/blog/truto-agent-skills-stop-ai-hallucinations-when-building-integrations/
 - group: agent
@@ -318,15 +327,15 @@ common:
   type: Attestations
   url: compliance/truto-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/trutohq/truto-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/trutohq/elaichi-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/trutohq/elaichi-cursor-plugin
 created: '2026-03-16'
@@ -390,7 +399,7 @@ overview: 'Truto publishes 4 API contracts, indexed on the [APIs.io](https://api
   The Truto catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Truto''s developer surface includes authentication, documentation, getting-started guide, engineering blog, GitHub presence, and 21 more developer resources.'
+  Truto''s developer surface includes authentication, documentation, getting-started guide, engineering blog, GitHub presence, and 22 more developer resources.'
 plans:
 - name: Truto Plans Pricing
   plan_count: 2
@@ -425,33 +434,33 @@ rules:
     warn: 6
   slug: truto-rules
 score:
-  band: developing
-  composite: 41.6
+  band: thin
+  composite: 39.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.12
+      contribution: 0.28
       facet: regulatory
       mean: 18.8
-      score: 19.6
+      score: 20.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 39.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.6
+    uncapped: 38.98
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 59.5
     catalog_earned_first_party: 0.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.6
   facets:
     access_clarity: 23.4
     contract_governance: 13.6
@@ -459,7 +468,7 @@ score:
     developer_ergonomics: 42.3
     discoverability: 76.7
     operational_transparency: 9.5
-  previous_composite: 41.8
+  previous_composite: 41.6
   provenance:
     agentic_access: derived
     contracts:
@@ -472,13 +481,13 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/truto/truto-2026-06-20T195809.png
 security:
 - kind: authentication

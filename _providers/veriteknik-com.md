@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-12-12'
+  score: 20.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API documentation is provided via a markdown help center without a machine‑readable contract.
@@ -136,23 +140,23 @@ overview: 'VeriTeknik is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   VeriTeknik''s developer surface includes documentation, engineering blog, support, and 11 more developer resources.'
-random_paper: 20
+random_paper: 8
 score:
   band: emerging
-  composite: 16.3
+  composite: 16.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 19.5
       weight: 0.15
     base: 15.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.3
+    uncapped: 16.63
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
@@ -172,7 +176,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 16.0
+  previous_composite: 16.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -181,9 +185,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

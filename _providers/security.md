@@ -4,6 +4,6 @@ layout: provider
 name: security
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 8
 slug: security
 ---

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -71,21 +75,50 @@ apis:
   baseurl_source: declared
   description: General ledger, vouchers, and financial entities
   name: IFS Finance API
+  phrasing_intents:
+  - id: listVouchers
+    intent: List accounting vouchers
+    question: How do I pull the general ledger vouchers for a given accounting year?
+  - id: getVoucher
+    intent: Get a voucher by key
+    question: How do I fetch one voucher when I know its year, type, number and company?
+  phrasing_ops: 2
   slug: ifs-finance-api
 - baseURL: https://{system-url}/main/ifsapplications/projection/v1
   baseurl_source: declared
   description: Parts and inventory management
   name: IFS Inventory API
+  phrasing_intents:
+  - id: listParts
+    intent: List parts from the part catalog
+    question: Which parts are in our part catalog?
+  phrasing_ops: 1
   slug: ifs-inventory-api
 - baseURL: https://{system-url}/main/ifsapplications/projection/v1
   baseurl_source: declared
   description: Purchase orders and supplier management
   name: IFS Procurement API
+  phrasing_intents:
+  - id: listPurchaseOrders
+    intent: List purchase orders
+    question: Which purchase orders were released last month?
+  - id: getPurchaseOrder
+    intent: Get a purchase order
+    question: What lines and delivery schedule are on a specific purchase order?
+  phrasing_ops: 2
   slug: ifs-procurement-api
 - baseURL: https://{system-url}/main/ifsapplications/projection/v1
   baseurl_source: declared
   description: Maintenance work orders and job management
   name: IFS Work Orders API
+  phrasing_intents:
+  - id: listWorkOrders
+    intent: List maintenance work orders
+    question: Which maintenance work orders are released or in progress?
+  - id: getWorkOrder
+    intent: Get a maintenance work order
+    question: How do I view one maintenance work order by its number?
+  phrasing_ops: 2
   slug: ifs-work-orders-api
 artifact_total: 24
 asyncapis:
@@ -116,7 +149,7 @@ common:
   url: finops/ifs-finops.yml
 - group: other
   href: https://artifacts.apis.io/ifs/capabilities/ifs-capability-edges.yml
-  title: ''
+  title: IFS Business Capability Map
   type: CapabilityMap
   url: capabilities/ifs-capability-edges.yml
 - group: agent
@@ -326,7 +359,7 @@ plans:
 - name: IFS Plans Pricing
   plan_count: 0
   slug: ifs-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: IFS Rate Limits
@@ -350,26 +383,26 @@ scopes:
   summary_line: 2 scopes · clientCredentials/authorizationCode/authorizationCode+PKCE/password
 score:
   band: developing
-  composite: 51.9
+  composite: 50.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.68
+      contribution: 2.43
       facet: regulatory
       mean: 13.2
-      score: 37.7
+      score: 29.4
       weight: 0.15
     base: 48.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.92
+    uncapped: 50.68
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: -1.2
   facets:
     access_clarity: 46.8
     contract_governance: 28.0
@@ -385,7 +418,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 49.3
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -399,9 +432,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 37.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

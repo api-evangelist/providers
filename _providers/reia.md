@@ -27,28 +27,37 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
 - group: auth
   href: https://artifacts.apis.io/reia/security/reia-domain-security.yml
   title: ''
+  type: DomainSecurity
+  url: security/reia-domain-security.yml
+- group: auth
+  href: https://artifacts.apis.io/reia/security/reia-domain-security.yml
+  title: Domain security posture (TLS, HSTS, DNSSEC, CAA, SPF, DMARC) probed 2026-07-26
   type: DomainSecurity
   url: security/reia-domain-security.yml
 - group: company
@@ -60,43 +69,43 @@ common:
   type: About
   url: https://www.reia.com.au/who-we-are
 - group: other
-  title: ''
+  title: REIA member, affiliate, partner and alliance network
   type: Network
   url: https://www.reia.com.au/our-network
 - group: build
-  title: ''
+  title: REIA National Principles of Conduct
   type: CodeOfConduct
   url: https://www.reia.com.au/conduct
 - group: auth
-  title: ''
+  title: REIA Associate (AREI) and Fellow accreditation
   type: Certification
   url: https://www.reia.com.au/accredit
 - group: other
-  title: ''
+  title: REIA research - Housing Affordability Report and Real Estate Market Facts
   type: Research
   url: https://www.reia.com.au/research
 - group: commercial
-  title: ''
+  title: Housing Affordability Report (HAR) subscriptions and datasets
   type: Pricing
   url: https://www.reia.com.au/research/har
 - group: commercial
-  title: ''
+  title: Real Estate Market Facts (REMF) subscriptions and datasets
   type: Pricing
   url: https://www.reia.com.au/research/remf
 - group: other
-  title: ''
+  title: REIA standalone research reports (free PDFs)
   type: Reports
   url: https://www.reia.com.au/standalone-research
 - group: other
-  title: ''
+  title: REIA submissions to government (free PDFs)
   type: Policy
   url: https://www.reia.com.au/submissions
 - group: auth
-  title: ''
+  title: AML/CTF Tranche 2 obligations for real estate professionals from 1 July 2026
   type: Compliance
   url: https://www.reia.com.au/aml-ctf
 - group: other
-  title: ''
+  title: Residential energy efficiency - Home Energy Ratings Disclosure Framework and NatHERS
   type: Policy
   url: https://www.reia.com.au/residential-energy-efficiency
 - group: company
@@ -108,23 +117,23 @@ common:
   type: Media
   url: https://www.reia.com.au/media-contact
 - group: other
-  title: ''
+  title: Australasian Auctioneering Championships (AUSTROS)
   type: Events
   url: https://www.reia.com.au/austros
 - group: other
-  title: ''
+  title: National Awards for Excellence (NAFE)
   type: Events
   url: https://www.reia.com.au/nafe
 - group: other
-  title: ''
+  title: Subscriber account sign-in (report and dataset portal, not a developer portal)
   type: SignIn
   url: https://www.reia.com.au/sign-in
 - group: start
-  title: ''
+  title: Create a REIA subscriber account (report and dataset purchase, not developer onboarding)
   type: SignUp
   url: https://www.reia.com.au/create-account
 - group: commercial
-  title: ''
+  title: REIA Website Terms and Conditions
   type: TermsOfService
   url: https://www.reia.com.au/create-account
 - group: commercial
@@ -141,12 +150,12 @@ common:
   url: https://www.reia.com.au/contact-us
 - group: agent
   href: https://artifacts.apis.io/reia/well-known/reia-well-known.yml
-  title: ''
+  title: /.well-known/ discovery probe - no documents served (recorded absence)
   type: WellKnownProbe
   url: well-known/reia-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/reia/llms/reia-llms.txt
-  title: ''
+  title: llms.txt for the REIA public estate (generated from this index)
   type: LLMsTxt
   url: llms/reia-llms.txt
 - group: company
@@ -193,22 +202,22 @@ network: true
 overview: 'Real Estate Institute of Australia is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Australia, Industry Body, Standards, and Membership.
 
 
-  Real Estate Institute of Australia''s developer surface includes pricing, product news, signup flow, and 29 more developer resources.'
-random_paper: 25
+  Real Estate Institute of Australia''s developer surface includes pricing, product news, signup flow, and 30 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 16.4
+  composite: 16.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 0.05
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 15.4
       weight: 0.15
     base: 16.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.41
+    uncapped: 16.82
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -216,7 +225,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 55.3
     contract_governance: 0.0
@@ -238,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -251,7 +260,7 @@ security:
 - kind: domain-security
   name: Real Estate Institute of Australia Domain Security
   slug: reia-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: reia
 tags:
 - Real Estate

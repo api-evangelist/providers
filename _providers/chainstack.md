@@ -25,30 +25,34 @@ agent_readiness:
     auth_clarity: served
     cli: na
     consent_identity: signal
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-12-12'
+  score: 40.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 463
   human_in_the_loop: 0
@@ -974,6 +978,32 @@ apis:
   baseurl_source: declared
   description: The Blocks Info API from Chainstack — 13 operation(s) for blocks info.
   name: Chainstack Blocks Info API
+  phrasing_intents:
+  - id: eth_blockNumber
+    intent: Get the current block number
+    question: What is the latest block number on Arbitrum?
+  - id: getBlockByHash
+    intent: Get a block by its hash
+    question: How do I read the full contents of a block given its hash?
+  - id: getBlockByNumber
+    intent: Get an Arbitrum block by its number
+    question: Can I fetch a full Arbitrum block by its height or a tag like latest?
+  - id: getBlockTransactionCountByHash
+    intent: Count transactions in a block by hash
+    question: How many transactions are in a block with a given hash?
+  - id: getBlockTransactionCountByNumber
+    intent: Count the transactions in a block
+    question: How many transactions are in a given block on Arbitrum?
+  - id: newBlockFilter
+    intent: Create a block filter
+    question: How do I set up a filter that fires for every new block?
+  - id: getBlockReceipts
+    intent: Get receipts for all transactions in a block
+    question: How do I get the receipts for every transaction in a block?
+  - id: getHeaderByHash
+    intent: Get a block header by hash
+    question: How do I fetch just the header of a block by its hash?
+  phrasing_ops: 13
   slug: chainstack-blocks-info-api
 - baseURL: https://api.chainstack.com
   baseurl_source: declared
@@ -1144,6 +1174,32 @@ apis:
   baseurl_source: declared
   description: The Transaction Info API from Chainstack — 14 operation(s) for transaction info.
   name: Chainstack Transaction Info API
+  phrasing_intents:
+  - id: getTransactionByBlockHashAndIndex
+    intent: Get a transaction by block hash and index
+    question: How do I look up a transaction when I only know the block hash and its index?
+  - id: getTransactionByBlockNumberAndIndex
+    intent: Look up a transaction by block number and index
+    question: Can I fetch an Arbitrum transaction using a block number and its position in that block?
+  - id: getTransactionByHash
+    intent: Get a transaction by its hash
+    question: How do I look up a transaction when I already have its hash?
+  - id: getTransactionReceipt
+    intent: Get a transaction receipt
+    question: How do I check whether a transaction was mined and what its status was?
+  - id: simulateV1
+    intent: Simulate a transaction call
+    question: How do I simulate a transaction call before sending it?
+  - id: getBlockReceipts
+    intent: Get all receipts for a block
+    question: How do I get every transaction receipt from a single block?
+  - id: newPendingTransactionFilter
+    intent: Watch pending transactions
+    question: How do I set up a filter that notifies me of transactions waiting in the pending queue?
+  - id: getRawTransactionByBlockHashAndIndex
+    intent: Get a raw transaction by block hash and index
+    question: How do I fetch the raw RLP-encoded transaction from a block hash and index?
+  phrasing_ops: 14
   slug: chainstack-transaction-info-api
 artifact_total: 202
 asyncapis:
@@ -1523,7 +1579,7 @@ common:
   url: plans/chainstack-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/chainstack/capabilities/chainstack-capability-edges.yml
-  title: ''
+  title: Chainstack Business Capability Map
   type: CapabilityMap
   url: capabilities/chainstack-capability-edges.yml
 - group: build
@@ -1571,135 +1627,135 @@ common:
   type: YouTube
   url: https://www.youtube.com/@Chainstack
 - group: company
-  title: ''
+  title: Chainstack
   type: Website
   url: https://chainstack.com
 - group: start
-  title: ''
+  title: Chainstack Developer Portal
   type: Portal
   url: https://docs.chainstack.com
 - group: docs
-  title: ''
+  title: Platform API Reference
   type: Documentation
   url: https://docs.chainstack.com/reference/platform-api-getting-started
 - group: docs
-  title: ''
+  title: RPC API Reference
   type: Documentation
   url: https://docs.chainstack.com/reference/getting-started
 - group: operate
-  title: ''
+  title: Limits and Quotas
   type: RateLimits
   url: https://docs.chainstack.com/docs/about-limits
 - group: docs
-  title: ''
+  title: Billing and Compute Units
   type: Documentation
   url: https://docs.chainstack.com/docs/about-billing
 - group: docs
-  title: ''
+  title: Pricing Documentation
   type: Documentation
   url: https://docs.chainstack.com/docs/pricing
 - group: commercial
-  title: ''
+  title: Chainstack Pricing
   type: Pricing
   url: https://chainstack.com/pricing/
 - group: other
-  title: ''
+  title: Chainstack Faucet
   type: Faucet
   url: https://faucet.chainstack.com/
 - group: operate
-  title: ''
+  title: Chainstack Support
   type: Support
   url: https://support.chainstack.com
 - group: other
-  title: ''
+  title: Chainstack Ideas
   type: Feedback
   url: https://ideas.chainstack.com/
 - group: company
-  title: ''
+  title: Chainstack Blog
   type: Blog
   url: https://chainstack.com/blog/
 - group: operate
-  title: ''
+  title: Chainstack Changelog
   type: ChangeLog
   url: https://chainstack.com/changelog/
 - group: operate
-  title: ''
+  title: Chainstack Status
   type: StatusPage
   url: https://chainstack.status.io
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://chainstack.com/terms-of-service/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://chainstack.com/privacy-policy/
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://chainstack.com/security/
 - group: other
-  title: ''
+  title: Chainstack Developer Portal (Source)
   type: Source
   url: https://github.com/chainstack/dev-portal
 - group: other
-  title: ''
+  title: Chainstack Erigon Fork
   type: Source
   url: https://github.com/chainstack/erigon
 - group: other
-  title: ''
+  title: Chainstack BSC Erigon
   type: Source
   url: https://github.com/chainstack/bsc-erigon
 - group: other
-  title: ''
+  title: Chainstack Optimism Erigon
   type: Source
   url: https://github.com/chainstack/op-erigon
 - group: build
-  title: ''
+  title: Solana Prometheus Exporter
   type: Tools
   url: https://github.com/chainstack/solana-exporter
 - group: build
-  title: ''
+  title: Solana RPC Ruby Client
   type: SDKs
   url: https://github.com/chainstack/solana-rpc-ruby
 - group: build
-  title: ''
+  title: MultiChain Python CLI Wrapper
   type: SDKs
   url: https://github.com/chainstack/multichaincli
 - group: build
-  title: ''
+  title: Bitcoin Python JSON-RPC Wrapper
   type: SDKs
   url: https://github.com/chainstack/bitcoincli
 - group: build
-  title: ''
+  title: web3.py Quorum Extension
   type: SDKs
   url: https://github.com/chainstack/web3quorum
 - group: build
-  title: ''
+  title: Terraform Module for RKE2 on OpenStack
   type: Tools
   url: https://github.com/chainstack/terraform-openstack-rke2
 - group: other
-  title: ''
+  title: Global Nodes Product
   type: Product
   url: https://chainstack.com/products/global-nodes/
 - group: other
-  title: ''
+  title: Dedicated Nodes Product
   type: Product
   url: https://chainstack.com/products/dedicated-nodes/
 - group: other
-  title: ''
+  title: Unlimited Nodes Product
   type: Product
   url: https://chainstack.com/products/unlimited-nodes/
 - group: other
-  title: ''
+  title: Trader Nodes Product
   type: Product
   url: https://chainstack.com/products/trader-nodes/
 - group: other
-  title: ''
+  title: Yellowstone gRPC for Solana
   type: Product
   url: https://chainstack.com/products/yellowstone-grpc/
 - group: docs
-  title: ''
+  title: Supported Protocols
   type: Documentation
   url: https://chainstack.com/build-better/
 - group: design
@@ -1795,7 +1851,7 @@ plans:
 - name: Chainstack Price Estimates
   plan_count: 0
   slug: chainstack-price-estimates
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 10
   name: Chainstack Rate Limits
@@ -1838,14 +1894,14 @@ rules:
   slug: chainstack-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1855,7 +1911,7 @@ score:
       weight: 0.1
     base: 59.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.1
+    uncapped: 61.34
   coverage:
     artifact_dirs: 38
     catalog_earned: 73.0
@@ -1863,7 +1919,7 @@ score:
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.0
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -1877,7 +1933,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.1
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1893,10 +1949,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

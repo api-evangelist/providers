@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -63,12 +67,7 @@ apis:
   description: The Load Balancers API from Azure Load Balancer — 20 operation(s) for load balancers.
   name: Azure Load Balancer Load Balancers API
   slug: microsoft-azure-load-balancer-load-balancers-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Operations operations
-  name: Azure Load Balancer Operations API
-  slug: microsoft-azure-load-balancer-operations-api
-artifact_total: 37
+artifact_total: 36
 collections:
 - collection_type: open
   name: Azure Load Balancer REST Load Balancers API
@@ -216,7 +215,7 @@ common:
   url: finops/microsoft-azure-load-balancer-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-load-balancer/capabilities/microsoft-azure-load-balancer-capability-edges.yml
-  title: ''
+  title: Azure Load Balancer Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-load-balancer-capability-edges.yml
 - group: company
@@ -357,7 +356,7 @@ modified: '2026-05-19'
 name: Azure Load Balancer
 nav: Providers
 network: true
-overview: 'Azure Load Balancer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Load Balancers API and Operations API. Tagged areas include Microsoft Azure, High Availability, Layer 4, Load Balancing, and Networks.
+overview: 'Azure Load Balancer publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Load Balancers API. Tagged areas include Microsoft Azure, High Availability, Layer 4, Load Balancing, and Networks.
 
 
   The Azure Load Balancer catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -368,7 +367,7 @@ plans:
 - name: Azure Load Balancer Plans Pricing
   plan_count: 7
   slug: microsoft-azure-load-balancer-plans-pricing
-random_paper: 24
+random_paper: 28
 rate_limits:
 - limit_count: 6
   name: Azure Load Balancer Rate Limits
@@ -393,14 +392,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 70.9
+  composite: 71.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -410,15 +409,15 @@ score:
       weight: 0.1
     base: 64.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.86
+    uncapped: 70.98
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
@@ -426,7 +425,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 85.7
     operational_transparency: 78.6
-  previous_composite: 70.7
+  previous_composite: 70.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -434,16 +433,16 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 1
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

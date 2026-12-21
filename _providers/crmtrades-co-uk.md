@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/crmtrades-co-uk/capabilities/crmtrades-co-uk-capability-edges.yml
-  title: ''
+  title: CRM for Trades Business Capability Map
   type: CapabilityMap
   url: capabilities/crmtrades-co-uk-capability-edges.yml
 - group: agent
@@ -151,7 +151,7 @@ overview: 'CRM for Trades publishes 1 API contract, indexed on the [APIs.io](htt
 
 
   CRM for Trades'' developer surface includes authentication and 20 more developer resources.'
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 89

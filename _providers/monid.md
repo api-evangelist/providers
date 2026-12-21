@@ -22,7 +22,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: half
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.7
-  scored_at: '2026-12-12'
+  score: 58.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 4
@@ -326,7 +330,7 @@ common:
   url: https://monid.ai/rss.xml
 - group: other
   href: https://artifacts.apis.io/monid/capabilities/monid-capability-edges.yml
-  title: ''
+  title: Monid Business Capability Map
   type: CapabilityMap
   url: capabilities/monid-capability-edges.yml
 - group: agent
@@ -453,7 +457,7 @@ common:
   type: PrivacyPolicy
   url: https://monid.ai/legal/privacy
 - group: operate
-  title: ''
+  title: Monid community Discord
   type: Support
   url: https://discord.gg/rQzztcgJV8
 - group: commercial
@@ -482,23 +486,23 @@ common:
   type: DataLicense
   url: data-license/monid-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/monid-ai/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/monid-ai/monid
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/monid-ai/hermes-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/monid-ai/plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/monid-ai/cursor-plugin
 created: '2026-07-23'
@@ -661,7 +665,7 @@ plans:
 - name: Monid Plans Pricing
   plan_count: 1
   slug: monid-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Monid Rate Limits
@@ -686,14 +690,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.4
+  composite: 61.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -703,9 +707,9 @@ score:
       weight: 0.1
     base: 60.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.43
+    uncapped: 61.53
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 48
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
@@ -726,7 +730,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 61.3
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -742,9 +746,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

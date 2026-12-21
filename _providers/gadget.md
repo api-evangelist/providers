@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Auto‑generated API for a Gadget app, allowing GraphQL, JavaScript, or React calls to backend actions.
@@ -199,7 +203,7 @@ common:
   type: DataLicense
   url: data-license/gadget-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gadget-inc/skills
 coverage:
@@ -252,7 +256,7 @@ overview: 'Gadget is listed with 5 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Gadget''s developer surface includes getting-started guide, changelog, API reference, documentation, support, engineering blog, pricing, and 24 more developer resources.'
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -268,18 +272,18 @@ rules:
   slug: gadget-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 37.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: 0.05
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 15.4
       weight: 0.15
     base: 36.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.62
+    uncapped: 37.02
   coverage:
     artifact_dirs: 25
     catalog_earned: 52.0
@@ -287,7 +291,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.4
   facets:
     access_clarity: 51.1
     contract_governance: 19.7
@@ -301,7 +305,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.6
+  previous_composite: 36.6
   provenance:
     conformance: derived
     contracts:
@@ -315,9 +319,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

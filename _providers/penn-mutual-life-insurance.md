@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -67,6 +71,10 @@ common:
   title: ''
   type: Website
   url: https://www.pennmutual.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.pennmutual.com/integrations
 created: '2026-03-24'
 description: Penn Mutual Life Insurance is a mutual life insurance company providing life insurance, annuities, and investment products to individuals and businesses. No public APIs have been documented at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/penn-mutual-life-insurance.png
@@ -92,21 +100,21 @@ press:
 - date: ''
   title: 'Future of Life Insurance: AI, Service Innovation & Client ...'
   url: https://www.youtube.com/watch?v=TgrIYJFyZ34
-random_paper: 12
+random_paper: 16
 score:
   band: minimal
   composite: 4.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.92
+      contribution: -0.84
       facet: regulatory
       mean: 16.6
-      score: 10.5
+      score: 11.0
       weight: 0.15
     base: 5.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.25
+    uncapped: 4.33
   coverage:
     artifact_dirs: 6
     catalog_earned: 22.0
@@ -129,9 +137,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 10.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

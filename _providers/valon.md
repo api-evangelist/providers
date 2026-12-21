@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -58,102 +62,102 @@ common:
   type: DomainSecurity
   url: security/valon-domain-security.yml
 - group: company
-  title: ''
+  title: Valon Website
   type: Website
   url: https://valon.com
 - group: start
-  title: ''
+  title: Gestalt Developer Portal
   type: DeveloperPortal
   url: https://gestaltd.ai
 - group: docs
-  title: ''
+  title: Gestalt Documentation
   type: Documentation
   url: https://gestaltd.ai
 - group: docs
-  title: ''
+  title: Gestalt HTTP API Reference
   type: APIReference
   url: https://gestaltd.ai/reference/http-api
 - group: start
-  title: ''
+  title: Gestalt Getting Started
   type: GettingStarted
   url: https://gestaltd.ai/getting-started
 - group: build
-  title: ''
+  title: Valon Technologies on GitHub
   type: GitHubOrganization
   url: https://github.com/valon-technologies
 - group: company
-  title: ''
+  title: Valon Blog
   type: Blog
   url: https://valon.com/blog/
 - group: operate
-  title: ''
+  title: Valon Help Center
   type: Support
   url: https://help.valon.com/hc/en-us
 - group: commercial
-  title: ''
+  title: Terms and Conditions
   type: TermsOfService
   url: https://valon.com/terms-and-conditions
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://valon.com/privacy-policy
 - group: build
   href: https://artifacts.apis.io/valon/packages/valon-packages.yml
-  title: ''
+  title: Gestalt Packages and SDKs
   type: Packages
   url: packages/valon-packages.yml
 - group: build
   href: https://artifacts.apis.io/valon/packages/valon-packages.yml
-  title: ''
+  title: Gestalt SDKs
   type: SDKs
   url: packages/valon-packages.yml
 - group: agent
   href: https://artifacts.apis.io/valon/mcp/valon-mcp.yml
-  title: ''
+  title: Gestalt MCP Server (self-hosted)
   type: MCPServer
   url: mcp/valon-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/valon/authentication/valon-authentication.yml
-  title: ''
+  title: Authentication Profile
   type: Authentication
   url: authentication/valon-authentication.yml
 - group: design
   href: https://artifacts.apis.io/valon/conventions/valon-conventions.yml
-  title: ''
+  title: API Conventions
   type: Conventions
   url: conventions/valon-conventions.yml
 - group: design
   href: https://artifacts.apis.io/valon/conformance/valon-conformance.yml
-  title: ''
+  title: Standards Conformance
   type: Conformance
   url: conformance/valon-conformance.yml
 - group: build
   href: https://artifacts.apis.io/valon/cli/valon-cli.yml
-  title: ''
+  title: Gestalt CLI
   type: CLI
   url: cli/valon-cli.yml
 - group: operate
   href: https://artifacts.apis.io/valon/changelog/valon-changelog.yml
-  title: ''
+  title: Gestalt Changelog
   type: ChangeLog
   url: changelog/valon-changelog.yml
 - group: design
   href: https://artifacts.apis.io/valon/lifecycle/valon-lifecycle.yml
-  title: ''
+  title: Lifecycle
   type: Lifecycle
   url: lifecycle/valon-lifecycle.yml
 - group: agent
   href: https://artifacts.apis.io/valon/llms/valon-llms.txt
-  title: ''
+  title: LLMs.txt
   type: LLMsTxt
   url: llms/valon-llms.txt
 - group: other
   href: https://artifacts.apis.io/valon/grpc/valon-grpc.yml
-  title: ''
+  title: Gestalt Protocol Definitions
   type: Protobuf
   url: grpc/valon-grpc.yml
 - group: auth
-  title: ''
+  title: SOC 2 Compliance (Security page)
   type: Compliance
   url: https://valon.com/security/
 - group: commercial
@@ -182,7 +186,7 @@ common:
   type: DataLicense
   url: data-license/valon-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/valon-technologies/mine-best-practices
 created: '2026-07-17'
@@ -201,21 +205,21 @@ overview: 'Valon is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   Valon''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 23 more developer resources.'
-random_paper: 12
+random_paper: 24
 score:
   band: developing
-  composite: 43.3
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.11
       facet: regulatory
       mean: 16.6
-      score: 21.1
+      score: 24.0
       weight: 0.15
     base: 42.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.35
+    uncapped: 43.78
   coverage:
     artifact_dirs: 24
     catalog_earned: 27.0
@@ -223,7 +227,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.5
   facets:
     access_clarity: 46.8
     contract_governance: 18.2
@@ -236,7 +240,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 41.9
+  previous_composite: 43.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -245,9 +249,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

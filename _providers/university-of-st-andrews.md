@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: 'OAI-PMH 2.0 endpoint for the DSpace-based St Andrews Research Repository, the University''s open-access repository of theses, articles and other research outputs. Verified live on 2026-09-01: verb=Iden'
@@ -73,23 +77,23 @@ common:
   type: Website
   url: https://www.st-andrews.ac.uk/
 - group: other
-  title: ''
+  title: St Andrews Research Repository (DSpace)
   type: ResearchRepository
   url: https://research-repository.st-andrews.ac.uk/
 - group: other
-  title: ''
+  title: St Andrews Research Portal
   type: ResearchRepository
   url: https://research-portal.st-andrews.ac.uk/
 - group: other
-  title: ''
+  title: University of St Andrews Shibboleth IdP metadata
   type: IdentityFederation
   url: https://login.st-andrews.ac.uk/idp/shibboleth
 - group: other
-  title: ''
+  title: UK Access Management Federation aggregate (carries entity uk000278)
   type: IdentityFederation
   url: http://metadata.ukfederation.org.uk/ukfederation-metadata.xml
 - group: other
-  title: ''
+  title: University of St Andrews Research Computing
   type: ResearchComputing
   url: https://github.com/StAResComp
 - group: build
@@ -97,15 +101,15 @@ common:
   type: GitHubOrganization
   url: https://github.com/StAResComp
 - group: learn
-  title: ''
+  title: St Andrews web timetables (Scientia Publish - SPA, no API)
   type: CourseCatalog
   url: https://timetables.st-andrews.ac.uk/
 - group: other
-  title: ''
+  title: Use of generative AI (LLM) - information security policy
   type: AIPolicy
   url: https://www.st-andrews.ac.uk/policy/information-governance-and-management-information-security/use-of-generative-ai---llm.pdf
 - group: other
-  title: ''
+  title: Generative AI FAQs - student guidance on good academic practice
   type: AIPolicy
   url: https://www.st-andrews.ac.uk/policy/academic-policies-assessment-examination-and-award-good-academic-practice/generative-ai-faqs-students-guidance.pdf
 - group: operate
@@ -113,7 +117,7 @@ common:
   type: Status
   url: https://status.st-andrews.ac.uk/
 - group: company
-  title: ''
+  title: St Andrews Open Research
   type: Blog
   url: https://openresearch.wp.st-andrews.ac.uk/
 - group: company
@@ -138,7 +142,7 @@ common:
   url: https://www.linkedin.com/school/university-of-st-andrews/
 - group: design
   href: https://artifacts.apis.io/university-of-st-andrews/conformance/university-of-st-andrews-education-standards.yml
-  title: ''
+  title: Education-regime domain standard conformance
   type: Conformance
   url: conformance/university-of-st-andrews-education-standards.yml
 - group: auth
@@ -282,7 +286,7 @@ plans:
 - name: University of St Andrews Plans Pricing
   plan_count: 2
   slug: university-of-st-andrews-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: University of St Andrews Rate Limits
@@ -293,14 +297,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.1
+      contribution: 2.16
       facet: regulatory
       mean: 18.4
-      score: 32.4
+      score: 32.8
       weight: 0.15
     base: 22.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.65
+    uncapped: 24.71
   coverage:
     artifact_dirs: 14
     catalog_earned: 39.0
@@ -332,9 +336,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

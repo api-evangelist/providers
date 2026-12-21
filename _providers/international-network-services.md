@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Lucent
   type: ParentCompany
   url: https://apis.io/providers/lucent/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: International Network Services
 nav: Providers
 network: true
 overview: International Network Services is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Networking, Network Consulting, Network Security, and Enterprise IT.
-random_paper: 0
+random_paper: 16
 slug: international-network-services
 tags:
 - Company

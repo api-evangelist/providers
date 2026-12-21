@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -64,36 +68,80 @@ apis:
   baseurl_source: contract
   description: The Check coverage API from Paack — 1 operation(s) for check coverage.
   name: Paack Check coverage API
+  phrasing_intents:
+  - id: coverage
+    intent: Check whether a postcode is covered
+    question: Is a given postcode covered by Paack?
+  phrasing_ops: 1
   slug: paack-check-coverage-api
 - baseURL: https://api.paack.io/v3
   baseurl_source: contract
   description: The Generate labels API from Paack — 1 operation(s) for generate labels.
   name: Paack Generate labels API
+  phrasing_intents:
+  - id: CreateLabelRequestPDF
+    intent: Generate labels for an order
+    question: How do I generate shipping labels for an order?
+  phrasing_ops: 1
   slug: paack-generate-labels-api
 - baseURL: https://paack-hq-production.eu.auth0.com/oauth
   baseurl_source: contract
   description: The Get access token API from Paack — 1 operation(s) for get access token.
   name: Paack Get access token API
+  phrasing_intents:
+  - id: token
+    intent: Get an access token for Paack APIs
+    question: How do I get an access token to call the Paack APIs?
+  phrasing_ops: 1
   slug: paack-get-access-token-api
 - baseURL: https://api.paack.app
   baseurl_source: declared
   description: The Manage orders API from Paack — 2 operation(s) for manage orders.
   name: Paack Manage orders API
+  phrasing_intents:
+  - id: orders
+    intent: Create a delivery order
+    question: How do I create a new delivery order for a customer?
+  - id: orders-get
+    intent: Get an order's details
+    question: What is the status of a specific order?
+  - id: orders-put
+    intent: Update an order's details
+    question: Can I change the expected delivery time of an order?
+  - id: orders-delete
+    intent: Cancel an order
+    question: How do I cancel an order that hasn't been delivered yet?
+  phrasing_ops: 4
   slug: paack-manage-orders-api
 - baseURL: https://api.paack.app
   baseurl_source: declared
   description: The Retrieve delivery proof API from Paack — 1 operation(s) for retrieve delivery proof.
   name: Paack Retrieve delivery proof API
+  phrasing_intents:
+  - id: delivery-verifications
+    intent: Get proof of delivery for an order
+    question: How do I get the proof of delivery for an order?
+  phrasing_ops: 1
   slug: paack-retrieve-delivery-proof-api
 - baseURL: https://tracking.paack.io
   baseurl_source: contract
   description: The Retrieve events history API from Paack — 1 operation(s) for retrieve events history.
   name: Paack Retrieve events history API
+  phrasing_intents:
+  - id: list-events
+    intent: List tracking events for orders
+    question: What tracking events happened for a set of orders?
+  phrasing_ops: 1
   slug: paack-retrieve-events-history-api
 - baseURL: https://tracking.paack.io
   baseurl_source: contract
   description: The Retrieve last event API from Paack — 1 operation(s) for retrieve last event.
   name: Paack Retrieve last event API
+  phrasing_intents:
+  - id: get-events
+    intent: Get the latest tracking event for orders
+    question: What was the most recent tracking event for my orders?
+  phrasing_ops: 1
   slug: paack-retrieve-last-event-api
 artifact_total: 20
 asyncapis:
@@ -103,7 +151,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/paack/capabilities/paack-capability-edges.yml
-  title: ''
+  title: Paack Business Capability Map
   type: CapabilityMap
   url: capabilities/paack-capability-edges.yml
 - group: agent
@@ -318,7 +366,7 @@ overview: 'Paack publishes 6 API contracts, indexed on the [APIs.io](https://api
 
 
   Paack''s developer surface includes authentication, changelog, sandbox, developer portal, documentation, API reference, getting-started guide, and 31 more developer resources.'
-random_paper: 8
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -334,14 +382,14 @@ rules:
   slug: paack-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -351,15 +399,15 @@ score:
       weight: 0.1
     base: 47.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.89
+    uncapped: 50.4
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.5
   facets:
     access_clarity: 29.8
     contract_governance: 35.6
@@ -379,7 +427,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.1
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -394,9 +442,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

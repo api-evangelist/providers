@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Direct REST access to Synthefy's foundation models for multivariate time-series forecasting (Migas-1.0), with automatic timestamp/value/metadata handling and exogenous covariate context. Called via th
@@ -180,25 +184,25 @@ overview: 'Synthefy is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
 
   Synthefy''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 18 more developer resources.'
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Synthefy Rate Limits
   slug: synthefy-rate-limits
 score:
   band: thin
-  composite: 31.5
+  composite: 31.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.05
+      contribution: 0.21
       facet: regulatory
       mean: 17.9
-      score: 18.2
+      score: 19.3
       weight: 0.15
     base: 31.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.5
+    uncapped: 31.67
   coverage:
     artifact_dirs: 18
     catalog_earned: 45.0
@@ -206,7 +210,7 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
@@ -214,7 +218,7 @@ score:
     developer_ergonomics: 61.6
     discoverability: 73.2
     operational_transparency: 38.1
-  previous_composite: 31.8
+  previous_composite: 31.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -223,9 +227,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

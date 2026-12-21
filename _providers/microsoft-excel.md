@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 919
   human_in_the_loop: 0
@@ -57,7 +61,7 @@ agentic_access:
   operation_count: 1788
   slug: microsoft-excel-agentic-access
   summary_line: 1788 operations · 919 acting
-api_count: 2
+api_count: 1
 apis:
 - description: Office Add-ins API for building custom functionality within Excel using JavaScript and TypeScript.
   name: Excel JavaScript API
@@ -69,6 +73,32 @@ apis:
   baseurl_source: declared
   description: The drives.drive.Actions API from Microsoft Excel — 135 operation(s) for drives.drive.actions.
   name: Microsoft Excel Drives.drive.Actions API
+  phrasing_intents:
+  - id: drives.drive.items.driveItem.workbook.names.workbookNamedItem.range.clear
+    intent: Clear the cells of a named range
+    question: How do I clear the values from a named range in an Excel workbook?
+  - id: drives.drive.items.driveItem.workbook.names.workbookNamedItem.range.delete
+    intent: Delete cells of a named range
+    question: How do I delete the cells of a named range in an Excel workbook?
+  - id: drives.drive.items.driveItem.workbook.names.workbookNamedItem.range.insert
+    intent: Insert cells into a named range
+    question: How do I insert new cells into a named range?
+  - id: drives.drive.items.driveItem.workbook.names.workbookNamedItem.range.merge
+    intent: Merge cells of a named range
+    question: How do I merge the cells of a named range?
+  - id: drives.drive.items.driveItem.workbook.names.workbookNamedItem.range.unmerge
+    intent: Unmerge cells of a named range
+    question: How do I unmerge cells that were merged in a named range?
+  - id: drives.drive.items.driveItem.workbook.tables.workbookTable.columns.workbookTableColumn.dataBodyRange.clear
+    intent: Clear the data body of a table column
+    question: How do I clear the data cells of a table column?
+  - id: drives.drive.items.driveItem.workbook.tables.workbookTable.columns.workbookTableColumn.dataBodyRange.delete
+    intent: Delete the data body of a table column
+    question: How do I delete the data cells of a table column?
+  - id: drives.drive.items.driveItem.workbook.tables.workbookTable.columns.workbookTableColumn.dataBodyRange.insert
+    intent: Insert into the data body of a table column
+    question: How do I insert cells into the data body of a table column?
+  phrasing_ops: 135
   slug: microsoft-excel-drives-drive-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -80,51 +110,6 @@ apis:
   description: The drives.driveItem API from Microsoft Excel — 711 operation(s) for drives.driveitem.
   name: Microsoft Excel Drives.drive Item API
   slug: microsoft-excel-drives-driveitem-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing charts within worksheets.
-  name: Microsoft Excel Charts API
-  slug: microsoft-excel-charts-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Workbook function operations.
-  name: Microsoft Excel Functions API
-  slug: microsoft-excel-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing named ranges and values.
-  name: Microsoft Excel Named Items API
-  slug: microsoft-excel-named-items-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for reading and writing cell ranges.
-  name: Microsoft Excel Ranges API
-  slug: microsoft-excel-ranges-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Workbook session management operations.
-  name: Microsoft Excel Sessions API
-  slug: microsoft-excel-sessions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing table columns.
-  name: Microsoft Excel Table Columns API
-  slug: microsoft-excel-table-columns-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing table row data.
-  name: Microsoft Excel Table Rows API
-  slug: microsoft-excel-table-rows-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing tables within worksheets.
-  name: Microsoft Excel Tables API
-  slug: microsoft-excel-tables-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing worksheets within a workbook.
-  name: Microsoft Excel Worksheets API
-  slug: microsoft-excel-worksheets-api
 arazzos:
 - description: Resolve a table on a worksheet, confirm its column shape, append a row, and read it back.
   name: Microsoft Excel Append a Row to a Table
@@ -162,7 +147,7 @@ arazzos:
 - description: Create a temporary worksheet, read it, rename and reposition it, then delete it.
   name: Microsoft Excel Scratch Worksheet Lifecycle
   slug: microsoft-excel-worksheet-lifecycle-workflow
-artifact_total: 100
+artifact_total: 95
 collections:
 - collection_type: postman
   name: Microsoft Graph Excel Charts API
@@ -455,62 +440,62 @@ common:
   url: https://github.com/OfficeDev
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-append-table-row-workflow.yml
-  title: ''
+  title: Microsoft Excel Append a Row to a Table
   type: Arazzo
   url: arazzo/microsoft-excel-append-table-row-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-build-chart-from-range-workflow.yml
-  title: ''
+  title: Microsoft Excel Build a Chart from a Data Range
   type: Arazzo
   url: arazzo/microsoft-excel-build-chart-from-range-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-convert-table-to-range-workflow.yml
-  title: ''
+  title: Microsoft Excel Flatten a Table into a Plain Range
   type: Arazzo
   url: arazzo/microsoft-excel-convert-table-to-range-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-create-worksheet-seed-data-workflow.yml
-  title: ''
+  title: Microsoft Excel Create a Worksheet and Seed It with Data
   type: Arazzo
   url: arazzo/microsoft-excel-create-worksheet-seed-data-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-discover-workbook-structure-workflow.yml
-  title: ''
+  title: Microsoft Excel Discover Workbook Structure
   type: Arazzo
   url: arazzo/microsoft-excel-discover-workbook-structure-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-named-range-write-workflow.yml
-  title: ''
+  title: Microsoft Excel Write Through a Named Range
   type: Arazzo
   url: arazzo/microsoft-excel-named-range-write-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-prepare-table-report-workflow.yml
-  title: ''
+  title: Microsoft Excel Sort, Filter, and Total a Table for Reporting
   type: Arazzo
   url: arazzo/microsoft-excel-prepare-table-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-prune-table-row-workflow.yml
-  title: ''
+  title: Microsoft Excel Delete a Table Row by Index
   type: Arazzo
   url: arazzo/microsoft-excel-prune-table-row-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-session-range-update-workflow.yml
-  title: ''
+  title: Microsoft Excel Read, Write, and Verify a Cell Range
   type: Arazzo
   url: arazzo/microsoft-excel-session-range-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-table-column-lifecycle-workflow.yml
-  title: ''
+  title: Microsoft Excel Add and Retire a Table Column
   type: Arazzo
   url: arazzo/microsoft-excel-table-column-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-workbook-function-calc-workflow.yml
-  title: ''
+  title: Microsoft Excel Calculate with a Workbook Function and Write the Result
   type: Arazzo
   url: arazzo/microsoft-excel-workbook-function-calc-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-excel/arazzo/microsoft-excel-worksheet-lifecycle-workflow.yml
-  title: ''
+  title: Microsoft Excel Scratch Worksheet Lifecycle
   type: Arazzo
   url: arazzo/microsoft-excel-worksheet-lifecycle-workflow.yml
 - group: design
@@ -523,6 +508,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/microsoft-excel-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: commercial
   href: https://artifacts.apis.io/microsoft-excel/terms/microsoft-excel-terms-of-service.yml
   title: ''
@@ -599,6 +588,15 @@ finops:
   slug: microsoft-excel-finops
   template: false
 image: https://learn.microsoft.com/en-us/graph/images/excel-logo.png
+integrations:
+- description: Automate Excel workflows using Power Automate connectors.
+  name: Microsoft Power Automate
+- description: Access and modify Excel files stored in SharePoint sites.
+  name: SharePoint
+- description: Work with Excel workbooks stored in OneDrive for Business.
+  name: OneDrive
+- description: Share and collaborate on Excel workbooks within Teams.
+  name: Microsoft Teams
 json_schemas:
 - name: Chart
   property_count: 6
@@ -681,18 +679,18 @@ modified: '2026-06-20'
 name: Microsoft Excel
 nav: Providers
 network: true
-overview: 'Microsoft Excel publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Drives.drive.Actions API, Drives.drive.Functions API, Drives.drive Item API, and 11 more. Tagged areas include Automation, Data Analysis, Microsoft, Microsoft 365, and Office.
+overview: 'Microsoft Excel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Drives.drive.Actions API, Drives.drive.Functions API, Drives.drive Item API, and 2 more. Tagged areas include Automation, Data Analysis, Microsoft, Microsoft 365, and Office.
 
 
   The Microsoft Excel catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Excel''s developer surface includes getting-started guide, documentation, authentication, changelog, CLI, sandbox, support, and 63 more developer resources.'
+  Microsoft Excel''s developer surface includes getting-started guide, documentation, authentication, changelog, CLI, sandbox, support, and 64 more developer resources.'
 plans:
 - name: Microsoft Excel Plans Pricing
   plan_count: 5
   slug: microsoft-excel-plans-pricing
-random_paper: 16
+random_paper: 36
 rate_limits:
 - limit_count: 3
   name: Microsoft Excel Rate Limits
@@ -740,14 +738,14 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: strong
-  composite: 54.3
+  composite: 63.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -755,33 +753,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.54
+    base: 59.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.33
+    uncapped: 63.35
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 9.1
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 30.6
-    developer_ergonomics: 75.0
+    contract_quality: 63.8
+    developer_ergonomics: 78.0
     discoverability: 58.9
     operational_transparency: 54.8
-  previous_composite: 56.6
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 10
-      marker_coverage: 76.9
-      total: 13
+      derived: 0
+      marker_coverage: 0.0
+      total: 3
     mcp: derived
     skills: derived
   regulatory:
@@ -789,10 +787,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

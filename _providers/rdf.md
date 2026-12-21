@@ -12,63 +12,63 @@ api_count: 0
 artifact_total: 9
 common:
 - group: docs
-  title: ''
+  title: RDF Triple Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-schema/rdf-triple.json
 - group: docs
-  title: ''
+  title: RDF Graph Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-schema/rdf-graph.json
 - group: docs
-  title: ''
+  title: RDF Dataset Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-schema/rdf-dataset.json
 - group: design
-  title: ''
+  title: RDF Triple Structure
   type: JSONStructure
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-structure/rdf-triple-structure.json
 - group: design
-  title: ''
+  title: RDF Graph Structure
   type: JSONStructure
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-structure/rdf-graph-structure.json
 - group: design
-  title: ''
+  title: RDF JSON-LD Context
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/json-ld/rdf-context.jsonld
 - group: build
-  title: ''
+  title: RDF Triple Example
   type: Examples
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/examples/rdf-triple-example.json
 - group: build
-  title: ''
+  title: RDF Graph Example
   type: Examples
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/examples/rdf-graph-example.json
 - group: design
-  title: ''
+  title: RDF Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/rdf/refs/heads/main/vocabulary/rdf-vocabulary.yml
 - group: docs
-  title: ''
+  title: RDF 1.1 Concepts and Abstract Syntax
   type: Specification
   url: https://www.w3.org/TR/rdf11-concepts/
 - group: docs
-  title: ''
+  title: RDF 1.2 Concepts and Abstract Data Model
   type: Specification
   url: https://www.w3.org/TR/rdf12-concepts/
 - group: docs
-  title: ''
+  title: SPARQL 1.1 Query Language
   type: Specification
   url: https://www.w3.org/TR/sparql11-query/
 - group: docs
-  title: ''
+  title: JSON-LD 1.1
   type: Specification
   url: https://www.w3.org/TR/json-ld11/
 - group: docs
-  title: ''
+  title: W3C RDF Working Group
   type: Documentation
   url: https://www.w3.org/groups/wg/rdf-star/
 - group: build
-  title: ''
+  title: W3C RDF Working Group GitHub
   type: GitHub
   url: https://github.com/w3c/rdf-star-wg
 created: '2025-01-01'
@@ -115,7 +115,7 @@ overview: 'RDF is profiled on the [APIs.io](https://apis.io/) network. Tagged ar
 
 
   RDF''s developer surface includes code examples, documentation, GitHub presence, and 12 more developer resources.'
-random_paper: 8
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 6

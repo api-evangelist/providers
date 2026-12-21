@@ -21,7 +21,7 @@ agent_readiness:
     agent_card: false
     agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
     cli: half
     consent_identity: signal
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.8
-  scored_at: '2026-12-12'
+  score: 72.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -309,6 +313,23 @@ apis:
   baseurl_source: declared
   description: The X402 API from CoinGecko, for x402.
   name: CoinGecko X402 API
+  phrasing_intents:
+  - id: onchain_simple_token_price
+    intent: Get onchain DEX prices for tokens
+    question: How do I get the price and market data for a token on a DEX like Uniswap or Raydium?
+  - id: onchain_search_pools
+    intent: Search onchain DEX pools by address or name
+    question: How do I find the DEX pools a token trades on by its contract address?
+  - id: onchain_network_trending_pools
+    intent: Get trending onchain DEX pools
+    question: Which DEX pools are trending on a network right now?
+  - id: onchain_token_data_by_address
+    intent: Get onchain price and liquidity for a token
+    question: What is the latest price and liquidity of a token on a DEX?
+  - id: simple_price_show
+    intent: Get CoinGecko prices for coins
+    question: How do I get the current price of Bitcoin and Ethereum in USD?
+  phrasing_ops: 5
   slug: coingecko-x402-api
 - baseURL: https://api.coingecko.com/api/v3
   baseurl_source: declared
@@ -793,7 +814,7 @@ common:
   url: https://docs.coingecko.com/changelog
 - group: other
   href: https://artifacts.apis.io/coingecko/capabilities/coingecko-capability-edges.yml
-  title: ''
+  title: CoinGecko Business Capability Map
   type: CapabilityMap
   url: capabilities/coingecko-capability-edges.yml
 - group: commercial
@@ -918,7 +939,7 @@ common:
   type: Eligibility
   url: eligibility/coingecko-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/coingecko/skills
 created: '2026-03-20'
@@ -1123,7 +1144,7 @@ plans:
 - name: CoinGecko Price Estimates
   plan_count: 0
   slug: coingecko-price-estimates
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 9
   name: CoinGecko Rate Limits
@@ -1166,26 +1187,26 @@ rules:
   slug: coingecko-rules
 score:
   band: strong
-  composite: 63.8
+  composite: 64.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.83
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 26.1
       weight: 0.15
     base: 63.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.76
+    uncapped: 64.21
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.4
+  delta: 0.4
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
@@ -1199,7 +1220,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.4
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1215,10 +1236,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 26.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

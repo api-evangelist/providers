@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 67.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -480,7 +484,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/cyclecalcs/capabilities/cyclecalcs-capability-edges.yml
-  title: ''
+  title: CycleCalcs Business Capability Map
   type: CapabilityMap
   url: capabilities/cyclecalcs-capability-edges.yml
 - group: commercial
@@ -538,31 +542,31 @@ common:
   type: Authentication
   url: authentication/cyclecalcs-authentication.yml
 - group: start
-  title: ''
+  title: Build with CycleCalcs
   type: DeveloperPortal
   url: https://www.cyclecalcs.com/api.html
 - group: docs
-  title: ''
+  title: Endpoint reference
   type: Documentation
   url: https://www.cyclecalcs.com/api/reference.html
 - group: docs
-  title: ''
+  title: Endpoint reference
   type: APIReference
   url: https://www.cyclecalcs.com/api/reference.html
 - group: start
-  title: ''
+  title: Start here — a first request you can paste into a terminal
   type: GettingStarted
   url: https://www.cyclecalcs.com/api.html
 - group: operate
-  title: ''
+  title: About and contact
   type: Support
   url: https://www.cyclecalcs.com/about.html
 - group: commercial
-  title: ''
+  title: Plans on RapidAPI
   type: Pricing
   url: https://rapidapi.com/info-8KZIhinZ9/api/cyclecalcs-astronomy-api3
 - group: start
-  title: ''
+  title: RapidAPI subscription (the only signup that exists; Basic needs none)
   type: SignUp
   url: https://rapidapi.com/info-8KZIhinZ9/api/cyclecalcs-astronomy-api3
 - group: commercial
@@ -574,11 +578,11 @@ common:
   type: PrivacyPolicy
   url: https://www.cyclecalcs.com/privacy.html
 - group: operate
-  title: ''
+  title: Live status board (UptimeRobot, off the provider's own infrastructure)
   type: StatusPage
   url: https://stats.uptimerobot.com/b2ue50rVZI
 - group: operate
-  title: ''
+  title: Versioning and deprecation policy
   type: Deprecation
   url: https://www.cyclecalcs.com/api/versioning.html
 - group: design
@@ -593,12 +597,12 @@ common:
   url: conventions/cyclecalcs-conventions.yml
 - group: design
   href: https://artifacts.apis.io/cyclecalcs/conventions/cyclecalcs-conventions.yml
-  title: ''
+  title: Retry and determinism contract (all 29 operations are safe GETs, byte-deterministic, ETag/304)
   type: Idempotency
   url: conventions/cyclecalcs-conventions.yml
 - group: design
   href: https://artifacts.apis.io/cyclecalcs/errors/cyclecalcs-problem-types.yml
-  title: ''
+  title: RFC 9457 problem types (117 registered codes)
   type: ErrorCatalog
   url: errors/cyclecalcs-problem-types.yml
 - group: design
@@ -612,17 +616,17 @@ common:
   type: WellKnown
   url: well-known/cyclecalcs-well-known.yml
 - group: other
-  title: ''
+  title: RFC 9727 api-catalog linkset
   type: APICatalog
   url: https://www.cyclecalcs.com/.well-known/api-catalog
 - group: build
   href: https://artifacts.apis.io/cyclecalcs/packages/cyclecalcs-packages.yml
-  title: ''
+  title: Client-library survey (no first-party SDKs published)
   type: Packages
   url: packages/cyclecalcs-packages.yml
 - group: design
   href: https://artifacts.apis.io/cyclecalcs/vocabulary/cyclecalcs-vocabulary.yml
-  title: ''
+  title: Published controlled vocabulary (40 enumerated sets, live at /v2/enums)
   type: Vocabulary
   url: vocabulary/cyclecalcs-vocabulary.yml
 - group: design
@@ -632,12 +636,12 @@ common:
   url: data-model/cyclecalcs-data-model.yml
 - group: start
   href: https://artifacts.apis.io/cyclecalcs/sandbox/cyclecalcs-sandbox.yml
-  title: ''
+  title: Keyless production tier and the in-browser request runner
   type: Sandbox
   url: sandbox/cyclecalcs-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/cyclecalcs/components/cyclecalcs-components.yml
-  title: ''
+  title: Embeddable sky widgets
   type: Components
   url: components/cyclecalcs-components.yml
 - group: operate
@@ -652,32 +656,32 @@ common:
   url: plans/cyclecalcs-plans.yml
 - group: build
   href: https://artifacts.apis.io/cyclecalcs/examples/_index.yml
-  title: ''
+  title: Live response captures from the spec's executable examples
   type: Examples
   url: examples/_index.yml
 - group: agent
   href: https://artifacts.apis.io/cyclecalcs/llms/cyclecalcs-llms.txt
-  title: ''
+  title: Site llms.txt (harvested verbatim)
   type: LLMsTxt
   url: llms/cyclecalcs-llms.txt
 - group: agent
   href: https://artifacts.apis.io/cyclecalcs/skills/_index.yml
-  title: ''
+  title: Packaged Agent Skills for the CycleCalcs API
   type: AgentSkill
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/cyclecalcs/arazzo/cyclecalcs-tonights-sky.yml
-  title: ''
+  title: Tonight's sky for a place
   type: Arazzo
   url: arazzo/cyclecalcs-tonights-sky.yml
 - group: design
   href: https://artifacts.apis.io/cyclecalcs/arazzo/cyclecalcs-eclipse-visibility.yml
-  title: ''
+  title: Is the next eclipse visible from here
   type: Arazzo
   url: arazzo/cyclecalcs-eclipse-visibility.yml
 - group: design
   href: https://artifacts.apis.io/cyclecalcs/arazzo/cyclecalcs-sun-moon-calendar.yml
-  title: ''
+  title: Build a sun and moon calendar for a location
   type: Arazzo
   url: arazzo/cyclecalcs-sun-moon-calendar.yml
 - group: commercial
@@ -793,7 +797,7 @@ plans:
 - name: CycleCalcs Price Estimates
   plan_count: 0
   slug: cyclecalcs-price-estimates
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 15
   name: CycleCalcs Rate Limits
@@ -813,18 +817,18 @@ rules:
   slug: cyclecalcs-rules
 score:
   band: exemplar
-  composite: 74.3
+  composite: 74.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
     base: 73.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.33
+    uncapped: 74.84
   coverage:
     artifact_dirs: 45
     catalog_earned: 86.9
@@ -832,7 +836,7 @@ score:
     catalog_gap: 28.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.5
   facets:
     access_clarity: 80.9
     contract_governance: 47.0
@@ -840,7 +844,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 91.7
     operational_transparency: 69.0
-  previous_composite: 74.6
+  previous_composite: 74.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -856,9 +860,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

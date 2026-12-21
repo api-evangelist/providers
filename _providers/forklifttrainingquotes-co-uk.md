@@ -146,7 +146,7 @@ overview: 'Forklift Training Quotes publishes 1 API contract, indexed on the [AP
 
 
   Forklift Training Quotes'' developer surface includes authentication and 19 more developer resources.'
-random_paper: 10
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 89

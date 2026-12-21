@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
@@ -340,7 +344,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/cdr-energy/capabilities/cdr-energy-capability-edges.yml
-  title: ''
+  title: Consumer Data Right (Energy) Business Capability Map
   type: CapabilityMap
   url: capabilities/cdr-energy-capability-edges.yml
 - group: other
@@ -456,7 +460,7 @@ common:
   type: Lifecycle
   url: lifecycle/cdr-energy-lifecycle.yml
 - group: operate
-  title: ''
+  title: Mandated per-data-holder /discovery/status and /discovery/outages endpoints
   type: StatusPage
   url: https://consumerdatastandardsaustralia.github.io/standards/#cdr-common-api-schemas
 - group: operate
@@ -517,7 +521,7 @@ common:
   url: well-known/cdr-energy-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/cdr-energy/mcp/cdr-energy-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface derived from OpenAPI (no published server)
   type: X-MCPServerCandidate
   url: mcp/cdr-energy-mcp.yml
 - group: agent
@@ -597,7 +601,7 @@ overview: 'Consumer Data Right (Energy) publishes 6 API contracts, indexed on th
 
 
   Consumer Data Right (Energy)''s developer surface includes documentation, API reference, authentication, sandbox, support, engineering blog, changelog, and 43 more developer resources.'
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 6
   name: Consumer Data Right (Energy) Rate Limits
@@ -622,14 +626,14 @@ scopes:
   summary_line: 15 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 58.2
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.8
+      contribution: 2.32
       facet: regulatory
       mean: 13.2
-      score: 38.5
+      score: 28.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -639,7 +643,7 @@ score:
       weight: 0.1
     base: 55.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.19
+    uncapped: 56.72
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.5
@@ -647,7 +651,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -1.5
   facets:
     access_clarity: 6.4
     contract_governance: 31.8
@@ -662,7 +666,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 58.1
+  previous_composite: 58.2
   provenance:
     conformance: first-party
     contracts:
@@ -677,9 +681,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 38.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

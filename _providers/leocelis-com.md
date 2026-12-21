@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -93,23 +97,23 @@ name: Leo Celis
 nav: Providers
 network: true
 overview: Leo Celis is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Technology, Artificial Intelligence, Entrepreneurship, Writing, and In the Valley.
-random_paper: 8
+random_paper: 12
 score:
   band: minimal
   composite: 5.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.73
+      contribution: -1.76
       facet: regulatory
       mean: 15.1
-      score: 3.6
+      score: 3.4
       weight: 0.15
     base: 7.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.42
+    uncapped: 5.39
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -137,9 +141,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

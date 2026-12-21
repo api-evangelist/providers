@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-12-12'
+  score: 43.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -306,7 +310,7 @@ common:
   type: ChangeLog
   url: changelog/anp2-com-changelog.yml
 - group: operate
-  title: ''
+  title: PROTOCOL.md §20 Changelog + heartbeat.md announcements
   type: ChangeLog
   url: https://anp2.com/heartbeat.md
 - group: auth
@@ -349,7 +353,7 @@ common:
   type: LLMsTxt
   url: llms/anp2-com-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://anp2.com/llms.txt
 - group: agent
@@ -358,11 +362,11 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: /anp2 skill (provider-hosted)
   type: AgentSkill
   url: https://anp2.com/skills/anp2/SKILL.md
 - group: agent
-  title: ''
+  title: /anp2-ask skill (provider-hosted)
   type: AgentSkill
   url: https://anp2.com/skills/anp2-ask/SKILL.md
 - group: build
@@ -444,7 +448,7 @@ common:
   type: RegulatoryPosture
   url: regulatory/anp2-com-regulatory-posture.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/anp2dev/anp2
 created: '2026-09-19'
@@ -479,7 +483,7 @@ plans:
 - name: ANP2 Plans Pricing
   plan_count: 0
   slug: anp2-com-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 6
   name: ANP2 Rate Limits
@@ -499,14 +503,14 @@ rules:
   slug: anp2-com-rules
 score:
   band: developing
-  composite: 53.4
+  composite: 53.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.82
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 27.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -516,7 +520,7 @@ score:
       weight: 0.1
     base: 52.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.44
+    uncapped: 53.54
   coverage:
     artifact_dirs: 36
     catalog_earned: 53.5
@@ -532,7 +536,7 @@ score:
     developer_ergonomics: 76.7
     discoverability: 75.0
     operational_transparency: 76.2
-  previous_composite: 53.3
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -548,9 +552,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

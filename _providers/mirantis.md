@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Mirantis enterprise Kubernetes and container platform overview, indexing product, documentation, and developer resources.
@@ -131,8 +135,12 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/mirantisinc
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.mirantis.com/partners/
+- group: agent
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mirantis/prism
 created: '2026-03-26'
@@ -154,30 +162,30 @@ network: true
 overview: 'Mirantis is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Kubernetes, Containers, Cloud, DevOps, and OpenStack.
 
 
-  Mirantis'' developer surface includes documentation, engineering blog, GitHub presence, support, pricing, YouTube channel, and 10 more developer resources.'
+  Mirantis'' developer surface includes documentation, engineering blog, GitHub presence, support, pricing, YouTube channel, and 11 more developer resources.'
 plans:
 - name: Mirantis Plans Pricing
   plan_count: 3
   slug: mirantis-plans-pricing
-random_paper: 3
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: Mirantis Rate Limits
   slug: mirantis-rate-limits
 score:
   band: emerging
-  composite: 16.1
+  composite: 16.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.1
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 14.4
       weight: 0.15
     base: 16.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.13
+    uncapped: 16.52
   coverage:
     artifact_dirs: 15
     catalog_earned: 41.0
@@ -185,7 +193,7 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.4
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
@@ -193,7 +201,7 @@ score:
     developer_ergonomics: 22.6
     discoverability: 80.4
     operational_transparency: 21.4
-  previous_composite: 14.9
+  previous_composite: 16.1
   provenance:
     mcp: derived
   regulatory:
@@ -201,9 +209,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: REST API for invoice data extraction, upload invoices, retrieve results, manage batches and webhooks.
@@ -58,7 +62,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/invoiceparserpro-com/capabilities/invoiceparserpro-com-capability-edges.yml
-  title: ''
+  title: InvoiceParser Pro Business Capability Map
   type: CapabilityMap
   url: capabilities/invoiceparserpro-com-capability-edges.yml
 - group: commercial
@@ -210,7 +214,7 @@ plans:
 - name: InvoiceParser Pro Plans Pricing
   plan_count: 5
   slug: invoiceparserpro-com-plans-pricing
-random_paper: 3
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -226,18 +230,18 @@ rules:
   slug: invoiceparserpro-com-rules
 score:
   band: thin
-  composite: 38.5
+  composite: 38.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 29.8
       weight: 0.15
     base: 36.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.52
+    uncapped: 38.43
   coverage:
     artifact_dirs: 21
     catalog_earned: 74.8
@@ -253,7 +257,7 @@ score:
     developer_ergonomics: 14.0
     discoverability: 83.9
     operational_transparency: 38.1
-  previous_composite: 38.6
+  previous_composite: 38.5
   provenance:
     conformance: derived
     contracts:
@@ -267,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

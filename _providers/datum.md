@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-12-12'
+  score: 28.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Kubernetes-style declarative control-plane API for managing Datum Cloud resources — projects, domains, DNS zones and record sets, gateways, HTTPProxies, HTTPRoutes, traffic protection policies (WAF), '
@@ -184,31 +188,31 @@ common:
   type: DomainSecurity
   url: security/datum-domain-security.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datum-cloud/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datum-cloud/compute
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datum-cloud/network-services-operator
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datum-cloud/dns
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datum-cloud/datum-mcp
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.datum.net/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://datum.net/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -239,7 +243,7 @@ plans:
 - name: Datum Plans Pricing
   plan_count: 15
   slug: datum-plans-pricing
-random_paper: 7
+random_paper: 19
 scopes:
 - name: Datum Scopes
   scope_count: 6
@@ -247,26 +251,26 @@ scopes:
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 39.6
+  composite: 39.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: 0.76
       facet: regulatory
       mean: 15.1
-      score: 19.1
+      score: 20.2
       weight: 0.15
     base: 39.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.64
+    uncapped: 39.81
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -274,7 +278,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 85.0
     operational_transparency: 28.6
-  previous_composite: 39.5
+  previous_composite: 39.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -284,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

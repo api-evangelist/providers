@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -270,7 +274,7 @@ common:
   url: vendors/optus-vendors.yml
 - group: other
   href: https://artifacts.apis.io/optus/capabilities/optus-capability-edges.yml
-  title: ''
+  title: Optus Business Capability Map
   type: CapabilityMap
   url: capabilities/optus-capability-edges.yml
 - group: agent
@@ -424,6 +428,10 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/optus-agentic-access.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://sms.optus.com.au/docs/en/integrations/business-integrations/
 - group: company
   title: ''
   type: LinkedIn
@@ -507,7 +515,7 @@ overview: 'Optus publishes 4 API contracts, indexed on the [APIs.io](https://api
   The Optus catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Optus'' developer surface includes sandbox, documentation, API reference, getting-started guide, signup flow, support, authentication, and 42 more developer resources.'
+  Optus'' developer surface includes sandbox, documentation, API reference, getting-started guide, signup flow, support, authentication, and 43 more developer resources.'
 plans:
 - name: Optus Plans Pricing
   plan_count: 2
@@ -532,14 +540,14 @@ rules:
   slug: optus-rules
 score:
   band: strong
-  composite: 64.1
+  composite: 62.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.06
+      contribution: 1.65
       facet: regulatory
       mean: 20.4
-      score: 40.8
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -549,7 +557,7 @@ score:
       weight: 0.1
     base: 61.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.06
+    uncapped: 62.65
   coverage:
     artifact_dirs: 41
     catalog_earned: 76.8
@@ -557,7 +565,7 @@ score:
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: -1.4
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
@@ -572,7 +580,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 62.2
+  previous_composite: 64.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -588,9 +596,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 40.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

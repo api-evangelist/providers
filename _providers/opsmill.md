@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-12-12'
+  score: 33.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -64,76 +68,208 @@ apis:
   baseurl_source: declared
   description: The Artifact API from OpsMill — 2 operation(s) for artifact.
   name: OpsMill Artifact API
+  phrasing_intents:
+  - id: get_artifact_api_artifact__artifact_id__get
+    intent: Get an artifact
+    question: How do I fetch a generated artifact by its ID?
+  - id: generate_artifact_api_artifact_generate__artifact_definition_id__post
+    intent: Generate an artifact from a definition
+    question: How do I generate a new artifact from an artifact definition?
+  phrasing_ops: 2
   slug: opsmill-artifact-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Auth API from OpsMill — 4 operation(s) for auth.
   name: OpsMill Auth API
+  phrasing_intents:
+  - id: login_user_api_auth_login_post
+    intent: Log in a user with a username and password
+    question: How do I log in to the API with my username and password?
+  - id: refresh_jwt_token_api_auth_refresh_post
+    intent: Refresh a JWT access token
+    question: How do I get a new access token when my JWT expires?
+  - id: logout_api_auth_logout_post
+    intent: Log out the current user
+    question: How do I end my session and log out?
+  - id: login_ldap_api_auth_ldap_login_post
+    intent: Log in a user with LDAP credentials
+    question: How do I log in to the API using my LDAP account?
+  phrasing_ops: 4
   slug: opsmill-auth-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Config API from OpsMill — 1 operation(s) for config.
   name: OpsMill Config API
+  phrasing_intents:
+  - id: get_config_api_config_get
+    intent: Get the configuration
+    question: What configuration is currently loaded?
+  phrasing_ops: 1
   slug: opsmill-config-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Diff API from OpsMill — 2 operation(s) for diff.
   name: OpsMill Diff API
+  phrasing_intents:
+  - id: get_diff_files_api_diff_files_get
+    intent: Get files changed between commits
+    question: Which files changed between two commits?
+  - id: get_diff_artifacts_api_diff_artifacts_get
+    intent: Get artifacts changed between commits
+    question: Which artifacts changed between two commits?
+  phrasing_ops: 2
   slug: opsmill-diff-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The File API from OpsMill — 1 operation(s) for file.
   name: OpsMill File API
+  phrasing_intents:
+  - id: get_file_api_file__repository_id___file_path__get
+    intent: Get a file from a git repository
+    question: How do I read a file from a git repository at a specific commit?
+  phrasing_ops: 1
   slug: opsmill-file-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Info API from OpsMill — 1 operation(s) for info.
   name: OpsMill Info API
+  phrasing_intents:
+  - id: get_info_api_info_get
+    intent: Get the Info API version and details
+    question: Which version of the Info API is running?
+  phrasing_ops: 1
   slug: opsmill-info-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Menu API from OpsMill — 1 operation(s) for menu.
   name: OpsMill Menu API
+  phrasing_intents:
+  - id: get_menu_api_menu_get
+    intent: Get the menu
+    question: What does the menu look like right now?
+  phrasing_ops: 1
   slug: opsmill-menu-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Oidc API from OpsMill — 2 operation(s) for oidc.
   name: OpsMill Oidc API
+  phrasing_intents:
+  - id: authorize_api_oidc__provider_name__authorize_get
+    intent: Start an OIDC login for a provider
+    question: How do I send a user to an identity provider's login page?
+  - id: token_api_oidc__provider_name__token_get
+    intent: Exchange an OIDC authorization code for a token
+    question: How do I turn an authorization code into an access token?
+  phrasing_ops: 2
   slug: opsmill-oidc-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Query API from OpsMill — 1 operation(s) for query.
   name: OpsMill Query API
+  phrasing_intents:
+  - id: graphql_query_post_api_query__query_id__post
+    intent: Run a stored GraphQL query with variables
+    question: How do I run a stored GraphQL query with variables?
+  - id: graphql_query_get_api_query__query_id__get
+    intent: Run a stored GraphQL query
+    question: How do I run a stored GraphQL query by its ID?
+  phrasing_ops: 2
   slug: opsmill-query-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Schema API from OpsMill — 6 operation(s) for schema.
   name: OpsMill Schema API
+  phrasing_intents:
+  - id: get_schema_api_schema_get
+    intent: Get the full schema
+    question: What does the full schema look like?
+  - id: get_schema_summary_api_schema_summary_get
+    intent: Summarize the schema
+    question: Can I get a quick summary of the schema?
+  - id: get_schema_by_kind_api_schema__schema_kind__get
+    intent: Get a schema kind
+    question: What fields does a given schema kind have?
+  - id: get_json_schema_by_kind_api_schema_json_schema__schema_kind__get
+    intent: Get a JSON Schema for a kind
+    question: Can I get the JSON Schema for a schema kind?
+  - id: load_schema_api_schema_load_post
+    intent: Load schema definitions
+    question: How do I load new schema definitions into a branch?
+  - id: check_schema_api_schema_check_post
+    intent: Check schema definitions
+    question: Can I validate schema definitions before loading them?
+  phrasing_ops: 6
   slug: opsmill-schema-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Schema.graphql API from OpsMill — 1 operation(s) for schema.graphql.
   name: OpsMill Schema.graphql API
+  phrasing_intents:
+  - id: get_graphql_schema_schema_graphql_get
+    intent: Get the GraphQL schema
+    question: Where do I get the GraphQL schema for InfraHub?
+  phrasing_ops: 1
   slug: opsmill-schema-graphql-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Storage API from OpsMill — 6 operation(s) for storage.
   name: OpsMill Storage API
+  phrasing_intents:
+  - id: download_file_object_by_hfid_api_storage_files_by_hfid__kind__get
+    intent: Download a file by its HFID
+    question: How do I download a file when I only know its human-friendly ID?
+  - id: download_file_object_by_storage_id_api_storage_files_by_storage_id__storage_id__get
+    intent: Download a file by its storage ID
+    question: How do I fetch a file from storage using its storage ID?
+  - id: download_file_object_api_storage_files__node_id__get
+    intent: Download a file by its UUID
+    question: Can I download a file using its UUID?
+  - id: get_file_api_storage_object__identifier__get
+    intent: Get a file by its storage identifier
+    question: How do I look up a file using its storage identifier?
+  - id: upload_content_api_storage_upload_content_post
+    intent: Upload raw file content
+    question: How do I upload raw bytes to storage without a file?
+  - id: upload_file_api_storage_upload_file_post
+    intent: Upload a file
+    question: How do I upload an actual file to storage?
+  phrasing_ops: 6
   slug: opsmill-storage-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Telemetry API from OpsMill — 1 operation(s) for telemetry.
   name: OpsMill Telemetry API
+  phrasing_intents:
+  - id: get_telemetry_snapshots_api_telemetry_snapshots_get
+    intent: List telemetry snapshots
+    question: Can I see telemetry snapshots from a specific time range?
+  phrasing_ops: 1
   slug: opsmill-telemetry-api
 - baseURL: https://sandbox.infrahub.app/api
   baseurl_source: declared
   description: The Transform API from OpsMill — 2 operation(s) for transform.
   name: OpsMill Transform API
+  phrasing_intents:
+  - id: transform_python_api_transform_python__transform_id__get
+    intent: Render a Jinja2 template
+    question: How do I render a Jinja2 template with a transform?
+  - id: transform_jinja2_api_transform_jinja2__transform_id__get
+    intent: Render a Jinja2 transform by ID or name
+    question: What does a Jinja2 transform produce when I run it by its ID or name in Infrahub?
+  phrasing_ops: 2
   slug: opsmill-transform-api
 - baseURL: https://sandbox.infrahub.app/graphql
   baseurl_source: declared
   description: The Oauth2 API from OpsMill — 2 operation(s) for oauth2.
   name: OpsMill Oauth2 API
+  phrasing_intents:
+  - id: authorize_api_oauth2__provider_name__authorize_get
+    intent: Start OAuth2 authorization for a provider
+    question: How do I begin the OAuth2 login flow for a social provider?
+  - id: token_api_oauth2__provider_name__token_get
+    intent: Exchange an OAuth2 authorization code for a token
+    question: How do I turn an OAuth2 authorization code into a token?
+  phrasing_ops: 2
   slug: opsmill-oauth2-api
 artifact_total: 39
 collections:
@@ -330,19 +466,19 @@ common:
   type: DataProcessing
   url: privacy/opsmill-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/opsmill/infrahub-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/opsmill/infrahub-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/opsmill/nornir-infrahub
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/opsmill/infrahub-solution-ai-dc
 created: '2026-07-17'
@@ -379,7 +515,7 @@ plans:
 - name: OpsMill Price Estimates
   plan_count: 0
   slug: opsmill-price-estimates
-random_paper: 12
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -399,10 +535,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -412,15 +548,15 @@ score:
       weight: 0.1
     base: 53.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.12
+    uncapped: 53.14
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
@@ -428,7 +564,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 71.7
     operational_transparency: 19.0
-  previous_composite: 53.0
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,9 +580,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 64.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 102
   human_in_the_loop: 3
@@ -245,9 +249,14 @@ collections:
   name: SageOx Admin Users API
   slug: open-sageox-users-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/sageox/security/sageox-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/sageox-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/sageox/capabilities/sageox-capability-edges.yml
-  title: ''
+  title: Sageox Business Capability Map
   type: CapabilityMap
   url: capabilities/sageox-capability-edges.yml
 - group: agent
@@ -267,7 +276,7 @@ common:
   url: overlays/sageox-openapi-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/sageox/a2a/sageox-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/sageox-a2a.yml
 created: '2026-07-17'
@@ -285,7 +294,7 @@ overview: 'Sageox publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   The Sageox catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 3
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -306,14 +315,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.2
+  composite: 28.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.29
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -321,9 +330,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 22.71
+    base: 22.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.21
+    uncapped: 28.43
   coverage:
     artifact_dirs: 25
     catalog_earned: 19.5
@@ -331,11 +340,11 @@ score:
     catalog_gap: 95.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 58.0
+    contract_quality: 58.1
     developer_ergonomics: 11.0
     discoverability: 38.3
     operational_transparency: 0.0
@@ -345,7 +354,7 @@ score:
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-  previous_composite: 26.4
+  previous_composite: 28.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,9 +370,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The University of Tokyo operates three SAML 2.0 entities registered in GakuNin, Japan's academic access federation — two Shibboleth Identity Providers (the central UTokyo IdP at gidp.adm.u-tokyo.ac.jp
@@ -120,7 +124,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/school/university-of-tokyo/
 - group: commercial
-  title: ''
+  title: Reuse conditions of the General Library, The University of Tokyo
   type: License
   url: https://www.lib.u-tokyo.ac.jp/ja/library/general/reuse
 - group: other
@@ -311,7 +315,7 @@ plans:
 - name: University of Tokyo Plans Pricing
   plan_count: 2
   slug: university-of-tokyo-plans-pricing
-random_paper: 3
+random_paper: 31
 rate_limits:
 - limit_count: 4
   name: University of Tokyo Rate Limits
@@ -330,18 +334,18 @@ rules:
   slug: university-of-tokyo-harvest-rules
 score:
   band: developing
-  composite: 47.6
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 2.79
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 37.0
       weight: 0.15
     base: 46.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.57
+    uncapped: 48.86
   coverage:
     artifact_dirs: 30
     catalog_earned: 70.8
@@ -349,7 +353,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 1.3
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
@@ -370,7 +374,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.9
+  previous_composite: 47.6
   provenance:
     conformance: first-party
     contracts:
@@ -383,9 +387,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -400,7 +404,7 @@ security:
 - kind: domain-security
   name: University of Tokyo Domain Security
   slug: university-of-tokyo-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-tokyo
 tags:
 - University

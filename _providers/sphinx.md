@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -178,21 +182,21 @@ overview: 'Sphinx is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Sphinx''s developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, CLI, authentication, and 18 more developer resources.'
-random_paper: 22
+random_paper: 26
 score:
   band: thin
-  composite: 26.2
+  composite: 26.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 19.5
       weight: 0.15
     base: 25.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.18
+    uncapped: 26.51
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -208,7 +212,7 @@ score:
     developer_ergonomics: 51.2
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 25.9
+  previous_composite: 26.2
   provenance:
     mcp: first-party
   regulatory:
@@ -216,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

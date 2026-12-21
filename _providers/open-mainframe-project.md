@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 12
 apis:
 - description: Zowe is an open source software framework that delivers modern interfaces to interact with z/OS, including a CLI, a web UI (Application Framework), and REST APIs (API Mediation Layer) for jobs, datase
@@ -112,7 +116,7 @@ common:
   type: ContributionGuide
   url: https://github.com/openmainframeproject/feilong/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/openmainframeproject/feilong/blob/master/LICENSE
 - group: auth
@@ -167,19 +171,19 @@ common:
   type: DataLicense
   url: data-license/open-mainframe-project-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zopencommunity/zopenskillsport
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zopencommunity/ai-porting
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.openmainframeproject.org/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://openmainframeproject.org/.well-known/agent-skills/index.json
 created: '2026-03-16'
@@ -206,21 +210,21 @@ plans:
 - name: Open Mainframe Project Plans Pricing
   plan_count: 3
   slug: open-mainframe-project-plans-pricing
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Open Mainframe Project Rate Limits
   slug: open-mainframe-project-rate-limits
 score:
   band: emerging
-  composite: 14.4
+  composite: 14.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.76
+      contribution: -2.59
       facet: regulatory
       mean: 18.4
-      score: 0.0
+      score: 1.1
       weight: 0.15
     - against: base
       contribution: 2.54
@@ -229,7 +233,7 @@ score:
       weight: 0.1
     base: 14.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.42
+    uncapped: 14.59
   coverage:
     artifact_dirs: 11
     catalog_earned: 41.0
@@ -237,7 +241,7 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.2
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
@@ -248,16 +252,16 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 13.3
+  previous_composite: 14.4
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

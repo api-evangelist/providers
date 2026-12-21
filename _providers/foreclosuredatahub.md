@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public REST API for property feeds, trustee sales, sheriff sales, tax sales, tax delinquency and early filings.
@@ -61,7 +65,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/foreclosuredatahub/capabilities/foreclosuredatahub-capability-edges.yml
-  title: ''
+  title: Foreclosure Data Hub API Business Capability Map
   type: CapabilityMap
   url: capabilities/foreclosuredatahub-capability-edges.yml
 - group: operate
@@ -212,7 +216,7 @@ plans:
 - name: Foreclosure Data Hub API Plans Pricing
   plan_count: 1
   slug: foreclosuredatahub-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 8
   name: Foreclosure Data Hub API Rate Limits
@@ -232,26 +236,26 @@ rules:
   slug: foreclosuredatahub-rules
 score:
   band: thin
-  composite: 38.1
+  composite: 38.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 37.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.12
+    uncapped: 38.3
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 66.8
     catalog_earned_first_party: 20.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
@@ -265,7 +269,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.3
+  previous_composite: 38.1
   provenance:
     conformance: derived
     contracts:
@@ -279,9 +283,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The REST API behind the tvScientific Campaign Management UI, named by tvScientific's own status page as the "Campaign Management API" component running at api.tvscientific.app. Two major versions serv
@@ -69,19 +73,19 @@ common:
   type: Blog
   url: https://www.tvscientific.com/insight
 - group: start
-  title: ''
+  title: tvScientific Academy
   type: GettingStarted
   url: https://www.tvscientific.com/academy
 - group: operate
-  title: ''
+  title: Contact
   type: Support
   url: https://www.tvscientific.com/contact
 - group: operate
-  title: ''
+  title: Help center (customer login required)
   type: HelpCenter
   url: https://help.tvscientific.com/
 - group: start
-  title: ''
+  title: Campaign Management UI
   type: Login
   url: https://tvscientific.app
 - group: build
@@ -94,12 +98,16 @@ common:
   url: https://status.tvscientific.com/
 - group: design
   href: https://artifacts.apis.io/tvscientific/lifecycle/tvscientific-lifecycle.yml
-  title: ''
+  title: Lifecycle, versioning and status
   type: Lifecycle
   url: lifecycle/tvscientific-lifecycle.yml
+- group: build
+  title: Partner and measurement integrations
+  type: Integrations
+  url: https://www.tvscientific.com/integrations
 - group: design
   href: https://artifacts.apis.io/tvscientific/components/tvscientific-components.yml
-  title: ''
+  title: Universal Site Pixel
   type: Components
   url: components/tvscientific-components.yml
 - group: build
@@ -118,7 +126,7 @@ common:
   type: LLMsTxt
   url: llms/tvscientific-llms.txt
 - group: commercial
-  title: ''
+  title: Platform Master Agreement
   type: TermsOfService
   url: https://www.tvscientific.com/platform-master-agreement-demand
 - group: commercial
@@ -131,7 +139,7 @@ common:
   url: https://trust.tvscientific.com/
 - group: auth
   href: https://artifacts.apis.io/tvscientific/security/tvscientific-trust-center.yml
-  title: ''
+  title: Trust Center artifact
   type: TrustCenter
   url: security/tvscientific-trust-center.yml
 - group: auth
@@ -176,30 +184,30 @@ network: true
 overview: 'Tvscientific is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, Connected TV, CTV, and Streaming.
 
 
-  Tvscientific''s developer surface includes engineering blog, getting-started guide, support, and 22 more developer resources.'
+  Tvscientific''s developer surface includes engineering blog, getting-started guide, support, and 23 more developer resources.'
 plans:
 - name: Tvscientific Plans Pricing
   plan_count: 0
   slug: tvscientific-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Tvscientific Rate Limits
   slug: tvscientific-rate-limits
 score:
   band: emerging
-  composite: 24.8
+  composite: 25.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.12
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 14.3
       weight: 0.15
     base: 25.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.81
+    uncapped: 25.05
   coverage:
     artifact_dirs: 25
     catalog_earned: 37.0
@@ -207,7 +215,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
@@ -215,7 +223,7 @@ score:
     developer_ergonomics: 18.6
     discoverability: 66.1
     operational_transparency: 28.6
-  previous_composite: 24.9
+  previous_composite: 24.8
   provenance:
     conformance: first-party
   regulatory:
@@ -223,9 +231,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

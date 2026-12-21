@@ -39,7 +39,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/commercialepccost-co-uk/capabilities/commercialepccost-co-uk-capability-edges.yml
-  title: ''
+  title: Commercial EPC Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/commercialepccost-co-uk-capability-edges.yml
 - group: agent
@@ -223,7 +223,7 @@ plans:
 - name: Commercial EPC Cost Plans Pricing
   plan_count: 2
   slug: commercialepccost-co-uk-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Commercial EPC Cost Rate Limits

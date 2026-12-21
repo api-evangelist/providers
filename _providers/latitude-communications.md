@@ -15,15 +15,15 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Cisco Systems, Inc.
   type: Acquirer
   url: https://www.cisco.com/
 - group: other
-  title: ''
+  title: SEC EDGAR — Latitude Communications, Inc. (CIK 0001078425)
   type: Filings
   url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001078425&type=&dateb=&owner=include&count=40
 - group: other
-  title: ''
+  title: Internet Archive — latitude.com (2002-05-29)
   type: Archive
   url: http://web.archive.org/web/20020529230735/http://latitude.com:80/
 created: '2026-07-17'
@@ -36,7 +36,7 @@ name: Latitude Communications
 nav: Providers
 network: true
 overview: Latitude Communications is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Conferencing, Web Conferencing, Voice Conferencing, and Unified Communications.
-random_paper: 10
+random_paper: 18
 screenshot: https://apis.io/screenshots/latitude-communications/latitude-communications-2026-07-25T224609.png
 slug: latitude-communications
 tags:

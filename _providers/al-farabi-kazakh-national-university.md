@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 183
   human_in_the_loop: 4
@@ -450,7 +454,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/al-farabi-kazakh-national-university/capabilities/al-farabi-kazakh-national-university-capability-edges.yml
-  title: ''
+  title: Al-Farabi Kazakh National University Business Capability Map
   type: CapabilityMap
   url: capabilities/al-farabi-kazakh-national-university-capability-edges.yml
 - group: agent
@@ -610,7 +614,7 @@ plans:
 - name: Al-Farabi Kazakh National University Plans Pricing
   plan_count: 2
   slug: al-farabi-kazakh-national-university-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Al-Farabi Kazakh National University Rate Limits
@@ -640,14 +644,14 @@ rules:
   slug: al-farabi-kazakh-national-university-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.55
+      contribution: -0.67
       facet: regulatory
       mean: 18.4
-      score: 14.7
+      score: 13.9
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -657,7 +661,7 @@ score:
       weight: 0.1
     base: 30.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.83
+    uncapped: 32.71
   coverage:
     artifact_dirs: 20
     catalog_earned: 49.3
@@ -678,7 +682,7 @@ score:
     countries:
     - kazakhstan
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 32.9
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -692,9 +696,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -708,7 +712,7 @@ security:
 - kind: domain-security
   name: Al-Farabi Kazakh National University Domain Security
   slug: al-farabi-kazakh-national-university-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.3
 slug: al-farabi-kazakh-national-university
 tags:
 - Education

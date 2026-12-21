@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public agent-facing endpoints for built2winweb.com. All read endpoints are anonymous; OAuth optional.
@@ -144,7 +148,7 @@ common:
   type: DataLicense
   url: data-license/built2winweb-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://built2winweb.com/.well-known/agent-skills/index.json
 created: '2026-11-03'
@@ -163,21 +167,21 @@ plans:
 - name: BuiltToWinWeb Plans Pricing
   plan_count: 9
   slug: built2winweb-com-plans-pricing
-random_paper: 14
+random_paper: 10
 score:
   band: thin
-  composite: 29.3
+  composite: 29.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.88
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 34.3
       weight: 0.15
     base: 26.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.26
+    uncapped: 29.85
   coverage:
     artifact_dirs: 14
     catalog_earned: 49.0
@@ -185,7 +189,7 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.5
   facets:
     access_clarity: 74.5
     contract_governance: 4.5
@@ -193,7 +197,7 @@ score:
     developer_ergonomics: 8.6
     discoverability: 85.7
     operational_transparency: 9.5
-  previous_composite: 28.0
+  previous_composite: 29.3
   provenance:
     conformance: derived
   regulatory:
@@ -201,9 +205,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

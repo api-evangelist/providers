@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -96,70 +100,70 @@ common:
   url: security/connells-domain-security.yml
 - group: docs
   href: https://artifacts.apis.io/connells/openapi/_original/connells-website-openapi.yml
-  title: ''
+  title: Connells Website JSON API (API Evangelist derived)
   type: OpenAPI
   url: openapi/_original/connells-website-openapi.yml
 - group: build
   href: https://artifacts.apis.io/connells/examples/_index.yml
-  title: ''
+  title: Captured live response examples
   type: Examples
   url: examples/_index.yml
 - group: auth
   href: https://artifacts.apis.io/connells/authentication/connells-authentication.yml
-  title: ''
+  title: Authentication profile (none required)
   type: Authentication
   url: authentication/connells-authentication.yml
 - group: operate
   href: https://artifacts.apis.io/connells/rate-limits/connells-rate-limits.yml
-  title: ''
+  title: Observed rate limits
   type: RateLimits
   url: rate-limits/connells-rate-limits.yml
 - group: design
   href: https://artifacts.apis.io/connells/errors/connells-problem-types.yml
-  title: ''
+  title: Observed error catalogue
   type: ErrorCatalog
   url: errors/connells-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/connells/conventions/connells-conventions.yml
-  title: ''
+  title: API conventions
   type: Conventions
   url: conventions/connells-conventions.yml
 - group: design
   href: https://artifacts.apis.io/connells/data-model/connells-data-model.yml
-  title: ''
+  title: Derived data model
   type: DataModel
   url: data-model/connells-data-model.yml
 - group: design
   href: https://artifacts.apis.io/connells/lifecycle/connells-lifecycle.yml
-  title: ''
+  title: Lifecycle posture
   type: Lifecycle
   url: lifecycle/connells-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/connells/conformance/connells-conformance.yml
-  title: ''
+  title: Standards conformance and regulatory registrations
   type: Conformance
   url: conformance/connells-conformance.yml
 - group: auth
-  title: ''
+  title: Required disclosures — FCA, ICO, Property Ombudsman, Modern Slavery Act
   type: Compliance
   url: https://www.connellsgroup.co.uk/required-disclosures-inc-modern-slavery-act-statement/
 - group: build
   href: https://artifacts.apis.io/connells/packages/connells-packages.yml
-  title: ''
+  title: First-party packages
   type: Packages
   url: packages/connells-packages.yml
 - group: agent
   href: https://artifacts.apis.io/connells/llms/connells-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/connells-llms.txt
 - group: agent
   href: https://artifacts.apis.io/connells/skills/_index.yml
-  title: ''
+  title: Agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: commercial
-  title: ''
+  title: Legal Notices — Terms and Conditions
   type: TermsOfService
   url: https://www.connellsgroup.co.uk/legal-notices/
 - group: company
@@ -167,39 +171,39 @@ common:
   type: Website
   url: https://www.connellsgroup.co.uk/
 - group: company
-  title: ''
+  title: Connells Estate Agents
   type: Website
   url: https://www.connells.co.uk/
 - group: company
-  title: ''
+  title: Countrywide
   type: Website
   url: https://www.countrywide.co.uk/
 - group: company
-  title: ''
+  title: Hamptons
   type: Website
   url: https://www.hamptons.co.uk/
 - group: company
-  title: ''
+  title: Sequence Home
   type: Website
   url: https://www.sequencehome.co.uk/
 - group: company
-  title: ''
+  title: Connells Survey & Valuation
   type: Website
   url: https://www.connells-surveyors.co.uk/
 - group: other
-  title: ''
+  title: Connells Properties for Sale
   type: PropertySearch
   url: https://www.connells.co.uk/properties/sales
 - group: other
-  title: ''
+  title: Connells Properties to Let
   type: PropertySearch
   url: https://www.connells.co.uk/properties/lettings
 - group: other
-  title: ''
+  title: Connells Group Research — Our Data
   type: Research
   url: https://www.connellsgroup.co.uk/research/our-data/
 - group: company
-  title: ''
+  title: Connells Group News
   type: Blog
   url: https://www.connellsgroup.co.uk/news/
 - group: operate
@@ -223,7 +227,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/connells-group
 - group: other
-  title: ''
+  title: Skipton Building Society
   type: ParentCompany
   url: https://www.skipton.co.uk/
 - group: commercial
@@ -300,18 +304,18 @@ rules:
   slug: connells-rules
 score:
   band: emerging
-  composite: 25.9
+  composite: 26.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.08
+      contribution: 1.17
       facet: regulatory
       mean: 20.6
-      score: 27.8
+      score: 28.4
       weight: 0.15
     base: 24.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.87
+    uncapped: 25.96
   coverage:
     artifact_dirs: 29
     catalog_earned: 41.5
@@ -319,7 +323,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
@@ -335,7 +339,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 26.0
+  previous_composite: 25.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -351,9 +355,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 27.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

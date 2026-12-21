@@ -1,17 +1,4 @@
 ---
-access_model:
-  confidence: high
-  label: Paid
-  onboarding: unknown
-  pricing: paid
-  public: false
-  source:
-  - plans
-  - authentication
-  - rate-limits
-  - security
-  trial: false
-  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -20,33 +7,37 @@ agent_readiness:
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-12-12'
+  score: 55.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -54,13 +45,8 @@ agentic_access:
   operation_count: 33
   slug: odds-api-io-agentic-access
   summary_line: 33 operations · 3 acting
-api_count: 2
+api_count: 3
 apis:
-- baseURL: https://api.odds-api.io/v3
-  baseurl_source: declared
-  description: The Arbitrage Bets API from Odds-API.io — 1 operation(s) for arbitrage bets.
-  name: Odds-API.io Arbitrage Bets API
-  slug: odds-api-io-arbitrage-bets-api
 - baseURL: https://api.odds-api.io/v3
   baseurl_source: declared
   conformant_ops: 1
@@ -134,8 +120,36 @@ apis:
   description: The Same Game Parlays API from Odds-API.io, for same game parlays.
   name: Odds-API.io Same Game Parlays API
   slug: odds-api-io-same-game-parlays-api
-artifact_total: 44
+- baseURL: https://api.odds-api.io/v3
+  baseurl_source: declared
+  description: The Arbitrage Bets API from Odds-API.io, for arbitrage bets.
+  name: Odds-API.io Arbitrage Bets API
+  slug: odds-api-io-arbitrage-bets-api
+- baseURL: https://api.odds-api.io/v3
+  baseurl_source: declared
+  description: The WebSocket API from Odds-API.io, for websocket.
+  name: Odds-API.io WebSocket API
+  slug: odds-api-io-websocket-api
+- description: Remote Model Context Protocol server over Streamable HTTP with OAuth 2.1 sign-in (dynamic client registration, PKCE S256), exposing Odds-API.io sports odds data to AI agents; also distributed as the l
+  name: Odds-API.io MCP Server
+  slug: odds-api-io-mcp-server
+artifact_total: 47
 common:
+- group: auth
+  href: https://artifacts.apis.io/odds-api-io/security/odds-api-io-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/odds-api-io-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/odds-api-io/well-known/odds-api-io-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/odds-api-io-security.txt
+- group: auth
+  href: https://artifacts.apis.io/odds-api-io/security/odds-api-io-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/odds-api-io-vulnerability-disclosure.yml
 - group: agent
   href: https://artifacts.apis.io/odds-api-io/skills/_index.yml
   title: ''
@@ -148,7 +162,7 @@ common:
   url: cli/odds-api-io-cli.yml
 - group: other
   href: https://artifacts.apis.io/odds-api-io/capabilities/odds-api-io-capability-edges.yml
-  title: ''
+  title: Odds-API.io Business Capability Map
   type: CapabilityMap
   url: capabilities/odds-api-io-capability-edges.yml
 - group: agent
@@ -259,6 +273,10 @@ common:
   title: ''
   type: Website
   url: https://odds-api.io
+- group: auth
+  title: security.txt (provider-hosted)
+  type: SecurityTxt
+  url: https://odds-api.io/.well-known/security.txt
 - group: docs
   title: ''
   type: Documentation
@@ -329,19 +347,19 @@ common:
   type: DataLicense
   url: data-license/odds-api-io-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/odds-api-io/odds-api-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.odds-api.io/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.odds-api.io/.well-known/skills/index.json
 created: '2026-11-06'
-description: Odds-API.io provides real-time and historical sports betting odds from 500+ bookmakers across 37 sports, including betting exchanges (Betfair Exchange, Sharp Exchange) and prediction markets (Polymarket, Kalshi), over REST, WebSocket and an MCP server. It delivers pre-match and live odds, player props, outrights, scores and bet settlement, odds movement history, value-bet, arbitrage and dropping-odds detection, and native ID mappings to bookmaker and prediction-market identifiers, with published pricing plans, rate limits and SDKs for Node.js, Python, PHP, Go and R.
+description: Odds-API.io provides real-time and historical sports odds data from 500+ bookmakers, exchanges and prediction markets across 37 sports, over REST, WebSocket and an MCP server. It covers pre-match and live odds, player markets, outrights, scores and results, odds movement history, price comparison and native ID mappings, with published plans, rate limits and SDKs for Node.js, Python, PHP, Go and R.
 image: https://odds-api.io/og-image-v2.png
 json_schemas:
 - name: controllers.EventResponse
@@ -408,25 +426,25 @@ jsonld:
   slug: odds-api-io-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at docs.odds-api.io.
+- description: Remote MCP server at mcp.odds-api.io requiring OAuth.
   name: Odds-API.io MCP Server
-  slug: odds-api-io-mcp-yml
-modified: '2026-11-06'
+  slug: odds-api-io-mcp-server
+modified: '2026-12-16'
 name: Odds-API.io
 nav: Providers
 network: true
-overview: 'Odds-API.io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Arbitrage Bets API, Bookmakers API, Dropping Odds API, and 12 more. Tagged areas include Sports, Odds, Betting, Real-Time, and Data.
+overview: 'Odds-API.io publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Bookmakers API, Dropping Odds API, Events API, and 14 more. Tagged areas include Sports, Odds, Sports Data, Real-Time, and Data.
 
 
   The Odds-API.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Odds-API.io''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 37 more developer resources.'
+  Odds-API.io''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 41 more developer resources.'
 plans:
 - name: Odds-API.io Plans Pricing
   plan_count: 5
   slug: odds-api-io-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Odds-API.io Rate Limits
@@ -439,21 +457,21 @@ rules:
   name: Odds-API.io API Rules
   rule_count: 63
   severity_counts:
-    error: 54
+    error: 50
     hint: 0
     info: 1
-    warn: 8
+    warn: 12
   slug: odds-api-io-rules
 score:
   band: strong
-  composite: 61.7
+  composite: 65.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -461,43 +479,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.88
+    base: 63.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.7
+    uncapped: 65.43
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 82.8
+    artifact_dirs: 35
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 3.7
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 68.5
+    contract_quality: 67.1
     developer_ergonomics: 66.7
-    discoverability: 85.0
-    operational_transparency: 38.1
-  previous_composite: 58.3
+    discoverability: 96.7
+    operational_transparency: 47.6
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 15
-    mcp: derived
+      marker_coverage: 100.0
+      total: 16
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -511,6 +529,10 @@ security:
   name: Odds-API.io Domain Security
   slug: odds-api-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Odds-API.io Vulnerability Disclosure
+  slug: odds-api-io-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 2
 skills:
 - name: get-odds
@@ -521,7 +543,7 @@ slug: odds-api-io
 tags:
 - Sports
 - Odds
-- Betting
+- Sports Data
 - Real-Time
 - Data
 website: https://odds-api.io

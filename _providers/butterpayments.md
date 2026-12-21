@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Source-agnostic payment-event ingestion API for payment recovery. Merchants POST standardized successful and failed payment events and payment-method updates; Recover optimizes retry timing and report
@@ -225,21 +229,21 @@ plans:
 - name: Butterpayments Plans Pricing
   plan_count: 0
   slug: butterpayments-plans-pricing
-random_paper: 3
+random_paper: 23
 score:
   band: developing
-  composite: 42.5
+  composite: 42.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.45
+      contribution: 0.57
       facet: regulatory
       mean: 19.5
-      score: 22.5
+      score: 23.3
       weight: 0.15
     base: 42.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.55
+    uncapped: 42.67
   coverage:
     artifact_dirs: 26
     catalog_earned: 37.0
@@ -247,7 +251,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 46.8
     contract_governance: 18.2
@@ -255,7 +259,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 42.8
+  previous_composite: 42.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -268,9 +272,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -285,7 +289,7 @@ security:
 - kind: domain-security
   name: Butterpayments Domain Security
   slug: butterpayments-domain-security
-  summary_line: TLSv1.2 · DNSSEC · DMARC
+  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: Butterpayments Trust Center
   slug: butterpayments-trust-center

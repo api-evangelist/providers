@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 0
@@ -687,7 +691,7 @@ common:
   url: packages/junction-com-packages.yml
 - group: other
   href: https://artifacts.apis.io/junction-com/capabilities/junction-com-capability-edges.yml
-  title: ''
+  title: Junction Business Capability Map
   type: CapabilityMap
   url: capabilities/junction-com-capability-edges.yml
 - group: agent
@@ -711,240 +715,240 @@ common:
   url: https://www.postman.com/kinlaneapi/vital/overview
 - group: design
   href: https://artifacts.apis.io/junction-com/arazzo/junction-com-at-home-phlebotomy-booking-workflow.yml
-  title: ''
+  title: Junction Schedule an At-Home Phlebotomy Draw
   type: Arazzo
   url: arazzo/junction-com-at-home-phlebotomy-booking-workflow.yml
 - group: design
   href: https://artifacts.apis.io/junction-com/arazzo/junction-com-await-order-results-workflow.yml
-  title: ''
+  title: Junction Await Lab Order Completion and Retrieve Results
   type: Arazzo
   url: arazzo/junction-com-await-order-results-workflow.yml
 - group: design
   href: https://artifacts.apis.io/junction-com/arazzo/junction-com-browse-lab-tests-markers-workflow.yml
-  title: ''
+  title: Junction Browse Lab Tests and Inspect Markers
   type: Arazzo
   url: arazzo/junction-com-browse-lab-tests-markers-workflow.yml
 - group: design
   href: https://artifacts.apis.io/junction-com/arazzo/junction-com-cancel-order-notify-portal-workflow.yml
-  title: ''
+  title: Junction Cancel a Lab Order and Send the User a Portal Link
   type: Arazzo
   url: arazzo/junction-com-cancel-order-notify-portal-workflow.yml
 - group: design
   href: https://artifacts.apis.io/junction-com/arazzo/junction-com-create-order-poll-status-workflow.yml
-  title: ''
+  title: Junction Create a Lab Order and Poll Until Resolved
   type: Arazzo
   url: arazzo/junction-com-create-order-poll-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/junction-com/arazzo/junction-com-demo-connection-verify-sources-workflow.yml
-  title: ''
+  title: Junction Connect a Demo Provider and Verify Connected Sources
   type: Arazzo
   url: arazzo/junction-com-demo-connection-verify-sources-workflow.yml
 - group: design
   href: https://artifacts.apis.io/junction-com/arazzo/junction-com-mobile-signin-token-handoff-workflow.yml
-  title: ''
+  title: Junction Provision a User and Hand Off a Mobile Sign-In Token
   type: Arazzo
   url: arazzo/junction-com-mobile-signin-token-handoff-workflow.yml
 - group: design
   href: https://artifacts.apis.io/junction-com/arazzo/junction-com-onboard-user-connect-wearable-workflow.yml
-  title: ''
+  title: Junction Onboard a User and Connect a Wearable
   type: Arazzo
   url: arazzo/junction-com-onboard-user-connect-wearable-workflow.yml
 - group: design
   href: https://artifacts.apis.io/junction-com/arazzo/junction-com-testkit-order-register-workflow.yml
-  title: ''
+  title: Junction Create and Register a Lab Testkit Order
   type: Arazzo
   url: arazzo/junction-com-testkit-order-register-workflow.yml
 - group: design
   href: https://artifacts.apis.io/junction-com/arazzo/junction-com-user-device-inventory-workflow.yml
-  title: ''
+  title: Junction Inventory a User's Connected Devices
   type: Arazzo
   url: arazzo/junction-com-user-device-inventory-workflow.yml
 - group: start
-  title: ''
+  title: Junction / Junction
   type: Portal
   url: https://www.junction.com
 - group: docs
-  title: ''
+  title: Junction Documentation
   type: Documentation
   url: https://docs.junction.com
 - group: docs
-  title: ''
+  title: Junction API Reference
   type: APIReference
   url: https://docs.junction.com/api-details/junction-api
 - group: start
-  title: ''
+  title: Junction Quickstart
   type: GettingStarted
   url: https://docs.junction.com/home/quickstart
 - group: start
-  title: ''
+  title: Junction Welcome / Overview
   type: GettingStarted
   url: https://docs.junction.com/home/welcome
 - group: start
-  title: ''
+  title: Junction Dashboard
   type: Console
   url: https://app.junction.com
 - group: start
-  title: ''
+  title: Junction Sign Up
   type: Signup
   url: https://app.junction.com/signup
 - group: start
-  title: ''
+  title: Junction Sign In
   type: Login
   url: https://app.junction.com/login
 - group: commercial
-  title: ''
+  title: Junction Pricing
   type: Pricing
   url: https://www.tryvital.com/pricing
 - group: operate
-  title: ''
+  title: Junction Status
   type: StatusPage
   url: https://status.tryvital.io
 - group: operate
-  title: ''
+  title: Junction Changelog
   type: ChangeLog
   url: https://docs.junction.com/home/api/changelog
 - group: operate
-  title: ''
+  title: Rate Limiting
   type: RateLimiting
   url: https://docs.junction.com/home/rate-limiting
 - group: docs
-  title: ''
+  title: Regions (US / EU)
   type: Documentation
   url: https://docs.junction.com/home/regions
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://docs.junction.com/home/authentication
 - group: design
-  title: ''
+  title: Webhooks
   type: Webhooks
   url: https://docs.junction.com/webhooks/introduction
 - group: docs
-  title: ''
+  title: Supported Wearable Providers (300+)
   type: Documentation
   url: https://docs.junction.com/wearables/providers/introduction
 - group: auth
-  title: ''
+  title: Security and Compliance
   type: Security
   url: https://docs.junction.com/home/security
 - group: build
-  title: ''
+  title: tryVital on GitHub
   type: GitHubOrganization
   url: https://github.com/tryVital
 - group: build
-  title: ''
+  title: vital-fern-api (canonical OpenAPI)
   type: GitHubRepository
   url: https://github.com/tryVital/vital-fern-api
 - group: build
-  title: ''
+  title: Junction Docs (open source)
   type: GitHubRepository
   url: https://github.com/tryVital/docs
 - group: build
-  title: ''
+  title: Junction Quickstart App
   type: SampleApp
   url: https://github.com/tryVital/quickstart
 - group: docs
-  title: ''
+  title: Junction OpenAPI (upstream)
   type: OpenAPI
   url: https://raw.githubusercontent.com/tryVital/vital-fern-api/main/fern/openapi/openapi.json
 - group: docs
   href: https://artifacts.apis.io/junction-com/openapi/_original/vital-openapi-original.json
-  title: ''
+  title: Junction Platform OpenAPI (mirror, JSON)
   type: OpenAPI
   url: openapi/_original/vital-openapi-original.json
 - group: docs
   href: https://artifacts.apis.io/junction-com/openapi/_original/vital-openapi-original.yml
-  title: ''
+  title: Junction Platform OpenAPI (mirror, YAML)
   type: OpenAPI
   url: openapi/_original/vital-openapi-original.yml
 - group: build
-  title: ''
+  title: '@tryvital/vital-node (Node / TypeScript SDK)'
   type: SDKs
   url: https://www.npmjs.com/package/@tryvital/vital-node
 - group: build
-  title: ''
+  title: '@tryvital/vital-link (Link Widget JS)'
   type: SDKs
   url: https://www.npmjs.com/package/@tryvital/vital-link
 - group: build
-  title: ''
+  title: '@tryvital/vital-core-react-native'
   type: SDKs
   url: https://www.npmjs.com/package/@tryvital/vital-core-react-native
 - group: build
-  title: ''
+  title: '@tryvital/vital-devices-react-native'
   type: SDKs
   url: https://www.npmjs.com/package/@tryvital/vital-devices-react-native
 - group: build
-  title: ''
+  title: '@tryvital/vital-health-react-native'
   type: SDKs
   url: https://www.npmjs.com/package/@tryvital/vital-health-react-native
 - group: build
-  title: ''
+  title: vital (Python SDK on PyPI)
   type: SDKs
   url: https://pypi.org/project/vital/
 - group: build
-  title: ''
+  title: vital-python (Python SDK source)
   type: SDKs
   url: https://github.com/tryVital/vital-python
 - group: build
-  title: ''
+  title: vital-node (Node SDK source)
   type: SDKs
   url: https://github.com/tryVital/vital-node
 - group: build
-  title: ''
+  title: vital-go (Go SDK)
   type: SDKs
   url: https://github.com/tryVital/vital-go
 - group: build
-  title: ''
+  title: vital-java (Java SDK)
   type: SDKs
   url: https://github.com/tryVital/vital-java
 - group: build
-  title: ''
+  title: vital-ios (iOS Swift SDK)
   type: SDKs
   url: https://github.com/tryVital/vital-ios
 - group: build
-  title: ''
+  title: vital-android (Android Kotlin SDK)
   type: SDKs
   url: https://github.com/tryVital/vital-android
 - group: build
-  title: ''
+  title: vital-flutter (Flutter SDK)
   type: SDKs
   url: https://github.com/tryVital/vital-flutter
 - group: build
-  title: ''
+  title: vital-react-native (legacy)
   type: SDKs
   url: https://github.com/tryVital/vital-react-native
 - group: build
-  title: ''
+  title: vital-connect-rn (React Native Connect app)
   type: SampleApp
   url: https://github.com/tryVital/vital-connect-rn
 - group: design
   href: https://artifacts.apis.io/junction-com/rules/vital-rules.yml
-  title: ''
+  title: Junction Spectral Rules
   type: SpectralRules
   url: rules/vital-rules.yml
 - group: design
   href: https://artifacts.apis.io/junction-com/vocabulary/junction-com-vocabulary.yml
-  title: ''
+  title: Junction Platform Vocabulary
   type: Vocabulary
   url: vocabulary/junction-com-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/junction-com/json-ld/junction-com-context.jsonld
-  title: ''
+  title: Junction JSON-LD Context
   type: JSONLD
   url: json-ld/junction-com-context.jsonld
 - group: commercial
   href: https://artifacts.apis.io/junction-com/plans/junction-com-plans-pricing.yml
-  title: ''
+  title: Junction Plans and Pricing (API Commons)
   type: Plans
   url: plans/junction-com-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/junction-com/rate-limits/junction-com-rate-limits.yml
-  title: ''
+  title: Junction Rate Limits (API Commons)
   type: RateLimits
   url: rate-limits/junction-com-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/junction-com/finops/junction-com-finops.yml
-  title: ''
+  title: Junction FinOps (FOCUS-aligned)
   type: FinOps
   url: finops/junction-com-finops.yml
 - group: company
@@ -1166,7 +1170,7 @@ plans:
 - name: Junction Plans Pricing
   plan_count: 2
   slug: junction-com-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 1
   name: Junction Rate Limits
@@ -1209,14 +1213,14 @@ rules:
   slug: vital-rules
 score:
   band: exemplar
-  composite: 73.4
+  composite: 73.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.82
       facet: regulatory
       mean: 12.1
-      score: 23.4
+      score: 24.2
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1224,9 +1228,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 70.19
+    base: 70.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.4
+    uncapped: 73.57
   coverage:
     artifact_dirs: 43
     catalog_earned: 81.8
@@ -1234,11 +1238,11 @@ score:
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 77.5
+    contract_quality: 77.7
     developer_ergonomics: 80.2
     discoverability: 80.0
     operational_transparency: 61.9
@@ -1248,7 +1252,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 73.8
+  previous_composite: 73.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1267,9 +1271,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1283,7 +1287,7 @@ security:
 - kind: domain-security
   name: Junction Domain Security
   slug: junction-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Junction Trust Center
   slug: junction-com-trust-center

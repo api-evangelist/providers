@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'KanbanThing API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-13); not the provider''s own document.'
@@ -152,7 +156,7 @@ overview: 'KanbanThing is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   KanbanThing''s developer surface includes CLI, authentication, documentation, getting-started guide, and 12 more developer resources.'
-random_paper: 9
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 63
@@ -168,18 +172,18 @@ rules:
   slug: kanbanthing-com-rules
 score:
   band: emerging
-  composite: 25.7
+  composite: 25.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 25.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.73
+    uncapped: 25.91
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.8
@@ -201,7 +205,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.5
+  previous_composite: 25.7
   provenance:
     conformance: derived
     contracts:
@@ -215,9 +219,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

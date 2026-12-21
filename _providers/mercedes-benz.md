@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 18
 apis:
 - description: Use this product to integrate always up-to-date MercedesBenz technical as well as marketing vehicle data into your solution and business model. Try it out.
@@ -140,51 +144,55 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/mercedes-benz_ag
 - group: start
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: Portal
   url: https://developer.mercedes-benz.com/
 - group: other
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: Products
   url: https://developer.mercedes-benz.com/products
+- group: other
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
+  type: UseCases
+  url: https://developer.mercedes-benz.com/success-stories
 - group: company
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: News
   url: https://developer.mercedes-benz.com/news
 - group: start
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: GettingStarted
   url: https://developer.mercedes-benz.com/get-started/what-is-mb-dev/what_we_offer
 - group: operate
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: Support
   url: https://developer.mercedes-benz.com/support
 - group: operate
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: FAQ
   url: https://developer.mercedes-benz.com/support/faq
 - group: operate
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: Contact
   url: https://developer.mercedes-benz.com/support/contact
 - group: start
-  title: ''
+  title: Mercedes me ID login
   type: Login
   url: https://id.mercedes-benz.com/ciam/auth/login
 - group: start
-  title: ''
+  title: Mercedes me ID Registration
   type: Signup
   url: https://id.mercedes-benz.com/ciam/auth/login#/register
 - group: operate
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: StatusPage
   url: https://developer.mercedes-benz.com/status
 - group: commercial
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: TermsOfService
   url: https://developer.mercedes-benz.com/legal/notice
 - group: commercial
-  title: ''
+  title: MercedesBenz /developers  The API platform by Mercedes-Benz
   type: PrivacyPolicy
   url: https://developer.mercedes-benz.com/legal/privacy
 - group: agent
@@ -225,30 +233,30 @@ network: true
 overview: 'Mercedes-Benz is listed with 18 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Automobiles, Cars, and Vehicles.
 
 
-  Mercedes-Benz''s developer surface includes developer portal, product news, getting-started guide, support, FAQ, signup flow, and 18 more developer resources.'
+  Mercedes-Benz''s developer surface includes developer portal, product news, getting-started guide, support, FAQ, signup flow, and 19 more developer resources.'
 plans:
 - name: Mercedes-Benz Plans Pricing
   plan_count: 3
   slug: mercedes-benz-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: Mercedes-Benz Rate Limits
   slug: mercedes-benz-rate-limits
 score:
   band: thin
-  composite: 29.2
+  composite: 29.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 0.84
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 20.7
       weight: 0.15
     base: 28.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.19
+    uncapped: 29.35
   coverage:
     artifact_dirs: 13
     catalog_earned: 36.0
@@ -256,7 +264,7 @@ score:
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 0.0
@@ -264,16 +272,16 @@ score:
     developer_ergonomics: 34.9
     discoverability: 62.5
     operational_transparency: 35.7
-  previous_composite: 29.3
+  previous_composite: 29.2
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -284,7 +292,7 @@ security:
 - kind: domain-security
   name: Mercedes-Benz Domain Security
   slug: mercedes-benz-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Mercedes-Benz Vulnerability Disclosure
   slug: mercedes-benz-vulnerability-disclosure

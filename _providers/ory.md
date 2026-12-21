@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-12-12'
+  score: 37.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 108
   human_in_the_loop: 11
@@ -62,29 +66,19 @@ apis:
   description: Endpoints used by frontend applications (e.g. Single-Page-App, Native Apps, Server Apps, ...) to manage a user's own profile.
   name: Ory Frontend API
   slug: ory-frontend-api
-- baseURL_template: https://{project_slug}.projects.oryapis.com/
-  baseurl_source: spec_template
-  description: APIs for managing identities.
+- description: APIs for managing identities.
   name: Ory Identity API
   slug: ory-identity-api
-- baseURL_template: https://{project_slug}.projects.oryapis.com/
-  baseurl_source: spec_template
-  description: JSON Web Keys
+- description: JSON Web Keys
   name: Ory Jwk API
   slug: ory-jwk-api
-- baseURL_template: https://{project_slug}.projects.oryapis.com/
-  baseurl_source: spec_template
-  description: OpenID Connect
+- description: OpenID Connect
   name: Ory Oidc API
   slug: ory-oidc-api
-- baseURL_template: https://{project_slug}.projects.oryapis.com/
-  baseurl_source: spec_template
-  description: The permission API from Ory — 4 operation(s) for permission.
+- description: The permission API from Ory — 4 operation(s) for permission.
   name: Ory Permission API
   slug: ory-permission-api
-- baseURL_template: https://{project_slug}.projects.oryapis.com/
-  baseurl_source: spec_template
-  description: The relationship API from Ory — 4 operation(s) for relationship.
+- description: The relationship API from Ory — 4 operation(s) for relationship.
   name: Ory Relationship API
   slug: ory-relationship-api
 - baseURL: https://{project-slug}.projects.oryapis.com
@@ -184,11 +178,6 @@ apis:
   slug: ory-workspace-api
 - baseURL: https://{project-slug}.projects.oryapis.com
   baseurl_source: declared
-  description: The API Keys API from Ory, for api keys.
-  name: Ory API Keys API
-  slug: ory-api-keys-api
-- baseURL: https://{project-slug}.projects.oryapis.com
-  baseurl_source: declared
   description: APIs for managing email and SMS message delivery.
   name: Ory Courier API
   slug: ory-courier-api
@@ -197,7 +186,12 @@ apis:
   description: Service Metadata
   name: Ory Metadata API
   slug: ory-metadata-api
-artifact_total: 119
+- baseURL: https://{project-slug}.projects.oryapis.com
+  baseurl_source: declared
+  description: The API Keys API from Ory, for api keys.
+  name: Ory API Keys API
+  slug: ory-api-keys-api
+artifact_total: 140
 collections:
 - collection_type: open
   name: Ory Hydra api API
@@ -284,6 +278,22 @@ collections:
   name: Ory Hydra api wellknown API
   slug: open-ory-wellknown-api
 common:
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ory/lumen
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ory/claude-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ory/codex-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/ory/gemini-cli-extension
 - group: design
   href: https://artifacts.apis.io/ory/rules/ory-rules.yml
   title: ''
@@ -394,7 +404,7 @@ common:
   url: finops/ory-finops.yml
 - group: other
   href: https://artifacts.apis.io/ory/capabilities/ory-capability-edges.yml
-  title: ''
+  title: Ory Business Capability Map
   type: CapabilityMap
   url: capabilities/ory-capability-edges.yml
 - group: operate
@@ -418,7 +428,7 @@ common:
   type: ContributionGuide
   url: https://github.com/ory/hydra/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/ory/hydra/blob/master/LICENSE
 - group: agent
@@ -472,7 +482,7 @@ common:
   type: Blog
   url: https://www.ory.com/blog/
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/ory/mcp
 - group: other
@@ -480,24 +490,16 @@ common:
   title: ''
   type: Attestations
   url: compliance/ory-compliance.yml
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/ory/lumen
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/ory/claude-plugins
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/ory/codex-plugins
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/ory/gemini-cli-extension
+coverage:
+  checked: '2026-12-11'
+  detail: Documentation pages are HTML without downloadable OpenAPI/AsyncAPI specs; attempts to fetch spec URLs returned 401 or not found.
+  evidence:
+  - status: 200
+    url: https://www.ory.com/docs/reference/api
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-25'
-description: Ory is an open source identity infrastructure platform that offers a suite of IAM solutions, including OAuth2 and OpenID Connect (Hydra), user management (Kratos), fine‑grained permissions and authorization (Keto), and a reverse‑proxy with policy enforcement (Oathkeeper). The company provides self‑hosted and cloud options, serving millions of identities worldwide and supporting a global developer community.
+description: Ory is an open source identity infrastructure platform that provides a comprehensive suite of IAM solutions. It includes OAuth2 and OpenID Connect servers (Hydra), user management (Kratos), fine‑grained permissions and authorization (Keto), and a reverse‑proxy with policy enforcement (Oathkeeper). Ory offers both self‑hosted and cloud‑hosted deployments, serving millions of identities worldwide and supporting a vibrant global developer community with extensive documentation, SDKs, and integrations. The platform emphasizes security, scalability, and developer friendliness, enabling organizations to build authentication and authorization flows quickly and reliably.
 finops:
 - has_sources: true
   method: derived
@@ -517,18 +519,27 @@ json_schemas:
 - name: batchCheckPermissionResult
   property_count: 1
   slug: ory-batch-check-permission-result
+- name: BatchCreateImportedApiKeysResponse
+  property_count: 3
+  slug: ory-batch-create-imported-api-keys-response
 - name: CheckOPLSyntaxResponse represents the response for an OPL syntax check request.
   property_count: 1
   slug: ory-check-opl-syntax-result
 - name: Check Permission Result
   property_count: 1
   slug: ory-check-permission-result
+- name: createEventStreamBody
+  property_count: 10
+  slug: ory-create-event-stream-body
 - name: createIdentityBody
   property_count: 10
   slug: ory-create-identity-body
 - name: createJsonWebKeySet
   property_count: 3
   slug: ory-create-json-web-key-set
+- name: createOrganizationOnboardingPortalLinkBody
+  property_count: 19
+  slug: ory-create-organization-onboarding-portal-link-body
 - name: createRecoveryCodeForIdentityBody
   property_count: 3
   slug: ory-create-recovery-code-for-identity-body
@@ -538,6 +549,15 @@ json_schemas:
 - name: CreateVerifiableCredentialRequestBody contains the request body to request a verifiable credential.
   property_count: 3
   slug: ory-create-verifiable-credential-request-body
+- name: CreateWorkspaceApiKeyBody
+  property_count: 2
+  slug: ory-create-workspace-api-key-body
+- name: Token derivation messages
+  property_count: 6
+  slug: ory-derive-token-request
+- name: elementsConfiguration
+  property_count: 19
+  slug: ory-elements-configuration
 - name: EventStream
   property_count: 5
   slug: ory-event-stream
@@ -553,15 +573,33 @@ json_schemas:
 - name: Identity represents an Ory Kratos identity
   property_count: 15
   slug: ory-identity
+- name: ImportApiKeyRequest imports an external HMAC-based API key
+  property_count: 10
+  slug: ory-import-api-key-request
+- name: ImportedApiKey
+  property_count: 15
+  slug: ory-imported-api-key
 - name: introspectedOAuth2Token
   property_count: 14
   slug: ory-introspected-oauth2-token
+- name: IssuedApiKey
+  property_count: 15
+  slug: ory-issued-api-key
 - name: jsonWebKey
   property_count: 17
   slug: ory-json-web-key
 - name: jsonWebKeySet
   property_count: 1
   slug: ory-json-web-key-set
+- name: listEventStreams
+  property_count: 1
+  slug: ory-list-event-streams
+- name: listWorkspaceProjects
+  property_count: 3
+  slug: ory-list-workspace-projects
+- name: listWorkspaces
+  property_count: 3
+  slug: ory-list-workspaces
 - name: Login Flow
   property_count: 19
   slug: ory-login-flow
@@ -589,6 +627,15 @@ json_schemas:
 - name: oidcUserInfo
   property_count: 19
   slug: ory-oidc-user-info
+- name: onboardingPortalLink
+  property_count: 24
+  slug: ory-onboarding-portal-link
+- name: OrganizationBody
+  property_count: 4
+  slug: ory-organization-body
+- name: organizationOnboardingPortalLinksResponse
+  property_count: 1
+  slug: ory-organization-onboarding-portal-links-response
 - name: Organization
   property_count: 4
   slug: ory-organization
@@ -631,24 +678,42 @@ json_schemas:
 - name: session
   property_count: 10
   slug: ory-session
+- name: Update Event Stream Body
+  property_count: 10
+  slug: ory-set-event-stream-body
 - name: Flow represents a Settings Flow
   property_count: 12
   slug: ory-settings-flow
 - name: Subscription
   property_count: 5
   slug: ory-subscription
+- name: successfulProjectUpdate
+  property_count: 2
+  slug: ory-successful-project-update
 - name: TokenResponse
   property_count: 6
   slug: ory-token-response
 - name: updateIdentityBody
   property_count: 7
   slug: ory-update-identity-body
+- name: updateWorkspaceBody
+  property_count: 2
+  slug: ory-update-workspace-body
 - name: VerifiableCredentialResponse contains the verifiable credential.
   property_count: 2
   slug: ory-verifiable-credential-response
 - name: A Verification Flow
   property_count: 10
   slug: ory-verification-flow
+- name: VerifyApiKeyResponse
+  property_count: 15
+  slug: ory-verify-api-key-response
+- name: workspaceApiKey
+  property_count: 9
+  slug: ory-workspace-api-key
+- name: workspace
+  property_count: 8
+  slug: ory-workspace
 jsonld:
 - class_count: 120
   name: Ory Context
@@ -677,23 +742,23 @@ plans:
 - name: Ory Price Estimates
   plan_count: 0
   slug: ory-price-estimates
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 8
   name: Ory Rate Limits
   slug: ory-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Ory API Rules
-  rule_count: 65
+  rule_count: 64
   severity_counts:
     error: 43
     hint: 0
-    info: 4
-    warn: 18
+    info: 7
+    warn: 14
   slug: ory-rules
 scopes:
 - name: Ory Scopes
@@ -702,70 +767,74 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.8
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: base
-      contribution: 4.0
+      contribution: 3.88
       facet: open_source
-      score: 100.0
+      score: 99.6
       weight: 0.1
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
-    base: 60.01
+    base: 60.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.8
+    uncapped: 70.61
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 41
     catalog_earned: 78.8
     catalog_earned_first_party: 12.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 19.6
+  delta: -2.2
   facets:
     access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 67.0
-    developer_ergonomics: 44.8
+    contract_quality: 66.4
+    developer_ergonomics: 49.3
     discoverability: 82.1
     operational_transparency: 50.0
   open_source:
     applies: true
-    score: 100.0
-  previous_composite: 53.2
+    score: 99.6
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 89.3
+      callable: 64.3
       derived: 0
       marker_coverage: 0.0
       total: 28
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/ory/ory-2026-06-20T191212.png
 security:
 - kind: authentication

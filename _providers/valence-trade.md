@@ -11,6 +11,6 @@ layout: provider
 name: valence-trade
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 27
 slug: valence-trade
 ---

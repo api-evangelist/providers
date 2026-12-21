@@ -39,7 +39,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/citizenshipdescentchecker-com/capabilities/citizenshipdescentchecker-com-capability-edges.yml
-  title: ''
+  title: Citizenship Descent Checker Business Capability Map
   type: CapabilityMap
   url: capabilities/citizenshipdescentchecker-com-capability-edges.yml
 - group: agent
@@ -182,7 +182,7 @@ overview: 'Citizenship Descent Checker publishes 1 API contract, indexed on the 
 
 
   Citizenship Descent Checker''s developer surface includes authentication and 25 more developer resources.'
-random_paper: 1
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 90

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -235,7 +239,7 @@ plans:
 - name: PutPut Plans Pricing
   plan_count: 7
   slug: putput-io-plans-pricing
-random_paper: 27
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -251,14 +255,14 @@ rules:
   slug: putput-io-rules
 score:
   band: developing
-  composite: 54.2
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.89
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -268,9 +272,9 @@ score:
       weight: 0.1
     base: 51.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.24
+    uncapped: 54.11
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -290,7 +294,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.3
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -306,9 +310,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

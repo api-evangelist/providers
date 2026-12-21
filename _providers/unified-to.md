@@ -12,39 +12,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    dynamic_client_registration: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: listed
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: paginated
-    protected_resource_metadata: documented
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-12-12'
+  score: 43.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 415
   human_in_the_loop: 0
@@ -52,7 +57,7 @@ agentic_access:
   operation_count: 673
   slug: unified-to-agentic-access
   summary_line: 673 operations · 415 acting
-api_count: 11
+api_count: 12
 apis:
 - description: Unified APIs for HR, ATS, CRM & Authentication. One API to access 360+ integrations across 22 categories with real-time pass-through architecture.
   name: Unified.to
@@ -887,6 +892,86 @@ apis:
     question: How do I overwrite a verification request's details?
   phrasing_ops: 8
   slug: unified-to-verification-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The affiliate API from Unified.to, for affiliate.
+  name: Unified.to Affiliate API
+  slug: unified-to-affiliate-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The analytics API from Unified.to, for analytics.
+  name: Unified.to Analytics API
+  slug: unified-to-analytics-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The cdp API from Unified.to, for cdp.
+  name: Unified.to Cdp API
+  slug: unified-to-cdp-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The clubs API from Unified.to, for clubs.
+  name: Unified.to Clubs API
+  slug: unified-to-clubs-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The compute API from Unified.to, for compute.
+  name: Unified.to Compute API
+  slug: unified-to-compute-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The datastore API from Unified.to, for datastore.
+  name: Unified.to Datastore API
+  slug: unified-to-datastore-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The dms API from Unified.to, for dms.
+  name: Unified.to Dms API
+  slug: unified-to-dms-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The fhir API from Unified.to, for fhir.
+  name: Unified.to Fhir API
+  slug: unified-to-fhir-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The healthcare API from Unified.to, for healthcare.
+  name: Unified.to Healthcare API
+  slug: unified-to-healthcare-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The legal API from Unified.to, for legal.
+  name: Unified.to Legal API
+  slug: unified-to-legal-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The performance API from Unified.to, for performance.
+  name: Unified.to Performance API
+  slug: unified-to-performance-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The plm API from Unified.to, for plm.
+  name: Unified.to Plm API
+  slug: unified-to-plm-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The printing API from Unified.to, for printing.
+  name: Unified.to Printing API
+  slug: unified-to-printing-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The property API from Unified.to, for property.
+  name: Unified.to Property API
+  slug: unified-to-property-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The qms API from Unified.to, for qms.
+  name: Unified.to Qms API
+  slug: unified-to-qms-api
+- baseURL: https://api.unified.to
+  baseurl_source: declared
+  description: The social API from Unified.to, for social.
+  name: Unified.to Social API
+  slug: unified-to-social-api
 arazzos:
 - description: Create an accounting contact (customer), bill them with an invoice, and read the invoice back.
   name: Unified.to Accounting Invoice From Contact
@@ -915,7 +1000,11 @@ arazzos:
 - description: Look up an employee, file a time-off request for them, then list their time-off records.
   name: Unified.to HRIS Time-Off Request
   slug: unified-to-hris-timeoff-request-workflow
-artifact_total: 1468
+artifact_total: 1586
+asyncapis:
+- description: ''
+  name: Unified To Webhooks
+  slug: unified-to-webhooks
 collections:
 - collection_type: postman
   name: Unified.to account API
@@ -1743,6 +1832,118 @@ collections:
   name: Unified.to account webinar API
   slug: open-unified-to-webinar-api
 common:
+- group: design
+  href: https://artifacts.apis.io/unified-to/rules/unified-to-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unified-to-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unified-to/rules/unified-to-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unified-to-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unified-to/rules/unified-to-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unified-to-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unified-to/json-ld/unified-to-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/unified-to-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/unified-to/vocabulary/unified-to-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/unified-to-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/unified-to/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/unified-to/asyncapi/unified-to-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/unified-to-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/unified-to/data-model/unified-to-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/unified-to-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/unified-to/changelog/unified-to-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/unified-to-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/unified-to/conventions/unified-to-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/unified-to-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://unified.to/security
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.unified.to/reference/deprecations
+- group: design
+  href: https://artifacts.apis.io/unified-to/lifecycle/unified-to-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/unified-to-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/unified-to/errors/unified-to-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/unified-to-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/unified-to/conformance/unified-to-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/unified-to-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/unified-to/overlays/unified-to-accounting-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/unified-to-accounting-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/unified-to/llms/unified-to-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/unified-to-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/unified-to/well-known/unified-to-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/unified-to-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/unified-to/hosts/unified-to-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/unified-to-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/unified-to/integrations/unified-to-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/unified-to-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/unified-to/vendors/unified-to-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/unified-to-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/unified-to/packages/unified-to-packages.yml
+  title: ''
+  type: Packages
+  url: packages/unified-to-packages.yml
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://unified.to/playground
 - group: commercial
   href: https://artifacts.apis.io/unified-to/plans/unified-to-plans-pricing.yml
   title: ''
@@ -1760,7 +1961,7 @@ common:
   url: finops/unified-to-finops.yml
 - group: other
   href: https://artifacts.apis.io/unified-to/capabilities/unified-to-capability-edges.yml
-  title: ''
+  title: Unified.to Business Capability Map
   type: CapabilityMap
   url: capabilities/unified-to-capability-edges.yml
 - group: build
@@ -1794,191 +1995,195 @@ common:
   url: authentication/unified-to-authentication.yml
 - group: design
   href: https://artifacts.apis.io/unified-to/arazzo/unified-to-accounting-invoice-workflow.yml
-  title: ''
+  title: Unified.to Accounting Invoice From Contact
   type: Arazzo
   url: arazzo/unified-to-accounting-invoice-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unified-to/arazzo/unified-to-ats-candidate-application-workflow.yml
-  title: ''
+  title: Unified.to ATS Candidate Application
   type: Arazzo
   url: arazzo/unified-to-ats-candidate-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unified-to/arazzo/unified-to-ats-job-pipeline-workflow.yml
-  title: ''
+  title: Unified.to ATS Job Pipeline
   type: Arazzo
   url: arazzo/unified-to-ats-job-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unified-to/arazzo/unified-to-commerce-item-inventory-workflow.yml
-  title: ''
+  title: Unified.to Commerce Item And Inventory
   type: Arazzo
   url: arazzo/unified-to-commerce-item-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unified-to/arazzo/unified-to-connection-webhook-provisioning-workflow.yml
-  title: ''
+  title: Unified.to Connection And Webhook Provisioning
   type: Arazzo
   url: arazzo/unified-to-connection-webhook-provisioning-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unified-to/arazzo/unified-to-crm-contact-lifecycle-workflow.yml
-  title: ''
+  title: Unified.to CRM Contact Lifecycle
   type: Arazzo
   url: arazzo/unified-to-crm-contact-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unified-to/arazzo/unified-to-crm-deal-with-company-workflow.yml
-  title: ''
+  title: Unified.to CRM Deal With Company
   type: Arazzo
   url: arazzo/unified-to-crm-deal-with-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unified-to/arazzo/unified-to-hris-employee-onboarding-workflow.yml
-  title: ''
+  title: Unified.to HRIS Employee Onboarding
   type: Arazzo
   url: arazzo/unified-to-hris-employee-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/unified-to/arazzo/unified-to-hris-timeoff-request-workflow.yml
-  title: ''
+  title: Unified.to HRIS Time-Off Request
   type: Arazzo
   url: arazzo/unified-to-hris-timeoff-request-workflow.yml
 - group: company
-  title: ''
+  title: Unified.to — Unified APIs for HR, ATS, CRM & Authentication
   type: Website
   url: https://unified.to/
 - group: company
-  title: ''
+  title: Blog | Unified.to
   type: Blog
   url: https://unified.to/blog
 - group: auth
-  title: ''
+  title: Unified.to Security
   type: Security
   url: https://unified.to/security
 - group: operate
-  title: ''
+  title: Changelog | Unified.to
   type: ChangeLog
   url: https://unified.to/changelog
 - group: commercial
-  title: ''
+  title: Pricing | Unified.to
   type: Pricing
   url: https://unified.to/pricing
 - group: docs
-  title: ''
+  title: Unified.to Documentation
   type: Documentation
   url: https://docs.unified.to/intro
 - group: company
-  title: ''
+  title: About Unified.to
   type: About
   url: https://unified.to/about
 - group: start
-  title: ''
+  title: Unified.to Getting Started
   type: GettingStarted
   url: https://docs.unified.to/quick-start
 - group: docs
-  title: ''
+  title: Unified.to How-to Guides
   type: Guides
   url: https://docs.unified.to/guides
 - group: start
-  title: ''
+  title: Unified.to Login
   type: Login
   url: https://app.unified.to/login
 - group: start
-  title: ''
+  title: Unified.to Sign Up
   type: Signup
   url: https://app.unified.to
+- group: build
+  title: Unified.to Integrations
+  type: Integrations
+  url: https://unified.to/integrations
 - group: operate
-  title: ''
+  title: Unified.to Status Page
   type: StatusPage
   url: https://status.unified.to
 - group: commercial
-  title: ''
+  title: Unified.to Privacy Policy
   type: PrivacyPolicy
   url: https://unified.to/privacy
 - group: commercial
-  title: ''
+  title: Unified.to Terms of Service
   type: TermsOfService
   url: https://unified.to/tos
 - group: operate
-  title: ''
+  title: Unified.to Support
   type: Support
   url: https://unified.to/support
 - group: auth
-  title: ''
+  title: Unified.to Trust Center
   type: TrustCenter
   url: https://app.mycroft.io/trust/unified-to
 - group: docs
-  title: ''
+  title: Unified.to Full OpenAPI Specification (YAML)
   type: OpenAPI
   url: https://api.unified.to/openapi.yaml
 - group: docs
-  title: ''
+  title: Unified.to Full OpenAPI Specification (JSON)
   type: OpenAPI
   url: https://api.unified.to/openapi.json
 - group: docs
-  title: ''
+  title: Unified.to Swagger 2.0 Specification
   type: Swagger
   url: https://api.unified.to/swagger.json
 - group: build
-  title: ''
+  title: Unified.to Postman Collection
   type: PostmanCollection
   url: https://api.unified.to/collection.json
 - group: build
-  title: ''
+  title: Unified.to TypeScript SDK
   type: SDKs
   url: https://www.npmjs.com/package/@unified-api/typescript-sdk
 - group: build
-  title: ''
+  title: Unified.to Python SDK
   type: SDKs
   url: https://github.com/unified-to/unified-python-sdk
 - group: build
-  title: ''
+  title: Unified.to PHP SDK
   type: SDKs
   url: https://github.com/unified-to/unified-php-sdk
 - group: build
-  title: ''
+  title: Unified.to Java SDK
   type: SDKs
   url: https://central.sonatype.com/artifact/to.unified/unified-java-sdk
 - group: build
-  title: ''
+  title: Unified.to Go SDK
   type: SDKs
   url: https://github.com/unified-to/unified-go-sdk
 - group: build
-  title: ''
+  title: Unified.to C# SDK
   type: SDKs
   url: https://www.nuget.org/packages/UnifiedTo
 - group: build
-  title: ''
+  title: Unified.to Ruby SDK
   type: SDKs
   url: https://github.com/unified-to/unified-ruby-sdk
 - group: build
-  title: ''
+  title: Unified.to GitHub Organization
   type: GitHubOrganization
   url: https://github.com/unified-to
 - group: operate
-  title: ''
+  title: Unified.to Discord Community
   type: Discord
   url: https://discord.gg/85z7HF7JbD
 - group: company
-  title: ''
+  title: Unified.to LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/unified-to/
 - group: learn
-  title: ''
+  title: Unified.to YouTube Channel
   type: YouTube
   url: https://www.youtube.com/@unified_api
 - group: agent
-  title: ''
+  title: Unified.to MCP Server
   type: MCPServer
   url: https://unified.to/mcp
 - group: build
-  title: ''
+  title: Unified.to CLI
   type: CLI
   url: https://github.com/unified-to/unified-cli
 - group: design
-  title: ''
+  title: Unified.to Spectral Rules
   type: SpectralRules
   url: https://raw.githubusercontent.com/api-evangelist/unified-to/refs/heads/main/rules/unified-to-spectral-rules.yml
 - group: design
-  title: ''
+  title: Unified.to Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/unified-to/refs/heads/main/vocabulary/unified-to-vocabulary.yaml
 - group: design
-  title: ''
+  title: Unified.to JSON-LD Context
   type: JSONLD
   url: https://raw.githubusercontent.com/api-evangelist/unified-to/refs/heads/main/json-ld/unified-to-context.jsonld
 - group: agent
@@ -2315,6 +2520,42 @@ json_schemas:
 - name: AdsTargets
   property_count: 0
   slug: unified-to-adstargets
+- name: AffiliateConversion
+  property_count: 24
+  slug: unified-to-affiliate-conversion
+- name: AffiliateConversions
+  property_count: 0
+  slug: unified-to-affiliate-conversions
+- name: AffiliatePartner
+  property_count: 12
+  slug: unified-to-affiliate-partner
+- name: AffiliatePartners
+  property_count: 0
+  slug: unified-to-affiliate-partners
+- name: AffiliateProgram
+  property_count: 16
+  slug: unified-to-affiliate-program
+- name: AffiliatePrograms
+  property_count: 0
+  slug: unified-to-affiliate-programs
+- name: AnalyticsEvent
+  property_count: 27
+  slug: unified-to-analytics-event
+- name: AnalyticsProperties
+  property_count: 0
+  slug: unified-to-analytics-properties
+- name: AnalyticsProperty
+  property_count: 10
+  slug: unified-to-analytics-property
+- name: AnalyticsSession
+  property_count: 24
+  slug: unified-to-analytics-session
+- name: AnalyticsSessions
+  property_count: 0
+  slug: unified-to-analytics-sessions
+- name: AnalyticsVisitor
+  property_count: 22
+  slug: unified-to-analytics-visitor
 - name: ApiCall
   property_count: 20
   slug: unified-to-apicall
@@ -2528,9 +2769,45 @@ json_schemas:
 - name: CalendarWebinars
   property_count: 0
   slug: unified-to-calendarwebinars
+- name: CdpActivation
+  property_count: 13
+  slug: unified-to-cdp-activation
+- name: CdpDestination
+  property_count: 10
+  slug: unified-to-cdp-destination
+- name: CdpEvent
+  property_count: 11
+  slug: unified-to-cdp-event
+- name: CdpProfile
+  property_count: 20
+  slug: unified-to-cdp-profile
+- name: CdpSegment
+  property_count: 14
+  slug: unified-to-cdp-segment
+- name: CdpSource
+  property_count: 10
+  slug: unified-to-cdp-source
 - name: CityTarget
   property_count: 4
   slug: unified-to-citytarget
+- name: ClubsActivities
+  property_count: 0
+  slug: unified-to-clubs-activities
+- name: ClubsActivity
+  property_count: 44
+  slug: unified-to-clubs-activity
+- name: ClubsEvent
+  property_count: 26
+  slug: unified-to-clubs-event
+- name: ClubsGroup
+  property_count: 23
+  slug: unified-to-clubs-group
+- name: ClubsLocation
+  property_count: 12
+  slug: unified-to-clubs-location
+- name: ClubsMember
+  property_count: 12
+  slug: unified-to-clubs-member
 - name: CommerceCollection
   property_count: 17
   slug: unified-to-commerce-collection
@@ -2615,6 +2892,24 @@ json_schemas:
 - name: CommerceTelephone
   property_count: 2
   slug: unified-to-commercetelephone
+- name: ComputeDeployment
+  property_count: 17
+  slug: unified-to-compute-deployment
+- name: ComputeGputype
+  property_count: 17
+  slug: unified-to-compute-gputype
+- name: ComputeInstance
+  property_count: 41
+  slug: unified-to-compute-instance
+- name: ComputeKey
+  property_count: 15
+  slug: unified-to-compute-key
+- name: ComputeService
+  property_count: 23
+  slug: unified-to-compute-service
+- name: ComputeTemplate
+  property_count: 20
+  slug: unified-to-compute-template
 - name: Connection
   property_count: 18
   slug: unified-to-connection
@@ -2693,6 +2988,42 @@ json_schemas:
 - name: CrmTelephone
   property_count: 2
   slug: unified-to-crmtelephone
+- name: DatastoreDatabase
+  property_count: 11
+  slug: unified-to-datastore-database
+- name: DatastoreDatabases
+  property_count: 0
+  slug: unified-to-datastore-databases
+- name: DatastoreQuery
+  property_count: 6
+  slug: unified-to-datastore-query
+- name: DatastoreRecord
+  property_count: 9
+  slug: unified-to-datastore-record
+- name: DatastoreRecords
+  property_count: 0
+  slug: unified-to-datastore-records
+- name: DatastoreTable
+  property_count: 12
+  slug: unified-to-datastore-table
+- name: DmsAppointment
+  property_count: 20
+  slug: unified-to-dms-appointment
+- name: DmsPart
+  property_count: 26
+  slug: unified-to-dms-part
+- name: DmsPartsale
+  property_count: 25
+  slug: unified-to-dms-partsale
+- name: DmsRepairorder
+  property_count: 41
+  slug: unified-to-dms-repairorder
+- name: DmsVehicle
+  property_count: 44
+  slug: unified-to-dms-vehicle
+- name: DmsVehiclesale
+  property_count: 33
+  slug: unified-to-dms-vehiclesale
 - name: EnrichCompany
   property_count: 27
   slug: unified-to-enrichcompany
@@ -2711,6 +3042,24 @@ json_schemas:
 - name: Environments
   property_count: 0
   slug: unified-to-environments
+- name: FhirAppointment
+  property_count: 17
+  slug: unified-to-fhir-appointment
+- name: FhirCarePlan
+  property_count: 16
+  slug: unified-to-fhir-care-plan
+- name: FhirMedicationRequest
+  property_count: 13
+  slug: unified-to-fhir-medication-request
+- name: FhirObservation
+  property_count: 18
+  slug: unified-to-fhir-observation
+- name: FhirPatient
+  property_count: 17
+  slug: unified-to-fhir-patient
+- name: FhirProcedure
+  property_count: 15
+  slug: unified-to-fhir-procedure
 - name: FormAnswer
   property_count: 4
   slug: unified-to-formanswer
@@ -2753,6 +3102,24 @@ json_schemas:
 - name: GenaiPrompt
   property_count: 10
   slug: unified-to-genaiprompt
+- name: HealthcareAppointment
+  property_count: 19
+  slug: unified-to-healthcare-appointment
+- name: HealthcareDocument
+  property_count: 20
+  slug: unified-to-healthcare-document
+- name: HealthcareMedication
+  property_count: 20
+  slug: unified-to-healthcare-medication
+- name: HealthcareObservation
+  property_count: 21
+  slug: unified-to-healthcare-observation
+- name: HealthcarePatient
+  property_count: 24
+  slug: unified-to-healthcare-patient
+- name: HealthcarePractitioner
+  property_count: 21
+  slug: unified-to-healthcare-practitioner
 - name: HrisEmployee
   property_count: 42
   slug: unified-to-hris-employee
@@ -2882,6 +3249,24 @@ json_schemas:
 - name: KmsSpaces
   property_count: 0
   slug: unified-to-kmsspaces
+- name: LegalExpense
+  property_count: 19
+  slug: unified-to-legal-expense
+- name: LegalMatter
+  property_count: 25
+  slug: unified-to-legal-matter
+- name: LegalPracticearea
+  property_count: 9
+  slug: unified-to-legal-practicearea
+- name: LegalPracticeareas
+  property_count: 0
+  slug: unified-to-legal-practiceareas
+- name: LegalTimeentries
+  property_count: 0
+  slug: unified-to-legal-timeentries
+- name: LegalTimeentry
+  property_count: 19
+  slug: unified-to-legal-timeentry
 - name: LmsActivities
   property_count: 0
   slug: unified-to-lmsactivities
@@ -3050,6 +3435,60 @@ json_schemas:
 - name: PaymentSubscriptions
   property_count: 0
   slug: unified-to-paymentsubscriptions
+- name: PerformanceCycle
+  property_count: 12
+  slug: unified-to-performance-cycle
+- name: PerformanceFeedback
+  property_count: 11
+  slug: unified-to-performance-feedback
+- name: PerformanceFeedbacks
+  property_count: 0
+  slug: unified-to-performance-feedbacks
+- name: PerformanceGoal
+  property_count: 19
+  slug: unified-to-performance-goal
+- name: PerformanceReview
+  property_count: 19
+  slug: unified-to-performance-review
+- name: PerformanceReviews
+  property_count: 0
+  slug: unified-to-performance-reviews
+- name: PlmBomline
+  property_count: 14
+  slug: unified-to-plm-bomline
+- name: PlmCategories
+  property_count: 0
+  slug: unified-to-plm-categories
+- name: PlmCategory
+  property_count: 10
+  slug: unified-to-plm-category
+- name: PlmChange
+  property_count: 19
+  slug: unified-to-plm-change
+- name: PlmDocument
+  property_count: 19
+  slug: unified-to-plm-document
+- name: PlmPart
+  property_count: 22
+  slug: unified-to-plm-part
+- name: PrintingFile
+  property_count: 14
+  slug: unified-to-printing-file
+- name: PrintingOrder
+  property_count: 18
+  slug: unified-to-printing-order
+- name: PrintingProduct
+  property_count: 17
+  slug: unified-to-printing-product
+- name: PrintingQuote
+  property_count: 15
+  slug: unified-to-printing-quote
+- name: PrintingTemplate
+  property_count: 11
+  slug: unified-to-printing-template
+- name: PrintingTemplates
+  property_count: 0
+  slug: unified-to-printing-templates
 - name: property_AccountingAccount_taxonomy
   property_count: 0
   slug: unified-to-property-accountingaccount-taxonomy
@@ -4637,6 +5076,12 @@ json_schemas:
 - name: property_KmsPage_metadata
   property_count: 0
   slug: unified-to-property-kmspage-metadata
+- name: PropertyLease
+  property_count: 21
+  slug: unified-to-property-lease
+- name: PropertyListing
+  property_count: 36
+  slug: unified-to-property-listing
 - name: property_LmsClass_instructor_ids
   property_count: 0
   slug: unified-to-property-lmsclass-instructor-ids
@@ -4826,6 +5271,9 @@ json_schemas:
 - name: property_PaymentSubscription_lineitems
   property_count: 0
   slug: unified-to-property-paymentsubscription-lineitems
+- name: PropertyProspect
+  property_count: 21
+  slug: unified-to-property-prospect
 - name: property_RepoOrganization_user_ids
   property_count: 0
   slug: unified-to-property-repoorganization-user-ids
@@ -4838,6 +5286,12 @@ json_schemas:
 - name: property_RepoPullrequest_user_ids
   property_count: 0
   slug: unified-to-property-repopullrequest-user-ids
+- name: PropertyReservation
+  property_count: 33
+  slug: unified-to-property-reservation
+- name: PropertyResident
+  property_count: 21
+  slug: unified-to-property-resident
 - name: property_ScimGroup_members
   property_count: 0
   slug: unified-to-property-scimgroup-members
@@ -5063,6 +5517,27 @@ json_schemas:
 - name: property_Webhook_runs
   property_count: 0
   slug: unified-to-property-webhook-runs
+- name: PropertyWorkorder
+  property_count: 21
+  slug: unified-to-property-workorder
+- name: QmsAction
+  property_count: 23
+  slug: unified-to-qms-action
+- name: QmsActions
+  property_count: 0
+  slug: unified-to-qms-actions
+- name: QmsAudit
+  property_count: 23
+  slug: unified-to-qms-audit
+- name: QmsInspection
+  property_count: 28
+  slug: unified-to-qms-inspection
+- name: QmsInspections
+  property_count: 0
+  slug: unified-to-qms-inspections
+- name: QmsIssue
+  property_count: 27
+  slug: unified-to-qms-issue
 - name: RegionTarget
   property_count: 2
   slug: unified-to-regiontarget
@@ -5198,6 +5673,24 @@ json_schemas:
 - name: SigningTemplates
   property_count: 0
   slug: unified-to-signingtemplates
+- name: SocialComment
+  property_count: 16
+  slug: unified-to-social-comment
+- name: SocialComments
+  property_count: 0
+  slug: unified-to-social-comments
+- name: SocialInsight
+  property_count: 10
+  slug: unified-to-social-insight
+- name: SocialPost
+  property_count: 23
+  slug: unified-to-social-post
+- name: SocialProfile
+  property_count: 20
+  slug: unified-to-social-profile
+- name: SocialReview
+  property_count: 14
+  slug: unified-to-social-review
 - name: StorageFile
   property_count: 18
   slug: unified-to-storage-file
@@ -5405,13 +5898,13 @@ modified: '2026-05-19'
 name: Unified.to
 nav: Providers
 network: true
-overview: 'Unified.to publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Accounting API, Ads API, Assessment API, and 28 more. Tagged areas include Integration and Unified API.
+overview: 'Unified.to publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Accounting API, Ads API, Assessment API, and 44 more. Tagged areas include Integration, Unified API, CRM, Human Resources, and Messaging.
 
 
-  The Unified.to catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Unified.to catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Unified.to''s developer surface includes authentication, engineering blog, changelog, pricing, documentation, getting-started guide, signup flow, and 54 more developer resources.'
+  Unified.to''s developer surface includes changelog, sandbox, authentication, engineering blog, pricing, documentation, getting-started guide, and 78 more developer resources.'
 plans:
 - name: Unified.to Plans Pricing
   plan_count: 4
@@ -5419,7 +5912,7 @@ plans:
 - name: Unified.to Price Estimates
   plan_count: 0
   slug: unified-to-price-estimates
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Unified.to Rate Limits
@@ -5437,6 +5930,18 @@ rules:
     warn: 4
   slug: unified-to-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Unified.to API Rules
+  rule_count: 67
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 3
+    warn: 12
+  slug: unified-to-rules
+- authorship: generated
   effective_rule_count: 80
   extends:
   - spectral:oas
@@ -5450,59 +5955,62 @@ rules:
   slug: unified-to-spectral-rules
 score:
   band: exemplar
-  composite: 72.3
+  composite: 75.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.69
       facet: regulatory
-      mean: 15.1
-      score: 35.3
+      mean: 18.8
+      score: 36.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 67.24
+    base: 73.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.34
+    uncapped: 75.27
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 74.0
+    artifact_dirs: 50
+    catalog_earned: 79.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 41.0
+    catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 3.0
   facets:
-    access_clarity: 91.5
-    contract_governance: 27.3
-    contract_quality: 76.8
-    developer_ergonomics: 69.8
-    discoverability: 60.0
-    operational_transparency: 50.0
-  previous_composite: 72.2
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 75.5
+    developer_ergonomics: 78.5
+    discoverability: 69.6
+    operational_transparency: 64.3
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 29
+      total: 45
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    matched_via: weak_tags
+    regime: Employment & Payroll
+    regime_id: employment_payroll
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/unified-to/unified-to-2026-06-20T200106.png
 security:
 - kind: authentication
@@ -5521,10 +6029,26 @@ security:
   name: Unified.to Trust Center
   slug: unified-to-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 4
+skills:
+- name: unified-to-create-and-retrieve-commerce-item
+  slug: unified-to-create-and-retrieve-commerce-item
+- name: unified-to-create-and-retrieve-payment
+  slug: unified-to-create-and-retrieve-payment
+- name: unified-to-create-connection
+  slug: unified-to-create-connection
+- name: unified-to-create-crm-contact
+  slug: unified-to-create-crm-contact
 slug: unified-to
 tags:
 - Integration
 - Unified API
+- CRM
+- Human Resources
+- Messaging
+- Calendar
+- Accounting
+- B2B SaaS
 use_cases:
 - description: Sync contacts, companies, and deals across 47 CRM platforms with a single API integration.
   name: CRM Integration

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.1
-  scored_at: '2026-12-12'
+  score: 18.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public v0.1 API for browsing MCP servers, server versions, and ecosystem metadata in the PulseMCP Registry. Implements the Generic MCP Registry API specification with PulseMCP enrichments (popularity,
@@ -124,6 +128,10 @@ common:
   title: ''
   type: Clients
   url: https://www.pulsemcp.com/clients
+- group: other
+  title: ''
+  type: UseCases
+  url: https://www.pulsemcp.com/use-cases
 - group: other
   title: ''
   type: Submit
@@ -217,19 +225,19 @@ common:
   type: AIPreferences
   url: ai-preferences/pulsemcp-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pulsemcp/content
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pulsemcp/air
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pulsemcp/ai-artifacts
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/pulsemcp/linear-mcp-client-bridge
 created: '2026-05-25'
@@ -247,30 +255,30 @@ network: true
 overview: 'PulseMCP is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include MCP, AI Agents, Agentic Engineering, Directory, and Registry.
 
 
-  PulseMCP''s developer surface includes CLI, changelog, engineering blog, documentation, support, GitHub presence, and 35 more developer resources.'
+  PulseMCP''s developer surface includes CLI, changelog, engineering blog, documentation, support, GitHub presence, and 36 more developer resources.'
 plans:
 - name: PulseMCP Plans Pricing
   plan_count: 0
   slug: pulsemcp-plans-pricing
-random_paper: 5
+random_paper: 33
 rate_limits:
 - limit_count: 3
   name: PulseMCP Rate Limits
   slug: pulsemcp-rate-limits
 score:
   band: thin
-  composite: 36.0
+  composite: 36.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 35.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.98
+    uncapped: 36.16
   coverage:
     artifact_dirs: 25
     catalog_earned: 49.0
@@ -286,7 +294,7 @@ score:
     developer_ergonomics: 67.4
     discoverability: 71.7
     operational_transparency: 47.6
-  previous_composite: 35.8
+  previous_composite: 36.0
   provenance:
     conformance: derived
     mcp: first-party
@@ -296,9 +304,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-12-12'
+  score: 30.9
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - description: Redpanda implements the Apache Kafka wire protocol natively, allowing existing Kafka clients (producers, consumers, AdminClient, Streams, Connect) to work unchanged against Redpanda brokers on TCP por
@@ -223,8 +227,12 @@ common:
   title: ''
   type: FinOps
   url: finops/redpanda-finops.yml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.redpanda.com/partners
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://www.redpanda.com/blog/building-low-code-mcp-servers-in-redpanda-cloud
 - group: agent
@@ -242,11 +250,11 @@ common:
   type: DataLicense
   url: data-license/redpanda-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/redpanda-data/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/redpanda-data/ai-sdk-go
 created: '2026-05-08'
@@ -275,30 +283,30 @@ network: true
 overview: 'Redpanda is listed with 10 APIs on the [APIs.io](https://apis.io/) network, including Admin API, and 9 more. Tagged areas include Streaming, Kafka, Event Streaming, Real-Time, and Data Platform.
 
 
-  Redpanda''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, developer console, code examples, and 29 more developer resources.'
+  Redpanda''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, developer console, code examples, and 30 more developer resources.'
 plans:
 - name: Redpanda Plans Pricing
   plan_count: 5
   slug: redpanda-plans-pricing
-random_paper: 19
+random_paper: 31
 rate_limits:
 - limit_count: 6
   name: Redpanda Rate Limits
   slug: redpanda-rate-limits
 score:
   band: thin
-  composite: 37.3
+  composite: 37.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.76
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 20.2
       weight: 0.15
     base: 37.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.27
+    uncapped: 37.8
   coverage:
     artifact_dirs: 17
     catalog_earned: 36.0
@@ -306,7 +314,7 @@ score:
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.5
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
@@ -314,7 +322,7 @@ score:
     developer_ergonomics: 43.5
     discoverability: 63.3
     operational_transparency: 40.5
-  previous_composite: 36.2
+  previous_composite: 37.3
   provenance:
     mcp: first-party
   regulatory:
@@ -322,9 +330,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

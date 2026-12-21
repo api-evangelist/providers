@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,6 +12,7 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
@@ -32,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: documented
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -130,6 +135,15 @@ collections:
   name: Reloadly Airtime Authentication Transactions API
   slug: open-reloadly-transactions-api
 common:
+- group: start
+  href: https://artifacts.apis.io/reloadly/sandbox/reloadly-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/reloadly-sandbox.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.reloadly.com/developer-tools/get-started/products-quickstart
 - group: design
   href: https://artifacts.apis.io/reloadly/rules/reloadly-rules.yml
   title: ''
@@ -281,6 +295,14 @@ common:
   title: ''
   type: Blog
   url: https://www.reloadly.com/blog/feed/
+coverage:
+  checked: '2026-12-12'
+  detail: OpenAPI spec endpoints return 401 Unauthorized, requiring OAuth credentials.
+  evidence:
+  - status: 401
+    url: https://topups.reloadly.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2025-02-08'
 description: Reloadly is a global digital rewards and payments platform providing APIs for sending digital gift cards, airtime top-ups, and data bundles worldwide. The platform connects businesses to 3,000+ gift card brands across 14,000+ products in 140+ countries and 800+ mobile operators in 170+ countries. Reloadly's REST APIs use OAuth 2.0 client credentials authentication with separate sandbox and production environments.
 examples:
@@ -368,7 +390,7 @@ overview: 'Reloadly publishes 2 API contracts, indexed on the [APIs.io](https://
   The Reloadly catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Reloadly''s developer surface includes authentication, documentation, support, pricing, engineering blog, and 28 more developer resources.'
+  Reloadly''s developer surface includes sandbox, getting-started guide, authentication, documentation, support, pricing, engineering blog, and 28 more developer resources.'
 plans:
 - name: Reloadly Plans Pricing
   plan_count: 3
@@ -403,14 +425,14 @@ rules:
   slug: reloadly-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.91
+      contribution: -0.55
       facet: regulatory
       mean: 19.5
-      score: 13.4
+      score: 15.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -418,22 +440,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.23
+    base: 45.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.61
+    uncapped: 44.69
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 70.8
     catalog_earned_first_party: 0.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.0
+  delta: 4.1
   facets:
     access_clarity: 23.4
     contract_governance: 28.0
     contract_quality: 74.8
-    developer_ergonomics: 23.8
+    developer_ergonomics: 42.4
     discoverability: 73.2
     operational_transparency: 26.2
   needs_work:
@@ -442,7 +464,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.6
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -458,10 +480,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 13.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 15.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

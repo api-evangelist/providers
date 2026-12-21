@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: Bessemer Venture Partners
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 0
 slug: bessemer-venture-partners
 tags:
 - Venture Capital

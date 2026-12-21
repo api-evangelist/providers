@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-12-12'
+  score: 39.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -181,6 +185,22 @@ collections:
   name: Sendle Shipping Manifests Utility API
   slug: open-sendle-utility-api
 common:
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.sendle.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.sendle.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.sendle.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://order.sendle.com/auth/login
 - group: design
   href: https://artifacts.apis.io/sendle/rules/sendle-rules.yml
   title: ''
@@ -227,7 +247,7 @@ common:
   url: vendors/sendle-vendors.yml
 - group: other
   href: https://artifacts.apis.io/sendle/capabilities/sendle-capability-edges.yml
-  title: ''
+  title: Sendle Business Capability Map
   type: CapabilityMap
   url: capabilities/sendle-capability-edges.yml
 - group: build
@@ -250,97 +270,89 @@ common:
   type: Authentication
   url: authentication/sendle-authentication.yml
 - group: company
-  title: ''
+  title: Sendle
   type: Website
   url: https://www.sendle.com
 - group: build
-  title: ''
+  title: Sendle on GitHub
   type: GitHub
   url: https://github.com/sendle
 - group: company
-  title: ''
+  title: Sendle on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/sendle
 - group: commercial
   href: https://artifacts.apis.io/sendle/plans/sendle-plans-pricing.yml
-  title: ''
+  title: Sendle Plans
   type: Plans
   url: plans/sendle-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/sendle/rate-limits/sendle-rate-limits.yml
-  title: ''
+  title: Sendle Rate Limits
   type: RateLimits
   url: rate-limits/sendle-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/sendle/finops/sendle-finops.yml
-  title: ''
+  title: Sendle FinOps Mapping
   type: FinOps
   url: finops/sendle-finops.yml
 - group: design
   href: https://artifacts.apis.io/sendle/vocabulary/sendle-vocabulary.yml
-  title: ''
+  title: Sendle Vocabulary
   type: Vocabulary
   url: vocabulary/sendle-vocabulary.yml
 - group: operate
-  title: ''
+  title: Sendle API Support
   type: Support
   url: mailto:api@sendle.com
 - group: build
   href: https://artifacts.apis.io/sendle/packages/sendle-packages.yml
-  title: ''
+  title: Sendle Client Libraries (community)
   type: Packages
   url: packages/sendle-packages.yml
 - group: agent
   href: https://artifacts.apis.io/sendle/llms/sendle-llms.txt
-  title: ''
+  title: Sendle llms.txt
   type: LLMsTxt
   url: llms/sendle-llms.txt
 - group: design
   href: https://artifacts.apis.io/sendle/conventions/sendle-conventions.yml
-  title: ''
+  title: Sendle API Conventions
   type: Conventions
   url: conventions/sendle-conventions.yml
 - group: design
   href: https://artifacts.apis.io/sendle/conventions/sendle-conventions.yml
-  title: ''
+  title: Sendle Idempotency (Idempotency-Key on order creation)
   type: Idempotency
   url: conventions/sendle-conventions.yml
 - group: design
   href: https://artifacts.apis.io/sendle/data-model/sendle-data-model.yml
-  title: ''
+  title: Sendle Data Model
   type: DataModel
   url: data-model/sendle-data-model.yml
 - group: design
   href: https://artifacts.apis.io/sendle/errors/sendle-problem-types.yml
-  title: ''
+  title: Sendle Error Catalog
   type: ErrorCatalog
   url: errors/sendle-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/sendle/lifecycle/sendle-lifecycle.yml
-  title: ''
+  title: Sendle API Lifecycle (retired)
   type: Lifecycle
   url: lifecycle/sendle-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/sendle/conformance/sendle-conformance.yml
-  title: ''
+  title: Sendle Standards Conformance
   type: Conformance
   url: conformance/sendle-conformance.yml
 coverage:
-  checked: '2026-08-26'
-  detail: Sendle ceased operations on 2026-01-11 and entered liquidation; api.sendle.com, developers.sendle.com, sandbox.sendle.com, status.sendle.com and try.sendle.com all return NXDOMAIN from the sendle.com authoritative nameserver, leaving only a client-rendered marketing shell on www.sendle.com that answers every /.well-known/ path with the same 18,276-byte HTML body.
+  checked: '2026-12-12'
+  detail: Sendle's current website provides no public OpenAPI or other contract; existing specs are for the prior operator and do not belong to the relaunched company.
   evidence:
-  - status: 0
-    url: https://api.sendle.com/api/ping
-  - status: 0
-    url: https://developers.sendle.com/reference/welcome
-  - status: 0
-    url: https://status.sendle.com
-  - status: 200
-    url: https://www.sendle.com/.well-known/security.txt
   - status: 200
     url: https://www.sendle.com
-  reason: defunct
-  state: none
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: Sendle is a parcel delivery service built for small businesses, best known for 100%-carbon-neutral door-to-door shipping in Australia, the United States and Canada. The original operator, Sendle Pty Ltd, ceased trading in January 2026 and entered liquidation, and its API host, developer hub, sandbox and status page were withdrawn from DNS. In July 2026 McKenna Worldwide Services, an Australian logistics company with Quantium Solutions heritage, bought the Sendle brand, domain names and trademarks from the liquidators (not the company or its debts) and relaunched it, debuting the new Sendle at Online Retailer in Sydney on 22-23 July with operations expected by September 2026; Quantium Solutions handles the deliveries behind the customer-facing brand. As of 3 October 2026 www.sendle.com answers again, but api.sendle.com and developers.sendle.com still do not resolve, so no API from the relaunched Sendle has been confirmed. The five OpenAPI definitions in this repository describe
   the original operator's API (quoting, orders, labels, tracking, USPS SCAN-Form manifests and tracking webhooks over HTTP Basic Authentication) and are kept as the record of that contract.
@@ -395,12 +407,12 @@ overview: 'Sendle publishes 1 API contract, indexed on the [APIs.io](https://api
   The Sendle catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Sendle''s developer surface includes sandbox, authentication, GitHub presence, support, and 26 more developer resources.'
+  Sendle''s developer surface includes documentation, sandbox, authentication, GitHub presence, support, and 29 more developer resources.'
 plans:
 - name: Sendle Plans Pricing
   plan_count: 3
   slug: sendle-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 3
   name: Sendle Rate Limits
@@ -443,14 +455,14 @@ rules:
   slug: sendle-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 54.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -458,22 +470,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.4
+    base: 54.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.05
+    uncapped: 54.0
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 90.0
     catalog_earned_first_party: 24.0
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 9.0
   facets:
-    access_clarity: 25.5
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 71.2
-    developer_ergonomics: 26.2
+    contract_quality: 72.0
+    developer_ergonomics: 35.5
     discoverability: 73.2
     operational_transparency: 54.8
   jurisdiction:
@@ -486,7 +498,7 @@ score:
     regions:
     - anz
     - north-america
-  previous_composite: 40.9
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -502,10 +514,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

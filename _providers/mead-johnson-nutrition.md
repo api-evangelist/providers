@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -51,7 +55,7 @@ common:
   type: Blog
   url: https://www.meadjohnson.com/blog/
 - group: other
-  title: ''
+  title: Reckitt Benckiser
   type: ParentCompany
   url: https://apis.io/providers/reckitt/
 - group: auth
@@ -67,6 +71,10 @@ common:
   title: ''
   type: Website
   url: https://www.meadjohnson.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.meadjohnson.com/integrations
 created: '2026-03-24'
 description: Mead Johnson Nutrition was a manufacturer of infant formula and other pediatric nutrition products before being acquired by Reckitt Benckiser in 2017. No public developer APIs are currently documented.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mead-johnson-nutrition.png
@@ -78,7 +86,7 @@ network: true
 overview: 'Mead Johnson Nutrition is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Consumer Goods, Infant Formula, Nutrition, and Pediatric.
 
 
-  Mead Johnson Nutrition''s developer surface includes engineering blog and 4 more developer resources.'
+  Mead Johnson Nutrition''s developer surface includes engineering blog and 5 more developer resources.'
 press:
 - date: ''
   title: Mead Johnson Nutrition Celebrates 120 Years of ...
@@ -95,21 +103,21 @@ press:
 - date: ''
   title: Analysis of Key Market Segments Driving the Artificial
   url: https://www.openpr.com/news/4512210/analysis-of-key-market-segments-driving-the-artificial
-random_paper: 0
+random_paper: 28
 score:
   band: minimal
-  composite: 2.1
+  composite: 2.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.1
       weight: 0.15
     base: 4.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.13
+    uncapped: 2.29
   coverage:
     artifact_dirs: 7
     catalog_earned: 22.0
@@ -117,7 +125,7 @@ score:
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -132,9 +140,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

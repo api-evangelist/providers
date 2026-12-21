@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -26,20 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-21'
+  score: 4.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Open data and research datasets provided by Major Labs, accessible via their public data pages.
@@ -143,35 +150,37 @@ overview: 'Major Labs is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Major Labs'' developer surface includes documentation, API reference, engineering blog, and 13 more developer resources.'
-random_paper: 6
+random_paper: 10
 score:
   band: emerging
-  composite: 15.7
+  composite: 16.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.3
+      contribution: -0.13
       facet: regulatory
       mean: 19.5
-      score: 17.5
+      score: 18.6
       weight: 0.15
-    base: 15.97
+    base: 16.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.67
+    uncapped: 16.09
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 73.3
+    developer_ergonomics: 18.6
+    discoverability: 76.7
     operational_transparency: 14.3
+  previous_composite: 15.9
   provenance:
     mcp: first-party
   regulatory:
@@ -179,13 +188,15 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 18.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/majorlabs-co/majorlabs-co-2026-12-08T225830.png
 security:
 - kind: domain-security
   name: Major Labs Domain Security

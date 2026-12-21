@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-12-12'
+  score: 4.7
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -123,23 +127,23 @@ overview: 'Wise Mango, Inc. is profiled on the [APIs.io](https://apis.io/) netwo
 
 
   Wise Mango, Inc.''s developer surface includes engineering blog, documentation, pricing, and 10 more developer resources.'
-random_paper: 27
+random_paper: 31
 score:
   band: emerging
-  composite: 11.5
+  composite: 11.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.63
+      contribution: -0.25
       facet: regulatory
       mean: 15.1
-      score: 10.9
+      score: 13.4
       weight: 0.15
     base: 12.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.46
+    uncapped: 11.83
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -159,7 +163,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 11.2
+  previous_composite: 11.5
   provenance:
     mcp: first-party
   regulatory:
@@ -167,9 +171,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

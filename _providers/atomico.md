@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: Atomico
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 28
 slug: atomico
 tags:
 - Venture Capital

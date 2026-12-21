@@ -34,98 +34,213 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 15
 apis:
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The API Usage Stats API from ContactOut — 1 operation(s) for api usage stats.
   name: ContactOut API Usage Stats API
+  phrasing_intents:
+  - id: usageStats
+    intent: Get API usage stats
+    question: How many API calls have I used this month?
+  phrasing_ops: 1
   slug: contactout-api-usage-stats-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The Campaigns API API from ContactOut — 5 operation(s) for campaigns api.
   name: ContactOut Campaigns API
+  phrasing_intents:
+  - id: campaignsListCampaigns
+    intent: List email campaigns
+    question: Which email campaigns have I created?
+  - id: campaignsGetCampaign
+    intent: Get an email campaign
+    question: How do I see the status of one email campaign?
+  - id: campaignsAddRecipients
+    intent: Add recipients to a campaign
+    question: How do I add new contacts to an email campaign?
+  - id: campaignsRemoveRecipients
+    intent: Remove recipients from a campaign
+    question: How do I take contacts off an email campaign?
+  - id: campaignsStartCampaign
+    intent: Start an email campaign
+    question: How do I launch an email campaign?
+  - id: campaignsStopCampaign
+    intent: Stop an email campaign
+    question: How do I pause an email campaign?
+  phrasing_ops: 6
   slug: contactout-campaigns-api-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The Company information from domains API from ContactOut — 1 operation(s) for company information from domains.
   name: ContactOut Company information from domains API
+  phrasing_intents:
+  - id: companyInformationFromDomains
+    intent: Get company information from domains
+    question: How do I enrich company profiles from a list of domains?
+  phrasing_ops: 1
   slug: contactout-company-information-from-domains-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The Company Search API API from ContactOut — 1 operation(s) for company search api.
   name: ContactOut Company Search API
+  phrasing_intents:
+  - id: companySearch
+    intent: Find companies using technologies
+    question: Which companies use a given technology stack?
+  phrasing_ops: 1
   slug: contactout-company-search-api-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The Contact Checker API API from ContactOut — 3 operation(s) for contact checker api.
   name: ContactOut Contact Checker API
+  phrasing_intents:
+  - id: contactCheckerPersonalEmailChecker
+    intent: Check a person's personal email from LinkedIn
+    question: Can I find a person's personal email address from their LinkedIn profile?
+  - id: contactCheckerWorkEmailChecker
+    intent: Check the work email on a LinkedIn profile
+    question: How do I find a person's professional email from their LinkedIn profile?
+  - id: contactCheckerPhoneNumberChecker
+    intent: Check a person's phone number from LinkedIn
+    question: Can I find a person's phone number from their LinkedIn profile?
+  phrasing_ops: 3
   slug: contactout-contact-checker-api-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The Contact Info API - Bulk API from ContactOut — 3 operation(s) for contact info api - bulk.
   name: ContactOut Contact Info API - Bulk API
+  phrasing_intents:
+  - id: contactInfoBulkV1BulkContactinfo
+    intent: Look up contact info for LinkedIn profiles (v1)
+    question: Can I get email and phone numbers for a batch of LinkedIn profiles in one v1 request?
+  - id: contactInfoBulkV2BulkContactinfo
+    intent: Look up contact info for LinkedIn profiles (v2)
+    question: Can I get work and personal emails for LinkedIn profiles in one v2 request?
+  - id: contactInfoBulkV2BulkContactinfoGet
+    intent: Get results of a v2 bulk contact info lookup
+    question: How do I retrieve the contact info results once my v2 bulk lookup finishes?
+  phrasing_ops: 3
   slug: contactout-contact-info-api-bulk-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The Contact Info API - Single API from ContactOut — 1 operation(s) for contact info api - single.
   name: ContactOut Contact Info API - Single API
+  phrasing_intents:
+  - id: contactInfoSingleFromLinkedinProfile
+    intent: Find a person's email from their LinkedIn profile
+    question: Can I get someone's work email from their LinkedIn profile?
+  phrasing_ops: 1
   slug: contactout-contact-info-api-single-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The Decision Makers API API from ContactOut — 1 operation(s) for decision makers api.
   name: ContactOut Decision Makers API
+  phrasing_intents:
+  - id: decisionMakers
+    intent: Find decision makers at a company
+    question: Who are the decision makers at a company?
+  phrasing_ops: 1
   slug: contactout-decision-makers-api-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The Email to LinkedIn API API from ContactOut — 1 operation(s) for email to linkedin api.
   name: ContactOut Email to LinkedIn API
+  phrasing_intents:
+  - id: emailToLinkedin
+    intent: Find a person's LinkedIn profile from an email
+    question: How do I find a person's LinkedIn profile from their email address?
+  phrasing_ops: 1
   slug: contactout-email-to-linkedin-api-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The Email Verifier API API from ContactOut — 3 operation(s) for email verifier api.
   name: ContactOut Email Verifier API
+  phrasing_intents:
+  - id: emailVerifierSingle
+    intent: Verify a single email address
+    question: Is a given email address valid and deliverable?
+  - id: emailVerifierBulk
+    intent: Verify many email addresses at once
+    question: Can I validate a whole list of email addresses in one request?
+  - id: emailVerifierBulkGet
+    intent: Check a bulk verification job
+    question: Has my bulk email verification finished?
+  phrasing_ops: 3
   slug: contactout-email-verifier-api-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The Hashed Email API API from ContactOut — 1 operation(s) for hashed email api.
   name: ContactOut Hashed Email API
+  phrasing_intents:
+  - id: hashedEmail
+    intent: Look up email addresses from LinkedIn profiles
+    question: How do I get email addresses for a list of LinkedIn profiles?
+  phrasing_ops: 1
   slug: contactout-hashed-email-api-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The LinkedIn Profile API API from ContactOut — 2 operation(s) for linkedin profile api.
   name: ContactOut LinkedIn Profile API
+  phrasing_intents:
+  - id: linkedinProfileFromLinkedinUrl
+    intent: Find a person's email and phone from a LinkedIn profile
+    question: How do I get a person's email and phone number from their LinkedIn profile URL?
+  - id: linkedinProfileFromEmailAddress
+    intent: Find a person's LinkedIn profile from an email address
+    question: How do I find a person's LinkedIn profile from their email address?
+  phrasing_ops: 2
   slug: contactout-linkedin-profile-api-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The People Count API API from ContactOut — 1 operation(s) for people count api.
   name: ContactOut People Count API
+  phrasing_intents:
+  - id: peopleCount
+    intent: Count people records
+    question: How many people records does ContactOut hold?
+  phrasing_ops: 1
   slug: contactout-people-count-api-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The People Enrich API API from ContactOut — 1 operation(s) for people enrich api.
   name: ContactOut People Enrich API
+  phrasing_intents:
+  - id: peopleEnrich
+    intent: Find a person's email and phone
+    question: How do I get a person's work email and phone from their LinkedIn?
+  phrasing_ops: 1
   slug: contactout-people-enrich-api-api
 - baseURL: https://api.contactout.com
   baseurl_source: declared
   description: The People Search API API from ContactOut — 1 operation(s) for people search api.
   name: ContactOut People Search API
+  phrasing_intents:
+  - id: peopleSearch
+    intent: Find people by job title, skills and company
+    question: How do I find people with a given job title and skills at a company?
+  phrasing_ops: 1
   slug: contactout-people-search-api-api
 artifact_total: 57
 asyncapis:
@@ -451,7 +566,7 @@ plans:
 - name: ContactOut Price Estimates
   plan_count: 0
   slug: contactout-price-estimates
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: ContactOut Rate Limits
@@ -476,14 +591,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 53.4
+  composite: 53.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -493,7 +608,7 @@ score:
       weight: 0.1
     base: 52.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.37
+    uncapped: 53.64
   coverage:
     artifact_dirs: 40
     catalog_earned: 92.0
@@ -501,7 +616,7 @@ score:
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 19.7
@@ -509,7 +624,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 80.0
     operational_transparency: 54.8
-  previous_composite: 53.6
+  previous_composite: 53.4
   provenance:
     conformance: derived
     contracts:
@@ -524,9 +639,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

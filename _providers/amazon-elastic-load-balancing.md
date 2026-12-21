@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -306,7 +310,7 @@ arazzos:
 - description: Resolve a load balancer by name and apply an attribute change.
   name: Amazon Elastic Load Balancing Tune Load Balancer Attributes
   slug: amazon-elastic-load-balancing-tune-load-balancer-attributes-workflow
-artifact_total: 134
+artifact_total: 139
 collections:
 - collection_type: postman
   name: Amazon Elastic Load Balancing v2 API
@@ -468,7 +472,7 @@ common:
   url: https://aws.amazon.com/elasticloadbalancing/
 - group: other
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/capabilities/amazon-elastic-load-balancing-capability-edges.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-elastic-load-balancing-capability-edges.yml
 - group: agent
@@ -502,57 +506,57 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-elastic-load-balancing/overview
 - group: design
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/arazzo/amazon-elastic-load-balancing-add-host-based-routing-rule-workflow.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Add a Host-Based Routing Rule
   type: Arazzo
   url: arazzo/amazon-elastic-load-balancing-add-host-based-routing-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/arazzo/amazon-elastic-load-balancing-add-listener-to-existing-load-balancer-workflow.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Add a Listener to an Existing Load Balancer
   type: Arazzo
   url: arazzo/amazon-elastic-load-balancing-add-listener-to-existing-load-balancer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/arazzo/amazon-elastic-load-balancing-add-path-maintenance-rule-workflow.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Add a Path-Based Maintenance Rule
   type: Arazzo
   url: arazzo/amazon-elastic-load-balancing-add-path-maintenance-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/arazzo/amazon-elastic-load-balancing-audit-load-balancer-configuration-workflow.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Audit Load Balancer Configuration
   type: Arazzo
   url: arazzo/amazon-elastic-load-balancing-audit-load-balancer-configuration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/arazzo/amazon-elastic-load-balancing-decommission-load-balancer-workflow.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Decommission a Load Balancer
   type: Arazzo
   url: arazzo/amazon-elastic-load-balancing-decommission-load-balancer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/arazzo/amazon-elastic-load-balancing-drain-and-deregister-target-workflow.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Drain and Deregister a Target
   type: Arazzo
   url: arazzo/amazon-elastic-load-balancing-drain-and-deregister-target-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/arazzo/amazon-elastic-load-balancing-poll-target-health-until-healthy-workflow.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Poll Target Health Until Healthy
   type: Arazzo
   url: arazzo/amazon-elastic-load-balancing-poll-target-health-until-healthy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/arazzo/amazon-elastic-load-balancing-provision-application-load-balancer-workflow.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Provision an Application Load Balancer
   type: Arazzo
   url: arazzo/amazon-elastic-load-balancing-provision-application-load-balancer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/arazzo/amazon-elastic-load-balancing-provision-network-load-balancer-workflow.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Provision a Network Load Balancer
   type: Arazzo
   url: arazzo/amazon-elastic-load-balancing-provision-network-load-balancer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/arazzo/amazon-elastic-load-balancing-register-targets-and-check-health-workflow.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Register Targets and Check Health
   type: Arazzo
   url: arazzo/amazon-elastic-load-balancing-register-targets-and-check-health-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/arazzo/amazon-elastic-load-balancing-tune-load-balancer-attributes-workflow.yml
-  title: ''
+  title: Amazon Elastic Load Balancing Tune Load Balancer Attributes
   type: Arazzo
   url: arazzo/amazon-elastic-load-balancing-tune-load-balancer-attributes-workflow.yml
 - group: start
@@ -641,6 +645,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-elastic-load-balancing-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-elastic-load-balancing/terms/amazon-elastic-load-balancing-terms-of-service.yml
   title: ''
@@ -727,6 +735,17 @@ finops:
   slug: amazon-elastic-load-balancing-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Distribute traffic across EC2 instances
+  name: Amazon EC2
+- description: Load balance traffic to containerized applications
+  name: Amazon ECS
+- description: Route HTTP requests directly to Lambda functions
+  name: AWS Lambda
+- description: Integrate with DNS for global traffic routing
+  name: Amazon Route 53
+- description: Protect applications from web exploits and bots
+  name: AWS WAF
 json_schemas:
 - name: Action
   property_count: 5
@@ -949,12 +968,12 @@ overview: 'Amazon Elastic Load Balancing is listed with 11 APIs on the [APIs.io]
   The Amazon Elastic Load Balancing catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Elastic Load Balancing''s developer surface includes CLI, changelog, getting-started guide, pricing, authentication, developer portal, documentation, and 63 more developer resources.'
+  Amazon Elastic Load Balancing''s developer surface includes CLI, changelog, getting-started guide, pricing, authentication, developer portal, documentation, and 64 more developer resources.'
 plans:
 - name: Amazon Elastic Load Balancing Plans Pricing
   plan_count: 9
   slug: amazon-elastic-load-balancing-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Amazon Elastic Load Balancing Rate Limits
@@ -1001,10 +1020,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1014,7 +1033,7 @@ score:
       weight: 0.1
     base: 73.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.87
+    uncapped: 75.91
   coverage:
     artifact_dirs: 46
     catalog_earned: 81.0
@@ -1022,7 +1041,7 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -1035,7 +1054,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.7
+  previous_composite: 75.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1050,9 +1069,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

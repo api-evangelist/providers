@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.3
-  scored_at: '2026-12-12'
+  score: 67.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 0
@@ -52,84 +56,87 @@ agentic_access:
   operation_count: 148
   slug: fixture-agentic-access
   summary_line: 148 operations · 88 acting
-api_count: 2
+api_count: 3
 apis:
-- baseURL: https://beta-api.fixture.app/api/v1
+- description: Fixture's public v1 CRM API for Accounts, Contacts, Deals, Leads, Activities, Pipelines, Notes, and Tasks.
+  name: Fixture API
+  slug: fixture-api
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: Create, read, update, and delete company records.
   name: Fixture Accounts API
   slug: fixture-accounts-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: List and ingest CRM Activity records.
   name: Fixture Activities API
   slug: fixture-activities-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: Create, read, update, and delete person records.
   name: Fixture Contacts API
   slug: fixture-contacts-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: Create, read, update, and delete Deal records.
   name: Fixture Deals API
   slug: fixture-deals-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: The Fixture API API from Fixture — 1 operation(s) for fixture api.
   name: Fixture API
   slug: fixture-fixture-api-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: Create, read, update, and convert Leads.
   name: Fixture Leads API
   slug: fixture-leads-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: Create Notes linked to CRM entities.
   name: Fixture Notes API
   slug: fixture-notes-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: List Pipelines and inspect their nested stages.
   name: Fixture Pipelines API
   slug: fixture-pipelines-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: List Task status definitions available to the current organization.
   name: Fixture Task Statuses API
   slug: fixture-task-statuses-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: Create, read, update, and delete Tasks.
   name: Fixture Tasks API
   slug: fixture-tasks-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: The Users API from Fixture — 1 operation(s) for users.
   name: Fixture Users API
   slug: fixture-users-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: The Custom Fields API from Fixture — 8 operation(s) for custom fields.
   name: Fixture Custom Fields API
   slug: fixture-custom-fields-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: The Lead Lists API from Fixture — 3 operation(s) for lead lists.
   name: Fixture Lead Lists API
   slug: fixture-lead-lists-api
-- baseURL: https://beta-api.fixture.app/api/v1
+- baseURL: https://api.fixture.app/api/v1
   baseurl_source: declared
   description: Describe and synchronously query authorized Semantic Query datasets.
   name: Fixture Reporting API
   slug: fixture-reporting-api
-- baseURL: https://beta-api.fixture.app
+- baseURL: https://api.fixture.app
   baseurl_source: declared
   description: The Event Subscriptions API from Fixture, for event subscriptions.
   name: Fixture Event Subscriptions API
   slug: fixture-event-subscriptions-api
-artifact_total: 92
+artifact_total: 99
 asyncapis:
 - description: ''
   name: Fixture Webhooks
@@ -225,7 +232,7 @@ common:
   url: https://www.fixture.ai/whats-new
 - group: other
   href: https://artifacts.apis.io/fixture/capabilities/fixture-capability-edges.yml
-  title: ''
+  title: Fixture Business Capability Map
   type: CapabilityMap
   url: capabilities/fixture-capability-edges.yml
 - group: other
@@ -241,23 +248,23 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://fixture.app
+  url: https://www.fixture.ai
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://fixture.app/docs
+  url: https://www.fixture.ai/docs
 - group: docs
   title: ''
   type: Documentation
-  url: https://fixture.app/docs
+  url: https://www.fixture.ai/docs
 - group: docs
   title: ''
   type: APIReference
-  url: https://fixture.app/docs/api-reference/overview
+  url: https://www.fixture.ai/docs/api-reference/overview
 - group: start
   title: ''
   type: GettingStarted
-  url: https://fixture.app/docs/getting-started/quickstart
+  url: https://www.fixture.ai/docs/getting-started/quickstart
 - group: start
   title: ''
   type: Login
@@ -265,7 +272,7 @@ common:
 - group: start
   title: ''
   type: SignUp
-  url: https://fixture.app/beta
+  url: https://www.fixture.ai/beta
 - group: operate
   title: ''
   type: StatusPage
@@ -273,19 +280,19 @@ common:
 - group: commercial
   title: ''
   type: TermsOfService
-  url: https://fixture.app/terms
+  url: https://www.fixture.ai/terms
 - group: commercial
   title: ''
   type: PrivacyPolicy
-  url: https://fixture.app/privacy
+  url: https://www.fixture.ai/privacy
 - group: operate
   title: ''
   type: RateLimits
-  url: https://fixture.app/docs/api-reference/rate-limiting
+  url: https://www.fixture.ai/docs/api-reference/rate-limiting
 - group: design
   title: ''
   type: ErrorCodes
-  url: https://fixture.app/docs/api-reference/errors
+  url: https://www.fixture.ai/docs/api-reference/errors
 - group: design
   href: https://artifacts.apis.io/fixture/conventions/fixture-conventions.yml
   title: ''
@@ -372,8 +379,8 @@ common:
   type: DataLicense
   url: data-license/fixture-data-license.yml
 created: '2026-07-17'
-description: Fixture is an AI-native CRM built for startups, backed by Y Combinator (Winter 2026 batch). Fixture aggregates every customer interaction — email, calendar, Slack and Slack Connect, meeting notes from Granola, Notion and Circleback, and Stripe billing events — into a single structured activity graph across Accounts, Contacts, Deals, Leads, Tasks and Notes, then uses agents to surface next actions and keep records current without manual data entry. The whole system is programmable — Fixture publishes a documented REST v1 API with a generated OpenAPI 3.1 description, a hosted remote MCP server with OAuth 2.1 and dynamic client registration, and a first-party agent-oriented CLI, so humans and agents work against the same surface.
-image: https://fixture.app/logo-for-black.svg
+description: Fixture is an agentic GTM suite and AI-native CRM for founder-led startups and early GTM teams. It helps you find your next customers, win deals, and grow accounts without manual CRM updates. Connect Gmail, Google Calendar, Slack, Slack Connect, Stripe, PostHog, and meeting notes from Granola, Circleback, or Notion Meetings, or query and update Fixture from Claude, ChatGPT, Codex, and Cursor via its remote MCP server, CLI, and REST API. Backed by Y Combinator (Winter 2026 batch); the canonical site moved from fixture.app to fixture.ai, while the API and MCP endpoint are served from api.fixture.app.
+image: https://www.fixture.ai/fixture_og_image.png
 json_schemas:
 - name: BulkCreatePayload
   property_count: 4
@@ -534,6 +541,24 @@ json_schemas:
 - name: V1UserListPayload
   property_count: 2
   slug: fixture-v1-user-list-payload
+- name: WebhookAction
+  property_count: 7
+  slug: fixture-webhook-action
+- name: WebhookCatalogPayload
+  property_count: 5
+  slug: fixture-webhook-catalog-payload
+- name: WebhookCreate
+  property_count: 8
+  slug: fixture-webhook-create
+- name: WebhookPayload
+  property_count: 33
+  slug: fixture-webhook-payload
+- name: WebhookResultPayload
+  property_count: 3
+  slug: fixture-webhook-result-payload
+- name: WebhookSetup
+  property_count: 7
+  slug: fixture-webhook-setup
 jsonld:
 - class_count: 120
   name: Fixture Context
@@ -541,81 +566,81 @@ jsonld:
   slug: fixture-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at beta-api.fixture.app over HTTP.
+- description: Remote MCP server at api.fixture.app over HTTP.
   name: Fixture MCP
   slug: fixture-mcp
-modified: '2026-09-16'
+modified: '2026-12-19'
 name: Fixture
 nav: Providers
 network: true
-overview: 'Fixture publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounts API, Activities API, Contacts API, and 12 more. Tagged areas include Company, CRM, Sales, B2B, and Artificial Intelligence.
+overview: 'Fixture publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Activities API, Contacts API, and 13 more. Tagged areas include Company, CRM, Sales, B2B, and Artificial Intelligence.
 
 
   The Fixture catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Fixture''s developer surface includes changelog, documentation, API reference, getting-started guide, signup flow, authentication, CLI, and 36 more developer resources.'
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Fixture Rate Limits
   slug: fixture-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 111
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: Fixture API Rules
-  rule_count: 70
+  rule_count: 69
   severity_counts:
-    error: 57
+    error: 59
     hint: 0
-    info: 2
-    warn: 11
+    info: 1
+    warn: 9
   slug: fixture-rules
 score:
   band: strong
-  composite: 64.1
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.19
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 16.4
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 61.73
+    base: 62.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.13
+    uncapped: 61.81
   coverage:
     artifact_dirs: 42
-    catalog_earned: 70.8
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.2
+  delta: -2.3
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 87.8
+    contract_quality: 88.2
     developer_ergonomics: 66.9
-    discoverability: 75.0
+    discoverability: 80.0
     operational_transparency: 59.5
-  previous_composite: 52.9
+  previous_composite: 64.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 93.3
+      marker_coverage: 100.0
       total: 15
     mcp: first-party
     skills: derived
@@ -624,13 +649,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 16.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/fixture/fixture-2026-07-25T214655.png
 security:
 - kind: authentication
@@ -662,5 +687,5 @@ tags:
 - Artificial Intelligence
 - Agents
 - MCP
-website: https://fixture.app
+website: https://www.fixture.ai
 ---

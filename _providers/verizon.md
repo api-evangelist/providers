@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -235,27 +239,27 @@ common:
   type: Website
   url: https://www.verizon.com
 - group: agent
-  title: ''
+  title: Verizon llms.txt
   type: LlmsText
   url: https://www.verizon.com/llms.txt
 - group: start
-  title: ''
+  title: Portal
   type: Portal
   url: https://developers.verizon.com/
 - group: operate
-  title: ''
+  title: Help - Verizon API Marketplace
   type: Support
   url: https://developers.verizon.com/#/apis/ns/documentation/help
 - group: operate
-  title: ''
+  title: FAQ - Verizon API Marketplace
   type: FAQ
   url: https://developers.verizon.com/#/apis/ns/documentation/frequently-asked-questions
 - group: start
-  title: ''
+  title: My Verizon login. Sign in to your Verizon Wireless or Fios Account
   type: Login
   url: https://secure.verizon.com/signin?goto=https://developers.verizon.com/apis/sec/v1/login
 - group: start
-  title: ''
+  title: Register a service
   type: Signup
   url: https://secure.verizon.com/account/register/start?goto=https%3A%2F%2Fdevelopers.verizon.com%2Fapis%2Fsec%2Fv1%2Flogin
 - group: commercial
@@ -276,7 +280,7 @@ common:
   url: https://raw.githubusercontent.com/api-evangelist/verizon/refs/heads/main/vocabulary/verizon-vocabulary.yaml
 - group: agent
   href: https://artifacts.apis.io/verizon/llms/verizon-llms.txt
-  title: ''
+  title: llms.txt (API Evangelist generated)
   type: LLMsTxt
   url: llms/verizon-llms.txt
 - group: build
@@ -286,22 +290,22 @@ common:
   url: packages/verizon-packages.yml
 - group: build
   href: https://artifacts.apis.io/verizon/packages/verizon-packages.yml
-  title: ''
+  title: Verizon API client libraries
   type: SDKs
   url: packages/verizon-packages.yml
 - group: agent
   href: https://artifacts.apis.io/verizon/mcp/verizon-mcp.yml
-  title: ''
+  title: ThingSpace MCP tool candidate (API Evangelist derived — Verizon operates no MCP server)
   type: X-MCPServerCandidate
   url: mcp/verizon-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/verizon/skills/_index.yml
-  title: ''
+  title: Verizon ThingSpace agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/verizon/grpc/verizon-etx-protobuf.yml
-  title: ''
+  title: Edge Transportation Exchange protobuf
   type: Protobuf
   url: grpc/verizon-etx-protobuf.yml
 - group: design
@@ -311,12 +315,12 @@ common:
   url: conformance/verizon-conformance.yml
 - group: design
   href: https://artifacts.apis.io/verizon/errors/verizon-error-codes.yml
-  title: ''
+  title: ThingSpace error-code registry
   type: ErrorCatalog
   url: errors/verizon-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/verizon/errors/verizon-problem-types.yml
-  title: ''
+  title: HTTP problem types derived from the OpenAPI
   type: ErrorCatalog
   url: errors/verizon-problem-types.yml
 - group: design
@@ -325,7 +329,7 @@ common:
   type: Lifecycle
   url: lifecycle/verizon-lifecycle.yml
 - group: operate
-  title: ''
+  title: Verizon service outage status (network services, not API-scoped)
   type: StatusPage
   url: https://www.verizon.com/support/service-outage-status/
 - group: design
@@ -335,12 +339,12 @@ common:
   url: conventions/verizon-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/verizon/changelog/verizon-changelog.yml
-  title: ''
+  title: ThingSpace What's New
   type: ChangeLog
   url: changelog/verizon-changelog.yml
 - group: start
   href: https://artifacts.apis.io/verizon/sandbox/verizon-sandbox.yml
-  title: ''
+  title: ThingSpace API Console and simulator
   type: Sandbox
   url: sandbox/verizon-sandbox.yml
 - group: design
@@ -350,52 +354,52 @@ common:
   url: data-model/verizon-data-model.yml
 - group: design
   href: https://artifacts.apis.io/verizon/asyncapi/verizon-thingspace-callbacks-webhooks.yml
-  title: ''
+  title: ThingSpace callback services
   type: Webhooks
   url: asyncapi/verizon-thingspace-callbacks-webhooks.yml
 - group: auth
-  title: ''
+  title: Report a security vulnerability
   type: Security
   url: https://www.verizon.com/solutions-and-services/report-security-vulnerability/
 - group: other
   href: https://artifacts.apis.io/verizon/overlays/verizon-accounts-api-overlay.yaml
-  title: ''
+  title: Accounts API overlay
   type: Overlay
   url: overlays/verizon-accounts-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/verizon/overlays/verizon-callbacks-api-overlay.yaml
-  title: ''
+  title: Callbacks API overlay
   type: Overlay
   url: overlays/verizon-callbacks-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/verizon/overlays/verizon-devices-api-overlay.yaml
-  title: ''
+  title: Devices API overlay
   type: Overlay
   url: overlays/verizon-devices-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/verizon/overlays/verizon-session-api-overlay.yaml
-  title: ''
+  title: Session API overlay
   type: Overlay
   url: overlays/verizon-session-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/verizon/overlays/verizon-sms-api-overlay.yaml
-  title: ''
+  title: SMS API overlay
   type: Overlay
   url: overlays/verizon-sms-api-overlay.yaml
 - group: docs
-  title: ''
+  title: ThingSpace API documentation
   type: Documentation
   url: https://thingspace.verizon.com/documentation/api-documentation.html
 - group: docs
-  title: ''
+  title: Connectivity Management API Reference
   type: APIReference
   url: https://thingspace.verizon.com/documentation/apis/connectivity-management/api-reference.html
 - group: start
-  title: ''
+  title: Introduction to the Connectivity Management API
   type: GettingStarted
   url: https://thingspace.verizon.com/documentation/apis/connectivity-management/getting-started.html
 - group: build
-  title: ''
+  title: Verizon on GitHub
   type: GitHubOrganization
   url: https://github.com/Verizon
 - group: other
@@ -611,7 +615,7 @@ press:
 - date: ''
   title: Verizon unveils AI strategy to power next-gen AI demands
   url: https://www.verizon.com/about/news/verizon-unveils-ai-strategy-power-next-gen-ai-demands
-random_paper: 25
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Verizon Rate Limits
@@ -647,14 +651,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: developing
-  composite: 53.8
+  composite: 51.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.32
+      contribution: 2.39
       facet: regulatory
       mean: 20.4
-      score: 49.2
+      score: 36.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -664,7 +668,7 @@ score:
       weight: 0.1
     base: 50.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.85
+    uncapped: 51.91
   coverage:
     artifact_dirs: 42
     catalog_earned: 68.5
@@ -672,7 +676,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: -1.9
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
@@ -685,7 +689,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 55.9
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -701,9 +705,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 49.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -717,7 +721,7 @@ security:
 - kind: domain-security
   name: Verizon Domain Security
   slug: verizon-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Verizon Vulnerability Disclosure
   slug: verizon-vulnerability-disclosure

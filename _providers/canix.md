@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -284,7 +288,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/canix/capabilities/canix-capability-edges.yml
-  title: ''
+  title: Canix Business Capability Map
   type: CapabilityMap
   url: capabilities/canix-capability-edges.yml
 - group: agent
@@ -321,8 +325,12 @@ common:
   title: ''
   type: Blog
   url: https://www.canix.com/blog
-- group: start
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.canix.com/integrations
+- group: start
+  title: Schedule a demo / get started
   type: SignUp
   url: https://www.canix.com/campaign/schedule-a-demo
 - group: commercial
@@ -404,17 +412,17 @@ common:
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/canix/skills/canix-create-and-fulfill-sales-order.md
-  title: ''
+  title: Create and fulfill a Canix sales order
   type: AgentSkill
   url: skills/canix-create-and-fulfill-sales-order.md
 - group: agent
   href: https://artifacts.apis.io/canix/skills/canix-sync-inventory-and-compliance.md
-  title: ''
+  title: Sync Canix inventory and compliance records
   type: AgentSkill
   url: skills/canix-sync-inventory-and-compliance.md
 - group: agent
   href: https://artifacts.apis.io/canix/skills/canix-purchasing-and-manufacturing-costs.md
-  title: ''
+  title: Run Canix purchasing and roll up manufacturing costs
   type: AgentSkill
   url: skills/canix-purchasing-and-manufacturing-costs.md
 - group: commercial
@@ -455,8 +463,8 @@ overview: 'Canix publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Canix catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Canix''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 27 more developer resources.'
-random_paper: 27
+  Canix''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 28 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -477,14 +485,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 46.4
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.43
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 31.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -492,9 +500,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.16
+    base: 45.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.45
+    uncapped: 46.91
   coverage:
     artifact_dirs: 32
     catalog_earned: 41.5
@@ -506,11 +514,11 @@ score:
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 68.1
+    contract_quality: 68.2
     developer_ergonomics: 45.9
     discoverability: 68.3
     operational_transparency: 14.3
-  previous_composite: 45.9
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -526,9 +534,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

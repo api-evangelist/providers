@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Splunk
   type: ParentCompany
   url: https://apis.io/providers/splunk/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Rocana
 nav: Providers
 network: true
 overview: Rocana is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Frontier Tech, IT Operations, Analytics, and Observability.
-random_paper: 12
+random_paper: 28
 slug: rocana
 tags:
 - Company

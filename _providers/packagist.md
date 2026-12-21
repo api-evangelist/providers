@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -111,7 +115,7 @@ common:
   url: https://www.postman.com/kinlaneapi/packagist/overview
 - group: other
   href: https://artifacts.apis.io/packagist/capabilities/packagist-capability-edges.yml
-  title: ''
+  title: Packagist Business Capability Map
   type: CapabilityMap
   url: capabilities/packagist-capability-edges.yml
 - group: company
@@ -142,7 +146,7 @@ common:
   type: Documentation
   url: https://packagist.org/apidoc
 - group: docs
-  title: ''
+  title: Composer Documentation
   type: Documentation
   url: https://getcomposer.org/doc/
 - group: company
@@ -158,67 +162,67 @@ common:
   type: GitHubOrganization
   url: https://github.com/composer
 - group: build
-  title: ''
+  title: composer/packagist (source)
   type: GitHubRepository
   url: https://github.com/composer/packagist
 - group: build
-  title: ''
+  title: composer/composer (CLI / resolver)
   type: GitHubRepository
   url: https://github.com/composer/composer
 - group: build
-  title: ''
+  title: composer/satis (static repo generator)
   type: GitHubRepository
   url: https://github.com/composer/satis
 - group: build
-  title: ''
+  title: composer/semver
   type: GitHubRepository
   url: https://github.com/composer/semver
 - group: build
-  title: ''
+  title: composer/spdx-licenses
   type: GitHubRepository
   url: https://github.com/composer/spdx-licenses
 - group: build
-  title: ''
+  title: composer/class-map-generator
   type: GitHubRepository
   url: https://github.com/composer/class-map-generator
 - group: build
-  title: ''
+  title: composer/ca-bundle
   type: GitHubRepository
   url: https://github.com/composer/ca-bundle
 - group: build
-  title: ''
+  title: composer/api-surface-check
   type: GitHubRepository
   url: https://github.com/composer/api-surface-check
 - group: build
-  title: ''
+  title: composer/docker
   type: GitHubRepository
   url: https://github.com/composer/docker
 - group: build
-  title: ''
+  title: Composer (PHP Dependency Manager)
   type: Tools
   url: https://getcomposer.org/
 - group: build
-  title: ''
+  title: Satis (static Composer repo generator)
   type: Tools
   url: https://github.com/composer/satis
 - group: docs
-  title: ''
+  title: Composer Basic Usage
   type: Documentation
   url: https://getcomposer.org/doc/01-basic-usage.md
 - group: docs
-  title: ''
+  title: composer.json Schema
   type: Documentation
   url: https://getcomposer.org/doc/04-schema.md
 - group: docs
-  title: ''
+  title: Composer Version Constraints
   type: Documentation
   url: https://getcomposer.org/doc/articles/versions.md
 - group: docs
-  title: ''
+  title: Updating Packages
   type: Documentation
   url: https://packagist.org/about#how-to-update-packages
 - group: auth
-  title: ''
+  title: API Authentication
   type: Authentication
   url: https://packagist.org/apidoc#authentication
 - group: start
@@ -230,7 +234,7 @@ common:
   type: Login
   url: https://packagist.org/login/
 - group: auth
-  title: ''
+  title: User Profile (API Tokens)
   type: APIKeys
   url: https://packagist.org/profile/
 - group: auth
@@ -238,15 +242,15 @@ common:
   type: SecurityAdvisories
   url: https://packagist.org/apidoc#list-security-advisories
 - group: auth
-  title: ''
+  title: FriendsOfPHP/security-advisories
   type: SecurityAdvisories
   url: https://github.com/FriendsOfPHP/security-advisories
 - group: other
-  title: ''
+  title: Packagist Mirrors
   type: Mirror
   url: https://packagist.org/mirrors
 - group: start
-  title: ''
+  title: Private Packagist (commercial sibling)
   type: Sandbox
   url: https://packagist.com
 - group: commercial
@@ -258,7 +262,7 @@ common:
   type: TermsOfService
   url: https://packagist.com/terms-of-service
 - group: commercial
-  title: ''
+  title: MIT License
   type: License
   url: https://github.com/composer/packagist/blob/main/LICENSE
 - group: company
@@ -346,7 +350,7 @@ plans:
 - name: Packagist Plans Pricing
   plan_count: 3
   slug: packagist-plans-pricing
-random_paper: 27
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: Packagist Rate Limits
@@ -377,14 +381,14 @@ rules:
   slug: packagist-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 39.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -394,7 +398,7 @@ score:
       weight: 0.1
     base: 40.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.3
+    uncapped: 39.71
   coverage:
     artifact_dirs: 21
     catalog_earned: 68.0
@@ -402,7 +406,7 @@ score:
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 19.1
     contract_governance: 27.3
@@ -410,7 +414,7 @@ score:
     developer_ergonomics: 45.3
     discoverability: 66.1
     operational_transparency: 9.5
-  previous_composite: 39.5
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
@@ -423,9 +427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

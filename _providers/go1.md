@@ -12,6 +12,7 @@ access_model:
   - plans
   - authentication
   - scopes
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -23,7 +24,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    cli: quarter
+    cli: false
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -33,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-12-12'
+  score: 37.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -153,7 +158,7 @@ arazzos:
 - description: Create a customer portal and register a webhook subscription for Go1 events.
   name: Go1 — provision a portal and subscribe to events
   slug: go1-provision-portal-and-webhook
-artifact_total: 21
+artifact_total: 22
 asyncapis:
 - description: ''
   name: Go1 Webhooks
@@ -173,14 +178,58 @@ collections:
   slug: open-go1-webhooks-api
 common:
 - group: commercial
+  href: https://artifacts.apis.io/go1/finops/go1-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/go1-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/go1/rate-limits/go1-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/go1-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/go1/rules/go1-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/go1-rules.yml
+- group: design
+  href: https://artifacts.apis.io/go1/vocabulary/go1-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/go1-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/go1/changelog/go1-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/go1-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/go1/hosts/go1-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/go1-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/go1/integrations/go1-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/go1-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/go1/vendors/go1-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/go1-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.go1.com/solutions/category/leadership
+- group: commercial
   href: https://artifacts.apis.io/go1/plans/go1-plans-pricing.yml
   title: ''
   type: Plans
   url: plans/go1-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/go1/capabilities/go1-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Go1 Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/go1-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/go1/security/go1-domain-security.yml
@@ -212,11 +261,6 @@ common:
   title: ''
   type: SDKs
   url: packages/go1-packages.yml
-- group: build
-  href: https://artifacts.apis.io/go1/cli/go1-cli.yml
-  title: ''
-  type: CLI
-  url: cli/go1-cli.yml
 - group: design
   href: https://artifacts.apis.io/go1/components/go1-components.yml
   title: ''
@@ -288,12 +332,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/go1/arazzo/go1-discover-and-enroll.yml
-  title: ''
+  title: Go1 — discover content and enroll a learner
   type: Arazzo
   url: arazzo/go1-discover-and-enroll.yml
 - group: design
   href: https://artifacts.apis.io/go1/arazzo/go1-provision-portal-and-webhook.yml
-  title: ''
+  title: Go1 — provision a portal and subscribe to events
   type: Arazzo
   url: arazzo/go1-provision-portal-and-webhook.yml
 - group: company
@@ -374,6 +418,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/go1-data-license.yml
+coverage:
+  checked: '2026-12-19'
+  detail: No OpenAPI or other machine-readable contract found on the API host despite documentation pages.
+  evidence:
+  - status: 404
+    url: https://gateway.go1.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Go1 is an AI-powered corporate learning and development (L&D) platform that consolidates employee training into a single subscription. Its content library aggregates courses from 250+ providers across 40+ languages, layered with curation, skill-based learning paths, reporting and the Morgan by Go1 learning agent, and connects to existing HR and business systems through 75+ integrations. The Go1 developer platform exposes a date-versioned REST API (gateway.go1.com, Api-Version header) for discovering learning objects, managing enrollments, provisioning customer portals and subscribing to events via webhooks, secured with OAuth 2.0, plus JavaScript/React embedding SDKs and a webhook-verifier library. Go1 is backed by SoftBank Vision Fund and Y Combinator.
 finops:
@@ -396,12 +448,16 @@ overview: 'Go1 publishes 1 API contract, indexed on the [APIs.io](https://apis.i
   The Go1 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Go1''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, support, engineering blog, and 36 more developer resources.'
+  Go1''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 44 more developer resources.'
 plans:
 - name: Go1 Plans Pricing
   plan_count: 3
   slug: go1-plans-pricing
-random_paper: 11
+random_paper: 23
+rate_limits:
+- limit_count: 1
+  name: Go1 Rate Limits
+  slug: go1-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -422,40 +478,40 @@ scopes:
   summary_line: 8 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 65.0
+  composite: 66.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.24
+      contribution: 2.46
       facet: regulatory
       mean: 18.4
-      score: 33.3
+      score: 34.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 60.71
+    base: 64.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.02
+    uncapped: 66.49
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 53.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    artifact_dirs: 48
+    catalog_earned: 62.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.5
   facets:
     access_clarity: 87.2
-    contract_governance: 18.2
+    contract_governance: 22.0
     contract_quality: 62.4
-    developer_ergonomics: 73.8
-    discoverability: 73.2
-    operational_transparency: 26.2
-  previous_composite: 64.9
+    developer_ergonomics: 69.1
+    discoverability: 75.0
+    operational_transparency: 59.5
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -465,19 +521,19 @@ score:
       marker_coverage: 0.0
       total: 4
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/go1/go1-2026-07-25T220000.png
 security:
 - kind: authentication
@@ -494,9 +550,9 @@ security:
   summary_line: trust center published
 skill_count: 2
 skills:
-- name: Discover Go1 content and enroll a learner
+- name: discover-go1-content-and-enroll-a-learner
   slug: go1-discover-and-enroll
-- name: Provision a Go1 portal and subscribe to events
+- name: provision-a-go1-portal-and-subscribe-to-events
   slug: go1-provision-portal-and-webhook
 slug: go1
 tags:

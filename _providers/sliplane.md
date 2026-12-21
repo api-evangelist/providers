@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Sliplane Control API is a REST API at https://ctrl.sliplane.io/v0 for programmatically managing organizations, projects, services, deployments, custom domains, registry credentials, servers, volum
@@ -58,7 +62,7 @@ common:
   type: IssueTracker
   url: https://github.com/sliplane/mcp/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/sliplane/mcp/blob/main/LICENSE
 - group: auth
@@ -209,14 +213,14 @@ overview: 'Sliplane is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 random_paper: 16
 score:
   band: emerging
-  composite: 25.3
+  composite: 25.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 15.0
       weight: 0.15
     - against: base
       contribution: -2.82
@@ -225,7 +229,7 @@ score:
       weight: 0.1
     base: 28.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.33
+    uncapped: 25.38
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -233,7 +237,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 0.0
@@ -252,7 +256,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 27.6
+  previous_composite: 25.3
   provenance:
     mcp: first-party
   regulatory:
@@ -260,9 +264,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -273,7 +277,7 @@ security:
 - kind: domain-security
   name: Sliplane Domain Security
   slug: sliplane-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Sliplane Trust Center
   slug: sliplane-trust-center

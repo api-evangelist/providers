@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Teleship API provides cross‑border shipping, trade compliance, tracking, webhooks, and tax collection.
@@ -130,6 +134,10 @@ common:
   title: ''
   type: Pricing
   url: https://teleship.com/pricing
+- group: build
+  title: ''
+  type: Integrations
+  url: https://teleship.com/integrations
 - group: company
   title: ''
   type: Blog
@@ -140,11 +148,11 @@ common:
   type: DataProcessing
   url: privacy/teleship-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://developers.teleship.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://developers.teleship.com/.well-known/skills/index.json
 coverage:
@@ -169,22 +177,22 @@ overview: 'Teleship is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Teleship catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Teleship''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, and 15 more developer resources.'
+  Teleship''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, and 16 more developer resources.'
 random_paper: 22
 score:
   band: thin
-  composite: 31.6
+  composite: 31.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.54
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 11.5
       weight: 0.15
     base: 32.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.55
+    uncapped: 31.81
   coverage:
     artifact_dirs: 13
     catalog_earned: 32.0
@@ -206,7 +214,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.4
+  previous_composite: 31.6
   provenance:
     mcp: first-party
   regulatory:
@@ -214,9 +222,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

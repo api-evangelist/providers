@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.6
-  scored_at: '2026-12-12'
+  score: 64.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: First-party hosted Model Context Protocol server (Streamable HTTP) at https://api.relmcrm.com/mcp. 41 typed tools covering every REST capability — schema discovery, search, list/get/create/update/dele
@@ -375,7 +379,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/relmcrm-com/capabilities/relmcrm-com-capability-edges.yml
-  title: ''
+  title: Relm Business Capability Map
   type: CapabilityMap
   url: capabilities/relmcrm-com-capability-edges.yml
 - group: auth
@@ -470,7 +474,7 @@ common:
   type: LLMsTxt
   url: llms/relmcrm-com-llms.txt
 - group: agent
-  title: ''
+  title: Provider-hosted llms.txt
   type: LLMsTxt
   url: https://relmcrm.com/llms.txt
 - group: agent
@@ -649,7 +653,7 @@ plans:
 - name: Relm Price Estimates
   plan_count: 0
   slug: relmcrm-com-price-estimates
-random_paper: 26
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Relm Rate Limits
@@ -674,14 +678,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 69.1
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 6.12
+      contribution: 5.82
       facet: regulatory
       mean: 15.1
-      score: 55.9
+      score: 53.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -691,9 +695,9 @@ score:
       weight: 0.1
     base: 63.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.11
+    uncapped: 68.81
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -715,7 +719,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 69.4
+  previous_composite: 69.1
   provenance:
     conformance: first-party
     contracts:
@@ -730,9 +734,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 55.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 53.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

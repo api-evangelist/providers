@@ -16,33 +16,37 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-12-12'
+  score: 26.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Raken Public API 3.0 is a REST API protected by OAuth 2.0 that exposes the core entities of the Raken construction field-management platform: projects (and their child projects, notes, members, produc'
@@ -83,10 +87,18 @@ common:
   title: ''
   type: Login
   url: https://app.rakenapp.com/login
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.rakenapp.com/features/integrations
 - group: commercial
   title: ''
   type: Pricing
   url: https://www.rakenapp.com/pricing
+- group: other
+  title: ''
+  type: Features
+  url: https://www.rakenapp.com/features
 - group: other
   title: ''
   type: DailyReporting
@@ -207,6 +219,102 @@ common:
   title: ''
   type: Security
   url: https://www.rakenapp.com/security
+- group: build
+  title: Procore
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/procore
+- group: build
+  title: QuickBooks Online
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/quickbooks-online
+- group: build
+  title: QuickBooks Desktop
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/quickbooks-desktop
+- group: build
+  title: Sage 100 Contractor
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/sage-100-contractor
+- group: build
+  title: Sage 300 CRE
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/sage-300-cre
+- group: build
+  title: Sage Intacct
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/sage-intacct
+- group: build
+  title: Foundation
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/foundation
+- group: build
+  title: Deltek ComputerEase
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/deltek-computerease
+- group: build
+  title: Viewpoint Vista
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/viewpoint-vista
+- group: build
+  title: Viewpoint Spectrum
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/viewpoint-spectrum
+- group: build
+  title: Paychex
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/paychex
+- group: build
+  title: Points North
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/points-north
+- group: build
+  title: CMiC
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/cmic
+- group: build
+  title: Autodesk
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/autodesk
+- group: build
+  title: Bluebeam
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/bluebeam
+- group: build
+  title: Egnyte
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/egnyte
+- group: build
+  title: Google Drive
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/google-drive
+- group: build
+  title: Box
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/box
+- group: build
+  title: Dropbox
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/dropbox
+- group: build
+  title: OneDrive
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/onedrive
+- group: build
+  title: EarthCam
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/earthcam
+- group: build
+  title: DroneDeploy
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/dronedeploy
+- group: build
+  title: HoloBuilder
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/holobuilder
+- group: build
+  title: TrueLook
+  type: Integrations
+  url: https://www.rakenapp.com/integrations/truelook
 - group: commercial
   href: https://artifacts.apis.io/raken/terms/raken-terms-of-service.yml
   title: ''
@@ -262,22 +370,22 @@ network: true
 overview: 'Raken is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Construction, Construction Management, Daily Reporting, Field Management, and Time Tracking.
 
 
-  Raken''s developer surface includes developer portal, documentation, changelog, signup flow, pricing, engineering blog, support, and 36 more developer resources.'
-random_paper: 25
+  Raken''s developer surface includes developer portal, documentation, changelog, signup flow, pricing, engineering blog, support, and 62 more developer resources.'
+random_paper: 9
 score:
   band: thin
-  composite: 28.6
+  composite: 28.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 0.84
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 20.7
       weight: 0.15
     base: 27.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.61
+    uncapped: 28.78
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -285,7 +393,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 48.9
     contract_governance: 0.0
@@ -300,7 +408,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.8
+  previous_composite: 28.6
   provenance:
     mcp: first-party
   regulatory:
@@ -308,9 +416,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

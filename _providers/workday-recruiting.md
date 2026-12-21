@@ -16,38 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-12-12'
+  score: 44.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -145,7 +150,7 @@ arazzos:
 - description: Find an application in review for a requisition, inspect it, and move it forward.
   name: Workday Recruiting Screen and Advance a Job Application
   slug: workday-recruiting-screen-and-advance-application-workflow
-artifact_total: 171
+artifact_total: 178
 collections:
 - collection_type: postman
   name: Workday Recruiting REST API
@@ -190,6 +195,100 @@ collections:
   name: Workday Recruiting REST API
   slug: open-workday-recruiting-rest-api
 common:
+- group: other
+  href: https://artifacts.apis.io/workday-recruiting/wsdl/Recruiting.wsdl
+  title: ''
+  type: WSDL
+  url: wsdl/Recruiting.wsdl
+- group: operate
+  href: https://artifacts.apis.io/workday-recruiting/rate-limits/workday-recruiting-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/workday-recruiting-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/rules/workday-recruiting-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-recruiting-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/rules/workday-recruiting-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-recruiting-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/rules/workday-recruiting-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-recruiting-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/json-ld/workday-recruiting-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/workday-recruiting-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/vocabulary/workday-recruiting-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/workday-recruiting-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/workday-recruiting/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/data-model/workday-recruiting-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/workday-recruiting-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/conventions/workday-recruiting-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/workday-recruiting-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/errors/workday-recruiting-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/workday-recruiting-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/workday-recruiting/conformance/workday-recruiting-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/workday-recruiting-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/workday-recruiting/overlays/workday-recruiting-agentdefinition-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/workday-recruiting-agentdefinition-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/workday-recruiting/llms/workday-recruiting-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/workday-recruiting-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/workday-recruiting/well-known/workday-recruiting-explore-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/workday-recruiting-explore-security.txt
+- group: agent
+  href: https://artifacts.apis.io/workday-recruiting/well-known/workday-recruiting-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/workday-recruiting-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/workday-recruiting/hosts/workday-recruiting-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/workday-recruiting-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/workday-recruiting/vendors/workday-recruiting-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/workday-recruiting-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://signin.resourcecenter.workday.com/login/login.htm?fromURI=%2Fapp%2Fworkdayciam_workdaycommunity_1%2Fexk1lccolxpyQ8feC4x7%2Fsso%2Fsaml%3FSAMLRequest%3DfVJNb%252BIwEL3zKyrfiePwbQFSFna3SBRooXvYCzLO0FqN7dTjFPj3NUk%252FtiuVkQ%252Be8bznec8eotB5wdPSP5o7eC4BfeMqxFHnBnl1OCKlM9wKVMiN0IDcS75Ob%252BY8iWJeOOuttDn5D3YZJRDBeWVNDZtNR2S5%252BDlf%252Fp4ttoOk1Rr0uiBER7JYZp1OexD3xK4jEyZkfz%252FYtVg36bMa%252BgccBp4RCbSkUbMhljAz6IXxoR4n3SZLwtrEXd7u81bvbw2dBrHKCF%252FBH70vkFOK6sEoEzlAWzoJEowHFx2se8rEKZJWU1EU9C2XSujt%252B95qXRrlT1tG4fjEchlcORan2%252F4eJu1jjyJaenamvnz15tsPZTJlHi7btaubkF9vNqvmarne1CTpu40Ta7DU4NbgXpSE%252B7v5p6KPwb6oOE9ChUQyrpiG55xXzrnxReSQ%252Ftv6CS74Isw9m65sruSpqp%252Fjl3Va%252BO%252FlsYhVFZU191UrBy1UnmZZeAIkHzxpntvDxIHwMCLelUCu6LhRD%252FP1%252F45fAQ%253D%253D%26RelayState%3Dhttps%253A%252F%252Fcommunity.workday.com%252Ftrust%252Fstatus
 - group: commercial
   href: https://artifacts.apis.io/workday-recruiting/plans/workday-recruiting-plans-pricing.yml
   title: ''
@@ -235,52 +334,48 @@ common:
   url: https://www.postman.com/kinlaneapi/workday-recruiting/overview
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-agency-candidate-submission-workflow.yml
-  title: ''
+  title: Workday Recruiting Agency Candidate Submission
   type: Arazzo
   url: arazzo/workday-recruiting-agency-candidate-submission-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-bulk-applicant-import-workflow.yml
-  title: ''
+  title: Workday Recruiting Bulk Applicant Import
   type: Arazzo
   url: arazzo/workday-recruiting-bulk-applicant-import-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-close-requisition-and-unpost-workflow.yml
-  title: ''
+  title: Workday Recruiting Close a Requisition and Unpost Its Jobs
   type: Arazzo
   url: arazzo/workday-recruiting-close-requisition-and-unpost-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-employee-referral-workflow.yml
-  title: ''
+  title: Workday Recruiting Employee Referral
   type: Arazzo
   url: arazzo/workday-recruiting-employee-referral-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-interview-to-offer-workflow.yml
-  title: ''
+  title: Workday Recruiting Interview to Offer
   type: Arazzo
   url: arazzo/workday-recruiting-interview-to-offer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-onboard-candidate-with-resume-workflow.yml
-  title: ''
+  title: Workday Recruiting Onboard a Candidate with Resume and Assessment
   type: Arazzo
   url: arazzo/workday-recruiting-onboard-candidate-with-resume-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-post-and-source-requisition-workflow.yml
-  title: ''
+  title: Workday Recruiting Create and Source a Job Requisition
   type: Arazzo
   url: arazzo/workday-recruiting-post-and-source-requisition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-recruiting/arazzo/workday-recruiting-screen-and-advance-application-workflow.yml
-  title: ''
+  title: Workday Recruiting Screen and Advance a Job Application
   type: Arazzo
   url: arazzo/workday-recruiting-screen-and-advance-application-workflow.yml
 - group: start
   title: ''
   type: Portal
   url: https://community.workday.com
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://community.workday.com/api-start
 - group: docs
   title: ''
   type: Documentation
@@ -317,14 +412,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.workday.com/en-us/privacy.html
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://community.workday.com/articles/16827
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://community.workday.com/api-versions
 - group: build
   title: ''
   type: GitHubOrganization
@@ -690,6 +777,10 @@ json_structures:
   slug: recruiting-rest-api-veteran-status-structure
 jsonld:
 - class_count: 31
+  name: Workday Recruiting Context
+  property_count: 93
+  slug: workday-recruiting-context
+- class_count: 31
   name: Workday Recruiting Rest Api Context
   property_count: 99
   slug: workday-recruiting-rest-api-context
@@ -701,15 +792,15 @@ network: true
 overview: 'Workday Recruiting publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Agent Definition API, Applicants API, Background Checks API, and 10 more. Tagged areas include HCM, Human Resources, Recruiting, Software-as-a-Service, and Talent Acquisition.
 
 
-  The Workday Recruiting catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Workday Recruiting catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Workday Recruiting''s developer surface includes authentication, developer portal, getting-started guide, documentation, developer console, engineering blog, support, and 33 more developer resources.'
+  Workday Recruiting''s developer surface includes authentication, developer portal, documentation, developer console, engineering blog, support, signup flow, and 49 more developer resources.'
 plans:
 - name: Workday Recruiting Plans Pricing
   plan_count: 3
   slug: workday-recruiting-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Workday Recruiting Rate Limits
@@ -726,6 +817,18 @@ rules:
     info: 2
     warn: 3
   slug: workday-recruiting-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Workday Recruiting API Rules
+  rule_count: 72
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 2
+    warn: 14
+  slug: workday-recruiting-rules
 - authorship: generated
   effective_rule_count: 114
   extends:
@@ -745,14 +848,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.0
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.17
+      contribution: 4.19
       facet: regulatory
       mean: 18.8
-      score: 33.3
+      score: 46.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -760,41 +863,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.53
+    base: 45.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.0
+    uncapped: 48.53
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 44
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 6.5
   facets:
     access_clarity: 48.9
-    contract_governance: 27.3
-    contract_quality: 33.6
-    developer_ergonomics: 45.3
-    discoverability: 66.1
-    operational_transparency: 26.2
-  previous_composite: 42.2
+    contract_governance: 45.5
+    contract_quality: 33.7
+    developer_ergonomics: 47.1
+    discoverability: 73.2
+    operational_transparency: 35.7
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 12
       marker_coverage: 92.3
       total: 13
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 46.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -807,11 +913,23 @@ security:
 - kind: domain-security
   name: Workday Recruiting Domain Security
   slug: workday-recruiting-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Workday Recruiting Trust Center
   slug: workday-recruiting-trust-center
-  summary_line: SOC 2, ISO 27001, FedRAMP, GDPR
+  summary_line: trust center published
+skill_count: 5
+skills:
+- name: workday-recruiting-create-assess-candidate
+  slug: workday-recruiting-create-assess-candidate
+- name: workday-recruiting-create-job-requisition
+  slug: workday-recruiting-create-job-requisition
+- name: workday-recruiting-interview-scheduling-and-feedback
+  slug: workday-recruiting-interview-scheduling-and-feedback
+- name: workday-recruiting-post-job
+  slug: workday-recruiting-post-job
+- name: workday-recruiting-process-job-application
+  slug: workday-recruiting-process-job-application
 slug: workday-recruiting
 solutions:
 - description: End-to-end recruiting solution from sourcing through hire, unifying recruiting with the broader Workday HCM platform.

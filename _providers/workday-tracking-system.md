@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -274,42 +278,42 @@ common:
   url: authentication/workday-tracking-system-authentication.yml
 - group: design
   href: https://artifacts.apis.io/workday-tracking-system/arazzo/workday-tracking-system-assign-work-schedule-workflow.yml
-  title: ''
+  title: Workday Assign Work Schedule
   type: Arazzo
   url: arazzo/workday-tracking-system-assign-work-schedule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-tracking-system/arazzo/workday-tracking-system-clock-event-to-timesheet-workflow.yml
-  title: ''
+  title: Workday Clock Event to Timesheet Submission
   type: Arazzo
   url: arazzo/workday-tracking-system-clock-event-to-timesheet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-tracking-system/arazzo/workday-tracking-system-create-scheduling-org-and-shift-workflow.yml
-  title: ''
+  title: Workday Create Scheduling Organization and Shift
   type: Arazzo
   url: arazzo/workday-tracking-system-create-scheduling-org-and-shift-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-tracking-system/arazzo/workday-tracking-system-leave-of-absence-lifecycle-workflow.yml
-  title: ''
+  title: Workday Leave of Absence Lifecycle
   type: Arazzo
   url: arazzo/workday-tracking-system-leave-of-absence-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-tracking-system/arazzo/workday-tracking-system-request-time-off-with-balance-check-workflow.yml
-  title: ''
+  title: Workday Request Time Off With Balance Check
   type: Arazzo
   url: arazzo/workday-tracking-system-request-time-off-with-balance-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-tracking-system/arazzo/workday-tracking-system-staff-against-labor-demand-workflow.yml
-  title: ''
+  title: Workday Staff Against Labor Demand
   type: Arazzo
   url: arazzo/workday-tracking-system-staff-against-labor-demand-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-tracking-system/arazzo/workday-tracking-system-time-block-lifecycle-workflow.yml
-  title: ''
+  title: Workday Time Block Lifecycle
   type: Arazzo
   url: arazzo/workday-tracking-system-time-block-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/workday-tracking-system/arazzo/workday-tracking-system-update-scheduling-preferences-and-shift-workflow.yml
-  title: ''
+  title: Workday Update Scheduling Preferences and Shift
   type: Arazzo
   url: arazzo/workday-tracking-system-update-scheduling-preferences-and-shift-workflow.yml
 - group: start
@@ -716,7 +720,7 @@ plans:
 - name: Workday Tracking System Plans Pricing
   plan_count: 1
   slug: workday-tracking-system-plans-pricing
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Workday Tracking System Rate Limits
@@ -747,14 +751,14 @@ rules:
   slug: workday-tracking-system-spectral-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 36.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.12
+      contribution: 0.46
       facet: regulatory
       mean: 18.8
-      score: 19.6
+      score: 21.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -762,9 +766,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.62
+    base: 36.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.03
+    uncapped: 36.4
   coverage:
     artifact_dirs: 22
     catalog_earned: 65.5
@@ -772,15 +776,15 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 38.3
     contract_governance: 13.6
-    contract_quality: 33.9
+    contract_quality: 34.0
     developer_ergonomics: 38.4
     discoverability: 71.4
     operational_transparency: 31.0
-  previous_composite: 36.2
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
@@ -793,9 +797,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

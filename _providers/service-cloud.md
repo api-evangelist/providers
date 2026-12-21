@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -190,12 +194,12 @@ common:
   type: Leadership
   url: https://www.salesforce.com/company/leadership/
 - group: commercial
-  title: ''
+  title: CC0-1.0
   type: License
   url: https://github.com/forcedotcom/pub-sub-api/blob/main/LICENSE
 - group: other
   href: https://artifacts.apis.io/service-cloud/capabilities/service-cloud-capability-edges.yml
-  title: ''
+  title: Salesforce Service Cloud APIs Business Capability Map
   type: CapabilityMap
   url: capabilities/service-cloud-capability-edges.yml
 - group: agent
@@ -475,7 +479,7 @@ plans:
 - name: Salesforce Service Cloud APIs Price Estimates
   plan_count: 0
   slug: service-cloud-price-estimates
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 6
   name: Salesforce Service Cloud APIs Rate Limits
@@ -500,14 +504,14 @@ scopes:
   summary_line: 36 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 74.9
+  composite: 75.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -517,7 +521,7 @@ score:
       weight: 0.1
     base: 71.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.91
+    uncapped: 75.03
   coverage:
     artifact_dirs: 44
     catalog_earned: 79.8
@@ -538,7 +542,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.8
+  previous_composite: 74.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -554,9 +558,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

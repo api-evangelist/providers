@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 57.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 3
@@ -523,6 +527,32 @@ apis:
   baseurl_source: declared
   description: The Routes API from Hookbase — 9 operation(s) for routes.
   name: Hookbase Routes API
+  phrasing_intents:
+  - id: routes_create_route
+    intent: Create a webhook route
+    question: How do I send events from a source to a destination?
+  - id: routes_list_routes
+    intent: List webhook routes
+    question: Which webhook routes are set up in my organization?
+  - id: routes_get_route_by_id
+    intent: Get a webhook route
+    question: What source, destination and filter does a specific route use?
+  - id: routes_update_route
+    intent: Update a webhook route
+    question: How do I change the destination of an existing route?
+  - id: routes_bulk_toggle_routes
+    intent: Enable or disable several routes
+    question: How do I pause many routes at once?
+  - id: routes_bulk_delete_routes
+    intent: Delete several webhook routes
+    question: Can I delete up to 100 routes in one call?
+  - id: routes_export_routes
+    intent: Export all webhook routes
+    question: Can I export all my routes as a JSON config?
+  - id: routes_import_routes
+    intent: Import webhook routes
+    question: How do I restore routes from an export file?
+  phrasing_ops: 12
   slug: hookbase-routes-api
 - baseURL: https://api.hookbase.app
   baseurl_source: declared
@@ -760,7 +790,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/hookbase/capabilities/hookbase-capability-edges.yml
-  title: ''
+  title: Hookbase Business Capability Map
   type: CapabilityMap
   url: capabilities/hookbase-capability-edges.yml
 - group: agent
@@ -944,11 +974,11 @@ common:
   type: DataLicense
   url: data-license/hookbase-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://hookbase.app/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.hookbase.app/.well-known/agent-skills/index.json
 created: '2026-10-17'
@@ -1016,24 +1046,24 @@ rules:
   slug: hookbase-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
     base: 59.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.95
+    uncapped: 60.51
   coverage:
     artifact_dirs: 42
     catalog_earned: 74.8
@@ -1041,7 +1071,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.4
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -1049,7 +1079,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 75.0
     operational_transparency: 45.2
-  previous_composite: 62.8
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1065,13 +1095,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/hookbase/hookbase-2026-11-03T133445.png
 security:
 - kind: authentication

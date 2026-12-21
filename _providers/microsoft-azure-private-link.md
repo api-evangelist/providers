@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 29
   slug: microsoft-azure-private-link-agentic-access
   summary_line: 29 operations · 13 acting
-api_count: 4
+api_count: 2
 apis:
 - baseURL: https://management.azure.com/
   baseurl_source: declared
@@ -152,12 +156,7 @@ apis:
     question: What private endpoints are in my whole subscription?
   phrasing_ops: 5
   slug: microsoft-azure-private-link-private-endpoints-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Operations operations
-  name: Microsoft Azure Private Link Operations API
-  slug: microsoft-azure-private-link-operations-api
-artifact_total: 35
+artifact_total: 34
 collections:
 - collection_type: open
   name: Azure Private Link REST Operations API
@@ -215,7 +214,7 @@ common:
   url: finops/microsoft-azure-private-link-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-private-link/capabilities/microsoft-azure-private-link-capability-edges.yml
-  title: ''
+  title: Microsoft Azure Private Link Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-private-link-capability-edges.yml
 - group: company
@@ -490,7 +489,7 @@ modified: '2026-11-05'
 name: Microsoft Azure Private Link
 nav: Providers
 network: true
-overview: 'Microsoft Azure Private Link publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Private Dns Zone Groups API, Private Link Service API, Private Link Services API, and 3 more. Tagged areas include Networking, Private Connectivity, Cloud Infrastructure, Virtual Networks, and DNS.
+overview: 'Microsoft Azure Private Link publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Private Dns Zone Groups API, Private Link Service API, Private Link Services API, and 2 more. Tagged areas include Networking, Private Connectivity, Cloud Infrastructure, Virtual Networks, and DNS.
 
 
   The Microsoft Azure Private Link catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -501,7 +500,7 @@ plans:
 - name: Microsoft Azure Private Link Plans Pricing
   plan_count: 0
   slug: microsoft-azure-private-link-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 6
   name: Microsoft Azure Private Link Rate Limits
@@ -526,14 +525,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 71.9
+  composite: 71.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -541,33 +540,33 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 65.92
+    base: 65.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.94
+    uncapped: 71.74
   coverage:
-    artifact_dirs: 45
-    catalog_earned: 77.8
+    artifact_dirs: 47
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 63.3
+    contract_quality: 64.2
     developer_ergonomics: 73.8
-    discoverability: 91.1
+    discoverability: 85.7
     operational_transparency: 83.3
-  previous_composite: 71.5
+  previous_composite: 71.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 42.9
-      total: 7
+      marker_coverage: 60.0
+      total: 5
     mcp: derived
     skills: derived
   regulatory:
@@ -575,9 +574,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

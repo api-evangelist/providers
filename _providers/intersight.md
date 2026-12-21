@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1557
   human_in_the_loop: 24
@@ -1228,6 +1232,32 @@ apis:
   baseurl_source: spec_template
   description: The memory API from Cisco Intersight — 22 operation(s) for memory.
   name: Cisco Intersight Memory API
+  phrasing_intents:
+  - id: GetMemoryArrayList
+    intent: List memory arrays
+    question: Which memory arrays exist on my servers?
+  - id: GetMemoryArrayByMoid
+    intent: Get a memory array
+    question: What capacity and error correction does a specific memory array have?
+  - id: UpdateMemoryArray
+    intent: Replace a memory array
+    question: How do I overwrite a memory array's full record?
+  - id: PatchMemoryArray
+    intent: Change fields on a memory array
+    question: Can I change just the current capacity of a memory array?
+  - id: GetMemoryPersistentMemoryConfigResultList
+    intent: List persistent memory config results
+    question: What was the outcome of each persistent memory configuration applied to my servers?
+  - id: GetMemoryPersistentMemoryConfigResultByMoid
+    intent: Get a persistent memory config result
+    question: Did a specific persistent memory configuration succeed on a server?
+  - id: UpdateMemoryPersistentMemoryConfigResult
+    intent: Replace a persistent memory config result
+    question: How do I overwrite a persistent memory config result's full record?
+  - id: PatchMemoryPersistentMemoryConfigResult
+    intent: Change fields on a persistent memory config result
+    question: Can I change just the config state of a persistent memory config result?
+  phrasing_ops: 46
   slug: intersight-memory-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
@@ -1432,6 +1462,32 @@ apis:
   baseurl_source: spec_template
   description: The niatelemetry API from Cisco Intersight — 190 operation(s) for niatelemetry.
   name: Cisco Intersight Niatelemetry API
+  phrasing_intents:
+  - id: GetNiatelemetryAaaLdapProviderDetailsList
+    intent: List LDAP provider details
+    question: Which LDAP servers are configured for AAA in my Intersight tenant?
+  - id: GetNiatelemetryAaaLdapProviderDetailsByMoid
+    intent: Get one LDAP provider detail
+    question: What are the configuration details of a specific LDAP provider?
+  - id: GetNiatelemetryAaaRadiusProviderDetailsList
+    intent: List RADIUS provider details
+    question: Which RADIUS servers are configured for AAA in my tenant?
+  - id: GetNiatelemetryAaaRadiusProviderDetailsByMoid
+    intent: Get one RADIUS provider detail
+    question: What are the settings of a specific RADIUS provider?
+  - id: GetNiatelemetryAaaTacacsProviderDetailsList
+    intent: List TACACS+ provider details
+    question: Which TACACS+ servers are configured for AAA in my tenant?
+  - id: GetNiatelemetryAaaTacacsProviderDetailsByMoid
+    intent: Get one TACACS+ provider detail
+    question: What are the settings of a specific TACACS+ provider?
+  - id: GetNiatelemetryAnomalyList
+    intent: List anomaly details
+    question: What anomalies have been detected in my environment?
+  - id: GetNiatelemetryAnomalyByMoid
+    intent: Get one anomaly detail
+    question: What is the full description of a detected anomaly?
+  phrasing_ops: 190
   slug: intersight-niatelemetry-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
@@ -1723,6 +1779,32 @@ apis:
   baseurl_source: spec_template
   description: The resourcepool API from Cisco Intersight — 18 operation(s) for resourcepool.
   name: Cisco Intersight Resourcepool API
+  phrasing_intents:
+  - id: GetResourcepoolChassisQualificationPolicyList
+    intent: List chassis qualification policies
+    question: Which chassis qualification policies are defined for my resource pools?
+  - id: GetResourcepoolChassisQualificationPolicyByMoid
+    intent: Get a chassis qualification policy
+    question: What does one chassis qualification policy contain?
+  - id: DeleteResourcepoolChassisQualificationPolicy
+    intent: Delete a chassis qualification policy
+    question: How do I remove a chassis qualification policy?
+  - id: GetResourcepoolLeaseList
+    intent: List resource leases
+    question: Which resources are currently leased out?
+  - id: GetResourcepoolLeaseByMoid
+    intent: Get a resource lease
+    question: What are the details of one resource lease?
+  - id: DeleteResourcepoolLease
+    intent: Delete a resource lease
+    question: How do I release a leased resource by deleting its lease?
+  - id: GetResourcepoolLeaseResourceList
+    intent: List leased resource details
+    question: Which resources are leased and where are they?
+  - id: GetResourcepoolLeaseResourceByMoid
+    intent: Get a leased resource detail
+    question: What does one leased resource detail record contain?
+  phrasing_ops: 35
   slug: intersight-resourcepool-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
@@ -2120,6 +2202,32 @@ apis:
   baseurl_source: spec_template
   description: The storage API from Cisco Intersight — 274 operation(s) for storage.
   name: Cisco Intersight Storage API
+  phrasing_intents:
+  - id: GetStorageBatteryBackupUnitList
+    intent: List battery backup units on storage controllers
+    question: Which battery backup units are on my storage controllers?
+  - id: GetStorageBatteryBackupUnitByMoid
+    intent: Get one battery backup unit
+    question: What is the capacitance and voltage of a specific battery backup unit?
+  - id: UpdateStorageBatteryBackupUnit
+    intent: Replace a storage battery backup unit resource via POST
+    question: How do I update a storage battery backup unit with a full POST body?
+  - id: PatchStorageBatteryBackupUnit
+    intent: Patch a storage battery backup unit
+    question: Can I send just the temperature of a battery backup unit over PATCH?
+  - id: GetStorageControllerList
+    intent: List storage controllers
+    question: Which storage controllers are in my environment?
+  - id: GetStorageControllerByMoid
+    intent: Get one storage controller
+    question: What is the rebuild rate and cache size of a specific storage controller?
+  - id: UpdateStorageController
+    intent: Replace a storage controller resource via POST
+    question: How do I replace a storage controller resource with a full POST body?
+  - id: PatchStorageController
+    intent: Patch a storage controller
+    question: Can I send just the rebuild rate of a storage controller over PATCH?
+  phrasing_ops: 340
   slug: intersight-storage-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
@@ -2462,6 +2570,32 @@ apis:
   baseurl_source: spec_template
   description: The vnic API from Cisco Intersight — 78 operation(s) for vnic.
   name: Cisco Intersight Vnic API
+  phrasing_intents:
+  - id: GetVnicEthAdapterPolicyList
+    intent: List Ethernet adapter policies
+    question: Which Ethernet adapter policies are configured for my vNICs?
+  - id: CreateVnicEthAdapterPolicy
+    intent: Create an Ethernet adapter policy
+    question: How do I create a vNIC Ethernet adapter policy with RSS and interrupt settings?
+  - id: GetVnicEthAdapterPolicyByMoid
+    intent: Get an Ethernet adapter policy
+    question: What RSS and interrupt settings does a specific Ethernet adapter policy have?
+  - id: UpdateVnicEthAdapterPolicy
+    intent: Replace an Ethernet adapter policy
+    question: How do I overwrite an existing Ethernet adapter policy with new settings?
+  - id: PatchVnicEthAdapterPolicy
+    intent: Patch an Ethernet adapter policy
+    question: Can I change just the RSS hash settings of an Ethernet adapter policy?
+  - id: DeleteVnicEthAdapterPolicy
+    intent: Delete an Ethernet adapter policy
+    question: How do I delete a vNIC Ethernet adapter policy?
+  - id: GetVnicEthAdapterPolicyInventoryList
+    intent: List Ethernet adapter policy inventories
+    question: Which Ethernet adapter policy inventories exist for my vNICs?
+  - id: GetVnicEthAdapterPolicyInventoryByMoid
+    intent: Get an Ethernet adapter policy inventory
+    question: What does a particular vNIC Ethernet adapter policy inventory record show?
+  phrasing_ops: 138
   slug: intersight-vnic-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
@@ -2523,6 +2657,32 @@ apis:
   baseurl_source: spec_template
   description: The workflow API from Cisco Intersight — 58 operation(s) for workflow.
   name: Cisco Intersight Workflow API
+  phrasing_intents:
+  - id: GetWorkflowAnsibleBatchExecutorList
+    intent: List Ansible batch executors
+    question: Which Ansible batch executors are configured for running playbooks?
+  - id: CreateWorkflowAnsibleBatchExecutor
+    intent: Create an Ansible batch executor
+    question: How do I create a batch executor that runs Ansible tasks on a list of targets?
+  - id: GetWorkflowAnsibleBatchExecutorByMoid
+    intent: Get an Ansible batch executor
+    question: What task definition does a specific Ansible batch executor use?
+  - id: UpdateWorkflowAnsibleBatchExecutor
+    intent: Replace an Ansible batch executor
+    question: How do I replace an Ansible batch executor's task definition?
+  - id: PatchWorkflowAnsibleBatchExecutor
+    intent: Update an Ansible batch executor
+    question: Can I change just the task definition of an Ansible batch executor?
+  - id: DeleteWorkflowAnsibleBatchExecutor
+    intent: Delete an Ansible batch executor
+    question: How do I remove an Ansible batch executor?
+  - id: GetWorkflowBatchApiExecutorList
+    intent: List batch API executors
+    question: Which batch API executors are set up for running API calls in bulk?
+  - id: CreateWorkflowBatchApiExecutor
+    intent: Create a batch API executor
+    question: How do I create a batch API executor to run API calls in bulk?
+  phrasing_ops: 136
   slug: intersight-workflow-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
@@ -2621,6 +2781,32 @@ apis:
   baseurl_source: spec_template
   description: The Capability API from Cisco Intersight — 116 operation(s) for capability.
   name: Cisco Intersight Capability API
+  phrasing_intents:
+  - id: GetCapabilityActionsMetaDataList
+    intent: List adapter action metadata
+    question: What actions can I run on a particular adapter?
+  - id: GetCapabilityActionsMetaDataByMoid
+    intent: Get one adapter action metadata record
+    question: How do I read a single adapter action metadata record by its Moid?
+  - id: GetCapabilityAdapterDeprecatedDefList
+    intent: List deprecated adapter definitions
+    question: Which adapter definitions are deprecated?
+  - id: GetCapabilityAdapterDeprecatedDefByMoid
+    intent: Get one deprecated adapter definition
+    question: How do I read a single deprecated adapter definition by its Moid?
+  - id: GetCapabilityAdapterFirmwareRequirementList
+    intent: List adapter firmware requirements
+    question: What firmware versions are required for a given adapter?
+  - id: GetCapabilityAdapterFirmwareRequirementByMoid
+    intent: Get one adapter firmware requirement
+    question: How do I read a single adapter firmware requirement by its Moid?
+  - id: GetCapabilityAdapterUnitDescriptorList
+    intent: List adapter unit descriptors
+    question: What unit descriptors exist for adapters?
+  - id: GetCapabilityAdapterUnitDescriptorByMoid
+    intent: Get one adapter unit descriptor
+    question: How do I read a single adapter unit descriptor by its Moid?
+  phrasing_ops: 116
   slug: intersight-capability-api
 - baseURL_template: https://{server}
   baseurl_source: spec_template
@@ -3029,7 +3215,7 @@ common:
   url: https://intersight.com
 - group: other
   href: https://artifacts.apis.io/intersight/capabilities/intersight-capability-edges.yml
-  title: ''
+  title: Cisco Intersight Business Capability Map
   type: CapabilityMap
   url: capabilities/intersight-capability-edges.yml
 - group: other
@@ -3098,7 +3284,7 @@ common:
   type: OAuthScopes
   url: scopes/intersight-scopes.yml
 - group: other
-  title: ''
+  title: Cisco
   type: ParentCompany
   url: https://apis.io/providers/cisco/
 - group: start
@@ -4166,7 +4352,7 @@ plans:
 - name: Cisco Intersight Plans Pricing
   plan_count: 2
   slug: intersight-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Cisco Intersight Rate Limits
@@ -4191,14 +4377,14 @@ scopes:
   summary_line: 3317 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 64.1
+  composite: 63.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.13
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 42.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -4208,15 +4394,15 @@ score:
       weight: 0.1
     base: 60.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.12
+    uncapped: 63.74
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 58.5
     catalog_earned_first_party: 8.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: -0.4
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -4224,7 +4410,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 69.6
     operational_transparency: 50.0
-  previous_composite: 62.3
+  previous_composite: 64.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4240,9 +4426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

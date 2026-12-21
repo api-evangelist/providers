@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: The Changelog podcast RSS feed provides access to all episodes of The Changelog, a weekly podcast covering software development, open source, and the people and projects behind the code. The feed retu
@@ -97,63 +101,63 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/changelog
 - group: company
-  title: ''
+  title: Changelog Website
   type: Website
   url: https://changelog.com/
 - group: other
-  title: ''
+  title: The Changelog Podcast
   type: Podcast
   url: https://changelog.com/podcast
 - group: other
-  title: ''
+  title: Changelog Master Feed
   type: Podcast
   url: https://changelog.com/master
 - group: company
-  title: ''
+  title: Changelog News
   type: Newsletter
   url: https://changelog.com/news
 - group: other
-  title: ''
+  title: The Changelog RSS Feed
   type: RSSFeed
   url: https://changelog.com/podcast/feed
 - group: other
-  title: ''
+  title: Changelog Master RSS Feed
   type: RSSFeed
   url: https://changelog.com/master/feed
 - group: other
-  title: ''
+  title: Changelog News RSS Feed
   type: RSSFeed
   url: https://changelog.com/news/feed
 - group: other
-  title: ''
+  title: Sponsor Changelog
   type: Sponsorship
   url: https://changelog.com/sponsor
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://changelog.com/privacy
 - group: build
-  title: ''
+  title: Changelog on GitHub
   type: GitHub
   url: https://github.com/thechangelog
 - group: other
-  title: ''
+  title: Changelog Open Source Platform
   type: Repository
   url: https://github.com/thechangelog/changelog.com
 - group: other
-  title: ''
+  title: The Changelog on Apple Podcasts
   type: Podcast
   url: https://podcasts.apple.com/us/podcast/the-changelog-software-development-open-source/id341623264
 - group: other
-  title: ''
+  title: The Changelog on Spotify
   type: Podcast
   url: https://open.spotify.com/show/5bBki72YeKSLUqyD94qsuJ
 - group: other
-  title: ''
+  title: Changelog on X
   type: X
   url: https://x.com/changelog
 - group: other
-  title: ''
+  title: Shows
   type: Shows
   url: ''
 - group: other
@@ -208,25 +212,25 @@ plans:
 - name: Changelog Plans Pricing
   plan_count: 3
   slug: changelog-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Changelog Rate Limits
   slug: changelog-rate-limits
 score:
   band: minimal
-  composite: 10.9
+  composite: 11.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.68
+      contribution: -1.55
       facet: regulatory
       mean: 15.1
-      score: 3.9
+      score: 4.8
       weight: 0.15
     base: 12.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.91
+    uncapped: 11.04
   coverage:
     artifact_dirs: 9
     catalog_earned: 36.0
@@ -234,7 +238,7 @@ score:
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 19.1
     contract_governance: 0.0
@@ -249,9 +253,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 63.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -237,7 +241,7 @@ common:
   type: Eligibility
   url: eligibility/ex2-com-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.ex2.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
@@ -246,7 +250,7 @@ finops:
 - has_sources: true
   method: derived
   name: ex2-com Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: ex2-com-finops
   template: false
@@ -297,7 +301,7 @@ plans:
 - name: ex2-com Plans Pricing
   plan_count: 14
   slug: ex2-com-plans-pricing
-random_paper: 19
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -313,18 +317,18 @@ rules:
   slug: ex2-com-rules
 score:
   band: strong
-  composite: 55.4
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 33.1
       weight: 0.15
     base: 53.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.43
+    uncapped: 55.83
   coverage:
     artifact_dirs: 28
     catalog_earned: 77.8
@@ -332,7 +336,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.4
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
@@ -346,7 +350,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.3
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,9 +365,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

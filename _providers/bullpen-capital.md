@@ -20,7 +20,7 @@ modified: '2026-12-06'
 name: Bullpen Capital
 nav: Providers
 network: true
-random_paper: 21
+random_paper: 13
 slug: bullpen-capital
 tags:
 - Venture Capital

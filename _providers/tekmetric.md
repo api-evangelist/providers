@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-12-12'
+  score: 32.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -102,7 +106,7 @@ apis:
   description: Customer vehicles serviced by the shop.
   name: Tekmetric Vehicles API
   slug: tekmetric-vehicles-api
-artifact_total: 47
+artifact_total: 48
 collections:
 - collection_type: open
   name: Tekmetric Appointments API
@@ -135,6 +139,11 @@ collections:
   name: Tekmetric API
   slug: open-tekmetric
 common:
+- group: operate
+  href: https://artifacts.apis.io/tekmetric/changelog/tekmetric-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tekmetric-changelog.yml
 - group: design
   href: https://artifacts.apis.io/tekmetric/rules/tekmetric-rules.yml
   title: ''
@@ -228,7 +237,7 @@ common:
   url: https://www.tekmetric.com/pricing
 - group: other
   href: https://artifacts.apis.io/tekmetric/capabilities/tekmetric-capability-edges.yml
-  title: ''
+  title: Tekmetric Business Capability Map
   type: CapabilityMap
   url: capabilities/tekmetric-capability-edges.yml
 - group: agent
@@ -366,7 +375,7 @@ overview: 'Tekmetric publishes 1 API contract, indexed on the [APIs.io](https://
   The Tekmetric catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Tekmetric''s developer surface includes support, engineering blog, pricing, authentication, documentation, and 27 more developer resources.'
+  Tekmetric''s developer surface includes changelog, support, engineering blog, pricing, authentication, documentation, and 27 more developer resources.'
 plans:
 - name: Tekmetric Plans Pricing
   plan_count: 11
@@ -374,7 +383,7 @@ plans:
 - name: Tekmetric Price Estimates
   plan_count: 0
   slug: tekmetric-price-estimates
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Tekmetric Rate Limits
@@ -399,14 +408,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.3
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -414,25 +423,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.25
+    base: 50.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.27
+    uncapped: 52.26
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 76.8
     catalog_earned_first_party: 12.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.7
+  delta: 3.0
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 67.1
-    developer_ergonomics: 21.5
+    developer_ergonomics: 26.0
     discoverability: 76.8
-    operational_transparency: 23.8
-  previous_composite: 34.6
+    operational_transparency: 38.1
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -442,16 +451,16 @@ score:
       marker_coverage: 0.0
       total: 9
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -469,10 +478,12 @@ security:
   name: Tekmetric Trust Center
   slug: tekmetric-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS
-skill_count: 1
+skill_count: 2
 skills:
 - name: tekmetric-fetch-shop-details
   slug: tekmetric-fetch-shop-details
+- name: list-appointments
+  slug: tekmetric-list-appointments
 slug: tekmetric
 tags:
 - Automotive

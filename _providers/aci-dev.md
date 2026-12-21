@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -123,35 +127,35 @@ common:
   type: GettingStarted
   url: https://aci.dev/docs/introduction/quickstart.md
 - group: docs
-  title: ''
+  title: API Reference Overview
   type: Documentation
   url: https://aci.dev/docs/api-reference/overview.md
 - group: docs
-  title: ''
+  title: ACI.dev OpenAPI (authoritative)
   type: Documentation
   url: https://aci.dev/docs/api-reference/openapi.json
 - group: docs
-  title: ''
+  title: SDK Introduction
   type: Documentation
   url: https://aci.dev/docs/sdk/intro.md
 - group: docs
-  title: ''
+  title: Custom Functions
   type: Documentation
   url: https://aci.dev/docs/sdk/custom-functions.md
 - group: docs
-  title: ''
+  title: MCP Servers Introduction
   type: Documentation
   url: https://aci.dev/docs/mcp-servers/introduction
 - group: docs
-  title: ''
+  title: Agent Playground
   type: Documentation
   url: https://aci.dev/docs/agent-playground/introduction.md
 - group: docs
-  title: ''
+  title: White-label OAuth2
   type: Documentation
   url: https://aci.dev/docs/advanced/oauth2-whitelabel.md
 - group: docs
-  title: ''
+  title: llms.txt Documentation Index
   type: Documentation
   url: https://aci.dev/docs/llms.txt
 - group: build
@@ -159,47 +163,47 @@ common:
   type: GitHubOrganization
   url: https://github.com/aipotheosis-labs
 - group: build
-  title: ''
+  title: aci (open-source tool-calling platform)
   type: SourceCode
   url: https://github.com/aipotheosis-labs/aci
 - group: build
-  title: ''
+  title: aci-mcp (Python MCP server)
   type: SourceCode
   url: https://github.com/aipotheosis-labs/aci-mcp
 - group: build
-  title: ''
+  title: aci-mcp-node (Node/TypeScript MCP server)
   type: SourceCode
   url: https://github.com/aipotheosis-labs/aci-mcp-node
 - group: build
-  title: ''
+  title: aci-python-sdk
   type: SDKs
   url: https://github.com/aipotheosis-labs/aci-python-sdk
 - group: build
-  title: ''
+  title: aci-typescript-sdk
   type: SDKs
   url: https://github.com/aipotheosis-labs/aci-typescript-sdk
 - group: build
-  title: ''
+  title: aci-agents (example agents)
   type: SourceCode
   url: https://github.com/aipotheosis-labs/aci-agents
 - group: build
-  title: ''
+  title: aci-developer-docs
   type: SourceCode
   url: https://github.com/aipotheosis-labs/aci-developer-docs
 - group: build
-  title: ''
+  title: gate22 (MCP gateway and control plane)
   type: SourceCode
   url: https://github.com/aipotheosis-labs/gate22
 - group: build
-  title: ''
+  title: gate22-docs
   type: SourceCode
   url: https://github.com/aipotheosis-labs/gate22-docs
 - group: docs
-  title: ''
+  title: ACI.dev Platform Console
   type: Documentation
   url: https://platform.aci.dev
 - group: docs
-  title: ''
+  title: Aipolabs Discord
   type: Documentation
   url: https://discord.gg/nnqFSzq2ne
 - group: company
@@ -207,15 +211,15 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/aipotheosis-labs-aipolabs
 - group: company
-  title: ''
+  title: '@AipoLabs on X'
   type: Twitter
   url: https://twitter.com/AipoLabs
 - group: docs
-  title: ''
+  title: Aipotheosis Labs on YouTube
   type: Documentation
   url: https://www.youtube.com/@AipotheosisLabs
 - group: commercial
-  title: ''
+  title: Apache License 2.0
   type: License
   url: https://www.apache.org/licenses/LICENSE-2.0
 - group: design
@@ -310,7 +314,7 @@ overview: 'ACI.dev publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   ACI.dev''s developer surface includes authentication, developer portal, documentation, getting-started guide, and 30 more developer resources.'
-random_paper: 21
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -337,14 +341,14 @@ rules:
   slug: aci-dev-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 36.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.69
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 10.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -354,7 +358,7 @@ score:
       weight: 0.1
     base: 37.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.12
+    uncapped: 36.2
   coverage:
     artifact_dirs: 15
     catalog_earned: 55.0
@@ -362,7 +366,7 @@ score:
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
@@ -370,7 +374,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 57.1
     operational_transparency: 4.8
-  previous_composite: 36.4
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     contracts:
@@ -383,9 +387,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

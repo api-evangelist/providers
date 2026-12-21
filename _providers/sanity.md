@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-12-12'
+  score: 45.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -248,7 +252,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sanity/capabilities/sanity-capability-edges.yml
-  title: ''
+  title: Sanity Business Capability Map
   type: CapabilityMap
   url: capabilities/sanity-capability-edges.yml
 - group: commercial
@@ -297,72 +301,72 @@ common:
   url: authentication/sanity-authentication.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-bootstrap-project-workflow.yml
-  title: ''
+  title: Sanity Bootstrap Project
   type: Arazzo
   url: arazzo/sanity-bootstrap-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-bulk-delete-by-query-workflow.yml
-  title: ''
+  title: Sanity Bulk Delete by Query
   type: Arazzo
   url: arazzo/sanity-bulk-delete-by-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-compare-draft-and-published-workflow.yml
-  title: ''
+  title: Sanity Compare Draft and Published
   type: Arazzo
   url: arazzo/sanity-compare-draft-and-published-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-create-and-verify-document-workflow.yml
-  title: ''
+  title: Sanity Create and Verify Document
   type: Arazzo
   url: arazzo/sanity-create-and-verify-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-discover-project-datasets-workflow.yml
-  title: ''
+  title: Sanity Discover Project Datasets
   type: Arazzo
   url: arazzo/sanity-discover-project-datasets-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-issue-token-for-project-workflow.yml
-  title: ''
+  title: Sanity Issue Token for Project
   type: Arazzo
   url: arazzo/sanity-issue-token-for-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-provision-dataset-workflow.yml
-  title: ''
+  title: Sanity Provision Dataset
   type: Arazzo
   url: arazzo/sanity-provision-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-publish-draft-document-workflow.yml
-  title: ''
+  title: Sanity Publish Draft Document
   type: Arazzo
   url: arazzo/sanity-publish-draft-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-query-then-patch-document-workflow.yml
-  title: ''
+  title: Sanity Query Then Patch Document
   type: Arazzo
   url: arazzo/sanity-query-then-patch-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-register-webhook-for-query-workflow.yml
-  title: ''
+  title: Sanity Register Webhook for Query
   type: Arazzo
   url: arazzo/sanity-register-webhook-for-query-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-rename-project-workflow.yml
-  title: ''
+  title: Sanity Rename Project
   type: Arazzo
   url: arazzo/sanity-rename-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-replace-document-asset-workflow.yml
-  title: ''
+  title: Sanity Replace Document Asset
   type: Arazzo
   url: arazzo/sanity-replace-document-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-upload-asset-and-reference-workflow.yml
-  title: ''
+  title: Sanity Upload Asset and Reference
   type: Arazzo
   url: arazzo/sanity-upload-asset-and-reference-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sanity/arazzo/sanity-upsert-document-workflow.yml
-  title: ''
+  title: Sanity Upsert Document
   type: Arazzo
   url: arazzo/sanity-upsert-document-workflow.yml
 - group: company
@@ -429,11 +433,11 @@ common:
   type: JSONLD
   url: json-ld/sanity-context.jsonld
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/sanity-io/sanity-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://www.sanity.io/blog/introducing-sanity-agent-skills
 - group: other
@@ -442,23 +446,23 @@ common:
   type: Attestations
   url: compliance/sanity-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sanity-io/agent-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sanity-io/plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sanity-io/context
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.sanity.io/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://sanity.io/.well-known/agent-skills/index.json
 created: '2026-05-02'
@@ -555,7 +559,7 @@ plans:
 - name: Sanity Price Estimates
   plan_count: 0
   slug: sanity-price-estimates
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 6
   name: Sanity Rate Limits
@@ -597,14 +601,14 @@ rules:
   slug: sanity-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -614,7 +618,7 @@ score:
       weight: 0.1
     base: 55.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.3
+    uncapped: 56.73
   coverage:
     artifact_dirs: 33
     catalog_earned: 76.0
@@ -622,7 +626,7 @@ score:
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 51.1
     contract_governance: 27.3
@@ -630,7 +634,7 @@ score:
     developer_ergonomics: 63.3
     discoverability: 66.7
     operational_transparency: 35.7
-  previous_composite: 56.6
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     contracts:
@@ -644,9 +648,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

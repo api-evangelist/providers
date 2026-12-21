@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -58,21 +62,53 @@ apis:
   baseurl_source: declared
   description: The Batch Processing API from Moonbounce — 2 operation(s) for batch processing.
   name: Moonbounce Batch Processing API
+  phrasing_intents:
+  - id: GatewayService_GetBatchJobs
+    intent: List batch jobs
+    question: Which batch jobs have I created?
+  - id: GatewayService_CreateBatchJob
+    intent: Create a batch job
+    question: How do I process many content items in one batch?
+  - id: GatewayService_CancelBatchJob
+    intent: Cancel a batch job
+    question: Can I stop a batch job that is still processing?
+  phrasing_ops: 3
   slug: moonbounce-batch-processing-api
 - baseURL: https://gateway.app.clavata.ai:8443
   baseurl_source: declared
   description: The Create Jobs API from Moonbounce — 2 operation(s) for create jobs.
   name: Moonbounce Create Jobs API
+  phrasing_intents:
+  - id: GatewayService_CreateJob
+    intent: Submit a job for content evaluation
+    question: How do I send a piece of content to be evaluated against a policy?
+  - id: GatewayService_Evaluate
+    intent: Stream real-time results for content evaluation
+    question: Can I see content evaluation results as they come back, not after the job finishes?
+  phrasing_ops: 2
   slug: moonbounce-create-jobs-api
 - baseURL: https://gateway.app.clavata.ai:8443
   baseurl_source: declared
   description: The Get Jobs API from Moonbounce — 2 operation(s) for get jobs.
   name: Moonbounce Get Jobs API
+  phrasing_intents:
+  - id: GatewayService_ListJobs
+    intent: List policy evaluation jobs
+    question: Which policy evaluation jobs were created in a given time range?
+  - id: GatewayService_GetJob
+    intent: Get a policy evaluation job
+    question: What did the evaluation results say for a completed job?
+  phrasing_ops: 2
   slug: moonbounce-get-jobs-api
 - baseURL: https://gateway.app.clavata.ai:8443
   baseurl_source: declared
   description: The Labels API from Moonbounce — 1 operation(s) for labels.
   name: Moonbounce Labels API
+  phrasing_intents:
+  - id: LabelsService_EvaluateLabels
+    intent: Evaluate content against published labels
+    question: How do I check whether a piece of content passes my published label versions?
+  phrasing_ops: 1
   slug: moonbounce-labels-api
 artifact_total: 18
 asyncapis:
@@ -287,7 +323,7 @@ plans:
 - name: Moonbounce Plans Pricing
   plan_count: 3
   slug: moonbounce-plans-pricing
-random_paper: 13
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -307,10 +343,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -320,7 +356,7 @@ score:
       weight: 0.1
     base: 53.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.87
+    uncapped: 52.89
   coverage:
     artifact_dirs: 36
     catalog_earned: 53.5
@@ -328,7 +364,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
@@ -336,7 +372,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 52.4
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,9 +388,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

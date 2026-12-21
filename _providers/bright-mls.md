@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -64,32 +68,63 @@ apis:
   baseurl_source: declared
   description: The Auth API from Bright MLS — 1 operation(s) for auth.
   name: Bright MLS Auth API
+  phrasing_intents:
+  - id: postDatahubAuthToken
+    intent: Get a DataHub access token
+    question: How do I get an access token for the DataHub distribution service?
+  phrasing_ops: 1
   slug: bright-mls-auth-api
 - baseURL: https://bright-reso.brightmls.com/RESO/OData/bright
   baseurl_source: declared
   description: The Listing API from Bright MLS — 2 operation(s) for listing.
   name: Bright MLS Listing API
+  phrasing_intents:
+  - id: getDatahubListingDeltaByDate
+    intent: Get the daily listing delta package
+    question: Where do I download the new listing data received each day?
+  - id: getDatahubListingHistoricalByDate
+    intent: Get the full listing history up to a date
+    question: Can I get all listing data from the start up to a specific date?
+  phrasing_ops: 2
   slug: bright-mls-listing-api
 - baseURL: https://bright-reso.brightmls.com/RESO/OData/bright
   baseurl_source: declared
   description: Operations available to Manifests
   name: Bright MLS Manifests API
+  phrasing_intents:
+  - id: getManifestsByUuid
+    intent: Get a media vendor manifest
+    question: How do I retrieve a media manifest I uploaded earlier?
+  - id: postManifests
+    intent: Upload a media vendor manifest
+    question: How do I upload a manifest of media files for a property?
+  phrasing_ops: 2
   slug: bright-mls-manifests-api
 - baseURL: https://bright-reso.brightmls.com/RESO/OData/bright
   baseurl_source: declared
   description: The User API from Bright MLS — 1 operation(s) for user.
   name: Bright MLS User API
+  phrasing_intents:
+  - id: postDatahubUser
+    intent: Onboard a user into the Datahub system
+    question: How do I provision a new user into the Datahub API?
+  phrasing_ops: 1
   slug: bright-mls-user-api
 - baseURL: https://bright-reso.brightmls.com/RESO/OData/bright
   baseurl_source: declared
   description: The Data Hub API from Bright MLS — 1 operation(s) for data hub.
   name: Bright MLS Data Hub API
+  phrasing_intents:
+  - id: postDatahub
+    intent: Ingest data into the data lake
+    question: How do I push listing, member or office data into the data lake?
+  phrasing_ops: 1
   slug: bright-mls-data-hub-api
 artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/bright-mls/capabilities/bright-mls-capability-edges.yml
-  title: ''
+  title: Bright MLS Business Capability Map
   type: CapabilityMap
   url: capabilities/bright-mls-capability-edges.yml
 - group: commercial
@@ -290,7 +325,7 @@ plans:
 - name: Bright MLS Plans Pricing
   plan_count: 4
   slug: bright-mls-plans-pricing
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -310,10 +345,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -323,15 +358,15 @@ score:
       weight: 0.1
     base: 47.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.95
+    uncapped: 46.03
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
@@ -339,7 +374,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 69.6
     operational_transparency: 11.9
-  previous_composite: 54.4
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -354,10 +389,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

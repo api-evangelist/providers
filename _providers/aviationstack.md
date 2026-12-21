@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -189,6 +193,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/aviationstack/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aviationstack.com/integrations
 created: '2025-02-24'
 description: Aviationstack is a comprehensive aviation data platform that provides real-time, accurate, and reliable information about flights, airlines, airports, and aircraft. This powerful tool offers a wide range of data including flight schedules, arrival and departure times, route information, aircraft details, and more.
 finops:
@@ -211,12 +219,12 @@ overview: 'Aviationstack is listed with 11 APIs on the [APIs.io](https://apis.io
   The Aviationstack catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aviationstack''s developer surface includes developer portal and 8 more developer resources.'
+  Aviationstack''s developer surface includes developer portal and 9 more developer resources.'
 plans:
 - name: Aviationstack Plans Pricing
   plan_count: 3
   slug: aviationstack-plans-pricing
-random_paper: 21
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Aviationstack Rate Limits
@@ -236,18 +244,18 @@ rules:
   slug: aviationstack-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 25.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.77
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 3.3
       weight: 0.15
     base: 26.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.7
+    uncapped: 25.19
   coverage:
     artifact_dirs: 13
     catalog_earned: 45.5
@@ -255,7 +263,7 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.5
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
@@ -263,7 +271,7 @@ score:
     developer_ergonomics: 18.6
     discoverability: 69.6
     operational_transparency: 11.9
-  previous_composite: 24.8
+  previous_composite: 24.7
   provenance:
     agentic_access: derived
     contracts:
@@ -276,9 +284,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -289,7 +297,7 @@ security:
 - kind: domain-security
   name: Aviationstack Domain Security
   slug: aviationstack-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: aviationstack
 tags:
 - Airlines

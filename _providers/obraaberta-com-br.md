@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-12-12'
+  score: 51.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -92,7 +96,7 @@ artifact_total: 24
 common:
 - group: other
   href: https://artifacts.apis.io/obraaberta-com-br/capabilities/obraaberta-com-br-capability-edges.yml
-  title: ''
+  title: ObraAberta Business Capability Map
   type: CapabilityMap
   url: capabilities/obraaberta-com-br-capability-edges.yml
 - group: agent
@@ -296,7 +300,7 @@ overview: 'ObraAberta publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   ObraAberta''s developer surface includes CLI, pricing, authentication, documentation, API reference, getting-started guide, engineering blog, and 28 more developer resources.'
-random_paper: 12
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -317,14 +321,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 53.4
+  composite: 53.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.04
+      contribution: 4.2
       facet: regulatory
       mean: 13.3
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -334,7 +338,7 @@ score:
       weight: 0.1
     base: 50.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.41
+    uncapped: 53.57
   coverage:
     artifact_dirs: 26
     catalog_earned: 62.8
@@ -363,7 +367,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.2
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -379,9 +383,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

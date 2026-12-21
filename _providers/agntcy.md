@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-12-12'
+  score: 48.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 1
@@ -366,7 +370,7 @@ common:
   url: https://status.cisco.com/
 - group: other
   href: https://artifacts.apis.io/agntcy/capabilities/agntcy-capability-edges.yml
-  title: ''
+  title: AGNTCY Business Capability Map
   type: CapabilityMap
   url: capabilities/agntcy-capability-edges.yml
 - group: other
@@ -400,7 +404,7 @@ common:
   type: Authentication
   url: authentication/agntcy-authentication.yml
 - group: other
-  title: ''
+  title: Cisco
   type: ParentCompany
   url: https://apis.io/providers/cisco/
 - group: start
@@ -588,7 +592,7 @@ common:
   type: Video
   url: https://www.youtube.com/playlist?list=PL49BrgsjXg5qVeRVqlX9O74W02q3c8fow
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/agntcy/agentic-apps
 created: '2026-08-19'
@@ -653,7 +657,7 @@ plans:
 - name: AGNTCY Plans Pricing
   plan_count: 0
   slug: agntcy-plans-pricing
-random_paper: 2
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: AGNTCY Rate Limits
@@ -673,14 +677,14 @@ rules:
   slug: agntcy-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -688,25 +692,25 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 52.48
+    base: 52.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.18
+    uncapped: 55.45
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 44
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 71.5
+    contract_quality: 71.6
     developer_ergonomics: 80.8
     discoverability: 68.3
     operational_transparency: 42.9
-  previous_composite: 55.1
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -722,9 +726,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

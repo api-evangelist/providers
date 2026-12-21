@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public API for Growomat advertising platform
@@ -200,7 +204,7 @@ plans:
 - name: Growomat Plans Pricing
   plan_count: 3
   slug: growomat-com-plans-pricing
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -216,26 +220,26 @@ rules:
   slug: growomat-com-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: 0.19
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 16.4
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 40.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.64
+    uncapped: 39.55
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -255,7 +259,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.7
+  previous_composite: 41.6
   provenance:
     conformance: derived
     mcp: derived
@@ -264,19 +268,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/growomat-com/growomat-com-2026-12-08T213437.png
 security:
 - kind: domain-security
   name: Growomat Domain Security
   slug: growomat-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: growomat-com
 tags:
 - Ads

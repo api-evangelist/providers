@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: derived
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public REST API for Connic AI agent platform
@@ -214,11 +218,11 @@ common:
   type: Support
   url: https://connic.co/contact
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/connic-org/connic-skill
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://connic.co/.well-known/agent-skills/index.json
 created: '2026-11-04'
@@ -227,7 +231,7 @@ finops:
 - has_sources: true
   method: derived
   name: Connic Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: connic-co-finops
   template: false
@@ -272,7 +276,7 @@ plans:
 - name: Connic Plans Pricing
   plan_count: 4
   slug: connic-co-plans-pricing
-random_paper: 21
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -288,14 +292,14 @@ rules:
   slug: connic-co-rules
 score:
   band: strong
-  composite: 55.9
+  composite: 56.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.06
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 28.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -305,7 +309,7 @@ score:
       weight: 0.1
     base: 53.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.92
+    uncapped: 56.01
   coverage:
     artifact_dirs: 27
     catalog_earned: 77.8
@@ -313,7 +317,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
@@ -335,7 +339,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.7
+  previous_composite: 55.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -349,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

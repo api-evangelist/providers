@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Abbott Laboratories
   type: ParentCompany
   url: https://apis.io/providers/abbott-laboratories/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Evalve
 nav: Providers
 network: true
 overview: Evalve is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Medical Devices, Cardiology, and Structural Heart.
-random_paper: 27
+random_paper: 3
 slug: evalve
 tags:
 - Company

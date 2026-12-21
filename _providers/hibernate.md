@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Core Hibernate ORM framework for object-relational mapping.
@@ -125,7 +129,7 @@ common:
   type: Contributing Guide
   url: https://hibernate.org/community/contribute/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hibernate/skills
 created: '2024'
@@ -149,21 +153,21 @@ plans:
 - name: Hibernate ORM Plans Pricing
   plan_count: 3
   slug: hibernate-plans-pricing
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Hibernate ORM Rate Limits
   slug: hibernate-rate-limits
 score:
   band: emerging
-  composite: 21.1
+  composite: 21.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.77
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 3.3
       weight: 0.15
     - against: base
       contribution: 4.63
@@ -172,7 +176,7 @@ score:
       weight: 0.1
     base: 18.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.06
+    uncapped: 21.56
   coverage:
     artifact_dirs: 9
     catalog_earned: 41.0
@@ -180,7 +184,7 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.5
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
@@ -191,16 +195,16 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 20.1
+  previous_composite: 21.1
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 4
@@ -374,7 +378,7 @@ apis:
     question: What activation and display settings does a failover slate config have?
   phrasing_ops: 67
   slug: amazon-interactive-video-service-operations-api
-artifact_total: 480
+artifact_total: 483
 collections:
 - collection_type: postman
   name: Amazon Interactive Video Service BatchGetChannel API
@@ -663,7 +667,7 @@ common:
   url: finops/amazon-interactive-video-service-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-interactive-video-service/capabilities/amazon-interactive-video-service-capability-edges.yml
-  title: ''
+  title: Amazon Interactive Video Service Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-interactive-video-service-capability-edges.yml
 - group: build
@@ -762,6 +766,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-interactive-video-service-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace/
 - group: commercial
   href: https://artifacts.apis.io/amazon-interactive-video-service/terms/amazon-interactive-video-service-terms-of-service.yml
   title: ''
@@ -1107,6 +1115,13 @@ finops:
   slug: amazon-interactive-video-service-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-interactive-video-service.png
+integrations:
+- description: Stores live stream recordings automatically for on-demand playback.
+  name: Amazon S3
+- description: Distributes live streams globally with low latency.
+  name: Amazon CloudFront
+- description: Triggers automation based on stream state changes and events.
+  name: AWS Lambda
 json_schemas:
 - name: BatchGetChannelRequest
   property_count: 1
@@ -1959,12 +1974,12 @@ overview: 'Amazon Interactive Video Service is listed with 29 APIs on the [APIs.
   The Amazon Interactive Video Service catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Interactive Video Service''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 46 more developer resources.'
+  Amazon Interactive Video Service''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 47 more developer resources.'
 plans:
 - name: Amazon Interactive Video Service Plans Pricing
   plan_count: 11
   slug: amazon-interactive-video-service-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Amazon Interactive Video Service Rate Limits
@@ -2007,14 +2022,14 @@ rules:
   slug: amazon-interactive-video-service-spectral-rules
 score:
   band: exemplar
-  composite: 74.8
+  composite: 74.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.15
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2024,7 +2039,7 @@ score:
       weight: 0.1
     base: 72.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.83
+    uncapped: 74.95
   coverage:
     artifact_dirs: 46
     catalog_earned: 87.0
@@ -2032,7 +2047,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
@@ -2040,7 +2055,7 @@ score:
     developer_ergonomics: 64.0
     discoverability: 91.1
     operational_transparency: 50.0
-  previous_composite: 75.1
+  previous_composite: 74.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2055,9 +2070,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

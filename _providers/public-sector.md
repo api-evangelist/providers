@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -144,8 +148,13 @@ apis:
   description: Discover documents on GovInfo using search queries and field operators available in the GovInfo UI
   name: Public Sector Search API
   slug: public-sector-search-api
-artifact_total: 41
+artifact_total: 46
 common:
+- group: operate
+  href: https://artifacts.apis.io/public-sector/changelog/public-sector-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/public-sector-changelog.yml
 - group: agent
   href: https://artifacts.apis.io/public-sector/agentic-access/public-sector-agentic-access.yml
   title: ''
@@ -254,12 +263,27 @@ json_schemas:
 - name: PublicSectorAgency
   property_count: 16
   slug: public-sector-agency
+- name: CollectionContainer
+  property_count: 5
+  slug: public-sector-collection-container
+- name: CollectionSummary
+  property_count: 1
+  slug: public-sector-collection-summary
 - name: PublicSectorDataset
   property_count: 20
   slug: public-sector-dataset
+- name: GranuleContainer
+  property_count: 7
+  slug: public-sector-granule-container
 - name: PublicSectorRegulation
   property_count: 20
   slug: public-sector-regulation
+- name: SearchRequest
+  property_count: 6
+  slug: public-sector-search-request
+- name: SearchResponse
+  property_count: 3
+  slug: public-sector-search-response
 json_structures:
 - name: Public Sector Agency Structure
   property_count: 0
@@ -286,8 +310,8 @@ overview: 'Public Sector publishes 1 API contract, indexed on the [APIs.io](http
   The Public Sector catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Public Sector''s developer surface includes authentication, getting-started guide, and 17 more developer resources.'
-random_paper: 24
+  Public Sector''s developer surface includes changelog, authentication, getting-started guide, and 17 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -301,47 +325,47 @@ rules:
     warn: 3
   slug: public-sector-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Public Sector API Rules
-  rule_count: 59
+  rule_count: 61
   severity_counts:
-    error: 53
+    error: 54
     hint: 0
     info: 3
-    warn: 3
+    warn: 4
   slug: public-sector-rules
 score:
-  band: thin
-  composite: 36.8
+  band: developing
+  composite: 40.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.51
+      contribution: 1.2
       facet: regulatory
       mean: 13.3
-      score: 16.7
+      score: 21.3
       weight: 0.15
-    base: 36.3
+    base: 39.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.81
+    uncapped: 40.51
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 52.0
+    artifact_dirs: 28
+    catalog_earned: 61.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.0
+    catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.3
+  delta: 3.7
   facets:
     access_clarity: 10.6
     contract_governance: 31.8
-    contract_quality: 52.7
+    contract_quality: 57.3
     developer_ergonomics: 48.1
     discoverability: 57.1
-    operational_transparency: 14.3
-  previous_composite: 22.5
+    operational_transparency: 28.6
+  previous_composite: 36.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,10 +381,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 21.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

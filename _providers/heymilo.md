@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-12-12'
+  score: 57.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -59,93 +63,291 @@ apis:
   baseurl_source: declared
   description: The ATS API from HeyMilo — 4 operation(s) for ats.
   name: HeyMilo ATS API
+  phrasing_intents:
+  - id: resolveAtsCandidate
+    intent: Find a candidate in the ATS by email
+    question: Is a candidate already in the ATS for this email?
+  - id: pushAtsCandidate
+    intent: Push a candidate to the ATS
+    question: How do I send a new candidate to the ATS?
+  - id: getAtsPushStatus
+    intent: Check a queued candidate push
+    question: Did my candidate push to the ATS go through?
+  - id: listAtsConnections
+    intent: List ATS integrations for the workspace
+    question: Which ATS integrations are set up for my workspace?
+  phrasing_ops: 4
   slug: heymilo-ats-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: Ingest candidates into an interviewer's workflow (sync or async, single or bulk) and list candidates with their progress.
   name: HeyMilo Candidates API
+  phrasing_intents:
+  - id: ingestCandidate
+    intent: Submit one candidate to an interviewer
+    question: How do I submit a single candidate to an interviewer?
+  - id: listCandidates
+    intent: List candidates for an interviewer
+    question: Which candidates have been invited to a specific interviewer?
+  - id: ingestCandidatesBulk
+    intent: Submit many candidates to an interviewer at once
+    question: Can I bulk submit a list of candidates to an interviewer in one request?
+  - id: ingestCandidateAsync
+    intent: Queue one candidate for async interview processing
+    question: How do I queue a single candidate for interview processing without waiting for the result?
+  - id: ingestCandidatesBulkAsync
+    intent: Queue many candidates for async processing
+    question: Can I queue a batch of candidates for interview processing in the background?
+  phrasing_ops: 5
   slug: heymilo-candidates-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: View grouped design template configurations.
   name: HeyMilo Design Template Groups API
+  phrasing_intents:
+  - id: listDesignTemplateGroups
+    intent: List design template groups
+    question: What design template groups exist in my workspace?
+  - id: getDesignTemplateGroup
+    intent: Get a design template group
+    question: How do I look up one design template group by ID?
+  phrasing_ops: 2
   slug: heymilo-design-template-groups-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: View design templates that control the candidate interview UI.
   name: HeyMilo Design Templates API
+  phrasing_intents:
+  - id: listDesignTemplates
+    intent: List design templates
+    question: What design templates are available in my workspace?
+  - id: getDesignTemplate
+    intent: Get a design template
+    question: How do I view the details of one design template?
+  phrasing_ops: 2
   slug: heymilo-design-templates-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: Manage custom domains for white-labelled interview URLs.
   name: HeyMilo Domains API
+  phrasing_intents:
+  - id: listDomains
+    intent: List custom domains
+    question: Which custom domains are configured for my workspace?
+  - id: getDomain
+    intent: Get a custom domain
+    question: How do I look up one custom domain by ID?
+  phrasing_ops: 2
   slug: heymilo-domains-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: View grouped email template configurations.
   name: HeyMilo Email Template Groups API
+  phrasing_intents:
+  - id: listEmailTemplateGroups
+    intent: List email template groups
+    question: Which email template groups exist in my workspace?
+  - id: getEmailTemplateGroup
+    intent: Get an email template group
+    question: How do I look up one email template group by ID?
+  phrasing_ops: 2
   slug: heymilo-email-template-groups-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: View email templates configured for candidate outreach.
   name: HeyMilo Email Templates API
+  phrasing_intents:
+  - id: listEmailTemplates
+    intent: List email templates
+    question: Which email templates are configured for my workspace?
+  - id: getEmailTemplate
+    intent: Get an email template
+    question: How do I view the subject and body of one email template?
+  phrasing_ops: 2
   slug: heymilo-email-templates-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   conformant_ops: 0
   description: The Health API from HeyMilo — 1 operation(s) for health.
   name: HeyMilo Health API
+  phrasing_intents:
+  - id: health_check_health_get
+    intent: Check the HeyMilo health endpoint
+    question: Is the HeyMilo health check up?
+  phrasing_ops: 1
   slug: heymilo-health-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: View interview templates, reusable agent configurations cloned from a blueprint posting (workflow, questions, criteria, agent settings).
   name: HeyMilo Interview Templates API
+  phrasing_intents:
+  - id: listInterviewTemplates
+    intent: List interview templates
+    question: Which interview templates are configured in my workspace?
+  - id: getInterviewTemplate
+    intent: Get an interview template
+    question: How do I view one interview template's configuration?
+  phrasing_ops: 2
   slug: heymilo-interview-templates-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: Create, read, update, and manage interviewers. An interviewer (posting) combines job details with an AI agent configuration and agentic workflow.
   name: HeyMilo Interviewers API
+  phrasing_intents:
+  - id: createPosting
+    intent: Create an interviewer with an agentic workflow
+    question: How do I create an AI interviewer that asks candidates questions?
+  - id: listPostings
+    intent: List interviewers
+    question: Which interviewers are set up in my workspace?
+  - id: listPostingSummaries
+    intent: List interviewer summaries
+    question: Can I get just the titles and names of my interviewers?
+  - id: getPosting
+    intent: Get an interviewer's full details
+    question: What workflow and questions does a specific interviewer have?
+  - id: updatePosting
+    intent: Update an interviewer
+    question: Can I change the deadline or scheduling URL on an existing interviewer?
+  - id: getPostingStats
+    intent: Get an interviewer's stats
+    question: How many candidates have completed each interviewer?
+  - id: updateInterviewerWorkflowStep
+    intent: Update one workflow step
+    question: Can I change the config of just one step in an interviewer's workflow?
+  - id: archivePosting
+    intent: Archive an interviewer
+    question: How do I stop an interviewer from accepting new candidates?
+  phrasing_ops: 10
   slug: heymilo-interviewers-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: Retrieve full interview results (scorecard, transcript, resume evaluation) and manage per-interview metadata.
   name: HeyMilo Interviews API
+  phrasing_intents:
+  - id: getInterviewData
+    intent: Get full interview results
+    question: How do I see the full interview results across all workflow steps?
+  - id: getInterviewMetadata
+    intent: Get interview metadata
+    question: How do I read the metadata attached to an interview?
+  - id: setInterviewMetadata
+    intent: Set interview metadata
+    question: How do I attach custom metadata to an interview?
+  - id: deleteInterviewMetadata
+    intent: Remove all interview metadata
+    question: How do I clear all metadata from an interview?
+  phrasing_ops: 4
   slug: heymilo-interviews-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: List provisioned phone numbers for SMS and voice agents.
   name: HeyMilo Phone Numbers API
+  phrasing_intents:
+  - id: listPhoneNumbers
+    intent: List provisioned phone numbers
+    question: Which phone numbers have been provisioned for my workspace?
+  - id: getPhoneNumber
+    intent: Get a provisioned phone number
+    question: How do I look up one provisioned phone number by ID?
+  phrasing_ops: 2
   slug: heymilo-phone-numbers-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: 'Create, read, update, delete, and reorder questions and criteria for an interviewer''s workflow. Covers all modalities: voice, sms, form, resume_eligibility, resume_scoring, and voice_tags.'
   name: HeyMilo Questions API
+  phrasing_intents:
+  - id: listQuestions
+    intent: List interview questions for a posting
+    question: What questions are set up for a job posting?
+  - id: createQuestion
+    intent: Add a question to a posting
+    question: How do I add a voice or SMS question to a job posting?
+  - id: getQuestion
+    intent: Get one question from a posting
+    question: What text and scoring does a specific posting question have?
+  - id: updateQuestion
+    intent: Update a posting question
+    question: Can I change the text or scoring of an existing posting question?
+  - id: deleteQuestion
+    intent: Delete a question from a posting
+    question: How do I remove a question from a job posting?
+  - id: reorderQuestions
+    intent: Reorder questions of one modality
+    question: How do I change the order questions appear in for a posting?
+  phrasing_ops: 6
   slug: heymilo-questions-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   conformant_ops: 0
   description: The Schema Discovery API from HeyMilo — 2 operation(s) for schema discovery.
   name: HeyMilo Schema Discovery API
+  phrasing_intents:
+  - id: list_agent_types_api_v2_schemas_agents_get
+    intent: List supported agent types
+    question: Which agent types can I use to build interviewers?
+  - id: list_question_types_api_v2_schemas_question_types_get
+    intent: List supported question types
+    question: What question and criteria types can I use in interviews?
+  phrasing_ops: 2
   slug: heymilo-schema-discovery-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: Manage sender email addresses used for candidate communications.
   name: HeyMilo Sender Emails API
+  phrasing_intents:
+  - id: listSenderEmails
+    intent: List sender email addresses
+    question: Which sender email addresses are configured for my workspace?
+  - id: getSenderEmail
+    intent: Get a sender email address
+    question: What are the details of one sender email address?
+  phrasing_ops: 2
   slug: heymilo-sender-emails-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: Browse the workspace voice registry for AI interviewer voices.
   name: HeyMilo Voices API
+  phrasing_intents:
+  - id: listVoices
+    intent: List voices in the workspace registry
+    question: Which voices are registered in my workspace?
+  - id: getVoicePreview
+    intent: Preview a voice's audio
+    question: Can I hear a sample of a voice before using it?
+  - id: getVoice
+    intent: Get a voice by ID
+    question: How do I look up one voice in the registry by its ID?
+  phrasing_ops: 3
   slug: heymilo-voices-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: Register, list, and manage webhook endpoints that receive real-time event notifications.
   name: HeyMilo Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Register a webhook URL
+    question: How do I get event notifications sent to my own endpoint?
+  - id: listWebhooks
+    intent: List active webhooks
+    question: Which webhooks are currently active on my workspace?
+  - id: getWebhook
+    intent: Get a webhook's details
+    question: What URL and event type does a specific webhook use?
+  - id: deleteWebhook
+    intent: Deactivate a webhook
+    question: How do I stop event notifications going to a webhook?
+  phrasing_ops: 4
   slug: heymilo-webhooks-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
   description: List the workspaces accessible to the authenticated caller. API-key callers receive a single entry; OAuth callers receive every workspace they are a member of.
   name: HeyMilo Workspaces API
+  phrasing_intents:
+  - id: listWorkspaces
+    intent: List workspaces I can access
+    question: Which HeyMilo workspaces can I operate on?
+  phrasing_ops: 1
   slug: heymilo-workspaces-api
 artifact_total: 47
 asyncapis:
@@ -214,7 +416,7 @@ common:
   url: https://www.postman.com/kinlaneapi/heymilo/overview
 - group: other
   href: https://artifacts.apis.io/heymilo/capabilities/heymilo-capability-edges.yml
-  title: ''
+  title: HeyMilo Business Capability Map
   type: CapabilityMap
   url: capabilities/heymilo-capability-edges.yml
 - group: agent
@@ -287,6 +489,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/heymilo/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.heymilo.ai/integrations
 - group: agent
   href: https://artifacts.apis.io/heymilo/mcp/heymilo-mcp.yml
   title: ''
@@ -411,8 +617,8 @@ overview: 'HeyMilo publishes 1 API contract, indexed on the [APIs.io](https://ap
   The HeyMilo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HeyMilo''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, support, authentication, and 33 more developer resources.'
-random_paper: 3
+  HeyMilo''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, support, authentication, and 34 more developer resources.'
+random_paper: 39
 rate_limits:
 - limit_count: 1
   name: HeyMilo Rate Limits
@@ -432,14 +638,14 @@ rules:
   slug: heymilo-rules
 score:
   band: strong
-  composite: 56.0
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.45
+      contribution: 0.6
       facet: regulatory
       mean: 18.8
-      score: 21.8
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -447,9 +653,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.26
+    base: 56.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.01
+    uncapped: 56.71
   coverage:
     artifact_dirs: 37
     catalog_earned: 49.5
@@ -457,15 +663,15 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.7
   facets:
     access_clarity: 56.4
     contract_governance: 31.8
-    contract_quality: 65.4
+    contract_quality: 67.6
     developer_ergonomics: 58.7
     discoverability: 75.0
     operational_transparency: 42.9
-  previous_composite: 56.3
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -481,9 +687,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

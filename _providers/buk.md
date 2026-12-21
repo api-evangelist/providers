@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-12-12'
+  score: 43.0
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - baseURL: https://demo.buk.cl/api/v1/chile
@@ -1269,7 +1273,7 @@ common:
   url: plans/buk-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/buk/capabilities/buk-capability-edges.yml
-  title: ''
+  title: Buk Business Capability Map
   type: CapabilityMap
   url: capabilities/buk-capability-edges.yml
 - group: auth
@@ -1282,7 +1286,7 @@ common:
   type: Website
   url: https://www.buk.cl/
 - group: docs
-  title: ''
+  title: Buk API Swagger UI — served from every tenant at /apidocs
   type: Documentation
   url: https://demo.buk.cl/apidocs
 - group: docs
@@ -1290,11 +1294,11 @@ common:
   type: APIReference
   url: https://demo.buk.cl/apidocs
 - group: start
-  title: ''
+  title: Cómo integrarse a Buk a través de API
   type: GettingStarted
   url: https://supportcenter.buk.cl/hc/es-419/articles/36657679009307-C%C3%B3mo-integrarse-a-Buk-a-trav%C3%A9s-de-API
 - group: operate
-  title: ''
+  title: Buk Support Center (Zendesk)
   type: Support
   url: https://supportcenter.buk.cl/hc/es-419
 - group: operate
@@ -1306,20 +1310,20 @@ common:
   type: Blog
   url: https://www.buk.cl/blog
 - group: company
-  title: ''
+  title: Buk Engineering blog
   type: Blog
   url: https://buk.engineering/
 - group: build
-  title: ''
+  title: bukhr — 38 public repositories, mostly Ruby/Rails OSS and forks
   type: GitHubOrganization
   url: https://github.com/bukhr
 - group: operate
-  title: ''
+  title: Lo nuevo de Buk — product roadmap and monthly release notes
   type: Roadmap
   url: https://www.buk.cl/productos/roadmap-novedades-productos
 - group: operate
   href: https://artifacts.apis.io/buk/changelog/buk-changelog.yml
-  title: ''
+  title: Structured product release notes captured from the Lo nuevo de Buk page
   type: ChangeLog
   url: changelog/buk-changelog.yml
 - group: commercial
@@ -1327,7 +1331,7 @@ common:
   type: Pricing
   url: https://www.buk.cl/precios
 - group: start
-  title: ''
+  title: Buk Starter — self-serve sign-up tier
   type: SignUp
   url: https://www.buk.cl/starter
 - group: commercial
@@ -1344,12 +1348,12 @@ common:
   type: TrustCenter
   url: security/buk-trust-center.yml
 - group: auth
-  title: ''
+  title: Buk Trust Center (SafeBase by Drata)
   type: Trust
   url: https://trust.buk.cl/
 - group: auth
   href: https://artifacts.apis.io/buk/security/buk-trust-center.yml
-  title: ''
+  title: ISO/IEC 27001:2022, SOC 2 Type 2, B Corp — published on the trust center
   type: Compliance
   url: security/buk-trust-center.yml
 - group: auth
@@ -1359,12 +1363,12 @@ common:
   url: authentication/buk-authentication.yml
 - group: design
   href: https://artifacts.apis.io/buk/conventions/buk-conventions.yml
-  title: ''
+  title: Tenant/country URL model, auth_token header, page/page_size pagination, no idempotency
   type: Conventions
   url: conventions/buk-conventions.yml
 - group: design
   href: https://artifacts.apis.io/buk/errors/buk-problem-types.yml
-  title: ''
+  title: HTTP-status-only error catalog derived from all seven contracts (not RFC 9457)
   type: ErrorCatalog
   url: errors/buk-problem-types.yml
 - group: design
@@ -1374,7 +1378,7 @@ common:
   url: lifecycle/buk-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/buk/data-model/buk-data-model.yml
-  title: ''
+  title: 220 definitions and 196 relationships derived from the Chile contract
   type: DataModel
   url: data-model/buk-data-model.yml
 - group: design
@@ -1384,22 +1388,22 @@ common:
   url: conformance/buk-conformance.yml
 - group: design
   href: https://artifacts.apis.io/buk/asyncapi/buk-webhooks.yml
-  title: ''
+  title: 15 named webhook event types published in the Buk apidocs Webhooks tab
   type: Webhooks
   url: asyncapi/buk-webhooks.yml
 - group: build
   href: https://artifacts.apis.io/buk/packages/buk-packages.yml
-  title: ''
+  title: First-party open-source Ruby gems; no API client SDK in any registry
   type: Packages
   url: packages/buk-packages.yml
 - group: agent
   href: https://artifacts.apis.io/buk/well-known/buk-well-known.yml
-  title: ''
+  title: /.well-known/ probe results across six Buk hosts
   type: WellKnown
   url: well-known/buk-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/buk/mcp/buk-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface derived from the contracts (Buk publishes no MCP server)
   type: X-MCPServerCandidate
   url: mcp/buk-mcp.yml
 - group: build
@@ -1409,42 +1413,42 @@ common:
   url: mcp/buk-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/buk/skills/_index.yml
-  title: ''
+  title: Agent Skills index
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/buk/skills/buk-sync-employee-directory.md
-  title: ''
+  title: Sync the employee directory out of Buk
   type: AgentSkill
   url: skills/buk-sync-employee-directory.md
 - group: agent
   href: https://artifacts.apis.io/buk/skills/buk-onboard-and-terminate-employees.md
-  title: ''
+  title: Onboard a new employee and process a termination
   type: AgentSkill
   url: skills/buk-onboard-and-terminate-employees.md
 - group: agent
   href: https://artifacts.apis.io/buk/skills/buk-run-and-read-payroll.md
-  title: ''
+  title: Run a payroll period and read the settlements
   type: AgentSkill
   url: skills/buk-run-and-read-payroll.md
 - group: agent
   href: https://artifacts.apis.io/buk/skills/buk-absence-and-vacation-flows.md
-  title: ''
+  title: Request, approve and reconcile vacations, absences and leave
   type: AgentSkill
   url: skills/buk-absence-and-vacation-flows.md
 - group: agent
   href: https://artifacts.apis.io/buk/skills/buk-attendance-and-overtime.md
-  title: ''
+  title: Read attendance, overtime and unworked hours
   type: AgentSkill
   url: skills/buk-attendance-and-overtime.md
 - group: agent
   href: https://artifacts.apis.io/buk/skills/buk-consume-buk-webhooks.md
-  title: ''
+  title: Consume Buk webhooks and reconcile against the API
   type: AgentSkill
   url: skills/buk-consume-buk-webhooks.md
 - group: other
   href: https://artifacts.apis.io/buk/overlays/buk-data-access-api-chile-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for the Chile contract
   type: Overlay
   url: overlays/buk-data-access-api-chile-overlay.yaml
 - group: other
@@ -1479,16 +1483,16 @@ common:
   url: overlays/buk-attendance-biometrics-api-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/buk/llms/buk-llms.txt
-  title: ''
+  title: Provider-published llms.txt harvested verbatim from www.buk.cl
   type: LLMsTxt
   url: llms/buk-llms.txt
 - group: agent
   href: https://artifacts.apis.io/buk/llms/buk-api-llms.txt
-  title: ''
+  title: API-surface llms.txt generated by API Evangelist (the provider's own covers marketing pages only)
   type: LLMsTxt
   url: llms/buk-api-llms.txt
 - group: agent
-  title: ''
+  title: Provider-published llms.txt (live provider URL)
   type: LLMsText
   url: https://www.buk.cl/llms.txt
 - group: other
@@ -1529,7 +1533,7 @@ plans:
 - name: Buk Plans Pricing
   plan_count: 3
   slug: buk-plans-pricing
-random_paper: 14
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -1545,14 +1549,14 @@ rules:
   slug: buk-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.7
+      contribution: 0.84
       facet: regulatory
       mean: 18.8
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1560,9 +1564,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 55.84
+    base: 55.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.95
+    uncapped: 57.18
   coverage:
     artifact_dirs: 33
     catalog_earned: 59.5
@@ -1570,11 +1574,11 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 53.8
+    contract_quality: 54.2
     developer_ergonomics: 48.3
     discoverability: 78.6
     operational_transparency: 31.0
@@ -1585,7 +1589,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 57.2
+  previous_composite: 56.9
   provenance:
     conformance: first-party
     contracts:
@@ -1600,9 +1604,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

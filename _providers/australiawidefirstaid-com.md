@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-12-12'
+  score: 40.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Read‑only JSON API for AI agents to find first aid courses, venues, sessions and FAQs. No authentication required.
@@ -63,7 +67,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/australiawidefirstaid-com/capabilities/australiawidefirstaid-com-capability-edges.yml
-  title: ''
+  title: australiawidefirstaid-com Business Capability Map
   type: CapabilityMap
   url: capabilities/australiawidefirstaid-com-capability-edges.yml
 - group: commercial
@@ -168,11 +172,11 @@ common:
   type: Eligibility
   url: eligibility/australiawidefirstaid-com-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://australiawidefirstaid.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.australiawidefirstaid.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
@@ -203,21 +207,21 @@ plans:
 - name: australiawidefirstaid-com Plans Pricing
   plan_count: 4
   slug: australiawidefirstaid-com-plans-pricing
-random_paper: 5
+random_paper: 9
 score:
   band: developing
   composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.29
+      contribution: -0.22
       facet: regulatory
       mean: 12.1
-      score: 10.2
+      score: 10.6
       weight: 0.15
     base: 46.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.46
+    uncapped: 46.52
   coverage:
     artifact_dirs: 29
     catalog_earned: 58.3
@@ -225,7 +229,7 @@ score:
     catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 8.3
@@ -246,7 +250,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.4
+  previous_composite: 46.5
   provenance:
     conformance: derived
     contracts:
@@ -261,9 +265,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -106,7 +110,7 @@ common:
   url: finops/powerreviews-finops.yml
 - group: other
   href: https://artifacts.apis.io/powerreviews/capabilities/powerreviews-capability-edges.yml
-  title: ''
+  title: PowerReviews Business Capability Map
   type: CapabilityMap
   url: capabilities/powerreviews-capability-edges.yml
 - group: other
@@ -190,7 +194,7 @@ common:
   url: https://developers.powerreviews.com/Content/What's%20New/Changelog.htm
 - group: operate
   href: https://artifacts.apis.io/powerreviews/changelog/powerreviews-changelog.yml
-  title: ''
+  title: PowerReviews changelog artifact
   type: ChangeLog
   url: changelog/powerreviews-changelog.yml
 - group: design
@@ -315,7 +319,7 @@ plans:
 - name: PowerReviews Plans Pricing
   plan_count: 0
   slug: powerreviews-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: PowerReviews Rate Limits
@@ -335,14 +339,14 @@ rules:
   slug: powerreviews-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 48.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -352,7 +356,7 @@ score:
       weight: 0.1
     base: 47.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.81
+    uncapped: 47.99
   coverage:
     artifact_dirs: 37
     catalog_earned: 49.5
@@ -374,7 +378,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.6
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,9 +394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 29.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -275,7 +279,7 @@ overview: 'Геймдев Таверна publishes 1 API contract, indexed on th
 
 
   Геймдев Таверна''s developer surface includes API reference, authentication, documentation, and 19 more developer resources.'
-random_paper: 24
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -291,14 +295,14 @@ rules:
   slug: entri-games-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -308,7 +312,7 @@ score:
       weight: 0.1
     base: 38.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.48
+    uncapped: 40.39
   coverage:
     artifact_dirs: 20
     catalog_earned: 56.2
@@ -330,7 +334,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.6
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -350,9 +354,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-12-12'
+  score: 31.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -219,7 +223,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/mindee/capabilities/mindee-capability-edges.yml
-  title: ''
+  title: Mindee Business Capability Map
   type: CapabilityMap
   url: capabilities/mindee-capability-edges.yml
 - group: company
@@ -247,72 +251,72 @@ common:
   url: https://www.postman.com/kinlaneapi/mindee/overview
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-bank-statement-extraction-workflow.yml
-  title: ''
+  title: Mindee Bank Statement Extraction
   type: Arazzo
   url: arazzo/mindee-bank-statement-extraction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-classify-document-type-workflow.yml
-  title: ''
+  title: Mindee Classify Document Type
   type: Arazzo
   url: arazzo/mindee-classify-document-type-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-classify-then-extract-workflow.yml
-  title: ''
+  title: Mindee Classify Then Extract
   type: Arazzo
   url: arazzo/mindee-classify-then-extract-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-crop-document-workflow.yml
-  title: ''
+  title: Mindee Crop Document
   type: Arazzo
   url: arazzo/mindee-crop-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-custom-document-extraction-workflow.yml
-  title: ''
+  title: Mindee Custom Document Extraction
   type: Arazzo
   url: arazzo/mindee-custom-document-extraction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-extract-from-url-workflow.yml
-  title: ''
+  title: Mindee Extract From URL
   type: Arazzo
   url: arazzo/mindee-extract-from-url-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-invoice-extraction-workflow.yml
-  title: ''
+  title: Mindee Invoice Extraction
   type: Arazzo
   url: arazzo/mindee-invoice-extraction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-ocr-full-text-workflow.yml
-  title: ''
+  title: Mindee OCR Full Text
   type: Arazzo
   url: arazzo/mindee-ocr-full-text-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-ocr-then-extract-workflow.yml
-  title: ''
+  title: Mindee OCR Then Extract
   type: Arazzo
   url: arazzo/mindee-ocr-then-extract-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-passport-id-extraction-workflow.yml
-  title: ''
+  title: Mindee Passport and ID Extraction
   type: Arazzo
   url: arazzo/mindee-passport-id-extraction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-poll-job-with-failure-branch-workflow.yml
-  title: ''
+  title: Mindee Poll Job With Failure Branch
   type: Arazzo
   url: arazzo/mindee-poll-job-with-failure-branch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-receipt-extraction-workflow.yml
-  title: ''
+  title: Mindee Receipt Extraction
   type: Arazzo
   url: arazzo/mindee-receipt-extraction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-split-multi-document-workflow.yml
-  title: ''
+  title: Mindee Split Multi-Document File
   type: Arazzo
   url: arazzo/mindee-split-multi-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/mindee/arazzo/mindee-split-then-extract-workflow.yml
-  title: ''
+  title: Mindee Split Then Extract
   type: Arazzo
   url: arazzo/mindee-split-then-extract-workflow.yml
 - group: start
@@ -324,47 +328,47 @@ common:
   type: Documentation
   url: https://docs.mindee.com
 - group: start
-  title: ''
+  title: Quick Start
   type: GettingStarted
   url: https://docs.mindee.com/getting-started/quick-start
 - group: docs
-  title: ''
+  title: API Overview
   type: Documentation
   url: https://docs.mindee.com/integrations/api-overview
 - group: auth
-  title: ''
+  title: API Keys
   type: Authentication
   url: https://docs.mindee.com/integrations/api-keys
 - group: design
-  title: ''
+  title: Webhooks
   type: Webhooks
   url: https://docs.mindee.com/integrations/webhooks
 - group: docs
-  title: ''
+  title: Polling for Results
   type: Documentation
   url: https://docs.mindee.com/integrations/polling-for-results
 - group: design
-  title: ''
+  title: Problem Database
   type: ErrorCodes
   url: https://docs.mindee.com/integrations/problem-database
 - group: operate
-  title: ''
+  title: Technical Limitations
   type: RateLimits
   url: https://docs.mindee.com/integrations/technical-limitations
 - group: docs
-  title: ''
+  title: Response Times
   type: Documentation
   url: https://docs.mindee.com/integrations/response-times
 - group: docs
-  title: ''
+  title: Mindee V2 OpenAPI
   type: OpenAPI
   url: https://api-v2.mindee.net/openapi.json
 - group: start
-  title: ''
+  title: Mindee Platform
   type: Signup
   url: https://app.mindee.com
 - group: auth
-  title: ''
+  title: API Keys Console
   type: Authentication
   url: https://app.mindee.com/api-keys
 - group: operate
@@ -372,7 +376,7 @@ common:
   type: StatusPage
   url: https://status.mindee.com
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://mindee.com/pricing
 - group: company
@@ -404,43 +408,51 @@ common:
   type: GitHubOrganization
   url: https://github.com/mindee
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/mindee/mindee-api-python
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://github.com/mindee/mindee-api-nodejs
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/mindee/mindee-api-java
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/mindee/mindee-api-php
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/mindee/mindee-api-ruby
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/mindee/mindee-api-dotnet
 - group: build
-  title: ''
+  title: React Computer Vision SDK
   type: SDKs
   url: https://github.com/mindee/react-mindee-js
 - group: build
-  title: ''
+  title: Vue Computer Vision SDK
   type: SDKs
   url: https://github.com/mindee/vue-mindee-js
 - group: other
-  title: ''
+  title: docTR (Open-source OCR)
   type: OpenSource
   url: https://github.com/mindee/doctr
+- group: build
+  title: Zapier Integration
+  type: Integrations
+  url: https://github.com/mindee/integration-zapier
+- group: build
+  title: Microsoft Flow Integration
+  type: Integrations
+  url: https://github.com/mindee/integration-microsoft-flow
 - group: docs
-  title: ''
+  title: Platform Documentation Repository
   type: Documentation
   url: https://github.com/mindee/platform-docs
 - group: commercial
@@ -529,12 +541,12 @@ overview: 'Mindee is listed with 6 APIs on the [APIs.io](https://apis.io/) netwo
   The Mindee catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Mindee''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 50 more developer resources.'
+  Mindee''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 52 more developer resources.'
 plans:
 - name: Mindee Plans Pricing
   plan_count: 3
   slug: mindee-plans-pricing
-random_paper: 10
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Mindee Rate Limits
@@ -565,14 +577,14 @@ rules:
   slug: mindee-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 53.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.38
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 12.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -582,15 +594,15 @@ score:
       weight: 0.1
     base: 54.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.09
+    uncapped: 53.48
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 75.4
     catalog_earned_first_party: 12.0
     catalog_gap: 39.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 51.1
     contract_governance: 27.3
@@ -598,7 +610,7 @@ score:
     developer_ergonomics: 61.6
     discoverability: 69.6
     operational_transparency: 26.2
-  previous_composite: 53.4
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     contracts:
@@ -611,9 +623,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

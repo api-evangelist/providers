@@ -15,70 +15,70 @@ api_count: 0
 artifact_total: 3
 common:
 - group: build
-  title: ''
+  title: Atmosplay on GitHub
   type: GitHubOrganization
   url: https://github.com/Atmosplay
 - group: docs
-  title: ''
+  title: Help Center for Publishers
   type: Documentation
   url: https://github.com/Atmosplay/Help-Center-for-Publisher
 - group: build
   href: https://artifacts.apis.io/atmosplay/packages/atmosplay-packages.yml
-  title: ''
+  title: Atmosplay SDKs and mediation adapters
   type: Packages
   url: packages/atmosplay-packages.yml
 - group: build
   href: https://artifacts.apis.io/atmosplay/packages/atmosplay-packages.yml
-  title: ''
+  title: Atmosplay mobile SDKs (Unity / iOS / Android)
   type: SDKs
   url: packages/atmosplay-packages.yml
 - group: start
-  title: ''
+  title: Get Started with the AtmosplayAds SDK
   type: GettingStarted
   url: https://github.com/Atmosplay/AtmosplayAds-Android/wiki/GetStarted
 - group: auth
   href: https://artifacts.apis.io/atmosplay/authentication/atmosplay-authentication.yml
-  title: ''
+  title: Atmosplay credential model (APP_ID / AD_UNIT_ID)
   type: Authentication
   url: authentication/atmosplay-authentication.yml
 - group: design
   href: https://artifacts.apis.io/atmosplay/errors/atmosplay-error-codes.yml
-  title: ''
+  title: AtmosplayAds SDK error codes
   type: ErrorCatalog
   url: errors/atmosplay-error-codes.yml
 - group: start
   href: https://artifacts.apis.io/atmosplay/sandbox/atmosplay-sandbox.yml
-  title: ''
+  title: Atmosplay published test identifiers
   type: Sandbox
   url: sandbox/atmosplay-sandbox.yml
 - group: operate
   href: https://artifacts.apis.io/atmosplay/changelog/atmosplay-changelog.yml
-  title: ''
+  title: Atmosplay SDK release notes
   type: ChangeLog
   url: changelog/atmosplay-changelog.yml
 - group: design
   href: https://artifacts.apis.io/atmosplay/lifecycle/atmosplay-lifecycle.yml
-  title: ''
+  title: Atmosplay lifecycle and end-of-life record
   type: Lifecycle
   url: lifecycle/atmosplay-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/atmosplay/conformance/atmosplay-conformance.yml
-  title: ''
+  title: Atmosplay standards and compliance conformance
   type: Conformance
   url: conformance/atmosplay-conformance.yml
 - group: commercial
   href: https://artifacts.apis.io/atmosplay/plans/atmosplay-plans-pricing.yml
-  title: ''
+  title: Atmosplay pricing (none published)
   type: Plans
   url: plans/atmosplay-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/atmosplay/rate-limits/atmosplay-rate-limits.yml
-  title: ''
+  title: Atmosplay rate limits (none published)
   type: RateLimits
   url: rate-limits/atmosplay-rate-limits.yml
 - group: agent
   href: https://artifacts.apis.io/atmosplay/llms/atmosplay-llms.txt
-  title: ''
+  title: Atmosplay llms.txt
   type: LLMsTxt
   url: llms/atmosplay-llms.txt
 coverage:
@@ -115,7 +115,7 @@ plans:
 - name: Atmosplay Plans Pricing
   plan_count: 0
   slug: atmosplay-plans-pricing
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Atmosplay Rate Limits

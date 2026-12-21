@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.1
-  scored_at: '2026-12-12'
+  score: 47.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -88,7 +92,7 @@ apis:
   description: Define, evaluate, and read project tests.
   name: Openlayer Tests API
   slug: openlayer-tests-api
-artifact_total: 22
+artifact_total: 45
 collections:
 - collection_type: open
   name: Openlayer Commits API
@@ -112,10 +116,136 @@ collections:
   name: Openlayer API
   slug: open-openlayer
 common:
+- group: design
+  href: https://artifacts.apis.io/openlayer/rules/openlayer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openlayer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openlayer/json-ld/openlayer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openlayer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openlayer/vocabulary/openlayer-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openlayer-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/openlayer/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/openlayer/data-model/openlayer-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openlayer-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/openlayer/changelog/openlayer-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/openlayer-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.openlayer.com/security
+- group: design
+  href: https://artifacts.apis.io/openlayer/errors/openlayer-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openlayer-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openlayer/conformance/openlayer-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openlayer-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/openlayer/llms/openlayer-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/openlayer-llms.txt
+- group: other
+  href: https://artifacts.apis.io/openlayer/a2a/openlayer-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/openlayer-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/openlayer/mcp/openlayer-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/openlayer-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/openlayer/well-known/openlayer-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/openlayer-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/openlayer/hosts/openlayer-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/openlayer-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openlayer/integrations/openlayer-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/openlayer-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/openlayer/vendors/openlayer-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/openlayer-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/openlayer/packages/openlayer-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/openlayer-packages.yml
+- group: build
+  href: https://artifacts.apis.io/openlayer/packages/openlayer-packages.yml
+  title: ''
+  type: Packages
+  url: packages/openlayer-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.openlayer.com/terms-of-service
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.openlayer.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.openlayer.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.openlayer.com/pricing
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.openlayer.com/changelog
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.openlayer.com/signup
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.openlayer.com/blog/claude-desktop-llm-gateway-setup
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.openlayer.com/introduction
+- group: auth
+  href: https://artifacts.apis.io/openlayer/security/openlayer-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/openlayer-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/openlayer/capabilities/openlayer-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Openlayer Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/openlayer-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/openlayer/agentic-access/openlayer-agentic-access.yml
@@ -178,7 +308,7 @@ common:
   type: Attestations
   url: compliance/openlayer-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openlayer-ai/openlayer-skills
 created: '2026-06-20'
@@ -192,6 +322,69 @@ finops:
   slug: openlayer-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/openlayer.png
+json_schemas:
+- name: CommitList
+  property_count: 1
+  slug: openlayer-commit-list
+- name: Commit
+  property_count: 10
+  slug: openlayer-commit
+- name: CreateCommitRequest
+  property_count: 4
+  slug: openlayer-create-commit-request
+- name: CreateProjectRequest
+  property_count: 3
+  slug: openlayer-create-project-request
+- name: CreateTestRequest
+  property_count: 5
+  slug: openlayer-create-test-request
+- name: DataStreamRequest
+  property_count: 2
+  slug: openlayer-data-stream-request
+- name: DataStreamResponse
+  property_count: 1
+  slug: openlayer-data-stream-response
+- name: InferencePipeline
+  property_count: 14
+  slug: openlayer-inference-pipeline
+- name: PresignedUrl
+  property_count: 3
+  slug: openlayer-presigned-url
+- name: ProjectList
+  property_count: 1
+  slug: openlayer-project-list
+- name: Project
+  property_count: 12
+  slug: openlayer-project
+- name: Row
+  property_count: 2
+  slug: openlayer-row
+- name: TestList
+  property_count: 1
+  slug: openlayer-test-list
+- name: TestResultList
+  property_count: 1
+  slug: openlayer-test-result-list
+- name: TestResult
+  property_count: 11
+  slug: openlayer-test-result
+- name: Test
+  property_count: 15
+  slug: openlayer-test
+- name: UpdateInferencePipelineRequest
+  property_count: 3
+  slug: openlayer-update-inference-pipeline-request
+- name: UpdateRowRequest
+  property_count: 3
+  slug: openlayer-update-row-request
+- name: UpdateTestsRequest
+  property_count: 1
+  slug: openlayer-update-tests-request
+jsonld:
+- class_count: 23
+  name: Openlayer Context
+  property_count: 60
+  slug: openlayer-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.openlayer.com over HTTP.
@@ -204,42 +397,42 @@ network: true
 overview: 'Openlayer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Commits API, Data Stream API, Inference Pipelines API, and 3 more. Tagged areas include Artificial Intelligence, Evaluation, Testing, Observability, and LLM.
 
 
-  The Openlayer catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Openlayer catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Openlayer''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
+  Openlayer''s developer surface includes changelog, pricing, signup flow, getting-started guide, API reference, authentication, documentation, and 35 more developer resources.'
 plans:
 - name: Openlayer Plans Pricing
   plan_count: 2
   slug: openlayer-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Openlayer Rate Limits
   slug: openlayer-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 108
+  effective_rule_count: 109
   extends:
   - spectral:oas
   name: Openlayer API Rules
-  rule_count: 67
+  rule_count: 68
   severity_counts:
-    error: 63
+    error: 64
     hint: 0
     info: 2
     warn: 2
   slug: openlayer-rules
 score:
-  band: thin
-  composite: 33.5
+  band: strong
+  composite: 56.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -247,42 +440,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.95
+    base: 54.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.48
+    uncapped: 56.05
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 46.5
+    artifact_dirs: 34
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 22.5
   facets:
-    access_clarity: 14.9
-    contract_governance: 13.6
-    contract_quality: 55.0
-    developer_ergonomics: 37.7
+    access_clarity: 57.4
+    contract_governance: 22.0
+    contract_quality: 69.8
+    developer_ergonomics: 51.7
     discoverability: 75.0
-    operational_transparency: 11.9
-  previous_composite: 32.4
+    operational_transparency: 35.7
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -296,10 +491,20 @@ security:
   name: Openlayer Domain Security
   slug: openlayer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Openlayer Vulnerability Disclosure
+  slug: openlayer-vulnerability-disclosure
+  summary_line: no policy recorded
 - kind: trust-center
   name: Openlayer Trust Center
   slug: openlayer-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 2
+skills:
+- name: openlayer-create-evaluate-test
+  slug: openlayer-create-evaluate-test
+- name: openlayer-projects-workflow
+  slug: openlayer-projects-workflow
 slug: openlayer
 tags:
 - Artificial Intelligence

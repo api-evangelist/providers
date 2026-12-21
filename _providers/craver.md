@@ -4,6 +4,6 @@ layout: provider
 name: craver
 nav: Providers
 network: true
-random_paper: 27
+random_paper: 3
 slug: craver
 ---

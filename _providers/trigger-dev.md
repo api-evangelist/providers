@@ -16,38 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    dynamic_client_registration: true
+    error_semantics: derived
+    event_surface_described: documented
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-12-12'
+  score: 53.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
@@ -55,7 +60,7 @@ agentic_access:
   operation_count: 44
   slug: trigger-dev-agentic-access
   summary_line: 44 operations · 26 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - description: The Trigger.dev Realtime API streams live run state and typed stream data to backend and frontend clients. Backend SDK methods include runs.subscribeToRun, runs.subscribeToRunsWithTag, and runs.subscr
   name: Trigger.dev Realtime API
@@ -249,7 +254,12 @@ apis:
     question: Can an external system complete a waitpoint token without the run calling it?
   phrasing_ops: 5
   slug: trigger-dev-waitpoints-api
-artifact_total: 50
+- baseURL: https://api.trigger.dev
+  baseurl_source: declared
+  description: The Events API from Trigger.dev, for events.
+  name: Trigger.dev Events API
+  slug: trigger-dev-events-api
+artifact_total: 58
 collections:
 - collection_type: postman
   name: Trigger.dev Management Batches API
@@ -309,6 +319,121 @@ collections:
   name: Trigger.dev Management Batches Waitpoints API
   slug: open-trigger-dev-waitpoints-api
 common:
+- group: design
+  href: https://artifacts.apis.io/trigger-dev/rules/trigger-dev-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trigger-dev-rules.yml
+- group: design
+  href: https://artifacts.apis.io/trigger-dev/rules/trigger-dev-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trigger-dev-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/trigger-dev/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/trigger-dev/data-model/trigger-dev-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/trigger-dev-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/trigger-dev/changelog/trigger-dev-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/trigger-dev-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/trigger-dev/conventions/trigger-dev-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/trigger-dev-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/trigger-dev/conventions/trigger-dev-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/trigger-dev-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trigger.dev/security
+- group: design
+  href: https://artifacts.apis.io/trigger-dev/lifecycle/trigger-dev-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/trigger-dev-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/trigger-dev/errors/trigger-dev-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/trigger-dev-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/trigger-dev/conformance/trigger-dev-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/trigger-dev-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/trigger-dev/overlays/trigger-dev-batches-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/trigger-dev-batches-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/trigger-dev/llms/trigger-dev-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/trigger-dev-llms.txt
+- group: other
+  href: https://artifacts.apis.io/trigger-dev/a2a/trigger-dev-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/trigger-dev-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/trigger-dev/well-known/trigger-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/trigger-dev-security.txt
+- group: agent
+  href: https://artifacts.apis.io/trigger-dev/well-known/trigger-dev-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/trigger-dev-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/trigger-dev/hosts/trigger-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trigger-dev-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/trigger-dev/vendors/trigger-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trigger-dev-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/trigger-dev/packages/trigger-dev-packages.yml
+  title: ''
+  type: Packages
+  url: packages/trigger-dev-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://trigger.dev/product/webhooks
+- group: auth
+  title: ''
+  type: Security
+  url: https://trigger.dev/security
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://feedback.trigger.dev/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://trigger.dev/legal/privacy
+- group: auth
+  href: https://artifacts.apis.io/trigger-dev/security/trigger-dev-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/trigger-dev-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/trigger-dev/plans/trigger-dev-plans-pricing.yml
   title: ''
@@ -316,7 +441,7 @@ common:
   url: plans/trigger-dev-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/trigger-dev/capabilities/trigger-dev-capability-edges.yml
-  title: ''
+  title: Trigger.dev Business Capability Map
   type: CapabilityMap
   url: capabilities/trigger-dev-capability-edges.yml
 - group: build
@@ -430,15 +555,15 @@ common:
   type: Attestations
   url: compliance/trigger-dev-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/triggerdotdev/agentcrumbs
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/triggerdotdev/staff-engineering-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/triggerdotdev/trigger.dev-20260804
 created: '2026-03-27'
@@ -495,13 +620,13 @@ modified: '2026-05-22'
 name: Trigger.dev
 nav: Providers
 network: true
-overview: 'Trigger.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Batches API, Deployments API, Environment Variables API, and 7 more. Tagged areas include Workflow Automation, Background Jobs, Durable Execution, TypeScript, and AI Agents.
+overview: 'Trigger.dev publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Batches API, Deployments API, Environment Variables API, and 8 more. Tagged areas include Workflow Automation, Background Jobs, Durable Execution, TypeScript, and AI Agents.
 
 
   The Trigger.dev catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Trigger.dev''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, CLI, signup flow, pricing, and 23 more developer resources.'
+  Trigger.dev''s developer surface includes changelog, authentication, documentation, getting-started guide, GitHub presence, CLI, signup flow, and 47 more developer resources.'
 plans:
 - name: Trigger.dev Plans Pricing
   plan_count: 12
@@ -539,15 +664,15 @@ rules:
     warn: 5
   slug: trigger-dev-rules
 score:
-  band: strong
-  composite: 59.7
+  band: exemplar
+  composite: 69.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -555,41 +680,50 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 57.52
+    base: 65.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.68
+    uncapped: 69.83
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 79.0
+    artifact_dirs: 44
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 36.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 10.1
   facets:
-    access_clarity: 61.7
-    contract_governance: 27.3
-    contract_quality: 75.2
+    access_clarity: 76.6
+    contract_governance: 45.5
+    contract_quality: 67.2
     developer_ergonomics: 58.6
-    discoverability: 64.3
-    operational_transparency: 38.1
-  previous_composite: 58.2
+    discoverability: 80.4
+    operational_transparency: 59.5
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 9
+      total: 10
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -603,10 +737,28 @@ security:
   name: Trigger.dev Domain Security
   slug: trigger-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Trigger.dev Vulnerability Disclosure
+  slug: trigger-dev-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Trigger.dev Trust Center
   slug: trigger-dev-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 6
+skills:
+- name: trigger-dev-activate-schedule
+  slug: trigger-dev-activate-schedule
+- name: trigger-dev-create-and-retrieve-batch
+  slug: trigger-dev-create-and-retrieve-batch
+- name: trigger-dev-manage-queues
+  slug: trigger-dev-manage-queues
+- name: trigger-dev-run-management
+  slug: trigger-dev-run-management
+- name: run-workflow
+  slug: trigger-dev-run-workflow
+- name: trigger-dev-trigger-tasks
+  slug: trigger-dev-trigger-tasks
 slug: trigger-dev
 tags:
 - Workflow Automation

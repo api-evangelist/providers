@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -159,19 +163,19 @@ common:
   type: Website
   url: https://www.alsglobal.com/
 - group: docs
-  title: ''
+  title: Global Integration Platform
   type: Documentation
   url: https://www.alsglobal.com/global-integration-platform
 - group: start
-  title: ''
+  title: Request API Access (Activate Global Integration Platform)
   type: SignUp
   url: https://www.alsglobal.com/portal---activate-global-integration
 - group: start
-  title: ''
+  title: ALS Solutions client portal
   type: Login
   url: https://solutions.alsglobal.com/
 - group: start
-  title: ''
+  title: All client portals
   type: Portal
   url: https://www.alsglobal.com/all-client-portals
 - group: operate
@@ -183,7 +187,7 @@ common:
   type: About
   url: https://www.alsglobal.com/about
 - group: company
-  title: ''
+  title: Food Insights Blog
   type: Blog
   url: https://www.alsglobal.com/food-insights-blog
 - group: company
@@ -258,7 +262,7 @@ plans:
 - name: ALS Plans Pricing
   plan_count: 0
   slug: als-global-plans-pricing
-random_paper: 10
+random_paper: 30
 rate_limits:
 - limit_count: 1
   name: ALS Rate Limits
@@ -278,14 +282,14 @@ rules:
   slug: als-global-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 39.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.79
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -295,7 +299,7 @@ score:
       weight: 0.1
     base: 39.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.31
+    uncapped: 39.58
   coverage:
     artifact_dirs: 32
     catalog_earned: 45.8
@@ -303,7 +307,7 @@ score:
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.3
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -317,7 +321,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.6
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -333,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

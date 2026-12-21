@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: false
+    oss_license_coverage: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.0
-  scored_at: '2026-12-12'
+  score: 50.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -248,7 +252,117 @@ apis:
     question: How do I create new products and update existing ones in one call?
   phrasing_ops: 9
   slug: salsify-records-api
-artifact_total: 36
+- baseURL: https://apis.supplierxm.salsify.com/rfp/public/
+  baseurl_source: spec
+  description: The Answers API from Alkemics — 1 operation(s) for answers.
+  name: Alkemics Answers API
+  slug: alkemics-answers-api
+- baseURL: https://apis.supplierxm.salsify.com/public/v1/validation/rulesets/require
+  baseurl_source: spec
+  description: The Bulk Activate Scenarios API from Alkemics — 1 operation(s) for bulk activate scenarios.
+  name: Alkemics Bulk Activate Scenarios API
+  slug: alkemics-bulk-activate-scenarios-api
+- baseURL: https://apis.supplierxm.salsify.com/rfp/public/
+  baseurl_source: spec
+  description: The Business Units API from Alkemics — 3 operation(s) for business units.
+  name: Alkemics Business Units API
+  slug: alkemics-business-units-api
+- baseURL: https://apis.supplierxm.salsify.com/rfp/public/
+  baseurl_source: spec
+  description: The Events API from Alkemics — 1 operation(s) for events.
+  name: Alkemics Events API
+  slug: alkemics-events-api
+- baseURL: https://apis.supplierxm.salsify.com/public/v1/products/requests
+  baseurl_source: spec
+  description: The Information Requests API from Alkemics — 1 operation(s) for information requests.
+  name: Alkemics Information Requests API
+  slug: alkemics-information-requests-api
+- baseURL: https://apis.supplierxm.salsify.com/public/v1/products
+  baseurl_source: spec
+  description: The List API from Alkemics — 1 operation(s) for list.
+  name: Alkemics List API
+  slug: alkemics-list-api
+- baseURL: https://apis.supplierxm.salsify.com/public/v1/validation/rulesets/requestable
+  baseurl_source: spec
+  description: The List Available Scenarios API from Alkemics — 1 operation(s) for list available scenarios.
+  name: Alkemics List Available Scenarios API
+  slug: alkemics-list-available-scenarios-api
+- baseURL: https://apis.supplierxm.salsify.com/rfp/public/
+  baseurl_source: spec
+  description: The Messages API from Alkemics — 1 operation(s) for messages.
+  name: Alkemics Messages API
+  slug: alkemics-messages-api
+- baseURL: https://apis.supplierxm.salsify.com/auth
+  baseurl_source: spec
+  description: The Organization API from Alkemics — 1 operation(s) for organization.
+  name: Alkemics Organization API
+  slug: alkemics-organization-api
+- baseURL: https://apis.supplierxm.salsify.com/public/v1/products
+  baseurl_source: spec
+  description: The Product API from Alkemics — 1 operation(s) for product.
+  name: Alkemics Product API
+  slug: alkemics-product-api
+- baseURL: https://apis.alkemics.com/core/v3/productsegments/hierarchy
+  baseurl_source: spec
+  description: The Product Segment API from Alkemics — 1 operation(s) for product segment.
+  name: Alkemics Product Segment API
+  slug: alkemics-product-segment-api
+- baseURL: https://apis.supplierxm.salsify.com/public/v1/tariffs
+  baseurl_source: spec
+  description: The Products API from Alkemics — 1 operation(s) for products.
+  name: Alkemics Products API
+  slug: alkemics-products-api
+- baseURL: https://apis.supplierxm.salsify.com/public/v1/tariffs
+  baseurl_source: spec
+  description: The Publish API from Alkemics — 1 operation(s) for publish.
+  name: Alkemics Publish API
+  slug: alkemics-publish-api
+- baseURL: https://apis.supplierxm.salsify.com/field/documentation/v1/downloads/referentials
+  baseurl_source: spec
+  description: The Referentials API from Alkemics — 1 operation(s) for referentials.
+  name: Alkemics Referentials API
+  slug: alkemics-referentials-api
+- baseURL: https://apis.supplierxm.salsify.com/rfp/public/
+  baseurl_source: spec
+  description: The Rfps API from Alkemics — 2 operation(s) for rfps.
+  name: Alkemics Rfps API
+  slug: alkemics-rfps-api
+- baseURL: https://apis.supplierxm.salsify.com/public/v1/supplier
+  baseurl_source: spec
+  description: The Supplier API from Alkemics — 1 operation(s) for supplier.
+  name: Alkemics Supplier API
+  slug: alkemics-supplier-api
+- baseURL: https://apis.supplierxm.salsify.com/public/v1/tariffs
+  baseurl_source: spec
+  description: The Tariff API from Alkemics — 1 operation(s) for tariff.
+  name: Alkemics Tariff API
+  slug: alkemics-tariff-api
+- baseURL: https://apis.supplierxm.salsify.com/auth
+  baseurl_source: spec
+  description: The Token API from Alkemics — 1 operation(s) for token.
+  name: Alkemics Token API
+  slug: alkemics-token-api
+- baseURL: https://apis.supplierxm.salsify.com/public/v1/products/requests
+  baseurl_source: spec
+  description: The Track API from Alkemics — 2 operation(s) for track.
+  name: Alkemics Track API
+  slug: alkemics-track-api
+- baseURL: https://apis.supplierxm.salsify.com/rfp/public/
+  baseurl_source: spec
+  description: The Webhook API from Alkemics — 1 operation(s) for webhook.
+  name: Alkemics Webhook API
+  slug: alkemics-webhook-api
+- baseURL: https://apis.supplierxm.salsify.com/rfp/public/
+  baseurl_source: spec
+  description: The Webhooks API from Alkemics — 1 operation(s) for webhooks.
+  name: Alkemics Webhooks API
+  slug: alkemics-webhooks-api
+- baseURL: https://apis.supplierxm.salsify.com/rfp/public/
+  baseurl_source: spec
+  description: The Webhooks Events API from Alkemics — 1 operation(s) for webhooks events.
+  name: Alkemics Webhooks Events API
+  slug: alkemics-webhooks-events-api
+artifact_total: 58
 asyncapis:
 - description: ''
   name: Salsify Webhooks
@@ -288,7 +402,7 @@ common:
   url: https://www.salsify.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/salsify/capabilities/salsify-capability-edges.yml
-  title: ''
+  title: Salsify Business Capability Map
   type: CapabilityMap
   url: capabilities/salsify-capability-edges.yml
 - group: auth
@@ -491,6 +605,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/salsify-data-license.yml
+- group: build
+  title: github.com/alkemics — organization survived the acquisition, now labelled "Salsify SupplierXM"
+  type: GitHubOrganization
+  url: https://github.com/alkemics
+- group: docs
+  title: SupplierXM by Salsify API Reference (successor to the Alkemics API)
+  type: Documentation
+  url: https://docs.supplierxm.salsify.com/reference
 created: '2026-08-02'
 description: Salsify is a product experience management (PXM) and supplier experience management (SXM) platform used by brands, distributors and retailers to centralize product content, digital assets and syndication to the digital shelf. The Salsify platform exposes a REST API at app.salsify.com/api/v1/orgs covering products, records, properties, digital assets, list membership, imports and export runs, an early-access GraphQL API at api.salsify.com/graphql for accounts, organizations and configuration manifests, a webhook surface for product, digital asset, channel and import events with X.509/SHA-256 signature verification, and an OAuth 2.0 authorization server plus a first-party Model Context Protocol server at app.salsify.com/mcp.
 graphqls:
@@ -507,14 +629,14 @@ modified: '2026-10-06'
 name: Salsify
 nav: Providers
 network: true
-overview: 'Salsify publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Digital Assets API, Export Runs API, Imports API, and 8 more. Tagged areas include Company, Product Experience Management, Product Information Management, Digital Asset Management, and Commerce.
+overview: 'Salsify publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Digital Assets API, Export Runs API, Imports API, and 30 more. Tagged areas include Company, Product Experience Management, Product Information Management, Digital Asset Management, and Commerce.
 
 
   The Salsify catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Salsify''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 38 more developer resources.'
-random_paper: 7
+  Salsify''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 40 more developer resources.'
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Salsify Rate Limits
@@ -539,14 +661,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 66.0
+  composite: 66.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -554,23 +676,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 59.96
+    base: 59.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.97
+    uncapped: 66.12
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 52.5
+    artifact_dirs: 41
+    catalog_earned: 42.5
     catalog_earned_first_party: 8.0
-    catalog_gap: 62.5
+    catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 57.4
+    contract_quality: 64.2
     developer_ergonomics: 64.5
-    discoverability: 80.0
+    discoverability: 63.3
     operational_transparency: 69.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -578,15 +700,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.3
+  previous_composite: 66.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 9
+      marker_coverage: 71.0
+      total: 31
     mcp: first-party
     skills: derived
   regulatory:
@@ -600,9 +722,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -648,5 +770,10 @@ tags:
 - Syndication
 - Data Management
 - Software-as-a-Service
+- Applicative Saas
+- Product Content
+- Consumer Packaged Goods
+- E-Commerce
+- Data Syndication
 website: https://www.salsify.com/
 ---

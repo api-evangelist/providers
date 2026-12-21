@@ -44,7 +44,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/asbestossurveycost-co-uk/capabilities/asbestossurveycost-co-uk-capability-edges.yml
-  title: ''
+  title: Asbestos Survey Cost UK Business Capability Map
   type: CapabilityMap
   url: capabilities/asbestossurveycost-co-uk-capability-edges.yml
 - group: agent
@@ -171,7 +171,7 @@ overview: 'Asbestos Survey Cost UK publishes 1 API contract, indexed on the [API
 
 
   Asbestos Survey Cost UK''s developer surface includes signup flow, authentication, and 21 more developer resources.'
-random_paper: 27
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 95

@@ -20,7 +20,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.7
-  scored_at: '2026-12-12'
+  score: 40.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The product Model Context Protocol server. Lets an external agent runtime (Claude and similar MCP clients) drive Superscale's creative engine — generating statics, UGC video and scripts from context t
@@ -231,11 +235,11 @@ common:
   type: DataLicense
   url: data-license/superscale-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.superscale.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://superscale.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -269,7 +273,7 @@ plans:
 - name: Superscale Price Estimates
   plan_count: 0
   slug: superscale-price-estimates
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 8
   name: Superscale Rate Limits
@@ -285,14 +289,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 2.93
       facet: regulatory
       mean: 17.9
-      score: 37.3
+      score: 37.4
       weight: 0.15
     base: 43.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.42
+    uncapped: 46.43
   coverage:
     artifact_dirs: 30
     catalog_earned: 60.0
@@ -300,7 +304,7 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.4
+  delta: 0.0
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
@@ -308,7 +312,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 75.0
     operational_transparency: 76.2
-  previous_composite: 40.0
+  previous_composite: 46.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -318,10 +322,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 37.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

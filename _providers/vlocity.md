@@ -23,15 +23,15 @@ common:
   type: Hosts
   url: hosts/vlocity-hosts.yml
 - group: other
-  title: ''
+  title: Salesforce
   type: ParentCompany
   url: https://apis.io/providers/salesforce/
 - group: auth
-  title: ''
+  title: Domain Security Probe
   type: DomainSecurity
   url: https://raw.githubusercontent.com/api-evangelist/vlocity/refs/heads/main/security/vlocity-domain-security.yml
 - group: other
-  title: ''
+  title: Salesforce (OmniStudio / Salesforce Industries)
   type: Successor
   url: https://apis.io/providers/salesforce/
 coverage:
@@ -53,7 +53,7 @@ name: Vlocity
 nav: Providers
 network: true
 overview: Vlocity is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud, CRM, Industry Cloud, and Low-Code.
-random_paper: 22
+random_paper: 18
 security:
 - kind: domain-security
   name: Vlocity Domain Security

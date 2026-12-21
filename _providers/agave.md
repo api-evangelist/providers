@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 226
   human_in_the_loop: 2
@@ -337,7 +341,7 @@ apis:
     question: How do I stop a webhook from firing?
   phrasing_ops: 4
   slug: agave-webhooks-api
-artifact_total: 115
+artifact_total: 125
 asyncapis:
 - description: ''
   name: Agave Webhooks
@@ -437,7 +441,7 @@ common:
   url: https://github.com/agave-api
 - group: build
   href: https://artifacts.apis.io/agave/packages/agave-packages.yml
-  title: ''
+  title: Agave client libraries (1 npm package, 1 unpinned CDN script - both first-party)
   type: SDKs
   url: packages/agave-packages.yml
 - group: build
@@ -446,12 +450,12 @@ common:
   url: https://github.com/agave-api/react-agave-link
 - group: docs
   href: https://artifacts.apis.io/agave/openapi/_ae-authored/agave-unified-api-from-postman-openapi.yml
-  title: ''
+  title: Agave Unified Construction API (derived from Agave's published Postman collection)
   type: OpenAPI
   url: openapi/_ae-authored/agave-unified-api-from-postman-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/agave/openapi/_ae-authored/agave-unified-api-openapi.yml
-  title: ''
+  title: Agave Unified Construction API (API Evangelist, from documentation)
   type: OpenAPI
   url: openapi/_ae-authored/agave-unified-api-openapi.yml
 - group: docs
@@ -765,12 +769,12 @@ common:
   url: packages/agave-packages.yml
 - group: agent
   href: https://artifacts.apis.io/agave/well-known/agave-well-known.yml
-  title: ''
+  title: /.well-known/ probe - no document served on any Agave host (403 on the API host, 404 elsewhere)
   type: WellKnownProbe
   url: well-known/agave-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/agave/mcp/agave-mcp.yml
-  title: ''
+  title: Agave MCP - shipped product, endpoint not published
   type: MCPServer
   url: mcp/agave-mcp.yml
 - group: build
@@ -794,7 +798,7 @@ common:
   type: Conformance
   url: conformance/agave-conformance.yml
 - group: auth
-  title: ''
+  title: Agave security and compliance portal - SOC 2, GDPR
   type: Compliance
   url: https://security.agaveapi.com/
 - group: design
@@ -817,7 +821,7 @@ common:
   type: ChangeLog
   url: changelog/agave-changelog.yml
 - group: operate
-  title: ''
+  title: Agave Product Updates
   type: ChangeLog
   url: https://useagave.com/product-updates
 - group: design
@@ -827,7 +831,7 @@ common:
   url: conventions/agave-conventions.yml
 - group: design
   href: https://artifacts.apis.io/agave/conventions/agave-conventions.yml
-  title: ''
+  title: Idempotency - enforced (409 on a repeated key) but the header name is not published
   type: Idempotency
   url: conventions/agave-conventions.yml
 - group: operate
@@ -857,7 +861,7 @@ common:
   url: data-model/agave-data-model.yml
 - group: design
   href: https://artifacts.apis.io/agave/asyncapi/agave-webhooks.yml
-  title: ''
+  title: Agave webhooks - 7 of 100+ source systems, unsigned delivery
   type: Webhooks
   url: asyncapi/agave-webhooks.yml
 - group: agent
@@ -866,12 +870,12 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: build
-  title: ''
+  title: Agave Postman Collection (437 requests) - Agave's only machine-readable contract
   type: Postman
   url: https://docs.agaveapi.com/agave-api/postman-collection
 - group: build
   href: https://artifacts.apis.io/agave/collections/agave-api-provider.postman_collection.json
-  title: ''
+  title: Agave-published Postman collection, saved verbatim
   type: PostmanCollection
   url: collections/agave-api-provider.postman_collection.json
 - group: docs
@@ -887,7 +891,7 @@ common:
   type: APIReference
   url: https://docs.agaveapi.com/reference
 - group: operate
-  title: ''
+  title: Agave API support
   type: Support
   url: mailto:api-support@agaveapi.com
 - group: start
@@ -910,6 +914,10 @@ common:
   title: ''
   type: Website
   url: https://useagave.com
+- group: build
+  title: Agave source-system integrations
+  type: Integrations
+  url: https://useagave.com/integrations
 - group: commercial
   href: https://artifacts.apis.io/agave/terms/agave-terms-of-service.yml
   title: ''
@@ -1021,6 +1029,27 @@ finops:
   slug: agave-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/agave.png
+integrations:
+- description: Full read/write integration with Procore for projects, budgets, contracts, commitments, and documents.
+  name: Procore
+- description: Integration with Autodesk Build for project management and document storage.
+  name: Autodesk Build
+- description: Integration with QuickBooks Online for job costing, invoices, and financial data.
+  name: QuickBooks Online
+- description: Integration with Sage 100 Contractor for construction job costing and accounting.
+  name: Sage 100 Contractor
+- description: Integration with Sage Intacct cloud ERP for construction financial management.
+  name: Sage Intacct
+- description: Integration with Viewpoint Vista for construction ERP including SQL-based data access.
+  name: Viewpoint Vista
+- description: Integration with ServiceTitan for field service management and job costing.
+  name: ServiceTitan
+- description: Integration with Acumatica cloud ERP for construction financial management.
+  name: Acumatica
+- description: Integration with Foundation construction accounting software.
+  name: Foundation
+- description: Integration with CMiC enterprise construction ERP platform.
+  name: CMiC
 json_schemas:
 - name: BudgetList
   property_count: 3
@@ -1157,12 +1186,12 @@ overview: 'Agave is listed with 18 APIs on the [APIs.io](https://apis.io/) netwo
   The Agave catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Agave''s developer surface includes authentication, developer portal, getting-started guide, pricing, code examples, engineering blog, changelog, and 110 more developer resources.'
+  Agave''s developer surface includes authentication, developer portal, getting-started guide, pricing, code examples, engineering blog, changelog, and 111 more developer resources.'
 plans:
 - name: Agave Plans Pricing
   plan_count: 0
   slug: agave-plans-pricing
-random_paper: 12
+random_paper: 36
 rate_limits:
 - limit_count: 4
   name: Agave Rate Limits
@@ -1193,14 +1222,14 @@ rules:
   slug: agave-spectral-rules
 score:
   band: strong
-  composite: 59.7
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.07
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 28.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1210,7 +1239,7 @@ score:
       weight: 0.1
     base: 58.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.7
+    uncapped: 59.62
   coverage:
     artifact_dirs: 44
     catalog_earned: 72.0
@@ -1218,7 +1247,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: -0.1
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -1226,7 +1255,7 @@ score:
     developer_ergonomics: 76.2
     discoverability: 70.0
     operational_transparency: 78.6
-  previous_composite: 60.1
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1246,9 +1275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1262,7 +1291,7 @@ security:
 - kind: domain-security
   name: Agave Domain Security
   slug: agave-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Agave Trust Center
   slug: agave-trust-center

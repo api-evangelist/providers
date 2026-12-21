@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.1
-  scored_at: '2026-12-12'
+  score: 5.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -136,7 +140,7 @@ plans:
 - name: Public Data Oracle Plans Pricing
   plan_count: 16
   slug: publicdataoracle-com-plans-pricing
-random_paper: 27
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 62
@@ -156,14 +160,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.37
+      contribution: -1.39
       facet: regulatory
       mean: 13.2
-      score: 4.1
+      score: 3.9
       weight: 0.15
     base: 18.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.39
+    uncapped: 17.36
   coverage:
     artifact_dirs: 14
     catalog_earned: 51.5
@@ -195,9 +199,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'The Unifonic Conversations API sends WhatsApp template and session messages and manages the WhatsApp service: template management and Meta catalog retrieval endpoints, incoming-message and delivery-st'
@@ -217,7 +221,7 @@ common:
   url: plans/unifonic-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/unifonic/capabilities/unifonic-capability-edges.yml
-  title: ''
+  title: Unifonic Business Capability Map
   type: CapabilityMap
   url: capabilities/unifonic-capability-edges.yml
 - group: other
@@ -348,7 +352,7 @@ common:
   url: asyncapi/unifonic-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/unifonic/mcp/unifonic-mcp.yml
-  title: ''
+  title: Unifonic MCP manifest (community server + candidate tools)
   type: MCPServer
   url: mcp/unifonic-mcp.yml
 - group: agent
@@ -363,7 +367,7 @@ common:
   url: well-known/unifonic-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/unifonic/skills/_index.yml
-  title: ''
+  title: Unifonic Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: auth
@@ -450,14 +454,14 @@ rules:
   slug: unifonic-rules
 score:
   band: strong
-  composite: 60.2
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.09
       facet: regulatory
       mean: 20.4
-      score: 20.0
+      score: 21.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -465,9 +469,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.01
+    base: 61.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.24
+    uncapped: 60.44
   coverage:
     artifact_dirs: 40
     catalog_earned: 59.5
@@ -475,11 +479,11 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 13.6
-    contract_quality: 53.9
+    contract_quality: 54.1
     developer_ergonomics: 72.7
     discoverability: 71.4
     operational_transparency: 35.7
@@ -497,7 +501,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.6
+  previous_composite: 60.2
   provenance:
     conformance: derived
     contracts:
@@ -512,9 +516,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

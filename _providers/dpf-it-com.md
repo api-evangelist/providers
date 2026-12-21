@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.8
-  scored_at: '2026-12-12'
+  score: 50.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 4
@@ -117,7 +121,7 @@ artifact_total: 59
 common:
 - group: other
   href: https://artifacts.apis.io/dpf-it-com/capabilities/dpf-it-com-capability-edges.yml
-  title: ''
+  title: DPF Business Capability Map
   type: CapabilityMap
   url: capabilities/dpf-it-com-capability-edges.yml
 - group: agent
@@ -230,7 +234,7 @@ finops:
 - has_sources: true
   method: derived
   name: DPF Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: dpf-it-com-finops
   template: false
@@ -372,7 +376,7 @@ plans:
 - name: DPF Plans Pricing
   plan_count: 4
   slug: dpf-it-com-plans-pricing
-random_paper: 20
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -388,14 +392,14 @@ rules:
   slug: dpf-it-com-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.19
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 16.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -403,9 +407,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 47.07
+    base: 47.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.8
+    uncapped: 47.69
   coverage:
     artifact_dirs: 26
     catalog_earned: 77.8
@@ -417,11 +421,11 @@ score:
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 71.5
+    contract_quality: 71.6
     developer_ergonomics: 29.7
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 47.9
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -441,9 +445,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

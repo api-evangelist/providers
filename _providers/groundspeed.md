@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -60,11 +64,15 @@ common:
   type: Website
   url: https://groundspeed.com/
 - group: company
-  title: ''
+  title: Groundspeed at Insurance Quantified
   type: Website
   url: https://insurancequantified.com/groundspeed/
+- group: other
+  title: Insurance Quantified Solutions
+  type: Solutions
+  url: https://insurancequantified.com/solutions/
 - group: operate
-  title: ''
+  title: Talk to an Expert
   type: Support
   url: https://insurancequantified.com/talk-to-an-expert/
 - group: commercial
@@ -72,7 +80,7 @@ common:
   type: PrivacyPolicy
   url: https://insurancequantified.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Legal Disclosure
   type: TermsOfService
   url: https://insurancequantified.com/legal-disclosure/
 created: '2026-07-17'
@@ -86,22 +94,22 @@ network: true
 overview: 'Groundspeed is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Underwriting, and Analytics.
 
 
-  Groundspeed''s developer surface includes support and 5 more developer resources.'
-random_paper: 8
+  Groundspeed''s developer surface includes support and 6 more developer resources.'
+random_paper: 24
 score:
   band: minimal
   composite: 7.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.5
+      contribution: -1.41
       facet: regulatory
       mean: 16.6
-      score: 6.6
+      score: 7.2
       weight: 0.15
     base: 9.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.66
+    uncapped: 7.75
   coverage:
     artifact_dirs: 3
     catalog_earned: 27.0
@@ -124,9 +132,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 6.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

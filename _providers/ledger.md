@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 45.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: Bi-directional JSON-RPC 2.0 interface between a Live App (dApp) and a wallet implementing the Wallet API Server, such as Ledger Wallet. Currency-agnostic modules for accounts, currencies, transactions
@@ -678,7 +682,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/ledger/capabilities/ledger-capability-edges.yml
-  title: ''
+  title: Ledger Business Capability Map
   type: CapabilityMap
   url: capabilities/ledger-capability-edges.yml
 - group: other
@@ -905,11 +909,11 @@ common:
   type: DataLicense
   url: data-license/ledger-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ledgerhq/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ledgerhq/ledger-app-ai-instructions
 created: '2026-08-25'
@@ -940,7 +944,7 @@ plans:
 - name: Ledger Plans Pricing
   plan_count: 0
   slug: ledger-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Ledger Rate Limits
@@ -960,14 +964,14 @@ rules:
   slug: ledger-rules
 score:
   band: strong
-  composite: 63.4
+  composite: 63.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.89
+      contribution: 2.12
       facet: regulatory
       mean: 19.5
-      score: 32.1
+      score: 33.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -975,9 +979,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.18
+    base: 62.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.36
+    uncapped: 63.71
   coverage:
     artifact_dirs: 42
     catalog_earned: 47.5
@@ -985,11 +989,11 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 57.8
+    contract_quality: 58.3
     developer_ergonomics: 86.0
     discoverability: 69.6
     operational_transparency: 76.2
@@ -1001,7 +1005,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 63.3
+  previous_composite: 63.4
   provenance:
     conformance: derived
     contracts:
@@ -1016,9 +1020,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 32.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

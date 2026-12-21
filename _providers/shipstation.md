@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.3
-  scored_at: '2026-12-12'
+  score: 60.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -54,7 +58,7 @@ agentic_access:
   operation_count: 37
   slug: shipstation-agentic-access
   summary_line: 37 operations · 18 acting
-api_count: 2
+api_count: 3
 apis:
 - description: The ShipStation V2 API is the next-generation shipping and inventory API built on ShipEngine technology. It provides improved endpoints for creating orders, managing customers, querying order and ship
   name: ShipStation V2 API
@@ -72,7 +76,7 @@ apis:
     question: How do I create a new tag to label orders?
   phrasing_ops: 2
   slug: shipstation-accounts-api
-- baseURL: https://ssapi.shipstation.com
+- baseURL: https://api.shipstation.com
   baseurl_source: spec
   description: Query carriers and services
   name: ShipStation Carriers API
@@ -148,12 +152,12 @@ apis:
     question: How do I mark an order as shipped without a label?
   phrasing_ops: 9
   slug: shipstation-orders-api
-- baseURL: https://ssapi.shipstation.com
+- baseURL: https://api.shipstation.com
   baseurl_source: spec
   description: Manage product records
   name: ShipStation Products API
   phrasing_intents:
-  - id: listProducts
+  - id: getProducts
     intent: List products
     question: Which products do I have in ShipStation?
   - id: getProduct
@@ -164,7 +168,7 @@ apis:
     question: How do I change a product's price or dimensions?
   phrasing_ops: 3
   slug: shipstation-products-api
-- baseURL: https://ssapi.shipstation.com
+- baseURL: https://api.shipstation.com
   baseurl_source: spec
   description: Create and manage shipments
   name: ShipStation Shipments API
@@ -199,7 +203,7 @@ apis:
     question: How do I pull fresh orders from a store?
   phrasing_ops: 3
   slug: shipstation-stores-api
-- baseURL: https://ssapi.shipstation.com
+- baseURL: https://api.shipstation.com
   baseurl_source: spec
   description: Manage warehouse locations
   name: ShipStation Warehouses API
@@ -221,7 +225,7 @@ apis:
     question: Can I remove a warehouse I no longer use?
   phrasing_ops: 5
   slug: shipstation-warehouses-api
-- baseURL: https://ssapi.shipstation.com
+- baseURL: https://api.shipstation.com
   baseurl_source: spec
   description: Manage webhook subscriptions
   name: ShipStation Webhooks API
@@ -362,7 +366,7 @@ apis:
   description: Manage and retrieve user information for the ShipStation account. This endpoint allows you to list users with various filtering options.
   name: ShipStation Users API
   slug: shipstation-users-api
-artifact_total: 123
+artifact_total: 202
 asyncapis:
 - description: AsyncAPI description of the ShipStation V1 outbound webhook surface. ShipStation delivers event notifications by issuing HTTP POST requests with a JSON body to a `target_url` that the customer registe
   name: ShipStation Webhooks
@@ -435,6 +439,11 @@ collections:
   name: ShipStation V1 Accounts Webhooks API
   slug: open-shipstation-webhooks-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/shipstation/changelog/shipstation-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/shipstation-changelog.yml
 - group: design
   href: https://artifacts.apis.io/shipstation/rules/shipstation-rules.yml
   title: ''
@@ -553,7 +562,7 @@ common:
   url: plans/shipstation-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/shipstation/capabilities/shipstation-capability-edges.yml
-  title: ''
+  title: ShipStation Business Capability Map
   type: CapabilityMap
   url: capabilities/shipstation-capability-edges.yml
 - group: build
@@ -619,6 +628,10 @@ common:
   title: ''
   type: Website
   url: https://www.shipstation.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.shipstation.com/partners/
 - group: agent
   title: ''
   type: LlmsText
@@ -666,33 +679,216 @@ json_schemas:
 - name: Address
   property_count: 11
   slug: shipstation-address
+- name: assign_user_to_batch_request_body
+  property_count: 1
+  slug: shipstation-assign-user-to-batch-request-body
+- name: book_freight_shipment_request_body
+  property_count: 10
+  slug: shipstation-book-freight-shipment-request-body
+- name: book_freight_shipment_response_body
+  property_count: 11
+  slug: shipstation-book-freight-shipment-response-body
+- name: bulk_create_tote_response
+  property_count: 2
+  slug: shipstation-bulk-create-tote-response
+- name: calculate_checkout_rates_request_body
+  property_count: 4
+  slug: shipstation-calculate-checkout-rates-request-body
+- name: calculate_checkout_rates_response_body
+  property_count: 3
+  slug: shipstation-calculate-checkout-rates-response-body
+- name: calculate_rates_request_body
+  property_count: 1
+  slug: shipstation-calculate-rates-request-body
+- name: calculate_rates_response_body
+  property_count: 42
+  slug: shipstation-calculate-rates-response-body
 - name: Carrier
   property_count: 8
   slug: shipstation-carrier
 - name: CarrierService
   property_count: 6
   slug: shipstation-carrierservice
+- name: checkout_rates_config_response_body
+  property_count: 4
+  slug: shipstation-checkout-rates-config-response-body
+- name: checkout_rates_option_request_body
+  property_count: 12
+  slug: shipstation-checkout-rates-option-request-body
+- name: checkout_rates_option_response_body
+  property_count: 16
+  slug: shipstation-checkout-rates-option-response-body
+- name: checkout_rates_quote_response_body
+  property_count: 3
+  slug: shipstation-checkout-rates-quote-response-body
+- name: compare_bulk_rates_request_body
+  property_count: 5
+  slug: shipstation-compare-bulk-rates-request-body
+- name: connect_carrier_request_body
+  property_count: 0
+  slug: shipstation-connect-carrier-request-body
+- name: connect_carrier_response_body
+  property_count: 1
+  slug: shipstation-connect-carrier-response-body
+- name: create_and_process_batch_request_body
+  property_count: 5
+  slug: shipstation-create-and-process-batch-request-body
+- name: create_batch_request_body
+  property_count: 4
+  slug: shipstation-create-batch-request-body
+- name: create_combined_label_document_request_body
+  property_count: 3
+  slug: shipstation-create-combined-label-document-request-body
+- name: create_envelope_label_request_body
+  property_count: 14
+  slug: shipstation-create-envelope-label-request-body
+- name: create_label_from_shipping_rule_request_body
+  property_count: 5
+  slug: shipstation-create-label-from-shipping-rule-request-body
+- name: create_label_rate_shopper_request_body
+  property_count: 5
+  slug: shipstation-create-label-rate-shopper-request-body
+- name: create_label_response_body
+  property_count: 47
+  slug: shipstation-create-label-response-body
+- name: create_mail_labels_request_body
+  property_count: 15
+  slug: shipstation-create-mail-labels-request-body
+- name: create_manifest_by_object_request_body
+  property_count: 5
+  slug: shipstation-create-manifest-by-object-request-body
+- name: create_manifest_label_ids_request_body
+  property_count: 1
+  slug: shipstation-create-manifest-label-ids-request-body
+- name: create_manifest_response_body
+  property_count: 15
+  slug: shipstation-create-manifest-response-body
+- name: create_netstamps_labels_request_body
+  property_count: 14
+  slug: shipstation-create-netstamps-labels-request-body
+- name: create_package_type_request_body
+  property_count: 5
+  slug: shipstation-create-package-type-request-body
+- name: create_package_type_response_body
+  property_count: 5
+  slug: shipstation-create-package-type-response-body
+- name: create_return_label_request_body
+  property_count: 6
+  slug: shipstation-create-return-label-request-body
+- name: create_tag_request_body
+  property_count: 2
+  slug: shipstation-create-tag-request-body
+- name: create_tag_response_body
+  property_count: 1
+  slug: shipstation-create-tag-response-body
 - name: Customer
   property_count: 14
   slug: shipstation-customer
 - name: CustomerPaginatedList
   property_count: 4
   slug: shipstation-customerpaginatedlist
+- name: delete_scheduled_pickup_response_body
+  property_count: 1
+  slug: shipstation-delete-scheduled-pickup-response-body
+- name: delivery_predictions_request_body
+  property_count: 6
+  slug: shipstation-delivery-predictions-request-body
+- name: delivery_predictions_response_body
+  property_count: 2
+  slug: shipstation-delivery-predictions-response-body
 - name: Dimensions
   property_count: 4
   slug: shipstation-dimensions
+- name: empty_response_body
+  property_count: 0
+  slug: shipstation-empty-response-body
+- name: error_response_body
+  property_count: 2
+  slug: shipstation-error-response-body
+- name: estimate_rates_request_body
+  property_count: 13
+  slug: shipstation-estimate-rates-request-body
+- name: estimate_rates_response_body
+  property_count: 0
+  slug: shipstation-estimate-rates-response-body
+- name: freight_shipment_response_body
+  property_count: 11
+  slug: shipstation-freight-shipment-response-body
+- name: freight_shipment_tracking_response_body
+  property_count: 12
+  slug: shipstation-freight-shipment-tracking-response-body
+- name: freight_tracking_response_body
+  property_count: 9
+  slug: shipstation-freight-tracking-response-body
 - name: Fulfillment
   property_count: 11
   slug: shipstation-fulfillment
 - name: FulfillmentPaginatedList
   property_count: 4
   slug: shipstation-fulfillmentpaginatedlist
+- name: get_carrier_settings_response_body
+  property_count: 0
+  slug: shipstation-get-carrier-settings-response-body
+- name: get_freight_quotes_request_body
+  property_count: 8
+  slug: shipstation-get-freight-quotes-request-body
+- name: get_manifest_by_id_response_body
+  property_count: 10
+  slug: shipstation-get-manifest-by-id-response-body
+- name: get_package_type_by_id_response_body
+  property_count: 5
+  slug: shipstation-get-package-type-by-id-response-body
+- name: get_rate_by_id_response_body
+  property_count: 26
+  slug: shipstation-get-rate-by-id-response-body
+- name: get_service_point_by_id_response_body
+  property_count: 1
+  slug: shipstation-get-service-point-by-id-response-body
+- name: get_service_points_request
+  property_count: 8
+  slug: shipstation-get-service-points-request
+- name: get_tracking_log_response_body
+  property_count: 16
+  slug: shipstation-get-tracking-log-response-body
+- name: label
+  property_count: 47
+  slug: shipstation-label-2
 - name: Label
   property_count: 11
   slug: shipstation-label
 - name: LabelCreateRequest
   property_count: 12
   slug: shipstation-labelcreaterequest
+- name: list_batch_errors_response_body
+  property_count: 2
+  slug: shipstation-list-batch-errors-response-body
+- name: list_batches_response_body
+  property_count: 5
+  slug: shipstation-list-batches-response-body
+- name: list_documents_response_body
+  property_count: 0
+  slug: shipstation-list-documents-response-body
+- name: list_manifests_response_body
+  property_count: 5
+  slug: shipstation-list-manifests-response-body
+- name: list_package_types_response_body
+  property_count: 1
+  slug: shipstation-list-package-types-response-body
+- name: list_pickup_response_body
+  property_count: 5
+  slug: shipstation-list-pickup-response-body
+- name: list_service_points_response_body
+  property_count: 4
+  slug: shipstation-list-service-points-response-body
+- name: list_shipment_labels_response_body
+  property_count: 0
+  slug: shipstation-list-shipment-labels-response-body
+- name: list_tags_response_body
+  property_count: 1
+  slug: shipstation-list-tags-response-body
+- name: multi_label_response_body
+  property_count: 49
+  slug: shipstation-multi-label-response-body
 - name: ShipStation Order
   property_count: 27
   slug: shipstation-order
@@ -708,6 +904,12 @@ json_schemas:
 - name: Package
   property_count: 5
   slug: shipstation-package
+- name: pickup_response_body
+  property_count: 12
+  slug: shipstation-pickup-response-body
+- name: process_batch_request_body
+  property_count: 4
+  slug: shipstation-process-batch-request-body
 - name: Product
   property_count: 31
   slug: shipstation-product
@@ -717,9 +919,27 @@ json_schemas:
 - name: Rate
   property_count: 4
   slug: shipstation-rate
+- name: rate_shopper_response
+  property_count: 8
+  slug: shipstation-rate-shopper-response
 - name: RateRequest
   property_count: 12
   slug: shipstation-raterequest
+- name: register_document_request_body
+  property_count: 3
+  slug: shipstation-register-document-request-body
+- name: register_document_response_body
+  property_count: 2
+  slug: shipstation-register-document-response-body
+- name: schedule_pickup_request_body
+  property_count: 12
+  slug: shipstation-schedule-pickup-request-body
+- name: schedule_pickup_response_body
+  property_count: 12
+  slug: shipstation-schedule-pickup-response-body
+- name: send_documents_response_body
+  property_count: 2
+  slug: shipstation-send-documents-response-body
 - name: ShipStation Shipment
   property_count: 22
   slug: shipstation-shipment
@@ -732,6 +952,36 @@ json_schemas:
 - name: Tag
   property_count: 3
   slug: shipstation-tag
+- name: tokens_get_ephemeral_token_response_body
+  property_count: 2
+  slug: shipstation-tokens-get-ephemeral-token-response-body
+- name: tote_create_batch_request
+  property_count: 2
+  slug: shipstation-tote-create-batch-request
+- name: tote_quantity_response
+  property_count: 2
+  slug: shipstation-tote-quantity-response
+- name: tote
+  property_count: 5
+  slug: shipstation-tote
+- name: tote_update_request
+  property_count: 3
+  slug: shipstation-tote-update-request
+- name: update_carrier_settings_request_body
+  property_count: 0
+  slug: shipstation-update-carrier-settings-request-body
+- name: update_package_type_request_body
+  property_count: 5
+  slug: shipstation-update-package-type-request-body
+- name: validate_address_request_body
+  property_count: 0
+  slug: shipstation-validate-address-request-body
+- name: validate_address_response_body
+  property_count: 0
+  slug: shipstation-validate-address-response-body
+- name: void_label_response_body
+  property_count: 3
+  slug: shipstation-void-label-response-body
 - name: Warehouse
   property_count: 6
   slug: shipstation-warehouse
@@ -768,13 +1018,13 @@ modified: '2026-05-30'
 name: ShipStation
 nav: Providers
 network: true
-overview: 'ShipStation publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Accounts API, Carriers API, Customers API, and 33 more. Tagged areas include ShipStation, E-Commerce, Labels, Logistics, and Order Management.
+overview: 'ShipStation publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Accounts API, Carriers API, Customers API, and 33 more. Tagged areas include ShipStation, E-Commerce, Labels, Logistics, and Order Management.
 
 
   The ShipStation catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  ShipStation''s developer surface includes changelog, pricing, authentication, documentation, API reference, getting-started guide, support, and 35 more developer resources.'
+  ShipStation''s developer surface includes changelog, pricing, authentication, documentation, API reference, getting-started guide, support, and 37 more developer resources.'
 plans:
 - name: ShipStation Plans Pricing
   plan_count: 10
@@ -782,7 +1032,7 @@ plans:
 - name: ShipStation Price Estimates
   plan_count: 0
   slug: shipstation-price-estimates
-random_paper: 2
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: ShipStation Rate Limits
@@ -825,14 +1075,14 @@ rules:
   slug: shipstation-rules
 score:
   band: strong
-  composite: 61.0
+  composite: 63.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -840,44 +1090,44 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 58.94
+    base: 60.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.98
+    uncapped: 62.98
   coverage:
-    artifact_dirs: 41
-    catalog_earned: 84.0
+    artifact_dirs: 43
+    catalog_earned: 87.0
     catalog_earned_first_party: 20.0
-    catalog_gap: 31.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.4
+  delta: 2.0
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 76.8
-    developer_ergonomics: 49.4
-    discoverability: 68.3
+    contract_quality: 78.4
+    developer_ergonomics: 54.0
+    discoverability: 73.3
     operational_transparency: 59.5
-  previous_composite: 54.6
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 14.3
       total: 35
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

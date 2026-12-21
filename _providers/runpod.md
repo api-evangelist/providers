@@ -13,38 +13,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    cli: quarter
+    auth_clarity: served
+    cli: half
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-12-12'
+  score: 47.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 2
@@ -197,9 +202,9 @@ apis:
     question: What happens when I apply a template update to a pod?
   phrasing_ops: 6
   slug: runpod-templates-api
-- baseURL: https://api.runpod.io/graphql
+- baseURL: https://rest.runpod.io/v1
   baseurl_source: declared
-  description: The Network Volumes API from RunPod — 3 operation(s) for network volumes.
+  description: The Network Volumes API from RunPod, for network volumes.
   name: RunPod Network Volumes API
   phrasing_intents:
   - id: listNetworkVolumes
@@ -222,7 +227,7 @@ apis:
     question: How do I apply a network volume update?
   phrasing_ops: 6
   slug: runpod-network-volumes-api
-artifact_total: 38
+artifact_total: 40
 collections:
 - collection_type: open
   name: Runpod REST Billing API
@@ -252,9 +257,110 @@ collections:
   name: Runpod REST API
   slug: open-runpod
 common:
+- group: design
+  href: https://artifacts.apis.io/runpod/rules/runpod-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/runpod-rules.yml
+- group: design
+  href: https://artifacts.apis.io/runpod/vocabulary/runpod-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/runpod-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/runpod/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/runpod/cli/runpod-cli.yml
+  title: ''
+  type: CLI
+  url: cli/runpod-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.runpod.io/
+- group: auth
+  title: ''
+  type: Security
+  url: https://trust.runpod.io
+- group: design
+  href: https://artifacts.apis.io/runpod/conformance/runpod-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/runpod-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/runpod/overlays/runpod-billing-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/runpod-billing-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/runpod/llms/runpod-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/runpod-llms.txt
+- group: other
+  href: https://artifacts.apis.io/runpod/a2a/runpod-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/runpod-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/runpod/mcp/runpod-server-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/runpod-server-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/runpod/well-known/runpod-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/runpod-security.txt
+- group: auth
+  href: https://artifacts.apis.io/runpod/well-known/runpod-runpod-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/runpod-runpod-security.txt
+- group: agent
+  href: https://artifacts.apis.io/runpod/well-known/runpod-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/runpod-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/runpod/hosts/runpod-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/runpod-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/runpod/integrations/runpod-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/runpod-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/runpod/vendors/runpod-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/runpod-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/runpod/packages/runpod-packages.yml
+  title: ''
+  type: Packages
+  url: packages/runpod-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.runpod.io/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.runpod.io/agent-setup
+- group: auth
+  href: https://artifacts.apis.io/runpod/security/runpod-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/runpod-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/runpod/capabilities/runpod-capability-edges.yml
-  title: ''
+  title: RunPod Business Capability Map
   type: CapabilityMap
   url: capabilities/runpod-capability-edges.yml
 - group: operate
@@ -349,15 +455,15 @@ common:
   type: ChangeLog
   url: https://docs.runpod.io/changelog
 - group: build
-  title: ''
+  title: RunPod Python SDK
   type: SDKs
   url: https://github.com/runpod/runpod-python
 - group: build
-  title: ''
+  title: runpodctl CLI
   type: CLI
   url: https://github.com/runpod/runpodctl
 - group: other
-  title: ''
+  title: RunPod Pulumi Provider
   type: Terraform
   url: https://github.com/runpod/pulumi-runpod
 - group: other
@@ -394,15 +500,15 @@ common:
   type: DataLicense
   url: data-license/runpod-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/runpod/runpod-plugins-official
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/runpod/lazy-agent
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://runpod.io/.well-known/agent-skills/index.json
 created: '2026-05-23'
@@ -453,7 +559,7 @@ overview: 'RunPod publishes 1 API contract, indexed on the [APIs.io](https://api
   The RunPod catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RunPod''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 27 more developer resources.'
+  RunPod''s developer surface includes CLI, getting-started guide, authentication, documentation, developer portal, signup flow, pricing, and 48 more developer resources.'
 plans:
 - name: RunPod Plans Pricing
   plan_count: 18
@@ -461,7 +567,7 @@ plans:
 - name: RunPod Price Estimates
   plan_count: 0
   slug: runpod-price-estimates
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: RunPod Rate Limits
@@ -480,15 +586,15 @@ rules:
     warn: 1
   slug: runpod-rules
 score:
-  band: strong
-  composite: 56.6
+  band: exemplar
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -496,42 +602,48 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.94
+    base: 64.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.56
+    uncapped: 66.81
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 58.5
+    artifact_dirs: 41
+    catalog_earned: 59.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.5
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 10.2
   facets:
-    access_clarity: 89.4
-    contract_governance: 13.6
+    access_clarity: 95.7
+    contract_governance: 35.6
     contract_quality: 57.0
-    developer_ergonomics: 59.8
-    discoverability: 75.0
-    operational_transparency: 28.6
-  previous_composite: 56.0
+    developer_ergonomics: 66.9
+    discoverability: 86.7
+    operational_transparency: 38.1
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 100.0
       total: 8
-    mcp: first-party
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -545,10 +657,18 @@ security:
   name: RunPod Domain Security
   slug: runpod-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: RunPod Vulnerability Disclosure
+  slug: runpod-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: RunPod Trust Center
   slug: runpod-trust-center
-  summary_line: SOC 2, HIPAA, GDPR
+  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 1
+skills:
+- name: runpod-manage-endpoint
+  slug: runpod-manage-endpoint
 slug: runpod
 tags:
 - Artificial Intelligence

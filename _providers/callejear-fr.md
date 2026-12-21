@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Free, anonymous, read-only remote MCP server (Streamable HTTP) over Callejear's French street catalog (2,192,808 streets, 34,935 communes). The docs page lists five tools - callejear_get_coverage, cal
@@ -158,7 +162,7 @@ overview: 'Callejear.fr is listed with 1 API on the [APIs.io](https://apis.io/) 
 
 
   Callejear.fr''s developer surface includes documentation, support, and 19 more developer resources.'
-random_paper: 16
+random_paper: 32
 score:
   band: emerging
   composite: 20.0
@@ -210,8 +214,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -222,7 +226,7 @@ security:
 - kind: domain-security
   name: Callejear.fr Domain Security
   slug: callejear-fr-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 - kind: vulnerability-disclosure
   name: Callejear.fr Vulnerability Disclosure
   slug: callejear-fr-vulnerability-disclosure

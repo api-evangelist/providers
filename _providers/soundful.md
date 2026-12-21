@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Soundful provides AI-generated music and audio tracks via its platform.
@@ -147,8 +151,8 @@ coverage:
   evidence:
   - status: 403
     url: https://api.soundful.com/openapi.json
-  reason: no-machine-readable-spec
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-09-23'
 description: Soundful provides AI-generated music for brands, creators, and enterprises. Their platform offers scalable, royalty‑free tracks created with ethically trained AI, enabling users to quickly generate custom soundtracks for marketing, video, podcasts, and more. Soundful’s service includes a free tier for hobbyists, paid plans for teams, and enterprise licensing, with features like unlimited track generation, style libraries, and direct download options. The company emphasizes copyright‑safe music, brand‑centric sonic identity, and collaborative tools for producers.
 layout: provider
@@ -164,21 +168,21 @@ plans:
 - name: Soundful Plans Pricing
   plan_count: 3
   slug: soundful-plans-pricing
-random_paper: 12
+random_paper: 0
 score:
   band: emerging
-  composite: 18.2
+  composite: 18.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.3
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 18.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.2
+    uncapped: 18.26
   coverage:
     artifact_dirs: 16
     catalog_earned: 42.0
@@ -186,7 +190,7 @@ score:
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.1
   facets:
     access_clarity: 62.8
     contract_governance: 0.0
@@ -194,7 +198,7 @@ score:
     developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 22.9
+  previous_composite: 18.2
   provenance:
     mcp: unknown
   regulatory:
@@ -202,9 +206,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 37.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 4
@@ -776,7 +780,7 @@ common:
   url: finops/docker-hub-finops.yml
 - group: other
   href: https://artifacts.apis.io/docker-hub/capabilities/docker-hub-capability-edges.yml
-  title: ''
+  title: Docker Hub Business Capability Map
   type: CapabilityMap
   url: capabilities/docker-hub-capability-edges.yml
 - group: agent
@@ -800,67 +804,67 @@ common:
   type: Authentication
   url: authentication/docker-hub-authentication.yml
 - group: company
-  title: ''
+  title: Docker Hub Website
   type: Website
   url: https://hub.docker.com/
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://docs.docker.com/docker-hub/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://docs.docker.com/docker-hub/api/latest/
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://hub.docker.com/signup
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://hub.docker.com/pricing
 - group: operate
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: https://docs.docker.com/docker-hub/release-notes/
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.docker.com/blog/
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://www.docker.com/support/
 - group: operate
-  title: ''
+  title: Community Forum
   type: Forums
   url: https://forums.docker.com/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.docker.com/legal/docker-terms-service/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.docker.com/legal/privacy/
 - group: operate
-  title: ''
+  title: Status Page
   type: StatusPage
   url: https://status.docker.com/
 - group: build
-  title: ''
+  title: GitHub
   type: GitHub
   url: https://github.com/docker
 - group: other
-  title: ''
+  title: X (Twitter)
   type: X
   url: https://x.com/Docker
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/docker
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/user/dockerrun
 - group: agent
@@ -1119,7 +1123,7 @@ plans:
 - name: Docker Hub Price Estimates
   plan_count: 0
   slug: docker-hub-price-estimates
-random_paper: 16
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: Docker Hub Rate Limits
@@ -1139,14 +1143,14 @@ rules:
   slug: docker-hub-rules
 score:
   band: exemplar
-  composite: 68.5
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1156,15 +1160,15 @@ score:
       weight: 0.1
     base: 65.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.46
+    uncapped: 68.84
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.5
+  delta: 0.3
   facets:
     access_clarity: 89.4
     contract_governance: 22.0
@@ -1178,7 +1182,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.0
+  previous_composite: 68.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1194,10 +1198,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

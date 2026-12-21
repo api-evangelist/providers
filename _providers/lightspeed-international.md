@@ -12,11 +12,11 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Cisco Systems, Inc.
   type: Acquirer
   url: https://www.cisco.com/
 - group: company
-  title: ''
+  title: Lightspeed Venture Partners
   type: Investor
   url: https://lsvp.com/
 created: '2026-07-17'
@@ -29,7 +29,7 @@ name: Lightspeed International
 nav: Providers
 network: true
 overview: Lightspeed International is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Telecommunications, Voice over IP, Networking, and Data Communications.
-random_paper: 18
+random_paper: 30
 screenshot: https://apis.io/screenshots/lightspeed-international/lightspeed-international-2026-07-25T225133.png
 slug: lightspeed-international
 tags:

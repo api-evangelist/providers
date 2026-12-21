@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.0
-  scored_at: '2026-12-12'
+  score: 56.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -551,7 +555,7 @@ common:
   url: https://docs.mezmo.com/aura/quickstart
 - group: other
   href: https://artifacts.apis.io/mezmo/capabilities/mezmo-capability-edges.yml
-  title: ''
+  title: Mezmo Business Capability Map
   type: CapabilityMap
   url: capabilities/mezmo-capability-edges.yml
 - group: company
@@ -587,113 +591,113 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/mezmo
 - group: start
-  title: ''
+  title: Mezmo
   type: Portal
   url: https://www.mezmo.com/
 - group: docs
-  title: ''
+  title: Mezmo Docs
   type: Documentation
   url: https://docs.mezmo.com/
 - group: docs
-  title: ''
+  title: Log Analysis API Reference
   type: Documentation
   url: https://docs.mezmo.com/log-analysis-api
 - group: docs
-  title: ''
+  title: Pipeline API Reference
   type: Documentation
   url: https://docs.mezmo.com/pipeline-api
 - group: operate
-  title: ''
+  title: Mezmo Status
   type: StatusPage
   url: https://status.mezmo.com/
 - group: operate
-  title: ''
+  title: Mezmo Changelog
   type: ChangeLog
   url: https://www.mezmo.com/changelog
 - group: company
-  title: ''
+  title: Mezmo Blog
   type: Blog
   url: https://www.mezmo.com/blog
 - group: build
-  title: ''
+  title: Mezmo GitHub
   type: SourceCode
   url: https://github.com/mezmo
 - group: build
-  title: ''
+  title: LogDNA GitHub (legacy)
   type: SourceCode
   url: https://github.com/logdna
 - group: build
-  title: ''
+  title: Mezmo CLI
   type: CLI
   url: https://github.com/mezmo/cli
 - group: build
-  title: ''
+  title: Terraform Provider for Mezmo
   type: SDKs
   url: https://registry.terraform.io/providers/mezmo/mezmo/latest
 - group: build
-  title: ''
+  title: Terraform Provider for LogDNA (legacy)
   type: SDKs
   url: https://github.com/logdna/terraform-provider-logdna
 - group: build
-  title: ''
+  title: Mezmo Agent (logdna-agent-v2)
   type: SDKs
   url: https://github.com/logdna/logdna-agent-v2
 - group: build
-  title: ''
+  title: LogDNA Node.js SDK
   type: SDKs
   url: https://github.com/logdna/nodejs
 - group: build
-  title: ''
+  title: LogDNA Python SDK
   type: SDKs
   url: https://github.com/logdna/python
 - group: build
-  title: ''
+  title: LogDNA Rust SDK
   type: SDKs
   url: https://github.com/logdna/logdna-rust
 - group: agent
-  title: ''
+  title: Mezmo MCP Server
   type: MCPServer
   url: https://github.com/mezmo/mezmo-mcp
 - group: build
-  title: ''
+  title: AURA — Agentic Framework
   type: SourceCode
   url: https://github.com/mezmo/aura
 - group: build
-  title: ''
+  title: Mezmo Helm Charts
   type: SDKs
   url: https://github.com/mezmo/helm-charts
 - group: commercial
-  title: ''
+  title: Mezmo Pricing
   type: Pricing
   url: https://www.mezmo.com/pricing
 - group: commercial
   href: https://artifacts.apis.io/mezmo/plans/mezmo-plans-pricing.yml
-  title: ''
+  title: Plans (API Commons)
   type: Plans
   url: plans/mezmo-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/mezmo/rate-limits/mezmo-rate-limits.yml
-  title: ''
+  title: Rate Limits (API Commons)
   type: RateLimits
   url: rate-limits/mezmo-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/mezmo/finops/mezmo-finops.yml
-  title: ''
+  title: FinOps Surface
   type: FinOps
   url: finops/mezmo-finops.yml
 - group: design
   href: https://artifacts.apis.io/mezmo/vocabulary/mezmo-vocabulary.yml
-  title: ''
+  title: Mezmo Vocabulary
   type: Vocabulary
   url: vocabulary/mezmo-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/mezmo/rules/mezmo-rules.yml
-  title: ''
+  title: Mezmo Spectral Ruleset
   type: SpectralRuleset
   url: rules/mezmo-rules.yml
 - group: design
   href: https://artifacts.apis.io/mezmo/json-ld/mezmo-context.jsonld
-  title: ''
+  title: Mezmo JSON-LD Context
   type: JSONLD
   url: json-ld/mezmo-context.jsonld
 - group: other
@@ -702,7 +706,7 @@ common:
   type: Attestations
   url: compliance/mezmo-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mezmo/agent-plugins
 coverage:
@@ -897,7 +901,7 @@ plans:
 - name: Mezmo Plans Pricing
   plan_count: 0
   slug: mezmo-plans-pricing
-random_paper: 20
+random_paper: 32
 rate_limits:
 - limit_count: 4
   name: Mezmo Rate Limits
@@ -927,41 +931,41 @@ rules:
     warn: 4
   slug: mezmo-rules
 score:
-  band: exemplar
-  composite: 69.1
+  band: strong
+  composite: 66.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 1.92
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 27.9
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
-    base: 64.07
+    base: 64.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.08
+    uncapped: 66.44
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 24.5
+  delta: -2.7
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 73.6
+    contract_quality: 73.8
     developer_ergonomics: 77.3
     discoverability: 83.3
     operational_transparency: 57.1
-  previous_composite: 44.6
+  previous_composite: 69.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -977,13 +981,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 27.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/mezmo/mezmo-2026-06-20T185318.png
 security:
 - kind: authentication

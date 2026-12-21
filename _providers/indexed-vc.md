@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-12-12'
+  score: 35.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -102,7 +106,7 @@ artifact_total: 24
 common:
 - group: other
   href: https://artifacts.apis.io/indexed-vc/capabilities/indexed-vc-capability-edges.yml
-  title: ''
+  title: Indexed Business Capability Map
   type: CapabilityMap
   url: capabilities/indexed-vc-capability-edges.yml
 - group: agent
@@ -281,7 +285,7 @@ plans:
 - name: Indexed Price Estimates
   plan_count: 0
   slug: indexed-vc-price-estimates
-random_paper: 19
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -297,14 +301,14 @@ rules:
   slug: indexed-vc-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -312,9 +316,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.34
+    base: 49.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.16
+    uncapped: 50.03
   coverage:
     artifact_dirs: 31
     catalog_earned: 72.8
@@ -322,15 +326,15 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.8
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 81.4
+    contract_quality: 83.5
     developer_ergonomics: 27.3
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 49.3
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Kestrel AI provides an AI-native cloud incident response platform that uses autonomous agents to detect, investigate, and remediate Kubernetes and cloud infrastructure incidents. The platform monitors
@@ -75,35 +79,51 @@ common:
   type: DomainSecurity
   url: security/kestrel-domain-security.yml
 - group: company
-  title: ''
+  title: Kestrel Website
   type: Website
   url: https://usekestrel.ai/
 - group: docs
-  title: ''
+  title: Kestrel Documentation
   type: Documentation
   url: https://docs.usekestrel.ai/
 - group: start
-  title: ''
+  title: Kestrel Sign Up
   type: Signup
   url: https://platform.usekestrel.ai/register
 - group: build
-  title: ''
+  title: Kestrel GitHub
   type: GitHubOrganization
   url: https://github.com/kestrelai
+- group: build
+  title: Slack
+  type: Integrations
+  url: https://docs.usekestrel.ai/integrations/slack
+- group: build
+  title: PagerDuty
+  type: Integrations
+  url: https://docs.usekestrel.ai/integrations/pagerduty
+- group: build
+  title: CI/CD Pipeline Integration
+  type: Integrations
+  url: https://docs.usekestrel.ai/integrations/cicd
+- group: build
+  title: AWS
+  type: Integrations
+  url: https://docs.usekestrel.ai/cloud/aws
 - group: other
-  title: ''
+  title: Kestrel On-Premise Setup
   type: SelfHosted
   url: https://docs.usekestrel.ai/on-premise/setup
 - group: operate
-  title: ''
+  title: Kestrel Status
   type: StatusPage
   url: https://status.usekestrel.ai/
 - group: operate
-  title: ''
+  title: Kestrel Changelog
   type: ChangeLog
   url: https://usekestrel.ai/changelog
 - group: auth
-  title: ''
+  title: Kestrel Trust Center
   type: Security
   url: https://trust.delve.co/kestrel-ai
 - group: design
@@ -159,12 +179,12 @@ overview: 'Kestrel is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Kestrel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kestrel''s developer surface includes documentation, signup flow, changelog, engineering blog, and 12 more developer resources.'
+  Kestrel''s developer surface includes documentation, signup flow, changelog, engineering blog, and 16 more developer resources.'
 plans:
 - name: Kestrel Plans Pricing
   plan_count: 3
   slug: kestrel-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Kestrel Rate Limits
@@ -183,18 +203,18 @@ rules:
   slug: kestrel-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 23.7
+  composite: 24.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 24.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.74
+    uncapped: 23.98
   coverage:
     artifact_dirs: 15
     catalog_earned: 46.3
@@ -202,7 +222,7 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 9.8
@@ -210,7 +230,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 66.7
     operational_transparency: 50.0
-  previous_composite: 23.8
+  previous_composite: 23.7
   provenance:
     mcp: first-party
   regulatory:
@@ -218,9 +238,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

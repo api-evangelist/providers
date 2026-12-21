@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Cato Networks
   type: ParentCompany
   url: https://apis.io/providers/cato-networks/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Aim Security
 nav: Providers
 network: true
 overview: Aim Security is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, AI Security, Generative AI, and LLM Security.
-random_paper: 12
+random_paper: 4
 slug: aim-security
 tags:
 - Company

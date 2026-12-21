@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.0
-  scored_at: '2026-12-12'
+  score: 55.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
@@ -549,47 +553,47 @@ common:
   url: https://www.postman.com/kinlaneapi/buildkite/overview
 - group: design
   href: https://artifacts.apis.io/buildkite-com/arazzo/buildkite-com-build-failure-triage-workflow.yml
-  title: ''
+  title: Buildkite Build Failure Triage
   type: Arazzo
   url: arazzo/buildkite-com-build-failure-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/buildkite-com/arazzo/buildkite-com-cancel-running-build-workflow.yml
-  title: ''
+  title: Buildkite Cancel Running Build
   type: Arazzo
   url: arazzo/buildkite-com-cancel-running-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/buildkite-com/arazzo/buildkite-com-collect-build-artifacts-workflow.yml
-  title: ''
+  title: Buildkite Collect Build Artifacts
   type: Arazzo
   url: arazzo/buildkite-com-collect-build-artifacts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/buildkite-com/arazzo/buildkite-com-fetch-job-log-workflow.yml
-  title: ''
+  title: Buildkite Fetch Job Log
   type: Arazzo
   url: arazzo/buildkite-com-fetch-job-log-workflow.yml
 - group: design
   href: https://artifacts.apis.io/buildkite-com/arazzo/buildkite-com-provision-pipeline-and-first-build-workflow.yml
-  title: ''
+  title: Buildkite Provision Pipeline And First Build
   type: Arazzo
   url: arazzo/buildkite-com-provision-pipeline-and-first-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/buildkite-com/arazzo/buildkite-com-rebuild-latest-build-workflow.yml
-  title: ''
+  title: Buildkite Rebuild Latest Build
   type: Arazzo
   url: arazzo/buildkite-com-rebuild-latest-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/buildkite-com/arazzo/buildkite-com-retry-failed-job-workflow.yml
-  title: ''
+  title: Buildkite Retry Failed Job
   type: Arazzo
   url: arazzo/buildkite-com-retry-failed-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/buildkite-com/arazzo/buildkite-com-stop-disconnected-agent-workflow.yml
-  title: ''
+  title: Buildkite Stop Disconnected Agent
   type: Arazzo
   url: arazzo/buildkite-com-stop-disconnected-agent-workflow.yml
 - group: design
   href: https://artifacts.apis.io/buildkite-com/arazzo/buildkite-com-trigger-and-poll-build-workflow.yml
-  title: ''
+  title: Buildkite Trigger And Poll Build
   type: Arazzo
   url: arazzo/buildkite-com-trigger-and-poll-build-workflow.yml
 - group: start
@@ -661,55 +665,55 @@ common:
   type: GitHubOrganization
   url: https://github.com/buildkite
 - group: build
-  title: ''
+  title: Buildkite Agent (Go)
   type: SourceCode
   url: https://github.com/buildkite/agent
 - group: build
-  title: ''
+  title: Buildkite CLI
   type: CLI
   url: https://github.com/buildkite/cli
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/buildkite/go-buildkite
 - group: build
-  title: ''
+  title: Go Pipeline DSL
   type: SDKs
   url: https://github.com/buildkite/go-pipeline
 - group: docs
-  title: ''
+  title: Pipeline JSON Schema
   type: JSONSchema
   url: https://github.com/buildkite/pipeline-schema
 - group: build
-  title: ''
+  title: Buildkite MCP Server
   type: Tools
   url: https://github.com/buildkite/buildkite-mcp-server
 - group: build
-  title: ''
+  title: Buildkite AI Coding Skills
   type: Tools
   url: https://github.com/buildkite/skills
 - group: build
-  title: ''
+  title: Agent Stack for Kubernetes
   type: Tools
   url: https://github.com/buildkite/agent-stack-k8s
 - group: build
-  title: ''
+  title: Elastic CI Stack for AWS
   type: Tools
   url: https://github.com/buildkite/elastic-ci-stack-for-aws
 - group: build
-  title: ''
+  title: Agent Auto-Scaler (Lambda)
   type: Tools
   url: https://github.com/buildkite/buildkite-agent-scaler
 - group: build
-  title: ''
+  title: Cleanroom microVM sandboxes
   type: Tools
   url: https://github.com/buildkite/cleanroom
 - group: build
-  title: ''
+  title: Buildkite Emoji set
   type: Tools
   url: https://github.com/buildkite/emojis
 - group: build
-  title: ''
+  title: Buildkite Documentation Source
   type: SourceCode
   url: https://github.com/buildkite/docs
 - group: commercial
@@ -739,7 +743,7 @@ common:
   url: rules/buildkite-rules.yml
 - group: other
   href: https://artifacts.apis.io/buildkite-com/capabilities/buildkite-com-capability-edges.yml
-  title: ''
+  title: Buildkite Business Capability Map
   type: CapabilityMap
   url: capabilities/buildkite-com-capability-edges.yml
 - group: other
@@ -855,7 +859,7 @@ plans:
 - name: Buildkite Plans Pricing
   plan_count: 5
   slug: buildkite-com-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Buildkite Rate Limits
@@ -903,14 +907,14 @@ scopes:
   summary_line: 42 scopes
 score:
   band: exemplar
-  composite: 69.2
+  composite: 69.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 3.79
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 40.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -920,7 +924,7 @@ score:
       weight: 0.1
     base: 66.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.16
+    uncapped: 69.34
   coverage:
     artifact_dirs: 45
     catalog_earned: 73.0
@@ -928,7 +932,7 @@ score:
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -949,7 +953,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.0
+  previous_composite: 69.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -964,9 +968,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

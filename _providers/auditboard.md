@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Programmatic access to AuditBoard (Optro) GRC platform, documentation behind a login-gated ReadMe portal.
@@ -136,6 +140,10 @@ common:
   title: ''
   type: Support
   url: https://support.soxhub.com/hc/en-us
+- group: build
+  title: ''
+  type: Integrations
+  url: https://optro.ai/integrations
 - group: auth
   title: ''
   type: TrustCenter
@@ -183,26 +191,26 @@ network: true
 overview: 'Optro is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, GRC, Governance Risk Compliance, Audit Management, and Risk Management.
 
 
-  Optro''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 19 more developer resources.'
+  Optro''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 20 more developer resources.'
 plans:
 - name: Optro Plans Pricing
   plan_count: 0
   slug: auditboard-plans-pricing
-random_paper: 19
+random_paper: 15
 score:
   band: emerging
-  composite: 24.4
+  composite: 24.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.81
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 20.5
       weight: 0.15
     base: 24.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.45
+    uncapped: 24.93
   coverage:
     artifact_dirs: 14
     catalog_earned: 32.0
@@ -210,7 +218,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.5
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
@@ -218,7 +226,7 @@ score:
     developer_ergonomics: 39.5
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 20.1
+  previous_composite: 24.4
   provenance:
     conformance: first-party
   regulatory:
@@ -234,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

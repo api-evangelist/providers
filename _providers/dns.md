@@ -4,6 +4,6 @@ layout: provider
 name: dns
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 5
 slug: dns
 ---

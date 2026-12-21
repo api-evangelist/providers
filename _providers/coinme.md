@@ -6,6 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - plans
   - authentication
   - scopes
   - security
@@ -31,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-12-12'
+  score: 45.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -60,147 +65,320 @@ apis:
   baseurl_source: declared
   description: The AuthLinkResult API from Coinme — 1 operation(s) for authlinkresult.
   name: Coinme AuthLinkResult API
+  phrasing_intents:
+  - id: instant-link-finish
+    intent: Get the result of an Instant Link auth
+    question: How do I get the result of an authentication I finished through an Instant Link?
+  phrasing_ops: 1
   slug: coinme-authlinkresult-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Authorize API from Coinme — 1 operation(s) for authorize.
   name: Coinme Authorize API
+  phrasing_intents:
+  - id: initiate-authorize
+    intent: Get an authorization token
+    question: How do I get an auth token to call the Coinme CaaS API?
+  phrasing_ops: 1
   slug: coinme-authorize-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Businessonboarding API from Coinme — 1 operation(s) for businessonboarding.
   name: Coinme Businessonboarding API
+  phrasing_intents:
+  - id: initiate-business-onboarding
+    intent: Start onboarding a business account
+    question: How do I create a business account for a partner client?
+  phrasing_ops: 1
   slug: coinme-businessonboarding-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Cryptoassetbalance API from Coinme — 1 operation(s) for cryptoassetbalance.
   name: Coinme Cryptoassetbalance API
+  phrasing_intents:
+  - id: get-crypto-asset-balance
+    intent: Get a customer's crypto balances and values
+    question: How much of each crypto asset does a customer hold, valued in USD?
+  phrasing_ops: 1
   slug: coinme-cryptoassetbalance-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The CryptoChains API from Coinme — 1 operation(s) for cryptochains.
   name: Coinme CryptoChains API
+  phrasing_intents:
+  - id: get-supported-crypto-chains
+    intent: List supported crypto currencies and their chains
+    question: Which cryptocurrencies and blockchain networks can I use through Coinme?
+  phrasing_ops: 1
   slug: coinme-cryptochains-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Cryptoquote API from Coinme — 4 operation(s) for cryptoquote.
   name: Coinme Cryptoquote API
+  phrasing_intents:
+  - id: initiate-transactional-quote
+    intent: Get a buy or sell quote with an expiry
+    question: How much will I get for selling a set amount of crypto?
+  - id: get-transactional-quote
+    intent: Get a transactional quote by ID
+    question: What are the details of a transactional quote I already requested?
+  - id: initiate-informative-quote
+    intent: Get an informative quote without an expiry
+    question: Can I show a crypto price without starting a transaction?
+  - id: initiate-sell-all-transaction
+    intent: Sell all of a customer's crypto at once
+    question: How do I sell everything a customer holds in a given crypto?
+  phrasing_ops: 4
   slug: coinme-cryptoquote-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Customeronboarding API from Coinme — 1 operation(s) for customeronboarding.
   name: Coinme Customeronboarding API
+  phrasing_intents:
+  - id: customer-onboarding
+    intent: Start KYC onboarding for a new customer
+    question: How do I verify a new customer's identity and create their account?
+  phrasing_ops: 1
   slug: coinme-customeronboarding-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Historiccryptodata API from Coinme — 1 operation(s) for historiccryptodata.
   name: Coinme Historiccryptodata API
+  phrasing_intents:
+  - id: get-historical-crypto-market-data
+    intent: Get historical crypto prices
+    question: Can I pull daily BTC prices in USD over the last year?
+  phrasing_ops: 1
   slug: coinme-historiccryptodata-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Identity API from Coinme — 1 operation(s) for identity.
   name: Coinme Identity API
+  phrasing_intents:
+  - id: identity
+    intent: Pre-fill a user's identity for KYC
+    question: How do I pre-fill a customer's personal information for KYC with just their phone number and last four SSN digits?
+  phrasing_ops: 1
   slug: coinme-identity-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Locationlicensing API from Coinme — 1 operation(s) for locationlicensing.
   name: Coinme Locationlicensing API
+  phrasing_intents:
+  - id: get-locations
+    intent: List states where Coinme is licensed
+    question: In which states is Coinme licensed to operate?
+  phrasing_ops: 1
   slug: coinme-locationlicensing-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Locations API from Coinme — 1 operation(s) for locations.
   name: Coinme Locations API
+  phrasing_intents:
+  - id: get-cash-ramp-locations
+    intent: Find nearby cash ramp locations
+    question: Which Coinme cash ramp locations are closest to me?
+  phrasing_ops: 1
   slug: coinme-locations-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The MobileAuthFinish API from Coinme — 1 operation(s) for mobileauthfinish.
   name: Coinme MobileAuthFinish API
+  phrasing_intents:
+  - id: mobile-auth-finish
+    intent: Finish a mobile authentication session
+    question: How do I complete a mobile auth session after the user finishes on their phone?
+  phrasing_ops: 1
   slug: coinme-mobileauthfinish-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Order Template API from Coinme — 4 operation(s) for order template.
   name: Coinme Order Template API
+  phrasing_intents:
+  - id: generate-order-template
+    intent: Create a buy order template
+    question: How do I generate a barcode for a customer to buy crypto?
+  - id: get-order-template
+    intent: List a customer's order templates
+    question: What order templates have I created for a customer?
+  - id: get-order-templates-count
+    intent: Count a customer's order templates
+    question: How many order templates exist for a customer?
+  - id: delete-order-template
+    intent: Delete an order template
+    question: Can I invalidate a customer's order template?
+  phrasing_ops: 4
   slug: coinme-order-template-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Quote And Transaction API from Coinme — 1 operation(s) for quote and transaction.
   name: Coinme Quote And Transaction API
+  phrasing_intents:
+  - id: initiate-buy-or-sell-without-quote
+    intent: Buy or sell crypto without a quote
+    question: Can I start a buy or sell order without the user approving a quote first?
+  phrasing_ops: 1
   slug: coinme-quote-and-transaction-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Send API from Coinme — 1 operation(s) for send.
   name: Coinme Send API
+  phrasing_intents:
+  - id: send
+    intent: Send crypto to an external wallet
+    question: How do I send Bitcoin from my account to an external wallet?
+  phrasing_ops: 1
   slug: coinme-send-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The SendAuthSms API from Coinme — 1 operation(s) for sendauthsms.
   name: Coinme SendAuthSms API
+  phrasing_intents:
+  - id: initiate-instant-link
+    intent: Send an Instant Link SMS
+    question: How do I start the Instant Link flow for a user?
+  phrasing_ops: 1
   slug: coinme-sendauthsms-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Services API from Coinme — 1 operation(s) for services.
   name: Coinme Services API
+  phrasing_intents:
+  - id: regenerate-order-template
+    intent: Generate a new order template from an existing one
+    question: Can I get a fresh order template with the same settings as an existing one?
+  phrasing_ops: 1
   slug: coinme-services-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The SmsAuth API from Coinme — 1 operation(s) for smsauth.
   name: Coinme SmsAuth API
+  phrasing_intents:
+  - id: get-instant-link-by-id
+    intent: Get an SMS authentication link
+    question: How do I fetch an SMS auth link by its ID?
+  phrasing_ops: 1
   slug: coinme-smsauth-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Submit Blockchain Id API from Coinme — 1 operation(s) for submit blockchain id.
   name: Coinme Submit Blockchain Id API
+  phrasing_intents:
+  - id: put_submit-blockchain-id
+    intent: Submit a sell transaction's blockchain ID
+    question: How do I tell Coinme the on-chain hash of a sell transaction?
+  phrasing_ops: 1
   slug: coinme-submit-blockchain-id-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Transaction API from Coinme — 1 operation(s) for transaction.
   name: Coinme Transaction API
+  phrasing_intents:
+  - id: initiate-buy-sell-transaction
+    intent: Buy or sell crypto with a quote
+    question: How do I buy or sell crypto using a quote from Coinme?
+  phrasing_ops: 1
   slug: coinme-transaction-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Transactionlimits API from Coinme — 1 operation(s) for transactionlimits.
   name: Coinme Transactionlimits API
+  phrasing_intents:
+  - id: get-transaction-limits
+    intent: Get a customer's transaction limits
+    question: How much can a customer buy or sell in a given fiat currency?
+  phrasing_ops: 1
   slug: coinme-transactionlimits-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Transactions API from Coinme — 1 operation(s) for transactions.
   name: Coinme Transactions API
+  phrasing_intents:
+  - id: get-specific-transaction
+    intent: Get a partner transaction
+    question: How do I look up one transaction by its partner transaction ID?
+  phrasing_ops: 1
   slug: coinme-transactions-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Verify API from Coinme — 1 operation(s) for verify.
   name: Coinme Verify API
+  phrasing_intents:
+  - id: verify
+    intent: Verify a customer's identity
+    question: How do I confirm a customer's SSN and phone number against their identity?
+  phrasing_ops: 1
   slug: coinme-verify-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Wallets API from Coinme — 2 operation(s) for wallets.
   name: Coinme Wallets API
+  phrasing_intents:
+  - id: get_wallets
+    intent: List a customer's wallets
+    question: Which wallets does a customer have?
+  - id: get_walletsestimateFee
+    intent: Estimate a send fee
+    question: How much will a send cost?
+  phrasing_ops: 2
   slug: coinme-wallets-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Widget API from Coinme — 1 operation(s) for widget.
   name: Coinme Widget API
+  phrasing_intents:
+  - id: get_transactionhistory-1
+    intent: List a customer's widget transactions
+    question: What has a customer bought or sold through the partner widget?
+  phrasing_ops: 1
   slug: coinme-widget-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Mobile Auth API from Coinme, for mobile auth.
   name: Coinme Mobile Auth API
+  phrasing_intents:
+  - id: mobile-auth
+    intent: Start mobile authentication for partners
+    question: How does a partner start the mobile authentication flow for a new user?
+  phrasing_ops: 1
   slug: coinme-mobile-auth-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Payment Methods API from Coinme, for payment methods.
   name: Coinme Payment Methods API
+  phrasing_intents:
+  - id: add-new-payment-method
+    intent: Add a card as a payment method
+    question: How do I let a customer add a debit card?
+  - id: get-all-payment-methods
+    intent: List a customer's payment methods
+    question: Which cards and bank accounts are linked to a customer?
+  - id: get-payment-method
+    intent: Get a payment method
+    question: What are the details of one payment method?
+  - id: delete-payment-method
+    intent: Remove a payment method
+    question: How do I remove a card from a customer?
+  - id: get_paymentmethods-status
+    intent: Check a customer's payment method limits
+    question: Has a customer hit their card limit?
+  phrasing_ops: 5
   slug: coinme-payment-methods-api
 - baseURL: https://caas.coinme.com/services
   baseurl_source: declared
   description: The Transaction History API from Coinme, for transaction history.
   name: Coinme Transaction History API
+  phrasing_intents:
+  - id: get-transaction-history
+    intent: Get a customer's transaction history
+    question: What has a customer bought or sold over a time period?
+  phrasing_ops: 1
   slug: coinme-transaction-history-api
 arazzos:
 - description: Authorize as a partner, KYC-onboard an end user, create an executable buy quote, and execute it against the quote. Operation ids are verified against openapi/coinme-caas-openapi.json.
   name: Coinme — onboard a customer and buy crypto
   slug: coinme-onboard-and-buy
-artifact_total: 94
+artifact_total: 95
 asyncapis:
 - description: ''
   name: Coinme Webhooks
@@ -375,6 +553,11 @@ collections:
   name: Coinme Crypto-as-a-Service AuthLinkResult Widget API
   slug: open-coinme-widget-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/coinme/plans/coinme-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/coinme-plans-pricing.yml
 - group: design
   href: https://artifacts.apis.io/coinme/rules/coinme-rules.yml
   title: ''
@@ -406,7 +589,7 @@ common:
   url: https://coinme.com/news/
 - group: other
   href: https://artifacts.apis.io/coinme/capabilities/coinme-capability-edges.yml
-  title: ''
+  title: Coinme Business Capability Map
   type: CapabilityMap
   url: capabilities/coinme-capability-edges.yml
 - group: company
@@ -602,8 +785,12 @@ overview: 'Coinme publishes 1 API contract, indexed on the [APIs.io](https://api
   The Coinme catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coinme''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 39 more developer resources.'
-random_paper: 19
+  Coinme''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 40 more developer resources.'
+plans:
+- name: Coinme Plans Pricing
+  plan_count: 4
+  slug: coinme-plans-pricing
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -624,14 +811,14 @@ scopes:
   summary_line: 3 scopes · authorization_code/refresh_token/client_credentials/device_code
 score:
   band: strong
-  composite: 56.2
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.7
+      contribution: 3.03
       facet: regulatory
       mean: 19.5
-      score: 37.5
+      score: 39.7
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -639,22 +826,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 53.08
+    base: 59.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.19
+    uncapped: 62.52
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
+    artifact_dirs: 46
+    catalog_earned: 54.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 6.3
   facets:
-    access_clarity: 50.0
+    access_clarity: 75.5
     contract_governance: 35.6
     contract_quality: 60.0
-    developer_ergonomics: 69.2
+    developer_ergonomics: 73.7
     discoverability: 75.0
     operational_transparency: 19.0
   jurisdiction:
@@ -664,7 +851,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.9
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -674,16 +861,16 @@ score:
       marker_coverage: 0.0
       total: 28
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 37.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 39.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 11.1

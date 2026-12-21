@@ -26,22 +26,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
@@ -54,11 +58,11 @@ common:
   type: Wikipedia
   url: https://en.wikipedia.org/wiki/Wyndham_Worldwide
 - group: other
-  title: ''
+  title: Wyndham Hotels & Resorts
   type: Successor
   url: https://corporate.wyndhamhotels.com
 - group: other
-  title: ''
+  title: Travel + Leisure Co.
   type: Successor
   url: https://www.travelandleisureco.com
 description: 'Wyndham Worldwide Corporation was a global hospitality holding company that offered hotel franchising, vacation ownership, and exchange services. On May 31, 2018, it completed the spin-off of its hotel business as Wyndham Hotels & Resorts, Inc. (NYSE: WH) and the remaining vacation ownership and exchange business was renamed Wyndham Destinations, Inc. (NYSE: WYND), which was later renamed Travel + Leisure Co. (NYSE: TNL) on February 17, 2021. Wyndham Worldwide no longer exists as an operating entity.'
@@ -85,7 +89,7 @@ press:
 - date: ''
   title: WYNDHAM HOTELS & RESORTS REPORTS STRONG ...
   url: https://www.prnewswire.com/news-releases/wyndham-hotels--resorts-reports-strong-first-quarter-results-302757605.html
-random_paper: 18
+random_paper: 22
 score:
   band: minimal
   composite: 1.1
@@ -131,8 +135,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

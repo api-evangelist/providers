@@ -1,0 +1,177 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/order/llms/order-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/order-llms.txt
+- group: other
+  href: https://artifacts.apis.io/order/vendors/order-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/order-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://clarity.com/vdp
+- group: other
+  href: https://artifacts.apis.io/order/hosts/order-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/order-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.order.com/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.order.com/privacy-policy
+- group: auth
+  href: https://artifacts.apis.io/order/security/order-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/order-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/order/security/order-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/order-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.order.co:443/
+coverage:
+  checked: '2026-12-17'
+  detail: No public API documentation or machine‑readable contract was found on the provider’s site.
+  evidence:
+  - status: 200
+    url: https://www.order.com/
+  reason: tenant-only
+  state: none
+created: '2026-12-17'
+description: Order is a food‑delivery and local‑ordering platform that connects restaurants and customers through a web and mobile app. It aims to simplify ordering by providing clear menus, smart recommendations, and transparent pricing. The company emphasizes clarity, support, and transparency, handling issues directly and offering a partner network via DeliverLogic. Order’s mission is to create order out of the chaos of modern life, reducing friction for both consumers and businesses.
+image: https://deliverlogic-common-assets.s3.amazonaws.com/editable/images/delivr/site/1769630763_order-logo-blue.png
+layout: provider
+modified: '2026-12-17'
+name: Order
+nav: Providers
+network: true
+overview: Order is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Food Delivery, Restaurant Platform, Mobile App, Local Ordering, and Transparency.
+random_paper: 20
+score:
+  band: minimal
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 10.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.85
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 55.4
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 19.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Order Domain Security
+  slug: order-domain-security
+  summary_line: TLSv1.2 · DMARC
+- kind: vulnerability-disclosure
+  name: Order Vulnerability Disclosure
+  slug: order-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: order
+tags:
+- Food Delivery
+- Restaurant Platform
+- Mobile App
+- Local Ordering
+- Transparency
+website: https://www.order.co:443/
+---

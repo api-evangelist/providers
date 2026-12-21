@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -70,7 +74,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/open-insurance/capabilities/open-insurance-capability-edges.yml
-  title: ''
+  title: Open Business Capability Map
   type: CapabilityMap
   url: capabilities/open-insurance-capability-edges.yml
 - group: other
@@ -280,7 +284,7 @@ overview: 'Open publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Open''s developer surface includes documentation, API reference, authentication, status page, developer portal, getting-started guide, support, and 36 more developer resources.'
-random_paper: 19
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -296,14 +300,14 @@ rules:
   slug: open-insurance-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 44.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 0.96
       facet: regulatory
       mean: 16.6
-      score: 21.1
+      score: 23.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -313,7 +317,7 @@ score:
       weight: 0.1
     base: 44.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.3
+    uncapped: 44.58
   coverage:
     artifact_dirs: 32
     catalog_earned: 41.5
@@ -321,7 +325,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
@@ -336,7 +340,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 44.6
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -352,9 +356,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

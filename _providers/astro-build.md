@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: A free, open-source remote MCP server (Streamable HTTP, no authentication) that gives AI coding tools real-time search over the latest Astro documentation through a search_astro_docs tool, backed by a
@@ -161,6 +165,10 @@ common:
   title: ''
   type: Newsroom
   url: https://astro.build/press/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://astro.build/integrations/
 created: '2026-12-09'
 description: Astro is an open-source, MIT-licensed web framework for building fast content-driven websites, web applications and server endpoints, distributed as the astro npm package with a CLI, official UI-framework integrations, deployment adapters and the Starlight documentation framework. Its programmatic surface is a JavaScript/TypeScript runtime and integration API rather than a hosted HTTP API; the one hosted machine surface is the Astro Docs MCP server, a free remote Model Context Protocol server that lets AI coding tools search the current Astro documentation. Surfaced via the harvest backlog (vc-portfolio, gradient-ventures).
 image: https://astro.build/og/astro.jpg
@@ -176,7 +184,7 @@ network: true
 overview: 'Astro is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web Framework, Open Source, JavaScript, and Static Site Generator.
 
 
-  Astro''s developer surface includes CLI, changelog, documentation, getting-started guide, API reference, engineering blog, support, and 18 more developer resources.'
+  Astro''s developer surface includes CLI, changelog, documentation, getting-started guide, API reference, engineering blog, support, and 19 more developer resources.'
 plans:
 - name: Astro Plans Pricing
   plan_count: 0
@@ -188,25 +196,26 @@ rate_limits:
   slug: astro-build-rate-limits
 score:
   band: thin
-  composite: 26.6
+  composite: 26.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 0.51
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 18.5
       weight: 0.15
     base: 25.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.58
+    uncapped: 26.42
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
     access_clarity: 17.0
     contract_governance: 0.0
@@ -214,6 +223,7 @@ score:
     developer_ergonomics: 51.2
     discoverability: 70.0
     operational_transparency: 40.5
+  previous_composite: 26.6
   provenance:
     mcp: first-party
   regulatory:
@@ -221,9 +231,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -232,7 +243,7 @@ security:
 - kind: domain-security
   name: Astro Domain Security
   slug: astro-build-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
   name: Astro Vulnerability Disclosure
   slug: astro-build-vulnerability-disclosure

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - baseURL: https://api.bankofscotland.co.uk/open-banking/v2.2
@@ -233,7 +237,7 @@ common:
   url: https://www.bankofscotland.co.uk/blog/
 - group: other
   href: https://artifacts.apis.io/bank-of-scotland/capabilities/bank-of-scotland-capability-edges.yml
-  title: ''
+  title: Bank of Scotland Business Capability Map
   type: CapabilityMap
   url: capabilities/bank-of-scotland-capability-edges.yml
 - group: other
@@ -376,7 +380,7 @@ overview: 'Bank of Scotland publishes 4 API contracts, indexed on the [APIs.io](
 
 
   Bank of Scotland''s developer surface includes engineering blog, authentication, sandbox, documentation, and 24 more developer resources.'
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -397,14 +401,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 33.3
+  composite: 33.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 1.29
       facet: regulatory
       mean: 20.4
-      score: 26.8
+      score: 29.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -414,7 +418,7 @@ score:
       weight: 0.1
     base: 33.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.28
+    uncapped: 33.61
   coverage:
     artifact_dirs: 23
     catalog_earned: 44.5
@@ -422,7 +426,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -438,7 +442,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 33.5
+  previous_composite: 33.3
   provenance:
     conformance: derived
     contracts:
@@ -453,13 +457,15 @@ score:
     jurisdictions:
     - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: obie
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 26.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

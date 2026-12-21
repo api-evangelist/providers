@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -25,26 +26,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: partial
+    oss_license_coverage: na
+    pagination_ratio: false
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-12-12'
+  score: 53.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -119,7 +124,56 @@ apis:
     question: How do I stop event payloads going to a webhook URL?
   phrasing_ops: 2
   slug: personio-webhooks-api
-artifact_total: 29
+- baseURL: https://api.personio.de/v1
+  baseurl_source: declared
+  description: The Absences API from Personio, for absences.
+  name: Personio Absences API
+  slug: personio-absences-api
+- baseURL: https://api.personio.de
+  baseurl_source: declared
+  description: The Application API from Personio, for application.
+  name: Personio Application API
+  slug: personio-application-api
+- baseURL: https://api.personio.de
+  baseurl_source: declared
+  description: The Application Documents API from Personio, for application documents.
+  name: Personio Application Documents API
+  slug: personio-application-documents-api
+- baseURL: https://api.personio.de/v1
+  baseurl_source: declared
+  description: The Attendances API from Personio, for attendances.
+  name: Personio Attendances API
+  slug: personio-attendances-api
+- baseURL: https://api.personio.de/v1
+  baseurl_source: declared
+  description: The Custom Reports API from Personio, for custom reports.
+  name: Personio Custom Reports API
+  slug: personio-custom-reports-api
+- baseURL: https://api.personio.de
+  baseurl_source: declared
+  description: The [DEPRECATED] Applicant API from Personio, for [deprecated] applicant.
+  name: Personio [DEPRECATED] Applicant API
+  slug: personio-deprecated-applicant-api
+- baseURL: https://api.personio.de/v1
+  baseurl_source: declared
+  description: The Documents API from Personio, for documents.
+  name: Personio Documents API
+  slug: personio-documents-api
+- baseURL: https://api.personio.de/v1
+  baseurl_source: declared
+  description: The Employees API from Personio, for employees.
+  name: Personio Employees API
+  slug: personio-employees-api
+- baseURL: https://api.personio.de
+  baseurl_source: declared
+  description: The XML API from Personio, for xml.
+  name: Personio XML API
+  slug: personio-xml-api
+artifact_total: 41
+asyncapis:
+- description: ''
+  name: Personio Webhooks
+  slug: personio-webhooks
 collections:
 - collection_type: open
   name: Personio Public API v2 Absence Periods API
@@ -140,6 +194,30 @@ collections:
   name: Personio Public API v2
   slug: open-personio
 common:
+- group: operate
+  href: https://artifacts.apis.io/personio/rate-limits/personio-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/personio-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/personio/asyncapi/personio-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/personio-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/personio/changelog/personio-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/personio-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/personio/conventions/personio-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/personio-conventions.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.personio.de/favicon.ico?v=d0ce503adba1
 - group: design
   href: https://artifacts.apis.io/personio/rules/personio-rules.yml
   title: ''
@@ -226,7 +304,7 @@ common:
   url: packages/personio-packages.yml
 - group: other
   href: https://artifacts.apis.io/personio/capabilities/personio-capability-edges.yml
-  title: ''
+  title: Personio Business Capability Map
   type: CapabilityMap
   url: capabilities/personio-capability-edges.yml
 - group: agent
@@ -292,6 +370,9 @@ json_schemas:
 - name: AbsencePeriod
   property_count: 5
   slug: personio-absence-period
+- name: Request Authentication Token response
+  property_count: 2
+  slug: personio-authentication-token-response
 - name: PersonCreate
   property_count: 4
   slug: personio-person-create
@@ -324,37 +405,41 @@ modified: '2026-05-11'
 name: Personio
 nav: Providers
 network: true
-overview: 'Personio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Absence Periods API, Auth API, Persons API, and 3 more. Tagged areas include Human Resources, HRIS, Recruiting, Applicant Tracking, and Absence Management.
+overview: 'Personio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Absence Periods API, Auth API, Persons API, and 12 more. Tagged areas include Human Resources, HRIS, Recruiting, Applicant Tracking, and Absence Management.
 
 
-  The Personio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Personio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Personio''s developer surface includes authentication, documentation, pricing, signup flow, and 25 more developer resources.'
-random_paper: 11
+  Personio''s developer surface includes changelog, authentication, documentation, pricing, signup flow, and 29 more developer resources.'
+random_paper: 39
+rate_limits:
+- limit_count: 2
+  name: Personio Rate Limits
+  slug: personio-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Personio API Rules
-  rule_count: 61
+  rule_count: 55
   severity_counts:
-    error: 58
+    error: 37
     hint: 0
-    info: 2
-    warn: 1
+    info: 4
+    warn: 14
   slug: personio-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 48.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.47
+      contribution: -0.27
       facet: regulatory
       mean: 18.8
-      score: 15.7
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -362,24 +447,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.93
+    base: 49.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.76
+    uncapped: 48.04
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 62.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    artifact_dirs: 34
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.4
+  delta: 8.2
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 70.1
-    developer_ergonomics: 35.5
+    contract_quality: 74.0
+    developer_ergonomics: 44.8
     discoverability: 75.0
-    operational_transparency: 4.8
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -388,7 +473,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 31.4
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -396,7 +481,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 5
+      total: 14
     mcp: first-party
     skills: derived
   regulatory:
@@ -404,9 +489,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: rising
   upsert:
     applies: true

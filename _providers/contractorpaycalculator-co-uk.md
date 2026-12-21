@@ -44,7 +44,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/contractorpaycalculator-co-uk/capabilities/contractorpaycalculator-co-uk-capability-edges.yml
-  title: ''
+  title: Contractor Pay Calculator Business Capability Map
   type: CapabilityMap
   url: capabilities/contractorpaycalculator-co-uk-capability-edges.yml
 - group: agent
@@ -220,7 +220,7 @@ plans:
 - name: Contractor Pay Calculator Plans Pricing
   plan_count: 2
   slug: contractorpaycalculator-co-uk-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Contractor Pay Calculator Rate Limits

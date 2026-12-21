@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -62,27 +66,71 @@ apis:
   baseurl_source: declared
   description: Enrol a user with iProov.
   name: iProov Enrol API
+  phrasing_intents:
+  - id: userEnrolServerToken
+    intent: Generate an enrolment token for a new user
+    question: How do I get a token for a new user to enrol with my service provider?
+  - id: userEnrolImage
+    intent: Enrol a user with a trusted photo
+    question: Can I enrol a user in the service by uploading a photo they trust?
+  - id: userEnrolValidate
+    intent: Activate a user after enrolment
+    question: How do I activate a user once enrolment is complete?
+  phrasing_ops: 3
   slug: iproov-enrol-api
 - baseURL: https://eu.rp.secure.iproov.me/api/v2
   baseurl_source: declared
   description: Management
   name: iProov Management API
+  phrasing_intents:
+  - id: platformAvailable
+    intent: Check whether the platform is available
+    question: Is the Iproov platform up and responding right now?
+  - id: invalidateToken
+    intent: Invalidate a claim token
+    question: How do I invalidate a claim token so the user can't continue?
+  - id: generateToken
+    intent: Get an OAuth bearer token for the app
+    question: How does my registered application get an OAuth bearer token to call the API without a user?
+  phrasing_ops: 3
   slug: iproov-management-api
 - baseURL: https://eu.rp.secure.iproov.me/api/v2
   baseurl_source: declared
   description: iProov user management APIs.
   name: iProov User API
+  phrasing_intents:
+  - id: userGet
+    intent: Get a user's persona for a service provider
+    question: How do I look up a user's persona for a service provider?
+  - id: userUpdate
+    intent: Update a user's identifier for a service provider
+    question: How do I change a user's identifier for a service provider?
+  - id: userDelete
+    intent: Delete a user's persona from a service provider
+    question: How do I delete a user's persona from a service provider?
+  phrasing_ops: 3
   slug: iproov-user-api
 - baseURL: https://eu.rp.secure.iproov.me/api/v2
   baseurl_source: declared
   description: Verify an enrolled user with iProov.
   name: iProov Verify API
+  phrasing_intents:
+  - id: userVerifyServerToken
+    intent: Generate a verification token for a user
+    question: How do I get a token so a user can verify with my service?
+  - id: userVerifyValidate
+    intent: Validate a completed verification
+    question: How do I confirm a user's verification was successful?
+  - id: userVerifyImage
+    intent: Verify a user with a trusted photo
+    question: Can I verify a user by uploading a photo trusted by my service?
+  phrasing_ops: 3
   slug: iproov-verify-api
 artifact_total: 29
 common:
 - group: other
   href: https://artifacts.apis.io/iproov/capabilities/iproov-capability-edges.yml
-  title: ''
+  title: iProov Business Capability Map
   type: CapabilityMap
   url: capabilities/iproov-capability-edges.yml
 - group: agent
@@ -359,7 +407,7 @@ plans:
 - name: iProov Plans Pricing
   plan_count: 0
   slug: iproov-plans-pricing
-random_paper: 27
+random_paper: 31
 rate_limits:
 - limit_count: 1
   name: iProov Rate Limits
@@ -384,14 +432,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 53.7
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.43
+      contribution: 1.52
       facet: regulatory
       mean: 17.9
-      score: 27.4
+      score: 28.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -401,7 +449,7 @@ score:
       weight: 0.1
     base: 52.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.7
+    uncapped: 53.79
   coverage:
     artifact_dirs: 42
     catalog_earned: 70.0
@@ -409,7 +457,7 @@ score:
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.1
   facets:
     access_clarity: 29.8
     contract_governance: 33.3
@@ -423,7 +471,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.0
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -439,9 +487,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-12-12'
+  score: 5.4
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -99,21 +103,21 @@ name: Wilderness Times
 nav: Providers
 network: true
 overview: Wilderness Times is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Outdoor, Media, Camping, and Hiking.
-random_paper: 10
+random_paper: 38
 score:
   band: minimal
-  composite: 8.1
+  composite: 8.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.83
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 9.6
       weight: 0.15
     base: 9.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.14
+    uncapped: 8.41
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -135,7 +139,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 7.8
+  previous_composite: 8.1
   provenance:
     mcp: first-party
   regulatory:
@@ -143,9 +147,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

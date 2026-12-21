@@ -47,7 +47,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/damagerestorehq-com/capabilities/damagerestorehq-com-capability-edges.yml
-  title: ''
+  title: damagerestorehq-com Business Capability Map
   type: CapabilityMap
   url: capabilities/damagerestorehq-com-capability-edges.yml
 - group: agent

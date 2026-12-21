@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -54,27 +58,27 @@ common:
   type: Website
   url: https://letote.com
 - group: build
-  title: ''
+  title: Le Tote on GitHub
   type: GitHubOrganization
   url: https://github.com/LeToteTeam
 - group: build
   href: https://artifacts.apis.io/le-tote/packages/le-tote-packages.yml
-  title: ''
+  title: First-party open-source packages
   type: Packages
   url: packages/le-tote-packages.yml
 - group: design
   href: https://artifacts.apis.io/le-tote/lifecycle/le-tote-lifecycle.yml
-  title: ''
+  title: Company and API lifecycle
   type: Lifecycle
   url: lifecycle/le-tote-lifecycle.yml
 - group: auth
   href: https://artifacts.apis.io/le-tote/security/le-tote-domain-security.yml
-  title: ''
+  title: Probed domain security posture
   type: DomainSecurity
   url: security/le-tote-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/le-tote/llms/le-tote-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/le-tote-llms.txt
 created: '2026-07-17'
@@ -86,7 +90,7 @@ name: LE TOTE
 nav: Providers
 network: true
 overview: LE TOTE is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Defunct, Retail, Fashion, and E-Commerce.
-random_paper: 26
+random_paper: 18
 score:
   band: minimal
   composite: 0.0
@@ -114,8 +118,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

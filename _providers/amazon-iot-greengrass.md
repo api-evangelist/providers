@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 2
@@ -58,6 +62,32 @@ apis:
   baseurl_source: declared
   description: The Greengrass API from Amazon IoT Greengrass — 19 operation(s) for greengrass.
   name: Amazon IoT Greengrass API
+  phrasing_intents:
+  - id: AssociateServiceRoleToAccount
+    intent: Associate a service role with Greengrass
+    question: How do I let Greengrass verify client devices with an IAM role?
+  - id: DisassociateServiceRoleFromAccount
+    intent: Remove the Greengrass service role
+    question: Can I disconnect the service role from Greengrass?
+  - id: GetServiceRoleForAccount
+    intent: Get the Greengrass service role
+    question: Which IAM role does IoT Greengrass use to verify client devices?
+  - id: CreateComponentVersion
+    intent: Create a component version
+    question: How do I upload a component recipe to Greengrass?
+  - id: CreateDeployment
+    intent: Deploy components to a target
+    question: How do I deploy components to a Greengrass core device?
+  - id: ListDeployments
+    intent: List deployments
+    question: Which deployments have been applied to a thing group?
+  - id: DeleteComponent
+    intent: Delete a component version
+    question: How do I delete a component version from Greengrass?
+  - id: GetComponent
+    intent: Get a component's recipe
+    question: What does the recipe of a component version look like?
+  phrasing_ops: 71
   slug: amazon-iot-greengrass-greengrass-api
 - baseURL: https://greengrass.{region}.amazonaws.com
   baseurl_source: declared
@@ -181,7 +211,7 @@ apis:
     question: How do I add Lambda functions to a function definition?
   phrasing_ops: 25
   slug: amazon-iot-greengrass-versions-api
-artifact_total: 485
+artifact_total: 488
 collections:
 - collection_type: postman
   name: AWS IoT V2 Greengrass API
@@ -198,7 +228,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/amazon-iot-greengrass/capabilities/amazon-iot-greengrass-capability-edges.yml
-  title: ''
+  title: Amazon IoT Greengrass Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-iot-greengrass-capability-edges.yml
 - group: design
@@ -422,6 +452,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-iot-greengrass-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-iot-greengrass/terms/amazon-iot-greengrass-terms-of-service.yml
   title: ''
@@ -851,6 +885,13 @@ finops:
   slug: amazon-iot-greengrass-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-iot-greengrass.png
+integrations:
+- description: Run Lambda functions on edge devices for local processing.
+  name: AWS Lambda
+- description: Deploy trained ML models to edge devices for local inference.
+  name: Amazon SageMaker
+- description: Syncs device state and routes messages between edge and cloud.
+  name: AWS IoT Core
 json_schemas:
 - name: AssociateRoleToGroupRequest
   property_count: 2
@@ -1853,12 +1894,12 @@ overview: 'Amazon IoT Greengrass is listed with 6 APIs on the [APIs.io](https://
   The Amazon IoT Greengrass catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IoT Greengrass'' developer surface includes CLI, pricing, authentication, developer portal, documentation, support, engineering blog, and 47 more developer resources.'
+  Amazon IoT Greengrass'' developer surface includes CLI, pricing, authentication, developer portal, documentation, support, engineering blog, and 48 more developer resources.'
 plans:
 - name: Amazon IoT Greengrass Plans Pricing
   plan_count: 2
   slug: amazon-iot-greengrass-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Amazon IoT Greengrass Rate Limits
@@ -1901,14 +1942,14 @@ rules:
   slug: amazon-iot-greengrass-spectral-rules
 score:
   band: exemplar
-  composite: 75.1
+  composite: 75.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1918,7 +1959,7 @@ score:
       weight: 0.1
     base: 72.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.14
+    uncapped: 75.35
   coverage:
     artifact_dirs: 46
     catalog_earned: 83.0
@@ -1926,7 +1967,7 @@ score:
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -1939,7 +1980,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.8
+  previous_composite: 75.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1954,9 +1995,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

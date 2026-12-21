@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://cli.formbio.com
@@ -172,7 +176,7 @@ overview: 'Form Bio is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
 
   Form Bio''s developer surface includes CLI, documentation, and 18 more developer resources.'
-random_paper: 11
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -188,18 +192,18 @@ rules:
   slug: form-bio-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 32.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.15
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 14.1
       weight: 0.15
     base: 32.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.95
+    uncapped: 32.16
   coverage:
     artifact_dirs: 18
     catalog_earned: 41.5
@@ -207,7 +211,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.2
   facets:
     access_clarity: 73.9
     contract_governance: 18.2
@@ -215,7 +219,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 67.9
     operational_transparency: 4.8
-  previous_composite: 36.1
+  previous_composite: 32.0
   provenance:
     conformance: derived
     contracts:
@@ -229,9 +233,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

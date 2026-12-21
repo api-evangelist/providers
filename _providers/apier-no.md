@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.8
-  scored_at: '2026-12-12'
+  score: 68.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 4
@@ -171,7 +175,7 @@ common:
   url: packages/apier-no-packages.yml
 - group: other
   href: https://artifacts.apis.io/apier-no/capabilities/apier-no-capability-edges.yml
-  title: ''
+  title: Apier.no Business Capability Map
   type: CapabilityMap
   url: capabilities/apier-no-capability-edges.yml
 - group: commercial
@@ -403,11 +407,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/apier-no
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://apier.no/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.apier.no/.well-known/agent-skills/index.json
 - group: other
@@ -451,10 +455,10 @@ jsonld:
   slug: apier-no-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at www.apier.no requiring an API key; 24 tools listed.
+- description: Remote MCP server at www.apier.no requiring OAuth; 24 tools listed.
   name: Apier MCP server
   slug: apier-mcp-server
-modified: '2026-12-11'
+modified: '2026-12-16'
 name: Apier
 nav: Providers
 network: true
@@ -467,25 +471,25 @@ overview: 'Apier publishes 3 API contracts, indexed on the [APIs.io](https://api
   Apier''s developer surface includes changelog, authentication, sandbox, getting-started guide, documentation, API reference, pricing, and 49 more developer resources.'
 plans:
 - name: Apier Plans Pricing
-  plan_count: 5
+  plan_count: 4
   slug: apier-no-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 4
   name: Apier Rate Limits
   slug: apier-no-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 121
+  effective_rule_count: 120
   extends:
   - spectral:oas
   name: Apier API Rules
-  rule_count: 80
+  rule_count: 79
   severity_counts:
     error: 61
     hint: 0
     info: 3
-    warn: 16
+    warn: 15
   slug: apier-no-rules
 scopes:
 - name: Apier Scopes
@@ -494,14 +498,14 @@ scopes:
   summary_line: 15 scopes
 score:
   band: exemplar
-  composite: 77.4
+  composite: 77.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -509,21 +513,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 73.64
+    base: 73.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.44
+    uncapped: 77.75
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 49
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.3
   facets:
     access_clarity: 87.2
     contract_governance: 35.6
-    contract_quality: 77.3
+    contract_quality: 77.4
     developer_ergonomics: 66.7
     discoverability: 96.7
     operational_transparency: 73.8
@@ -533,7 +537,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 73.6
+  previous_composite: 77.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -549,9 +553,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

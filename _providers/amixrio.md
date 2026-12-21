@@ -26,29 +26,50 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
+- group: other
+  href: https://artifacts.apis.io/amixrio/hosts/amixrio-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/amixrio-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amixrio/integrations/amixrio-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/amixrio-integration-edges.yml
 - group: company
   title: ''
   type: Website
   url: https://amixr.io
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: null
+    url: https://amixr.io
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Amixr was an incident-response and on-call management startup that provided alerting, escalation, and on-call scheduling for engineering and DevOps teams, integrating with monitoring stacks such as Grafana and Prometheus. Backed by 500 Global, the company was acquired by Grafana Labs in December 2021 and its product was folded into Grafana OnCall (now part of Grafana IRM). The standalone amixr.io product and developer surface have been retired; the domain no longer serves an active website, developer portal, or API. This profile is retained in the API Evangelist network as a historical company record following enrichment.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amixrio.png
@@ -58,7 +79,7 @@ name: Amixr.io
 nav: Providers
 network: true
 overview: Amixr.io is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Incident Management, On-Call, Alerting, and Monitoring.
-random_paper: 5
+random_paper: 1
 score:
   band: minimal
   composite: 2.6
@@ -74,7 +95,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 2.56
   coverage:
-    artifact_dirs: 2
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -88,22 +109,17 @@ score:
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 2.6
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

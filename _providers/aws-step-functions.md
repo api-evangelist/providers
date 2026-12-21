@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-12-12'
+  score: 36.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 1
@@ -200,7 +204,7 @@ apis:
     question: How do I check a state machine definition for syntax errors before deploying it?
   phrasing_ops: 4
   slug: aws-step-functions-operations-api
-artifact_total: 642
+artifact_total: 648
 collections:
 - collection_type: postman
   name: 'AWS Step Functions #X Amz Target=AWSStepFunctions.CreateActivity #X Amz Target=AWSStepFunctions.CreateActivity #X Amz Target=AWSStepFunctions.CreateActivity API'
@@ -531,7 +535,7 @@ common:
   url: rate-limits/aws-step-functions-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/aws-step-functions/finops/aws-step-functions-finops.yml
-  title: ''
+  title: AWS Step Functions Business Capability Map
   type: FinOps
   url: finops/aws-step-functions-finops.yml
 - group: build
@@ -605,6 +609,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/aws-step-functions-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/aws-step-functions/terms/aws-step-functions-terms-of-service.yml
   title: ''
@@ -1182,6 +1190,19 @@ finops:
   slug: aws-step-functions-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aws-step-functions.png
+integrations:
+- description: Invoke Lambda functions as Task states in workflows.
+  name: AWS Lambda
+- description: Send and receive messages from SQS queues as part of workflows.
+  name: Amazon SQS
+- description: Read and write DynamoDB records directly from workflow states.
+  name: Amazon DynamoDB
+- description: Run ECS tasks and Fargate containers as workflow steps.
+  name: Amazon ECS
+- description: Orchestrate ML training, processing, and deployment workflows.
+  name: Amazon SageMaker
+- description: Trigger and monitor Glue ETL jobs from Step Functions workflows.
+  name: AWS Glue
 json_schemas:
 - name: CreateStateMachineAliasInput
   property_count: 3
@@ -2335,12 +2356,12 @@ overview: 'AWS Step Functions is listed with 9 APIs on the [APIs.io](https://api
   The AWS Step Functions catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  AWS Step Functions'' developer surface includes CLI, changelog, sandbox, signup flow, getting-started guide, authentication, documentation, and 50 more developer resources.'
+  AWS Step Functions'' developer surface includes CLI, changelog, sandbox, signup flow, getting-started guide, authentication, documentation, and 51 more developer resources.'
 plans:
 - name: AWS Step Functions Plans Pricing
   plan_count: 7
   slug: aws-step-functions-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 75
   name: AWS Step Functions Rate Limits
@@ -2383,14 +2404,14 @@ rules:
   slug: aws-step-functions-spectral-rules
 score:
   band: exemplar
-  composite: 80.1
+  composite: 80.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2400,7 +2421,7 @@ score:
       weight: 0.1
     base: 77.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.06
+    uncapped: 80.27
   coverage:
     artifact_dirs: 48
     catalog_earned: 93.0
@@ -2408,7 +2429,7 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -2416,7 +2437,7 @@ score:
     developer_ergonomics: 82.0
     discoverability: 88.3
     operational_transparency: 71.4
-  previous_composite: 77.2
+  previous_composite: 80.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2432,9 +2453,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

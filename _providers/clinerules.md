@@ -37,7 +37,7 @@ common:
   type: ContributionGuide
   url: https://github.com/cline/cline/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/cline/cline/blob/main/LICENSE
 - group: auth
@@ -100,7 +100,7 @@ overview: '.clinerules is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   .clinerules'' developer surface includes engineering blog, documentation, and 13 more developer resources.'
-random_paper: 14
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 4

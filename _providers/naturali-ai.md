@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: partial
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.3
-  scored_at: '2026-12-12'
+  score: 65.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 239
   human_in_the_loop: 7
@@ -500,7 +504,7 @@ plans:
 - name: Naturali Plans Pricing
   plan_count: 4
   slug: naturali-ai-plans-pricing
-random_paper: 19
+random_paper: 31
 rate_limits:
 - limit_count: 6
   name: Naturali Rate Limits
@@ -524,37 +528,37 @@ scopes:
   slug: naturali-ai-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: exemplar
-  composite: 66.9
+  band: strong
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
-    base: 59.54
+    base: 59.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.94
+    uncapped: 64.39
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: -2.5
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 74.5
+    contract_quality: 75.0
     developer_ergonomics: 48.8
     discoverability: 83.9
     operational_transparency: 76.2
@@ -564,7 +568,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 68.1
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -579,13 +583,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 security:
 - kind: authentication
   name: Naturali Authentication

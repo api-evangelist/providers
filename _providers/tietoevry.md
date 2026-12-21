@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 24
 apis:
 - description: A credit platform used by banks and financial institutions in 20+ countries to manage virtually any type of credit, organised around loan origination, loan life cycle and collection. The developer por
@@ -164,7 +168,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/tietoevry/capabilities/tietoevry-capability-edges.yml
-  title: ''
+  title: TietoEVRY Business Capability Map
   type: CapabilityMap
   url: capabilities/tietoevry-capability-edges.yml
 - group: other
@@ -365,7 +369,7 @@ plans:
 - name: TietoEVRY Plans Pricing
   plan_count: 0
   slug: tietoevry-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: TietoEVRY Rate Limits
@@ -385,14 +389,14 @@ rules:
   slug: tietoevry-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 46.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.48
+      contribution: 1.74
       facet: regulatory
       mean: 20.4
-      score: 23.6
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -402,7 +406,7 @@ score:
       weight: 0.1
     base: 45.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.1
+    uncapped: 46.36
   coverage:
     artifact_dirs: 34
     catalog_earned: 47.5
@@ -410,7 +414,7 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 1.3
   facets:
     access_clarity: 30.9
     contract_governance: 31.8
@@ -432,7 +436,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.3
+  previous_composite: 45.1
   provenance:
     conformance: first-party
     contracts:
@@ -444,12 +448,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: berlin-group-nextgenpsd2
+    - jurisdiction: EU
+      standard: eidas
+    - jurisdiction: EU
+      standard: psd2
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 23.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 12.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -103,11 +107,11 @@ common:
   type: Website
   url: https://fax.plus/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://apidoc.fax.plus/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://apidoc.fax.plus/.well-known/skills/index.json
 coverage:
@@ -135,21 +139,21 @@ plans:
 - name: Fax.Plus Plans Pricing
   plan_count: 5
   slug: fax-plus-plans-pricing
-random_paper: 4
+random_paper: 16
 score:
   band: emerging
-  composite: 16.2
+  composite: 16.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.93
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 8.9
       weight: 0.15
     base: 17.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.24
+    uncapped: 16.69
   coverage:
     artifact_dirs: 9
     catalog_earned: 39.0
@@ -157,7 +161,7 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.5
   facets:
     access_clarity: 34.0
     contract_governance: 0.0
@@ -165,7 +169,7 @@ score:
     developer_ergonomics: 20.2
     discoverability: 55.4
     operational_transparency: 9.5
-  previous_composite: 15.1
+  previous_composite: 16.2
   provenance:
     mcp: unknown
   regulatory:
@@ -173,9 +177,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

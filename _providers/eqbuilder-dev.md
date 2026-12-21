@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-12-12'
+  score: 38.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Official remote MCP server (streamable HTTP, protocol 2025-06-18) at https://eqbuilder.dev/api/mcp with no authentication. Eight free, read-only tools — score_text (three trial scores), list_profiles,
@@ -337,7 +341,7 @@ artifact_total: 69
 common:
 - group: other
   href: https://artifacts.apis.io/eqbuilder-dev/capabilities/eqbuilder-dev-capability-edges.yml
-  title: ''
+  title: Marz Greta-Lock Network Business Capability Map
   type: CapabilityMap
   url: capabilities/eqbuilder-dev-capability-edges.yml
 - group: company
@@ -513,7 +517,7 @@ plans:
 - name: Marz Greta-Lock Network Plans Pricing
   plan_count: 12
   slug: eqbuilder-dev-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Marz Greta-Lock Network Rate Limits
@@ -533,14 +537,14 @@ rules:
   slug: eqbuilder-dev-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 45.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.21
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 11.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -550,7 +554,7 @@ score:
       weight: 0.1
     base: 47.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.6
+    uncapped: 45.84
   coverage:
     artifact_dirs: 35
     catalog_earned: 63.5
@@ -558,7 +562,7 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 40.4
     contract_governance: 31.8
@@ -566,7 +570,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 66.7
     operational_transparency: 42.9
-  previous_composite: 45.3
+  previous_composite: 45.6
   provenance:
     conformance: first-party
     contracts:
@@ -581,9 +585,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

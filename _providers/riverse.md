@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -62,27 +66,27 @@ common:
   type: Website
   url: https://rainbowstandard.io/
 - group: docs
-  title: ''
+  title: Rainbow Standard Documentation
   type: Documentation
   url: https://docs.rainbowstandard.io/
 - group: start
-  title: ''
+  title: Rainbow Registry — public credit registry
   type: Registry
   url: https://registry.rainbowstandard.io/
 - group: start
-  title: ''
+  title: Get started as a project developer
   type: GettingStarted
   url: https://rainbowstandard.io/get-started
 - group: operate
-  title: ''
+  title: General inquiries
   type: Support
   url: https://rainbowstandard.io/general-inquiries
 - group: company
-  title: ''
+  title: Rainbow Updates
   type: Blog
   url: https://rainbowstandard.io/updates
 - group: commercial
-  title: ''
+  title: Rainbow Standard and Registry Fees
   type: Pricing
   url: https://docs.rainbowstandard.io/other/terms-and-contracts/rainbow-standard-and-registry-fees
 - group: commercial
@@ -91,7 +95,7 @@ common:
   type: Plans
   url: plans/riverse-plans-pricing.yml
 - group: commercial
-  title: ''
+  title: User Terms & Guidelines
   type: TermsOfService
   url: https://docs.rainbowstandard.io/other/terms-and-contracts
 - group: commercial
@@ -104,12 +108,12 @@ common:
   type: LLMsTxt
   url: llms/riverse-llms.txt
 - group: other
-  title: ''
+  title: Content Signals declaration in docs robots.txt
   type: ContentSignal
   url: https://docs.rainbowstandard.io/robots.txt
 - group: design
   href: https://artifacts.apis.io/riverse/vocabulary/riverse-vocabulary.yml
-  title: ''
+  title: Rainbow Standard Glossary
   type: Vocabulary
   url: vocabulary/riverse-vocabulary.yml
 - group: operate
@@ -118,7 +122,7 @@ common:
   type: ChangeLog
   url: changelog/riverse-changelog.yml
 - group: operate
-  title: ''
+  title: Rainbow Standard Rules version history
   type: ChangeLog
   url: https://docs.rainbowstandard.io/rainbow-standard-documents/rainbow-standard-rules/version-history
 - group: design
@@ -127,7 +131,7 @@ common:
   type: Lifecycle
   url: lifecycle/riverse-lifecycle.yml
 - group: operate
-  title: ''
+  title: Standard and methodology revision, discontinuation and archival policy
   type: Deprecation
   url: https://docs.rainbowstandard.io/rainbow-standard-documents/procedures-manual/standard-and-methodologies
 - group: design
@@ -136,7 +140,7 @@ common:
   type: Conformance
   url: conformance/riverse-conformance.yml
 - group: auth
-  title: ''
+  title: Governance & Integrity — KYC, AML, anti-bribery, COI, complaints and CSR policies
   type: Compliance
   url: https://docs.rainbowstandard.io/other/governance-and-integrity
 - group: auth
@@ -145,7 +149,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/riverse-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Registry incident and vulnerability reporting procedure
   type: Security
   url: https://docs.rainbowstandard.io/rainbow-standard-documents/procedures-manual/registry-requirements
 - group: auth
@@ -154,7 +158,7 @@ common:
   type: TrustCenter
   url: security/riverse-trust-center.yml
 - group: auth
-  title: ''
+  title: Administrative Oversight Record — published twice-yearly Registry IT audits
   type: Compliance
   url: https://docs.rainbowstandard.io/other/administrative-oversight
 - group: operate
@@ -195,25 +199,25 @@ plans:
 - name: Rainbow Plans Pricing
   plan_count: 4
   slug: riverse-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Rainbow Rate Limits
   slug: riverse-rate-limits
 score:
   band: thin
-  composite: 33.3
+  composite: 33.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.57
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 32.2
       weight: 0.15
     base: 31.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.31
+    uncapped: 33.73
   coverage:
     artifact_dirs: 14
     catalog_earned: 40.3
@@ -221,7 +225,7 @@ score:
     catalog_gap: 74.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
@@ -229,7 +233,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 55.4
     operational_transparency: 35.7
-  previous_composite: 33.4
+  previous_composite: 33.3
   provenance:
     conformance: first-party
   regulatory:
@@ -237,9 +241,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -29,28 +29,32 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Airgas provides industrial, medical, and specialty gases and related products. The Airgas online platform supports B2B ordering, account management, order tracking, digital proof of delivery, and supp
   name: Airgas
   slug: airgas
-artifact_total: 29
+artifact_total: 33
 common:
 - group: commercial
   href: https://artifacts.apis.io/airgas/plans/airgas-plans-pricing.yml
@@ -134,6 +138,10 @@ common:
   title: Airgas Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/airgas/refs/heads/main/vocabulary/airgas-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.airgas.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/airgas/terms/airgas-terms-of-service.yml
   title: ''
@@ -204,6 +212,15 @@ finops:
   slug: airgas-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/airgas.png
+integrations:
+- description: Parent company providing global gas supply chain integration.
+  name: Air Liquide
+- description: Integration with enterprise procurement systems for automated ordering.
+  name: E-Procurement Platforms
+- description: Supply chain integration with ERP systems for order management.
+  name: ERP Systems
+- description: Medical gas supply chain integration with hospital procurement systems.
+  name: Healthcare Systems
 json_schemas:
 - name: Account
   property_count: 8
@@ -240,7 +257,7 @@ overview: 'Airgas is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Airgas catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Airgas'' developer surface includes developer portal, getting-started guide, support, engineering blog, documentation, and 18 more developer resources.'
+  Airgas'' developer surface includes developer portal, getting-started guide, support, engineering blog, documentation, and 19 more developer resources.'
 plans:
 - name: Airgas Plans Pricing
   plan_count: 0
@@ -261,7 +278,7 @@ press:
 - date: ''
   title: Air Liquide continues on its successful trajectory in Q1 2026
   url: https://www.webdisclosure.com/press-release/air-liquide-epa-ai-growth-performance-and-record-investments-air-liquide-continues-on-its-successful-trajectory-in-q1-2026-w7jxGDiQpbI
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Airgas Rate Limits
@@ -280,18 +297,18 @@ rules:
   slug: airgas-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 31.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.29
+      contribution: 0.18
       facet: regulatory
       mean: 12.1
-      score: 10.2
+      score: 13.3
       weight: 0.15
     base: 31.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.04
+    uncapped: 31.51
   coverage:
     artifact_dirs: 24
     catalog_earned: 50.8
@@ -299,7 +316,7 @@ score:
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.5
   facets:
     access_clarity: 40.4
     contract_governance: 41.7
@@ -307,7 +324,7 @@ score:
     developer_ergonomics: 37.2
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 31.2
+  previous_composite: 31.0
   provenance:
     conformance: first-party
   regulatory:
@@ -315,9 +332,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

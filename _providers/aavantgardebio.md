@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -132,21 +136,21 @@ overview: 'AAVantgarde Bio is profiled on the [APIs.io](https://apis.io/) networ
 
 
   AAVantgarde Bio''s developer surface includes engineering blog and 11 more developer resources.'
-random_paper: 8
+random_paper: 24
 score:
   band: emerging
   composite: 14.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.35
+      contribution: 1.34
       facet: regulatory
       mean: 12.1
-      score: 21.1
+      score: 21.0
       weight: 0.15
     base: 13.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.4
+    uncapped: 14.38
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -178,9 +182,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -191,7 +195,7 @@ security:
 - kind: domain-security
   name: AAVantgarde Bio Domain Security
   slug: aavantgardebio-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: AAVantgarde Bio Vulnerability Disclosure
   slug: aavantgardebio-vulnerability-disclosure

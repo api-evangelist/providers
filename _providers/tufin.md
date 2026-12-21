@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -67,56 +71,159 @@ apis:
   baseurl_source: declared
   description: Policy compliance and risk analysis
   name: Tufin Compliance API
+  phrasing_intents:
+  - id: getRiskAnalysis
+    intent: Get risk analysis findings
+    question: What policy violations and cleanup tasks does risk analysis find?
+  phrasing_ops: 1
   slug: tufin-compliance-api
 - baseURL: https://{tos_host}/securetrack/api
   baseurl_source: declared
   description: Manage network devices and firewalls
   name: Tufin Devices API
+  phrasing_intents:
+  - id: getDevices
+    intent: List managed network devices
+    question: Which firewalls and routers are managed by SecureTrack?
+  - id: getDeviceById
+    intent: Get a managed device
+    question: What are the details of one specific firewall?
+  - id: updateDevice
+    intent: Update an offline device's configuration
+    question: How do I change the model or IP of a device I manage offline?
+  - id: getDeviceRevisions
+    intent: List a device's policy revisions
+    question: What policy revisions exist for a device?
+  - id: getRulesByDevice
+    intent: List a device's firewall rules
+    question: What firewall rules are configured on a device?
+  - id: getRuleByDeviceAndId
+    intent: Get one firewall rule
+    question: What does a specific rule on a device say?
+  - id: addOfflineDevice
+    intent: Add an offline device to management
+    question: How do I add a firewall I manage offline to SecureTrack?
+  phrasing_ops: 7
   slug: tufin-devices-api
 - baseURL: https://{tos_host}/securetrack/api
   baseurl_source: declared
   description: Network objects, services, and address groups
   name: Tufin Objects API
+  phrasing_intents:
+  - id: getNetworkObjects
+    intent: Search network objects
+    question: How do I find a host, range or group by name in SecureTrack?
+  - id: getServices
+    intent: Search service objects
+    question: Which service objects use a particular port?
+  phrasing_ops: 2
   slug: tufin-objects-api
 - baseURL: https://{tos_host}/securetrack/api
   baseurl_source: declared
   description: Device policy revisions and change history
   name: Tufin Revisions API
+  phrasing_intents:
+  - id: getDeviceRevisions
+    intent: List a device's policy revisions
+    question: What policy revisions have been applied to a firewall device?
+  phrasing_ops: 1
   slug: tufin-revisions-api
 - baseURL: https://{tos_host}/securetrack/api
   baseurl_source: declared
   description: Query and manage firewall rules and policies
   name: Tufin Rules API
+  phrasing_intents:
+  - id: getRulesByDevice
+    intent: List firewall rules on a device
+    question: What firewall rules are configured on a particular firewall device?
+  - id: getRuleByDeviceAndId
+    intent: Get one firewall rule
+    question: How do I look up a single firewall rule by its ID on a device?
+  phrasing_ops: 2
   slug: tufin-rules-api
 - baseURL: https://{tos_host}/securetrack/api
   baseurl_source: declared
   description: Workflow tasks and approvals
   name: Tufin Tasks API
+  phrasing_intents:
+  - id: getTicketTasks
+    intent: List workflow tasks on a ticket
+    question: What tasks are in progress on a given access request ticket?
+  - id: getTaskById
+    intent: Get one workflow task on a ticket
+    question: What is the status of a specific task on a ticket?
+  - id: updateTask
+    intent: Approve, reject or comment on a ticket task
+    question: How do I approve or reject a step in an access request workflow?
+  phrasing_ops: 3
   slug: tufin-tasks-api
 - baseURL: https://{tos_host}/securetrack/api
   baseurl_source: declared
   description: Create and manage security change tickets
   name: Tufin Tickets API
+  phrasing_intents:
+  - id: getTickets
+    intent: List security change tickets
+    question: Which firewall access requests are still open in SecureChange?
+  - id: createTicket
+    intent: Submit a security change ticket
+    question: How do I request a new firewall rule change through SecureChange?
+  - id: getTicketById
+    intent: Get a security change ticket
+    question: What are the details of one change ticket?
+  - id: updateTicket
+    intent: Update a security change ticket
+    question: Can I change the subject or workflow of an existing ticket?
+  - id: getTicketTasks
+    intent: List tasks on a change ticket
+    question: What approval steps are still outstanding on a ticket?
+  phrasing_ops: 5
   slug: tufin-tickets-api
 - baseURL: https://{tos_host}/securetrack/api
   baseurl_source: declared
   description: Network topology analysis and path queries
   name: Tufin Topology API
+  phrasing_intents:
+  - id: getTopologyPath
+    intent: Check whether traffic is allowed between endpoints
+    question: Is traffic from my web server allowed to reach the database?
+  - id: getTopologyPathImage
+    intent: Export a path visualization as a PNG
+    question: Can I get a PNG image of the path between two endpoints?
+  - id: getTopologyMap
+    intent: Get the full network topology map
+    question: What does my entire network topology look like?
+  phrasing_ops: 3
   slug: tufin-topology-api
 - baseURL: https://{tos_host}/securetrack/api
   baseurl_source: declared
   description: User and group management
   name: Tufin Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users in SecureChange
+    question: Which users are defined in SecureChange?
+  phrasing_ops: 1
   slug: tufin-users-api
 - baseURL: https://{tos_host}/securetrack/api
   baseurl_source: declared
   description: Workflow template definitions
   name: Tufin Workflow Definitions API
+  phrasing_intents:
+  - id: getWorkflowDefinitions
+    intent: List SecureChange workflow templates
+    question: Which workflow templates are configured in SecureChange?
+  phrasing_ops: 1
   slug: tufin-workflow-definitions-api
 - baseURL: https://{tos_host}/securetrack/api
   baseurl_source: declared
   description: Security zones and zone-to-zone matrix
   name: Tufin Zones API
+  phrasing_intents:
+  - id: getZones
+    intent: List security zones
+    question: What security zones are defined across my managed devices?
+  phrasing_ops: 1
   slug: tufin-zones-api
 artifact_total: 71
 collections:
@@ -210,7 +317,7 @@ common:
   url: finops/tufin-finops.yml
 - group: other
   href: https://artifacts.apis.io/tufin/capabilities/tufin-capability-edges.yml
-  title: ''
+  title: Tufin Business Capability Map
   type: CapabilityMap
   url: capabilities/tufin-capability-edges.yml
 - group: build
@@ -338,6 +445,10 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/tufin-ticket-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.tufin.com/partners
 - group: other
   href: https://artifacts.apis.io/tufin/privacy/tufin-privacy-policy.yml
   title: ''
@@ -446,12 +557,12 @@ overview: 'Tufin publishes 2 API contracts, indexed on the [APIs.io](https://api
   The Tufin catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tufin''s developer surface includes authentication, developer portal, support, documentation, engineering blog, getting-started guide, signup flow, and 27 more developer resources.'
+  Tufin''s developer surface includes authentication, developer portal, support, documentation, engineering blog, getting-started guide, signup flow, and 28 more developer resources.'
 plans:
 - name: Tufin Plans Pricing
   plan_count: 3
   slug: tufin-plans-pricing
-random_paper: 18
+random_paper: 30
 rate_limits:
 - limit_count: 1
   name: Tufin Rate Limits
@@ -482,14 +593,14 @@ rules:
   slug: tufin-securetrack-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.31
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 17.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -499,15 +610,15 @@ score:
       weight: 0.1
     base: 48.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.72
+    uncapped: 48.09
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 65.0
     catalog_earned_first_party: 12.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 48.9
     contract_governance: 27.3
@@ -515,7 +626,7 @@ score:
     developer_ergonomics: 67.4
     discoverability: 66.1
     operational_transparency: 9.5
-  previous_composite: 48.0
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     contracts:
@@ -528,9 +639,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

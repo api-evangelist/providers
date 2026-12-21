@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -58,17 +62,33 @@ apis:
   baseurl_source: declared
   description: The Account API from odilelabs-com — 1 operation(s) for account.
   name: odilelabs-com Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get my account and its lines
+    question: Which phone lines does my account have?
+  phrasing_ops: 1
   slug: odilelabs-com-account-api
 - baseURL: https://api.odilelabs.com/v1
   baseurl_source: declared
   description: The Lines API from odilelabs-com — 2 operation(s) for lines.
   name: odilelabs-com Lines API
+  phrasing_intents:
+  - id: listLines
+    intent: List my answering lines
+    question: Which answering lines do I have set up?
+  - id: setUpLine
+    intent: Set up an answering line
+    question: How do I get an answering line for my US business?
+  - id: getLine
+    intent: Get an answering line's status and number
+    question: Is my answering line live yet?
+  phrasing_ops: 3
   slug: odilelabs-com-lines-api
 artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/odilelabs-com/capabilities/odilelabs-com-capability-edges.yml
-  title: ''
+  title: odilelabs-com Business Capability Map
   type: CapabilityMap
   url: capabilities/odilelabs-com-capability-edges.yml
 - group: design
@@ -211,7 +231,7 @@ common:
   type: Eligibility
   url: eligibility/odilelabs-com-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://odilelabs.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
@@ -248,7 +268,7 @@ plans:
 - name: odilelabs-com Plans Pricing
   plan_count: 8
   slug: odilelabs-com-plans-pricing
-random_paper: 19
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -264,14 +284,14 @@ rules:
   slug: odilelabs-com-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 53.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.57
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 38.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -281,15 +301,15 @@ score:
       weight: 0.1
     base: 50.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.06
+    uncapped: 53.6
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 61.8
     catalog_earned_first_party: 12.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.5
   facets:
     access_clarity: 91.5
     contract_governance: 22.0
@@ -303,7 +323,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.9
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,9 +338,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -330,7 +350,7 @@ security:
 - kind: domain-security
   name: odilelabs-com Domain Security
   slug: odilelabs-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: odilelabs-com Vulnerability Disclosure
   slug: odilelabs-com-vulnerability-disclosure

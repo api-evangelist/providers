@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: hosted
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.7
-  scored_at: '2026-12-12'
+  score: 57.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 3
@@ -739,7 +743,7 @@ common:
   url: finops/prisma-finops.yml
 - group: other
   href: https://artifacts.apis.io/prisma/capabilities/prisma-capability-edges.yml
-  title: ''
+  title: Prisma Business Capability Map
   type: CapabilityMap
   url: capabilities/prisma-capability-edges.yml
 - group: auth
@@ -773,62 +777,62 @@ common:
   url: https://www.postman.com/kinlaneapi/prisma/overview
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-accelerate-query-and-invalidate-workflow.yml
-  title: ''
+  title: Prisma Accelerate Cached Query then Invalidate
   type: Arazzo
   url: arazzo/prisma-accelerate-query-and-invalidate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-client-list-and-count-records-workflow.yml
-  title: ''
+  title: Prisma Client List and Count Records
   type: Arazzo
   url: arazzo/prisma-client-list-and-count-records-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-client-upsert-record-workflow.yml
-  title: ''
+  title: Prisma Client Upsert a Record
   type: Arazzo
   url: arazzo/prisma-client-upsert-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-optimize-record-and-analyze-workflow.yml
-  title: ''
+  title: Prisma Optimize Record and Analyze a Session
   type: Arazzo
   url: arazzo/prisma-optimize-record-and-analyze-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-platform-bootstrap-environment-workflow.yml
-  title: ''
+  title: Prisma Data Platform Bootstrap a Project Environment
   type: Arazzo
   url: arazzo/prisma-platform-bootstrap-environment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-platform-rotate-api-key-workflow.yml
-  title: ''
+  title: Prisma Data Platform Rotate an Environment API Key
   type: Arazzo
   url: arazzo/prisma-platform-rotate-api-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-postgres-add-database-to-project-workflow.yml
-  title: ''
+  title: Prisma Postgres Add a Database to a Project
   type: Arazzo
   url: arazzo/prisma-postgres-add-database-to-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-postgres-backup-and-restore-workflow.yml
-  title: ''
+  title: Prisma Postgres Backup and Restore
   type: Arazzo
   url: arazzo/prisma-postgres-backup-and-restore-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-postgres-find-and-delete-project-workflow.yml
-  title: ''
+  title: Prisma Postgres Find and Delete a Project
   type: Arazzo
   url: arazzo/prisma-postgres-find-and-delete-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-postgres-provision-project-workflow.yml
-  title: ''
+  title: Prisma Postgres Provision a Project
   type: Arazzo
   url: arazzo/prisma-postgres-provision-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-postgres-rotate-connection-workflow.yml
-  title: ''
+  title: Prisma Postgres Rotate a Database Connection String
   type: Arazzo
   url: arazzo/prisma-postgres-rotate-connection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/prisma/arazzo/prisma-pulse-named-stream-resume-workflow.yml
-  title: ''
+  title: Prisma Pulse Create and Resume a Named Stream
   type: Arazzo
   url: arazzo/prisma-pulse-named-stream-resume-workflow.yml
 - group: company
@@ -942,12 +946,16 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/prisma-query-recommendation-schema.json
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.prisma.io/partners
+- group: agent
+  title: MCP server (provider repository)
   type: MCPServer
   url: https://github.com/prisma/mcp
 - group: agent
-  title: ''
+  title: Agent Skills (provider repository)
   type: AgentSkill
   url: https://github.com/prisma/skills
 - group: build
@@ -1125,27 +1133,27 @@ common:
   type: DataLicense
   url: data-license/prisma-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/prisma/cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/prisma/prisma-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/prisma/codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/prisma/prisma-ai-test
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.prisma.io/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://prisma.io/.well-known/agent-skills/index.json
 created: '2024-01-01'
@@ -1367,7 +1375,7 @@ overview: 'Prisma publishes 7 API contracts, indexed on the [APIs.io](https://ap
   The Prisma catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Prisma''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, pricing, and 83 more developer resources.'
+  Prisma''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, pricing, and 84 more developer resources.'
 plans:
 - name: Prisma Plans Pricing
   plan_count: 5
@@ -1375,7 +1383,7 @@ plans:
 - name: Prisma Price Estimates
   plan_count: 0
   slug: prisma-price-estimates
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Prisma Rate Limits
@@ -1399,14 +1407,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 76.3
+  composite: 76.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1414,9 +1422,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 69.2
+    base: 69.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.32
+    uncapped: 76.52
   coverage:
     artifact_dirs: 50
     catalog_earned: 59.3
@@ -1424,11 +1432,11 @@ score:
     catalog_gap: 55.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 28.0
-    contract_quality: 68.6
+    contract_quality: 68.9
     developer_ergonomics: 89.5
     discoverability: 73.3
     operational_transparency: 42.9
@@ -1453,9 +1461,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

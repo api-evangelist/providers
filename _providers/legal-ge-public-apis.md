@@ -20,33 +20,37 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-12-12'
+  score: 55.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -105,11 +109,11 @@ common:
   type: AgenticAccess
   url: agentic-access/legal-ge-public-apis-agentic-access.yml
 - group: docs
-  title: ''
+  title: llms.txt agent contract
   type: Documentation
   url: https://legal.ge/llms.txt
 - group: docs
-  title: ''
+  title: OpenAPI 3.1 specification
   type: APIReference
   url: https://legal.ge/api/openapi.json
 - group: build
@@ -121,11 +125,11 @@ common:
   type: Support
   url: https://legal.ge/en/contact
 - group: company
-  title: ''
+  title: Legal and economic news
   type: Blog
   url: https://legal.ge/en/news
 - group: commercial
-  title: ''
+  title: Platform pricing (the API itself is free and keyless)
   type: Pricing
   url: https://legal.ge/en/pricing
 - group: start
@@ -215,7 +219,7 @@ common:
   type: Overlay
   url: overlays/legal-ge-public-apis-openapi-overlay.yaml
 - group: other
-  title: ''
+  title: Provider-published APIs.json 0.19 index
   type: APIsJSON
   url: https://legal.ge/apis.json
 - group: commercial
@@ -273,7 +277,7 @@ plans:
 - name: legal.ge Public APIs Plans Pricing
   plan_count: 10
   slug: legal-ge-public-apis-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: legal.ge Public APIs Rate Limits
@@ -293,14 +297,14 @@ rules:
   slug: legal-ge-public-apis-rules
 score:
   band: developing
-  composite: 52.6
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -310,7 +314,7 @@ score:
       weight: 0.1
     base: 52.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.64
+    uncapped: 53.15
   coverage:
     artifact_dirs: 36
     catalog_earned: 63.5
@@ -326,7 +330,7 @@ score:
     developer_ergonomics: 36.6
     discoverability: 73.3
     operational_transparency: 33.3
-  previous_composite: 52.1
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -342,9 +346,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bound
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-12-12'
+  score: 31.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -176,11 +180,6 @@ apis:
   slug: xcel-energy-time-api
 - baseURL: https://api.xcelenergy.com
   baseurl_source: declared
-  description: Logical metered points that produce energy usage data for a service.
-  name: Xcel Energy UsagePoint API
-  slug: xcel-energy-usagepoint-api
-- baseURL: https://api.xcelenergy.com
-  baseurl_source: declared
   description: Demand Response programs and load control events.
   name: Xcel Energy Demand Response API
   slug: xcel-energy-demand-response-api
@@ -194,12 +193,17 @@ apis:
   description: Operational status, op-time, and event indicators for a device.
   name: Xcel Energy Device Status API
   slug: xcel-energy-device-status-api
-- baseURL: https://api.xcelenergy.com
+- baseURL: https://api.xcelenergy.com/DataCustodian/espi/1_1/resource
   baseurl_source: declared
   description: Operational status of the Green Button Connect My Data service.
   name: Xcel Energy Service Status API
   slug: xcel-energy-service-status-api
-artifact_total: 95
+- baseURL: https://api.xcelenergy.com/DataCustodian/espi/1_1/resource
+  baseurl_source: declared
+  description: Logical metered points that produce energy usage data for a service.
+  name: Xcel Energy Usage Point API
+  slug: xcel-energy-usagepoint-api
+artifact_total: 150
 collections:
 - collection_type: open
   name: Xcel Energy Green Button Connect My Data ApplicationInformation API
@@ -289,6 +293,65 @@ collections:
   name: Xcel Energy Green Button Connect My Data ApplicationInformation UsagePoint API
   slug: open-xcel-energy-usagepoint-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/xcel-energy/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/xcel-energy/rules/xcel-energy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/xcel-energy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/xcel-energy/json-ld/xcel-energy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/xcel-energy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/xcel-energy/vocabulary/xcel-energy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/xcel-energy-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/xcel-energy/data-model/xcel-energy-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/xcel-energy-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/xcel-energy/errors/xcel-energy-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/xcel-energy-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/xcel-energy/conformance/xcel-energy-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/xcel-energy-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/xcel-energy/well-known/xcel-energy-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/xcel-energy-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/xcel-energy/hosts/xcel-energy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/xcel-energy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/xcel-energy/integrations/xcel-energy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/xcel-energy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/xcel-energy/vendors/xcel-energy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/xcel-energy-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer-apim.aws.xcelenergy.com/setup-navigation
 - group: commercial
   href: https://artifacts.apis.io/xcel-energy/plans/xcel-energy-plans-pricing.yml
   title: ''
@@ -352,14 +415,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://developer-apim.aws.xcelenergy.com/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.xcelenergy.com/privacy_policy
-- group: operate
-  title: ''
-  type: Support
-  url: https://www.xcelenergy.com/contact_us
 - group: company
   title: ''
   type: LinkedIn
@@ -422,6 +477,165 @@ integrations:
   name: ENERGY STAR Portfolio Manager
 - description: Authorization framework used for customer-consented access to Green Button Connect My Data.
   name: OAuth 2.0
+json_schemas:
+- name: ApplicationInformation
+  property_count: 22
+  slug: xcel-energy-application-information
+- name: AuthorizationFeed
+  property_count: 5
+  slug: xcel-energy-authorization-feed
+- name: Authorization
+  property_count: 26
+  slug: xcel-energy-authorization
+- name: BatchFeed
+  property_count: 5
+  slug: xcel-energy-batch-feed
+- name: Configuration
+  property_count: 4
+  slug: xcel-energy-configuration
+- name: CustomerAccountFeed
+  property_count: 5
+  slug: xcel-energy-customer-account-feed
+- name: CustomerAgreementFeed
+  property_count: 5
+  slug: xcel-energy-customer-agreement-feed
+- name: CustomerFeed
+  property_count: 5
+  slug: xcel-energy-customer-feed
+- name: DemandResponseProgramList
+  property_count: 4
+  slug: xcel-energy-demand-response-program-list
+- name: DemandResponseProgram
+  property_count: 9
+  slug: xcel-energy-demand-response-program
+- name: DERControlList
+  property_count: 4
+  slug: xcel-energy-dercontrol-list
+- name: DERList
+  property_count: 4
+  slug: xcel-energy-derlist
+- name: DERProgramList
+  property_count: 4
+  slug: xcel-energy-derprogram-list
+- name: DERProgram
+  property_count: 9
+  slug: xcel-energy-derprogram
+- name: DeviceCapability
+  property_count: 11
+  slug: xcel-energy-device-capability
+- name: DeviceInformation
+  property_count: 9
+  slug: xcel-energy-device-information
+- name: DeviceStatus
+  property_count: 5
+  slug: xcel-energy-device-status
+- name: ElectricPowerQualitySummaryFeed
+  property_count: 5
+  slug: xcel-energy-electric-power-quality-summary-feed
+- name: ElectricPowerQualitySummary
+  property_count: 20
+  slug: xcel-energy-electric-power-quality-summary
+- name: ElectricPowerUsageSummaryFeed
+  property_count: 5
+  slug: xcel-energy-electric-power-usage-summary-feed
+- name: ElectricPowerUsageSummary
+  property_count: 16
+  slug: xcel-energy-electric-power-usage-summary
+- name: EndDeviceControlList
+  property_count: 4
+  slug: xcel-energy-end-device-control-list
+- name: EndDeviceList
+  property_count: 4
+  slug: xcel-energy-end-device-list
+- name: EndDevice
+  property_count: 14
+  slug: xcel-energy-end-device
+- name: FunctionSetAssignmentsList
+  property_count: 4
+  slug: xcel-energy-function-set-assignments-list
+- name: IntervalBlockFeed
+  property_count: 5
+  slug: xcel-energy-interval-block-feed
+- name: IntervalBlock
+  property_count: 8
+  slug: xcel-energy-interval-block
+- name: LocalTimeParameters
+  property_count: 10
+  slug: xcel-energy-local-time-parameters
+- name: LogEventList
+  property_count: 4
+  slug: xcel-energy-log-event-list
+- name: MessagingProgramList
+  property_count: 4
+  slug: xcel-energy-messaging-program-list
+- name: MeterReadingFeed
+  property_count: 5
+  slug: xcel-energy-meter-reading-feed
+- name: MeterReadingList
+  property_count: 4
+  slug: xcel-energy-meter-reading-list
+- name: MeterReading
+  property_count: 8
+  slug: xcel-energy-meter-reading
+- name: MirrorMeterReading
+  property_count: 7
+  slug: xcel-energy-mirror-meter-reading
+- name: MirrorUsagePointList
+  property_count: 4
+  slug: xcel-energy-mirror-usage-point-list
+- name: MirrorUsagePoint
+  property_count: 11
+  slug: xcel-energy-mirror-usage-point
+- name: PowerStatus
+  property_count: 7
+  slug: xcel-energy-power-status
+- name: ReadingList
+  property_count: 4
+  slug: xcel-energy-reading-list
+- name: ReadingType
+  property_count: 21
+  slug: xcel-energy-reading-type
+- name: Registration
+  property_count: 3
+  slug: xcel-energy-registration
+- name: Response
+  property_count: 4
+  slug: xcel-energy-response
+- name: ResponseSetList
+  property_count: 4
+  slug: xcel-energy-response-set-list
+- name: SelfDevice
+  property_count: 14
+  slug: xcel-energy-self-device
+- name: ServiceStatus
+  property_count: 1
+  slug: xcel-energy-service-status
+- name: SubscriptionList
+  property_count: 4
+  slug: xcel-energy-subscription-list
+- name: Subscription
+  property_count: 6
+  slug: xcel-energy-subscription
+- name: Time
+  property_count: 8
+  slug: xcel-energy-time
+- name: UsagePoint_2
+  property_count: 8
+  slug: xcel-energy-usage-point-2
+- name: UsagePointFeed
+  property_count: 5
+  slug: xcel-energy-usage-point-feed
+- name: UsagePointList
+  property_count: 4
+  slug: xcel-energy-usage-point-list
+- name: UsagePoint
+  property_count: 10
+  slug: xcel-energy-usage-point
+jsonld:
+- class_count: 8
+  name: Xcel Energy Context
+  property_count: 25
+  slug: xcel-energy-context
 layout: provider
 modified: '2026-05-19'
 name: Xcel Energy
@@ -430,10 +644,10 @@ network: true
 overview: 'Xcel Energy is listed with 29 APIs on the [APIs.io](https://apis.io/) network, including ApplicationInformation API, Authorization API, Batch API, and 26 more. Tagged areas include Electric Utility, Energy, Energy Data, Green Button, and Natural Gas.
 
 
-  The Xcel Energy catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Xcel Energy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Xcel Energy''s developer surface includes authentication, developer portal, signup flow, support, YouTube channel, and 15 more developer resources.'
+  Xcel Energy''s developer surface includes getting-started guide, authentication, developer portal, signup flow, YouTube channel, and 25 more developer resources.'
 plans:
 - name: Xcel Energy Plans Pricing
   plan_count: 1
@@ -467,10 +681,10 @@ rules:
   name: Xcel Energy API Rules
   rule_count: 65
   severity_counts:
-    error: 53
+    error: 55
     hint: 0
     info: 4
-    warn: 8
+    warn: 6
   slug: xcel-energy-rules
 scopes:
 - name: Xcel Energy Scopes
@@ -479,14 +693,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 16.7
+  composite: 24.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.85
+      contribution: 0.9
       facet: regulatory
       mean: 13.2
-      score: 18.9
+      score: 19.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -494,22 +708,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 16.59
+    base: 23.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.74
+    uncapped: 24.17
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 48.5
+    artifact_dirs: 34
+    catalog_earned: 69.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.5
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.5
   facets:
     access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 20.0
-    developer_ergonomics: 0.0
+    contract_governance: 22.0
+    contract_quality: 34.8
+    developer_ergonomics: 13.4
     discoverability: 78.6
     operational_transparency: 9.5
   jurisdiction:
@@ -522,20 +736,23 @@ score:
   previous_composite: 16.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 31
       marker_coverage: 100.0
       total: 31
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 18.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 19.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -548,7 +765,15 @@ security:
 - kind: domain-security
   name: Xcel Energy Domain Security
   slug: xcel-energy-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: xcel-energy-manage-subscription
+  slug: xcel-energy-manage-subscription
+- name: xcel-energy-mirror-usage-point-workflow
+  slug: xcel-energy-mirror-usage-point-workflow
+- name: xcel-energy-response-acknowledge
+  slug: xcel-energy-response-acknowledge
 slug: xcel-energy
 solutions:
 - description: Residential energy usage, billing, and program enrollment across electricity and natural gas service.

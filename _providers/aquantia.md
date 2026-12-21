@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Marvell Technology
   type: ParentCompany
   url: https://apis.io/providers/marvell-technology/
 - group: build

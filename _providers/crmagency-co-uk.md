@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/crmagency-co-uk/capabilities/crmagency-co-uk-capability-edges.yml
-  title: ''
+  title: CRM Agency Business Capability Map
   type: CapabilityMap
   url: capabilities/crmagency-co-uk-capability-edges.yml
 - group: agent
@@ -154,7 +154,7 @@ overview: 'CRM Agency publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   CRM Agency''s developer surface includes authentication, documentation, and 20 more developer resources.'
-random_paper: 21
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 89

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 21.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Provides access to HostingBrain market intelligence data and pricing information.
@@ -155,21 +159,21 @@ plans:
 - name: HostingBrain Plans Pricing
   plan_count: 5
   slug: hostingbrain-ai-plans-pricing
-random_paper: 23
+random_paper: 15
 score:
   band: thin
-  composite: 28.0
+  composite: 27.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.52
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 25.2
       weight: 0.15
     base: 26.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.95
+    uncapped: 27.91
   coverage:
     artifact_dirs: 11
     catalog_earned: 44.0
@@ -196,7 +200,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.1
+  previous_composite: 28.0
   provenance:
     mcp: unknown
   regulatory:
@@ -204,9 +208,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

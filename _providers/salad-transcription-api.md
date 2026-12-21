@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL_template: http://{{api url}}
@@ -95,39 +99,39 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/salad-technologies
 - group: build
-  title: ''
+  title: Postman Workspace
   type: PostmanWorkspace
   url: https://www.postman.com/salad-apis/salad/overview
 - group: commercial
-  title: ''
+  title: Salad GPU Cloud Pricing | Rent GPUs from $0.02/hr
   type: Pricing
   url: https://salad.com/pricing
 - group: company
-  title: ''
+  title: Salad GPU Cloud Pricing | Rent GPUs from $0.02/hr
   type: About
   url: https://salad.com/pricing
 - group: company
-  title: ''
+  title: Blog - SaladCloud Blog
   type: Blog
   url: https://blog.salad.com/
 - group: auth
-  title: ''
+  title: Security | Salad
   type: Security
   url: https://salad.com/security
 - group: commercial
-  title: ''
+  title: Privacy
   type: PrivacyPolicy
   url: https://salad.com/privacy
 - group: commercial
-  title: ''
+  title: Terms | Salad
   type: TermsOfService
   url: https://salad.com/terms
 - group: operate
-  title: ''
+  title: Press About Salad
   type: PressReleases
   url: https://salad.com/press
 - group: auth
-  title: ''
+  title: Trust Center - Salad
   type: Trust
   url: https://trust.salad.com/
 - group: other
@@ -187,7 +191,7 @@ plans:
 - name: Salad Transcription API Plans Pricing
   plan_count: 3
   slug: salad-transcription-api-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Salad Transcription API Rate Limits
@@ -217,15 +221,15 @@ rules:
     warn: 2
   slug: salad-transcription-api-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 39.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.74
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 26.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -235,7 +239,7 @@ score:
       weight: 0.1
     base: 38.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.15
+    uncapped: 39.63
   coverage:
     artifact_dirs: 20
     catalog_earned: 63.4
@@ -243,7 +247,7 @@ score:
     catalog_gap: 51.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.5
   facets:
     access_clarity: 46.8
     contract_governance: 27.3
@@ -251,7 +255,7 @@ score:
     developer_ergonomics: 16.3
     discoverability: 58.9
     operational_transparency: 21.4
-  previous_composite: 39.2
+  previous_composite: 39.1
   provenance:
     contracts:
       callable: 0.0
@@ -263,9 +267,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

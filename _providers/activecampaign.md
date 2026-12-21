@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 188
   human_in_the_loop: 3
@@ -1397,7 +1401,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/activecampaign/capabilities/activecampaign-capability-edges.yml
-  title: ''
+  title: ActiveCampaign Business Capability Map
   type: CapabilityMap
   url: capabilities/activecampaign-capability-edges.yml
 - group: design
@@ -1517,7 +1521,7 @@ common:
   url: https://www.activecampaign.com/signup/
 - group: other
   href: https://artifacts.apis.io/activecampaign/a2a/activecampaign-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/activecampaign-a2a.yml
 - group: agent
@@ -1537,107 +1541,107 @@ common:
   url: authentication/activecampaign-authentication.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-account-add-contact-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Account and Associate a Contact
   type: Arazzo
   url: arazzo/activecampaign-create-account-add-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-account-add-note-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Account and Add a Note
   type: Arazzo
   url: arazzo/activecampaign-create-account-add-note-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-contact-add-to-automation-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Contact and Enroll in Automation
   type: Arazzo
   url: arazzo/activecampaign-create-contact-add-to-automation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-contact-add-to-list-tag-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Contact, Subscribe to List, and Tag
   type: Arazzo
   url: arazzo/activecampaign-create-contact-add-to-list-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-contact-associate-account-by-name-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Contact and Associate to an Account by Name
   type: Arazzo
   url: arazzo/activecampaign-create-contact-associate-account-by-name-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-contact-set-custom-field-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Contact and Set Custom Field Value
   type: Arazzo
   url: arazzo/activecampaign-create-contact-set-custom-field-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-custom-field-set-on-contact-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Contact Custom Field and Set Its Value
   type: Arazzo
   url: arazzo/activecampaign-create-custom-field-set-on-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-deal-add-note-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Deal and Add a Note
   type: Arazzo
   url: arazzo/activecampaign-create-deal-add-note-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-deal-add-task-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Deal and Schedule a Task
   type: Arazzo
   url: arazzo/activecampaign-create-deal-add-task-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-deal-for-contact-by-email-workflow.yml
-  title: ''
+  title: ActiveCampaign Find Contact by Email and Create a Deal
   type: Arazzo
   url: arazzo/activecampaign-create-deal-for-contact-by-email-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-deal-set-custom-field-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Deal and Set Custom Field Value
   type: Arazzo
   url: arazzo/activecampaign-create-deal-set-custom-field-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-list-add-contact-workflow.yml
-  title: ''
+  title: ActiveCampaign Create List and Subscribe a Contact
   type: Arazzo
   url: arazzo/activecampaign-create-list-add-contact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-create-pipeline-stage-deal-workflow.yml
-  title: ''
+  title: ActiveCampaign Create Pipeline, Stage, and First Deal
   type: Arazzo
   url: arazzo/activecampaign-create-pipeline-stage-deal-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-enroll-contact-in-automation-by-name-workflow.yml
-  title: ''
+  title: ActiveCampaign Resolve Automation by Name and Enroll Contact
   type: Arazzo
   url: arazzo/activecampaign-enroll-contact-in-automation-by-name-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-find-deal-add-note-workflow.yml
-  title: ''
+  title: ActiveCampaign Find a Deal by Title and Add a Note
   type: Arazzo
   url: arazzo/activecampaign-find-deal-add-note-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-find-or-create-contact-tag-workflow.yml
-  title: ''
+  title: ActiveCampaign Find or Create Contact, Then Tag
   type: Arazzo
   url: arazzo/activecampaign-find-or-create-contact-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-find-or-create-tag-and-apply-workflow.yml
-  title: ''
+  title: ActiveCampaign Find or Create Tag, Then Apply to Contact
   type: Arazzo
   url: arazzo/activecampaign-find-or-create-tag-and-apply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-subscribe-contact-to-list-by-name-workflow.yml
-  title: ''
+  title: ActiveCampaign Subscribe Contact to a List Resolved by Name
   type: Arazzo
   url: arazzo/activecampaign-subscribe-contact-to-list-by-name-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-sync-contact-add-to-list-workflow.yml
-  title: ''
+  title: ActiveCampaign Sync Contact and Subscribe to List
   type: Arazzo
   url: arazzo/activecampaign-sync-contact-add-to-list-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-sync-contact-set-custom-field-tag-workflow.yml
-  title: ''
+  title: ActiveCampaign Sync Contact, Set Custom Field, and Tag
   type: Arazzo
   url: arazzo/activecampaign-sync-contact-set-custom-field-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/arazzo/activecampaign-tag-contact-and-enroll-automation-workflow.yml
-  title: ''
+  title: ActiveCampaign Tag a Contact and Enroll in Automation
   type: Arazzo
   url: arazzo/activecampaign-tag-contact-and-enroll-automation-workflow.yml
 - group: company
@@ -1709,11 +1713,11 @@ common:
   url: json-ld/activecampaign-sms-context.jsonld
 - group: agent
   href: https://artifacts.apis.io/activecampaign/mcp/activecampaign-mcp.yml
-  title: ''
+  title: ActiveCampaign Remote MCP Server
   type: MCPServer
   url: mcp/activecampaign-mcp.yml
 - group: agent
-  title: ''
+  title: ActiveCampaign Plugin for Claude
   type: AgentSkills
   url: https://github.com/ActiveCampaign/activecampaign-plugin
 - group: agent
@@ -1722,137 +1726,137 @@ common:
   url: https://developers.activecampaign.com/llms.txt
 - group: agent
   href: https://artifacts.apis.io/activecampaign/well-known/activecampaign-well-known.yml
-  title: ''
+  title: Well-Known Discovery Probe
   type: WellKnown
   url: well-known/activecampaign-well-known.yml
 - group: other
-  title: ''
+  title: RFC 9727 API Catalog
   type: APICatalog
   url: https://developers.activecampaign.com/.well-known/api-catalog
 - group: build
   href: https://artifacts.apis.io/activecampaign/mcp/activecampaign-tool-crosswalk.yml
-  title: ''
+  title: MCP Tool to REST Operation Crosswalk
   type: ToolCrosswalk
   url: mcp/activecampaign-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/activecampaign/llms/activecampaign-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/activecampaign-llms.txt
 - group: build
   href: https://artifacts.apis.io/activecampaign/packages/activecampaign-packages.yml
-  title: ''
+  title: Client Libraries
   type: Packages
   url: packages/activecampaign-packages.yml
 - group: build
   href: https://artifacts.apis.io/activecampaign/packages/activecampaign-packages.yml
-  title: ''
+  title: SDKs
   type: SDKs
   url: packages/activecampaign-packages.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/conformance/activecampaign-conformance.yml
-  title: ''
+  title: Standards Conformance
   type: Conformance
   url: conformance/activecampaign-conformance.yml
 - group: auth
-  title: ''
+  title: Security and Compliance
   type: Compliance
   url: https://www.activecampaign.com/security
 - group: auth
-  title: ''
+  title: Security Page
   type: TrustCenter
   url: https://www.activecampaign.com/security
 - group: design
   href: https://artifacts.apis.io/activecampaign/errors/activecampaign-problem-types.yml
-  title: ''
+  title: Error Catalog
   type: ErrorCatalog
   url: errors/activecampaign-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/lifecycle/activecampaign-lifecycle.yml
-  title: ''
+  title: API Lifecycle
   type: Lifecycle
   url: lifecycle/activecampaign-lifecycle.yml
 - group: start
   href: https://artifacts.apis.io/activecampaign/sandbox/activecampaign-sandbox.yml
-  title: ''
+  title: Developer Sandbox
   type: Sandbox
   url: sandbox/activecampaign-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/conventions/activecampaign-conventions.yml
-  title: ''
+  title: API Conventions
   type: Conventions
   url: conventions/activecampaign-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/activecampaign/changelog/activecampaign-changelog.yml
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: changelog/activecampaign-changelog.yml
 - group: design
   href: https://artifacts.apis.io/activecampaign/data-model/activecampaign-data-model.yml
-  title: ''
+  title: Data Model
   type: DataModel
   url: data-model/activecampaign-data-model.yml
 - group: commercial
   href: https://artifacts.apis.io/activecampaign/plans/activecampaign-plans-pricing.yml
-  title: ''
+  title: Plans and Pricing
   type: Plans
   url: plans/activecampaign-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/activecampaign/rate-limits/activecampaign-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/activecampaign-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/activecampaign/finops/activecampaign-finops.yml
-  title: ''
+  title: FinOps
   type: FinOps
   url: finops/activecampaign-finops.yml
 - group: agent
   href: https://artifacts.apis.io/activecampaign/skills/_index.yml
-  title: ''
+  title: Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: auth
   href: https://artifacts.apis.io/activecampaign/security/activecampaign-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability Disclosure
   type: VulnerabilityDisclosure
   url: security/activecampaign-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Security Disclosure Program
   type: Security
   url: https://hackerone.com/activecampaign
 - group: design
   href: https://artifacts.apis.io/activecampaign/asyncapi/activecampaign-webhooks-asyncapi.yml
-  title: ''
+  title: Webhooks
   type: Webhooks
   url: asyncapi/activecampaign-webhooks-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/activecampaign/asyncapi/activecampaign-webhooks-asyncapi.yml
-  title: ''
+  title: Webhooks AsyncAPI
   type: AsyncAPI
   url: asyncapi/activecampaign-webhooks-asyncapi.yml
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.activecampaign.com/legal/terms-of-service
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.activecampaign.com/privacy-policy
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://developers.activecampaign.com/reference/overview
 - group: start
-  title: ''
+  title: Developer Portal
   type: DeveloperPortal
   url: https://developers.activecampaign.com/
 - group: build
-  title: ''
+  title: Postman Workspace
   type: Postman
   url: https://www.postman.com/acdevrel/activecampaign-developer-relations/overview
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://developers.activecampaign.com/reference/overview
 - group: commercial
@@ -1886,15 +1890,15 @@ common:
   type: DataLicense
   url: data-license/activecampaign-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/activecampaign/activecampaign-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://activecampaign.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.activecampaign.com/.well-known/agent-skills/index.json
 created: '2025-02-17'
@@ -2309,7 +2313,7 @@ plans:
 - name: ActiveCampaign Price Estimates
   plan_count: 0
   slug: activecampaign-price-estimates
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 2
   name: ActiveCampaign Rate Limits
@@ -2363,14 +2367,14 @@ rules:
   slug: activecampaign-spectral-rules
 score:
   band: exemplar
-  composite: 80.7
+  composite: 80.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -2378,9 +2382,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 73.39
+    base: 73.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.72
+    uncapped: 80.79
   coverage:
     artifact_dirs: 50
     catalog_earned: 92.0
@@ -2388,11 +2392,11 @@ score:
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 57.7
+    contract_quality: 57.8
     developer_ergonomics: 88.4
     discoverability: 85.0
     operational_transparency: 69.0
@@ -2401,7 +2405,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 81.1
+  previous_composite: 80.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2423,9 +2427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

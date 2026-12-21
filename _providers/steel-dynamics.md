@@ -6,7 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
-  - '{''url'': ''https://www.steel-dynamics.com'', ''status'': 301, ''note'': ''declared website redirects to https://expireddomains.com/domain/steel-dynamics.com?utm_source=redi — a different registrable domain (steel-dynamics.com -> expireddomains.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -27,25 +27,34 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: auth
+  href: https://artifacts.apis.io/steel-dynamics/security/steel-dynamics-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/steel-dynamics-domain-security.yml
 - group: company
   title: ''
   type: LinkedIn
@@ -95,7 +104,7 @@ overview: 'Steel Dynamics is profiled on the [APIs.io](https://apis.io/) network
   The Steel Dynamics catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Steel Dynamics'' developer surface includes engineering blog and 6 more developer resources.'
+  Steel Dynamics'' developer surface includes engineering blog and 7 more developer resources.'
 press:
 - date: ''
   title: Steel Dynamics, Inc.
@@ -112,29 +121,29 @@ press:
 - date: ''
   title: Steel Dynamics schedules first-quarter earnings call and ...
   url: https://www.sahmcapital.com/news/content/steel-dynamics-schedules-first-quarter-earnings-call-and-webcast-2026-04-09
-random_paper: 14
+random_paper: 2
 score:
   band: minimal
-  composite: 8.7
+  composite: 9.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     base: 10.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.74
+    uncapped: 9.04
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
@@ -149,28 +158,27 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
-  previous_composite: 8.8
+  previous_composite: 8.7
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/steel-dynamics/steel-dynamics-2026-06-20T194541.png
+security:
+- kind: domain-security
+  name: Steel Dynamics Domain Security
+  slug: steel-dynamics-domain-security
+  summary_line: TLSv1.3 · HSTS
 slug: steel-dynamics
 tags:
 - Steel

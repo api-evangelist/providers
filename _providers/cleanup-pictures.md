@@ -28,26 +28,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.5
-  scored_at: '2026-12-12'
+  score: 18.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -74,6 +78,36 @@ collections:
   name: Cleanup.pictures API (ClipDrop)
   slug: open-cleanup-pictures
 common:
+- group: design
+  href: https://artifacts.apis.io/cleanup-pictures/rules/cleanup-pictures-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cleanup-pictures-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cleanup-pictures/vocabulary/cleanup-pictures-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cleanup-pictures-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cleanup-pictures/errors/cleanup-pictures-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cleanup-pictures-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cleanup-pictures/conformance/cleanup-pictures-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cleanup-pictures-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cleanup-pictures/hosts/cleanup-pictures-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/cleanup-pictures-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cleanup-pictures/vendors/cleanup-pictures-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/cleanup-pictures-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -120,12 +154,32 @@ common:
   title: ''
   type: FinOps
   url: finops/cleanup-pictures-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cleanup.pictures/integrations
 - group: agent
   title: ''
   type: LlmsText
   url: https://cleanup.pictures/llms.txt
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://cleanup.pictures/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://cleanup.pictures/privacy
+coverage:
+  checked: '2026-12-19'
+  detail: Documentation pages exist but no OpenAPI or other machine-readable contract was found.
+  evidence:
+  - status: 200
+    url: https://clipdrop.co/apis/docs/cleanup
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-08'
-description: Cleanup.pictures provides AI-powered photo cleanup, object and watermark removal via inpainting. The public API is hosted on the ClipDrop platform (now Jasper.ai) at https://clipdrop-api.co/cleanup/v1, billed at 1 credit per successful call.
+description: Cleanup.pictures offers an AI-driven image editing service that removes unwanted objects, people, text, watermarks, and defects from photos. Users can upload an image and optionally a mask, then the platform performs inpainting to produce a clean result. The service is accessible via a public REST API hosted on the ClipDrop (Jasper.ai) platform at https://clipdrop-api.co/cleanup/v1, where each successful call consumes one credit. It supports both free and freemium plans, providing developers with a simple endpoint for integrating high‑quality background removal and object erasure into applications such as e‑commerce, real‑estate listings, and creative workflows.
 finops:
 - has_sources: true
   method: generated
@@ -146,12 +200,12 @@ overview: 'Cleanup.pictures publishes 1 API contract, indexed on the [APIs.io](h
   The Cleanup.pictures catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cleanup.pictures'' developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
+  Cleanup.pictures'' developer surface includes engineering blog, authentication, documentation, and 17 more developer resources.'
 plans:
 - name: Cleanup.pictures Plans Pricing
   plan_count: 3
   slug: cleanup-pictures-plans-pricing
-random_paper: 16
+random_paper: 28
 rate_limits:
 - limit_count: 4
   name: Cleanup.pictures Rate Limits
@@ -171,14 +225,14 @@ rules:
   slug: cleanup-pictures-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 39.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 5.5
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -186,41 +240,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.76
+    base: 39.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.61
+    uncapped: 38.98
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 47.5
+    artifact_dirs: 26
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 6.4
   facets:
-    access_clarity: 25.5
-    contract_governance: 13.6
+    access_clarity: 42.6
+    contract_governance: 22.0
     contract_quality: 58.0
     developer_ergonomics: 23.3
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 32.7
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

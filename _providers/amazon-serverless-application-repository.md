@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -160,7 +164,7 @@ arazzos:
 - description: Read an application, update its descriptive metadata, then read it back to confirm the changes.
   name: AWS SAR Update Application Metadata
   slug: amazon-serverless-application-repository-update-application-metadata-workflow
-artifact_total: 63
+artifact_total: 71
 collections:
 - collection_type: postman
   name: Amazon Serverless Application Repository API
@@ -336,42 +340,42 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-serverless-application-repository/overview
 - group: design
   href: https://artifacts.apis.io/amazon-serverless-application-repository/arazzo/amazon-serverless-application-repository-browse-applications-workflow.yml
-  title: ''
+  title: AWS SAR Browse And Inspect Applications
   type: Arazzo
   url: arazzo/amazon-serverless-application-repository-browse-applications-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-serverless-application-repository/arazzo/amazon-serverless-application-repository-decommission-application-workflow.yml
-  title: ''
+  title: AWS SAR Decommission Application
   type: Arazzo
   url: arazzo/amazon-serverless-application-repository-decommission-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-serverless-application-repository/arazzo/amazon-serverless-application-repository-deploy-via-change-set-workflow.yml
-  title: ''
+  title: AWS SAR Deploy Application Via Change Set
   type: Arazzo
   url: arazzo/amazon-serverless-application-repository-deploy-via-change-set-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-serverless-application-repository/arazzo/amazon-serverless-application-repository-provision-and-share-workflow.yml
-  title: ''
+  title: AWS SAR Provision And Share Application
   type: Arazzo
   url: arazzo/amazon-serverless-application-repository-provision-and-share-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-serverless-application-repository/arazzo/amazon-serverless-application-repository-publish-application-workflow.yml
-  title: ''
+  title: AWS SAR Publish Application
   type: Arazzo
   url: arazzo/amazon-serverless-application-repository-publish-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-serverless-application-repository/arazzo/amazon-serverless-application-repository-publish-multiple-versions-workflow.yml
-  title: ''
+  title: AWS SAR Publish Multiple Versions
   type: Arazzo
   url: arazzo/amazon-serverless-application-repository-publish-multiple-versions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-serverless-application-repository/arazzo/amazon-serverless-application-repository-set-application-policy-workflow.yml
-  title: ''
+  title: AWS SAR Set Application Policy
   type: Arazzo
   url: arazzo/amazon-serverless-application-repository-set-application-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-serverless-application-repository/arazzo/amazon-serverless-application-repository-update-application-metadata-workflow.yml
-  title: ''
+  title: AWS SAR Update Application Metadata
   type: Arazzo
   url: arazzo/amazon-serverless-application-repository-update-application-metadata-workflow.yml
 - group: start
@@ -495,6 +499,10 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-serverless-application-repository-version-summary-example.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-serverless-application-repository/terms/amazon-serverless-application-repository-terms-of-service.yml
   title: ''
@@ -551,6 +559,23 @@ finops:
   slug: amazon-serverless-application-repository-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-serverless-application-repository.png
+integrations:
+- description: Native integration with the AWS Serverless Application Model for packaging and publishing.
+  name: AWS SAM
+- description: Applications are deployed via CloudFormation change sets for full IaC integration.
+  name: AWS CloudFormation
+- description: The primary compute runtime for all SAR-deployed serverless applications.
+  name: AWS Lambda
+- description: Commonly bundled with SAR applications for HTTP API exposure.
+  name: Amazon API Gateway
+- description: Automate SAR application publishing as part of CI/CD pipelines.
+  name: AWS CodePipeline
+- description: Third-party Serverless Framework plugins support SAR publishing workflows.
+  name: AWS Serverless Framework
+- description: Frequently included as a data store in SAR application templates.
+  name: Amazon DynamoDB
+- description: Used for hosting static content and storing SAR application artifacts.
+  name: Amazon S3
 json_schemas:
 - name: ApplicationPolicyStatement
   property_count: 3
@@ -611,12 +636,12 @@ overview: 'Amazon Serverless Application Repository is listed with 5 APIs on the
   The Amazon Serverless Application Repository catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Serverless Application Repository''s developer surface includes getting-started guide, CLI, signup flow, authentication, developer portal, documentation, API reference, and 63 more developer resources.'
+  Amazon Serverless Application Repository''s developer surface includes getting-started guide, CLI, signup flow, authentication, developer portal, documentation, API reference, and 64 more developer resources.'
 plans:
 - name: Amazon Serverless Application Repository Plans Pricing
   plan_count: 3
   slug: amazon-serverless-application-repository-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Amazon Serverless Application Repository Rate Limits
@@ -659,14 +684,14 @@ rules:
   slug: amazon-serverless-application-repository-spectral-rules
 score:
   band: exemplar
-  composite: 71.5
+  composite: 71.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -676,7 +701,7 @@ score:
       weight: 0.1
     base: 69.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.54
+    uncapped: 71.75
   coverage:
     artifact_dirs: 42
     catalog_earned: 84.0
@@ -684,7 +709,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: 0.2
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -692,7 +717,7 @@ score:
     developer_ergonomics: 77.9
     discoverability: 91.1
     operational_transparency: 57.1
-  previous_composite: 67.0
+  previous_composite: 71.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -707,9 +732,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 201
   human_in_the_loop: 1
@@ -1355,11 +1359,11 @@ common:
   url: finops/oracle-fusion-finops.yml
 - group: other
   href: https://artifacts.apis.io/oracle-fusion/capabilities/oracle-fusion-capability-edges.yml
-  title: ''
+  title: Oracle Fusion Cloud Applications Business Capability Map
   type: CapabilityMap
   url: capabilities/oracle-fusion-capability-edges.yml
 - group: other
-  title: ''
+  title: Oracle
   type: ParentCompany
   url: https://apis.io/providers/oracle/
 - group: build
@@ -1460,11 +1464,11 @@ common:
   type: DataProcessing
   url: privacy/oracle-fusion-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/oracle/Fusion-Setup-Configuration-Registry
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/oracle/fusion-ai-studio
 created: '2024-01-15'
@@ -2083,7 +2087,7 @@ plans:
 - name: Oracle Fusion Cloud Applications Plans Pricing
   plan_count: 2
   slug: oracle-fusion-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Oracle Fusion Cloud Applications Rate Limits
@@ -2114,14 +2118,14 @@ rules:
   slug: oracle-fusion-rules
 score:
   band: developing
-  composite: 52.2
+  composite: 52.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.85
+      contribution: 1.15
       facet: regulatory
       mean: 18.8
-      score: 24.5
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -2129,25 +2133,25 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 50.96
+    base: 50.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.22
+    uncapped: 52.54
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 37
     catalog_earned: 67.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.3
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 65.1
+    contract_quality: 65.2
     developer_ergonomics: 54.0
     discoverability: 73.2
     operational_transparency: 54.8
-  previous_composite: 51.2
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2162,9 +2166,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

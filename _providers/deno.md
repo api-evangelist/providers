@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-12-12'
+  score: 34.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -163,7 +167,7 @@ common:
   url: finops/deno-finops.yml
 - group: other
   href: https://artifacts.apis.io/deno/capabilities/deno-capability-edges.yml
-  title: ''
+  title: Deno Business Capability Map
   type: CapabilityMap
   url: capabilities/deno-capability-edges.yml
 - group: agent
@@ -239,12 +243,16 @@ common:
   title: ''
   type: Rules
   url: rules/deno-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://deno.com/integrations
 - group: agent
   title: ''
   type: LlmsText
   url: https://docs.deno.com/llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/denoland/skills
 created: '2026-03-21'
@@ -281,12 +289,12 @@ overview: 'Deno publishes 3 API contracts, indexed on the [APIs.io](https://apis
   The Deno catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Deno''s developer surface includes authentication, developer portal, documentation, engineering blog, and 19 more developer resources.'
+  Deno''s developer surface includes authentication, developer portal, documentation, engineering blog, and 20 more developer resources.'
 plans:
 - name: Deno Plans Pricing
   plan_count: 4
   slug: deno-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 8
   name: Deno Rate Limits
@@ -317,14 +325,14 @@ rules:
   slug: deno-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 44.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -334,15 +342,15 @@ score:
       weight: 0.1
     base: 44.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.73
+    uncapped: 44.88
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 68.4
     catalog_earned_first_party: 0.0
     catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.2
   facets:
     access_clarity: 23.4
     contract_governance: 27.3
@@ -350,7 +358,7 @@ score:
     developer_ergonomics: 40.0
     discoverability: 78.6
     operational_transparency: 21.4
-  previous_composite: 43.6
+  previous_composite: 44.7
   provenance:
     agentic_access: derived
     contracts:
@@ -363,9 +371,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

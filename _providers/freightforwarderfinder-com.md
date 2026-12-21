@@ -142,7 +142,7 @@ overview: 'Freight Forwarder Finder is listed with 1 API on the [APIs.io](https:
 
 
   Freight Forwarder Finder''s developer surface includes authentication, documentation, and 19 more developer resources.'
-random_paper: 25
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 91

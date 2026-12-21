@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,20 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-21'
+  score: 35.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -60,21 +67,47 @@ apis:
   conformant_ops: 1
   description: 'The Healthz API from MAC Address Lookup: Find Vendor, OUI & Device Type — 1 operation(s) for healthz.'
   name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Healthz API'
+  phrasing_intents:
+  - id: healthz
+    intent: Check the service is up
+    question: Is the MAC address lookup service up right now?
+  phrasing_ops: 1
   slug: macadress-healthz-api
 - baseURL: https://api.macadress.com
   baseurl_source: declared
   description: 'The Mac API from MAC Address Lookup: Find Vendor, OUI & Device Type — 2 operation(s) for mac.'
   name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Mac API'
+  phrasing_intents:
+  - id: lookupMAC
+    intent: Look up a single MAC address
+    question: Is this a valid MAC address, and which vendor does it belong to?
+  - id: lookupMACBatch
+    intent: Look up many MAC addresses at once
+    question: Can I resolve up to 100 MAC addresses in a single request?
+  - id: extractMACs
+    intent: Find and look up MACs in text
+    question: Can I pull every MAC address out of a log dump and look them up?
+  phrasing_ops: 3
   slug: macadress-mac-api
 - baseURL: https://api.macadress.com
   baseurl_source: declared
   description: 'The Vendors API from MAC Address Lookup: Find Vendor, OUI & Device Type — 1 operation(s) for vendors.'
   name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Vendors API'
+  phrasing_intents:
+  - id: searchVendors
+    intent: Search the OUI vendor directory
+    question: How do I find the company behind a MAC address prefix?
+  phrasing_ops: 1
   slug: macadress-vendors-api
 - baseURL: https://api.macadress.com
   baseurl_source: declared
   description: 'The Vendor API from MAC Address Lookup: Find Vendor, OUI & Device Type — 1 operation(s) for vendor.'
   name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Vendor API'
+  phrasing_intents:
+  - id: vendorName
+    intent: Get the vendor name for a MAC address
+    question: What company made the device with a given MAC address?
+  phrasing_ops: 1
   slug: macadress-vendor-api
 artifact_total: 22
 common:
@@ -275,7 +308,7 @@ modified: '2026-08-28'
 name: 'MAC Address Lookup: Find Vendor, OUI & Device Type'
 nav: Providers
 network: true
-overview: 'MAC Address Lookup: Find Vendor, OUI & Device Type publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Healthz API, Mac API, Vendors API, and 1 more. Tagged areas include Networking, Network Access Control, Security, SecOps, and IoT.
+overview: 'MAC Address Lookup: Find Vendor, OUI & Device Type publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Healthz API, Mac API, Vendors API, and 1 more. Tagged areas include Networking, Network Access Control, Security, SecOps, and IoT.
 
 
   The MAC Address Lookup: Find Vendor, OUI & Device Type catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -289,7 +322,7 @@ plans:
 - name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Price Estimates'
   plan_count: 0
   slug: macadress-price-estimates
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 3
   name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Rate Limits'
@@ -309,14 +342,14 @@ rules:
   slug: macadress-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -324,33 +357,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.21
+    base: 56.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.8
+    uncapped: 58.12
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 35
     catalog_earned: 69.8
     catalog_earned_first_party: 24.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 17.4
-    contract_quality: 52.9
-    developer_ergonomics: 44.6
+    contract_quality: 62.7
+    developer_ergonomics: 43.6
     discoverability: 75.0
     operational_transparency: 45.2
-  previous_composite: 55.8
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 8
+      marker_coverage: 100.0
+      total: 4
     mcp: first-party
     skills: derived
   regulatory:
@@ -358,9 +391,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -374,7 +407,7 @@ security:
 - kind: domain-security
   name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Domain Security'
   slug: macadress-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: 'MAC Address Lookup: Find Vendor, OUI & Device Type Vulnerability Disclosure'
   slug: macadress-vulnerability-disclosure

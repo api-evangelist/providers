@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-12-12'
+  score: 30.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -382,7 +386,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/art/arazzo/art-find-artist-artworks.yml
-  title: ''
+  title: Find an artist and list their artworks
   type: Arazzo
   url: arazzo/art-find-artist-artworks.yml
 - group: auth
@@ -474,34 +478,34 @@ overview: 'Artsy publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Artsy''s developer surface includes engineering blog, API reference, authentication, and 35 more developer resources.'
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Artsy Rate Limits
   slug: art-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Artsy API Rules
-  rule_count: 65
+  rule_count: 66
   severity_counts:
-    error: 58
+    error: 59
     hint: 0
     info: 1
     warn: 6
   slug: art-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 35.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -509,25 +513,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.29
+    base: 35.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.1
+    uncapped: 35.51
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 1.4
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 25.5
-    developer_ergonomics: 39.0
+    developer_ergonomics: 43.5
     discoverability: 73.2
     operational_transparency: 29.0
-  previous_composite: 30.0
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -537,15 +541,15 @@ score:
       marker_coverage: 100.0
       total: 25
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

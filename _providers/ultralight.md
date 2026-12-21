@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -59,44 +63,44 @@ common:
   url: security/ultralight-domain-security.yml
 - group: design
   href: https://artifacts.apis.io/ultralight/conformance/ultralight-conformance.yml
-  title: ''
+  title: Conformance
   type: Conformance
   url: conformance/ultralight-conformance.yml
 - group: auth
-  title: ''
+  title: HIPAA Compliance
   type: Compliance
   url: https://www.ultralighthealth.com/platform
 - group: agent
   href: https://artifacts.apis.io/ultralight/llms/ultralight-llms.txt
-  title: ''
+  title: LLMs.txt
   type: LLMsTxt
   url: llms/ultralight-llms.txt
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://www.ultralighthealth.com/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.ultralighthealth.com/pricing
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://www.ultralighthealth.com/terms-of-use
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.ultralighthealth.com/privacy-policy
 - group: start
-  title: ''
+  title: Application Login
   type: Login
   url: https://app.ultralighthealth.com/
 - group: company
-  title: ''
+  title: Resources Library
   type: Blog
   url: https://www.ultralighthealth.com/resources
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/vibrantpractice/
 - group: commercial
@@ -140,21 +144,21 @@ plans:
 - name: Ultralight Plans Pricing
   plan_count: 7
   slug: ultralight-plans-pricing
-random_paper: 24
+random_paper: 8
 score:
   band: emerging
-  composite: 24.9
+  composite: 25.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.16
+      contribution: 0.46
       facet: regulatory
       mean: 12.1
-      score: 13.2
+      score: 15.2
       weight: 0.15
     base: 24.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.95
+    uncapped: 25.25
   coverage:
     artifact_dirs: 14
     catalog_earned: 39.0
@@ -162,7 +166,7 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -177,7 +181,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.0
+  previous_composite: 24.9
   provenance:
     conformance: first-party
   regulatory:
@@ -189,9 +193,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

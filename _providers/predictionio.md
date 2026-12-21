@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -27,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'REST API for importing and querying event data used to train prediction engines. Authenticated with a per-app access key passed as the accessKey query parameter; JSON request/response with .json path '
@@ -51,10 +56,15 @@ apis:
 - description: REST API exposed by a deployed prediction engine that responds to prediction queries in real time (POST /queries.json). Unauthenticated by default.
   name: PredictionIO Engine Query API
   slug: predictionio-engine-query-api
-artifact_total: 3
+artifact_total: 4
 common:
-- group: other
+- group: auth
+  href: https://artifacts.apis.io/predictionio/security/predictionio-domain-security.yml
   title: ''
+  type: DomainSecurity
+  url: security/predictionio-domain-security.yml
+- group: other
+  title: Salesforce
   type: ParentCompany
   url: https://apis.io/providers/salesforce/
 - group: company
@@ -123,13 +133,13 @@ network: true
 overview: 'PredictionIO is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Machine Learning, Artificial Intelligence, Predictive Analytics, and Recommendation Engine.
 
 
-  PredictionIO''s developer surface includes documentation, API reference, getting-started guide, authentication, and 9 more developer resources.'
-random_paper: 1
+  PredictionIO''s developer surface includes documentation, API reference, getting-started guide, authentication, and 10 more developer resources.'
+random_paper: 9
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -151,9 +161,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -165,6 +175,10 @@ security:
   name: PredictionIO Authentication
   slug: predictionio-authentication
   summary_line: 2 schemes
+- kind: domain-security
+  name: PredictionIO Domain Security
+  slug: predictionio-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: predictionio
 tags:
 - Company

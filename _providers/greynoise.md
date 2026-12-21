@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -392,7 +396,7 @@ common:
   url: finops/greynoise-finops.yml
 - group: other
   href: https://artifacts.apis.io/greynoise/capabilities/greynoise-capability-edges.yml
-  title: ''
+  title: GreyNoise Intelligence Business Capability Map
   type: CapabilityMap
   url: capabilities/greynoise-capability-edges.yml
 - group: operate
@@ -420,52 +424,52 @@ common:
   url: https://www.postman.com/kinlaneapi/greynoise-intelligence/overview
 - group: design
   href: https://artifacts.apis.io/greynoise/arazzo/greynoise-bulk-ip-triage-workflow.yml
-  title: ''
+  title: GreyNoise Bulk IP Triage
   type: Arazzo
   url: arazzo/greynoise-bulk-ip-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/greynoise/arazzo/greynoise-community-classification-router-workflow.yml
-  title: ''
+  title: GreyNoise Community Classification Router
   type: Arazzo
   url: arazzo/greynoise-community-classification-router-workflow.yml
 - group: design
   href: https://artifacts.apis.io/greynoise/arazzo/greynoise-community-deep-dive-workflow.yml
-  title: ''
+  title: GreyNoise Community Deep Dive
   type: Arazzo
   url: arazzo/greynoise-community-deep-dive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/greynoise/arazzo/greynoise-community-to-timeline-workflow.yml
-  title: ''
+  title: GreyNoise Community To Timeline
   type: Arazzo
   url: arazzo/greynoise-community-to-timeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/greynoise/arazzo/greynoise-cve-exposure-scan-workflow.yml
-  title: ''
+  title: GreyNoise CVE Exposure Scan
   type: Arazzo
   url: arazzo/greynoise-cve-exposure-scan-workflow.yml
 - group: design
   href: https://artifacts.apis.io/greynoise/arazzo/greynoise-gnql-investigate-top-result-workflow.yml
-  title: ''
+  title: GreyNoise GNQL Investigate Top Result
   type: Arazzo
   url: arazzo/greynoise-gnql-investigate-top-result-workflow.yml
 - group: design
   href: https://artifacts.apis.io/greynoise/arazzo/greynoise-gnql-stats-then-sample-workflow.yml
-  title: ''
+  title: GreyNoise GNQL Stats Then Sample
   type: Arazzo
   url: arazzo/greynoise-gnql-stats-then-sample-workflow.yml
 - group: design
   href: https://artifacts.apis.io/greynoise/arazzo/greynoise-ip-context-timeline-workflow.yml
-  title: ''
+  title: GreyNoise IP Context Timeline
   type: Arazzo
   url: arazzo/greynoise-ip-context-timeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/greynoise/arazzo/greynoise-ip-quick-triage-workflow.yml
-  title: ''
+  title: GreyNoise IP Quick Triage
   type: Arazzo
   url: arazzo/greynoise-ip-quick-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/greynoise/arazzo/greynoise-tag-hunt-to-context-workflow.yml
-  title: ''
+  title: GreyNoise Tag Hunt To Context
   type: Arazzo
   url: arazzo/greynoise-tag-hunt-to-context-workflow.yml
 - group: company
@@ -563,19 +567,19 @@ common:
   type: X
   url: https://x.com/GreyNoiseIO
 - group: build
-  title: ''
+  title: pygreynoise (Python SDK + CLI)
   type: SDKs
   url: https://github.com/GreyNoise-Intelligence/pygreynoise
 - group: build
-  title: ''
+  title: GreyNoisePS (PowerShell module)
   type: SDKs
   url: https://github.com/GreyNoise-Intelligence/GreyNoisePS
 - group: build
-  title: ''
+  title: greynoiselabs (Python client for the Labs GraphQL API)
   type: SDKs
   url: https://github.com/GreyNoise-Intelligence/greynoiselabs
 - group: build
-  title: ''
+  title: greynoise (bundled with pygreynoise)
   type: CLI
   url: https://github.com/GreyNoise-Intelligence/pygreynoise
 - group: design
@@ -594,15 +598,15 @@ common:
   type: JSONLD
   url: json-ld/greynoise-context.jsonld
 - group: build
-  title: ''
+  title: GreyNoise MCP Server
   type: Tools
   url: https://github.com/GreyNoise-Intelligence/greynoise-mcp-server
 - group: build
-  title: ''
+  title: Terraform Provider for GreyNoise
   type: Tools
   url: https://github.com/GreyNoise-Intelligence/terraform-provider-greynoise
 - group: build
-  title: ''
+  title: GreyNoise Splunk App (SA-GreyNoise)
   type: Tools
   url: https://github.com/GreyNoise-Intelligence/SA-GreyNoise
 - group: commercial
@@ -631,11 +635,11 @@ common:
   type: DataLicense
   url: data-license/greynoise-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/greynoise-intelligence/skill-templates
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/greynoise-intelligence/2026-labs-unprompted
 created: '2026-05-28'
@@ -1380,7 +1384,7 @@ plans:
 - name: GreyNoise Intelligence Plans Pricing
   plan_count: 4
   slug: greynoise-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 6
   name: GreyNoise Intelligence Rate Limits
@@ -1423,14 +1427,14 @@ rules:
   slug: greynoise-spectral-rules
 score:
   band: exemplar
-  composite: 73.0
+  composite: 73.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.79
+      contribution: 1.89
       facet: regulatory
       mean: 15.1
-      score: 27.0
+      score: 27.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1440,7 +1444,7 @@ score:
       weight: 0.1
     base: 71.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.05
+    uncapped: 73.15
   coverage:
     artifact_dirs: 47
     catalog_earned: 84.0
@@ -1448,7 +1452,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.7
+  delta: 0.2
   facets:
     access_clarity: 79.8
     contract_governance: 45.5
@@ -1456,7 +1460,7 @@ score:
     developer_ergonomics: 89.0
     discoverability: 91.1
     operational_transparency: 40.5
-  previous_composite: 62.3
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1478,10 +1482,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 27.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

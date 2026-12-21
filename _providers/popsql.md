@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -57,17 +61,48 @@ apis:
   baseurl_source: declared
   description: The Data Catalog API from PopSQL — 7 operation(s) for data catalog.
   name: PopSQL Data Catalog API
+  phrasing_intents:
+  - id: getConnectionsByConnectionIdCatalog
+    intent: Get a connection's data catalog
+    question: What tables and columns does a database connection expose?
+  - id: patchConnectionsByConnectionIdCatalog
+    intent: Update a connection's catalog
+    question: How do I refresh the catalog of a connection?
+  - id: getConnectionsByConnectionIdCatalogColumns
+    intent: Search a connection's columns
+    question: Which columns in a connection's tables match a tag?
+  - id: getConnectionsByConnectionIdCatalogTables
+    intent: Search a connection's tables
+    question: What tables exist in a connection's database?
+  - id: getConnectionsByConnectionIdDatabasesByDatabaseNameCatalog
+    intent: Get a database's catalog
+    question: What tables and columns does a specific database expose?
+  - id: patchConnectionsByConnectionIdDatabasesByDatabaseNameCatalog
+    intent: Update a database's catalog
+    question: How do I refresh the catalog of one database?
+  - id: getConnectionsByConnectionIdDatabasesByDatabaseNameSchemasBySchemaNameCatalog
+    intent: Get a schema's catalog
+    question: What tables and columns does a schema expose?
+  - id: patchConnectionsByConnectionIdDatabasesByDatabaseNameSchemasBySchemaNameCatalog
+    intent: Update a schema's catalog
+    question: How do I refresh the catalog of one schema?
+  phrasing_ops: 12
   slug: popsql-data-catalog-api
 - baseURL: https://api.popsql.com/v1
   baseurl_source: declared
   description: The Query Runs API from PopSQL — 1 operation(s) for query runs.
   name: PopSQL Query Runs API
+  phrasing_intents:
+  - id: postQueriesByQueryIdRuns
+    intent: Run a query
+    question: How do I run a saved query in PopSQL?
+  phrasing_ops: 1
   slug: popsql-query-runs-api
 artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/popsql/capabilities/popsql-capability-edges.yml
-  title: ''
+  title: PopSQL Business Capability Map
   type: CapabilityMap
   url: capabilities/popsql-capability-edges.yml
 - group: agent
@@ -268,7 +303,7 @@ overview: 'PopSQL publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   PopSQL''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
-random_paper: 27
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -284,14 +319,14 @@ rules:
   slug: popsql-rules
 score:
   band: developing
-  composite: 52.8
+  composite: 52.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.89
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -301,7 +336,7 @@ score:
       weight: 0.1
     base: 50.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.84
+    uncapped: 52.7
   coverage:
     artifact_dirs: 33
     catalog_earned: 56.8
@@ -309,7 +344,7 @@ score:
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: -0.1
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
@@ -323,7 +358,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.9
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -339,9 +374,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

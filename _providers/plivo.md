@@ -15,39 +15,44 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    cli: na
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: listed
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-12-12'
+  score: 43.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -171,6 +176,20 @@ collections:
   name: Plivo API
   slug: open-plivo
 common:
+- group: build
+  href: https://artifacts.apis.io/plivo/cli/plivo-cli.yml
+  title: ''
+  type: CLI
+  url: cli/plivo-cli.yml
+- group: agent
+  href: https://artifacts.apis.io/plivo/well-known/plivo-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/plivo-well-known.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.plivo.com/
 - group: docs
   title: ''
   type: APIReference
@@ -271,7 +290,7 @@ common:
   url: https://www.plivo.com/blog/topics/developers/
 - group: other
   href: https://artifacts.apis.io/plivo/capabilities/plivo-capability-edges.yml
-  title: ''
+  title: Plivo Business Capability Map
   type: CapabilityMap
   url: capabilities/plivo-capability-edges.yml
 - group: build
@@ -394,7 +413,7 @@ common:
   type: FinOps
   url: finops/plivo-finops.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/plivo/mcp
 - group: other
@@ -403,7 +422,7 @@ common:
   type: Attestations
   url: compliance/plivo-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/plivo/plivo-cli
 coverage:
@@ -415,7 +434,7 @@ coverage:
   reason: js-rendered-docs
   state: unreadable
 created: '2026-05-08'
-description: Plivo is a global communications platform offering programmable Voice, Messaging (SMS/MMS/WhatsApp), SIP Trunking, Verify, and Lookup APIs, plus an AI Voice Agent platform. The HTTP API is available at https://api.plivo.com/v1/ with HTTP Basic Auth using Auth ID and Auth Token credentials.
+description: Plivo is a global communications platform that enables developers to embed voice calling, SMS, MMS, WhatsApp messaging, SIP trunking, phone number verification, and lookup services into their applications. It provides a robust HTTP API with comprehensive documentation, supporting features such as AI‑driven voice agents, call control, conference management, and media handling. Plivo’s services are delivered via a secure, scalable cloud infrastructure, offering flexible pricing and extensive SDKs for multiple programming languages.
 finops:
 - has_sources: true
   method: generated
@@ -467,12 +486,12 @@ overview: 'Plivo publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Plivo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Plivo''s developer surface includes API reference, getting-started guide, authentication, documentation, pricing, signup flow, engineering blog, and 46 more developer resources.'
+  Plivo''s developer surface includes CLI, support, API reference, getting-started guide, authentication, documentation, pricing, and 49 more developer resources.'
 plans:
 - name: Plivo Plans Pricing
   plan_count: 3
   slug: plivo-plans-pricing
-random_paper: 22
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: Plivo Rate Limits
@@ -504,14 +523,14 @@ rules:
   slug: plivo-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.32
+      contribution: 0.8
       facet: regulatory
       mean: 20.4
-      score: 29.2
+      score: 25.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -519,25 +538,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.37
+    base: 59.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.99
+    uncapped: 59.55
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 37
     catalog_earned: 58.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.6
+  delta: 2.6
   facets:
     access_clarity: 59.6
     contract_governance: 35.6
     contract_quality: 71.2
-    developer_ergonomics: 51.7
-    discoverability: 55.4
+    developer_ergonomics: 65.7
+    discoverability: 58.3
     operational_transparency: 50.0
-  previous_composite: 40.4
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -546,7 +565,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 2
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -559,10 +578,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 29.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 25.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

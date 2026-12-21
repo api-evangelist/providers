@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.7
-  scored_at: '2026-12-12'
+  score: 56.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Hosted, remote, streamable-HTTP MCP server exposing seven Brandfetch tools — brand_search, get_brand, get_brand_context, enrich_transaction, build_logo_urls, get_asset_base64 and send_feedback — to an
@@ -153,7 +157,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/brand-api/capabilities/brand-api-capability-edges.yml
-  title: ''
+  title: Brand API (Brandfetch) Business Capability Map
   type: CapabilityMap
   url: capabilities/brand-api-capability-edges.yml
 - group: company
@@ -161,7 +165,7 @@ common:
   type: Website
   url: https://www.brandfetch.com/
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Brandfetch/brandfetch-mcp-server/blob/main/LICENSE
 - group: other
@@ -190,7 +194,7 @@ common:
   type: TrustCenter
   url: security/brand-api-trust-center.yml
 - group: auth
-  title: ''
+  title: Trust Center (SOC 2 Type 2)
   type: Compliance
   url: https://trust.brandfetch.com
 - group: design
@@ -244,7 +248,7 @@ common:
   type: Lifecycle
   url: lifecycle/brand-api-lifecycle.yml
 - group: operate
-  title: ''
+  title: Service Status
   type: StatusPage
   url: https://status.brandfetch.io
 - group: commercial
@@ -276,77 +280,85 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/brandfetch
 - group: start
-  title: ''
+  title: Developer Portal
   type: DeveloperPortal
   url: https://developers.brandfetch.com/
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://docs.brandfetch.com/reference/overview
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.brandfetch.com/get-started
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://brandfetch.com/blog
 - group: other
-  title: ''
+  title: Customers
   type: Customers
   url: https://brandfetch.com/developers/customers
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://brandfetch.com/developers/pricing
 - group: design
   href: https://artifacts.apis.io/brand-api/asyncapi/brand-api-webhooks.yml
-  title: ''
+  title: Webhook Catalog
   type: Webhooks
   url: asyncapi/brand-api-webhooks.yml
 - group: design
-  title: ''
+  title: Webhooks
   type: Webhooks
   url: https://docs.brandfetch.com/delivery-methods/webhooks/overview
 - group: other
-  title: ''
+  title: Event Types
   type: EventTypes
   url: https://docs.brandfetch.com/delivery-methods/webhooks/event-types
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://docs.brandfetch.com/support/getting-help
 - group: operate
-  title: ''
+  title: Issues
   type: Issues
   url: https://docs.brandfetch.com/support/report-inaccuracies
+- group: build
+  title: No-code Integrations
+  type: Integrations
+  url: https://docs.brandfetch.com/integrations/overview
+- group: other
+  title: Use Cases
+  type: UseCases
+  url: https://docs.brandfetch.com/use-cases/overview
 - group: operate
   href: https://artifacts.apis.io/brand-api/changelog/brand-api-changelog.yml
-  title: ''
+  title: Change Log
   type: ChangeLog
   url: changelog/brand-api-changelog.yml
 - group: operate
-  title: ''
+  title: Change Log
   type: ChangeLog
   url: https://docs.brandfetch.com/changelog/overview
 - group: auth
-  title: ''
+  title: Security & SOC 2
   type: SecurityOverview
   url: https://docs.brandfetch.com/support/security-soc2
 - group: commercial
-  title: ''
+  title: Terms and Conditions
   type: TermsOfService
   url: https://docs.brandfetch.com/support/terms-and-conditions
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://developers.brandfetch.com/
 - group: start
-  title: ''
+  title: Sign Up
   type: SignUp
   url: https://developers.brandfetch.com/register
 - group: agent
-  title: ''
+  title: LLMs Reference
   type: LLMsTxt
   url: https://docs.brandfetch.com/llms.txt
 - group: commercial
@@ -375,15 +387,15 @@ common:
   type: DataLicense
   url: data-license/brand-api-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/brandfetch/skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.brandfetch.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://brandfetch.com/.well-known/agent-skills/index.json
 created: '2024-03-30'
@@ -412,7 +424,7 @@ overview: 'Brand API (Brandfetch) publishes 1 API contract, indexed on the [APIs
   The Brand API (Brandfetch) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Brand API (Brandfetch)''s developer surface includes authentication, sandbox, API reference, getting-started guide, engineering blog, pricing, support, and 45 more developer resources.'
+  Brand API (Brandfetch)''s developer surface includes authentication, sandbox, API reference, getting-started guide, engineering blog, pricing, support, and 47 more developer resources.'
 plans:
 - name: Brand API (Brandfetch) Plans Pricing
   plan_count: 3
@@ -420,7 +432,7 @@ plans:
 - name: Brand API (Brandfetch) Price Estimates
   plan_count: 0
   slug: brand-api-price-estimates
-random_paper: 10
+random_paper: 38
 rate_limits:
 - limit_count: 6
   name: Brand API (Brandfetch) Rate Limits
@@ -445,14 +457,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 68.9
+  composite: 69.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: 1.35
       facet: regulatory
       mean: 19.5
-      score: 26.8
+      score: 28.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -462,7 +474,7 @@ score:
       weight: 0.1
     base: 68.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.93
+    uncapped: 69.18
   coverage:
     artifact_dirs: 46
     catalog_earned: 68.5
@@ -470,7 +482,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.3
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
@@ -478,7 +490,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 66.7
-  previous_composite: 68.5
+  previous_composite: 68.9
   provenance:
     conformance: first-party
     contracts:
@@ -493,9 +505,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

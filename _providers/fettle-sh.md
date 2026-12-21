@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public REST API for Fettle uptime monitoring service
@@ -522,7 +526,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/fettle-sh/capabilities/fettle-sh-capability-edges.yml
-  title: ''
+  title: fettle-sh Business Capability Map
   type: CapabilityMap
   url: capabilities/fettle-sh-capability-edges.yml
 - group: design
@@ -681,7 +685,7 @@ finops:
 - has_sources: true
   method: derived
   name: fettle-sh Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: fettle-sh-finops
   template: false
@@ -726,7 +730,7 @@ plans:
 - name: fettle-sh Plans Pricing
   plan_count: 5
   slug: fettle-sh-plans-pricing
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 5
   name: fettle-sh Rate Limits
@@ -751,14 +755,14 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 63.8
+  composite: 63.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -768,7 +772,7 @@ score:
       weight: 0.1
     base: 60.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.78
+    uncapped: 63.95
   coverage:
     artifact_dirs: 42
     catalog_earned: 81.2
@@ -776,7 +780,7 @@ score:
     catalog_gap: 33.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
@@ -784,7 +788,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 75.0
     operational_transparency: 64.3
-  previous_composite: 63.5
+  previous_composite: 63.8
   provenance:
     conformance: derived
     contracts:
@@ -799,9 +803,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

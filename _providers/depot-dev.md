@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -95,7 +99,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/depot-dev/capabilities/depot-dev-capability-edges.yml
-  title: ''
+  title: Depot Business Capability Map
   type: CapabilityMap
   url: capabilities/depot-dev-capability-edges.yml
 - group: agent
@@ -149,7 +153,7 @@ common:
   type: Blog
   url: https://depot.dev/rss.xml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/depot/skills
 created: '2026-06-20'
@@ -179,7 +183,7 @@ plans:
 - name: Depot Plans Pricing
   plan_count: 4
   slug: depot-dev-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Depot Rate Limits
@@ -199,14 +203,14 @@ rules:
   slug: depot-dev-rules
 score:
   band: thin
-  composite: 29.5
+  composite: 29.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 7.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -216,7 +220,7 @@ score:
       weight: 0.1
     base: 31.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.46
+    uncapped: 29.74
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -224,7 +228,7 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
@@ -232,7 +236,7 @@ score:
     developer_ergonomics: 37.7
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 28.3
+  previous_composite: 29.5
   provenance:
     agentic_access: derived
     contracts:
@@ -245,9 +249,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

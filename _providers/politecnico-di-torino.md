@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    openapi_examples: verified
+    operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-12-12'
+  score: 28.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -152,7 +156,17 @@ apis:
   description: People, department and teaching lookup behind the polito.it site search.
   name: Politecnico di Torino Directory API
   slug: politecnico-di-torino-directory-api
-artifact_total: 111
+- baseURL: https://app.didattica.polito.it/api
+  baseurl_source: declared
+  description: The Emergencies API from Politecnico di Torino, for emergencies.
+  name: Politecnico di Torino Emergencies API
+  slug: politecnico-di-torino-emergencies-api
+- baseURL: https://app.didattica.polito.it/api
+  baseurl_source: declared
+  description: The Event Admissions API from Politecnico di Torino, for event admissions.
+  name: Politecnico di Torino Event Admissions API
+  slug: politecnico-di-torino-event-admissions-api
+artifact_total: 113
 collections:
 - collection_type: open
   name: Polito Faculty API — Announcements
@@ -270,7 +284,7 @@ common:
   url: https://www.polito.it/rss.xml
 - group: other
   href: https://artifacts.apis.io/politecnico-di-torino/capabilities/politecnico-di-torino-capability-edges.yml
-  title: ''
+  title: Politecnico di Torino Business Capability Map
   type: CapabilityMap
   url: capabilities/politecnico-di-torino-capability-edges.yml
 - group: operate
@@ -290,7 +304,7 @@ common:
   type: ContributionGuide
   url: https://github.com/polito/rn-apps/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: EUPL-1.2
   type: License
   url: https://github.com/polito/rn-apps/blob/main/LICENSE.md
 - group: agent
@@ -353,11 +367,11 @@ common:
   type: Documentation
   url: https://github.com/polito/api-spec
 - group: docs
-  title: ''
+  title: Polito Students API (upstream, master)
   type: OpenAPI
   url: https://raw.githubusercontent.com/polito/api-spec/master/dist/clients/student/openapi.yaml
 - group: docs
-  title: ''
+  title: Polito Faculty API (upstream, master)
   type: OpenAPI
   url: https://raw.githubusercontent.com/polito/api-spec/master/dist/clients/faculty/openapi.yaml
 - group: other
@@ -386,11 +400,11 @@ common:
   type: x-conformance
   url: conformance/politecnico-di-torino-conformance.yml
 - group: other
-  title: ''
+  title: HPC@PoliTO academic computing service
   type: ResearchComputing
   url: https://hpc.polito.it/
 - group: learn
-  title: ''
+  title: PoliTO teaching catalog search service (keyless JSON)
   type: CourseCatalog
   url: https://mypoli.polito.it/dotnet/ws_anagrafe/search_teachings.ashx?_lang=en&q=ingegneria
 - group: other
@@ -607,7 +621,7 @@ modified: '2026-10-06'
 name: Politecnico di Torino
 nav: Providers
 network: true
-overview: 'Politecnico di Torino publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Announcements API, Auth API, Bookings API, and 18 more. Tagged areas include Education, Higher Education, University, Technical University, and Italy.
+overview: 'Politecnico di Torino publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Announcements API, Auth API, Bookings API, and 20 more. Tagged areas include Education, Higher Education, University, Technical University, and Italy.
 
 
   The Politecnico di Torino catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -618,7 +632,7 @@ plans:
 - name: Politecnico di Torino Plans Pricing
   plan_count: 2
   slug: politecnico-di-torino-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Politecnico di Torino Rate Limits
@@ -649,17 +663,17 @@ rules:
   slug: politecnico-di-torino-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 44.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.57
       facet: regulatory
       mean: 18.4
-      score: 20.6
+      score: 22.2
       weight: 0.15
     - against: base
-      contribution: 4.44
+      contribution: 4.52
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -669,9 +683,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.58
+    base: 39.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.65
+    uncapped: 44.21
   coverage:
     artifact_dirs: 33
     catalog_earned: 65.0
@@ -679,11 +693,11 @@ score:
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.2
+  delta: -0.4
   facets:
     access_clarity: 17.0
     contract_governance: 45.5
-    contract_quality: 65.7
+    contract_quality: 62.7
     developer_ergonomics: 22.7
     discoverability: 64.3
     operational_transparency: 33.3
@@ -698,15 +712,15 @@ score:
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 39.4
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 2
-      marker_coverage: 58.8
-      total: 17
+      derived: 4
+      marker_coverage: 63.2
+      total: 19
     mcp: derived
     skills: derived
   regulatory:
@@ -714,10 +728,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 22.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

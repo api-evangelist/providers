@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 258
   human_in_the_loop: 5
@@ -2327,7 +2331,7 @@ common:
   url: finops/confluent-the-data-streaming-platform-finops.yml
 - group: other
   href: https://artifacts.apis.io/confluent-the-data-streaming-platform/capabilities/confluent-the-data-streaming-platform-capability-edges.yml
-  title: ''
+  title: Confluent | the Data Streaming Platform Business Capability Map
   type: CapabilityMap
   url: capabilities/confluent-the-data-streaming-platform-capability-edges.yml
 - group: other
@@ -2361,7 +2365,7 @@ common:
   type: Authentication
   url: authentication/confluent-the-data-streaming-platform-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/confluentinc/agent-skills
 - group: company
@@ -2420,6 +2424,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.confluent.io/legal/confluent-privacy-notice/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.confluent.io/partner/
 - group: agent
   title: ''
   type: LlmsText
@@ -2446,7 +2454,7 @@ common:
   url: cli/confluent-the-data-streaming-platform-cli.yml
 - group: agent
   href: https://artifacts.apis.io/confluent-the-data-streaming-platform/mcp/confluent-the-data-streaming-platform-mcp.yml
-  title: ''
+  title: Confluent managed MCP server
   type: MCPServer
   url: mcp/confluent-the-data-streaming-platform-mcp.yml
 - group: agent
@@ -2611,7 +2619,7 @@ overview: 'Confluent | the Data Streaming Platform publishes 2 API contracts, in
   The Confluent | the Data Streaming Platform catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Confluent | the Data Streaming Platform''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, training material, CLI, and 51 more developer resources.'
+  Confluent | the Data Streaming Platform''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, training material, CLI, and 52 more developer resources.'
 plans:
 - name: Confluent | the Data Streaming Platform Plans Pricing
   plan_count: 4
@@ -2619,7 +2627,7 @@ plans:
 - name: Confluent | the Data Streaming Platform Price Estimates
   plan_count: 0
   slug: confluent-the-data-streaming-platform-price-estimates
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Confluent | the Data Streaming Platform Rate Limits
@@ -2644,24 +2652,24 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 82.5
+  composite: 79.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 73.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.53
+    uncapped: 79.71
   coverage:
     artifact_dirs: 42
     catalog_earned: 56.5
@@ -2669,7 +2677,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.8
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
@@ -2698,13 +2706,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/confluent-the-data-streaming-platform/confluent-the-data-streaming-platform-2026-06-20T174902.png
 security:
 - kind: authentication

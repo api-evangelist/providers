@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 44.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -139,7 +143,7 @@ artifact_total: 24
 common:
 - group: other
   href: https://artifacts.apis.io/perception-to/capabilities/perception-to-capability-edges.yml
-  title: ''
+  title: Perception Business Capability Map
   type: CapabilityMap
   url: capabilities/perception-to-capability-edges.yml
 - group: agent
@@ -291,7 +295,7 @@ plans:
 - name: Perception Plans Pricing
   plan_count: 2
   slug: perception-to-plans-pricing
-random_paper: 9
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -307,14 +311,14 @@ rules:
   slug: perception-to-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -324,9 +328,9 @@ score:
       weight: 0.1
     base: 43.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.48
+    uncapped: 45.39
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 64.2
     catalog_earned_first_party: 8.0
     catalog_gap: 50.9
@@ -346,7 +350,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.6
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,9 +365,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

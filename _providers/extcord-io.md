@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-12-12'
+  score: 30.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -86,7 +90,7 @@ artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/extcord-io/capabilities/extcord-io-capability-edges.yml
-  title: ''
+  title: Extcord Business Capability Map
   type: CapabilityMap
   url: capabilities/extcord-io-capability-edges.yml
 - group: agent
@@ -216,7 +220,7 @@ overview: 'Extcord publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Extcord''s developer surface includes API reference and 19 more developer resources.'
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -232,14 +236,14 @@ rules:
   slug: extcord-io-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 29.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.45
+      contribution: 0.33
       facet: regulatory
       mean: 13.2
-      score: 16.2
+      score: 15.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -249,7 +253,7 @@ score:
       weight: 0.1
     base: 29.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.21
+    uncapped: 29.09
   coverage:
     artifact_dirs: 21
     catalog_earned: 52.2
@@ -271,7 +275,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.3
+  previous_composite: 29.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -287,9 +291,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 16.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -298,7 +302,7 @@ security:
 - kind: domain-security
   name: Extcord Domain Security
   slug: extcord-io-domain-security
-  summary_line: TLSv1.3
+  summary_line: no transport/DNS hardening detected
 - kind: vulnerability-disclosure
   name: Extcord Vulnerability Disclosure
   slug: extcord-io-vulnerability-disclosure

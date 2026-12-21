@@ -26,27 +26,31 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Tyson Foods
   type: ParentCompany
   url: https://apis.io/providers/tyson-foods/
 - group: company
@@ -86,7 +90,7 @@ press:
 - date: ''
   title: Tyson wins bidding war to buy Hillshire Brands
   url: https://www.latimes.com/business/la-fi-tyson-wins-bid-for-hillshire-brands-20140609-story.html
-random_paper: 19
+random_paper: 3
 score:
   band: minimal
   composite: 1.7
@@ -135,8 +139,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

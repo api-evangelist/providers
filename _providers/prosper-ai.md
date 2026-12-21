@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://voice.getprosperapp.com
@@ -179,6 +183,10 @@ common:
   title: ''
   type: HelpCenter
   url: https://www.getprosper.ai/faq
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.getprosper.ai/integrations
 - group: company
   title: ''
   type: LinkedIn
@@ -226,8 +234,8 @@ overview: 'Prosper AI publishes 1 API contract, indexed on the [APIs.io](https:/
   The Prosper AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Prosper AI''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, engineering blog, and 18 more developer resources.'
-random_paper: 18
+  Prosper AI''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, engineering blog, and 19 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -248,24 +256,24 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 46.8
+  composite: 43.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.99
+      contribution: 2.26
       facet: regulatory
       mean: 12.1
-      score: 32.0
+      score: 27.2
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 41.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.84
+    uncapped: 43.34
   coverage:
     artifact_dirs: 31
     catalog_earned: 41.5
@@ -273,7 +281,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: -3.5
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -281,7 +289,7 @@ score:
     developer_ergonomics: 48.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 49.0
+  previous_composite: 46.8
   provenance:
     conformance: first-party
     contracts:
@@ -300,13 +308,13 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/prosper-ai/prosper-ai-2026-08-17T081402.png
 security:
 - kind: authentication

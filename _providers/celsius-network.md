@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -97,7 +101,7 @@ common:
   type: Website
   url: https://celsius.network/
 - group: docs
-  title: ''
+  title: Celsius API documentation on Postman
   type: Documentation
   url: https://www.postman.com/labs-celsiusnet-decents/celsius-public/documentation/tsw6j4r/celsius-api
 - group: docs
@@ -105,7 +109,7 @@ common:
   type: APIReference
   url: https://documenter.getpostman.com/view/4207695/Rzn6v2mZ
 - group: build
-  title: ''
+  title: Celsius Public Postman workspace
   type: Postman
   url: https://www.postman.com/labs-celsiusnet-decents/workspace/celsius-public/overview
 - group: build
@@ -113,11 +117,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/CelsiusNetwork
 - group: operate
-  title: ''
+  title: Celsius distribution support (Stretto)
   type: Support
   url: https://celsiusdistribution.stretto.com/support/solutions
 - group: start
-  title: ''
+  title: Celsius creditor claims portal
   type: Login
   url: https://claimsportal.celsius.network
 - group: commercial
@@ -141,7 +145,7 @@ common:
   url: packages/celsius-network-packages.yml
 - group: build
   href: https://artifacts.apis.io/celsius-network/packages/celsius-network-packages.yml
-  title: ''
+  title: celsius-sdk (official JavaScript SDK)
   type: SDKs
   url: packages/celsius-network-packages.yml
 - group: auth
@@ -175,7 +179,7 @@ common:
   type: Lifecycle
   url: lifecycle/celsius-network-lifecycle.yml
 - group: operate
-  title: ''
+  title: Celsius wind-down and platform sunset notice
   type: Deprecation
   url: https://celsius.network/
 - group: operate
@@ -214,7 +218,7 @@ common:
   type: DomainSecurity
   url: security/celsius-network-domain-security.yml
 - group: other
-  title: ''
+  title: Celsius Network on Forge Global
   type: SecondaryMarket
   url: https://forgeglobal.com/celsius-network_stock/
 - group: other
@@ -238,7 +242,7 @@ overview: 'Celsius Network publishes 1 API contract, indexed on the [APIs.io](ht
 
 
   Celsius Network''s developer surface includes documentation, API reference, support, authentication, changelog, sandbox, and 22 more developer resources.'
-random_paper: 15
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -286,9 +290,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 13.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

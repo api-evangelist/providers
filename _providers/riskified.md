@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -202,6 +206,11 @@ asyncapis:
   name: Riskified Webhooks
   slug: riskified-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/riskified/packages/riskified-packages.yml
+  title: ''
+  type: Packages
+  url: packages/riskified-packages.yml
 - group: operate
   href: https://artifacts.apis.io/riskified/changelog/riskified-changelog.yml
   title: ''
@@ -224,7 +233,7 @@ common:
   url: well-known/riskified-status-security.txt
 - group: other
   href: https://artifacts.apis.io/riskified/capabilities/riskified-capability-edges.yml
-  title: ''
+  title: Riskified Business Capability Map
   type: CapabilityMap
   url: capabilities/riskified-capability-edges.yml
 - group: commercial
@@ -325,187 +334,227 @@ common:
   type: DomainSecurity
   url: security/riskified-domain-security.yml
 - group: start
-  title: ''
+  title: Riskified
   type: Portal
   url: https://www.riskified.com
 - group: start
-  title: ''
+  title: Riskified Developer Portal
   type: Portal
   url: https://developers.riskified.com/
 - group: docs
-  title: ''
+  title: Riskified API Reference
   type: APIReference
   url: https://developers.riskified.com/reference
 - group: start
-  title: ''
+  title: API Integration Guide
   type: GettingStarted
   url: https://developers.riskified.com/docs/api-integration-guide
 - group: auth
-  title: ''
+  title: API Authentication
   type: Authentication
   url: https://developers.riskified.com/reference/api-authentication
 - group: docs
-  title: ''
+  title: API Environments
   type: Documentation
   url: https://developers.riskified.com/reference/api-environments
 - group: docs
-  title: ''
+  title: API Overview
   type: Documentation
   url: https://developers.riskified.com/reference/api-overview
 - group: docs
-  title: ''
+  title: HTTP Responses
   type: Documentation
   url: https://developers.riskified.com/reference/http-responses
 - group: docs
-  title: ''
+  title: Notifications and Webhooks
   type: Documentation
   url: https://developers.riskified.com/reference/notifications
 - group: docs
-  title: ''
+  title: Retries
   type: Documentation
   url: https://developers.riskified.com/reference/retries
 - group: docs
-  title: ''
+  title: Integrated Platforms
   type: Documentation
   url: https://developers.riskified.com/reference/integrated-platforms
 - group: docs
-  title: ''
+  title: Integration Hub Guide
   type: Documentation
   url: https://developers.riskified.com/docs/integration-hub-guide
 - group: docs
-  title: ''
+  title: Integration Timeline
   type: Documentation
   url: https://developers.riskified.com/docs/integration-timeline
 - group: docs
-  title: ''
+  title: SSO
   type: Documentation
   url: https://developers.riskified.com/docs/sso
 - group: docs
-  title: ''
+  title: Developer Portal llms.txt
   type: Documentation
   url: https://developers.riskified.com/llms.txt
 - group: company
-  title: ''
+  title: About Riskified
   type: AboutUs
   url: https://www.riskified.com/about
 - group: company
-  title: ''
+  title: Riskified Blog
   type: Blog
   url: https://www.riskified.com/blog/
 - group: operate
-  title: ''
+  title: Newsroom
   type: PressReleases
   url: https://www.riskified.com/press/
 - group: other
-  title: ''
+  title: Customer Stories
   type: CaseStudies
   url: https://www.riskified.com/customers/
 - group: build
-  title: ''
+  title: Resources
   type: Library
   url: https://www.riskified.com/resources/
 - group: company
-  title: ''
+  title: Careers
   type: Careers
   url: https://www.riskified.com/careers/
 - group: operate
-  title: ''
+  title: Contact Sales
   type: Contact
   url: https://www.riskified.com/contact
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.riskified.com/pricing
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.riskified.com/terms
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.riskified.com/privacy-policy
 - group: operate
-  title: ''
+  title: Riskified Status
   type: StatusPage
   url: https://status.riskified.com
 - group: company
-  title: ''
+  title: Investor Relations (NYSE RSKD)
   type: InvestorRelations
   url: https://ir.riskified.com
 - group: other
-  title: ''
+  title: Adaptive Checkout Product
   type: ProductInformation
   url: https://www.riskified.com/adaptive-checkout/
 - group: other
-  title: ''
+  title: Chargeback Guarantee Product
   type: ProductInformation
   url: https://www.riskified.com/chargeback-guarantee/
 - group: other
-  title: ''
+  title: Account Secure Product
   type: ProductInformation
   url: https://www.riskified.com/account-secure/
 - group: other
-  title: ''
+  title: Policy Protect Product
   type: ProductInformation
   url: https://www.riskified.com/policy-protect/
 - group: other
-  title: ''
+  title: Dispute Resolve Product
   type: ProductInformation
   url: https://www.riskified.com/chargeback-guarantee/dispute-resolve/
 - group: company
-  title: ''
+  title: Riskified on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/riskified
 - group: company
-  title: ''
+  title: Riskified on Facebook
   type: Facebook
   url: https://www.facebook.com/RiskifiedInc
 - group: company
-  title: ''
+  title: Riskified on Instagram
   type: Instagram
   url: https://www.instagram.com/riskified/
 - group: build
-  title: ''
+  title: Riskified on GitHub
   type: GitHubOrganization
   url: https://github.com/Riskified
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/Riskified/php_sdk
 - group: build
-  title: ''
+  title: PHP SDK on Packagist
   type: SDKs
   url: https://packagist.org/packages/riskified/php_sdk
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/Riskified/java_sdk
 - group: build
-  title: ''
+  title: Java SDK on Maven Central
   type: SDKs
   url: https://central.sonatype.com/artifact/com.riskified/riskified-sdk
 - group: build
-  title: ''
+  title: .NET (C#) SDK
   type: SDKs
   url: https://github.com/Riskified/sdk_net
 - group: build
-  title: ''
+  title: .NET SDK on NuGet
   type: SDKs
   url: https://www.nuget.org/packages/Riskified.SDK
 - group: build
-  title: ''
+  title: Riskified iOS Beacon SDK (legacy)
   type: SDKs
   url: https://github.com/Riskified/riskified_ios_sdk
 - group: build
-  title: ''
+  title: Riskified iOS Beacon (publisher)
   type: SDKs
   url: https://github.com/Riskified/riskified-ios-beacon
 - group: build
-  title: ''
+  title: Riskified API Examples (PHP)
   type: Examples
   url: https://github.com/Riskified/api_examples
+- group: build
+  title: Magento 1 Extension
+  type: Integrations
+  url: https://github.com/Riskified/magento
+- group: build
+  title: Magento 2 Extension
+  type: Integrations
+  url: https://github.com/Riskified/magento2
+- group: build
+  title: Magento 2 Extension (refactor branch)
+  type: Integrations
+  url: https://github.com/Riskified/magento2new
+- group: build
+  title: Magento Deco (replacement-flow) Extension
+  type: Integrations
+  url: https://github.com/Riskified/magento-deco
+- group: build
+  title: PrestaShop Modules
+  type: Integrations
+  url: https://github.com/Riskified/PrestaShop-modules
+- group: build
+  title: Shopify Integration Guide
+  type: Integrations
+  url: https://developers.riskified.com/docs/shopify-integration
+- group: build
+  title: Salesforce Commerce Cloud Integration Guide
+  type: Integrations
+  url: https://developers.riskified.com/docs/sfcc
+- group: build
+  title: SAP Commerce / Hybris Integration Guide
+  type: Integrations
+  url: https://developers.riskified.com/docs/sap-commerce-hybris
+- group: build
+  title: commercetools Integration Guide
+  type: Integrations
+  url: https://developers.riskified.com/docs/commercetools
+- group: build
+  title: VTEX Integration Guide
+  type: Integrations
+  url: https://developers.riskified.com/docs/vtex
 - group: operate
-  title: ''
+  title: API Reference Changelog
   type: ChangeLog
   url: https://github.com/Riskified/apiref-changelog
 - group: commercial
@@ -670,12 +719,12 @@ overview: 'Riskified publishes 10 API contracts, indexed on the [APIs.io](https:
   The Riskified catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Riskified''s developer surface includes changelog, support, developer portal, API reference, getting-started guide, authentication, documentation, and 69 more developer resources.'
+  Riskified''s developer surface includes changelog, support, developer portal, API reference, getting-started guide, authentication, documentation, and 80 more developer resources.'
 plans:
 - name: Riskified Plans Pricing
   plan_count: 0
   slug: riskified-plans-pricing
-random_paper: 2
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -691,14 +740,14 @@ rules:
   slug: riskified-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 62.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.27
+      contribution: 0.39
       facet: regulatory
       mean: 20.4
-      score: 22.2
+      score: 23.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -708,15 +757,15 @@ score:
       weight: 0.1
     base: 63.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.62
+    uncapped: 62.74
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.1
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
@@ -729,7 +778,7 @@ score:
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.0
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -738,15 +787,15 @@ score:
       derived: 0
       marker_coverage: 100.0
       total: 9
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 22.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -756,7 +805,7 @@ security:
 - kind: domain-security
   name: Riskified Domain Security
   slug: riskified-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Riskified Trust Center
   slug: riskified-trust-center

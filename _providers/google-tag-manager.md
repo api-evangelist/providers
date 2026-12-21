@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 68
   human_in_the_loop: 0
@@ -184,7 +188,7 @@ common:
   url: https://marketingplatform.google.com/about/tag-manager/
 - group: other
   href: https://artifacts.apis.io/google-tag-manager/capabilities/google-tag-manager-capability-edges.yml
-  title: ''
+  title: Google Tag Manager Business Capability Map
   type: CapabilityMap
   url: capabilities/google-tag-manager-capability-edges.yml
 - group: agent
@@ -209,7 +213,7 @@ common:
   url: mcp/google-tag-manager-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/google-tag-manager/skills/_index.yml
-  title: ''
+  title: Google Tag Manager Agent Skills (6 packaged flows)
   type: AgentSkill
   url: skills/_index.yml
 - group: start
@@ -264,42 +268,42 @@ common:
   url: llms/google-tag-manager-llms.txt
 - group: other
   href: https://artifacts.apis.io/google-tag-manager/overlays/google-tag-manager-accounts-api-overlay.yaml
-  title: ''
+  title: Google Tag Manager Accounts API enhancements
   type: Overlay
   url: overlays/google-tag-manager-accounts-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/google-tag-manager/overlays/google-tag-manager-containers-api-overlay.yaml
-  title: ''
+  title: Google Tag Manager Containers API enhancements
   type: Overlay
   url: overlays/google-tag-manager-containers-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/google-tag-manager/overlays/google-tag-manager-tag-manager-api-overlay.yaml
-  title: ''
+  title: Google Tag Manager Tagmanager API enhancements
   type: Overlay
   url: overlays/google-tag-manager-tag-manager-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/google-tag-manager/overlays/google-tag-manager-triggers-api-overlay.yaml
-  title: ''
+  title: Google Tag Manager Triggers API enhancements
   type: Overlay
   url: overlays/google-tag-manager-triggers-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/google-tag-manager/overlays/google-tag-manager-user-permissions-api-overlay.yaml
-  title: ''
+  title: Google Tag Manager User Permissions API enhancements
   type: Overlay
   url: overlays/google-tag-manager-user-permissions-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/google-tag-manager/overlays/google-tag-manager-variables-api-overlay.yaml
-  title: ''
+  title: Google Tag Manager Variables API enhancements
   type: Overlay
   url: overlays/google-tag-manager-variables-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/google-tag-manager/overlays/google-tag-manager-versions-api-overlay.yaml
-  title: ''
+  title: Google Tag Manager Versions API enhancements
   type: Overlay
   url: overlays/google-tag-manager-versions-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/google-tag-manager/overlays/google-tag-manager-workspaces-api-overlay.yaml
-  title: ''
+  title: Google Tag Manager Workspaces API enhancements
   type: Overlay
   url: overlays/google-tag-manager-workspaces-api-overlay.yaml
 - group: design
@@ -363,62 +367,62 @@ common:
   url: https://www.postman.com/kinlaneapi/google-tag-manager/overview
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-audit-container-versions-workflow.yml
-  title: ''
+  title: Google Tag Manager Audit Container Versions
   type: Arazzo
   url: arazzo/google-tag-manager-audit-container-versions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-bootstrap-live-container-workflow.yml
-  title: ''
+  title: Google Tag Manager Bootstrap a Live Container
   type: Arazzo
   url: arazzo/google-tag-manager-bootstrap-live-container-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-build-and-publish-tag-workflow.yml
-  title: ''
+  title: Google Tag Manager Build and Publish a Tag End to End
   type: Arazzo
   url: arazzo/google-tag-manager-build-and-publish-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-grant-user-permission-workflow.yml
-  title: ''
+  title: Google Tag Manager Grant a User Permission
   type: Arazzo
   url: arazzo/google-tag-manager-grant-user-permission-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-inspect-live-version-workflow.yml
-  title: ''
+  title: Google Tag Manager Inspect the Live Container Version
   type: Arazzo
   url: arazzo/google-tag-manager-inspect-live-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-list-and-get-workspace-workflow.yml
-  title: ''
+  title: Google Tag Manager List and Get a Workspace
   type: Arazzo
   url: arazzo/google-tag-manager-list-and-get-workspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-provision-tagged-container-workflow.yml
-  title: ''
+  title: Google Tag Manager Provision a Tagged Container
   type: Arazzo
   url: arazzo/google-tag-manager-provision-tagged-container-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-safe-update-tag-workflow.yml
-  title: ''
+  title: Google Tag Manager Safely Update a Tag
   type: Arazzo
   url: arazzo/google-tag-manager-safe-update-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-sync-and-version-workspace-workflow.yml
-  title: ''
+  title: Google Tag Manager Sync and Version a Workspace
   type: Arazzo
   url: arazzo/google-tag-manager-sync-and-version-workspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-trigger-fired-tag-workflow.yml
-  title: ''
+  title: Google Tag Manager Wire a Trigger-Fired Tag
   type: Arazzo
   url: arazzo/google-tag-manager-trigger-fired-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-variable-backed-tag-workflow.yml
-  title: ''
+  title: Google Tag Manager Build a Variable-Backed Tag
   type: Arazzo
   url: arazzo/google-tag-manager-variable-backed-tag-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-tag-manager/arazzo/google-tag-manager-version-and-publish-workspace-workflow.yml
-  title: ''
+  title: Google Tag Manager Version and Publish a Workspace
   type: Arazzo
   url: arazzo/google-tag-manager-version-and-publish-workspace-workflow.yml
 - group: start
@@ -932,7 +936,7 @@ plans:
 - name: Google Tag Manager Plans Pricing
   plan_count: 2
   slug: google-tag-manager-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Google Tag Manager Rate Limits
@@ -980,14 +984,14 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.0
+  composite: 69.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -997,7 +1001,7 @@ score:
       weight: 0.1
     base: 65.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.03
+    uncapped: 69.2
   coverage:
     artifact_dirs: 52
     catalog_earned: 75.4
@@ -1005,7 +1009,7 @@ score:
     catalog_gap: 39.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 45.5
@@ -1018,7 +1022,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.8
+  previous_composite: 69.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1034,9 +1038,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

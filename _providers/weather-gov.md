@@ -28,26 +28,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: mostly
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-12-12'
+  score: 27.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 65
   slug: weather-gov-agentic-access
   summary_line: 65 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.weather.gov
   baseurl_source: declared
@@ -347,7 +351,7 @@ apis:
     question: Which observation stations cover a given forecast zone?
   phrasing_ops: 6
   slug: weather-gov-zones-api
-artifact_total: 370
+artifact_total: 371
 collections:
 - collection_type: open
   name: weather.gov API
@@ -392,9 +396,86 @@ collections:
   name: weather.gov Alerts Zones API
   slug: open-weather-gov-zones-api
 common:
+- group: design
+  href: https://artifacts.apis.io/weather-gov/rules/weather-gov-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/weather-gov-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/weather-gov/rules/weather-gov-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/weather-gov-rules.yml
+- group: design
+  href: https://artifacts.apis.io/weather-gov/rules/weather-gov-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/weather-gov-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/weather-gov/json-ld/weather-gov-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/weather-gov-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/weather-gov/data-model/weather-gov-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/weather-gov-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/weather-gov/errors/weather-gov-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/weather-gov-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/weather-gov/conformance/weather-gov-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/weather-gov-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/weather-gov/overlays/weather-gov-alerts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/weather-gov-alerts-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/weather-gov/hosts/weather-gov-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/weather-gov-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/weather-gov/integrations/weather-gov-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/weather-gov-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/weather-gov/vendors/weather-gov-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/weather-gov-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/weather-gov/packages/weather-gov-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/weather-gov-packages.yml
+- group: build
+  href: https://artifacts.apis.io/weather-gov/packages/weather-gov-packages.yml
+  title: ''
+  type: Packages
+  url: packages/weather-gov-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.weather.gov/help
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.weather.gov/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.weather.gov/news
 - group: other
   href: https://artifacts.apis.io/weather-gov/capabilities/weather-gov-capability-edges.yml
-  title: ''
+  title: Weather.gov Business Capability Map
   type: CapabilityMap
   url: capabilities/weather-gov-capability-edges.yml
 - group: commercial
@@ -1481,13 +1562,13 @@ modified: '2026-10-06'
 name: Weather.gov
 nav: Providers
 network: true
-overview: 'Weather.gov publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Alerts API, Aviation API, Glossary API, and 10 more. Tagged areas include Weather, Government, United States, Forecasting, and Alerts.
+overview: 'Weather.gov publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Alerts API, Aviation API, Glossary API, and 10 more. Tagged areas include Weather, Government, United States, Forecasting, and Alerts.
 
 
-  The Weather.gov catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Weather.gov catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Weather.gov''s developer surface includes engineering blog, authentication, documentation, API reference, developer portal, and 14 more developer resources.'
+  Weather.gov''s developer surface includes support, engineering blog, authentication, documentation, API reference, developer portal, and 29 more developer resources.'
 plans:
 - name: Weather.gov Plans Pricing
   plan_count: 3
@@ -1510,6 +1591,18 @@ rules:
     warn: 3
   slug: weather-gov-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: Weather.gov API Rules
+  rule_count: 50
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 1
+    warn: 9
+  slug: weather-gov-rules
+- authorship: generated
   effective_rule_count: 70
   extends:
   - spectral:oas
@@ -1522,33 +1615,33 @@ rules:
     warn: 16
   slug: weather-gov-spectral-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 45.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 0.58
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 17.2
       weight: 0.15
-    base: 38.21
+    base: 44.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.84
+    uncapped: 45.23
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 63.0
+    artifact_dirs: 34
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 7.4
   facets:
-    access_clarity: 6.4
-    contract_governance: 27.3
-    contract_quality: 70.4
-    developer_ergonomics: 39.5
-    discoverability: 66.1
+    access_clarity: 14.9
+    contract_governance: 31.8
+    contract_quality: 77.1
+    developer_ergonomics: 51.2
+    discoverability: 67.9
     operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -1557,23 +1650,25 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.0
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 13
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 17.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

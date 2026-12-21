@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The protocol's read/write boundary — a caching and relay layer between protocol participants and the Vana L1 covering the onchain primitives (identity, permissions, fees, PGE, schemas, files, DLP cont
@@ -125,12 +129,12 @@ common:
   url: mcp/vana-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/vana/llms/vana-llms.txt
-  title: ''
+  title: docs.vana.org/llms.txt
   type: LLMsTxt
   url: llms/vana-llms.txt
 - group: agent
   href: https://artifacts.apis.io/vana/llms/vana-website-llms.txt
-  title: ''
+  title: vana.org/llms.txt
   type: LLMsTxt
   url: llms/vana-website-llms.txt
 - group: design
@@ -233,21 +237,21 @@ overview: 'Vana is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   Vana''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 28 more developer resources.'
-random_paper: 2
+random_paper: 22
 score:
   band: thin
-  composite: 38.9
+  composite: 39.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 30.9
       weight: 0.15
     base: 36.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.9
+    uncapped: 39.3
   coverage:
     artifact_dirs: 24
     catalog_earned: 37.0
@@ -255,7 +259,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -263,7 +267,7 @@ score:
     developer_ergonomics: 86.0
     discoverability: 71.7
     operational_transparency: 14.3
-  previous_composite: 38.8
+  previous_composite: 38.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -273,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -290,7 +294,7 @@ security:
 - kind: domain-security
   name: Vana Domain Security
   slug: vana-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Vana Vulnerability Disclosure
   slug: vana-vulnerability-disclosure

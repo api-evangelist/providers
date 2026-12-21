@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -83,7 +87,7 @@ common:
   type: Releases
   url: https://github.com/kotoba-tech/kotoba-python/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/kotoba-tech/kotoba-python/blob/main/LICENSE
 - group: company
@@ -275,7 +279,7 @@ overview: 'Kotoba publishes 4 API contracts, indexed on the [APIs.io](https://ap
 
 
   Kotoba''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 33 more developer resources.'
-random_paper: 24
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -295,10 +299,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: -0.08
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: base
       contribution: -2.3
@@ -313,7 +317,7 @@ score:
       weight: 0.1
     base: 47.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.9
+    uncapped: 44.91
   coverage:
     artifact_dirs: 32
     catalog_earned: 44.5
@@ -321,7 +325,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
@@ -332,7 +336,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 45.2
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,9 +352,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -364,7 +368,7 @@ security:
 - kind: domain-security
   name: Kotoba Domain Security
   slug: kotoba-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: Transcribe an audio file with Kotoba (batch REST)

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - baseURL: https://app.sendoso.com/api/v3
@@ -153,11 +157,6 @@ asyncapis:
   name: Sendoso Webhooks
   slug: sendoso-webhooks-asyncapi
 common:
-- group: other
-  href: https://artifacts.apis.io/sendoso/capabilities/sendoso-capability-edges.yml
-  title: ''
-  type: CapabilityMap
-  url: capabilities/sendoso-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/sendoso/overlays/sendoso-core-overlay.yaml
   title: ''
@@ -338,6 +337,10 @@ common:
   title: ''
   type: Blog
   url: https://www.sendoso.com/blog
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.sendoso.com/directory
 - group: commercial
   title: ''
   type: Pricing
@@ -366,31 +369,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/sendoso
-- group: commercial
-  href: https://artifacts.apis.io/sendoso/terms/sendoso-terms-of-service.yml
-  title: ''
-  type: UsageTerms
-  url: terms/sendoso-terms-of-service.yml
-- group: other
-  href: https://artifacts.apis.io/sendoso/compliance/sendoso-compliance.yml
-  title: ''
-  type: Attestations
-  url: compliance/sendoso-compliance.yml
-- group: other
-  href: https://artifacts.apis.io/sendoso/eligibility/sendoso-eligibility.yml
-  title: ''
-  type: Eligibility
-  url: eligibility/sendoso-eligibility.yml
-- group: docs
-  href: https://artifacts.apis.io/sendoso/ai-preferences/sendoso-ai-preferences.yml
-  title: ''
-  type: AIPreferences
-  url: ai-preferences/sendoso-ai-preferences.yml
-- group: commercial
-  href: https://artifacts.apis.io/sendoso/data-license/sendoso-data-license.yml
-  title: ''
-  type: DataLicense
-  url: data-license/sendoso-data-license.yml
 created: '2026-05-02'
 description: Sendoso is a corporate gifting and direct mail platform that lets sales, marketing, customer success and people teams send physical gifts, branded swag, eGifts, direct mail and charitable donations at scale. The Sendoso Core API (v3) automates sending against pre-configured campaigns — physical gifts to a known address, physical gifts with recipient address collection, and eGifts delivered by email or as embeddable links — while the Marketplace and SmartSend APIs send from an open catalog and let Sendoso pick the gift from the recipient's interests. A SCIM 2.0 surface handles user provisioning, an embeddable iFrame puts the whole send flow inside a partner application, and Svix-signed webhooks report twenty-eight send lifecycle events. Sendoso also ships an OAuth-protected MCP server, an agent skill and an A2A agent card, and integrates with Salesforce, HubSpot, Outreach, SalesLoft, Marketo and other CRM and sales engagement tools.
 finops:
@@ -417,12 +395,12 @@ overview: 'Sendoso is listed with 8 APIs on the [APIs.io](https://apis.io/) netw
   The Sendoso catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Sendoso''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, sandbox, support, and 44 more developer resources.'
+  Sendoso''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, sandbox, support, and 39 more developer resources.'
 plans:
 - name: Sendoso Plans Pricing
   plan_count: 5
   slug: sendoso-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Sendoso Rate Limits
@@ -458,14 +436,14 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.0
+  composite: 54.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 3.99
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 41.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -473,25 +451,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.19
+    base: 51.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.98
+    uncapped: 54.5
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 69.0
     catalog_earned_first_party: 20.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -3.5
   facets:
-    access_clarity: 74.5
+    access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 33.0
     developer_ergonomics: 69.8
     discoverability: 80.0
     operational_transparency: 40.5
-  previous_composite: 58.3
+  previous_composite: 58.0
   provenance:
     conformance: derived
     contracts:
@@ -506,9 +484,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -550,5 +528,10 @@ tags:
 - SCIM Provisioning
 - Webhook
 - A2A
+- Gifting
+- B2B
+- Sales Enablement
+- Artificial Intelligence
+- Personalization
 website: https://www.sendoso.com/
 ---

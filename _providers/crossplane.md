@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-12-12'
+  score: 29.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -222,7 +226,7 @@ common:
   url: finops/crossplane-finops.yml
 - group: other
   href: https://artifacts.apis.io/crossplane/capabilities/crossplane-capability-edges.yml
-  title: ''
+  title: Crossplane Business Capability Map
   type: CapabilityMap
   url: capabilities/crossplane-capability-edges.yml
 - group: operate
@@ -397,7 +401,7 @@ plans:
 - name: Crossplane Plans Pricing
   plan_count: 3
   slug: crossplane-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Crossplane Rate Limits
@@ -440,19 +444,19 @@ rules:
   slug: crossplane-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.44
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 18.0
       weight: 0.15
     - against: base
-      contribution: 5.15
+      contribution: 4.75
       facet: open_source
-      score: 100.0
+      score: 96.0
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -462,15 +466,15 @@ score:
       weight: 0.1
     base: 48.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.15
+    uncapped: 52.94
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: -0.2
   facets:
     access_clarity: 12.8
     contract_governance: 31.8
@@ -480,8 +484,8 @@ score:
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 100.0
-  previous_composite: 48.8
+    score: 96.0
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -497,9 +501,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

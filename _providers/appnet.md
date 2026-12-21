@@ -12,6 +12,7 @@ access_model:
   - authentication
   - scopes
   - rate-limits
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -32,29 +33,38 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The App.net Stream API — a RESTful, OAuth 2.0-secured social API covering posts, users, follows, channels/messages, files, filters, and a real-time streaming surface. Responses use a uniform {data, me
   name: App.net Stream API
   slug: appnet-stream-api
-artifact_total: 4
+artifact_total: 5
 common:
+- group: auth
+  href: https://artifacts.apis.io/appnet/security/appnet-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/appnet-domain-security.yml
 - group: company
   title: ''
   type: Website
@@ -142,8 +152,8 @@ network: true
 overview: 'App.net is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Social, Microblogging, Messaging, and Real-Time.
 
 
-  App.net''s developer surface includes documentation, authentication, and 14 more developer resources.'
-random_paper: 4
+  App.net''s developer surface includes documentation, authentication, and 15 more developer resources.'
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: App.net Rate Limits
@@ -157,7 +167,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -180,9 +190,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -194,6 +204,10 @@ security:
   name: App.net Authentication
   slug: appnet-authentication
   summary_line: oauth2 · 1 scheme
+- kind: domain-security
+  name: App.net Domain Security
+  slug: appnet-domain-security
+  summary_line: TLSv1.3 · DMARC
 slug: appnet
 tags:
 - Company

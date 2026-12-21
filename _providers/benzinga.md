@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-12-12'
+  score: 33.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -639,16 +643,6 @@ common:
   title: ''
   type: DataLicense
   url: data-license/benzinga-data-license.yml
-coverage:
-  checked: '2026-12-08'
-  detail: Main site and API endpoints are blocked by bot protection, preventing access to machine‑readable specifications.
-  evidence:
-  - status: 403
-    url: https://www.benzinga.com
-  - status: 404
-    url: https://api.benzinga.com/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-07-21'
 description: Benzinga is a Detroit-based financial media and market data company (founded 2010, acquired by Beringer Capital in 2021) that licenses its newsroom and data products through a developer-first API platform at docs.benzinga.com. Products span real-time financial news (Newsfeed, Press Releases, Why Is It Moving), quantified news sentiment, a deep corporate-events Calendar (earnings, dividends, ratings, IPOs, splits, economics, FDA, M&A, government and insider trades), delayed quotes, historical OHLCV bars, fundamentals, logos, ticker trends, and earnings-call transcripts. Delivery is REST over https://api.benzinga.com with API-key auth, plus WebSocket streams, a TCP streaming service (tcp-v1.benzinga.io:11337), and a data webhook engine. OpenAPI and AsyncAPI specs are published in the public Benzinga/benzinga-docs GitHub repo. Access is licensing-led with a developer console registration flow; no public pricing page.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/benzinga.png
@@ -809,14 +803,14 @@ rules:
   slug: benzinga-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 58.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.05
+      contribution: 2.25
       facet: regulatory
       mean: 20.6
-      score: 34.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -824,21 +818,21 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 55.95
+    base: 56.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.41
+    uncapped: 58.86
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.5
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 69.4
+    contract_quality: 70.4
     developer_ergonomics: 64.5
     discoverability: 78.6
     operational_transparency: 54.8
@@ -849,7 +843,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.3
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -865,9 +859,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 53
   slug: microsoft-bot-framework-agentic-access
   summary_line: 53 operations · 29 acting
-api_count: 4
+api_count: 2
 apis:
 - description: Custom applications communicate directly with bots through REST and WebSocket connections.
   name: Direct Line API
@@ -114,37 +118,7 @@ apis:
   description: The Private Endpoint Connections API from Microsoft Bot Framework — 2 operation(s) for private endpoint connections.
   name: Microsoft Bot Framework Private Endpoint Connections API
   slug: microsoft-bot-framework-private-endpoint-connections-api
-- baseURL: https://api.botframework.com
-  baseurl_source: declared
-  description: The Activities API from Microsoft Bot Framework, for activities.
-  name: Microsoft Bot Framework Activities API
-  slug: microsoft-bot-framework-activities-api
-- baseURL: https://api.botframework.com
-  baseurl_source: declared
-  description: The Attachments API from Microsoft Bot Framework, for attachments.
-  name: Microsoft Bot Framework Attachments API
-  slug: microsoft-bot-framework-attachments-api
-- baseURL: https://token.botframework.com
-  baseurl_source: declared
-  description: The BotSignIn API from Microsoft Bot Framework, for botsignin.
-  name: Microsoft Bot Framework Bot Sign In API
-  slug: microsoft-bot-framework-botsignin-api
-- baseURL: https://api.botframework.com
-  baseurl_source: declared
-  description: The Conversations API from Microsoft Bot Framework, for conversations.
-  name: Microsoft Bot Framework Conversations API
-  slug: microsoft-bot-framework-conversations-api
-- baseURL: https://api.botframework.com
-  baseurl_source: declared
-  description: The Members API from Microsoft Bot Framework, for members.
-  name: Microsoft Bot Framework Members API
-  slug: microsoft-bot-framework-members-api
-- baseURL: https://token.botframework.com
-  baseurl_source: declared
-  description: The User Token API from Microsoft Bot Framework, for user token.
-  name: Microsoft Bot Framework User Token API
-  slug: microsoft-bot-framework-user-token-api
-artifact_total: 56
+artifact_total: 50
 collections:
 - collection_type: open
   name: Microsoft Bot Framework Connector REST Activities API
@@ -382,7 +356,7 @@ common:
   type: DataLicense
   url: data-license/microsoft-bot-framework-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/BotFramework-WebChat
 created: '2026-03-13'
@@ -473,7 +447,7 @@ modified: '2026-05-19'
 name: Microsoft Bot Framework
 nav: Providers
 network: true
-overview: 'Microsoft Bot Framework publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Bot API, Bot Connection API, Bot Host Settings API, and 15 more. Tagged areas include Bots, Conversational AI, Messaging, Bot Framework, and Direct Line.
+overview: 'Microsoft Bot Framework publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Bot API, Bot Connection API, Bot Host Settings API, and 9 more. Tagged areas include Bots, Conversational AI, Messaging, Bot Framework, and Direct Line.
 
 
   The Microsoft Bot Framework catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -484,7 +458,7 @@ plans:
 - name: Microsoft Bot Framework Plans Pricing
   plan_count: 2
   slug: microsoft-bot-framework-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 18
   name: Microsoft Bot Framework Rate Limits
@@ -509,14 +483,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 67.0
+  composite: 66.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.08
+      contribution: 4.2
       facet: regulatory
       mean: 17.9
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -524,25 +498,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.62
+    base: 63.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.0
+    uncapped: 66.59
   coverage:
-    artifact_dirs: 41
-    catalog_earned: 80.8
+    artifact_dirs: 43
+    catalog_earned: 77.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 34.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: -0.4
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 58.5
     developer_ergonomics: 62.1
-    discoverability: 82.1
+    discoverability: 76.8
     operational_transparency: 83.3
-  previous_composite: 66.0
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -550,16 +524,16 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 17
+      total: 10
     mcp: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

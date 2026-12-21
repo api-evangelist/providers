@@ -15,7 +15,7 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.7
-  scored_at: '2026-12-12'
+  score: 56.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,7 +56,7 @@ agentic_access:
   operation_count: 58
   slug: the-racing-api-agentic-access
   summary_line: 58 operations
-api_count: 1
+api_count: 14
 apis:
 - baseURL: https://api.theracingapi.com
   baseurl_source: declared
@@ -124,7 +128,7 @@ apis:
   description: The Trainers API from The Racing API — 7 operation(s) for trainers.
   name: The Racing API Trainers API
   slug: the-racing-api-trainers-api
-artifact_total: 423
+artifact_total: 424
 collections:
 - collection_type: open
   name: The Racing Australia API
@@ -181,6 +185,11 @@ collections:
   name: The Racing API
   slug: open-the-racing-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/the-racing-api/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: operate
   href: https://artifacts.apis.io/the-racing-api/rate-limits/the-racing-api-rate-limits.yml
   title: ''
@@ -251,7 +260,7 @@ common:
   url: https://www.theracingapi.com/login
 - group: other
   href: https://artifacts.apis.io/the-racing-api/capabilities/the-racing-api-capability-edges.yml
-  title: ''
+  title: The Racing API Business Capability Map
   type: CapabilityMap
   url: capabilities/the-racing-api-capability-edges.yml
 - group: commercial
@@ -1488,18 +1497,18 @@ modified: '2026-05-19'
 name: The Racing API
 nav: Providers
 network: true
-overview: 'The Racing API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Australia API, Courses API, Dams API, and 11 more. Tagged areas include Horse Racing, Sports, Statistics, Betting, and Analytics.
+overview: 'The Racing API is listed with 14 APIs on the [APIs.io](https://apis.io/) network, including Australia API, Courses API, Dams API, and 11 more. Tagged areas include Horse Racing, Sports, Statistics, Betting, and Analytics.
 
 
   The The Racing API catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  The Racing API''s developer surface includes authentication, documentation, pricing, and 31 more developer resources.'
+  The Racing API''s developer surface includes authentication, documentation, pricing, and 32 more developer resources.'
 plans:
 - name: The Racing API Plans Pricing
   plan_count: 0
   slug: the-racing-api-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 1
   name: The Racing API Rate Limits
@@ -1542,34 +1551,34 @@ rules:
   slug: the-racing-api-spectral-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 47.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
-    base: 44.9
+    base: 46.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.42
+    uncapped: 47.27
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 68.0
+    artifact_dirs: 34
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 47.0
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 1.9
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 76.9
-    developer_ergonomics: 20.9
-    discoverability: 75.0
+    contract_quality: 80.8
+    developer_ergonomics: 22.7
+    discoverability: 80.0
     operational_transparency: 9.5
-  previous_composite: 42.7
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1579,14 +1588,15 @@ score:
       marker_coverage: 0.0
       total: 15
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -1602,6 +1612,10 @@ security:
   name: The Racing API Domain Security
   slug: the-racing-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: get-courses
+  slug: the-racing-api-get-courses
 slug: the-racing-api
 tags:
 - Horse Racing

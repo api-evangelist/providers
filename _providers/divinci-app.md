@@ -26,29 +26,33 @@ agent_readiness:
     cli: half
     consent_identity: deployed
     delegated_identity: served
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-12-12'
+  score: 45.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: RESTful API for managing AI releases, RAG knowledge bases, fine‑tuning, transcripts, and more.
@@ -255,7 +259,7 @@ plans:
 - name: Divinci Plans Pricing
   plan_count: 4
   slug: divinci-app-plans-pricing
-random_paper: 16
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -271,14 +275,14 @@ rules:
   slug: divinci-app-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 46.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.69
+      contribution: 1.01
       facet: regulatory
       mean: 17.9
-      score: 22.5
+      score: 24.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -288,7 +292,7 @@ score:
       weight: 0.1
     base: 45.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.8
+    uncapped: 46.12
   coverage:
     artifact_dirs: 28
     catalog_earned: 74.8
@@ -304,7 +308,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 83.9
     operational_transparency: 28.6
-  previous_composite: 45.5
+  previous_composite: 45.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -319,9 +323,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

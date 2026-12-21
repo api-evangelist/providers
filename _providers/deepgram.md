@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.7
-  scored_at: '2026-12-12'
+  score: 59.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -658,7 +662,7 @@ common:
   url: plans/deepgram-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/deepgram/capabilities/deepgram-capability-edges.yml
-  title: ''
+  title: Deepgram Business Capability Map
   type: CapabilityMap
   url: capabilities/deepgram-capability-edges.yml
 - group: agent
@@ -682,52 +686,52 @@ common:
   url: https://www.postman.com/kinlaneapi/deepgram/overview
 - group: design
   href: https://artifacts.apis.io/deepgram/arazzo/deepgram-audit-project-usage-workflow.yml
-  title: ''
+  title: Deepgram Audit Project Usage and Billing
   type: Arazzo
   url: arazzo/deepgram-audit-project-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/deepgram/arazzo/deepgram-balance-gated-transcription-workflow.yml
-  title: ''
+  title: Deepgram Balance-Gated Transcription
   type: Arazzo
   url: arazzo/deepgram-balance-gated-transcription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/deepgram/arazzo/deepgram-diarized-transcript-intelligence-workflow.yml
-  title: ''
+  title: Deepgram Diarized Transcript Intelligence
   type: Arazzo
   url: arazzo/deepgram-diarized-transcript-intelligence-workflow.yml
 - group: design
   href: https://artifacts.apis.io/deepgram/arazzo/deepgram-invite-and-confirm-member-workflow.yml
-  title: ''
+  title: Deepgram Invite and Confirm a Project Member
   type: Arazzo
   url: arazzo/deepgram-invite-and-confirm-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/deepgram/arazzo/deepgram-provision-project-key-workflow.yml
-  title: ''
+  title: Deepgram Provision a Project API Key
   type: Arazzo
   url: arazzo/deepgram-provision-project-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/deepgram/arazzo/deepgram-rotate-project-key-workflow.yml
-  title: ''
+  title: Deepgram Rotate a Project API Key
   type: Arazzo
   url: arazzo/deepgram-rotate-project-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/deepgram/arazzo/deepgram-select-model-and-transcribe-workflow.yml
-  title: ''
+  title: Deepgram Select a Model and Transcribe
   type: Arazzo
   url: arazzo/deepgram-select-model-and-transcribe-workflow.yml
 - group: design
   href: https://artifacts.apis.io/deepgram/arazzo/deepgram-transcribe-analyze-synthesize-workflow.yml
-  title: ''
+  title: Deepgram Transcribe, Analyze, and Synthesize
   type: Arazzo
   url: arazzo/deepgram-transcribe-analyze-synthesize-workflow.yml
 - group: design
   href: https://artifacts.apis.io/deepgram/arazzo/deepgram-transcribe-and-track-usage-workflow.yml
-  title: ''
+  title: Deepgram Transcribe Audio and Track Usage
   type: Arazzo
   url: arazzo/deepgram-transcribe-and-track-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/deepgram/arazzo/deepgram-update-member-scopes-workflow.yml
-  title: ''
+  title: Deepgram Update a Member's Scopes
   type: Arazzo
   url: arazzo/deepgram-update-member-scopes-workflow.yml
 - group: company
@@ -735,43 +739,43 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/deepgram
 - group: docs
-  title: ''
+  title: Developer Portal
   type: Documentation
   url: https://developers.deepgram.com/home
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://developers.deepgram.com/reference/deepgram-api-overview
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://deepgram.com/pricing
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://developers.deepgram.com/docs/authenticating
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://developers.deepgram.com/changelog
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/deepgram/deepgram-python-sdk
 - group: build
-  title: ''
+  title: JavaScript SDK
   type: SDKs
   url: https://github.com/deepgram/deepgram-js-sdk
 - group: company
-  title: ''
+  title: Deepgram
   type: Website
   url: https://deepgram.com/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://deepgram.com/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://deepgram.com/tos
 - group: design
@@ -789,6 +793,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/deepgram-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://deepgram.com/partners
 - group: agent
   title: ''
   type: LlmsText
@@ -799,15 +807,15 @@ common:
   type: DataProcessing
   url: privacy/deepgram-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/deepgram/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/deepgram/deepgram-go-sdk
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/deepgram/deepgram-dotnet-sdk
 coverage:
@@ -1186,7 +1194,7 @@ overview: 'Deepgram publishes 5 API contracts, indexed on the [APIs.io](https://
   The Deepgram catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 6 Spectral governance rulesets.
 
 
-  Deepgram''s developer surface includes changelog, support, signup flow, getting-started guide, engineering blog, API reference, authentication, and 63 more developer resources.'
+  Deepgram''s developer surface includes changelog, support, signup flow, getting-started guide, engineering blog, API reference, authentication, and 64 more developer resources.'
 plans:
 - name: Deepgram Plans Pricing
   plan_count: 15
@@ -1194,7 +1202,7 @@ plans:
 - name: Deepgram Price Estimates
   plan_count: 0
   slug: deepgram-price-estimates
-random_paper: 25
+random_paper: 37
 rate_limits:
 - limit_count: 4
   name: Deepgram Rate Limits
@@ -1273,14 +1281,14 @@ rules:
   slug: deepgram-text-to-speech-api-rules
 score:
   band: exemplar
-  composite: 66.8
+  composite: 66.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.55
+      contribution: 1.64
       facet: regulatory
       mean: 17.9
-      score: 28.2
+      score: 28.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1290,15 +1298,15 @@ score:
       weight: 0.1
     base: 65.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.82
+    uncapped: 66.91
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 44
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.2
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 31.8
@@ -1312,7 +1320,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.6
+  previous_composite: 66.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1328,10 +1336,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 1
@@ -191,7 +195,7 @@ artifact_total: 35
 common:
 - group: other
   href: https://artifacts.apis.io/nuance/capabilities/nuance-capability-edges.yml
-  title: ''
+  title: Nuance Business Capability Map
   type: CapabilityMap
   url: capabilities/nuance-capability-edges.yml
 - group: agent
@@ -254,7 +258,7 @@ common:
   type: PrivacyPolicy
   url: https://dragon.nuance.com/en-us/privacy-policies.html
 - group: other
-  title: ''
+  title: Microsoft
   type: ParentCompany
   url: https://apis.io/providers/microsoft/
 - group: auth
@@ -349,7 +353,7 @@ overview: 'Nuance publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Nuance''s developer surface includes changelog, documentation, API reference, getting-started guide, signup flow, authentication, CLI, and 23 more developer resources.'
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 16
   name: Nuance Rate Limits
@@ -374,14 +378,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 48.3
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.94
+      contribution: 1.38
       facet: regulatory
       mean: 12.1
-      score: 25.0
+      score: 21.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -391,15 +395,15 @@ score:
       weight: 0.1
     base: 47.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.25
+    uncapped: 47.7
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -0.6
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
@@ -407,7 +411,7 @@ score:
     developer_ergonomics: 65.1
     discoverability: 73.2
     operational_transparency: 47.6
-  previous_composite: 48.1
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -422,9 +426,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 25.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

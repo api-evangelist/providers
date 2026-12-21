@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -60,71 +64,195 @@ apis:
   baseurl_source: declared
   description: The budgets API from Standard Metrics — 1 operation(s) for budgets.
   name: Standard Metrics Budgets API
+  phrasing_intents:
+  - id: budgets_list
+    intent: List a company's budgets
+    question: What budgets exist for a company?
+  phrasing_ops: 1
   slug: standard-metrics-budgets-api
 - baseURL: https://app.standardmetrics.io
   baseurl_source: contract
   description: The cap_table API from Standard Metrics — 10 operation(s) for cap_table.
   name: Standard Metrics Cap Table API
+  phrasing_intents:
+  - id: get_financing_events
+    intent: Get a portfolio company's financing rounds
+    question: What stage and pre-money valuation did a portfolio company raise at?
+  - id: get_share_classes
+    intent: Get a company's share classes
+    question: What share classes exist on a portfolio company's cap table?
+  - id: get_transactions
+    intent: Get a company's transactions
+    question: What sales, conversions and exercises have happened on a company's cap table?
+  - id: get_securities
+    intent: Get a company's securities
+    question: Which securities are held in a portfolio company's cap table?
+  - id: add_share_classes
+    intent: Add share classes to a cap table
+    question: How do I add new share classes to a portfolio company?
+  - id: add_financing_rounds
+    intent: Add financing rounds to cap tables
+    question: How do I add a new financing round to several portfolio companies?
+  - id: upsert_overrides
+    intent: Set ownership, valuation and fair value overrides
+    question: How do I override a portfolio company's ownership percentage?
+  - id: add_transactions
+    intent: Add sales, conversions and exercises to a cap table
+    question: How do I record a sale of securities on a company's cap table?
+  phrasing_ops: 10
   slug: standard-metrics-cap-table-api
 - baseURL: https://api.standardmetrics.io/v1
   baseurl_source: declared
   description: The companies API from Standard Metrics — 3 operation(s) for companies.
   name: Standard Metrics Companies API
+  phrasing_intents:
+  - id: companies_list
+    intent: List companies
+    question: Which companies are in my firm's portfolio?
+  - id: companies_create
+    intent: Create a company
+    question: How do I add a new company to the portfolio?
+  - id: companies_partial_update
+    intent: Update a company
+    question: Can I change the investment lead on a company?
+  - id: companies_logo_create
+    intent: Upload a company logo
+    question: How do I upload a logo for a company?
+  phrasing_ops: 4
   slug: standard-metrics-companies-api
 - baseURL: https://api.standardmetrics.io/v1
   baseurl_source: declared
   description: The custom-columns API from Standard Metrics — 3 operation(s) for custom-columns.
   name: Standard Metrics Custom Columns API
+  phrasing_intents:
+  - id: custom-columns_list
+    intent: Get custom column values for a company
+    question: How do I see the custom column values set on a company?
+  - id: custom-columns_options_list
+    intent: List custom column options
+    question: What options are available for a select custom column?
+  - id: custom-columns_values_update
+    intent: Update custom column values for a company
+    question: How do I change the values of custom columns on a company?
+  phrasing_ops: 3
   slug: standard-metrics-custom-columns-api
 - baseURL: https://api.standardmetrics.io/v1
   baseurl_source: declared
   description: The documents API from Standard Metrics — 2 operation(s) for documents.
   name: Standard Metrics Documents API
+  phrasing_intents:
+  - id: documents_list
+    intent: List a company's documents
+    question: Which documents have been uploaded to a company's library?
+  - id: documents_create
+    intent: Upload a document to a company
+    question: How do I add a PDF or spreadsheet to a company's document library?
+  - id: documents_download_list
+    intent: Download a document
+    question: How do I download a document from the library?
+  phrasing_ops: 3
   slug: standard-metrics-documents-api
 - baseURL: https://api.standardmetrics.io/v1
   baseurl_source: declared
   description: The firm-details API from Standard Metrics — 1 operation(s) for firm-details.
   name: Standard Metrics Firm Details API
+  phrasing_intents:
+  - id: firm-details_read
+    intent: Get the current user's information
+    question: Which user is my API token authenticated as?
+  phrasing_ops: 1
   slug: standard-metrics-firm-details-api
 - baseURL: https://api.standardmetrics.io/v1
   baseurl_source: declared
   description: The funds API from Standard Metrics — 1 operation(s) for funds.
   name: Standard Metrics Funds API
+  phrasing_intents:
+  - id: funds_list
+    intent: List funds
+    question: Which funds does my firm manage?
+  phrasing_ops: 1
   slug: standard-metrics-funds-api
 - baseURL: https://api.standardmetrics.io/v1
   baseurl_source: declared
   description: The information-reports API from Standard Metrics — 1 operation(s) for information-reports.
   name: Standard Metrics Information Reports API
+  phrasing_intents:
+  - id: information-reports_list
+    intent: List information reports
+    question: Which documents, metrics and outstanding requirements are in my information reports?
+  phrasing_ops: 1
   slug: standard-metrics-information-reports-api
 - baseURL: https://api.standardmetrics.io/v1
   baseurl_source: declared
   description: The information-requests API from Standard Metrics — 1 operation(s) for information-requests.
   name: Standard Metrics Information Requests API
+  phrasing_intents:
+  - id: information-requests_list
+    intent: List information requests
+    question: Which information requests have been sent to my firm?
+  phrasing_ops: 1
   slug: standard-metrics-information-requests-api
 - baseURL: https://api.standardmetrics.io/v1
   baseurl_source: declared
   description: The metrics API from Standard Metrics — 3 operation(s) for metrics.
   name: Standard Metrics API
+  phrasing_intents:
+  - id: metrics_list
+    intent: List a company's metrics
+    question: How do I pull a company's revenue and expense metrics for a date range?
+  - id: metrics_create
+    intent: Upload metrics data for a company
+    question: How do I upload new standard or custom metrics for a company?
+  - id: metrics_options_list
+    intent: List available metrics and categories
+    question: What metric categories and types are available for a firm?
+  - id: metrics_delete
+    intent: Delete a metric
+    question: How do I delete a single metric datum?
+  phrasing_ops: 4
   slug: standard-metrics-metrics-api
 - baseURL: https://api.standardmetrics.io/v1
   baseurl_source: declared
   description: The notes API from Standard Metrics — 1 operation(s) for notes.
   name: Standard Metrics Notes API
+  phrasing_intents:
+  - id: notes_list
+    intent: List notes for a company
+    question: What notes have been written about a company?
+  - id: notes_create
+    intent: Write notes for a company
+    question: Can I write notes for a company?
+  phrasing_ops: 2
   slug: standard-metrics-notes-api
 - baseURL: https://api.standardmetrics.io
   baseurl_source: contract
   description: The O API from Standard Metrics — 1 operation(s) for o.
   name: Standard Metrics O API
+  phrasing_intents:
+  - id: postOToken
+    intent: Get an API access token
+    question: How do I get an access token for the Standard Metrics API?
+  phrasing_ops: 1
   slug: standard-metrics-o-api
 - baseURL: https://api.standardmetrics.io/v1
   baseurl_source: declared
   description: The users API from Standard Metrics — 1 operation(s) for users.
   name: Standard Metrics Users API
+  phrasing_intents:
+  - id: users_list
+    intent: List users in the firm
+    question: Which users are in my firm?
+  phrasing_ops: 1
   slug: standard-metrics-users-api
 - baseURL: https://api.standardmetrics.io/v1
   baseurl_source: declared
   description: The whoami API from Standard Metrics — 1 operation(s) for whoami.
   name: Standard Metrics Whoami API
+  phrasing_intents:
+  - id: whoami_read
+    intent: Get the authenticated user
+    question: Who am I logged in as?
+  phrasing_ops: 1
   slug: standard-metrics-whoami-api
 artifact_total: 39
 collections:
@@ -173,7 +301,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/standard-metrics/capabilities/standard-metrics-capability-edges.yml
-  title: ''
+  title: Standard Metrics Business Capability Map
   type: CapabilityMap
   url: capabilities/standard-metrics-capability-edges.yml
 - group: company
@@ -367,7 +495,7 @@ overview: 'Standard Metrics publishes 3 API contracts, indexed on the [APIs.io](
 
 
   Standard Metrics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 31 more developer resources.'
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Standard Metrics Rate Limits
@@ -392,14 +520,14 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 61.9
+  composite: 62.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -407,9 +535,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 53.77
+    base: 53.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.91
+    uncapped: 62.21
   coverage:
     artifact_dirs: 36
     catalog_earned: 52.5
@@ -417,11 +545,11 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 53.0
+    contract_quality: 53.3
     developer_ergonomics: 57.6
     discoverability: 80.0
     operational_transparency: 40.5
@@ -431,7 +559,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.2
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -451,9 +579,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -467,7 +595,7 @@ security:
 - kind: domain-security
   name: Standard Metrics Domain Security
   slug: standard-metrics-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Standard Metrics Trust Center
   slug: standard-metrics-trust-center

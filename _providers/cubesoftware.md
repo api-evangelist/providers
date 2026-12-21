@@ -33,26 +33,30 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-12-12'
+  score: 36.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 167
   human_in_the_loop: 1
-  name: Cube Agentic Access
+  name: Cube Planning, Inc. Agentic Access
   operation_count: 296
   slug: cubesoftware-agentic-access
   summary_line: 296 operations · 167 acting · 1 human-in-the-loop
@@ -599,6 +603,32 @@ apis:
   baseurl_source: declared
   description: The Integrations API from Cube — 7 operation(s) for integrations.
   name: Cube Integrations API
+  phrasing_intents:
+  - id: company_integrations_list
+    intent: List a company's integrations
+    question: Which integrations are connected to my company?
+  - id: company_integrations_create
+    intent: Add an integration to a company
+    question: How do I connect a new integration to my company?
+  - id: company_integrations_retrieve
+    intent: Get a company integration
+    question: How do I look up one integration a company has?
+  - id: company_integrations_partial_update
+    intent: Update a company integration's settings
+    question: Can I change the settings of an integration a company already has?
+  - id: company_integrations_destroy
+    intent: Remove an integration from a company
+    question: How do I disconnect an integration from my company?
+  - id: integrations_list
+    intent: List all integrations
+    question: What integrations are installed in my company?
+  - id: integrations_retrieve
+    intent: Get an integration
+    question: How do I look up an integration by ID?
+  - id: integrations_merge_link_complete_create
+    intent: Complete a Merge link setup
+    question: How do I finish a Merge link connection after the user signs in?
+  phrasing_ops: 10
   slug: cubesoftware-integrations-api
 - baseURL: https://api.cubesoftware.com
   baseurl_source: declared
@@ -885,8 +915,8 @@ apis:
   slug: cubesoftware-workflow-api
 - baseURL: https://api.cubesoftware.com
   baseurl_source: declared
-  description: The Chat Messages API from Cube, for chat messages.
-  name: Cube Chat Messages API
+  description: The Chat Messages API from Cube Planning, Inc., for chat messages.
+  name: Cube Planning, Inc. Chat Messages API
   phrasing_intents:
   - id: agents_chat_messages_retrieve
     intent: List chat messages in a session
@@ -901,8 +931,8 @@ apis:
   slug: cubesoftware-chat-messages-api
 - baseURL: https://api.cubesoftware.com
   baseurl_source: declared
-  description: The Chat Sessions API from Cube, for chat sessions.
-  name: Cube Chat Sessions API
+  description: The Chat Sessions API from Cube Planning, Inc., for chat sessions.
+  name: Cube Planning, Inc. Chat Sessions API
   phrasing_intents:
   - id: agents_chat_sessions_list
     intent: List my chat sessions
@@ -917,8 +947,8 @@ apis:
   slug: cubesoftware-chat-sessions-api
 - baseURL: https://api.cubesoftware.com
   baseurl_source: declared
-  description: The Content Type API from Cube, for content type.
-  name: Cube Content Type API
+  description: The Content Type API from Cube Planning, Inc., for content type.
+  name: Cube Planning, Inc. Content Type API
   phrasing_intents:
   - id: content_types_list
     intent: List content types
@@ -930,8 +960,8 @@ apis:
   slug: cubesoftware-content-type-api
 - baseURL: https://api.cubesoftware.com
   baseurl_source: declared
-  description: The Permission Sets API from Cube, for permission sets.
-  name: Cube Permission Sets API
+  description: The Permission Sets API from Cube Planning, Inc., for permission sets.
+  name: Cube Planning, Inc. Permission Sets API
   phrasing_intents:
   - id: permissionsets_list
     intent: List permission sets
@@ -1120,7 +1150,7 @@ common:
   url: plans/cubesoftware-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/cubesoftware/capabilities/cubesoftware-capability-edges.yml
-  title: ''
+  title: Cube Business Capability Map
   type: CapabilityMap
   url: capabilities/cubesoftware-capability-edges.yml
 - group: company
@@ -1175,6 +1205,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.cubesoftware.com/privacy-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.cubesoftware.com/integrations
 - group: operate
   title: ''
   type: ChangeLog
@@ -1292,7 +1326,7 @@ description: Cube is an AI-powered financial planning and analysis (FP&A) platfo
 finops:
 - has_sources: true
   method: derived
-  name: Cube Finops
+  name: Cube Planning, Inc. Finops
   primary_unit: ''
   service_category: ''
   slug: cubesoftware-finops
@@ -1711,27 +1745,27 @@ jsonld:
   slug: cubesoftware-context
 layout: provider
 modified: '2026-09-16'
-name: Cube
+name: Cube Planning, Inc.
 nav: Providers
 network: true
-overview: 'Cube publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Agents API, Attributes API, Audit Trail API, and 39 more. Tagged areas include Company, FP&A, Financial Planning, Finance, and Budgeting.
+overview: 'Cube Planning, Inc. publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Cube Agents API, Cube Attributes API, Cube Audit Trail API, and 39 more. Tagged areas include Company, FP&A, Financial Planning, Finance, and Budgeting.
 
 
-  The Cube catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Cube Planning, Inc. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cube''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
+  Cube Planning, Inc.''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
-- name: Cube Plans Pricing
+- name: Cube Planning, Inc. Plans Pricing
   plan_count: 3
   slug: cubesoftware-plans-pricing
-random_paper: 2
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 101
   extends:
   - spectral:oas
-  name: Cube API Rules
+  name: Cube Planning, Inc. API Rules
   rule_count: 60
   severity_counts:
     error: 44
@@ -1740,46 +1774,46 @@ rules:
     warn: 13
   slug: cubesoftware-rules
 scopes:
-- name: Cube Scopes
+- name: Cube Planning, Inc. Scopes
   scope_count: 3
   slug: cubesoftware-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: exemplar
-  composite: 67.8
+  band: strong
+  composite: 66.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
-    base: 61.69
+    base: 62.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.75
+    uncapped: 66.08
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 48
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.2
+  delta: -1.7
   facets:
     access_clarity: 76.6
     contract_governance: 35.6
     contract_quality: 72.5
-    developer_ergonomics: 57.6
+    developer_ergonomics: 62.1
     discoverability: 75.0
     operational_transparency: 38.1
-  previous_composite: 61.6
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1789,7 +1823,7 @@ score:
       marker_coverage: 100.0
       total: 42
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -1801,25 +1835,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/cubesoftware/cubesoftware-2026-07-25T210859.png
 security:
 - kind: authentication
-  name: Cube Authentication
+  name: Cube Planning, Inc. Authentication
   slug: cubesoftware-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Cube Domain Security
+  name: Cube Planning, Inc. Domain Security
   slug: cubesoftware-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Cube Trust Center
+  name: Cube Planning, Inc. Trust Center
   slug: cubesoftware-trust-center
   summary_line: trust center published
 skill_count: 3

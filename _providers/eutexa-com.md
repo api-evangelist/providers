@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-12-12'
+  score: 40.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.eutexa.com
@@ -243,7 +247,7 @@ plans:
 - name: Eutexa Plans Pricing
   plan_count: 3
   slug: eutexa-com-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Eutexa Rate Limits
@@ -268,20 +272,20 @@ scopes:
   summary_line: 23 scopes
 score:
   band: developing
-  composite: 47.8
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 3.99
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 41.7
       weight: 0.15
     base: 43.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.76
+    uncapped: 47.75
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 65.2
     catalog_earned_first_party: 12.0
     catalog_gap: 49.9
@@ -301,7 +305,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.9
+  previous_composite: 47.8
   provenance:
     conformance: first-party
     contracts:
@@ -316,9 +320,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

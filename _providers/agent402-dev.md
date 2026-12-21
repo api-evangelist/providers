@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -88,7 +92,7 @@ common:
   type: Website
   url: https://agent402.dev/
 - group: commercial
-  title: ''
+  title: Resource Catalog — per-call USDC price of every resource (homepage table); the machine-readable price list is the x402 manifest
   type: Pricing
   url: https://agent402.dev/
 - group: agent
@@ -97,7 +101,7 @@ common:
   type: LLMsTxt
   url: llms/agent402-dev-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt as served by the provider
   type: LLMsTxt
   url: https://agent402.dev/llms.txt
 - group: other
@@ -112,12 +116,12 @@ common:
   url: well-known/agent402-dev-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/agent402-dev/mcp/agent402-dev-mcp.yml
-  title: ''
+  title: No MCP server — /mcp and /.well-known/mcp.json answer 410 Gone (a retired surface); this manifest records that evidence and an API-Evangelist-derived candidate tool list. NOT a live MCPServer.
   type: X-MCPServerCandidate
   url: mcp/agent402-dev-mcp.yml
 - group: build
   href: https://artifacts.apis.io/agent402-dev/packages/agent402-dev-packages.yml
-  title: ''
+  title: No first-party SDK; the provider pins four third-party npm buyer packages. The agent402-* npm namespace belongs to agent402.tools, a different company.
   type: Packages
   url: packages/agent402-dev-packages.yml
 - group: auth
@@ -212,7 +216,7 @@ plans:
 - name: agent402.dev Plans Pricing
   plan_count: 1
   slug: agent402-dev-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: agent402.dev Rate Limits
@@ -236,10 +240,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.53
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 9.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -249,7 +253,7 @@ score:
       weight: 0.1
     base: 43.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.24
+    uncapped: 41.17
   coverage:
     artifact_dirs: 27
     catalog_earned: 52.5
@@ -257,7 +261,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 31.8
@@ -265,7 +269,7 @@ score:
     developer_ergonomics: 48.3
     discoverability: 64.3
     operational_transparency: 19.0
-  previous_composite: 41.5
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -281,9 +285,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

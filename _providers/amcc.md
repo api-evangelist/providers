@@ -19,7 +19,7 @@ name: AMCC
 nav: Providers
 network: true
 overview: AMCC is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Chips, Processors, and ARM.
-random_paper: 12
+random_paper: 4
 slug: amcc
 tags:
 - Company

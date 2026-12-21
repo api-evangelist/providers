@@ -23,7 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: half
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.4
-  scored_at: '2026-12-12'
+  score: 65.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -163,7 +167,7 @@ apis:
   description: The Lip Sync API from Tavus, for lip sync.
   name: Tavus Lip Sync API
   slug: tavus-lip-sync-api
-artifact_total: 56
+artifact_total: 64
 asyncapis:
 - description: ''
   name: Tavus Webhooks
@@ -333,7 +337,7 @@ common:
   url: https://docs.tavus.io\
 - group: other
   href: https://artifacts.apis.io/tavus/capabilities/tavus-capability-edges.yml
-  title: ''
+  title: Tavus Business Capability Map
   type: CapabilityMap
   url: capabilities/tavus-capability-edges.yml
 - group: commercial
@@ -401,11 +405,11 @@ common:
   type: Attestations
   url: compliance/tavus-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tavus-engineering/tavus-skills
 created: '2026-05-23'
-description: Tavus builds the Conversational Video Interface (CVI), an end-to-end pipeline that combines AI behavior with lifelike digital humans for real-time video conversations. The platform lets developers create personal AI replicas from a short video or a single image (Phoenix-4 and image-to-replica), generate async personalized videos, and run real-time conversational sessions backed by configurable personas, custom LLMs, tools, and document knowledge bases. Tavus targets product teams embedding human-like AI into sales, support, healthcare, education, and recruiting experiences, and monetizes through usage-based developer pricing and enterprise contracts.
+description: Tavus builds the Conversational Video Interface (CVI), an end‑to‑end platform that combines advanced AI behavior with lifelike digital humans to enable real‑time, face‑to‑face video conversations. Developers can create personal AI replicas from a short video or a single image using the Phoenix‑4 model or image‑to‑replica technology, generate asynchronous personalized videos, and run live conversational sessions backed by configurable personas, custom large language models, tool integrations, and document knowledge bases. The service targets product teams looking to embed human‑like AI into sales, support, healthcare, education, and recruiting experiences, offering usage‑based developer pricing and enterprise contracts for scalable deployment across industries.
 finops:
 - has_sources: true
   method: derived
@@ -419,6 +423,12 @@ json_schemas:
 - name: canvasInteractionRequest
   property_count: 7
   slug: tavus-canvas-interaction-request
+- name: conferencingLayer
+  property_count: 2
+  slug: tavus-conferencing-layer
+- name: conferencingUsernameCheck
+  property_count: 2
+  slug: tavus-conferencing-username-check
 - name: connector
   property_count: 15
   slug: tavus-connector
@@ -428,12 +438,30 @@ json_schemas:
 - name: deployment
   property_count: 16
   slug: tavus-deployment
+- name: learnedMemory
+  property_count: 2
+  slug: tavus-learned-memory
+- name: memoryStore
+  property_count: 7
+  slug: tavus-memory-store
+- name: memoryStoreSummary
+  property_count: 3
+  slug: tavus-memory-store-summary
+- name: pinnedMemory
+  property_count: 4
+  slug: tavus-pinned-memory
 - name: recording_storage_config
   property_count: 13
   slug: tavus-recording-storage-config
+- name: SkillAttachment
+  property_count: 4
+  slug: tavus-skill-attachment
 - name: tool
   property_count: 14
   slug: tavus-tool
+- name: Voice
+  property_count: 8
+  slug: tavus-voice
 jsonld:
 - class_count: 42
   name: Tavus Context
@@ -469,53 +497,53 @@ rate_limits:
   slug: tavus-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 99
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Tavus API Rules
-  rule_count: 58
+  rule_count: 57
   severity_counts:
-    error: 37
+    error: 40
     hint: 0
-    info: 5
-    warn: 16
+    info: 3
+    warn: 14
   slug: tavus-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.51
+      contribution: -0.3
       facet: regulatory
       mean: 17.9
-      score: 14.5
+      score: 15.9
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 59.0
+    base: 59.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.56
+    uncapped: 58.61
   coverage:
     artifact_dirs: 40
-    catalog_earned: 76.2
+    catalog_earned: 79.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 38.9
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.0
+  delta: -2.0
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 71.3
+    contract_quality: 73.8
     developer_ergonomics: 66.9
     discoverability: 75.0
     operational_transparency: 31.0
-  previous_composite: 46.6
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -531,13 +559,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 14.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 15.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/tavus/tavus-2026-06-20T194933.png
 security:
 - kind: authentication

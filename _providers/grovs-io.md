@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-12-12'
+  score: 24.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for grovs platform providing deep linking, analytics, push and in‑app messaging.
@@ -64,7 +68,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/grovs-io/capabilities/grovs-io-capability-edges.yml
-  title: ''
+  title: grovs Business Capability Map
   type: CapabilityMap
   url: capabilities/grovs-io-capability-edges.yml
 - group: commercial
@@ -189,7 +193,7 @@ common:
   type: Pricing
   url: https://www.grovs.io/pricing
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/grovs-io/mcp
 coverage:
@@ -243,7 +247,7 @@ plans:
 - name: grovs Plans Pricing
   plan_count: 4
   slug: grovs-io-plans-pricing
-random_paper: 10
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -263,16 +267,16 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.07
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 28.9
       weight: 0.15
     base: 47.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.54
+    uncapped: 49.47
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
@@ -306,9 +310,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

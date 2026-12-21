@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -162,7 +166,7 @@ overview: 'mypinpal-com is profiled on the [APIs.io](https://apis.io/) network. 
 
 
   mypinpal-com''s developer surface includes authentication, support, documentation, getting-started guide, and 16 more developer resources.'
-random_paper: 6
+random_paper: 38
 scopes:
 - name: mypinpal-com Scopes
   scope_count: 1
@@ -170,18 +174,18 @@ scopes:
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 23.5
+  composite: 23.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.95
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 28.1
       weight: 0.15
     base: 21.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.53
+    uncapped: 23.78
   coverage:
     artifact_dirs: 18
     catalog_earned: 27.0
@@ -189,7 +193,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -211,7 +215,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.7
+  previous_composite: 23.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -220,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

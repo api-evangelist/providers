@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 3
@@ -142,7 +146,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/artifact-hub/capabilities/artifact-hub-capability-edges.yml
-  title: ''
+  title: Artifact Hub Business Capability Map
   type: CapabilityMap
   url: capabilities/artifact-hub-capability-edges.yml
 - group: company
@@ -166,7 +170,7 @@ common:
   type: ContributionGuide
   url: https://github.com/artifacthub/hub/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/artifacthub/hub/blob/master/LICENSE
 - group: agent
@@ -368,7 +372,7 @@ plans:
 - name: Artifact Hub Plans Pricing
   plan_count: 0
   slug: artifact-hub-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Artifact Hub Rate Limits
@@ -388,14 +392,14 @@ rules:
   slug: artifact-hub-rules
 score:
   band: developing
-  composite: 51.4
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 33.0
       weight: 0.15
     - against: base
       contribution: 5.6
@@ -410,7 +414,7 @@ score:
       weight: 0.1
     base: 44.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.38
+    uncapped: 51.62
   coverage:
     artifact_dirs: 37
     catalog_earned: 41.5
@@ -429,7 +433,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 51.2
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -445,9 +449,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

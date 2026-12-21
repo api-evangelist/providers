@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
@@ -19,7 +19,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: false
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: true
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-12-12'
+  score: 38.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -231,7 +235,7 @@ common:
   type: Attestations
   url: compliance/restate-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://restate.dev/.well-known/agent-skills/index.json
 crds:
@@ -297,7 +301,7 @@ plans:
 - name: Restate Plans Pricing
   plan_count: 3
   slug: restate-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Restate Rate Limits
@@ -328,14 +332,14 @@ rules:
   slug: restate-rules
 score:
   band: thin
-  composite: 38.1
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.21
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 13.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -345,7 +349,7 @@ score:
       weight: 0.1
     base: 39.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.1
+    uncapped: 38.68
   coverage:
     artifact_dirs: 22
     catalog_earned: 64.0
@@ -353,7 +357,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.6
   facets:
     access_clarity: 17.0
     contract_governance: 27.3
@@ -361,7 +365,7 @@ score:
     developer_ergonomics: 38.8
     discoverability: 64.3
     operational_transparency: 26.2
-  previous_composite: 37.0
+  previous_composite: 38.1
   provenance:
     agentic_access: derived
     contracts:
@@ -374,9 +378,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

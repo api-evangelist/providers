@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 130
   human_in_the_loop: 2
@@ -1146,7 +1150,7 @@ apis:
     question: How do I turn off all IoT Core logs?
   phrasing_ops: 2
   slug: amazon-iot-device-management-v2-logging-options-api
-artifact_total: 1000
+artifact_total: 1003
 collections:
 - collection_type: postman
   name: AWS IoT Accept Certificate Transfer API
@@ -1685,7 +1689,7 @@ common:
   url: plans/amazon-iot-device-management-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-iot-device-management/capabilities/amazon-iot-device-management-capability-edges.yml
-  title: ''
+  title: Amazon IoT Device Management Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-iot-device-management-capability-edges.yml
 - group: build
@@ -1784,6 +1788,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-iot-device-management-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: other
   href: https://artifacts.apis.io/amazon-iot-device-management/compliance/amazon-iot-device-management-compliance.yml
   title: ''
@@ -2427,6 +2435,13 @@ graphqls:
   name: AWS IoT Device Management GraphQL Schema
   slug: amazon-iot-device-management-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-iot-device-management.png
+integrations:
+- description: All device management operations integrate with IoT Core connectivity.
+  name: AWS IoT Core
+- description: Trigger automation workflows based on job status changes.
+  name: AWS Lambda
+- description: Store firmware and configuration files for remote deployment.
+  name: Amazon S3
 json_schemas:
 - name: ActionList
   property_count: 0
@@ -4176,7 +4191,7 @@ overview: 'Amazon IoT Device Management publishes 1 API contract, indexed on the
   The Amazon IoT Device Management catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IoT Device Management''s developer surface includes CLI, getting-started guide, pricing, authentication, developer portal, documentation, support, and 46 more developer resources.'
+  Amazon IoT Device Management''s developer surface includes CLI, getting-started guide, pricing, authentication, developer portal, documentation, support, and 47 more developer resources.'
 plans:
 - name: Amazon IoT Device Management Plans Pricing
   plan_count: 12
@@ -4184,7 +4199,7 @@ plans:
 - name: Amazon IoT Device Management Price Estimates
   plan_count: 0
   slug: amazon-iot-device-management-price-estimates
-random_paper: 18
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Amazon IoT Device Management Rate Limits
@@ -4227,14 +4242,14 @@ rules:
   slug: amazon-iot-device-management-spectral-rules
 score:
   band: exemplar
-  composite: 72.0
+  composite: 72.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -4244,7 +4259,7 @@ score:
       weight: 0.1
     base: 69.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.02
+    uncapped: 72.23
   coverage:
     artifact_dirs: 45
     catalog_earned: 84.0
@@ -4252,7 +4267,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -4265,7 +4280,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.9
+  previous_composite: 72.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4280,9 +4295,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

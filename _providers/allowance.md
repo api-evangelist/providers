@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 69.6
-  scored_at: '2026-12-12'
+  score: 70.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -61,16 +65,43 @@ apis:
   baseurl_source: declared
   description: The Mandates API from Allowance — 5 operation(s) for mandates.
   name: Allowance Mandates API
+  phrasing_intents:
+  - id: createMandate
+    intent: Propose a spending mandate
+    question: How does an agent ask a human to approve a spending limit?
+  - id: getMandate
+    intent: Check a mandate's status and remaining budget
+    question: Has the human approved my proposed mandate yet?
+  - id: revokeMandate
+    intent: Revoke a mandate
+    question: Can I cancel a mandate before the human approves it?
+  - id: requestCredential
+    intent: Request a virtual card for a purchase
+    question: How does an agent get a single-use card to pay a merchant?
+  - id: getCredentialRequest
+    intent: Check a credential request
+    question: Has my virtual card request been processed?
+  phrasing_ops: 5
   slug: allowance-mandates-api
 - baseURL: https://api.useallowance.com/v1
   baseurl_source: declared
   description: The Pricing API from Allowance — 1 operation(s) for pricing.
   name: Allowance Pricing API
+  phrasing_intents:
+  - id: getPricing
+    intent: Get the pricing plan
+    question: What does the Allowance pricing plan cost?
+  phrasing_ops: 1
   slug: allowance-pricing-api
 - baseURL: https://api.useallowance.com/v1
   baseurl_source: declared
   description: The Status API from Allowance — 1 operation(s) for status.
   name: Allowance Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the allowance service status
+    question: Is the allowance service up right now?
+  phrasing_ops: 1
   slug: allowance-status-api
 arazzos:
 - description: Create a spending mandate, wait for the human owner to approve it, then request a single-use virtual card for a specific purchase against the active mandate.
@@ -94,7 +125,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/allowance/capabilities/allowance-capability-edges.yml
-  title: ''
+  title: Allowance Business Capability Map
   type: CapabilityMap
   url: capabilities/allowance-capability-edges.yml
 - group: commercial
@@ -251,7 +282,7 @@ common:
   url: asyncapi/allowance-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/allowance/arazzo/allowance-mandate-to-card.yml
-  title: ''
+  title: Approve a mandate and issue a virtual card
   type: Arazzo
   url: arazzo/allowance-mandate-to-card.yml
 - group: commercial
@@ -295,7 +326,7 @@ plans:
 - name: Allowance Plans Pricing
   plan_count: 2
   slug: allowance-plans-pricing
-random_paper: 26
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -316,14 +347,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.8
+  composite: 55.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 1.07
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 26.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -333,9 +364,9 @@ score:
       weight: 0.1
     base: 55.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.81
+    uncapped: 55.91
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -349,7 +380,7 @@ score:
     developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 21.4
-  previous_composite: 55.7
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,9 +396,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

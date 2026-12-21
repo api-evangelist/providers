@@ -129,7 +129,7 @@ overview: 'Borehole Drilling Cost UK publishes 1 API contract, indexed on the [A
 
 
   The Borehole Drilling Cost UK catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 6
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 89

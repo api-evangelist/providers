@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -79,11 +83,11 @@ common:
   type: Crunchbase
   url: https://www.crunchbase.com/organization/amee
 coverage:
-  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  detail: AMEE was acquired by Pi (PredictX) around 2015-2016 and no longer operates; www.amee.net now serves an unrelated conference site.
   evidence:
-  - status: null
-    url: https://amee.com
-  reason: no-developer-program
+  - status: 200
+    url: https://www.amee.net
+  reason: defunct
   state: none
 created: '2026-07-17'
 description: AMEE (Avoiding Mass Extinctions Engine, also styled Avoidance of Mass Extinctions Engine) was a London-based environmental-intelligence company founded around 2005 by Gavin Starks out of UK firm Dgen. It ran an open web-service API and cloud database that standardized carbon-emissions and energy-consumption data across 150+ countries, letting applications apply government emission factors to tracked activities. AMEE powered carbon calculators and footprinting for clients including Google, Morgan Stanley, Radiohead, Sun Microsystems, and UK and Irish government programs (notably the Act on CO2 campaign). It raised roughly $7.5M from Union Square Ventures, OATV (O'Reilly AlphaTech Ventures), The Accelerator Group, and Amadeus Capital Partners. AMEE was acquired by Pi (PredictX) in late 2015 / early 2016 and no longer operates as an independent company; the amee.com domain currently returns HTTP 502 with no live API or developer surface.
@@ -94,12 +98,12 @@ name: AMEE
 nav: Providers
 network: true
 overview: AMEE is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Carbon, Emissions, Energy Data, and Sustainability.
-random_paper: 16
+random_paper: 8
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -129,15 +133,16 @@ score:
     - owner: catalog
       reason: no_resolvable_host
   previous_composite: 0.0
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

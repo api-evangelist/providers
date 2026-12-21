@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -361,7 +365,7 @@ common:
   url: https://www.android.com/
 - group: other
   href: https://artifacts.apis.io/android/capabilities/android-capability-edges.yml
-  title: ''
+  title: Android Business Capability Map
   type: CapabilityMap
   url: capabilities/android-capability-edges.yml
 - group: build
@@ -499,75 +503,75 @@ common:
   type: ReleaseNotes
   url: https://developer.android.com/about/versions
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/android/skills
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-audit-update-subscription-workflow.yml
-  title: ''
+  title: Android Audit and Update a Subscription Product
   type: Arazzo
   url: arazzo/android-audit-update-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-cancel-subscription-purchase-workflow.yml
-  title: ''
+  title: Android Cancel a Subscription Purchase
   type: Arazzo
   url: arazzo/android-cancel-subscription-purchase-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-defer-subscription-renewal-workflow.yml
-  title: ''
+  title: Android Defer a Subscription Renewal
   type: Arazzo
   url: arazzo/android-defer-subscription-renewal-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-grant-consumable-purchase-workflow.yml
-  title: ''
+  title: Android Grant and Consume a Consumable Purchase
   type: Arazzo
   url: arazzo/android-grant-consumable-purchase-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-launch-subscription-product-workflow.yml
-  title: ''
+  title: Android Launch a Subscription Product with an Introductory Offer
   type: Arazzo
   url: arazzo/android-launch-subscription-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-reconcile-voided-purchases-workflow.yml
-  title: ''
+  title: Android Reconcile Voided Purchases
   type: Arazzo
   url: arazzo/android-reconcile-voided-purchases-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-refund-order-workflow.yml
-  title: ''
+  title: Android Refund a Play Order
   type: Arazzo
   url: arazzo/android-refund-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-retire-subscription-product-workflow.yml
-  title: ''
+  title: Android Retire an Unpublished Subscription Product
   type: Arazzo
   url: arazzo/android-retire-subscription-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-review-triage-reply-workflow.yml
-  title: ''
+  title: Android Triage and Reply to App Reviews
   type: Arazzo
   url: arazzo/android-review-triage-reply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-revoke-subscription-purchase-workflow.yml
-  title: ''
+  title: Android Revoke and Refund a Subscription Purchase
   type: Arazzo
   url: arazzo/android-revoke-subscription-purchase-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-verify-acknowledge-product-purchase-workflow.yml
-  title: ''
+  title: Android Verify and Acknowledge an In-App Product Purchase
   type: Arazzo
   url: arazzo/android-verify-acknowledge-product-purchase-workflow.yml
 - group: design
   href: https://artifacts.apis.io/android/arazzo/android-verify-acknowledge-subscription-purchase-workflow.yml
-  title: ''
+  title: Android Verify and Acknowledge a Subscription Purchase
   type: Arazzo
   url: arazzo/android-verify-acknowledge-subscription-purchase-workflow.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/android/android-cli-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/android/ai-samples
 created: '2024-01-01'
@@ -741,6 +745,7 @@ finops:
   service_category: ''
   slug: android-finops
   template: false
+image: https://lh3.googleusercontent.com/LYUDWiiqyTSiwzbPsJnYhfTzA3kUAoYgRy_1mpKTZOuLtpaMTaNdPKm8Xesm5mxA_zUSIGy6RO4PxhUnIDgTgbmroxgVpudnc0XKWW0cByZXppI2WGo=n-w1440-h810-fcrop64=1,000011c8ffffef1c-rw
 integrations:
 - description: Integrate cloud backend services including authentication, real-time database, cloud messaging, and analytics.
   name: Firebase
@@ -1083,7 +1088,7 @@ plans:
 - name: Android Price Estimates
   plan_count: 0
   slug: android-price-estimates
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 10
   name: Android Rate Limits
@@ -1131,14 +1136,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 64.6
+  composite: 65.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.49
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1146,25 +1151,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.01
+    base: 62.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.64
+    uncapped: 65.15
   coverage:
     artifact_dirs: 45
-    catalog_earned: 70.4
+    catalog_earned: 72.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 44.6
+    catalog_gap: 42.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.6
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
     contract_quality: 75.1
     developer_ergonomics: 74.9
-    discoverability: 55.4
+    discoverability: 58.9
     operational_transparency: 57.1
-  previous_composite: 65.9
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1179,9 +1184,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

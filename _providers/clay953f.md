@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: verified
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-12-12'
+  score: 29.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -61,31 +65,91 @@ apis:
   baseurl_source: spec
   description: Workspace credit balances.
   name: Clay953f Credits API
+  phrasing_intents:
+  - id: getCreditBalance
+    intent: Check my workspace credit balance
+    question: How many credits does my workspace have left?
+  phrasing_ops: 1
   slug: clay953f-credits-api
 - baseURL: https://api.clay.com/public/v0
   baseurl_source: spec
   description: Authenticated user and workspace endpoints.
   name: Clay953f Me API
+  phrasing_intents:
+  - id: getPublicApiMe
+    intent: Get the user and workspace behind my key
+    question: Which Clay user and workspace does my API key belong to?
+  phrasing_ops: 1
   slug: clay953f-me-api
 - baseURL: https://api.clay.com/public/v0
   baseurl_source: spec
   description: Routine discovery and execution endpoints.
   name: Clay953f Routines API
+  phrasing_intents:
+  - id: getRoutineRunBatchResults
+    intent: Get results of a batch routine run
+    question: How do I see the results of a batch routine run?
+  - id: getRunResults
+    intent: Get results of a routine run
+    question: Can I page through the results of a routine run?
+  - id: runRoutine
+    intent: Run a routine on items
+    question: How do I run a routine on a batch of items?
+  - id: startRoutineRunBatch
+    intent: Start a batch run from an uploaded file
+    question: How do I run a routine over a large file I already uploaded?
+  - id: runRoutineBatchUploadUrl
+    intent: Get a URL to upload a batch JSONL file
+    question: How do I upload the JSONL file for a batch routine run?
+  phrasing_ops: 5
   slug: clay953f-routines-api
 - baseURL: https://api.clay.com/public/v0
   baseurl_source: spec
   description: Search creation and pagination endpoints.
   name: Clay953f Search API
+  phrasing_intents:
+  - id: createFilters
+    intent: Create a search from structured filters (deprecated)
+    question: How do I start a Clay search from a source type and filter fields with the older filters-mode?
+  - id: fields
+    intent: List filter fields for a source type (deprecated)
+    question: Which filter fields and values does filters-mode accept for a source type?
+  - id: run
+    intent: Page a filters-mode search (deprecated)
+    question: Can I still page results from a search I started in filters mode?
+  - id: createQueryMode
+    intent: Create a search from an advanced Clay query
+    question: How do I start a Clay search from an advanced search query?
+  - id: queryModeReference
+    intent: Get the Clay search query reference
+    question: What fields and grammar can I use in a Clay advanced search query?
+  - id: runQueryMode
+    intent: Page a query-mode search
+    question: How do I get the next page of results for a query-mode search?
+  phrasing_ops: 6
   slug: clay953f-search-api
 - baseURL: https://api.clay.com/public/v0
   baseurl_source: spec
   description: Structured table query endpoints.
   name: Clay953f Tables API
+  phrasing_intents:
+  - id: query
+    intent: Run a structured query across tables
+    question: How do I run a structured query across several Clay tables?
+  phrasing_ops: 1
   slug: clay953f-tables-api
 - baseURL: https://api.clay.com/public/v0
   baseurl_source: spec
   description: Search workflow runs by query.
   name: Clay953f Workflows Runs API
+  phrasing_intents:
+  - id: runQuery
+    intent: Search workflow runs
+    question: How do I find workflow runs that match a query?
+  - id: queryReference
+    intent: Get the workflow run query reference
+    question: What fields and predicates can I use in a workflow run query?
+  phrasing_ops: 2
   slug: clay953f-workflowsruns-api
 artifact_total: 36
 common:
@@ -114,7 +178,7 @@ common:
   url: https://university.clay.com/docs
 - group: other
   href: https://artifacts.apis.io/clay953f/capabilities/clay953f-capability-edges.yml
-  title: ''
+  title: Clay953f Business Capability Map
   type: CapabilityMap
   url: capabilities/clay953f-capability-edges.yml
 - group: commercial
@@ -305,11 +369,11 @@ common:
   type: DataLicense
   url: data-license/clay953f-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://developers.clay.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://developers.clay.com/.well-known/skills/index.json
 coverage:
@@ -326,7 +390,7 @@ finops:
 - has_sources: true
   method: derived
   name: Clay953f Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: clay953f-finops
   template: false
@@ -407,7 +471,7 @@ plans:
 - name: Clay953f Price Estimates
   plan_count: 0
   slug: clay953f-price-estimates
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -423,14 +487,14 @@ rules:
   slug: clay953f-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -440,15 +504,15 @@ score:
       weight: 0.1
     base: 58.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.65
+    uncapped: 60.89
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.3
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
@@ -456,7 +520,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 67.9
     operational_transparency: 45.2
-  previous_composite: 63.2
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -478,9 +542,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -494,7 +558,7 @@ security:
 - kind: domain-security
   name: Clay953f Domain Security
   slug: clay953f-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Clay953f Vulnerability Disclosure
   slug: clay953f-vulnerability-disclosure

@@ -12,6 +12,6 @@ layout: provider
 name: delvitech
 nav: Providers
 network: true
-random_paper: 0
+random_paper: 32
 slug: delvitech
 ---

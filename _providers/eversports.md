@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Read-only GraphQL API serving a venue's activity schedules — classes, trainings, workshops, courses, events, retreats, camps, and educations — with venue, teacher, room, sport, and availability detail
@@ -222,8 +226,12 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/eversports-ai-preferences.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.eversports.com/
 coverage:
-  checked: '2026-12-09'
+  checked: '2026-12-12'
   detail: Provider docs are rendered via JavaScript and no machine‑readable GraphQL schema could be retrieved.
   evidence:
   - status: 200
@@ -241,42 +249,42 @@ network: true
 overview: 'Eversports is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Fitness, Booking, and Scheduling.
 
 
-  Eversports'' developer surface includes documentation, support, pricing, signup flow, authentication, sandbox, and 29 more developer resources.'
+  Eversports'' developer surface includes documentation, support, pricing, signup flow, authentication, sandbox, engineering blog, and 29 more developer resources.'
 plans:
 - name: Eversports Plans Pricing
   plan_count: 5
   slug: eversports-plans-pricing
-random_paper: 25
+random_paper: 37
 score:
   band: developing
-  composite: 49.2
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
-    base: 46.86
+    base: 47.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.15
+    uncapped: 49.85
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.9
+  delta: 0.7
   facets:
     access_clarity: 74.5
     contract_governance: 4.5
     contract_quality: 40.2
-    developer_ergonomics: 43.6
+    developer_ergonomics: 45.9
     discoverability: 89.3
     operational_transparency: 28.6
-  previous_composite: 38.3
+  previous_composite: 49.2
   provenance:
     conformance: derived
     mcp: derived
@@ -286,10 +294,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

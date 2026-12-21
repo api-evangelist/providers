@@ -89,7 +89,7 @@ common:
   url: finops/ssl-tls-finops.yml
 - group: other
   href: https://artifacts.apis.io/ssl-tls/capabilities/ssl-tls-capability-edges.yml
-  title: ''
+  title: SSL/TLS Business Capability Map
   type: CapabilityMap
   url: capabilities/ssl-tls-capability-edges.yml
 - group: agent
@@ -199,7 +199,7 @@ plans:
 - name: SSL/TLS Plans Pricing
   plan_count: 1
   slug: ssl-tls-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 7
   name: SSL/TLS Rate Limits

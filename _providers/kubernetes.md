@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -311,7 +315,7 @@ common:
   url: finops/kubernetes-finops.yml
 - group: other
   href: https://artifacts.apis.io/kubernetes/capabilities/kubernetes-capability-edges.yml
-  title: ''
+  title: Kubernetes Business Capability Map
   type: CapabilityMap
   url: capabilities/kubernetes-capability-edges.yml
 - group: build
@@ -403,119 +407,119 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/kubernetes
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/kubernetes
 - group: build
-  title: ''
+  title: GitHub Repository
   type: GitHubRepository
   url: https://github.com/kubernetes/kubernetes
 - group: build
-  title: ''
+  title: Community Repository
   type: GitHubRepository
   url: https://github.com/kubernetes/community
 - group: build
-  title: ''
+  title: OpenAPI Generation Repository
   type: GitHubRepository
   url: https://github.com/kubernetes/kube-openapi
 - group: company
-  title: ''
+  title: Bluesky
   type: Bluesky
   url: https://bsky.app/profile/kubernetes.io
 - group: other
-  title: ''
+  title: X (Twitter)
   type: X
   url: https://x.com/kubernetesio
 - group: company
-  title: ''
+  title: Website
   type: Website
   url: https://kubernetes.io/
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://kubernetes.io/docs/home/
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://kubernetes.io/docs/reference/kubernetes-api/
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://kubernetes.io/blog/
 - group: learn
-  title: ''
+  title: Training
   type: Training
   url: https://kubernetes.io/training/
 - group: company
-  title: ''
+  title: Partners
   type: Partners
   url: https://kubernetes.io/partners/
 - group: operate
-  title: ''
+  title: Releases
   type: ChangeLog
   url: https://kubernetes.io/releases/
 - group: operate
-  title: ''
+  title: Community
   type: Community
   url: https://kubernetes.io/community/
 - group: operate
-  title: ''
+  title: Discussion Forum
   type: Forums
   url: https://discuss.kubernetes.io/
 - group: operate
-  title: ''
+  title: Slack
   type: Slack
   url: https://kubernetes.slack.com
 - group: start
-  title: ''
+  title: Slack Signup
   type: Signup
   url: https://slack.k8s.io
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/@KubernetesCommunity
 - group: operate
-  title: ''
+  title: Stack Overflow
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/kubernetes
 - group: commercial
-  title: ''
+  title: License
   type: License
   url: https://github.com/kubernetes/kubernetes/blob/master/LICENSE
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://kubernetes.io/docs/concepts/security/
 - group: auth
-  title: ''
+  title: Security Policy
   type: SecurityPolicy
   url: https://github.com/kubernetes/kubernetes/security/policy
 - group: other
-  title: ''
+  title: CNCF Project Page
   type: Foundation
   url: https://www.cncf.io/projects/kubernetes/
 - group: company
-  title: ''
+  title: KubeWeekly Newsletter
   type: Newsletter
   url: https://www.cncf.io/kubeweekly/
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://kubernetes.io/docs/setup/
 - group: learn
-  title: ''
+  title: Tutorials
   type: Tutorials
   url: https://kubernetes.io/docs/tutorials/
 - group: other
-  title: ''
+  title: Case Studies
   type: CaseStudies
   url: https://kubernetes.io/case-studies/
 - group: build
-  title: ''
+  title: Code of Conduct
   type: CodeOfConduct
   url: https://kubernetes.io/community/code-of-conduct/
 - group: operate
-  title: ''
+  title: Deprecation Policy
   type: DeprecationPolicy
   url: https://kubernetes.io/docs/reference/using-api/deprecation-policy/
 - group: docs
@@ -530,82 +534,82 @@ common:
   url: json-ld/kubernetes-context.jsonld
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-deploy-application-workflow.yml
-  title: ''
+  title: Kubernetes Deploy an Application into a New Namespace
   type: Arazzo
   url: arazzo/kubernetes-deploy-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-scale-deployment-workflow.yml
-  title: ''
+  title: Kubernetes Scale a Deployment and Verify Replicas
   type: Arazzo
   url: arazzo/kubernetes-scale-deployment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-rolling-update-workflow.yml
-  title: ''
+  title: Kubernetes Roll Out a New Container Image
   type: Arazzo
   url: arazzo/kubernetes-rolling-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-troubleshoot-pod-workflow.yml
-  title: ''
+  title: Kubernetes Troubleshoot a Failing Pod
   type: Arazzo
   url: arazzo/kubernetes-troubleshoot-pod-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-restart-pod-workflow.yml
-  title: ''
+  title: Kubernetes Restart a Pod by Deleting It
   type: Arazzo
   url: arazzo/kubernetes-restart-pod-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-run-one-off-pod-workflow.yml
-  title: ''
+  title: Kubernetes Run a One-Off Task Pod and Collect Its Output
   type: Arazzo
   url: arazzo/kubernetes-run-one-off-pod-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-teardown-namespace-workflow.yml
-  title: ''
+  title: Kubernetes Inventory and Tear Down a Namespace
   type: Arazzo
   url: arazzo/kubernetes-teardown-namespace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-autoscale-deployment-workflow.yml
-  title: ''
+  title: Kubernetes Attach a HorizontalPodAutoscaler to a Deployment
   type: Arazzo
   url: arazzo/kubernetes-autoscale-deployment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-cluster-capacity-audit-workflow.yml
-  title: ''
+  title: Kubernetes Audit Cluster Node Capacity
   type: Arazzo
   url: arazzo/kubernetes-cluster-capacity-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-provision-cluster-role-workflow.yml
-  title: ''
+  title: Kubernetes Provision a ClusterRole If Missing
   type: Arazzo
   url: arazzo/kubernetes-provision-cluster-role-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-expose-deployment-workflow.yml
-  title: ''
+  title: Kubernetes Expose a Deployment Behind a Service
   type: Arazzo
   url: arazzo/kubernetes-expose-deployment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-rotate-secret-workflow.yml
-  title: ''
+  title: Kubernetes Rotate a Secret and Restart Its Consumers
   type: Arazzo
   url: arazzo/kubernetes-rotate-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-config-rollout-workflow.yml
-  title: ''
+  title: Kubernetes Publish a ConfigMap and Roll Out Its Consumers
   type: Arazzo
   url: arazzo/kubernetes-config-rollout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-namespace-labeling-workflow.yml
-  title: ''
+  title: Kubernetes Apply Governance Labels to a Namespace
   type: Arazzo
   url: arazzo/kubernetes-namespace-labeling-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-quarantine-pod-workflow.yml
-  title: ''
+  title: Kubernetes Quarantine a Failing Pod for Inspection
   type: Arazzo
   url: arazzo/kubernetes-quarantine-pod-workflow.yml
 - group: design
   href: https://artifacts.apis.io/kubernetes/arazzo/kubernetes-retire-application-workflow.yml
-  title: ''
+  title: Kubernetes Retire an Application from a Namespace
   type: Arazzo
   url: arazzo/kubernetes-retire-application-workflow.yml
 - group: commercial
@@ -659,7 +663,7 @@ plans:
 - name: Kubernetes Plans Pricing
   plan_count: 3
   slug: kubernetes-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Kubernetes Rate Limits
@@ -690,14 +694,14 @@ rules:
   slug: kubernetes-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 49.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.43
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 24.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -707,7 +711,7 @@ score:
       weight: 0.1
     base: 48.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.39
+    uncapped: 49.71
   coverage:
     artifact_dirs: 39
     catalog_earned: 60.9
@@ -715,7 +719,7 @@ score:
     catalog_gap: 54.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.3
   facets:
     access_clarity: 23.4
     contract_governance: 18.2
@@ -723,7 +727,7 @@ score:
     developer_ergonomics: 57.0
     discoverability: 66.1
     operational_transparency: 47.6
-  previous_composite: 49.2
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -738,9 +742,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

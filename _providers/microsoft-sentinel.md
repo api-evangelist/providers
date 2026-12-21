@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-12-12'
+  score: 27.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 3
@@ -688,7 +692,7 @@ common:
   url: finops/microsoft-sentinel-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-sentinel/capabilities/microsoft-sentinel-capability-edges.yml
-  title: ''
+  title: Microsoft Sentinel Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-sentinel-capability-edges.yml
 - group: agent
@@ -835,7 +839,7 @@ plans:
 - name: Microsoft Sentinel Plans Pricing
   plan_count: 2
   slug: microsoft-sentinel-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 12
   name: Microsoft Sentinel Rate Limits
@@ -859,25 +863,25 @@ scopes:
   slug: microsoft-sentinel-scopes
   summary_line: 1 scope · implicit
 score:
-  band: exemplar
-  composite: 66.9
+  band: strong
+  composite: 64.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
-      contribution: 8.18
+      contribution: 5.4
       facet: upsert
       mean: 7.06
-      score: 88.9
+      score: 61.1
       weight: 0.1
     base: 55.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.87
+    uncapped: 64.3
   coverage:
     artifact_dirs: 41
     catalog_earned: 79.8
@@ -885,7 +889,7 @@ score:
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.6
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
@@ -893,7 +897,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 91.7
     operational_transparency: 71.4
-  previous_composite: 67.1
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -909,13 +913,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 88.9
+    score: 61.1
 screenshot: https://apis.io/screenshots/microsoft-sentinel/microsoft-sentinel-2026-06-20T185532.png
 security:
 - kind: authentication

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 64.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 251
   human_in_the_loop: 11
@@ -1858,7 +1862,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/hostinger/capabilities/hostinger-capability-edges.yml
-  title: ''
+  title: Hostinger Business Capability Map
   type: CapabilityMap
   url: capabilities/hostinger-capability-edges.yml
 - group: agent
@@ -2059,31 +2063,31 @@ common:
   type: DataProcessing
   url: privacy/hostinger-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hostinger/hostinger-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hostinger/api-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hostinger/claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hostinger/hostinger-cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/hostinger/antigravity-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://hostinger.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.hostinger.com/.well-known/agent-skills/index.json
 coverage:
@@ -2100,7 +2104,7 @@ finops:
 - has_sources: true
   method: derived
   name: Hostinger Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: hostinger-finops
   template: false
@@ -2307,7 +2311,7 @@ plans:
 - name: Hostinger Plans Pricing
   plan_count: 3
   slug: hostinger-plans-pricing
-random_paper: 27
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -2323,32 +2327,32 @@ rules:
   slug: hostinger-rules
 score:
   band: exemplar
-  composite: 70.2
+  composite: 67.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 34.1
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
     base: 64.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.24
+    uncapped: 67.86
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 58.8
     catalog_earned_first_party: 12.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: -2.3
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
@@ -2356,7 +2360,7 @@ score:
     developer_ergonomics: 76.0
     discoverability: 70.0
     operational_transparency: 54.8
-  previous_composite: 67.2
+  previous_composite: 70.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2371,13 +2375,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/hostinger/hostinger-2026-11-03T133456.png
 security:
 - kind: authentication
@@ -2387,7 +2391,7 @@ security:
 - kind: domain-security
   name: Hostinger Domain Security
   slug: hostinger-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Hostinger Vulnerability Disclosure
   slug: hostinger-vulnerability-disclosure

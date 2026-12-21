@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-12-12'
+  score: 38.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -248,7 +252,7 @@ common:
   url: finops/perforce-finops.yml
 - group: other
   href: https://artifacts.apis.io/perforce/capabilities/perforce-capability-edges.yml
-  title: ''
+  title: Perforce Business Capability Map
   type: CapabilityMap
   url: capabilities/perforce-capability-edges.yml
 - group: company
@@ -268,7 +272,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/perforce/helix-authentication-service/blob/main/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/perforce/helix-authentication-service/blob/main/LICENSE
 - group: build
@@ -320,6 +324,10 @@ common:
   url: https://status.perforce.com
 - group: build
   title: ''
+  type: Integrations
+  url: https://www.perforce.com/plugins-integrations
+- group: build
+  title: ''
   type: GitHubOrganization
   url: https://github.com/perforce
 - group: commercial
@@ -335,7 +343,7 @@ common:
   type: Contact
   url: https://www.perforce.com/contact-us
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/perforce/p4mcp-server
 - group: other
@@ -344,7 +352,7 @@ common:
   type: DataProcessing
   url: privacy/perforce-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/perforce/p4plan-mcp
 created: '2024-01-01'
@@ -543,7 +551,7 @@ overview: 'Perforce publishes 1 API contract, indexed on the [APIs.io](https://a
   The Perforce catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Perforce''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, support, and 21 more developer resources.'
+  Perforce''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, support, and 22 more developer resources.'
 plans:
 - name: Perforce Plans Pricing
   plan_count: 5
@@ -579,19 +587,19 @@ rules:
   slug: perforce-spectral-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 48.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
     - against: base
-      contribution: -0.85
+      contribution: 0.03
       facet: open_source
-      score: 40.0
+      score: 48.8
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -601,15 +609,15 @@ score:
       weight: 0.1
     base: 48.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.43
+    uncapped: 48.82
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 51.9
     catalog_earned_first_party: 0.0
     catalog_gap: 63.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 1.4
   facets:
     access_clarity: 27.7
     contract_governance: 13.6
@@ -619,8 +627,8 @@ score:
     operational_transparency: 38.1
   open_source:
     applies: true
-    score: 40.0
-  previous_composite: 46.6
+    score: 48.8
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     contracts:
@@ -633,9 +641,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

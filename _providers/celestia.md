@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -211,11 +215,11 @@ common:
   type: Documentation
   url: https://docs.celestia.org
 - group: start
-  title: ''
+  title: Celestia 101 - Data Availability
   type: GettingStarted
   url: https://docs.celestia.org/learn/celestia-101/data-availability/
 - group: start
-  title: ''
+  title: Build Quick Start
   type: GettingStarted
   url: https://docs.celestia.org/build/quick-start
 - group: company
@@ -227,7 +231,7 @@ common:
   type: Forums
   url: https://forum.celestia.org
 - group: operate
-  title: ''
+  title: Celestia Discord
   type: Forums
   url: https://discord.com/invite/YsnTPcSfWQ
 - group: company
@@ -235,83 +239,95 @@ common:
   type: Twitter
   url: https://x.com/CelestiaOrg
 - group: build
-  title: ''
+  title: Celestia GitHub Organization
   type: GitHubOrganization
   url: https://github.com/celestiaorg
 - group: build
-  title: ''
+  title: celestia-node (DA node, Go)
   type: SDKs
   url: https://github.com/celestiaorg/celestia-node
 - group: build
-  title: ''
+  title: celestia-app (consensus node, Go / Cosmos SDK)
   type: SDKs
   url: https://github.com/celestiaorg/celestia-app
 - group: build
-  title: ''
+  title: celestia-core (CometBFT fork)
   type: SDKs
   url: https://github.com/celestiaorg/celestia-core
 - group: build
-  title: ''
+  title: celestia-openrpc (Go client, no celestia-node deps)
   type: SDKs
   url: https://github.com/celestiaorg/celestia-openrpc
 - group: build
-  title: ''
+  title: celestia-ts (TypeScript client)
   type: SDKs
   url: https://github.com/celestiaorg/celestia-ts
 - group: build
-  title: ''
+  title: celestia-node-client-rs (Rust REST client)
   type: SDKs
   url: https://github.com/celestiaorg/celestia-node-client-rs
 - group: build
-  title: ''
+  title: celestia-rpc (Rust RPC client crate)
   type: SDKs
   url: https://docs.rs/celestia-rpc
 - group: build
-  title: ''
+  title: Lumina (Wasm-friendly Rust light node)
   type: SDKs
   url: https://github.com/celestiaorg/lumina
 - group: build
-  title: ''
+  title: Namespaced Merkle Tree (NMT)
   type: Tools
   url: https://github.com/celestiaorg/nmt
 - group: build
-  title: ''
+  title: rsmt2d - 2D Reed-Solomon Merkle Tree
   type: Tools
   url: https://github.com/celestiaorg/rsmt2d
 - group: build
-  title: ''
+  title: go-square - blob encoding into 2D square
   type: Tools
   url: https://github.com/celestiaorg/go-square
 - group: build
-  title: ''
+  title: Blobstream EVM bridge contracts
   type: Tools
   url: https://github.com/celestiaorg/blobstream-contracts
 - group: build
-  title: ''
+  title: Blobstream orchestrator-relayer
   type: Tools
   url: https://github.com/celestiaorg/orchestrator-relayer
+- group: build
+  title: Celestia DA provider for Optimism Alt-DA
+  type: Integrations
+  url: https://github.com/celestiaorg/op-alt-da
+- group: build
+  title: Celestia DA provider for Arbitrum Nitro
+  type: Integrations
+  url: https://github.com/celestiaorg/nitro-das-celestia
+- group: build
+  title: celestia-da modular DA implementation (Rollkit)
+  type: Integrations
+  url: https://github.com/rollkit/celestia-da
 - group: docs
-  title: ''
+  title: Celestia Specifications
   type: Specification
   url: https://github.com/celestiaorg/celestia-specs
 - group: docs
-  title: ''
+  title: Celestia Improvement Proposals
   type: Specification
   url: https://github.com/celestiaorg/CIPs
 - group: docs
-  title: ''
+  title: Documentation source
   type: Documentation
   url: https://github.com/celestiaorg/docs
 - group: build
-  title: ''
+  title: Awesome Celestia
   type: CodeExamples
   url: https://github.com/celestiaorg/awesome-celestia
 - group: docs
-  title: ''
+  title: networks - public Celestia network configs
   type: Documentation
   url: https://github.com/celestiaorg/networks
 - group: build
-  title: ''
+  title: Celestia Helm charts
   type: Tools
   url: https://github.com/celestiaorg/helm-charts
 - group: commercial
@@ -319,12 +335,12 @@ common:
   type: License
   url: https://www.apache.org/licenses/LICENSE-2.0
 - group: docs
-  title: ''
+  title: Celestia Node API reference
   type: APIReference
   url: https://docs.celestia.org/build/rpc/node-api/
 - group: other
   href: https://artifacts.apis.io/celestia/openapi/celestia-node-api-openrpc.json
-  title: ''
+  title: Celestia Node API OpenRPC v0.31.4 (80 methods, provider-published)
   type: OpenRPC
   url: openapi/celestia-node-api-openrpc.json
 - group: agent
@@ -334,7 +350,7 @@ common:
   url: well-known/celestia-well-known.yml
 - group: other
   href: https://artifacts.apis.io/celestia/well-known/celestia-api-catalog.json
-  title: ''
+  title: RFC 9727 api-catalog linkset served at docs.celestia.org
   type: APICatalog
   url: well-known/celestia-api-catalog.json
 - group: agent
@@ -344,12 +360,12 @@ common:
   url: llms/celestia-llms.txt
 - group: agent
   href: https://artifacts.apis.io/celestia/skills/_index.yml
-  title: ''
+  title: Provider-published Agent Skill (digest verified)
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/celestia/mcp/celestia-mcp.yml
-  title: ''
+  title: Derived candidate only — Celestia publishes no MCP server
   type: MCPServer
   url: mcp/celestia-mcp.yml
 - group: build
@@ -363,12 +379,12 @@ common:
   type: Lifecycle
   url: lifecycle/celestia-lifecycle.yml
 - group: operate
-  title: ''
+  title: Celestia network status (incident.io)
   type: StatusPage
   url: https://status.celestia.org
 - group: operate
   href: https://artifacts.apis.io/celestia/lifecycle/celestia-lifecycle.yml
-  title: ''
+  title: Deprecated da.* module and removed fraud namespace
   type: Deprecation
   url: lifecycle/celestia-lifecycle.yml
 - group: operate
@@ -398,7 +414,7 @@ common:
   url: data-model/celestia-data-model.yml
 - group: commercial
   href: https://artifacts.apis.io/celestia/plans/celestia-plans-pricing.yml
-  title: ''
+  title: No published plans — protocol fee model
   type: Plans
   url: plans/celestia-plans-pricing.yml
 - group: operate
@@ -408,12 +424,12 @@ common:
   url: rate-limits/celestia-rate-limits.yml
 - group: build
   href: https://artifacts.apis.io/celestia/cli/celestia-cli.yml
-  title: ''
+  title: celestia and celestia-appd
   type: CLI
   url: cli/celestia-cli.yml
 - group: start
   href: https://artifacts.apis.io/celestia/sandbox/celestia-sandbox.yml
-  title: ''
+  title: Mocha testnet and Arabica devnet
   type: Sandbox
   url: sandbox/celestia-sandbox.yml
 - group: auth
@@ -423,12 +439,12 @@ common:
   url: security/celestia-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/celestia/security/celestia-vulnerability-disclosure.yml
-  title: ''
+  title: 'Security policy: security@celestia.org, 120-day disclosure'
   type: Security
   url: security/celestia-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/celestia/security/celestia-trust-center.yml
-  title: ''
+  title: 12 third-party security audits
   type: TrustCenter
   url: security/celestia-trust-center.yml
 - group: commercial
@@ -440,7 +456,7 @@ common:
   type: PrivacyPolicy
   url: https://celestia.org/privacy/
 - group: operate
-  title: ''
+  title: Celestia Forum
   type: Support
   url: https://forum.celestia.org
 - group: start
@@ -473,19 +489,19 @@ common:
   type: DataLicense
   url: data-license/celestia-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/celestiaorg/recur
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/celestiaorg/celestia-engineering
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.celestia.org/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://celestia.org/.well-known/agent-skills/index.json
 created: '2026-05-24T00:00:00.000Z'
@@ -572,7 +588,7 @@ overview: 'Celestia publishes 1 API contract, indexed on the [APIs.io](https://a
   The Celestia catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Celestia''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, tooling, code examples, and 71 more developer resources.'
+  Celestia''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, tooling, code examples, and 74 more developer resources.'
 plans:
 - name: Celestia Plans Pricing
   plan_count: 0
@@ -608,14 +624,14 @@ rules:
   slug: celestia-rules
 score:
   band: exemplar
-  composite: 68.9
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.89
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -625,7 +641,7 @@ score:
       weight: 0.1
     base: 66.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.94
+    uncapped: 68.8
   coverage:
     artifact_dirs: 44
     catalog_earned: 65.5
@@ -633,7 +649,7 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
@@ -657,9 +673,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

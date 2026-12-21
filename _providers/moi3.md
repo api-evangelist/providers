@@ -1,0 +1,166 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: API reference not publicly documented; no machine-readable contract found.
+  name: Moi3 API
+  slug: moi3-api
+artifact_total: 3
+common:
+- group: other
+  href: https://artifacts.apis.io/moi3/hosts/moi3-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/moi3-hosts.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://moi3.com/privacy.html
+- group: auth
+  href: https://artifacts.apis.io/moi3/security/moi3-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/moi3-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/moi3/security/moi3-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/moi3-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://moi3.com
+coverage:
+  checked: '2026-12-16'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other contract discovered despite probing known API host and docs host.
+  evidence:
+  - status: 0
+    url: https://api.moi3.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-16'
+description: MOI³ provides managed IT support, cyber security and compliance services for small businesses, including Mac and Microsoft 365 management, ISO 27001 and Cyber Essentials Plus certification, and AI readiness. It also offers website and branding design, full‑stack web development, Shopify development, and web hosting infrastructure.
+image: https://moi3.com/media/moi3-share-we-solve-tech-creative-problems.jpg
+layout: provider
+modified: '2026-12-16'
+name: MOI3
+nav: Providers
+network: true
+overview: MOI3 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Managed IT, Cybersecurity, Compliance, Web Development, and Shopify Development.
+random_paper: 16
+score:
+  band: minimal
+  composite: 8.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.72
+      facet: regulatory
+      mean: 15.1
+      score: 10.3
+      weight: 0.15
+    base: 8.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.97
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 14.9
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 57.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 10.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: MOI3 Domain Security
+  slug: moi3-domain-security
+  summary_line: TLSv1.3 · DMARC
+- kind: trust-center
+  name: MOI3 Trust Center
+  slug: moi3-trust-center
+  summary_line: trust center published
+slug: moi3
+tags:
+- Managed IT
+- Cybersecurity
+- Compliance
+- Web Development
+- Shopify Development
+- Web Hosting
+- Design
+- Artificial Intelligence
+website: https://moi3.com
+---

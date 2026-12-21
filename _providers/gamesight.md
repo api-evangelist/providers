@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -62,11 +66,51 @@ apis:
   baseurl_source: declared
   description: The Measurement API from Gamesight — 3 operation(s) for measurement.
   name: Gamesight Measurement API
+  phrasing_intents:
+  - id: measurement-api-events
+    intent: Send a single in-game event
+    question: How do I send one player's in-game event to Gamesight?
+  - id: eventsbatch
+    intent: Send a batch of in-game events
+    question: Can I send many in-game events in one request?
+  - id: do_not_track
+    intent: Opt a user out of tracking
+    question: How do I stop tracking a player's data for my game?
+  - id: get_do_not_track
+    intent: Check a user's do-not-track status
+    question: Is a particular user opted out of tracking for my game?
+  phrasing_ops: 4
   slug: gamesight-measurement-api
 - baseURL: https://api.marketing.gamesight.io
   baseurl_source: declared
   description: The Reporting API from Gamesight — 9 operation(s) for reporting.
   name: Gamesight Reporting API
+  phrasing_intents:
+  - id: stats-v3
+    intent: Pull campaign stats for a game
+    question: How do I get campaign stats for a single game?
+  - id: reportinggoals
+    intent: Pull goal triggers for a game
+    question: How do I see which goals a player triggered in a game?
+  - id: games
+    intent: List games
+    question: Which games do I have reporting access to?
+  - id: trackers
+    intent: List tracking tags
+    question: What trackers are set up in my reporting account?
+  - id: trackers-1
+    intent: Create a tracker
+    question: How do I create a tracker for a campaign?
+  - id: goal_types
+    intent: List goal types
+    question: What goal types can I report on?
+  - id: audit_logs
+    intent: Pull audit logs for an organization
+    question: Who changed what in my organization?
+  - id: reportingusersevents
+    intent: Get a player's events in a game
+    question: What events has a specific player triggered in a game?
+  phrasing_ops: 10
   slug: gamesight-reporting-api
 artifact_total: 16
 collections:
@@ -280,7 +324,7 @@ plans:
 - name: Gamesight Plans Pricing
   plan_count: 0
   slug: gamesight-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 2
   name: Gamesight Rate Limits
@@ -300,24 +344,24 @@ rules:
   slug: gamesight-rules
 score:
   band: developing
-  composite: 54.2
+  composite: 51.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 49.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.15
+    uncapped: 51.46
   coverage:
     artifact_dirs: 37
     catalog_earned: 49.5
@@ -325,7 +369,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.7
   facets:
     access_clarity: 29.8
     contract_governance: 31.8
@@ -333,7 +377,7 @@ score:
     developer_ergonomics: 61.0
     discoverability: 73.2
     operational_transparency: 52.4
-  previous_composite: 54.5
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -355,13 +399,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/gamesight/gamesight-2026-07-25T215419.png
 security:
 - kind: authentication

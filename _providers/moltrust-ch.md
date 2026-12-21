@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-12-12'
+  score: 47.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 2
@@ -106,6 +110,23 @@ apis:
   baseurl_source: declared
   description: The AAE Enforcement API from MolTrust — 5 operation(s) for aae enforcement.
   name: MolTrust AAE Enforcement API
+  phrasing_intents:
+  - id: aae_challenge_vc_aae_challenge_post
+    intent: Issue a subject-binding challenge for an AAE
+    question: How do I get a subject-binding challenge before submitting an AAE?
+  - id: aae_submit_vc_aae_submit_post
+    intent: Submit a signed AAE for verification and storage
+    question: How do I submit an AAE as a compact JWS so it gets verified and stored?
+  - id: aae_evaluate_vc_aae_evaluate_post
+    intent: Evaluate a planned action against a stored AAE
+    question: Can I find out whether a planned agent action is allowed under a stored AAE envelope?
+  - id: enforce_check_endpoint_enforce_check_post
+    intent: Check an action's constraint mode enforcement
+    question: Does the runtime enforce check return a DENY when the mandate is missing?
+  - id: enforce_ratify_endpoint_enforce_ratify_post
+    intent: Ratify an enforcement check result
+    question: How do I ratify a DENY or PENDING enforcement result?
+  phrasing_ops: 5
   slug: moltrust-ch-aae-enforcement-api
 - baseURL: https://api.moltrust.ch
   baseurl_source: declared
@@ -1145,7 +1166,7 @@ common:
   url: https://moltrust.ch/blog/feed.xml
 - group: other
   href: https://artifacts.apis.io/moltrust-ch/capabilities/moltrust-ch-capability-edges.yml
-  title: ''
+  title: MolTrust Business Capability Map
   type: CapabilityMap
   url: capabilities/moltrust-ch-capability-edges.yml
 - group: other
@@ -1245,7 +1266,7 @@ common:
   type: LLMsTxt
   url: llms/moltrust-ch-llms.txt
 - group: agent
-  title: ''
+  title: Provider-hosted llms.txt
   type: LLMsTxt
   url: https://moltrust.ch/llms.txt
 - group: agent
@@ -1359,7 +1380,7 @@ common:
   type: AIPreferences
   url: ai-preferences/moltrust-ch-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://moltrust.ch/.well-known/agent-skills/index.json
 created: '2026-09-19'
@@ -1396,7 +1417,7 @@ plans:
 - name: MolTrust Price Estimates
   plan_count: 0
   slug: moltrust-ch-price-estimates
-random_paper: 6
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: MolTrust Rate Limits
@@ -1416,14 +1437,14 @@ rules:
   slug: moltrust-ch-rules
 score:
   band: exemplar
-  composite: 67.4
+  composite: 67.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.8
+      contribution: 4.9
       facet: regulatory
       mean: 15.1
-      score: 47.1
+      score: 47.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1431,25 +1452,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.27
+    base: 63.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.37
+    uncapped: 67.5
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 55.8
+    contract_quality: 55.9
     developer_ergonomics: 71.5
     discoverability: 80.0
     operational_transparency: 47.6
-  previous_composite: 67.7
+  previous_composite: 67.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1469,9 +1490,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 47.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

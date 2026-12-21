@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-12-12'
+  score: 56.1
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: First-party hosted Model Context Protocol server exposing AstrologyAPI's calculation engine to LLM agents and IDEs. The provider advertises 109 tools spanning Vedic and Western astrology, configured w
@@ -215,11 +219,63 @@ apis:
   baseurl_source: declared
   description: The Vedic Astrology API from Astrology API — 99 operation(s) for vedic astrology.
   name: Astrology API Vedic Astrology API
+  phrasing_intents:
+  - id: advanced_panchang
+    intent: Get a detailed panchang for a date and time
+    question: What are the tithi, nakshatra and yoga for a given date and time?
+  - id: advanced_panchang_sunrise
+    intent: Get an advanced panchang with sunrise details
+    question: Can I get the sunrise time for a date and time in a panchang?
+  - id: astro_details
+    intent: Get full astrological details for a birth time
+    question: What are the full planetary positions and ascendant for a birth time?
+  - id: ayanamsha
+    intent: Calculate the ayanamsha for a birth time
+    question: What ayanamsha value should I use for a birth time?
+  - id: basic_gem_suggestion
+    intent: Get basic gemstone suggestions for a birth time
+    question: Which gemstone is recommended for a given birth time?
+  - id: basic_panchang
+    intent: Get a basic panchang for a date and time
+    question: What planetary positions are current for a given day and time?
+  - id: basic_panchang_sunrise
+    intent: Get the panchang for sunrise
+    question: How do I get the panchang for a sunrise?
+  - id: bhav_madhya
+    intent: Calculate bhav-madhya for a birth time
+    question: What is the bhav-madhya for a given birth time?
+  phrasing_ops: 99
   slug: astrology-api-vedic-astrology-api
 - baseURL: https://json.astrologyapi.com/v1
   baseurl_source: declared
   description: The Western Astrology API from Astrology API — 51 operation(s) for western astrology.
   name: Astrology API Western Astrology API
+  phrasing_intents:
+  - id: challenge_numbers
+    intent: Calculate a person's challenge numbers
+    question: What challenge numbers does a person have based on their full name and birth date?
+  - id: chinese_year_forecast
+    intent: Forecast the Chinese zodiac year ahead
+    question: What does the Chinese zodiac say about a person's year ahead?
+  - id: chinese_zodiac
+    intent: Find a person's Chinese zodiac sign
+    question: Which Chinese zodiac animal does a person born on a given date belong to?
+  - id: composite_horoscope
+    intent: Generate a composite horoscope for two people
+    question: What does a composite horoscope say about a relationship between two people?
+  - id: expression_number
+    intent: Calculate a person's expression number
+    question: What is a person's expression number from their name and birth date?
+  - id: friendship_report_tropical
+    intent: Get a tropical friendship report
+    question: What does a tropical friendship report say about someone's friendship style?
+  - id: general_ascendant_report_tropical
+    intent: Report the ascendant sign for a birth time
+    question: What is a person's ascendant sign at birth?
+  - id: general_house_report_tropical_planetName
+    intent: Report a planet's house placement
+    question: Which house is a given planet in for a birth time?
+  phrasing_ops: 51
   slug: astrology-api-western-astrology-api
 - baseURL: https://mcp.astrologyapi.com/mcp
   baseurl_source: declared
@@ -565,7 +621,7 @@ plans:
 - name: Astrology API Plans Pricing
   plan_count: 11
   slug: astrology-api-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 0
   name: Astrology API Rate Limits
@@ -590,14 +646,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 66.0
+  composite: 65.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.6
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 39.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -607,7 +663,7 @@ score:
       weight: 0.1
     base: 62.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.97
+    uncapped: 65.81
   coverage:
     artifact_dirs: 40
     catalog_earned: 59.5
@@ -615,7 +671,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
@@ -629,7 +685,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.1
+  previous_composite: 66.0
   provenance:
     conformance: first-party
     contracts:
@@ -644,9 +700,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

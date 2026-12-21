@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.getdevboard.app
@@ -163,7 +167,7 @@ overview: 'App Tube d.o.o. is listed with 1 API on the [APIs.io](https://apis.io
 
 
   App Tube d.o.o.''s developer surface includes changelog, documentation, engineering blog, and 14 more developer resources.'
-random_paper: 13
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -183,16 +187,16 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.3
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 22.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.48
+    uncapped: 22.54
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
@@ -226,9 +230,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -239,7 +243,7 @@ security:
 - kind: domain-security
   name: App Tube d.o.o. Domain Security
   slug: getdevboard-app-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: getdevboard-app
 tags:
 - Project Management

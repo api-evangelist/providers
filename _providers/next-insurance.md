@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-12-12'
+  score: 46.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 4
@@ -342,6 +346,11 @@ asyncapis:
   name: Next Insurance Webhooks
   slug: next-insurance-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/next-insurance/capabilities/next-insurance-capability-edges.yml
+  title: ERGO NEXT Insurance Business Capability Map
+  type: CapabilityMap
+  url: capabilities/next-insurance-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/next-insurance/skills/_index.yml
   title: ''
@@ -594,8 +603,8 @@ overview: 'ERGO NEXT Insurance publishes 1 API contract, indexed on the [APIs.io
   The ERGO NEXT Insurance catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  ERGO NEXT Insurance''s developer surface includes CLI, authentication, getting-started guide, engineering blog, GitHub presence, YouTube channel, and 36 more developer resources.'
-random_paper: 4
+  ERGO NEXT Insurance''s developer surface includes CLI, authentication, getting-started guide, engineering blog, GitHub presence, YouTube channel, and 37 more developer resources.'
+random_paper: 20
 rate_limits:
 - limit_count: 8
   name: ERGO NEXT Insurance Rate Limits
@@ -615,32 +624,32 @@ rules:
   slug: next-insurance-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 47.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.01
+      contribution: 0.18
       facet: regulatory
       mean: 16.6
-      score: 16.7
+      score: 17.8
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 45.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.83
+    uncapped: 47.22
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 44.5
+  delta: -2.6
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
@@ -648,7 +657,7 @@ score:
     developer_ergonomics: 41.3
     discoverability: 57.1
     operational_transparency: 40.5
-  previous_composite: 5.3
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -664,13 +673,13 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 17.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/next-insurance/next-insurance-2026-08-07T185159.png
 security:
 - kind: authentication

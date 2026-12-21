@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: partial
@@ -19,7 +19,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: false
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-12-12'
+  score: 5.8
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 common:
@@ -113,7 +117,7 @@ common:
   type: Website
   url: https://listnsfwai.com/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://listnsfwai.com/.well-known/agent-skills/index.json
 coverage:
@@ -141,29 +145,29 @@ plans:
 - name: ListNSFW Plans Pricing
   plan_count: 3
   slug: listnsfwai-com-plans-pricing
-random_paper: 0
+random_paper: 16
 score:
   band: emerging
-  composite: 20.2
+  composite: 20.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.68
+      contribution: 1.19
       facet: regulatory
       mean: 15.1
-      score: 19.6
+      score: 23.0
       weight: 0.15
     base: 19.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.18
+    uncapped: 20.69
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.5
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
@@ -177,7 +181,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.9
+  previous_composite: 20.2
   provenance:
     mcp: unknown
   regulatory:
@@ -185,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 8.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'REST/HTTP API for chat and messaging (User and Admin APIs) with JSON payloads. Production base URL is tenant-specific; a public preprod sandbox is available for testing. Auth via username/password to '
@@ -66,114 +70,114 @@ common:
   type: DomainSecurity
   url: security/mirrorfly-messages-api-domain-security.yml
 - group: start
-  title: ''
+  title: MirrorFly Docs
   type: DeveloperPortal
   url: https://www.mirrorfly.com/docs/
 - group: docs
-  title: ''
+  title: Chat Platform API documentation
   type: Documentation
   url: https://www.mirrorfly.com/docs/platformapi/overview/
 - group: docs
-  title: ''
+  title: User APIs and Admin APIs reference
   type: APIReference
   url: https://www.mirrorfly.com/docs/platformapi/userapis/getstarted/login/
 - group: start
-  title: ''
+  title: Chat Platform API get started
   type: GettingStarted
   url: https://www.mirrorfly.com/docs/platformapi/adminapis/get-started/
 - group: operate
-  title: ''
+  title: Tech Support (MirrorFly console)
   type: Support
   url: https://console.mirrorfly.com/
 - group: company
-  title: ''
+  title: MirrorFly Blog
   type: Blog
   url: https://www.mirrorfly.com/blog/
 - group: build
-  title: ''
+  title: MirrorFly on GitHub
   type: GitHubOrganization
   url: https://github.com/MirrorFly
 - group: commercial
-  title: ''
+  title: MirrorFly pricing
   type: Pricing
   url: https://www.mirrorfly.com/pricing.php
 - group: start
-  title: ''
+  title: Request MirrorFly API credentials
   type: SignUp
   url: https://www.mirrorfly.com/contact-sales.php
 - group: start
-  title: ''
+  title: MirrorFly console
   type: Login
   url: https://console.mirrorfly.com/
 - group: commercial
-  title: ''
+  title: Terms and Conditions
   type: TermsOfService
   url: https://www.mirrorfly.com/terms-and-conditions.php
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.mirrorfly.com/privacy-policy.php
 - group: operate
-  title: ''
+  title: Chat Platform API changelog
   type: ChangeLog
   url: https://www.mirrorfly.com/docs/platformapi/api-changelog/
 - group: operate
   href: https://artifacts.apis.io/mirrorfly-messages-api/changelog/mirrorfly-messages-api-changelog.yml
-  title: ''
+  title: Chat Platform API changelog (captured)
   type: ChangeLog
   url: changelog/mirrorfly-messages-api-changelog.yml
 - group: auth
   href: https://artifacts.apis.io/mirrorfly-messages-api/authentication/mirrorfly-messages-api-authentication.yml
-  title: ''
+  title: Authentication profile
   type: Authentication
   url: authentication/mirrorfly-messages-api-authentication.yml
 - group: design
   href: https://artifacts.apis.io/mirrorfly-messages-api/conventions/mirrorfly-messages-api-conventions.yml
-  title: ''
+  title: API conventions
   type: Conventions
   url: conventions/mirrorfly-messages-api-conventions.yml
 - group: design
   href: https://artifacts.apis.io/mirrorfly-messages-api/errors/mirrorfly-messages-api-error-codes.yml
-  title: ''
+  title: Error catalog
   type: ErrorCatalog
   url: errors/mirrorfly-messages-api-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/mirrorfly-messages-api/lifecycle/mirrorfly-messages-api-lifecycle.yml
-  title: ''
+  title: Lifecycle and versioning
   type: Lifecycle
   url: lifecycle/mirrorfly-messages-api-lifecycle.yml
 - group: start
   href: https://artifacts.apis.io/mirrorfly-messages-api/sandbox/mirrorfly-messages-api-sandbox.yml
-  title: ''
+  title: Preprod sandbox environment
   type: Sandbox
   url: sandbox/mirrorfly-messages-api-sandbox.yml
 - group: build
   href: https://artifacts.apis.io/mirrorfly-messages-api/packages/mirrorfly-messages-api-packages.yml
-  title: ''
+  title: Published client packages
   type: Packages
   url: packages/mirrorfly-messages-api-packages.yml
 - group: build
   href: https://artifacts.apis.io/mirrorfly-messages-api/packages/mirrorfly-messages-api-packages.yml
-  title: ''
+  title: First-party SDKs (Web, React Native, Flutter, iOS)
   type: SDKs
   url: packages/mirrorfly-messages-api-packages.yml
 - group: design
   href: https://artifacts.apis.io/mirrorfly-messages-api/components/mirrorfly-messages-api-components.yml
-  title: ''
+  title: MirrorFly UIKit components
   type: Components
   url: components/mirrorfly-messages-api-components.yml
 - group: design
   href: https://artifacts.apis.io/mirrorfly-messages-api/conformance/mirrorfly-messages-api-conformance.yml
-  title: ''
+  title: Standards conformance
   type: Conformance
   url: conformance/mirrorfly-messages-api-conformance.yml
 - group: auth
-  title: ''
+  title: Security and compliance posture (HIPAA, GDPR, SOC 2 Type 2, CCPA — claimed)
   type: Compliance
   url: https://www.mirrorfly.com/chat-security.php
 - group: agent
   href: https://artifacts.apis.io/mirrorfly-messages-api/llms/mirrorfly-messages-api-llms.txt
-  title: ''
+  title: llms.txt (captured verbatim)
   type: LLMsTxt
   url: llms/mirrorfly-messages-api-llms.txt
 - group: commercial
@@ -216,18 +220,18 @@ overview: 'MirrorFly Messages API is listed with 1 API on the [APIs.io](https://
 random_paper: 18
 score:
   band: thin
-  composite: 37.8
+  composite: 37.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.09
       facet: regulatory
       mean: 20.4
-      score: 20.0
+      score: 21.0
       weight: 0.15
     base: 37.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.79
+    uncapped: 37.94
   coverage:
     artifact_dirs: 21
     catalog_earned: 37.0
@@ -235,7 +239,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -243,7 +247,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 38.1
+  previous_composite: 37.8
   provenance:
     conformance: first-party
   regulatory:
@@ -251,9 +255,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

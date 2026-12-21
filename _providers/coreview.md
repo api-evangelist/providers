@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://apiproxy.coreview.com
@@ -223,7 +227,7 @@ overview: 'CoreView is listed with 3 APIs on the [APIs.io](https://apis.io/) net
 
 
   CoreView''s developer surface includes pricing, changelog, engineering blog, getting-started guide, documentation, and 22 more developer resources.'
-random_paper: 0
+random_paper: 28
 rate_limits:
 - limit_count: 1
   name: CoreView Rate Limits
@@ -243,14 +247,14 @@ rules:
   slug: coreview-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 40.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -260,7 +264,7 @@ score:
       weight: 0.1
     base: 39.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.9
+    uncapped: 40.03
   coverage:
     artifact_dirs: 26
     catalog_earned: 65.8
@@ -276,7 +280,7 @@ score:
     developer_ergonomics: 23.3
     discoverability: 69.6
     operational_transparency: 61.9
-  previous_composite: 39.8
+  previous_composite: 39.9
   provenance:
     conformance: derived
     contracts:
@@ -290,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

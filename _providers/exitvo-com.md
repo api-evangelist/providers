@@ -37,7 +37,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/exitvo-com/capabilities/exitvo-com-capability-edges.yml
-  title: ''
+  title: Exitvo Business Capability Map
   type: CapabilityMap
   url: capabilities/exitvo-com-capability-edges.yml
 - group: agent
@@ -177,7 +177,7 @@ plans:
 - name: Exitvo Plans Pricing
   plan_count: 2
   slug: exitvo-com-plans-pricing
-random_paper: 27
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 90

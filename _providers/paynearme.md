@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 asyncapis:
@@ -90,6 +94,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://paynearme.com/doc/bn_user/privacy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://home.paynearme.com/partners/
 - group: auth
   title: ''
   type: Compliance
@@ -148,22 +156,22 @@ overview: 'PayNearMe is profiled on the [APIs.io](https://apis.io/) network. Tag
   The PayNearMe catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  PayNearMe''s developer surface includes documentation, support, engineering blog, signup flow, and 15 more developer resources.'
-random_paper: 10
+  PayNearMe''s developer surface includes documentation, support, engineering blog, signup flow, and 16 more developer resources.'
+random_paper: 2
 score:
   band: thin
-  composite: 32.3
+  composite: 32.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.55
+      contribution: 0.84
       facet: regulatory
       mean: 19.5
-      score: 23.2
+      score: 25.1
       weight: 0.15
     base: 31.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.34
+    uncapped: 32.62
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -171,7 +179,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -179,7 +187,7 @@ score:
     developer_ergonomics: 16.3
     discoverability: 48.2
     operational_transparency: 11.9
-  previous_composite: 32.4
+  previous_composite: 32.3
   provenance:
     conformance: first-party
   regulatory:
@@ -187,9 +195,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 23.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -200,7 +208,7 @@ security:
 - kind: domain-security
   name: PayNearMe Domain Security
   slug: paynearme-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: paynearme
 tags:
 - Company

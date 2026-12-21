@@ -1,9 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Self-serve signup
+  onboarding: self-serve
+  pricing: free
   public: false
   source:
   - plans
@@ -11,7 +14,7 @@ access_model:
   - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
@@ -30,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -59,33 +66,105 @@ apis:
   baseurl_source: declared
   description: Access-token generation for API key + secret and TOTP flows.
   name: Groww Authentication API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Generate an access token
+    question: How do I get a short-lived access token for the Groww API?
+  phrasing_ops: 1
   slug: groww-authentication-api
 - baseURL: https://api.groww.in
   baseurl_source: declared
   description: Historical candle data.
   name: Groww Historical Data API
+  phrasing_intents:
+  - id: getHistoricalCandles
+    intent: Get historical candles for a symbol
+    question: How do I pull OHLC candles for a stock over a date range?
+  phrasing_ops: 1
   slug: groww-historical-data-api
 - baseURL: https://api.groww.in
   baseurl_source: declared
   description: Real-time LTP, quote, OHLC, option chain and greeks.
   name: Groww Live Data API
+  phrasing_intents:
+  - id: getQuote
+    intent: Get a full market quote for a symbol
+    question: What is the full market quote for an equity or FNO symbol?
+  - id: getLtp
+    intent: Get the last traded price for symbols
+    question: What is the last traded price of several FNO or equity symbols?
+  - id: getOhlc
+    intent: Get OHLC bars for symbols
+    question: Can I get open, high, low and close bars for a list of symbols?
+  - id: getOptionChain
+    intent: Get the option chain for an underlying
+    question: What call and put strikes and expiries exist for an option underlying?
+  - id: getGreeks
+    intent: Get option Greeks for a contract
+    question: What are the delta, gamma and theta of a specific option contract?
+  phrasing_ops: 5
   slug: groww-live-data-api
 - baseURL: https://api.groww.in
   baseurl_source: declared
   description: Available margin and per-order margin requirements.
   name: Groww Margin API
+  phrasing_intents:
+  - id: getUserMargin
+    intent: Get available margin for the user
+    question: How much margin does my trading account have available?
+  - id: getOrderMargin
+    intent: Calculate margin required for an order
+    question: How much margin will a buy or sell order block?
+  phrasing_ops: 2
   slug: groww-margin-api
 - baseURL: https://api.groww.in
   baseurl_source: declared
   description: Place, modify, cancel and track orders and trades.
   name: Groww Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Place a buy or sell order
+    question: How do I buy or sell a stock or option through Groww?
+  - id: modifyOrder
+    intent: Modify an open order
+    question: Can I change the price or quantity of an order that hasn't filled yet?
+  - id: cancelOrder
+    intent: Cancel an open order
+    question: How do I cancel an order that hasn't executed yet?
+  - id: listOrders
+    intent: List today's orders
+    question: What orders did I place today?
+  - id: getOrderDetail
+    intent: Get full details of an order
+    question: What are the full details of an order I placed?
+  - id: getOrderStatus
+    intent: Check an order's status
+    question: Has my order been filled yet?
+  - id: getOrderStatusByReference
+    intent: Check an order's status by reference
+    question: Has the order I placed with reference ID X been filled?
+  - id: getOrderTrades
+    intent: List trades for an order
+    question: Which trades were filled against my order?
+  phrasing_ops: 8
   slug: groww-orders-api
 - baseURL: https://api.groww.in
   baseurl_source: declared
   description: Holdings and positions.
   name: Groww Portfolio API
+  phrasing_intents:
+  - id: getHoldings
+    intent: Get demat holdings
+    question: What stocks and funds do I hold in my demat account?
+  - id: getPositions
+    intent: Get open positions
+    question: Which positions are open in my account right now?
+  - id: getPositionByTradingSymbol
+    intent: Get a position by trading symbol
+    question: What is my current position in a specific stock?
+  phrasing_ops: 3
   slug: groww-portfolio-api
-artifact_total: 48
+artifact_total: 49
 collections:
 - collection_type: postman
   name: Groww Trading Authentication API
@@ -124,6 +203,11 @@ collections:
   name: Groww Trading Authentication Portfolio API
   slug: open-groww-portfolio-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/groww/plans/groww-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/groww-plans-pricing.yml
 - group: commercial
   href: https://artifacts.apis.io/groww/finops/groww-finops.yml
   title: ''
@@ -174,7 +258,7 @@ common:
   url: https://groww.in/press
 - group: other
   href: https://artifacts.apis.io/groww/capabilities/groww-capability-edges.yml
-  title: ''
+  title: Groww Business Capability Map
   type: CapabilityMap
   url: capabilities/groww-capability-edges.yml
 - group: commercial
@@ -417,8 +501,11 @@ overview: 'Groww publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Groww catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Groww''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 38 more developer resources.'
+  Groww''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 39 more developer resources.'
 plans:
+- name: Groww Plans Pricing
+  plan_count: 5
+  slug: groww-plans-pricing
 - name: Groww Plans
   plan_count: 1
   slug: groww-plans
@@ -447,14 +534,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.5
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.61
+      contribution: 2.78
       facet: regulatory
       mean: 20.6
-      score: 38.0
+      score: 39.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -462,19 +549,19 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.63
+    base: 62.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.53
+    uncapped: 64.4
   coverage:
-    artifact_dirs: 45
-    catalog_earned: 82.8
-    catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    artifact_dirs: 47
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.9
+  delta: 1.9
   facets:
-    access_clarity: 61.7
+    access_clarity: 70.2
     contract_governance: 22.0
     contract_quality: 69.1
     developer_ergonomics: 65.7
@@ -487,7 +574,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 54.6
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -503,10 +590,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 39.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-12-12'
+  score: 36.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The CrowdStrike Falcon API — 1,463 documented operations across 128 service collections covering hosts, detections, incidents, real-time response, threat intelligence, cloud and container security, id
@@ -145,7 +149,7 @@ common:
   url: packages/crowdstrike-packages.yml
 - group: build
   href: https://artifacts.apis.io/crowdstrike/packages/crowdstrike-packages.yml
-  title: ''
+  title: Six official Falcon SDKs
   type: SDKs
   url: packages/crowdstrike-packages.yml
 - group: build
@@ -160,7 +164,7 @@ common:
   url: components/crowdstrike-components.yml
 - group: agent
   href: https://artifacts.apis.io/crowdstrike/skills/_index.yml
-  title: ''
+  title: CrowdStrike-published Foundry Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
@@ -210,7 +214,7 @@ common:
   url: lifecycle/crowdstrike-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/crowdstrike/changelog/crowdstrike-changelog.yml
-  title: ''
+  title: Falcon MCP server changelog (no platform-API changelog is published)
   type: ChangeLog
   url: changelog/crowdstrike-changelog.yml
 - group: design
@@ -219,7 +223,7 @@ common:
   type: Conformance
   url: conformance/crowdstrike-conformance.yml
 - group: auth
-  title: ''
+  title: CrowdStrike Trust Center — SOC 2, ISO 27001/27017, PCI DSS, FedRAMP, CSA STAR
   type: Compliance
   url: https://trust.crowdstrike.com/
 - group: auth
@@ -233,7 +237,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/crowdstrike-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Report a security bug
   type: Security
   url: https://www.crowdstrike.com/en-us/report-a-security-bug/
 - group: auth
@@ -266,7 +270,7 @@ common:
   url: https://www.crowdstrike.com/en-us/legal/privacy-notice/
 - group: other
   href: https://artifacts.apis.io/crowdstrike/asyncapi/crowdstrike-event-streams.yml
-  title: ''
+  title: Falcon Event Streams
   type: StreamingEndpoint
   url: asyncapi/crowdstrike-event-streams.yml
 - group: commercial
@@ -295,23 +299,23 @@ common:
   type: DataLicense
   url: data-license/crowdstrike-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/crowdstrike/foundry-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/crowdstrike/fusion-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/crowdstrike/crowdstrike-mcp-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/crowdstrike/agentworks-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/crowdstrike/codestrike
 created: '2026-04-19'
@@ -345,7 +349,7 @@ plans:
 - name: CrowdStrike Plans Pricing
   plan_count: 8
   slug: crowdstrike-plans-pricing
-random_paper: 25
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: CrowdStrike Rate Limits
@@ -361,14 +365,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.67
+      contribution: 5.73
       facet: regulatory
       mean: 15.1
-      score: 52.9
+      score: 53.3
       weight: 0.15
     base: 61.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.25
+    uncapped: 67.31
   coverage:
     artifact_dirs: 34
     catalog_earned: 60.0
@@ -376,7 +380,7 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
@@ -389,7 +393,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.2
+  previous_composite: 67.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -399,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 52.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 53.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -169,7 +173,7 @@ common:
   url: https://audiomack.com/blog
 - group: other
   href: https://artifacts.apis.io/audiomack/capabilities/audiomack-capability-edges.yml
-  title: ''
+  title: Audiomack Business Capability Map
   type: CapabilityMap
   url: capabilities/audiomack-capability-edges.yml
 - group: agent
@@ -197,11 +201,11 @@ common:
   type: Website
   url: https://audiomack.com
 - group: start
-  title: ''
+  title: Audiomack for Creators
   type: Portal
   url: https://creators.audiomack.com
 - group: docs
-  title: ''
+  title: Audiomack Data API Docs
   type: Documentation
   url: https://www.audiomack.com/data-api/docs
 - group: start
@@ -209,7 +213,7 @@ common:
   type: GettingStarted
   url: https://www.audiomack.com/data-api/docs
 - group: build
-  title: ''
+  title: Audiomack API Examples (PHP)
   type: CodeExamples
   url: https://github.com/audiomack/audiomack-api-examples
 - group: build
@@ -217,7 +221,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/audiomack
 - group: operate
-  title: ''
+  title: Audiomack Help Center
   type: Support
   url: https://audiomack.zendesk.com/
 - group: operate
@@ -225,7 +229,7 @@ common:
   type: Contact
   url: https://creators.audiomack.com/contact-us
 - group: docs
-  title: ''
+  title: Legal and DMCA
   type: Documentation
   url: https://creators.audiomack.com/about/legal
 - group: commercial
@@ -241,11 +245,11 @@ common:
   type: ResponsibleDisclosure
   url: https://creators.audiomack.com/responsible-disclosure
 - group: docs
-  title: ''
+  title: Audiomack Style Guide
   type: Documentation
   url: https://styleguide.audiomack.com
 - group: other
-  title: ''
+  title: Audiomack Studios
   type: Product
   url: https://audiomack.studio
 - group: start
@@ -277,7 +281,7 @@ common:
   type: Twitch
   url: https://www.twitch.tv/audiomack
 - group: other
-  title: ''
+  title: Audiomack on Android
   type: Apps
   url: https://play.google.com/store/apps/details?id=com.audiomack
 - group: commercial
@@ -332,7 +336,7 @@ overview: 'Audiomack publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   Audiomack''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, code examples, support, and 33 more developer resources.'
-random_paper: 18
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -348,14 +352,14 @@ rules:
   slug: audiomack-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 45.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -365,7 +369,7 @@ score:
       weight: 0.1
     base: 43.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.55
+    uncapped: 45.79
   coverage:
     artifact_dirs: 30
     catalog_earned: 42.8
@@ -373,7 +377,7 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.3
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -381,7 +385,7 @@ score:
     developer_ergonomics: 55.1
     discoverability: 66.1
     operational_transparency: 14.3
-  previous_composite: 42.8
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -397,9 +401,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

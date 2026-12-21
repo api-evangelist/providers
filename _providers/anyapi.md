@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 77.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.getanyapi.com
@@ -1673,7 +1677,7 @@ artifact_total: 114
 common:
 - group: other
   href: https://artifacts.apis.io/anyapi/capabilities/anyapi-capability-edges.yml
-  title: ''
+  title: AnyAPI Business Capability Map
   type: CapabilityMap
   url: capabilities/anyapi-capability-edges.yml
 - group: agent
@@ -1883,19 +1887,19 @@ common:
   type: DataLicense
   url: data-license/anyapi-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getanyapi-com/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/getanyapi-com/cli
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.getanyapi.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://getanyapi.com/.well-known/agent-skills/index.json
 created: '2026-09-04'
@@ -1930,7 +1934,7 @@ plans:
 - name: AnyAPI Plans Pricing
   plan_count: 42
   slug: anyapi-plans-pricing
-random_paper: 26
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: AnyAPI Rate Limits
@@ -1955,14 +1959,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode/refreshToken/deviceCode
 score:
   band: exemplar
-  composite: 69.5
+  composite: 69.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.57
+      contribution: 2.89
       facet: regulatory
       mean: 19.5
-      score: 36.6
+      score: 38.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1972,7 +1976,7 @@ score:
       weight: 0.1
     base: 67.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.47
+    uncapped: 69.8
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -1980,7 +1984,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.3
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
@@ -1994,7 +1998,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.7
+  previous_composite: 69.5
   provenance:
     conformance: first-party
     contracts:
@@ -2009,9 +2013,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 36.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

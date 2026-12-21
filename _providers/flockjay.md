@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Django REST Framework API behind the Flockjay platform. The API root at https://api.flockjay.com/api/ is anonymously readable and enumerates 20 collections across an unversioned v1 tree (events, quest
@@ -62,6 +66,10 @@ common:
   title: ''
   type: Login
   url: https://flockjay.com/login
+- group: build
+  title: ''
+  type: Integrations
+  url: https://flockjay.com/product/integrations
 - group: company
   title: ''
   type: Blog
@@ -211,7 +219,7 @@ network: true
 overview: 'Flockjay is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales Enablement, Sales Training, LMS, and Revenue Operations.
 
 
-  Flockjay''s developer surface includes engineering blog, support, authentication, and 26 more developer resources.'
+  Flockjay''s developer surface includes engineering blog, support, authentication, and 27 more developer resources.'
 plans:
 - name: Flockjay Plans Pricing
   plan_count: 0
@@ -228,18 +236,18 @@ scopes:
   summary_line: 2 scopes
 score:
   band: thin
-  composite: 32.0
+  composite: 31.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.01
+      contribution: 3.96
       facet: regulatory
       mean: 18.4
-      score: 45.1
+      score: 44.8
       weight: 0.15
     base: 27.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.97
+    uncapped: 31.92
   coverage:
     artifact_dirs: 24
     catalog_earned: 42.4
@@ -255,7 +263,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 68.3
     operational_transparency: 14.3
-  previous_composite: 32.1
+  previous_composite: 32.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -264,9 +272,9 @@ score:
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

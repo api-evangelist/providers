@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-12-12'
+  score: 30.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 3
@@ -1579,7 +1583,7 @@ common:
   url: plans/jfrog-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/jfrog/capabilities/jfrog-capability-edges.yml
-  title: ''
+  title: JFrog Business Capability Map
   type: CapabilityMap
   url: capabilities/jfrog-capability-edges.yml
 - group: agent
@@ -1608,127 +1612,127 @@ common:
   url: https://www.postman.com/kinlaneapi/jfrog/overview
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-access-create-user-with-group-workflow.yml
-  title: ''
+  title: JFrog Access Create User With Group
   type: Arazzo
   url: arazzo/jfrog-access-create-user-with-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-access-provision-project-workflow.yml
-  title: ''
+  title: JFrog Access Provision Project
   type: Arazzo
   url: arazzo/jfrog-access-provision-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-attach-build-evidence-workflow.yml
-  title: ''
+  title: JFrog Attach Build Evidence
   type: Arazzo
   url: arazzo/jfrog-attach-build-evidence-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-cleanup-stale-artifacts-workflow.yml
-  title: ''
+  title: JFrog Cleanup Stale Artifacts
   type: Arazzo
   url: arazzo/jfrog-cleanup-stale-artifacts-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-configure-repository-replication-workflow.yml
-  title: ''
+  title: JFrog Configure Repository Replication
   type: Arazzo
   url: arazzo/jfrog-configure-repository-replication-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-curation-policy-setup-workflow.yml
-  title: ''
+  title: JFrog Curation Policy Setup
   type: Arazzo
   url: arazzo/jfrog-curation-policy-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-deploy-and-verify-artifact-workflow.yml
-  title: ''
+  title: JFrog Deploy and Verify Artifact
   type: Arazzo
   url: arazzo/jfrog-deploy-and-verify-artifact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-distribution-release-bundle-workflow.yml
-  title: ''
+  title: JFrog Distribution Release Bundle
   type: Arazzo
   url: arazzo/jfrog-distribution-release-bundle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-grant-repository-permission-workflow.yml
-  title: ''
+  title: JFrog Grant Repository Permission
   type: Arazzo
   url: arazzo/jfrog-grant-repository-permission-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-ml-register-model-version-workflow.yml
-  title: ''
+  title: JFrog ML Register Model Version
   type: Arazzo
   url: arazzo/jfrog-ml-register-model-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-pipelines-trigger-and-monitor-workflow.yml
-  title: ''
+  title: JFrog Pipelines Trigger and Monitor
   type: Arazzo
   url: arazzo/jfrog-pipelines-trigger-and-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-platform-register-webhook-workflow.yml
-  title: ''
+  title: JFrog Platform Register Webhook
   type: Arazzo
   url: arazzo/jfrog-platform-register-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-platform-rotate-access-token-workflow.yml
-  title: ''
+  title: JFrog Platform Rotate Access Token
   type: Arazzo
   url: arazzo/jfrog-platform-rotate-access-token-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-promote-artifact-by-checksum-workflow.yml
-  title: ''
+  title: JFrog Promote Artifact by Checksum
   type: Arazzo
   url: arazzo/jfrog-promote-artifact-by-checksum-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-promote-build-workflow.yml
-  title: ''
+  title: JFrog Promote Build
   type: Arazzo
   url: arazzo/jfrog-promote-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-provision-local-repository-workflow.yml
-  title: ''
+  title: JFrog Provision Local Repository
   type: Arazzo
   url: arazzo/jfrog-provision-local-repository-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-release-bundle-v2-promote-workflow.yml
-  title: ''
+  title: JFrog Release Bundle v2 Promote
   type: Arazzo
   url: arazzo/jfrog-release-bundle-v2-promote-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-secure-publish-artifact-workflow.yml
-  title: ''
+  title: JFrog Secure Publish Artifact
   type: Arazzo
   url: arazzo/jfrog-secure-publish-artifact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-worker-deploy-and-test-workflow.yml
-  title: ''
+  title: JFrog Worker Deploy and Test
   type: Arazzo
   url: arazzo/jfrog-worker-deploy-and-test-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-xray-component-license-check-workflow.yml
-  title: ''
+  title: JFrog Xray Component License Check
   type: Arazzo
   url: arazzo/jfrog-xray-component-license-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-xray-policy-and-watch-workflow.yml
-  title: ''
+  title: JFrog Xray Policy and Watch
   type: Arazzo
   url: arazzo/jfrog-xray-policy-and-watch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-xray-scan-artifact-workflow.yml
-  title: ''
+  title: JFrog Xray Scan Artifact
   type: Arazzo
   url: arazzo/jfrog-xray-scan-artifact-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-xray-scan-build-workflow.yml
-  title: ''
+  title: JFrog Xray Scan Build
   type: Arazzo
   url: arazzo/jfrog-xray-scan-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-xray-triage-violation-workflow.yml
-  title: ''
+  title: JFrog Xray Triage Violation
   type: Arazzo
   url: arazzo/jfrog-xray-triage-violation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/arazzo/jfrog-xray-vulnerability-report-workflow.yml
-  title: ''
+  title: JFrog Xray Vulnerability Report
   type: Arazzo
   url: arazzo/jfrog-xray-vulnerability-report-workflow.yml
 - group: docs
@@ -1887,12 +1891,16 @@ common:
   title: ''
   type: JSON Schema - Evidence
   url: json-schema/jfrog-evidence-schema.json
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://jfrog.com/integrations/
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/jfrog/mcp-jfrog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jfrog/jfrog-skills
 - group: agent
@@ -1910,43 +1918,43 @@ common:
   type: Attestations
   url: compliance/jfrog-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jfrog/opencode-jfrog-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jfrog/vault-plugin-secrets-artifactory
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jfrog/agent-belt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jfrog/cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jfrog/claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jfrog/ai-agent-examples
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jfrog/codex-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jfrog/jetbrains-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jfrog/vscode-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/jfrog/devin-plugin
 coverage:
@@ -2557,7 +2565,7 @@ overview: 'JFrog publishes 14 API contracts, indexed on the [APIs.io](https://ap
   The JFrog catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  JFrog''s developer surface includes changelog, authentication, documentation, getting-started guide, engineering blog, support, signup flow, and 104 more developer resources.'
+  JFrog''s developer surface includes changelog, authentication, documentation, getting-started guide, engineering blog, support, signup flow, and 105 more developer resources.'
 plans:
 - name: JFrog Plans Pricing
   plan_count: 3
@@ -2565,7 +2573,7 @@ plans:
 - name: JFrog Price Estimates
   plan_count: 0
   slug: jfrog-price-estimates
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: JFrog Rate Limits
@@ -2596,24 +2604,24 @@ rules:
   slug: jfrog-rules
 score:
   band: exemplar
-  composite: 82.9
+  composite: 80.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 75.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.86
+    uncapped: 80.13
   coverage:
     artifact_dirs: 42
     catalog_earned: 96.0
@@ -2621,7 +2629,7 @@ score:
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.4
+  delta: -2.8
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -2634,7 +2642,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.5
+  previous_composite: 82.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2650,13 +2658,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/jfrog/jfrog-2026-06-20T183730.png
 security:
 - kind: authentication

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
@@ -194,7 +198,7 @@ common:
   url: vendors/eia-vendors.yml
 - group: other
   href: https://artifacts.apis.io/eia/capabilities/eia-capability-edges.yml
-  title: ''
+  title: EIA Business Capability Map
   type: CapabilityMap
   url: capabilities/eia-capability-edges.yml
 - group: agent
@@ -237,11 +241,11 @@ common:
   type: PrivacyPolicy
   url: https://www.eia.gov/about/privacy_security_policy.php
 - group: build
-  title: ''
+  title: EIAgov - a GitHub USER account, not an organization; 4 public repos (NEMS, BlueSky, dash-benchmark, EIAgov). No API client libraries or SDKs published.
   type: GitHubOrganization
   url: https://github.com/EIAgov
 - group: other
-  title: ''
+  title: DOE Project Open Data catalog - 342 of its 483 datasets are published by EIA
   type: DataCatalog
   url: https://www.energy.gov/data.json
 - group: build
@@ -249,19 +253,19 @@ common:
   type: Tools
   url: https://www.eia.gov/tools/
 - group: docs
-  title: ''
+  title: EIA Excel Add-in - spreadsheet client for APIv2
   type: Documentation
   url: https://www.eia.gov/opendata/excel/
 - group: docs
-  title: ''
+  title: Hourly Electric Grid Monitor - web tool over the /v2/electricity/rto routes
   type: Documentation
   url: https://www.eia.gov/electricity/gridmonitor/
 - group: docs
-  title: ''
+  title: Wholesale Electricity Markets - link hub to the seven ISO/RTO data surfaces, not an EIA API
   type: Documentation
   url: https://www.eia.gov/electricity/wholesalemarkets/
 - group: docs
-  title: ''
+  title: EIA survey forms - the mandatory industry reporting that feeds every API route
   type: Documentation
   url: https://www.eia.gov/survey/
 - group: start
@@ -269,51 +273,51 @@ common:
   type: DeveloperPortal
   url: https://www.eia.gov/opendata/
 - group: docs
-  title: ''
+  title: Opendata Query Browser - point-and-click reference over every route
   type: APIReference
   url: https://www.eia.gov/opendata/browser/
 - group: start
-  title: ''
+  title: API Technical Documentation - guided walkthrough from first call to paginated query
   type: GettingStarted
   url: https://www.eia.gov/opendata/documentation.php
 - group: operate
-  title: ''
+  title: Open Data FAQs; developer@eia.gov for key delivery issues
   type: Support
   url: https://www.eia.gov/opendata/faqs.php
 - group: operate
-  title: ''
+  title: EIA Contact Us
   type: HelpCenter
   url: https://www.eia.gov/about/contact/
 - group: company
-  title: ''
+  title: Today in Energy - EIA daily analysis series
   type: Blog
   url: https://www.eia.gov/todayinenergy/
 - group: commercial
-  title: ''
+  title: API Terms of Service Agreement, published inline on the registration form
   type: TermsOfService
   url: https://www.eia.gov/opendata/register.php
 - group: other
-  title: ''
+  title: No first-party SDK on any registry; community Python/R clients and the first-party Excel add-in
   type: Copyright
   url: https://www.eia.gov/about/copyrights_reuse.php
 - group: agent
   href: https://artifacts.apis.io/eia/well-known/eia-well-known.yml
-  title: ''
+  title: Probe record - no /.well-known/ documents are served on either host
   type: WellKnown
   url: well-known/eia-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/eia/mcp/eia-mcp.yml
-  title: ''
+  title: No first-party MCP server; two community stdio servers over APIv2, plus a derived candidate tool set
   type: MCPServer
   url: mcp/eia-mcp.yml
 - group: build
   href: https://artifacts.apis.io/eia/mcp/eia-tool-crosswalk.yml
-  title: ''
+  title: MCP tools bound to backing OpenAPI operations
   type: ToolCrosswalk
   url: mcp/eia-tool-crosswalk.yml
 - group: other
   href: https://artifacts.apis.io/eia/overlays/eia-api-v2-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements over the published OpenAPI
   type: Overlay
   url: overlays/eia-api-v2-overlay.yaml
 - group: design
@@ -332,7 +336,7 @@ common:
   type: Lifecycle
   url: lifecycle/eia-lifecycle.yml
 - group: operate
-  title: ''
+  title: APIv1 deprecation and migration - communicated in the FAQ and technical documentation; EIA publishes no general deprecation policy and no Sunset headers
   type: Deprecation
   url: https://www.eia.gov/opendata/faqs.php
 - group: design
@@ -341,17 +345,17 @@ common:
   type: Conventions
   url: conventions/eia-conventions.yml
 - group: operate
-  title: ''
+  title: APIv2 Patch Notes - dated release notes through v2.1.12 (March 2026)
   type: ChangeLog
   url: https://www.eia.gov/opendata/documentation.php
 - group: operate
   href: https://artifacts.apis.io/eia/changelog/eia-changelog.yml
-  title: ''
+  title: Structured changelog, all 15 published releases
   type: ChangeLog
   url: changelog/eia-changelog.yml
 - group: design
   href: https://artifacts.apis.io/eia/components/eia-components.yml
-  title: ''
+  title: Embeddable chart widget, Excel/Sheets add-ins, hosted query browser
   type: Components
   url: components/eia-components.yml
 - group: design
@@ -375,12 +379,12 @@ common:
   type: VulnerabilityDisclosure
   url: security/eia-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: DOE Vulnerability Disclosure Program - DOE O 205.1D Attachment 2, linked from every eia.gov page footer
   type: Security
   url: https://www.energy.gov/cio/articles/vulnerability-disclosure-policy
 - group: agent
   href: https://artifacts.apis.io/eia/skills/_index.yml
-  title: ''
+  title: Three generated agent skills grounded in verified APIv2 paths
   type: AgentSkill
   url: skills/_index.yml
 - group: commercial
@@ -413,7 +417,7 @@ common:
   type: Blog
   url: https://www.eia.gov/rss/todayinenergy.xml
 - group: docs
-  title: ''
+  title: EIA Developer Resources
   type: Documentation
   url: https://www.eia.gov/developer/
 coverage:
@@ -466,14 +470,14 @@ rules:
   slug: eia-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 2.07
       facet: regulatory
       mean: 13.2
-      score: 25.4
+      score: 27.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -483,7 +487,7 @@ score:
       weight: 0.1
     base: 56.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.44
+    uncapped: 57.68
   coverage:
     artifact_dirs: 42
     catalog_earned: 65.8
@@ -491,7 +495,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.3
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -506,7 +510,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 57.8
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -522,9 +526,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 25.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: TypeScript and Rust SDKs plus a CLI for creating and operating Squads multisigs (smart accounts) on Solana — creating multisigs, proposing, approving and executing transactions, and managing program-u
@@ -63,7 +67,7 @@ common:
   type: SecurityPolicy
   url: https://github.com/Squads-Protocol/v4/blob/main/SECURITY.md
 - group: commercial
-  title: ''
+  title: AGPL-3.0
   type: License
   url: https://github.com/Squads-Protocol/v4/blob/main/LICENSE
 - group: auth
@@ -214,17 +218,17 @@ overview: 'Squads is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Squads'' developer surface includes documentation, getting-started guide, API reference, engineering blog, pricing, signup flow, support, and 26 more developer resources.'
-random_paper: 13
+random_paper: 17
 score:
   band: developing
-  composite: 40.9
+  composite: 41.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.89
+      contribution: 2.12
       facet: regulatory
       mean: 19.5
-      score: 32.1
+      score: 33.6
       weight: 0.15
     - against: base
       contribution: -0.44
@@ -233,7 +237,7 @@ score:
       weight: 0.1
     base: 39.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.85
+    uncapped: 41.08
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -252,7 +256,7 @@ score:
   open_source:
     applies: true
     score: 35.0
-  previous_composite: 40.7
+  previous_composite: 40.9
   provenance:
     conformance: first-party
   regulatory:
@@ -260,9 +264,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 32.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

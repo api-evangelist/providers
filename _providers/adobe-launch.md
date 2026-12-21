@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 149
   human_in_the_loop: 0
@@ -929,7 +933,7 @@ common:
   url: https://www.adobe.com/
 - group: other
   href: https://artifacts.apis.io/adobe-launch/capabilities/adobe-launch-capability-edges.yml
-  title: ''
+  title: Adobe Launch Business Capability Map
   type: CapabilityMap
   url: capabilities/adobe-launch-capability-edges.yml
 - group: agent
@@ -958,67 +962,67 @@ common:
   url: https://www.postman.com/kinlaneapi/adobe-launch/overview
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-add-rule-component-workflow.yml
-  title: ''
+  title: Adobe Launch Add a Component to an Existing Rule
   type: Arazzo
   url: arazzo/adobe-launch-add-rule-component-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-audit-property-contents-workflow.yml
-  title: ''
+  title: Adobe Launch Audit a Property's Contents
   type: Arazzo
   url: arazzo/adobe-launch-audit-property-contents-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-bootstrap-event-forwarding-workflow.yml
-  title: ''
+  title: Adobe Launch Bootstrap an Event Forwarding Property
   type: Arazzo
   url: arazzo/adobe-launch-bootstrap-event-forwarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-bootstrap-property-rule-workflow.yml
-  title: ''
+  title: Adobe Launch Bootstrap a Property with a Rule
   type: Arazzo
   url: arazzo/adobe-launch-bootstrap-property-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-create-and-verify-data-element-workflow.yml
-  title: ''
+  title: Adobe Launch Create and Verify a Data Element
   type: Arazzo
   url: arazzo/adobe-launch-create-and-verify-data-element-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-create-event-forwarding-secret-workflow.yml
-  title: ''
+  title: Adobe Launch Create an Event Forwarding Secret
   type: Arazzo
   url: arazzo/adobe-launch-create-event-forwarding-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-install-extension-workflow.yml
-  title: ''
+  title: Adobe Launch Install an Extension from a Package
   type: Arazzo
   url: arazzo/adobe-launch-install-extension-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-library-build-and-poll-workflow.yml
-  title: ''
+  title: Adobe Launch Build a Library and Poll for Completion
   type: Arazzo
   url: arazzo/adobe-launch-library-build-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-provision-environment-workflow.yml
-  title: ''
+  title: Adobe Launch Provision a Host and Environment
   type: Arazzo
   url: arazzo/adobe-launch-provision-environment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-publish-library-workflow.yml
-  title: ''
+  title: Adobe Launch Submit, Approve, and Build a Library
   type: Arazzo
   url: arazzo/adobe-launch-publish-library-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-register-callback-workflow.yml
-  title: ''
+  title: Adobe Launch Register a Build Callback Webhook
   type: Arazzo
   url: arazzo/adobe-launch-register-callback-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-republish-latest-build-workflow.yml
-  title: ''
+  title: Adobe Launch Republish a Library's Latest Build
   type: Arazzo
   url: arazzo/adobe-launch-republish-latest-build-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-launch/arazzo/adobe-launch-search-and-fetch-property-workflow.yml
-  title: ''
+  title: Adobe Launch Search for a Property and Fetch It
   type: Arazzo
   url: arazzo/adobe-launch-search-and-fetch-property-workflow.yml
 - group: commercial
@@ -2530,7 +2534,7 @@ plans:
 - name: Adobe Launch Plans Pricing
   plan_count: 1
   slug: adobe-launch-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: Adobe Launch Rate Limits
@@ -2570,10 +2574,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2581,7 +2585,7 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.79
+    base: 66.84
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 70.59
   coverage:
@@ -2591,11 +2595,11 @@ score:
     catalog_gap: 30.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 70.9
+    contract_quality: 71.1
     developer_ergonomics: 91.3
     discoverability: 78.6
     operational_transparency: 71.4
@@ -2610,7 +2614,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 70.5
+  previous_composite: 70.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2623,12 +2627,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: fedramp
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -2642,7 +2654,7 @@ security:
 - kind: domain-security
   name: Adobe Launch Domain Security
   slug: adobe-launch-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Adobe Launch Vulnerability Disclosure
   slug: adobe-launch-vulnerability-disclosure

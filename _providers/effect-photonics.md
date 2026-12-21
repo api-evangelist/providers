@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the EFFECT Photonics website at effectphotonics.com: the route index of the site''s content management system, catalogued as one site surface rather than as s'
@@ -89,6 +93,10 @@ common:
   title: ''
   type: Products
   url: https://effectphotonics.com/products/
+- group: other
+  title: ''
+  type: Solutions
+  url: https://effectphotonics.com/solutions/
 - group: company
   title: ''
   type: Newsroom
@@ -263,12 +271,12 @@ overview: 'EFFECT Photonics is listed with 2 APIs on the [APIs.io](https://apis.
   The EFFECT Photonics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  EFFECT Photonics'' developer surface includes engineering blog, support, FAQ, authentication, and 35 more developer resources.'
+  EFFECT Photonics'' developer surface includes engineering blog, support, FAQ, authentication, and 36 more developer resources.'
 plans:
 - name: EFFECT Photonics Plans Pricing
   plan_count: 0
   slug: effect-photonics-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: EFFECT Photonics Rate Limits
@@ -293,14 +301,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 28.9
+  composite: 28.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.07
+      contribution: 1.88
       facet: regulatory
       mean: 20.4
-      score: 34.2
+      score: 32.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -310,7 +318,7 @@ score:
       weight: 0.1
     base: 27.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.91
+    uncapped: 28.72
   coverage:
     artifact_dirs: 29
     catalog_earned: 36.5
@@ -334,7 +342,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 29.1
+  previous_composite: 28.9
   provenance:
     conformance: derived
     contracts:
@@ -349,9 +357,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 34.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

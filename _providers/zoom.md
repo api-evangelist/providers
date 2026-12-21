@@ -32,23 +32,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.8
-  scored_at: '2026-12-12'
+  score: 57.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 106
   human_in_the_loop: 0
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 117
   slug: zoom-agentic-access
   summary_line: 117 operations · 106 acting
-api_count: 12
+api_count: 13
 apis:
 - baseURL: https://api.zoom.us/v2
   baseurl_source: declared
@@ -613,11 +617,14 @@ arazzos:
 - description: Create a webinar, register an attendee, and list the registrants.
   name: Zoom Webinar Registration
   slug: zoom-webinar-registration-workflow
-artifact_total: 214
+artifact_total: 235
 asyncapis:
 - description: Zoom delivers webhook event notifications to your application when meeting-related events occur on the Zoom platform. These webhooks enable real-time integration with meeting lifecycle events includin
   name: Zoom Meeting Webhooks
   slug: zoom-meeting-webhooks-asyncapi
+- description: ''
+  name: Zoom Webhooks
+  slug: zoom-webhooks
 collections:
 - collection_type: postman
   name: Zoom account/
@@ -707,6 +714,147 @@ collections:
   name: Zoom / Account Webinar API
   slug: open-zoom-webinar-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/zoom/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/zoom/asyncapi/zoom-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/zoom-webhooks.yml
+- group: build
+  title: ''
+  type: SDKs
+  url: https://marketplacefront.zoom.us/sdk/cobrowse/index.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.zoom.us/docs/build-flow/quick-start-guide
+- group: operate
+  href: https://artifacts.apis.io/zoom/rate-limits/zoom-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/zoom-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/zoom/rules/zoom-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoom-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoom/rules/zoom-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoom-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoom/rules/zoom-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoom-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoom/rules/zoom-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoom-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoom/vocabulary/zoom-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zoom-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/zoom/asyncapi/zoom-meeting-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/zoom-meeting-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/zoom/data-model/zoom-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/zoom-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/zoom/changelog/zoom-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/zoom-changelog.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.zoom.com/en/trust/reporting-vulnerability/
+- group: design
+  href: https://artifacts.apis.io/zoom/errors/zoom-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zoom-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/zoom/conformance/zoom-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/zoom-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/zoom/overlays/zoom-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/zoom-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/zoom/llms/zoom-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/zoom-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/zoom/mcp/zoom-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/zoom-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/zoom/well-known/zoom-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zoom-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zoom/hosts/zoom-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zoom-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/zoom/integrations/zoom-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/zoom-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/zoom/vendors/zoom-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zoom-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/zoom/packages/zoom-packages.yml
+  title: ''
+  type: Packages
+  url: packages/zoom-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.zoom.com/en/trust/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://zoom.us/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://explore.zoom.us/media/transparency_data_export.xlsx
+- group: start
+  title: ''
+  type: Login
+  url: https://zoom.us/signin
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.zoom.com/en/about/team/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/zoom
 - group: commercial
   href: https://artifacts.apis.io/zoom/plans/zoom-plans-pricing.yml
   title: ''
@@ -723,7 +871,7 @@ common:
   url: https://zoom.us
 - group: other
   href: https://artifacts.apis.io/zoom/capabilities/zoom-capability-edges.yml
-  title: ''
+  title: Zoom Business Capability Map
   type: CapabilityMap
   url: capabilities/zoom-capability-edges.yml
 - group: operate
@@ -761,138 +909,114 @@ common:
   url: https://www.postman.com/kinlaneapi/zoom/overview
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-account-then-user-report-workflow.yml
-  title: ''
+  title: Zoom Account Report Then User Drill-Down
   type: Arazzo
   url: arazzo/zoom-account-then-user-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-approve-meeting-registrants-workflow.yml
-  title: ''
+  title: Zoom Approve Pending Meeting Registrants
   type: Arazzo
   url: arazzo/zoom-approve-meeting-registrants-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-approve-webinar-registrants-workflow.yml
-  title: ''
+  title: Zoom Approve Pending Webinar Registrants
   type: Arazzo
   url: arazzo/zoom-approve-webinar-registrants-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-batch-register-attendees-workflow.yml
-  title: ''
+  title: Zoom Batch Register Meeting Attendees
   type: Arazzo
   url: arazzo/zoom-batch-register-attendees-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-chat-history-workflow.yml
-  title: ''
+  title: Zoom Archived Chat History Drill-Down
   type: Arazzo
   url: arazzo/zoom-chat-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-create-and-confirm-meeting-workflow.yml
-  title: ''
+  title: Zoom Create and Confirm a Meeting
   type: Arazzo
   url: arazzo/zoom-create-and-confirm-meeting-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-create-and-confirm-webinar-workflow.yml
-  title: ''
+  title: Zoom Create and Confirm a Webinar
   type: Arazzo
   url: arazzo/zoom-create-and-confirm-webinar-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-create-and-get-user-workflow.yml
-  title: ''
+  title: Zoom Provision and Confirm a User
   type: Arazzo
   url: arazzo/zoom-create-and-get-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-create-meeting-poll-workflow.yml
-  title: ''
+  title: Zoom Create and Confirm a Meeting Poll
   type: Arazzo
   url: arazzo/zoom-create-meeting-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-delete-recording-workflow.yml
-  title: ''
+  title: Zoom Inspect and Delete a Recording
   type: Arazzo
   url: arazzo/zoom-delete-recording-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-end-meeting-workflow.yml
-  title: ''
+  title: Zoom End a Live Meeting
   type: Arazzo
   url: arazzo/zoom-end-meeting-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-list-and-get-recording-workflow.yml
-  title: ''
+  title: Zoom List and Retrieve a Cloud Recording
   type: Arazzo
   url: arazzo/zoom-list-and-get-recording-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-list-meetings-detail-workflow.yml
-  title: ''
+  title: Zoom List Meetings and Inspect the First
   type: Arazzo
   url: arazzo/zoom-list-meetings-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-meeting-live-stream-workflow.yml
-  title: ''
+  title: Zoom Configure and Start a Meeting Live Stream
   type: Arazzo
   url: arazzo/zoom-meeting-live-stream-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-meeting-recordings-workflow.yml
-  title: ''
+  title: Zoom Retrieve Meeting Recordings
   type: Arazzo
   url: arazzo/zoom-meeting-recordings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-meeting-registration-workflow.yml
-  title: ''
+  title: Zoom Meeting Registration
   type: Arazzo
   url: arazzo/zoom-meeting-registration-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-onboard-user-with-meeting-workflow.yml
-  title: ''
+  title: Zoom Onboard a User With a First Meeting
   type: Arazzo
   url: arazzo/zoom-onboard-user-with-meeting-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-past-meeting-report-workflow.yml
-  title: ''
+  title: Zoom Past Meeting Attendance Report
   type: Arazzo
   url: arazzo/zoom-past-meeting-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-resolve-user-by-email-workflow.yml
-  title: ''
+  title: Zoom Resolve a User by Email
   type: Arazzo
   url: arazzo/zoom-resolve-user-by-email-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-update-meeting-workflow.yml
-  title: ''
+  title: Zoom Update a Meeting
   type: Arazzo
   url: arazzo/zoom-update-meeting-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-user-report-recordings-workflow.yml
-  title: ''
+  title: Zoom User Report With Recordings
   type: Arazzo
   url: arazzo/zoom-user-report-recordings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zoom/arazzo/zoom-webinar-registration-workflow.yml
-  title: ''
+  title: Zoom Webinar Registration
   type: Arazzo
   url: arazzo/zoom-webinar-registration-workflow.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/zoom-video-communications
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://developers.zoom.us/docs/api/rest/getting-started/
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://developers.zoom.us/docs/api/rest/authentication/
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://developers.zoom.us/docs/api/rest/rate-limits/
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://developers.zoom.us/docs/api/rest/changelog/
-- group: build
-  title: ''
-  type: SDKs
-  url: https://developers.zoom.us/docs/api/rest/sdks/
 - group: operate
   title: ''
   type: Support
@@ -948,7 +1072,7 @@ common:
   type: SpectralRules
   url: rules/zoom-spectral-rules.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://developers.zoom.us/blog/announcing-agent-skills
 - group: agent
@@ -981,35 +1105,35 @@ common:
   type: DataLicense
   url: data-license/zoom-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zoom/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zoom/zoom-plugin-claude
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zoom/zoom-plugin-codex
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zoom/zoom-mcp-plugin-for-claude
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zoom/zoom-workflows-plugin-claude
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zoom/zoom-zra-plugin-codex
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zoom/slack-to-zoom
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://zoom.us/.well-known/agent-skills/index.json
 created: '2024-04-14'
@@ -1127,9 +1251,24 @@ integrations:
 - description: Automate workflows between Zoom and 5,000+ apps with no-code integrations.
   name: Zapier
 json_schemas:
+- name: LiveStreamUpdateRequest
+  property_count: 4
+  slug: zoom-live-stream-update-request
+- name: MeetingCreateRequest
+  property_count: 14
+  slug: zoom-meeting-create-request
+- name: MeetingCreateResponse
+  property_count: 21
+  slug: zoom-meeting-create-response
+- name: MeetingDetails
+  property_count: 22
+  slug: zoom-meeting-details
 - name: ErrorResponse
   property_count: 3
   slug: zoom-meeting-error-response
+- name: MeetingList
+  property_count: 6
+  slug: zoom-meeting-list
 - name: LiveStreamUpdateRequest
   property_count: 4
   slug: zoom-meeting-live-stream-update-request
@@ -1202,6 +1341,33 @@ json_schemas:
 - name: Zoom Meeting API Core Models
   property_count: 0
   slug: zoom-meeting
+- name: MeetingUpdateRequest
+  property_count: 11
+  slug: zoom-meeting-update-request
+- name: ParticipantList
+  property_count: 5
+  slug: zoom-participant-list
+- name: PastMeetingDetails
+  property_count: 12
+  slug: zoom-past-meeting-details
+- name: PollCreateRequest
+  property_count: 4
+  slug: zoom-poll-create-request
+- name: Poll
+  property_count: 6
+  slug: zoom-poll
+- name: RecordingList
+  property_count: 13
+  slug: zoom-recording-list
+- name: RegistrantCreateRequest
+  property_count: 19
+  slug: zoom-registrant-create-request
+- name: RegistrantCreateResponse
+  property_count: 6
+  slug: zoom-registrant-create-response
+- name: RegistrantList
+  property_count: 6
+  slug: zoom-registrant-list
 json_structures:
 - name: Zoom Meeting Error Response Structure
   property_count: 3
@@ -1293,18 +1459,18 @@ modified: '2026-09-16'
 name: Zoom
 nav: Providers
 network: true
-overview: 'Zoom publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Meeting API, Account API, Chat API, and 44 more. Tagged areas include Video, Zoom, Chat, Collaboration, and Communications.
+overview: 'Zoom publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Meeting API, Account API, Chat API, and 44 more. Tagged areas include Video, Zoom, Chat, Collaboration, and Communications.
 
 
-  The Zoom catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Zoom catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Zoom''s developer surface includes authentication, getting-started guide, changelog, support, developer portal, documentation, engineering blog, and 60 more developer resources.'
+  Zoom''s developer surface includes getting-started guide, changelog, pricing, authentication, support, developer portal, documentation, and 84 more developer resources.'
 plans:
 - name: Zoom Plans Pricing
   plan_count: 4
   slug: zoom-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Zoom Rate Limits
@@ -1334,6 +1500,18 @@ rules:
     warn: 5
   slug: zoom-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Zoom API Rules
+  rule_count: 69
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 4
+    warn: 14
+  slug: zoom-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -1352,14 +1530,14 @@ scopes:
   summary_line: 19 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.8
+  composite: 63.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1367,42 +1545,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.74
+    base: 59.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.8
+    uncapped: 63.28
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 67.5
+    artifact_dirs: 52
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 47.5
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 6.5
   facets:
-    access_clarity: 48.9
-    contract_governance: 13.6
-    contract_quality: 68.1
-    developer_ergonomics: 63.3
-    discoverability: 80.0
-    operational_transparency: 35.7
-  previous_composite: 57.1
+    access_clarity: 63.8
+    contract_governance: 31.8
+    contract_quality: 67.9
+    developer_ergonomics: 58.7
+    discoverability: 83.3
+    operational_transparency: 42.9
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 17
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1420,6 +1600,18 @@ security:
   name: Zoom Vulnerability Disclosure
   slug: zoom-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: zoom-account-create-and-get
+  slug: zoom-account-create-and-get
+- name: zoom-create-and-manage-meeting
+  slug: zoom-create-and-manage-meeting
+- name: zoom-manage-meeting-registrants
+  slug: zoom-manage-meeting-registrants
+- name: zoom-user-create-and-retrieve
+  slug: zoom-user-create-and-retrieve
+- name: zoom-webinar-create-and-retrieve
+  slug: zoom-webinar-create-and-retrieve
 slug: zoom
 tags:
 - Video

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.barker.money
@@ -60,7 +64,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/barker-money/capabilities/barker-money-capability-edges.yml
-  title: ''
+  title: Barker Money Business Capability Map
   type: CapabilityMap
   url: capabilities/barker-money-capability-edges.yml
 - group: operate
@@ -170,11 +174,11 @@ common:
   type: Website
   url: https://barker.money/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.barker.money/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.barker.money/.well-known/skills/index.json
 coverage:
@@ -215,7 +219,7 @@ overview: 'Barker Money is listed with 1 API on the [APIs.io](https://apis.io/) 
 
 
   Barker Money''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, and 20 more developer resources.'
-random_paper: 24
+random_paper: 28
 rate_limits:
 - limit_count: 2
   name: Barker Money Rate Limits
@@ -235,18 +239,18 @@ rules:
   slug: barker-money-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 33.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     base: 33.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.57
+    uncapped: 32.97
   coverage:
     artifact_dirs: 24
     catalog_earned: 64.8
@@ -254,7 +258,7 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -268,7 +272,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.5
+  previous_composite: 32.6
   provenance:
     conformance: derived
     contracts:
@@ -282,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

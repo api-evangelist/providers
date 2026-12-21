@@ -39,7 +39,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/comparemyconveyancing-co-uk/capabilities/comparemyconveyancing-co-uk-capability-edges.yml
-  title: ''
+  title: Compare My Conveyancing Business Capability Map
   type: CapabilityMap
   url: capabilities/comparemyconveyancing-co-uk-capability-edges.yml
 - group: agent
@@ -214,7 +214,7 @@ plans:
 - name: Compare My Conveyancing Plans Pricing
   plan_count: 0
   slug: comparemyconveyancing-co-uk-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Compare My Conveyancing Rate Limits

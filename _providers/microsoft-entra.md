@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -33,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-12-12'
+  score: 39.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1178
   human_in_the_loop: 14
@@ -56,7 +61,7 @@ agentic_access:
   operation_count: 2756
   slug: microsoft-entra-agentic-access
   summary_line: 2756 operations · 1178 acting · 14 human-in-the-loop
-api_count: 2
+api_count: 1
 apis:
 - description: API for identity risk detection, investigation, and remediation.
   name: Microsoft Entra ID Protection API
@@ -290,6 +295,32 @@ apis:
   baseurl_source: declared
   description: The identityGovernance.accessReviewSet API from Microsoft Entra — 131 operation(s) for identitygovernance.accessreviewset.
   name: Microsoft Entra Identity Governance.access Review Set API
+  phrasing_intents:
+  - id: identityGovernance.GetAccessReviews
+    intent: Get the access review settings
+    question: What access review settings are configured in Identity Governance?
+  - id: identityGovernance.UpdateAccessReviews
+    intent: Update access review definitions
+    question: Can I change the schedule of existing access review definitions?
+  - id: identityGovernance.DeleteAccessReviews
+    intent: Delete the access review settings
+    question: How do I remove the access review settings?
+  - id: identityGovernance.accessReviews.ListDefinitions
+    intent: List access review schedule definitions
+    question: Which recurring access reviews are set up?
+  - id: identityGovernance.accessReviews.CreateDefinitions
+    intent: Create an access review schedule definition
+    question: How do I set up a recurring access review?
+  - id: identityGovernance.accessReviews.GetDefinitions
+    intent: Get an access review schedule definition
+    question: What scope and settings does one access review schedule definition have?
+  - id: identityGovernance.accessReviews.SetDefinitions
+    intent: Update an access review schedule definition
+    question: Can I change the scope of an existing access review?
+  - id: identityGovernance.accessReviews.DeleteDefinitions
+    intent: Delete an access review schedule definition
+    question: How do I delete an access review schedule definition?
+  phrasing_ops: 216
   slug: microsoft-entra-identitygovernance-accessreviewset-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -349,6 +380,32 @@ apis:
   baseurl_source: declared
   description: The identityGovernance.privilegedAccessRoot API from Microsoft Entra — 71 operation(s) for identitygovernance.privilegedaccessroot.
   name: Microsoft Entra Identity Governance.privileged Access Root API
+  phrasing_intents:
+  - id: identityGovernance.GetPrivilegedAccess
+    intent: Get the privileged access root
+    question: What does the privilegedAccess root object contain for PIM?
+  - id: identityGovernance.UpdatePrivilegedAccess
+    intent: Update the privileged access root
+    question: Can I change the PIM privileged access root object?
+  - id: identityGovernance.DeletePrivilegedAccess
+    intent: Delete the privileged access root
+    question: How do I remove the privilegedAccess root object?
+  - id: identityGovernance.privilegedAccess.ListCustomExtensions
+    intent: List PIM custom callout extensions
+    question: Which custom callout extensions are configured for PIM?
+  - id: identityGovernance.privilegedAccess.CreateCustomExtensions
+    intent: Create a PIM custom callout extension
+    question: How do I add a custom callout extension to PIM?
+  - id: identityGovernance.privilegedAccess.GetCustomExtensions
+    intent: Get a PIM custom callout extension
+    question: What attributes does a specific PIM custom extension have?
+  - id: identityGovernance.privilegedAccess.UpdateCustomExtensions
+    intent: Update a PIM custom callout extension
+    question: Can I rename the attributes on a PIM custom extension?
+  - id: identityGovernance.privilegedAccess.DeleteCustomExtensions
+    intent: Delete a PIM custom callout extension
+    question: How do I remove a PIM custom callout extension?
+  phrasing_ops: 105
   slug: microsoft-entra-identitygovernance-privilegedaccessroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -541,6 +598,32 @@ apis:
   baseurl_source: declared
   description: The reports.partners API from Microsoft Entra — 21 operation(s) for reports.partners.
   name: Microsoft Entra Reports.partners API
+  phrasing_intents:
+  - id: reports.GetPartners
+    intent: List partners in the billing reports
+    question: Which partners have billing records in the partner billing reports?
+  - id: reports.UpdatePartners
+    intent: Update partner billing details
+    question: Can I change my partner's billing settings through the Partner Insights reports?
+  - id: reports.DeletePartners
+    intent: Delete the partners navigation property
+    question: How do I remove the partners navigation property from the reports?
+  - id: reports.partners.GetBilling
+    intent: Get partner billing details
+    question: What are the billing details for my partner?
+  - id: reports.partners.UpdateBilling
+    intent: Update partner billing data
+    question: Can I send partner billing data back to partner Insights from my own system?
+  - id: reports.partners.DeleteBilling
+    intent: Delete partner billing data
+    question: Can I remove the billing data stored for my partner?
+  - id: reports.partners.billing.GetAggregatedUsage
+    intent: Get aggregated Azure usage for partner billing
+    question: What aggregated Azure usage data is available for partner billing?
+  - id: reports.partners.billing.UpdateAggregatedUsage
+    intent: Update aggregated usage in partner billing
+    question: Can I modify the aggregated usage record that sits under partner billing reports?
+  phrasing_ops: 47
   slug: microsoft-entra-reports-partners-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -621,6 +704,32 @@ apis:
   baseurl_source: declared
   description: The reports.reportRoot.Functions API from Microsoft Entra — 102 operation(s) for reports.reportroot.functions.
   name: Microsoft Entra Reports.report Root.Functions API
+  phrasing_intents:
+  - id: reports.deviceConfigurationDeviceActivity
+    intent: Get device configuration device activity report
+    question: How many devices in my organization are running each device configuration?
+  - id: reports.deviceConfigurationUserActivity
+    intent: Get device configuration user activity report
+    question: Which users are using each device configuration?
+  - id: reports.getEmailActivityCounts
+    intent: Get email activity counts for a period
+    question: How many emails were sent, read and received in my organization this month?
+  - id: reports.getEmailActivityUserCounts
+    intent: Get unique users performing email activity
+    question: How many unique users sent, read or received emails in a period?
+  - id: reports.getEmailActivityUserDetail-4d91
+    intent: Get email activity user details for a date
+    question: What email activities did each user perform on a specific day?
+  - id: reports.getEmailActivityUserDetail-6549
+    intent: Get email activity by user
+    question: How many emails has each user sent and received this period?
+  - id: reports.getEmailAppUsageAppsUserCounts
+    intent: Get unique users per email app
+    question: How many unique users use each email app?
+  - id: reports.getEmailAppUsageUserCounts
+    intent: Get users connecting to Exchange Online
+    question: How many users connect to Exchange Online using any email app?
+  phrasing_ops: 102
   slug: microsoft-entra-reports-reportroot-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -666,26 +775,6 @@ apis:
     question: What statistics are available for a backup policy?
   phrasing_ops: 4
   slug: microsoft-entra-solutions-backuprestoreroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Register and manage application objects that define application configuration including credentials, permissions, and sign-in settings
-  name: Microsoft Entra Applications API
-  slug: microsoft-entra-applications-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Manage groups for organizing users, devices, and other principals including Microsoft 365 groups, security groups, and distribution lists
-  name: Microsoft Entra Groups API
-  slug: microsoft-entra-groups-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Manage service principal objects that represent application instances in a tenant for authentication and authorization
-  name: Microsoft Entra Service Principals API
-  slug: microsoft-entra-service-principals-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Manage user accounts in the directory including creation, updates, profile management, and lifecycle operations
-  name: Microsoft Entra Users API
-  slug: microsoft-entra-users-api
 arazzos:
 - description: Find a user by UPN, read its profile, and list its group memberships.
   name: Microsoft Entra Audit User Memberships
@@ -729,7 +818,7 @@ arazzos:
 - description: Add a fresh client secret to an app, then remove the old one.
   name: Microsoft Entra Rotate Application Secret
   slug: microsoft-entra-rotate-application-secret-workflow
-artifact_total: 290
+artifact_total: 286
 collections:
 - collection_type: postman
   name: Microsoft Entra Microsoft Graph Identity API
@@ -891,7 +980,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/microsoft-entra/capabilities/microsoft-entra-capability-edges.yml
-  title: ''
+  title: Microsoft Entra Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-entra-capability-edges.yml
 - group: agent
@@ -925,72 +1014,72 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-entra/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-audit-user-memberships-workflow.yml
-  title: ''
+  title: Microsoft Entra Audit User Memberships
   type: Arazzo
   url: arazzo/microsoft-entra-audit-user-memberships-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-create-group-with-member-workflow.yml
-  title: ''
+  title: Microsoft Entra Create Group With Member
   type: Arazzo
   url: arazzo/microsoft-entra-create-group-with-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-create-m365-group-with-owner-member-workflow.yml
-  title: ''
+  title: Microsoft Entra Create Microsoft 365 Group With Member
   type: Arazzo
   url: arazzo/microsoft-entra-create-m365-group-with-owner-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-decommission-application-workflow.yml
-  title: ''
+  title: Microsoft Entra Decommission Application
   type: Arazzo
   url: arazzo/microsoft-entra-decommission-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-deprovision-user-workflow.yml
-  title: ''
+  title: Microsoft Entra Deprovision User
   type: Arazzo
   url: arazzo/microsoft-entra-deprovision-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-find-and-update-application-workflow.yml
-  title: ''
+  title: Microsoft Entra Find And Update Application
   type: Arazzo
   url: arazzo/microsoft-entra-find-and-update-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-find-and-update-group-workflow.yml
-  title: ''
+  title: Microsoft Entra Find And Update Group
   type: Arazzo
   url: arazzo/microsoft-entra-find-and-update-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-find-and-update-user-workflow.yml
-  title: ''
+  title: Microsoft Entra Find And Update User
   type: Arazzo
   url: arazzo/microsoft-entra-find-and-update-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-grant-app-role-assignment-workflow.yml
-  title: ''
+  title: Microsoft Entra Grant App Role Assignment
   type: Arazzo
   url: arazzo/microsoft-entra-grant-app-role-assignment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-offboard-user-from-group-workflow.yml
-  title: ''
+  title: Microsoft Entra Offboard User From Group
   type: Arazzo
   url: arazzo/microsoft-entra-offboard-user-from-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-onboard-user-to-group-workflow.yml
-  title: ''
+  title: Microsoft Entra Onboard User To Group
   type: Arazzo
   url: arazzo/microsoft-entra-onboard-user-to-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-provision-user-workflow.yml
-  title: ''
+  title: Microsoft Entra Provision User
   type: Arazzo
   url: arazzo/microsoft-entra-provision-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-register-app-with-service-principal-workflow.yml
-  title: ''
+  title: Microsoft Entra Register Application With Service Principal
   type: Arazzo
   url: arazzo/microsoft-entra-register-app-with-service-principal-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-entra/arazzo/microsoft-entra-rotate-application-secret-workflow.yml
-  title: ''
+  title: Microsoft Entra Rotate Application Secret
   type: Arazzo
   url: arazzo/microsoft-entra-rotate-application-secret-workflow.yml
 - group: start
@@ -1687,7 +1776,7 @@ modified: '2026-11-05'
 name: Microsoft Entra
 nav: Providers
 network: true
-overview: 'Microsoft Entra publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Audit Logs.audit Log Root API, Audit Logs.directory Audit API, Audit Logs.provisioning Object Summary API, and 43 more. Tagged areas include Identity and Access Management, Authentication, Azure AD, Entra, and Identity.
+overview: 'Microsoft Entra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Audit Logs.audit Log Root API, Audit Logs.directory Audit API, Audit Logs.provisioning Object Summary API, and 39 more. Tagged areas include Identity and Access Management, Authentication, Azure AD, Entra, and Identity.
 
 
   The Microsoft Entra catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -1701,7 +1790,7 @@ plans:
 - name: Microsoft Entra Price Estimates
   plan_count: 0
   slug: microsoft-entra-price-estimates
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Microsoft Entra Rate Limits
@@ -1749,14 +1838,14 @@ scopes:
   summary_line: 13 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 71.7
+  composite: 71.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1764,25 +1853,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.91
+    base: 67.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.7
+    uncapped: 71.57
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 47
     catalog_earned: 87.0
     catalog_earned_first_party: 24.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.1
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 66.2
-    developer_ergonomics: 65.7
+    contract_quality: 62.8
+    developer_ergonomics: 68.7
     discoverability: 86.7
     operational_transparency: 83.3
-  previous_composite: 72.0
+  previous_composite: 71.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1790,7 +1879,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 32
+      total: 28
     mcp: first-party
     skills: derived
   regulatory:
@@ -1798,9 +1887,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -27,25 +27,34 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-12'
+  score: 8.5
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/hidden-door/mcp/hidden-door-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/hidden-door-mcp.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -103,6 +112,10 @@ created: '2026-07-17'
 description: 'Hidden Door is an interactive storytelling platform where roleplay meets fan fiction, letting players step into imaginative worlds and shape branching narratives through their choices. Players pick a pre-built world, add modifiers, create a character, and experience a unique story with a full cast of characters, where every playthrough differs. Creators can build playable worlds in as little as thirty minutes, then share, publish, and get paid when others play. The company was surfaced as a portfolio company of Homebrew and Northzone and added to the API Evangelist network. Hidden Door ships a consumer web experience and publishes no developer API, SDK, or developer portal at this time. Sector: AI / entertainment.'
 image: https://www.hiddendoor.co/icons/icon-512x512.png
 layout: provider
+mcp_servers:
+- description: Remote MCP server at www.hiddendoor.co over HTTP.
+  name: Hidden Door
+  slug: hidden-door
 modified: '2026-10-06'
 name: Hidden Door
 nav: Providers
@@ -110,47 +123,48 @@ network: true
 overview: 'Hidden Door is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Storytelling, Interactive Fiction, and Roleplay.
 
 
-  Hidden Door''s developer surface includes pricing, support, engineering blog, and 9 more developer resources.'
-random_paper: 9
+  Hidden Door''s developer surface includes pricing, support, engineering blog, and 10 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 13.4
+  composite: 14.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -0.91
       facet: regulatory
       mean: 15.1
-      score: 7.3
+      score: 9.0
       weight: 0.15
-    base: 14.6
+    base: 14.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.43
+    uncapped: 13.98
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.6
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.0
-    discoverability: 55.4
+    discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 13.5
-  provenance: null
+  previous_composite: 13.4
+  provenance:
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

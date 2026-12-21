@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -168,7 +172,7 @@ artifact_total: 29
 common:
 - group: other
   href: https://artifacts.apis.io/vanquis-banking-group/capabilities/vanquis-banking-group-capability-edges.yml
-  title: ''
+  title: Vanquis Banking Group Business Capability Map
   type: CapabilityMap
   url: capabilities/vanquis-banking-group-capability-edges.yml
 - group: auth
@@ -196,7 +200,7 @@ common:
   type: Website
   url: https://www.vanquis.com/
 - group: company
-  title: ''
+  title: Group / Investor site
   type: Website
   url: https://www.vanquisbankinggroup.com/
 - group: start
@@ -273,17 +277,17 @@ common:
   url: llms/vanquis-banking-group-llms.txt
 - group: other
   href: https://artifacts.apis.io/vanquis-banking-group/overlays/vanquis-banking-group-aisp-overlay.yaml
-  title: ''
+  title: Account and Transaction (AIS) enhancements
   type: Overlay
   url: overlays/vanquis-banking-group-aisp-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/vanquis-banking-group/overlays/vanquis-banking-group-pisp-overlay.yaml
-  title: ''
+  title: Payment Initiation (PIS) enhancements
   type: Overlay
   url: overlays/vanquis-banking-group-pisp-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/vanquis-banking-group/overlays/vanquis-banking-group-cbpii-overlay.yaml
-  title: ''
+  title: Confirmation of Funds (CBPII) enhancements
   type: Overlay
   url: overlays/vanquis-banking-group-cbpii-overlay.yaml
 - group: design
@@ -293,12 +297,12 @@ common:
   url: data-model/vanquis-banking-group-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/vanquis-banking-group/skills/vanquis-read-account-transactions.md
-  title: ''
+  title: Read Vanquis account and transaction data (AIS)
   type: AgentSkill
   url: skills/vanquis-read-account-transactions.md
 - group: agent
   href: https://artifacts.apis.io/vanquis-banking-group/skills/vanquis-initiate-domestic-payment.md
-  title: ''
+  title: Initiate a domestic payment from Vanquis (PIS)
   type: AgentSkill
   url: skills/vanquis-initiate-domestic-payment.md
 - group: commercial
@@ -337,7 +341,7 @@ overview: 'Vanquis Banking Group publishes 3 API contracts, indexed on the [APIs
 
 
   Vanquis Banking Group''s developer surface includes authentication, documentation, signup flow, support, and 29 more developer resources.'
-random_paper: 24
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -358,14 +362,14 @@ scopes:
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 40.7
+  composite: 39.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.85
+      contribution: 2.06
       facet: regulatory
       mean: 20.4
-      score: 39.4
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -375,7 +379,7 @@ score:
       weight: 0.1
     base: 38.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.67
+    uncapped: 39.87
   coverage:
     artifact_dirs: 29
     catalog_earned: 39.5
@@ -383,7 +387,7 @@ score:
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.8
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
@@ -399,7 +403,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 40.9
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -415,13 +419,15 @@ score:
     jurisdictions:
     - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: uk-open-banking
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 39.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

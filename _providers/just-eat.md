@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 221
   human_in_the_loop: 36
@@ -214,7 +218,7 @@ apis:
   description: The Delivery fee API from Just Eat, for delivery fee.
   name: Just Eat Delivery fee API
   slug: just-eat-delivery-fee-api
-artifact_total: 134
+artifact_total: 159
 asyncapis:
 - description: ''
   name: Just Eat Webhooks
@@ -293,6 +297,16 @@ collections:
   name: Just Eat UK Attempted Delivery API Search API
   slug: open-just-eat-search-api
 common:
+- group: build
+  href: https://artifacts.apis.io/just-eat/packages/just-eat-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/just-eat-packages.yml
+- group: build
+  href: https://artifacts.apis.io/just-eat/packages/just-eat-packages.yml
+  title: ''
+  type: Packages
+  url: packages/just-eat-packages.yml
 - group: agent
   href: https://artifacts.apis.io/just-eat/agentic-access/just-eat-agentic-access.yml
   title: ''
@@ -325,7 +339,7 @@ common:
   url: vendors/just-eat-vendors.yml
 - group: other
   href: https://artifacts.apis.io/just-eat/capabilities/just-eat-capability-edges.yml
-  title: ''
+  title: Just Eat Business Capability Map
   type: CapabilityMap
   url: capabilities/just-eat-capability-edges.yml
 - group: other
@@ -415,7 +429,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: http://www.just-eat.com/
+  url: https://www.just-eat.co.uk/
 - group: other
   href: https://artifacts.apis.io/just-eat/privacy/just-eat-privacy-policy.yml
   title: ''
@@ -482,9 +496,39 @@ json_schemas:
 - name: DaasDaaSDeliveryRequest
   property_count: 8
   slug: just-eat-daas-daa-sdelivery-request
+- name: DaasDaaSDeliveryStatusResponse
+  property_count: 6
+  slug: just-eat-daas-daa-sdelivery-status-response
 - name: DaasDaaSEstimateRequest
   property_count: 8
   slug: just-eat-daas-daa-sestimate-request
+- name: DaasDaaSEstimateResponse
+  property_count: 7
+  slug: just-eat-daas-daa-sestimate-response
+- name: DaasDaaSNotificationConfigRequest
+  property_count: 6
+  slug: just-eat-daas-daa-snotification-config-request
+- name: DaasDaasConnectTokenRequest
+  property_count: 1
+  slug: just-eat-daas-daas-connect-token-request
+- name: DaasDaasKeycloakAuthResponse
+  property_count: 3
+  slug: just-eat-daas-daas-keycloak-auth-response
+- name: DeliveryApiDeliveryDriverAssignedDetails
+  property_count: 8
+  slug: just-eat-delivery-api-delivery-driver-assigned-details
+- name: DeliveryApiDeliveryDriverDetailsWithEta
+  property_count: 4
+  slug: just-eat-delivery-api-delivery-driver-details-with-eta
+- name: DeliveryApiDeliveryDriverLocation
+  property_count: 5
+  slug: just-eat-delivery-api-delivery-driver-location
+- name: DeliveryApiDeliveryDriverUnassignedDetails
+  property_count: 10
+  slug: just-eat-delivery-api-delivery-driver-unassigned-details
+- name: DeliveryApiOnItsWayDetails
+  property_count: 4
+  slug: just-eat-delivery-api-on-its-way-details
 - name: delivery-driver-assigned-details
   property_count: 7
   slug: just-eat-delivery-driver-assigned-details
@@ -521,15 +565,57 @@ json_schemas:
 - name: GetAvailableFulfilmentTimesResponse
   property_count: 2
   slug: just-eat-get-available-fulfilment-times-response
+- name: JetConnectMenusUtfConnectorAcceptedResponse
+  property_count: 1
+  slug: just-eat-jet-connect-menus-utf-connector-accepted-response
+- name: JetConnectMenusUtfConnectorItemAvailability
+  property_count: 5
+  slug: just-eat-jet-connect-menus-utf-connector-item-availability
+- name: JetConnectMenusUtfConnectorMenus
+  property_count: 3
+  slug: just-eat-jet-connect-menus-utf-connector-menus
+- name: JetConnectOrderInjectionStatusUpdaterAsyncOrderFailed
+  property_count: 4
+  slug: just-eat-jet-connect-order-injection-status-updater-async-order-failed
 - name: Delivery
   property_count: 14
   slug: just-eat-jet-connect-ordering-universal-connector-delivery
+- name: Failed Modification
+  property_count: 3
+  slug: just-eat-jet-connect-ordering-universal-connector-failed-modification-body
 - name: FailedOrder
   property_count: 4
   slug: just-eat-jet-connect-ordering-universal-connector-failed-order
+- name: ModifyOrderReq
+  property_count: 1
+  slug: just-eat-jet-connect-ordering-universal-connector-modify-order-req
+- name: OrderSuccess
+  property_count: 3
+  slug: just-eat-jet-connect-ordering-universal-connector-order-success
+- name: Payment
+  property_count: 6
+  slug: just-eat-jet-connect-ordering-universal-connector-payment
+- name: Person
+  property_count: 6
+  slug: just-eat-jet-connect-ordering-universal-connector-person
+- name: RestaurantTempOffline
+  property_count: 4
+  slug: just-eat-jet-connect-ordering-universal-connector-restaurant-temp-offline
+- name: OnboardLocationRequest
+  property_count: 4
+  slug: just-eat-jet-connect-partner-configuration-api-onboard-location-request
 - name: OnboardingWebhookNotification
   property_count: 8
   slug: just-eat-jet-connect-partner-configuration-api-onboarding-webhook-notification
+- name: AcceptedResponse
+  property_count: 1
+  slug: just-eat-jet-connect-restaurant-availability-api-accepted-response
+- name: RestaurantOffline
+  property_count: 1
+  slug: just-eat-jet-connect-restaurant-availability-api-restaurant-offline
+- name: ServiceTimes
+  property_count: 2
+  slug: just-eat-jet-connect-restaurant-availability-api-service-times
 - name: Justification
   property_count: 2
   slug: just-eat-justification
@@ -623,6 +709,9 @@ json_schemas:
 - name: RestaurantSearchResponse
   property_count: 1
   slug: just-eat-restaurant-search-response
+- name: RestaurantsWebhooksOrderTimeUpdated
+  property_count: 5
+  slug: just-eat-restaurants-webhooks-order-time-updated
 - name: SearchResponse
   property_count: 10
   slug: just-eat-search-response
@@ -648,31 +737,31 @@ overview: 'Just Eat publishes 2 API contracts, indexed on the [APIs.io](https://
   The Just Eat catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Just Eat''s developer surface includes authentication, documentation, API reference, engineering blog, and 23 more developer resources.'
-random_paper: 1
+  Just Eat''s developer surface includes authentication, documentation, API reference, engineering blog, and 25 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
-  effective_rule_count: 109
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Just Eat API Rules
-  rule_count: 68
+  rule_count: 66
   severity_counts:
-    error: 45
+    error: 41
     hint: 0
-    info: 5
-    warn: 18
+    info: 3
+    warn: 22
   slug: just-eat-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 42.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -680,30 +769,30 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 39.69
+    base: 40.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.15
+    uncapped: 42.05
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: 0.9
   facets:
     access_clarity: 12.8
     contract_governance: 22.0
     contract_quality: 76.9
-    developer_ergonomics: 32.0
-    discoverability: 73.2
+    developer_ergonomics: 39.0
+    discoverability: 66.1
     operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - netherlands
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 37.6
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -719,9 +808,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -754,5 +843,5 @@ tags:
 - Delivery
 - Point-of-Sale
 - E-Commerce
-website: http://www.just-eat.com/
+website: https://www.just-eat.co.uk/
 ---

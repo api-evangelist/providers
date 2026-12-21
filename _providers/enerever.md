@@ -27,35 +27,34 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
   href: https://artifacts.apis.io/enerever/hosts/enerever-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/enerever-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/enerever/vendors/enerever-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/enerever-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/enerever/security/enerever-domain-security.yml
   title: ''
@@ -64,7 +63,15 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/enerever
+  url: https://enerever.co.kr
+coverage:
+  checked: '2026-12-18'
+  detail: Provider enerever has no public API documentation or spec endpoints reachable
+  evidence:
+  - status: no-response
+    url: https://api.co.kr/openapi.json
+  reason: no-developer-program
+  state: none
 created: '2026-12-01'
 description: Enerever is a technology company focused on providing innovative solutions in the renewable energy sector. The company offers a suite of APIs that enable developers to integrate real-time energy data, device management, and analytics into their applications. Enerever aims to empower businesses and developers with reliable, scalable, and secure access to energy infrastructure data, supporting the transition to sustainable energy systems.
 layout: provider
@@ -89,7 +96,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 1.59
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 6
     catalog_earned: 20.0
     catalog_earned_first_party: 0.0
     catalog_gap: 95.0
@@ -103,22 +110,17 @@ score:
     developer_ergonomics: 0.0
     discoverability: 35.7
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
   previous_composite: 1.6
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -128,12 +130,12 @@ security:
 - kind: domain-security
   name: Enerever Domain Security
   slug: enerever-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: no transport/DNS hardening detected
 slug: enerever
 tags:
 - Company
 - Renewable Energy
 - Data Integration
 - Analytics
-website: https://equityzen.com/company/enerever
+website: https://enerever.co.kr
 ---

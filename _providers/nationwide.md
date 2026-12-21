@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -67,6 +71,14 @@ common:
   title: ''
   type: Blog
   url: https://blog.nationwide.com
+coverage:
+  checked: '2026-12-20'
+  detail: Developer portal renders via JavaScript, no machine‑readable spec discovered
+  evidence:
+  - status: 403
+    url: https://developer.nationwide.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-21'
 description: Nationwide Mutual Insurance Company is a Fortune 100 American mutual insurance and financial services company providing auto, home, life, business, and retirement products. This repository captures the APIs, developer tools, and machine-readable artifacts for Nationwide.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nationwide.png
@@ -95,21 +107,21 @@ press:
 - date: ''
   title: Nationwide announces $1.5 billion investment to accelerate ...
   url: https://news.nationwide.com/nationwide-announces-15-billion-investment-to-accelerate-technology-ai/
-random_paper: 10
+random_paper: 34
 score:
   band: minimal
-  composite: 2.8
+  composite: 3.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.49
+      contribution: -2.04
       facet: regulatory
       mean: 16.6
-      score: 0.0
+      score: 3.0
       weight: 0.15
     base: 5.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.79
+    uncapped: 3.24
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -117,7 +129,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -137,9 +149,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

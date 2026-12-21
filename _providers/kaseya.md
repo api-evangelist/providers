@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The IT Glue API is a JSON:API-conformant REST interface over the IT Glue IT-documentation platform — organizations, configurations, contacts, locations, passwords, documents, flexible assets and flexi
@@ -120,6 +124,32 @@ apis:
   baseurl_source: declared
   description: The ActionTypes API from Kaseya — 7 operation(s) for actiontypes.
   name: Kaseya Action Types API
+  phrasing_intents:
+  - id: ActionTypes_UrlParameterQuery
+    intent: Search action types by name
+    question: How do I find action types whose name matches a word?
+  - id: ActionTypes_Query
+    intent: Query action types with a filter
+    question: Can I filter action types by a condition?
+  - id: ActionTypes_QueryItem
+    intent: Get an action type
+    question: How do I look up one action type by ID?
+  - id: ActionTypes_DeleteEntity
+    intent: Delete an action type
+    question: How do I delete an action type?
+  - id: ActionTypes_UrlParameterQueryCount
+    intent: Count action types by name
+    question: How many action types match a name?
+  - id: ActionTypes_QueryCount
+    intent: Count action types matching a filter
+    question: How many action types are defined in Datto|Autotask PSA?
+  - id: ActionTypes_UpdateEntity
+    intent: Update an action type
+    question: How do I rename an action type?
+  - id: ActionTypes_CreateEntity
+    intent: Create an action type
+    question: How do I add a new action type?
+  phrasing_ops: 12
   slug: kaseya-actiontypes-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -359,6 +389,32 @@ apis:
   baseurl_source: declared
   description: The ArticlePlainTextContent API from Kaseya — 6 operation(s) for articleplaintextcontent.
   name: Kaseya Article Plain Text Content API
+  phrasing_intents:
+  - id: ArticlePlainTextContent_UrlParameterQuery
+    intent: Search plain text content articles by keyword
+    question: How do I find articles whose plain text contains a keyword?
+  - id: ArticlePlainTextContent_Query
+    intent: Search plain text content articles with a POST body
+    question: Can I search articles by text content with a POST body filter?
+  - id: ArticlePlainTextContent_QueryItem
+    intent: Get one plain text content article
+    question: How do I read the plain text of a single article?
+  - id: ArticlePlainTextContent_UrlParameterQueryCount
+    intent: Count plain text content articles by keyword
+    question: How many articles contain a given keyword?
+  - id: ArticlePlainTextContent_QueryCount
+    intent: Count plain text content articles with a POST body
+    question: Can I count articles matching a text filter in a POST body?
+  - id: ArticlePlainTextContent_QueryEntityInformation
+    intent: Get article plain text content entity info
+    question: What entity information does Autotask expose for article plain text content?
+  - id: ArticlePlainTextContent_QueryFieldDefinitions
+    intent: List article plain text content field definitions
+    question: What are the standard field definitions for article plain text content?
+  - id: ArticlePlainTextContent_QueryUserDefinedFieldDefinitions
+    intent: List user-defined fields for article plain text content
+    question: What custom user-defined fields exist for article plain text content?
+  phrasing_ops: 8
   slug: kaseya-articleplaintextcontent-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -949,6 +1005,32 @@ apis:
   baseurl_source: declared
   description: The ClassificationIcons API from Kaseya — 6 operation(s) for classificationicons.
   name: Kaseya Classification Icons API
+  phrasing_intents:
+  - id: ClassificationIcons_UrlParameterQuery
+    intent: Search classification icons by name
+    question: How do I find the icon for a classification by its name?
+  - id: ClassificationIcons_Query
+    intent: Query classification icons with a POST body
+    question: Can I filter classification icons with a POST body query?
+  - id: ClassificationIcons_QueryItem
+    intent: Get one classification icon
+    question: How do I look up a single classification icon by ID?
+  - id: ClassificationIcons_UrlParameterQueryCount
+    intent: Count classification icons by name
+    question: How many classification icons match a given name?
+  - id: ClassificationIcons_QueryCount
+    intent: Count classification icons
+    question: How many classification icons are set up in my account?
+  - id: ClassificationIcons_QueryEntityInformation
+    intent: Get classification icons entity information
+    question: What does the classification icons entity look like in my account?
+  - id: ClassificationIcons_QueryFieldDefinitions
+    intent: List classification icons field definitions
+    question: What are the standard field definitions on classification icons?
+  - id: ClassificationIcons_QueryUserDefinedFieldDefinitions
+    intent: List user-defined fields for classification icons
+    question: Which user-defined fields exist on classification icons?
+  phrasing_ops: 8
   slug: kaseya-classificationicons-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -1337,6 +1419,32 @@ apis:
   baseurl_source: declared
   description: The CompanySiteConfigurations API from Kaseya — 6 operation(s) for companysiteconfigurations.
   name: Kaseya Company Site Configurations API
+  phrasing_intents:
+  - id: CompanySiteConfigurations_UrlParameterQuery
+    intent: Search company site configurations by name
+    question: How do I find the site configuration for a company by name?
+  - id: CompanySiteConfigurations_Query
+    intent: Query company site configurations with a POST body
+    question: Can I filter company site configurations with a POST body query?
+  - id: CompanySiteConfigurations_QueryItem
+    intent: Get one company site configuration
+    question: How do I look up a single company site configuration by ID?
+  - id: CompanySiteConfigurations_UrlParameterQueryCount
+    intent: Count company site configurations by name
+    question: How many company site configurations match a search term?
+  - id: CompanySiteConfigurations_QueryCount
+    intent: Count site configurations with a POST query
+    question: How many company site configurations does a JSON filter in a POST body match?
+  - id: CompanySiteConfigurations_QueryEntityInformation
+    intent: Get company site configuration entity info
+    question: What does the entity information for company site configurations tell me about the entity?
+  - id: CompanySiteConfigurations_QueryFieldDefinitions
+    intent: List standard fields on company site configs
+    question: Which standard fields make up a company site configuration record?
+  - id: CompanySiteConfigurations_QueryUserDefinedFieldDefinitions
+    intent: List user-defined fields on company site configs
+    question: What user-defined fields exist on company site configurations?
+  phrasing_ops: 8
   slug: kaseya-companysiteconfigurations-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -1370,6 +1478,32 @@ apis:
   baseurl_source: declared
   description: The CompanyTeams API from Kaseya — 6 operation(s) for companyteams.
   name: Kaseya Company Teams API
+  phrasing_intents:
+  - id: CompanyTeams_UrlParameterQuery
+    intent: Search company teams by name
+    question: Can I find company teams by searching a name?
+  - id: CompanyTeams_Query
+    intent: Search company teams with a POST body
+    question: Can I filter company teams with a POST body?
+  - id: CompanyTeams_QueryItem
+    intent: Get a company team
+    question: Can I look up one company team by ID?
+  - id: CompanyTeams_UrlParameterQueryCount
+    intent: Count company teams by name
+    question: How many company teams match a name?
+  - id: CompanyTeams_QueryCount
+    intent: Count company teams with a POST filter body
+    question: How many company teams match a filter I send in a POST body?
+  - id: CompanyTeams_QueryEntityInformation
+    intent: Get company teams entity information
+    question: What general entity information does the company teams endpoint expose?
+  - id: CompanyTeams_QueryFieldDefinitions
+    intent: List company teams field definitions
+    question: What fields make up a company team record?
+  - id: CompanyTeams_QueryUserDefinedFieldDefinitions
+    intent: List company teams user-defined field definitions
+    question: Which user-defined fields are set up on company teams?
+  phrasing_ops: 8
   slug: kaseya-companyteams-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -2192,6 +2326,32 @@ apis:
   baseurl_source: declared
   description: The ConfigurationItemTypes API from Kaseya — 7 operation(s) for configurationitemtypes.
   name: Kaseya Configuration Item Types API
+  phrasing_intents:
+  - id: ConfigurationItemTypes_UrlParameterQuery
+    intent: Search configuration item types by name
+    question: How do I find configuration item types whose name matches a keyword?
+  - id: ConfigurationItemTypes_Query
+    intent: Query configuration item types with a filter
+    question: Can I filter configuration item types with a filter expression?
+  - id: ConfigurationItemTypes_QueryItem
+    intent: Get one configuration item type
+    question: How do I look up a single configuration item type by ID?
+  - id: ConfigurationItemTypes_DeleteEntity
+    intent: Delete a configuration item type
+    question: How do I delete a configuration item type?
+  - id: ConfigurationItemTypes_UrlParameterQueryCount
+    intent: Count configuration item types by name
+    question: How many configuration item types match a keyword?
+  - id: ConfigurationItemTypes_QueryCount
+    intent: Count configuration item types with a filter
+    question: Can I count configuration item types that match a filter?
+  - id: ConfigurationItemTypes_UpdateEntity
+    intent: Update a configuration item type
+    question: How do I rename an existing configuration item type?
+  - id: ConfigurationItemTypes_CreateEntity
+    intent: Create a configuration item type
+    question: How do I add a new configuration item type?
+  phrasing_ops: 12
   slug: kaseya-configurationitemtypes-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -3117,6 +3277,32 @@ apis:
   baseurl_source: declared
   description: The ContractExclusionSetExcludedRoles API from Kaseya — 6 operation(s) for contractexclusionsetexcludedroles.
   name: Kaseya Contract Exclusion Set Excluded Roles API
+  phrasing_intents:
+  - id: ContractExclusionSetExcludedRoles_UrlParameterQuery
+    intent: Search excluded roles in a contract exclusion set
+    question: Which roles are excluded from a contract exclusion set?
+  - id: ContractExclusionSetExcludedRoles_Query
+    intent: Query contract exclusion set excluded roles
+    question: How do I query excluded roles on a contract exclusion set?
+  - id: ContractExclusionSetExcludedRoles_QueryItem
+    intent: Get one contract exclusion set excluded role
+    question: What roles are excluded in a specific contract exclusion set?
+  - id: ContractExclusionSetExcludedRoles_UrlParameterQueryCount
+    intent: Count contract exclusion set excluded roles
+    question: How many roles are excluded from a contract exclusion set?
+  - id: ContractExclusionSetExcludedRoles_QueryCount
+    intent: Count contract exclusion roles
+    question: How many contract exclusion roles exist?
+  - id: ContractExclusionSetExcludedRoles_QueryEntityInformation
+    intent: Get excluded roles entity information
+    question: What does the entity information for contract exclusion set excluded roles tell me?
+  - id: ContractExclusionSetExcludedRoles_QueryFieldDefinitions
+    intent: List excluded roles field definitions
+    question: What standard fields are defined on the contract exclusion set excluded roles entity?
+  - id: ContractExclusionSetExcludedRoles_QueryUserDefinedFieldDefinitions
+    intent: List excluded roles user-defined field definitions
+    question: Which custom user-defined fields exist on contract exclusion set excluded roles?
+  phrasing_ops: 8
   slug: kaseya-contractexclusionsetexcludedroles-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -3666,6 +3852,20 @@ apis:
   baseurl_source: declared
   description: The ContractServiceBundleAdjustments API from Kaseya — 4 operation(s) for contractservicebundleadjustments.
   name: Kaseya Contract Service Bundle Adjustments API
+  phrasing_intents:
+  - id: ContractServiceBundleAdjustments_CreateEntity
+    intent: Adjust a service bundle price on a contract
+    question: How do I change the unit price of a service bundle on a contract?
+  - id: ContractServiceBundleAdjustments_QueryEntityInformation
+    intent: Get bundle adjustment entity info
+    question: What fields and relationships does the service bundle adjustment entity have?
+  - id: ContractServiceBundleAdjustments_QueryFieldDefinitions
+    intent: List bundle adjustment fields
+    question: Which fields make up a service bundle adjustment record?
+  - id: ContractServiceBundleAdjustments_QueryUserDefinedFieldDefinitions
+    intent: List bundle adjustment custom fields
+    question: What custom fields are set up on service bundle adjustments?
+  phrasing_ops: 4
   slug: kaseya-contractservicebundleadjustments-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -4029,6 +4229,32 @@ apis:
   baseurl_source: declared
   description: The Currencies API from Kaseya — 7 operation(s) for currencies.
   name: Kaseya Currencies API
+  phrasing_intents:
+  - id: Currencies_UrlParameterQuery
+    intent: Search currencies by name
+    question: How do I find a currency by its name using the GET search?
+  - id: Currencies_Query
+    intent: Search currencies with a POST body
+    question: Can I filter currencies with a POST body search?
+  - id: Currencies_QueryItem
+    intent: Get a currency by ID
+    question: How do I fetch one currency by its ID?
+  - id: Currencies_UrlParameterQueryCount
+    intent: Count currencies by name
+    question: How many currencies match a given name?
+  - id: Currencies_QueryCount
+    intent: Count currencies using a POST body filter
+    question: How many currency records match a filter I send in a POST body?
+  - id: Currencies_UpdateEntity
+    intent: Replace a currency record
+    question: How do I overwrite a currency's exchange rate and symbol?
+  - id: Currencies_PatchEntity
+    intent: Change a currency's fields
+    question: Can I change just a currency's exchange rate without resending the rest?
+  - id: Currencies_QueryEntityInformation
+    intent: Get currency entity information
+    question: What general information does the PSA expose about the currency entity?
+  phrasing_ops: 10
   slug: kaseya-currencies-api
 - baseURL: https://api.bms.kaseya.com
   baseurl_source: declared
@@ -4065,11 +4291,63 @@ apis:
   baseurl_source: declared
   description: The DeletedTaskActivityLogs API from Kaseya — 6 operation(s) for deletedtaskactivitylogs.
   name: Kaseya Deleted Task Activity Logs API
+  phrasing_intents:
+  - id: DeletedTaskActivityLogs_UrlParameterQuery
+    intent: Search deleted task activity logs
+    question: How do I find deleted task activity logs by a search term?
+  - id: DeletedTaskActivityLogs_Query
+    intent: Query deleted task activity logs
+    question: Can I query deleted task activity logs with a filter and include fields?
+  - id: DeletedTaskActivityLogs_QueryItem
+    intent: Get a deleted task activity log
+    question: How do I look up one deleted task activity log by ID?
+  - id: DeletedTaskActivityLogs_UrlParameterQueryCount
+    intent: Count deleted task activity logs
+    question: How many deleted task activity logs match a search term?
+  - id: DeletedTaskActivityLogs_QueryCount
+    intent: Count deleted task activity logs with a filter
+    question: How many deleted task activity logs fit a filter I define in the request body?
+  - id: DeletedTaskActivityLogs_QueryEntityInformation
+    intent: Get deleted task activity log entity info
+    question: What does the deleted task activity log entity look like in Autotask?
+  - id: DeletedTaskActivityLogs_QueryFieldDefinitions
+    intent: List fields of deleted task activity logs
+    question: Which standard fields are available on deleted task activity logs?
+  - id: DeletedTaskActivityLogs_QueryUserDefinedFieldDefinitions
+    intent: List user defined fields on deleted task activity logs
+    question: What user defined fields exist on deleted task activity log records?
+  phrasing_ops: 8
   slug: kaseya-deletedtaskactivitylogs-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
   description: The DeletedTicketActivityLogs API from Kaseya — 6 operation(s) for deletedticketactivitylogs.
   name: Kaseya Deleted Ticket Activity Logs API
+  phrasing_intents:
+  - id: DeletedTicketActivityLogs_UrlParameterQuery
+    intent: Search deleted ticket activity logs
+    question: How do I search deleted ticket activity logs by keyword?
+  - id: DeletedTicketActivityLogs_Query
+    intent: Search deleted ticket activity logs with a body filter
+    question: Can I filter deleted ticket activity logs with a POST body filter?
+  - id: DeletedTicketActivityLogs_QueryItem
+    intent: Get one deleted ticket activity log
+    question: How do I fetch a single deleted ticket activity log by ID?
+  - id: DeletedTicketActivityLogs_UrlParameterQueryCount
+    intent: Count deleted ticket activity logs matching a search
+    question: How many deleted ticket activity logs match a keyword?
+  - id: DeletedTicketActivityLogs_QueryCount
+    intent: Count deleted ticket activity logs by filter
+    question: How many ticket activity logs have been deleted in Autotask?
+  - id: DeletedTicketActivityLogs_QueryEntityInformation
+    intent: Get deleted ticket activity log entity information
+    question: What does the deleted ticket activity log entity support in Autotask?
+  - id: DeletedTicketActivityLogs_QueryFieldDefinitions
+    intent: List fields of deleted ticket activity logs
+    question: What standard fields are on deleted ticket activity logs?
+  - id: DeletedTicketActivityLogs_QueryUserDefinedFieldDefinitions
+    intent: List user-defined fields of deleted ticket activity logs
+    question: Which user-defined fields exist on deleted ticket activity logs?
+  phrasing_ops: 8
   slug: kaseya-deletedticketactivitylogs-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -4557,6 +4835,32 @@ apis:
   baseurl_source: declared
   description: The DocumentTagAssociations API from Kaseya — 6 operation(s) for documenttagassociations.
   name: Kaseya Document Tag Associations API
+  phrasing_intents:
+  - id: DocumentTagAssociations_UrlParameterQuery
+    intent: Search document tag associations by text
+    question: How do I find document tag associations that match a search term?
+  - id: DocumentTagAssociations_Query
+    intent: Search document tag associations with a POST body
+    question: Can I send a complex filter for document tag associations in a POST body?
+  - id: DocumentTagAssociations_QueryItem
+    intent: Get one document tag association
+    question: How do I look up a single document tag association by ID?
+  - id: DocumentTagAssociations_UrlParameterQueryCount
+    intent: Count document tag associations matching a search
+    question: How many document tag associations match a given search term?
+  - id: DocumentTagAssociations_QueryCount
+    intent: Count document tag associations by POST filter
+    question: What's the total of document tag associations that pass a structured filter sent in the request body?
+  - id: DocumentTagAssociations_QueryEntityInformation
+    intent: Get document tag association entity information
+    question: What entity information does the Autotask PSA expose for document tag associations?
+  - id: DocumentTagAssociations_QueryFieldDefinitions
+    intent: List document tag association field definitions
+    question: What are the standard fields on a document tag association?
+  - id: DocumentTagAssociations_QueryUserDefinedFieldDefinitions
+    intent: List user-defined fields on document tag associations
+    question: Which custom fields are on document tag associations?
+  phrasing_ops: 8
   slug: kaseya-documenttagassociations-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -5058,6 +5362,32 @@ apis:
   baseurl_source: declared
   description: The HolidaySets API from Kaseya — 7 operation(s) for holidaysets.
   name: Kaseya Holiday Sets API
+  phrasing_intents:
+  - id: HolidaySets_UrlParameterQuery
+    intent: Search holiday sets by name
+    question: How do I find holiday sets whose name matches a keyword?
+  - id: HolidaySets_Query
+    intent: Search holiday sets with a POST body
+    question: Can I filter holiday sets with a POST body and include fields?
+  - id: HolidaySets_QueryItem
+    intent: Get a holiday set
+    question: How do I look up one holiday set by ID?
+  - id: HolidaySets_DeleteEntity
+    intent: Delete a holiday set
+    question: How do I delete a holiday set?
+  - id: HolidaySets_UrlParameterQueryCount
+    intent: Count holiday sets by name
+    question: How many holiday sets match a keyword?
+  - id: HolidaySets_QueryCount
+    intent: Count holiday sets using a filter body
+    question: What is the total number of holiday sets in Autotask PSA that fit my filter criteria?
+  - id: HolidaySets_UpdateEntity
+    intent: Replace a holiday set
+    question: How do I overwrite a holiday set's name and description?
+  - id: HolidaySets_CreateEntity
+    intent: Create a holiday set
+    question: How do I create a new holiday set?
+  phrasing_ops: 12
   slug: kaseya-holidaysets-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -5156,6 +5486,32 @@ apis:
   baseurl_source: declared
   description: The InternalLocationWithBusinessHours API from Kaseya — 7 operation(s) for internallocationwithbusinesshours.
   name: Kaseya Internal Location With Business Hours API
+  phrasing_intents:
+  - id: InternalLocationWithBusinessHours_UrlParameterQuery
+    intent: Search internal locations by name
+    question: How do I find an internal location by its name?
+  - id: InternalLocationWithBusinessHours_Query
+    intent: Query internal locations with a body filter
+    question: Can I filter internal locations with a POST body?
+  - id: InternalLocationWithBusinessHours_QueryItem
+    intent: Get one internal location with business hours
+    question: What hours does a specific internal location work?
+  - id: InternalLocationWithBusinessHours_UrlParameterQueryCount
+    intent: Count internal locations by name
+    question: How many internal locations match a name?
+  - id: InternalLocationWithBusinessHours_QueryCount
+    intent: Count internal locations with business hours
+    question: How many internal locations track business hours?
+  - id: InternalLocationWithBusinessHours_UpdateEntity
+    intent: Replace an internal location's business hours
+    question: Can I overwrite all business hours for an internal location?
+  - id: InternalLocationWithBusinessHours_CreateEntity
+    intent: Create an internal location with business hours
+    question: How do I add a new internal location with its hours?
+  - id: InternalLocationWithBusinessHours_PatchEntity
+    intent: Update selected fields of an internal location
+    question: Can I change just the hours of an internal location?
+  phrasing_ops: 11
   slug: kaseya-internallocationwithbusinesshours-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -5254,6 +5610,17 @@ apis:
   baseurl_source: declared
   description: The InventoryStockedItemsAdd API from Kaseya — 3 operation(s) for inventorystockeditemsadd.
   name: Kaseya Inventory Stocked Items Add API
+  phrasing_intents:
+  - id: InventoryStockedItemsAdd_QueryEntityInformation
+    intent: Get stocked items add entity info
+    question: What object is the stocked items add entity built on in Autotask?
+  - id: InventoryStockedItemsAdd_QueryFieldDefinitions
+    intent: List field definitions for stocked items add
+    question: Which standard fields does the stocked items add entity define?
+  - id: InventoryStockedItemsAdd_QueryUserDefinedFieldDefinitions
+    intent: List user-defined fields for stocked items add
+    question: What custom fields can I set on a stocked item add?
+  phrasing_ops: 3
   slug: kaseya-inventorystockeditemsadd-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -6042,6 +6409,32 @@ apis:
   baseurl_source: declared
   description: The PriceListMaterialCodes API from Kaseya — 7 operation(s) for pricelistmaterialcodes.
   name: Kaseya Price List Material Codes API
+  phrasing_intents:
+  - id: PriceListMaterialCodes_UrlParameterQuery
+    intent: Search price list material codes by text
+    question: How do I find material codes on a price list by a keyword?
+  - id: PriceListMaterialCodes_Query
+    intent: Search price list material codes with a filter
+    question: Can I filter price list material codes by a condition?
+  - id: PriceListMaterialCodes_QueryItem
+    intent: Get one price list material code
+    question: How do I look up a single material code on a price list?
+  - id: PriceListMaterialCodes_UrlParameterQueryCount
+    intent: Count price list material codes by text
+    question: How many material codes on a price list match a keyword?
+  - id: PriceListMaterialCodes_QueryCount
+    intent: Count price list material codes by filter
+    question: How many material codes are on my price lists in total?
+  - id: PriceListMaterialCodes_UpdateEntity
+    intent: Replace a price list material code
+    question: How do I overwrite a material code's unit price on a price list?
+  - id: PriceListMaterialCodes_PatchEntity
+    intent: Change a price list material code
+    question: Can I change just the unit price of a material code on a price list?
+  - id: PriceListMaterialCodes_QueryEntityInformation
+    intent: Get price list material code entity information
+    question: What does the price list material code entity support in Autotask?
+  phrasing_ops: 10
   slug: kaseya-pricelistmaterialcodes-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -6140,6 +6533,32 @@ apis:
   baseurl_source: declared
   description: The PriceListServiceBundles API from Kaseya — 7 operation(s) for pricelistservicebundles.
   name: Kaseya Price List Service Bundles API
+  phrasing_intents:
+  - id: PriceListServiceBundles_UrlParameterQuery
+    intent: Search price list service bundles by name
+    question: How do I find service bundles in a price list by name?
+  - id: PriceListServiceBundles_Query
+    intent: Search price list service bundles with a filter
+    question: Can I filter price list service bundles by a condition?
+  - id: PriceListServiceBundles_QueryItem
+    intent: Get one price list service bundle
+    question: How do I look up a single service bundle in a price list?
+  - id: PriceListServiceBundles_UrlParameterQueryCount
+    intent: Count price list service bundles by name
+    question: How many service bundles match a search term in a price list?
+  - id: PriceListServiceBundles_QueryCount
+    intent: Count price list service bundles
+    question: How many service bundles are in a price list?
+  - id: PriceListServiceBundles_UpdateEntity
+    intent: Replace a price list service bundle
+    question: How do I overwrite a service bundle's unit price in a price list?
+  - id: PriceListServiceBundles_PatchEntity
+    intent: Change a price list service bundle
+    question: Can I change just the unit price of a service bundle in a price list?
+  - id: PriceListServiceBundles_QueryEntityInformation
+    intent: Describe the service bundles entity
+    question: What is the full schema of the price list service bundles entity?
+  phrasing_ops: 10
   slug: kaseya-pricelistservicebundles-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -6323,6 +6742,32 @@ apis:
   baseurl_source: declared
   description: The ProductTiers API from Kaseya — 6 operation(s) for producttiers.
   name: Kaseya Product Tiers API
+  phrasing_intents:
+  - id: ProductTiers_UrlParameterQuery
+    intent: Search product tiers by name
+    question: How do I find a product tier by its name?
+  - id: ProductTiers_Query
+    intent: Query product tiers with a filter
+    question: Can I filter product tiers and include only certain fields?
+  - id: ProductTiers_QueryItem
+    intent: Get a product tier by ID
+    question: How do I look up one product tier by its ID?
+  - id: ProductTiers_UrlParameterQueryCount
+    intent: Count product tiers matching a name
+    question: How many product tiers match a given name?
+  - id: ProductTiers_QueryCount
+    intent: Count product tiers matching a filter
+    question: How many product tiers are configured in Autotask?
+  - id: ProductTiers_QueryEntityInformation
+    intent: Get product tiers entity information
+    question: What does the product tiers entity support according to its metadata?
+  - id: ProductTiers_QueryFieldDefinitions
+    intent: List product tiers field definitions
+    question: What standard fields make up a product tier?
+  - id: ProductTiers_QueryUserDefinedFieldDefinitions
+    intent: List product tiers user-defined fields
+    question: Which custom fields are defined on product tiers?
+  phrasing_ops: 8
   slug: kaseya-producttiers-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -6468,6 +6913,32 @@ apis:
   baseurl_source: declared
   description: The ProjectCharges API from Kaseya — 6 operation(s) for projectcharges.
   name: Kaseya Project Charges API
+  phrasing_intents:
+  - id: ProjectCharges_UrlParameterQuery
+    intent: Search project charges with a GET query
+    question: How do I find project charges by a search term using a GET request?
+  - id: ProjectCharges_Query
+    intent: Search project charges with a POST body
+    question: Can I filter project charges with a JSON body in a POST request?
+  - id: ProjectCharges_QueryItem
+    intent: Get one project charge
+    question: How do I look up a single project charge by ID?
+  - id: ProjectCharges_UrlParameterQueryCount
+    intent: Count project charges with a GET query
+    question: How many project charges match a search term using a GET request?
+  - id: ProjectCharges_QueryCount
+    intent: Count project charges with a POST body
+    question: Can I count project charges with a JSON body in a POST request?
+  - id: ProjectCharges_QueryEntityInformation
+    intent: Get the project charges entity information
+    question: Which fields and relationships make up project charges?
+  - id: ProjectCharges_QueryFieldDefinitions
+    intent: List fields on project charges
+    question: What are the standard fields on project charges?
+  - id: ProjectCharges_QueryUserDefinedFieldDefinitions
+    intent: List project charges user defined fields
+    question: Which user defined fields exist for project charges?
+  phrasing_ops: 8
   slug: kaseya-projectcharges-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -6731,6 +7202,32 @@ apis:
   baseurl_source: declared
   description: The PurchaseOrderItems API from Kaseya — 6 operation(s) for purchaseorderitems.
   name: Kaseya Purchase Order Items API
+  phrasing_intents:
+  - id: PurchaseOrderItems_UrlParameterQuery
+    intent: Search purchase order items by text
+    question: How do I find purchase order items that contain a given text?
+  - id: PurchaseOrderItems_Query
+    intent: Search purchase order items with a POST body
+    question: Can I filter purchase order items with a POST body and a filter expression?
+  - id: PurchaseOrderItems_QueryItem
+    intent: Get one purchase order item
+    question: How do I look up a single purchase order item by ID?
+  - id: PurchaseOrderItems_UrlParameterQueryCount
+    intent: Count purchase order items by text
+    question: How many purchase order items match a given text?
+  - id: PurchaseOrderItems_QueryCount
+    intent: Count purchase order items with a filter
+    question: How many purchase order items does a POST filter body match in Autotask?
+  - id: PurchaseOrderItems_QueryEntityInformation
+    intent: Get purchase order items entity information
+    question: What entity information does the purchase order items endpoint expose?
+  - id: PurchaseOrderItems_QueryFieldDefinitions
+    intent: List purchase order item field definitions
+    question: Which standard fields are available on purchase order items?
+  - id: PurchaseOrderItems_QueryUserDefinedFieldDefinitions
+    intent: List purchase order item user defined fields
+    question: Which user defined fields exist on purchase order items?
+  phrasing_ops: 8
   slug: kaseya-purchaseorderitems-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -7385,11 +7882,63 @@ apis:
   baseurl_source: declared
   description: The Resources API from Kaseya — 7 operation(s) for resources.
   name: Kaseya Resources API
+  phrasing_intents:
+  - id: Resources_UrlParameterQuery
+    intent: Search resources with a GET query
+    question: How do I search resources by a text query using URL parameters?
+  - id: Resources_Query
+    intent: Search resources with a POST body
+    question: Can I filter resources with a POST body and include only certain fields?
+  - id: Resources_QueryItem
+    intent: Get a resource by ID
+    question: How do I look up one resource by its ID?
+  - id: Resources_UrlParameterQueryCount
+    intent: Count resources with a GET query
+    question: How many resources match a text query without a request body?
+  - id: Resources_QueryCount
+    intent: Count resources with a POST body
+    question: Can I count resources that match a filter in a POST body?
+  - id: Resources_UpdateEntity
+    intent: Replace a resource record
+    question: How do I overwrite a resource record with a full set of fields?
+  - id: Resources_PatchEntity
+    intent: Update fields of a resource
+    question: Can I change just a resource's email address without resending the rest?
+  - id: Resources_QueryEntityInformation
+    intent: Get entity information for resources
+    question: What can I do with the resources API?
+  phrasing_ops: 10
   slug: kaseya-resources-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
   description: The ResourceServiceDeskRoles API from Kaseya — 6 operation(s) for resourceservicedeskroles.
   name: Kaseya Resource Service Desk Roles API
+  phrasing_intents:
+  - id: ResourceServiceDeskRoles_UrlParameterQuery
+    intent: Search service desk roles by name
+    question: How do I find service desk roles whose name matches a keyword?
+  - id: ResourceServiceDeskRoles_Query
+    intent: Query service desk roles with a POST body
+    question: Can I filter service desk roles with a POST body filter and include specific fields?
+  - id: ResourceServiceDeskRoles_QueryItem
+    intent: Get one service desk role
+    question: How do I look up a single service desk role by ID?
+  - id: ResourceServiceDeskRoles_UrlParameterQueryCount
+    intent: Count service desk roles matching a keyword
+    question: How many service desk roles match a given keyword?
+  - id: ResourceServiceDeskRoles_QueryCount
+    intent: Count service desk roles via POST body
+    question: How many service desk roles are in my Autotask PSA instance?
+  - id: ResourceServiceDeskRoles_QueryEntityInformation
+    intent: Get service desk roles entity information
+    question: What does the service desk roles entity look like in Autotask PSA?
+  - id: ResourceServiceDeskRoles_QueryFieldDefinitions
+    intent: Get service desk roles field definitions
+    question: What fields make up a service desk role?
+  - id: ResourceServiceDeskRoles_QueryUserDefinedFieldDefinitions
+    intent: Get user-defined fields for service desk roles
+    question: Which user-defined fields are on service desk roles?
+  phrasing_ops: 8
   slug: kaseya-resourceservicedeskroles-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -7485,6 +8034,17 @@ apis:
   baseurl_source: declared
   description: The ResourceTimeOffAdditional API from Kaseya — 3 operation(s) for resourcetimeoffadditional.
   name: Kaseya Resource Time Off Additional API
+  phrasing_intents:
+  - id: ResourceTimeOffAdditional_QueryEntityInformation
+    intent: Get time-off record definitions
+    question: What fields make up a time-off record?
+  - id: ResourceTimeOffAdditional_QueryFieldDefinitions
+    intent: List time-off field definitions
+    question: Which fields are available on time-off records?
+  - id: ResourceTimeOffAdditional_QueryUserDefinedFieldDefinitions
+    intent: List time-off user-defined fields
+    question: What custom fields exist on time-off records?
+  phrasing_ops: 3
   slug: kaseya-resourcetimeoffadditional-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -7968,6 +8528,32 @@ apis:
   baseurl_source: declared
   description: The ServiceCallTaskResources API from Kaseya — 6 operation(s) for servicecalltaskresources.
   name: Kaseya Service Call Task Resources API
+  phrasing_intents:
+  - id: ServiceCallTaskResources_UrlParameterQuery
+    intent: Search service call task resources by URL parameter
+    question: How do I search service call task resources with a simple URL parameter?
+  - id: ServiceCallTaskResources_Query
+    intent: Search service call task resources with a POST body
+    question: Can I search service call task resources with a POST body filter?
+  - id: ServiceCallTaskResources_QueryItem
+    intent: Get one service call task resource
+    question: How do I look up a single service call task by ID?
+  - id: ServiceCallTaskResources_UrlParameterQueryCount
+    intent: Count service call task resources by URL parameter
+    question: How many service call task resources match a keyword in the URL search?
+  - id: ServiceCallTaskResources_QueryCount
+    intent: Count service call tasks
+    question: How many service call tasks match my filter?
+  - id: ServiceCallTaskResources_QueryEntityInformation
+    intent: Get service call task entity information
+    question: What actions and capabilities does the service call task resource support?
+  - id: ServiceCallTaskResources_QueryFieldDefinitions
+    intent: List service call task field definitions
+    question: Which standard fields make up a service call task resource?
+  - id: ServiceCallTaskResources_QueryUserDefinedFieldDefinitions
+    intent: List service call task user-defined fields
+    question: What custom user-defined fields are set up on service call task resources?
+  phrasing_ops: 8
   slug: kaseya-servicecalltaskresources-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -8001,6 +8587,32 @@ apis:
   baseurl_source: declared
   description: The ServiceCallTasks API from Kaseya — 6 operation(s) for servicecalltasks.
   name: Kaseya Service Call Tasks API
+  phrasing_intents:
+  - id: ServiceCallTasks_UrlParameterQuery
+    intent: Search service call tasks with a GET query
+    question: Can I find service call tasks by a search term using a GET query?
+  - id: ServiceCallTasks_Query
+    intent: Search service call tasks with a POST body
+    question: Can I filter service call tasks with a POST body search?
+  - id: ServiceCallTasks_QueryItem
+    intent: Get a service call task
+    question: Can I look up one service call task by its ID?
+  - id: ServiceCallTasks_UrlParameterQueryCount
+    intent: Count service call tasks with a GET query
+    question: How many service call tasks match a search term?
+  - id: ServiceCallTasks_QueryCount
+    intent: Count service call tasks
+    question: How many service call tasks match a filter I send in a POST body?
+  - id: ServiceCallTasks_QueryEntityInformation
+    intent: Get service call task entity metadata
+    question: Which fields are available on a service call task?
+  - id: ServiceCallTasks_QueryFieldDefinitions
+    intent: List service call task fields
+    question: What fields can I query or filter on service call tasks?
+  - id: ServiceCallTasks_QueryUserDefinedFieldDefinitions
+    intent: List service call task user-defined fields
+    question: What custom user-defined fields exist on service call tasks?
+  phrasing_ops: 8
   slug: kaseya-servicecalltasks-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -8034,6 +8646,32 @@ apis:
   baseurl_source: declared
   description: The ServiceCallTicketResources API from Kaseya — 6 operation(s) for servicecallticketresources.
   name: Kaseya Service Call Ticket Resources API
+  phrasing_intents:
+  - id: ServiceCallTicketResources_UrlParameterQuery
+    intent: Search service call tickets with a GET query
+    question: How do I search service call tickets using a URL parameter search?
+  - id: ServiceCallTicketResources_Query
+    intent: Search service call tickets with a POST body
+    question: Can I filter service call tickets with a POST body filter?
+  - id: ServiceCallTicketResources_QueryItem
+    intent: Get one service call ticket
+    question: How do I look up a single service call ticket by ID?
+  - id: ServiceCallTicketResources_UrlParameterQueryCount
+    intent: Count service call tickets with a GET query
+    question: How many service call tickets match a URL parameter search?
+  - id: ServiceCallTicketResources_QueryCount
+    intent: Count service call tickets with a POST body
+    question: Can I count service call tickets with a POST body filter?
+  - id: ServiceCallTicketResources_QueryEntityInformation
+    intent: Get the service call ticket entity
+    question: What fields does the service call ticket entity have?
+  - id: ServiceCallTicketResources_QueryFieldDefinitions
+    intent: List fields on the service call ticket entity
+    question: Which fields exist on the service call ticket entity?
+  - id: ServiceCallTicketResources_QueryUserDefinedFieldDefinitions
+    intent: List user-defined fields on service call tickets
+    question: What custom user-defined fields are on service call tickets?
+  phrasing_ops: 8
   slug: kaseya-servicecallticketresources-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -8067,6 +8705,32 @@ apis:
   baseurl_source: declared
   description: The ServiceCallTickets API from Kaseya — 6 operation(s) for servicecalltickets.
   name: Kaseya Service Call Tickets API
+  phrasing_intents:
+  - id: ServiceCallTickets_UrlParameterQuery
+    intent: Search service call tickets with a URL query
+    question: How do I find service call tickets matching a search string in the URL query?
+  - id: ServiceCallTickets_Query
+    intent: Search service call tickets with a POST body
+    question: Can I send a complex filter for service call tickets in a POST body?
+  - id: ServiceCallTickets_QueryItem
+    intent: Get one service call ticket
+    question: How do I look up a single service call ticket by ID?
+  - id: ServiceCallTickets_UrlParameterQueryCount
+    intent: Count service call tickets with a URL query
+    question: How many service call tickets match a search string in the URL query?
+  - id: ServiceCallTickets_QueryCount
+    intent: Count service call tickets using a POST body filter
+    question: How many service call tickets match a complex filter sent in a POST body?
+  - id: ServiceCallTickets_QueryEntityInformation
+    intent: Get the service call ticket entity schema
+    question: What fields does a service call ticket have?
+  - id: ServiceCallTickets_QueryFieldDefinitions
+    intent: List the fields on service call tickets
+    question: Which fields are available on a service call ticket?
+  - id: ServiceCallTickets_QueryUserDefinedFieldDefinitions
+    intent: List user defined fields on service call tickets
+    question: Which custom fields have been added to tickets?
+  phrasing_ops: 8
   slug: kaseya-servicecalltickets-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -8263,6 +8927,32 @@ apis:
   baseurl_source: declared
   description: The Skills API from Kaseya — 6 operation(s) for skills.
   name: Kaseya Skills API
+  phrasing_intents:
+  - id: Skills_UrlParameterQuery
+    intent: Search skills by name
+    question: How do I find a skill by its name?
+  - id: Skills_Query
+    intent: Search skills with a POST body
+    question: Can I send a filter in the body to search skills?
+  - id: Skills_QueryItem
+    intent: Get a skill by ID
+    question: How do I look up one skill by its ID?
+  - id: Skills_UrlParameterQueryCount
+    intent: Count skills by name
+    question: How many skills match a given name?
+  - id: Skills_QueryCount
+    intent: Count matching Skills records
+    question: How many Skills records match a filter?
+  - id: Skills_QueryEntityInformation
+    intent: Get entity information for Skills
+    question: What entity information does the Skills table provide?
+  - id: Skills_QueryFieldDefinitions
+    intent: Get field definitions for Skills
+    question: Which fields does the Skills table have?
+  - id: Skills_QueryUserDefinedFieldDefinitions
+    intent: Get user defined field definitions for Skills
+    question: What user defined fields are on Skills?
+  phrasing_ops: 8
   slug: kaseya-skills-api
 - baseURL: https://api.bms.kaseya.com
   baseurl_source: declared
@@ -8610,6 +9300,32 @@ apis:
   baseurl_source: declared
   description: The TaskNotes API from Kaseya — 7 operation(s) for tasknotes.
   name: Kaseya Task Notes API
+  phrasing_intents:
+  - id: TaskNotes_UrlParameterQuery
+    intent: Search task notes by text
+    question: How do I search task notes for a keyword?
+  - id: TaskNotes_Query
+    intent: Query task notes with a filter
+    question: Can I query task notes with a filter?
+  - id: TaskNotes_QueryItem
+    intent: Get a task note
+    question: How do I read one task note?
+  - id: TaskNotes_UrlParameterQueryCount
+    intent: Count task notes matching text
+    question: How many task notes match a keyword?
+  - id: TaskNotes_QueryCount
+    intent: Count task notes matching a filter
+    question: How many task notes satisfy a structured filter condition?
+  - id: TaskNotes_UpdateEntity
+    intent: Replace a task note
+    question: How do I overwrite a task note's fields?
+  - id: TaskNotes_CreateEntity
+    intent: Create a task note
+    question: How do I add a note to a task?
+  - id: TaskNotes_PatchEntity
+    intent: Update a task note
+    question: Can I change just the description of a task note?
+  phrasing_ops: 11
   slug: kaseya-tasknotes-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -8646,6 +9362,32 @@ apis:
   baseurl_source: declared
   description: The TaskPredecessors API from Kaseya — 6 operation(s) for taskpredecessors.
   name: Kaseya Task Predecessors API
+  phrasing_intents:
+  - id: TaskPredecessors_UrlParameterQuery
+    intent: Search task predecessors by text
+    question: Which tasks depend on a given task?
+  - id: TaskPredecessors_Query
+    intent: Query task predecessors with a body filter
+    question: How do I filter task predecessors with a POST body?
+  - id: TaskPredecessors_QueryItem
+    intent: Get one task predecessor
+    question: What does a single task predecessor record contain?
+  - id: TaskPredecessors_UrlParameterQueryCount
+    intent: Count task predecessors by text
+    question: How many task predecessors match a search?
+  - id: TaskPredecessors_QueryCount
+    intent: Count task predecessors using a filter body
+    question: How many task predecessor records fit a filter I define in the request body?
+  - id: TaskPredecessors_QueryEntityInformation
+    intent: Get task predecessor entity metadata
+    question: What general entity information is available for task predecessors?
+  - id: TaskPredecessors_QueryFieldDefinitions
+    intent: List task predecessor field definitions
+    question: What standard fields does the task predecessor entity define?
+  - id: TaskPredecessors_QueryUserDefinedFieldDefinitions
+    intent: List user-defined task predecessor fields
+    question: Which user-defined fields exist on task predecessors?
+  phrasing_ops: 8
   slug: kaseya-taskpredecessors-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -8916,6 +9658,32 @@ apis:
   baseurl_source: declared
   description: The TicketAdditionalContacts API from Kaseya — 6 operation(s) for ticketadditionalcontacts.
   name: Kaseya Ticket Additional Contacts API
+  phrasing_intents:
+  - id: TicketAdditionalContacts_UrlParameterQuery
+    intent: Search ticket additional contacts with a GET query
+    question: How do I find ticket additional contacts matching a search term with a URL parameter?
+  - id: TicketAdditionalContacts_Query
+    intent: Search ticket additional contacts with a POST body
+    question: Can I search ticket additional contacts with a POST body filter?
+  - id: TicketAdditionalContacts_QueryItem
+    intent: Get one ticket additional contact
+    question: How do I look up a single ticket additional contact by ID?
+  - id: TicketAdditionalContacts_UrlParameterQueryCount
+    intent: Count ticket additional contacts with a GET query
+    question: How many ticket additional contacts match a search term?
+  - id: TicketAdditionalContacts_QueryCount
+    intent: Count ticket additional contact records
+    question: How many additional contacts have been added to tickets?
+  - id: TicketAdditionalContacts_QueryEntityInformation
+    intent: Get ticket additional contact entity metadata
+    question: What fields does the ticket additional contacts entity have?
+  - id: TicketAdditionalContacts_QueryFieldDefinitions
+    intent: List the fields of ticket additional contacts
+    question: Which standard fields make up a ticket additional contact record?
+  - id: TicketAdditionalContacts_QueryUserDefinedFieldDefinitions
+    intent: List custom fields on ticket additional contacts
+    question: What custom fields have been defined for additional contacts on tickets?
+  phrasing_ops: 8
   slug: kaseya-ticketadditionalcontacts-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -9413,6 +10181,32 @@ apis:
   baseurl_source: declared
   description: The TicketNoteWebhookExcludedResources API from Kaseya — 6 operation(s) for ticketnotewebhookexcludedresources.
   name: Kaseya Ticket Note Webhook Excluded Resources API
+  phrasing_intents:
+  - id: TicketNoteWebhookExcludedResources_UrlParameterQuery
+    intent: Search excluded resources for ticket note webhooks
+    question: Which ticket note webhook resources are excluded from sync?
+  - id: TicketNoteWebhookExcludedResources_Query
+    intent: Query excluded ticket note webhook resources
+    question: How do I query the ticket note webhook excluded resources with a filter?
+  - id: TicketNoteWebhookExcludedResources_QueryItem
+    intent: Get one excluded ticket note webhook resource
+    question: What is the definition of a single ticket note webhook excluded resource?
+  - id: TicketNoteWebhookExcludedResources_UrlParameterQueryCount
+    intent: Count excluded ticket note webhook resources
+    question: How many ticket note webhook resources are excluded?
+  - id: TicketNoteWebhookExcludedResources_QueryCount
+    intent: Count excluded ticket note webhook resources with a filter
+    question: How many ticket note webhook resources are excluded by my filter?
+  - id: TicketNoteWebhookExcludedResources_QueryEntityInformation
+    intent: Get ticket note webhook excluded resources entity info
+    question: Which entities are excluded from the ticket note webhook?
+  - id: TicketNoteWebhookExcludedResources_QueryFieldDefinitions
+    intent: Get field definitions for excluded resources
+    question: What field definitions apply to ticket note webhook excluded resources?
+  - id: TicketNoteWebhookExcludedResources_QueryUserDefinedFieldDefinitions
+    intent: Get user-defined fields for excluded resources
+    question: Can I see the user-defined fields used for ticket note webhook exclusions?
+  phrasing_ops: 8
   slug: kaseya-ticketnotewebhookexcludedresources-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -9508,6 +10302,32 @@ apis:
   baseurl_source: declared
   description: The TicketNoteWebhooks API from Kaseya — 7 operation(s) for ticketnotewebhooks.
   name: Kaseya Ticket Note Webhooks API
+  phrasing_intents:
+  - id: TicketNoteWebhooks_UrlParameterQuery
+    intent: Search ticket note webhooks by URL parameter
+    question: How do I find ticket note webhooks by a search term in the URL?
+  - id: TicketNoteWebhooks_Query
+    intent: Query ticket note webhooks with a filter
+    question: How do I filter ticket note webhooks with a POST body filter?
+  - id: TicketNoteWebhooks_QueryItem
+    intent: Get a ticket note webhook
+    question: How do I look up one ticket note webhook by ID?
+  - id: TicketNoteWebhooks_DeleteEntity
+    intent: Delete a ticket note webhook
+    question: How do I delete a ticket note webhook?
+  - id: TicketNoteWebhooks_UrlParameterQueryCount
+    intent: Count ticket note webhooks by URL parameter
+    question: How many ticket note webhooks match a search term in the URL?
+  - id: TicketNoteWebhooks_QueryCount
+    intent: Count ticket note webhook subscriptions
+    question: How many ticket note webhook subscriptions are configured?
+  - id: TicketNoteWebhooks_UpdateEntity
+    intent: Replace a ticket note webhook
+    question: How do I replace a ticket note webhook's URL and name?
+  - id: TicketNoteWebhooks_CreateEntity
+    intent: Create a ticket note webhook
+    question: How do I create a webhook that notifies me when ticket notes change?
+  phrasing_ops: 12
   slug: kaseya-ticketnotewebhooks-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -9606,6 +10426,32 @@ apis:
   baseurl_source: declared
   description: The TicketSecondaryResources API from Kaseya — 6 operation(s) for ticketsecondaryresources.
   name: Kaseya Ticket Secondary Resources API
+  phrasing_intents:
+  - id: TicketSecondaryResources_UrlParameterQuery
+    intent: Search ticket secondary resources by URL parameters
+    question: How do I search ticket secondary resources with a simple URL search?
+  - id: TicketSecondaryResources_Query
+    intent: Search ticket secondary resources with a POST body
+    question: Can I filter ticket secondary resources with a POST body search?
+  - id: TicketSecondaryResources_QueryItem
+    intent: Get one ticket secondary resource
+    question: How do I look up a single ticket secondary resource by ID?
+  - id: TicketSecondaryResources_UrlParameterQueryCount
+    intent: Count ticket secondary resources by URL parameters
+    question: How many ticket secondary resources match a given search?
+  - id: TicketSecondaryResources_QueryCount
+    intent: Count ticket secondary resources by filter
+    question: How many ticket secondary resources match a filter body I POST?
+  - id: TicketSecondaryResources_QueryEntityInformation
+    intent: Get ticket secondary resource entity information
+    question: What entity information does the ticket secondary resources endpoint expose?
+  - id: TicketSecondaryResources_QueryFieldDefinitions
+    intent: List ticket secondary resource field definitions
+    question: What fields exist on a ticket secondary resource record?
+  - id: TicketSecondaryResources_QueryUserDefinedFieldDefinitions
+    intent: List ticket secondary resource user-defined fields
+    question: Which user-defined fields have been set up for ticket secondary resources?
+  phrasing_ops: 8
   slug: kaseya-ticketsecondaryresources-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -9850,6 +10696,32 @@ apis:
   baseurl_source: declared
   description: The TicketWebhookUdfFields API from Kaseya — 6 operation(s) for ticketwebhookudffields.
   name: Kaseya Ticket Webhook Udf Fields API
+  phrasing_intents:
+  - id: TicketWebhookUdfFields_UrlParameterQuery
+    intent: Search ticket webhook UDF fields by name
+    question: How do I find the user-defined fields used in ticket webhooks by searching their name?
+  - id: TicketWebhookUdfFields_Query
+    intent: Query ticket webhook UDF fields with a body filter
+    question: Can I filter ticket webhook UDF fields with a POST body filter?
+  - id: TicketWebhookUdfFields_QueryItem
+    intent: Get one ticket webhook UDF field
+    question: How do I fetch a single ticket webhook user-defined field by id?
+  - id: TicketWebhookUdfFields_UrlParameterQueryCount
+    intent: Count ticket webhook UDF fields by name
+    question: How many ticket webhook UDF fields match a search term?
+  - id: TicketWebhookUdfFields_QueryCount
+    intent: Count ticket webhook UDF fields by body filter
+    question: How many ticket webhook UDF field records satisfy a JSON filter I send in the request body?
+  - id: TicketWebhookUdfFields_QueryEntityInformation
+    intent: Get ticket webhook UDF entity information
+    question: What entity information is exposed for ticket webhook UDF fields?
+  - id: TicketWebhookUdfFields_QueryFieldDefinitions
+    intent: List standard field definitions of ticket webhook UDF entity
+    question: Which standard fields does the ticket webhook UDF field entity define?
+  - id: TicketWebhookUdfFields_QueryUserDefinedFieldDefinitions
+    intent: List custom field definitions on ticket webhook UDF entity
+    question: Which custom user-defined fields are configured on the ticket webhook UDF field entity?
+  phrasing_ops: 8
   slug: kaseya-ticketwebhookudffields-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -9999,6 +10871,17 @@ apis:
   baseurl_source: declared
   description: The TimeOffRequestsReject API from Kaseya — 3 operation(s) for timeoffrequestsreject.
   name: Kaseya Time Off Requests Reject API
+  phrasing_intents:
+  - id: TimeOffRequestsReject_QueryEntityInformation
+    intent: Get the time-off reject entity information
+    question: What does the entity information for rejecting time off requests look like?
+  - id: TimeOffRequestsReject_QueryFieldDefinitions
+    intent: List standard fields for time-off reject entity
+    question: Which standard fields make up the time off request reject entity?
+  - id: TimeOffRequestsReject_QueryUserDefinedFieldDefinitions
+    intent: List user-defined fields for time-off reject entity
+    question: Which user-defined fields exist on the time off request reject entity?
+  phrasing_ops: 3
   slug: kaseya-timeoffrequestsreject-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -10610,11 +11493,63 @@ apis:
   baseurl_source: declared
   description: The Billing Codes API from Kaseya — 6 operation(s) for billing codes.
   name: Kaseya Billing Codes API
+  phrasing_intents:
+  - id: BillingCodes_UrlParameterQuery
+    intent: Search billing codes by name
+    question: How do I find billing codes by name?
+  - id: BillingCodes_Query
+    intent: Query billing codes with a filter
+    question: Can I filter billing codes with a JSON body?
+  - id: BillingCodes_QueryItem
+    intent: Get one billing code
+    question: How do I look up a single billing code by ID?
+  - id: BillingCodes_UrlParameterQueryCount
+    intent: Count billing codes by name
+    question: How many billing codes match a search term?
+  - id: BillingCodes_QueryCount
+    intent: Count billing codes using a JSON filter
+    question: How many billing codes match a filter I post in the request body?
+  - id: BillingCodes_QueryEntityInformation
+    intent: Get billing code entity information
+    question: What does the billing codes entity support in Autotask PSA?
+  - id: BillingCodes_QueryFieldDefinitions
+    intent: List billing code field definitions
+    question: What fields and properties does each billing code record have?
+  - id: BillingCodes_QueryUserDefinedFieldDefinitions
+    intent: List user-defined fields for billing codes
+    question: Which custom fields are stored on billing codes?
+  phrasing_ops: 8
   slug: kaseya-billing-codes-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
   description: 'The Company: Categories API from Kaseya — 7 operation(s) for company: categories.'
   name: 'Kaseya Company: Categories API'
+  phrasing_intents:
+  - id: CompanyCategories_UrlParameterQuery
+    intent: Search company categories by name
+    question: How do I find company categories that match a keyword?
+  - id: CompanyCategories_Query
+    intent: Search company categories with a POST body
+    question: Can I filter company categories with a POST body and include fields?
+  - id: CompanyCategories_QueryItem
+    intent: Get one company category
+    question: How do I look up a single company category by ID?
+  - id: CompanyCategories_UrlParameterQueryCount
+    intent: Count company categories matching a keyword
+    question: How many company categories match a keyword?
+  - id: CompanyCategories_QueryCount
+    intent: Count company categories
+    question: How many company categories are in my PSA?
+  - id: CompanyCategories_UpdateEntity
+    intent: Replace a company category
+    question: How do I overwrite a company category's name and color?
+  - id: CompanyCategories_PatchEntity
+    intent: Update a company category
+    question: How do I change the display color of a company category?
+  - id: CompanyCategories_QueryEntityInformation
+    intent: Get company category entity information
+    question: What is the entity definition for company categories in Autotask?
+  phrasing_ops: 10
   slug: kaseya-company-categories-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -10736,6 +11671,32 @@ apis:
   baseurl_source: declared
   description: The Document Categories API from Kaseya — 7 operation(s) for document categories.
   name: Kaseya Document Categories API
+  phrasing_intents:
+  - id: DocumentCategories_UrlParameterQuery
+    intent: Search document categories by name
+    question: How do I find document categories whose name matches a keyword?
+  - id: DocumentCategories_Query
+    intent: Search document categories with a POST body
+    question: Can I send a full filter and include fields in a POST body to search document categories?
+  - id: DocumentCategories_QueryItem
+    intent: Get a document category
+    question: How do I look up one document category by its ID?
+  - id: DocumentCategories_DeleteEntity
+    intent: Delete a document category
+    question: How do I delete a document category?
+  - id: DocumentCategories_UrlParameterQueryCount
+    intent: Count document categories matching a keyword
+    question: How many document categories match a given keyword?
+  - id: DocumentCategories_QueryCount
+    intent: Count document categories with a filter body
+    question: How many document categories in my PSA pass a filter I send in a POST body?
+  - id: DocumentCategories_UpdateEntity
+    intent: Replace a document category
+    question: How do I fully replace a document category's name and parent?
+  - id: DocumentCategories_CreateEntity
+    intent: Create a document category
+    question: How do I add a new document category?
+  phrasing_ops: 12
   slug: kaseya-document-categories-api
 - baseURL: https://api.bms.kaseya.com
   baseurl_source: declared
@@ -10864,6 +11825,32 @@ apis:
   baseurl_source: declared
   description: The Inventory Locations API from Kaseya — 7 operation(s) for inventory locations.
   name: Kaseya Inventory Locations API
+  phrasing_intents:
+  - id: InventoryLocations_UrlParameterQuery
+    intent: Search inventory locations by name
+    question: How do I find an inventory location by its name?
+  - id: InventoryLocations_Query
+    intent: Search inventory locations with a POST body
+    question: Can I filter inventory locations with a POST body?
+  - id: InventoryLocations_QueryItem
+    intent: Get one inventory location
+    question: How do I look up a single inventory location by ID?
+  - id: InventoryLocations_UrlParameterQueryCount
+    intent: Count inventory locations matching a name
+    question: How many inventory locations match a name?
+  - id: InventoryLocations_QueryCount
+    intent: Count inventory locations using a filter body
+    question: How many inventory locations satisfy a filter I send in the request body?
+  - id: InventoryLocations_UpdateEntity
+    intent: Replace an inventory location
+    question: How do I overwrite an entire inventory location record?
+  - id: InventoryLocations_CreateEntity
+    intent: Create an inventory location
+    question: How do I add a new inventory location?
+  - id: InventoryLocations_PatchEntity
+    intent: Change fields on an inventory location
+    question: How do I deactivate an inventory location without deleting it?
+  phrasing_ops: 11
   slug: kaseya-inventory-locations-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
@@ -11016,11 +12003,63 @@ apis:
   baseurl_source: declared
   description: The Notification History API from Kaseya — 6 operation(s) for notification history.
   name: Kaseya Notification History API
+  phrasing_intents:
+  - id: NotificationHistory_UrlParameterQuery
+    intent: Find notification history records by search
+    question: How do I search the notification history for a keyword?
+  - id: NotificationHistory_Query
+    intent: Query notification history with a filter
+    question: Can I filter notification history records with a POST body?
+  - id: NotificationHistory_QueryItem
+    intent: Get one notification history record
+    question: How do I look up a single notification history record by id?
+  - id: NotificationHistory_UrlParameterQueryCount
+    intent: Count notification history records by search
+    question: How many notification history records match a search term?
+  - id: NotificationHistory_QueryCount
+    intent: Count notification history records by filter
+    question: How can I tally notification history entries that match a filter body?
+  - id: NotificationHistory_QueryEntityInformation
+    intent: Get the notification history entity definition
+    question: What does the notification history entity information describe?
+  - id: NotificationHistory_QueryFieldDefinitions
+    intent: List notification history field definitions
+    question: Which fields make up a notification history record?
+  - id: NotificationHistory_QueryUserDefinedFieldDefinitions
+    intent: List notification history user-defined fields
+    question: What custom fields have been added to notification history?
+  phrasing_ops: 8
   slug: kaseya-notification-history-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
   description: The Payment Terms API from Kaseya — 7 operation(s) for payment terms.
   name: Kaseya Payment Terms API
+  phrasing_intents:
+  - id: PaymentTerms_UrlParameterQuery
+    intent: Search payment terms by name
+    question: How do I find a payment term by its name?
+  - id: PaymentTerms_Query
+    intent: Query payment terms with a filter
+    question: Can I filter payment terms and include only certain fields?
+  - id: PaymentTerms_QueryItem
+    intent: Get one payment term
+    question: What are the details of a single payment term?
+  - id: PaymentTerms_UrlParameterQueryCount
+    intent: Count payment terms by name
+    question: How many payment terms exist with a given name?
+  - id: PaymentTerms_QueryCount
+    intent: Count payment terms with a body filter
+    question: How many payment terms exist in my PSA account right now?
+  - id: PaymentTerms_UpdateEntity
+    intent: Replace a payment term
+    question: How do I fully replace an existing payment term?
+  - id: PaymentTerms_CreateEntity
+    intent: Create a payment term
+    question: How do I add a new payment term?
+  - id: PaymentTerms_PatchEntity
+    intent: Change some fields of a payment term
+    question: Can I change just the due days on a payment term?
+  phrasing_ops: 11
   slug: kaseya-payment-terms-api
 - baseURL: https://api.bms.kaseya.com
   baseurl_source: declared
@@ -11147,11 +12186,63 @@ apis:
   baseurl_source: declared
   description: The Resource Roles API from Kaseya — 6 operation(s) for resource roles.
   name: Kaseya Resource Roles API
+  phrasing_intents:
+  - id: ResourceRoles_UrlParameterQuery
+    intent: Search resource roles by name
+    question: How do I find a resource role by its name?
+  - id: ResourceRoles_Query
+    intent: Search resource roles with a POST body
+    question: Can I send a complex filter for resource roles in a POST body?
+  - id: ResourceRoles_QueryItem
+    intent: Get a resource role by ID
+    question: How do I look up one resource role by its ID?
+  - id: ResourceRoles_UrlParameterQueryCount
+    intent: Count resource roles matching a name
+    question: How many resource roles match a given name?
+  - id: ResourceRoles_QueryCount
+    intent: Count resource roles using a POST filter body
+    question: How many resource roles match a complex filter sent in a POST body?
+  - id: ResourceRoles_QueryEntityInformation
+    intent: Get information about the resource roles entity
+    question: What is the resource roles entity in the account?
+  - id: ResourceRoles_QueryFieldDefinitions
+    intent: List fields on the resource roles entity
+    question: What fields does the resource roles entity support?
+  - id: ResourceRoles_QueryUserDefinedFieldDefinitions
+    intent: List user-defined fields on resource roles
+    question: What user-defined fields exist on resource roles?
+  phrasing_ops: 8
   slug: kaseya-resource-roles-api
 - baseURL: https://webservices2.autotask.net/ATServicesRest
   baseurl_source: declared
   description: The Sales Orders API from Kaseya — 7 operation(s) for sales orders.
   name: Kaseya Sales Orders API
+  phrasing_intents:
+  - id: SalesOrders_UrlParameterQuery
+    intent: Search sales orders with a URL query
+    question: How do I find sales orders matching a search term using a URL query?
+  - id: SalesOrders_Query
+    intent: Search sales orders with a POST body
+    question: Can I search sales orders with a complex filter sent in a POST body?
+  - id: SalesOrders_QueryItem
+    intent: Get one sales order
+    question: How do I look up a single sales order by its ID?
+  - id: SalesOrders_UrlParameterQueryCount
+    intent: Count sales orders with a URL query
+    question: How many sales orders match a search term in the URL?
+  - id: SalesOrders_QueryCount
+    intent: Count sales orders using a filter
+    question: How many sales orders match a structured filter I send in a POST body?
+  - id: SalesOrders_UpdateEntity
+    intent: Replace a sales order
+    question: How do I overwrite a sales order's full record?
+  - id: SalesOrders_PatchEntity
+    intent: Change fields on a sales order
+    question: Can I change just the billing address on a sales order?
+  - id: SalesOrders_QueryEntityInformation
+    intent: Get sales order entity information
+    question: What does the sales orders entity information say about what I can do with sales orders?
+  phrasing_ops: 10
   slug: kaseya-sales-orders-api
 - baseURL: https://api.bms.kaseya.com
   baseurl_source: declared
@@ -11272,6 +12363,32 @@ apis:
   baseurl_source: declared
   description: The Tax Regions API from Kaseya — 7 operation(s) for tax regions.
   name: Kaseya Tax Regions API
+  phrasing_intents:
+  - id: TaxRegions_UrlParameterQuery
+    intent: Search tax regions by name
+    question: How do I find a tax region by its name?
+  - id: TaxRegions_Query
+    intent: Query tax regions with a filter
+    question: Can I filter tax regions by a condition?
+  - id: TaxRegions_QueryItem
+    intent: Get one tax region
+    question: How do I look up a single tax region by ID?
+  - id: TaxRegions_UrlParameterQueryCount
+    intent: Count tax regions matching a search
+    question: How many tax regions match a name search?
+  - id: TaxRegions_QueryCount
+    intent: Count tax regions matching a filter
+    question: How many tax regions are configured in Autotask?
+  - id: TaxRegions_UpdateEntity
+    intent: Replace a tax region
+    question: How do I fully replace a tax region's name?
+  - id: TaxRegions_CreateEntity
+    intent: Create a tax region
+    question: How do I add a new tax region?
+  - id: TaxRegions_PatchEntity
+    intent: Partially update a tax region
+    question: Can I rename an existing tax region without resending the whole record?
+  phrasing_ops: 11
   slug: kaseya-tax-regions-api
 - baseURL: https://api.bms.kaseya.com
   baseurl_source: declared
@@ -11336,6 +12453,32 @@ apis:
   baseurl_source: declared
   description: The Time Entries API from Kaseya — 7 operation(s) for time entries.
   name: Kaseya Time Entries API
+  phrasing_intents:
+  - id: TimeEntries_UrlParameterQuery
+    intent: Search time entries with a URL query
+    question: How do I search time entries by a text query in the URL?
+  - id: TimeEntries_Query
+    intent: Search time entries with a POST body
+    question: Can I search time entries with a JSON body filter?
+  - id: TimeEntries_QueryItem
+    intent: Get a time entry
+    question: How do I look up one time entry by its ID?
+  - id: TimeEntries_DeleteEntity
+    intent: Delete a time entry
+    question: How do I delete a time entry?
+  - id: TimeEntries_UrlParameterQueryCount
+    intent: Count time entries with a URL query
+    question: How many time entries match a keyword in the URL?
+  - id: TimeEntries_QueryCount
+    intent: Count time entries using a JSON body filter
+    question: How many time entries match a filter I send in a JSON body?
+  - id: TimeEntries_UpdateEntity
+    intent: Replace a time entry
+    question: How do I fully replace a time entry's hours and billing code?
+  - id: TimeEntries_CreateEntity
+    intent: Create a time entry
+    question: How do I log a new time entry for a ticket?
+  phrasing_ops: 12
   slug: kaseya-time-entries-api
 - baseURL: https://api.bms.kaseya.com
   baseurl_source: declared
@@ -11442,7 +12585,7 @@ common:
   url: plans/kaseya-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/kaseya/capabilities/kaseya-capability-edges.yml
-  title: ''
+  title: Kaseya Business Capability Map
   type: CapabilityMap
   url: capabilities/kaseya-capability-edges.yml
 - group: other
@@ -11678,7 +12821,7 @@ plans:
 - name: Kaseya Plans Pricing
   plan_count: 1
   slug: kaseya-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 4
   name: Kaseya Rate Limits
@@ -11697,25 +12840,25 @@ rules:
     warn: 10
   slug: kaseya-rules
 score:
-  band: exemplar
-  composite: 68.6
+  band: strong
+  composite: 65.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 63.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.61
+    uncapped: 65.87
   coverage:
     artifact_dirs: 38
     catalog_earned: 64.5
@@ -11723,7 +12866,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: -2.7
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -11738,7 +12881,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 64.4
+  previous_composite: 68.6
   provenance:
     conformance: derived
     contracts:
@@ -11753,13 +12896,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/kaseya/kaseya-2026-08-07T171103.png
 security:
 - kind: authentication

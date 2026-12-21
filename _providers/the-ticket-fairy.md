@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The REST API behind Ticket Fairy''s ticket-buying experience: events, ticket types, time slots, add-ons, promo codes, cart, checkout, payment, orders, issued tickets and face-value resale, plus OAuth t'
@@ -183,31 +187,31 @@ common:
   type: AIPreferences
   url: ai-preferences/the-ticket-fairy-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/theticketfairy/developer-integration-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/theticketfairy/event-marketing-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/theticketfairy/event-planning-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/theticketfairy/event-operations-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/theticketfairy/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/theticketfairy/buyer-ticketing-skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://ticketfairy.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -227,25 +231,25 @@ plans:
 - name: The Ticket Fairy Plans Pricing
   plan_count: 0
   slug: the-ticket-fairy-plans-pricing
-random_paper: 26
+random_paper: 34
 rate_limits:
 - limit_count: 0
   name: The Ticket Fairy Rate Limits
   slug: the-ticket-fairy-rate-limits
 score:
   band: thin
-  composite: 27.6
+  composite: 28.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.28
+      contribution: 0.88
       facet: regulatory
       mean: 19.5
-      score: 21.4
+      score: 25.4
       weight: 0.15
     base: 27.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.59
+    uncapped: 28.19
   coverage:
     artifact_dirs: 25
     catalog_earned: 37.0
@@ -253,7 +257,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 0.6
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
@@ -261,7 +265,7 @@ score:
     developer_ergonomics: 41.2
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 24.6
+  previous_composite: 27.6
   provenance:
     conformance: first-party
   regulatory:
@@ -269,9 +273,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

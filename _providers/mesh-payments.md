@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: RESTful API for the Mesh spend management platform. Documented capabilities include connectivity verification, virtual card lifecycle management (issuance, suspension, cancellation), merchant and cate
@@ -131,6 +135,10 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/mesh-payments-changelog.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://meshpayments.com/partners-and-integrations/
 - group: agent
   href: https://artifacts.apis.io/mesh-payments/well-known/mesh-payments-well-known.yml
   title: ''
@@ -245,12 +253,12 @@ overview: 'Mesh Payments is listed with 2 APIs on the [APIs.io](https://apis.io/
   The Mesh Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Mesh Payments'' developer surface includes documentation, support, engineering blog, pricing, signup flow, changelog, authentication, and 28 more developer resources.'
+  Mesh Payments'' developer surface includes documentation, support, engineering blog, pricing, signup flow, changelog, authentication, and 29 more developer resources.'
 plans:
 - name: Mesh Payments Plans Pricing
   plan_count: 0
   slug: mesh-payments-plans-pricing
-random_paper: 11
+random_paper: 35
 scopes:
 - name: Mesh Payments Scopes
   scope_count: 1
@@ -258,18 +266,18 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials/deviceCode
 score:
   band: developing
-  composite: 47.7
+  composite: 47.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.31
+      contribution: 4.24
       facet: regulatory
       mean: 19.5
-      score: 48.2
+      score: 47.8
       weight: 0.15
     base: 43.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.66
+    uncapped: 47.6
   coverage:
     artifact_dirs: 26
     catalog_earned: 37.0
@@ -285,7 +293,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 75.0
     operational_transparency: 35.7
-  previous_composite: 47.8
+  previous_composite: 47.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -300,9 +308,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 48.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -317,7 +325,7 @@ security:
 - kind: domain-security
   name: Mesh Payments Domain Security
   slug: mesh-payments-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Mesh Payments Vulnerability Disclosure
   slug: mesh-payments-vulnerability-disclosure

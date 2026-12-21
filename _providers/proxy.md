@@ -13,7 +13,7 @@ api_count: 0
 artifact_total: 3
 common:
 - group: other
-  title: ''
+  title: OURA
   type: ParentCompany
   url: https://apis.io/providers/oura-ring/
 created: '2026-07-17'

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-12-12'
+  score: 42.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -279,7 +283,7 @@ common:
   type: BlogRSS
   url: https://sifting.io/blog/feed.xml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/SiftingIO/siftingio-mcp/blob/main/LICENSE
 - group: agent
@@ -308,12 +312,12 @@ common:
   type: SDKs
   url: packages/siftingio-packages.yml
 - group: build
-  title: ''
+  title: SDKs & libraries
   type: SDKs
   url: https://sifting.io/sdks
 - group: agent
   href: https://artifacts.apis.io/siftingio/llms/siftingio-llms.txt
-  title: ''
+  title: llms.txt (verbatim)
   type: LLMsTxt
   url: llms/siftingio-llms.txt
 - group: agent
@@ -361,7 +365,7 @@ common:
   type: StatusPage
   url: https://siftingio.instatus.com/
 - group: operate
-  title: ''
+  title: Versioning & deprecation policy
   type: Deprecation
   url: https://sifting.io/docs/quickstart
 - group: operate
@@ -370,7 +374,7 @@ common:
   type: ChangeLog
   url: changelog/siftingio-changelog.yml
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://sifting.io/changelog
 - group: commercial
@@ -395,57 +399,57 @@ common:
   url: components/siftingio-components.yml
 - group: other
   href: https://artifacts.apis.io/siftingio/overlays/siftingio-commodities-overlay.yaml
-  title: ''
+  title: Commodities API enhancements
   type: Overlay
   url: overlays/siftingio-commodities-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/siftingio/overlays/siftingio-convert-overlay.yaml
-  title: ''
+  title: Convert API enhancements
   type: Overlay
   url: overlays/siftingio-convert-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/siftingio/overlays/siftingio-crypto-overlay.yaml
-  title: ''
+  title: Crypto API enhancements
   type: Overlay
   url: overlays/siftingio-crypto-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/siftingio/overlays/siftingio-dex-overlay.yaml
-  title: ''
+  title: DEX API enhancements
   type: Overlay
   url: overlays/siftingio-dex-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/siftingio/overlays/siftingio-economiccalendar-overlay.yaml
-  title: ''
+  title: Economic Calendar API enhancements
   type: Overlay
   url: overlays/siftingio-economiccalendar-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/siftingio/overlays/siftingio-filers-overlay.yaml
-  title: ''
+  title: Filers API enhancements
   type: Overlay
   url: overlays/siftingio-filers-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/siftingio/overlays/siftingio-forex-overlay.yaml
-  title: ''
+  title: Forex API enhancements
   type: Overlay
   url: overlays/siftingio-forex-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/siftingio/overlays/siftingio-live-overlay.yaml
-  title: ''
+  title: Live API enhancements
   type: Overlay
   url: overlays/siftingio-live-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/siftingio/overlays/siftingio-markets-overlay.yaml
-  title: ''
+  title: Markets API enhancements
   type: Overlay
   url: overlays/siftingio-markets-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/siftingio/overlays/siftingio-signals-overlay.yaml
-  title: ''
+  title: Signals API enhancements
   type: Overlay
   url: overlays/siftingio-signals-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/siftingio/overlays/siftingio-stocks-overlay.yaml
-  title: ''
+  title: Stocks API enhancements
   type: Overlay
   url: overlays/siftingio-stocks-overlay.yaml
 - group: company
@@ -465,19 +469,19 @@ common:
   type: APIReference
   url: https://sifting.io/docs
 - group: start
-  title: ''
+  title: Quickstart
   type: GettingStarted
   url: https://sifting.io/docs/quickstart
 - group: docs
-  title: ''
+  title: OpenAPI 3.1 (provider-hosted, canonical)
   type: OpenAPI
   url: https://sifting.io/openapi.yaml
 - group: docs
-  title: ''
+  title: AsyncAPI 3.0 (provider-hosted, canonical)
   type: AsyncAPI
   url: https://sifting.io/asyncapi.yaml
 - group: build
-  title: ''
+  title: Official Postman collection
   type: Postman
   url: https://www.postman.com/siftingio/siftingio-market-data-api
 - group: operate
@@ -485,7 +489,7 @@ common:
   type: Support
   url: https://sifting.io/contact
 - group: operate
-  title: ''
+  title: Slack community
   type: Community
   url: https://sifting.io/community/slack
 - group: company
@@ -659,7 +663,7 @@ plans:
 - name: SiftingIO Price Estimates
   plan_count: 0
   slug: siftingio-price-estimates
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 9
   name: SiftingIO Rate Limits
@@ -679,18 +683,18 @@ rules:
   slug: siftingio-rules
 score:
   band: exemplar
-  composite: 69.4
+  composite: 69.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.51
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 24.0
       weight: 0.15
     base: 69.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.44
+    uncapped: 69.58
   coverage:
     artifact_dirs: 47
     catalog_earned: 84.8
@@ -698,7 +702,7 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -706,7 +710,7 @@ score:
     developer_ergonomics: 80.7
     discoverability: 63.3
     operational_transparency: 64.3
-  previous_composite: 66.5
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -722,9 +726,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

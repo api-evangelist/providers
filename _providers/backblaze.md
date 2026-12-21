@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-12-12'
+  score: 31.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -214,7 +218,7 @@ arazzos:
 - description: Authorize, request a bucket upload URL, then upload a single file to that bucket.
   name: Backblaze Upload a File
   slug: backblaze-upload-file-workflow
-artifact_total: 212
+artifact_total: 219
 collections:
 - collection_type: postman
   name: Backblaze B2 Native API
@@ -318,7 +322,7 @@ common:
   url: https://www.backblaze.com/sign-up/cloud-storage
 - group: other
   href: https://artifacts.apis.io/backblaze/capabilities/backblaze-capability-edges.yml
-  title: ''
+  title: Backblaze Business Capability Map
   type: CapabilityMap
   url: capabilities/backblaze-capability-edges.yml
 - group: commercial
@@ -424,67 +428,67 @@ common:
   url: https://www.postman.com/kinlaneapi/backblaze/overview
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-authorize-and-provision-bucket-workflow.yml
-  title: ''
+  title: Backblaze Authorize and Provision Bucket
   type: Arazzo
   url: arazzo/backblaze-authorize-and-provision-bucket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-browse-bucket-files-workflow.yml
-  title: ''
+  title: Backblaze Browse Bucket Files
   type: Arazzo
   url: arazzo/backblaze-browse-bucket-files-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-cleanup-unfinished-large-files-workflow.yml
-  title: ''
+  title: Backblaze Clean Up Unfinished Large Files
   type: Arazzo
   url: arazzo/backblaze-cleanup-unfinished-large-files-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-configure-bucket-notifications-workflow.yml
-  title: ''
+  title: Backblaze Configure Bucket Event Notifications
   type: Arazzo
   url: arazzo/backblaze-configure-bucket-notifications-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-copy-file-into-bucket-workflow.yml
-  title: ''
+  title: Backblaze Copy a File Into Another Bucket
   type: Arazzo
   url: arazzo/backblaze-copy-file-into-bucket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-create-application-key-workflow.yml
-  title: ''
+  title: Backblaze Create Scoped Application Key
   type: Arazzo
   url: arazzo/backblaze-create-application-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-large-file-upload-workflow.yml
-  title: ''
+  title: Backblaze Large File Multi-Part Upload
   type: Arazzo
   url: arazzo/backblaze-large-file-upload-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-provision-bucket-and-upload-workflow.yml
-  title: ''
+  title: Backblaze Provision Bucket and Upload First File
   type: Arazzo
   url: arazzo/backblaze-provision-bucket-and-upload-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-purge-file-versions-workflow.yml
-  title: ''
+  title: Backblaze Purge a File's Versions
   type: Arazzo
   url: arazzo/backblaze-purge-file-versions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-rotate-application-key-workflow.yml
-  title: ''
+  title: Backblaze Rotate Application Key
   type: Arazzo
   url: arazzo/backblaze-rotate-application-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-share-private-files-workflow.yml
-  title: ''
+  title: Backblaze Share Private Files
   type: Arazzo
   url: arazzo/backblaze-share-private-files-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-teardown-bucket-workflow.yml
-  title: ''
+  title: Backblaze Tear Down a Bucket
   type: Arazzo
   url: arazzo/backblaze-teardown-bucket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/backblaze/arazzo/backblaze-upload-file-workflow.yml
-  title: ''
+  title: Backblaze Upload a File
   type: Arazzo
   url: arazzo/backblaze-upload-file-workflow.yml
 - group: company
@@ -569,12 +573,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/backblaze-vocabulary.yaml
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.backblaze.com/cloud-backup/personal/landing/podcast/marketplace
+- group: agent
+  title: MCP Server Source
   type: MCPServer
   url: https://github.com/backblaze-labs/b2-mcp
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://www.backblaze.com/blog/introducing-the-backblaze-b2-mcp-server/
 - group: other
@@ -588,11 +596,11 @@ common:
   type: Attestations
   url: compliance/backblaze-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/backblaze-labs/claude-skill-b2-cloud-storage
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/backblaze-labs/genblaze
 created: '2025-03-01'
@@ -756,6 +764,21 @@ finops:
   slug: backblaze-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/backblaze.png
+integrations:
+- description: Zero egress bandwidth alliance for CDN delivery of B2 content.
+  name: Cloudflare
+- description: Popular Mac and Windows backup application with native B2 support.
+  name: Arq Backup
+- description: Synology NAS Hyper Backup integration for cloud backup.
+  name: Synology
+- description: Enterprise backup and replication solution with B2 support.
+  name: Veeam
+- description: Managed backup service with native B2 storage support.
+  name: MSP360
+- description: Infrastructure as code support via the official Terraform provider.
+  name: Terraform
+- description: Command-line sync tool with native B2 Native and S3-compatible API support.
+  name: rclone
 json_schemas:
 - name: AllowedCapabilities
   property_count: 4
@@ -1118,12 +1141,12 @@ overview: 'Backblaze is listed with 7 APIs on the [APIs.io](https://apis.io/) ne
   The Backblaze catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Backblaze''s developer surface includes API reference, signup flow, authentication, changelog, CLI, developer portal, documentation, and 71 more developer resources.'
+  Backblaze''s developer surface includes API reference, signup flow, authentication, changelog, CLI, developer portal, documentation, and 72 more developer resources.'
 plans:
 - name: Backblaze Plans Pricing
   plan_count: 2
   slug: backblaze-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Backblaze Rate Limits
@@ -1166,14 +1189,14 @@ rules:
   slug: backblaze-spectral-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 58.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 1.56
       facet: regulatory
       mean: 15.1
-      score: 23.6
+      score: 25.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1183,7 +1206,7 @@ score:
       weight: 0.1
     base: 57.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.52
+    uncapped: 58.81
   coverage:
     artifact_dirs: 47
     catalog_earned: 78.0
@@ -1191,7 +1214,7 @@ score:
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.1
+  delta: 0.3
   facets:
     access_clarity: 72.3
     contract_governance: 31.8
@@ -1199,7 +1222,7 @@ score:
     developer_ergonomics: 88.8
     discoverability: 71.4
     operational_transparency: 50.0
-  previous_composite: 50.4
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1219,10 +1242,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 25.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-12-12'
+  score: 30.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -56,26 +60,41 @@ api_count: 1
 apis:
 - baseURL: https://firmsee.com/api
   baseurl_source: declared
-  description: The Companies API from Firmsee — 30 operation(s) for companies.
+  description: Look up company records by national registration number and search companies by name, industry and city, with filed financials where available.
   name: Firmsee Companies API
   slug: firmsee-com-companies-api
 - baseURL: https://firmsee.com/api
   baseurl_source: declared
-  description: The Enrichment API from Firmsee — 1 operation(s) for enrichment.
+  description: Partner endpoint that enriches an Instantly lead with Firmsee company attributes (company fields only).
   name: Firmsee Enrichment API
   slug: firmsee-com-enrichment-api
 - baseURL: https://firmsee.com/api
   baseurl_source: declared
-  description: The Meta API from Firmsee — 1 operation(s) for meta.
+  description: Service health check returning status and the running API version, with no authentication required.
   name: Firmsee Meta API
   slug: firmsee-com-meta-api
 - baseURL: https://firmsee.com/api
   baseurl_source: declared
-  description: The Tenders API from Firmsee — 4 operation(s) for tenders.
+  description: Search EU/EEA, UK and Cyprus public tenders and contract awards, with buyers, CPV codes, values and winners.
   name: Firmsee Tenders API
   slug: firmsee-com-tenders-api
-artifact_total: 14
+artifact_total: 15
 common:
+- group: design
+  href: https://artifacts.apis.io/firmsee-com/conventions/firmsee-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/firmsee-com-conventions.yml
+- group: build
+  href: https://artifacts.apis.io/firmsee-com/mcp/firmsee-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/firmsee-com-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/firmsee-com/capabilities/firmsee-com-capability-edges.yml
+  title: Firmsee Business Capability Map
+  type: CapabilityMap
+  url: capabilities/firmsee-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/firmsee-com/agentic-access/firmsee-com-agentic-access.yml
   title: ''
@@ -172,15 +191,15 @@ common:
 - group: commercial
   title: ''
   type: Pricing
-  url: https://nordlead.pages.dev/pricing/
+  url: https://firmsee.com/pricing/
 - group: company
   title: ''
   type: Blog
-  url: https://nordlead.pages.dev/blog/
+  url: https://firmsee.com/blog/
 - group: company
   title: ''
   type: About
-  url: https://nordlead.pages.dev/about/
+  url: https://firmsee.com/about/
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -210,7 +229,7 @@ common:
   type: Support
   url: https://firmsee.com/contact/
 created: '2026-11-21'
-description: Nordlead provides B2B lead lists with financial data for companies across the Nordics, France, and the UK. Users can download ready‑made Excel or CSV files, or query the data via an API that returns revenue, profit, and other key metrics. The service offers pay‑per‑result pricing with free sample rows, and includes additional signals such as tender leads and hiring activity. It targets accountants, agencies, and sales teams needing up‑to‑date company information for market analysis and outreach.
+description: Firmsee (operated by INQEMN LTD, Cyprus; formerly Nordlead at nordlead.pages.dev) is a company-data API and remote MCP server for looking up and verifying companies across the Nordics, the UK and the EU, with further registries in the US, Canada, Australia and Singapore. It returns company profiles by national registration number, filed financials, name and industry search, and EU, UK and Cyprus public tenders and contract awards, plus ready-made CSV and Excel lists, under credit-based plans with a free starter key.
 image: https://firmsee.com/og.png
 json_schemas:
 - name: Company
@@ -226,7 +245,7 @@ mcp_servers:
 - description: Remote MCP server at firmsee.com requiring an API key.
   name: Firmsee MCP Server
   slug: firmsee-com-mcp-yml
-modified: '2026-11-21'
+modified: '2026-12-19'
 name: Firmsee
 nav: Providers
 network: true
@@ -236,35 +255,39 @@ overview: 'Firmsee publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Firmsee catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Firmsee''s developer surface includes authentication, pricing, engineering blog, documentation, API reference, getting-started guide, support, and 22 more developer resources.'
+  Firmsee''s developer surface includes authentication, pricing, engineering blog, documentation, API reference, getting-started guide, support, and 25 more developer resources.'
 plans:
 - name: Firmsee Plans Pricing
   plan_count: 10
   slug: firmsee-com-plans-pricing
-random_paper: 19
+random_paper: 31
+rate_limits:
+- limit_count: 0
+  name: Firmsee Rate Limits
+  slug: firmsee-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Firmsee API Rules
-  rule_count: 62
+  rule_count: 60
   severity_counts:
-    error: 54
+    error: 52
     hint: 0
     info: 3
     warn: 5
   slug: firmsee-com-rules
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 54.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.67
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -274,14 +297,15 @@ score:
       weight: 0.1
     base: 52.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.22
+    uncapped: 54.59
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 65.2
     catalog_earned_first_party: 12.0
     catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.4
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
@@ -289,12 +313,18 @@ score:
     developer_ergonomics: 62.1
     discoverability: 78.3
     operational_transparency: 9.5
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -314,9 +344,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

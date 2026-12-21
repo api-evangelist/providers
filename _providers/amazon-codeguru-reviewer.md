@@ -1,21 +1,25 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
   - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -29,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-12-12'
+  score: 37.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -97,15 +105,15 @@ apis:
   description: The Feedback API from Amazon CodeGuru Reviewer — 3 operation(s) for feedback.
   name: Amazon CodeGuru Reviewer Feedback API
   phrasing_intents:
-  - id: DescribeRecommendationFeedback
-    intent: Get one reviewer's feedback on a recommendation
-    question: Did a reviewer like or dislike a specific recommendation?
-  - id: PutRecommendationFeedback
-    intent: Record a reviewer's feedback on a recommendation
-    question: How do I tell CodeGuru Reviewer whether a recommendation was helpful?
   - id: ListRecommendationFeedback
     intent: List feedback on recommendations across users
     question: What feedback have different reviewers given on recommendations in a code review?
+  - id: PutRecommendationFeedback
+    intent: Record a reviewer's feedback on a recommendation
+    question: How do I tell CodeGuru Reviewer whether a recommendation was helpful?
+  - id: getFeedbackByCodeReviewArn
+    intent: Get one reviewer's feedback on a recommendation
+    question: Did a reviewer like or dislike a specific recommendation?
   phrasing_ops: 3
   slug: amazon-codeguru-reviewer-feedback-api
 - baseURL: https://codeguru-reviewer.us-east-1.amazonaws.com
@@ -124,7 +132,7 @@ apis:
     question: How do I remove a tag from a repository association?
   phrasing_ops: 3
   slug: amazon-codeguru-reviewer-tags-api
-artifact_total: 333
+artifact_total: 336
 collections:
 - collection_type: postman
   name: Amazon CodeGuru Reviewer Associations API
@@ -142,6 +150,16 @@ collections:
   name: Amazon CodeGuru Reviewer Associations Tags API
   slug: postman-amazon-codeguru-reviewer-tags-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codeguru-reviewer/plans/amazon-codeguru-reviewer-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/amazon-codeguru-reviewer-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-codeguru-reviewer/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: operate
   href: https://artifacts.apis.io/amazon-codeguru-reviewer/rate-limits/amazon-codeguru-reviewer-rate-limits.yml
   title: ''
@@ -179,12 +197,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/amazon-codeguru-reviewer/hosts/amazon-codeguru-reviewer-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/amazon-codeguru-reviewer-hosts.yml
 - group: other
   href: https://artifacts.apis.io/amazon-codeguru-reviewer/vendors/amazon-codeguru-reviewer-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/amazon-codeguru-reviewer-vendors.yml
 - group: build
   href: https://artifacts.apis.io/amazon-codeguru-reviewer/packages/amazon-codeguru-reviewer-packages.yml
@@ -221,8 +239,8 @@ common:
   url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: other
   href: https://artifacts.apis.io/amazon-codeguru-reviewer/capabilities/amazon-codeguru-reviewer-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Amazon CodeGuru Reviewer Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/amazon-codeguru-reviewer-capability-edges.yml
 - group: company
   title: ''
@@ -1302,12 +1320,12 @@ overview: 'Amazon CodeGuru Reviewer is listed with 4 APIs on the [APIs.io](https
   The Amazon CodeGuru Reviewer catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon CodeGuru Reviewer''s developer surface includes support, sandbox, pricing, getting-started guide, authentication, documentation, engineering blog, and 40 more developer resources.'
+  Amazon CodeGuru Reviewer''s developer surface includes support, sandbox, pricing, getting-started guide, authentication, documentation, engineering blog, and 42 more developer resources.'
 plans:
 - name: Amazon CodeGuru Reviewer Plans Pricing
-  plan_count: 0
+  plan_count: 2
   slug: amazon-codeguru-reviewer-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 4
   name: Amazon CodeGuru Reviewer Rate Limits
@@ -1325,13 +1343,13 @@ rules:
     warn: 4
   slug: amazon-codeguru-reviewer-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Amazon CodeGuru Reviewer API Rules
-  rule_count: 55
+  rule_count: 61
   severity_counts:
-    error: 53
+    error: 59
     hint: 0
     info: 1
     warn: 1
@@ -1350,14 +1368,14 @@ rules:
   slug: amazon-codeguru-reviewer-spectral-rules
 score:
   band: exemplar
-  composite: 69.6
+  composite: 74.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1365,43 +1383,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.65
+    base: 72.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.59
+    uncapped: 74.23
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 81.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    artifact_dirs: 44
+    catalog_earned: 89.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.5
+  delta: 4.6
   facets:
-    access_clarity: 66.0
-    contract_governance: 31.8
-    contract_quality: 81.5
-    developer_ergonomics: 74.0
+    access_clarity: 83.0
+    contract_governance: 45.5
+    contract_quality: 78.3
+    developer_ergonomics: 75.7
     discoverability: 80.4
     operational_transparency: 57.1
-  previous_composite: 62.1
+  previous_composite: 69.6
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 4
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -1422,7 +1441,15 @@ security:
 - kind: trust-center
   name: Amazon CodeGuru Reviewer Trust Center
   slug: amazon-codeguru-reviewer-trust-center
-  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+  summary_line: trust center published
+skill_count: 3
+skills:
+- name: amazon-codeguru-reviewer-associate-repository-workflow
+  slug: amazon-codeguru-reviewer-associate-repository-workflow
+- name: amazon-codeguru-reviewer-codereviews-create-and-get-recommen
+  slug: amazon-codeguru-reviewer-codereviews-create-and-get-recommen
+- name: amazon-codeguru-reviewer-manage-tags
+  slug: amazon-codeguru-reviewer-manage-tags
 slug: amazon-codeguru-reviewer
 tags:
 - Amazon

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.6
-  scored_at: '2026-12-12'
+  score: 47.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -260,7 +264,7 @@ arazzos:
 - description: The three stateless trust services in sequence - validate a container, add qualified timestamps to untimestamped XAdES, upgrade PAdES B-T to B-LT, then download the output.
   name: Validate, timestamp and archive an existing signed document
   slug: tvarka-atk-api-timestamp-and-archive
-artifact_total: 45
+artifact_total: 46
 asyncapis:
 - description: ''
   name: Tvarka Atk Api Webhooks
@@ -297,9 +301,14 @@ collections:
   name: Tvarka Atk Well Known API
   slug: open-tvarka-atk-api-well-known-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/tvarka/security/tvarka-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/tvarka-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/tvarka/capabilities/tvarka-capability-edges.yml
-  title: ''
+  title: Tvarka ATK API Business Capability Map
   type: CapabilityMap
   url: capabilities/tvarka-capability-edges.yml
 - group: company
@@ -358,11 +367,11 @@ common:
   type: PrivacyPolicy
   url: https://tvarka.pro/privatumas/
 - group: build
-  title: ''
+  title: Authentication collection
   type: Postman
   url: https://atk.tvarka.pro/postman/auth.json
 - group: build
-  title: ''
+  title: Signing and services collection
   type: Postman
   url: https://atk.tvarka.pro/postman/sign.json
 - group: build
@@ -483,17 +492,17 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/tvarka/arazzo/tvarka-atk-api-authenticate-eid-card.yml
-  title: ''
+  title: Authenticate a person with a Lithuanian eID card
   type: Arazzo
   url: arazzo/tvarka-atk-api-authenticate-eid-card.yml
 - group: design
   href: https://artifacts.apis.io/tvarka/arazzo/tvarka-atk-api-sign-pades-document.yml
-  title: ''
+  title: Sign a PDF with a qualified electronic signature
   type: Arazzo
   url: arazzo/tvarka-atk-api-sign-pades-document.yml
 - group: design
   href: https://artifacts.apis.io/tvarka/arazzo/tvarka-atk-api-timestamp-and-archive.yml
-  title: ''
+  title: Validate, timestamp and archive an existing signed document
   type: Arazzo
   url: arazzo/tvarka-atk-api-timestamp-and-archive.yml
 - group: build
@@ -512,32 +521,32 @@ common:
   url: https://atk.tvarka.pro/apis.json
 - group: agent
   href: https://artifacts.apis.io/tvarka/llms/tvarka-sign-api-llms.txt
-  title: ''
+  title: Tvarka Sign API (provider-published)
   type: LLMsTxt
   url: llms/tvarka-sign-api-llms.txt
 - group: design
   href: https://artifacts.apis.io/tvarka/asyncapi/tvarka-sign-api-webhooks.yml
-  title: ''
+  title: Tvarka Sign API signing events
   type: Webhooks
   url: asyncapi/tvarka-sign-api-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/tvarka/errors/tvarka-sign-api-problem-types.yml
-  title: ''
+  title: Tvarka Sign API RFC 9457 problem types
   type: ErrorCatalog
   url: errors/tvarka-sign-api-problem-types.yml
 - group: start
   href: https://artifacts.apis.io/tvarka/sandbox/tvarka-sign-api-sandbox.yml
-  title: ''
+  title: Tvarka Sign API sandbox
   type: Sandbox
   url: sandbox/tvarka-sign-api-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/tvarka/conventions/tvarka-sign-api-conventions.yml
-  title: ''
+  title: Tvarka Sign API conventions
   type: Conventions
   url: conventions/tvarka-sign-api-conventions.yml
 - group: auth
   href: https://artifacts.apis.io/tvarka/authentication/tvarka-sign-api-authentication.yml
-  title: ''
+  title: Tvarka Sign API authentication
   type: Authentication
   url: authentication/tvarka-sign-api-authentication.yml
 - group: operate
@@ -546,17 +555,17 @@ common:
   url: https://tvarka.pro/pagalba/
 - group: other
   href: https://artifacts.apis.io/tvarka/overlays/tvarka-sign-api-openapi-overlay.yaml
-  title: ''
+  title: Tvarka Sign API overlay
   type: Overlay
   url: overlays/tvarka-sign-api-openapi-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/tvarka/data-model/tvarka-sign-api-data-model.yml
-  title: ''
+  title: Tvarka Sign API data model
   type: DataModel
   url: data-model/tvarka-sign-api-data-model.yml
 - group: operate
   href: https://artifacts.apis.io/tvarka/rate-limits/tvarka-sign-api-rate-limits.yml
-  title: ''
+  title: Tvarka Sign API rate limits
   type: RateLimits
   url: rate-limits/tvarka-sign-api-rate-limits.yml
 - group: commercial
@@ -615,12 +624,12 @@ overview: 'Tvarka ATK API publishes 4 API contracts, indexed on the [APIs.io](ht
   The Tvarka ATK API catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Tvarka ATK API''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, pricing, and 55 more developer resources.'
+  Tvarka ATK API''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, pricing, and 56 more developer resources.'
 plans:
 - name: Tvarka ATK API Atk Api Plans
   plan_count: 3
   slug: tvarka-atk-api-plans
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Tvarka ATK API Atk Api Rate Limits
@@ -643,24 +652,24 @@ rules:
   slug: tvarka-rules
 score:
   band: exemplar
-  composite: 73.9
+  composite: 71.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 68.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.9
+    uncapped: 71.33
   coverage:
     artifact_dirs: 40
     catalog_earned: 61.5
@@ -668,7 +677,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -2.6
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -687,7 +696,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 73.6
+  previous_composite: 73.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -700,16 +709,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/tvarka/tvarka-atk-api-2026-08-17T082503.png
 security:
 - kind: authentication
@@ -723,6 +736,10 @@ security:
 - kind: domain-security
   name: Tvarka ATK API Atk Api Domain Security
   slug: tvarka-atk-api-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: domain-security
+  name: Tvarka ATK API Domain Security
+  slug: tvarka-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Tvarka ATK API Atk Api Vulnerability Disclosure

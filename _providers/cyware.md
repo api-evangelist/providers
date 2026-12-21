@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Open-source Model Context Protocol server, written in Go and published under MIT by Cyware Labs, that exposes Cyware Intel Exchange and Cyware Orchestrate to LLM agents as MCP tools. Self-hosted along
@@ -344,7 +348,7 @@ common:
   type: SecurityPolicy
   url: https://github.com/cyware-labs/cyware-mcpserver/blob/main/SECURITY.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/cyware-labs/cyware-mcpserver/blob/main/LICENSE
 - group: company
@@ -526,7 +530,7 @@ plans:
 - name: Cyware Plans Pricing
   plan_count: 2
   slug: cyware-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Cyware Rate Limits
@@ -546,14 +550,14 @@ rules:
   slug: cyware-rules
 score:
   band: developing
-  composite: 51.9
+  composite: 49.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.57
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 32.2
       weight: 0.15
     - against: base
       contribution: -1.29
@@ -561,14 +565,14 @@ score:
       score: 35.0
       weight: 0.1
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
     base: 47.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.95
+    uncapped: 49.59
   coverage:
     artifact_dirs: 34
     catalog_earned: 49.5
@@ -576,7 +580,7 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.3
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -594,7 +598,7 @@ score:
   open_source:
     applies: true
     score: 35.0
-  previous_composite: 52.1
+  previous_composite: 51.9
   provenance:
     conformance: first-party
     contracts:
@@ -609,13 +613,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/cyware/cyware-2026-08-07T164015.png
 security:
 - kind: authentication
@@ -625,7 +629,7 @@ security:
 - kind: domain-security
   name: Cyware Domain Security
   slug: cyware-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
   name: Cyware Trust Center
   slug: cyware-trust-center

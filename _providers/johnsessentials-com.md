@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.0
-  scored_at: '2026-12-12'
+  score: 64.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -120,7 +124,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/johnsessentials-com/capabilities/johnsessentials-com-capability-edges.yml
-  title: ''
+  title: John\'s Essentials Business Capability Map
   type: CapabilityMap
   url: capabilities/johnsessentials-com-capability-edges.yml
 - group: agent
@@ -337,7 +341,7 @@ plans:
 - name: John\'s Essentials Plans Pricing
   plan_count: 3
   slug: johnsessentials-com-plans-pricing
-random_paper: 5
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -353,14 +357,14 @@ rules:
   slug: johnsessentials-com-rules
 score:
   band: strong
-  composite: 60.7
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -368,9 +372,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.07
+    base: 59.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.66
+    uncapped: 61.15
   coverage:
     artifact_dirs: 26
     catalog_earned: 74.8
@@ -378,15 +382,15 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 74.4
+    contract_quality: 75.4
     developer_ergonomics: 55.2
     discoverability: 85.7
     operational_transparency: 45.2
-  previous_composite: 60.9
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -402,9 +406,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

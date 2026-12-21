@@ -1,11 +1,15 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Self-serve signup
+  onboarding: self-serve
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
   - security
   - sandbox
@@ -15,7 +19,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
@@ -29,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-12-12'
+  score: 27.2
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Merchant-facing payment API for GCash mini programs — cashier payment, payment inquiry, refund and refund inquiry, plus OAuth2 user authorization (authCode -> applyToken). Signed requests (Client-Id +
@@ -53,12 +61,17 @@ apis:
 - description: GCash API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-09); not the provider's own document.
   name: GCash API
   slug: gcash-api
-artifact_total: 14
+artifact_total: 16
 asyncapis:
 - description: ''
   name: Gcash Payments Webhooks
   slug: gcash-payments-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/gcash/capabilities/gcash-capability-edges.yml
+  title: GCash Business Capability Map
+  type: CapabilityMap
+  url: capabilities/gcash-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/gcash/rules/gcash-rules.yml
   title: ''
@@ -256,8 +269,12 @@ overview: 'GCash is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The GCash catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  GCash''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 26 more developer resources.'
-random_paper: 14
+  GCash''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 27 more developer resources.'
+plans:
+- name: GCash Plans Pricing
+  plan_count: 31
+  slug: gcash-plans-pricing
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -272,29 +289,29 @@ rules:
     warn: 1
   slug: gcash-rules
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 41.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.23
+      contribution: 1.47
       facet: regulatory
       mean: 19.5
-      score: 27.7
+      score: 29.3
       weight: 0.15
-    base: 34.95
+    base: 40.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.18
+    uncapped: 41.52
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 57.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    artifact_dirs: 33
+    catalog_earned: 69.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 5.3
   facets:
-    access_clarity: 29.8
+    access_clarity: 55.3
     contract_governance: 22.0
     contract_quality: 32.9
     developer_ergonomics: 51.2
@@ -307,7 +324,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 36.7
+  previous_composite: 36.2
   provenance:
     conformance: derived
     contracts:
@@ -316,15 +333,16 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -343,6 +361,10 @@ security:
   name: GCash Vulnerability Disclosure
   slug: gcash-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: gcash-payments-pay-and-refund
+  slug: gcash-payments-pay-and-refund
 slug: gcash
 tags:
 - Company

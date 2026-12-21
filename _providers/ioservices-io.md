@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: IO Services provides a developer portal with tools and documentation for their custom software and AI services.
@@ -99,6 +103,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.ioservices.io/ai-training
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.ioservices.io/solutions
 - group: commercial
   title: ''
   type: Pricing
@@ -121,24 +129,24 @@ network: true
 overview: 'IO Services is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Engineering, Artificial Intelligence, Custom Software, Real Estate, and Finance.
 
 
-  IO Services'' developer surface includes CLI, documentation, getting-started guide, pricing, and 8 more developer resources.'
-random_paper: 1
+  IO Services'' developer surface includes CLI, documentation, getting-started guide, pricing, and 9 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 14.2
+  composite: 14.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.95
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.1
       weight: 0.15
     base: 16.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.21
+    uncapped: 14.52
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
@@ -152,7 +160,7 @@ score:
     developer_ergonomics: 39.5
     discoverability: 62.5
     operational_transparency: 4.8
-  previous_composite: 13.9
+  previous_composite: 14.2
   provenance:
     mcp: unknown
   regulatory:
@@ -160,9 +168,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

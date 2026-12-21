@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Copy.ai API provides endpoints for AI‑generated content creation and related services.
@@ -53,16 +57,49 @@ apis:
   baseurl_source: declared
   description: The Copy.ai API API from Copy.ai — 1 operation(s) for copy.ai api.
   name: Copy.ai Copy.ai API
+  phrasing_intents:
+  - id: post_api_apiid
+    intent: Register a webhook for an API
+    question: How do I get notifications when my API's events happen?
+  phrasing_ops: 1
   slug: copyai-copy-ai-api-api
 - baseURL: https://api.copy.ai
   baseurl_source: declared
   description: The Webhook API from Copy.ai — 2 operation(s) for webhook.
   name: Copy.ai Webhook API
+  phrasing_intents:
+  - id: get_webhook
+    intent: List webhooks
+    question: Which webhooks are registered for my account?
+  - id: post_webhook
+    intent: Register a webhook
+    question: How do I get webhook notifications when a workflow completes?
+  - id: delete_webhook_webhookId
+    intent: Remove a webhook
+    question: How do I stop webhook notifications by removing the webhook?
+  - id: get_webhook_webhookId
+    intent: Get a webhook
+    question: What URL and event type does a specific webhook use?
+  phrasing_ops: 4
   slug: copyai-webhook-api
 - baseURL: https://api.copy.ai
   baseurl_source: declared
   description: The Workflow API from Copy.ai — 3 operation(s) for workflow.
   name: Copy.ai Workflow API
+  phrasing_intents:
+  - id: get_api_workflow
+    intent: List all workflow runs
+    question: Which workflow runs have been executed across my workflows?
+  - id: get_workflow_workflowId_run
+    intent: List runs of one workflow
+    question: What runs have been run for a specific workflow?
+  - id: post_workflow_workflowId_run
+    intent: Start a workflow run
+    question: How do I kick off a workflow run with starting variables?
+  - id: get_workflow_workflowId_run_runId
+    intent: Get a workflow run
+    question: How do I check the status of one workflow run?
+  phrasing_ops: 4
   slug: copyai-workflow-api
 artifact_total: 18
 asyncapis:
@@ -254,7 +291,7 @@ finops:
 - has_sources: true
   method: derived
   name: Copy.ai Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: copyai-finops
   template: false
@@ -302,7 +339,7 @@ plans:
 - name: Copy.ai Price Estimates
   plan_count: 0
   slug: copyai-price-estimates
-random_paper: 1
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -318,14 +355,14 @@ rules:
   slug: copyai-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 54.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.31
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 23.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -335,15 +372,15 @@ score:
       weight: 0.1
     base: 53.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.67
+    uncapped: 53.97
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.3
   facets:
     access_clarity: 100.0
     contract_governance: 35.6
@@ -351,7 +388,7 @@ score:
     developer_ergonomics: 30.2
     discoverability: 82.1
     operational_transparency: 50.0
-  previous_composite: 54.8
+  previous_composite: 53.7
   provenance:
     conformance: first-party
     contracts:
@@ -365,9 +402,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

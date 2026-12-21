@@ -38,7 +38,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/deflectvo-com/capabilities/deflectvo-com-capability-edges.yml
-  title: ''
+  title: Deflectvo Business Capability Map
   type: CapabilityMap
   url: capabilities/deflectvo-com-capability-edges.yml
 - group: agent
@@ -228,7 +228,7 @@ plans:
 - name: Deflectvo Plans Pricing
   plan_count: 2
   slug: deflectvo-com-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Deflectvo Rate Limits

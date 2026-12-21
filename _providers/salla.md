@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.0
-  scored_at: '2026-12-12'
+  score: 57.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -300,37 +304,6 @@ apis:
   slug: salla-shipments-api
 - baseURL: https://api.salla.dev/admin/v2
   baseurl_source: declared
-  description: The Shipping API from Salla — 6 operation(s) for shipping.
-  name: Salla Shipping API
-  phrasing_intents:
-  - id: listShipments
-    intent: List shipments
-    question: Which shipments exist in my Salla store?
-  - id: createShipment
-    intent: Create a shipment
-    question: How do I create a new shipment?
-  - id: getShipment
-    intent: Get a shipment's details
-    question: What details are recorded for a particular shipment?
-  - id: listShippingZones
-    intent: List shipping zones
-    question: Which areas does my store ship to?
-  - id: getShippingZone
-    intent: Get a shipping zone
-    question: What does a specific shipping zone cover?
-  - id: listShippingCompanies
-    intent: List shipping companies
-    question: Which shipping companies or couriers are set up for my store?
-  - id: createShippingCompany
-    intent: Add a shipping company
-    question: How do I add my own shipping company to the store?
-  - id: getShippingCompany
-    intent: Get a shipping company
-    question: What settings are stored for one shipping company?
-  phrasing_ops: 10
-  slug: salla-shipping-api
-- baseURL: https://api.salla.dev/admin/v2
-  baseurl_source: declared
   description: The Store API from Salla — 1 operation(s) for store.
   name: Salla Store API
   phrasing_intents:
@@ -374,6 +347,37 @@ apis:
     question: How do I change an existing shipping zone?
   phrasing_ops: 4
   slug: salla-zones-api
+- baseURL: https://api.salla.dev/admin/v2
+  baseurl_source: declared
+  description: The Shipping API from Salla, for shipping.
+  name: Salla Shipping API
+  phrasing_intents:
+  - id: listShipments
+    intent: List shipments
+    question: Which shipments exist in my Salla store?
+  - id: createShipment
+    intent: Create a shipment
+    question: How do I create a new shipment?
+  - id: getShipment
+    intent: Get a shipment's details
+    question: What details are recorded for a particular shipment?
+  - id: listShippingZones
+    intent: List shipping zones
+    question: Which areas does my store ship to?
+  - id: getShippingZone
+    intent: Get a shipping zone
+    question: What does a specific shipping zone cover?
+  - id: listShippingCompanies
+    intent: List shipping companies
+    question: Which shipping companies or couriers are set up for my store?
+  - id: createShippingCompany
+    intent: Add a shipping company
+    question: How do I add my own shipping company to the store?
+  - id: getShippingCompany
+    intent: Get a shipping company
+    question: What settings are stored for one shipping company?
+  phrasing_ops: 10
+  slug: salla-shipping-api
 arazzos:
 - description: Find abandoned carts, look up the shopper, and issue a recovery coupon.
   name: Salla Abandoned Cart Recovery
@@ -408,7 +412,11 @@ arazzos:
 - description: Inspect existing webhook subscriptions, subscribe to an event, and confirm registration.
   name: Salla Webhook Subscription Setup
   slug: salla-webhook-subscription-workflow
-artifact_total: 97
+artifact_total: 102
+asyncapis:
+- description: ''
+  name: Salla Webhooks
+  slug: salla-webhooks
 collections:
 - collection_type: postman
   name: Salla Apps API
@@ -477,13 +485,111 @@ collections:
   name: Salla Apps Branches Zones API
   slug: open-salla-zones-api
 common:
+- group: design
+  href: https://artifacts.apis.io/salla/rules/salla-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/salla-rules.yml
+- group: design
+  href: https://artifacts.apis.io/salla/rules/salla-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/salla-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/salla/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/salla/asyncapi/salla-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/salla-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/salla/data-model/salla-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/salla-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/salla/changelog/salla-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/salla-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/salla/conventions/salla-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/salla-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://salla.com/en/privacy-policy/
+- group: design
+  href: https://artifacts.apis.io/salla/errors/salla-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/salla-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/salla/conformance/salla-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/salla-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/salla/overlays/salla-branches-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/salla-branches-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/salla/llms/salla-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/salla-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/salla/mcp/salla-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/salla-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/salla/well-known/salla-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/salla-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/salla/hosts/salla-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/salla-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/salla/integrations/salla-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/salla-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/salla/vendors/salla-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/salla-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/salla/packages/salla-packages.yml
+  title: ''
+  type: Packages
+  url: packages/salla-packages.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.salla.dev/
+- group: auth
+  href: https://artifacts.apis.io/salla/security/salla-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/salla-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Website
   url: https://salla.dev
 - group: other
   href: https://artifacts.apis.io/salla/capabilities/salla-capability-edges.yml
-  title: ''
+  title: Salla Business Capability Map
   type: CapabilityMap
   url: capabilities/salla-capability-edges.yml
 - group: agent
@@ -512,57 +618,57 @@ common:
   url: https://www.postman.com/kinlaneapi/salla/overview
 - group: design
   href: https://artifacts.apis.io/salla/arazzo/salla-abandoned-cart-recovery-workflow.yml
-  title: ''
+  title: Salla Abandoned Cart Recovery
   type: Arazzo
   url: arazzo/salla-abandoned-cart-recovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salla/arazzo/salla-catalog-taxonomy-setup-workflow.yml
-  title: ''
+  title: Salla Catalog Taxonomy Setup
   type: Arazzo
   url: arazzo/salla-catalog-taxonomy-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salla/arazzo/salla-customer-upsert-workflow.yml
-  title: ''
+  title: Salla Upsert Customer
   type: Arazzo
   url: arazzo/salla-customer-upsert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salla/arazzo/salla-oauth-token-exchange-workflow.yml
-  title: ''
+  title: Salla OAuth Token Exchange
   type: Arazzo
   url: arazzo/salla-oauth-token-exchange-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salla/arazzo/salla-order-fulfillment-workflow.yml
-  title: ''
+  title: Salla Order Fulfillment
   type: Arazzo
   url: arazzo/salla-order-fulfillment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salla/arazzo/salla-order-monitor-workflow.yml
-  title: ''
+  title: Salla Monitor and Audit Orders
   type: Arazzo
   url: arazzo/salla-order-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salla/arazzo/salla-product-create-verify-workflow.yml
-  title: ''
+  title: Salla Create and Verify Product
   type: Arazzo
   url: arazzo/salla-product-create-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salla/arazzo/salla-product-upsert-workflow.yml
-  title: ''
+  title: Salla Upsert Product by SKU
   type: Arazzo
   url: arazzo/salla-product-upsert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salla/arazzo/salla-shipment-lifecycle-workflow.yml
-  title: ''
+  title: Salla Shipment Lifecycle
   type: Arazzo
   url: arazzo/salla-shipment-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salla/arazzo/salla-shipping-zone-setup-workflow.yml
-  title: ''
+  title: Salla Shipping Zone Setup
   type: Arazzo
   url: arazzo/salla-shipping-zone-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salla/arazzo/salla-webhook-subscription-workflow.yml
-  title: ''
+  title: Salla Webhook Subscription Setup
   type: Arazzo
   url: arazzo/salla-webhook-subscription-workflow.yml
 - group: start
@@ -570,11 +676,11 @@ common:
   type: Portal
   url: https://salla.com
 - group: docs
-  title: ''
+  title: Salla Developers
   type: Documentation
   url: https://salla.dev
 - group: docs
-  title: ''
+  title: Salla Partners Documentation
   type: Documentation
   url: https://docs.salla.dev/
 - group: start
@@ -582,11 +688,11 @@ common:
   type: GettingStarted
   url: https://docs.salla.dev/421117m0
 - group: start
-  title: ''
+  title: Salla Partners Portal
   type: Signup
   url: https://salla.partners/login
 - group: start
-  title: ''
+  title: Salla Partners
   type: Console
   url: https://salla.partners
 - group: commercial
@@ -614,7 +720,7 @@ common:
   type: Support
   url: mailto:support@salla.dev
 - group: operate
-  title: ''
+  title: Merchant API Changelog
   type: ChangeLog
   url: https://docs.salla.dev/421127m0
 - group: build
@@ -622,11 +728,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/SallaApp
 - group: docs
-  title: ''
+  title: Salla Postman Workspace
   type: Documentation
   url: https://www.postman.com/salla-app/salla-e-commerce-platform/overview
 - group: docs
-  title: ''
+  title: Merchant APIs v2.6.7 Postman Collection
   type: Documentation
   url: https://www.postman.com/salla-app/salla-e-commerce-platform/collection/a2rh372/merchant-apis-v2-6-7
 - group: learn
@@ -642,51 +748,51 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/salla-app
 - group: build
-  title: ''
+  title: Salla CLI
   type: CLI
   url: https://github.com/SallaApp/Salla-CLI
 - group: build
-  title: ''
+  title: Laravel Starter Kit
   type: SDKs
   url: https://github.com/SallaApp/laravel-starter-kit
 - group: build
-  title: ''
+  title: Express.js Starter Kit
   type: SDKs
   url: https://github.com/SallaApp/express-starter-kit
 - group: build
-  title: ''
+  title: OAuth2 Merchant Client (PHP)
   type: SDKs
   url: https://github.com/SallaApp/oauth2-merchant
 - group: build
-  title: ''
+  title: Passport OAuth Strategy (Node.js)
   type: SDKs
   url: https://github.com/SallaApp/passport-strategy
 - group: build
-  title: ''
+  title: Webhook Actions (Node.js)
   type: SDKs
   url: https://github.com/SallaApp/webhook-actions-js
 - group: build
-  title: ''
+  title: ZATCA (Fatoora) E-Invoicing QR Code (PHP)
   type: SDKs
   url: https://github.com/SallaApp/ZATCA
 - group: build
-  title: ''
+  title: Twilight Theme Raed
   type: Tools
   url: https://github.com/SallaApp/theme-raed
 - group: build
-  title: ''
+  title: Twilight VSCode Extension
   type: Tools
   url: https://github.com/SallaApp/twilight-vscode-extension
 - group: build
-  title: ''
+  title: Embedded SDK Playground
   type: Tools
   url: https://github.com/SallaApp/embedded-sdk-playground
 - group: build
-  title: ''
+  title: Store Events Tracker Starter Kit
   type: Tools
   url: https://github.com/SallaApp/store-events-tracker-starter-kit
 - group: operate
-  title: ''
+  title: Salla Developers Telegram
   type: Forums
   url: https://t.me/sallaDevelopers
 - group: design
@@ -715,7 +821,7 @@ common:
   type: FinOps
   url: finops/salla-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sallaapp/salla-partners-agent-kit
 created: '2026-05-24'
@@ -803,15 +909,15 @@ network: true
 overview: 'Salla publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Webhooks, Branches API, Brands API, and 15 more. Tagged areas include Arabic, E-Commerce, GCC, Headless Commerce, and Merchants.
 
 
-  The Salla catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Salla catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Salla''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, developer console, pricing, and 48 more developer resources.'
+  Salla''s developer surface includes changelog, documentation, authentication, developer portal, getting-started guide, signup flow, developer console, and 68 more developer resources.'
 plans:
 - name: Salla Plans Pricing
   plan_count: 5
   slug: salla-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: Salla Rate Limits
@@ -847,14 +953,14 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: strong
-  composite: 59.8
+  composite: 64.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 2.74
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -862,24 +968,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.59
+    base: 62.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.85
+    uncapped: 64.11
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 43
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 4.3
   facets:
     access_clarity: 48.9
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 65.6
-    developer_ergonomics: 88.8
-    discoverability: 65.0
-    operational_transparency: 45.2
+    developer_ergonomics: 84.3
+    discoverability: 71.7
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -894,23 +1000,25 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.5
+  previous_composite: 59.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 17
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -925,6 +1033,18 @@ security:
   name: Salla Domain Security
   slug: salla-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Salla Vulnerability Disclosure
+  slug: salla-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: salla-customers-management
+  slug: salla-customers-management
+- name: salla-manage-webhook-subscriptions
+  slug: salla-manage-webhook-subscriptions
+- name: salla-order-management
+  slug: salla-order-management
 slug: salla
 solutions:
 - description: Merchants of any size launching an online store with Arabic-first UX, regional payments, and built-in logistics.

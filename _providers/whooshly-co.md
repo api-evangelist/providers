@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API documentation for Whooshly campaign link kit, covering endpoints for link creation, QR codes, UTM building, and analytics.
@@ -164,21 +168,21 @@ plans:
 - name: Whooshly Plans Pricing
   plan_count: 4
   slug: whooshly-co-plans-pricing
-random_paper: 0
+random_paper: 28
 score:
   band: thin
-  composite: 39.0
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.52
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 25.2
       weight: 0.15
     base: 37.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.97
+    uncapped: 38.93
   coverage:
     artifact_dirs: 12
     catalog_earned: 44.0
@@ -200,7 +204,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.1
+  previous_composite: 39.0
   provenance:
     mcp: derived
   regulatory:
@@ -208,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

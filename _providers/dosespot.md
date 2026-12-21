@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 108
   human_in_the_loop: 2
@@ -666,7 +670,7 @@ common:
   url: https://dosespot.com/blog/
 - group: other
   href: https://artifacts.apis.io/dosespot/capabilities/dosespot-capability-edges.yml
-  title: ''
+  title: DoseSpot Business Capability Map
   type: CapabilityMap
   url: capabilities/dosespot-capability-edges.yml
 - group: other
@@ -876,7 +880,7 @@ plans:
 - name: DoseSpot Plans Pricing
   plan_count: 2
   slug: dosespot-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: DoseSpot Rate Limits
@@ -896,14 +900,14 @@ rules:
   slug: dosespot-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.59
+      contribution: 1.38
       facet: regulatory
       mean: 12.1
-      score: 22.7
+      score: 21.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -913,7 +917,7 @@ score:
       weight: 0.1
     base: 57.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.75
+    uncapped: 58.54
   coverage:
     artifact_dirs: 37
     catalog_earned: 65.5
@@ -935,7 +939,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.1
+  previous_composite: 58.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -955,9 +959,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

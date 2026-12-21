@@ -12,38 +12,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-12-12'
+  score: 46.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 107
   human_in_the_loop: 6
@@ -237,7 +242,7 @@ artifact_total: 99
 common:
 - group: other
   href: https://artifacts.apis.io/foxnfe-com-br/capabilities/foxnfe-com-br-capability-edges.yml
-  title: ''
+  title: Central Fox Tecnologia LTDA Business Capability Map
   type: CapabilityMap
   url: capabilities/foxnfe-com-br-capability-edges.yml
 - group: agent
@@ -550,7 +555,7 @@ overview: 'Central Fox Tecnologia LTDA publishes 1 API contract, indexed on the 
 
 
   Central Fox Tecnologia LTDA''s developer surface includes documentation, API reference, authentication, and 23 more developer resources.'
-random_paper: 7
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -565,15 +570,15 @@ rules:
     warn: 11
   slug: foxnfe-com-br-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 39.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.77
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 26.9
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -583,7 +588,7 @@ score:
       weight: 0.1
     base: 35.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.7
+    uncapped: 39.36
   coverage:
     artifact_dirs: 23
     catalog_earned: 57.8
@@ -591,7 +596,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.7
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -606,7 +611,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 38.9
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -622,9 +627,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

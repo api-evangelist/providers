@@ -29,35 +29,39 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Kitch acquired by Glovo (Crunchbase)
   type: Acquisition
   url: https://www.crunchbase.com/acquisition/glovo-app-acquires-kitch--e6e17fc6
 - group: company
-  title: ''
+  title: Lisbon's Kitch raises $4M to help restaurants take control of the delivery app mess (TechCrunch)
   type: Press
   url: https://techcrunch.com/2021/05/11/lisbons-kitch-raises-4m-to-helps-restaurants-to-take-control-of-the-delivery-app-mess/
 - group: company
-  title: ''
+  title: Hogan Lovells advises Portuguese start-up Kitch on its sale to Glovo
   type: Press
   url: https://www.hoganlovells.com/en/news/hogan-lovells-advises-portuguese-start-up-kitch-on-its-sale-to-glovo
 created: '2026-07-17'
@@ -70,7 +74,7 @@ name: Kitch
 nav: Providers
 network: true
 overview: Kitch is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Restaurant, Food Delivery, Order Management, and Point-of-Sale.
-random_paper: 27
+random_paper: 11
 score:
   band: minimal
   composite: 0.0
@@ -114,8 +118,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

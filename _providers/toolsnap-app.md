@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -65,7 +69,7 @@ artifact_total: 4
 common:
 - group: other
   href: https://artifacts.apis.io/toolsnap-app/capabilities/toolsnap-app-capability-edges.yml
-  title: ''
+  title: ToolSnap Business Capability Map
   type: CapabilityMap
   url: capabilities/toolsnap-app-capability-edges.yml
 - group: agent
@@ -136,7 +140,7 @@ overview: 'ToolSnap publishes 1 API contract indexed on the [APIs.io](https://ap
 
 
   The ToolSnap catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -156,10 +160,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 0.39
       facet: regulatory
       mean: 13.2
-      score: 15.6
+      score: 15.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -169,7 +173,7 @@ score:
       weight: 0.1
     base: 25.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.05
+    uncapped: 25.08
   coverage:
     artifact_dirs: 15
     catalog_earned: 35.8
@@ -206,9 +210,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

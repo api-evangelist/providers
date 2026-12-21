@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 0
@@ -174,7 +178,7 @@ artifact_total: 30
 common:
 - group: other
   href: https://artifacts.apis.io/dovetailapp/capabilities/dovetailapp-capability-edges.yml
-  title: ''
+  title: Dovetailapp Business Capability Map
   type: CapabilityMap
   url: capabilities/dovetailapp-capability-edges.yml
 - group: agent
@@ -311,11 +315,11 @@ common:
   type: Attestations
   url: compliance/dovetailapp-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.dovetail.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.dovetail.com/.well-known/skills/index.json
 created: '2026-10-24'
@@ -324,7 +328,7 @@ finops:
 - has_sources: true
   method: derived
   name: Dovetailapp Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: dovetailapp-finops
   template: false
@@ -345,7 +349,7 @@ plans:
 - name: Dovetailapp Plans Pricing
   plan_count: 2
   slug: dovetailapp-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Dovetailapp Rate Limits
@@ -365,14 +369,14 @@ rules:
   slug: dovetailapp-rules
 score:
   band: developing
-  composite: 52.5
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.46
+      contribution: 0.94
       facet: regulatory
       mean: 15.1
-      score: 18.2
+      score: 21.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -382,7 +386,7 @@ score:
       weight: 0.1
     base: 52.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.45
+    uncapped: 52.93
   coverage:
     artifact_dirs: 30
     catalog_earned: 61.8
@@ -398,7 +402,7 @@ score:
     developer_ergonomics: 44.7
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 52.1
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -413,9 +417,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

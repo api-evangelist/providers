@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-12-12'
+  score: 44.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 357
   human_in_the_loop: 25
@@ -1178,6 +1182,32 @@ apis:
   baseurl_source: contract
   description: 'Use the IP addresses endpoints to view Virtual Private Cloud (VPC): - IP addresses - default address ranges - forbidden CIDR blocks for your environment'
   name: Linode IP addresses API
+  phrasing_intents:
+  - id: post-allocate-ip
+    intent: Allocate an IPv4 address for a Linode
+    question: How do I get a static reserved IPv4 address for a Linode?
+  - id: get-ips
+    intent: List my public IP addresses
+    question: Which public IPv4 and IPv6 addresses are assigned to my account?
+  - id: post-assign-ips
+    intent: Assign IP addresses to Linodes
+    question: How do I move several IPv4 addresses or ranges onto a group of Linodes?
+  - id: post-share-ips
+    intent: Set up IP failover between Linodes
+    question: Can I share public IP addresses so traffic reroutes when the primary Linode fails?
+  - id: get-ip
+    intent: Get a single IP address
+    question: What are the details of one IPv4 or IPv6 address on my account?
+  - id: put-ip
+    intent: Update an IP's RDNS or reserved status
+    question: How do I set reverse DNS for an IP address assigned to a Linode?
+  - id: get-vpcs-default-ranges
+    intent: List VPC address ranges
+    question: What IPv4 ranges are forbidden or allowed for Virtual Private Clouds?
+  - id: get-vpcs-ips
+    intent: List all VPC IPv4 addresses
+    question: Which IPv4 addresses and ranges are used by all VPCs on my account?
+  phrasing_ops: 11
   slug: linode-ip-addresses-api
 - baseURL: https://api.linode.com
   baseurl_source: contract
@@ -2630,7 +2660,7 @@ common:
   url: https://api.linode.com/v4/linode/types
 - group: other
   href: https://artifacts.apis.io/linode/capabilities/linode-capability-edges.yml
-  title: ''
+  title: Linode Business Capability Map
   type: CapabilityMap
   url: capabilities/linode-capability-edges.yml
 - group: agent
@@ -3361,7 +3391,7 @@ plans:
 - name: Linode Plans Pricing
   plan_count: 9
   slug: linode-plans-pricing
-random_paper: 19
+random_paper: 35
 rate_limits:
 - limit_count: 12
   name: Linode Rate Limits
@@ -3397,14 +3427,14 @@ scopes:
   summary_line: 30 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.4
+  composite: 68.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 2.65
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 32.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -3414,7 +3444,7 @@ score:
       weight: 0.1
     base: 65.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.43
+    uncapped: 68.49
   coverage:
     artifact_dirs: 45
     catalog_earned: 93.0
@@ -3422,7 +3452,7 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
@@ -3441,7 +3471,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.8
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3457,9 +3487,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

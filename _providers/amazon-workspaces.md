@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 94
   human_in_the_loop: 9
@@ -282,7 +286,7 @@ apis:
     question: Which WorkSpace instances exist in my directory?
   phrasing_ops: 4
   slug: amazon-workspaces-workspace-instance-api
-artifact_total: 1036
+artifact_total: 1041
 collections:
 - collection_type: postman
   name: 'Amazon WorkSpaces #X Amz Target=WorkspacesService.AssociateConnectionAlias #X Amz Target=WorkspacesService.AssociateConnectionAlias #X Amz Target=WorkspacesService.AssociateConnectionAlias API'
@@ -797,7 +801,7 @@ common:
   url: plans/amazon-workspaces-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-workspaces/capabilities/amazon-workspaces-capability-edges.yml
-  title: ''
+  title: Amazon WorkSpaces Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-workspaces-capability-edges.yml
 - group: build
@@ -887,6 +891,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-workspaces-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace/
 - group: commercial
   href: https://artifacts.apis.io/amazon-workspaces/terms/amazon-workspaces-terms-of-service.yml
   title: ''
@@ -1356,6 +1364,17 @@ finops:
   slug: amazon-workspaces-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-workspaces.png
+integrations:
+- description: Managed Microsoft AD and AD Connector for user authentication and group policy management.
+  name: AWS Directory Service
+- description: IAM-based access control for WorkSpaces API operations and resource-level permissions.
+  name: AWS IAM
+- description: User storage and workspace image storage backed by Amazon S3.
+  name: Amazon S3
+- description: Audit logging of all WorkSpaces API calls for compliance and security monitoring.
+  name: AWS CloudTrail
+- description: Metrics and monitoring for workspace performance, connectivity, and health status.
+  name: Amazon CloudWatch
 json_schemas:
 - name: AcceptAccountLinkInvitationRequest
   property_count: 2
@@ -3552,12 +3571,12 @@ overview: 'Amazon WorkSpaces is listed with 10 APIs on the [APIs.io](https://api
   The Amazon WorkSpaces catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon WorkSpaces'' developer surface includes sandbox, getting-started guide, authentication, engineering blog, developer portal, documentation, support, and 40 more developer resources.'
+  Amazon WorkSpaces'' developer surface includes sandbox, getting-started guide, authentication, engineering blog, developer portal, documentation, support, and 41 more developer resources.'
 plans:
 - name: Amazon WorkSpaces Plans Pricing
   plan_count: 0
   slug: amazon-workspaces-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Amazon WorkSpaces Rate Limits
@@ -3600,14 +3619,14 @@ rules:
   slug: amazon-workspaces-spectral-rules
 score:
   band: strong
-  composite: 65.6
+  composite: 65.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -3617,7 +3636,7 @@ score:
       weight: 0.1
     base: 63.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.58
+    uncapped: 65.79
   coverage:
     artifact_dirs: 41
     catalog_earned: 72.0
@@ -3625,7 +3644,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
@@ -3633,7 +3652,7 @@ score:
     developer_ergonomics: 74.0
     discoverability: 91.1
     operational_transparency: 35.7
-  previous_composite: 64.4
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3648,9 +3667,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

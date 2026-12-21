@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The HTTP API at api.vrchat.cloud/api/1 that backs the VRChat client and the vrchat.com website — authentication, users, friends, worlds, avatars, instances, groups, files and notifications. VRChat ope
@@ -189,21 +193,21 @@ overview: 'VRChat is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   VRChat''s developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, changelog, CLI, and 21 more developer resources.'
-random_paper: 4
+random_paper: 8
 score:
   band: thin
-  composite: 32.0
+  composite: 32.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.12
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 14.3
       weight: 0.15
     base: 32.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.95
+    uncapped: 32.19
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -219,7 +223,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 73.2
     operational_transparency: 33.3
-  previous_composite: 31.8
+  previous_composite: 32.0
   provenance:
     conformance: first-party
   regulatory:
@@ -227,9 +231,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

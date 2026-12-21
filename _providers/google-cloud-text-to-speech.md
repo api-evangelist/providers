@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -95,7 +99,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/google-cloud-text-to-speech/capabilities/google-cloud-text-to-speech-capability-edges.yml
-  title: ''
+  title: Google Cloud Text-To-Speech Business Capability Map
   type: CapabilityMap
   url: capabilities/google-cloud-text-to-speech-capability-edges.yml
 - group: design
@@ -302,6 +306,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: company
   title: ''
   type: Blog
@@ -372,12 +380,12 @@ overview: 'Google Cloud Text-To-Speech is listed with 4 APIs on the [APIs.io](ht
   The Google Cloud Text-To-Speech catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Cloud Text-To-Speech''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 41 more developer resources.'
+  Google Cloud Text-To-Speech''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 42 more developer resources.'
 plans:
 - name: Google Cloud Text-To-Speech Plans Pricing
   plan_count: 14
   slug: google-cloud-text-to-speech-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 13
   name: Google Cloud Text-To-Speech Rate Limits
@@ -413,14 +421,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 72.5
+  composite: 72.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 3.08
       facet: regulatory
       mean: 17.9
-      score: 37.3
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -430,7 +438,7 @@ score:
       weight: 0.1
     base: 70.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.51
+    uncapped: 72.67
   coverage:
     artifact_dirs: 43
     catalog_earned: 92.8
@@ -446,7 +454,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 89.3
     operational_transparency: 78.6
-  previous_composite: 72.3
+  previous_composite: 72.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -462,9 +470,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

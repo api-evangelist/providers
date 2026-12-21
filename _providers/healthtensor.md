@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -234,7 +238,7 @@ overview: 'Regard publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Regard''s developer surface includes support, engineering blog, authentication, and 16 more developer resources.'
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -255,14 +259,14 @@ scopes:
   summary_line: 4 scopes · implicit/clientCredentials
 score:
   band: thin
-  composite: 31.8
+  composite: 31.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 0.96
       facet: regulatory
       mean: 12.1
-      score: 23.5
+      score: 18.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -272,7 +276,7 @@ score:
       weight: 0.1
     base: 30.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.78
+    uncapped: 31.03
   coverage:
     artifact_dirs: 23
     catalog_earned: 62.8
@@ -294,7 +298,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.6
+  previous_composite: 31.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -310,9 +314,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-12-12'
+  score: 41.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -62,36 +66,77 @@ apis:
   baseurl_source: declared
   description: Operations for managing department data across connected platforms.
   name: Knit Departments API
+  phrasing_intents:
+  - id: listDepartments
+    intent: List departments across integrations
+    question: Which departments exist in our connected HR systems?
+  phrasing_ops: 1
   slug: knit-departments-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for managing employee data across connected HRIS platforms.
   name: Knit Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees across integrations
+    question: Which employees are connected across my HRIS integrations?
+  - id: getEmployee
+    intent: Get an employee's details
+    question: What are the details of a specific employee?
+  phrasing_ops: 2
   slug: knit-employees-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for managing connected integrations.
   name: Knit Integrations API
+  phrasing_intents:
+  - id: listIntegrations
+    intent: List connected integrations
+    question: Which HR, ATS and collaboration tools are connected to my account?
+  phrasing_ops: 1
   slug: knit-integrations-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for managing job postings and applications via ATS integrations.
   name: Knit Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List job postings from ATS integrations
+    question: Which job postings are available in my connected applicant tracking systems?
+  phrasing_ops: 1
   slug: knit-jobs-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for managing location/office data.
   name: Knit Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List office locations
+    question: Which office locations are set up in our connected HR systems?
+  phrasing_ops: 1
   slug: knit-locations-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for monitoring sync status and triggering syncs.
   name: Knit Syncs API
+  phrasing_intents:
+  - id: listSyncs
+    intent: List data sync operations
+    question: Which data syncs have run on my integrations?
+  - id: triggerSync
+    intent: Trigger a new data sync
+    question: How do I kick off a fresh data sync for an integration?
+  phrasing_ops: 2
   slug: knit-syncs-api
 - baseURL: https://api.getknit.dev/v1
   baseurl_source: declared
   description: Operations for managing time off and leave data.
   name: Knit Time Off API
+  phrasing_intents:
+  - id: listTimeOff
+    intent: List time-off entries
+    question: How do I see time-off requests across all integrations?
+  phrasing_ops: 1
   slug: knit-time-off-api
 artifact_total: 58
 asyncapis:
@@ -249,7 +294,7 @@ common:
   url: finops/knit-finops.yml
 - group: other
   href: https://artifacts.apis.io/knit/capabilities/knit-capability-edges.yml
-  title: ''
+  title: Knit Business Capability Map
   type: CapabilityMap
   url: capabilities/knit-capability-edges.yml
 - group: company
@@ -336,7 +381,7 @@ common:
   type: DataLicense
   url: data-license/knit-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/knitapi/knit-plugin
 created: '2026-03-16'
@@ -421,7 +466,7 @@ plans:
 - name: Knit Plans Pricing
   plan_count: 3
   slug: knit-plans-pricing
-random_paper: 18
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Knit Rate Limits
@@ -452,14 +497,14 @@ rules:
   slug: knit-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.59
+      contribution: 1.68
       facet: regulatory
       mean: 18.8
-      score: 29.4
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -469,7 +514,7 @@ score:
       weight: 0.1
     base: 54.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.88
+    uncapped: 54.97
   coverage:
     artifact_dirs: 45
     catalog_earned: 62.8
@@ -477,7 +522,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.1
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
@@ -485,7 +530,7 @@ score:
     developer_ergonomics: 49.4
     discoverability: 75.0
     operational_transparency: 28.6
-  previous_composite: 55.8
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -501,9 +546,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

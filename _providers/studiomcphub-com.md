@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -98,7 +102,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/studiomcphub-com/capabilities/studiomcphub-com-capability-edges.yml
-  title: ''
+  title: StudioMCPHub Business Capability Map
   type: CapabilityMap
   url: capabilities/studiomcphub-com-capability-edges.yml
 - group: agent
@@ -219,7 +223,7 @@ overview: 'StudioMCPHub publishes 1 API contract, indexed on the [APIs.io](https
 
 
   StudioMCPHub''s developer surface includes authentication, pricing, support, and 19 more developer resources.'
-random_paper: 15
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -235,14 +239,14 @@ rules:
   slug: studiomcphub-com-rules
 score:
   band: thin
-  composite: 35.1
+  composite: 35.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 1.91
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 27.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -252,7 +256,7 @@ score:
       weight: 0.1
     base: 33.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.08
+    uncapped: 35.02
   coverage:
     artifact_dirs: 20
     catalog_earned: 42.8
@@ -268,7 +272,7 @@ score:
     developer_ergonomics: 22.6
     discoverability: 85.0
     operational_transparency: 9.5
-  previous_composite: 35.2
+  previous_composite: 35.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -284,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

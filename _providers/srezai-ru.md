@@ -1,65 +1,80 @@
 ---
-access_model:
-  confidence: high
-  label: Paid
-  onboarding: unknown
-  pricing: paid
-  public: false
-  source:
-  - plans
-  - authentication
-  - rate-limits
-  - security
-  trial: false
-  try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: partial
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     cli: quarter
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
-    error_semantics: false
+    dynamic_client_registration: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: documented
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-12-12'
-api_count: 2
+  score: 31.0
+  scored_at: '2026-12-20'
+api_count: 3
 apis:
-- description: Search API for AI agents providing web search, rendering, and data extraction.
-  name: SrezAI API
+- description: REST API under /api/v1/* for web search, image search, page reading, map, crawl, extract, verify, answer and transcript, authenticated with Bearer srz_live_* keys; documented at https://srezai.ru/docs
+  name: срезAI REST API
   slug: srezai-api
-- description: 'srezai-ru API as documented publicly: 15 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
+- baseURL: https://srezai.ru/api/v1
+  baseurl_source: declared
+  description: срезAI REST API contract generated from the public documentation by API Evangelist (2026-10-31); not the provider's own document.
   name: srezai-ru API
   slug: srezai-ru-api
-artifact_total: 15
+- description: Remote Model Context Protocol server (Streamable HTTP) exposing web_search, image_search, read_url, read_urls, fetch_page, extract, verify_claim, answer_search, deep_research, get_usage, map, crawl an
+  name: срезAI MCP Server
+  slug: srezai-mcp
+artifact_total: 17
 common:
+- group: design
+  href: https://artifacts.apis.io/srezai-ru/errors/srezai-ru-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/srezai-ru-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/srezai-ru/errors/srezai-ru-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/srezai-ru-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/srezai-ru/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/srezai-ru/integrations/srezai-ru-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/srezai-ru-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/srezai-ru/capabilities/srezai-ru-capability-edges.yml
-  title: ''
+  title: srezai-ru Business Capability Map
   type: CapabilityMap
   url: capabilities/srezai-ru-capability-edges.yml
 - group: operate
@@ -150,9 +165,17 @@ common:
   title: ''
   type: Website
   url: https://srezai.ru/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://srezai.ru/docs
 - group: docs
   title: ''
   type: Documentation
+  url: https://srezai.ru/docs
+- group: docs
+  title: ''
+  type: APIReference
   url: https://srezai.ru/docs
 - group: company
   title: ''
@@ -194,27 +217,36 @@ common:
   type: Eligibility
   url: eligibility/srezai-ru-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/srezai-team/srezai-web-search-pro-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/srezai-team/selfhost-lan-vps-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/srezai-team/skills
+- group: docs
+  title: English documentation
+  type: Documentation
+  url: https://srezai.ru/en
+- group: build
+  title: MCP server source and registry server.json
+  type: SourceCode
+  url: https://github.com/srezai-team/srezai-mcp-web-search
 coverage:
-  checked: '2026-10-31'
-  detail: Documentation is served as a JavaScript shell with no machine‑readable OpenAPI or other contract.
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
+  - status: null
+    url: https://srezai.ru/api/mcp
   - status: 200
-    url: https://srezai.ru/docs
-  reason: js-rendered-docs
+    url: https://srezai.ru/
+  reason: no-machine-readable-spec
   state: unreadable
 created: '2026-10-31'
-description: СрезAI – поисковый API для ИИ‑агентов, предоставляющий живой веб‑поиск по русскоязычному интернету (Рунету), возможность рендеринга страниц браузером и выдачу чистого Markdown или JSON, что упрощает построение RAG‑проектов и цепочек запросов для больших языковых моделей. Сервис поддерживает REST‑API, Model Context Protocol (MCP), CLI‑инструменты и готовые скиллы, а также предлагает функции поиска изображений, извлечения данных по JSON‑схемам, проверки фактов и глубоких исследований. Компания ориентирована на российский рынок, но предоставляет интерфейсы на английском и русском языках.
+description: 'срезAI (srezAI) is a Russian web-access API for AI agents: live web search with deep Runet coverage, image search, browser-rendered page reading, site maps and section crawling, schema-based extraction, claim verification, cited answers, deep research and video subtitle text, returned as clean Markdown/JSON for RAG and LLM pipelines. It is offered as a REST API (Bearer srz_live_* keys), a remote Streamable HTTP MCP server at https://srezai.ru/api/mcp listed in the MCP registry as ru.srezai/search, a CLI, official Python and JavaScript SDKs and agent skills, with infrastructure and billing in Russia (rubles) and an English surface at https://srezai.ru/en.'
 image: https://srezai.ru/opengraph-image?0f4e312b94d88b9c
 json_schemas:
 - name: GetApiV1PartnerResponse
@@ -242,70 +274,70 @@ jsonld:
   slug: srezai-ru-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at srezai.ru.
-  name: srezai-ru MCP Server
-  slug: srezai-ru-mcp-yml
-modified: '2026-10-31'
-name: srezai-ru
+- description: Remote MCP server at srezai.ru requiring an API key; 14 tools listed.
+  name: srezAI MCP server
+  slug: srezai-mcp-server
+modified: '2026-12-19'
+name: срезAI
 nav: Providers
 network: true
-overview: 'srezai-ru is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Search, Artificial Intelligence, and Russia.
+overview: 'срезAI is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including srezai-ru API, and 2 more. Tagged areas include Company, Search, Artificial Intelligence, Russia, and MCP.
 
 
-  The srezai-ru catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The срезAI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  srezai-ru''s developer surface includes CLI, authentication, getting-started guide, documentation, engineering blog, pricing, support, and 25 more developer resources.'
+  срезAI''s developer surface includes CLI, authentication, getting-started guide, documentation, API reference, engineering blog, pricing, and 33 more developer resources.'
 plans:
-- name: srezai-ru Plans Pricing
-  plan_count: 2
+- name: срезAI Plans Pricing
+  plan_count: 5
   slug: srezai-ru-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
-- limit_count: 3
-  name: srezai-ru Rate Limits
+- limit_count: 7
+  name: срезAI Rate Limits
   slug: srezai-ru-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 53
+  effective_rule_count: 78
   extends:
   - spectral:oas
-  name: srezai-ru API Rules
-  rule_count: 12
+  name: срезAI API Rules
+  rule_count: 37
   severity_counts:
-    error: 10
+    error: 34
     hint: 0
-    info: 1
+    info: 2
     warn: 1
   slug: srezai-ru-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 49.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.39
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.7
       weight: 0.15
-    base: 42.71
+    base: 48.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.04
+    uncapped: 49.31
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 72.8
-    catalog_earned_first_party: 20.0
-    catalog_gap: 42.3
+    artifact_dirs: 37
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 6.3
   facets:
-    access_clarity: 53.2
+    access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 62.1
-    discoverability: 58.3
+    developer_ergonomics: 73.8
+    discoverability: 80.0
     operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -321,7 +353,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.9
+  previous_composite: 43.0
   provenance:
     conformance: derived
     contracts:
@@ -330,33 +362,42 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 17.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: srezai-ru Authentication
+  name: срезAI Authentication
   slug: srezai-ru-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: srezai-ru Domain Security
+  name: срезAI Domain Security
   slug: srezai-ru-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: srezai-ru-oauth-register-and-token
+  slug: srezai-ru-oauth-register-and-token
 slug: srezai-ru
 tags:
 - Company
 - Search
 - Artificial Intelligence
 - Russia
+- MCP
+- Web Search
+- RAG
+- Web Scraping
 website: https://srezai.ru/
 ---

@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Enables incorporation partners and law firms to programmatically onboard new companies onto the Carta platform, streamlining the company formation and cap table initialisation workflow.
@@ -77,7 +81,7 @@ artifact_total: 23
 common:
 - group: other
   href: https://artifacts.apis.io/carta/capabilities/carta-capability-edges.yml
-  title: ''
+  title: Carta Business Capability Map
   type: CapabilityMap
   url: capabilities/carta-capability-edges.yml
 - group: agent
@@ -298,7 +302,7 @@ common:
   type: DataLicense
   url: data-license/carta-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/carta/plugins
 created: '2026-06-13'
@@ -356,7 +360,7 @@ plans:
 - name: Carta Plans Pricing
   plan_count: 3
   slug: carta-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Carta Rate Limits
@@ -376,18 +380,18 @@ rules:
   slug: carta-rules
 score:
   band: developing
-  composite: 51.0
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.5
       weight: 0.15
     base: 49.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.03
+    uncapped: 51.33
   coverage:
     artifact_dirs: 37
     catalog_earned: 73.8
@@ -395,7 +399,7 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.3
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
@@ -403,7 +407,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 93.3
     operational_transparency: 47.6
-  previous_composite: 53.3
+  previous_composite: 51.0
   provenance:
     conformance: derived
     contracts:
@@ -418,9 +422,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

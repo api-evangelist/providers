@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The BRICK ontology v1.4.4 defines a standardized vocabulary of building system concepts, relationships, and data model for smart building analytics. Available as RDF/OWL files, BRICK describes sensors
@@ -88,7 +92,7 @@ artifact_total: 17
 common:
 - group: other
   href: https://artifacts.apis.io/brick/capabilities/brick-capability-edges.yml
-  title: ''
+  title: BRICK Schema Business Capability Map
   type: CapabilityMap
   url: capabilities/brick-capability-edges.yml
 - group: commercial
@@ -129,7 +133,7 @@ common:
   type: ContributionGuide
   url: https://github.com/BrickSchema/Brick/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: BSD-3-Clause
   type: License
   url: https://github.com/BrickSchema/Brick/blob/master/LICENSE
 - group: auth
@@ -226,11 +230,11 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: docs
-  title: ''
+  title: brickschema Python library API reference
   type: APIReference
   url: https://brickschema.readthedocs.io/
 - group: start
-  title: ''
+  title: Creating a Brick Model
   type: GettingStarted
   url: https://docs.brickschema.org/lifecycle/creation.html
 - group: commercial
@@ -265,7 +269,7 @@ plans:
 - name: BRICK Schema Plans Pricing
   plan_count: 0
   slug: brick-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: BRICK Schema Rate Limits
@@ -285,14 +289,14 @@ rules:
   slug: brick-rules
 score:
   band: thin
-  composite: 37.7
+  composite: 37.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.63
+      contribution: -0.55
       facet: regulatory
       mean: 13.2
-      score: 9.0
+      score: 9.5
       weight: 0.15
     - against: base
       contribution: 1.22
@@ -307,7 +311,7 @@ score:
       weight: 0.1
     base: 37.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.73
+    uncapped: 37.8
   coverage:
     artifact_dirs: 30
     catalog_earned: 42.8
@@ -326,7 +330,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 37.6
+  previous_composite: 37.7
   provenance:
     conformance: first-party
     contracts:
@@ -341,9 +345,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

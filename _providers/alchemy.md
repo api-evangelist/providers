@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.5
-  scored_at: '2026-12-12'
+  score: 62.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -406,7 +410,7 @@ common:
   url: https://www.alchemy.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/alchemy/capabilities/alchemy-capability-edges.yml
-  title: ''
+  title: Alchemy Business Capability Map
   type: CapabilityMap
   url: capabilities/alchemy-capability-edges.yml
 - group: agent
@@ -473,20 +477,24 @@ common:
   title: ''
   type: FinOps
   url: finops/alchemy-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.alchemy.com/integrations
 - group: agent
   title: ''
   type: LlmsText
   url: https://alchemy.com/llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/alchemyplatform/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/alchemyplatform/alchemy-agent-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/alchemyplatform/pinata-openclaw-agent-template
 created: '2026-05-08'
@@ -709,12 +717,12 @@ overview: 'Alchemy publishes 2 API contracts, indexed on the [APIs.io](https://a
   The Alchemy catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 4 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Alchemy''s developer surface includes changelog, support, sandbox, pricing, getting-started guide, API reference, authentication, and 49 more developer resources.'
+  Alchemy''s developer surface includes changelog, support, sandbox, pricing, getting-started guide, API reference, authentication, and 50 more developer resources.'
 plans:
 - name: Alchemy Plans Pricing
   plan_count: 4
   slug: alchemy-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Alchemy Rate Limits
@@ -769,14 +777,14 @@ rules:
   slug: alchemy-spectral-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -786,7 +794,7 @@ score:
       weight: 0.1
     base: 55.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.33
+    uncapped: 57.57
   coverage:
     artifact_dirs: 35
     catalog_earned: 72.0
@@ -794,7 +802,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 25.2
+  delta: 0.3
   facets:
     access_clarity: 36.2
     contract_governance: 45.5
@@ -802,7 +810,7 @@ score:
     developer_ergonomics: 76.0
     discoverability: 76.7
     operational_transparency: 57.1
-  previous_composite: 32.1
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -818,10 +826,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-12-12'
+  score: 39.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.upwind.io
@@ -552,7 +556,7 @@ overview: 'Upwind publishes 2 API contracts, indexed on the [APIs.io](https://ap
 
 
   Upwind''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 29 more developer resources.'
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Upwind Rate Limits
@@ -577,14 +581,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 52.5
+  composite: 52.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.95
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 34.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -594,9 +598,9 @@ score:
       weight: 0.1
     base: 50.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.48
+    uncapped: 52.7
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -610,7 +614,7 @@ score:
     developer_ergonomics: 61.0
     discoverability: 73.2
     operational_transparency: 59.5
-  previous_composite: 52.3
+  previous_composite: 52.5
   provenance:
     conformance: first-party
     contracts:
@@ -629,9 +633,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

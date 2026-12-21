@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -157,21 +161,21 @@ overview: 'Voquill is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   Voquill''s developer surface includes documentation, getting-started guide, engineering blog, support, pricing, signup flow, CLI, and 15 more developer resources.'
-random_paper: 24
+random_paper: 20
 score:
   band: emerging
-  composite: 23.6
+  composite: 23.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.93
+      contribution: -0.59
       facet: regulatory
       mean: 12.1
-      score: 5.9
+      score: 8.2
       weight: 0.15
     base: 24.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.58
+    uncapped: 23.93
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -187,7 +191,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 55.4
     operational_transparency: 19.0
-  previous_composite: 23.3
+  previous_composite: 23.6
   provenance:
     skills: first-party
   regulatory:
@@ -195,9 +199,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -18,7 +18,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: false
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-12-12'
+  score: 50.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -91,7 +95,7 @@ artifact_total: 17
 common:
 - group: other
   href: https://artifacts.apis.io/lebaneselegislation-com/capabilities/lebaneselegislation-com-capability-edges.yml
-  title: ''
+  title: Lebanese Legislation Business Capability Map
   type: CapabilityMap
   url: capabilities/lebaneselegislation-com-capability-edges.yml
 - group: agent
@@ -176,7 +180,7 @@ common:
   type: Website
   url: https://lebaneselegislation.com/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://lebaneselegislation.com/.well-known/agent-skills/index.json
 created: '2026-11-15'
@@ -218,7 +222,7 @@ overview: 'Lebanese Legislation publishes 1 API contract, indexed on the [APIs.i
 
 
   Lebanese Legislation''s developer surface includes engineering blog and 18 more developer resources.'
-random_paper: 22
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -234,26 +238,26 @@ rules:
   slug: lebaneselegislation-com-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 36.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.31
       facet: regulatory
       mean: 13.3
-      score: 12.7
+      score: 15.4
       weight: 0.15
     base: 36.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.52
+    uncapped: 36.93
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 37.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.4
   facets:
     access_clarity: 34.8
     contract_governance: 22.0
@@ -275,7 +279,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.3
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -290,9 +294,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

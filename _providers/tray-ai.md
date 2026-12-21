@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 60.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -547,122 +551,126 @@ common:
   url: https://www.linkedin.com/company/tray-ai
 - group: design
   href: https://artifacts.apis.io/tray-ai/vocabulary/tray-ai-vocabulary.yml
-  title: ''
+  title: Tray.ai Vocabulary
   type: Vocabulary
   url: vocabulary/tray-ai-vocabulary.yml
 - group: commercial
-  title: ''
+  title: Tray.ai Plans & Pricing
   type: Plans
   url: https://tray.ai/packages
 - group: commercial
   href: https://artifacts.apis.io/tray-ai/plans/tray-ai-plans-pricing.yml
-  title: ''
+  title: Tray.ai Plans (machine-readable)
   type: PlansSpec
   url: plans/tray-ai-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/tray-ai/rate-limits/tray-ai-rate-limits.yml
-  title: ''
+  title: Tray.ai Rate Limits
   type: RateLimits
   url: rate-limits/tray-ai-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/tray-ai/finops/tray-ai-finops.yml
-  title: ''
+  title: Tray.ai FinOps Profile
   type: FinOps
   url: finops/tray-ai-finops.yml
+- group: build
+  title: Connector Hub
+  type: Integrations
+  url: https://tray.ai/connectors?sort=alphabetical
 - group: start
-  title: ''
+  title: Tray.ai Login
   type: Login
   url: https://app.tray.io/login
 - group: company
-  title: ''
+  title: Blogs - All
   type: Blog
   url: https://tray.ai/blog
 - group: other
-  title: ''
+  title: Customers
   type: CaseStudies
   url: https://tray.ai/customers
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://tray.ai/privacy
 - group: commercial
-  title: ''
+  title: Master Subscription Agreement
   type: TermsOfService
   url: https://tray.ai/terms
 - group: operate
-  title: ''
+  title: Tray.ai Status
   type: StatusPage
   url: https://status.tray.ai/
 - group: other
-  title: ''
+  title: Tray.ai Status Atom Feed
   type: AtomFeed
   url: https://status.tray.ai/history.atom
 - group: other
-  title: ''
+  title: Tray.ai Status RSS Feed
   type: RSSFeed
   url: https://status.tray.ai/history.rss
 - group: company
-  title: ''
+  title: Tray.ai Homepage
   type: Website
   url: https://tray.ai/
 - group: start
-  title: ''
+  title: Developer Portal
   type: Portal
   url: https://tray.ai/documentation/developer/
 - group: other
-  title: ''
+  title: Merlin Agent Builder
   type: Product
   url: https://tray.ai/documentation/platform/artificial-intelligence/agent-builder/overview
 - group: other
-  title: ''
+  title: Agent Hub
   type: Product
   url: https://tray.ai/documentation/agent-hub/
 - group: other
-  title: ''
+  title: Agent Gateway for MCP
   type: Product
   url: https://tray.ai/
 - group: other
-  title: ''
+  title: Universal Automation Cloud / Intelligent iPaaS
   type: Product
   url: https://tray.ai/
 - group: other
-  title: ''
+  title: Tray.ai Embedded
   type: Product
   url: https://tray.ai/products/embedded
 - group: build
-  title: ''
+  title: Falafel SDK
   type: SDKs
   url: https://github.com/trayio/falafel
 - group: build
-  title: ''
+  title: Threadneedle
   type: SDKs
   url: https://github.com/trayio/threadneedle
 - group: build
-  title: ''
+  title: CDK Examples
   type: Examples
   url: https://github.com/trayio/CDK-examples-public
 - group: build
-  title: ''
+  title: Embedded Edition Sample App
   type: Examples
   url: https://github.com/trayio/embedded-edition-sample-app
 - group: build
-  title: ''
+  title: Connector Tester
   type: Tools
   url: https://github.com/trayio/connector-tester-public
 - group: build
-  title: ''
+  title: Script Connector Tester
   type: Tools
   url: https://github.com/trayio/script-connector-tester
 - group: build
-  title: ''
+  title: Embedded CustomJS
   type: Tools
   url: https://github.com/trayio/embedded-customjs-public
 - group: build
-  title: ''
+  title: Tray.ai Postman Workspace
   type: PostmanCollection
   url: https://www.postman.com/tray-docs/tray-io-s-public-workspace
 - group: commercial
-  title: ''
+  title: Plan Tiers
   type: PlanTiers
   url: ''
 - group: agent
@@ -675,11 +683,11 @@ common:
   type: LLMsTxt
   url: llms/tray-ai-llms.txt
 - group: docs
-  title: ''
+  title: Tray Platform API (provider-published spec)
   type: OpenAPI
   url: https://tray.ai/documentation/files/openapi/trayapi.yaml
 - group: docs
-  title: ''
+  title: Tray Embedded API (provider-published spec)
   type: OpenAPI
   url: https://tray.ai/documentation/files/openapi/embeddedapi.yaml
 - group: docs
@@ -811,7 +819,7 @@ common:
   url: security/tray-ai-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/tray-ai/capabilities/tray-ai-capability-edges.yml
-  title: ''
+  title: Tray.ai Business Capability Map
   type: CapabilityMap
   url: capabilities/tray-ai-capability-edges.yml
 - group: commercial
@@ -989,7 +997,7 @@ overview: 'Tray.ai publishes 4 API contracts, indexed on the [APIs.io](https://a
   The Tray.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Tray.ai''s developer surface includes authentication, engineering blog, developer portal, code examples, tooling, documentation, API reference, and 73 more developer resources.'
+  Tray.ai''s developer surface includes authentication, engineering blog, developer portal, code examples, tooling, documentation, API reference, and 74 more developer resources.'
 plans:
 - name: Tray.ai Plans Pricing
   plan_count: 5
@@ -997,7 +1005,7 @@ plans:
 - name: Tray.ai Price Estimates
   plan_count: 0
   slug: tray-ai-price-estimates
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 7
   name: Tray.ai Rate Limits
@@ -1033,24 +1041,24 @@ scopes:
   summary_line: 3 scopes
 score:
   band: exemplar
-  composite: 89.6
+  composite: 86.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 82.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 89.55
+    uncapped: 86.89
   coverage:
     artifact_dirs: 53
     catalog_earned: 93.0
@@ -1058,7 +1066,7 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.7
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
@@ -1072,7 +1080,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 89.5
+  previous_composite: 89.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1088,13 +1096,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/tray-ai/tray-ai-2026-06-20T195639.png
 security:
 - kind: authentication

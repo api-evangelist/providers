@@ -49,7 +49,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/bagsthatpay-com/capabilities/bagsthatpay-com-capability-edges.yml
-  title: ''
+  title: Bags That Pay Business Capability Map
   type: CapabilityMap
   url: capabilities/bagsthatpay-com-capability-edges.yml
 - group: agent
@@ -198,7 +198,7 @@ plans:
 - name: Bags That Pay Plans Pricing
   plan_count: 0
   slug: bagsthatpay-com-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Bags That Pay Rate Limits

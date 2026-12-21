@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.5
-  scored_at: '2026-12-12'
+  score: 61.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -184,7 +188,10 @@ apis:
   description: Endpoints for uploading media files.
   name: Runway Uploads API
   slug: runway-uploads-api
-artifact_total: 114
+- description: Remote MCP server, authenticated with OAuth, that lets coding agents in Cursor, Claude, Codex and other clients work against a Runway Dev account to look up tasks, manage model routers and read the do
+  name: Runway Dev MCP Server
+  slug: runwayml-dev-mcp
+artifact_total: 116
 asyncapis:
 - description: The Runway Characters realtime event interface describes the WebRTC-based communication protocol for live conversational avatar sessions powered by GWM-1. Once a realtime session is created via the RE
   name: Runway Characters Realtime Events
@@ -287,6 +294,11 @@ collections:
   name: Runway API
   slug: open-runwayml
 common:
+- group: agent
+  href: https://artifacts.apis.io/runway/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/runway/rules/runway-rules.yml
   title: ''
@@ -383,7 +395,7 @@ common:
   url: finops/runway-finops.yml
 - group: other
   href: https://artifacts.apis.io/runway/capabilities/runway-capability-edges.yml
-  title: ''
+  title: Runway Business Capability Map
   type: CapabilityMap
   url: capabilities/runway-capability-edges.yml
 - group: operate
@@ -403,7 +415,7 @@ common:
   type: ContributionGuide
   url: https://github.com/runwayml/sdk-python/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/runwayml/sdk-python/blob/main/LICENSE
 - group: build
@@ -480,11 +492,11 @@ common:
   type: JSONLD
   url: json-ld/runway-context.jsonld
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/runwayml/runway-api-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/runwayml/runway-characters-meeting-skill
 - group: agent
@@ -516,6 +528,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/runway-data-license.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://runwayml.com/research
 created: '2025-03-01'
 description: Runway is an applied AI research company that builds generative AI tools for creative professionals. Their developer platform provides APIs for video generation, image generation, real-time conversational avatar experiences, media uploads, and audio synthesis powered by advanced generative models including Gen-4, Gen-4 Turbo, Gen-4.5, Gen-4 Aleph, Veo 3.1, Act Two, and GWM-1 (General World Model). The API uses asynchronous task processing with Bearer token authentication.
 examples:
@@ -635,6 +651,9 @@ mcp_servers:
 - description: ''
   name: MCP Server
   slug: mcp-server
+- description: ''
+  name: Runway MCP Server
+  slug: runwayml-mcp-yml
 - description: Remote MCP server at mcp.runwayml.com over HTTP.
   name: Runway MCP Server
   slug: runway
@@ -642,18 +661,18 @@ modified: '2026-05-19'
 name: Runway
 nav: Providers
 network: true
-overview: 'Runway publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Character Performance API, Documents API, Frame Interpolation API, and 23 more. Tagged areas include Video Generation, Image Generation, Artificial Intelligence, Machine Learning, and Generative AI.
+overview: 'Runway publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Character Performance API, Documents API, Frame Interpolation API, and 24 more. Tagged areas include Video Generation, Image Generation, Artificial Intelligence, Machine Learning, and Generative AI.
 
 
   The Runway catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Runway''s developer surface includes support, pricing, getting-started guide, authentication, developer portal, documentation, engineering blog, and 44 more developer resources.'
+  Runway''s developer surface includes support, pricing, getting-started guide, authentication, developer portal, documentation, engineering blog, and 46 more developer resources.'
 plans:
 - name: Runway Plans Pricing
   plan_count: 5
   slug: runway-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: Runway Rate Limits
@@ -696,19 +715,19 @@ rules:
   slug: runway-rules
 score:
   band: strong
-  composite: 64.6
+  composite: 63.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.5
       facet: regulatory
       mean: 17.9
-      score: 27.3
+      score: 27.9
       weight: 0.15
     - against: base
-      contribution: 2.35
+      contribution: 2.57
       facet: open_source
-      score: 85.0
+      score: 86.3
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -716,28 +735,28 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.5
+    base: 60.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.56
+    uncapped: 63.95
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.2
+  delta: -0.7
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
     contract_quality: 75.0
-    developer_ergonomics: 63.3
+    developer_ergonomics: 58.7
     discoverability: 73.3
     operational_transparency: 47.6
   open_source:
     applies: true
-    score: 85.0
-  previous_composite: 54.4
+    score: 86.3
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -747,15 +766,16 @@ score:
       marker_coverage: 33.3
       total: 24
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 27.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -785,5 +805,8 @@ tags:
 - WebRTC
 - Creative Tools
 - Real-Time
+- AI Video
+- Image-to-Video
+- Video-to-Video
 website: https://runwayml.com/
 ---

@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -26,61 +27,70 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for managing HPE 3PAR StoreServ / Primera / Alletra storage arrays — virtual volumes, CPGs, hosts, ports, VLUNs, snapshots, and remote copy. Served by the WSAPI server that runs on each array
   name: HPE 3PAR Web Services API (WSAPI)
   slug: hpe-3par-web-services-api-wsapi
-artifact_total: 1
+artifact_total: 2
 common:
+- group: auth
+  href: https://artifacts.apis.io/3par/security/3par-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/3par-domain-security.yml
 - group: company
   title: ''
   type: Blog
   url: https://developer.hpe.com/blog/
 - group: start
-  title: ''
+  title: HPE 3PAR and Primera Developer Portal
   type: DeveloperPortal
   url: https://developer.hpe.com/platform/hpe-3par-and-primera/home/
 - group: docs
-  title: ''
+  title: HPE 3PAR Web Services API Developer's Guide
   type: Documentation
   url: https://support.hpe.com/hpesc/public/docDisplay?docId=c03606339
 - group: docs
-  title: ''
+  title: WSAPI Operations Reference
   type: APIReference
   url: https://support.hpe.com/hpesc/public/docDisplay?docId=c03606339
 - group: build
-  title: ''
+  title: HPE Storage on GitHub
   type: GitHubOrganization
   url: https://github.com/hpe-storage
 - group: operate
-  title: ''
+  title: HPEDEV Slack Workspace
   type: Support
   url: https://developer.hpe.com/slack-signup/
 - group: build
   href: https://artifacts.apis.io/3par/packages/3par-packages.yml
-  title: ''
+  title: HPE 3PAR client libraries
   type: Packages
   url: packages/3par-packages.yml
 - group: build
   href: https://artifacts.apis.io/3par/packages/3par-packages.yml
-  title: ''
+  title: HPE 3PAR SDKs (Python, Ruby, PowerShell)
   type: SDKs
   url: packages/3par-packages.yml
 created: '2026-07-17'
@@ -94,30 +104,30 @@ network: true
 overview: '3PAR (HPE 3PAR StoreServ) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Storage, Enterprise Storage, Infrastructure, and Data Management.
 
 
-  3PAR (HPE 3PAR StoreServ)''s developer surface includes engineering blog, documentation, API reference, support, and 4 more developer resources.'
-random_paper: 10
+  3PAR (HPE 3PAR StoreServ)''s developer surface includes engineering blog, documentation, API reference, support, and 5 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 12.9
+  composite: 13.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
     base: 15.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.87
+    uncapped: 13.2
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -125,28 +135,27 @@ score:
     developer_ergonomics: 39.5
     discoverability: 66.1
     operational_transparency: 4.8
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
-  previous_composite: 13.1
+  previous_composite: 12.9
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/3par/3par-2026-07-25T181153.png
+security:
+- kind: domain-security
+  name: 3PAR (HPE 3PAR StoreServ) Domain Security
+  slug: 3par-domain-security
+  summary_line: TLSv1.3 · DMARC
 slug: 3par
 tags:
 - Company

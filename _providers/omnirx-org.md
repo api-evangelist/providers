@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 26.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -124,7 +128,7 @@ artifact_total: 28
 common:
 - group: other
   href: https://artifacts.apis.io/omnirx-org/capabilities/omnirx-org-capability-edges.yml
-  title: ''
+  title: OmniRx Business Capability Map
   type: CapabilityMap
   url: capabilities/omnirx-org-capability-edges.yml
 - group: agent
@@ -297,7 +301,7 @@ plans:
 - name: OmniRx Plans Pricing
   plan_count: 3
   slug: omnirx-org-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: OmniRx Rate Limits
@@ -317,18 +321,18 @@ rules:
   slug: omnirx-org-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 41.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.29
+      contribution: -0.22
       facet: regulatory
       mean: 12.1
-      score: 10.2
+      score: 10.6
       weight: 0.15
-    base: 40.5
+    base: 41.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.22
+    uncapped: 41.0
   coverage:
     artifact_dirs: 30
     catalog_earned: 74.8
@@ -336,13 +340,13 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.8
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 64.4
     developer_ergonomics: 25.0
-    discoverability: 73.2
+    discoverability: 80.4
     operational_transparency: 7.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -350,7 +354,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.3
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -366,9 +370,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -382,7 +386,7 @@ security:
 - kind: domain-security
   name: OmniRx Domain Security
   slug: omnirx-org-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS
 skill_count: 4
 skills:
 - name: check-state-drug-programs

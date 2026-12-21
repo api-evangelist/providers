@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -181,7 +185,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/foursquare/capabilities/foursquare-capability-edges.yml
-  title: ''
+  title: Foursquare Business Capability Map
   type: CapabilityMap
   url: capabilities/foursquare-capability-edges.yml
 - group: commercial
@@ -223,23 +227,23 @@ common:
   type: Tools
   url: https://github.com/foursquare/foursquare-places-mcp
 - group: build
-  title: ''
+  title: Movement SDK (iOS - Swift Package Manager)
   type: SDKs
   url: https://github.com/foursquare/movementsdk-ios-spm
 - group: build
-  title: ''
+  title: Movement SDK (React Native)
   type: SDKs
   url: https://github.com/foursquare/movement-sdk-react-native
 - group: build
-  title: ''
+  title: Spatial / Studio SDK Examples
   type: SDKs
   url: https://github.com/foursquare/fsq-studio-sdk-examples
 - group: build
-  title: ''
+  title: Places API Samples
   type: SampleCode
   url: https://github.com/foursquare/foursquare-places-api-samples
 - group: build
-  title: ''
+  title: Places API Postman Collection
   type: Postman
   url: https://github.com/foursquare/Place-API-Postman-Collection
 - group: company
@@ -263,13 +267,17 @@ common:
   type: Documentation
   url: https://docs.foursquare.com/developer/reference/places-api-overview
 - group: operate
-  title: ''
+  title: Foursquare Developer Community
   type: Discord
   url: https://discord.gg/foursquare
 - group: company
   title: ''
   type: Blog
   url: https://location.foursquare.com/resources/blog/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://foursquare.com/company/partners/
 - group: agent
   title: ''
   type: LlmsText
@@ -352,7 +360,7 @@ overview: 'Foursquare publishes 1 API contract, indexed on the [APIs.io](https:/
   The Foursquare catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Foursquare''s developer surface includes authentication, tooling, signup flow, documentation, engineering blog, and 17 more developer resources.'
+  Foursquare''s developer surface includes authentication, tooling, signup flow, documentation, engineering blog, and 18 more developer resources.'
 plans:
 - name: Foursquare Plans Pricing
   plan_count: 18
@@ -360,7 +368,7 @@ plans:
 - name: Foursquare Price Estimates
   plan_count: 0
   slug: foursquare-price-estimates
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Foursquare Rate Limits
@@ -390,18 +398,18 @@ rules:
   slug: foursquare-places-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 46.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.77
+    uncapped: 46.01
   coverage:
     artifact_dirs: 27
     catalog_earned: 73.8
@@ -409,7 +417,7 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.2
   facets:
     access_clarity: 42.6
     contract_governance: 23.5
@@ -417,7 +425,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 64.3
     operational_transparency: 9.5
-  previous_composite: 47.0
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     contracts:
@@ -430,9 +438,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

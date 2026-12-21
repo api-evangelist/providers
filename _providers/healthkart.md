@@ -27,34 +27,38 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
   href: https://artifacts.apis.io/healthkart/hosts/healthkart-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/healthkart-hosts.yml
 - group: other
   href: https://artifacts.apis.io/healthkart/vendors/healthkart-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/healthkart-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/healthkart/security/healthkart-domain-security.yml
@@ -64,7 +68,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/healthkart
+  url: https://www.healthkart.com/
 created: '2026-12-03'
 description: Healthkart is an Indian e‑commerce platform focused on health and wellness products, offering a wide range of supplements, nutrition, fitness, personal care and medical devices. The company operates a marketplace that connects consumers with brands and sellers, providing product information, reviews, and a shopping experience through its website and mobile apps. Healthkart also runs promotional campaigns, loyalty programs, and offers various payment and delivery options across India.
 layout: provider
@@ -73,29 +77,29 @@ name: Healthkart
 nav: Providers
 network: true
 overview: Healthkart is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Health, Wellness, and India.
-random_paper: 0
+random_paper: 24
 score:
   band: minimal
-  composite: 2.6
+  composite: 3.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.82
+      contribution: -1.41
       facet: regulatory
       mean: 12.1
-      score: 0.0
+      score: 2.7
       weight: 0.15
     base: 4.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.65
+    uncapped: 3.05
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -110,12 +114,6 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
   previous_composite: 2.6
   provenance: null
   regulatory:
@@ -123,9 +121,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -136,7 +134,7 @@ security:
 - kind: domain-security
   name: Healthkart Domain Security
   slug: healthkart-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: healthkart
 tags:
 - Company
@@ -144,5 +142,5 @@ tags:
 - Health
 - Wellness
 - India
-website: https://equityzen.com/company/healthkart
+website: https://www.healthkart.com/
 ---

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.6
-  scored_at: '2026-12-12'
+  score: 67.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1078
   human_in_the_loop: 47
@@ -4598,7 +4602,7 @@ common:
   url: plans/gitlab-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/gitlab/capabilities/gitlab-capability-edges.yml
-  title: ''
+  title: GitLab Business Capability Map
   type: CapabilityMap
   url: capabilities/gitlab-capability-edges.yml
 - group: other
@@ -4702,122 +4706,122 @@ common:
   url: https://www.postman.com/kinlaneapi/gitlab/overview
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-add-group-badge-workflow.yml
-  title: ''
+  title: GitLab Add and Preview a Group Badge
   type: Arazzo
   url: arazzo/gitlab-add-group-badge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-add-project-badge-workflow.yml
-  title: ''
+  title: GitLab Add and Preview a Project Badge
   type: Arazzo
   url: arazzo/gitlab-add-project-badge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-approve-group-access-request-workflow.yml
-  title: ''
+  title: GitLab Approve a Pending Group Access Request
   type: Arazzo
   url: arazzo/gitlab-approve-group-access-request-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-approve-project-access-request-workflow.yml
-  title: ''
+  title: GitLab Approve a Pending Project Access Request
   type: Arazzo
   url: arazzo/gitlab-approve-project-access-request-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-attach-alert-metric-image-workflow.yml
-  title: ''
+  title: GitLab Attach a Metric Image to an Alert
   type: Arazzo
   url: arazzo/gitlab-attach-alert-metric-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-cleanup-merged-branch-workflow.yml
-  title: ''
+  title: GitLab Clean Up a Merged Branch
   type: Arazzo
   url: arazzo/gitlab-cleanup-merged-branch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-create-and-protect-branch-workflow.yml
-  title: ''
+  title: GitLab Create and Protect a Release Branch
   type: Arazzo
   url: arazzo/gitlab-create-and-protect-branch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-create-branch-from-default-workflow.yml
-  title: ''
+  title: GitLab Create a Feature Branch from the Default Branch
   type: Arazzo
   url: arazzo/gitlab-create-branch-from-default-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-ensure-branch-exists-workflow.yml
-  title: ''
+  title: GitLab Ensure a Branch Exists
   type: Arazzo
   url: arazzo/gitlab-ensure-branch-exists-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-find-and-run-manual-job-workflow.yml
-  title: ''
+  title: GitLab Find and Run a Pending Manual Job
   type: Arazzo
   url: arazzo/gitlab-find-and-run-manual-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-inspect-failed-jobs-workflow.yml
-  title: ''
+  title: GitLab Inspect a Failed CI Job
   type: Arazzo
   url: arazzo/gitlab-inspect-failed-jobs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-prune-stale-branches-workflow.yml
-  title: ''
+  title: GitLab Prune Stale Merged Branches
   type: Arazzo
   url: arazzo/gitlab-prune-stale-branches-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-publish-broadcast-message-workflow.yml
-  title: ''
+  title: GitLab Publish and Verify a Broadcast Message
   type: Arazzo
   url: arazzo/gitlab-publish-broadcast-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-register-instance-cluster-workflow.yml
-  title: ''
+  title: GitLab Register an Existing Instance Cluster
   type: Arazzo
   url: arazzo/gitlab-register-instance-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-request-and-self-approve-project-access-workflow.yml
-  title: ''
+  title: GitLab Request and Approve Project Access
   type: Arazzo
   url: arazzo/gitlab-request-and-self-approve-project-access-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-retire-instance-ci-variable-workflow.yml
-  title: ''
+  title: GitLab Retire an Instance-Level CI Variable
   type: Arazzo
   url: arazzo/gitlab-retire-instance-ci-variable-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-retire-project-badge-workflow.yml
-  title: ''
+  title: GitLab Retire a Project Badge by Name
   type: Arazzo
   url: arazzo/gitlab-retire-project-badge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-rotate-broadcast-message-workflow.yml
-  title: ''
+  title: GitLab Rotate the Active Broadcast Message
   type: Arazzo
   url: arazzo/gitlab-rotate-broadcast-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-rotate-project-badge-workflow.yml
-  title: ''
+  title: GitLab Rotate a Project Badge by Name
   type: Arazzo
   url: arazzo/gitlab-rotate-project-badge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-start-migration-and-poll-workflow.yml
-  title: ''
+  title: GitLab Start a Migration and Poll to Completion
   type: Arazzo
   url: arazzo/gitlab-start-migration-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-track-migration-entities-workflow.yml
-  title: ''
+  title: GitLab Track a Migration's Entities
   type: Arazzo
   url: arazzo/gitlab-track-migration-entities-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-trigger-manual-job-and-poll-workflow.yml
-  title: ''
+  title: GitLab Trigger a Manual CI Job and Poll to Completion
   type: Arazzo
   url: arazzo/gitlab-trigger-manual-job-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-update-broadcast-message-workflow.yml
-  title: ''
+  title: GitLab Reschedule a Broadcast Message
   type: Arazzo
   url: arazzo/gitlab-update-broadcast-message-workflow.yml
 - group: design
   href: https://artifacts.apis.io/gitlab/arazzo/gitlab-upsert-instance-ci-variable-workflow.yml
-  title: ''
+  title: GitLab Upsert an Instance-Level CI Variable
   type: Arazzo
   url: arazzo/gitlab-upsert-instance-ci-variable-workflow.yml
 - group: company
@@ -4945,6 +4949,10 @@ common:
   title: ''
   type: ReleaseNotes
   url: https://about.gitlab.com/whats-new/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://about.gitlab.com/integrations/
 - group: company
   title: ''
   type: Partners
@@ -4993,11 +5001,11 @@ common:
   type: Eligibility
   url: eligibility/gitlab-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gitlabhq/gitlab-duo-setup-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gitlabhq/orbit-knowledge-graph
 created: '2023-11-10'
@@ -5628,7 +5636,7 @@ overview: 'GitLab publishes 14 API contracts, indexed on the [APIs.io](https://a
   The GitLab catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  GitLab''s developer surface includes authentication, changelog, CLI, developer portal, documentation, engineering blog, pricing, and 102 more developer resources.'
+  GitLab''s developer surface includes authentication, changelog, CLI, developer portal, documentation, engineering blog, pricing, and 103 more developer resources.'
 plans:
 - name: GitLab Plans Pricing
   plan_count: 9
@@ -5636,7 +5644,7 @@ plans:
 - name: GitLab Price Estimates
   plan_count: 0
   slug: gitlab-price-estimates
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 67
   name: GitLab Rate Limits
@@ -5696,14 +5704,14 @@ scopes:
   summary_line: 25 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: exemplar
-  composite: 83.6
+  composite: 83.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -5711,9 +5719,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 76.43
+    base: 76.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.55
+    uncapped: 83.7
   coverage:
     artifact_dirs: 52
     catalog_earned: 91.0
@@ -5721,11 +5729,11 @@ score:
     catalog_gap: 24.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 87.2
     contract_governance: 45.5
-    contract_quality: 74.6
+    contract_quality: 74.7
     developer_ergonomics: 75.0
     discoverability: 75.0
     operational_transparency: 95.2
@@ -5734,7 +5742,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 83.4
+  previous_composite: 83.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -5750,9 +5758,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-12-12'
+  score: 40.7
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Documentation for the @featureflip/mcp server, a local stdio process run via npx that calls the Management API on your behalf using a bearer token.
@@ -58,57 +62,224 @@ apis:
   baseurl_source: contract
   description: Client SDK endpoints for browser-side feature flag evaluation. All endpoints require a valid Client SDK key passed via the Authorization header. Unlike server SDK endpoints, these evaluate flags serve
   name: Featureflip Client SDK API
+  phrasing_intents:
+  - id: postV1ClientEvaluate
+    intent: Evaluate all client flags for a user
+    question: How do I get the values of every client-visible flag for a user?
+  - id: postV1ClientIdentify
+    intent: Re-identify a user after login
+    question: How do I re-evaluate flags for a user after they log in?
+  - id: getV1ClientStream
+    intent: Open a real-time flag update stream
+    question: How do I get real-time updates of client flags in a browser?
+  phrasing_ops: 3
   slug: featureflip-client-sdk-api
 - baseURL: https://api.featureflip.io
   baseurl_source: declared
   description: Environments within a resolved organization + project — one level deeper than ProjectsController. Every route here carries `{org}`, so ResolveTenantFilter has already resolved + access-checked it befo
   name: Featureflip Environments API
+  phrasing_intents:
+  - id: postApiV1OrgsByOrgProjectsByProjectEnvironments
+    intent: Create an environment in a project
+    question: How do I add a new environment to a project?
+  - id: getApiV1OrgsByOrgProjectsByProjectEnvironments
+    intent: List environments in a project
+    question: What environments exist in my project?
+  - id: getApiV1OrgsByOrgProjectsByProjectEnvironmentsByEnv
+    intent: Get an environment in a project
+    question: How do I look up one environment by its key?
+  - id: putApiV1OrgsByOrgProjectsByProjectEnvironmentsByEnv
+    intent: Rename or recolor an environment
+    question: How do I rename an existing environment?
+  - id: deleteApiV1OrgsByOrgProjectsByProjectEnvironmentsByEnv
+    intent: Delete an environment
+    question: How do I remove an environment from a project?
+  phrasing_ops: 5
   slug: featureflip-environments-api
 - baseURL: https://api.featureflip.io
   baseurl_source: declared
   description: 'Feature flags within a resolved organization + project — mirrors EnvironmentsController''s resolve-then-dispatch shape one level deeper. `{project}` is resolved key-or-guid, scoped to the resolved org '
   name: Featureflip Feature Flags API
+  phrasing_intents:
+  - id: postApiV1OrgsByOrgProjectsByProjectFlags
+    intent: Create a feature flag
+    question: How do I create a new boolean feature flag?
+  - id: getApiV1OrgsByOrgProjectsByProjectFlags
+    intent: List feature flags in a project
+    question: Which feature flags are defined in my project?
+  - id: getApiV1OrgsByOrgProjectsByProjectFlagsRemovalCandidates
+    intent: List flags ready for removal
+    question: Which flags are no longer used and safe to delete?
+  - id: getApiV1OrgsByOrgProjectsByProjectFlagsByFlag
+    intent: Get a feature flag
+    question: What are the details of one feature flag?
+  - id: putApiV1OrgsByOrgProjectsByProjectFlagsByFlag
+    intent: Rename or retag a feature flag
+    question: How do I rename a feature flag?
+  - id: deleteApiV1OrgsByOrgProjectsByProjectFlagsByFlag
+    intent: Delete a feature flag
+    question: How do I delete a feature flag?
+  - id: putApiV1OrgsByOrgProjectsByProjectFlagsByFlagExpiry
+    intent: Set a flag's advisory expiry date
+    question: How do I set an expiry date on a feature flag?
+  - id: deleteApiV1OrgsByOrgProjectsByProjectFlagsByFlagExpiry
+    intent: Remove a flag's expiry date
+    question: How do I stop a flag from being removed automatically at a set date?
+  phrasing_ops: 30
   slug: featureflip-feature-flags-api
 - baseURL: https://api.featureflip.io
   baseurl_source: declared
   description: 'The caller''s own identity. This route has no `{org}` segment, so ResolveTenantFilter is a pass-through here — the caller is read entirely from the authenticated principal (via GetCurrentUserQuery for '
   name: Featureflip Me API
+  phrasing_intents:
+  - id: getApiV1Me
+    intent: Get my own identity
+    question: Who am I logged in as in Featureflip?
+  phrasing_ops: 1
   slug: featureflip-me-api
 - baseURL: https://api.featureflip.io
   baseurl_source: declared
   description: The caller's organizations. `List` has no `{org}` segment (pass-through tenant filter) and dispatches ListOrganizationsQuery, which already scopes to the caller's own memberships. `Get` carries `{org}
   name: Featureflip Organizations API
+  phrasing_intents:
+  - id: getApiV1Orgs
+    intent: List my organizations
+    question: Which Featureflip organizations do I belong to?
+  - id: getApiV1OrgsByOrg
+    intent: Get one of my organizations
+    question: How do I look up an organization by slug or ID?
+  phrasing_ops: 2
   slug: featureflip-organizations-api
 - baseURL: https://api.featureflip.io
   baseurl_source: declared
   description: Projects within a resolved organization. Every route here carries `{org}`, so ResolveTenantFilter has already resolved + access-checked it before any action runs — dispatched commands/queries always u
   name: Featureflip Projects API
+  phrasing_intents:
+  - id: postApiV1OrgsByOrgProjects
+    intent: Create a feature flag project
+    question: How do I create a new feature flag project?
+  - id: getApiV1OrgsByOrgProjects
+    intent: List projects in an organization
+    question: Which feature flag projects exist in my organization?
+  - id: getApiV1OrgsByOrgProjectsByProject
+    intent: Get a feature flag project
+    question: What are the details of one project in my organization?
+  - id: putApiV1OrgsByOrgProjectsByProject
+    intent: Rename or redescribe a project
+    question: Can I rename an existing feature flag project?
+  - id: deleteApiV1OrgsByOrgProjectsByProject
+    intent: Delete a feature flag project
+    question: How do I delete a feature flag project?
+  - id: putApiV1OrgsByOrgProjectsByProjectDefaultFlagLifetime
+    intent: Set a project's default flag lifetime
+    question: How do I make flags in a project expire automatically after a set number of days?
+  - id: getApiV1OrgsByOrgProjectsByProjectDefaultFlagLifetimeImpact
+    intent: Preview the impact of a default flag lifetime
+    question: How many flags would expire if I set a default flag lifetime?
+  phrasing_ops: 7
   slug: featureflip-projects-api
 - baseURL: https://api.featureflip.io
   baseurl_source: declared
   description: SDK keys within a resolved organization + project + environment — one level deeper than EnvironmentsController. Every action resolves `{project}` (key-or-guid, scoped to the resolved org, with the ser
   name: Featureflip SDK Keys API
+  phrasing_intents:
+  - id: postApiV1OrgsByOrgProjectsByProjectEnvironmentsByEnvSdkKeys
+    intent: Create an SDK key
+    question: How do I generate a new client-side SDK key for my environment?
+  - id: getApiV1OrgsByOrgProjectsByProjectEnvironmentsByEnvSdkKeys
+    intent: List SDK keys in an environment
+    question: Which client-side and server-side SDK keys exist in my environment?
+  - id: getApiV1OrgsByOrgProjectsByProjectEnvironmentsByEnvSdkKeysBySdkKey
+    intent: Get an SDK key
+    question: What type and name does a specific SDK key have?
+  - id: putApiV1OrgsByOrgProjectsByProjectEnvironmentsByEnvSdkKeysBySdkKey
+    intent: Rename or redescribe an SDK key
+    question: Can I rename an existing SDK key?
+  - id: postApiV1OrgsByOrgProjectsByProjectEnvironmentsByEnvSdkKeysBySdkKeyRevoke
+    intent: Revoke an SDK key
+    question: How do I disable a leaked SDK key?
+  phrasing_ops: 5
   slug: featureflip-sdk-keys-api
 - baseURL: https://eval.featureflip.io
   baseurl_source: contract
   description: SDK endpoints for feature flag evaluation and configuration retrieval. All endpoints require a valid SDK key passed via the Authorization header.
   name: Featureflip Server SDK API
+  phrasing_intents:
+  - id: getV1SdkFlags
+    intent: List all feature flags for the SDK
+    question: Which feature flags are available to my client app?
+  - id: getV1SdkFlagsByKey
+    intent: Get one feature flag by key
+    question: How do I read a single flag value for my app?
+  - id: postV1SdkEvaluate
+    intent: Evaluate a flag for a context
+    question: How do I check whether a flag is on for a user or device?
+  - id: postV1SdkEvents
+    intent: Record SDK events
+    question: How do I send usage events from my app for analytics?
+  - id: getV1SdkStream
+    intent: Stream real-time flag updates
+    question: Can my app get flag changes as they happen?
+  phrasing_ops: 5
   slug: featureflip-server-sdk-api
 - baseURL: https://api.featureflip.io
   baseurl_source: declared
   description: 'User segments within a resolved organization + project — mirrors EnvironmentsController''s resolve-then-dispatch shape one level deeper. `{project}` is resolved key-or-guid, scoped to the resolved org '
   name: Featureflip User Segments API
+  phrasing_intents:
+  - id: postApiV1OrgsByOrgProjectsByProjectSegments
+    intent: Create a user segment
+    question: How do I define a new user segment, like by email domain?
+  - id: getApiV1OrgsByOrgProjectsByProjectSegments
+    intent: List user segments in a project
+    question: Which user segments are defined in my FeatureFlip project?
+  - id: getApiV1OrgsByOrgProjectsByProjectSegmentsBySegment
+    intent: Get a user segment
+    question: What conditions does a particular user segment use?
+  - id: putApiV1OrgsByOrgProjectsByProjectSegmentsBySegment
+    intent: Update a user segment
+    question: Can I change the conditions of an existing segment?
+  - id: deleteApiV1OrgsByOrgProjectsByProjectSegmentsBySegment
+    intent: Delete a user segment
+    question: How do I remove a user segment I no longer target?
+  phrasing_ops: 5
   slug: featureflip-user-segments-api
 - baseURL: https://featureflip.io/docs/integrations/mcp/
   baseurl_source: declared
   description: 'Manage outbound webhook subscriptions: where configuration-change events are sent, which events and projects they cover, their signing secrets, and their delivery log.'
   name: Featureflip Webhooks API
+  phrasing_intents:
+  - id: getApiV1OrgsByOrgWebhooks
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are set up for my organization?
+  - id: postApiV1OrgsByOrgWebhooks
+    intent: Create a webhook subscription
+    question: How do I send flag changes to my own endpoint over HTTP?
+  - id: getApiV1OrgsByOrgWebhooksEventTypes
+    intent: List webhook event types
+    question: What event types can a webhook subscription filter on?
+  - id: getApiV1OrgsByOrgWebhooksById
+    intent: Get a webhook subscription
+    question: What URL and event types does a specific webhook subscription use?
+  - id: putApiV1OrgsByOrgWebhooksById
+    intent: Replace a webhook subscription
+    question: How do I change the URL or event types of an existing webhook?
+  - id: deleteApiV1OrgsByOrgWebhooksById
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from sending flag changes entirely?
+  - id: postApiV1OrgsByOrgWebhooksByIdSecrets
+    intent: Add a new signing secret to a webhook
+    question: How do I rotate the signing secret on a webhook without dropping deliveries?
+  - id: deleteApiV1OrgsByOrgWebhooksByIdSecretsBySecretId
+    intent: Retire a webhook signing secret
+    question: How do I retire an old signing secret on a webhook?
+  phrasing_ops: 11
   slug: featureflip-webhooks-api
 artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/featureflip/capabilities/featureflip-capability-edges.yml
-  title: ''
+  title: Featureflip Business Capability Map
   type: CapabilityMap
   url: capabilities/featureflip-capability-edges.yml
 - group: other
@@ -293,7 +464,7 @@ plans:
 - name: Featureflip Price Estimates
   plan_count: 0
   slug: featureflip-price-estimates
-random_paper: 27
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Featureflip Rate Limits
@@ -317,10 +488,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -330,15 +501,15 @@ score:
       weight: 0.1
     base: 53.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.22
+    uncapped: 53.24
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 51.3
     catalog_earned_first_party: 12.0
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
@@ -352,7 +523,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.0
+  previous_composite: 53.2
   provenance:
     conformance: first-party
     contracts:
@@ -367,9 +538,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

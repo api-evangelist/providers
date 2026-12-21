@@ -11,52 +11,100 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-12-12'
-api_count: 2
+  score: 57.6
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 60
+  human_in_the_loop: 1
+  name: LotsInvoice Agentic Access
+  operation_count: 92
+  slug: lotsinvoice-com-agentic-access
+  summary_line: 92 operations · 60 acting · 1 human-in-the-loop
+api_count: 1
 apis:
-- description: LotsInvoice offers an invoicing API, but no machine‑readable contract was found.
-  name: LotsInvoice API
-  slug: lotsinvoice-api
-- description: 'LotsInvoice API as documented publicly: 91 operations. Contract generated from the documentation by API Evangelist (2026-11-17); not the provider''s own document.'
+- baseURL: https://api.lotsinvoice.com
+  baseurl_source: declared
+  description: The LotsInvoice REST API from LotsTech for creating, sending and tracking invoices, estimates, credit notes, recurring invoices, customers, items, taxes, templates, payments and reports across multipl
   name: LotsInvoice API
   slug: lotsinvoice-com-api
-artifact_total: 13
+- description: Official remote Model Context Protocol server for LotsInvoice over Streamable HTTP, secured with OAuth 2.1 (PKCE and dynamic client registration) and listed in the official MCP Registry as com.lotsinv
+  name: LotsInvoice MCP Server
+  slug: lotsinvoice-mcp
+artifact_total: 18
 common:
+- group: agent
+  href: https://artifacts.apis.io/lotsinvoice-com/agentic-access/lotsinvoice-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/lotsinvoice-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/lotsinvoice-com/conventions/lotsinvoice-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/lotsinvoice-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/lotsinvoice-com/conventions/lotsinvoice-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/lotsinvoice-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/lotsinvoice-com/errors/lotsinvoice-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lotsinvoice-com-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/lotsinvoice-com/integrations/lotsinvoice-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lotsinvoice-com-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/lotsinvoice-com/scopes/lotsinvoice-com-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/lotsinvoice-com-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/lotsinvoice-com/authentication/lotsinvoice-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/lotsinvoice-com-authentication.yml
 - group: other
   href: https://artifacts.apis.io/lotsinvoice-com/capabilities/lotsinvoice-com-capability-edges.yml
-  title: ''
+  title: LotsInvoice Business Capability Map
   type: CapabilityMap
   url: capabilities/lotsinvoice-com-capability-edges.yml
 - group: docs
@@ -179,16 +227,24 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.lotstech.com/privacy-policy
-coverage:
-  checked: '2026-11-17'
-  detail: API documentation pages return HTML shells with no machine‑readable OpenAPI spec.
-  evidence:
-  - status: 200
-    url: https://api.lotsinvoice.com/redoc
-  reason: js-rendered-docs
-  state: unreadable
+- group: operate
+  title: ''
+  type: Support
+  url: https://lotsinvoice.com/help
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://support.lotsinvoice.com/roadmap
+- group: start
+  title: ''
+  type: SignUp
+  url: https://lotsinvoice.com/app
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api.lotsinvoice.com/docs.md
 created: '2026-11-17'
-description: LotsInvoice provides cloud‑based invoicing software tailored for small businesses and freelancers. Users can create unlimited invoices, estimates, and credit notes, customize branding with logos and colors, and integrate their own payment processors such as Stripe or Razorpay. The platform offers client portals, automated reminders, and real‑time payment tracking, all secured with encryption and nightly backups. Free signup credits are available, and pricing is per‑business with no hidden fees.
+description: LotsInvoice provides cloud‑based invoicing software tailored for small businesses and freelancers. Users can create unlimited invoices, estimates, and credit notes, customize branding with logos and colors, and integrate their own payment processors such as Stripe or Razorpay. The platform offers client portals, automated reminders, and real‑time payment tracking, all secured with encryption and nightly backups. Free signup credits are available, and pricing is per‑business with no hidden fees. Developers get a REST API described by a published OpenAPI 3.1 contract and an official remote MCP server with OAuth 2.1, both run by LotsTech.
 image: https://lotsinvoice.com/opengraph-image?65369d389e2258e6
 json_schemas:
 - name: PatchApiV1LotsinvoiceBusinessesBusinessidMembersUseridReques
@@ -215,64 +271,79 @@ jsonld:
   property_count: 30
   slug: lotsinvoice-com-context
 layout: provider
-modified: '2026-11-17'
+mcp_servers:
+- description: Official remote MCP server for LotsInvoice (Streamable HTTP), listed in the official MCP Registry. Tools and REST endpoints are generated from the same registry per the provider docs.
+  name: LotsInvoice MCP Server
+  slug: lotsinvoice-mcp-server
+modified: '2026-12-18'
 name: LotsInvoice
 nav: Providers
 network: true
-overview: 'LotsInvoice is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Invoicing, Software-as-a-Service, Small Business, Freelancers, and Cloud.
+overview: 'LotsInvoice publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Invoicing, Software-as-a-Service, Small Business, Freelancers, and Cloud.
 
 
   The LotsInvoice catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LotsInvoice''s developer surface includes documentation, changelog, support, engineering blog, pricing, and 22 more developer resources.'
+  LotsInvoice''s developer surface includes authentication, documentation, changelog, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: LotsInvoice Plans Pricing
   plan_count: 4
   slug: lotsinvoice-com-plans-pricing
-random_paper: 23
+random_paper: 3
 rules:
 - authorship: generated
-  effective_rule_count: 80
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: LotsInvoice API Rules
-  rule_count: 39
+  rule_count: 69
   severity_counts:
-    error: 37
+    error: 65
     hint: 0
     info: 1
-    warn: 1
+    warn: 3
   slug: lotsinvoice-com-rules
+scopes:
+- name: LotsInvoice Scopes
+  scope_count: 6
+  slug: lotsinvoice-com-scopes
+  summary_line: 6 scopes · authorizationCode
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.84
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 40.7
       weight: 0.15
-    base: 36.06
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.35
+    uncapped: 49.14
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 69.8
+    artifact_dirs: 28
+    catalog_earned: 65.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.7
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 28.9
-    developer_ergonomics: 16.3
-    discoverability: 75.0
-    operational_transparency: 23.8
+    contract_quality: 47.3
+    developer_ergonomics: 34.9
+    discoverability: 85.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -281,28 +352,32 @@ score:
       reason: not_a_repo
   previous_composite: 38.4
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 50.0
       derived: 1
       marker_coverage: 100.0
-      total: 1
-    mcp: derived
+      total: 2
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 40.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/lotsinvoice-com/lotsinvoice-com-2026-12-08T225353.png
 security:
+- kind: authentication
+  name: LotsInvoice Authentication
+  slug: lotsinvoice-com-authentication
+  summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
   name: LotsInvoice Domain Security
   slug: lotsinvoice-com-domain-security
@@ -311,6 +386,10 @@ security:
   name: LotsInvoice Vulnerability Disclosure
   slug: lotsinvoice-com-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: lots-invoice
+  slug: lotsinvoice-com-lots-invoice
 slug: lotsinvoice-com
 tags:
 - Invoicing

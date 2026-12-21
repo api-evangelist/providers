@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -28,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-12-12'
+  score: 39.3
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Doseedo provides a session suite for music creators with tools for audio conversion, separation, transcription, and editing across DAWs.
@@ -58,7 +63,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/doseedo-com/capabilities/doseedo-com-capability-edges.yml
-  title: ''
+  title: Doseedo Business Capability Map
   type: CapabilityMap
   url: capabilities/doseedo-com-capability-edges.yml
 - group: commercial
@@ -221,7 +226,7 @@ plans:
 - name: Doseedo Plans Pricing
   plan_count: 4
   slug: doseedo-com-plans-pricing
-random_paper: 11
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -237,18 +242,18 @@ rules:
   slug: doseedo-com-rules
 score:
   band: thin
-  composite: 37.0
+  composite: 37.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 33.1
       weight: 0.15
     base: 34.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.05
+    uncapped: 37.45
   coverage:
     artifact_dirs: 20
     catalog_earned: 63.8
@@ -256,7 +261,7 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.5
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
@@ -270,7 +275,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.1
+  previous_composite: 37.0
   provenance:
     conformance: first-party
     contracts:
@@ -284,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

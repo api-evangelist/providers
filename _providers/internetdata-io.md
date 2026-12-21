@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.6
-  scored_at: '2026-12-12'
+  score: 62.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 2
@@ -108,7 +112,7 @@ common:
   url: https://internetdata.io/carriers/am/team
 - group: other
   href: https://artifacts.apis.io/internetdata-io/capabilities/internetdata-io-capability-edges.yml
-  title: ''
+  title: InternetData Business Capability Map
   type: CapabilityMap
   url: capabilities/internetdata-io-capability-edges.yml
 - group: auth
@@ -345,15 +349,15 @@ common:
   type: Website
   url: https://internetdata.io/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/internetdata/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/internetdata/openai-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/internetdata/claude-plugin
 created: '2026-11-12'
@@ -421,7 +425,7 @@ plans:
 - name: InternetData Plans Pricing
   plan_count: 3
   slug: internetdata-io-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 6
   name: InternetData Rate Limits
@@ -441,14 +445,14 @@ rules:
   slug: internetdata-io-rules
 score:
   band: exemplar
-  composite: 70.5
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -458,7 +462,7 @@ score:
       weight: 0.1
     base: 68.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.48
+    uncapped: 70.56
   coverage:
     artifact_dirs: 29
     catalog_earned: 86.8
@@ -480,7 +484,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 70.4
+  previous_composite: 70.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -496,9 +500,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

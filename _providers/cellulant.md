@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -248,7 +252,7 @@ common:
   url: packages/cellulant-packages.yml
 - group: other
   href: https://artifacts.apis.io/cellulant/capabilities/cellulant-capability-edges.yml
-  title: ''
+  title: Cellulant Business Capability Map
   type: CapabilityMap
   url: capabilities/cellulant-capability-edges.yml
 - group: company
@@ -280,52 +284,52 @@ common:
   url: https://www.postman.com/kinlaneapi/cellulant/overview
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-charge-with-otp-notification-workflow.yml
-  title: ''
+  title: Cellulant Charge with OTP Notification
   type: Arazzo
   url: arazzo/cellulant-charge-with-otp-notification-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-check-balance-and-payout-workflow.yml
-  title: ''
+  title: Cellulant Check Balance and Payout
   type: Arazzo
   url: arazzo/cellulant-check-balance-and-payout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-checkout-poll-and-acknowledge-workflow.yml
-  title: ''
+  title: Cellulant Checkout, Poll, and Acknowledge
   type: Arazzo
   url: arazzo/cellulant-checkout-poll-and-acknowledge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-checkout-with-sms-notification-workflow.yml
-  title: ''
+  title: Cellulant Checkout with SMS Notification
   type: Arazzo
   url: arazzo/cellulant-checkout-with-sms-notification-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-custom-checkout-charge-and-poll-workflow.yml
-  title: ''
+  title: Cellulant Custom Checkout, Charge, and Poll
   type: Arazzo
   url: arazzo/cellulant-custom-checkout-charge-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-express-checkout-and-poll-status-workflow.yml
-  title: ''
+  title: Cellulant Express Checkout and Poll Status
   type: Arazzo
   url: arazzo/cellulant-express-checkout-and-poll-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-get-bill-and-pay-workflow.yml
-  title: ''
+  title: Cellulant Get Bill and Pay
   type: Arazzo
   url: arazzo/cellulant-get-bill-and-pay-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-payout-query-and-refund-workflow.yml
-  title: ''
+  title: Cellulant Payout, Query, and Refund
   type: Arazzo
   url: arazzo/cellulant-payout-query-and-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-post-payout-and-query-status-workflow.yml
-  title: ''
+  title: Cellulant Post Payout and Query Status
   type: Arazzo
   url: arazzo/cellulant-post-payout-and-query-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/cellulant/arazzo/cellulant-validate-and-post-payout-workflow.yml
-  title: ''
+  title: Cellulant Validate and Post Payout
   type: Arazzo
   url: arazzo/cellulant-validate-and-post-payout-workflow.yml
 - group: company
@@ -405,51 +409,51 @@ common:
   type: GitHubOrganization
   url: https://github.com/CellulantCorp
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://packagist.org/packages/tingg/checkout
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://pypi.org/project/Tingg/
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://www.npmjs.com/package/@tingg-sdk/checkout
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://www.nuget.org/packages/Tingg.Checkout.Net
 - group: build
-  title: ''
+  title: JavaScript Checkout Library
   type: SDKs
   url: https://cdn.cellulant.africa/js/tingg-checkout-library.js
 - group: build
-  title: ''
+  title: Express Checkout PHP Client (source)
   type: SDKs
   url: https://github.com/CellulantCorp/Express-Checkout-PHP-Client
 - group: build
-  title: ''
+  title: Express Checkout Python (source)
   type: SDKs
   url: https://github.com/CellulantCorp/express-checkout-python
 - group: build
-  title: ''
+  title: Express Checkout Node.js (source)
   type: SDKs
   url: https://github.com/CellulantCorp/express-checkout-nodejs
 - group: build
-  title: ''
+  title: Express Checkout C# (source)
   type: SDKs
   url: https://github.com/CellulantCorp/express-checkout-c-sharp
 - group: build
-  title: ''
+  title: Tingg WooCommerce Payment Gateway
   type: Plugin
   url: https://github.com/CellulantCorp/cellulant-tingg-payment-gateway
 - group: build
-  title: ''
+  title: Tingg WordPress Plugin (WordPress.org)
   type: Plugin
   url: https://wordpress.org/plugins/cellulant-tingg-checkout/
 - group: build
-  title: ''
+  title: Mula WordPress Plugin
   type: Plugin
   url: https://github.com/CellulantCorp/mula-wordpress-plugin
 - group: company
@@ -546,7 +550,7 @@ plans:
 - name: Cellulant Plans Pricing
   plan_count: 1
   slug: cellulant-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: Cellulant Rate Limits
@@ -577,14 +581,14 @@ rules:
   slug: cellulant-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 18.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -592,9 +596,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.16
+    base: 49.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.08
+    uncapped: 48.3
   coverage:
     artifact_dirs: 37
     catalog_earned: 69.0
@@ -602,11 +606,11 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.2
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 67.2
+    contract_quality: 67.4
     developer_ergonomics: 55.8
     discoverability: 64.3
     operational_transparency: 15.5
@@ -617,7 +621,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 47.2
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -632,9 +636,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

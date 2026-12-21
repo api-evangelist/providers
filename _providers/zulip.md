@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 110
   human_in_the_loop: 2
@@ -355,6 +359,32 @@ apis:
   baseurl_source: spec_template
   description: The users API from Zulip — 29 operation(s) for users.
   name: Zulip Users API
+  phrasing_intents:
+  - id: get-attachments
+    intent: List my uploaded attachments
+    question: Which files have I uploaded to Zulip?
+  - id: remove-attachment
+    intent: Delete one of my uploaded files
+    question: How do I delete a file I uploaded to Zulip?
+  - id: get-users
+    intent: List or fetch users in the organization
+    question: Who are the users in my Zulip organization?
+  - id: create-user
+    intent: Create a new user account
+    question: How do I add a new user to my organization through the API?
+  - id: reactivate-user
+    intent: Reactivate a deactivated user
+    question: How do I bring a deactivated user back into my organization?
+  - id: update-status-for-user
+    intent: Set another user's status as admin
+    question: Can an administrator change another user's status text?
+  - id: get-user-status
+    intent: Get a user's status
+    question: What status is a user currently showing?
+  - id: get-user-presence
+    intent: Get a user's presence status
+    question: Is a particular user online or away right now?
+  phrasing_ops: 43
   slug: zulip-users-api
 - baseURL_template: https://{subdomain}.zulipchat.com/api/v1
   baseurl_source: spec_template
@@ -420,7 +450,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/zulip/capabilities/zulip-capability-edges.yml
-  title: ''
+  title: Zulip Business Capability Map
   type: CapabilityMap
   url: capabilities/zulip-capability-edges.yml
 - group: commercial
@@ -472,15 +502,19 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/zulip-by-kandra-labs
 - group: company
-  title: ''
+  title: Zulip - Team Chat
   type: Website
   url: https://zulip.com/
 - group: docs
-  title: ''
+  title: Zulip API Documentation
   type: Documentation
   url: https://zulip.com/api/
 - group: build
-  title: ''
+  title: Zulip Integrations Overview
+  type: Integrations
+  url: https://zulip.com/api/integrations-overview
+- group: build
+  title: Zulip GitHub Organization
   type: GitHubOrganization
   url: https://github.com/zulip
 - group: other
@@ -510,7 +544,7 @@ overview: 'Zulip publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Zulip catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zulip''s developer surface includes authentication, documentation, and 13 more developer resources.'
+  Zulip''s developer surface includes authentication, documentation, and 14 more developer resources.'
 plans:
 - name: Zulip Plans Pricing
   plan_count: 3
@@ -535,14 +569,14 @@ rules:
   slug: zulip-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 33.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.59
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 25.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -550,9 +584,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.5
+    base: 32.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.9
+    uncapped: 33.46
   coverage:
     artifact_dirs: 24
     catalog_earned: 36.8
@@ -560,15 +594,15 @@ score:
     catalog_gap: 78.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.6
   facets:
     access_clarity: 17.0
     contract_governance: 11.4
-    contract_quality: 58.2
+    contract_quality: 58.5
     developer_ergonomics: 27.9
     discoverability: 48.2
     operational_transparency: 21.4
-  previous_composite: 33.0
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     contracts:
@@ -581,9 +615,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

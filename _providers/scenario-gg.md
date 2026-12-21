@@ -11,39 +11,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-12-12'
+  score: 32.1
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: List, inspect, and manage custom and base AI models available to a Scenario account. Returns training status, training progress, model type (image, video, audio, 3D), and metadata for the 500+ base mo
@@ -99,39 +103,39 @@ common:
   type: Documentation
   url: https://docs.scenario.com
 - group: start
-  title: ''
+  title: Welcome to the Scenario API
   type: GettingStarted
   url: https://docs.scenario.com/docs/welcome-to-scenario-api
 - group: auth
-  title: ''
+  title: API Key and Authentication
   type: Authentication
   url: https://docs.scenario.com/docs/api-key-and-authentication
 - group: start
-  title: ''
+  title: Obtain Your API Key
   type: GettingStarted
   url: https://docs.scenario.com/docs/step-1-obtain-your-api-key
 - group: docs
-  title: ''
+  title: Overviewing the API
   type: Documentation
   url: https://help.scenario.com/en/articles/overviewing-the-api/
 - group: docs
-  title: ''
+  title: Creating an API Key
   type: Documentation
   url: https://help.scenario.com/en/articles/creating-an-api-key/
 - group: docs
-  title: ''
+  title: Scenario REST API
   type: Documentation
   url: https://www.scenario.com/features/api
 - group: docs
-  title: ''
+  title: Custom Model Training
   type: Documentation
   url: https://www.scenario.com/features/train
 - group: docs
-  title: ''
+  title: Scenario OpenAPI Specification
   type: OpenAPI
   url: https://cdn.cloud.scenario.com/static/api/swagger.yaml
 - group: start
-  title: ''
+  title: Scenario Web App
   type: Portal
   url: https://app.scenario.com
 - group: start
@@ -147,39 +151,39 @@ common:
   type: GitHubOrganization
   url: https://github.com/scenario-labs
 - group: build
-  title: ''
+  title: Scenario Unity Plugin
   type: SDKs
   url: https://github.com/scenario-labs/Scenario-Unity
 - group: build
-  title: ''
+  title: LTX-2 Audio-Video Generative Model
   type: SDKs
   url: https://github.com/scenario-labs/LTX-2
 - group: build
-  title: ''
+  title: Diffusers (state-of-the-art diffusion models)
   type: SDKs
   url: https://github.com/scenario-labs/diffusers
 - group: build
-  title: ''
+  title: PowerPaint Inpainting
   type: SDKs
   url: https://github.com/scenario-labs/PowerPaint
 - group: build
-  title: ''
+  title: FastSAM (Fast Segment Anything)
   type: SDKs
   url: https://github.com/scenario-labs/FastSAM
 - group: build
-  title: ''
+  title: AI Toolkit (Stable Diffusion utilities)
   type: SDKs
   url: https://github.com/scenario-labs/ai-toolkit
 - group: build
-  title: ''
+  title: Model Police (model checkpoint validator)
   type: Tools
   url: https://github.com/scenario-labs/model-police
 - group: build
-  title: ''
+  title: Awesome Blender Script
   type: CodeExamples
   url: https://github.com/scenario-labs/awesome-blender-script
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://www.scenario.com/pricing
 - group: other
@@ -188,35 +192,35 @@ common:
   type: Attestations
   url: compliance/scenario-gg-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/scenario-labs/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/scenario-labs/blender-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/scenario-labs/unity-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/scenario-labs/photoshop-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/scenario-labs/godot-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/scenario-labs/unreal-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/scenario-labs/maya-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/scenario-labs/after-effects-plugin
 created: '2026-05-25T00:00:00.000Z'
@@ -256,21 +260,21 @@ plans:
 - name: Scenario Plans Pricing
   plan_count: 4
   slug: scenario-gg-plans-pricing
-random_paper: 11
+random_paper: 23
 score:
   band: thin
-  composite: 32.3
+  composite: 32.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.18
+      contribution: -0.94
       facet: regulatory
       mean: 17.9
-      score: 10.0
+      score: 11.6
       weight: 0.15
     base: 33.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.28
+    uncapped: 32.52
   coverage:
     artifact_dirs: 9
     catalog_earned: 52.0
@@ -278,7 +282,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
@@ -293,7 +297,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.2
+  previous_composite: 32.3
   provenance:
     mcp: first-party
   regulatory:
@@ -301,9 +305,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

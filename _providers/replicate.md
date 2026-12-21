@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -20,32 +21,36 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: na
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: documented
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
-    mcp_server: verified
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -56,31 +61,8 @@ agentic_access:
 api_count: 2
 apis:
 - baseURL: https://api.replicate.com/v1
-  baseurl_source: spec
-  description: The Accounts API from Replicate — 1 operation(s) for accounts.
-  name: Replicate Accounts API
-  phrasing_intents:
-  - id: account.get
-    intent: Get the authenticated account
-    question: Which user or organization does my API token belong to?
-  phrasing_ops: 1
-  slug: replicate-accounts-api
-- baseURL: https://api.replicate.com/v1
-  baseurl_source: spec
-  description: The Cancel API from Replicate — 2 operation(s) for cancel.
-  name: Replicate Cancel API
-  phrasing_intents:
-  - id: predictions.cancel
-    intent: Cancel a running prediction
-    question: How do I stop a long-running image generation prediction?
-  - id: trainings.cancel
-    intent: Cancel a running training
-    question: Can I stop a training job that is still in progress?
-  phrasing_ops: 2
-  slug: replicate-cancel-api
-- baseURL: https://api.replicate.com/v1
-  baseurl_source: spec
-  description: The Collections API from Replicate — 2 operation(s) for collections.
+  baseurl_source: declared
+  description: The Collections API from Replicate for working with collections over the Replicate HTTP API.
   name: Replicate Collections API
   phrasing_intents:
   - id: collections.list
@@ -92,8 +74,8 @@ apis:
   phrasing_ops: 2
   slug: replicate-collections-api
 - baseURL: https://api.replicate.com/v1
-  baseurl_source: spec
-  description: The Deployments API from Replicate — 3 operation(s) for deployments.
+  baseurl_source: declared
+  description: The Deployments API from Replicate for working with deployments over the Replicate HTTP API.
   name: Replicate Deployments API
   phrasing_intents:
   - id: deployments.list
@@ -117,8 +99,8 @@ apis:
   phrasing_ops: 6
   slug: replicate-deployments-api
 - baseURL: https://api.replicate.com/v1
-  baseurl_source: spec
-  description: The Hardware API from Replicate — 1 operation(s) for hardware.
+  baseurl_source: declared
+  description: The Hardware API from Replicate for working with hardware over the Replicate HTTP API.
   name: Replicate Hardware API
   phrasing_intents:
   - id: hardware.list
@@ -127,36 +109,8 @@ apis:
   phrasing_ops: 1
   slug: replicate-hardware-api
 - baseURL: https://api.replicate.com/v1
-  baseurl_source: spec
-  description: The Model API from Replicate — 5 operation(s) for model.
-  name: Replicate Model API
-  phrasing_intents:
-  - id: models.delete
-    intent: Delete a model I own
-    question: Can I delete a model I no longer use?
-  - id: models.get
-    intent: Get a model's details
-    question: What does a particular model's description and license say?
-  - id: models.predictions.create
-    intent: Run a prediction on a model
-    question: How do I send a prompt to an official model and wait for the answer?
-  - id: models.versions.list
-    intent: List a model's versions
-    question: Which versions of a model exist, newest first?
-  - id: models.versions.delete
-    intent: Delete a model version
-    question: Can I delete a model version and its predictions?
-  - id: models.versions.get
-    intent: Get one model version
-    question: What inputs and outputs does a specific model version expect?
-  - id: trainings.create
-    intent: Start a training on a model version
-    question: How do I fine-tune a model version with my own data?
-  phrasing_ops: 7
-  slug: replicate-model-api
-- baseURL: https://api.replicate.com/v1
-  baseurl_source: spec
-  description: The Models API from Replicate — 1 operation(s) for models.
+  baseurl_source: declared
+  description: The Models API from Replicate for working with models over the Replicate HTTP API.
   name: Replicate Models API
   phrasing_intents:
   - id: models.list
@@ -168,8 +122,8 @@ apis:
   phrasing_ops: 2
   slug: replicate-models-api
 - baseURL: https://api.replicate.com/v1
-  baseurl_source: spec
-  description: The Predictions API from Replicate — 5 operation(s) for predictions.
+  baseurl_source: declared
+  description: The Predictions API from Replicate for working with predictions over the Replicate HTTP API.
   name: Replicate Predictions API
   phrasing_intents:
   - id: predictions.list
@@ -184,28 +138,8 @@ apis:
   phrasing_ops: 3
   slug: replicate-predictions-api
 - baseURL: https://api.replicate.com/v1
-  baseurl_source: spec
-  description: The Secrets API from Replicate — 1 operation(s) for secrets.
-  name: Replicate Secrets API
-  phrasing_intents:
-  - id: webhooks.default.secret.get
-    intent: Get the default webhook signing secret
-    question: Where do I find the signing secret for the default webhook?
-  phrasing_ops: 1
-  slug: replicate-secrets-api
-- baseURL: https://api.replicate.com/v1
-  baseurl_source: spec
-  description: The Training API from Replicate — 2 operation(s) for training.
-  name: Replicate Training API
-  phrasing_intents:
-  - id: trainings.get
-    intent: Get a training's status
-    question: Has my training finished yet?
-  phrasing_ops: 1
-  slug: replicate-training-api
-- baseURL: https://api.replicate.com/v1
-  baseurl_source: spec
-  description: The Trainings API from Replicate — 1 operation(s) for trainings.
+  baseurl_source: declared
+  description: The Trainings API from Replicate for working with trainings over the Replicate HTTP API.
   name: Replicate Trainings API
   phrasing_intents:
   - id: trainings.list
@@ -264,7 +198,7 @@ arazzos:
 - description: Retrieve the default webhook signing secret, then create a prediction that posts to a webhook.
   name: Replicate Fetch Webhook Secret and Run a Webhook Prediction
   slug: replicate-webhook-secured-predict-workflow
-artifact_total: 89
+artifact_total: 92
 asyncapis:
 - description: 'AsyncAPI definition for Replicate''s event-driven surfaces: - Server-Sent Events (SSE) stream returned for predictions where the model supports streaming output. The stream URL is published by the Pred'
   name: Replicate Streaming and Webhooks API
@@ -328,6 +262,35 @@ collections:
   name: Replicate
   slug: open-replicate
 common:
+- group: build
+  href: https://artifacts.apis.io/replicate/cli/replicate-cli.yml
+  title: ''
+  type: CLI
+  url: cli/replicate-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/replicate/changelog/replicate-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/replicate-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/replicate/conventions/replicate-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/replicate-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/replicate/lifecycle/replicate-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/replicate-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/replicate/errors/replicate-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/replicate-error-codes.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://replicate.com/prasad111-maker/news
 - group: design
   href: https://artifacts.apis.io/replicate/rules/replicate-rules.yml
   title: ''
@@ -412,10 +375,6 @@ common:
   title: ''
   type: Support
   url: https://replicate.com/support
-- group: company
-  title: ''
-  type: Newsroom
-  url: https://replicate.com/prasad111-maker/news
 - group: start
   title: ''
   type: GettingStarted
@@ -437,7 +396,7 @@ common:
   url: plans/replicate-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/replicate/capabilities/replicate-capability-edges.yml
-  title: ''
+  title: Replicate Business Capability Map
   type: CapabilityMap
   url: capabilities/replicate-capability-edges.yml
 - group: agent
@@ -461,54 +420,66 @@ common:
   url: https://www.postman.com/kinlaneapi/replicate/overview
 - group: design
   href: https://artifacts.apis.io/replicate/arazzo/replicate-collection-predict-workflow.yml
-  title: ''
+  title: Replicate Pick a Model from a Collection and Predict
   type: Arazzo
   url: arazzo/replicate-collection-predict-workflow.yml
 - group: design
   href: https://artifacts.apis.io/replicate/arazzo/replicate-deploy-and-predict-workflow.yml
-  title: ''
+  title: Replicate Create a Deployment and Run a Prediction Through It
   type: Arazzo
   url: arazzo/replicate-deploy-and-predict-workflow.yml
 - group: design
   href: https://artifacts.apis.io/replicate/arazzo/replicate-model-version-predict-workflow.yml
-  title: ''
+  title: Replicate Resolve Latest Version and Predict
   type: Arazzo
   url: arazzo/replicate-model-version-predict-workflow.yml
 - group: design
   href: https://artifacts.apis.io/replicate/arazzo/replicate-official-model-predict-workflow.yml
-  title: ''
+  title: Replicate Run an Official Model and Poll
   type: Arazzo
   url: arazzo/replicate-official-model-predict-workflow.yml
 - group: design
   href: https://artifacts.apis.io/replicate/arazzo/replicate-predict-and-poll-workflow.yml
-  title: ''
+  title: Replicate Create Prediction and Poll Until Complete
   type: Arazzo
   url: arazzo/replicate-predict-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/replicate/arazzo/replicate-predict-with-timeout-cancel-workflow.yml
-  title: ''
+  title: Replicate Run a Prediction with Bounded Wait and Cancel
   type: Arazzo
   url: arazzo/replicate-predict-with-timeout-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/replicate/arazzo/replicate-scale-deployment-and-predict-workflow.yml
-  title: ''
+  title: Replicate Scale a Deployment and Run a Prediction
   type: Arazzo
   url: arazzo/replicate-scale-deployment-and-predict-workflow.yml
 - group: design
   href: https://artifacts.apis.io/replicate/arazzo/replicate-search-model-and-predict-workflow.yml
-  title: ''
+  title: Replicate Search for a Model and Run a Prediction
   type: Arazzo
   url: arazzo/replicate-search-model-and-predict-workflow.yml
 - group: design
   href: https://artifacts.apis.io/replicate/arazzo/replicate-train-model-and-poll-workflow.yml
-  title: ''
+  title: Replicate Start a Training and Poll Until Complete
   type: Arazzo
   url: arazzo/replicate-train-model-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/replicate/arazzo/replicate-webhook-secured-predict-workflow.yml
-  title: ''
+  title: Replicate Fetch Webhook Secret and Run a Webhook Prediction
   type: Arazzo
   url: arazzo/replicate-webhook-secured-predict-workflow.yml
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://replicate.com/privacy
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://replicate.com/docs/topics/site-policy/subprocessors
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://replicate.com/terms
 - group: company
   title: ''
   type: LinkedIn
@@ -578,13 +549,9 @@ common:
   type: StatusPage
   url: https://status.replicate.com
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
-  url: https://github.com/replicate/replicate-mcp-code-mode
-- group: agent
-  title: ''
-  type: AgentSkills
-  url: https://github.com/replicate/skills
+  url: https://replicate.com/docs/reference/mcp
 - group: agent
   title: ''
   type: LlmsText
@@ -615,7 +582,7 @@ common:
   type: DataLicense
   url: data-license/replicate-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://replicate.com/.well-known/agent-skills/index.json
 created: '2024-11-13'
@@ -660,15 +627,39 @@ json_schemas:
 - name: Replicate Prediction
   property_count: 16
   slug: replicate-prediction
+- name: schemas_collection_response
+  property_count: 5
+  slug: replicate-schemas-collection-response
+- name: schemas_file_response
+  property_count: 8
+  slug: replicate-schemas-file-response
+- name: schemas_model_response
+  property_count: 13
+  slug: replicate-schemas-model-response
+- name: schemas_paginated_collection_response
+  property_count: 3
+  slug: replicate-schemas-paginated-collection-response
 - name: schemas_prediction_request
   property_count: 4
   slug: replicate-schemas-prediction-request
+- name: schemas_prediction_response
+  property_count: 17
+  slug: replicate-schemas-prediction-response
+- name: schemas_search_response
+  property_count: 4
+  slug: replicate-schemas-search-response
 - name: schemas_training_request
   property_count: 4
   slug: replicate-schemas-training-request
+- name: schemas_training_response
+  property_count: 14
+  slug: replicate-schemas-training-response
 - name: schemas_version_prediction_request
   property_count: 5
   slug: replicate-schemas-version-prediction-request
+- name: schemas_version_response
+  property_count: 4
+  slug: replicate-schemas-version-response
 json_structures:
 - name: Replicate Prediction Structure
   property_count: 0
@@ -686,25 +677,25 @@ mcp_servers:
 - description: ''
   name: MCP Server
   slug: mcp-server
-- description: Remote MCP server at mcp.replicate.com over HTTP.
+- description: Remote MCP server at mcp.replicate.com over HTTP requiring an API key.
   name: Replicate MCP Server
   slug: replicate
 modified: '2026-05-29'
 name: Replicate
 nav: Providers
 network: true
-overview: 'Replicate publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounts API, Cancel API, Collections API, and 12 more. Tagged areas include Artificial Intelligence, Machine Learning, Image Generation, Language Models, and Model Deployment.
+overview: 'Replicate publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Collections API, Deployments API, Hardware API, and 7 more. Tagged areas include Artificial Intelligence, Machine Learning, Image Generation, Language Models, and Model Deployment.
 
 
   The Replicate catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Replicate''s developer surface includes support, getting-started guide, authentication, documentation, pricing, engineering blog, changelog, and 56 more developer resources.'
+  Replicate''s developer surface includes CLI, changelog, support, getting-started guide, authentication, documentation, pricing, and 63 more developer resources.'
 plans:
 - name: Replicate Plans Pricing
   plan_count: 23
   slug: replicate-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 4
   name: Replicate Rate Limits
@@ -746,15 +737,15 @@ rules:
     warn: 6
   slug: replicate-rules
 score:
-  band: strong
-  composite: 63.8
+  band: exemplar
+  composite: 71.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 1.64
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 28.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -762,44 +753,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.6
+    base: 70.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.81
+    uncapped: 71.91
   coverage:
-    artifact_dirs: 46
-    catalog_earned: 76.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 39.0
+    artifact_dirs: 50
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 8.1
   facets:
     access_clarity: 83.0
-    contract_governance: 31.8
-    contract_quality: 75.8
-    developer_ergonomics: 65.7
-    discoverability: 68.3
-    operational_transparency: 40.5
-  previous_composite: 59.5
+    contract_governance: 22.0
+    contract_quality: 80.5
+    developer_ergonomics: 79.5
+    discoverability: 76.7
+    operational_transparency: 61.9
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 15
+      marker_coverage: 100.0
+      total: 10
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

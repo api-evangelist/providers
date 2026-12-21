@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - description: 'Deposit (formerly Direct Deposit Switching) lets users redirect all or part of their paycheck to a new account. Atomic connects to thousands of payroll providers and employers, signs in on the user''s '
@@ -130,7 +134,7 @@ common:
   type: Sandbox
   url: https://docs.atomicfi.com/reference/api
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://atomic.financial/.well-known/agent-skills/index.json
 created: '2026-05-25'
@@ -183,21 +187,21 @@ overview: 'Atomic is listed with 7 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Atomic''s developer surface includes documentation, API reference, developer portal, signup flow, YouTube channel, support, engineering blog, and 9 more developer resources.'
-random_paper: 19
+random_paper: 15
 score:
   band: emerging
-  composite: 19.5
+  composite: 19.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.94
+      contribution: -1.49
       facet: regulatory
       mean: 18.8
-      score: 5.9
+      score: 8.9
       weight: 0.15
     base: 21.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.45
+    uncapped: 19.9
   coverage:
     artifact_dirs: 5
     catalog_earned: 35.0
@@ -205,7 +209,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -220,16 +224,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.5
+  previous_composite: 19.5
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

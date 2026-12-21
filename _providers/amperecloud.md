@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -110,21 +114,21 @@ overview: 'Amperecloud is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   Amperecloud''s developer surface includes engineering blog, pricing, support, and 9 more developer resources.'
-random_paper: 21
+random_paper: 9
 score:
   band: emerging
-  composite: 15.3
+  composite: 15.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.99
+      contribution: -0.9
       facet: regulatory
       mean: 13.2
-      score: 6.6
+      score: 7.2
       weight: 0.15
     base: 16.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.31
+    uncapped: 15.4
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -132,7 +136,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 46.8
     contract_governance: 0.0
@@ -155,9 +159,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 6.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

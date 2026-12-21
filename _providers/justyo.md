@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.justyo.co
@@ -161,7 +165,7 @@ overview: 'justyo publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   justyo''s developer surface includes documentation, signup flow, authentication, and 14 more developer resources.'
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: justyo Rate Limits
@@ -212,9 +216,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -228,7 +232,7 @@ security:
 - kind: domain-security
   name: justyo Domain Security
   slug: justyo-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.3
 skill_count: 1
 skills:
 - name: Send a Yo notification

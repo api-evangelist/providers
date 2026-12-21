@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://api.cnaught.com
@@ -208,15 +212,15 @@ common:
   type: Eligibility
   url: eligibility/cnaught-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cnaught-inc/claude-code-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cnaught-inc/pithy
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cnaught-inc/eco-first
 created: '2026-10-09'
@@ -270,7 +274,7 @@ plans:
 - name: CNaught Plans Pricing
   plan_count: 3
   slug: cnaught-plans-pricing
-random_paper: 18
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -286,14 +290,14 @@ rules:
   slug: cnaught-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.59
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -303,7 +307,7 @@ score:
       weight: 0.1
     base: 45.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.42
+    uncapped: 45.48
   coverage:
     artifact_dirs: 30
     catalog_earned: 69.8
@@ -311,7 +315,7 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -319,7 +323,7 @@ score:
     developer_ergonomics: 59.8
     discoverability: 69.6
     operational_transparency: 38.1
-  previous_composite: 44.4
+  previous_composite: 45.4
   provenance:
     conformance: derived
     contracts:
@@ -333,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -11,6 +11,6 @@ layout: provider
 name: marjory
 nav: Providers
 network: true
-random_paper: 16
+random_paper: 12
 slug: marjory
 ---

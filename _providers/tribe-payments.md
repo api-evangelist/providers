@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-12-12'
+  score: 39.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 1
@@ -96,36 +100,11 @@ apis:
   description: The Authorization API from Tribe Payments — 3 operation(s) for authorization.
   name: Tribe Payments Authorization API
   slug: tribe-payments-authorization-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Authorize API from Tribe Payments — 2 operation(s) for authorize.
-  name: Tribe Payments Authorize API
-  slug: tribe-payments-authorize-api
 - baseURL: '%tpp_api_url%/tpp/v2'
   baseurl_source: spec
   description: Endpoints for executing bulk payments.
   name: Tribe Payments Bulk payments API
   slug: tribe-payments-bulk-payments-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Cancel API from Tribe Payments — 2 operation(s) for cancel.
-  name: Tribe Payments Cancel API
-  slug: tribe-payments-cancel-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Cancel recurring API from Tribe Payments — 2 operation(s) for cancel recurring.
-  name: Tribe Payments Cancel recurring API
-  slug: tribe-payments-cancel-recurring-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Capture API from Tribe Payments — 2 operation(s) for capture.
-  name: Tribe Payments Capture API
-  slug: tribe-payments-capture-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Credit API from Tribe Payments — 2 operation(s) for credit.
-  name: Tribe Payments Credit API
-  slug: tribe-payments-credit-api
 - baseURL: '%tpp_api_url%/tpp/v2'
   baseurl_source: spec
   description: Some supported ASPSPs provide a more direct approach to some actions. Instead of retrieving prior user consent, actions can be executed directly, followed by an SCA confirmation in the next step. [Dir
@@ -136,11 +115,6 @@ apis:
   description: Endpoints for executing direct payments (without acquiring previous consent).
   name: Tribe Payments Direct payments without Bank API
   slug: tribe-payments-direct-payments-without-bank-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Disputes API from Tribe Payments — 2 operation(s) for disputes.
-  name: Tribe Payments Disputes API
-  slug: tribe-payments-disputes-api
 - baseURL: /
   baseurl_source: spec
   description: The Event Data API from Tribe Payments — 6 operation(s) for event data.
@@ -167,34 +141,11 @@ apis:
 - description: The Host API from Tribe Payments — 5 operation(s) for host.
   name: Tribe Payments Host API
   slug: tribe-payments-host-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Incremental authorize API from Tribe Payments — 2 operation(s) for incremental authorize.
-  name: Tribe Payments Incremental authorize API
-  slug: tribe-payments-incremental-authorize-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Order status API from Tribe Payments — 2 operation(s) for order status.
-  name: Tribe Payments Order status API
-  slug: tribe-payments-order-status-api
-- baseURL: '%bank_api_url%/bank/v2'
-  baseurl_source: spec
-  description: The Payment API from Tribe Payments — 4 operation(s) for payment.
-  name: Tribe Payments Payment API
-  slug: tribe-payments-payment-api
-- description: The Payments API from Tribe Payments — 7 operation(s) for payments.
-  name: Tribe Payments API
-  slug: tribe-payments-payments-api
 - baseURL: '%bank_api_url%/bank/v2'
   baseurl_source: spec
   description: The Performance API from Tribe Payments — 1 operation(s) for performance.
   name: Tribe Payments Performance API
   slug: tribe-payments-performance-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Pre authorize API from Tribe Payments — 2 operation(s) for pre authorize.
-  name: Tribe Payments Pre authorize API
-  slug: tribe-payments-pre-authorize-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
   description: The Prepare API from Tribe Payments — 1 operation(s) for prepare.
@@ -210,39 +161,14 @@ apis:
   description: The Prepare success API from Tribe Payments — 1 operation(s) for prepare success.
   name: Tribe Payments Prepare success API
   slug: tribe-payments-prepare-success-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Process API from Tribe Payments — 2 operation(s) for process.
-  name: Tribe Payments Process API
-  slug: tribe-payments-process-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Processing accounts API from Tribe Payments — 2 operation(s) for processing accounts.
-  name: Tribe Payments Processing accounts API
-  slug: tribe-payments-processing-accounts-api
 - description: The Processor API from Tribe Payments — 5 operation(s) for processor.
   name: Tribe Payments Processor API
   slug: tribe-payments-processor-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
-  description: The Refund API from Tribe Payments — 2 operation(s) for refund.
-  name: Tribe Payments Refund API
-  slug: tribe-payments-refund-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Sale API from Tribe Payments — 2 operation(s) for sale.
-  name: Tribe Payments Sale API
-  slug: tribe-payments-sale-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
   description: The Status API from Tribe Payments — 1 operation(s) for status.
   name: Tribe Payments Status API
   slug: tribe-payments-status-api
-- baseURL: http://127.0.0.1:10010/v3
-  baseurl_source: spec
-  description: The Transactions API from Tribe Payments — 2 operation(s) for transactions.
-  name: Tribe Payments Transactions API
-  slug: tribe-payments-transactions-api
 - baseURL: /
   baseurl_source: spec
   description: The User Actions Trigger API from Tribe Payments — 1 operation(s) for user actions trigger.
@@ -250,10 +176,88 @@ apis:
   slug: tribe-payments-user-actions-trigger-api
 - baseURL: http://127.0.0.1:10010/v3
   baseurl_source: spec
-  description: The P2P API from Tribe Payments — 2 operation(s) for p2p.
+  description: The Authorize API from Tribe Payments, for authorize.
+  name: Tribe Payments Authorize API
+  slug: tribe-payments-authorize-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Cancel API from Tribe Payments, for cancel.
+  name: Tribe Payments Cancel API
+  slug: tribe-payments-cancel-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Cancel recurring API from Tribe Payments, for cancel recurring.
+  name: Tribe Payments Cancel recurring API
+  slug: tribe-payments-cancel-recurring-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Capture API from Tribe Payments, for capture.
+  name: Tribe Payments Capture API
+  slug: tribe-payments-capture-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Credit API from Tribe Payments, for credit.
+  name: Tribe Payments Credit API
+  slug: tribe-payments-credit-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Disputes API from Tribe Payments, for disputes.
+  name: Tribe Payments Disputes API
+  slug: tribe-payments-disputes-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Incremental authorize API from Tribe Payments, for incremental authorize.
+  name: Tribe Payments Incremental authorize API
+  slug: tribe-payments-incremental-authorize-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Order Status API from Tribe Payments, for order status.
+  name: Tribe Payments Order Status API
+  slug: tribe-payments-order-status-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The P2P API from Tribe Payments, for p2p.
   name: Tribe Payments P2P API
   slug: tribe-payments-p2p-api
-artifact_total: 68
+- baseURL: '%bank_api_url%/bank/v2'
+  baseurl_source: spec
+  description: The Payment API from Tribe Payments, for payment.
+  name: Tribe Payments Payment API
+  slug: tribe-payments-payment-api
+- description: The Payments API from Tribe Payments, for payments.
+  name: Tribe Payments Payments API
+  slug: tribe-payments-payments-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Pre authorize API from Tribe Payments, for pre authorize.
+  name: Tribe Payments Pre authorize API
+  slug: tribe-payments-pre-authorize-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Process API from Tribe Payments, for process.
+  name: Tribe Payments Process API
+  slug: tribe-payments-process-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Processing accounts API from Tribe Payments, for processing accounts.
+  name: Tribe Payments Processing accounts API
+  slug: tribe-payments-processing-accounts-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Refund API from Tribe Payments, for refund.
+  name: Tribe Payments Refund API
+  slug: tribe-payments-refund-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Sale API from Tribe Payments, for sale.
+  name: Tribe Payments Sale API
+  slug: tribe-payments-sale-api
+- baseURL: http://127.0.0.1:10010/v3
+  baseurl_source: spec
+  description: The Transactions API from Tribe Payments, for transactions.
+  name: Tribe Payments Transactions API
+  slug: tribe-payments-transactions-api
+artifact_total: 149
 asyncapis:
 - description: ''
   name: Tribe Payments Webhooks
@@ -305,14 +309,59 @@ collections:
   name: API Collection
   slug: open-tribe-payments-trb-risk-monitor-client-api
 common:
+- group: design
+  href: https://artifacts.apis.io/tribe-payments/rules/tribe-payments-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tribe-payments-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tribe-payments/json-ld/tribe-payments-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tribe-payments-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tribe-payments/vocabulary/tribe-payments-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tribe-payments-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/tribe-payments/well-known/tribe-payments-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tribe-payments-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/tribe-payments/well-known/tribe-payments-customer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tribe-payments-customer-security.txt
+- group: agent
+  href: https://artifacts.apis.io/tribe-payments/well-known/tribe-payments-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tribe-payments-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tribe-payments/hosts/tribe-payments-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/tribe-payments-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tribe-payments/integrations/tribe-payments-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/tribe-payments-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tribe-payments/vendors/tribe-payments-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/tribe-payments-vendors.yml
 - group: company
   title: ''
   type: BlogRSS
   url: https://www.tribepayments.com/news/rss.xml
 - group: other
   href: https://artifacts.apis.io/tribe-payments/capabilities/tribe-payments-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: Tribe Payments Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/tribe-payments-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tribe-payments/agentic-access/tribe-payments-agentic-access.yml
@@ -455,9 +504,263 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/tribe-payments-privacy-policy.yml
+coverage:
+  checked: '2026-12-19'
+  detail: Developer portal provides documentation but no downloadable OpenAPI or other machine-readable contract.
+  evidence:
+  - status: 200
+    url: https://doc.tribepayments.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-24'
 description: Tribe Payments is a London, United Kingdom-based payments technology company and issuer/acquirer processor that gives banks, acquirers, and fintechs a modular, API-driven platform to launch card and payment products without building core processing in-house. Built around its ISAAC processing engine, Tribe spans card issuing (issuer processing), merchant acquiring and a payment gateway, POS/SoftPOS terminal management, tokenization, fraud and risk monitoring, 3D Secure, digital wallets, Open Banking (PSD2 account-to-account payment initiation and account information), and Bank Connect / Banking-as-a-Service. Tribe positions itself as developer-led, publishing an extensive public API reference at doc.tribepayments.com; sandbox access is granted on request rather than through fully open self-service signup. Its home market is the United Kingdom, where PSD2/Open Banking and the Faster Payments and Bacs rails operated by Pay.UK anchor a dense cluster of API-native payment providers.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: 3DS-submit
+  property_count: 4
+  slug: tribe-payments-3-dssubmit
+- name: AccountBalanceList
+  property_count: 1
+  slug: tribe-payments-account-balance-list
+- name: AccountBalanceRequest
+  property_count: 1
+  slug: tribe-payments-account-balance-request
+- name: AccountBalanceResponse
+  property_count: 1
+  slug: tribe-payments-account-balance-response
+- name: AccountListResponse
+  property_count: 1
+  slug: tribe-payments-account-list-response
+- name: AccountRequest
+  property_count: 1
+  slug: tribe-payments-account-request
+- name: AccountResponse
+  property_count: 1
+  slug: tribe-payments-account-response
+- name: Account
+  property_count: 8
+  slug: tribe-payments-account
+- name: AccountTransactionsRequest
+  property_count: 6
+  slug: tribe-payments-account-transactions-request
+- name: AccountTransactionsResponse
+  property_count: 2
+  slug: tribe-payments-account-transactions-response
+- name: Amount
+  property_count: 2
+  slug: tribe-payments-amount
+- name: authorize
+  property_count: 5
+  slug: tribe-payments-authorize-2
+- name: authorize
+  property_count: 4
+  slug: tribe-payments-authorize
+- name: Bank
+  property_count: 6
+  slug: tribe-payments-bank
+- name: BulkPayment
+  property_count: 4
+  slug: tribe-payments-bulk-payment
+- name: cancel
+  property_count: 1
+  slug: tribe-payments-cancel-2
+- name: cancel-recurring
+  property_count: 1
+  slug: tribe-payments-cancel-recurring-2
+- name: cancel-recurring
+  property_count: 3
+  slug: tribe-payments-cancel-recurring
+- name: cancel
+  property_count: 3
+  slug: tribe-payments-cancel
+- name: capture
+  property_count: 1
+  slug: tribe-payments-capture-2
+- name: capture
+  property_count: 3
+  slug: tribe-payments-capture
+- name: CreateDeviceRequest
+  property_count: 3
+  slug: tribe-payments-create-device-request
+- name: CreateTerminalRequest
+  property_count: 2
+  slug: tribe-payments-create-terminal-request
+- name: credit
+  property_count: 4
+  slug: tribe-payments-credit-2
+- name: credit
+  property_count: 3
+  slug: tribe-payments-credit
+- name: DailyPerformanceRequest
+  property_count: 3
+  slug: tribe-payments-daily-performance-request
+- name: DailyPerformanceResponse
+  property_count: 1
+  slug: tribe-payments-daily-performance-response
+- name: Device
+  property_count: 7
+  slug: tribe-payments-device
+- name: disputes
+  property_count: 2
+  slug: tribe-payments-disputes-2
+- name: disputes
+  property_count: 3
+  slug: tribe-payments-disputes
+- name: Event.EventDataResponseDto
+  property_count: 11
+  slug: tribe-payments-event-event-data-response-dto
+- name: FundsConfirmationRequest
+  property_count: 2
+  slug: tribe-payments-funds-confirmation-request
+- name: FundsConfirmationResponse
+  property_count: 1
+  slug: tribe-payments-funds-confirmation-response
+- name: HostCreate
+  property_count: 2
+  slug: tribe-payments-host-create
+- name: Host
+  property_count: 5
+  slug: tribe-payments-host
+- name: incremental-authorize
+  property_count: 1
+  slug: tribe-payments-incremental-authorize-2
+- name: incremental-authorize
+  property_count: 4
+  slug: tribe-payments-incremental-authorize
+- name: InitAuthorizationRequest
+  property_count: 1
+  slug: tribe-payments-init-authorization-request
+- name: InitAuthorizationResponse
+  property_count: 4
+  slug: tribe-payments-init-authorization-response
+- name: NextLinks
+  property_count: 1
+  slug: tribe-payments-next-links
+- name: order-status
+  property_count: 1
+  slug: tribe-payments-order-status-2
+- name: order-status
+  property_count: 4
+  slug: tribe-payments-order-status
+- name: p2p
+  property_count: 6
+  slug: tribe-payments-p2p-2
+- name: p2p
+  property_count: 4
+  slug: tribe-payments-p2p
+- name: PaymentBulkRequest
+  property_count: 6
+  slug: tribe-payments-payment-bulk-request
+- name: PaymentResponse
+  property_count: 3
+  slug: tribe-payments-payment-response
+- name: PaymentSingleRequest
+  property_count: 11
+  slug: tribe-payments-payment-single-request
+- name: PaymentStatusRequest
+  property_count: 2
+  slug: tribe-payments-payment-status-request
+- name: PaymentStatusResponse
+  property_count: 1
+  slug: tribe-payments-payment-status-response
+- name: pre-authorize
+  property_count: 5
+  slug: tribe-payments-pre-authorize-2
+- name: pre-authorize
+  property_count: 4
+  slug: tribe-payments-pre-authorize
+- name: prepare-error
+  property_count: 4
+  slug: tribe-payments-prepare-error
+- name: prepare
+  property_count: 4
+  slug: tribe-payments-prepare
+- name: process
+  property_count: 6
+  slug: tribe-payments-process-2
+- name: process
+  property_count: 4
+  slug: tribe-payments-process
+- name: processing-accounts
+  property_count: 0
+  slug: tribe-payments-processing-accounts-2
+- name: processing-accounts
+  property_count: 3
+  slug: tribe-payments-processing-accounts
+- name: refund
+  property_count: 1
+  slug: tribe-payments-refund-2
+- name: refund
+  property_count: 3
+  slug: tribe-payments-refund
+- name: Success response
+  property_count: 1
+  slug: tribe-payments-response-success
+- name: RevokeTokenRequest
+  property_count: 1
+  slug: tribe-payments-revoke-token-request
+- name: RevokeTokenResponse
+  property_count: 1
+  slug: tribe-payments-revoke-token-response
+- name: sale
+  property_count: 5
+  slug: tribe-payments-sale-2
+- name: sale
+  property_count: 4
+  slug: tribe-payments-sale
+- name: SaveConsentRequest
+  property_count: 5
+  slug: tribe-payments-save-consent-request
+- name: SaveConsentResponse
+  property_count: 3
+  slug: tribe-payments-save-consent-response
+- name: SinglePayment
+  property_count: 10
+  slug: tribe-payments-single-payment
+- name: status
+  property_count: 3
+  slug: tribe-payments-status
+- name: TerminalActivateRequest
+  property_count: 1
+  slug: tribe-payments-terminal-activate-request
+- name: TerminalActivatedResponse
+  property_count: 6
+  slug: tribe-payments-terminal-activated-response
+- name: TerminalAppResponse
+  property_count: 6
+  slug: tribe-payments-terminal-app-response
+- name: Terminal
+  property_count: 7
+  slug: tribe-payments-terminal
+- name: TransactionStatus
+  property_count: 1
+  slug: tribe-payments-transaction-status
+- name: transactions
+  property_count: 3
+  slug: tribe-payments-transactions-2
+- name: transactions
+  property_count: 6
+  slug: tribe-payments-transactions
+- name: UpdateDeviceRequest
+  property_count: 3
+  slug: tribe-payments-update-device-request
+- name: Webhook.EventDataSummaryPayloadDto
+  property_count: 6
+  slug: tribe-payments-webhook-event-data-summary-payload-dto
+- name: Webhook.RecurringActionPayloadDto
+  property_count: 7
+  slug: tribe-payments-webhook-recurring-action-payload-dto
+- name: Webhook.SystemActionPayloadDto
+  property_count: 7
+  slug: tribe-payments-webhook-system-action-payload-dto
+- name: Webhook.UserActionPayloadDto
+  property_count: 8
+  slug: tribe-payments-webhook-user-action-payload-dto
+jsonld:
+- class_count: 120
+  name: Tribe Payments Context
+  property_count: 159
+  slug: tribe-payments-context
 layout: provider
 modified: '2026-10-06'
 name: Tribe Payments
@@ -466,11 +769,11 @@ network: true
 overview: 'Tribe Payments publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including 3DS authentication required API, Account API, Accounts API, and 42 more. Tagged areas include Payments, United Kingdom, Issuer Processor, Card Issuing, and Acquiring.
 
 
-  The Tribe Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Tribe Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Tribe Payments'' developer surface includes authentication, documentation, API reference, changelog, engineering blog, support, getting-started guide, and 26 more developer resources.'
-random_paper: 4
+  Tribe Payments'' developer surface includes authentication, documentation, API reference, changelog, engineering blog, support, getting-started guide, and 35 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -486,14 +789,14 @@ rules:
   slug: tribe-payments-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.16
+      contribution: 2.97
       facet: regulatory
       mean: 19.5
-      score: 33.9
+      score: 39.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -501,24 +804,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.11
+    base: 46.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.57
+    uncapped: 49.19
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 39.5
+    artifact_dirs: 38
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.5
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 7.6
   facets:
     access_clarity: 29.8
-    contract_governance: 31.8
-    contract_quality: 53.1
-    developer_ergonomics: 27.3
-    discoverability: 69.6
-    operational_transparency: 35.7
+    contract_governance: 35.6
+    contract_quality: 65.6
+    developer_ergonomics: 31.9
+    discoverability: 80.4
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -527,7 +830,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 41.7
+  previous_composite: 41.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -537,7 +840,7 @@ score:
       marker_coverage: 0.0
       total: 38
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -551,10 +854,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 39.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -570,11 +873,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Authorize and capture a card payment
+- name: authorize-and-capture-a-card-payment
   slug: tribe-payments-card-authorize-and-capture
-- name: Pull a transaction / order-status report
+- name: pull-a-transaction-order-status-report
   slug: tribe-payments-pull-transaction-report
-- name: Submit and act on a fraud-risk event
+- name: submit-and-act-on-a-fraud-risk-event
   slug: tribe-payments-submit-risk-event
 slug: tribe-payments
 tags:

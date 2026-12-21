@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -18,33 +18,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-21'
+  score: 30.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -58,41 +65,105 @@ apis:
   baseurl_source: declared
   description: The Apps API from Mason — 2 operation(s) for apps.
   name: Mason Apps API
+  phrasing_intents:
+  - id: Create_an_app_v1_app_post
+    intent: Create a new app
+    question: How do I create a new app for my team?
+  - id: Get_app_v1_app_get
+    intent: Get my app's details
+    question: What are the details of my registered app?
+  - id: Delete_app_v1_app__app_id__delete
+    intent: Delete an app
+    question: How do I delete an app I no longer use?
+  phrasing_ops: 3
   slug: mason-apps-api
 - baseURL: https://api.getmason.io
   baseurl_source: declared
   description: The Create Image API from Mason — 1 operation(s) for create image.
   name: Mason Create Image API
+  phrasing_intents:
+  - id: Generation_api_v1_genie_images_post
+    intent: Generate an image from a template
+    question: How do I generate an image from a template?
+  phrasing_ops: 1
   slug: mason-create-image-api
 - baseURL: https://api.getmason.io
   baseurl_source: declared
   description: The Images API from Mason — 2 operation(s) for images.
   name: Mason Images API
+  phrasing_intents:
+  - id: Creative_task_v1_task_creative_post
+    intent: Generate a batch of creatives
+    question: How do I generate a batch of creatives asynchronously?
+  - id: Creative_task_status_v1_creative_status_post
+    intent: Check creative generation task status
+    question: How far along is my creative generation batch?
+  phrasing_ops: 2
   slug: mason-images-api
 - baseURL: https://api.getmason.io
   baseurl_source: declared
   description: The Retrieve an Image API from Mason — 1 operation(s) for retrieve an image.
   name: Mason Retrieve an Image API
+  phrasing_intents:
+  - id: Get_Image_api_v1_genie_images__uid__get
+    intent: Check a generation image's status
+    question: Has my image generation finished?
+  phrasing_ops: 1
   slug: mason-retrieve-an-image-api
 - baseURL: https://api.getmason.io
   baseurl_source: declared
   description: The Search API from Mason — 1 operation(s) for search.
   name: Mason Search API
+  phrasing_intents:
+  - id: Asset_Search_v1_search_get
+    intent: Search the assets store
+    question: How do I find an image or video in the Mason assets store?
+  phrasing_ops: 1
   slug: mason-search-api
 - baseURL: https://api.getmason.io
   baseurl_source: declared
   description: The Template Mappings API from Mason — 1 operation(s) for template mappings.
   name: Mason Template Mappings API
+  phrasing_intents:
+  - id: Get_Template_Mappings_api_v1_genie_template__template_id__get
+    intent: Get a template's mappings
+    question: Which mappings does a template use?
+  phrasing_ops: 1
   slug: mason-template-mappings-api
 - baseURL: https://api.getmason.io
   baseurl_source: declared
   description: The Tiered Discounts API from Mason — 4 operation(s) for tiered discounts.
   name: Mason Tiered Discounts API
+  phrasing_intents:
+  - id: create_tiered_discounts_api_v1_scrooge_tiered_discounts_put
+    intent: Create tiered discounts for a store
+    question: How do I set up tiered discounts that apply to specific collections?
+  - id: create_bulk_discounts_api_v1_scrooge_discounts_bulk_put
+    intent: Create many discounts in one request
+    question: Can I create tiered, BxGy and timed discounts in a single bulk request?
+  - id: cleanup_tiered_discounts_api_v1_scrooge_discounts_bulk_delete_put
+    intent: Delete tiered discounts in bulk
+    question: How do I remove tiered discounts from several collections at once?
+  - id: cleanup_tiered_discounts_api_v1_scrooge_tiered_discounts_delete_put
+    intent: Delete tiered discounts for a store
+    question: Can I remove tiered discounts from a store?
+  phrasing_ops: 4
   slug: mason-tiered-discounts-api
 - baseURL: https://api.getmason.io
   baseurl_source: declared
   description: The Webhooks API from Mason — 2 operation(s) for webhooks.
   name: Mason Webhooks API
+  phrasing_intents:
+  - id: Register_a_Webhook_v1_webhook_post
+    intent: Register a webhook
+    question: How do I send webhook notifications to my own endpoint?
+  - id: Get_Webhook_v1_webhook_get
+    intent: List registered webhooks
+    question: Which webhooks are registered on my workspace?
+  - id: Delete_Webhook_v1_webhook__id__delete
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving notifications?
+  phrasing_ops: 3
   slug: mason-webhooks-api
 artifact_total: 29
 asyncapis:
@@ -132,7 +203,7 @@ common:
   url: plans/mason-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/mason/capabilities/mason-capability-edges.yml
-  title: ''
+  title: Mason Business Capability Map
   type: CapabilityMap
   url: capabilities/mason-capability-edges.yml
 - group: other
@@ -308,7 +379,7 @@ modified: '2026-07-20'
 name: Mason
 nav: Providers
 network: true
-overview: 'Mason publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Create Image API, Images API, and 5 more. Tagged areas include Company, E-Commerce, Commerce, Artificial Intelligence, and Agents.
+overview: 'Mason publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Apps API, Create Image API, Images API, and 5 more. Tagged areas include Company, E-Commerce, Commerce, Artificial Intelligence, and Agents.
 
 
   The Mason catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -322,7 +393,7 @@ plans:
 - name: Mason Price Estimates
   plan_count: 0
   slug: mason-price-estimates
-random_paper: 10
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -343,14 +414,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.8
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.49
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -358,25 +429,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.16
+    base: 55.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.78
+    uncapped: 58.13
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 37
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 53.8
-    developer_ergonomics: 54.2
+    contract_quality: 55.6
+    developer_ergonomics: 52.9
     discoverability: 78.6
     operational_transparency: 35.7
-  previous_composite: 57.8
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -392,9 +463,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

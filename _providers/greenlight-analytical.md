@@ -27,34 +27,50 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
-api_count: 0
-artifact_total: 1
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: Greenlight Analytical offers a platform for indoor agriculture analytics; the API is referenced in their Media page but no public documentation or base URL is provided.
+  name: Greenlight Analytical API
+  slug: greenlight-analytical-api
+artifact_total: 2
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://greenlightanalytical.com/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://greenlightanalytical.com/media/
 - group: other
   href: https://artifacts.apis.io/greenlight-analytical/hosts/greenlight-analytical-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/greenlight-analytical-hosts.yml
 - group: other
   href: https://artifacts.apis.io/greenlight-analytical/vendors/greenlight-analytical-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/greenlight-analytical-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/greenlight-analytical/security/greenlight-analytical-domain-security.yml
@@ -64,7 +80,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://forgeglobal.com/greenlight-analytical_stock/
+  url: https://greenlightanalytical.com
 coverage:
   checked: '2026-12-03'
   detail: The provider's website presents only HTML pages without any machine‑readable OpenAPI, AsyncAPI, GraphQL or other contract.
@@ -75,48 +91,43 @@ coverage:
   state: unreadable
 created: '2026-12-02'
 description: Greenlight Analytical provides advanced analytics and real-time monitoring solutions for indoor agriculture and cannabis production. Their platform offers chemical profiling of plants, enabling growers to optimize environmental conditions, inputs, and yields. By delivering actionable insights through easy-to-use tools, Greenlight Analytical helps producers increase crop quality, reduce waste, and improve revenue across vertical farming, precision agriculture, and bio-fuel production sectors.
+image: https://greenlightanalytical.com/wp-content/uploads/2023/12/GLA-forWP.jpg
 layout: provider
 modified: '2026-12-02'
 name: Greenlight Analytical
 nav: Providers
 network: true
-overview: Greenlight Analytical is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 12
+overview: Greenlight Analytical is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agriculture, Cannabis, Analytics, and Indoor Farming.
+random_paper: 8
 score:
   band: minimal
-  composite: 1.3
+  composite: 6.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.55
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 4.8
       weight: 0.15
-    base: 3.57
+    base: 7.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.31
+    uncapped: 6.05
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 20.0
+    artifact_dirs: 7
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.7
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 35.7
+    discoverability: 58.9
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
   previous_composite: 1.3
   provenance:
     mcp: unknown
@@ -125,9 +136,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -141,5 +152,10 @@ security:
 slug: greenlight-analytical
 tags:
 - Company
-website: https://forgeglobal.com/greenlight-analytical_stock/
+- Agriculture
+- Cannabis
+- Analytics
+- Indoor Farming
+- Software-as-a-Service
+website: https://greenlightanalytical.com
 ---

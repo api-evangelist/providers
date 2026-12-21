@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for the Zenoti beauty/wellness/fitness platform covering centers, appointments, guests, invoices and payments, memberships, packages, gift cards, classes, opportunities, employees, and webhoo
@@ -203,21 +207,21 @@ plans:
 - name: Zenoti Plans Pricing
   plan_count: 2
   slug: zenoti-plans-pricing
-random_paper: 21
+random_paper: 25
 score:
   band: developing
-  composite: 43.6
+  composite: 43.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.95
       facet: regulatory
       mean: 19.5
-      score: 25.0
+      score: 25.8
       weight: 0.15
     base: 42.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.55
+    uncapped: 43.67
   coverage:
     artifact_dirs: 20
     catalog_earned: 45.0
@@ -225,7 +229,7 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 40.4
     contract_governance: 4.5
@@ -233,7 +237,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 73.2
     operational_transparency: 45.2
-  previous_composite: 43.8
+  previous_composite: 43.6
   provenance:
     conformance: derived
     mcp: derived
@@ -242,9 +246,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -259,7 +263,7 @@ security:
 - kind: domain-security
   name: Zenoti Domain Security
   slug: zenoti-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Zenoti Vulnerability Disclosure
   slug: zenoti-vulnerability-disclosure

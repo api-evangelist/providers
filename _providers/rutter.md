@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 116
   human_in_the_loop: 0
@@ -391,7 +395,7 @@ common:
   url: finops/rutter-finops.yml
 - group: other
   href: https://artifacts.apis.io/rutter/capabilities/rutter-capability-edges.yml
-  title: ''
+  title: Rutter Business Capability Map
   type: CapabilityMap
   url: capabilities/rutter-capability-edges.yml
 - group: agent
@@ -429,6 +433,10 @@ common:
   title: ''
   type: Blog
   url: https://www.rutter.com/blog
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.rutter.com/integrations
 - group: other
   title: ''
   type: APIs
@@ -804,12 +812,12 @@ overview: 'Rutter publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The Rutter catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Rutter''s developer surface includes changelog, sandbox, authentication, documentation, pricing, engineering blog, signup flow, and 49 more developer resources.'
+  Rutter''s developer surface includes changelog, sandbox, authentication, documentation, pricing, engineering blog, signup flow, and 50 more developer resources.'
 plans:
 - name: Rutter Plans Pricing
   plan_count: 2
   slug: rutter-plans-pricing
-random_paper: 6
+random_paper: 38
 rate_limits:
 - limit_count: 2
   name: Rutter Rate Limits
@@ -856,10 +864,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.55
+      contribution: 0.54
       facet: regulatory
       mean: 19.5
-      score: 23.2
+      score: 23.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -867,9 +875,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.96
+    base: 62.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.81
+    uncapped: 62.82
   coverage:
     artifact_dirs: 47
     catalog_earned: 70.8
@@ -877,15 +885,15 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 35.6
-    contract_quality: 66.8
+    contract_quality: 66.9
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 81.0
-  previous_composite: 63.6
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -898,12 +906,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: fdx
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 23.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

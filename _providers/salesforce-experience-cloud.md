@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -929,11 +933,11 @@ common:
   url: finops/salesforce-experience-cloud-finops.yml
 - group: other
   href: https://artifacts.apis.io/salesforce-experience-cloud/capabilities/salesforce-experience-cloud-capability-edges.yml
-  title: ''
+  title: Salesforce Experience Cloud Business Capability Map
   type: CapabilityMap
   url: capabilities/salesforce-experience-cloud-capability-edges.yml
 - group: other
-  title: ''
+  title: Salesforce
   type: ParentCompany
   url: https://apis.io/providers/salesforce/
 - group: agent
@@ -962,107 +966,107 @@ common:
   url: https://www.postman.com/kinlaneapi/salesforce-experience-cloud/overview
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-account-contact-case-onboarding-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Account Contact Case Onboarding
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-account-contact-case-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-branding-set-revise-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Branding Set Revision
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-branding-set-revise-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-case-escalation-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Case Escalation
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-case-escalation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-cms-content-publish-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud CMS Content Publish
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-cms-content-publish-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-cms-content-revise-republish-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud CMS Content Revise and Republish
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-cms-content-revise-republish-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-contact-case-intake-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Contact and Case Intake
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-contact-case-intake-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-favorite-lifecycle-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Favorite Lifecycle
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-favorite-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-feed-element-moderation-delete-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Feed Element Moderation Delete
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-feed-element-moderation-delete-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-feed-post-comment-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Feed Post and Comment
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-feed-post-comment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-feed-post-like-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Feed Post and Like
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-feed-post-like-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-graphql-query-rest-update-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud GraphQL Query and REST Update
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-graphql-query-rest-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-headless-content-delivery-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Headless Content Delivery
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-headless-content-delivery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-member-reputation-lookup-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Member Reputation Lookup
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-member-reputation-lookup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-object-listview-explore-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Object List View Exploration
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-object-listview-explore-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-site-provision-publish-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Site Provision and Publish
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-site-provision-publish-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-site-theme-activate-publish-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Site Theme Activate and Publish
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-site-theme-activate-publish-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-site-update-publish-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Site Update and Publish
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-site-update-publish-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-sobject-record-lifecycle-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud sObject Record Lifecycle
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-sobject-record-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-soql-query-update-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud SOQL Query and Update
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-soql-query-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-topic-upsert-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud Topic Upsert
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-topic-upsert-workflow.yml
 - group: design
   href: https://artifacts.apis.io/salesforce-experience-cloud/arazzo/salesforce-experience-cloud-ui-record-lifecycle-workflow.yml
-  title: ''
+  title: Salesforce Experience Cloud UI API Record Lifecycle
   type: Arazzo
   url: arazzo/salesforce-experience-cloud-ui-record-lifecycle-workflow.yml
 - group: company
@@ -1754,7 +1758,7 @@ plans:
 - name: Salesforce Experience Cloud Price Estimates
   plan_count: 0
   slug: salesforce-experience-cloud-price-estimates
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Salesforce Experience Cloud Rate Limits
@@ -1790,14 +1794,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.0
+  composite: 70.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 3.79
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 40.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1807,9 +1811,9 @@ score:
       weight: 0.1
     base: 67.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.95
+    uncapped: 70.13
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 47
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -1823,7 +1827,7 @@ score:
     developer_ergonomics: 76.7
     discoverability: 71.7
     operational_transparency: 40.5
-  previous_composite: 69.9
+  previous_composite: 70.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1838,9 +1842,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 40.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.9
-  scored_at: '2026-12-12'
+  score: 60.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 117
   human_in_the_loop: 6
@@ -1234,6 +1238,32 @@ apis:
   baseurl_source: declared
   description: The Trading API from Coinbase, for trading.
   name: Coinbase Trading API
+  phrasing_intents:
+  - id: getPrivateBuy
+    intent: Place a derivatives order
+    question: How do I buy a perpetual or option contract?
+  - id: getPrivateCancel
+    intent: Cancel an order
+    question: How do I cancel one open order?
+  - id: getPrivateCancelAll
+    intent: Cancel all open orders
+    question: How do I clear every open order at once?
+  - id: getPrivateCancelAllByCurrency
+    intent: Cancel all orders in a currency
+    question: How do I cancel every open order in a currency?
+  - id: getPrivateCancelAllByCurrencyPair
+    intent: Cancel all orders for a currency pair
+    question: How do I clear every open order on one currency pair at once?
+  - id: getPrivateCancelAllByInstrument
+    intent: Cancel all orders for one instrument
+    question: Can I wipe out all open orders on a single futures contract in one call?
+  - id: getPrivateCancelAllByKindOrType
+    intent: Cancel all orders across currencies by kind or type
+    question: Can I cancel every limit order across all my currencies at once?
+  - id: getPrivateCancelByLabel
+    intent: Cancel all orders with a label
+    question: How do I cancel every order with a specific label?
+  phrasing_ops: 32
   slug: coinbase-trading-api
 - baseURL: https://api.prime.coinbase.com/
   baseurl_source: declared
@@ -1616,7 +1646,7 @@ common:
   url: finops/coinbase-finops.yml
 - group: other
   href: https://artifacts.apis.io/coinbase/capabilities/coinbase-capability-edges.yml
-  title: ''
+  title: Coinbase Business Capability Map
   type: CapabilityMap
   url: capabilities/coinbase-capability-edges.yml
 - group: build
@@ -1749,19 +1779,19 @@ common:
   type: DataProcessing
   url: privacy/coinbase-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/coinbase/agentic-wallet-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/coinbase/agents
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.coinbase.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://coinbase.com/.well-known/agent-skills/index.json
 created: '2026-03-20'
@@ -2111,7 +2141,7 @@ plans:
 - name: Coinbase Plans Pricing
   plan_count: 11
   slug: coinbase-plans-pricing
-random_paper: 24
+random_paper: 36
 rate_limits:
 - limit_count: 4
   name: Coinbase Rate Limits
@@ -2159,40 +2189,40 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.8
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.57
+      contribution: 2.74
       facet: regulatory
       mean: 19.5
-      score: 36.6
+      score: 37.8
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
-    base: 57.05
+    base: 57.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.8
+    uncapped: 60.25
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 48
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.9
+  delta: -2.6
   facets:
     access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 74.5
+    contract_quality: 74.7
     developer_ergonomics: 79.5
     discoverability: 71.7
     operational_transparency: 42.9
-  previous_composite: 54.9
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2208,13 +2238,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 36.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/coinbase/coinbase-2026-06-20T174726.png
 security:
 - kind: authentication

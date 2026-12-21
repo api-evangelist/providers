@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -28,26 +28,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: verified
-    operation_distinctiveness: distinct
+    openapi_examples: partial
+    operation_distinctiveness: mostly
     oss_agent_tooling: na
-    pagination_ratio: na
+    oss_license_coverage: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-12-12'
+  score: 29.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 10
   slug: soax-agentic-access
   summary_line: 10 operations · 2 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://partner.api.soax.com
   baseurl_source: spec
@@ -82,7 +86,28 @@ apis:
   description: Search engine result page extraction
   name: SOAX SERP Data API
   slug: soax-serp-data-api
-artifact_total: 38
+- description: The Account API from SOAX, for account.
+  name: SOAX Account API
+  slug: soax-account-api
+- description: The Analytics API from SOAX, for analytics.
+  name: SOAX Analytics API
+  slug: soax-analytics-api
+- description: The API Keys API from SOAX, for api keys.
+  name: SOAX API Keys API
+  slug: soax-api-keys-api
+- description: The Firewall API from SOAX, for firewall.
+  name: SOAX Firewall API
+  slug: soax-firewall-api
+- description: The Locations API from SOAX, for locations.
+  name: SOAX Locations API
+  slug: soax-locations-api
+- description: The Packages API from SOAX, for packages.
+  name: SOAX Packages API
+  slug: soax-packages-api
+- description: The Stateful Sessions API from SOAX, for stateful sessions.
+  name: SOAX Stateful Sessions API
+  slug: soax-stateful-sessions-api
+artifact_total: 51
 collections:
 - collection_type: open
   name: SOAX Proxy Management Ecommerce Data API
@@ -275,6 +300,10 @@ common:
   title: ''
   type: Examples
   url: examples/soax-fetch-content-example.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://soax.com/integrations
 - group: other
   href: https://artifacts.apis.io/soax/compliance/soax-compliance.yml
   title: ''
@@ -296,6 +325,9 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/soax.png
 json_schemas:
+- name: UsageLogRequest
+  property_count: 13
+  slug: soax-app-interfaces-api-schemas-v1-analytics-usage-log-request
 - name: CarriersResponse
   property_count: 1
   slug: soax-carriers-response
@@ -323,6 +355,18 @@ json_schemas:
 - name: IspsResponse
   property_count: 1
   slug: soax-isps-response
+- name: PackageCreateRequest
+  property_count: 22
+  slug: soax-package-create-request
+- name: PackageDetailResponse
+  property_count: 33
+  slug: soax-package-detail-response
+- name: PackageUpdateRequest
+  property_count: 22
+  slug: soax-package-update-request
+- name: PackageWriteResponse
+  property_count: 32
+  slug: soax-package-write-response
 - name: RegionsResponse
   property_count: 1
   slug: soax-regions-response
@@ -332,6 +376,9 @@ json_schemas:
 - name: SerpResponse
   property_count: 5
   slug: soax-serp-response
+- name: StatefulSessionResponse
+  property_count: 20
+  slug: soax-stateful-session-response
 - name: UpdateIpRequest
   property_count: 0
   slug: soax-update-ip-request
@@ -349,13 +396,13 @@ modified: '2026-05-19'
 name: SOAX
 nav: Providers
 network: true
-overview: 'SOAX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Web Data API, Ecommerce Data API, Geo Targeting API, and 2 more. Tagged areas include Proxy, Web Scraping, Residential Proxies, Mobile Proxies, and Datacenter Proxies.
+overview: 'SOAX publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Web Data API, Ecommerce Data API, Geo Targeting API, and 9 more. Tagged areas include Proxy, Web Scraping, Residential Proxies, Mobile Proxies, and Datacenter Proxies.
 
 
   The SOAX catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SOAX''s developer surface includes support, getting-started guide, API reference, authentication, documentation, pricing, engineering blog, and 31 more developer resources.'
+  SOAX''s developer surface includes support, getting-started guide, API reference, authentication, documentation, pricing, engineering blog, and 32 more developer resources.'
 plans:
 - name: SOAX Plans Pricing
   plan_count: 6
@@ -363,7 +410,7 @@ plans:
 - name: SOAX Price Estimates
   plan_count: 0
   slug: soax-price-estimates
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: SOAX Rate Limits
@@ -394,14 +441,14 @@ rules:
   slug: soax-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 56.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.07
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 28.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -409,33 +456,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.57
+    base: 55.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.01
+    uncapped: 56.86
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.3
+  delta: -0.1
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 72.0
+    contract_quality: 71.7
     developer_ergonomics: 45.9
     discoverability: 75.0
     operational_transparency: 16.7
-  previous_composite: 44.7
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 41.7
       derived: 0
       marker_coverage: 0.0
-      total: 5
+      total: 12
     mcp: derived
     skills: derived
   regulatory:
@@ -443,10 +490,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 28.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -12,11 +12,11 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Cisco Silicon One
   type: Product
   url: https://www.cisco.com/site/us/en/products/networking/silicon-one/index.html
 - group: other
-  title: ''
+  title: Cisco Announces Intent to Acquire Leaba Semiconductor
   type: Acquisition
   url: https://blogs.cisco.com/news/networking-semiconductors-news
 created: '2026-07-17'
@@ -29,7 +29,7 @@ name: Leaba Semiconductor
 nav: Providers
 network: true
 overview: Leaba Semiconductor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Networking, Silicon, and ASIC.
-random_paper: 21
+random_paper: 33
 screenshot: https://apis.io/screenshots/leaba-semiconductor/leaba-semiconductor-2026-07-25T224709.png
 slug: leaba-semiconductor
 tags:

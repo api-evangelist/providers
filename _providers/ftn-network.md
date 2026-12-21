@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -26,29 +27,38 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Paid REST/JSON sports-data API providing real-time and historical data and charting for NFL, NBA, MLB, NHL, PGA, CFB, and CBB, sold across CSV, mid-tier API, and enterprise white-label plans. Access i
   name: FTN Sports Data API
   slug: ftn-sports-data-api
-artifact_total: 1
+artifact_total: 2
 common:
+- group: auth
+  href: https://artifacts.apis.io/ftn-network/security/ftn-network-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/ftn-network-domain-security.yml
 - group: company
   title: ''
   type: Blog
@@ -80,8 +90,8 @@ network: true
 overview: 'FTN Network is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports Data, Fantasy Sports, Sports Betting, and Analytics.
 
 
-  FTN Network''s developer surface includes engineering blog, pricing, and 3 more developer resources.'
-random_paper: 3
+  FTN Network''s developer surface includes engineering blog, pricing, and 4 more developer resources.'
+random_paper: 31
 score:
   band: minimal
   composite: 5.6
@@ -97,7 +107,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 5.61
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 5
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -118,12 +128,6 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 5.6
   provenance: null
   regulatory:
@@ -132,14 +136,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/ftn-network/ftn-network-2026-10-11T185730.png
+security:
+- kind: domain-security
+  name: FTN Network Domain Security
+  slug: ftn-network-domain-security
+  summary_line: TLSv1.3 · DMARC
 slug: ftn-network
 tags:
 - Company

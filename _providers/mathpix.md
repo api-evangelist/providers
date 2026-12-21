@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -313,7 +317,7 @@ common:
   url: security/mathpix-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/mathpix/capabilities/mathpix-capability-edges.yml
-  title: ''
+  title: Mathpix Business Capability Map
   type: CapabilityMap
   url: capabilities/mathpix-capability-edges.yml
 - group: company
@@ -352,113 +356,113 @@ common:
   type: GitHub
   url: https://github.com/Mathpix
 - group: start
-  title: ''
+  title: Mathpix Developer Documentation
   type: Portal
   url: https://docs.mathpix.com
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://docs.mathpix.com/reference/introduction
 - group: docs
-  title: ''
+  title: Authentication Guide
   type: Documentation
   url: https://docs.mathpix.com/guides/authentication
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://mathpix.com/pricing
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://accounts.mathpix.com/signup
 - group: start
-  title: ''
+  title: Console Login
   type: Login
   url: https://accounts.mathpix.com/login
 - group: start
-  title: ''
+  title: Mathpix Console
   type: Console
   url: https://console.mathpix.com
 - group: company
-  title: ''
+  title: Mathpix Blog
   type: Blog
   url: https://mathpix.com/blog
 - group: operate
-  title: ''
+  title: Support Email
   type: Support
   url: mailto:support@mathpix.com
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://mathpix.com/privacy
 - group: build
-  title: ''
+  title: Python SDK (mpxpy)
   type: SDKs
   url: https://github.com/Mathpix/mpxpy
 - group: build
-  title: ''
+  title: iOS Client
   type: SDKs
   url: https://github.com/Mathpix/ios-client
 - group: build
-  title: ''
+  title: Mathpix CLI (mpx)
   type: CLI
   url: https://github.com/Mathpix/mpx-cli
 - group: build
-  title: ''
+  title: API Examples
   type: Examples
   url: https://github.com/Mathpix/api-examples
 - group: build
-  title: ''
+  title: mathpix-markdown-it (Markdown + LaTeX renderer)
   type: Tools
   url: https://github.com/Mathpix/mathpix-markdown-it
 - group: build
-  title: ''
+  title: VS Code Extension for Mathpix Markdown
   type: Tools
   url: https://github.com/Mathpix/vscode-mathpix-markdown
 - group: build
-  title: ''
+  title: PDF Accessibility Toolkit (WCAG 2.1 AA)
   type: Tools
   url: https://github.com/Mathpix/PDF_Accessibility
 - group: other
-  title: ''
+  title: Snip (collaborative MMD editor)
   type: Application
   url: https://snip.mathpix.com
 - group: other
-  title: ''
+  title: Snipping Tool (desktop)
   type: Application
   url: https://snip.mathpix.com/download
 - group: other
-  title: ''
+  title: Chrome Extension
   type: Application
   url: https://chromewebstore.google.com/detail/mathpix-snipping-tool/
 - group: commercial
   href: https://artifacts.apis.io/mathpix/plans/mathpix-plans-pricing.yml
-  title: ''
+  title: API Commons Plans
   type: Plans
   url: plans/mathpix-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/mathpix/rate-limits/mathpix-rate-limits.yml
-  title: ''
+  title: API Commons Rate Limits
   type: RateLimits
   url: rate-limits/mathpix-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/mathpix/finops/mathpix-finops.yml
-  title: ''
+  title: FinOps / FOCUS Alignment
   type: FinOps
   url: finops/mathpix-finops.yml
 - group: design
   href: https://artifacts.apis.io/mathpix/vocabulary/mathpix-vocabulary.yml
-  title: ''
+  title: Mathpix Vocabulary
   type: Vocabulary
   url: vocabulary/mathpix-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/mathpix/rules/mathpix-rules.yml
-  title: ''
+  title: Mathpix Spectral Ruleset
   type: SpectralRules
   url: rules/mathpix-rules.yml
 - group: design
   href: https://artifacts.apis.io/mathpix/json-ld/mathpix-context.jsonld
-  title: ''
+  title: Mathpix JSON-LD Context
   type: JSONLD
   url: json-ld/mathpix-context.jsonld
 - group: other
@@ -536,7 +540,7 @@ plans:
 - name: Mathpix Price Estimates
   plan_count: 0
   slug: mathpix-price-estimates
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 7
   name: Mathpix Rate Limits
@@ -567,14 +571,14 @@ rules:
   slug: mathpix-rules
 score:
   band: strong
-  composite: 65.0
+  composite: 65.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.1
+      contribution: 2.19
       facet: regulatory
       mean: 15.1
-      score: 29.1
+      score: 29.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -584,7 +588,7 @@ score:
       weight: 0.1
     base: 63.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.03
+    uncapped: 65.12
   coverage:
     artifact_dirs: 41
     catalog_earned: 76.0
@@ -592,7 +596,7 @@ score:
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.3
+  delta: 0.1
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
@@ -600,7 +604,7 @@ score:
     developer_ergonomics: 75.0
     discoverability: 62.5
     operational_transparency: 42.9
-  previous_composite: 51.7
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -616,10 +620,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 29.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 17.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Prophaze provides an AI‑powered application security platform with APIs for API discovery, security scoring and reporting.
@@ -124,7 +128,7 @@ overview: 'prophaze is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
 
   prophaze''s developer surface includes changelog, getting-started guide, documentation, and 9 more developer resources.'
-random_paper: 5
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -140,18 +144,18 @@ rules:
   slug: prophaze-rules
 score:
   band: emerging
-  composite: 15.8
+  composite: 16.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.59
+      contribution: -1.15
       facet: regulatory
       mean: 15.1
-      score: 4.5
+      score: 7.4
       weight: 0.15
     base: 17.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.83
+    uncapped: 16.27
   coverage:
     artifact_dirs: 14
     catalog_earned: 35.8
@@ -159,7 +163,7 @@ score:
     catalog_gap: 79.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.5
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -173,7 +177,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.9
+  previous_composite: 15.8
   provenance:
     conformance: derived
     contracts:
@@ -187,9 +191,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -200,7 +204,7 @@ security:
 - kind: domain-security
   name: prophaze Domain Security
   slug: prophaze-domain-security
-  summary_line: DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: prophaze
 tags:
 - Company

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 4
@@ -487,7 +491,7 @@ apis:
     question: Can I change the time or description of an incident timeline event?
   phrasing_ops: 1
   slug: amazon-incident-manager-update-timeline-event-api
-artifact_total: 574
+artifact_total: 578
 collections:
 - collection_type: postman
   name: AWS Systems Manager Incident Manager CreateReplicationSet API
@@ -769,7 +773,7 @@ common:
   url: finops/amazon-incident-manager-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-incident-manager/capabilities/amazon-incident-manager-capability-edges.yml
-  title: ''
+  title: Amazon Incident Manager Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-incident-manager-capability-edges.yml
 - group: build
@@ -864,6 +868,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-incident-manager-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-incident-manager/terms/amazon-incident-manager-terms-of-service.yml
   title: ''
@@ -1265,6 +1273,15 @@ finops:
   slug: amazon-incident-manager-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-incident-manager.png
+integrations:
+- description: Trigger incident response plans automatically from CloudWatch alarms.
+  name: Amazon CloudWatch
+- description: Run automation runbooks as part of incident response workflows.
+  name: AWS Systems Manager Automation
+- description: Integrate with PagerDuty for on-call management and notification.
+  name: PagerDuty
+- description: Receive incident notifications and updates in Slack or Microsoft Teams.
+  name: AWS Chatbot
 json_schemas:
 - name: AcceptPageRequest
   property_count: 6
@@ -2321,7 +2338,7 @@ overview: 'Amazon Incident Manager is listed with 34 APIs on the [APIs.io](https
   The Amazon Incident Manager catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Incident Manager''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, developer console, and 44 more developer resources.'
+  Amazon Incident Manager''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, developer console, and 45 more developer resources.'
 plans:
 - name: Amazon Incident Manager Plans Pricing
   plan_count: 8
@@ -2329,7 +2346,7 @@ plans:
 - name: Amazon Incident Manager Price Estimates
   plan_count: 0
   slug: amazon-incident-manager-price-estimates
-random_paper: 17
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Amazon Incident Manager Rate Limits
@@ -2372,14 +2389,14 @@ rules:
   slug: amazon-incident-manager-spectral-rules
 score:
   band: exemplar
-  composite: 74.0
+  composite: 74.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2389,7 +2406,7 @@ score:
       weight: 0.1
     base: 71.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.04
+    uncapped: 74.25
   coverage:
     artifact_dirs: 45
     catalog_earned: 82.0
@@ -2405,7 +2422,7 @@ score:
     developer_ergonomics: 70.9
     discoverability: 82.1
     operational_transparency: 42.9
-  previous_composite: 73.8
+  previous_composite: 74.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2420,9 +2437,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

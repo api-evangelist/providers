@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -243,7 +247,7 @@ common:
   url: https://go.charmhealth.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/charmhealth/capabilities/charmhealth-capability-edges.yml
-  title: ''
+  title: CharmHealth Business Capability Map
   type: CapabilityMap
   url: capabilities/charmhealth-capability-edges.yml
 - group: build
@@ -414,7 +418,7 @@ plans:
 - name: CharmHealth Plans Pricing
   plan_count: 3
   slug: charmhealth-plans-pricing
-random_paper: 5
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: CharmHealth Rate Limits
@@ -442,14 +446,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.81
+      contribution: 3.85
       facet: regulatory
       mean: 12.1
-      score: 37.5
+      score: 37.8
       weight: 0.15
     base: 35.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.77
+    uncapped: 39.81
   coverage:
     artifact_dirs: 26
     catalog_earned: 51.3
@@ -478,9 +482,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 37.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

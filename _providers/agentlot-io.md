@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://agentlot.io
@@ -54,7 +58,7 @@ artifact_total: 3
 common:
 - group: other
   href: https://artifacts.apis.io/agentlot-io/capabilities/agentlot-io-capability-edges.yml
-  title: ''
+  title: AgentLot Business Capability Map
   type: CapabilityMap
   url: capabilities/agentlot-io-capability-edges.yml
 - group: design
@@ -131,14 +135,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.59
+      contribution: -1.62
       facet: regulatory
       mean: 15.1
-      score: 4.5
+      score: 4.3
       weight: 0.15
     base: 13.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.42
+    uncapped: 11.39
   coverage:
     artifact_dirs: 13
     catalog_earned: 42.8
@@ -174,9 +178,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

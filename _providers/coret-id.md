@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API (v1) that lets AI agents create, read, update and delete mind maps and their nodes programmatically, authenticated with workspace-scoped Bearer API keys (crt_live_ for production, crt_test_ f
@@ -166,6 +170,14 @@ common:
   title: ''
   type: Documentation
   url: https://coret.id/api/v1/SKILL.md
+- group: build
+  title: ''
+  type: Integrations
+  url: https://coret.id/integrations/ai
+- group: other
+  title: ''
+  type: Features
+  url: https://coret.id/fitur
 - group: commercial
   title: ''
   type: Pricing
@@ -237,12 +249,12 @@ network: true
 overview: 'coret.id is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mind Mapping, Collaboration, Productivity, and AI Agents.
 
 
-  coret.id''s developer surface includes changelog, sandbox, authentication, documentation, pricing, signup flow, and 29 more developer resources.'
+  coret.id''s developer surface includes changelog, sandbox, authentication, documentation, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: coret.id Plans Pricing
   plan_count: 4
   slug: coret-id-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 6
   name: coret.id Rate Limits
@@ -254,18 +266,18 @@ scopes:
   summary_line: 10 scopes
 score:
   band: developing
-  composite: 39.5
+  composite: 39.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     base: 37.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.54
+    uncapped: 39.64
   coverage:
     artifact_dirs: 23
     catalog_earned: 61.0
@@ -273,7 +285,7 @@ score:
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.1
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
@@ -294,7 +306,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.6
+  previous_composite: 39.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -303,9 +315,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

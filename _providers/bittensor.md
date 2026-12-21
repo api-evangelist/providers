@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 11.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 0
@@ -173,21 +177,21 @@ overview: 'Bittensor is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Bittensor''s developer surface includes documentation, getting-started guide, API reference, engineering blog, CLI, authentication, and 16 more developer resources.'
-random_paper: 6
+random_paper: 26
 score:
   band: emerging
-  composite: 21.6
+  composite: 21.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.53
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 11.6
       weight: 0.15
     base: 22.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.56
+    uncapped: 21.8
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -203,7 +207,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 21.4
+  previous_composite: 21.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -214,9 +218,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

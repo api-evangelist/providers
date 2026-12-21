@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,41 +66,104 @@ apis:
   conformant_ops: 1
   description: Indicator definitions and time series
   name: Suggix Indicators API
+  phrasing_intents:
+  - id: listIndicators
+    intent: List economic indicators
+    question: Which economic indicators are available?
+  - id: getIndicator
+    intent: Get an indicator definition
+    question: What does a particular indicator measure?
+  - id: getIndicatorSeries
+    intent: Get a time series for an indicator
+    question: What are the values of an indicator over time?
+  - id: exportIndicatorXlsx
+    intent: Download an indicator as Excel
+    question: Can I export an indicator's data as an Excel file?
+  - id: exportIndicatorCsv
+    intent: Download an indicator as CSV
+    question: Can I export an indicator's data as a CSV file?
+  phrasing_ops: 5
   slug: suggix-indicators-api
 - baseURL: https://statorigin.org/api/v1
   baseurl_source: spec
   conformant_ops: 2
   description: ISIC Rev.4 classification
   name: Suggix Industries API
+  phrasing_intents:
+  - id: listIndustries
+    intent: List ISIC industry sections and divisions
+    question: What ISIC Rev.4 sections and divisions are available?
+  - id: getIndustry
+    intent: Get an industry's coverage and sources
+    question: Which indicators and sources cover a given industry?
+  - id: exportIndustryXlsx
+    intent: Download an industry's data as Excel
+    question: Can I download an industry's data as an Excel file with provenance?
+  - id: exportIndustryCsv
+    intent: Download an industry's data as CSV
+    question: Can I export an industry's data as a CSV with provenance?
+  phrasing_ops: 4
   slug: suggix-industries-api
 - baseURL: https://statorigin.org/api/v1
   baseurl_source: spec
   conformant_ops: 1
   description: Countries and supranational groupings
   name: Suggix Regions API
+  phrasing_intents:
+  - id: listRegions
+    intent: List regions
+    question: Which regions are available in StatOrigin?
+  - id: exportRegionXlsx
+    intent: Export one region as Excel
+    question: Can I download a geography's data as an Excel file with provenance?
+  - id: exportRegionCsv
+    intent: Export one region as CSV
+    question: Can I download a geography's data as a CSV with provenance?
+  phrasing_ops: 3
   slug: suggix-regions-api
 - baseURL: https://statorigin.org/api/v1
   baseurl_source: spec
   description: Full-text search
   name: Suggix Search API
+  phrasing_intents:
+  - id: search
+    intent: Search indicators and source quotes
+    question: How do I find an economic indicator by name?
+  phrasing_ops: 1
   slug: suggix-search-api
 - baseURL: https://statorigin.org/api/v1
   baseurl_source: spec
   conformant_ops: 2
   description: Publishing organisations and their documents
   name: Suggix Sources API
+  phrasing_intents:
+  - id: listSources
+    intent: List source organisations
+    question: Which organisations publish data sources on StatOrigin?
+  - id: getSource
+    intent: Get one source organisation
+    question: What does a single source organisation record include?
+  phrasing_ops: 2
   slug: suggix-sources-api
 - baseURL: https://statorigin.org/api/v1
   baseurl_source: spec
   conformant_ops: 2
   description: Data points with full provenance
   name: Suggix Statistics API
+  phrasing_intents:
+  - id: queryStatistics
+    intent: Query published statistics with provenance
+    question: What was the GDP growth rate for the EU in 2022?
+  - id: getStatistic
+    intent: Get one data point with its sources
+    question: What does a single data point include, and which sources disagree with it?
+  phrasing_ops: 2
   slug: suggix-statistics-api
 artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/suggix/capabilities/suggix-capability-edges.yml
-  title: ''
+  title: Suggix Business Capability Map
   type: CapabilityMap
   url: capabilities/suggix-capability-edges.yml
 - group: agent
@@ -256,7 +323,7 @@ finops:
 - has_sources: true
   method: derived
   name: Suggix Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: suggix-finops
   template: false
@@ -282,7 +349,7 @@ plans:
 - name: Suggix Plans Pricing
   plan_count: 4
   slug: suggix-plans-pricing
-random_paper: 19
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -298,26 +365,26 @@ rules:
   slug: suggix-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 44.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.53
+    uncapped: 44.71
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
@@ -325,7 +392,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 64.3
     operational_transparency: 19.0
-  previous_composite: 44.8
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -339,9 +406,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -356,7 +423,7 @@ security:
 - kind: domain-security
   name: Suggix Domain Security
   slug: suggix-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: suggix
 tags:
 - Software-as-a-Service

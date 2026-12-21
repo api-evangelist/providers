@@ -13,35 +13,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-21'
+  score: 44.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -91,7 +99,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/majesco/capabilities/majesco-capability-edges.yml
-  title: ''
+  title: Majesco Business Capability Map
   type: CapabilityMap
   url: capabilities/majesco-capability-edges.yml
 - group: commercial
@@ -149,11 +157,11 @@ common:
 - group: docs
   title: ''
   type: JSONSchema
-  url: https://artifacts.apis.io/majesco/json-schema/majesco-policy-schema.json
+  url: https://raw.githubusercontent.com/api-evangelist/majesco/refs/heads/main/json-schema/majesco-policy-schema.json
 - group: design
   title: ''
   type: JSONLDContext
-  url: https://artifacts.apis.io/majesco/json-ld/majesco-context.jsonld
+  url: https://raw.githubusercontent.com/api-evangelist/majesco/refs/heads/main/json-ld/majesco-context.jsonld
 - group: agent
   href: https://artifacts.apis.io/majesco/llms/majesco-llms.txt
   title: ''
@@ -181,7 +189,7 @@ common:
   url: security/majesco-trust-center.yml
 - group: design
   href: https://artifacts.apis.io/majesco/json-ld/majesco-ai-schema.jsonld
-  title: ''
+  title: schema.org SoftwareApplication (Majesco-published ai-schema.json)
   type: JSONLDContext
   url: json-ld/majesco-ai-schema.jsonld
 - group: commercial
@@ -218,11 +226,11 @@ coverage:
 created: '2026-05-04'
 description: Majesco is a global provider of cloud-native insurance software for Property & Casualty and Life, Annuity & Health carriers, serving 130+ insurers worldwide from its Morristown, New Jersey headquarters. Founded in 1989, it unifies Policy, Billing and Claims administration on a single platform alongside digital engagement, distribution, analytics and risk & compliance products, with GenAI (Majesco Copilot) and agentic AI embedded across the core suites. Its ClaimVantage line covers L&H claims, disability and absence management. Majesco sells API Management (APIM) as a component of those suites rather than as a public developer program, so its API surface is provisioned per carrier tenant and is not publicly documented.
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Majesco Finops
-  primary_unit: request
-  service_category: API
+  primary_unit: ''
+  service_category: ''
   slug: majesco-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/majesco.png
@@ -244,7 +252,7 @@ modified: '2026-09-17'
 name: Majesco
 nav: Providers
 network: true
-overview: 'Majesco publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Claims API, Distribution API, and 1 more. Tagged areas include Insurance, Insurtech, Policy Administration, Claims, and Billing.
+overview: 'Majesco publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Billing API, Claims API, Distribution API, and 1 more. Tagged areas include Insurance, Insurtech, Policy Administration, Claims, and Billing.
 
 
   The Majesco catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -255,7 +263,7 @@ plans:
 - name: Majesco Plans Pricing
   plan_count: 0
   slug: majesco-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Majesco Rate Limits
@@ -279,14 +287,14 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 41.9
+  composite: 43.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.39
+      contribution: 2.72
       facet: regulatory
       mean: 16.6
-      score: 32.5
+      score: 34.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -294,25 +302,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.18
+    base: 41.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.86
+    uncapped: 43.84
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 56.7
     catalog_earned_first_party: 0.0
     catalog_gap: 58.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 25.5
     contract_governance: 28.0
-    contract_quality: 59.7
-    developer_ergonomics: 38.1
+    contract_quality: 67.0
+    developer_ergonomics: 37.2
     discoverability: 73.2
     operational_transparency: 14.3
-  previous_composite: 41.9
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -323,12 +331,18 @@ score:
       total: 4
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 32.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 34.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

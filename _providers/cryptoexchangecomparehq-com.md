@@ -38,7 +38,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/cryptoexchangecomparehq-com/capabilities/cryptoexchangecomparehq-com-capability-edges.yml
-  title: ''
+  title: Crypto Exchange Compare HQ Business Capability Map
   type: CapabilityMap
   url: capabilities/cryptoexchangecomparehq-com-capability-edges.yml
 - group: agent
@@ -164,7 +164,7 @@ overview: 'Crypto Exchange Compare HQ publishes 1 API contract, indexed on the [
 
 
   Crypto Exchange Compare HQ''s developer surface includes authentication, documentation, support, and 20 more developer resources.'
-random_paper: 4
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 94

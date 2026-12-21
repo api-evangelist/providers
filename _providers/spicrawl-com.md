@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.9
-  scored_at: '2026-12-12'
+  score: 56.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -198,7 +202,7 @@ artifact_total: 36
 common:
 - group: other
   href: https://artifacts.apis.io/spicrawl-com/capabilities/spicrawl-com-capability-edges.yml
-  title: ''
+  title: spicrawl-com Business Capability Map
   type: CapabilityMap
   url: capabilities/spicrawl-com-capability-edges.yml
 - group: agent
@@ -369,23 +373,23 @@ common:
   type: AIPreferences
   url: ai-preferences/spicrawl-com-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialspicrawl/docs2skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialspicrawl/change-monitor
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialspicrawl/price-tracker
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/officialspicrawl/agent-plugins
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://spicrawl.com/.well-known/agent-skills/index.json
 created: '2026-10-31'
@@ -466,7 +470,7 @@ plans:
 - name: spicrawl-com Plans Pricing
   plan_count: 1
   slug: spicrawl-com-plans-pricing
-random_paper: 1
+random_paper: 33
 rate_limits:
 - limit_count: 4
   name: spicrawl-com Rate Limits
@@ -491,24 +495,24 @@ scopes:
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 64.7
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.64
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 26.0
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 60.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.65
+    uncapped: 61.81
   coverage:
     artifact_dirs: 43
     catalog_earned: 82.8
@@ -516,7 +520,7 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: -2.9
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
@@ -530,7 +534,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.5
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -546,13 +550,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/spicrawl-com/spicrawl-com-2026-11-03T143634.png
 security:
 - kind: authentication

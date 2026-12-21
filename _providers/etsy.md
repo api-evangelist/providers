@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -778,7 +782,7 @@ common:
   url: https://docs.etsycorp.com/documentation/tutorials/quickstart
 - group: other
   href: https://artifacts.apis.io/etsy/capabilities/etsy-capability-edges.yml
-  title: ''
+  title: Etsy Business Capability Map
   type: CapabilityMap
   url: capabilities/etsy-capability-edges.yml
 - group: operate
@@ -824,92 +828,92 @@ common:
   url: https://www.postman.com/kinlaneapi/etsy/overview
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-clone-image-to-new-listing-workflow.yml
-  title: ''
+  title: Etsy Clone an Image to a New Listing
   type: Arazzo
   url: arazzo/etsy-clone-image-to-new-listing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-create-return-policy-and-listing-workflow.yml
-  title: ''
+  title: Etsy Create Return Policy and Listing
   type: Arazzo
   url: arazzo/etsy-create-return-policy-and-listing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-create-shipping-profile-and-listing-workflow.yml
-  title: ''
+  title: Etsy Create Shipping Profile and Listing
   type: Arazzo
   url: arazzo/etsy-create-shipping-profile-and-listing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-fulfill-receipt-workflow.yml
-  title: ''
+  title: Etsy Fulfill a Receipt
   type: Arazzo
   url: arazzo/etsy-fulfill-receipt-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-get-my-shop-listings-workflow.yml
-  title: ''
+  title: Etsy Get My Shop Listings
   type: Arazzo
   url: arazzo/etsy-get-my-shop-listings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-listing-reviews-workflow.yml
-  title: ''
+  title: Etsy Listing Reviews
   type: Arazzo
   url: arazzo/etsy-listing-reviews-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-listing-with-inventory-workflow.yml
-  title: ''
+  title: Etsy Listing with Inventory
   type: Arazzo
   url: arazzo/etsy-listing-with-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-organize-listing-into-section-workflow.yml
-  title: ''
+  title: Etsy Organize a Listing into a Section
   type: Arazzo
   url: arazzo/etsy-organize-listing-into-section-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-process-unshipped-orders-workflow.yml
-  title: ''
+  title: Etsy Process Unshipped Orders
   type: Arazzo
   url: arazzo/etsy-process-unshipped-orders-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-publish-physical-listing-workflow.yml
-  title: ''
+  title: Etsy Publish a Physical Listing
   type: Arazzo
   url: arazzo/etsy-publish-physical-listing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-receipt-listings-detail-workflow.yml
-  title: ''
+  title: Etsy Receipt Listings Detail
   type: Arazzo
   url: arazzo/etsy-receipt-listings-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-receipt-with-transactions-workflow.yml
-  title: ''
+  title: Etsy Receipt with Transactions
   type: Arazzo
   url: arazzo/etsy-receipt-with-transactions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-reprice-listing-inventory-workflow.yml
-  title: ''
+  title: Etsy Reprice Listing Inventory
   type: Arazzo
   url: arazzo/etsy-reprice-listing-inventory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-shop-reviews-overview-workflow.yml
-  title: ''
+  title: Etsy Shop Reviews Overview
   type: Arazzo
   url: arazzo/etsy-shop-reviews-overview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-shop-shipping-profiles-workflow.yml
-  title: ''
+  title: Etsy Shop Shipping Profiles
   type: Arazzo
   url: arazzo/etsy-shop-shipping-profiles-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-shop-transactions-report-workflow.yml
-  title: ''
+  title: Etsy Shop Transactions Report
   type: Arazzo
   url: arazzo/etsy-shop-transactions-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-update-shop-storefront-workflow.yml
-  title: ''
+  title: Etsy Update Shop Storefront
   type: Arazzo
   url: arazzo/etsy-update-shop-storefront-workflow.yml
 - group: design
   href: https://artifacts.apis.io/etsy/arazzo/etsy-user-shop-profile-workflow.yml
-  title: ''
+  title: Etsy User Shop Profile
   type: Arazzo
   url: arazzo/etsy-user-shop-profile-workflow.yml
 - group: company
@@ -1984,7 +1988,7 @@ plans:
 - name: Etsy Plans Pricing
   plan_count: 3
   slug: etsy-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Etsy Rate Limits
@@ -2036,10 +2040,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.57
+      contribution: 2.59
       facet: regulatory
       mean: 19.5
-      score: 36.6
+      score: 36.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -2049,7 +2053,7 @@ score:
       weight: 0.1
     base: 58.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.99
+    uncapped: 61.02
   coverage:
     artifact_dirs: 41
     catalog_earned: 76.0
@@ -2057,7 +2061,7 @@ score:
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.8
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
@@ -2065,7 +2069,7 @@ score:
     developer_ergonomics: 63.4
     discoverability: 75.0
     operational_transparency: 42.9
-  previous_composite: 53.2
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2081,10 +2085,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 36.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 36.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

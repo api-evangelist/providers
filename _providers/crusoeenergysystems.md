@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API Gateway exposing publicly available endpoints for Crusoe Cloud products.
@@ -194,7 +198,7 @@ finops:
 - has_sources: true
   method: derived
   name: Crusoeenergysystems Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: crusoeenergysystems-finops
   template: false
@@ -219,23 +223,23 @@ plans:
 - name: Crusoeenergysystems Plans Pricing
   plan_count: 17
   slug: crusoeenergysystems-plans-pricing
-random_paper: 27
+random_paper: 19
 score:
   band: developing
-  composite: 42.6
+  composite: 42.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.74
+      contribution: 0.89
       facet: regulatory
       mean: 15.1
-      score: 20.0
+      score: 21.0
       weight: 0.15
     base: 41.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.62
+    uncapped: 42.77
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -249,7 +253,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 88.3
     operational_transparency: 21.4
-  previous_composite: 42.4
+  previous_composite: 42.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -258,9 +262,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 53.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 18
 apis:
 - description: First-party remote Model Context Protocol server exposing 35 tools across Email, SMS, WhatsApp, Web Push, Mobile App and Architect — 28 read-only and 7 that create drafts for human review. Authenticat
@@ -375,6 +379,32 @@ apis:
   baseurl_source: declared
   description: The SMS API from Insider — 9 operation(s) for sms.
   name: Insider SMS API
+  phrasing_intents:
+  - id: resubscribeSmsUsers
+    intent: Resubscribe unreachable SMS users (v1)
+    question: How do I mark an unreachable phone number as reachable on SMS?
+  - id: unsubscribeSmsUsersFromDatabase
+    intent: Unsubscribe SMS users (v1)
+    question: How do I unsubscribe people from SMS with the v1 API?
+  - id: resubscribeSmsUsersV2
+    intent: Resubscribe SMS users (v2)
+    question: Can I resubscribe unreachable users on SMS with the v2 API?
+  - id: unsubscribeSmsUsersFromDatabaseV2
+    intent: Unsubscribe SMS users (v2)
+    question: How do I unsubscribe SMS users with the v2 API?
+  - id: getSmsCampaignAnalytics
+    intent: Get SMS campaign analytics
+    question: How do I see the analytics for one SMS campaign?
+  - id: getSmsCampaignList
+    intent: List SMS campaigns
+    question: Which SMS campaigns are active, test, passive, completed or stopped?
+  - id: getOverallSmsCampaignAnalytics
+    intent: Get overall SMS campaign analytics
+    question: What are the overall SMS campaign results for a time period?
+  - id: getTransactionalSmsAnalytics
+    intent: Get transactional SMS analytics
+    question: How do I see transactional SMS results for a time period?
+  phrasing_ops: 9
   slug: insider-sms-api
 - baseURL: https://unification.useinsider.com
   baseurl_source: declared
@@ -563,7 +593,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/insider/capabilities/insider-capability-edges.yml
-  title: ''
+  title: Insider Business Capability Map
   type: CapabilityMap
   url: capabilities/insider-capability-edges.yml
 - group: company
@@ -887,7 +917,7 @@ plans:
 - name: Insider Plans Pricing
   plan_count: 0
   slug: insider-plans-pricing
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 60
   name: Insider Rate Limits
@@ -912,14 +942,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 54.2
+  composite: 54.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.74
+      contribution: 1.58
       facet: regulatory
       mean: 20.4
-      score: 32.0
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -929,7 +959,7 @@ score:
       weight: 0.1
     base: 49.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.2
+    uncapped: 54.03
   coverage:
     artifact_dirs: 41
     catalog_earned: 56.5
@@ -937,7 +967,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.2
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
@@ -945,7 +975,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 80.0
     operational_transparency: 54.8
-  previous_composite: 54.5
+  previous_composite: 54.2
   provenance:
     conformance: first-party
     contracts:
@@ -964,9 +994,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 32.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -980,7 +1010,7 @@ security:
 - kind: domain-security
   name: Insider Domain Security
   slug: insider-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Insider Trust Center
   slug: insider-trust-center

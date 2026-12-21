@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 8.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The Canada Energy Regulator operates its own ArcGIS Online organization (portal neb-gis.maps.arcgis.com, organization id vNzamREXvX2WcX6d) and hosts 23 public feature services on it. This is the one g
@@ -115,7 +119,7 @@ common:
   type: Blog
   url: https://www.cer-rec.gc.ca/en/about/news-room/index.html
 - group: commercial
-  title: ''
+  title: Open Government Licence - Canada
   type: License
   url: https://open.canada.ca/en/open-government-licence-canada
 - group: auth
@@ -150,7 +154,7 @@ common:
   url: data-model/canada-energy-regulator-data-model.yml
 - group: design
   href: https://artifacts.apis.io/canada-energy-regulator/vocabulary/canada-energy-regulator-glossary.yml
-  title: ''
+  title: Canada Energy Regulator energy glossary (356 terms)
   type: Vocabulary
   url: vocabulary/canada-energy-regulator-glossary.yml
 - group: docs
@@ -196,21 +200,21 @@ overview: 'Canada Energy Regulator is listed with 3 APIs on the [APIs.io](https:
 
 
   Canada Energy Regulator''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 22 more developer resources.'
-random_paper: 25
+random_paper: 1
 score:
   band: thin
-  composite: 26.8
+  composite: 27.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 0.68
       facet: regulatory
       mean: 13.2
-      score: 15.6
+      score: 17.7
       weight: 0.15
     base: 26.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.79
+    uncapped: 27.11
   coverage:
     artifact_dirs: 19
     catalog_earned: 50.4
@@ -218,7 +222,7 @@ score:
     catalog_gap: 64.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 27.7
     contract_governance: 33.3
@@ -233,7 +237,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.0
+  previous_composite: 26.8
   provenance:
     conformance: first-party
   regulatory:
@@ -241,9 +245,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -258,7 +262,7 @@ security:
 - kind: domain-security
   name: Canada Energy Regulator Domain Security
   slug: canada-energy-regulator-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: canada-energy-regulator
 tags:
 - Energy

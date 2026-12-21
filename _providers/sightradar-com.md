@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-12-12'
+  score: 44.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 4
@@ -300,7 +304,7 @@ overview: 'SightRadar Face Recognition API publishes 1 API contract, indexed on 
 
 
   SightRadar Face Recognition API''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 27 more developer resources.'
-random_paper: 1
+random_paper: 29
 rate_limits:
 - limit_count: 3
   name: SightRadar Face Recognition API Rate Limits
@@ -320,31 +324,32 @@ rules:
   slug: sightradar-com-rules
 score:
   band: strong
-  composite: 62.3
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.48
+      contribution: 0.47
       facet: regulatory
       mean: 17.9
-      score: 21.1
+      score: 21.0
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 59.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.31
+    uncapped: 59.52
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -2.8
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -358,6 +363,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,12 +378,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 security:
 - kind: authentication
   name: SightRadar Face Recognition API Authentication

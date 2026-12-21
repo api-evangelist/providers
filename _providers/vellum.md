@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -239,7 +243,7 @@ common:
   url: finops/vellum-finops.yml
 - group: other
   href: https://artifacts.apis.io/vellum/capabilities/vellum-capability-edges.yml
-  title: ''
+  title: Vellum AI Business Capability Map
   type: CapabilityMap
   url: capabilities/vellum-capability-edges.yml
 - group: agent
@@ -306,127 +310,127 @@ common:
   type: LlmsText
   url: https://docs.vellum.ai/llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/vellum-assistant
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/threadkeeper
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/admin-copilot
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/runway-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/agent-hq
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/agent-wrapped
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/originkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/llm-cost-optimizer
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/vellum-board-game-rules
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/pr-manager
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/cofounder
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/meet-join
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/fitness-companion
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/reading-pal
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/writing-coach
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/SMS
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/natural
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/meeting-bot
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/octolens
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/tariff-estimator
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/battleship
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/vellum-client-qa
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/brex
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/kitchen-companion
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/tennis-companion
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/motion-design
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/mahjong-scorer
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/qbo-operating
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/qbo-connector
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/plant-doctor
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/vellum-ai/marketing-expert
 created: '2026-05-23'
@@ -460,7 +464,7 @@ plans:
 - name: Vellum AI Plans Pricing
   plan_count: 1
   slug: vellum-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Vellum AI Rate Limits
@@ -480,14 +484,14 @@ rules:
   slug: vellum-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 40.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.26
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 6.7
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -497,7 +501,7 @@ score:
       weight: 0.1
     base: 37.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.16
+    uncapped: 40.28
   coverage:
     artifact_dirs: 20
     catalog_earned: 45.5
@@ -505,7 +509,7 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.1
   facets:
     access_clarity: 23.4
     contract_governance: 13.6
@@ -513,7 +517,7 @@ score:
     developer_ergonomics: 36.5
     discoverability: 75.0
     operational_transparency: 9.5
-  previous_composite: 39.1
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     contracts:
@@ -527,9 +531,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

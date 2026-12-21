@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://webhooks.respondology.io/
@@ -81,7 +85,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/respondology/capabilities/respondology-capability-edges.yml
-  title: ''
+  title: Respondology Business Capability Map
   type: CapabilityMap
   url: capabilities/respondology-capability-edges.yml
 - group: other
@@ -220,7 +224,7 @@ plans:
 - name: Respondology Price Estimates
   plan_count: 0
   slug: respondology-price-estimates
-random_paper: 1
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: Respondology Rate Limits
@@ -244,10 +248,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: -0.04
       facet: regulatory
       mean: 15.1
-      score: 14.5
+      score: 14.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -257,7 +261,7 @@ score:
       weight: 0.1
     base: 46.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.25
+    uncapped: 45.3
   coverage:
     artifact_dirs: 36
     catalog_earned: 57.8
@@ -288,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

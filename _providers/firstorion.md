@@ -1,22 +1,23 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -27,29 +28,76 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-12-12'
+  score: 10.4
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API reference discovered via developer portal (if any)
   name: First Orion API
   slug: first-orion-api
-artifact_total: 2
+artifact_total: 3
 common:
+- group: commercial
+  href: https://artifacts.apis.io/firstorion/plans/firstorion-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/firstorion-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/firstorion/conformance/firstorion-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/firstorion-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/firstorion/well-known/firstorion-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/firstorion-well-known.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://firstorion.com/legal/terms-of-use
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.firstorion.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://firstorion.com/legal/privacy-policy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://firstorion.com/get-started/?target=enterprise-form
+- group: company
+  title: ''
+  type: Blog
+  url: https://firstorion.com/blog/spam-vs-scam
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.firstorion.com/firstorion-public/reference/getting-started
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.firstorion.com/
 - group: agent
   href: https://artifacts.apis.io/firstorion/skills/_index.yml
   title: ''
@@ -63,12 +111,12 @@ common:
 - group: other
   href: https://artifacts.apis.io/firstorion/hosts/firstorion-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/firstorion-hosts.yml
 - group: other
   href: https://artifacts.apis.io/firstorion/vendors/firstorion-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/firstorion-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/firstorion/security/firstorion-domain-security.yml
@@ -78,55 +126,64 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://firstorion.com/
+  url: https://firstorion.com
 coverage:
-  checked: '2026-12-02'
+  checked: '2026-12-18'
   detail: No OpenAPI or other machine-readable contract found on the provider's site.
   evidence:
   - status: 404
-    url: https://firstorion.com/openapi.json
+    url: https://api.firstorion.com/openapi.json
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-12-02'
-description: 'Firstorion is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: First Orion provides branded calling and messaging solutions that enable businesses to display their brand name, logo, and call reason on outbound calls, improving trust and answer rates. Their platform also offers secure RCS messaging with rich media, two‑way interactions, and STIR/SHAKEN authentication to protect against spam and fraud. Serving enterprises of all sizes, First Orion helps increase customer engagement, verify identity, and comply with industry standards such as ISO/IEC 27001:2022.
+image: https://cdn.prod.website-files.com/68c9c6b00c8ad4ad4c2615fd/69d65b22d63e98ba1aef5dc5_First-Orion-Web-Search-Thumbnail-Gradient.png
 layout: provider
 modified: '2026-12-02'
 name: Firstorion
 nav: Providers
 network: true
-overview: Firstorion is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 11
+overview: 'Firstorion is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Communications, Telephony, Messaging, and Security.
+
+
+  Firstorion''s developer surface includes getting-started guide, engineering blog, API reference, documentation, and 12 more developer resources.'
+plans:
+- name: Firstorion Plans Pricing
+  plan_count: 6
+  slug: firstorion-plans-pricing
+random_paper: 23
 score:
-  band: minimal
-  composite: 3.3
+  band: thin
+  composite: 27.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 20.9
       weight: 0.15
-    base: 5.55
+    base: 26.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 3.29
+    uncapped: 27.16
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 20.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    artifact_dirs: 11
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 23.9
   facets:
-    access_clarity: 0.0
-    contract_governance: 0.0
+    access_clarity: 42.6
+    contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 6.3
-    discoverability: 42.9
-    operational_transparency: 0.0
-  previous_composite: 2.6
+    developer_ergonomics: 36.5
+    discoverability: 64.3
+    operational_transparency: 14.3
+  previous_composite: 3.3
   provenance:
+    conformance: first-party
     mcp: unknown
     skills: unknown
   regulatory:
@@ -134,10 +191,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -150,5 +207,9 @@ security:
 slug: firstorion
 tags:
 - Company
-website: https://firstorion.com/
+- Communications
+- Telephony
+- Messaging
+- Security
+website: https://firstorion.com
 ---

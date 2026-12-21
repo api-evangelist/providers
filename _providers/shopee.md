@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -28,23 +28,27 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-12-12'
-api_count: 17
+  score: 13.3
+  scored_at: '2026-12-20'
+api_count: 18
 apis:
 - description: The shop authorization flow lets a Shopee seller grant a registered partner application access to their shop. The partner receives a per-shop access token (and refresh token) used for all subsequent v
   name: Shopee Shop Authorization API
@@ -97,8 +101,28 @@ apis:
 - description: 'First-Mile APIs (for cross-border sellers) manage the consolidated outbound shipment from a seller''s home market into Shopee''s destination-country logistics network, including manifest generation and '
   name: Shopee First-Mile API
   slug: first-mile
-artifact_total: 21
+- baseURL: https://partner.shopeemobile.com
+  baseurl_source: declared
+  description: Shopee API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-12); not the provider's own document.
+  name: Shopee API
+  slug: shopee-api
+artifact_total: 23
 common:
+- group: design
+  href: https://artifacts.apis.io/shopee/rules/shopee-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shopee-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shopee/vocabulary/shopee-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/shopee-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/shopee/conformance/shopee-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/shopee-conformance.yml
 - group: other
   href: https://artifacts.apis.io/shopee/hosts/shopee-hosts.yml
   title: ''
@@ -206,45 +230,61 @@ modified: '2026-10-06'
 name: Shopee
 nav: Providers
 network: true
-overview: 'Shopee is listed with 17 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include E-Commerce, Marketplace, Southeast Asia, Cross-Border, and Order.
+overview: 'Shopee is listed with 18 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include E-Commerce, Marketplace, Southeast Asia, Cross-Border, and Order.
 
 
-  Shopee''s developer surface includes engineering blog, documentation, and 17 more developer resources.'
+  The Shopee catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Shopee''s developer surface includes engineering blog, documentation, and 20 more developer resources.'
 plans:
 - name: Shopee Plans Pricing
   plan_count: 1
   slug: shopee-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Shopee Rate Limits
   slug: shopee-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 73
+  extends:
+  - spectral:oas
+  name: Shopee API Rules
+  rule_count: 32
+  severity_counts:
+    error: 30
+    hint: 0
+    info: 1
+    warn: 1
+  slug: shopee-rules
 score:
-  band: minimal
-  composite: 8.9
+  band: emerging
+  composite: 15.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 6.9
       weight: 0.15
-    base: 11.2
+    base: 16.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.94
+    uncapped: 15.66
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 44.0
+    artifact_dirs: 20
+    catalog_earned: 49.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 71.0
+    catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 6.8
   facets:
     access_clarity: 4.3
-    contract_governance: 0.0
-    contract_quality: 0.0
+    contract_governance: 22.0
+    contract_quality: 12.2
     developer_ergonomics: 9.3
     discoverability: 78.6
     operational_transparency: 4.8
@@ -253,18 +293,24 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 7.6
+  previous_composite: 8.9
   provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

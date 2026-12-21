@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -59,231 +63,677 @@ apis:
   baseurl_source: declared
   description: Operations on billing document header (A_BillingDocument)
   name: SAP Sales and Distribution (SD) Billing Document API
+  phrasing_intents:
+  - id: listBillingDocuments
+    intent: List billing documents
+    question: Which invoices and credit memos have been issued this month?
+  - id: getBillingDocument
+    intent: Get a billing document
+    question: What are the items, partners and pricing on a specific billing document?
+  - id: cancelBillingDocument
+    intent: Cancel a billing document
+    question: How do I reverse an invoice that was issued by mistake?
+  - id: getBillingDocumentPDF
+    intent: Download a billing document as PDF
+    question: Can I download an invoice as a PDF for the customer?
+  phrasing_ops: 4
   slug: sap-sales-and-distribution-sd-billing-document-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on billing document items (A_BillingDocumentItem)
   name: SAP Sales and Distribution (SD) Billing Document Item API
+  phrasing_intents:
+  - id: listBillingDocumentItems
+    intent: List items on a billing document
+    question: What line items make up a billing document?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-billing-document-item-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on billing document partners (A_BillingDocumentPartner)
   name: SAP Sales and Distribution (SD) Billing Document Partner API
+  phrasing_intents:
+  - id: listBillingDocumentPartners
+    intent: List partners on a billing document
+    question: Who are the business partners on a billing document?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-billing-document-partner-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on business partner addresses (A_BusinessPartnerAddress)
   name: SAP Sales and Distribution (SD) Business Partner Address API
+  phrasing_intents:
+  - id: listBusinessPartnerAddresses
+    intent: List addresses for a business partner
+    question: What addresses are on file for a customer?
+  - id: createBusinessPartnerAddress
+    intent: Add an address to a business partner
+    question: How do I add a new address to a customer?
+  phrasing_ops: 2
   slug: sap-sales-and-distribution-sd-business-partner-address-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on business partner header entity (A_BusinessPartner)
   name: SAP Sales and Distribution (SD) Business Partner API
+  phrasing_intents:
+  - id: listBusinessPartners
+    intent: List business partners
+    question: Which customers are set up as business partners in S/4HANA?
+  - id: createBusinessPartner
+    intent: Create a business partner
+    question: How do I add a new customer as a business partner?
+  - id: getBusinessPartner
+    intent: Get a business partner
+    question: What are the details of one business partner?
+  - id: updateBusinessPartner
+    intent: Update a business partner
+    question: How do I change a customer's name or block them?
+  phrasing_ops: 4
   slug: sap-sales-and-distribution-sd-business-partner-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on condition record validity (A_SlsPrcgCndnRecdValidity)
   name: SAP Sales and Distribution (SD) Condition Record Validity API
+  phrasing_intents:
+  - id: listConditionRecordValidities
+    intent: List validity periods of pricing condition records
+    question: Which time ranges and key combinations are set on my pricing condition records?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-condition-record-validity-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on credit management accounts
   name: SAP Sales and Distribution (SD) Credit Account API
+  phrasing_intents:
+  - id: listCreditAccounts
+    intent: List credit management accounts
+    question: Which customers have credit management accounts set up?
+  - id: getCreditAccount
+    intent: Get a credit management account
+    question: What credit rating and risk class does a customer have?
+  - id: updateCreditAccount
+    intent: Update a credit management account
+    question: How do I raise a customer's credit risk class?
+  phrasing_ops: 3
   slug: sap-sales-and-distribution-sd-credit-account-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on credit exposure data
   name: SAP Sales and Distribution (SD) Credit Exposure API
+  phrasing_intents:
+  - id: getCreditExposure
+    intent: Get a business partner's credit exposure
+    question: How much credit is a customer currently using?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-credit-exposure-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on customer credit limits
   name: SAP Sales and Distribution (SD) Credit Limit API
+  phrasing_intents:
+  - id: listCreditLimits
+    intent: List credit limits across credit control areas
+    question: What credit limits are set for my customers across credit segments?
+  - id: getCreditLimit
+    intent: Get one customer's credit limit
+    question: What is the credit limit for a specific business partner and credit segment?
+  - id: updateCreditLimit
+    intent: Change a customer's credit limit
+    question: How do I raise a customer's credit limit?
+  phrasing_ops: 3
   slug: sap-sales-and-distribution-sd-credit-limit-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on credit memo request header (A_CreditMemoRequest)
   name: SAP Sales and Distribution (SD) Credit Memo Request API
+  phrasing_intents:
+  - id: listCreditMemoRequests
+    intent: List credit memo requests
+    question: Which credit memo requests have been raised for returns or pricing adjustments?
+  - id: createCreditMemoRequest
+    intent: Create a credit memo request
+    question: How do I raise a credit memo request for a customer return?
+  - id: getCreditMemoRequest
+    intent: Get a credit memo request
+    question: What items and partners are on a specific credit memo request?
+  - id: updateCreditMemoRequest
+    intent: Update a credit memo request
+    question: Can I change the billing block reason on an existing credit memo request?
+  - id: deleteCreditMemoRequest
+    intent: Delete a credit memo request
+    question: How do I delete a credit memo request I raised by mistake?
+  - id: acceptCreditMemoApprovalRequest
+    intent: Approve a credit memo request
+    question: How do I approve a credit memo request that needs authorization?
+  - id: rejectCreditMemoApprovalRequest
+    intent: Reject a credit memo request approval
+    question: Can I decline an authorization request for a credit memo request?
+  phrasing_ops: 7
   slug: sap-sales-and-distribution-sd-credit-memo-request-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on credit memo request items (A_CreditMemoReqItem)
   name: SAP Sales and Distribution (SD) Credit Memo Request Item API
+  phrasing_intents:
+  - id: listCreditMemoRequestItems
+    intent: List items of a credit memo request
+    question: What line items are on a credit memo request?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-credit-memo-request-item-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on customer-specific data (A_Customer)
   name: SAP Sales and Distribution (SD) Customer API
+  phrasing_intents:
+  - id: getCustomer
+    intent: Get a customer's master data
+    question: What payment terms and delivery priority does a customer have?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-customer-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on customer material info records (A_CustomerMaterial)
   name: SAP Sales and Distribution (SD) Customer Material API
+  phrasing_intents:
+  - id: listCustomerMaterials
+    intent: List customer material records
+    question: Which customer material records exist for a customer?
+  - id: createCustomerMaterial
+    intent: Link a customer part number to an internal material
+    question: How do I map a customer's part number to an SAP material?
+  - id: getCustomerMaterial
+    intent: Get one customer material record
+    question: What customer material record exists for a customer and material?
+  - id: updateCustomerMaterial
+    intent: Update a customer material record
+    question: Can I change the delivery priority on an existing customer material record?
+  - id: deleteCustomerMaterial
+    intent: Delete a customer material record
+    question: How do I remove a customer material link?
+  phrasing_ops: 5
   slug: sap-sales-and-distribution-sd-customer-material-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on customer return header (A_CustomerReturn)
   name: SAP Sales and Distribution (SD) Customer Return API
+  phrasing_intents:
+  - id: listCustomerReturns
+    intent: List customer returns
+    question: Which customer returns have been processed?
+  - id: createCustomerReturn
+    intent: Create a customer return
+    question: How do I create a return for goods a customer sent back?
+  - id: getCustomerReturn
+    intent: Get a customer return
+    question: What are the details of one customer return?
+  - id: updateCustomerReturn
+    intent: Update a customer return
+    question: Can I change the reason on an existing customer return?
+  - id: deleteCustomerReturn
+    intent: Delete a customer return
+    question: How do I delete a customer return I created by mistake?
+  phrasing_ops: 5
   slug: sap-sales-and-distribution-sd-customer-return-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on customer return items (A_CustomerReturnItem)
   name: SAP Sales and Distribution (SD) Customer Return Item API
+  phrasing_intents:
+  - id: listCustomerReturnItems
+    intent: List items on a customer return
+    question: What line items are on a customer return?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-customer-return-item-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on customer sales area data (A_CustomerSalesArea)
   name: SAP Sales and Distribution (SD) Customer Sales Area API
+  phrasing_intents:
+  - id: getCustomerSalesArea
+    intent: Get a customer's sales area data
+    question: What pricing and shipping info does a customer have in a sales organization?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-customer-sales-area-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on debit memo request header (A_DebitMemoRequest)
   name: SAP Sales and Distribution (SD) Debit Memo Request API
+  phrasing_intents:
+  - id: listDebitMemoRequests
+    intent: List debit memo requests
+    question: Which debit memo requests have been issued to a customer?
+  - id: createDebitMemoRequest
+    intent: Create a debit memo request
+    question: How do I bill a customer for an undercharge with a debit memo request?
+  - id: getDebitMemoRequest
+    intent: Get a debit memo request
+    question: What items and pricing are on a specific debit memo request?
+  - id: updateDebitMemoRequest
+    intent: Update a debit memo request
+    question: Can I change the billing block reason on an existing debit memo request?
+  - id: deleteDebitMemoRequest
+    intent: Delete a debit memo request
+    question: How do I cancel a debit memo request before it is sent?
+  phrasing_ops: 5
   slug: sap-sales-and-distribution-sd-debit-memo-request-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on debit memo request items (A_DebitMemoReqItem)
   name: SAP Sales and Distribution (SD) Debit Memo Request Item API
+  phrasing_intents:
+  - id: listDebitMemoRequestItems
+    intent: List items of a debit memo request
+    question: What line items make up a debit memo request?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-debit-memo-request-item-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on inbound delivery header (A_InbDeliveryHeader)
   name: SAP Sales and Distribution (SD) Inbound Delivery Header API
+  phrasing_intents:
+  - id: listInboundDeliveries
+    intent: List inbound deliveries
+    question: Which inbound deliveries have been received in the warehouse?
+  - id: createInboundDelivery
+    intent: Create an inbound delivery
+    question: How do I record goods received from a vendor as an inbound delivery?
+  - id: getInboundDelivery
+    intent: Get an inbound delivery
+    question: What are the details of one inbound delivery?
+  - id: updateInboundDelivery
+    intent: Update an inbound delivery
+    question: Can I change the delivery date on an inbound delivery?
+  - id: deleteInboundDelivery
+    intent: Delete an inbound delivery
+    question: How do I cancel an inbound delivery that was created by mistake?
+  - id: postGoodsReceipt
+    intent: Post a goods receipt for an inbound delivery
+    question: How do I record that goods were actually received against an inbound delivery?
+  phrasing_ops: 6
   slug: sap-sales-and-distribution-sd-inbound-delivery-header-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on inbound delivery items (A_InbDeliveryItem)
   name: SAP Sales and Distribution (SD) Inbound Delivery Item API
+  phrasing_intents:
+  - id: listInboundDeliveryItems
+    intent: List items of an inbound delivery
+    question: Which goods were received in a particular inbound delivery?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-inbound-delivery-item-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on outbound delivery header (A_OutbDeliveryHeader)
   name: SAP Sales and Distribution (SD) Outbound Delivery Header API
+  phrasing_intents:
+  - id: listOutboundDeliveries
+    intent: List outbound deliveries
+    question: Which outbound deliveries have been created for a sales order?
+  - id: createOutboundDelivery
+    intent: Create an outbound delivery
+    question: How do I create an outbound delivery from a sales order?
+  - id: getOutboundDelivery
+    intent: Get an outbound delivery
+    question: What are the details of a specific outbound delivery?
+  - id: updateOutboundDelivery
+    intent: Update an outbound delivery
+    question: Can I change the delivery date or priority on an existing delivery?
+  - id: deleteOutboundDelivery
+    intent: Delete an outbound delivery
+    question: How do I delete an outbound delivery document?
+  - id: postGoodsIssue
+    intent: Post a goods issue for a delivery
+    question: How do I post a goods issue for an outbound delivery?
+  - id: reverseGoodsIssue
+    intent: Reverse a goods issue
+    question: Can I undo a goods issue I posted by mistake?
+  phrasing_ops: 7
   slug: sap-sales-and-distribution-sd-outbound-delivery-header-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on outbound delivery items (A_OutbDeliveryItem)
   name: SAP Sales and Distribution (SD) Outbound Delivery Item API
+  phrasing_intents:
+  - id: listOutboundDeliveryItems
+    intent: List items of an outbound delivery
+    question: Which line items are on a particular outbound delivery?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-outbound-delivery-item-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on outbound delivery partners (A_OutbDeliveryPartner)
   name: SAP Sales and Distribution (SD) Outbound Delivery Partner API
+  phrasing_intents:
+  - id: listOutboundDeliveryPartners
+    intent: List partners on an outbound delivery
+    question: Which business partners are attached to a delivery?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-outbound-delivery-partner-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on pricing condition records (A_SlsPrcgConditionRecord)
   name: SAP Sales and Distribution (SD) Pricing Condition Record API
+  phrasing_intents:
+  - id: listPricingConditionRecords
+    intent: List pricing condition records
+    question: Which price lists, discounts or freight conditions are set up for a material?
+  - id: createPricingConditionRecord
+    intent: Create a pricing condition record
+    question: How do I add a discount or surcharge to a material for a customer?
+  - id: getPricingConditionRecord
+    intent: Get a pricing condition record
+    question: What rate and validity does a specific pricing condition record have?
+  - id: updatePricingConditionRecord
+    intent: Update a pricing condition record
+    question: Can I change the rate on an existing pricing condition record?
+  - id: deletePricingConditionRecord
+    intent: Delete a pricing condition record
+    question: How do I remove an outdated pricing condition record?
+  phrasing_ops: 5
   slug: sap-sales-and-distribution-sd-pricing-condition-record-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on product/material master header (A_Product)
   name: SAP Sales and Distribution (SD) Product API
+  phrasing_intents:
+  - id: listProducts
+    intent: List products
+    question: Which materials are in the material master?
+  - id: createProduct
+    intent: Create a product
+    question: How do I add a new material to the master data?
+  - id: getProduct
+    intent: Get a product
+    question: What is the description and sales data for a material?
+  - id: updateProduct
+    intent: Update a product
+    question: How do I change the weight of an existing material?
+  phrasing_ops: 4
   slug: sap-sales-and-distribution-sd-product-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on product descriptions (A_ProductDescription)
   name: SAP Sales and Distribution (SD) Product Description API
+  phrasing_intents:
+  - id: listProductDescriptions
+    intent: Get a product's descriptions
+    question: What descriptions exist for a material?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-product-description-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on product plant data (A_ProductPlant)
   name: SAP Sales and Distribution (SD) Product Plant API
+  phrasing_intents:
+  - id: listProductPlants
+    intent: Get plant data for a product
+    question: Which plants does a product exist in, and what are their MRP settings?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-product-plant-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on product sales and delivery data
   name: SAP Sales and Distribution (SD) Product Sales Delivery API
+  phrasing_intents:
+  - id: getProductSalesDelivery
+    intent: Get a product's sales and delivery data
+    question: Which plant delivers a material to a sales organization?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-product-sales-delivery-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on customer returns delivery header
   name: SAP Sales and Distribution (SD) Returns Delivery Header API
+  phrasing_intents:
+  - id: listReturnsDeliveries
+    intent: List customer returns deliveries
+    question: Which customer returns deliveries have been posted?
+  - id: getReturnsDelivery
+    intent: Get a customer returns delivery
+    question: What are the details of one customer returns delivery?
+  - id: updateReturnsDelivery
+    intent: Update a customer returns delivery
+    question: Can I change the delivery date on a customer returns delivery?
+  - id: postGoodsReceipt
+    intent: Post goods receipt for a returns delivery
+    question: How do I record returned goods as received in inventory?
+  phrasing_ops: 4
   slug: sap-sales-and-distribution-sd-returns-delivery-header-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on customer returns delivery items
   name: SAP Sales and Distribution (SD) Returns Delivery Item API
+  phrasing_intents:
+  - id: listReturnsDeliveryItems
+    intent: List items of a returns delivery
+    question: Which items are on a customer returns delivery?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-returns-delivery-item-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales contract header (A_SalesContract)
   name: SAP Sales and Distribution (SD) Sales Contract API
+  phrasing_intents:
+  - id: listSalesContracts
+    intent: List sales contracts
+    question: Which sales contracts exist in my S/4HANA system?
+  - id: createSalesContract
+    intent: Create a sales contract
+    question: How do I create a quantity or value contract for a customer?
+  - id: getSalesContract
+    intent: Get a sales contract
+    question: What are the details of one sales contract?
+  - id: updateSalesContract
+    intent: Update a sales contract
+    question: Can I change the validity end date of an existing contract?
+  - id: deleteSalesContract
+    intent: Delete a sales contract
+    question: How do I delete a sales contract?
+  phrasing_ops: 5
   slug: sap-sales-and-distribution-sd-sales-contract-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales contract items (A_SalesContractItem)
   name: SAP Sales and Distribution (SD) Sales Contract Item API
+  phrasing_intents:
+  - id: listSalesContractItems
+    intent: List items of a sales contract
+    question: What line items are on a sales contract?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-sales-contract-item-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales inquiry header (A_SalesInquiry)
   name: SAP Sales and Distribution (SD) Sales Inquiry API
+  phrasing_intents:
+  - id: listSalesInquiries
+    intent: List sales inquiries
+    question: Which sales inquiries have been created for a customer?
+  - id: createSalesInquiry
+    intent: Create a sales inquiry
+    question: How do I record a customer's interest in a product before a quotation?
+  - id: getSalesInquiry
+    intent: Get a sales inquiry
+    question: What are the details of one sales inquiry?
+  - id: updateSalesInquiry
+    intent: Update a sales inquiry
+    question: Can I change the purchase order reference on an inquiry?
+  - id: deleteSalesInquiry
+    intent: Delete a sales inquiry
+    question: How do I remove a sales inquiry?
+  phrasing_ops: 5
   slug: sap-sales-and-distribution-sd-sales-inquiry-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales inquiry items (A_SalesInquiryItem)
   name: SAP Sales and Distribution (SD) Sales Inquiry Item API
+  phrasing_intents:
+  - id: listSalesInquiryItems
+    intent: List items of a sales inquiry
+    question: What products are included in a customer's sales inquiry?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-sales-inquiry-item-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales order header entity (A_SalesOrder)
   name: SAP Sales and Distribution (SD) Sales Order Header API
+  phrasing_intents:
+  - id: listSalesOrders
+    intent: List sales orders
+    question: Which sales orders have been created in S/4HANA?
+  - id: createSalesOrder
+    intent: Create a sales order
+    question: How do I create a new sales order with items and partners in one request?
+  - id: getSalesOrder
+    intent: Get a sales order
+    question: What are the items and partners on a specific sales order?
+  - id: updateSalesOrder
+    intent: Update a sales order
+    question: Can I change the requested delivery date on an existing sales order?
+  - id: deleteSalesOrder
+    intent: Delete a sales order
+    question: How do I delete a sales order that was created by mistake?
+  phrasing_ops: 5
   slug: sap-sales-and-distribution-sd-sales-order-header-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales order item entity (A_SalesOrderItem)
   name: SAP Sales and Distribution (SD) Sales Order Item API
+  phrasing_intents:
+  - id: listSalesOrderItems
+    intent: List items on a sales order
+    question: What line items are on a particular sales order?
+  - id: getSalesOrderItem
+    intent: Get one sales order item
+    question: How do I read a single line item on a sales order?
+  - id: updateSalesOrderItem
+    intent: Update a sales order item
+    question: How do I change the quantity or plant on an order line?
+  - id: deleteSalesOrderItem
+    intent: Delete a sales order item
+    question: How do I remove a line item from a sales order?
+  phrasing_ops: 4
   slug: sap-sales-and-distribution-sd-sales-order-item-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales order header partner entity (A_SalesOrderHeaderPartner)
   name: SAP Sales and Distribution (SD) Sales Order Partner API
+  phrasing_intents:
+  - id: listSalesOrderPartners
+    intent: List partners on a sales order
+    question: Who are the sold-to, ship-to, bill-to and payer partners on a sales order?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-sales-order-partner-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales order pricing elements (A_SalesOrderHeaderPrElement)
   name: SAP Sales and Distribution (SD) Sales Order Pricing Element API
+  phrasing_intents:
+  - id: listSalesOrderPricingElements
+    intent: List pricing elements on a sales order
+    question: What pricing conditions apply to a sales order?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-sales-order-pricing-element-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales order schedule lines (A_SalesOrderScheduleLine)
   name: SAP Sales and Distribution (SD) Sales Order Schedule Line API
+  phrasing_intents:
+  - id: getSalesOrderScheduleLine
+    intent: Get one schedule line on a sales order
+    question: What is the delivery date and quantity for one schedule line on a sales order?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-sales-order-schedule-line-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales order text elements (A_SalesOrderText)
   name: SAP Sales and Distribution (SD) Sales Order Text API
+  phrasing_intents:
+  - id: listSalesOrderTexts
+    intent: Get texts attached to a sales order
+    question: What notes or text lines are attached to a sales order?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-sales-order-text-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales quotation header (A_SalesQuotation)
   name: SAP Sales and Distribution (SD) Sales Quotation API
+  phrasing_intents:
+  - id: listSalesQuotations
+    intent: List sales quotations
+    question: Which sales quotations exist in our S/4HANA system?
+  - id: createSalesQuotation
+    intent: Create a sales quotation
+    question: How do I create a new sales quotation for a customer?
+  - id: getSalesQuotation
+    intent: Get a sales quotation
+    question: What are the details of one sales quotation?
+  - id: updateSalesQuotation
+    intent: Update a sales quotation
+    question: Can I change the requested delivery date on an existing quotation?
+  - id: deleteSalesQuotation
+    intent: Delete a sales quotation
+    question: How do I delete a quotation that was sent by mistake?
+  phrasing_ops: 5
   slug: sap-sales-and-distribution-sd-sales-quotation-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales quotation items (A_SalesQuotationItem)
   name: SAP Sales and Distribution (SD) Sales Quotation Item API
+  phrasing_intents:
+  - id: listSalesQuotationItems
+    intent: List the items of a sales quotation
+    question: What line items are on a sales quotation?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-sales-quotation-item-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on sales quotation partners (A_SalesQuotationPartner)
   name: SAP Sales and Distribution (SD) Sales Quotation Partner API
+  phrasing_intents:
+  - id: listSalesQuotationPartners
+    intent: List partners on a sales quotation
+    question: Which business partners are attached to a sales quotation?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-sales-quotation-partner-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on delivery schedule lines
   name: SAP Sales and Distribution (SD) Schedule Line API
+  phrasing_intents:
+  - id: listScheduleLines
+    intent: List delivery schedule lines
+    question: What delivery schedule lines exist across my scheduling agreements?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-schedule-line-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on scheduling agreement header
   name: SAP Sales and Distribution (SD) Scheduling Agreement API
+  phrasing_intents:
+  - id: listSchedulingAgreements
+    intent: List scheduling agreements
+    question: Which scheduling agreements exist for a customer?
+  - id: createSchedulingAgreement
+    intent: Create a scheduling agreement
+    question: How do I set up a recurring delivery schedule with a customer?
+  - id: getSchedulingAgreement
+    intent: Get a scheduling agreement
+    question: What are the details of a scheduling agreement?
+  - id: updateSchedulingAgreement
+    intent: Change a scheduling agreement
+    question: Can I extend the validity date of an existing scheduling agreement?
+  phrasing_ops: 4
   slug: sap-sales-and-distribution-sd-scheduling-agreement-api
 - baseURL: https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV
   baseurl_source: declared
   description: Operations on scheduling agreement items
   name: SAP Sales and Distribution (SD) Scheduling Agreement Item API
+  phrasing_intents:
+  - id: listSchedulingAgreementItems
+    intent: List items of a scheduling agreement
+    question: What materials and quantities are on a scheduling agreement?
+  phrasing_ops: 1
   slug: sap-sales-and-distribution-sd-scheduling-agreement-item-api
 arazzos:
 - description: Read a billing document, list its items and partners, then optionally cancel it.
@@ -716,11 +1166,11 @@ common:
   url: finops/sap-sales-and-distribution-sd-finops.yml
 - group: other
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/capabilities/sap-sales-and-distribution-sd-capability-edges.yml
-  title: ''
+  title: SAP Sales and Distribution (SD) Business Capability Map
   type: CapabilityMap
   url: capabilities/sap-sales-and-distribution-sd-capability-edges.yml
 - group: other
-  title: ''
+  title: Sap
   type: ParentCompany
   url: https://apis.io/providers/sap/
 - group: agent
@@ -754,87 +1204,87 @@ common:
   url: https://www.postman.com/kinlaneapi/sap-sales-and-distribution-sd/overview
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-billing-review-and-cancel-workflow.yml
-  title: ''
+  title: SAP SD Billing Review and Cancel
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-billing-review-and-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-contract-release-order-workflow.yml
-  title: ''
+  title: SAP SD Contract Release Order
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-contract-release-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-credit-check-workflow.yml
-  title: ''
+  title: SAP SD Credit Check
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-credit-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-credit-memo-approval-workflow.yml
-  title: ''
+  title: SAP SD Credit Memo Approval
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-credit-memo-approval-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-customer-lookup-to-order-workflow.yml
-  title: ''
+  title: SAP SD Customer Lookup to Order
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-customer-lookup-to-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-customer-material-setup-workflow.yml
-  title: ''
+  title: SAP SD Customer Material Setup
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-customer-material-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-customer-onboarding-workflow.yml
-  title: ''
+  title: SAP SD Customer Onboarding
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-customer-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-customer-return-intake-workflow.yml
-  title: ''
+  title: SAP SD Customer Return Intake
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-customer-return-intake-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-debit-memo-intake-workflow.yml
-  title: ''
+  title: SAP SD Debit Memo Intake
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-debit-memo-intake-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-deliver-and-post-goods-issue-workflow.yml
-  title: ''
+  title: SAP SD Deliver and Post Goods Issue
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-deliver-and-post-goods-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-inbound-delivery-receipt-workflow.yml
-  title: ''
+  title: SAP SD Inbound Delivery Receipt
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-inbound-delivery-receipt-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-inquiry-to-quotation-workflow.yml
-  title: ''
+  title: SAP SD Inquiry to Quotation
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-inquiry-to-quotation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-material-onboarding-workflow.yml
-  title: ''
+  title: SAP SD Material Onboarding
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-material-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-order-to-delivery-workflow.yml
-  title: ''
+  title: SAP SD Order to Delivery
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-order-to-delivery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-pricing-setup-workflow.yml
-  title: ''
+  title: SAP SD Pricing Setup
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-pricing-setup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-quotation-to-order-workflow.yml
-  title: ''
+  title: SAP SD Quotation to Order
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-quotation-to-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/sap-sales-and-distribution-sd/arazzo/sap-sales-and-distribution-sd-returns-goods-receipt-workflow.yml
-  title: ''
+  title: SAP SD Returns Goods Receipt
   type: Arazzo
   url: arazzo/sap-sales-and-distribution-sd-returns-goods-receipt-workflow.yml
 - group: start
@@ -1259,7 +1709,7 @@ plans:
 - name: SAP Sales and Distribution (SD) Plans Pricing
   plan_count: 1
   slug: sap-sales-and-distribution-sd-plans-pricing
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 1
   name: SAP Sales and Distribution (SD) Rate Limits
@@ -1326,13 +1776,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 49.97
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 67.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
@@ -1346,7 +1796,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.5
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1362,8 +1812,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

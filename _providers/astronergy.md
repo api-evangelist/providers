@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -113,7 +117,7 @@ common:
   type: LLMsTxt
   url: llms/astronergy-llms.txt
 - group: other
-  title: ''
+  title: Hiive secondary-market listing
   type: Profile
   url: https://www.hiive.com/securities/astronergy-stock
 - group: commercial
@@ -170,21 +174,21 @@ overview: 'Astronergy is profiled on the [APIs.io](https://apis.io/) network. Ta
 
 
   Astronergy''s developer surface includes engineering blog, product news, and 20 more developer resources.'
-random_paper: 10
+random_paper: 22
 score:
   band: emerging
   composite: 13.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.31
       facet: regulatory
       mean: 13.2
-      score: 10.7
+      score: 11.1
       weight: 0.15
     base: 13.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.46
+    uncapped: 13.52
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -207,9 +211,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 10.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

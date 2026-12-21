@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -59,31 +63,100 @@ apis:
   baseurl_source: declared
   description: A company in our system includes Payees, Debtors, and Factoring companies. Companies records are available globally in our ecosystem and shared by other clients.
   name: Denim Companies API
+  phrasing_intents:
+  - id: AxlePayWeb.Api.V1.CompanyController.index(2)
+    intent: Search companies
+    question: How do I find a company by name, MC number or DOT number?
+  - id: AxlePayWeb.Api.V1.FactoringCompanyController.index
+    intent: List factoring companies
+    question: Which factoring companies are established in Denim?
+  phrasing_ops: 2
   slug: denim-companies-api
 - baseURL: https://app.denim.com/api
   baseurl_source: declared
   description: A debtor is your customer or shipper. They are the entity that will be paying the invoices. Debtors are a type of Company in our ecosystem and are associated to our shared client through Client-Debtor
   name: Denim Debtors API
+  phrasing_intents:
+  - id: AxlePayWeb.Api.V1.ClientDebtorRelationshipController.index(2)
+    intent: List my debtor relationships
+    question: Which companies am I a debtor to?
+  - id: AxlePayWeb.Api.V1.ClientDebtorRelationshipController.create(2)
+    intent: Create a debtor relationship
+    question: How do I link a company I already have as a debtor?
+  phrasing_ops: 2
   slug: denim-debtors-api
 - baseURL: https://app.denim.com/api
   baseurl_source: declared
   description: A job is a collection of obligations (payables, receivables, and fees) associated with an invoice or purchase order.
   name: Denim Jobs API
+  phrasing_intents:
+  - id: AxlePayWeb.Api.V1.JobController.index(2)
+    intent: List jobs
+    question: Which jobs are still pending or need attention?
+  - id: AxlePayWeb.Api.V1.JobController.create(2)
+    intent: Create a job
+    question: How do I create a new job with its obligations?
+  - id: AxlePayWeb.Api.V1.JobController.get_quote
+    intent: Get a factoring quote for a job
+    question: What would factoring cost for a set of obligations?
+  - id: AxlePayWeb.Api.V1.JobController.delete(2)
+    intent: Delete a draft or pending job
+    question: Can I delete a job that hasn't been sent yet?
+  - id: AxlePayWeb.Api.V1.JobController.show(2)
+    intent: Get a job record
+    question: What obligations and fees are on a specific job?
+  - id: Elixir.AxlePayWeb.Api.V1.Job.DocumentController.create
+    intent: Add a document to a job
+    question: How do I upload a bill or supporting document to a job?
+  - id: AxlePayWeb.Api.V1.JobController.revert_to_draft(2)
+    intent: Revert a pending job to draft
+    question: Can I turn a pending job back into a draft?
+  phrasing_ops: 7
   slug: denim-jobs-api
 - baseURL: https://app.denim.com/api
   baseurl_source: declared
   description: Version 2. A job is a collection of obligations (payables, receivables, and fees) associated with an invoice or purchase order.
   name: Denim Jobs V2 API
+  phrasing_intents:
+  - id: AxlePayWeb.Api.V2.JobController.index
+    intent: List jobs
+    question: Which jobs are still open or need attention?
+  - id: AxlePayWeb.Api.V2.JobController.create
+    intent: Create a job
+    question: How do I create a job with payables and receivables?
+  - id: AxlePayWeb.Api.V2.JobController.show
+    intent: Get a job
+    question: What payables and receivables are on a specific job?
+  - id: AxlePayWeb.Api.V2.JobController.create_document
+    intent: Add a document to a job
+    question: How do I upload a supporting paperwork document to a job?
+  phrasing_ops: 4
   slug: denim-jobs-v2-api
 - baseURL: https://app.denim.com/api
   baseurl_source: declared
   description: A payee is your contractor or carrier. They are the entity that needs to be paid for services. Payees are a type of Company in our ecosystem and are associated to our shared client through Client-Paye
   name: Denim Payees API
+  phrasing_intents:
+  - id: AxlePayWeb.Api.V1.ClientPayeeRelationshipController.index(2)
+    intent: List payee relationships
+    question: Which payees does my company have a relationship with?
+  - id: AxlePayWeb.Api.V1.ClientPayeeRelationshipController.create(2)
+    intent: Create a payee relationship
+    question: How do I add a new payee to my company?
+  - id: AxlePayWeb.Api.V1.ClientPayeeRelationshipController.update_assign_factor(2)
+    intent: Change a payee's assigned factor
+    question: How do I change which factor a payee is assigned to?
+  phrasing_ops: 3
   slug: denim-payees-api
 - baseURL: https://app.denim.com/api
   baseurl_source: declared
   description: Transactions are payments incoming, outgoing, netting, and adjustments. Transactions are are generally applied towards obligations.
   name: Denim Transactions API
+  phrasing_intents:
+  - id: AxlePayWeb.Api.V1.TransactionController.index(2)
+    intent: List payment transactions
+    question: What payments have been made to or from a company?
+  phrasing_ops: 1
   slug: denim-transactions-api
 artifact_total: 21
 collections:
@@ -113,7 +186,7 @@ common:
   url: plans/denim-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/denim/capabilities/denim-capability-edges.yml
-  title: ''
+  title: Denim Business Capability Map
   type: CapabilityMap
   url: capabilities/denim-capability-edges.yml
 - group: company
@@ -263,7 +336,7 @@ plans:
 - name: Denim Price Estimates
   plan_count: 0
   slug: denim-price-estimates
-random_paper: 21
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 119
@@ -279,14 +352,14 @@ rules:
   slug: denim-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 18.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -296,7 +369,7 @@ score:
       weight: 0.1
     base: 51.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.77
+    uncapped: 50.94
   coverage:
     artifact_dirs: 30
     catalog_earned: 56.5
@@ -304,7 +377,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
@@ -312,7 +385,7 @@ score:
     developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 52.0
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -328,9 +401,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

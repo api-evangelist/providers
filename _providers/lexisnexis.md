@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'The LexisNexis Developer Portal provides access to legal research and content APIs, allowing partners to integrate LexisNexis legal data and services directly into customer workflows. Access requires '
@@ -96,15 +100,15 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/lexisnexis
 - group: company
-  title: ''
+  title: LexisNexis Website
   type: Website
   url: https://www.lexisnexis.com/
 - group: other
-  title: ''
+  title: LexisNexis Developer Portal
   type: Developer
   url: https://dev.lexisnexis.com/
 - group: docs
-  title: ''
+  title: LexisNexis Risk Solutions Products
   type: Documentation
   url: https://risk.lexisnexis.com/products
 - group: agent
@@ -139,25 +143,25 @@ plans:
 - name: LexisNexis Plans Pricing
   plan_count: 3
   slug: lexisnexis-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: LexisNexis Rate Limits
   slug: lexisnexis-rate-limits
 score:
   band: emerging
-  composite: 13.0
+  composite: 13.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.6
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 19.1
       weight: 0.15
     base: 12.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.0
+    uncapped: 13.36
   coverage:
     artifact_dirs: 10
     catalog_earned: 41.0
@@ -165,7 +169,7 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.4
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
@@ -173,16 +177,16 @@ score:
     developer_ergonomics: 2.3
     discoverability: 69.6
     operational_transparency: 21.4
-  previous_composite: 14.9
+  previous_composite: 13.0
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

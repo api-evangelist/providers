@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.satellitevu.com
@@ -207,18 +211,18 @@ rules:
   slug: satvu-rules
 score:
   band: thin
-  composite: 27.4
+  composite: 27.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.94
+      contribution: -0.68
       facet: regulatory
       mean: 15.1
-      score: 8.8
+      score: 10.6
       weight: 0.15
     base: 28.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.37
+    uncapped: 27.64
   coverage:
     artifact_dirs: 21
     catalog_earned: 62.8
@@ -240,7 +244,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.2
+  previous_composite: 27.4
   provenance:
     conformance: derived
     contracts:
@@ -254,9 +258,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

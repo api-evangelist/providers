@@ -19,7 +19,7 @@ agent_readiness:
     agent_card: false
     agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
     cli: false
     consent_identity: false
@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-12-12'
+  score: 35.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -60,67 +64,142 @@ apis:
   baseurl_source: declared
   description: The Agent Readiness API from santosautomation-com — 2 operation(s) for agent readiness.
   name: santosautomation-com Agent Readiness API
+  phrasing_intents:
+  - id: auditAgentReadiness
+    intent: Assess a website's agent readiness
+    question: Is this website discoverable and usable by AI agents?
+  - id: remediateAiReadiness
+    intent: Generate AI readiness remediation files
+    question: How do I generate llms.txt and Organization JSON-LD for a failed agent-readiness layer?
+  phrasing_ops: 2
   slug: santosautomation-com-agent-readiness-api
 - baseURL: https://api.santosautomation.com
   baseurl_source: declared
   description: The Content Extraction API from santosautomation-com — 1 operation(s) for content extraction.
   name: santosautomation-com Content Extraction API
+  phrasing_intents:
+  - id: extractPageMarkdown
+    intent: Extract a page's readable content as Markdown
+    question: Can I get the main content of a public page as clean Markdown?
+  phrasing_ops: 1
   slug: santosautomation-com-content-extraction-api
 - baseURL: https://api.santosautomation.com
   baseurl_source: declared
   description: The Deep Page Audit API from santosautomation-com — 3 operation(s) for deep page audit.
   name: santosautomation-com Deep Page Audit API
+  phrasing_intents:
+  - id: getDeepAuditStatus
+    intent: Check a deep audit job's status
+    question: Has my deep website audit finished yet?
+  - id: getDeepAuditReport
+    intent: Get a completed deep audit report
+    question: What did the deep audit find about my site?
+  - id: cancelDeepAudit
+    intent: Cancel a queued deep audit job
+    question: Can I cancel a deep audit job that hasn't started?
+  phrasing_ops: 3
   slug: santosautomation-com-deep-page-audit-api
 - baseURL: https://api.santosautomation.com
   baseurl_source: declared
   description: The Deep Website Intelligence API from santosautomation-com — 1 operation(s) for deep website intelligence.
   name: santosautomation-com Deep Website Intelligence API
+  phrasing_intents:
+  - id: createDeepAudit
+    intent: Run a deep Chromium audit of a website
+    question: Can I run a full Playwright browser audit of a public page?
+  phrasing_ops: 1
   slug: santosautomation-com-deep-website-intelligence-api
 - baseURL: https://api.santosautomation.com
   baseurl_source: declared
   description: The Feed Parser API from santosautomation-com — 1 operation(s) for feed parser.
   name: santosautomation-com Feed Parser API
+  phrasing_intents:
+  - id: parseFeed
+    intent: Parse a public feed URL into normalized JSON
+    question: How do I turn an RSS, Atom or JSON feed into structured JSON?
+  phrasing_ops: 1
   slug: santosautomation-com-feed-parser-api
 - baseURL: https://api.santosautomation.com
   baseurl_source: declared
   description: The Free Tools API from santosautomation-com — 2 operation(s) for free tools.
   name: santosautomation-com Free Tools API
+  phrasing_intents:
+  - id: getAgentReadyBadge
+    intent: Get an Agent-Ready badge for a site
+    question: Can I get a shield badge showing a site's Agent Readiness grade?
+  - id: verifyReportSignature
+    intent: Verify an audit report's signature
+    question: How do I check that an audit report was actually signed by Santos?
+  phrasing_ops: 2
   slug: santosautomation-com-free-tools-api
 - baseURL: https://api.santosautomation.com
   baseurl_source: declared
   description: The Link Map API from santosautomation-com — 1 operation(s) for link map.
   name: santosautomation-com Link Map API
+  phrasing_intents:
+  - id: mapPageLinks
+    intent: Map a page's links into categories
+    question: How do I find the docs, pricing, API and careers links on a website?
+  phrasing_ops: 1
   slug: santosautomation-com-link-map-api
 - baseURL: https://api.santosautomation.com
   baseurl_source: declared
   description: The Quick Intelligence API from santosautomation-com — 2 operation(s) for quick intelligence.
   name: santosautomation-com Quick Intelligence API
+  phrasing_intents:
+  - id: auditWebsite
+    intent: Run a quick audit of a website
+    question: Can I get a quick audit of a website's intelligence score?
+  - id: auditWebsiteBatch
+    intent: Audit many websites in one batch
+    question: Can I audit up to 50 websites in a single batch?
+  phrasing_ops: 2
   slug: santosautomation-com-quick-intelligence-api
 - baseURL: https://api.santosautomation.com
   baseurl_source: declared
   description: The Safe Fetch API from santosautomation-com — 1 operation(s) for safe fetch.
   name: santosautomation-com Safe Fetch API
+  phrasing_intents:
+  - id: safeFetchUrl
+    intent: Fetch a public URL through the safe fetcher
+    question: How do I fetch a public website through the hardened safe fetcher?
+  phrasing_ops: 1
   slug: santosautomation-com-safe-fetch-api
 - baseURL: https://api.santosautomation.com
   baseurl_source: declared
   description: The Screenshot & PDF Render API from santosautomation-com — 1 operation(s) for screenshot & pdf render.
   name: santosautomation-com Screenshot & PDF Render API
+  phrasing_intents:
+  - id: renderScreenshot
+    intent: Render a page as a PNG, JPEG or PDF
+    question: How do I capture a screenshot of a deployed web page?
+  phrasing_ops: 1
   slug: santosautomation-com-screenshot-pdf-render-api
 - baseURL: https://api.santosautomation.com
   baseurl_source: declared
   description: The Structured Extraction API from santosautomation-com — 1 operation(s) for structured extraction.
   name: santosautomation-com Structured Extraction API
+  phrasing_intents:
+  - id: extractStructuredData
+    intent: Extract structured data from a web page
+    question: Can I pull structured data out of a public page with my own JSON Schema?
+  phrasing_ops: 1
   slug: santosautomation-com-structured-extraction-api
 - baseURL: https://api.santosautomation.com
   baseurl_source: declared
   description: The Summarizer API from santosautomation-com — 1 operation(s) for summarizer.
   name: santosautomation-com Summarizer API
+  phrasing_intents:
+  - id: summarizePage
+    intent: Summarize a public web page
+    question: Can I get a concise summary of a public website's content?
+  phrasing_ops: 1
   slug: santosautomation-com-summarizer-api
 artifact_total: 29
 common:
 - group: other
   href: https://artifacts.apis.io/santosautomation-com/capabilities/santosautomation-com-capability-edges.yml
-  title: ''
+  title: santosautomation-com Business Capability Map
   type: CapabilityMap
   url: capabilities/santosautomation-com-capability-edges.yml
 - group: agent
@@ -301,7 +380,7 @@ plans:
 - name: santosautomation-com Plans Pricing
   plan_count: 0
   slug: santosautomation-com-plans-pricing
-random_paper: 17
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: santosautomation-com Rate Limits
@@ -321,14 +400,14 @@ rules:
   slug: santosautomation-com-rules
 score:
   band: thin
-  composite: 38.1
+  composite: 38.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.04
+      contribution: -0.94
       facet: regulatory
       mean: 15.1
-      score: 8.2
+      score: 8.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -338,15 +417,15 @@ score:
       weight: 0.1
     base: 39.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.11
+    uncapped: 38.2
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.1
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
@@ -360,7 +439,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.0
+  previous_composite: 38.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,10 +455,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 8.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

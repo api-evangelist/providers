@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: Cloud Custodian provides rules-engine capabilities for managing cloud resources with security, compliance, and cost optimization policies.
@@ -94,7 +98,7 @@ common:
   type: SecurityPolicy
   url: https://github.com/cloud-custodian/cloud-custodian/blob/main/SECURITY.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/cloud-custodian/cloud-custodian/blob/main/LICENSE
 - group: auth
@@ -191,7 +195,7 @@ plans:
 - name: Cloud Custodian Plans Pricing
   plan_count: 3
   slug: cloud-custodian-plans-pricing
-random_paper: 10
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Cloud Custodian Rate Limits
@@ -222,14 +226,14 @@ rules:
   slug: cloud-custodian-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 36.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.74
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 10.2
       weight: 0.15
     - against: base
       contribution: 2.55
@@ -238,7 +242,7 @@ score:
       weight: 0.1
     base: 34.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.39
+    uncapped: 36.3
   coverage:
     artifact_dirs: 14
     catalog_earned: 55.9
@@ -257,16 +261,16 @@ score:
   open_source:
     applies: true
     score: 60.0
-  previous_composite: 36.5
+  previous_composite: 36.4
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

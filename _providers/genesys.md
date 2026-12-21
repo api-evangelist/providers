@@ -9,6 +9,7 @@ access_model:
   - plans
   - authentication
   - scopes
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -30,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-12-12'
+  score: 50.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1604
   human_in_the_loop: 43
@@ -53,7 +58,7 @@ agentic_access:
   operation_count: 3324
   slug: genesys-agentic-access
   summary_line: 3324 operations · 1604 acting · 43 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.mypurecloud.com
   baseurl_source: declared
@@ -187,11 +192,63 @@ apis:
   baseurl_source: declared
   description: Analytics querying and reporting.
   name: Genesys Analytics API
+  phrasing_intents:
+  - id: postAnalyticsActionsAggregatesJobs
+    intent: Run an async query for action aggregates
+    question: How do I run a long-running query for action aggregates without waiting?
+  - id: getAnalyticsActionsAggregatesJob
+    intent: Check an async action aggregates job
+    question: Has my action aggregates job finished?
+  - id: deleteAnalyticsActionsAggregatesJob
+    intent: Cancel an async action aggregates job
+    question: How do I cancel an action aggregates job I started?
+  - id: postAnalyticsActionsAggregatesQuery
+    intent: Query action aggregates synchronously
+    question: Can I get action aggregates back right away instead of as a job?
+  - id: getAnalyticsActionsAggregatesJobResults
+    intent: Fetch results of an action aggregates job
+    question: How do I page through the results of an action aggregates job?
+  - id: postAnalyticsAgentcopilotsAggregatesQuery
+    intent: Query agent copilot aggregates
+    question: How do I see how often agent copilots are used?
+  - id: getAnalyticsAgentStatus
+    intent: Get an agent's status and active sessions
+    question: Is a particular agent online and how many sessions do they have?
+  - id: postAnalyticsAgentsStatusCounts
+    intent: Count agents by status
+    question: How many agents are available, on a call or in a queue?
+  phrasing_ops: 148
   slug: genesys-analytics-api
 - baseURL: https://api.mypurecloud.com
   baseurl_source: declared
   description: Flows, Prompts, IVR schedules, Dependency Tracking
   name: Genesys Architect API
+  phrasing_intents:
+  - id: getFlowsDatatablesDivisionview
+    intent: Get a division view of a flow datatable
+    question: How do I read the division view of a flow datatable?
+  - id: getFlowsDatatableExportJob
+    intent: Check a flow datatable export job
+    question: Has my flow datatable export finished?
+  - id: postFlowsDatatableExportJobs
+    intent: Export all rows from a flow datatable
+    question: How do I export every row from a flow datatable?
+  - id: postFlowsDatatableImportCsvJobs
+    intent: Import rows from a CSV into a flow datatable
+    question: How do I import a CSV file into a flow datatable?
+  - id: getFlowsDatatableImportJob
+    intent: Check a flow datatable import job
+    question: Has my flow datatable import finished?
+  - id: getFlowsDatatableImportJobs
+    intent: List recent flow datatable import jobs
+    question: What import jobs have run on my flow datatable recently?
+  - id: postFlowsDatatableImportJobs
+    intent: Import rows into a flow datatable
+    question: How do I import a file of rows into a flow datatable?
+  - id: getFlowsDatatable
+    intent: Get a flow datatable's schema
+    question: How do I read the JSON schema of a flow datatable?
+  phrasing_ops: 154
   slug: genesys-architect-api
 - baseURL: https://api.mypurecloud.com
   baseurl_source: declared
@@ -469,6 +526,32 @@ apis:
   baseurl_source: declared
   description: The Conversations API from Genesys — 231 operation(s) for conversations.
   name: Genesys Conversations API
+  phrasing_intents:
+  - id: postAnalyticsConversationsAggregatesQuery
+    intent: Run a synchronous conversation aggregate query
+    question: How do I get conversation volume and service levels for a date range in one request?
+  - id: getAnalyticsConversationDetails
+    intent: Get one conversation's details
+    question: What happened in a single conversation?
+  - id: postAnalyticsConversationsAggregatesJobs
+    intent: Start an async conversation aggregate query
+    question: How do I run a large conversation aggregate query that may take a while?
+  - id: getAnalyticsConversationsAggregatesJob
+    intent: Check an async conversation aggregate job
+    question: Has my conversation aggregate job finished?
+  - id: deleteAnalyticsConversationsAggregatesJob
+    intent: Cancel an async conversation aggregate job
+    question: How do I cancel a conversation aggregate job I started?
+  - id: getAnalyticsConversationsAggregatesJobResults
+    intent: Fetch results of an async conversation aggregate job
+    question: Where do I get the results of a finished conversation aggregate job?
+  - id: postAnalyticsConversationsActivityQuery
+    intent: Query conversation activity observations
+    question: How do I see activity observations for conversations?
+  - id: postAnalyticsConversationsDetailsQuery
+    intent: Query conversation details
+    question: How do I find conversations that started within a date range?
+  phrasing_ops: 338
   slug: genesys-conversations-api
 - baseURL: https://api.mypurecloud.com
   baseurl_source: declared
@@ -588,6 +671,32 @@ apis:
   baseurl_source: declared
   description: External Organizations, contacts, notes and relationships
   name: Genesys External Contacts API
+  phrasing_intents:
+  - id: postExternalcontactsBulkContactsRemove
+    intent: Remove external contacts in bulk
+    question: How do I remove several external contacts at once?
+  - id: postExternalcontactsBulkContactsAdd
+    intent: Add external contacts in bulk
+    question: How do I import many external contacts in one request?
+  - id: postExternalcontactsBulkContacts
+    intent: Fetch external contacts in bulk
+    question: How do I look up several external contacts by ID at once?
+  - id: postExternalcontactsBulkContactsUpdate
+    intent: Update external contacts in bulk
+    question: How do I update many external contacts at once?
+  - id: postExternalcontactsBulkContactsUnresolved
+    intent: Fetch unresolved ancestor contacts
+    question: How do I find the ancestor contacts of external contacts that are still unresolved?
+  - id: postExternalcontactsBulkContactsDivisionviews
+    intent: Fetch external contacts across divisions
+    question: How do I see external contacts across multiple divisions?
+  - id: postExternalcontactsBulkContactsEnrich
+    intent: Enrich external contacts in bulk
+    question: How do I enrich several external contacts in one request?
+  - id: postExternalcontactsBulkNotesRemove
+    intent: Remove notes on external contacts in bulk
+    question: How do I remove notes from many external contacts at once?
+  phrasing_ops: 145
   slug: genesys-external-contacts-api
 - baseURL: https://api.mypurecloud.com
   baseurl_source: declared
@@ -903,6 +1012,32 @@ apis:
   baseurl_source: declared
   description: Knowledge administration and search
   name: Genesys Knowledge API
+  phrasing_intents:
+  - id: getKnowledgeKnowledgebaseCategories
+    intent: List categories in a knowledge base
+    question: What categories exist in my knowledge base?
+  - id: postKnowledgeKnowledgebaseCategories
+    intent: Create a category in a knowledge base
+    question: How do I create a new category under an existing category?
+  - id: getKnowledgeKnowledgebaseCategory
+    intent: Get a knowledge base category
+    question: What is the name and parent of a specific category?
+  - id: deleteKnowledgeKnowledgebaseCategory
+    intent: Delete a knowledge base category
+    question: How do I remove a category from a knowledge base?
+  - id: patchKnowledgeKnowledgebaseCategory
+    intent: Update a knowledge base category
+    question: Can I rename an existing category?
+  - id: getKnowledgeIntegrationOptions
+    intent: Get sync options for a knowledge integration
+    question: Which knowledge bases can a knowledge-connect integration sync with?
+  - id: getKnowledgeKnowledgebase
+    intent: Get a knowledge base
+    question: What language and status is a knowledge base in?
+  - id: deleteKnowledgeKnowledgebase
+    intent: Delete a knowledge base
+    question: How do I delete a knowledge base?
+  phrasing_ops: 130
   slug: genesys-knowledge-api
 - baseURL: https://api.mypurecloud.com
   baseurl_source: declared
@@ -1287,6 +1422,32 @@ apis:
   baseurl_source: declared
   description: The Outbound API from Genesys — 102 operation(s) for outbound.
   name: Genesys Outbound API
+  phrasing_intents:
+  - id: putOutboundCampaignAgent
+    intent: Notify an agent's state change in an outbound campaign
+    question: How do I tell the dialer an agent moved to a new stage?
+  - id: getOutboundAttemptlimit
+    intent: Get one outbound attempt limit set
+    question: What is the maximum number of calls allowed per contact in an attempt limit set?
+  - id: putOutboundAttemptlimit
+    intent: Update an outbound attempt limit set
+    question: How do I raise the maximum calls per contact in an attempt limit set?
+  - id: deleteOutboundAttemptlimit
+    intent: Delete an outbound attempt limit set
+    question: How do I remove an attempt limit set?
+  - id: getOutboundAttemptlimits
+    intent: List outbound attempt limit sets
+    question: Which attempt limit sets exist for dialer campaigns?
+  - id: postOutboundAttemptlimits
+    intent: Create an outbound attempt limit set
+    question: How do I cap how many times a contact can be called in a campaign?
+  - id: getOutboundCallanalysisresponseset
+    intent: Get a dialer call analysis response set
+    question: What responses does a dialer call analysis set define?
+  - id: putOutboundCallanalysisresponseset
+    intent: Update a dialer call analysis response set
+    question: How do I change the response a dialer gives to a disposition?
+  phrasing_ops: 180
   slug: genesys-outbound-api
 - baseURL: https://api.mypurecloud.com
   baseurl_source: declared
@@ -1354,6 +1515,32 @@ apis:
   baseurl_source: declared
   description: Evaluations, calibrations
   name: Genesys Quality API
+  phrasing_intents:
+  - id: postAnalyticsEvaluationsAggregatesQuery
+    intent: Run a synchronous query for evaluation aggregates
+    question: How do I get evaluation scores aggregated over a time range in one call?
+  - id: postAnalyticsEvaluationsAggregatesJobs
+    intent: Run an asynchronous query for evaluation aggregates
+    question: Can I kick off a long-running evaluation aggregates query and check it later?
+  - id: getAnalyticsEvaluationsAggregatesJob
+    intent: Check an evaluation aggregates query job
+    question: Has my evaluation aggregates query finished yet?
+  - id: deleteAnalyticsEvaluationsAggregatesJob
+    intent: Cancel an evaluation aggregates query job
+    question: Can I cancel an evaluation aggregates query that's still running?
+  - id: getAnalyticsEvaluationsAggregatesJobResults
+    intent: Fetch results of an evaluation aggregates query
+    question: Where do I get the evaluation aggregates results once the job completes?
+  - id: postAnalyticsSurveysAggregatesQuery
+    intent: Run a synchronous query for survey aggregates
+    question: How do I get survey scores aggregated over a time range in one call?
+  - id: postAnalyticsSurveysAggregatesJobs
+    intent: Run an asynchronous query for survey aggregates
+    question: Can I kick off a long-running survey aggregates query and check it later?
+  - id: getAnalyticsSurveysAggregatesJob
+    intent: Check a survey aggregates query job
+    question: Has my survey aggregates query finished yet?
+  phrasing_ops: 76
   slug: genesys-quality-api
 - baseURL: https://api.mypurecloud.com
   baseurl_source: declared
@@ -1421,6 +1608,32 @@ apis:
   baseurl_source: declared
   description: Queues, wrapup codes, skills, email & sms config, predictive routing
   name: Genesys Routing API
+  phrasing_intents:
+  - id: postAnalyticsQueuesObservationsQuery
+    intent: Query queue observations
+    question: How do I get queue wait time and occupancy observations for a filter?
+  - id: postAnalyticsRoutingActivityQuery
+    intent: Query user activity observations
+    question: How do I see how many conversations each agent handled?
+  - id: getRoutingQueueEstimatedwaittime
+    intent: Get a queue's estimated wait time
+    question: How long will a caller wait in a queue before an agent?
+  - id: getRoutingQueueMediatypeEstimatedwaittime
+    intent: Get wait time for a media type in a queue
+    question: How long does a chat wait in a queue before an agent?
+  - id: getRoutingAvailablemediatypes
+    intent: List media types available for routing
+    question: Which media types can I route to?
+  - id: getRoutingLanguage
+    intent: Get a routing language
+    question: How do I look up one routing language by ID?
+  - id: deleteRoutingLanguage
+    intent: Delete a routing language
+    question: How do I remove a language from routing?
+  - id: getRoutingLanguages
+    intent: List routing languages
+    question: Which languages are supported for routing?
+  phrasing_ops: 175
   slug: genesys-routing-api
 - baseURL: https://api.mypurecloud.com
   baseurl_source: declared
@@ -2128,7 +2341,85 @@ apis:
     question: How do I rotate an OAuth client's secret when it might have leaked?
   phrasing_ops: 13
   slug: genesys-oauth-api
-artifact_total: 364
+- baseURL: https://api.mypurecloud.com
+  baseurl_source: declared
+  description: Anomaly detection and monitoring
+  name: Genesys Anomaly Detection API
+  phrasing_intents:
+  - id: getSignalsAnomalydetectionQueueAnalysis
+    intent: Get forecasted bounds for a queue
+    question: What are the forecasted inbound volume bounds for a queue over a time range?
+  - id: getSignalsAnomalydetectionQueuesMonitored
+    intent: List queues under anomaly detection
+    question: Which queues are currently monitored for anomalies?
+  - id: patchSignalsAnomalydetectionQueuesMonitored
+    intent: Add or remove queues from anomaly monitoring
+    question: How do I turn anomaly detection on for a queue?
+  - id: getSignalsAnomalydetectionQueuesAvailable
+    intent: List queues eligible for anomaly detection
+    question: Which queues can I enable anomaly detection on?
+  - id: getSignalsAnomalydetectionSettings
+    intent: Get anomaly detection settings
+    question: What time zone and start day of week are used for anomaly detection?
+  - id: putSignalsAnomalydetectionSettings
+    intent: Update anomaly detection settings
+    question: How do I change the time zone used for anomaly evaluation?
+  - id: postSignalsAnomalydetectionQueueAnomaliesExportsJobs
+    intent: Export queue anomaly data
+    question: How do I export queue anomaly data for a date range?
+  - id: postSignalsAnomalydetectionQueueAnomaliesSummary
+    intent: Summarize queue anomalies over a period
+    question: What's the overall summary of queue anomalies over a time range?
+  phrasing_ops: 12
+  slug: genesys-anomaly-detection-api
+- baseURL: https://api.mypurecloud.com
+  baseurl_source: declared
+  description: Dependency tracking for entities
+  name: Genesys Dependencies API
+  phrasing_intents:
+  - id: getDependenciesTypeEntityTypeIdEntityIdConnectionsRequires
+    intent: List what an entity depends on
+    question: What other entities does this entity depend on?
+  - id: getDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredby
+    intent: List what depends on an entity
+    question: Which entities depend on this one?
+  - id: getDependenciesTypeEntityTypeIdEntityIdConnectionsRequiredbycounts
+    intent: Estimate how many entities depend on this one
+    question: How many entities depend on this one, including indirectly?
+  phrasing_ops: 3
+  slug: genesys-dependencies-api
+- baseURL: https://api.mypurecloud.com
+  baseurl_source: declared
+  description: The Virtual Agents API from Genesys, for virtual agents.
+  name: Genesys Virtual Agents API
+  phrasing_intents:
+  - id: getAgenticVirtualagentJob
+    intent: Check a virtual agent job
+    question: Has the job to publish a virtual agent version finished?
+  - id: deleteAgenticVirtualagentJobs
+    intent: Delete a virtual agent
+    question: How do I delete a virtual agent?
+  - id: getAgenticVirtualagent
+    intent: Get a virtual agent
+    question: What is the current state of a virtual agent?
+  - id: patchAgenticVirtualagent
+    intent: Rename or update a virtual agent
+    question: How do I rename a virtual agent?
+  - id: postAgenticVirtualagentVersionJobs
+    intent: Publish a virtual agent version
+    question: How do I publish a new version of a virtual agent?
+  - id: getAgenticVirtualagentVersion
+    intent: Get a virtual agent version
+    question: What does a specific version of a virtual agent contain?
+  - id: patchAgenticVirtualagentVersion
+    intent: Update a virtual agent version
+    question: How do I edit the definition of a virtual agent version?
+  - id: getAgenticVirtualagentVersionJob
+    intent: Check a virtual agent version job
+    question: Has the publishing of a virtual agent version finished?
+  phrasing_ops: 11
+  slug: genesys-virtual-agents-api
+artifact_total: 589
 asyncapis:
 - description: ''
   name: Genesys Notifications Webhooks
@@ -2396,6 +2687,24 @@ collections:
   name: PureCloud Platform Agent Assistants Workforce Management API
   slug: open-genesys-workforce-management-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/genesys/rate-limits/genesys-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/genesys-rate-limits.yml
+- group: build
+  href: https://artifacts.apis.io/genesys/mcp/genesys-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/genesys-tool-crosswalk.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.genesys.com/company/newsroom
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.genesys.com/company/leadership
 - group: commercial
   href: https://artifacts.apis.io/genesys/finops/genesys-finops.yml
   title: ''
@@ -2461,7 +2770,7 @@ common:
   url: plans/genesys-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/genesys/capabilities/genesys-capability-edges.yml
-  title: ''
+  title: Genesys Business Capability Map
   type: CapabilityMap
   url: capabilities/genesys-capability-edges.yml
 - group: other
@@ -2651,15 +2960,36 @@ json_schemas:
 - name: ActionMap
   property_count: 20
   slug: genesys-action-map
+- name: ActivityPlanResponse
+  property_count: 27
+  slug: genesys-activity-plan-response
 - name: ADFS
   property_count: 19
   slug: genesys-adfs
 - name: AgentChecklist
   property_count: 9
   slug: genesys-agent-checklist
+- name: AgentGreeting
+  property_count: 6
+  slug: genesys-agent-greeting
 - name: AnalyticsConversationWithoutAttributes
   property_count: 22
   slug: genesys-analytics-conversation-without-attributes
+- name: Annotation
+  property_count: 15
+  slug: genesys-annotation
+- name: ApiUsageClientQuery
+  property_count: 4
+  slug: genesys-api-usage-client-query
+- name: ApiUsageOrganizationQuery
+  property_count: 4
+  slug: genesys-api-usage-organization-query
+- name: ApiUsageQueryResult
+  property_count: 3
+  slug: genesys-api-usage-query-result
+- name: ApiUsageSimpleSearch
+  property_count: 5
+  slug: genesys-api-usage-simple-search
 - name: AssistantCopilotVariationListing
   property_count: 4
   slug: genesys-assistant-copilot-variation-listing
@@ -2705,12 +3035,21 @@ json_schemas:
 - name: AuthorizationSettings
   property_count: 6
   slug: genesys-authorization-settings
+- name: AuthzDivisionCursorListing
+  property_count: 4
+  slug: genesys-authz-division-cursor-listing
+- name: AuthzDivisionEntityListing
+  property_count: 10
+  slug: genesys-authz-division-entity-listing
 - name: AuthzDivision
   property_count: 6
   slug: genesys-authz-division
 - name: AutoAnswerSettings
   property_count: 1
   slug: genesys-auto-answer-settings
+- name: AvailableTopicEntityListing
+  property_count: 1
+  slug: genesys-available-topic-entity-listing
 - name: AvailableTranslations
   property_count: 2
   slug: genesys-available-translations
@@ -2738,6 +3077,12 @@ json_schemas:
 - name: BusinessRulesDataSchema
   property_count: 9
   slug: genesys-business-rules-data-schema
+- name: CampaignRule
+  property_count: 16
+  slug: genesys-campaign-rule
+- name: Campaign
+  property_count: 42
+  slug: genesys-campaign
 - name: Case
   property_count: 21
   slug: genesys-case
@@ -2747,9 +3092,27 @@ json_schemas:
 - name: CelebrationStateParam
   property_count: 1
   slug: genesys-celebration-state-param
+- name: Certificate
+  property_count: 1
+  slug: genesys-certificate
+- name: ChannelEntityListing
+  property_count: 1
+  slug: genesys-channel-entity-listing
+- name: Channel
+  property_count: 3
+  slug: genesys-channel
+- name: ChannelTopicEntityListing
+  property_count: 1
+  slug: genesys-channel-topic-entity-listing
+- name: ChannelTopic
+  property_count: 5
+  slug: genesys-channel-topic
 - name: ChatMessageResponse
   property_count: 15
   slug: genesys-chat-message-response
+- name: ClientPublicApiUsageQueryRequest
+  property_count: 9
+  slug: genesys-client-public-api-usage-query-request
 - name: CoachingAnnotation
   property_count: 9
   slug: genesys-coaching-annotation
@@ -2762,6 +3125,9 @@ json_schemas:
 - name: CoachingScheduleSlotsJobRequest
   property_count: 6
   slug: genesys-coaching-schedule-slots-job-request
+- name: CobrowseWebMessagingSession
+  property_count: 7
+  slug: genesys-cobrowse-web-messaging-session
 - name: CommandStatus
   property_count: 8
   slug: genesys-command-status
@@ -2774,6 +3140,12 @@ json_schemas:
 - name: CommonRule
   property_count: 15
   slug: genesys-common-rule
+- name: ContactList
+  property_count: 20
+  slug: genesys-contact-list
+- name: ContactListTemplate
+  property_count: 17
+  slug: genesys-contact-list-template
 - name: ContestsCreateRequest
   property_count: 15
   slug: genesys-contests-create-request
@@ -2804,15 +3176,30 @@ json_schemas:
 - name: CreateGuideVersion
   property_count: 4
   slug: genesys-create-guide-version
+- name: CreateQueueRequest
+  property_count: 42
+  slug: genesys-create-queue-request
 - name: CreateRecognition
   property_count: 6
   slug: genesys-create-recognition
 - name: CreateRoomRequest
   property_count: 3
   slug: genesys-create-room-request
+- name: CreateScheduledTriggerRequest
+  property_count: 5
+  slug: genesys-create-scheduled-trigger-request
 - name: CreateShareResponse
   property_count: 11
   slug: genesys-create-share-response
+- name: CreateTriggerRequest
+  property_count: 8
+  slug: genesys-create-trigger-request
+- name: CreateWebChatConversationRequest
+  property_count: 6
+  slug: genesys-create-web-chat-conversation-request
+- name: CreateWorkPlan
+  property_count: 31
+  slug: genesys-create-work-plan
 - name: CustomProvider
   property_count: 20
   slug: genesys-custom-provider
@@ -2852,12 +3239,30 @@ json_schemas:
 - name: DefaultGreetingList
   property_count: 10
   slug: genesys-default-greeting-list
+- name: DeploymentIdentityResolutionConfig
+  property_count: 5
+  slug: genesys-deployment-identity-resolution-config
+- name: DialerContact
+  property_count: 15
+  slug: genesys-dialer-contact
+- name: DictionaryFeedback
+  property_count: 16
+  slug: genesys-dictionary-feedback
+- name: DirectoryUserDevicesListing
+  property_count: 10
+  slug: genesys-directory-user-devices-listing
 - name: Document
   property_count: 31
   slug: genesys-document
+- name: DocumentationSearchResponse
+  property_count: 9
+  slug: genesys-documentation-search-response
 - name: DomainEntityListing
   property_count: 10
   slug: genesys-domain-entity-listing
+- name: DomainLogicalInterface
+  property_count: 42
+  slug: genesys-domain-logical-interface
 - name: DomainOrganizationRoleCreate
   property_count: 15
   slug: genesys-domain-organization-role-create
@@ -2870,6 +3275,9 @@ json_schemas:
 - name: Draft
   property_count: 8
   slug: genesys-draft
+- name: Edge
+  property_count: 43
+  slug: genesys-edge
 - name: EmailSettings
   property_count: 1
   slug: genesys-email-settings
@@ -2879,12 +3287,63 @@ json_schemas:
 - name: EmergencyLocation
   property_count: 6
   slug: genesys-emergency-location
+- name: EscalationRuleResponse
+  property_count: 15
+  slug: genesys-escalation-rule-response
+- name: EvaluationAggregationQuery
+  property_count: 9
+  slug: genesys-evaluation-aggregation-query
+- name: EvaluationAsyncAggregationQuery
+  property_count: 10
+  slug: genesys-evaluation-async-aggregation-query
+- name: EvaluationResponse
+  property_count: 42
+  slug: genesys-evaluation-response
+- name: Evaluation
+  property_count: 43
+  slug: genesys-evaluation
+- name: EventAggregatesQueryRequest
+  property_count: 1
+  slug: genesys-event-aggregates-query-request
+- name: EventAggregatesResponse
+  property_count: 2
+  slug: genesys-event-aggregates-response
+- name: EventDefinitionListing
+  property_count: 1
+  slug: genesys-event-definition-listing
+- name: EventDefinition
+  property_count: 3
+  slug: genesys-event-definition
+- name: EventQueryRequest
+  property_count: 4
+  slug: genesys-event-query-request
+- name: EventQueryResponse
+  property_count: 4
+  slug: genesys-event-query-response
+- name: ExecutionDataGlobalSettingsResponse
+  property_count: 7
+  slug: genesys-execution-data-global-settings-response
+- name: ExecutionDataSettingsRequest
+  property_count: 1
+  slug: genesys-execution-data-settings-request
+- name: ExportScriptRequest
+  property_count: 2
+  slug: genesys-export-script-request
 - name: ExternalContact
   property_count: 38
   slug: genesys-external-contact
+- name: ExternalContactsSettings
+  property_count: 2
+  slug: genesys-external-contacts-settings
 - name: ExternalOrganization
   property_count: 24
   slug: genesys-external-organization
+- name: FacebookDataIngestionRuleResponse
+  property_count: 12
+  slug: genesys-facebook-data-ingestion-rule-response
+- name: FacebookDataIngestionRuleVersionResponse
+  property_count: 12
+  slug: genesys-facebook-data-ingestion-rule-version-response
 - name: FaxConfig
   property_count: 2
   slug: genesys-fax-config
@@ -2897,6 +3356,9 @@ json_schemas:
 - name: FaxSummary
   property_count: 3
   slug: genesys-fax-summary
+- name: FieldConfig
+  property_count: 8
+  slug: genesys-field-config
 - name: FlowActivityQuery
   property_count: 4
   slug: genesys-flow-activity-query
@@ -2924,6 +3386,15 @@ json_schemas:
 - name: Function
   property_count: 8
   slug: genesys-function
+- name: FunctionUploadRequest
+  property_count: 2
+  slug: genesys-function-upload-request
+- name: FunctionUploadResponse
+  property_count: 3
+  slug: genesys-function-upload-response
+- name: GamificationContestPrizeImageUploadUrlRequest
+  property_count: 6
+  slug: genesys-gamification-contest-prize-image-upload-url-request
 - name: GDPRRequestEntityListing
   property_count: 10
   slug: genesys-gdprrequest-entity-listing
@@ -2951,6 +3422,12 @@ json_schemas:
 - name: GetRulesQuery
   property_count: 9
   slug: genesys-get-rules-query
+- name: GetUploadSourceUrlJobStatusResponse
+  property_count: 5
+  slug: genesys-get-upload-source-url-job-status-response
+- name: GKNDocumentationSearchResponse
+  property_count: 9
+  slug: genesys-gkndocumentation-search-response
 - name: GreetingListing
   property_count: 10
   slug: genesys-greeting-listing
@@ -2990,9 +3467,24 @@ json_schemas:
 - name: GuideVersion
   property_count: 10
   slug: genesys-guide-version
+- name: IdleTokenTimeout
+  property_count: 5
+  slug: genesys-idle-token-timeout
+- name: ImportScriptStatusResponse
+  property_count: 3
+  slug: genesys-import-script-status-response
+- name: InboundRoute
+  property_count: 19
+  slug: genesys-inbound-route
 - name: InfrastructureascodeJob
   property_count: 10
   slug: genesys-infrastructureascode-job
+- name: InstagramDataIngestionRuleResponse
+  property_count: 12
+  slug: genesys-instagram-data-ingestion-rule-response
+- name: InstagramDataIngestionRuleVersionResponse
+  property_count: 12
+  slug: genesys-instagram-data-ingestion-rule-version-response
 - name: IntegrationConfiguration
   property_count: 8
   slug: genesys-integration-configuration
@@ -3005,6 +3497,9 @@ json_schemas:
 - name: IntentsCategory
   property_count: 5
   slug: genesys-intents-category
+- name: IpAddressRangeListing
+  property_count: 1
+  slug: genesys-ip-address-range-listing
 - name: IVR
   property_count: 18
   slug: genesys-ivr
@@ -3014,6 +3509,9 @@ json_schemas:
 - name: JourneyAsyncAggregationQuery
   property_count: 10
   slug: genesys-journey-async-aggregation-query
+- name: JsonNodeSearchResponse
+  property_count: 10
+  slug: genesys-json-node-search-response
 - name: KnowledgeBase
   property_count: 12
   slug: genesys-knowledge-base
@@ -3041,9 +3539,78 @@ json_schemas:
 - name: LanguageSupportResponse
   property_count: 1
   slug: genesys-language-support-response
+- name: LearningCoverArtUploadUrlRequest
+  property_count: 5
+  slug: genesys-learning-cover-art-upload-url-request
 - name: LearningModule
   property_count: 27
   slug: genesys-learning-module
+- name: LibraryEntityListing
+  property_count: 10
+  slug: genesys-library-entity-listing
+- name: Library
+  property_count: 8
+  slug: genesys-library
+- name: LicenseBatchAssignmentRequest
+  property_count: 1
+  slug: genesys-license-batch-assignment-request
+- name: LicenseDefinition
+  property_count: 6
+  slug: genesys-license-definition
+- name: LicenseOrgToggle
+  property_count: 2
+  slug: genesys-license-org-toggle
+- name: LicenseUpdateStatus
+  property_count: 3
+  slug: genesys-license-update-status
+- name: LicenseUser
+  property_count: 3
+  slug: genesys-license-user
+- name: LimitChangeRequestDetails
+  property_count: 14
+  slug: genesys-limit-change-request-details
+- name: LimitChangeRequestsEntityListing
+  property_count: 4
+  slug: genesys-limit-change-requests-entity-listing
+- name: Line
+  property_count: 22
+  slug: genesys-line
+- name: LocationCreateDefinition
+  property_count: 8
+  slug: genesys-location-create-definition
+- name: LocationDefinition
+  property_count: 16
+  slug: genesys-location-definition
+- name: LocationEntityListing
+  property_count: 10
+  slug: genesys-location-entity-listing
+- name: LocationSearchRequest
+  property_count: 7
+  slug: genesys-location-search-request
+- name: LocationUpdateDefinition
+  property_count: 8
+  slug: genesys-location-update-definition
+- name: LocationsSearchResponse
+  property_count: 9
+  slug: genesys-locations-search-response
+- name: LogCaptureDownloadExecutionResponse
+  property_count: 6
+  slug: genesys-log-capture-download-execution-response
+- name: LogCaptureQueryRequest
+  property_count: 3
+  slug: genesys-log-capture-query-request
+- name: LogCaptureQueryResponse
+  property_count: 3
+  slug: genesys-log-capture-query-response
+- name: LogCaptureUserConfigurationListing
+  property_count: 3
+  slug: genesys-log-capture-user-configuration-listing
+- name: LogCaptureUserConfigurationResponse
+  property_count: 4
+  slug: genesys-log-capture-user-configuration-response
+- name: LogCaptureUserConfiguration
+  property_count: 5
+  slug: genesys-log-capture-user-configuration
 - name: MaskingRuleListing
   property_count: 1
   slug: genesys-masking-rule-listing
@@ -3056,6 +3623,21 @@ json_schemas:
 - name: MaskingRuleValidateResponse
   property_count: 3
   slug: genesys-masking-rule-validate-response
+- name: MessagingCampaign
+  property_count: 21
+  slug: genesys-messaging-campaign
+- name: MessagingConfigListing
+  property_count: 10
+  slug: genesys-messaging-config-listing
+- name: MessagingSettingDefaultRequest
+  property_count: 1
+  slug: genesys-messaging-setting-default-request
+- name: MessagingSettingRequest
+  property_count: 5
+  slug: genesys-messaging-setting-request
+- name: MessagingSetting
+  property_count: 10
+  slug: genesys-messaging-setting
 - name: MinerExecuteRequest
   property_count: 6
   slug: genesys-miner-execute-request
@@ -3080,15 +3662,84 @@ json_schemas:
 - name: NuanceBot
   property_count: 13
   slug: genesys-nuance-bot
+- name: OAuthAuthorization
+  property_count: 11
+  slug: genesys-oauth-authorization
+- name: OAuthClientEntityListing
+  property_count: 10
+  slug: genesys-oauth-client-entity-listing
+- name: OAuthClientRequest
+  property_count: 10
+  slug: genesys-oauth-client-request
+- name: OAuthClient
+  property_count: 17
+  slug: genesys-oauth-client
+- name: OrgAuthSettings
+  property_count: 7
+  slug: genesys-org-auth-settings
+- name: OrganizationCallMetrics
+  property_count: 9
+  slug: genesys-organization-call-metrics
+- name: OrganizationFeatures
+  property_count: 13
+  slug: genesys-organization-features
+- name: OrganizationLink
+  property_count: 5
+  slug: genesys-organization-link
+- name: OrganizationPresence
+  property_count: 11
+  slug: genesys-organization-presence
+- name: OrganizationPublicApiUsageQueryRequest
+  property_count: 10
+  slug: genesys-organization-public-api-usage-query-request
+- name: Organization
+  property_count: 15
+  slug: genesys-organization
+- name: OrphanRecording
+  property_count: 16
+  slug: genesys-orphan-recording
+- name: Page
+  property_count: 8
+  slug: genesys-page
+- name: ParsedCertificate
+  property_count: 1
+  slug: genesys-parsed-certificate
 - name: PatchActionMap
   property_count: 20
   slug: genesys-patch-action-map
+- name: Phone
+  property_count: 27
+  slug: genesys-phone
 - name: PolicyAttributeSet
   property_count: 5
   slug: genesys-policy-attribute-set
+- name: PostTextRequest
+  property_count: 14
+  slug: genesys-post-text-request
+- name: PostTextResponse
+  property_count: 10
+  slug: genesys-post-text-response
+- name: Program
+  property_count: 12
+  slug: genesys-program
+- name: PublishScriptRequestData
+  property_count: 2
+  slug: genesys-publish-script-request-data
 - name: PureEngage
   property_count: 20
   slug: genesys-pure-engage
+- name: PushDeviceInsertRequest
+  property_count: 4
+  slug: genesys-push-device-insert-request
+- name: PushDeviceUpdateRequest
+  property_count: 2
+  slug: genesys-push-device-update-request
+- name: QueueRequest
+  property_count: 41
+  slug: genesys-queue-request
+- name: Queue
+  property_count: 41
+  slug: genesys-queue
 - name: RecognitionBase
   property_count: 10
   slug: genesys-recognition-base
@@ -3098,12 +3749,36 @@ json_schemas:
 - name: Recognitions
   property_count: 5
   slug: genesys-recognitions
+- name: RecordingJob
+  property_count: 14
+  slug: genesys-recording-job
+- name: RecordingJobsQuery
+  property_count: 13
+  slug: genesys-recording-jobs-query
+- name: RecordingMetadata
+  property_count: 22
+  slug: genesys-recording-metadata
+- name: Recording
+  property_count: 35
+  slug: genesys-recording
 - name: ReportingExportJobRequest
   property_count: 21
   slug: genesys-reporting-export-job-request
 - name: ReportingExportJobResponse
   property_count: 34
   slug: genesys-reporting-export-job-response
+- name: ResponseAsset
+  property_count: 12
+  slug: genesys-response-asset
+- name: ResponseAssetSearchRequest
+  property_count: 5
+  slug: genesys-response-asset-search-request
+- name: ResponseEntityListing
+  property_count: 10
+  slug: genesys-response-entity-listing
+- name: Response
+  property_count: 16
+  slug: genesys-response
 - name: Room
   property_count: 11
   slug: genesys-room
@@ -3116,9 +3791,63 @@ json_schemas:
 - name: Schedule
   property_count: 16
   slug: genesys-schedule
+- name: ScheduledTrigger
+  property_count: 8
+  slug: genesys-scheduled-trigger
 - name: SchemaQuantityLimits
   property_count: 16
   slug: genesys-schema-quantity-limits
+- name: ScimConfigResourceType
+  property_count: 8
+  slug: genesys-scim-config-resource-type
+- name: ScimGroupListResponse
+  property_count: 5
+  slug: genesys-scim-group-list-response
+- name: ScimServiceProviderConfig
+  property_count: 10
+  slug: genesys-scim-service-provider-config
+- name: ScimV2CreateUser
+  property_count: 13
+  slug: genesys-scim-v2-create-user
+- name: ScimV2Group
+  property_count: 6
+  slug: genesys-scim-v2-group
+- name: ScimV2User
+  property_count: 15
+  slug: genesys-scim-v2-user
+- name: ScreenMonitorSettings
+  property_count: 2
+  slug: genesys-screen-monitor-settings
+- name: ScreenMonitoringDetails
+  property_count: 1
+  slug: genesys-screen-monitoring-details
+- name: ScreenMonitoringSessionEntityListing
+  property_count: 1
+  slug: genesys-screen-monitoring-session-entity-listing
+- name: ScreenMonitoringSession
+  property_count: 8
+  slug: genesys-screen-monitoring-session
+- name: ScreenMonitoringUserDetailsEntityListing
+  property_count: 1
+  slug: genesys-screen-monitoring-user-details-entity-listing
+- name: ScriptEntityListing
+  property_count: 11
+  slug: genesys-script-entity-listing
+- name: Script
+  property_count: 15
+  slug: genesys-script
+- name: SearchRequest
+  property_count: 10
+  slug: genesys-search-request
+- name: SelfAgentGreeting
+  property_count: 6
+  slug: genesys-self-agent-greeting
+- name: SentimentFeedback
+  property_count: 6
+  slug: genesys-sentiment-feedback
+- name: ServerDate
+  property_count: 1
+  slug: genesys-server-date
 - name: Session
   property_count: 51
   slug: genesys-session
@@ -3128,12 +3857,123 @@ json_schemas:
 - name: SignedData
   property_count: 1
   slug: genesys-signed-data
+- name: SipSearchResult
+  property_count: 8
+  slug: genesys-sip-search-result
+- name: SIPSearchPublicRequest
+  property_count: 10
+  slug: genesys-sipsearch-public-request
+- name: Site
+  property_count: 31
+  slug: genesys-site
+- name: SmsPhoneNumber
+  property_count: 28
+  slug: genesys-sms-phone-number
+- name: SocialMediaAsyncAggregationQuery
+  property_count: 7
+  slug: genesys-social-media-async-aggregation-query
+- name: StaCategory
+  property_count: 10
+  slug: genesys-sta-category
+- name: StartScreenMonitorResponseBody
+  property_count: 1
+  slug: genesys-start-screen-monitor-response-body
+- name: StationEntityListing
+  property_count: 11
+  slug: genesys-station-entity-listing
+- name: Station
+  property_count: 16
+  slug: genesys-station
+- name: SuggestSearchRequest
+  property_count: 3
+  slug: genesys-suggest-search-request
 - name: SummarySetting
   property_count: 18
   slug: genesys-summary-setting
+- name: SupportedContentListing
+  property_count: 10
+  slug: genesys-supported-content-listing
+- name: SupportedContent
+  property_count: 9
+  slug: genesys-supported-content
+- name: SurveyAggregationQuery
+  property_count: 9
+  slug: genesys-survey-aggregation-query
+- name: SurveyAsyncAggregationQuery
+  property_count: 10
+  slug: genesys-survey-async-aggregation-query
+- name: TeamActivityQuery
+  property_count: 4
+  slug: genesys-team-activity-query
+- name: TeamActivityResponse
+  property_count: 2
+  slug: genesys-team-activity-response
+- name: TeamMemberAddListingResponse
+  property_count: 2
+  slug: genesys-team-member-add-listing-response
+- name: Team
+  property_count: 8
+  slug: genesys-team
+- name: TeamSearchRequest
+  property_count: 6
+  slug: genesys-team-search-request
+- name: TeamsSearchResponse
+  property_count: 9
+  slug: genesys-teams-search-response
+- name: TextBotFlowLaunchRequest
+  property_count: 6
+  slug: genesys-text-bot-flow-launch-request
+- name: TextBotFlowLaunchResponse
+  property_count: 1
+  slug: genesys-text-bot-flow-launch-response
+- name: TextBotFlowTurnRequest
+  property_count: 5
+  slug: genesys-text-bot-flow-turn-request
+- name: TextBotFlowTurnResponse
+  property_count: 7
+  slug: genesys-text-bot-flow-turn-response
+- name: TimeOffRequestResponse
+  property_count: 25
+  slug: genesys-time-off-request-response
+- name: TimeZoneEntityListing
+  property_count: 10
+  slug: genesys-time-zone-entity-listing
+- name: TokenInfo
+  property_count: 6
+  slug: genesys-token-info
+- name: Topic
+  property_count: 16
+  slug: genesys-topic
+- name: TranscriptSearchRequest
+  property_count: 8
+  slug: genesys-transcript-search-request
+- name: Trigger
+  property_count: 11
+  slug: genesys-trigger
+- name: Trunk
+  property_count: 29
+  slug: genesys-trunk
+- name: TrustCreate
+  property_count: 5
+  slug: genesys-trust-create
+- name: TrustGroup
+  property_count: 18
+  slug: genesys-trust-group
+- name: TrustRequest
+  property_count: 7
+  slug: genesys-trust-request
+- name: TrustUser
+  property_count: 39
+  slug: genesys-trust-user
+- name: TrusteeAuditQueryRequest
+  property_count: 7
+  slug: genesys-trustee-audit-query-request
 - name: TrusteeBillingOverview
   property_count: 17
   slug: genesys-trustee-billing-overview
+- name: Trustee
+  property_count: 10
+  slug: genesys-trustee
 - name: UnifiedCommunicationsIntegration
   property_count: 14
   slug: genesys-unified-communications-integration
@@ -3143,27 +3983,159 @@ json_schemas:
 - name: UpdateGuideVersion
   property_count: 4
   slug: genesys-update-guide-version
+- name: UpdateScheduledTriggerRequest
+  property_count: 6
+  slug: genesys-update-scheduled-trigger-request
+- name: UpdateTriggerRequest
+  property_count: 9
+  slug: genesys-update-trigger-request
+- name: UploadUrlRequest
+  property_count: 5
+  slug: genesys-upload-url-request
 - name: UrlResponse
   property_count: 1
   slug: genesys-url-response
 - name: UserChatSettingsPost
   property_count: 3
   slug: genesys-user-chat-settings-post
+- name: UserDevice
+  property_count: 10
+  slug: genesys-user-device
+- name: UserLicensesEntityListing
+  property_count: 5
+  slug: genesys-user-licenses-entity-listing
+- name: UserMe
+  property_count: 56
+  slug: genesys-user-me
+- name: UserPresence
+  property_count: 10
+  slug: genesys-user-presence
+- name: UserQueue
+  property_count: 41
+  slug: genesys-user-queue
+- name: UserRecordingEntityListing
+  property_count: 10
+  slug: genesys-user-recording-entity-listing
+- name: UserRecording
+  property_count: 12
+  slug: genesys-user-recording
+- name: UserScheduleAdherence
+  property_count: 24
+  slug: genesys-user-schedule-adherence
+- name: User
+  property_count: 39
+  slug: genesys-user
+- name: UserSearchRequest
+  property_count: 9
+  slug: genesys-user-search-request
 - name: UserSettingsForChat
   property_count: 4
   slug: genesys-user-settings-for-chat
+- name: UsersRulesCreateRuleRequest
+  property_count: 4
+  slug: genesys-users-rules-create-rule-request
+- name: UsersRulesDependentList
+  property_count: 10
+  slug: genesys-users-rules-dependent-list
+- name: UsersRulesDependent
+  property_count: 8
+  slug: genesys-users-rules-dependent
+- name: UsersRulesRuleList
+  property_count: 10
+  slug: genesys-users-rules-rule-list
+- name: UsersRulesRule
+  property_count: 13
+  slug: genesys-users-rules-rule
+- name: UsersRulesRuleSettings
+  property_count: 2
+  slug: genesys-users-rules-rule-settings
+- name: VoicemailGroupPolicy
+  property_count: 15
+  slug: genesys-voicemail-group-policy
+- name: VoicemailMailboxInfo
+  property_count: 13
+  slug: genesys-voicemail-mailbox-info
+- name: VoicemailMessage
+  property_count: 21
+  slug: genesys-voicemail-message
+- name: VoicemailOrganizationPolicy
+  property_count: 11
+  slug: genesys-voicemail-organization-policy
+- name: VoicemailUserPolicy
+  property_count: 5
+  slug: genesys-voicemail-user-policy
+- name: VoicemailsSearchResponse
+  property_count: 9
+  slug: genesys-voicemails-search-response
+- name: WebChatDeployment
+  property_count: 10
+  slug: genesys-web-chat-deployment
+- name: WebChatGuestMediaRequest
+  property_count: 7
+  slug: genesys-web-chat-guest-media-request
+- name: WebChatMemberInfo
+  property_count: 13
+  slug: genesys-web-chat-member-info
+- name: WebChatMessage
+  property_count: 8
+  slug: genesys-web-chat-message
+- name: WebChatTyping
+  property_count: 4
+  slug: genesys-web-chat-typing
+- name: WebDeploymentActiveConfigurationOnDeployment
+  property_count: 2
+  slug: genesys-web-deployment-active-configuration-on-deployment
+- name: WebDeploymentConfigurationVersion
+  property_count: 23
+  slug: genesys-web-deployment-configuration-version
+- name: WebDeployment
+  property_count: 15
+  slug: genesys-web-deployment
+- name: WebDeploymentsOAuthExchangeRequest
+  property_count: 3
+  slug: genesys-web-deployments-oauth-exchange-request
 - name: WebEventResponse
   property_count: 18
   slug: genesys-web-event-response
+- name: WebMessagingMessageEntityList
+  property_count: 5
+  slug: genesys-web-messaging-message-entity-list
 - name: WhatsAppIntegration
   property_count: 19
   slug: genesys-whats-app-integration
+- name: WidgetDeploymentEntityListing
+  property_count: 3
+  slug: genesys-widget-deployment-entity-listing
+- name: WidgetDeployment
+  property_count: 10
+  slug: genesys-widget-deployment
+- name: WorkPlan
+  property_count: 36
+  slug: genesys-work-plan
+- name: WorkPlanValidationRequest
+  property_count: 35
+  slug: genesys-work-plan-validation-request
+- name: Workitem
+  property_count: 37
+  slug: genesys-workitem
+- name: WorkitemUpdate
+  property_count: 24
+  slug: genesys-workitem-update
+- name: WorkitemVersion
+  property_count: 38
+  slug: genesys-workitem-version
 - name: WorkspaceMember
   property_count: 9
   slug: genesys-workspace-member
 - name: Workspace
   property_count: 12
   slug: genesys-workspace
+- name: WorktypeCreate
+  property_count: 20
+  slug: genesys-worktype-create
+- name: WorktypeVersion
+  property_count: 27
+  slug: genesys-worktype-version
 jsonld:
 - class_count: 120
   name: Genesys Context
@@ -3174,13 +4146,13 @@ modified: '2026-07-19'
 name: Genesys
 nav: Providers
 network: true
-overview: 'Genesys publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 87 APIs, including Agent Assistants API, Agent Copilot API, Agent UI API, and 84 more. Tagged areas include Company, Software, Contact Center, Customer Experience, and CCaaS.
+overview: 'Genesys publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 90 APIs, including Agent Assistants API, Agent Copilot API, Agent UI API, and 87 more. Tagged areas include Company, Software, Contact Center, Customer Experience, and CCaaS.
 
 
   The Genesys catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Genesys'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 43 more developer resources.'
+  Genesys'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 47 more developer resources.'
 plans:
 - name: Genesys Plans Pricing
   plan_count: 4
@@ -3188,19 +4160,23 @@ plans:
 - name: Genesys Price Estimates
   plan_count: 0
   slug: genesys-price-estimates
-random_paper: 10
+random_paper: 6
+rate_limits:
+- limit_count: 3
+  name: Genesys Rate Limits
+  slug: genesys-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 114
+  effective_rule_count: 112
   extends:
   - spectral:oas
   name: Genesys API Rules
-  rule_count: 73
+  rule_count: 71
   severity_counts:
     error: 55
     hint: 0
-    info: 2
-    warn: 16
+    info: 3
+    warn: 13
   slug: genesys-rules
 scopes:
 - name: Genesys Scopes
@@ -3209,14 +4185,14 @@ scopes:
   summary_line: 135 scopes · implicit
 score:
   band: exemplar
-  composite: 70.0
+  composite: 73.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.57
+      contribution: 2.7
       facet: regulatory
       mean: 20.4
-      score: 44.2
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -3224,30 +4200,30 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 60.99
+    base: 65.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.97
+    uncapped: 73.15
   coverage:
-    artifact_dirs: 48
-    catalog_earned: 77.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    artifact_dirs: 51
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 3.1
   facets:
     access_clarity: 97.9
     contract_governance: 35.6
     contract_quality: 70.5
     developer_ergonomics: 30.7
-    discoverability: 75.0
-    operational_transparency: 45.2
+    discoverability: 78.3
+    operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.7
+  previous_composite: 70.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3255,7 +4231,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 87
+      total: 90
     mcp: third-party
     skills: unknown
   regulatory:
@@ -3264,6 +4240,8 @@ score:
     - jurisdiction: EU
       standard: gdpr
     - jurisdiction: US
+      standard: ccpa
+    - jurisdiction: US
       standard: fedramp
     - jurisdiction: US
       standard: hipaa
@@ -3271,9 +4249,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -3287,7 +4265,7 @@ security:
 - kind: domain-security
   name: Genesys Domain Security
   slug: genesys-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Genesys Vulnerability Disclosure
   slug: genesys-vulnerability-disclosure

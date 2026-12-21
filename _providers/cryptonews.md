@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -254,7 +258,7 @@ plans:
 - name: CryptoNews API Plans Pricing
   plan_count: 4
   slug: cryptonews-plans-pricing
-random_paper: 26
+random_paper: 38
 rate_limits:
 - limit_count: 4
   name: CryptoNews API Rate Limits
@@ -273,18 +277,18 @@ rules:
   slug: cryptonews-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 37.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.19
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 21.9
       weight: 0.15
     base: 36.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.25
+    uncapped: 37.07
   coverage:
     artifact_dirs: 20
     catalog_earned: 54.3
@@ -300,7 +304,7 @@ score:
     developer_ergonomics: 22.1
     discoverability: 66.1
     operational_transparency: 7.1
-  previous_composite: 37.3
+  previous_composite: 37.2
   provenance:
     agentic_access: derived
     contracts:
@@ -313,9 +317,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-12-12'
+  score: 48.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
@@ -543,7 +547,7 @@ common:
   url: https://docs.brightdata.com/api-reference/authentication
 - group: other
   href: https://artifacts.apis.io/bright-data/capabilities/bright-data-capability-edges.yml
-  title: ''
+  title: Bright Data Business Capability Map
   type: CapabilityMap
   url: capabilities/bright-data-capability-edges.yml
 - group: design
@@ -616,67 +620,67 @@ common:
   url: https://www.postman.com/kinlaneapi/bright-data/overview
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-dataset-marketplace-deliver-workflow.yml
-  title: ''
+  title: Bright Data Marketplace Dataset Snapshot and Deliver
   type: Arazzo
   url: arazzo/bright-data-dataset-marketplace-deliver-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-deep-lookup-enrich-workflow.yml
-  title: ''
+  title: Bright Data Deep Lookup Trigger and Enrich Columns
   type: Arazzo
   url: arazzo/bright-data-deep-lookup-enrich-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-deep-lookup-research-workflow.yml
-  title: ''
+  title: Bright Data Deep Lookup Research and Download
   type: Arazzo
   url: arazzo/bright-data-deep-lookup-research-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-provision-unlocker-zone-and-scrape-workflow.yml
-  title: ''
+  title: Bright Data Provision an Unlocker Zone then Unlock a URL
   type: Arazzo
   url: arazzo/bright-data-provision-unlocker-zone-and-scrape-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-provision-zone-ips-workflow.yml
-  title: ''
+  title: Bright Data Provision a Zone and Allocate IPs
   type: Arazzo
   url: arazzo/bright-data-provision-zone-ips-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-proxy-port-provision-workflow.yml
-  title: ''
+  title: Bright Data Proxy Manager Create and Verify a Port
   type: Arazzo
   url: arazzo/bright-data-proxy-port-provision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-serp-search-workflow.yml
-  title: ''
+  title: Bright Data Submit SERP Request and Retrieve Results
   type: Arazzo
   url: arazzo/bright-data-serp-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-web-archive-search-workflow.yml
-  title: ''
+  title: Bright Data Web Archive Search and Deliver
   type: Arazzo
   url: arazzo/bright-data-web-archive-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-web-scraper-deliver-workflow.yml
-  title: ''
+  title: Bright Data Scrape and Deliver Snapshot to Cloud Storage
   type: Arazzo
   url: arazzo/bright-data-web-scraper-deliver-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-web-scraper-job-workflow.yml
-  title: ''
+  title: Bright Data Trigger Web Scraper Job and Download Results
   type: Arazzo
   url: arazzo/bright-data-web-scraper-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-web-scraper-monitor-cancel-workflow.yml
-  title: ''
+  title: Bright Data Monitor a Snapshot and Cancel a Stuck Job
   type: Arazzo
   url: arazzo/bright-data-web-scraper-monitor-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-web-scraper-rerun-workflow.yml
-  title: ''
+  title: Bright Data Rerun a Failed Snapshot and Monitor It
   type: Arazzo
   url: arazzo/bright-data-web-scraper-rerun-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bright-data/arazzo/bright-data-web-unlocker-async-workflow.yml
-  title: ''
+  title: Bright Data Submit Async Unlock and Retrieve Result
   type: Arazzo
   url: arazzo/bright-data-web-unlocker-async-workflow.yml
 - group: start
@@ -743,39 +747,39 @@ common:
   type: GitHubOrganization
   url: https://github.com/brightdata
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/brightdata/sdk-python
 - group: build
-  title: ''
+  title: JavaScript SDK
   type: SDKs
   url: https://github.com/brightdata/sdk-js
 - group: build
-  title: ''
+  title: AI SDK
   type: SDKs
   url: https://github.com/brightdata/ai-sdk
 - group: other
-  title: ''
+  title: Bright Data CLI
   type: CommandLineInterface
   url: https://github.com/brightdata/cli
 - group: build
-  title: ''
+  title: MCP Server
   type: Tools
   url: https://github.com/brightdata/brightdata-mcp
 - group: build
-  title: ''
+  title: OpenClaw Plugin
   type: Tools
   url: https://github.com/brightdata/openclaw-plugin
 - group: build
-  title: ''
+  title: Cursor Plugin
   type: Tools
   url: https://github.com/brightdata/brightdata-cursor-plugin
 - group: build
-  title: ''
+  title: Quickstart Templates
   type: CodeExamples
   url: https://github.com/brightdata/bright-data-quickstart-templates
 - group: build
-  title: ''
+  title: Scraping Browser Examples
   type: CodeExamples
   url: https://github.com/luminati-io/sbr-examples
 - group: agent
@@ -783,7 +787,7 @@ common:
   type: LlmsText
   url: https://docs.brightdata.com/llms.txt
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://docs.brightdata.com/api-reference
 - group: operate
@@ -791,19 +795,19 @@ common:
   type: Forums
   url: https://discord.gg/brightdata
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/brightdata/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/brightdata/brightdata-antigravity-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/brightdata/opencode-brightdata
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://brightdata.com/.well-known/agent-skills/index.json
 coverage:
@@ -886,7 +890,7 @@ plans:
 - name: Bright Data Price Estimates
   plan_count: 0
   slug: bright-data-price-estimates
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 8
   name: Bright Data Rate Limits
@@ -917,14 +921,14 @@ rules:
   slug: bright-data-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 56.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -934,15 +938,15 @@ score:
       weight: 0.1
     base: 57.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.52
+    uncapped: 56.92
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.9
+  delta: 0.4
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
@@ -955,7 +959,7 @@ score:
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 50.6
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -971,10 +975,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

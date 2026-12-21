@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Ethereum-style JSON-RPC 2.0 API exposing the =nil; cluster — blocks, transactions (messages), accounts, contract calls, gas pricing, shard enumeration, tokens, and event filters. Read methods require '
@@ -169,21 +173,21 @@ overview: '=nil; Foundation is listed with 1 API on the [APIs.io](https://apis.i
 
 
   =nil; Foundation''s developer surface includes documentation, API reference, getting-started guide, engineering blog, CLI, authentication, changelog, and 16 more developer resources.'
-random_paper: 19
+random_paper: 7
 score:
   band: thin
-  composite: 26.3
+  composite: 26.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 15.0
       weight: 0.15
     base: 26.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.31
+    uncapped: 26.36
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -199,7 +203,7 @@ score:
     developer_ergonomics: 67.4
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 26.2
+  previous_composite: 26.3
   provenance:
     conformance: derived
     mcp: derived
@@ -208,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

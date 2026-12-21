@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-12-12'
+  score: 46.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -88,7 +92,7 @@ artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/finisma-de/capabilities/finisma-de-capability-edges.yml
-  title: ''
+  title: Paulibytes UG (haftungsbeschränkt) Business Capability Map
   type: CapabilityMap
   url: capabilities/finisma-de-capability-edges.yml
 - group: agent
@@ -237,7 +241,7 @@ overview: 'Paulibytes UG (haftungsbeschränkt) publishes 1 API contract, indexed
 
 
   Paulibytes UG (haftungsbeschränkt)''s developer surface includes engineering blog, authentication, and 20 more developer resources.'
-random_paper: 9
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -262,10 +266,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 2.65
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 32.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -275,7 +279,7 @@ score:
       weight: 0.1
     base: 33.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.08
+    uncapped: 35.14
   coverage:
     artifact_dirs: 22
     catalog_earned: 62.8
@@ -283,7 +287,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -291,7 +295,7 @@ score:
     developer_ergonomics: 15.7
     discoverability: 85.0
     operational_transparency: 9.5
-  previous_composite: 35.2
+  previous_composite: 35.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,9 +311,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

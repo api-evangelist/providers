@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,6 +12,7 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -19,7 +20,7 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
@@ -33,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-12-12'
+  score: 42.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 228
   human_in_the_loop: 5
@@ -763,7 +768,7 @@ apis:
   description: View user accounts associated with a given access token.
   name: Pinterest User Account API
   slug: pinterest-user-account-api
-artifact_total: 281
+artifact_total: 389
 asyncapis:
 - description: ''
   name: Pinterest Webhooks
@@ -1122,6 +1127,26 @@ collections:
   slug: open-pinterest-visit-api
 common:
 - group: agent
+  href: https://artifacts.apis.io/pinterest/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/pinterest/changelog/pinterest-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/pinterest-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/pinterest/conventions/pinterest-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/pinterest-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/pinterest/sandbox/pinterest-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/pinterest-sandbox.yml
+- group: agent
   href: https://artifacts.apis.io/pinterest/agentic-access/pinterest-agentic-access.yml
   title: ''
   type: AgenticAccess
@@ -1226,7 +1251,7 @@ common:
   url: https://www.pinterest.com/
 - group: other
   href: https://artifacts.apis.io/pinterest/capabilities/pinterest-capability-edges.yml
-  title: ''
+  title: Pinterest Business Capability Map
   type: CapabilityMap
   url: capabilities/pinterest-capability-edges.yml
 - group: auth
@@ -1271,75 +1296,75 @@ common:
   type: GitHubOrg
   url: https://github.com/pinterest
 - group: operate
-  title: ''
+  title: Status
   type: StatusPage
   url: https://www.pintereststatus.com/
 - group: start
-  title: ''
+  title: Pinterest Developers
   type: Portal
   url: https://developers.pinterest.com/
 - group: docs
-  title: ''
+  title: Pinterest Developers
   type: Documentation
   url: https://developers.pinterest.com/docs/overview/welcome/
 - group: operate
-  title: ''
+  title: Pinterest Developers
   type: ChangeLog
   url: https://developers.pinterest.com/docs/changelog/changelog/
 - group: start
-  title: ''
+  title: Pinterest Developers
   type: GettingStarted
   url: https://developers.pinterest.com/docs/getting-started/connect-app/
 - group: build
-  title: ''
+  title: Pinterest Developers
   type: SDKs
   url: https://developers.pinterest.com/docs/developer-tools/sdk/
 - group: start
-  title: ''
+  title: Pinterest Developers
   type: Sandbox
   url: https://developers.pinterest.com/docs/developer-tools/sandbox/
 - group: start
-  title: ''
+  title: Pinterest Developers
   type: GettingStarted
   url: https://developers.pinterest.com/docs/developer-tools/quickstart-tools/
 - group: operate
-  title: ''
+  title: Pinterest Developers
   type: RateLimits
   url: https://developers.pinterest.com/docs/reference/rate-limits/
 - group: design
-  title: ''
+  title: Pinterest Developers
   type: ErrorCodes
   url: https://developers.pinterest.com/docs/reference/error-codes/
 - group: design
-  title: ''
+  title: Pinterest Developers
   type: Pagination
   url: https://developers.pinterest.com/docs/reference/pagination/
 - group: operate
-  title: ''
+  title: Pinterest Developers
   type: Support
   url: https://developers.pinterest.com/docs/reference/help-and-feedback/
 - group: commercial
-  title: ''
+  title: Pinterest Developers | Terms
   type: TermsOfService
   url: https://developers.pinterest.com/terms/
 - group: commercial
-  title: ''
+  title: Privacy Policy | Pinterest Policy
   type: PrivacyPolicy
   url: https://policy.pinterest.com/en/privacy-policy
 - group: company
-  title: ''
+  title: Work with Approved Pinterest Partners | Pinterest Business
   type: Partners
   url: https://business.pinterest.com/pinterest-business-partners/
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://example.com/plans
 - group: operate
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: https://developers.pinterest.com/docs/reference/rate-limits/
 - group: auth
-  title: ''
+  title: OAuth Scopes
   type: OAuthScopes
   url: https://developers.pinterest.com/docs/getting-started/set-up-authentication-and-authorization/#available-scopes
 - group: agent
@@ -1352,7 +1377,7 @@ common:
   type: DataProcessing
   url: privacy/pinterest-privacy-policy.yml
 created: '2023-11-23'
-description: Pinterest is an American image sharing and social media service designed to enable saving and discovery of information like recipes, home, style, motivation, and inspiration on the internet using images and, on a smaller scale, animated GIFs and videos, in the form of pinboards.
+description: Pinterest is an American image sharing and social media platform that allows users to discover, save, and organize visual content such as images, GIFs, and short videos into collections called pinboards. It serves as a source of inspiration for topics ranging from home décor and fashion to recipes and travel, enabling creators and businesses to reach audiences through visual storytelling and targeted advertising solutions.
 features:
 - 'Pinterest: hundreds of services across Social Media + Ads'
 - 'Detailed pricing: see https://developers.pinterest.com/docs/api/v5/introduction/'
@@ -1371,9 +1396,36 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pinterest.png
 json_schemas:
+- name: AbTestBatchUpdate
+  property_count: 8
+  slug: pinterest-ab-test-batch-update
+- name: AbTestCreate
+  property_count: 7
+  slug: pinterest-ab-test-create
+- name: AbTest
+  property_count: 14
+  slug: pinterest-ab-test
 - name: Account
   property_count: 12
   slug: pinterest-account
+- name: AdAccountToAdAccountSharedAudience
+  property_count: 3
+  slug: pinterest-ad-account-to-ad-account-shared-audience
+- name: AdAccountToAdAccountSharedAudienceUpdateWithRequiredBody
+  property_count: 3
+  slug: pinterest-ad-account-to-ad-account-shared-audience-update-with-required-body
+- name: AdAccountToBusinessSharedAudience
+  property_count: 3
+  slug: pinterest-ad-account-to-business-shared-audience
+- name: AdAccountsAudienceCreate
+  property_count: 5
+  slug: pinterest-ad-accounts-audience-create
+- name: AdAccountsAudience
+  property_count: 18
+  slug: pinterest-ad-accounts-audience
+- name: AdAccountsAudienceUpdate
+  property_count: 11
+  slug: pinterest-ad-accounts-audience-update
 - name: AdGroupBatchResponseData
   property_count: 46
   slug: pinterest-ad-group-batch-response-data
@@ -1383,9 +1435,69 @@ json_schemas:
 - name: AdsAnalyticsCreateAsyncRequest
   property_count: 31
   slug: pinterest-ads-analytics-create-async-request
+- name: AdsCreditDiscountsResponse
+  property_count: 7
+  slug: pinterest-ads-credit-discounts-response
+- name: AdvancedAuctionItemsGetRequest
+  property_count: 2
+  slug: pinterest-advanced-auction-items-get-request
+- name: AdvancedAuctionItems
+  property_count: 2
+  slug: pinterest-advanced-auction-items
+- name: AdvancedAuctionItemsSubmitRequest
+  property_count: 2
+  slug: pinterest-advanced-auction-items-submit-request
+- name: AdvancedAuctionProcessedItems
+  property_count: 2
+  slug: pinterest-advanced-auction-processed-items
+- name: AdvertiserDefinedEventProcessingRecord
+  property_count: 3
+  slug: pinterest-advertiser-defined-event-processing-record
+- name: AdvertiserDefinedEvent
+  property_count: 2
+  slug: pinterest-advertiser-defined-event
+- name: AdvertiserDefinedEventsCreateRequest
+  property_count: 1
+  slug: pinterest-advertiser-defined-events-create-request
+- name: AgencyOwnedAdAccountRequest
+  property_count: 8
+  slug: pinterest-agency-owned-ad-account-request
+- name: AgencyOwnedPartnerAdAccountRequestCreate
+  property_count: 4
+  slug: pinterest-agency-owned-partner-ad-account-request-create
+- name: AllowedDomains
+  property_count: 1
+  slug: pinterest-allowed-domains
+- name: AssetGroupInputCreate
+  property_count: 4
+  slug: pinterest-asset-group-input-create
+- name: AssetGroupModificationReadOrUpdate
+  property_count: 3
+  slug: pinterest-asset-group-modification-read-or-update
+- name: AssetGroupModification
+  property_count: 2
+  slug: pinterest-asset-group-modification
+- name: AudienceDefinition
+  property_count: 3
+  slug: pinterest-audience-definition
+- name: AudienceInsights
+  property_count: 6
+  slug: pinterest-audience-insights
+- name: Audience
+  property_count: 18
+  slug: pinterest-audience
 - name: AuthRespondInvitesBody
   property_count: 1
   slug: pinterest-auth-respond-invites-body
+- name: BaseBusinessAssets
+  property_count: 4
+  slug: pinterest-base-business-assets
+- name: BillingInvoice
+  property_count: 15
+  slug: pinterest-billing-invoice
+- name: BillingProfilesResponse
+  property_count: 6
+  slug: pinterest-billing-profiles-response
 - name: Board
   property_count: 11
   slug: pinterest-board
@@ -1398,9 +1510,36 @@ json_schemas:
 - name: BookClosed
   property_count: 2
   slug: pinterest-book-closed-response
+- name: BrandAccountCreate
+  property_count: 6
+  slug: pinterest-brand-account-create
+- name: BrandAccount
+  property_count: 12
+  slug: pinterest-brand-account
+- name: BrandAccountUpdate
+  property_count: 12
+  slug: pinterest-brand-account-update
 - name: BulkPinAnalyticsResponse
   property_count: 0
   slug: pinterest-bulk-pin-analytics-response
+- name: BusinessAggregatedTimelineAnalytics
+  property_count: 6
+  slug: pinterest-business-aggregated-timeline-analytics
+- name: BusinessAnalytics
+  property_count: 3
+  slug: pinterest-business-analytics
+- name: BusinessMemberAssetsGetResponse
+  property_count: 4
+  slug: pinterest-business-member-assets-get-response
+- name: BusinessPartnersGetResponse
+  property_count: 2
+  slug: pinterest-business-partners-get-response
+- name: BusinessToAdAccountSharedAudience
+  property_count: 3
+  slug: pinterest-business-to-ad-account-shared-audience
+- name: BusinessToBusinessSharedAudience
+  property_count: 3
+  slug: pinterest-business-to-business-shared-audience
 - name: Campaign
   property_count: 29
   slug: pinterest-campaign
@@ -1410,6 +1549,9 @@ json_schemas:
 - name: CatalogsCreateReportResponse
   property_count: 1
   slug: pinterest-catalogs-create-report-response
+- name: CatalogsFeedIngestion
+  property_count: 4
+  slug: pinterest-catalogs-feed-ingestion
 - name: CatalogsFeedProcessingResult
   property_count: 7
   slug: pinterest-catalogs-feed-processing-result
@@ -1425,6 +1567,9 @@ json_schemas:
 - name: CatalogsItemValidationIssues
   property_count: 4
   slug: pinterest-catalogs-item-validation-issues
+- name: CatalogsItemsBatchPostRequest
+  property_count: 0
+  slug: pinterest-catalogs-items-batch-post-request
 - name: legacy_retail_only
   property_count: 0
   slug: pinterest-catalogs-items-batch-request
@@ -1446,6 +1591,9 @@ json_schemas:
 - name: catalogs_product_group_product_counts
   property_count: 4
   slug: pinterest-catalogs-product-group-product-counts
+- name: CatalogsProductGroupProductCountsVertical
+  property_count: 0
+  slug: pinterest-catalogs-product-group-product-counts-vertical
 - name: retail feed based
   property_count: 4
   slug: pinterest-catalogs-product-group-update-request
@@ -1461,6 +1609,12 @@ json_schemas:
 - name: CatalogsReportStats
   property_count: 1
   slug: pinterest-catalogs-report-stats
+- name: CatalogsSupplementalFeedCreate
+  property_count: 1
+  slug: pinterest-catalogs-supplemental-feed-create
+- name: CatalogsSupplementalFeed
+  property_count: 4
+  slug: pinterest-catalogs-supplemental-feed
 - name: operate on item batch
   property_count: 0
   slug: pinterest-catalogs-vertical-batch-request
@@ -1479,15 +1633,78 @@ json_schemas:
 - name: catalog based
   property_count: 0
   slug: pinterest-catalogs-vertical-product-group-update-request
+- name: ConversionDeletionRequestCreate
+  property_count: 1
+  slug: pinterest-conversion-deletion-request-create
+- name: ConversionDeletionRequest
+  property_count: 4
+  slug: pinterest-conversion-deletion-request
+- name: ConversionEventResponse
+  property_count: 5
+  slug: pinterest-conversion-event-response
 - name: ConversionEventsCreate
   property_count: 1
   slug: pinterest-conversion-events-create
+- name: ConversionMSOTEventsCreate
+  property_count: 16
+  slug: pinterest-conversion-msotevents-create
+- name: Conversion MSOT Events
+  property_count: 0
+  slug: pinterest-conversion-msotevents
+- name: ConversionSegmentCreate
+  property_count: 5
+  slug: pinterest-conversion-segment-create
+- name: ConversionSegment
+  property_count: 11
+  slug: pinterest-conversion-segment
+- name: ConversionSegmentUpdate
+  property_count: 5
+  slug: pinterest-conversion-segment-update
+- name: ConversionTagCreate
+  property_count: 10
+  slug: pinterest-conversion-tag-create
+- name: ConversionTag
+  property_count: 9
+  slug: pinterest-conversion-tag
+- name: ConversionTagsOcpmEligibleResponse
+  property_count: 0
+  slug: pinterest-conversion-tags-ocpm-eligible-response
 - name: CreateInvitesResultsResponseArray
   property_count: 1
   slug: pinterest-create-invites-results-response-array
 - name: CreateMembershipOrPartnershipInvitesBody
   property_count: 4
   slug: pinterest-create-membership-or-partnership-invites-body
+- name: CustomerListCreate
+  property_count: 5
+  slug: pinterest-customer-list-create
+- name: CustomerList
+  property_count: 12
+  slug: pinterest-customer-list
+- name: CustomerListUpdateWithRequiredBody
+  property_count: 3
+  slug: pinterest-customer-list-update-with-required-body
+- name: CustomerListUploadCreateRequest
+  property_count: 2
+  slug: pinterest-customer-list-upload-create-request
+- name: CustomerListUploadCreateResponse
+  property_count: 2
+  slug: pinterest-customer-list-upload-create-response
+- name: CustomerListUpload
+  property_count: 9
+  slug: pinterest-customer-list-upload
+- name: CustomerSegmentCreate
+  property_count: 2
+  slug: pinterest-customer-segment-create
+- name: CustomerSegment
+  property_count: 7
+  slug: pinterest-customer-segment
+- name: CustomerSegmentUpdateRequestUpdateWithRequiredBody
+  property_count: 3
+  slug: pinterest-customer-segment-update-request-update-with-required-body
+- name: DeleteBusinessPartnersDelete
+  property_count: 2
+  slug: pinterest-delete-business-partners-delete
 - name: DeleteInvitesResultsResponseArray
   property_count: 1
   slug: pinterest-delete-invites-results-response-array
@@ -1497,6 +1714,12 @@ json_schemas:
 - name: DeliveryMetricsResponse
   property_count: 1
   slug: pinterest-delivery-metrics-response
+- name: EntityHistory
+  property_count: 9
+  slug: pinterest-entity-history
+- name: EventQualityScore
+  property_count: 5
+  slug: pinterest-event-quality-score
 - name: IntegrationLogsRequest
   property_count: 1
   slug: pinterest-integration-logs-request
@@ -1518,9 +1741,93 @@ json_schemas:
 - name: InviteResponse
   property_count: 9
   slug: pinterest-invite-response
+- name: ItemResponse
+  property_count: 0
+  slug: pinterest-item-response
+- name: LabelCreateRequest
+  property_count: 1
+  slug: pinterest-label-create-request
+- name: Label
+  property_count: 4
+  slug: pinterest-label
+- name: LabelUpdateRequest
+  property_count: 1
+  slug: pinterest-label-update-request
+- name: LabeledEntitiesCreate
+  property_count: 1
+  slug: pinterest-labeled-entities-create
+- name: LabeledEntities
+  property_count: 2
+  slug: pinterest-labeled-entities
+- name: LabelsResponse
+  property_count: 2
+  slug: pinterest-labels-response
+- name: LeadForm
+  property_count: 12
+  slug: pinterest-lead-form
+- name: LeadFormTestCreate
+  property_count: 1
+  slug: pinterest-lead-form-test-create
+- name: LeadFormTest
+  property_count: 1
+  slug: pinterest-lead-form-test
+- name: LeadFormsCreateBody
+  property_count: 0
+  slug: pinterest-lead-forms-create-body
+- name: LeadFormsUpdateBody
+  property_count: 0
+  slug: pinterest-lead-forms-update-body
+- name: LeadSubscriptionPostParamsCreate
+  property_count: 5
+  slug: pinterest-lead-subscription-post-params-create
+- name: LeadSubscription
+  property_count: 9
+  slug: pinterest-lead-subscription
+- name: LeadsExportResponseData
+  property_count: 2
+  slug: pinterest-leads-export-response-data
+- name: LeadsExportsCreate
+  property_count: 3
+  slug: pinterest-leads-exports-create
+- name: LeadsExports
+  property_count: 1
+  slug: pinterest-leads-exports
 - name: LinkedBusiness
   property_count: 5
   slug: pinterest-linked-business
+- name: LocalInventoryItemsBatch
+  property_count: 5
+  slug: pinterest-local-inventory-items-batch
+- name: LocalInventoryItemsGetCreate
+  property_count: 1
+  slug: pinterest-local-inventory-items-get-create
+- name: LocalStoreBatchUpdate
+  property_count: 11
+  slug: pinterest-local-store-batch-update
+- name: LocalStoreCreate
+  property_count: 10
+  slug: pinterest-local-store-create
+- name: LocalStore
+  property_count: 13
+  slug: pinterest-local-store
+- name: MediaLibraryAsset
+  property_count: 0
+  slug: pinterest-media-library-asset
+- name: MediaLibraryAssetsCreateResult
+  property_count: 5
+  slug: pinterest-media-library-assets-create-result
+- name: MediaLibraryAssetsDeleteResult
+  property_count: 5
+  slug: pinterest-media-library-assets-delete-result
+- name: MediaLibraryAssetsListResponse
+  property_count: 2
+  slug: pinterest-media-library-assets-list-response
+- name: MediaLibraryAssetsUpdateRequest
+  property_count: 1
+  slug: pinterest-media-library-assets-update-request
+- name: MediaLibraryAssetsUpdateResult
+  property_count: 4
+  slug: pinterest-media-library-assets-update-result
 - name: Media upload details
   property_count: 3
   slug: pinterest-media-upload-details
@@ -1530,6 +1837,12 @@ json_schemas:
 - name: Media upload
   property_count: 4
   slug: pinterest-media-upload
+- name: MerchantStatusResponse
+  property_count: 2
+  slug: pinterest-merchant-status-response
+- name: NotificationResponse
+  property_count: 3
+  slug: pinterest-notification-response
 - name: OAuth access token request
   property_count: 1
   slug: pinterest-oauth-access-token-request
@@ -1551,6 +1864,9 @@ json_schemas:
 - name: PinUpdate
   property_count: 8
   slug: pinterest-pin-update
+- name: Pinterest.Lib.BatchItemException
+  property_count: 2
+  slug: pinterest-pinterest-lib-batch-item-exception
 - name: ProductGroupPromotion
   property_count: 31
   slug: pinterest-product-group-promotion
@@ -1560,12 +1876,30 @@ json_schemas:
 - name: RespondToInvitesResponseArray
   property_count: 1
   slug: pinterest-respond-to-invites-response-array
+- name: RmnBusinessRelationshipInviteActionCreate
+  property_count: 4
+  slug: pinterest-rmn-business-relationship-invite-action-create
+- name: RmnPartnershipInviteCreate
+  property_count: 2
+  slug: pinterest-rmn-partnership-invite-create
 - name: SingleInterestTargetingOptionData
   property_count: 4
   slug: pinterest-single-interest-targeting-option-response
+- name: SSIOInsertionOrderCreate
+  property_count: 22
+  slug: pinterest-ssioinsertion-order-create
+- name: SSIOInsertionOrderUpdate
+  property_count: 16
+  slug: pinterest-ssioinsertion-order-update
+- name: SSIOOrderLine
+  property_count: 22
+  slug: pinterest-ssioorder-line
 - name: SummaryPin
   property_count: 5
   slug: pinterest-summary-pin
+- name: SupplementalItemsBatchResponse
+  property_count: 5
+  slug: pinterest-supplemental-items-batch-response
 - name: TermsSuggestedResponse
   property_count: 0
   slug: pinterest-terms-suggested-response
@@ -1581,6 +1915,9 @@ json_schemas:
 - name: UserBusinessRoleBinding
   property_count: 8
   slug: pinterest-user-business-role-binding
+- name: UserSingleAssetBinding
+  property_count: 3
+  slug: pinterest-user-single-asset-binding
 - name: UserWebsiteVerificationCode
   property_count: 5
   slug: pinterest-user-website-verification-code
@@ -1600,12 +1937,12 @@ overview: 'Pinterest publishes 2 API contracts, indexed on the [APIs.io](https:/
   The Pinterest catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Pinterest''s developer surface includes API reference, authentication, product news, engineering blog, support, developer portal, documentation, and 45 more developer resources.'
+  Pinterest''s developer surface includes changelog, sandbox, API reference, authentication, product news, engineering blog, support, and 49 more developer resources.'
 plans:
 - name: Pinterest Plans Pricing
   plan_count: 3
   slug: pinterest-plans-pricing
-random_paper: 10
+random_paper: 30
 rate_limits:
 - limit_count: 2
   name: Pinterest Rate Limits
@@ -1618,10 +1955,10 @@ rules:
   name: Pinterest API Rules
   rule_count: 72
   severity_counts:
-    error: 52
+    error: 53
     hint: 0
-    info: 2
-    warn: 18
+    info: 3
+    warn: 16
   slug: pinterest-rules
 scopes:
 - name: Pinterest Scopes
@@ -1630,37 +1967,37 @@ scopes:
   summary_line: 19 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 61.3
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
-    base: 53.88
+    base: 54.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.28
+    uncapped: 59.53
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 43
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.5
+  delta: -1.8
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 77.0
-    developer_ergonomics: 69.8
+    contract_quality: 78.7
+    developer_ergonomics: 71.5
     discoverability: 66.1
     operational_transparency: 45.2
   jurisdiction:
@@ -1668,7 +2005,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 47.8
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1678,18 +2015,19 @@ score:
       marker_coverage: 0.0
       total: 77
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/pinterest/pinterest-2026-06-20T191721.png
 security:
 - kind: authentication
@@ -1700,6 +2038,16 @@ security:
   name: Pinterest Domain Security
   slug: pinterest-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: pinterest-ad-accounts-fetch-analytics
+  slug: pinterest-ad-accounts-fetch-analytics
+- name: pinterest-catalog-create-and-list
+  slug: pinterest-catalog-create-and-list
+- name: pinterest-download-billing-invoice
+  slug: pinterest-download-billing-invoice
+- name: pinterest-manage-member-asset-permissions
+  slug: pinterest-manage-member-asset-permissions
 slug: pinterest
 tags:
 - Image

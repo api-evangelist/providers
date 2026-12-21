@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-12-12'
+  score: 30.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -301,7 +305,7 @@ common:
   url: finops/microsoft-azure-postgresql-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-postgresql/capabilities/microsoft-azure-postgresql-capability-edges.yml
-  title: ''
+  title: Azure Database for PostgreSQL Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-postgresql-capability-edges.yml
 - group: agent
@@ -574,7 +578,7 @@ plans:
 - name: Azure Database for PostgreSQL Plans Pricing
   plan_count: 0
   slug: microsoft-azure-postgresql-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 6
   name: Azure Database for PostgreSQL Rate Limits
@@ -599,14 +603,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 63.6
+  composite: 63.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -616,7 +620,7 @@ score:
       weight: 0.1
     base: 59.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.62
+    uncapped: 63.83
   coverage:
     artifact_dirs: 42
     catalog_earned: 74.8
@@ -624,7 +628,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
@@ -632,7 +636,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 81.7
     operational_transparency: 83.3
-  previous_composite: 63.5
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -648,9 +652,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

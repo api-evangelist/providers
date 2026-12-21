@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: full
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-12-12'
+  score: 34.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -53,7 +57,7 @@ agentic_access:
   operation_count: 7
   slug: inception-agentic-access
   summary_line: 7 operations · 3 acting
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.inceptionlabs.ai
   baseurl_source: declared
@@ -73,6 +77,11 @@ apis:
   slug: inception-models-api
 - baseURL: https://api.inceptionlabs.ai
   baseurl_source: declared
+  description: Structured decisions with Mercury Decide.
+  name: Inception Decisions API
+  slug: inception-decisions-api
+- baseURL: https://api.inceptionlabs.ai
+  baseurl_source: declared
   description: Chat completion endpoints (OpenAI-compatible).
   name: Inception Chat Completions API
   slug: inception-chat-completions-api
@@ -83,7 +92,7 @@ arazzos:
 - description: Confirm a FIM model then generate an inline code completion with Mercury Edit 2.
   name: Inception — fill-in-the-middle code autocomplete
   slug: inception-code-autocomplete.arazzo
-artifact_total: 30
+artifact_total: 33
 collections:
 - collection_type: open
   name: Inception Chat API
@@ -148,7 +157,7 @@ common:
   url: https://status.inceptionlabs.ai/
 - group: other
   href: https://artifacts.apis.io/inception/capabilities/inception-capability-edges.yml
-  title: ''
+  title: Inception Business Capability Map
   type: CapabilityMap
   url: capabilities/inception-capability-edges.yml
 - group: design
@@ -350,6 +359,12 @@ json_schemas:
 - name: ChatCompletionResponse
   property_count: 8
   slug: inception-chat-completion-response
+- name: DecisionRequest
+  property_count: 3
+  slug: inception-decision-request
+- name: DecisionResponse
+  property_count: 3
+  slug: inception-decision-response
 - name: EditCompletionRequest
   property_count: 6
   slug: inception-edit-completion-request
@@ -378,7 +393,7 @@ modified: '2026-07-19'
 name: Inception
 nav: Providers
 network: true
-overview: 'Inception publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Edit API, FIM API, Models API, and 1 more. Tagged areas include Company, Artificial Intelligence, LLM, Diffusion Models, and Code Completion.
+overview: 'Inception publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Edit API, FIM API, Models API, and 2 more. Tagged areas include Company, Artificial Intelligence, LLM, Diffusion Models, and Code Completion.
 
 
   The Inception catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -389,34 +404,34 @@ plans:
 - name: Inception Plans
   plan_count: 6
   slug: inception-plans
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Inception Rate Limits
   slug: inception-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: Inception API Rules
-  rule_count: 62
+  rule_count: 67
   severity_counts:
     error: 60
     hint: 0
     info: 1
-    warn: 1
+    warn: 6
   slug: inception-rules
 score:
   band: strong
-  composite: 64.2
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: 0.74
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -424,25 +439,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.31
+    base: 64.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.19
+    uncapped: 64.88
   coverage:
-    artifact_dirs: 45
-    catalog_earned: 86.8
+    artifact_dirs: 47
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.4
+  delta: 0.7
   facets:
     access_clarity: 77.7
     contract_governance: 22.0
     contract_quality: 84.4
     developer_ergonomics: 57.6
-    discoverability: 73.2
+    discoverability: 78.6
     operational_transparency: 47.6
-  previous_composite: 52.8
+  previous_composite: 64.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -450,7 +465,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 4
+      total: 5
     mcp: derived
     skills: derived
   regulatory:
@@ -458,10 +473,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

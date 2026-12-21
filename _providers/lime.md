@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-12-12'
+  score: 29.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -208,7 +212,7 @@ common:
   url: https://www.li.me/blog
 - group: other
   href: https://artifacts.apis.io/lime/capabilities/lime-capability-edges.yml
-  title: ''
+  title: Lime Business Capability Map
   type: CapabilityMap
   url: capabilities/lime-capability-edges.yml
 - group: agent
@@ -335,7 +339,7 @@ overview: 'Lime publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Lime''s developer surface includes engineering blog, support, and 32 more developer resources.'
-random_paper: 3
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -351,18 +355,18 @@ rules:
   slug: lime-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
-    base: 39.12
+    base: 39.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.41
+    uncapped: 42.16
   coverage:
     artifact_dirs: 25
     catalog_earned: 54.2
@@ -370,15 +374,15 @@ score:
     catalog_gap: 45.9
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.6
+  delta: 0.8
   facets:
     access_clarity: 43.5
     contract_governance: 22.0
-    contract_quality: 62.8
+    contract_quality: 65.5
     developer_ergonomics: 16.3
     discoverability: 69.6
     operational_transparency: 14.3
-  previous_composite: 34.8
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -393,10 +397,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

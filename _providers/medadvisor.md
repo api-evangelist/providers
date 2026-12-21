@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 90
   human_in_the_loop: 1
@@ -123,7 +127,7 @@ apis:
   description: The RefillOrder API from MedAdvisor — 14 operation(s) for refillorder.
   name: MedAdvisor Refill Order API
   slug: medadvisor-refillorder-api
-artifact_total: 24
+artifact_total: 45
 collections:
 - collection_type: open
   name: Pharmacy Unified API v2.0
@@ -132,10 +136,39 @@ collections:
   name: Pharmacy Unified API v1.0
   slug: open-medadvisor-pharmacy-unified
 common:
+- group: design
+  href: https://artifacts.apis.io/medadvisor/rules/medadvisor-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/medadvisor-rules.yml
+- group: design
+  href: https://artifacts.apis.io/medadvisor/json-ld/medadvisor-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/medadvisor-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/medadvisor/vocabulary/medadvisor-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/medadvisor-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/medadvisor/hosts/medadvisor-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/medadvisor-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/medadvisor/vendors/medadvisor-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/medadvisor-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.medadvisor.com.au/
 - group: other
   href: https://artifacts.apis.io/medadvisor/capabilities/medadvisor-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: MedAdvisor Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/medadvisor-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/medadvisor/agentic-access/medadvisor-agentic-access.yml
@@ -154,7 +187,7 @@ common:
   url: authentication/medadvisor-authentication.yml
 - group: docs
   href: https://artifacts.apis.io/medadvisor/openapi/_original/medadvisor-pharmacy-unified-v2-openapi.json
-  title: ''
+  title: Pharmacy Unified API v2
   type: OpenAPI
   url: openapi/_original/medadvisor-pharmacy-unified-v2-openapi.json
 - group: design
@@ -196,11 +229,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/medadvisor-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/medadvisor/mcp/medadvisor-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/medadvisor-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/medadvisor/llms/medadvisor-llms.txt
   title: ''
@@ -208,27 +236,27 @@ common:
   url: llms/medadvisor-llms.txt
 - group: other
   href: https://artifacts.apis.io/medadvisor/overlays/medadvisor-pharmacy-unified-v1-overlay.yaml
-  title: ''
+  title: Pharmacy Unified API v1 enhancements
   type: Overlay
   url: overlays/medadvisor-pharmacy-unified-v1-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/medadvisor/overlays/medadvisor-pharmacy-unified-v2-overlay.yaml
-  title: ''
+  title: Pharmacy Unified API v2 enhancements
   type: Overlay
   url: overlays/medadvisor-pharmacy-unified-v2-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/medadvisor/skills/medadvisor-third-party-escript-integration.md
-  title: ''
+  title: Third-party eScript & order integration
   type: AgentSkill
   url: skills/medadvisor-third-party-escript-integration.md
 - group: agent
   href: https://artifacts.apis.io/medadvisor/skills/medadvisor-book-pharmacy-service.md
-  title: ''
+  title: Book a pharmacy clinical service
   type: AgentSkill
   url: skills/medadvisor-book-pharmacy-service.md
 - group: agent
   href: https://artifacts.apis.io/medadvisor/skills/medadvisor-fulfil-refill-order.md
-  title: ''
+  title: Fulfil a medication refill order
   type: AgentSkill
   url: skills/medadvisor-fulfil-refill-order.md
 - group: company
@@ -267,6 +295,72 @@ created: '2026-07-24'
 description: MedAdvisor (MedAdvisor Solutions) is an Australian-founded, ASX-listed medication management and patient engagement technology company whose pharmacy workflow software runs in more than 95% of Australian community pharmacies and reaches over 4 million patients. Its clinician-facing platform - the web-based "MedAdvisor for Pharmacy" that replaced the long-running PlusOne desktop software - handles dispense workflow, medication adherence, appointment and service booking (vaccinations, health checks, scope-of-practice services), e-script (eScript) token handling, refill ordering, and omnichannel patient communication, alongside a consumer medication app. On the developer side MedAdvisor exposes a real, Swagger-documented HTTP REST surface, the Pharmacy Unified API, at pharmacy-unified.api.medadvisor.com.au, including a "3rd-Party Integration" family (partner login, pharmacy lookup, eScript status, and order notification into the pharmacy PlusOne inbox) for third-party widgets and
   eCommerce integrations. Authentication is a JWT bearer token obtained via a clientId/clientSecret plus Base64-encoded pharmacy credentials exchange; the surface is HL7/HTTP REST rather than HL7 FHIR - no public FHIR CapabilityStatement or SMART-on-FHIR configuration is served. Home market is Australia, positioned as the dominant community-pharmacy engagement layer sitting between dispense systems, pharmaceutical programs, and patients.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: MedAdvisor.Framework.Interface.EventBookingWrapper
+  property_count: 72
+  slug: medadvisor-med-advisor-framework-interface-event-booking-wrapper
+- name: MedAdvisor.Framework.Interface.v2.ApiResponseModel_1__MedAdvisor.Framework.Interface.v2.ClosedPeriodModel__MedAdvisor.Framework__Version_5.85.0.0__Culture_neutral__PublicKeyToken_c5a42efe99ff1eb2
+  property_count: 3
+  slug: medadvisor-med-advisor-framework-interface-v2-api-response-model-1-med-advisor-framework-interface-v2-closed-period-model-med-advisor-framework-version-5-85-0-0-culture-neutral-public-key-token-c5a42efe99ff1eb2
+- name: MedAdvisor.Framework.Interface.v2.ApiResponseModel_1__MedAdvisor.Framework.Interface.v2.EventPreferenceUpdateModel__MedAdvisor.Framework__Version_5.85.0.0__Culture_neutral__PublicKeyToken_c5a42efe99ff1eb2
+  property_count: 3
+  slug: medadvisor-med-advisor-framework-interface-v2-api-response-model-1-med-advisor-framework-interface-v2-event-preference-update-model-med-advisor-framework-version-5-85-0-0-culture-neutral-public-key-token-c5a42efe99ff1eb2
+- name: MedAdvisor.Framework.Interface.v2.ApiResponseModel_1__System.Int32__mscorlib__Version_4.0.0.0__Culture_neutral__PublicKeyToken_b77a5c561934e089
+  property_count: 3
+  slug: medadvisor-med-advisor-framework-interface-v2-api-response-model-1-system-int32-mscorlib-version-4-0-0-0-culture-neutral-public-key-token-b77a5c561934e089
+- name: MedAdvisor.Framework.Interface.v2.BulkBookingSearchRequest
+  property_count: 6
+  slug: medadvisor-med-advisor-framework-interface-v2-bulk-booking-search-request
+- name: MedAdvisor.Framework.Interface.v2.CalendarWizardModel
+  property_count: 7
+  slug: medadvisor-med-advisor-framework-interface-v2-calendar-wizard-model
+- name: MedAdvisor.Framework.Interface.v2.ClinicBookingModel
+  property_count: 31
+  slug: medadvisor-med-advisor-framework-interface-v2-clinic-booking-model
+- name: MedAdvisor.Framework.Interface.v2.ClinicModel
+  property_count: 20
+  slug: medadvisor-med-advisor-framework-interface-v2-clinic-model
+- name: MedAdvisor.Framework.Interface.v2.ClosedPeriodModel
+  property_count: 5
+  slug: medadvisor-med-advisor-framework-interface-v2-closed-period-model
+- name: MedAdvisor.Framework.Interface.v2.CustomRunSheetRequest
+  property_count: 8
+  slug: medadvisor-med-advisor-framework-interface-v2-custom-run-sheet-request
+- name: MedAdvisor.Framework.Interface.v2.EventPreferenceUpdateModel
+  property_count: 12
+  slug: medadvisor-med-advisor-framework-interface-v2-event-preference-update-model
+- name: MedAdvisor.Framework.Interface.v2.PharmacyCapabilityModel
+  property_count: 20
+  slug: medadvisor-med-advisor-framework-interface-v2-pharmacy-capability-model
+- name: MedAdvisor.PharmacyUnifiedAPI.v1.Models.AuthLoginPharmacy
+  property_count: 4
+  slug: medadvisor-med-advisor-pharmacy-unified-api-v1-models-auth-login-pharmacy
+- name: MedAdvisor.PharmacyUnifiedAPI.v1.Models.CalenderTokenModel
+  property_count: 17
+  slug: medadvisor-med-advisor-pharmacy-unified-api-v1-models-calender-token-model
+- name: MedAdvisor.PharmacyUnifiedAPI.v1.Models.EventBookingModel
+  property_count: 78
+  slug: medadvisor-med-advisor-pharmacy-unified-api-v1-models-event-booking-model
+- name: MedAdvisor.PharmacyUnifiedAPI.v1.Models.EventResourceModel
+  property_count: 12
+  slug: medadvisor-med-advisor-pharmacy-unified-api-v1-models-event-resource-model
+- name: MedAdvisor.PharmacyUnifiedAPI.v1.Models.NotifyPharmacyModel
+  property_count: 3
+  slug: medadvisor-med-advisor-pharmacy-unified-api-v1-models-notify-pharmacy-model
+- name: MedAdvisor.PharmacyUnifiedAPI.v1.Models.PrescreenFormModel
+  property_count: 22
+  slug: medadvisor-med-advisor-pharmacy-unified-api-v1-models-prescreen-form-model
+- name: MedAdvisor.PharmacyUnifiedAPI.v1.Models.ResetPasswordRequest
+  property_count: 1
+  slug: medadvisor-med-advisor-pharmacy-unified-api-v1-models-reset-password-request
+- name: MedAdvisor.PharmacyUnifiedAPI.v1.Models.UserSearchModel
+  property_count: 22
+  slug: medadvisor-med-advisor-pharmacy-unified-api-v1-models-user-search-model
+jsonld:
+- class_count: 120
+  name: Medadvisor Context
+  property_count: 727
+  slug: medadvisor-context
 layout: provider
 modified: '2026-09-16'
 name: MedAdvisor
@@ -275,11 +369,11 @@ network: true
 overview: 'MedAdvisor publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including 3rd-Party Integration API, Account API, Booking API, and 11 more. Tagged areas include Healthcare, Australia, Pharmacy, Medication Management, and Medication Adherence.
 
 
-  The MedAdvisor catalog on APIs.io includes 1 Spectral governance ruleset.
+  The MedAdvisor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MedAdvisor''s developer surface includes authentication, API reference, documentation, support, and 24 more developer resources.'
-random_paper: 6
+  MedAdvisor''s developer surface includes authentication, API reference, documentation, support, and 29 more developer resources.'
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -295,14 +389,14 @@ rules:
   slug: medadvisor-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.28
+      contribution: 1.01
       facet: regulatory
       mean: 12.1
-      score: 27.3
+      score: 18.8
       weight: 0.15
     - against: peer mean
       contribution: 9.29
@@ -310,24 +404,24 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 36.18
+    base: 40.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.76
+    uncapped: 50.95
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 41.5
+    artifact_dirs: 30
+    catalog_earned: 53.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 3.1
   facets:
     access_clarity: 29.8
-    contract_governance: 31.8
-    contract_quality: 48.9
+    contract_governance: 35.6
+    contract_quality: 57.5
     developer_ergonomics: 34.3
     discoverability: 73.2
-    operational_transparency: 0.0
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -335,7 +429,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 47.5
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -357,9 +451,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -373,18 +467,18 @@ security:
 - kind: domain-security
   name: MedAdvisor Domain Security
   slug: medadvisor-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: MedAdvisor Trust Center
   slug: medadvisor-trust-center
   summary_line: ISO 27001, HIPAA, GDPR, Australian Privacy Principles
 skill_count: 3
 skills:
-- name: Book a pharmacy clinical service
+- name: book-a-pharmacy-clinical-service
   slug: medadvisor-book-pharmacy-service
-- name: Fulfil a medication refill order
+- name: fulfil-a-medication-refill-order
   slug: medadvisor-fulfil-refill-order
-- name: Third-party eScript & order integration
+- name: third-party-escript-order-integration
   slug: medadvisor-third-party-escript-integration
 slug: medadvisor
 tags:

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 3
 asyncapis:
@@ -151,21 +155,21 @@ overview: 'Talk To Gina is profiled on the [APIs.io](https://apis.io/) network. 
 
 
   Talk To Gina''s developer surface includes support, changelog, authentication, documentation, getting-started guide, and 12 more developer resources.'
-random_paper: 1
+random_paper: 37
 score:
   band: thin
-  composite: 30.9
+  composite: 30.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.45
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 12.1
       weight: 0.15
     base: 31.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.86
+    uncapped: 30.77
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -181,7 +185,7 @@ score:
     developer_ergonomics: 37.2
     discoverability: 57.1
     operational_transparency: 21.4
-  previous_composite: 31.0
+  previous_composite: 30.9
   provenance:
     mcp: derived
   regulatory:
@@ -189,9 +193,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

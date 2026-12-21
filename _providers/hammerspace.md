@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 10.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The management REST API served by the Hammerspace Anvil metadata server at the base path /mgmt/v1.2/rest. It is the programmatic control plane behind the Hammerspace GUI and admin CLI, covering shares
@@ -61,7 +65,7 @@ common:
   type: Releases
   url: https://github.com/hammer-space/csi-plugin/releases
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/hammer-space/csi-plugin/blob/master/LICENSE
 - group: auth
@@ -226,7 +230,7 @@ overview: 'Hammerspace is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Hammerspace''s developer surface includes documentation, support, engineering blog, authentication, changelog, CLI, and 29 more developer resources.'
-random_paper: 10
+random_paper: 38
 scopes:
 - name: Hammerspace Scopes
   scope_count: 36
@@ -234,14 +238,14 @@ scopes:
   summary_line: 36 scopes · authorizationCode/implicit
 score:
   band: emerging
-  composite: 23.9
+  composite: 24.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: 0.91
       facet: regulatory
       mean: 15.1
-      score: 19.1
+      score: 21.2
       weight: 0.15
     - against: base
       contribution: 0.19
@@ -250,7 +254,7 @@ score:
       weight: 0.1
     base: 23.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.89
+    uncapped: 24.21
   coverage:
     artifact_dirs: 23
     catalog_earned: 37.0
@@ -269,7 +273,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 23.6
+  previous_composite: 23.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -278,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -295,7 +299,7 @@ security:
 - kind: domain-security
   name: Hammerspace Domain Security
   slug: hammerspace-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: hammerspace
 tags:
 - Company

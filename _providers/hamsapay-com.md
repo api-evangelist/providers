@@ -4,6 +4,6 @@ layout: provider
 name: hamsapay-com
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 16
 slug: hamsapay-com
 ---

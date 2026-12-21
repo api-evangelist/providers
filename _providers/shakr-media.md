@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'REST API for programmatic, end-to-end video creation and automated delivery. OAuth 2.0 client-credentials + bearer auth. Resources: TemplateStyleVersion, Mapping, RenderSession.'
@@ -163,7 +167,7 @@ overview: 'Shakr Media is listed with 2 APIs on the [APIs.io](https://apis.io/) 
 
 
   Shakr Media''s developer surface includes documentation, API reference, getting-started guide, authentication, and 15 more developer resources.'
-random_paper: 2
+random_paper: 14
 scopes:
 - name: Shakr Media Scopes
   scope_count: 6
@@ -171,18 +175,18 @@ scopes:
   summary_line: 6 scopes
 score:
   band: emerging
-  composite: 24.3
+  composite: 24.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: -0.04
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 14.8
       weight: 0.15
     base: 24.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.29
+    uncapped: 24.15
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -198,7 +202,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 24.4
+  previous_composite: 24.3
   provenance:
     mcp: derived
   regulatory:
@@ -206,9 +210,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

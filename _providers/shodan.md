@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 51
   slug: shodan-agentic-access
   summary_line: 51 operations · 12 acting · 1 human-in-the-loop
-api_count: 6
+api_count: 7
 apis:
 - baseURL: https://api.shodan.io
   baseurl_source: declared
@@ -355,6 +359,31 @@ apis:
   description: The Utility Methods API from Shodan, for utility methods.
   name: Shodan Utility Methods API
   slug: shodan-utility-methods-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The If you have the name of a specific software product and want to check if there are any Common Platform Enumeration (CPE) entries that have vulnerabilities (CVE) attached and are related to your pr
+  name: Shodan If you have the name of a specific software product and want to check if there are any Common Platform Enumeration (CPE) entries that have vulnerabilities (CVE) attached and are related to your product, then this endpoint is just for you. API
+  slug: shodan-if-you-have-the-name-of-a-specific-software-product-and-want-to-check-if-there-are-any-common-platform-enumeration-cpe-entries-that-have-vulnerabilities-cve-attached-and-are-related-to-your-product-then-this-endpoint-is-just-for-you-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The This endpoint delivers detailed information on a particular CVE when you provide its unique CVE ID. API from Shodan, for this endpoint delivers detailed information on a particular cve when you pr
+  name: Shodan This endpoint delivers detailed information on a particular CVE when you provide its unique CVE ID. API
+  slug: shodan-this-endpoint-delivers-detailed-information-on-a-particular-cve-when-you-provide-its-unique-cve-id-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The This endpoint delivers detailed information on a particular EUVD when you provide its unique EUVD ID. API from Shodan, for this endpoint delivers detailed information on a particular euvd when you
+  name: Shodan This endpoint delivers detailed information on a particular EUVD when you provide its unique EUVD ID. API
+  slug: shodan-this-endpoint-delivers-detailed-information-on-a-particular-euvd-when-you-provide-its-unique-euvd-id-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The This endpoint delivers detailed information on a particular GHSA when you provide its unique GHSA ID. API from Shodan, for this endpoint delivers detailed information on a particular ghsa when you
+  name: Shodan This endpoint delivers detailed information on a particular GHSA when you provide its unique GHSA ID. API
+  slug: shodan-this-endpoint-delivers-detailed-information-on-a-particular-ghsa-when-you-provide-its-unique-ghsa-id-api
+- baseURL: https://api.shodan.io
+  baseurl_source: declared
+  description: The This endpoint is tailored for searches based on product name or specific CPE23, allowing you to retrieve relevant CVE information. API from Shodan, for this endpoint is tailored for searches based
+  name: Shodan This endpoint is tailored for searches based on product name or specific CPE23, allowing you to retrieve relevant CVE information. API
+  slug: shodan-this-endpoint-is-tailored-for-searches-based-on-product-name-or-specific-cpe23-allowing-you-to-retrieve-relevant-cve-information-api
 arazzos:
 - description: Pull the account profile, API plan limits, and the client's own IP.
   name: Shodan Account Overview
@@ -401,7 +430,7 @@ arazzos:
 - description: Pull historical monthly trends for a query, then compare to the live count.
   name: Shodan Historical Trends vs Live Exposure
   slug: shodan-trends-vs-live-workflow
-artifact_total: 135
+artifact_total: 140
 asyncapis:
 - description: Real-time streaming firehose of banner data collected by Shodan, delivered as newline-separated JSON or Server-Sent Events. Subscribers can consume the full firehose or filter by ASN, country, port, o
   name: Shodan Streaming API
@@ -558,7 +587,7 @@ common:
   url: packages/shodan-packages.yml
 - group: other
   href: https://artifacts.apis.io/shodan/capabilities/shodan-capability-edges.yml
-  title: ''
+  title: Shodan Business Capability Map
   type: CapabilityMap
   url: capabilities/shodan-capability-edges.yml
 - group: operate
@@ -590,77 +619,77 @@ common:
   url: https://www.postman.com/kinlaneapi/shodan/overview
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-account-overview-workflow.yml
-  title: ''
+  title: Shodan Account Overview
   type: Arazzo
   url: arazzo/shodan-account-overview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-alert-with-notifier-workflow.yml
-  title: ''
+  title: Shodan Alert With Notifier
   type: Arazzo
   url: arazzo/shodan-alert-with-notifier-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-cve-enrichment-workflow.yml
-  title: ''
+  title: Shodan CVEDB Product Vulnerability Enrichment
   type: Arazzo
   url: arazzo/shodan-cve-enrichment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-domain-recon-workflow.yml
-  title: ''
+  title: Shodan Domain Reconnaissance
   type: Arazzo
   url: arazzo/shodan-domain-recon-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-internetdb-vuln-triage-workflow.yml
-  title: ''
+  title: Shodan InternetDB Vulnerability Triage
   type: Arazzo
   url: arazzo/shodan-internetdb-vuln-triage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-network-alert-lifecycle-workflow.yml
-  title: ''
+  title: Shodan Network Alert Lifecycle
   type: Arazzo
   url: arazzo/shodan-network-alert-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-notifier-lifecycle-workflow.yml
-  title: ''
+  title: Shodan Notifier Lifecycle
   type: Arazzo
   url: arazzo/shodan-notifier-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-query-directory-workflow.yml
-  title: ''
+  title: Shodan Query Directory Explorer
   type: Arazzo
   url: arazzo/shodan-query-directory-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-resolve-and-host-info-workflow.yml
-  title: ''
+  title: Shodan Resolve Hostname and Inspect Host
   type: Arazzo
   url: arazzo/shodan-resolve-and-host-info-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-reverse-dns-to-host-info-workflow.yml
-  title: ''
+  title: Shodan Reverse DNS to Host Info
   type: Arazzo
   url: arazzo/shodan-reverse-dns-to-host-info-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-scan-then-inspect-host-workflow.yml
-  title: ''
+  title: Shodan Scan Then Inspect Host
   type: Arazzo
   url: arazzo/shodan-scan-then-inspect-host-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-search-builder-workflow.yml
-  title: ''
+  title: Shodan Search Builder
   type: Arazzo
   url: arazzo/shodan-search-builder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-search-to-host-detail-workflow.yml
-  title: ''
+  title: Shodan Search to Host Detail
   type: Arazzo
   url: arazzo/shodan-search-to-host-detail-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-submit-scan-and-poll-workflow.yml
-  title: ''
+  title: Shodan Submit On-Demand Scan and Poll
   type: Arazzo
   url: arazzo/shodan-submit-scan-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/shodan/arazzo/shodan-trends-vs-live-workflow.yml
-  title: ''
+  title: Shodan Historical Trends vs Live Exposure
   type: Arazzo
   url: arazzo/shodan-trends-vs-live-workflow.yml
 - group: company
@@ -782,107 +811,107 @@ common:
   type: CLI
   url: https://help.shodan.io/command-line-interface/0-installation
 - group: build
-  title: ''
+  title: Python
   type: SDKs
   url: https://github.com/achillean/shodan-python
 - group: build
-  title: ''
+  title: Ruby
   type: SDKs
   url: https://github.com/picatz/shodanz
 - group: build
-  title: ''
+  title: PHP
   type: SDKs
   url: https://github.com/ScadaExposure/Shodan-PHP-REST-API
 - group: build
-  title: ''
+  title: C++
   type: SDKs
   url: https://github.com/prophetl33t/ShodanCPP
 - group: build
-  title: ''
+  title: C#
   type: SDKs
   url: https://www.nuget.org/packages/Shodan/
 - group: build
-  title: ''
+  title: C# (alt)
   type: SDKs
   url: https://github.com/tparnell8/Shodan.Net
 - group: build
-  title: ''
+  title: Go
   type: SDKs
   url: https://github.com/shadowscatcher/shodan
 - group: build
-  title: ''
+  title: Go (ns3777k)
   type: SDKs
   url: https://github.com/ns3777k/go-shodan
 - group: build
-  title: ''
+  title: Haskell
   type: SDKs
   url: https://github.com/iomonad/shodan
 - group: build
-  title: ''
+  title: Java
   type: SDKs
   url: https://github.com/fooock/jshodan
 - group: build
-  title: ''
+  title: Node.js
   type: SDKs
   url: https://github.com/jesusprubio/shodan-client.js
 - group: build
-  title: ''
+  title: Perl
   type: SDKs
   url: https://github.com/Dudley5000/WWW-Shodan-API
 - group: build
-  title: ''
+  title: PowerShell
   type: SDKs
   url: https://github.com/darkoperator/Posh-Shodan
 - group: build
-  title: ''
+  title: Rust
   type: SDKs
   url: https://github.com/femiagbabiaka/shodan-rust
 - group: build
-  title: ''
+  title: Crystal
   type: SDKs
   url: https://github.com/PercussiveElbow/Shodan
 - group: build
-  title: ''
+  title: Steampipe Plugin
   type: Tools
   url: https://github.com/achillean/steampipe-plugin-shodan
 - group: build
-  title: ''
+  title: Shodan Monitor
   type: Tools
   url: https://monitor.shodan.io
 - group: build
-  title: ''
+  title: Shodan Maps
   type: Tools
   url: https://maps.shodan.io
 - group: build
-  title: ''
+  title: Shodan Images
   type: Tools
   url: https://images.shodan.io
 - group: build
-  title: ''
+  title: Shodan Bulk Data
   type: Tools
   url: https://enterprise.shodan.io
 - group: build
-  title: ''
+  title: Shodan Snippets
   type: Tools
   url: https://snippets.shodan.io
 - group: build
-  title: ''
+  title: MCP Server (BurtTheCoder)
   type: Tools
   url: https://github.com/BurtTheCoder/mcp-shodan
 - group: build
-  title: ''
+  title: MCP Server (ADEOSec)
   type: Tools
   url: https://github.com/ADEOSec/mcp-shodan
 - group: build
-  title: ''
+  title: MCP Server (Cyreslab-AI)
   type: Tools
   url: https://github.com/Cyreslab-AI/shodan-mcp-server
 - group: build
-  title: ''
+  title: MCP Server (Vorota-ai)
   type: Tools
   url: https://github.com/Vorota-ai/shodan-mcp
 - group: build
-  title: ''
+  title: MCP Server (mohdhaji87)
   type: Tools
   url: https://github.com/mohdhaji87/Shodan-MCP
 - group: design
@@ -1038,7 +1067,7 @@ modified: '2026-05-30'
 name: Shodan
 nav: Providers
 network: true
-overview: 'Shodan publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account API, Bulk Data API, CPE API, and 19 more. Tagged areas include Security, Search, Internet, Devices, and IoT.
+overview: 'Shodan publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Account API, Bulk Data API, CPE API, and 24 more. Tagged areas include Security, Search, Internet, Devices, and IoT.
 
 
   The Shodan catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -1047,12 +1076,12 @@ overview: 'Shodan publishes 6 API contracts, indexed on the [APIs.io](https://ap
   Shodan''s developer surface includes authentication, documentation, API reference, pricing, signup flow, developer console, getting-started guide, and 87 more developer resources.'
 plans:
 - name: Shodan Plans Pricing
-  plan_count: 6
+  plan_count: 2
   slug: shodan-plans-pricing
 - name: Shodan Price Estimates
   plan_count: 0
   slug: shodan-price-estimates
-random_paper: 21
+random_paper: 37
 rate_limits:
 - limit_count: 17
   name: Shodan Rate Limits
@@ -1095,14 +1124,14 @@ rules:
   slug: shodan-rules
 score:
   band: strong
-  composite: 62.8
+  composite: 62.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1110,21 +1139,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.14
+    base: 63.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.79
+    uncapped: 61.98
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 87.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 28.0
+    artifact_dirs: 41
+    catalog_earned: 83.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: -0.8
   facets:
-    access_clarity: 51.1
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 74.0
+    contract_quality: 76.6
     developer_ergonomics: 87.8
     discoverability: 78.6
     operational_transparency: 47.6
@@ -1139,15 +1168,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.4
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 81.5
       derived: 0
-      marker_coverage: 4.5
-      total: 22
+      marker_coverage: 63.0
+      total: 27
     mcp: derived
     skills: derived
   regulatory:
@@ -1155,9 +1184,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -38,7 +38,7 @@ name: Caravan Storage Prices
 nav: Providers
 network: true
 overview: Caravan Storage Prices is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Storage, Prices, Caravan, United Kingdom, and Real Estate.
-random_paper: 27
+random_paper: 19
 security:
 - kind: domain-security
   name: Caravan Storage Prices Domain Security

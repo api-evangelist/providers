@@ -4,21 +4,21 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Paid · Open access
+  label: Freemium · Open access
   onboarding: open
-  pricing: paid
+  pricing: freemium
   public: true
   source:
   - plans
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-12-12'
+  score: 26.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -148,7 +152,7 @@ apis:
   description: The voted shows API from TVmaze — 2 operation(s) for voted shows.
   name: TVmaze voted shows API
   slug: tvmaze-voted-shows-api
-artifact_total: 169
+artifact_total: 170
 collections:
 - collection_type: postman
   name: TVmaze Premium User auth API
@@ -259,6 +263,60 @@ collections:
   name: TVmaze Premium User auth voted shows API
   slug: open-tvmaze-voted-shows-api
 common:
+- group: design
+  href: https://artifacts.apis.io/tvmaze/rules/tvmaze-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tvmaze-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tvmaze/rules/tvmaze-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tvmaze-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/tvmaze/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tvmaze/data-model/tvmaze-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tvmaze-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/tvmaze/changelog/tvmaze-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tvmaze-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/tvmaze/errors/tvmaze-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tvmaze-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tvmaze/conformance/tvmaze-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tvmaze-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tvmaze/hosts/tvmaze-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tvmaze-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tvmaze/integrations/tvmaze-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tvmaze-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/tvmaze/packages/tvmaze-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tvmaze-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.tvmaze.com/
 - group: company
   title: ''
   type: Blog
@@ -269,7 +327,7 @@ common:
   url: https://api.tvmaze.com/feed/articles
 - group: other
   href: https://artifacts.apis.io/tvmaze/capabilities/tvmaze-capability-edges.yml
-  title: ''
+  title: TVmaze Business Capability Map
   type: CapabilityMap
   url: capabilities/tvmaze-capability-edges.yml
 - group: build
@@ -712,12 +770,12 @@ overview: 'TVmaze publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The TVmaze catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TVmaze''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, developer console, pricing, and 26 more developer resources.'
+  TVmaze''s developer surface includes changelog, engineering blog, authentication, documentation, API reference, signup flow, developer console, and 37 more developer resources.'
 plans:
 - name: TVmaze Plans Pricing
   plan_count: 5
   slug: tvmaze-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: TVmaze Rate Limits
@@ -747,15 +805,15 @@ rules:
     warn: 7
   slug: tvmaze-rules
 score:
-  band: developing
-  composite: 52.0
+  band: strong
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -763,40 +821,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.22
+    base: 54.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.04
+    uncapped: 54.96
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 40
     catalog_earned: 71.0
     catalog_earned_first_party: 0.0
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 3.0
   facets:
     access_clarity: 53.2
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 74.4
-    developer_ergonomics: 50.0
+    developer_ergonomics: 51.7
     discoverability: 66.1
-    operational_transparency: 23.8
-  previous_composite: 52.3
+    operational_transparency: 38.1
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 58.8
       total: 17
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -811,6 +872,10 @@ security:
   name: TVmaze Domain Security
   slug: tvmaze-domain-security
   summary_line: TLSv1.3 · HSTS
+skill_count: 1
+skills:
+- name: tvmaze-scrobble-mark-watched
+  slug: tvmaze-scrobble-mark-watched
 slug: tvmaze
 solutions:
 - description: Anonymous public API for hobby projects, dashboards, and personal calendars.

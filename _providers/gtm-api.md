@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 63.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 173
   human_in_the_loop: 7
@@ -916,7 +920,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/gtm-api/capabilities/gtm-api-capability-edges.yml
-  title: ''
+  title: GTM API Business Capability Map
   type: CapabilityMap
   url: capabilities/gtm-api-capability-edges.yml
 - group: agent
@@ -1112,19 +1116,19 @@ common:
   type: DataLicense
   url: data-license/gtm-api-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gtm-api/linkedin-mcp
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://gtm-api.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.gtm-api.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.gtm-api.com/.well-known/skills/index.json
 created: '2026-10-17'
@@ -1376,7 +1380,7 @@ plans:
 - name: GTM API Plans Pricing
   plan_count: 3
   slug: gtm-api-plans-pricing
-random_paper: 15
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 115
@@ -1392,14 +1396,14 @@ rules:
   slug: gtm-api-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1409,7 +1413,7 @@ score:
       weight: 0.1
     base: 58.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.47
+    uncapped: 59.64
   coverage:
     artifact_dirs: 41
     catalog_earned: 72.8
@@ -1417,7 +1421,7 @@ score:
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
@@ -1431,7 +1435,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.3
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1447,9 +1451,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1463,7 +1467,7 @@ security:
 - kind: domain-security
   name: GTM API Domain Security
   slug: gtm-api-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5
 skills:
 - name: gtm-api-create-and-apply-billing-subscription

@@ -27,35 +27,34 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
 - group: other
   href: https://artifacts.apis.io/jsabtechnologies/hosts/jsabtechnologies-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/jsabtechnologies-hosts.yml
-- group: other
-  href: https://artifacts.apis.io/jsabtechnologies/vendors/jsabtechnologies-vendors.yml
-  title: ''
-  type: Vendors
-  url: vendors/jsabtechnologies-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/jsabtechnologies/security/jsabtechnologies-domain-security.yml
   title: ''
@@ -64,7 +63,17 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/jsabtechnologies
+  url: https://jsab.com.hk
+coverage:
+  checked: '2026-12-19'
+  detail: Both https://jsab.com.hk and https://api.com.hk were unreachable, providing no API documentation or spec.
+  evidence:
+  - status: unreachable
+    url: https://jsab.com.hk
+  - status: unreachable
+    url: https://api.com.hk
+  reason: no-developer-program
+  state: none
 created: '2026-12-04'
 description: Jsabtechnologies is a technology services company listed in the API Evangelist secondary-market harvest. The entry is a placeholder pending further research to determine its official domain, product offerings, and available APIs.
 layout: provider
@@ -89,12 +98,13 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 1.31
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 20.0
     catalog_earned_first_party: 0.0
     catalog_gap: 95.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -108,8 +118,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-    - owner: catalog
-      reason: venue_as_website
+  previous_composite: 1.3
   provenance: null
   regulatory:
     applies: true
@@ -117,8 +126,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -128,9 +138,9 @@ security:
 - kind: domain-security
   name: Jsabtechnologies Domain Security
   slug: jsabtechnologies-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: no transport/DNS hardening detected
 slug: jsabtechnologies
 tags:
 - Company
-website: https://equityzen.com/company/jsabtechnologies
+website: https://jsab.com.hk
 ---

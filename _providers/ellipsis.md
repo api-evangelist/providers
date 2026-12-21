@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 13.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for the Ellipsis coding-agent platform. Start and manage agent sessions, read back typed results and transcripts, manage agent configs, defaults and templates, set sandbox variables, list int
@@ -173,7 +177,7 @@ common:
   type: DataLicense
   url: data-license/ellipsis-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ellipsis-dev/cli
 created: '2026-07-17'
@@ -188,21 +192,21 @@ overview: 'Ellipsis is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Ellipsis'' developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
-random_paper: 1
+random_paper: 29
 score:
   band: thin
   composite: 37.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.23
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 23.3
       weight: 0.15
     base: 36.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.5
+    uncapped: 37.47
   coverage:
     artifact_dirs: 21
     catalog_earned: 37.0
@@ -210,7 +214,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
     access_clarity: 46.8
     contract_governance: 18.2
@@ -218,7 +222,7 @@ score:
     developer_ergonomics: 71.4
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 38.2
+  previous_composite: 37.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -227,9 +231,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -244,7 +248,7 @@ security:
 - kind: domain-security
   name: Ellipsis Domain Security
   slug: ellipsis-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: ellipsis
 tags:
 - Company

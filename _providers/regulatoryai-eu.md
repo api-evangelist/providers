@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-12-12'
+  score: 25.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -126,7 +130,7 @@ artifact_total: 25
 common:
 - group: other
   href: https://artifacts.apis.io/regulatoryai-eu/capabilities/regulatoryai-eu-capability-edges.yml
-  title: ''
+  title: Regulatory AI Business Capability Map
   type: CapabilityMap
   url: capabilities/regulatoryai-eu-capability-edges.yml
 - group: agent
@@ -316,7 +320,7 @@ plans:
 - name: Regulatory AI Plans Pricing
   plan_count: 6
   slug: regulatoryai-eu-plans-pricing
-random_paper: 27
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -332,14 +336,14 @@ rules:
   slug: regulatoryai-eu-rules
 score:
   band: strong
-  composite: 54.6
+  composite: 54.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.55
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 32.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -349,9 +353,9 @@ score:
       weight: 0.1
     base: 52.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.59
+    uncapped: 54.5
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 68.2
     catalog_earned_first_party: 12.0
     catalog_gap: 46.9
@@ -376,7 +380,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.7
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -392,9 +396,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

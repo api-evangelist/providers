@@ -27,24 +27,28 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 11
+artifact_total: 14
 common:
 - group: company
   title: ''
@@ -71,6 +75,10 @@ common:
   title: ''
   type: Documentation
   url: https://www.evergy.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.evergy.com/integrations
 created: '2026-03-24'
 description: Westar Energy was the largest electric utility in Kansas, providing electric service to homes, businesses, and industries throughout Kansas before merging with Great Plains Energy in 2018 to form Evergy, Inc. As Evergy, the company continues to serve approximately 1.6 million customers in Kansas and Missouri with a focus on grid modernization, smart metering (AMI) through its Gridstream Connect IoT platform, and clean energy transformation including wind power and demand response programs.
 features:
@@ -87,6 +95,13 @@ features:
 - description: Net metering programs and interconnection services for distributed energy resources including rooftop solar and battery storage systems.
   name: Rooftop Solar Integration
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/westar-energy.png
+integrations:
+- description: 13-year contract for Gridstream Connect smart meter network management, software hosting, and field maintenance for AMI infrastructure.
+  name: Landis+Gyr AMI
+- description: Energy usage data standard compliance enabling customers to share electricity data with authorized third-party apps and services through standardized NAESB ESPI REST APIs.
+  name: Green Button Alliance
+- description: Integration with smart home devices and thermostats for demand response and energy efficiency programs.
+  name: Smart Thermostat Programs
 layout: provider
 modified: '2026-10-06'
 name: Westar Energy
@@ -95,7 +110,7 @@ network: true
 overview: 'Westar Energy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Electric Utility, Energy, Smart Grid, Kansas, and AMI.
 
 
-  Westar Energy''s developer surface includes engineering blog, developer portal, documentation, and 3 more developer resources.'
+  Westar Energy''s developer surface includes engineering blog, developer portal, documentation, and 4 more developer resources.'
 press:
 - date: ''
   title: Press Releases
@@ -112,21 +127,21 @@ press:
 - date: ''
   title: Evergy Announces Second Quarter 2025 Results ...
   url: https://investors.evergy.com/news-releases/news-release-details/evergy-announces-second-quarter-2025-results-declares-quarterly
-random_paper: 13
+random_paper: 37
 score:
   band: minimal
-  composite: 7.0
+  composite: 7.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.98
+      contribution: -1.56
       facet: regulatory
       mean: 13.2
-      score: 0.0
+      score: 2.8
       weight: 0.15
     base: 9.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.02
+    uncapped: 7.44
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -134,7 +149,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -142,16 +157,16 @@ score:
     developer_ergonomics: 20.9
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 7.1
+  previous_composite: 7.0
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-12-12'
+  score: 56.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -133,13 +137,17 @@ common:
   type: Releases
   url: https://github.com/Datarails/dr-claude-code-plugins-re/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/Datarails/dr-claude-code-plugins-re/blob/main/LICENSE
 - group: company
   title: ''
   type: Website
   url: https://www.datarails.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://support.datarails.com/hc/en-us/categories/10319624281500-Integrations
 - group: docs
   title: ''
   type: Documentation
@@ -287,6 +295,10 @@ common:
   title: ''
   type: Plans
   url: plans/datarails-plans.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.datarails.com/integrations/
 - group: other
   title: ''
   type: SecondaryMarketListing
@@ -312,7 +324,7 @@ common:
   type: DataLicense
   url: data-license/datarails-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datarails/dr-claude-code-plugins-re
 created: '2026-08-01'
@@ -342,12 +354,12 @@ overview: 'Datarails publishes 1 API contract, indexed on the [APIs.io](https://
   The Datarails catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Datarails'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 38 more developer resources.'
+  Datarails'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 40 more developer resources.'
 plans:
 - name: Datarails Plans
   plan_count: 3
   slug: datarails-plans
-random_paper: 25
+random_paper: 29
 rate_limits:
 - limit_count: 1
   name: Datarails Rate Limits
@@ -372,23 +384,23 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 55.4
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.44
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 24.7
       weight: 0.15
     - against: base
-      contribution: 0.03
+      contribution: -0.59
       facet: open_source
-      score: 54.5
+      score: 48.3
       weight: 0.1
     base: 54.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.36
+    uncapped: 55.04
   coverage:
     artifact_dirs: 40
     catalog_earned: 61.5
@@ -396,7 +408,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: -0.4
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
@@ -406,8 +418,8 @@ score:
     operational_transparency: 52.4
   open_source:
     applies: true
-    score: 54.5
-  previous_composite: 56.6
+    score: 48.3
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -420,12 +432,16 @@ score:
     skills: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

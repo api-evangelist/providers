@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 47.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -375,7 +379,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/quickbase/capabilities/quickbase-capability-edges.yml
-  title: ''
+  title: Quickbase Business Capability Map
   type: CapabilityMap
   url: capabilities/quickbase-capability-edges.yml
 - group: company
@@ -749,7 +753,7 @@ plans:
 - name: Quickbase Plans Pricing
   plan_count: 4
   slug: quickbase-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 4
   name: Quickbase Rate Limits
@@ -773,10 +777,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -786,7 +790,7 @@ score:
       weight: 0.1
     base: 70.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.9
+    uncapped: 74.94
   coverage:
     artifact_dirs: 48
     catalog_earned: 89.8
@@ -794,7 +798,7 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 22.0
@@ -808,7 +812,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 81.9
+  previous_composite: 74.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -824,10 +828,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -218,47 +222,47 @@ common:
   url: https://www.postman.com/kinlaneapi/apidog/overview
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-backup-and-restore-project-workflow.yml
-  title: ''
+  title: Apidog Backup And Restore Project
   type: Arazzo
   url: arazzo/apidog-backup-and-restore-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-consolidate-sources-into-project-workflow.yml
-  title: ''
+  title: Apidog Consolidate Sources Into One Project
   type: Arazzo
   url: arazzo/apidog-consolidate-sources-into-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-convert-postman-to-openapi-workflow.yml
-  title: ''
+  title: Apidog Convert Postman Collection To OpenAPI
   type: Arazzo
   url: arazzo/apidog-convert-postman-to-openapi-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-downgrade-oas-version-workflow.yml
-  title: ''
+  title: Apidog Downgrade OpenAPI Version
   type: Arazzo
   url: arazzo/apidog-downgrade-oas-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-dual-format-export-archive-workflow.yml
-  title: ''
+  title: Apidog Dual-Format Export Archive
   type: Arazzo
   url: arazzo/apidog-dual-format-export-archive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-import-from-url-and-verify-workflow.yml
-  title: ''
+  title: Apidog Import Spec From URL And Verify
   type: Arazzo
   url: arazzo/apidog-import-from-url-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-migrate-spec-between-projects-workflow.yml
-  title: ''
+  title: Apidog Migrate Spec Between Projects
   type: Arazzo
   url: arazzo/apidog-migrate-spec-between-projects-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-promote-spec-between-branches-workflow.yml
-  title: ''
+  title: Apidog Promote Spec Between Branches
   type: Arazzo
   url: arazzo/apidog-promote-spec-between-branches-workflow.yml
 - group: design
   href: https://artifacts.apis.io/apidog/arazzo/apidog-sync-module-across-projects-workflow.yml
-  title: ''
+  title: Apidog Sync Module Across Projects
   type: Arazzo
   url: arazzo/apidog-sync-module-across-projects-workflow.yml
 - group: company
@@ -371,11 +375,11 @@ common:
   type: DataLicense
   url: data-license/apidog-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apidog/apidog-cli-skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://apidog.com/.well-known/agent-skills/index.json
 coverage:
@@ -491,7 +495,7 @@ plans:
 - name: Apidog Price Estimates
   plan_count: 0
   slug: apidog-price-estimates
-random_paper: 12
+random_paper: 28
 rate_limits:
 - limit_count: 7
   name: Apidog Rate Limits
@@ -522,14 +526,14 @@ rules:
   slug: apidog-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 1.32
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 23.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -539,7 +543,7 @@ score:
       weight: 0.1
     base: 59.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.75
+    uncapped: 60.25
   coverage:
     artifact_dirs: 45
     catalog_earned: 78.0
@@ -547,7 +551,7 @@ score:
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.4
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
@@ -555,7 +559,7 @@ score:
     developer_ergonomics: 47.1
     discoverability: 73.2
     operational_transparency: 59.5
-  previous_composite: 61.5
+  previous_composite: 59.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -571,9 +575,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

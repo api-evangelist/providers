@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Frisian MCP API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-08); not the provider''s own document.'
@@ -137,7 +141,7 @@ overview: 'Frisian MCP is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Frisian MCP''s developer surface includes changelog, documentation, API reference, getting-started guide, and 10 more developer resources.'
-random_paper: 21
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 62
@@ -153,20 +157,20 @@ rules:
   slug: frisian-mcp-com-rules
 score:
   band: emerging
-  composite: 18.1
+  composite: 18.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.58
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 4.6
       weight: 0.15
     base: 19.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.06
+    uncapped: 18.01
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 32.8
     catalog_earned_first_party: 0.0
     catalog_gap: 82.3
@@ -186,7 +190,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.2
+  previous_composite: 18.1
   provenance:
     conformance: derived
     contracts:
@@ -200,9 +204,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

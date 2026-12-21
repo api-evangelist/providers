@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: KubeVela uses Kubernetes CRDs to define applications using the Open Application Model. The Application resource combines components (workload definitions), traits (operational capabilities like scalin
@@ -76,11 +80,11 @@ common:
   type: DomainSecurity
   url: security/kubevela-domain-security.yml
 - group: docs
-  title: ''
+  title: KubeVela Documentation
   type: Documentation
   url: https://kubevela.io/docs/
 - group: build
-  title: ''
+  title: KubeVela GitHub
   type: GitHubOrg
   url: https://github.com/kubevela/kubevela
 - group: company
@@ -88,7 +92,7 @@ common:
   type: Blog
   url: https://kubevela.io/blog/rss.xml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kubevela/skills
 created: '2026-03-16'
@@ -141,7 +145,7 @@ score:
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
@@ -149,7 +153,7 @@ score:
     developer_ergonomics: 17.9
     discoverability: 64.3
     operational_transparency: 11.9
-  previous_composite: 9.4
+  previous_composite: 10.6
   provenance: null
   regulatory:
     applies: true
@@ -157,8 +161,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -169,7 +173,7 @@ security:
 - kind: domain-security
   name: KubeVela Domain Security
   slug: kubevela-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 slug: kubevela
 tags:
 - Application Delivery

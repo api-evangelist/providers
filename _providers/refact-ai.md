@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'Local HTTP/LSP API exposed by the Rust `refact-lsp` engine that runs inside the user''s IDE or as a standalone server. Implements the agent runtime: provider/model capabilities, chat command queueing, '
@@ -119,39 +123,39 @@ common:
   type: GitHubOrganization
   url: https://github.com/smallcloudai
 - group: build
-  title: ''
+  title: Refact (monorepo — engine, GUI, plugins, docs)
   type: SourceCode
   url: https://github.com/smallcloudai/refact
 - group: build
-  title: ''
+  title: refact-vscode (archived — now in monorepo)
   type: SourceCode
   url: https://github.com/smallcloudai/refact-vscode
 - group: build
-  title: ''
+  title: refact-intellij (archived — now in monorepo)
   type: SourceCode
   url: https://github.com/smallcloudai/refact-intellij
 - group: build
-  title: ''
+  title: refact-bench (SWE-Bench benchmarking harness)
   type: SourceCode
   url: https://github.com/smallcloudai/refact-bench
 - group: build
-  title: ''
+  title: rust-sdk (MCP Rust SDK fork)
   type: SourceCode
   url: https://github.com/smallcloudai/rust-sdk
 - group: build
-  title: ''
+  title: litellm (proxy fork)
   type: SourceCode
   url: https://github.com/smallcloudai/litellm
 - group: commercial
-  title: ''
+  title: BSD-3-Clause (Refact open-source components)
   type: License
   url: https://github.com/smallcloudai/refact/blob/main/LICENSE
 - group: build
-  title: ''
+  title: Refact for VS Code
   type: IDEExtension
   url: https://marketplace.visualstudio.com/items?itemName=smallcloud.codify
 - group: build
-  title: ''
+  title: Refact for JetBrains
   type: IDEExtension
   url: https://plugins.jetbrains.com/plugin/20647-refact-ai
 - group: other
@@ -216,7 +220,7 @@ overview: 'Refact.ai is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Refact.ai''s developer surface includes developer portal, documentation, getting-started guide, pricing, engineering blog, signup flow, YouTube channel, and 24 more developer resources.'
-random_paper: 8
+random_paper: 36
 score:
   band: emerging
   composite: 13.8
@@ -238,7 +242,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
@@ -246,7 +250,7 @@ score:
     developer_ergonomics: 26.7
     discoverability: 57.1
     operational_transparency: 19.0
-  previous_composite: 14.0
+  previous_composite: 13.8
   provenance: null
   regulatory:
     applies: true
@@ -254,8 +258,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -266,7 +270,7 @@ security:
 - kind: domain-security
   name: Refact.ai Domain Security
   slug: refact-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3
 slug: refact-ai
 tags:
 - Artificial Intelligence

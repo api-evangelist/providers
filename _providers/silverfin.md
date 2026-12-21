@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 101
   human_in_the_loop: 1
@@ -204,7 +208,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/silverfin/capabilities/silverfin-capability-edges.yml
-  title: ''
+  title: Silverfin Business Capability Map
   type: CapabilityMap
   url: capabilities/silverfin-capability-edges.yml
 - group: agent
@@ -417,7 +421,7 @@ overview: 'Silverfin publishes 3 API contracts, indexed on the [APIs.io](https:/
 
 
   Silverfin''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, CLI, support, and 26 more developer resources.'
-random_paper: 26
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -438,14 +442,14 @@ scopes:
   summary_line: 19 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.5
+  composite: 48.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 1.07
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 22.2
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -453,9 +457,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 47.24
+    base: 47.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.47
+    uncapped: 48.73
   coverage:
     artifact_dirs: 33
     catalog_earned: 65.8
@@ -467,7 +471,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 74.3
+    contract_quality: 74.4
     developer_ergonomics: 64.5
     discoverability: 78.6
     operational_transparency: 40.5
@@ -479,7 +483,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 48.3
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -495,9 +499,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

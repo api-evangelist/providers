@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Komodo provides a web application for managing servers, builds, deployments, and automated procedures as described in its documentation.
@@ -166,7 +170,7 @@ overview: 'Komodo is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Komodo''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, and 10 more developer resources.'
-random_paper: 22
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -182,18 +186,18 @@ rules:
   slug: komo-do-rules
 score:
   band: thin
-  composite: 26.8
+  composite: 27.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 27.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.78
+    uncapped: 27.02
   coverage:
     artifact_dirs: 19
     catalog_earned: 51.8
@@ -209,7 +213,7 @@ score:
     developer_ergonomics: 58.1
     discoverability: 57.1
     operational_transparency: 14.3
-  previous_composite: 26.6
+  previous_composite: 26.8
   provenance:
     conformance: derived
     contracts:
@@ -223,9 +227,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

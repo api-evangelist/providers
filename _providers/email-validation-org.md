@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 74.6
-  scored_at: '2026-12-12'
+  score: 75.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -73,7 +77,7 @@ apis:
   slug: email-validation-org-bulk-jobs-api
 - baseURL: https://api.email-validation.org
   baseurl_source: declared
-  description: Model Context Protocol endpoint for AI agents.
+  description: 'Hosted remote Model Context Protocol server for AI agents at https://api.email-validation.org/mcp (EU data residency: https://api-eu.email-validation.org/mcp), served over Streamable HTTP and stateles'
   name: Email-Validation.org MCP API
   slug: email-validation-org-mcp-api
 - baseURL: https://api.email-validation.org
@@ -94,7 +98,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/email-validation-org/capabilities/email-validation-org-capability-edges.yml
-  title: ''
+  title: Email-Validation.org Business Capability Map
   type: CapabilityMap
   url: capabilities/email-validation-org-capability-edges.yml
 - group: build
@@ -263,11 +267,11 @@ common:
   type: PrivacyPolicy
   url: https://email-validation.org/legal/privacy/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://email-validation.org/.well-known/agent-skills/index.json
 created: '2026-11-24'
-description: Email-Validation.org provides a fast, accurate email validation and verification API. It allows developers to check whether an email address can receive mail before sending, offering up to 500 free credits on sign‑up and 5 free checks per day without an account, shared per network. Single checks wait up to a configurable timeout (10 seconds by default, 5 to 15); a check that times out returns unknown and is free, and unknown results do not consume credits. It supports bulk verification, integrates with platforms like Zapier and HubSpot, and offers detailed status codes and documentation for developers.
+description: Email-Validation.org provides a fast, accurate email validation and verification API. It allows developers to check whether an email address can receive mail before sending, offering up to 500 free credits on sign‑up and 5 free checks per day without an account, shared per network. Single checks wait up to a configurable timeout (10 seconds by default, 5 to 15); a check that times out returns unknown and is free, and unknown results do not consume credits. Pricing is one-time, pay-as-you-go credit packs from 10,000 credits for $22 up to 50,000,000 credits, with no subscription and no per-seat charge; credits last 24 months, and a single bulk upload holds up to 1,000,000 rows. A hosted MCP server (Streamable HTTP, stateless) accepts an API key as a Bearer token or an OAuth browser sign-in. It supports bulk verification, integrates with platforms like Zapier and HubSpot, and offers detailed status codes and documentation for developers.
 image: https://email-validation.org/og-image.jpg
 json_schemas:
 - name: BulkJob
@@ -295,7 +299,7 @@ jsonld:
   slug: email-validation-org-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at api.email-validation.org requiring OAuth; 6 tools listed.
+- description: Remote MCP server at api.email-validation.org requiring an API key; 6 tools listed.
   name: Email-Validation.org MCP server
   slug: email-validation-org-mcp-server
 modified: '2026-12-05'
@@ -313,7 +317,7 @@ plans:
 - name: Email-Validation.org Plans Pricing
   plan_count: 12
   slug: email-validation-org-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Email-Validation.org Rate Limits
@@ -333,14 +337,14 @@ rules:
   slug: email-validation-org-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.88
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 34.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -350,7 +354,7 @@ score:
       weight: 0.1
     base: 59.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.32
+    uncapped: 61.9
   coverage:
     artifact_dirs: 28
     catalog_earned: 81.8
@@ -358,7 +362,7 @@ score:
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -388,9 +392,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

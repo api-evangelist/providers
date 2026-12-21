@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the KSQ Therapeutics website at ksqtx.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate AP'
@@ -53,7 +57,7 @@ apis:
 artifact_total: 8
 common:
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/ksqtx/TRACE/blob/main/LICENSE
 - group: company
@@ -207,25 +211,25 @@ plans:
 - name: KSQ Therapeutics Plans Pricing
   plan_count: 0
   slug: ksq-therapeutics-plans-pricing
-random_paper: 25
+random_paper: 37
 rate_limits:
 - limit_count: 0
   name: KSQ Therapeutics Rate Limits
   slug: ksq-therapeutics-rate-limits
 score:
   band: emerging
-  composite: 15.0
+  composite: 15.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.53
+      contribution: -0.18
       facet: regulatory
       mean: 12.1
-      score: 8.6
+      score: 10.9
       weight: 0.15
     base: 15.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.05
+    uncapped: 15.39
   coverage:
     artifact_dirs: 23
     catalog_earned: 32.0
@@ -233,7 +237,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
@@ -241,7 +245,7 @@ score:
     developer_ergonomics: 39.0
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 14.7
+  previous_composite: 15.0
   provenance:
     conformance: derived
     mcp: derived
@@ -251,9 +255,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -268,7 +272,7 @@ security:
 - kind: domain-security
   name: KSQ Therapeutics Domain Security
   slug: ksq-therapeutics-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: ksq-therapeutics-harvest-media-library

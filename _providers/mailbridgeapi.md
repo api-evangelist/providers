@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-21'
+  score: 34.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -88,6 +95,11 @@ apis:
   slug: mailbridgeapi-service-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/mailbridgeapi/capabilities/mailbridgeapi-capability-edges.yml
+  title: MailBridgeAPI Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mailbridgeapi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mailbridgeapi/agentic-access/mailbridgeapi-agentic-access.yml
   title: ''
@@ -223,14 +235,14 @@ modified: '2026-10-21'
 name: MailBridgeAPI
 nav: Providers
 network: true
-overview: 'MailBridgeAPI publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Compliance API, Mailbox API, and 4 more. Tagged areas include Email API, SMTP, IMAP, mailbox integration, and Developer Tools.
+overview: 'MailBridgeAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Activity API, Compliance API, Mailbox API, and 4 more. Tagged areas include Email API, SMTP, IMAP, mailbox integration, and Developer Tools.
 
 
   The MailBridgeAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MailBridgeAPI''s developer surface includes authentication, documentation, pricing, signup flow, and 22 more developer resources.'
-random_paper: 10
+  MailBridgeAPI''s developer surface includes authentication, documentation, pricing, signup flow, and 23 more developer resources.'
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -246,14 +258,14 @@ rules:
   slug: mailbridgeapi-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 45.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -261,11 +273,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.07
+    base: 43.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.65
+    uncapped: 45.34
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
@@ -275,11 +287,11 @@ score:
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 55.6
-    developer_ergonomics: 32.7
+    contract_quality: 62.6
+    developer_ergonomics: 32.0
     discoverability: 83.9
     operational_transparency: 9.5
-  previous_composite: 43.7
+  previous_composite: 45.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -295,9 +307,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -311,7 +323,7 @@ security:
 - kind: domain-security
   name: MailBridgeAPI Domain Security
   slug: mailbridgeapi-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: MailBridgeAPI Vulnerability Disclosure
   slug: mailbridgeapi-vulnerability-disclosure

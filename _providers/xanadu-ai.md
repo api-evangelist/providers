@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 14
 apis:
 - description: 'PennyLane is the flagship open-source Python framework for quantum differentiable programming — train and optimize variational quantum circuits with the same automatic differentiation engines used in '
@@ -110,7 +114,7 @@ common:
   type: ContributionGuide
   url: https://github.com/PennyLaneAI/pennylane/blob/main/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/PennyLaneAI/pennylane/blob/main/LICENSE
 - group: auth
@@ -119,95 +123,103 @@ common:
   type: DomainSecurity
   url: security/xanadu-ai-domain-security.yml
 - group: start
-  title: ''
+  title: Xanadu Homepage
   type: Portal
   url: https://www.xanadu.ai
 - group: start
-  title: ''
+  title: PennyLane Portal
   type: Portal
   url: https://pennylane.ai
 - group: docs
-  title: ''
+  title: PennyLane Docs
   type: Documentation
   url: https://docs.pennylane.ai/en/stable/
 - group: start
-  title: ''
+  title: Getting Started with PennyLane
   type: GettingStarted
   url: https://docs.pennylane.ai/en/stable/introduction/pennylane.html
 - group: build
-  title: ''
+  title: Xanadu GitHub Organization
   type: GitHubOrganization
   url: https://github.com/XanaduAI
 - group: build
-  title: ''
+  title: PennyLane GitHub Organization
   type: GitHubOrganization
   url: https://github.com/PennyLaneAI
 - group: build
-  title: ''
+  title: PennyLane on PyPI
   type: SDKs
   url: https://pypi.org/project/PennyLane/
 - group: learn
-  title: ''
+  title: PennyLane Demonstrations
   type: Tutorials
   url: https://pennylane.ai/qml/demonstrations
 - group: learn
-  title: ''
+  title: Xanadu Quantum Codebook
   type: Courses
   url: https://pennylane.ai/codebook
 - group: other
-  title: ''
+  title: PennyLane Datasets
   type: Resources
   url: https://pennylane.ai/datasets
+- group: build
+  title: PennyLane Plugins Directory
+  type: Integrations
+  url: https://pennylane.ai/plugins
+- group: build
+  title: PennyLane Devices
+  type: Integrations
+  url: https://pennylane.ai/devices
 - group: operate
-  title: ''
+  title: PennyLane Discussion Forum
   type: Support
   url: https://discuss.pennylane.ai
 - group: company
-  title: ''
+  title: Xanadu Blog
   type: Blog
   url: https://www.xanadu.ai/blog
 - group: company
-  title: ''
+  title: PennyLane Blog
   type: Blog
   url: https://pennylane.ai/blog
 - group: learn
-  title: ''
+  title: Xanadu YouTube
   type: YouTube
   url: https://www.youtube.com/c/XanaduAI
 - group: company
-  title: ''
+  title: Xanadu on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/xanaduai
 - group: other
-  title: ''
+  title: Xanadu on X
   type: X
   url: https://twitter.com/XanaduAI
 - group: other
-  title: ''
+  title: Xanadu Careers
   type: Resources
   url: https://www.xanadu.ai/careers
 - group: other
-  title: ''
+  title: QHack — Quantum Machine Learning Hackathon
   type: Events
   url: https://www.xanadu.ai/qhack
 - group: operate
-  title: ''
+  title: PennyLane Release Notes
   type: ReleaseNotes
   url: https://docs.pennylane.ai/en/stable/development/release_notes.html
 - group: operate
-  title: ''
+  title: PennyLane Changelog
   type: ChangeLog
   url: https://docs.pennylane.ai/en/stable/development/release_notes.html
 - group: commercial
-  title: ''
+  title: Apache License 2.0 (PennyLane)
   type: Legal
   url: https://github.com/PennyLaneAI/pennylane/blob/master/LICENSE
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.xanadu.ai/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.xanadu.ai/terms
 - group: commercial
@@ -295,18 +307,18 @@ network: true
 overview: 'Xanadu is listed with 14 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Quantum Computing, Photonic Quantum, Quantum Machine Learning, Quantum Chemistry, and Differentiable Programming.
 
 
-  Xanadu''s developer surface includes developer portal, documentation, getting-started guide, support, engineering blog, YouTube channel, release notes, and 28 more developer resources.'
-random_paper: 20
+  Xanadu''s developer surface includes developer portal, documentation, getting-started guide, support, engineering blog, YouTube channel, release notes, and 30 more developer resources.'
+random_paper: 8
 score:
   band: thin
-  composite: 31.6
+  composite: 32.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.66
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 10.7
       weight: 0.15
     - against: base
       contribution: 3.58
@@ -315,7 +327,7 @@ score:
       weight: 0.1
     base: 29.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.64
+    uncapped: 32.08
   coverage:
     artifact_dirs: 10
     catalog_earned: 35.0
@@ -323,7 +335,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.5
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
@@ -339,16 +351,16 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 31.9
+  previous_composite: 31.6
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

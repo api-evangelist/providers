@@ -1,22 +1,18 @@
 ---
 access_model:
-  confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  confidence: medium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
   - security
-  - sandbox
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -30,25 +26,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
-    markdown_negotiation: true
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-12-12'
+  score: 32.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 179
   human_in_the_loop: 18
@@ -1105,7 +1105,11 @@ arazzos:
 - description: Send a WhatsApp one-time passcode and authenticate the code the user enters.
   name: Stytch WhatsApp One-Time Passcode Login
   slug: stytch-whatsapp-otp-login-workflow
-artifact_total: 1254
+artifact_total: 1372
+asyncapis:
+- description: ''
+  name: Stytch Webhooks
+  slug: stytch-webhooks
 collections:
 - collection_type: postman
   name: Stytch B2B Authentication API
@@ -1267,6 +1271,11 @@ collections:
   name: Stytch B2B Authentication Application WebAuthn API
   slug: open-stytch-webauthn-api
 common:
+- group: design
+  href: https://artifacts.apis.io/stytch/asyncapi/stytch-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/stytch-webhooks.yml
 - group: commercial
   title: ''
   type: TermsOfService
@@ -1369,7 +1378,7 @@ common:
   url: vendor-facets/stytch-vendor-facets.yml
 - group: other
   href: https://artifacts.apis.io/stytch/capabilities/stytch-capability-edges.yml
-  title: ''
+  title: Stytch Business Capability Map
   type: CapabilityMap
   url: capabilities/stytch-capability-edges.yml
 - group: agent
@@ -1389,122 +1398,122 @@ common:
   url: authentication/stytch-authentication.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-b2b-create-org-invite-member-workflow.yml
-  title: ''
+  title: Stytch B2B Create Organization and Invite Member
   type: Arazzo
   url: arazzo/stytch-b2b-create-org-invite-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-b2b-discovery-intermediate-exchange-workflow.yml
-  title: ''
+  title: Stytch B2B Discovery Intermediate Session Exchange
   type: Arazzo
   url: arazzo/stytch-b2b-discovery-intermediate-exchange-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-b2b-email-magic-link-discovery-workflow.yml
-  title: ''
+  title: Stytch B2B Email Magic Link Discovery and Organization Create
   type: Arazzo
   url: arazzo/stytch-b2b-email-magic-link-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-b2b-email-otp-discovery-workflow.yml
-  title: ''
+  title: Stytch B2B Email OTP Discovery and Exchange
   type: Arazzo
   url: arazzo/stytch-b2b-email-otp-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-b2b-email-otp-login-workflow.yml
-  title: ''
+  title: Stytch B2B Email OTP Login
   type: Arazzo
   url: arazzo/stytch-b2b-email-otp-login-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-b2b-magic-link-org-login-workflow.yml
-  title: ''
+  title: Stytch B2B Organization Magic Link Login
   type: Arazzo
   url: arazzo/stytch-b2b-magic-link-org-login-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-b2b-org-create-member-workflow.yml
-  title: ''
+  title: Stytch B2B Create Organization and Member
   type: Arazzo
   url: arazzo/stytch-b2b-org-create-member-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-b2b-password-auth-session-workflow.yml
-  title: ''
+  title: Stytch B2B Password Authenticate and Session
   type: Arazzo
   url: arazzo/stytch-b2b-password-auth-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-b2b-recovery-codes-rotate-workflow.yml
-  title: ''
+  title: Stytch B2B Recovery Codes Get and Rotate
   type: Arazzo
   url: arazzo/stytch-b2b-recovery-codes-rotate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-b2b-sms-otp-mfa-workflow.yml
-  title: ''
+  title: Stytch B2B SMS OTP Multi-Factor Authentication
   type: Arazzo
   url: arazzo/stytch-b2b-sms-otp-mfa-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-b2b-totp-enrollment-workflow.yml
-  title: ''
+  title: Stytch B2B TOTP Authenticator Enrollment
   type: Arazzo
   url: arazzo/stytch-b2b-totp-enrollment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-create-user-magic-link-workflow.yml
-  title: ''
+  title: Stytch Create User and Send Email Magic Link
   type: Arazzo
   url: arazzo/stytch-create-user-magic-link-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-crypto-wallet-auth-workflow.yml
-  title: ''
+  title: Stytch Crypto Wallet Authentication
   type: Arazzo
   url: arazzo/stytch-crypto-wallet-auth-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-email-otp-login-workflow.yml
-  title: ''
+  title: Stytch Email One-Time Passcode Login
   type: Arazzo
   url: arazzo/stytch-email-otp-login-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-magic-link-login-or-create-workflow.yml
-  title: ''
+  title: Stytch Magic Link Login or Create
   type: Arazzo
   url: arazzo/stytch-magic-link-login-or-create-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-oauth-authenticate-session-workflow.yml
-  title: ''
+  title: Stytch OAuth Authenticate and Session
   type: Arazzo
   url: arazzo/stytch-oauth-authenticate-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-password-reset-email-workflow.yml
-  title: ''
+  title: Stytch Password Reset by Email
   type: Arazzo
   url: arazzo/stytch-password-reset-email-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-password-signup-session-workflow.yml
-  title: ''
+  title: Stytch Password Signup to Session
   type: Arazzo
   url: arazzo/stytch-password-signup-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-revoke-connected-app-workflow.yml
-  title: ''
+  title: Stytch Revoke a User's Connected App
   type: Arazzo
   url: arazzo/stytch-revoke-connected-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-session-authenticate-revoke-workflow.yml
-  title: ''
+  title: Stytch Session Authenticate and Revoke
   type: Arazzo
   url: arazzo/stytch-session-authenticate-revoke-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-sms-otp-login-workflow.yml
-  title: ''
+  title: Stytch SMS One-Time Passcode Login
   type: Arazzo
   url: arazzo/stytch-sms-otp-login-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-totp-enrollment-workflow.yml
-  title: ''
+  title: Stytch TOTP Authenticator Enrollment
   type: Arazzo
   url: arazzo/stytch-totp-enrollment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-user-create-search-delete-workflow.yml
-  title: ''
+  title: Stytch User Create, Search, and Delete
   type: Arazzo
   url: arazzo/stytch-user-create-search-delete-workflow.yml
 - group: design
   href: https://artifacts.apis.io/stytch/arazzo/stytch-whatsapp-otp-login-workflow.yml
-  title: ''
+  title: Stytch WhatsApp One-Time Passcode Login
   type: Arazzo
   url: arazzo/stytch-whatsapp-otp-login-workflow.yml
 - group: company
@@ -2847,6 +2856,12 @@ json_schemas:
   slug: stytch-api-b2b-otp-v1-sendrequestlocale
 - name: api_b2b_password_v1_AuthenticateRequest
   property_count: 10
+  slug: stytch-api-b2b-password-v1-authenticate-request
+- name: api_b2b_password_v1_AuthenticateResponse
+  property_count: 14
+  slug: stytch-api-b2b-password-v1-authenticate-response
+- name: api_b2b_password_v1_AuthenticateRequest
+  property_count: 10
   slug: stytch-api-b2b-password-v1-authenticaterequest
 - name: api_b2b_password_v1_AuthenticateRequestLocale
   property_count: 0
@@ -2928,6 +2943,9 @@ json_schemas:
   slug: stytch-api-b2b-password-v1-ludsfeedback
 - name: api_b2b_password_v1_MigrateRequest
   property_count: 18
+  slug: stytch-api-b2b-password-v1-migrate-request
+- name: api_b2b_password_v1_MigrateRequest
+  property_count: 18
   slug: stytch-api-b2b-password-v1-migraterequest
 - name: api_b2b_password_v1_MigrateRequestHashType
   property_count: 0
@@ -2941,6 +2959,9 @@ json_schemas:
 - name: api_b2b_password_v1_ResetStartRequestLocale
   property_count: 0
   slug: stytch-api-b2b-password-v1-resetstartrequestlocale
+- name: api_b2b_password_v1_StrengthCheckResponse
+  property_count: 9
+  slug: stytch-api-b2b-password-v1-strength-check-response
 - name: api_b2b_password_v1_StrengthCheckRequest
   property_count: 2
   slug: stytch-api-b2b-password-v1-strengthcheckrequest
@@ -3144,10 +3165,16 @@ json_schemas:
   slug: stytch-api-b2b-scim-v1-x509certificate
 - name: api_b2b_session_v1_AttestRequest
   property_count: 8
+  slug: stytch-api-b2b-session-v1-attest-request
+- name: api_b2b_session_v1_AttestRequest
+  property_count: 8
   slug: stytch-api-b2b-session-v1-attestrequest
 - name: api_b2b_session_v1_AttestResponse
   property_count: 9
   slug: stytch-api-b2b-session-v1-attestresponse
+- name: api_b2b_session_v1_AuthenticateRequest
+  property_count: 5
+  slug: stytch-api-b2b-session-v1-authenticate-request
 - name: api_b2b_session_v1_AuthenticateRequest
   property_count: 5
   slug: stytch-api-b2b-session-v1-authenticaterequest
@@ -3160,6 +3187,15 @@ json_schemas:
 - name: api_b2b_session_v1_AuthorizationVerdict
   property_count: 2
   slug: stytch-api-b2b-session-v1-authorizationverdict
+- name: api_b2b_session_v1_ExchangeAccessTokenRequest
+  property_count: 4
+  slug: stytch-api-b2b-session-v1-exchange-access-token-request
+- name: api_b2b_session_v1_ExchangeRequest
+  property_count: 7
+  slug: stytch-api-b2b-session-v1-exchange-request
+- name: api_b2b_session_v1_ExchangeResponse
+  property_count: 13
+  slug: stytch-api-b2b-session-v1-exchange-response
 - name: api_b2b_session_v1_ExchangeAccessTokenRequest
   property_count: 4
   slug: stytch-api-b2b-session-v1-exchangeaccesstokenrequest
@@ -3579,6 +3615,12 @@ json_schemas:
   slug: stytch-api-impersonation-v1-authenticateresponse
 - name: api_m2m_v1_m2m_clients_CreateRequest
   property_count: 6
+  slug: stytch-api-m2m-v1-m2m-clients-create-request
+- name: api_m2m_v1_m2m_clients_CreateResponse
+  property_count: 3
+  slug: stytch-api-m2m-v1-m2m-clients-create-response
+- name: api_m2m_v1_m2m_clients_CreateRequest
+  property_count: 6
   slug: stytch-api-m2m-v1-m2m-clients-createrequest
 - name: api_m2m_v1_m2m_clients_CreateResponse
   property_count: 3
@@ -3588,7 +3630,16 @@ json_schemas:
   slug: stytch-api-m2m-v1-m2m-clients-deleteresponse
 - name: api_m2m_v1_m2m_clients_GetResponse
   property_count: 3
+  slug: stytch-api-m2m-v1-m2m-clients-get-response
+- name: api_m2m_v1_m2m_clients_GetResponse
+  property_count: 3
   slug: stytch-api-m2m-v1-m2m-clients-getresponse
+- name: api_m2m_v1_m2m_clients_SearchRequest
+  property_count: 3
+  slug: stytch-api-m2m-v1-m2m-clients-search-request
+- name: api_m2m_v1_m2m_clients_SearchResponse
+  property_count: 4
+  slug: stytch-api-m2m-v1-m2m-clients-search-response
 - name: api_m2m_v1_m2m_clients_SearchRequest
   property_count: 3
   slug: stytch-api-m2m-v1-m2m-clients-searchrequest
@@ -3621,6 +3672,9 @@ json_schemas:
   slug: stytch-api-m2m-v1-m2m-clients-secrets-rotatestartresponse
 - name: api_m2m_v1_m2m_clients_UpdateRequest
   property_count: 5
+  slug: stytch-api-m2m-v1-m2m-clients-update-request
+- name: api_m2m_v1_m2m_clients_UpdateRequest
+  property_count: 5
   slug: stytch-api-m2m-v1-m2m-clients-updaterequest
 - name: api_m2m_v1_m2m_clients_UpdateResponse
   property_count: 3
@@ -3648,6 +3702,12 @@ json_schemas:
   slug: stytch-api-m2m-v1-updaterequeststatus
 - name: api_magic_v1_AuthenticateRequest
   property_count: 9
+  slug: stytch-api-magic-v1-authenticate-request
+- name: api_magic_v1_AuthenticateResponse
+  property_count: 10
+  slug: stytch-api-magic-v1-authenticate-response
+- name: api_magic_v1_AuthenticateRequest
+  property_count: 9
   slug: stytch-api-magic-v1-authenticaterequest
 - name: api_magic_v1_AuthenticateResponse
   property_count: 10
@@ -3666,10 +3726,19 @@ json_schemas:
   slug: stytch-api-magic-v1-loginorcreaterequestlocale
 - name: api_magic_v1_magic_links_email_InviteRequest
   property_count: 9
+  slug: stytch-api-magic-v1-magic-links-email-invite-request
+- name: api_magic_v1_magic_links_email_InviteRequest
+  property_count: 9
   slug: stytch-api-magic-v1-magic-links-email-inviterequest
 - name: api_magic_v1_magic_links_email_InviteResponse
   property_count: 4
   slug: stytch-api-magic-v1-magic-links-email-inviteresponse
+- name: api_magic_v1_magic_links_email_LoginOrCreateRequest
+  property_count: 11
+  slug: stytch-api-magic-v1-magic-links-email-login-or-create-request
+- name: api_magic_v1_magic_links_email_LoginOrCreateResponse
+  property_count: 5
+  slug: stytch-api-magic-v1-magic-links-email-login-or-create-response
 - name: api_magic_v1_magic_links_email_LoginOrCreateRequest
   property_count: 11
   slug: stytch-api-magic-v1-magic-links-email-loginorcreaterequest
@@ -3684,6 +3753,9 @@ json_schemas:
   slug: stytch-api-magic-v1-magic-links-email-revokeinviteresponse
 - name: api_magic_v1_magic_links_email_SendRequest
   property_count: 13
+  slug: stytch-api-magic-v1-magic-links-email-send-request
+- name: api_magic_v1_magic_links_email_SendRequest
+  property_count: 13
   slug: stytch-api-magic-v1-magic-links-email-sendrequest
 - name: api_magic_v1_magic_links_email_SendResponse
   property_count: 4
@@ -3696,10 +3768,22 @@ json_schemas:
   slug: stytch-api-magic-v1-sendrequestlocale
 - name: api_oauth_v1_AttachRequest
   property_count: 4
+  slug: stytch-api-oauth-v1-attach-request
+- name: api_oauth_v1_AttachResponse
+  property_count: 3
+  slug: stytch-api-oauth-v1-attach-response
+- name: api_oauth_v1_AttachRequest
+  property_count: 4
   slug: stytch-api-oauth-v1-attachrequest
 - name: api_oauth_v1_AttachResponse
   property_count: 3
   slug: stytch-api-oauth-v1-attachresponse
+- name: api_oauth_v1_AuthenticateRequest
+  property_count: 7
+  slug: stytch-api-oauth-v1-authenticate-request
+- name: api_oauth_v1_AuthenticateResponse
+  property_count: 13
+  slug: stytch-api-oauth-v1-authenticate-response
 - name: api_oauth_v1_AuthenticateRequest
   property_count: 7
   slug: stytch-api-oauth-v1-authenticaterequest
@@ -3720,6 +3804,9 @@ json_schemas:
   slug: stytch-api-organization-v1-connectedappsresponse
 - name: api_organization_v1_CreateRequest
   property_count: 22
+  slug: stytch-api-organization-v1-create-request
+- name: api_organization_v1_CreateRequest
+  property_count: 22
   slug: stytch-api-organization-v1-createrequest
 - name: api_organization_v1_CreateRequestFirstPartyConnectedAppsAllowedType
   property_count: 0
@@ -3736,6 +3823,9 @@ json_schemas:
 - name: api_organization_v1_CustomRolePermission
   property_count: 2
   slug: stytch-api-organization-v1-customrolepermission
+- name: api_organization_v1_DeleteResponse
+  property_count: 3
+  slug: stytch-api-organization-v1-delete-response
 - name: api_organization_v1_DeleteExternalIdResponse
   property_count: 3
   slug: stytch-api-organization-v1-deleteexternalidresponse
@@ -3745,6 +3835,9 @@ json_schemas:
 - name: api_organization_v1_EmailImplicitRoleAssignment
   property_count: 2
   slug: stytch-api-organization-v1-emailimplicitroleassignment
+- name: api_organization_v1_GetConnectedAppResponse
+  property_count: 7
+  slug: stytch-api-organization-v1-get-connected-app-response
 - name: api_organization_v1_GetConnectedAppResponse
   property_count: 7
   slug: stytch-api-organization-v1-getconnectedappresponse
@@ -3790,6 +3883,12 @@ json_schemas:
 - name: api_organization_v1_organizations_members_connected_apps_RevokeRequest
   property_count: 0
   slug: stytch-api-organization-v1-organizations-members-connected-apps-rev
+- name: api_organization_v1_organizations_members_connected_apps_RevokeResponse
+  property_count: 2
+  slug: stytch-api-organization-v1-organizations-members-connected-apps-revoke-response
+- name: api_organization_v1_organizations_members_CreateRequest
+  property_count: 10
+  slug: stytch-api-organization-v1-organizations-members-create-request
 - name: api_organization_v1_organizations_members_CreateRequest
   property_count: 10
   slug: stytch-api-organization-v1-organizations-members-createrequest
@@ -3820,18 +3919,33 @@ json_schemas:
 - name: api_organization_v1_organizations_members_oauth_providers_GithubResponse
   property_count: 4
   slug: stytch-api-organization-v1-organizations-members-oauth-providers-gi
+- name: api_organization_v1_organizations_members_oauth_providers_GithubResponse
+  property_count: 4
+  slug: stytch-api-organization-v1-organizations-members-oauth-providers-github-response
 - name: api_organization_v1_organizations_members_oauth_providers_GoogleResponse
   property_count: 9
   slug: stytch-api-organization-v1-organizations-members-oauth-providers-go
+- name: api_organization_v1_organizations_members_oauth_providers_GoogleResponse
+  property_count: 9
+  slug: stytch-api-organization-v1-organizations-members-oauth-providers-google-response
 - name: api_organization_v1_organizations_members_oauth_providers_HubspotResponse
   property_count: 4
   slug: stytch-api-organization-v1-organizations-members-oauth-providers-hu
+- name: api_organization_v1_organizations_members_oauth_providers_HubspotResponse
+  property_count: 4
+  slug: stytch-api-organization-v1-organizations-members-oauth-providers-hubspot-response
 - name: api_organization_v1_organizations_members_oauth_providers_MicrosoftResponse
   property_count: 9
   slug: stytch-api-organization-v1-organizations-members-oauth-providers-mi
+- name: api_organization_v1_organizations_members_oauth_providers_MicrosoftResponse
+  property_count: 9
+  slug: stytch-api-organization-v1-organizations-members-oauth-providers-microsoft-response
 - name: api_organization_v1_organizations_members_oauth_providers_SlackResponse
   property_count: 4
   slug: stytch-api-organization-v1-organizations-members-oauth-providers-sl
+- name: api_organization_v1_organizations_members_oauth_providers_SlackResponse
+  property_count: 4
+  slug: stytch-api-organization-v1-organizations-members-oauth-providers-slack-response
 - name: api_organization_v1_organizations_members_OIDCProvidersResponse
   property_count: 3
   slug: stytch-api-organization-v1-organizations-members-oidcprovidersrespo
@@ -3843,16 +3957,31 @@ json_schemas:
   slug: stytch-api-organization-v1-organizations-members-reactivateresponse
 - name: api_organization_v1_organizations_members_SearchRequest
   property_count: 4
+  slug: stytch-api-organization-v1-organizations-members-search-request
+- name: api_organization_v1_organizations_members_SearchResponse
+  property_count: 5
+  slug: stytch-api-organization-v1-organizations-members-search-response
+- name: api_organization_v1_organizations_members_SearchRequest
+  property_count: 4
   slug: stytch-api-organization-v1-organizations-members-searchrequest
 - name: api_organization_v1_organizations_members_SearchResponse
   property_count: 5
   slug: stytch-api-organization-v1-organizations-members-searchresponse
 - name: api_organization_v1_organizations_members_StartEmailUpdateRequest
   property_count: 5
+  slug: stytch-api-organization-v1-organizations-members-start-email-update-request
+- name: api_organization_v1_organizations_members_StartEmailUpdateRequest
+  property_count: 5
   slug: stytch-api-organization-v1-organizations-members-startemailupdatere
+- name: api_organization_v1_organizations_members_UnlinkRetiredEmailResponse
+  property_count: 6
+  slug: stytch-api-organization-v1-organizations-members-unlink-retired-email-response
 - name: api_organization_v1_organizations_members_UnlinkRetiredEmailRequest
   property_count: 2
   slug: stytch-api-organization-v1-organizations-members-unlinkretiredemail
+- name: api_organization_v1_organizations_members_UpdateRequest
+  property_count: 12
+  slug: stytch-api-organization-v1-organizations-members-update-request
 - name: api_organization_v1_organizations_members_UpdateRequest
   property_count: 12
   slug: stytch-api-organization-v1-organizations-members-updaterequest
@@ -3868,6 +3997,12 @@ json_schemas:
 - name: api_organization_v1_SCIMRegistration
   property_count: 4
   slug: stytch-api-organization-v1-scimregistration
+- name: api_organization_v1_SearchRequest
+  property_count: 3
+  slug: stytch-api-organization-v1-search-request
+- name: api_organization_v1_SearchResponse
+  property_count: 4
+  slug: stytch-api-organization-v1-search-response
 - name: api_organization_v1_SearchQuery
   property_count: 2
   slug: stytch-api-organization-v1-searchquery
@@ -3894,6 +4029,9 @@ json_schemas:
   slug: stytch-api-organization-v1-startemailupdaterequestlocale
 - name: api_organization_v1_UpdateRequest
   property_count: 24
+  slug: stytch-api-organization-v1-update-request
+- name: api_organization_v1_UpdateRequest
+  property_count: 24
   slug: stytch-api-organization-v1-updaterequest
 - name: api_organization_v1_UpdateRequestFirstPartyConnectedAppsAllowedType
   property_count: 0
@@ -3906,6 +4044,12 @@ json_schemas:
   slug: stytch-api-organization-v1-updateresponse
 - name: api_otp_v1_AuthenticateRequest
   property_count: 9
+  slug: stytch-api-otp-v1-authenticate-request
+- name: api_otp_v1_AuthenticateResponse
+  property_count: 10
+  slug: stytch-api-otp-v1-authenticate-response
+- name: api_otp_v1_AuthenticateRequest
+  property_count: 9
   slug: stytch-api-otp-v1-authenticaterequest
 - name: api_otp_v1_AuthenticateResponse
   property_count: 10
@@ -3915,16 +4059,25 @@ json_schemas:
   slug: stytch-api-otp-v1-loginorcreaterequestlocale
 - name: api_otp_v1_otp_email_LoginOrCreateRequest
   property_count: 7
+  slug: stytch-api-otp-v1-otp-email-login-or-create-request
+- name: api_otp_v1_otp_email_LoginOrCreateRequest
+  property_count: 7
   slug: stytch-api-otp-v1-otp-email-loginorcreaterequest
 - name: api_otp_v1_otp_email_LoginOrCreateResponse
   property_count: 5
   slug: stytch-api-otp-v1-otp-email-loginorcreateresponse
 - name: api_otp_v1_otp_email_SendRequest
   property_count: 9
+  slug: stytch-api-otp-v1-otp-email-send-request
+- name: api_otp_v1_otp_email_SendRequest
+  property_count: 9
   slug: stytch-api-otp-v1-otp-email-sendrequest
 - name: api_otp_v1_otp_email_SendResponse
   property_count: 4
   slug: stytch-api-otp-v1-otp-email-sendresponse
+- name: api_otp_v1_otp_sms_LoginOrCreateRequest
+  property_count: 5
+  slug: stytch-api-otp-v1-otp-sms-login-or-create-request
 - name: api_otp_v1_otp_sms_LoginOrCreateRequest
   property_count: 5
   slug: stytch-api-otp-v1-otp-sms-loginorcreaterequest
@@ -3937,6 +4090,9 @@ json_schemas:
 - name: api_otp_v1_otp_sms_SendResponse
   property_count: 4
   slug: stytch-api-otp-v1-otp-sms-sendresponse
+- name: api_otp_v1_otp_whatsapp_LoginOrCreateRequest
+  property_count: 5
+  slug: stytch-api-otp-v1-otp-whatsapp-login-or-create-request
 - name: api_otp_v1_otp_whatsapp_LoginOrCreateRequest
   property_count: 5
   slug: stytch-api-otp-v1-otp-whatsapp-loginorcreaterequest
@@ -3963,6 +4119,9 @@ json_schemas:
   slug: stytch-api-password-v1-authenticateresponse
 - name: api_password_v1_CreateRequest
   property_count: 8
+  slug: stytch-api-password-v1-create-request
+- name: api_password_v1_CreateRequest
+  property_count: 8
   slug: stytch-api-password-v1-createrequest
 - name: api_password_v1_CreateResponse
   property_count: 9
@@ -3978,6 +4137,9 @@ json_schemas:
   slug: stytch-api-password-v1-md5config
 - name: api_password_v1_MigrateRequest
   property_count: 17
+  slug: stytch-api-password-v1-migrate-request
+- name: api_password_v1_MigrateRequest
+  property_count: 17
   slug: stytch-api-password-v1-migraterequest
 - name: api_password_v1_MigrateRequestHashType
   property_count: 0
@@ -3985,6 +4147,15 @@ json_schemas:
 - name: api_password_v1_MigrateResponse
   property_count: 6
   slug: stytch-api-password-v1-migrateresponse
+- name: api_password_v1_passwords_email_ResetRequest
+  property_count: 10
+  slug: stytch-api-password-v1-passwords-email-reset-request
+- name: api_password_v1_passwords_email_ResetResponse
+  property_count: 8
+  slug: stytch-api-password-v1-passwords-email-reset-response
+- name: api_password_v1_passwords_email_ResetStartRequest
+  property_count: 8
+  slug: stytch-api-password-v1-passwords-email-reset-start-request
 - name: api_password_v1_passwords_email_ResetRequest
   property_count: 10
   slug: stytch-api-password-v1-passwords-email-resetrequest
@@ -3999,10 +4170,19 @@ json_schemas:
   slug: stytch-api-password-v1-passwords-email-resetstartresponse
 - name: api_password_v1_passwords_existing_password_ResetRequest
   property_count: 8
+  slug: stytch-api-password-v1-passwords-existing-password-reset-request
+- name: api_password_v1_passwords_existing_password_ResetResponse
+  property_count: 8
+  slug: stytch-api-password-v1-passwords-existing-password-reset-response
+- name: api_password_v1_passwords_existing_password_ResetRequest
+  property_count: 8
   slug: stytch-api-password-v1-passwords-existing-password-resetrequest
 - name: api_password_v1_passwords_existing_password_ResetResponse
   property_count: 8
   slug: stytch-api-password-v1-passwords-existing-password-resetresponse
+- name: api_password_v1_passwords_session_ResetRequest
+  property_count: 6
+  slug: stytch-api-password-v1-passwords-session-reset-request
 - name: api_password_v1_passwords_session_ResetRequest
   property_count: 6
   slug: stytch-api-password-v1-passwords-session-resetrequest
@@ -4032,6 +4212,9 @@ json_schemas:
   slug: stytch-api-password-v1-strengthcheckresponse
 - name: api_project_v1_MetricsResponse
   property_count: 4
+  slug: stytch-api-project-v1-metrics-response
+- name: api_project_v1_MetricsResponse
+  property_count: 4
   slug: stytch-api-project-v1-metricsresponse
 - name: api_project_v1_ProjectMetric
   property_count: 2
@@ -4045,6 +4228,9 @@ json_schemas:
 - name: api_session_v1_AppleOAuthFactor
   property_count: 3
   slug: stytch-api-session-v1-appleoauthfactor
+- name: api_session_v1_AttestRequest
+  property_count: 7
+  slug: stytch-api-session-v1-attest-request
 - name: api_session_v1_AttestRequest
   property_count: 7
   slug: stytch-api-session-v1-attestrequest
@@ -4221,6 +4407,12 @@ json_schemas:
   slug: stytch-api-session-v1-yahoooauthfactor
 - name: api_sso_v1_AuthenticateRequest
   property_count: 9
+  slug: stytch-api-sso-v1-authenticate-request
+- name: api_sso_v1_AuthenticateResponse
+  property_count: 15
+  slug: stytch-api-sso-v1-authenticate-response
+- name: api_sso_v1_AuthenticateRequest
+  property_count: 9
   slug: stytch-api-sso-v1-authenticaterequest
 - name: api_sso_v1_AuthenticateRequestLocale
   property_count: 0
@@ -4243,6 +4435,9 @@ json_schemas:
 - name: api_sso_v1_EncryptionPrivateKey
   property_count: 3
   slug: stytch-api-sso-v1-encryptionprivatekey
+- name: api_sso_v1_GetConnectionsResponse
+  property_count: 5
+  slug: stytch-api-sso-v1-get-connections-response
 - name: api_sso_v1_GetConnectionsResponse
   property_count: 5
   slug: stytch-api-sso-v1-getconnectionsresponse
@@ -4269,6 +4464,9 @@ json_schemas:
   slug: stytch-api-sso-v1-sso-external-createconnectionresponse
 - name: api_sso_v1_sso_external_UpdateConnectionRequest
   property_count: 3
+  slug: stytch-api-sso-v1-sso-external-update-connection-request
+- name: api_sso_v1_sso_external_UpdateConnectionRequest
+  property_count: 3
   slug: stytch-api-sso-v1-sso-external-updateconnectionrequest
 - name: api_sso_v1_sso_external_UpdateConnectionResponse
   property_count: 3
@@ -4279,6 +4477,9 @@ json_schemas:
 - name: api_sso_v1_sso_oidc_CreateConnectionResponse
   property_count: 3
   slug: stytch-api-sso-v1-sso-oidc-createconnectionresponse
+- name: api_sso_v1_sso_oidc_UpdateConnectionRequest
+  property_count: 11
+  slug: stytch-api-sso-v1-sso-oidc-update-connection-request
 - name: api_sso_v1_sso_oidc_UpdateConnectionRequest
   property_count: 11
   slug: stytch-api-sso-v1-sso-oidc-updateconnectionrequest
@@ -4297,6 +4498,9 @@ json_schemas:
 - name: api_sso_v1_sso_saml_DeleteVerificationCertificateResponse
   property_count: 3
   slug: stytch-api-sso-v1-sso-saml-deleteverificationcertificateresponse
+- name: api_sso_v1_sso_saml_UpdateConnectionRequest
+  property_count: 15
+  slug: stytch-api-sso-v1-sso-saml-update-connection-request
 - name: api_sso_v1_sso_saml_UpdateByURLRequest
   property_count: 1
   slug: stytch-api-sso-v1-sso-saml-updatebyurlrequest
@@ -4317,10 +4521,19 @@ json_schemas:
   slug: stytch-api-sso-v1-x509certificate
 - name: api_totp_v1_AuthenticateRequest
   property_count: 7
+  slug: stytch-api-totp-v1-authenticate-request
+- name: api_totp_v1_AuthenticateResponse
+  property_count: 9
+  slug: stytch-api-totp-v1-authenticate-response
+- name: api_totp_v1_AuthenticateRequest
+  property_count: 7
   slug: stytch-api-totp-v1-authenticaterequest
 - name: api_totp_v1_AuthenticateResponse
   property_count: 9
   slug: stytch-api-totp-v1-authenticateresponse
+- name: api_totp_v1_CreateResponse
+  property_count: 8
+  slug: stytch-api-totp-v1-create-response
 - name: api_totp_v1_CreateRequest
   property_count: 2
   slug: stytch-api-totp-v1-createrequest
@@ -4329,10 +4542,19 @@ json_schemas:
   slug: stytch-api-totp-v1-createresponse
 - name: api_totp_v1_RecoverRequest
   property_count: 7
+  slug: stytch-api-totp-v1-recover-request
+- name: api_totp_v1_RecoverResponse
+  property_count: 9
+  slug: stytch-api-totp-v1-recover-response
+- name: api_totp_v1_RecoverRequest
+  property_count: 7
   slug: stytch-api-totp-v1-recoverrequest
 - name: api_totp_v1_RecoverResponse
   property_count: 9
   slug: stytch-api-totp-v1-recoverresponse
+- name: api_totp_v1_RecoveryCodesResponse
+  property_count: 4
+  slug: stytch-api-totp-v1-recovery-codes-response
 - name: api_totp_v1_RecoveryCodesRequest
   property_count: 1
   slug: stytch-api-totp-v1-recoverycodesrequest
@@ -4348,6 +4570,12 @@ json_schemas:
 - name: api_user_v1_ConnectedAppsResponse
   property_count: 3
   slug: stytch-api-user-v1-connectedappsresponse
+- name: api_user_v1_CreateRequest
+  property_count: 9
+  slug: stytch-api-user-v1-create-request
+- name: api_user_v1_CreateResponse
+  property_count: 7
+  slug: stytch-api-user-v1-create-response
 - name: api_user_v1_CreateRequest
   property_count: 9
   slug: stytch-api-user-v1-createrequest
@@ -4398,6 +4626,9 @@ json_schemas:
   slug: stytch-api-user-v1-exchangeprimaryfactorresponse
 - name: api_user_v1_GetResponse
   property_count: 21
+  slug: stytch-api-user-v1-get-response
+- name: api_user_v1_GetResponse
+  property_count: 21
   slug: stytch-api-user-v1-getresponse
 - name: api_user_v1_Name
   property_count: 3
@@ -4422,6 +4653,9 @@ json_schemas:
   slug: stytch-api-user-v1-revokeresponse
 - name: api_user_v1_SearchRequest
   property_count: 3
+  slug: stytch-api-user-v1-search-request
+- name: api_user_v1_SearchRequest
+  property_count: 3
   slug: stytch-api-user-v1-searchrequest
 - name: api_user_v1_SearchResponse
   property_count: 4
@@ -4435,6 +4669,12 @@ json_schemas:
 - name: api_user_v1_TOTP
   property_count: 2
   slug: stytch-api-user-v1-totp
+- name: api_user_v1_UpdateRequest
+  property_count: 6
+  slug: stytch-api-user-v1-update-request
+- name: api_user_v1_UpdateResponse
+  property_count: 7
+  slug: stytch-api-user-v1-update-response
 - name: api_user_v1_UpdateRequest
   property_count: 6
   slug: stytch-api-user-v1-updaterequest
@@ -4452,6 +4692,15 @@ json_schemas:
   slug: stytch-api-user-v1-webauthnregistration
 - name: api_webauthn_v1_AuthenticateRequest
   property_count: 6
+  slug: stytch-api-webauthn-v1-authenticate-request
+- name: api_webauthn_v1_AuthenticateResponse
+  property_count: 9
+  slug: stytch-api-webauthn-v1-authenticate-response
+- name: api_webauthn_v1_AuthenticateStartRequest
+  property_count: 4
+  slug: stytch-api-webauthn-v1-authenticate-start-request
+- name: api_webauthn_v1_AuthenticateRequest
+  property_count: 6
   slug: stytch-api-webauthn-v1-authenticaterequest
 - name: api_webauthn_v1_AuthenticateResponse
   property_count: 9
@@ -4465,6 +4714,15 @@ json_schemas:
 - name: api_webauthn_v1_ListCredentialsResponse
   property_count: 3
   slug: stytch-api-webauthn-v1-listcredentialsresponse
+- name: api_webauthn_v1_RegisterRequest
+  property_count: 7
+  slug: stytch-api-webauthn-v1-register-request
+- name: api_webauthn_v1_RegisterResponse
+  property_count: 9
+  slug: stytch-api-webauthn-v1-register-response
+- name: api_webauthn_v1_RegisterStartRequest
+  property_count: 9
+  slug: stytch-api-webauthn-v1-register-start-request
 - name: api_webauthn_v1_RegisterRequest
   property_count: 7
   slug: stytch-api-webauthn-v1-registerrequest
@@ -4807,6 +5065,9 @@ json_schemas:
 - name: pwa_event_log_streaming_v3_UpdateResponse
   property_count: 3
   slug: stytch-pwa-event-log-streaming-v3-updateresponse
+- name: pwa_jwt_template_v3_GetResponse
+  property_count: 3
+  slug: stytch-pwa-jwt-template-v3-get-response
 - name: pwa_jwt_template_v3_GetRequest
   property_count: 0
   slug: stytch-pwa-jwt-template-v3-getrequest
@@ -4816,6 +5077,12 @@ json_schemas:
 - name: pwa_jwt_template_v3_JWTTemplate
   property_count: 3
   slug: stytch-pwa-jwt-template-v3-jwttemplate
+- name: pwa_jwt_template_v3_SetRequest
+  property_count: 2
+  slug: stytch-pwa-jwt-template-v3-set-request
+- name: pwa_jwt_template_v3_SetResponse
+  property_count: 3
+  slug: stytch-pwa-jwt-template-v3-set-response
 - name: pwa_jwt_template_v3_SetRequest
   property_count: 2
   slug: stytch-pwa-jwt-template-v3-setrequest
@@ -4839,13 +5106,28 @@ json_schemas:
   slug: stytch-pwa-password-v3-setresponse
 - name: pwa_public_token_v3_CreateRequest
   property_count: 0
+  slug: stytch-pwa-public-token-v3-create-request
+- name: pwa_public_token_v3_CreateResponse
+  property_count: 3
+  slug: stytch-pwa-public-token-v3-create-response
+- name: pwa_public_token_v3_CreateRequest
+  property_count: 0
   slug: stytch-pwa-public-token-v3-createrequest
 - name: pwa_public_token_v3_CreateResponse
   property_count: 3
   slug: stytch-pwa-public-token-v3-createresponse
 - name: pwa_public_token_v3_DeleteResponse
   property_count: 2
+  slug: stytch-pwa-public-token-v3-delete-response
+- name: pwa_public_token_v3_DeleteResponse
+  property_count: 2
   slug: stytch-pwa-public-token-v3-deleteresponse
+- name: pwa_public_token_v3_GetAllResponse
+  property_count: 3
+  slug: stytch-pwa-public-token-v3-get-all-response
+- name: pwa_public_token_v3_GetResponse
+  property_count: 3
+  slug: stytch-pwa-public-token-v3-get-response
 - name: pwa_public_token_v3_GetAllRequest
   property_count: 0
   slug: stytch-pwa-public-token-v3-getallrequest
@@ -4864,6 +5146,9 @@ json_schemas:
 - name: pwa_rbac_v3_DefaultRole
   property_count: 1
   slug: stytch-pwa-rbac-v3-defaultrole
+- name: pwa_rbac_v3_GetResponse
+  property_count: 3
+  slug: stytch-pwa-rbac-v3-get-response
 - name: pwa_rbac_v3_GetRequest
   property_count: 0
   slug: stytch-pwa-rbac-v3-getrequest
@@ -4887,10 +5172,22 @@ json_schemas:
   slug: stytch-pwa-rbac-v3-scope
 - name: pwa_rbac_v3_SetRequest
   property_count: 6
+  slug: stytch-pwa-rbac-v3-set-request
+- name: pwa_rbac_v3_SetResponse
+  property_count: 3
+  slug: stytch-pwa-rbac-v3-set-response
+- name: pwa_rbac_v3_SetRequest
+  property_count: 6
   slug: stytch-pwa-rbac-v3-setrequest
 - name: pwa_rbac_v3_SetResponse
   property_count: 3
   slug: stytch-pwa-rbac-v3-setresponse
+- name: pwa_redirect_url_v3_CreateRequest
+  property_count: 3
+  slug: stytch-pwa-redirect-url-v3-create-request
+- name: pwa_redirect_url_v3_CreateResponse
+  property_count: 3
+  slug: stytch-pwa-redirect-url-v3-create-response
 - name: pwa_redirect_url_v3_CreateRequest
   property_count: 3
   slug: stytch-pwa-redirect-url-v3-createrequest
@@ -4900,6 +5197,12 @@ json_schemas:
 - name: pwa_redirect_url_v3_DeleteResponse
   property_count: 2
   slug: stytch-pwa-redirect-url-v3-deleteresponse
+- name: pwa_redirect_url_v3_GetAllResponse
+  property_count: 3
+  slug: stytch-pwa-redirect-url-v3-get-all-response
+- name: pwa_redirect_url_v3_GetResponse
+  property_count: 3
+  slug: stytch-pwa-redirect-url-v3-get-response
 - name: pwa_redirect_url_v3_GetAllRequest
   property_count: 0
   slug: stytch-pwa-redirect-url-v3-getallrequest
@@ -4918,6 +5221,12 @@ json_schemas:
 - name: pwa_redirect_url_v3_RedirectUrlType
   property_count: 0
   slug: stytch-pwa-redirect-url-v3-redirecturltype
+- name: pwa_redirect_url_v3_UpdateRequest
+  property_count: 2
+  slug: stytch-pwa-redirect-url-v3-update-request
+- name: pwa_redirect_url_v3_UpdateResponse
+  property_count: 3
+  slug: stytch-pwa-redirect-url-v3-update-response
 - name: pwa_redirect_url_v3_UpdateRequest
   property_count: 2
   slug: stytch-pwa-redirect-url-v3-updaterequest
@@ -5014,6 +5323,12 @@ json_schemas:
 - name: pwa_sdk_v3_DFPPASetting
   property_count: 0
   slug: stytch-pwa-sdk-v3-dfppasetting
+- name: pwa_sdk_v3_GetB2BConfigResponse
+  property_count: 3
+  slug: stytch-pwa-sdk-v3-get-b2-bconfig-response
+- name: pwa_sdk_v3_GetConsumerConfigResponse
+  property_count: 3
+  slug: stytch-pwa-sdk-v3-get-consumer-config-response
 - name: pwa_sdk_v3_GetB2BConfigRequest
   property_count: 0
   slug: stytch-pwa-sdk-v3-getb2bconfigrequest
@@ -5026,6 +5341,18 @@ json_schemas:
 - name: pwa_sdk_v3_GetConsumerConfigResponse
   property_count: 3
   slug: stytch-pwa-sdk-v3-getconsumerconfigresponse
+- name: pwa_sdk_v3_SetB2BConfigRequest
+  property_count: 1
+  slug: stytch-pwa-sdk-v3-set-b2-bconfig-request
+- name: pwa_sdk_v3_SetB2BConfigResponse
+  property_count: 3
+  slug: stytch-pwa-sdk-v3-set-b2-bconfig-response
+- name: pwa_sdk_v3_SetConsumerConfigRequest
+  property_count: 1
+  slug: stytch-pwa-sdk-v3-set-consumer-config-request
+- name: pwa_sdk_v3_SetConsumerConfigResponse
+  property_count: 3
+  slug: stytch-pwa-sdk-v3-set-consumer-config-response
 - name: pwa_sdk_v3_SetB2BConfigRequest
   property_count: 1
   slug: stytch-pwa-sdk-v3-setb2bconfigrequest
@@ -5046,13 +5373,28 @@ json_schemas:
   slug: stytch-pwa-sdk-v3-smsautofillmetadatametadatatype
 - name: pwa_secret_v3_CreateRequest
   property_count: 0
+  slug: stytch-pwa-secret-v3-create-request
+- name: pwa_secret_v3_CreateResponse
+  property_count: 3
+  slug: stytch-pwa-secret-v3-create-response
+- name: pwa_secret_v3_CreateRequest
+  property_count: 0
   slug: stytch-pwa-secret-v3-createrequest
 - name: pwa_secret_v3_CreateResponse
   property_count: 3
   slug: stytch-pwa-secret-v3-createresponse
 - name: pwa_secret_v3_DeleteResponse
   property_count: 2
+  slug: stytch-pwa-secret-v3-delete-response
+- name: pwa_secret_v3_DeleteResponse
+  property_count: 2
   slug: stytch-pwa-secret-v3-deleteresponse
+- name: pwa_secret_v3_GetAllResponse
+  property_count: 3
+  slug: stytch-pwa-secret-v3-get-all-response
+- name: pwa_secret_v3_GetResponse
+  property_count: 3
+  slug: stytch-pwa-secret-v3-get-response
 - name: pwa_secret_v3_GetAllRequest
   property_count: 0
   slug: stytch-pwa-secret-v3-getallrequest
@@ -5071,6 +5413,15 @@ json_schemas:
 - name: pwa_secret_v3_Secret
   property_count: 3
   slug: stytch-pwa-secret-v3-secret
+- name: pwa_trusted_token_profile_v3_CreatePEMFileResponse
+  property_count: 3
+  slug: stytch-pwa-trusted-token-profile-v3-create-pemfile-response
+- name: pwa_trusted_token_profile_v3_CreateRequest
+  property_count: 8
+  slug: stytch-pwa-trusted-token-profile-v3-create-request
+- name: pwa_trusted_token_profile_v3_CreateResponse
+  property_count: 3
+  slug: stytch-pwa-trusted-token-profile-v3-create-response
 - name: pwa_trusted_token_profile_v3_CreatePEMFileRequest
   property_count: 1
   slug: stytch-pwa-trusted-token-profile-v3-createpemfilerequest
@@ -5089,6 +5440,12 @@ json_schemas:
 - name: pwa_trusted_token_profile_v3_DeleteResponse
   property_count: 2
   slug: stytch-pwa-trusted-token-profile-v3-deleteresponse
+- name: pwa_trusted_token_profile_v3_GetAllResponse
+  property_count: 3
+  slug: stytch-pwa-trusted-token-profile-v3-get-all-response
+- name: pwa_trusted_token_profile_v3_GetResponse
+  property_count: 3
+  slug: stytch-pwa-trusted-token-profile-v3-get-response
 - name: pwa_trusted_token_profile_v3_GetAllRequest
   property_count: 0
   slug: stytch-pwa-trusted-token-profile-v3-getallrequest
@@ -5116,6 +5473,9 @@ json_schemas:
 - name: pwa_trusted_token_profile_v3_TrustedTokenProfile
   property_count: 9
   slug: stytch-pwa-trusted-token-profile-v3-trustedtokenprofile
+- name: pwa_trusted_token_profile_v3_UpdateResponse
+  property_count: 3
+  slug: stytch-pwa-trusted-token-profile-v3-update-response
 - name: pwa_trusted_token_profile_v3_UpdateRequest
   property_count: 6
   slug: stytch-pwa-trusted-token-profile-v3-updaterequest
@@ -5152,15 +5512,15 @@ network: true
 overview: 'Stytch publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Application API, B2B IDP API, B2B Impersonation API, and 44 more. Tagged areas include Authentication, Identity, Passwordless, Security, and B2B.
 
 
-  The Stytch catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Stytch catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Stytch''s developer surface includes changelog, sandbox, getting-started guide, authentication, documentation, API reference, signup flow, and 107 more developer resources.'
+  Stytch''s developer surface includes changelog, sandbox, getting-started guide, authentication, documentation, API reference, signup flow, and 108 more developer resources.'
 plans:
 - name: Stytch Plans Pricing
   plan_count: 3
   slug: stytch-plans-pricing
-random_paper: 27
+random_paper: 31
 rate_limits:
 - limit_count: 3
   name: Stytch Rate Limits
@@ -5191,38 +5551,38 @@ rules:
   slug: stytch-rules
 score:
   band: exemplar
-  composite: 70.3
+  composite: 69.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
-      contribution: 5.96
+      contribution: 3.18
       facet: upsert
       mean: 7.06
-      score: 66.7
+      score: 38.9
       weight: 0.1
-    base: 64.96
+    base: 67.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.28
+    uncapped: 69.9
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.0
+  delta: -0.4
   facets:
     access_clarity: 51.1
     contract_governance: 45.5
-    contract_quality: 70.1
+    contract_quality: 78.2
     developer_ergonomics: 90.1
-    discoverability: 78.6
+    discoverability: 80.0
     operational_transparency: 45.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -5230,7 +5590,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.3
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -5239,20 +5599,20 @@ score:
       derived: 0
       marker_coverage: 25.5
       total: 47
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 66.7
+    score: 38.9
 screenshot: https://apis.io/screenshots/stytch/stytch-2026-06-20T194631.png
 security:
 - kind: authentication

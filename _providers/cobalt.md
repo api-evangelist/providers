@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -190,7 +194,7 @@ common:
   url: finops/cobalt-finops.yml
 - group: other
   href: https://artifacts.apis.io/cobalt/capabilities/cobalt-capability-edges.yml
-  title: ''
+  title: Cobalt Business Capability Map
   type: CapabilityMap
   url: capabilities/cobalt-capability-edges.yml
 - group: build
@@ -241,59 +245,59 @@ common:
   type: JSONLDContext
   url: json-ld/cobalt-context.jsonld
 - group: company
-  title: ''
+  title: Our Story | About Cobalt
   type: About
   url: https://www.gocobalt.io/about-us
 - group: company
-  title: ''
+  title: Cobalt - Embedded Integration Platform for SaaS | Embedded iPaaS
   type: Website
   url: https://www.gocobalt.io/
 - group: start
-  title: ''
+  title: Introduction - Cobalt
   type: GettingStarted
   url: https://docs.gocobalt.io/overview
 - group: design
-  title: ''
+  title: Overview - Cobalt
   type: Workflow
   url: https://docs.gocobalt.io/build/workflow/overview
 - group: auth
-  title: ''
+  title: Security - Cobalt
   type: Security
   url: https://docs.gocobalt.io/governance/overview
 - group: commercial
-  title: ''
+  title: Privacy Policy - Cobalt
   type: PrivacyPolicy
   url: https://docs.gocobalt.io/governance/privacy
 - group: commercial
-  title: ''
+  title: Term of Use - Cobalt
   type: TermsOfService
   url: https://docs.gocobalt.io/governance/terms-of-use
 - group: docs
-  title: ''
+  title: Overview - Cobalt
   type: Documentation
   url: https://docs.gocobalt.io/api-reference/overview
 - group: build
-  title: ''
+  title: Overview - Cobalt
   type: SDKs
   url: https://docs.gocobalt.io/sdks/overview
 - group: commercial
-  title: ''
+  title: Pricing Plans for Flexible Embedded iPaaS Solutions | Cobalt
   type: Pricing
   url: https://www.gocobalt.io/pricing
 - group: auth
-  title: ''
+  title: Pricing Plans for Flexible Embedded iPaaS Solutions | Cobalt
   type: Security
   url: https://www.gocobalt.io/security
 - group: operate
-  title: ''
+  title: Cobalt Status Page
   type: StatusPage
   url: https://status.gocobalt.io/status/app
 - group: start
-  title: ''
+  title: Sign Up for Cobalt | Simplify SaaS Integrations with Embedded iPaaS
   type: Signup
   url: https://www.gocobalt.io/sign-up
 - group: start
-  title: ''
+  title: Cobalt | Login
   type: Login
   url: https://app.gocobalt.io/login
 - group: company
@@ -1426,7 +1430,7 @@ plans:
 - name: Cobalt Plans Pricing
   plan_count: 3
   slug: cobalt-plans-pricing
-random_paper: 13
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Cobalt Rate Limits
@@ -1457,14 +1461,14 @@ rules:
   slug: cobalt-rules
 score:
   band: developing
-  composite: 52.6
+  composite: 52.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1474,7 +1478,7 @@ score:
       weight: 0.1
     base: 47.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.58
+    uncapped: 52.67
   coverage:
     artifact_dirs: 22
     catalog_earned: 56.5
@@ -1482,7 +1486,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 48.9
     contract_governance: 13.6
@@ -1490,7 +1494,7 @@ score:
     developer_ergonomics: 43.0
     discoverability: 57.1
     operational_transparency: 35.7
-  previous_composite: 52.8
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     contracts:
@@ -1503,9 +1507,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

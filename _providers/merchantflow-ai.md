@@ -23,7 +23,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-12-12'
+  score: 52.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -86,7 +90,7 @@ artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/merchantflow-ai/capabilities/merchantflow-ai-capability-edges.yml
-  title: ''
+  title: MerchantFlow Business Capability Map
   type: CapabilityMap
   url: capabilities/merchantflow-ai-capability-edges.yml
 - group: agent
@@ -214,15 +218,15 @@ common:
   type: Website
   url: https://merchantflow.ai/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/merchantflow/merchantflow-claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://merchantflow.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://dev.merchantflow.ai/.well-known/agent-skills/index.json
 created: '2026-11-18'
@@ -267,7 +271,7 @@ plans:
 - name: MerchantFlow Plans Pricing
   plan_count: 4
   slug: merchantflow-ai-plans-pricing
-random_paper: 25
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -287,27 +291,27 @@ scopes:
   slug: merchantflow-ai-scopes
   summary_line: 9 scopes · authorizationCode
 score:
-  band: strong
-  composite: 54.3
+  band: developing
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
     base: 52.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.3
+    uncapped: 54.24
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: -0.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -321,7 +325,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.5
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -337,9 +341,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -354,7 +358,7 @@ security:
 - kind: domain-security
   name: MerchantFlow Domain Security
   slug: merchantflow-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 1
 skills:
 - name: account

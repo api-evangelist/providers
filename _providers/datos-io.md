@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Rubrik
   type: ParentCompany
   url: https://apis.io/providers/rubrik/
 - group: build
@@ -38,7 +38,7 @@ name: Datos Io
 nav: Providers
 network: true
 overview: Datos Io is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Management, Backup and Recovery, Data Protection, and Cloud Databases.
-random_paper: 16
+random_paper: 0
 screenshot: https://apis.io/screenshots/datos-io/datos-io-2026-07-25T211417.png
 slug: datos-io
 tags:

@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: The public Cerby REST API. Programmatic access to accounts, secrets, collections, users, teams, integrations, jobs, and vaults in a Cerby workspace. Requests are authenticated with a scoped API key se
@@ -227,7 +231,7 @@ plans:
 - name: Cerby Plans Pricing
   plan_count: 1
   slug: cerby-plans-pricing
-random_paper: 1
+random_paper: 13
 scopes:
 - name: Cerby Scopes
   scope_count: 17
@@ -235,18 +239,18 @@ scopes:
   summary_line: 17 scopes
 score:
   band: developing
-  composite: 48.7
+  composite: 48.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.34
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 37.4
       weight: 0.15
     base: 45.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.74
+    uncapped: 48.76
   coverage:
     artifact_dirs: 24
     catalog_earned: 48.0
@@ -262,7 +266,7 @@ score:
     developer_ergonomics: 61.6
     discoverability: 78.6
     operational_transparency: 50.0
-  previous_composite: 48.6
+  previous_composite: 48.7
   provenance:
     conformance: first-party
   regulatory:
@@ -270,9 +274,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -21,7 +21,7 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -29,25 +29,29 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-12-12'
+  score: 37.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -121,7 +125,11 @@ apis:
     question: Who has registered for a webinar?
   phrasing_ops: 2
   slug: riverside-webinars-api
-artifact_total: 26
+artifact_total: 29
+asyncapis:
+- description: ''
+  name: Riverside Webhooks
+  slug: riverside-webhooks
 collections:
 - collection_type: postman
   name: Riverside Business Exports API
@@ -151,9 +159,102 @@ collections:
   name: Riverside Business Exports Webinars API
   slug: open-riverside-webinars-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://riverside.com/terms-conditions
+- group: design
+  href: https://artifacts.apis.io/riverside/rules/riverside-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/riverside-rules.yml
+- group: design
+  href: https://artifacts.apis.io/riverside/rules/riverside-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/riverside-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/riverside/rules/riverside-business-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/riverside-business-rules.yml
+- group: design
+  href: https://artifacts.apis.io/riverside/json-ld/riverside-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/riverside-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/riverside/vocabulary/riverside-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/riverside-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/riverside/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/riverside/asyncapi/riverside-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/riverside-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/riverside/data-model/riverside-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/riverside-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/riverside/errors/riverside-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/riverside-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/riverside/conformance/riverside-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/riverside-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/riverside/overlays/riverside-exports-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/riverside-exports-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/riverside/llms/riverside-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/riverside-llms.txt
+- group: other
+  href: https://artifacts.apis.io/riverside/a2a/riverside-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/riverside-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/riverside/well-known/riverside-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/riverside-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/riverside/hosts/riverside-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/riverside-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/riverside/integrations/riverside-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/riverside-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/riverside/vendors/riverside-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/riverside-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.riverside.fm/quickstart
 - group: other
   href: https://artifacts.apis.io/riverside/capabilities/riverside-capability-edges.yml
-  title: ''
+  title: Riverside Business Capability Map
   type: CapabilityMap
   url: capabilities/riverside-capability-edges.yml
 - group: commercial
@@ -222,26 +323,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://riverside.fm/privacy-policy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://riverside.fm/terms-of-service
-- group: start
-  title: ''
-  type: Signup
-  url: https://riverside.fm/signup
 - group: start
   title: ''
   type: Login
   url: https://riverside.fm/login
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/riverside/refs/heads/main/json-ld/riverside-context.jsonld
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/riverside/refs/heads/main/vocabulary/riverside-vocabulary.yml
 - group: agent
   title: ''
   type: LlmsText
@@ -252,7 +337,7 @@ common:
   type: DataProcessing
   url: privacy/riverside-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/riversidefm/riverside-mcp-public
 created: '2026-03-16'
@@ -291,10 +376,10 @@ network: true
 overview: 'Riverside publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Exports API, Productions API, Recordings API, and 1 more. Tagged areas include Podcasts, Video Recording, Media, Content Creation, and Audio.
 
 
-  The Riverside catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Riverside catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Riverside''s developer surface includes authentication, documentation, support, pricing, engineering blog, signup flow, and 18 more developer resources.'
+  Riverside''s developer surface includes getting-started guide, authentication, documentation, support, pricing, engineering blog, and 33 more developer resources.'
 plans:
 - name: Riverside Plans Pricing
   plan_count: 5
@@ -302,7 +387,7 @@ plans:
 - name: Riverside Price Estimates
   plan_count: 0
   slug: riverside-price-estimates
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Riverside Rate Limits
@@ -331,16 +416,28 @@ rules:
     info: 1
     warn: 4
   slug: riverside-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Riverside API Rules
+  rule_count: 63
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 1
+  slug: riverside-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 49.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -0.01
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 15.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -348,40 +445,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.96
+    base: 50.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.19
+    uncapped: 49.32
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 41
     catalog_earned: 72.9
     catalog_earned_first_party: 12.0
     catalog_gap: 42.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 1.1
   facets:
     access_clarity: 63.8
-    contract_governance: 13.6
-    contract_quality: 65.2
-    developer_ergonomics: 47.0
+    contract_governance: 18.2
+    contract_quality: 67.3
+    developer_ergonomics: 42.4
     discoverability: 73.2
-    operational_transparency: 11.9
-  previous_composite: 48.8
+    operational_transparency: 19.0
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -396,6 +496,10 @@ security:
   name: Riverside Domain Security
   slug: riverside-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: riverside-webinar-registrant-flow
+  slug: riverside-webinar-registrant-flow
 slug: riverside
 tags:
 - Podcasts

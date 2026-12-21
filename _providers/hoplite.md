@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 72.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 5
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 120
   slug: hoplite-agentic-access
   summary_line: 120 operations · 58 acting · 5 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.hoplite.sh
   baseurl_source: declared
@@ -177,12 +181,17 @@ apis:
   description: Inspect recovery options and recover a thread workspace.
   name: Hoplite Workspaces API
   slug: hoplite-workspaces-api
-artifact_total: 39
+artifact_total: 53
 asyncapis:
 - description: ''
   name: Hoplite Webhooks
   slug: hoplite-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/hoplite/capabilities/hoplite-capability-edges.yml
+  title: Hoplite Business Capability Map
+  type: CapabilityMap
+  url: capabilities/hoplite-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/hoplite/agentic-access/hoplite-agentic-access.yml
   title: ''
@@ -370,21 +379,63 @@ json_schemas:
 - name: AppendThreadMessageRequest
   property_count: 5
   slug: hoplite-append-thread-message-request
+- name: BranchesResponse
+  property_count: 2
+  slug: hoplite-branches-response
+- name: createMcpServerRequestschema0
+  property_count: 0
+  slug: hoplite-create-mcp-server-requestschema0
+- name: createMcpServerResponseschema0
+  property_count: 0
+  slug: hoplite-create-mcp-server-responseschema0
 - name: CreateProjectRequest
   property_count: 17
   slug: hoplite-create-project-request
 - name: CreateThreadRequest
   property_count: 18
   slug: hoplite-create-thread-request
+- name: getApiOperationResponseschema0
+  property_count: 0
+  slug: hoplite-get-api-operation-responseschema0
+- name: getThreadRunStateResponseschema0
+  property_count: 0
+  slug: hoplite-get-thread-run-state-responseschema0
+- name: GitHubInstallationsResponse
+  property_count: 2
+  slug: hoplite-git-hub-installations-response
+- name: GitHubRepositoriesResponse
+  property_count: 2
+  slug: hoplite-git-hub-repositories-response
+- name: Health
+  property_count: 3
+  slug: hoplite-health
+- name: listAutomationExecutionsResponseschema2
+  property_count: 0
+  slug: hoplite-list-automation-executions-responseschema2
+- name: listMcpServersResponseschema0
+  property_count: 0
+  slug: hoplite-list-mcp-servers-responseschema0
 - name: MessagesResponse
   property_count: 5
   slug: hoplite-messages-response
+- name: RepositoryInspectionResponse
+  property_count: 2
+  slug: hoplite-repository-inspection-response
+- name: runAutomationResponseschema2
+  property_count: 0
+  slug: hoplite-run-automation-responseschema2
 - name: ThreadsResponse
   property_count: 6
   slug: hoplite-threads-response
 - name: TranscriptExport
   property_count: 6
   slug: hoplite-transcript-export
+- name: updateMcpServerRequestschema0
+  property_count: 0
+  slug: hoplite-update-mcp-server-requestschema0
+- name: updateMcpServerResponseschema0
+  property_count: 0
+  slug: hoplite-update-mcp-server-responseschema0
 jsonld:
 - class_count: 46
   name: Hoplite Context
@@ -399,41 +450,41 @@ modified: '2026-10-06'
 name: Hoplite
 nav: Providers
 network: true
-overview: 'Hoplite publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Attachments API, Automations API, Billing and usage API, and 21 more. Tagged areas include Company, Coding Agents, Developer Tools, AI Agents, and Cloud Development Environments.
+overview: 'Hoplite publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Attachments API, Automations API, Billing and usage API, and 21 more. Tagged areas include Company, Coding Agents, Developer Tools, AI Agents, and Cloud Development Environments.
 
 
   The Hoplite catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Hoplite''s developer surface includes changelog, API reference, engineering blog, documentation, getting-started guide, pricing, signup flow, and 32 more developer resources.'
+  Hoplite''s developer surface includes changelog, API reference, engineering blog, documentation, getting-started guide, pricing, signup flow, and 33 more developer resources.'
 plans:
 - name: Hoplite Plans Pricing
   plan_count: 3
   slug: hoplite-plans-pricing
-random_paper: 1
+random_paper: 37
 rules:
 - authorship: generated
-  effective_rule_count: 108
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: Hoplite API Rules
-  rule_count: 67
+  rule_count: 70
   severity_counts:
-    error: 53
+    error: 54
     hint: 0
-    info: 1
+    info: 3
     warn: 13
   slug: hoplite-rules
 score:
   band: strong
-  composite: 62.2
+  composite: 63.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -441,25 +492,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.34
+    base: 62.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.15
+    uncapped: 63.16
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 74.8
+    artifact_dirs: 33
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 27.3
+  delta: 1.0
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 77.7
     developer_ergonomics: 62.2
-    discoverability: 76.7
+    discoverability: 81.7
     operational_transparency: 47.6
-  previous_composite: 34.9
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -475,10 +526,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

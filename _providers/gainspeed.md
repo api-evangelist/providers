@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Nokia
   type: ParentCompany
   url: https://apis.io/providers/nokia-corp/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Gainspeed
 nav: Providers
 network: true
 overview: Gainspeed is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Networking, Telecommunications, Cable, and CCAP.
-random_paper: 20
+random_paper: 24
 slug: gainspeed
 tags:
 - Company

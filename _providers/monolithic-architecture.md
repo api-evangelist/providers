@@ -4,6 +4,6 @@ layout: provider
 name: monolithic-architecture
 nav: Providers
 network: true
-random_paper: 26
+random_paper: 6
 slug: monolithic-architecture
 ---

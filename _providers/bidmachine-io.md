@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -148,11 +152,11 @@ common:
   type: Documentation
   url: https://developers.bidmachine.io/
 - group: docs
-  title: ''
+  title: BidMachine Plus mediation docs
   type: Documentation
   url: https://mediation-docs.bidmachine.io/
 - group: docs
-  title: ''
+  title: Legacy SDK docs (v1.0)
   type: Documentation
   url: https://docs.bidmachine.io/docs/getting-started
 - group: docs
@@ -210,7 +214,7 @@ common:
   type: ChangeLog
   url: changelog/bidmachine-io-changelog.yml
 - group: operate
-  title: ''
+  title: Android SDK changelog
   type: ChangeLog
   url: https://developers.bidmachine.io/sdk/general/android/android-changelog
 - group: company
@@ -223,11 +227,11 @@ common:
   type: LLMsTxt
   url: llms/bidmachine-io-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (developers.bidmachine.io)
   type: LLMsTxt
   url: https://developers.bidmachine.io/llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (docs.bidmachine.io)
   type: LLMsTxt
   url: https://docs.bidmachine.io/llms.txt
 - group: build
@@ -246,7 +250,7 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: BidMachine Plus SDK Agents (provider-published)
   type: AgentSkill
   url: https://github.com/bidmachine/bidmachine-sdk-agents
 - group: agent
@@ -368,7 +372,7 @@ plans:
 - name: BidMachine Plans Pricing
   plan_count: 0
   slug: bidmachine-io-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: BidMachine Rate Limits
@@ -388,14 +392,14 @@ rules:
   slug: bidmachine-io-rules
 score:
   band: strong
-  composite: 61.2
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.07
+      contribution: 4.03
       facet: regulatory
       mean: 15.1
-      score: 42.2
+      score: 42.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -403,9 +407,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.84
+    base: 57.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.2
+    uncapped: 61.3
   coverage:
     artifact_dirs: 37
     catalog_earned: 52.5
@@ -413,15 +417,15 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 60.0
+    contract_quality: 60.5
     developer_ergonomics: 72.1
     discoverability: 80.4
     operational_transparency: 61.9
-  previous_composite: 61.5
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -445,9 +449,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 42.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

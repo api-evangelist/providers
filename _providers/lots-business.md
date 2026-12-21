@@ -12,10 +12,11 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     cli: na
@@ -24,36 +25,106 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-12-12'
+  score: 61.7
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 66
+  human_in_the_loop: 1
+  name: LotsBusiness Agentic Access
+  operation_count: 96
+  slug: lots-business-agentic-access
+  summary_line: 96 operations · 66 acting · 1 human-in-the-loop
 api_count: 1
 apis:
-- description: 'LotsBusiness API as documented publicly: 95 operations. Contract generated from the documentation by API Evangelist (2026-11-17); not the provider''s own document.'
+- baseURL: https://api.lots.business
+  baseurl_source: declared
+  description: 'REST API for LotsBusiness: workspaces and team, businesses, websites built with AI, Google Business Profile updates and posts, directory listing guidance, business email, website messages, billing and'
   name: LotsBusiness API
   slug: lots-business-api
-artifact_total: 12
+- description: 'Remote MCP server (Streamable HTTP) that lets an AI assistant run a business online presence on LotsBusiness: build and publish the website, Google Business Profile posts, directory listing guidance, '
+  name: LotsBusiness MCP Server
+  slug: lots-business-mcp
+artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/lots-business/agentic-access/lots-business-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/lots-business-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/lots-business/rate-limits/lots-business-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/lots-business-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/lots-business/conventions/lots-business-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/lots-business-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/lots-business/conventions/lots-business-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/lots-business-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/lots-business/errors/lots-business-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lots-business-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/lots-business/errors/lots-business-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lots-business-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/lots-business/mcp/lots-business-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/lots-business-tool-crosswalk.yml
+- group: build
+  href: https://artifacts.apis.io/lots-business/integrations/lots-business-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lots-business-integration-edges.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api.lots.business/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/lots-business/scopes/lots-business-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/lots-business-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/lots-business/authentication/lots-business-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/lots-business-authentication.yml
 - group: other
   href: https://artifacts.apis.io/lots-business/capabilities/lots-business-capability-edges.yml
-  title: ''
+  title: LotsBusiness Business Capability Map
   type: CapabilityMap
   url: capabilities/lots-business-capability-edges.yml
 - group: auth
@@ -168,16 +239,32 @@ common:
   title: ''
   type: Website
   url: https://lots.business/
-coverage:
-  checked: '2026-11-17'
-  detail: The provider's documentation is available as markdown, but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract is published.
-  evidence:
-  - status: 200
-    url: https://api.lots.business/api/v1/docs?app=lotsbusiness&format=openapi
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: operate
+  title: ''
+  type: HelpCenter
+  url: https://lots.business/help
+- group: auth
+  title: ''
+  type: OAuthProtectedResource
+  url: https://api.lots.business/.well-known/oauth-protected-resource
+- group: agent
+  title: ''
+  type: AgentSkill
+  url: https://lots.business/skill.md
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://lots.business/llms.txt
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.lotstech.com/terms-of-service
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.lotstech.com/api
 created: '2026-11-17'
-description: LotsBusiness provides a professional website service that integrates Google Business Profile and email for businesses. It offers tools to help new and growing businesses appear professional, be easily found on search and maps, and supports AI assistants like ChatGPT. The platform includes customizable domains, branding assets, and a suite of AI-driven features to streamline online presence and communication.
+description: 'LotsBusiness, made by LotsTech, gets a business online and easy to find: a professional website with hosting, a Google Business Profile, business email at its own domain and a directory listing guide, for business owners and the agencies that serve them. Every account gets one free website built with AI and published on a lotssite.com address; paid plans add the owner''s own domain, business email and more pages. Owners work in the dashboard or through their AI assistant over a remote MCP server, and integrations use a REST API documented with a published OpenAPI 3.1 contract.'
 image: https://lots.business/og-image.png
 json_schemas:
 - name: PatchApiV1LotsbusinessSitesSiteidRequest
@@ -204,94 +291,118 @@ jsonld:
   property_count: 86
   slug: lots-business-context
 layout: provider
-modified: '2026-11-17'
+mcp_servers:
+- description: Remote MCP server at api.lots.business requiring OAuth; 98 tools listed.
+  name: LotsBusiness MCP server
+  slug: lotsbusiness-mcp-server
+modified: '2026-12-18'
 name: LotsBusiness
 nav: Providers
 network: true
-overview: 'LotsBusiness is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Business, Websites, Artificial Intelligence, Email, and Branding.
+overview: 'LotsBusiness publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Business, Websites, Artificial Intelligence, Email, and Branding.
 
 
   The LotsBusiness catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LotsBusiness'' developer surface includes changelog, support, pricing, documentation, engineering blog, and 20 more developer resources.'
+  LotsBusiness'' developer surface includes API reference, authentication, changelog, support, pricing, documentation, engineering blog, and 35 more developer resources.'
 plans:
 - name: LotsBusiness Plans Pricing
   plan_count: 5
   slug: lots-business-plans-pricing
-random_paper: 27
+random_paper: 11
+rate_limits:
+- limit_count: 97
+  name: LotsBusiness Rate Limits
+  slug: lots-business-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 84
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: LotsBusiness API Rules
-  rule_count: 43
+  rule_count: 69
   severity_counts:
-    error: 40
+    error: 64
     hint: 0
     info: 1
-    warn: 2
+    warn: 4
   slug: lots-business-rules
+scopes:
+- name: LotsBusiness Scopes
+  scope_count: 6
+  slug: lots-business-scopes
+  summary_line: 6 scopes · authorizationCode
 score:
-  band: thin
-  composite: 33.5
+  band: developing
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 2.91
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 34.5
       weight: 0.15
-    base: 32.66
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.53
+    uncapped: 52.86
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 69.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    artifact_dirs: 28
+    catalog_earned: 77.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 19.4
   facets:
-    access_clarity: 44.7
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 28.9
-    developer_ergonomics: 16.3
-    discoverability: 75.0
-    operational_transparency: 23.8
+    contract_quality: 47.3
+    developer_ergonomics: 51.2
+    discoverability: 85.0
+    operational_transparency: 52.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.6
+  previous_composite: 33.5
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 50.0
       derived: 1
       marker_coverage: 100.0
-      total: 1
-    mcp: derived
+      total: 2
+    mcp: first-party
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 34.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/lots-business/lots-business-2026-12-08T225344.png
 security:
+- kind: authentication
+  name: LotsBusiness Authentication
+  slug: lots-business-authentication
+  summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
   name: LotsBusiness Domain Security
   slug: lots-business-domain-security
@@ -300,6 +411,10 @@ security:
   name: LotsBusiness Vulnerability Disclosure
   slug: lots-business-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: lots-business
+  slug: lots-business-skill
 slug: lots-business
 tags:
 - Business

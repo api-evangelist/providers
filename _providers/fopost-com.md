@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.6
-  scored_at: '2026-12-12'
+  score: 64.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 269
   human_in_the_loop: 4
@@ -157,14 +161,14 @@ apis:
   slug: fopost-com-workspaces-api
 - baseURL: https://api.fopost.com
   baseurl_source: declared
-  description: The Openapi.json API from FoPost, for openapi.json.
-  name: FoPost Openapi.json API
-  slug: fopost-com-openapi-json-api
-- baseURL: https://api.fopost.com
-  baseurl_source: declared
   description: Designs, their versions and exports
   name: FoPost Designs API
   slug: fopost-com-designs-api
+- baseURL: https://api.fopost.com
+  baseurl_source: declared
+  description: The Openapi.json API from FoPost, for openapi.json.
+  name: FoPost Openapi.json API
+  slug: fopost-com-openapi-json-api
 - baseURL: https://api.fopost.com
   baseurl_source: declared
   description: Video edit jobs
@@ -183,7 +187,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/fopost-com/capabilities/fopost-com-capability-edges.yml
-  title: ''
+  title: FoPost Business Capability Map
   type: CapabilityMap
   url: capabilities/fopost-com-capability-edges.yml
 - group: operate
@@ -366,11 +370,11 @@ common:
   type: Blog
   url: https://fopost.com/blog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/fopost/fopost-mcp
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://fopost.com/.well-known/agent-skills/index.json
 created: '2026-11-22'
@@ -420,7 +424,7 @@ plans:
 - name: FoPost Plans Pricing
   plan_count: 4
   slug: fopost-com-plans-pricing
-random_paper: 23
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: FoPost Rate Limits
@@ -445,32 +449,32 @@ scopes:
   summary_line: 12 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.7
+  composite: 67.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 63.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.74
+    uncapped: 67.07
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -2.6
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
@@ -484,7 +488,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.4
+  previous_composite: 69.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -504,13 +508,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/fopost-com/fopost-com-2026-12-08T210410.png
 security:
 - kind: authentication

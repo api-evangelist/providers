@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API documentation not publicly available; attempts to locate OpenAPI or other contracts returned none.
@@ -132,21 +136,21 @@ name: Cantarellenergy
 nav: Providers
 network: true
 overview: Cantarellenergy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Renewables, Technology, Startups, and Cleantech.
-random_paper: 4
+random_paper: 0
 score:
   band: emerging
   composite: 14.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.48
+      contribution: 0.51
       facet: regulatory
       mean: 13.2
-      score: 16.4
+      score: 16.6
       weight: 0.15
     base: 13.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.4
+    uncapped: 14.43
   coverage:
     artifact_dirs: 10
     catalog_earned: 32.0
@@ -170,9 +174,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 16.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -27,25 +27,34 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
+- group: auth
+  href: https://artifacts.apis.io/koro/security/koro-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/koro-domain-security.yml
 - group: company
   title: ''
   type: Blog
@@ -55,15 +64,15 @@ common:
   type: Website
   url: https://www.koro.com/
 - group: company
-  title: ''
+  title: KoRo Germany (korodrogerie.de)
   type: Website
   url: https://www.korodrogerie.de/
 - group: operate
-  title: ''
+  title: KoRo Help Center
   type: Support
   url: https://help.koro.com/
 - group: build
-  title: ''
+  title: KoRoHandelsGmbH
   type: GitHubOrganization
   url: https://github.com/KoRoHandelsGmbH
 - group: commercial
@@ -75,27 +84,27 @@ common:
   type: PrivacyPolicy
   url: https://www.koro.com/bede/datenschutz
 - group: start
-  title: ''
+  title: Customer account
   type: SignUp
   url: https://www.koro.com/account
 - group: build
   href: https://artifacts.apis.io/koro/packages/koro-packages.yml
-  title: ''
+  title: KoRo open source packages
   type: Packages
   url: packages/koro-packages.yml
 - group: agent
   href: https://artifacts.apis.io/koro/well-known/koro-well-known.yml
-  title: ''
+  title: Well-known discovery probe
   type: WellKnown
   url: well-known/koro-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/koro/llms/koro-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/koro-llms.txt
 - group: auth
   href: https://artifacts.apis.io/koro/security/koro-domain-security.yml
-  title: ''
+  title: Domain security posture
   type: DomainSecurity
   url: security/koro-domain-security.yml
 - group: other
@@ -114,22 +123,22 @@ network: true
 overview: 'KoRo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, E-Commerce, Food and Beverage, and Retail.
 
 
-  KoRo''s developer surface includes engineering blog, support, signup flow, and 10 more developer resources.'
-random_paper: 23
+  KoRo''s developer surface includes engineering blog, support, signup flow, and 11 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 12.8
+  composite: 13.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.48
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 11.9
       weight: 0.15
     base: 13.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.85
+    uncapped: 13.46
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -137,7 +146,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.7
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
@@ -153,16 +162,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 12.9
+  previous_composite: 12.8
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -20,7 +20,7 @@ modified: '2026-10-18'
 name: Decibel
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 32
 slug: decibel
 tags:
 - Venture Capital

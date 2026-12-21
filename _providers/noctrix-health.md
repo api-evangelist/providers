@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: A live Model Context Protocol server operated by Noctrix Health on the Nidra product site. Discovered anonymously from RFC 9728 OAuth 2.0 Protected Resource Metadata at https://nidrarls.com/.well-know
@@ -175,7 +179,7 @@ plans:
 - name: Noctrix Health Plans Pricing
   plan_count: 0
   slug: noctrix-health-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Noctrix Health Rate Limits
@@ -187,18 +191,18 @@ scopes:
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 23.0
+  composite: 22.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 1.69
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 23.4
       weight: 0.15
     base: 20.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.0
+    uncapped: 22.3
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -206,7 +210,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: -0.7
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
@@ -214,7 +218,7 @@ score:
     developer_ergonomics: 16.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 23.1
+  previous_composite: 23.0
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -223,9 +227,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

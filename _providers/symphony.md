@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-12-12'
+  score: 37.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 4
@@ -109,11 +113,6 @@ apis:
   description: The Logout API from Symphony — 1 operation(s) for logout.
   name: Symphony Logout API
   slug: symphony-logout-api
-- baseURL: https://acme.symphony.com
-  baseurl_source: declared
-  description: The Message API from Symphony — 4 operation(s) for message.
-  name: Symphony Message API
-  slug: symphony-message-api
 - baseURL: https://acme.symphony.com
   baseurl_source: declared
   description: The Onboarding API from Symphony — 1 operation(s) for onboarding.
@@ -244,7 +243,12 @@ apis:
   description: The Data Feeds API from Symphony, for data feeds.
   name: Symphony Data Feeds API
   slug: symphony-data-feeds-api
-artifact_total: 153
+- baseURL: https://yourpodURL.symphony.com/pod
+  baseurl_source: declared
+  description: The Message API from Symphony, for message.
+  name: Symphony Message API
+  slug: symphony-message-api
+artifact_total: 204
 collections:
 - collection_type: open
   name: Symphony Agent Add API
@@ -394,6 +398,11 @@ collections:
   name: Symphony Agent Add Violations API
   slug: open-symphony-violations-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/symphony/changelog/symphony-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/symphony-changelog.yml
 - group: design
   href: https://artifacts.apis.io/symphony/rules/symphony-rules.yml
   title: ''
@@ -518,7 +527,7 @@ common:
   url: https://symphony.com/feed/
 - group: other
   href: https://artifacts.apis.io/symphony/capabilities/symphony-capability-edges.yml
-  title: ''
+  title: Symphony Business Capability Map
   type: CapabilityMap
   url: capabilities/symphony-capability-edges.yml
 - group: agent
@@ -580,6 +589,10 @@ common:
   title: ''
   type: SDKs
   url: https://docs.developers.symphony.com/developer-tools/developer-tools/bdk-2.0
+- group: build
+  title: ''
+  type: Integrations
+  url: https://symphony.com/messaging/integrations/
 - group: agent
   title: ''
   type: LlmsText
@@ -620,15 +633,24 @@ json_schemas:
 - name: ApiInfo
   property_count: 3
   slug: symphony-api-info
+- name: ApplicationDetail
+  property_count: 9
+  slug: symphony-application-detail
 - name: AuthenticateExtensionAppRequest
   property_count: 2
   slug: symphony-authenticate-extension-app-request
 - name: AuthenticateRequest
   property_count: 1
   slug: symphony-authenticate-request
+- name: AvatarUpdate
+  property_count: 1
+  slug: symphony-avatar-update
 - name: BaseSignal
   property_count: 4
   slug: symphony-base-signal
+- name: BulkActionResult
+  property_count: 2
+  slug: symphony-bulk-action-result
 - name: ChannelCoUserAndCompany
   property_count: 12
   slug: symphony-channel-co-user-and-company
@@ -647,27 +669,84 @@ json_schemas:
 - name: ChannelSubscriptionResponse
   property_count: 4
   slug: symphony-channel-subscription-response
+- name: CompanyCertAttributes
+  property_count: 3
+  slug: symphony-company-cert-attributes
+- name: CompanyCertDetail
+  property_count: 3
+  slug: symphony-company-cert-detail
+- name: CompanyCertInfoList
+  property_count: 0
+  slug: symphony-company-cert-info-list
+- name: CompanyCert
+  property_count: 2
+  slug: symphony-company-cert
+- name: DisclaimerList
+  property_count: 0
+  slug: symphony-disclaimer-list
+- name: Disclaimer
+  property_count: 9
+  slug: symphony-disclaimer
 - name: ExtensionAppTokens
   property_count: 4
   slug: symphony-extension-app-tokens
+- name: FileExtension
+  property_count: 5
+  slug: symphony-file-extension
+- name: FileExtensionsResponse
+  property_count: 1
+  slug: symphony-file-extensions-response
 - name: GroupList
   property_count: 2
   slug: symphony-group-list
+- name: IntegerList
+  property_count: 0
+  slug: symphony-integer-list
 - name: Jwks
   property_count: 1
   slug: symphony-jwks
 - name: JwtToken
   property_count: 3
   slug: symphony-jwt-token
+- name: Languages
+  property_count: 1
+  slug: symphony-languages
+- name: MembershipList
+  property_count: 0
+  slug: symphony-membership-list
+- name: MessageDetails
+  property_count: 0
+  slug: symphony-message-details
+- name: MessageIds
+  property_count: 1
+  slug: symphony-message-ids
+- name: MessageMetadataResponse
+  property_count: 5
+  slug: symphony-message-metadata-response
+- name: MessageReceiptDetailResponse
+  property_count: 10
+  slug: symphony-message-receipt-detail-response
 - name: Symphony Message
   property_count: 12
   slug: symphony-message
 - name: MessageSearchQuery
   property_count: 10
   slug: symphony-message-search-query
+- name: MessageSuppressionResponse
+  property_count: 3
+  slug: symphony-message-suppression-response
+- name: PodAppEntitlementList
+  property_count: 0
+  slug: symphony-pod-app-entitlement-list
 - name: PodCertificate
   property_count: 1
   slug: symphony-pod-certificate
+- name: PolicyList
+  property_count: 0
+  slug: symphony-policy-list
+- name: Protocol
+  property_count: 1
+  slug: symphony-protocol
 - name: ReadGroup
   property_count: 18
   slug: symphony-read-group
@@ -686,6 +765,15 @@ json_schemas:
 - name: SimpleMessage
   property_count: 1
   slug: symphony-simple-message
+- name: SsoConfiguration
+  property_count: 7
+  slug: symphony-sso-configuration
+- name: StringId
+  property_count: 1
+  slug: symphony-string-id
+- name: StringList
+  property_count: 0
+  slug: symphony-string-list
 - name: SuccessResponse
   property_count: 1
   slug: symphony-success-response
@@ -701,9 +789,45 @@ json_schemas:
 - name: UpdateChannelCoUserRequest
   property_count: 8
   slug: symphony-update-channel-co-user-request
+- name: UserAppEntitlementList
+  property_count: 0
+  slug: symphony-user-app-entitlement-list
+- name: UserAppEntitlementsPatchList
+  property_count: 0
+  slug: symphony-user-app-entitlements-patch-list
+- name: UserConnectionList
+  property_count: 0
+  slug: symphony-user-connection-list
+- name: UserConnectionRequest
+  property_count: 1
+  slug: symphony-user-connection-request
+- name: UserConnection
+  property_count: 5
+  slug: symphony-user-connection
+- name: UserDetailList
+  property_count: 0
+  slug: symphony-user-detail-list
+- name: UserIdList
+  property_count: 0
+  slug: symphony-user-id-list
+- name: UserId
+  property_count: 1
+  slug: symphony-user-id
 - name: UserOnboardingAvaibilityResponse
   property_count: 4
   slug: symphony-user-onboarding-avaibility-response
+- name: UserSearchQuery
+  property_count: 2
+  slug: symphony-user-search-query
+- name: UserSearchResults
+  property_count: 5
+  slug: symphony-user-search-results
+- name: UserStatus
+  property_count: 4
+  slug: symphony-user-status
+- name: UserV2
+  property_count: 18
+  slug: symphony-user-v2
 - name: V1AuditTrailInitiatorList
   property_count: 2
   slug: symphony-v1-audit-trail-initiator-list
@@ -716,12 +840,48 @@ json_schemas:
 - name: V1DLPViolationSignalResponse
   property_count: 2
   slug: symphony-v1-dlpviolation-signal-response
+- name: V1UserSessions
+  property_count: 1
+  slug: symphony-v1-user-sessions
+- name: V2AdminStreamFilter
+  property_count: 7
+  slug: symphony-v2-admin-stream-filter
+- name: V2AdminStreamList
+  property_count: 5
+  slug: symphony-v2-admin-stream-list
 - name: V2Error
   property_count: 3
   slug: symphony-v2-error
+- name: V2MembershipList
+  property_count: 4
+  slug: symphony-v2-membership-list
 - name: V2Message
   property_count: 7
   slug: symphony-v2-message
+- name: V2PresenceList
+  property_count: 0
+  slug: symphony-v2-presence-list
+- name: V2Presence
+  property_count: 3
+  slug: symphony-v2-presence
+- name: V2PresenceStatus
+  property_count: 1
+  slug: symphony-v2-presence-status
+- name: V2StreamAttributes
+  property_count: 8
+  slug: symphony-v2-stream-attributes
+- name: V2UserAttributes
+  property_count: 26
+  slug: symphony-v2-user-attributes
+- name: V2UserDetailList
+  property_count: 0
+  slug: symphony-v2-user-detail-list
+- name: V2UserList
+  property_count: 2
+  slug: symphony-v2-user-list
+- name: V2UserPresence
+  property_count: 2
+  slug: symphony-v2-user-presence
 - name: V3DLPPoliciesCollectionResponse
   property_count: 4
   slug: symphony-v3-dlppolicies-collection-response
@@ -734,6 +894,12 @@ json_schemas:
 - name: V3Health
   property_count: 4
   slug: symphony-v3-health
+- name: V3RoomAttributes
+  property_count: 15
+  slug: symphony-v3-room-attributes
+- name: V3RoomSearchResults
+  property_count: 6
+  slug: symphony-v3-room-search-results
 - name: V4ImportResponseList
   property_count: 0
   slug: symphony-v4-import-response-list
@@ -781,12 +947,12 @@ overview: 'Symphony publishes 11 API contracts, indexed on the [APIs.io](https:/
   The Symphony catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Symphony''s developer surface includes CLI, support, engineering blog, getting-started guide, authentication, documentation, API reference, and 35 more developer resources.'
+  Symphony''s developer surface includes changelog, CLI, support, engineering blog, getting-started guide, authentication, documentation, and 37 more developer resources.'
 plans:
 - name: Symphony Plans Pricing
   plan_count: 1
   slug: symphony-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Symphony Rate Limits
@@ -817,14 +983,14 @@ rules:
   slug: symphony-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 48.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -832,25 +998,25 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 45.3
+    base: 46.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.34
+    uncapped: 48.67
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 15.9
+  delta: 1.4
   facets:
     access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 59.5
-    developer_ergonomics: 64.5
+    contract_quality: 59.8
+    developer_ergonomics: 69.1
     discoverability: 82.1
     operational_transparency: 9.5
-  previous_composite: 31.4
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -860,16 +1026,16 @@ score:
       marker_coverage: 50.0
       total: 38
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

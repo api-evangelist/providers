@@ -16,40 +16,43 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: quarter
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: mostly
+    operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.0
-  scored_at: '2026-12-12'
+  score: 67.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 96
   human_in_the_loop: 5
@@ -57,7 +60,7 @@ agentic_access:
   operation_count: 172
   slug: workos-agentic-access
   summary_line: 172 operations · 96 acting · 5 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.workos.com
   baseurl_source: declared
@@ -760,7 +763,91 @@ apis:
     question: How do I finish an external auth flow with my own login page?
   phrasing_ops: 1
   slug: workos-workos-connect-api
-artifact_total: 348
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage agent blueprints.
+  name: WorkOS Agents.blueprints API
+  slug: workos-agents-blueprints-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Mint and validate agent access tokens.
+  name: WorkOS Agents.blueprints.tokens API
+  slug: workos-agents-blueprints-tokens-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage agent instances.
+  name: WorkOS Agents.instances API
+  slug: workos-agents-instances-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Register agents and validate agent credentials.
+  name: WorkOS Agents.registrations API
+  slug: workos-agents-registrations-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage agent instance sessions.
+  name: WorkOS Agents.sessions API
+  slug: workos-agents-sessions-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Widgets API token management.
+  name: WorkOS Client API
+  slug: workos-client-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage authorized applications for organizations.
+  name: WorkOS Organizations.authorized Applications API
+  slug: workos-organizations-authorized-applications-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage organization-owned data providers and connected accounts.
+  name: WorkOS Organizations.data Providers API
+  slug: workos-organizations-data-providers-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage the issuers an organization trusts.
+  name: WorkOS Organizations.issuer Trusts API
+  slug: workos-organizations-issuer-trusts-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage IT contacts for organizations.
+  name: WorkOS Organizations.it Contacts API
+  slug: workos-organizations-it-contacts-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage teams for platforms.
+  name: WorkOS Platform.teams API
+  slug: workos-platform-teams-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage the resources that agents and clients are granted access to.
+  name: WorkOS Protected Resources API
+  slug: workos-protected-resources-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage MCP resource indicators (RFC 8707).
+  name: WorkOS User Management.authkit OAUTH Resources API
+  slug: workos-user-management-authkit-oauth-resources-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage logout URIs.
+  name: WorkOS User Management.logout Uris API
+  slug: workos-user-management-logout-uris-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Manage waitlists and waitlist entries.
+  name: WorkOS User Management.waitlists API
+  slug: workos-user-management-waitlists-api
+- baseURL: https://api.workos.com
+  baseurl_source: declared
+  description: Vault data encryption endpoints.
+  name: WorkOS Vault API
+  slug: workos-vault-api
+artifact_total: 502
+asyncapis:
+- description: ''
+  name: Workos Webhooks
+  slug: workos-webhooks
 collections:
 - collection_type: postman
   name: WorkOS admin-portal API
@@ -1012,6 +1099,149 @@ collections:
   name: WorkOS
   slug: open-workos
 common:
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://workos.com/docs/deprecation-policy.md
+- group: design
+  href: https://artifacts.apis.io/workos/lifecycle/workos-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/workos-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/workos/finops/workos-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/workos-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/workos/rate-limits/workos-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/workos-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/workos/plans/workos-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/workos-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/workos/rules/workos-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workos-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workos/rules/workos-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workos-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workos/json-ld/workos-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/workos-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/workos/vocabulary/workos-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/workos-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/workos/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/workos/asyncapi/workos-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/workos-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/workos/data-model/workos-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/workos-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/workos/cli/workos-cli.yml
+  title: ''
+  type: CLI
+  url: cli/workos-cli.yml
+- group: design
+  href: https://artifacts.apis.io/workos/conventions/workos-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/workos-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/workos/conventions/workos-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/workos-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://workos.com/security
+- group: design
+  href: https://artifacts.apis.io/workos/errors/workos-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/workos-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/workos/conformance/workos-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/workos-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/workos/overlays/workos-admin-portal-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/workos-admin-portal-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/workos/llms/workos-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/workos-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/workos/well-known/workos-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/workos-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/workos/hosts/workos-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/workos-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/workos/integrations/workos-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/workos-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/workos/vendors/workos-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/workos-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/workos/packages/workos-packages.yml
+  title: ''
+  type: Packages
+  url: packages/workos-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://workos.com/legal/terms-of-service
+- group: auth
+  title: ''
+  type: Security
+  url: https://workos.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://workos.com/legal/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://workos.com/signin
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://workos.com/SKILL
 - group: other
   href: https://artifacts.apis.io/workos/vendor-facets/workos-vendor-facets.yml
   title: ''
@@ -1019,7 +1249,7 @@ common:
   url: vendor-facets/workos-vendor-facets.yml
 - group: other
   href: https://artifacts.apis.io/workos/capabilities/workos-capability-edges.yml
-  title: ''
+  title: WorkOS Business Capability Map
   type: CapabilityMap
   url: capabilities/workos-capability-edges.yml
 - group: operate
@@ -1031,7 +1261,7 @@ common:
   type: Releases
   url: https://github.com/workos/openapi-spec/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/workos/openapi-spec/blob/main/LICENSE
 - group: build
@@ -1100,11 +1330,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/workos-inc
 - group: docs
-  title: ''
+  title: WorkOS REST API
   type: OpenAPI
   url: https://raw.githubusercontent.com/api-evangelist/workos/main/openapi/workos-openapi.yml
 - group: other
-  title: ''
+  title: WorkOS Capabilities
   type: Capabilities
   url: https://raw.githubusercontent.com/api-evangelist/workos/main/capabilities/shared/workos.yaml
 - group: design
@@ -1132,203 +1362,203 @@ common:
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/workos/main/finops/workos-finops.yml
 - group: build
-  title: ''
+  title: Node SDK
   type: SDKs
   url: https://github.com/workos/workos-node
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/workos/workos-python
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/workos/workos-ruby
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/workos/workos-go
 - group: build
-  title: ''
+  title: PHP SDK
   type: SDKs
   url: https://github.com/workos/workos-php
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/workos/workos-dotnet
 - group: build
-  title: ''
+  title: Kotlin SDK
   type: SDKs
   url: https://github.com/workos/workos-kotlin
 - group: build
-  title: ''
+  title: Rust SDK
   type: SDKs
   url: https://github.com/workos/workos-rust
 - group: build
-  title: ''
+  title: Elixir SDK (experimental)
   type: SDKs
   url: https://github.com/workos/workos-elixir
 - group: build
-  title: ''
+  title: PHP Laravel SDK
   type: SDKs
   url: https://github.com/workos/workos-php-laravel
 - group: build
-  title: ''
+  title: AuthKit (Radix-powered login box)
   type: SDKs
   url: https://github.com/workos/authkit
 - group: build
-  title: ''
+  title: AuthKit for Next.js
   type: SDKs
   url: https://github.com/workos/authkit-nextjs
 - group: build
-  title: ''
+  title: AuthKit for React
   type: SDKs
   url: https://github.com/workos/authkit-react
 - group: build
-  title: ''
+  title: AuthKit for Remix
   type: SDKs
   url: https://github.com/workos/authkit-remix
 - group: build
-  title: ''
+  title: AuthKit for React Router
   type: SDKs
   url: https://github.com/workos/authkit-react-router
 - group: build
-  title: ''
+  title: AuthKit for SvelteKit
   type: SDKs
   url: https://github.com/workos/authkit-sveltekit
 - group: build
-  title: ''
+  title: AuthKit for TanStack Start
   type: SDKs
   url: https://github.com/workos/authkit-tanstack-start
 - group: build
-  title: ''
+  title: AuthKit JS (vanilla)
   type: SDKs
   url: https://github.com/workos/authkit-js
 - group: build
-  title: ''
+  title: AuthKit Session
   type: SDKs
   url: https://github.com/workos/authkit-session
 - group: build
-  title: ''
+  title: AuthKit XMCP
   type: SDKs
   url: https://github.com/workos/authkit-xmcp
 - group: build
-  title: ''
+  title: WorkOS CLI (AI-powered AuthKit wizard)
   type: CLI
   url: https://github.com/workos/cli
 - group: build
-  title: ''
+  title: WorkOS CLI GitHub Action
   type: Tools
   url: https://github.com/workos/cli-action
 - group: build
-  title: ''
+  title: Homebrew Tap
   type: Tools
   url: https://github.com/workos/homebrew-tap
 - group: agent
-  title: ''
+  title: Pipes MCP Server
   type: MCPServer
   url: https://github.com/workos/pipes-mcp
 - group: build
-  title: ''
+  title: mcp.shop (MCP Night demo)
   type: Tools
   url: https://github.com/workos/mcp.shop
 - group: build
-  title: ''
+  title: mcp-shop-cloudflare
   type: Tools
   url: https://github.com/workos/mcp-shop-cloudflare
 - group: build
-  title: ''
+  title: Vercel MCP Example
   type: Tools
   url: https://github.com/workos/vercel-mcp-example
 - group: other
-  title: ''
+  title: auth.md (open protocol for agent service registration)
   type: Standards
   url: https://github.com/workos/auth.md
 - group: agent
-  title: ''
+  title: Agent Skills (WorkOS Skills repo)
   type: AgentSkills
   url: https://github.com/workos/skills
 - group: build
-  title: ''
+  title: Warrant Edge Agent
   type: Tools
   url: https://github.com/workos/edge-agent
 - group: build
-  title: ''
+  title: FGA Postgres Row-Level Access Example
   type: Examples
   url: https://github.com/workos/fga-row-level-access-control-postgres
 - group: other
-  title: ''
+  title: B2B Next.js Starter Kit
   type: StarterKit
   url: https://github.com/workos/next-b2b-starter-kit
 - group: build
-  title: ''
+  title: Migrate Clerk Users
   type: Tools
   url: https://github.com/workos/migrate-clerk-users
 - group: build
-  title: ''
+  title: Migrate Auth0 Users
   type: Tools
   url: https://github.com/workos/migrate-auth0-users
 - group: build
-  title: ''
+  title: WorkOS Migrations
   type: Tools
   url: https://github.com/workos/workos-migrations
 - group: build
-  title: ''
+  title: oagen (OpenAPI SDK generator framework)
   type: Tools
   url: https://github.com/workos/oagen
 - group: build
-  title: ''
+  title: oagen-emitters
   type: Tools
   url: https://github.com/workos/oagen-emitters
 - group: build
-  title: ''
+  title: Next.js AuthKit Example
   type: Examples
   url: https://github.com/workos/next-authkit-example
 - group: build
-  title: ''
+  title: React AuthKit Example
   type: Examples
   url: https://github.com/workos/react-authkit-example
 - group: build
-  title: ''
+  title: Remix AuthKit Example
   type: Examples
   url: https://github.com/workos/remix-authkit-example
 - group: build
-  title: ''
+  title: Electron AuthKit Example
   type: Examples
   url: https://github.com/workos/electron-authkit-example
 - group: build
-  title: ''
+  title: Expo AuthKit Example
   type: Examples
   url: https://github.com/workos/expo-authkit-example
 - group: build
-  title: ''
+  title: Python AuthKit Example
   type: Examples
   url: https://github.com/workos/python-authkit-example
 - group: build
-  title: ''
+  title: Ruby AuthKit Example
   type: Examples
   url: https://github.com/workos/ruby-authkit-example
 - group: build
-  title: ''
+  title: Custom UI AuthKit Example
   type: Examples
   url: https://github.com/workos/workos-custom-ui-authkit-example
 - group: build
-  title: ''
+  title: Go Example Applications
   type: Examples
   url: https://github.com/workos/go-example-applications
 - group: build
-  title: ''
+  title: PHP Example Applications
   type: Examples
   url: https://github.com/workos/php-example-applications
 - group: build
-  title: ''
+  title: Python Django Example Applications
   type: Examples
   url: https://github.com/workos/python-django-example-applications
 - group: build
-  title: ''
+  title: .NET Example Applications
   type: Examples
   url: https://github.com/workos/dotnet-example-applications
 - group: build
-  title: ''
+  title: Widgets Examples
   type: Examples
   url: https://github.com/workos/widgets-examples
 - group: other
@@ -1337,25 +1567,33 @@ common:
   type: Attestations
   url: compliance/workos-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/workos/aie-europe-skills-at-scale
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/workos/beyond-done
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/workos/aie-ai-native-workshop
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/workos/workos-audit-harness
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://workos.com/.well-known/agent-skills/index.json
+coverage:
+  checked: '2026-12-12'
+  detail: WorkOS docs are heavily JavaScript‑rendered, preventing easy machine‑readable contract discovery.
+  evidence:
+  - status: 200
+    url: https://workos.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-25'
 description: WorkOS is the "Enterprise Ready" identity platform for B2B SaaS — providing AuthKit user management, enterprise SSO (SAML/OIDC), Directory Sync (SCIM 2.0), Multi-Factor Authentication, Audit Logs, Admin Portal, Fine-Grained Authorization (FGA, formerly Warrant), Radar bot/fraud protection, and an emerging suite of agent-oriented surfaces (Pipes, MCP Auth, auth.md).
 examples:
@@ -1457,6 +1695,30 @@ json_schemas:
 - name: AddRolePermissionDto
   property_count: 1
   slug: workos-addrolepermissiondto
+- name: AgentBlueprint
+  property_count: 13
+  slug: workos-agent-blueprint
+- name: AgentCredentialValidation
+  property_count: 3
+  slug: workos-agent-credential-validation
+- name: AgentInstance
+  property_count: 8
+  slug: workos-agent-instance
+- name: AgentInstanceSession
+  property_count: 8
+  slug: workos-agent-instance-session
+- name: AgentRegistration
+  property_count: 9
+  slug: workos-agent-registration
+- name: AgentToken
+  property_count: 8
+  slug: workos-agent-token
+- name: AgentTokenValidation
+  property_count: 9
+  slug: workos-agent-token-validation
+- name: ApiKeyValidationResponse
+  property_count: 1
+  slug: workos-api-key-validation-response
 - name: ApiKey
   property_count: 9
   slug: workos-apikey
@@ -1469,6 +1731,27 @@ json_schemas:
 - name: WorkOS Audit Log Event
   property_count: 9
   slug: workos-audit-event
+- name: AuditLogActionJson
+  property_count: 5
+  slug: workos-audit-log-action-json
+- name: AuditLogConfiguration
+  property_count: 4
+  slug: workos-audit-log-configuration
+- name: AuditLogEventIngestionDto
+  property_count: 2
+  slug: workos-audit-log-event-ingestion-dto
+- name: AuditLogExportCreationDto
+  property_count: 8
+  slug: workos-audit-log-export-creation-dto
+- name: AuditLogExportJson
+  property_count: 6
+  slug: workos-audit-log-export-json
+- name: AuditLogSchemaDto
+  property_count: 3
+  slug: workos-audit-log-schema-dto
+- name: AuditLogSchemaJson
+  property_count: 6
+  slug: workos-audit-log-schema-json
 - name: AuditLogActionJson
   property_count: 5
   slug: workos-auditlogactionjson
@@ -1516,6 +1799,18 @@ json_schemas:
   slug: workos-auditlogsretentionjson
 - name: AuthenticationChallenge
   property_count: 7
+  slug: workos-authentication-challenge
+- name: AuthenticationChallengeVerifyResponse
+  property_count: 2
+  slug: workos-authentication-challenge-verify-response
+- name: AuthenticationFactorEnrolled
+  property_count: 8
+  slug: workos-authentication-factor-enrolled
+- name: AuthenticationFactor
+  property_count: 8
+  slug: workos-authentication-factor
+- name: AuthenticationChallenge
+  property_count: 7
   slug: workos-authenticationchallenge
 - name: AuthenticationChallengeVerifyResponse
   property_count: 2
@@ -1526,6 +1821,18 @@ json_schemas:
 - name: AuthenticationFactorEnrolled
   property_count: 8
   slug: workos-authenticationfactorenrolled
+- name: AuthkitOauthResource
+  property_count: 6
+  slug: workos-authkit-oauth-resource
+- name: AuthorizationPermissionList
+  property_count: 3
+  slug: workos-authorization-permission-list
+- name: AuthorizationPermission
+  property_count: 9
+  slug: workos-authorization-permission
+- name: AuthorizationResource
+  property_count: 10
+  slug: workos-authorization-resource
 - name: AuthorizationCheck
   property_count: 1
   slug: workos-authorizationcheck
@@ -1543,16 +1850,40 @@ json_schemas:
   slug: workos-authorizationresourcelist
 - name: AuthorizedConnectApplicationList
   property_count: 3
+  slug: workos-authorized-connect-application-list
+- name: AuthorizedConnectApplicationList
+  property_count: 3
   slug: workos-authorizedconnectapplicationlist
+- name: ChallengeAuthenticationFactorDto
+  property_count: 1
+  slug: workos-challenge-authentication-factor-dto
 - name: ChallengeAuthenticationFactorDto
   property_count: 1
   slug: workos-challengeauthenticationfactordto
 - name: CheckAuthorizationDto
   property_count: 1
+  slug: workos-check-authorization-dto
+- name: CheckAuthorizationDto
+  property_count: 1
   slug: workos-checkauthorizationdto
+- name: ClaimViewResponse
+  property_count: 8
+  slug: workos-claim-view-response
+- name: ClientApiTokenDto
+  property_count: 2
+  slug: workos-client-api-token-dto
+- name: ClientApiTokenResponse
+  property_count: 1
+  slug: workos-client-api-token-response
 - name: ConfirmEmailChangeDto
   property_count: 1
   slug: workos-confirmemailchangedto
+- name: ConnectApplicationList
+  property_count: 3
+  slug: workos-connect-application-list
+- name: ConnectApplication
+  property_count: 8
+  slug: workos-connect-application
 - name: ConnectApplication
   property_count: 8
   slug: workos-connectapplication
@@ -1561,7 +1892,13 @@ json_schemas:
   slug: workos-connectapplicationlist
 - name: ConnectedAccount
   property_count: 8
+  slug: workos-connected-account
+- name: ConnectedAccount
+  property_count: 8
   slug: workos-connectedaccount
+- name: ConnectionList
+  property_count: 3
+  slug: workos-connection-list
 - name: WorkOS SSO Connection
   property_count: 10
   slug: workos-connection
@@ -1570,7 +1907,79 @@ json_schemas:
   slug: workos-connectionlist
 - name: CorsOriginResponse
   property_count: 5
+  slug: workos-cors-origin-response
+- name: CorsOriginResponse
+  property_count: 5
   slug: workos-corsoriginresponse
+- name: CreateApplicationSecretDto
+  property_count: 0
+  slug: workos-create-application-secret-dto
+- name: CreateAuthkitOauthResourceDto
+  property_count: 2
+  slug: workos-create-authkit-oauth-resource-dto
+- name: CreateAuthorizationResourceDto
+  property_count: 5
+  slug: workos-create-authorization-resource-dto
+- name: CreateCorsOriginDto
+  property_count: 1
+  slug: workos-create-cors-origin-dto
+- name: CreateDataKeyResponse
+  property_count: 4
+  slug: workos-create-data-key-response
+- name: CreateGroupDto
+  property_count: 2
+  slug: workos-create-group-dto
+- name: CreateGroupMembershipDto
+  property_count: 1
+  slug: workos-create-group-membership-dto
+- name: CreateItContactDto
+  property_count: 1
+  slug: workos-create-it-contact-dto
+- name: CreateM2MApplicationDto
+  property_count: 5
+  slug: workos-create-m2-mapplication-dto
+- name: CreateOAuthApplicationDto
+  property_count: 8
+  slug: workos-create-oauth-application-dto
+- name: CreateObjectRequest
+  property_count: 3
+  slug: workos-create-object-request
+- name: CreateOrganizationApiKeyDto
+  property_count: 2
+  slug: workos-create-organization-api-key-dto
+- name: CreateOrganizationConnectedAccountDto
+  property_count: 11
+  slug: workos-create-organization-connected-account-dto
+- name: CreateOrganizationDomainDto
+  property_count: 2
+  slug: workos-create-organization-domain-dto
+- name: CreateRedirectUriDto
+  property_count: 1
+  slug: workos-create-redirect-uri-dto
+- name: CreateTeamDto
+  property_count: 2
+  slug: workos-create-team-dto
+- name: CreateUserApiKeyDto
+  property_count: 3
+  slug: workos-create-user-api-key-dto
+- name: CreateUserlandMagicCodeAndReturnDto
+  property_count: 2
+  slug: workos-create-userland-magic-code-and-return-dto
+- name: CreateUserlandUserDto
+  property_count: 6
+  slug: workos-create-userland-user-dto
+- name: CreateUserlandUserInviteOptionsDto
+  property_count: 6
+  slug: workos-create-userland-user-invite-options-dto
+- name: CreateUserlandUserOrganizationMembershipDto
+  property_count: 2
+  slug: workos-create-userland-user-organization-membership-dto
+- name: CreateWaitlistEntryDto
+  property_count: 3
+  slug: workos-create-waitlist-entry-dto
+- name: CreateWebhookEndpointDto
+  property_count: 2
+  slug: workos-create-webhook-endpoint-dto
 - name: CreateApplicationSecretDto
   property_count: 0
   slug: workos-createapplicationsecretdto
@@ -1636,6 +2045,15 @@ json_schemas:
   slug: workos-createwebhookendpointdto
 - name: DataIntegrationAccessTokenResponse
   property_count: 0
+  slug: workos-data-integration-access-token-response
+- name: DataIntegrationAuthorizeUrlResponse
+  property_count: 1
+  slug: workos-data-integration-authorize-url-response
+- name: DataIntegrationsListResponse
+  property_count: 2
+  slug: workos-data-integrations-list-response
+- name: DataIntegrationAccessTokenResponse
+  property_count: 0
   slug: workos-dataintegrationaccesstokenresponse
 - name: DataIntegrationAuthorizeUrlResponse
   property_count: 1
@@ -1645,10 +2063,28 @@ json_schemas:
   slug: workos-dataintegrationslistresponse
 - name: DeviceAuthorizationResponse
   property_count: 6
+  slug: workos-device-authorization-response
+- name: DeviceAuthorizationResponse
+  property_count: 6
   slug: workos-deviceauthorizationresponse
+- name: DirectoryGroupList
+  property_count: 3
+  slug: workos-directory-group-list
+- name: DirectoryGroup
+  property_count: 9
+  slug: workos-directory-group
+- name: DirectoryList
+  property_count: 3
+  slug: workos-directory-list
 - name: WorkOS Directory
   property_count: 9
   slug: workos-directory
+- name: DirectoryUserList
+  property_count: 3
+  slug: workos-directory-user-list
+- name: DirectoryUserWithGroups
+  property_count: 20
+  slug: workos-directory-user-with-groups
 - name: DirectoryGroup
   property_count: 9
   slug: workos-directorygroup
@@ -1670,6 +2106,9 @@ json_schemas:
 - name: DomainVerificationIntentOptions
   property_count: 1
   slug: workos-domainverificationintentoptions
+- name: EmailVerification
+  property_count: 8
+  slug: workos-email-verification
 - name: EmailChange
   property_count: 5
   slug: workos-emailchange
@@ -1678,7 +2117,13 @@ json_schemas:
   slug: workos-emailverification
 - name: EnrollUserlandUserAuthenticationFactorDto
   property_count: 4
+  slug: workos-enroll-userland-user-authentication-factor-dto
+- name: EnrollUserlandUserAuthenticationFactorDto
+  property_count: 4
   slug: workos-enrolluserlanduserauthenticationfactordto
+- name: EventList
+  property_count: 3
+  slug: workos-event-list
 - name: EventContextActorDto
   property_count: 3
   slug: workos-eventcontextactordto
@@ -1693,10 +2138,16 @@ json_schemas:
   slug: workos-eventschema
 - name: ExternalAuthCompleteResponse
   property_count: 1
+  slug: workos-external-auth-complete-response
+- name: ExternalAuthCompleteResponse
+  property_count: 1
   slug: workos-externalauthcompleteresponse
 - name: WorkOS FGA Authorization Check
   property_count: 3
   slug: workos-fga-check
+- name: FlagList
+  property_count: 3
+  slug: workos-flag-list
 - name: Flag
   property_count: 11
   slug: workos-flag
@@ -1705,7 +2156,13 @@ json_schemas:
   slug: workos-flaglist
 - name: GenerateLinkDto
   property_count: 6
+  slug: workos-generate-link-dto
+- name: GenerateLinkDto
+  property_count: 6
   slug: workos-generatelinkdto
+- name: GroupList
+  property_count: 3
+  slug: workos-group-list
 - name: Group
   property_count: 7
   slug: workos-group
@@ -1715,18 +2172,72 @@ json_schemas:
 - name: IntentOptions
   property_count: 2
   slug: workos-intentoptions
+- name: InviteItContactDto
+  property_count: 1
+  slug: workos-invite-it-contact-dto
+- name: IssuerTrustList
+  property_count: 3
+  slug: workos-issuer-trust-list
+- name: IssuerTrust
+  property_count: 8
+  slug: workos-issuer-trust
+- name: ItContactList
+  property_count: 3
+  slug: workos-it-contact-list
+- name: ItContact
+  property_count: 5
+  slug: workos-it-contact
+- name: JwksResponse
+  property_count: 1
+  slug: workos-jwks-response
 - name: JwksResponse
   property_count: 1
   slug: workos-jwksresponse
 - name: JwtTemplate
   property_count: 4
+  slug: workos-jwt-template
+- name: JwtTemplate
+  property_count: 4
   slug: workos-jwttemplate
+- name: LogoutUri
+  property_count: 6
+  slug: workos-logout-uri
+- name: MagicAuth
+  property_count: 8
+  slug: workos-magic-auth
 - name: MagicAuth
   property_count: 8
   slug: workos-magicauth
 - name: NewConnectApplicationSecret
   property_count: 7
+  slug: workos-new-connect-application-secret
+- name: NewConnectApplicationSecret
+  property_count: 7
   slug: workos-newconnectapplicationsecret
+- name: ObjectMetadata
+  property_count: 7
+  slug: workos-object-metadata
+- name: OrganizationApiKeyList
+  property_count: 3
+  slug: workos-organization-api-key-list
+- name: OrganizationApiKeyWithValue
+  property_count: 10
+  slug: workos-organization-api-key-with-value
+- name: OrganizationAuthorizedConnectApplicationList
+  property_count: 3
+  slug: workos-organization-authorized-connect-application-list
+- name: OrganizationConnectedAccountDto
+  property_count: 9
+  slug: workos-organization-connected-account-dto
+- name: OrganizationDomainStandAlone
+  property_count: 10
+  slug: workos-organization-domain-stand-alone
+- name: OrganizationDto
+  property_count: 6
+  slug: workos-organization-dto
+- name: OrganizationList
+  property_count: 3
+  slug: workos-organization-list
 - name: WorkOS Organization
   property_count: 8
   slug: workos-organization
@@ -1756,13 +2267,34 @@ json_schemas:
   slug: workos-paginationorder
 - name: PasswordReset
   property_count: 8
+  slug: workos-password-reset
+- name: PasswordReset
+  property_count: 8
   slug: workos-passwordreset
+- name: PortalLinkResponse
+  property_count: 1
+  slug: workos-portal-link-response
 - name: PortalLinkResponse
   property_count: 1
   slug: workos-portallinkresponse
 - name: Profile
   property_count: 15
   slug: workos-profile
+- name: ProtectedResourceList
+  property_count: 3
+  slug: workos-protected-resource-list
+- name: ProtectedResourcePermissionList
+  property_count: 3
+  slug: workos-protected-resource-permission-list
+- name: ProtectedResource
+  property_count: 7
+  slug: workos-protected-resource
+- name: RadarListEntryAlreadyPresentResponse
+  property_count: 1
+  slug: workos-radar-list-entry-already-present-response
+- name: RadarStandaloneResponse
+  property_count: 5
+  slug: workos-radar-standalone-response
 - name: RadarListEntryAlreadyPresentResponse
   property_count: 1
   slug: workos-radarlistentryalreadypresentresponse
@@ -1771,13 +2303,22 @@ json_schemas:
   slug: workos-radarstandaloneresponse
 - name: RedirectUri
   property_count: 6
+  slug: workos-redirect-uri
+- name: RedirectUri
+  property_count: 6
   slug: workos-redirecturi
 - name: RedirectUriDto
   property_count: 2
   slug: workos-redirecturidto
+- name: RekeyRequest
+  property_count: 2
+  slug: workos-rekey-request
 - name: RemoveRoleDto
   property_count: 1
   slug: workos-removeroledto
+- name: ResendUserlandUserInviteOptionsDto
+  property_count: 1
+  slug: workos-resend-userland-user-invite-options-dto
 - name: ResendUserlandUserInviteOptionsDto
   property_count: 1
   slug: workos-resenduserlanduserinviteoptionsdto
@@ -1801,7 +2342,19 @@ json_schemas:
   slug: workos-setrolepermissionsdto
 - name: SlimRole
   property_count: 1
+  slug: workos-slim-role
+- name: SlimRole
+  property_count: 1
   slug: workos-slimrole
+- name: SsoAuthorizeUrlResponse
+  property_count: 1
+  slug: workos-sso-authorize-url-response
+- name: SsoLogoutAuthorizeResponse
+  property_count: 2
+  slug: workos-sso-logout-authorize-response
+- name: SsoTokenResponse
+  property_count: 5
+  slug: workos-sso-token-response
 - name: SsoAuthorizeUrlResponse
   property_count: 1
   slug: workos-ssoauthorizeurlresponse
@@ -1814,9 +2367,39 @@ json_schemas:
 - name: SsoTokenResponse
   property_count: 5
   slug: workos-ssotokenresponse
+- name: Team
+  property_count: 7
+  slug: workos-team
+- name: TokenQueryDto
+  property_count: 4
+  slug: workos-token-query-dto
 - name: TokenQueryDto
   property_count: 4
   slug: workos-tokenquerydto
+- name: UpdateAuthorizationResourceDto
+  property_count: 2
+  slug: workos-update-authorization-resource-dto
+- name: UpdateGroupDto
+  property_count: 2
+  slug: workos-update-group-dto
+- name: UpdateJwtTemplateDto
+  property_count: 1
+  slug: workos-update-jwt-template-dto
+- name: UpdateOAuthApplicationDto
+  property_count: 4
+  slug: workos-update-oauth-application-dto
+- name: UpdateOrganizationDto
+  property_count: 7
+  slug: workos-update-organization-dto
+- name: UpdateUserlandUserDto
+  property_count: 7
+  slug: workos-update-userland-user-dto
+- name: UpdateUserlandUserOrganizationMembershipDto
+  property_count: 0
+  slug: workos-update-userland-user-organization-membership-dto
+- name: UpdateWebhookEndpointDto
+  property_count: 3
+  slug: workos-update-webhook-endpoint-dto
 - name: UpdateAuditLogsRetentionDto
   property_count: 1
   slug: workos-updateauditlogsretentiondto
@@ -1853,6 +2436,18 @@ json_schemas:
 - name: UpdateWebhookEndpointDto
   property_count: 3
   slug: workos-updatewebhookendpointdto
+- name: UserApiKeyList
+  property_count: 3
+  slug: workos-user-api-key-list
+- name: UserApiKeyWithValue
+  property_count: 10
+  slug: workos-user-api-key-with-value
+- name: UserManagementLoginRequest
+  property_count: 3
+  slug: workos-user-management-login-request
+- name: UserRoleAssignment
+  property_count: 7
+  slug: workos-user-role-assignment
 - name: WorkOS User
   property_count: 12
   slug: workos-user
@@ -1868,6 +2463,33 @@ json_schemas:
 - name: UserConsentOption
   property_count: 4
   slug: workos-userconsentoption
+- name: UserlandAuthenticateResponse
+  property_count: 8
+  slug: workos-userland-authenticate-response
+- name: UserlandRevokeSessionDto
+  property_count: 2
+  slug: workos-userland-revoke-session-dto
+- name: UserlandUserAuthenticationFactorEnrollResponse
+  property_count: 2
+  slug: workos-userland-user-authentication-factor-enroll-response
+- name: UserlandUserAuthenticationFactorList
+  property_count: 3
+  slug: workos-userland-user-authentication-factor-list
+- name: UserlandUserInvite
+  property_count: 15
+  slug: workos-userland-user-invite
+- name: UserlandUserList
+  property_count: 3
+  slug: workos-userland-user-list
+- name: UserlandUserOrganizationMembershipBaseList
+  property_count: 3
+  slug: workos-userland-user-organization-membership-base-list
+- name: UserlandUserOrganizationMembership
+  property_count: 12
+  slug: workos-userland-user-organization-membership
+- name: UserlandUser
+  property_count: 13
+  slug: workos-userland-user
 - name: UserlandAuthenticateResponse
   property_count: 8
   slug: workos-userlandauthenticateresponse
@@ -1915,7 +2537,16 @@ json_schemas:
   slug: workos-userroleassignmentlist
 - name: ValidateApiKeyDto
   property_count: 1
+  slug: workos-validate-api-key-dto
+- name: ValidateApiKeyDto
+  property_count: 1
   slug: workos-validateapikeydto
+- name: VaultKeyMetadataResponse
+  property_count: 0
+  slug: workos-vault-key-metadata-response
+- name: VaultKey
+  property_count: 11
+  slug: workos-vault-key
 - name: VaultByokKeyProvider
   property_count: 0
   slug: workos-vaultbyokkeyprovider
@@ -1925,15 +2556,33 @@ json_schemas:
 - name: VerifyEmailResponse
   property_count: 1
   slug: workos-verifyemailresponse
+- name: WaitlistEntry
+  property_count: 9
+  slug: workos-waitlist-entry
+- name: Waitlist
+  property_count: 4
+  slug: workos-waitlist
 - name: WaitlistUser
   property_count: 7
   slug: workos-waitlistuser
+- name: WebhookEndpointJson
+  property_count: 8
+  slug: workos-webhook-endpoint-json
+- name: WebhookEndpointList
+  property_count: 3
+  slug: workos-webhook-endpoint-list
 - name: WebhookEndpointJson
   property_count: 8
   slug: workos-webhookendpointjson
 - name: WebhookEndpointList
   property_count: 3
   slug: workos-webhookendpointlist
+- name: WidgetSessionTokenDto
+  property_count: 3
+  slug: workos-widget-session-token-dto
+- name: WidgetSessionTokenResponse
+  property_count: 1
+  slug: workos-widget-session-token-response
 - name: WidgetSessionTokenDto
   property_count: 3
   slug: workos-widgetsessiontokendto
@@ -1970,13 +2619,13 @@ modified: '2026-09-16'
 name: WorkOS
 nav: Providers
 network: true
-overview: 'WorkOS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Admin Portal API, API Keys API, Application.client Secrets API, and 38 more. Tagged areas include Authentication, Identity Provider, SSO, SAML, and OpenID Connect.
+overview: 'WorkOS publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Admin Portal API, API Keys API, Application.client Secrets API, and 54 more. Tagged areas include Authentication, Identity Provider, SSO, SAML, and OpenID Connect.
 
 
-  The WorkOS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The WorkOS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  WorkOS''s developer surface includes authentication, documentation, API reference, engineering blog, changelog, pricing, CLI, and 77 more developer resources.'
+  WorkOS''s developer surface includes CLI, getting-started guide, authentication, documentation, API reference, engineering blog, changelog, and 107 more developer resources.'
 plans:
 - name: WorkOS Plans Pricing
   plan_count: 8
@@ -1984,7 +2633,7 @@ plans:
 - name: WorkOS Price Estimates
   plan_count: 0
   slug: workos-price-estimates
-random_paper: 5
+random_paper: 37
 rate_limits:
 - limit_count: 15
   name: WorkOS Rate Limits
@@ -2014,69 +2663,71 @@ rules:
     warn: 6
   slug: workos-rules
 score:
-  band: strong
-  composite: 63.3
+  band: exemplar
+  composite: 78.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 35.6
       weight: 0.15
     - against: base
-      contribution: -0.69
+      contribution: -2.69
       facet: open_source
-      score: 52.0
+      score: 45.4
       weight: 0.1
     - against: peer mean
-      contribution: 3.18
+      contribution: 5.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 61.1
       weight: 0.1
-    base: 58.92
+    base: 72.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.27
+    uncapped: 78.05
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 76.5
+    artifact_dirs: 50
+    catalog_earned: 85.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 38.5
+    catalog_gap: 29.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 14.7
   facets:
-    access_clarity: 51.1
-    contract_governance: 13.6
-    contract_quality: 70.5
-    developer_ergonomics: 63.3
+    access_clarity: 85.1
+    contract_governance: 18.2
+    contract_quality: 81.4
+    developer_ergonomics: 70.3
     discoverability: 75.0
-    operational_transparency: 71.4
+    operational_transparency: 85.7
   open_source:
     applies: true
-    score: 52.0
-  previous_composite: 61.9
+    score: 45.4
+  previous_composite: 63.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 41
+      total: 57
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
-    score: 38.9
+    score: 61.1
 screenshot: https://apis.io/screenshots/workos/workos-2026-06-20T201614.png
 security:
 - kind: authentication

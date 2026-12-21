@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,20 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.5
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -137,7 +144,7 @@ common:
   url: finops/manhattan-associates-finops.yml
 - group: other
   href: https://artifacts.apis.io/manhattan-associates/capabilities/manhattan-associates-capability-edges.yml
-  title: ''
+  title: Manhattan Associates Business Capability Map
   type: CapabilityMap
   url: capabilities/manhattan-associates-capability-edges.yml
 - group: agent
@@ -203,19 +210,23 @@ common:
 - group: docs
   title: ''
   type: OpenAPI
-  url: https://artifacts.apis.io/manhattan-associates/openapi/manhattan-associates-omni-openapi.yml
+  url: https://raw.githubusercontent.com/api-evangelist/manhattan-associates/refs/heads/main/openapi/manhattan-associates-omni-openapi.yml
 - group: docs
   title: ''
   type: OpenAPI
-  url: https://artifacts.apis.io/manhattan-associates/openapi/manhattan-associates-wms-openapi.yml
+  url: https://raw.githubusercontent.com/api-evangelist/manhattan-associates/refs/heads/main/openapi/manhattan-associates-wms-openapi.yml
 - group: docs
   title: ''
   type: JSONSchema
-  url: https://artifacts.apis.io/manhattan-associates/json-schema/manhattan-associates-order-schema.json
+  url: https://raw.githubusercontent.com/api-evangelist/manhattan-associates/refs/heads/main/json-schema/manhattan-associates-order-schema.json
 - group: design
   title: ''
   type: JSONLDContext
-  url: https://artifacts.apis.io/manhattan-associates/json-ld/manhattan-associates-context.jsonld
+  url: https://raw.githubusercontent.com/api-evangelist/manhattan-associates/refs/heads/main/json-ld/manhattan-associates-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.manh.com/about-us/partners
 - group: commercial
   href: https://artifacts.apis.io/manhattan-associates/terms/manhattan-associates-terms-of-service.yml
   title: ''
@@ -355,18 +366,18 @@ modified: '2026-09-16'
 name: Manhattan Associates
 nav: Providers
 network: true
-overview: 'Manhattan Associates publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including manhattan-associates Inbound API, manhattan-associates Inventory API, manhattan-associates Orders API, and 6 more. Tagged areas include Logistics, Supply Chain, Platform, Software-as-a-Service, and Transportation.
+overview: 'Manhattan Associates publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including manhattan-associates Inbound API, manhattan-associates Inventory API, manhattan-associates Orders API, and 6 more. Tagged areas include Logistics, Supply Chain, Platform, Software-as-a-Service, and Transportation.
 
 
   The Manhattan Associates catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Manhattan Associates'' developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, support, and 19 more developer resources.'
+  Manhattan Associates'' developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, support, and 20 more developer resources.'
 plans:
 - name: Manhattan Associates Plans Pricing
   plan_count: 2
   slug: manhattan-associates-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 2
   name: Manhattan Associates Rate Limits
@@ -389,15 +400,15 @@ scopes:
   slug: manhattan-associates-scopes
   summary_line: 5 scopes · clientCredentials
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 40.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.26
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 30.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -405,9 +416,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.62
+    base: 39.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.91
+    uncapped: 40.85
   coverage:
     artifact_dirs: 24
     catalog_earned: 52.7
@@ -415,15 +426,15 @@ score:
     catalog_gap: 62.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.3
   facets:
     access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 61.8
-    developer_ergonomics: 40.5
+    contract_quality: 69.3
+    developer_ergonomics: 39.5
     discoverability: 58.9
     operational_transparency: 4.8
-  previous_composite: 38.2
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     contracts:
@@ -436,9 +447,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

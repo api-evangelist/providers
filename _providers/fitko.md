@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -334,7 +338,7 @@ plans:
 - name: FITKO Plans Pricing
   plan_count: 0
   slug: fitko-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: FITKO Rate Limits
@@ -359,14 +363,14 @@ scopes:
   summary_line: 4 scopes · clientCredentials
 score:
   band: developing
-  composite: 52.9
+  composite: 52.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.04
+      contribution: 3.87
       facet: regulatory
       mean: 13.3
-      score: 40.2
+      score: 39.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -376,7 +380,7 @@ score:
       weight: 0.1
     base: 49.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.87
+    uncapped: 52.71
   coverage:
     artifact_dirs: 26
     catalog_earned: 60.8
@@ -406,7 +410,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.1
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -422,9 +426,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -437,7 +441,7 @@ security:
 - kind: domain-security
   name: FITKO Domain Security
   slug: fitko-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: FITKO Vulnerability Disclosure
   slug: fitko-vulnerability-disclosure

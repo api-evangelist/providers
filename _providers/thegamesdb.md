@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: false
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-12-12'
+  score: 30.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -51,7 +55,7 @@ agentic_access:
   operation_count: 26
   slug: thegamesdb-agentic-access
   summary_line: 26 operations
-api_count: 3
+api_count: 2
 apis:
 - baseURL: https://api.thegamesdb.net
   baseurl_source: declared
@@ -93,7 +97,7 @@ apis:
   description: The Utility API from TheGamesDB, for utility.
   name: TheGamesDB Utility API
   slug: thegamesdb-utility-api
-artifact_total: 67
+artifact_total: 72
 collections:
 - collection_type: open
   name: TheGamesDB Developers API
@@ -296,6 +300,15 @@ integrations:
 - description: Game scraper tools using the API for artwork and metadata
   name: Skraper
 json_schemas:
+- name: APILimit
+  property_count: 3
+  slug: thegamesdb-apilimit
+- name: CountriesByID
+  property_count: 6
+  slug: thegamesdb-countries-by-id
+- name: CountriesList
+  property_count: 6
+  slug: thegamesdb-countries-list
 - name: Developers
   property_count: 5
   slug: thegamesdb-developers
@@ -341,6 +354,12 @@ json_schemas:
 - name: Publishers
   property_count: 5
   slug: thegamesdb-publishers
+- name: RegionsByID
+  property_count: 6
+  slug: thegamesdb-regions-by-id
+- name: RegionsList
+  property_count: 6
+  slug: thegamesdb-regions-list
 json_structures:
 - name: TheGamesDB Game Image Structure
   property_count: 5
@@ -376,7 +395,7 @@ modified: '2026-05-19'
 name: TheGamesDB
 nav: Providers
 network: true
-overview: 'TheGamesDB publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Developers API, Games API, Genres API, and 5 more. Tagged areas include Database, Gaming, Video Games, Metadata, and Artwork.
+overview: 'TheGamesDB publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Developers API, Games API, Genres API, and 5 more. Tagged areas include Database, Gaming, Video Games, Metadata, and Artwork.
 
 
   The TheGamesDB catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -387,7 +406,7 @@ plans:
 - name: TheGamesDB Plans Pricing
   plan_count: 3
   slug: thegamesdb-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: TheGamesDB Rate Limits
@@ -430,34 +449,34 @@ rules:
   slug: thegamesdb-spectral-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 36.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
-    base: 37.28
+    base: 36.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.64
+    uncapped: 36.04
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 70.0
+    artifact_dirs: 28
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 45.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: -0.6
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
-    contract_quality: 63.0
+    contract_quality: 61.8
     developer_ergonomics: 32.6
-    discoverability: 62.5
+    discoverability: 57.1
     operational_transparency: 11.9
-  previous_composite: 32.5
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -472,9 +491,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

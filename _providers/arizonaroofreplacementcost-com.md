@@ -37,7 +37,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/arizonaroofreplacementcost-com/capabilities/arizonaroofreplacementcost-com-capability-edges.yml
-  title: ''
+  title: Arizona Roof Replacement Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/arizonaroofreplacementcost-com-capability-edges.yml
 - group: agent
@@ -187,7 +187,7 @@ plans:
 - name: Arizona Roof Replacement Cost Plans Pricing
   plan_count: 0
   slug: arizonaroofreplacementcost-com-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Arizona Roof Replacement Cost Rate Limits

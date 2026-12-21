@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 45.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 3
@@ -631,7 +635,7 @@ common:
   url: packages/appmixer-packages.yml
 - group: other
   href: https://artifacts.apis.io/appmixer/capabilities/appmixer-capability-edges.yml
-  title: ''
+  title: Appmixer Business Capability Map
   type: CapabilityMap
   url: capabilities/appmixer-capability-edges.yml
 - group: commercial
@@ -670,37 +674,37 @@ common:
   url: https://www.postman.com/kinlaneapi/appmixer/overview
 - group: design
   href: https://artifacts.apis.io/appmixer/arazzo/appmixer-authenticate-and-list-flows-workflow.yml
-  title: ''
+  title: Appmixer Authenticate and List Flows
   type: Arazzo
   url: arazzo/appmixer-authenticate-and-list-flows-workflow.yml
 - group: design
   href: https://artifacts.apis.io/appmixer/arazzo/appmixer-clone-flow-workflow.yml
-  title: ''
+  title: Appmixer Clone an Existing Flow
   type: Arazzo
   url: arazzo/appmixer-clone-flow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/appmixer/arazzo/appmixer-create-and-start-flow-workflow.yml
-  title: ''
+  title: Appmixer Create and Start a Flow
   type: Arazzo
   url: arazzo/appmixer-create-and-start-flow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/appmixer/arazzo/appmixer-disconnect-invalid-account-workflow.yml
-  title: ''
+  title: Appmixer Disconnect an Invalid Account
   type: Arazzo
   url: arazzo/appmixer-disconnect-invalid-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/appmixer/arazzo/appmixer-onboard-user-and-create-flow-workflow.yml
-  title: ''
+  title: Appmixer Onboard a User and Create Their First Flow
   type: Arazzo
   url: arazzo/appmixer-onboard-user-and-create-flow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/appmixer/arazzo/appmixer-stop-and-delete-flow-workflow.yml
-  title: ''
+  title: Appmixer Decommission a Flow
   type: Arazzo
   url: arazzo/appmixer-stop-and-delete-flow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/appmixer/arazzo/appmixer-update-running-flow-workflow.yml
-  title: ''
+  title: Appmixer Update a Flow Safely by Stage
   type: Arazzo
   url: arazzo/appmixer-update-running-flow-workflow.yml
 - group: build
@@ -712,67 +716,67 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/appmixer
 - group: company
-  title: ''
+  title: 'Appmixer: Low-Code Platform to Ship AI-Powered Automation'
   type: Website
   url: ''
 - group: company
-  title: ''
+  title: 'Appmixer: Low-Code Platform to Ship AI-Powered Automation'
   type: Website
   url: https://www.appmixer.com/
 - group: docs
-  title: ''
+  title: Introduction | Appmixer Docs Site
   type: Documentation
   url: https://docs.appmixer.com/
 - group: auth
-  title: ''
+  title: Authentication | Appmixer Docs Site
   type: Authentication
   url: https://docs.appmixer.com/api/authentication
 - group: start
-  title: ''
+  title: Get Started | Appmixer Docs Site
   type: GettingStarted
   url: https://docs.appmixer.com/kb
 - group: operate
-  title: ''
+  title: Changelog | Appmixer Docs Site
   type: ChangeLog
   url: https://docs.appmixer.com/changelog
 - group: build
-  title: ''
+  title: Embed into Your Application | Appmixer Docs Site
   type: SDKs
   url: https://docs.appmixer.com/6.0/6.1/getting-started/embed
 - group: build
-  title: ''
+  title: Getting Started | Appmixer Docs Site
   type: CLI
   url: https://docs.appmixer.com/appmixer-cli/appmixer-cli
 - group: company
-  title: ''
+  title: 'Blog: All About the Future of SaaS Integrations'
   type: Blog
   url: https://www.appmixer.com/blog
 - group: other
-  title: ''
+  title: 'PM Talks by Appmixer: Discussions With Product Management Heroes'
   type: Podcast
   url: https://www.appmixer.com/podcast
 - group: other
-  title: ''
+  title: 'Ebooks: Resources to Help You Succeed with Integrations'
   type: eBooks
   url: https://www.appmixer.com/e-books
 - group: other
-  title: ''
+  title: 'Customer Stories: Get Inspired by Companies Like Yours'
   type: Customers
   url: https://www.appmixer.com/customer-stories
 - group: commercial
-  title: ''
+  title: 'Pricing: Hosted & Self-Hosted Plans'
   type: Pricing
   url: https://www.appmixer.com/pricing
 - group: auth
-  title: ''
+  title: Integration Platform for Cybersecurity Companies
   type: Security
   url: https://www.appmixer.com/solutions-pages/cybersecurity
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.appmixer.com/privacy-policy
 - group: commercial
-  title: ''
+  title: Terms and Conditions
   type: TermsOfService
   url: https://www.appmixer.com/terms-and-conditions
 - group: agent
@@ -800,7 +804,7 @@ common:
   type: DataLicense
   url: data-license/appmixer-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/appmixer-ai/appmixer-skills
 coverage:
@@ -1359,7 +1363,7 @@ plans:
 - name: Appmixer Price Estimates
   plan_count: 0
   slug: appmixer-price-estimates
-random_paper: 2
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Appmixer Rate Limits
@@ -1402,14 +1406,14 @@ rules:
   slug: appmixer-spectral-rules
 score:
   band: strong
-  composite: 63.6
+  composite: 63.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.54
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 25.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1419,7 +1423,7 @@ score:
       weight: 0.1
     base: 61.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.59
+    uncapped: 63.72
   coverage:
     artifact_dirs: 44
     catalog_earned: 71.0
@@ -1427,7 +1431,7 @@ score:
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.1
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
@@ -1435,7 +1439,7 @@ score:
     developer_ergonomics: 58.6
     discoverability: 58.3
     operational_transparency: 35.7
-  previous_composite: 60.9
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1451,9 +1455,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

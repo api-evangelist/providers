@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/cyberinsurancecost-co-uk/capabilities/cyberinsurancecost-co-uk-capability-edges.yml
-  title: ''
+  title: Cyber Insurance Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/cyberinsurancecost-co-uk-capability-edges.yml
 - group: agent
@@ -159,7 +159,7 @@ overview: 'Cyber Insurance Cost publishes 1 API contract, indexed on the [APIs.i
 
 
   Cyber Insurance Cost''s developer surface includes authentication, support, engineering blog, and 20 more developer resources.'
-random_paper: 2
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 89

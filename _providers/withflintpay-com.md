@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 59.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 448
   human_in_the_loop: 14
@@ -475,6 +479,11 @@ asyncapis:
   name: Withflintpay Com Webhooks
   slug: withflintpay-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/withflintpay-com/capabilities/withflintpay-com-capability-edges.yml
+  title: Flint Pay Business Capability Map
+  type: CapabilityMap
+  url: capabilities/withflintpay-com-capability-edges.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -647,8 +656,8 @@ overview: 'Flint Pay publishes 1 API contract, indexed on the [APIs.io](https://
   The Flint Pay catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Flint Pay''s developer surface includes getting-started guide, authentication, support, signup flow, changelog, documentation, API reference, and 24 more developer resources.'
-random_paper: 27
+  Flint Pay''s developer surface includes getting-started guide, authentication, support, signup flow, changelog, documentation, API reference, and 25 more developer resources.'
+random_paper: 39
 rate_limits:
 - limit_count: 21
   name: Flint Pay Rate Limits
@@ -672,10 +681,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.43
+      contribution: 2.46
       facet: regulatory
       mean: 19.5
-      score: 35.7
+      score: 35.9
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -685,14 +694,15 @@ score:
       weight: 0.1
     base: 56.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.88
+    uncapped: 62.91
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -706,6 +716,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -720,9 +731,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 50.0

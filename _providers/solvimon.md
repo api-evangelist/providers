@@ -20,33 +20,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: documented
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.7
-  scored_at: '2026-12-12'
+  score: 63.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 268
   human_in_the_loop: 4
@@ -566,6 +570,32 @@ apis:
   baseurl_source: declared
   description: The payments API from Solvimon — 8 operation(s) for payments.
   name: Solvimon Payments API
+  phrasing_intents:
+  - id: getPayments
+    intent: List payments
+    question: Which payments have I collected so far?
+  - id: postPayments
+    intent: Record a payment
+    question: How do I record a payment that was received outside my system?
+  - id: getPaymentsByResourceId
+    intent: Get a payment by ID
+    question: What is the status of a specific payment?
+  - id: postPaymentsByResourceIdRefund
+    intent: Refund a payment
+    question: How do I refund a payment that was recorded by mistake?
+  - id: postPaymentsByResourceIdReverse
+    intent: Reverse a payment
+    question: Can I undo a payment by reversing it?
+  - id: postPaymentsAuthorize
+    intent: Authorize a payment
+    question: How do I pre-authorize a payment through a payment acceptor?
+  - id: postPaymentsVerifyDetails
+    intent: Verify payment details
+    question: Can I verify payment details with a gateway before finalizing a payment?
+  - id: getPaymentRequests
+    intent: List payment requests
+    question: Which payment requests are still pending for a customer?
+  phrasing_ops: 9
   slug: solvimon-payments-api
 - baseURL: https://api.solvimon.com
   baseurl_source: declared
@@ -1319,6 +1349,32 @@ apis:
   baseurl_source: declared
   description: The Payment Schedules API from Solvimon — 6 operation(s) for payment schedules.
   name: Solvimon Payment Schedules API
+  phrasing_intents:
+  - id: getPaymentSchedules
+    intent: List payment schedules
+    question: Which customers have scheduled payments set up?
+  - id: postPaymentSchedules
+    intent: Create a payment schedule
+    question: How do I set up a new payment schedule for a customer?
+  - id: postPaymentSchedulesInit
+    intent: Initialize resources for a payment schedule
+    question: How do I initialize the customer, payment method and schedule in one step?
+  - id: getPaymentSchedulesByResourceIdOrReference
+    intent: Get a payment schedule by ID or reference
+    question: What are the details of one specific payment schedule?
+  - id: patchPaymentSchedulesByResourceIdOrReference
+    intent: Update a payment schedule
+    question: Can I change the payment method on an existing payment schedule?
+  - id: postPaymentSchedulesByResourceIdOrReferenceCancel
+    intent: Cancel a payment schedule
+    question: How do I stop a payment schedule so no further payments are collected?
+  - id: postPaymentSchedulesByResourceIdOrReferencePause
+    intent: Pause a payment schedule
+    question: Can I put a payment schedule on hold temporarily?
+  - id: postPaymentSchedulesByResourceIdOrReferenceActivate
+    intent: Activate a payment schedule
+    question: How do I restart a payment schedule that was paused?
+  phrasing_ops: 8
   slug: solvimon-payment-schedules-api
 - baseURL: https://api.solvimon.com
   baseurl_source: declared
@@ -1785,7 +1841,7 @@ common:
   url: plans/solvimon-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/solvimon/capabilities/solvimon-capability-edges.yml
-  title: ''
+  title: Solvimon Business Capability Map
   type: CapabilityMap
   url: capabilities/solvimon-capability-edges.yml
 - group: other
@@ -1967,7 +2023,7 @@ common:
   type: Eligibility
   url: eligibility/solvimon-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/solvimon/solvimon-claude-plugin
 created: '2026-07-17'
@@ -2004,7 +2060,7 @@ plans:
 - name: Solvimon Price Estimates
   plan_count: 0
   slug: solvimon-price-estimates
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Solvimon Rate Limits
@@ -2024,24 +2080,24 @@ rules:
   slug: solvimon-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.28
+      contribution: 0.43
       facet: regulatory
       mean: 19.5
-      score: 21.4
+      score: 22.4
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 57.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.2
+    uncapped: 60.57
   coverage:
     artifact_dirs: 40
     catalog_earned: 59.5
@@ -2049,7 +2105,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.6
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
@@ -2057,7 +2113,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 80.0
     operational_transparency: 26.2
-  previous_composite: 63.5
+  previous_composite: 63.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2073,13 +2129,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/solvimon/solvimon-2026-08-17T082000.png
 security:
 - kind: authentication

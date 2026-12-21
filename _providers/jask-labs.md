@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Sumo Logic
   type: ParentCompany
   url: https://apis.io/providers/sumo-logic/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Jask Labs
 nav: Providers
 network: true
 overview: Jask Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Security Operations, and SIEM.
-random_paper: 20
+random_paper: 8
 slug: jask-labs
 tags:
 - Company

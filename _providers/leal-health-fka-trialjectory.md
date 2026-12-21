@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Private platform API host backing the Leal Health patient-matching web application and the Patient Match Optimizer dashboard. Verified live on 2026-07-19: the root path returns HTTP 200 with a {"succe'
@@ -143,21 +147,21 @@ overview: 'Leal Health (fka TrialJectory) is listed with 1 API on the [APIs.io](
 
 
   Leal Health (fka TrialJectory)''s developer surface includes signup flow, support, FAQ, and 15 more developer resources.'
-random_paper: 21
+random_paper: 33
 score:
   band: emerging
   composite: 17.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.31
       facet: regulatory
       mean: 12.1
-      score: 9.6
+      score: 10.0
       weight: 0.15
     base: 17.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.25
+    uncapped: 17.31
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -185,9 +189,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-12-12'
+  score: 51.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,6 +60,9 @@ agentic_access:
   summary_line: 9 operations
 api_count: 2
 apis:
+- description: This is the documentation of DBnomics Web API. Each endpoint is listed below.
+  name: DBnomics API
+  slug: dbnomics-api
 - baseURL: https://api.db.nomics.world/v22
   baseurl_source: declared
   conformant_ops: 1
@@ -84,7 +91,7 @@ apis:
   description: Statistical agencies, central banks, and institutions aggregated by DBnomics.
   name: DBnomics Providers API
   slug: dbnomics-providers-api
-artifact_total: 22
+artifact_total: 23
 collections:
 - collection_type: open
   name: DBnomics Datasets API
@@ -236,7 +243,7 @@ modified: '2026-07-11'
 name: DBnomics
 nav: Providers
 network: true
-overview: 'DBnomics publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Search API, Series API, Last Updates API, and 2 more. Tagged areas include Economic Indicators, Macroeconomics, Open Data, Statistics, and Time Series.
+overview: 'DBnomics publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Search API, Series API, Last Updates API, and 3 more. Tagged areas include Economic Indicators, Macroeconomics, Open Data, Statistics, and Time Series.
 
 
   The DBnomics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -267,18 +274,18 @@ rules:
   slug: dbnomics-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.3
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 11.3
       weight: 0.15
-    base: 33.4
+    base: 34.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.03
+    uncapped: 33.83
   coverage:
     artifact_dirs: 27
     catalog_earned: 67.8
@@ -286,15 +293,15 @@ score:
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.0
+  delta: 0.8
   facets:
     access_clarity: 4.3
     contract_governance: 22.0
-    contract_quality: 65.5
+    contract_quality: 68.4
     developer_ergonomics: 23.3
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 26.0
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,10 +316,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

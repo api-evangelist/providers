@@ -15,6 +15,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -31,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-12-12'
+  score: 39.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 155
   human_in_the_loop: 1
@@ -471,6 +476,11 @@ collections:
   name: Иерархия Аккаунтов Access XDelivery API
   slug: open-avito-xdelivery-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/avito/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/avito/rules/avito-rules.yml
   title: ''
@@ -507,7 +517,7 @@ common:
   url: https://www.avito.ru/blog/
 - group: other
   href: https://artifacts.apis.io/avito/capabilities/avito-capability-edges.yml
-  title: ''
+  title: Avito Business Capability Map
   type: CapabilityMap
   url: capabilities/avito-capability-edges.yml
 - group: auth
@@ -619,7 +629,7 @@ common:
   url: mcp/avito-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/avito/well-known/avito-well-known.yml
-  title: ''
+  title: Publish listings via Avito Autoload feed
   type: WellKnown
   url: well-known/avito-well-known.yml
 - group: other
@@ -752,6 +762,14 @@ common:
   title: ''
   type: Webhooks
   url: openapi/_original/avito-messenger-openapi.json
+coverage:
+  checked: '2026-12-12'
+  detail: Developer portal pages return IP-restricted HTML and block access to OpenAPI files.
+  evidence:
+  - status: 200
+    url: https://developers.avito.ru/about-api
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Avito is Russia's largest online classifieds platform (avito.ru), founded in 2007, where individuals and businesses buy and sell across goods, vehicles, real estate, jobs and services. For business sellers and integrators Avito publishes a public Developer Portal (developers.avito.ru) exposing 25 OpenAPI 3.0.0 REST APIs on api.avito.ru covering item/listing management, autoload feed ingestion, the buyer-seller messenger, delivery, order and stock management, ratings and reviews, advertising and CPA/promotion campaigns, short-term rental, jobs (Avito.Rabota), and Autoteka vehicle history. All APIs use OAuth 2.0 (authorization_code for acting on behalf of users, client_credentials for a business's own account) with scoped access and per-minute rate limiting.
 image: https://m.avito.ru/icons/open-graph-default.svg
@@ -1288,8 +1306,8 @@ overview: 'Avito publishes 25 API contracts, indexed on the [APIs.io](https://ap
   The Avito catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Avito''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, changelog, support, and 52 more developer resources.'
-random_paper: 15
+  Avito''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, changelog, support, and 53 more developer resources.'
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Avito Rate Limits
@@ -1314,37 +1332,37 @@ scopes:
   summary_line: 26 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 55.9
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
-    base: 49.65
+    base: 51.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.94
+    uncapped: 54.7
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 67.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.7
+  delta: -1.2
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 70.0
-    developer_ergonomics: 55.8
+    contract_quality: 70.7
+    developer_ergonomics: 62.1
     discoverability: 78.6
     operational_transparency: 38.1
   jurisdiction:
@@ -1361,7 +1379,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.2
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1371,19 +1389,19 @@ score:
       marker_coverage: 0.0
       total: 51
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/avito/avito-2026-07-25T201949.png
 security:
 - kind: authentication

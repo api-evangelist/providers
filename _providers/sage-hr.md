@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -355,7 +359,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/sage-hr/capabilities/sage-hr-capability-edges.yml
-  title: ''
+  title: Sage HR Business Capability Map
   type: CapabilityMap
   url: capabilities/sage-hr-capability-edges.yml
 - group: company
@@ -383,54 +387,58 @@ common:
   type: Authentication
   url: authentication/sage-hr-authentication.yml
 - group: start
-  title: ''
+  title: Sage HR Home
   type: Portal
   url: https://sage.hr/
 - group: start
-  title: ''
+  title: Sage HR on Sage.com
   type: Portal
   url: https://www.sage.com/en-gb/sage-business-cloud/hr/
 - group: docs
-  title: ''
+  title: Sage HR API Reference
   type: Documentation
   url: https://apidoc.sage.hr/
 - group: docs
-  title: ''
+  title: How does Sage HR API work?
   type: Documentation
   url: https://support.sage.hr/en/articles/3246469-how-does-cakehr-api-work
 - group: operate
-  title: ''
+  title: Sage HR Support
   type: Support
   url: https://support.sage.hr/
 - group: commercial
-  title: ''
+  title: Sage HR Pricing
   type: Pricing
   url: https://sage.hr/pricing/
+- group: build
+  title: Sage HR Integrations
+  type: Integrations
+  url: https://sage.hr/integrations/
 - group: company
-  title: ''
+  title: Sage HR on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/sage-hr/
 - group: company
-  title: ''
+  title: Sage HR on X
   type: Twitter
   url: https://twitter.com/sagehr
 - group: build
-  title: ''
+  title: Sage on GitHub
   type: GitHub
   url: https://github.com/Sage
 - group: commercial
   href: https://artifacts.apis.io/sage-hr/plans/sage-hr-plans-pricing.yml
-  title: ''
+  title: Plans
   type: Plans
   url: plans/sage-hr-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/sage-hr/rate-limits/sage-hr-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/sage-hr-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/sage-hr/finops/sage-hr-finops.yml
-  title: ''
+  title: FinOps
   type: FinOps
   url: finops/sage-hr-finops.yml
 created: '2026-05-25'
@@ -464,12 +472,12 @@ overview: 'Sage HR publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Sage HR catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Sage HR''s developer surface includes authentication, developer portal, documentation, support, pricing, GitHub presence, and 12 more developer resources.'
+  Sage HR''s developer surface includes authentication, developer portal, documentation, support, pricing, GitHub presence, and 13 more developer resources.'
 plans:
 - name: Sage HR Plans Pricing
   plan_count: 6
   slug: sage-hr-plans-pricing
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 2
   name: Sage HR Rate Limits
@@ -488,14 +496,14 @@ rules:
   slug: sage-hr-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.3
+  composite: 35.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.55
+      contribution: 0.7
       facet: regulatory
       mean: 18.8
-      score: 22.5
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -505,7 +513,7 @@ score:
       weight: 0.1
     base: 34.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.3
+    uncapped: 35.45
   coverage:
     artifact_dirs: 17
     catalog_earned: 50.7
@@ -513,7 +521,7 @@ score:
     catalog_gap: 64.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 21.3
     contract_governance: 9.8
@@ -521,7 +529,7 @@ score:
     developer_ergonomics: 34.9
     discoverability: 51.8
     operational_transparency: 19.0
-  previous_composite: 35.5
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     contracts:
@@ -534,9 +542,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

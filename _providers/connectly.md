@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -211,11 +215,11 @@ common:
   type: DataLicense
   url: data-license/connectly-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.connectly.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.connectly.ai/.well-known/skills/index.json
 coverage:
@@ -277,7 +281,7 @@ plans:
 - name: Connectly Plans Pricing
   plan_count: 1
   slug: connectly-plans-pricing
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -293,14 +297,14 @@ rules:
   slug: connectly-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 43.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.16
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -310,7 +314,7 @@ score:
       weight: 0.1
     base: 42.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.17
+    uncapped: 43.32
   coverage:
     artifact_dirs: 30
     catalog_earned: 70.8
@@ -326,7 +330,7 @@ score:
     developer_ergonomics: 50.5
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 43.1
+  previous_composite: 43.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -345,9 +349,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -361,7 +365,7 @@ security:
 - kind: domain-security
   name: Connectly Domain Security
   slug: connectly-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: connectly
 tags:
 - Artificial Intelligence

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -150,7 +154,7 @@ common:
   url: vendors/handy-vendors.yml
 - group: other
   href: https://artifacts.apis.io/handy/capabilities/handy-capability-edges.yml
-  title: ''
+  title: handy Business Capability Map
   type: CapabilityMap
   url: capabilities/handy-capability-edges.yml
 - group: agent
@@ -284,14 +288,6 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/handy-eligibility.yml
-coverage:
-  checked: '2026-12-09'
-  detail: Provider documentation at https://partners.services.handy.com/docs/orders_api offers HTML only and no machine‑readable OpenAPI/AsyncAPI/GraphQL spec.
-  evidence:
-  - status: 200
-    url: https://partners.services.handy.com/docs/orders_api
-  reason: no-machine-readable-spec
-  state: unreadable
 created: '2026-07-17'
 description: 'Handy is a home-services marketplace, now part of Angi (ANGI Homeservices), that connects customers with pre-screened independent professionals for house cleaning, handyman work, furniture assembly, and in-home installations. Handy''s Partner API lets retailers offer fixed-price installation and service bookings at eCommerce or in-store checkout: partners create and manage orders, products, and line items, retrieve bookings and their assigned providers, and receive booking-lifecycle webhooks. Requests are authenticated with a custom RSA-SHA256 signed-request scheme.'
 image: https://www.handy.com/favicon.ico
@@ -334,7 +330,7 @@ overview: 'Handy publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Handy''s developer surface includes documentation, API reference, support, authentication, sandbox, and 29 more developer resources.'
-random_paper: 0
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -350,14 +346,14 @@ rules:
   slug: handy-rules
 score:
   band: developing
-  composite: 48.7
+  composite: 48.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -367,7 +363,7 @@ score:
       weight: 0.1
     base: 46.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.74
+    uncapped: 48.82
   coverage:
     artifact_dirs: 37
     catalog_earned: 62.8
@@ -375,7 +371,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: 0.1
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
@@ -383,7 +379,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 16.7
-  previous_composite: 45.2
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -399,9 +395,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

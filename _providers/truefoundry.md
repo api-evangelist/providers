@@ -16,12 +16,13 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -32,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
-    well_known_catalog: false
+    unattended_agent_grants: served
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-12-12'
+  score: 39.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -164,7 +169,7 @@ apis:
     question: How do I rank a list of documents by how relevant they are to a search?
   phrasing_ops: 1
   slug: truefoundry-rerank-api
-- baseURL: https://gateway.truefoundry.ai
+- baseURL: https://app.truefoundry.com/api/llm
   baseurl_source: declared
   description: Chat completion operations for LLM conversation
   name: TrueFoundry Chat Completions API
@@ -174,7 +179,7 @@ apis:
     question: How do I send a chat message to a model through TrueFoundry?
   phrasing_ops: 1
   slug: truefoundry-chat-completions-api
-artifact_total: 67
+artifact_total: 68
 collections:
 - collection_type: postman
   name: TrueFoundry AI Gateway Audio API
@@ -234,6 +239,133 @@ collections:
   name: TrueFoundry AI Gateway Audio Rerank API
   slug: open-truefoundry-rerank-api
 common:
+- group: design
+  href: https://artifacts.apis.io/truefoundry/rules/truefoundry-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/truefoundry-rules.yml
+- group: design
+  href: https://artifacts.apis.io/truefoundry/rules/truefoundry-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/truefoundry-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/truefoundry/json-ld/truefoundry-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/truefoundry-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/truefoundry/vocabulary/truefoundry-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/truefoundry-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/truefoundry/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/truefoundry/data-model/truefoundry-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/truefoundry-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.truefoundry.com/security
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://changelogs.truefoundry.com/announcements/deprecation-of-common-tools-v0-135-0/
+- group: design
+  href: https://artifacts.apis.io/truefoundry/lifecycle/truefoundry-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/truefoundry-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/truefoundry/errors/truefoundry-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/truefoundry-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/truefoundry/conformance/truefoundry-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/truefoundry-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/truefoundry/overlays/truefoundry-audio-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/truefoundry-audio-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/truefoundry/llms/truefoundry-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/truefoundry-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/truefoundry/well-known/truefoundry-truefoundry-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/truefoundry-truefoundry-security.txt
+- group: auth
+  href: https://artifacts.apis.io/truefoundry/well-known/truefoundry-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/truefoundry-security.txt
+- group: agent
+  href: https://artifacts.apis.io/truefoundry/well-known/truefoundry-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/truefoundry-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/truefoundry/hosts/truefoundry-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/truefoundry-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/truefoundry/integrations/truefoundry-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/truefoundry-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/truefoundry/vendors/truefoundry-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/truefoundry-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/truefoundry/packages/truefoundry-packages.yml
+  title: ''
+  type: Packages
+  url: packages/truefoundry-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.truefoundry.com/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.truefoundry.com/security
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.truefoundry.com/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.truefoundry.com/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://www.truefoundry.com/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.truefoundry.com/docs/api-reference/image/edit-images
+- group: auth
+  href: https://artifacts.apis.io/truefoundry/security/truefoundry-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/truefoundry-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/truefoundry/plans/truefoundry-plans-pricing.yml
   title: ''
@@ -251,7 +383,7 @@ common:
   url: finops/truefoundry-finops.yml
 - group: other
   href: https://artifacts.apis.io/truefoundry/capabilities/truefoundry-capability-edges.yml
-  title: ''
+  title: TrueFoundry Business Capability Map
   type: CapabilityMap
   url: capabilities/truefoundry-capability-edges.yml
 - group: operate
@@ -272,7 +404,7 @@ common:
   url: https://www.postman.com/kinlaneapi/truefoundry/overview
 - group: other
   href: https://artifacts.apis.io/truefoundry/a2a/truefoundry-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/truefoundry-a2a.yml
 - group: agent
@@ -344,11 +476,11 @@ common:
   type: Signup
   url: https://app.truefoundry.com/signup
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/truefoundry/mcp-servers
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/truefoundry/skills
 - group: operate
@@ -356,33 +488,41 @@ common:
   type: Support
   url: https://www.truefoundry.com/book-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/truefoundry/tfy-ai-gateway-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/truefoundry/tfy-hermes-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/truefoundry/tfy-local-ai-setup
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.truefoundry.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.truefoundry.com/.well-known/skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://truefoundry.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://truefoundry.com/.well-known/skills/index.json
+coverage:
+  checked: '2026-12-12'
+  detail: Documentation pages are served as HTML with no machine‑readable OpenAPI spec discovered.
+  evidence:
+  - status: 200
+    url: https://www.truefoundry.com/docs/api-reference/image/edit-images
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-16'
 description: TrueFoundry is a Kubernetes-native enterprise AI platform for deploying and managing agentic AI workloads. It provides an AI Gateway, MCP Gateway, model serving, fine-tuning, and a full MLOps platform that works across on-premises, VPC, hybrid, or public cloud environments.
 examples:
@@ -459,7 +599,7 @@ overview: 'TrueFoundry publishes 1 API contract, indexed on the [APIs.io](https:
   The TrueFoundry catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TrueFoundry''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, changelog, signup flow, and 28 more developer resources.'
+  TrueFoundry''s developer surface includes API reference, authentication, documentation, getting-started guide, pricing, engineering blog, changelog, and 55 more developer resources.'
 plans:
 - name: TrueFoundry Plans Pricing
   plan_count: 3
@@ -467,7 +607,7 @@ plans:
 - name: TrueFoundry Price Estimates
   plan_count: 0
   slug: truefoundry-price-estimates
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 6
   name: TrueFoundry Rate Limits
@@ -497,15 +637,15 @@ rules:
     warn: 4
   slug: truefoundry-rules
 score:
-  band: developing
-  composite: 52.9
+  band: strong
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -513,41 +653,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.51
+    base: 63.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.9
+    uncapped: 65.98
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 42
     catalog_earned: 77.4
     catalog_earned_first_party: 12.0
     catalog_gap: 37.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 13.1
   facets:
-    access_clarity: 57.4
-    contract_governance: 27.3
+    access_clarity: 80.9
+    contract_governance: 45.5
     contract_quality: 64.0
-    developer_ergonomics: 60.9
-    discoverability: 71.7
-    operational_transparency: 26.2
-  previous_composite: 53.2
+    developer_ergonomics: 56.4
+    discoverability: 85.0
+    operational_transparency: 47.6
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -561,6 +710,10 @@ security:
   name: TrueFoundry Domain Security
   slug: truefoundry-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: TrueFoundry Vulnerability Disclosure
+  slug: truefoundry-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: TrueFoundry Trust Center
   slug: truefoundry-trust-center

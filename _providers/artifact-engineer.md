@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://app.artifact.engineer/api/v1
@@ -53,6 +57,11 @@ apis:
   slug: artifact-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/artifact-engineer/capabilities/artifact-engineer-capability-edges.yml
+  title: Artifact Business Capability Map
+  type: CapabilityMap
+  url: capabilities/artifact-engineer-capability-edges.yml
 - group: operate
   title: ''
   type: Roadmap
@@ -196,12 +205,12 @@ overview: 'Artifact is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Artifact catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Artifact''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, YouTube channel, and 19 more developer resources.'
+  Artifact''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, YouTube channel, and 20 more developer resources.'
 plans:
 - name: Artifact Plans Pricing
   plan_count: 0
   slug: artifact-engineer-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Artifact Rate Limits
@@ -221,25 +230,26 @@ rules:
   slug: artifact-engineer-rules
 score:
   band: emerging
-  composite: 26.0
+  composite: 26.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 26.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.04
+    uncapped: 26.28
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
@@ -247,6 +257,7 @@ score:
     developer_ergonomics: 43.6
     discoverability: 66.1
     operational_transparency: 4.8
+  previous_composite: 26.0
   provenance:
     conformance: derived
     contracts:
@@ -261,9 +272,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

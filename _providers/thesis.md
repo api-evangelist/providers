@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -133,21 +137,21 @@ overview: 'Thesis is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Thesis'' developer surface includes engineering blog, signup flow, and 14 more developer resources.'
-random_paper: 12
+random_paper: 16
 score:
   band: emerging
   composite: 18.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.16
+      contribution: 0.21
       facet: regulatory
       mean: 12.1
-      score: 13.2
+      score: 13.5
       weight: 0.15
     base: 18.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.69
+    uncapped: 18.73
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -168,12 +172,16 @@ score:
     conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

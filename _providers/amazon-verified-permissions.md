@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -59,171 +63,347 @@ apis:
   baseurl_source: declared
   description: The BatchGetPolicy API from Amazon Verified Permissions — 1 operation(s) for batchgetpolicy.
   name: Amazon Verified Permissions BatchGetPolicy API
+  phrasing_intents:
+  - id: BatchGetPolicy
+    intent: Look up several policies at once
+    question: How do I fetch information about a batch of policies in one call?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-batchgetpolicy-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The BatchIsAuthorized API from Amazon Verified Permissions — 1 operation(s) for batchisauthorized.
   name: Amazon Verified Permissions BatchIsAuthorized API
+  phrasing_intents:
+  - id: BatchIsAuthorized
+    intent: Evaluate authorization for several requests at once
+    question: How do I check whether a principal is allowed to perform several actions on a resource in one call?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-batchisauthorized-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The BatchIsAuthorizedWithToken API from Amazon Verified Permissions — 1 operation(s) for batchisauthorizedwithtoken.
   name: Amazon Verified Permissions BatchIsAuthorizedWithToken API
+  phrasing_intents:
+  - id: BatchIsAuthorizedWithToken
+    intent: Check several authorization requests at once
+    question: Can I check whether a principal is allowed to perform several actions in one call?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-batchisauthorizedwithtoken-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The CreateIdentitySource API from Amazon Verified Permissions — 1 operation(s) for createidentitysource.
   name: Amazon Verified Permissions CreateIdentitySource API
+  phrasing_intents:
+  - id: CreateIdentitySource
+    intent: Add a Cognito user pool or OIDC identity source
+    question: How do I let users authenticate against a Cognito user pool in Verified Permissions?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-createidentitysource-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The CreatePolicy API from Amazon Verified Permissions — 1 operation(s) for createpolicy.
   name: Amazon Verified Permissions CreatePolicy API
+  phrasing_intents:
+  - id: CreatePolicy
+    intent: Create a Cedar policy in a policy store
+    question: How do I save a Cedar policy in a Verified Permissions policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-createpolicy-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The CreatePolicyStore API from Amazon Verified Permissions — 1 operation(s) for createpolicystore.
   name: Amazon Verified Permissions CreatePolicyStore API
+  phrasing_intents:
+  - id: CreatePolicyStore
+    intent: Create a policy store
+    question: How do I create a container for my Cedar policy resources?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-createpolicystore-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The CreatePolicyStoreAlias API from Amazon Verified Permissions — 1 operation(s) for createpolicystorealias.
   name: Amazon Verified Permissions CreatePolicyStoreAlias API
+  phrasing_intents:
+  - id: CreatePolicyStoreAlias
+    intent: Create an alias for a policy store
+    question: How do I give a policy store a shorter name I can reference in calls?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-createpolicystorealias-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The CreatePolicyTemplate API from Amazon Verified Permissions — 1 operation(s) for createpolicytemplate.
   name: Amazon Verified Permissions CreatePolicyTemplate API
+  phrasing_intents:
+  - id: CreatePolicyTemplate
+    intent: Create a policy template
+    question: How do I create a template that can be reused across principals and resources?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-createpolicytemplate-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The DeleteIdentitySource API from Amazon Verified Permissions — 1 operation(s) for deleteidentitysource.
   name: Amazon Verified Permissions DeleteIdentitySource API
+  phrasing_intents:
+  - id: DeleteIdentitySource
+    intent: Delete an identity source
+    question: How do I stop using tokens from an identity provider in authorization queries?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-deleteidentitysource-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The DeletePolicy API from Amazon Verified Permissions — 1 operation(s) for deletepolicy.
   name: Amazon Verified Permissions DeletePolicy API
+  phrasing_intents:
+  - id: DeletePolicy
+    intent: Delete a policy from a policy store
+    question: How do I remove a policy from a Verified Permissions policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-deletepolicy-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The DeletePolicyStore API from Amazon Verified Permissions — 1 operation(s) for deletepolicystore.
   name: Amazon Verified Permissions DeletePolicyStore API
+  phrasing_intents:
+  - id: DeletePolicyStore
+    intent: Delete a policy store
+    question: How do I delete a policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-deletepolicystore-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The DeletePolicyStoreAlias API from Amazon Verified Permissions — 1 operation(s) for deletepolicystorealias.
   name: Amazon Verified Permissions DeletePolicyStoreAlias API
+  phrasing_intents:
+  - id: DeletePolicyStoreAlias
+    intent: Delete a policy store alias
+    question: How do I delete a policy store alias?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-deletepolicystorealias-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The DeletePolicyTemplate API from Amazon Verified Permissions — 1 operation(s) for deletepolicytemplate.
   name: Amazon Verified Permissions DeletePolicyTemplate API
+  phrasing_intents:
+  - id: DeletePolicyTemplate
+    intent: Delete a policy template
+    question: How do I delete a policy template from a Verified Permissions policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-deletepolicytemplate-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The GetIdentitySource API from Amazon Verified Permissions — 1 operation(s) for getidentitysource.
   name: Amazon Verified Permissions GetIdentitySource API
+  phrasing_intents:
+  - id: GetIdentitySource
+    intent: Get an identity source
+    question: How do I look up the details of an identity source in Verified Permissions?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-getidentitysource-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The GetPolicy API from Amazon Verified Permissions — 1 operation(s) for getpolicy.
   name: Amazon Verified Permissions GetPolicy API
+  phrasing_intents:
+  - id: GetPolicy
+    intent: Get a policy
+    question: How do I look up a policy by its ID?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-getpolicy-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The GetPolicyStore API from Amazon Verified Permissions — 1 operation(s) for getpolicystore.
   name: Amazon Verified Permissions GetPolicyStore API
+  phrasing_intents:
+  - id: GetPolicyStore
+    intent: Get a policy store
+    question: How do I look up the details of a policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-getpolicystore-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The GetPolicyStoreAlias API from Amazon Verified Permissions — 1 operation(s) for getpolicystorealias.
   name: Amazon Verified Permissions GetPolicyStoreAlias API
+  phrasing_intents:
+  - id: GetPolicyStoreAlias
+    intent: Look up a policy store alias
+    question: Which policy store does a given alias point to?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-getpolicystorealias-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The GetPolicyTemplate API from Amazon Verified Permissions — 1 operation(s) for getpolicytemplate.
   name: Amazon Verified Permissions GetPolicyTemplate API
+  phrasing_intents:
+  - id: GetPolicyTemplate
+    intent: Get a policy template
+    question: How do I read the details of a policy template in a Verified Permissions store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-getpolicytemplate-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The GetSchema API from Amazon Verified Permissions — 1 operation(s) for getschema.
   name: Amazon Verified Permissions GetSchema API
+  phrasing_intents:
+  - id: GetSchema
+    intent: Get a policy store schema
+    question: What does the schema of a Verified Permissions policy store look like?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-getschema-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The IsAuthorized API from Amazon Verified Permissions — 1 operation(s) for isauthorized.
   name: Amazon Verified Permissions IsAuthorized API
+  phrasing_intents:
+  - id: BatchIsAuthorized
+    intent: Batch-check authorization for several requests
+    question: Can I check whether a user is allowed to perform many actions in one call?
+  - id: BatchIsAuthorizedWithToken
+    intent: Batch-check token-based authorization
+    question: Can I authorize several requests from a single identity token?
+  - id: IsAuthorized
+    intent: Check one authorization request
+    question: Is this user allowed to perform an action on a resource?
+  phrasing_ops: 3
   slug: amazon-verified-permissions-isauthorized-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The IsAuthorizedWithToken API from Amazon Verified Permissions — 1 operation(s) for isauthorizedwithtoken.
   name: Amazon Verified Permissions IsAuthorizedWithToken API
+  phrasing_intents:
+  - id: IsAuthorizedWithToken
+    intent: Check whether a principal is allowed to act
+    question: Can I check whether a user is allowed to perform an action on a resource?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-isauthorizedwithtoken-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The ListIdentitySources API from Amazon Verified Permissions — 1 operation(s) for listidentitysources.
   name: Amazon Verified Permissions ListIdentitySources API
+  phrasing_intents:
+  - id: ListIdentitySources
+    intent: List identity sources in a policy store
+    question: Which identity sources are defined in my Verified Permissions policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-listidentitysources-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The ListPolicies API from Amazon Verified Permissions — 1 operation(s) for listpolicies.
   name: Amazon Verified Permissions ListPolicies API
+  phrasing_intents:
+  - id: ListPolicies
+    intent: List policies in a policy store
+    question: Which policies are stored in my Verified Permissions policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-listpolicies-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The ListPolicyStoreAliases API from Amazon Verified Permissions — 1 operation(s) for listpolicystorealiases.
   name: Amazon Verified Permissions ListPolicyStoreAliases API
+  phrasing_intents:
+  - id: ListPolicyStoreAliases
+    intent: List policy store aliases
+    question: Which policy store aliases exist in my account?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-listpolicystorealiases-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The ListPolicyStores API from Amazon Verified Permissions — 1 operation(s) for listpolicystores.
   name: Amazon Verified Permissions ListPolicyStores API
+  phrasing_intents:
+  - id: ListPolicyStores
+    intent: List policy stores in my account
+    question: Which policy stores exist in my Verified Permissions account?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-listpolicystores-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The ListPolicyTemplates API from Amazon Verified Permissions — 1 operation(s) for listpolicytemplates.
   name: Amazon Verified Permissions ListPolicyTemplates API
+  phrasing_intents:
+  - id: ListPolicyTemplates
+    intent: List policy templates in a policy store
+    question: Which policy templates are defined in my Verified Permissions policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-listpolicytemplates-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The PutSchema API from Amazon Verified Permissions — 1 operation(s) for putschema.
   name: Amazon Verified Permissions PutSchema API
+  phrasing_intents:
+  - id: PutSchema
+    intent: Create or update a policy schema
+    question: How do I define the policy schema a policy store uses for validation?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-putschema-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The UpdateIdentitySource API from Amazon Verified Permissions — 1 operation(s) for updateidentitysource.
   name: Amazon Verified Permissions UpdateIdentitySource API
+  phrasing_intents:
+  - id: UpdateIdentitySource
+    intent: Update an identity source's provider or principal type
+    question: How do I point an identity source at a different identity provider?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-updateidentitysource-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The UpdatePolicy API from Amazon Verified Permissions — 1 operation(s) for updatepolicy.
   name: Amazon Verified Permissions UpdatePolicy API
+  phrasing_intents:
+  - id: UpdatePolicy
+    intent: Update a static policy
+    question: How do I change the definition of a static policy in a policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-updatepolicy-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The UpdatePolicyStore API from Amazon Verified Permissions — 1 operation(s) for updatepolicystore.
   name: Amazon Verified Permissions UpdatePolicyStore API
+  phrasing_intents:
+  - id: UpdatePolicyStore
+    intent: Change a policy store's validation settings
+    question: How do I turn on or off validation for a policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-updatepolicystore-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The UpdatePolicyTemplate API from Amazon Verified Permissions — 1 operation(s) for updatepolicytemplate.
   name: Amazon Verified Permissions UpdatePolicyTemplate API
+  phrasing_intents:
+  - id: UpdatePolicyTemplate
+    intent: Update a policy template
+    question: Can I change the description or statements of a policy template?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-updatepolicytemplate-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The List Tags For Resource API from Amazon Verified Permissions — 1 operation(s) for list tags for resource.
   name: Amazon Verified Permissions List Tags For Resource API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Verified Permissions resource
+    question: Which tags are attached to a Verified Permissions policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-list-tags-for-resource-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The Tag Resource API from Amazon Verified Permissions — 1 operation(s) for tag resource.
   name: Amazon Verified Permissions Tag Resource API
+  phrasing_intents:
+  - id: TagResource
+    intent: Tag a Verified Permissions resource
+    question: How do I tag a Verified Permissions policy store with a department?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-tag-resource-api
 - baseURL: https://verifiedpermissions.amazonaws.com
   baseurl_source: declared
   description: The Untag Resource API from Amazon Verified Permissions — 1 operation(s) for untag resource.
   name: Amazon Verified Permissions Untag Resource API
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from a Verified Permissions resource
+    question: How do I remove tags from a Verified Permissions policy store?
+  phrasing_ops: 1
   slug: amazon-verified-permissions-untag-resource-api
 artifact_total: 154
 collections:
@@ -475,7 +655,7 @@ common:
   url: plans/amazon-verified-permissions-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-verified-permissions/capabilities/amazon-verified-permissions-capability-edges.yml
-  title: ''
+  title: Amazon Verified Permissions Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-verified-permissions-capability-edges.yml
 - group: agent
@@ -551,6 +731,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-verified-permissions-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-verified-permissions/terms/amazon-verified-permissions-terms-of-service.yml
   title: ''
@@ -802,12 +986,12 @@ overview: 'Amazon Verified Permissions is listed with 34 APIs on the [APIs.io](h
   The Amazon Verified Permissions catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon Verified Permissions'' developer surface includes CLI, changelog, getting-started guide, authentication, pricing, developer portal, documentation, and 42 more developer resources.'
+  Amazon Verified Permissions'' developer surface includes CLI, changelog, getting-started guide, authentication, pricing, developer portal, documentation, and 43 more developer resources.'
 plans:
 - name: Amazon Verified Permissions Plans Pricing
   plan_count: 5
   slug: amazon-verified-permissions-plans-pricing
-random_paper: 22
+random_paper: 34
 rate_limits:
 - limit_count: 27
   name: Amazon Verified Permissions Rate Limits
@@ -839,14 +1023,14 @@ rules:
   slug: amazon-verified-permissions-spectral-rules
 score:
   band: exemplar
-  composite: 77.2
+  composite: 77.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -856,9 +1040,9 @@ score:
       weight: 0.1
     base: 74.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.21
+    uncapped: 77.42
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 85.0
     catalog_earned_first_party: 24.0
     catalog_gap: 30.0
@@ -872,7 +1056,7 @@ score:
     developer_ergonomics: 78.5
     discoverability: 82.1
     operational_transparency: 71.4
-  previous_composite: 77.0
+  previous_composite: 77.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -888,9 +1072,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -488,7 +492,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/trulioo/capabilities/trulioo-capability-edges.yml
-  title: ''
+  title: Trulioo Business Capability Map
   type: CapabilityMap
   url: capabilities/trulioo-capability-edges.yml
 - group: agent
@@ -654,97 +658,97 @@ common:
   url: https://www.postman.com/kinlaneapi/trulioo/overview
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-async-verify-and-poll-status-workflow.yml
-  title: ''
+  title: Trulioo Async Verify And Poll For Completion
   type: Arazzo
   url: arazzo/trulioo-async-verify-and-poll-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-business-registration-numbers-and-search-workflow.yml
-  title: ''
+  title: Trulioo Discover Registration Number Types Then Search Business
   type: Arazzo
   url: arazzo/trulioo-business-registration-numbers-and-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-business-search-and-verify-workflow.yml
-  title: ''
+  title: Trulioo Business Search Then Verify (KYB)
   type: Arazzo
   url: arazzo/trulioo-business-search-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-business-verify-and-download-report-workflow.yml
-  title: ''
+  title: Trulioo Business Verify And Download Report (KYB)
   type: Arazzo
   url: arazzo/trulioo-business-verify-and-download-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-configure-and-verify-person-workflow.yml
-  title: ''
+  title: Trulioo Configure And Verify A Person
   type: Arazzo
   url: arazzo/trulioo-configure-and-verify-person-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-detailed-consents-and-verify-workflow.yml
-  title: ''
+  title: Trulioo Capture Detailed Consents And Verify
   type: Arazzo
   url: arazzo/trulioo-detailed-consents-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-discover-package-and-verify-workflow.yml
-  title: ''
+  title: Trulioo Discover A Package And Verify
   type: Arazzo
   url: arazzo/trulioo-discover-package-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-document-verification-with-liveness-workflow.yml
-  title: ''
+  title: Trulioo Document Verification With Liveness
   type: Arazzo
   url: arazzo/trulioo-document-verification-with-liveness-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-document-verify-and-download-evidence-workflow.yml
-  title: ''
+  title: Trulioo Document Verify And Download Evidence Image
   type: Arazzo
   url: arazzo/trulioo-document-verify-and-download-evidence-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-hosted-session-signed-url-workflow.yml
-  title: ''
+  title: Trulioo Generate A Hosted Verification Session URL
   type: Arazzo
   url: arazzo/trulioo-hosted-session-signed-url-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-identity-and-fraud-risk-decision-workflow.yml
-  title: ''
+  title: Trulioo Combined Identity Verify And Fraud Risk Decision
   type: Arazzo
   url: arazzo/trulioo-identity-and-fraud-risk-decision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-known-faces-enroll-from-document-workflow.yml
-  title: ''
+  title: Trulioo Enroll A Verified Face Into A Known Faces List
   type: Arazzo
   url: arazzo/trulioo-known-faces-enroll-from-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-person-fraud-risk-check-workflow.yml
-  title: ''
+  title: Trulioo Person Fraud Risk Check
   type: Arazzo
   url: arazzo/trulioo-person-fraud-risk-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-preflight-and-verify-workflow.yml
-  title: ''
+  title: Trulioo Preflight Credentials Then Verify
   type: Arazzo
   url: arazzo/trulioo-preflight-and-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-recommended-fields-verify-workflow.yml
-  title: ''
+  title: Trulioo Use Recommended Fields To Verify
   type: Arazzo
   url: arazzo/trulioo-recommended-fields-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-sandbox-test-entity-verify-workflow.yml
-  title: ''
+  title: Trulioo Verify A Sandbox Test Entity
   type: Arazzo
   url: arazzo/trulioo-sandbox-test-entity-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-subdivisions-and-verify-with-address-workflow.yml
-  title: ''
+  title: Trulioo Resolve Subdivisions And Verify With Address
   type: Arazzo
   url: arazzo/trulioo-subdivisions-and-verify-with-address-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-verify-person-and-fetch-record-workflow.yml
-  title: ''
+  title: Trulioo Verify A Person And Fetch The Full Record
   type: Arazzo
   url: arazzo/trulioo-verify-person-and-fetch-record-workflow.yml
 - group: design
   href: https://artifacts.apis.io/trulioo/arazzo/trulioo-workflow-studio-run-flow-workflow.yml
-  title: ''
+  title: Trulioo Workflow Studio Drive A Flow
   type: Arazzo
   url: arazzo/trulioo-workflow-studio-run-flow-workflow.yml
 - group: docs
@@ -764,11 +768,11 @@ common:
   type: Authentication
   url: https://developer.trulioo.com/reference/authentication
 - group: auth
-  title: ''
+  title: HMAC
   type: Authentication
   url: https://developer.trulioo.com/reference/hmac
 - group: auth
-  title: ''
+  title: Mutual TLS
   type: Authentication
   url: https://developer.trulioo.com/reference/connecting-to-trulioos-api-using-mutual-tls
 - group: design
@@ -780,7 +784,7 @@ common:
   type: ChangeLog
   url: https://developer.trulioo.com/docs/release-notes
 - group: start
-  title: ''
+  title: Trulioo Knowledge Hub
   type: SupportPortal
   url: https://knowledgehub.trulioo.com
 - group: operate
@@ -800,48 +804,48 @@ common:
   type: GitHubOrganization
   url: https://github.com/trulioo
 - group: build
-  title: ''
+  title: Trulioo C# SDK v3
   type: SDKs
   url: https://github.com/trulioo/sdk-csharp-v3
 - group: build
-  title: ''
+  title: Trulioo Java SDK v3
   type: SDKs
   url: https://github.com/trulioo/sdk-java-v3
 - group: build
-  title: ''
+  title: Trulioo C# SDK v1 (legacy)
   type: SDKs
   url: https://github.com/trulioo/sdk-csharp-v1
 - group: build
-  title: ''
+  title: Trulioo Java SDK v1 (legacy)
   type: SDKs
   url: https://github.com/trulioo/sdk-java-v1
 - group: build
-  title: ''
+  title: Trulioo iOS SDK
   type: MobileSDK
   url: https://github.com/trulioo/trulioo-ios
 - group: build
-  title: ''
+  title: KYC Documents Capture SDK for iOS
   type: MobileSDK
   url: https://github.com/trulioo/kyc-documents-capture
 - group: build
-  title: ''
+  title: Document Verification SDK for iOS (legacy)
   type: MobileSDK
   url: https://github.com/trulioo/docv
 - group: build
-  title: ''
+  title: Android Capture SDK
   type: MobileSDK
   url: https://developer.trulioo.com/reference/android
 - group: build
-  title: ''
+  title: React Native Capture SDK
   type: MobileSDK
   url: https://developer.trulioo.com/reference/react-native
 - group: build
-  title: ''
+  title: Web Capture SDK
   type: WebSDK
   url: https://developer.trulioo.com/reference/web
 - group: agent
   href: https://artifacts.apis.io/trulioo/mcp/trulioo-mcp.yml
-  title: ''
+  title: Trulioo MCP Server (KYB)
   type: MCPServer
   url: mcp/trulioo-mcp.yml
 - group: company
@@ -857,7 +861,7 @@ common:
   type: Instagram
   url: https://www.instagram.com/trulioo_global
 - group: other
-  title: ''
+  title: Multi-Region Hosting
   type: Regions
   url: https://developer.trulioo.com/reference/multi-region-hosting
 - group: design
@@ -990,7 +994,7 @@ common:
   type: Attestations
   url: compliance/trulioo-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/trulioo/trulioo-mcp
 created: '2026-05-25'
@@ -1113,7 +1117,7 @@ plans:
 - name: Trulioo Plans Pricing
   plan_count: 0
   slug: trulioo-plans-pricing
-random_paper: 26
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Trulioo Rate Limits
@@ -1149,14 +1153,14 @@ scopes:
   summary_line: 12 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 70.6
+  composite: 70.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.95
+      contribution: 5.02
       facet: regulatory
       mean: 17.9
-      score: 50.9
+      score: 51.4
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1166,7 +1170,7 @@ score:
       weight: 0.1
     base: 64.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.63
+    uncapped: 70.7
   coverage:
     artifact_dirs: 49
     catalog_earned: 74.8
@@ -1174,7 +1178,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.1
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -1189,7 +1193,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 71.5
+  previous_composite: 70.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1205,9 +1209,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 50.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 51.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -72,7 +76,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/snipmat-com/capabilities/snipmat-com-capability-edges.yml
-  title: ''
+  title: snipmat Business Capability Map
   type: CapabilityMap
   url: capabilities/snipmat-com-capability-edges.yml
 - group: agent
@@ -234,14 +238,14 @@ rules:
   slug: snipmat-com-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 47.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 1.91
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 27.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -251,7 +255,7 @@ score:
       weight: 0.1
     base: 46.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.46
+    uncapped: 47.4
   coverage:
     artifact_dirs: 23
     catalog_earned: 63.2
@@ -273,7 +277,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.6
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

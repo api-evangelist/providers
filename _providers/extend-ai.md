@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 56.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 0
@@ -265,7 +269,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/extend-ai/capabilities/extend-ai-capability-edges.yml
-  title: ''
+  title: Extend Business Capability Map
   type: CapabilityMap
   url: capabilities/extend-ai-capability-edges.yml
 - group: agent
@@ -351,7 +355,7 @@ plans:
 - name: Extend Plans Pricing
   plan_count: 3
   slug: extend-ai-plans-pricing
-random_paper: 27
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Extend Rate Limits
@@ -371,14 +375,14 @@ rules:
   slug: extend-ai-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 35.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -388,7 +392,7 @@ score:
       weight: 0.1
     base: 35.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.21
+    uncapped: 35.45
   coverage:
     artifact_dirs: 18
     catalog_earned: 47.5
@@ -404,7 +408,7 @@ score:
     developer_ergonomics: 29.1
     discoverability: 75.0
     operational_transparency: 7.1
-  previous_composite: 35.0
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     contracts:
@@ -418,9 +422,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

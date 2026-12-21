@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -121,7 +125,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/opentravel-alliance/capabilities/opentravel-alliance-capability-edges.yml
-  title: ''
+  title: OpenTravel Alliance Business Capability Map
   type: CapabilityMap
   url: capabilities/opentravel-alliance-capability-edges.yml
 - group: operate
@@ -174,36 +178,36 @@ common:
   type: AgenticAccess
   url: agentic-access/opentravel-alliance-agentic-access.yml
 - group: start
-  title: ''
+  title: OpenTravel Developers Network (ODN) — free self-serve portal for all implementers
   type: DeveloperPortal
   url: https://www.opentraveldevelopersnetwork.com/
 - group: start
-  title: ''
+  title: Download OTM Tool — DEx overview, walkthrough videos and install instructions
   type: GettingStarted
   url: https://opentravel.org/download-otm-tool/
 - group: operate
-  title: ''
+  title: Specification Assistance — question and comment form by travel domain
   type: Support
   url: https://opentravel.org/spec-assistance/
 - group: operate
-  title: ''
+  title: ODN Implementer Support
   type: HelpCenter
   url: https://www.opentraveldevelopersnetwork.com/schema-support
 - group: operate
-  title: ''
+  title: ODN Current Work — active workgroup and publication activity
   type: Roadmap
   url: https://www.opentraveldevelopersnetwork.com/all-active-work-public
 - group: start
-  title: ''
+  title: ODN member log in (free registration at /user/register)
   type: Login
   url: https://www.opentraveldevelopersnetwork.com/user
 - group: other
-  title: ''
+  title: ODN Schema Products — publications and publication artifacts
   type: Download
   url: https://www.opentraveldevelopersnetwork.com/schema-products-page
 - group: agent
   href: https://artifacts.apis.io/opentravel-alliance/mcp/opentravel-alliance-mcp.yml
-  title: ''
+  title: OAuth 2.1 protected MCP server at https://opentravel.org/wp-json/mcp/mcp-oauth-server
   type: MCPServer
   url: mcp/opentravel-alliance-mcp.yml
 - group: build
@@ -268,12 +272,12 @@ common:
   url: data-model/opentravel-alliance-data-model.yml
 - group: design
   href: https://artifacts.apis.io/opentravel-alliance/asyncapi/opentravel-alliance-notifications-webhooks.yml
-  title: ''
+  title: OTM notification operation catalog (no AsyncAPI is published)
   type: Webhooks
   url: asyncapi/opentravel-alliance-notifications-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/opentravel-alliance/skills/_index.yml
-  title: ''
+  title: Four packaged agent skills grounded in the published OTM resource contracts
   type: AgentSkill
   url: skills/_index.yml
 - group: auth
@@ -283,36 +287,36 @@ common:
   url: security/opentravel-alliance-domain-security.yml
 - group: design
   href: https://artifacts.apis.io/opentravel-alliance/vocabulary/opentravel-alliance-vocabulary.yml
-  title: ''
+  title: OpenTravel Code Lists — 193 code lists / 4,052 enumerated terms across three OTM CodeList libraries
   type: Vocabulary
   url: vocabulary/opentravel-alliance-vocabulary.yml
 - group: build
   href: https://artifacts.apis.io/opentravel-alliance/cli/opentravel-alliance-cli.yml
-  title: ''
+  title: ota2compile — the OTA2 Type Library Compiler command line (schema-compiler-cli)
   type: CLI
   url: cli/opentravel-alliance-cli.yml
 - group: build
   href: https://artifacts.apis.io/opentravel-alliance/examples/_index.yml
-  title: ''
+  title: OpenTravel-published JSON example payloads bound 1:1 to the 2018A resource operations
   type: Examples
   url: examples/_index.yml
 - group: docs
   href: https://artifacts.apis.io/opentravel-alliance/json-schema/opentravel-2020a-codelist-4-0-0.schema.json
-  title: ''
+  title: CodeList 4.0.0 (2020A) — 108 code lists, 2,341 terms (JSON Schema draft-04)
   type: JSONSchema
   url: json-schema/opentravel-2020a-codelist-4-0-0.schema.json
 - group: docs
   href: https://artifacts.apis.io/opentravel-alliance/json-schema/opentravel-2020a-codelist-4-1-0.schema.json
-  title: ''
+  title: CodeList 4.1.0 (2020A) — DeadlineDropTime_Enum_Copy extension library
   type: JSONSchema
   url: json-schema/opentravel-2020a-codelist-4-1-0.schema.json
 - group: docs
   href: https://artifacts.apis.io/opentravel-alliance/json-schema/opentravel-2018a-codelist-3-0-0.schema.json
-  title: ''
+  title: CodeList 3.0.0 (2018A) — 84 code lists, 1,705 terms (JSON Schema draft-04)
   type: JSONSchema
   url: json-schema/opentravel-2018a-codelist-3-0-0.schema.json
 - group: docs
-  title: ''
+  title: OTM-generated model and resource reference for the 2018A Object Suite (619 HTML pages, compiler -H/--compileHTML output). The only generated reference in the public mirror.
   type: APIReference
   url: https://github.com/OpenTravel/OpenTravel-Specifications/tree/master/OTA2.0/OTA2.0_2018A_ObjectSuite/OpenTravel_2018A_ObjectSuite_Resources/documentation
 - group: company
@@ -324,27 +328,27 @@ common:
   type: About
   url: https://opentravel.org/about-us/
 - group: docs
-  title: ''
+  title: OpenTravel Specifications
   type: Specifications
   url: https://opentravel.org/specifications/
 - group: docs
-  title: ''
+  title: About the OpenTravel 2.0 Object Model
   type: Documentation
   url: https://opentravel.org/about-2-0-object-model/
 - group: other
-  title: ''
+  title: Download the OpenTravel Specification (lead-capture form, terms acceptance required)
   type: Download
   url: https://opentravel.org/download-the-opentravel-specification/
 - group: other
-  title: ''
+  title: Download the OpenTravel Code List
   type: Download
   url: https://opentravel.org/download-code-list/
 - group: other
-  title: ''
+  title: Download the OTM Development Environment (DEx)
   type: Download
   url: https://opentravel.org/download-otm-tool/
 - group: other
-  title: ''
+  title: OpenTravel-Specifications public GitHub mirror
   type: Repository
   url: https://github.com/OpenTravel/OpenTravel-Specifications
 - group: build
@@ -352,15 +356,15 @@ common:
   type: GitHubOrganization
   url: https://github.com/OpenTravel
 - group: start
-  title: ''
+  title: OTM Library Repository console (login required)
   type: Registry
   url: https://opentravelmodel.net/
 - group: other
-  title: ''
+  title: OpenTravel Message Adopters and Integrators
   type: Directory
   url: https://opentravel.org/opentravel-message-adopters-integrators/
 - group: commercial
-  title: ''
+  title: Membership dues by revenue band
   type: Pricing
   url: https://opentravel.org/membership/
 - group: start
@@ -376,7 +380,7 @@ common:
   type: PrivacyPolicy
   url: https://opentravel.org/privacy-policy/
 - group: commercial
-  title: ''
+  title: OpenTravel Intellectual Property Policy
   type: License
   url: https://opentravel.org/intellectual-property/
 - group: other
@@ -472,7 +476,7 @@ overview: 'OpenTravel Alliance publishes 8 API contracts, indexed on the [APIs.i
 
 
   OpenTravel Alliance''s developer surface includes getting-started guide, support, authentication, changelog, CLI, code examples, API reference, and 55 more developer resources.'
-random_paper: 26
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -493,14 +497,14 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 37.4
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.99
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 21.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -510,7 +514,7 @@ score:
       weight: 0.1
     base: 37.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.44
+    uncapped: 37.6
   coverage:
     artifact_dirs: 34
     catalog_earned: 53.5
@@ -518,7 +522,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 33.3
@@ -533,7 +537,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.8
+  previous_composite: 37.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -549,10 +553,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -565,7 +569,7 @@ security:
 - kind: domain-security
   name: OpenTravel Alliance Domain Security
   slug: opentravel-alliance-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: OpenTravel 2020A facility resource

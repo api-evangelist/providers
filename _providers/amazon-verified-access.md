@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -58,131 +62,261 @@ apis:
   baseurl_source: declared
   description: The AttachVerifiedAccessTrustProvider API from Amazon Verified Access — 1 operation(s) for attachverifiedaccesstrustprovider.
   name: Amazon Verified Access AttachVerifiedAccessTrustProvider API
+  phrasing_intents:
+  - id: AttachVerifiedAccessTrustProvider
+    intent: Attach a trust provider to a Verified Access group
+    question: How do I attach a trust provider to a Verified Access group?
+  phrasing_ops: 1
   slug: amazon-verified-access-attachverifiedaccesstrustprovider-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The CreateVerifiedAccessEndpoint API from Amazon Verified Access — 1 operation(s) for createverifiedaccessendpoint.
   name: Amazon Verified Access CreateVerifiedAccessEndpoint API
+  phrasing_intents:
+  - id: CreateVerifiedAccessEndpoint
+    intent: Create a Verified Access endpoint
+    question: How do I set up a Verified Access endpoint for my network?
+  phrasing_ops: 1
   slug: amazon-verified-access-createverifiedaccessendpoint-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The CreateVerifiedAccessGroup API from Amazon Verified Access — 1 operation(s) for createverifiedaccessgroup.
   name: Amazon Verified Access CreateVerifiedAccessGroup API
+  phrasing_intents:
+  - id: CreateVerifiedAccessGroup
+    intent: Create a Verified Access group
+    question: How do I create a Verified Access group for my application?
+  phrasing_ops: 1
   slug: amazon-verified-access-createverifiedaccessgroup-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The CreateVerifiedAccessInstance API from Amazon Verified Access — 1 operation(s) for createverifiedaccessinstance.
   name: Amazon Verified Access CreateVerifiedAccessInstance API
+  phrasing_intents:
+  - id: CreateVerifiedAccessInstance
+    intent: Create a Verified Access instance
+    question: How do I set up Verified Access for my EC2 instances?
+  phrasing_ops: 1
   slug: amazon-verified-access-createverifiedaccessinstance-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The CreateVerifiedAccessTrustProvider API from Amazon Verified Access — 1 operation(s) for createverifiedaccesstrustprovider.
   name: Amazon Verified Access CreateVerifiedAccessTrustProvider API
+  phrasing_intents:
+  - id: CreateVerifiedAccessTrustProvider
+    intent: Create a Verified Access trust provider
+    question: How do I create a trust provider for Verified Access?
+  phrasing_ops: 1
   slug: amazon-verified-access-createverifiedaccesstrustprovider-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The DeleteVerifiedAccessEndpoint API from Amazon Verified Access — 1 operation(s) for deleteverifiedaccessendpoint.
   name: Amazon Verified Access DeleteVerifiedAccessEndpoint API
+  phrasing_intents:
+  - id: DeleteVerifiedAccessEndpoint
+    intent: Delete a Verified Access endpoint
+    question: How do I remove a Verified Access endpoint from my account?
+  phrasing_ops: 1
   slug: amazon-verified-access-deleteverifiedaccessendpoint-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The DeleteVerifiedAccessGroup API from Amazon Verified Access — 1 operation(s) for deleteverifiedaccessgroup.
   name: Amazon Verified Access DeleteVerifiedAccessGroup API
+  phrasing_intents:
+  - id: DeleteVerifiedAccessGroup
+    intent: Delete a Verified Access group
+    question: How do I delete a Verified Access group?
+  phrasing_ops: 1
   slug: amazon-verified-access-deleteverifiedaccessgroup-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The DeleteVerifiedAccessInstance API from Amazon Verified Access — 1 operation(s) for deleteverifiedaccessinstance.
   name: Amazon Verified Access DeleteVerifiedAccessInstance API
+  phrasing_intents:
+  - id: DeleteVerifiedAccessInstance
+    intent: Delete a Verified Access instance
+    question: How do I delete a Verified Access instance?
+  phrasing_ops: 1
   slug: amazon-verified-access-deleteverifiedaccessinstance-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The DeleteVerifiedAccessTrustProvider API from Amazon Verified Access — 1 operation(s) for deleteverifiedaccesstrustprovider.
   name: Amazon Verified Access DeleteVerifiedAccessTrustProvider API
+  phrasing_intents:
+  - id: DeleteVerifiedAccessTrustProvider
+    intent: Delete a Verified Access trust provider
+    question: How do I remove a Verified Access trust provider?
+  phrasing_ops: 1
   slug: amazon-verified-access-deleteverifiedaccesstrustprovider-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The DescribeVerifiedAccessEndpoints API from Amazon Verified Access — 1 operation(s) for describeverifiedaccessendpoints.
   name: Amazon Verified Access DescribeVerifiedAccessEndpoints API
+  phrasing_intents:
+  - id: DescribeVerifiedAccessEndpoints
+    intent: Describe Verified Access endpoints
+    question: What are the details of my Verified Access endpoints?
+  phrasing_ops: 1
   slug: amazon-verified-access-describeverifiedaccessendpoints-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The DescribeVerifiedAccessGroups API from Amazon Verified Access — 1 operation(s) for describeverifiedaccessgroups.
   name: Amazon Verified Access DescribeVerifiedAccessGroups API
+  phrasing_intents:
+  - id: DescribeVerifiedAccessGroups
+    intent: Describe Verified Access groups
+    question: What are the settings of my Verified Access groups?
+  phrasing_ops: 1
   slug: amazon-verified-access-describeverifiedaccessgroups-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The DescribeVerifiedAccessInstanceLoggingConfigurations API from Amazon Verified Access — 1 operation(s) for describeverifiedaccessinstanceloggingconfigurations.
   name: Amazon Verified Access DescribeVerifiedAccessInstanceLoggingConfigurations API
+  phrasing_intents:
+  - id: DescribeVerifiedAccessInstanceLoggingConfigurations
+    intent: Describe Verified Access instance logging
+    question: How do I see the logging configuration of a Verified Access instance?
+  phrasing_ops: 1
   slug: amazon-verified-access-describeverifiedaccessinstanceloggingconfigurations-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The DescribeVerifiedAccessInstances API from Amazon Verified Access — 1 operation(s) for describeverifiedaccessinstances.
   name: Amazon Verified Access DescribeVerifiedAccessInstances API
+  phrasing_intents:
+  - id: DescribeVerifiedAccessInstances
+    intent: Describe Verified Access instances
+    question: What instances of Verified Access are configured for my Verified Access groups?
+  phrasing_ops: 1
   slug: amazon-verified-access-describeverifiedaccessinstances-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The DescribeVerifiedAccessTrustProviders API from Amazon Verified Access — 1 operation(s) for describeverifiedaccesstrustproviders.
   name: Amazon Verified Access DescribeVerifiedAccessTrustProviders API
+  phrasing_intents:
+  - id: DescribeVerifiedAccessTrustProviders
+    intent: Describe Verified Access trust providers
+    question: What trust providers are configured for Verified Access?
+  phrasing_ops: 1
   slug: amazon-verified-access-describeverifiedaccesstrustproviders-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The DetachVerifiedAccessTrustProvider API from Amazon Verified Access — 1 operation(s) for detachverifiedaccesstrustprovider.
   name: Amazon Verified Access DetachVerifiedAccessTrustProvider API
+  phrasing_intents:
+  - id: DetachVerifiedAccessTrustProvider
+    intent: Detach a Verified Access trust provider
+    question: How do I detach a Verified Access trust provider from a network?
+  phrasing_ops: 1
   slug: amazon-verified-access-detachverifiedaccesstrustprovider-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The ExportVerifiedAccessInstanceClientConfiguration API from Amazon Verified Access — 1 operation(s) for exportverifiedaccessinstanceclientconfiguration.
   name: Amazon Verified Access ExportVerifiedAccessInstanceClientConfiguration API
+  phrasing_intents:
+  - id: ExportVerifiedAccessInstanceClientConfiguration
+    intent: Export a Verified Access client configuration
+    question: How do I download the client configuration for a Verified Access instance?
+  phrasing_ops: 1
   slug: amazon-verified-access-exportverifiedaccessinstanceclientconfiguration-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The GetVerifiedAccessEndpointPolicy API from Amazon Verified Access — 1 operation(s) for getverifiedaccessendpointpolicy.
   name: Amazon Verified Access GetVerifiedAccessEndpointPolicy API
+  phrasing_intents:
+  - id: GetVerifiedAccessEndpointPolicy
+    intent: Get a Verified Access endpoint's policy
+    question: What policy is attached to a Verified Access endpoint?
+  phrasing_ops: 1
   slug: amazon-verified-access-getverifiedaccessendpointpolicy-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The GetVerifiedAccessEndpointTargets API from Amazon Verified Access — 1 operation(s) for getverifiedaccessendpointtargets.
   name: Amazon Verified Access GetVerifiedAccessEndpointTargets API
+  phrasing_intents:
+  - id: GetVerifiedAccessEndpointTargets
+    intent: List targets of a Verified Access endpoint
+    question: Which verified access endpoints are attached to a Verified Access endpoint?
+  phrasing_ops: 1
   slug: amazon-verified-access-getverifiedaccessendpointtargets-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The GetVerifiedAccessGroupPolicy API from Amazon Verified Access — 1 operation(s) for getverifiedaccessgrouppolicy.
   name: Amazon Verified Access GetVerifiedAccessGroupPolicy API
+  phrasing_intents:
+  - id: GetVerifiedAccessGroupPolicy
+    intent: Get a Verified Access group policy
+    question: What does a Verified Access group policy contain?
+  phrasing_ops: 1
   slug: amazon-verified-access-getverifiedaccessgrouppolicy-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The ModifyVerifiedAccessEndpoint API from Amazon Verified Access — 1 operation(s) for modifyverifiedaccessendpoint.
   name: Amazon Verified Access ModifyVerifiedAccessEndpoint API
+  phrasing_intents:
+  - id: ModifyVerifiedAccessEndpoint
+    intent: Modify a Verified Access endpoint
+    question: How do I change the settings of a Verified Access endpoint?
+  phrasing_ops: 1
   slug: amazon-verified-access-modifyverifiedaccessendpoint-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The ModifyVerifiedAccessEndpointPolicy API from Amazon Verified Access — 1 operation(s) for modifyverifiedaccessendpointpolicy.
   name: Amazon Verified Access ModifyVerifiedAccessEndpointPolicy API
+  phrasing_intents:
+  - id: ModifyVerifiedAccessEndpointPolicy
+    intent: Update a Verified Access endpoint's policy
+    question: How do I change the policy on a Verified Access endpoint?
+  phrasing_ops: 1
   slug: amazon-verified-access-modifyverifiedaccessendpointpolicy-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The ModifyVerifiedAccessGroup API from Amazon Verified Access — 1 operation(s) for modifyverifiedaccessgroup.
   name: Amazon Verified Access ModifyVerifiedAccessGroup API
+  phrasing_intents:
+  - id: ModifyVerifiedAccessGroup
+    intent: Modify a Verified Access group
+    question: Can I change the settings of a Verified Access group?
+  phrasing_ops: 1
   slug: amazon-verified-access-modifyverifiedaccessgroup-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The ModifyVerifiedAccessGroupPolicy API from Amazon Verified Access — 1 operation(s) for modifyverifiedaccessgrouppolicy.
   name: Amazon Verified Access ModifyVerifiedAccessGroupPolicy API
+  phrasing_intents:
+  - id: ModifyVerifiedAccessGroupPolicy
+    intent: Modify a Verified Access group policy
+    question: How do I change the policy attached to a Verified Access group?
+  phrasing_ops: 1
   slug: amazon-verified-access-modifyverifiedaccessgrouppolicy-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The ModifyVerifiedAccessInstance API from Amazon Verified Access — 1 operation(s) for modifyverifiedaccessinstance.
   name: Amazon Verified Access ModifyVerifiedAccessInstance API
+  phrasing_intents:
+  - id: ModifyVerifiedAccessInstance
+    intent: Modify a Verified Access instance
+    question: How do I change the settings of an existing Verified Access instance?
+  phrasing_ops: 1
   slug: amazon-verified-access-modifyverifiedaccessinstance-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The ModifyVerifiedAccessInstanceLoggingConfiguration API from Amazon Verified Access — 1 operation(s) for modifyverifiedaccessinstanceloggingconfiguration.
   name: Amazon Verified Access ModifyVerifiedAccessInstanceLoggingConfiguration API
+  phrasing_intents:
+  - id: ModifyVerifiedAccessInstanceLoggingConfiguration
+    intent: Change Verified Access instance logging
+    question: How do I turn on or change logging for a Verified Access instance?
+  phrasing_ops: 1
   slug: amazon-verified-access-modifyverifiedaccessinstanceloggingconfiguration-api
 - baseURL: https://ec2.amazonaws.com
   baseurl_source: declared
   description: The ModifyVerifiedAccessTrustProvider API from Amazon Verified Access — 1 operation(s) for modifyverifiedaccesstrustprovider.
   name: Amazon Verified Access ModifyVerifiedAccessTrustProvider API
+  phrasing_intents:
+  - id: ModifyVerifiedAccessTrustProvider
+    intent: Modify a Verified Access trust provider
+    question: How do I change the settings of a Verified Access trust provider?
+  phrasing_ops: 1
   slug: amazon-verified-access-modifyverifiedaccesstrustprovider-api
 artifact_total: 67
 collections:
@@ -356,7 +490,7 @@ common:
   url: finops/amazon-verified-access-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-verified-access/capabilities/amazon-verified-access-capability-edges.yml
-  title: ''
+  title: Amazon Verified Access Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-verified-access-capability-edges.yml
 - group: agent
@@ -419,6 +553,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-verified-access/terms/amazon-verified-access-terms-of-service.yml
   title: ''
@@ -465,12 +603,12 @@ overview: 'Amazon Verified Access is listed with 26 APIs on the [APIs.io](https:
   The Amazon Verified Access catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon Verified Access'' developer surface includes sandbox, changelog, developer portal, documentation, support, signup flow, and 29 more developer resources.'
+  Amazon Verified Access'' developer surface includes sandbox, changelog, developer portal, documentation, support, signup flow, and 30 more developer resources.'
 plans:
 - name: Amazon Verified Access Plans Pricing
   plan_count: 4
   slug: amazon-verified-access-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 9
   name: Amazon Verified Access Rate Limits
@@ -502,14 +640,14 @@ rules:
   slug: amazon-verified-access-spectral-rules
 score:
   band: strong
-  composite: 64.0
+  composite: 64.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -519,15 +657,15 @@ score:
       weight: 0.1
     base: 61.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.02
+    uncapped: 64.07
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 76.0
     catalog_earned_first_party: 24.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -535,7 +673,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 82.1
     operational_transparency: 71.4
-  previous_composite: 62.8
+  previous_composite: 64.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -550,9 +688,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

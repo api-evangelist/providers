@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -116,7 +120,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/university-of-bonn/capabilities/university-of-bonn-capability-edges.yml
-  title: ''
+  title: University of Bonn Business Capability Map
   type: CapabilityMap
   url: capabilities/university-of-bonn-capability-edges.yml
 - group: company
@@ -303,7 +307,7 @@ plans:
 - name: University of Bonn Plans Pricing
   plan_count: 2
   slug: university-of-bonn-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: University of Bonn Rate Limits
@@ -337,14 +341,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.97
+      contribution: 2.99
       facet: regulatory
       mean: 18.4
-      score: 38.2
+      score: 38.3
       weight: 0.15
     base: 41.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.86
+    uncapped: 44.87
   coverage:
     artifact_dirs: 29
     catalog_earned: 57.7
@@ -352,7 +356,7 @@ score:
     catalog_gap: 57.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 28.0
@@ -368,7 +372,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 45.0
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -382,9 +386,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 38.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -399,7 +403,7 @@ security:
 - kind: domain-security
   name: University of Bonn Domain Security
   slug: university-of-bonn-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: University of Bonn Vulnerability Disclosure
   slug: university-of-bonn-vulnerability-disclosure

@@ -17,13 +17,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,26 +34,32 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-21'
+  score: 34.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: OpenAI- and Anthropic-compatible proxy API of the Manifest LLM gateway. Clients point at the gateway URL, send `auto` as the model and routing picks the real model; documented endpoints are POST /v1/c
   name: Manifest LLM Gateway API
   slug: llm-gateway-api
-artifact_total: 7
+artifact_total: 8
 common:
 - group: operate
   href: https://artifacts.apis.io/manifest/rate-limits/manifest-rate-limits.yml
@@ -234,6 +241,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/manifest-eligibility.yml
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.manifest.build/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://docs.manifest.build/.well-known/skills/index.json
 coverage:
   checked: '2026-11-05'
   detail: Manifest documents its OpenAI/Anthropic-compatible gateway endpoints (/v1/chat/completions, /v1/responses, /v1/messages, /v1/models) only in markdown docs; app.manifest.build answers /openapi.json with its HTML app shell and /v1/openapi.json with 404.
@@ -248,6 +263,14 @@ coverage:
   state: unreadable
 created: '2026-07-17'
 description: Manifest is an open-source LLM gateway for AI agents and agentic workflows, connecting them to any model provider through one OpenAI-compatible endpoint. It routes requests across subscriptions, pay-per-token, bring-your-own-key, local models and custom providers, falls back when providers are down, autofixes broken requests on the fly, and tracks every request, token and dollar for observability. It can be self-hosted (Docker image manifestdotbuild/manifest, code at github.com/mnfst/manifest) or used as a cloud service at app.manifest.build.
+finops:
+- has_sources: true
+  method: derived
+  name: Manifest Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: manifest-finops
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/manifest.png
 layout: provider
 mcp_servers:
@@ -261,7 +284,7 @@ network: true
 overview: 'Manifest is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, LLM Gateway, AI Agents, Artificial Intelligence, and Open Source.
 
 
-  Manifest''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 32 more developer resources.'
+  Manifest''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 34 more developer resources.'
 plans:
 - name: Manifest Plans Pricing
   plan_count: 3
@@ -278,34 +301,34 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 46.9
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.8
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 27.1
       weight: 0.15
-    base: 45.22
+    base: 47.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.91
+    uncapped: 49.09
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 61.0
+    artifact_dirs: 32
+    catalog_earned: 64.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 54.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.1
   facets:
-    access_clarity: 72.3
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
-    discoverability: 71.7
+    developer_ergonomics: 73.7
+    discoverability: 75.0
     operational_transparency: 54.8
-  previous_composite: 46.2
+  previous_composite: 49.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -314,15 +337,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 27.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
-screenshot: https://apis.io/screenshots/manifest/manifest-2026-07-25T230047.png
+screenshot: https://apis.io/screenshots/manifest/manifest-2026-12-08T225944.png
 security:
 - kind: authentication
   name: Manifest Authentication
@@ -331,7 +354,7 @@ security:
 - kind: domain-security
   name: Manifest Domain Security
   slug: manifest-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: manifest
 tags:
 - Company

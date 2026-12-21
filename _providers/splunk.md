@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: templated
     mcp_tool_quality: na
-    onboarding_descriptor: true
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: documented
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-12-12'
+  score: 53.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -239,11 +243,6 @@ common:
   title: ''
   type: Packages
   url: packages/splunk-packages.yml
-- group: auth
-  href: https://artifacts.apis.io/splunk/well-known/splunk-apis-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/splunk-apis-security.txt
 - group: build
   href: https://artifacts.apis.io/splunk/integrations/splunk-integration-edges.yml
   title: ''
@@ -381,11 +380,11 @@ common:
   type: ContributionGuide
   url: https://github.com/signalfx/splunk-otel-collector/blob/main/CONTRIBUTING.md
 - group: other
-  title: ''
+  title: Cisco
   type: ParentCompany
   url: https://apis.io/providers/cisco/
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/signalfx/splunk-otel-collector/blob/main/LICENSE
 - group: agent
@@ -419,32 +418,32 @@ common:
   url: https://www.postman.com/kinlaneapi/splunk/overview
 - group: design
   href: https://artifacts.apis.io/splunk/arazzo/splunk-control-and-cleanup-search-workflow.yml
-  title: ''
+  title: Splunk Finalize, Read, and Clean Up a Search Job
   type: Arazzo
   url: arazzo/splunk-control-and-cleanup-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/splunk/arazzo/splunk-hec-ingest-and-acknowledge-workflow.yml
-  title: ''
+  title: Splunk HEC Ingest an Event and Confirm Indexing
   type: Arazzo
   url: arazzo/splunk-hec-ingest-and-acknowledge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/splunk/arazzo/splunk-provision-index-and-monitor-workflow.yml
-  title: ''
+  title: Splunk Provision an Index and Attach a Monitor Input
   type: Arazzo
   url: arazzo/splunk-provision-index-and-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/splunk/arazzo/splunk-raw-ingest-and-search-workflow.yml
-  title: ''
+  title: Splunk Ingest Raw Data then Search for It
   type: Arazzo
   url: arazzo/splunk-raw-ingest-and-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/splunk/arazzo/splunk-run-search-job-workflow.yml
-  title: ''
+  title: Splunk Run a Search Job and Retrieve Results
   type: Arazzo
   url: arazzo/splunk-run-search-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/splunk/arazzo/splunk-search-events-workflow.yml
-  title: ''
+  title: Splunk Search and Retrieve Raw Events
   type: Arazzo
   url: arazzo/splunk-search-events-workflow.yml
 - group: start
@@ -581,28 +580,28 @@ common:
   type: SpectralRules
   url: rules/splunk-spectral-rules.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/splunk/splunk-mcp-server2
 - group: other
-  title: ''
+  title: SignalFx
   type: Subsidiary
   url: https://apis.io/providers/signalfx/
 - group: other
-  title: ''
+  title: Splunk Observability Cloud
   type: Subsidiary
   url: https://apis.io/providers/splunk-observability/
 - group: other
-  title: ''
+  title: Splunk SOAR
   type: Subsidiary
   url: https://apis.io/providers/splunk-soar/
 - group: other
-  title: ''
+  title: Splunk On-Call (VictorOps)
   type: Subsidiary
   url: https://apis.io/providers/victorops/
 - group: other
   href: https://artifacts.apis.io/splunk/capabilities/splunk-capability-edges.yml
-  title: ''
+  title: Splunk Business Capability Map
   type: CapabilityMap
   url: capabilities/splunk-capability-edges.yml
 - group: commercial
@@ -631,19 +630,19 @@ common:
   type: DataLicense
   url: data-license/splunk-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/splunk/splunk-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/splunk/token-meter
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://agent-observability-docs.splunk.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://agent-observability-docs.splunk.com/.well-known/skills/index.json
 coverage:
@@ -1072,7 +1071,7 @@ overview: 'Splunk publishes 1 API contract, indexed on the [APIs.io](https://api
   The Splunk catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Splunk''s developer surface includes CLI, signup flow, API reference, authentication, engineering blog, support, documentation, and 91 more developer resources.'
+  Splunk''s developer surface includes CLI, signup flow, API reference, authentication, engineering blog, support, documentation, and 90 more developer resources.'
 plans:
 - name: Splunk Plans Pricing
   plan_count: 18
@@ -1080,7 +1079,7 @@ plans:
 - name: Splunk Price Estimates
   plan_count: 0
   slug: splunk-price-estimates
-random_paper: 25
+random_paper: 29
 rate_limits:
 - limit_count: 2
   name: Splunk Rate Limits
@@ -1123,14 +1122,14 @@ rules:
   slug: splunk-spectral-rules
 score:
   band: strong
-  composite: 65.9
+  composite: 66.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: base
       contribution: -2.7
@@ -1145,15 +1144,15 @@ score:
       weight: 0.1
     base: 66.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.86
+    uncapped: 66.1
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 51
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
@@ -1169,7 +1168,7 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 65.8
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1185,9 +1184,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

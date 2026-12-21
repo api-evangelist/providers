@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -138,12 +142,16 @@ common:
   title: ''
   type: Signup
   url: https://screenshotone.com/
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://screenshotone.com/integrations/
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/screenshotone/mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/screenshotone/skills
 - group: company
@@ -151,15 +159,15 @@ common:
   type: Blog
   url: https://screenshotone.com/blog/rss.xml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/screenshotone/screenshotone-cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/screenshotone/screenshotone-rakazo-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/screenshotone/screenshotone-claude-plugin
 created: '2026-03-16'
@@ -191,7 +199,7 @@ overview: 'ScreenshotOne is listed with 3 APIs on the [APIs.io](https://apis.io/
   The ScreenshotOne catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ScreenshotOne''s developer surface includes authentication, documentation, signup flow, engineering blog, and 13 more developer resources.'
+  ScreenshotOne''s developer surface includes authentication, documentation, signup flow, engineering blog, and 14 more developer resources.'
 plans:
 - name: ScreenshotOne Plans Pricing
   plan_count: 3
@@ -216,14 +224,14 @@ rules:
   slug: screenshotone-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 7.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -233,7 +241,7 @@ score:
       weight: 0.1
     base: 34.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.89
+    uncapped: 33.17
   coverage:
     artifact_dirs: 19
     catalog_earned: 40.5
@@ -241,7 +249,7 @@ score:
     catalog_gap: 74.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 13.6
@@ -249,7 +257,7 @@ score:
     developer_ergonomics: 41.2
     discoverability: 63.3
     operational_transparency: 11.9
-  previous_composite: 33.1
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     contracts:
@@ -263,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

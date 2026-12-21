@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -158,7 +162,7 @@ common:
   type: IssueTracker
   url: https://github.com/tibber/Tibber.SDK.NET/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/tibber/Tibber.SDK.NET/blob/master/LICENSE
 - group: agent
@@ -187,42 +191,42 @@ common:
   url: https://www.postman.com/kinlaneapi/tibber/overview
 - group: design
   href: https://artifacts.apis.io/tibber/arazzo/tibber-consumption-report-workflow.yml
-  title: ''
+  title: Tibber Consumption Report
   type: Arazzo
   url: arazzo/tibber-consumption-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tibber/arazzo/tibber-current-price-by-home-workflow.yml
-  title: ''
+  title: Tibber Current Price By Home
   type: Arazzo
   url: arazzo/tibber-current-price-by-home-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tibber/arazzo/tibber-inspect-connected-device-workflow.yml
-  title: ''
+  title: Tibber Inspect Connected Device
   type: Arazzo
   url: arazzo/tibber-inspect-connected-device-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tibber/arazzo/tibber-price-alert-push-workflow.yml
-  title: ''
+  title: Tibber Price Alert Push
   type: Arazzo
   url: arazzo/tibber-price-alert-push-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tibber/arazzo/tibber-production-report-workflow.yml
-  title: ''
+  title: Tibber Production Report
   type: Arazzo
   url: arazzo/tibber-production-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tibber/arazzo/tibber-pull-device-history-workflow.yml
-  title: ''
+  title: Tibber Pull Device History
   type: Arazzo
   url: arazzo/tibber-pull-device-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tibber/arazzo/tibber-realtime-power-readiness-workflow.yml
-  title: ''
+  title: Tibber Real-Time Power Readiness
   type: Arazzo
   url: arazzo/tibber-realtime-power-readiness-workflow.yml
 - group: design
   href: https://artifacts.apis.io/tibber/arazzo/tibber-submit-meter-reading-workflow.yml
-  title: ''
+  title: Tibber Submit Meter Reading
   type: Arazzo
   url: arazzo/tibber-submit-meter-reading-workflow.yml
 - group: start
@@ -274,51 +278,51 @@ common:
   type: GitHubOrganization
   url: https://github.com/tibber
 - group: build
-  title: ''
+  title: Tibber.SDK.NET
   type: GitHubRepository
   url: https://github.com/tibber/Tibber.SDK.NET
 - group: build
-  title: ''
+  title: Tibber app for Athom Homey
   type: GitHubRepository
   url: https://github.com/tibber/com.tibber.athom
 - group: build
-  title: ''
+  title: Homevolt local API documentation
   type: GitHubRepository
   url: https://github.com/tibber/homevolt-local-api-doc
 - group: build
-  title: ''
+  title: tibber-httpclient
   type: GitHubRepository
   url: https://github.com/tibber/tibber-httpclient
 - group: build
-  title: ''
+  title: tibber-express-utils
   type: GitHubRepository
   url: https://github.com/tibber/tibber-express-utils
 - group: build
-  title: ''
+  title: tibber-aws
   type: GitHubRepository
   url: https://github.com/tibber/tibber-aws
 - group: build
-  title: ''
+  title: Official C# / .NET SDK
   type: SDKs
   url: https://github.com/tibber/Tibber.SDK.NET
 - group: build
-  title: ''
+  title: Community Node.js / TypeScript SDK (tibber-api)
   type: SDKs
   url: https://github.com/bisand/tibber-api
 - group: build
-  title: ''
+  title: Community PowerShell module (PSTibber)
   type: SDKs
   url: https://github.com/stefanes/PSTibber
 - group: build
-  title: ''
+  title: Community Java GraphQL client
   type: SDKs
   url: https://github.com/mkalen/tibber-graphql-client
 - group: build
-  title: ''
+  title: Home Assistant Tibber integration
   type: Plugins
   url: https://www.home-assistant.io/integrations/tibber/
 - group: build
-  title: ''
+  title: Fibaro Tibber Live integration
   type: Plugins
   url: https://marketplace.fibaro.com/items/tibber-live
 - group: company
@@ -326,7 +330,7 @@ common:
   type: Careers
   url: https://jobs.tibber.com/
 - group: operate
-  title: ''
+  title: Tibber Gebruikers (Netherlands user group)
   type: Forums
   url: https://www.facebook.com/groups/tibbergebruikers/
 - group: design
@@ -495,7 +499,7 @@ plans:
 - name: Tibber Plans Pricing
   plan_count: 4
   slug: tibber-plans-pricing
-random_paper: 16
+random_paper: 32
 rate_limits:
 - limit_count: 2
   name: Tibber Rate Limits
@@ -531,14 +535,14 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: developing
-  composite: 50.9
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.45
+      contribution: 1.56
       facet: regulatory
       mean: 13.2
-      score: 29.5
+      score: 23.6
       weight: 0.15
     - against: base
       contribution: -5.47
@@ -553,7 +557,7 @@ score:
       weight: 0.1
     base: 54.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.94
+    uncapped: 50.05
   coverage:
     artifact_dirs: 28
     catalog_earned: 71.0
@@ -561,7 +565,7 @@ score:
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.8
   facets:
     access_clarity: 48.9
     contract_governance: 27.3
@@ -578,7 +582,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 50.8
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     contracts:
@@ -591,9 +595,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 29.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

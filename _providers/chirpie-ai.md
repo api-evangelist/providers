@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-12-12'
+  score: 50.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://chirpie.ai/api/v1
@@ -62,7 +66,7 @@ artifact_total: 17
 common:
 - group: other
   href: https://artifacts.apis.io/chirpie-ai/capabilities/chirpie-ai-capability-edges.yml
-  title: ''
+  title: Chirpie Business Capability Map
   type: CapabilityMap
   url: capabilities/chirpie-ai-capability-edges.yml
 - group: operate
@@ -272,7 +276,7 @@ common:
   type: DataLicense
   url: data-license/chirpie-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://chirpie.ai/.well-known/agent-skills/index.json
 created: '2026-11-03'
@@ -322,7 +326,7 @@ plans:
 - name: Chirpie Plans Pricing
   plan_count: 6
   slug: chirpie-ai-plans-pricing
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 11
   name: Chirpie Rate Limits
@@ -347,18 +351,18 @@ scopes:
   summary_line: 9 scopes
 score:
   band: strong
-  composite: 54.7
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     base: 52.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.7
+    uncapped: 54.81
   coverage:
     artifact_dirs: 35
     catalog_earned: 86.8
@@ -380,7 +384,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.6
+  previous_composite: 54.7
   provenance:
     conformance: first-party
     contracts:
@@ -395,9 +399,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

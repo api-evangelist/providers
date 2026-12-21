@@ -4,6 +4,6 @@ layout: provider
 name: collectiveiqgroupltd
 nav: Providers
 network: true
-random_paper: 9
+random_paper: 5
 slug: collectiveiqgroupltd
 ---

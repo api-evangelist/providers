@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -78,7 +82,7 @@ artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/nextron-systems/capabilities/nextron-systems-capability-edges.yml
-  title: ''
+  title: Nextron Systems Business Capability Map
   type: CapabilityMap
   url: capabilities/nextron-systems-capability-edges.yml
 - group: agent
@@ -290,7 +294,7 @@ plans:
 - name: Nextron Systems Plans Pricing
   plan_count: 0
   slug: nextron-systems-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Nextron Systems Rate Limits
@@ -325,14 +329,14 @@ rules:
   slug: nextron-systems-thunderstorm-openapi-spectral-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 40.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.15
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -342,7 +346,7 @@ score:
       weight: 0.1
     base: 40.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.02
+    uncapped: 40.23
   coverage:
     artifact_dirs: 31
     catalog_earned: 55.3
@@ -358,7 +362,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 39.8
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -374,9 +378,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

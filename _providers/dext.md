@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -71,7 +75,7 @@ apis:
     question: How much activity does a client have on average?
   phrasing_ops: 3
   slug: dext-clients-api
-artifact_total: 17
+artifact_total: 18
 collections:
 - collection_type: open
   name: Dext Data Health & Insights Clients API
@@ -286,17 +290,15 @@ common:
   type: DataLicense
   url: data-license/dext-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://dext.com/.well-known/agent-skills/index.json
 coverage:
-  checked: '2026-12-09'
-  detail: Documentation pages are rendered via JavaScript, preventing machine‑readable spec discovery.
+  checked: '2026-12-12'
+  detail: Documentation pages are JavaScript-rendered and no machine‑readable OpenAPI spec was found.
   evidence:
   - status: 200
-    url: https://help.dext.com
-  - status: 200
-    url: https://dext.com/en/business/pricing
+    url: https://help.dext.com/
   reason: js-rendered-docs
   state: unreadable
 created: '2026-07-17'
@@ -339,46 +341,46 @@ plans:
 - name: Dext Price Estimates
   plan_count: 0
   slug: dext-price-estimates
-random_paper: 17
+random_paper: 37
 rate_limits:
 - limit_count: 1
   name: Dext Rate Limits
   slug: dext-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Dext API Rules
-  rule_count: 56
+  rule_count: 57
   severity_counts:
-    error: 54
+    error: 55
     hint: 0
     info: 1
     warn: 1
   slug: dext-rules
 score:
   band: exemplar
-  composite: 67.4
+  composite: 66.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.99
+      contribution: 2.49
       facet: regulatory
       mean: 12.1
-      score: 32.0
+      score: 28.7
       weight: 0.15
     base: 64.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.37
+    uncapped: 66.87
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 45
     catalog_earned: 74.8
     catalog_earned_first_party: 20.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.2
+  delta: -0.5
   facets:
     access_clarity: 97.9
     contract_governance: 35.6
@@ -386,7 +388,7 @@ score:
     developer_ergonomics: 48.3
     discoverability: 75.0
     operational_transparency: 61.9
-  previous_composite: 61.2
+  previous_composite: 67.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -408,10 +410,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 28.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -434,8 +436,10 @@ security:
   name: Dext Trust Center
   slug: dext-trust-center
   summary_line: ISO 27001, PCI DSS, GDPR
-skill_count: 2
+skill_count: 3
 skills:
+- name: dext-api
+  slug: dext-api-skill
 - name: pull-client-data-health-and-activity-stats-from-dext
   slug: dext-client-data-health
 - name: data-health

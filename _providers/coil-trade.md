@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -93,7 +97,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/coil-trade/capabilities/coil-trade-capability-edges.yml
-  title: ''
+  title: Coil Business Capability Map
   type: CapabilityMap
   url: capabilities/coil-trade-capability-edges.yml
 - group: agent
@@ -198,7 +202,7 @@ common:
   type: Website
   url: https://coil.trade/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://coil.trade/.well-known/agent-skills/index.json
 created: '2026-11-04'
@@ -216,7 +220,7 @@ overview: 'Coil publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Coil''s developer surface includes authentication, documentation, engineering blog, API reference, and 20 more developer resources.'
-random_paper: 16
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -232,14 +236,14 @@ rules:
   slug: coil-trade-rules
 score:
   band: thin
-  composite: 38.5
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.79
+      contribution: 1.03
       facet: regulatory
       mean: 20.6
-      score: 25.9
+      score: 27.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -249,7 +253,7 @@ score:
       weight: 0.1
     base: 38.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.48
+    uncapped: 38.72
   coverage:
     artifact_dirs: 21
     catalog_earned: 42.8
@@ -257,7 +261,7 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 23.4
     contract_governance: 22.0
@@ -265,7 +269,7 @@ score:
     developer_ergonomics: 32.0
     discoverability: 83.9
     operational_transparency: 14.3
-  previous_composite: 38.6
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -280,9 +284,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -76,54 +80,54 @@ common:
   type: DomainSecurity
   url: security/wing-cloud-domain-security.yml
 - group: company
-  title: ''
+  title: Wing Website
   type: Website
   url: https://www.winglang.io
 - group: start
-  title: ''
+  title: Wing Developer Portal
   type: DeveloperPortal
   url: https://www.winglang.io
 - group: docs
-  title: ''
+  title: Wing Documentation
   type: Documentation
   url: https://www.winglang.io/docs/
 - group: start
-  title: ''
+  title: Install the Wing CLI
   type: GettingStarted
   url: https://www.winglang.io/docs/start-here/installation
 - group: start
-  title: ''
+  title: Wing Playground
   type: Sandbox
   url: https://www.winglang.io/play/
 - group: operate
-  title: ''
+  title: Wing Discord Community
   type: Support
   url: http://t.winglang.io/discord
 - group: operate
-  title: ''
+  title: Wing Roadmap
   type: Roadmap
   url: https://www.winglang.io/contributing/status#roadmap
 - group: build
-  title: ''
+  title: winglang on GitHub
   type: GitHubOrganization
   url: https://github.com/winglang
 - group: build
-  title: ''
+  title: winglang/wing
   type: SourceCode
   url: https://github.com/winglang/wing
 - group: build
   href: https://artifacts.apis.io/wing-cloud/packages/wing-cloud-packages.yml
-  title: ''
+  title: Wing Packages
   type: Packages
   url: packages/wing-cloud-packages.yml
 - group: build
   href: https://artifacts.apis.io/wing-cloud/packages/wing-cloud-packages.yml
-  title: ''
+  title: Wing SDK (@winglang/sdk)
   type: SDKs
   url: packages/wing-cloud-packages.yml
 - group: build
   href: https://artifacts.apis.io/wing-cloud/cli/wing-cloud-cli.yml
-  title: ''
+  title: Wing CLI
   type: CLI
   url: cli/wing-cloud-cli.yml
 created: '2026-07-17'
@@ -138,21 +142,21 @@ overview: 'Wing Cloud is profiled on the [APIs.io](https://apis.io/) network. Ta
 
 
   Wing Cloud''s developer surface includes engineering blog, documentation, getting-started guide, sandbox, support, CLI, and 13 more developer resources.'
-random_paper: 9
+random_paper: 17
 score:
   band: emerging
-  composite: 17.3
+  composite: 17.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 7.8
       weight: 0.15
     base: 18.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.31
+    uncapped: 17.59
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -160,7 +164,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -168,16 +172,16 @@ score:
     developer_ergonomics: 47.7
     discoverability: 48.2
     operational_transparency: 33.3
-  previous_composite: 15.6
+  previous_composite: 17.3
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -188,7 +192,7 @@ security:
 - kind: domain-security
   name: Wing Cloud Domain Security
   slug: wing-cloud-domain-security
-  summary_line: DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: wing-cloud
 tags:
 - Company

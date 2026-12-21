@@ -1,21 +1,25 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
@@ -24,26 +28,37 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-12-12'
+  score: 26.6
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 16
+  human_in_the_loop: 0
+  name: The Movie Database (TMDB) Agentic Access
+  operation_count: 152
+  slug: tmdb-agentic-access
+  summary_line: 152 operations · 16 acting
 api_count: 21
 apis:
 - baseURL: https://api.themoviedb.org
@@ -151,11 +166,76 @@ apis:
   description: The Watch API from The Movie Database — 3 operation(s) for watch.
   name: The Movie Database Watch API
   slug: tmdb-watch-api
-artifact_total: 475
+artifact_total: 482
 common:
+- group: agent
+  href: https://artifacts.apis.io/tmdb/agentic-access/tmdb-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/tmdb-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/tmdb/rules/tmdb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tmdb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tmdb/rules/tmdb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tmdb-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/tmdb/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/tmdb/authentication/tmdb-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/tmdb-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/tmdb/errors/tmdb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tmdb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tmdb/conformance/tmdb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tmdb-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/tmdb/llms/tmdb-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tmdb-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tmdb/well-known/tmdb-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tmdb-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tmdb/hosts/tmdb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tmdb-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tmdb/integrations/tmdb-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tmdb-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tmdb/vendors/tmdb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tmdb-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tmdb/packages/tmdb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tmdb-packages.yml
 - group: other
   href: https://artifacts.apis.io/tmdb/capabilities/tmdb-capability-edges.yml
-  title: ''
+  title: The Movie Database Business Capability Map
   type: CapabilityMap
   url: capabilities/tmdb-capability-edges.yml
 - group: auth
@@ -216,55 +296,55 @@ common:
   type: Wrappers
   url: https://developer.themoviedb.org/docs/wrappers-and-libraries
 - group: build
-  title: ''
+  title: tmdbsimple (Python)
   type: SDKs
   url: https://github.com/celiao/tmdbsimple
 - group: build
-  title: ''
+  title: tmdbsimple (PyPI)
   type: SDKs
   url: https://pypi.org/project/tmdbsimple/
 - group: build
-  title: ''
+  title: moviedb-promise (JavaScript)
   type: SDKs
   url: https://github.com/grantholle/moviedb-promise
 - group: build
-  title: ''
+  title: moviedb-promise (npm)
   type: SDKs
   url: https://www.npmjs.com/package/moviedb-promise
 - group: build
-  title: ''
+  title: tmdb (TypeScript)
   type: SDKs
   url: https://github.com/leandrowkz/tmdb
 - group: build
-  title: ''
+  title: tmdb-ts (TypeScript)
   type: SDKs
   url: https://github.com/blakejoy/tmdb-ts
 - group: build
-  title: ''
+  title: TMDbLib (.NET)
   type: SDKs
   url: https://github.com/LordMike/TMDbLib
 - group: build
-  title: ''
+  title: golang-tmdb (Go)
   type: SDKs
   url: https://github.com/cyruzin/golang-tmdb
 - group: build
-  title: ''
+  title: go-tmdb (Go)
   type: SDKs
   url: https://github.com/ryanbradynd05/go-tmdb
 - group: build
-  title: ''
+  title: TMDb (Swift)
   type: SDKs
   url: https://github.com/adamayoung/TMDb
 - group: build
-  title: ''
+  title: php-tmdb-api (PHP)
   type: SDKs
   url: https://github.com/wtfzdotnet/php-tmdb-api
 - group: build
-  title: ''
+  title: themoviedb (Ruby)
   type: SDKs
   url: https://github.com/ahmetabdi/themoviedb
 - group: build
-  title: ''
+  title: themoviedbapi (Java)
   type: SDKs
   url: https://github.com/c-eg/themoviedbapi
 - group: build
@@ -273,32 +353,32 @@ common:
   url: https://github.com/leonardogilrodriguez/mcp-tmdb
 - group: commercial
   href: https://artifacts.apis.io/tmdb/plans/tmdb-plans-pricing.yml
-  title: ''
+  title: Plans & Pricing
   type: Plans
   url: plans/tmdb-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/tmdb/rate-limits/tmdb-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/tmdb-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/tmdb/finops/tmdb-finops.yml
-  title: ''
+  title: FinOps
   type: FinOps
   url: finops/tmdb-finops.yml
 - group: design
   href: https://artifacts.apis.io/tmdb/rules/tmdb-rules.yml
-  title: ''
+  title: Spectral Rules
   type: SpectralRules
   url: rules/tmdb-rules.yml
 - group: design
   href: https://artifacts.apis.io/tmdb/vocabulary/tmdb-vocabulary.yml
-  title: ''
+  title: Vocabulary
   type: Vocabulary
   url: vocabulary/tmdb-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/tmdb/json-ld/tmdb-context.jsonld
-  title: ''
+  title: JSON-LD Context
   type: JSONLD
   url: json-ld/tmdb-context.jsonld
 - group: commercial
@@ -326,6 +406,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tmdb-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: All attempted OpenAPI endpoints (e.g., https://developer.themoviedb.org/openapi.json, https://api.themoviedb.org/3/openapi.json) returned 404 or were blocked, and the documentation provides only markdown guides without a spec.
+  evidence:
+  - status: 404
+    url: https://developer.themoviedb.org/openapi.json
+  - status: error
+    url: https://api.themoviedb.org/3/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-28'
 description: The Movie Database (TMDB) is a community-built movie, TV, and people metadata catalog with a free REST API used by streaming apps, recommendation engines, second-screen experiences, fan sites, and AI/ML workflows. The TMDB API v3 exposes ~150 endpoints across movies, TV series, seasons, episodes, people, credits, images, collections, companies, networks, keywords, genres, reviews, lists, certifications, trending, discover/search, watch providers, account/lists, authentication, and configuration. A v4 surface adds OAuth-style user authentication and richer list management. Non-commercial use is free; commercial use requires a separate written agreement with TMDB.
 examples:
@@ -1697,12 +1787,12 @@ overview: 'The Movie Database (TMDB) publishes 21 API contracts indexed on the [
   The The Movie Database (TMDB) catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  The Movie Database (TMDB)''s developer surface includes documentation, signup flow, authentication, support, tooling, and 35 more developer resources.'
+  The Movie Database (TMDB)''s developer surface includes authentication, documentation, signup flow, support, tooling, and 48 more developer resources.'
 plans:
 - name: The Movie Database (TMDB) Plans Pricing
   plan_count: 2
   slug: tmdb-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: The Movie Database (TMDB) Rate Limits
@@ -1732,15 +1822,15 @@ rules:
     warn: 22
   slug: tmdb-rules
 score:
-  band: developing
-  composite: 52.9
+  band: strong
+  composite: 55.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.2
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 23.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1748,49 +1838,69 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.08
+    base: 55.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.9
+    uncapped: 55.52
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 38
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 2.6
   facets:
     access_clarity: 46.8
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 65.5
-    developer_ergonomics: 54.7
-    discoverability: 78.6
+    developer_ergonomics: 56.4
+    discoverability: 89.3
     operational_transparency: 40.5
-  previous_composite: 53.2
+  previous_composite: 52.9
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 21
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/tmdb/tmdb-2026-06-20T195425.png
 security:
+- kind: authentication
+  name: The Movie Database (TMDB) Authentication
+  slug: tmdb-authentication
+  summary_line: 3 schemes
 - kind: domain-security
   name: The Movie Database (TMDB) Domain Security
   slug: tmdb-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: tmdb-authentication-create-session-from-login
+  slug: tmdb-authentication-create-session-from-login
+- name: tmdb-list-create-and-add-movie
+  slug: tmdb-list-create-and-add-movie
+- name: tmdb-manage-favorites
+  slug: tmdb-manage-favorites
+- name: tmdb-movie-full-info
+  slug: tmdb-movie-full-info
+- name: tmdb-tv-popular-details
+  slug: tmdb-tv-popular-details
 slug: tmdb
 tags:
 - Catalog

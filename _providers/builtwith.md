@@ -19,7 +19,7 @@ agent_readiness:
     agent_card: conformant
     agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
     cli: full
     consent_identity: deployed
@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 68.2
-  scored_at: '2026-12-12'
+  score: 71.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -650,7 +654,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/builtwith/capabilities/builtwith-capability-edges.yml
-  title: ''
+  title: BuiltWith Business Capability Map
   type: CapabilityMap
   url: capabilities/builtwith-capability-edges.yml
 - group: agent
@@ -667,7 +671,7 @@ common:
   type: Releases
   url: https://github.com/builtwith/builtwith-mcp/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/builtwith/builtwith-mcp/blob/main/LICENSE
 - group: agent
@@ -739,12 +743,12 @@ common:
   url: finops/builtwith-finops.yml
 - group: other
   href: https://artifacts.apis.io/builtwith/a2a/builtwith-a2a.yml
-  title: ''
+  title: BuiltWith A2A Agent Card (conformant, A2A 0.3.0)
   type: AgentCard
   url: a2a/builtwith-a2a.yml
 - group: agent
   href: https://artifacts.apis.io/builtwith/mcp/builtwith-mcp.yml
-  title: ''
+  title: BuiltWith hosted MCP server (48 tools, streamable HTTP)
   type: MCPServer
   url: mcp/builtwith-mcp.yml
 - group: build
@@ -764,7 +768,7 @@ common:
   url: well-known/builtwith-well-known.yml
 - group: other
   href: https://artifacts.apis.io/builtwith/well-known/builtwith-api-catalog.json
-  title: ''
+  title: RFC 9727 api-catalog linkset
   type: APICatalog
   url: well-known/builtwith-api-catalog.json
 - group: auth
@@ -773,7 +777,7 @@ common:
   type: SecurityTxt
   url: well-known/builtwith-security.txt
 - group: auth
-  title: ''
+  title: RFC 9116 security contact and PGP key
   type: Security
   url: https://builtwith.com/.well-known/security.txt
 - group: auth
@@ -788,7 +792,7 @@ common:
   url: packages/builtwith-packages.yml
 - group: build
   href: https://artifacts.apis.io/builtwith/packages/builtwith-packages.yml
-  title: ''
+  title: First-party client libraries and CLI
   type: SDKs
   url: packages/builtwith-packages.yml
 - group: build
@@ -803,12 +807,12 @@ common:
   url: conventions/builtwith-conventions.yml
 - group: design
   href: https://artifacts.apis.io/builtwith/conventions/builtwith-conventions.yml
-  title: ''
+  title: Idempotency-Key on account credit purchases
   type: Idempotency
   url: conventions/builtwith-conventions.yml
 - group: design
   href: https://artifacts.apis.io/builtwith/errors/builtwith-error-codes.yml
-  title: ''
+  title: BuiltWith API error-code registry
   type: ErrorCatalog
   url: errors/builtwith-error-codes.yml
 - group: design
@@ -838,12 +842,12 @@ common:
   url: components/builtwith-components.yml
 - group: agent
   href: https://artifacts.apis.io/builtwith/skills/_index.yml
-  title: ''
+  title: BuiltWith agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: docs
   href: https://artifacts.apis.io/builtwith/asyncapi/builtwith-live-feed-asyncapi.yml
-  title: ''
+  title: BuiltWith Live Feed API events
   type: AsyncAPI
   url: asyncapi/builtwith-live-feed-asyncapi.yml
 - group: design
@@ -853,17 +857,17 @@ common:
   url: vocabulary/builtwith-vocabulary.yml
 - group: docs
   href: https://artifacts.apis.io/builtwith/json-schema/builtwith-domain-schema.json
-  title: ''
+  title: Domain lookup schema
   type: JSONSchema
   url: json-schema/builtwith-domain-schema.json
 - group: docs
   href: https://artifacts.apis.io/builtwith/json-schema/builtwith-change-schema.json
-  title: ''
+  title: Technology change schema
   type: JSONSchema
   url: json-schema/builtwith-change-schema.json
 - group: docs
   href: https://artifacts.apis.io/builtwith/json-schema/builtwith-lists-schema.json
-  title: ''
+  title: Technology lists schema
   type: JSONSchema
   url: json-schema/builtwith-lists-schema.json
 - group: design
@@ -878,32 +882,32 @@ common:
   url: rules/builtwith-jsonschema-spectral-rules.yml
 - group: build
   href: https://artifacts.apis.io/builtwith/examples/builtwith-domain-example.json
-  title: ''
+  title: Domain lookup example
   type: Examples
   url: examples/builtwith-domain-example.json
 - group: build
   href: https://artifacts.apis.io/builtwith/examples/builtwith-lists-example.json
-  title: ''
+  title: Technology lists example
   type: Examples
   url: examples/builtwith-lists-example.json
 - group: build
   href: https://artifacts.apis.io/builtwith/examples/builtwith-trends-example.json
-  title: ''
+  title: Technology trends example
   type: Examples
   url: examples/builtwith-trends-example.json
 - group: build
   href: https://artifacts.apis.io/builtwith/examples/builtwith-change-example.json
-  title: ''
+  title: Technology change example
   type: Examples
   url: examples/builtwith-change-example.json
 - group: other
   href: https://artifacts.apis.io/builtwith/overlays/builtwith-rest-api-overlay.yaml
-  title: ''
+  title: API Evangelist overlay for the published REST OpenAPI
   type: Overlay
   url: overlays/builtwith-rest-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/builtwith/overlays/builtwith-x402-pay-per-call-overlay.yaml
-  title: ''
+  title: API Evangelist overlay for the x402 pay-per-call OpenAPI
   type: Overlay
   url: overlays/builtwith-x402-pay-per-call-overlay.yaml
 - group: start
@@ -968,7 +972,7 @@ common:
   type: DataLicense
   url: data-license/builtwith-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://builtwith.com/.well-known/agent-skills/index.json
 created: 2026-06-13
@@ -1033,7 +1037,7 @@ plans:
 - name: BuiltWith Price Estimates
   plan_count: 0
   slug: builtwith-price-estimates
-random_paper: 8
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: BuiltWith Rate Limits
@@ -1057,14 +1061,14 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 63.8
+  composite: 64.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.1
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 42.4
       weight: 0.15
     - against: base
       contribution: -3.98
@@ -1079,15 +1083,15 @@ score:
       weight: 0.1
     base: 64.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.84
+    uncapped: 64.17
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 47
     catalog_earned: 73.8
     catalog_earned_first_party: 12.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
     access_clarity: 83.0
     contract_governance: 41.7
@@ -1104,7 +1108,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 63.7
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1120,9 +1124,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1136,7 +1140,7 @@ security:
 - kind: domain-security
   name: BuiltWith Domain Security
   slug: builtwith-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: BuiltWith Vulnerability Disclosure
   slug: builtwith-vulnerability-disclosure

@@ -48,7 +48,7 @@ common:
   type: License
   url: https://github.com/google-gemini/gemini-cli/blob/main/LICENSE
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google-gemini/gemini-skills
 created: '2025-01-01'
@@ -63,7 +63,7 @@ overview: 'GEMINI.md is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   GEMINI.md''s developer surface includes documentation and 9 more developer resources.'
-random_paper: 19
+random_paper: 7
 screenshot: https://apis.io/screenshots/gemini-md/gemini-md-2026-06-20T181723.png
 skill_count: 3
 skills:

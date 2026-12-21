@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-12-12'
+  score: 25.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -230,7 +234,7 @@ common:
   url: finops/shift4-payments-finops.yml
 - group: other
   href: https://artifacts.apis.io/shift4-payments/capabilities/shift4-payments-capability-edges.yml
-  title: ''
+  title: Shift4 Payments Business Capability Map
   type: CapabilityMap
   url: capabilities/shift4-payments-capability-edges.yml
 - group: agent
@@ -280,6 +284,14 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/shift4developer
+- group: build
+  title: WooCommerce Plugin
+  type: Integrations
+  url: https://github.com/shift4developer/shift4-woocommerce
+- group: build
+  title: Salesforce B2C Commerce Cartridge
+  type: Integrations
+  url: https://github.com/shift4developer/shift4-salesforce-b2c
 - group: design
   title: ''
   type: Vocabulary
@@ -371,12 +383,12 @@ overview: 'Shift4 Payments publishes 1 API contract, indexed on the [APIs.io](ht
   The Shift4 Payments catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Shift4 Payments'' developer surface includes authentication, documentation, API reference, code examples, support, and 11 more developer resources.'
+  Shift4 Payments'' developer surface includes authentication, documentation, API reference, code examples, support, and 13 more developer resources.'
 plans:
 - name: Shift4 Payments Plans Pricing
   plan_count: 1
   slug: shift4-payments-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Shift4 Payments Rate Limits
@@ -407,14 +419,14 @@ rules:
   slug: shift4-payments-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 36.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.21
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 11.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -424,7 +436,7 @@ score:
       weight: 0.1
     base: 37.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.75
+    uncapped: 35.99
   coverage:
     artifact_dirs: 20
     catalog_earned: 51.0
@@ -432,7 +444,7 @@ score:
     catalog_gap: 64.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.2
   facets:
     access_clarity: 4.3
     contract_governance: 27.3
@@ -440,7 +452,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 42.9
     operational_transparency: 9.5
-  previous_composite: 37.0
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     contracts:
@@ -453,9 +465,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

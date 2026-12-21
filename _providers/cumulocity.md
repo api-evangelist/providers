@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 154
   human_in_the_loop: 9
@@ -1410,7 +1414,7 @@ common:
   url: https://www.cumulocity.com/
 - group: other
   href: https://artifacts.apis.io/cumulocity/capabilities/cumulocity-capability-edges.yml
-  title: ''
+  title: Cumulocity Business Capability Map
   type: CapabilityMap
   url: capabilities/cumulocity-capability-edges.yml
 - group: build
@@ -1441,23 +1445,23 @@ common:
   type: Documentation
   url: https://www.cumulocity.com/docs/
 - group: docs
-  title: ''
+  title: Cumulocity OpenAPI Specifications
   type: Documentation
   url: https://cumulocity.com/api/
 - group: docs
-  title: ''
+  title: Core API
   type: Documentation
   url: https://cumulocity.com/api/core/
 - group: docs
-  title: ''
+  title: DataHub API
   type: Documentation
   url: https://cumulocity.com/api/datahub/
 - group: docs
-  title: ''
+  title: Digital Twin Manager API
   type: Documentation
   url: https://cumulocity.com/api/dtm/
 - group: docs
-  title: ''
+  title: Edge API
   type: Documentation
   url: https://cumulocity.com/api/edge/
 - group: start
@@ -1465,221 +1469,233 @@ common:
   type: GettingStarted
   url: https://cumulocity.com/docs/welcome/quickstart/
 - group: docs
-  title: ''
+  title: Platform Introduction
   type: Documentation
   url: https://cumulocity.com/docs/concepts/introduction/
 - group: docs
-  title: ''
+  title: Domain Model
   type: Documentation
   url: https://cumulocity.com/docs/concepts/domain-model/
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://cumulocity.com/docs/authentication/
 - group: docs
-  title: ''
+  title: REST API General Aspects
   type: Documentation
   url: https://cumulocity.com/docs/reference/general-aspects/
 - group: docs
-  title: ''
+  title: REST Conventions
   type: Documentation
   url: https://cumulocity.com/docs/reference/rest-conventions/
 - group: docs
-  title: ''
+  title: Notifications 2.0
   type: Documentation
   url: https://cumulocity.com/docs/reference/notifications/
 - group: docs
-  title: ''
+  title: MQTT Device Integration
   type: Documentation
   url: https://cumulocity.com/docs/device-integration/mqtt/
 - group: docs
-  title: ''
+  title: SmartREST 2.0
   type: Documentation
   url: https://cumulocity.com/docs/smartrest/smartrest-two/
 - group: docs
-  title: ''
+  title: Microservice SDK
   type: Documentation
   url: https://cumulocity.com/docs/microservice-sdk/
 - group: docs
-  title: ''
+  title: Web SDK
   type: Documentation
   url: https://cumulocity.com/docs/web-sdk/
 - group: docs
-  title: ''
+  title: Web SDK Overview
   type: Documentation
   url: https://cumulocity.com/docs/web-sdk/web-sdk-overview/
 - group: docs
-  title: ''
+  title: Streaming Analytics
   type: Documentation
   url: https://cumulocity.com/docs/streaming-analytics/
 - group: docs
-  title: ''
+  title: DataHub Overview
   type: Documentation
   url: https://cumulocity.com/docs/datahub/datahub-overview/
 - group: docs
-  title: ''
+  title: Digital Twin Manager Overview
   type: Documentation
   url: https://cumulocity.com/docs/digital-twin-manager/dtm-overview/
 - group: docs
-  title: ''
+  title: Edge Overview
   type: Documentation
   url: https://cumulocity.com/docs/edge/edge-overview/
 - group: operate
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: https://cumulocity.com/docs/release-notes/
 - group: operate
-  title: ''
+  title: Cumulocity Status
   type: StatusPage
   url: https://status.cumulocity.com
 - group: operate
-  title: ''
+  title: Tech Community
   type: Forums
   url: https://community.cumulocity.com
 - group: operate
-  title: ''
+  title: Support
   type: Support
   url: https://cumulocity.com/contact-support/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://cumulocity.com/legal/terms/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://cumulocity.com/legal/privacy/
 - group: docs
-  title: ''
+  title: Data Processing Addendum
   type: Documentation
   url: https://cumulocity.com/legal/dpa/
 - group: auth
-  title: ''
+  title: Trust Center
   type: TrustCenter
   url: https://cumulocity.com/trust-center/
 - group: auth
-  title: ''
+  title: Security
   type: Security
   url: https://cumulocity.com/security/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://cumulocity.com/pricing/
 - group: start
-  title: ''
+  title: Free Trial
   type: Signup
   url: https://cumulocity.com/free-trial/
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://cumulocity.com/blog/
 - group: company
-  title: ''
+  title: Press Releases
   type: Press
   url: https://cumulocity.com/press-releases/
 - group: other
-  title: ''
+  title: Case Studies
   type: CaseStudies
   url: https://cumulocity.com/case-studies/
 - group: other
-  title: ''
+  title: Events
   type: Events
   url: https://cumulocity.com/events/
 - group: learn
-  title: ''
+  title: YouTube
   type: Video
   url: https://www.youtube.com/@CumulocityIoT
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/cumulocity/
 - group: build
-  title: ''
+  title: Cumulocity IoT GitHub Organization
   type: GitHubOrganization
   url: https://github.com/Cumulocity-IoT
 - group: build
-  title: ''
+  title: Software AG GitHub Organization (legacy)
   type: GitHubOrganization
   url: https://github.com/SoftwareAG
 - group: build
-  title: ''
+  title: Java Client SDK
   type: SDKs
   url: https://github.com/Cumulocity-IoT/cumulocity-clients-java
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/Cumulocity-IoT/cumulocity-python-api
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/Cumulocity-IoT/cumulocity-sdk-dotnet
 - group: build
-  title: ''
+  title: JavaScript/TypeScript Client (@c8y/client)
   type: SDKs
   url: https://www.npmjs.com/package/@c8y/client
 - group: build
-  title: ''
+  title: Cumulocity UI Toolkit
   type: SDKs
   url: https://github.com/Cumulocity-IoT/cumulocity-ui-toolkit
 - group: build
-  title: ''
+  title: go-c8y-cli (community CLI)
   type: CLI
   url: https://github.com/reubenmiller/go-c8y-cli
 - group: build
-  title: ''
+  title: go-c8y (Go client library)
   type: SDKs
   url: https://github.com/reubenmiller/go-c8y
 - group: build
-  title: ''
+  title: Microservice Maven Archetype
   type: Tools
   url: https://github.com/Cumulocity-IoT/cumulocity-microservice-archetype
 - group: build
-  title: ''
+  title: SDK Examples
   type: CodeExamples
   url: https://github.com/Cumulocity-IoT/cumulocity-examples
 - group: build
-  title: ''
+  title: Dynamic Mapper (any broker -> Cumulocity)
   type: Tools
   url: https://github.com/Cumulocity-IoT/cumulocity-dynamic-mapper
 - group: build
-  title: ''
+  title: LoRa Framework
+  type: Integrations
+  url: https://github.com/Cumulocity-IoT/cumulocity-lora
+- group: build
+  title: Node-RED Microservice
+  type: Integrations
+  url: https://github.com/Cumulocity-IoT/cumulocity-node-red
+- group: build
+  title: Python Reference Device Management Agent
   type: CodeExamples
   url: https://github.com/Cumulocity-IoT/cumulocity-devicemanagement-agent
 - group: build
-  title: ''
+  title: Cumulocity MCP Server (Python)
   type: Tools
   url: https://github.com/Cumulocity-IoT/cumulocity-mcp-server
 - group: build
-  title: ''
+  title: c8y AI Sandbox (MCP microservice)
   type: Tools
   url: https://github.com/Cumulocity-IoT/c8y-ai-sandbox
 - group: build
-  title: ''
+  title: Cypress Test Toolkit
   type: Tools
   url: https://github.com/Cumulocity-IoT/cumulocity-cypress
 - group: build
-  title: ''
+  title: Subtenant Management Tool
   type: Tools
   url: https://github.com/Cumulocity-IoT/cumulocity-subtenant-management
 - group: build
-  title: ''
+  title: Apama Analytics Builder Block SDK
   type: SDKs
   url: https://github.com/Cumulocity-IoT/apama-analytics-builder-block-sdk
 - group: build
-  title: ''
+  title: Apama EPL Apps Tools
   type: Tools
   url: https://github.com/Cumulocity-IoT/apama-eplapps-tools
 - group: build
-  title: ''
+  title: Streaming Analytics Sample Template
   type: CodeExamples
   url: https://github.com/Cumulocity-IoT/streaming-analytics-sample-repo-template
 - group: build
-  title: ''
+  title: Cloud Remote Access HTTP Proxy
   type: Tools
   url: https://github.com/Cumulocity-IoT/cumulocity-remote-access-cloud-http-proxy
 - group: docs
-  title: ''
+  title: Open-Source Repository Overview
   type: Documentation
   url: https://github.com/Cumulocity-IoT/cumulocity-os-repo-overview
+- group: build
+  title: thin-edge.io
+  type: Integrations
+  url: https://thin-edge.io/
 - group: commercial
   href: https://artifacts.apis.io/cumulocity/plans/cumulocity-plans-pricing.yml
   title: ''
@@ -1696,15 +1712,15 @@ common:
   type: FinOps
   url: finops/cumulocity-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cumulocity-iot/cumulocity-skills-community
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cumulocity-iot/cumulocity-ui-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/cumulocity-iot/cumulocity-fleet-intelligence-demos
 created: '2026-05-25T00:00:00.000Z'
@@ -1804,7 +1820,7 @@ overview: 'Cumulocity publishes 4 API contracts, indexed on the [APIs.io](https:
   The Cumulocity catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Cumulocity''s developer surface includes pricing, authentication, developer portal, documentation, getting-started guide, changelog, support, and 68 more developer resources.'
+  Cumulocity''s developer surface includes pricing, authentication, developer portal, documentation, getting-started guide, changelog, support, and 71 more developer resources.'
 plans:
 - name: Cumulocity Plans Pricing
   plan_count: 5
@@ -1812,7 +1828,7 @@ plans:
 - name: Cumulocity Price Estimates
   plan_count: 0
   slug: cumulocity-price-estimates
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Cumulocity Rate Limits
@@ -1855,24 +1871,24 @@ rules:
   slug: cumulocity-rules
 score:
   band: exemplar
-  composite: 71.1
+  composite: 68.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.57
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 32.2
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 63.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.1
+    uncapped: 68.74
   coverage:
     artifact_dirs: 29
     catalog_earned: 79.5
@@ -1880,7 +1896,7 @@ score:
     catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: -2.4
   facets:
     access_clarity: 74.5
     contract_governance: 13.6
@@ -1888,7 +1904,7 @@ score:
     developer_ergonomics: 70.2
     discoverability: 80.4
     operational_transparency: 47.6
-  previous_composite: 69.6
+  previous_composite: 71.1
   provenance:
     agentic_access: derived
     contracts:
@@ -1901,13 +1917,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/cumulocity/cumulocity-2026-06-20T175331.png
 security:
 - kind: authentication

@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: medium
-  label: Enterprise
+  label: Paid
   onboarding: unknown
-  pricing: enterprise
+  pricing: paid
   public: false
   source:
   - plans
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: hosted
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-12-12'
+  score: 61.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 1
@@ -124,7 +128,7 @@ apis:
   description: Read-only low-PII lookup catalogues.
   name: HollyHR Reference Data API
   slug: hollyhr-com-reference-data-api
-artifact_total: 35
+artifact_total: 36
 asyncapis:
 - description: ''
   name: Hollyhr Com Webhooks
@@ -190,7 +194,7 @@ common:
   url: security/hollyhr-com-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/hollyhr-com/capabilities/hollyhr-com-capability-edges.yml
-  title: ''
+  title: HollyHR Business Capability Map
   type: CapabilityMap
   url: capabilities/hollyhr-com-capability-edges.yml
 - group: agent
@@ -340,6 +344,18 @@ common:
   title: ''
   type: Website
   url: https://www.hollyhr.com/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.hollyhr.com
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://app.hollyhr.com/api/mcp
+- group: auth
+  title: ''
+  type: OAuthPRM
+  url: https://app.hollyhr.com/.well-known/oauth-protected-resource/api/mcp
 created: '2026-11-11'
 description: HollyHR provides simple HR software for small UK teams, offering people records, holiday, sickness, document management and onboarding in one place. It is free for up to 10 active employees and targets small businesses seeking an easy-to-use HR solution. The platform streamlines HR processes, supports compliance with UK employment regulations, and integrates with popular payroll and collaboration tools, delivering a unified experience for managing staff, time off, and HR documentation.
 image: https://www.hollyhr.com/opengraph-image-pwu6ef?81c03fdda780f781
@@ -368,6 +384,10 @@ jsonld:
   property_count: 18
   slug: hollyhr-com-context
 layout: provider
+mcp_servers:
+- description: ''
+  name: HollyHR MCP Server
+  slug: mcp
 modified: '2026-11-11'
 name: HollyHR
 nav: Providers
@@ -378,10 +398,10 @@ overview: 'HollyHR publishes 1 API contract, indexed on the [APIs.io](https://ap
   The HollyHR catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  HollyHR''s developer surface includes signup flow, changelog, authentication, support, pricing, getting-started guide, documentation, and 38 more developer resources.'
+  HollyHR''s developer surface includes signup flow, changelog, authentication, support, pricing, getting-started guide, documentation, and 41 more developer resources.'
 plans:
 - name: HollyHR Plans Pricing
-  plan_count: 1
+  plan_count: 2
   slug: hollyhr-com-plans-pricing
 random_paper: 14
 rate_limits:
@@ -403,39 +423,39 @@ rules:
   slug: hollyhr-com-rules
 score:
   band: strong
-  composite: 65.0
+  composite: 66.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.47
+      contribution: 2.85
       facet: regulatory
       mean: 18.8
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 60.47
+    base: 64.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.01
+    uncapped: 66.3
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 1.3
   facets:
-    access_clarity: 57.4
+    access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 81.0
     developer_ergonomics: 62.2
-    discoverability: 83.9
-    operational_transparency: 40.5
+    discoverability: 85.0
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -444,13 +464,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 62.2
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -459,20 +473,20 @@ score:
       derived: 0
       marker_coverage: 100.0
       total: 14
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/hollyhr-com/hollyhr-com-2026-12-08T214847.png
 security:
 - kind: authentication

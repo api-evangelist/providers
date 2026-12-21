@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-12-12'
+  score: 34.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -359,11 +363,6 @@ apis:
   slug: workday-integration-prospects-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
-  description: The Reference Data API from Workday Integration — 8 operation(s) for reference data.
-  name: Workday Integration Reference Data API
-  slug: workday-integration-reference-data-api
-- baseURL: https://wd2-impl-services1.workday.com/ccx/service
-  baseurl_source: declared
   description: The Requests API from Workday Integration — 2 operation(s) for requests.
   name: Workday Integration Requests API
   slug: workday-integration-requests-api
@@ -459,11 +458,6 @@ apis:
   slug: workday-integration-validations-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
-  description: The Workers API from Workday Integration — 10 operation(s) for workers.
-  name: Workday Integration Workers API
-  slug: workday-integration-workers-api
-- baseURL: https://wd2-impl-services1.workday.com/ccx/service
-  baseurl_source: declared
   description: The Workforce Planning API from Workday Integration — 2 operation(s) for workforce planning.
   name: Workday Integration Workforce Planning API
   slug: workday-integration-workforce-planning-api
@@ -480,7 +474,17 @@ apis:
 - description: Comprehensive SOAP-based web services for deep integration with Workday including Human Capital Management, Financial Management, and custom integrations.
   name: Workday SOAP Web Services
   slug: workday-soap-web-services
-artifact_total: 446
+- baseURL: https://wd2-impl-services1.workday.com/ccx/service
+  baseurl_source: declared
+  description: The Reference Data API from Workday Integration, for reference data.
+  name: Workday Integration Reference Data API
+  slug: workday-integration-reference-data-api
+- baseURL: https://wd2-impl-services1.workday.com/ccx/service
+  baseurl_source: declared
+  description: The Workers API from Workday Integration, for workers.
+  name: Workday Integration Workers API
+  slug: workday-integration-workers-api
+artifact_total: 538
 collections:
 - collection_type: postman
   name: Workday Integration Workday Absence Management Absence Types API
@@ -1155,6 +1159,76 @@ collections:
   name: Workday Integration Workday Absence Management Absence Types WQL API
   slug: open-workday-integration-wql-api
 common:
+- group: build
+  href: https://artifacts.apis.io/workday-integration/packages/workday-integration-packages.yml
+  title: ''
+  type: Packages
+  url: packages/workday-integration-packages.yml
+- group: design
+  href: https://artifacts.apis.io/workday-integration/rules/workday-integration-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-integration-rules.yml
+- group: design
+  href: https://artifacts.apis.io/workday-integration/rules/workday-integration-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/workday-integration-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/workday-integration/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/workday-integration/data-model/workday-integration-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/workday-integration-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/workday-integration/changelog/workday-integration-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/workday-integration-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/workday-integration/conventions/workday-integration-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/workday-integration-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/workday-integration/errors/workday-integration-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/workday-integration-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/workday-integration/conformance/workday-integration-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/workday-integration-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/workday-integration/llms/workday-integration-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/workday-integration-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/workday-integration/well-known/workday-integration-explore-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/workday-integration-explore-security.txt
+- group: agent
+  href: https://artifacts.apis.io/workday-integration/well-known/workday-integration-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/workday-integration-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/workday-integration/hosts/workday-integration-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/workday-integration-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/workday-integration/vendors/workday-integration-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/workday-integration-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/workday-integration/plans/workday-integration-plans-pricing.yml
   title: ''
@@ -1172,7 +1246,7 @@ common:
   url: finops/workday-integration-finops.yml
 - group: other
   href: https://artifacts.apis.io/workday-integration/capabilities/workday-integration-capability-edges.yml
-  title: ''
+  title: Workday Integration Business Capability Map
   type: CapabilityMap
   url: capabilities/workday-integration-capability-edges.yml
 - group: build
@@ -1204,6 +1278,10 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/workday-integration-scopes.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.workday.com
 - group: start
   title: ''
   type: Portal
@@ -1216,14 +1294,6 @@ common:
   title: ''
   type: Reference
   url: https://community.workday.com/sites/default/files/file-hosting/productionapi/index.html
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://doc.workday.com/reader/J1YvI9CYZUWl1U7_PSHyHA/_WwNVaErikZF0XOmg3zcJQ
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://doc.workday.com/reader/J1YvI9CYZUWl1U7_PSHyHA/yZdGMij6UK~tyr4gJLlewA
 - group: company
   title: ''
   type: Blog
@@ -1260,10 +1330,6 @@ common:
   title: ''
   type: Login
   url: https://community.workday.com/user/login
-- group: start
-  title: ''
-  type: Signup
-  url: https://community.workday.com/user/register
 - group: build
   title: ''
   type: SDKs
@@ -1399,7 +1465,7 @@ common:
   type: DataLicense
   url: data-license/workday-integration-data-license.yml
 created: '2024-01-01'
-description: Collection of Workday Integration APIs for enterprise resource planning, human capital management, and financial management.
+description: Collection of Workday Integration APIs that enable enterprises to automate and streamline processes across human capital management, financial management, payroll, recruiting, and many other core business functions. These APIs provide programmatic access to Workday's cloud services, supporting integration, data exchange, and custom application development for large organizations.
 examples:
 - key_count: 3
   name: Workday Integration List Job Requisitions Example
@@ -1420,9 +1486,15 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/workday-integration.png
 json_schemas:
+- name: AbsenceBalance
+  property_count: 7
+  slug: workday-integration-absence-balance
 - name: Absence
   property_count: 11
   slug: workday-integration-absence
+- name: AbsenceTypesResponse
+  property_count: 2
+  slug: workday-integration-absence-types-response
 - name: AbsenceBalance
   property_count: 7
   slug: workday-integration-absencebalance
@@ -1431,28 +1503,55 @@ json_schemas:
   slug: workday-integration-absencetypesresponse
 - name: ActivitiesResponse
   property_count: 2
+  slug: workday-integration-activities-response
+- name: ActivitiesResponse
+  property_count: 2
   slug: workday-integration-activitiesresponse
+- name: AssignmentsResponse
+  property_count: 2
+  slug: workday-integration-assignments-response
 - name: AssignmentsResponse
   property_count: 2
   slug: workday-integration-assignmentsresponse
 - name: AttachmentsResponse
   property_count: 2
+  slug: workday-integration-attachments-response
+- name: AttachmentsResponse
+  property_count: 2
   slug: workday-integration-attachmentsresponse
+- name: AuditLogsResponse
+  property_count: 2
+  slug: workday-integration-audit-logs-response
 - name: AuditLogsResponse
   property_count: 2
   slug: workday-integration-auditlogsresponse
 - name: AwardsResponse
   property_count: 2
+  slug: workday-integration-awards-response
+- name: AwardsResponse
+  property_count: 2
   slug: workday-integration-awardsresponse
+- name: BenefitElectionsResponse
+  property_count: 2
+  slug: workday-integration-benefit-elections-response
 - name: Benefit Plan
   property_count: 9
   slug: workday-integration-benefit-plan
+- name: BenefitPlansResponse
+  property_count: 2
+  slug: workday-integration-benefit-plans-response
 - name: BenefitElectionsResponse
   property_count: 2
   slug: workday-integration-benefitelectionsresponse
 - name: BenefitPlansResponse
   property_count: 2
   slug: workday-integration-benefitplansresponse
+- name: BusinessTitleChangeRequest
+  property_count: 2
+  slug: workday-integration-business-title-change-request
+- name: BusinessTitleChange
+  property_count: 4
+  slug: workday-integration-business-title-change
 - name: BusinessTitleChange
   property_count: 4
   slug: workday-integration-businesstitlechange
@@ -1464,10 +1563,16 @@ json_schemas:
   slug: workday-integration-businesstitlechangesresponse
 - name: CollectionResponse
   property_count: 2
+  slug: workday-integration-collection-response
+- name: CollectionResponse
+  property_count: 2
   slug: workday-integration-collectionresponse
 - name: Compensation
   property_count: 12
   slug: workday-integration-compensation
+- name: CompletionsResponse
+  property_count: 2
+  slug: workday-integration-completions-response
 - name: CompletionsResponse
   property_count: 2
   slug: workday-integration-completionsresponse
@@ -1476,7 +1581,13 @@ json_schemas:
   slug: workday-integration-course
 - name: CoursesResponse
   property_count: 2
+  slug: workday-integration-courses-response
+- name: CoursesResponse
+  property_count: 2
   slug: workday-integration-coursesresponse
+- name: CurrenciesResponse
+  property_count: 2
+  slug: workday-integration-currencies-response
 - name: CurrenciesResponse
   property_count: 2
   slug: workday-integration-currenciesresponse
@@ -1485,7 +1596,19 @@ json_schemas:
   slug: workday-integration-customer
 - name: CustomersResponse
   property_count: 2
+  slug: workday-integration-customers-response
+- name: CustomersResponse
+  property_count: 2
   slug: workday-integration-customersresponse
+- name: DataChangeTaskRequest
+  property_count: 3
+  slug: workday-integration-data-change-task-request
+- name: DataChangeTask
+  property_count: 6
+  slug: workday-integration-data-change-task
+- name: DataChangeTasksResponse
+  property_count: 2
+  slug: workday-integration-data-change-tasks-response
 - name: DataChangeTask
   property_count: 6
   slug: workday-integration-datachangetask
@@ -1497,13 +1620,22 @@ json_schemas:
   slug: workday-integration-datachangetasksresponse
 - name: DependentsResponse
   property_count: 2
+  slug: workday-integration-dependents-response
+- name: DependentsResponse
+  property_count: 2
   slug: workday-integration-dependentsresponse
+- name: EducationsResponse
+  property_count: 2
+  slug: workday-integration-educations-response
 - name: EducationsResponse
   property_count: 2
   slug: workday-integration-educationsresponse
 - name: ErrorResponse
   property_count: 2
   slug: workday-integration-errorresponse
+- name: ExperienceRequest
+  property_count: 5
+  slug: workday-integration-experience-request
 - name: Experience
   property_count: 6
   slug: workday-integration-experience
@@ -1512,7 +1644,19 @@ json_schemas:
   slug: workday-integration-experiencerequest
 - name: ExperiencesResponse
   property_count: 2
+  slug: workday-integration-experiences-response
+- name: ExperiencesResponse
+  property_count: 2
   slug: workday-integration-experiencesresponse
+- name: FeedbackBadge
+  property_count: 5
+  slug: workday-integration-feedback-badge
+- name: FeedbackBadgesResponse
+  property_count: 2
+  slug: workday-integration-feedback-badges-response
+- name: FeedbackResponse
+  property_count: 2
+  slug: workday-integration-feedback-response
 - name: FeedbackBadge
   property_count: 5
   slug: workday-integration-feedbackbadge
@@ -1522,6 +1666,12 @@ json_schemas:
 - name: FeedbackResponse
   property_count: 2
   slug: workday-integration-feedbackresponse
+- name: FileContainerRequest
+  property_count: 1
+  slug: workday-integration-file-container-request
+- name: FileContainer
+  property_count: 3
+  slug: workday-integration-file-container
 - name: FileContainer
   property_count: 3
   slug: workday-integration-filecontainer
@@ -1530,13 +1680,31 @@ json_schemas:
   slug: workday-integration-filecontainerrequest
 - name: GoalsResponse
   property_count: 2
+  slug: workday-integration-goals-response
+- name: GoalsResponse
+  property_count: 2
   slug: workday-integration-goalsresponse
+- name: HistoryResponse
+  property_count: 2
+  slug: workday-integration-history-response
 - name: HistoryResponse
   property_count: 2
   slug: workday-integration-historyresponse
 - name: Integration Event
   property_count: 9
   slug: workday-integration-integration-event
+- name: IntegrationEventsResponse
+  property_count: 2
+  slug: workday-integration-integration-events-response
+- name: IntegrationLaunchRequest
+  property_count: 1
+  slug: workday-integration-integration-launch-request
+- name: IntegrationSystem
+  property_count: 6
+  slug: workday-integration-integration-system
+- name: IntegrationSystemsResponse
+  property_count: 2
+  slug: workday-integration-integration-systems-response
 - name: IntegrationEvent
   property_count: 8
   slug: workday-integration-integrationevent
@@ -1554,10 +1722,28 @@ json_schemas:
   slug: workday-integration-integrationsystemsresponse
 - name: InterviewsResponse
   property_count: 2
+  slug: workday-integration-interviews-response
+- name: InterviewsResponse
+  property_count: 2
   slug: workday-integration-interviewsresponse
+- name: JobChangeReasonsResponse
+  property_count: 2
+  slug: workday-integration-job-change-reasons-response
+- name: JobChangeRequest
+  property_count: 3
+  slug: workday-integration-job-change-request
+- name: JobPosting
+  property_count: 8
+  slug: workday-integration-job-posting
+- name: JobPostingsResponse
+  property_count: 2
+  slug: workday-integration-job-postings-response
 - name: Job Profile
   property_count: 10
   slug: workday-integration-job-profile
+- name: JobProfilesResponse
+  property_count: 2
+  slug: workday-integration-job-profiles-response
 - name: JobChange
   property_count: 3
   slug: workday-integration-jobchange
@@ -1581,10 +1767,25 @@ json_schemas:
   slug: workday-integration-jobprofilesresponse
 - name: LeaveOfAbsence
   property_count: 8
+  slug: workday-integration-leave-of-absence
+- name: LeaveOfAbsence
+  property_count: 8
   slug: workday-integration-leaveofabsence
 - name: LeavesOfAbsenceResponse
   property_count: 2
+  slug: workday-integration-leaves-of-absence-response
+- name: LeavesOfAbsenceResponse
+  property_count: 2
   slug: workday-integration-leavesofabsenceresponse
+- name: MentorshipEditRequest
+  property_count: 2
+  slug: workday-integration-mentorship-edit-request
+- name: MentorshipForWorkerRequest
+  property_count: 3
+  slug: workday-integration-mentorship-for-worker-request
+- name: MentorshipRequest
+  property_count: 2
+  slug: workday-integration-mentorship-request
 - name: Mentorship
   property_count: 7
   slug: workday-integration-mentorship
@@ -1599,7 +1800,16 @@ json_schemas:
   slug: workday-integration-mentorshiprequest
 - name: MentorshipsResponse
   property_count: 2
+  slug: workday-integration-mentorships-response
+- name: MentorshipsResponse
+  property_count: 2
   slug: workday-integration-mentorshipsresponse
+- name: OneTimePaymentRequest
+  property_count: 5
+  slug: workday-integration-one-time-payment-request
+- name: OneTimePayment
+  property_count: 7
+  slug: workday-integration-one-time-payment
 - name: OneTimePayment
   property_count: 7
   slug: workday-integration-onetimepayment
@@ -1609,12 +1819,33 @@ json_schemas:
 - name: Organization
   property_count: 9
   slug: workday-integration-organization
+- name: OrganizationTypesResponse
+  property_count: 2
+  slug: workday-integration-organization-types-response
+- name: OrganizationsResponse
+  property_count: 2
+  slug: workday-integration-organizations-response
 - name: OrganizationsResponse
   property_count: 2
   slug: workday-integration-organizationsresponse
 - name: OrganizationTypesResponse
   property_count: 2
   slug: workday-integration-organizationtypesresponse
+- name: PayGroupDetail
+  property_count: 7
+  slug: workday-integration-pay-group-detail
+- name: PayGroupDetailsResponse
+  property_count: 2
+  slug: workday-integration-pay-group-details-response
+- name: PayGroup
+  property_count: 5
+  slug: workday-integration-pay-group
+- name: PayGroupsResponse
+  property_count: 2
+  slug: workday-integration-pay-groups-response
+- name: PaySlipsResponse
+  property_count: 2
+  slug: workday-integration-pay-slips-response
 - name: PayGroup
   property_count: 5
   slug: workday-integration-paygroup
@@ -1627,6 +1858,9 @@ json_schemas:
 - name: PayGroupsResponse
   property_count: 2
   slug: workday-integration-paygroupsresponse
+- name: PayrollInput
+  property_count: 7
+  slug: workday-integration-payroll-input
 - name: Payroll Input
   property_count: 11
   slug: workday-integration-payroll
@@ -1644,10 +1878,16 @@ json_schemas:
   slug: workday-integration-payslipsresponse
 - name: PerformanceReviewsResponse
   property_count: 2
+  slug: workday-integration-performance-reviews-response
+- name: PerformanceReviewsResponse
+  property_count: 2
   slug: workday-integration-performancereviewsresponse
 - name: Position
   property_count: 12
   slug: workday-integration-position
+- name: PositionsResponse
+  property_count: 2
+  slug: workday-integration-positions-response
 - name: PositionsResponse
   property_count: 2
   slug: workday-integration-positionsresponse
@@ -1656,7 +1896,13 @@ json_schemas:
   slug: workday-integration-recruiting
 - name: ReferenceValuesResponse
   property_count: 2
+  slug: workday-integration-reference-values-response
+- name: ReferenceValuesResponse
+  property_count: 2
   slug: workday-integration-referencevaluesresponse
+- name: ResourceInstance
+  property_count: 3
+  slug: workday-integration-resource-instance
 - name: ResourceInstance
   property_count: 3
   slug: workday-integration-resourceinstance
@@ -1665,10 +1911,28 @@ json_schemas:
   slug: workday-integration-resourcereference
 - name: ReviewEvent
   property_count: 5
+  slug: workday-integration-review-event
+- name: ReviewEventsResponse
+  property_count: 2
+  slug: workday-integration-review-events-response
+- name: ReviewEvent
+  property_count: 5
   slug: workday-integration-reviewevent
 - name: ReviewEventsResponse
   property_count: 2
   slug: workday-integration-revieweventsresponse
+- name: ScorecardRequest
+  property_count: 2
+  slug: workday-integration-scorecard-request
+- name: ScorecardResultRequest
+  property_count: 3
+  slug: workday-integration-scorecard-result-request
+- name: ScorecardResult
+  property_count: 6
+  slug: workday-integration-scorecard-result
+- name: ScorecardResultsResponse
+  property_count: 2
+  slug: workday-integration-scorecard-results-response
 - name: Scorecard
   property_count: 5
   slug: workday-integration-scorecard
@@ -1686,13 +1950,22 @@ json_schemas:
   slug: workday-integration-scorecardresultsresponse
 - name: ScorecardsResponse
   property_count: 2
+  slug: workday-integration-scorecards-response
+- name: ScorecardsResponse
+  property_count: 2
   slug: workday-integration-scorecardsresponse
+- name: SkillsResponse
+  property_count: 2
+  slug: workday-integration-skills-response
 - name: SkillsResponse
   property_count: 2
   slug: workday-integration-skillsresponse
 - name: Student
   property_count: 10
   slug: workday-integration-student
+- name: SUIRateRequest
+  property_count: 4
+  slug: workday-integration-suirate-request
 - name: SUIRate
   property_count: 6
   slug: workday-integration-suirate
@@ -1701,7 +1974,16 @@ json_schemas:
   slug: workday-integration-suiraterequest
 - name: SUIRatesResponse
   property_count: 2
+  slug: workday-integration-suirates-response
+- name: SUIRatesResponse
+  property_count: 2
   slug: workday-integration-suiratesresponse
+- name: SupervisoryOrganization
+  property_count: 6
+  slug: workday-integration-supervisory-organization
+- name: SupervisoryOrganizationsResponse
+  property_count: 2
+  slug: workday-integration-supervisory-organizations-response
 - name: SupervisoryOrganization
   property_count: 6
   slug: workday-integration-supervisoryorganization
@@ -1713,7 +1995,13 @@ json_schemas:
   slug: workday-integration-supplier
 - name: SuppliersResponse
   property_count: 2
+  slug: workday-integration-suppliers-response
+- name: SuppliersResponse
+  property_count: 2
   slug: workday-integration-suppliersresponse
+- name: TableRequest
+  property_count: 3
+  slug: workday-integration-table-request
 - name: Table
   property_count: 5
   slug: workday-integration-table
@@ -1722,13 +2010,43 @@ json_schemas:
   slug: workday-integration-tablerequest
 - name: TablesResponse
   property_count: 2
+  slug: workday-integration-tables-response
+- name: TablesResponse
+  property_count: 2
   slug: workday-integration-tablesresponse
+- name: TalentPoolsResponse
+  property_count: 2
+  slug: workday-integration-talent-pools-response
 - name: TalentPoolsResponse
   property_count: 2
   slug: workday-integration-talentpoolsresponse
 - name: Time Block
   property_count: 10
   slug: workday-integration-time-block
+- name: TimeBlocksResponse
+  property_count: 2
+  slug: workday-integration-time-blocks-response
+- name: TimeClockEventRequest
+  property_count: 4
+  slug: workday-integration-time-clock-event-request
+- name: TimeClockEvent
+  property_count: 6
+  slug: workday-integration-time-clock-event
+- name: TimeOffEntry
+  property_count: 8
+  slug: workday-integration-time-off-entry
+- name: TimeOffRequest
+  property_count: 2
+  slug: workday-integration-time-off-request
+- name: TimeReviewEventRequest
+  property_count: 2
+  slug: workday-integration-time-review-event-request
+- name: TimeReviewEvent
+  property_count: 6
+  slug: workday-integration-time-review-event
+- name: TimeValidationsResponse
+  property_count: 2
+  slug: workday-integration-time-validations-response
 - name: TimeBlock
   property_count: 8
   slug: workday-integration-timeblock
@@ -1758,16 +2076,28 @@ json_schemas:
   slug: workday-integration-timevalidationsresponse
 - name: ValidDatesResponse
   property_count: 2
+  slug: workday-integration-valid-dates-response
+- name: ValidDatesResponse
+  property_count: 2
   slug: workday-integration-validdatesresponse
 - name: Worker
   property_count: 16
   slug: workday-integration-worker
 - name: WorkersResponse
   property_count: 2
+  slug: workday-integration-workers-response
+- name: WorkersResponse
+  property_count: 2
   slug: workday-integration-workersresponse
 - name: WorkerSummary
   property_count: 3
   slug: workday-integration-workersummary
+- name: WorktagValidationRequest
+  property_count: 1
+  slug: workday-integration-worktag-validation-request
+- name: WorktagValidationResponse
+  property_count: 2
+  slug: workday-integration-worktag-validation-response
 - name: WorktagValidationRequest
   property_count: 1
   slug: workday-integration-worktagvalidationrequest
@@ -1806,12 +2136,12 @@ overview: 'Workday Integration publishes 54 API contracts, indexed on the [APIs.
   The Workday Integration catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Workday Integration''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, signup flow, and 45 more developer resources.'
+  Workday Integration''s developer surface includes changelog, authentication, developer portal, documentation, engineering blog, support, and 58 more developer resources.'
 plans:
 - name: Workday Integration Plans Pricing
   plan_count: 1
   slug: workday-integration-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Workday Integration Rate Limits
@@ -1846,15 +2176,15 @@ scopes:
   slug: workday-integration-scopes
   summary_line: 67 scopes · authorizationCode
 score:
-  band: developing
-  composite: 50.5
+  band: strong
+  composite: 59.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.17
+      contribution: 4.35
       facet: regulatory
       mean: 18.8
-      score: 33.3
+      score: 47.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1862,41 +2192,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.02
+    base: 55.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.48
+    uncapped: 59.44
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 56.0
+    artifact_dirs: 46
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 8.9
   facets:
-    access_clarity: 57.4
-    contract_governance: 27.3
-    contract_quality: 67.1
-    developer_ergonomics: 40.7
-    discoverability: 62.5
-    operational_transparency: 23.8
-  previous_composite: 49.9
+    access_clarity: 46.8
+    contract_governance: 45.5
+    contract_quality: 73.8
+    developer_ergonomics: 42.4
+    discoverability: 78.6
+    operational_transparency: 47.6
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 84
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 47.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1913,7 +2246,17 @@ security:
 - kind: trust-center
   name: Workday Integration Trust Center
   slug: workday-integration-trust-center
-  summary_line: SOC 2, ISO 27001, FedRAMP, GDPR
+  summary_line: trust center published
+skill_count: 4
+skills:
+- name: workday-integration-file-containers-upload
+  slug: workday-integration-file-containers-upload
+- name: workday-integration-get-prospect-full-profile
+  slug: workday-integration-get-prospect-full-profile
+- name: workday-integration-launch-integration-system
+  slug: workday-integration-launch-integration-system
+- name: workday-integration-tables-crud
+  slug: workday-integration-tables-crud
 slug: workday-integration
 tags:
 - Enterprise

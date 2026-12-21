@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public records intelligence API providing access to bills, executive orders, contracts, lobbying, PAC money and trades.
@@ -55,7 +59,7 @@ artifact_total: 7
 common:
 - group: other
   href: https://artifacts.apis.io/hillsignal-com/capabilities/hillsignal-com-capability-edges.yml
-  title: ''
+  title: HillSignal Business Capability Map
   type: CapabilityMap
   url: capabilities/hillsignal-com-capability-edges.yml
 - group: design
@@ -186,14 +190,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: -0.03
       facet: regulatory
       mean: 13.3
-      score: 12.7
+      score: 13.1
       weight: 0.15
     base: 23.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.35
+    uncapped: 23.41
   coverage:
     artifact_dirs: 18
     catalog_earned: 46.8
@@ -222,9 +226,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -235,7 +239,7 @@ security:
 - kind: domain-security
   name: HillSignal Domain Security
   slug: hillsignal-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: hillsignal-com
 tags:
 - Hill Signal

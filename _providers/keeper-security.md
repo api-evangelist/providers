@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-12-12'
+  score: 20.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://keepersecurity.com
@@ -253,7 +257,7 @@ common:
   type: DataLicense
   url: data-license/keeper-security-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/keeper-security/keeper-agent-kit
 coverage:
@@ -299,7 +303,7 @@ plans:
 - name: Keeper Security Plans Pricing
   plan_count: 4
   slug: keeper-security-plans-pricing
-random_paper: 1
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -315,26 +319,26 @@ rules:
   slug: keeper-security-rules
 score:
   band: developing
-  composite: 52.3
+  composite: 52.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.57
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 32.2
       weight: 0.15
     base: 50.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.33
+    uncapped: 52.75
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.5
   facets:
     access_clarity: 85.1
     contract_governance: 35.6
@@ -342,7 +346,7 @@ score:
     developer_ergonomics: 66.7
     discoverability: 66.1
     operational_transparency: 28.6
-  previous_composite: 50.0
+  previous_composite: 52.3
   provenance:
     conformance: first-party
     contracts:
@@ -362,9 +366,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -375,7 +379,7 @@ security:
 - kind: domain-security
   name: Keeper Security Domain Security
   slug: keeper-security-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Keeper Security Vulnerability Disclosure
   slug: keeper-security-vulnerability-disclosure

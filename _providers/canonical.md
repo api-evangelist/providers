@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-12-12'
+  score: 47.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 413
   human_in_the_loop: 3
@@ -2402,7 +2406,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/canonical/capabilities/canonical-capability-edges.yml
-  title: ''
+  title: Canonical Business Capability Map
   type: CapabilityMap
   url: capabilities/canonical-capability-edges.yml
 - group: commercial
@@ -2564,6 +2568,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://ubuntu.com/legal/terms
+- group: build
+  title: ''
+  type: Integrations
+  url: https://canonical.com/partners
 - group: company
   title: ''
   type: Blog
@@ -2740,51 +2748,51 @@ common:
   type: DataLicense
   url: data-license/canonical-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/use-workshop-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/openstack-agentic-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/web-eng-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/ovn-agentic-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/workshop
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/pytest-jubilant-bdd
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/crayon
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/agy-sdk
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/mason
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/datahub-mcp-k8s-operator
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/pe-debian-package-review
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/canonical/litellm-operator
 created: '2026-03-16'
@@ -3514,7 +3522,7 @@ overview: 'Canonical publishes 13 API contracts, indexed on the [APIs.io](https:
   The Canonical catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Canonical''s developer surface includes authentication, documentation, engineering blog, CLI, changelog, pricing, signup flow, and 77 more developer resources.'
+  Canonical''s developer surface includes authentication, documentation, engineering blog, CLI, changelog, pricing, signup flow, and 78 more developer resources.'
 plans:
 - name: Canonical Plans Pricing
   plan_count: 14
@@ -3522,7 +3530,7 @@ plans:
 - name: Canonical Price Estimates
   plan_count: 0
   slug: canonical-price-estimates
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Canonical Rate Limits
@@ -3547,14 +3555,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 75.1
+  composite: 75.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -3562,9 +3570,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 69.09
+    base: 69.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.1
+    uncapped: 75.25
   coverage:
     artifact_dirs: 46
     catalog_earned: 75.8
@@ -3576,7 +3584,7 @@ score:
   facets:
     access_clarity: 91.5
     contract_governance: 35.6
-    contract_quality: 67.0
+    contract_quality: 67.1
     developer_ergonomics: 73.8
     discoverability: 69.6
     operational_transparency: 61.9
@@ -3585,7 +3593,7 @@ score:
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.0
+  previous_composite: 75.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3601,9 +3609,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

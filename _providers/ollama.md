@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -413,7 +417,7 @@ common:
   url: finops/ollama-finops.yml
 - group: other
   href: https://artifacts.apis.io/ollama/capabilities/ollama-capability-edges.yml
-  title: ''
+  title: Ollama Business Capability Map
   type: CapabilityMap
   url: capabilities/ollama-capability-edges.yml
 - group: agent
@@ -432,27 +436,27 @@ common:
   type: Authentication
   url: authentication/ollama-authentication.yml
 - group: company
-  title: ''
+  title: Ollama
   type: Website
   url: https://ollama.com/
 - group: docs
-  title: ''
+  title: Ollamas documentation - Ollama
   type: Documentation
   url: https://docs.ollama.com/
 - group: operate
-  title: ''
+  title: FAQ - Ollama
   type: FAQ
   url: https://docs.ollama.com/faq
 - group: start
-  title: ''
+  title: Sign in
   type: Login
   url: https://signin.ollama.com/?client_id=client_01JX0QMHD43PFFCCNXH82A6K8B&redirect_uri=https%3A%2F%2Follama.com%2Fauth%2Fcallback
 - group: start
-  title: ''
+  title: Sign up
   type: Signup
   url: https://signin.ollama.com/sign-up?redirect_uri=https%3A%2F%2Follama.com%2Fauth%2Fcallback
 - group: commercial
-  title: ''
+  title: Cloud  Ollama
   type: Pricing
   url: https://ollama.com/cloud
 - group: build
@@ -555,6 +559,10 @@ common:
   title: ''
   type: Documentation
   url: https://docs.ollama.com/capabilities/streaming
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.ollama.com/integrations
 - group: other
   title: ''
   type: Docker
@@ -746,12 +754,12 @@ overview: 'Ollama publishes 3 API contracts, indexed on the [APIs.io](https://ap
   The Ollama catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ollama''s developer surface includes support, authentication, documentation, FAQ, signup flow, pricing, GitHub presence, and 69 more developer resources.'
+  Ollama''s developer surface includes support, authentication, documentation, FAQ, signup flow, pricing, GitHub presence, and 70 more developer resources.'
 plans:
 - name: Ollama Plans Pricing
   plan_count: 4
   slug: ollama-plans-pricing
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 5
   name: Ollama Rate Limits
@@ -771,14 +779,14 @@ rules:
   slug: ollama-rules
 score:
   band: developing
-  composite: 50.5
+  composite: 50.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.72
+      contribution: 1.02
       facet: regulatory
       mean: 17.9
-      score: 22.7
+      score: 24.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -788,7 +796,7 @@ score:
       weight: 0.1
     base: 50.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.49
+    uncapped: 50.79
   coverage:
     artifact_dirs: 34
     catalog_earned: 64.8
@@ -796,7 +804,7 @@ score:
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.4
+  delta: 0.3
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
@@ -804,7 +812,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 60.7
     operational_transparency: 35.7
-  previous_composite: 39.1
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -820,10 +828,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 24.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

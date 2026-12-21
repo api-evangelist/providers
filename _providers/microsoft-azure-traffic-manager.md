@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-12-12'
+  score: 27.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -73,46 +77,142 @@ apis:
   baseurl_source: declared
   description: The Providers API from Azure Traffic Manager — 1 operation(s) for providers.
   name: Azure Traffic Manager Providers API
+  phrasing_intents:
+  - id: Profiles_CheckTrafficManagerRelativeDnsNameAvailability
+    intent: Check a Traffic Manager relative DNS name
+    question: Is a relative DNS name still available for a Traffic Manager profile?
+  phrasing_ops: 1
   slug: microsoft-azure-traffic-manager-providers-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Subscriptions API from Azure Traffic Manager — 3 operation(s) for subscriptions.
   name: Azure Traffic Manager Subscriptions API
+  phrasing_intents:
+  - id: Profiles_checkTrafficManagerNameAvailabilityV2
+    intent: Check if a Traffic Manager name is available
+    question: Is a relative DNS name still available for a Traffic Manager profile?
+  - id: Endpoints_Get
+    intent: Get a Traffic Manager endpoint
+    question: What endpoint type and weight does a Traffic Manager endpoint have?
+  - id: Endpoints_CreateOrUpdate
+    intent: Create or replace a Traffic Manager endpoint
+    question: How do I add a new endpoint to a Traffic Manager profile?
+  - id: Endpoints_Update
+    intent: Update a Traffic Manager endpoint
+    question: Can I change the weight or priority of an existing Traffic Manager endpoint?
+  - id: Endpoints_Delete
+    intent: Delete a Traffic Manager endpoint
+    question: How do I remove an endpoint from a Traffic Manager profile?
+  - id: HeatMap_Get
+    intent: Get a Traffic Manager heatmap
+    question: Where are my Traffic Manager users coming from?
+  phrasing_ops: 6
   slug: microsoft-azure-traffic-manager-subscriptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The TrafficManagerGeographicHierarchies API from Azure Traffic Manager — 1 operation(s) for trafficmanagergeographichierarchies.
   name: Azure Traffic Manager Traffic Manager Geographic Hierarchies API
+  phrasing_intents:
+  - id: GeographicHierarchies_GetDefault
+    intent: Get the default geographic hierarchy
+    question: What is the default geographic hierarchy used for geographic routing?
+  phrasing_ops: 1
   slug: microsoft-azure-traffic-manager-trafficmanagergeographichierarchies-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The UserMetricsModels API from Azure Traffic Manager — 1 operation(s) for usermetricsmodels.
   name: Azure Traffic Manager User Metrics Models API
+  phrasing_intents:
+  - id: TrafficManagerUserMetricsKeys_Get
+    intent: Get the Real User Metrics key
+    question: Where do I get the subscription-level key for Real User Metrics?
+  - id: TrafficManagerUserMetricsKeys_CreateOrUpdate
+    intent: Create or rotate the Real User Metrics key
+    question: How do I generate a new Real User Metrics key for my subscription?
+  - id: TrafficManagerUserMetricsKeys_Delete
+    intent: Delete the Real User Metrics key
+    question: Can I delete the Real User Metrics key?
+  phrasing_ops: 3
   slug: microsoft-azure-traffic-manager-usermetricsmodels-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: Endpoint operations within a profile
   name: Azure Traffic Manager Endpoints API
+  phrasing_intents:
+  - id: endpoints_get
+    intent: Get a Traffic Manager endpoint
+    question: How do I check the status of one endpoint in my Traffic Manager profile?
+  - id: endpoints_createOrUpdate
+    intent: Add or update a Traffic Manager endpoint
+    question: How do I add a new endpoint to my Traffic Manager profile?
+  - id: endpoints_delete
+    intent: Delete a Traffic Manager endpoint
+    question: How do I remove an endpoint from my Traffic Manager profile?
+  phrasing_ops: 3
   slug: microsoft-azure-traffic-manager-endpoints-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: Default geographic hierarchy
   name: Azure Traffic Manager Geographic Hierarchies API
+  phrasing_intents:
+  - id: geographicHierarchies_getDefault
+    intent: Get the default geographic hierarchy
+    question: What is the default geographic hierarchy Traffic Manager uses for routing?
+  phrasing_ops: 1
   slug: microsoft-azure-traffic-manager-geographichierarchies-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: Geographic heatmap analytics
   name: Azure Traffic Manager Heat Map API
+  phrasing_intents:
+  - id: heatMap_get
+    intent: Get heatmap data for a Traffic Manager profile
+    question: How do I see the heatmap for a Traffic Manager profile?
+  phrasing_ops: 1
   slug: microsoft-azure-traffic-manager-heatmap-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: Real User Measurements (RUM) keys
   name: Azure Traffic Manager User Metrics API
+  phrasing_intents:
+  - id: trafficManagerUserMetricsKeys_get
+    intent: Get the user metrics key
+    question: Where do I get the user metrics key for Traffic Manager user metrics?
+  - id: trafficManagerUserMetricsKeys_createOrUpdate
+    intent: Create or update the user metrics key
+    question: How do I create the user metrics key for Traffic Manager user metrics?
+  - id: trafficManagerUserMetricsKeys_delete
+    intent: Delete the user metrics key
+    question: How do I delete the user metrics key?
+  phrasing_ops: 3
   slug: microsoft-azure-traffic-manager-usermetrics-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: Traffic Manager profile operations
   name: Azure Traffic Manager Profiles API
+  phrasing_intents:
+  - id: profiles_listBySubscription
+    intent: List Traffic Manager profiles in a subscription
+    question: Which Traffic Manager profiles exist across my whole subscription?
+  - id: profiles_listByResourceGroup
+    intent: List Traffic Manager profiles in a resource group
+    question: What Traffic Manager profiles are in one resource group?
+  - id: profiles_get
+    intent: Get a Traffic Manager profile
+    question: How do I look up one Traffic Manager profile by name?
+  - id: profiles_createOrUpdate
+    intent: Create or update a Traffic Manager profile
+    question: How do I create a new DNS load-balancing profile?
+  - id: profiles_update
+    intent: Update a Traffic Manager profile
+    question: Can I change an existing Traffic Manager profile's settings?
+  - id: profiles_delete
+    intent: Delete a Traffic Manager profile
+    question: How do I delete a Traffic Manager profile?
+  - id: profiles_checkTrafficManagerNameAvailabilityV2
+    intent: Check a Traffic Manager DNS name for availability
+    question: Is a relative DNS name still available for a Traffic Manager profile?
+  phrasing_ops: 7
   slug: microsoft-azure-traffic-manager-profiles-api
 artifact_total: 43
 collections:
@@ -256,7 +356,7 @@ common:
   url: plans/microsoft-azure-traffic-manager-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-traffic-manager/capabilities/microsoft-azure-traffic-manager-capability-edges.yml
-  title: ''
+  title: Azure Traffic Manager Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-traffic-manager-capability-edges.yml
 - group: build
@@ -392,7 +492,7 @@ common:
   type: Training
   url: https://learn.microsoft.com/en-us/training/modules/distribute-load-with-traffic-manager/
 - group: build
-  title: ''
+  title: Azure Resource Manager MCP Server
   type: SourceCode
   url: https://github.com/Azure/Azure-Resource-Manager-MCP
 - group: start
@@ -463,7 +563,7 @@ plans:
 - name: Azure Traffic Manager Plans Pricing
   plan_count: 7
   slug: microsoft-azure-traffic-manager-plans-pricing
-random_paper: 26
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Azure Traffic Manager Rate Limits
@@ -488,14 +588,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 65.3
+  composite: 65.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -505,15 +605,15 @@ score:
       weight: 0.1
     base: 60.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.28
+    uncapped: 65.49
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -521,7 +621,7 @@ score:
     developer_ergonomics: 73.3
     discoverability: 85.0
     operational_transparency: 50.0
-  previous_composite: 64.7
+  previous_composite: 65.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -536,9 +636,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

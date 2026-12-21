@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: true
+    spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-12-12'
+  score: 13.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -60,19 +64,7 @@ apis:
 - description: Realtime text-to-speech API supporting streaming HTTP, WebSocket, and SSE delivery for Arcana and Mist models. Authentication via API key. Audio formats include MP3, mu-law, OGG, and WAV. List voice a
   name: Rime TTS API
   slug: tts
-- baseURL: https://users.rime.ai
-  baseurl_source: declared
-  description: The Plants API from Rime, for plants.
-  name: Rime Plants API
-  slug: rime-ai-plants-api
-artifact_total: 12
-collections:
-- collection_type: open
-  name: OpenAPI Plant Store Plants API
-  slug: open-rime-ai-plants-api
-- collection_type: open
-  name: OpenAPI Plant Store
-  slug: open-rime-ai
+artifact_total: 9
 common:
 - group: agent
   href: https://artifacts.apis.io/rime-ai/llms/rime-ai-llms.txt
@@ -189,7 +181,7 @@ modified: '2026-05-08'
 name: Rime
 nav: Providers
 network: true
-overview: 'Rime publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Plants API, and 1 more. Tagged areas include Artificial Intelligence, Voice, Text-to-Speech, Real-Time, and Conversational AI.
+overview: 'Rime is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Voice, Text-to-Speech, Real-Time, and Conversational AI.
 
 
   The Rime catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -200,7 +192,7 @@ plans:
 - name: Rime Plans Pricing
   plan_count: 4
   slug: rime-ai-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 5
   name: Rime Rate Limits
@@ -220,60 +212,50 @@ rules:
   slug: rime-ai-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 28.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.05
+      contribution: 0.21
       facet: regulatory
       mean: 17.9
-      score: 18.2
+      score: 19.3
       weight: 0.15
-    - against: peer mean
-      contribution: -0.71
-      facet: upsert
-      mean: 7.06
-      score: 0.0
-      weight: 0.1
-    base: 29.9
+    base: 27.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.24
+    uncapped: 28.13
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: -1.1
   facets:
     access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 7.9
+    contract_quality: 0.0
     developer_ergonomics: 41.9
     discoverability: 75.0
     operational_transparency: 31.0
-  previous_composite: 30.8
+  previous_composite: 29.2
   provenance:
     agentic_access: derived
-    contracts:
-      callable: 0.0
-      derived: 1
-      marker_coverage: 100.0
-      total: 1
     mcp: first-party
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/rime-ai/rime-ai-2026-06-20T193201.png
 security:
 - kind: authentication

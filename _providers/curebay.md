@@ -12,6 +12,6 @@ layout: provider
 name: curebay
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 27
 slug: curebay
 ---

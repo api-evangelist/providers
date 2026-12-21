@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-12-12'
+  score: 35.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -111,7 +115,7 @@ artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/datakoot-com/capabilities/datakoot-com-capability-edges.yml
-  title: ''
+  title: datakoot-com Business Capability Map
   type: CapabilityMap
   url: capabilities/datakoot-com-capability-edges.yml
 - group: agent
@@ -268,7 +272,7 @@ common:
   type: DataLicense
   url: data-license/datakoot-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/datakoot/datakoot-skills
 created: '2026-10-29'
@@ -290,7 +294,7 @@ overview: 'datakoot-com publishes 1 API contract, indexed on the [APIs.io](https
 
 
   datakoot-com''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, and 29 more developer resources.'
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: datakoot-com Rate Limits
@@ -310,14 +314,14 @@ rules:
   slug: datakoot-com-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.28
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 23.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -327,15 +331,15 @@ score:
       weight: 0.1
     base: 49.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.74
+    uncapped: 49.88
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 50.8
     catalog_earned_first_party: 8.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -349,7 +353,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.3
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,9 +369,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

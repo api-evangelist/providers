@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 132
   human_in_the_loop: 124
@@ -68,7 +72,7 @@ apis:
 artifact_total: 12
 common:
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/About-Intelligence/soku-cli/blob/main/LICENSE
 - group: company
@@ -120,6 +124,10 @@ common:
   type: Support
   url: https://join.slack.com/t/soku-talk/shared_invite/zt-3s9i1a4w7-AWlkU3GAiar3wJM4ToYLEg
 - group: build
+  title: ''
+  type: Integrations
+  url: https://soku.ai/integrations
+- group: build
   href: https://artifacts.apis.io/nexad/packages/nexad-packages.yml
   title: ''
   type: Packages
@@ -166,12 +174,12 @@ common:
   url: changelog/nexad-changelog.yml
 - group: agent
   href: https://artifacts.apis.io/nexad/llms/nexad-soku-llms.txt
-  title: ''
+  title: llms.txt (provider-published, verbatim)
   type: LLMsTxt
   url: llms/nexad-soku-llms.txt
 - group: agent
   href: https://artifacts.apis.io/nexad/llms/nexad-llms.txt
-  title: ''
+  title: llms.txt (API Evangelist generated, company-wide)
   type: LLMsTxt
   url: llms/nexad-llms.txt
 - group: auth
@@ -180,7 +188,7 @@ common:
   type: DomainSecurity
   url: security/nexad-domain-security.yml
 - group: auth
-  title: ''
+  title: Security policy (SECURITY.md)
   type: Security
   url: https://github.com/About-Intelligence/soku-cli/blob/main/SECURITY.md
 - group: auth
@@ -193,7 +201,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/About-Intelligence
 - group: build
-  title: ''
+  title: Soku CLI (MIT)
   type: SourceCode
   url: https://github.com/About-Intelligence/soku-cli
 - group: agent
@@ -233,7 +241,7 @@ common:
   url: rate-limits/nexad-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/nexad/cli/nexad-capabilities.json
-  title: ''
+  title: Soku CLI capability registry (281 actions)
   type: Capabilities
   url: cli/nexad-capabilities.json
 - group: commercial
@@ -285,7 +293,7 @@ network: true
 overview: 'Nexad is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Advertising, Marketing, and Marketing Automation.
 
 
-  Nexad''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, pricing, signup flow, and 35 more developer resources.'
+  Nexad''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Nexad Plans Pricing
   plan_count: 10
@@ -293,25 +301,25 @@ plans:
 - name: Nexad Price Estimates
   plan_count: 0
   slug: nexad-price-estimates
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Nexad Rate Limits
   slug: nexad-rate-limits
 score:
   band: developing
-  composite: 47.0
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 1.91
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 27.8
       weight: 0.15
     base: 44.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.96
+    uncapped: 46.9
   coverage:
     artifact_dirs: 32
     catalog_earned: 47.0
@@ -319,7 +327,7 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -327,7 +335,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 66.7
     operational_transparency: 28.6
-  previous_composite: 46.9
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -338,9 +346,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

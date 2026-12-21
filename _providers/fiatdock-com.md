@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-12-12'
+  score: 55.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 4
@@ -221,7 +225,7 @@ artifact_total: 76
 common:
 - group: other
   href: https://artifacts.apis.io/fiatdock-com/capabilities/fiatdock-com-capability-edges.yml
-  title: ''
+  title: FiatDock Business Capability Map
   type: CapabilityMap
   url: capabilities/fiatdock-com-capability-edges.yml
 - group: agent
@@ -334,11 +338,11 @@ common:
   type: Website
   url: https://fiatdock.com/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://fiatdock.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://fiatdock.com/.well-known/skills/index.json
 created: '2026-11-07'
@@ -478,7 +482,7 @@ plans:
 - name: FiatDock Plans Pricing
   plan_count: 2
   slug: fiatdock-com-plans-pricing
-random_paper: 25
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -494,14 +498,14 @@ rules:
   slug: fiatdock-com-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 40.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.2
+      contribution: 0.48
       facet: regulatory
       mean: 19.5
-      score: 20.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -511,7 +515,7 @@ score:
       weight: 0.1
     base: 40.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.37
+    uncapped: 40.65
   coverage:
     artifact_dirs: 22
     catalog_earned: 70.8
@@ -519,7 +523,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -549,9 +553,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

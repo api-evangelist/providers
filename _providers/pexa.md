@@ -1,17 +1,15 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Enterprise · Self-serve signup
+  label: Self-serve signup
   onboarding: self-serve
-  pricing: enterprise
+  pricing: unknown
   public: false
   source:
   - authentication
   - scopes
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -33,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-12-12'
+  score: 46.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -388,12 +390,7 @@ apis:
     question: Is the v2 health check working?
   phrasing_ops: 2
   slug: pexa-health-check-api
-- baseURL: https://api.pexa.com.au
-  baseurl_source: declared
-  description: The Notification Service API from PEXA, for notification service.
-  name: PEXA Notification Service API
-  slug: pexa-notification-service-api
-artifact_total: 89
+artifact_total: 88
 asyncapis:
 - description: ''
   name: Pexa Notification Webhooks
@@ -468,7 +465,7 @@ common:
   url: plans/pexa-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/pexa/capabilities/pexa-capability-edges.yml
-  title: ''
+  title: PEXA Business Capability Map
   type: CapabilityMap
   url: capabilities/pexa-capability-edges.yml
 - group: agent
@@ -575,17 +572,17 @@ common:
   url: conventions/pexa-conventions.yml
 - group: design
   href: https://artifacts.apis.io/pexa/conventions/pexa-conventions.yml
-  title: ''
+  title: Webhook delivery idempotency (webhook-id)
   type: Idempotency
   url: conventions/pexa-conventions.yml
 - group: design
   href: https://artifacts.apis.io/pexa/errors/pexa-error-codes.yml
-  title: ''
+  title: PEXA exception and error code registries
   type: ErrorCatalog
   url: errors/pexa-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/pexa/errors/pexa-problem-types.yml
-  title: ''
+  title: Derived 4xx/5xx response map
   type: ErrorCodes
   url: errors/pexa-problem-types.yml
 - group: design
@@ -599,7 +596,7 @@ common:
   type: ChangeLog
   url: changelog/pexa-changelog.yml
 - group: operate
-  title: ''
+  title: PEXA Exchange APIs Changelog
   type: ChangeLog
   url: https://developer.pexa.com.au/Exchange/docs/changelog/
 - group: design
@@ -608,7 +605,7 @@ common:
   type: Conformance
   url: conformance/pexa-conformance.yml
 - group: auth
-  title: ''
+  title: PEXA Compliance Hub
   type: Compliance
   url: https://compliance.pexa.com.au/
 - group: design
@@ -618,22 +615,22 @@ common:
   url: data-model/pexa-data-model.yml
 - group: design
   href: https://artifacts.apis.io/pexa/components/pexa-components.yml
-  title: ''
+  title: PEXA Web deep links
   type: Components
   url: components/pexa-components.yml
 - group: agent
   href: https://artifacts.apis.io/pexa/mcp/pexa-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface derived from PEXA operations
   type: X-MCPServerCandidate
   url: mcp/pexa-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/pexa/skills/_index.yml
-  title: ''
+  title: PEXA agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/pexa/asyncapi/pexa-notification-webhooks.yml
-  title: ''
+  title: PEXA Webhooks event catalogue (110 events)
   type: Webhooks
   url: asyncapi/pexa-notification-webhooks.yml
 - group: other
@@ -680,7 +677,7 @@ common:
   type: APIReference
   url: https://developer.pexa.com.au/Exchange/api/apireference/
 - group: start
-  title: ''
+  title: PEXA API onboarding - six step integration path
   type: GettingStarted
   url: https://www.pexa.com.au/pexa-apis/
 - group: operate
@@ -889,7 +886,7 @@ modified: '2026-07-26'
 name: PEXA
 nav: Providers
 network: true
-overview: 'PEXA publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Exchange API, Billing API, Conversation API, and 15 more. Tagged areas include Real Estate, Australia, Conveyancing, Property Settlement, and Land Registry.
+overview: 'PEXA publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Exchange API, Billing API, Conversation API, and 14 more. Tagged areas include Real Estate, Australia, Conveyancing, Property Settlement, and Land Registry.
 
 
   The PEXA catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -900,7 +897,7 @@ plans:
 - name: PEXA Plans Pricing
   plan_count: 0
   slug: pexa-plans-pricing
-random_paper: 10
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -921,14 +918,14 @@ scopes:
   summary_line: 11 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 58.3
+  composite: 58.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -938,7 +935,7 @@ score:
       weight: 0.1
     base: 54.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.26
+    uncapped: 58.38
   coverage:
     artifact_dirs: 47
     catalog_earned: 65.8
@@ -946,7 +943,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
@@ -967,15 +964,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.0
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 37.5
+      callable: 28.6
       derived: 0
       marker_coverage: 0.0
-      total: 17
+      total: 16
     mcp: derived
     skills: derived
   regulatory:
@@ -983,9 +980,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

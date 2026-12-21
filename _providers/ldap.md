@@ -4,6 +4,6 @@ layout: provider
 name: ldap
 nav: Providers
 network: true
-random_paper: 25
+random_paper: 17
 slug: ldap
 ---

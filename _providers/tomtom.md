@@ -22,33 +22,37 @@ agent_readiness:
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-12-12'
+  score: 54.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -286,7 +290,7 @@ apis:
     question: Where do I get WMTS tile service metadata for a key?
   phrasing_ops: 3
   slug: tomtom-wms-wmts-api
-artifact_total: 80
+artifact_total: 87
 collections:
 - collection_type: open
   name: Maps Additional Data API
@@ -346,9 +350,132 @@ collections:
   name: Maps Additional Data WMS / WMTS API
   slug: open-tomtom-wms-wmts-api
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://move.tomtom.com/login
+- group: design
+  href: https://artifacts.apis.io/tomtom/rules/tomtom-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tomtom-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tomtom/rules/tomtom-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tomtom-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tomtom/json-ld/tomtom-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tomtom-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tomtom/vocabulary/tomtom-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tomtom-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tomtom/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tomtom/data-model/tomtom-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tomtom-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/tomtom/changelog/tomtom-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tomtom-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/tomtom/security/tomtom-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/tomtom-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/tomtom/errors/tomtom-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tomtom-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tomtom/conformance/tomtom-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tomtom-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/tomtom/overlays/tomtom-additional-data-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/tomtom-additional-data-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/tomtom/llms/tomtom-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tomtom-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tomtom/mcp/tomtom-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/tomtom-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/tomtom/well-known/tomtom-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tomtom-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tomtom/hosts/tomtom-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tomtom-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tomtom/integrations/tomtom-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tomtom-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tomtom/vendors/tomtom-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tomtom-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tomtom/packages/tomtom-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/tomtom-packages.yml
+- group: build
+  href: https://artifacts.apis.io/tomtom/packages/tomtom-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tomtom-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.tomtom.com/hc/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.tomtom.com/csm
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tomtom.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.tomtom.com/newsroom/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.tomtom.com/search-api/documentation/product-information/release-notes
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.tomtom.com/navigation/android/getting-started/project-setup
 - group: other
   href: https://artifacts.apis.io/tomtom/capabilities/tomtom-capability-edges.yml
-  title: ''
+  title: TomTom Business Capability Map
   type: CapabilityMap
   url: capabilities/tomtom-capability-edges.yml
 - group: build
@@ -414,10 +541,6 @@ common:
   title: ''
   type: API Explorer
   url: https://developer.tomtom.com/api-explorer-index/documentation/product-information/introduction
-- group: agent
-  title: ''
-  type: MCP Server
-  url: https://developer.tomtom.com/tomtom-mcp-server
 - group: company
   title: ''
   type: Blog
@@ -455,13 +578,21 @@ common:
   type: DataLicense
   url: data-license/tomtom-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tomtom-international/tomtom-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/tomtom-international/tomtom-maps-mcp
+coverage:
+  checked: '2026-12-11'
+  detail: TomTom documentation is served as HTML pages with no machine‑readable OpenAPI or other contract files.
+  evidence:
+  - status: 200
+    url: https://docs.tomtom.com/traffic-api/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-01-07'
 description: TomTom provides a comprehensive suite of location technology APIs and SDKs including maps, search, routing, traffic, navigation, and automotive data services. The TomTom developer platform is trusted by major automotive manufacturers, logistics companies, and application developers. APIs cover real-time traffic incidents and flow, route calculation, geocoding, points of interest search, geofencing, parking availability, fuel prices, and electric vehicle routing. TomTom also provides an MCP Server for AI integration with location intelligence.
 examples:
@@ -500,10 +631,19 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tomtom.png
 json_schemas:
 - name: BatchResponse
   property_count: 3
+  slug: tomtom-batch-response
+- name: BatchResponse
+  property_count: 3
   slug: tomtom-batchresponse
 - name: FlowSegmentResponse
   property_count: 1
+  slug: tomtom-flow-segment-response
+- name: FlowSegmentResponse
+  property_count: 1
   slug: tomtom-flowsegmentresponse
+- name: IncidentDetailsResponse
+  property_count: 1
+  slug: tomtom-incident-details-response
 - name: Incident
   property_count: 3
   slug: tomtom-incident
@@ -515,10 +655,19 @@ json_schemas:
   slug: tomtom-incidentproperties
 - name: LatLon
   property_count: 2
+  slug: tomtom-lat-lon
+- name: LatLon
+  property_count: 2
   slug: tomtom-latlon
 - name: ReachableRangeResponse
   property_count: 2
+  slug: tomtom-reachable-range-response
+- name: ReachableRangeResponse
+  property_count: 2
   slug: tomtom-reachablerangeresponse
+- name: RouteResponse
+  property_count: 2
+  slug: tomtom-route-response
 - name: TomTom Route
   property_count: 2
   slug: tomtom-route
@@ -558,12 +707,12 @@ overview: 'TomTom publishes 4 API contracts, indexed on the [APIs.io](https://ap
   The TomTom catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TomTom''s developer surface includes authentication, documentation, signup flow, engineering blog, pricing, and 21 more developer resources.'
+  TomTom''s developer surface includes changelog, support, getting-started guide, authentication, documentation, signup flow, engineering blog, and 44 more developer resources.'
 plans:
 - name: TomTom Plans Pricing
   plan_count: 4
   slug: tomtom-plans-pricing
-random_paper: 0
+random_paper: 32
 rate_limits:
 - limit_count: 3
   name: TomTom Rate Limits
@@ -593,15 +742,15 @@ rules:
     warn: 5
   slug: tomtom-rules
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 64.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -609,42 +758,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.67
+    base: 62.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.68
+    uncapped: 64.02
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 75.0
+    artifact_dirs: 44
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 12.3
   facets:
-    access_clarity: 70.2
-    contract_governance: 27.3
-    contract_quality: 58.3
-    developer_ergonomics: 40.0
-    discoverability: 80.0
-    operational_transparency: 21.4
-  previous_composite: 50.1
+    access_clarity: 78.7
+    contract_governance: 31.8
+    contract_quality: 64.9
+    developer_ergonomics: 58.7
+    discoverability: 81.7
+    operational_transparency: 50.0
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 15
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -662,6 +813,10 @@ security:
   name: TomTom Vulnerability Disclosure
   slug: tomtom-vulnerability-disclosure
   summary_line: Hackerone
+skill_count: 1
+skills:
+- name: tomtom-calculate-route
+  slug: tomtom-calculate-route
 slug: tomtom
 tags:
 - Maps

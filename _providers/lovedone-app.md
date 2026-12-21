@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-12-12'
+  score: 50.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -253,7 +257,7 @@ overview: 'lovedone-app publishes 1 API contract, indexed on the [APIs.io](https
 
 
   lovedone-app''s developer surface includes authentication, engineering blog, documentation, getting-started guide, API reference, and 28 more developer resources.'
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 1
   name: lovedone-app Rate Limits
@@ -278,14 +282,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.2
+  composite: 47.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.4
+      contribution: 1.83
       facet: regulatory
       mean: 12.1
-      score: 28.1
+      score: 24.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -295,15 +299,15 @@ score:
       weight: 0.1
     base: 46.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.17
+    uncapped: 47.6
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 55.8
     catalog_earned_first_party: 8.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.6
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
@@ -317,7 +321,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.4
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -333,9 +337,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -349,7 +353,7 @@ security:
 - kind: domain-security
   name: lovedone-app Domain Security
   slug: lovedone-app-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1
 skills:
 - name: mcp-family

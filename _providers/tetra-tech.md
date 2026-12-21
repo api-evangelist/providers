@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: Cosmos is Tetra Tech's mobile data collection platform designed for field data capture, project management, and reporting. The Cosmos API and webhook system enables integration with third-party enterp
@@ -123,6 +127,10 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/tetra-tech/main/vocabulary/tetra-tech-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.tetratech.com/integrations/
 created: '2026-05-03'
 description: Tetra Tech is an American consulting and engineering services firm headquartered in Pasadena, California. Founded in 1966, it provides consulting, engineering, program management, and construction management services across water, environment, infrastructure, resource management, energy, and international development. With 30,000 employees across 550 offices worldwide, Tetra Tech delivers data-driven digital solutions under the Tetra Tech Delta brand, encompassing advanced data analytics, artificial intelligence, process automation, and cloud integration. Key digital offerings include the Cosmos mobile data collection platform, WaterNet SaaS for water network management, and environmental data management tools. The company's GitHub organization (tetratech) hosts open-source environmental and water quality analysis tools.
 examples:
@@ -171,7 +179,7 @@ overview: 'Tetra Tech is listed with 5 APIs on the [APIs.io](https://apis.io/) n
   The Tetra Tech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Tetra Tech''s developer surface includes engineering blog and 13 more developer resources.'
+  Tetra Tech''s developer surface includes engineering blog and 14 more developer resources.'
 plans:
 - name: Tetra Tech Plans Pricing
   plan_count: 3
@@ -192,7 +200,7 @@ press:
 - date: ''
   title: Tetra Tech acquires Halvik to expand data analytics and AI ...
   url: https://ng.investing.com/news/company-news/tetra-tech-acquires-halvik-to-expand-data-analytics-and-ai-services-93CH-2301323
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Tetra Tech Rate Limits
@@ -211,18 +219,18 @@ rules:
   slug: tetra-tech-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 14.9
+  composite: 15.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.07
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 8.0
       weight: 0.15
     base: 16.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.88
+    uncapped: 15.34
   coverage:
     artifact_dirs: 17
     catalog_earned: 52.3
@@ -230,7 +238,7 @@ score:
     catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.4
   facets:
     access_clarity: 6.4
     contract_governance: 9.8
@@ -245,16 +253,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.6
+  previous_composite: 14.9
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

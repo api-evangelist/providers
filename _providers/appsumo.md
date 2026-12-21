@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -180,7 +184,7 @@ common:
   url: https://appsumo.com:443/blog
 - group: other
   href: https://artifacts.apis.io/appsumo/capabilities/appsumo-capability-edges.yml
-  title: ''
+  title: AppSumo Business Capability Map
   type: CapabilityMap
   url: capabilities/appsumo-capability-edges.yml
 - group: build
@@ -207,79 +211,79 @@ common:
   type: GitHubOrganization
   url: https://github.com/appsumo
 - group: company
-  title: ''
+  title: AppSumo Website
   type: Website
   url: https://appsumo.com/
 - group: docs
-  title: ''
+  title: Licensing API Documentation
   type: Documentation
   url: https://docs.licensing.appsumo.com/
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://appsumo.com/sign-up/
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://appsumo.com/login/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://appsumo.com/pricing/
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.licensing.appsumo.com/api/api__getting_started.html
 - group: auth
-  title: ''
+  title: OAuth
   type: OAuth
   url: https://docs.licensing.appsumo.com/faq/faq__oauth.html
 - group: design
-  title: ''
+  title: Webhooks
   type: Webhooks
   url: https://docs.licensing.appsumo.com/webhook/webhook__getting_started.html
 - group: start
-  title: ''
+  title: API Access for Developers
   type: GettingStarted
   url: https://appsumooriginals.helpscoutdocs.com/article/889-api-access-for-developers
 - group: operate
-  title: ''
+  title: Help Center
   type: Support
   url: https://appsumo.com/help/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://appsumo.com/terms-of-service/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://appsumo.com/privacy-policy/
 - group: company
-  title: ''
+  title: AppSumo Blog
   type: Blog
   url: https://blog.appsumo.com/
 - group: company
-  title: ''
+  title: Partner Program
   type: PartnerProgram
   url: https://appsumo.com/partners/
 - group: other
-  title: ''
+  title: Affiliate Program
   type: Affiliate
   url: https://appsumo.com/affiliate/
 - group: other
-  title: ''
+  title: AppSumo on X (Twitter)
   type: X
   url: https://twitter.com/appsumo
 - group: company
-  title: ''
+  title: AppSumo on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/appsumo
 - group: company
-  title: ''
+  title: AppSumo on Facebook
   type: Facebook
   url: https://www.facebook.com/AppSumo
 - group: learn
-  title: ''
+  title: AppSumo on YouTube
   type: YouTube
   url: https://www.youtube.com/appsumo
 coverage:
@@ -341,7 +345,7 @@ plans:
 - name: AppSumo Plans Pricing
   plan_count: 9
   slug: appsumo-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: AppSumo Rate Limits
@@ -384,14 +388,14 @@ rules:
   slug: appsumo-spectral-rules
 score:
   band: developing
-  composite: 53.0
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -401,7 +405,7 @@ score:
       weight: 0.1
     base: 53.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.96
+    uncapped: 53.14
   coverage:
     artifact_dirs: 38
     catalog_earned: 69.4
@@ -409,7 +413,7 @@ score:
     catalog_gap: 45.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.2
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -417,7 +421,7 @@ score:
     developer_ergonomics: 56.3
     discoverability: 61.7
     operational_transparency: 19.0
-  previous_composite: 47.8
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -433,10 +437,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

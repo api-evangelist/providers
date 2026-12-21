@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.0
-  scored_at: '2026-12-12'
+  score: 56.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 0
@@ -53,7 +57,7 @@ agentic_access:
   operation_count: 178
   slug: alasco-agentic-access
   summary_line: 178 operations · 70 acting
-api_count: 3
+api_count: 5
 apis:
 - baseURL: https://api.alasco.de/esg/v1
   baseurl_source: contract
@@ -486,6 +490,11 @@ apis:
   slug: alasco-utility-meters-api
 - baseURL: https://api.alasco.de/capex/v1
   baseurl_source: declared
+  description: An **Invoice Payment** is a single payment registered against an **Invoice**. An invoice may be settled by several partial payments, each with its own date, amount and comment. The invoice's own payme
+  name: Alasco Invoice Payment API
+  slug: alasco-invoice-payment-api
+- baseURL: https://api.alasco.de/capex/v1
+  baseurl_source: declared
   description: A **Change Order** is a formal amendment to a **Contract** - a cost or scope change - carrying claimed, audited and approved amounts and an approval state. Change orders are read-only through this API
   name: Alasco Change Order API
   phrasing_intents:
@@ -618,7 +627,7 @@ apis:
   slug: alasco-contractor-api
 - baseURL: https://api.alasco.de/capex/v1
   baseurl_source: declared
-  description: A **Custom Field** holds your account's user-defined values on a **Contract** (the fields themselves are configured in Alasco). It is read-only here and retrieved per contract (`GET /contracts/{contra
+  description: A **Custom Field** holds your account's user-defined values on a **Contract** or **Invoice** (the fields themselves are configured in Alasco). It is read-only here and retrieved per contract (`GET /co
   name: Alasco Custom Field API
   phrasing_intents:
   - id: get_custom_fields_by_contract_contracts__contract_id__custom_fields__get
@@ -710,7 +719,7 @@ apis:
     question: Can I rename an existing tag?
   phrasing_ops: 7
   slug: alasco-invoice-tag-api
-artifact_total: 210
+artifact_total: 214
 collections:
 - collection_type: open
   name: CAPEX Annual Consumption API
@@ -833,6 +842,24 @@ collections:
   name: CAPEX Annual Consumption Utility Meters API
   slug: open-alasco-utility-meters-api
 common:
+- group: build
+  href: https://artifacts.apis.io/alasco/packages/alasco-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/alasco-packages.yml
+- group: build
+  href: https://artifacts.apis.io/alasco/packages/alasco-packages.yml
+  title: ''
+  type: Packages
+  url: packages/alasco-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.alasco.com/legal/privacy-notes
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.alasco.com/news/interview-at-esg-factory-2024
 - group: commercial
   href: https://artifacts.apis.io/alasco/finops/alasco-finops.yml
   title: ''
@@ -870,7 +897,7 @@ common:
   url: plans/alasco-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/alasco/capabilities/alasco-capability-edges.yml
-  title: ''
+  title: Alasco Business Capability Map
   type: CapabilityMap
   url: capabilities/alasco-capability-edges.yml
 - group: other
@@ -1236,6 +1263,12 @@ json_schemas:
 - name: MeasureDetailResponse
   property_count: 4
   slug: alasco-measure-detail-response
+- name: PaymentListResponse
+  property_count: 4
+  slug: alasco-payment-list-response
+- name: PaymentResponse
+  property_count: 4
+  slug: alasco-payment-response
 - name: 'Request[ContactCreateAttributes, Literal[<ResourceType.CONTACT: ''CONTACT''>]]'
   property_count: 1
   slug: alasco-request-contact-create-attributes-literal-contact
@@ -1344,6 +1377,9 @@ json_schemas:
 - name: UpdatePaidInvoiceRequest
   property_count: 1
   slug: alasco-update-paid-invoice-request
+- name: UpdatePaymentRequest
+  property_count: 1
+  slug: alasco-update-payment-request
 - name: UserAuditLogListResponse
   property_count: 4
   slug: alasco-user-audit-log-list-response
@@ -1391,41 +1427,41 @@ modified: '2026-07-17'
 name: Alasco
 nav: Providers
 network: true
-overview: 'Alasco publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Annual Consumption API, Asset API, Audit Log API, and 37 more. Tagged areas include Company, Ai Enterprise Software, Real Estate, Construction, and PropTech.
+overview: 'Alasco publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Annual Consumption API, Asset API, Audit Log API, and 38 more. Tagged areas include Company, Ai Enterprise Software, Real Estate, Construction, and PropTech.
 
 
   The Alasco catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Alasco''s developer surface includes documentation, getting-started guide, API reference, changelog, authentication, engineering blog, pricing, and 31 more developer resources.'
+  Alasco''s developer surface includes documentation, getting-started guide, API reference, changelog, authentication, engineering blog, pricing, and 35 more developer resources.'
 plans:
 - name: Alasco Plans Pricing
   plan_count: 3
   slug: alasco-plans-pricing
-random_paper: 11
+random_paper: 27
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Alasco API Rules
-  rule_count: 55
+  rule_count: 58
   severity_counts:
-    error: 41
+    error: 40
     hint: 0
     info: 3
-    warn: 11
+    warn: 15
   slug: alasco-rules
 score:
-  band: strong
-  composite: 62.3
+  band: exemplar
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.52
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 31.9
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -1433,23 +1469,23 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 55.54
+    base: 60.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.28
+    uncapped: 66.81
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 4.5
   facets:
     access_clarity: 61.7
-    contract_governance: 22.0
-    contract_quality: 71.8
-    developer_ergonomics: 57.6
-    discoverability: 80.0
+    contract_governance: 35.6
+    contract_quality: 73.2
+    developer_ergonomics: 69.1
+    discoverability: 81.7
     operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -1459,25 +1495,29 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 60.7
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 40
+      total: 41
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1495,7 +1535,7 @@ security:
 - kind: vulnerability-disclosure
   name: Alasco Vulnerability Disclosure
   slug: alasco-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Alasco Trust Center
   slug: alasco-trust-center

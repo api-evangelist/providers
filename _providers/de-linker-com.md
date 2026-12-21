@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-12-12'
+  score: 42.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -81,8 +85,33 @@ apis:
   description: Health and capability status endpoints
   name: EU C&I BESS Grid Compliance API - Health
   slug: de-linker-com-system-api
-artifact_total: 17
+artifact_total: 18
 common:
+- group: agent
+  href: https://artifacts.apis.io/de-linker-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Linker-Technology-GmbH
+- group: operate
+  title: ''
+  type: Contact
+  url: https://de-linker.com/contact/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://de-linker.com/eu-grid-compliance/
+- group: other
+  title: ''
+  type: AgentCard
+  url: https://de-linker.com/.well-known/agent-card.json
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://de-linker.com/.well-known/mcp/server-card.json
 - group: agent
   href: https://artifacts.apis.io/de-linker-com/agentic-access/de-linker-com-agentic-access.yml
   title: ''
@@ -209,7 +238,7 @@ common:
   type: PrivacyPolicy
   url: https://de-linker.com/privacy-policy/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://de-linker.com/.well-known/agent-skills/index.json
 created: '2026-11-30'
@@ -238,6 +267,9 @@ jsonld:
   slug: de-linker-com-context
 layout: provider
 mcp_servers:
+- description: ''
+  name: Linker Technology MCP Server
+  slug: server-card-json
 - description: Remote MCP server at eu-bess-grid-mcp.srchesterjohn.workers.dev; 4 tools listed.
   name: EU C&I BESS Grid Compliance & Datasheet Reference MCP server
   slug: eu-c-i-bess-grid-compliance-datasheet-reference-mcp-server
@@ -251,8 +283,8 @@ overview: 'Linker Technology publishes 1 API contract, indexed on the [APIs.io](
   The Linker Technology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Linker Technology''s developer surface includes getting-started guide, signup flow, documentation, API reference, engineering blog, support, and 22 more developer resources.'
-random_paper: 23
+  Linker Technology''s developer surface includes getting-started guide, signup flow, documentation, API reference, engineering blog, support, and 28 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -268,7 +300,7 @@ rules:
   slug: de-linker-com-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 47.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -277,36 +309,31 @@ score:
       mean: 13.2
       score: 20.5
       weight: 0.15
-    base: 44.71
+    base: 46.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.81
+    uncapped: 47.4
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 23.5
+  delta: 1.6
   facets:
     access_clarity: 27.7
     contract_governance: 35.6
-    contract_quality: 67.7
+    contract_quality: 68.9
     developer_ergonomics: 41.2
-    discoverability: 85.0
-    operational_transparency: 9.5
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - germany
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    discoverability: 91.7
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 22.3
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -316,15 +343,16 @@ score:
       marker_coverage: 100.0
       total: 5
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 20.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

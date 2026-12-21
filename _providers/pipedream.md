@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 39.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -597,7 +601,7 @@ common:
   url: https://pipedream.com/docs/connect/api-reference/introduction
 - group: other
   href: https://artifacts.apis.io/pipedream/capabilities/pipedream-capability-edges.yml
-  title: ''
+  title: Pipedream Business Capability Map
   type: CapabilityMap
   url: capabilities/pipedream-capability-edges.yml
 - group: other
@@ -635,234 +639,234 @@ common:
   url: scopes/pipedream-scopes.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-account-audit-cleanup-workflow.yml
-  title: ''
+  title: Pipedream Audit and Clean Up Accounts by App
   type: Arazzo
   url: arazzo/pipedream-account-audit-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-app-discovery-workflow.yml
-  title: ''
+  title: Pipedream App Discovery
   type: Arazzo
   url: arazzo/pipedream-app-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-configure-component-prop-workflow.yml
-  title: ''
+  title: Pipedream Configure a Component Prop
   type: Arazzo
   url: arazzo/pipedream-configure-component-prop-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-connect-account-onboarding-workflow.yml
-  title: ''
+  title: Pipedream Connect Account Onboarding
   type: Arazzo
   url: arazzo/pipedream-connect-account-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-deploy-trigger-workflow.yml
-  title: ''
+  title: Pipedream Deploy a Trigger
   type: Arazzo
   url: arazzo/pipedream-deploy-trigger-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-pause-deployed-trigger-workflow.yml
-  title: ''
+  title: Pipedream Pause a Deployed Trigger
   type: Arazzo
   url: arazzo/pipedream-pause-deployed-trigger-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-project-environment-webhook-workflow.yml
-  title: ''
+  title: Pipedream Configure Project Environment Webhook
   type: Arazzo
   url: arazzo/pipedream-project-environment-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-provision-project-workflow.yml
-  title: ''
+  title: Pipedream Provision a Connect Project
   type: Arazzo
   url: arazzo/pipedream-provision-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-reload-component-props-workflow.yml
-  title: ''
+  title: Pipedream Reload Dynamic Component Props
   type: Arazzo
   url: arazzo/pipedream-reload-component-props-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-rotate-trigger-webhook-key-workflow.yml
-  title: ''
+  title: Pipedream Rotate a Trigger Webhook Signing Key
   type: Arazzo
   url: arazzo/pipedream-rotate-trigger-webhook-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-run-action-for-app-workflow.yml
-  title: ''
+  title: Pipedream Discover and Run an Action
   type: Arazzo
   url: arazzo/pipedream-run-action-for-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-set-trigger-webhooks-workflow.yml
-  title: ''
+  title: Pipedream Route Trigger Events to Webhooks
   type: Arazzo
   url: arazzo/pipedream-set-trigger-webhooks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-set-trigger-workflows-workflow.yml
-  title: ''
+  title: Pipedream Route Trigger Events to Workflows
   type: Arazzo
   url: arazzo/pipedream-set-trigger-workflows-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-token-validation-workflow.yml
-  title: ''
+  title: Pipedream Connect Token Mint and Validate
   type: Arazzo
   url: arazzo/pipedream-token-validation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-trigger-events-poll-workflow.yml
-  title: ''
+  title: Pipedream Inspect Deployed Trigger Events
   type: Arazzo
   url: arazzo/pipedream-trigger-events-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-update-project-settings-workflow.yml
-  title: ''
+  title: Pipedream Update Connect Project Settings
   type: Arazzo
   url: arazzo/pipedream-update-project-settings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-usage-and-users-report-workflow.yml
-  title: ''
+  title: Pipedream Connect Usage and Users Report
   type: Arazzo
   url: arazzo/pipedream-usage-and-users-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/arazzo/pipedream-user-offboarding-workflow.yml
-  title: ''
+  title: Pipedream Offboard an External User
   type: Arazzo
   url: arazzo/pipedream-user-offboarding-workflow.yml
 - group: start
-  title: ''
+  title: Pipedream Platform
   type: Portal
   url: https://pipedream.com/
 - group: docs
-  title: ''
+  title: Pipedream Documentation
   type: Documentation
   url: https://pipedream.com/docs
 - group: start
-  title: ''
+  title: Workflow Development Quickstart
   type: GettingStarted
   url: https://pipedream.com/docs/quickstart/
 - group: auth
-  title: ''
+  title: API Authentication
   type: Authentication
   url: https://pipedream.com/docs/rest-api/auth
 - group: docs
-  title: ''
+  title: Pipedream OpenAPI Spec (upstream)
   type: OpenAPI
   url: https://pipedream.com/docs/pipedream_openapi_swagger.json
 - group: company
-  title: ''
+  title: Pipedream Blog
   type: Blog
   url: https://pipedream.com/blog/
 - group: operate
-  title: ''
+  title: Product Changelog
   type: ChangeLog
   url: https://pipedream.com/docs/changelog
 - group: operate
-  title: ''
+  title: Pipedream Status
   type: StatusPage
   url: https://status.pipedream.com/
 - group: operate
-  title: ''
+  title: Pipedream Status Atom Feed
   type: StatusFeed
   url: https://status.pipedream.com/history.atom
 - group: operate
-  title: ''
+  title: Pipedream Support
   type: Support
   url: https://pipedream.com/support
 - group: operate
-  title: ''
+  title: Pipedream Community Forum
   type: Forums
   url: https://pipedream.com/community/
 - group: commercial
-  title: ''
+  title: Pipedream Pricing
   type: Pricing
   url: https://pipedream.com/pricing/
 - group: start
-  title: ''
+  title: Sign Up
   type: Signup
   url: https://pipedream.com/auth/signup
 - group: start
-  title: ''
+  title: Log In
   type: Login
   url: https://pipedream.com/auth/login
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://pipedream.com/terms
 - group: commercial
-  title: ''
+  title: Privacy Statement
   type: PrivacyPolicy
   url: https://pipedream.com/privacy
 - group: auth
-  title: ''
+  title: Privacy and Security
   type: Security
   url: https://pipedream.com/docs/privacy-and-security
 - group: company
-  title: ''
+  title: Pipedream on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/pipedreamhq
 - group: build
-  title: ''
+  title: Pipedream GitHub Org
   type: GitHubOrg
   url: https://github.com/PipedreamHQ
 - group: other
-  title: ''
+  title: Pipedream Components Monorepo (11,400+ stars)
   type: SourceRepo
   url: https://github.com/PipedreamHQ/pipedream
 - group: build
-  title: ''
+  title: '@pipedream/sdk (TypeScript)'
   type: SDKs
   url: https://github.com/PipedreamHQ/pipedream-sdk-typescript
 - group: build
-  title: ''
+  title: pipedream (Python)
   type: SDKs
   url: https://github.com/PipedreamHQ/pipedream-sdk-python
 - group: build
-  title: ''
+  title: pipedream-java
   type: SDKs
   url: https://github.com/PipedreamHQ/pipedream-sdk-java
 - group: build
-  title: ''
+  title: pipedream-go (community)
   type: SDKs
   url: https://github.com/PipedreamHQ/pipedream-go
 - group: build
-  title: ''
+  title: Pipedream CLI (Homebrew)
   type: CLI
   url: https://github.com/PipedreamHQ/homebrew-pd-cli
 - group: build
-  title: ''
+  title: Connect Examples
   type: SamplesRepo
   url: https://github.com/PipedreamHQ/pipedream-connect-examples
 - group: build
-  title: ''
+  title: MCP Chat (184+ stars)
   type: SamplesRepo
   url: https://github.com/PipedreamHQ/mcp-chat
 - group: commercial
   href: https://artifacts.apis.io/pipedream/plans/pipedream-plans-pricing.yml
-  title: ''
+  title: API Commons Plans
   type: Plans
   url: plans/pipedream-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/pipedream/rate-limits/pipedream-rate-limits.yml
-  title: ''
+  title: API Commons Rate Limits
   type: RateLimits
   url: rate-limits/pipedream-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/pipedream/finops/pipedream-finops.yml
-  title: ''
+  title: FOCUS-aligned FinOps profile
   type: FinOps
   url: finops/pipedream-finops.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/json-ld/pipedream-context.jsonld
-  title: ''
+  title: Pipedream JSON-LD context
   type: JSONLDContext
   url: json-ld/pipedream-context.jsonld
 - group: design
   href: https://artifacts.apis.io/pipedream/vocabulary/pipedream-vocabulary.yml
-  title: ''
+  title: Pipedream Vocabulary
   type: Vocabulary
   url: vocabulary/pipedream-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/pipedream/rules/pipedream-rules.yml
-  title: ''
+  title: Pipedream Spectral ruleset
   type: SpectralRules
   url: rules/pipedream-rules.yml
 - group: other
-  title: ''
+  title: Pipedream to be acquired by Workday (2025-11-19)
   type: AcquisitionAnnouncement
   url: https://pipedream.com/blog/pipedream-to-be-acquired-by-workday/
 - group: agent
@@ -1388,7 +1392,7 @@ plans:
 - name: Pipedream Price Estimates
   plan_count: 0
   slug: pipedream-price-estimates
-random_paper: 27
+random_paper: 31
 rate_limits:
 - limit_count: 4
   name: Pipedream Rate Limits
@@ -1424,14 +1428,14 @@ scopes:
   summary_line: 16 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 72.2
+  composite: 71.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 2.93
       facet: regulatory
-      mean: 15.1
-      score: 39.2
+      mean: 12.1
+      score: 31.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1441,15 +1445,15 @@ score:
       weight: 0.1
     base: 69.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.22
+    uncapped: 71.53
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.2
+  delta: -0.7
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
@@ -1457,7 +1461,7 @@ score:
     developer_ergonomics: 84.3
     discoverability: 73.2
     operational_transparency: 50.0
-  previous_composite: 67.0
+  previous_composite: 72.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1470,13 +1474,13 @@ score:
     skills: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 39.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 31.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -1512,5 +1516,7 @@ tags:
 - AI Agents
 - Workflow Automation
 - Integration
+- Health
+- Public APIs
 website: https://www.pipedream.com/
 ---

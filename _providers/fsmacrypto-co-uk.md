@@ -38,7 +38,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/fsmacrypto-co-uk/capabilities/fsmacrypto-co-uk-capability-edges.yml
-  title: ''
+  title: FSMA Crypto Promotions Checker Business Capability Map
   type: CapabilityMap
   url: capabilities/fsmacrypto-co-uk-capability-edges.yml
 - group: agent
@@ -151,7 +151,7 @@ overview: 'FSMA Crypto Promotions Checker publishes 1 API contract, indexed on t
 
 
   FSMA Crypto Promotions Checker''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 24
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 90

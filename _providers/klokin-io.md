@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 3
@@ -153,7 +157,7 @@ artifact_total: 31
 common:
 - group: other
   href: https://artifacts.apis.io/klokin-io/capabilities/klokin-io-capability-edges.yml
-  title: ''
+  title: KLOKIN Business Capability Map
   type: CapabilityMap
   url: capabilities/klokin-io-capability-edges.yml
 - group: agent
@@ -264,7 +268,7 @@ overview: 'KLOKIN publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   KLOKIN''s developer surface includes authentication and 14 more developer resources.'
-random_paper: 13
+random_paper: 29
 rate_limits:
 - limit_count: 4
   name: KLOKIN Rate Limits
@@ -284,14 +288,14 @@ rules:
   slug: klokin-io-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 29.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.2
+      contribution: -1.29
       facet: regulatory
       mean: 18.8
-      score: 10.8
+      score: 10.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -301,7 +305,7 @@ score:
       weight: 0.1
     base: 31.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.82
+    uncapped: 29.73
   coverage:
     artifact_dirs: 21
     catalog_earned: 74.8
@@ -323,7 +327,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.9
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -338,9 +342,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

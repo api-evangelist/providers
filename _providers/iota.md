@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-12-12'
+  score: 32.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 94
   human_in_the_loop: 1
@@ -196,7 +200,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/iota/capabilities/iota-capability-edges.yml
-  title: ''
+  title: IOTA Business Capability Map
   type: CapabilityMap
   url: capabilities/iota-capability-edges.yml
 - group: operate
@@ -216,7 +220,7 @@ common:
   type: ContributionGuide
   url: https://github.com/iotaledger/iota/blob/develop/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/iotaledger/iota/blob/develop/LICENSE
 - group: agent
@@ -414,7 +418,7 @@ plans:
 - name: IOTA Plans
   plan_count: 3
   slug: iota-plans
-random_paper: 9
+random_paper: 29
 rate_limits:
 - limit_count: 4
   name: IOTA Rate Limits
@@ -434,19 +438,19 @@ rules:
   slug: iota-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.6
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 19.1
       weight: 0.15
     - against: base
-      contribution: 3.67
+      contribution: 3.82
       facet: open_source
-      score: 85.0
+      score: 86.5
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -456,15 +460,15 @@ score:
       weight: 0.1
     base: 48.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.54
+    uncapped: 52.05
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 58.5
     catalog_earned_first_party: 0.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.5
   facets:
     access_clarity: 23.4
     contract_governance: 13.6
@@ -474,8 +478,8 @@ score:
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 85.0
-  previous_composite: 51.4
+    score: 86.5
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     contracts:
@@ -488,9 +492,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

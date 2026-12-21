@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-12-12'
+  score: 54.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 155
   human_in_the_loop: 1
@@ -1201,7 +1205,7 @@ common:
   url: vendor-facets/postman-vendor-facets.yml
 - group: other
   href: https://artifacts.apis.io/postman/capabilities/postman-capability-edges.yml
-  title: ''
+  title: Postman Business Capability Map
   type: CapabilityMap
   url: capabilities/postman-capability-edges.yml
 - group: agent
@@ -1235,335 +1239,335 @@ common:
   url: https://www.postman.com/kinlaneapi/postman/overview
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-api-testing-pipeline-workflow.yml
-  title: ''
+  title: Postman Stand Up an API Testing Pipeline
   type: Arazzo
   url: arazzo/postman-api-testing-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-bootstrap-workspace-workflow.yml
-  title: ''
+  title: Postman Bootstrap a Workspace
   type: Arazzo
   url: arazzo/postman-bootstrap-workspace-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-collection-crud-workflow.yml
-  title: ''
+  title: Postman Collection Lifecycle
   type: Arazzo
   url: arazzo/postman-collection-crud-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-create-and-run-monitor-workflow.yml
-  title: ''
+  title: Postman Create and Run a Monitor
   type: Arazzo
   url: arazzo/postman-create-and-run-monitor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-create-api-with-schema-workflow.yml
-  title: ''
+  title: Postman Create an API with a Schema
   type: Arazzo
   url: arazzo/postman-create-api-with-schema-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-create-mock-from-collection-workflow.yml
-  title: ''
+  title: Postman Create a Mock Server from a Collection
   type: Arazzo
   url: arazzo/postman-create-mock-from-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-environment-crud-workflow.yml
-  title: ''
+  title: Postman Environment Lifecycle
   type: Arazzo
   url: arazzo/postman-environment-crud-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-fork-and-merge-collection-workflow.yml
-  title: ''
+  title: Postman Fork and Merge a Collection
   type: Arazzo
   url: arazzo/postman-fork-and-merge-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-inspect-api-schema-workflow.yml
-  title: ''
+  title: Postman Inspect an API Schema
   type: Arazzo
   url: arazzo/postman-inspect-api-schema-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-inspect-collection-contents-workflow.yml
-  title: ''
+  title: Postman Inspect Collection Contents
   type: Arazzo
   url: arazzo/postman-inspect-collection-contents-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-mock-call-logs-workflow.yml
-  title: ''
+  title: Postman Audit Mock Server Call Logs
   type: Arazzo
   url: arazzo/postman-mock-call-logs-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-monitor-lifecycle-workflow.yml
-  title: ''
+  title: Postman Monitor Lifecycle
   type: Arazzo
   url: arazzo/postman-monitor-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-publish-collection-to-network-workflow.yml
-  title: ''
+  title: Postman Publish a Collection to the Private API Network
   type: Arazzo
   url: arazzo/postman-publish-collection-to-network-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-publish-mock-and-add-response-workflow.yml
-  title: ''
+  title: Postman Publish a Mock and Add a Custom Response
   type: Arazzo
   url: arazzo/postman-publish-mock-and-add-response-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-remediate-detected-secret-workflow.yml
-  title: ''
+  title: Postman Remediate a Detected Secret
   type: Arazzo
   url: arazzo/postman-remediate-detected-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-review-collection-run-workflow.yml
-  title: ''
+  title: Postman Review the Latest Collection Run
   type: Arazzo
   url: arazzo/postman-review-collection-run-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-tag-collection-workflow.yml
-  title: ''
+  title: Postman Tag a Collection for Governance
   type: Arazzo
   url: arazzo/postman-tag-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-triage-network-request-workflow.yml
-  title: ''
+  title: Postman Triage a Private API Network Request
   type: Arazzo
   url: arazzo/postman-triage-network-request-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-webhook-triggers-collection-workflow.yml
-  title: ''
+  title: Postman Webhook Triggers a Collection
   type: Arazzo
   url: arazzo/postman-webhook-triggers-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-workspace-crud-workflow.yml
-  title: ''
+  title: Postman Workspace Lifecycle
   type: Arazzo
   url: arazzo/postman-workspace-crud-workflow.yml
 - group: design
   href: https://artifacts.apis.io/postman/arazzo/postman-workspace-global-variables-workflow.yml
-  title: ''
+  title: Postman Manage Workspace Global Variables
   type: Arazzo
   url: arazzo/postman-workspace-global-variables-workflow.yml
 - group: company
-  title: ''
+  title: Postman API Platform
   type: Website
   url: https://www.postman.com/
 - group: commercial
-  title: ''
+  title: Plans and Pricing
   type: Pricing
   url: https://www.postman.com/pricing/
 - group: other
-  title: ''
+  title: Postman Learn
   type: Knowledgebase
   url: https://www.postman.com/learn/
 - group: docs
-  title: ''
+  title: Postman Learning Center
   type: Documentation
   url: https://learning.postman.com/
 - group: start
-  title: ''
+  title: Postman API Developer Documentation
   type: GettingStarted
   url: https://learning.postman.com/docs/developer/postman-api/intro-api/
 - group: auth
-  title: ''
+  title: Postman API Authentication
   type: Authentication
   url: https://learning.postman.com/docs/developer/postman-api/authentication/
 - group: operate
-  title: ''
+  title: Postman API Rate Limits
   type: RateLimits
   url: https://learning.postman.com/docs/developer/postman-api/postman-api-rate-limits/
 - group: company
-  title: ''
+  title: Postman Blog
   type: Blog
   url: https://blog.postman.com/
 - group: other
-  title: ''
+  title: Postman Templates
   type: Templates
   url: https://www.postman.com/templates/
 - group: operate
-  title: ''
+  title: Postman Support
   type: Support
   url: https://support.postman.com/hc/en-us
 - group: operate
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: https://www.postman.com/release-notes/
 - group: operate
-  title: ''
+  title: Postman Status
   type: StatusPage
   url: https://status.postman.com/
 - group: other
-  title: ''
+  title: Postman Events
   type: Events
   url: https://www.postman.com/events/
 - group: build
-  title: ''
+  title: Postman CLI
   type: CLI
   url: https://learning.postman.com/docs/postman-cli/postman-cli-installation/
 - group: build
-  title: ''
+  title: Newman CLI Collection Runner
   type: CLI
   url: https://github.com/postmanlabs/newman
 - group: company
-  title: ''
+  title: Postman Partner Program
   type: Partners
   url: https://www.postman.com/partner-program/
 - group: other
-  title: ''
+  title: Postman Case Studies
   type: Customers
   url: https://www.postman.com/case-studies/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.postman.com/legal/terms/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.postman.com/legal/privacy-policy/
 - group: other
-  title: ''
+  title: Trademark Policy
   type: Trademark
   url: https://www.postman.com/legal/trademark-policy/
 - group: auth
-  title: ''
+  title: Postman Trust Center
   type: Trust
   url: https://www.postman.com/trust/
 - group: auth
-  title: ''
+  title: Postman Customer Trust Portal
   type: Security
   url: https://security.postman.com/
 - group: auth
-  title: ''
+  title: Compliance Certifications
   type: Compliance
   url: https://www.postman.com/trust/compliance/
 - group: build
-  title: ''
+  title: Postman VS Code Extension
   type: VSCodeExtension
   url: https://marketplace.visualstudio.com/items?itemName=Postman.postman-for-vscode
 - group: learn
-  title: ''
+  title: Postman YouTube
   type: YouTube
   url: https://www.youtube.com/c/Postman
 - group: company
-  title: ''
+  title: Postman LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/postman-platform
 - group: company
-  title: ''
+  title: Postman X / Twitter
   type: Twitter
   url: https://twitter.com/getpostman
 - group: company
-  title: ''
+  title: Postman Instagram
   type: Instagram
   url: https://www.instagram.com/getpostman/
 - group: operate
-  title: ''
+  title: Postman Discord
   type: Discord
   url: https://discord.com/invite/bKjz3CXbB6
 - group: operate
-  title: ''
+  title: Postman Community Forum
   type: Forums
   url: https://community.postman.com/
 - group: operate
-  title: ''
+  title: Stack Overflow - Postman
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/postman
 - group: other
-  title: ''
+  title: Download Postman
   type: Downloads
   url: https://www.postman.com/downloads/
 - group: other
-  title: ''
+  title: Public API Network
   type: APINetwork
   url: https://www.postman.com/explore
 - group: agent
-  title: ''
+  title: Postman MCP Network
   type: MCPNetwork
   url: https://www.postman.com/explore/mcp
 - group: learn
-  title: ''
+  title: Postman Academy
   type: Academy
   url: https://academy.postman.com/
 - group: other
-  title: ''
+  title: Postman Student Program
   type: StudentProgram
   url: https://www.postman.com/student-program/
 - group: company
-  title: ''
+  title: About Postman
   type: About
   url: https://www.postman.com/company/about-postman/
 - group: company
-  title: ''
+  title: Careers at Postman
   type: Careers
   url: https://www.postman.com/company/careers/
 - group: operate
-  title: ''
+  title: Contact Sales
   type: ContactSales
   url: https://www.postman.com/company/contact-sales/
 - group: company
-  title: ''
+  title: Press and Media
   type: Press
   url: https://www.postman.com/company/press-media/
 - group: build
-  title: ''
+  title: Postman Collection SDK
   type: SDKs
   url: https://learning.postman.com/docs/developer/collection-sdk/
 - group: docs
-  title: ''
+  title: Postman Collection JSON Schemas
   type: SchemaCatalog
   url: https://schema.postman.com/
 - group: other
-  title: ''
+  title: Postman AI Agent Builder
   type: AIAgentBuilder
   url: https://www.postman.com/product/ai-agent-builder/
 - group: agent
-  title: ''
+  title: Postman MCP Server
   type: MCPServer
   url: https://github.com/postmanlabs/postman-mcp-server
 - group: other
-  title: ''
+  title: Postman Flows
   type: Flows
   url: https://www.postman.com/product/flows/
 - group: other
-  title: ''
+  title: Postman API Governance
   type: Governance
   url: https://www.postman.com/api-platform/api-governance/
 - group: agent
-  title: ''
+  title: Postman llms.txt
   type: LlmsText
   url: https://www.postman.com/llms.txt
 - group: docs
-  title: ''
+  title: Postman API OpenAPI definition
   type: OpenAPI
   url: https://learning.postman.com/api-docs/openapi.json
 - group: other
-  title: ''
+  title: Postman Workspaces
   type: Workspaces
   url: https://www.postman.com/product/workspaces/
 - group: other
-  title: ''
+  title: Postman API Catalog
   type: APICatalog
   url: https://www.postman.com/product/api-catalog/
 - group: start
-  title: ''
+  title: Sign Up for Postman
   type: Signup
   url: https://identity.getpostman.com/signup
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://identity.getpostman.com/login
 - group: start
-  title: ''
+  title: Postman Console
   type: Console
   url: https://go.postman.co/
 - group: build
-  title: ''
+  title: Postman Labs GitHub
   type: GitHubOrganization
   url: https://github.com/postmanlabs
 - group: company
-  title: ''
+  title: Postman Newsletter
   type: Newsletter
   url: https://www.postman.com/newsletter/
 - group: auth
-  title: ''
+  title: Compliance
   type: Compliance
   url: ''
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postmanlabs/postman-skills-2
 - group: other
@@ -1577,15 +1581,15 @@ common:
   type: Attestations
   url: compliance/postman-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postmanlabs/passport-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postmanlabs/postman-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/postmanlabs/postman-antigravity-cli-extension
 created: '2025-01-08T00:00:00.000Z'
@@ -2155,7 +2159,7 @@ plans:
 - name: Postman Price Estimates
   plan_count: 0
   slug: postman-price-estimates
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 6
   name: Postman Rate Limits
@@ -2199,24 +2203,24 @@ rules:
   slug: postman-rules
 score:
   band: exemplar
-  composite: 81.1
+  composite: 78.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 72.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 81.14
+    uncapped: 78.74
   coverage:
     artifact_dirs: 43
     catalog_earned: 82.0
@@ -2224,7 +2228,7 @@ score:
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: -2.4
   facets:
     access_clarity: 89.4
     contract_governance: 45.5
@@ -2243,7 +2247,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 82.9
+  previous_composite: 81.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2265,13 +2269,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/postman/postman-2026-06-20T192015.png
 security:
 - kind: authentication

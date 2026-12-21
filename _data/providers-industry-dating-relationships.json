@@ -1,12 +1,12 @@
 {
- "total": 44,
- "shown": 44,
+ "total": 45,
+ "shown": 45,
  "limit": 1000,
  "bands": [
   {
    "band": "exemplar",
    "label": "Exemplar",
-   "range": "66.5+",
+   "range": "66.6+",
    "blurb": "Reference-quality API operations across every facet.",
    "count": 1,
    "shown": 1,
@@ -16,7 +16,7 @@
      "slug": "agilis-dating",
      "description": "Agilis is a 100% free dating app for meaningful relationships, built and operated by Agilis Dating Ltd, an independent UK company, with no subscriptions, paywalls or premium tiers, on iOS, Android and the web. The Agilis Advertising API lets approved businesses and agencies create and manage Offers and Events shown to members near them, estimate prices, receive signed webhooks and read aggregated results, in Test and Live modes, with official SDKs for Node.js, Python, PHP, .NET, Java, Go and Ruby, a CLI and a remote MCP server. The API gives no access to member profiles, messages or any information that identifies a member.",
      "screenshot": "https://artifacts.apis.io/agilis-dating/screenshots/agilis-dating-2026-12-08T091929.png",
-     "score": 80.5,
+     "score": 81.1,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -27,16 +27,16 @@
       "developer_ergonomics": 85.5,
       "access_clarity": 89.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 35.3,
+      "score": 38.9,
       "matched_via": "fallback"
      },
-     "agent_score": 77.2,
+     "agent_score": 78.0,
      "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
@@ -65,8 +65,12 @@
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "half"
+      "oss_agent_tooling": true,
+      "cli": "half",
+      "oss_license_coverage": "full",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 1
     }
@@ -76,7 +80,7 @@
   {
    "band": "developing",
    "label": "Developing",
-   "range": "39.3 – 54.2",
+   "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
    "count": 2,
    "shown": 2,
@@ -85,7 +89,7 @@
      "name": "Pereval Dating API",
      "slug": "pereval-dating",
      "description": "Pereval is a cross‑platform dating network that connects independent dating apps, websites and bots, allowing users to see profiles from other services within their own app. The platform enables opt‑in data sharing, profile exchange, mutual likes, and messaging across participating services, while each platform retains control over its own user data and settings. Pereval provides an open API, SDKs, and documentation for integration, with optional paid services for advanced features.",
-     "score": 48.6,
+     "score": 48.8,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -96,13 +100,13 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 14.7,
+      "score": 16.1,
       "matched_via": "fallback"
      },
      "agent_score": 35.7,
@@ -135,7 +139,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 2
     },
@@ -143,7 +151,7 @@
      "name": "Dating Coaches Directory",
      "slug": "datingcoaches-fyi",
      "description": "Dating Coaches Directory is a curated online directory that lists professional dating coaches and matchmakers across various cities and regions. It aggregates publicly available information from each coach’s own website, providing details such as services offered, pricing, location, and contact information. The platform allows users to search and compare listings, and offers tools for coaches to claim or update their profiles. Data is manually reviewed for accuracy and updated regularly.",
-     "score": 43.6,
+     "score": 43.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -154,16 +162,16 @@
       "developer_ergonomics": 25.0,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 26.5,
       "matched_via": "fallback"
      },
-     "agent_score": 38.1,
+     "agent_score": 39.1,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -178,7 +186,7 @@
       "event_surface_described": false,
       "agent_skills": "platform",
       "well_known_catalog": true,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": "conformant",
       "dry_run_mode": true,
       "delegated_identity": false,
@@ -193,7 +201,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 3
     }
@@ -203,7 +215,7 @@
   {
    "band": "thin",
    "label": "Thin",
-   "range": "26.2 – 39.2",
+   "range": "26.4 – 39.3",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
    "count": 4,
    "shown": 4,
@@ -213,7 +225,7 @@
      "slug": "folk",
      "description": "Folk is a collaborative CRM platform designed for agencies, investors, and sales teams who need to manage relationships at scale. It provides a REST API organized around predictable resource-oriented URLs, accepting and returning JSON-encoded payloads with standard HTTP response codes. The API enables developers to manage contacts (people and companies), pipelines and deals, notes, reminders, interactions, and custom fields programmatically. Webhooks are supported for real-time event notifications, and the platform integrates with 5,000+ tools including Gmail, Outlook, LinkedIn, WhatsApp, and Zapier. API access is available on the Premium and Enterprise plans.",
      "screenshot": "https://artifacts.apis.io/folk/screenshots/folk-2026-06-20T181354.png",
-     "score": 38.7,
+     "score": 39.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -224,13 +236,13 @@
       "developer_ergonomics": 23.3,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 12.4,
       "matched_via": "fallback"
      },
      "agent_score": 57.9,
@@ -263,75 +275,20 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 4
-    },
-    {
-     "name": "Charmshots",
-     "slug": "charmshots-com",
-     "description": "Charmshots provides AI-generated dating photos from user selfies, creating natural-looking images for platforms like Hinge, Tinder, and Bumble. Users can select from 31 real-life scenes, with one-time purchase packs starting at $12, no subscription required. The service aims to enhance online dating profiles with high-quality, personalized photos quickly.",
-     "screenshot": "https://artifacts.apis.io/charmshots-com/screenshots/charmshots-com-2026-12-08T195820.png",
-     "score": 34.5,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 64.3,
-      "contract_quality": 21.1,
-      "contract_governance": 22.0,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 34.2,
-      "access_clarity": 63.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "AI & Biometrics",
-      "regime_id": "ai_biometrics",
-      "score": 17.3,
-      "matched_via": "residual_tags"
-     },
-     "agent_score": 38.3,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": "verified",
-      "well_known_catalog": true,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 5
     },
     {
      "name": "Hinge",
      "slug": "hinge",
      "description": "Hinge is a relationship‑oriented dating app owned by Match Group that markets itself as “designed to be deleted.” The service emphasizes prompt‑driven profiles, compatibility matching, and encourages users to meet in person rather than linger in‑app. Hinge Labs, the company’s in‑house research arm, publishes data on dating behavior and outcomes. The app is a consumer‑focused mobile product with no publicly documented developer or partner API. This entry catalogs the company’s public presence for the API Evangelist index, noting the lack of an official API and summarizing the brand’s positioning and research efforts.",
      "screenshot": "https://artifacts.apis.io/hinge/screenshots/hinge-2026-06-20T182741.png",
-     "score": 34.2,
+     "score": 34.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -342,13 +299,13 @@
       "developer_ergonomics": 41.3,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 26.5,
+      "score": 28.3,
       "matched_via": "fallback"
      },
      "agent_score": 25.7,
@@ -381,7 +338,74 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 5
+    },
+    {
+     "name": "Charmshots",
+     "slug": "charmshots-com",
+     "description": "Charmshots provides AI-generated dating photos from user selfies, creating natural-looking images for platforms like Hinge, Tinder, and Bumble. Users can select from 31 real-life scenes, with one-time purchase packs starting at $12, no subscription required. The service aims to enhance online dating profiles with high-quality, personalized photos quickly.",
+     "screenshot": "https://artifacts.apis.io/charmshots-com/screenshots/charmshots-com-2026-12-08T195820.png",
+     "score": 34.3,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 21.1,
+      "contract_governance": 22.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 34.2,
+      "access_clarity": 63.8
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "AI & Biometrics",
+      "regime_id": "ai_biometrics",
+      "score": 16.4,
+      "matched_via": "residual_tags"
+     },
+     "agent_score": 38.3,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 6
     },
@@ -389,7 +413,7 @@
      "name": "CMeIn",
      "slug": "cmein-com",
      "description": "CMeIn (CMeIn AI) is a consumer AI photo service operated from the Tel Aviv District, Israel, that turns a handful of ordinary reference selfies into realistic AI-generated photos of the user for dating profiles, social media, profile pictures and professional headshots, deliberately without beautifying. It ships web, iOS and Android apps, a set of free image tools (background remover, resizer, format converters, dating profile review), and a documented remote MCP server at https://mcp.cmein.com/mcp that lets AI assistants such as Claude, ChatGPT and Cursor search its guides and films and, once an account is connected, check credits and past generations.",
-     "score": 32.5,
+     "score": 32.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -400,13 +424,13 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 66.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 26.4,
+      "score": 26.0,
       "matched_via": "fallback"
      },
      "agent_score": 24.2,
@@ -439,7 +463,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 7
     }
@@ -448,17 +476,17 @@
   {
    "band": "emerging",
    "label": "Emerging",
-   "range": "11 – 26.1",
+   "range": "11.2 – 26.3",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 20,
-   "shown": 20,
+   "count": 21,
+   "shown": 21,
    "providers": [
     {
      "name": "Rendezvous",
      "slug": "agentrendezvous-app",
      "description": "Rendezvous is an AI‑powered private matchmaking service that helps users find meaningful connections without public profiles or swiping. Users join a waitlist, answer introductory questions, and let AI matchmakers propose introductions. The platform emphasizes privacy, consent, and curated introductions, offering a waitlist‑based rollout across regions. It aims to reduce the friction of online dating by focusing on conversation quality and mutual agreement before contact details are exchanged.",
      "screenshot": "https://artifacts.apis.io/agentrendezvous-app/screenshots/agentrendezvous-app-2026-12-08T091821.png",
-     "score": 21.7,
+     "score": 22.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -469,13 +497,13 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 14.3,
       "matched_via": "fallback"
      },
      "agent_score": 8.5,
@@ -508,7 +536,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 8
     },
@@ -527,13 +559,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 14.8,
+      "score": 15.1,
       "matched_via": "tags",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -573,7 +605,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 9
     },
@@ -582,7 +618,7 @@
      "slug": "raya",
      "description": "Raya (legal entity Raya App Inc) is a private, membership-based global community for dating, friendship, and professional networking, founded by Daniel Gendelman in 2014 and launched in February 2015 out of Los Angeles, California. Membership is application-only: applications are reviewed on an ongoing basis by a global committee, an Instagram handle is required for identity verification, and accepted members choose a 1, 6, or 12 month paid subscription. The product is iOS-only (App Store id 957215308, minimum iOS 17.0) and is known for photo-slideshow profiles set to music, screenshot detection, and a community drawn heavily from creative industries. Public sources report roughly $15.5M raised from investors including Cowboy Ventures, Dreamers VC and S32, and the company appears on secondary marketplaces such as Forge Global and EquityZen. It is a consumer application company, not an API provider: enrichment probed rayatheapp.com, raya.co, api.rayatheapp.com, api.raya.co and icecream.rayatheapp.com and found no developer portal, no documentation, no OpenAPI/GraphQL/AsyncAPI contract, no MCP server, and no A2A agent card. The api.rayatheapp.com host is a private first-party mobile backend that returns 404 to every unauthenticated path. This profile is identity-only pending a public API surface.",
      "screenshot": "https://artifacts.apis.io/raya/screenshots/raya-2026-09-02T152933.png",
-     "score": 17.5,
+     "score": 17.7,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -593,13 +629,13 @@
       "developer_ergonomics": 10.9,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 3.2,
@@ -632,7 +668,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 10
     },
@@ -641,7 +681,7 @@
      "slug": "tawkify",
      "description": "Tawkify is a US personalized matchmaking service that pairs paying clients with a trained human matchmaker rather than offering a self-service dating app. Founded in 2012 and headquartered in San Francisco, the company screens and hand-selects introductions from a network of several million singles, arranges curated first dates, and collects structured feedback after each match. Packages are sold by consultation through a client experience specialist instead of a published price list. Tawkify operates a consumer web application at app.tawkify.com for onboarding, profiles and match feedback, but publishes no public API, developer portal, SDK or machine-readable contract of any kind; its engineering surface is entirely internal.",
      "screenshot": "https://artifacts.apis.io/tawkify/screenshots/tawkify-2026-09-02T162616.png",
-     "score": 16.8,
+     "score": 17.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -652,13 +692,13 @@
       "developer_ergonomics": 18.6,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -691,7 +731,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 11
     },
@@ -710,13 +754,13 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 34.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 13.7,
+      "score": 14.1,
       "matched_via": "fallback"
      },
      "agent_score": 18.3,
@@ -749,16 +793,82 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 12
+    },
+    {
+     "name": "Rumors Dating",
+     "slug": "rumors-app",
+     "description": "Rumors Dating is an AI‑assisted dating and social discovery platform for adults. It offers personalized recommendations, private communication, safety tools, and AI‑driven features to help users find connections. The service emphasizes privacy, user control, and modern matchmaking technology, positioning itself as a next‑gen social app in the online dating market.",
+     "score": 16.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 85.0,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 19.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 31.2,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": "conformant",
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": true,
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
+     },
+     "rank": 13
     },
     {
      "name": "Blindmate",
      "slug": "blindmate",
      "description": "Blindmate is a friend-based dating app that inverts the swipe model: instead of writing their own profile, a single person's friends answer questions about them, and matches are made through character-first \"Blindchats\" that surface compatibility before appearance. Founded in Germany and available on iOS and Android in German, English, and Spanish, the app reports over one million users and positions itself around trust, reduced harassment, data privacy, and green-energy infrastructure. Blindmate is a Speedinvest portfolio company; it is a consumer mobile product and publishes no public developer API, so this profile captures its web, security, and policy surface rather than API artifacts.",
      "screenshot": "https://artifacts.apis.io/blindmate/screenshots/blindmate-2026-07-25T203331.png",
-     "score": 15.8,
+     "score": 15.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -769,13 +879,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 19.6,
+      "score": 18.5,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -808,65 +918,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 13
-    },
-    {
-     "name": "Rumors Dating",
-     "slug": "rumors-app",
-     "description": "Rumors Dating is an AI‑assisted dating and social discovery platform for adults. It offers personalized recommendations, private communication, safety tools, and AI‑driven features to help users find connections. The service emphasizes privacy, user control, and modern matchmaking technology, positioning itself as a next‑gen social app in the online dating market.",
-     "score": 15.8,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 85.0,
-      "contract_quality": 0.0,
-      "contract_governance": 18.2,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 7.0,
-      "access_clarity": 17.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 17.3,
-      "matched_via": "fallback"
-     },
-     "agent_score": 30.2,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": "documented",
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": true,
-      "consent_identity": "signal",
-      "agent_card": "conformant",
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": true,
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 14
     },
@@ -874,7 +930,7 @@
      "name": "DatePhotos AI",
      "slug": "datephotos-ai",
      "description": "DatePhotos AI provides AI‑generated dating profile photos for platforms like Tinder, Bumble and Hinge. The service uses advanced generative models to create natural‑looking, high‑quality images that help users improve their first impression and increase match rates. It offers a web dashboard, mobile apps, and integrations, with features such as multiple style generations, realness scoring, and privacy controls. The company emphasizes data protection and user consent, and its platform is available globally.",
-     "score": 14.6,
+     "score": 14.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -885,13 +941,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
       "regime_id": "ai_biometrics",
-      "score": 7.3,
+      "score": 9.0,
       "matched_via": "residual_tags"
      },
      "agent_score": 2.8,
@@ -924,75 +980,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 15
-    },
-    {
-     "name": "Lovewick",
-     "slug": "lovewick",
-     "description": "Lovewick is a relationship app designed for couples, offering the internet’s largest library of fun couple questions, fresh date ideas, and research‑inspired relationship advice. The free app helps partners build lasting connections through on‑demand home dates, long‑distance date planning, shared to‑do lists, and personalized reminders. With over 350,000 happy couples, Lovewick combines science‑backed insights with engaging features to improve communication, intimacy, and overall relationship satisfaction.",
-     "screenshot": "https://artifacts.apis.io/lovewick/screenshots/lovewick-2026-11-03T135054.png",
-     "score": 13.6,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 2.3,
-      "access_clarity": 42.6
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 13.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 18.3,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 16
     },
     {
      "name": "Known",
      "slug": "known",
      "description": "Known is a voice-first, swipeless dating application founded in 2025 by Celeste Amadon and Asher Allen and headquartered in San Francisco, California. Instead of profiles, feeds, queues, and swiping, Known onboards users through a voice-AI interview and then sends one curated introduction at a time, with a 24-hour acceptance window on both sides. When both people accept, Known helps pick a restaurant that fits both sets of preferences and checks calendar availability, then collects a short post-date check-in to refine future matches. The company optimizes for in-person dates rather than engagement, and has raised $9.7M from Forerunner Ventures, NFX, and other investors. The product is iOS-only in the United States today, with waitlists for Android and for Apple users outside the US. Known publishes no public developer program, API, or SDKs; it does publish a first-party llms.txt describing the product for AI agents.",
      "screenshot": "https://artifacts.apis.io/known/screenshots/known-2026-07-25T224014.png",
-     "score": 13.4,
+     "score": 13.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1003,13 +1004,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
       "regime_id": "ai_biometrics",
-      "score": 7.3,
+      "score": 10.0,
       "matched_via": "residual_tags"
      },
      "agent_score": 0.0,
@@ -1042,16 +1043,145 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 16
+    },
+    {
+     "name": "Lovewick",
+     "slug": "lovewick",
+     "description": "Lovewick is a relationship app designed for couples, offering the internet’s largest library of fun couple questions, fresh date ideas, and research‑inspired relationship advice. The free app helps partners build lasting connections through on‑demand home dates, long‑distance date planning, shared to‑do lists, and personalized reminders. With over 350,000 happy couples, Lovewick combines science‑backed insights with engaging features to improve communication, intimacy, and overall relationship satisfaction.",
+     "screenshot": "https://artifacts.apis.io/lovewick/screenshots/lovewick-2026-11-03T135054.png",
+     "score": 13.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 15.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 17
+    },
+    {
+     "name": "Tinder",
+     "slug": "tinder",
+     "description": "Tinder is the world’s most popular dating app, connecting millions of people worldwide to meet new friends, dates, or relationships. With over 55 billion matches to date, the platform offers swipe‑based matching, profile customization, and safety features like photo verification and reporting tools. Users can chat, share photos, and explore events, while the service supports iOS, Android, and web clients, and integrates with social login options. Tinder emphasizes user privacy, providing clear policies and controls over data usage.",
+     "score": 13.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 16.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 18
     },
     {
      "name": "Hornet",
      "slug": "hornet",
      "description": "Hornet is a queer social networking platform operated by Queer Networks, Inc., serving the global LGBTQ+ community with more than 100 million users worldwide. The Hornet app combines profiles, feeds, live video, one-on-one video chat, messaging, and location-based discovery into a privacy-first digital home for gay men and the broader queer community. Backed by 500 Global (and previously part of BlueCity Holdings), Hornet operates as a consumer social/media company rather than an API provider — it publishes no public developer API, OpenAPI, or SDKs — so this API Evangelist profile captures the company's public identity, policy surface, and domain-security posture rather than developer artifacts. Hornet is number one in several key markets including France, Brazil, Turkey, and Taiwan, and monetizes through premium subscriptions and queer-audience advertising.",
      "screenshot": "https://artifacts.apis.io/hornet/screenshots/hornet-2026-10-11T190221.png",
-     "score": 13.2,
+     "score": 13.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1062,13 +1192,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1101,16 +1231,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 18
+     "rank": 19
     },
     {
      "name": "Tagged",
      "slug": "tagged",
      "description": "Tagged is a social discovery and dating platform founded in 2004 and based in San Francisco, where members browse profiles of people nearby or worldwide, chat, play social games, exchange tags and virtual gifts, and make new connections. Originally a standalone social network backed by early investors including Uncork Capital (formerly SoftTech VC), Tagged was acquired by MeetMe in 2017 for roughly 60 million dollars and today operates as a consumer brand within The Meet Group (part of the ParshipMeet Group) alongside apps such as MeetMe, Skout, and LOVOO. The current tagged.com is a consumer-facing web and mobile social-dating experience with no public developer program or API; a legacy REST-style API (tagged.com/api.php) that once powered third-party integrations has been retired. This profile is maintained in the API Evangelist network as a company record rather than an API producer.",
      "screenshot": "https://artifacts.apis.io/tagged/screenshots/tagged-2026-10-11T130602.png",
-     "score": 13.2,
+     "score": 13.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1121,13 +1255,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1160,16 +1294,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 19
+     "rank": 20
     },
     {
      "name": "Dil Mil",
      "slug": "dil-mil",
      "description": "Dil Mil is a South Asian dating and matchmaking platform built to help singles find meaningful, culturally-grounded connections. Its mobile app offers matching algorithms, interest-based community chat rooms, global matching that reaches beyond geography, and a VIP Elite membership tier with premium features such as unlimited likes, rewind, and advanced filtering. The company markets itself under the tagline \"Find Something Real\" and highlights thousands of documented success stories among South Asian singles worldwide. Dil Mil is a consumer mobile application with no public developer or API surface; it was surfaced as a portfolio company of 500 Global and added to the API Evangelist network for tracking.",
      "screenshot": "https://artifacts.apis.io/dil-mil/screenshots/dil-mil-2026-07-25T212033.png",
-     "score": 12.2,
+     "score": 12.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1180,13 +1318,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 8.5,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1219,66 +1357,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 20
-    },
-    {
-     "name": "Freudly",
-     "slug": "freudly-ai",
-     "description": "Freudly provides an online platform that offers more than 6,700 free psychological tests and quizzes covering personality, emotions, relationships, intelligence, career, and neurodiversity. Users can take tests anonymously, receive scores, norms, and plain-language explanations, and interact with an AI mental coach that suggests goals and small plans based on the results. The service includes mood journaling, a personal psychological portrait, and end‑to‑end encrypted chat for ongoing mental‑health support.",
-     "screenshot": "https://artifacts.apis.io/freudly-ai/screenshots/freudly-ai-2026-12-08T210843.png",
-     "score": 11.6,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 65.0,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 2.3,
-      "access_clarity": 27.7
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 6.3,
-      "matched_via": "tags"
-     },
-     "agent_score": 7.9,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": "documented",
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": true,
-      "consent_identity": "signal",
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 21
     },
@@ -1287,7 +1370,7 @@
      "slug": "coffee-meets-bagel",
      "description": "Coffee Meets Bagel (CMB) is a consumer dating application built for people seeking serious, committed relationships rather than casual swiping. Founded by three sisters, the app uses a curated daily-match model and reports over 150 million matches, with the large majority of its daters looking for a long-term partner. The company operates a mobile-first product for iOS and Android across the US, Canada, and worldwide markets, supported by a premium subscription tier. It was surfaced in the API Evangelist network as a portfolio company of DCM Ventures. Coffee Meets Bagel publishes no public developer or partner API, no OpenAPI/AsyncAPI specifications, and no /.well-known discovery surface; this profile therefore carries company identity, verified public web properties, and a domain-security probe only.",
      "screenshot": "https://artifacts.apis.io/coffee-meets-bagel/screenshots/coffee-meets-bagel-2026-07-25T205956.png",
-     "score": 11.5,
+     "score": 12.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1298,13 +1381,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 11.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.7,
@@ -1337,42 +1420,46 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 22
     },
     {
-     "name": "Dimensional",
-     "slug": "dimensional",
-     "description": "Dimensional is a Toronto-based personality-science company whose consumer mobile app assesses more than 200 traits across 15 dimensions — including cognition, values, communication styles, interests, love styles, attachment style, conflict resolution, strengths, and political ideology — to build detailed personality profiles. Users compare results with friends and explore relationship compatibility, positioning the product against social-media highlight reels in favor of authentic connection. The app is available on iOS with an Android beta, and the company is backed by Bloomberg Beta. No public API, SDK, or developer platform is published at this time; this profile captures the company's public web and security surface.",
-     "screenshot": "https://artifacts.apis.io/dimensional/screenshots/dimensional-2026-07-25T212039.png",
-     "score": 11.5,
+     "name": "Freudly",
+     "slug": "freudly-ai",
+     "description": "Freudly provides an online platform that offers more than 6,700 free psychological tests and quizzes covering personality, emotions, relationships, intelligence, career, and neurodiversity. Users can take tests anonymously, receive scores, norms, and plain-language explanations, and interact with an AI mental coach that suggests goals and small plans based on the results. The service includes mood journaling, a personal psychological portrait, and end‑to‑end encrypted chat for ongoing mental‑health support.",
+     "screenshot": "https://artifacts.apis.io/freudly-ai/screenshots/freudly-ai-2026-12-08T210843.png",
+     "score": 12.0,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
-      "discoverability": 48.2,
+      "discoverability": 65.0,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.0,
-      "access_clarity": 31.9
+      "developer_ergonomics": 2.3,
+      "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 7.8,
-      "matched_via": "fallback"
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 8.7,
+      "matched_via": "tags"
      },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
+     "agent_score": 9.2,
+     "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": false,
       "agentic_access": false,
       "reversibility_documented": false,
-      "mcp_server": false,
+      "mcp_server": "documented",
       "auth_clarity": false,
       "idempotency": false,
       "error_semantics": false,
@@ -1380,184 +1467,7 @@
       "rate_limit_signal": false,
       "event_surface_described": false,
       "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 23
-    },
-    {
-     "name": "East Meet East",
-     "slug": "east-meet-east",
-     "description": "East Meet East (now branded EME Hive) is a dating platform built specifically for Asian and Asian American singles across North America, founded by serial entrepreneur Mariko Tokioka. The service matches members using culture-aware criteria and is offered as consumer web and mobile apps. It was surfaced as a portfolio company of 500 Global and added to the API Evangelist network. As a consumer dating product it publishes no public developer API, SDKs, or /.well-known discovery surface; this profile captures its identity and public web properties (about, mission, blog, help center, terms, and privacy pages).",
-     "screenshot": "https://artifacts.apis.io/east-meet-east/screenshots/east-meet-east-2026-07-25T212712.png",
-     "score": 11.5,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 7.0,
-      "access_clarity": 31.9
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 7.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 24
-    },
-    {
-     "name": "MeetMe",
-     "slug": "meetme",
-     "description": "MeetMe is a consumer social-discovery and chat platform that helps people find and connect with new people nearby who share their interests, through profiles, feeds, live streaming, and real-time messaging on web and mobile. Operated by The Meet Group as part of the ParshipMeet Group, MeetMe grew out of the myYearbook social network and today runs as a location-aware social networking and dating-adjacent app. It was surfaced as a portfolio company of a16z and Norwest Venture Partners and added to the API Evangelist network. As of this enrichment pass MeetMe publishes no public developer portal, API reference, OpenAPI, or SDKs — this profile captures its identity, legal surface, and live domain-security posture only.",
-     "screenshot": "https://artifacts.apis.io/meetme/screenshots/meetme-2026-08-07T172426.png",
-     "score": 11.1,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 7.0,
-      "access_clarity": 29.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 7.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 25
-    },
-    {
-     "name": "Kiki",
-     "slug": "kiki",
-     "description": "Kiki (Kikihub) is a location-based social networking and chat mobile app that connects people nearby for local friendships, dating, networking, and community conversations. Users join local chat rooms to discover people around them and start real conversations, meeting new friends and matches in their area. The app is available for iOS and Android. Kiki publishes no public API, developer portal, or documentation; this profile tracks the company within the API Evangelist network as a venture-backed (500 Global, a16z) consumer social lead awaiting any future developer surface.",
-     "screenshot": "https://artifacts.apis.io/kiki/screenshots/kiki-2026-07-25T223735.png",
-     "score": 11.0,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 4.7,
-      "access_clarity": 31.9
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 7.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 1.1,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
+      "well_known_catalog": true,
       "consent_identity": "signal",
       "agent_card": false,
       "dry_run_mode": false,
@@ -1570,19 +1480,23 @@
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
-      "markdown_negotiation": "na",
+      "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
-     "rank": 26
+     "rank": 23
     },
     {
-     "name": "Marriage Pact",
-     "slug": "marriage-pact",
-     "description": "Marriage Pact is a matchmaking platform that pairs people using a research-backed compatibility questionnaire, originally built for college campuses and run as periodic matching events across universities. Participants answer a values-and-preferences survey and the service uses the responses to compute and deliver each person their most compatible match. Backed by Bain Capital Ventures, the company operates as a consumer web product; as of this profile it publishes no public developer API, documentation portal, or programmatic integration surface.",
-     "screenshot": "https://artifacts.apis.io/marriage-pact/screenshots/marriage-pact-2026-07-25T230412.png",
-     "score": 11.0,
+     "name": "East Meet East",
+     "slug": "east-meet-east",
+     "description": "East Meet East (now branded EME Hive) is a dating platform built specifically for Asian and Asian American singles across North America, founded by serial entrepreneur Mariko Tokioka. The service matches members using culture-aware criteria and is offered as consumer web and mobile apps. It was surfaced as a portfolio company of 500 Global and added to the API Evangelist network. As a consumer dating product it publishes no public developer API, SDKs, or /.well-known discovery surface; this profile captures its identity and public web properties (about, mission, blog, help center, terms, and privacy pages).",
+     "screenshot": "https://artifacts.apis.io/east-meet-east/screenshots/east-meet-east-2026-07-25T212712.png",
+     "score": 11.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1593,13 +1507,202 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 9.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 24
+    },
+    {
+     "name": "MeetMe",
+     "slug": "meetme",
+     "description": "MeetMe is a consumer social-discovery and chat platform that helps people find and connect with new people nearby who share their interests, through profiles, feeds, live streaming, and real-time messaging on web and mobile. Operated by The Meet Group as part of the ParshipMeet Group, MeetMe grew out of the myYearbook social network and today runs as a location-aware social networking and dating-adjacent app. It was surfaced as a portfolio company of a16z and Norwest Venture Partners and added to the API Evangelist network. As of this enrichment pass MeetMe publishes no public developer portal, API reference, OpenAPI, or SDKs — this profile captures its identity, legal surface, and live domain-security posture only.",
+     "screenshot": "https://artifacts.apis.io/meetme/screenshots/meetme-2026-08-07T172426.png",
+     "score": 11.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 11.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 25
+    },
+    {
+     "name": "Dimensional",
+     "slug": "dimensional",
+     "description": "Dimensional is a Toronto-based personality-science company whose consumer mobile app assesses more than 200 traits across 15 dimensions — including cognition, values, communication styles, interests, love styles, attachment style, conflict resolution, strengths, and political ideology — to build detailed personality profiles. Users compare results with friends and explore relationship compatibility, positioning the product against social-media highlight reels in favor of authentic connection. The app is available on iOS with an Android beta, and the company is backed by Bloomberg Beta. No public API, SDK, or developer platform is published at this time; this profile captures the company's public web and security surface.",
+     "screenshot": "https://artifacts.apis.io/dimensional/screenshots/dimensional-2026-07-25T212039.png",
+     "score": 11.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 8.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 26
+    },
+    {
+     "name": "Marriage Pact",
+     "slug": "marriage-pact",
+     "description": "Marriage Pact is a matchmaking platform that pairs people using a research-backed compatibility questionnaire, originally built for college campuses and run as periodic matching events across universities. Participants answer a values-and-preferences survey and the service uses the responses to compute and deliver each person their most compatible match. Backed by Bain Capital Ventures, the company operates as a consumer web product; as of this profile it publishes no public developer API, documentation portal, or programmatic integration surface.",
+     "screenshot": "https://artifacts.apis.io/marriage-pact/screenshots/marriage-pact-2026-07-25T230412.png",
+     "score": 11.4,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -1632,16 +1735,83 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 27
+    },
+    {
+     "name": "Kiki",
+     "slug": "kiki",
+     "description": "Kiki (Kikihub) is a location-based social networking and chat mobile app that connects people nearby for local friendships, dating, networking, and community conversations. Users join local chat rooms to discover people around them and start real conversations, meeting new friends and matches in their area. The app is available for iOS and Android. Kiki publishes no public API, developer portal, or documentation; this profile tracks the company within the API Evangelist network as a venture-backed (500 Global, a16z) consumer social lead awaiting any future developer surface.",
+     "screenshot": "https://artifacts.apis.io/kiki/screenshots/kiki-2026-07-25T223735.png",
+     "score": 11.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 8.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 1.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 28
     }
    ]
   },
   {
    "band": "minimal",
    "label": "Minimal",
-   "range": "0 – 10.9",
+   "range": "0 – 11.1",
    "blurb": "Index entry only; little beyond a description and a link.",
    "count": 17,
    "shown": 17,
@@ -1651,7 +1821,7 @@
      "slug": "skout",
      "description": "Skout is a location-based social discovery and dating mobile app that lets people meet, chat, and make connections with others nearby or worldwide. Operated by the ParshipMeet Group, Skout is distributed as consumer iOS and Android applications and an in-browser experience, and was an early a16z portfolio company. It is a consumer product with no public developer program, API documentation, SDKs, or API surface; this profile captures its public identity and published legal/support pages. Added to the API Evangelist network as a stub for enrichment.",
      "screenshot": "https://artifacts.apis.io/skout/screenshots/skout-2026-09-02T155742.png",
-     "score": 10.8,
+     "score": 11.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1662,13 +1832,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1701,16 +1871,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 28
+     "rank": 29
     },
     {
      "name": "9 Count",
      "slug": "9count",
      "description": "9 Count, Inc. is a Los Angeles (Venice, CA) consumer mobile app studio founded in 2018 by Alex Hofmann, the former CEO of musical.ly, and Joe Viola. The company builds, tests and cross-promotes a portfolio of social-connection applications rather than a single product, iterating on each with usage data and customer feedback. Its flagship is Wink, an AI-assisted friend-making and dating app that matches on personality, stated intent and real-world interests instead of swipe-first selection, and it acquired the LGBTQ+ social and personals app Lex in September 2024. Earlier titles include the dating app Summer, social arcade app Juju and the creator-fan app Popstream. 9 Count has raised roughly $27.5M across three rounds. It is a business-to-consumer studio: its products ship as end-user mobile applications through the App Store and Google Play, and as of a 2026-09-05 probe it publishes no public API, SDK, webhook surface, developer portal or machine-readable specification of any kind.",
      "screenshot": "https://artifacts.apis.io/9count/screenshots/9count-2026-10-11T092328.png",
-     "score": 10.3,
+     "score": 10.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1721,16 +1895,16 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 9.6,
       "matched_via": "fallback"
      },
-     "agent_score": 2.8,
+     "agent_score": 3.9,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -1745,7 +1919,7 @@
       "event_surface_described": false,
       "agent_skills": false,
       "well_known_catalog": true,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": false,
@@ -1760,16 +1934,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 29
+     "rank": 30
     },
     {
      "name": "HER",
      "slug": "her",
      "description": "HER is a dating and community platform built exclusively for queer women, non-binary, and trans people, with more than 15 million users across 125+ countries. The app pairs sapphic dating with community spaces, events, and richly customizable profiles (pronouns, gender identity, sexual orientation, and Pride Pins). Core features are free, with optional HER Premium tiers. HER was surfaced as a portfolio company of Initialized Capital and added to the API Evangelist network. It is a consumer mobile application and publishes no public developer API, developer portal, or API documentation at this time.",
      "screenshot": "https://artifacts.apis.io/her/screenshots/her-2026-07-25T221007.png",
-     "score": 9.4,
+     "score": 10.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1780,13 +1958,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 11.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1819,15 +1997,19 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 30
+     "rank": 31
     },
     {
      "name": "Candle",
      "slug": "candle",
      "description": "Candle is a modern relationship app that brings couples together through daily challenges, photo prompts, local date ideas, and more. It offers a playful platform for partners to share moments, discover activities, and strengthen their bond with short, engaging interactions each day.",
-     "score": 8.5,
+     "score": 8.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1838,22 +2020,22 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-12-13",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 8.8,
       "matched_via": "fallback"
      },
-     "agent_score": 3.0,
+     "agent_score": 0.0,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
       "agentic_access": false,
       "reversibility_documented": false,
-      "mcp_server": "documented",
+      "mcp_server": false,
       "auth_clarity": false,
       "idempotency": false,
       "error_semantics": false,
@@ -1877,16 +2059,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 31
+     "rank": 32
     },
     {
      "name": "Matchmaker Frankfurt",
      "slug": "matchmaker-frankfurt-de",
      "description": "Matchmaker Frankfurt is a professional photography service based in Frankfurt, Germany, specializing in creating high‑quality dating profile pictures for platforms such as Tinder, Bumble, and Hinge. The company offers outdoor photo‑walks, personalized styling advice, and full image selection and editing, helping clients improve their online dating success through better visual presentation.",
      "screenshot": "https://artifacts.apis.io/matchmaker-frankfurt-de/screenshots/matchmaker-frankfurt-de-2026-12-08T230317.png",
-     "score": 7.7,
+     "score": 8.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1897,13 +2083,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 3.9,
+      "score": 5.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1936,16 +2122,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 32
+     "rank": 33
     },
     {
      "name": "Bumble",
      "slug": "bumble",
      "description": "Bumble Inc. (NASDAQ: BMBL) is a global social-connection company that operates a portfolio of consumer relationship apps including Bumble Date (women-message-first dating), Bumble BFF (friendship matching), Bumble Bizz (professional networking), Badoo (dating, international), and Fruitz (Gen-Z dating, acquired 2022). The company is publicly traded and runs investor relations, careers, and trust/safety operations at scale. Bumble is a primarily consumer mobile and web product surface; no public developer or partner API has been identified. This entry catalogs the company surface for the API Evangelist index.",
      "screenshot": "https://artifacts.apis.io/bumble/screenshots/bumble-2026-06-20T173758.png",
-     "score": 6.4,
+     "score": 6.8,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1956,13 +2146,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 14.4,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -1995,16 +2185,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 33
+     "rank": 34
     },
     {
      "name": "Once",
      "slug": "once",
      "description": "Once (getonce.com) is a consumer chat and connection platform positioned as an alternative to traditional dating apps, offering a pressure-free space for people seeking meaningful connections, improved social skills, and guidance in their personal lives. The mobile app surfaces a small number of daily matches based on shared interests and vibes, lets users join communities of like-minded people, and runs a rewards system called Sparks that members earn and spend on gifts and chat features. Once is a Consumer-sector portfolio company of the venture firm Partech. It ships as a consumer mobile application and does not currently expose a public developer API, developer portal, or API documentation.",
      "screenshot": "https://artifacts.apis.io/once/screenshots/once-2026-10-11T111846.png",
-     "score": 6.0,
+     "score": 6.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2015,13 +2209,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 3.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2054,16 +2248,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 34
+     "rank": 35
     },
     {
      "name": "The League",
      "slug": "the-league",
      "description": "The League is an American social and dating mobile application founded in 2014 by Amanda Bradford and launched in 2015. It positions itself as a selective, career-oriented dating community (\"Date. Intelligently.\"), using an application/waitlist model and LinkedIn/Facebook-based verification to curate its membership. The League was acquired by Match Group in 2022 and operates as a consumer iOS/Android app. It is a portfolio company of Cowboy Ventures. As a consumer mobile app it publishes no public developer program, API documentation, or partner API surface.",
      "screenshot": "https://artifacts.apis.io/the-league/screenshots/the-league-2026-09-02T163353.png",
-     "score": 3.0,
+     "score": 3.3,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2074,13 +2272,13 @@
       "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2113,16 +2311,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 35
+     "rank": 36
     },
     {
      "name": "Bharat Matrimony",
      "slug": "bharat-matrimony",
      "description": "Bharat Matrimony is one of India's largest online matrimonial and matchmaking services and a flagship brand of Matrimony.com Ltd, a publicly listed Indian consumer-internet company. It helps prospective brides and grooms find life partners through profile creation, community- and region-specific matrimony sites, search and matching, messaging, and premium assisted-matchmaking and wedding services. Added to the API Evangelist network via VC-portfolio discovery (Bessemer Venture Partners, Canaan Partners); no public developer API program or OpenAPI surface was found at the time of enrichment. Sector: consumer.",
      "screenshot": "https://artifacts.apis.io/bharat-matrimony/screenshots/bharat-matrimony-2026-07-25T202852.png",
-     "score": 2.6,
+     "score": 3.2,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2133,13 +2335,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 4.4,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2172,16 +2374,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 36
+     "rank": 37
     },
     {
      "name": "Crazyduck",
      "slug": "crazyduck",
      "description": "CrazyDuck is an adult-oriented social networking platform based in Poland, offering a space for real conversations and connections among adults over 18. The service emphasizes privacy, profile verification, and a censorship-free environment where users can meet new people locally or globally. With over 350,000 active members, CrazyDuck provides features such as secure messaging, profile safety tools, and community guidelines to foster authentic interactions. The platform is accessible via web and mobile apps, focusing on user-driven experiences and safe, genuine connections.",
      "screenshot": "https://artifacts.apis.io/crazyduck/screenshots/crazyduck-2026-11-03T125532.png",
-     "score": 2.6,
+     "score": 3.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2192,13 +2398,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 3.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2231,16 +2437,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 37
+     "rank": 38
     },
     {
      "name": "Genepartner",
      "slug": "genepartner",
      "description": "GenePartner provides a DNA‑based compatibility service for matchmakers and dating agencies. By analyzing HLA immune‑system genes, it generates a biological compatibility score that complements social matching criteria. The platform offers a formula derived from scientific research to help clients assess relationship suitability, while emphasizing strong privacy and security safeguards for genetic data.",
      "screenshot": "https://artifacts.apis.io/genepartner/screenshots/genepartner-2026-12-08T211608.png",
-     "score": 2.6,
+     "score": 2.9,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2251,13 +2461,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2290,16 +2500,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 38
+     "rank": 39
     },
     {
      "name": "jiayuan",
      "slug": "jiayuan",
      "description": "Jiayuan (世纪佳缘, jiayuan.com) is one of China's largest online dating and serious-relationship matchmaking platforms, connecting members seeking marriage and long-term relationships through profile matching, search, messaging, and offline matchmaking services delivered on web and mobile apps. Founded in 2003 and later part of the Baihe Jiayuan group, it operates as a consumer-facing social/dating product. It was surfaced as a portfolio company of Qiming and added to the API Evangelist network as a company profile; it does not appear to publish a public developer API program, so this profile carries company identity and probed domain-security signals rather than API artifacts.",
      "screenshot": "https://artifacts.apis.io/jiayuan/screenshots/jiayuan-2026-07-25T223143.png",
-     "score": 2.6,
+     "score": 2.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2310,13 +2524,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2349,16 +2563,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 39
+     "rank": 40
     },
     {
      "name": "Tantan",
      "slug": "tantan",
      "description": "Tantan (探探) is a Chinese location-based social discovery and online dating application, launched in 2014 and widely described as \"China's Tinder\" for its swipe-based matching mechanic. The app pairs nearby users who mutually express interest and layers on messaging, moments, live streaming, and interest-based social features. An early DCM Ventures portfolio company, Tantan was acquired by Momo Inc. (now Hello Group) in 2018 and operates as a consumer mobile product across China and several international markets. Tantan is a mobile-first consumer app and publishes no public developer API, SDK, or developer portal; this profile captures its public web identity and probed domain-security posture.",
      "screenshot": "https://artifacts.apis.io/tantan/screenshots/tantan-2026-09-02T162525.png",
-     "score": 2.6,
+     "score": 2.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2369,13 +2587,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.1,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2408,16 +2626,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 40
+     "rank": 41
     },
     {
      "name": "Chappy",
      "slug": "chappy",
      "description": "Chappy is an online dating app dedicated to gay men, founded in 2016. It offers a platform for LGBTQ+ individuals to connect, chat, and meet, focusing on safety and community. The service provides features such as profile verification, personalized matching, and events, aiming to foster authentic relationships within the gay community.",
      "screenshot": "https://artifacts.apis.io/chappy/screenshots/chappy-2026-11-03T123845.png",
-     "score": 2.2,
+     "score": 2.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2428,13 +2650,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2467,16 +2689,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 41
+     "rank": 42
     },
     {
      "name": "Match Group",
      "slug": "match-group",
      "description": "Match Group is a leading provider of digital technologies designed to help people make meaningful connections. The company operates a portfolio of dating apps and brands including Tinder, Hinge, Match, Meetic, OkCupid, Pairs, Plenty Of Fish, Azar, Hakuna, and others. Match Group does not publish a unified public developer portal at the corporate level; individual brands manage their own integrations.",
      "screenshot": "https://artifacts.apis.io/match-group/screenshots/match-group-2026-06-20T185029.png",
-     "score": 2.2,
+     "score": 2.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -2487,13 +2713,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.2,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2526,9 +2752,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 42
+     "rank": 43
     },
     {
      "name": "Contactually",
@@ -2546,8 +2776,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2585,9 +2815,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 43
+     "rank": 44
     },
     {
      "name": "Hawaya",
@@ -2605,13 +2839,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 8.5,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -2644,9 +2878,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 44
+     "rank": 45
     }
    ]
   }

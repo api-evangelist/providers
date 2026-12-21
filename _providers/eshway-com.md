@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 173
   human_in_the_loop: 3
@@ -183,7 +187,7 @@ artifact_total: 50
 common:
 - group: other
   href: https://artifacts.apis.io/eshway-com/capabilities/eshway-com-capability-edges.yml
-  title: ''
+  title: Eshway Business Capability Map
   type: CapabilityMap
   url: capabilities/eshway-com-capability-edges.yml
 - group: agent
@@ -282,7 +286,7 @@ overview: 'Eshway publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Eshway''s developer surface includes authentication and 16 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -303,14 +307,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.0
+  composite: 27.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.64
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 26.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -320,9 +324,9 @@ score:
       weight: 0.1
     base: 27.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.99
+    uncapped: 27.93
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
     catalog_gap: 66.3
@@ -349,7 +353,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.1
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,9 +369,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

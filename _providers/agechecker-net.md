@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -167,7 +171,7 @@ common:
   url: https://github.com/AgeChecker
 - group: other
   href: https://artifacts.apis.io/agechecker-net/capabilities/agechecker-net-capability-edges.yml
-  title: ''
+  title: AgeChecker.Net Business Capability Map
   type: CapabilityMap
   url: capabilities/agechecker-net-capability-edges.yml
 - group: commercial
@@ -268,6 +272,10 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/agechecker-net/refs/heads/main/vocabulary/agechecker-net-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://agechecker.net/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -399,7 +407,7 @@ overview: 'AgeChecker.Net publishes 1 API contract, indexed on the [APIs.io](htt
   The AgeChecker.Net catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  AgeChecker.Net''s developer surface includes support, pricing, engineering blog, authentication, developer portal, getting-started guide, code examples, and 38 more developer resources.'
+  AgeChecker.Net''s developer surface includes support, pricing, engineering blog, authentication, developer portal, getting-started guide, code examples, and 39 more developer resources.'
 plans:
 - name: AgeChecker.Net Plans Pricing
   plan_count: 1
@@ -407,7 +415,7 @@ plans:
 - name: AgeChecker.Net Price Estimates
   plan_count: 0
   slug: agechecker-net-price-estimates
-random_paper: 26
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: AgeChecker.Net Rate Limits
@@ -450,14 +458,14 @@ rules:
   slug: agechecker-net-spectral-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -467,15 +475,15 @@ score:
       weight: 0.1
     base: 56.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.31
+    uncapped: 56.49
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 80.0
     catalog_earned_first_party: 8.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.9
+  delta: 0.2
   facets:
     access_clarity: 63.8
     contract_governance: 45.5
@@ -483,7 +491,7 @@ score:
     developer_ergonomics: 50.0
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 49.4
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -498,10 +506,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-12-12'
+  score: 54.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 3
@@ -62,178 +66,729 @@ apis:
   baseurl_source: declared
   description: '[Audit Logs](https://render.com/docs/audit-logs) allow you to retrieve audit logs for workspaces and organizations. These logs provide a trail of actions and changes made to your resources.'
   name: Render Audit Logs API
+  phrasing_intents:
+  - id: list-owner-audit-logs
+    intent: List audit logs for a workspace
+    question: Who changed settings in my workspace recently?
+  - id: list-organization-audit-logs
+    intent: List audit logs for an organization
+    question: What has my organization been doing in Render?
+  phrasing_ops: 2
   slug: render-audit-logs-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Blueprints](https://render.com/docs/infrastructure-as-code) allow you to define your resources in a `render.yaml` file and automatically sync changes to your Render services. The API gives control ov'
   name: Render Blueprints API
+  phrasing_intents:
+  - id: list-blueprints
+    intent: List blueprints across workspaces
+    question: Which blueprints exist across my workspaces?
+  - id: validate-blueprint
+    intent: Validate a render.yaml file
+    question: Can I check a render.yaml file for syntax errors before creating anything?
+  - id: retrieve-blueprint
+    intent: Get a blueprint
+    question: What does a particular blueprint contain?
+  - id: update-blueprint
+    intent: Rename or rename a blueprint
+    question: Can I rename a blueprint?
+  - id: disconnect-blueprint
+    intent: Stop syncing a blueprint
+    question: How do I stop a blueprint from syncing my render.yaml file?
+  - id: list-blueprint-syncs
+    intent: List syncs for a blueprint
+    question: When did a blueprint last sync?
+  phrasing_ops: 6
   slug: render-blueprints-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Custom Domains](https://render.com/docs/custom-domains) allow you to associate domain names with your Render services.'
   name: Render Custom Domains API
+  phrasing_intents:
+  - id: list-custom-domains
+    intent: List a service's custom domains
+    question: Which custom domains are attached to my service?
+  - id: create-custom-domain
+    intent: Add a custom domain to a service
+    question: How do I point my own domain at a Render service?
+  - id: retrieve-custom-domain
+    intent: Get a custom domain on a service
+    question: What are the details of one custom domain on my service?
+  - id: delete-custom-domain
+    intent: Remove a custom domain from a service
+    question: How do I stop a custom domain from pointing at my service?
+  - id: refresh-custom-domain
+    intent: Verify a custom domain's DNS
+    question: How do I recheck that my custom domain's DNS is correct?
+  phrasing_ops: 5
   slug: render-custom-domains-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Deploys](https://render.com/docs/deploys) are the process of updating your service with new code or configuration. These endpoints allow you to retrieve data on the deploys of your services as well a'
   name: Render Deploys API
+  phrasing_intents:
+  - id: list-deploys
+    intent: List deploys for a service
+    question: Which deploys have failed on my service?
+  - id: create-deploy
+    intent: Trigger a new deploy
+    question: How do I deploy a specific Git commit?
+  - id: retrieve-deploy
+    intent: Get a deploy's details
+    question: What are the details of a specific deploy?
+  - id: cancel-deploy
+    intent: Cancel an in-progress deploy
+    question: Can I stop a deploy that is still in progress?
+  - id: rollback-deploy
+    intent: Roll back to a previous deploy
+    question: How do I undo a bad deploy?
+  phrasing_ops: 5
   slug: render-deploys-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Disks](https://render.com/docs/disks) allow you to attach persistent storage to your services.'
   name: Render Disks API
+  phrasing_intents:
+  - id: list-disks
+    intent: List persistent disks
+    question: Which persistent disks do I have attached to my services?
+  - id: add-disk
+    intent: Attach a persistent disk to a service
+    question: How do I add a persistent disk to a web service or worker?
+  - id: retrieve-disk
+    intent: Get a persistent disk
+    question: What size and mount path does a particular persistent disk have?
+  - id: update-disk
+    intent: Resize or rename a persistent disk
+    question: Can I resize a persistent disk I already attached?
+  - id: delete-disk
+    intent: Delete a persistent disk
+    question: What happens to a service's data when I delete its persistent disk?
+  - id: list-snapshots
+    intent: List snapshots of a persistent disk
+    question: What point-in-time snapshots exist for my persistent disk?
+  - id: restore-snapshot
+    intent: Restore a persistent disk from a snapshot
+    question: Can I restore a persistent disk to an earlier snapshot?
+  phrasing_ops: 7
   slug: render-disks-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: Collections of environment variables and secret files that can be shared between multiple services
   name: Render Environment Groups API
+  phrasing_intents:
+  - id: list-env-groups
+    intent: List environment variable groups
+    question: Which environment groups hold my shared variables?
+  - id: create-env-group
+    intent: Create an environment variable group
+    question: How do I group shared variables for several services?
+  - id: retrieve-env-group
+    intent: Get an environment group
+    question: What variables and secret files are in a given environment group?
+  - id: update-env-group
+    intent: Rename an environment group
+    question: Can I rename an existing environment group?
+  - id: delete-env-group
+    intent: Delete an environment group
+    question: How do I remove an environment group and everything in it?
+  - id: link-service-to-env-group
+    intent: Link a service to an environment group
+    question: How do I give a service access to an environment group's variables?
+  - id: unlink-service-from-env-group
+    intent: Unlink a service from an environment group
+    question: How do I stop a service from reading an environment group?
+  - id: retrieve-env-group-env-var
+    intent: Get an environment variable from a group
+    question: What value does a specific variable hold in an environment group?
+  phrasing_ops: 13
   slug: render-environment-groups-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: View events for a service, postgres or key value
   name: Render Events API
+  phrasing_intents:
+  - id: retrieve-event
+    intent: Get one event
+    question: What happened in a particular event?
+  phrasing_ops: 1
   slug: render-events-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Key Value](https://render.com/docs/key-value) allows you to interact with your Render Key Value instances.'
   name: Render Key Value API
+  phrasing_intents:
+  - id: list-key-value
+    intent: List Key Value instances
+    question: Which Redis Key Value instances do I have?
+  - id: create-key-value
+    intent: Create a Key Value instance
+    question: How do I create a Redis Key Value instance?
+  - id: retrieve-key-value
+    intent: Get a Key Value instance
+    question: What plan and region is a Key Value instance on?
+  - id: update-key-value
+    intent: Update a Key Value instance
+    question: Can I change the plan of an existing Key Value instance?
+  - id: delete-key-value
+    intent: Delete a Key Value instance
+    question: How do I delete a Key Value instance?
+  - id: retrieve-key-value-connection-info
+    intent: Get connection info for a Key Value instance
+    question: Where do I get the connection string for a Key Value instance?
+  - id: suspend-key-value
+    intent: Suspend a Key Value instance
+    question: How do I pause a Key Value instance?
+  - id: resume-key-value
+    intent: Resume a suspended Key Value instance
+    question: How do I bring a suspended Key Value instance back online?
+  phrasing_ops: 8
   slug: render-key-value-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Logs](https://render.com/docs/logging) allow you to retrieve logs for your services, Postgres databases, and redis instances. You can query for logs or subscribe to logs in real-time via a websocket.'
   name: Render Logs API
+  phrasing_intents:
+  - id: list-logs
+    intent: Stream logs for a resource
+    question: How do I see the logs for one of my servers in real time?
+  - id: subscribe-logs
+    intent: Subscribe to real-time logs for my services
+    question: How do I listen to my services' logs as they happen over a websocket?
+  - id: list-logs-values
+    intent: List values for a log label
+    question: Which values have been seen for a particular log label?
+  - id: get-owner-log-stream
+    intent: Get a workspace's log stream
+    question: Where are all the logs for my workspace being sent?
+  - id: update-owner-log-stream
+    intent: Set a workspace's log stream endpoint
+    question: How do I send all of my workspace's logs to a destination?
+  - id: delete-owner-log-stream
+    intent: Remove a workspace's log stream
+    question: How do I stop streaming my workspace's logs?
+  - id: list-resource-log-streams
+    intent: List log stream overrides for resources
+    question: Which resources override the workspace's default log stream?
+  - id: get-resource-log-stream
+    intent: Get a resource's log stream override
+    question: Which log stream is a particular server using over the workspace default?
+  phrasing_ops: 10
   slug: render-logs-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: The `Maintenance` endpoints allow you to retrieve the latest maintenance runs for your Render services. You can also reschedule maintenance or trigger it to start immediately.
   name: Render Maintenance API
+  phrasing_intents:
+  - id: list-maintenance
+    intent: List maintenance runs
+    question: Which maintenance runs are scheduled or recent for my resources?
+  - id: retrieve-maintenance
+    intent: Get a maintenance run
+    question: Has a particular maintenance run started yet?
+  - id: update-maintenance
+    intent: Reschedule a maintenance run
+    question: Can I move up the start time of a scheduled maintenance run?
+  - id: trigger-maintenance
+    intent: Start a scheduled maintenance run now
+    question: Can I kick off a scheduled maintenance run before its scheduled time?
+  phrasing_ops: 4
   slug: render-maintenance-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: The `Metrics` endpoints allow you to retrieve metrics for your services, Postgres databases, and redis instances.
   name: Render Metrics API
+  phrasing_intents:
+  - id: getOwnerMetricsStream
+    intent: Get a workspace's metrics stream
+    question: Which metrics provider and URL is my workspace streaming to?
+  - id: upsertOwnerMetricsStream
+    intent: Set a workspace's metrics stream
+    question: How do I send my workspace's metrics to a third-party provider?
+  - id: deleteOwnerMetricsStream
+    intent: Delete a workspace's metrics stream
+    question: How do I stop streaming a workspace's metrics?
+  - id: get-cpu
+    intent: Get CPU usage for resources
+    question: What is the CPU usage of my services over the last hour?
+  - id: get-cpu-limit
+    intent: Get CPU limits for resources
+    question: What is the CPU limit on my services?
+  - id: get-cpu-target
+    intent: Get CPU targets for resources
+    question: What CPU target is set on my services?
+  - id: get-memory
+    intent: Get memory usage of my services
+    question: How much memory is my service using right now?
+  - id: get-memory-limit
+    intent: Get memory limits for resources
+    question: What is the memory limit on my services?
+  phrasing_ops: 23
   slug: render-metrics-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Notification Settings](https://render.com/docs/notifications) allow you to configure which notifications you want to recieve, and where you will receive them.'
   name: Render Notification Settings API
+  phrasing_intents:
+  - id: retrieve-owner-notification-settings
+    intent: Get an owner's notification settings
+    question: How do I see which notifications an owner receives?
+  - id: patch-owner-notification-settings
+    intent: Update an owner's notification settings
+    question: How do I stop a workspace owner from getting email notifications?
+  - id: list-notification-overrides
+    intent: List notification overrides across workspaces
+    question: Which services have notification overrides set across my workspaces?
+  - id: retrieve-service-notification-overrides
+    intent: Get a service's notification override
+    question: What notification override is set for a particular service?
+  - id: patch-service-notification-overrides
+    intent: Update a service's notification override
+    question: How do I stop a service from sending preview notifications?
+  phrasing_ops: 5
   slug: render-notification-settings-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[One-off jobs](https://render.com/docs/one-off-jobs) are standalone tasks that run to completion using the most recent successful build of an existing service.'
   name: Render One-Off Jobs API
+  phrasing_intents:
+  - id: list-job
+    intent: List one-off jobs on a service
+    question: What one-off jobs have run on my service?
+  - id: post-job
+    intent: Run a one-off job on a service
+    question: How do I run a one-off command on a service?
+  - id: retrieve-job
+    intent: Get a one-off job's details
+    question: What are the details of a specific one-off job?
+  - id: cancel-job
+    intent: Cancel a running one-off job
+    question: How do I stop a one-off job that's still running?
+  phrasing_ops: 4
   slug: render-one-off-jobs-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Postgres](https://render.com/docs/postgresql) endpoints enable you to interact with your Render Postgres databases. You can manage databases, exports, recoveries, and failovers.'
   name: Render Postgres API
+  phrasing_intents:
+  - id: list-postgres
+    intent: List Postgres databases
+    question: Which Postgres databases do I have?
+  - id: create-postgres
+    intent: Create a Postgres database
+    question: How do I spin up a new Postgres database?
+  - id: retrieve-postgres
+    intent: Get a Postgres database
+    question: What are the details of one Postgres database?
+  - id: update-postgres
+    intent: Update a Postgres database
+    question: Can I change the plan or disk size of an existing Postgres database?
+  - id: delete-postgres
+    intent: Delete a Postgres database
+    question: How do I delete a Postgres database?
+  - id: retrieve-postgres-connection-info
+    intent: Get a Postgres database's connection info
+    question: Where do I find the connection details for a Postgres database?
+  - id: retrieve-postgres-recovery-info
+    intent: Check point-in-time recovery for Postgres
+    question: Is point-in-time recovery available for my Postgres database?
+  - id: recover-postgres
+    intent: Restore a Postgres database to a point in time
+    question: Can I restore a Postgres database to a specific time?
+  phrasing_ops: 17
   slug: render-postgres-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: Collections of services and other resources organized by environment (staging, production, etc.)
   name: Render Projects & Environments API
+  phrasing_intents:
+  - id: list-projects
+    intent: List my Render projects
+    question: Which Render projects do I own?
+  - id: create-project
+    intent: Create a new project
+    question: How do I create a new project with its own environments?
+  - id: retrieve-project
+    intent: Get a project
+    question: What are the details of one project?
+  - id: update-project
+    intent: Rename or update a project
+    question: Can I rename a project?
+  - id: delete-project
+    intent: Delete a project
+    question: How do I delete a project?
+  - id: create-environment
+    intent: Create an environment in a project
+    question: How do I create a new environment inside a project?
+  - id: list-environments
+    intent: List environments of a project
+    question: Which environments exist in one of my projects?
+  - id: retrieve-environment
+    intent: Get an environment
+    question: What are the details of one environment?
+  phrasing_ops: 12
   slug: render-projects-environments-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Redis](https://render.com/docs/redis) allows you to interact with your Render Redis instances. This API is deprecated in favor of the Key Value API.'
   name: Render Redis (Deprecated) API
+  phrasing_intents:
+  - id: list-redis
+    intent: List Redis instances
+    question: Which Redis instances do I have?
+  - id: create-redis
+    intent: Create a Redis instance
+    question: How do I spin up a Redis instance?
+  - id: retrieve-redis
+    intent: Get a Redis instance
+    question: What plan and region is my Redis instance on?
+  - id: update-redis
+    intent: Update a Redis instance
+    question: Can I change the plan of an existing Redis instance?
+  - id: delete-redis
+    intent: Delete a Redis instance
+    question: How do I delete a Redis instance?
+  - id: retrieve-redis-connection-info
+    intent: Get a Redis instance's connection info
+    question: Where do I find the connection details for my Redis instance?
+  phrasing_ops: 6
   slug: render-redis-deprecated-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Registry Credentials](https://render.com/docs/deploying-an-image#credentials-for-private-images) allows you to manage credentials for private Docker images.'
   name: Render Registry Credentials API
+  phrasing_intents:
+  - id: list-registry-credentials
+    intent: List registry credentials
+    question: Which Docker registry credentials have I stored for private image pulls?
+  - id: create-registry-credential
+    intent: Create a registry credential
+    question: How do I add a Docker Hub credential so my services can pull private images?
+  - id: retrieve-registry-credential
+    intent: Get a registry credential
+    question: What registry and username does a credential ID belong to?
+  - id: update-registry-credential
+    intent: Update a registry credential
+    question: Do I need to redeploy services after changing a registry credential?
+  - id: delete-registry-credential
+    intent: Delete a registry credential
+    question: How do I remove a Docker credential I no longer use?
+  phrasing_ops: 5
   slug: render-registry-credentials-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Services](https://render.com/docs/service-types) allow you to manage your web services, private services, background workers, cron jobs, and static sites.'
   name: Render Services API
+  phrasing_intents:
+  - id: list-services
+    intent: List my Render services
+    question: Which web services and databases do I have running on Render?
+  - id: create-service
+    intent: Create a new service
+    question: How do I deploy a new web service from a Git repo?
+  - id: retrieve-service
+    intent: Get a service's details
+    question: What type and configuration does a particular service have?
+  - id: update-service
+    intent: Update a service's configuration
+    question: How do I change the branch a service builds from?
+  - id: delete-service
+    intent: Delete a service
+    question: Can I permanently delete a service I no longer use?
+  - id: purge-cache
+    intent: Purge a web service's cache
+    question: How do I clear the cache on a web service?
+  - id: get-env-vars-for-service
+    intent: List a service's environment variables
+    question: What environment variables are set on a service?
+  - id: update-env-vars-for-service
+    intent: Replace a service's environment variables
+    question: How do I overwrite all environment variables on a service?
+  phrasing_ops: 25
   slug: render-services-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Cron Jobs](https://render.com/docs/cronjobs) allow you to interact with runs of your cron jobs.'
   name: Render Services - Cron Jobs API
+  phrasing_intents:
+  - id: run-cron-job
+    intent: Trigger a cron job run
+    question: How do I kick off a cron job right now instead of waiting for its schedule?
+  - id: cancel-cron-job-run
+    intent: Cancel a running cron job
+    question: How do I stop a cron job that is currently running?
+  phrasing_ops: 2
   slug: render-services-cron-jobs-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: Use HTTP headers to inject response headers in static site responses. You can also use wildcards like /path/* to add headers to responses for all matching request paths.
   name: Render Services - Headers API
+  phrasing_intents:
+  - id: list-headers
+    intent: List a service's response header rules
+    question: Which response headers are set on my service?
+  - id: add-headers
+    intent: Add a response header rule to a service
+    question: How do I add a custom response header to a service?
+  - id: update-headers
+    intent: Replace a service's response header rules
+    question: How do I overwrite all response headers on a service?
+  - id: delete-header
+    intent: Delete a response header rule
+    question: How do I remove a single response header from a service?
+  phrasing_ops: 4
   slug: render-services-headers-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: Add Redirect or Rewrite Rules to modify requests to your site without writing code. You can use URL parameters to capture path segments, and wildcards to redirect everything under a given path.
   name: Render Services - Routes API
+  phrasing_intents:
+  - id: list-routes
+    intent: List a service's redirect and rewrite rules
+    question: What redirects and rewrites does my service currently have?
+  - id: add-route
+    intent: Add a redirect or rewrite rule to a service
+    question: How do I add a new redirect or rewrite to my service?
+  - id: patch-route
+    intent: Change a redirect or rewrite rule's priority
+    question: How do I move a rewrite rule to a different priority on my Render service?
+  - id: put-routes
+    intent: Replace a service's redirect and rewrite rules
+    question: How do I overwrite all redirects and rewrites on a service at once?
+  - id: delete-route
+    intent: Remove a redirect or rewrite rule
+    question: How do I remove a redirect or rewrite rule from a service?
+  phrasing_ops: 5
   slug: render-services-routes-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: The `User` endpoints allow you to retrieve information about the authenticated user
   name: Render Users API
+  phrasing_intents:
+  - id: get-user
+    intent: Get the authenticated user
+    question: Which Render user does my API key belong to?
+  phrasing_ops: 1
   slug: render-users-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: '[Webhooks](https://render.com/docs/webhooks) allows you to manage your Render webhook configuration.'
   name: Render Webhooks API
+  phrasing_intents:
+  - id: create-webhook
+    intent: Create a webhook
+    question: How do I send a webhook to a URL every time my service deploys?
+  - id: list-webhooks
+    intent: List webhooks
+    question: Which webhooks are configured on my Render account?
+  - id: retrieve-webhook
+    intent: Get a webhook
+    question: What URL and events does a specific webhook send to?
+  - id: update-webhook
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: delete-webhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing by deleting it?
+  - id: list-webhook-events
+    intent: List events sent to a webhook
+    question: Did my webhook actually receive any events?
+  phrasing_ops: 6
   slug: render-webhooks-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: Run and manage tasks as part of [Render Workflows](https://render.com/docs/workflows). Workflows are in public beta.
   name: Render Workflow Tasks (Beta) API
+  phrasing_intents:
+  - id: listTasks
+    intent: List workflow tasks
+    question: Which workflow tasks are defined in my Render account?
+  - id: getTask
+    intent: Get a workflow task
+    question: What does a specific workflow task definition contain?
+  - id: listTaskRuns
+    intent: List workflow task runs
+    question: Which workflow tasks have run in my account?
+  - id: createTask
+    intent: Run a workflow task
+    question: How do I kick off a workflow task with input data?
+  - id: streamTaskRunsEvents
+    intent: Stream events for task runs
+    question: Can I watch the events of several task runs in real time?
+  - id: getTaskRun
+    intent: Get a workflow task run
+    question: What happened in a specific workflow task run?
+  - id: cancelTaskRun
+    intent: Cancel a running task run
+    question: How do I stop a workflow task run that is still running?
+  phrasing_ops: 7
   slug: render-workflow-tasks-beta-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: Create and manage [Render Workflows](https://render.com/docs/workflows) services. Workflows are in public beta.
   name: Render Workflows (Beta) API
+  phrasing_intents:
+  - id: listWorkflows
+    intent: List workflow services
+    question: Which workflow services do I have?
+  - id: createWorkflow
+    intent: Create a workflow service
+    question: How do I create a new workflow service?
+  - id: getWorkflow
+    intent: Retrieve a workflow service
+    question: How do I see the configuration of one workflow?
+  - id: updateWorkflow
+    intent: Update a workflow service
+    question: Can I change the run command of an existing workflow?
+  - id: deleteWorkflow
+    intent: Delete a workflow service
+    question: How do I delete a workflow service?
+  - id: listWorkflowVersions
+    intent: List versions of a workflow
+    question: What versions have been deployed for a workflow?
+  - id: createWorkflowVersion
+    intent: Deploy a new version of a workflow
+    question: How do I deploy a new version of a workflow?
+  - id: getWorkflowVersion
+    intent: Retrieve a workflow version
+    question: How do I inspect one deployed version of a workflow?
+  phrasing_ops: 8
   slug: render-workflows-beta-api
 - baseURL: https://api.render.com/v1
   baseurl_source: declared
   description: The `Workspaces` endpoints supply more information about the workspaces that your API key has access to. This category was previously called `Owners`, as reflected by endpoint paths.
   name: Render Workspaces API
+  phrasing_intents:
+  - id: update-workspace-member
+    intent: Change a workspace member's role
+    question: How do I promote a teammate to admin in a workspace?
+  - id: remove-workspace-member
+    intent: Remove a user from a workspace
+    question: How do I take a collaborator off a team workspace?
+  - id: list-owners
+    intent: List workspaces I have access to
+    question: Which workspaces does my API key have access to?
+  - id: retrieve-owner
+    intent: Get a workspace's details
+    question: What are the details of a workspace?
+  - id: retrieve-owner-members
+    intent: List the members of a workspace
+    question: Who are the members of a workspace?
+  phrasing_ops: 5
   slug: render-workspaces-api
 - baseURL: https://render.com
   baseurl_source: declared
   description: The Agent API from Render, for agent.
   name: Render Agent API
+  phrasing_intents:
+  - id: searchRenderDocs
+    intent: Search the Render documentation
+    question: How do I find a specific topic in the Render documentation?
+  phrasing_ops: 1
   slug: render-agent-api
 - baseURL: https://render.com
   baseurl_source: declared
   description: The Articles.md API from Render, for articles.md.
   name: Render Articles.md API
+  phrasing_intents:
+  - id: getArticlesMarkdownIndex
+    intent: Get the articles index as markdown
+    question: Where can I get a markdown list of all Render articles?
+  phrasing_ops: 1
   slug: render-articles-md-api
 - baseURL: https://render.com
   baseurl_source: declared
   description: The Blog.md API from Render, for blog.md.
   name: Render Blog.md API
+  phrasing_intents:
+  - id: getBlogMarkdownIndex
+    intent: Get the blog index as markdown
+    question: Where can I get the Render blog posts as markdown?
+  phrasing_ops: 1
   slug: render-blog-md-api
 - baseURL: https://render.com
   baseurl_source: declared
   description: The Docs API from Render, for docs.
   name: Render Docs API
+  phrasing_intents:
+  - id: getDocsPageMarkdown
+    intent: Get a single docs page as Markdown
+    question: How do I get one documentation page as Markdown?
+  - id: getDocsTopicBundle
+    intent: Get a documentation topic bundle as Markdown
+    question: How do I get all the documentation articles for a topic as one Markdown bundle?
+  phrasing_ops: 2
   slug: render-docs-api
 - baseURL: https://render.com
   baseurl_source: declared
   description: The Llms Full.txt API from Render, for llms full.txt.
   name: Render Llms Full.txt API
+  phrasing_intents:
+  - id: getLlmsFull
+    intent: Download the full LLM docs corpus
+    question: Where can I get every LLM documentation Render ships in one file?
+  phrasing_ops: 1
   slug: render-llms-full-txt-api
 - baseURL: https://render.com
   baseurl_source: declared
   description: The Llms.txt API from Render, for llms.txt.
   name: Render Llms.txt API
+  phrasing_intents:
+  - id: getLlmsIndex
+    intent: Get the list of available LLMs
+    question: Which large language models does Render offer?
+  phrasing_ops: 1
   slug: render-llms-txt-api
 - baseURL: https://render.com
   baseurl_source: declared
   description: The Openapi.json API from Render, for openapi.json.
   name: Render Openapi.json API
+  phrasing_intents:
+  - id: getOpenApiSpec
+    intent: Fetch this API's OpenAPI document
+    question: Where can I download the OpenAPI spec for this API?
+  phrasing_ops: 1
   slug: render-openapi-json-api
 - baseURL: https://render.com
   baseurl_source: declared
   description: The Status API from Render, for status.
   name: Render Status API
+  phrasing_intents:
+  - id: getApiStatus
+    intent: Check the discovery API health
+    question: Is the public discovery API up and responding?
+  phrasing_ops: 1
   slug: render-status-api
 - baseURL: https://render.com
   baseurl_source: declared
   description: The .well Known API from Render, for .well known.
   name: Render .well Known API
+  phrasing_intents:
+  - id: getMcpDiscovery
+    intent: Get MCP server discovery metadata
+    question: Where are the authentication details for my hosted MCP server?
+  - id: getMcpServerCard
+    intent: Get the MCP server card
+    question: What authentication does the MCP server require?
+  - id: getWebMcpManifest
+    intent: Get the WebMCP manifest
+    question: Where is the WebMCP manifest?
+  - id: getAgentsDirectory
+    intent: List the agent directory
+    question: Which agents are available through Render?
+  - id: getAgentSkillsDiscoveryIndex
+    intent: Get the agent skills index
+    question: What agent skills are discoverable?
+  - id: getApiCatalog
+    intent: Get the API catalog
+    question: What APIs does Render publish?
+  phrasing_ops: 6
   slug: render-well-known-api
-artifact_total: 294
+- description: Renders a URL or HTML string in headless Chrome and returns a PDF (POST /v1/pdf) or an image (POST /v1/screenshot). Auth is an x-api-key header (a Gumroad licence key; public demo key allows 3 request
+  name: PageSnap PDF and Screenshot API
+  provenance: marketplace-listing
+  slug: pagesnap-pdf-and-screenshot-api
+artifact_total: 297
 asyncapis:
 - description: AsyncAPI 2.6 description of Render's outbound webhook surface. Render delivers event notifications by issuing HTTP POST requests with a JSON body to a subscriber URL configured in the Render dashboard
   name: Render Webhooks
@@ -399,6 +954,10 @@ collections:
   name: Render Public API
   slug: open-render
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://dashboard.render.com/register
 - group: design
   href: https://artifacts.apis.io/render/rules/render-rules.yml
   title: ''
@@ -524,7 +1083,7 @@ common:
   url: finops/render-finops.yml
 - group: other
   href: https://artifacts.apis.io/render/capabilities/render-capability-edges.yml
-  title: ''
+  title: Render Business Capability Map
   type: CapabilityMap
   url: capabilities/render-capability-edges.yml
 - group: build
@@ -561,43 +1120,43 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/renderco
 - group: company
-  title: ''
+  title: Render
   type: Website
   url: https://render.com
 - group: docs
-  title: ''
+  title: Render Documentation
   type: Documentation
   url: https://render.com/docs
 - group: docs
-  title: ''
+  title: Render API Documentation
   type: Documentation
   url: https://render.com/docs/api
 - group: start
-  title: ''
+  title: Render Dashboard
   type: Portal
   url: https://dashboard.render.com
 - group: operate
-  title: ''
+  title: Render Community
   type: Forums
   url: https://community.render.com
 - group: commercial
-  title: ''
+  title: Render Pricing
   type: Pricing
   url: https://render.com/pricing
 - group: operate
-  title: ''
+  title: Render Status
   type: StatusPage
   url: https://status.render.com
 - group: build
-  title: ''
+  title: Render GitHub
   type: GitHubOrganization
   url: https://github.com/renderinc
 - group: company
-  title: ''
+  title: Render Blog
   type: Blog
   url: https://render.com/blog
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://render.com/blog/announcing-render-mcp-server
 - group: agent
@@ -657,6 +1216,9 @@ json_schemas:
 - name: addUpdateEnvVarInput
   property_count: 0
   slug: render-addupdateenvvarinput
+- name: ApiStatus
+  property_count: 2
+  slug: render-api-status
 - name: auditLog
   property_count: 6
   slug: render-auditlog
@@ -753,6 +1315,9 @@ json_schemas:
 - name: dockerDetailsPOST
   property_count: 4
   slug: render-dockerdetailspost
+- name: DocsSearchResult
+  property_count: 5
+  slug: render-docs-search-result
 - name: envGroup
   property_count: 2
   slug: render-envgroup
@@ -1167,13 +1732,13 @@ modified: '2026-05-30'
 name: Render
 nav: Providers
 network: true
-overview: 'Render publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Audit Logs API, Blueprints API, Custom Domains API, and 32 more. Tagged areas include Cloud, Platform, Deployment, Infrastructure, and DevOps.
+overview: 'Render publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Audit Logs API, Blueprints API, Custom Domains API, and 33 more. Tagged areas include Cloud, Platform, Deployment, Infrastructure, and DevOps.
 
 
   The Render catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Render''s developer surface includes changelog, getting-started guide, authentication, documentation, developer portal, pricing, engineering blog, and 39 more developer resources.'
+  Render''s developer surface includes signup flow, changelog, getting-started guide, authentication, documentation, developer portal, pricing, and 40 more developer resources.'
 plans:
 - name: Render Plans Pricing
   plan_count: 13
@@ -1181,7 +1746,7 @@ plans:
 - name: Render Price Estimates
   plan_count: 0
   slug: render-price-estimates
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Render Rate Limits
@@ -1224,14 +1789,14 @@ rules:
   slug: render-rules
 score:
   band: exemplar
-  composite: 70.3
+  composite: 74.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1239,35 +1804,35 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 65.79
+    base: 69.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.34
+    uncapped: 73.96
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 15.7
+  delta: 3.7
   facets:
-    access_clarity: 74.5
+    access_clarity: 85.1
     contract_governance: 45.5
-    contract_quality: 74.4
-    developer_ergonomics: 58.7
+    contract_quality: 75.9
+    developer_ergonomics: 63.3
     discoverability: 76.7
     operational_transparency: 57.1
-  previous_composite: 54.6
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 25.7
       total: 35
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -1279,10 +1844,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

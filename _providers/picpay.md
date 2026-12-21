@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Public REST API on appws.picpay.com that lets merchants charge a PicPay user's wallet from an ecommerce checkout. Creates a payment with a referenceId, returns a payment URL plus a QR code for the buy
@@ -85,31 +89,31 @@ common:
   type: Business
   url: https://www.picpay.com/site/parapme
 - group: other
-  title: ''
+  title: PicPay Wallet & Banking
   type: Product
   url: https://www.picpay.com
 - group: other
-  title: ''
+  title: PicPay Cofrinho (Yield Account)
   type: Product
   url: https://www.picpay.com
 - group: other
-  title: ''
+  title: PicPay Credit Card
   type: Product
   url: https://www.picpay.com
 - group: other
-  title: ''
+  title: PicPay Loans
   type: Product
   url: https://www.picpay.com
 - group: other
-  title: ''
+  title: PicPay Investments
   type: Product
   url: https://www.picpay.com
 - group: other
-  title: ''
+  title: PicPay Insurance
   type: Product
   url: https://www.picpay.com
 - group: other
-  title: ''
+  title: J&F Investimentos
   type: ParentCompany
   url: https://jfinvest.com.br/en/business/picpay/
 - group: company
@@ -133,7 +137,7 @@ common:
   type: Support
   url: https://meu.picpay.com/ajuda
 - group: operate
-  title: ''
+  title: Negocios PicPay
   type: Contact
   url: mailto:negocios@atendimento.picpay.com
 - group: build
@@ -141,15 +145,15 @@ common:
   type: GitHubOrganization
   url: https://github.com/PicPay
 - group: build
-  title: ''
+  title: Magento 2 Integration
   type: SDKs
   url: https://github.com/PicPay/magento2
 - group: build
-  title: ''
+  title: Shopify Integration
   type: SDKs
   url: https://github.com/PicPay/ecommerce-integration-shopify
 - group: build
-  title: ''
+  title: Wake Commerce Integration
   type: SDKs
   url: https://github.com/PicPay/ecommerce-integration-wake
 - group: company
@@ -177,11 +181,11 @@ common:
   type: PrivacyPolicy
   url: https://meu.picpay.com/politica-de-privacidade
 - group: other
-  title: ''
+  title: PicPay iOS
   type: AppStore
   url: https://apps.apple.com/br/app/picpay-conta-cart%C3%A3o-e-pix/id606130353
 - group: other
-  title: ''
+  title: PicPay Android
   type: PlayStore
   url: https://play.google.com/store/apps/details?id=com.picpay
 created: '2026-05-25'
@@ -197,21 +201,21 @@ overview: 'PicPay is listed with 4 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   PicPay''s developer surface includes developer portal, documentation, engineering blog, support, YouTube channel, and 26 more developer resources.'
-random_paper: 2
+random_paper: 6
 score:
   band: emerging
-  composite: 19.0
+  composite: 19.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.59
+      contribution: -1.35
       facet: regulatory
       mean: 19.5
-      score: 8.9
+      score: 10.5
       weight: 0.15
     base: 20.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.04
+    uncapped: 19.28
   coverage:
     artifact_dirs: 6
     catalog_earned: 35.0
@@ -219,7 +223,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 8.5
     contract_governance: 0.0
@@ -234,16 +238,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 19.3
+  previous_composite: 19.0
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 8.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

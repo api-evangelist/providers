@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: true
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-12-12'
+  score: 42.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -356,7 +360,7 @@ apis:
   description: 'The example document endpoints allow you to manage your account''s example documents. An example document is a document written in the language you translate into. Translations that reference it adapt '
   name: DeepL Example Documents API
   slug: deepl-exampledocuments-api
-artifact_total: 60
+artifact_total: 62
 asyncapis:
 - description: WebSocket streaming API for real-time voice transcription and translation. After obtaining a streaming URL and token via the REST API (POST /v3/voice/realtime), establish a WebSocket connection to str
   name: DeepL Voice API - WebSocket Streaming
@@ -408,6 +412,11 @@ collections:
   name: DeepL Translation Documents Write API
   slug: open-deepl-write-api
 common:
+- group: design
+  href: https://artifacts.apis.io/deepl/conventions/deepl-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/deepl-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/deepl/lifecycle/deepl-lifecycle.yml
   title: ''
@@ -561,7 +570,7 @@ common:
   url: https://www.deepl.com/
 - group: other
   href: https://artifacts.apis.io/deepl/capabilities/deepl-capability-edges.yml
-  title: ''
+  title: DeepL Business Capability Map
   type: CapabilityMap
   url: capabilities/deepl-capability-edges.yml
 - group: commercial
@@ -648,6 +657,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.deepl.com/privacy
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://www.deepl.com/en/privacy
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://www.deepl.com/en/privacy
 - group: design
   href: https://artifacts.apis.io/deepl/json-ld/deepl-context.jsonld
   title: ''
@@ -658,6 +675,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/deepl-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.deepl.com/en/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -711,6 +732,12 @@ json_schemas:
 - name: ConfiguredRules
   property_count: 7
   slug: deepl-configured-rules
+- name: ExampleDocumentJob
+  property_count: 8
+  slug: deepl-example-document-job
+- name: ExampleDocument
+  property_count: 4
+  slug: deepl-example-document
 - name: DeepL Glossary
   property_count: 7
   slug: deepl-glossary
@@ -755,7 +782,7 @@ overview: 'DeepL publishes 3 API contracts, indexed on the [APIs.io](https://api
   The DeepL catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  DeepL''s developer surface includes CLI, changelog, support, signup flow, getting-started guide, API reference, authentication, and 55 more developer resources.'
+  DeepL''s developer surface includes CLI, changelog, support, signup flow, getting-started guide, API reference, authentication, and 59 more developer resources.'
 plans:
 - name: DeepL Plans Pricing
   plan_count: 6
@@ -763,7 +790,7 @@ plans:
 - name: DeepL Price Estimates
   plan_count: 0
   slug: deepl-price-estimates
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: DeepL Rate Limits
@@ -799,10 +826,10 @@ rules:
   name: DeepL API Rules
   rule_count: 76
   severity_counts:
-    error: 48
+    error: 51
     hint: 0
     info: 2
-    warn: 26
+    warn: 23
   slug: deepl-rules
 - authorship: unmarked
   effective_rule_count: 46
@@ -822,10 +849,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 3.89
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 41.0
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -833,25 +860,25 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 73.04
+    base: 71.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.08
+    uncapped: 76.13
   coverage:
-    artifact_dirs: 48
-    catalog_earned: 81.0
+    artifact_dirs: 51
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.6
+  delta: 0.0
   facets:
     access_clarity: 100.0
-    contract_governance: 31.8
-    contract_quality: 77.9
+    contract_governance: 22.0
+    contract_quality: 77.8
     developer_ergonomics: 75.0
     discoverability: 91.7
     operational_transparency: 42.9
-  previous_composite: 61.5
+  previous_composite: 76.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -867,10 +894,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 41.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

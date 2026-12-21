@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: verified
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-12-12'
+  score: 28.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://demo.netbox.dev/api/
@@ -61,6 +65,32 @@ apis:
   baseurl_source: declared
   description: The circuits API from NetBox Labs — 24 operation(s) for circuits.
   name: NetBox Labs Circuits API
+  phrasing_intents:
+  - id: circuits_circuit_group_assignments_list
+    intent: List circuit group assignments
+    question: Which circuits are assigned to which circuit groups?
+  - id: circuits_circuit_group_assignments_create
+    intent: Assign circuits to a circuit group
+    question: How do I put a circuit into a circuit group?
+  - id: circuits_circuit_group_assignments_bulk_update
+    intent: Bulk update circuit group assignments
+    question: Can I update many circuit group assignments at once?
+  - id: circuits_circuit_group_assignments_bulk_partial_update
+    intent: Bulk edit circuit group assignments
+    question: Can I change the priority of many circuit group assignments at once?
+  - id: circuits_circuit_group_assignments_bulk_destroy
+    intent: Bulk delete circuit group assignments
+    question: Can I remove several circuit group assignments in one call?
+  - id: circuits_circuit_group_assignments_retrieve
+    intent: Get a circuit group assignment
+    question: What circuit group and priority does one assignment have?
+  - id: circuits_circuit_group_assignments_update
+    intent: Replace a circuit group assignment
+    question: How do I fully replace a circuit group assignment?
+  - id: circuits_circuit_group_assignments_partial_update
+    intent: Edit a circuit group assignment
+    question: Can I change just the priority of a circuit group assignment?
+  phrasing_ops: 101
   slug: netbox-labs-circuits-api
 - baseURL: https://demo.netbox.dev/api/
   baseurl_source: declared
@@ -102,11 +132,63 @@ apis:
   baseurl_source: declared
   description: The extras API from NetBox Labs — 49 operation(s) for extras.
   name: NetBox Labs Extras API
+  phrasing_intents:
+  - id: extras_bookmarks_list
+    intent: List bookmarks
+    question: Which bookmarks have I saved in NetBox?
+  - id: extras_bookmarks_create
+    intent: Create a bookmark
+    question: How do I bookmark a device or circuit?
+  - id: extras_bookmarks_bulk_update
+    intent: Replace many bookmarks
+    question: Can I overwrite a batch of bookmarks at once?
+  - id: extras_bookmarks_bulk_partial_update
+    intent: Edit many bookmarks
+    question: Can I change several bookmarks without resending them all?
+  - id: extras_bookmarks_bulk_destroy
+    intent: Delete many bookmarks
+    question: Can I remove a whole list of bookmarks in one call?
+  - id: extras_bookmarks_retrieve
+    intent: Get a bookmark
+    question: What object and user does a specific bookmark point to?
+  - id: extras_bookmarks_update
+    intent: Replace a bookmark
+    question: How do I replace a bookmark's object and user?
+  - id: extras_bookmarks_partial_update
+    intent: Edit a bookmark
+    question: Can I change just the user on a bookmark?
+  phrasing_ops: 183
   slug: netbox-labs-extras-api
 - baseURL: https://demo.netbox.dev/api/
   baseurl_source: declared
   description: The ipam API from NetBox Labs — 41 operation(s) for ipam.
   name: NetBox Labs Ipam API
+  phrasing_intents:
+  - id: ipam_aggregates_list
+    intent: List IP address aggregates
+    question: Which IP address aggregates are managed in my IPAM?
+  - id: ipam_aggregates_create
+    intent: Create an IP address aggregate
+    question: How do I add a new IP address aggregate?
+  - id: ipam_aggregates_bulk_update
+    intent: Bulk update IP address aggregates
+    question: Can I update many IP address aggregates in one request?
+  - id: ipam_aggregates_bulk_partial_update
+    intent: Bulk patch IP address aggregates
+    question: Can I patch many IP address aggregates at once?
+  - id: ipam_aggregates_bulk_destroy
+    intent: Bulk delete IP address aggregates
+    question: Can I delete several IP address aggregates in one request?
+  - id: ipam_aggregates_retrieve
+    intent: Get an IP address aggregate
+    question: What prefix and RIR does a specific aggregate have?
+  - id: ipam_aggregates_update
+    intent: Replace an IP address aggregate
+    question: How do I fully replace an IP address aggregate?
+  - id: ipam_aggregates_partial_update
+    intent: Patch an IP address aggregate
+    question: Can I change just the description of an aggregate?
+  phrasing_ops: 172
   slug: netbox-labs-ipam-api
 - baseURL: https://demo.netbox.dev/api/
   baseurl_source: declared
@@ -132,6 +214,32 @@ apis:
   baseurl_source: declared
   description: The tenancy API from NetBox Labs — 12 operation(s) for tenancy.
   name: NetBox Labs Tenancy API
+  phrasing_intents:
+  - id: tenancy_contact_assignments_list
+    intent: List contact assignments
+    question: Which contacts are assigned to a given object, like a site or device?
+  - id: tenancy_contact_assignments_create
+    intent: Assign a contact to an object
+    question: How do I add a contact to a site or device?
+  - id: tenancy_contact_assignments_bulk_update
+    intent: Replace many contact assignments
+    question: Can I overwrite a whole list of contact assignments at once?
+  - id: tenancy_contact_assignments_bulk_partial_update
+    intent: Edit many contact assignments
+    question: Can I change just the priority of several contact assignments?
+  - id: tenancy_contact_assignments_bulk_destroy
+    intent: Delete many contact assignments
+    question: Can I remove several contact assignments in one request?
+  - id: tenancy_contact_assignments_retrieve
+    intent: Get a contact assignment
+    question: How is a contact assigned to an object, like a tenant?
+  - id: tenancy_contact_assignments_update
+    intent: Replace a contact assignment
+    question: How do I fully replace a contact assignment?
+  - id: tenancy_contact_assignments_partial_update
+    intent: Change fields of a contact assignment
+    question: Can I change just the priority of a contact assignment?
+  phrasing_ops: 54
   slug: netbox-labs-tenancy-api
 - baseURL: https://demo.netbox.dev/api/
   baseurl_source: declared
@@ -310,7 +418,7 @@ common:
   url: plans/netbox-labs-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/netbox-labs/capabilities/netbox-labs-capability-edges.yml
-  title: ''
+  title: NetBox Labs Business Capability Map
   type: CapabilityMap
   url: capabilities/netbox-labs-capability-edges.yml
 - group: other
@@ -458,23 +566,23 @@ common:
   type: DataLicense
   url: data-license/netbox-labs-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/netboxlabs/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/netboxlabs/netbox-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/netboxlabs/netbox-branching
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/netboxlabs/netbox-custom-objects
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/netboxlabs/netbox-best-practices
 created: '2026-07-17'
@@ -508,7 +616,7 @@ plans:
 - name: NetBox Labs Plans Pricing
   plan_count: 3
   slug: netbox-labs-plans-pricing
-random_paper: 27
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -528,10 +636,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -541,7 +649,7 @@ score:
       weight: 0.1
     base: 58.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.88
+    uncapped: 60.93
   coverage:
     artifact_dirs: 38
     catalog_earned: 53.5
@@ -549,7 +657,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
@@ -557,7 +665,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 50.0
-  previous_composite: 61.2
+  previous_composite: 60.9
   provenance:
     conformance: derived
     contracts:
@@ -572,9 +680,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

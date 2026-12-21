@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Web API providing HTTP-based interfaces for accessing and manipulating SimCorp Dimension data in real time, supporting stateless RESTful operations across the investment management lifecycle. Named by
@@ -56,7 +60,7 @@ apis:
 - description: Real-time streaming API for delivering live investment data, market updates and event-driven notifications from SimCorp Dimension. Named by SimCorp on the Data Model Portal home page. No AsyncAPI or e
   name: SimCorp Dimension Streaming API
   slug: simcorp-dimension-streaming-api
-artifact_total: 26
+artifact_total: 34
 common:
 - group: operate
   href: https://artifacts.apis.io/simcorp-dimension/lifecycle/simcorp-dimension-lifecycle.yml
@@ -248,6 +252,10 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/simcorp-dimension-instrument-schema.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.simcorp.com/Partners/Open-Platform-Partners
 - group: commercial
   href: https://artifacts.apis.io/simcorp-dimension/terms/simcorp-dimension-terms-of-service.yml
   title: ''
@@ -292,6 +300,15 @@ finops:
   slug: simcorp-dimension-finops
   template: true
 image: https://avatars.githubusercontent.com/u/62388281?v=4
+integrations:
+- Bloomberg
+- Reuters/Refinitiv
+- SWIFT
+- Clearstream
+- Euroclear
+- Microsoft Excel
+- Tableau
+- Power BI
 json_schemas:
 - name: SimCorp Dimension Instrument
   property_count: 23
@@ -315,12 +332,12 @@ overview: 'SimCorp Dimension is listed with 3 APIs on the [APIs.io](https://apis
   The SimCorp Dimension catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SimCorp Dimension''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, support, and 41 more developer resources.'
+  SimCorp Dimension''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, support, and 42 more developer resources.'
 plans:
 - name: SimCorp Dimension Plans Pricing
   plan_count: 0
   slug: simcorp-dimension-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: SimCorp Dimension Rate Limits
@@ -339,26 +356,26 @@ rules:
   slug: simcorp-dimension-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 31.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.7
       facet: regulatory
       mean: 20.6
-      score: 22.2
+      score: 25.3
       weight: 0.15
     base: 31.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.36
+    uncapped: 31.83
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 43.3
     catalog_earned_first_party: 0.0
     catalog_gap: 71.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 40.4
     contract_governance: 28.0
@@ -366,18 +383,18 @@ score:
     developer_ergonomics: 44.2
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 31.6
+  previous_composite: 31.4
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 22.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

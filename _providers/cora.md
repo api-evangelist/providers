@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -216,6 +220,11 @@ asyncapis:
   name: Cora Webhooks
   slug: cora-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/cora/overlays/cora-balance-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/cora-balance-api-phrasing-overlay.yaml
 - group: commercial
   href: https://artifacts.apis.io/cora/finops/cora-finops.yml
   title: ''
@@ -233,7 +242,7 @@ common:
   url: skills/_index.yml
 - group: other
   href: https://artifacts.apis.io/cora/capabilities/cora-capability-edges.yml
-  title: ''
+  title: Cora Business Capability Map
   type: CapabilityMap
   url: capabilities/cora-capability-edges.yml
 - group: commercial
@@ -388,6 +397,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cora-data-license.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Developer portal provides HTML docs but no OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL files were found.
+  evidence:
+  - status: 200
+    url: https://developers.cora.com.br/reference
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Cora is a Brazilian digital bank (conta PJ) for small and medium businesses, offering fee-free business checking, Pix, boletos, transfers, payment initiation and financial management. Its developer platform exposes REST APIs for registered boleto and carnê issuance, Pix QR code generation, account data, balance and statement queries, payment and transfer initiation (including DARF and GPS tax payments), webhook notifications, and municipal service invoice (NFS-e) issuance. Cora offers two integration modalities — Direct Integration (mutual-TLS certificate plus OAuth2 client-credentials) and Cora Partnership — with a Stage sandbox for testing. Backed by QED Investors and Ribbit Capital.
 finops:
@@ -410,7 +427,7 @@ overview: 'Cora publishes 16 API contracts, indexed on the [APIs.io](https://api
   The Cora catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cora''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 30 more developer resources.'
+  Cora''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 31 more developer resources.'
 plans:
 - name: Cora Plans Pricing
   plan_count: 5
@@ -418,30 +435,30 @@ plans:
 - name: Cora Price Estimates
   plan_count: 0
   slug: cora-price-estimates
-random_paper: 1
+random_paper: 21
 rules:
 - authorship: generated
-  effective_rule_count: 84
+  effective_rule_count: 85
   extends:
   - spectral:oas
   name: Cora API Rules
-  rule_count: 43
+  rule_count: 44
   severity_counts:
-    error: 34
+    error: 35
     hint: 0
     info: 3
     warn: 6
   slug: cora-rules
 score:
   band: developing
-  composite: 53.6
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.58
+      contribution: -0.42
       facet: regulatory
       mean: 20.4
-      score: 16.5
+      score: 17.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -451,15 +468,15 @@ score:
       weight: 0.1
     base: 54.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.62
+    uncapped: 53.79
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 41
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.2
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
@@ -474,7 +491,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 55.1
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -490,9 +507,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 16.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

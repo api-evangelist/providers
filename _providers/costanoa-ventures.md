@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: Costanoa Ventures
 nav: Providers
 network: true
-random_paper: 1
+random_paper: 33
 slug: costanoa-ventures
 tags:
 - Venture Capital

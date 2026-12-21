@@ -4,6 +4,6 @@ layout: provider
 name: cli
 nav: Providers
 network: true
-random_paper: 4
+random_paper: 32
 slug: cli
 ---

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: verified
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
-    mcp_server: documented
+    mcp_registry_listing: listed
+    mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-12-12'
+  score: 28.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 83
   human_in_the_loop: 3
@@ -194,15 +198,15 @@ apis:
   slug: signoz-zeus-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
-  description: The Cloud Integration API from SigNoz — 8 operation(s) for cloud integration.
+  description: The Cloud Integration API from SigNoz, for cloud integration.
   name: SigNoz Cloud Integration API
   slug: signoz-cloud-integration-api
 - baseURL: https://{host}:{port}
   baseurl_source: declared
-  description: The Service Account API from SigNoz — 7 operation(s) for service account.
+  description: The Service Account API from SigNoz, for service account.
   name: SigNoz Service Account API
   slug: signoz-service-account-api
-artifact_total: 118
+artifact_total: 205
 collections:
 - collection_type: postman
   name: SigNoz alerts API
@@ -382,6 +386,82 @@ collections:
   name: SigNoz
   slug: open-signoz
 common:
+- group: design
+  href: https://artifacts.apis.io/signoz/rules/signoz-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/signoz-rules.yml
+- group: design
+  href: https://artifacts.apis.io/signoz/rules/signoz-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/signoz-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/signoz/json-ld/signoz-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/signoz-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/signoz/vocabulary/signoz-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/signoz-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/signoz/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/signoz/data-model/signoz-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/signoz-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/signoz/errors/signoz-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/signoz-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/signoz/conformance/signoz-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/signoz-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/signoz/llms/signoz-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/signoz-llms.txt
+- group: other
+  href: https://artifacts.apis.io/signoz/hosts/signoz-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/signoz-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/signoz/integrations/signoz-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/signoz-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/signoz/vendors/signoz-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/signoz-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.signoz.io/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://signoz.io/legal/terms-of-service/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://signoz.io/legal/privacy/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://signoz.io/docs/install/
 - group: commercial
   href: https://artifacts.apis.io/signoz/plans/signoz-plans-pricing.yml
   title: ''
@@ -399,7 +479,7 @@ common:
   url: finops/signoz-finops.yml
 - group: other
   href: https://artifacts.apis.io/signoz/capabilities/signoz-capability-edges.yml
-  title: ''
+  title: SigNoz Business Capability Map
   type: CapabilityMap
   url: capabilities/signoz-capability-edges.yml
 - group: operate
@@ -490,11 +570,11 @@ common:
   type: StatusPage
   url: https://status.signoz.io/
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/SigNoz/signoz-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/SigNoz/agent-skills
 - group: agent
@@ -502,7 +582,7 @@ common:
   type: LlmsText
   url: https://signoz.io/llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/signoz/signoz
 created: '2026-03-25'
@@ -530,12 +610,273 @@ json_schemas:
 - name: SigNoz Alert
   property_count: 15
   slug: signoz-alert
+- name: AlertmanagertypesChannel
+  property_count: 7
+  slug: signoz-alertmanagertypes-channel
+- name: AlertmanagertypesDeprecatedGettableAlert
+  property_count: 8
+  slug: signoz-alertmanagertypes-deprecated-gettable-alert
+- name: AlertmanagertypesGettableRoutePolicy
+  property_count: 11
+  slug: signoz-alertmanagertypes-gettable-route-policy
+- name: AlertmanagertypesPostableRoutePolicy
+  property_count: 6
+  slug: signoz-alertmanagertypes-postable-route-policy
+- name: AuthtypesGettableAuthDomain
+  property_count: 12
+  slug: signoz-authtypes-gettable-auth-domain
+- name: AuthtypesGettableObjects
+  property_count: 2
+  slug: signoz-authtypes-gettable-objects
+- name: AuthtypesGettableResources
+  property_count: 2
+  slug: signoz-authtypes-gettable-resources
+- name: AuthtypesGettableToken
+  property_count: 4
+  slug: signoz-authtypes-gettable-token
+- name: AuthtypesGettableTransaction
+  property_count: 3
+  slug: signoz-authtypes-gettable-transaction
+- name: AuthtypesPatchableObjects
+  property_count: 2
+  slug: signoz-authtypes-patchable-objects
+- name: AuthtypesPatchableRole
+  property_count: 1
+  slug: signoz-authtypes-patchable-role
+- name: AuthtypesPostableAuthDomain
+  property_count: 2
+  slug: signoz-authtypes-postable-auth-domain
+- name: AuthtypesPostableRole
+  property_count: 2
+  slug: signoz-authtypes-postable-role
+- name: AuthtypesRole
+  property_count: 7
+  slug: signoz-authtypes-role
+- name: AuthtypesSessionContext
+  property_count: 2
+  slug: signoz-authtypes-session-context
+- name: AuthtypesTransaction
+  property_count: 2
+  slug: signoz-authtypes-transaction
+- name: AuthtypesUpdateableAuthDomain
+  property_count: 1
+  slug: signoz-authtypes-updateable-auth-domain
+- name: AuthtypesUserWithRoles
+  property_count: 9
+  slug: signoz-authtypes-user-with-roles
+- name: CloudintegrationtypesAccount
+  property_count: 9
+  slug: signoz-cloudintegrationtypes-account
+- name: CloudintegrationtypesCredentials
+  property_count: 4
+  slug: signoz-cloudintegrationtypes-credentials
+- name: CloudintegrationtypesGettableAgentCheckIn
+  property_count: 8
+  slug: signoz-cloudintegrationtypes-gettable-agent-check-in
+- name: CloudintegrationtypesPostableAccount
+  property_count: 2
+  slug: signoz-cloudintegrationtypes-postable-account
+- name: CloudintegrationtypesPostableAgentCheckIn
+  property_count: 5
+  slug: signoz-cloudintegrationtypes-postable-agent-check-in
+- name: CloudintegrationtypesService
+  property_count: 9
+  slug: signoz-cloudintegrationtypes-service
+- name: ConfigReceiver
+  property_count: 19
+  slug: signoz-config-receiver
 - name: SigNoz Dashboard
   property_count: 9
   slug: signoz-dashboard
+- name: DashboardtypesGettablePublicDasbhboard
+  property_count: 3
+  slug: signoz-dashboardtypes-gettable-public-dasbhboard
+- name: DashboardtypesGettablePublicDashboardData
+  property_count: 2
+  slug: signoz-dashboardtypes-gettable-public-dashboard-data
+- name: DashboardtypesPostablePublicDashboard
+  property_count: 2
+  slug: signoz-dashboardtypes-postable-public-dashboard
+- name: DashboardtypesUpdatablePublicDashboard
+  property_count: 2
+  slug: signoz-dashboardtypes-updatable-public-dashboard
+- name: FactoryResponse
+  property_count: 2
+  slug: signoz-factory-response
+- name: FeaturetypesGettableFeature
+  property_count: 7
+  slug: signoz-featuretypes-gettable-feature
+- name: GatewaytypesGettableCreatedIngestionKeyLimit
+  property_count: 1
+  slug: signoz-gatewaytypes-gettable-created-ingestion-key-limit
+- name: GatewaytypesGettableCreatedIngestionKey
+  property_count: 2
+  slug: signoz-gatewaytypes-gettable-created-ingestion-key
+- name: GatewaytypesGettableIngestionKeys
+  property_count: 2
+  slug: signoz-gatewaytypes-gettable-ingestion-keys
+- name: GatewaytypesPostableIngestionKeyLimit
+  property_count: 3
+  slug: signoz-gatewaytypes-postable-ingestion-key-limit
+- name: GatewaytypesPostableIngestionKey
+  property_count: 3
+  slug: signoz-gatewaytypes-postable-ingestion-key
+- name: GatewaytypesUpdatableIngestionKeyLimit
+  property_count: 2
+  slug: signoz-gatewaytypes-updatable-ingestion-key-limit
+- name: GlobaltypesConfig
+  property_count: 4
+  slug: signoz-globaltypes-config
+- name: InframonitoringtypesHosts
+  property_count: 6
+  slug: signoz-inframonitoringtypes-hosts
+- name: InframonitoringtypesPods
+  property_count: 6
+  slug: signoz-inframonitoringtypes-pods
+- name: InframonitoringtypesPostableHosts
+  property_count: 7
+  slug: signoz-inframonitoringtypes-postable-hosts
+- name: InframonitoringtypesPostablePods
+  property_count: 7
+  slug: signoz-inframonitoringtypes-postable-pods
 - name: SigNoz Ingestion Key
   property_count: 7
   slug: signoz-ingestion-key
+- name: LlmpricingruletypesGettablePricingRules
+  property_count: 4
+  slug: signoz-llmpricingruletypes-gettable-pricing-rules
+- name: LlmpricingruletypesLLMPricingRule
+  property_count: 15
+  slug: signoz-llmpricingruletypes-llmpricing-rule
+- name: LlmpricingruletypesUpdatableLLMPricingRules
+  property_count: 1
+  slug: signoz-llmpricingruletypes-updatable-llmpricing-rules
+- name: MetricsexplorertypesMetricHighlightsResponse
+  property_count: 4
+  slug: signoz-metricsexplorertypes-metric-highlights-response
+- name: MetricsexplorertypesMetricMetadata
+  property_count: 5
+  slug: signoz-metricsexplorertypes-metric-metadata
+- name: MetricsexplorertypesStatsRequest
+  property_count: 6
+  slug: signoz-metricsexplorertypes-stats-request
+- name: MetricsexplorertypesTreemapRequest
+  property_count: 5
+  slug: signoz-metricsexplorertypes-treemap-request
+- name: MetricsexplorertypesTreemapResponse
+  property_count: 2
+  slug: signoz-metricsexplorertypes-treemap-response
+- name: MetricsexplorertypesUpdateMetricMetadataRequest
+  property_count: 6
+  slug: signoz-metricsexplorertypes-update-metric-metadata-request
+- name: PreferencetypesPreference
+  property_count: 7
+  slug: signoz-preferencetypes-preference
+- name: PreferencetypesUpdatablePreference
+  property_count: 1
+  slug: signoz-preferencetypes-updatable-preference
+- name: PromotetypesPromotePath
+  property_count: 3
+  slug: signoz-promotetypes-promote-path
+- name: Querybuildertypesv5QueryRangeRequest
+  property_count: 8
+  slug: signoz-querybuildertypesv5-query-range-request
+- name: Querybuildertypesv5QueryRangeResponse
+  property_count: 4
+  slug: signoz-querybuildertypesv5-query-range-response
+- name: RulestatehistorytypesGettableRuleStateHistoryContributor
+  property_count: 5
+  slug: signoz-rulestatehistorytypes-gettable-rule-state-history-contributor
+- name: RulestatehistorytypesGettableRuleStateHistoryStats
+  property_count: 8
+  slug: signoz-rulestatehistorytypes-gettable-rule-state-history-stats
+- name: RulestatehistorytypesGettableRuleStateTimeline
+  property_count: 3
+  slug: signoz-rulestatehistorytypes-gettable-rule-state-timeline
+- name: RuletypesPlannedMaintenance
+  property_count: 11
+  slug: signoz-ruletypes-planned-maintenance
+- name: RuletypesPostablePlannedMaintenance
+  property_count: 4
+  slug: signoz-ruletypes-postable-planned-maintenance
+- name: RuletypesPostableRule
+  property_count: 16
+  slug: signoz-ruletypes-postable-rule
+- name: RuletypesRule
+  property_count: 22
+  slug: signoz-ruletypes-rule
+- name: ServiceaccounttypesGettableFactorAPIKey
+  property_count: 7
+  slug: signoz-serviceaccounttypes-gettable-factor-apikey
+- name: ServiceaccounttypesPostableFactorAPIKey
+  property_count: 2
+  slug: signoz-serviceaccounttypes-postable-factor-apikey
+- name: ServiceaccounttypesServiceAccount
+  property_count: 7
+  slug: signoz-serviceaccounttypes-service-account
+- name: ServiceaccounttypesServiceAccountWithRoles
+  property_count: 8
+  slug: signoz-serviceaccounttypes-service-account-with-roles
+- name: ServiceaccounttypesUpdatableFactorAPIKey
+  property_count: 2
+  slug: signoz-serviceaccounttypes-updatable-factor-apikey
+- name: SpantypesPostableSpanMapperGroup
+  property_count: 4
+  slug: signoz-spantypes-postable-span-mapper-group
+- name: SpantypesPostableSpanMapper
+  property_count: 4
+  slug: signoz-spantypes-postable-span-mapper
+- name: SpantypesSpanMapperGroup
+  property_count: 10
+  slug: signoz-spantypes-span-mapper-group
+- name: SpantypesSpanMapper
+  property_count: 10
+  slug: signoz-spantypes-span-mapper
+- name: SpantypesUpdatableSpanMapperGroup
+  property_count: 3
+  slug: signoz-spantypes-updatable-span-mapper-group
+- name: SpantypesUpdatableSpanMapper
+  property_count: 3
+  slug: signoz-spantypes-updatable-span-mapper
+- name: TelemetrytypesGettableFieldKeys
+  property_count: 2
+  slug: signoz-telemetrytypes-gettable-field-keys
+- name: TelemetrytypesGettableFieldValues
+  property_count: 2
+  slug: signoz-telemetrytypes-gettable-field-values
+- name: TracedetailtypesGettableWaterfallTrace
+  property_count: 12
+  slug: signoz-tracedetailtypes-gettable-waterfall-trace
+- name: TracedetailtypesPostableWaterfall
+  property_count: 4
+  slug: signoz-tracedetailtypes-postable-waterfall
+- name: TypesDeprecatedUser
+  property_count: 9
+  slug: signoz-types-deprecated-user
+- name: TypesIdentifiable
+  property_count: 1
+  slug: signoz-types-identifiable
+- name: TypesInvite
+  property_count: 9
+  slug: signoz-types-invite
+- name: TypesOrganization
+  property_count: 7
+  slug: signoz-types-organization
+- name: TypesResetPasswordToken
+  property_count: 4
+  slug: signoz-types-reset-password-token
+- name: TypesUser
+  property_count: 8
+  slug: signoz-types-user
+- name: ZeustypesGettableHost
+  property_count: 4
+  slug: signoz-zeustypes-gettable-host
+- name: ZeustypesPostableHost
+  property_count: 1
+  slug: signoz-zeustypes-postable-host
+- name: ZeustypesPostableProfile
+  property_count: 9
+  slug: signoz-zeustypes-postable-profile
 json_structures:
 - name: SigNoz Alert Structure
   property_count: 0
@@ -563,7 +904,7 @@ overview: 'SigNoz publishes 1 API contract, indexed on the [APIs.io](https://api
   The SigNoz catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SigNoz''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, changelog, and 22 more developer resources.'
+  SigNoz''s developer surface includes getting-started guide, authentication, documentation, API reference, engineering blog, pricing, support, and 38 more developer resources.'
 plans:
 - name: SigNoz Plans Pricing
   plan_count: 4
@@ -571,7 +912,7 @@ plans:
 - name: SigNoz Price Estimates
   plan_count: 0
   slug: signoz-price-estimates
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: SigNoz Rate Limits
@@ -602,14 +943,14 @@ rules:
   slug: signoz-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 62.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 2.4
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 31.1
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -617,41 +958,44 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 52.93
+    base: 59.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.68
+    uncapped: 62.94
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 72.0
+    artifact_dirs: 40
+    catalog_earned: 81.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 8.2
   facets:
-    access_clarity: 40.4
-    contract_governance: 27.3
-    contract_quality: 65.9
-    developer_ergonomics: 54.0
-    discoverability: 71.7
+    access_clarity: 63.8
+    contract_governance: 31.8
+    contract_quality: 72.5
+    developer_ergonomics: 49.4
+    discoverability: 73.2
     operational_transparency: 54.8
-  previous_composite: 54.9
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 29
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 22.2

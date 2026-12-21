@@ -20,7 +20,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: half
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-12-12'
+  score: 42.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -308,7 +312,7 @@ artifact_total: 123
 common:
 - group: other
   href: https://artifacts.apis.io/scrapeatlas/capabilities/scrapeatlas-capability-edges.yml
-  title: ''
+  title: OD. Media & Technology Business Capability Map
   type: CapabilityMap
   url: capabilities/scrapeatlas-capability-edges.yml
 - group: agent
@@ -666,7 +670,7 @@ overview: 'OD. Media & Technology publishes 1 API contract, indexed on the [APIs
 
 
   OD. Media & Technology''s developer surface includes CLI, signup flow, sandbox, changelog, authentication, documentation, API reference, and 21 more developer resources.'
-random_paper: 23
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -682,14 +686,14 @@ rules:
   slug: scrapeatlas-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -699,7 +703,7 @@ score:
       weight: 0.1
     base: 50.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.73
+    uncapped: 49.89
   coverage:
     artifact_dirs: 26
     catalog_earned: 62.8
@@ -715,7 +719,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 66.1
     operational_transparency: 14.3
-  previous_composite: 49.5
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -730,9 +734,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -746,7 +750,7 @@ security:
 - kind: domain-security
   name: OD. Media & Technology Domain Security
   slug: scrapeatlas-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: scrapeatlas-bluesky-fetch-profile-and-posts

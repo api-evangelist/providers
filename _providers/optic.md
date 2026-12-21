@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Optic CLI provides OpenAPI diffing, linting and breaking-change detection from the command line, comparing two versions of an OpenAPI specification with behaviour-aware diffing and applying style-
@@ -100,7 +104,7 @@ common:
   type: Releases
   url: https://github.com/opticdev/optic/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/opticdev/optic/blob/main/LICENSE
 - group: company
@@ -222,21 +226,21 @@ plans:
 - name: Optic Plans Pricing
   plan_count: 0
   slug: optic-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Optic Rate Limits
   slug: optic-rate-limits
 score:
   band: emerging
-  composite: 22.0
+  composite: 22.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.93
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 21.3
       weight: 0.15
     - against: base
       contribution: 0.36
@@ -245,7 +249,7 @@ score:
       weight: 0.1
     base: 21.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.02
+    uncapped: 22.71
   coverage:
     artifact_dirs: 17
     catalog_earned: 32.0
@@ -253,7 +257,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.7
   facets:
     access_clarity: 6.4
     contract_governance: 4.5
@@ -264,7 +268,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 21.8
+  previous_composite: 22.0
   provenance:
     conformance: derived
   regulatory:
@@ -272,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

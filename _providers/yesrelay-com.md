@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -93,7 +97,7 @@ artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/yesrelay-com/capabilities/yesrelay-com-capability-edges.yml
-  title: ''
+  title: Relay Business Capability Map
   type: CapabilityMap
   url: capabilities/yesrelay-com-capability-edges.yml
 - group: agent
@@ -228,7 +232,7 @@ overview: 'Relay publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Relay''s developer surface includes engineering blog, authentication, documentation, pricing, and 17 more developer resources.'
-random_paper: 10
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -244,14 +248,14 @@ rules:
   slug: yesrelay-com-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 33.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.18
+      contribution: -1.12
       facet: regulatory
       mean: 20.4
-      score: 12.5
+      score: 12.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -261,7 +265,7 @@ score:
       weight: 0.1
     base: 35.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.53
+    uncapped: 33.59
   coverage:
     artifact_dirs: 21
     catalog_earned: 60.8
@@ -283,7 +287,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.4
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -299,9 +303,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 12.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,10 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: false
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-12-12'
+  score: 27.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -72,7 +76,7 @@ apis:
 - description: (Modeled) Time entries captured against jobs.
   name: Tradify Timesheets API
   slug: tradify-timesheets-api
-artifact_total: 18
+artifact_total: 28
 collections:
 - collection_type: open
   name: Tradify API (Modeled - Not an Official Public API) Customers API
@@ -93,6 +97,82 @@ collections:
   name: Tradify API (Modeled - Not an Official Public API)
   slug: open-tradify
 common:
+- group: design
+  href: https://artifacts.apis.io/tradify/rules/tradify-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tradify-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tradify/json-ld/tradify-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tradify-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tradify/vocabulary/tradify-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tradify-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tradify/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tradify/data-model/tradify-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tradify-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tradify/errors/tradify-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tradify-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tradify/conformance/tradify-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tradify-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/tradify/llms/tradify-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tradify-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tradify/well-known/tradify-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tradify-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tradify/hosts/tradify-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tradify-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tradify/integrations/tradify-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tradify-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tradify/vendors/tradify-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tradify-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.tradifyhq.com/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.tradifyhq.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://go.tradifyhq.com/signup
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.tradifyhq.com/pricing
 - group: company
   title: ''
   type: Blog
@@ -103,7 +183,7 @@ common:
   url: https://www.tradifyhq.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/tradify/capabilities/tradify-capability-edges.yml
-  title: ''
+  title: Tradify Business Capability Map
   type: CapabilityMap
   url: capabilities/tradify-capability-edges.yml
 - group: agent
@@ -121,10 +201,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/tradify-authentication.yml
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/Tradify-App
 - group: company
   title: ''
   type: LinkedIn
@@ -133,6 +209,14 @@ common:
   title: ''
   type: Website
   url: https://www.tradifyhq.com
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tradifyhq.com/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.tradifyhq.com/terms
 - group: docs
   title: ''
   type: Documentation
@@ -164,6 +248,36 @@ finops:
   slug: tradify-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tradify.png
+json_schemas:
+- name: CustomerInput
+  property_count: 3
+  slug: tradify-customer-input
+- name: Customer
+  property_count: 4
+  slug: tradify-customer
+- name: InvoiceInput
+  property_count: 2
+  slug: tradify-invoice-input
+- name: Invoice
+  property_count: 5
+  slug: tradify-invoice
+- name: JobInput
+  property_count: 3
+  slug: tradify-job-input
+- name: Job
+  property_count: 7
+  slug: tradify-job
+- name: Quote
+  property_count: 5
+  slug: tradify-quote
+- name: TimeEntry
+  property_count: 5
+  slug: tradify-time-entry
+jsonld:
+- class_count: 9
+  name: Tradify Context
+  property_count: 17
+  slug: tradify-context
 layout: provider
 modified: '2026-10-06'
 name: Tradify
@@ -172,15 +286,15 @@ network: true
 overview: 'Tradify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Customers API, Invoices API, Jobs API, and 2 more. Tagged areas include Job Management, Trade, Field Service Management, Scheduling, and Quoting.
 
 
-  The Tradify catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Tradify catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Tradify''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
+  Tradify''s developer surface includes support, signup flow, pricing, engineering blog, authentication, documentation, and 24 more developer resources.'
 plans:
 - name: Tradify Plans Pricing
   plan_count: 5
   slug: tradify-plans-pricing
-random_paper: 27
+random_paper: 35
 rate_limits:
 - limit_count: 3
   name: Tradify Rate Limits
@@ -199,15 +313,15 @@ rules:
     warn: 1
   slug: tradify-rules
 score:
-  band: emerging
-  composite: 24.6
+  band: developing
+  composite: 41.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -215,41 +329,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.72
+    base: 41.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.64
+    uncapped: 41.84
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 42.5
+    artifact_dirs: 31
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 17.2
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 44.7
-    developer_ergonomics: 23.3
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 62.1
+    developer_ergonomics: 29.7
     discoverability: 64.3
-    operational_transparency: 11.9
-  previous_composite: 24.7
+    operational_transparency: 21.4
+  previous_composite: 24.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -262,7 +379,11 @@ security:
 - kind: domain-security
   name: Tradify Domain Security
   slug: tradify-domain-security
-  summary_line: HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: tradify-create-retrieve-list-jobs
+  slug: tradify-create-retrieve-list-jobs
 slug: tradify
 tags:
 - Job Management

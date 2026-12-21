@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-12-12'
+  score: 30.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 3
@@ -610,7 +614,7 @@ arazzos:
 - description: Create a customer, resolve their BVN, then submit a bank-account identification to validate the customer.
   name: Paystack Create and Validate Customer (KYC)
   slug: paystack-validate-customer-kyc-workflow
-artifact_total: 167
+artifact_total: 170
 asyncapis:
 - description: AsyncAPI 2.6 description of Paystack's outbound webhook surface. Paystack notifies a single merchant-configured POST endpoint (the "webhook URL") whenever an event occurs against your integration. Eve
   name: Paystack Webhooks
@@ -755,6 +759,16 @@ collections:
   name: Paystack Verification API
   slug: open-paystack-verification
 common:
+- group: agent
+  href: https://artifacts.apis.io/paystack/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/paystack/packages/paystack-packages.yml
+  title: ''
+  type: Packages
+  url: packages/paystack-packages.yml
 - group: design
   href: https://artifacts.apis.io/paystack/rules/paystack-rules.yml
   title: ''
@@ -811,7 +825,7 @@ common:
   url: vendors/paystack-vendors.yml
 - group: other
   href: https://artifacts.apis.io/paystack/capabilities/paystack-capability-edges.yml
-  title: ''
+  title: Paystack Business Capability Map
   type: CapabilityMap
   url: capabilities/paystack-capability-edges.yml
 - group: company
@@ -819,7 +833,7 @@ common:
   type: Website
   url: https://paystack.com
 - group: other
-  title: ''
+  title: Stripe
   type: ParentCompany
   url: https://apis.io/providers/stripe/
 - group: agent
@@ -848,127 +862,127 @@ common:
   url: https://www.postman.com/kinlaneapi/paystack/overview
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-add-subaccount-to-split-workflow.yml
-  title: ''
+  title: Paystack Add a Subaccount to an Existing Split
   type: Arazzo
   url: arazzo/paystack-add-subaccount-to-split-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-blacklist-customer-after-dispute-workflow.yml
-  title: ''
+  title: Paystack Blacklist a Customer After a Dispute
   type: Arazzo
   url: arazzo/paystack-blacklist-customer-after-dispute-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-bulk-recipients-and-bulk-transfer-workflow.yml
-  title: ''
+  title: Paystack Bulk Recipients and Bulk Transfer
   type: Arazzo
   url: arazzo/paystack-bulk-recipients-and-bulk-transfer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-charge-and-refund-transaction-workflow.yml
-  title: ''
+  title: Paystack Charge and Refund a Transaction
   type: Arazzo
   url: arazzo/paystack-charge-and-refund-transaction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-charge-and-submit-otp-workflow.yml
-  title: ''
+  title: Paystack Create Charge and Submit OTP
   type: Arazzo
   url: arazzo/paystack-charge-and-submit-otp-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-charge-and-submit-pin-workflow.yml
-  title: ''
+  title: Paystack Create Charge and Submit PIN
   type: Arazzo
   url: arazzo/paystack-charge-and-submit-pin-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-check-authorization-and-partial-debit-workflow.yml
-  title: ''
+  title: Paystack Check Authorization and Partial Debit
   type: Arazzo
   url: arazzo/paystack-check-authorization-and-partial-debit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-create-customer-and-charge-authorization-workflow.yml
-  title: ''
+  title: Paystack Create Customer and Charge Authorization
   type: Arazzo
   url: arazzo/paystack-create-customer-and-charge-authorization-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-create-customer-and-payment-request-workflow.yml
-  title: ''
+  title: Paystack Create Customer and Send Payment Request
   type: Arazzo
   url: arazzo/paystack-create-customer-and-payment-request-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-create-customer-dedicated-virtual-account-workflow.yml
-  title: ''
+  title: Paystack Provision a Dedicated Virtual Account
   type: Arazzo
   url: arazzo/paystack-create-customer-dedicated-virtual-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-create-customer-plan-and-subscription-workflow.yml
-  title: ''
+  title: Paystack Create Customer, Plan and Subscription
   type: Arazzo
   url: arazzo/paystack-create-customer-plan-and-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-create-product-and-payment-page-workflow.yml
-  title: ''
+  title: Paystack Create Product and Payment Page
   type: Arazzo
   url: arazzo/paystack-create-product-and-payment-page-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-create-recipient-and-initiate-transfer-workflow.yml
-  title: ''
+  title: Paystack Create Recipient and Initiate Transfer
   type: Arazzo
   url: arazzo/paystack-create-recipient-and-initiate-transfer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-create-subaccount-and-split-workflow.yml
-  title: ''
+  title: Paystack Create Subaccount and Transaction Split
   type: Arazzo
   url: arazzo/paystack-create-subaccount-and-split-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-disable-and-reenable-subscription-workflow.yml
-  title: ''
+  title: Paystack Disable and Re-enable a Subscription
   type: Arazzo
   url: arazzo/paystack-disable-and-reenable-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-dispute-evidence-and-resolve-workflow.yml
-  title: ''
+  title: Paystack Submit Dispute Evidence and Resolve
   type: Arazzo
   url: arazzo/paystack-dispute-evidence-and-resolve-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-finalize-and-archive-payment-request-workflow.yml
-  title: ''
+  title: Paystack Finalize and Archive a Draft Payment Request
   type: Arazzo
   url: arazzo/paystack-finalize-and-archive-payment-request-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-initialize-and-verify-transaction-workflow.yml
-  title: ''
+  title: Paystack Initialize and Verify Transaction
   type: Arazzo
   url: arazzo/paystack-initialize-and-verify-transaction-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-initiate-and-finalize-transfer-workflow.yml
-  title: ''
+  title: Paystack Initiate and Finalize Transfer with OTP
   type: Arazzo
   url: arazzo/paystack-initiate-and-finalize-transfer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-initiate-and-monitor-bulk-charge-workflow.yml
-  title: ''
+  title: Paystack Initiate and Monitor a Bulk Charge
   type: Arazzo
   url: arazzo/paystack-initiate-and-monitor-bulk-charge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-resolve-account-and-create-recipient-workflow.yml
-  title: ''
+  title: Paystack Resolve Account and Create Transfer Recipient
   type: Arazzo
   url: arazzo/paystack-resolve-account-and-create-recipient-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-resolve-card-bin-and-charge-workflow.yml
-  title: ''
+  title: Paystack Resolve Card BIN and Charge Authorization
   type: Arazzo
   url: arazzo/paystack-resolve-card-bin-and-charge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-settlement-reconciliation-workflow.yml
-  title: ''
+  title: Paystack Settlement Reconciliation
   type: Arazzo
   url: arazzo/paystack-settlement-reconciliation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-subscribe-and-generate-manage-link-workflow.yml
-  title: ''
+  title: Paystack Subscribe and Generate a Management Link
   type: Arazzo
   url: arazzo/paystack-subscribe-and-generate-manage-link-workflow.yml
 - group: design
   href: https://artifacts.apis.io/paystack/arazzo/paystack-validate-customer-kyc-workflow.yml
-  title: ''
+  title: Paystack Create and Validate Customer (KYC)
   type: Arazzo
   url: arazzo/paystack-validate-customer-kyc-workflow.yml
 - group: start
@@ -984,7 +998,7 @@ common:
   type: APIReference
   url: https://paystack.com/docs/api/
 - group: docs
-  title: ''
+  title: Original Paystack OpenAPI specification
   type: Documentation
   url: https://github.com/PaystackHQ/openapi
 - group: start
@@ -996,7 +1010,7 @@ common:
   type: Signup
   url: https://dashboard.paystack.com/#/signup
 - group: docs
-  title: ''
+  title: Dashboard
   type: Documentation
   url: https://dashboard.paystack.com/
 - group: auth
@@ -1004,19 +1018,19 @@ common:
   type: Authentication
   url: https://paystack.com/docs/api/#authentication
 - group: docs
-  title: ''
+  title: API Keys
   type: Documentation
   url: https://dashboard.paystack.com/#/settings/developers
 - group: docs
-  title: ''
+  title: Webhooks
   type: Documentation
   url: https://paystack.com/docs/payments/webhooks/
 - group: docs
-  title: ''
+  title: Test Cards
   type: Documentation
   url: https://paystack.com/docs/payments/test-payments/
 - group: docs
-  title: ''
+  title: Errors
   type: Documentation
   url: https://paystack.com/docs/api/errors/
 - group: operate
@@ -1028,7 +1042,7 @@ common:
   type: Blog
   url: https://paystack.com/blog/
 - group: company
-  title: ''
+  title: Engineering Blog
   type: Blog
   url: https://medium.com/paystack-engineering
 - group: operate
@@ -1040,27 +1054,27 @@ common:
   type: Support
   url: https://support.paystack.com/
 - group: commercial
-  title: ''
+  title: Nigeria Pricing
   type: Pricing
   url: https://paystack.com/ng/pricing
 - group: commercial
-  title: ''
+  title: Ghana Pricing
   type: Pricing
   url: https://paystack.com/gh/pricing
 - group: commercial
-  title: ''
+  title: South Africa Pricing
   type: Pricing
   url: https://paystack.com/za/pricing
 - group: commercial
-  title: ''
+  title: Kenya Pricing
   type: Pricing
   url: https://paystack.com/ke/pricing
 - group: commercial
-  title: ''
+  title: Côte d'Ivoire Pricing
   type: Pricing
   url: https://paystack.com/ci/pricing
 - group: commercial
-  title: ''
+  title: Egypt Pricing
   type: Pricing
   url: https://paystack.com/eg/pricing
 - group: commercial
@@ -1072,7 +1086,7 @@ common:
   type: PrivacyPolicy
   url: https://paystack.com/privacy
 - group: auth
-  title: ''
+  title: Security and Compliance
   type: TrustCenter
   url: https://paystack.com/security
 - group: build
@@ -1080,59 +1094,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/PaystackHQ
 - group: build
-  title: ''
+  title: Paystack PHP Library
   type: SDKs
   url: https://github.com/PaystackHQ/paystack-php
 - group: build
-  title: ''
+  title: Paystack Android SDK
   type: SDKs
   url: https://github.com/PaystackHQ/paystack-android
 - group: build
-  title: ''
+  title: Paystack iOS SDK (Objective-C)
   type: SDKs
   url: https://github.com/PaystackHQ/paystack-ios
 - group: build
-  title: ''
+  title: Paystack iOS SDK (Swift)
   type: SDKs
   url: https://github.com/PaystackHQ/paystack-sdk-ios
 - group: build
-  title: ''
+  title: Omnipay Paystack Driver
   type: SDKs
   url: https://github.com/PaystackHQ/omnipay-paystack
 - group: build
-  title: ''
+  title: WooCommerce
   type: Plugins
   url: https://github.com/PaystackHQ/plugin-woocommerce
 - group: build
-  title: ''
+  title: Magento 2
   type: Plugins
   url: https://github.com/PaystackHQ/plugin-magento-2
 - group: build
-  title: ''
+  title: PrestaShop 1.7
   type: Plugins
   url: https://github.com/PaystackHQ/plugin-prestashop-1.7
 - group: build
-  title: ''
+  title: OpenCart
   type: Plugins
   url: https://github.com/PaystackHQ/plugin-opencart
 - group: build
-  title: ''
+  title: WHMCS
   type: Plugins
   url: https://github.com/PaystackHQ/plugin-whmcs
 - group: build
-  title: ''
+  title: Moodle Enrolment
   type: Plugins
   url: https://github.com/PaystackHQ/moodle-enrol_paystack
 - group: build
-  title: ''
+  title: Odoo 14
   type: Plugins
   url: https://github.com/PaystackHQ/plugin-odoo
 - group: build
-  title: ''
+  title: Paystack JS Sample Code
   type: CodeExamples
   url: https://github.com/PaystackHQ/PaystackJS-Sample-code
 - group: build
-  title: ''
+  title: Sample Charge Card Backend
   type: CodeExamples
   url: https://github.com/PaystackHQ/sample-charge-card-backend
 - group: design
@@ -1335,7 +1349,7 @@ overview: 'Paystack publishes 14 API contracts, indexed on the [APIs.io](https:/
   The Paystack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Paystack''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, changelog, and 88 more developer resources.'
+  Paystack''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, changelog, and 90 more developer resources.'
 plans:
 - name: Paystack Plans Pricing
   plan_count: 8
@@ -1383,14 +1397,14 @@ rules:
   slug: paystack-rules
 score:
   band: strong
-  composite: 61.2
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 1.1
       facet: regulatory
       mean: 19.5
-      score: 25.0
+      score: 26.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1398,22 +1412,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.11
+    base: 61.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.23
+    uncapped: 61.84
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 44
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.6
   facets:
     access_clarity: 74.5
     contract_governance: 27.3
     contract_quality: 64.6
-    developer_ergonomics: 73.3
+    developer_ergonomics: 75.0
     discoverability: 62.5
     operational_transparency: 45.2
   jurisdiction:
@@ -1421,7 +1435,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 59.4
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     contracts:
@@ -1429,15 +1443,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 20
-    mcp: derived
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1456,6 +1471,14 @@ security:
   name: Paystack Trust Center
   slug: paystack-trust-center
   summary_line: ISO 27001
+skill_count: 3
+skills:
+- name: paystack-charge-complete
+  slug: paystack-charge-complete
+- name: paystack-create-and-fetch-customer
+  slug: paystack-create-and-fetch-customer
+- name: paystack-transfer-initiate
+  slug: paystack-transfer-initiate
 slug: paystack
 solutions:
 - description: Hosted checkout for e-commerce and SaaS.

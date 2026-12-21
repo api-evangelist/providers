@@ -1,22 +1,16 @@
 ---
 access_model:
-  confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium (free trial) · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
   public: false
-  source:
-  - plans
-  - authentication
-  - rate-limits
-  - security
-  trial: true
-  try_now: true
+  source: []
+  trial: false
+  try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
@@ -33,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-12-12'
+  score: 38.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -91,7 +89,7 @@ artifact_total: 21
 common:
 - group: other
   href: https://artifacts.apis.io/ip2location/capabilities/ip2location-capability-edges.yml
-  title: ''
+  title: IP2Location Business Capability Map
   type: CapabilityMap
   url: capabilities/ip2location-capability-edges.yml
 - group: agent
@@ -261,6 +259,10 @@ common:
   title: ''
   type: SDKs
   url: https://www.ip2location.io/development-libraries
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.ip2location.io/integrations
 - group: operate
   title: ''
   type: Support
@@ -270,19 +272,19 @@ common:
   type: StatusPage
   url: https://status.ip2location.io/
 - group: operate
-  title: ''
+  title: IP2Location.com web service status
   type: StatusPage
   url: https://status.ip2location.com/
 - group: agent
-  title: ''
+  title: IP2Location.com llms.txt
   type: LLMsTxt
   url: https://www.ip2location.com/llms.txt
 - group: agent
-  title: ''
+  title: IP2Location.com llms-full.txt
   type: LLMsFullTxt
   url: https://www.ip2location.com/llms-full.txt
 - group: agent
-  title: ''
+  title: IP2Location.io llms.txt
   type: LLMsTxt
   url: https://www.ip2location.io/llms.txt
 - group: start
@@ -290,11 +292,11 @@ common:
   type: DeveloperPortal
   url: https://www.ip2location.io/development-libraries
 - group: auth
-  title: ''
+  title: Data Processing Agreement
   type: Compliance
   url: https://www.ip2location.io/dpa
 - group: build
-  title: ''
+  title: IP2Location.io CLI
   type: SourceCode
   url: https://github.com/ip2location/ip2location-io-cli
 - group: auth
@@ -342,7 +344,7 @@ overview: 'IP2Location publishes 5 API contracts, indexed on the [APIs.io](https
   The IP2Location catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  IP2Location''s developer surface includes CLI, authentication, getting-started guide, documentation, API reference, pricing, signup flow, and 41 more developer resources.'
+  IP2Location''s developer surface includes CLI, authentication, getting-started guide, documentation, API reference, pricing, signup flow, and 42 more developer resources.'
 plans:
 - name: IP2Location Plans Pricing
   plan_count: 4
@@ -367,14 +369,14 @@ rules:
   slug: ip2location-rules
 score:
   band: strong
-  composite: 63.3
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.58
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 25.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -384,7 +386,7 @@ score:
       weight: 0.1
     base: 62.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.3
+    uncapped: 63.61
   coverage:
     artifact_dirs: 31
     catalog_earned: 77.2
@@ -392,7 +394,7 @@ score:
     catalog_gap: 37.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
@@ -408,7 +410,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 8
+      total: 4
     mcp: first-party
     skills: derived
   regulatory:
@@ -416,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

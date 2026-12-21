@@ -22,29 +22,33 @@ agent_readiness:
     cli: half
     consent_identity: deployed
     delegated_identity: served
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.8
-  scored_at: '2026-12-12'
+  score: 67.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 90
   human_in_the_loop: 11
@@ -168,7 +172,7 @@ artifact_total: 34
 common:
 - group: other
   href: https://artifacts.apis.io/letsship-ai/capabilities/letsship-ai-capability-edges.yml
-  title: ''
+  title: SHIP AI Business Capability Map
   type: CapabilityMap
   url: capabilities/letsship-ai-capability-edges.yml
 - group: other
@@ -316,15 +320,15 @@ common:
   type: Website
   url: https://letsship.ai/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/letsship/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/letsship/ship-bench-app
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://letsship.ai/.well-known/agent-skills/index.json
 created: '2026-11-15'
@@ -386,14 +390,14 @@ rules:
   slug: letsship-ai-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 56.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -403,9 +407,9 @@ score:
       weight: 0.1
     base: 54.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.43
+    uncapped: 56.61
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -425,7 +429,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.2
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -441,9 +445,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -34,7 +34,7 @@ artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/cmmsly-com/capabilities/cmmsly-com-capability-edges.yml
-  title: ''
+  title: cmmsly-com Business Capability Map
   type: CapabilityMap
   url: capabilities/cmmsly-com-capability-edges.yml
 - group: agent
@@ -183,7 +183,7 @@ overview: 'cmmsly-com publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   cmmsly-com''s developer surface includes authentication, API reference, pricing, support, getting-started guide, and 23 more developer resources.'
-random_paper: 17
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 53

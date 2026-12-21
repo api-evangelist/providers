@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.0
-  scored_at: '2026-12-12'
+  score: 55.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
@@ -115,7 +119,7 @@ common:
   url: https://flyitalyadsb.com/news/
 - group: other
   href: https://artifacts.apis.io/flyitalyadsb/capabilities/flyitalyadsb-capability-edges.yml
-  title: ''
+  title: FlyItalyADSB Business Capability Map
   type: CapabilityMap
   url: capabilities/flyitalyadsb-capability-edges.yml
 - group: design
@@ -305,7 +309,7 @@ common:
   type: DataLicense
   url: data-license/flyitalyadsb-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://flyitalyadsb.com/.well-known/agent-skills/index.json
 created: '2026-11-02'
@@ -388,7 +392,7 @@ plans:
 - name: FlyItalyADSB Plans Pricing
   plan_count: 4
   slug: flyitalyadsb-plans-pricing
-random_paper: 0
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -404,14 +408,14 @@ rules:
   slug: flyitalyadsb-rules
 score:
   band: strong
-  composite: 63.6
+  composite: 64.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.3
+      contribution: 3.67
       facet: regulatory
       mean: 13.3
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -421,7 +425,7 @@ score:
       weight: 0.1
     base: 61.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.62
+    uncapped: 64.0
   coverage:
     artifact_dirs: 32
     catalog_earned: 73.6
@@ -429,7 +433,7 @@ score:
     catalog_gap: 41.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 74.0
     contract_governance: 22.0
@@ -437,7 +441,7 @@ score:
     developer_ergonomics: 48.3
     discoverability: 93.3
     operational_transparency: 50.0
-  previous_composite: 63.8
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -453,9 +457,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

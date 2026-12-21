@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - description: The EoX API returns Cisco end-of-life and end-of-support milestones for hardware and software, queried by product ID, serial number, software release string, or a date range across all products. It is
@@ -115,7 +119,7 @@ common:
   type: DomainSecurity
   url: security/cisco-support-apis-domain-security.yml
 - group: other
-  title: ''
+  title: Cisco
   type: ParentCompany
   url: https://apis.io/providers/cisco/
 - group: docs
@@ -127,15 +131,15 @@ common:
   type: APIReference
   url: https://developer.cisco.com/docs/support-apis/
 - group: start
-  title: ''
+  title: Cisco Support APIs developer site
   type: Portal
   url: https://developer.cisco.com/site/support-apis/
 - group: start
-  title: ''
+  title: User onboarding process
   type: GettingStarted
   url: https://developer.cisco.com/docs/support-apis/user-onboarding-process/
 - group: operate
-  title: ''
+  title: Developer Support
   type: Support
   url: https://developer.cisco.com/docs/support-apis/developer-support/
 - group: build
@@ -143,7 +147,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/CiscoDevNet
 - group: start
-  title: ''
+  title: Cisco API Console — register an application and obtain credentials
   type: Login
   url: https://apiconsole.cisco.com/
 - group: commercial
@@ -163,7 +167,7 @@ common:
   type: ChangeLog
   url: https://developer.cisco.com/docs/support-apis/api-changelog/
 - group: build
-  title: ''
+  title: Support APIs - DevNet (first-party Postman collection)
   type: Postman
   url: https://github.com/CiscoDevNet/Cisco_Support_API_Postman
 - group: auth
@@ -172,7 +176,7 @@ common:
   url: https://trustportal.cisco.com/c/r/ctp/trust-portal.html
 - group: auth
   href: https://artifacts.apis.io/cisco-support-apis/security/cisco-support-apis-vulnerability-disclosure.yml
-  title: ''
+  title: Cisco PSIRT vulnerability disclosure policy
   type: Security
   url: security/cisco-support-apis-vulnerability-disclosure.yml
 - group: agent
@@ -242,12 +246,12 @@ common:
   url: postman/cisco-support-apis-postman.yml
 - group: other
   href: https://artifacts.apis.io/cisco-support-apis/contracts/cisco-support-apis-published-contracts.yml
-  title: ''
+  title: Published but credential-gated WADL + Swagger contracts
   type: x-ContractAvailability
   url: contracts/cisco-support-apis-published-contracts.yml
 - group: start
   href: https://artifacts.apis.io/cisco-support-apis/sandbox/cisco-support-apis-sandbox.yml
-  title: ''
+  title: No sandbox published; the only try-it console is behind the API Console sign-in (403).
   type: x-SandboxAbsence
   url: sandbox/cisco-support-apis-sandbox.yml
 - group: auth
@@ -296,33 +300,33 @@ plans:
 - name: Cisco Support APIs Plans Pricing
   plan_count: 0
   slug: cisco-support-apis-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: Cisco Support APIs Rate Limits
   slug: cisco-support-apis-rate-limits
 score:
   band: developing
-  composite: 43.5
+  composite: 43.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     base: 40.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.51
+    uncapped: 43.72
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 30
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 48.9
     contract_governance: 4.5
@@ -330,7 +334,7 @@ score:
     developer_ergonomics: 65.1
     discoverability: 78.6
     operational_transparency: 71.4
-  previous_composite: 43.8
+  previous_composite: 43.5
   provenance:
     conformance: derived
     mcp: derived
@@ -339,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -356,7 +360,7 @@ security:
 - kind: domain-security
   name: Cisco Support APIs Domain Security
   slug: cisco-support-apis-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Cisco Support APIs Vulnerability Disclosure
   slug: cisco-support-apis-vulnerability-disclosure

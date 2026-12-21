@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 5
@@ -220,7 +224,7 @@ apis:
     question: How do I stop a multiplex that is currently running?
   phrasing_ops: 3
   slug: amazon-medialive-stop-api
-artifact_total: 1948
+artifact_total: 1953
 collections:
 - collection_type: postman
   name: AWS Elemental MediaLive Prod API
@@ -356,7 +360,7 @@ common:
   url: https://developer.amazon.com/frustration-free-setup
 - group: other
   href: https://artifacts.apis.io/amazon-medialive/capabilities/amazon-medialive-capability-edges.yml
-  title: ''
+  title: Amazon MediaLive Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-medialive-capability-edges.yml
 - group: commercial
@@ -456,6 +460,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-medialive-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-medialive/terms/amazon-medialive-terms-of-service.yml
   title: ''
@@ -2361,6 +2369,17 @@ finops:
   slug: amazon-medialive-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-medialive.png
+integrations:
+- description: Receive high-quality video transport feeds from MediaConnect.
+  name: AWS Elemental MediaConnect
+- description: Send encoded outputs to MediaPackage for adaptive bitrate packaging.
+  name: AWS Elemental MediaPackage
+- description: Archive live stream recordings to S3 for storage and later processing.
+  name: Amazon S3
+- description: Monitor channel health metrics and set alerts for live events.
+  name: Amazon CloudWatch
+- description: Trigger workflows based on channel state change events.
+  name: Amazon EventBridge
 json_schemas:
 - name: BatchUpdateScheduleRequest
   property_count: 3
@@ -6265,12 +6284,12 @@ overview: 'Amazon MediaLive is listed with 9 APIs on the [APIs.io](https://apis.
   The Amazon MediaLive catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MediaLive''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 46 more developer resources.'
+  Amazon MediaLive''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 47 more developer resources.'
 plans:
 - name: Amazon MediaLive Plans Pricing
   plan_count: 6
   slug: amazon-medialive-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 0
   name: Amazon MediaLive Rate Limits
@@ -6313,14 +6332,14 @@ rules:
   slug: amazon-medialive-spectral-rules
 score:
   band: exemplar
-  composite: 73.7
+  composite: 73.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -6330,7 +6349,7 @@ score:
       weight: 0.1
     base: 71.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.72
+    uncapped: 73.93
   coverage:
     artifact_dirs: 46
     catalog_earned: 74.0
@@ -6338,7 +6357,7 @@ score:
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -6346,7 +6365,7 @@ score:
     developer_ergonomics: 73.3
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 73.4
+  previous_composite: 73.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -6361,9 +6380,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -34,7 +34,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/conveyancingfeesireland-com/capabilities/conveyancingfeesireland-com-capability-edges.yml
-  title: ''
+  title: Conveyancing Fees Ireland Business Capability Map
   type: CapabilityMap
   url: capabilities/conveyancingfeesireland-com-capability-edges.yml
 - group: agent

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-12-12'
+  score: 26.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -60,51 +64,143 @@ apis:
   baseurl_source: contract
   description: The Export API from OpenWeb — 8 operation(s) for export.
   name: OpenWeb Export API
+  phrasing_intents:
+  - id: postV2ExportComments
+    intent: Request a comment export (v2)
+    question: How do I export comments from a date range using the v2 export API?
+  - id: getV2ExportCommentsAbort
+    intent: Abort a comment export (v2)
+    question: How do I cancel a comment export request with the v2 API?
+  - id: getV2ExportCommentsList
+    intent: List finished comment exports (v2)
+    question: Which comment exports have finished according to the v2 API?
+  - id: getV2ExportCommentsStatus
+    intent: Check a comment export status (v2)
+    question: Is my comment export finished yet according to the v2 API?
+  - id: postV4Export
+    intent: Request a comments, users and ranks export (v4)
+    question: How do I export comments, users and ranks for a conversation by date range?
+  - id: getV4ExportAbort
+    intent: Abort a comments, users and ranks export (v4)
+    question: How do I cancel a v4 export of comments, users and ranks?
+  - id: getV4ExportList
+    intent: List finished comments, users and ranks exports (v4)
+    question: Which v4 exports of comments, users and ranks have finished?
+  - id: getV4ExportStatus
+    intent: Check a comments, users and ranks export status (v4)
+    question: Is my v4 export of comments, users and ranks finished?
+  phrasing_ops: 8
   slug: openweb-export-api
 - baseURL: https://api.openweb.com
   baseurl_source: declared
   description: Top Comments
   name: OpenWeb top comments API
+  phrasing_intents:
+  - id: getTopCommentsConversation
+    intent: List top comments in a conversation
+    question: What are the top comments on a specific conversation thread?
+  - id: getTopCommentsSpot
+    intent: List top comments for a spot
+    question: Which comments are the most popular across a whole spot?
+  - id: getTopCommentsUser
+    intent: List top comments by a user
+    question: What are the top comments written by a particular user?
+  phrasing_ops: 3
   slug: openweb-top-comments-api
 - baseURL: https://api.openweb.com
   baseurl_source: declared
   description: Trending Articles
   name: OpenWeb trending articles API
+  phrasing_intents:
+  - id: getTrendingArticles
+    intent: List trending articles for a spot
+    question: Which articles are trending on my spot right now?
+  phrasing_ops: 1
   slug: openweb-trending-articles-api
 - baseURL: https://seo.spot.im/v2
   baseurl_source: contract
   description: SEO related to an article
   name: OpenWeb Article API
+  phrasing_intents:
+  - id: post-article
+    intent: Create SEO markup for an article
+    question: How do I get Google to index my article with rich snippets?
+  phrasing_ops: 1
   slug: openweb-article-api
 - baseURL: https://seo.spot.im/v2
   baseurl_source: contract
   description: SEO related to a comment
   name: OpenWeb Comment API
+  phrasing_intents:
+  - id: post-comment
+    intent: Get SEO markup for a comment
+    question: How do I get the structured data Google uses to index a comment?
+  phrasing_ops: 1
   slug: openweb-comment-api
 - baseURL: https://seo.spot.im/v2
   baseurl_source: contract
   description: SEO related to a live blog
   name: OpenWeb live blog API
+  phrasing_intents:
+  - id: post-liveblog
+    intent: Create SEO markup for a live blog
+    question: How do I generate the SEO markup Google uses to index comments on a live blog?
+  phrasing_ops: 1
   slug: openweb-live-blog-api
 - baseURL: https://open-api.spot.im
   baseurl_source: contract
   description: Moderation Policy
   name: OpenWeb moderation policy API
+  phrasing_intents:
+  - id: get-conversation-policy-spot-spot_id-post-post_id
+    intent: Get the moderation policy on an article
+    question: What moderation policy is applied to a specific article?
+  - id: post-conversation-policy-spot-spot_id-post-post_id-policy
+    intent: Set the moderation policy on an article
+    question: How do I change the comment rules on an article?
+  phrasing_ops: 2
   slug: openweb-moderation-policy-api
 - baseURL: https://seo.spot.im/v2
   baseurl_source: contract
   description: SEO related to scores and reviews
   name: OpenWeb score and reviews API
+  phrasing_intents:
+  - id: post-reviews
+    intent: Create star and review markup for SEO
+    question: How do I add star ratings and reviews to a page for SEO?
+  phrasing_ops: 1
   slug: openweb-score-and-reviews-api
 - baseURL: https://www.spot.im/api
   baseurl_source: contract
   description: SSO-related calls
   name: OpenWeb SSO API
+  phrasing_intents:
+  - id: getSsoV1RegisterUser
+    intent: Register a user with SSO
+    question: How do I register a new user with my own user ID and display name?
+  - id: getSsoV1UpdateUser
+    intent: Update an existing SSO user
+    question: Can I change an existing user's email or bio through SSO?
+  - id: postSsoV1User
+    intent: Register a new user
+    question: How do I register a brand-new user with their Spot ID?
+  - id: getSsoV1UserByPrimaryKey
+    intent: Get an SSO user's details
+    question: What are the details of a user I registered with SSO?
+  - id: deleteSsoV1UserByPrimaryKey
+    intent: Delete an SSO user
+    question: How do I delete a user's OpenWeb account for GDPR?
+  phrasing_ops: 5
   slug: openweb-sso-api
 - baseURL: https://api.openweb.com
   baseurl_source: declared
   description: Authorization token
   name: OpenWeb Token API
+  phrasing_intents:
+  - id: postV1PublisherAuth
+    intent: Request an OpenWeb API token
+    question: How do I get a JWT token to call the OpenWeb API?
+  phrasing_ops: 1
   slug: openweb-token-api
 artifact_total: 18
 asyncapis:
@@ -114,7 +210,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/openweb/capabilities/openweb-capability-edges.yml
-  title: ''
+  title: OpenWeb Business Capability Map
   type: CapabilityMap
   url: capabilities/openweb-capability-edges.yml
 - group: agent
@@ -338,7 +434,7 @@ overview: 'OpenWeb publishes 9 API contracts, indexed on the [APIs.io](https://a
 
 
   OpenWeb''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, authentication, and 38 more developer resources.'
-random_paper: 24
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -354,14 +450,14 @@ rules:
   slug: openweb-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 48.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -369,21 +465,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.35
+    base: 48.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.17
+    uncapped: 48.42
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.2
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
-    contract_quality: 60.8
+    contract_quality: 61.1
     developer_ergonomics: 39.5
     discoverability: 78.6
     operational_transparency: 45.2
@@ -393,7 +489,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.8
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -412,9 +508,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -428,7 +524,7 @@ security:
 - kind: domain-security
   name: OpenWeb Domain Security
   slug: openweb-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
   name: OpenWeb Trust Center
   slug: openweb-trust-center

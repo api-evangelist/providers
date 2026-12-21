@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 60.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 3
@@ -59,36 +63,116 @@ apis:
   baseurl_source: declared
   description: The Billing API from Topograph — 1 operation(s) for billing.
   name: Topograph Billing API
+  phrasing_intents:
+  - id: BillingBalanceController_getBalance_v2
+    intent: Check the account credit balance
+    question: How much credit remains on my account?
+  phrasing_ops: 1
   slug: topograph-billing-api
 - baseURL: https://api.topograph.co
   baseurl_source: declared
   description: The Billing Notifications API from Topograph — 3 operation(s) for billing notifications.
   name: Topograph Billing Notifications API
+  phrasing_intents:
+  - id: BillingNotificationsController_getConfig_v2
+    intent: Get the resolved billing notification config
+    question: Which low-balance and high-usage notification tiers are actually turned on for my account?
+  - id: BillingNotificationsController_updateConfig_v2
+    intent: Update the billing notification config
+    question: How do I get low-balance notifications by email when my balance drops below a threshold?
+  - id: BillingNotificationsController_listRecent_v2
+    intent: List recent billing notification events
+    question: What billing notifications have been sent recently?
+  - id: BillingNotificationsController_getWorkspaceOverride_v2
+    intent: Get a workspace's billing notification override
+    question: What high-usage notification settings does a specific workspace override?
+  - id: BillingNotificationsController_upsertWorkspaceOverride_v2
+    intent: Set a workspace's billing notification override
+    question: How do I make one workspace send high-usage notifications by webhook only?
+  - id: BillingNotificationsController_deleteWorkspaceOverride_v2
+    intent: Remove a workspace's billing notification override
+    question: How do I stop a workspace from overriding its high-usage notifications?
+  phrasing_ops: 6
   slug: topograph-billing-notifications-api
 - baseURL: https://api.topograph.co
   baseurl_source: declared
   description: The Data API from Topograph — 3 operation(s) for data.
   name: Topograph Data API
+  phrasing_intents:
+  - id: CompanyController_getCompany_v2
+    intent: Get company data and documents
+    question: How do I get the company registration details and documents for a business?
+  - id: CompanyController_getCompanyRequest_v2
+    intent: Get a company data request result
+    question: How do I fetch the result of a company data request I already submitted?
+  - id: CompanyOnboardingController_getOnboarding_v2
+    intent: Get onboarding data for a company
+    question: What was the deprecated onboarding endpoint for company profiles?
+  phrasing_ops: 3
   slug: topograph-data-api
 - baseURL: https://api.topograph.co
   baseurl_source: declared
   description: The Monitors API from Topograph — 3 operation(s) for monitors.
   name: Topograph Monitors API
+  phrasing_intents:
+  - id: MonitoringController_createMonitor_v2
+    intent: Start monitoring a company
+    question: How do I start monitoring a new company?
+  - id: MonitoringController_listMonitors_v2
+    intent: List monitored companies
+    question: Which companies am I currently monitoring?
+  - id: MonitoringController_getMonitor_v2
+    intent: Get a monitor's details
+    question: What country and metadata does a monitor have?
+  - id: MonitoringController_stopMonitoring_v2
+    intent: Stop monitoring a company
+    question: How do I stop monitoring a company?
+  - id: MonitoringController_getMonitorLogs_v2
+    intent: Get a monitor's change logs
+    question: What changes has a monitor recorded?
+  phrasing_ops: 5
   slug: topograph-monitors-api
 - baseURL: https://api.topograph.co
   baseurl_source: declared
   description: The Pricing API from Topograph — 1 operation(s) for pricing.
   name: Topograph Pricing API
+  phrasing_intents:
+  - id: PricingController_getPricing_v2
+    intent: Get pricing for a country
+    question: How much does it cost to verify people in a given country?
+  phrasing_ops: 1
   slug: topograph-pricing-api
 - baseURL: https://api.topograph.co
   baseurl_source: declared
   description: The Search API from Topograph — 1 operation(s) for search.
   name: Topograph Search API
+  phrasing_intents:
+  - id: SearchController_searchV2_v2
+    intent: Search companies by name or registration number
+    question: How do I find a company in a given country by its legal name?
+  phrasing_ops: 1
   slug: topograph-search-api
 - baseURL: https://api.topograph.co
   baseurl_source: declared
   description: The Workspaces API from Topograph — 3 operation(s) for workspaces.
   name: Topograph Workspaces API
+  phrasing_intents:
+  - id: WorkspaceController_listWorkspaces_v2
+    intent: List workspaces
+    question: Which workspaces exist in my account?
+  - id: WorkspaceController_createWorkspace_v2
+    intent: Create a workspace
+    question: How do I create a new workspace for a client?
+  - id: WorkspaceController_updateWorkspace_v2
+    intent: Update a workspace's legal name
+    question: Can I change the legal name shown on invoices?
+  - id: WorkspaceController_deleteWorkspace_v2
+    intent: Delete a workspace
+    question: How do I delete a workspace?
+  - id: WorkspaceController_getUsageReport_v2
+    intent: Get workspace usage
+    question: How much has each workspace used?
+  phrasing_ops: 5
   slug: topograph-workspaces-api
 arazzos:
 - description: Start monitoring a company, review its change logs, then stop monitoring.
@@ -146,7 +230,7 @@ common:
   type: DataLicense
   url: data-license/topograph-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://topograph.co/.well-known/agent-skills/index.json
 - group: start
@@ -288,12 +372,12 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/topograph/arazzo/topograph-resolve-and-retrieve.yml
-  title: ''
+  title: Resolve a company and retrieve KYB data
   type: Arazzo
   url: arazzo/topograph-resolve-and-retrieve.yml
 - group: design
   href: https://artifacts.apis.io/topograph/arazzo/topograph-monitor-company.yml
-  title: ''
+  title: Monitor a company for register changes
   type: Arazzo
   url: arazzo/topograph-monitor-company.yml
 - group: agent
@@ -330,7 +414,7 @@ overview: 'Topograph publishes 2 API contracts, indexed on the [APIs.io](https:/
 
 
   Topograph''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 33 more developer resources.'
-random_paper: 0
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -351,14 +435,14 @@ scopes:
   summary_line: 7 scopes · authorizationCode/refreshToken
 score:
   band: strong
-  composite: 57.9
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.79
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 33.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -366,25 +450,25 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 53.62
+    base: 53.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.87
+    uncapped: 58.0
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 57.3
+    contract_quality: 57.6
     developer_ergonomics: 52.9
     discoverability: 75.0
     operational_transparency: 35.7
-  previous_composite: 58.1
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -404,9 +488,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

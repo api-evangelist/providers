@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-12-12'
+  score: 42.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 6
@@ -597,7 +601,7 @@ common:
   url: plans/anaconda-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/anaconda/capabilities/anaconda-capability-edges.yml
-  title: ''
+  title: Anaconda Business Capability Map
   type: CapabilityMap
   url: capabilities/anaconda-capability-edges.yml
 - group: agent
@@ -837,7 +841,7 @@ common:
   type: AIPreferences
   url: ai-preferences/anaconda-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/anaconda/anaconda-ai
 created: '2026-08-02'
@@ -874,7 +878,7 @@ plans:
 - name: Anaconda Price Estimates
   plan_count: 0
   slug: anaconda-price-estimates
-random_paper: 9
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -895,14 +899,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials/deviceCode/password/refreshToken
 score:
   band: strong
-  composite: 63.8
+  composite: 63.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.47
+      contribution: 3.48
       facet: regulatory
       mean: 15.1
-      score: 38.2
+      score: 38.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -910,9 +914,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.09
+    base: 61.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.85
+    uncapped: 63.89
   coverage:
     artifact_dirs: 40
     catalog_earned: 54.5
@@ -924,7 +928,7 @@ score:
   facets:
     access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 62.5
+    contract_quality: 62.6
     developer_ergonomics: 73.8
     discoverability: 71.7
     operational_transparency: 33.3
@@ -939,7 +943,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.7
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -955,9 +959,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -971,7 +975,7 @@ security:
 - kind: domain-security
   name: Anaconda Domain Security
   slug: anaconda-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Anaconda Vulnerability Disclosure
   slug: anaconda-vulnerability-disclosure

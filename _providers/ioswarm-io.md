@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-12-12'
+  score: 36.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 1
@@ -107,7 +111,7 @@ artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/ioswarm-io/capabilities/ioswarm-io-capability-edges.yml
-  title: ''
+  title: Swarmio Business Capability Map
   type: CapabilityMap
   url: capabilities/ioswarm-io-capability-edges.yml
 - group: agent
@@ -231,7 +235,7 @@ overview: 'Swarmio publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Swarmio''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 23
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -251,10 +255,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -264,7 +268,7 @@ score:
       weight: 0.1
     base: 31.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.58
+    uncapped: 31.59
   coverage:
     artifact_dirs: 22
     catalog_earned: 59.2
@@ -295,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

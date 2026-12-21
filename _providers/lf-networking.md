@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Programmatic access to LF Networking project resources, APIs, and open networking infrastructure tools.
@@ -80,15 +84,15 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/lf-networking
 - group: docs
-  title: ''
+  title: LF Networking Documentation
   type: Documentation
   url: https://lfnetworking.org/projects/
 - group: build
-  title: ''
+  title: LF Networking GitHub
   type: GitHubOrg
   url: https://github.com/lf-networking
 - group: other
-  title: ''
+  title: LF Networking Projects
   type: Projects
   url: https://lfnetworking.org/projects/
 - group: company
@@ -96,11 +100,11 @@ common:
   type: Blog
   url: https://lfnetworking.org/feed/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.lfnetworking.org/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://lfnetworking.org/.well-known/agent-skills/index.json
 created: '2026-03-16'
@@ -127,25 +131,25 @@ plans:
 - name: LF Networking Plans Pricing
   plan_count: 3
   slug: lf-networking-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: LF Networking Rate Limits
   slug: lf-networking-rate-limits
 score:
   band: minimal
-  composite: 8.9
+  composite: 9.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -3.06
+      contribution: -2.78
       facet: regulatory
       mean: 20.4
-      score: 0.0
+      score: 1.9
       weight: 0.15
     base: 11.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.89
+    uncapped: 9.17
   coverage:
     artifact_dirs: 8
     catalog_earned: 33.0
@@ -153,7 +157,7 @@ score:
     catalog_gap: 82.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.3
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
@@ -161,16 +165,16 @@ score:
     developer_ergonomics: 17.9
     discoverability: 55.4
     operational_transparency: 11.9
-  previous_composite: 7.7
+  previous_composite: 8.9
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

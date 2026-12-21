@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The university's federated login, published as a SAML 2.0 EntityDescriptor at https://idpx.ua.ac.be/idp/shibboleth (HTTP 200, application/xml, 16,305 bytes). Declares four SingleSignOnService bindings
@@ -219,7 +223,7 @@ plans:
 - name: University of Antwerp Plans Pricing
   plan_count: 2
   slug: university-of-antwerp-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 1
   name: University of Antwerp Rate Limits
@@ -243,14 +247,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.03
+      contribution: 0.05
       facet: regulatory
       mean: 18.4
-      score: 18.6
+      score: 18.7
       weight: 0.15
     base: 28.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.32
+    uncapped: 28.34
   coverage:
     artifact_dirs: 25
     catalog_earned: 56.5
@@ -258,7 +262,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 28.8
@@ -274,7 +278,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 28.4
+  previous_composite: 28.3
   provenance:
     conformance: first-party
     contracts:
@@ -287,9 +291,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -304,7 +308,7 @@ security:
 - kind: domain-security
   name: University of Antwerp Domain Security
   slug: university-of-antwerp-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-antwerp
 tags:
 - Education

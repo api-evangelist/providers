@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 2
@@ -645,7 +649,7 @@ common:
   url: https://www.fatzebra.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/fat-zebra/capabilities/fat-zebra-capability-edges.yml
-  title: ''
+  title: Fat Zebra Business Capability Map
   type: CapabilityMap
   url: capabilities/fat-zebra-capability-edges.yml
 - group: other
@@ -741,6 +745,10 @@ common:
   type: PrivacyPolicy
   url: https://www.fatzebra.com/privacy-policy
 - group: build
+  title: ''
+  type: Integrations
+  url: https://www.fatzebra.com/platform/integrations
+- group: build
   href: https://artifacts.apis.io/fat-zebra/packages/fat-zebra-packages.yml
   title: ''
   type: Packages
@@ -830,27 +838,27 @@ common:
   url: asyncapi/fat-zebra-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/fat-zebra/skills/fat-zebra-accept-a-card-payment.md
-  title: ''
+  title: Accept a card payment
   type: AgentSkill
   url: skills/fat-zebra-accept-a-card-payment.md
 - group: agent
   href: https://artifacts.apis.io/fat-zebra/skills/fat-zebra-authorize-and-capture.md
-  title: ''
+  title: Authorize then capture
   type: AgentSkill
   url: skills/fat-zebra-authorize-and-capture.md
 - group: agent
   href: https://artifacts.apis.io/fat-zebra/skills/fat-zebra-tokenize-and-charge.md
-  title: ''
+  title: Tokenize a card and charge it
   type: AgentSkill
   url: skills/fat-zebra-tokenize-and-charge.md
 - group: agent
   href: https://artifacts.apis.io/fat-zebra/skills/fat-zebra-board-a-submerchant.md
-  title: ''
+  title: Board a sub-merchant
   type: AgentSkill
   url: skills/fat-zebra-board-a-submerchant.md
 - group: operate
   href: https://artifacts.apis.io/fat-zebra/changelog/fat-zebra-changelog.yml
-  title: ''
+  title: Fat Zebra changelog (structured)
   type: ChangeLog
   url: changelog/fat-zebra-changelog.yml
 - group: start
@@ -889,7 +897,7 @@ overview: 'Fat Zebra publishes 4 API contracts, indexed on the [APIs.io](https:/
   The Fat Zebra catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fat Zebra''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, pricing, engineering blog, and 43 more developer resources.'
+  Fat Zebra''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, pricing, engineering blog, and 44 more developer resources.'
 plans:
 - name: Fat Zebra Plans Pricing
   plan_count: 7
@@ -897,7 +905,7 @@ plans:
 - name: Fat Zebra Price Estimates
   plan_count: 0
   slug: fat-zebra-price-estimates
-random_paper: 24
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -913,14 +921,14 @@ rules:
   slug: fat-zebra-rules
 score:
   band: exemplar
-  composite: 66.5
+  composite: 66.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.43
+      contribution: 2.61
       facet: regulatory
       mean: 19.5
-      score: 35.7
+      score: 36.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -930,7 +938,7 @@ score:
       weight: 0.1
     base: 64.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.5
+    uncapped: 66.68
   coverage:
     artifact_dirs: 37
     catalog_earned: 59.5
@@ -938,7 +946,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
@@ -953,7 +961,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 66.8
+  previous_composite: 66.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -969,9 +977,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -58,31 +62,145 @@ apis:
   baseurl_source: declared
   description: The OGC API - General API from Regrow — 1 operation(s) for ogc api - general.
   name: Regrow OGC API - General API
+  phrasing_intents:
+  - id: health_check_status_get
+    intent: Check the service health
+    question: Is the Monitor API up and responding?
+  phrasing_ops: 1
   slug: regrow-ag-ogc-api-general-api
 - baseURL: https://api.regrow.ag/monitor-api/
   baseurl_source: declared
   description: The OGC API - Processes API from Regrow — 4 operation(s) for ogc api - processes.
   name: Regrow OGC API - Processes API
+  phrasing_intents:
+  - id: get_job_status_jobs__job_id__get
+    intent: Check the status of a Monitor job
+    question: Has my Monitor job finished yet?
+  - id: get_job_results_jobs__job_id__results_get
+    intent: Download the results of a Monitor job
+    question: Where do I download the field data my Monitor job produced?
+  - id: Monitor_Field_processes_monitor_fields_boundary_id_execution_post
+    intent: Query Monitor data for a field ID
+    question: How do I get Monitor field data for a field I already have an ID for?
+  - id: Monitor_Field_Geojson_processes_monitor_fields_geojson_execution_post
+    intent: Query Monitor data for GeoJSON field boundaries
+    question: How do I get Monitor data for a field drawn as GeoJSON?
+  phrasing_ops: 4
   slug: regrow-ag-ogc-api-processes-api
 - baseURL: https://api.regrow.ag/dndc-scenarios-service
   baseurl_source: contract
   description: 'Explore API allows users to predict or forecast the emissions impact of adopting a regenerative agricultural practice, or *intervention*, for a specific field. Explore uses the DNDC model to simulate '
   name: Regrow V0 Explore API - Intervention API
+  phrasing_intents:
+  - id: upload_field_v0_explore_api_fields_post
+    intent: Model a field's carbon emissions and removals
+    question: How do I estimate carbon removals for a field with a practice change?
+  - id: list_fields_v0_explore_api_fields_get
+    intent: List fields submitted for modeling
+    question: Which fields have I submitted for carbon modeling?
+  - id: get_raw_input_v0_v0_explore_api_fields__field_request_id__get
+    intent: Get a field's submitted input data
+    question: What location and management data did I submit for a field?
+  - id: get_status_v0_explore_api_fields__field_request_id__status_get
+    intent: Check a field modeling request's status
+    question: Has my field modeling run finished yet?
+  - id: get_estimates_v0_explore_api_fields__field_request_id__results_get
+    intent: Get a field's carbon estimates
+    question: What are the estimated emissions and removals for a field?
+  phrasing_ops: 5
   slug: regrow-ag-v0-explore-api-intervention-api
 - baseURL: https://api.regrow.ag/dndc-scenarios-service
   baseurl_source: contract
   description: Measure API is composed of modules. This module is called `Intervention`, and to learn more about the API consult the documentation at https://help.regrow.ag/intervention-module-integration-guide.
   name: Regrow V0 Measure API - Intervention API
+  phrasing_intents:
+  - id: upload_field_v0_api_projects__project_name__fields_post
+    intent: Upload field data for a project
+    question: How do I upload field data so it can be simulated?
+  - id: list_fields_v0_api_projects__project_name__fields_get
+    intent: List the fields in a project
+    question: Which fields have I uploaded to a project?
+  - id: get_raw_input_v0_api_projects__project_name__fields__field_request_id__get
+    intent: Get the raw input of a field
+    question: What original inputs did I send for a field?
+  - id: delete_field_v0_api_projects__project_name__fields__field_request_id__delete
+    intent: Delete a field from a project
+    question: Can I delete a field from a project before finalizing?
+  - id: list_protocols_v0_api_protocols_get
+    intent: List available protocols
+    question: What protocols can I choose from when creating a project?
+  - id: create_project_v0_api_projects_post
+    intent: Create a carbon project
+    question: How do I start a new carbon project?
+  - id: list_projects_v0_api_projects_get
+    intent: List my projects
+    question: Which projects have I created?
+  - id: delete_project_v0_api_projects__project_name__delete
+    intent: Delete a project
+    question: Can I delete a project that hasn't been finalized?
+  phrasing_ops: 11
   slug: regrow-ag-v0-measure-api-intervention-api
 - baseURL: https://api.regrow.ag/dndc-scenarios-service
   baseurl_source: contract
   description: Measure API is composed of modules. This module is called `Inventory`, and to learn more about the API consult the documentation at https://help.regrow.ag/inventory-module-integration-overview.
   name: Regrow V0 Measure API - Inventory API
+  phrasing_intents:
+  - id: upload_field_v0_inventory_projects__project_name__fields_post
+    intent: Add a field to an inventory project
+    question: How do I add a new field to an inventory project?
+  - id: list_fields_v0_inventory_projects__project_name__fields_get
+    intent: List fields in an inventory project
+    question: What fields are in my inventory project?
+  - id: get_field_v0_inventory_projects__project_name__fields__field_request_id__get
+    intent: Get a field in an inventory project
+    question: What inputs were used for one field in my project?
+  - id: delete_field_v0_inventory_projects__project_name__fields__field_request_id__delete
+    intent: Delete a field from an inventory project
+    question: Can I remove a field from a project that hasn't been finalized?
+  - id: create_project_v0_inventory_projects_post
+    intent: Create an inventory project
+    question: How do I start a new carbon inventory project?
+  - id: list_projects_v0_inventory_projects_get
+    intent: List inventory projects
+    question: Which inventory projects do I have?
+  - id: finalize_project_v0_inventory_projects__project_name__finalize_post
+    intent: Finalize an inventory project
+    question: How do I freeze an inventory project so it can't be changed?
+  - id: delete_project_v0_inventory_projects__project_name__delete
+    intent: Delete an inventory project
+    question: Can I delete a finalized inventory project?
+  phrasing_ops: 9
   slug: regrow-ag-v0-measure-api-inventory-api
 - baseURL: https://api.regrow.ag/dndc-scenarios-service
   baseurl_source: contract
   description: Measure API is composed of modules. This module is called `Enteric`, and to learn more about the API consult the documentation at https://help.regrow.ag/.
   name: Regrow V1 Measure API - Enteric API
+  phrasing_intents:
+  - id: upload_rancher_v1_enteric_projects__project_name__ranchers_post
+    intent: Add a rancher to an enteric project
+    question: How do I add a new rancher to an enteric project?
+  - id: list_ranchers_v1_enteric_projects__project_name__ranchers_get
+    intent: List ranchers in an enteric project
+    question: Which ranchers are enrolled in my enteric project?
+  - id: update_rancher_v1_enteric_projects__project_name__ranchers__rancher_id__put
+    intent: Update a rancher in an enteric project
+    question: Can I change the practice change on a rancher in an enteric project?
+  - id: delete_rancher_v1_enteric_projects__project_name__ranchers__rancher_id__delete
+    intent: Delete a rancher from an enteric project
+    question: Can I remove a rancher from an enteric project before finalizing it?
+  - id: get_rancher_v1_enteric_projects__project_name__ranchers__rancher_id__get
+    intent: Get a rancher in an enteric project
+    question: What practice change and cohorts did a specific rancher in my enteric project report?
+  - id: v1_create_project_v1_enteric_projects_post
+    intent: Create an enteric project
+    question: How do I start a new enteric project?
+  - id: v1_list_projects_v1_enteric_projects_get
+    intent: List enteric projects
+    question: Which enteric projects do I have?
+  - id: finalize_project_v1_enteric_projects__project_name__finalize_post
+    intent: Finalize an enteric project
+    question: How do I freeze an enteric project so it can't be changed?
+  phrasing_ops: 10
   slug: regrow-ag-v1-measure-api-enteric-api
 artifact_total: 45
 common:
@@ -98,7 +216,7 @@ common:
   url: integrations/regrow-ag-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/regrow-ag/capabilities/regrow-ag-capability-edges.yml
-  title: ''
+  title: Regrow Business Capability Map
   type: CapabilityMap
   url: capabilities/regrow-ag-capability-edges.yml
 - group: agent
@@ -391,7 +509,7 @@ plans:
 - name: Regrow Plans Pricing
   plan_count: 0
   slug: regrow-ag-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Regrow Rate Limits
@@ -411,14 +529,14 @@ rules:
   slug: regrow-ag-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -426,9 +544,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.2
+    base: 51.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.76
+    uncapped: 52.02
   coverage:
     artifact_dirs: 46
     catalog_earned: 70.8
@@ -436,11 +554,11 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 67.3
+    contract_quality: 67.8
     developer_ergonomics: 41.3
     discoverability: 69.6
     operational_transparency: 45.2
@@ -450,7 +568,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.7
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -466,9 +584,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

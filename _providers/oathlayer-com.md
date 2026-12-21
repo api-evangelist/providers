@@ -10,39 +10,43 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.1
-  scored_at: '2026-12-12'
+  score: 15.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for Oathlayer verification and trust services
@@ -121,7 +125,7 @@ overview: 'Oathlayer is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Oathlayer''s developer surface includes documentation and 8 more developer resources.'
-random_paper: 17
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -141,14 +145,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.44
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 12.2
       weight: 0.15
     base: 18.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.06
+    uncapped: 18.12
   coverage:
     artifact_dirs: 16
     catalog_earned: 39.5
@@ -183,9 +187,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -195,7 +199,7 @@ security:
 - kind: domain-security
   name: Oathlayer Domain Security
   slug: oathlayer-com-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · DMARC
 slug: oathlayer-com
 tags:
 - Artificial Intelligence

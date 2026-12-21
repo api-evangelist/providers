@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - baseURL: https://depot.ciq.com
@@ -247,7 +251,7 @@ finops:
 - has_sources: true
   method: derived
   name: CIQ Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: ciq-finops
   template: false
@@ -277,7 +281,7 @@ plans:
 - name: CIQ Plans Pricing
   plan_count: 18
   slug: ciq-plans-pricing
-random_paper: 9
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -293,18 +297,18 @@ rules:
   slug: ciq-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 47.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 29.8
       weight: 0.15
     base: 45.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.65
+    uncapped: 47.89
   coverage:
     artifact_dirs: 27
     catalog_earned: 71.2
@@ -312,7 +316,7 @@ score:
     catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
     access_clarity: 70.2
     contract_governance: 35.6
@@ -320,7 +324,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 92.9
     operational_transparency: 28.6
-  previous_composite: 46.9
+  previous_composite: 47.7
   provenance:
     conformance: first-party
     contracts:
@@ -334,9 +338,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

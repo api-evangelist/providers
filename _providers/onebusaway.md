@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -90,7 +94,7 @@ common:
   type: IssueTracker
   url: https://github.com/OneBusAway/sdk-config/issues
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/OneBusAway/sdk-config/blob/main/LICENSE
 - group: agent
@@ -141,51 +145,51 @@ common:
   type: GitHubOrganization
   url: https://github.com/OneBusAway
 - group: build
-  title: ''
+  title: Core Application Modules (Java)
   type: GitHubRepository
   url: https://github.com/OneBusAway/onebusaway-application-modules
 - group: build
-  title: ''
+  title: Maglev — Next-Gen OBA REST API Server (Go)
   type: GitHubRepository
   url: https://github.com/OneBusAway/maglev
 - group: build
-  title: ''
+  title: OpenAPI Specification and SDK Config
   type: GitHubRepository
   url: https://github.com/OneBusAway/sdk-config
 - group: build
-  title: ''
+  title: JavaScript / Node.js SDK
   type: GitHubRepository
   url: https://github.com/OneBusAway/js-sdk
 - group: build
-  title: ''
+  title: Python SDK
   type: GitHubRepository
   url: https://github.com/OneBusAway/python-sdk
 - group: build
-  title: ''
+  title: Go SDK
   type: GitHubRepository
   url: https://github.com/OneBusAway/go-sdk
 - group: build
-  title: ''
+  title: Java SDK
   type: GitHubRepository
   url: https://github.com/OneBusAway/java-sdk
 - group: build
-  title: ''
+  title: Kotlin SDK
   type: GitHubRepository
   url: https://github.com/OneBusAway/kotlin-sdk
 - group: build
-  title: ''
+  title: Ruby SDK
   type: GitHubRepository
   url: https://github.com/OneBusAway/ruby-sdk
 - group: build
-  title: ''
+  title: Android App
   type: GitHubRepository
   url: https://github.com/OneBusAway/onebusaway-android
 - group: build
-  title: ''
+  title: iOS App
   type: GitHubRepository
   url: https://github.com/OneBusAway/onebusaway-ios
 - group: build
-  title: ''
+  title: Wayfinder Web App (SvelteKit)
   type: GitHubRepository
   url: https://github.com/OneBusAway/wayfinder
 - group: other
@@ -499,7 +503,7 @@ plans:
 - name: OneBusAway Plans Pricing
   plan_count: 2
   slug: onebusaway-plans-pricing
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -514,23 +518,23 @@ rules:
   slug: onebusaway-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 29.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.14
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: base
       contribution: -3.25
       facet: open_source
       score: 0.0
       weight: 0.1
-    base: 32.51
+    base: 32.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.88
+    uncapped: 29.15
   coverage:
     artifact_dirs: 18
     catalog_earned: 50.3
@@ -538,18 +542,18 @@ score:
     catalog_gap: 64.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 52.0
+    contract_quality: 52.1
     developer_ergonomics: 51.2
     discoverability: 66.1
     operational_transparency: 4.8
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 29.1
+  previous_composite: 28.9
   provenance:
     agentic_access: derived
     contracts:
@@ -562,9 +566,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

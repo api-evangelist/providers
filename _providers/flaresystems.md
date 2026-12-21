@@ -10,55 +10,127 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-12'
+  score: 19.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: AI design and integration studio offering AI automation for construction and trades.
   name: Flare Systems API
   slug: flare-systems-api
-artifact_total: 2
+artifact_total: 4
 common:
+- group: auth
+  href: https://artifacts.apis.io/flaresystems/well-known/flaresystems-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/flaresystems-security.txt
+- group: agent
+  href: https://artifacts.apis.io/flaresystems/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://flare.io/trust
+- group: auth
+  href: https://artifacts.apis.io/flaresystems/security/flaresystems-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/flaresystems-vulnerability-disclosure.yml
+- group: agent
+  href: https://artifacts.apis.io/flaresystems/llms/flaresystems-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/flaresystems-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/flaresystems/well-known/flaresystems-flare-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/flaresystems-flare-security.txt
+- group: agent
+  href: https://artifacts.apis.io/flaresystems/well-known/flaresystems-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/flaresystems-well-known.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.flare.io/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signup.flare.io/demo
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://flare.io/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://flare.io/learn/news
+- group: company
+  title: ''
+  type: Blog
+  url: https://flare.io/learn/resources/blog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.flare.io/
+- group: auth
+  href: https://artifacts.apis.io/flaresystems/security/flaresystems-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/flaresystems-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/flaresystems/security/flaresystems-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/flaresystems-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/flaresystems/hosts/flaresystems-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/flaresystems-hosts.yml
 - group: other
   href: https://artifacts.apis.io/flaresystems/vendors/flaresystems-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/flaresystems-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/flaresystems/security/flaresystems-domain-security.yml
@@ -68,7 +140,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://equityzen.com/company/flaresystems
+  url: https://flare.io
 coverage:
   checked: '2026-12-02'
   detail: Main website renders content via JavaScript, preventing machine-readable extraction of API specifications.
@@ -78,49 +150,47 @@ coverage:
   reason: js-rendered-docs
   state: unreadable
 created: '2026-12-02'
-description: 'Flaresystems is a company surfaced via the API Evangelist harvest backlog (source: secondary-market) and added to the network as a stub for full-pipeline profiling.'
+description: Flare offers identity exposure management and cyber threat intelligence services that help enterprises detect compromised identities across employees, customers, API keys and service accounts. The platform matches leaked credentials and stealer logs to internal identities and can automatically revoke access or reset sessions to prevent account takeover. It also provides dark‑web and forum monitoring, delivering indicators of compromise and attacker techniques to security teams.
+image: https://flare.io/wp-content/uploads/flare-cybersecurity.jpg
 layout: provider
 modified: '2026-12-02'
 name: Flaresystems
 nav: Providers
 network: true
-overview: Flaresystems is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 26
+overview: 'Flaresystems is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Identity Exposure Management, Threat Intelligence, Dark Web Monitoring, API Security, and Enterprise Security.
+
+
+  Flaresystems'' developer surface includes signup flow, engineering blog, documentation, and 16 more developer resources.'
+random_paper: 34
 score:
-  band: minimal
-  composite: 1.3
+  band: emerging
+  composite: 22.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: 1.82
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 27.2
       weight: 0.15
-    base: 3.57
+    base: 20.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.31
+    uncapped: 22.55
   coverage:
     artifact_dirs: 9
-    catalog_earned: 20.0
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 95.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 21.2
   facets:
-    access_clarity: 0.0
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 35.7
-    operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
+    developer_ergonomics: 17.9
+    discoverability: 76.8
+    operational_transparency: 23.8
   previous_composite: 1.3
   provenance:
     mcp: unknown
@@ -130,10 +200,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -143,8 +213,20 @@ security:
   name: Flaresystems Domain Security
   slug: flaresystems-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Flaresystems Vulnerability Disclosure
+  slug: flaresystems-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Flaresystems Trust Center
+  slug: flaresystems-trust-center
+  summary_line: SOC 2
 slug: flaresystems
 tags:
-- Company
-website: https://equityzen.com/company/flaresystems
+- Identity Exposure Management
+- Threat Intelligence
+- Dark Web Monitoring
+- API Security
+- Enterprise Security
+website: https://flare.io
 ---

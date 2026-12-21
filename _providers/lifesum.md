@@ -27,25 +27,34 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-12'
+  score: 3.4
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/lifesum/mcp/lifesum-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/lifesum-mcp.yml
 - group: other
   href: https://artifacts.apis.io/lifesum/hosts/lifesum-hosts.yml
   title: ''
@@ -138,6 +147,10 @@ created: '2026-07-17'
 description: Lifesum is a Stockholm-based digital health company whose consumer mobile application helps people improve their well-being through food logging, calorie and macronutrient tracking, personalized meal plans, recipes, and habit building. Backed by Balderton Capital, the company operates a subscription business-to-consumer product across iOS and Android in a dozen languages. As of this profile Lifesum publishes no public developer program, API documentation, or partner API portal, so this entry is an identity-only company record in the API Evangelist network rather than an API profile.
 image: https://lifesum.com/public/apple-touch-icon.png
 layout: provider
+mcp_servers:
+- description: Remote MCP server at help.lifesum.com.
+  name: Lifesum MCP Server
+  slug: lifesum-mcp-yml
 modified: '2026-07-19'
 name: Lifesum
 nav: Providers
@@ -145,36 +158,36 @@ network: true
 overview: 'Lifesum is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Nutrition, Fitness, and Wellness.
 
 
-  Lifesum''s developer surface includes documentation, support, engineering blog, and 15 more developer resources.'
-random_paper: 1
+  Lifesum''s developer surface includes documentation, support, engineering blog, and 16 more developer resources.'
+random_paper: 37
 score:
   band: emerging
-  composite: 17.8
+  composite: 18.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.87
+      contribution: -0.51
       facet: regulatory
       mean: 12.1
-      score: 6.3
+      score: 8.7
       weight: 0.15
-    base: 18.65
+    base: 18.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.78
+    uncapped: 18.43
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.4
+  delta: 0.6
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.3
-    discoverability: 57.1
+    discoverability: 60.0
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -184,18 +197,18 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 12.4
+  previous_composite: 17.8
   provenance:
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 6.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 8.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

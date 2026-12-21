@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,20 +33,33 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-21'
+  score: 37.0
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: MarketAux Agentic Access
+  operation_count: 10
+  slug: marketaux-agentic-access
+  summary_line: 10 operations
 api_count: 1
 apis:
 - baseURL: https://api.marketaux.com/v1
@@ -63,12 +77,52 @@ apis:
   description: News source metadata usable in news feed filters.
   name: MarketAux Sources API
   slug: marketaux-sources-api
-artifact_total: 14
+artifact_total: 25
 collections:
 - collection_type: open
   name: Marketaux API
   slug: open-marketaux
 common:
+- group: agent
+  href: https://artifacts.apis.io/marketaux/agentic-access/marketaux-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/marketaux-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/marketaux/finops/marketaux-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/marketaux-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/marketaux/plans/marketaux-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/marketaux-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/marketaux/rules/marketaux-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/marketaux-rules.yml
+- group: design
+  href: https://artifacts.apis.io/marketaux/json-ld/marketaux-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/marketaux-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/marketaux/vocabulary/marketaux-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/marketaux-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/marketaux/hosts/marketaux-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/marketaux-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/marketaux/vendors/marketaux-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/marketaux-vendors.yml
 - group: other
   href: https://artifacts.apis.io/marketaux/overlays/marketaux-openapi-overlay.yaml
   title: ''
@@ -168,21 +222,11 @@ common:
   title: ''
   type: Examples
   url: examples/marketaux-examples.yml
-- group: build
-  href: https://artifacts.apis.io/marketaux/packages/marketaux-packages.yml
-  title: ''
-  type: Packages
-  url: packages/marketaux-packages.yml
 - group: agent
   href: https://artifacts.apis.io/marketaux/well-known/marketaux-well-known.yml
   title: ''
   type: WellKnown
   url: well-known/marketaux-well-known.yml
-- group: agent
-  href: https://artifacts.apis.io/marketaux/llms/marketaux-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/marketaux-llms.txt
 - group: agent
   href: https://artifacts.apis.io/marketaux/skills/_index.yml
   title: ''
@@ -233,80 +277,114 @@ finops:
   slug: marketaux-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/marketaux.png
+json_schemas:
+- name: AggregationMeta
+  property_count: 2
+  slug: marketaux-aggregation-meta
+- name: EntityAggregation
+  property_count: 3
+  slug: marketaux-entity-aggregation
+- name: EntitySearchResult
+  property_count: 7
+  slug: marketaux-entity-search-result
+- name: EntityStatsBucket
+  property_count: 2
+  slug: marketaux-entity-stats-bucket
+- name: NewsArticle
+  property_count: 13
+  slug: marketaux-news-article
+- name: NewsSource
+  property_count: 3
+  slug: marketaux-news-source
+- name: PaginationMeta
+  property_count: 4
+  slug: marketaux-pagination-meta
+- name: TrendingEntity
+  property_count: 4
+  slug: marketaux-trending-entity
+jsonld:
+- class_count: 10
+  name: Marketaux Context
+  property_count: 38
+  slug: marketaux-context
 layout: provider
 modified: '2026-07-22'
 name: MarketAux
 nav: Providers
 network: true
-overview: 'MarketAux publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Entities API, News API, and Sources API. Tagged areas include News, Financial News, Stock Market, Sentiment Analysis, and Market Data.
+overview: 'MarketAux publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Entities API, News API, and Sources API. Tagged areas include News, Financial News, Stock Market, Sentiment Analysis, and Market Data.
 
 
-  The MarketAux catalog on APIs.io includes 1 Spectral governance ruleset.
+  The MarketAux catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MarketAux''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, FAQ, and 26 more developer resources.'
+  MarketAux''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, FAQ, and 32 more developer resources.'
 plans:
+- name: MarketAux Plans Pricing
+  plan_count: 5
+  slug: marketaux-plans-pricing
 - name: MarketAux Plans
   plan_count: 10
   slug: marketaux-plans
 - name: MarketAux Price Estimates
   plan_count: 0
   slug: marketaux-price-estimates
-random_paper: 26
+random_paper: 18
 rate_limits:
 - limit_count: 6
   name: MarketAux Rate Limits
   slug: marketaux-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: MarketAux API Rules
-  rule_count: 63
+  rule_count: 64
   severity_counts:
-    error: 58
+    error: 59
     hint: 0
     info: 1
     warn: 4
   slug: marketaux-rules
 score:
   band: developing
-  composite: 43.8
+  composite: 47.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.51
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 24.0
       weight: 0.15
-    base: 43.47
+    base: 47.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.85
+    uncapped: 47.86
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 68.5
+    artifact_dirs: 41
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 83.0
-    contract_governance: 18.2
-    contract_quality: 17.0
-    developer_ergonomics: 47.0
-    discoverability: 73.2
+    contract_governance: 22.0
+    contract_quality: 34.4
+    developer_ergonomics: 45.9
+    discoverability: 66.1
     operational_transparency: 28.6
-  previous_composite: 43.8
+  previous_composite: 47.7
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 3
+      derived: 4
       marker_coverage: 100.0
-      total: 3
+      total: 4
     mcp: derived
     skills: derived
   regulatory:
@@ -314,9 +392,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 24.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -334,11 +412,11 @@ security:
   summary_line: TLSv1.3 · DNSSEC
 skill_count: 3
 skills:
-- name: Build an entity-filtered market news feed
+- name: build-an-entity-filtered-market-news-feed
   slug: marketaux-build-entity-news-feed
-- name: Find trending entities in the news
+- name: find-trending-entities-in-the-news
   slug: marketaux-find-trending-entities
-- name: Monitor entity sentiment over time
+- name: monitor-entity-sentiment-over-time
   slug: marketaux-monitor-entity-sentiment
 slug: marketaux
 tags:

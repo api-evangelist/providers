@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 58.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -65,16 +69,49 @@ apis:
   baseurl_source: declared
   description: The Artifacts API from Antimetal — 1 operation(s) for artifacts.
   name: Antimetal Artifacts API
+  phrasing_intents:
+  - id: batchGetArtifacts
+    intent: Get evidential artifacts by ID
+    question: How do I fetch several evidential artifacts at once?
+  phrasing_ops: 1
   slug: antimetal-artifacts-api
 - baseURL: https://bff.antimetal.com/api/v2
   baseurl_source: declared
   description: The Issues API from Antimetal — 4 operation(s) for issues.
   name: Antimetal Issues API
+  phrasing_intents:
+  - id: createIssue
+    intent: Create an issue and start an investigation
+    question: How do I report a new issue and kick off an automated investigation?
+  - id: listIssues
+    intent: List issues for an organization
+    question: Which issues does my organization have open?
+  - id: getIssueByNumber
+    intent: Look up an issue by number
+    question: What's the status of the issue with a given number?
+  - id: getIssue
+    intent: Get an issue's details by UUID
+    question: What are the full details of a specific issue?
+  - id: updateIssueStatus
+    intent: Change an issue's status
+    question: How do I close or reopen an issue?
+  - id: deleteIssue
+    intent: Delete an issue and its data
+    question: How do I permanently delete an issue?
+  - id: getIssueResults
+    intent: Get an issue's investigation results
+    question: What did the investigation find for a given issue?
+  phrasing_ops: 7
   slug: antimetal-issues-api
 - baseURL: https://bff.antimetal.com/api/v2
   baseurl_source: declared
   description: The Query API from Antimetal — 1 operation(s) for query.
   name: Antimetal Query API
+  phrasing_intents:
+  - id: query
+    intent: Ask Antimetal's AI agent a question
+    question: How do I ask Antimetal's AI agent a question and get a natural language answer?
+  phrasing_ops: 1
   slug: antimetal-query-api
 artifact_total: 20
 collections:
@@ -90,7 +127,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/antimetal/capabilities/antimetal-capability-edges.yml
-  title: ''
+  title: Antimetal Business Capability Map
   type: CapabilityMap
   url: capabilities/antimetal-capability-edges.yml
 - group: other
@@ -307,7 +344,7 @@ overview: 'Antimetal publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   Antimetal''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 36 more developer resources.'
-random_paper: 7
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -328,14 +365,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode/refreshToken
 score:
   band: strong
-  composite: 59.2
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -345,7 +382,7 @@ score:
       weight: 0.1
     base: 55.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.17
+    uncapped: 59.62
   coverage:
     artifact_dirs: 39
     catalog_earned: 41.5
@@ -353,7 +390,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.4
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -361,7 +398,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 40.5
-  previous_composite: 60.4
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -377,9 +414,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

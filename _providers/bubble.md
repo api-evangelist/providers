@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -270,52 +274,52 @@ common:
   url: https://www.postman.com/kinlaneapi/bubble/overview
 - group: design
   href: https://artifacts.apis.io/bubble/arazzo/bubble-bulk-create-then-search-workflow.yml
-  title: ''
+  title: Bubble Bulk Create Then Search
   type: Arazzo
   url: arazzo/bubble-bulk-create-then-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bubble/arazzo/bubble-create-and-get-thing-workflow.yml
-  title: ''
+  title: Bubble Create and Verify a Thing
   type: Arazzo
   url: arazzo/bubble-create-and-get-thing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bubble/arazzo/bubble-create-thing-then-trigger-workflow-workflow.yml
-  title: ''
+  title: Bubble Create a Thing Then Trigger a Backend Workflow
   type: Arazzo
   url: arazzo/bubble-create-thing-then-trigger-workflow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bubble/arazzo/bubble-discover-types-then-search-workflow.yml
-  title: ''
+  title: Bubble Discover Data Types Then Search
   type: Arazzo
   url: arazzo/bubble-discover-types-then-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bubble/arazzo/bubble-get-then-replace-thing-workflow.yml
-  title: ''
+  title: Bubble Get Then Replace a Thing
   type: Arazzo
   url: arazzo/bubble-get-then-replace-thing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bubble/arazzo/bubble-initialize-then-trigger-workflow-workflow.yml
-  title: ''
+  title: Bubble Initialize Then Trigger a Backend Workflow
   type: Arazzo
   url: arazzo/bubble-initialize-then-trigger-workflow-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bubble/arazzo/bubble-search-then-delete-thing-workflow.yml
-  title: ''
+  title: Bubble Search Then Delete a Thing
   type: Arazzo
   url: arazzo/bubble-search-then-delete-thing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bubble/arazzo/bubble-search-then-update-thing-workflow.yml
-  title: ''
+  title: Bubble Search Then Update a Thing
   type: Arazzo
   url: arazzo/bubble-search-then-update-thing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bubble/arazzo/bubble-trigger-workflow-then-log-thing-workflow.yml
-  title: ''
+  title: Bubble Trigger a Workflow Then Log a Thing
   type: Arazzo
   url: arazzo/bubble-trigger-workflow-then-log-thing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bubble/arazzo/bubble-upsert-thing-workflow.yml
-  title: ''
+  title: Bubble Upsert a Thing
   type: Arazzo
   url: arazzo/bubble-upsert-thing-workflow.yml
 - group: docs
@@ -610,7 +614,7 @@ plans:
 - name: Bubble Price Estimates
   plan_count: 0
   slug: bubble-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 12
   name: Bubble Rate Limits
@@ -641,14 +645,14 @@ rules:
   slug: bubble-rules
 score:
   band: strong
-  composite: 60.2
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.98
+      contribution: 1.46
       facet: regulatory
       mean: 15.1
-      score: 21.6
+      score: 24.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -658,7 +662,7 @@ score:
       weight: 0.1
     base: 59.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.22
+    uncapped: 60.7
   coverage:
     artifact_dirs: 38
     catalog_earned: 81.0
@@ -666,7 +670,7 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.2
+  delta: 0.5
   facets:
     access_clarity: 61.7
     contract_governance: 45.5
@@ -674,7 +678,7 @@ score:
     developer_ergonomics: 63.3
     discoverability: 73.2
     operational_transparency: 54.8
-  previous_composite: 55.0
+  previous_composite: 60.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -694,10 +698,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 24.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

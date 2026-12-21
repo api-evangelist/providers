@@ -21,33 +21,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: full
-    consent_identity: false
-    delegated_identity: false
+    consent_identity: signal
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
-    onboarding_descriptor: false
+    model_metadata: na
+    onboarding_descriptor: true
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.1
-  scored_at: '2026-12-12'
+  score: 77.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 153
   human_in_the_loop: 1
@@ -84,6 +88,7 @@ apis:
   slug: nylas-contacts-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Drafts. Compose, update, send and delete drafts, manage attachments, and generate draft bodies and replies with Smart Compose.
   name: Nylas Drafts API
   phrasing_intents:
@@ -137,6 +142,7 @@ apis:
   slug: nylas-events-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Messages. List, search, read, update and delete email messages. Send immediately, schedule a send and cancel a scheduled send, with folders, signatures and attachments alongside.
   name: Nylas Messages API
   phrasing_intents:
@@ -168,6 +174,7 @@ apis:
   slug: nylas-messages-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Threads. List, search, read and update email threads, and manage thread-level folders and state.
   name: Nylas Threads API
   phrasing_intents:
@@ -187,6 +194,7 @@ apis:
   slug: nylas-threads-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Meeting notetaker. Send a notetaker to a Google Meet, Microsoft Teams or Zoom call, then retrieve the recording, transcript, summary and action items. Available grant-scoped, or standalone with no con
   name: Nylas Notetaker API
   phrasing_intents:
@@ -218,6 +226,7 @@ apis:
   slug: nylas-notetaker-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Amazon SNS notification channels allow you to receive Nylas event notifications through Amazon Simple Notification Service (SNS) instead of webhooks. To use Amazon SNS notifications, you need to set u
   name: Nylas Amazon SNS Notifications API
   phrasing_intents:
@@ -262,6 +271,7 @@ apis:
   slug: nylas-app-migration-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 3
   description: 'In the context of the Nylas APIs, an "application" is the object record of your Nylas application. <div id="admonition-info">🔍 <b>The term "application" can refer to any of three concepts</b>: your Ny'
   name: Nylas Applications API
   phrasing_intents:
@@ -391,6 +401,7 @@ apis:
   slug: nylas-calendar-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 0
   description: A configuration is a collection of event settings and preferences. Nylas Scheduler stores Configuration objects in the Scheduler database and loads them as Scheduling Pages in the Scheduler UI. A conf
   name: Nylas Configurations API
   phrasing_intents:
@@ -435,6 +446,7 @@ apis:
   slug: nylas-connector-credentials-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: In Nylas, a connector (formerly called an "integration") stores information that allows your Nylas application to connect to a third party services, such as a provider auth application from Google (GC
   name: Nylas Connectors (Integrations) API
   phrasing_intents:
@@ -470,6 +482,7 @@ apis:
   slug: nylas-data-migration-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: To simplify your experience, the Nylas Email API uses the same commands to manage both folders and labels, and can refer to specific folders using the provider's `folder_id`. The Email API also expose
   name: Nylas Folders API
   phrasing_intents:
@@ -507,16 +520,17 @@ apis:
   - id: delete-group-event
     intent: Delete a group event
     question: How do I cancel and remove a group session entirely?
-  - id: import-group-events
-    intent: Import existing events as group events
-    question: Can I bring existing calendar events into a group events Configuration?
   - id: validate-time-slot
     intent: Check a group event slot is still valid
     question: Is a group event time slot still bookable, or was it changed or filled?
+  - id: postV3SchedulingConfigurationsByConfigurationIdImportGroupEvents
+    intent: Import existing events as group events
+    question: Can I bring existing calendar events into a group events Configuration?
   phrasing_ops: 6
   slug: nylas-group-events-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'The Lists endpoints let you manage typed collections of values (email addresses, domains, or top-level domains) that can be referenced by Rules using the `in_list` condition operator. Lists provide a '
   name: Nylas Lists API
   phrasing_intents:
@@ -570,31 +584,32 @@ apis:
   description: The Manage Domains endpoints let you register, verify, update, and delete email domains for use with [Transactional Send](/docs/v3/getting-started/transactional-send/) and [Nylas Agent Accounts](/docs
   name: Nylas Manage Domains API
   phrasing_intents:
-  - id: create-domain
+  - id: postV3AdminDomains
     intent: Register a new sending email domain
     question: How do I register a domain so I can send transactional email from it?
-  - id: list-domains
+  - id: getV3AdminDomains
     intent: List my organization's email domains
     question: Which email domains are registered for my organization?
-  - id: get-domain
+  - id: getV3AdminDomainsByDomainId
     intent: Retrieve one registered domain
     question: Can I look up a single registered domain by its ID?
-  - id: update-domain
+  - id: putV3AdminDomainsByDomainId
     intent: Rename a registered domain
     question: Can I change the label of a domain I already registered?
-  - id: delete-domain
+  - id: deleteV3AdminDomainsByDomainId
     intent: Delete a registered email domain
     question: How do I remove an email domain from my organization?
-  - id: get-domain-info
+  - id: postV3AdminDomainsByDomainIdInfo
     intent: Get the DNS records a domain needs
     question: Which DNS records do I need to add at my DNS host to verify a domain?
-  - id: verify-domain
+  - id: postV3AdminDomainsByDomainIdVerify
     intent: Run a DNS verification check on a domain
     question: I've added the DNS records, how do I trigger verification of my domain?
   phrasing_ops: 7
   slug: nylas-manage-domains-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Grants are the main objects that power Nylas, because they _grant_ your Nylas application specific scopes of access (for example, permission to read email messages) to the user's resources and data on
   name: Nylas Manage Grants API
   phrasing_intents:
@@ -620,6 +635,7 @@ apis:
   slug: nylas-manage-grants-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Policies endpoints let you define the operational configuration for Nylas Agent Accounts, including message limits, attachment constraints, spam detection settings, and linked rules for inbound me
   name: Nylas Policies API
   phrasing_intents:
@@ -642,6 +658,7 @@ apis:
   slug: nylas-policies-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Nylas offers two ways to get notifications of what's happening on the provider. You can either subscribe to webhook notifications, or you can set up a notification channel. Nylas offers Pub/Sub and Am
   name: Nylas Pub/Sub Notifications API
   phrasing_intents:
@@ -677,6 +694,7 @@ apis:
   slug: nylas-room-resources-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Rules endpoints let you define automated filtering and routing logic for Nylas Agent Accounts. Each rule specifies a `trigger` (`inbound` or `outbound`), matching conditions, and actions to perfor
   name: Nylas Rules API
   phrasing_intents:
@@ -715,6 +733,7 @@ apis:
   slug: nylas-sessions-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Nylas Signatures API lets you create and store HTML email signatures on Nylas, and reference them by ID when sending messages or creating drafts. Nylas appends the signature to the end of the emai
   name: Nylas Signatures API
   phrasing_intents:
@@ -750,6 +769,7 @@ apis:
   slug: nylas-smart-compose-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Nylas Notetaker is a real-time meeting bot that you can invite to your online meetings. It records and transcribes your discussion, and delivers results to you using the Nylas API and webhook notifica
   name: Nylas Standalone Notetaker API
   phrasing_intents:
@@ -801,6 +821,7 @@ apis:
   slug: nylas-v2-redirects-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Your application receives information about changes to user accounts and data through Nylas webhooks. <div id="admonition-info"> 🔍 <b>The term "webhook" can refer to any of three component parts</b>: '
   name: Nylas Webhook Notifications API
   phrasing_intents:
@@ -832,6 +853,7 @@ apis:
   slug: nylas-webhook-notifications-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 2
   description: 'Workspaces group and organize grants in a Nylas application by a common attribute, such as the email address domain (for example, `nylas.com`). ## Assign grants to workspaces Nylas offers two endpoint'
   name: Nylas Workspaces API
   phrasing_intents:
@@ -860,6 +882,7 @@ apis:
   slug: nylas-workspaces-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Application-level templates let you create reusable messages with dynamic content. Each template is linked to the Nylas application associated with the API key specified in a [Create Template request]
   name: Nylas Application-level templates API
   phrasing_intents:
@@ -888,6 +911,7 @@ apis:
   slug: nylas-application-level-templates-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Application-level workflows automatically send messages to certain users when a defined event is triggered. For example, if you want to send a confirmation message when a user schedules a booking, you
   name: Nylas Application-level workflows API
   phrasing_intents:
@@ -910,6 +934,7 @@ apis:
   slug: nylas-application-level-workflows-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Grant-level templates let you create reusable messages with dynamic content. Each template is linked to the grant specified in a [Create Template request](/docs/reference/api/grant-level-templates/cre
   name: Nylas Grant-level templates API
   phrasing_intents:
@@ -938,6 +963,7 @@ apis:
   slug: nylas-grant-level-templates-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Grant-level workflows automatically send messages to certain users when a defined event is triggered. For example, if you want to send a confirmation message when a user schedules a booking, you can c
   name: Nylas Grant-level workflows API
   phrasing_intents:
@@ -1004,6 +1030,7 @@ apis:
   slug: nylas-iam-principals-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Notetaker Configurations let you manage reusable settings for Notetaker bots. Configurations form a hierarchy — application, workspace, calendar, recurring event, and per-notetaker — where each level '
   name: Nylas Notetaker Configurations API
   phrasing_intents:
@@ -1026,36 +1053,23 @@ apis:
   slug: nylas-notetaker-configurations-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
-  description: The Templates and Workflows API from Nylas, for templates and workflows.
-  name: Nylas Templates and Workflows API
-  phrasing_intents:
-  - id: list-app-level-templates
-    intent: List application-level templates
-    question: Which app-level templates are available to my app?
-  - id: create-app-level-template
-    intent: Create an application-level template
-    question: How do I create a template my app can use?
-  - id: get-app-level-template
-    intent: Get an application-level template
-    question: What subject and body does an app-level template have?
-  - id: update-app-level-template
-    intent: Update an application-level template
-    question: Can I change the subject of an app-level template?
-  - id: delete-app-level-template
-    intent: Delete an application-level template
-    question: How do I delete an app-level template?
-  - id: render-template-html
-    intent: Render template HTML with variables
-    question: How do I preview template HTML with my own variables?
-  - id: render-app-level-template
-    intent: Render an app-level template with variables
-    question: How do I fill in the variables of a saved application template?
-  - id: get-grant-level-templates
-    intent: List a user's grant-level templates
-    question: Which templates does a particular user have?
-  phrasing_ops: 24
-  slug: nylas-templates-and-workflows-api
-artifact_total: 164
+  conformant_ops: 0
+  description: The Send alerts endpoints let you know when your [Transactional send](/docs/v3/getting-started/transactional-send/) or [Agent Account](/docs/v3/agent-accounts/) sending needs attention. Alerts cover t
+  name: Nylas Send alerts API
+  slug: nylas-send-alerts-api
+- baseURL: https://api.us.nylas.com
+  baseurl_source: declared
+  conformant_ops: 3
+  description: 'The Send events endpoints show what happened to every message you send through [Transactional send](/docs/v3/getting-started/transactional-send/) and [Agent Accounts](/docs/v3/agent-accounts/): accept'
+  name: Nylas Send events API
+  slug: nylas-send-events-api
+- baseURL: https://api.us.nylas.com
+  baseurl_source: declared
+  conformant_ops: 3
+  description: 'The Tracking events endpoints show how recipients engage with your [Transactional send](/docs/v3/getting-started/transactional-send/) and [Agent Account](/docs/v3/agent-accounts/) messages: every open'
+  name: Nylas Tracking events API
+  slug: nylas-tracking-events-api
+artifact_total: 176
 asyncapis:
 - description: 'Change notifications Nylas pushes for grants, messages, message tracking, folders, calendars, events, contacts, Scheduler bookings, Notetaker, ExtractAI, Transactional Email and Agent Accounts. Every '
   name: Nylas Notifications
@@ -1200,12 +1214,12 @@ common:
   url: openapi/_original/nylas-api-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/nylas/asyncapi/nylas-notifications-asyncapi.yml
-  title: ''
+  title: Nylas Notifications (AsyncAPI, authored by Nylas)
   type: AsyncAPI
   url: asyncapi/nylas-notifications-asyncapi.yml
 - group: docs
   href: https://artifacts.apis.io/nylas/json-schema/nylas-notification-envelope.schema.json
-  title: ''
+  title: Nylas Notification Envelope (one schema per trigger alongside it in json-schema/)
   type: JSONSchema
   url: json-schema/nylas-notification-envelope.schema.json
 - group: design
@@ -1220,7 +1234,7 @@ common:
   url: rules/nylas-rules.yml
 - group: other
   href: https://artifacts.apis.io/nylas/capabilities/nylas-capability-edges.yml
-  title: ''
+  title: Nylas Business Capability Map
   type: CapabilityMap
   url: capabilities/nylas-capability-edges.yml
 - group: agent
@@ -1297,11 +1311,11 @@ common:
   type: APIReference
   url: https://developer.nylas.com/docs/reference/api/
 - group: docs
-  title: ''
+  title: Notifications reference
   type: APIReference
   url: https://developer.nylas.com/docs/reference/notifications/
 - group: docs
-  title: ''
+  title: UI components reference
   type: APIReference
   url: https://developer.nylas.com/docs/reference/ui/
 - group: start
@@ -1309,19 +1323,19 @@ common:
   type: GettingStarted
   url: https://developer.nylas.com/docs/v3/getting-started/
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://github.com/nylas/nylas-nodejs
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/nylas/nylas-python
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/nylas/nylas-ruby
 - group: build
-  title: ''
+  title: Java/Kotlin SDK
   type: SDKs
   url: https://github.com/nylas/nylas-java
 - group: build
@@ -1425,12 +1439,12 @@ common:
   type: Signup
   url: https://dashboard-v3.nylas.com/register
 - group: agent
-  title: ''
+  title: Nylas MCP Server
   type: MCPServer
   url: https://mcp.us.nylas.com
 - group: agent
   href: https://artifacts.apis.io/nylas/mcp/nylas-mcp.yml
-  title: ''
+  title: Nylas MCP Server manifest
   type: MCPServer
   url: mcp/nylas-mcp.yml
 - group: design
@@ -1501,17 +1515,36 @@ common:
   type: DataLicense
   url: data-license/nylas-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nylas/skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://nylas.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.nylas.com/.well-known/agent-skills/index.json
+- group: start
+  href: https://artifacts.apis.io/nylas/well-known/nylas-api-onboarding.json
+  title: API Onboarding Descriptor (derived from a recorded agent onboarding, 2026-12-19)
+  type: APIOnboarding
+  url: well-known/nylas-api-onboarding.json
+- group: auth
+  title: Operation Certification (live-call conformance, 26 operations, 2026-12-19)
+  type: Certification
+  url: https://artifacts.apis.io/nylas/certification/status.yml
+- group: design
+  href: https://artifacts.apis.io/nylas/json-ld/nylas-agent-onboarding-howto.jsonld
+  title: 'HowTo: onboard an AI agent with Nylas'
+  type: JSONLD
+  url: json-ld/nylas-agent-onboarding-howto.jsonld
+- group: design
+  href: https://artifacts.apis.io/nylas/json-ld/nylas-agent-onboarding-faq.jsonld
+  title: 'FAQ: agent onboarding with Nylas'
+  type: JSONLD
+  url: json-ld/nylas-agent-onboarding-faq.jsonld
 created: '2025-02-06'
 description: Nylas provides a unified SaaS platform that enables applications to integrate email, calendar, contacts, scheduling, and meeting notetaking across major providers such as Google, Microsoft, iCloud, Yahoo, and generic IMAP services. The API suite includes REST endpoints for messaging, calendar events, contact management, authentication flows, and administrative controls, supporting both standard OAuth and Nylas‑Connect mechanisms. It also offers SDKs for multiple languages, a CLI, and a hosted MCP server for autonomous agent accounts, facilitating AI‑driven interactions without direct OAuth handling. Official SDKs cover Node.js, Python, Ruby and Kotlin/Java, alongside a CLI, a hosted MCP server, and Agent Accounts that provision a Nylas-hosted mailbox and calendar for autonomous agents without requiring an OAuth flow.
 finops:
@@ -1804,6 +1837,14 @@ json_schemas:
   property_count: 10
   slug: nylas-workspace-object
 jsonld:
+- class_count: 0
+  name: Nylas Agent Onboarding Faq Context
+  property_count: 0
+  slug: nylas-agent-onboarding-faq
+- class_count: 0
+  name: Nylas Agent Onboarding Howto Context
+  property_count: 0
+  slug: nylas-agent-onboarding-howto
 - class_count: 6
   name: Nylas Context
   property_count: 16
@@ -1817,18 +1858,18 @@ modified: '2026-04-28'
 name: Nylas
 nav: Providers
 network: true
-overview: 'Nylas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Contacts API, Drafts API, Events API, and 41 more. Tagged areas include Calendar, Communications, Contacts, Email, and Messaging.
+overview: 'Nylas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Contacts API, Drafts API, Events API, and 43 more. Tagged areas include Calendar, Communications, Contacts, Email, and Messaging.
 
 
-  The Nylas catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Nylas catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 3 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  Nylas'' developer surface includes CLI, changelog, authentication, documentation, engineering blog, API reference, getting-started guide, and 86 more developer resources.'
+  Nylas'' developer surface includes CLI, changelog, authentication, documentation, engineering blog, API reference, getting-started guide, and 90 more developer resources.'
 plans:
 - name: Nylas Plans Pricing
   plan_count: 5
   slug: nylas-plans-pricing
-random_paper: 19
+random_paper: 31
 rate_limits:
 - limit_count: 10
   name: Nylas Rate Limits
@@ -1848,14 +1889,14 @@ rules:
   slug: nylas-rules
 score:
   band: exemplar
-  composite: 94.8
+  composite: 94.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 6.86
+      contribution: 6.84
       facet: regulatory
       mean: 15.1
-      score: 60.8
+      score: 60.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1863,9 +1904,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 86.47
+    base: 86.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 94.84
+    uncapped: 94.9
   coverage:
     artifact_dirs: 48
     catalog_earned: 90.6
@@ -1873,11 +1914,11 @@ score:
     catalog_gap: 24.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 97.4
     contract_governance: 45.5
-    contract_quality: 89.4
+    contract_quality: 89.7
     developer_ergonomics: 94.8
     discoverability: 88.3
     operational_transparency: 87.6
@@ -1894,7 +1935,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
-      total: 44
+      total: 46
     mcp: first-party
     skills: derived
   regulatory:
@@ -1906,9 +1947,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 60.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 60.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1931,12 +1972,16 @@ security:
   name: Nylas Trust Center
   slug: nylas-trust-center
   summary_line: SOC 2, HIPAA, GDPR
-skill_count: 3
+skill_count: 5
 skills:
 - name: nylas-bookings-create-and-confirm
   slug: nylas-bookings-create-and-confirm
+- name: nylas-connect-mailbox
+  slug: nylas-connect-mailbox
 - name: nylas-events-management
   slug: nylas-events-management
+- name: nylas-read-inbox
+  slug: nylas-read-inbox
 - name: send-message
   slug: nylas-send_message
 slug: nylas
@@ -1948,5 +1993,18 @@ tags:
 - Messaging
 - Scheduling
 - Notetaker
+use_cases:
+- description: Give an agent a mailbox it can read and send from -- list and open messages and threads, send replies, and confirm delivery -- through one API across Gmail, Microsoft and IMAP.
+  name: Email for AI agents
+- description: Read, search and organise mail from Google, Microsoft, iCloud, Yahoo and any IMAP server with one set of messages, threads, folders and drafts endpoints.
+  name: Unified inbox across providers
+- description: Send as the connected user, so replies land in their real inbox and sent mail appears in their Sent folder.
+  name: Send email from a user's own address
+- description: Read calendars and free/busy, create and update events, and run booking pages for meetings across providers.
+  name: Scheduling and availability
+- description: Send a notetaker to video meetings to record, transcribe and summarise them.
+  name: Meeting notes and transcripts
+- description: Read and manage contacts and contact groups from a user's connected account.
+  name: Contact sync
 website: https://www.nylas.com/
 ---

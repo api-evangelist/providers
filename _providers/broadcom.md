@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
-    onboarding_descriptor: true
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-12-12'
+  score: 18.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
@@ -241,11 +245,6 @@ common:
   title: ''
   type: Packages
   url: packages/broadcom-packages.yml
-- group: auth
-  href: https://artifacts.apis.io/broadcom/well-known/broadcom-apis-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/broadcom-apis-security.txt
 - group: build
   href: https://artifacts.apis.io/broadcom/integrations/broadcom-integration-edges.yml
   title: ''
@@ -385,7 +384,7 @@ common:
   url: https://broadcom.com
 - group: other
   href: https://artifacts.apis.io/broadcom/capabilities/broadcom-capability-edges.yml
-  title: ''
+  title: Broadcom Business Capability Map
   type: CapabilityMap
   url: capabilities/broadcom-capability-edges.yml
 - group: agent
@@ -412,27 +411,27 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/broadcom
 - group: other
-  title: ''
+  title: AppNeta
   type: Subsidiary
   url: https://apis.io/providers/appneta/
 - group: other
-  title: ''
+  title: Brocade
   type: Subsidiary
   url: https://apis.io/providers/brocade/
 - group: other
-  title: ''
+  title: CA Technologies (Broadcom)
   type: Subsidiary
   url: https://apis.io/providers/ca/
 - group: other
-  title: ''
+  title: Newport Communications
   type: Subsidiary
   url: https://apis.io/providers/newport-communications/
 - group: other
-  title: ''
+  title: Symantec
   type: Subsidiary
   url: https://apis.io/providers/symantec/
 - group: other
-  title: ''
+  title: VMware
   type: Subsidiary
   url: https://apis.io/providers/vmware/
 - group: commercial
@@ -456,7 +455,7 @@ common:
   type: DataLicense
   url: data-license/broadcom-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/broadcom/acme-upgrade-skills
 created: '2025-01-14'
@@ -508,7 +507,7 @@ overview: 'Broadcom publishes 3 API contracts, indexed on the [APIs.io](https://
   The Broadcom catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Broadcom''s developer surface includes support, signup flow, getting-started guide, documentation, API reference, authentication, and 45 more developer resources.'
+  Broadcom''s developer surface includes support, signup flow, getting-started guide, documentation, API reference, authentication, and 44 more developer resources.'
 plans:
 - name: Broadcom Plans Pricing
   plan_count: 1
@@ -529,7 +528,7 @@ press:
 - date: ''
   title: News Releases - Broadcom News and Stories
   url: https://news.broadcom.com/releases
-random_paper: 27
+random_paper: 39
 rate_limits:
 - limit_count: 3
   name: Broadcom Rate Limits
@@ -560,14 +559,14 @@ rules:
   slug: broadcom-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -577,15 +576,15 @@ score:
       weight: 0.1
     base: 56.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.3
+    uncapped: 57.6
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 70.8
     catalog_earned_first_party: 0.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
@@ -593,7 +592,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 80.4
     operational_transparency: 42.9
-  previous_composite: 57.6
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -609,9 +608,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

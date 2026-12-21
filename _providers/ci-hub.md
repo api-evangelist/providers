@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 51.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The other direction of the CI HUB platform. A DAM, MAM, PIM, CMS, stock or cloud-storage vendor writes an integration that translates its own proprietary API into CI HUB's handler format using defineI
@@ -320,14 +324,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 66.5
+  composite: 66.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -335,9 +339,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.17
+    base: 65.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.46
+    uncapped: 66.59
   coverage:
     artifact_dirs: 37
     catalog_earned: 64.5
@@ -349,7 +353,7 @@ score:
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 68.0
+    contract_quality: 68.1
     developer_ergonomics: 80.8
     discoverability: 75.0
     operational_transparency: 38.1
@@ -361,7 +365,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 66.4
+  previous_composite: 66.5
   provenance:
     conformance: first-party
     contracts:
@@ -376,9 +380,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

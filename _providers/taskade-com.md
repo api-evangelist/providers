@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -33,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.8
-  scored_at: '2026-12-12'
+  score: 57.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -56,54 +61,64 @@ agentic_access:
   operation_count: 64
   slug: taskade-com-agentic-access
   summary_line: 64 operations · 35 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://www.taskade.com/api/v1
   baseurl_source: declared
-  description: The Agent API from Taskade — 10 operation(s) for agent.
+  description: The Agent resources of the Taskade REST API v1, authenticated with a personal access token or OAuth 2.0.
   name: Taskade Agent API
   slug: taskade-com-agent-api
 - baseURL: https://www.taskade.com/api/v1
   baseurl_source: declared
-  description: The Bundle API from Taskade — 4 operation(s) for bundle.
+  description: The Bundle resources of the Taskade REST API v1, authenticated with a personal access token or OAuth 2.0.
   name: Taskade Bundle API
   slug: taskade-com-bundle-api
 - baseURL: https://www.taskade.com/api/v1
   baseurl_source: declared
-  description: The Folder API from Taskade — 5 operation(s) for folder.
+  description: The Folder resources of the Taskade REST API v1, authenticated with a personal access token or OAuth 2.0.
   name: Taskade Folder API
   slug: taskade-com-folder-api
 - baseURL: https://www.taskade.com/api/v1
   baseurl_source: declared
-  description: The Me API from Taskade — 1 operation(s) for me.
+  description: The Me resources of the Taskade REST API v1, authenticated with a personal access token or OAuth 2.0.
   name: Taskade Me API
   slug: taskade-com-me-api
 - baseURL: https://www.taskade.com/api/v1
   baseurl_source: declared
-  description: The Media API from Taskade — 4 operation(s) for media.
+  description: The Media resources of the Taskade REST API v1, authenticated with a personal access token or OAuth 2.0.
   name: Taskade Media API
   slug: taskade-com-media-api
 - baseURL: https://www.taskade.com/api/v1
   baseurl_source: declared
-  description: The Project API from Taskade — 11 operation(s) for project.
+  description: The Project resources of the Taskade REST API v1, authenticated with a personal access token or OAuth 2.0.
   name: Taskade Project API
   slug: taskade-com-project-api
 - baseURL: https://www.taskade.com/api/v1
   baseurl_source: declared
-  description: The Task API from Taskade — 11 operation(s) for task.
+  description: The Task resources of the Taskade REST API v1, authenticated with a personal access token or OAuth 2.0.
   name: Taskade Task API
   slug: taskade-com-task-api
 - baseURL: https://www.taskade.com/api/v1
   baseurl_source: declared
-  description: The Workspace API from Taskade — 3 operation(s) for workspace.
+  description: The Workspace resources of the Taskade REST API v1, authenticated with a personal access token or OAuth 2.0.
   name: Taskade Workspace API
   slug: taskade-com-workspace-api
-artifact_total: 30
+- baseURL: https://www.taskade.com/api/v2
+  baseurl_source: declared
+  description: 'RPC-style Taskade Action API (v2, Beta): POST operations such as listSpaces and promptAgent returning an ok-discriminated envelope, adding agent capabilities and task writes beside REST v1. Authentica'
+  name: Taskade Action API (v2, Beta)
+  slug: taskade-com-action-api
+artifact_total: 33
 asyncapis:
 - description: ''
   name: Taskade Com Webhooks
   slug: taskade-com-webhooks
 common:
+- group: operate
+  href: https://artifacts.apis.io/taskade-com/rate-limits/taskade-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/taskade-com-rate-limits.yml
 - group: agent
   href: https://artifacts.apis.io/taskade-com/mcp/taskade-com-mcp.yml
   title: ''
@@ -116,7 +131,7 @@ common:
   url: integrations/taskade-com-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/taskade-com/capabilities/taskade-com-capability-edges.yml
-  title: ''
+  title: Taskade Business Capability Map
   type: CapabilityMap
   url: capabilities/taskade-com-capability-edges.yml
 - group: agent
@@ -312,9 +327,21 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://taskade.com/
+  url: https://www.taskade.com
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://www.taskade.com/.well-known/api-catalog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.taskade.com/docs/rest
+- group: docs
+  title: ''
+  type: MCPDocumentation
+  url: https://www.taskade.com/docs/mcp
 created: '2026-11-25'
-description: Taskade is an AI‑powered operating system that lets teams build apps, agents, and automated workflows in a collaborative workspace. It offers AI agents, customizable automations, project templates, and integrations with over 100 apps, targeting remote work, knowledge management, and productivity. The platform provides a low‑code environment for creating AI‑driven applications without extensive coding, supporting both individual and enterprise users.
+description: Taskade is an AI workspace for projects, tasks, AI agents and automations, and an AI app builder (Taskade Genesis) that turns plain language into hosted apps. Developers reach it through the REST API v1 (OpenAPI 3.0.3), the beta Action API v2, and a hosted MCP server at https://www.taskade.com/mcp with a local stdio package; the REST API takes a personal access token or OAuth 2.0.
 image: https://www.taskade.com/static_images/taskade-genesis-mascot-2026.png
 json_schemas:
 - name: BundleInstallation
@@ -335,6 +362,9 @@ json_schemas:
 - name: Project
   property_count: 2
   slug: taskade-com-project
+- name: ProjectTemplate
+  property_count: 2
+  slug: taskade-com-project-template
 - name: SpaceAgent
   property_count: 4
   slug: taskade-com-space-agent
@@ -345,37 +375,41 @@ jsonld:
   slug: taskade-com-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at www.taskade.com.
+- description: Remote MCP server at www.taskade.com requiring OAuth.
   name: Taskade MCP Server
   slug: taskade-com-mcp-yml
-modified: '2026-11-25'
+modified: '2026-12-19'
 name: Taskade
 nav: Providers
 network: true
-overview: 'Taskade publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agent API, Bundle API, Folder API, and 5 more. Tagged areas include Collaboration, Artificial Intelligence, Productivity, Remote Work, and Low-Code.
+overview: 'Taskade publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agent API, Bundle API, Folder API, and 6 more. Tagged areas include Collaboration, Artificial Intelligence, Productivity, Remote Work, and Low-Code.
 
 
   The Taskade catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Taskade''s developer surface includes CLI, changelog, authentication, support, pricing, engineering blog, getting-started guide, and 38 more developer resources.'
+  Taskade''s developer surface includes CLI, changelog, authentication, support, pricing, engineering blog, getting-started guide, and 42 more developer resources.'
 plans:
 - name: Taskade Plans Pricing
   plan_count: 5
   slug: taskade-com-plans-pricing
-random_paper: 5
+random_paper: 17
+rate_limits:
+- limit_count: 2
+  name: Taskade Rate Limits
+  slug: taskade-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: Taskade API Rules
-  rule_count: 61
+  rule_count: 65
   severity_counts:
-    error: 52
+    error: 55
     hint: 0
     info: 1
-    warn: 8
+    warn: 9
   slug: taskade-com-rules
 scopes:
 - name: Taskade Scopes
@@ -384,68 +418,72 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 66.7
+  composite: 73.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 44.8
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 22.2
       weight: 0.1
-    base: 63.41
+    base: 67.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.71
+    uncapped: 73.5
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 74.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    artifact_dirs: 31
+    catalog_earned: 85.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 6.8
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
-    contract_quality: 68.9
-    developer_ergonomics: 62.1
-    discoverability: 93.3
-    operational_transparency: 40.5
+    contract_quality: 67.9
+    developer_ergonomics: 69.1
+    discoverability: 98.3
+    operational_transparency: 59.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.8
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 100.0
+      callable: 90.0
       derived: 0
       marker_coverage: 0.0
-      total: 8
-    mcp: derived
+      total: 10
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 22.2
 security:
 - kind: authentication
   name: Taskade Authentication
@@ -462,7 +500,7 @@ security:
 - kind: trust-center
   name: Taskade Trust Center
   slug: taskade-com-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
+  summary_line: SOC 2, PCI DSS, GDPR
 skill_count: 4
 skills:
 - name: taskade-com-bundle-migration
@@ -480,5 +518,5 @@ tags:
 - Productivity
 - Remote Work
 - Low-Code
-website: https://taskade.com/
+website: https://www.taskade.com
 ---

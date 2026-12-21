@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: Matrix Partners
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 25
 slug: matrix-partners
 tags:
 - Venture Capital

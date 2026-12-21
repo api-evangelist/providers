@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -67,83 +71,267 @@ apis:
   baseurl_source: declared
   description: The Search API from Azure Maps — 2 operation(s) for search.
   name: Azure Maps Search API
+  phrasing_intents:
+  - id: Search_GetPolygon
+    intent: Get the polygon outline of a place
+    question: Can I get the boundary outline of a city or country as a polygon?
+  phrasing_ops: 1
   slug: microsoft-azure-maps-search-api
 - baseURL: https://atlas.microsoft.com
   baseurl_source: declared
   description: The Geocode API from Azure Maps — 1 operation(s) for geocode.
   name: Azure Maps Geocode API
+  phrasing_intents:
+  - id: Search_GetGeocoding
+    intent: Geocode an address to coordinates
+    question: How do I turn a street address into latitude and longitude?
+  phrasing_ops: 1
   slug: microsoft-azure-maps-geocode-api
 - baseURL: https://atlas.microsoft.com
   baseurl_source: declared
   description: The Geocode:autocomplete API from Azure Maps — 1 operation(s) for geocode:autocomplete.
   name: Azure Maps Geocode:autocomplete API
+  phrasing_intents:
+  - id: Search_GetGeocodeAutocomplete
+    intent: Autocomplete a place name
+    question: How do I suggest full place names as a user types a partial address?
+  phrasing_ops: 1
   slug: microsoft-azure-maps-geocode-autocomplete-api
 - baseURL: https://atlas.microsoft.com
   baseurl_source: declared
   description: The Geocode:batch API from Azure Maps — 1 operation(s) for geocode:batch.
   name: Azure Maps Geocode:batch API
+  phrasing_intents:
+  - id: Search_GetGeocodingBatch
+    intent: Geocode a batch of addresses
+    question: How do I geocode a list of addresses in one request?
+  phrasing_ops: 1
   slug: microsoft-azure-maps-geocode-batch-api
 - baseURL: https://atlas.microsoft.com
   baseurl_source: declared
   description: The Geolocation API from Azure Maps — 1 operation(s) for geolocation.
   name: Azure Maps Geolocation API
+  phrasing_intents:
+  - id: Geolocation_GetIPToLocation
+    intent: Get ISO country code for an IP address
+    question: Which country is an incoming IP address from?
+  phrasing_ops: 1
   slug: microsoft-azure-maps-geolocation-api
 - baseURL: https://atlas.microsoft.com
   baseurl_source: declared
   description: The Map API from Azure Maps — 9 operation(s) for map.
   name: Azure Maps Map API
+  phrasing_intents:
+  - id: Render_GetMapAttribution
+    intent: Get map copyright attribution for a tileset
+    question: How do I get the copyright attribution text for a tileset at a given zoom and bounds?
+  - id: Render_GetCopyrightFromBoundingBox
+    intent: Get map copyright for a bounding box
+    question: What map copyright applies to a given bounding box?
+  - id: Render_GetCopyrightCaption
+    intent: Get a caption to display on a map tile
+    question: How do I get the text to display as a caption on a map tile?
+  - id: Render_GetCopyrightForTile
+    intent: Get map copyright for a tile
+    question: How do I get the copyright for a single map tile at a zoom level and tile coordinates?
+  - id: Render_GetCopyrightForWorld
+    intent: Get world-level map copyright
+    question: What is the default copyright for the whole world?
+  - id: Render_GetMapStateTile
+    intent: Get a state tile for indoor maps
+    question: How do I fetch state tiles for indoor maps in vector format?
+  - id: Render_GetMapStaticImage
+    intent: Render a static map image
+    question: How do I render a static map image of an area for a report or email?
+  - id: Render_GetMapTile
+    intent: Request map tiles in vector or raster format
+    question: How do I request a map tile in vector format for my map control?
+  phrasing_ops: 9
   slug: microsoft-azure-maps-map-api
 - baseURL: https://atlas.microsoft.com
   baseurl_source: declared
   description: The ReverseGeocode API from Azure Maps — 1 operation(s) for reversegeocode.
   name: Azure Maps Reverse Geocode API
+  phrasing_intents:
+  - id: Search_GetReverseGeocoding
+    intent: Get an address from a coordinate
+    question: How do I turn GPS coordinates into a street address?
+  phrasing_ops: 1
   slug: microsoft-azure-maps-reversegeocode-api
 - baseURL: https://atlas.microsoft.com
   baseurl_source: declared
   description: The ReverseGeocode:batch API from Azure Maps — 1 operation(s) for reversegeocode:batch.
   name: Azure Maps Reverse Geocode:batch API
+  phrasing_intents:
+  - id: Search_GetReverseGeocodingBatch
+    intent: Reverse geocode a batch of locations
+    question: How do I turn a batch of coordinates into addresses in one request?
+  phrasing_ops: 1
   slug: microsoft-azure-maps-reversegeocode-batch-api
 - baseURL: https://atlas.microsoft.com
   baseurl_source: declared
   description: The Route API from Azure Maps — 10 operation(s) for route.
   name: Azure Maps Route API
+  phrasing_intents:
+  - id: Route_PostRouteDirections
+    intent: Get directions between two points
+    question: How do I get the fastest driving route between two points?
+  - id: Route_PostRouteDirectionsBatch
+    intent: Send a batch of route direction queries
+    question: Can I send up to 100 route direction requests in one call?
+  - id: Route_PostRouteMatrix
+    intent: Calculate a route matrix
+    question: How do I get travel times from a set of origins to a set of destinations?
+  - id: Route_PostRouteMatrixAsync
+    intent: Calculate a route matrix asynchronously
+    question: Can I calculate a large route matrix and fetch the results later?
+  - id: Route_GetRouteOperationsStatus
+    intent: Check the status of an async route operation
+    question: Has my long-running route calculation finished?
+  - id: Route_GetRouteOperationsResult
+    intent: Get the result of an async route operation
+    question: Where do I get the result of a completed async route calculation?
+  - id: Route_PostRouteRange
+    intent: Create an isochrone polygon
+    question: How do I draw the area reachable from a point within a time budget?
+  - id: Route_PostRouteRangeBatch
+    intent: Create isochrone polygons in bulk
+    question: Can I generate several isochrone polygons in one request?
+  phrasing_ops: 10
   slug: microsoft-azure-maps-route-api
 - baseURL: https://atlas.microsoft.com
   baseurl_source: declared
   description: The Timezone API from Azure Maps — 6 operation(s) for timezone.
   name: Azure Maps Timezone API
+  phrasing_intents:
+  - id: Timezone_GetTimezoneByCoordinates
+    intent: Get the time zone for a location
+    question: What time zone is a given latitude and longitude in, including DST?
+  - id: Timezone_GetTimezoneByID
+    intent: Get the time zone for an IANA ID
+    question: What does a particular IANA time zone ID report for the current time?
+  - id: Timezone_GetTimezoneEnumIANA
+    intent: List all IANA time zone IDs
+    question: Which IANA time zone IDs are available?
+  - id: Timezone_GetTimezoneEnumWindows
+    intent: List all Windows time zone IDs
+    question: What Windows time zone IDs exist?
+  - id: Timezone_GetTimezoneIANAVersion
+    intent: Get the current IANA time zone version
+    question: Which IANA time zone version is the service on?
+  - id: Timezone_GetTimezoneWindowsToIANA
+    intent: Find the IANA ID for a Windows time zone
+    question: Which IANA time zone ID corresponds to a given Windows time zone?
+  phrasing_ops: 6
   slug: microsoft-azure-maps-timezone-api
 - baseURL: https://atlas.microsoft.com
   baseurl_source: declared
   description: The Traffic API from Azure Maps — 1 operation(s) for traffic.
   name: Azure Maps Traffic API
+  phrasing_intents:
+  - id: Traffic_GetTrafficIncident
+    intent: Get traffic incidents in a bounding box
+    question: Are there traffic incidents like accidents or construction in a given area?
+  phrasing_ops: 1
   slug: microsoft-azure-maps-traffic-api
 - baseURL: https://atlas.microsoft.com
   baseurl_source: declared
   description: The Weather API from Azure Maps — 18 operation(s) for weather.
   name: Azure Maps Weather API
+  phrasing_intents:
+  - id: Weather_GetCurrentAirQuality
+    intent: Get current air quality at a location
+    question: What are the current air pollution levels and AQI for a city today?
+  - id: Weather_GetAirQualityDailyForecasts
+    intent: Get daily air quality forecasts
+    question: How polluted will it be each day over the next week?
+  - id: Weather_GetAirQualityHourlyForecasts
+    intent: Get hourly air quality forecasts
+    question: How bad will the air quality be hour by hour over the next 24 hours?
+  - id: Weather_GetCurrentConditions
+    intent: Get current weather conditions
+    question: What is the current temperature, wind and UV index at a location?
+  - id: Weather_GetDailyForecast
+    intent: Get a daily weather forecast
+    question: What will the temperature and wind be each day over the next 10 days?
+  - id: Weather_GetHourlyForecast
+    intent: Get an hourly weather forecast
+    question: How does the temperature and wind change hour by hour over the next 24 hours?
+  - id: Weather_GetMinuteForecast
+    intent: Get a minute-by-minute precipitation forecast
+    question: What is the precipitation intensity minute by minute over the next two hours?
+  - id: Weather_GetQuarterDayForecast
+    intent: Get a quarter-day weather forecast
+    question: What is the weather like in the morning, afternoon, evening and overnight for the next 15 days?
+  phrasing_ops: 18
   slug: microsoft-azure-maps-weather-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Accounts API from Azure Maps — 6 operation(s) for accounts.
   name: Azure Maps Accounts API
+  phrasing_intents:
+  - id: Accounts_CreateOrUpdate
+    intent: Create or update an Azure Maps account
+    question: How do I create an Azure Maps account with a managed identity?
+  - id: Accounts_Update
+    intent: Update an Azure Maps account
+    question: Can I change the tags on an existing Azure Maps account?
+  - id: Accounts_Delete
+    intent: Delete an Azure Maps account
+    question: How do I delete an Azure Maps account?
+  - id: Accounts_Get
+    intent: Get an Azure Maps account
+    question: How do I look up the details of an Azure Maps account?
+  - id: Accounts_ListByResourceGroup
+    intent: List Maps accounts in a resource group
+    question: Which Azure Maps accounts exist in my resource group?
+  - id: Accounts_ListBySubscription
+    intent: List Maps accounts in a subscription
+    question: What Azure Maps accounts do I have across my subscription?
+  - id: Accounts_ListSas
+    intent: Create a shared access signature for a Maps account
+    question: How do I generate a shared access signature for an Azure Maps account?
+  - id: Accounts_ListKeys
+    intent: Get the keys for a Maps account
+    question: How do I get the primary and secondary keys for an Azure Maps account?
+  phrasing_ops: 9
   slug: microsoft-azure-maps-accounts-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Creators API from Azure Maps — 2 operation(s) for creators.
   name: Azure Maps Creators API
+  phrasing_intents:
+  - id: Creators_ListByAccount
+    intent: List Creator instances in a Maps account
+    question: Which Creator instances exist in my Azure Maps account?
+  - id: Creators_CreateOrUpdate
+    intent: Create or replace a Maps Creator
+    question: How do I create a new Creator instance to manage custom map data?
+  - id: Creators_Update
+    intent: Update a Maps Creator's tags
+    question: Can I change the tags on an existing Creator instance?
+  - id: Creators_Delete
+    intent: Delete a Maps Creator
+    question: Can I delete a Creator instance I no longer use?
+  - id: Creators_Get
+    intent: Get a Maps Creator instance
+    question: What are the details of one Creator instance in my Maps account?
+  phrasing_ops: 5
   slug: microsoft-azure-maps-creators-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Operations API from Azure Maps — 2 operation(s) for operations.
   name: Azure Maps Operations API
+  phrasing_intents:
+  - id: Maps_ListOperations
+    intent: List Azure Maps provider operations
+    question: Which operations does the Azure Maps resource provider support?
+  - id: Maps_ListSubscriptionOperations
+    intent: List Maps operations for my subscription
+    question: Which Maps operations can I use in my subscription?
+  phrasing_ops: 2
   slug: microsoft-azure-maps-operations-api
-- baseURL: https://atlas.microsoft.com
-  baseurl_source: declared
-  description: The Geocoding API from Azure Maps, for geocoding.
-  name: Azure Maps Geocoding API
-  slug: microsoft-azure-maps-geocoding-api
-artifact_total: 73
+artifact_total: 72
 collections:
 - collection_type: open
   name: Azure Maps Search REST Geocoding API
@@ -157,7 +345,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-maps/capabilities/microsoft-azure-maps-capability-edges.yml
-  title: ''
+  title: Azure Maps Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-maps-capability-edges.yml
 - group: design
@@ -492,7 +680,7 @@ modified: '2026-05-19'
 name: Azure Maps
 nav: Providers
 network: true
-overview: 'Azure Maps publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Search API, Geocode API, Geocode:autocomplete API, and 16 more. Tagged areas include Geocoding, Geospatial, Location, Maps, and Mobility.
+overview: 'Azure Maps publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Search API, Geocode API, Geocode:autocomplete API, and 15 more. Tagged areas include Geocoding, Geospatial, Location, Maps, and Mobility.
 
 
   The Azure Maps catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -503,7 +691,7 @@ plans:
 - name: Azure Maps Plans Pricing
   plan_count: 1
   slug: microsoft-azure-maps-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Azure Maps Rate Limits
@@ -528,14 +716,14 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: strong
-  composite: 58.9
+  composite: 59.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -543,11 +731,11 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 54.53
+    base: 54.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.92
+    uncapped: 59.05
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 40
     catalog_earned: 76.8
     catalog_earned_first_party: 8.0
     catalog_gap: 38.3
@@ -557,19 +745,19 @@ score:
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 57.5
+    contract_quality: 57.2
     developer_ergonomics: 65.7
     discoverability: 89.3
     operational_transparency: 50.0
-  previous_composite: 58.7
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 29.4
+      callable: 20.0
       derived: 0
       marker_coverage: 0.0
-      total: 17
+      total: 15
     mcp: derived
     skills: derived
   regulatory:
@@ -577,9 +765,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 1
@@ -729,7 +733,7 @@ common:
   url: finops/uipath-finops.yml
 - group: other
   href: https://artifacts.apis.io/uipath/capabilities/uipath-capability-edges.yml
-  title: ''
+  title: UiPath Business Capability Map
   type: CapabilityMap
   url: capabilities/uipath-capability-edges.yml
 - group: agent
@@ -763,92 +767,92 @@ common:
   url: https://www.postman.com/kinlaneapi/uipath/overview
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-add-and-track-queue-item-workflow.yml
-  title: ''
+  title: UiPath Add and Track a Queue Item
   type: Arazzo
   url: arazzo/uipath-add-and-track-queue-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-asset-lifecycle-workflow.yml
-  title: ''
+  title: UiPath Asset Lifecycle
   type: Arazzo
   url: arazzo/uipath-asset-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-bootstrap-test-project-workflow.yml
-  title: ''
+  title: UiPath Bootstrap a Test Project
   type: Arazzo
   url: arazzo/uipath-bootstrap-test-project-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-cleanup-webhook-workflow.yml
-  title: ''
+  title: UiPath Find and Remove a Webhook
   type: Arazzo
   url: arazzo/uipath-cleanup-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-digitize-classify-extract-workflow.yml
-  title: ''
+  title: UiPath Digitize, Classify, and Extract a Document
   type: Arazzo
   url: arazzo/uipath-digitize-classify-extract-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-discover-and-extract-document-workflow.yml
-  title: ''
+  title: UiPath Discover Extractors and Extract a Document
   type: Arazzo
   url: arazzo/uipath-discover-and-extract-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-entity-record-lifecycle-workflow.yml
-  title: ''
+  title: UiPath Data Service Entity Record Lifecycle
   type: Arazzo
   url: arazzo/uipath-entity-record-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-fleet-readiness-audit-workflow.yml
-  title: ''
+  title: UiPath Fleet Readiness Audit
   type: Arazzo
   url: arazzo/uipath-fleet-readiness-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-provision-credential-asset-workflow.yml
-  title: ''
+  title: UiPath Provision a Credential Asset
   type: Arazzo
   url: arazzo/uipath-provision-credential-asset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-provision-queue-and-add-item-workflow.yml
-  title: ''
+  title: UiPath Provision a Queue and Add an Item
   type: Arazzo
   url: arazzo/uipath-provision-queue-and-add-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-register-job-webhook-workflow.yml
-  title: ''
+  title: UiPath Register a Job Event Webhook
   type: Arazzo
   url: arazzo/uipath-register-job-webhook-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-requirement-traceability-workflow.yml
-  title: ''
+  title: UiPath Establish Requirement Traceability
   type: Arazzo
   url: arazzo/uipath-requirement-traceability-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-resolve-folder-start-job-workflow.yml
-  title: ''
+  title: UiPath Resolve Folder and Start a Job
   type: Arazzo
   url: arazzo/uipath-resolve-folder-start-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-rotate-asset-value-workflow.yml
-  title: ''
+  title: UiPath Rotate an Asset Value
   type: Arazzo
   url: arazzo/uipath-rotate-asset-value-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-start-and-monitor-job-workflow.yml
-  title: ''
+  title: UiPath Start and Monitor a Job
   type: Arazzo
   url: arazzo/uipath-start-and-monitor-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-stop-running-job-workflow.yml
-  title: ''
+  title: UiPath Find and Stop a Running Job
   type: Arazzo
   url: arazzo/uipath-stop-running-job-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-trigger-scheduled-process-now-workflow.yml
-  title: ''
+  title: UiPath Trigger a Scheduled Process On Demand
   type: Arazzo
   url: arazzo/uipath-trigger-scheduled-process-now-workflow.yml
 - group: design
   href: https://artifacts.apis.io/uipath/arazzo/uipath-upsert-entity-record-workflow.yml
-  title: ''
+  title: UiPath Upsert a Data Service Entity Record
   type: Arazzo
   url: arazzo/uipath-upsert-entity-record-workflow.yml
 - group: company
@@ -958,11 +962,11 @@ common:
   type: Vocabulary
   url: vocabulary/uipath-vocabulary.yaml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/UiPath/uipath-mcp-python
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/UiPath/skills
 - group: agent
@@ -980,27 +984,27 @@ common:
   type: DataProcessing
   url: privacy/uipath-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/uipath/coder_eval
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/uipath/skills-library
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/uipath/uipath-python
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/uipath/uipath-typescript
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/uipath/uipath-dev-python
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/uipath/uipath-langchain-python
 created: '2025-01-01'
@@ -1949,7 +1953,7 @@ plans:
 - name: UiPath Price Estimates
   plan_count: 0
   slug: uipath-price-estimates
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: UiPath Rate Limits
@@ -1992,24 +1996,24 @@ rules:
   slug: uipath-spectral-rules
 score:
   band: exemplar
-  composite: 71.7
+  composite: 69.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 3.02
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 35.2
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 63.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.67
+    uncapped: 69.26
   coverage:
     artifact_dirs: 33
     catalog_earned: 87.0
@@ -2017,7 +2021,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -2.4
   facets:
     access_clarity: 83.0
     contract_governance: 27.3
@@ -2030,7 +2034,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.4
+  previous_composite: 71.7
   provenance:
     agentic_access: derived
     contracts:
@@ -2043,13 +2047,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/uipath/uipath-2026-06-20T200001.png
 security:
 - kind: authentication

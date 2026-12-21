@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Re:amaze provides an API for programmatic access to certain data. API access is provided in a REST-like interface exposing Re:amaze resources in a JSON format.
@@ -59,7 +63,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/reamaze/capabilities/reamaze-capability-edges.yml
-  title: ''
+  title: Re:amaze Business Capability Map
   type: CapabilityMap
   url: capabilities/reamaze-capability-edges.yml
 - group: design
@@ -215,7 +219,7 @@ overview: 'Re:amaze is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
 
   Re:amaze''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 18 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -231,18 +235,18 @@ rules:
   slug: reamaze-rules
 score:
   band: thin
-  composite: 28.0
+  composite: 28.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: 0.91
       facet: regulatory
       mean: 15.1
-      score: 19.1
+      score: 21.2
       weight: 0.15
     base: 27.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.02
+    uncapped: 28.33
   coverage:
     artifact_dirs: 28
     catalog_earned: 57.0
@@ -250,7 +254,7 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.3
   facets:
     access_clarity: 23.4
     contract_governance: 19.7
@@ -264,7 +268,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.4
+  previous_composite: 28.0
   provenance:
     conformance: derived
     contracts:
@@ -278,10 +282,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 21.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

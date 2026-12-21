@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 6
 apis:
 - description: 'The Three.js core library provides the scene graph, cameras, lights, geometries, materials, textures, loaders, and animation primitives used to build interactive 3D applications in the browser and on '
@@ -65,6 +69,10 @@ apis:
   slug: threejs-editor
 artifact_total: 34
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://threejs.org/manual/pages/setup.html
 - group: design
   href: https://artifacts.apis.io/threejs/rules/threejs-jsonschema-spectral-rules.yml
   title: ''
@@ -113,15 +121,15 @@ common:
   type: Documentation
   url: https://threejs.org/docs/
 - group: docs
-  title: ''
+  title: Three.js Manual
   type: Documentation
   url: https://threejs.org/manual/
 - group: build
-  title: ''
+  title: Three.js Examples
   type: CodeExamples
   url: https://threejs.org/examples/
 - group: start
-  title: ''
+  title: Three.js Editor
   type: Sandbox
   url: https://threejs.org/editor/
 - group: build
@@ -133,11 +141,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/mrdoob
 - group: operate
-  title: ''
+  title: Three.js Releases
   type: ChangeLog
   url: https://github.com/mrdoob/three.js/releases
 - group: commercial
-  title: ''
+  title: MIT License
   type: License
   url: https://github.com/mrdoob/three.js/blob/dev/LICENSE
 - group: docs
@@ -153,7 +161,7 @@ common:
   type: Documentation
   url: https://github.com/mrdoob/three.js/wiki
 - group: docs
-  title: ''
+  title: Three.js Migration Guide
   type: Documentation
   url: https://github.com/mrdoob/three.js/wiki/Migration-Guide
 - group: operate
@@ -169,43 +177,71 @@ common:
   type: Forums
   url: https://github.com/mrdoob/three.js/discussions
 - group: operate
-  title: ''
+  title: Three.js Discourse Forum
   type: Forums
   url: https://discourse.threejs.org/
 - group: operate
-  title: ''
+  title: Three.js Discord
   type: Forums
   url: https://discord.gg/56GBJwAnUS
 - group: operate
-  title: ''
+  title: Stack Overflow — three.js
   type: Support
   url: https://stackoverflow.com/questions/tagged/three.js
 - group: build
-  title: ''
+  title: three (npm)
   type: Package
   url: https://www.npmjs.com/package/three
 - group: build
-  title: ''
+  title: '@types/three (DefinitelyTyped)'
   type: Package
   url: https://www.npmjs.com/package/@types/three
 - group: build
-  title: ''
+  title: Three.js TypeScript Types
   type: SDKs
   url: https://github.com/three-types/three-ts-types
 - group: other
-  title: ''
+  title: jsDelivr CDN
   type: CDN
   url: https://cdn.jsdelivr.net/npm/three/
 - group: other
-  title: ''
+  title: unpkg CDN
   type: CDN
   url: https://unpkg.com/three/
 - group: build
-  title: ''
+  title: React Three Fiber
+  type: Integrations
+  url: https://github.com/pmndrs/react-three-fiber
+- group: build
+  title: drei (R3F helpers)
+  type: Integrations
+  url: https://github.com/pmndrs/drei
+- group: build
+  title: A-Frame (built on three.js)
+  type: Integrations
+  url: https://github.com/aframevr/aframe
+- group: build
+  title: Tween.js
+  type: Integrations
+  url: https://github.com/Tencent/tweenjs
+- group: build
+  title: <model-viewer> (uses three.js)
+  type: Integrations
+  url: https://github.com/google/model-viewer
+- group: build
+  title: Threlte (Svelte renderer)
+  type: Integrations
+  url: https://github.com/threlte/threlte
+- group: build
+  title: TroisJS (Vue renderer)
+  type: Integrations
+  url: https://github.com/troisjs/trois
+- group: build
+  title: stats.js
   type: Tools
   url: https://github.com/mrdoob/stats.js
 - group: build
-  title: ''
+  title: Three.js DevTools
   type: Tools
   url: https://github.com/threejs/three-devtools
 - group: other
@@ -289,8 +325,8 @@ overview: 'Three.js is listed with 6 APIs on the [APIs.io](https://apis.io/) net
   The Three.js catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Three.js'' developer surface includes developer portal, documentation, code examples, sandbox, changelog, support, tooling, and 31 more developer resources.'
-random_paper: 1
+  Three.js'' developer surface includes getting-started guide, developer portal, documentation, code examples, sandbox, changelog, support, and 39 more developer resources.'
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -305,43 +341,44 @@ rules:
   slug: threejs-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 30.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.58
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 4.6
       weight: 0.15
-    base: 29.67
+    base: 31.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.14
+    uncapped: 30.42
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 2.3
   facets:
     access_clarity: 6.4
     contract_governance: 23.5
     contract_quality: 34.8
-    developer_ergonomics: 37.2
+    developer_ergonomics: 48.8
     discoverability: 69.6
     operational_transparency: 19.0
-  previous_composite: 26.7
-  provenance: null
+  previous_composite: 28.1
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

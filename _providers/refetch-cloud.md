@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Refetch provides web fetching, markdown conversion, JSON‑LD extraction, search and company news endpoints as documented at https://www.refetch.cloud/docs.
@@ -55,7 +59,7 @@ artifact_total: 6
 common:
 - group: other
   href: https://artifacts.apis.io/refetch-cloud/capabilities/refetch-cloud-capability-edges.yml
-  title: ''
+  title: Refetch Business Capability Map
   type: CapabilityMap
   url: capabilities/refetch-cloud-capability-edges.yml
 - group: other
@@ -154,7 +158,7 @@ overview: 'Refetch is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Refetch''s developer surface includes pricing, documentation, and 13 more developer resources.'
-random_paper: 1
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -170,18 +174,18 @@ rules:
   slug: refetch-cloud-rules
 score:
   band: emerging
-  composite: 21.7
+  composite: 21.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.44
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 12.2
       weight: 0.15
     base: 22.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.73
+    uncapped: 21.79
   coverage:
     artifact_dirs: 18
     catalog_earned: 46.2
@@ -189,7 +193,7 @@ score:
     catalog_gap: 68.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 25.5
     contract_governance: 35.6
@@ -197,7 +201,7 @@ score:
     developer_ergonomics: 9.3
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 21.8
+  previous_composite: 21.7
   provenance:
     conformance: first-party
     contracts:
@@ -215,9 +219,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

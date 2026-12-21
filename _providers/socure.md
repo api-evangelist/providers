@@ -20,7 +20,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-12-12'
+  score: 27.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -140,7 +144,7 @@ arazzos:
 - description: List open watchlist monitoring alerts for a profile and move a selected alert through its disposition.
   name: Socure Watchlist Alert Triage
   slug: socure-watchlist-alert-triage-workflow
-artifact_total: 69
+artifact_total: 72
 asyncapis:
 - description: Webhook event stream emitted by the Socure Predictive DocV service to notify the integrator of session lifecycle events. The customer registers a webhook URL when creating a DocV transaction; Socure P
   name: Socure DocV Webhooks
@@ -148,6 +152,9 @@ asyncapis:
 - description: Webhook event stream emitted by the Socure Global Watchlist Monitoring service. Once a profile is enrolled for continuous monitoring, Socure POSTs alert events to the integrator's registered webhook U
   name: Socure Global Watchlist Monitoring Webhooks
   slug: socure-watchlist-asyncapi
+- description: ''
+  name: Socure Webhooks
+  slug: socure-webhooks
 collections:
 - collection_type: postman
   name: Socure Account Intelligence API
@@ -195,6 +202,25 @@ collections:
   name: Socure Global Watchlist Monitoring API
   slug: open-socure-watchlist-monitoring-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/socure/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/socure/asyncapi/socure-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/socure-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/socure/changelog/socure-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/socure-changelog.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://dashboard.socure.com/?redirect_url=%2Fdocs&redirect=%2Fidplus#/login
 - group: design
   href: https://artifacts.apis.io/socure/rules/socure-rules.yml
   title: ''
@@ -273,7 +299,7 @@ common:
   url: security/socure-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/socure/capabilities/socure-capability-edges.yml
-  title: ''
+  title: Socure Business Capability Map
   type: CapabilityMap
   url: capabilities/socure-capability-edges.yml
 - group: company
@@ -306,47 +332,47 @@ common:
   url: https://www.postman.com/kinlaneapi/socure/overview
 - group: design
   href: https://artifacts.apis.io/socure/arazzo/socure-bank-account-onboarding-workflow.yml
-  title: ''
+  title: Socure Bank Account Onboarding
   type: Arazzo
   url: arazzo/socure-bank-account-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/socure/arazzo/socure-contact-risk-then-decision-workflow.yml
-  title: ''
+  title: Socure Contact Risk Then Decision
   type: Arazzo
   url: arazzo/socure-contact-risk-then-decision-workflow.yml
 - group: design
   href: https://artifacts.apis.io/socure/arazzo/socure-docv-then-identity-workflow.yml
-  title: ''
+  title: Socure DocV Then Identity
   type: Arazzo
   url: arazzo/socure-docv-then-identity-workflow.yml
 - group: design
   href: https://artifacts.apis.io/socure/arazzo/socure-docv-verify-and-poll-workflow.yml
-  title: ''
+  title: Socure DocV Verify And Poll
   type: Arazzo
   url: arazzo/socure-docv-verify-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/socure/arazzo/socure-fraud-device-risk-screen-workflow.yml
-  title: ''
+  title: Socure Fraud And Device Risk Screen
   type: Arazzo
   url: arazzo/socure-fraud-device-risk-screen-workflow.yml
 - group: design
   href: https://artifacts.apis.io/socure/arazzo/socure-identity-decision-branch-workflow.yml
-  title: ''
+  title: Socure Identity Decision Branch
   type: Arazzo
   url: arazzo/socure-identity-decision-branch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/socure/arazzo/socure-kyc-watchlist-enroll-workflow.yml
-  title: ''
+  title: Socure KYC Watchlist Enroll
   type: Arazzo
   url: arazzo/socure-kyc-watchlist-enroll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/socure/arazzo/socure-monitoring-offboard-workflow.yml
-  title: ''
+  title: Socure Monitoring Offboard
   type: Arazzo
   url: arazzo/socure-monitoring-offboard-workflow.yml
 - group: design
   href: https://artifacts.apis.io/socure/arazzo/socure-watchlist-alert-triage-workflow.yml
-  title: ''
+  title: Socure Watchlist Alert Triage
   type: Arazzo
   url: arazzo/socure-watchlist-alert-triage-workflow.yml
 - group: start
@@ -354,7 +380,7 @@ common:
   type: Portal
   url: https://www.socure.com
 - group: start
-  title: ''
+  title: Socure DevHub
   type: Portal
   url: https://developer.socure.com
 - group: docs
@@ -370,15 +396,15 @@ common:
   type: GettingStarted
   url: https://developer.socure.com/docs/id-plus/getting-started
 - group: start
-  title: ''
+  title: ID+ Quick Start Guide
   type: GettingStarted
   url: https://developer.socure.com/docs/id-plus/getting-started/quick-start-guide
 - group: auth
-  title: ''
+  title: API Authentication
   type: Authentication
   url: https://developer.socure.com/reference/authentication
 - group: other
-  title: ''
+  title: Products
   type: ProductsPage
   url: https://www.socure.com/products
 - group: commercial
@@ -398,15 +424,15 @@ common:
   type: Blog
   url: https://www.socure.com/blog
 - group: company
-  title: ''
+  title: News
   type: Blog
   url: https://www.socure.com/news
 - group: other
-  title: ''
+  title: Resource Center
   type: ResourceCenter
   url: https://www.socure.com/resources
 - group: other
-  title: ''
+  title: Customer Stories
   type: CaseStudies
   url: https://www.socure.com/customers
 - group: commercial
@@ -434,31 +460,31 @@ common:
   type: GitHubOrganization
   url: https://github.com/socure-inc
 - group: build
-  title: ''
+  title: DocV iOS SDK
   type: SDKs
   url: https://github.com/socure-inc/socure-docv-sdk-ios
 - group: build
-  title: ''
+  title: DocV Android SDK
   type: SDKs
   url: https://github.com/socure-inc/socure-docv-sdk-android
 - group: build
-  title: ''
+  title: DocV React Native Demo App
   type: SDKs
   url: https://github.com/socure-inc/socure-docv-demo-app-react-native
 - group: build
-  title: ''
+  title: SigmaDevice iOS SDK (Digital Intelligence)
   type: SDKs
   url: https://github.com/socure-inc/socure-sigmadevice-sdk-ios
 - group: build
-  title: ''
+  title: SigmaDevice Android SDK (Digital Intelligence)
   type: SDKs
   url: https://github.com/socure-inc/socure-sigmadevice-sdk-android
 - group: build
-  title: ''
+  title: SigmaDevice React Native Demo App
   type: SDKs
   url: https://github.com/socure-inc/socure-sigmadevice-demo-app-react-native
 - group: build
-  title: ''
+  title: RiskOS Integration Skill
   type: Tools
   url: https://github.com/socure-inc/riskos-integration-skill
 - group: company
@@ -474,19 +500,19 @@ common:
   type: YouTube
   url: https://www.youtube.com/c/Socure
 - group: design
-  title: ''
+  title: DocV Webhooks
   type: Webhooks
   url: https://developer.socure.com/docs/webhooks/docv-events
 - group: operate
-  title: ''
+  title: Customer Help Center
   type: Support
   url: https://help.socure.com
 - group: docs
-  title: ''
+  title: RiskOS Documentation
   type: Documentation
   url: https://help.socure.com/riskos/docs
 - group: docs
-  title: ''
+  title: GovCloud Developer Portal
   type: Documentation
   url: https://developer.socure.us
 - group: commercial
@@ -579,10 +605,10 @@ network: true
 overview: 'Socure publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Alerts API, Monitoring API, Transactions API, and 2 more. Tagged areas include Orchestration, Workflows, Identity Verification, Fraud Prevention, and Alerts.
 
 
-  The Socure catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Socure catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Socure''s developer surface includes changelog, API reference, authentication, developer portal, documentation, getting-started guide, pricing, and 65 more developer resources.'
+  Socure''s developer surface includes changelog, API reference, authentication, developer portal, documentation, getting-started guide, pricing, and 69 more developer resources.'
 plans:
 - name: Socure Plans Pricing
   plan_count: 6
@@ -590,7 +616,7 @@ plans:
 - name: Socure Price Estimates
   plan_count: 0
   slug: socure-price-estimates
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: Socure Rate Limits
@@ -632,15 +658,15 @@ rules:
     warn: 3
   slug: socure-rules
 score:
-  band: strong
-  composite: 65.1
+  band: exemplar
+  composite: 68.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -648,22 +674,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.8
+    base: 65.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.12
+    uncapped: 67.98
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 41
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.7
+  delta: 2.9
   facets:
-    access_clarity: 70.2
+    access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 63.6
-    developer_ergonomics: 73.3
+    developer_ergonomics: 75.0
     discoverability: 69.6
     operational_transparency: 57.1
   jurisdiction:
@@ -673,7 +699,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 60.4
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -683,14 +709,15 @@ score:
       marker_coverage: 0.0
       total: 4
     mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -708,11 +735,17 @@ security:
 - kind: vulnerability-disclosure
   name: Socure Vulnerability Disclosure
   slug: socure-vulnerability-disclosure
-  summary_line: security.txt · contact published
+  summary_line: Bugcrowd
 - kind: trust-center
   name: Socure Trust Center
   slug: socure-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, FedRAMP
+skill_count: 2
+skills:
+- name: socure-create-verify-get-transaction
+  slug: socure-create-verify-get-transaction
+- name: socure-monitoring-profile-lifecycle
+  slug: socure-monitoring-profile-lifecycle
 slug: socure
 tags:
 - Orchestration

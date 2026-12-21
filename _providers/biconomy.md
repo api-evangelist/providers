@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: platform
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -78,16 +82,40 @@ apis:
   baseurl_source: declared
   description: The instructions API from Biconomy — 2 operation(s) for instructions.
   name: Biconomy Instructions API
+  phrasing_intents:
+  - id: hyperliquidDeposit
+    intent: Build deposit instructions to Hyperliquid
+    question: How do I deposit USDC from Arbitrum into Hyperliquid?
+  - id: buildCcip
+    intent: Build cross-chain token bridge instructions
+    question: How do I bridge tokens from one chain to another with CCIP?
+  phrasing_ops: 2
   slug: biconomy-instructions-api
 - baseURL: https://api.biconomy.io
   baseurl_source: declared
   description: The mee API from Biconomy — 1 operation(s) for mee.
   name: Biconomy Mee API
+  phrasing_intents:
+  - id: getOrchestrator
+    intent: Get MEE orchestrator addresses
+    question: What are the MEE orchestrator addresses for my wallet on each chain?
+  - id: upgrade
+    intent: Quote an MEE account upgrade
+    question: How much will it cost to upgrade my Nexus accounts to v2.2.1?
+  phrasing_ops: 2
   slug: biconomy-mee-api
 - baseURL: https://api.biconomy.io
   baseurl_source: declared
   description: The root API from Biconomy — 2 operation(s) for root.
   name: Biconomy Root API
+  phrasing_intents:
+  - id: quote
+    intent: Compose and quote a multichain supertransaction
+    question: How do I get a quote for a multichain transaction before sending it?
+  - id: execute
+    intent: Execute a signed supertransaction
+    question: How do I submit a signed multichain transaction for execution?
+  phrasing_ops: 2
   slug: biconomy-root-api
 - description: GET /api/public/projects/me/supertransactions returns a project's full supertransaction history for reporting, reconciliation and gas-spend accounting. Each item carries the supertransaction hash, exe
   name: Biconomy Dashboard Public API
@@ -127,179 +155,179 @@ common:
   type: Authentication
   url: authentication/biconomy-authentication.yml
 - group: start
-  title: ''
+  title: Biconomy
   type: Portal
   url: https://www.biconomy.io
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://docs.biconomy.io
 - group: docs
-  title: ''
+  title: LLMs.txt Index
   type: Documentation
   url: https://docs.biconomy.io/llms.txt
 - group: other
-  title: ''
+  title: Biconomy Dashboard
   type: Dashboard
   url: https://dashboard.biconomy.io
 - group: other
-  title: ''
+  title: MEEScan Explorer
   type: Explorer
   url: https://meescan.biconomy.io
 - group: build
-  title: ''
+  title: bcnmy GitHub Organization
   type: SourceCode
   url: https://github.com/bcnmy
 - group: build
-  title: ''
+  title: Nexus Smart Account
   type: SourceCode
   url: https://github.com/bcnmy/nexus
 - group: build
-  title: ''
+  title: AbstractJS SDK
   type: SourceCode
   url: https://github.com/bcnmy/abstractjs
 - group: build
-  title: ''
+  title: 4337 TypeScript Bundler
   type: SourceCode
   url: https://github.com/bcnmy/bundler
 - group: build
-  title: ''
+  title: Biconomy Paymasters
   type: SourceCode
   url: https://github.com/bcnmy/biconomy-paymasters
 - group: build
-  title: ''
+  title: MEE Contracts
   type: SourceCode
   url: https://github.com/bcnmy/mee-contracts
 - group: build
-  title: ''
+  title: Cross-chain Supertransaction Contracts
   type: SourceCode
   url: https://github.com/bcnmy/stx-contracts
 - group: build
-  title: ''
+  title: ERC-8211 Contracts
   type: SourceCode
   url: https://github.com/bcnmy/erc8211-contracts
 - group: build
-  title: ''
+  title: 4337 Gas Estimations SDK
   type: SourceCode
   url: https://github.com/bcnmy/entry-point-gas-estimations
 - group: build
-  title: ''
+  title: Smart Sessions Intents Demo
   type: SourceCode
   url: https://github.com/bcnmy/session-permissioned-intents
 - group: docs
-  title: ''
+  title: Awesome Biconomy
   type: Documentation
   url: https://github.com/bcnmy/awesome-biconomy
 - group: build
-  title: ''
+  title: '@biconomy/abstractjs on npm'
   type: SDKs
   url: https://www.npmjs.com/package/@biconomy/abstractjs
 - group: docs
-  title: ''
+  title: AbstractJS SDK Reference
   type: Documentation
   url: https://docs.biconomy.io/sdk-reference
 - group: docs
-  title: ''
+  title: Account Functions
   type: Documentation
   url: https://docs.biconomy.io/sdk-reference/account
 - group: docs
-  title: ''
+  title: Client Methods
   type: Documentation
   url: https://docs.biconomy.io/sdk-reference/client
 - group: docs
-  title: ''
+  title: Instructions
   type: Documentation
   url: https://docs.biconomy.io/sdk-reference/instructions
 - group: docs
-  title: ''
+  title: Runtime Functions
   type: Documentation
   url: https://docs.biconomy.io/sdk-reference/runtime
 - group: docs
-  title: ''
+  title: Conditions
   type: Documentation
   url: https://docs.biconomy.io/sdk-reference/conditions
 - group: docs
-  title: ''
+  title: Smart Sessions API
   type: Documentation
   url: https://docs.biconomy.io/sdk-reference/sessions
 - group: docs
-  title: ''
+  title: Utilities
   type: Documentation
   url: https://docs.biconomy.io/sdk-reference/utilities
 - group: docs
-  title: ''
+  title: Wallet Integrations
   type: Documentation
   url: https://docs.biconomy.io/wallet-integrations
 - group: docs
-  title: ''
+  title: Privy Integration
   type: Documentation
   url: https://docs.biconomy.io/wallet-integrations/privy/api
 - group: docs
-  title: ''
+  title: Turnkey Integration
   type: Documentation
   url: https://docs.biconomy.io/wallet-integrations/turnkey/api
 - group: docs
-  title: ''
+  title: Para Integration
   type: Documentation
   url: https://docs.biconomy.io/wallet-integrations/para/api
 - group: docs
-  title: ''
+  title: External Wallets Integration
   type: Documentation
   url: https://docs.biconomy.io/wallet-integrations/external-wallets/api
 - group: docs
-  title: ''
+  title: Swaps and Trading
   type: Documentation
   url: https://docs.biconomy.io/swaps-trading
 - group: docs
-  title: ''
+  title: Gasless Swap
   type: Documentation
   url: https://docs.biconomy.io/swaps-trading/gasless-swap
 - group: docs
-  title: ''
+  title: Cross-Chain Swap
   type: Documentation
   url: https://docs.biconomy.io/swaps-trading/cross-chain-swap
 - group: docs
-  title: ''
+  title: Limit Orders
   type: Documentation
   url: https://docs.biconomy.io/swaps-trading/limit-order
 - group: docs
-  title: ''
+  title: Zaps (DeFi Vaults)
   type: Documentation
   url: https://docs.biconomy.io/zaps
 - group: docs
-  title: ''
+  title: Agents and Automation
   type: Documentation
   url: https://docs.biconomy.io/agents-automation
 - group: docs
-  title: ''
+  title: Gasless Apps
   type: Documentation
   url: https://docs.biconomy.io/gasless-apps
 - group: docs
-  title: ''
+  title: Sponsorship
   type: Documentation
   url: https://docs.biconomy.io/gasless-apps/sponsorship
 - group: docs
-  title: ''
+  title: Pay In Tokens
   type: Documentation
   url: https://docs.biconomy.io/gasless-apps/pay-in-tokens
 - group: docs
-  title: ''
+  title: Contracts and Audits
   type: Documentation
   url: https://docs.biconomy.io/contracts-and-audits
 - group: docs
-  title: ''
+  title: Supported Chains
   type: Documentation
   url: https://docs.biconomy.io/contracts-and-audits/supported-chains
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://blog.biconomy.io
 - group: company
-  title: ''
+  title: Blog RSS
   type: BlogRSS
   url: https://blog.biconomy.io/rss/
 - group: company
-  title: ''
+  title: X / Twitter
   type: Twitter
   url: https://x.com/biconomy
 - group: company
@@ -307,140 +335,140 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/biconomy
 - group: operate
-  title: ''
+  title: Discord
   type: Support
   url: https://discord.gg/biconomy
 - group: commercial
   href: https://artifacts.apis.io/biconomy/plans/biconomy-plans-pricing.yml
-  title: ''
+  title: Plans
   type: Plans
   url: plans/biconomy-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/biconomy/rate-limits/biconomy-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/biconomy-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/biconomy/finops/biconomy-finops.yml
-  title: ''
+  title: FinOps
   type: FinOps
   url: finops/biconomy-finops.yml
 - group: design
   href: https://artifacts.apis.io/biconomy/vocabulary/biconomy-vocabulary.yml
-  title: ''
+  title: Vocabulary
   type: Vocabulary
   url: vocabulary/biconomy-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/biconomy/rules/biconomy-rules.yml
-  title: ''
+  title: Spectral Rules
   type: Rules
   url: rules/biconomy-rules.yml
 - group: build
   href: https://artifacts.apis.io/biconomy/packages/biconomy-packages.yml
-  title: ''
+  title: Client Packages
   type: Packages
   url: packages/biconomy-packages.yml
 - group: build
   href: https://artifacts.apis.io/biconomy/packages/biconomy-packages.yml
-  title: ''
+  title: Official SDKs
   type: SDKs
   url: packages/biconomy-packages.yml
 - group: agent
   href: https://artifacts.apis.io/biconomy/well-known/biconomy-well-known.yml
-  title: ''
+  title: Well-Known Documents
   type: WellKnown
   url: well-known/biconomy-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/biconomy/mcp/biconomy-mcp.yml
-  title: ''
+  title: Biconomy Docs MCP Server
   type: MCPServer
   url: mcp/biconomy-mcp.yml
 - group: build
   href: https://artifacts.apis.io/biconomy/mcp/biconomy-tool-crosswalk.yml
-  title: ''
+  title: MCP to REST Tool Crosswalk
   type: ToolCrosswalk
   url: mcp/biconomy-tool-crosswalk.yml
 - group: other
   href: https://artifacts.apis.io/biconomy/a2a/biconomy-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/biconomy-a2a.yml
 - group: agent
   href: https://artifacts.apis.io/biconomy/llms/biconomy-llms.txt
-  title: ''
+  title: LLMs.txt
   type: LLMsTxt
   url: llms/biconomy-llms.txt
 - group: agent
   href: https://artifacts.apis.io/biconomy/skills/_index.yml
-  title: ''
+  title: Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/biconomy/conformance/biconomy-conformance.yml
-  title: ''
+  title: Standards Conformance
   type: Conformance
   url: conformance/biconomy-conformance.yml
 - group: design
   href: https://artifacts.apis.io/biconomy/errors/biconomy-problem-types.yml
-  title: ''
+  title: Error Catalog
   type: ErrorCatalog
   url: errors/biconomy-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/biconomy/lifecycle/biconomy-lifecycle.yml
-  title: ''
+  title: Lifecycle and Versioning
   type: Lifecycle
   url: lifecycle/biconomy-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/biconomy/lifecycle/biconomy-lifecycle.yml
-  title: ''
+  title: Deprecation and Migration Policy
   type: Deprecation
   url: lifecycle/biconomy-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/biconomy/conventions/biconomy-conventions.yml
-  title: ''
+  title: API Conventions and Reversibility
   type: Conventions
   url: conventions/biconomy-conventions.yml
 - group: start
   href: https://artifacts.apis.io/biconomy/sandbox/biconomy-sandbox.yml
-  title: ''
+  title: Testnets and Simulation
   type: Sandbox
   url: sandbox/biconomy-sandbox.yml
 - group: operate
   href: https://artifacts.apis.io/biconomy/changelog/biconomy-changelog.yml
-  title: ''
+  title: Change Log
   type: ChangeLog
   url: changelog/biconomy-changelog.yml
 - group: design
   href: https://artifacts.apis.io/biconomy/data-model/biconomy-data-model.yml
-  title: ''
+  title: Data Model
   type: DataModel
   url: data-model/biconomy-data-model.yml
 - group: agent
-  title: ''
+  title: Biconomy Docs MCP endpoint
   type: MCPServer
   url: https://docs.biconomy.io/mcp
 - group: other
-  title: ''
+  title: Published A2A Agent Card
   type: AgentCard
   url: https://docs.biconomy.io/.well-known/agent-card.json
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://docs.biconomy.io/overview/introduction
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://docs.biconomy.io/overview/supertransaction-api
 - group: start
-  title: ''
+  title: Developer Portal
   type: DeveloperPortal
   url: https://docs.biconomy.io
 - group: build
-  title: ''
+  title: bcnmy on GitHub
   type: GitHubOrganization
   url: https://github.com/bcnmy
 - group: docs
-  title: ''
+  title: Published OpenAPI (docs host)
   type: OpenAPI
   url: https://docs.biconomy.io/supertransaction-api/openapi.yaml
 created: '2026-05-25'
@@ -529,14 +557,14 @@ rules:
   slug: biconomy-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.21
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 11.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -546,15 +574,15 @@ score:
       weight: 0.1
     base: 59.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.04
+    uncapped: 57.28
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 81.0
     catalog_earned_first_party: 20.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.3
   facets:
     access_clarity: 23.4
     contract_governance: 45.5
@@ -567,7 +595,7 @@ score:
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.4
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -583,9 +611,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

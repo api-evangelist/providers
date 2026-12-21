@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-12-12'
+  score: 36.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 2
@@ -822,7 +826,7 @@ common:
   url: https://www.ibm.com/
 - group: other
   href: https://artifacts.apis.io/ibm/capabilities/ibm-capability-edges.yml
-  title: ''
+  title: IBM Business Capability Map
   type: CapabilityMap
   url: capabilities/ibm-capability-edges.yml
 - group: build
@@ -926,67 +930,67 @@ common:
   url: data-model/ibm-data-model.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-authenticate-and-inspect-api-key-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Authenticate and Inspect the Calling API Key
   type: Arazzo
   url: arazzo/ibm-authenticate-and-inspect-api-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-service-id-onboarding-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Provision a Service ID with a Working API Key
   type: Arazzo
   url: arazzo/ibm-service-id-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-grant-service-id-access-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Grant an Identity Access with a Policy
   type: Arazzo
   url: arazzo/ibm-grant-service-id-access-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-api-key-rotation-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Rotate an API Key
   type: Arazzo
   url: arazzo/ibm-api-key-rotation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-api-key-audit-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Audit API Key Activity and History
   type: Arazzo
   url: arazzo/ibm-api-key-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-api-key-reactivation-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Re-enable and Re-scope a Disabled API Key
   type: Arazzo
   url: arazzo/ibm-api-key-reactivation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-trusted-profile-federation-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Set Up a Trusted Profile for Federated Access
   type: Arazzo
   url: arazzo/ibm-trusted-profile-federation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-claim-rule-maintenance-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Update a Trusted Profile Claim Rule
   type: Arazzo
   url: arazzo/ibm-claim-rule-maintenance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-trusted-profile-decommission-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Decommission a Trusted Profile
   type: Arazzo
   url: arazzo/ibm-trusted-profile-decommission-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-custom-role-lifecycle-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Create and Evolve a Custom Role
   type: Arazzo
   url: arazzo/ibm-custom-role-lifecycle-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-policy-deactivation-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Review and Deactivate an Access Policy
   type: Arazzo
   url: arazzo/ibm-policy-deactivation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-policy-role-change-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Change the Roles on an Existing Policy
   type: Arazzo
   url: arazzo/ibm-policy-role-change-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ibm/arazzo/ibm-service-id-deprovision-workflow.yml
-  title: ''
+  title: IBM Cloud IAM Deprovision a Service ID
   type: Arazzo
   url: arazzo/ibm-service-id-deprovision-workflow.yml
 - group: company
@@ -1074,79 +1078,79 @@ common:
   type: Security
   url: https://www.ibm.com/cloud/security
 - group: other
-  title: ''
+  title: API Harmony
   type: Subsidiary
   url: https://apis.io/providers/api-harmony/
 - group: other
-  title: ''
+  title: Apptio
   type: Subsidiary
   url: https://apis.io/providers/apptio/
 - group: other
-  title: ''
+  title: HashiCorp
   type: Subsidiary
   url: https://apis.io/providers/hashicorp/
 - group: other
-  title: ''
+  title: IBM API Connect
   type: Subsidiary
   url: https://apis.io/providers/ibm-api-connect/
 - group: other
-  title: ''
+  title: IBM App Connect
   type: Subsidiary
   url: https://apis.io/providers/ibm-app-connect/
 - group: other
-  title: ''
+  title: IBM Cloud Kubernetes
   type: Subsidiary
   url: https://apis.io/providers/ibm-cloud-kubernetes/
 - group: other
-  title: ''
+  title: IBM Db2
   type: Subsidiary
   url: https://apis.io/providers/ibm-db2/
 - group: other
-  title: ''
+  title: IBM Text to Speech
   type: Subsidiary
   url: https://apis.io/providers/ibm-text-to-speech/
 - group: other
-  title: ''
+  title: IBM Language Translator
   type: Subsidiary
   url: https://apis.io/providers/ibm-translate/
 - group: other
-  title: ''
+  title: IBM Watson
   type: Subsidiary
   url: https://apis.io/providers/ibm-watson/
 - group: other
-  title: ''
+  title: Instana
   type: Subsidiary
   url: https://apis.io/providers/instana/
 - group: other
-  title: ''
+  title: Netezza
   type: Subsidiary
   url: https://apis.io/providers/netezza/
 - group: other
-  title: ''
+  title: OpenPages
   type: Subsidiary
   url: https://apis.io/providers/openpages/
 - group: other
-  title: ''
+  title: IBM QRadar Security Intelligence Platform
   type: Subsidiary
   url: https://apis.io/providers/qradar/
 - group: other
-  title: ''
+  title: Red Hat
   type: Subsidiary
   url: https://apis.io/providers/red-hat/
 - group: other
-  title: ''
+  title: Software AG
   type: Subsidiary
   url: https://apis.io/providers/software-ag/
 - group: other
-  title: ''
+  title: StreamSets
   type: Subsidiary
   url: https://apis.io/providers/streamsets/
 - group: other
-  title: ''
+  title: IBM Turbonomic
   type: Subsidiary
   url: https://apis.io/providers/turbonomic/
 - group: other
-  title: ''
+  title: Watson Natural Language Understanding
   type: Subsidiary
   url: https://apis.io/providers/watson-natural-language-understanding/
 - group: other
@@ -1160,83 +1164,83 @@ common:
   type: Attestations
   url: compliance/ibm-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/aspera-cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/ibm-watsonx-data-integration-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/agentic-ai-labs-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/skillset-artifacts
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/mcp-context-forge
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/ado
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/cics-bundle-maven
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/cics-bundle-gradle
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/cics-bundle-common
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/agentic-text2sparql
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/TKSfw
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/ibm-watsonx-orchestrate-adk
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/ibmi-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/mcp-composer
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/data-intelligence-mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/smith
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/VIBE
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/project-palette
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/algorithm-nexus
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ibm/vllm
 created: '2024'
@@ -1336,7 +1340,7 @@ press:
 - date: ''
   title: Artificial intelligence press releases
   url: https://newsroom.ibm.com/press-releases-artificial-intelligence
-random_paper: 4
+random_paper: 32
 rate_limits:
 - limit_count: 2
   name: IBM Rate Limits
@@ -1372,14 +1376,14 @@ scopes:
   summary_line: 7 scopes
 score:
   band: exemplar
-  composite: 67.3
+  composite: 67.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.58
+      contribution: 3.57
       facet: regulatory
       mean: 17.9
-      score: 41.8
+      score: 41.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1389,15 +1393,15 @@ score:
       weight: 0.1
     base: 64.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.26
+    uncapped: 67.25
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 50
     catalog_earned: 63.8
     catalog_earned_first_party: 8.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -0.1
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
@@ -1405,7 +1409,7 @@ score:
     developer_ergonomics: 72.7
     discoverability: 75.0
     operational_transparency: 54.8
-  previous_composite: 67.1
+  previous_composite: 67.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1421,9 +1425,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 41.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

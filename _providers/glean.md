@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -204,7 +208,7 @@ common:
   url: plans/glean-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/glean/capabilities/glean-capability-edges.yml
-  title: ''
+  title: Glean Business Capability Map
   type: CapabilityMap
   url: capabilities/glean-capability-edges.yml
 - group: agent
@@ -284,6 +288,10 @@ common:
   title: ''
   type: ChangeLog
   url: https://developers.glean.com/changelog
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.glean.com/connectors
 - group: agent
   title: ''
   type: LlmsText
@@ -294,47 +302,47 @@ common:
   type: Attestations
   url: compliance/glean-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleanwork/glean-agent-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleanwork/claude-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleanwork/glean-plugins-vnext
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleanwork/pluginpack
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleanwork/agent-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleanwork/cursor-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleanwork/codex-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleanwork/configure-agents
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleanwork/mcp-server-tester
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleanwork/dev-tools
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleanwork/glean-mdm
 created: '2026-05-23'
@@ -366,12 +374,12 @@ overview: 'Glean publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Glean catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Glean''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, support, changelog, and 28 more developer resources.'
+  Glean''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, support, changelog, and 29 more developer resources.'
 plans:
 - name: Glean Plans Pricing
   plan_count: 0
   slug: glean-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 2
   name: Glean Rate Limits
@@ -390,15 +398,15 @@ rules:
     warn: 1
   slug: glean-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 26.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.45
+      contribution: 0.92
       facet: regulatory
       mean: 17.9
-      score: 20.9
+      score: 24.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -408,7 +416,7 @@ score:
       weight: 0.1
     base: 26.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.89
+    uncapped: 26.35
   coverage:
     artifact_dirs: 21
     catalog_earned: 43.5
@@ -416,7 +424,7 @@ score:
     catalog_gap: 71.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.5
   facets:
     access_clarity: 19.1
     contract_governance: 13.6
@@ -424,7 +432,7 @@ score:
     developer_ergonomics: 31.9
     discoverability: 75.0
     operational_transparency: 52.4
-  previous_composite: 24.7
+  previous_composite: 25.9
   provenance:
     agentic_access: derived
     contracts:
@@ -438,9 +446,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

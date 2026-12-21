@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 22.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API providing access to Alpen Labs data ingestion, analytics, and reporting services.
@@ -219,7 +223,7 @@ overview: 'Alpen Labs is listed with 2 APIs on the [APIs.io](https://apis.io/) n
 
 
   Alpen Labs'' developer surface includes CLI, documentation, getting-started guide, engineering blog, and 24 more developer resources.'
-random_paper: 5
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -235,18 +239,18 @@ rules:
   slug: alpen-org-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.5
       weight: 0.15
     base: 31.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.92
+    uncapped: 33.22
   coverage:
     artifact_dirs: 25
     catalog_earned: 46.8
@@ -262,7 +266,7 @@ score:
     developer_ergonomics: 32.6
     discoverability: 68.3
     operational_transparency: 14.3
-  previous_composite: 32.6
+  previous_composite: 32.9
   provenance:
     conformance: first-party
     contracts:
@@ -276,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -289,7 +293,7 @@ security:
 - kind: domain-security
   name: Alpen Labs Domain Security
   slug: alpen-org-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Alpen Labs Vulnerability Disclosure
   slug: alpen-org-vulnerability-disclosure

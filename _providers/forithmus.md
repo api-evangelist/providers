@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 129
   human_in_the_loop: 3
@@ -258,7 +262,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/forithmus/capabilities/forithmus-capability-edges.yml
-  title: ''
+  title: Forithmus Business Capability Map
   type: CapabilityMap
   url: capabilities/forithmus-capability-edges.yml
 - group: other
@@ -281,31 +285,31 @@ common:
   type: Website
   url: https://forithmus.com
 - group: start
-  title: ''
+  title: Forithmus Research Hub
   type: DeveloperPortal
   url: https://research.forithmus.com
 - group: docs
-  title: ''
+  title: Getting Started
   type: Documentation
   url: https://research.forithmus.com/getting-started
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://research.forithmus.com/getting-started
 - group: build
-  title: ''
+  title: Forithmus on GitHub
   type: GitHubOrganization
   url: https://github.com/forithmus
 - group: company
-  title: ''
+  title: Forithmus News
   type: Blog
   url: https://forithmus.com/news/
 - group: operate
-  title: ''
+  title: Contact
   type: Support
   url: mailto:contact@forithmus.com
 - group: start
-  title: ''
+  title: Sign up for the Research Hub
   type: SignUp
   url: https://research.forithmus.com
 - group: auth
@@ -373,7 +377,7 @@ overview: 'Forithmus publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   Forithmus'' developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, authentication, CLI, and 15 more developer resources.'
-random_paper: 13
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -389,14 +393,14 @@ rules:
   slug: forithmus-rules
 score:
   band: thin
-  composite: 33.2
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.06
+      contribution: 0.24
       facet: regulatory
       mean: 12.1
-      score: 12.5
+      score: 13.7
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -406,7 +410,7 @@ score:
       weight: 0.1
     base: 29.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.16
+    uncapped: 33.34
   coverage:
     artifact_dirs: 26
     catalog_earned: 41.5
@@ -414,7 +418,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -422,7 +426,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 66.1
     operational_transparency: 14.3
-  previous_composite: 32.8
+  previous_composite: 33.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -438,9 +442,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -454,7 +458,7 @@ security:
 - kind: domain-security
   name: Forithmus Domain Security
   slug: forithmus-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Authenticate the Forithmus CLI (device flow)

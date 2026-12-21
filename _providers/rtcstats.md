@@ -24,33 +24,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: true
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.0
-  scored_at: '2026-12-12'
+  score: 75.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -94,7 +98,7 @@ apis:
 - description: Hosted Model Context Protocol server over Streamable HTTP, so coding agents can query analyzed WebRTC sessions. Tools get_quota, list_sessions, get_session, get_observation_explanation and list_filter
   name: rtcStats MCP Server
   slug: rtcstats-mcp-server
-artifact_total: 27
+artifact_total: 22
 collections:
 - collection_type: open
   name: rtcStats rtcStats API API
@@ -117,7 +121,7 @@ common:
   url: integrations/rtcstats-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/rtcstats/capabilities/rtcstats-capability-edges.yml
-  title: ''
+  title: rtcStats Business Capability Map
   type: CapabilityMap
   url: capabilities/rtcstats-capability-edges.yml
 - group: agent
@@ -199,7 +203,7 @@ common:
   type: Releases
   url: https://github.com/rtcstats/rtcstats/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/rtcstats/rtcstats/blob/main/LICENSE
 - group: agent
@@ -350,7 +354,7 @@ common:
   type: PrivacyPolicy
   url: https://rtcstats.com/privacy
 - group: other
-  title: ''
+  title: APIs.json index (provider-hosted)
   type: APIsJSON
   url: https://rtcstats.com/apis.yml
 - group: agent
@@ -435,7 +439,7 @@ common:
   type: Overlay
   url: https://rtcstats.com/schemas/overlay.yaml
 - group: docs
-  title: ''
+  title: Open-source collector (rtcstats-js, rtcstats-server)
   type: Documentation
   url: https://rtcstats.com/kb/open-source
 - group: commercial
@@ -469,11 +473,11 @@ common:
   type: DataLicense
   url: data-license/rtcstats-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://rtcstats.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.rtcstats.com/.well-known/agent-skills/index.json
 created: '2026-08-09'
@@ -520,7 +524,7 @@ network: true
 overview: 'rtcStats publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include WebRTC, Observability, Monitoring, Debugging, and Real-Time Communication.
 
 
-  The rtcStats catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The rtcStats catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   rtcStats'' developer surface includes sandbox, authentication, changelog, documentation, API reference, getting-started guide, support, and 77 more developer resources.'
@@ -534,7 +538,7 @@ plans:
 - name: rtcStats Price Estimates
   plan_count: 0
   slug: rtcstats-price-estimates
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: rtcStats Rate Limits
@@ -552,31 +556,19 @@ rules:
     info: 3
     warn: 11
   slug: rtcstats-provider-spectral
-- authorship: generated
-  effective_rule_count: 104
-  extends:
-  - spectral:oas
-  name: rtcStats API Rules
-  rule_count: 63
-  severity_counts:
-    error: 56
-    hint: 0
-    info: 2
-    warn: 5
-  slug: rtcstats-rules
 score:
   band: exemplar
-  composite: 79.6
+  composite: 79.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.19
+      contribution: 3.38
       facet: regulatory
       mean: 15.1
-      score: 36.4
+      score: 37.6
       weight: 0.15
     - against: base
-      contribution: -5.79
+      contribution: -5.8
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -586,9 +578,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 82.94
+    base: 83.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.63
+    uncapped: 79.9
   coverage:
     artifact_dirs: 50
     catalog_earned: 114.0
@@ -596,18 +588,18 @@ score:
     catalog_gap: 1.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.8
+  delta: 0.3
   facets:
     access_clarity: 95.7
     contract_governance: 100.0
-    contract_quality: 70.2
+    contract_quality: 70.6
     developer_ergonomics: 81.4
     discoverability: 90.0
     operational_transparency: 69.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 72.8
+  previous_composite: 79.6
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -623,10 +615,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 37.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -648,16 +640,8 @@ security:
   name: rtcStats Trust Center
   slug: rtcstats-trust-center
   summary_line: trust center published
-skill_count: 5
+skill_count: 1
 skills:
-- name: rtcstats-analyze-a-webrtc-dump
-  slug: rtcstats-analyze-a-webrtc-dump
-- name: rtcstats-enrich-self-hosted-collector
-  slug: rtcstats-enrich-self-hosted-collector
-- name: rtcstats-query-sessions-over-mcp
-  slug: rtcstats-query-sessions-over-mcp
-- name: rtcstats-triage-bad-sessions
-  slug: rtcstats-triage-bad-sessions
 - name: rtcstats
   slug: rtcstats
 slug: rtcstats

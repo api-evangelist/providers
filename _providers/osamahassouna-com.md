@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-12-12'
+  score: 18.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Email Playbook documentation site
@@ -168,7 +172,7 @@ overview: 'Osama Hassouna is listed with 2 APIs on the [APIs.io](https://apis.io
 
 
   Osama Hassouna''s developer surface includes CLI, getting-started guide, documentation, engineering blog, and 13 more developer resources.'
-random_paper: 23
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 68
@@ -184,20 +188,20 @@ rules:
   slug: osamahassouna-com-rules
 score:
   band: emerging
-  composite: 19.2
+  composite: 19.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     base: 20.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.18
+    uncapped: 19.48
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 46.2
     catalog_earned_first_party: 0.0
     catalog_gap: 68.9
@@ -222,7 +226,7 @@ score:
     - mena
     - middle-east
     - north-africa
-  previous_composite: 18.9
+  previous_composite: 19.2
   provenance:
     conformance: derived
     contracts:
@@ -236,9 +240,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.6
-  scored_at: '2026-12-12'
+  score: 63.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 167
   slug: fodda-ai-agentic-access
   summary_line: 167 operations · 32 acting
-api_count: 4
+api_count: 5
 apis:
 - description: 'Hosted Model Context Protocol server at mcp.fodda.ai exposing 53 tools (tools-manifest.json, v1.46.79) over streamable-http (/mcp), SSE (/sse), a curated 17-tool Microsoft Copilot endpoint (/copilot) '
   name: Fodda MCP Server
@@ -401,7 +405,7 @@ common:
   url: https://app.fodda.ai/connections
 - group: other
   href: https://artifacts.apis.io/fodda-ai/capabilities/fodda-ai-capability-edges.yml
-  title: ''
+  title: Fodda (PSFK) Business Capability Map
   type: CapabilityMap
   url: capabilities/fodda-ai-capability-edges.yml
 - group: company
@@ -466,7 +470,7 @@ common:
   type: LLMsTxt
   url: llms/fodda-ai-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://www.fodda.ai/llms.txt
 - group: agent
@@ -475,7 +479,19 @@ common:
   type: WellKnown
   url: well-known/fodda-ai-well-known.yml
 - group: other
-  title: ''
+  title: Fodda APIs.json (provider-hosted, v0.18)
+  type: APIsJSON
+  url: https://www.fodda.ai/apis.json
+- group: docs
+  title: Fodda Public API OpenAPI 3.1 (provider-hosted)
+  type: OpenAPI
+  url: https://www.fodda.ai/openapi.public.json
+- group: other
+  title: Fodda API capabilities manifest (provider-hosted, REST and MCP)
+  type: CapabilityManifest
+  url: https://www.fodda.ai/api-capabilities.json
+- group: other
+  title: RFC 9727 api-catalog linkset (provider-hosted)
   type: APICatalog
   url: https://www.fodda.ai/.well-known/api-catalog.json
 - group: other
@@ -514,7 +530,7 @@ common:
   type: OAuthScopes
   url: scopes/fodda-ai-scopes.yml
 - group: other
-  title: ''
+  title: OIDC discovery (Clerk-delegated authorization server)
   type: OpenIDConnect
   url: https://clerk.fodda.ai/.well-known/openid-configuration
 - group: design
@@ -563,7 +579,7 @@ common:
   type: ChangeLog
   url: changelog/fodda-ai-changelog.yml
 - group: operate
-  title: ''
+  title: Fodda MCP server CHANGELOG (Keep a Changelog, semver)
   type: ChangeLog
   url: https://github.com/piers-fawkes/fodda-mcp/blob/main/CHANGELOG.md
 - group: design
@@ -652,24 +668,16 @@ common:
   type: DataLicense
   url: data-license/fodda-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/fodda-ai/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://fodda.ai/.well-known/skills/index.json
-coverage:
-  checked: '2026-12-10'
-  detail: Provider's API documentation page renders via JavaScript, preventing direct machine‑readable spec retrieval.
-  evidence:
-  - status: 200
-    url: https://www.fodda.ai
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-09-19'
-description: 'Fodda is the agent-native research layer built by PSFK, the trend-intelligence publisher, exposing 250+ expert-curated knowledge graphs (retail, beauty, fashion, sport, food and beverage, travel, technology), named-expert "Human Agent" digital twins, earnings-call intelligence across 500+ consumer-sector companies, and 80+ live institutional data sources (FRED, BEA, BLS, Census, ONS, Eurostat, ECB and more) to AI agents. It is reachable three ways from one data core: a REST API at api.fodda.ai (OpenAPI 3.1, 157 operations, per-operation price extensions), a hosted MCP server at mcp.fodda.ai (streamable-http, SSE, a curated Copilot endpoint, OAuth via Clerk with dynamic client registration, plus a stdio package on npm), and an A2A agent at mcp.fodda.ai/a2a discovered from /.well-known/agent-card.json. Access is metered per API call ($0.50) with three rails: an X-API-Key account key with a free monthly tier, enterprise OIDC bearer tokens, and a zero-onboarding Machine Payments
-  Protocol flow in which any unauthenticated request answers HTTP 402 with the exact price and a Stripe Shared Payment Token is presented on retry. The catalog itself is published as an Open Knowledge Format bundle, an RFC 9727 api-catalog linkset, llms.txt/agents.txt manifests, and ten MIT-licensed installable Agent Skills.'
+description: Fodda is the AI Context Layer, built with founding knowledge partner PSFK, exposing expert-curated knowledge graphs (retail, beauty, fashion, sports, food and beverage, travel, technology), callable Human Agent and Classic Agent digital twins, earnings-call intelligence across public companies, and live institutional data feeds (FRED, BLS, ECB, Eurostat, IMF PortWatch, SEC EDGAR, GLEIF, Federal Register, EUR-Lex, TED, EIA, Crossref, ROR and more). It is reachable from one data core via a REST API at api.fodda.ai (public OpenAPI 3.1 at https://www.fodda.ai/openapi.public.json), a remote Streamable HTTP MCP server at https://mcp.fodda.ai/mcp (OAuth or a personal connection URL), and an A2A agent discovered from /.well-known/agent-card.json. A free Base tier includes monthly API calls with no credit card required, then $0.50 per call, plus zero-onboarding HTTP 402 settlement via x402 (USDC on Base). Machine-readable manifests live at https://www.fodda.ai/apis.json, https://www.fodda.ai/api-capabilities.json
+  and https://www.fodda.ai/llms.txt.
 finops:
 - has_sources: true
   method: derived
@@ -707,13 +715,13 @@ modified: '2026-09-19'
 name: Fodda (PSFK)
 nav: Providers
 network: true
-overview: 'Fodda (PSFK) publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Accounts API, Admin API, Analysts API, and 21 more. Tagged areas include Market Intelligence, Trend Research, Knowledge Graph, Consumer Insights, and Earnings Intelligence.
+overview: 'Fodda (PSFK) publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Accounts API, Admin API, Analysts API, and 21 more. Tagged areas include Market Intelligence, Trend Research, Knowledge Graph, Consumer Insights, and Earnings Intelligence.
 
 
   The Fodda (PSFK) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  Fodda (PSFK)''s developer surface includes signup flow, documentation, API reference, getting-started guide, support, FAQ, engineering blog, and 59 more developer resources.'
+  Fodda (PSFK)''s developer surface includes signup flow, documentation, API reference, getting-started guide, support, FAQ, engineering blog, and 62 more developer resources.'
 plans:
 - name: Fodda (PSFK) Plans Pricing
   plan_count: 4
@@ -721,7 +729,7 @@ plans:
 - name: Fodda (PSFK) Price Estimates
   plan_count: 0
   slug: fodda-ai-price-estimates
-random_paper: 1
+random_paper: 37
 rate_limits:
 - limit_count: 2
   name: Fodda (PSFK) Rate Limits
@@ -734,10 +742,10 @@ rules:
   name: Fodda (PSFK) API Rules
   rule_count: 52
   severity_counts:
-    error: 36
+    error: 38
     hint: 0
     info: 4
-    warn: 12
+    warn: 10
   slug: fodda-ai-rules
 scopes:
 - name: Fodda (PSFK) Scopes
@@ -750,10 +758,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.31
+      contribution: 4.1
       facet: regulatory
       mean: 19.5
-      score: 48.2
+      score: 46.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -761,32 +769,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.1
+    base: 70.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.7
+    uncapped: 73.66
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 50
     catalog_earned: 82.2
     catalog_earned_first_party: 20.0
     catalog_gap: 32.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
     access_clarity: 85.1
     contract_governance: 35.6
-    contract_quality: 71.2
+    contract_quality: 71.9
     developer_ergonomics: 69.8
     discoverability: 90.0
     operational_transparency: 61.9
-  previous_composite: 70.6
+  previous_composite: 73.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 68.2
+      marker_coverage: 81.8
       total: 22
     mcp: unknown
     skills: first-party
@@ -795,9 +803,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 48.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 46.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

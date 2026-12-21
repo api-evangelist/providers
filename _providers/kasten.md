@@ -29,27 +29,31 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
 - group: other
-  title: ''
+  title: Veeam
   type: ParentCompany
   url: https://apis.io/providers/veeam/
 - group: company
@@ -102,7 +106,7 @@ common:
   url: https://docs.kasten.io/latest/releasenotes.html
 - group: operate
   href: https://artifacts.apis.io/kasten/changelog/kasten-changelog.yml
-  title: ''
+  title: Kasten changelog (structured)
   type: ChangeLog
   url: changelog/kasten-changelog.yml
 - group: design
@@ -172,21 +176,21 @@ overview: 'Kasten is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Kasten''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, changelog, and 18 more developer resources.'
-random_paper: 2
+random_paper: 6
 score:
   band: thin
-  composite: 27.1
+  composite: 27.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     base: 26.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.1
+    uncapped: 27.44
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -202,7 +206,7 @@ score:
     developer_ergonomics: 37.2
     discoverability: 55.4
     operational_transparency: 19.0
-  previous_composite: 26.8
+  previous_composite: 27.1
   provenance:
     conformance: first-party
   regulatory:
@@ -210,9 +214,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

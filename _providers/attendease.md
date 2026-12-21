@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Organization-level REST API (v2) spanning business units, events, members, attendees, session attendance, check-ins, partners, and contact lists. Authenticated with HMAC-SHA1 request signing (APIAuth)
@@ -93,6 +97,10 @@ common:
   title: ''
   type: Blog
   url: https://eventupplanner.com/blog/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://eventupplanner.com/integrations/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -236,30 +244,30 @@ network: true
 overview: 'Attendease is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Event, Event Management, Event Marketing, and Conferences.
 
 
-  Attendease''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, pricing, and 30 more developer resources.'
+  Attendease''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, pricing, and 31 more developer resources.'
 plans:
 - name: Attendease Plans Pricing
   plan_count: 3
   slug: attendease-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Attendease Rate Limits
   slug: attendease-rate-limits
 score:
   band: thin
-  composite: 37.3
+  composite: 37.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.07
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 22.2
       weight: 0.15
     base: 36.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.34
+    uncapped: 37.15
   coverage:
     artifact_dirs: 26
     catalog_earned: 57.0
@@ -275,7 +283,7 @@ score:
     developer_ergonomics: 27.3
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 37.5
+  previous_composite: 37.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -285,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -20,7 +20,7 @@ modified: '2026-10-18'
 name: Conviction
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 4
 slug: conviction
 tags:
 - Venture Capital

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 67.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -384,7 +388,7 @@ common:
   url: well-known/usecommune-api-security.txt
 - group: other
   href: https://artifacts.apis.io/usecommune/capabilities/usecommune-capability-edges.yml
-  title: ''
+  title: Commune Business Capability Map
   type: CapabilityMap
   url: capabilities/usecommune-capability-edges.yml
 - group: agent
@@ -649,7 +653,7 @@ plans:
 - name: Commune Price Estimates
   plan_count: 0
   slug: usecommune-price-estimates
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Commune Rate Limits
@@ -673,15 +677,15 @@ scopes:
   slug: usecommune-scopes
   summary_line: 14 scopes · authorizationCode
 score:
-  band: exemplar
-  composite: 67.1
+  band: strong
+  composite: 66.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.19
+      contribution: 1.4
       facet: regulatory
       mean: 20.4
-      score: 35.0
+      score: 29.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -689,9 +693,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.6
+    base: 65.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.08
+    uncapped: 66.31
   coverage:
     artifact_dirs: 41
     catalog_earned: 89.8
@@ -699,15 +703,15 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.8
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 78.0
+    contract_quality: 78.1
     developer_ergonomics: 55.2
     discoverability: 85.0
     operational_transparency: 59.5
-  previous_composite: 67.3
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -723,9 +727,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -739,7 +743,7 @@ security:
 - kind: domain-security
   name: Commune Domain Security
   slug: usecommune-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: usecommune-consume-events

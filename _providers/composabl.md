@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 25.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Composabl, now operating as AMESA, provides an advanced modular enterprise system for autonomous agent orchestration.
@@ -153,7 +157,7 @@ overview: 'Composabl is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Composabl''s developer surface includes CLI, changelog, API reference, getting-started guide, documentation, and 12 more developer resources.'
-random_paper: 8
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -169,18 +173,18 @@ rules:
   slug: composabl-rules
 score:
   band: thin
-  composite: 32.5
+  composite: 32.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.19
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 16.4
+      score: 18.6
       weight: 0.15
     base: 32.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.45
+    uncapped: 32.78
   coverage:
     artifact_dirs: 13
     catalog_earned: 36.5
@@ -196,7 +200,7 @@ score:
     developer_ergonomics: 46.5
     discoverability: 64.3
     operational_transparency: 14.3
-  previous_composite: 32.2
+  previous_composite: 32.5
   provenance:
     conformance: derived
     contracts:
@@ -210,9 +214,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

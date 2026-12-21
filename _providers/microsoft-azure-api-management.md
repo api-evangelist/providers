@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: templated
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-12-12'
+  score: 34.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 325
   human_in_the_loop: 0
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 678
   slug: microsoft-azure-api-management-agentic-access
   summary_line: 678 operations · 325 acting
-api_count: 61
+api_count: 60
 apis:
 - description: Azure API Center is the design-time governance and centralized discovery counterpart to Azure API Management. It enables organizations to track all of their APIs - regardless of type, lifecycle stage,
   name: Azure API Center
@@ -2530,91 +2534,6 @@ apis:
     question: Can I issue a shared access token that authorizes a specific user?
   phrasing_ops: 1
   slug: microsoft-azure-api-management-user-token-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The AI API from Microsoft Azure API Management, for ai.
-  name: Microsoft Azure API Management AI API
-  phrasing_intents:
-  - id: AIGateway_ChatCompletions
-    intent: Send a chat completion through the AI gateway
-    question: How do I send chat messages to an Azure OpenAI deployment through API Management's AI gateway?
-  - id: AIGateway_Completions
-    intent: Complete a text prompt through the AI gateway
-    question: Can I send a plain text prompt, not chat messages, to an AI backend via the gateway?
-  - id: AIGateway_Embeddings
-    intent: Create embeddings through the AI gateway
-    question: How do I generate vector embeddings for text through the API Management gateway?
-  phrasing_ops: 3
-  slug: microsoft-azure-api-management-ai-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The APIs API from Microsoft Azure API Management, for apis.
-  name: Microsoft Azure API Management APIs API
-  phrasing_intents:
-  - id: DevPortal_ListApis
-    intent: Browse the APIs published on the developer portal
-    question: What APIs can I discover on this API Management developer portal?
-  - id: DevPortal_GetApi
-    intent: Read an API's documentation on the portal
-    question: How do I open the documentation page for one API on the developer portal?
-  phrasing_ops: 2
-  slug: microsoft-azure-api-management-apis-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Authentication API from Microsoft Azure API Management, for authentication.
-  name: Microsoft Azure API Management Authentication API
-  phrasing_intents:
-  - id: DevPortal_SignIn
-    intent: Open the developer portal sign-in page
-    question: Where do developers sign in to the API Management portal?
-  - id: DevPortal_SignUp
-    intent: Open the developer portal sign-up page
-    question: How does a new developer register an account on the portal?
-  phrasing_ops: 2
-  slug: microsoft-azure-api-management-authentication-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Health API from Microsoft Azure API Management, for health.
-  name: Microsoft Azure API Management Health API
-  phrasing_intents:
-  - id: Gateway_HealthCheck
-    intent: Check gateway health
-    question: Is my API Management gateway up and healthy?
-  - id: SelfHostedGateway_InternalStatus
-    intent: Get a self-hosted gateway's internal status
-    question: How can I see detailed internal status from a self-hosted gateway container?
-  phrasing_ops: 2
-  slug: microsoft-azure-api-management-health-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The MCP API from Microsoft Azure API Management, for mcp.
-  name: Microsoft Azure API Management MCP API
-  phrasing_intents:
-  - id: AIGateway_MCP
-    intent: Send an MCP request through the AI gateway
-    question: Can I call an MCP server that sits behind API Management's AI gateway?
-  phrasing_ops: 1
-  slug: microsoft-azure-api-management-mcp-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Portal API from Microsoft Azure API Management, for portal.
-  name: Microsoft Azure API Management Portal API
-  phrasing_intents:
-  - id: DevPortal_Home
-    intent: Open the developer portal home page
-    question: Where is the landing page of the API Management developer portal?
-  phrasing_ops: 1
-  slug: microsoft-azure-api-management-portal-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Products API from Microsoft Azure API Management, for products.
-  name: Microsoft Azure API Management Products API
-  phrasing_intents:
-  - id: DevPortal_ListProducts
-    intent: Browse products I can subscribe to
-    question: Which API products can I subscribe to in the developer portal?
-  phrasing_ops: 1
-  slug: microsoft-azure-api-management-products-api
 arazzos:
 - description: Send a chat completion through the AI gateway, then embed the same prompt for retrieval.
   name: Azure API Management AI Gateway Chat and Embed
@@ -2700,7 +2619,7 @@ arazzos:
 - description: Find a user by identifier and update it if present, otherwise create it.
   name: Azure API Management Upsert User
   slug: microsoft-azure-api-management-upsert-user-workflow
-artifact_total: 494
+artifact_total: 487
 collections:
 - collection_type: postman
   name: Azure API Management AI Gateway
@@ -2918,7 +2837,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-api-management/capabilities/microsoft-azure-api-management-capability-edges.yml
-  title: ''
+  title: Microsoft Azure API Management Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-api-management-capability-edges.yml
 - group: design
@@ -3086,142 +3005,142 @@ common:
   url: https://www.postman.com/kinlaneapi/microsoft-azure-api-management/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-ai-gateway-chat-and-embed-workflow.yml
-  title: ''
+  title: Azure API Management AI Gateway Chat and Embed
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-ai-gateway-chat-and-embed-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-apply-api-policy-workflow.yml
-  title: ''
+  title: Azure API Management Apply API Policy
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-apply-api-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-backup-service-workflow.yml
-  title: ''
+  title: Azure API Management Backup Service
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-backup-service-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-configure-api-diagnostic-workflow.yml
-  title: ''
+  title: Azure API Management Configure API Diagnostic
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-configure-api-diagnostic-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-configure-graphql-resolver-workflow.yml
-  title: ''
+  title: Azure API Management Configure GraphQL Resolver
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-configure-graphql-resolver-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-configure-logger-diagnostic-workflow.yml
-  title: ''
+  title: Azure API Management Configure Logger and Service Diagnostic
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-configure-logger-diagnostic-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-configure-product-policy-workflow.yml
-  title: ''
+  title: Azure API Management Configure Product Policy
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-configure-product-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-define-api-operation-workflow.yml
-  title: ''
+  title: Azure API Management Define API Operation
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-define-api-operation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-link-product-group-workflow.yml
-  title: ''
+  title: Azure API Management Link Product to Group
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-link-product-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-manage-workspace-named-value-workflow.yml
-  title: ''
+  title: Azure API Management Manage Workspace Named Value
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-manage-workspace-named-value-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-onboard-user-to-group-workflow.yml
-  title: ''
+  title: Azure API Management Onboard User to Group
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-onboard-user-to-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-provision-backend-workflow.yml
-  title: ''
+  title: Azure API Management Provision Backend
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-provision-backend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-provision-certificate-backend-workflow.yml
-  title: ''
+  title: Azure API Management Provision Certificate for Backend
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-provision-certificate-backend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-provision-product-link-api-workflow.yml
-  title: ''
+  title: Azure API Management Provision Product and Link API
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-provision-product-link-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-provision-service-workflow.yml
-  title: ''
+  title: Azure API Management Provision Service
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-provision-service-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-provision-subscription-keys-workflow.yml
-  title: ''
+  title: Azure API Management Provision Subscription and Retrieve Keys
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-provision-subscription-keys-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-provision-workspace-api-workflow.yml
-  title: ''
+  title: Azure API Management Provision Workspace API
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-provision-workspace-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-provision-workspace-product-subscription-workflow.yml
-  title: ''
+  title: Azure API Management Provision Workspace Product and Subscription
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-provision-workspace-product-subscription-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-publish-api-release-workflow.yml
-  title: ''
+  title: Azure API Management Publish API Release
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-publish-api-release-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-register-api-schema-workflow.yml
-  title: ''
+  title: Azure API Management Register API Schema
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-register-api-schema-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-register-gateway-link-api-workflow.yml
-  title: ''
+  title: Azure API Management Register Gateway and Link API
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-register-gateway-link-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-rotate-subscription-keys-workflow.yml
-  title: ''
+  title: Azure API Management Rotate Subscription Keys
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-rotate-subscription-keys-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-set-service-policy-workflow.yml
-  title: ''
+  title: Azure API Management Set Global Service Policy
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-set-service-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-tag-api-workflow.yml
-  title: ''
+  title: Azure API Management Tag and Label an API
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-tag-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-tag-product-workflow.yml
-  title: ''
+  title: Azure API Management Tag a Product
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-tag-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-upsert-api-workflow.yml
-  title: ''
+  title: Azure API Management Upsert API
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-upsert-api-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-upsert-product-workflow.yml
-  title: ''
+  title: Azure API Management Upsert Product
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-upsert-product-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-api-management/arazzo/microsoft-azure-api-management-upsert-user-workflow.yml
-  title: ''
+  title: Azure API Management Upsert User
   type: Arazzo
   url: arazzo/microsoft-azure-api-management-upsert-user-workflow.yml
 - group: company
@@ -3418,7 +3337,7 @@ common:
   type: FinOps
   url: finops/microsoft-azure-api-management-finops.yml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/Azure/azure-api-mcp
 - group: other
@@ -3427,7 +3346,7 @@ common:
   type: Attestations
   url: compliance/microsoft-azure-api-management-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/azure-samples/AI-Gateway
 created: '2026-03-16'
@@ -4176,7 +4095,7 @@ modified: '2026-09-16'
 name: Microsoft Azure API Management
 nav: Providers
 network: true
-overview: 'Microsoft Azure API Management publishes 61 API contracts, indexed on the [APIs.io](https://apis.io/) network as 140 APIs, including ApiDiagnostic API, ApiIssue API, ApiManagementOperations API, and 137 more. Tagged areas include A2A, AI Gateway, API Center, API Gateway, and API Management.
+overview: 'Microsoft Azure API Management publishes 60 API contracts, indexed on the [APIs.io](https://apis.io/) network as 133 APIs, including ApiDiagnostic API, ApiIssue API, ApiManagementOperations API, and 130 more. Tagged areas include A2A, AI Gateway, API Center, API Gateway, and API Management.
 
 
   The Microsoft Azure API Management catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -4187,7 +4106,7 @@ plans:
 - name: Microsoft Azure API Management Plans Pricing
   plan_count: 11
   slug: microsoft-azure-api-management-plans-pricing
-random_paper: 11
+random_paper: 35
 rate_limits:
 - limit_count: 6
   name: Microsoft Azure API Management Rate Limits
@@ -4235,14 +4154,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 79.2
+  composite: 79.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -4250,33 +4169,33 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 73.17
+    base: 73.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.19
+    uncapped: 79.43
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 49
     catalog_earned: 93.0
     catalog_earned_first_party: 24.0
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 45.5
-    contract_quality: 63.3
+    contract_quality: 63.8
     developer_ergonomics: 91.3
     discoverability: 76.7
     operational_transparency: 78.6
-  previous_composite: 79.1
+  previous_composite: 79.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 10
-      marker_coverage: 7.0
-      total: 143
+      derived: 0
+      marker_coverage: 0.0
+      total: 132
     mcp: derived
     skills: derived
   regulatory:
@@ -4288,9 +4207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

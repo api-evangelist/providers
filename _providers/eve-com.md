@@ -26,24 +26,36 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
+coverage:
+  checked: '2026-12-20'
+  detail: 'Marked dead 2026-12-20: eve.com now belongs to CCP Games'' EVE Online, not this company; no other company site was found.'
+  evidence:
+  - status: serves EVE Online (CCP Games)
+    url: https://www.eve.com
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Eve.com was a dot-com era e-commerce retailer of prestige beauty and personal care products, founded in 1998 by Mariam Naficy and Varsha Rao. It raised venture funding from Lightspeed Venture Partners (1999) and reached a Series B before being acquired by Idealab in 2000, after which the business ceased independent operations. It is retained in the API Evangelist network only as a historical Lightspeed portfolio lead; it published no developer program, API, SDKs, or documentation. The eve.com domain is today operated by an unrelated entity (CCP Games / the EVE Online game universe) and is not a surface for this company, so no live API or developer artifacts can be harvested for it.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/eve-com.png
@@ -53,7 +65,7 @@ name: Eve Com
 nav: Providers
 network: true
 overview: Eve Com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Retail, Beauty, and Cosmetics.
-random_paper: 12
+random_paper: 4
 score:
   band: minimal
   composite: 0.0
@@ -89,8 +101,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

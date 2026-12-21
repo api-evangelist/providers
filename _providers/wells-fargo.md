@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
@@ -28,26 +28,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-12-12'
+  score: 27.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -76,22 +80,6 @@ apis:
     question: Can I cancel an ACH payment before it goes out?
   phrasing_ops: 4
   slug: ach-payments-api
-- baseURL: https://api.wellsfargo.com
-  baseurl_source: declared
-  description: Account information and balance queries.
-  name: wells-fargo Accounts API
-  phrasing_intents:
-  - id: listAccounts
-    intent: List commercial accounts
-    question: Which commercial accounts does my business have?
-  - id: getAccountBalances
-    intent: Get a commercial account's balances
-    question: What is the current and available balance on one of my commercial accounts?
-  - id: getAccounts
-    intent: List all accounts
-    question: Can I get a simple list of all my accounts with type and status?
-  phrasing_ops: 3
-  slug: wells-fargo-accounts-api
 - baseURL: https://api.wellsfargo.com
   baseurl_source: declared
   description: Batch ACH payment file management.
@@ -127,8 +115,24 @@ apis:
   slug: wells-fargo-payments-api
 - baseURL: https://api.wellsfargo.com
   baseurl_source: declared
+  description: Account information and balance queries.
+  name: Wells Fargo Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List commercial accounts
+    question: Which commercial accounts does my business have?
+  - id: getAccountBalances
+    intent: Get a commercial account's balances
+    question: What is the current and available balance on one of my commercial accounts?
+  - id: listAccounts
+    intent: List all accounts
+    question: Can I get a simple list of all my accounts with type and status?
+  phrasing_ops: 3
+  slug: wells-fargo-accounts-api
+- baseURL: https://api.wellsfargo.com
+  baseurl_source: declared
   description: Retrieve and search account transaction data.
-  name: wells-fargo Transactions API
+  name: Wells Fargo Transactions API
   phrasing_intents:
   - id: listAccountTransactions
     intent: List transactions on an account
@@ -141,7 +145,7 @@ apis:
     question: Can I list transactions across several accounts at once?
   phrasing_ops: 3
   slug: wells-fargo-transactions-api
-artifact_total: 33
+artifact_total: 38
 collections:
 - collection_type: open
   name: Wells Fargo Account Transactions API
@@ -168,6 +172,69 @@ collections:
   name: Wells Fargo Account Accounts Transactions API
   slug: open-wells-fargo-transactions-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/wells-fargo/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/wells-fargo/rules/wells-fargo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wells-fargo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wells-fargo/rules/wells-fargo-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wells-fargo-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wells-fargo/json-ld/wells-fargo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/wells-fargo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/wells-fargo/data-model/wells-fargo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/wells-fargo-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/wells-fargo/errors/wells-fargo-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/wells-fargo-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/wells-fargo/conformance/wells-fargo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/wells-fargo-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/wells-fargo/overlays/wells-fargo-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/wells-fargo-accounts-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/wells-fargo/hosts/wells-fargo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wells-fargo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/wells-fargo/integrations/wells-fargo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/wells-fargo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/wells-fargo/vendors/wells-fargo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wells-fargo-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.wellsfargo.com/privacy-security/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.wellsfargo.com/guides/user-guides/getting-started/getting-started
 - group: operate
   href: https://artifacts.apis.io/wells-fargo/rate-limits/wells-fargo-rate-limits.yml
   title: ''
@@ -189,7 +256,7 @@ common:
   url: plans/wells-fargo-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/wells-fargo/capabilities/wells-fargo-capability-edges.yml
-  title: ''
+  title: Wells Fargo Business Capability Map
   type: CapabilityMap
   url: capabilities/wells-fargo-capability-edges.yml
 - group: operate
@@ -273,7 +340,15 @@ common:
   title: ''
   type: DataLicense
   url: data-license/wells-fargo-data-license.yml
-description: Wells Fargo is a diversified, community-based financial services company providing banking, investment, mortgage, and consumer and commercial finance through thousands of stores and digital channels. Wells Fargo operates a comprehensive developer portal at developer.wellsfargo.com offering open banking APIs for payments, account data, and treasury management. The Gateway API platform handles over 1.5 billion API calls annually and supports commercial banking customers with ACH, wire, RTP, FedNow, and data reporting capabilities.
+coverage:
+  checked: '2026-12-13'
+  detail: Developer portal pages are rendered via JavaScript and no machine‑readable OpenAPI spec could be retrieved (GET https://api.wellsfargo.com/openapi.json returned 400).
+  evidence:
+  - status: 400
+    url: https://api.wellsfargo.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
+description: Wells Fargo is a diversified, community‑based financial services company that provides banking, investment, mortgage, and consumer and commercial finance through thousands of physical locations and digital channels. The firm operates a comprehensive developer portal at developer.wellsfargo.com, offering open banking APIs for payments, account data, and treasury management. Its Gateway API platform processes over 1.5 billion API calls annually, supporting commercial banking customers with ACH, wire, RTP, FedNow, and extensive data reporting capabilities. Wells Fargo emphasizes community strengthening, economic empowerment, and sustainability across its services.
 examples:
 - key_count: 2
   name: Wells Fargo Account Transactions Api Listaccounttransactions Example
@@ -297,9 +372,18 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wells-fargo.png
 json_schemas:
+- name: AccountBalance
+  property_count: 6
+  slug: wells-fargo-account-balance
+- name: AccountListResponse
+  property_count: 1
+  slug: wells-fargo-account-list-response
 - name: Wells Fargo ACH Payment
   property_count: 16
   slug: wells-fargo-ach-payment
+- name: TransactionListResponse
+  property_count: 3
+  slug: wells-fargo-transaction-list-response
 - name: Wells Fargo Transaction
   property_count: 14
   slug: wells-fargo-transaction
@@ -320,13 +404,13 @@ modified: '2026-05-19'
 name: Wells Fargo
 nav: Providers
 network: true
-overview: 'Wells Fargo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including ACH Payments API, wells-fargo Accounts API, wells-fargo Payment Batches API, and 3 more. Tagged areas include Fortune 100, Banking, and Consumer Banking.
+overview: 'Wells Fargo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including ACH Payments API, wells-fargo Payment Batches API, wells-fargo Payment Returns API, and 3 more. Tagged areas include Fortune 100, Banking, Consumer Banking, Finance, and Open Banking.
 
 
   The Wells Fargo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Wells Fargo''s developer surface includes pricing, support, authentication, documentation, and 19 more developer resources.'
+  Wells Fargo''s developer surface includes getting-started guide, pricing, support, authentication, documentation, and 31 more developer resources.'
 plans:
 - name: Wells Fargo Plans Pricing
   plan_count: 9
@@ -386,14 +470,14 @@ scopes:
   summary_line: 4 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 45.2
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.72
+      contribution: 0.48
       facet: regulatory
       mean: 20.4
-      score: 25.2
+      score: 23.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -401,41 +485,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.21
+    base: 51.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.22
+    uncapped: 51.63
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 71.4
+    artifact_dirs: 45
+    catalog_earned: 80.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.6
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 6.4
   facets:
-    access_clarity: 68.1
-    contract_governance: 27.3
-    contract_quality: 71.7
-    developer_ergonomics: 16.3
-    discoverability: 58.9
+    access_clarity: 76.6
+    contract_governance: 31.8
+    contract_quality: 75.0
+    developer_ergonomics: 29.7
+    discoverability: 67.9
     operational_transparency: 9.5
-  previous_composite: 45.3
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 25.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -449,10 +536,19 @@ security:
   name: Wells Fargo Domain Security
   slug: wells-fargo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: wells-fargo-ach-payments-create-and-retrieve
+  slug: wells-fargo-ach-payments-create-and-retrieve
+- name: wells-fargo-payments-create-and-list
+  slug: wells-fargo-payments-create-and-list
 slug: wells-fargo
 tags:
 - Fortune 100
 - Banking
 - Consumer Banking
+- Finance
+- Open Banking
+- Payments
 website: https://www.wellsfargo.com
 ---

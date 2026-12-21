@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.1
-  scored_at: '2026-12-12'
+  score: 57.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1210
   human_in_the_loop: 16
@@ -237,6 +241,32 @@ apis:
   conformant_ops: 0
   description: The agency API from Automattic — 88 operation(s) for agency.
   name: Automattic Agency API
+  phrasing_intents:
+  - id: getWpcomV2Agency
+    intent: Get my agency profile
+    question: How do I see the agency profile I registered?
+  - id: postWpcomV2Agency
+    intent: Register an agency
+    question: How do I register my agency with WordPress.com?
+  - id: getWpcomV2AgencyBlogbyBlogId
+    intent: Get an agency site's details
+    question: How do I look up the details of a site my agency manages?
+  - id: getWpcomV2AgencyEmbedsTipalti
+    intent: Get Tipalti embed for an agency
+    question: Where do I get the Tipalti payment link for my agency?
+  - id: getWpcomV2AgencyExistsName
+    intent: Check if an agency name is taken
+    question: Is a particular agency name already registered?
+  - id: getWpcomV2AgencyExistsUrl
+    intent: Check if an agency URL is taken
+    question: Is a given website URL already registered to an agency?
+  - id: postWpcomV2AgencyHelpPressableSupport
+    intent: Contact Pressable support for an agency
+    question: How do I contact Pressable support on behalf of my agency?
+  - id: postWpcomV2AgencyHelpZendeskCreateTicket
+    intent: Open a Zendesk ticket for an agency
+    question: How do I open a Zendesk support ticket for my agency?
+  phrasing_ops: 120
   slug: automattic-agency-api
 - baseURL: https://public-api.wordpress.com
   baseurl_source: contract
@@ -655,6 +685,32 @@ apis:
   baseurl_source: contract
   description: The block-editor API from Automattic — 6 operation(s) for block-editor.
   name: Automattic Block Editor API
+  phrasing_intents:
+  - id: getWpcomV2SitesbyWpcomSiteBlockEditor
+    intent: Get the block editor settings for a site
+    question: What block editor settings are configured for my site?
+  - id: getWpcomV2SitesbyWpcomSiteBlockEditorHasSeenSellerCelebrationModal
+    intent: Check whether the seller celebration modal was seen
+    question: Has the seller celebration modal been seen on my site?
+  - id: postWpcomV2SitesbyWpcomSiteBlockEditorHasSeenSellerCelebrationModal
+    intent: Record that the seller celebration modal was seen
+    question: Can I record that a visitor saw the seller celebration modal?
+  - id: putWpcomV2SitesbyWpcomSiteBlockEditorHasSeenSellerCelebrationModal
+    intent: Mark the seller celebration modal as seen
+    question: How do I mark the seller celebration modal as seen on my site?
+  - id: patchWpcomV2SitesbyWpcomSiteBlockEditorHasSeenSellerCelebrationModal
+    intent: Update the seller celebration modal seen state
+    question: Can I patch the seller celebration modal seen state for a site?
+  - id: getWpcomV2SitesbyWpcomSiteBlockEditorHasSeenVideoCelebrationModal
+    intent: Check whether the video celebration modal was seen
+    question: Has the video celebration modal been seen on my site?
+  - id: postWpcomV2SitesbyWpcomSiteBlockEditorHasSeenVideoCelebrationModal
+    intent: Record that the video celebration modal was seen
+    question: Can I record that a visitor saw the video celebration modal?
+  - id: putWpcomV2SitesbyWpcomSiteBlockEditorHasSeenVideoCelebrationModal
+    intent: Mark the video celebration modal as seen
+    question: How do I mark the video celebration modal as seen on my site?
+  phrasing_ops: 17
   slug: automattic-block-editor-api
 - baseURL: https://public-api.wordpress.com
   baseurl_source: contract
@@ -4528,6 +4584,32 @@ apis:
   baseurl_source: contract
   description: The reader API from Automattic — 106 operation(s) for reader.
   name: Automattic Reader API
+  phrasing_intents:
+  - id: getWpcomV2ReaderAtmosphereConnections
+    intent: List Atmosphere connections
+    question: Which Atmosphere connections exist for my reader account?
+  - id: postWpcomV2ReaderAtmosphereConnections
+    intent: Connect an Atmosphere account
+    question: How do I connect my WordPress.com reader account to an Atmosphere connection?
+  - id: getWpcomV2ReaderAtmosphereConnectionsbyId
+    intent: Get an Atmosphere connection
+    question: What are the details of one Atmosphere connection?
+  - id: deleteWpcomV2ReaderAtmosphereConnectionsbyId
+    intent: Disconnect an Atmosphere connection
+    question: How do I disconnect an Atmosphere connection from my reader account?
+  - id: postWpcomV2ReaderAtmosphereConnectionsbyIdBlobs
+    intent: Send a blob to an Atmosphere connection
+    question: Can I send a blob of data to an Atmosphere connection?
+  - id: postWpcomV2ReaderAtmosphereConnectionsbyIdFollows
+    intent: Follow a subject on Atmosphere
+    question: How do I follow a subject on Atmosphere from my reader account?
+  - id: deleteWpcomV2ReaderAtmosphereConnectionsbyIdFollowsbyRkey
+    intent: Unfollow a subject on Atmosphere
+    question: How do I unfollow a subject on Atmosphere?
+  - id: postWpcomV2ReaderAtmosphereConnectionsbyIdLikes
+    intent: Like a post on Atmosphere
+    question: How do I like a post on Atmosphere from my reader account?
+  phrasing_ops: 117
   slug: automattic-reader-api
 - baseURL: https://public-api.wordpress.com
   baseurl_source: contract
@@ -7100,163 +7182,163 @@ common:
   type: DataLicense
   url: data-license/automattic-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/wordpress-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/skillsmith
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/design-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/bymilesai-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/wp-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/wordpress-skill-experiments
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/jetpack
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/sensei
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/wordpress-activitypub
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/studio
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/vip-go-mu-plugins-built
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/claude-code-wordpress.com
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/wordpress-atmosphere
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/pressship
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/data-liberation-agent
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/docspress
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/claude-woocommerce-toolkit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/wordpress-cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/vip-go-mu-plugins-ext
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/cursor-wpcom-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/agentic-analytics
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/studio-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/Agent-Use-Cases
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/wordpress-antigravity-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/grok-jetpack-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/cursor-jetpack-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/vip-agentforce
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/grok-wpcom-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/cloudup-claude-code
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/claude-gutenberg-triage-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/woocommerce-services
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/simplenote-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/wpscan-vulnerability-test-bench
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/design-polish-suite
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/wp-real-time-collaboration
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/wp-ability-evals
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/emulated-testing
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/demo-recorder
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/paypal-payment-buttons-v2
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/automattic/mcp-schema-php
 created: '2026-07-31'
@@ -7294,7 +7376,7 @@ plans:
 - name: Automattic Price Estimates
   plan_count: 0
   slug: automattic-price-estimates
-random_paper: 19
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -7315,14 +7397,14 @@ scopes:
   summary_line: 21 scopes · authorizationCode/refreshToken/clientCredentials
 score:
   band: strong
-  composite: 64.1
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -7332,7 +7414,7 @@ score:
       weight: 0.1
     base: 60.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.1
+    uncapped: 64.38
   coverage:
     artifact_dirs: 43
     catalog_earned: 56.5
@@ -7340,7 +7422,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -7359,7 +7441,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.0
+  previous_composite: 64.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -7375,9 +7457,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -235,7 +239,7 @@ common:
   url: packages/flowdock-packages.yml
 - group: other
   href: https://artifacts.apis.io/flowdock/capabilities/flowdock-capability-edges.yml
-  title: ''
+  title: Flowdock (Discontinued) Business Capability Map
   type: CapabilityMap
   url: capabilities/flowdock-capability-edges.yml
 - group: agent
@@ -333,6 +337,46 @@ common:
   title: Hubot adapter for Flowdock
   type: SDKs
   url: https://github.com/flowdock/hubot-flowdock
+- group: build
+  title: Jenkins notifier
+  type: Integrations
+  url: https://github.com/flowdock/jenkins-flowdock-plugin
+- group: build
+  title: JIRA notifier
+  type: Integrations
+  url: https://github.com/flowdock/flowdock-jira-plugin
+- group: build
+  title: Git post-receive hook
+  type: Integrations
+  url: https://github.com/flowdock/flowdock-git-hook
+- group: build
+  title: Subversion hook
+  type: Integrations
+  url: https://github.com/flowdock/flowdock-svn-hook
+- group: build
+  title: Confluence integration
+  type: Integrations
+  url: https://github.com/flowdock/flowdock-confluence-plugin
+- group: build
+  title: Capistrano notifier
+  type: Integrations
+  url: https://github.com/flowdock/capistrano-flowdock
+- group: build
+  title: Dropbox integration
+  type: Integrations
+  url: https://github.com/flowdock/dropbox-flowdock
+- group: build
+  title: Redmine integration (unmaintained)
+  type: Integrations
+  url: https://github.com/flowdock/redmine_flowdock
+- group: build
+  title: Oulu — Flowdock IRC Gateway
+  type: Integrations
+  url: https://github.com/flowdock/oulu
+- group: build
+  title: Example integration scaffold
+  type: Integrations
+  url: https://github.com/flowdock/flowdock-example-integration
 - group: build
   title: Erlang (eflowdock)
   type: SDKs
@@ -465,7 +509,7 @@ overview: 'Flowdock (Discontinued) publishes 2 API contracts, indexed on the [AP
   The Flowdock (Discontinued) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Flowdock (Discontinued)''s developer surface includes authentication, developer portal, documentation, engineering blog, GitHub presence, and 39 more developer resources.'
+  Flowdock (Discontinued)''s developer surface includes authentication, developer portal, documentation, engineering blog, GitHub presence, and 49 more developer resources.'
 random_paper: 17
 rules:
 - authorship: generated
@@ -542,13 +586,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/flowdock/flowdock-2026-06-20T181333.png
 security:
 - kind: authentication

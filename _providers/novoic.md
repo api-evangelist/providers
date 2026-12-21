@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Direct access to Novoic's speech processing, automated speech recognition, quality control systems, and speech-biomarker models for custom implementations. Access is enterprise/gated; no public develo
@@ -122,21 +126,21 @@ overview: 'Novoic is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Novoic''s developer surface includes engineering blog and 12 more developer resources.'
-random_paper: 10
+random_paper: 14
 score:
   band: emerging
   composite: 15.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.83
+      contribution: -0.73
       facet: regulatory
       mean: 12.1
-      score: 6.6
+      score: 7.2
       weight: 0.15
     base: 15.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.95
+    uncapped: 15.04
   coverage:
     artifact_dirs: 10
     catalog_earned: 32.0
@@ -174,9 +178,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 6.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

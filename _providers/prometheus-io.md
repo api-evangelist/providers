@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-12-12'
+  score: 27.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -416,6 +420,11 @@ collections:
   name: Prometheus API
   slug: open-prometheus-server-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/prometheus-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/prometheus-io/rules/prometheus-io-rules.yml
   title: ''
@@ -431,11 +440,6 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/prometheus-io-vocabulary.yml
-- group: agent
-  href: https://artifacts.apis.io/prometheus-io/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/prometheus-io/data-model/prometheus-io-data-model.yml
   title: ''
@@ -491,7 +495,7 @@ common:
   url: https://prometheus.io/docs/prometheus/latest/getting_started
 - group: other
   href: https://artifacts.apis.io/prometheus-io/capabilities/prometheus-io-capability-edges.yml
-  title: ''
+  title: Prometheus Business Capability Map
   type: CapabilityMap
   url: capabilities/prometheus-io-capability-edges.yml
 - group: company
@@ -509,163 +513,163 @@ common:
   type: DomainSecurity
   url: security/prometheus-io-domain-security.yml
 - group: start
-  title: ''
+  title: Prometheus Homepage
   type: Portal
   url: https://prometheus.io/
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://prometheus.io/docs/introduction/overview/
 - group: docs
-  title: ''
+  title: HTTP API Reference
   type: Documentation
   url: https://prometheus.io/docs/prometheus/latest/querying/api/
 - group: build
-  title: ''
+  title: Prometheus GitHub Organization
   type: SourceCode
   url: https://github.com/prometheus
 - group: build
-  title: ''
+  title: prometheus/prometheus
   type: SourceCode
   url: https://github.com/prometheus/prometheus
 - group: operate
-  title: ''
+  title: Releases
   type: ChangeLog
   url: https://github.com/prometheus/prometheus/releases
 - group: other
-  title: ''
+  title: Download
   type: Download
   url: https://prometheus.io/download/
 - group: operate
-  title: ''
+  title: Community
   type: Forums
   url: https://prometheus.io/community/
 - group: docs
-  title: ''
+  title: Glossary
   type: Documentation
   url: https://prometheus.io/docs/introduction/glossary/
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://prometheus.io/blog/
 - group: commercial
-  title: ''
+  title: CNCF Charter (Governing Body)
   type: TermsOfService
   url: https://github.com/cncf/foundation/blob/main/charter.md
 - group: docs
-  title: ''
+  title: CNCF Project Page
   type: Documentation
   url: https://www.cncf.io/projects/prometheus/
 - group: commercial
-  title: ''
+  title: Project Governance
   type: TermsOfService
   url: https://github.com/prometheus/governance
 - group: commercial
-  title: ''
+  title: License (Apache 2.0)
   type: License
   url: https://github.com/prometheus/prometheus/blob/main/LICENSE
 - group: auth
-  title: ''
+  title: Security Policy
   type: Security
   url: https://github.com/prometheus/prometheus/security/policy
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://github.com/prometheus/prometheus/blob/main/CHANGELOG.md
 - group: build
-  title: ''
+  title: Go Client Library
   type: SDKs
   url: https://github.com/prometheus/client_golang
 - group: build
-  title: ''
+  title: Python Client Library
   type: SDKs
   url: https://github.com/prometheus/client_python
 - group: build
-  title: ''
+  title: Java Client Library
   type: SDKs
   url: https://github.com/prometheus/client_java
 - group: build
-  title: ''
+  title: Ruby Client Library
   type: SDKs
   url: https://github.com/prometheus/client_ruby
 - group: build
-  title: ''
+  title: Rust Client Library
   type: SDKs
   url: https://github.com/prometheus/client_rust
 - group: build
-  title: ''
+  title: Node.js Client Library (community)
   type: SDKs
   url: https://github.com/siimon/prom-client
 - group: build
-  title: ''
+  title: C++ Client Library (community)
   type: SDKs
   url: https://github.com/jupp0r/prometheus-cpp
 - group: build
-  title: ''
+  title: Alertmanager
   type: Tools
   url: https://github.com/prometheus/alertmanager
 - group: build
-  title: ''
+  title: node_exporter
   type: Tools
   url: https://github.com/prometheus/node_exporter
 - group: build
-  title: ''
+  title: blackbox_exporter
   type: Tools
   url: https://github.com/prometheus/blackbox_exporter
 - group: build
-  title: ''
+  title: snmp_exporter
   type: Tools
   url: https://github.com/prometheus/snmp_exporter
 - group: build
-  title: ''
+  title: statsd_exporter
   type: Tools
   url: https://github.com/prometheus/statsd_exporter
 - group: build
-  title: ''
+  title: jmx_exporter
   type: Tools
   url: https://github.com/prometheus/jmx_exporter
 - group: build
-  title: ''
+  title: mysqld_exporter
   type: Tools
   url: https://github.com/prometheus/mysqld_exporter
 - group: build
-  title: ''
+  title: cloudwatch_exporter
   type: Tools
   url: https://github.com/prometheus/cloudwatch_exporter
 - group: build
-  title: ''
+  title: Pushgateway
   type: Tools
   url: https://github.com/prometheus/pushgateway
 - group: build
-  title: ''
+  title: PromLens (PromQL builder)
   type: Tools
   url: https://github.com/prometheus/promlens
 - group: build
-  title: ''
+  title: prom2json
   type: Tools
   url: https://github.com/prometheus/prom2json
 - group: docs
-  title: ''
+  title: OpenMetrics Specification
   type: Documentation
   url: https://github.com/prometheus/OpenMetrics
 - group: docs
-  title: ''
+  title: Design Proposals
   type: Documentation
   url: https://github.com/prometheus/proposals
 - group: docs
-  title: ''
+  title: Installation
   type: Documentation
   url: https://prometheus.io/docs/prometheus/latest/installation/
 - group: other
-  title: ''
+  title: Docker Image
   type: ContainerImage
   url: https://hub.docker.com/r/prom/prometheus
 - group: company
-  title: ''
+  title: CNCF LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/cloud-native-computing-foundation/
 - group: company
-  title: ''
+  title: Twitter / X
   type: Twitter
   url: https://twitter.com/PrometheusIO
 - group: commercial
@@ -678,6 +682,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/prometheus-io-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Prometheus provides API documentation pages but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec was found.
+  evidence:
+  - status: 200
+    url: https://prometheus.io/docs/prometheus/latest/querying/api/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: 2026-05-25 00:00:00+00:00
 description: Prometheus is a Cloud Native Computing Foundation graduated open source systems monitoring and alerting toolkit. A Prometheus server scrapes metrics over HTTP from instrumented targets, stores them in an embedded time series database, and lets operators query, alert, and aggregate them with the PromQL query language. The project pairs the Prometheus server with Alertmanager for alert routing and silencing, official client libraries for Go, Java, Python, Ruby, and Rust, and a large ecosystem of exporters (node, blackbox, snmp, statsd, jmx, mysqld, cloudwatch, consul, graphite, memcached, pushgateway, etc.) for pulling metrics out of existing systems. Prometheus also drives the OpenMetrics exposition format and an experimental Remote Write 2.0 protocol for shipping samples to long-term storage backends.
 examples:
@@ -715,7 +727,7 @@ overview: 'Prometheus publishes 2 API contracts, indexed on the [APIs.io](https:
 
 
   Prometheus'' developer surface includes authentication, getting-started guide, developer portal, documentation, changelog, engineering blog, tooling, and 54 more developer resources.'
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -742,14 +754,14 @@ rules:
   slug: prometheus-io-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 46.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.99
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 21.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -757,25 +769,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.5
+    base: 46.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.62
+    uncapped: 46.69
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.8
+  delta: 1.1
   facets:
     access_clarity: 14.9
     contract_governance: 31.8
     contract_quality: 63.6
-    developer_ergonomics: 66.9
+    developer_ergonomics: 71.4
     discoverability: 57.1
     operational_transparency: 28.6
-  previous_composite: 37.8
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -785,16 +797,16 @@ score:
       marker_coverage: 0.0
       total: 18
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

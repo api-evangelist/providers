@@ -87,7 +87,7 @@ overview: 'DAISCH is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   DAISCH''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 4
+random_paper: 20
 screenshot: https://apis.io/screenshots/daisch/daisch-2026-11-03T130014.png
 security:
 - kind: domain-security

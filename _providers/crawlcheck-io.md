@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 91.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 5
@@ -796,7 +800,7 @@ common:
   url: security/crawlcheck-io-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/crawlcheck-io/capabilities/crawlcheck-io-capability-edges.yml
-  title: ''
+  title: CrawlCheck Business Capability Map
   type: CapabilityMap
   url: capabilities/crawlcheck-io-capability-edges.yml
 - group: build
@@ -826,11 +830,11 @@ common:
   url: plans/crawlcheck-io-plans-pricing.yml
 - group: design
   href: https://artifacts.apis.io/crawlcheck-io/rules/crawlcheck-io-spectral.yaml
-  title: ''
+  title: CrawlCheck OpenAPI contract lint policy (provider-authored)
   type: Spectral
   url: rules/crawlcheck-io-spectral.yaml
 - group: design
-  title: ''
+  title: CrawlCheck Spectral ruleset (provider-hosted)
   type: Spectral
   url: https://crawlcheck.io/openapi/spectral.yaml
 - group: design
@@ -890,7 +894,7 @@ common:
   url: errors/crawlcheck-io-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/crawlcheck-io/conformance/crawlcheck-io-conformance.json
-  title: ''
+  title: CrawlCheck declared conformance (provider-authored)
   type: Conformance
   url: conformance/crawlcheck-io-conformance.json
 - group: design
@@ -899,7 +903,7 @@ common:
   type: Conformance
   url: conformance/crawlcheck-io-conformance.yml
 - group: other
-  title: ''
+  title: CrawlCheck signed evidence verification overlay (provider-hosted)
   type: Overlay
   url: https://crawlcheck.io/openapi/agent-evidence.overlay.json
 - group: other
@@ -1099,17 +1103,93 @@ common:
   type: MCPRegistry
   url: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.emmanuelorta/crawlcheck
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://crawlcheck.io/.well-known/skills/index.json
-coverage:
-  checked: '2026-12-10'
-  detail: OpenAPI JSON is present but requires ownership verification and further processing which was not completed.
-  evidence:
-  - status: 200
-    url: https://crawlcheck.io/openapi.json
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://crawlcheck.io/trust#subprocessors
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://crawlcheck.io/trust#data
+- group: operate
+  title: ''
+  type: IncidentNotification
+  url: https://crawlcheck.io/security#incidents
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://crawlcheck.io/policy#deletion
+- group: other
+  title: ''
+  type: ExitAssistance
+  url: https://crawlcheck.io/trust#retention
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://crawlcheck.io/policy#removal
+- group: design
+  title: ''
+  type: AccessibilityConformance
+  url: https://crawlcheck.io/accessibility
+- group: operate
+  title: ''
+  type: SupportLifetime
+  url: https://crawlcheck.io/docs/api/compatibility
+- group: other
+  title: ''
+  type: AcceptableUse
+  url: https://crawlcheck.io/terms
+- group: learn
+  title: ''
+  type: TrainingDataSummary
+  url: https://crawlcheck.io/policy#ai
+- group: other
+  title: ''
+  type: AITransparency
+  url: https://crawlcheck.io/policy#ai
+- group: other
+  title: ''
+  type: TransparencyReport
+  url: https://crawlcheck.io/trust#numbers
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://crawlcheck.io/policy#gpc
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://crawlcheck.io/.well-known/gpc.json
+- group: other
+  title: ''
+  type: AgeAssurance
+  url: https://crawlcheck.io/terms#age
+- group: commercial
+  title: ''
+  type: FinOps
+  url: https://crawlcheck.io/finops.yaml
+- group: docs
+  title: ''
+  type: AIPreferences
+  url: https://crawlcheck.io/ai-preferences.yaml
+- group: other
+  title: ''
+  type: Eligibility
+  url: https://crawlcheck.io/eligibility.yaml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://crawlcheck.io/deprecation.json
+- group: build
+  title: ''
+  type: Postman
+  url: https://crawlcheck.io/postman/crawlcheck-api.postman_collection.json
+- group: docs
+  title: ''
+  type: OpenAPI
+  url: https://crawlcheck.io/openapi-3.2.json
 created: '2026-11-04'
 description: 'CrawlCheck (crawlcheck.io, owned and operated by VSNARY per its terms of service) checks whether AI systems can read a website: it shows what ChatGPT, Claude, Perplexity and Google crawlers actually get from a site and returns a free A-F grade with every problem named. It offers scheduled monitoring with regression alerts, paid fixes, executive reports, free tools (agent lens, robots.txt and llms.txt audits, Googlebot check, entity map validator), a site registry, datasets, a browser extension, and a developer API with MCP server, OpenAPI, and npm/PyPI SDKs.'
 image: https://crawlcheck.io/og.png
@@ -1163,7 +1243,7 @@ mcp_servers:
 - description: Remote MCP server at crawlcheck.io; 29 tools listed.
   name: CrawlCheck MCP Server
   slug: crawlcheck-mcp-server
-modified: '2026-12-07'
+modified: '2026-12-16'
 name: CrawlCheck
 nav: Providers
 network: true
@@ -1173,12 +1253,12 @@ overview: 'CrawlCheck publishes 4 API contracts, indexed on the [APIs.io](https:
   The CrawlCheck catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CrawlCheck''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 64 more developer resources.'
+  CrawlCheck''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 85 more developer resources.'
 plans:
 - name: CrawlCheck Plans Pricing
   plan_count: 10
   slug: crawlcheck-io-plans-pricing
-random_paper: 20
+random_paper: 28
 rate_limits:
 - limit_count: 6
   name: CrawlCheck Rate Limits
@@ -1203,14 +1283,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 97.3
+  composite: 100.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.09
+      contribution: 11.63
       facet: regulatory
       mean: 15.1
-      score: 49.0
+      score: 92.6
       weight: 0.15
     - against: peer mean
       contribution: 9.29
@@ -1218,9 +1298,9 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 82.87
+    base: 84.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 97.25
+    uncapped: 105.59
   coverage:
     artifact_dirs: 41
     catalog_earned: 107.3
@@ -1228,15 +1308,15 @@ score:
     catalog_gap: 7.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 19.4
+  delta: 2.7
   facets:
-    access_clarity: 85.1
+    access_clarity: 89.4
     contract_governance: 88.6
     contract_quality: 79.8
-    developer_ergonomics: 71.5
+    developer_ergonomics: 76.2
     discoverability: 98.3
     operational_transparency: 85.7
-  previous_composite: 77.9
+  previous_composite: 97.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1252,10 +1332,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 49.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 92.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 100.0

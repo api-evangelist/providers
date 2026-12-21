@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 62.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -390,7 +394,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/zuplo/capabilities/zuplo-capability-edges.yml
-  title: ''
+  title: Zuplo Business Capability Map
   type: CapabilityMap
   url: capabilities/zuplo-capability-edges.yml
 - group: design
@@ -521,7 +525,7 @@ common:
   type: Authentication
   url: authentication/zuplo-authentication.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zuplo/tools
 - group: build
@@ -530,252 +534,260 @@ common:
   url: https://www.postman.com/kinlaneapi/zuplo/overview
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-add-consumer-manager-workflow.yml
-  title: ''
+  title: Zuplo Add a Manager to a Consumer
   type: Arazzo
   url: arazzo/zuplo-add-consumer-manager-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-bulk-issue-consumer-keys-workflow.yml
-  title: ''
+  title: Zuplo Bulk-Issue API Keys to a Consumer
   type: Arazzo
   url: arazzo/zuplo-bulk-issue-consumer-keys-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-create-consumer-and-key-workflow.yml
-  title: ''
+  title: Zuplo Create a Consumer and Issue an API Key
   type: Arazzo
   url: arazzo/zuplo-create-consumer-and-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-deactivate-consumer-key-workflow.yml
-  title: ''
+  title: Zuplo Deactivate a Consumer's API Key
   type: Arazzo
   url: arazzo/zuplo-deactivate-consumer-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-discover-account-and-buckets-workflow.yml
-  title: ''
+  title: Zuplo Discover Account and List Its Buckets
   type: Arazzo
   url: arazzo/zuplo-discover-account-and-buckets-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-find-and-update-bucket-workflow.yml
-  title: ''
+  title: Zuplo Find and Update an API Key Bucket
   type: Arazzo
   url: arazzo/zuplo-find-and-update-bucket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-find-consumer-update-metadata-workflow.yml
-  title: ''
+  title: Zuplo Find a Consumer and Update Its Metadata
   type: Arazzo
   url: arazzo/zuplo-find-consumer-update-metadata-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-find-then-delete-consumer-workflow.yml
-  title: ''
+  title: Zuplo Find and Delete a Consumer
   type: Arazzo
   url: arazzo/zuplo-find-then-delete-consumer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-map-custom-domain-workflow.yml
-  title: ''
+  title: Zuplo Map a Custom Domain to a Deployment
   type: Arazzo
   url: arazzo/zuplo-map-custom-domain-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-onboard-consumer-with-key-workflow.yml
-  title: ''
+  title: Zuplo Onboard a Consumer With an API Key
   type: Arazzo
   url: arazzo/zuplo-onboard-consumer-with-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-provision-api-key-bucket-workflow.yml
-  title: ''
+  title: Zuplo Provision an API Key Bucket
   type: Arazzo
   url: arazzo/zuplo-provision-api-key-bucket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-provision-tunnel-workflow.yml
-  title: ''
+  title: Zuplo Provision a Secure Tunnel
   type: Arazzo
   url: arazzo/zuplo-provision-tunnel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-redeploy-project-deployment-workflow.yml
-  title: ''
+  title: Zuplo Inspect and Redeploy a Project Deployment
   type: Arazzo
   url: arazzo/zuplo-redeploy-project-deployment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-repoint-custom-domain-workflow.yml
-  title: ''
+  title: Zuplo Repoint a Custom Domain to a New Deployment
   type: Arazzo
   url: arazzo/zuplo-repoint-custom-domain-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-rotate-consumer-key-workflow.yml
-  title: ''
+  title: Zuplo Rotate a Consumer's API Keys
   type: Arazzo
   url: arazzo/zuplo-rotate-consumer-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-rotate-tunnel-token-workflow.yml
-  title: ''
+  title: Zuplo Rotate a Tunnel Token
   type: Arazzo
   url: arazzo/zuplo-rotate-tunnel-token-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-set-variable-and-redeploy-workflow.yml
-  title: ''
+  title: Zuplo Set an Environment Variable and Redeploy
   type: Arazzo
   url: arazzo/zuplo-set-variable-and-redeploy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zuplo/arazzo/zuplo-update-variable-and-redeploy-workflow.yml
-  title: ''
+  title: Zuplo Update an Environment Variable and Redeploy
   type: Arazzo
   url: arazzo/zuplo-update-variable-and-redeploy-workflow.yml
 - group: docs
-  title: ''
+  title: What is Zuplo? - Zuplo Docs
   type: Documentation
   url: https://zuplo.com/docs/articles/what-is-zuplo
 - group: commercial
-  title: ''
+  title: Affordable Plans for Every Team | Zuplo
   type: Pricing
   url: https://zuplo.com/pricing
 - group: company
-  title: ''
+  title: Zuplo Blog - Articles on API Development and Best Practices
   type: Blog
   url: https://zuplo.com/blog
 - group: start
-  title: ''
+  title: Log in | Zuplo
   type: Login
   url: https://auth.zuplo.com/u/login/identifier
 - group: start
-  title: ''
+  title: Log in | Zuplo
   type: Signup
   url: https://auth.zuplo.com/u/signup/identifier
 - group: operate
-  title: ''
+  title: Support - Zuplo Docs
   type: Support
   url: https://zuplo.com/docs/articles/support
 - group: other
-  title: ''
+  title: Zuplo Resources
   type: Customers
   url: https://zuplo.com/resources
 - group: operate
-  title: ''
+  title: Zuplo Changelog - Latest platform updates and new features
   type: ChangeLog
   url: https://zuplo.com/changelog
+- group: build
+  title: Zuplo Integrations
+  type: Integrations
+  url: https://zuplo.com/integrations
 - group: company
-  title: ''
+  title: About Zuplo
   type: About
   url: https://zuplo.com/about
 - group: operate
-  title: ''
+  title: Zuplo Status
   type: StatusPage
   url: https://status.zuplo.com/
 - group: commercial
-  title: ''
+  title: Privacy Policy - Zuplo
   type: PrivacyPolicy
   url: https://zuplo.com/legal/privacy-policy
 - group: commercial
-  title: ''
+  title: Terms of Service - Zuplo
   type: TermsOfService
   url: https://zuplo.com/legal/terms
 - group: auth
-  title: ''
+  title: Security Policies - Zuplo
   type: Security
   url: https://zuplo.com/legal/security-policy
 - group: auth
-  title: ''
+  title: Trust Center - Zuplo
   type: Trust
   url: https://trust.zuplo.com/
 - group: start
-  title: ''
+  title: Zuplo Docs
   type: GettingStarted
   url: https://zuplo.com/docs
 - group: learn
-  title: ''
+  title: Zuplo Learning Center
   type: LearningCenter
   url: https://zuplo.com/learning-center
 - group: start
-  title: ''
+  title: API Developer Portal - Zuplo
   type: DeveloperPortal
   url: https://zuplo.com/features/developer-portal
 - group: other
-  title: ''
+  title: API Management - Zuplo
   type: APIManagement
   url: https://zuplo.com/features/api-management
+- group: other
+  title: Programmable API Gateway - Zuplo
+  type: Features
+  url: https://zuplo.com/features/programmable
 - group: operate
-  title: ''
+  title: API Rate Limiting - Zuplo
   type: RateLimiting
   url: https://zuplo.com/features/rate-limiting
 - group: auth
-  title: ''
+  title: API Key Management - Zuplo
   type: APIKeyManagement
   url: https://zuplo.com/features/api-key-management
 - group: other
-  title: ''
+  title: API Monetization - Zuplo
   type: Monetization
   url: https://zuplo.com/features/api-monetization
 - group: auth
-  title: ''
+  title: API Security - Zuplo
   type: Security
   url: https://zuplo.com/features/api-security
 - group: other
-  title: ''
+  title: API Governance - Zuplo
   type: Governance
   url: https://zuplo.com/features/api-governance
 - group: docs
-  title: ''
+  title: OpenAPI Native API Gateway - Zuplo
   type: OpenAPI
   url: https://zuplo.com/features/open-api
 - group: other
-  title: ''
+  title: GitOps - Zuplo
   type: GitOps
   url: https://zuplo.com/features/gitops
 - group: other
-  title: ''
+  title: Multi-cloud API Gateway - Zuplo
   type: MultiCloud
   url: https://zuplo.com/features/multi-cloud
 - group: other
-  title: ''
+  title: Unlimited API Development Environments - Zuplo
   type: Environments
   url: https://zuplo.com/features/unlimited-environments
 - group: other
-  title: ''
+  title: Self-Serve DevX - Zuplo
   type: SelfService
   url: https://zuplo.com/features/self-serve-devx
 - group: other
-  title: ''
+  title: AI Gateway - Zuplo
   type: AIGateway
   url: https://zuplo.com/features/ai-gateway
 - group: agent
-  title: ''
+  title: Zuplo MCP Servers
   type: MCPServers
   url: https://zuplo.com/mcp-servers
 - group: build
-  title: ''
+  title: Zuplo GitHub Organization
   type: GitHub
   url: https://github.com/zuplo
 - group: build
-  title: ''
+  title: Zuplo GitHub Repository
   type: GitHubRepo
   url: https://github.com/zuplo/zuplo
 - group: build
-  title: ''
+  title: Zudoku - API Documentation Framework
   type: GitHubRepo
   url: https://github.com/zuplo/zudoku
 - group: build
-  title: ''
+  title: Rate My OpenAPI
   type: GitHubRepo
   url: https://github.com/zuplo/rate-my-openapi
 - group: other
-  title: ''
+  title: Zuplo on X
   type: X
   url: https://x.com/zuplo
 - group: company
-  title: ''
+  title: Zuplo on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/zuplo
 - group: operate
-  title: ''
+  title: Zuplo Discord Community
   type: Discord
   url: https://discord.com/invite/stPRhjbA55
 - group: company
-  title: ''
+  title: Careers at Zuplo
   type: Careers
   url: https://zuplo.com/careers
 - group: operate
-  title: ''
+  title: Zuplo Support & Help Center
   type: HelpCenter
   url: https://zuplo.com/support
 - group: other
-  title: ''
+  title: Zuplo API Management Overview
   type: Overview
   url: https://zuplo.com/api-management
 - group: agent
@@ -808,11 +820,11 @@ common:
   type: AIPreferences
   url: ai-preferences/zuplo-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://zuplo.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.zuplo.com/.well-known/agent-skills/index.json
 created: '2025-01-08'
@@ -882,7 +894,7 @@ overview: 'Zuplo publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Zuplo catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Zuplo''s developer surface includes changelog, authentication, documentation, pricing, engineering blog, signup flow, support, and 88 more developer resources.'
+  Zuplo''s developer surface includes changelog, authentication, documentation, pricing, engineering blog, signup flow, support, and 90 more developer resources.'
 plans:
 - name: Zuplo Plans Pricing
   plan_count: 3
@@ -933,14 +945,14 @@ rules:
   slug: zuplo-rules
 score:
   band: exemplar
-  composite: 74.4
+  composite: 74.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.4
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 31.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -950,7 +962,7 @@ score:
       weight: 0.1
     base: 73.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.44
+    uncapped: 74.7
   coverage:
     artifact_dirs: 50
     catalog_earned: 89.5
@@ -958,7 +970,7 @@ score:
     catalog_gap: 25.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 91.5
     contract_governance: 86.4
@@ -966,7 +978,7 @@ score:
     developer_ergonomics: 56.4
     discoverability: 76.7
     operational_transparency: 59.5
-  previous_composite: 74.7
+  previous_composite: 74.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -982,9 +994,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

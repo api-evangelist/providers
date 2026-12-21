@@ -1,0 +1,148 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/cortex-ai/llms/cortex-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cortex-ai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cortex-ai/hosts/cortex-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cortex-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cortex-ai/vendors/cortex-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cortex-ai-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/cortex-ai/security/cortex-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/cortex-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://cortexrobot.ai/
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://cortexrobot.ai/
+  reason: no-developer-program
+  state: none
+created: '2026-12-14'
+description: Cortex AI provides a platform for collecting and deploying egocentric robot data at scale. Backed by Y Combinator, the company captures video, depth, hand and body pose, and robot trajectories from real workplaces, enabling fine‑tuning of foundation models for robotics. Their services include data harnessing, robot trajectory collection, and human‑in‑the‑loop rollout evaluation, supporting continuous improvement of robot deployments across industries.
+layout: provider
+modified: '2026-12-14'
+name: Cortex AI
+nav: Providers
+network: true
+overview: Cortex AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Data, Artificial Intelligence, and Platform.
+random_paper: 28
+score:
+  band: minimal
+  composite: 2.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.92
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 25.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 90.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 51.8
+    operational_transparency: 0.0
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Cortex AI Domain Security
+  slug: cortex-ai-domain-security
+  summary_line: TLSv1.3
+slug: cortex-ai
+tags:
+- Company
+- Robotics
+- Data
+- Artificial Intelligence
+- Platform
+website: https://cortexrobot.ai/
+---

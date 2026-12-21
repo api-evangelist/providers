@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -101,7 +105,7 @@ common:
   url: https://www.liteapi.travel/blog/
 - group: other
   href: https://artifacts.apis.io/nuitee/capabilities/nuitee-capability-edges.yml
-  title: ''
+  title: Nuitée (LiteAPI) Business Capability Map
   type: CapabilityMap
   url: capabilities/nuitee-capability-edges.yml
 - group: agent
@@ -177,7 +181,7 @@ plans:
 - name: Nuitée (LiteAPI) Plans Pricing
   plan_count: 3
   slug: nuitee-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Nuitée (LiteAPI) Rate Limits
@@ -197,14 +201,14 @@ rules:
   slug: nuitee-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 27.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -1.43
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 5.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -214,7 +218,7 @@ score:
       weight: 0.1
     base: 29.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.45
+    uncapped: 27.41
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.5
@@ -230,7 +234,7 @@ score:
     developer_ergonomics: 31.4
     discoverability: 66.1
     operational_transparency: 9.5
-  previous_composite: 27.6
+  previous_composite: 27.5
   provenance:
     agentic_access: derived
     contracts:
@@ -243,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

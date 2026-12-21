@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 1
@@ -230,31 +234,31 @@ common:
   type: Website
   url: https://www.cmsenergy.com
 - group: company
-  title: ''
+  title: Consumers Energy
   type: Website
   url: https://www.consumersenergy.com
 - group: docs
-  title: ''
+  title: Consumers Energy on UtilityAPI
   type: Documentation
   url: https://utilityapi.com/docs/utilities/consumersenergy
 - group: company
-  title: ''
+  title: About Consumers Energy
   type: About
   url: https://www.cmsenergy.com/about-cms-energy/consumers-energy/
 - group: operate
-  title: ''
+  title: Contact Us
   type: Support
   url: https://www.cmsenergy.com/contact-us/default.aspx
 - group: commercial
-  title: ''
+  title: Privacy Statement
   type: PrivacyPolicy
   url: https://www.cmsenergy.com/privacy-statement/default.aspx
 - group: other
-  title: ''
+  title: CMS Energy on X
   type: X
   url: https://twitter.com/CMSEnergy
 - group: company
-  title: ''
+  title: CMS Energy on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/cms-energy/
 - group: agent
@@ -353,31 +357,31 @@ common:
   type: FinOps
   url: finops/cms-energy-finops.yml
 - group: start
-  title: ''
+  title: Consumers Energy Green Button Connect
   type: DeveloperPortal
   url: https://greenbutton.consumersenergy.com/
 - group: docs
-  title: ''
+  title: Green Button program API reference
   type: APIReference
   url: https://utilityapi.com/docs/api
 - group: start
-  title: ''
+  title: Quickstart
   type: GettingStarted
   url: https://utilityapi.com/docs/quickstart
 - group: start
-  title: ''
+  title: Third Party Registration
   type: SignUp
   url: https://greenbutton.consumersenergy.com/third-party/register
 - group: commercial
-  title: ''
+  title: Third Party Agreement
   type: TermsOfService
   url: https://greenbutton.consumersenergy.com/third-party/terms
 - group: commercial
-  title: ''
+  title: Consumers Energy Privacy Policy
   type: PrivacyPolicy
   url: https://www.consumersenergy.com/privacy
 - group: operate
-  title: ''
+  title: Consumers Energy Contact Us
   type: Support
   url: https://www.consumersenergy.com/contact-us
 - group: commercial
@@ -442,7 +446,7 @@ press:
 - date: ''
   title: CMS Energy Exceeds Earnings Guidance in 2025, Raises ...
   url: https://www.prnewswire.com/news-releases/cms-energy-exceeds-earnings-guidance-in-2025-raises-2026-adjusted-eps-guidance-302679615.html
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 4
   name: CMS Energy Rate Limits
@@ -467,18 +471,18 @@ scopes:
   summary_line: 10 scopes
 score:
   band: strong
-  composite: 57.2
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 6.14
+      contribution: 5.7
       facet: regulatory
       mean: 13.2
-      score: 54.1
+      score: 51.2
       weight: 0.15
     base: 51.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.18
+    uncapped: 56.75
   coverage:
     artifact_dirs: 38
     catalog_earned: 61.5
@@ -486,7 +490,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.5
   facets:
     access_clarity: 64.9
     contract_governance: 13.6
@@ -505,7 +509,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.4
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -518,12 +522,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: espi
+    - jurisdiction: US
+      standard: green-button
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 54.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 51.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

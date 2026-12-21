@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -139,59 +143,59 @@ common:
   type: Website
   url: https://www.nthu.edu.tw/
 - group: company
-  title: ''
+  title: English site
   type: Website
   url: https://nthu-en.site.nthu.edu.tw/
 - group: docs
-  title: ''
+  title: NTHU Academic Information System OAuth interface manual
   type: Documentation
   url: https://oauth.ccxp.nthu.edu.tw/v1.1/doc/
 - group: docs
-  title: ''
+  title: NTHU Data API interactive reference
   type: APIReference
   url: https://api.nthusa.tw/docs
 - group: commercial
-  title: ''
+  title: NTHU Academic Information System OAuth Service Management Regulations
   type: TermsOfService
   url: https://law.site.nthu.edu.tw/p/406-1326-197509,r6923.php
 - group: other
-  title: ''
+  title: NTHU Academic Information System OAuth 2.0 service
   type: IdentityFederation
   url: https://oauth.ccxp.nthu.edu.tw/
 - group: other
-  title: ''
+  title: NTHU Research Portal (Ex Libris Esploro tenant)
   type: ResearchRepository
   url: https://scholars.nthu.edu.tw/esploro/
 - group: build
-  title: ''
+  title: NTHU Library discovery (Ex Libris Primo VE tenant, vid 886UST_NTHU)
   type: LibraryCatalog
   url: https://nthu.primo.exlibrisgroup.com/discovery/search?vid=886UST_NTHU
 - group: learn
-  title: ''
+  title: NTHU Curriculum Division
   type: CourseCatalog
   url: https://curricul.site.nthu.edu.tw/
 - group: other
-  title: ''
+  title: NTHU generative AI ethics statement for course syllabi
   type: AIPolicy
   url: https://curricul.site.nthu.edu.tw/p/404-1208-248357.php?Lang=zh-tw
 - group: other
-  title: ''
+  title: Guidelines for AI collaboration, co-learning and literacy in higher education (PDF)
   type: AIPolicy
   url: https://ctld.site.nthu.edu.tw/p/450-1217-253458,c0.php?Lang=zh-tw
 - group: operate
-  title: ''
+  title: NTHU Computer and Communication Center
   type: Support
   url: https://ccc.site.nthu.edu.tw/
 - group: operate
-  title: ''
+  title: NTHU Network Systems Division — CCXP portal login integration notes
   type: Support
   url: https://net.nthu.edu.tw/netsys/service:portal:login_from_ccxp
 - group: build
-  title: ''
+  title: NTHU Student Association
   type: GitHub
   url: https://github.com/NTHU-SA
 - group: build
-  title: ''
+  title: NTHUMods student developer organisation
   type: GitHub
   url: https://github.com/nthumodifications
 - group: company
@@ -199,7 +203,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/school/national-tsing-hua-university/
 - group: commercial
-  title: ''
+  title: MIT (NTHU Data API, NTHU-SA)
   type: License
   url: https://github.com/NTHU-SA/NTHU-Data-API/blob/main/LICENSE
 - group: auth
@@ -224,7 +228,7 @@ common:
   url: conformance/nthu-conformance.yml
 - group: other
   href: https://artifacts.apis.io/nthu/capabilities/nthu-capability-edges.yml
-  title: ''
+  title: National Tsing Hua University Business Capability Map
   type: CapabilityMap
   url: capabilities/nthu-capability-edges.yml
 - group: agent
@@ -374,7 +378,7 @@ plans:
 - name: National Tsing Hua University Plans Pricing
   plan_count: 2
   slug: nthu-plans-pricing
-random_paper: 27
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: National Tsing Hua University Rate Limits
@@ -409,14 +413,14 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: thin
-  composite: 34.9
+  composite: 34.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.92
+      contribution: 0.89
       facet: regulatory
       mean: 18.4
-      score: 24.5
+      score: 24.3
       weight: 0.15
     - against: base
       contribution: -1.07
@@ -431,7 +435,7 @@ score:
       weight: 0.1
     base: 35.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.85
+    uncapped: 34.82
   coverage:
     artifact_dirs: 32
     catalog_earned: 65.5
@@ -439,7 +443,7 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: -0.1
   facets:
     access_clarity: 19.1
     contract_governance: 18.2
@@ -463,7 +467,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 36.1
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -478,9 +482,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

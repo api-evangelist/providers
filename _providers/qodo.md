@@ -11,7 +11,7 @@ access_model:
   trial: true
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,44 +24,38 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: partial
+    operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: na
+    oss_license_coverage: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-12-12'
+  score: 34.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
-- baseURL: https://www.qodo.ai
-  baseurl_source: spec
-  description: AI pull-request reviewer. Available as the Apache-2.0 open-source PR-Agent (CLI, GitHub Action, Docker, self-hosted webhook server) and as the hosted Qodo Merge Git app. It is invoked through Git prov
-  name: Qodo Merge (PR-Agent)
-  slug: qodo-merge-pr-agent
 - description: AI pair-programmer delivered as JetBrains and VS Code IDE plugins for context-aware code generation, test generation, and documentation. It is an editor extension and does not expose a public HTTP API
   name: Qodo Gen
   slug: qodo-gen
 - description: Terminal runtime for building, running, and managing AI agents across the SDLC, installed via npm (@qodo/command). Agents can be exposed locally as HTTP services (--webhook), as a web UI (--ui), or as
   name: Qodo Command/CLI
   slug: qodo-command-cli
-- baseURL: https://www.qodo.ai
-  baseurl_source: spec
-  description: The hosted Qodo platform that backs Qodo Merge, Qodo Gen, and Qodo Command. As of this writing Qodo does not publish a documented, general-purpose public HTTP REST API with stable endpoints; access is
-  name: Qodo Hosted API
-  slug: qodo-hosted-api
 - description: Terminal agent runner; serve agents as HTTP APIs or MCP services.
   name: Qodo Command API
   slug: qodo-gen-qodo-command-api
@@ -71,7 +65,15 @@ apis:
 - description: Agentic pull request review Git app (built on open-source PR-Agent).
   name: Qodo Merge API
   slug: qodo-gen-qodo-merge-api
-artifact_total: 14
+- description: Use the User management API to list, invite, update, and remove members in your Qodo organization.
+  name: Qodo User Management API
+  slug: qodo-user-management-api
+- baseURL: https://qodo-platform.{tenant}.st.qodo.ai
+  baseurl_source: declared
+  description: Manage registered users and pending invitations. Organization owner access is required.
+  name: Qodo Platform API
+  slug: qodo-platform-api
+artifact_total: 20
 collections:
 - collection_type: open
   name: Qodo
@@ -236,6 +238,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/qodo-compliance.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Codium-ai
 coverage:
   detail: Documentation is rendered via Mintlify JavaScript and provides no machine‑readable OpenAPI/AsyncAPI spec.
   evidence:
@@ -254,70 +260,99 @@ finops:
   slug: qodo-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/qodo.png
+json_schemas:
+- name: InviteUsersRequest
+  property_count: 2
+  slug: codiumai-invite-users-request
+- name: InviteUsersResponse
+  property_count: 2
+  slug: codiumai-invite-users-response
+- name: MemberPage
+  property_count: 5
+  slug: codiumai-member-page
+- name: Member
+  property_count: 11
+  slug: codiumai-member
+- name: UpdateMemberRequest
+  property_count: 3
+  slug: codiumai-update-member-request
+- name: UpdateMemberResponse
+  property_count: 4
+  slug: codiumai-update-member-response
 layout: provider
 modified: '2026-09-16'
 name: Qodo
 nav: Providers
 network: true
-overview: 'Qodo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Merge (PR-Agent), Hosted API, and 5 more. Tagged areas include Artificial Intelligence, Code Review, Code Integrity, Developer Tools, and Pull Requests.
+overview: 'Qodo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Platform API, and 6 more. Tagged areas include Artificial Intelligence, Code Review, Code Integrity, Developer Tools, and Pull Requests.
 
 
-  Qodo''s developer surface includes CLI, changelog, support, getting-started guide, API reference, pricing, documentation, and 28 more developer resources.'
+  Qodo''s developer surface includes CLI, changelog, support, getting-started guide, API reference, pricing, documentation, and 29 more developer resources.'
 plans:
 - name: Qodo Plans Pricing
   plan_count: 3
   slug: qodo-plans-pricing
-random_paper: 15
+random_paper: 35
 rate_limits:
 - limit_count: 4
   name: Qodo Rate Limits
   slug: qodo-rate-limits
 score:
-  band: developing
-  composite: 49.9
+  band: strong
+  composite: 55.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 3.02
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 35.2
       weight: 0.15
-    base: 47.25
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.89
+    uncapped: 55.19
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 47.0
+    artifact_dirs: 26
+    catalog_earned: 56.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 68.0
+    catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 19.5
+  delta: 5.3
   facets:
     access_clarity: 68.1
     contract_governance: 4.5
-    contract_quality: 35.8
-    developer_ergonomics: 50.7
+    contract_quality: 61.7
+    developer_ergonomics: 46.5
     discoverability: 75.0
     operational_transparency: 50.0
-  previous_composite: 30.4
+  previous_composite: 49.9
   provenance:
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
     mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/qodo/qodo-2026-09-02T152526.png
 security:
 - kind: domain-security

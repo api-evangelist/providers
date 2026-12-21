@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-12-12'
+  score: 26.5
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: MCP server that exposes a user's indexed AI coding session history to assistants, with 68 tools (33 registered by default, all with CHAT_RECALL_MCP_PROFILE=full) grouped as resume and cold start (reca
@@ -255,18 +259,18 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 43.2
+  composite: 43.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     base: 39.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.25
+    uncapped: 43.41
   coverage:
     artifact_dirs: 25
     catalog_earned: 49.0
@@ -288,7 +292,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.0
+  previous_composite: 43.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -297,9 +301,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

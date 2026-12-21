@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: true
+    spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.7
-  scored_at: '2026-12-12'
+  score: 0.0
+  scored_at: '2026-12-20'
 api_count: 9
 apis:
 - description: 'A conceptual, API-Evangelist-derived domain model of Ally Financial''s consumer platform spanning deposit accounts (checking, savings, money market, CDs, IRAs), lending (auto, personal, mortgage, home '
@@ -180,7 +184,7 @@ modified: '2026-10-06'
 name: Ally Financial
 nav: Providers
 network: true
-overview: 'Ally Financial is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Ally Invest Accounts API, Ally Invest Market Data API, Ally Invest Member API, and 6 more. Tagged areas include Banking, Auto Finance, Investing, Lending, and Open Finance.
+overview: 'Ally Financial is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Auto Finance, Investing, Lending, and Open Finance.
 
 
   Ally Financial''s developer surface includes engineering blog, support, documentation, and 14 more developer resources.'
@@ -203,18 +207,18 @@ press:
 random_paper: 12
 score:
   band: emerging
-  composite: 20.1
+  composite: 13.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.87
+      contribution: -1.66
       facet: regulatory
       mean: 20.4
-      score: 7.9
+      score: 9.3
       weight: 0.15
-    base: 21.97
+    base: 14.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.09
+    uncapped: 13.15
   coverage:
     artifact_dirs: 15
     catalog_earned: 35.0
@@ -222,11 +226,11 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.7
+  delta: -6.9
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 28.6
+    contract_quality: 0.0
     developer_ergonomics: 16.3
     discoverability: 71.4
     operational_transparency: 14.3
@@ -237,7 +241,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.4
+  previous_composite: 20.1
   provenance:
     mcp: derived
   regulatory:
@@ -245,10 +249,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 7.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

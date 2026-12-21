@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,56 +62,132 @@ apis:
   baseurl_source: declared
   description: AI-driven automated emissions calculation.
   name: Climatiq Autopilot API
+  phrasing_intents:
+  - id: autopilotEstimate
+    intent: Calculate emissions from a free-text description
+    question: Can I get emissions for a trip or activity described in plain text?
+  phrasing_ops: 1
   slug: climatiq-autopilot-api
 - baseURL: https://api.climatiq.io
   baseurl_source: declared
   description: EU Carbon Border Adjustment Mechanism reporting.
   name: Climatiq CBAM API
+  phrasing_intents:
+  - id: estimateCbam
+    intent: Estimate CBAM embedded emissions
+    question: How do I calculate the embedded carbon of a good covered by the EU carbon border adjustment?
+  phrasing_ops: 1
   slug: climatiq-cbam-api
 - baseURL: https://api.climatiq.io
   baseurl_source: declared
   description: Industry classification mappings for emission factors.
   name: Climatiq Classifications API
+  phrasing_intents:
+  - id: listClassifications
+    intent: List industry classification systems
+    question: Which industry classification systems does Climatiq support?
+  phrasing_ops: 1
   slug: climatiq-classifications-api
 - baseURL: https://api.climatiq.io
   baseurl_source: declared
   description: Cloud computing carbon footprint.
   name: Climatiq Computing API
+  phrasing_intents:
+  - id: estimateCloudCpu
+    intent: Estimate emissions from cloud CPU usage
+    question: How much CO2e does my cloud CPU usage produce?
+  - id: estimateCloudMemory
+    intent: Estimate emissions from cloud RAM usage
+    question: How do I estimate emissions from RAM on a cloud provider?
+  - id: estimateCloudStorage
+    intent: Estimate emissions from cloud storage
+    question: How much CO2e does object or block storage on my cloud account emit?
+  phrasing_ops: 3
   slug: climatiq-computing-api
 - baseURL: https://api.climatiq.io
   baseurl_source: declared
   description: Emissions from electricity, heat, and fuel consumption.
   name: Climatiq Energy API
+  phrasing_intents:
+  - id: estimateElectricity
+    intent: Estimate electricity emissions
+    question: How do I calculate the carbon emissions from electricity I bought in a region?
+  - id: estimateHeatSteam
+    intent: Estimate heat and steam emissions
+    question: What are the emissions from the heat or steam I purchased?
+  - id: estimateFuel
+    intent: Estimate fuel combustion emissions
+    question: How do I calculate emissions from burning diesel or natural gas?
+  phrasing_ops: 3
   slug: climatiq-energy-api
 - baseURL: https://api.climatiq.io
   baseurl_source: declared
   description: Activity-based emission estimation.
   name: Climatiq Estimate API
+  phrasing_intents:
+  - id: estimateEmissions
+    intent: Estimate CO2e emissions for an activity
+    question: How do I calculate the carbon emissions of a flight or a shipment?
+  phrasing_ops: 1
   slug: climatiq-estimate-api
 - baseURL: https://api.climatiq.io
   baseurl_source: declared
   description: Multi-modal freight emissions using GLEC factors.
   name: Climatiq Freight API
+  phrasing_intents:
+  - id: estimateFreightIntermodal
+    intent: Estimate intermodal freight emissions
+    question: How do I calculate carbon emissions for a freight journey that uses sea, air, road and rail?
+  phrasing_ops: 1
   slug: climatiq-freight-api
 - baseURL: https://api.climatiq.io
   baseurl_source: declared
   description: Spend-based emissions for purchased goods and services.
   name: Climatiq Procurement API
+  phrasing_intents:
+  - id: estimateProcurementSpend
+    intent: Estimate emissions from procurement spend
+    question: How do I calculate Scope 3.1 emissions from what I spend on purchased goods and services?
+  phrasing_ops: 1
   slug: climatiq-procurement-api
 - baseURL: https://api.climatiq.io
   baseurl_source: declared
   description: Reference data such as regions and unit types.
   name: Climatiq Reference API
+  phrasing_intents:
+  - id: listRegions
+    intent: List regions with emission factors
+    question: Which countries and regions can I get emission factors for?
+  - id: listUnitTypes
+    intent: List units accepted for emissions estimation
+    question: What units like kWh or kg can I use to estimate emissions?
+  phrasing_ops: 2
   slug: climatiq-reference-api
 - baseURL: https://api.climatiq.io
   baseurl_source: declared
   description: Discover emission factors in the Climatiq dataset.
   name: Climatiq Search API
+  phrasing_intents:
+  - id: searchEmissionFactors
+    intent: Search emission factors
+    question: What emission factor applies to a given activity in a region and year?
+  phrasing_ops: 1
   slug: climatiq-search-api
 - baseURL: https://api.climatiq.io
   baseurl_source: declared
   description: Emissions from passenger travel and accommodation.
   name: Climatiq Travel API
+  phrasing_intents:
+  - id: estimateTravelCar
+    intent: Estimate emissions from car travel
+    question: How many carbon emissions does a car trip produce?
+  - id: estimateTravelFlight
+    intent: Estimate emissions from a flight
+    question: What is the carbon footprint of a flight between two airports?
+  - id: estimateTravelHotel
+    intent: Estimate emissions from a hotel stay
+    question: How much carbon does a hotel stay generate?
+  phrasing_ops: 3
   slug: climatiq-travel-api
 artifact_total: 45
 collections:
@@ -198,7 +278,7 @@ common:
   url: finops/climatiq-finops.yml
 - group: other
   href: https://artifacts.apis.io/climatiq/capabilities/climatiq-capability-edges.yml
-  title: ''
+  title: Climatiq Business Capability Map
   type: CapabilityMap
   url: capabilities/climatiq-capability-edges.yml
 - group: build
@@ -383,10 +463,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.01
+      contribution: 0.03
       facet: regulatory
       mean: 13.2
-      score: 13.1
+      score: 13.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -396,15 +476,15 @@ score:
       weight: 0.1
     base: 52.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.15
+    uncapped: 52.2
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 67.5
     catalog_earned_first_party: 12.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 13.6
@@ -412,7 +492,7 @@ score:
     developer_ergonomics: 64.0
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 52.5
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     contracts:
@@ -425,9 +505,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

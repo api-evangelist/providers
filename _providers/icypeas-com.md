@@ -16,8 +16,8 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
@@ -30,35 +30,151 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-12-12'
+  score: 27.5
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 10
+  human_in_the_loop: 0
+  name: Icypeas Agentic Access
+  operation_count: 21
+  slug: icypeas-com-agentic-access
+  summary_line: 21 operations · 10 acting
 api_count: 1
 apis:
 - baseURL: https://app.icypeas.com
   baseurl_source: declared
-  description: Icypeas API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-09); not the provider's own document.
-  name: Icypeas API
-  slug: icypeas-com-api
-artifact_total: 15
+  description: The A API from Icypeas, for a.
+  name: Icypeas A API
+  slug: icypeas-com-a-api
+- baseURL: https://app.icypeas.com/api
+  baseurl_source: declared
+  description: The Account API from Icypeas, for account.
+  name: Icypeas Account API
+  slug: icypeas-com-account-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Bulk Search API from Icypeas, for bulk search.
+  name: Icypeas Bulk Search API
+  slug: icypeas-com-bulk-search-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Bulk Single Searchs API from Icypeas, for bulk single searchs.
+  name: Icypeas Bulk Single Searchs API
+  slug: icypeas-com-bulk-single-searchs-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Domain Search API from Icypeas, for domain search.
+  name: Icypeas Domain Search API
+  slug: icypeas-com-domain-search-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Email Search API from Icypeas, for email search.
+  name: Icypeas Email Search API
+  slug: icypeas-com-email-search-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Email Verification API from Icypeas, for email verification.
+  name: Icypeas Email Verification API
+  slug: icypeas-com-email-verification-api
+- baseURL: https://app.icypeas.com/api
+  baseurl_source: declared
+  description: The Emails API from Icypeas, for emails.
+  name: Icypeas Emails API
+  slug: icypeas-com-emails-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Find Companies API from Icypeas, for find companies.
+  name: Icypeas Find Companies API
+  slug: icypeas-com-find-companies-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Find People API from Icypeas, for find people.
+  name: Icypeas Find People API
+  slug: icypeas-com-find-people-api
+- baseURL: https://app.icypeas.com/api
+  baseurl_source: declared
+  description: The Lead database API from Icypeas, for lead database.
+  name: Icypeas Lead database API
+  slug: icypeas-com-lead-database-api
+- baseURL: https://app.icypeas.com/api
+  baseurl_source: declared
+  description: The Phones API from Icypeas, for phones.
+  name: Icypeas Phones API
+  slug: icypeas-com-phones-api
+- baseURL: https://app.icypeas.com/api
+  baseurl_source: declared
+  description: The Profiles & companies API from Icypeas, for profiles & companies.
+  name: Icypeas Profiles & companies API
+  slug: icypeas-com-profiles-companies-api
+- baseURL: https://app.icypeas.com/api
+  baseurl_source: declared
+  description: The Results API from Icypeas, for results.
+  name: Icypeas Results API
+  slug: icypeas-com-results-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Reverse Email Lookup API from Icypeas, for reverse email lookup.
+  name: Icypeas Reverse Email Lookup API
+  slug: icypeas-com-reverse-email-lookup-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Scrape API from Icypeas, for scrape.
+  name: Icypeas Scrape API
+  slug: icypeas-com-scrape-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Search Files API from Icypeas, for search files.
+  name: Icypeas Search Files API
+  slug: icypeas-com-search-files-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Sync API from Icypeas, for sync.
+  name: Icypeas Sync API
+  slug: icypeas-com-sync-api
+- baseURL: https://app.icypeas.com
+  baseurl_source: declared
+  description: The Url Search API from Icypeas, for url search.
+  name: Icypeas Url Search API
+  slug: icypeas-com-url-search-api
+artifact_total: 36
 asyncapis:
 - description: ''
   name: Icypeas Com Webhooks
   slug: icypeas-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/icypeas-com/capabilities/icypeas-com-capability-edges.yml
+  title: Icypeas Business Capability Map
+  type: CapabilityMap
+  url: capabilities/icypeas-com-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/icypeas-com/agentic-access/icypeas-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/icypeas-com-agentic-access.yml
+- group: agent
+  href: https://artifacts.apis.io/icypeas-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: operate
   href: https://artifacts.apis.io/icypeas-com/rate-limits/icypeas-com-rate-limits.yml
   title: ''
@@ -215,18 +331,18 @@ modified: '2026-12-09'
 name: Icypeas
 nav: Providers
 network: true
-overview: 'Icypeas is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, B2B, Email, and Data Enrichment.
+overview: 'Icypeas publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including A API, Account API, Bulk Search API, and 16 more. Tagged areas include B2B, Email, Data Enrichment, Email Finder, and Email Verification.
 
 
   The Icypeas catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Icypeas'' developer surface includes changelog, authentication, pricing, engineering blog, getting-started guide, API reference, documentation, and 20 more developer resources.'
+  Icypeas'' developer surface includes changelog, authentication, pricing, engineering blog, getting-started guide, API reference, documentation, and 23 more developer resources.'
 plans:
 - name: Icypeas Plans Pricing
   plan_count: 8
   slug: icypeas-com-plans-pricing
-random_paper: 22
+random_paper: 34
 rate_limits:
 - limit_count: 16
   name: Icypeas Rate Limits
@@ -246,57 +362,67 @@ rules:
   slug: icypeas-com-rules
 score:
   band: developing
-  composite: 49.3
+  composite: 53.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.4
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 31.1
       weight: 0.15
-    base: 47.12
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.26
+    uncapped: 53.04
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 81.8
+    artifact_dirs: 27
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 33.3
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 3.7
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 34.2
-    developer_ergonomics: 41.9
-    discoverability: 64.3
+    contract_quality: 46.2
+    developer_ergonomics: 43.6
+    discoverability: 73.2
     operational_transparency: 64.3
+  previous_composite: 49.3
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 14
       marker_coverage: 100.0
-      total: 1
+      total: 20
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: Icypeas Authentication
   slug: icypeas-com-authentication
-  summary_line: 2 schemes
+  summary_line: 1 scheme
 - kind: domain-security
   name: Icypeas Domain Security
   slug: icypeas-com-domain-security
@@ -305,11 +431,22 @@ security:
   name: Icypeas Trust Center
   slug: icypeas-com-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 2
+skills:
+- name: icypeas-com-sync-find-phone
+  slug: icypeas-com-sync-find-phone
+- name: icypeas-com-url-search
+  slug: icypeas-com-url-search
 slug: icypeas-com
 tags:
-- Company
 - B2B
 - Email
 - Data Enrichment
+- Email Finder
+- Email Verification
+- Phone Finder
+- Domain Scan
+- Reverse Email Lookup
+- Lead Generation
 website: https://www.icypeas.com
 ---

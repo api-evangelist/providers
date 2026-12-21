@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Web3Auth acquires Poko On-Ramp Aggregator
   type: Acquisition
   url: https://blog.web3auth.io/announcing-web3auths-acquisition-of-poko-on-ramp-aggregator/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Poko
 nav: Providers
 network: true
 overview: Poko is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Cryptocurrency, Web3, and Payments.
-random_paper: 21
+random_paper: 1
 slug: poko
 tags:
 - Company

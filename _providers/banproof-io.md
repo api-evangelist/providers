@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-12-12'
+  score: 7.2
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 5
 common:
@@ -154,25 +158,25 @@ overview: 'BanProof AI is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   BanProof AI''s developer surface includes engineering blog, pricing, support, and 15 more developer resources.'
-random_paper: 24
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: BanProof AI Rate Limits
   slug: banproof-io-rate-limits
 score:
   band: emerging
-  composite: 17.2
+  composite: 17.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.46
+      contribution: 0.78
       facet: regulatory
       mean: 15.1
-      score: 18.2
+      score: 20.3
       weight: 0.15
     base: 16.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.17
+    uncapped: 17.49
   coverage:
     artifact_dirs: 24
     catalog_earned: 27.0
@@ -180,7 +184,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.3
   facets:
     access_clarity: 36.2
     contract_governance: 0.0
@@ -194,7 +198,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.6
+  previous_composite: 17.2
   provenance:
     conformance: unknown
     mcp: first-party
@@ -203,9 +207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

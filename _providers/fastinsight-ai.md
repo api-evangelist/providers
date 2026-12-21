@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Programmatic access to study creation, launch, and results as documented in the public API reference.
@@ -59,7 +63,7 @@ artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/fastinsight-ai/capabilities/fastinsight-ai-capability-edges.yml
-  title: ''
+  title: Fast Insight Business Capability Map
   type: CapabilityMap
   url: capabilities/fastinsight-ai-capability-edges.yml
 - group: design
@@ -193,7 +197,7 @@ overview: 'Fast Insight is listed with 2 APIs on the [APIs.io](https://apis.io/)
 
 
   Fast Insight''s developer surface includes authentication, documentation, support, engineering blog, and 15 more developer resources.'
-random_paper: 7
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -209,18 +213,18 @@ rules:
   slug: fastinsight-ai-rules
 score:
   band: emerging
-  composite: 22.2
+  composite: 22.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.46
+      contribution: 0.63
       facet: regulatory
       mean: 15.1
-      score: 18.2
+      score: 19.3
       weight: 0.15
     base: 21.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.17
+    uncapped: 22.33
   coverage:
     artifact_dirs: 20
     catalog_earned: 57.8
@@ -228,7 +232,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.1
   facets:
     access_clarity: 14.9
     contract_governance: 22.0
@@ -236,7 +240,7 @@ score:
     developer_ergonomics: 14.0
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 27.3
+  previous_composite: 22.2
   provenance:
     conformance: derived
     contracts:
@@ -250,10 +254,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 19.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

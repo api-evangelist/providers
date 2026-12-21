@@ -28,58 +28,136 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.doppel.com/v1
   baseurl_source: declared
   description: The alerts API from Doppel — 3 operation(s) for alerts.
   name: Doppel Alerts API
+  phrasing_intents:
+  - id: create_alert
+    intent: Create an alert for a URL or phone number
+    question: How do I alert on a new phishing URL?
+  - id: get-alert
+    intent: Get a single alert by ID or entity
+    question: How do I look up one alert by its ID?
+  - id: update_alert
+    intent: Update an alert's state, comment or tags
+    question: How do I change the queue state of an existing alert?
+  - id: submit-referrer-logs
+    intent: Submit referrer logs for threat analysis
+    question: How do I report a referrer URL that sent visitors to my site?
+  - id: get-alerts
+    intent: List alerts across all modules
+    question: Which alerts were created within a date range?
+  phrasing_ops: 5
   slug: doppel-alerts-api
 - baseURL: https://api.doppel.com/v1
   baseurl_source: declared
   description: The brands API from Doppel — 2 operation(s) for brands.
   name: Doppel Brands API
+  phrasing_intents:
+  - id: list-brands
+    intent: List active brands
+    question: Which brands does my organization protect?
+  - id: delete-brand
+    intent: Archive a brand
+    question: How do I archive a brand I no longer protect?
+  phrasing_ops: 2
   slug: doppel-brands-api
 - baseURL: https://api.doppel.com/v1
   baseurl_source: declared
   description: The hrm API from Doppel — 3 operation(s) for hrm.
   name: Doppel Hrm API
+  phrasing_intents:
+  - id: list-hrm-campaigns
+    intent: List phishing simulation campaigns
+    question: Which phishing simulations are still in progress for my organization?
+  - id: get-hrm-campaign
+    intent: Get a phishing simulation campaign
+    question: What are the details of one phishing simulation campaign?
+  - id: list-hrm-events
+    intent: List phishing simulation user events
+    question: Which employees opened or clicked a phishing email in a simulation?
+  phrasing_ops: 3
   slug: doppel-hrm-api
 - baseURL: https://api.doppel.com/v1
   baseurl_source: declared
   description: The phishing-simulation API from Doppel — 1 operation(s) for phishing-simulation.
   name: Doppel Phishing Simulation API
+  phrasing_intents:
+  - id: track_campaign_actions
+    intent: Track a user's action on a phishing simulation
+    question: Did a user open or click a phishing simulation email?
+  phrasing_ops: 1
   slug: doppel-phishing-simulation-api
 - baseURL: https://api.doppel.com/v1
   baseurl_source: declared
   description: The protected-assets API from Doppel — 3 operation(s) for protected-assets.
   name: Doppel Protected Assets API
+  phrasing_intents:
+  - id: create-protected-asset
+    intent: Add a URL or handle to protected assets
+    question: How do I add a brand handle to the protected assets list?
+  - id: delete-protected-asset
+    intent: Remove a protected asset
+    question: How do I stop monitoring a URL in my protected assets?
+  - id: list-protected-assets
+    intent: List protected assets
+    question: Which URLs and handles are on my protected assets list?
+  phrasing_ops: 3
   slug: doppel-protected-assets-api
 - baseURL: https://api.doppel.com/v1
   baseurl_source: declared
   description: The reports API from Doppel — 2 operation(s) for reports.
   name: Doppel Reports API
+  phrasing_intents:
+  - id: get_report
+    intent: Get a report by URL or ID
+    question: How do I look up a phishing report by its URL?
+  - id: submit_report
+    intent: Report a phishing URL
+    question: How do I report a fake login page to Doppel?
+  - id: update_report
+    intent: Update a report's status or notes
+    question: How do I mark a phishing report as resolved?
+  - id: get_reports
+    intent: List phishing reports
+    question: Which phishing reports came in before a certain date?
+  phrasing_ops: 4
   slug: doppel-reports-api
 - baseURL: https://api.doppel.com/v1
   baseurl_source: declared
   description: The scan API from Doppel — 2 operation(s) for scan.
   name: Doppel Scan API
+  phrasing_intents:
+  - id: scan
+    intent: Submit a URL for suspiciousness analysis
+    question: Is this phishing page suspicious, and on what scale?
+  - id: get_scan_result
+    intent: Get a URL scan's suspiciousness result
+    question: What suspiciousness score did my URL scan get?
+  phrasing_ops: 2
   slug: doppel-scan-api
 - baseURL: https://api.doppel.com/v1
   baseurl_source: declared
@@ -139,7 +217,7 @@ common:
   url: https://www.doppel.com/feed
 - group: other
   href: https://artifacts.apis.io/doppel/capabilities/doppel-capability-edges.yml
-  title: ''
+  title: Doppel Business Capability Map
   type: CapabilityMap
   url: capabilities/doppel-capability-edges.yml
 - group: company
@@ -327,7 +405,7 @@ overview: 'Doppel publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Doppel''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, changelog, and 33 more developer resources.'
-random_paper: 0
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -343,14 +421,14 @@ rules:
   slug: doppel-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 54.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -360,7 +438,7 @@ score:
       weight: 0.1
     base: 52.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.84
+    uncapped: 54.9
   coverage:
     artifact_dirs: 34
     catalog_earned: 41.5
@@ -368,7 +446,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
@@ -376,7 +454,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 55.1
+  previous_composite: 54.8
   provenance:
     conformance: derived
     contracts:
@@ -395,9 +473,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

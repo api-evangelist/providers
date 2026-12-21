@@ -4,6 +4,6 @@ layout: provider
 name: gateways
 nav: Providers
 network: true
-random_paper: 1
+random_paper: 29
 slug: gateways
 ---

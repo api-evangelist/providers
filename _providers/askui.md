@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 1
@@ -360,7 +364,7 @@ common:
   url: https://www.askui.com/rss.xml
 - group: other
   href: https://artifacts.apis.io/askui/capabilities/askui-capability-edges.yml
-  title: ''
+  title: AskUI Business Capability Map
   type: CapabilityMap
   url: capabilities/askui-capability-edges.yml
 - group: other
@@ -545,7 +549,7 @@ plans:
 - name: AskUI Plans Pricing
   plan_count: 3
   slug: askui-plans-pricing
-random_paper: 9
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -561,14 +565,14 @@ rules:
   slug: askui-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 51.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -578,7 +582,7 @@ score:
       weight: 0.1
     base: 49.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.81
+    uncapped: 50.99
   coverage:
     artifact_dirs: 34
     catalog_earned: 53.5
@@ -602,7 +606,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 50.6
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -622,9 +626,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -638,7 +642,7 @@ security:
 - kind: domain-security
   name: AskUI Domain Security
   slug: askui-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: AskUI Trust Center
   slug: askui-trust-center

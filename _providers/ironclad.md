@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 0
@@ -406,7 +410,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/ironclad/capabilities/ironclad-capability-edges.yml
-  title: ''
+  title: Ironclad Business Capability Map
   type: CapabilityMap
   url: capabilities/ironclad-capability-edges.yml
 - group: company
@@ -444,161 +448,161 @@ common:
   url: https://www.postman.com/kinlaneapi/ironclad/overview
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-audit-workflow-activity.yml
-  title: ''
+  title: Ironclad Audit a Workflow's Activity
   type: Arazzo
   url: arazzo/ironclad-audit-workflow-activity.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-cancel-workflow-with-comment.yml
-  title: ''
+  title: Ironclad Cancel a Workflow with an Audit Comment
   type: Arazzo
   url: arazzo/ironclad-cancel-workflow-with-comment.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-create-and-retrieve-record.yml
-  title: ''
+  title: Ironclad Create and Retrieve a Contract Record
   type: Arazzo
   url: arazzo/ironclad-create-and-retrieve-record.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-curate-signature-packet.yml
-  title: ''
+  title: Ironclad Curate a Signature Packet
   type: Arazzo
   url: arazzo/ironclad-curate-signature-packet.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-discover-and-launch-from-schema.yml
-  title: ''
+  title: Ironclad Discover a Template and Launch a Workflow
   type: Arazzo
   url: arazzo/ironclad-discover-and-launch-from-schema.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-launch-and-track-workflow.yml
-  title: ''
+  title: Ironclad Launch and Track a Workflow
   type: Arazzo
   url: arazzo/ironclad-launch-and-track-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-launch-workflow-async-poll.yml
-  title: ''
+  title: Ironclad Launch a Workflow Asynchronously and Poll
   type: Arazzo
   url: arazzo/ironclad-launch-workflow-async-poll.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-pause-and-resume-workflow.yml
-  title: ''
+  title: Ironclad Pause and Resume a Workflow
   type: Arazzo
   url: arazzo/ironclad-pause-and-resume-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-register-and-verify-webhook.yml
-  title: ''
+  title: Ironclad Register and Verify a Webhook
   type: Arazzo
   url: arazzo/ironclad-register-and-verify-webhook.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-review-and-approve-workflow.yml
-  title: ''
+  title: Ironclad Review and Approve a Workflow
   type: Arazzo
   url: arazzo/ironclad-review-and-approve-workflow.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-schedule-signature-send.yml
-  title: ''
+  title: Ironclad Schedule a Signature Send
   type: Arazzo
   url: arazzo/ironclad-schedule-signature-send.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-send-workflow-for-signature.yml
-  title: ''
+  title: Ironclad Send a Workflow for Signature
   type: Arazzo
   url: arazzo/ironclad-send-workflow-for-signature.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-update-webhook-subscription.yml
-  title: ''
+  title: Ironclad Update a Webhook Subscription
   type: Arazzo
   url: arazzo/ironclad-update-webhook-subscription.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/arazzo/ironclad-upsert-contract-record.yml
-  title: ''
+  title: Ironclad Upsert a Contract Record
   type: Arazzo
   url: arazzo/ironclad-upsert-contract-record.yml
 - group: start
-  title: ''
+  title: Ironclad Developer Portal
   type: Portal
   url: https://developer.ironcladapp.com/
 - group: docs
-  title: ''
+  title: Public API Getting Started
   type: Documentation
   url: https://developer.ironcladapp.com/reference/getting-started-api
 - group: docs
-  title: ''
+  title: Getting Started Guides
   type: Documentation
   url: https://developer.ironcladapp.com/docs/getting-started
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://developer.ironcladapp.com/reference
 - group: auth
-  title: ''
+  title: Authentication Overview
   type: Authentication
   url: https://developer.ironcladapp.com/reference/authentication-api
 - group: operate
-  title: ''
+  title: CLM API Rate Limits
   type: RateLimits
   url: https://developer.ironcladapp.com/reference/clm-api-rate-limits
 - group: operate
-  title: ''
+  title: Release Notes
   type: ChangeLog
   url: https://developer.ironcladapp.com/changelog/release-notes
 - group: operate
-  title: ''
+  title: Ironclad Status
   type: StatusPage
   url: https://status.ironcladapp.com/
 - group: build
-  title: ''
+  title: Ironclad on GitHub
   type: GitHubOrganization
   url: https://github.com/ironclad
 - group: build
-  title: ''
+  title: Rivet (open-source visual AI programming environment, TypeScript)
   type: SDKs
   url: https://github.com/ironclad/rivet
 - group: company
-  title: ''
+  title: Ironclad on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/ironclad-inc-
 - group: commercial
-  title: ''
+  title: Ironclad Pricing
   type: Pricing
   url: https://ironcladapp.com/pricing
 - group: commercial
-  title: ''
+  title: Master Subscription Agreement
   type: TermsOfService
   url: https://ironcladapp.com/master-subscription-agreement/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://ironcladapp.com/privacy/
 - group: operate
-  title: ''
+  title: Ironclad Support
   type: Support
   url: https://support.ironcladapp.com/
 - group: company
-  title: ''
+  title: Ironclad Journal
   type: Blog
   url: https://ironcladapp.com/journal/
 - group: commercial
   href: https://artifacts.apis.io/ironclad/plans/ironclad-plans-pricing.yml
-  title: ''
+  title: Ironclad Plans (API Commons Plans 0.1)
   type: Plans
   url: plans/ironclad-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/ironclad/rate-limits/ironclad-rate-limits.yml
-  title: ''
+  title: Ironclad Rate Limits (API Commons 0.1)
   type: RateLimits
   url: rate-limits/ironclad-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/ironclad/finops/ironclad-finops.yml
-  title: ''
+  title: Ironclad FinOps (FOCUS-aligned)
   type: FinOps
   url: finops/ironclad-finops.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/rules/ironclad-rules.yml
-  title: ''
+  title: Ironclad Spectral Ruleset
   type: SpectralRules
   url: rules/ironclad-rules.yml
 - group: design
   href: https://artifacts.apis.io/ironclad/vocabulary/ironclad-vocabulary.yml
-  title: ''
+  title: Ironclad Vocabulary
   type: Vocabulary
   url: vocabulary/ironclad-vocabulary.yml
 created: '2026-05-25'
@@ -751,14 +755,14 @@ scopes:
   summary_line: 60 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 52.6
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 1.88
       facet: regulatory
       mean: 15.1
-      score: 23.6
+      score: 27.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -768,7 +772,7 @@ score:
       weight: 0.1
     base: 52.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.65
+    uncapped: 53.25
   coverage:
     artifact_dirs: 29
     catalog_earned: 74.0
@@ -776,7 +780,7 @@ score:
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.6
   facets:
     access_clarity: 23.4
     contract_governance: 27.3
@@ -790,7 +794,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.9
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     contracts:
@@ -803,9 +807,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

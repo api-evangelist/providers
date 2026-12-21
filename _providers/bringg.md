@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 111
   human_in_the_loop: 0
@@ -61,151 +65,601 @@ apis:
   baseurl_source: declared
   description: The Administration API from Bringg — 1 operation(s) for administration.
   name: Bringg Administration API
+  phrasing_intents:
+  - id: getCompanies
+    intent: List merchants the caller can access
+    question: Which merchants or companies can I access in Bringg?
+  phrasing_ops: 1
   slug: bringg-administration-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Analytics API from Bringg — 2 operation(s) for analytics.
   name: Bringg Analytics API
+  phrasing_intents:
+  - id: analyticsReports
+    intent: Get an analytics report
+    question: How do I fetch the analytics report for a scheduled report?
+  - id: getReport
+    intent: Download a scheduled analytics report
+    question: How do I download the latest version of a scheduled analytics report?
+  phrasing_ops: 2
   slug: bringg-analytics-api
 - baseURL: https://app.bringg.com
   baseurl_source: contract
   description: The Authentication API from Bringg — 2 operation(s) for authentication.
   name: Bringg Authentication API
+  phrasing_intents:
+  - id: getToken
+    intent: Exchange partner credentials for a partner access token
+    question: How does a fleet partner get an access token to call Bringg from its side?
+  - id: getMerchantCredentials
+    intent: Get merchant-specific credentials for the fleet partner
+    question: Where does a fleet partner get the merchant credentials Bringg issued to it?
+  phrasing_ops: 2
   slug: bringg-authentication-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Blackouts API from Bringg — 4 operation(s) for blackouts.
   name: Bringg Blackouts API
+  phrasing_intents:
+  - id: createExclusionWindow
+    intent: Create a delivery blackout window
+    question: How do I block off a time when deliveries can't be scheduled?
+  - id: updateExclusionWindow
+    intent: Update a delivery blackout window
+    question: Can I change an existing blackout window?
+  - id: deleteExclusionWindow
+    intent: Delete a delivery blackout window
+    question: How do I remove a delivery blackout?
+  - id: getExclusionWindows
+    intent: List delivery blackout windows
+    question: Which delivery blackout windows are set up?
+  phrasing_ops: 4
   slug: bringg-blackouts-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Bulk API from Bringg — 3 operation(s) for bulk.
   name: Bringg Bulk API
+  phrasing_intents:
+  - id: prepareResource
+    intent: Prepare a bulk resource for upload
+    question: How do I prepare a JSONL file for a bulk upload?
+  - id: processResource
+    intent: Process a bulk resource
+    question: How do I process a bulk resource after uploading it?
+  - id: getProcessResource
+    intent: Get bulk processing status and results
+    question: Did my bulk resource process successfully?
+  phrasing_ops: 3
   slug: bringg-bulk-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Customers API from Bringg — 5 operation(s) for customers.
   name: Bringg Customers API
+  phrasing_intents:
+  - id: createCustomer
+    intent: Create a customer record
+    question: How do I add a new customer to Bringg?
+  - id: updateCustomer
+    intent: Update a customer record
+    question: Can I change a customer's address or phone number?
+  - id: createBlacklistedCustomerUser
+    intent: Block a driver from a customer
+    question: How do I stop a specific driver from delivering to a customer?
+  - id: deleteBlacklistedCustomerUser
+    intent: Remove a driver from a customer's blacklist
+    question: How do I let a blocked driver deliver to a customer again?
+  - id: getBlacklistedCustomerUsers
+    intent: List drivers blocked from a customer
+    question: Which drivers are blocked from delivering to a customer?
+  phrasing_ops: 5
   slug: bringg-customers-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Delivery Blocks API from Bringg — 8 operation(s) for delivery blocks.
   name: Bringg Delivery Blocks API
+  phrasing_intents:
+  - id: createDeliveryBlock
+    intent: Create a delivery block
+    question: How do I create a shift slot for a delivery driver?
+  - id: updateDeliveryBlock
+    intent: Update a delivery block
+    question: Can I change the time of an existing delivery block?
+  - id: deleteDeliveryBlock
+    intent: Delete a delivery block
+    question: How do I remove a delivery block?
+  - id: getDeliveryBlock
+    intent: Get a delivery block
+    question: What are the details of one delivery block?
+  - id: assignDeliveryBlock
+    intent: Assign a driver to a delivery block
+    question: How do I assign a driver to a delivery block?
+  - id: unassignDeliveryBlock
+    intent: Unassign a driver from a delivery block
+    question: How do I take a driver off a delivery block?
+  - id: usersDeliveryBlocks
+    intent: List a driver's delivery blocks
+    question: Which delivery blocks are assigned to a specific driver?
+  - id: teamDeliveryBlocks
+    intent: List a team's delivery blocks
+    question: What delivery blocks are scheduled for a team?
+  phrasing_ops: 8
   slug: bringg-delivery-blocks-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Delivery Slots API from Bringg — 2 operation(s) for delivery slots.
   name: Bringg Delivery Slots API
+  phrasing_intents:
+  - id: createPlannedDeliveryWindow
+    intent: Create a delivery slot
+    question: How do I open a new delivery slot for a customer?
+  - id: updatePlannedDeliveryWindow
+    intent: Update a delivery slot
+    question: Can I change an existing delivery slot's time?
+  phrasing_ops: 2
   slug: bringg-delivery-slots-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Floating Inventory API from Bringg — 4 operation(s) for floating inventory.
   name: Bringg Floating Inventory API
+  phrasing_intents:
+  - id: upsertFloatingInventory
+    intent: Create or update floating inventory
+    question: How do I add floating inventory that isn't tied to an order?
+  - id: softDeleteFloatingInventory
+    intent: Soft delete floating inventory
+    question: Can I remove floating inventory without deleting it from the database?
+  - id: massDeleteFloatingInventory
+    intent: Delete floating inventory in bulk
+    question: How do I bulk delete floating inventory items?
+  - id: massCustodyChangeFloatingInventory
+    intent: Move floating inventory to vehicle custody
+    question: How do I hand over floating inventory items to a vehicle?
+  phrasing_ops: 4
   slug: bringg-floating-inventory-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Inventory API from Bringg — 2 operation(s) for inventory.
   name: Bringg Inventory API
+  phrasing_intents:
+  - id: createInventory
+    intent: Create an inventory item for an order
+    question: How do I record the inventory item I shipped with an order?
+  - id: updateInventory
+    intent: Update an inventory item
+    question: Can I change the quantity or details of an inventory item on an order?
+  phrasing_ops: 2
   slug: bringg-inventory-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Operations API from Bringg — 1 operation(s) for operations.
   name: Bringg Operations API
+  phrasing_intents:
+  - id: asyncOperationStatus
+    intent: Check an asynchronous operation's status
+    question: How do I check whether a long-running operation has finished?
+  phrasing_ops: 1
   slug: bringg-operations-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Order Configurations API from Bringg — 2 operation(s) for order configurations.
   name: Bringg Order Configurations API
+  phrasing_intents:
+  - id: createTaskConfiguration
+    intent: Create an order configuration
+    question: How do I define the driver actions and operational capabilities for a new order type?
+  - id: updateTaskConfiguration
+    intent: Update an order configuration
+    question: Can I change the operational capabilities of an existing order configuration?
+  phrasing_ops: 2
   slug: bringg-order-configurations-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Packages API from Bringg — 6 operation(s) for packages.
   name: Bringg Packages API
+  phrasing_intents:
+  - id: createPackage
+    intent: Create a package for an order
+    question: How do I add a package to an order?
+  - id: updatePackage
+    intent: Update an existing package
+    question: Can I change the details of a package that already exists?
+  - id: upsertPackage
+    intent: Create or update a package by external id
+    question: Can I create a package if it doesn't exist yet, or update it if it does?
+  - id: deletePackage
+    intent: Delete a package
+    question: How do I remove a package from an order?
+  - id: getPackage
+    intent: Get a package's details
+    question: Can I look up a package by its ID?
+  - id: getTaskPackages
+    intent: List all packages on an order
+    question: Which packages are on a particular order?
+  phrasing_ops: 6
   slug: bringg-packages-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Parking Spots API from Bringg — 5 operation(s) for parking spots.
   name: Bringg Parking Spots API
+  phrasing_intents:
+  - id: createParkingSpot
+    intent: Create a parking spot for vehicles
+    question: How do I add a parking spot for delivery vehicles?
+  - id: updateParkingSpot
+    intent: Update a parking spot
+    question: How do I change an existing parking spot?
+  - id: deleteParkingSpot
+    intent: Delete a parking spot
+    question: How do I remove a parking spot?
+  - id: getParkingSpotById
+    intent: Get a parking spot
+    question: How do I look up one parking spot by id?
+  - id: getAllParkingSpots
+    intent: List all parking spots
+    question: Which parking spots are defined for vehicles?
+  phrasing_ops: 5
   slug: bringg-parking-spots-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Planned Routes API from Bringg — 2 operation(s) for planned routes.
   name: Bringg Planned Routes API
+  phrasing_intents:
+  - id: createPlannedRoute
+    intent: Create a planned route identifier
+    question: How do I create a planned route identifier?
+  - id: updatePlannedRoute
+    intent: Update a planned route identifier
+    question: Can I rename an existing planned route identifier?
+  phrasing_ops: 2
   slug: bringg-planned-routes-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Quotes API from Bringg — 1 operation(s) for quotes.
   name: Bringg Quotes API
+  phrasing_intents:
+  - id: getQuotes
+    intent: Get delivery quotes and availability
+    question: Can I get delivery quotes and availability for an order before creating it?
+  phrasing_ops: 1
   slug: bringg-quotes-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Recurring Orders API from Bringg — 3 operation(s) for recurring orders.
   name: Bringg Recurring Orders API
+  phrasing_intents:
+  - id: createRecurrentOrderTemplate
+    intent: Create a recurring order template
+    question: How do I set up a recurring order template for a customer?
+  - id: deleteRecurrentOrderTemplate
+    intent: Delete a recurring order template
+    question: How do I delete a recurring order template?
+  - id: getRecurrentOrderTemplatesByCustomer
+    intent: List a customer's recurring order templates
+    question: Which recurring order templates exist for a customer?
+  phrasing_ops: 3
   slug: bringg-recurring-orders-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Routes API from Bringg — 4 operation(s) for routes.
   name: Bringg Routes API
+  phrasing_intents:
+  - id: assignRunDriver
+    intent: Assign a driver to a route
+    question: How do I assign a driver to a route so it can fulfill its orders?
+  - id: assignRunVehicle
+    intent: Assign a vehicle to a route
+    question: How do I assign a vehicle to a route instance?
+  - id: unassignRunDriver
+    intent: Remove a driver from a route
+    question: How do I take a driver off a route without deleting the route?
+  - id: unassignRunVehicle
+    intent: Remove a vehicle from a route
+    question: How do I take a vehicle off a route without deleting the route?
+  phrasing_ops: 4
   slug: bringg-routes-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Service Areas API from Bringg — 8 operation(s) for service areas.
   name: Bringg Service Areas API
+  phrasing_intents:
+  - id: createServiceArea
+    intent: Create a service area polygon
+    question: How do I define a new delivery area with a polygon?
+  - id: updateServiceArea
+    intent: Update a service area
+    question: Can I change the polygon of an existing service area?
+  - id: getServiceArea
+    intent: Get a service area
+    question: What polygon and settings does a service area have?
+  - id: getServiceAreas
+    intent: List service areas
+    question: Which service areas exist in Bringg?
+  - id: deleteServiceArea
+    intent: Delete a service area
+    question: How do I remove a service area?
+  - id: createTeamServiceArea
+    intent: Assign teams to a service area
+    question: How do I assign teams to a service area?
+  - id: getTeamsServiceAreas
+    intent: List team-service-area assignments
+    question: Which teams are assigned to which service areas?
+  - id: updateTeamServiceArea
+    intent: Change teams assigned to a service area
+    question: Can I replace the teams on a service area?
+  phrasing_ops: 8
   slug: bringg-service-areas-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Service Plans API from Bringg — 4 operation(s) for service plans.
   name: Bringg Service Plans API
+  phrasing_intents:
+  - id: createServicePlan
+    intent: Create a service plan
+    question: How do I define a service level and time window for deliveries with a service plan?
+  - id: updateServicePlan
+    intent: Update a service plan
+    question: Can I change the time window on an existing service plan?
+  - id: getServicePlan
+    intent: Get a service plan
+    question: What time window and requirements does a particular service plan have?
+  - id: getServicePlans
+    intent: List service plans
+    question: Which service plans are configured for my delivery hub?
+  phrasing_ops: 4
   slug: bringg-service-plans-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Shifts API from Bringg — 2 operation(s) for shifts.
   name: Bringg Shifts API
+  phrasing_intents:
+  - id: startShift
+    intent: Start a driver's shift
+    question: How do I record that a driver has started their shift?
+  - id: endShift
+    intent: End a driver's shift
+    question: How do I record that a driver has finished their shift?
+  phrasing_ops: 2
   slug: bringg-shifts-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Teams API from Bringg — 8 operation(s) for teams.
   name: Bringg Teams API
+  phrasing_intents:
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new team for my delivery fleet?
+  - id: updateTeam
+    intent: Update a team
+    question: Can I rename or change an existing team?
+  - id: deleteTeam
+    intent: Delete a team
+    question: How do I remove a team from my account?
+  - id: getTeam
+    intent: Get a team
+    question: What details are stored for one team?
+  - id: teamIndex
+    intent: List all teams
+    question: Which teams exist in my merchant account?
+  - id: createTeamServiceArea
+    intent: Assign teams to a service area
+    question: How do I assign teams to a service area?
+  - id: getTeamsServiceAreas
+    intent: Get team-service-area assignments
+    question: Which teams are assigned to each service area?
+  - id: updateTeamServiceArea
+    intent: Change teams on a service area
+    question: Can I swap the teams on a service area?
+  phrasing_ops: 8
   slug: bringg-teams-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Users API from Bringg — 6 operation(s) for users.
   name: Bringg Users API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a driver or dispatcher user
+    question: How do I add a new driver or dispatcher to Bringg?
+  - id: updateUser
+    intent: Update a user's details
+    question: Can I change a driver's name or email?
+  - id: getUser
+    intent: Get a user
+    question: How do I look up a driver or shift user by their id?
+  - id: getUsers
+    intent: List all users
+    question: Who are all the drivers and dispatchers in the system?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a driver or shift user from the system?
+  - id: createUserType
+    intent: Create a custom user role
+    question: How do I create a new custom role like driver or dispatcher for the shift users?
+  phrasing_ops: 6
   slug: bringg-users-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Vehicle Profiles API from Bringg — 5 operation(s) for vehicle profiles.
   name: Bringg Vehicle Profiles API
+  phrasing_intents:
+  - id: createVehicleType
+    intent: Create a vehicle profile
+    question: How do I define a new vehicle type with capacity and constraints?
+  - id: updateVehicleType
+    intent: Update a vehicle profile
+    question: Can I change the capacity or constraints of an existing vehicle profile?
+  - id: destroyVehicleType
+    intent: Delete a vehicle profile
+    question: How do I remove a vehicle type definition I no longer use?
+  - id: getVehicleType
+    intent: Get a vehicle profile
+    question: What capacity and constraints does a specific vehicle profile have?
+  - id: getVehicleTypes
+    intent: List vehicle profiles
+    question: Which vehicle profiles are defined in Bringg?
+  phrasing_ops: 5
   slug: bringg-vehicle-profiles-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Drivers API from Bringg — 15 operation(s) for drivers.
   name: Bringg Drivers API
+  phrasing_intents:
+  - id: assignTask
+    intent: Assign an order to a driver
+    question: How do I assign a specific order to a driver?
+  - id: assignRunDriver
+    intent: Assign a driver to a route
+    question: How do I assign a driver to a route so their orders are fulfilled?
+  - id: unassignRunDriver
+    intent: Remove a driver from a route
+    question: How do I take a driver off a route without deleting the route?
+  - id: createBlacklistedCustomerUser
+    intent: Block a driver from a customer
+    question: How do I stop a driver from delivering to a particular customer?
+  - id: deleteBlacklistedCustomerUser
+    intent: Remove a driver-customer blacklist entry
+    question: How do I let a driver deliver to a customer again after blocking them?
+  - id: getBlacklistedCustomerUsers
+    intent: List driver-customer blacklist entries
+    question: Which drivers are blocked from delivering to a customer?
+  - id: logoffUser
+    intent: Log a driver out of the driver app
+    question: How do I log a driver out of the Bringg Driver App?
+  - id: generateDriverQrCode
+    intent: Generate a driver login QR code
+    question: How do I generate a QR code for a driver to log in to the app?
+  phrasing_ops: 15
   slug: bringg-drivers-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Notes API from Bringg — 3 operation(s) for notes.
   name: Bringg Notes API
+  phrasing_intents:
+  - id: createNote
+    intent: Add a note to an order or waypoint
+    question: How do I attach a note to a delivery order or waypoint?
+  - id: updateNote
+    intent: Edit an existing note
+    question: Can I change the text of a note I already added?
+  - id: noteAdded
+    intent: Add a note or proof of delivery to an order
+    question: How do I add a proof of delivery photo or signature to an order?
+  phrasing_ops: 3
   slug: bringg-notes-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Orders API from Bringg — 22 operation(s) for orders.
   name: Bringg Orders API
+  phrasing_intents:
+  - id: createTask
+    intent: Create an order
+    question: How do I create a new delivery order with waypoints and a team?
+  - id: updateTask
+    intent: Update an order
+    question: Can I change the waypoints or inventory on an existing order?
+  - id: getTask
+    intent: Get an order
+    question: What are the full details of a specific order?
+  - id: getOpenTasks
+    intent: List open orders
+    question: Which orders are still open and not completed or cancelled?
+  - id: getPostOptimizationTasks
+    intent: Get orders after optimization
+    question: What do my orders look like after route optimization?
+  - id: getOpenOrdersByCustomer
+    intent: List a customer's open orders
+    question: Which orders does a particular customer still have open?
+  - id: startTask
+    intent: Mark an order as started
+    question: How do I tell Bringg a driver has started an order?
+  - id: endTask
+    intent: Mark an order as completed
+    question: How do I mark an order as completed?
+  phrasing_ops: 22
   slug: bringg-orders-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Vehicles API from Bringg — 8 operation(s) for vehicles.
   name: Bringg Vehicles API
+  phrasing_intents:
+  - id: assignRunVehicle
+    intent: Assign a vehicle to a route run
+    question: How do I put a vehicle on a route instance?
+  - id: unassignRunVehicle
+    intent: Remove a vehicle from a route run
+    question: How do I take a vehicle off a route?
+  - id: massCustodyChangeFloatingInventory
+    intent: Move floating inventory to vehicle custody
+    question: How do I move several floating inventory items to a vehicle?
+  - id: createVehicle
+    intent: Create a vehicle record
+    question: How do I add a new vehicle to Bringg?
+  - id: updateVehicle
+    intent: Update a vehicle record
+    question: How do I change a vehicle's details?
+  - id: deleteVehicle
+    intent: Delete a vehicle
+    question: How do I remove a vehicle from the system?
+  - id: getVehicleById
+    intent: Get a vehicle by id
+    question: How do I look up a single delivery vehicle by id?
+  - id: getAllVehicles
+    intent: List all vehicles
+    question: Which vehicles are in the system?
+  phrasing_ops: 8
   slug: bringg-vehicles-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Waypoints API from Bringg — 6 operation(s) for waypoints.
   name: Bringg Waypoints API
+  phrasing_intents:
+  - id: checkIn
+    intent: Record a driver's arrival at a waypoint
+    question: How do I mark that a driver has arrived at an order's destination?
+  - id: checkOut
+    intent: Record a driver leaving a waypoint
+    question: How do I mark that a driver has left an order's destination?
+  - id: massCheckout
+    intent: Check out several orders at once
+    question: Can I trigger checkout for many orders that share the same checkout location?
+  - id: partnerCheckIn
+    intent: Record a partner driver's arrival
+    question: How do I record that a partner driver arrived at a location?
+  - id: partnerCheckOut
+    intent: Record a partner driver leaving
+    question: How do I record that a partner driver left a location?
+  - id: clusterCheckInCheckOut
+    intent: Record bulk arrivals or departures for clustered orders
+    question: Can I report multiple arrivals or departures for clustered orders in one call?
+  phrasing_ops: 6
   slug: bringg-waypoints-api
 - baseURL: https://us2-admin-api.bringg.com
   baseurl_source: declared
   description: The Webhooks API from Bringg — 7 operation(s) for webhooks.
   name: Bringg Webhooks API
+  phrasing_intents:
+  - id: getUndeliveredWebhooks
+    intent: Report webhooks that failed to deliver
+    question: Which webhooks did Bringg send but never get a confirmation for?
+  - id: webhookDeliveryCreated
+    intent: Notify of a new delivery to fulfill
+    question: How does Bringg tell me a new delivery has been assigned to my fleet?
+  - id: webhookGetQuote
+    intent: Request a delivery quote
+    question: How does Bringg ask for a price and ETA for a delivery?
+  - id: webhookOrderUpdated
+    intent: Notify of an order update
+    question: How do I get notified when a delivery order changes?
+  - id: webhookOrderCancelled
+    intent: Notify of a cancelled delivery
+    question: How does Bringg tell me a delivery was cancelled?
+  - id: webhookMerchantRegistered
+    intent: Notify of a new merchant
+    question: How does Bringg tell me a new merchant signed up for my fleet?
+  - id: webhookReturnDeliveryCreated
+    intent: Notify of a return delivery
+    question: How does Bringg tell me a return delivery has been created?
+  phrasing_ops: 7
   slug: bringg-webhooks-api
 artifact_total: 141
 asyncapis:
@@ -494,7 +948,7 @@ common:
   url: https://www.bringg.com/
 - group: other
   href: https://artifacts.apis.io/bringg/capabilities/bringg-capability-edges.yml
-  title: ''
+  title: Bringg Business Capability Map
   type: CapabilityMap
   url: capabilities/bringg-capability-edges.yml
 - group: build
@@ -535,11 +989,11 @@ common:
   type: Documentation
   url: https://developers.bringg.com
 - group: docs
-  title: ''
+  title: Bringg API Reference
   type: Documentation
   url: https://developers.bringg.com/reference/welcome-to-bringgs-api-reference
 - group: docs
-  title: ''
+  title: Bringg API Documentation (legacy v2.0)
   type: Documentation
   url: https://developers.bringg.com/v2.0/docs/overview
 - group: start
@@ -567,15 +1021,15 @@ common:
   type: Webhooks
   url: https://developers.bringg.com/reference/webhooks-index
 - group: docs
-  title: ''
+  title: Webhook Authentication Methods
   type: Documentation
   url: https://developers.bringg.com/docs/webhook-authentication-methods
 - group: docs
-  title: ''
+  title: Data Formatting
   type: Documentation
   url: https://developers.bringg.com/docs/data-formatting
 - group: docs
-  title: ''
+  title: Bringg Device Requirements
   type: Documentation
   url: https://developers.bringg.com/docs/bringg-system-requirements
 - group: operate
@@ -599,23 +1053,23 @@ common:
   type: Blog
   url: https://www.bringg.com/resources/blog
 - group: start
-  title: ''
+  title: Bringg Platform
   type: Portal
   url: https://www.bringg.com/platform/
 - group: start
-  title: ''
+  title: Bringg Carrier Network
   type: Portal
   url: https://www.bringg.com/carrier-network/
 - group: start
-  title: ''
+  title: About Bringg
   type: Portal
   url: https://www.bringg.com/about/
 - group: build
-  title: ''
+  title: Bringg Dispatcher SDK (JavaScript)
   type: SDKs
   url: https://developers.bringg.com/docs/dashboard-sdk-resources
 - group: build
-  title: ''
+  title: Bringg iOS Driver SDK
   type: SDKs
   url: https://github.com/bringg/Bringg-iOS-DriverSDK
 - group: build
@@ -740,7 +1194,7 @@ plans:
 - name: Bringg Plans Pricing
   plan_count: 1
   slug: bringg-plans-pricing
-random_paper: 17
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Bringg Rate Limits
@@ -788,14 +1242,14 @@ scopes:
   summary_line: 25 scopes · clientCredentials
 score:
   band: strong
-  composite: 59.0
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.07
+      contribution: 2.95
       facet: regulatory
-      mean: 20.4
-      score: 34.2
+      mean: 15.1
+      score: 34.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -805,15 +1259,15 @@ score:
       weight: 0.1
     base: 55.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.02
+    uncapped: 59.9
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 71.0
     catalog_earned_first_party: 0.0
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.1
+  delta: 0.9
   facets:
     access_clarity: 34.0
     contract_governance: 31.8
@@ -835,7 +1289,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.9
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -848,13 +1302,13 @@ score:
     skills: derived
   regulatory:
     applies: true
-    matched_via: tags
-    regime: Telecommunications
-    regime_id: telecommunications
-    score: 34.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 34.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

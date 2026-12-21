@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -154,7 +158,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/okra-ng/capabilities/okra-ng-capability-edges.yml
-  title: ''
+  title: Okra Business Capability Map
   type: CapabilityMap
   url: capabilities/okra-ng-capability-edges.yml
 - group: agent
@@ -230,7 +234,7 @@ plans:
 - name: Okra Plans Pricing
   plan_count: 3
   slug: okra-ng-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Okra Rate Limits
@@ -287,9 +291,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -303,7 +307,7 @@ security:
 - kind: domain-security
   name: Okra Domain Security
   slug: okra-ng-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.3 · HSTS
 slug: okra-ng
 tags:
 - Open Banking

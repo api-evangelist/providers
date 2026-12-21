@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - description: OpenAI-compatible LLM gateway exposing 90+ models from OpenAI, Anthropic, Google, DeepSeek, Mistral, xAI, Moonshot, Alibaba (Qwen), Cohere, and Perplexity behind a single base URL (`https://gateway.gl
@@ -218,11 +222,11 @@ common:
   type: Signup
   url: https://glama.ai
 - group: operate
-  title: ''
+  title: Discord
   type: Forums
   url: https://discord.gg/glama
 - group: operate
-  title: ''
+  title: Reddit
   type: Forums
   url: https://www.reddit.com/r/glama
 - group: build
@@ -230,47 +234,47 @@ common:
   type: GitHubOrganization
   url: https://github.com/glama-ai
 - group: build
-  title: ''
+  title: Lightport (open-source AI gateway)
   type: SDKs
   url: https://github.com/glama-ai/lightport
 - group: build
-  title: ''
+  title: rjsf-validator-cfworker
   type: Tools
   url: https://github.com/glama-ai/rjsf-validator-cfworker
 - group: docs
-  title: ''
+  title: MCP Servers
   type: Documentation
   url: https://glama.ai/mcp/servers
 - group: docs
-  title: ''
+  title: MCP Connectors
   type: Documentation
   url: https://glama.ai/mcp/connectors
 - group: docs
-  title: ''
+  title: MCP Tools
   type: Documentation
   url: https://glama.ai/mcp/tools
 - group: docs
-  title: ''
+  title: MCP Clients
   type: Documentation
   url: https://glama.ai/mcp/clients
 - group: docs
-  title: ''
+  title: MCP Hosting
   type: Documentation
   url: https://glama.ai/mcp/hosting
 - group: docs
-  title: ''
+  title: MCP Inspector
   type: Documentation
   url: https://glama.ai/mcp/inspector
 - group: docs
-  title: ''
+  title: MCP Gateway
   type: Documentation
   url: https://glama.ai/mcp/gateway
 - group: docs
-  title: ''
+  title: MCP Registry Methodology
   type: Documentation
   url: https://glama.ai/mcp/methodology
 - group: docs
-  title: ''
+  title: AI Gateway
   type: Documentation
   url: https://glama.ai/ai/gateway
 - group: other
@@ -278,19 +282,19 @@ common:
   type: Models
   url: https://glama.ai/ai/models
 - group: docs
-  title: ''
+  title: Quickstart - Publish an MCP Server
   type: Documentation
   url: https://glama.ai/blog/2026-01-24-quickstart-publishing-a-server
 - group: docs
-  title: ''
+  title: Official MCP Registry server.json requirements
   type: Documentation
   url: https://glama.ai/blog/2026-01-24-official-mcp-registry-serverjson-requirements
 - group: docs
-  title: ''
+  title: Model Context Protocol
   type: Documentation
   url: https://modelcontextprotocol.io
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://glama.ai/pricing
 - group: commercial
@@ -392,7 +396,7 @@ plans:
 - name: Glama Plans Pricing
   plan_count: 1
   slug: glama-ai-plans-pricing
-random_paper: 5
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -408,18 +412,18 @@ rules:
   slug: glama-ai-rules
 score:
   band: developing
-  composite: 53.0
+  composite: 53.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.59
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 25.7
       weight: 0.15
     base: 51.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.05
+    uncapped: 53.5
   coverage:
     artifact_dirs: 31
     catalog_earned: 68.8
@@ -427,7 +431,7 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 21.7
+  delta: 0.5
   facets:
     access_clarity: 68.1
     contract_governance: 35.6
@@ -435,7 +439,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 80.4
     operational_transparency: 47.6
-  previous_composite: 31.3
+  previous_composite: 53.0
   provenance:
     conformance: first-party
     contracts:
@@ -453,10 +457,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 25.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

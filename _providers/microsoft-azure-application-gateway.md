@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-12-12'
+  score: 30.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 1
@@ -83,12 +87,7 @@ apis:
   description: The Application Gateways API from Azure Application Gateway — 14 operation(s) for application gateways.
   name: Azure Application Gateway Application Gateways API
   slug: microsoft-azure-application-gateway-application-gateways-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Operations operations
-  name: Azure Application Gateway Operations API
-  slug: microsoft-azure-application-gateway-operations-api
-artifact_total: 37
+artifact_total: 36
 collections:
 - collection_type: open
   name: Azure Application Gateway REST Application Gateways API
@@ -255,7 +254,7 @@ common:
   url: finops/microsoft-azure-application-gateway-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-application-gateway/capabilities/microsoft-azure-application-gateway-capability-edges.yml
-  title: ''
+  title: Azure Application Gateway Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-application-gateway-capability-edges.yml
 - group: company
@@ -394,7 +393,7 @@ modified: '2026-11-12'
 name: Azure Application Gateway
 nav: Providers
 network: true
-overview: 'Azure Application Gateway publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Application Gateway Private Endpoint Connections API, Application Gateway Private Link Resources API, Subscriptions API, and 3 more. Tagged areas include Layer-7, Load Balancing, Reverse Proxy, WAF, and Microsoft Azure.
+overview: 'Azure Application Gateway publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Application Gateway Private Endpoint Connections API, Application Gateway Private Link Resources API, Subscriptions API, and 2 more. Tagged areas include Layer-7, Load Balancing, Reverse Proxy, WAF, and Microsoft Azure.
 
 
   The Azure Application Gateway catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -405,7 +404,7 @@ plans:
 - name: Azure Application Gateway Plans Pricing
   plan_count: 3
   slug: microsoft-azure-application-gateway-plans-pricing
-random_paper: 10
+random_paper: 34
 rate_limits:
 - limit_count: 8
   name: Azure Application Gateway Rate Limits
@@ -430,14 +429,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 65.7
+  composite: 65.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -447,15 +446,15 @@ score:
       weight: 0.1
     base: 59.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.66
+    uncapped: 65.78
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -463,7 +462,7 @@ score:
     developer_ergonomics: 66.9
     discoverability: 83.3
     operational_transparency: 71.4
-  previous_composite: 65.5
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -471,7 +470,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 7
+      total: 5
     mcp: first-party
     skills: derived
   regulatory:
@@ -479,9 +478,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Developer portal for Voibe providing API documentation and reference.
@@ -58,7 +62,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/getvoibe-com/capabilities/getvoibe-com-capability-edges.yml
-  title: ''
+  title: Voibe Business Capability Map
   type: CapabilityMap
   url: capabilities/getvoibe-com-capability-edges.yml
 - group: commercial
@@ -222,7 +226,7 @@ plans:
 - name: Voibe Plans Pricing
   plan_count: 7
   slug: getvoibe-com-plans-pricing
-random_paper: 13
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -238,20 +242,20 @@ rules:
   slug: getvoibe-com-rules
 score:
   band: thin
-  composite: 38.7
+  composite: 38.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.55
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 32.1
       weight: 0.15
     base: 36.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.67
+    uncapped: 38.58
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
@@ -271,7 +275,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.8
+  previous_composite: 38.7
   provenance:
     conformance: derived
     contracts:
@@ -285,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

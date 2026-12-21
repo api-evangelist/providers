@@ -21,7 +21,7 @@ modified: '2026-07-18'
 name: Arthur Ventures
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 39
 slug: arthur-ventures
 tags:
 - Venture Capital

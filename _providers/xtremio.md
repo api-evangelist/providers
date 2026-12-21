@@ -14,12 +14,12 @@ artifact_total: 1
 common:
 - group: auth
   href: https://artifacts.apis.io/xtremio/security/xtremio-domain-security.yml
-  title: ''
+  title: Domain Security
   type: DomainSecurity
   url: security/xtremio-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/xtremio/llms/xtremio-llms.txt
-  title: ''
+  title: LLMs.txt
   type: LLMsTxt
   url: llms/xtremio-llms.txt
 created: '2026-07-17'
@@ -31,7 +31,7 @@ name: XtremIO
 nav: Providers
 network: true
 overview: XtremIO is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Storage, Flash Storage, Enterprise Storage, and Data Center.
-random_paper: 20
+random_paper: 16
 security:
 - kind: domain-security
   name: XtremIO Domain Security

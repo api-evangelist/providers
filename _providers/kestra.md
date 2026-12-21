@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -154,7 +158,7 @@ common:
   type: ContributionGuide
   url: https://github.com/kestra-io/kestra/blob/develop/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/kestra-io/kestra/blob/develop/LICENSE
 - group: agent
@@ -182,85 +186,93 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/kestra
 - group: start
-  title: ''
+  title: Kestra Website
   type: Portal
   url: https://kestra.io/
 - group: docs
-  title: ''
+  title: Kestra Documentation
   type: Documentation
   url: https://kestra.io/docs
 - group: start
-  title: ''
+  title: Kestra Quickstart Guide
   type: GettingStarted
   url: https://kestra.io/docs/quickstart
 - group: learn
-  title: ''
+  title: Kestra Tutorial
   type: Tutorials
   url: https://kestra.io/docs/tutorial
 - group: docs
-  title: ''
+  title: Kestra API Reference
   type: APIReference
   url: https://kestra.io/docs/api-reference
 - group: docs
-  title: ''
+  title: Kestra Open Source API Reference
   type: APIReference
   url: https://kestra.io/docs/api-reference/open-source
 - group: auth
-  title: ''
+  title: Kestra Enterprise API Authentication
   type: Authentication
   url: https://kestra.io/docs/enterprise/auth/api
 - group: build
-  title: ''
+  title: Kestra SDKs
   type: SDKs
   url: https://kestra.io/docs/api-reference/kestra-sdk
 - group: company
-  title: ''
+  title: Kestra Blog
   type: Blog
   url: https://kestra.io/blogs
 - group: operate
-  title: ''
+  title: Kestra Changelog
   type: ChangeLog
   url: https://kestra.io/docs/changelog
 - group: commercial
-  title: ''
+  title: Kestra Pricing
   type: Pricing
   url: https://kestra.io/pricing
 - group: operate
-  title: ''
+  title: Kestra Support
   type: Support
   url: https://support.kestra.io/hc/en-us
 - group: operate
-  title: ''
+  title: Kestra Community
   type: Community
   url: https://kestra.io/community
 - group: operate
-  title: ''
+  title: Kestra FAQ
   type: FAQ
   url: https://kestra.io/faq
 - group: build
-  title: ''
+  title: Kestra GitHub Organization
   type: GitHubOrganization
   url: https://github.com/kestra-io
 - group: build
-  title: ''
+  title: Kestra GitHub Repository
   type: GitHubRepository
   url: https://github.com/kestra-io/kestra
+- group: build
+  title: Kestra Plugins
+  type: Integrations
+  url: https://kestra.io/plugins/
 - group: other
-  title: ''
+  title: Kestra Terraform Provider
   type: Terraform
   url: https://kestra.io/docs/terraform
 - group: commercial
-  title: ''
+  title: Kestra Privacy Policy
   type: PrivacyPolicy
   url: https://kestra.io/privacy-policy
 - group: commercial
-  title: ''
+  title: Kestra Terms of Service
   type: TermsOfService
   url: https://kestra.io/terms-and-services
 - group: operate
-  title: ''
+  title: Kestra Contact
   type: Contact
   url: https://kestra.io/contact-us
+- group: other
+  title: Kestra API-First Architecture
+  type: Features
+  url: https://kestra.io/features/api-first
 - group: agent
   title: ''
   type: LlmsText
@@ -286,7 +298,7 @@ common:
   type: DataLicense
   url: data-license/kestra-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/kestra-io/agent-skills
 created: '2026-03-03'
@@ -315,12 +327,12 @@ overview: 'Kestra publishes 1 API contract, indexed on the [APIs.io](https://api
   The Kestra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kestra''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, engineering blog, changelog, and 34 more developer resources.'
+  Kestra''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, engineering blog, changelog, and 36 more developer resources.'
 plans:
 - name: Kestra Plans Pricing
   plan_count: 3
   slug: kestra-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Kestra Rate Limits
@@ -340,14 +352,14 @@ rules:
   slug: kestra-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.88
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 27.6
       weight: 0.15
     - against: base
       contribution: 4.86
@@ -362,7 +374,7 @@ score:
       weight: 0.1
     base: 51.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.01
+    uncapped: 57.47
   coverage:
     artifact_dirs: 26
     catalog_earned: 46.5
@@ -370,7 +382,7 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.5
   facets:
     access_clarity: 70.2
     contract_governance: 13.6
@@ -381,7 +393,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 56.1
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     contracts:
@@ -395,9 +407,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

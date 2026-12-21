@@ -6,37 +6,37 @@
   {
    "band": "exemplar",
    "label": "Exemplar",
-   "range": "66.5+",
+   "range": "66.6+",
    "blurb": "Reference-quality API operations across every facet.",
-   "count": 10,
-   "shown": 10,
+   "count": 9,
+   "shown": 9,
    "providers": [
     {
      "name": "Choreo Labs (formerly WSO2)",
      "slug": "wso2",
      "description": "Choreo Labs (formerly WSO2; wso2.com now redirects to choreolabs.com, observed 2026-12-05) makes WSO2 API Manager, an open-source API management platform supporting REST, SOAP, and GraphQL with flexible hybrid deployment. It provides a unified control plane for managing APIs, AI models, and agents across on-premises, hybrid, and cloud environments. WSO2 is recognized as a Leader in the Forrester Wave API Management Q3 2024 report.",
      "screenshot": "https://artifacts.apis.io/wso2/screenshots/wso2-2026-06-20T201634.png",
-     "score": 86.2,
+     "score": 86.6,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 83.3,
-      "contract_quality": 70.4,
+      "contract_quality": 70.6,
       "contract_governance": 62.9,
       "operational_transparency": 78.6,
       "developer_ergonomics": 68.0,
       "access_clarity": 100.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 45.1,
+      "score": 48.1,
       "matched_via": "fallback"
      },
-     "agent_score": 35.1,
+     "agent_score": 35.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -66,7 +66,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": true,
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "most",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 1
@@ -76,24 +80,24 @@
      "slug": "microsoft-azure-api-management",
      "description": "Microsoft Azure API Management is a hybrid, multicloud management platform for APIs across all environments. It is composed of an API gateway (data plane), a management plane, and a developer portal, and supports the complete API lifecycle for publishing, securing, monitoring, and transforming APIs for external, partner, and internal developers. It now includes an AI gateway for governing OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, Microsoft Foundry models, Amazon Bedrock, MCP servers exposed from REST APIs or proxied from external MCP backends, and A2A agent APIs - with token rate limiting, semantic caching, content safety, backend load balancing, circuit breakers, and token emission to Application Insights. It pairs with Azure API Center for design-time inventory, governance, and discovery.",
      "screenshot": "https://artifacts.apis.io/microsoft-azure-api-management/screenshots/microsoft-azure-api-management-2026-08-07T172834.png",
-     "score": 79.2,
+     "score": 79.4,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 76.7,
-      "contract_quality": 63.3,
+      "contract_quality": 63.8,
       "contract_governance": 45.5,
       "operational_transparency": 78.6,
       "developer_ergonomics": 91.3,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 45.1,
+      "score": 45.9,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -103,7 +107,7 @@
        }
       ]
      },
-     "agent_score": 33.5,
+     "agent_score": 34.8,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -113,7 +117,7 @@
       "auth_clarity": "bearer",
       "idempotency": "documented",
       "error_semantics": "derived",
-      "openapi_examples": "documented",
+      "openapi_examples": "partial",
       "rate_limit_signal": "verified",
       "event_surface_described": false,
       "agent_skills": "partial",
@@ -133,7 +137,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "three_quarters"
+      "cli": "three_quarters",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 2
@@ -143,7 +151,7 @@
      "slug": "aws-api-gateway",
      "description": "Amazon API Gateway is a fully managed service that makes it easy to create, publish, maintain, monitor, and secure APIs at any scale. It acts as the front door for applications to access backend services, supporting REST APIs, HTTP APIs, and WebSocket APIs with built-in traffic management, authorization, monitoring, and API version management. API Gateway integrates natively with AWS Lambda, CloudWatch, CloudFront, IAM, and Cognito, and (as of December 2025) can expose REST APIs as MCP-compatible tools for Amazon Bedrock AgentCore Gateway for agent-driven API consumption.",
      "screenshot": "https://artifacts.apis.io/aws-api-gateway/screenshots/aws-api-gateway-2026-06-20T172738.png",
-     "score": 76.8,
+     "score": 77.0,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -154,16 +162,16 @@
       "developer_ergonomics": 79.7,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 35.3,
+      "score": 36.7,
       "matched_via": "fallback"
      },
-     "agent_score": 35.0,
+     "agent_score": 36.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -193,7 +201,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "full"
+      "cli": "full",
+      "oss_license_coverage": "full",
+      "usage_api": "na",
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 3
@@ -203,7 +215,7 @@
      "slug": "google-cloud-api-gateway",
      "description": "Google Cloud API Gateway enables you to provide secure access to your backend services through a well-defined REST API that is consistent across all of your services. It is a fully managed, pay-per-use gateway designed for serverless workloads, supporting Cloud Functions, Cloud Run, and App Engine backends. API Gateway includes security features like authentication and API key validation, as well as monitoring, logging, and tracing capabilities.",
      "screenshot": "https://artifacts.apis.io/google-cloud-api-gateway/screenshots/google-cloud-api-gateway-2026-06-20T182038.png",
-     "score": 75.5,
+     "score": 75.6,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -214,13 +226,13 @@
       "developer_ergonomics": 73.3,
       "access_clarity": 83.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 45.1,
+      "score": 45.9,
       "matched_via": "fallback"
      },
      "agent_score": 36.8,
@@ -253,7 +265,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "served",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 4
@@ -263,7 +279,7 @@
      "slug": "zuplo",
      "description": "Zuplo is the API management platform for developers. Build, deploy, and scale APIs faster with Zuplo.",
      "screenshot": "https://artifacts.apis.io/zuplo/screenshots/zuplo-2026-06-20T202006.png",
-     "score": 74.4,
+     "score": 74.7,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -274,13 +290,13 @@
       "developer_ergonomics": 56.4,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 29.4,
+      "score": 31.1,
       "matched_via": "fallback"
      },
      "agent_score": 62.5,
@@ -313,7 +329,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "served",
       "oss_agent_tooling": true,
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 5
@@ -323,27 +343,27 @@
      "slug": "kong",
      "description": "Kong is the AI Connectivity Company. Its platform spans Kong Gateway (the open-source API gateway built on NGINX and Lua), Kong Konnect (the SaaS control plane), Kong AI Gateway (LLM, MCP, and agent-to-agent traffic governance with semantic caching, token budgeting, and prompt firewalls), Kong Agent Gateway, Kong Event Gateway (Kafka-native governance), Kong Mesh (service mesh on Kuma and Envoy), Kong MCP Registry (centralized directory of MCP servers and tools for AI agents), Kong Context Mesh, and Kong Insomnia (API design and testing). Together they unify governance across APIs, real-time event streams, LLM calls, MCP tools, and agent-to-agent communication for the agentic era.",
      "screenshot": "https://artifacts.apis.io/kong/screenshots/kong-2026-06-20T184130.png",
-     "score": 73.9,
+     "score": 74.1,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 75.0,
-      "contract_quality": 71.3,
+      "contract_quality": 71.8,
       "contract_governance": 45.5,
       "operational_transparency": 50.0,
       "developer_ergonomics": 63.4,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 27.3,
+      "score": 29.0,
       "matched_via": "fallback"
      },
-     "agent_score": 46.7,
+     "agent_score": 46.8,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -373,7 +393,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": true,
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "most",
+      "usage_api": "na",
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 6
@@ -383,7 +407,7 @@
      "slug": "apigee",
      "description": "Apigee is Google Cloud's native API management platform for building, managing, and securing APIs across any use case, environment, or scale. It provides API proxies, security, rate limiting, quotas, analytics, monetization, and developer portal capabilities.",
      "screenshot": "https://artifacts.apis.io/apigee/screenshots/apigee-2026-06-20T172238.png",
-     "score": 71.5,
+     "score": 71.7,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -394,16 +418,16 @@
       "developer_ergonomics": 75.0,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
       "regime_id": "ai_biometrics",
-      "score": 41.8,
+      "score": 42.8,
       "matched_via": "residual_tags"
      },
-     "agent_score": 38.2,
+     "agent_score": 39.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -433,77 +457,21 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "served",
       "oss_agent_tooling": true,
-      "cli": "full"
+      "cli": "full",
+      "oss_license_coverage": "full",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 7
-    },
-    {
-     "name": "Gravitee",
-     "slug": "gravitee",
-     "description": "Gravitee.io is an open-source API management platform from GraviteeSource, combining a high-performance API Gateway, full-lifecycle API Management, Access Management (IAM), Cockpit (multi-environment control plane), an Alert Engine, a Kubernetes Operator, and a new AI Agent Management suite with native MCP and LLM-proxy capabilities. The core projects are Apache 2.0 OSS, with an Enterprise commercial offering and a managed Gravitee Cloud SaaS. The platform supports synchronous and asynchronous APIs across REST, GraphQL, WebSocket, gRPC, SSE, Webhooks, Kafka, MQTT, AMQP, and Model Context Protocol (MCP).",
-     "screenshot": "https://artifacts.apis.io/gravitee/screenshots/gravitee-2026-06-20T182344.png",
-     "score": 70.4,
-     "band": "exemplar",
-     "band_label": "Exemplar",
-     "facets": {
-      "discoverability": 80.4,
-      "contract_quality": 58.6,
-      "contract_governance": 37.9,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 75.0,
-      "access_clarity": 83.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 25.5,
-      "matched_via": "fallback"
-     },
-     "agent_score": 30.2,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "derived",
-      "openapi_examples": "partial",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": "documented",
-      "well_known_catalog": true,
-      "consent_identity": false,
-      "agent_card": "flavored",
-      "dry_run_mode": true,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": false,
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": true,
-      "cli": "half"
-     },
-     "tier": "Full-Stack API Management Platforms",
-     "rank": 8
     },
     {
      "name": "Boomi",
      "slug": "boomi",
      "description": "Boomi is a leading integration platform that allows organizations to connect applications, data, and people across cloud and on-premise environments. By leveraging Boomi's intuitive visual interface and pre-built connectors, businesses can quickly and easily create integrations that streamline processes, improve productivity, and enhance the overall customer experience.",
      "screenshot": "https://artifacts.apis.io/boomi/screenshots/boomi-2026-06-20T173607.png",
-     "score": 69.1,
+     "score": 69.3,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -514,13 +482,13 @@
       "developer_ergonomics": 62.2,
       "access_clarity": 95.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 29.4,
+      "score": 31.1,
       "matched_via": "fallback"
      },
      "agent_score": 47.1,
@@ -553,37 +521,116 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "tier": "Full-Stack API Management Platforms",
+     "rank": 8
+    },
+    {
+     "name": "Gravitee",
+     "slug": "gravitee",
+     "description": "Gravitee.io is an open-source API management platform from GraviteeSource, combining a high-performance API Gateway, full-lifecycle API Management, Access Management (IAM), Cockpit (multi-environment control plane), an Alert Engine, a Kubernetes Operator, and a new AI Agent Management suite with native MCP and LLM-proxy capabilities. The core projects are Apache 2.0 OSS, with an Enterprise commercial offering and a managed Gravitee Cloud SaaS. The platform supports synchronous and asynchronous APIs across REST, GraphQL, WebSocket, gRPC, SSE, Webhooks, Kafka, MQTT, AMQP, and Model Context Protocol (MCP).",
+     "screenshot": "https://artifacts.apis.io/gravitee/screenshots/gravitee-2026-06-20T182344.png",
+     "score": 67.6,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 80.4,
+      "contract_quality": 58.7,
+      "contract_governance": 37.9,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 75.0,
+      "access_clarity": 83.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 27.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 30.2,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": "flavored",
+      "dry_run_mode": true,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": false,
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 9
-    },
+    }
+   ],
+   "open": true
+  },
+  {
+   "band": "strong",
+   "label": "Strong",
+   "range": "54.4 – 66.5",
+   "blurb": "Solid contracts, transparent operations, and an easy start.",
+   "count": 9,
+   "shown": 9,
+   "providers": [
     {
      "name": "Bifrost",
      "slug": "bifrost",
      "description": "Bifrost is a high-performance open-source AI gateway that unifies access to 20+ AI providers through a single OpenAI-compatible API. It supports 1,000+ models with adaptive load balancing, automatic failover, semantic caching, and enterprise observability features. Bifrost is open-source under Apache 2.0.",
      "screenshot": "https://artifacts.apis.io/bifrost/screenshots/bifrost-2026-06-20T173231.png",
-     "score": 68.4,
-     "band": "exemplar",
-     "band_label": "Exemplar",
+     "score": 65.7,
+     "band": "strong",
+     "band_label": "Strong",
      "facets": {
       "discoverability": 71.7,
-      "contract_quality": 66.6,
+      "contract_quality": 66.7,
       "contract_governance": 18.2,
       "operational_transparency": 50.0,
       "developer_ergonomics": 66.9,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 27.3,
+      "score": 27.9,
       "matched_via": "fallback"
      },
-     "agent_score": 46.5,
+     "agent_score": 47.1,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -613,22 +660,15 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "full"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 10
-    }
-   ],
-   "open": true
-  },
-  {
-   "band": "strong",
-   "label": "Strong",
-   "range": "54.3 – 66.4",
-   "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 8,
-   "shown": 8,
-   "providers": [
+    },
     {
      "name": "Tyk",
      "slug": "tyk",
@@ -645,13 +685,13 @@
       "developer_ergonomics": 66.3,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 35.3,
+      "score": 38.9,
       "matched_via": "fallback"
      },
      "agent_score": 38.1,
@@ -684,7 +724,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": true,
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 11
@@ -694,7 +738,7 @@
      "slug": "traefik",
      "description": "Traefik Labs builds cloud-native traffic and API infrastructure - the open-source Traefik Proxy (an ingress controller, reverse proxy, and load balancer for Kubernetes, Docker, Nomad, ECS, Consul, and bare metal), plus the commercial Traefik Hub product line covering API Gateway, API Management, AI Gateway, and MCP Gateway. The data plane is the same Traefik binary across every tier; the Hub control plane adds GitOps-driven CRDs, a developer portal, multi-cluster dashboards, WAF, advanced auth, and AI safety / agent-governance capabilities.",
      "screenshot": "https://artifacts.apis.io/traefik/screenshots/traefik-2026-06-20T195532.png",
-     "score": 62.8,
+     "score": 62.9,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -705,16 +749,16 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 63.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 25.4,
       "matched_via": "fallback"
      },
-     "agent_score": 25.4,
+     "agent_score": 26.5,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -744,7 +788,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "full",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 12
@@ -754,24 +802,24 @@
      "slug": "solo-io",
      "description": "Solo.io is a cloud-native application-networking company founded in 2017 that builds enterprise and open-source API gateways, service mesh, and agentic-AI infrastructure. Its products include Kgateway Enterprise (formerly Gloo Gateway), an Envoy-powered Kubernetes Gateway API ingress and API gateway; Solo Enterprise for Istio (formerly Gloo Mesh), a hardened Istio service mesh with ambient mode; Agentgateway Enterprise, a Rust-based AI-native gateway for LLM, MCP, and A2A traffic; Kagent Enterprise, a Kubernetes-native agent runtime; and Agentregistry Enterprise, a registry for agents, MCP servers, and AI tools. Solo.io also ships Gloo Portal, a developer portal whose Portal Server REST API manages API products, teams, apps, subscriptions, API keys, and OAuth credentials, and contributes the kgateway, agentgateway, kagent, and Istio ambient-mesh open-source projects.",
      "screenshot": "https://artifacts.apis.io/solo-io/screenshots/solo-2026-06-20T194151.png",
-     "score": 62.4,
+     "score": 62.7,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
       "discoverability": 76.7,
-      "contract_quality": 65.2,
+      "contract_quality": 65.5,
       "contract_governance": 28.0,
       "operational_transparency": 54.8,
       "developer_ergonomics": 79.1,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 31.4,
+      "score": 33.0,
       "matched_via": "fallback"
      },
      "agent_score": 33.7,
@@ -804,7 +852,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 13
@@ -825,8 +877,8 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -834,7 +886,7 @@
       "score": 40.2,
       "matched_via": "fallback"
      },
-     "agent_score": 55.3,
+     "agent_score": 53.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -859,12 +911,16 @@
       "pagination_ratio": "partial",
       "operation_distinctiveness": false,
       "mcp_tool_quality": "na",
-      "onboarding_descriptor": true,
+      "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 14
@@ -874,7 +930,7 @@
      "slug": "red-hat-3scale",
      "description": "Red Hat 3scale API Management is an enterprise-grade API management platform that enables organizations to share, secure, distribute, control, and monetize APIs across internal and external teams. It provides a developer portal, analytics, access control, policy enforcement, and billing for REST, SOAP, GraphQL, and other API types. 3scale runs on-premises via OpenShift or as a hosted managed service, and is fully Kubernetes-native.",
      "screenshot": "https://artifacts.apis.io/red-hat-3scale/screenshots/red-hat-3scale-2026-06-20T192716.png",
-     "score": 61.7,
+     "score": 61.9,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -885,13 +941,13 @@
       "developer_ergonomics": 73.3,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 35.3,
+      "score": 36.7,
       "matched_via": "fallback"
      },
      "agent_score": 30.9,
@@ -924,7 +980,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 15
@@ -934,7 +994,7 @@
      "slug": "apidog",
      "description": "Apidog is an all-in-one API development platform that connects the entire API lifecycle: visual API design, multi-protocol debugging (HTTP, REST, GraphQL, gRPC, WebSocket, SOAP, SSE), automated testing with a CLI, smart mocking, and published interactive documentation - all in a single collaborative workspace. As of 2026 Apidog also ships native MCP support: an apidog-mcp-server that feeds API specs to AI coding assistants (Cursor, VS Code + Cline) and an MCP Client inside the desktop app that visually debugs MCP servers over STDIO and Streamable HTTP with auto OAuth 2.0 configuration.",
      "screenshot": "https://artifacts.apis.io/apidog/screenshots/apidog-2026-06-20T172233.png",
-     "score": 59.8,
+     "score": 60.2,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -945,13 +1005,13 @@
       "developer_ergonomics": 47.1,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 20.6,
+      "score": 23.9,
       "matched_via": "fallback"
      },
      "agent_score": 31.5,
@@ -984,7 +1044,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": true,
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 16
@@ -994,7 +1058,7 @@
      "slug": "mulesoft",
      "description": "MuleSoft Anypoint Platform is an enterprise integration and API management platform offering an API gateway, design center, exchange marketplace, and monitoring for hybrid deployments connecting applications and data.",
      "screenshot": "https://artifacts.apis.io/mulesoft/screenshots/mulesoft-2026-06-20T185854.png",
-     "score": 59.8,
+     "score": 60.2,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1005,16 +1069,16 @@
       "developer_ergonomics": 73.3,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 35.3,
+      "score": 37.8,
       "matched_via": "fallback"
      },
-     "agent_score": 43.1,
+     "agent_score": 43.9,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1043,8 +1107,12 @@
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "half"
+      "oss_agent_tooling": true,
+      "cli": "half",
+      "oss_license_coverage": "most",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 17
@@ -1054,7 +1122,7 @@
      "slug": "broadcom",
      "description": "Broadcom is a global technology company that specializes in the design and manufacturing of semiconductors and other hardware components for a wide range of industries. They provide a diverse portfolio of products for the enterprise, data center, networking, telecommunications, and consumer electronics markets. Broadcom's technology is used in a variety of devices such as smartphones, tablets, routers, and smart TVs.",
      "screenshot": "https://artifacts.apis.io/broadcom/screenshots/broadcom-2026-06-20T173721.png",
-     "score": 57.3,
+     "score": 57.6,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1065,16 +1133,16 @@
       "developer_ergonomics": 62.2,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 26.5,
       "matched_via": "fallback"
      },
-     "agent_score": 20.8,
+     "agent_score": 18.8,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1099,12 +1167,16 @@
       "pagination_ratio": false,
       "operation_distinctiveness": "mostly",
       "mcp_tool_quality": "na",
-      "onboarding_descriptor": true,
+      "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 18
@@ -1115,10 +1187,10 @@
   {
    "band": "developing",
    "label": "Developing",
-   "range": "39.3 – 54.2",
+   "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 10,
-   "shown": 10,
+   "count": 11,
+   "shown": 11,
    "providers": [
     {
      "name": "Apinizer",
@@ -1136,13 +1208,13 @@
       "developer_ergonomics": 57.4,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 24.3,
       "matched_via": "fallback"
      },
      "agent_score": 25.1,
@@ -1175,7 +1247,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 19
@@ -1185,7 +1261,7 @@
      "slug": "apache-apisix",
      "description": "Apache APISIX is a dynamic, real-time, high-performance cloud-native API gateway built on NGINX and etcd, developed by the Apache Software Foundation. It supports Lua and multi-language plugins for traffic management, authentication, observability, and security. APISIX provides a RESTful Admin API for dynamic configuration of routes, upstreams, services, consumers, SSL certificates, and plugins, and a Control API for health monitoring and schema introspection.",
      "screenshot": "https://artifacts.apis.io/apache-apisix/screenshots/apache-apisix-2026-06-20T172044.png",
-     "score": 49.3,
+     "score": 49.8,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1196,13 +1272,13 @@
       "developer_ergonomics": 40.7,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 25.7,
       "matched_via": "fallback"
      },
      "agent_score": 18.6,
@@ -1235,7 +1311,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 20
@@ -1245,7 +1325,7 @@
      "slug": "apiman",
      "description": "Apiman is an open source API management platform featuring a REST API, manager UI, and standalone developer portal with multi-tenancy, events, notifications, permissions, and approval workflows. It provides extensible API gateway capabilities through a simple Java plugin architecture with support for policies, plans, organizations, and client management.",
      "screenshot": "https://artifacts.apis.io/apiman/screenshots/apiman-2026-06-20T172245.png",
-     "score": 47.8,
+     "score": 47.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1256,13 +1336,13 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 23.5,
       "matched_via": "fallback"
      },
      "agent_score": 19.6,
@@ -1295,7 +1375,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 21
@@ -1305,7 +1389,7 @@
      "slug": "nginx",
      "description": "NGINX is a high-performance open-source web server, reverse proxy, and API gateway widely used for load balancing, SSL termination, caching, and traffic management for APIs and microservices. Originally written by Igor Sysoev and released under the 2-clause BSD license, NGINX powers a significant portion of the world's web traffic. Enterprise support and commercial features are available from F5, Inc.",
      "screenshot": "https://artifacts.apis.io/nginx/screenshots/nginx-2026-06-20T190304.png",
-     "score": 47.2,
+     "score": 47.3,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1316,13 +1400,13 @@
       "developer_ergonomics": 61.6,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 11.3,
       "matched_via": "fallback"
      },
      "agent_score": 28.9,
@@ -1355,7 +1439,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 22
@@ -1365,7 +1453,7 @@
      "slug": "axway",
      "description": "Axway provides API management, integration, and security solutions enabling organizations to connect, secure, and manage APIs across hybrid IT environments. Axway offers the Amplify platform for API management and a range of integration and security products for enterprises.",
      "screenshot": "https://artifacts.apis.io/axway/screenshots/axway-2026-06-20T172828.png",
-     "score": 45.7,
+     "score": 46.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1376,16 +1464,16 @@
       "developer_ergonomics": 41.3,
       "access_clarity": 27.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 25.5,
+      "score": 27.4,
       "matched_via": "fallback"
      },
-     "agent_score": 32.0,
+     "agent_score": 32.9,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1415,7 +1503,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": true,
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 23
@@ -1425,7 +1517,7 @@
      "slug": "envoy-gateway",
      "description": "Envoy Gateway is a CNCF project that manages Envoy Proxy as a standalone or Kubernetes-based application gateway. It implements the Kubernetes Gateway API and extends it with its own API group, gateway.envoyproxy.io, whose eight Custom Resource Definitions cover infrastructure shape, client and backend traffic behaviour, security policy, extensibility and direct xDS patching. There is no REST API and no hosted endpoint: the machine-readable contract is the CRD structural schemas plus two first-party gRPC services — an extension server hook and a remote infrastructure provider — that Envoy Gateway calls out to. Apache-2.0 licensed and free, with a published compatibility matrix giving every release a dated end of life, and Gateway API v1.6.1 core and extended conformance certified by report in the standard body's own repository.",
      "screenshot": "https://artifacts.apis.io/envoy-gateway/screenshots/envoy-gateway-2026-06-20T180742.png",
-     "score": 43.8,
+     "score": 43.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1436,13 +1528,13 @@
       "developer_ergonomics": 76.7,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 23.5,
       "matched_via": "fallback"
      },
      "agent_score": 21.4,
@@ -1475,7 +1567,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 24
@@ -1485,7 +1581,7 @@
      "slug": "software-ag",
      "description": "Software AG (legal entity Software GmbH) builds mainframe and data-integration software - Adabas & Natural for high-performance applications on IBM Z, Linux or cloud, CONNX for data access, virtualization and movement (including a CONNX MCP Server Community Edition announced in November 2026), and JOPAZ for COBOL workload optimization. Its former webMethods integration and API management business, whose API Gateway REST APIs are catalogued here, was sold to IBM in 2024.",
      "screenshot": "https://artifacts.apis.io/software-ag/screenshots/software-ag-2026-06-20T194136.png",
-     "score": 42.7,
+     "score": 42.8,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1496,13 +1592,13 @@
       "developer_ergonomics": 43.5,
       "access_clarity": 42.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 29.4,
+      "score": 30.0,
       "matched_via": "fallback"
      },
      "agent_score": 29.7,
@@ -1535,7 +1631,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 25
@@ -1556,8 +1656,8 @@
       "developer_ergonomics": 24.4,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1595,7 +1695,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 26
@@ -1605,7 +1709,7 @@
      "slug": "tibco",
      "description": "APIs and services provided by TIBCO Software Inc., a global leader in integration, API management, and analytics software.",
      "screenshot": "https://artifacts.apis.io/tibco/screenshots/tibco-2026-08-17T082218.png",
-     "score": 41.1,
+     "score": 41.4,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1616,13 +1720,13 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 28.4,
+      "score": 30.2,
       "matched_via": "fallback"
      },
      "agent_score": 24.9,
@@ -1655,7 +1759,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 27
@@ -1665,19 +1773,19 @@
      "slug": "emissary-ingress",
      "description": "Emissary-Ingress is a CNCF incubating Kubernetes-native API gateway built on the Envoy proxy. It provides ingress control, load balancing, authentication, rate limiting, and traffic management for microservices. Emissary-Ingress is configured through Kubernetes custom resources and supports canary releases, circuit breaking, and automatic retries.",
      "screenshot": "https://artifacts.apis.io/emissary-ingress/screenshots/emissary-ingress-2026-06-20T180636.png",
-     "score": 39.9,
+     "score": 40.4,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
       "discoverability": 58.9,
-      "contract_quality": 63.4,
+      "contract_quality": 65.3,
       "contract_governance": 22.0,
       "operational_transparency": 26.2,
       "developer_ergonomics": 19.2,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1685,8 +1793,8 @@
       "score": 19.6,
       "matched_via": "fallback"
      },
-     "agent_score": 24.7,
-     "agent_band": "agent-aware",
+     "agent_score": 29.3,
+     "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
@@ -1695,7 +1803,7 @@
       "auth_clarity": "bearer",
       "idempotency": false,
       "error_semantics": "derived",
-      "openapi_examples": false,
+      "openapi_examples": "verified",
       "rate_limit_signal": "documented",
       "event_surface_described": false,
       "agent_skills": "documented",
@@ -1715,29 +1823,23 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 28
-    }
-   ]
-  },
-  {
-   "band": "thin",
-   "label": "Thin",
-   "range": "26.2 – 39.2",
-   "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 5,
-   "shown": 5,
-   "providers": [
+    },
     {
      "name": "KrakenD",
      "slug": "krakend",
      "description": "KrakenD is a stateless, distributed, high-performance open-source API gateway written in Go, focused on API aggregation, transformation, and security with a declarative configuration approach.",
      "screenshot": "https://artifacts.apis.io/krakend/screenshots/krakend-2026-06-20T184150.png",
-     "score": 39.2,
-     "band": "thin",
-     "band_label": "Thin",
+     "score": 39.5,
+     "band": "developing",
+     "band_label": "Developing",
      "facets": {
       "discoverability": 46.7,
       "contract_quality": 53.9,
@@ -1746,16 +1848,16 @@
       "developer_ergonomics": 41.2,
       "access_clarity": 10.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 13.5,
       "matched_via": "fallback"
      },
-     "agent_score": 25.1,
+     "agent_score": 25.4,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -1785,17 +1887,31 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": true,
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "most",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 29
-    },
+    }
+   ]
+  },
+  {
+   "band": "thin",
+   "label": "Thin",
+   "range": "26.4 – 39.3",
+   "blurb": "Limited machine-readable signal beyond documentation a human can read.",
+   "count": 4,
+   "shown": 4,
+   "providers": [
     {
      "name": "APIIDA",
      "slug": "apiida",
      "description": "APIIDA provides market-leading solutions for multi-vendor, cross-platform federated API management. The APIIDA API Control Plane enables enterprises to discover, govern, and provision APIs from a central location, while the API Gateway Manager automates API operations for Broadcom Layer7 environments with comprehensive deployment, migration, monitoring, and alarming capabilities.",
      "screenshot": "https://artifacts.apis.io/apiida/screenshots/apiida-2026-06-20T172240.png",
-     "score": 38.4,
+     "score": 38.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1806,13 +1922,13 @@
       "developer_ergonomics": 25.0,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 16.9,
       "matched_via": "fallback"
      },
      "agent_score": 21.3,
@@ -1845,7 +1961,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 30
@@ -1855,7 +1975,7 @@
      "slug": "apipark",
      "description": "APIPark is an open-source, cloud-native AI gateway and API developer portal that helps developers and enterprises manage, integrate, and deploy AI and API services. It supports 100+ AI models from all major AI providers, provides API lifecycle management, authentication, rate limiting, and cluster deployment for large-scale traffic. Teams can combine AI models with custom prompts to create new AI-powered services such as sentiment analysis, translation, or data analysis.",
      "screenshot": "https://artifacts.apis.io/apipark/screenshots/apipark-2026-06-20T172255.png",
-     "score": 36.1,
+     "score": 36.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1866,13 +1986,13 @@
       "developer_ergonomics": 34.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.0,
+      "score": 11.6,
       "matched_via": "fallback"
      },
      "agent_score": 23.3,
@@ -1905,7 +2025,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 31
@@ -1915,7 +2039,7 @@
      "slug": "spring-cloud-gateway",
      "description": "Spring Cloud Gateway provides an intelligent, programmable router built on Spring WebFlux that serves as the entry point to microservice architectures. It offers routing, predicate evaluation, filter chaining, load balancing, circuit breaking, rate limiting, and runtime route management through an Actuator API.",
      "screenshot": "https://artifacts.apis.io/spring-cloud-gateway/screenshots/spring-cloud-gateway-2026-06-20T194410.png",
-     "score": 33.8,
+     "score": 34.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1926,13 +2050,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 21.3,
       "matched_via": "fallback"
      },
      "agent_score": 16.3,
@@ -1965,7 +2089,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 32
@@ -1975,7 +2103,7 @@
      "slug": "apiwiz",
      "description": "APIwiz is a federated API management platform that streamlines the complete API lifecycle from design through monetization. The low-code platform provides centralized control for organizations managing APIs across multiple cloud environments, with federated gateway control, automated governance, security pipeline, compliance monitoring, and API marketplace capabilities. Trusted by 25K+ managed APIs and 10B+ API volume. Gartner Magic Quadrant Honorable Mention (2023).",
      "screenshot": "https://artifacts.apis.io/apiwiz/screenshots/apiwiz-2026-06-20T172301.png",
-     "score": 27.6,
+     "score": 28.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -1986,13 +2114,13 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 17.6,
+      "score": 21.1,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 2,
       "jurisdictions": [
@@ -2040,7 +2168,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Full-Stack API Management Platforms",
      "rank": 33
@@ -2050,7 +2182,7 @@
   {
    "band": "emerging",
    "label": "Emerging",
-   "range": "11 – 26.1",
+   "range": "11.2 – 26.3",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
    "count": 2,
    "shown": 2,
@@ -2060,7 +2192,7 @@
      "slug": "higress",
      "description": "Higress is a cloud-native API gateway built on Istio and Envoy, providing enterprise-grade API gateway capabilities including traffic management, security, observability, and AI plugin support. It is an open-source project under the CNCF ecosystem.",
      "screenshot": "https://artifacts.apis.io/higress/screenshots/higress-2026-06-20T182735.png",
-     "score": 21.3,
+     "score": 21.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -2071,13 +2203,13 @@
       "developer_ergonomics": 17.9,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 5.6,
       "matched_via": "fallback"
      },
      "agent_score": 2.5,
@@ -2110,7 +2242,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 34
@@ -2131,8 +2267,8 @@
       "developer_ergonomics": 30.2,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -2170,7 +2306,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "tier": "Gateways, Ingress and the Data Plane",
      "rank": 35

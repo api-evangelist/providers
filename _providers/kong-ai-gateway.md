@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 21
 apis:
 - description: Kong AI Gateway is the connectivity and governance layer for AI-native applications. Built on Kong Gateway, it provides a universal LLM API across 16+ providers, semantic caching, prompt firewalls and
@@ -147,7 +151,7 @@ common:
   type: ContributionGuide
   url: https://github.com/Kong/kong/blob/master/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/Kong/kong/blob/master/LICENSE
 - group: auth
@@ -188,15 +192,15 @@ common:
   type: GitHubRepository
   url: https://github.com/Kong/kong
 - group: build
-  title: ''
+  title: Kong Konnect Go SDK
   type: SDKs
   url: https://github.com/Kong/sdk-konnect-go
 - group: build
-  title: ''
+  title: Kong Developer CLI
   type: CLI
   url: https://github.com/Kong/kongctl
 - group: agent
-  title: ''
+  title: Kong Konnect MCP Server
   type: MCPServer
   url: https://github.com/Kong/mcp-konnect
 - group: commercial
@@ -285,21 +289,21 @@ plans:
 - name: Kong AI Gateway Plans Pricing
   plan_count: 11
   slug: kong-ai-gateway-plans-pricing
-random_paper: 21
+random_paper: 37
 rate_limits:
 - limit_count: 2
   name: Kong AI Gateway Rate Limits
   slug: kong-ai-gateway-rate-limits
 score:
   band: thin
-  composite: 36.8
+  composite: 37.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -1.02
       facet: regulatory
       mean: 15.1
-      score: 5.5
+      score: 8.3
       weight: 0.15
     - against: base
       contribution: 6.87
@@ -308,7 +312,7 @@ score:
       weight: 0.1
     base: 31.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.77
+    uncapped: 37.19
   coverage:
     artifact_dirs: 9
     catalog_earned: 49.0
@@ -316,7 +320,7 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.4
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
@@ -327,16 +331,16 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 36.6
+  previous_composite: 36.8
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

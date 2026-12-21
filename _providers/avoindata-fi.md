@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: CKAN Action API for Avoindata.fi, a consistent JSON-over-HTTP interface over a catalog of 2,521 datasets. Standard actions include package_search, package_show, package_list, organization_list, group_
@@ -108,7 +112,7 @@ plans:
 - name: Avoindata.fi Plans Pricing
   plan_count: 1
   slug: avoindata-fi-plans-pricing
-random_paper: 27
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Avoindata.fi Rate Limits
@@ -158,8 +162,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -170,7 +174,7 @@ security:
 - kind: domain-security
   name: Avoindata.fi Domain Security
   slug: avoindata-fi-domain-security
-  summary_line: TLSv1.2 · HSTS · DNSSEC
+  summary_line: TLSv1.3 · DNSSEC
 slug: avoindata-fi
 tags:
 - Open Data

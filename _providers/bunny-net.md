@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 12
@@ -367,7 +371,7 @@ common:
   url: vendor-facets/bunny-net-vendor-facets.yml
 - group: other
   href: https://artifacts.apis.io/bunny-net/capabilities/bunny-net-capability-edges.yml
-  title: ''
+  title: Bunny.net Business Capability Map
   type: CapabilityMap
   url: capabilities/bunny-net-capability-edges.yml
 - group: agent
@@ -568,7 +572,7 @@ plans:
 - name: Bunny.net Price Estimates
   plan_count: 0
   slug: bunny-net-price-estimates
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Bunny.net Rate Limits
@@ -604,10 +608,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.23
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 23.3
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -615,9 +619,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 60.49
+    base: 60.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.26
+    uncapped: 63.31
   coverage:
     artifact_dirs: 38
     catalog_earned: 71.8
@@ -625,11 +629,11 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 26.6
+  delta: 0.0
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 76.6
+    contract_quality: 76.9
     developer_ergonomics: 66.7
     discoverability: 64.3
     operational_transparency: 31.0
@@ -639,7 +643,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.7
+  previous_composite: 63.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -655,10 +659,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

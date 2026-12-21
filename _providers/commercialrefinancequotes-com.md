@@ -39,7 +39,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/commercialrefinancequotes-com/capabilities/commercialrefinancequotes-com-capability-edges.yml
-  title: ''
+  title: Commercial Refinance Quotes Business Capability Map
   type: CapabilityMap
   url: capabilities/commercialrefinancequotes-com-capability-edges.yml
 - group: agent
@@ -202,7 +202,7 @@ plans:
 - name: Commercial Refinance Quotes Plans Pricing
   plan_count: 0
   slug: commercialrefinancequotes-com-plans-pricing
-random_paper: 4
+random_paper: 28
 rate_limits:
 - limit_count: 0
   name: Commercial Refinance Quotes Rate Limits

@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 74.7
-  scored_at: '2026-12-12'
+  score: 75.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -129,7 +133,7 @@ artifact_total: 21
 common:
 - group: other
   href: https://artifacts.apis.io/agent-ready-dev/capabilities/agent-ready-dev-capability-edges.yml
-  title: ''
+  title: Agent Ready Business Capability Map
   type: CapabilityMap
   url: capabilities/agent-ready-dev-capability-edges.yml
 - group: other
@@ -194,11 +198,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/mlava
-- group: docs
-  href: https://artifacts.apis.io/agent-ready-dev/openapi/agent-ready-dev-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/agent-ready-dev-openapi.yml
 - group: other
   href: https://artifacts.apis.io/agent-ready-dev/a2a/agent-ready-dev-a2a.yml
   title: ''
@@ -362,7 +361,7 @@ common:
   type: Eligibility
   url: eligibility/agent-ready-dev-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://agent-ready.dev/.well-known/agent-skills/index.json
 created: '2026-09-19'
@@ -394,7 +393,7 @@ overview: 'Agent Ready publishes 3 API contracts, indexed on the [APIs.io](https
   The Agent Ready catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agent Ready''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, CLI, and 44 more developer resources.'
+  Agent Ready''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, CLI, and 43 more developer resources.'
 plans:
 - name: Agent Ready Plans Pricing
   plan_count: 4
@@ -402,7 +401,7 @@ plans:
 - name: Agent Ready Price Estimates
   plan_count: 0
   slug: agent-ready-dev-price-estimates
-random_paper: 13
+random_paper: 29
 rate_limits:
 - limit_count: 0
   name: Agent Ready Rate Limits
@@ -427,14 +426,14 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 70.2
+  composite: 70.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 3.38
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 37.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -442,9 +441,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.7
+    base: 67.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.17
+    uncapped: 70.42
   coverage:
     artifact_dirs: 43
     catalog_earned: 59.5
@@ -452,11 +451,11 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 67.3
+    contract_quality: 67.5
     developer_ergonomics: 83.7
     discoverability: 90.0
     operational_transparency: 42.9
@@ -467,7 +466,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 71.0
+  previous_composite: 70.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -487,9 +486,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

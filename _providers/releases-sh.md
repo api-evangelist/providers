@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 3
@@ -151,7 +155,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/releases-sh/capabilities/releases-sh-capability-edges.yml
-  title: ''
+  title: Release Notes Index Business Capability Map
   type: CapabilityMap
   url: capabilities/releases-sh-capability-edges.yml
 - group: agent
@@ -306,7 +310,7 @@ overview: 'Release Notes Index publishes 1 API contract, indexed on the [APIs.io
 
 
   Release Notes Index''s developer surface includes CLI, authentication, pricing, documentation, changelog, API reference, and 23 more developer resources.'
-random_paper: 24
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -322,14 +326,14 @@ rules:
   slug: releases-sh-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 45.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.81
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -339,7 +343,7 @@ score:
       weight: 0.1
     base: 42.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.61
+    uncapped: 45.85
   coverage:
     artifact_dirs: 24
     catalog_earned: 42.8
@@ -361,7 +365,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.3
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -377,9 +381,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Software Advice provides software review data, ratings, and recommendations through their platform. As a Gartner subsidiary, Software Advice aggregates user reviews and expert analysis across 300+ sof
@@ -77,55 +81,55 @@ common:
   type: DomainSecurity
   url: security/software-advice-domain-security.yml
 - group: company
-  title: ''
+  title: Software Advice Website
   type: Website
   url: https://www.softwareadvice.com/
 - group: company
-  title: ''
+  title: About Us
   type: About
   url: https://www.softwareadvice.com/about-us/
 - group: operate
-  title: ''
+  title: Contact
   type: Contact
   url: https://www.softwareadvice.com/contact/
 - group: other
-  title: ''
+  title: Vendor Listing
   type: VendorListing
   url: https://www.softwareadvice.com/vendors/
 - group: operate
-  title: ''
+  title: Vendor Listing FAQ
   type: FAQ
   url: https://www.softwareadvice.com/vendor-listing-faq/
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.softwareadvice.com/legal-page/privacy/
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.softwareadvice.com/general-user-terms
 - group: company
-  title: ''
+  title: Blog
   type: Blog
   url: https://www.softwareadvice.com/blog/
 - group: other
-  title: ''
+  title: Software Advice on X
   type: X
   url: https://twitter.com/SoftwareAdvice
 - group: company
-  title: ''
+  title: Software Advice on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/software-advice
 - group: company
-  title: ''
+  title: Software Advice on Facebook
   type: Facebook
   url: https://www.facebook.com/softwareadvice
 - group: learn
-  title: ''
+  title: Software Advice on YouTube
   type: YouTube
   url: https://www.youtube.com/user/SoftwareAdvice
 - group: build
-  title: ''
+  title: Software Advice GitHub
   type: GitHubRepository
   url: https://github.com/api-evangelist/software-advice
 - group: design
@@ -205,7 +209,7 @@ plans:
 - name: Software Advice Plans Pricing
   plan_count: 3
   slug: software-advice-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Software Advice Rate Limits
@@ -224,18 +228,18 @@ rules:
   slug: software-advice-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 26.6
+  composite: 27.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.88
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 27.6
       weight: 0.15
     base: 25.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.56
+    uncapped: 27.03
   coverage:
     artifact_dirs: 18
     catalog_earned: 51.7
@@ -243,7 +247,7 @@ score:
     catalog_gap: 63.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.4
   facets:
     access_clarity: 38.3
     contract_governance: 9.8
@@ -251,16 +255,16 @@ score:
     developer_ergonomics: 11.6
     discoverability: 58.9
     operational_transparency: 21.4
-  previous_composite: 28.3
+  previous_composite: 26.6
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

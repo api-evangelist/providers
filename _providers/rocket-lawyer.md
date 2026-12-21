@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -134,7 +138,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/rocket-lawyer/capabilities/rocket-lawyer-capability-edges.yml
-  title: ''
+  title: Rocket Lawyer Business Capability Map
   type: CapabilityMap
   url: capabilities/rocket-lawyer-capability-edges.yml
 - group: agent
@@ -178,15 +182,15 @@ common:
   type: Documentation
   url: https://docs.rocketlawyer.net/
 - group: docs
-  title: ''
+  title: RocketDocument v2 Embedded UX
   type: Documentation
   url: https://developer.rocketlawyer.com/rocketdocument-v2-embedded-ux
 - group: docs
-  title: ''
+  title: RocketDocument v2 Build Your Own UX
   type: Documentation
   url: https://developer.rocketlawyer.com/rocketdocument-v2-build-your-own-ux
 - group: docs
-  title: ''
+  title: RocketSign Embedded UX
   type: Documentation
   url: https://developer.rocketlawyer.com/rocketsign-embedded-ux
 - group: operate
@@ -226,7 +230,7 @@ common:
   type: Postman
   url: https://www.postman.com/rocket-lawyer/workspaces
 - group: build
-  title: ''
+  title: RocketDocument v2 API Postman Documentation
   type: Postman
   url: https://documenter.getpostman.com/view/36551580/2sAXjGbtoR
 - group: commercial
@@ -306,7 +310,7 @@ common:
   type: DataLicense
   url: data-license/rocket-lawyer-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/rocketlawyer/agent-plugins
 created: '2026-05-25'
@@ -325,7 +329,7 @@ overview: 'Rocket Lawyer publishes 4 API contracts, indexed on the [APIs.io](htt
 
 
   Rocket Lawyer''s developer surface includes authentication, developer portal, getting-started guide, documentation, release notes, signup flow, support, and 35 more developer resources.'
-random_paper: 9
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -341,14 +345,14 @@ rules:
   slug: rocket-lawyer-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 45.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.98
+      contribution: 1.29
       facet: regulatory
       mean: 15.1
-      score: 21.6
+      score: 23.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -358,15 +362,15 @@ score:
       weight: 0.1
     base: 45.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.52
+    uncapped: 45.84
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.3
   facets:
     access_clarity: 40.4
     contract_governance: 13.6
@@ -374,7 +378,7 @@ score:
     developer_ergonomics: 45.8
     discoverability: 80.4
     operational_transparency: 28.6
-  previous_composite: 43.5
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     contracts:
@@ -387,9 +391,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -403,7 +407,7 @@ security:
 - kind: domain-security
   name: Rocket Lawyer Domain Security
   slug: rocket-lawyer-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Rocket Lawyer Vulnerability Disclosure
   slug: rocket-lawyer-vulnerability-disclosure

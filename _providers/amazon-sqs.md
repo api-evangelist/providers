@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-12-12'
+  score: 36.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -63,28 +67,28 @@ apis:
   description: Operations for sending, receiving, and deleting messages in SQS queues
   name: Amazon SQS Messages API
   phrasing_intents:
-  - id: DeleteMessage
+  - id: post#DeleteMessage
     intent: Delete a received message from a queue
     question: How do I remove a message from a queue after I've received it?
-  - id: SendMessage
+  - id: post#SendMessage
     intent: Send a message to a queue
     question: How do I send a text message into an Amazon SQS queue?
-  - id: CancelMessageMoveTask
+  - id: post#CancelMessageMoveTask
     intent: Cancel a running message move task
     question: Can I stop a message redrive task that is still running?
-  - id: ListMessageMoveTasks
+  - id: post#ListMessageMoveTasks
     intent: List message move tasks for a queue
     question: Which message move tasks are currently running on a dead-letter queue?
-  - id: StartMessageMoveTask
+  - id: post#StartMessageMoveTask
     intent: Move messages from a dead-letter queue to another queue
     question: How do I redrive messages from a dead-letter queue back to their source queue?
-  - id: ChangeMessageVisibility
+  - id: post#ChangeMessageVisibility
     intent: Extend a message's visibility timeout
     question: How do I keep a received message locked from other consumers for longer?
-  - id: ChangeMessageVisibilityBatch
+  - id: post#ChangeMessageVisibilityBatch
     intent: Change visibility timeout for several messages at once
     question: Can I change the visibility timeout of many messages in one request?
-  - id: ReceiveMessage
+  - id: post#ReceiveMessage
     intent: Receive messages from a queue
     question: How do I fetch the next batch of messages from a queue?
   phrasing_ops: 10
@@ -94,10 +98,10 @@ apis:
   description: Operations for managing queue access permissions
   name: Amazon SQS Permissions API
   phrasing_intents:
-  - id: AddPermission
+  - id: post#AddPermission
     intent: Grant a principal access to a queue
     question: How do I let another AWS account read messages from my queue?
-  - id: RemovePermission
+  - id: post#RemovePermission
     intent: Revoke a principal's access to a queue
     question: How do I stop a principal from accessing my queue?
   phrasing_ops: 2
@@ -107,13 +111,13 @@ apis:
   description: Operations for creating, managing, and deleting SQS queues
   name: Amazon SQS Queues API
   phrasing_intents:
-  - id: CreateQueue
+  - id: post#CreateQueue
     intent: Create an SQS queue
     question: How do I create a new standard or FIFO queue in SQS?
-  - id: DeleteQueue
+  - id: post#DeleteQueue
     intent: Delete an SQS queue
     question: How do I delete an SQS queue and its messages?
-  - id: ListQueues
+  - id: post#ListQueues
     intent: List my SQS queues
     question: Which SQS queues do I have in this region?
   - id: TagQueue
@@ -122,13 +126,13 @@ apis:
   - id: UntagQueue
     intent: Remove tags from an SQS queue
     question: How do I remove cost allocation tags from a queue?
-  - id: PurgeQueue
+  - id: post#PurgeQueue
     intent: Purge all messages from a queue
     question: How do I clear every message out of an SQS queue at once?
-  - id: GetQueueAttributes
+  - id: post#GetQueueAttributes
     intent: Get attributes of an SQS queue
     question: What are the attributes of a given SQS queue?
-  - id: SetQueueAttributes
+  - id: post#SetQueueAttributes
     intent: Set attributes on an SQS queue
     question: How do I change a queue's policy or retention period?
   phrasing_ops: 10
@@ -138,16 +142,10 @@ apis:
   description: The Tags API from Amazon SQS — 1 operation(s) for tags.
   name: Amazon SQS Tags API
   phrasing_intents:
-  - id: TagQueue
-    intent: Add cost allocation tags to a queue
-    question: How do I tag an SQS queue for cost allocation?
-  - id: UntagQueue
-    intent: Remove cost allocation tags from a queue
-    question: How do I remove tags from an SQS queue?
-  - id: ListQueueTags
+  - id: post#ListQueueTags
     intent: List cost allocation tags on a queue
     question: Which cost allocation tags are on a given SQS queue?
-  phrasing_ops: 3
+  phrasing_ops: 1
   slug: amazon-sqs-tags-api
 artifact_total: 121
 asyncapis:
@@ -183,6 +181,11 @@ collections:
   name: Amazon SQS Amazon Simple Queue Service (SQS) API
   slug: open-amazon-sqs
 common:
+- group: other
+  href: https://artifacts.apis.io/amazon-sqs/overlays/amazon-sqs-messages-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amazon-sqs-messages-api-phrasing-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/amazon-sqs/rules/amazon-sqs-spectral-rules.yml
   title: ''
@@ -286,17 +289,17 @@ common:
 - group: other
   href: https://artifacts.apis.io/amazon-sqs/hosts/amazon-sqs-hosts.yml
   title: ''
-  type: Hosts
+  type: X-Hosts
   url: hosts/amazon-sqs-hosts.yml
 - group: build
   href: https://artifacts.apis.io/amazon-sqs/integrations/amazon-sqs-integration-edges.yml
   title: ''
-  type: IntegrationEdges
+  type: X-IntegrationEdges
   url: integrations/amazon-sqs-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/amazon-sqs/vendors/amazon-sqs-vendors.yml
   title: ''
-  type: Vendors
+  type: X-Vendors
   url: vendors/amazon-sqs-vendors.yml
 - group: build
   href: https://artifacts.apis.io/amazon-sqs/packages/amazon-sqs-packages.yml
@@ -436,7 +439,7 @@ common:
   type: Eligibility
   url: eligibility/amazon-sqs-eligibility.yml
 created: '2024-01-01'
-description: Amazon Simple Queue Service (SQS) is a fully managed message queuing service that enables you to decouple and scale microservices, distributed systems, and serverless applications.
+description: Amazon Simple Queue Service (Amazon SQS) is a fully managed message queuing service that lets customers send, store, and receive messages between software components at any volume. It is used by organizations to decouple microservices, distributed systems, and serverless applications, providing reliable, scalable, and secure message delivery without requiring infrastructure management.
 examples:
 - key_count: 4
   name: Amazon SQS Batch Result Error Entry Example
@@ -714,12 +717,12 @@ overview: 'Amazon SQS is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The Amazon SQS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Amazon SQS''s developer surface includes CLI, signup flow, getting-started guide, documentation, authentication, engineering blog, developer console, and 47 more developer resources.'
+  Amazon SQS''s developer surface includes CLI, signup flow, getting-started guide, documentation, authentication, engineering blog, developer console, and 48 more developer resources.'
 plans:
 - name: Amazon SQS Plans Pricing
   plan_count: 1
   slug: amazon-sqs-plans-pricing
-random_paper: 26
+random_paper: 34
 rate_limits:
 - limit_count: 2
   name: Amazon SQS Rate Limits
@@ -774,14 +777,14 @@ rules:
   slug: amazon-sqs-spectral-rules
 score:
   band: exemplar
-  composite: 73.4
+  composite: 73.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -789,37 +792,37 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.09
+    base: 70.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.42
+    uncapped: 73.33
   coverage:
     artifact_dirs: 48
-    catalog_earned: 74.0
+    catalog_earned: 79.0
     catalog_earned_first_party: 16.0
-    catalog_gap: 41.0
+    catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: -0.1
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 81.2
+    contract_quality: 76.4
     developer_ergonomics: 72.7
-    discoverability: 82.1
+    discoverability: 91.1
     operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.7
+  previous_composite: 73.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 4
     mcp: derived
     skills: derived
@@ -828,9 +831,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -852,7 +855,7 @@ security:
 - kind: trust-center
   name: Amazon SQS Trust Center
   slug: amazon-sqs-trust-center
-  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+  summary_line: trust center published
 skill_count: 3
 skills:
 - name: manage-queues

@@ -27,80 +27,106 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/bostonpharmaceuticals/vendors/bostonpharmaceuticals-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bostonpharmaceuticals-vendors.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://bostonpharmaceuticals.com
+- group: other
+  href: https://artifacts.apis.io/bostonpharmaceuticals/hosts/bostonpharmaceuticals-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bostonpharmaceuticals-hosts.yml
 - group: auth
   href: https://artifacts.apis.io/bostonpharmaceuticals/security/bostonpharmaceuticals-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/bostonpharmaceuticals-domain-security.yml
-- group: company
-  title: ''
-  type: Website
-  url: https://bostonpharmaceuticals.com
-created: '2026-12-11'
-description: 'Bostonpharmaceuticals is a company surfaced via the API Evangelist harvest backlog (source: secondary-market-caplight) and added to the network as a stub for full-pipeline profiling.'
+coverage:
+  checked: '2026-12-16'
+  detail: Boston Pharmaceuticals provides no public API surface; attempts to fetch OpenAPI spec from api.bostonpharmaceuticals.com returned no response.
+  evidence:
+  - status: '000'
+    url: https://api.bostonpharmaceuticals.com/openapi.json
+  reason: not-a-software-company
+  state: none
+created: '2026-12-12'
+description: Bostonpharmaceuticals is a biotechnology and pharmaceutical research company based in Boston, Massachusetts. The organization focuses on developing innovative drug candidates and advanced therapeutic platforms. Public information about the company is limited; attempts to locate a corporate website at https://bostonpharmaceuticals.com resulted in a 404 response, and no developer portal, API documentation, or machine‑readable contracts were discovered. As a result, there are currently no publicly exposed APIs or developer resources associated with Bostonpharmaceuticals.
 layout: provider
-modified: '2026-12-11'
+modified: '2026-12-12'
 name: Bostonpharmaceuticals
 nav: Providers
 network: true
-overview: Bostonpharmaceuticals is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
+overview: Bostonpharmaceuticals is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Research, and Boston.
 random_paper: 11
 score:
   band: minimal
-  composite: 0.4
+  composite: 2.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.93
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 2.2
       weight: 0.15
-    base: 2.68
+    base: 4.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 0.42
+    uncapped: 2.53
   coverage:
-    artifact_dirs: 2
-    catalog_earned: 15.0
+    artifact_dirs: 6
+    catalog_earned: 25.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 2.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 44.6
     operational_transparency: 0.0
-  provenance: null
+  previous_composite: 0.4
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -113,5 +139,9 @@ security:
 slug: bostonpharmaceuticals
 tags:
 - Company
+- Biotechnology
+- Pharmaceuticals
+- Research
+- Boston
 website: https://bostonpharmaceuticals.com
 ---

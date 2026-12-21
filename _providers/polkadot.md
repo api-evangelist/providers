@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-12-12'
+  score: 27.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 145
   human_in_the_loop: 0
@@ -518,7 +522,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/polkadot/capabilities/polkadot-capability-edges.yml
-  title: ''
+  title: Polkadot Business Capability Map
   type: CapabilityMap
   url: capabilities/polkadot-capability-edges.yml
 - group: commercial
@@ -545,7 +549,7 @@ common:
   type: Releases
   url: https://github.com/paritytech/substrate-api-sidecar/releases
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/paritytech/substrate-api-sidecar/blob/master/LICENSE
 - group: agent
@@ -637,18 +641,18 @@ rules:
     warn: 13
   slug: polkadot-rules
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 26.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 6.9
       weight: 0.15
     - against: base
-      contribution: -0.36
+      contribution: -0.37
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -658,9 +662,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.55
+    base: 28.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.96
+    uncapped: 26.4
   coverage:
     artifact_dirs: 16
     catalog_earned: 55.5
@@ -672,14 +676,14 @@ score:
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 39.9
+    contract_quality: 40.5
     developer_ergonomics: 16.3
     discoverability: 71.4
     operational_transparency: 40.5
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 25.6
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     contracts:
@@ -692,9 +696,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -704,7 +708,7 @@ security:
 - kind: domain-security
   name: Polkadot Domain Security
   slug: polkadot-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: polkadot
 tags:
 - Blockchain

@@ -4,6 +4,6 @@ layout: provider
 name: cureatr
 nav: Providers
 network: true
-random_paper: 2
+random_paper: 38
 slug: cureatr
 ---

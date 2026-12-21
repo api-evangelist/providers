@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -104,7 +108,7 @@ common:
   url: https://www.weatherbys.bank/feed/
 - group: other
   href: https://artifacts.apis.io/weatherbys-bank/capabilities/weatherbys-bank-capability-edges.yml
-  title: ''
+  title: Weatherbys Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/weatherbys-bank-capability-edges.yml
 - group: agent
@@ -168,22 +172,22 @@ common:
   url: llms/weatherbys-bank-llms.txt
 - group: other
   href: https://artifacts.apis.io/weatherbys-bank/overlays/weatherbys-bank-atm-locator-overlay.yaml
-  title: ''
+  title: Open Data ATM Locator overlay
   type: Overlay
   url: overlays/weatherbys-bank-atm-locator-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/weatherbys-bank/overlays/weatherbys-bank-branch-locator-overlay.yaml
-  title: ''
+  title: Open Data Branch Locator overlay
   type: Overlay
   url: overlays/weatherbys-bank-branch-locator-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/weatherbys-bank/overlays/weatherbys-bank-personal-current-accounts-overlay.yaml
-  title: ''
+  title: Open Data Personal Current Accounts overlay
   type: Overlay
   url: overlays/weatherbys-bank-personal-current-accounts-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/weatherbys-bank/overlays/weatherbys-bank-business-current-accounts-overlay.yaml
-  title: ''
+  title: Open Data Business Current Accounts overlay
   type: Overlay
   url: overlays/weatherbys-bank-business-current-accounts-overlay.yaml
 - group: company
@@ -253,7 +257,7 @@ overview: 'Weatherbys Bank publishes 4 API contracts, indexed on the [APIs.io](h
 
 
   Weatherbys Bank''s developer surface includes authentication, documentation, engineering blog, support, and 26 more developer resources.'
-random_paper: 3
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -274,18 +278,18 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 46.6
+  composite: 47.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.49
+      contribution: 2.9
       facet: regulatory
       mean: 20.4
-      score: 37.0
+      score: 39.7
       weight: 0.15
     base: 44.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.6
+    uncapped: 47.01
   coverage:
     artifact_dirs: 29
     catalog_earned: 44.5
@@ -293,7 +297,7 @@ score:
     catalog_gap: 55.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.4
   facets:
     access_clarity: 69.6
     contract_governance: 31.8
@@ -309,7 +313,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 46.8
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -324,13 +328,15 @@ score:
     jurisdictions:
     - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: obie
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

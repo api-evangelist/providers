@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -234,7 +238,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/nokia-corp/capabilities/nokia-corp-capability-edges.yml
-  title: ''
+  title: Nokia Business Capability Map
   type: CapabilityMap
   url: capabilities/nokia-corp-capability-edges.yml
 - group: agent
@@ -410,27 +414,27 @@ common:
   type: Product
   url: https://www.nokia.com/programmable-networks/network-as-code/
 - group: build
-  title: ''
+  title: pySROS - Python SDK for SR OS
   type: SDKs
   url: https://github.com/nokia-steward/pysros
 - group: build
-  title: ''
+  title: Corteca CLI
   type: Tools
   url: https://github.com/nokia-steward/corteca-cli
 - group: build
-  title: ''
+  title: ntt - Modern TTCN-3 tooling
   type: Tools
   url: https://github.com/nokia-steward/ntt
 - group: build
-  title: ''
+  title: Moler - Test automation library
   type: Tools
   url: https://github.com/nokia-steward/moler
 - group: build
-  title: ''
+  title: RED - Robot Editor
   type: Tools
   url: https://github.com/nokia/RED
 - group: build
-  title: ''
+  title: TTCN-3 VS Code extension
   type: Tools
   url: https://github.com/nokia-steward/vscode-ttcn3
 - group: build
@@ -438,7 +442,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/nokia
 - group: other
-  title: ''
+  title: Nokia Bell Labs
   type: Research
   url: https://www.nokia.com/bell-labs/
 - group: company
@@ -490,11 +494,11 @@ common:
   type: Pricing
   url: https://networkascode.nokia.io/docs/billing/price-plans
 - group: company
-  title: ''
+  title: Network as Code blog
   type: Blog
   url: https://networkascode.nokia.io/blog
 - group: commercial
-  title: ''
+  title: Network as Code terms of service
   type: TermsOfService
   url: https://networkascode.nokia.io/legal/terms-of-service
 - group: operate
@@ -502,23 +506,23 @@ common:
   type: Support
   url: https://www.nokia.com/support/
 - group: build
-  title: ''
+  title: nokia-steward (Nokia open-source repos transferred from github.com/nokia; repo URLs 301 here)
   type: GitHubOrganization
   url: https://github.com/nokia-steward
 - group: other
-  title: ''
+  title: Nokia Network APIs
   type: Product
   url: https://www.nokia.com/network-apis/
 - group: other
-  title: ''
+  title: Corteca
   type: Product
   url: https://www.nokia.com/broadband-access/in-home-connectivity/corteca/
 - group: other
-  title: ''
+  title: Network as Code on RapidAPI
   type: Marketplace
   url: https://rapidapi.com/nokia-network-as-code-nokia-network-as-code-default/api/network-as-code
 - group: auth
-  title: ''
+  title: Coordinated Vulnerability Disclosure (CVD) Program
   type: SecurityPolicy
   url: https://www.nokia.com/we-are-nokia/security/products/cvd/
 - group: commercial
@@ -570,7 +574,7 @@ plans:
 - name: Nokia Plans Pricing
   plan_count: 0
   slug: nokia-corp-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Nokia Rate Limits
@@ -590,14 +594,14 @@ rules:
   slug: nokia-corp-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.94
+      contribution: 2.82
       facet: regulatory
       mean: 20.4
-      score: 40.0
+      score: 39.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -605,9 +609,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.07
+    base: 55.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.3
+    uncapped: 57.21
   coverage:
     artifact_dirs: 43
     catalog_earned: 48.8
@@ -615,11 +619,11 @@ score:
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 70.5
+    contract_quality: 70.6
     developer_ergonomics: 80.8
     discoverability: 65.0
     operational_transparency: 21.4
@@ -631,7 +635,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 57.2
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -647,9 +651,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 40.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

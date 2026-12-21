@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.0
-  scored_at: '2026-12-12'
+  score: 61.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -381,7 +385,7 @@ common:
   url: https://www.fal.ai/
 - group: other
   href: https://artifacts.apis.io/fal-ai/capabilities/fal-ai-capability-edges.yml
-  title: ''
+  title: fal Business Capability Map
   type: CapabilityMap
   url: capabilities/fal-ai-capability-edges.yml
 - group: other
@@ -426,7 +430,7 @@ common:
   url: llms/fal-ai-llms.txt
 - group: agent
   href: https://artifacts.apis.io/fal-ai/llms/fal-ai-llms-full.txt
-  title: ''
+  title: llms-full
   type: LLMsTxt
   url: llms/fal-ai-llms-full.txt
 - group: design
@@ -470,47 +474,47 @@ common:
   url: https://www.postman.com/kinlaneapi/fal/overview
 - group: design
   href: https://artifacts.apis.io/fal-ai/arazzo/fal-ai-image-to-image-result-workflow.yml
-  title: ''
+  title: fal Upload, Run Image-To-Image With Webhook
   type: Arazzo
   url: arazzo/fal-ai-image-to-image-result-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fal-ai/arazzo/fal-ai-queue-inference-workflow.yml
-  title: ''
+  title: fal Queue Inference
   type: Arazzo
   url: arazzo/fal-ai-queue-inference-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fal-ai/arazzo/fal-ai-serverless-app-discovery-workflow.yml
-  title: ''
+  title: fal Serverless App Discovery
   type: Arazzo
   url: arazzo/fal-ai-serverless-app-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fal-ai/arazzo/fal-ai-serverless-app-files-workflow.yml
-  title: ''
+  title: fal Serverless App Files Inspection
   type: Arazzo
   url: arazzo/fal-ai-serverless-app-files-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fal-ai/arazzo/fal-ai-set-and-verify-secret-workflow.yml
-  title: ''
+  title: fal Set And Verify Serverless Secret
   type: Arazzo
   url: arazzo/fal-ai-set-and-verify-secret-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fal-ai/arazzo/fal-ai-stream-inference-workflow.yml
-  title: ''
+  title: fal Streaming Inference
   type: Arazzo
   url: arazzo/fal-ai-stream-inference-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fal-ai/arazzo/fal-ai-submit-and-cancel-workflow.yml
-  title: ''
+  title: fal Submit And Conditionally Cancel
   type: Arazzo
   url: arazzo/fal-ai-submit-and-cancel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fal-ai/arazzo/fal-ai-upload-then-inference-workflow.yml
-  title: ''
+  title: fal Upload Asset Then Run Inference
   type: Arazzo
   url: arazzo/fal-ai-upload-then-inference-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fal-ai/arazzo/fal-ai-webhook-submission-workflow.yml
-  title: ''
+  title: fal Webhook-Backed Submission
   type: Arazzo
   url: arazzo/fal-ai-webhook-submission-workflow.yml
 - group: start
@@ -522,35 +526,35 @@ common:
   type: Documentation
   url: https://fal.ai/docs
 - group: docs
-  title: ''
+  title: Model APIs Quickstart
   type: Documentation
   url: https://fal.ai/docs/model-apis/quickstart
 - group: docs
-  title: ''
+  title: Model Gallery
   type: Documentation
   url: https://fal.ai/models
 - group: docs
-  title: ''
+  title: Authentication
   type: Documentation
   url: https://fal.ai/docs/authentication
 - group: docs
-  title: ''
+  title: Webhooks
   type: Documentation
   url: https://fal.ai/docs/model-apis/webhooks
 - group: docs
-  title: ''
+  title: Realtime
   type: Documentation
   url: https://fal.ai/docs/model-apis/real-time
 - group: docs
-  title: ''
+  title: Streaming
   type: Documentation
   url: https://fal.ai/docs/model-apis/streaming
 - group: docs
-  title: ''
+  title: File Uploads
   type: Documentation
   url: https://fal.ai/docs/model-apis/file-uploads
 - group: docs
-  title: ''
+  title: Private Serverless Models
   type: Documentation
   url: https://fal.ai/docs/private-serverless-models
 - group: start
@@ -574,7 +578,7 @@ common:
   type: Pricing
   url: https://fal.ai/pricing
 - group: operate
-  title: ''
+  title: Discord
   type: Support
   url: https://discord.gg/fal-ai
 - group: operate
@@ -595,7 +599,7 @@ common:
   url: https://trust.fal.ai
 - group: auth
   href: https://artifacts.apis.io/fal-ai/security/fal-ai-trust-center.yml
-  title: ''
+  title: Trust Center Artifact
   type: TrustCenter
   url: security/fal-ai-trust-center.yml
 - group: company
@@ -611,59 +615,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/fal-ai
 - group: build
-  title: ''
+  title: fal Python Client
   type: SDKs
   url: https://github.com/fal-ai/fal-client-python
 - group: build
-  title: ''
+  title: fal JavaScript Client
   type: SDKs
   url: https://github.com/fal-ai/fal-js
 - group: build
-  title: ''
+  title: fal Swift Client
   type: SDKs
   url: https://github.com/fal-ai/fal-swift
 - group: build
-  title: ''
+  title: fal Java/Kotlin Client
   type: SDKs
   url: https://github.com/fal-ai/fal-java
 - group: build
-  title: ''
+  title: fal Dart/Flutter Client
   type: SDKs
   url: https://github.com/fal-ai/fal-dart
 - group: build
-  title: ''
+  title: fal Python SDK / Serverless
   type: SDKs
   url: https://github.com/fal-ai/fal
 - group: build
-  title: ''
+  title: fal Terraform Provider
   type: Tools
   url: https://github.com/fal-ai/terraform-provider-fal
 - group: build
-  title: ''
+  title: fal Blender Extension
   type: Tools
   url: https://github.com/fal-ai/fal-blender-extension
 - group: build
-  title: ''
+  title: fal VS Code Extension (Serverless)
   type: Tools
   url: https://github.com/fal-ai/serverless-vscode
 - group: build
-  title: ''
+  title: Awesome fal
   type: CodeExamples
   url: https://github.com/fal-ai/awesome
 - group: build
-  title: ''
+  title: Real-Time Demo App
   type: CodeExamples
   url: https://github.com/fal-ai/real-time-demo-app
 - group: build
-  title: ''
+  title: fal Next.js Template
   type: CodeExamples
   url: https://github.com/fal-ai/fal-nextjs-template
 - group: docs
-  title: ''
+  title: MCP Server
   type: Documentation
   url: https://fal.ai/docs/mcp-server
 - group: docs
-  title: ''
+  title: ComfyUI Integration
   type: Documentation
   url: https://fal.ai/docs/comfyui
 - group: commercial
@@ -707,11 +711,11 @@ common:
   type: AIPreferences
   url: ai-preferences/fal-ai-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.fal.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://fal.ai/.well-known/agent-skills/index.json
 created: '2026-05-25'
@@ -793,7 +797,7 @@ plans:
 - name: fal Plans Pricing
   plan_count: 17
   slug: fal-ai-plans-pricing
-random_paper: 22
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: fal Rate Limits
@@ -836,14 +840,14 @@ rules:
   slug: fal-ai-rules
 score:
   band: exemplar
-  composite: 72.3
+  composite: 72.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: 1.04
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 24.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -853,7 +857,7 @@ score:
       weight: 0.1
     base: 72.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.26
+    uncapped: 72.71
   coverage:
     artifact_dirs: 52
     catalog_earned: 76.0
@@ -861,7 +865,7 @@ score:
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.7
+  delta: 0.4
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -875,7 +879,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.6
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -891,10 +895,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 24.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 257
   human_in_the_loop: 0
@@ -440,6 +444,32 @@ apis:
   baseurl_source: declared
   description: The Client Account Transfer Endpoints API from VoPay — 10 operation(s) for client account transfer endpoints.
   name: VoPay Client Account Transfer Endpoints API
+  phrasing_intents:
+  - id: ClientAccountTransferPOST
+    intent: Transfer money from one client account to another
+    question: How do I move money directly from one client account to another?
+  - id: ClientAccountFundTransferPOST
+    intent: Fund a client account and transfer it in one request
+    question: Can I fund a client account from its bank account and send the money to another client account in one request?
+  - id: ClientAccountTransferWithdrawPOST
+    intent: Transfer money to a client account and withdraw it
+    question: How do I move money from one client account to another and pull it out to the recipient's bank right away?
+  - id: ClientAccountFundTransferWithdrawPOST
+    intent: Fund, transfer and withdraw between client accounts
+    question: How do I pull money from a client's bank, pass it to another client account and have it paid out to that recipient's bank?
+  - id: AccountClientAccountTransactionsGet
+    intent: List transactions affecting a client account
+    question: What transactions have affected a client account's balance?
+  - id: ClientAccountFundTransferSchedulePOST
+    intent: Schedule a fund-and-transfer between client accounts
+    question: Can I schedule a transfer that funds a client account from its bank and then sends the money to another client account?
+  - id: ClientAccountTransferWithdrawSchedulePOST
+    intent: Schedule a transfer-and-withdraw between client accounts
+    question: Can I schedule a transfer to a client account and have it withdrawn into their bank account automatically?
+  - id: ClientAccountFundTransferWithdrawSchedulePOST
+    intent: Schedule a recurring fund-then-transfer to a client account
+    question: Can I schedule money to be pulled from a client's bank into their own account and sent to someone else on a recurring basis?
+  phrasing_ops: 10
   slug: vopay-client-account-transfer-endpoints-api
 - baseURL: https://earthnode-dev.vopay.com/api/v2
   baseurl_source: declared
@@ -1607,7 +1637,7 @@ common:
   url: plans/vopay-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/vopay/capabilities/vopay-capability-edges.yml
-  title: ''
+  title: VoPay Business Capability Map
   type: CapabilityMap
   url: capabilities/vopay-capability-edges.yml
 - group: other
@@ -1778,17 +1808,17 @@ common:
   url: asyncapi/vopay-webhooks-asyncapi.yml
 - group: agent
   href: https://artifacts.apis.io/vopay/skills/vopay-eft-collect-funds.md
-  title: ''
+  title: Collect funds by EFT
   type: AgentSkill
   url: skills/vopay-eft-collect-funds.md
 - group: agent
   href: https://artifacts.apis.io/vopay/skills/vopay-verify-bank-account-iq11.md
-  title: ''
+  title: Verify a bank account with IQ11
   type: AgentSkill
   url: skills/vopay-verify-bank-account-iq11.md
 - group: agent
   href: https://artifacts.apis.io/vopay/skills/vopay-interac-request-money.md
-  title: ''
+  title: Request money by Interac e-Transfer
   type: AgentSkill
   url: skills/vopay-interac-request-money.md
 - group: commercial
@@ -1857,7 +1887,7 @@ plans:
 - name: VoPay Plans Pricing
   plan_count: 3
   slug: vopay-plans-pricing
-random_paper: 27
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -1873,14 +1903,14 @@ rules:
   slug: vopay-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: 0.84
       facet: regulatory
       mean: 20.4
-      score: 24.4
+      score: 26.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -1890,7 +1920,7 @@ score:
       weight: 0.1
     base: 57.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.77
+    uncapped: 61.01
   coverage:
     artifact_dirs: 43
     catalog_earned: 62.8
@@ -1898,7 +1928,7 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -1919,7 +1949,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.1
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1935,9 +1965,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 24.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

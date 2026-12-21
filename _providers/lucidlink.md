@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-12-12'
+  score: 36.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The self-hosted administrative REST API for the new LucidLink platform, delivered as the lucidlink/lucidlink-api Docker image and run on customer infrastructure so that LucidLink's zero-knowledge mode
@@ -123,7 +127,7 @@ artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/lucidlink/capabilities/lucidlink-capability-edges.yml
-  title: ''
+  title: LucidLink Business Capability Map
   type: CapabilityMap
   url: capabilities/lucidlink-capability-edges.yml
 - group: other
@@ -306,7 +310,7 @@ common:
   type: Eligibility
   url: eligibility/lucidlink-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/lucidlink/lucidlink-skills
 created: '2026-08-25'
@@ -348,7 +352,7 @@ plans:
 - name: LucidLink Price Estimates
   plan_count: 0
   slug: lucidlink-price-estimates
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: LucidLink Rate Limits
@@ -373,14 +377,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.5
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.1
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -388,9 +392,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.24
+    base: 55.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.52
+    uncapped: 56.73
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -398,15 +402,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 48.8
+    contract_quality: 49.2
     developer_ergonomics: 59.9
     discoverability: 71.7
     operational_transparency: 33.3
-  previous_composite: 60.6
+  previous_composite: 56.5
   provenance:
     conformance: first-party
     contracts:
@@ -421,9 +425,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -437,7 +441,7 @@ security:
 - kind: domain-security
   name: LucidLink Domain Security
   slug: lucidlink-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
   name: LucidLink Trust Center
   slug: lucidlink-trust-center

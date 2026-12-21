@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-12-12'
+  score: 40.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Hosted, zero-install MCP server (Streamable HTTP, protocol 2025-06-18) exposing the attestation service to MCP-capable agents. The eight tools were read live from tools/list on 2026-08-11: service_sta'
@@ -220,7 +224,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/imgauth-api-di-attestazione-opere-digitali/capabilities/imgauth-api-di-attestazione-opere-digitali-capability-edges.yml
-  title: ''
+  title: imgauth — API di attestazione opere digitali Business Capability Map
   type: CapabilityMap
   url: capabilities/imgauth-api-di-attestazione-opere-digitali-capability-edges.yml
 - group: company
@@ -236,7 +240,7 @@ common:
   type: Website
   url: https://www.spaziogenesi.org/
 - group: commercial
-  title: ''
+  title: AGPL-3.0
   type: License
   url: https://github.com/SPAZIO-GENESI/imgauth/blob/main/LICENSE
 - group: other
@@ -459,7 +463,7 @@ plans:
 - name: imgauth — API di attestazione opere digitali Price Estimates
   plan_count: 0
   slug: imgauth-api-di-attestazione-opere-digitali-price-estimates
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 3
   name: imgauth — API di attestazione opere digitali Rate Limits
@@ -479,14 +483,14 @@ rules:
   slug: imgauth-api-di-attestazione-opere-digitali-rules
 score:
   band: exemplar
-  composite: 70.2
+  composite: 70.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.15
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -496,7 +500,7 @@ score:
       weight: 0.1
     base: 67.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.21
+    uncapped: 70.33
   coverage:
     artifact_dirs: 39
     catalog_earned: 68.5
@@ -512,7 +516,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 68.3
     operational_transparency: 71.4
-  previous_composite: 70.1
+  previous_composite: 70.2
   provenance:
     conformance: first-party
     contracts:
@@ -531,9 +535,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -547,7 +551,7 @@ security:
 - kind: domain-security
   name: imgauth — API di attestazione opere digitali Domain Security
   slug: imgauth-api-di-attestazione-opere-digitali-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: imgauth — API di attestazione opere digitali Vulnerability Disclosure
   slug: imgauth-api-di-attestazione-opere-digitali-vulnerability-disclosure

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -30,24 +30,28 @@ agent_readiness:
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: paginated
+    oss_license_coverage: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-12-12'
+  score: 38.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -246,7 +250,182 @@ apis:
     question: How do I stop receiving a webhook?
   phrasing_ops: 3
   slug: bill-webhooks-api
-artifact_total: 29
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The attachments API from Divvy — 4 operation(s) for attachments.
+  name: Divvy Attachments API
+  slug: divvy-attachments-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The authentication API from Divvy — 4 operation(s) for authentication.
+  name: Divvy Authentication API
+  slug: divvy-authentication-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The bill-approvals API from Divvy — 4 operation(s) for bill-approvals.
+  name: Divvy Bill Approvals API
+  slug: divvy-bill-approvals-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The bills API from Divvy — 6 operation(s) for bills.
+  name: Divvy Bills API
+  slug: divvy-bills-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The budgets API from Divvy — 5 operation(s) for budgets.
+  name: Divvy Budgets API
+  slug: divvy-budgets-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The cards API from Divvy — 5 operation(s) for cards.
+  name: Divvy Cards API
+  slug: divvy-cards-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The classifications API from Divvy — 49 operation(s) for classifications.
+  name: Divvy Classifications API
+  slug: divvy-classifications-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The credit-memos API from Divvy — 7 operation(s) for credit-memos.
+  name: Divvy Credit Memos API
+  slug: divvy-credit-memos-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The custom-fields API from Divvy — 4 operation(s) for custom-fields.
+  name: Divvy Custom Fields API
+  slug: divvy-custom-fields-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The customers API from Divvy — 12 operation(s) for customers.
+  name: Divvy Customers API
+  slug: divvy-customers-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The documents API from Divvy — 3 operation(s) for documents.
+  name: Divvy Documents API
+  slug: divvy-documents-api
+- baseURL: https://gateway.stage.bill.com/connect-events
+  baseurl_source: spec
+  description: The events API from Divvy — 3 operation(s) for events.
+  name: Divvy Events API
+  slug: divvy-events-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The exports API from Divvy — 2 operation(s) for exports.
+  name: Divvy Exports API
+  slug: divvy-exports-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The funding-accounts API from Divvy — 13 operation(s) for funding-accounts.
+  name: Divvy Funding Accounts API
+  slug: divvy-funding-accounts-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The health API from Divvy — 1 operation(s) for health.
+  name: Divvy Health API
+  slug: divvy-health-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The invoices API from Divvy — 7 operation(s) for invoices.
+  name: Divvy Invoices API
+  slug: divvy-invoices-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The mfa API from Divvy — 6 operation(s) for mfa.
+  name: Divvy Mfa API
+  slug: divvy-mfa-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The network API from Divvy — 5 operation(s) for network.
+  name: Divvy Network API
+  slug: divvy-network-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The organization-users API from Divvy — 4 operation(s) for organization-users.
+  name: Divvy Organization Users API
+  slug: divvy-organization-users-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The organizations API from Divvy — 5 operation(s) for organizations.
+  name: Divvy Organizations API
+  slug: divvy-organizations-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The partner API from Divvy — 11 operation(s) for partner.
+  name: Divvy Partner API
+  slug: divvy-partner-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The payment-terms API from Divvy — 2 operation(s) for payment-terms.
+  name: Divvy Payment Terms API
+  slug: divvy-payment-terms-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The payments API from Divvy — 10 operation(s) for payments.
+  name: Divvy Payments API
+  slug: divvy-payments-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The receivable-payments API from Divvy — 2 operation(s) for receivable-payments.
+  name: Divvy Receivable Payments API
+  slug: divvy-receivable-payments-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The recurring-invoices API from Divvy — 4 operation(s) for recurring-invoices.
+  name: Divvy Recurring Invoices API
+  slug: divvy-recurring-invoices-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The recurringbills API from Divvy — 4 operation(s) for recurringbills.
+  name: Divvy Recurringbills API
+  slug: divvy-recurringbills-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The reimbursements API from Divvy — 6 operation(s) for reimbursements.
+  name: Divvy Reimbursements API
+  slug: divvy-reimbursements-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The reports API from Divvy — 1 operation(s) for reports.
+  name: Divvy Reports API
+  slug: divvy-reports-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The risk-verifications API from Divvy — 2 operation(s) for risk-verifications.
+  name: Divvy Risk Verifications API
+  slug: divvy-risk-verifications-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The roles API from Divvy — 2 operation(s) for roles.
+  name: Divvy Roles API
+  slug: divvy-roles-api
+- baseURL: https://gateway.stage.bill.com/connect-events
+  baseurl_source: spec
+  description: The subscriptions API from Divvy — 4 operation(s) for subscriptions.
+  name: Divvy Subscriptions API
+  slug: divvy-subscriptions-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The transactions API from Divvy — 8 operation(s) for transactions.
+  name: Divvy Transactions API
+  slug: divvy-transactions-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The users API from Divvy — 3 operation(s) for users.
+  name: Divvy Users API
+  slug: divvy-users-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The vendor-credits API from Divvy — 5 operation(s) for vendor-credits.
+  name: Divvy Vendor Credits API
+  slug: divvy-vendor-credits-api
+- baseURL: https://gateway.stage.bill.com/connect
+  baseurl_source: spec
+  description: The vendors API from Divvy — 8 operation(s) for vendors.
+  name: Divvy Vendors API
+  slug: divvy-vendors-api
+artifact_total: 136
 asyncapis:
 - description: Outbound webhook event notifications delivered by the BILL v3 API Platform to subscriber `notificationUrl` endpoints. Subscribers register through the BILL v3 webhook subscription endpoints; BILL POST
   name: BILL Webhooks
@@ -290,7 +469,7 @@ common:
   url: plans/bill-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/bill/capabilities/bill-capability-edges.yml
-  title: ''
+  title: BILL Business Capability Map
   type: CapabilityMap
   url: capabilities/bill-capability-edges.yml
 - group: company
@@ -387,6 +566,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/bill-eligibility.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.bill.com/docs/spend-expense-api
 created: '2026-05-11'
 description: BILL (formerly Bill.com) is a cloud-based financial operations platform for small and midsize businesses that automates accounts payable, accounts receivable, and spend & expense management. The BILL API Platform exposes these workflows through the BILL v3 REST API and embeddable BILL Elements UI components, enabling partners and ERPs to integrate bill capture, approvals, payments, and real-time event notifications via webhooks. The API uses session-based authentication with API keys and developer keys against production and sandbox gateways.
 finops:
@@ -398,18 +581,235 @@ finops:
   slug: bill-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bill.png
+json_schemas:
+- name: APCardResponseDto
+  property_count: 7
+  slug: divvy-apcard-response-dto
+- name: AttachmentResponseDto
+  property_count: 4
+  slug: divvy-attachment-response-dto
+- name: BillApprovalPolicyRequestDto
+  property_count: 3
+  slug: divvy-bill-approval-policy-request-dto
+- name: BillApprovalPolicyResponseDto
+  property_count: 5
+  slug: divvy-bill-approval-policy-response-dto
+- name: BillApproveDenyActionRequestDto
+  property_count: 3
+  slug: divvy-bill-approve-deny-action-request-dto
+- name: BillCreateRequestDto
+  property_count: 12
+  slug: divvy-bill-create-request-dto
+- name: BillReadResponseDto
+  property_count: 27
+  slug: divvy-bill-read-response-dto
+- name: BillResponseDto
+  property_count: 24
+  slug: divvy-bill-response-dto
+- name: BillUpdateRequestDto
+  property_count: 12
+  slug: divvy-bill-update-request-dto
+- name: BillWithoutApproversResponseDto
+  property_count: 23
+  slug: divvy-bill-without-approvers-response-dto
+- name: BudgetCreateDto
+  property_count: 21
+  slug: divvy-budget-create-dto
+- name: CardAccountResponseDto
+  property_count: 13
+  slug: divvy-card-account-response-dto
+- name: CardPanTokenResponseDto
+  property_count: 1
+  slug: divvy-card-pan-token-response-dto
+- name: CardResponseDto
+  property_count: 19
+  slug: divvy-card-response-dto
+- name: ClassificationAccountingClassResponseDto
+  property_count: 8
+  slug: divvy-classification-accounting-class-response-dto
+- name: ClassificationChartOfAccountsResponseDto
+  property_count: 8
+  slug: divvy-classification-chart-of-accounts-response-dto
+- name: ClassificationItemResponseDto
+  property_count: 16
+  slug: divvy-classification-item-response-dto
+- name: CreateCardRequestDto
+  property_count: 7
+  slug: divvy-create-card-request-dto
+- name: CreateClassificationItemRequestDto
+  property_count: 12
+  slug: divvy-create-classification-item-request-dto
+- name: CreateCreditMemoRequestDto
+  property_count: 9
+  slug: divvy-create-credit-memo-request-dto
+- name: CreateCustomFieldRequestDto
+  property_count: 10
+  slug: divvy-create-custom-field-request-dto
+- name: CreateCustomFieldValueRequestDto
+  property_count: 1
+  slug: divvy-create-custom-field-value-request-dto
+- name: CreateCustomerBankAccountRequestDto
+  property_count: 6
+  slug: divvy-create-customer-bank-account-request-dto
+- name: CreditMemoResponseDto
+  property_count: 18
+  slug: divvy-credit-memo-response-dto
+- name: CreditMemoWithUsageResponseDto
+  property_count: 19
+  slug: divvy-credit-memo-with-usage-response-dto
+- name: CustomFieldResponseDto
+  property_count: 16
+  slug: divvy-custom-field-response-dto
+- name: CustomFieldValueResponseDto
+  property_count: 4
+  slug: divvy-custom-field-value-response-dto
+- name: CustomerBankAccountResponseDto
+  property_count: 11
+  slug: divvy-customer-bank-account-response-dto
+- name: CustomerContactResponseDto
+  property_count: 11
+  slug: divvy-customer-contact-response-dto
+- name: CustomerCreateRequestDto
+  property_count: 13
+  slug: divvy-customer-create-request-dto
+- name: CustomerResponseDto
+  property_count: 20
+  slug: divvy-customer-response-dto
+- name: CustomerUpdateRequestDto
+  property_count: 13
+  slug: divvy-customer-update-request-dto
+- name: DeleteCustomFieldValuesRequestDto
+  property_count: 1
+  slug: divvy-delete-custom-field-values-request-dto
+- name: DocumentCreateResponseDto
+  property_count: 1
+  slug: divvy-document-create-response-dto
+- name: DocumentResponseDto
+  property_count: 6
+  slug: divvy-document-response-dto
+- name: DocumentUploadStatusResponseDto
+  property_count: 4
+  slug: divvy-document-upload-status-response-dto
+- name: EventDto
+  property_count: 7
+  slug: divvy-event-dto
+- name: ExportDownloadLinkResponseDto
+  property_count: 1
+  slug: divvy-export-download-link-response-dto
+- name: HealthCheckDto
+  property_count: 1
+  slug: divvy-health-check-dto
+- name: InvoiceReplaceRequestDto
+  property_count: 14
+  slug: divvy-invoice-replace-request-dto
+- name: InvoiceResponseDto
+  property_count: 28
+  slug: divvy-invoice-response-dto
+- name: ListAllOrganizationsResponseDto
+  property_count: 3
+  slug: divvy-list-all-organizations-response-dto
+- name: ListAttachmentResponseDto
+  property_count: 3
+  slug: divvy-list-attachment-response-dto
+- name: ListBillUserApprovalsResponseDto
+  property_count: 1
+  slug: divvy-list-bill-user-approvals-response-dto
+- name: ListDocumentResponseDto
+  property_count: 3
+  slug: divvy-list-document-response-dto
+- name: ListExportResponseDto
+  property_count: 3
+  slug: divvy-list-export-response-dto
+- name: LoginRequestDto
+  property_count: 7
+  slug: divvy-login-request-dto
+- name: LoginResponseDto
+  property_count: 4
+  slug: divvy-login-response-dto
+- name: MfaChallengeValidateRequestDto
+  property_count: 5
+  slug: divvy-mfa-challenge-validate-request-dto
+- name: OrganizationBankAccountCreateRequestDto
+  property_count: 8
+  slug: divvy-organization-bank-account-create-request-dto
+- name: OrganizationBankAccountResponseDto
+  property_count: 15
+  slug: divvy-organization-bank-account-response-dto
+- name: OrganizationBankAccountUpdateRequestDto
+  property_count: 6
+  slug: divvy-organization-bank-account-update-request-dto
+- name: OrganizationBankAccountUserResponseDto
+  property_count: 7
+  slug: divvy-organization-bank-account-user-response-dto
+- name: PaginatedCardsResponseDto
+  property_count: 3
+  slug: divvy-paginated-cards-response-dto
+- name: PaymentRequestDto
+  property_count: 12
+  slug: divvy-payment-request-dto
+- name: PaymentResponseDto
+  property_count: 28
+  slug: divvy-payment-response-dto
+- name: RecordPaymentResponseDto
+  property_count: 24
+  slug: divvy-record-payment-response-dto
+- name: ReplaceCreditMemoRequestDto
+  property_count: 9
+  slug: divvy-replace-credit-memo-request-dto
+- name: ReplaceCreditMemoWithIdRequestDto
+  property_count: 10
+  slug: divvy-replace-credit-memo-with-id-request-dto
+- name: SendTestEventRequestDto
+  property_count: 12
+  slug: divvy-send-test-event-request-dto
+- name: SessionInfoResponseDto
+  property_count: 4
+  slug: divvy-session-info-response-dto
+- name: StatusDto
+  property_count: 1
+  slug: divvy-status-dto
+- name: SubscriptionRequestDto
+  property_count: 4
+  slug: divvy-subscription-request-dto
+- name: SubscriptionResponseDto
+  property_count: 8
+  slug: divvy-subscription-response-dto
+- name: SubscriptionUpdateRequestDto
+  property_count: 4
+  slug: divvy-subscription-update-request-dto
+- name: SubscriptionWithSecurityKeyResponseDto
+  property_count: 9
+  slug: divvy-subscription-with-security-key-response-dto
+- name: TransactionResponseDto
+  property_count: 54
+  slug: divvy-transaction-response-dto
+- name: UpdateCardRequestDto
+  property_count: 7
+  slug: divvy-update-card-request-dto
+- name: UpdateClassificationItemRequestDto
+  property_count: 12
+  slug: divvy-update-classification-item-request-dto
+- name: UpdateClassificationItemWithIdRequestDto
+  property_count: 13
+  slug: divvy-update-classification-item-with-id-request-dto
+- name: UpdateCreditMemoRequestDto
+  property_count: 9
+  slug: divvy-update-credit-memo-request-dto
+- name: UpdateCustomFieldRequestDto
+  property_count: 8
+  slug: divvy-update-custom-field-request-dto
 layout: provider
 modified: '2026-05-30'
 name: BILL
 nav: Providers
 network: true
-overview: 'BILL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including v3 API, Authentication API, Bills API, and 8 more. Tagged areas include Accounts Payable, Accounts Receivable, Spend Management, Expense Management, and Payments.
+overview: 'BILL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including v3 API, Authentication API, Bills API, and 43 more. Tagged areas include Accounts Payable, Accounts Receivable, Spend Management, Expense Management, and Payments.
 
 
   The BILL catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  BILL''s developer surface includes engineering blog, sandbox, changelog, getting-started guide, authentication, documentation, API reference, and 17 more developer resources.'
+  BILL''s developer surface includes engineering blog, sandbox, changelog, getting-started guide, authentication, documentation, API reference, and 18 more developer resources.'
 plans:
 - name: BILL Plans Pricing
   plan_count: 7
@@ -417,7 +817,7 @@ plans:
 - name: BILL Price Estimates
   plan_count: 0
   slug: bill-price-estimates
-random_paper: 27
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 35
@@ -432,60 +832,60 @@ rules:
     warn: 6
   slug: bill-asyncapi-spectral-rules
 score:
-  band: developing
-  composite: 51.8
+  band: strong
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.05
+      contribution: -0.69
       facet: regulatory
       mean: 19.5
-      score: 12.5
+      score: 14.9
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 22.2
       weight: 0.1
-    base: 53.51
+    base: 55.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.76
+    uncapped: 56.5
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 51.5
+    artifact_dirs: 27
+    catalog_earned: 55.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 63.5
+    catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 4.7
   facets:
     access_clarity: 78.7
     contract_governance: 13.6
-    contract_quality: 53.8
+    contract_quality: 66.0
     developer_ergonomics: 67.4
-    discoverability: 64.3
+    discoverability: 55.4
     operational_transparency: 21.4
-  previous_composite: 52.1
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 9
+      marker_coverage: 79.5
+      total: 44
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 14.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/bill/bill-2026-06-20T173240.png
 security:
 - kind: authentication
@@ -507,5 +907,7 @@ tags:
 - Financial Operations
 - Fintech
 - Accounting
+- Corporate Cards
+- Bills
 website: https://www.bill.com
 ---

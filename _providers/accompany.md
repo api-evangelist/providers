@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Accompany API as documented publicly: 41 operations. Contract generated from the documentation by API Evangelist (2026-10-27); not the provider''s own document.'
@@ -50,6 +54,11 @@ apis:
   slug: accompany-api
 artifact_total: 10
 common:
+- group: auth
+  href: https://artifacts.apis.io/accompany/security/accompany-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/accompany-domain-security.yml
 - group: design
   href: https://artifacts.apis.io/accompany/rules/accompany-rules.yml
   title: ''
@@ -184,8 +193,8 @@ overview: 'Accompany is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Accompany catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Accompany''s developer surface includes getting-started guide, documentation, and 17 more developer resources.'
-random_paper: 3
+  Accompany''s developer surface includes getting-started guide, documentation, and 18 more developer resources.'
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -232,9 +241,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

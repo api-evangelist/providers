@@ -21,7 +21,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
-    consent_identity: deployed
+    consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-12-12'
+  score: 30.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -59,41 +63,150 @@ apis:
   baseurl_source: declared
   description: The Account Info API from Placer — 1 operation(s) for account info.
   name: Placer Account Info API
+  phrasing_intents:
+  - id: getV1AccountsKeysUsageStatus
+    intent: Check my API key's usage and quota
+    question: How much of my API key's quota have I used?
+  phrasing_ops: 1
   slug: placer-account-info-api
 - baseURL: https://papi.placer.ai
   baseurl_source: declared
   description: The Loyalty Reports API from Placer — 1 operation(s) for loyalty reports.
   name: Placer Loyalty Reports API
+  phrasing_intents:
+  - id: postV1ReportsLoyaltyVisitsFrequency
+    intent: Report visit frequency to a POI
+    question: How often do visitors come back to a location?
+  phrasing_ops: 1
   slug: placer-loyalty-reports-api
 - baseURL: https://papi.placer.ai
   baseurl_source: declared
   description: The Manage POIs API from Placer — 6 operation(s) for manage pois.
   name: Placer Manage POIs API
+  phrasing_intents:
+  - id: deleteV1PoiCustomPoiById
+    intent: Delete a custom POI
+    question: How do I delete a custom POI I no longer need?
+  - id: getV1PoiCustomPoiById
+    intent: Get a custom POI
+    question: How do I look up a custom POI by its API ID?
+  - id: putV1PoiCustomPoiById
+    intent: Update a custom POI
+    question: Can I change the name or address of a POI I own?
+  - id: deleteV1PoiTags
+    intent: Remove POIs from an existing tag
+    question: How do I detach POIs from a tag without deleting the tag?
+  - id: postV1PoiTags
+    intent: Create a new tag
+    question: How do I create a tag to organize my POIs?
+  - id: putV1PoiTags
+    intent: Add POIs to an existing tag
+    question: How do I attach several POIs to a tag that already exists?
+  - id: getV1Poi
+    intent: Search POIs in an area
+    question: How do I find POIs within a radius of a location?
+  - id: getV1PoiByIdEntities
+    intent: List sub-entities of a chain, complex or tag
+    question: How do I see all the venues inside a chain or complex?
+  phrasing_ops: 10
   slug: placer-manage-pois-api
 - baseURL: https://papi.placer.ai
   baseurl_source: declared
   description: The Ranking Reports API from Placer — 4 operation(s) for ranking reports.
   name: Placer Ranking Reports API
+  phrasing_intents:
+  - id: postV1ReportsRankingIndexCloselyRanked
+    intent: Rank a property relative to its peers
+    question: How do I get a ranked list of properties near a venue in the same chain?
+  - id: postV1ReportsRankingIndexTopRanking
+    intent: Get the top-ranked properties
+    question: How do I get the top-ranked properties within a chain?
+  - id: postV1ReportsRankingOverview
+    intent: Compare a property's ranking to its peers
+    question: How does one venue rank against others in its chain or category?
+  - id: postV1ReportsRankingOverviewMulti
+    intent: Compare several properties' rankings at once
+    question: How do multiple venues rank against each other in their category?
+  phrasing_ops: 4
   slug: placer-ranking-reports-api
 - baseURL: https://papi.placer.ai
   baseurl_source: declared
   description: The Retail Sales Reports API from Placer — 5 operation(s) for retail sales reports.
   name: Placer Retail Sales Reports API
+  phrasing_intents:
+  - id: postV1ReportsRetailSalesAvgTicketSizeTrends
+    intent: Compare a venue's average ticket size to its category
+    question: How big is the average transaction at my venue compared with the category average?
+  - id: postV1ReportsRetailSalesDays
+    intent: Compare weekday vs weekend sales
+    question: Which days of the week bring in the most sales for my venue?
+  - id: postV1ReportsRetailSalesOverview
+    intent: Get a venue's retail sales overview
+    question: What were my total sales and transactions for a date range?
+  - id: postV1ReportsRetailSalesSalesTrends
+    intent: Track a venue's sales over time
+    question: How are my venue's sales trending over time?
+  - id: postV1ReportsRetailSalesTransactionTrends
+    intent: Track a venue's transactions over time
+    question: How are my venue's transaction counts trending over time?
+  phrasing_ops: 5
   slug: placer-retail-sales-reports-api
 - baseURL: https://papi.placer.ai
   baseurl_source: declared
   description: The Trade Area Reports API from Placer — 3 operation(s) for trade area reports.
   name: Placer Trade Area Reports API
+  phrasing_intents:
+  - id: postV1ReportsTradeAreaDemographics
+    intent: Get demographics for a trade area
+    question: What is the population living in a trade area defined by drive time?
+  - id: postV1ReportsTradeAreaDriveTime
+    intent: Get a trade area polygon by drive time
+    question: How far can customers drive to a location in a given number of minutes?
+  - id: postV1ReportsTrueTradeArea
+    intent: Get a trade area from traffic volume
+    question: What does a true trade area look like based on traffic volume?
+  phrasing_ops: 3
   slug: placer-trade-area-reports-api
 - baseURL: https://papi.placer.ai
   baseurl_source: declared
   description: The Visitor Journey Reports API from Placer — 2 operation(s) for visitor journey reports.
   name: Placer Visitor Journey Reports API
+  phrasing_intents:
+  - id: postV1ReportsFavoritesChains
+    intent: Find chains other visitors visited
+    question: Which chains do visitors to my location also visit?
+  - id: postV1ReportsFavoritesPlaces
+    intent: Find favorite places visitors visited
+    question: What other places do visitors to my location also visit?
+  phrasing_ops: 2
   slug: placer-visitor-journey-reports-api
 - baseURL: https://papi.placer.ai
   baseurl_source: declared
   description: The Visits Reports API from Placer — 7 operation(s) for visits reports.
   name: Placer Visits Reports API
+  phrasing_intents:
+  - id: postV1ReportsVisitMetrics
+    intent: Summarize visits across entities
+    question: How many visitors and visits did a list of properties get over a date range?
+  - id: postV1ReportsVisitMetricsCbgs
+    intent: Report visits by census block group
+    question: Which census block groups send the most visitors to my properties?
+  - id: postV1ReportsVisitMetricsDays
+    intent: Break visits down by day of the week
+    question: Which day of the week gets the most foot traffic to a venue?
+  - id: postV1ReportsVisitMetricsDwellTime
+    intent: Break visits down by dwell time
+    question: How long do visitors stay at a venue on average?
+  - id: postV1ReportsVisitMetricsHours
+    intent: Break visits down by hour of the day
+    question: What hours of the day does foot traffic peak for a venue?
+  - id: postV1ReportsVisitTrends
+    intent: Report visit trends over time
+    question: How have visit numbers trended for a list of properties over time?
+  - id: postV1ReportsVisitTrendsSingle
+    intent: Get visit trends for one property
+    question: How many visitors did one location get each day last month?
+  phrasing_ops: 7
   slug: placer-visits-reports-api
 artifact_total: 26
 collections:
@@ -124,7 +237,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/placer/capabilities/placer-capability-edges.yml
-  title: ''
+  title: Placer Business Capability Map
   type: CapabilityMap
   url: capabilities/placer-capability-edges.yml
 - group: commercial
@@ -305,7 +418,7 @@ plans:
 - name: Placer Plans Pricing
   plan_count: 1
   slug: placer-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 7
   name: Placer Rate Limits
@@ -325,14 +438,14 @@ rules:
   slug: placer-rules
 score:
   band: developing
-  composite: 51.4
+  composite: 52.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -340,9 +453,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.55
+    base: 52.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.37
+    uncapped: 52.16
   coverage:
     artifact_dirs: 36
     catalog_earned: 61.5
@@ -350,15 +463,15 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.8
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 54.8
+    contract_quality: 56.6
     developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 54.8
-  previous_composite: 51.6
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -374,9 +487,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

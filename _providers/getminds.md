@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.4
-  scored_at: '2026-12-12'
+  score: 61.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Hosted, agent-native MCP server (streamable-http) exposing 23 published tools for creating grounded Audiences, planning and running multi-question Studies, asking standalone questions, heatmaps, summa
@@ -431,7 +435,7 @@ artifact_total: 32
 common:
 - group: other
   href: https://artifacts.apis.io/getminds/capabilities/getminds-capability-edges.yml
-  title: ''
+  title: Minds Business Capability Map
   type: CapabilityMap
   url: capabilities/getminds-capability-edges.yml
 - group: other
@@ -614,7 +618,7 @@ common:
   type: DataLicense
   url: data-license/getminds-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://getminds.ai/.well-known/agent-skills/index.json
 created: '2026-09-20'
@@ -676,14 +680,14 @@ scopes:
   summary_line: 8 scopes
 score:
   band: strong
-  composite: 62.1
+  composite: 62.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -693,7 +697,7 @@ score:
       weight: 0.1
     base: 59.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.1
+    uncapped: 62.26
   coverage:
     artifact_dirs: 37
     catalog_earned: 64.5
@@ -715,7 +719,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.9
+  previous_composite: 62.1
   provenance:
     conformance: first-party
     contracts:
@@ -730,9 +734,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -746,7 +750,7 @@ security:
 - kind: domain-security
   name: Minds Domain Security
   slug: getminds-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: getminds-ask-study

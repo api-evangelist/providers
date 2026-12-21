@@ -19,7 +19,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: na
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.8
-  scored_at: '2026-12-12'
+  score: 52.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -118,7 +122,7 @@ artifact_total: 42
 common:
 - group: other
   href: https://artifacts.apis.io/bynn-com/capabilities/bynn-com-capability-edges.yml
-  title: ''
+  title: Bynn Intelligence Business Capability Map
   type: CapabilityMap
   url: capabilities/bynn-com-capability-edges.yml
 - group: auth
@@ -290,11 +294,11 @@ common:
   type: DataLicense
   url: data-license/bynn-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/bynn-intelligence/decision-node-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/bynn-intelligence/skills
 created: '2026-11-03'
@@ -378,7 +382,7 @@ overview: 'Bynn Intelligence publishes 1 API contract, indexed on the [APIs.io](
 
 
   Bynn Intelligence''s developer surface includes changelog, getting-started guide, authentication, documentation, API reference, pricing, engineering blog, and 32 more developer resources.'
-random_paper: 19
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -394,24 +398,24 @@ rules:
   slug: bynn-com-rules
 score:
   band: strong
-  composite: 57.9
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 2.09
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 29.0
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 53.97
+    base: 54.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.87
+    uncapped: 55.6
   coverage:
     artifact_dirs: 33
     catalog_earned: 62.8
@@ -423,7 +427,7 @@ score:
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 72.1
+    contract_quality: 73.1
     developer_ergonomics: 42.4
     discoverability: 83.9
     operational_transparency: 38.1
@@ -433,7 +437,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.2
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -449,13 +453,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 security:
 - kind: authentication
   name: Bynn Intelligence Authentication

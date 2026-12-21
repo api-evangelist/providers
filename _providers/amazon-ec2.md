@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-12-12'
+  score: 44.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 731
   human_in_the_loop: 42
@@ -2367,7 +2371,7 @@ arazzos:
 - description: Stop an instance, wait until stopped, then start it again and confirm running.
   name: Amazon EC2 Stop and Start Instance Cycle
   slug: amazon-ec2-stop-start-instance-cycle-workflow
-artifact_total: 437
+artifact_total: 442
 collections:
 - collection_type: postman
   name: Amazon EC2 API
@@ -2525,7 +2529,7 @@ common:
   url: finops/amazon-ec2-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-ec2/capabilities/amazon-ec2-capability-edges.yml
-  title: ''
+  title: Amazon EC2 Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-ec2-capability-edges.yml
 - group: company
@@ -2563,97 +2567,97 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-ec2/overview
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-allocate-and-associate-eip-workflow.yml
-  title: ''
+  title: Amazon EC2 Allocate and Associate Elastic IP
   type: Arazzo
   url: arazzo/amazon-ec2-allocate-and-associate-eip-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-audit-security-group-usage-workflow.yml
-  title: ''
+  title: Amazon EC2 Audit Security Group Usage
   type: Arazzo
   url: arazzo/amazon-ec2-audit-security-group-usage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-bind-eip-to-new-instance-workflow.yml
-  title: ''
+  title: Amazon EC2 Bind Elastic IP to a New Instance
   type: Arazzo
   url: arazzo/amazon-ec2-bind-eip-to-new-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-clone-instance-via-image-workflow.yml
-  title: ''
+  title: Amazon EC2 Clone an Instance via Image
   type: Arazzo
   url: arazzo/amazon-ec2-clone-instance-via-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-deprovision-secured-instance-workflow.yml
-  title: ''
+  title: Amazon EC2 Deprovision a Secured Instance
   type: Arazzo
   url: arazzo/amazon-ec2-deprovision-secured-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-deregister-image-and-cleanup-workflow.yml
-  title: ''
+  title: Amazon EC2 Deregister an AMI After Confirmation
   type: Arazzo
   url: arazzo/amazon-ec2-deregister-image-and-cleanup-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-harden-existing-security-group-workflow.yml
-  title: ''
+  title: Amazon EC2 Harden an Existing Security Group
   type: Arazzo
   url: arazzo/amazon-ec2-harden-existing-security-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-launch-and-await-running-workflow.yml
-  title: ''
+  title: Amazon EC2 Launch and Await Running
   type: Arazzo
   url: arazzo/amazon-ec2-launch-and-await-running-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-launch-secured-instance-workflow.yml
-  title: ''
+  title: Amazon EC2 Launch a Secured Instance
   type: Arazzo
   url: arazzo/amazon-ec2-launch-secured-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-paginate-instances-then-tag-image-workflow.yml
-  title: ''
+  title: Amazon EC2 Inventory Instances Then Image First
   type: Arazzo
   url: arazzo/amazon-ec2-paginate-instances-then-tag-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-place-instance-in-zone-workflow.yml
-  title: ''
+  title: Amazon EC2 Place an Instance in an Availability Zone
   type: Arazzo
   url: arazzo/amazon-ec2-place-instance-in-zone-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-prepare-key-and-launch-workflow.yml
-  title: ''
+  title: Amazon EC2 Prepare Key and Launch
   type: Arazzo
   url: arazzo/amazon-ec2-prepare-key-and-launch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-rebuild-image-from-launch-template-workflow.yml
-  title: ''
+  title: Amazon EC2 Create a Launch Template and Boot From It
   type: Arazzo
   url: arazzo/amazon-ec2-rebuild-image-from-launch-template-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-release-eip-on-terminate-workflow.yml
-  title: ''
+  title: Amazon EC2 Release Elastic IP on Terminate
   type: Arazzo
   url: arazzo/amazon-ec2-release-eip-on-terminate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-request-spot-and-track-workflow.yml
-  title: ''
+  title: Amazon EC2 Request Spot Instances and Track
   type: Arazzo
   url: arazzo/amazon-ec2-request-spot-and-track-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-restart-and-verify-instance-workflow.yml
-  title: ''
+  title: Amazon EC2 Restart and Verify Instance
   type: Arazzo
   url: arazzo/amazon-ec2-restart-and-verify-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-rotate-key-pair-workflow.yml
-  title: ''
+  title: Amazon EC2 Rotate Key Pair
   type: Arazzo
   url: arazzo/amazon-ec2-rotate-key-pair-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-stop-and-create-image-workflow.yml
-  title: ''
+  title: Amazon EC2 Stop and Create Image
   type: Arazzo
   url: arazzo/amazon-ec2-stop-and-create-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-ec2/arazzo/amazon-ec2-stop-start-instance-cycle-workflow.yml
-  title: ''
+  title: Amazon EC2 Stop and Start Instance Cycle
   type: Arazzo
   url: arazzo/amazon-ec2-stop-start-instance-cycle-workflow.yml
 - group: start
@@ -2738,6 +2742,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-ec2-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-ec2/terms/amazon-ec2-terms-of-service.yml
   title: ''
@@ -2810,6 +2818,17 @@ finops:
   slug: amazon-ec2-finops
   template: true
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Launch EC2 instances in logically isolated virtual networks with full networking control.
+  name: Amazon VPC
+- description: Distribute incoming traffic across multiple EC2 instances for high availability.
+  name: Elastic Load Balancing
+- description: Connect EC2 instances to managed relational database services within the same VPC.
+  name: Amazon RDS
+- description: Automatically scale EC2 fleets based on demand metrics and scheduling policies.
+  name: AWS Auto Scaling
+- description: Manage, patch, and operate EC2 instances at scale without SSH access.
+  name: AWS Systems Manager
 json_schemas:
 - name: AcceptAddressTransferRequest
   property_count: 3
@@ -3588,12 +3607,12 @@ overview: 'Amazon EC2 is listed with 124 APIs on the [APIs.io](https://apis.io/)
   The Amazon EC2 catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon EC2''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 70 more developer resources.'
+  Amazon EC2''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 71 more developer resources.'
 plans:
 - name: Amazon EC2 Plans Pricing
   plan_count: 0
   slug: amazon-ec2-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 6
   name: Amazon EC2 Rate Limits
@@ -3636,14 +3655,14 @@ rules:
   slug: amazon-ec2-spectral-rules
 score:
   band: exemplar
-  composite: 73.6
+  composite: 73.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -3653,7 +3672,7 @@ score:
       weight: 0.1
     base: 70.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.63
+    uncapped: 73.68
   coverage:
     artifact_dirs: 46
     catalog_earned: 81.0
@@ -3661,7 +3680,7 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -3689,9 +3708,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

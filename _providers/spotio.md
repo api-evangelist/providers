@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 150
   human_in_the_loop: 3
@@ -1198,7 +1202,7 @@ common:
   url: overlays/spotio-workflowstages-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/spotio/capabilities/spotio-capability-edges.yml
-  title: ''
+  title: SPOTIO Business Capability Map
   type: CapabilityMap
   url: capabilities/spotio-capability-edges.yml
 - group: agent
@@ -1237,6 +1241,10 @@ common:
   title: ''
   type: Webhooks
   url: https://support.spotio.com/hc/en-us/articles/360057063834-Webhooks
+- group: build
+  title: ''
+  type: Integrations
+  url: https://spotio.com/integrations/
 - group: commercial
   href: https://artifacts.apis.io/spotio/plans/spotio-plans-pricing.yml
   title: ''
@@ -1420,12 +1428,12 @@ overview: 'SPOTIO publishes 1 API contract, indexed on the [APIs.io](https://api
   The SPOTIO catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SPOTIO''s developer surface includes authentication, documentation, changelog, sandbox, API reference, getting-started guide, support, and 40 more developer resources.'
+  SPOTIO''s developer surface includes authentication, documentation, changelog, sandbox, API reference, getting-started guide, support, and 41 more developer resources.'
 plans:
 - name: SPOTIO Plans Pricing
   plan_count: 3
   slug: spotio-plans-pricing
-random_paper: 26
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: SPOTIO Rate Limits
@@ -1445,14 +1453,14 @@ rules:
   slug: spotio-rules
 score:
   band: exemplar
-  composite: 70.1
+  composite: 70.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: 5.96
@@ -1462,7 +1470,7 @@ score:
       weight: 0.1
     base: 62.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.09
+    uncapped: 70.22
   coverage:
     artifact_dirs: 39
     catalog_earned: 53.5
@@ -1470,7 +1478,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -1478,7 +1486,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 68.3
     operational_transparency: 40.5
-  previous_composite: 70.4
+  previous_composite: 70.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1494,9 +1502,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1546,6 +1554,6 @@ tags:
 - Geospatial
 - Webhook
 - MCP
-- Door to Door
+- Door-to-Door
 website: https://spotio.com
 ---

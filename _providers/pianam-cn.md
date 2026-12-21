@@ -4,6 +4,6 @@ layout: provider
 name: pianam-cn
 nav: Providers
 network: true
-random_paper: 16
+random_paper: 4
 slug: pianam-cn
 ---

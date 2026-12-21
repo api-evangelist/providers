@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for Cardinal Operations' platform providing decision‑making services.
@@ -82,7 +86,7 @@ name: Cardinaloperations
 nav: Providers
 network: true
 overview: Cardinaloperations is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 18
+random_paper: 2
 score:
   band: minimal
   composite: 2.2
@@ -121,8 +125,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -132,7 +136,7 @@ security:
 - kind: domain-security
   name: Cardinaloperations Domain Security
   slug: cardinaloperations-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: DNSSEC
 slug: cardinaloperations
 tags:
 - Company

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -342,7 +346,7 @@ common:
   url: https://news.microsoft.com/leadership
 - group: other
   href: https://artifacts.apis.io/power-platform/capabilities/power-platform-capability-edges.yml
-  title: ''
+  title: Microsoft Power Platform APIs Business Capability Map
   type: CapabilityMap
   url: capabilities/power-platform-capability-edges.yml
 - group: commercial
@@ -510,7 +514,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/microsoft/.github/blob/main/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/microsoft/PowerPlatformConnectors/blob/dev/LICENSE
 - group: build
@@ -587,11 +591,11 @@ common:
   type: Support
   url: https://admin.powerplatform.microsoft.com/
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/microsoft/powerbi-modeling-mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoft/power-platform-skills
 - group: commercial
@@ -936,7 +940,7 @@ plans:
 - name: Microsoft Power Platform APIs Plans Pricing
   plan_count: 2
   slug: power-platform-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 10
   name: Microsoft Power Platform APIs Rate Limits
@@ -984,14 +988,14 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 74.3
+  composite: 73.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.53
+      contribution: 3.84
       facet: regulatory
       mean: 13.2
-      score: 43.4
+      score: 38.8
       weight: 0.15
     - against: base
       contribution: -2.02
@@ -1006,7 +1010,7 @@ score:
       weight: 0.1
     base: 70.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.26
+    uncapped: 73.57
   coverage:
     artifact_dirs: 47
     catalog_earned: 66.0
@@ -1014,7 +1018,7 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.7
   facets:
     access_clarity: 72.3
     contract_governance: 45.5
@@ -1025,7 +1029,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 74.2
+  previous_composite: 74.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1041,9 +1045,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 43.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

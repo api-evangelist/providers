@@ -166,7 +166,7 @@ plans:
 - name: capanix-com Plans Pricing
   plan_count: 2
   slug: capanix-com-plans-pricing
-random_paper: 12
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 53

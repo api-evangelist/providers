@@ -13,13 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    cli: na
+    cli: full
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -29,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: partial
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-12-12'
+  score: 39.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 0
@@ -372,7 +377,7 @@ apis:
     question: Can I stream a tuned model's response token by token?
   phrasing_ops: 18
   slug: google-gemini-tunedmodels-api
-artifact_total: 114
+artifact_total: 115
 asyncapis:
 - description: 'AsyncAPI specification describing Google Gemini''s real-time and streaming surface area: * The Live API bidirectional WebSocket service (BidiGenerateContent) used for low-latency multimodal voice, vide'
   name: Google Gemini Streaming and Live API
@@ -388,6 +393,69 @@ collections:
   name: Google Gemini Content Generation Embeddings API
   slug: open-google-gemini-embeddings-api
 common:
+- group: other
+  title: ''
+  type: AITransparency
+  url: https://ai.google.dev/gemini-api/docs/image-generation
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://cloud.google.com/terms/subprocessors
+- group: other
+  title: ''
+  type: DataResidency
+  url: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/data-residency
+- group: operate
+  title: ''
+  type: IncidentNotification
+  url: https://cloud.google.com/terms/data-processing-addendum
+- group: other
+  title: ''
+  type: NoticeAndAction
+  url: https://support.google.com/legal/answer/3110420
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://policies.google.com/privacy
+- group: build
+  href: https://artifacts.apis.io/google-gemini/cli/google-gemini-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-gemini-cli.yml
+- group: auth
+  href: https://artifacts.apis.io/google-gemini/security/google-gemini-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/google-gemini-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/google-gemini/overlays/google-gemini-auth-tokens-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-gemini-auth-tokens-api-phrasing-overlay.yaml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://cloud.google.com/trust-center
+- group: auth
+  title: ''
+  type: Security
+  url: https://cloud.google.com/security
+- group: build
+  title: ''
+  type: SDKs
+  url: https://cloud.google.com/sdk
+- group: other
+  title: ''
+  type: Leadership
+  url: https://cloud.google.com/products/management
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://cloud.google.com/docs
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.cloud.google.com/release-notes
 - group: design
   href: https://artifacts.apis.io/google-gemini/rules/google-gemini-rules.yml
   title: ''
@@ -516,7 +584,7 @@ common:
   url: plans/google-gemini-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/google-gemini/capabilities/google-gemini-capability-edges.yml
-  title: ''
+  title: Google Gemini Business Capability Map
   type: CapabilityMap
   url: capabilities/google-gemini-capability-edges.yml
 - group: company
@@ -587,7 +655,7 @@ common:
   type: Google Cloud Documentation
   url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google-gemini/gemini-skills
 - group: company
@@ -620,19 +688,19 @@ common:
   type: DataLicense
   url: data-license/google-gemini-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google-gemini/gemini-managed-agents-templates
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google-gemini/gemini-managed-agents-workshop
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google-gemini/demolab
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google-gemini/gemini-api-cli
 created: '2024-01-01'
@@ -860,7 +928,7 @@ overview: 'Google Gemini publishes 4 API contracts, indexed on the [APIs.io](htt
   The Google Gemini catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Google Gemini''s developer surface includes getting-started guide, pricing, authentication, engineering blog, and 50 more developer resources.'
+  Google Gemini''s developer surface includes CLI, documentation, changelog, getting-started guide, pricing, authentication, engineering blog, and 62 more developer resources.'
 plans:
 - name: Google Gemini Plans Pricing
   plan_count: 11
@@ -868,7 +936,7 @@ plans:
 - name: Google Gemini Price Estimates
   plan_count: 0
   slug: google-gemini-price-estimates
-random_paper: 27
+random_paper: 35
 rate_limits:
 - limit_count: 7
   name: Google Gemini Rate Limits
@@ -898,16 +966,16 @@ rules:
     warn: 4
   slug: google-gemini-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 108
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: Google Gemini API Rules
-  rule_count: 67
+  rule_count: 69
   severity_counts:
-    error: 55
+    error: 56
     hint: 0
     info: 1
-    warn: 11
+    warn: 12
   slug: google-gemini-rules
 scopes:
 - name: Google Gemini Scopes
@@ -915,15 +983,15 @@ scopes:
   slug: google-gemini-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: strong
-  composite: 65.2
+  band: exemplar
+  composite: 75.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 6.83
       facet: regulatory
       mean: 17.9
-      score: 26.4
+      score: 63.4
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -931,25 +999,25 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 63.54
+    base: 68.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.22
+    uncapped: 75.31
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 51
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 10.1
   facets:
-    access_clarity: 72.3
+    access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 80.4
-    developer_ergonomics: 69.1
-    discoverability: 63.3
-    operational_transparency: 47.6
-  previous_composite: 64.3
+    developer_ergonomics: 78.4
+    discoverability: 65.0
+    operational_transparency: 57.1
+  previous_composite: 65.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -964,10 +1032,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 63.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -981,6 +1049,10 @@ security:
   name: Google Gemini Domain Security
   slug: google-gemini-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Google Gemini Vulnerability Disclosure
+  slug: google-gemini-vulnerability-disclosure
+  summary_line: contact published
 skill_count: 3
 skills:
 - name: gemini-api-dev

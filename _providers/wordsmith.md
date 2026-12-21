@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public REST API for the Wordsmith legal AI platform. Lets developers ask questions of Wordsmith Assistants with optional file attachments, poll question status, list available assistants, generate pre
@@ -164,6 +168,10 @@ common:
   url: https://www.wordsmith.ai/diversity-and-inclusion
 - group: build
   title: ''
+  type: Integrations
+  url: https://www.wordsmith.ai/integrations
+- group: build
+  title: ''
   type: SlackIntegration
   url: https://www.wordsmith.ai/integrations/slack
 - group: agent
@@ -204,7 +212,7 @@ common:
   type: AIPreferences
   url: ai-preferences/wordsmith-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/wordsmith-ai/claude-plugin
 created: '2026-05-24'
@@ -220,22 +228,22 @@ network: true
 overview: 'Wordsmith is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Legal, Legal Tech, Legal AI, In-House Legal, and General Counsel.
 
 
-  Wordsmith''s developer surface includes engineering blog, documentation, API reference, authentication, getting-started guide, pricing, academy / training, and 30 more developer resources.'
-random_paper: 13
+  Wordsmith''s developer surface includes engineering blog, documentation, API reference, authentication, getting-started guide, pricing, academy / training, and 31 more developer resources.'
+random_paper: 33
 score:
   band: thin
-  composite: 27.6
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.26
+      contribution: 0.6
       facet: regulatory
       mean: 17.9
-      score: 19.6
+      score: 21.9
       weight: 0.15
     base: 27.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.61
+    uncapped: 27.95
   coverage:
     artifact_dirs: 11
     catalog_earned: 32.0
@@ -243,7 +251,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.4
   facets:
     access_clarity: 42.6
     contract_governance: 0.0
@@ -259,16 +267,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 26.6
+  previous_composite: 27.6
   provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

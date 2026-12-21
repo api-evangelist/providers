@@ -26,28 +26,42 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
-created: '2026-11-30'
+coverage:
+  checked: '2026-12-18'
+  detail: Website loads (200) but no API documentation or OpenAPI/GraphQL spec is publicly available.
+  evidence:
+  - status: 200
+    url: https://www.smshighway.com
+  - status: 302
+    url: https://api.smshighway.com
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-18'
 description: 'SMS Highway is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio) and added to the network as a stub for full-pipeline profiling.'
 layout: provider
-modified: '2026-11-30'
+modified: '2026-12-18'
 name: SMS Highway
 nav: Providers
 network: true
@@ -68,7 +82,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 0.42
   coverage:
-    artifact_dirs: 0
+    artifact_dirs: 5
     catalog_earned: 15.0
     catalog_earned_first_party: 0.0
     catalog_gap: 100.0
@@ -88,18 +102,17 @@ score:
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 0.4
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

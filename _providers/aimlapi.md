@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-12-12'
+  score: 54.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
@@ -357,7 +361,7 @@ common:
   url: finops/aimlapi-finops.yml
 - group: other
   href: https://artifacts.apis.io/aimlapi/capabilities/aimlapi-capability-edges.yml
-  title: ''
+  title: AIMLAPI Business Capability Map
   type: CapabilityMap
   url: capabilities/aimlapi-capability-edges.yml
 - group: company
@@ -384,53 +388,53 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/aimlapi
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/aimlapi
 - group: company
-  title: ''
+  title: Explore AI with AIMLAPI Blog - Insights, Innovations, and Success Stories
   type: Blog
   url: https://aimlapi.com/blog
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://aimlapi.com/ai-ml-api-pricing
 - group: docs
-  title: ''
+  title: Introduction | AI/ML API Documentation
   type: Documentation
   url: https://docs.aimlapi.com/
 - group: operate
-  title: ''
+  title: Can I use API in Python? | AI/ML API Documentation
   type: FAQ
   url: https://docs.aimlapi.com/faq/can-i-use-api-in-python
 - group: operate
-  title: ''
+  title: 'AI/ML API Changelog: Latest Features and Improvements'
   type: ChangeLog
   url: https://aimlapi.com/changelog
 - group: start
-  title: ''
+  title: AI/ML API - Sign up
   type: Signup
   url: https://aimlapi.com/app/sign-up/
 - group: other
-  title: ''
+  title: 'Join the AI/ML API Affiliate Program: Empower Innovation & Earn Rewards'
   type: Affiliate
   url: https://aimlapi.com/affiliate
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://aimlapi.com/privacy-policy
 - group: commercial
-  title: ''
+  title: Terms and Conditions - aimlapi.com - 200+ AI Models via 1 API
   type: TermsOfService
   url: https://aimlapi.com/terms-and-conditions
 - group: design
   href: https://artifacts.apis.io/aimlapi/rules/aimlapi-spectral-rules.yml
-  title: ''
+  title: AIMLAPI Spectral Rules
   type: SpectralRules
   url: rules/aimlapi-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/aimlapi/vocabulary/aimlapi-vocabulary.yaml
-  title: ''
+  title: AIMLAPI Vocabulary
   type: Vocabulary
   url: vocabulary/aimlapi-vocabulary.yaml
 - group: agent
@@ -488,7 +492,7 @@ common:
   type: Lifecycle
   url: lifecycle/aimlapi-lifecycle.yml
 - group: operate
-  title: ''
+  title: AI/ML API Status
   type: StatusPage
   url: https://status.aimlapi.com/
 - group: operate
@@ -537,23 +541,23 @@ common:
   type: LLMsTxt
   url: llms/aimlapi-llms.txt
 - group: operate
-  title: ''
+  title: AI/ML API Help Center
   type: Support
   url: https://help.aimlapi.com/
 - group: start
-  title: ''
+  title: AI/ML API Quickstart
   type: GettingStarted
   url: https://docs.aimlapi.com/quickstart/simple-model
 - group: docs
-  title: ''
+  title: AI/ML API Reference
   type: APIReference
   url: https://api.aimlapi.com/docs
 - group: other
-  title: ''
+  title: AI/ML API Playground
   type: Playground
   url: https://aimlapi.com/app
 - group: operate
-  title: ''
+  title: AI/ML API Discord
   type: Discord
   url: https://discord.gg/vayNtU9ThM
 - group: commercial
@@ -577,11 +581,11 @@ common:
   type: DataLicense
   url: data-license/aimlapi-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aimlapi/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/aimlapi/openclaw-plugin
 created: '2025-01-07'
@@ -720,7 +724,7 @@ plans:
 - name: AIMLAPI Plans Pricing
   plan_count: 8
   slug: aimlapi-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: AIMLAPI Rate Limits
@@ -751,14 +755,14 @@ rules:
   slug: aimlapi-spectral-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 63.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 1.38
       facet: regulatory
       mean: 17.9
-      score: 26.4
+      score: 27.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -766,9 +770,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.67
+    base: 62.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.23
+    uncapped: 63.49
   coverage:
     artifact_dirs: 43
     catalog_earned: 80.0
@@ -776,15 +780,15 @@ score:
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 80.9
     contract_governance: 45.5
-    contract_quality: 53.4
+    contract_quality: 54.0
     developer_ergonomics: 62.2
     discoverability: 75.0
     operational_transparency: 59.5
-  previous_composite: 63.5
+  previous_composite: 63.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -800,9 +804,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

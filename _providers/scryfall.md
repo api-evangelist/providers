@@ -17,7 +17,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-12-12'
+  score: 25.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -97,7 +101,7 @@ apis:
   description: All card symbols and their semantics.
   name: Scryfall Symbology API
   slug: scryfall-symbology-api
-artifact_total: 82
+artifact_total: 83
 collections:
 - collection_type: open
   name: Scryfall Bulk Data API
@@ -121,6 +125,11 @@ collections:
   name: Scryfall Symbology API
   slug: open-scryfall-symbology-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/scryfall/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/scryfall/agentic-access/scryfall-agentic-access.yml
   title: ''
@@ -202,7 +211,7 @@ common:
   type: Releases
   url: https://github.com/scryfall/api-types/releases
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/scryfall/api-types/blob/main/LICENSE
 - group: build
@@ -281,75 +290,75 @@ common:
   type: GitHubOrganization
   url: https://github.com/scryfall
 - group: build
-  title: ''
+  title: scryfall/api-types
   type: GitHubRepository
   url: https://github.com/scryfall/api-types
 - group: build
-  title: ''
+  title: scryfall/google-sheets
   type: GitHubRepository
   url: https://github.com/scryfall/google-sheets
 - group: build
-  title: ''
+  title: scryfall/manamoji-slack
   type: GitHubRepository
   url: https://github.com/scryfall/manamoji-slack
 - group: build
-  title: ''
+  title: scryfall/manamoji-discord
   type: GitHubRepository
   url: https://github.com/scryfall/manamoji-discord
 - group: build
-  title: ''
+  title: scryfall/thopter
   type: GitHubRepository
   url: https://github.com/scryfall/thopter
 - group: build
-  title: ''
+  title: scryfall/servo
   type: GitHubRepository
   url: https://github.com/scryfall/servo
 - group: build
-  title: ''
+  title: scryfall/scion
   type: GitHubRepository
   url: https://github.com/scryfall/scion
 - group: build
-  title: ''
+  title: scryfall/gatherer-bugs
   type: GitHubRepository
   url: https://github.com/scryfall/gatherer-bugs
 - group: build
-  title: ''
+  title: scryfall/art-game
   type: GitHubRepository
   url: https://github.com/scryfall/art-game
 - group: build
-  title: ''
+  title: scryfall-client (JavaScript)
   type: SDKs
   url: https://github.com/crookedneighbor/scryfall-client
 - group: build
-  title: ''
+  title: scryfall-sdk (TypeScript)
   type: SDKs
   url: https://www.npmjs.com/package/scryfall-sdk
 - group: build
-  title: ''
+  title: scrython (Python)
   type: SDKs
   url: https://github.com/NandaScott/Scrython
 - group: build
-  title: ''
+  title: scryfall (Rust)
   type: SDKs
   url: https://docs.rs/scryfall
 - group: build
-  title: ''
+  title: cryppadotta/scryfall-mcp
   type: Tools
   url: https://github.com/cryppadotta/scryfall-mcp
 - group: build
-  title: ''
+  title: bmurdock/scryfall-mcp
   type: Tools
   url: https://github.com/bmurdock/scryfall-mcp
 - group: build
-  title: ''
+  title: andershaig/mcp-scryfall
   type: Tools
   url: https://github.com/andershaig/mcp-scryfall
 - group: build
-  title: ''
+  title: JoeMoCode/Scryfall-MCP
   type: Tools
   url: https://github.com/joemocode/scryfall-mcp
 - group: build
-  title: ''
+  title: artillect/mtg-mcp-servers
   type: Tools
   url: https://github.com/artillect/mtg-mcp-servers
 - group: commercial
@@ -544,7 +553,7 @@ overview: 'Scryfall publishes 1 API contract, indexed on the [APIs.io](https://a
   The Scryfall catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Scryfall''s developer surface includes signup flow, documentation, API reference, getting-started guide, engineering blog, changelog, support, and 53 more developer resources.'
+  Scryfall''s developer surface includes signup flow, documentation, API reference, getting-started guide, engineering blog, changelog, support, and 54 more developer resources.'
 plans:
 - name: Scryfall Plans Pricing
   plan_count: 2
@@ -579,17 +588,17 @@ rules:
   slug: scryfall-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.81
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: base
-      contribution: -3.13
+      contribution: -3.17
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -599,28 +608,28 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.35
+    base: 56.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.07
+    uncapped: 55.62
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 38
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 0.5
   facets:
     access_clarity: 53.2
     contract_governance: 41.7
     contract_quality: 61.6
-    developer_ergonomics: 64.0
+    developer_ergonomics: 65.7
     discoverability: 78.6
     operational_transparency: 35.7
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 50.3
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -630,14 +639,15 @@ score:
       marker_coverage: 0.0
       total: 7
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -652,6 +662,10 @@ security:
   name: Scryfall Vulnerability Disclosure
   slug: scryfall-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: scryfall-search-and-fetch
+  slug: scryfall-search-and-fetch
 slug: scryfall
 solutions:
 - description: Powering thousands of fan-built deck builders, collection trackers, and tools.

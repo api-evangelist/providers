@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 77.2
-  scored_at: '2026-12-12'
+  score: 78.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -96,7 +100,7 @@ common:
   url: overlays/agilis-dating-presentation-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/agilis-dating/capabilities/agilis-dating-capability-edges.yml
-  title: ''
+  title: Agilis Business Capability Map
   type: CapabilityMap
   url: capabilities/agilis-dating-capability-edges.yml
 - group: operate
@@ -289,32 +293,32 @@ common:
   url: security/agilis-dating-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/agilis-dating/terms/agilis-dating-usage-terms.yml
-  title: ''
+  title: provider-authored, verbatim from https://www.agilis.dating/usage-terms.yml
   type: UsageTerms
   url: terms/agilis-dating-usage-terms.yml
 - group: other
   href: https://artifacts.apis.io/agilis-dating/terms/agilis-dating-data-processing.yml
-  title: ''
+  title: provider-authored, verbatim from https://www.agilis.dating/data-processing.yml
   type: DataProcessing
   url: terms/agilis-dating-data-processing.yml
 - group: other
   href: https://artifacts.apis.io/agilis-dating/terms/agilis-dating-eligibility.yml
-  title: ''
+  title: provider-authored, verbatim from https://www.agilis.dating/eligibility.yml
   type: Eligibility
   url: terms/agilis-dating-eligibility.yml
 - group: docs
   href: https://artifacts.apis.io/agilis-dating/terms/agilis-dating-ai-preferences.yml
-  title: ''
+  title: provider-authored, verbatim from https://www.agilis.dating/ai-preferences.yml
   type: AIPreferences
   url: terms/agilis-dating-ai-preferences.yml
 - group: commercial
   href: https://artifacts.apis.io/agilis-dating/terms/agilis-dating-data-license.yml
-  title: ''
+  title: provider-authored, verbatim from https://www.agilis.dating/data-license.yml
   type: DataLicense
   url: terms/agilis-dating-data-license.yml
 - group: operate
   href: https://artifacts.apis.io/agilis-dating/terms/agilis-dating-sla.yml
-  title: ''
+  title: provider-authored, verbatim from https://www.agilis.dating/sla.yml
   type: SLA
   url: terms/agilis-dating-sla.yml
 - group: company
@@ -455,7 +459,7 @@ plans:
 - name: Agilis Provider Plans
   plan_count: 3
   slug: agilis-dating-provider-plans
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Agilis Provider Rate Limits
@@ -490,14 +494,14 @@ rules:
   slug: agilis-dating-rules
 score:
   band: exemplar
-  composite: 80.5
+  composite: 81.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.57
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 38.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -507,15 +511,15 @@ score:
       weight: 0.1
     base: 78.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.54
+    uncapped: 81.08
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 82.6
     catalog_earned_first_party: 12.0
     catalog_gap: 32.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.6
   facets:
     access_clarity: 89.4
     contract_governance: 22.0
@@ -537,7 +541,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 76.4
+  previous_composite: 80.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -553,9 +557,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

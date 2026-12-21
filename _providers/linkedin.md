@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 2
@@ -1482,7 +1486,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/linkedin/capabilities/linkedin-capability-edges.yml
-  title: ''
+  title: LinkedIn Business Capability Map
   type: CapabilityMap
   url: capabilities/linkedin-capability-edges.yml
 - group: start
@@ -1766,77 +1770,77 @@ common:
   url: scopes/linkedin-scopes.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-create-organization-share-workflow.yml
-  title: ''
+  title: LinkedIn Create an Organization Share
   type: Arazzo
   url: arazzo/linkedin-create-organization-share-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-delete-organization-post-workflow.yml
-  title: ''
+  title: LinkedIn Delete an Organization Post
   type: Arazzo
   url: arazzo/linkedin-delete-organization-post-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-export-post-engagement-workflow.yml
-  title: ''
+  title: LinkedIn Export Post Engagement
   type: Arazzo
   url: arazzo/linkedin-export-post-engagement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-find-org-and-people-workflow.yml
-  title: ''
+  title: LinkedIn Find Organization and People
   type: Arazzo
   url: arazzo/linkedin-find-org-and-people-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-org-access-and-brands-workflow.yml
-  title: ''
+  title: LinkedIn Organization Access and Brands
   type: Arazzo
   url: arazzo/linkedin-org-access-and-brands-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-organization-follower-analytics-workflow.yml
-  title: ''
+  title: LinkedIn Organization Follower Analytics
   type: Arazzo
   url: arazzo/linkedin-organization-follower-analytics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-organization-profile-overview-workflow.yml
-  title: ''
+  title: LinkedIn Organization Profile Overview
   type: Arazzo
   url: arazzo/linkedin-organization-profile-overview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-organization-share-analytics-workflow.yml
-  title: ''
+  title: LinkedIn Organization Share Analytics
   type: Arazzo
   url: arazzo/linkedin-organization-share-analytics-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-publish-and-verify-post-workflow.yml
-  title: ''
+  title: LinkedIn Publish and Verify a Post
   type: Arazzo
   url: arazzo/linkedin-publish-and-verify-post-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-pull-social-action-notifications-workflow.yml
-  title: ''
+  title: LinkedIn Pull Social Action Notifications
   type: Arazzo
   url: arazzo/linkedin-pull-social-action-notifications-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-subscribe-social-action-notifications-workflow.yml
-  title: ''
+  title: LinkedIn Subscribe to Social Action Notifications
   type: Arazzo
   url: arazzo/linkedin-subscribe-social-action-notifications-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-update-organization-post-workflow.yml
-  title: ''
+  title: LinkedIn Update an Organization Post
   type: Arazzo
   url: arazzo/linkedin-update-organization-post-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-upload-document-and-create-post-workflow.yml
-  title: ''
+  title: LinkedIn Upload a Document and Create a Post
   type: Arazzo
   url: arazzo/linkedin-upload-document-and-create-post-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-upload-image-and-create-post-workflow.yml
-  title: ''
+  title: LinkedIn Upload an Image and Create a Post
   type: Arazzo
   url: arazzo/linkedin-upload-image-and-create-post-workflow.yml
 - group: design
   href: https://artifacts.apis.io/linkedin/arazzo/linkedin-upload-video-and-verify-workflow.yml
-  title: ''
+  title: LinkedIn Upload a Video and Verify the Asset
   type: Arazzo
   url: arazzo/linkedin-upload-video-and-verify-workflow.yml
 - group: auth
@@ -4403,14 +4407,14 @@ scopes:
   summary_line: 7 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 77.9
+  composite: 78.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -4420,7 +4424,7 @@ score:
       weight: 0.1
     base: 71.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.85
+    uncapped: 77.97
   coverage:
     artifact_dirs: 55
     catalog_earned: 75.0
@@ -4428,7 +4432,7 @@ score:
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.1
   facets:
     access_clarity: 66.0
     contract_governance: 45.5
@@ -4442,7 +4446,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 78.3
+  previous_composite: 77.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4462,9 +4466,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -92,7 +96,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/heylegwork-com/capabilities/heylegwork-com-capability-edges.yml
-  title: ''
+  title: Octopus Business Capability Map
   type: CapabilityMap
   url: capabilities/heylegwork-com-capability-edges.yml
 - group: agent
@@ -183,7 +187,7 @@ overview: 'Octopus publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Octopus'' developer surface includes authentication and 14 more developer resources.'
-random_paper: 25
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -203,10 +207,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.69
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 10.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -216,7 +220,7 @@ score:
       weight: 0.1
     base: 27.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.56
+    uncapped: 25.64
   coverage:
     artifact_dirs: 19
     catalog_earned: 45.8
@@ -247,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

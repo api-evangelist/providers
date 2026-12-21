@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 10
 apis:
 - description: 'The Angular Core API provides the fundamental building blocks of the Angular framework including components, directives, pipes, dependency injection, Signals for reactive state management, standalone '
@@ -107,55 +111,55 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/angularframework
 - group: docs
-  title: ''
+  title: Angular Documentation
   type: Documentation
   url: https://angular.dev/
 - group: build
-  title: ''
+  title: Angular GitHub Repository
   type: GitHub
   url: https://github.com/angular/angular
 - group: build
-  title: ''
+  title: Angular GitHub Organization
   type: GitHubOrganization
   url: https://github.com/angular
 - group: company
-  title: ''
+  title: Angular Blog
   type: Blog
   url: https://blog.angular.dev/
 - group: operate
-  title: ''
+  title: Angular Roadmap
   type: RoadMap
   url: https://angular.dev/roadmap
 - group: start
-  title: ''
+  title: Angular Core on npm
   type: PackageRegistry
   url: https://www.npmjs.com/package/@angular/core
 - group: commercial
-  title: ''
+  title: MIT License
   type: License
   url: https://github.com/angular/angular/blob/main/LICENSE
 - group: other
-  title: ''
+  title: Contributing Guide
   type: Contributing
   url: https://github.com/angular/angular/blob/main/CONTRIBUTING.md
 - group: operate
-  title: ''
+  title: Stack Overflow Angular Tag
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/angular
 - group: operate
-  title: ''
+  title: Angular Discord
   type: Discord
   url: https://discord.gg/angular
 - group: other
-  title: ''
+  title: Angular on Twitter
   type: X
   url: https://twitter.com/angular
 - group: learn
-  title: ''
+  title: Angular YouTube Channel
   type: YouTube
   url: https://www.youtube.com/angular
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/angular/skills
 - group: commercial
@@ -192,25 +196,25 @@ plans:
 - name: Angular Plans Pricing
   plan_count: 3
   slug: angular-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Angular Rate Limits
   slug: angular-rate-limits
 score:
   band: emerging
-  composite: 13.6
+  composite: 13.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.1
       weight: 0.15
     base: 15.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.6
+    uncapped: 13.76
   coverage:
     artifact_dirs: 12
     catalog_earned: 43.0
@@ -218,7 +222,7 @@ score:
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
@@ -226,16 +230,16 @@ score:
     developer_ergonomics: 22.6
     discoverability: 66.1
     operational_transparency: 16.7
-  previous_composite: 13.7
+  previous_composite: 13.6
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

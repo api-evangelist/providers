@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-12-12'
+  score: 26.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 129
   human_in_the_loop: 7
@@ -1913,7 +1917,7 @@ common:
   url: vendor-facets/fastly-vendor-facets.yml
 - group: other
   href: https://artifacts.apis.io/fastly/capabilities/fastly-capability-edges.yml
-  title: ''
+  title: Fastly Business Capability Map
   type: CapabilityMap
   url: capabilities/fastly-capability-edges.yml
 - group: agent
@@ -1942,97 +1946,97 @@ common:
   url: https://www.postman.com/kinlaneapi/fastly/overview
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-add-cache-settings-workflow.yml
-  title: ''
+  title: Fastly Add Cache Settings
   type: Arazzo
   url: arazzo/fastly-add-cache-settings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-add-condition-and-cache-settings-workflow.yml
-  title: ''
+  title: Fastly Add Condition and Cache Settings
   type: Arazzo
   url: arazzo/fastly-add-condition-and-cache-settings-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-add-domain-to-service-workflow.yml
-  title: ''
+  title: Fastly Add a Domain to a Service
   type: Arazzo
   url: arazzo/fastly-add-domain-to-service-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-add-header-rule-workflow.yml
-  title: ''
+  title: Fastly Add a Header Rule
   type: Arazzo
   url: arazzo/fastly-add-header-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-add-vcl-snippet-workflow.yml
-  title: ''
+  title: Fastly Add a VCL Snippet
   type: Arazzo
   url: arazzo/fastly-add-vcl-snippet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-bulk-purge-surrogate-keys-workflow.yml
-  title: ''
+  title: Fastly Bulk Purge Surrogate Keys
   type: Arazzo
   url: arazzo/fastly-bulk-purge-surrogate-keys-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-bulk-update-acl-entries-workflow.yml
-  title: ''
+  title: Fastly Bulk Update ACL Entries
   type: Arazzo
   url: arazzo/fastly-bulk-update-acl-entries-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-bulk-update-dictionary-items-workflow.yml
-  title: ''
+  title: Fastly Bulk Update Dictionary Items
   type: Arazzo
   url: arazzo/fastly-bulk-update-dictionary-items-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-clone-version-update-backend-activate-workflow.yml
-  title: ''
+  title: Fastly Clone, Update Backend, and Activate
   type: Arazzo
   url: arazzo/fastly-clone-version-update-backend-activate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-create-acl-and-add-entry-workflow.yml
-  title: ''
+  title: Fastly Create ACL and Add Entry
   type: Arazzo
   url: arazzo/fastly-create-acl-and-add-entry-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-create-dictionary-and-add-item-workflow.yml
-  title: ''
+  title: Fastly Create Dictionary and Add Item
   type: Arazzo
   url: arazzo/fastly-create-dictionary-and-add-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-find-service-and-clone-active-version-workflow.yml
-  title: ''
+  title: Fastly Find Service and Clone Active Version
   type: Arazzo
   url: arazzo/fastly-find-service-and-clone-active-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-provision-service-workflow.yml
-  title: ''
+  title: Fastly Provision a Service
   type: Arazzo
   url: arazzo/fastly-provision-service-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-provision-tls-activation-workflow.yml
-  title: ''
+  title: Fastly Provision TLS Activation
   type: Arazzo
   url: arazzo/fastly-provision-tls-activation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-purge-by-surrogate-key-workflow.yml
-  title: ''
+  title: Fastly Purge by Surrogate Key
   type: Arazzo
   url: arazzo/fastly-purge-by-surrogate-key-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-purge-url-or-all-workflow.yml
-  title: ''
+  title: Fastly Purge URL or Purge All
   type: Arazzo
   url: arazzo/fastly-purge-url-or-all-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-upload-custom-vcl-workflow.yml
-  title: ''
+  title: Fastly Upload Custom VCL
   type: Arazzo
   url: arazzo/fastly-upload-custom-vcl-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-upload-tls-key-and-certificate-workflow.yml
-  title: ''
+  title: Fastly Upload TLS Key and Certificate
   type: Arazzo
   url: arazzo/fastly-upload-tls-key-and-certificate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/fastly/arazzo/fastly-verify-domain-dns-workflow.yml
-  title: ''
+  title: Fastly Verify Domain DNS
   type: Arazzo
   url: arazzo/fastly-verify-domain-dns-workflow.yml
 - group: company
@@ -2167,6 +2171,14 @@ common:
   title: ''
   type: Tools
   url: https://github.com/fastly/vscode-fastly-vcl
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/fastly/WordPress-Plugin
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/fastly/fastly-magento2
 - group: design
   href: https://artifacts.apis.io/fastly/json-ld/fastly-context.jsonld
   title: ''
@@ -2657,7 +2669,7 @@ overview: 'Fastly publishes 22 API contracts, indexed on the [APIs.io](https://a
   The Fastly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Fastly''s developer surface includes changelog, getting-started guide, authentication, API reference, documentation, pricing, engineering blog, and 91 more developer resources.'
+  Fastly''s developer surface includes changelog, getting-started guide, authentication, API reference, documentation, pricing, engineering blog, and 93 more developer resources.'
 plans:
 - name: Fastly Plans Pricing
   plan_count: 20
@@ -2665,7 +2677,7 @@ plans:
 - name: Fastly Price Estimates
   plan_count: 0
   slug: fastly-price-estimates
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Fastly Rate Limits
@@ -2708,14 +2720,14 @@ rules:
   slug: fastly-rules
 score:
   band: exemplar
-  composite: 75.1
+  composite: 75.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 2.09
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 29.0
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -2725,7 +2737,7 @@ score:
       weight: 0.1
     base: 70.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.14
+    uncapped: 75.39
   coverage:
     artifact_dirs: 50
     catalog_earned: 74.4
@@ -2733,7 +2745,7 @@ score:
     catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.1
+  delta: 0.3
   facets:
     access_clarity: 89.4
     contract_governance: 45.5
@@ -2752,7 +2764,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.0
+  previous_composite: 75.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2772,10 +2784,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 29.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

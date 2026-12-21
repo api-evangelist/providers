@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.5
-  scored_at: '2026-12-12'
+  score: 44.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -831,7 +835,7 @@ common:
   url: https://goldrush.dev/chains/
 - group: other
   href: https://artifacts.apis.io/covalent/capabilities/covalent-capability-edges.yml
-  title: ''
+  title: Covalent Business Capability Map
   type: CapabilityMap
   url: capabilities/covalent-capability-edges.yml
 - group: build
@@ -866,123 +870,123 @@ common:
   type: GitHub
   url: https://github.com/covalenthq
 - group: company
-  title: ''
+  title: Covalent Homepage
   type: Website
   url: https://www.covalenthq.com
 - group: company
-  title: ''
+  title: GoldRush Homepage
   type: Website
   url: https://goldrush.dev
 - group: start
-  title: ''
+  title: GoldRush Documentation
   type: Portal
   url: https://goldrush.dev/docs/
 - group: docs
-  title: ''
+  title: Foundational API Reference
   type: Documentation
   url: https://goldrush.dev/docs/api-reference/foundational-api/
 - group: docs
-  title: ''
+  title: Streaming API Reference
   type: Documentation
   url: https://goldrush.dev/docs/api-reference/streaming-api/
 - group: docs
-  title: ''
+  title: Pipeline API Reference
   type: Documentation
   url: https://goldrush.dev/docs/api-reference/pipeline-api/
 - group: docs
-  title: ''
+  title: Hyperliquid API Reference
   type: Documentation
   url: https://goldrush.dev/docs/api-reference/hyperliquid/
 - group: operate
-  title: ''
+  title: GoldRush Changelog
   type: ChangeLog
   url: https://goldrush.dev/docs/changelog
 - group: company
-  title: ''
+  title: GoldRush Blog
   type: Blog
   url: https://goldrush.dev/blog/
 - group: operate
-  title: ''
+  title: GoldRush Status
   type: StatusPage
   url: https://status.goldrush.dev
 - group: commercial
-  title: ''
+  title: GoldRush Pricing
   type: Pricing
   url: https://goldrush.dev/pricing/
 - group: start
-  title: ''
+  title: GoldRush Platform Dashboard
   type: Login
   url: https://goldrush.dev/platform/
 - group: operate
-  title: ''
+  title: GoldRush Support
   type: Support
   url: https://goldrush.dev/support/
 - group: docs
-  title: ''
+  title: Supported Chains
   type: Documentation
   url: https://goldrush.dev/chains/
 - group: docs
-  title: ''
+  title: GoldRush Guides
   type: Documentation
   url: https://goldrush.dev/guides/
 - group: other
-  title: ''
+  title: GoldRush Case Studies
   type: CaseStudies
   url: https://goldrush.dev/case-studies/
 - group: docs
-  title: ''
+  title: GoldRush for AI Agents
   type: Documentation
   url: https://goldrush.dev/agents/
 - group: build
-  title: ''
+  title: GoldRush JavaScript/TypeScript Client SDK
   type: SDKs
   url: https://www.npmjs.com/package/@covalenthq/client-sdk
 - group: build
-  title: ''
+  title: GoldRush Go SDK
   type: SDKs
   url: https://github.com/covalenthq/covalent-api-sdk-go
 - group: build
-  title: ''
+  title: GoldRush MCP Server (archived; superseded by CLI native MCP)
   type: SDKs
   url: https://github.com/covalenthq/goldrush-mcp-server
 - group: build
-  title: ''
+  title: GoldRush Agent Skills
   type: SDKs
   url: https://github.com/covalenthq/goldrush-agent-skills
 - group: build
-  title: ''
+  title: GoldRush CLI
   type: CLI
   url: https://www.npmjs.com/package/@covalenthq/goldrush-cli
 - group: build
-  title: ''
+  title: GoldRush Kit (React components, archived)
   type: SDKs
   url: https://github.com/covalenthq/goldrush-kit
 - group: build
-  title: ''
+  title: Covalent AI Agent SDK (Zero-Employee Enterprise, archived)
   type: SDKs
   url: https://github.com/covalenthq/ai-agent-sdk
 - group: build
-  title: ''
+  title: GoldRush Enhanced Spam Lists (ERC20 and NFT)
   type: Tools
   url: https://github.com/covalenthq/goldrush-enhanced-spam-lists
 - group: build
-  title: ''
+  title: Refiner — block specimen processing framework
   type: Tools
   url: https://github.com/covalenthq/refiner
 - group: build
-  title: ''
+  title: bsp-agent — block specimen producer
   type: Tools
   url: https://github.com/covalenthq/bsp-agent
 - group: build
-  title: ''
+  title: bsp-geth — go-ethereum modified for block specimens
   type: Tools
   url: https://github.com/covalenthq/bsp-geth
 - group: auth
-  title: ''
+  title: Authentication — Bearer Token
   type: Authentication
   url: https://goldrush.dev/docs/api-reference/foundational-api/authentication
 - group: operate
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: https://goldrush.dev/docs/api-reference/foundational-api/rate-limits
 - group: commercial
@@ -1001,24 +1005,24 @@ common:
   type: FinOps
   url: finops/covalent-finops.yml
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://goldrush.dev/pricing/
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: ''
 - group: docs
-  title: ''
+  title: Supported Chains
   type: Documentation
   url: ''
 - group: design
   href: https://artifacts.apis.io/covalent/vocabulary/covalent-vocabulary.json
-  title: ''
+  title: GoldRush API Vocabulary
   type: Vocabulary
   url: vocabulary/covalent-vocabulary.json
 - group: auth
-  title: ''
+  title: Compliance
   type: Compliance
   url: ''
 description: Covalent provides multi-chain blockchain data infrastructure, published as the GoldRush APIs. Its API covers token balances, transactions, transfers, ABIs, NFTs, DeFi positions and cross-chain queries across supported networks, including Bitcoin and Hyperliquid.
@@ -1129,14 +1133,14 @@ rules:
   slug: covalent-rules
 score:
   band: exemplar
-  composite: 67.9
+  composite: 68.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1146,7 +1150,7 @@ score:
       weight: 0.1
     base: 67.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.87
+    uncapped: 68.0
   coverage:
     artifact_dirs: 44
     catalog_earned: 77.8
@@ -1154,7 +1158,7 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.4
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
@@ -1168,7 +1172,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.5
+  previous_composite: 67.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1184,10 +1188,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

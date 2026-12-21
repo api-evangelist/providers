@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-12-12'
+  score: 26.7
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://dibri.ai/api/v1
@@ -60,7 +64,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/dibri-ai/capabilities/dibri-ai-capability-edges.yml
-  title: ''
+  title: Dibri Business Capability Map
   type: CapabilityMap
   url: capabilities/dibri-ai-capability-edges.yml
 - group: operate
@@ -270,7 +274,7 @@ plans:
 - name: Dibri Plans Pricing
   plan_count: 5
   slug: dibri-ai-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: Dibri Rate Limits
@@ -294,14 +298,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     base: 45.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.13
+    uncapped: 46.14
   coverage:
     artifact_dirs: 36
     catalog_earned: 78.2
@@ -309,7 +313,7 @@ score:
     catalog_gap: 36.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -323,7 +327,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.4
+  previous_composite: 46.1
   provenance:
     conformance: derived
     contracts:
@@ -338,9 +342,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

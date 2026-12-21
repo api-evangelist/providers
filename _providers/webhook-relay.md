@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-12-12'
+  score: 42.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for managing tunnels, webhooks, tokens, and functions.
@@ -354,15 +358,15 @@ common:
   type: DataLicense
   url: data-license/webhook-relay-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/webhookrelay/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/webhookrelay/hermes-webhookrelay
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/webhookrelay/agent-server-harness
 created: '2026-10-13'
@@ -371,7 +375,7 @@ finops:
 - has_sources: true
   method: derived
   name: Webhook Relay Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: webhook-relay-finops
   template: false
@@ -395,7 +399,7 @@ plans:
 - name: Webhook Relay Price Estimates
   plan_count: 0
   slug: webhook-relay-price-estimates
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Webhook Relay Rate Limits
@@ -415,14 +419,14 @@ rules:
   slug: webhook-relay-rules
 score:
   band: strong
-  composite: 57.7
+  composite: 57.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.38
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 24.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -430,9 +434,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.04
+    base: 57.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.74
+    uncapped: 57.81
   coverage:
     artifact_dirs: 33
     catalog_earned: 65.8
@@ -440,15 +444,15 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 45.3
+    contract_quality: 45.7
     developer_ergonomics: 48.1
     discoverability: 83.9
     operational_transparency: 69.0
-  previous_composite: 58.1
+  previous_composite: 57.7
   provenance:
     conformance: first-party
     contracts:
@@ -462,9 +466,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -478,7 +482,7 @@ security:
 - kind: domain-security
   name: Webhook Relay Domain Security
   slug: webhook-relay-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: webhook-relay
 tags:
 - Company

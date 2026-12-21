@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-12-12'
+  score: 38.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 2
@@ -402,7 +406,7 @@ apis:
     question: How do I delete a task set from a service?
   phrasing_ops: 4
   slug: amazon-ecs-task-set-api
-artifact_total: 285
+artifact_total: 291
 collections:
 - collection_type: postman
   name: Amazon ECS Amazon Elastic Container Service (ECS) Capacity Providers API
@@ -627,7 +631,7 @@ common:
   url: https://aws.amazon.com/ecs/
 - group: other
   href: https://artifacts.apis.io/amazon-ecs/capabilities/amazon-ecs-capability-edges.yml
-  title: ''
+  title: Amazon ECS Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-ecs-capability-edges.yml
 - group: operate
@@ -647,7 +651,7 @@ common:
   type: ContributionGuide
   url: https://github.com/aws/amazon-ecs-service-connect-agent/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/aws/amazon-ecs-service-connect-agent/blob/main/LICENSE
 - group: build
@@ -691,6 +695,10 @@ common:
   title: ''
   type: FAQ
   url: https://aws.amazon.com/ecs/faqs/
+- group: other
+  title: ''
+  type: Features
+  url: https://aws.amazon.com/ecs/features/
 - group: start
   title: ''
   type: GettingStarted
@@ -767,6 +775,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-ecs/terms/amazon-ecs-terms-of-service.yml
   title: ''
@@ -949,6 +961,19 @@ finops:
   slug: amazon-ecs-finops
   template: false
 image: /assets/icons/amazon-ecs.png
+integrations:
+- description: Serverless compute engine for running containers without managing underlying EC2 instances.
+  name: AWS Fargate
+- description: Private container registry for storing, managing, and deploying Docker container images.
+  name: Amazon ECR
+- description: Infrastructure as code for provisioning and managing ECS clusters, services, and task definitions.
+  name: AWS CloudFormation
+- description: Distribute traffic across containers with Application Load Balancer and Network Load Balancer integration.
+  name: Elastic Load Balancing
+- description: Monitor container metrics, logs, and alarms with CloudWatch and Container Insights.
+  name: Amazon CloudWatch
+- description: Fine-grained access control for ECS tasks and services using IAM roles and policies.
+  name: AWS IAM
 json_schemas:
 - name: Attachment
   property_count: 4
@@ -1487,12 +1512,12 @@ overview: 'Amazon ECS is listed with 18 APIs on the [APIs.io](https://apis.io/) 
   The Amazon ECS catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon ECS''s developer surface includes CLI, support, signup flow, API reference, authentication, documentation, pricing, and 63 more developer resources.'
+  Amazon ECS''s developer surface includes CLI, support, signup flow, API reference, authentication, documentation, pricing, and 65 more developer resources.'
 plans:
 - name: Amazon ECS Plans Pricing
   plan_count: 4
   slug: amazon-ecs-plans-pricing
-random_paper: 26
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Amazon ECS Rate Limits
@@ -1535,14 +1560,14 @@ rules:
   slug: amazon-ecs-spectral-rules
 score:
   band: exemplar
-  composite: 78.4
+  composite: 75.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: base
       contribution: -0.8
@@ -1550,14 +1575,14 @@ score:
       score: 65.0
       weight: 0.1
     - against: peer mean
-      contribution: 3.18
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 11.1
       weight: 0.1
     base: 72.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.38
+    uncapped: 75.64
   coverage:
     artifact_dirs: 46
     catalog_earned: 75.0
@@ -1565,7 +1590,7 @@ score:
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -2.8
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -1581,7 +1606,7 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 78.2
+  previous_composite: 78.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1597,13 +1622,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/amazon-ecs/amazon-ecs-2026-06-20T171639.png
 security:
 - kind: authentication

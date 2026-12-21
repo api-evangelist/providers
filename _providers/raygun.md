@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
@@ -393,7 +397,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/raygun/capabilities/raygun-capability-edges.yml
-  title: ''
+  title: Raygun Business Capability Map
   type: CapabilityMap
   url: capabilities/raygun-capability-edges.yml
 - group: company
@@ -426,37 +430,37 @@ common:
   url: https://www.postman.com/kinlaneapi/raygun/overview
 - group: design
   href: https://artifacts.apis.io/raygun/arazzo/raygun-create-and-verify-deployment-workflow.yml
-  title: ''
+  title: Raygun Create and Verify Deployment
   type: Arazzo
   url: arazzo/raygun-create-and-verify-deployment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/raygun/arazzo/raygun-inspect-application-page-workflow.yml
-  title: ''
+  title: Raygun Inspect Application Page
   type: Arazzo
   url: arazzo/raygun-inspect-application-page-workflow.yml
 - group: design
   href: https://artifacts.apis.io/raygun/arazzo/raygun-inspect-latest-deployment-errors-workflow.yml
-  title: ''
+  title: Raygun Inspect Latest Deployment Errors
   type: Arazzo
   url: arazzo/raygun-inspect-latest-deployment-errors-workflow.yml
 - group: design
   href: https://artifacts.apis.io/raygun/arazzo/raygun-lookup-customer-workflow.yml
-  title: ''
+  title: Raygun Look Up Affected Customer
   type: Arazzo
   url: arazzo/raygun-lookup-customer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/raygun/arazzo/raygun-publish-source-map-workflow.yml
-  title: ''
+  title: Raygun Publish and Verify Source Map
   type: Arazzo
   url: arazzo/raygun-publish-source-map-workflow.yml
 - group: design
   href: https://artifacts.apis.io/raygun/arazzo/raygun-resolve-error-group-workflow.yml
-  title: ''
+  title: Raygun Resolve Error Group
   type: Arazzo
   url: arazzo/raygun-resolve-error-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/raygun/arazzo/raygun-triage-error-group-comment-workflow.yml
-  title: ''
+  title: Raygun Triage Error Group and Add Comment
   type: Arazzo
   url: arazzo/raygun-triage-error-group-comment-workflow.yml
 - group: start
@@ -468,23 +472,23 @@ common:
   type: Documentation
   url: https://raygun.com/documentation/
 - group: docs
-  title: ''
+  title: Public API Guide
   type: Documentation
   url: https://raygun.com/documentation/product-guides/public-api/
 - group: docs
-  title: ''
+  title: API Specifications (Swagger)
   type: Documentation
   url: https://api.raygun.io/v3/swagger/index.html
 - group: docs
-  title: ''
+  title: Raygun OpenAPI 3.0 Spec
   type: OpenAPI
   url: https://api.raygun.io/v3/raygun-openapi-spec.json
 - group: docs
-  title: ''
+  title: Crash Reporting Ingestion API
   type: Documentation
   url: https://raygun.com/documentation/product-guides/crash-reporting/api/
 - group: docs
-  title: ''
+  title: RUM Pulse API
   type: Documentation
   url: https://raygun.com/documentation/product-guides/real-user-monitoring/api/
 - group: operate
@@ -532,59 +536,59 @@ common:
   type: GitHubOrganization
   url: https://github.com/MindscapeHQ
 - group: build
-  title: ''
+  title: raygun4js (JavaScript)
   type: SDKs
   url: https://github.com/MindscapeHQ/raygun4js
 - group: build
-  title: ''
+  title: raygun4net (.NET)
   type: SDKs
   url: https://github.com/MindscapeHQ/raygun4net
 - group: build
-  title: ''
+  title: raygun4node (Node.js / TypeScript)
   type: SDKs
   url: https://github.com/MindscapeHQ/raygun4node
 - group: build
-  title: ''
+  title: raygun4python
   type: SDKs
   url: https://github.com/MindscapeHQ/raygun4python
 - group: build
-  title: ''
+  title: raygun4ruby
   type: SDKs
   url: https://github.com/MindscapeHQ/raygun4ruby
 - group: build
-  title: ''
+  title: raygun4php
   type: SDKs
   url: https://github.com/MindscapeHQ/raygun4php
 - group: build
-  title: ''
+  title: raygun4android (Kotlin)
   type: SDKs
   url: https://github.com/MindscapeHQ/raygun4android
 - group: build
-  title: ''
+  title: raygun4flutter (Dart)
   type: SDKs
   url: https://github.com/MindscapeHQ/raygun4flutter
 - group: build
-  title: ''
+  title: raygun4reactnative
   type: SDKs
   url: https://github.com/MindscapeHQ/raygun4reactnative
 - group: build
-  title: ''
+  title: raygun4maui
   type: SDKs
   url: https://github.com/MindscapeHQ/raygun4maui
 - group: build
-  title: ''
+  title: raygun4blazor
   type: SDKs
   url: https://github.com/MindscapeHQ/raygun4blazor
 - group: build
-  title: ''
+  title: Raygun CLI
   type: Tools
   url: https://github.com/MindscapeHQ/raygun-cli
 - group: build
-  title: ''
+  title: raygun4node AWS Lambda
   type: Tools
   url: https://github.com/MindscapeHQ/raygun4node-aws-lambda
 - group: build
-  title: ''
+  title: ember-cli-raygun
   type: Plugin
   url: https://github.com/MindscapeHQ/ember-cli-raygun
 - group: commercial
@@ -767,7 +771,7 @@ plans:
 - name: Raygun Price Estimates
   plan_count: 0
   slug: raygun-price-estimates
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Raygun Rate Limits
@@ -798,14 +802,14 @@ rules:
   slug: raygun-rules
 score:
   band: strong
-  composite: 63.9
+  composite: 64.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -815,7 +819,7 @@ score:
       weight: 0.1
     base: 62.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.89
+    uncapped: 63.98
   coverage:
     artifact_dirs: 34
     catalog_earned: 73.0
@@ -823,7 +827,7 @@ score:
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 93.6
     contract_governance: 27.3
@@ -831,7 +835,7 @@ score:
     developer_ergonomics: 61.6
     discoverability: 57.1
     operational_transparency: 33.3
-  previous_composite: 64.2
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     contracts:
@@ -844,9 +848,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 23
 common:
@@ -60,15 +64,15 @@ common:
   type: Portal
   url: https://www.unitree.com/en
 - group: docs
-  title: ''
+  title: Unitree Developer Documentation
   type: Documentation
   url: https://support.unitree.com/home/en/developer
 - group: docs
-  title: ''
+  title: Unitree Developer Documentation (Chinese)
   type: Documentation
   url: https://support.unitree.com/home/zh/developer
 - group: docs
-  title: ''
+  title: Unitree Support Center
   type: Documentation
   url: https://support.unitree.com/home/en
 - group: build
@@ -76,195 +80,195 @@ common:
   type: GitHubOrganization
   url: https://github.com/unitreerobotics
 - group: build
-  title: ''
+  title: Unitree SDK 2 (C++)
   type: SDKs
   url: https://github.com/unitreerobotics/unitree_sdk2
 - group: build
-  title: ''
+  title: Unitree SDK 2 (Python)
   type: SDKs
   url: https://github.com/unitreerobotics/unitree_sdk2_python
 - group: build
-  title: ''
+  title: Unitree Legged SDK
   type: SDKs
   url: https://github.com/unitreerobotics/unitree_legged_sdk
 - group: build
-  title: ''
+  title: Unitree Actuator SDK
   type: SDKs
   url: https://github.com/unitreerobotics/unitree_actuator_sdk
 - group: build
-  title: ''
+  title: Z1 Robotic Arm SDK
   type: SDKs
   url: https://github.com/unitreerobotics/z1_sdk
 - group: build
-  title: ''
+  title: Unitree L2 LiDAR SDK
   type: SDKs
   url: https://github.com/unitreerobotics/unilidar_sdk2
 - group: build
-  title: ''
+  title: Unitree L1 LiDAR SDK
   type: SDKs
   url: https://github.com/unitreerobotics/unilidar_sdk
 - group: build
-  title: ''
+  title: Unitree Go1 Camera SDK
   type: SDKs
   url: https://github.com/unitreerobotics/UnitreecameraSDK
 - group: build
-  title: ''
+  title: AlienGo SDK
   type: SDKs
   url: https://github.com/unitreerobotics/aliengo_sdk
 - group: build
-  title: ''
+  title: unitree_ros — Unitree ROS messages and packages
   type: SDKs
   url: https://github.com/unitreerobotics/unitree_ros
 - group: build
-  title: ''
+  title: unitree_ros2 — Unitree ROS2 messages and packages
   type: SDKs
   url: https://github.com/unitreerobotics/unitree_ros2
 - group: build
-  title: ''
+  title: unitree_ros_to_real — bridge ROS to real robot
   type: SDKs
   url: https://github.com/unitreerobotics/unitree_ros_to_real
 - group: build
-  title: ''
+  title: unitree_ros2_to_real — bridge ROS2 to Go1
   type: SDKs
   url: https://github.com/unitreerobotics/unitree_ros2_to_real
 - group: build
-  title: ''
+  title: Unitree DDS Wrapper
   type: SDKs
   url: https://github.com/unitreerobotics/unitree_dds_wrapper
 - group: build
-  title: ''
+  title: Z1 ROS package
   type: SDKs
   url: https://github.com/unitreerobotics/z1_ros
 - group: build
-  title: ''
+  title: unitree_mujoco — MuJoCo simulation environment
   type: Tools
   url: https://github.com/unitreerobotics/unitree_mujoco
 - group: build
-  title: ''
+  title: unitree_sim_isaaclab — Isaac Lab simulation environment
   type: Tools
   url: https://github.com/unitreerobotics/unitree_sim_isaaclab
 - group: build
-  title: ''
+  title: unitree_pybullet — PyBullet simulation environment
   type: Tools
   url: https://github.com/unitreerobotics/unitree_pybullet
 - group: build
-  title: ''
+  title: unitree_rl_gym — Reinforcement learning training environment
   type: Tools
   url: https://github.com/unitreerobotics/unitree_rl_gym
 - group: build
-  title: ''
+  title: unitree_rl_lab — RL implementation on Isaac Lab
   type: Tools
   url: https://github.com/unitreerobotics/unitree_rl_lab
 - group: build
-  title: ''
+  title: unitree_rl_mjlab — RL implementation on MuJoCo
   type: Tools
   url: https://github.com/unitreerobotics/unitree_rl_mjlab
 - group: build
-  title: ''
+  title: unitree_lerobot — LeRobot imitation learning fork for G1 dual-arm
   type: Tools
   url: https://github.com/unitreerobotics/unitree_lerobot
 - group: build
-  title: ''
+  title: UniFoLM-VLA — Vision-Language-Action model
   type: Tools
   url: https://github.com/unitreerobotics/unifolm-vla
 - group: build
-  title: ''
+  title: UniFoLM World Model Action
   type: Tools
   url: https://github.com/unitreerobotics/unifolm-world-model-action
 - group: build
-  title: ''
+  title: XR Teleoperate — XR teleop for humanoids
   type: Tools
   url: https://github.com/unitreerobotics/xr_teleoperate
 - group: build
-  title: ''
+  title: Kinect Teleoperate — Azure Kinect teleop for H1/G1
   type: Tools
   url: https://github.com/unitreerobotics/kinect_teleoperate
 - group: build
-  title: ''
+  title: Televuer — XR vision and hand/controller teleop interface
   type: Tools
   url: https://github.com/unitreerobotics/televuer
 - group: build
-  title: ''
+  title: Teleimager — multi-camera image server (ZeroMQ/WebRTC)
   type: Tools
   url: https://github.com/unitreerobotics/teleimager
 - group: build
-  title: ''
+  title: Dex1-1 Hand service (Serial2dds)
   type: Tools
   url: https://github.com/unitreerobotics/dex1_1_service
 - group: build
-  title: ''
+  title: RH56DFX Inspire Hand controller
   type: Tools
   url: https://github.com/unitreerobotics/dfx_inspire_service
 - group: build
-  title: ''
+  title: Brainco Revo2 Hand service
   type: Tools
   url: https://github.com/unitreerobotics/brainco_hand_service
 - group: build
-  title: ''
+  title: Linker Hand service
   type: Tools
   url: https://github.com/unitreerobotics/linker_hand_service
 - group: build
-  title: ''
+  title: Unitree Guide — locomotion controller
   type: Tools
   url: https://github.com/unitreerobotics/unitree_guide
 - group: build
-  title: ''
+  title: Z1 controller
   type: Tools
   url: https://github.com/unitreerobotics/z1_controller
 - group: build
-  title: ''
+  title: Z1 joystick controller
   type: Tools
   url: https://github.com/unitreerobotics/z1_joystick
 - group: build
-  title: ''
+  title: Point-LIO algorithm for Unitree LiDAR
   type: Tools
   url: https://github.com/unitreerobotics/point_lio_unilidar
 - group: build
-  title: ''
+  title: Qmini robot platform
   type: Tools
   url: https://github.com/unitreerobotics/Qmini
 - group: build
-  title: ''
+  title: logging-mp — multiprocessing logging utility
   type: Tools
   url: https://github.com/unitreerobotics/logging-mp
 - group: build
-  title: ''
+  title: Unitree App Store templates
   type: Plugins
   url: https://github.com/unitreerobotics/unitree-app-templates
 - group: build
-  title: ''
+  title: Unitree robot models (URDF/meshes)
   type: CodeExamples
   url: https://github.com/unitreerobotics/unitree_model
 - group: build
-  title: ''
+  title: Unitree CAD models
   type: CodeExamples
   url: https://github.com/unitreerobotics/unitree_cad
 - group: other
-  title: ''
+  title: Unitree research publications
   type: Publications
   url: https://github.com/unitreerobotics/Publications
 - group: other
-  title: ''
+  title: Unitree Go2 quadruped
   type: Product
   url: https://www.unitree.com/go2
 - group: other
-  title: ''
+  title: Unitree H1 humanoid
   type: Product
   url: https://www.unitree.com/h1
 - group: other
-  title: ''
+  title: Unitree G1 humanoid
   type: Product
   url: https://www.unitree.com/g1
 - group: other
-  title: ''
+  title: Unitree B2 industrial quadruped
   type: Product
   url: https://www.unitree.com/b2
 - group: other
-  title: ''
+  title: Unitree Z1 robotic arm
   type: Product
   url: https://www.unitree.com/z1
 - group: other
-  title: ''
+  title: Unitree Online Shop
   type: Shop
   url: https://shop.unitree.com
 - group: other
@@ -296,7 +300,7 @@ common:
   type: Blog
   url: https://www.unitree.com/news
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/unitreerobotics/unitree_robotskills
 created: '2026-05-24'
@@ -335,21 +339,21 @@ overview: 'Unitree Robotics is profiled on the [APIs.io](https://apis.io/) netwo
 
 
   Unitree Robotics'' developer surface includes developer portal, documentation, tooling, code examples, product news, YouTube channel, engineering blog, and 56 more developer resources.'
-random_paper: 8
+random_paper: 4
 score:
   band: emerging
-  composite: 11.7
+  composite: 12.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.76
+      contribution: -2.43
       facet: regulatory
       mean: 18.4
-      score: 0.0
+      score: 2.2
       weight: 0.15
     base: 14.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.65
+    uncapped: 11.98
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -357,7 +361,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -370,16 +374,16 @@ score:
     countries:
     - china
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 10.5
+  previous_composite: 11.7
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 2.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

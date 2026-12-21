@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 163
   human_in_the_loop: 1
@@ -1585,6 +1589,10 @@ common:
   title: ''
   type: Customers
   url: https://www.greenhouse.com/customers
+- group: build
+  title: ''
+  type: Integrations
+  url: https://integrations.greenhouse.com
 - group: company
   title: ''
   type: Careers
@@ -1755,7 +1763,7 @@ common:
   url: https://www.greenhouse.com/blog
 - group: other
   href: https://artifacts.apis.io/greenhouse/capabilities/greenhouse-capability-edges.yml
-  title: ''
+  title: Greenhouse Business Capability Map
   type: CapabilityMap
   url: capabilities/greenhouse-capability-edges.yml
 - group: company
@@ -1792,11 +1800,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/greenhouse-inc-
 - group: docs
-  title: ''
+  title: Greenhouse Developer Docs
   type: Documentation
   url: https://developers.greenhouse.io/
 - group: build
-  title: ''
+  title: Greenhouse GitHub
   type: GitHubOrganization
   url: https://github.com/grnhse
 - group: start
@@ -1840,35 +1848,35 @@ common:
   type: Newsroom
   url: https://www.greenhouse.com/newsroom
 - group: docs
-  title: ''
+  title: Harvest API
   type: Documentation
   url: https://developers.greenhouse.io/harvest.html
 - group: docs
-  title: ''
+  title: Job Board API
   type: Documentation
   url: https://developers.greenhouse.io/job-board.html
 - group: docs
-  title: ''
+  title: Recruiting Webhooks
   type: Documentation
   url: https://developers.greenhouse.io/webhooks.html
 - group: docs
-  title: ''
+  title: Onboarding Webhooks
   type: Documentation
   url: https://developers.greenhouse.io/onboarding_webhooks.html
 - group: docs
-  title: ''
+  title: Onboarding API
   type: Documentation
   url: https://developers.greenhouse.io/gho.html
 - group: docs
-  title: ''
+  title: Candidate Ingestion API
   type: Documentation
   url: https://developers.greenhouse.io/candidate-ingestion.html
 - group: docs
-  title: ''
+  title: Assessment API
   type: Documentation
   url: https://developers.greenhouse.io/assessment.html
 - group: docs
-  title: ''
+  title: Audit Log API
   type: Documentation
   url: https://developers.greenhouse.io/audit-log.html
 - group: other
@@ -1967,12 +1975,12 @@ overview: 'Greenhouse publishes 7 API contracts, indexed on the [APIs.io](https:
   The Greenhouse catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Greenhouse''s developer surface includes developer portal, changelog, sandbox, engineering blog, authentication, documentation, API reference, and 61 more developer resources.'
+  Greenhouse''s developer surface includes developer portal, changelog, sandbox, engineering blog, authentication, documentation, API reference, and 62 more developer resources.'
 plans:
 - name: Greenhouse Plans Pricing
   plan_count: 3
   slug: greenhouse-plans-pricing
-random_paper: 13
+random_paper: 37
 rate_limits:
 - limit_count: 3
   name: Greenhouse Rate Limits
@@ -2009,24 +2017,24 @@ scopes:
   summary_line: 174 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 74.2
+  composite: 71.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.38
+      contribution: 4.49
       facet: regulatory
       mean: 18.8
-      score: 48.0
+      score: 48.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 67.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.24
+    uncapped: 71.56
   coverage:
     artifact_dirs: 46
     catalog_earned: 84.8
@@ -2034,7 +2042,7 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: -2.6
   facets:
     access_clarity: 66.0
     contract_governance: 35.6
@@ -2048,7 +2056,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 77.9
+  previous_composite: 74.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2068,13 +2076,13 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 48.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 48.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/greenhouse/greenhouse-2026-06-20T182356.png
 security:
 - kind: authentication

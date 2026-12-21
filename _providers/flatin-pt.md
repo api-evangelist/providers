@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: derived
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: true
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-12-12'
+  score: 41.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://flatin.pt/api/v1
@@ -57,6 +61,20 @@ apis:
   conformant_ops: 0
   description: 'Keyless public endpoints: IMI rates and IMT calculation.'
   name: flatin.pt Public API
+  phrasing_intents:
+  - id: imi_rates_api_v1_imi_rates_get
+    intent: List IMI rates for all municipalities
+    question: What is the yearly urban IMI rate for every Portuguese municipality?
+  - id: imi_rates_csv_api_v1_imi_rates_csv_get
+    intent: Download all IMI rates as CSV
+    question: Can I download every municipality's IMI rate as a CSV file?
+  - id: imi_rate_api_v1_imi_rates__codigo__get
+    intent: Get the IMI rate for one municipality
+    question: What is the IMI rate for a specific municipality?
+  - id: imt_calculate_api_v1_imt_calculate_post
+    intent: Calculate IMT, stamp duty and deed costs for a purchase
+    question: How much extra do I pay on top of a property's price for IMT and stamp duty in Portugal?
+  phrasing_ops: 4
   slug: flatin-pt-public-api
 - baseURL: https://flatin.pt
   baseurl_source: declared
@@ -104,7 +122,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/flatin-pt/capabilities/flatin-pt-capability-edges.yml
-  title: ''
+  title: flatin.pt Business Capability Map
   type: CapabilityMap
   url: capabilities/flatin-pt-capability-edges.yml
 - group: commercial
@@ -294,7 +312,7 @@ plans:
 - name: flatin.pt Plans Pricing
   plan_count: 1
   slug: flatin-pt-plans-pricing
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: flatin.pt Rate Limits
@@ -314,14 +332,14 @@ rules:
   slug: flatin-pt-spectral
 score:
   band: strong
-  composite: 59.6
+  composite: 59.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.81
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -331,7 +349,7 @@ score:
       weight: 0.1
     base: 57.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.55
+    uncapped: 59.79
   coverage:
     artifact_dirs: 33
     catalog_earned: 60.5
@@ -339,7 +357,7 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
@@ -361,7 +379,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.7
+  previous_composite: 59.6
   provenance:
     conformance: derived
     contracts:
@@ -376,9 +394,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -392,7 +410,7 @@ security:
 - kind: domain-security
   name: flatin.pt Domain Security
   slug: flatin-pt-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: flatin.pt Vulnerability Disclosure
   slug: flatin-pt-vulnerability-disclosure

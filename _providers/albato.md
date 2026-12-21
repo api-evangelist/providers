@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -359,6 +363,10 @@ common:
   title: Albato Embedded Pricing
   type: Pricing
   url: https://albato.com/embedded/pricing
+- group: build
+  title: 1,000+ App Integrations
+  type: Integrations
+  url: https://albato.com/apps/all-integrations
 - group: company
   title: ''
   type: Blog
@@ -561,7 +569,7 @@ overview: 'Albato publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The Albato catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Albato''s developer surface includes support, signup flow, API reference, authentication, documentation, getting-started guide, pricing, and 44 more developer resources.'
+  Albato''s developer surface includes support, signup flow, API reference, authentication, documentation, getting-started guide, pricing, and 45 more developer resources.'
 plans:
 - name: Albato Plans Pricing
   plan_count: 6
@@ -569,7 +577,7 @@ plans:
 - name: Albato Price Estimates
   plan_count: 0
   slug: albato-price-estimates
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Albato Rate Limits
@@ -611,25 +619,25 @@ rules:
     warn: 15
   slug: albato-spectral-rules
 score:
-  band: exemplar
-  composite: 67.8
+  band: strong
+  composite: 65.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.68
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 26.3
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 64.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.82
+    uncapped: 65.16
   coverage:
     artifact_dirs: 42
     catalog_earned: 84.0
@@ -637,7 +645,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.0
+  delta: -2.6
   facets:
     access_clarity: 87.2
     contract_governance: 45.5
@@ -645,7 +653,7 @@ score:
     developer_ergonomics: 54.0
     discoverability: 73.2
     operational_transparency: 35.7
-  previous_composite: 54.8
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -661,13 +669,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 26.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/albato/albato-2026-06-20T171504.png
 security:
 - kind: authentication

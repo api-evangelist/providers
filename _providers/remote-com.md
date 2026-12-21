@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 1
@@ -986,7 +990,7 @@ common:
   url: https://developer.remote.com/docs/getting-started-with-remote
 - group: other
   href: https://artifacts.apis.io/remote-com/capabilities/remote-com-capability-edges.yml
-  title: ''
+  title: Remote Business Capability Map
   type: CapabilityMap
   url: capabilities/remote-com-capability-edges.yml
 - group: other
@@ -1090,87 +1094,87 @@ common:
   url: https://www.postman.com/kinlaneapi/remote/overview
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-amend-contract-workflow.yml
-  title: ''
+  title: Remote Amend An Employment Contract
   type: Arazzo
   url: arazzo/remote-com-amend-contract-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-cancel-time-off-workflow.yml
-  title: ''
+  title: Remote Cancel A Time Off Request
   type: Arazzo
   url: arazzo/remote-com-cancel-time-off-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-country-leave-policy-workflow.yml
-  title: ''
+  title: Remote Look Up A Country Leave Policy
   type: Arazzo
   url: arazzo/remote-com-country-leave-policy-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-create-incentive-workflow.yml
-  title: ''
+  title: Remote Create An Incentive
   type: Arazzo
   url: arazzo/remote-com-create-incentive-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-employee-payslip-workflow.yml
-  title: ''
+  title: Remote Retrieve An Employee Payslip
   type: Arazzo
   url: arazzo/remote-com-employee-payslip-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-enroll-employee-benefits-workflow.yml
-  title: ''
+  title: Remote Enroll An Employee In Benefits
   type: Arazzo
   url: arazzo/remote-com-enroll-employee-benefits-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-estimate-and-hire-workflow.yml
-  title: ''
+  title: Remote Estimate Cost Then Hire
   type: Arazzo
   url: arazzo/remote-com-estimate-and-hire-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-hire-eor-employee-workflow.yml
-  title: ''
+  title: Remote Hire An EOR Employee
   type: Arazzo
   url: arazzo/remote-com-hire-eor-employee-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-offboard-employee-workflow.yml
-  title: ''
+  title: Remote Offboard An Employee
   type: Arazzo
   url: arazzo/remote-com-offboard-employee-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-onboard-company-workflow.yml
-  title: ''
+  title: Remote Onboard A New Company
   type: Arazzo
   url: arazzo/remote-com-onboard-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-request-time-off-workflow.yml
-  title: ''
+  title: Remote Request And Resolve Time Off
   type: Arazzo
   url: arazzo/remote-com-request-time-off-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-review-billing-document-workflow.yml
-  title: ''
+  title: Remote Review A Billing Document
   type: Arazzo
   url: arazzo/remote-com-review-billing-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-review-timesheet-workflow.yml
-  title: ''
+  title: Remote Review A Timesheet
   type: Arazzo
   url: arazzo/remote-com-review-timesheet-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-schedule-contractor-invoices-workflow.yml
-  title: ''
+  title: Remote Schedule Recurring Contractor Invoices
   type: Arazzo
   url: arazzo/remote-com-schedule-contractor-invoices-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-screen-contractor-workflow.yml
-  title: ''
+  title: Remote Screen A Contractor For Misclassification
   type: Arazzo
   url: arazzo/remote-com-screen-contractor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-submit-expense-workflow.yml
-  title: ''
+  title: Remote Submit And Resolve An Expense
   type: Arazzo
   url: arazzo/remote-com-submit-expense-workflow.yml
 - group: design
   href: https://artifacts.apis.io/remote-com/arazzo/remote-com-terminate-contractor-workflow.yml
-  title: ''
+  title: Remote Terminate A Contractor Of Record Engagement
   type: Arazzo
   url: arazzo/remote-com-terminate-contractor-workflow.yml
 - group: company
@@ -1283,6 +1287,10 @@ common:
   title: ''
   type: SDKs
   url: https://github.com/remoteoss/react-url-modal
+- group: build
+  title: ''
+  type: Integrations
+  url: https://github.com/remoteoss/remote-for-ai
 - group: docs
   title: ''
   type: Documentation
@@ -1292,6 +1300,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/remote-com-compliance.yml
+coverage:
+  checked: '2026-12-12'
+  detail: OpenAPI spec endpoints like /openapi.json returned 404 on all known hosts.
+  evidence:
+  - status: 404
+    url: https://api.remote.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-25'
 description: Remote.com is a global employment platform that lets companies hire, pay, and manage employees and contractors in 90+ countries without setting up local entities. Remote owns in-country legal entities across its EOR footprint and runs its own global payroll and benefits infrastructure rather than reselling third-party providers. The platform layers a developer API, partner OAuth flows, webhooks, a CLI, language SDKs, an AI agent toolkit, and an official MCP server on top of these services so customers and partners can fully automate hiring, onboarding, payroll, benefits, time off, expenses, and offboarding.
 examples:
@@ -1523,7 +1539,7 @@ overview: 'Remote publishes 8 API contracts, indexed on the [APIs.io](https://ap
   The Remote catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Remote''s developer surface includes API reference, getting-started guide, sandbox, CLI, authentication, changelog, pricing, and 72 more developer resources.'
+  Remote''s developer surface includes API reference, getting-started guide, sandbox, CLI, authentication, changelog, pricing, and 73 more developer resources.'
 plans:
 - name: Remote Plans Pricing
   plan_count: 6
@@ -1531,7 +1547,7 @@ plans:
 - name: Remote Price Estimates
   plan_count: 0
   slug: remote-com-price-estimates
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Remote Rate Limits
@@ -1579,24 +1595,24 @@ scopes:
   summary_line: 74 scopes · authorizationCode/clientCredentials/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: exemplar
-  composite: 80.3
+  composite: 77.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.95
+      contribution: 4.06
       facet: regulatory
       mean: 18.8
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 72.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.25
+    uncapped: 77.59
   coverage:
     artifact_dirs: 48
     catalog_earned: 80.0
@@ -1604,7 +1620,7 @@ score:
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.5
+  delta: -2.7
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
@@ -1612,7 +1628,7 @@ score:
     developer_ergonomics: 91.3
     discoverability: 71.7
     operational_transparency: 66.7
-  previous_composite: 70.8
+  previous_composite: 80.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1632,13 +1648,13 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/remote-com/remote-com-2026-06-20T192847.png
 security:
 - kind: authentication
@@ -1687,5 +1703,11 @@ tags:
 - AI Agents
 - Payroll
 - Employee Benefits
+- Applicative Saas
+- Equity Compensation
+- Stock Options
+- Legal Operations
+- Global Compliance
+- Cap Table
 website: https://remote.com
 ---

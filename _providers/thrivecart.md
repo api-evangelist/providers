@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://thrivecart.com/api/external
@@ -248,7 +252,7 @@ common:
   url: https://thrivecart.com/products/proplus/
 - group: other
   href: https://artifacts.apis.io/thrivecart/capabilities/thrivecart-capability-edges.yml
-  title: ''
+  title: ThriveCart Business Capability Map
   type: CapabilityMap
   url: capabilities/thrivecart-capability-edges.yml
 - group: other
@@ -369,6 +373,10 @@ common:
   type: ChangeLog
   url: https://thrivecart.com/blog/category/product-updates/
 - group: build
+  title: ''
+  type: Integrations
+  url: https://thrivecart.com/integrations/
+- group: build
   href: https://artifacts.apis.io/thrivecart/packages/thrivecart-packages.yml
   title: ''
   type: Packages
@@ -470,7 +478,7 @@ overview: 'ThriveCart publishes 1 API contract, indexed on the [APIs.io](https:/
   The ThriveCart catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ThriveCart''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 40 more developer resources.'
+  ThriveCart''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 41 more developer resources.'
 plans:
 - name: ThriveCart Plans Pricing
   plan_count: 3
@@ -478,7 +486,7 @@ plans:
 - name: ThriveCart Price Estimates
   plan_count: 0
   slug: thrivecart-price-estimates
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: ThriveCart Rate Limits
@@ -503,14 +511,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 69.3
+  composite: 69.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.24
+      contribution: 3.38
       facet: regulatory
       mean: 19.5
-      score: 41.1
+      score: 42.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -520,7 +528,7 @@ score:
       weight: 0.1
     base: 66.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.35
+    uncapped: 69.48
   coverage:
     artifact_dirs: 42
     catalog_earned: 64.5
@@ -528,7 +536,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.2
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -536,7 +544,7 @@ score:
     developer_ergonomics: 76.2
     discoverability: 73.2
     operational_transparency: 59.5
-  previous_composite: 70.4
+  previous_composite: 69.3
   provenance:
     conformance: first-party
     contracts:
@@ -551,9 +559,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 41.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -567,7 +575,7 @@ security:
 - kind: domain-security
   name: ThriveCart Domain Security
   slug: thrivecart-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: ThriveCart Vulnerability Disclosure
   slug: thrivecart-vulnerability-disclosure

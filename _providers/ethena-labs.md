@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public request-for-quote (RFQ) minting and redemption API for USDe. Whitelisted participants check asset availability, request a firm 15-minute quote, fetch the fee schedule, sign the order with EIP-7
@@ -192,21 +196,21 @@ overview: 'Ethena Labs is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Ethena Labs'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, changelog, and 21 more developer resources.'
-random_paper: 0
+random_paper: 12
 score:
   band: thin
-  composite: 34.3
+  composite: 34.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.52
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 31.9
       weight: 0.15
     base: 31.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.35
+    uncapped: 34.42
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -214,7 +218,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 21.3
     contract_governance: 18.2
@@ -222,7 +226,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 34.6
+  previous_composite: 34.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -231,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

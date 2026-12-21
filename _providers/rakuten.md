@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -258,7 +262,7 @@ common:
   url: https://api.rakuten.com/welcome.htm
 - group: other
   href: https://artifacts.apis.io/rakuten/capabilities/rakuten-capability-edges.yml
-  title: ''
+  title: Rakuten Business Capability Map
   type: CapabilityMap
   url: capabilities/rakuten-capability-edges.yml
 - group: commercial
@@ -352,7 +356,7 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/rakuten/
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/rakutentech/sorify
 coverage:
@@ -405,7 +409,7 @@ plans:
 - name: Rakuten Plans Pricing
   plan_count: 1
   slug: rakuten-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Rakuten Rate Limits
@@ -425,18 +429,18 @@ rules:
   slug: rakuten-rules
 score:
   band: developing
-  composite: 47.6
+  composite: 47.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.06
+      contribution: 0.2
       facet: regulatory
       mean: 20.4
-      score: 20.8
+      score: 21.7
       weight: 0.15
-    base: 47.51
+    base: 46.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.57
+    uncapped: 46.98
   coverage:
     artifact_dirs: 28
     catalog_earned: 63.2
@@ -444,13 +448,13 @@ score:
     catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 17.7
+  delta: -0.6
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 65.5
     developer_ergonomics: 59.8
-    discoverability: 76.8
+    discoverability: 69.6
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -459,7 +463,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 29.9
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -474,10 +478,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

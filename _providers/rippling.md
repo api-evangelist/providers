@@ -29,23 +29,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-12-12'
+  score: 41.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -162,6 +166,15 @@ collections:
   name: Rippling Platform API (Base API)
   slug: open-rippling
 common:
+- group: design
+  href: https://artifacts.apis.io/rippling/lifecycle/rippling-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/rippling-lifecycle.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://app.rippling.com/tos
 - group: operate
   title: ''
   type: Support
@@ -279,7 +292,7 @@ common:
   url: https://developer.rippling.com/documentation/rest-api/essentials/quickstart
 - group: other
   href: https://artifacts.apis.io/rippling/capabilities/rippling-capability-edges.yml
-  title: ''
+  title: Rippling Business Capability Map
   type: CapabilityMap
   url: capabilities/rippling-capability-edges.yml
 - group: agent
@@ -348,12 +361,16 @@ common:
   title: ''
   type: FinOps
   url: finops/rippling-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.rippling.com/platform/integrations
 - group: agent
   title: ''
   type: LlmsText
   url: https://developer.rippling.com/llms.txt
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://developer.rippling.com/documentation/mcp
 - group: other
@@ -401,12 +418,12 @@ overview: 'Rippling publishes 1 API contract, indexed on the [APIs.io](https://a
   The Rippling catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 2 Spectral governance rulesets.
 
 
-  Rippling''s developer surface includes support, CLI, changelog, getting-started guide, authentication, documentation, pricing, and 36 more developer resources.'
+  Rippling''s developer surface includes support, CLI, changelog, getting-started guide, authentication, documentation, pricing, and 39 more developer resources.'
 plans:
 - name: Rippling Plans Pricing
   plan_count: 8
   slug: rippling-plans-pricing
-random_paper: 1
+random_paper: 29
 rate_limits:
 - limit_count: 4
   name: Rippling Rate Limits
@@ -438,14 +455,14 @@ rules:
   slug: rippling-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 1.13
       facet: regulatory
       mean: 18.8
-      score: 25.5
+      score: 26.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -453,25 +470,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.09
+    base: 50.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.39
+    uncapped: 51.41
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 38.8
     catalog_earned_first_party: 0.0
     catalog_gap: 76.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 17.2
+  delta: 1.0
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
     contract_quality: 59.2
-    developer_ergonomics: 52.9
+    developer_ergonomics: 57.4
     discoverability: 57.1
     operational_transparency: 57.1
-  previous_composite: 33.2
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -480,17 +497,17 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 1
-    mcp: unknown
-    skills: derived
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 26.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

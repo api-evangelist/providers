@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -227,7 +231,7 @@ common:
   url: https://www.chess.com/member/news
 - group: other
   href: https://artifacts.apis.io/chess-com/capabilities/chess-com-capability-edges.yml
-  title: ''
+  title: Chess.com Business Capability Map
   type: CapabilityMap
   url: capabilities/chess-com-capability-edges.yml
 - group: company
@@ -250,119 +254,119 @@ common:
   type: DomainSecurity
   url: security/chess-com-domain-security.yml
 - group: start
-  title: ''
+  title: Chess.com Home
   type: Portal
   url: https://www.chess.com
 - group: docs
-  title: ''
+  title: Published Data API
   type: Documentation
   url: https://www.chess.com/news/view/published-data-api
 - group: docs
-  title: ''
+  title: Help Center — PubAPI
   type: Documentation
   url: https://support.chess.com/en/articles/9650547-published-data-api
 - group: commercial
-  title: ''
+  title: Premium Membership
   type: Pricing
   url: https://www.chess.com/membership
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://www.chess.com/legal/privacy
 - group: commercial
-  title: ''
+  title: Terms of Service
   type: TermsOfService
   url: https://www.chess.com/legal
 - group: company
-  title: ''
+  title: About Chess.com
   type: AboutUs
   url: https://www.chess.com/about
 - group: company
-  title: ''
+  title: News
   type: Blog
   url: https://www.chess.com/news
 - group: company
-  title: ''
+  title: Articles
   type: Blog
   url: https://www.chess.com/article
 - group: operate
-  title: ''
+  title: Forums
   type: Forums
   url: https://www.chess.com/forum
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/chess-com
 - group: company
-  title: ''
+  title: Twitter / X
   type: Twitter
   url: https://twitter.com/chesscom
 - group: learn
-  title: ''
+  title: YouTube
   type: YouTube
   url: https://www.youtube.com/chess
 - group: other
-  title: ''
+  title: Twitch
   type: Twitch
   url: https://www.twitch.tv/chess
 - group: build
-  title: ''
+  title: Chess.com GitHub
   type: GitHubOrganization
   url: https://github.com/chess
 - group: operate
-  title: ''
+  title: Coaches
   type: Support
   url: https://www.chess.com/coaches
 - group: docs
-  title: ''
+  title: Streamers
   type: Documentation
   url: https://www.chess.com/streamers
 - group: docs
-  title: ''
+  title: Leaderboards
   type: Documentation
   url: https://www.chess.com/leaderboard
 - group: build
-  title: ''
+  title: chess-web-api (Node.js wrapper)
   type: SDKs
   url: https://github.com/andyruwruw/chess-web-api
 - group: build
-  title: ''
+  title: chess-web-api on npm
   type: SDKs
   url: https://www.npmjs.com/package/chess-web-api
 - group: build
-  title: ''
+  title: chess.com (Python wrapper)
   type: SDKs
   url: https://github.com/sarartur/chess.com
 - group: build
-  title: ''
+  title: chess-com-api (async Python)
   type: SDKs
   url: https://github.com/Stupidoodle/chess-com-api
 - group: build
-  title: ''
+  title: chess-com-pubapi-java-wrapper (Java)
   type: SDKs
   url: https://github.com/sornerol/chess-com-pubapi-java-wrapper
 - group: build
-  title: ''
+  title: chess-pub-api-client (Ruby)
   type: SDKs
   url: https://github.com/chrismaltais/chess-pub-api-client
 - group: commercial
   href: https://artifacts.apis.io/chess-com/plans/chess-com-plans-pricing.yml
-  title: ''
+  title: Chess.com Plans
   type: Plans
   url: plans/chess-com-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/chess-com/rate-limits/chess-com-rate-limits.yml
-  title: ''
+  title: Chess.com Rate Limits
   type: RateLimits
   url: rate-limits/chess-com-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/chess-com/finops/chess-com-finops.yml
-  title: ''
+  title: Chess.com FinOps
   type: FinOps
   url: finops/chess-com-finops.yml
 - group: design
   href: https://artifacts.apis.io/chess-com/vocabulary/chess-com-vocabulary.yml
-  title: ''
+  title: Chess.com Vocabulary
   type: Vocabulary
   url: vocabulary/chess-com-vocabulary.yml
 - group: commercial
@@ -446,7 +450,7 @@ plans:
 - name: Chess.com Plans Pricing
   plan_count: 4
   slug: chess-com-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Chess.com Rate Limits
@@ -481,14 +485,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.8
+      contribution: 1.88
       facet: regulatory
       mean: 18.4
-      score: 30.4
+      score: 30.9
       weight: 0.15
     base: 51.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.16
+    uncapped: 53.23
   coverage:
     artifact_dirs: 39
     catalog_earned: 67.0
@@ -496,7 +500,7 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.2
+  delta: 0.0
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
@@ -504,7 +508,7 @@ score:
     developer_ergonomics: 41.9
     discoverability: 76.8
     operational_transparency: 14.3
-  previous_composite: 44.0
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -519,10 +523,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

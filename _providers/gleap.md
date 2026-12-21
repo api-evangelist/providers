@@ -13,38 +13,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-12-12'
+  score: 46.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 0
@@ -324,7 +329,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/gleap/capabilities/gleap-capability-edges.yml
-  title: ''
+  title: Gleap Business Capability Map
   type: CapabilityMap
   url: capabilities/gleap-capability-edges.yml
 - group: agent
@@ -390,11 +395,11 @@ common:
   type: FinOps
   url: finops/gleap-finops.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleapsdk/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gleapsdk/gleap-claude-plugin
 created: '2026-06-13'
@@ -531,7 +536,7 @@ plans:
 - name: Gleap Price Estimates
   plan_count: 0
   slug: gleap-price-estimates
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Gleap Rate Limits
@@ -550,32 +555,32 @@ rules:
   slug: gleap-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 45.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
     base: 43.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.76
+    uncapped: 45.22
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 65.3
     catalog_earned_first_party: 12.0
     catalog_gap: 49.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -2.6
   facets:
     access_clarity: 40.4
     contract_governance: 9.8
@@ -583,7 +588,7 @@ score:
     developer_ergonomics: 34.2
     discoverability: 75.0
     operational_transparency: 21.4
-  previous_composite: 46.6
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     contracts:
@@ -597,13 +602,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/gleap/gleap-2026-06-20T181906.png
 security:
 - kind: authentication

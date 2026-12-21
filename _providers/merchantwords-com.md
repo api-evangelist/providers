@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-12-12'
+  score: 26.4
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://api.merchantwords.com/v2
@@ -99,7 +103,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/merchantwords-com/capabilities/merchantwords-com-capability-edges.yml
-  title: ''
+  title: MerchantWords Business Capability Map
   type: CapabilityMap
   url: capabilities/merchantwords-com-capability-edges.yml
 - group: agent
@@ -143,17 +147,17 @@ name: MerchantWords
 nav: Providers
 network: true
 overview: MerchantWords publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Asin API, Bulk Asins API, and 7 more. Tagged areas include E-Commerce, Amazon, Keyword Research, Data Analytics, and Software-as-a-Service.
-random_paper: 9
+random_paper: 13
 score:
   band: emerging
-  composite: 21.3
+  composite: 21.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -161,9 +165,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 24.29
+    base: 24.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.31
+    uncapped: 21.55
   coverage:
     artifact_dirs: 11
     catalog_earned: 38.0
@@ -171,11 +175,11 @@ score:
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 64.1
+    contract_quality: 64.4
     developer_ergonomics: 6.3
     discoverability: 70.0
     operational_transparency: 0.0
@@ -199,9 +203,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

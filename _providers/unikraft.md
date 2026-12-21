@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: This specification describes the Unikraft Cloud Platform API, which provides mechanisms to interact with Unikraft Cloud metros.
@@ -220,7 +224,7 @@ plans:
 - name: Unikraft Plans Pricing
   plan_count: 4
   slug: unikraft-plans-pricing
-random_paper: 0
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -236,14 +240,14 @@ rules:
   slug: unikraft-rules
 score:
   band: developing
-  composite: 42.3
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.99
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 21.7
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -253,7 +257,7 @@ score:
       weight: 0.1
     base: 41.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.3
+    uncapped: 42.47
   coverage:
     artifact_dirs: 27
     catalog_earned: 63.8
@@ -269,7 +273,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 69.6
     operational_transparency: 28.6
-  previous_composite: 42.1
+  previous_composite: 42.3
   provenance:
     conformance: derived
     mcp: derived
@@ -279,9 +283,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

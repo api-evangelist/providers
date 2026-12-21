@@ -23,7 +23,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: half
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.4
-  scored_at: '2026-12-12'
+  score: 53.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -71,7 +75,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/odiseo-help/capabilities/odiseo-help-capability-edges.yml
-  title: ''
+  title: Odiseo Business Capability Map
   type: CapabilityMap
   url: capabilities/odiseo-help-capability-edges.yml
 - group: agent
@@ -240,7 +244,7 @@ plans:
 - name: Odiseo Plans Pricing
   plan_count: 4
   slug: odiseo-help-plans-pricing
-random_paper: 21
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -256,18 +260,18 @@ rules:
   slug: odiseo-help-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 1.28
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 23.6
       weight: 0.15
     base: 54.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.14
+    uncapped: 55.27
   coverage:
     artifact_dirs: 25
     catalog_earned: 74.8
@@ -289,7 +293,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.9
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,9 +309,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

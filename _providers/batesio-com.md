@@ -194,7 +194,7 @@ plans:
 - name: batesio-com Plans Pricing
   plan_count: 2
   slug: batesio-com-plans-pricing
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: batesio-com Rate Limits

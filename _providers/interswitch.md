@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
@@ -399,7 +403,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/interswitch/capabilities/interswitch-capability-edges.yml
-  title: ''
+  title: Interswitch Business Capability Map
   type: CapabilityMap
   url: capabilities/interswitch-capability-edges.yml
 - group: company
@@ -427,72 +431,72 @@ common:
   url: https://www.postman.com/kinlaneapi/interswitch/overview
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-airtime-recharge-workflow.yml
-  title: ''
+  title: Interswitch Airtime Recharge
   type: Arazzo
   url: arazzo/interswitch-airtime-recharge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-bill-payment-validate-and-pay-workflow.yml
-  title: ''
+  title: Interswitch Validate Customer And Pay Bill
   type: Arazzo
   url: arazzo/interswitch-bill-payment-validate-and-pay-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-card-payment-with-3ds-workflow.yml
-  title: ''
+  title: Interswitch Card Payment With 3D Secure
   type: Arazzo
   url: arazzo/interswitch-card-payment-with-3ds-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-hosted-fields-checkout-workflow.yml
-  title: ''
+  title: Interswitch Hosted Fields Checkout
   type: Arazzo
   url: arazzo/interswitch-hosted-fields-checkout-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-issue-and-activate-card-workflow.yml
-  title: ''
+  title: Interswitch Issue And Activate Card
   type: Arazzo
   url: arazzo/interswitch-issue-and-activate-card-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-lending-enroll-payment-method-workflow.yml
-  title: ''
+  title: Interswitch Lending Enroll Payment Method
   type: Arazzo
   url: arazzo/interswitch-lending-enroll-payment-method-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-lending-offer-to-disbursement-workflow.yml
-  title: ''
+  title: Interswitch Lending Offer To Disbursement
   type: Arazzo
   url: arazzo/interswitch-lending-offer-to-disbursement-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-link-and-check-card-balance-workflow.yml
-  title: ''
+  title: Interswitch Link And Check Card Balance
   type: Arazzo
   url: arazzo/interswitch-link-and-check-card-balance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-paycode-generate-and-track-workflow.yml
-  title: ''
+  title: Interswitch Paycode Generate And Track
   type: Arazzo
   url: arazzo/interswitch-paycode-generate-and-track-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-payment-refund-workflow.yml
-  title: ''
+  title: Interswitch Payment Refund And Track
   type: Arazzo
   url: arazzo/interswitch-payment-refund-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-recurring-tokenize-and-charge-workflow.yml
-  title: ''
+  title: Interswitch Recurring Tokenize And Charge
   type: Arazzo
   url: arazzo/interswitch-recurring-tokenize-and-charge-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-transaction-reconciliation-workflow.yml
-  title: ''
+  title: Interswitch Transaction Reconciliation
   type: Arazzo
   url: arazzo/interswitch-transaction-reconciliation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-transfer-with-name-inquiry-workflow.yml
-  title: ''
+  title: Interswitch Transfer With Name Inquiry
   type: Arazzo
   url: arazzo/interswitch-transfer-with-name-inquiry-workflow.yml
 - group: design
   href: https://artifacts.apis.io/interswitch/arazzo/interswitch-web-checkout-confirm-workflow.yml
-  title: ''
+  title: Interswitch Web Checkout And Confirm
   type: Arazzo
   url: arazzo/interswitch-web-checkout-confirm-workflow.yml
 - group: start
@@ -500,43 +504,43 @@ common:
   type: Portal
   url: https://www.interswitchgroup.com
 - group: docs
-  title: ''
+  title: Interswitch Developer Documentation
   type: Documentation
   url: https://docs.interswitchgroup.com/docs/home
 - group: docs
-  title: ''
+  title: Interswitch API Reference
   type: Documentation
   url: https://docs.interswitchgroup.com/reference
 - group: start
-  title: ''
+  title: Interswitch Developer Console
   type: Signup
   url: https://developer.interswitchgroup.com
 - group: start
-  title: ''
+  title: Interswitch API Marketplace
   type: Portal
   url: https://developer.interswitchgroup.com/marketplace
 - group: auth
-  title: ''
+  title: Authentication
   type: Authentication
   url: https://docs.interswitchgroup.com/docs/authentication
 - group: auth
-  title: ''
+  title: Passport OAuth Token (Sandbox)
   type: Authentication
   url: https://passport-sandbox.interswitchng.com/passport/oauth/token
 - group: design
-  title: ''
+  title: Webhooks
   type: Webhooks
   url: https://docs.interswitchgroup.com/docs/webhooks
 - group: design
-  title: ''
+  title: Response Codes
   type: ErrorCodes
   url: https://docs.interswitchgroup.com/docs/response-codes
 - group: docs
-  title: ''
+  title: llms.txt
   type: Documentation
   url: https://docs.interswitchgroup.com/llms.txt
 - group: operate
-  title: ''
+  title: Interswitch Developer Slack
   type: Forums
   url: https://join.slack.com/t/iswdevelopercommunity/shared_invite/zt-2lbdgbkjq-7Byrv6unYM2nX5RwK4MQ7g
 - group: company
@@ -580,27 +584,27 @@ common:
   type: YouTube
   url: https://www.youtube.com/@InterswitchGroup
 - group: build
-  title: ''
+  title: Integrating to the Interswitch Payment Gateway (community)
   type: CodeExamples
   url: https://github.com/techquest/integrating-to-ipg
 - group: build
-  title: ''
+  title: Interswitch PHP Payment SDK (community)
   type: SDKs
   url: https://github.com/techquest/payment_php
 - group: build
-  title: ''
+  title: Interswitch Laravel SDK (community)
   type: SDKs
   url: https://github.com/techquest/isw-laravel-sdk
 - group: build
-  title: ''
+  title: Interswitch React SDK (community)
   type: SDKs
   url: https://github.com/techquest/isw-react-sdk
 - group: build
-  title: ''
+  title: Interswitch Android Payment SDK (community)
   type: SDKs
   url: https://github.com/akinmail/isw-payment-sdk-android
 - group: build
-  title: ''
+  title: Interswitch iOS Payment SDK (community)
   type: SDKs
   url: https://github.com/akinmail/isw-payment-sdk-ios
 - group: commercial
@@ -689,7 +693,7 @@ plans:
 - name: Interswitch Plans Pricing
   plan_count: 5
   slug: interswitch-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Interswitch Rate Limits
@@ -720,14 +724,14 @@ rules:
   slug: interswitch-rules
 score:
   band: developing
-  composite: 45.3
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.28
+      contribution: 0.43
       facet: regulatory
       mean: 19.5
-      score: 21.4
+      score: 22.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -737,15 +741,15 @@ score:
       weight: 0.1
     base: 45.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.34
+    uncapped: 45.49
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 63.4
     catalog_earned_first_party: 0.0
     catalog_gap: 51.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.2
   facets:
     access_clarity: 46.8
     contract_governance: 27.3
@@ -760,7 +764,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 45.4
+  previous_composite: 45.3
   provenance:
     agentic_access: derived
     contracts:
@@ -773,9 +777,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 23
 apis:
 - description: 'Avnet''s distribution-business API programme, relaunched in June 2025 on a global Azure API Management portal: real-time price and availability (getPriceAndQty), inventory and product information for t'
@@ -233,7 +237,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/avnet/capabilities/avnet-capability-edges.yml
-  title: ''
+  title: Avnet Business Capability Map
   type: CapabilityMap
   url: capabilities/avnet-capability-edges.yml
 - group: other
@@ -497,7 +501,7 @@ press:
 - date: ''
   title: Avnet's 5th Annual AI Adoption Research Series ...
   url: https://www.linkedin.com/posts/heather-vana-apr-93704a5_mediarelations-aiadoption-electroniccomponents-activity-7418000006252556288-yHY-
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Avnet Rate Limits
@@ -517,14 +521,14 @@ rules:
   slug: avnet-rules
 score:
   band: strong
-  composite: 56.0
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -534,7 +538,7 @@ score:
       weight: 0.1
     base: 53.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.99
+    uncapped: 56.17
   coverage:
     artifact_dirs: 40
     catalog_earned: 52.5
@@ -550,7 +554,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 78.6
     operational_transparency: 59.5
-  previous_composite: 55.8
+  previous_composite: 56.0
   provenance:
     conformance: derived
     contracts:
@@ -565,9 +569,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

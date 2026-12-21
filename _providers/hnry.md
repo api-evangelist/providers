@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The REST API behind the Hnry app. It backs the Hnry iOS/Android clients and the published Hnry Zapier integration, which exposes create/find operations over clients, invoices, invoice line items and e
@@ -157,6 +161,11 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/hnry-lifecycle.yml
+- group: build
+  href: https://artifacts.apis.io/hnry/integrations/hnry-zapier.yml
+  title: ''
+  type: Integrations
+  url: integrations/hnry-zapier.yml
 - group: commercial
   href: https://artifacts.apis.io/hnry/terms/hnry-terms-of-service.yml
   title: ''
@@ -189,12 +198,12 @@ network: true
 overview: 'Hnry is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Accounting, Tax, Payments, Invoicing, and Expense Management.
 
 
-  Hnry''s developer surface includes pricing, signup flow, support, engineering blog, authentication, and 21 more developer resources.'
+  Hnry''s developer surface includes pricing, signup flow, support, engineering blog, authentication, and 22 more developer resources.'
 plans:
 - name: Hnry Plans Pricing
   plan_count: 3
   slug: hnry-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Hnry Rate Limits
@@ -205,14 +214,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.89
+      contribution: 1.95
       facet: regulatory
       mean: 19.5
-      score: 32.1
+      score: 32.5
       weight: 0.15
     base: 32.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.85
+    uncapped: 34.91
   coverage:
     artifact_dirs: 18
     catalog_earned: 49.0
@@ -247,9 +256,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 32.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

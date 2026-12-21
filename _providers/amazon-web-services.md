@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-12-12'
+  score: 29.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3137
   human_in_the_loop: 135
@@ -11199,7 +11203,7 @@ common:
   url: plans/amazon-web-services-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-web-services/capabilities/amazon-web-services-capability-edges.yml
-  title: ''
+  title: Amazon Web Services Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-web-services-capability-edges.yml
 - group: agent
@@ -11278,8 +11282,12 @@ common:
   title: ''
   type: ChangeLog
   url: https://aws.amazon.com/new/
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://aws.amazon.com/about-aws/whats-new/2026/05/aws-mcp-server/
 - group: commercial
@@ -11392,7 +11400,7 @@ overview: 'Amazon Web Services publishes 377 API contracts, indexed on the [APIs
   The Amazon Web Services catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon Web Services'' developer surface includes CLI, authentication, signup flow, getting-started guide, pricing, engineering blog, developer portal, and 50 more developer resources.'
+  Amazon Web Services'' developer surface includes CLI, authentication, signup flow, getting-started guide, pricing, engineering blog, developer portal, and 51 more developer resources.'
 plans:
 - name: Amazon Web Services Plans Pricing
   plan_count: 8
@@ -11400,7 +11408,7 @@ plans:
 - name: Amazon Web Services Price Estimates
   plan_count: 0
   slug: amazon-web-services-price-estimates
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Amazon Web Services Rate Limits
@@ -11432,14 +11440,14 @@ rules:
   slug: amazon-web-services-spectral-rules
 score:
   band: exemplar
-  composite: 69.0
+  composite: 69.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -11449,7 +11457,7 @@ score:
       weight: 0.1
     base: 65.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.04
+    uncapped: 69.08
   coverage:
     artifact_dirs: 45
     catalog_earned: 58.0
@@ -11465,7 +11473,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 70.0
     operational_transparency: 54.8
-  previous_composite: 68.9
+  previous_composite: 69.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -11480,9 +11488,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

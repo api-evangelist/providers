@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: false
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Build, run and observe PolyAI voice and chat agents from your own systems. Three REST API families (Agents, Conversations, Webhooks & Alerts) plus Chat, SMS, Outbound Calling, Handoff, DNI, External E
@@ -162,21 +166,21 @@ overview: 'Polyai is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Polyai''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, and 14 more developer resources.'
-random_paper: 10
+random_paper: 14
 score:
   band: thin
-  composite: 35.3
+  composite: 35.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.33
+      contribution: -0.13
       facet: regulatory
       mean: 17.9
-      score: 15.7
+      score: 17.0
       weight: 0.15
     base: 35.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.31
+    uncapped: 35.51
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -192,18 +196,24 @@ score:
     developer_ergonomics: 58.1
     discoverability: 75.0
     operational_transparency: 19.0
-  previous_composite: 35.1
+  previous_composite: 35.3
   provenance:
     conformance: first-party
     mcp: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

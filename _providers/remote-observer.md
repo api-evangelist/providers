@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-12-12'
+  score: 24.6
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -134,21 +138,21 @@ name: Remote Observer
 nav: Providers
 network: true
 overview: Remote Observer is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Telemetry, Artificial Intelligence, Blockchain, and USDC.
-random_paper: 1
+random_paper: 9
 score:
   band: minimal
   composite: 8.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.19
+      contribution: 0.23
       facet: regulatory
       mean: 15.1
-      score: 16.4
+      score: 16.6
       weight: 0.15
     base: 8.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.27
+    uncapped: 8.3
   coverage:
     artifact_dirs: 10
     catalog_earned: 25.0
@@ -179,9 +183,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

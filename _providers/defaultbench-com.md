@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://defaultbench.com
@@ -110,7 +114,7 @@ artifact_total: 14
 common:
 - group: other
   href: https://artifacts.apis.io/defaultbench-com/capabilities/defaultbench-com-capability-edges.yml
-  title: ''
+  title: DefaultBench Business Capability Map
   type: CapabilityMap
   url: capabilities/defaultbench-com-capability-edges.yml
 - group: commercial
@@ -194,17 +198,17 @@ plans:
 - name: DefaultBench Plans Pricing
   plan_count: 1
   slug: defaultbench-com-plans-pricing
-random_paper: 21
+random_paper: 17
 score:
   band: thin
   composite: 29.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.86
+      contribution: -1.9
       facet: regulatory
       mean: 19.5
-      score: 7.1
+      score: 6.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -214,7 +218,7 @@ score:
       weight: 0.1
     base: 31.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.71
+    uncapped: 29.67
   coverage:
     artifact_dirs: 13
     catalog_earned: 40.0
@@ -243,9 +247,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 7.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -254,7 +258,7 @@ security:
 - kind: domain-security
   name: DefaultBench Domain Security
   slug: defaultbench-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3
 slug: defaultbench-com
 tags:
 - Sponsored Rankings

@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 58.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -473,7 +477,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/backstage/capabilities/backstage-capability-edges.yml
-  title: ''
+  title: Backstage Business Capability Map
   type: CapabilityMap
   url: capabilities/backstage-capability-edges.yml
 - group: build
@@ -522,118 +526,118 @@ common:
   url: overlays/backstage-dynamic-features-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/backstage/mcp/backstage-mcp.yml
-  title: ''
+  title: Backstage MCP Actions Backend
   type: MCPServer
   url: mcp/backstage-mcp.yml
 - group: build
   href: https://artifacts.apis.io/backstage/packages/backstage-packages.yml
-  title: ''
+  title: Backstage npm packages
   type: Packages
   url: packages/backstage-packages.yml
 - group: build
   href: https://artifacts.apis.io/backstage/packages/backstage-packages.yml
-  title: ''
+  title: Backstage first-party client libraries
   type: SDKs
   url: packages/backstage-packages.yml
 - group: agent
   href: https://artifacts.apis.io/backstage/well-known/backstage-well-known.yml
-  title: ''
+  title: Well-known document probe
   type: WellKnown
   url: well-known/backstage-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/backstage/llms/backstage-llms.txt
-  title: ''
+  title: Backstage llms.txt
   type: LLMsTxt
   url: llms/backstage-llms.txt
 - group: agent
   href: https://artifacts.apis.io/backstage/skills/_index.yml
-  title: ''
+  title: Backstage published Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/backstage/conformance/backstage-conformance.yml
-  title: ''
+  title: Standards conformance
   type: Conformance
   url: conformance/backstage-conformance.yml
 - group: design
   href: https://artifacts.apis.io/backstage/errors/backstage-problem-types.yml
-  title: ''
+  title: Backstage error catalog
   type: ErrorCatalog
   url: errors/backstage-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/backstage/lifecycle/backstage-lifecycle.yml
-  title: ''
+  title: Release and versioning lifecycle
   type: Lifecycle
   url: lifecycle/backstage-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/backstage/lifecycle/backstage-lifecycle.yml
-  title: ''
+  title: Backstage deprecation policy
   type: Deprecation
   url: lifecycle/backstage-lifecycle.yml
 - group: auth
   href: https://artifacts.apis.io/backstage/scopes/backstage-scopes.yml
-  title: ''
+  title: OAuth scopes for the MCP Actions endpoint
   type: OAuthScopes
   url: scopes/backstage-scopes.yml
 - group: auth
   href: https://artifacts.apis.io/backstage/security/backstage-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability disclosure program
   type: VulnerabilityDisclosure
   url: security/backstage-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/backstage/security/backstage-vulnerability-disclosure.yml
-  title: ''
+  title: Backstage security policy
   type: Security
   url: security/backstage-vulnerability-disclosure.yml
 - group: start
   href: https://artifacts.apis.io/backstage/sandbox/backstage-sandbox.yml
-  title: ''
+  title: Public demo instance and local sandbox
   type: Sandbox
   url: sandbox/backstage-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/backstage/conventions/backstage-conventions.yml
-  title: ''
+  title: API conventions, dry-run and reversibility
   type: Conventions
   url: conventions/backstage-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/backstage/changelog/backstage-changelog.yml
-  title: ''
+  title: Backstage changelog artifact
   type: ChangeLog
   url: changelog/backstage-changelog.yml
 - group: build
   href: https://artifacts.apis.io/backstage/cli/backstage-cli.yml
-  title: ''
+  title: Backstage CLI
   type: CLI
   url: cli/backstage-cli.yml
 - group: design
   href: https://artifacts.apis.io/backstage/components/backstage-components.yml
-  title: ''
+  title: Backstage UI component families
   type: Components
   url: components/backstage-components.yml
 - group: design
   href: https://artifacts.apis.io/backstage/data-model/backstage-data-model.yml
-  title: ''
+  title: Software Catalog entity graph
   type: DataModel
   url: data-model/backstage-data-model.yml
 - group: design
   href: https://artifacts.apis.io/backstage/asyncapi/backstage-webhooks.yml
-  title: ''
+  title: Events plugin HTTP webhook ingress
   type: Webhooks
   url: asyncapi/backstage-webhooks.yml
 - group: operate
-  title: ''
+  title: Backstage Roadmap
   type: Roadmap
   url: https://backstage.io/docs/overview/roadmap/
 - group: docs
-  title: ''
+  title: Software Catalog API reference
   type: APIReference
   url: https://backstage.io/docs/features/software-catalog/software-catalog-api/
 - group: operate
-  title: ''
+  title: Backstage Support
   type: Support
   url: https://backstage.io/docs/overview/support
 - group: start
-  title: ''
+  title: Backstage developer documentation portal
   type: DeveloperPortal
   url: https://backstage.io/docs/
 - group: agent
@@ -652,49 +656,49 @@ common:
   type: Authentication
   url: authentication/backstage-authentication.yml
 - group: company
-  title: ''
+  title: Backstage Website
   type: Website
   url: https://backstage.io/
 - group: docs
-  title: ''
+  title: Backstage Documentation
   type: Documentation
   url: https://backstage.io/docs/
 - group: start
-  title: ''
+  title: Backstage Getting Started
   type: GettingStarted
   url: https://backstage.io/docs/getting-started/
 - group: company
-  title: ''
+  title: Backstage Blog
   type: Blog
   url: https://backstage.io/blog/
 - group: build
-  title: ''
+  title: Backstage GitHub Organization
   type: GitHubOrganization
   url: https://github.com/backstage
 - group: build
-  title: ''
+  title: Backstage GitHub Repository
   type: GitHubRepository
   url: https://github.com/backstage/backstage
 - group: operate
-  title: ''
+  title: Backstage Releases
   type: ChangeLog
   url: https://github.com/backstage/backstage/releases
 - group: operate
-  title: ''
+  title: Backstage Discord Community
   type: Community
   url: https://discord.gg/backstage-687207715902193673
 - group: build
-  title: ''
+  title: Backstage Plugin Directory
   type: Developer Tools
   url: https://backstage.io/plugins/
 - group: docs
   href: https://artifacts.apis.io/backstage/json-schema/backstage-entity-schema.json
-  title: ''
+  title: Backstage Entity JSON Schema
   type: JSONSchema
   url: json-schema/backstage-entity-schema.json
 - group: design
   href: https://artifacts.apis.io/backstage/json-ld/backstage-context.jsonld
-  title: ''
+  title: Backstage JSON-LD Context
   type: JSONLD
   url: json-ld/backstage-context.jsonld
 - group: design
@@ -918,7 +922,7 @@ plans:
 - name: Backstage Plans Pricing
   plan_count: 4
   slug: backstage-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 6
   name: Backstage Rate Limits
@@ -966,14 +970,14 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 60.6
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 2.49
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 31.7
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -983,7 +987,7 @@ score:
       weight: 0.1
     base: 54.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.61
+    uncapped: 60.5
   coverage:
     artifact_dirs: 42
     catalog_earned: 66.0
@@ -991,7 +995,7 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.1
   facets:
     access_clarity: 6.4
     contract_governance: 45.5
@@ -999,7 +1003,7 @@ score:
     developer_ergonomics: 87.2
     discoverability: 80.0
     operational_transparency: 54.8
-  previous_composite: 60.5
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1015,9 +1019,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

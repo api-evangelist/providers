@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -182,7 +186,7 @@ common:
   url: finops/postscript-finops.yml
 - group: other
   href: https://artifacts.apis.io/postscript/capabilities/postscript-capability-edges.yml
-  title: ''
+  title: Postscript Business Capability Map
   type: CapabilityMap
   url: capabilities/postscript-capability-edges.yml
 - group: agent
@@ -337,6 +341,10 @@ common:
   title: ''
   type: SDKs
   url: https://developers.postscript.io/docs/javascript-sdk-api-reference
+- group: build
+  title: ''
+  type: Integrations
+  url: https://developers.postscript.io/docs/how-to-use-zapier-with-our-api
 - group: commercial
   title: ''
   type: Pricing
@@ -425,7 +433,7 @@ overview: 'Postscript publishes 1 API contract, indexed on the [APIs.io](https:/
   The Postscript catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Postscript''s developer surface includes authentication, changelog, documentation, getting-started guide, API reference, pricing, engineering blog, and 43 more developer resources.'
+  Postscript''s developer surface includes authentication, changelog, documentation, getting-started guide, API reference, pricing, engineering blog, and 44 more developer resources.'
 plans:
 - name: Postscript Plans Pricing
   plan_count: 6
@@ -433,7 +441,7 @@ plans:
 - name: Postscript Price Estimates
   plan_count: 0
   slug: postscript-price-estimates
-random_paper: 23
+random_paper: 35
 rate_limits:
 - limit_count: 1
   name: Postscript Rate Limits
@@ -452,25 +460,25 @@ rules:
     warn: 4
   slug: postscript-rules
 score:
-  band: exemplar
-  composite: 68.4
+  band: strong
+  composite: 65.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.44
+      contribution: 1.52
       facet: regulatory
       mean: 20.4
-      score: 30.0
+      score: 30.5
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 64.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.36
+    uncapped: 65.66
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.5
@@ -478,7 +486,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.7
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
@@ -486,7 +494,7 @@ score:
     developer_ergonomics: 58.7
     discoverability: 75.0
     operational_transparency: 57.1
-  previous_composite: 68.6
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -506,13 +514,13 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/postscript/postscript-2026-06-20T192017.png
 security:
 - kind: authentication

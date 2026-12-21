@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 5
 apis:
 - description: 'GDScript is Godot''s first-class scripting language, a high-level dynamically typed (and gradually statically typed) language with Python-like syntax and tight integration with the engine, the editor, '
@@ -101,99 +105,99 @@ common:
   type: DomainSecurity
   url: security/godot-domain-security.yml
 - group: company
-  title: ''
+  title: Godot Engine Website
   type: Website
   url: https://godotengine.org
 - group: other
-  title: ''
+  title: Download Godot
   type: Download
   url: https://godotengine.org/download/
 - group: docs
-  title: ''
+  title: Godot Documentation
   type: Documentation
   url: https://docs.godotengine.org/en/stable/
 - group: docs
-  title: ''
+  title: Godot Class Reference
   type: APIReference
   url: https://docs.godotengine.org/en/stable/classes/
 - group: start
-  title: ''
+  title: Getting Started with Godot
   type: GettingStarted
   url: https://docs.godotengine.org/en/stable/getting_started/introduction/
 - group: other
-  title: ''
+  title: Godot Asset Library
   type: Marketplace
   url: https://godotengine.org/asset-library
 - group: build
-  title: ''
+  title: Godot Engine on GitHub
   type: GitHubRepository
   url: https://github.com/godotengine/godot
 - group: build
-  title: ''
+  title: Godot Engine GitHub Org
   type: GitHubOrganization
   url: https://github.com/godotengine
 - group: operate
-  title: ''
+  title: Godot Issue Tracker
   type: IssueTracker
   url: https://github.com/godotengine/godot/issues
 - group: other
-  title: ''
+  title: Godot Proposals
   type: Proposals
   url: https://github.com/godotengine/godot-proposals
 - group: operate
-  title: ''
+  title: Godot Community
   type: Community
   url: https://godotengine.org/community/
 - group: operate
-  title: ''
+  title: Godot Forum
   type: Forums
   url: https://forum.godotengine.org
 - group: other
-  title: ''
+  title: Godot Chat
   type: Chat
   url: https://chat.godotengine.org
 - group: operate
-  title: ''
+  title: Contact Godot
   type: Contact
   url: https://godotengine.org/contact/
 - group: company
-  title: ''
+  title: Godot Blog
   type: Blog
   url: https://godotengine.org/blog/
 - group: other
-  title: ''
+  title: Godot Foundation
   type: ParentOrganization
   url: https://godot.foundation
 - group: commercial
-  title: ''
+  title: Godot License (MIT)
   type: License
   url: https://godotengine.org/license/
 - group: build
-  title: ''
+  title: Godot Code of Conduct
   type: CodeOfConduct
   url: https://godotengine.org/code-of-conduct/
 - group: commercial
-  title: ''
+  title: Godot Privacy Policy
   type: PrivacyPolicy
   url: https://godotengine.org/privacy-policy/
 - group: other
-  title: ''
+  title: Donate to Godot
   type: Donate
   url: https://godotengine.org/donate/
 - group: other
-  title: ''
+  title: Godot on X
   type: X
   url: https://x.com/godotengine
 - group: company
-  title: ''
+  title: Godot on Mastodon
   type: Mastodon
   url: https://mastodon.gamedev.place/@godotengine
 - group: learn
-  title: ''
+  title: Godot on YouTube
   type: YouTube
   url: https://www.youtube.com/@Godotengineofficial
 - group: company
-  title: ''
+  title: Godot Foundation on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/godot-foundation
 - group: other
@@ -230,25 +234,25 @@ plans:
 - name: Godot Engine Plans Pricing
   plan_count: 1
   slug: godot-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Godot Engine Rate Limits
   slug: godot-rate-limits
 score:
   band: emerging
-  composite: 24.2
+  composite: 24.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 0.29
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 17.0
       weight: 0.15
     base: 24.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.22
+    uncapped: 24.41
   coverage:
     artifact_dirs: 11
     catalog_earned: 44.0
@@ -256,7 +260,7 @@ score:
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 19.1
     contract_governance: 0.0
@@ -264,16 +268,16 @@ score:
     developer_ergonomics: 44.2
     discoverability: 71.4
     operational_transparency: 33.3
-  previous_composite: 24.4
+  previous_composite: 24.2
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

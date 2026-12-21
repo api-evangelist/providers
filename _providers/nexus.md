@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 291
   human_in_the_loop: 10
@@ -553,7 +557,7 @@ common:
   url: finops/nexus-finops.yml
 - group: other
   href: https://artifacts.apis.io/nexus/capabilities/nexus-capability-edges.yml
-  title: ''
+  title: Nexus Repository Manager Business Capability Map
   type: CapabilityMap
   url: capabilities/nexus-capability-edges.yml
 - group: agent
@@ -579,6 +583,10 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/sonatype/nexus-public
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.sonatype.com/products/integrations
 - group: company
   title: ''
   type: Website
@@ -1026,7 +1034,7 @@ overview: 'Sonatype Nexus Repository publishes 2 API contracts, indexed on the [
   The Sonatype Nexus Repository catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Sonatype Nexus Repository''s developer surface includes developer portal, changelog, authentication, GitHub presence, documentation, API reference, getting-started guide, and 47 more developer resources.'
+  Sonatype Nexus Repository''s developer surface includes developer portal, changelog, authentication, GitHub presence, documentation, API reference, getting-started guide, and 48 more developer resources.'
 plans:
 - name: Sonatype Nexus Repository Plans Pricing
   plan_count: 7
@@ -1051,14 +1059,14 @@ rules:
   slug: nexus-rules
 score:
   band: exemplar
-  composite: 66.6
+  composite: 66.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.15
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.1
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -1066,9 +1074,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.05
+    base: 62.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.59
+    uncapped: 66.74
   coverage:
     artifact_dirs: 43
     catalog_earned: 82.8
@@ -1076,15 +1084,15 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 61.8
+    contract_quality: 61.9
     developer_ergonomics: 37.8
     discoverability: 85.7
     operational_transparency: 73.8
-  previous_composite: 70.1
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1100,9 +1108,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

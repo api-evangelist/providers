@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -354,7 +358,7 @@ plans:
 - name: API Dash Plans Pricing
   plan_count: 0
   slug: api-dash-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: API Dash Rate Limits
@@ -379,17 +383,17 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.1
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.6
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 39.1
       weight: 0.15
     - against: base
-      contribution: 6.0
+      contribution: 5.99
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -399,9 +403,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.03
+    base: 40.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.08
+    uncapped: 48.94
   coverage:
     artifact_dirs: 38
     catalog_earned: 36.5
@@ -413,14 +417,14 @@ score:
   facets:
     access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 42.7
+    contract_quality: 42.8
     developer_ergonomics: 57.6
     discoverability: 63.3
     operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 49.3
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -436,9 +440,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

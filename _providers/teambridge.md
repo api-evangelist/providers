@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://open-api.teambridge.com
@@ -249,7 +253,7 @@ overview: 'Teambridge publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   Teambridge''s developer surface includes documentation, API reference, authentication, pricing, engineering blog, signup flow, and 25 more developer resources.'
-random_paper: 8
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -274,10 +278,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.17
+      contribution: 2.07
       facet: regulatory
       mean: 18.8
-      score: 33.3
+      score: 32.6
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -285,25 +289,25 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 48.26
+    base: 48.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.51
+    uncapped: 52.46
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.0
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 64.1
+    contract_quality: 64.3
     developer_ergonomics: 41.3
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 54.4
+  previous_composite: 52.5
   provenance:
     conformance: first-party
     contracts:
@@ -318,9 +322,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

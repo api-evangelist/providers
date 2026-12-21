@@ -32,26 +32,30 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
-    mcp_server: false
+    mcp_registry_listing: na
+    mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.3
-  scored_at: '2026-12-12'
+  score: 62.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 2
-  name: Arasaka Oy Agentic Access
+  name: 短.在线 Agentic Access
   operation_count: 43
   slug: xn-s7y-xn-3ds443g-agentic-access
   summary_line: 43 operations · 16 acting · 2 human-in-the-loop
@@ -59,39 +63,49 @@ api_count: 1
 apis:
 - baseURL: https://xn--s7y.xn--3ds443g
   baseurl_source: declared
-  description: The Analytics API from Arasaka Oy — 1 operation(s) for analytics.
-  name: Arasaka Oy Analytics API
+  description: Click analytics for short links owned by the calling account.
+  name: 短.在线 Analytics API
   slug: xn-s7y-xn-3ds443g-analytics-api
 - baseURL: https://xn--s7y.xn--3ds443g
   baseurl_source: declared
-  description: The Campaign packs API from Arasaka Oy — 6 operation(s) for campaign packs.
-  name: Arasaka Oy Campaign packs API
+  description: Prepare, retrieve, retry and delete campaign packs of short links and QR codes.
+  name: 短.在线 Campaign packs API
   slug: xn-s7y-xn-3ds443g-campaign-packs-api
 - baseURL: https://xn--s7y.xn--3ds443g
   baseurl_source: declared
-  description: Machine discovery documents
-  name: Arasaka Oy Discovery API
+  description: Machine discovery documents, including the static A2A Agent Card (discovery only, no A2A message endpoint), OAuth metadata and the capabilities snapshot.
+  name: 短.在线 Discovery API
   slug: xn-s7y-xn-3ds443g-discovery-api
 - baseURL: https://xn--s7y.xn--3ds443g
   baseurl_source: declared
   description: Create and poll short links
-  name: Arasaka Oy Links API
+  name: 短.在线 Links API
   slug: xn-s7y-xn-3ds443g-links-api
 - baseURL: https://xn--s7y.xn--3ds443g
   baseurl_source: declared
   description: Remote Model Context Protocol server
-  name: Arasaka Oy MCP API
+  name: 短.在线 MCP API
   slug: xn-s7y-xn-3ds443g-mcp-api
 - baseURL: https://xn--s7y.xn--3ds443g
   baseurl_source: declared
   description: Authorization code + PKCE for public clients
-  name: Arasaka Oy OAuth API
+  name: 短.在线 OAuth API
   slug: xn-s7y-xn-3ds443g-oauth-api
-artifact_total: 23
+artifact_total: 30
 common:
+- group: build
+  href: https://artifacts.apis.io/xn-s7y-xn-3ds443g/mcp/xn-s7y-xn-3ds443g-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/xn-s7y-xn-3ds443g-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/xn-s7y-xn-3ds443g/mcp/xn-s7y-xn-3ds443g-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/xn-s7y-xn-3ds443g-mcp.yml
 - group: other
   href: https://artifacts.apis.io/xn-s7y-xn-3ds443g/capabilities/xn-s7y-xn-3ds443g-capability-edges.yml
-  title: ''
+  title: 短.在线 Business Capability Map
   type: CapabilityMap
   url: capabilities/xn-s7y-xn-3ds443g-capability-edges.yml
 - group: agent
@@ -237,12 +251,30 @@ common:
   type: Support
   url: https://xn--s7y.xn--3ds443g/en/security
 created: '2026-11-28'
-description: Arasaka Oy is a Finnish technology company offering a public‑beta short‑link and QR‑code service. It provides a REST API and an MCP server for AI agents, with no ads on redirects. The platform aims to simplify sharing short URLs and generating QR codes for various applications.
+description: 短.在线 (Duan Online) is a public-beta link shortener and QR-code service operated by 短.在线, a company in Finland. It publishes an OpenAPI 3.1.0 REST API for creating, batching, listing, updating, disabling and analysing short links and QR codes, a remote MCP Streamable HTTP server at https://xn--s7y.xn--3ds443g/mcp for AI agents, OAuth authorization code + PKCE for public clients, and a static A2A Agent Card that is a discovery document only, with no A2A message transport. Redirects carry no ads; there is no SLA during the beta.
 image: https://xn--s7y.xn--3ds443g/og/home-en.png
 json_schemas:
 - name: BatchCreateLinksResponse
   property_count: 6
   slug: xn-s7y-xn-3ds443g-batch-create-links-response
+- name: CampaignPackPrepareRequest
+  property_count: 3
+  slug: xn-s7y-xn-3ds443g-campaign-pack-prepare-request
+- name: CampaignPackResponse
+  property_count: 6
+  slug: xn-s7y-xn-3ds443g-campaign-pack-response
+- name: CampaignPackRetryRequest
+  property_count: 1
+  slug: xn-s7y-xn-3ds443g-campaign-pack-retry-request
+- name: CampaignSetupApplyRequest
+  property_count: 3
+  slug: xn-s7y-xn-3ds443g-campaign-setup-apply-request
+- name: CampaignSetupResponse
+  property_count: 4
+  slug: xn-s7y-xn-3ds443g-campaign-setup-response
+- name: CampaignSetupSaveRequest
+  property_count: 4
+  slug: xn-s7y-xn-3ds443g-campaign-setup-save-request
 - name: Capabilities
   property_count: 12
   slug: xn-s7y-xn-3ds443g-capabilities
@@ -264,50 +296,54 @@ jsonld:
   property_count: 135
   slug: xn-s7y-xn-3ds443g-context
 layout: provider
-modified: '2026-11-28'
-name: Arasaka Oy
+mcp_servers:
+- description: Remote MCP server at xn--s7y.xn--3ds443g requiring OAuth; 17 tools listed.
+  name: 短.在线 MCP server
+  slug: mcp-server
+modified: '2026-12-18'
+name: 短.在线
 nav: Providers
 network: true
-overview: 'Arasaka Oy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Campaign packs API, Discovery API, and 3 more. Tagged areas include Company, Short Links, QR Codes, and Finland.
+overview: '短.在线 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Campaign packs API, Discovery API, and 3 more. Tagged areas include Company, Short Links, QR Codes, and Finland.
 
 
-  The Arasaka Oy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The 短.在线 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arasaka Oy''s developer surface includes changelog, authentication, API reference, documentation, pricing, support, and 25 more developer resources.'
+  短.在线''s developer surface includes changelog, authentication, API reference, documentation, pricing, support, and 27 more developer resources.'
 plans:
-- name: Arasaka Oy Plans Pricing
+- name: 短.在线 Plans Pricing
   plan_count: 3
   slug: xn-s7y-xn-3ds443g-plans-pricing
 random_paper: 10
 rules:
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 109
   extends:
   - spectral:oas
-  name: Arasaka Oy API Rules
-  rule_count: 66
+  name: 短.在线 API Rules
+  rule_count: 68
   severity_counts:
     error: 56
     hint: 0
-    info: 3
+    info: 5
     warn: 7
   slug: xn-s7y-xn-3ds443g-rules
 scopes:
-- name: Arasaka Oy Scopes
+- name: 短.在线 Scopes
   scope_count: 6
   slug: xn-s7y-xn-3ds443g-scopes
   summary_line: 6 scopes · authorizationCode
 score:
   band: developing
-  composite: 53.4
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.05
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 42.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -315,9 +351,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.37
+    base: 50.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.43
+    uncapped: 53.89
   coverage:
     artifact_dirs: 27
     catalog_earned: 69.8
@@ -325,13 +361,13 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.5
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
     contract_quality: 73.7
     developer_ergonomics: 34.3
-    discoverability: 75.0
+    discoverability: 76.7
     operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -347,7 +383,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.3
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -356,7 +392,7 @@ score:
       derived: 0
       marker_coverage: 100.0
       total: 6
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -367,24 +403,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
 - kind: authentication
-  name: Arasaka Oy Authentication
+  name: 短.在线 Authentication
   slug: xn-s7y-xn-3ds443g-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Arasaka Oy Domain Security
+  name: 短.在线 Domain Security
   slug: xn-s7y-xn-3ds443g-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Arasaka Oy Vulnerability Disclosure
+  name: 短.在线 Vulnerability Disclosure
   slug: xn-s7y-xn-3ds443g-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

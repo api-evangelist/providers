@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -117,7 +121,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/perchwell/capabilities/perchwell-capability-edges.yml
-  title: ''
+  title: Perchwell Business Capability Map
   type: CapabilityMap
   url: capabilities/perchwell-capability-edges.yml
 - group: agent
@@ -278,7 +282,7 @@ overview: 'Perchwell publishes 2 API contracts, indexed on the [APIs.io](https:/
 
 
   Perchwell''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 26 more developer resources.'
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -293,15 +297,15 @@ rules:
     warn: 1
   slug: perchwell-rules
 score:
-  band: developing
-  composite: 39.4
+  band: thin
+  composite: 39.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.23
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 23.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -311,7 +315,7 @@ score:
       weight: 0.1
     base: 38.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.38
+    uncapped: 39.35
   coverage:
     artifact_dirs: 27
     catalog_earned: 41.5
@@ -332,7 +336,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 39.5
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -348,9 +352,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -1906,7 +1910,7 @@ artifact_total: 211
 common:
 - group: other
   href: https://artifacts.apis.io/gzw-data/capabilities/gzw-data-capability-edges.yml
-  title: ''
+  title: GZW Data API Business Capability Map
   type: CapabilityMap
   url: capabilities/gzw-data-capability-edges.yml
 - group: company
@@ -1915,62 +1919,62 @@ common:
   url: https://gzw-data.dev/
 - group: design
   href: https://artifacts.apis.io/gzw-data/vocabulary/gzw-data-vocabulary.yml
-  title: ''
+  title: Field vocabulary derived from the 85 published dataset schemas
   type: Vocabulary
   url: vocabulary/gzw-data-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/gzw-data/rules/gzw-data-spectral.yaml
-  title: ''
+  title: Spectral ruleset written against this provider's own contract gaps
   type: SpectralRules
   url: rules/gzw-data-spectral.yaml
 - group: start
   href: https://artifacts.apis.io/gzw-data/sandbox/gzw-data-sandbox.yml
-  title: ''
+  title: Sandbox posture — no test credentials exist; production is the safe environment
   type: Sandbox
   url: sandbox/gzw-data-sandbox.yml
 - group: agent
   href: https://artifacts.apis.io/gzw-data/well-known/gzw-data-well-known.yml
-  title: ''
+  title: /.well-known/ discovery probe (security.txt served, everything else 404)
   type: WellKnown
   url: well-known/gzw-data-well-known.yml
 - group: auth
-  title: ''
+  title: RFC 9116 security.txt
   type: SecurityTxt
   url: https://gzw-data.dev/.well-known/security.txt
 - group: auth
-  title: ''
+  title: Security Policy (vulnerability disclosure)
   type: Security
   url: https://github.com/ZoniBoy00/gzw-data/blob/main/SECURITY.md
 - group: operate
   href: https://artifacts.apis.io/gzw-data/changelog/gzw-data-changelog.yml
-  title: ''
+  title: Snapshot version + dataset change feed
   type: ChangeLog
   url: changelog/gzw-data-changelog.yml
 - group: build
   href: https://artifacts.apis.io/gzw-data/examples/_index.yml
-  title: ''
+  title: Captured live request/response examples
   type: Examples
   url: examples/_index.yml
 - group: docs
   href: https://artifacts.apis.io/gzw-data/json-schema/_index.yml
-  title: ''
+  title: JSON Schema 2020-12 per dataset, derived from components.schemas
   type: JSONSchema
   url: json-schema/_index.yml
 - group: agent
   href: https://artifacts.apis.io/gzw-data/llms/gzw-data-llms.txt
-  title: ''
+  title: Provider-published llms.txt (verbatim)
   type: LLMsTxt
   url: llms/gzw-data-llms.txt
 - group: other
-  title: ''
+  title: API Playground — run read-only requests without writing code
   type: Playground
   url: https://gzw-data.dev/playground/
 - group: commercial
-  title: ''
+  title: Pricing block on the developer reference — free, no usage plan or account
   type: Pricing
   url: https://gzw-data.dev/docs/
 - group: operate
-  title: ''
+  title: Feedback desk — bug, missing data, feature or API support
   type: HelpCenter
   url: https://gzw-data.dev/feedback/
 - group: agent
@@ -1984,7 +1988,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/gzw-data-vulnerability-disclosure.yml
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/ZoniBoy00/gzw-data/blob/main/LICENSE
 - group: auth
@@ -2452,7 +2456,7 @@ plans:
 - name: GZW Data API Plans Pricing
   plan_count: 1
   slug: gzw-data-plans-pricing
-random_paper: 15
+random_paper: 39
 rate_limits:
 - limit_count: 1
   name: GZW Data API Rate Limits
@@ -2472,18 +2476,18 @@ rules:
   slug: gzw-data-spectral
 score:
   band: strong
-  composite: 58.2
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.97
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 33.1
       weight: 0.15
     base: 55.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.21
+    uncapped: 58.62
   coverage:
     artifact_dirs: 36
     catalog_earned: 58.8
@@ -2491,7 +2495,7 @@ score:
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
@@ -2499,7 +2503,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 83.9
     operational_transparency: 52.4
-  previous_composite: 58.5
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2515,9 +2519,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

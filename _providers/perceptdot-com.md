@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-12-12'
+  score: 27.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -72,7 +76,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/perceptdot-com/capabilities/perceptdot-com-capability-edges.yml
-  title: ''
+  title: perceptdot Business Capability Map
   type: CapabilityMap
   url: capabilities/perceptdot-com-capability-edges.yml
 - group: agent
@@ -189,7 +193,7 @@ overview: 'perceptdot publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   perceptdot''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 18
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -209,10 +213,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -222,9 +226,9 @@ score:
       weight: 0.1
     base: 31.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.18
+    uncapped: 31.2
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
@@ -259,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -274,7 +278,7 @@ security:
 - kind: domain-security
   name: perceptdot Domain Security
   slug: perceptdot-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: perceptdot-com
 tags:
 - Artificial Intelligence

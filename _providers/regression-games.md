@@ -27,72 +27,81 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
-- group: company
-  title: ''
-  type: Website
-  url: https://regression.gg
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/Regression-Games
-- group: company
-  title: ''
-  type: Blog
-  url: https://medium.com/ai-and-games-by-regression-games
-- group: operate
-  title: ''
-  type: Support
-  url: https://discord.gg/925SYVse2H
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://regression.gg/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://regression.gg/privacy-policy
-- group: operate
-  href: https://artifacts.apis.io/regression-games/changelog/regression-games-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/regression-games-changelog.yml
-- group: build
-  href: https://artifacts.apis.io/regression-games/packages/regression-games-packages.yml
-  title: ''
-  type: Packages
-  url: packages/regression-games-packages.yml
-- group: build
-  href: https://artifacts.apis.io/regression-games/packages/regression-games-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/regression-games-packages.yml
 - group: auth
   href: https://artifacts.apis.io/regression-games/security/regression-games-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/regression-games-domain-security.yml
+- group: company
+  title: Regression Games
+  type: Website
+  url: https://regression.gg
+- group: build
+  title: Regression-Games on GitHub
+  type: GitHubOrganization
+  url: https://github.com/Regression-Games
+- group: company
+  title: AI and Games by Regression Games
+  type: Blog
+  url: https://medium.com/ai-and-games-by-regression-games
+- group: operate
+  title: Regression Games Discord
+  type: Support
+  url: https://discord.gg/925SYVse2H
+- group: commercial
+  title: Terms of Service
+  type: TermsOfService
+  url: https://regression.gg/terms-of-service
+- group: commercial
+  title: Privacy Policy
+  type: PrivacyPolicy
+  url: https://regression.gg/privacy-policy
+- group: operate
+  href: https://artifacts.apis.io/regression-games/changelog/regression-games-changelog.yml
+  title: Patch Notes / Release history
+  type: ChangeLog
+  url: changelog/regression-games-changelog.yml
+- group: build
+  href: https://artifacts.apis.io/regression-games/packages/regression-games-packages.yml
+  title: Client packages and SDKs
+  type: Packages
+  url: packages/regression-games-packages.yml
+- group: build
+  href: https://artifacts.apis.io/regression-games/packages/regression-games-packages.yml
+  title: Regression Games SDKs
+  type: SDKs
+  url: packages/regression-games-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/regression-games/security/regression-games-domain-security.yml
+  title: Domain security posture
+  type: DomainSecurity
+  url: security/regression-games-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/regression-games/llms/regression-games-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/regression-games-llms.txt
 - group: commercial
@@ -126,22 +135,22 @@ network: true
 overview: 'Regression Games is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Gaming, Game Development, and Testing.
 
 
-  Regression Games'' developer surface includes engineering blog, support, changelog, and 12 more developer resources.'
-random_paper: 7
+  Regression Games'' developer surface includes engineering blog, support, changelog, and 13 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 15.6
+  composite: 15.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -1.23
       facet: regulatory
       mean: 15.1
-      score: 7.3
+      score: 6.9
       weight: 0.15
     base: 16.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.6
+    uncapped: 15.54
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -157,16 +166,16 @@ score:
     developer_ergonomics: 14.0
     discoverability: 55.4
     operational_transparency: 19.0
-  previous_composite: 15.7
+  previous_composite: 15.6
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

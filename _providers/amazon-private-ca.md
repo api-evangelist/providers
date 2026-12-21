@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 4
@@ -234,7 +238,7 @@ apis:
     question: Does deleting a certificate template revoke the certificates it issued?
   phrasing_ops: 5
   slug: amazon-private-ca-templates-api
-artifact_total: 332
+artifact_total: 337
 collections:
 - collection_type: postman
   name: 'AWS Certificate Manager Private Certificate Authority #X Amz Target=ACMPrivateCA.CreateCertificateAuthority #X Amz Target=ACMPrivateCA.CreateCertificateAuthority #X Amz Target=ACMPrivateCA.CreateCertificateAuthority API'
@@ -516,7 +520,7 @@ common:
   url: finops/amazon-private-ca-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-private-ca/capabilities/amazon-private-ca-capability-edges.yml
-  title: ''
+  title: Amazon Private CA Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-private-ca-capability-edges.yml
 - group: company
@@ -1658,6 +1662,10 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-private-ca-validity-example.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-private-ca/terms/amazon-private-ca-terms-of-service.yml
   title: ''
@@ -1894,6 +1902,17 @@ finops:
   slug: amazon-private-ca-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Integrate Private CA with ACM to manage and deploy certificates on AWS services.
+  name: AWS Certificate Manager
+- description: Use Private CA to provision certificates for IoT devices connecting to AWS IoT Core.
+  name: AWS IoT Core
+- description: Integrate with cert-manager for automated certificate provisioning in Kubernetes clusters.
+  name: Kubernetes
+- description: Issue certificates for service mesh and pod-to-pod TLS in EKS clusters.
+  name: Amazon EKS
+- description: Store and rotate private keys associated with issued certificates.
+  name: AWS Secrets Manager
 json_schemas:
 - name: AccessDescription
   property_count: 2
@@ -2488,7 +2507,7 @@ overview: 'Amazon Private CA is listed with 8 APIs on the [APIs.io](https://apis
   The Amazon Private CA catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Private CA''s developer surface includes CLI, signup flow, API reference, getting-started guide, authentication, developer portal, documentation, and 259 more developer resources.'
+  Amazon Private CA''s developer surface includes CLI, signup flow, API reference, getting-started guide, authentication, developer portal, documentation, and 260 more developer resources.'
 plans:
 - name: Amazon Private CA Plans Pricing
   plan_count: 10
@@ -2536,14 +2555,14 @@ rules:
   slug: amazon-private-ca-spectral-rules
 score:
   band: exemplar
-  composite: 80.6
+  composite: 80.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2553,7 +2572,7 @@ score:
       weight: 0.1
     base: 78.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.61
+    uncapped: 80.82
   coverage:
     artifact_dirs: 49
     catalog_earned: 96.0
@@ -2574,7 +2593,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 80.4
+  previous_composite: 80.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2590,9 +2609,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

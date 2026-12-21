@@ -38,7 +38,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/employercostcalculator-co-uk/capabilities/employercostcalculator-co-uk-capability-edges.yml
-  title: ''
+  title: Employer Cost Calculator Business Capability Map
   type: CapabilityMap
   url: capabilities/employercostcalculator-co-uk-capability-edges.yml
 - group: agent
@@ -164,7 +164,7 @@ overview: 'Employer Cost Calculator publishes 2 API contracts, indexed on the [A
 
 
   Employer Cost Calculator''s developer surface includes authentication and 22 more developer resources.'
-random_paper: 24
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 94

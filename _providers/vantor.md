@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-12-12'
+  score: 28.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 2
@@ -463,12 +467,12 @@ common:
   url: https://vantor.com/blog/
 - group: other
   href: https://artifacts.apis.io/vantor/capabilities/vantor-capability-edges.yml
-  title: ''
+  title: Vantor Business Capability Map
   type: CapabilityMap
   url: capabilities/vantor-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/vantor/capabilities/maxar-technologies-capability-edges.yml
-  title: ''
+  title: Maxar Technologies Business Capability Map
   type: CapabilityMap
   url: capabilities/maxar-technologies-capability-edges.yml
 - group: build
@@ -556,6 +560,14 @@ common:
   url: https://hub.vantor.com/docs/release-notes
 - group: build
   title: ''
+  type: Integrations
+  url: https://hub.vantor.com/docs/integrations/qgis
+- group: build
+  title: ''
+  type: Integrations
+  url: https://hub.vantor.com/docs/integrations/arcgispro
+- group: build
+  title: ''
   type: SampleProjects
   url: https://hub.vantor.com/sample-projects/
 - group: build
@@ -628,11 +640,11 @@ common:
   type: JSONLD
   url: json-ld/maxar-technologies-context.jsonld
 coverage:
-  checked: '2026-12-10'
-  detail: Docs at https://hub.vantor.com/docs/ redirect via 301 to https://pro.maxar.com which serves a JS‑rendered hub with no OpenAPI/AsyncAPI/GraphQL spec.
+  checked: '2026-12-13'
+  detail: Documentation at https://hub.vantor.com/docs is rendered via Docusaurus and provides no machine‑readable OpenAPI or AsyncAPI spec.
   evidence:
-  - status: 301
-    url: https://hub.vantor.com/docs/
+  - status: 200
+    url: https://hub.vantor.com/docs
   reason: js-rendered-docs
   state: unreadable
 created: '2026-05-22'
@@ -796,12 +808,12 @@ overview: 'Vantor publishes 31 API contracts, indexed on the [APIs.io](https://a
   The Vantor catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Vantor''s developer surface includes getting-started guide, engineering blog, authentication, documentation, GitHub presence, changelog, and 51 more developer resources.'
+  Vantor''s developer surface includes getting-started guide, engineering blog, authentication, documentation, GitHub presence, changelog, and 53 more developer resources.'
 plans:
 - name: Maxar Technologies Plans Pricing
   plan_count: 4
   slug: maxar-technologies-plans-pricing
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 6
   name: Maxar Technologies Rate Limits
@@ -844,14 +856,14 @@ rules:
   slug: vantor-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 45.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -859,25 +871,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.74
+    base: 46.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.39
+    uncapped: 45.85
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 37
     catalog_earned: 75.0
     catalog_earned_first_party: 0.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.6
+  delta: 0.4
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
-    contract_quality: 68.8
+    contract_quality: 69.0
     developer_ergonomics: 57.1
     discoverability: 75.0
     operational_transparency: 26.2
-  previous_composite: 39.8
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -886,17 +898,17 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 24
-    mcp: derived
+    mcp: unknown
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

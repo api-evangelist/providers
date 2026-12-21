@@ -38,7 +38,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/eligiblebydescent-com/capabilities/eligiblebydescent-com-capability-edges.yml
-  title: ''
+  title: Eligible By Descent Business Capability Map
   type: CapabilityMap
   url: capabilities/eligiblebydescent-com-capability-edges.yml
 - group: agent
@@ -155,7 +155,7 @@ overview: 'Eligible By Descent publishes 1 API contract, indexed on the [APIs.io
 
 
   Eligible By Descent''s developer surface includes authentication, support, and 19 more developer resources.'
-random_paper: 26
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 90

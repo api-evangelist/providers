@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.0
-  scored_at: '2026-12-12'
+  score: 65.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 927
   human_in_the_loop: 11
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 1567
   slug: posthog-agentic-access
   summary_line: 1567 operations · 927 acting · 11 human-in-the-loop
-api_count: 2
+api_count: 3
 apis:
 - description: The PostHog Capture API allows developers to send events, identify users, and set user or group properties from any server or client. It is the primary ingestion endpoint for sending analytics data to
   name: PostHog Capture API
@@ -127,30 +131,30 @@ apis:
   description: The alerts API from PostHog — 6 operation(s) for alerts.
   name: PostHog Alerts API
   phrasing_intents:
-  - id: environments_alerts_list
-    intent: List legacy environment alerts
-    question: How do I list the alerts configured in a legacy environment?
-  - id: environments_alerts_create
-    intent: Create an environment-level alert
-    question: How do I create an alert on a legacy environment that watches an insight?
-  - id: environments_alerts_retrieve
-    intent: Get a legacy environment alert
-    question: How do I look up one alert in a legacy environment?
-  - id: environments_alerts_update
-    intent: Replace an environment-level alert
-    question: How do I fully replace an alert on a legacy environment?
-  - id: environments_alerts_partial_update
-    intent: Update an old-environment alert
-    question: How do I rename an alert through the deprecated environment endpoint?
-  - id: environments_alerts_destroy
-    intent: Delete an environment-level alert
-    question: How do I delete an alert from a legacy environment?
-  - id: environments_alerts_simulate_create
-    intent: Simulate an environment detector
-    question: How do I test a detector on an insight's data in a legacy environment?
   - id: alerts_list
     intent: List project alerts
     question: How do I list the alerts in a project?
+  - id: alerts_create
+    intent: Create a project alert
+    question: How do I create an alert on a project that watches an insight?
+  - id: alerts_retrieve
+    intent: Get a project alert
+    question: How do I look up one alert in a project?
+  - id: alerts_update
+    intent: Replace a project alert
+    question: How do I fully replace an alert on a project?
+  - id: alerts_partial_update
+    intent: Update a project alert
+    question: How do I change the threshold of an insight alert?
+  - id: alerts_destroy
+    intent: Delete a project alert
+    question: How do I delete an alert from a project?
+  - id: alerts_simulate_create
+    intent: Simulate a detector on a project insight
+    question: How do I test a detector on an insight's data in a project?
+  - id: environments_alerts_list
+    intent: List legacy environment alerts
+    question: How do I list the alerts configured in a legacy environment?
   phrasing_ops: 14
   slug: posthog-alerts-api
 - baseURL: https://app.posthog.com/api
@@ -158,30 +162,30 @@ apis:
   description: The batch_exports API from PostHog — 40 operation(s) for batch_exports.
   name: PostHog Batch Exports API
   phrasing_intents:
-  - id: environments_batch_exports_list
-    intent: List batch exports for an environment
-    question: Which batch exports are configured for my environment?
-  - id: environments_batch_exports_create
-    intent: Create a batch export
-    question: How do I export events to a destination on a schedule?
-  - id: environments_batch_exports_backfills_list
+  - id: batch_exports_list
+    intent: List batch exports in a project
+    question: Which batch exports are set up in my project?
+  - id: batch_exports_create
+    intent: Create a batch export to a destination
+    question: How do I export my events to an external warehouse on a schedule?
+  - id: batch_exports_backfills_list
     intent: List backfills for a batch export
-    question: Which backfills have run for a batch export?
-  - id: environments_batch_exports_backfills_create
-    intent: Start a backfill for a batch export
-    question: How do I re-export historical data to a destination?
-  - id: environments_batch_exports_backfills_retrieve
+    question: Which backfills have been run for a scheduled batch export?
+  - id: batch_exports_backfills_create
+    intent: Backfill a batch export
+    question: How do I backfill a batch export with a start and end date?
+  - id: batch_exports_backfills_retrieve
     intent: Get a batch export backfill
-    question: What is the status of a batch export backfill?
-  - id: environments_batch_exports_backfills_cancel_create
+    question: What progress and status does a backfill have?
+  - id: batch_exports_backfills_cancel_create
     intent: Cancel a batch export backfill
-    question: How do I stop a backfill that is still running?
-  - id: environments_batch_exports_runs_list
+    question: How do I stop a batch export backfill that's running?
+  - id: batch_exports_runs_list
     intent: List runs of a batch export
-    question: Which runs have been executed for a batch export?
-  - id: environments_batch_exports_runs_retrieve
+    question: When did a batch export last run and did it succeed?
+  - id: batch_exports_runs_retrieve
     intent: Get a batch export run
-    question: What happened in a specific batch export run?
+    question: Did a specific batch export run succeed?
   phrasing_ops: 54
   slug: posthog-batch-exports-api
 - baseURL: https://app.posthog.com/api
@@ -202,18 +206,6 @@ apis:
   description: The conversations API from PostHog — 14 operation(s) for conversations.
   name: PostHog Conversations API
   phrasing_intents:
-  - id: conversations_views_list
-    intent: List saved conversation views
-    question: Which saved views of my conversations exist?
-  - id: conversations_views_create
-    intent: Create a saved conversation view
-    question: How do I save a filter as a named view of conversations?
-  - id: conversations_views_retrieve
-    intent: Get a saved conversation view
-    question: What filters does a particular saved view use?
-  - id: conversations_views_destroy
-    intent: Delete a saved conversation view
-    question: How do I remove a saved conversation view?
   - id: conversations_tickets_list
     intent: List conversation tickets
     question: Which conversation tickets are open right now?
@@ -226,6 +218,18 @@ apis:
   - id: conversations_tickets_update
     intent: Update a conversation ticket
     question: How do I change the assignee on a conversation ticket?
+  - id: conversations_tickets_partial_update
+    intent: Change a conversation ticket's fields
+    question: How do I change just the priority or assignee of a ticket?
+  - id: conversations_tickets_destroy
+    intent: Delete a conversation ticket
+    question: How do I delete a conversation ticket?
+  - id: conversations_tickets_bulk_update_tags_create
+    intent: Add, remove or set tags on many tickets
+    question: How do I tag many conversation tickets at once?
+  - id: conversations_tickets_unread_count_retrieve
+    intent: Count unread conversation tickets
+    question: How many conversation tickets are unread by my team?
   phrasing_ops: 13
   slug: posthog-conversations-api
 - baseURL: https://app.posthog.com/api
@@ -263,22 +267,22 @@ apis:
   description: The customer_journeys API from PostHog — 2 operation(s) for customer_journeys.
   name: PostHog Customer Journeys API
   phrasing_intents:
-  - id: customer_journeys_list
+  - id: getApiEnvironmentsByProjectIdCustomerJourneys
     intent: List customer journeys
     question: Which customer journeys are set up in my project?
-  - id: customer_journeys_create
+  - id: postApiEnvironmentsByProjectIdCustomerJourneys
     intent: Create a customer journey
     question: How do I create a journey that tracks a user's path through my product?
-  - id: customer_journeys_retrieve
+  - id: getApiEnvironmentsByProjectIdCustomerJourneysById
     intent: Get a customer journey
     question: What insight and name does a specific customer journey have?
-  - id: customer_journeys_update
+  - id: putApiEnvironmentsByProjectIdCustomerJourneysById
     intent: Replace a customer journey
     question: How do I overwrite a customer journey's insight and name?
-  - id: customer_journeys_partial_update
+  - id: patchApiEnvironmentsByProjectIdCustomerJourneysById
     intent: Rename or edit a customer journey
     question: Can I rename a customer journey without resending its insight?
-  - id: customer_journeys_destroy
+  - id: deleteApiEnvironmentsByProjectIdCustomerJourneysById
     intent: Delete a customer journey
     question: Can I delete a customer journey I no longer track?
   phrasing_ops: 6
@@ -288,22 +292,22 @@ apis:
   description: The customer_profile_configs API from PostHog — 2 operation(s) for customer_profile_configs.
   name: PostHog Customer Profile Configs API
   phrasing_intents:
-  - id: customer_profile_configs_list
+  - id: getApiEnvironmentsByProjectIdCustomerProfileConfigs
     intent: List customer profile configs
     question: Which customer profile configs are set up for my project?
-  - id: customer_profile_configs_create
+  - id: postApiEnvironmentsByProjectIdCustomerProfileConfigs
     intent: Create a customer profile config
     question: How do I add a new customer profile config for a person or group?
-  - id: customer_profile_configs_retrieve
+  - id: getApiEnvironmentsByProjectIdCustomerProfileConfigsById
     intent: Get a customer profile config
     question: What scope and sidebar does a specific customer profile config have?
-  - id: customer_profile_configs_update
+  - id: putApiEnvironmentsByProjectIdCustomerProfileConfigsById
     intent: Replace a customer profile config
     question: How do I overwrite a customer profile config entirely?
-  - id: customer_profile_configs_partial_update
+  - id: patchApiEnvironmentsByProjectIdCustomerProfileConfigsById
     intent: Edit a customer profile config
     question: Can I change just the sidebar of a customer profile config?
-  - id: customer_profile_configs_destroy
+  - id: deleteApiEnvironmentsByProjectIdCustomerProfileConfigsById
     intent: Delete the customer profile config
     question: How do I delete a customer profile config?
   phrasing_ops: 6
@@ -402,30 +406,30 @@ apis:
   description: The endpoints API from PostHog — 16 operation(s) for endpoints.
   name: PostHog Endpoints API
   phrasing_intents:
-  - id: environments_endpoints_list
-    intent: List endpoints in an environment
-    question: Which endpoints exist in an older environment?
-  - id: environments_endpoints_create
-    intent: Create an endpoint in an environment
-    question: How do I create a new endpoint in an environment?
-  - id: environments_endpoints_retrieve
-    intent: Get an endpoint in an environment
-    question: Is a given named endpoint in this environment materialized?
-  - id: environments_endpoints_update
-    intent: Replace an endpoint in an environment
-    question: How do I overwrite an endpoint's query in an environment?
-  - id: environments_endpoints_partial_update
-    intent: Patch an endpoint in an environment
-    question: Can I change just the description of an endpoint in an environment?
-  - id: environments_endpoints_destroy
-    intent: Delete an endpoint in an environment
-    question: How do I delete an endpoint from an environment?
-  - id: environments_endpoints_materialization_preview_create
-    intent: Preview materialization of an endpoint
-    question: What will an endpoint's query look like after materialization?
-  - id: environments_endpoints_materialization_status_retrieve
-    intent: Check an environment endpoint's materialization status
-    question: Has the endpoint in my environment been materialized yet?
+  - id: endpoints_list
+    intent: List endpoints in a project
+    question: Which endpoints exist in my project?
+  - id: endpoints_create
+    intent: Create an endpoint in a project
+    question: How do I create a new endpoint in a project?
+  - id: endpoints_retrieve
+    intent: Get a project endpoint
+    question: What does a materialized project endpoint return?
+  - id: endpoints_update
+    intent: Replace an endpoint in a project
+    question: How do I overwrite an endpoint's query in a project?
+  - id: endpoints_partial_update
+    intent: Patch an endpoint in a project
+    question: Can I change just the description of an endpoint in a project?
+  - id: endpoints_destroy
+    intent: Delete an endpoint in a project
+    question: How do I delete an endpoint from a project?
+  - id: endpoints_materialization_preview_create
+    intent: Preview an endpoint's materialization transform
+    question: How would a project endpoint look once its materialization is built?
+  - id: endpoints_materialization_status_retrieve
+    intent: Check whether an endpoint has been materialized
+    question: Has my custom endpoint finished materializing?
   phrasing_ops: 26
   slug: posthog-endpoints-api
 - baseURL: https://app.posthog.com/api
@@ -464,30 +468,30 @@ apis:
   description: The error_tracking API from PostHog — 56 operation(s) for error_tracking.
   name: PostHog Error Tracking API
   phrasing_intents:
-  - id: environments_error_tracking_releases_list
-    intent: List error tracking releases for an environment
-    question: Which error tracking releases are available in my environment?
-  - id: environments_error_tracking_releases_create
-    intent: Create an error tracking release for an environment
-    question: How do I register a new error tracking release for an environment?
-  - id: environments_error_tracking_releases_retrieve
+  - id: error_tracking_releases_list
+    intent: List error tracking releases
+    question: Which app releases are tracked for errors?
+  - id: error_tracking_releases_create
+    intent: Create an error tracking release
+    question: How do I add a new release to error tracking?
+  - id: error_tracking_releases_retrieve
     intent: Get an error tracking release
-    question: What version and hash does a specific error tracking release have?
-  - id: environments_error_tracking_releases_update
+    question: How do I see one error tracking release?
+  - id: error_tracking_releases_update
     intent: Replace an error tracking release
-    question: Can I overwrite an existing error tracking release's version and hash?
-  - id: environments_error_tracking_releases_partial_update
-    intent: Patch an error tracking release
-    question: Can I change just the version of an error tracking release?
-  - id: environments_error_tracking_releases_destroy
+    question: How do I fully replace a release's version and hash?
+  - id: error_tracking_releases_partial_update
+    intent: Update an error tracking release
+    question: How do I add metadata to an error tracking release?
+  - id: error_tracking_releases_destroy
     intent: Delete an error tracking release
-    question: How do I remove an error tracking release from an environment?
-  - id: environments_error_tracking_releases_hash_retrieve
-    intent: Look up an error tracking release by hash
-    question: Which release does a given error tracking release hash belong to?
-  - id: environments_error_tracking_symbol_sets_list
-    intent: List error tracking symbol sets for an environment
-    question: What source maps are uploaded for error tracking in my environment?
+    question: Can I delete an error tracking release?
+  - id: error_tracking_releases_hash_retrieve
+    intent: Find an error tracking release by its hash
+    question: Which release does a given source map hash belong to?
+  - id: error_tracking_symbol_sets_list
+    intent: List error symbol sets
+    question: Which symbol sets are loaded for error tracking?
   phrasing_ops: 90
   slug: posthog-error-tracking-api
 - baseURL: https://app.posthog.com/api
@@ -495,16 +499,16 @@ apis:
   description: The event_filter API from PostHog — 3 operation(s) for event_filter.
   name: PostHog Event Filter API
   phrasing_intents:
-  - id: event_filter_retrieve
+  - id: getApiEnvironmentsByProjectIdEventFilter
     intent: Get the event filter config
     question: What event filter is my team using?
-  - id: event_filter_create
+  - id: postApiEnvironmentsByProjectIdEventFilter
     intent: Create or update the event filter
     question: How do I drop events that match a condition?
-  - id: event_filter_metrics_retrieve
+  - id: getApiEnvironmentsByProjectIdEventFilterMetrics
     intent: Get event filter time-series metrics
     question: How many events has my event filter dropped over time?
-  - id: event_filter_metrics_totals_retrieve
+  - id: getApiEnvironmentsByProjectIdEventFilterMetricsTotals
     intent: Get aggregate event filter metric totals
     question: What are the total counts for my event filter, summed up rather than over time?
   phrasing_ops: 4
@@ -536,15 +540,6 @@ apis:
   description: The events API from PostHog — 6 operation(s) for events.
   name: PostHog Events API
   phrasing_intents:
-  - id: environments_events_list
-    intent: List events in an environment (deprecated)
-    question: Can I still list events in an environment with the deprecated environment endpoint?
-  - id: environments_events_retrieve
-    intent: Get an event in an environment (deprecated)
-    question: Can I fetch a single event by ID in an environment with the deprecated endpoint?
-  - id: environments_events_values_retrieve
-    intent: Get event values in an environment (deprecated)
-    question: Can I still get distinct values for an event property in an environment?
   - id: events_list
     intent: List events in a project
     question: How do I list events for a project using the projects endpoint?
@@ -554,6 +549,15 @@ apis:
   - id: events_values_retrieve
     intent: Get event values in a project
     question: How do I get the distinct values of an event property in a project?
+  - id: environments_events_list
+    intent: List events in an environment (deprecated)
+    question: Can I still list events in an environment with the deprecated environment endpoint?
+  - id: environments_events_retrieve
+    intent: Get an event in an environment (deprecated)
+    question: Can I fetch a single event by ID in an environment with the deprecated endpoint?
+  - id: environments_events_values_retrieve
+    intent: Get event values in an environment (deprecated)
+    question: Can I still get distinct values for an event property in an environment?
   phrasing_ops: 6
   slug: posthog-events-api
 - baseURL: https://app.posthog.com/api
@@ -673,30 +677,30 @@ apis:
   description: The file_system_shortcut API from PostHog — 6 operation(s) for file_system_shortcut.
   name: PostHog File System Shortcut API
   phrasing_intents:
-  - id: environments_file_system_shortcut_list
-    intent: List file system shortcuts in an environment
-    question: How do I see the file system shortcuts in an environment?
-  - id: environments_file_system_shortcut_create
-    intent: Create a file system shortcut in an environment
-    question: How do I add a file system shortcut to an environment?
-  - id: environments_file_system_shortcut_retrieve
-    intent: Get a file system shortcut in an environment
-    question: How do I read one file system shortcut in an environment?
-  - id: environments_file_system_shortcut_update
-    intent: Replace a file system shortcut in an environment
-    question: How do I overwrite an existing file system shortcut in an environment?
-  - id: environments_file_system_shortcut_partial_update
-    intent: Change a file system shortcut in an environment
-    question: How do I change just the path of a shortcut in an environment?
-  - id: environments_file_system_shortcut_destroy
-    intent: Delete a file system shortcut in an environment
-    question: How do I remove a file system shortcut from an environment?
-  - id: environments_file_system_shortcut_reorder_create
-    intent: Reorder shortcuts in an environment
-    question: How do I change the display order of shortcuts in an environment?
   - id: file_system_shortcut_list
     intent: List file system shortcuts in a project
     question: How do I see the file system shortcuts in a project?
+  - id: file_system_shortcut_create
+    intent: Create a file system shortcut in a project
+    question: How do I add a file system shortcut to a project?
+  - id: file_system_shortcut_retrieve
+    intent: Get a file system shortcut in a project
+    question: How do I read one file system shortcut in a project?
+  - id: file_system_shortcut_update
+    intent: Update a file system shortcut
+    question: Can I change the path of a file system shortcut?
+  - id: file_system_shortcut_partial_update
+    intent: Change a file system shortcut in a project
+    question: How do I change just the path of a shortcut in a project?
+  - id: file_system_shortcut_destroy
+    intent: Delete a file system shortcut in a project
+    question: How do I remove a file system shortcut from a project?
+  - id: file_system_shortcut_reorder_create
+    intent: Reorder shortcuts in a project
+    question: How do I change the display order of shortcuts in a project?
+  - id: environments_file_system_shortcut_list
+    intent: List file system shortcuts in an environment
+    question: How do I see the file system shortcuts in an environment?
   phrasing_ops: 14
   slug: posthog-file-system-shortcut-api
 - baseURL: https://app.posthog.com/api
@@ -736,19 +740,19 @@ apis:
   description: The health_issues API from PostHog — 4 operation(s) for health_issues.
   name: PostHog Health Issues API
   phrasing_intents:
-  - id: health_issues_list
+  - id: getApiEnvironmentsByProjectIdHealthIssues
     intent: List health issues in a project
     question: What health issues are flagged in my project?
-  - id: health_issues_retrieve
+  - id: getApiEnvironmentsByProjectIdHealthIssuesById
     intent: Get one health issue
     question: What is the status of a specific health issue?
-  - id: health_issues_partial_update
+  - id: patchApiEnvironmentsByProjectIdHealthIssuesById
     intent: Change a health issue's status or severity
     question: Can I mark a health issue as resolved without replacing its payload?
-  - id: health_issues_resolve_create
+  - id: postApiEnvironmentsByProjectIdHealthIssuesByIdResolve
     intent: Resolve a health issue with a payload
     question: How do I close a health issue and record why?
-  - id: health_issues_summary_retrieve
+  - id: getApiEnvironmentsByProjectIdHealthIssuesSummary
     intent: Get a health issue summary for a project
     question: How many health issues of each severity does my project have?
   phrasing_ops: 5
@@ -758,12 +762,12 @@ apis:
   description: The heatmap_screenshots API from PostHog — 2 operation(s) for heatmap_screenshots.
   name: PostHog Heatmap Screenshots API
   phrasing_intents:
-  - id: environments_heatmap_screenshots_content_retrieve
-    intent: Get a heatmap screenshot (legacy path)
-    question: How do I download a saved heatmap screenshot using the legacy environment path?
   - id: heatmap_screenshots_content_retrieve
     intent: Get a heatmap screenshot
     question: How do I download a saved heatmap screenshot by its ID?
+  - id: environments_heatmap_screenshots_content_retrieve
+    intent: Get a heatmap screenshot (legacy path)
+    question: How do I download a saved heatmap screenshot using the legacy environment path?
   phrasing_ops: 2
   slug: posthog-heatmap-screenshots-api
 - baseURL: https://app.posthog.com/api
@@ -787,30 +791,30 @@ apis:
   description: The hog_functions API from PostHog — 20 operation(s) for hog_functions.
   name: PostHog Hog Functions API
   phrasing_intents:
-  - id: environments_hog_functions_list
-    intent: List Hog functions in an environment
-    question: What Hog functions are set up in my legacy environment?
-  - id: environments_hog_functions_create
-    intent: Create a Hog function in an environment
-    question: How do I add a Hog function to an environment using the legacy endpoint?
-  - id: environments_hog_functions_retrieve
-    intent: Get a Hog function in an environment
-    question: What filters and mappings does a specific Hog function in an environment have?
-  - id: environments_hog_functions_update
-    intent: Replace a Hog function in an environment
-    question: How do I overwrite an existing Hog function in an environment?
-  - id: environments_hog_functions_partial_update
-    intent: Update a Hog function in an environment
-    question: How do I disable just one Hog function in an environment?
-  - id: environments_hog_functions_destroy
-    intent: Delete a Hog function in an environment
-    question: Can I hard delete a Hog function from an environment?
-  - id: environments_hog_functions_enable_backfills_create
-    intent: Enable backfills on a Hog function in an environment
-    question: How do I re-run an environment function on past events?
-  - id: environments_hog_functions_invocations_create
-    intent: Test a Hog function in an environment
-    question: How do I test a Hog function in an environment with a sample event?
+  - id: hog_functions_list
+    intent: List Hog functions in a project
+    question: What Hog functions exist in my project?
+  - id: hog_functions_create
+    intent: Create a Hog function in a project
+    question: How do I add a Hog function to a project?
+  - id: hog_functions_retrieve
+    intent: Get a Hog function in a project
+    question: What filters and mappings does a Hog function in my project have?
+  - id: hog_functions_update
+    intent: Replace a Hog function in a project
+    question: How do I overwrite an existing Hog function in a project?
+  - id: hog_functions_partial_update
+    intent: Update a Hog function in a project
+    question: How do I disable just one Hog function in a project?
+  - id: hog_functions_destroy
+    intent: Delete a Hog function in a project
+    question: Can I hard delete a Hog function from a project?
+  - id: hog_functions_enable_backfills_create
+    intent: Enable backfills for a Hog function
+    question: How do I turn on backfilling for a Hog function that already has events?
+  - id: hog_functions_invocations_create
+    intent: Test a Hog function with a sample event
+    question: Can I test a Hog function against a sample event before it runs on live events?
   phrasing_ops: 28
   slug: posthog-hog-functions-api
 - baseURL: https://app.posthog.com/api
@@ -818,18 +822,18 @@ apis:
   description: The insights API from PostHog — 36 operation(s) for insights.
   name: PostHog Insights API
   phrasing_intents:
-  - id: environments_insights_thresholds_list
-    intent: List thresholds on an insight (legacy)
-    question: How do I see the thresholds set on an insight in the legacy environments path?
-  - id: environments_insights_thresholds_retrieve
-    intent: Get one threshold on an insight (legacy)
-    question: How do I fetch a single threshold on an insight using the legacy environments path?
   - id: insights_thresholds_list
     intent: List thresholds on an insight
     question: Which thresholds are set on a saved insight?
   - id: insights_thresholds_retrieve
     intent: Get one threshold on an insight
     question: How do I fetch a single threshold on an insight?
+  - id: environments_insights_thresholds_list
+    intent: List thresholds on an insight (legacy)
+    question: How do I see the thresholds set on an insight in the legacy environments path?
+  - id: environments_insights_thresholds_retrieve
+    intent: Get one threshold on an insight (legacy)
+    question: How do I fetch a single threshold on an insight using the legacy environments path?
   phrasing_ops: 4
   slug: posthog-insights-api
 - baseURL: https://app.posthog.com/api
@@ -837,30 +841,30 @@ apis:
   description: The integrations API from PostHog — 52 operation(s) for integrations.
   name: PostHog Integrations API
   phrasing_intents:
-  - id: environments_integrations_list
-    intent: List integrations on an environment
-    question: Which integrations are configured on an environment?
-  - id: environments_integrations_create
-    intent: Create an integration on an environment
-    question: How do I add a new integration to an environment?
-  - id: environments_integrations_retrieve
-    intent: Get an environment integration
-    question: What are the settings of one integration on an environment?
-  - id: environments_integrations_destroy
-    intent: Delete an environment integration
-    question: How do I remove an integration from an environment?
-  - id: environments_integrations_channels_retrieve
-    intent: List an integration's channels
-    question: What channels does an integration have?
-  - id: environments_integrations_clickup_lists_retrieve
-    intent: List an integration's ClickUp lists
-    question: Which ClickUp lists can an integration post to?
-  - id: environments_integrations_clickup_spaces_retrieve
-    intent: List an integration's ClickUp spaces
-    question: What ClickUp spaces can an integration post to?
-  - id: environments_integrations_clickup_workspaces_retrieve
-    intent: List an integration's ClickUp workspaces
-    question: Which ClickUp workspaces can an integration post to?
+  - id: integrations_list
+    intent: List integrations in a project
+    question: Which integrations are connected to my project?
+  - id: integrations_create
+    intent: Create an integration
+    question: How do I connect a ClickUp workspace to my project?
+  - id: integrations_retrieve
+    intent: Get an integration in a project
+    question: What are the settings of a specific integration in my project?
+  - id: integrations_destroy
+    intent: Delete an integration from a project
+    question: Can I remove an integration from a project?
+  - id: integrations_channels_retrieve
+    intent: List channels an integration posts to
+    question: Which channels does an integration post to?
+  - id: integrations_clickup_lists_retrieve
+    intent: List ClickUp lists
+    question: Which ClickUp lists can I send issues to from PostHog?
+  - id: integrations_clickup_spaces_retrieve
+    intent: List ClickUp spaces an integration can post to
+    question: Which ClickUp spaces can an integration post to?
+  - id: integrations_clickup_workspaces_retrieve
+    intent: List ClickUp workspaces
+    question: What ClickUp workspaces can an integration send issues to?
   phrasing_ops: 54
   slug: posthog-integrations-api
 - baseURL: https://app.posthog.com/api
@@ -930,30 +934,30 @@ apis:
   description: The logs API from PostHog — 43 operation(s) for logs.
   name: PostHog Logs API
   phrasing_intents:
-  - id: environments_logs_alerts_list
-    intent: List log alerts in an environment
-    question: What log alerts are configured in my environment?
-  - id: environments_logs_alerts_create
+  - id: logs_alerts_list
+    intent: List log alerts in a project
+    question: Which log alerts are set up in my project?
+  - id: logs_alerts_create
     intent: Create a log alert
-    question: How do I get notified when log errors cross a threshold?
-  - id: environments_logs_alerts_retrieve
-    intent: Get a log alert
-    question: What filters and thresholds does a specific log alert use?
-  - id: environments_logs_alerts_update
+    question: How do I create a log alert that fires when error logs exceed a count?
+  - id: logs_alerts_retrieve
+    intent: Get a logs alert configuration
+    question: How do I view one logs alert's filter and threshold?
+  - id: logs_alerts_update
     intent: Replace a log alert
-    question: How do I change the filters on an existing log alert?
-  - id: environments_logs_alerts_partial_update
-    intent: Update fields of a log alert
-    question: Can I turn off a log alert without deleting it?
-  - id: environments_logs_alerts_destroy
-    intent: Delete a log alert
-    question: How do I delete a log alert I no longer need?
-  - id: environments_logs_alerts_destinations_create
-    intent: Add a notification destination to a log alert
-    question: How do I get a log alert's notifications sent to Slack?
-  - id: environments_logs_alerts_destinations_delete_create
-    intent: Delete a log alert's notification destination
-    question: How do I stop a log alert from sending notifications to one destination?
+    question: How do I change a log alert's filters and threshold?
+  - id: logs_alerts_partial_update
+    intent: Update a logs alert
+    question: Can I change the severity filters on a logs alert?
+  - id: logs_alerts_destroy
+    intent: Delete a logs alert configuration
+    question: How do I permanently remove a logs alert?
+  - id: logs_alerts_destinations_create
+    intent: Add a notification destination to a logs alert
+    question: How do I get a logs alert to post to a Slack channel?
+  - id: logs_alerts_destinations_delete_create
+    intent: Delete a logs alert destination
+    question: How do I stop a logs alert from notifying a destination?
   phrasing_ops: 63
   slug: posthog-logs-api
 - baseURL: https://app.posthog.com/api
@@ -961,10 +965,10 @@ apis:
   description: The managed_viewsets API from PostHog — 1 operation(s) for managed_viewsets.
   name: PostHog Managed Viewsets API
   phrasing_intents:
-  - id: managed_viewsets_retrieve
+  - id: getApiEnvironmentsByProjectIdManagedViewsetsByKind
     intent: List views in a managed viewset
     question: Which views are included in a managed viewset of a given kind?
-  - id: managed_viewsets_update
+  - id: putApiEnvironmentsByProjectIdManagedViewsetsByKind
     intent: Enable or disable a managed viewset
     question: How do I turn a managed viewset on or off for my project?
   phrasing_ops: 2
@@ -974,28 +978,28 @@ apis:
   description: The max API from PostHog — 7 operation(s) for max.
   name: PostHog Max API
   phrasing_intents:
-  - id: conversations_list
+  - id: getApiEnvironmentsByProjectIdConversations
     intent: List conversations in a project
     question: What conversations exist in my PostHog project?
-  - id: conversations_create
+  - id: postApiEnvironmentsByProjectIdConversations
     intent: Start or stream a conversation
     question: How do I start a new conversation with the AI agent?
-  - id: conversations_retrieve
+  - id: getApiEnvironmentsByProjectIdConversationsByConversation
     intent: Get a conversation
     question: What messages are in a particular conversation?
-  - id: conversations_append_message_create
+  - id: postApiEnvironmentsByProjectIdConversationsByConversationAppendMessage
     intent: Append a message without processing
     question: How do I add a message to a conversation without triggering AI processing?
-  - id: conversations_cancel_partial_update
+  - id: patchApiEnvironmentsByProjectIdConversationsByConversationCancel
     intent: Cancel a conversation's partial update
     question: How do I cancel a conversation that is still being processed?
-  - id: conversations_queue_retrieve
+  - id: getApiEnvironmentsByProjectIdConversationsByConversationQueue
     intent: Get a conversation's queue
     question: What is in the queue of a conversation?
-  - id: conversations_queue_create
+  - id: postApiEnvironmentsByProjectIdConversationsByConversationQueue
     intent: Queue a conversation
     question: How do I queue a conversation so it can be processed later?
-  - id: conversations_queue_partial_update
+  - id: patchApiEnvironmentsByProjectIdConversationsByConversationQueueByQueueId
     intent: Update a queued item
     question: How do I change the status of a queued item?
   phrasing_ops: 10
@@ -1005,7 +1009,7 @@ apis:
   description: The max_tools API from PostHog — 1 operation(s) for max_tools.
   name: PostHog Max Tools API
   phrasing_intents:
-  - id: max_tools_create_and_query_insight_create
+  - id: postApiEnvironmentsByProjectIdMaxToolsCreateAndQueryInsight
     intent: Create and query an insight with MAX tools
     question: How do I build a funnel or retention insight with MAX tools?
   phrasing_ops: 1
@@ -1046,7 +1050,7 @@ apis:
   description: The mcp_tools API from PostHog — 1 operation(s) for mcp_tools.
   name: PostHog MCP Tools API
   phrasing_intents:
-  - id: mcp_tools_create
+  - id: postApiEnvironmentsByProjectIdMcpToolsByToolName
     intent: Invoke an MCP tool directly
     question: Can my MCP caller invoke a Max AI tool without a full LangChain conversation?
   phrasing_ops: 1
@@ -1165,30 +1169,30 @@ apis:
   description: The persons API from PostHog — 40 operation(s) for persons.
   name: PostHog Persons API
   phrasing_intents:
-  - id: environments_persons_list
-    intent: List people in an environment
-    question: How do I list all people in a project environment?
-  - id: environments_persons_retrieve
-    intent: Get a person in an environment
-    question: How do I look up one person by ID in an environment?
-  - id: environments_persons_update
+  - id: persons_list
+    intent: List people in a project
+    question: Who are the people in my project?
+  - id: persons_retrieve
+    intent: Get a person's details
+    question: What properties does a specific person have?
+  - id: persons_update
     intent: Replace a person's properties
-    question: How do I overwrite all of a person's properties in an environment?
-  - id: environments_persons_partial_update
-    intent: Partially update a person record by person ID
-    question: Can I change an existing person's distinct IDs by passing the person ID?
-  - id: environments_persons_activity_retrieve
-    intent: Get one person's activity in an environment
-    question: How do I see the event activity of one person in an environment?
-  - id: environments_persons_delete_property_create
+    question: How do I overwrite a person's properties with a new set?
+  - id: persons_partial_update
+    intent: Update some properties of a person
+    question: Can I change just one property on a person without resending the rest?
+  - id: persons_activity_retrieve
+    intent: Get a person's activity timeline
+    question: What has a specific person been doing in my project?
+  - id: persons_delete_property_create
     intent: Delete a property from a person
-    question: How do I remove a property from a person in an environment?
-  - id: environments_persons_properties_timeline_retrieve
+    question: How do I remove a property from a person's profile?
+  - id: persons_properties_timeline_retrieve
     intent: Get a person's property timeline
-    question: How do I see how a person's properties changed over time?
-  - id: environments_persons_split_create
+    question: When were a person's properties set or changed?
+  - id: persons_split_create
     intent: Split a person into a new person
-    question: How do I split a person into a new person record?
+    question: How do I split a person into two separate profiles?
   phrasing_ops: 48
   slug: posthog-persons-api
 - baseURL: https://app.posthog.com/api
@@ -1196,28 +1200,28 @@ apis:
   description: The platform_features API from PostHog — 26 operation(s) for platform_features.
   name: PostHog Platform Features API
   phrasing_intents:
-  - id: approval_policies_list
+  - id: getApiEnvironmentsByProjectIdApprovalPolicies
     intent: List approval policies
     question: Which approval policies are set up for my project?
-  - id: approval_policies_create
+  - id: postApiEnvironmentsByProjectIdApprovalPolicies
     intent: Create an approval policy
     question: How do I require approval before changing a feature flag?
-  - id: approval_policies_retrieve
+  - id: getApiEnvironmentsByProjectIdApprovalPoliciesById
     intent: Get an approval policy
     question: What conditions does a specific approval policy require?
-  - id: approval_policies_update
+  - id: putApiEnvironmentsByProjectIdApprovalPoliciesById
     intent: Replace an approval policy
     question: How do I overwrite an existing approval policy with new conditions?
-  - id: approval_policies_partial_update
+  - id: patchApiEnvironmentsByProjectIdApprovalPoliciesById
     intent: Change some fields of an approval policy
     question: Can I disable an approval policy without deleting it?
-  - id: approval_policies_destroy
+  - id: deleteApiEnvironmentsByProjectIdApprovalPoliciesById
     intent: Delete an approval policy
     question: Can I delete an approval policy in a project?
-  - id: change_requests_list
+  - id: getApiEnvironmentsByProjectIdChangeRequests
     intent: List change requests
     question: Which change requests are waiting for approval in my project?
-  - id: change_requests_retrieve
+  - id: getApiEnvironmentsByProjectIdChangeRequestsById
     intent: Get a change request
     question: What does a specific change request ask for and who requested it?
   phrasing_ops: 27
@@ -1227,12 +1231,12 @@ apis:
   description: The plugin_configs API from PostHog — 2 operation(s) for plugin_configs.
   name: PostHog Plugin Configs API
   phrasing_intents:
-  - id: environments_plugin_configs_logs_list
-    intent: List logs for a plugin config (legacy path)
-    question: How do I read the logs of a plugin config using the legacy environments path?
   - id: plugin_configs_logs_list
     intent: List logs for a plugin configuration
     question: Can I see the execution logs of a specific plugin configuration?
+  - id: environments_plugin_configs_logs_list
+    intent: List logs for a plugin config (legacy path)
+    question: How do I read the logs of a plugin config using the legacy environments path?
   phrasing_ops: 2
   slug: posthog-plugin-configs-api
 - baseURL: https://app.posthog.com/api
@@ -1302,30 +1306,30 @@ apis:
   description: The query API from PostHog — 14 operation(s) for query.
   name: PostHog Query API
   phrasing_intents:
-  - id: environments_query_create
-    intent: Run a HogQL query in an environment
-    question: How do I run a HogQL query against an environment?
-  - id: environments_query_retrieve
-    intent: Get a query result in an environment
-    question: How do I fetch the results of a query I ran in an environment?
-  - id: environments_query_destroy
-    intent: Cancel a query in an environment
-    question: How do I cancel a query I started in an environment?
-  - id: environments_query_log_retrieve
-    intent: Get a query log in an environment
-    question: Where do I see the log for a query I ran in an environment?
-  - id: environments_query_create_with_kind
-    intent: Run a query of a given kind in an environment
-    question: How do I run a query of a specific kind in an environment?
-  - id: environments_query_check_auth_for_async_create
-    intent: Check auth for async queries in an environment
-    question: How do I check whether I'm allowed to run async queries in an environment?
-  - id: environments_query_draft_sql_retrieve
-    intent: Get the draft SQL for an environment query
-    question: What SQL does the query builder draft for an environment query?
-  - id: environments_query_upgrade_create
-    intent: Upgrade an environment query without running it
-    question: How do I upgrade an environment query to the latest version without running it?
+  - id: query_create
+    intent: Run a HogQL query in a project
+    question: How do I run a HogQL query against a project?
+  - id: query_retrieve
+    intent: Get a query result in a project
+    question: How do I fetch the results of a query I ran in a project?
+  - id: query_destroy
+    intent: Cancel a query in a project
+    question: How do I cancel a query I started in a project?
+  - id: query_log_retrieve
+    intent: Get a query log in a project
+    question: Where do I see the log for a query I ran in a project?
+  - id: query_create_with_kind
+    intent: Run a query of a given kind in a project
+    question: How do I run a query of a specific kind in a project?
+  - id: query_check_auth_for_async_create
+    intent: Check auth for async queries in a project
+    question: How do I check whether I'm allowed to run async queries in a project?
+  - id: query_draft_sql_retrieve
+    intent: Get the draft SQL for a project query
+    question: What SQL does the query builder draft for a project query?
+  - id: query_upgrade_create
+    intent: Upgrade a project query without running it
+    question: How do I upgrade a project query to the latest version without running it?
   phrasing_ops: 16
   slug: posthog-query-api
 - baseURL: https://app.posthog.com/api
@@ -1333,30 +1337,30 @@ apis:
   description: The replay API from PostHog — 13 operation(s) for replay.
   name: PostHog Replay API
   phrasing_intents:
-  - id: environments_session_recording_playlists_list
-    intent: List session recording playlists (legacy path)
-    question: Can I list session recording playlists using the deprecated environments path?
-  - id: environments_session_recording_playlists_create
-    intent: Create a session recording playlist (legacy path)
-    question: Can I create a saved filter view of recordings on the legacy path?
-  - id: environments_session_recording_playlists_retrieve
-    intent: Get a session recording playlist (legacy path)
-    question: Can I fetch one saved filter view of recordings on the legacy path?
-  - id: environments_session_recording_playlists_update
-    intent: Replace a session recording playlist (legacy path)
-    question: Can I overwrite a saved filter view on the legacy path with a full request body?
-  - id: environments_session_recording_playlists_partial_update
-    intent: Patch a session recording playlist (legacy path)
-    question: Can I pin a playlist on the legacy path without resending the whole body?
-  - id: environments_session_recording_playlists_destroy
-    intent: Delete a session recording playlist (legacy path)
-    question: Can I delete a playlist on the legacy path with a DELETE request?
-  - id: environments_session_recording_playlists_recordings_retrieve
-    intent: List recordings in a playlist (legacy path)
-    question: Can I list the recordings in a playlist on the legacy path?
-  - id: environments_session_recording_playlists_recordings_create
-    intent: Add a recording to a playlist (legacy path)
-    question: Can I add a recording to a playlist on the legacy path?
+  - id: session_recording_playlists_list
+    intent: List session recording playlists
+    question: Which saved filter views of recordings exist in my project?
+  - id: session_recording_playlists_create
+    intent: Create a session recording playlist
+    question: Can I create a saved filter view of recordings in my project?
+  - id: session_recording_playlists_retrieve
+    intent: Get a session recording playlist
+    question: Can I fetch one saved filter view of recordings in my project?
+  - id: session_recording_playlists_update
+    intent: Replace a session recording playlist
+    question: Can I overwrite a saved filter view in my project with a full request body?
+  - id: session_recording_playlists_partial_update
+    intent: Update a session recording playlist
+    question: Can I rename a session recording playlist?
+  - id: session_recording_playlists_destroy
+    intent: Delete a session recording playlist
+    question: Can I delete a playlist in my project with a DELETE request?
+  - id: session_recording_playlists_recordings_retrieve
+    intent: List recordings in a session recording playlist
+    question: Which recordings are in a particular session recording playlist?
+  - id: session_recording_playlists_recordings_create
+    intent: Add a session recording to a playlist
+    question: How do I add a session recording to a session recording playlist?
   phrasing_ops: 29
   slug: posthog-replay-api
 - baseURL: https://app.posthog.com/api
@@ -1391,30 +1395,30 @@ apis:
   description: The saved API from PostHog — 6 operation(s) for saved.
   name: PostHog Saved API
   phrasing_intents:
-  - id: environments_saved_list
-    intent: List saved items in an environment
-    question: Which saved screenshots or recordings are stored in an environment?
-  - id: environments_saved_create
-    intent: Save a screenshot or recording in an environment
-    question: How do I save a screenshot or recording to an environment?
-  - id: environments_saved_retrieve
-    intent: Get a saved item in an environment
-    question: Can I fetch one saved item from an environment by its short ID?
-  - id: environments_saved_partial_update
-    intent: Update a saved item in an environment
-    question: Can I rename a saved item in an environment?
-  - id: environments_saved_destroy
-    intent: Delete a saved item in an environment
-    question: Can I hard delete a saved item from an environment?
-  - id: environments_saved_regenerate_create
-    intent: Regenerate a saved item in an environment
-    question: How do I regenerate a screenshot or recording in an environment?
   - id: saved_list
     intent: List saved items in a project
     question: Which saved items are in my project?
   - id: saved_create
     intent: Save a screenshot or recording in a project
     question: How do I save a screenshot or recording to a project?
+  - id: saved_retrieve
+    intent: Get a saved item in a project
+    question: Can I fetch one saved item from a project by its short ID?
+  - id: saved_partial_update
+    intent: Update a saved item in a project
+    question: Can I rename a saved item in a project?
+  - id: saved_destroy
+    intent: Delete a saved item in a project
+    question: Can I hard delete a saved item from a project?
+  - id: saved_regenerate_create
+    intent: Regenerate a saved item in a project
+    question: How do I regenerate a screenshot or recording in a project?
+  - id: environments_saved_list
+    intent: List saved items in an environment
+    question: Which saved screenshots or recordings are stored in an environment?
+  - id: environments_saved_create
+    intent: Save a screenshot or recording in an environment
+    question: How do I save a screenshot or recording to an environment?
   phrasing_ops: 12
   slug: posthog-saved-api
 - baseURL: https://app.posthog.com/api
@@ -1498,18 +1502,18 @@ apis:
   description: The sessions API from PostHog — 4 operation(s) for sessions.
   name: PostHog Sessions API
   phrasing_intents:
-  - id: environments_sessions_property_definitions_retrieve
-    intent: List session property definitions (legacy endpoint)
-    question: Can I still use the legacy /api/environments endpoint to list session property definitions?
-  - id: environments_sessions_values_retrieve
-    intent: List session values (legacy endpoint)
-    question: Can I still fetch session values through the legacy environments endpoint?
   - id: sessions_property_definitions_retrieve
     intent: List session property definitions
     question: Which session properties are available for my project?
   - id: sessions_values_retrieve
     intent: List session values
     question: How do I see the session values recorded for my project?
+  - id: environments_sessions_property_definitions_retrieve
+    intent: List session property definitions (legacy endpoint)
+    question: Can I still use the legacy /api/environments endpoint to list session property definitions?
+  - id: environments_sessions_values_retrieve
+    intent: List session values (legacy endpoint)
+    question: Can I still fetch session values through the legacy environments endpoint?
   phrasing_ops: 4
   slug: posthog-sessions-api
 - baseURL: https://app.posthog.com/api
@@ -1802,30 +1806,30 @@ apis:
   description: The warehouse_tables API from PostHog — 10 operation(s) for warehouse_tables.
   name: PostHog Warehouse Tables API
   phrasing_intents:
-  - id: environments_warehouse_tables_list
-    intent: List warehouse tables in an environment
-    question: Which warehouse tables are set up in my legacy environment?
-  - id: environments_warehouse_tables_create
-    intent: Create a warehouse table in an environment
-    question: How do I add a new warehouse table to an environment?
-  - id: environments_warehouse_tables_retrieve
-    intent: Get a warehouse table in an environment
-    question: What format and credential does a specific warehouse table in an environment use?
-  - id: environments_warehouse_tables_update
-    intent: Replace a warehouse table in an environment
-    question: How do I overwrite an existing warehouse table in an environment?
-  - id: environments_warehouse_tables_partial_update
-    intent: Update a warehouse table (legacy endpoint)
-    question: Can I change the column list on a warehouse table through the legacy environment endpoint?
-  - id: environments_warehouse_tables_destroy
-    intent: Delete a warehouse table in an environment
-    question: How do I remove a warehouse table from an environment?
-  - id: environments_warehouse_tables_refresh_schema_create
-    intent: Refresh a warehouse table's schema in an environment
-    question: How do I reload the schema of a warehouse table in an environment?
-  - id: environments_warehouse_tables_update_schema_create
-    intent: Update a warehouse table's schema in an environment
-    question: How do I update a warehouse table's schema in an environment?
+  - id: warehouse_tables_list
+    intent: List warehouse tables
+    question: Which tables are set up for warehouse sync in my project?
+  - id: warehouse_tables_create
+    intent: Create a warehouse table in a project
+    question: How do I add a new warehouse table to a project?
+  - id: warehouse_tables_retrieve
+    intent: Get a warehouse table in a project
+    question: What format and credential does a specific warehouse table in a project use?
+  - id: warehouse_tables_update
+    intent: Replace a warehouse table in a project
+    question: How do I overwrite an existing warehouse table in a project?
+  - id: warehouse_tables_partial_update
+    intent: Update a warehouse table
+    question: How do I change the format of a warehouse table?
+  - id: warehouse_tables_destroy
+    intent: Delete a warehouse table in a project
+    question: How do I remove a warehouse table from a project?
+  - id: warehouse_tables_refresh_schema_create
+    intent: Refresh a warehouse table's schema in a project
+    question: How do I reload the schema of a warehouse table in a project?
+  - id: warehouse_tables_update_schema_create
+    intent: Update a warehouse table's schema in a project
+    question: How do I update a warehouse table's schema in a project?
   phrasing_ops: 18
   slug: posthog-warehouse-tables-api
 - baseURL: https://app.posthog.com/api
@@ -1833,30 +1837,30 @@ apis:
   description: The warehouse_view_link API from PostHog — 6 operation(s) for warehouse_view_link.
   name: PostHog Warehouse View Link API
   phrasing_intents:
-  - id: environments_warehouse_view_link_list
-    intent: List warehouse view links (legacy endpoint)
-    question: How do I list the joins between my warehouse tables through the legacy environments endpoint?
-  - id: environments_warehouse_view_link_create
-    intent: Create a warehouse view link (legacy endpoint)
-    question: How do I join two warehouse tables through the legacy environments endpoint?
-  - id: environments_warehouse_view_link_retrieve
-    intent: Get a warehouse view link (legacy endpoint)
-    question: How do I look up one warehouse join through the legacy environments endpoint?
-  - id: environments_warehouse_view_link_update
-    intent: Replace a warehouse view link (legacy endpoint)
-    question: How do I overwrite a warehouse join through the legacy environments endpoint?
-  - id: environments_warehouse_view_link_partial_update
-    intent: Update fields of a warehouse view link (legacy endpoint)
-    question: How do I rename just the field name of a legacy warehouse join?
-  - id: environments_warehouse_view_link_destroy
-    intent: Delete a data warehouse view link (legacy)
-    question: How do I remove a data warehouse join the old way?
-  - id: environments_warehouse_view_link_validate_create
-    intent: Validate a warehouse view link (legacy endpoint)
-    question: Can I check that a warehouse join is valid before creating it through the legacy endpoint?
   - id: warehouse_view_link_list
     intent: List data warehouse view links for a project
     question: Which tables in my warehouse have joins configured?
+  - id: warehouse_view_link_create
+    intent: Create a warehouse view link
+    question: How do I join two warehouse tables together?
+  - id: warehouse_view_link_retrieve
+    intent: Get a warehouse view link
+    question: How do I look up one warehouse join by its ID?
+  - id: warehouse_view_link_update
+    intent: Replace a warehouse view link
+    question: How do I overwrite a warehouse join with a new source and joining table?
+  - id: warehouse_view_link_partial_update
+    intent: Update a data warehouse view link
+    question: Can I change the field name used in a warehouse view link?
+  - id: warehouse_view_link_destroy
+    intent: Delete a warehouse view link
+    question: How do I delete a warehouse join?
+  - id: warehouse_view_link_validate_create
+    intent: Validate a warehouse view link before creating it
+    question: Will a proposed join between a source table and a joining table work in my project?
+  - id: environments_warehouse_view_link_list
+    intent: List warehouse view links (legacy endpoint)
+    question: How do I list the joins between my warehouse tables through the legacy environments endpoint?
   phrasing_ops: 14
   slug: posthog-warehouse-view-link-api
 - baseURL: https://app.posthog.com/api
@@ -1864,30 +1868,30 @@ apis:
   description: The warehouse_view_links API from PostHog — 6 operation(s) for warehouse_view_links.
   name: PostHog Warehouse View Links API
   phrasing_intents:
-  - id: environments_warehouse_view_links_list
-    intent: List warehouse view links (legacy)
-    question: How do I list the joins between my warehouse tables using the legacy environment path?
-  - id: environments_warehouse_view_links_create
-    intent: Create a warehouse view link (legacy)
-    question: How do I create a join between two warehouse tables through the legacy environment path?
-  - id: environments_warehouse_view_links_retrieve
-    intent: Get a warehouse view link (legacy)
-    question: How do I look up one legacy warehouse view link by ID?
-  - id: environments_warehouse_view_links_update
-    intent: Replace a warehouse view link (legacy)
-    question: How do I overwrite a legacy warehouse view link's configuration?
-  - id: environments_warehouse_view_links_partial_update
-    intent: Update a warehouse view link (legacy)
-    question: How do I rename just the field name of a legacy warehouse view link?
-  - id: environments_warehouse_view_links_destroy
-    intent: Delete a warehouse view link (legacy)
-    question: How do I delete a legacy warehouse view link?
-  - id: environments_warehouse_view_links_validate_create
-    intent: Validate a warehouse view link (legacy)
-    question: How do I check that a join between two warehouse tables is valid before creating it?
   - id: warehouse_view_links_list
     intent: List warehouse view links in a project
     question: How do I see the joins between my warehouse tables in a project?
+  - id: warehouse_view_links_create
+    intent: Add a warehouse view link
+    question: How do I join two warehouse tables as a view column?
+  - id: warehouse_view_links_retrieve
+    intent: Get one warehouse view link
+    question: How do I look up a single warehouse view link by ID?
+  - id: warehouse_view_links_update
+    intent: Replace a warehouse view link
+    question: Can I overwrite a warehouse view link's configuration entirely?
+  - id: warehouse_view_links_partial_update
+    intent: Update part of a warehouse view link
+    question: Can I change just the field name of a warehouse view link?
+  - id: warehouse_view_links_destroy
+    intent: Delete a warehouse view link
+    question: How do I remove a join from my warehouse view?
+  - id: warehouse_view_links_validate_create
+    intent: Validate a warehouse view link before creating it
+    question: Before I create a warehouse view link, can I check it joins the tables correctly?
+  - id: environments_warehouse_view_links_list
+    intent: List warehouse view links (legacy)
+    question: How do I list the joins between my warehouse tables using the legacy environment path?
   phrasing_ops: 14
   slug: posthog-warehouse-view-links-api
 - baseURL: https://app.posthog.com/api
@@ -1895,7 +1899,7 @@ apis:
   description: The web_analytics API from PostHog — 1 operation(s) for web_analytics.
   name: PostHog Web Analytics API
   phrasing_intents:
-  - id: web_analytics_weekly_digest
+  - id: getApiEnvironmentsByProjectIdWebAnalyticsWeeklyDigest
     intent: Summarize web analytics for a project
     question: How has my web traffic changed week over week?
   phrasing_ops: 1
@@ -1930,7 +1934,7 @@ apis:
   description: The web_vitals API from PostHog — 1 operation(s) for web_vitals.
   name: PostHog Web Vitals API
   phrasing_intents:
-  - id: web_vitals_retrieve
+  - id: getApiEnvironmentsByProjectIdWebVitals
     intent: Get web vitals for a page
     question: How fast is a particular page loading for my users?
   phrasing_ops: 1
@@ -1940,30 +1944,30 @@ apis:
   description: The workflows API from PostHog — 28 operation(s) for workflows.
   name: PostHog Workflows API
   phrasing_intents:
-  - id: environments_hog_flows_list
-    intent: List workflow runs in an environment
-    question: Which workflow runs have been recorded in a given environment?
-  - id: environments_hog_flows_create
-    intent: Create a workflow run
-    question: How do I start a new workflow run in an environment?
-  - id: environments_hog_flows_retrieve
-    intent: Get a workflow run
-    question: What are the details of one workflow run?
-  - id: environments_hog_flows_update
-    intent: Replace a workflow run
-    question: How do I overwrite a workflow run's actions and abort action?
-  - id: environments_hog_flows_partial_update
-    intent: Update a workflow run's status
-    question: How do I pause or archive a workflow run?
-  - id: environments_hog_flows_destroy
-    intent: Delete a workflow run
-    question: How do I delete a workflow run?
-  - id: environments_hog_flows_batch_jobs_retrieve
-    intent: List batch jobs for a run
-    question: What batch jobs have been queued for a workflow run?
-  - id: environments_hog_flows_batch_jobs_create
-    intent: Queue a batch job for a run
-    question: How do I queue a batch job for a workflow run?
+  - id: hog_flows_list
+    intent: List workflow runs in a project
+    question: Which workflow runs exist in my project?
+  - id: hog_flows_create
+    intent: Create a workflow run in a project
+    question: How do I create a workflow run in a project?
+  - id: hog_flows_retrieve
+    intent: Get a workflow run in a project
+    question: How do I fetch one workflow run in a project?
+  - id: hog_flows_update
+    intent: Replace a workflow's actions and abort condition
+    question: How do I overwrite every action and abort condition of a workflow?
+  - id: hog_flows_partial_update
+    intent: Change just some fields of a workflow
+    question: Can I turn on a single workflow without touching its actions and abort condition?
+  - id: hog_flows_destroy
+    intent: Delete a workflow run in a project
+    question: How do I delete a workflow run from a project?
+  - id: hog_flows_batch_jobs_list
+    intent: List batch jobs for a workflow run
+    question: Which batch jobs have been run for a workflow run?
+  - id: hog_flows_batch_jobs_create
+    intent: Create a batch job for a workflow run
+    question: How do I create a batch job for a workflow run?
   phrasing_ops: 42
   slug: posthog-workflows-api
 - baseURL: https://us.posthog.com
@@ -2861,21 +2865,21 @@ apis:
   description: The Heat Maps API from PostHog, for heat maps.
   name: PostHog Heat Maps API
   phrasing_intents:
-  - id: environments_heatmaps_list
-    intent: List heatmaps for an environment
-    question: How do I list heatmaps for an environment?
-  - id: environments_heatmaps_events_retrieve
-    intent: Get heatmap events for an environment
-    question: What events are recorded for heatmaps in an environment?
   - id: heatmaps_list
     intent: List heatmaps for a project
     question: Which heatmaps exist in my project?
   - id: heatmaps_events_retrieve
     intent: Get heatmap events for a project
     question: What events are recorded for heatmaps in a project?
+  - id: environments_heatmaps_list
+    intent: List heatmaps for an environment
+    question: How do I list heatmaps for an environment?
+  - id: environments_heatmaps_events_retrieve
+    intent: Get heatmap events for an environment
+    question: What events are recorded for heatmaps in an environment?
   phrasing_ops: 4
   slug: posthog-heat-maps-api
-artifact_total: 2334
+artifact_total: 2446
 asyncapis:
 - description: 'PostHog''s Customer Data Platform (CDP) exposes a webhook destination that sends event and person data from PostHog to any external HTTP endpoint in real time. The generic Webhook destination supports '
   name: PostHog Webhook Destinations
@@ -3807,7 +3811,7 @@ common:
   url: finops/posthog-finops.yml
 - group: other
   href: https://artifacts.apis.io/posthog/capabilities/posthog-capability-edges.yml
-  title: ''
+  title: PostHog Business Capability Map
   type: CapabilityMap
   url: capabilities/posthog-capability-edges.yml
 - group: build
@@ -3941,35 +3945,35 @@ common:
   type: DataLicense
   url: data-license/posthog-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/posthog/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/posthog/community-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/posthog/mcp-skill-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/posthog/codex-share-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/posthog/posthog
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/posthog/context-mill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/posthog/hedge
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/posthog/artifacts
 coverage:
@@ -4094,6 +4098,21 @@ json_schemas:
 - name: AddSnapshotsResult
   property_count: 2
   slug: posthog-addsnapshotsresult
+- name: AEOBrandDetail
+  property_count: 17
+  slug: posthog-aeobrand-detail
+- name: AEOPromptCheck
+  property_count: 22
+  slug: posthog-aeoprompt-check
+- name: AEOPromptSetOverview
+  property_count: 21
+  slug: posthog-aeoprompt-set-overview
+- name: AEOPromptSetRankings
+  property_count: 14
+  slug: posthog-aeoprompt-set-rankings
+- name: AEOSetupContext
+  property_count: 15
+  slug: posthog-aeosetup-context
 - name: AgentModeEnum
   property_count: 0
   slug: posthog-agentmodeenum
@@ -4511,6 +4530,9 @@ json_schemas:
 - name: ConnectionTokenResponse
   property_count: 1
   slug: posthog-connectiontokenresponse
+- name: ContentAutopilotOpportunity
+  property_count: 16
+  slug: posthog-content-autopilot-opportunity
 - name: ContentEncodingEnum
   property_count: 0
   slug: posthog-contentencodingenum
@@ -4565,6 +4587,12 @@ json_schemas:
 - name: CreateRecordingResponse
   property_count: 26
   slug: posthog-create-recording-response
+- name: CreateTableFromFile
+  property_count: 4
+  slug: posthog-create-table-from-file
+- name: CreateTableFromUpload
+  property_count: 5
+  slug: posthog-create-table-from-upload
 - name: CreatedViaEnum
   property_count: 0
   slug: posthog-createdviaenum
@@ -4664,6 +4692,18 @@ json_schemas:
 - name: DataColorTheme
   property_count: 6
   slug: posthog-data-color-theme
+- name: DataWarehouseManagedViewSetResponse
+  property_count: 2
+  slug: posthog-data-warehouse-managed-view-set-response
+- name: DataWarehouseManagedViewSet
+  property_count: 1
+  slug: posthog-data-warehouse-managed-view-set
+- name: DataWarehouseManagedViewSetUpdateResponse
+  property_count: 2
+  slug: posthog-data-warehouse-managed-view-set-update-response
+- name: DataWarehouseModelPath
+  property_count: 8
+  slug: posthog-data-warehouse-model-path
 - name: DataWarehouseSavedQuery
   property_count: 23
   slug: posthog-data-warehouse-saved-query
@@ -4829,6 +4869,9 @@ json_schemas:
 - name: DeviceTypesEnum
   property_count: 0
   slug: posthog-devicetypesenum
+- name: DiagnosticReport
+  property_count: 3
+  slug: posthog-diagnostic-report
 - name: DirectionEnum
   property_count: 0
   slug: posthog-directionenum
@@ -4838,6 +4881,12 @@ json_schemas:
 - name: DistanceFunc
   property_count: 0
   slug: posthog-distancefunc
+- name: DocsSearchRequest
+  property_count: 1
+  slug: posthog-docs-search-request
+- name: DocsSearchResponse
+  property_count: 1
+  slug: posthog-docs-search-response
 - name: DocumentSimilarityQuery
   property_count: 17
   slug: posthog-documentsimilarityquery
@@ -4847,6 +4896,9 @@ json_schemas:
 - name: DocumentTypeEnum
   property_count: 0
   slug: posthog-documenttypeenum
+- name: DraftStatusResponse
+  property_count: 2
+  slug: posthog-draft-status-response
 - name: DraftStatusResponse
   property_count: 2
   slug: posthog-draftstatusresponse
@@ -4871,6 +4923,9 @@ json_schemas:
 - name: ECODDetectorConfig
   property_count: 4
   slug: posthog-ecoddetectorconfig
+- name: EditReportRequest
+  property_count: 26
+  slug: posthog-edit-report-request
 - name: EffectiveMembershipLevelEnum
   property_count: 0
   slug: posthog-effectivemembershiplevelenum
@@ -5576,6 +5631,9 @@ json_schemas:
 - name: Filters
   property_count: 2
   slug: posthog-filters
+- name: FinalizeRunRequestInput
+  property_count: 3
+  slug: posthog-finalize-run-request-input
 - name: FirstEvent
   property_count: 4
   slug: posthog-firstevent
@@ -5648,6 +5706,9 @@ json_schemas:
 - name: FunnelVizType
   property_count: 0
   slug: posthog-funnelviztype
+- name: GenerateRequest
+  property_count: 3
+  slug: posthog-generate-request
 - name: GeneratedSurveyQuestionTranslation
   property_count: 7
   slug: posthog-generatedsurveyquestiontranslation
@@ -5672,6 +5733,9 @@ json_schemas:
 - name: GenerateSurveyTranslationsResponse
   property_count: 4
   slug: posthog-generatesurveytranslationsresponse
+- name: GitHubReposResponse
+  property_count: 6
+  slug: posthog-git-hub-repos-response
 - name: GitHubBranchesResponse
   property_count: 3
   slug: posthog-githubbranchesresponse
@@ -5747,6 +5811,18 @@ json_schemas:
 - name: HealthIssueStatusEnum
   property_count: 0
   slug: posthog-healthissuestatusenum
+- name: HeatmapCaptureRequest
+  property_count: 6
+  slug: posthog-heatmap-capture-request
+- name: HeatmapPreflightResponse
+  property_count: 4
+  slug: posthog-heatmap-preflight-response
+- name: HeatmapScreenshotResponse_2
+  property_count: 18
+  slug: posthog-heatmap-screenshot-response-2
+- name: HeatmapScreenshotResponse
+  property_count: 15
+  slug: posthog-heatmap-screenshot-response
 - name: HeatmapGradientStop
   property_count: 2
   slug: posthog-heatmapgradientstop
@@ -5780,6 +5856,9 @@ json_schemas:
 - name: HedgehogActorSkinOption
   property_count: 0
   slug: posthog-hedgehogactorskinoption
+- name: HogFlow_2
+  property_count: 36
+  slug: posthog-hog-flow-2
 - name: HogFunctionInvocation
   property_count: 7
   slug: posthog-hog-function-invocation
@@ -6431,6 +6510,12 @@ json_schemas:
 - name: MCPServerTemplate
   property_count: 8
   slug: posthog-mcpservertemplate
+- name: MCPToolRequest
+  property_count: 1
+  slug: posthog-mcptool-request
+- name: MCPToolResponse
+  property_count: 5
+  slug: posthog-mcptool-response
 - name: MeanRetentionCalculation
   property_count: 0
   slug: posthog-meanretentioncalculation
@@ -6494,6 +6579,9 @@ json_schemas:
 - name: NetworkAccessLevelEnum
   property_count: 0
   slug: posthog-networkaccesslevelenum
+- name: NoRunNeededInput
+  property_count: 6
+  slug: posthog-no-run-needed-input
 - name: NonIntegratedConversionsTableQuery
   property_count: 23
   slug: posthog-nonintegratedconversionstablequery
@@ -6542,6 +6630,9 @@ json_schemas:
 - name: OCSVMDetectorConfig
   property_count: 6
   slug: posthog-ocsvmdetectorconfig
+- name: OnboardingSkipRequest
+  property_count: 2
+  slug: posthog-onboarding-skip-request
 - name: OnErrorEnum
   property_count: 0
   slug: posthog-onerrorenum
@@ -6641,6 +6732,9 @@ json_schemas:
 - name: PaginatedDataColorThemeList
   property_count: 4
   slug: posthog-paginated-data-color-theme-list
+- name: PaginatedDataWarehouseModelPathList
+  property_count: 4
+  slug: posthog-paginated-data-warehouse-model-path-list
 - name: PaginatedDesktopRecordingList
   property_count: 4
   slug: posthog-paginated-desktop-recording-list
@@ -6704,9 +6798,27 @@ json_schemas:
 - name: PaginatedPluginLogEntryList
   property_count: 4
   slug: posthog-paginated-plugin-log-entry-list
+- name: PaginatedProductTourList
+  property_count: 4
+  slug: posthog-paginated-product-tour-list
 - name: PaginatedRoleExternalReferenceList
   property_count: 4
   slug: posthog-paginated-role-external-reference-list
+- name: PaginatedSandboxEnvironmentListList
+  property_count: 4
+  slug: posthog-paginated-sandbox-environment-list-list
+- name: PaginatedSchemaPropertyGroupList
+  property_count: 4
+  slug: posthog-paginated-schema-property-group-list
+- name: PaginatedSessionGroupSummaryMinimalList
+  property_count: 4
+  slug: posthog-paginated-session-group-summary-minimal-list
+- name: PaginatedTaggerList
+  property_count: 4
+  slug: posthog-paginated-tagger-list
+- name: PaginatedTaskAutomationList
+  property_count: 4
+  slug: posthog-paginated-task-automation-list
 - name: PaginatedTeamBasicList
   property_count: 4
   slug: posthog-paginated-team-basic-list
@@ -6719,6 +6831,18 @@ json_schemas:
 - name: PaginatedTicketViewList
   property_count: 4
   slug: posthog-paginated-ticket-view-list
+- name: PaginatedUploadedMediaList
+  property_count: 4
+  slug: posthog-paginated-uploaded-media-list
+- name: PaginatedUserInterviewList
+  property_count: 4
+  slug: posthog-paginated-user-interview-list
+- name: PaginatedViewLinkList
+  property_count: 4
+  slug: posthog-paginated-view-link-list
+- name: PaginatedWebExperimentsAPIList
+  property_count: 4
+  slug: posthog-paginated-web-experiments-apilist
 - name: PaginatedActionList
   property_count: 4
   slug: posthog-paginatedactionlist
@@ -7187,6 +7311,12 @@ json_schemas:
 - name: PatchedHealthIssue
   property_count: 9
   slug: posthog-patched-health-issue
+- name: PatchedHeatmapScreenshotResponse
+  property_count: 15
+  slug: posthog-patched-heatmap-screenshot-response
+- name: PatchedHogFlowActionEmailUpdate
+  property_count: 5
+  slug: posthog-patched-hog-flow-action-email-update
 - name: PatchedHogFunctionRearrange
   property_count: 1
   slug: posthog-patched-hog-function-rearrange
@@ -7229,21 +7359,72 @@ json_schemas:
 - name: PatchedPersonRecord
   property_count: 7
   slug: posthog-patched-person-record
+- name: PatchedProductTourSerializerCreateUpdateOnly
+  property_count: 16
+  slug: posthog-patched-product-tour-serializer-create-update-only
 - name: PatchedProjectBackwardCompat
   property_count: 69
   slug: posthog-patched-project-backward-compat
+- name: PatchedProxyRecordUpdate
+  property_count: 1
+  slug: posthog-patched-proxy-record-update
+- name: PatchedSandboxEnvironment
+  property_count: 14
+  slug: posthog-patched-sandbox-environment
+- name: PatchedSchemaPropertyGroup
+  property_count: 8
+  slug: posthog-patched-schema-property-group
+- name: PatchedSessionGroupSummary
+  property_count: 9
+  slug: posthog-patched-session-group-summary
+- name: PatchedSessionRecordingPlaylist
+  property_count: 16
+  slug: posthog-patched-session-recording-playlist
+- name: PatchedSessionRecording
+  property_count: 27
+  slug: posthog-patched-session-recording
+- name: PatchedSessionSummariesConfig
+  property_count: 1
+  slug: posthog-patched-session-summaries-config
+- name: PatchedSignalScoutConfigUpdate
+  property_count: 27
+  slug: posthog-patched-signal-scout-config-update
 - name: PatchedSubscription
   property_count: 25
   slug: posthog-patched-subscription
+- name: PatchedSurveySerializerCreateUpdateOnlySchema
+  property_count: 37
+  slug: posthog-patched-survey-serializer-create-update-only-schema
+- name: PatchedTable
+  property_count: 13
+  slug: posthog-patched-table
+- name: PatchedTagger
+  property_count: 12
+  slug: posthog-patched-tagger
+- name: PatchedTaskAutomation
+  property_count: 16
+  slug: posthog-patched-task-automation
+- name: PatchedTaskRunUpdate
+  property_count: 8
+  slug: posthog-patched-task-run-update
 - name: PatchedTeam
   property_count: 85
   slug: posthog-patched-team
 - name: PatchedTicket
   property_count: 31
   slug: posthog-patched-ticket
+- name: PatchedUserInterview
+  property_count: 7
+  slug: posthog-patched-user-interview
 - name: PatchedUser
   property_count: 40
   slug: posthog-patched-user
+- name: PatchedViewLink
+  property_count: 10
+  slug: posthog-patched-view-link
+- name: PatchedWebExperimentsAPI
+  property_count: 5
+  slug: posthog-patched-web-experiments-api
 - name: PatchedAction
   property_count: 19
   slug: posthog-patchedaction
@@ -7699,6 +7880,12 @@ json_schemas:
   slug: posthog-priorityenum
 - name: ProductTour
   property_count: 16
+  slug: posthog-product-tour
+- name: ProductTourSerializerCreateUpdateOnly
+  property_count: 16
+  slug: posthog-product-tour-serializer-create-update-only
+- name: ProductTour
+  property_count: 16
   slug: posthog-producttour
 - name: ProductTourSerializerCreateUpdateOnly
   property_count: 16
@@ -7775,6 +7962,15 @@ json_schemas:
 - name: ProvisionWarehouseResponse
   property_count: 2
   slug: posthog-provisionwarehouseresponse
+- name: ProxyRecord_2
+  property_count: 10
+  slug: posthog-proxy-record-2
+- name: ProxyRecordListResponse
+  property_count: 2
+  slug: posthog-proxy-record-list-response
+- name: ProxyRecord
+  property_count: 8
+  slug: posthog-proxy-record
 - name: ProxyRecord
   property_count: 8
   slug: posthog-proxyrecord
@@ -7784,12 +7980,33 @@ json_schemas:
 - name: ProxyRecordStatusEnum
   property_count: 0
   slug: posthog-proxyrecordstatusenum
+- name: QuarantineLiftEntry
+  property_count: 17
+  slug: posthog-quarantine-lift-entry
 - name: QuarantinedIdentifierEntry
   property_count: 8
   slug: posthog-quarantinedidentifierentry
 - name: QuarantineInput
   property_count: 3
   slug: posthog-quarantineinput
+- name: QueryRequest
+  property_count: 8
+  slug: posthog-query-request
+- name: QueryResponseAlternative
+  property_count: 0
+  slug: posthog-query-response-alternative
+- name: QueryScanResponse
+  property_count: 1
+  slug: posthog-query-scan-response
+- name: QueryStatusResponse
+  property_count: 1
+  slug: posthog-query-status-response
+- name: QueryUpgradeRequest
+  property_count: 1
+  slug: posthog-query-upgrade-request
+- name: QueryUpgradeResponse
+  property_count: 1
+  slug: posthog-query-upgrade-response
 - name: QueryIndexUsage
   property_count: 0
   slug: posthog-queryindexusage
@@ -8359,10 +8576,16 @@ json_schemas:
   slug: posthog-samplingrate
 - name: SandboxEnvironment
   property_count: 14
+  slug: posthog-sandbox-environment
+- name: SandboxEnvironment
+  property_count: 14
   slug: posthog-sandboxenvironment
 - name: SandboxEnvironmentList
   property_count: 10
   slug: posthog-sandboxenvironmentlist
+- name: SavedHeatmapCaptureRequest
+  property_count: 7
+  slug: posthog-saved-heatmap-capture-request
 - name: SavedInsightNode
   property_count: 44
   slug: posthog-savedinsightnode
@@ -8381,6 +8604,9 @@ json_schemas:
 - name: ScheduleEnum
   property_count: 0
   slug: posthog-scheduleenum
+- name: SchemaPropertyGroup
+  property_count: 8
+  slug: posthog-schema-property-group
 - name: SchemaPropertyGroup
   property_count: 8
   slug: posthog-schemapropertygroup
@@ -8402,6 +8628,9 @@ json_schemas:
 - name: ScoreDefinitionNewVersion
   property_count: 1
   slug: posthog-scoredefinitionnewversion
+- name: SdkHealthReport
+  property_count: 5
+  slug: posthog-sdk-health-report
 - name: SdkAssessment
   property_count: 11
   slug: posthog-sdkassessment
@@ -8417,6 +8646,9 @@ json_schemas:
 - name: SelectionModeEnum
   property_count: 0
   slug: posthog-selectionmodeenum
+- name: SendCalendarFlow
+  property_count: 12
+  slug: posthog-send-calendar-flow
 - name: SentimentBatchResponse
   property_count: 1
   slug: posthog-sentimentbatchresponse
@@ -8432,6 +8664,27 @@ json_schemas:
 - name: Series
   property_count: 2
   slug: posthog-series
+- name: SessionGroupSummary
+  property_count: 9
+  slug: posthog-session-group-summary
+- name: SessionRecordingBulkDeleteResponse
+  property_count: 4
+  slug: posthog-session-recording-bulk-delete-response
+- name: SessionRecordingConsoleLogsResponse
+  property_count: 4
+  slug: posthog-session-recording-console-logs-response
+- name: SessionRecordingPlaylist
+  property_count: 16
+  slug: posthog-session-recording-playlist
+- name: SessionRecording
+  property_count: 27
+  slug: posthog-session-recording
+- name: SessionSummariesConfig
+  property_count: 1
+  slug: posthog-session-summaries-config
+- name: SessionSummaries
+  property_count: 2
+  slug: posthog-session-summaries
 - name: SessionAttributionExplorerQuery
   property_count: 9
   slug: posthog-sessionattributionexplorerquery
@@ -8516,6 +8769,18 @@ json_schemas:
 - name: ShortcutPositionEnum
   property_count: 0
   slug: posthog-shortcutpositionenum
+- name: SignalReport_2
+  property_count: 55
+  slug: posthog-signal-report-2
+- name: SignalScoutConfigCreate
+  property_count: 24
+  slug: posthog-signal-scout-config-create
+- name: SignalScoutConfig
+  property_count: 57
+  slug: posthog-signal-scout-config
+- name: SignalTeamConfig
+  property_count: 29
+  slug: posthog-signal-team-config
 - name: SignalReport
   property_count: 16
   slug: posthog-signalreport
@@ -8666,9 +8931,18 @@ json_schemas:
 - name: SummaryOutcome
   property_count: 2
   slug: posthog-summaryoutcome
+- name: Survey_2
+  property_count: 38
+  slug: posthog-survey-2
 - name: Survey
   property_count: 35
   slug: posthog-survey
+- name: SurveySerializerCreateUpdateOnlySchema
+  property_count: 37
+  slug: posthog-survey-serializer-create-update-only-schema
+- name: SurveySerializerCreateUpdateOnly
+  property_count: 37
+  slug: posthog-survey-serializer-create-update-only
 - name: SurveyAppearanceSchema
   property_count: 29
   slug: posthog-surveyappearanceschema
@@ -8768,6 +9042,9 @@ json_schemas:
 - name: SyncTypeEnum
   property_count: 0
   slug: posthog-synctypeenum
+- name: Table_2
+  property_count: 16
+  slug: posthog-table-2
 - name: Table
   property_count: 13
   slug: posthog-table
@@ -8792,6 +9069,24 @@ json_schemas:
 - name: TargetTypeEnum
   property_count: 0
   slug: posthog-targettypeenum
+- name: TaskAutomation
+  property_count: 16
+  slug: posthog-task-automation
+- name: TaskDetailDTO
+  property_count: 33
+  slug: posthog-task-detail-dto
+- name: TaskRunAnalysisActivityRequest
+  property_count: 15
+  slug: posthog-task-run-analysis-activity-request
+- name: TaskRunBootstrapCreateRequest
+  property_count: 12
+  slug: posthog-task-run-bootstrap-create-request
+- name: TaskRunDetailDTO
+  property_count: 22
+  slug: posthog-task-run-detail-dto
+- name: TaskRunDetail
+  property_count: 18
+  slug: posthog-task-run-detail
 - name: Task
   property_count: 19
   slug: posthog-task
@@ -8924,6 +9219,9 @@ json_schemas:
 - name: TaxonomicFilterGroupType
   property_count: 0
   slug: posthog-taxonomicfiltergrouptype
+- name: TeamEmailReputationResponse
+  property_count: 11
+  slug: posthog-team-email-reputation-response
 - name: Team
   property_count: 85
   slug: posthog-team
@@ -9020,6 +9318,9 @@ json_schemas:
 - name: ToleratedHashEntry
   property_count: 7
   slug: posthog-toleratedhashentry
+- name: TolerationPileups
+  property_count: 7
+  slug: posthog-toleration-pileups
 - name: ToolApprovalUpdateApprovalStateEnum
   property_count: 0
   slug: posthog-toolapprovalupdateapprovalstateenum
@@ -9092,6 +9393,21 @@ json_schemas:
 - name: Trigger
   property_count: 3
   slug: posthog-trigger
+- name: TwoFactorStatus
+  property_count: 6
+  slug: posthog-two-factor-status
+- name: UploadedFile
+  property_count: 4
+  slug: posthog-uploaded-file
+- name: UploadedMedia
+  property_count: 9
+  slug: posthog-uploaded-media
+- name: UploadedMediaStartUpload
+  property_count: 2
+  slug: posthog-uploaded-media-start-upload
+- name: UploadedMediaUploadStarted
+  property_count: 4
+  slug: posthog-uploaded-media-upload-started
 - name: UploadTarget
   property_count: 3
   slug: posthog-uploadtarget
@@ -9113,6 +9429,12 @@ json_schemas:
 - name: UsageMetricsQueryResponse
   property_count: 7
   slug: posthog-usagemetricsqueryresponse
+- name: UserAuthSession
+  property_count: 7
+  slug: posthog-user-auth-session
+- name: UserInterview
+  property_count: 7
+  slug: posthog-user-interview
 - name: User
   property_count: 40
   slug: posthog-user
@@ -9163,6 +9485,12 @@ json_schemas:
   slug: posthog-vectorsearchresponseitem
 - name: ViewLink
   property_count: 10
+  slug: posthog-view-link
+- name: ViewLinkValidation
+  property_count: 4
+  slug: posthog-view-link-validation
+- name: ViewLink
+  property_count: 10
   slug: posthog-viewlink
 - name: ViewLinkValidation
   property_count: 4
@@ -9179,6 +9507,12 @@ json_schemas:
 - name: WarehouseStatusResponseStateEnum
   property_count: 0
   slug: posthog-warehousestatusresponsestateenum
+- name: WarmTaskRequest
+  property_count: 12
+  slug: posthog-warm-task-request
+- name: WebExperimentsAPI
+  property_count: 5
+  slug: posthog-web-experiments-api
 - name: WebAnalyticsExternalSummaryQuery
   property_count: 5
   slug: posthog-webanalyticsexternalsummaryquery
@@ -9308,6 +9642,12 @@ json_schemas:
 - name: WidgetTypeEnum
   property_count: 0
   slug: posthog-widgettypeenum
+- name: WorkflowProposalCreate
+  property_count: 7
+  slug: posthog-workflow-proposal-create
+- name: WorkflowProposal
+  property_count: 15
+  slug: posthog-workflow-proposal
 - name: WorkflowVariablePropertyFilter
   property_count: 5
   slug: posthog-workflowvariablepropertyfilter
@@ -9344,7 +9684,7 @@ modified: '2026-05-30'
 name: PostHog
 nav: Providers
 network: true
-overview: 'PostHog publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 268 APIs, including Actions API, Activity Logs API, Alerts API, and 265 more. Tagged areas include A/B Testing, Analytics, Feature Flags, Open Source, and Product Analytics.
+overview: 'PostHog publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 268 APIs, including Actions API, Activity Logs API, Alerts API, and 265 more. Tagged areas include A/B Testing, Analytics, Feature Flags, Open Source, and Product Analytics.
 
 
   The PostHog catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -9358,7 +9698,7 @@ plans:
 - name: PostHog Price Estimates
   plan_count: 0
   slug: posthog-price-estimates
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: PostHog Rate Limits
@@ -9388,27 +9728,27 @@ rules:
     warn: 4
   slug: posthog-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 88
+  effective_rule_count: 89
   extends:
   - spectral:oas
   name: PostHog API Rules
-  rule_count: 47
+  rule_count: 48
   severity_counts:
-    error: 26
+    error: 27
     hint: 0
-    info: 5
-    warn: 16
+    info: 3
+    warn: 18
   slug: posthog-rules
 score:
   band: exemplar
-  composite: 80.9
+  composite: 81.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: 9.29
@@ -9416,25 +9756,25 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 68.6
+    base: 69.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.92
+    uncapped: 81.82
   coverage:
-    artifact_dirs: 47
-    catalog_earned: 79.0
+    artifact_dirs: 49
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 36.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 22.9
+  delta: 0.9
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 69.9
+    contract_quality: 70.0
     developer_ergonomics: 70.2
-    discoverability: 70.0
+    discoverability: 75.0
     operational_transparency: 54.8
-  previous_composite: 58.0
+  previous_composite: 80.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -9450,10 +9790,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 100.0

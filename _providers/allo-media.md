@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: 'Read-only REST API over calls that have finished processing on the Allo-Media platform — transcription, redaction, analysis and tagging complete. Three operations: list calls with date/status filters '
@@ -118,6 +122,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://uh.live/en/legal-notices/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://docs.allo-media.net/integrations/
 - group: auth
   href: https://artifacts.apis.io/allo-media/authentication/allo-media-authentication.yml
   title: ''
@@ -253,12 +261,12 @@ overview: 'Allo-Media is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The Allo-Media catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Allo-Media''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 29 more developer resources.'
+  Allo-Media''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 30 more developer resources.'
 plans:
 - name: Allo-Media Plans Pricing
   plan_count: 0
   slug: allo-media-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: Allo-Media Rate Limits
@@ -270,18 +278,18 @@ scopes:
   summary_line: 19 scopes · clientCredentials/authorizationCode/deviceCode/password/refreshToken/tokenExchange/jwtBearer/uma/ciba
 score:
   band: developing
-  composite: 50.3
+  composite: 50.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.76
+      contribution: 2.96
       facet: regulatory
       mean: 17.9
-      score: 36.3
+      score: 37.6
       weight: 0.15
     base: 47.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.31
+    uncapped: 50.5
   coverage:
     artifact_dirs: 28
     catalog_earned: 52.0
@@ -289,7 +297,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 14.9
     contract_governance: 18.2
@@ -305,7 +313,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 50.6
+  previous_composite: 50.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -314,9 +322,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

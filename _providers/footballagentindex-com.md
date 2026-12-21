@@ -120,7 +120,7 @@ overview: 'Football Agent Index is listed with 1 API on the [APIs.io](https://ap
 
 
   Football Agent Index''s developer surface includes authentication and 16 more developer resources.'
-random_paper: 10
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 91

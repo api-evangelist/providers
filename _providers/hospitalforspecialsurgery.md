@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -135,7 +139,7 @@ overview: 'Hospitalforspecialsurgery publishes 1 API contract, indexed on the [A
 
 
   The Hospitalforspecialsurgery catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 1
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -151,18 +155,18 @@ rules:
   slug: hospitalforspecialsurgery-rules
 score:
   band: emerging
-  composite: 17.5
+  composite: 17.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 18.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.5
+    uncapped: 17.74
   coverage:
     artifact_dirs: 19
     catalog_earned: 30.5
@@ -170,7 +174,7 @@ score:
     catalog_gap: 69.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.2
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -184,7 +188,7 @@ score:
     reasons:
     - owner: catalog
       reason: venue_as_website
-  previous_composite: 9.3
+  previous_composite: 17.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -199,10 +203,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

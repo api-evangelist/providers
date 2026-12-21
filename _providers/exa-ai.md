@@ -21,7 +21,7 @@ agent_readiness:
     agent_card: false
     agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
     cli: na
     consent_identity: signal
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.4
-  scored_at: '2026-12-12'
+  score: 66.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -579,7 +583,7 @@ common:
   url: https://exa.ai/security
 - group: other
   href: https://artifacts.apis.io/exa-ai/capabilities/exa-ai-capability-edges.yml
-  title: ''
+  title: Exa Business Capability Map
   type: CapabilityMap
   url: capabilities/exa-ai-capability-edges.yml
 - group: company
@@ -663,37 +667,37 @@ common:
   url: data-model/exa-ai-data-model.yml
 - group: other
   href: https://artifacts.apis.io/exa-ai/overlays/exa-ai-search-api-overlay.yaml
-  title: ''
+  title: Exa Search API enhancements
   type: Overlay
   url: overlays/exa-ai-search-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/exa-ai/overlays/exa-ai-research-api-overlay.yaml
-  title: ''
+  title: Exa Research API enhancements
   type: Overlay
   url: overlays/exa-ai-research-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/exa-ai/overlays/exa-ai-monitors-api-overlay.yaml
-  title: ''
+  title: Exa Monitors API enhancements
   type: Overlay
   url: overlays/exa-ai-monitors-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/exa-ai/overlays/exa-ai-agent-api-overlay.yaml
-  title: ''
+  title: Exa Agent API enhancements
   type: Overlay
   url: overlays/exa-ai-agent-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/exa-ai/overlays/exa-ai-websets-api-overlay.yaml
-  title: ''
+  title: Exa Websets API enhancements
   type: Overlay
   url: overlays/exa-ai-websets-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/exa-ai/overlays/exa-ai-team-api-overlay.yaml
-  title: ''
+  title: Exa Team API enhancements
   type: Overlay
   url: overlays/exa-ai-team-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/exa-ai/overlays/exa-ai-team-management-api-overlay.yaml
-  title: ''
+  title: Exa Team Management API enhancements
   type: Overlay
   url: overlays/exa-ai-team-management-api-overlay.yaml
 - group: build
@@ -702,57 +706,57 @@ common:
   url: https://www.postman.com/kinlaneapi/exa/overview
 - group: design
   href: https://artifacts.apis.io/exa-ai/arazzo/exa-ai-answer-with-deep-sources-workflow.yml
-  title: ''
+  title: Exa Answer with Deep Sources
   type: Arazzo
   url: arazzo/exa-ai-answer-with-deep-sources-workflow.yml
 - group: design
   href: https://artifacts.apis.io/exa-ai/arazzo/exa-ai-create-and-poll-research-workflow.yml
-  title: ''
+  title: Exa Create and Poll Research
   type: Arazzo
   url: arazzo/exa-ai-create-and-poll-research-workflow.yml
 - group: design
   href: https://artifacts.apis.io/exa-ai/arazzo/exa-ai-create-webset-and-list-items-workflow.yml
-  title: ''
+  title: Exa Create Webset and List Items
   type: Arazzo
   url: arazzo/exa-ai-create-webset-and-list-items-workflow.yml
 - group: design
   href: https://artifacts.apis.io/exa-ai/arazzo/exa-ai-enrich-webset-and-poll-workflow.yml
-  title: ''
+  title: Exa Enrich Webset and Poll
   type: Arazzo
   url: arazzo/exa-ai-enrich-webset-and-poll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/exa-ai/arazzo/exa-ai-expand-webset-search-workflow.yml
-  title: ''
+  title: Exa Expand Webset Search
   type: Arazzo
   url: arazzo/exa-ai-expand-webset-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/exa-ai/arazzo/exa-ai-find-similar-and-fetch-contents-workflow.yml
-  title: ''
+  title: Exa Find Similar and Fetch Contents
   type: Arazzo
   url: arazzo/exa-ai-find-similar-and-fetch-contents-workflow.yml
 - group: design
   href: https://artifacts.apis.io/exa-ai/arazzo/exa-ai-preview-then-create-webset-workflow.yml
-  title: ''
+  title: Exa Preview then Create Webset
   type: Arazzo
   url: arazzo/exa-ai-preview-then-create-webset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/exa-ai/arazzo/exa-ai-resume-latest-research-workflow.yml
-  title: ''
+  title: Exa Resume Latest Research
   type: Arazzo
   url: arazzo/exa-ai-resume-latest-research-workflow.yml
 - group: design
   href: https://artifacts.apis.io/exa-ai/arazzo/exa-ai-scout-then-research-workflow.yml
-  title: ''
+  title: Exa Scout then Research
   type: Arazzo
   url: arazzo/exa-ai-scout-then-research-workflow.yml
 - group: design
   href: https://artifacts.apis.io/exa-ai/arazzo/exa-ai-search-and-fetch-contents-workflow.yml
-  title: ''
+  title: Exa Search and Fetch Contents
   type: Arazzo
   url: arazzo/exa-ai-search-and-fetch-contents-workflow.yml
 - group: design
   href: https://artifacts.apis.io/exa-ai/arazzo/exa-ai-webset-item-deep-contents-workflow.yml
-  title: ''
+  title: Exa Webset Item Deep Contents
   type: Arazzo
   url: arazzo/exa-ai-webset-item-deep-contents-workflow.yml
 - group: start
@@ -816,63 +820,63 @@ common:
   type: GitHubOrganization
   url: https://github.com/exa-labs
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/exa-labs/exa-py
 - group: build
-  title: ''
+  title: JavaScript / TypeScript SDK
   type: SDKs
   url: https://github.com/exa-labs/exa-js
 - group: build
-  title: ''
+  title: Exa MCP Server
   type: Tools
   url: https://github.com/exa-labs/exa-mcp-server
 - group: build
-  title: ''
+  title: Websets MCP Server
   type: Tools
   url: https://github.com/exa-labs/websets-mcp-server
 - group: build
-  title: ''
+  title: Zed Exa MCP Extension
   type: Tools
   url: https://github.com/exa-labs/zed-exa-mcp-extension
 - group: build
-  title: ''
+  title: Exa for Google Sheets
   type: Tools
   url: https://github.com/exa-labs/exa-for-sheets
 - group: build
-  title: ''
+  title: Exa n8n Integration
   type: Tools
   url: https://github.com/exa-labs/n8n-integration
 - group: build
-  title: ''
+  title: Exa Hallucination Detector
   type: CodeExamples
   url: https://github.com/exa-labs/exa-hallucination-detector
 - group: build
-  title: ''
+  title: Company Researcher
   type: CodeExamples
   url: https://github.com/exa-labs/company-researcher
 - group: build
-  title: ''
+  title: Exa + DeepSeek R1 Chat
   type: CodeExamples
   url: https://github.com/exa-labs/exa-deepseek-chat
 - group: build
-  title: ''
+  title: Exa + OpenAI o3-mini Chat
   type: CodeExamples
   url: https://github.com/exa-labs/exa-o3mini-chat
 - group: build
-  title: ''
+  title: Exa Answer Chat App
   type: CodeExamples
   url: https://github.com/exa-labs/answer-chat-app
 - group: build
-  title: ''
+  title: JFK Files Chat
   type: CodeExamples
   url: https://github.com/exa-labs/jfk-files-app
 - group: build
-  title: ''
+  title: Research Paper App
   type: CodeExamples
   url: https://github.com/exa-labs/research-paper-app
 - group: build
-  title: ''
+  title: Websets News Monitor
   type: CodeExamples
   url: https://github.com/exa-labs/websets-news-monitor
 - group: docs
@@ -909,7 +913,7 @@ common:
   type: Attestations
   url: compliance/exa-ai-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.exa.ai/.well-known/agent-skills/index.json
 created: '2026-05-25T00:00:00.000Z'
@@ -1027,24 +1031,24 @@ rules:
   slug: exa-ai-rules
 score:
   band: exemplar
-  composite: 73.5
+  composite: 70.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.7
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 33.1
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 68.77
+    base: 68.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.48
+    uncapped: 70.81
   coverage:
     artifact_dirs: 45
     catalog_earned: 80.8
@@ -1052,11 +1056,11 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.1
+  delta: -2.7
   facets:
     access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 81.8
+    contract_quality: 82.0
     developer_ergonomics: 50.6
     discoverability: 80.0
     operational_transparency: 61.9
@@ -1066,7 +1070,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.4
+  previous_composite: 73.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1090,13 +1094,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 33.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/exa-ai/exa-ai-2026-06-20T180928.png
 security:
 - kind: authentication

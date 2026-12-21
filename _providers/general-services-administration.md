@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 21
 apis:
 - description: The CALC Labor Ceiling Rates tool is a pricing research tool located on buy.gsa.gov to support government acquisition professionals in services pricing business intelligence.
@@ -1185,7 +1189,7 @@ artifact_total: 101
 common:
 - group: other
   href: https://artifacts.apis.io/general-services-administration/capabilities/general-services-administration-capability-edges.yml
-  title: ''
+  title: General Services Administration Business Capability Map
   type: CapabilityMap
   url: capabilities/general-services-administration-capability-edges.yml
 - group: other
@@ -1506,7 +1510,7 @@ plans:
 - name: General Services Administration Plans Pricing
   plan_count: 1
   slug: general-services-administration-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 8
   name: General Services Administration Rate Limits
@@ -1526,14 +1530,14 @@ rules:
   slug: general-services-administration-rules
 score:
   band: strong
-  composite: 58.1
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.3
+      contribution: 4.79
       facet: regulatory
       mean: 13.3
-      score: 35.3
+      score: 45.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1541,9 +1545,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.5
+    base: 55.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.09
+    uncapped: 59.6
   coverage:
     artifact_dirs: 35
     catalog_earned: 59.5
@@ -1551,11 +1555,11 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 1.5
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 51.4
+    contract_quality: 51.5
     developer_ergonomics: 64.5
     discoverability: 61.7
     operational_transparency: 57.1
@@ -1564,7 +1568,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 58.4
+  previous_composite: 58.1
   provenance:
     conformance: first-party
     contracts:
@@ -1579,9 +1583,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

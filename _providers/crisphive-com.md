@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-12-12'
+  score: 42.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API for Crisphive scheduling and dispatch platform
@@ -201,7 +205,7 @@ finops:
 - has_sources: true
   method: derived
   name: Crisphive Finops
-  primary_unit: seat
+  primary_unit: subscription
   service_category: ''
   slug: crisphive-com-finops
   template: false
@@ -250,7 +254,7 @@ plans:
 - name: Crisphive Plans Pricing
   plan_count: 4
   slug: crisphive-com-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Crisphive Rate Limits
@@ -270,26 +274,26 @@ rules:
   slug: crisphive-com-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 44.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.49
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 18.4
       weight: 0.15
     base: 43.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.12
+    uncapped: 44.28
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 80.8
     catalog_earned_first_party: 20.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
@@ -303,7 +307,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.4
+  previous_composite: 44.1
   provenance:
     conformance: derived
     contracts:
@@ -317,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -333,7 +337,7 @@ security:
 - kind: domain-security
   name: Crisphive Domain Security
   slug: crisphive-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: crisphive-com
 tags:
 - Company

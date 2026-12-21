@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -26,20 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-21'
+  score: 14.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -168,12 +175,46 @@ apis:
   conformant_ops: 0
   description: Config elements
   name: Major League Baseball Config API
+  phrasing_intents:
+  - id: jobTypes
+    intent: List job types
+    question: What job types does the Stats API define?
+  - id: updateJobTypes
+    intent: Update job types
+    question: How do I change the job types used for tracking?
+  - id: gameStatus
+    intent: List game status types
+    question: What game statuses can a game be in?
+  - id: updateGameStatuses
+    intent: Clear all game status types
+    question: Can I clear the game status types?
+  - id: windDirection
+    intent: List wind direction options
+    question: What wind direction options can a game record?
+  - id: weatherTrajectoryConfidences
+    intent: List weather trajectory options
+    question: What weather trajectory confidence options exist?
+  - id: violationTypes
+    intent: List violation types
+    question: What violation types are available?
+  - id: transactionTypes
+    intent: List hit trajectory options
+    question: What hit trajectory options exist?
+  phrasing_ops: 49
   slug: major-league-baseball-config-api
 - baseURL: https://statsapi.mlb.com
   baseurl_source: spec
   conformant_ops: 0
   description: Operations pertaining to divisions
   name: Major League Baseball Division API
+  phrasing_intents:
+  - id: divisions
+    intent: Look up a major league baseball division
+    question: Which divisions are part of a given league?
+  - id: divisions_1
+    intent: Get one baseball division
+    question: What are the details of a single division?
+  phrasing_ops: 2
   slug: major-league-baseball-division-api
 - baseURL: https://statsapi.mlb.com
   baseurl_source: spec
@@ -621,7 +662,7 @@ apis:
     question: What is the forecasted weather for a game?
   phrasing_ops: 4
   slug: major-league-baseball-weather-api
-artifact_total: 69
+artifact_total: 125
 collections:
 - collection_type: open
   name: Stats API Documentation Analytics API
@@ -717,6 +758,82 @@ collections:
   name: Stats API Documentation
   slug: open-major-league-baseball
 common:
+- group: design
+  href: https://artifacts.apis.io/major-league-baseball/rules/major-league-baseball-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/major-league-baseball-rules.yml
+- group: design
+  href: https://artifacts.apis.io/major-league-baseball/json-ld/major-league-baseball-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/major-league-baseball-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/major-league-baseball/vocabulary/major-league-baseball-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/major-league-baseball-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/major-league-baseball/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/major-league-baseball/data-model/major-league-baseball-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/major-league-baseball-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.mlb.com/official-information/terms-of-use
+- group: design
+  href: https://artifacts.apis.io/major-league-baseball/conformance/major-league-baseball-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/major-league-baseball-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/major-league-baseball/overlays/major-league-baseball-analytics-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/major-league-baseball-analytics-api-certification-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/major-league-baseball/well-known/major-league-baseball-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/major-league-baseball-security.txt
+- group: agent
+  href: https://artifacts.apis.io/major-league-baseball/well-known/major-league-baseball-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/major-league-baseball-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/major-league-baseball/hosts/major-league-baseball-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/major-league-baseball-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/major-league-baseball/vendors/major-league-baseball-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/major-league-baseball-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.mlb.com/official-information/terms-of-use
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.mlb.com/s/?&affiliateID=mlbMENU
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.mlb.com/official-information/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/major-league-baseball/capabilities/major-league-baseball-capability-edges.yml
+  title: Major League Baseball Business Capability Map
+  type: CapabilityMap
+  url: capabilities/major-league-baseball-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/major-league-baseball/agentic-access/major-league-baseball-agentic-access.yml
   title: ''
@@ -770,28 +887,180 @@ common:
   url: https://www.mlb.com/careers
 - group: company
   title: ''
-  type: Press
-  url: https://www.mlb.com/press
-- group: company
-  title: ''
   type: Blog
   url: https://www.mlb.com/feeds/news/rss.xml
 created: '2026-05-05'
 description: Major League Baseball (MLB) is the professional baseball organization of the United States and Canada, operating the National League and American League with 30 teams. MLB Advanced Media (now part of MLB) provides public stats and game data through the MLB Stats API and the legacy MLB Data (lookup service) API, used by teams, broadcasters, analysts, and a wide community of developers building stats sites, fantasy applications, and analytical tools. MLB also exposes Statcast data through Baseball Savant. There is no general-purpose self-service developer portal with terms or signup; the APIs are widely consumed but are formally intended for partner use.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/major-league-baseball.png
+json_schemas:
+- name: AnalyticsGameMetadataWrapperRestObject
+  property_count: 3
+  slug: major-league-baseball-analytics-game-metadata-wrapper-rest-object
+- name: AnalyticsPlayMetadataRestObject
+  property_count: 42
+  slug: major-league-baseball-analytics-play-metadata-rest-object
+- name: AnalyticsPlayMetadataWrapperRestObject
+  property_count: 3
+  slug: major-league-baseball-analytics-play-metadata-wrapper-rest-object
+- name: AnalyticsRestObject
+  property_count: 17
+  slug: major-league-baseball-analytics-rest-object
+- name: AttendanceRestObject
+  property_count: 3
+  slug: major-league-baseball-attendance-rest-object
+- name: AwardsRestObject
+  property_count: 2
+  slug: major-league-baseball-awards-rest-object
+- name: BaseballBoxscoreRestObject
+  property_count: 5
+  slug: major-league-baseball-baseball-boxscore-rest-object
+- name: BaseballDraftLatestRestObject
+  property_count: 4
+  slug: major-league-baseball-baseball-draft-latest-rest-object
+- name: BaseballDraftListRestObject
+  property_count: 2
+  slug: major-league-baseball-baseball-draft-list-rest-object
+- name: BaseballGameContextRestObject
+  property_count: 9
+  slug: major-league-baseball-baseball-game-context-rest-object
+- name: BaseballLinescoreRestObject
+  property_count: 16
+  slug: major-league-baseball-baseball-linescore-rest-object
+- name: BaseballPlayRestObject
+  property_count: 16
+  slug: major-league-baseball-baseball-play-rest-object
+- name: BaseballPosition
+  property_count: 0
+  slug: major-league-baseball-baseball-position
+- name: BaseballStatsTypeRestObject
+  property_count: 8
+  slug: major-league-baseball-baseball-stats-type-rest-object
+- name: BatTrackingRestObject
+  property_count: 7
+  slug: major-league-baseball-bat-tracking-rest-object
+- name: BroadcastRestObject
+  property_count: 11
+  slug: major-league-baseball-broadcast-rest-object
+- name: CalculatedMetricRestObject
+  property_count: 29
+  slug: major-league-baseball-calculated-metric-rest-object
+- name: ConferencesRestObject
+  property_count: 2
+  slug: major-league-baseball-conferences-rest-object
+- name: DivisionsRestObject
+  property_count: 2
+  slug: major-league-baseball-divisions-rest-object
+- name: FreeAgentListRestObject
+  property_count: 4
+  slug: major-league-baseball-free-agent-list-rest-object
+- name: GameContentRestObject
+  property_count: 7
+  slug: major-league-baseball-game-content-rest-object
+- name: GamePaceWrapperRestObject
+  property_count: 4
+  slug: major-league-baseball-game-pace-wrapper-rest-object
+- name: GroupByEnum
+  property_count: 0
+  slug: major-league-baseball-group-by-enum
+- name: HighLowWrapperRestObject
+  property_count: 2
+  slug: major-league-baseball-high-low-wrapper-rest-object
+- name: HomeRunDerbyRestObject
+  property_count: 5
+  slug: major-league-baseball-home-run-derby-rest-object
+- name: LeagueLeaderContainerRestObject
+  property_count: 2
+  slug: major-league-baseball-league-leader-container-rest-object
+- name: LeaguesRestObject
+  property_count: 2
+  slug: major-league-baseball-leagues-rest-object
+- name: MilestoneContainerRestObject
+  property_count: 2
+  slug: major-league-baseball-milestone-container-rest-object
+- name: PeopleRestObject
+  property_count: 3
+  slug: major-league-baseball-people-rest-object
+- name: PostseasonScheduleRestObject
+  property_count: 7
+  slug: major-league-baseball-postseason-schedule-rest-object
+- name: ProspectListRestObject
+  property_count: 6
+  slug: major-league-baseball-prospect-list-rest-object
+- name: RosterRestObject
+  property_count: 6
+  slug: major-league-baseball-roster-rest-object
+- name: RuleSettingsRestObject
+  property_count: 18
+  slug: major-league-baseball-rule-settings-rest-object
+- name: RunnerDetailType
+  property_count: 0
+  slug: major-league-baseball-runner-detail-type
+- name: ScheduleRestObject
+  property_count: 8
+  slug: major-league-baseball-schedule-rest-object
+- name: SeasonsRestObject
+  property_count: 2
+  slug: major-league-baseball-seasons-rest-object
+- name: SkeletalDataWrapperRestObject
+  property_count: 2
+  slug: major-league-baseball-skeletal-data-wrapper-rest-object
+- name: SkeletalFileData
+  property_count: 2
+  slug: major-league-baseball-skeletal-file-data
+- name: SportsRestObject
+  property_count: 2
+  slug: major-league-baseball-sports-rest-object
+- name: StandingsRestObject
+  property_count: 3
+  slug: major-league-baseball-standings-rest-object
+- name: StatContainerRestObject
+  property_count: 17
+  slug: major-league-baseball-stat-container-rest-object
+- name: StatSearchConfigRestObject
+  property_count: 8
+  slug: major-league-baseball-stat-search-config-rest-object
+- name: StatType
+  property_count: 0
+  slug: major-league-baseball-stat-type
+- name: StatsRestObject
+  property_count: 2
+  slug: major-league-baseball-stats-rest-object
+- name: StreaksWrapperRestObject
+  property_count: 2
+  slug: major-league-baseball-streaks-wrapper-rest-object
+- name: TeamLeaderContainerRestObject
+  property_count: 2
+  slug: major-league-baseball-team-leader-container-rest-object
+- name: TeamsRestObject
+  property_count: 2
+  slug: major-league-baseball-teams-rest-object
+- name: TransactionsRestObject
+  property_count: 2
+  slug: major-league-baseball-transactions-rest-object
+- name: VenuesRestObject
+  property_count: 2
+  slug: major-league-baseball-venues-rest-object
+- name: WeatherWrapperRestObject
+  property_count: 3
+  slug: major-league-baseball-weather-wrapper-rest-object
+jsonld:
+- class_count: 120
+  name: Major League Baseball Context
+  property_count: 936
+  slug: major-league-baseball-context
 layout: provider
 modified: '2026-05-16'
 name: Major League Baseball
 nav: Providers
 network: true
-overview: 'Major League Baseball publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Attendance API, Awards API, and 31 more. Tagged areas include Analytics, Baseball, Entertainment, Media, and Sports.
+overview: 'Major League Baseball publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Analytics API, Attendance API, Awards API, and 31 more. Tagged areas include Analytics, Baseball, Entertainment, Media, and Sports.
 
 
-  The Major League Baseball catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Major League Baseball catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Major League Baseball''s developer surface includes product news, engineering blog, and 12 more developer resources.'
-random_paper: 4
+  Major League Baseball''s developer surface includes support, product news, engineering blog, and 26 more developer resources.'
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -806,15 +1075,15 @@ rules:
     warn: 8
   slug: major-league-baseball-rules
 score:
-  band: emerging
-  composite: 22.2
+  band: thin
+  composite: 36.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -822,40 +1091,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 23.36
+    base: 34.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.16
+    uncapped: 36.54
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 36.5
+    artifact_dirs: 25
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.5
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 0.0
-    contract_governance: 13.6
-    contract_quality: 43.2
-    developer_ergonomics: 19.0
-    discoverability: 58.9
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 61.9
+    developer_ergonomics: 25.0
+    discoverability: 69.6
     operational_transparency: 9.5
-  previous_composite: 22.2
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 31
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -870,6 +1142,18 @@ security:
   name: Major League Baseball Vulnerability Disclosure
   slug: major-league-baseball-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: major-league-baseball-fetch-game-analytics
+  slug: major-league-baseball-fetch-game-analytics
+- name: major-league-baseball-get-league-info
+  slug: major-league-baseball-get-league-info
+- name: major-league-baseball-get-schedule
+  slug: major-league-baseball-get-schedule
+- name: major-league-baseball-get-team-attendance
+  slug: major-league-baseball-get-team-attendance
+- name: major-league-baseball-get-team-roster-and-stats
+  slug: major-league-baseball-get-team-roster-and-stats
 slug: major-league-baseball
 tags:
 - Analytics

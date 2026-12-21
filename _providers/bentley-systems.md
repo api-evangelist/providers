@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 175
   human_in_the_loop: 0
@@ -2008,7 +2012,7 @@ common:
   url: https://www.bentley.com/
 - group: other
   href: https://artifacts.apis.io/bentley-systems/capabilities/bentley-systems-capability-edges.yml
-  title: ''
+  title: Bentley Systems Business Capability Map
   type: CapabilityMap
   url: capabilities/bentley-systems-capability-edges.yml
 - group: agent
@@ -2042,215 +2046,215 @@ common:
   url: https://www.postman.com/kinlaneapi/bentley-systems/overview
 - group: design
   href: https://artifacts.apis.io/bentley-systems/arazzo/bentley-systems-advance-issue-workflow.yml
-  title: ''
+  title: Bentley Advance an Issue Through Its Workflow
   type: Arazzo
   url: arazzo/bentley-systems-advance-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bentley-systems/arazzo/bentley-systems-authoring-session-workflow.yml
-  title: ''
+  title: Bentley Start an iModel Authoring Session
   type: Arazzo
   url: arazzo/bentley-systems-authoring-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bentley-systems/arazzo/bentley-systems-clone-imodel-workflow.yml
-  title: ''
+  title: Bentley Clone an iModel and Wait for It
   type: Arazzo
   url: arazzo/bentley-systems-clone-imodel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bentley-systems/arazzo/bentley-systems-file-issue-workflow.yml
-  title: ''
+  title: Bentley File an Issue With an Attachment and Comment
   type: Arazzo
   url: arazzo/bentley-systems-file-issue-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bentley-systems/arazzo/bentley-systems-provision-imodel-workflow.yml
-  title: ''
+  title: Bentley Provision an iModel Inside a New iTwin
   type: Arazzo
   url: arazzo/bentley-systems-provision-imodel-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bentley-systems/arazzo/bentley-systems-publish-form-workflow.yml
-  title: ''
+  title: Bentley Publish a Form Template and Submit an Instance
   type: Arazzo
   url: arazzo/bentley-systems-publish-form-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bentley-systems/arazzo/bentley-systems-register-reality-data-workflow.yml
-  title: ''
+  title: Bentley Register Reality Data and Grant Write Access
   type: Arazzo
   url: arazzo/bentley-systems-register-reality-data-workflow.yml
 - group: design
   href: https://artifacts.apis.io/bentley-systems/arazzo/bentley-systems-tag-named-version-workflow.yml
-  title: ''
+  title: Bentley Tag a Named Version From the Latest Changeset
   type: Arazzo
   url: arazzo/bentley-systems-tag-named-version-workflow.yml
 - group: start
-  title: ''
+  title: iTwin Platform Developer Portal
   type: DeveloperPortal
   url: https://developer.bentley.com
 - group: start
-  title: ''
+  title: iTwin Platform Developer Portal
   type: Portal
   url: https://developer.bentley.com
 - group: docs
-  title: ''
+  title: iTwin Platform API Documentation
   type: Documentation
   url: https://developer.bentley.com/apis/
 - group: docs
-  title: ''
+  title: iTwin Platform API Reference
   type: APIReference
   url: https://developer.bentley.com/apis/
 - group: start
-  title: ''
+  title: Quickstart - Web and Service Apps
   type: GettingStarted
   url: https://developer.bentley.com/tutorials/quickstart-web-and-service-apps/
 - group: start
-  title: ''
+  title: Quickstart - Web and Service Apps
   type: GettingStarted
   url: https://developer.bentley.com/tutorials/quickstart-web-and-service-apps/
 - group: learn
-  title: ''
+  title: iTwin Platform Tutorials
   type: Tutorials
   url: https://developer.bentley.com/tutorials/
 - group: auth
-  title: ''
+  title: iTwin Platform Authorization
   type: Authentication
   url: https://developer.bentley.com/apis/overview/authorization/
 - group: start
-  title: ''
+  title: Bentley Account Registration
   type: Signup
   url: https://www.bentley.com/forms/register/
 - group: commercial
-  title: ''
+  title: iTwin Platform Pricing
   type: Pricing
   url: https://developer.bentley.com/pricing/
 - group: commercial
   href: https://artifacts.apis.io/bentley-systems/plans/bentley-systems-plans-pricing.yml
-  title: ''
+  title: API Commons Plans
   type: Plans
   url: plans/bentley-systems-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/bentley-systems/rate-limits/bentley-systems-rate-limits.yml
-  title: ''
+  title: API Commons Rate Limits
   type: RateLimits
   url: rate-limits/bentley-systems-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/bentley-systems/finops/bentley-systems-finops.yml
-  title: ''
+  title: FinOps Framework
   type: FinOps
   url: finops/bentley-systems-finops.yml
 - group: operate
-  title: ''
+  title: Bentley Cloud Services Status
   type: StatusPage
   url: https://status.bentley.com
 - group: operate
-  title: ''
+  title: iTwin Platform Community
   type: ChangeLog
   url: https://developer.bentley.com/community/
 - group: auth
-  title: ''
+  title: Bentley Data Privacy and Compliance
   type: Compliance
   url: https://www.bentley.com/legal/data-privacy/
 - group: commercial
-  title: ''
+  title: Developer Portal Legal Terms
   type: TermsOfService
   url: https://developer.bentley.com/legal/
 - group: commercial
-  title: ''
+  title: Bentley Privacy Policy
   type: PrivacyPolicy
   url: https://www.bentley.com/legal/privacy-policy/
 - group: build
-  title: ''
+  title: iTwin GitHub Organization
   type: GitHubOrganization
   url: https://github.com/iTwin
 - group: build
-  title: ''
+  title: Bentley Systems GitHub Organization
   type: GitHubOrganization
   url: https://github.com/bentleysystems
 - group: build
-  title: ''
+  title: iTwin.js Core SDK (TypeScript)
   type: SDKs
   url: https://github.com/iTwin/itwinjs-core
 - group: build
-  title: ''
+  title: iTwinUI Design System
   type: SDKs
   url: https://github.com/iTwin/iTwinUI
 - group: build
-  title: ''
+  title: iModels API Clients
   type: SDKs
   url: https://github.com/iTwin/imodels-clients
 - group: build
-  title: ''
+  title: iTwin Mobile SDK for iOS (Swift)
   type: SDKs
   url: https://github.com/iTwin/mobile-sdk-ios
 - group: build
-  title: ''
+  title: iTwin Mobile SDK for Android (Kotlin)
   type: SDKs
   url: https://github.com/iTwin/mobile-sdk-android
 - group: build
-  title: ''
+  title: iTwin Viewer SDK
   type: SDKs
   url: https://github.com/iTwin/viewer
 - group: build
-  title: ''
+  title: iTwin Unreal Engine Plugin
   type: SDKs
   url: https://github.com/iTwin/itwin-unreal-plugin
 - group: build
-  title: ''
+  title: iTwin Presentation Library
   type: SDKs
   url: https://github.com/iTwin/presentation
 - group: build
-  title: ''
+  title: iTwin AppUI Framework
   type: SDKs
   url: https://github.com/iTwin/appui
 - group: build
-  title: ''
+  title: MicroStation Python SDK
   type: SDKs
   url: https://github.com/bentleysystems/MicroStationPython
 - group: build
-  title: ''
+  title: OpenSTAAD Python SDK
   type: SDKs
   url: https://github.com/bentleysystems/openstaadpy
 - group: build
-  title: ''
+  title: OpenSTAAD MCP Server for AI Agents
   type: SDKs
   url: https://github.com/bentleysystems/openstaad-mcp
 - group: start
-  title: ''
+  title: iTwin Web Application Quickstart
   type: Sandbox
   url: https://developer.bentley.com/tutorials/web-application-quick-start/
 - group: start
-  title: ''
+  title: My Apps Console (App Registration)
   type: Console
   url: https://developer.bentley.com/my-apps/
 - group: company
-  title: ''
+  title: Bentley Systems on LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/bentley-systems
 - group: learn
-  title: ''
+  title: Bentley Systems YouTube Channel
   type: YouTube
   url: https://www.youtube.com/user/BentleySystems
 - group: other
-  title: ''
+  title: Bentley Systems on X
   type: X
   url: https://twitter.com/BentleySystems
 - group: company
-  title: ''
+  title: Bentley Blog
   type: Blog
   url: https://blog.bentley.com
 - group: operate
-  title: ''
+  title: Bentley Support Portal
   type: Support
   url: https://www.bentley.com/support/
 - group: operate
-  title: ''
+  title: iTwin Platform Community
   type: Community
   url: https://developer.bentley.com/community/
 - group: design
   href: https://artifacts.apis.io/bentley-systems/vocabulary/bentley-systems-vocabulary.yml
-  title: ''
+  title: Bentley iTwin Vocabulary
   type: VocabularyOfTerms
   url: vocabulary/bentley-systems-vocabulary.yml
 - group: design
   href: https://artifacts.apis.io/bentley-systems/json-ld/bentley-systems-context.jsonld
-  title: ''
+  title: Bentley iTwin JSON-LD Context
   type: JSONLD
   url: json-ld/bentley-systems-context.jsonld
 - group: agent
@@ -2378,7 +2382,7 @@ plans:
 - name: Bentley Systems Price Estimates
   plan_count: 0
   slug: bentley-systems-price-estimates
-random_paper: 24
+random_paper: 32
 rate_limits:
 - limit_count: 5
   name: Bentley Systems Rate Limits
@@ -2418,10 +2422,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.54
+      contribution: 3.55
       facet: regulatory
       mean: 15.1
-      score: 38.7
+      score: 38.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2431,7 +2435,7 @@ score:
       weight: 0.1
     base: 62.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.67
+    uncapped: 65.69
   coverage:
     artifact_dirs: 31
     catalog_earned: 76.5
@@ -2439,7 +2443,7 @@ score:
     catalog_gap: 38.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
     access_clarity: 67.0
     contract_governance: 13.6
@@ -2452,7 +2456,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.9
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     contracts:
@@ -2465,9 +2469,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -2481,7 +2485,7 @@ security:
 - kind: domain-security
   name: Bentley Systems Domain Security
   slug: bentley-systems-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Bentley Systems Vulnerability Disclosure
   slug: bentley-systems-vulnerability-disclosure

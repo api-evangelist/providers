@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -66,7 +70,7 @@ apis:
   description: Hudi timeline and commit operations
   name: Apache Hudi Timeline API
   slug: apache-hudi-timeline-api
-artifact_total: 46
+artifact_total: 51
 collections:
 - collection_type: open
   name: Apache Hudi Timeline Server Tables API
@@ -110,7 +114,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/hudi/blob/master/LICENSE
 - group: agent
@@ -158,6 +162,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-hudi-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://hudi.apache.org/ecosystem/
 - group: company
   title: ''
   type: Blog
@@ -219,6 +227,17 @@ finops:
   slug: apache-hudi-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apache-hudi.png
+integrations:
+- description: Primary write and read engine with Hudi DataSource and Spark SQL extensions.
+  name: Apache Spark
+- description: Flink sink and source connectors for streaming writes and incremental reads.
+  name: Apache Flink
+- description: Hive Metastore sync for making Hudi tables queryable from HiveQL.
+  name: Apache Hive
+- description: Native Hudi input format support for querying Hudi tables from Presto and Trino.
+  name: Presto / Trino
+- description: Athena supports reading Hudi COW and MOR tables stored in Amazon S3.
+  name: AWS Athena
 json_schemas:
 - name: CleanConfig
   property_count: 4
@@ -273,12 +292,12 @@ overview: 'Apache Hudi publishes 1 API contract, indexed on the [APIs.io](https:
   The Apache Hudi catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache Hudi''s developer surface includes documentation, getting-started guide, engineering blog, and 18 more developer resources.'
+  Apache Hudi''s developer surface includes documentation, getting-started guide, engineering blog, and 19 more developer resources.'
 plans:
 - name: Apache Hudi Plans Pricing
   plan_count: 3
   slug: apache-hudi-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Apache Hudi Rate Limits
@@ -309,17 +328,17 @@ rules:
   slug: apache-hudi-spectral-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 36.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.76
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 20.2
       weight: 0.15
     - against: base
-      contribution: 0.46
+      contribution: 0.44
       facet: open_source
       score: 40.0
       weight: 0.1
@@ -329,9 +348,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.38
+    base: 35.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.37
+    uncapped: 36.06
   coverage:
     artifact_dirs: 21
     catalog_earned: 55.0
@@ -339,18 +358,18 @@ score:
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.7
   facets:
     access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 52.6
+    contract_quality: 53.3
     developer_ergonomics: 30.2
     discoverability: 57.1
     operational_transparency: 35.7
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 35.5
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     contracts:
@@ -363,9 +382,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

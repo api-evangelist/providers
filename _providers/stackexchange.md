@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,6 +12,7 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
@@ -22,33 +23,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
-    dry_run_mode: na
+    dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: na
+    idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
-    pagination_ratio: paginated
+    oss_license_coverage: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-12-12'
+  score: 40.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,7 +61,7 @@ agentic_access:
   operation_count: 70
   slug: stackexchange-agentic-access
   summary_line: 70 operations
-api_count: 17
+api_count: 1
 apis:
 - description: Newer REST API powering Stack Overflow for Teams (private/internal instances). Resource-oriented (questions, answers, articles, comments, tags, users, collections, communities) with full CRUD and bear
   name: Stack Overflow for Teams API v3
@@ -359,7 +364,117 @@ apis:
     question: What are the top tags by answer score for a user?
   phrasing_ops: 11
   slug: stackexchange-users-api
-artifact_total: 127
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Answers - Main API from Stack Exchange, for answers - main.
+  name: Stack Exchange Answers - Main API
+  slug: stackexchange-answers-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Answers - Teams API from Stack Exchange, for answers - teams.
+  name: Stack Exchange Answers - Teams API
+  slug: stackexchange-answers-teams-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Articles - Main API from Stack Exchange, for articles - main.
+  name: Stack Exchange Articles - Main API
+  slug: stackexchange-articles-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Articles - Teams API from Stack Exchange, for articles - teams.
+  name: Stack Exchange Articles - Teams API
+  slug: stackexchange-articles-teams-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Collections - Main API from Stack Exchange, for collections - main.
+  name: Stack Exchange Collections - Main API
+  slug: stackexchange-collections-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Collections - Teams API from Stack Exchange, for collections - teams.
+  name: Stack Exchange Collections - Teams API
+  slug: stackexchange-collections-teams-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Comments - Main API from Stack Exchange, for comments - main.
+  name: Stack Exchange Comments - Main API
+  slug: stackexchange-comments-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Comments - Teams API from Stack Exchange, for comments - teams.
+  name: Stack Exchange Comments - Teams API
+  slug: stackexchange-comments-teams-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Communities - Main API from Stack Exchange, for communities - main.
+  name: Stack Exchange Communities - Main API
+  slug: stackexchange-communities-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Images - Main API from Stack Exchange, for images - main.
+  name: Stack Exchange Images - Main API
+  slug: stackexchange-images-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Images - Teams API from Stack Exchange, for images - teams.
+  name: Stack Exchange Images - Teams API
+  slug: stackexchange-images-teams-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Questions - Main API from Stack Exchange, for questions - main.
+  name: Stack Exchange Questions - Main API
+  slug: stackexchange-questions-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Questions - Teams API from Stack Exchange, for questions - teams.
+  name: Stack Exchange Questions - Teams API
+  slug: stackexchange-questions-teams-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Search - Main API from Stack Exchange, for search - main.
+  name: Stack Exchange Search - Main API
+  slug: stackexchange-search-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Search - Teams API from Stack Exchange, for search - teams.
+  name: Stack Exchange Search - Teams API
+  slug: stackexchange-search-teams-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Stacky - Main API from Stack Exchange, for stacky - main.
+  name: Stack Exchange Stacky - Main API
+  slug: stackexchange-stacky-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Tags - Main API from Stack Exchange, for tags - main.
+  name: Stack Exchange Tags - Main API
+  slug: stackexchange-tags-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Tags - Teams API from Stack Exchange, for tags - teams.
+  name: Stack Exchange Tags - Teams API
+  slug: stackexchange-tags-teams-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The UserGroups - Main API from Stack Exchange, for usergroups - main.
+  name: Stack Exchange UserGroups - Main API
+  slug: stackexchange-usergroups-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The UserGroups - Teams API from Stack Exchange, for usergroups - teams.
+  name: Stack Exchange UserGroups - Teams API
+  slug: stackexchange-usergroups-teams-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Users - Main API from Stack Exchange, for users - main.
+  name: Stack Exchange Users - Main API
+  slug: stackexchange-users-main-api
+- baseURL: https://support-autotest.stackenterprise.co/api/v3
+  baseurl_source: declared
+  description: The Users - Teams API from Stack Exchange, for users - teams.
+  name: Stack Exchange Users - Teams API
+  slug: stackexchange-users-teams-api
+artifact_total: 168
 collections:
 - collection_type: postman
   name: Stack Exchange Access Tokens API
@@ -458,9 +573,97 @@ collections:
   name: Stack Exchange Access Tokens Users API
   slug: open-stackexchange-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/stackexchange/rules/stackexchange-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/stackexchange-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/stackexchange/rules/stackexchange-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/stackexchange-rules.yml
+- group: design
+  href: https://artifacts.apis.io/stackexchange/rules/stackexchange-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/stackexchange-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/stackexchange/json-ld/stackexchange-api-v2-3-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/stackexchange-api-v2-3-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/stackexchange/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/stackexchange/data-model/stackexchange-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/stackexchange-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/stackexchange/conventions/stackexchange-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/stackexchange-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/stackexchange/sandbox/stackexchange-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/stackexchange-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/stackexchange/errors/stackexchange-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/stackexchange-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/stackexchange/conformance/stackexchange-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/stackexchange-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/stackexchange/overlays/stackexchange-access-tokens-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/stackexchange-access-tokens-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/stackexchange/well-known/stackexchange-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/stackexchange-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/stackexchange/hosts/stackexchange-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/stackexchange-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/stackexchange/integrations/stackexchange-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/stackexchange-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/stackexchange/vendors/stackexchange-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/stackexchange-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/stackexchange/packages/stackexchange-packages.yml
+  title: ''
+  type: Packages
+  url: packages/stackexchange-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://stackexchange.com/about/security
+- group: start
+  title: ''
+  type: Login
+  url: https://stackexchange.com/users/login
 - group: other
   href: https://artifacts.apis.io/stackexchange/capabilities/stackexchange-capability-edges.yml
-  title: ''
+  title: Stack Exchange Business Capability Map
   type: CapabilityMap
   url: capabilities/stackexchange-capability-edges.yml
 - group: company
@@ -610,7 +813,7 @@ common:
   type: DataLicense
   url: data-license/stackexchange-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/stackexchange/stack-internal-plugin
 created: '2026-05-28'
@@ -684,6 +887,12 @@ examples:
   slug: stackexchange-api-v2-3-user-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/stackexchange.png
 json_schemas:
+- name: AccessTokensResponse
+  property_count: 12
+  slug: stackexchange-access-tokens-response
+- name: AnswersResponse
+  property_count: 12
+  slug: stackexchange-answers-response
 - name: AccessToken
   property_count: 4
   slug: stackexchange-api-v2-3-access-token
@@ -750,9 +959,60 @@ json_schemas:
 - name: User
   property_count: 25
   slug: stackexchange-api-v2-3-user
+- name: BadgesResponse
+  property_count: 12
+  slug: stackexchange-badges-response
+- name: CommentsResponse
+  property_count: 12
+  slug: stackexchange-comments-response
+- name: EventsResponse
+  property_count: 12
+  slug: stackexchange-events-response
+- name: FiltersResponse
+  property_count: 12
+  slug: stackexchange-filters-response
+- name: InboxResponse
+  property_count: 12
+  slug: stackexchange-inbox-response
+- name: InfoResponse
+  property_count: 12
+  slug: stackexchange-info-response
+- name: NotificationsResponse
+  property_count: 12
+  slug: stackexchange-notifications-response
+- name: PostsResponse
+  property_count: 12
+  slug: stackexchange-posts-response
+- name: PrivilegesResponse
+  property_count: 12
+  slug: stackexchange-privileges-response
 - name: Stack Exchange Question
   property_count: 20
   slug: stackexchange-question
+- name: QuestionsResponse
+  property_count: 12
+  slug: stackexchange-questions-response
+- name: ReputationResponse
+  property_count: 12
+  slug: stackexchange-reputation-response
+- name: RevisionsResponse
+  property_count: 12
+  slug: stackexchange-revisions-response
+- name: SitesResponse
+  property_count: 12
+  slug: stackexchange-sites-response
+- name: SuggestedEditsResponse
+  property_count: 12
+  slug: stackexchange-suggested-edits-response
+- name: TagScoresResponse
+  property_count: 12
+  slug: stackexchange-tag-scores-response
+- name: TagSynonymsResponse
+  property_count: 12
+  slug: stackexchange-tag-synonyms-response
+- name: TagsResponse
+  property_count: 12
+  slug: stackexchange-tags-response
 json_structures:
 - name: Stack Exchange Api V2 3 Access Token Structure
   property_count: 4
@@ -834,18 +1094,18 @@ modified: '2026-05-29'
 name: Stack Exchange
 nav: Providers
 network: true
-overview: 'Stack Exchange is listed with 17 APIs on the [APIs.io](https://apis.io/) network, including Access Tokens API, Answers API, Badges API, and 14 more. Tagged areas include Q&A, Developer Community, Knowledge Graph, Stack Overflow, and Stack Exchange.
+overview: 'Stack Exchange publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Access Tokens API, Answers API, Badges API, and 36 more. Tagged areas include Q&A, Developer Community, Knowledge Graph, Stack Overflow, and Stack Exchange.
 
 
   The Stack Exchange catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Stack Exchange''s developer surface includes signup flow, authentication, documentation, engineering blog, tooling, and 30 more developer resources.'
+  Stack Exchange''s developer surface includes sandbox, signup flow, authentication, documentation, engineering blog, tooling, and 47 more developer resources.'
 plans:
 - name: Stack Exchange Plans Pricing
   plan_count: 3
   slug: stackexchange-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 6
   name: Stack Exchange Rate Limits
@@ -893,54 +1153,62 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.2
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 3.27
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 36.9
       weight: 0.15
-    base: 40.22
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.22
+    uncapped: 53.18
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 66.0
+    artifact_dirs: 42
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 11.0
   facets:
     access_clarity: 44.7
-    contract_governance: 27.3
-    contract_quality: 24.8
-    developer_ergonomics: 56.3
-    discoverability: 71.4
-    operational_transparency: 26.2
-  previous_composite: 41.2
+    contract_governance: 31.8
+    contract_quality: 55.8
+    developer_ergonomics: 63.3
+    discoverability: 66.1
+    operational_transparency: 35.7
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 17
-      marker_coverage: 100.0
-      total: 17
+      marker_coverage: 43.6
+      total: 39
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 36.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/stackexchange/stackexchange-2026-06-20T194445.png
 security:
 - kind: authentication

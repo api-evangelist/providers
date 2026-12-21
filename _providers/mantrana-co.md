@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-21'
+  score: 23.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 2
@@ -130,6 +137,11 @@ apis:
   slug: mantrana-co-well-known-api
 artifact_total: 37
 common:
+- group: other
+  href: https://artifacts.apis.io/mantrana-co/capabilities/mantrana-co-capability-edges.yml
+  title: Mantrana Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mantrana-co-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mantrana-co/agentic-access/mantrana-co-agentic-access.yml
   title: ''
@@ -220,14 +232,14 @@ modified: '2026-11-17'
 name: Mantrana
 nav: Providers
 network: true
-overview: 'Mantrana publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including App API, Apple Touch Icon.png API, Auth API, and 23 more. Tagged areas include Artificial Intelligence, Planning, Development, MCP, and Automation.
+overview: 'Mantrana publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including App API, Apple Touch Icon.png API, Auth API, and 23 more. Tagged areas include Artificial Intelligence, Planning, Development, MCP, and Automation.
 
 
   The Mantrana catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mantrana''s developer surface includes authentication, getting-started guide, and 10 more developer resources.'
-random_paper: 13
+  Mantrana''s developer surface includes authentication, getting-started guide, and 11 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -243,32 +255,46 @@ rules:
   slug: mantrana-co-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 24.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.69
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 10.5
       weight: 0.15
-    base: 25.44
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.67
+    uncapped: 24.39
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 49.3
-    developer_ergonomics: 23.8
+    contract_quality: 51.1
+    developer_ergonomics: 23.3
     discoverability: 57.1
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 24.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,13 +309,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/mantrana-co/mantrana-co-2026-12-08T225952.png
 security:
 - kind: authentication
   name: Mantrana Authentication

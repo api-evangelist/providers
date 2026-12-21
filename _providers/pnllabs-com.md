@@ -14,6 +14,6 @@ layout: provider
 name: pnllabs-com
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 32
 slug: pnllabs-com
 ---

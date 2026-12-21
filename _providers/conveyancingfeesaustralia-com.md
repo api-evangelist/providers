@@ -34,7 +34,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/conveyancingfeesaustralia-com/capabilities/conveyancingfeesaustralia-com-capability-edges.yml
-  title: ''
+  title: Conveyancing Fees Australia Business Capability Map
   type: CapabilityMap
   url: capabilities/conveyancingfeesaustralia-com-capability-edges.yml
 - group: agent
@@ -184,7 +184,7 @@ plans:
 - name: Conveyancing Fees Australia Plans Pricing
   plan_count: 0
   slug: conveyancingfeesaustralia-com-plans-pricing
-random_paper: 9
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: Conveyancing Fees Australia Rate Limits

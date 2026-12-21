@@ -4,6 +4,6 @@ layout: provider
 name: secure-tunneling-protocols
 nav: Providers
 network: true
-random_paper: 26
+random_paper: 34
 slug: secure-tunneling-protocols
 ---

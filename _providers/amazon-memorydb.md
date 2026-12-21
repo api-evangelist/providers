@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-12-12'
+  score: 28.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 1
@@ -296,7 +300,7 @@ apis:
     question: What service updates are available for MemoryDB?
   phrasing_ops: 11
   slug: amazon-memorydb-operations-api
-artifact_total: 151
+artifact_total: 156
 collections:
 - collection_type: postman
   name: Amazon MemoryDB ACLs API
@@ -581,6 +585,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-memorydb-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-memorydb/terms/amazon-memorydb-terms-of-service.yml
   title: ''
@@ -650,6 +658,17 @@ finops:
   slug: amazon-memorydb-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-memorydb.png
+integrations:
+- description: Deploy MemoryDB clusters within a VPC for network isolation.
+  name: Amazon VPC
+- description: Encrypt data at rest using AWS Key Management Service keys.
+  name: AWS KMS
+- description: Monitor cluster metrics including cache hits, memory usage, and connections.
+  name: Amazon CloudWatch
+- description: Control access using IAM policies and roles.
+  name: AWS IAM
+- description: Migrate from ElastiCache Redis to MemoryDB for durable storage.
+  name: Amazon ElastiCache
 json_schemas:
 - name: BatchUpdateClusterResponse
   property_count: 2
@@ -910,12 +929,12 @@ overview: 'Amazon MemoryDB is listed with 14 APIs on the [APIs.io](https://apis.
   The Amazon MemoryDB catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MemoryDB''s developer surface includes signup flow, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 41 more developer resources.'
+  Amazon MemoryDB''s developer surface includes signup flow, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 42 more developer resources.'
 plans:
 - name: Amazon MemoryDB Plans Pricing
   plan_count: 5
   slug: amazon-memorydb-plans-pricing
-random_paper: 14
+random_paper: 34
 rate_limits:
 - limit_count: 5
   name: Amazon MemoryDB Rate Limits
@@ -962,10 +981,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -975,7 +994,7 @@ score:
       weight: 0.1
     base: 66.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.15
+    uncapped: 69.2
   coverage:
     artifact_dirs: 42
     catalog_earned: 82.0
@@ -983,7 +1002,7 @@ score:
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.6
+  delta: 0.0
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -991,7 +1010,7 @@ score:
     developer_ergonomics: 57.0
     discoverability: 80.0
     operational_transparency: 35.7
-  previous_composite: 63.6
+  previous_composite: 69.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1006,10 +1025,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

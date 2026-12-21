@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The store''s agent-to-agent surface: an anonymous A2A 0.3 JSON-RPC endpoint the agent card points at, where a buyer agent negotiates with the store clerk before ordering. The provider''s documented meth'
@@ -221,7 +225,7 @@ plans:
 - name: X402 AI 自助门店 Plans Pricing
   plan_count: 7
   slug: easyfence-cn-plans-pricing
-random_paper: 25
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: X402 AI 自助门店 Rate Limits
@@ -241,14 +245,14 @@ rules:
   slug: easyfence-cn-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 30.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -1.53
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 9.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -258,7 +262,7 @@ score:
       weight: 0.1
     base: 33.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.96
+    uncapped: 30.88
   coverage:
     artifact_dirs: 23
     catalog_earned: 51.5
@@ -274,7 +278,7 @@ score:
     developer_ergonomics: 29.7
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 31.1
+  previous_composite: 31.0
   provenance:
     conformance: first-party
     contracts:
@@ -289,9 +293,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

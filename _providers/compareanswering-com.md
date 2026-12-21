@@ -44,7 +44,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/compareanswering-com/capabilities/compareanswering-com-capability-edges.yml
-  title: ''
+  title: Compare Answering Business Capability Map
   type: CapabilityMap
   url: capabilities/compareanswering-com-capability-edges.yml
 - group: agent
@@ -217,7 +217,7 @@ plans:
 - name: Compare Answering Plans Pricing
   plan_count: 2
   slug: compareanswering-com-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Compare Answering Rate Limits

@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-12-12'
+  score: 28.9
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'Order management across stocks, options, futures, crypto, and event contracts — place, preview, replace, cancel, batch (combo OTO/OCO/OTOCO), and algo (TWAP/VWAP/POV) orders, plus accounts, balances, '
@@ -180,7 +184,7 @@ common:
   type: WellKnown
   url: well-known/webull-well-known.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/webull-inc/webull-openapi-skills
 created: '2026-07-17'
@@ -202,21 +206,21 @@ overview: 'Webull is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Webull''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, authentication, CLI, and 19 more developer resources.'
-random_paper: 7
+random_paper: 11
 score:
   band: thin
-  composite: 36.3
+  composite: 36.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.56
+      contribution: -1.17
       facet: regulatory
       mean: 20.6
-      score: 10.2
+      score: 12.8
       weight: 0.15
     base: 37.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.28
+    uncapped: 36.67
   coverage:
     artifact_dirs: 21
     catalog_earned: 40.0
@@ -224,7 +228,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
@@ -232,7 +236,7 @@ score:
     developer_ergonomics: 81.4
     discoverability: 78.6
     operational_transparency: 26.2
-  previous_composite: 36.2
+  previous_composite: 36.3
   provenance:
     conformance: derived
     mcp: first-party
@@ -242,9 +246,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 10.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

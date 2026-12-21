@@ -39,7 +39,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/buffrota-com/capabilities/buffrota-com-capability-edges.yml
-  title: ''
+  title: Buffrota Business Capability Map
   type: CapabilityMap
   url: capabilities/buffrota-com-capability-edges.yml
 - group: agent
@@ -162,7 +162,7 @@ overview: 'Buffrota publishes 1 API contract, indexed on the [APIs.io](https://a
 
 
   Buffrota''s developer surface includes authentication and 21 more developer resources.'
-random_paper: 17
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 94

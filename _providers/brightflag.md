@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: OAuth 2.0 secured REST API (OpenAPI 3.1) for Brightflag's enterprise legal management platform. Includes a Reporting API to extract key datasets and a Matter Budget API, plus operations to search invo
@@ -91,6 +95,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.brightflag.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://brightflag.com/platform/integrations/
 - group: auth
   title: ''
   type: Compliance
@@ -160,22 +168,22 @@ network: true
 overview: 'Brightflag is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal, Legal Operations, E-Billing, and Enterprise Legal Management.
 
 
-  Brightflag''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, and 16 more developer resources.'
-random_paper: 14
+  Brightflag''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, and 17 more developer resources.'
+random_paper: 10
 score:
   band: thin
-  composite: 31.2
+  composite: 31.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.82
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 27.2
       weight: 0.15
     base: 29.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.17
+    uncapped: 31.43
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -183,7 +191,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 27.7
     contract_governance: 18.2
@@ -199,7 +207,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 31.4
+  previous_composite: 31.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -212,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -229,7 +237,7 @@ security:
 - kind: domain-security
   name: Brightflag Domain Security
   slug: brightflag-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Brightflag Vulnerability Disclosure
   slug: brightflag-vulnerability-disclosure

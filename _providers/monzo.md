@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The Monzo API is a REST interface over a user's Monzo account. It exposes accounts, balance, savings pots (with deposit/withdraw), transactions (list, retrieve, annotate with metadata, expand merchant
@@ -62,7 +66,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/monzo-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Monzo Security Policy & Bug Bounty
   type: Security
   url: https://monzo.com/.well-known/security.txt
 - group: auth
@@ -72,116 +76,116 @@ common:
   url: security/monzo-domain-security.yml
 - group: auth
   href: https://artifacts.apis.io/monzo/well-known/monzo-security.txt
-  title: ''
+  title: Monzo security.txt
   type: SecurityTxt
   url: well-known/monzo-security.txt
 - group: agent
   href: https://artifacts.apis.io/monzo/well-known/monzo-well-known.yml
-  title: ''
+  title: Monzo Well-Known Index
   type: WellKnown
   url: well-known/monzo-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/monzo/authentication/monzo-authentication.yml
-  title: ''
+  title: Monzo Authentication Profile
   type: Authentication
   url: authentication/monzo-authentication.yml
 - group: design
   href: https://artifacts.apis.io/monzo/conventions/monzo-conventions.yml
-  title: ''
+  title: Monzo API Conventions
   type: Conventions
   url: conventions/monzo-conventions.yml
 - group: design
   href: https://artifacts.apis.io/monzo/conventions/monzo-conventions.yml
-  title: ''
+  title: Monzo Idempotency (dedupe_id)
   type: Idempotency
   url: conventions/monzo-conventions.yml
 - group: design
   href: https://artifacts.apis.io/monzo/errors/monzo-problem-types.yml
-  title: ''
+  title: Monzo Error Catalog
   type: ErrorCatalog
   url: errors/monzo-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/monzo/lifecycle/monzo-lifecycle.yml
-  title: ''
+  title: Monzo Lifecycle
   type: Lifecycle
   url: lifecycle/monzo-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/monzo/conformance/monzo-conformance.yml
-  title: ''
+  title: Monzo Conformance
   type: Conformance
   url: conformance/monzo-conformance.yml
 - group: design
   href: https://artifacts.apis.io/monzo/data-model/monzo-data-model.yml
-  title: ''
+  title: Monzo Data Model
   type: DataModel
   url: data-model/monzo-data-model.yml
 - group: start
   href: https://artifacts.apis.io/monzo/sandbox/monzo-sandbox.yml
-  title: ''
+  title: Monzo API Playground
   type: Sandbox
   url: sandbox/monzo-sandbox.yml
 - group: agent
   href: https://artifacts.apis.io/monzo/mcp/monzo-mcp.yml
-  title: ''
+  title: Monzo MCP (candidate)
   type: MCPServer
   url: mcp/monzo-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/monzo/llms/monzo-llms.txt
-  title: ''
+  title: Monzo llms.txt
   type: LLMsTxt
   url: llms/monzo-llms.txt
 - group: design
   href: https://artifacts.apis.io/monzo/asyncapi/monzo-webhooks.yml
-  title: ''
+  title: Monzo Webhooks
   type: Webhooks
   url: asyncapi/monzo-webhooks.yml
 - group: agent
   href: https://artifacts.apis.io/monzo/skills/_index.yml
-  title: ''
+  title: Monzo Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: company
-  title: ''
+  title: Monzo
   type: Website
   url: https://monzo.com
 - group: start
-  title: ''
+  title: Monzo for Developers
   type: DeveloperPortal
   url: https://developers.monzo.com
 - group: docs
-  title: ''
+  title: Monzo API Documentation
   type: Documentation
   url: https://docs.monzo.com
 - group: docs
-  title: ''
+  title: Monzo API Reference
   type: APIReference
   url: https://docs.monzo.com
 - group: start
-  title: ''
+  title: Monzo Developer Playground
   type: GettingStarted
   url: https://developers.monzo.com/api/playground
 - group: company
-  title: ''
+  title: Monzo Blog
   type: Blog
   url: https://monzo.com/blog/
 - group: operate
-  title: ''
+  title: Monzo Community
   type: Support
   url: https://community.monzo.com
 - group: build
-  title: ''
+  title: Monzo on GitHub
   type: GitHubOrganization
   url: https://github.com/monzo
 - group: operate
-  title: ''
+  title: Monzo Status
   type: StatusPage
   url: https://status.monzo.com
 - group: commercial
-  title: ''
+  title: Monzo Terms and Conditions
   type: TermsOfService
   url: https://monzo.com/legal/terms-and-conditions/
 - group: commercial
-  title: ''
+  title: Monzo Privacy Policy
   type: PrivacyPolicy
   url: https://monzo.com/legal/privacy-policy/
 - group: commercial
@@ -221,18 +225,18 @@ overview: 'Monzo is listed with 1 API on the [APIs.io](https://apis.io/) network
 random_paper: 3
 score:
   band: developing
-  composite: 41.3
+  composite: 41.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: 1.11
       facet: regulatory
       mean: 20.4
-      score: 24.4
+      score: 27.8
       weight: 0.15
     base: 40.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.29
+    uncapped: 41.8
   coverage:
     artifact_dirs: 23
     catalog_earned: 37.0
@@ -240,7 +244,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.5
   facets:
     access_clarity: 27.7
     contract_governance: 4.5
@@ -253,7 +257,7 @@ score:
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 41.6
+  previous_composite: 41.3
   provenance:
     conformance: derived
     mcp: derived
@@ -263,9 +267,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 24.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

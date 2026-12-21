@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: REST API for institutional custody (Taurus-PROTECT) and tokenization / digital asset issuance (Taurus-CAPITAL). Bearer + HMAC request signing, versioned under /api/rest/v1/, cursor-based pagination, g
@@ -196,21 +200,21 @@ overview: 'Taurus is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Taurus'' developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, and 21 more developer resources.'
-random_paper: 4
+random_paper: 36
 score:
   band: developing
-  composite: 39.5
+  composite: 39.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.9
+      contribution: 2.28
       facet: regulatory
       mean: 20.6
-      score: 33.3
+      score: 35.8
       weight: 0.15
     base: 37.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.5
+    uncapped: 39.88
   coverage:
     artifact_dirs: 18
     catalog_earned: 40.0
@@ -218,7 +222,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 17.0
     contract_governance: 18.2
@@ -234,7 +238,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 39.8
+  previous_composite: 39.5
   provenance:
     conformance: first-party
   regulatory:
@@ -242,9 +246,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

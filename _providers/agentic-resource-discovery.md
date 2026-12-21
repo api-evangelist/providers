@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -26,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The publishing half of the standard — the JSON manifest a domain serves at /.well-known/ai-catalog.json declaring who the host is and what agentic resources it offers, each entry typed by media type, '
@@ -56,8 +61,13 @@ apis:
 - description: The Search API from Agentic Resource Discovery (ARD) — 1 operation(s) for search.
   name: Agentic Resource Discovery (ARD) Search API
   slug: agentic-resource-discovery-search-api
-artifact_total: 6
+artifact_total: 7
 common:
+- group: auth
+  href: https://artifacts.apis.io/agentic-resource-discovery/security/agentic-resource-discovery-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/agentic-resource-discovery-domain-security.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -211,8 +221,8 @@ overview: 'Agentic Resource Discovery (ARD) publishes 1 API contract, indexed on
   The Agentic Resource Discovery (ARD) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agentic Resource Discovery (ARD)''s developer surface includes FAQ, getting-started guide, and 28 more developer resources.'
-random_paper: 17
+  Agentic Resource Discovery (ARD)''s developer surface includes FAQ, getting-started guide, and 29 more developer resources.'
+random_paper: 37
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -228,14 +238,14 @@ rules:
   slug: agentic-resource-discovery-rules
 score:
   band: thin
-  composite: 29.9
+  composite: 29.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.74
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 10.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -245,9 +255,9 @@ score:
       weight: 0.1
     base: 31.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.87
+    uncapped: 29.78
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.9
     catalog_earned_first_party: 0.0
     catalog_gap: 73.1
@@ -261,7 +271,7 @@ score:
     developer_ergonomics: 20.9
     discoverability: 57.1
     operational_transparency: 28.6
-  previous_composite: 30.0
+  previous_composite: 29.9
   provenance:
     conformance: first-party
     contracts:
@@ -274,14 +284,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/agentic-resource-discovery/agentic-resource-discovery-2026-08-07T161030.png
+security:
+- kind: domain-security
+  name: Agentic Resource Discovery (ARD) Domain Security
+  slug: agentic-resource-discovery-domain-security
+  summary_line: TLSv1.3
 slug: agentic-resource-discovery
 tags:
 - Agentic Resource Discovery

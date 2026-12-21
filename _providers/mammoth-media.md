@@ -16,33 +16,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-21'
+  score: 33.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST + GraphQL API for TokenBot copy-trading — manage exchange accounts, strategies, copiers, trades, notifications, rewards, withdrawals, API keys, and webhooks. API-key or secp256k1 signed-request a
@@ -211,27 +218,27 @@ overview: 'Mammoth Media is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   Mammoth Media''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, support, CLI, and 23 more developer resources.'
-random_paper: 24
+random_paper: 32
 rate_limits:
 - limit_count: 2
   name: Mammoth Media Rate Limits
   slug: mammoth-media-rate-limits
 score:
   band: developing
-  composite: 42.9
+  composite: 41.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.45
+      contribution: -0.44
       facet: regulatory
       mean: 20.6
-      score: 17.6
+      score: 17.7
       weight: 0.15
-    base: 43.4
+    base: 41.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.95
+    uncapped: 41.2
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -242,10 +249,10 @@ score:
     access_clarity: 22.3
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 78.0
+    developer_ergonomics: 69.2
     discoverability: 71.7
     operational_transparency: 45.2
-  previous_composite: 42.9
+  previous_composite: 41.2
   provenance:
     conformance: derived
     mcp: first-party
@@ -255,9 +262,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 17.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 17.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

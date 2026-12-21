@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Collimer''s remote Model Context Protocol server (streamable HTTP) exposing the AI-visibility work loop — brands, scans, audits, recommendations, article drafts and publishing — to MCP clients such as '
@@ -208,7 +212,7 @@ plans:
 - name: Collimer Plans Pricing
   plan_count: 2
   slug: collimer-com-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Collimer Rate Limits
@@ -220,18 +224,18 @@ scopes:
   summary_line: 13 scopes
 score:
   band: thin
-  composite: 31.0
+  composite: 30.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
     base: 28.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.96
+    uncapped: 30.9
   coverage:
     artifact_dirs: 23
     catalog_earned: 45.0
@@ -253,7 +257,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.1
+  previous_composite: 31.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -263,9 +267,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

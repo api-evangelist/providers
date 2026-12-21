@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-12-12'
+  score: 41.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -147,11 +151,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://rettfrabonden.com/personvern
-- group: docs
-  href: https://artifacts.apis.io/rettfrabonden-com/openapi/rettfrabonden-com-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/rettfrabonden-com-openapi.yml
 - group: agent
   href: https://artifacts.apis.io/rettfrabonden-com/mcp/rettfrabonden-com-mcp.yml
   title: ''
@@ -178,7 +177,7 @@ common:
   type: LLMsTxt
   url: llms/rettfrabonden-com-llms.txt
 - group: agent
-  title: ''
+  title: Provider-hosted llms.txt
   type: LLMsTxt
   url: https://rettfrabonden.com/llms.txt
 - group: agent
@@ -289,11 +288,11 @@ common:
   type: AIPreferences
   url: ai-preferences/rettfrabonden-com-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://rettfrabonden.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://rettfrabonden.com/.well-known/skills/index.json
 created: '2026-09-19'
@@ -322,12 +321,12 @@ overview: 'Rett fra Bonden publishes 2 API contracts, indexed on the [APIs.io](h
   The Rett fra Bonden catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rett fra Bonden''s developer surface includes pricing, documentation, getting-started guide, API reference, support, signup flow, authentication, and 38 more developer resources.'
+  Rett fra Bonden''s developer surface includes pricing, documentation, getting-started guide, API reference, support, signup flow, authentication, and 37 more developer resources.'
 plans:
 - name: Rett fra Bonden Plans Pricing
   plan_count: 0
   slug: rettfrabonden-com-plans-pricing
-random_paper: 18
+random_paper: 34
 rate_limits:
 - limit_count: 6
   name: Rett fra Bonden Rate Limits
@@ -347,14 +346,14 @@ rules:
   slug: rettfrabonden-com-rules
 score:
   band: developing
-  composite: 52.9
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -364,7 +363,7 @@ score:
       weight: 0.1
     base: 51.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.88
+    uncapped: 53.12
   coverage:
     artifact_dirs: 35
     catalog_earned: 53.5
@@ -372,7 +371,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -388,7 +387,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 53.1
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -404,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -420,7 +419,7 @@ security:
 - kind: domain-security
   name: Rett fra Bonden Domain Security
   slug: rettfrabonden-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: Find local producers near a Norwegian place

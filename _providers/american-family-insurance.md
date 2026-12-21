@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 18
 common:
@@ -57,27 +61,27 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/american-family-insurance
 - group: commercial
-  title: ''
+  title: Terms and Conditions of Use
   type: TermsOfService
   url: https://www.amfam.com/terms-and-conditions
 - group: commercial
-  title: ''
+  title: Privacy and Security Policy
   type: PrivacyPolicy
   url: https://www.amfam.com/privacy-security
 - group: operate
-  title: ''
+  title: Contact American Family Insurance
   type: Support
   url: https://www.amfam.com/contact
 - group: start
-  title: ''
+  title: MyAmFam Account Login
   type: Login
   url: https://myaccount.amfam.com/login
 - group: company
-  title: ''
+  title: American Family Insurance Newsroom
   type: Blog
   url: https://newsroom.amfam.com/
 - group: company
-  title: ''
+  title: Newsroom RSS feed
   type: BlogRSS
   url: https://newsroom.amfam.com/feed/
 - group: agent
@@ -100,7 +104,7 @@ common:
   type: Website
   url: https://www.amfam.com
 - group: start
-  title: ''
+  title: American Family B2B Lender Portal
   type: PartnerPortal
   url: https://b2b.amfam.com/lender
 - group: commercial
@@ -203,18 +207,18 @@ rate_limits:
   slug: american-family-insurance-rate-limits
 score:
   band: minimal
-  composite: 10.0
+  composite: 10.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.97
+      contribution: -1.4
       facet: regulatory
       mean: 16.6
-      score: 3.5
+      score: 7.3
       weight: 0.15
     base: 11.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.0
+    uncapped: 10.57
   coverage:
     artifact_dirs: 16
     catalog_earned: 27.0
@@ -222,7 +226,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 29.8
     contract_governance: 0.0
@@ -244,9 +248,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 3.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

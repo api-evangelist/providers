@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -348,7 +352,7 @@ common:
   url: vendors/openstreetmap-vendors.yml
 - group: other
   href: https://artifacts.apis.io/openstreetmap/capabilities/openstreetmap-capability-edges.yml
-  title: ''
+  title: OpenStreetMap Business Capability Map
   type: CapabilityMap
   url: capabilities/openstreetmap-capability-edges.yml
 - group: commercial
@@ -395,79 +399,79 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/openstreetmap-foundation
 - group: company
-  title: ''
+  title: OpenStreetMap
   type: Website
   url: https://www.openstreetmap.org/
 - group: start
-  title: ''
+  title: OSM Map
   type: Portal
   url: https://www.openstreetmap.org/
 - group: docs
-  title: ''
+  title: API Documentation
   type: Documentation
   url: https://wiki.openstreetmap.org/wiki/API
 - group: docs
-  title: ''
+  title: API v0.6 Reference
   type: Reference
   url: https://wiki.openstreetmap.org/wiki/API_v0.6
 - group: operate
-  title: ''
+  title: API Usage Policy and Rate Limits
   type: RateLimits
   url: https://operations.osmfoundation.org/policies/api/
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://osmfoundation.org/wiki/Terms_of_Use
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://osmfoundation.org/wiki/Privacy_Policy
 - group: company
-  title: ''
+  title: OSM Blog
   type: Blog
   url: https://blog.openstreetmap.org/
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/openstreetmap
 - group: commercial
-  title: ''
+  title: Copyright and License
   type: License
   url: https://www.openstreetmap.org/copyright
 - group: commercial
-  title: ''
+  title: ODbL 1.0 (Map Data)
   type: License
   url: https://opendatacommons.org/licenses/odbl/
 - group: docs
-  title: ''
+  title: OSM Wiki
   type: Documentation
   url: https://wiki.openstreetmap.org/wiki/Main_Page
 - group: operate
-  title: ''
+  title: OSM Community Forum
   type: Forums
   url: https://community.openstreetmap.org/
 - group: operate
-  title: ''
+  title: Help
   type: Support
   url: https://help.openstreetmap.org/
 - group: auth
-  title: ''
+  title: OAuth 2.0 Authentication
   type: Authentication
   url: https://www.openstreetmap.org/copyright
 - group: docs
-  title: ''
+  title: OSM Main API OpenAPI
   type: OpenAPI
   url: https://raw.githubusercontent.com/api-evangelist/openstreetmap/refs/heads/main/openapi/openstreetmap-main-openapi.yml
 - group: docs
-  title: ''
+  title: Nominatim OpenAPI
   type: OpenAPI
   url: https://raw.githubusercontent.com/api-evangelist/openstreetmap/refs/heads/main/openapi/openstreetmap-nominatim-openapi.yml
 - group: docs
-  title: ''
+  title: OSM Node JSON Schema
   type: JSONSchema
   url: https://raw.githubusercontent.com/api-evangelist/openstreetmap/refs/heads/main/json-schema/openstreetmap-node-schema.json
 - group: design
-  title: ''
+  title: OSM JSON-LD Context
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/openstreetmap/refs/heads/main/json-ld/openstreetmap-context.jsonld
 - group: commercial
@@ -616,14 +620,14 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: developing
-  composite: 53.8
+  composite: 53.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.04
+      contribution: 4.2
       facet: regulatory
       mean: 13.3
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -633,7 +637,7 @@ score:
       weight: 0.1
     base: 50.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.75
+    uncapped: 53.92
   coverage:
     artifact_dirs: 42
     catalog_earned: 72.0
@@ -641,7 +645,7 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.4
+  delta: 0.1
   facets:
     access_clarity: 36.2
     contract_governance: 31.8
@@ -649,7 +653,7 @@ score:
     developer_ergonomics: 47.1
     discoverability: 76.8
     operational_transparency: 35.7
-  previous_composite: 47.4
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -665,10 +669,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

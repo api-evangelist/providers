@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 355
   human_in_the_loop: 4
@@ -56,7 +60,7 @@ agentic_access:
   operation_count: 843
   slug: microsoft-defender-agentic-access
   summary_line: 843 operations · 355 acting · 4 human-in-the-loop
-api_count: 3
+api_count: 1
 apis:
 - description: Cloud Access Security Broker (CASB) API for discovering, investigating, and governing cloud apps.
   name: Microsoft Defender for Cloud Apps API
@@ -77,21 +81,119 @@ apis:
   baseurl_source: declared
   description: The reports.securityReportsRoot API from Microsoft Defender — 4 operation(s) for reports.securityreportsroot.
   name: Microsoft Defender Reports.security Reports Root API
+  phrasing_intents:
+  - id: reports.GetSecurity
+    intent: Get the security reports node
+    question: What does the security reports node contain for attack simulation and training?
+  - id: reports.UpdateSecurity
+    intent: Update the security reports node
+    question: Can I change the security reports node?
+  - id: reports.DeleteSecurity
+    intent: Delete the security reports node
+    question: How do I remove the security reports node?
+  - id: reports.security.getAttackSimulationRepeatOffenders
+    intent: List repeat offenders in attack simulation
+    question: Which users keep falling for phishing simulations?
+  - id: reports.security.getAttackSimulationSimulationUserCoverage
+    intent: Report attack simulation coverage per user
+    question: What is the attack simulation coverage for each user?
+  - id: reports.security.getAttackSimulationTrainingUserCoverage
+    intent: Report training coverage per user
+    question: What training coverage do users have against phishing?
+  phrasing_ops: 6
   slug: microsoft-defender-reports-securityreportsroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.alert API from Microsoft Defender — 9 operation(s) for security.alert.
   name: Microsoft Defender Security.alert API
+  phrasing_intents:
+  - id: security.ListAlerts
+    intent: List legacy security alerts (deprecated)
+    question: How do I list the legacy security alerts from the deprecated alerts endpoint?
+  - id: security.CreateAlerts
+    intent: Create a legacy security alert (deprecated)
+    question: How do I create a security alert through the deprecated alerts endpoint?
+  - id: security.ListAlerts_v2
+    intent: List security alerts
+    question: Which alerts have been flagged in my network recently?
+  - id: security.CreateAlerts_v2
+    intent: Create an alert in Microsoft 365 Defender
+    question: How do I report an attack as an alert in Defender for Office 365?
+  - id: security.GetAlerts_v2
+    intent: Get a security alert
+    question: How do I read the details of one security alert?
+  - id: security.UpdateAlerts_v2
+    intent: Update a security alert
+    question: How do I change the assigned analyst on a security alert?
+  - id: security.DeleteAlerts_v2
+    intent: Delete a security alert
+    question: How do I delete a security alert?
+  - id: security.alerts_v2.SetComments
+    intent: Comment on an alert
+    question: How do I add a comment to an existing alert?
+  phrasing_ops: 14
   slug: microsoft-defender-security-alert-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.attackSimulationRoot API from Microsoft Defender — 40 operation(s) for security.attacksimulationroot.
   name: Microsoft Defender Security.attack Simulation Root API
+  phrasing_intents:
+  - id: security.GetAttackSimulation
+    intent: Get the attack simulation settings
+    question: What attack simulation settings are configured for my tenant?
+  - id: security.UpdateAttackSimulation
+    intent: Update the attack simulation settings
+    question: Can I change the landing pages or login pages on an existing attack simulation?
+  - id: security.DeleteAttackSimulation
+    intent: Reset the attack simulation settings
+    question: How do I reset the attack simulation settings to defaults?
+  - id: security.attackSimulation.ListEndUserNotifications
+    intent: List end-user phishing notifications
+    question: Which end-user notifications have been sent for phishing simulations?
+  - id: security.attackSimulation.CreateEndUserNotifications
+    intent: Send an end-user notification about a simulation
+    question: How do I notify employees after a phishing simulation?
+  - id: security.attackSimulation.GetEndUserNotifications
+    intent: Get an end-user phishing notification
+    question: What does a specific end-user phishing notification say?
+  - id: security.attackSimulation.UpdateEndUserNotifications
+    intent: Update an existing end-user notification
+    question: Can I edit a training notification that was already sent?
+  - id: security.attackSimulation.DeleteEndUserNotifications
+    intent: Delete an end-user phishing notification
+    question: How do I delete an end-user phishing notification?
+  phrasing_ops: 78
   slug: microsoft-defender-security-attacksimulationroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.auditCoreRoot API from Microsoft Defender — 7 operation(s) for security.auditcoreroot.
   name: Microsoft Defender Security.audit Core Root API
+  phrasing_intents:
+  - id: security.GetAuditLog
+    intent: Get the audit log entry point
+    question: Where do I start to read the Microsoft 365 audit log?
+  - id: security.UpdateAuditLog
+    intent: Update the audit log entry point
+    question: How do I change the audit log entry point?
+  - id: security.DeleteAuditLog
+    intent: Delete the audit log entry point
+    question: Can I delete the audit log navigation property?
+  - id: security.auditLog.ListQueries
+    intent: List audit log queries
+    question: Which audit log queries have I saved?
+  - id: security.auditLog.CreateQueries
+    intent: Create an audit log query
+    question: How do I save a search of the audit log?
+  - id: security.auditLog.GetQueries
+    intent: Get an audit log query
+    question: What status and record count does a saved audit log query have?
+  - id: security.auditLog.DeleteQueries
+    intent: Delete an audit log query
+    question: Can I delete a saved audit log query?
+  - id: security.auditLog.queries.ListRecords
+    intent: List records from an audit log query
+    question: What records did a saved audit log query return?
+  phrasing_ops: 11
   slug: microsoft-defender-security-auditcoreroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -102,328 +204,386 @@ apis:
   baseurl_source: declared
   description: The security.collaborationRoot API from Microsoft Defender — 5 operation(s) for security.collaborationroot.
   name: Microsoft Defender Security.collaboration Root API
+  phrasing_intents:
+  - id: security.GetCollaboration
+    intent: Get the security collaboration setting
+    question: What collaboration setting does Microsoft Defender for Office 365 use?
+  - id: security.UpdateCollaboration
+    intent: Update the security collaboration settings
+    question: How do I update the organization's security collaboration settings?
+  - id: security.DeleteCollaboration
+    intent: Delete the security collaboration setting
+    question: How do I reset the security collaboration setting to its defaults?
+  - id: security.collaboration.ListAnalyzedEmails
+    intent: List analyzed emails
+    question: Which emails have been analyzed for threats?
+  - id: security.collaboration.CreateAnalyzedEmails
+    intent: Record an analyzed email
+    question: How do I add a new analyzed email to the collaboration?
+  - id: security.collaboration.GetAnalyzedEmails
+    intent: Get an analyzed email
+    question: What details are stored for one analyzed email?
+  - id: security.collaboration.UpdateAnalyzedEmails
+    intent: Update an analyzed email
+    question: Can I change the subject or threat types of an analyzed email?
+  - id: security.collaboration.DeleteAnalyzedEmails
+    intent: Delete an analyzed email
+    question: How do I remove an analyzed email from the collaboration?
+  phrasing_ops: 10
   slug: microsoft-defender-security-collaborationroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.identityContainer API from Microsoft Defender — 24 operation(s) for security.identitycontainer.
   name: Microsoft Defender Security.identity Container API
+  phrasing_intents:
+  - id: security.GetIdentities
+    intent: Get the security identities container
+    question: What does the security identities container hold for Defender for Identity?
+  - id: security.UpdateIdentities
+    intent: Update the security identities container
+    question: How do I change the settings or sensor activation config in the identities container?
+  - id: security.DeleteIdentities
+    intent: Delete the security identities container
+    question: Can I remove the security identities container entirely?
+  - id: security.identities.ListHealthIssues
+    intent: List health issues in security identities
+    question: What health issues are reported for my Defender for Identity deployment?
+  - id: security.identities.CreateHealthIssues
+    intent: Report a new health issue in security identities
+    question: How do I report a new health issue through Defender for Identity identities?
+  - id: security.identities.GetHealthIssues
+    intent: Get one health issue in security identities
+    question: What details are recorded for a specific identities health issue?
+  - id: security.identities.UpdateHealthIssues
+    intent: Update a health issue in security identities
+    question: How do I close or suppress an identities health issue?
+  - id: security.identities.DeleteHealthIssues
+    intent: Delete a health issue from security identities
+    question: Can I remove a health issue from the identities container?
+  phrasing_ops: 44
   slug: microsoft-defender-security-identitycontainer-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.incident API from Microsoft Defender — 9 operation(s) for security.incident.
   name: Microsoft Defender Security.incident API
+  phrasing_intents:
+  - id: security.ListIncidents
+    intent: List security incidents
+    question: Which security incidents has Microsoft 365 Defender flagged in my tenant?
+  - id: security.CreateIncidents
+    intent: Create a security incident
+    question: How do I create a new security incident to track an attack?
+  - id: security.GetIncidents
+    intent: Get a security incident
+    question: What is the status and summary of a specific security incident?
+  - id: security.UpdateIncidents
+    intent: Update a security incident
+    question: How do I change the assigned owner or severity of an existing incident?
+  - id: security.DeleteIncidents
+    intent: Delete a security incident
+    question: How do I delete a security incident I no longer need?
+  - id: security.incidents.ListAlerts
+    intent: List alerts in a security incident
+    question: Which alerts are grouped under a particular security incident?
+  - id: security.incidents.GetAlerts
+    intent: Get one alert in a security incident
+    question: What details does one alert inside an incident contain?
+  - id: security.incidents.alerts.SetComments
+    intent: Comment on an alert in an incident
+    question: How do I add a comment to an alert inside a security incident?
+  phrasing_ops: 12
   slug: microsoft-defender-security-incident-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.labelsRoot API from Microsoft Defender — 32 operation(s) for security.labelsroot.
   name: Microsoft Defender Security.labels Root API
+  phrasing_intents:
+  - id: security.GetLabels
+    intent: Get the security labels root resource
+    question: What does the top-level security labels resource contain in Microsoft Defender?
+  - id: security.UpdateLabels
+    intent: Update sensitivity labels
+    question: Can I change the authorities or categories on a label?
+  - id: security.DeleteLabels
+    intent: Delete sensitivity labels
+    question: How do I remove a sensitivity label from my tenant?
+  - id: security.labels.ListAuthorities
+    intent: List authority templates
+    question: Which authority templates exist for retention labels?
+  - id: security.labels.CreateAuthorities
+    intent: Create a sensitivity label authority template
+    question: How do I create a new authority template for sensitivity labels?
+  - id: security.labels.GetAuthorities
+    intent: Get an authority template
+    question: What properties does a specific authority template have?
+  - id: security.labels.UpdateAuthorities
+    intent: Update an authority template
+    question: Can I rename an authority template?
+  - id: security.labels.DeleteAuthorities
+    intent: Delete an authority template
+    question: How do I remove an authority template?
+  phrasing_ops: 60
   slug: microsoft-defender-security-labelsroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.rulesRoot API from Microsoft Defender — 4 operation(s) for security.rulesroot.
   name: Microsoft Defender Security.rules Root API
+  phrasing_intents:
+  - id: security.GetRules
+    intent: List security rules
+    question: Which custom detection rules are configured in my tenant?
+  - id: security.UpdateRules
+    intent: Update security rules
+    question: Can I change the detection rules on the security rules container?
+  - id: security.DeleteRules
+    intent: Delete email security rules
+    question: How do I delete the email security rules on my tenant?
+  - id: security.rules.ListDetectionRules
+    intent: List custom detection rules
+    question: What custom detection rules exist in my tenant?
+  - id: security.rules.CreateDetectionRules
+    intent: Create a custom detection rule
+    question: How do I add a new custom detection rule?
+  - id: security.rules.GetDetectionRules
+    intent: Get a custom detection rule
+    question: What query condition and status does a specific detection rule have?
+  - id: security.rules.UpdateDetectionRules
+    intent: Update a custom detection rule
+    question: Can I change the query condition of an existing detection rule?
+  - id: security.rules.DeleteDetectionRules
+    intent: Delete a custom detection rule
+    question: How do I delete one custom detection rule?
+  phrasing_ops: 9
   slug: microsoft-defender-security-rulesroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.secureScore API from Microsoft Defender — 3 operation(s) for security.securescore.
   name: Microsoft Defender Security.secure Score API
+  phrasing_intents:
+  - id: security.ListSecureScores
+    intent: List secure score reports
+    question: What is my tenant's current Microsoft Defender for Office 365 secure score?
+  - id: security.CreateSecureScores
+    intent: Create a secure score report
+    question: How do I submit a new secure score report for my tenant?
+  - id: security.GetSecureScores
+    intent: Get a secure score report
+    question: What is the current score and control scores on a specific secure score report?
+  - id: security.UpdateSecureScores
+    intent: Update a secure score report
+    question: Can I raise the current score on an existing secure score report?
+  - id: security.DeleteSecureScores
+    intent: Delete a secure score report
+    question: How do I delete a secure score report?
+  - id: security.secureScores.GetCount-cb39
+    intent: Count secure score reports
+    question: How many secure score reports exist for my tenant?
+  phrasing_ops: 6
   slug: microsoft-defender-security-securescore-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.secureScoreControlProfile API from Microsoft Defender — 3 operation(s) for security.securescorecontrolprofile.
   name: Microsoft Defender Security.secure Score Control Profile API
+  phrasing_intents:
+  - id: security.ListSecureScoreControlProfiles
+    intent: List secure score controls
+    question: Which security controls are in my Microsoft Defender for Cloud secure score?
+  - id: security.CreateSecureScoreControlProfiles
+    intent: Create a secure score control profile
+    question: How do I add a custom control profile to secure score?
+  - id: security.GetSecureScoreControlProfiles
+    intent: Get a secure score control profile
+    question: What is the remediation and user impact of one secure score control?
+  - id: security.UpdateSecureScoreControlProfiles
+    intent: Update a secure score control profile
+    question: Can I mark a secure score control as ignored or reviewed?
+  - id: security.DeleteSecureScoreControlProfiles
+    intent: Delete a secure score control profile
+    question: How do I remove a custom control profile from secure score?
+  - id: security.secureScoreControlProfiles.GetCount-05f1
+    intent: Count secure score controls
+    question: How many secure score controls are there?
+  phrasing_ops: 6
   slug: microsoft-defender-security-securescorecontrolprofile-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.security.Actions API from Microsoft Defender — 1 operation(s) for security.security.actions.
   name: Microsoft Defender Security.security.Actions API
+  phrasing_intents:
+  - id: security.runHuntingQuery
+    intent: Run an advanced hunting query
+    question: How do I search my environment for a specific threat with advanced hunting?
+  phrasing_ops: 1
   slug: microsoft-defender-security-security-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.security API from Microsoft Defender — 1 operation(s) for security.security.
   name: Microsoft Defender Security.security API
+  phrasing_intents:
+  - id: security.security.GetSecurity
+    intent: Get the security service root
+    question: What security features does Microsoft 365 Defender expose through the security service?
+  - id: security.security.UpdateSecurity
+    intent: Update Defender security settings
+    question: How do I change the security alerting or rule settings in Defender?
+  phrasing_ops: 2
   slug: microsoft-defender-security-security-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.subjectRightsRequest API from Microsoft Defender — 23 operation(s) for security.subjectrightsrequest.
   name: Microsoft Defender Security.subject Rights Request API
+  phrasing_intents:
+  - id: security.ListSubjectRightsRequests
+    intent: List subject rights requests
+    question: What subject rights requests have been filed for data subject access?
+  - id: security.CreateSubjectRightsRequests
+    intent: File a subject rights request
+    question: How do I file a subject rights request for a customer's data?
+  - id: security.GetSubjectRightsRequests
+    intent: Get a subject rights request
+    question: What is the status of a specific subject rights request?
+  - id: security.UpdateSubjectRightsRequests
+    intent: Update a subject rights request
+    question: Can I change the status of an existing subject rights request?
+  - id: security.DeleteSubjectRightsRequests
+    intent: Delete a subject rights request
+    question: How do I delete a subject rights request?
+  - id: security.subjectRightsRequests.ListApprovers
+    intent: List approvers on a rights request
+    question: Who are the approvers on a delete subject rights request?
+  - id: security.subjectRightsRequests.GetApprovers
+    intent: Get one approver on a rights request
+    question: What are the mailbox settings of a specific approver on a rights request?
+  - id: security.subjectRightsRequests.approvers.GetMailboxSettings
+    intent: Get an approver's mailbox settings
+    question: What time zone and language does an approver on a rights request use?
+  phrasing_ops: 31
   slug: microsoft-defender-security-subjectrightsrequest-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.tenantDataSecurityAndGovernance API from Microsoft Defender — 16 operation(s) for security.tenantdatasecurityandgovernance.
   name: Microsoft Defender Security.tenant Data Security And Governance API
+  phrasing_intents:
+  - id: security.GetDataSecurityAndGovernance
+    intent: Get the tenant data security governance settings
+    question: What data security and governance settings are configured for my tenant?
+  - id: security.UpdateDataSecurityAndGovernance
+    intent: Update the tenant data security governance settings
+    question: Can I change the tenant data security governance settings?
+  - id: security.DeleteDataSecurityAndGovernance
+    intent: Delete the tenant data security governance settings
+    question: How do I remove the tenant data security governance settings?
+  - id: security.dataSecurityAndGovernance.processContentAsync
+    intent: Process content for data security and governance
+    question: How do I process content for data security and governance asynchronously?
+  - id: security.dataSecurityAndGovernance.GetProtectionScopes
+    intent: List data protection scopes
+    question: Which sensitivity labels are set as protection scopes in my tenant?
+  - id: security.dataSecurityAndGovernance.UpdateProtectionScopes
+    intent: Update a protection scope
+    question: How do I change a tenant-level data protection scope?
+  - id: security.dataSecurityAndGovernance.DeleteProtectionScopes
+    intent: Delete the tenant data protection scopes
+    question: How do I remove the tenant data protection scopes?
+  - id: security.dataSecurityAndGovernance.protectionScopes.compute
+    intent: Compute tenant data protection scopes
+    question: How do I compute the tenant-wide data protection scopes?
+  phrasing_ops: 26
   slug: microsoft-defender-security-tenantdatasecurityandgovernance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.threatIntelligence API from Microsoft Defender — 121 operation(s) for security.threatintelligence.
   name: Microsoft Defender Security.threat Intelligence API
+  phrasing_intents:
+  - id: security.GetThreatIntelligence
+    intent: Get the threat intelligence container
+    question: What threat intelligence does Microsoft Threat Intelligence hold?
+  - id: security.UpdateThreatIntelligence
+    intent: Update the threat intelligence container
+    question: Can I update the threat intelligence container?
+  - id: security.DeleteThreatIntelligence
+    intent: Delete the threat intelligence container
+    question: How do I remove the threat intelligence container?
+  - id: security.threatIntelligence.ListArticleIndicators
+    intent: List threat indicators from articles
+    question: Which indicators of threat or compromise are in the threat intelligence articles?
+  - id: security.threatIntelligence.CreateArticleIndicators
+    intent: Create a threat indicator in an article
+    question: How do I add a new indicator to a threat intelligence article?
+  - id: security.threatIntelligence.GetArticleIndicators
+    intent: Get one threat indicator from an article
+    question: What details are in a specific article indicator?
+  - id: security.threatIntelligence.UpdateArticleIndicators
+    intent: Update a threat indicator in an article
+    question: Can I edit an indicator inside a threat intelligence article?
+  - id: security.threatIntelligence.DeleteArticleIndicators
+    intent: Delete a threat indicator from an article
+    question: How do I remove an indicator from a threat intelligence article?
+  phrasing_ops: 179
   slug: microsoft-defender-security-threatintelligence-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.triggersRoot API from Microsoft Defender — 5 operation(s) for security.triggersroot.
   name: Microsoft Defender Security.triggers Root API
+  phrasing_intents:
+  - id: security.GetTriggers
+    intent: List retention triggers
+    question: What retention triggers are configured for information governance?
+  - id: security.UpdateTriggers
+    intent: Update the security triggers collection
+    question: Can I change the retention events on the security triggers collection?
+  - id: security.DeleteTriggers
+    intent: Delete the security triggers collection
+    question: How do I delete the entire collection of security triggers?
+  - id: security.triggers.ListRetentionEvents
+    intent: List retention events
+    question: Which retention events have been created for my security triggers?
+  - id: security.triggers.CreateRetentionEvents
+    intent: Create a retention event on the triggers collection
+    question: How do I create a new retention event scoped to the security triggers collection?
+  - id: security.triggers.GetRetentionEvents
+    intent: Get a retention event
+    question: What queries and status does a specific retention event have?
+  - id: security.triggers.UpdateRetentionEvents
+    intent: Update a retention event
+    question: Can I change the queries or status of an existing retention event?
+  - id: security.triggers.DeleteRetentionEvents
+    intent: Delete a retention event
+    question: How do I delete one retention event from the security triggers collection?
+  phrasing_ops: 10
   slug: microsoft-defender-security-triggersroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.triggerTypesRoot API from Microsoft Defender — 4 operation(s) for security.triggertypesroot.
   name: Microsoft Defender Security.trigger Types Root API
+  phrasing_intents:
+  - id: security.GetTriggerTypes
+    intent: List alert trigger types
+    question: What trigger types does Microsoft 365 Defender alerting support?
+  - id: security.UpdateTriggerTypes
+    intent: Update the trigger types collection
+    question: Can I change the retention event types on the trigger types collection?
+  - id: security.DeleteTriggerTypes
+    intent: Delete the trigger types collection
+    question: How do I delete the entire retention trigger types collection?
+  - id: security.triggerTypes.ListRetentionEventTypes
+    intent: List retention event trigger types
+    question: Which retention event trigger types exist?
+  - id: security.triggerTypes.CreateRetentionEventTypes
+    intent: Create a retention event type
+    question: How do I define a new retention event type?
+  - id: security.triggerTypes.GetRetentionEventTypes
+    intent: Get a retention event type
+    question: What are the properties of one retention event type?
+  - id: security.triggerTypes.UpdateRetentionEventTypes
+    intent: Update a retention event type
+    question: Can I rename an existing retention event type?
+  - id: security.triggerTypes.DeleteRetentionEventTypes
+    intent: Delete a retention event type
+    question: How do I remove a retention event type?
+  phrasing_ops: 9
   slug: microsoft-defender-security-triggertypesroot-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The AdvancedThreatProtection API from Microsoft Defender, for advancedthreatprotection.
-  name: Microsoft Defender Advanced Threat Protection API
-  slug: microsoft-defender-advancedthreatprotection-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Aggregated Alert API from Microsoft Defender, for aggregated alert.
-  name: Microsoft Defender Aggregated Alert API
-  slug: microsoft-defender-aggregated-alert-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Aggregated Recommendation API from Microsoft Defender, for aggregated recommendation.
-  name: Microsoft Defender Aggregated Recommendation API
-  slug: microsoft-defender-aggregated-recommendation-api
-- baseURL: https://api.security.microsoft.com/api
-  baseurl_source: declared
-  description: Manage security alerts generated by Microsoft Defender for Endpoint. Alerts represent detected threats, suspicious activities, and security events on endpoints.
-  name: Microsoft Defender Alerts API
-  slug: microsoft-defender-alerts-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The AllowedConnections API from Microsoft Defender, for allowedconnections.
-  name: Microsoft Defender Allowed Connections API
-  slug: microsoft-defender-allowedconnections-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Antimalware API from Microsoft Defender, for antimalware.
-  name: Microsoft Defender Antimalware API
-  slug: microsoft-defender-antimalware-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The APIMConfig API from Microsoft Defender, for apimconfig.
-  name: Microsoft Defender APIM Config API
-  slug: microsoft-defender-apimconfig-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Assessments API from Microsoft Defender, for assessments.
-  name: Microsoft Defender Assessments API
-  slug: microsoft-defender-assessments-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Assessments Metadata API from Microsoft Defender, for assessments metadata.
-  name: Microsoft Defender Assessments Metadata API
-  slug: microsoft-defender-assessments-metadata-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The BatchPricings API from Microsoft Defender, for batchpricings.
-  name: Microsoft Defender Batch Pricings API
-  slug: microsoft-defender-batchpricings-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Compliance Results API from Microsoft Defender, for compliance results.
-  name: Microsoft Defender Compliance Results API
-  slug: microsoft-defender-compliance-results-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The CustomRecommendations API from Microsoft Defender, for customrecommendations.
-  name: Microsoft Defender Custom Recommendations API
-  slug: microsoft-defender-customrecommendations-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The D4APICollection API from Microsoft Defender, for d4apicollection.
-  name: Microsoft Defender D4API Collection API
-  slug: microsoft-defender-d4apicollection-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The D4APICollectionList API from Microsoft Defender, for d4apicollectionlist.
-  name: Microsoft Defender D4API Collection List API
-  slug: microsoft-defender-d4apicollectionlist-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The DataScanners API from Microsoft Defender, for datascanners.
-  name: Microsoft Defender Data Scanners API
-  slug: microsoft-defender-datascanners-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The DefenderForStorage API from Microsoft Defender, for defenderforstorage.
-  name: Microsoft Defender Defender For Storage API
-  slug: microsoft-defender-defenderforstorage-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Dev Ops API from Microsoft Defender, for dev ops.
-  name: Microsoft Defender Dev Ops API
-  slug: microsoft-defender-dev-ops-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The DeviceSecurityGroups API from Microsoft Defender, for devicesecuritygroups.
-  name: Microsoft Defender Device Security Groups API
-  slug: microsoft-defender-devicesecuritygroups-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The DiscoveredSecuritySolutions API from Microsoft Defender, for discoveredsecuritysolutions.
-  name: Microsoft Defender Discovered Security Solutions API
-  slug: microsoft-defender-discoveredsecuritysolutions-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The ExternalSecuritySolutions API from Microsoft Defender, for externalsecuritysolutions.
-  name: Microsoft Defender External Security Solutions API
-  slug: microsoft-defender-externalsecuritysolutions-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The IoT Security Alert Types API from Microsoft Defender, for iot security alert types.
-  name: Microsoft Defender IoT Security Alert Types API
-  slug: microsoft-defender-iot-security-alert-types-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The IoT Security Alerts API from Microsoft Defender, for iot security alerts.
-  name: Microsoft Defender IoT Security Alerts API
-  slug: microsoft-defender-iot-security-alerts-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The IoT Security Recommendation Types API from Microsoft Defender, for iot security recommendation types.
-  name: Microsoft Defender IoT Security Recommendation Types API
-  slug: microsoft-defender-iot-security-recommendation-types-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The IoT Security Recommendations API from Microsoft Defender, for iot security recommendations.
-  name: Microsoft Defender IoT Security Recommendations API
-  slug: microsoft-defender-iot-security-recommendations-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The IoT Security Solution Analytics API from Microsoft Defender, for iot security solution analytics.
-  name: Microsoft Defender IoT Security Solution Analytics API
-  slug: microsoft-defender-iot-security-solution-analytics-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The IoT Security Solution API from Microsoft Defender, for iot security solution.
-  name: Microsoft Defender IoT Security Solution API
-  slug: microsoft-defender-iot-security-solution-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The JitNetworkAccessPolicies API from Microsoft Defender, for jitnetworkaccesspolicies.
-  name: Microsoft Defender Jit Network Access Policies API
-  slug: microsoft-defender-jitnetworkaccesspolicies-api
-- baseURL: https://api.security.microsoft.com/api
-  baseurl_source: declared
-  description: Manage devices (machines) that have communicated with Microsoft Defender for Endpoint. Retrieve device information, health status, risk scores, and exposure levels.
-  name: Microsoft Defender Machines API
-  slug: microsoft-defender-machines-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The OffboardFromD4API API from Microsoft Defender, for offboardfromd4api.
-  name: Microsoft Defender Offboard From D4API API
-  slug: microsoft-defender-offboardfromd4api-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The OnboardToD4API API from Microsoft Defender, for onboardtod4api.
-  name: Microsoft Defender Onboard To D4API API
-  slug: microsoft-defender-onboardtod4api-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Operations API from Microsoft Defender, for operations.
-  name: Microsoft Defender Operations API
-  slug: microsoft-defender-operations-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The PricingBatch API from Microsoft Defender, for pricingbatch.
-  name: Microsoft Defender Pricing Batch API
-  slug: microsoft-defender-pricingbatch-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Pricings API from Microsoft Defender, for pricings.
-  name: Microsoft Defender Pricings API
-  slug: microsoft-defender-pricings-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Private Endpoint Connections API from Microsoft Defender, for private endpoint connections.
-  name: Microsoft Defender Private Endpoint Connections API
-  slug: microsoft-defender-private-endpoint-connections-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The PrivateLinkResources API from Microsoft Defender, for privatelinkresources.
-  name: Microsoft Defender Private Link Resources API
-  slug: microsoft-defender-privatelinkresources-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The PrivateLinks API from Microsoft Defender, for privatelinks.
-  name: Microsoft Defender Private Links API
-  slug: microsoft-defender-privatelinks-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Scan API from Microsoft Defender, for scan.
-  name: Microsoft Defender Scan API
-  slug: microsoft-defender-scan-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Secure Score API from Microsoft Defender, for secure score.
-  name: Microsoft Defender Secure Score API
-  slug: microsoft-defender-secure-score-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Secure Score Control Definitions API from Microsoft Defender, for secure score control definitions.
-  name: Microsoft Defender Secure Score Control Definitions API
-  slug: microsoft-defender-secure-score-control-definitions-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Secure Score Controls API from Microsoft Defender, for secure score controls.
-  name: Microsoft Defender Secure Score Controls API
-  slug: microsoft-defender-secure-score-controls-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SecuritySolutions API from Microsoft Defender, for securitysolutions.
-  name: Microsoft Defender Security Solutions API
-  slug: microsoft-defender-securitysolutions-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SecuritySolutionsReferenceData API from Microsoft Defender, for securitysolutionsreferencedata.
-  name: Microsoft Defender Security Solutions Reference Data API
-  slug: microsoft-defender-securitysolutionsreferencedata-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SecurityStandards API from Microsoft Defender, for securitystandards.
-  name: Microsoft Defender Security Standards API
-  slug: microsoft-defender-securitystandards-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The ServerVulnerabilityAssessment API from Microsoft Defender, for servervulnerabilityassessment.
-  name: Microsoft Defender Server Vulnerability Assessment API
-  slug: microsoft-defender-servervulnerabilityassessment-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The ServerVulnerabilityAssessments API from Microsoft Defender, for servervulnerabilityassessments.
-  name: Microsoft Defender Server Vulnerability Assessments API
-  slug: microsoft-defender-servervulnerabilityassessments-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The ServerVulnerabilityAssessmentsSettings API from Microsoft Defender, for servervulnerabilityassessmentssettings.
-  name: Microsoft Defender Server Vulnerability Assessments Settings API
-  slug: microsoft-defender-servervulnerabilityassessmentssettings-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Settings API from Microsoft Defender, for settings.
-  name: Microsoft Defender Settings API
-  slug: microsoft-defender-settings-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The StandardAssignments API from Microsoft Defender, for standardassignments.
-  name: Microsoft Defender Standard Assignments API
-  slug: microsoft-defender-standardassignments-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Subscriptions API from Microsoft Defender, for subscriptions.
-  name: Microsoft Defender Subscriptions API
-  slug: microsoft-defender-subscriptions-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Topology API from Microsoft Defender, for topology.
-  name: Microsoft Defender Topology API
-  slug: microsoft-defender-topology-api
-- baseURL: https://api.security.microsoft.com/api
-  baseurl_source: declared
-  description: Retrieve vulnerability information from Microsoft Defender Vulnerability Management. Access CVE data, severity scores, exploit information, and exposure metrics.
-  name: Microsoft Defender Vulnerabilities API
-  slug: microsoft-defender-vulnerabilities-api
-artifact_total: 164
+artifact_total: 113
 collections:
 - collection_type: open
   name: Microsoft Defender for Endpoint Alerts API
@@ -566,7 +726,7 @@ common:
   url: https://www.microsoft.com/
 - group: other
   href: https://artifacts.apis.io/microsoft-defender/capabilities/microsoft-defender-capability-edges.yml
-  title: ''
+  title: Microsoft Defender Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-defender-capability-edges.yml
 - group: agent
@@ -920,7 +1080,7 @@ modified: '2026-09-16'
 name: Microsoft Defender
 nav: Providers
 network: true
-overview: 'Microsoft Defender publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 75 APIs, including Reports.security Reports Root API, Security.alert API, Security.attack Simulation Root API, and 72 more. Tagged areas include Cloud Security, Data Protection, Threat Intelligence, Email Security, and Endpoint Security.
+overview: 'Microsoft Defender publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Reports.security Reports Root API, Security.alert API, Security.attack Simulation Root API, and 21 more. Tagged areas include Cloud Security, Data Protection, Threat Intelligence, Email Security, and Endpoint Security.
 
 
   The Microsoft Defender catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -931,7 +1091,7 @@ plans:
 - name: Microsoft Defender Plans Pricing
   plan_count: 12
   slug: microsoft-defender-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Microsoft Defender Rate Limits
@@ -967,40 +1127,40 @@ scopes:
   summary_line: 1 scope · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 73.3
+  composite: 67.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 0.0
       weight: 0.1
-    base: 64.54
+    base: 63.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.34
+    uncapped: 67.1
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 69.8
+    artifact_dirs: 45
+    catalog_earned: 66.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 45.3
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -6.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 69.5
+    contract_quality: 66.2
     developer_ergonomics: 62.8
-    discoverability: 73.2
+    discoverability: 67.9
     operational_transparency: 61.9
-  previous_composite: 73.6
+  previous_composite: 73.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1008,20 +1168,20 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 70
+      total: 19
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: falling
   upsert:
     applies: true
-    score: 50.0
+    score: 0.0
 screenshot: https://apis.io/screenshots/microsoft-defender/microsoft-defender-2026-08-17T124157.png
 security:
 - kind: authentication

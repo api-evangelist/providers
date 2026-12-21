@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: partial
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-12-12'
+  score: 55.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -222,7 +226,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/pixeldojo
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://pixeldojo.ai/.well-known/agent-skills/index.json
 created: '2026-11-21'
@@ -290,7 +294,7 @@ plans:
 - name: PixelDojo Plans Pricing
   plan_count: 1
   slug: pixeldojo-ai-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: PixelDojo Rate Limits
@@ -310,14 +314,14 @@ rules:
   slug: pixeldojo-ai-rules
 score:
   band: developing
-  composite: 52.2
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.59
+      contribution: 0.74
       facet: regulatory
       mean: 17.9
-      score: 21.8
+      score: 22.8
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -327,15 +331,15 @@ score:
       weight: 0.1
     base: 47.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.18
+    uncapped: 52.33
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
@@ -349,7 +353,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.0
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,9 +369,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

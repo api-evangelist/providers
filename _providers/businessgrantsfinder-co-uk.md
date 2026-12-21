@@ -34,7 +34,7 @@ name: businessgrantsfinder-co-uk
 nav: Providers
 network: true
 overview: businessgrantsfinder-co-uk is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 27
+random_paper: 7
 security:
 - kind: domain-security
   name: businessgrantsfinder-co-uk Domain Security

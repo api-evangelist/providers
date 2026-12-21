@@ -12,7 +12,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,27 +23,31 @@ agent_readiness:
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-12-12'
+  score: 36.7
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Git command-line interface for version control operations.
@@ -147,25 +150,25 @@ plans:
 - name: Git Plans Pricing
   plan_count: 3
   slug: git-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Git Rate Limits
   slug: git-rate-limits
 score:
   band: thin
-  composite: 27.8
+  composite: 27.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 1.62
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 25.9
       weight: 0.15
     base: 25.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.84
+    uncapped: 27.6
   coverage:
     artifact_dirs: 11
     catalog_earned: 36.0
@@ -181,7 +184,7 @@ score:
     developer_ergonomics: 27.9
     discoverability: 63.3
     operational_transparency: 16.7
-  previous_composite: 28.0
+  previous_composite: 27.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -190,9 +193,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

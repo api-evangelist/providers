@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'The Silent Push API provides threat intelligence data integration. Base URL: https://api.silentpush.com/api/v1/merge-api/.'
@@ -55,7 +59,7 @@ artifact_total: 4
 common:
 - group: other
   href: https://artifacts.apis.io/hyasinfosec/capabilities/hyasinfosec-capability-edges.yml
-  title: ''
+  title: Silent Push Business Capability Map
   type: CapabilityMap
   url: capabilities/hyasinfosec-capability-edges.yml
 - group: design
@@ -137,8 +141,8 @@ coverage:
   evidence:
   - status: 200
     url: https://api.silentpush.com/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
+  reason: partner-login
+  state: gated
 created: '2026-12-03'
 description: Silent Push offers a preemptive cyber defense platform that continuously maps internet relationships and attacker infrastructure to generate Indicators of Future Attack (IOFA). The platform delivers data on domains, IPs, and services in setup or staging phases, allowing security teams to act before threats are weaponized. It integrates with existing security tools such as SIEM, SOAR, TIP, and firewalls, and serves organizations in financial services, government, healthcare, retail, energy, and manufacturing.
 image: https://www.silentpush.com/wp-content/uploads/2026/12/hero-image-thumbnail.jpg
@@ -154,7 +158,7 @@ overview: 'Silent Push is listed with 2 APIs on the [APIs.io](https://apis.io/) 
 
 
   Silent Push''s developer surface includes CLI, support, engineering blog, getting-started guide, documentation, and 12 more developer resources.'
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -170,18 +174,18 @@ rules:
   slug: hyasinfosec-rules
 score:
   band: emerging
-  composite: 17.3
+  composite: 17.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.14
       facet: regulatory
       mean: 13.3
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 17.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.31
+    uncapped: 17.55
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.8
@@ -189,7 +193,7 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.3
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -203,7 +207,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.2
+  previous_composite: 17.3
   provenance:
     conformance: derived
     contracts:
@@ -217,9 +221,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -230,7 +234,7 @@ security:
 - kind: domain-security
   name: Silent Push Domain Security
   slug: hyasinfosec-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: hyasinfosec
 tags:
 - Cyber Defense

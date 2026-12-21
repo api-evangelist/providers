@@ -36,22 +36,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -173,7 +177,7 @@ arazzos:
 - description: Confirm an audience export is active, then page through the users it contains.
   name: Google Analytics Query Audience Export Users
   slug: google-analytics-query-audience-export-users-workflow
-artifact_total: 486
+artifact_total: 452
 asyncapis:
 - description: ''
   name: Google Analytics 4 Webhooks
@@ -379,7 +383,7 @@ common:
   url: https://www.google.com/
 - group: other
   href: https://artifacts.apis.io/google-analytics/capabilities/google-analytics-capability-edges.yml
-  title: ''
+  title: Google Analytics Business Capability Map
   type: CapabilityMap
   url: capabilities/google-analytics-capability-edges.yml
 - group: agent
@@ -413,62 +417,62 @@ common:
   url: https://www.postman.com/kinlaneapi/google-analytics/overview
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-account-change-history-audit-workflow.yml
-  title: ''
+  title: Google Analytics Account Change History Audit
   type: Arazzo
   url: arazzo/google-analytics-account-change-history-audit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-audience-export-create-or-reuse-workflow.yml
-  title: ''
+  title: Google Analytics Reuse or Create an Audience Export
   type: Arazzo
   url: arazzo/google-analytics-audience-export-create-or-reuse-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-audit-custom-definitions-workflow.yml
-  title: ''
+  title: Google Analytics Audit a Property's Custom Definitions
   type: Arazzo
   url: arazzo/google-analytics-audit-custom-definitions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-batch-run-reports-workflow.yml
-  title: ''
+  title: Google Analytics Batch Run Reports
   type: Arazzo
   url: arazzo/google-analytics-batch-run-reports-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-check-compatibility-run-report-workflow.yml
-  title: ''
+  title: Google Analytics Check Compatibility then Run Report
   type: Arazzo
   url: arazzo/google-analytics-check-compatibility-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-create-custom-dimension-run-report-workflow.yml
-  title: ''
+  title: Google Analytics Create Custom Dimension then Run Report
   type: Arazzo
   url: arazzo/google-analytics-create-custom-dimension-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-create-custom-metric-run-report-workflow.yml
-  title: ''
+  title: Google Analytics Create Custom Metric then Run Report
   type: Arazzo
   url: arazzo/google-analytics-create-custom-metric-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-create-property-data-stream-workflow.yml
-  title: ''
+  title: Google Analytics Create Property and Web Data Stream
   type: Arazzo
   url: arazzo/google-analytics-create-property-data-stream-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-discover-and-run-report-workflow.yml
-  title: ''
+  title: Google Analytics Discover Property and Run Report
   type: Arazzo
   url: arazzo/google-analytics-discover-and-run-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-inventory-property-data-streams-workflow.yml
-  title: ''
+  title: Google Analytics Inventory a Property's Data Streams
   type: Arazzo
   url: arazzo/google-analytics-inventory-property-data-streams-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-list-properties-run-realtime-workflow.yml
-  title: ''
+  title: Google Analytics List Properties and Run Realtime Report
   type: Arazzo
   url: arazzo/google-analytics-list-properties-run-realtime-workflow.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/arazzo/google-analytics-query-audience-export-users-workflow.yml
-  title: ''
+  title: Google Analytics Query Audience Export Users
   type: Arazzo
   url: arazzo/google-analytics-query-audience-export-users-workflow.yml
 - group: company
@@ -551,6 +555,10 @@ common:
   title: ''
   type: ChangeLog
   url: https://groups.google.com/forum/#!forum/google-analytics-api-notify
+- group: agent
+  title: ''
+  type: Skills
+  url: ''
 - group: build
   title: ''
   type: GitHubOrganization
@@ -572,12 +580,12 @@ common:
   type: Academy
   url: https://marketingplatformacademy.withgoogle.com/google-analytics-360
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/googleanalytics/google-analytics-mcp
 - group: agent
   href: https://artifacts.apis.io/google-analytics/mcp/google-analytics-mcp.yml
-  title: ''
+  title: MCP Server (artifact)
   type: MCPServer
   url: mcp/google-analytics-mcp.yml
 - group: build
@@ -1921,7 +1929,7 @@ plans:
 - name: Google Analytics Plans Pricing
   plan_count: 2
   slug: google-analytics-plans-pricing
-random_paper: 26
+random_paper: 10
 rate_limits:
 - limit_count: 26
   name: Google Analytics Rate Limits
@@ -1969,14 +1977,14 @@ scopes:
   summary_line: 7 scopes
 score:
   band: exemplar
-  composite: 77.0
+  composite: 77.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 3.49
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1986,7 +1994,7 @@ score:
       weight: 0.1
     base: 74.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.96
+    uncapped: 77.12
   coverage:
     artifact_dirs: 53
     catalog_earned: 89.0
@@ -1994,7 +2002,7 @@ score:
     catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
@@ -2007,7 +2015,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.7
+  previous_composite: 77.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2020,12 +2028,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -2048,85 +2060,18 @@ security:
   name: Google Analytics Trust Center
   slug: google-analytics-trust-center
   summary_line: ISO 27001
+skill_count: 5
 skills:
-- name: Run Report
-  url: skills/run-report/SKILL.md
-- name: Run Realtime Report
-  url: skills/run-realtime-report/SKILL.md
-- name: Run Pivot Report
-  url: skills/run-pivot-report/SKILL.md
-- name: Batch Run Reports
-  url: skills/batch-run-reports/SKILL.md
-- name: Batch Run Pivot Reports
-  url: skills/batch-run-pivot-reports/SKILL.md
-- name: Check Compatibility
-  url: skills/check-compatibility/SKILL.md
-- name: Create Audience Export
-  url: skills/create-audience-export/SKILL.md
-- name: Get Audience Export
-  url: skills/get-audience-export/SKILL.md
-- name: List Audience Exports
-  url: skills/list-audience-exports/SKILL.md
-- name: Query Audience Export
-  url: skills/query-audience-export/SKILL.md
-- name: List Account Summaries
-  url: skills/list-account-summaries/SKILL.md
-- name: List Accounts
-  url: skills/list-accounts/SKILL.md
-- name: Provision Account Ticket
-  url: skills/provision-account-ticket/SKILL.md
-- name: List Properties
-  url: skills/list-properties/SKILL.md
-- name: Create Property
-  url: skills/create-property/SKILL.md
-- name: Search Change History Events
-  url: skills/search-change-history-events/SKILL.md
-- name: Run Access Report
-  url: skills/run-access-report/SKILL.md
-- name: Delete Google Ads Link
-  url: skills/delete-google-ads-link/SKILL.md
-- name: Get Measurement Protocol Secret
-  url: skills/get-measurement-protocol-secret/SKILL.md
-- name: Update Google Ads Link
-  url: skills/update-google-ads-link/SKILL.md
-- name: Archive Custom Metric
-  url: skills/archive-custom-metric/SKILL.md
-- name: List Conversion Events
-  url: skills/list-conversion-events/SKILL.md
-- name: Create Conversion Event
-  url: skills/create-conversion-event/SKILL.md
-- name: List Custom Dimensions
-  url: skills/list-custom-dimensions/SKILL.md
-- name: Create Custom Dimension
-  url: skills/create-custom-dimension/SKILL.md
-- name: List Custom Metrics
-  url: skills/list-custom-metrics/SKILL.md
-- name: Create Custom Metric
-  url: skills/create-custom-metric/SKILL.md
-- name: List Data Streams
-  url: skills/list-data-streams/SKILL.md
-- name: Create Data Stream
-  url: skills/create-data-stream/SKILL.md
-- name: List Firebase Links
-  url: skills/list-firebase-links/SKILL.md
-- name: Create Firebase Link
-  url: skills/create-firebase-link/SKILL.md
-- name: List Google Ads Links
-  url: skills/list-google-ads-links/SKILL.md
-- name: Create Google Ads Link
-  url: skills/create-google-ads-link/SKILL.md
-- name: List Measurement Protocol Secrets
-  url: skills/list-measurement-protocol-secrets/SKILL.md
-- name: Create Measurement Protocol Secret
-  url: skills/create-measurement-protocol-secret/SKILL.md
-- name: Acknowledge User Data Collection
-  url: skills/acknowledge-user-data-collection/SKILL.md
-- name: Send Events
-  url: skills/send-events/SKILL.md
-- name: Validate Events
-  url: skills/validate-events/SKILL.md
-- name: Upsert User Deletion Request
-  url: skills/upsert-user-deletion-request/SKILL.md
+- name: google-analytics-audience-export
+  slug: google-analytics-audience-export
+- name: google-analytics-audit-property-configuration
+  slug: google-analytics-audit-property-configuration
+- name: google-analytics-discover-and-run-report
+  slug: google-analytics-discover-and-run-report
+- name: google-analytics-provision-custom-dimension
+  slug: google-analytics-provision-custom-dimension
+- name: google-analytics-send-measurement-protocol-event
+  slug: google-analytics-send-measurement-protocol-event
 slug: google-analytics
 solutions:
 - description: Full-featured web and app analytics solution available at no charge for businesses of all sizes.

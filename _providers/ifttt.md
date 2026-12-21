@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -128,9 +132,17 @@ common:
   type: Developer Platform
   url: https://platform.ifttt.com
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/ifttt/ifttt-plugins
+coverage:
+  checked: '2026-12-20'
+  detail: Provider documentation lists API endpoints but no machine‑readable OpenAPI spec was found on its own domains.
+  evidence:
+  - status: 200
+    url: https://ifttt.ai/docs/api_reference
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-11'
 description: IFTTT (If This Then That) is a consumer and prosumer automation platform that connects more than 750 apps, devices, and services through conditional Applets that chain triggers to actions. The IFTTT Maker Webhooks service exposes a public HTTP API that lets developers fire triggers and execute Applets from any internet-connected device using a personal Webhooks key for authentication, with both form-encoded and JSON payload variants supported.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ifttt.png
@@ -150,7 +162,7 @@ overview: 'IFTTT publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   IFTTT''s developer surface includes engineering blog, documentation, pricing, signup flow, and 8 more developer resources.'
-random_paper: 23
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -166,14 +178,14 @@ rules:
   slug: ifttt-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 27.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 10.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -183,7 +195,7 @@ score:
       weight: 0.1
     base: 28.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.75
+    uncapped: 27.36
   coverage:
     artifact_dirs: 15
     catalog_earned: 41.5
@@ -191,7 +203,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.7
   facets:
     access_clarity: 19.1
     contract_governance: 13.6
@@ -199,7 +211,7 @@ score:
     developer_ergonomics: 17.9
     discoverability: 75.0
     operational_transparency: 4.8
-  previous_composite: 25.5
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
     contracts:
@@ -213,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -15,33 +15,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.6
-  scored_at: '2026-11-21'
+  score: 58.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 11
@@ -162,6 +169,11 @@ asyncapis:
   name: Mandala Computer Webhooks
   slug: mandala-computer-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/mandala-computer/capabilities/mandala-computer-capability-edges.yml
+  title: Mandala Computer Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mandala-computer-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mandala-computer/agentic-access/mandala-computer-agentic-access.yml
   title: ''
@@ -318,6 +330,10 @@ common:
   title: ''
   type: Support
   url: https://mandala.computer/security
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mandalacomputer/mcp
 created: '2026-11-17'
 description: Mandala Computer provides persistent cloud computers that AI agents can see, control, and operate. These are real Linux, macOS, and Windows desktops running on actual hardware, not headless browsers. Users can run applications, scripts, and interact with a full graphical environment, enabling agents to perform complex tasks such as browsing, image editing, and software compilation. The service emphasizes reliability, low latency, and seamless integration with AI workflows, offering scalable compute resources for a variety of AI-driven workloads.
 image: https://mandala.computer/assets/og.png
@@ -354,18 +370,18 @@ modified: '2026-11-17'
 name: Mandala Computer
 nav: Providers
 network: true
-overview: 'Mandala Computer publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Activities API, Agents API, and 18 more. Tagged areas include Artificial Intelligence, Cloud Computing, Persistent Desktop, Agents, and Compute.
+overview: 'Mandala Computer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account API, Activities API, Agents API, and 18 more. Tagged areas include Artificial Intelligence, Cloud Computing, Persistent Desktop, Agents, and Compute.
 
 
   The Mandala Computer catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Mandala Computer''s developer surface includes CLI, authentication, API reference, pricing, support, and 28 more developer resources.'
+  Mandala Computer''s developer surface includes CLI, authentication, API reference, pricing, support, and 30 more developer resources.'
 plans:
 - name: Mandala Computer Plans Pricing
   plan_count: 4
   slug: mandala-computer-plans-pricing
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -380,33 +396,41 @@ rules:
     warn: 9
   slug: mandala-computer-rules
 score:
-  band: developing
-  composite: 53.0
+  band: strong
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 1.91
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 27.8
       weight: 0.15
-    base: 51.08
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 52.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.04
+    uncapped: 55.27
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 71.2
     catalog_earned_first_party: 12.0
     catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 69.7
-    developer_ergonomics: 39.9
-    discoverability: 81.7
+    contract_quality: 74.8
+    developer_ergonomics: 41.3
+    discoverability: 85.0
     operational_transparency: 35.7
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -422,13 +446,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
+screenshot: https://apis.io/screenshots/mandala-computer/mandala-computer-2026-12-08T225907.png
 security:
 - kind: authentication
   name: Mandala Computer Authentication
@@ -437,7 +462,7 @@ security:
 - kind: domain-security
   name: Mandala Computer Domain Security
   slug: mandala-computer-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Mandala Computer Vulnerability Disclosure
   slug: mandala-computer-vulnerability-disclosure

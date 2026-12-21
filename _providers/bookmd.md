@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: GraphQL API for Bookmd providing medical data access.
@@ -97,21 +101,21 @@ overview: 'Bookmd is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Bookmd''s developer surface includes signup flow and 7 more developer resources.'
-random_paper: 20
+random_paper: 36
 score:
   band: emerging
   composite: 11.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.56
       facet: regulatory
       mean: 12.1
-      score: 15.6
+      score: 15.8
       weight: 0.15
     base: 11.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.76
+    uncapped: 11.79
   coverage:
     artifact_dirs: 6
     catalog_earned: 25.0
@@ -135,9 +139,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

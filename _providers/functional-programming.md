@@ -4,6 +4,6 @@ layout: provider
 name: functional-programming
 nav: Providers
 network: true
-random_paper: 11
+random_paper: 27
 slug: functional-programming
 ---

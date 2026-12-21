@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 6.2
-  scored_at: '2026-12-12'
+  score: 6.8
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public API providing access to employment law resources, rights checks and legal guidance as documented on the Workers' Rights website.
@@ -136,21 +140,21 @@ overview: 'Workers'' Rights is listed with 1 API on the [APIs.io](https://apis.i
 
 
   Workers'' Rights'' developer surface includes changelog, documentation, and 12 more developer resources.'
-random_paper: 27
+random_paper: 7
 score:
   band: emerging
-  composite: 14.4
+  composite: 14.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.65
+      contribution: -1.38
       facet: regulatory
       mean: 18.8
-      score: 7.8
+      score: 9.6
       weight: 0.15
     base: 16.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.44
+    uncapped: 14.71
   coverage:
     artifact_dirs: 8
     catalog_earned: 32.0
@@ -172,7 +176,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 14.1
+  previous_composite: 14.4
   provenance:
     mcp: first-party
   regulatory:
@@ -180,9 +184,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

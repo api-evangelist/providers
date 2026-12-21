@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -69,7 +73,7 @@ artifact_total: 22
 common:
 - group: other
   href: https://artifacts.apis.io/colacloud-us/capabilities/colacloud-us-capability-edges.yml
-  title: ''
+  title: COLA Cloud Business Capability Map
   type: CapabilityMap
   url: capabilities/colacloud-us-capability-edges.yml
 - group: agent
@@ -203,11 +207,11 @@ common:
   type: DataLicense
   url: data-license/colacloud-us-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.colacloud.us/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.colacloud.us/.well-known/skills/index.json
 created: '2026-11-04'
@@ -261,7 +265,7 @@ plans:
 - name: COLA Cloud Plans Pricing
   plan_count: 3
   slug: colacloud-us-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 9
   name: COLA Cloud Rate Limits
@@ -286,18 +290,18 @@ scopes:
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 60.6
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.26
+      contribution: 2.7
       facet: regulatory
       mean: 13.3
-      score: 28.4
+      score: 31.3
       weight: 0.15
     base: 58.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.64
+    uncapped: 61.07
   coverage:
     artifact_dirs: 44
     catalog_earned: 80.8
@@ -313,7 +317,7 @@ score:
     developer_ergonomics: 52.9
     discoverability: 83.9
     operational_transparency: 33.3
-  previous_composite: 60.1
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -329,9 +333,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -345,7 +349,7 @@ security:
 - kind: domain-security
   name: COLA Cloud Domain Security
   slug: colacloud-us-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 6
 skills:
 - name: barcode-lookup

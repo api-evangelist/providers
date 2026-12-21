@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-12-12'
+  score: 48.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -61,16 +65,55 @@ apis:
   baseurl_source: declared
   description: The Autocomplete API from Ocean.io — 5 operation(s) for autocomplete.
   name: Ocean.io Autocomplete API
+  phrasing_intents:
+  - id: autoCompleteCompany
+    intent: Autocomplete company names
+    question: How do I suggest company names as a user types a company's name?
+  - id: autoCompleteKeywords
+    intent: Autocomplete keyword suggestions
+    question: How do I suggest keywords as a user types?
+  - id: autoCompleteJobTitles
+    intent: Autocomplete job titles
+    question: How do I suggest job titles as a user types?
+  - id: autoCompleteLocations
+    intent: Autocomplete location names
+    question: How do I suggest cities or countries as a user types a location?
+  - id: autoCompleteSkills
+    intent: Autocomplete skills
+    question: How do I suggest skills as a user types?
+  phrasing_ops: 5
   slug: ocean-io-autocomplete-api
 - baseURL: https://api.ocean.io
   baseurl_source: declared
   description: The Enrich API from Ocean.io — 4 operation(s) for enrich.
   name: Ocean.io Enrich API
+  phrasing_intents:
+  - id: enrichCompany
+    intent: Enrich one company with data
+    question: How do I get firmographics and people for a single company?
+  - id: enrichPerson
+    intent: Enrich one person with data
+    question: How do I find a person's email and phone by name and company?
+  - id: enrichCompanies
+    intent: Enrich many companies in bulk
+    question: How do I enrich a batch of companies and get results by webhook?
+  - id: enrichPeople
+    intent: Match and enrich people against a database
+    question: How do I match people against Ocean's database and get more info about them?
+  phrasing_ops: 4
   slug: ocean-io-enrich-api
 - baseURL: https://api.ocean.io
   baseurl_source: declared
   description: The Lookup API from Ocean.io — 2 operation(s) for lookup.
   name: Ocean.io Lookup API
+  phrasing_intents:
+  - id: lookupCompanies
+    intent: Lookup and enrich companies by domain
+    question: How do I enrich company profiles from a list of domains?
+  - id: lookupPeople
+    intent: Lookup and enrich people by LinkedIn handle or Ocean ID
+    question: How do I find people by their LinkedIn handle?
+  phrasing_ops: 2
   slug: ocean-io-lookup-api
 - baseURL: https://api.ocean.io
   baseurl_source: declared
@@ -81,21 +124,74 @@ apis:
   baseurl_source: declared
   description: The Other API from Ocean.io — 3 operation(s) for other.
   name: Ocean.io Other API
+  phrasing_intents:
+  - id: getDataFieldsPublic
+    intent: List industries, technologies and regions
+    question: Which industries and industry categories can I search?
+  - id: getCreditBalance
+    intent: Check my credit balance
+    question: How many credits do I have left?
+  - id: warmupCompanies
+    intent: Check and add companies to the database
+    question: Can I check whether a company is in Ocean's database and add it if missing?
+  phrasing_ops: 3
   slug: ocean-io-other-api
 - baseURL: https://api.ocean.io
   baseurl_source: declared
   description: The Reveal API from Ocean.io — 2 operation(s) for reveal.
   name: Ocean.io Reveal API
+  phrasing_intents:
+  - id: revealEmails
+    intent: Reveal people's emails and statuses
+    question: How do I get the email addresses and verification status of a list of people?
+  - id: revealPhones
+    intent: Reveal people's phones and statuses
+    question: How do I get the phone numbers and verification status of a list of people?
+  phrasing_ops: 2
   slug: ocean-io-reveal-api
 - baseURL: https://api.ocean.io
   baseurl_source: declared
   description: The Search API from Ocean.io — 6 operation(s) for search.
   name: Ocean.io Search API
+  phrasing_intents:
+  - id: searchCompanies
+    intent: 'Deprecated: Find lookalike companies (v2)'
+    question: Is there still a v2 endpoint for looking up companies by filters?
+  - id: searchCompaniesV3
+    intent: Find lookalike companies (v3)
+    question: How do I find companies that look like a given company?
+  - id: searchPeople
+    intent: 'Deprecated: Search people by filters (v2)'
+    question: Is there a v2 endpoint for searching people by filters?
+  - id: searchPeopleV3
+    intent: Find lookalike people (v3)
+    question: How do I find people who look like a given person?
+  - id: searchPeopleV3Preview
+    intent: Preview lookalike people with company info
+    question: Can I preview people with company information before committing to a full search?
+  - id: previewSearchCompaniesV3
+    intent: Preview lookalike companies
+    question: Can I preview companies that look like a given company?
+  phrasing_ops: 6
   slug: ocean-io-search-api
 - baseURL: https://api.ocean.io
   baseurl_source: declared
   description: The Segmentation API from Ocean.io — 4 operation(s) for segmentation.
   name: Ocean.io Segmentation API
+  phrasing_intents:
+  - id: getSegmentation
+    intent: Get a segmentation and its segments
+    question: What segments and traits are in a segmentation once it's done?
+  - id: createSegmentation
+    intent: Segment a list of company domains
+    question: How do I group a set of company domains into segments?
+  - id: addMarkedDomains
+    intent: Mark domains as good or poor fit for a segmentation
+    question: How do I steer a segmentation toward good-fit companies?
+  - id: attributeSegmentationDomains
+    intent: Attribute domains to segments in a completed segmentation
+    question: How do I assign each company domain to its closest segment?
+  phrasing_ops: 4
   slug: ocean-io-segmentation-api
 artifact_total: 25
 asyncapis:
@@ -109,7 +205,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/ocean-io/capabilities/ocean-io-capability-edges.yml
-  title: ''
+  title: Ocean.io Business Capability Map
   type: CapabilityMap
   url: capabilities/ocean-io-capability-edges.yml
 - group: other
@@ -283,7 +379,7 @@ plans:
 - name: Ocean.io Price Estimates
   plan_count: 0
   slug: ocean-io-price-estimates
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 6
   name: Ocean.io Rate Limits
@@ -308,14 +404,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 52.2
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 1.68
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 26.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -325,7 +421,7 @@ score:
       weight: 0.1
     base: 51.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.17
+    uncapped: 52.29
   coverage:
     artifact_dirs: 32
     catalog_earned: 68.5
@@ -333,7 +429,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
@@ -341,7 +437,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 75.0
     operational_transparency: 50.0
-  previous_composite: 52.4
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +453,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

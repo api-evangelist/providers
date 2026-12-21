@@ -27,24 +27,28 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
-artifact_total: 10
+artifact_total: 58
 common:
 - group: auth
   href: https://artifacts.apis.io/estee-lauder-companies/security/estee-lauder-companies-domain-security.yml
@@ -135,6 +139,144 @@ created: '2026-05-23'
 description: 'The Estée Lauder Companies Inc. (NYSE: EL) is one of the world''s leading manufacturers, marketers and sellers of quality prestige skin care, makeup, fragrance and hair care products. Founded in 1946 by Estée and Joseph Lauder, the family-controlled, New York-headquartered conglomerate operates a portfolio of more than 20 prestige brands sold in approximately 150 countries and territories, employs roughly 57,000 people worldwide, and reported fiscal 2025 net sales of approximately $14.32 billion. ELC''s corporate website (elcompanies.com) does not expose any public developer APIs, OpenAPI specs, SDKs, sandboxes, or a developer portal — the EsteeLauder GitHub organization is empty of public repositories. The technology surface is instead expressed through enterprise partnerships: the AI Innovation Lab (announced 2023, expanded April 2024) jointly run with Microsoft on Azure OpenAI Service; the ConsumerIQ tool built on Microsoft Copilot Studio (2025); an Adobe Firefly Services
   generative AI collaboration for digital marketing assets (March 2025); a Google Gemini / Vertex AI–powered Jo Malone London Scent Advisor (December 2025); and a Shopify-based unified global direct-to-consumer commerce platform (announced October 2025, ~50% rolled out by calendar year-end 2026). ELC''s strategic vision, "Beauty Reimagined" (announced February 2025), and the Profit Recovery and Growth Plan ($0.8–1.0B gross benefits; $1.2–1.6B restructuring charges) anchor the One ELC operating model now led by CEO Stéphane de La Faverie and Board Chair William P. Lauder.'
 features:
+- brand: AERIN Beauty
+  category: Multi-Category
+  url: https://www.aerin.com
+- brand: Aramis
+  category: Fragrance
+  url: https://www.aramis-cologne.com
+- brand: Aveda
+  category: Hair Care
+  url: https://www.aveda.com
+- brand: Balmain Beauty
+  category: Multi-Category
+  url: https://www.balmainbeauty.com
+- brand: Bobbi Brown Cosmetics
+  category: Makeup
+  url: https://www.bobbibrowncosmetics.com
+- brand: Bumble and bumble
+  category: Hair Care
+  url: https://www.bumbleandbumble.com
+- brand: Clinique
+  category: Skin Care
+  url: https://www.clinique.com
+- brand: Darphin Paris
+  category: Skin Care
+  url: https://www.darphin.com
+- brand: DECIEM
+  category: Skin Care / House of Brands
+  url: https://deciem.com
+- brand: Dr.Jart+
+  category: Skin Care
+  url: https://www.drjart.com
+- brand: Editions de Parfums Frédéric Malle
+  category: Fragrance
+  url: https://www.fredericmalle.com
+- brand: Estée Lauder
+  category: Multi-Category (Flagship)
+  url: https://www.esteelauder.com
+- brand: GLAMGLOW
+  category: Skin Care / Treatment
+  url: https://www.glamglow.com
+- brand: Jo Malone London
+  category: Fragrance
+  url: https://www.jomalone.com
+- brand: KILIAN PARIS
+  category: Fragrance
+  url: https://www.bykilian.com
+- brand: La Mer
+  category: Skin Care (Luxury)
+  url: https://www.cremedelamer.com
+- brand: Lab Series
+  category: Skin Care (Men)
+  url: https://www.labseries.com
+- brand: Le Labo
+  category: Fragrance
+  url: https://www.lelabofragrances.com
+- brand: M·A·C
+  category: Makeup
+  url: https://www.maccosmetics.com
+- brand: NIOD
+  category: Skin Care
+  url: https://www.niod.com
+- brand: Origins
+  category: Skin Care
+  url: https://www.origins.com
+- brand: Smashbox
+  category: Makeup
+  url: https://www.smashbox.com
+- brand: The Ordinary
+  category: Skin Care
+  url: https://theordinary.com
+- brand: TOM FORD
+  category: Fragrance / Beauty
+  url: https://www.tomfordbeauty.com
+- brand: Too Faced
+  category: Makeup
+  url: https://www.toofaced.com
+- announced: '2024-04-26'
+  executive: Jane Lauder (then EVP Enterprise Marketing and Chief Data Officer)
+  initiative: AI Innovation Lab (Microsoft Azure OpenAI)
+  partner: Microsoft
+  scope: Expands an ELC + Microsoft relationship in place since 2017. Leverages "cutting-edge generative AI capabilities in Microsoft Azure OpenAI Service" to build a global marketing chatbot tied to ELC's proprietary product and claim database, plus generative AI tools accelerating R&D ingredient and trend response, and the previously launched Voice-Enabled Makeup Assistant (VMA) mobile app (iOS/Android — US/UK/Ireland) for visually impaired users.
+- announced: '2025-04-29'
+  initiative: ConsumerIQ
+  partner: Microsoft
+  scope: Chat-based natural-language tool built on Microsoft Copilot Studio and Azure OpenAI Service that unifies ELC's consumer, market and industry data (PDFs, decks, spreadsheets) across 25 brands and 150 countries, reducing data-gathering time from weeks to minutes. ELC named to Microsoft's inaugural "Agents of Change" list, March 2025.
+- announced: '2025-03-12'
+  initiative: Adobe Firefly Services
+  partner: Adobe
+  scope: Adobe Firefly Services APIs, Generative Expand, and Adobe Experience Manager Assets as Cloud Service to scale production of hundreds of thousands of digital marketing assets per year across ~25 brands in ~150 countries. M·A·C Cosmetics is the pilot brand.
+- announced: '2025-12-02'
+  initiative: Jo Malone London AI Scent Advisor
+  partner: Google Cloud
+  scope: Conversational fragrance discovery experience on JoMalone.com (US/UK) powered by Google Gemini and Google Cloud Vertex AI, mapping natural-language preferences to Jo Malone's olfactory data attributes.
+- announced: '2025-10-28'
+  initiative: Shopify global DTC commerce platform
+  partner: Shopify
+  scope: Strategic platform shift to a unified omnichannel commerce stack on Shopify with real-time data and AI-driven capabilities. First phase launched Q1 2026 (calendar year); ~50% of the rollout expected by calendar year-end 2026 per the April 2026 PRGP update.
+- announced: '2026-04-01'
+  initiative: Accenture Enterprise Business Services
+  partner: Accenture
+  scope: Standardization of shared services within the One ELC operating model.
+- announced: '2026-04-01'
+  initiative: WPP global media partnership
+  partner: WPP
+  scope: First-ever unified global media partner, consolidating historically decentralized regional media operations.
+- announced: 2025-02
+  description: Strategic vision for restoring sustainable sales growth and double-digit adjusted operating margins via a leaner, faster, more agile operating model with expanded consumer coverage.
+  program: Beauty Reimagined
+- program: Profit Recovery and Growth Plan (PRGP)
+  scope: Restructuring program targeting the upper range of $0.8–$1.0 billion gross benefits, with estimated restructuring charges of $1.2–$1.6 billion; majority of full run-rate benefits expected in fiscal 2027.
+- ceoQuote: '"One ELC operating model is now fully established. This unified system will enable faster, more agile and efficient operations supporting growth." — Stéphane de La Faverie, April 2026'
+  components: One Team (July 2025), One Culture (February 2026), One Operating Ecosystem (2026)
+  program: One ELC Operating Model
+- fact: Founded
+  value: '1946'
+- fact: Founders
+  value: Estée Lauder and Joseph Lauder
+- fact: Headquarters
+  value: New York, NY, USA
+- fact: Stock Exchange
+  value: NYSE
+- fact: Ticker
+  value: EL
+- fact: CEO
+  value: Stéphane de La Faverie
+- fact: Board Chair
+  value: William P. Lauder
+- fact: Brand Count
+  value: 24+ prestige brands
+- fact: Countries and Territories
+  value: ~150
+- fact: Employees
+  value: ~57,000
+- fact: Women Employees Worldwide
+  value: 80%
+- fact: Women VP and Above
+  value: 61%
+- fact: Fiscal 2025 Net Sales
+  value: ~$14.32 billion
 - finding: Public developer portal
   status: None — no developer.elcompanies.com or equivalent
 - finding: Public OpenAPI / AsyncAPI specs
@@ -166,21 +308,21 @@ overview: 'The Estée Lauder Companies is profiled on the [APIs.io](https://apis
 
 
   The The Estée Lauder Companies catalog on APIs.io includes 1 JSON-LD context.'
-random_paper: 8
+random_paper: 20
 score:
   band: minimal
-  composite: 7.4
+  composite: 7.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.07
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 8.0
       weight: 0.15
     base: 8.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.45
+    uncapped: 7.91
   coverage:
     artifact_dirs: 5
     catalog_earned: 35.0
@@ -188,7 +330,7 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -208,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

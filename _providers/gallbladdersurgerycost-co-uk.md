@@ -33,7 +33,7 @@ artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/gallbladdersurgerycost-co-uk/capabilities/gallbladdersurgerycost-co-uk-capability-edges.yml
-  title: ''
+  title: Gallbladder Surgery Cost Business Capability Map
   type: CapabilityMap
   url: capabilities/gallbladdersurgerycost-co-uk-capability-edges.yml
 - group: agent
@@ -146,7 +146,7 @@ overview: 'Gallbladder Surgery Cost publishes 1 API contract, indexed on the [AP
 
 
   Gallbladder Surgery Cost''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 0
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 89

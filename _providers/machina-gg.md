@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,20 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-21'
+  score: 35.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -81,6 +88,11 @@ apis:
   slug: machina-gg-skills-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/machina-gg/capabilities/machina-gg-capability-edges.yml
+  title: Machina Sports Business Capability Map
+  type: CapabilityMap
+  url: capabilities/machina-gg-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/machina-gg/agentic-access/machina-gg-agentic-access.yml
   title: ''
@@ -209,6 +221,22 @@ common:
   title: ''
   type: StatusPage
   url: https://status.machina.gg
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/machina-sports/sports-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/machina-sports/machina-skills
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/machina-sports/machina-templates
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://machina.gg/.well-known/agent-skills/index.json
 created: '2026-11-17'
 description: Machina Sports is a sports AI agent platform enabling verified live sports workflows. Founded in 2023 and operated by GeniusTech Corporation, it provides tools for building, testing, and routing sports AI agents across broadcasting, betting, and team contexts. The platform integrates approved data, content, and AI to create fan experiences, matchday content, and operational tools, with open-source SDKs and public APIs documented for developers.
 image: https://machina.gg/opengraph-image.jpeg?67e31bf89b1c1833
@@ -241,18 +269,18 @@ modified: '2026-11-17'
 name: Machina Sports
 nav: Providers
 network: true
-overview: 'Machina Sports publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Forecast Signals API, Intelligence API, Markets API, and 2 more. Tagged areas include Sports, Artificial Intelligence, Platform, Sports AI, and Developers.
+overview: 'Machina Sports publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Forecast Signals API, Intelligence API, Markets API, and 2 more. Tagged areas include Sports, Artificial Intelligence, Platform, Sports AI, and Developers.
 
 
   The Machina Sports catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Machina Sports'' developer surface includes CLI, authentication, getting-started guide, documentation, pricing, engineering blog, support, and 21 more developer resources.'
+  Machina Sports'' developer surface includes CLI, authentication, getting-started guide, documentation, pricing, engineering blog, support, and 26 more developer resources.'
 plans:
 - name: Machina Sports Plans Pricing
   plan_count: 2
   slug: machina-gg-plans-pricing
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -268,32 +296,46 @@ rules:
   slug: machina-gg-rules
 score:
   band: developing
-  composite: 52.5
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.81
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 20.5
       weight: 0.15
-    base: 52.19
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.52
+    uncapped: 54.28
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.5
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 67.9
-    developer_ergonomics: 58.9
-    discoverability: 76.8
-    operational_transparency: 19.0
+    contract_quality: 75.9
+    developer_ergonomics: 59.9
+    discoverability: 83.9
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,13 +351,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 20.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/machina-gg/machina-gg-2026-12-08T225656.png
 security:
 - kind: authentication
   name: Machina Sports Authentication

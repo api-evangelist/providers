@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 37.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -441,8 +445,12 @@ common:
   title: ''
   type: Login
   url: https://console.neo4j.io/
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://neo4j.com/partners/
+- group: agent
+  title: Agent Skills
   type: AgentSkills
   url: https://neo4j.com/blog/developer/introducing-neo4j-agent-skills/
 - group: agent
@@ -451,7 +459,7 @@ common:
   url: https://neo4j.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/neo4j/capabilities/neo4j-capability-edges.yml
-  title: ''
+  title: Neo4j Business Capability Map
   type: CapabilityMap
   url: capabilities/neo4j-capability-edges.yml
 - group: commercial
@@ -470,15 +478,15 @@ common:
   type: Eligibility
   url: eligibility/neo4j-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/neo4j/agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/neo4j/studio-agent-use-cases
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://neo4j.com/.well-known/agent-skills/index.json
 created: '2025-03-05'
@@ -564,12 +572,12 @@ overview: 'Neo4j publishes 2 API contracts, indexed on the [APIs.io](https://api
   The Neo4j catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Neo4j''s developer surface includes CLI, changelog, pricing, API reference, getting-started guide, authentication, developer portal, and 47 more developer resources.'
+  Neo4j''s developer surface includes CLI, changelog, pricing, API reference, getting-started guide, authentication, developer portal, and 48 more developer resources.'
 plans:
 - name: Neo4j Plans Pricing
   plan_count: 11
   slug: neo4j-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Neo4j Rate Limits
@@ -600,14 +608,14 @@ rules:
   slug: neo4j-rules
 score:
   band: exemplar
-  composite: 69.1
+  composite: 69.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -615,9 +623,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.77
+    base: 66.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.09
+    uncapped: 69.54
   coverage:
     artifact_dirs: 43
     catalog_earned: 69.8
@@ -625,15 +633,15 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
     access_clarity: 91.5
     contract_governance: 22.0
-    contract_quality: 73.3
+    contract_quality: 73.6
     developer_ergonomics: 75.0
     discoverability: 78.6
     operational_transparency: 35.7
-  previous_composite: 69.0
+  previous_composite: 69.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -649,9 +657,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

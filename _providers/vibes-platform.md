@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 1
@@ -636,7 +640,7 @@ common:
   url: https://www.vibes.com/blog/rss.xml
 - group: other
   href: https://artifacts.apis.io/vibes-platform/capabilities/vibes-platform-capability-edges.yml
-  title: ''
+  title: Vibes Platform Business Capability Map
   type: CapabilityMap
   url: capabilities/vibes-platform-capability-edges.yml
 - group: other
@@ -760,55 +764,59 @@ common:
   type: Authentication
   url: authentication/vibes-platform-authentication.yml
 - group: start
-  title: ''
+  title: Vibes Platform Developer Portal
   type: Portal
   url: https://developer-platform.vibes.com/
 - group: docs
-  title: ''
+  title: Our APIs - Vibes Platform
   type: Documentation
   url: https://developer-platform.vibes.com/reference/our-apis
 - group: start
-  title: ''
+  title: Vibes Connect Developer Portal
   type: Portal
   url: https://developer-aggregation.vibes.com
 - group: start
-  title: ''
+  title: Vibes RCS for Business Developer Portal
   type: Portal
   url: https://developer-rbm.vibes.com/
 - group: company
-  title: ''
+  title: Vibes - Mobile Engagement Platform
   type: Website
   url: https://www.vibes.com/
+- group: build
+  title: Vibes Platform Integrations
+  type: Integrations
+  url: https://www.vibes.com/platform/integrations
 - group: docs
-  title: ''
+  title: Vibes Platform API Reference
   type: APIReference
   url: https://developer-platform.vibes.com/reference/our-apis
 - group: start
-  title: ''
+  title: Terminology
   type: GettingStarted
   url: https://developer-platform.vibes.com/docs/terminology
 - group: operate
-  title: ''
+  title: Vibes Connect Support
   type: Support
   url: https://developer-aggregation.vibes.com/docs/support
 - group: company
-  title: ''
+  title: Vibes Blog
   type: Blog
   url: https://www.vibes.com/resources/blog
 - group: commercial
-  title: ''
+  title: Vibes Pricing
   type: Pricing
   url: https://www.vibes.com/pricing
 - group: operate
-  title: ''
+  title: Vibes Status
   type: StatusPage
   url: https://status.vibes.com
 - group: commercial
-  title: ''
+  title: Vibes Privacy Policy
   type: PrivacyPolicy
   url: https://www.vibes.com/company/privacy-policy
 - group: build
-  title: ''
+  title: Vibes on GitHub
   type: GitHubOrganization
   url: https://github.com/vibes
 - group: other
@@ -873,7 +881,7 @@ overview: 'Vibes Platform publishes 5 API contracts, indexed on the [APIs.io](ht
   The Vibes Platform catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Vibes Platform''s developer surface includes changelog, authentication, developer portal, documentation, API reference, getting-started guide, support, and 34 more developer resources.'
+  Vibes Platform''s developer surface includes changelog, authentication, developer portal, documentation, API reference, getting-started guide, support, and 35 more developer resources.'
 plans:
 - name: Vibes Platform Plans Pricing
   plan_count: 4
@@ -881,7 +889,7 @@ plans:
 - name: Vibes Platform Price Estimates
   plan_count: 0
   slug: vibes-platform-price-estimates
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Vibes Platform Rate Limits
@@ -917,14 +925,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 63.5
+  composite: 62.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 0.95
       facet: regulatory
       mean: 20.4
-      score: 30.8
+      score: 26.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -934,7 +942,7 @@ score:
       weight: 0.1
     base: 62.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.53
+    uncapped: 62.91
   coverage:
     artifact_dirs: 41
     catalog_earned: 79.5
@@ -942,7 +950,7 @@ score:
     catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.6
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -961,7 +969,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.8
+  previous_composite: 63.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -977,9 +985,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

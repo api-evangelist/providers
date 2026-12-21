@@ -4,6 +4,6 @@ layout: provider
 name: linux-server
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 28
 slug: linux-server
 ---

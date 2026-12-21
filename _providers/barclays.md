@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 2
@@ -1068,7 +1072,7 @@ common:
   url: finops/barclays-finops.yml
 - group: other
   href: https://artifacts.apis.io/barclays/capabilities/barclays-capability-edges.yml
-  title: ''
+  title: Barclays Business Capability Map
   type: CapabilityMap
   url: capabilities/barclays-capability-edges.yml
 - group: other
@@ -1238,35 +1242,35 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/barclays-bank
 - group: start
-  title: ''
+  title: Barclays API Exchange
   type: Portal
   url: https://developer.barclays.com/
 - group: docs
-  title: ''
+  title: API Catalogue
   type: Documentation
   url: https://developer.barclays.com/catalogue
 - group: operate
-  title: ''
+  title: Help Guides
   type: Support
   url: https://developer.barclays.com/support/help-guides
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://developer.barclays.com/login
 - group: start
-  title: ''
+  title: Registration
   type: Signup
   url: https://drm.developer.barclays.com/s/registration
 - group: other
-  title: ''
+  title: Knowledge Base
   type: Knowledgebase
   url: https://developer.barclays.com/support/knowledge-base
 - group: commercial
-  title: ''
+  title: Terms of Use
   type: TermsOfService
   url: https://developer.barclays.com/terms-of-use
 - group: commercial
-  title: ''
+  title: Privacy Policy
   type: PrivacyPolicy
   url: https://developer.barclays.com/privacy-policy
 - group: design
@@ -1365,7 +1369,7 @@ common:
   type: RateLimits
   url: rate-limits/barclays-rate-limits.yml
 - group: start
-  title: ''
+  title: Help Guides — three steps to live
   type: GettingStarted
   url: https://developer.barclays.com/support/help-guides
 - group: commercial
@@ -1716,14 +1720,14 @@ scopes:
   summary_line: 19 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 58.8
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.33
+      contribution: 4.56
       facet: regulatory
       mean: 20.4
-      score: 55.9
+      score: 50.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1733,7 +1737,7 @@ score:
       weight: 0.1
     base: 54.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.8
+    uncapped: 58.03
   coverage:
     artifact_dirs: 45
     catalog_earned: 61.0
@@ -1741,7 +1745,7 @@ score:
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.8
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -1754,7 +1758,7 @@ score:
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.1
+  previous_composite: 58.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1769,14 +1773,18 @@ score:
     applies: true
     jurisdictions:
     - jurisdiction: EU
+      standard: berlin-group-nextgenpsd2
+    - jurisdiction: EU
       standard: psd2
-    jurisdictions_satisfied: 1
+    - jurisdiction: UK
+      standard: uk-open-banking
+    jurisdictions_satisfied: 2
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 55.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 50.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

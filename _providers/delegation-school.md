@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-12-12'
+  score: 7.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server that delivers the delegation.school course inside the learner's AI assistant. Per the Connect page it is added in Claude as a custom connector at https://delegatio
@@ -173,25 +177,25 @@ plans:
 - name: delegation.school Plans Pricing
   plan_count: 1
   slug: delegation-school-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: delegation.school Rate Limits
   slug: delegation-school-rate-limits
 score:
   band: emerging
-  composite: 24.6
+  composite: 24.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.99
+      contribution: -1.08
       facet: regulatory
       mean: 18.4
-      score: 11.8
+      score: 11.2
       weight: 0.15
     base: 25.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.61
+    uncapped: 24.52
   coverage:
     artifact_dirs: 19
     catalog_earned: 45.0
@@ -213,7 +217,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.7
+  previous_composite: 24.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -222,9 +226,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

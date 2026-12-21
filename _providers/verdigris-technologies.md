@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.verdigris.co/data/v4
@@ -138,7 +142,7 @@ common:
   url: https://www.verdigris.co/
 - group: other
   href: https://artifacts.apis.io/verdigris-technologies/capabilities/verdigris-technologies-capability-edges.yml
-  title: ''
+  title: Verdigris Technologies Business Capability Map
   type: CapabilityMap
   url: capabilities/verdigris-technologies-capability-edges.yml
 - group: auth
@@ -276,7 +280,7 @@ overview: 'Verdigris Technologies publishes 1 API contract, indexed on the [APIs
 
 
   Verdigris Technologies'' developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, and 22 more developer resources.'
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -297,18 +301,18 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.5
+  composite: 42.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.95
+      contribution: 1.23
       facet: regulatory
       mean: 13.2
-      score: 26.2
+      score: 21.4
       weight: 0.15
     base: 41.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.5
+    uncapped: 42.78
   coverage:
     artifact_dirs: 28
     catalog_earned: 41.5
@@ -324,7 +328,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 44.2
+  previous_composite: 43.5
   provenance:
     conformance: derived
     contracts:
@@ -339,9 +343,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 26.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

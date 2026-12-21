@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-12-12'
+  score: 30.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -82,7 +86,7 @@ artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/outscale/capabilities/outscale-capability-edges.yml
-  title: ''
+  title: 3DS OUTSCALE Business Capability Map
   type: CapabilityMap
   url: capabilities/outscale-capability-edges.yml
 - group: agent
@@ -232,14 +236,14 @@ rules:
   slug: outscale-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -249,7 +253,7 @@ score:
       weight: 0.1
     base: 37.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.6
+    uncapped: 36.84
   coverage:
     artifact_dirs: 31
     catalog_earned: 62.8
@@ -265,7 +269,7 @@ score:
     developer_ergonomics: 50.5
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 36.4
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -281,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -297,7 +301,7 @@ security:
 - kind: domain-security
   name: 3DS OUTSCALE Domain Security
   slug: outscale-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 2
 skills:
 - name: create-cluster

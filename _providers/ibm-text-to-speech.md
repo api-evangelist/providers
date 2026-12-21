@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: IBM Text to Speech (Watson Text to Speech) is an IBM Cloud service that converts written text into natural-sounding audio in a range of languages and voices. It exposes an HTTP REST API and a WebSocke
@@ -151,7 +155,7 @@ common:
   type: Documentation
   url: https://developer.ibm.com/
 - group: other
-  title: ''
+  title: Ibm
   type: ParentCompany
   url: https://apis.io/providers/ibm/
 - group: auth
@@ -204,33 +208,33 @@ plans:
 - name: IBM Text to Speech Plans Pricing
   plan_count: 4
   slug: ibm-text-to-speech-plans-pricing
-random_paper: 23
+random_paper: 39
 rate_limits:
 - limit_count: 1
   name: IBM Text to Speech Rate Limits
   slug: ibm-text-to-speech-rate-limits
 score:
   band: thin
-  composite: 38.6
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.32
+      contribution: 0.47
       facet: regulatory
       mean: 17.9
-      score: 20.0
+      score: 21.0
       weight: 0.15
     base: 38.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.56
+    uncapped: 38.71
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 0.0
@@ -238,7 +242,7 @@ score:
     developer_ergonomics: 51.2
     discoverability: 83.9
     operational_transparency: 69.0
-  previous_composite: 38.8
+  previous_composite: 38.6
   provenance:
     mcp: derived
   regulatory:
@@ -246,9 +250,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -263,7 +267,7 @@ security:
 - kind: domain-security
   name: IBM Text to Speech Domain Security
   slug: ibm-text-to-speech-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: IBM Text to Speech Vulnerability Disclosure
   slug: ibm-text-to-speech-vulnerability-disclosure

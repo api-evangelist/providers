@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://agentrelay.com
@@ -56,6 +60,11 @@ asyncapis:
   name: Agent Relay Webhooks
   slug: agent-relay-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/agent-relay/capabilities/agent-relay-capability-edges.yml
+  title: Agent Relay Business Capability Map
+  type: CapabilityMap
+  url: capabilities/agent-relay-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/agent-relay/rules/agent-relay-rules.yml
   title: ''
@@ -221,8 +230,8 @@ overview: 'Agent Relay is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Agent Relay catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Agent Relay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
-random_paper: 21
+  Agent Relay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
+random_paper: 33
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -238,25 +247,26 @@ rules:
   slug: agent-relay-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 41.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     base: 38.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.24
+    uncapped: 41.45
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
@@ -264,6 +274,7 @@ score:
     developer_ergonomics: 44.2
     discoverability: 83.9
     operational_transparency: 31.0
+  previous_composite: 41.2
   provenance:
     conformance: derived
     contracts:
@@ -277,9 +288,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

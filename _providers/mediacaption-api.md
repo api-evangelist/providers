@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -60,31 +64,85 @@ apis:
   baseurl_source: declared
   description: Authenticated account credit balance endpoints.
   name: MediaCaption API Balance API
+  phrasing_intents:
+  - id: getBalance
+    intent: Check my credit balance
+    question: How many credits do I have left on my account?
+  phrasing_ops: 1
   slug: mediacaption-api-balance-api
 - baseURL: https://api.mediacaption.io/v1
   baseurl_source: declared
   description: Async job status and item result endpoints.
   name: MediaCaption API Jobs API
+  phrasing_intents:
+  - id: createBulkTranscriptJob
+    intent: Look up public YouTube transcripts in bulk
+    question: How do I get public transcripts for a batch of YouTube videos at once?
+  - id: getJob
+    intent: Check a bulk transcript job
+    question: Has my bulk transcript job finished?
+  phrasing_ops: 2
   slug: mediacaption-api-jobs-api
 - baseURL: https://api.mediacaption.io/v1
   baseurl_source: declared
   description: Retained transcript lookup endpoints.
   name: MediaCaption API Transcriptions API
+  phrasing_intents:
+  - id: createCloudTranscription
+    intent: Transcribe a media file in cloud storage
+    question: How do I get a transcript of a video already in my cloud storage?
+  - id: getTranscription
+    intent: Get a retained transcription
+    question: Has my transcription finished, and where is the text?
+  phrasing_ops: 2
   slug: mediacaption-api-transcriptions-api
 - baseURL: https://api.mediacaption.io/v1
   baseurl_source: declared
   description: Synchronous and async public YouTube transcript endpoints.
   name: MediaCaption API Transcripts API
+  phrasing_intents:
+  - id: createTranscript
+    intent: Fetch a public YouTube transcript
+    question: How do I get the transcript of a public YouTube video?
+  - id: createBulkTranscriptJob
+    intent: Start a bulk YouTube transcript job
+    question: Can I fetch transcripts for many public videos in one job?
+  phrasing_ops: 2
   slug: mediacaption-api-transcripts-api
 - baseURL: https://api.mediacaption.io/v1
   baseurl_source: declared
   description: Multipart media upload and AI transcription endpoints.
   name: MediaCaption API Uploads API
+  phrasing_intents:
+  - id: createUpload
+    intent: Start a media upload and reserve credits
+    question: How do I pre-reserve transcription credits before uploading a long audio file?
+  - id: getUpload
+    intent: Check a media upload's status
+    question: Has my uploaded media finished transcription yet?
+  - id: cancelUpload
+    intent: Cancel a media upload before processing
+    question: Can I cancel a media upload before it starts processing?
+  - id: createUploadPartUrl
+    intent: Get a signed URL to upload a media part
+    question: How do I upload a large file in parts to a media upload?
+  - id: completeUpload
+    intent: Finish a multipart upload and start transcription
+    question: How do I finish uploading all parts of a media file and start transcription?
+  - id: resumeUpload
+    intent: Resume a media upload after adding credits
+    question: My media upload failed because I ran out of credits; can I add more and retry?
+  phrasing_ops: 6
   slug: mediacaption-api-uploads-api
 - baseURL: https://api.mediacaption.io/v1
   baseurl_source: declared
   description: Authenticated account endpoints.
   name: MediaCaption API User API
+  phrasing_intents:
+  - id: getUser
+    intent: Get my account and subscription
+    question: Which subscription plan am I on?
+  phrasing_ops: 1
   slug: mediacaption-api-user-api
 - baseURL: https://api.mediacaption.io/v1
   baseurl_source: declared
@@ -343,7 +401,7 @@ plans:
 - name: MediaCaption API Price Estimates
   plan_count: 0
   slug: mediacaption-api-price-estimates
-random_paper: 25
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: MediaCaption API Rate Limits
@@ -363,24 +421,24 @@ rules:
   slug: mediacaption-api-rules
 score:
   band: strong
-  composite: 61.6
+  composite: 58.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 58.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.58
+    uncapped: 58.81
   coverage:
     artifact_dirs: 39
     catalog_earned: 86.8
@@ -388,7 +446,7 @@ score:
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: -2.8
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
@@ -396,7 +454,7 @@ score:
     developer_ergonomics: 45.9
     discoverability: 60.7
     operational_transparency: 50.0
-  previous_composite: 61.0
+  previous_composite: 61.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -412,13 +470,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/mediacaption-api/mediacaption-api-2026-08-07T172332.png
 security:
 - kind: authentication

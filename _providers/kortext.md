@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 28.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: The institution-facing integration surface behind vle.kortext.com — 1EdTech LTI 1.1 launch and LTI 1.3 Deep Linking endpoints that place Kortext content and KeyLinks reading lists inside Blackboard, M
@@ -101,7 +105,7 @@ common:
   url: https://kortext.com/us/feed/
 - group: other
   href: https://artifacts.apis.io/kortext/capabilities/kortext-capability-edges.yml
-  title: ''
+  title: Kortext Business Capability Map
   type: CapabilityMap
   url: capabilities/kortext-capability-edges.yml
 - group: auth
@@ -291,7 +295,7 @@ plans:
 - name: Kortext Plans Pricing
   plan_count: 0
   slug: kortext-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Kortext Rate Limits
@@ -311,14 +315,14 @@ rules:
   slug: kortext-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.16
+      contribution: 1.04
       facet: regulatory
       mean: 18.4
-      score: 17.3
+      score: 25.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -328,7 +332,7 @@ score:
       weight: 0.1
     base: 45.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.0
+    uncapped: 46.2
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -336,7 +340,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 1.2
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
@@ -349,7 +353,7 @@ score:
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 45.3
+  previous_composite: 45.0
   provenance:
     conformance: first-party
     contracts:
@@ -364,9 +368,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

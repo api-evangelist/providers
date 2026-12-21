@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-12-12'
+  score: 36.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Kuickr API as documented publicly: 10 operations. Contract generated from the documentation by API Evangelist (2026-11-14); not the provider''s own document.'
@@ -156,7 +160,7 @@ overview: 'Kuickr is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Kuickr''s developer surface includes CLI, authentication, getting-started guide, engineering blog, and 12 more developer resources.'
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 61
@@ -172,20 +176,20 @@ rules:
   slug: kuickr-co-rules
 score:
   band: emerging
-  composite: 22.9
+  composite: 23.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     base: 22.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.89
+    uncapped: 23.24
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
@@ -205,7 +209,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 22.6
+  previous_composite: 22.9
   provenance:
     conformance: derived
     contracts:
@@ -219,9 +223,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

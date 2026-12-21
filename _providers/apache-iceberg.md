@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -78,7 +82,7 @@ apis:
   description: The OAuth2 API API from Apache Iceberg — 1 operation(s) for oauth2 api.
   name: Apache Iceberg OAuth2 API
   slug: apache-iceberg-oauth2-api-api
-artifact_total: 512
+artifact_total: 524
 collections:
 - collection_type: open
   name: Apache Iceberg REST Catalog Catalog API API
@@ -126,7 +130,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/apache/.github/blob/main/.github/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apache/iceberg-python/blob/main/LICENSE
 - group: agent
@@ -200,6 +204,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-iceberg-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://iceberg.apache.org/integrations/
 - group: commercial
   href: https://artifacts.apis.io/apache-iceberg/terms/apache-iceberg-terms-of-service.yml
   title: ''
@@ -719,6 +727,31 @@ finops:
   slug: apache-iceberg-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apache-iceberg.png
+integrations:
+- description: Full read/write support for Iceberg tables in Spark batch and streaming workloads.
+  name: Apache Spark
+- description: Streaming and batch integration with exactly-once write support.
+  name: Apache Flink
+- description: Read and write Iceberg tables from Hive queries using the Iceberg Hive integration.
+  name: Apache Hive
+- description: Query Iceberg tables from Trino with full partition pruning and predicate pushdown.
+  name: Trino
+- description: Use AWS Glue as the Iceberg catalog backend with full metadata management.
+  name: AWS Glue Catalog
+- description: Query Iceberg tables stored in S3 using Amazon Athena.
+  name: AWS Athena
+- description: Git-like catalog branching and versioning via Nessie catalog integration.
+  name: Project Nessie
+- description: Local analytics on Iceberg tables via the DuckDB Iceberg extension.
+  name: DuckDB
+- description: Query Iceberg tables from ClickHouse via the ClickHouse Iceberg integration.
+  name: ClickHouse
+- description: Access Iceberg tables managed in Snowflake's Polaris catalog.
+  name: Snowflake
+- description: Use BigQuery as a compute engine over Iceberg tables with BigLake Metastore.
+  name: Google BigQuery
+- description: Create and query Iceberg tables on Databricks using Unity Catalog.
+  name: Databricks
 json_schemas:
 - name: AddEncryptionKeyUpdate
   property_count: 2
@@ -1697,12 +1730,12 @@ overview: 'Apache Iceberg publishes 1 API contract, indexed on the [APIs.io](htt
   The Apache Iceberg catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache Iceberg''s developer surface includes authentication, documentation, engineering blog, YouTube channel, release notes, and 22 more developer resources.'
+  Apache Iceberg''s developer surface includes authentication, documentation, engineering blog, YouTube channel, release notes, and 23 more developer resources.'
 plans:
 - name: Apache Iceberg Plans Pricing
   plan_count: 3
   slug: apache-iceberg-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Apache Iceberg Rate Limits
@@ -1738,14 +1771,14 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 48.8
+  composite: 48.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 3.38
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 37.6
       weight: 0.15
     - against: base
       contribution: 3.31
@@ -1760,7 +1793,7 @@ score:
       weight: 0.1
     base: 41.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.75
+    uncapped: 48.95
   coverage:
     artifact_dirs: 25
     catalog_earned: 58.0
@@ -1768,7 +1801,7 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 21.3
     contract_governance: 27.3
@@ -1779,7 +1812,7 @@ score:
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 48.9
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     contracts:
@@ -1792,9 +1825,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

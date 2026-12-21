@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,20 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.7
-  scored_at: '2026-11-21'
+  score: 46.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 1
@@ -211,7 +218,7 @@ artifact_total: 46
 common:
 - group: other
   href: https://artifacts.apis.io/macaroonnetwork-com/capabilities/macaroonnetwork-com-capability-edges.yml
-  title: ''
+  title: Macaroon Network Business Capability Map
   type: CapabilityMap
   url: capabilities/macaroonnetwork-com-capability-edges.yml
 - group: other
@@ -239,23 +246,23 @@ common:
   type: Website
   url: https://macaroonnetwork.com/
 - group: docs
-  title: ''
+  title: Listing pages (per-capability contracts and integration steps)
   type: Documentation
   url: https://macaroonnetwork.com/listings
 - group: docs
-  title: ''
+  title: Swagger UI
   type: APIReference
   url: https://api.macaroonnetwork.com/docs
 - group: start
-  title: ''
+  title: Quick start (curl / Python / MCP, home page)
   type: GettingStarted
   url: https://macaroonnetwork.com/
 - group: auth
-  title: ''
+  title: auth.md (payment-not-authentication model)
   type: Authentication
   url: https://macaroonnetwork.com/auth.md
 - group: commercial
-  title: ''
+  title: Services catalogue with live USDC prices and PayPal subscriptions
   type: Pricing
   url: https://macaroonnetwork.com/services
 - group: commercial
@@ -271,7 +278,7 @@ common:
   type: Support
   url: mailto:hello@macaroonnetwork.com
 - group: build
-  title: ''
+  title: macaroonnetwork-mcp source (founder account, no organization)
   type: GitHub
   url: https://github.com/kevmoz/macaroonnetwork-mcp
 - group: other
@@ -296,7 +303,7 @@ common:
   url: well-known/macaroonnetwork-com-security.txt
 - group: other
   href: https://artifacts.apis.io/macaroonnetwork-com/well-known/macaroonnetwork-com-api-catalog.json
-  title: ''
+  title: RFC 9727 api-catalog linkset
   type: APICatalog
   url: well-known/macaroonnetwork-com-api-catalog.json
 - group: agent
@@ -306,7 +313,7 @@ common:
   url: llms/macaroonnetwork-com-llms.txt
 - group: agent
   href: https://artifacts.apis.io/macaroonnetwork-com/llms/macaroonnetwork-com-api-llms.txt
-  title: ''
+  title: llms.txt (API host)
   type: LLMsTxt
   url: llms/macaroonnetwork-com-api-llms.txt
 - group: auth
@@ -360,19 +367,19 @@ common:
   type: Packages
   url: packages/macaroonnetwork-com-packages.yml
 - group: auth
-  title: ''
+  title: security.txt (RFC 9116 security contact)
   type: Security
   url: https://macaroonnetwork.com/.well-known/security.txt
 - group: other
-  title: ''
+  title: Terms — AI-generated and automated output; Privacy — AI systems and automated processing
   type: AITransparency
   url: https://macaroonnetwork.com/terms
 - group: other
-  title: ''
+  title: Privacy policy — Your choices and rights
   type: DataSubjectRequest
   url: https://macaroonnetwork.com/privacy
 - group: other
-  title: ''
+  title: Privacy policy — Service providers and transfers
   type: Subprocessors
   url: https://macaroonnetwork.com/privacy
 - group: commercial
@@ -419,7 +426,7 @@ modified: '2026-09-19'
 name: Macaroon Network
 nav: Providers
 network: true
-overview: 'Macaroon Network publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, AI FOR SCIENCE API, AI MODEL DATA API, and 29 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
+overview: 'Macaroon Network publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including A2a API, AI FOR SCIENCE API, AI MODEL DATA API, and 29 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
 
 
   The Macaroon Network catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -433,7 +440,7 @@ plans:
 - name: Macaroon Network Price Estimates
   plan_count: 0
   slug: macaroonnetwork-com-price-estimates
-random_paper: 2
+random_paper: 30
 rate_limits:
 - limit_count: 3
   name: Macaroon Network Rate Limits
@@ -453,14 +460,14 @@ rules:
   slug: macaroonnetwork-com-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.47
+      contribution: 3.32
       facet: regulatory
       mean: 15.1
-      score: 38.2
+      score: 37.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -468,22 +475,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.31
+    base: 53.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.07
+    uncapped: 56.25
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 43.9
-    developer_ergonomics: 47.0
+    contract_quality: 50.1
+    developer_ergonomics: 45.9
     discoverability: 85.0
     operational_transparency: 42.9
   jurisdiction:
@@ -494,7 +501,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 55.1
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -510,9 +517,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.2
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 37.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -526,7 +533,7 @@ security:
 - kind: domain-security
   name: Macaroon Network Domain Security
   slug: macaroonnetwork-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Macaroon Network Vulnerability Disclosure
   slug: macaroonnetwork-com-vulnerability-disclosure

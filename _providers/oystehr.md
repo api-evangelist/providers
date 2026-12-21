@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 627
   human_in_the_loop: 4
@@ -1637,6 +1641,32 @@ apis:
   baseurl_source: declared
   description: An association between a patient and an organization / healthcare provider(s) during which time encounters may occur. The managing organization assumes a level of responsibility for the patient during
   name: Oystehr Episode Of Care API
+  phrasing_intents:
+  - id: getEpisodeOfCare
+    intent: Search episode of care resources
+    question: Which episode of care covers a patient's treatment on a given date?
+  - id: postEpisodeOfCare
+    intent: Start an episode of care
+    question: How do I start an episode of care for a patient?
+  - id: postEpisodeOfCareSearch
+    intent: Search episode of care resources with a POST body
+    question: Can I search episodes of care with a POST body and a date filter?
+  - id: getEpisodeOfCareByIdentifier
+    intent: Get an episode of care
+    question: What is the status of an episode of care?
+  - id: putEpisodeOfCareByIdentifier
+    intent: Replace an episode of care
+    question: How do I fully replace an episode of care resource?
+  - id: patchEpisodeOfCareByIdentifier
+    intent: Update an episode of care
+    question: How do I close or change an episode of care?
+  - id: deleteEpisodeOfCareByIdentifier
+    intent: Delete an episode of care
+    question: How do I delete an episode of care by identifier?
+  - id: getEpisodeOfCareByIdentifierHistory
+    intent: List an episode of care's version history
+    question: What versions has an episode of care been through?
+  phrasing_ops: 9
   slug: oystehr-episodeofcare-api
 - baseURL: https://erx-api.zapehr.com/v3
   baseurl_source: declared
@@ -1999,6 +2029,32 @@ apis:
   baseurl_source: declared
   description: Represents a defined collection of entities that may be discussed or acted upon collectively but which are not expected to act collectively, and are not formally or legally recognized; i.e. a collecti
   name: Oystehr Group API
+  phrasing_intents:
+  - id: getGroup
+    intent: Search animal groups
+    question: How do I find a group of animals by its owner?
+  - id: postGroup
+    intent: Create an animal group
+    question: How do I create a new group of animals?
+  - id: postGroupSearch
+    intent: Search groups with a POST body
+    question: Can I send a search body to find animal groups?
+  - id: getGroupByIdentifier
+    intent: Get an animal group
+    question: How do I read one animal group by its identifier?
+  - id: putGroupByIdentifier
+    intent: Replace an animal group
+    question: How do I overwrite an animal group's full definition?
+  - id: patchGroupByIdentifier
+    intent: Patch an animal group
+    question: How do I change just one field on an animal group?
+  - id: deleteGroupByIdentifier
+    intent: Delete an animal group
+    question: How do I delete an animal group?
+  - id: getGroupByIdentifierHistory
+    intent: List an animal group's history
+    question: How do I see the change history of an animal group?
+  phrasing_ops: 9
   slug: oystehr-group-api
 - baseURL: https://fhir-api.zapehr.com/r4b
   baseurl_source: declared
@@ -2959,11 +3015,63 @@ apis:
   baseurl_source: declared
   description: A curated namespace that issues unique symbols within that namespace for the identification of concepts, people, devices, etc. Represents a "System" used within the Identifier and Coding data types.
   name: Oystehr Naming System API
+  phrasing_intents:
+  - id: getNamingSystem
+    intent: Search naming systems
+    question: Which naming systems are used to identify patients or practitioners?
+  - id: postNamingSystem
+    intent: Create a naming system
+    question: How do I register a new namespace for identifiers?
+  - id: postNamingSystemSearch
+    intent: Search naming systems with a body
+    question: Can I search naming systems with a POST body?
+  - id: getNamingSystemByIdentifier
+    intent: Get a naming system
+    question: What is the status of a naming system?
+  - id: putNamingSystemByIdentifier
+    intent: Replace a naming system
+    question: How do I overwrite a naming system record?
+  - id: patchNamingSystemByIdentifier
+    intent: Patch a naming system
+    question: Can I change a naming system's status without replacing it?
+  - id: deleteNamingSystemByIdentifier
+    intent: Delete a naming system
+    question: How do I remove a naming system?
+  - id: getNamingSystemByIdentifierHistory
+    intent: List a naming system's history
+    question: What changes have been made to a naming system?
+  phrasing_ops: 9
   slug: oystehr-namingsystem-api
 - baseURL: https://fhir-api.zapehr.com/r4b
   baseurl_source: declared
   description: A request to supply a diet, formula feeding (enteral) or oral nutritional supplement to a patient/resident.
   name: Oystehr Nutrition Order API
+  phrasing_intents:
+  - id: getNutritionOrder
+    intent: Search nutrition orders
+    question: Which dietary orders have been placed for a patient?
+  - id: postNutritionOrder
+    intent: Place a nutrition order
+    question: How do I order a prescription diet or enteral feeding for a patient?
+  - id: postNutritionOrderSearch
+    intent: Search nutrition orders by filters
+    question: Which resident orders were placed on a certain date?
+  - id: getNutritionOrderByIdentifier
+    intent: Get a nutrition order by identifier
+    question: How do I look up one nutrition order by its identifier?
+  - id: putNutritionOrderByIdentifier
+    intent: Replace a nutrition order
+    question: Can I overwrite a whole nutrition order with a new one?
+  - id: patchNutritionOrderByIdentifier
+    intent: Patch an existing nutrition order
+    question: How do I change the status of a nutrition order that already exists?
+  - id: deleteNutritionOrderByIdentifier
+    intent: Delete a nutrition order
+    question: How do I delete a nutrition order?
+  - id: getNutritionOrderByIdentifierHistory
+    intent: List a nutrition order's history
+    question: What changes have been made to a nutrition order over time?
+  phrasing_ops: 9
   slug: oystehr-nutritionorder-api
 - baseURL: https://fhir-api.zapehr.com/r4b
   baseurl_source: declared
@@ -4701,7 +4809,7 @@ artifact_total: 171
 common:
 - group: other
   href: https://artifacts.apis.io/oystehr/capabilities/oystehr-capability-edges.yml
-  title: ''
+  title: Oystehr Business Capability Map
   type: CapabilityMap
   url: capabilities/oystehr-capability-edges.yml
 - group: design
@@ -4804,7 +4912,7 @@ overview: 'Oystehr publishes 8 API contracts, indexed on the [APIs.io](https://a
 
 
   Oystehr''s developer surface includes changelog, authentication, getting-started guide, documentation, and 10 more developer resources.'
-random_paper: 26
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -4820,14 +4928,14 @@ rules:
   slug: oystehr-rules
 score:
   band: thin
-  composite: 34.5
+  composite: 35.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.53
+      contribution: 0.6
       facet: regulatory
       mean: 12.1
-      score: 8.6
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -4835,9 +4943,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.75
+    base: 35.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.52
+    uncapped: 35.85
   coverage:
     artifact_dirs: 24
     catalog_earned: 55.8
@@ -4845,15 +4953,15 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 1.3
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 72.5
+    contract_quality: 73.3
     developer_ergonomics: 32.6
     discoverability: 66.1
     operational_transparency: 14.3
-  previous_composite: 34.4
+  previous_composite: 34.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4869,9 +4977,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

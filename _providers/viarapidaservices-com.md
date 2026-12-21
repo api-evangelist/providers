@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-12-12'
+  score: 4.9
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for Via Rapida Services AI assistant connector and related services.
@@ -125,23 +129,23 @@ overview: 'Via Rapida Services is listed with 1 API on the [APIs.io](https://api
 
 
   Via Rapida Services'' developer surface includes signup flow, engineering blog, and 9 more developer resources.'
-random_paper: 21
+random_paper: 17
 score:
   band: minimal
-  composite: 10.2
+  composite: 10.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.97
+      contribution: -1.7
       facet: regulatory
       mean: 16.6
-      score: 3.5
+      score: 5.3
       weight: 0.15
     base: 12.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.25
+    uncapped: 10.52
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -161,7 +165,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 9.9
+  previous_composite: 10.2
   provenance:
     mcp: derived
     skills: unknown
@@ -170,9 +174,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 3.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

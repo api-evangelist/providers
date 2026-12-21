@@ -4,6 +4,6 @@ layout: provider
 name: governance
 nav: Providers
 network: true
-random_paper: 0
+random_paper: 24
 slug: governance
 ---

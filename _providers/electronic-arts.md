@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Public-facing presence of Electronic Arts. Covers EA's corporate site, consumer game services, the EA app, EA Play subscription, and EA Help support surfaces. EA does not publish a developer API porta
@@ -89,27 +93,27 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/electronic-arts
 - group: company
-  title: ''
+  title: Electronic Arts Website
   type: Website
   url: https://www.ea.com
 - group: operate
-  title: ''
+  title: EA Help
   type: Support
   url: https://help.ea.com
 - group: other
-  title: ''
+  title: EA Play
   type: Subscription
   url: https://www.ea.com/ea-play
 - group: company
-  title: ''
+  title: EA Investor Relations
   type: InvestorRelations
   url: https://ir.ea.com
 - group: company
-  title: ''
+  title: EA Careers
   type: Careers
   url: https://www.ea.com/careers
 - group: build
-  title: ''
+  title: EA GitHub Organization
   type: GitHubOrganization
   url: https://github.com/electronicarts
 - group: company
@@ -162,27 +166,27 @@ common:
   type: LLMsTxt
   url: llms/electronic-arts-llms.txt
 - group: operate
-  title: ''
+  title: EA server status
   type: StatusPage
   url: https://help.ea.com/en/server-status/
 - group: operate
-  title: ''
+  title: EA Online Service Updates (service retirement policy)
   type: Deprecation
   url: https://www.ea.com/service-updates
 - group: auth
-  title: ''
+  title: EA vulnerability disclosure policy
   type: Security
   url: https://www.ea.com/security/disclosure
 - group: commercial
-  title: ''
+  title: EA User Agreement
   type: TermsOfService
   url: https://www.ea.com/legal/user-agreement
 - group: commercial
-  title: ''
+  title: EA Privacy and Cookie Policy
   type: PrivacyPolicy
   url: https://www.ea.com/legal/privacy-and-cookie-policy
 - group: commercial
-  title: ''
+  title: EA Play membership pricing (consumer; no API pricing published)
   type: Pricing
   url: https://www.ea.com/ea-play
 - group: commercial
@@ -245,7 +249,7 @@ press:
 - date: ''
   title: EA and Stability AI partner to empower artists, designers, ...
   url: https://www.ea.com/news/ea-partners-with-stability-ai
-random_paper: 11
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Electronic Arts Rate Limits
@@ -276,7 +280,7 @@ score:
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
@@ -284,7 +288,7 @@ score:
     developer_ergonomics: 20.9
     discoverability: 69.6
     operational_transparency: 35.7
-  previous_composite: 32.9
+  previous_composite: 32.8
   provenance:
     conformance: first-party
   regulatory:
@@ -293,8 +297,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

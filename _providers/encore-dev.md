@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -107,7 +111,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/encore-dev/capabilities/encore-dev-capability-edges.yml
-  title: ''
+  title: Encore Business Capability Map
   type: CapabilityMap
   url: capabilities/encore-dev-capability-edges.yml
 - group: company
@@ -134,19 +138,19 @@ common:
   type: DomainSecurity
   url: security/encore-dev-domain-security.yml
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/encoredev
 - group: build
-  title: ''
+  title: Encore Framework Repository
   type: SourceCode
   url: https://github.com/encoredev/encore
 - group: build
-  title: ''
+  title: Encore Examples Repository
   type: SourceCode
   url: https://github.com/encoredev/examples
 - group: build
-  title: ''
+  title: Encore Runtime API Contract
   type: SourceCode
   url: https://github.com/encoredev/encore.dev
 - group: docs
@@ -154,111 +158,111 @@ common:
   type: Documentation
   url: https://encore.dev/docs
 - group: docs
-  title: ''
+  title: Encore.ts Documentation
   type: Documentation
   url: https://encore.dev/docs/ts
 - group: docs
-  title: ''
+  title: Encore.go Documentation
   type: Documentation
   url: https://encore.dev/docs/go
 - group: start
-  title: ''
+  title: TypeScript Quick Start
   type: GettingStarted
   url: https://encore.dev/docs/ts/quick-start
 - group: start
-  title: ''
+  title: Go Quick Start
   type: GettingStarted
   url: https://encore.dev/docs/go/quick-start
 - group: start
-  title: ''
+  title: Encore Cloud Portal
   type: Portal
   url: https://encore.cloud
 - group: commercial
-  title: ''
+  title: Encore Cloud Pricing
   type: Pricing
   url: https://encore.cloud/pricing
 - group: company
-  title: ''
+  title: Encore Engineering Blog
   type: Blog
   url: https://encore.dev/blog
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://encore.dev/changelog
 - group: operate
-  title: ''
+  title: Encore Cloud Status
   type: StatusPage
   url: https://status.encore.cloud
 - group: operate
-  title: ''
+  title: Encore Discord Community
   type: Community
   url: https://encore.dev/discord
 - group: docs
-  title: ''
+  title: MCP Server
   type: Documentation
   url: https://encore.dev/docs/ts/cli/mcp
 - group: docs
-  title: ''
+  title: AI Integration Guide
   type: Documentation
   url: https://encore.dev/docs/ts/ai-integration
 - group: docs
-  title: ''
+  title: Distributed Tracing
   type: Documentation
   url: https://encore.dev/docs/ts/observability/tracing
 - group: docs
-  title: ''
+  title: Local Development Dashboard
   type: Documentation
   url: https://encore.dev/docs/ts/observability/dev-dash
 - group: docs
-  title: ''
+  title: Databases (PostgreSQL)
   type: Documentation
   url: https://encore.dev/docs/ts/primitives/databases
 - group: docs
-  title: ''
+  title: Pub/Sub
   type: Documentation
   url: https://encore.dev/docs/ts/primitives/pubsub
 - group: docs
-  title: ''
+  title: Cron Jobs
   type: Documentation
   url: https://encore.dev/docs/ts/primitives/cron-jobs
 - group: docs
-  title: ''
+  title: Object Storage
   type: Documentation
   url: https://encore.dev/docs/ts/primitives/object-storage
 - group: docs
-  title: ''
+  title: Secrets
   type: Documentation
   url: https://encore.dev/docs/ts/primitives/secrets
 - group: docs
-  title: ''
+  title: Authentication
   type: Documentation
   url: https://encore.dev/docs/ts/develop/auth
 - group: docs
-  title: ''
+  title: Middleware
   type: Documentation
   url: https://encore.dev/docs/ts/develop/middleware
 - group: docs
-  title: ''
+  title: Streaming APIs (WebSockets)
   type: Documentation
   url: https://encore.dev/docs/ts/develop/streaming-apis
 - group: build
-  title: ''
+  title: Encore CLI Reference
   type: SDKs
   url: https://encore.dev/docs/ts/cli/cli-reference
 - group: build
-  title: ''
+  title: Generated Client SDKs (TypeScript, Go, JavaScript)
   type: SDKs
   url: https://encore.dev/docs/ts/develop/client-generation
 - group: docs
-  title: ''
+  title: Auto-Generated API Documentation
   type: Documentation
   url: https://encore.dev/docs/ts/develop/api-docs
 - group: build
-  title: ''
+  title: Homebrew Tap
   type: SDKs
   url: https://github.com/encoredev/homebrew-tap
 - group: docs
-  title: ''
+  title: Use Cases
   type: Documentation
   url: https://encore.dev/use-cases
 - group: commercial
@@ -287,19 +291,19 @@ common:
   type: SpectralRules
   url: rules/encore-dev-rules.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/encoredev/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/encoredev/skills-v1
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/encoredev/skills-beta
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/encoredev/cursor-plugin
 created: '2026-05-24T00:00:00.000Z'
@@ -375,7 +379,7 @@ plans:
 - name: Encore Price Estimates
   plan_count: 0
   slug: encore-dev-price-estimates
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 9
   name: Encore Rate Limits
@@ -406,14 +410,14 @@ rules:
   slug: encore-dev-rules
 score:
   band: developing
-  composite: 52.5
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.43
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 24.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -421,9 +425,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.08
+    base: 52.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.49
+    uncapped: 52.9
   coverage:
     artifact_dirs: 25
     catalog_earned: 76.0
@@ -431,15 +435,15 @@ score:
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.4
   facets:
     access_clarity: 40.4
     contract_governance: 27.3
-    contract_quality: 61.5
+    contract_quality: 61.9
     developer_ergonomics: 60.9
     discoverability: 66.7
     operational_transparency: 50.0
-  previous_composite: 51.5
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     contracts:
@@ -453,9 +457,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

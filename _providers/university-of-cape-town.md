@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -81,47 +85,47 @@ common:
   type: Website
   url: https://www.uct.ac.za/
 - group: other
-  title: ''
+  title: DataFirst open microdata portal
   type: OpenData
   url: https://www.datafirst.uct.ac.za/
 - group: other
-  title: ''
+  title: OpenUCT institutional repository (DSpace 7.4)
   type: ResearchRepository
   url: https://open.uct.ac.za/
 - group: other
-  title: ''
+  title: ZivaHub open data repository (Figshare tenancy)
   type: ResearchRepository
   url: https://zivahub.uct.ac.za/
 - group: other
-  title: ''
+  title: UCT SAML 2.0 IdP metadata in SAFIRE
   type: IdentityFederation
   url: https://metadata.safire.ac.za/safire-prod-idp.xml
 - group: other
-  title: ''
+  title: UCT High Performance Computing
   type: ResearchComputing
   url: https://ucthpc.uct.ac.za/
 - group: other
-  title: ''
+  title: UCT eResearch
   type: ResearchComputing
   url: https://www.uct.ac.za/eresearch
 - group: build
-  title: ''
+  title: UCT Libraries (discovery layer is vendor-operated)
   type: LibraryCatalog
   url: https://lib.uct.ac.za/
 - group: other
-  title: ''
+  title: UCT Framework for Artificial Intelligence in Education
   type: AIPolicy
   url: https://cilt.uct.ac.za/artificial-intelligence
 - group: other
-  title: ''
+  title: UCT AI in Education Framework (library guide)
   type: AIPolicy
   url: https://libguides.lib.uct.ac.za/c.php?g=1440358&p=11020298
 - group: build
-  title: ''
+  title: UCT eResearch on GitHub
   type: GitHub
   url: https://github.com/uct-eresearch
 - group: build
-  title: ''
+  title: UCT Computational Biology on GitHub
   type: GitHub
   url: https://github.com/uct-cbio
 - group: company
@@ -129,11 +133,11 @@ common:
   type: LinkedIn
   url: https://za.linkedin.com/school/university-of-cape-town/
 - group: company
-  title: ''
+  title: UCT News
   type: Blog
   url: https://www.news.uct.ac.za/
 - group: operate
-  title: ''
+  title: UCT ICTS
   type: Support
   url: https://icts.uct.ac.za/
 - group: commercial
@@ -141,7 +145,7 @@ common:
   type: TermsOfService
   url: https://uct.ac.za/calendar/terms
 - group: commercial
-  title: ''
+  title: Protection of Personal Information Act (POPIA) at UCT
   type: PrivacyPolicy
   url: https://uct.ac.za/protection-personal-information-act-popia
 - group: other
@@ -205,7 +209,7 @@ common:
   url: json-ld/university-of-cape-town-context.jsonld
 - group: other
   href: https://artifacts.apis.io/university-of-cape-town/capabilities/university-of-cape-town-capability-edges.yml
-  title: ''
+  title: University of Cape Town Business Capability Map
   type: CapabilityMap
   url: capabilities/university-of-cape-town-capability-edges.yml
 - group: agent
@@ -315,7 +319,7 @@ plans:
 - name: University of Cape Town Plans Pricing
   plan_count: 2
   slug: university-of-cape-town-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: University of Cape Town Rate Limits
@@ -345,18 +349,18 @@ rules:
   slug: university-of-cape-town-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 33.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.85
+      contribution: -0.28
       facet: regulatory
       mean: 18.4
-      score: 12.7
+      score: 16.5
       weight: 0.15
-    base: 33.96
+    base: 34.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.1
+    uncapped: 33.95
   coverage:
     artifact_dirs: 27
     catalog_earned: 52.3
@@ -364,11 +368,11 @@ score:
     catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.8
   facets:
     access_clarity: 34.0
     contract_governance: 9.8
-    contract_quality: 59.5
+    contract_quality: 60.6
     developer_ergonomics: 16.3
     discoverability: 66.1
     operational_transparency: 9.5
@@ -379,7 +383,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 33.2
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -393,9 +397,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

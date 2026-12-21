@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'Self-hosted HTTP API of Parallax, the Apache-2.0 runtime security engine Scalarr publishes for AI agents. Two endpoints: POST /evaluate takes a lifecycle event (message.before, tool.before, tool.after'
@@ -59,7 +63,7 @@ asyncapis:
   slug: scalarr-parallax-webhooks
 common:
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/agent-defense/parallax/blob/main/LICENSE
 - group: company
@@ -250,25 +254,25 @@ plans:
 - name: Scalarr Price Estimates
   plan_count: 0
   slug: scalarr-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Scalarr Rate Limits
   slug: scalarr-rate-limits
 score:
   band: developing
-  composite: 51.7
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 2.06
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 28.8
       weight: 0.15
     base: 49.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.68
+    uncapped: 51.77
   coverage:
     artifact_dirs: 27
     catalog_earned: 52.0
@@ -276,7 +280,7 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.1
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
@@ -284,7 +288,7 @@ score:
     developer_ergonomics: 55.8
     discoverability: 73.2
     operational_transparency: 40.5
-  previous_composite: 51.5
+  previous_composite: 51.7
   provenance:
     conformance: first-party
   regulatory:
@@ -292,9 +296,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

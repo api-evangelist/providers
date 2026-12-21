@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
@@ -296,155 +300,159 @@ common:
   type: Authentication
   url: authentication/snaplogic-authentication.yml
 - group: docs
-  title: ''
+  title: Documentation
   type: Documentation
   url: https://docs-snaplogic.atlassian.net/wiki/spaces/SD/overview
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/snaplogic/
 - group: company
-  title: ''
+  title: iPaaS Solution for the Enterprise | SnapLogic
   type: Website
   url: https://www.snaplogic.com/
+- group: build
+  title: SnapLogic Snaps | Pre-built Intelligent Connectors
+  type: Integrations
+  url: https://www.snaplogic.com/products/snaps
 - group: start
-  title: ''
+  title: Request a Customized Demo of SnapLogic
   type: RequestDemo
   url: https://www.snaplogic.com/request-demo
 - group: company
-  title: ''
+  title: Partner Ecosystem | SnapLogic
   type: Partners
   url: https://www.snaplogic.com/partners
 - group: other
-  title: ''
+  title: SnapLogic Customer Success Stories and Case Studies
   type: Customers
   url: https://www.snaplogic.com/customers
 - group: company
-  title: ''
+  title: The Generative Integration Blog by SnapLogic
   type: Blog
   url: https://www.snaplogic.com/blog
 - group: other
-  title: ''
+  title: SnapLogic Resource Library
   type: eBooks
   url: https://www.snaplogic.com/resources?_resource_type=ebook
 - group: other
-  title: ''
+  title: Evolving the Enterprise Podcast | Hosted by SnapLogic
   type: Podcast
   url: https://www.snaplogic.com/resources/podcasts
 - group: learn
-  title: ''
+  title: SnapLogic Upcoming Events & Webinars
   type: Webinars
   url: https://www.snaplogic.com/resources/events
 - group: learn
-  title: ''
+  title: SnapLogic 101 Training Workshops | SnapLogic
   type: Training
   url: https://www.snaplogic.com/resources/events/customer-workshops
 - group: start
-  title: ''
+  title: SnapLogic User Login
   type: Login
   url: https://cdn.elastic.snaplogic.com/sl/login.html?referrer=https://www.snaplogic.com/
 - group: start
-  title: ''
+  title: Request a Customized Demo of SnapLogic
   type: RequestDemo
   url: https://www.snaplogic.com/request-demo
 - group: commercial
-  title: ''
+  title: SnapLogic Pricing Model for iPaaS, ETL, AI Agents
   type: Pricing
   url: https://www.snaplogic.com/pricing
 - group: auth
-  title: ''
+  title: Security Standards | SnapLogic
   type: Security
   url: https://www.snaplogic.com/security-standards
 - group: other
-  title: ''
+  title: SnapLogic Glossary
   type: Glossary
   url: https://www.snaplogic.com/glossary
 - group: operate
-  title: ''
+  title: Get Help with the SnapLogic Platform for Generative Integration
   type: Support
   url: https://www.snaplogic.com/getting-help
 - group: commercial
-  title: ''
+  title: Privacy and Cookie Policy | SnapLogic
   type: PrivacyPolicy
   url: https://www.snaplogic.com/privacy-policy
 - group: commercial
-  title: ''
+  title: Terms of Use | SnapLogic
   type: TermsOfService
   url: https://www.snaplogic.com/terms-of-use
 - group: docs
-  title: ''
+  title: SnapLogic Public APIs Documentation
   type: Documentation
   url: https://docs.snaplogic.com/public-apis/public-apis-about.html
 - group: docs
-  title: ''
+  title: SnapLogic Documentation Portal
   type: Documentation
   url: https://docs.snaplogic.com/
 - group: operate
-  title: ''
+  title: SnapLogic Community
   type: Forums
   url: https://community.snaplogic.com
 - group: start
-  title: ''
+  title: SnapLogic Getting Started
   type: GettingStarted
   url: https://community.snaplogic.com/t5/getting-started/bd-p/getting_started
 - group: operate
-  title: ''
+  title: SnapLogic Release Notes
   type: ChangeLog
   url: https://docs.snaplogic.com/introduction/release-process.html
 - group: learn
-  title: ''
+  title: SnapLogic Academy
   type: Training
   url: https://learn.snaplogic.com/
 - group: auth
-  title: ''
+  title: SnapLogic Certification
   type: Certification
   url: https://www.snaplogic.com/resources/snaplogic-academy
 - group: docs
-  title: ''
+  title: SnapLogic Developer Documentation
   type: Documentation
   url: https://developer.snaplogic.com/
 - group: build
-  title: ''
+  title: SnapLogic GitHub Organization
   type: GitHubOrganization
   url: https://github.com/SnapLogic
 - group: company
-  title: ''
+  title: About SnapLogic
   type: About
   url: https://www.snaplogic.com/company
 - group: company
-  title: ''
+  title: SnapLogic Careers
   type: Careers
   url: https://www.snaplogic.com/company/careers
 - group: company
-  title: ''
+  title: SnapLogic Newsroom
   type: News
   url: https://www.snaplogic.com/company/newsroom
 - group: operate
-  title: ''
+  title: SnapLogic Press Releases
   type: PressReleases
   url: https://www.snaplogic.com/company/newsroom/press-releases
 - group: operate
-  title: ''
+  title: Contact SnapLogic
   type: Contact
   url: https://www.snaplogic.com/contact-us
 - group: other
-  title: ''
+  title: SnapLogic on X
   type: X
   url: https://x.com/SnapLogic
 - group: other
-  title: ''
+  title: SnapLogic API Management
   type: APIManagement
   url: https://www.snaplogic.com/products/api-management-development
 - group: docs
-  title: ''
+  title: SnapLogic Pipeline APIs in Swagger
   type: Documentation
   url: https://docs.snaplogic.com/manager/view-pipeline-apis.html
 - group: docs
-  title: ''
+  title: SnapLogic Git Integration
   type: Documentation
   url: https://docs.snaplogic.com/cicd/git-integration/git-integration-about.html
 - group: docs
-  title: ''
+  title: SnapLogic API Metrics
   type: Documentation
   url: https://docs.snaplogic.com/monitor/observe-api-metrics.html
 - group: commercial
@@ -550,12 +558,12 @@ overview: 'SnapLogic publishes 1 API contract, indexed on the [APIs.io](https://
   The SnapLogic catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SnapLogic''s developer surface includes authentication, documentation, engineering blog, training material, pricing, support, getting-started guide, and 62 more developer resources.'
+  SnapLogic''s developer surface includes authentication, documentation, engineering blog, training material, pricing, support, getting-started guide, and 63 more developer resources.'
 plans:
 - name: SnapLogic Plans Pricing
   plan_count: 3
   slug: snaplogic-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: SnapLogic Rate Limits
@@ -586,14 +594,14 @@ rules:
   slug: snaplogic-rules
 score:
   band: strong
-  composite: 63.7
+  composite: 63.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 1.92
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 27.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -603,7 +611,7 @@ score:
       weight: 0.1
     base: 62.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.68
+    uncapped: 63.77
   coverage:
     artifact_dirs: 43
     catalog_earned: 75.0
@@ -611,7 +619,7 @@ score:
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 74.5
     contract_governance: 45.5
@@ -624,7 +632,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.0
+  previous_composite: 63.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -644,9 +652,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

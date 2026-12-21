@@ -21,7 +21,7 @@ modified: '2026-12-06'
 name: Threshold Ventures
 nav: Providers
 network: true
-random_paper: 6
+random_paper: 30
 slug: threshold-ventures
 tags:
 - Venture Capital

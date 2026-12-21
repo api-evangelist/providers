@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public GraphQL API for programmatically querying Font Awesome releases, searching icons and their metadata (family-styles, unicode, aliases, SVG path data), and — with an access token — reading accoun
@@ -214,7 +218,7 @@ common:
   type: DataLicense
   url: data-license/font-awesome-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/fortawesome/fontawesome-agent-tools
 created: '2026-07-17'
@@ -244,7 +248,7 @@ plans:
 - name: Font Awesome Price Estimates
   plan_count: 0
   slug: font-awesome-price-estimates
-random_paper: 5
+random_paper: 37
 scopes:
 - name: Font Awesome Scopes
   scope_count: 8
@@ -252,18 +256,18 @@ scopes:
   summary_line: 8 scopes
 score:
   band: strong
-  composite: 55.1
+  composite: 55.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 1.61
       facet: regulatory
       mean: 18.4
-      score: 28.4
+      score: 29.1
       weight: 0.15
     base: 53.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.11
+    uncapped: 55.21
   coverage:
     artifact_dirs: 30
     catalog_earned: 52.0
@@ -279,7 +283,7 @@ score:
     developer_ergonomics: 79.1
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 55.0
+  previous_composite: 55.1
   provenance:
     conformance: derived
     mcp: derived
@@ -289,9 +293,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -306,7 +310,7 @@ security:
 - kind: domain-security
   name: Font Awesome Domain Security
   slug: font-awesome-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
 - name: add-icon

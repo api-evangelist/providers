@@ -12,7 +12,7 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Google
   type: ParentCompany
   url: https://apis.io/providers/google/
 created: '2026-07-17'
@@ -24,7 +24,7 @@ name: Joyride
 nav: Providers
 network: true
 overview: Joyride is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Audio, Mobile, and Automotive.
-random_paper: 2
+random_paper: 38
 slug: joyride
 tags:
 - Company

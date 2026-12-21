@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -95,7 +99,7 @@ common:
   url: https://www.loopreturns.com/blog/
 - group: other
   href: https://artifacts.apis.io/wonderment/capabilities/wonderment-capability-edges.yml
-  title: ''
+  title: Wonderment Business Capability Map
   type: CapabilityMap
   url: capabilities/wonderment-capability-edges.yml
 - group: other
@@ -185,7 +189,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/wonderment/arazzo/wonderment-report-export.yml
-  title: ''
+  title: Export and download a shipment report
   type: Arazzo
   url: arazzo/wonderment-report-export.yml
 - group: auth
@@ -212,7 +216,7 @@ overview: 'Wonderment publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   Wonderment''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, and 17 more developer resources.'
-random_paper: 27
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -228,18 +232,18 @@ rules:
   slug: wonderment-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 32.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     base: 33.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.8
+    uncapped: 32.88
   coverage:
     artifact_dirs: 25
     catalog_earned: 41.5
@@ -247,7 +251,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.1
   facets:
     access_clarity: 10.6
     contract_governance: 18.2
@@ -255,7 +259,7 @@ score:
     developer_ergonomics: 32.0
     discoverability: 73.2
     operational_transparency: 7.1
-  previous_composite: 36.3
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -271,9 +275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

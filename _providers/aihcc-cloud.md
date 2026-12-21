@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 18.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: API documentation available at https://aihcc.cloud/docs
@@ -225,7 +229,7 @@ plans:
 - name: AIHCC Plans Pricing
   plan_count: 6
   slug: aihcc-cloud-plans-pricing
-random_paper: 20
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -241,18 +245,18 @@ rules:
   slug: aihcc-cloud-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 34.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.36
+      contribution: -0.46
       facet: regulatory
       mean: 15.1
-      score: 12.7
+      score: 12.0
       weight: 0.15
     base: 35.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.04
+    uncapped: 34.94
   coverage:
     artifact_dirs: 25
     catalog_earned: 67.8
@@ -268,7 +272,7 @@ score:
     developer_ergonomics: 9.3
     discoverability: 65.0
     operational_transparency: 14.3
-  previous_composite: 35.1
+  previous_composite: 35.0
   provenance:
     conformance: derived
     contracts:
@@ -282,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

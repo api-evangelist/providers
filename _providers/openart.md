@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'OpenArt''s remote Model Context Protocol server, letting AI agents generate and edit images and video, discover models, manage the library and projects, and check account credits — authorized with the '
@@ -157,11 +161,11 @@ common:
   type: DataLicense
   url: data-license/openart-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/openart-ai/skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://openart.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
@@ -180,7 +184,7 @@ overview: 'Openart is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Openart''s developer surface includes authentication, documentation, support, engineering blog, pricing, signup flow, and 18 more developer resources.'
-random_paper: 5
+random_paper: 1
 scopes:
 - name: Openart Scopes
   scope_count: 1
@@ -188,18 +192,18 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: emerging
-  composite: 17.0
+  composite: 17.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.18
+      contribution: 0.35
       facet: regulatory
       mean: 17.9
-      score: 19.1
+      score: 20.2
       weight: 0.15
     base: 16.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.05
+    uncapped: 17.21
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -207,7 +211,7 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.9
+  delta: 0.2
   facets:
     access_clarity: 14.9
     contract_governance: 18.2
@@ -215,7 +219,7 @@ score:
     developer_ergonomics: 17.9
     discoverability: 75.0
     operational_transparency: 4.8
-  previous_composite: 29.9
+  previous_composite: 17.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -224,10 +228,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -241,7 +245,7 @@ security:
 - kind: domain-security
   name: Openart Domain Security
   slug: openart-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: openart
 tags:
 - Company

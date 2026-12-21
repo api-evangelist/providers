@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'Inbound REST endpoints into the Nextworld Platform. Every table and logic block created in the platform automatically exposes a set of endpoints for fetching, inserting, updating and deleting records '
@@ -249,7 +253,7 @@ plans:
 - name: Nextworld Plans Pricing
   plan_count: 2
   slug: nextworld-plans-pricing
-random_paper: 19
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: Nextworld Rate Limits
@@ -261,18 +265,18 @@ scopes:
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 52.0
+  composite: 52.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 2.59
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 32.4
       weight: 0.15
     base: 49.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.96
+    uncapped: 52.19
   coverage:
     artifact_dirs: 27
     catalog_earned: 48.0
@@ -280,7 +284,7 @@ score:
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
@@ -288,7 +292,7 @@ score:
     developer_ergonomics: 62.8
     discoverability: 75.0
     operational_transparency: 14.3
-  previous_composite: 52.3
+  previous_composite: 52.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -297,9 +301,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

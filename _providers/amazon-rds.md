@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-12-12'
+  score: 34.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 167
   human_in_the_loop: 11
@@ -763,7 +767,7 @@ common:
   url: finops/amazon-rds-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-rds/capabilities/amazon-rds-capability-edges.yml
-  title: ''
+  title: Amazon RDS Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-rds-capability-edges.yml
 - group: company
@@ -801,82 +805,82 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-rds/overview
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-add-aurora-replica-instance-workflow.yml
-  title: ''
+  title: Amazon RDS Add an Aurora Replica Instance
   type: Arazzo
   url: arazzo/amazon-rds-add-aurora-replica-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-clean-up-snapshot-workflow.yml
-  title: ''
+  title: Amazon RDS Clean Up a DB Snapshot
   type: Arazzo
   url: arazzo/amazon-rds-clean-up-snapshot-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-clone-instance-from-snapshot-restore-workflow.yml
-  title: ''
+  title: Amazon RDS Snapshot and Rebuild a DB Instance
   type: Arazzo
   url: arazzo/amazon-rds-clone-instance-from-snapshot-restore-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-convert-to-multi-az-workflow.yml
-  title: ''
+  title: Amazon RDS Convert Instance to Multi-AZ
   type: Arazzo
   url: arazzo/amazon-rds-convert-to-multi-az-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-delete-aurora-cluster-workflow.yml
-  title: ''
+  title: Amazon RDS Delete an Aurora DB Cluster
   type: Arazzo
   url: arazzo/amazon-rds-delete-aurora-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-enable-backup-retention-workflow.yml
-  title: ''
+  title: Amazon RDS Enable Backup Retention
   type: Arazzo
   url: arazzo/amazon-rds-enable-backup-retention-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-modify-instance-class-workflow.yml
-  title: ''
+  title: Amazon RDS Modify a DB Instance Class
   type: Arazzo
   url: arazzo/amazon-rds-modify-instance-class-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-provision-aurora-cluster-workflow.yml
-  title: ''
+  title: Amazon RDS Provision an Aurora DB Cluster
   type: Arazzo
   url: arazzo/amazon-rds-provision-aurora-cluster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-provision-db-instance-workflow.yml
-  title: ''
+  title: Amazon RDS Provision a DB Instance
   type: Arazzo
   url: arazzo/amazon-rds-provision-db-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-reboot-instance-workflow.yml
-  title: ''
+  title: Amazon RDS Reboot a DB Instance
   type: Arazzo
   url: arazzo/amazon-rds-reboot-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-rotate-master-password-workflow.yml
-  title: ''
+  title: Amazon RDS Rotate Master Password
   type: Arazzo
   url: arazzo/amazon-rds-rotate-master-password-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-scale-instance-storage-workflow.yml
-  title: ''
+  title: Amazon RDS Scale DB Instance Storage
   type: Arazzo
   url: arazzo/amazon-rds-scale-instance-storage-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-snapshot-db-instance-workflow.yml
-  title: ''
+  title: Amazon RDS Snapshot a DB Instance
   type: Arazzo
   url: arazzo/amazon-rds-snapshot-db-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-snapshot-then-delete-instance-workflow.yml
-  title: ''
+  title: Amazon RDS Snapshot Then Delete a DB Instance
   type: Arazzo
   url: arazzo/amazon-rds-snapshot-then-delete-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-upgrade-engine-version-workflow.yml
-  title: ''
+  title: Amazon RDS Upgrade DB Engine Version
   type: Arazzo
   url: arazzo/amazon-rds-upgrade-engine-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rds/arazzo/amazon-rds-verify-engine-then-provision-workflow.yml
-  title: ''
+  title: Amazon RDS Verify Engine Support Then Provision
   type: Arazzo
   url: arazzo/amazon-rds-verify-engine-then-provision-workflow.yml
 - group: start
@@ -1141,6 +1145,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-rds-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-rds/terms/amazon-rds-terms-of-service.yml
   title: ''
@@ -1685,12 +1693,12 @@ overview: 'Amazon RDS is listed with 27 APIs on the [APIs.io](https://apis.io/) 
   The Amazon RDS catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon RDS''s developer surface includes sandbox, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 100 more developer resources.'
+  Amazon RDS''s developer surface includes sandbox, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 101 more developer resources.'
 plans:
 - name: Amazon RDS Plans Pricing
   plan_count: 3
   slug: amazon-rds-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Amazon RDS Rate Limits
@@ -1733,14 +1741,14 @@ rules:
   slug: amazon-rds-spectral-rules
 score:
   band: exemplar
-  composite: 77.0
+  composite: 77.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1750,7 +1758,7 @@ score:
       weight: 0.1
     base: 74.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.04
+    uncapped: 77.09
   coverage:
     artifact_dirs: 44
     catalog_earned: 87.0
@@ -1771,7 +1779,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.9
+  previous_composite: 77.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1786,9 +1794,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

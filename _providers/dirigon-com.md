@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Dirigon API as documented publicly: 9 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
@@ -57,7 +61,7 @@ artifact_total: 10
 common:
 - group: other
   href: https://artifacts.apis.io/dirigon-com/capabilities/dirigon-com-capability-edges.yml
-  title: ''
+  title: Dirigon Business Capability Map
   type: CapabilityMap
   url: capabilities/dirigon-com-capability-edges.yml
 - group: commercial
@@ -201,7 +205,7 @@ plans:
 - name: Dirigon Plans Pricing
   plan_count: 5
   slug: dirigon-com-plans-pricing
-random_paper: 20
+random_paper: 32
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -217,18 +221,18 @@ rules:
   slug: dirigon-com-rules
 score:
   band: thin
-  composite: 34.5
+  composite: 34.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.36
       facet: regulatory
       mean: 20.6
-      score: 23.1
+      score: 23.0
       weight: 0.15
     base: 34.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.46
+    uncapped: 34.44
   coverage:
     artifact_dirs: 19
     catalog_earned: 66.8
@@ -250,7 +254,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.6
+  previous_composite: 34.5
   provenance:
     conformance: derived
     contracts:
@@ -264,9 +268,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

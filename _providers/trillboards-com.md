@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.0
-  scored_at: '2026-12-12'
+  score: 61.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 102
   human_in_the_loop: 3
@@ -322,7 +326,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/trillboards-com/capabilities/trillboards-com-capability-edges.yml
-  title: ''
+  title: Trillboards Business Capability Map
   type: CapabilityMap
   url: capabilities/trillboards-com-capability-edges.yml
 - group: agent
@@ -521,7 +525,7 @@ plans:
 - name: Trillboards Plans Pricing
   plan_count: 7
   slug: trillboards-com-plans-pricing
-random_paper: 10
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -537,14 +541,14 @@ rules:
   slug: trillboards-com-rules
 score:
   band: strong
-  composite: 56.1
+  composite: 56.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.21
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 29.8
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -552,21 +556,21 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 53.38
+    base: 53.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.08
+    uncapped: 56.01
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: -0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 63.2
+    contract_quality: 63.3
     developer_ergonomics: 57.6
     discoverability: 91.7
     operational_transparency: 31.0
@@ -576,7 +580,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 57.8
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -592,9 +596,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -607,7 +611,7 @@ security:
 - kind: domain-security
   name: Trillboards Domain Security
   slug: trillboards-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Trillboards Vulnerability Disclosure
   slug: trillboards-com-vulnerability-disclosure

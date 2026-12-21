@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-12-12'
+  score: 35.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -150,7 +154,7 @@ common:
   url: https://www.postman.com/kinlaneapi/robin-ai/overview
 - group: other
   href: https://artifacts.apis.io/robin-ai/capabilities/robin-ai-capability-edges.yml
-  title: ''
+  title: Robin AI Business Capability Map
   type: CapabilityMap
   url: capabilities/robin-ai-capability-edges.yml
 - group: agent
@@ -178,35 +182,35 @@ common:
   type: Website
   url: https://robinai.com
 - group: start
-  title: ''
+  title: Robin API Portal
   type: Portal
   url: https://robinai.com/robin-api
 - group: docs
-  title: ''
+  title: Robin Legal Intelligence Platform API Documentation
   type: Documentation
   url: https://robinai.com/robin-api
 - group: docs
-  title: ''
+  title: Introducing Robin's Tables API
   type: Documentation
   url: https://robinai.com/news-and-resources/blog/introducing-robins-tables-api-unlock-structured-data-from-legal-documents
 - group: docs
-  title: ''
+  title: Legal Intelligence Platform Overview
   type: Documentation
   url: https://robinai.com/news-and-resources/robin-university/legal-intelligence-platform-an-ai-powered-hub-for-all-your-legal-data
 - group: docs
-  title: ''
+  title: How to Streamline Contract Review with Robin AI
   type: Documentation
   url: https://robinai.com/news-and-resources/robin-university/how-to-streamline-your-contract-review-with-robin-ai
 - group: docs
-  title: ''
+  title: Legal AI Buyer's Guide
   type: Documentation
   url: https://robinai.com/news-and-resources/guides-reports/legal-ai-buyers-guide
 - group: start
-  title: ''
+  title: Robin AI Web App
   type: Signup
   url: https://app.robinai.com
 - group: start
-  title: ''
+  title: Request a Demo
   type: Signup
   url: https://robinai.com/demo
 - group: commercial
@@ -276,13 +280,17 @@ common:
   type: GitHubOrganization
   url: https://github.com/ai-robin
 - group: other
-  title: ''
+  title: AWS Marketplace
   type: Marketplace
   url: https://aws.amazon.com/marketplace/reviews/reviews-list/prodview-zvgmcfv4tqtma
 - group: other
-  title: ''
+  title: Microsoft AppSource (Word Add-In)
   type: Marketplace
   url: https://marketplace.microsoft.com/en-in/product/office/WA200006060
+- group: build
+  title: Microsoft Word Add-In
+  type: Integrations
+  url: https://robinai.com/robin-api
 - group: other
   title: ''
   type: Customers
@@ -384,12 +392,12 @@ overview: 'Robin AI publishes 1 API contract, indexed on the [APIs.io](https://a
   The Robin AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Robin AI''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, support, and 36 more developer resources.'
+  Robin AI''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, support, and 37 more developer resources.'
 plans:
 - name: Robin AI Plans Pricing
   plan_count: 4
   slug: robin-ai-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Robin AI Rate Limits
@@ -420,14 +428,14 @@ rules:
   slug: robin-ai-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.12
+      contribution: 0.19
       facet: regulatory
       mean: 15.1
-      score: 15.9
+      score: 16.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -435,21 +443,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.81
+    base: 42.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.22
+    uncapped: 42.47
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: 0.3
   facets:
     access_clarity: 39.4
     contract_governance: 31.8
-    contract_quality: 62.7
+    contract_quality: 63.4
     developer_ergonomics: 40.1
     discoverability: 67.9
     operational_transparency: 4.8
@@ -461,7 +469,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 38.6
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -470,16 +478,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 5
-    mcp: derived
+    mcp: unknown
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

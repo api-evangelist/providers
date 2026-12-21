@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,55 +11,118 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: na
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-12-12'
-api_count: 2
+  score: 50.2
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 13
+  human_in_the_loop: 0
+  name: LotsDirectory Agentic Access
+  operation_count: 29
+  slug: lots-directory-agentic-access
+  summary_line: 29 operations · 13 acting
+api_count: 1
 apis:
-- description: REST API for LOTS applications as documented in the developer portal.
-  name: Lots Directory API
-  slug: lots-directory-api-2
 - baseURL: https://api.lots.directory
   baseurl_source: declared
-  description: The Lotsdirectory API from LotsDirectory — 27 operation(s) for lotsdirectory.
-  name: LotsDirectory Lotsdirectory API
-  slug: lots-directory-lotsdirectory-api
-artifact_total: 15
+  description: 'Public listings, categories, collections, makers and search, plus authenticated maker tools for submitting and editing listings, images, analytics, questions and notifications. Every endpoint is also '
+  name: LotsDirectory API
+  slug: lots-directory-api
+- description: Remote MCP server (Streamable HTTP) exposing the LotsDirectory API capabilities as tools; OAuth 2.1 with PKCE and dynamic client registration, or an API key as bearer token.
+  name: LotsDirectory MCP Server
+  slug: lots-directory-mcp
+artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/lots-directory/agentic-access/lots-directory-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/lots-directory-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/lots-directory/rate-limits/lots-directory-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/lots-directory-rate-limits.yml
+- group: build
+  href: https://artifacts.apis.io/lots-directory/cli/lots-directory-cli.yml
+  title: ''
+  type: CLI
+  url: cli/lots-directory-cli.yml
+- group: design
+  href: https://artifacts.apis.io/lots-directory/errors/lots-directory-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lots-directory-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/lots-directory/errors/lots-directory-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lots-directory-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/lots-directory/llms/lots-directory-site-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lots-directory-site-llms.txt
+- group: build
+  href: https://artifacts.apis.io/lots-directory/integrations/lots-directory-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lots-directory-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/lots-directory/packages/lots-directory-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/lots-directory-packages.yml
+- group: build
+  href: https://artifacts.apis.io/lots-directory/packages/lots-directory-packages.yml
+  title: ''
+  type: Packages
+  url: packages/lots-directory-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/lots-directory/scopes/lots-directory-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/lots-directory-scopes.yml
 - group: operate
   href: https://artifacts.apis.io/lots-directory/changelog/lots-directory-changelog.yml
   title: ''
@@ -178,19 +241,24 @@ common:
   title: ''
   type: Website
   url: https://lots.directory/
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: 401
-    url: https://api.lots.directory/mcp
-  - status: 401
-    url: https://api.lotstech.com/mcp
-  - status: 200
-    url: https://lots.directory/
-  reason: partner-login
-  state: gated
+- group: operate
+  title: ''
+  type: HelpCenter
+  url: https://lots.directory/help
+- group: agent
+  title: ''
+  type: AgentSkill
+  url: https://lots.directory/skill.md
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://lots.directory/llms.txt
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api.lots.directory/openapi.json
 created: '2026-11-17'
-description: LotsDirectory is a platform that aggregates weekly product launches and new products, providing a searchable launch board powered by AI. It helps creators submit their launches, get discovered across 186 verified directories, and offers tools for SEO and visibility. The service aims to centralize product announcements, making it easier for audiences to find emerging tools and services in one place.
+description: 'LotsDirectory (lots.directory), run by LotsTech, is a listing-first product launch directory: a searchable, AI-assisted weekly launch board where makers submit products, track listing analytics, answer questions and get distributed to partner launch directories. It publishes an OpenAPI 3.1 REST API at api.lots.directory and the same capabilities as a remote Model Context Protocol server (Streamable HTTP, OAuth 2.1 with PKCE and dynamic client registration) listed in the official MCP Registry, plus agent-ready Markdown docs, llms.txt and an agent skill.'
 image: https://lots.directory/og-image.png
 json_schemas:
 - name: GetApiV1LotsdirectoryListingsIdAnalyticsResponse
@@ -212,54 +280,63 @@ json_schemas:
   property_count: 1
   slug: lots-directory-post-api-v1-lotsdirectory-images-uploads-request
 jsonld:
-- class_count: 25
+- class_count: 1
   name: Lots Directory Context
-  property_count: 33
+  property_count: 2
   slug: lots-directory-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at api.lots.directory.
-  name: LotsDirectory MCP Server
-  slug: lots-directory-mcp-yml
-modified: '2026-11-17'
+- description: Remote MCP server at api.lots.directory requiring OAuth; 29 tools listed.
+  name: LotsDirectory MCP server
+  slug: lotsdirectory-mcp-server
+modified: '2026-12-18'
 name: LotsDirectory
 nav: Providers
 network: true
-overview: 'LotsDirectory is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Lotsdirectory API, and 1 more. Tagged areas include Directories, Product Launch, SEO, Software-as-a-Service, and Launches.
+overview: 'LotsDirectory publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Directories, Product Launch, SEO, Software-as-a-Service, and Launches.
 
 
   The LotsDirectory catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LotsDirectory''s developer surface includes changelog, authentication, support, pricing, documentation, and 20 more developer resources.'
+  LotsDirectory''s developer surface includes CLI, changelog, authentication, support, pricing, documentation, API reference, and 32 more developer resources.'
 plans:
 - name: LotsDirectory Plans Pricing
   plan_count: 1
   slug: lots-directory-plans-pricing
-random_paper: 20
+random_paper: 36
+rate_limits:
+- limit_count: 30
+  name: LotsDirectory Rate Limits
+  slug: lots-directory-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 83
+  effective_rule_count: 109
   extends:
   - spectral:oas
   name: LotsDirectory API Rules
-  rule_count: 42
+  rule_count: 68
   severity_counts:
-    error: 40
+    error: 66
     hint: 0
     info: 1
     warn: 1
   slug: lots-directory-rules
+scopes:
+- name: LotsDirectory Scopes
+  scope_count: 6
+  slug: lots-directory-scopes
+  summary_line: 6 scopes · authorizationCode
 score:
-  band: thin
-  composite: 34.1
+  band: strong
+  composite: 55.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 2.94
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 34.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -267,48 +344,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.67
+    base: 53.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.07
+    uncapped: 55.61
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 70.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    artifact_dirs: 27
+    catalog_earned: 67.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 21.5
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 28.3
-    developer_ergonomics: 25.6
+    contract_quality: 68.1
+    developer_ergonomics: 55.8
     discoverability: 85.0
-    operational_transparency: 23.8
+    operational_transparency: 52.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.2
+  previous_composite: 34.1
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
-      derived: 2
+      callable: 100.0
+      derived: 0
       marker_coverage: 100.0
-      total: 2
+      total: 1
     mcp: first-party
+    skills: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 34.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -317,7 +396,7 @@ security:
 - kind: authentication
   name: LotsDirectory Authentication
   slug: lots-directory-authentication
-  summary_line: apiKey · 1 scheme
+  summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
   name: LotsDirectory Domain Security
   slug: lots-directory-domain-security
@@ -326,6 +405,10 @@ security:
   name: LotsDirectory Vulnerability Disclosure
   slug: lots-directory-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: lots-directory-skill
+  slug: lots-directory-skill
 slug: lots-directory
 tags:
 - Directories

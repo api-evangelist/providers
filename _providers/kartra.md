@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Kartra's inbound developer API. One endpoint, POST only, form-encoded, with the operation selected by `actions[].cmd`. Twenty-nine documented commands cover leads, tags, lists, automation sequences, c
@@ -114,6 +118,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.kartra.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://kartra.com/integrations-and-apis/
 - group: auth
   href: https://artifacts.apis.io/kartra/authentication/kartra-authentication.yml
   title: ''
@@ -247,7 +255,7 @@ overview: 'Kartra is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Kartra catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Kartra''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Kartra''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Kartra Plans Pricing
   plan_count: 8
@@ -255,25 +263,25 @@ plans:
 - name: Kartra Price Estimates
   plan_count: 0
   slug: kartra-price-estimates
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Kartra Rate Limits
   slug: kartra-rate-limits
 score:
   band: strong
-  composite: 59.9
+  composite: 60.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.37
+      contribution: 1.6
       facet: regulatory
       mean: 19.5
-      score: 28.6
+      score: 30.2
       weight: 0.15
     base: 58.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.89
+    uncapped: 60.13
   coverage:
     artifact_dirs: 31
     catalog_earned: 60.0
@@ -281,7 +289,7 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 18.2
@@ -289,7 +297,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 66.1
     operational_transparency: 64.3
-  previous_composite: 60.2
+  previous_composite: 59.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -303,9 +311,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 28.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -320,7 +328,7 @@ security:
 - kind: domain-security
   name: Kartra Domain Security
   slug: kartra-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Kartra Vulnerability Disclosure
   slug: kartra-vulnerability-disclosure

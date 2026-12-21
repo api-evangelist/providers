@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Access Vishay component data programmatically through the Octopart/Nexar API. Search for Vishay parts by part number or category, retrieve datasheets, specifications, pricing, and distributor inventor
@@ -112,6 +116,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/vishay-intertechnology-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.vishay.com/en/connectors/
 created: '2025'
 description: Vishay Intertechnology is one of the world's largest manufacturers of discrete semiconductors (diodes, rectifiers, MOSFETs, optoelectronics, selected ICs) and passive electronic components (resistors, inductors, capacitors). Vishay components are used in automotive, industrial, computing, consumer, telecommunications, military, aerospace, and medical applications. Component data is accessible via distributor APIs (Octopart/Nexar, DigiKey) and Vishay's own Parts Library (VPL) tool.
 examples:
@@ -154,7 +162,7 @@ overview: 'Vishay Intertechnology is listed with 3 APIs on the [APIs.io](https:/
   The Vishay Intertechnology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Vishay Intertechnology''s developer surface includes engineering blog, documentation, and 10 more developer resources.'
+  Vishay Intertechnology''s developer surface includes engineering blog, documentation, and 11 more developer resources.'
 plans:
 - name: Vishay Intertechnology Plans Pricing
   plan_count: 3
@@ -175,7 +183,7 @@ press:
 - date: ''
   title: of 2020 China AI Innovation Excellence Award
   url: https://www.vishay.com/en/company/press/releases/2020/microBRICKwins2020AIAward/
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Vishay Intertechnology Rate Limits
@@ -194,18 +202,18 @@ rules:
   slug: vishay-intertechnology-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 15.5
+  composite: 15.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.23
+      contribution: -0.99
       facet: regulatory
       mean: 12.1
-      score: 3.9
+      score: 5.5
       weight: 0.15
     base: 16.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.54
+    uncapped: 15.78
   coverage:
     artifact_dirs: 17
     catalog_earned: 56.8
@@ -213,7 +221,7 @@ score:
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 6.4
     contract_governance: 23.5
@@ -221,16 +229,16 @@ score:
     developer_ergonomics: 11.6
     discoverability: 62.5
     operational_transparency: 7.1
-  previous_composite: 15.6
+  previous_composite: 15.5
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 3.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

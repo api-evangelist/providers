@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: wss://mds.qfex.com
@@ -62,16 +66,73 @@ apis:
   conformant_ops: 2
   description: The market-data API from Qfex — 9 operation(s) for market-data.
   name: Qfex Market Data API
+  phrasing_intents:
+  - id: read-candles
+    intent: Get OHLC candles for a symbol
+    question: Can I pull hourly candles for BTC-USD between two dates?
+  - id: read-funding-historic
+    intent: Get historic funding rates
+    question: How have funding rates moved for a perp over time?
+  - id: read-open-interest-historic
+    intent: Get historic open interest
+    question: What has open interest been for a perp over the last month?
+  - id: read-refdata
+    intent: Get symbol reference data
+    question: What is the contract size and tick size for a symbol?
+  - id: read-settlement-calendar
+    intent: Resolve the active contract for a symbol
+    question: Which dated future is currently active for CL-USD?
+  - id: read-settlement-prices
+    intent: Get settlement prices and ratios
+    question: What are the current settlement prices for a symbol?
+  - id: read-symbol-long-short-historic
+    intent: Get historic long and short counts
+    question: What has the long-short ratio been for a perp over time?
+  - id: read-taker-volume-historic
+    intent: Get historic taker volume
+    question: How much taker volume has a perp had over time?
+  phrasing_ops: 9
   slug: qfex-market-data-api
 - baseURL: https://api.qfex.com
   baseurl_source: declared
   description: The pnl API from Qfex — 1 operation(s) for pnl.
   name: Qfex Pnl API
+  phrasing_intents:
+  - id: read-hourly-pnl
+    intent: Get hourly PnL per symbol
+    question: How much unrealised PnL did I have per hour on a symbol?
+  phrasing_ops: 1
   slug: qfex-pnl-api
 - baseURL: https://api.qfex.com
   baseurl_source: declared
   description: The user API from Qfex — 15 operation(s) for user.
   name: Qfex User API
+  phrasing_intents:
+  - id: read-historic-orders-csv
+    intent: Download historic orders as CSV
+    question: Can I export all my historic orders to a CSV file?
+  - id: read-historic-twaps-csv
+    intent: Download historic TWAPs as CSV
+    question: Can I export my historic TWAPs to a CSV?
+  - id: read-trades-csv
+    intent: Download all trades as CSV
+    question: Can I export every trade I've made to a CSV?
+  - id: read-account-equity
+    intent: Get account equity over time
+    question: What has my account equity been over time?
+  - id: read-user-fees
+    intent: Get my fees
+    question: What fees have I paid?
+  - id: read-historic-orders
+    intent: List historic orders
+    question: Which of my orders have been filled or closed?
+  - id: read-historic-user-pnl
+    intent: Get historic PnL over time
+    question: What has my PnL been over time?
+  - id: read-historic-twaps
+    intent: List historic TWAPs
+    question: Which of my TWAPs have been completed or cancelled?
+  phrasing_ops: 16
   slug: qfex-user-api
 artifact_total: 19
 asyncapis:
@@ -105,7 +166,7 @@ common:
   url: https://www.qfex.com/
 - group: other
   href: https://artifacts.apis.io/qfex/capabilities/qfex-capability-edges.yml
-  title: ''
+  title: Qfex Business Capability Map
   type: CapabilityMap
   url: capabilities/qfex-capability-edges.yml
 - group: other
@@ -288,7 +349,7 @@ overview: 'Qfex publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Qfex''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, sandbox, changelog, and 32 more developer resources.'
-random_paper: 16
+random_paper: 36
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -304,14 +365,14 @@ rules:
   slug: qfex-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.05
+      contribution: 2.25
       facet: regulatory
       mean: 20.6
-      score: 34.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -321,7 +382,7 @@ score:
       weight: 0.1
     base: 53.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.15
+    uncapped: 55.34
   coverage:
     artifact_dirs: 35
     catalog_earned: 41.5
@@ -329,7 +390,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.2
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -337,7 +398,7 @@ score:
     developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 42.9
-  previous_composite: 57.2
+  previous_composite: 55.1
   provenance:
     conformance: derived
     contracts:
@@ -352,9 +413,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

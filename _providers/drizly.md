@@ -4,6 +4,6 @@ layout: provider
 name: drizly
 nav: Providers
 network: true
-random_paper: 26
+random_paper: 30
 slug: drizly
 ---

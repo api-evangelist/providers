@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -94,21 +98,21 @@ overview: 'GymNadz is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   GymNadz''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 6
+random_paper: 2
 score:
   band: minimal
   composite: 10.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.87
+      contribution: -0.78
       facet: regulatory
       mean: 12.1
-      score: 6.3
+      score: 6.9
       weight: 0.15
     base: 10.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.95
+    uncapped: 10.04
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -131,9 +135,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 6.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

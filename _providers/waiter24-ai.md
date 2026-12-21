@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for Waiter24.ai platform, providing menu and chat interactions.
@@ -166,7 +170,7 @@ modified: '2026-11-28'
 name: Waiter24.ai
 nav: Providers
 network: true
-overview: 'Waiter24.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI Chatbot, QR Menu, Restaurant ordering, Integration, and Analytics.
+overview: 'Waiter24.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI Chatbot, QR Menu, Restaurant Ordering, Integration, and Analytics.
 
 
   Waiter24.ai''s developer surface includes changelog, engineering blog, documentation, pricing, support, and 17 more developer resources.'
@@ -174,21 +178,21 @@ plans:
 - name: Waiter24.ai Plans Pricing
   plan_count: 2
   slug: waiter24-ai-plans-pricing
-random_paper: 21
+random_paper: 1
 score:
   band: thin
-  composite: 31.4
+  composite: 31.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 2.24
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 30.0
       weight: 0.15
     base: 29.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.38
+    uncapped: 31.47
   coverage:
     artifact_dirs: 12
     catalog_earned: 40.0
@@ -196,7 +200,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
@@ -210,7 +214,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.5
+  previous_composite: 31.4
   provenance:
     conformance: first-party
     mcp: unknown
@@ -223,9 +227,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -248,7 +252,7 @@ slug: waiter24-ai
 tags:
 - AI Chatbot
 - QR Menu
-- Restaurant ordering
+- Restaurant Ordering
 - Integration
 - Analytics
 website: https://waiter24.ai/

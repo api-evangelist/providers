@@ -1,20 +1,4 @@
 ---
-access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
-  onboarding: open
-  pricing: unknown
-  public: true
-  source:
-  - plans
-  - authentication
-  - rate-limits
-  - security
-  trial: false
-  try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
@@ -33,22 +17,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.8
-  scored_at: '2026-12-12'
+  score: 53.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -212,7 +200,7 @@ common:
   url: security/capepartners-fr-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/capepartners-fr/capabilities/capepartners-fr-capability-edges.yml
-  title: ''
+  title: Cape Partners Business Capability Map
   type: CapabilityMap
   url: capabilities/capepartners-fr-capability-edges.yml
 - group: other
@@ -230,7 +218,7 @@ common:
   type: AsyncAPI
   url: asyncapi/capepartners-fr-exchange-asyncapi.json
 - group: docs
-  title: ''
+  title: AsyncAPI (provider-hosted)
   type: AsyncAPI
   url: https://www.capepartners.fr/asyncapi.json
 - group: docs
@@ -338,7 +326,7 @@ common:
   type: DataLicense
   url: data-license/capepartners-fr-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/capepartners/claude-plugin-cape-agent-exchange
 created: '2026-09-19'
@@ -477,7 +465,7 @@ plans:
 - name: Cape Partners Plans Pricing
   plan_count: 0
   slug: capepartners-fr-plans-pricing
-random_paper: 9
+random_paper: 29
 rate_limits:
 - limit_count: 5
   name: Cape Partners Rate Limits
@@ -497,14 +485,14 @@ rules:
   slug: capepartners-fr-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -514,15 +502,15 @@ score:
       weight: 0.1
     base: 50.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.74
+    uncapped: 54.81
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
@@ -538,7 +526,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 52.7
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -554,9 +542,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

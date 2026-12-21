@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 59.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 106
   human_in_the_loop: 0
@@ -454,11 +458,11 @@ apis:
     question: Which threat maps can my API token access?
   phrasing_ops: 8
   slug: threat
-artifact_total: 158
+artifact_total: 164
 common:
 - group: other
   href: https://artifacts.apis.io/recorded-future/capabilities/recorded-future-capability-edges.yml
-  title: ''
+  title: Recorded Future Business Capability Map
   type: CapabilityMap
   url: capabilities/recorded-future-capability-edges.yml
 - group: agent
@@ -682,6 +686,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.recordedfuture.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.recordedfuture.com/platform/integrations
 - group: operate
   title: ''
   type: Community
@@ -749,6 +757,19 @@ finops:
   slug: recorded-future-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/recorded-future.png
+integrations:
+- description: Out-of-the-box integrations with Splunk, Microsoft Sentinel, Google Chronicle, IBM QRadar, and others
+  name: SIEM
+- description: Playbook content and integrations for Cortex XSOAR, Splunk SOAR, Tines, Torq, and similar platforms
+  name: SOAR
+- description: Integrations with ThreatConnect, Anomali, and other Threat Intelligence Platforms
+  name: TIP
+- description: IOC feeds and blocklists for next-gen firewalls and secure web gateways
+  name: Firewalls and Proxies
+- description: Enrichment integrations with CrowdStrike, Microsoft Defender, SentinelOne, and others
+  name: Endpoint and EDR
+- description: Recorded Future browser extension surfaces intelligence in any web-based security tool
+  name: Browser Extension
 json_schemas:
 - name: AddOperationResponse
   property_count: 1
@@ -1079,12 +1100,12 @@ overview: 'Recorded Future publishes 25 API contracts indexed on the [APIs.io](h
   The Recorded Future catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Recorded Future''s developer surface includes changelog, authentication, developer portal, support, engineering blog, product news, documentation, and 48 more developer resources.'
+  Recorded Future''s developer surface includes changelog, authentication, developer portal, support, engineering blog, product news, documentation, and 49 more developer resources.'
 plans:
 - name: Recorded Future Plans Pricing
   plan_count: 3
   slug: recorded-future-plans-pricing
-random_paper: 12
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Recorded Future Rate Limits
@@ -1108,25 +1129,25 @@ scopes:
   slug: recorded-future-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: exemplar
-  composite: 68.3
+  band: strong
+  composite: 65.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.1
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 42.4
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 62.48
+    base: 62.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.32
+    uncapped: 65.89
   coverage:
     artifact_dirs: 41
     catalog_earned: 85.8
@@ -1134,11 +1155,11 @@ score:
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: -2.4
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 77.6
+    contract_quality: 77.7
     developer_ergonomics: 48.8
     discoverability: 91.7
     operational_transparency: 47.6
@@ -1147,7 +1168,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.3
+  previous_composite: 68.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1162,13 +1183,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 42.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/recorded-future/recorded-future-2026-06-20T192704.png
 security:
 - kind: authentication

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Robotic rehabilitation platform API (no public contract discovered).
@@ -118,23 +122,23 @@ overview: 'H Robotics is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   H Robotics'' developer surface includes documentation, engineering blog, and 9 more developer resources.'
-random_paper: 27
+random_paper: 7
 score:
   band: emerging
   composite: 11.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.87
+      contribution: -0.78
       facet: regulatory
       mean: 12.1
-      score: 6.3
+      score: 6.9
       weight: 0.15
     base: 12.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.46
+    uncapped: 11.55
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -169,9 +173,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 6.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 6.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

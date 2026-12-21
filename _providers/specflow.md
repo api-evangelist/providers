@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: SpecFlow is a BDD framework for .NET that bridges the communication gap between domain experts and developers by enabling natural language specifications (Gherkin) to be executed as automated tests. I
@@ -70,7 +74,7 @@ common:
   type: FinOps
   url: finops/specflow-finops.yml
 - group: other
-  title: ''
+  title: Tricentis
   type: ParentCompany
   url: https://apis.io/providers/tricentis/
 - group: auth
@@ -83,23 +87,23 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/specflow
 - group: build
-  title: ''
+  title: SpecFlow GitHub Repository
   type: GitHubRepo
   url: https://github.com/SpecFlowOSS/SpecFlow
 - group: docs
-  title: ''
+  title: SpecFlow Documentation
   type: Documentation
   url: https://docs.specflow.org
 - group: other
-  title: ''
+  title: SpecFlow on NuGet
   type: NuGet
   url: https://www.nuget.org/packages/SpecFlow/
 - group: other
-  title: ''
+  title: Reqnroll - SpecFlow Successor
   type: Successor
   url: https://reqnroll.net/
 - group: company
-  title: ''
+  title: SpecFlow End-of-Life Announcement
   type: Blog
   url: https://reqnroll.net/news/2025/01/specflow-end-of-life-has-been-announced/
 created: '2024-01-01'
@@ -183,18 +187,18 @@ rules:
   slug: specflow-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 13.7
+  composite: 13.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.41
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 5.7
       weight: 0.15
     base: 15.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.68
+    uncapped: 13.8
   coverage:
     artifact_dirs: 14
     catalog_earned: 49.3
@@ -202,7 +206,7 @@ score:
     catalog_gap: 65.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 6.4
     contract_governance: 9.8
@@ -217,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 5.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

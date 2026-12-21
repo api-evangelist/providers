@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Gloo Mesh Enterprise (documented as "Gloo Mesh (Gloo Platform APIs)", current version 2.14, released 2026-09-09) is a service mesh management platform built on Istio that provides intra-mesh and multi
@@ -145,6 +149,10 @@ common:
   title: ''
   type: DomainSecurity
   url: security/gloo-mesh-domain-security.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.solo.io/partners
 - group: other
   href: https://artifacts.apis.io/gloo-mesh/grpc/gloo-mesh-proto-index.yml
   title: ''
@@ -330,30 +338,30 @@ network: true
 overview: 'Gloo Mesh is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Istio, Kubernetes, Multi-Cluster, Open Source, and Service Mesh.
 
 
-  Gloo Mesh''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, support, pricing, and 41 more developer resources.'
+  Gloo Mesh''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, support, pricing, and 42 more developer resources.'
 plans:
 - name: Gloo Mesh Plans Pricing
   plan_count: 1
   slug: gloo-mesh-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Gloo Mesh Rate Limits
   slug: gloo-mesh-rate-limits
 score:
   band: developing
-  composite: 51.4
+  composite: 51.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 2.68
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 33.0
       weight: 0.15
     base: 48.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.4
+    uncapped: 51.64
   coverage:
     artifact_dirs: 34
     catalog_earned: 45.0
@@ -361,7 +369,7 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 4.5
@@ -369,7 +377,7 @@ score:
     developer_ergonomics: 80.8
     discoverability: 75.0
     operational_transparency: 40.5
-  previous_composite: 51.3
+  previous_composite: 51.4
   provenance:
     conformance: derived
     mcp: first-party
@@ -379,9 +387,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

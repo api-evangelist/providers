@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 448
   human_in_the_loop: 19
@@ -56,8 +60,51 @@ agentic_access:
   operation_count: 836
   slug: azure-networking-services-agentic-access
   summary_line: 836 operations · 448 acting · 19 human-in-the-loop
-api_count: 21
+api_count: 19
 apis:
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Subnets API from Azure Networking Services — 2 operation(s) for subnets.
+  name: Azure Networking Services Subnets API
+  phrasing_intents:
+  - id: Subnets_List
+    intent: List subnets in a virtual network
+    question: Which subnets exist inside a virtual network?
+  - id: Subnets_Delete
+    intent: Delete a subnet from a virtual network
+    question: How do I delete a subnet from a virtual network?
+  - id: Subnets_Get
+    intent: Get a subnet in a virtual network
+    question: How do I look up one subnet by name in a VNet?
+  - id: Subnets_CreateOrUpdate
+    intent: Create or update a subnet in a VNet
+    question: How do I create a new subnet inside a virtual network?
+  phrasing_ops: 4
+  slug: azure-networking-services-subnets-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Subscriptions API from Azure Networking Services — 6 operation(s) for subscriptions.
+  name: Azure Networking Services Subscriptions API
+  slug: azure-networking-services-subscriptions-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The VirtualNetworkPeerings API from Azure Networking Services — 2 operation(s) for virtualnetworkpeerings.
+  name: Azure Networking Services VirtualNetworkPeerings API
+  phrasing_intents:
+  - id: VirtualNetworkPeerings_List
+    intent: List peerings on a virtual network
+    question: Which virtual network peerings exist in my VNet?
+  - id: VirtualNetworkPeerings_Delete
+    intent: Delete a virtual network peering
+    question: How do I unpeer two virtual networks?
+  - id: VirtualNetworkPeerings_Get
+    intent: Get a virtual network peering
+    question: How do I check the status of one virtual network peering?
+  - id: VirtualNetworkPeerings_CreateOrUpdate
+    intent: Create or update a VNet peering
+    question: How do I peer two virtual networks together?
+  phrasing_ops: 4
+  slug: azure-networking-services-virtualnetworkpeerings-api
 - description: Distribute traffic across multiple virtual machines and services with Azure Load Balancer.
   name: Azure Load Balancer API
   slug: azure-load-balancer-api
@@ -119,6 +166,25 @@ apis:
     question: What management operations does the Azure Network resource provider support?
   phrasing_ops: 1
   slug: microsoft-azure-networking-operations-api
+- baseURL: https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks
+  baseurl_source: declared
+  description: Operations for managing subnets within a virtual network, including creation, configuration, and delegation.
+  name: Azure Networking Subnets API
+  phrasing_intents:
+  - id: Subnets_List
+    intent: List subnets in a virtual network
+    question: Which subnets exist inside a virtual network?
+  - id: Subnets_Delete
+    intent: Delete a subnet from a virtual network
+    question: How do I delete a subnet from a virtual network?
+  - id: Subnets_Get
+    intent: Get a subnet in a virtual network
+    question: How do I look up one subnet by name in a VNet?
+  - id: Subnets_CreateOrUpdate
+    intent: Create or update a subnet in a VNet
+    question: How do I create a new subnet inside a virtual network?
+  phrasing_ops: 4
+  slug: microsoft-azure-networking-subnets-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The AddressPrefixSets API from Azure Networking Services — 2 operation(s) for addressprefixsets.
@@ -2600,7 +2666,7 @@ apis:
   slug: azure-networking-services-webcategories-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Application Gateways API from Azure Networking Services, for application gateways.
+  description: The Application Gateways API from Azure Networking Services — 14 operation(s) for application gateways.
   name: Azure Networking Services Application Gateways API
   phrasing_intents:
   - id: ApplicationGateways_ListAvailableRequestHeaders
@@ -2631,7 +2697,7 @@ apis:
   slug: azure-networking-services-application-gateways-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The ExpressRoute Circuits API from Azure Networking Services, for expressroute circuits.
+  description: The ExpressRoute Circuits API from Azure Networking Services — 7 operation(s) for expressroute circuits.
   name: Azure Networking Services ExpressRoute Circuits API
   phrasing_intents:
   - id: ExpressRouteCircuits_ListAll
@@ -2662,7 +2728,7 @@ apis:
   slug: azure-networking-services-expressroute-circuits-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Load Balancers API from Azure Networking Services, for load balancers.
+  description: The Load Balancers API from Azure Networking Services — 20 operation(s) for load balancers.
   name: Azure Networking Services Load Balancers API
   phrasing_intents:
   - id: LoadBalancers_ListAll
@@ -2693,7 +2759,7 @@ apis:
   slug: azure-networking-services-load-balancers-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Private Endpoints API from Azure Networking Services, for private endpoints.
+  description: The Private Endpoints API from Azure Networking Services — 3 operation(s) for private endpoints.
   name: Azure Networking Services Private Endpoints API
   phrasing_intents:
   - id: PrivateEndpoints_ListBySubscription
@@ -2715,7 +2781,7 @@ apis:
   slug: azure-networking-services-private-endpoints-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Route Tables API from Azure Networking Services, for route tables.
+  description: The Route Tables API from Azure Networking Services — 3 operation(s) for route tables.
   name: Azure Networking Services Route Tables API
   phrasing_intents:
   - id: RouteTables_ListAll
@@ -2740,7 +2806,7 @@ apis:
   slug: azure-networking-services-route-tables-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Routing Rules API from Azure Networking Services, for routing rules.
+  description: The Routing Rules API from Azure Networking Services — 2 operation(s) for routing rules.
   name: Azure Networking Services Routing Rules API
   phrasing_intents:
   - id: RoutingRules_List
@@ -2759,7 +2825,7 @@ apis:
   slug: azure-networking-services-routing-rules-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Security Rules API from Azure Networking Services, for security rules.
+  description: The Security Rules API from Azure Networking Services — 4 operation(s) for security rules.
   name: Azure Networking Services Security Rules API
   phrasing_intents:
   - id: DefaultSecurityRules_List
@@ -2784,31 +2850,7 @@ apis:
   slug: azure-networking-services-security-rules-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: The Subnets API from Azure Networking Services, for subnets.
-  name: Azure Networking Services Subnets API
-  phrasing_intents:
-  - id: Subnets_List
-    intent: List subnets in a virtual network
-    question: Which subnets exist inside a virtual network?
-  - id: Subnets_Delete
-    intent: Delete a subnet from a virtual network
-    question: How do I delete a subnet from a virtual network?
-  - id: Subnets_Get
-    intent: Get a subnet in a virtual network
-    question: How do I look up one subnet by name in a VNet?
-  - id: Subnets_CreateOrUpdate
-    intent: Create or update a subnet in a VNet
-    question: How do I create a new subnet inside a virtual network?
-  phrasing_ops: 4
-  slug: azure-networking-services-subnets-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Subscriptions API from Azure Networking Services, for subscriptions.
-  name: Azure Networking Services Subscriptions API
-  slug: azure-networking-services-subscriptions-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Virtual Networks API from Azure Networking Services, for virtual networks.
+  description: The Virtual Networks API from Azure Networking Services — 4 operation(s) for virtual networks.
   name: Azure Networking Services Virtual Networks API
   phrasing_intents:
   - id: VirtualNetworks_ListAll
@@ -2817,43 +2859,24 @@ apis:
   - id: VirtualNetworks_List
     intent: List virtual networks in a resource group
     question: What virtual networks live in a particular resource group?
-  - id: VirtualNetworks_Delete
-    intent: Delete a virtual network
-    question: How do I delete a virtual network I no longer need?
   - id: VirtualNetworks_Get
     intent: Get a virtual network
     question: How do I look up one virtual network by name?
-  - id: VirtualNetworks_UpdateTags
-    intent: Update tags on a virtual network
-    question: How do I retag an existing virtual network?
   - id: VirtualNetworks_CreateOrUpdate
     intent: Create or update a virtual network
     question: How do I create a new virtual network in a resource group?
+  - id: VirtualNetworks_UpdateTags
+    intent: Update tags on a virtual network
+    question: How do I retag an existing virtual network?
+  - id: VirtualNetworks_Delete
+    intent: Delete a virtual network
+    question: How do I delete a virtual network I no longer need?
   - id: VirtualNetworks_MoveIpConfigurations
     intent: Move IP configurations between VNets
     question: How do I move IP configurations from one VNet to another?
   phrasing_ops: 7
   slug: azure-networking-services-virtual-networks-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The VirtualNetworkPeerings API from Azure Networking Services, for virtualnetworkpeerings.
-  name: Azure Networking Services Virtual Network Peerings API
-  phrasing_intents:
-  - id: VirtualNetworkPeerings_List
-    intent: List peerings on a virtual network
-    question: Which virtual network peerings exist in my VNet?
-  - id: VirtualNetworkPeerings_Delete
-    intent: Delete a virtual network peering
-    question: How do I unpeer two virtual networks?
-  - id: VirtualNetworkPeerings_Get
-    intent: Get a virtual network peering
-    question: How do I check the status of one virtual network peering?
-  - id: VirtualNetworkPeerings_CreateOrUpdate
-    intent: Create or update a VNet peering
-    question: How do I peer two virtual networks together?
-  phrasing_ops: 4
-  slug: azure-networking-services-virtualnetworkpeerings-api
-artifact_total: 464
+artifact_total: 465
 collections:
 - collection_type: postman
   name: NetworkManagementClient LoadBalancers API
@@ -3087,7 +3110,7 @@ common:
   url: https://portal.azure.com/#home
 - group: other
   href: https://artifacts.apis.io/azure-networking-services/capabilities/azure-networking-services-capability-edges.yml
-  title: ''
+  title: Azure Networking Services Business Capability Map
   type: CapabilityMap
   url: capabilities/azure-networking-services-capability-edges.yml
 - group: build
@@ -4030,7 +4053,7 @@ modified: '2026-05-19'
 name: Azure Networking Services
 nav: Providers
 network: true
-overview: 'Azure Networking Services publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 156 APIs, including Azure Networking Operations API, Address Prefix Sets API, Admin Rule Collections API, and 153 more. Tagged areas include Microsoft Azure, Cloud, Infrastructure, Microsoft, and Networking.
+overview: 'Azure Networking Services publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 157 APIs, including Subnets API, Subscriptions API, VirtualNetworkPeerings API, and 154 more. Tagged areas include Microsoft Azure, Cloud, Infrastructure, Microsoft, and Networking.
 
 
   The Azure Networking Services catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -4041,7 +4064,7 @@ plans:
 - name: Azure Networking Services Plans Pricing
   plan_count: 9
   slug: azure-networking-services-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 6
   name: Azure Networking Services Rate Limits
@@ -4089,14 +4112,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 72.1
+  composite: 72.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -4106,7 +4129,7 @@ score:
       weight: 0.1
     base: 64.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.1
+    uncapped: 72.22
   coverage:
     artifact_dirs: 40
     catalog_earned: 93.0
@@ -4122,7 +4145,7 @@ score:
     developer_ergonomics: 68.0
     discoverability: 91.1
     operational_transparency: 71.4
-  previous_composite: 72.0
+  previous_composite: 72.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4138,9 +4161,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-12-12'
+  score: 38.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -62,26 +66,90 @@ apis:
   baseurl_source: declared
   description: Activation report related operations.
   name: platfone-com Activation Report API
+  phrasing_intents:
+  - id: getActivationReportReasons
+    intent: List reasons to report an activation
+    question: Which reasons can I give when reporting an activation?
+  - id: reportActivation
+    intent: Report an activation
+    question: How do I report a bad activation?
+  - id: getReport
+    intent: Get a report on an activation
+    question: Has a report already been filed for this activation?
+  - id: getReports
+    intent: List reports on activations
+    question: Which activations have been reported?
+  phrasing_ops: 4
   slug: platfone-com-activation-report-api
 - baseURL: https://temp-number-api.com/api/v1
   baseurl_source: declared
   description: The catalog includes endpoints used to retrieve lists of countries and services available for activation. The list of services is regularly updated, with new services added to the catalog as they beco
   name: platfone-com Catalog API
+  phrasing_intents:
+  - id: getCountries
+    intent: List countries for SMS activation
+    question: Which countries can I get temporary mobile numbers in?
+  - id: getServices
+    intent: List activation services
+    question: What services can I activate a temporary number for?
+  - id: getPopularServices
+    intent: List popular activation services
+    question: Which activation services are most popular?
+  phrasing_ops: 3
   slug: platfone-com-catalog-api
 - baseURL: https://temp-number-api.com/api/v1
   baseurl_source: declared
   description: 'The section includes endpoints for obtaining prices for activation. Various services have different activation costs, which also depend on the country of the mobile number being ordered. **All prices '
   name: platfone-com Prices API
+  phrasing_intents:
+  - id: getPrice
+    intent: Get the price of a service in a country
+    question: How much does a temporary number for a specific service cost in a given country?
+  - id: getPriceByCountry
+    intent: List service prices by country
+    question: Which services are available in a country and what do they cost?
+  - id: getPriceByService
+    intent: List country prices for a service
+    question: What countries and prices apply to a given service?
+  phrasing_ops: 3
   slug: platfone-com-prices-api
 - baseURL: https://temp-number-api.com/api/v1
   baseurl_source: declared
   description: SMS activation is a process used in registration, verification, or activation of user accounts, services, or software via SMS text message. This API may be used to automate the activation by receiving
   name: platfone-com SMS Activation API
+  phrasing_intents:
+  - id: newActivation
+    intent: Order a temporary number for SMS activation
+    question: How do I get a temporary phone number to receive an SMS for service activation?
+  - id: getActivation
+    intent: Check an activation's status and received SMS
+    question: Has the SMS been received for my activation yet?
+  - id: retryActivation
+    intent: Overwrite the first received SMS
+    question: Can I get a fresh SMS on a number that already received one?
+  - id: cancelActivation
+    intent: Cancel an active activation
+    question: Can I cancel an activation before any SMS arrives?
+  - id: finalizeActivation
+    intent: Finalize an activation
+    question: How do I stop further SMS messages after receiving one?
+  - id: getActivationsHistory
+    intent: List my activation history
+    question: What activation numbers have I ordered recently?
+  - id: getWhitelabelCustomersActivationHistory
+    intent: List whitelabel customers' activation history
+    question: Can I filter a whitelabel customer's activation history by status?
+  phrasing_ops: 7
   slug: platfone-com-sms-activation-api
 - baseURL: https://temp-number-api.com/api/v1
   baseurl_source: declared
   description: User account related operations.
   name: platfone-com User API
+  phrasing_intents:
+  - id: getUserBalance
+    intent: Check my account balance
+    question: How much money is left on my Platfone account?
+  phrasing_ops: 1
   slug: platfone-com-user-api
 - baseURL: https://temp-number-api.com/api/v1
   baseurl_source: declared
@@ -96,7 +164,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/platfone-com/capabilities/platfone-com-capability-edges.yml
-  title: ''
+  title: platfone-com Business Capability Map
   type: CapabilityMap
   url: capabilities/platfone-com-capability-edges.yml
 - group: agent
@@ -263,7 +331,7 @@ overview: 'platfone-com publishes 1 API contract, indexed on the [APIs.io](https
 
 
   platfone-com''s developer surface includes signup flow, getting-started guide, documentation, API reference, support, and 25 more developer resources.'
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: platfone-com Rate Limits
@@ -283,14 +351,14 @@ rules:
   slug: platfone-com-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 45.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -1.36
       facet: regulatory
       mean: 20.4
-      score: 10.8
+      score: 11.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -300,15 +368,15 @@ score:
       weight: 0.1
     base: 47.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.84
+    uncapped: 45.92
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 65.4
     catalog_earned_first_party: 12.0
     catalog_gap: 49.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.1
   facets:
     access_clarity: 40.4
     contract_governance: 19.7
@@ -322,7 +390,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.1
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -338,9 +406,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

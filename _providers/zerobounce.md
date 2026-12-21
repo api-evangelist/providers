@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-12-12'
+  score: 56.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -328,6 +332,10 @@ common:
   title: ''
   type: Postman
   url: collections/zerobounce-api-v2-official.postman_collection.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.zerobounce.net/integrations
 - group: commercial
   href: https://artifacts.apis.io/zerobounce/terms/zerobounce-terms-of-service.yml
   title: ''
@@ -349,11 +357,11 @@ common:
   type: DataLicense
   url: data-license/zerobounce-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://zerobounce.net/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.zerobounce.net/.well-known/agent-skills/index.json
 created: '2026-05-11'
@@ -415,7 +423,7 @@ overview: 'ZeroBounce publishes 2 API contracts, indexed on the [APIs.io](https:
   The ZeroBounce catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  ZeroBounce''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, GitHub presence, and 48 more developer resources.'
+  ZeroBounce''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, GitHub presence, and 49 more developer resources.'
 plans:
 - name: ZeroBounce Plans Pricing
   plan_count: 3
@@ -423,7 +431,7 @@ plans:
 - name: ZeroBounce Price Estimates
   plan_count: 0
   slug: zerobounce-price-estimates
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 6
   name: ZeroBounce Rate Limits
@@ -443,14 +451,14 @@ rules:
   slug: zerobounce-rules
 score:
   band: exemplar
-  composite: 78.1
+  composite: 78.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -458,9 +466,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 73.55
+    base: 73.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.09
+    uncapped: 78.52
   coverage:
     artifact_dirs: 43
     catalog_earned: 89.8
@@ -468,15 +476,15 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 0.4
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
-    contract_quality: 69.5
+    contract_quality: 69.7
     developer_ergonomics: 72.7
     discoverability: 75.0
     operational_transparency: 85.7
-  previous_composite: 75.1
+  previous_composite: 78.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -498,9 +506,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -23,94 +23,197 @@ agent_readiness:
     agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-12-12'
+  score: 55.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Configurable cancel flow with retention offers
   name: ZeroSettle Cancel Flow API
+  phrasing_intents:
+  - id: getCancelFlow
+    intent: Get the in-app purchase cancel flow
+    question: What survey questions and offers does the in-app purchase cancel flow show?
+  - id: submitCancelFlowResponse
+    intent: Submit a user's cancel flow outcome
+    question: How do I record that a user chose to pause instead of cancelling?
+  - id: acceptCancelFlowOffer
+    intent: Apply a retention offer during cancel flow
+    question: How do I keep a canceling user by applying a discount offer?
+  phrasing_ops: 3
   slug: zerosettle-cancel-flow-api
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Create checkout sessions and payment intents for web purchases
   name: ZeroSettle Checkout API
+  phrasing_intents:
+  - id: createPaymentIntent
+    intent: Start an in-app payment for a product
+    question: How do I open Apple Pay or Google Pay for a product in my app?
+  - id: createPaymentIntentBatch
+    intent: Start in-app payments for many products at once
+    question: Can I create payment intents for several products in one request?
+  - id: createCheckoutSession
+    intent: Start a browser checkout for a product
+    question: How do I send a user to Stripe's hosted checkout page?
+  phrasing_ops: 3
   slug: zerosettle-checkout-api
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Query user entitlements (active purchases and subscriptions)
   name: ZeroSettle Entitlements API
+  phrasing_intents:
+  - id: getEntitlements
+    intent: List a user's IAP entitlements
+    question: Which in-app purchases and subscriptions does a user currently have access to?
+  - id: claimEntitlement
+    intent: Move a StoreKit subscription to a user
+    question: How do I transfer a StoreKit subscription from one user to another?
+  phrasing_ops: 2
   slug: zerosettle-entitlements-api
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Track SDK analytics events
   name: ZeroSettle Events API
+  phrasing_intents:
+  - id: trackEvent
+    intent: Track an in-app purchase analytics event
+    question: How do I send a custom analytics event from my in-app purchase flow?
+  phrasing_ops: 1
   slug: zerosettle-events-api
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Switch & Save migration tracking
   name: ZeroSettle Migration API
+  phrasing_intents:
+  - id: migrationConverted
+    intent: Report a Switch & Save migration conversion
+    question: Did the Switch & Save migration campaign convert?
+  phrasing_ops: 1
   slug: zerosettle-migration-api
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Fetch the product catalog for your app
   name: ZeroSettle Products API
+  phrasing_intents:
+  - id: getProducts
+    intent: Get the in-app product catalog
+    question: What in-app products are available in my app?
+  phrasing_ops: 1
   slug: zerosettle-products-api
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Restore purchases for a user
   name: ZeroSettle Restore API
+  phrasing_intents:
+  - id: restorePurchases
+    intent: Restore a user's in-app purchases
+    question: How do I restore a user's previous in-app purchases after reinstalling the app?
+  phrasing_ops: 1
   slug: zerosettle-restore-api
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Sync and query StoreKit transactions
   name: ZeroSettle StoreKit API
+  phrasing_intents:
+  - id: syncStorekitTransaction
+    intent: Verify and record a StoreKit transaction
+    question: How does the SDK record a StoreKit 2 transaction with its JWS?
+  - id: getStorekitSubscriptionStatus
+    intent: Check a StoreKit subscription's renewal state
+    question: Has a user's StoreKit subscription renewed this billing period?
+  phrasing_ops: 2
   slug: zerosettle-storekit-api
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Manage subscription lifecycle (cancel, pause, resume)
   name: ZeroSettle Subscriptions API
+  phrasing_intents:
+  - id: cancelSubscription
+    intent: Cancel a web checkout subscription
+    question: How do I cancel a user's active web checkout subscription?
+  - id: pauseSubscription
+    intent: Pause a web checkout subscription
+    question: How do I pause a user's active web checkout subscription?
+  - id: resumeSubscription
+    intent: Resume a paused web checkout subscription
+    question: How do I resume a user's previously paused web checkout subscription?
+  - id: createCustomerPortalSession
+    intent: Create a customer portal session
+    question: How do I send a user to the customer portal to manage their subscription?
+  phrasing_ops: 4
   slug: zerosettle-subscriptions-api
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Query transaction status and history
   name: ZeroSettle Transactions API
+  phrasing_intents:
+  - id: getTransaction
+    intent: Get an in-app purchase transaction
+    question: Has a specific in-app purchase transaction been processed yet?
+  - id: updateStorekitStatus
+    intent: Report a StoreKit subscription state change
+    question: How do I report that a subscription was cancelled or expired?
+  - id: getTransactionHistory
+    intent: List a user's in-app purchase transactions
+    question: What in-app purchases has a user made?
+  phrasing_ops: 3
   slug: zerosettle-transactions-api
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Subscription upgrade/downgrade offers
   name: ZeroSettle Upgrade Offers API
+  phrasing_intents:
+  - id: getUpgradeOffer
+    intent: Check a user's subscription upgrade eligibility
+    question: Is this user eligible for a subscription upgrade?
+  - id: executeUpgradeOffer
+    intent: Upgrade a user's subscription
+    question: How do I upgrade a user's subscription to a new product?
+  - id: respondUpgradeOffer
+    intent: Record a user's response to an upgrade offer
+    question: How do I record whether a user accepted an upgrade offer?
+  phrasing_ops: 3
   slug: zerosettle-upgrade-offers-api
 - baseURL: https://api.zerosettle.io/v1
   baseurl_source: declared
   description: Unified offer + subscription-state resolver (SDK 1.2+)
   name: ZeroSettle User Offer API
+  phrasing_intents:
+  - id: getUserOffer
+    intent: Get the user's current subscription offer
+    question: Which subscription variant is a user currently on?
+  phrasing_ops: 1
   slug: zerosettle-user-offer-api
 artifact_total: 33
 collections:
@@ -163,7 +266,7 @@ common:
   url: plans/zerosettle-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/zerosettle/capabilities/zerosettle-capability-edges.yml
-  title: ''
+  title: ZeroSettle Business Capability Map
   type: CapabilityMap
   url: capabilities/zerosettle-capability-edges.yml
 - group: company
@@ -314,7 +417,7 @@ common:
   type: DataLicense
   url: data-license/zerosettle-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/zerosettle/physical-iphone-use
 created: '2026-07-17'
@@ -347,7 +450,7 @@ plans:
 - name: ZeroSettle Price Estimates
   plan_count: 0
   slug: zerosettle-price-estimates
-random_paper: 13
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -363,14 +466,14 @@ rules:
   slug: zerosettle-rules
 score:
   band: developing
-  composite: 48.4
+  composite: 48.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.21
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 18.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -380,7 +483,7 @@ score:
       weight: 0.1
     base: 49.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.39
+    uncapped: 48.55
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -388,7 +491,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.2
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
@@ -396,7 +499,7 @@ score:
     developer_ergonomics: 50.6
     discoverability: 75.0
     operational_transparency: 11.9
-  previous_composite: 54.3
+  previous_composite: 48.4
   provenance:
     conformance: derived
     contracts:
@@ -411,10 +514,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -427,7 +530,7 @@ security:
 - kind: domain-security
   name: ZeroSettle Domain Security
   slug: zerosettle-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
 - name: create-web-checkout

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-12-12'
+  score: 34.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 191
   human_in_the_loop: 4
@@ -572,6 +576,32 @@ apis:
   baseurl_source: declared
   description: Manage runner jobs and runner-side job execution.
   name: PeerTube Runner Jobs API
+  phrasing_intents:
+  - id: postApiV1RunnersJobsRequest
+    intent: Request a job for a runner
+    question: How does a PeerTube runner ask for a job to process?
+  - id: postApiV1RunnersJobsByJobUUIDAccept
+    intent: Accept a runner job
+    question: How does a runner accept a job it was assigned?
+  - id: postApiV1RunnersJobsByJobUUIDAbort
+    intent: Abort a runner job
+    question: How does a runner abort a job it is processing?
+  - id: postApiV1RunnersJobsByJobUUIDUpdate
+    intent: Report progress on a runner job
+    question: How does a runner report progress on a job?
+  - id: postApiV1RunnersJobsByJobUUIDError
+    intent: Report a runner job failed
+    question: How does a runner report a job failed?
+  - id: postApiV1RunnersJobsByJobUUIDSuccess
+    intent: Report a runner job succeeded
+    question: How does a runner report a job succeeded?
+  - id: postApiV1RunnersJobsByJobUUIDFilesVideosByVideoIdOrUUIDMaxQualityAudio
+    intent: Download a video's max-quality audio
+    question: How does a runner download the highest-quality audio of a video?
+  - id: postApiV1RunnersJobsByJobUUIDFilesVideosByVideoIdOrUUIDMaxQuality
+    intent: Download a video's max-quality file
+    question: How does a runner download the highest-quality video file?
+  phrasing_ops: 14
   slug: peertube-runner-jobs-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
@@ -1370,7 +1400,7 @@ common:
   url: finops/finops.yml
 - group: other
   href: https://artifacts.apis.io/peertube/capabilities/peertube-capability-edges.yml
-  title: ''
+  title: PeerTube Business Capability Map
   type: CapabilityMap
   url: capabilities/peertube-capability-edges.yml
 - group: agent
@@ -2878,14 +2908,14 @@ scopes:
   summary_line: 3 scopes · password
 score:
   band: thin
-  composite: 31.2
+  composite: 31.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 1.32
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 23.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2893,9 +2923,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.1
+    base: 31.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.21
+    uncapped: 31.88
   coverage:
     artifact_dirs: 23
     catalog_earned: 47.3
@@ -2903,15 +2933,15 @@ score:
     catalog_gap: 67.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.7
   facets:
     access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 57.7
+    contract_quality: 58.4
     developer_ergonomics: 34.9
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 31.4
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
     contracts:
@@ -2924,9 +2954,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

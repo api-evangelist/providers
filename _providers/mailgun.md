@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-21'
+  score: 21.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -183,6 +190,11 @@ collections:
   name: Mailgun API
   slug: open-mailgun
 common:
+- group: other
+  href: https://artifacts.apis.io/mailgun/capabilities/mailgun-capability-edges.yml
+  title: Mailgun Business Capability Map
+  type: CapabilityMap
+  url: capabilities/mailgun-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mailgun/agentic-access/mailgun-agentic-access.yml
   title: ''
@@ -240,6 +252,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/mailgun-compliance.yml
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailgun/mailgun-plugins
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/mailgun/mailgun-mcp-server
 created: '2026-05-11'
 description: Mailgun (by Sinch) is a transactional email API service for developers to send, receive, validate, and track emails at scale. The platform provides SMTP and HTTP APIs for sending email, inbound message routing, deliverability analytics, suppression management, and email validation with regional endpoints for US and EU data residency.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mailgun.png
@@ -248,14 +268,14 @@ modified: '2026-05-30'
 name: Mailgun
 nav: Providers
 network: true
-overview: 'Mailgun publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domains API, Events API, Mailing Lists API, and 5 more. Tagged areas include Email, Transactional Email, SMTP, Email Verification, and Email Delivery.
+overview: 'Mailgun publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Domains API, Events API, Mailing Lists API, and 5 more. Tagged areas include Email, Transactional Email, SMTP, Email Verification, and Email Delivery.
 
 
   The Mailgun catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mailgun''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, and 8 more developer resources.'
-random_paper: 21
+  Mailgun''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, and 11 more developer resources.'
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -271,14 +291,14 @@ rules:
   slug: mailgun-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 33.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -286,25 +306,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.96
+    base: 34.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.61
+    uncapped: 33.4
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 45.9
-    developer_ergonomics: 33.3
+    contract_quality: 47.7
+    developer_ergonomics: 38.8
     discoverability: 66.1
     operational_transparency: 4.8
-  previous_composite: 31.6
+  previous_composite: 33.2
   provenance:
     agentic_access: derived
     contracts:
@@ -317,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

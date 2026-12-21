@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -69,146 +73,366 @@ apis:
   baseurl_source: declared
   description: The ApplyConfiguration API from Cox Automotive — 1 operation(s) for applyconfiguration.
   name: Cox Automotive Apply Configuration API
+  phrasing_intents:
+  - id: IdwsVehicleApplyconfigurationPost
+    intent: Apply vehicle configuration changes
+    question: How do I change the trim or options on a vehicle?
+  phrasing_ops: 1
   slug: cox-automotive-applyconfiguration-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The BodyStyles API from Cox Automotive — 1 operation(s) for bodystyles.
   name: Cox Automotive Body Styles API
+  phrasing_intents:
+  - id: IdwsVehicleBodystylesGet
+    intent: List vehicle body styles
+    question: What body styles are available for a vehicle?
+  phrasing_ops: 1
   slug: cox-automotive-bodystyles-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The ConsumerRatings API from Cox Automotive — 1 operation(s) for consumerratings.
   name: Cox Automotive Consumer Ratings API
+  phrasing_intents:
+  - id: IdwsEditorialConsumerratingsIdByVehicleIdGet
+    intent: Get consumer ratings for a vehicle
+    question: What consumer ratings exist for a given vehicle?
+  phrasing_ops: 1
   slug: cox-automotive-consumerratings-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The ConsumerReviews API from Cox Automotive — 1 operation(s) for consumerreviews.
   name: Cox Automotive Consumer Reviews API
+  phrasing_intents:
+  - id: IdwsEditorialConsumerReviewsGet
+    intent: List consumer reviews for a vehicle
+    question: What do real owners say about a used car I'm looking at?
+  phrasing_ops: 1
   slug: cox-automotive-consumerreviews-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The CostToOwn API from Cox Automotive — 1 operation(s) for costtoown.
   name: Cox Automotive Cost To Own API
+  phrasing_intents:
+  - id: IdwsVehicleCosttoownPost
+    intent: Estimate a vehicle's 5-year cost to own
+    question: How much will a car cost me over five years, including loan and insurance?
+  phrasing_ops: 1
   slug: cox-automotive-costtoown-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The CpoPrograms API from Cox Automotive — 1 operation(s) for cpoprograms.
   name: Cox Automotive Cpo Programs API
+  phrasing_intents:
+  - id: IdwsVehicleCpoprogramsGet
+    intent: Get CPO program details for a make
+    question: What Certified Pre-Owned programs are available for a given make?
+  phrasing_ops: 1
   slug: cox-automotive-cpoprograms-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The ErrorCodes API from Cox Automotive — 2 operation(s) for errorcodes.
   name: Cox Automotive Error Codes API
+  phrasing_intents:
+  - id: IdwsEditorialErrorcodesGet
+    intent: List editorial error codes
+    question: What error codes does the editorial IDWS use?
+  - id: IdwsVehicleErrorcodesGet
+    intent: List vehicle error codes
+    question: Which error codes does the vehicle IDWS use?
+  phrasing_ops: 2
   slug: cox-automotive-errorcodes-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The ExpertRatings API from Cox Automotive — 1 operation(s) for expertratings.
   name: Cox Automotive Expert Ratings API
+  phrasing_intents:
+  - id: IdwsEditorialExpertratingsIdByVehicleIdGet
+    intent: Get a vehicle's Expert Ratings
+    question: What does the Kelley Blue Book Expert Rating score look like for a car?
+  phrasing_ops: 1
   slug: cox-automotive-expertratings-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The ExpertReviews API from Cox Automotive — 1 operation(s) for expertreviews.
   name: Cox Automotive Expert Reviews API
+  phrasing_intents:
+  - id: IdwsEditorialExpertreviewsIdByVehicleIdGet
+    intent: Get expert reviews for a vehicle
+    question: What expert reviews does Kelley Blue Book have for a vehicle?
+  phrasing_ops: 1
   slug: cox-automotive-expertreviews-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The Links API from Cox Automotive — 1 operation(s) for links.
   name: Cox Automotive Links API
+  phrasing_intents:
+  - id: IdwsVehicleLinksIdByVehicleIdGet
+    intent: Get a KBB link for a vehicle
+    question: How do I get a link to a vehicle's listing on KBB?
+  phrasing_ops: 1
   slug: cox-automotive-links-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The Makes API from Cox Automotive — 2 operation(s) for makes.
   name: Cox Automotive Makes API
+  phrasing_intents:
+  - id: IdwsVehicleMakesIdByMakeIdGet
+    intent: Get one vehicle make
+    question: How do I look up a single car make by its ID?
+  - id: IdwsVehicleMakesGet
+    intent: List vehicle makes
+    question: Which car makes are available for a given vehicle class?
+  phrasing_ops: 2
   slug: cox-automotive-makes-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The MarketingCategories API from Cox Automotive — 1 operation(s) for marketingcategories.
   name: Cox Automotive Marketing Categories API
+  phrasing_intents:
+  - id: IdwsVehicleMarketingcategoriesGet
+    intent: List vehicle marketing categories
+    question: What marketing categories can I use for vehicle ads?
+  phrasing_ops: 1
   slug: cox-automotive-marketingcategories-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The Models API from Cox Automotive — 2 operation(s) for models.
   name: Cox Automotive Models API
+  phrasing_intents:
+  - id: IdwsVehicleModelsGet
+    intent: List vehicle models
+    question: What models are available for a given year and make?
+  - id: IdwsVehicleModelsIdByModelIdGet
+    intent: Get a vehicle model
+    question: What details are available for one model?
+  phrasing_ops: 2
   slug: cox-automotive-models-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The ModelYears API from Cox Automotive — 2 operation(s) for modelyears.
   name: Cox Automotive Model Years API
+  phrasing_intents:
+  - id: IdwsVehicleModelyearsGet
+    intent: List vehicle model years
+    question: What model years are available for a given make and model?
+  - id: IdwsVehicleModelyearsIdByIdGet
+    intent: Get a model year by ID
+    question: How do I look up a single model year when I already have its ID?
+  phrasing_ops: 2
   slug: cox-automotive-modelyears-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: All methods related to an offer
   name: Cox Automotive Offer API
+  phrasing_intents:
+  - id: getOffersByOfferId
+    intent: Get an Instant Cash offer
+    question: What does a particular Instant Cash offer include?
+  - id: optionsOffersByOfferId
+    intent: Describe supported options for an offer
+    question: Which HTTP methods and options does the Instant Cash offer endpoint support for a given offer?
+  phrasing_ops: 2
   slug: cox-automotive-offer-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: All methods related to a prospect
   name: Cox Automotive Prospect API
+  phrasing_intents:
+  - id: postProspects
+    intent: Create a vehicle prospect
+    question: How do I start an instant cash offer for a car?
+  - id: optionsProspects
+    intent: Describe the prospects endpoint
+    question: What does the prospects endpoint accept for a new vehicle offer?
+  - id: getProspectsByProspectId
+    intent: Get a vehicle prospect's state
+    question: What is the current state of a vehicle prospect?
+  - id: optionsProspectsByProspectId
+    intent: Describe a vehicle prospect endpoint
+    question: What does the vehicle prospect endpoint accept?
+  - id: getProspectsByProspectIdHistory
+    intent: Get a vehicle prospect's condition history
+    question: What condition questions has a vehicle prospect answered?
+  - id: patchProspectsByProspectIdHistory
+    intent: Update a vehicle prospect's condition history
+    question: Can I change the answers a vehicle prospect gave to condition questions?
+  - id: optionsProspectsByProspectIdHistory
+    intent: Describe a vehicle prospect's condition history endpoint
+    question: What does the vehicle prospect condition history endpoint accept?
+  - id: patchProspectsByProspectIdOptions
+    intent: Update a vehicle prospect's option information
+    question: Can I change the option information on a vehicle prospect?
+  phrasing_ops: 17
   slug: cox-automotive-prospect-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The Specifications API from Cox Automotive — 1 operation(s) for specifications.
   name: Cox Automotive Specifications API
+  phrasing_intents:
+  - id: IdwsVehicleSpecificationsGet
+    intent: Get vehicle specifications
+    question: What specifications can I pull for a vehicle?
+  phrasing_ops: 1
   slug: cox-automotive-specifications-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The Token API from Cox Automotive — 1 operation(s) for token.
   name: Cox Automotive Token API
+  phrasing_intents:
+  - id: Token_PostCredentials
+    intent: Get an access token for the API
+    question: How do I get an access token to call the COX Automotive API?
+  phrasing_ops: 1
   slug: cox-automotive-token-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The TopTenLists API from Cox Automotive — 1 operation(s) for toptenlists.
   name: Cox Automotive Top Ten Lists API
+  phrasing_intents:
+  - id: IdwsEditorialToptenlistsGet
+    intent: List the top ten lists
+    question: What are the top ten lists on kbb.com?
+  phrasing_ops: 1
   slug: cox-automotive-toptenlists-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The Trims API from Cox Automotive — 2 operation(s) for trims.
   name: Cox Automotive Trims API
+  phrasing_intents:
+  - id: IdwsVehicleTrimsIdByTrimIdGet
+    intent: Get one vehicle trim
+    question: What are the details of a single trim?
+  - id: IdwsVehicleTrimsGet
+    intent: List vehicle trims
+    question: Which trims are available for a given year and make?
+  phrasing_ops: 2
   slug: cox-automotive-trims-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The Typicals API from Cox Automotive — 1 operation(s) for typicals.
   name: Cox Automotive Typicals API
+  phrasing_intents:
+  - id: IdwsVehicleTypicalsGet
+    intent: Get typical mileage for a vehicle
+    question: What typical mileage does a vehicle usually have?
+  phrasing_ops: 1
   slug: cox-automotive-typicals-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The ValidateConfiguration API from Cox Automotive — 1 operation(s) for validateconfiguration.
   name: Cox Automotive Validate Configuration API
+  phrasing_intents:
+  - id: IdwsVehicleValidateconfigurationPost
+    intent: Validate a vehicle configuration
+    question: Is this combination of vehicle options valid for a consumer?
+  phrasing_ops: 1
   slug: cox-automotive-validateconfiguration-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The Values API from Cox Automotive — 1 operation(s) for values.
   name: Cox Automotive Values API
+  phrasing_intents:
+  - id: IdwsVehicleValuesPost
+    intent: Get a vehicle's wholesale value
+    question: What wholesale value does IDWS give a car with a given mileage?
+  phrasing_ops: 1
   slug: cox-automotive-values-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: All methods related to vehicles
   name: Cox Automotive Vehicle API
+  phrasing_intents:
+  - id: getByVersionCtoDefault
+    intent: Get 5-year cost-to-own for vehicles
+    question: What would my customers pay over five years for a set of vehicles in a given region?
+  - id: getByVersionPricingDefaultByClass
+    intent: Get KBB pricing for new or used cars
+    question: What does KBB call the sticker price for a new car?
+  - id: getByVersionRatingsExpert
+    intent: Get KBB expert vehicle ratings
+    question: What does Kelley Blue Book think of a car's safety and value?
+  - id: getByVersionRatingsConsumer
+    intent: Get user consumer ratings for a car
+    question: Can I see what regular car owners think of a model's reliability and styling?
+  - id: getByVersionReviewsExpert
+    intent: Get KBB editor reviews for a car
+    question: What does the Kelley Blue Book editor say about a car's driving and styling?
+  - id: getByVersionReviewsConsumer
+    intent: Get user reviews for a car
+    question: What do real owners like or dislike about a car?
+  - id: getByVersionVehiclelinks
+    intent: Get KBB.COM links for a car
+    question: Where can I find the KBB.COM page for a vehicle?
+  - id: getByVersionVehicle
+    intent: Get vehicle details
+    question: What features do I know about a vehicle before showing it?
+  phrasing_ops: 45
   slug: cox-automotive-vehicle-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The VehicleOptions API from Cox Automotive — 1 operation(s) for vehicleoptions.
   name: Cox Automotive Vehicle Options API
+  phrasing_intents:
+  - id: IdwsVehicleVehicleoptionsGet
+    intent: List a vehicle's options
+    question: What options are available for a vehicle?
+  phrasing_ops: 1
   slug: cox-automotive-vehicleoptions-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The VehicleSpecs API from Cox Automotive — 1 operation(s) for vehiclespecs.
   name: Cox Automotive Vehicle Specs API
+  phrasing_intents:
+  - id: IdwsVehicleVehiclespecsGet
+    intent: Get a vehicle's specifications
+    question: How do I see the specs of a particular car?
+  phrasing_ops: 1
   slug: cox-automotive-vehiclespecs-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The Vin API from Cox Automotive — 1 operation(s) for vin.
   name: Cox Automotive Vin API
+  phrasing_intents:
+  - id: IdwsVehicleVinIdByVinGet
+    intent: Look up vehicles by VIN
+    question: Which vehicles match a VIN I entered?
+  phrasing_ops: 1
   slug: cox-automotive-vin-api
 - baseURL: https://idws.datasolutions.coxautoinc.com
   baseurl_source: declared
   description: The Years API from Cox Automotive — 1 operation(s) for years.
   name: Cox Automotive Years API
+  phrasing_intents:
+  - id: IdwsVehicleYearsGet
+    intent: List vehicle model years
+    question: What model years are available for a make and model?
+  phrasing_ops: 1
   slug: cox-automotive-years-api
 - baseURL: https://api.manheim.com
   baseurl_source: declared
   description: The Batch Jobs API from Cox Automotive — 5 operation(s) for batch jobs.
   name: Cox Automotive Batch Jobs API
+  phrasing_intents:
+  - id: BatchJobs_GetBatchJobs
+    intent: List VIN batch jobs
+    question: Which VIN batch jobs have run recently?
+  - id: BatchJobs_PostBatchJob
+    intent: Submit a VIN batch job
+    question: How do I submit a batch of VINs for pricing?
+  - id: BatchJobs_GetBatchJob
+    intent: Get a VIN batch job
+    question: What is the status of one VIN batch job?
+  - id: BatchJobs_GetBatchJobOutputFile
+    intent: Download a VIN batch job's output
+    question: Where do I download the results of a VIN batch job?
+  - id: BatchJobs_GetBatchJobInputFile
+    intent: Download a VIN batch job's input
+    question: Can I download the VIN file I submitted to a batch job?
+  - id: BatchJobs_CancelBatchJob
+    intent: Cancel a VIN batch job
+    question: How do I stop a VIN batch job that is still running?
+  phrasing_ops: 6
   slug: cox-automotive-batch-jobs-api
 artifact_total: 46
 asyncapis:
@@ -218,7 +442,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/cox-automotive/capabilities/cox-automotive-capability-edges.yml
-  title: ''
+  title: Cox Automotive Business Capability Map
   type: CapabilityMap
   url: capabilities/cox-automotive-capability-edges.yml
 - group: other
@@ -439,7 +663,7 @@ plans:
 - name: Cox Automotive Plans Pricing
   plan_count: 0
   slug: cox-automotive-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 2
   name: Cox Automotive Rate Limits
@@ -489,7 +713,7 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
@@ -497,7 +721,7 @@ score:
     developer_ergonomics: 69.2
     discoverability: 71.4
     operational_transparency: 54.8
-  previous_composite: 50.6
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -514,8 +738,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

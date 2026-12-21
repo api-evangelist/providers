@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -28,20 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-11-21'
+  score: 51.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 234
   human_in_the_loop: 7
@@ -178,6 +185,11 @@ apis:
   slug: maevesocial-com-workspaces-api
 artifact_total: 41
 common:
+- group: other
+  href: https://artifacts.apis.io/maevesocial-com/capabilities/maevesocial-com-capability-edges.yml
+  title: Maeve Social Business Capability Map
+  type: CapabilityMap
+  url: capabilities/maevesocial-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/maevesocial-com/agentic-access/maevesocial-com-agentic-access.yml
   title: ''
@@ -303,6 +315,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://maevesocial.com/privacy
+- group: agent
+  title: Agent Skills
+  type: AgentSkills
+  url: https://github.com/maevesocial/maeve-agent
 created: '2026-11-17'
 description: Maeve Social is an Australian‑based SaaS platform that provides organic and paid social media management for agencies and brands. It supports scheduling, publishing, analytics, client approvals, and integrates with Instagram, Facebook, LinkedIn, TikTok, YouTube, Pinterest and X. The service offers a REST API, MCP for AI agents, and a CLI, enabling developers to automate workflows, retrieve analytics, and manage content across nine platforms. Operated by LILY DIA PTY LTD, Maeve Social emphasizes AI‑driven insights and a unified workspace for teams.
 image: https://maevesocial.com/og-home.jpg?v=4
@@ -335,18 +351,18 @@ modified: '2026-11-17'
 name: Maeve Social
 nav: Providers
 network: true
-overview: 'Maeve Social publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ads API, Analytics API, API Keys API, and 22 more. Tagged areas include Social Media Management, Social Scheduling, Social Analytics, and Creator Tools.
+overview: 'Maeve Social publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Ads API, Analytics API, API Keys API, and 22 more. Tagged areas include Social Media Management, Social Scheduling, Social Analytics, and Creator Tools.
 
 
   The Maeve Social catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Maeve Social''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 21 more developer resources.'
+  Maeve Social''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 23 more developer resources.'
 plans:
 - name: Maeve Social Plans Pricing
   plan_count: 3
   slug: maevesocial-com-plans-pricing
-random_paper: 13
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -362,32 +378,51 @@ rules:
   slug: maevesocial-com-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 46.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
-    base: 43.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 44.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.67
+    uncapped: 46.83
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.4
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 57.5
-    developer_ergonomics: 47.0
-    discoverability: 58.9
+    contract_quality: 60.7
+    developer_ergonomics: 45.9
+    discoverability: 66.1
     operational_transparency: 4.8
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - australia
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -403,13 +438,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
+screenshot: https://apis.io/screenshots/maevesocial-com/maevesocial-com-2026-12-08T225729.png
 security:
 - kind: authentication
   name: Maeve Social Authentication

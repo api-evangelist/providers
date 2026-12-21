@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: The Kamal CLI (`kamal`) is the primary command-line interface for packaging, shipping, and operating containerized web apps across one or more SSH-reachable servers. It reads `config/deploy.yml` (plus
@@ -122,6 +126,22 @@ common:
   title: kamal CLI
   type: CLI
   url: https://kamal-deploy.org/docs/commands/
+- group: build
+  title: kamal-proxy (Go)
+  type: Integrations
+  url: https://github.com/basecamp/kamal-proxy
+- group: build
+  title: kamal-skiff — static sites on nginx + SSI via Kamal
+  type: Integrations
+  url: https://github.com/basecamp/kamal-skiff
+- group: build
+  title: kamal-site — source for kamal-deploy.org
+  type: Integrations
+  url: https://github.com/basecamp/kamal-site
+- group: other
+  title: 37signals ONCE — single-tenant self-hosted apps deployed via Kamal
+  type: UseCases
+  url: https://once.com
 - group: commercial
   href: https://artifacts.apis.io/kamal-deploy/data-license/kamal-deploy-data-license.yml
   title: ''
@@ -139,18 +159,18 @@ network: true
 overview: 'Kamal is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Deployment, DevOps, Docker, Containers, and Zero Downtime.
 
 
-  Kamal''s developer surface includes documentation, getting-started guide, release notes, changelog, CLI, and 13 more developer resources.'
-random_paper: 12
+  Kamal''s developer surface includes documentation, getting-started guide, release notes, changelog, CLI, and 17 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 19.5
+  composite: 19.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.1
       weight: 0.15
     - against: base
       contribution: 4.8
@@ -159,7 +179,7 @@ score:
       weight: 0.1
     base: 16.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.52
+    uncapped: 19.68
   coverage:
     artifact_dirs: 5
     catalog_earned: 32.0
@@ -178,16 +198,16 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 19.3
+  previous_composite: 19.5
   provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -26,20 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.4
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -83,6 +90,11 @@ apis:
   slug: magento-watch-versions-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/magento-watch/capabilities/magento-watch-capability-edges.yml
+  title: magento-watch Business Capability Map
+  type: CapabilityMap
+  url: capabilities/magento-watch-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/magento-watch/agentic-access/magento-watch-agentic-access.yml
   title: ''
@@ -178,14 +190,14 @@ modified: '2026-10-30'
 name: magento-watch
 nav: Providers
 network: true
-overview: 'magento-watch publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Meta API, Patches API, Security API, and 3 more. Tagged areas include Company, Magento, Lifecycle, and Open Source.
+overview: 'magento-watch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Meta API, Patches API, Security API, and 3 more. Tagged areas include Company, Magento, Lifecycle, and Open Source.
 
 
   The magento-watch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  magento-watch''s developer surface includes changelog and 16 more developer resources.'
-random_paper: 11
+  magento-watch''s developer surface includes changelog and 17 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -201,34 +213,34 @@ rules:
   slug: magento-watch-rules
 score:
   band: thin
-  composite: 27.4
+  composite: 29.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.44
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 18.0
       weight: 0.15
-    base: 27.21
+    base: 28.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.45
+    uncapped: 29.39
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 55.9
+    contract_quality: 62.9
     developer_ergonomics: 0.0
     discoverability: 75.0
     operational_transparency: 23.8
-  previous_composite: 26.7
+  previous_composite: 29.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -243,9 +255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

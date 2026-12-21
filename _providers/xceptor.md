@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -223,6 +227,10 @@ common:
   title: ''
   type: Platform
   url: https://www.xceptor.com/platform
+- group: other
+  title: ''
+  type: Solutions
+  url: https://www.xceptor.com/solutions
 - group: company
   title: ''
   type: Blog
@@ -287,6 +295,10 @@ common:
   title: ''
   type: Azure Marketplace
   url: https://azuremarketplace.microsoft.com/en-us/marketplace/apps/xceptor.xceptor
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.xceptor.com/partners
 - group: commercial
   href: https://artifacts.apis.io/xceptor/terms/xceptor-terms-of-service.yml
   title: ''
@@ -427,12 +439,12 @@ overview: 'Xceptor publishes 3 API contracts, indexed on the [APIs.io](https://a
   The Xceptor catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Xceptor''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, support, training material, academy / training, and 28 more developer resources.'
+  Xceptor''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, support, training material, academy / training, and 30 more developer resources.'
 plans:
 - name: Xceptor Plans Pricing
   plan_count: 1
   slug: xceptor-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Xceptor Rate Limits
@@ -451,14 +463,14 @@ rules:
   slug: xceptor-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 35.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 15.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -468,7 +480,7 @@ score:
       weight: 0.1
     base: 36.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.43
+    uncapped: 35.66
   coverage:
     artifact_dirs: 24
     catalog_earned: 42.3
@@ -476,7 +488,7 @@ score:
     catalog_gap: 72.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 34.0
     contract_governance: 9.8
@@ -484,7 +496,7 @@ score:
     developer_ergonomics: 25.6
     discoverability: 64.3
     operational_transparency: 11.9
-  previous_composite: 35.6
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     contracts:
@@ -497,9 +509,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -513,7 +525,7 @@ security:
 - kind: domain-security
   name: Xceptor Domain Security
   slug: xceptor-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: xceptor
 tags:
 - API Integration

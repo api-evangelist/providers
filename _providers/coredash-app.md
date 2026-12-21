@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: 'Per-project JSON-RPC 2.0 API at POST /api/mcp that follows the Model Context Protocol (tools/call) and returns real-user Core Web Vitals data through the get_metrics, get_timeseries and get_histogram '
@@ -160,6 +164,10 @@ common:
   title: ''
   type: Documentation
   url: https://www.coredash.app/core-web-vitals-mcp-server
+- group: other
+  title: ''
+  type: Features
+  url: https://www.coredash.app/features
 - group: commercial
   title: ''
   type: Pricing
@@ -213,11 +221,11 @@ common:
   type: DataLicense
   url: data-license/coredash-app-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://coredash.app/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.coredash.app/.well-known/agent-skills/index.json
 created: '2026-11-04'
@@ -235,12 +243,12 @@ network: true
 overview: 'CoreDash is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Core Web Vitals, Real User Monitoring, Web Performance, and Observability.
 
 
-  CoreDash''s developer surface includes authentication, API reference, documentation, pricing, signup flow, support, and 28 more developer resources.'
+  CoreDash''s developer surface includes authentication, API reference, documentation, pricing, signup flow, support, and 29 more developer resources.'
 plans:
 - name: CoreDash Plans Pricing
   plan_count: 4
   slug: coredash-app-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: CoreDash Rate Limits
@@ -251,19 +259,19 @@ scopes:
   slug: coredash-app-scopes
   summary_line: 1 scope
 score:
-  band: developing
-  composite: 39.3
+  band: thin
+  composite: 39.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 1.94
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 28.0
       weight: 0.15
     base: 37.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.29
+    uncapped: 39.23
   coverage:
     artifact_dirs: 21
     catalog_earned: 64.0
@@ -271,7 +279,7 @@ score:
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: -0.1
   facets:
     access_clarity: 74.5
     contract_governance: 18.2
@@ -285,7 +293,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.2
+  previous_composite: 39.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -294,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

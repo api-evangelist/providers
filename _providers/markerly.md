@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.6
-  scored_at: '2026-11-21'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: A first-party FFmpeg media-processing microservice Markerly runs on Google Cloud Run. It exposes two documented JSON/HTTP operations — a health check and a thumbnail generator that renders a JPEG fram
@@ -157,25 +164,25 @@ plans:
 - name: Markerly Plans Pricing
   plan_count: 0
   slug: markerly-plans-pricing
-random_paper: 3
+random_paper: 31
 rate_limits:
 - limit_count: 2
   name: Markerly Rate Limits
   slug: markerly-rate-limits
 score:
   band: emerging
-  composite: 24.7
+  composite: 24.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.8
+      contribution: 0.81
       facet: regulatory
       mean: 13.3
-      score: 18.6
+      score: 18.7
       weight: 0.15
-    base: 23.86
+    base: 23.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.65
+    uncapped: 24.53
   coverage:
     artifact_dirs: 19
     catalog_earned: 45.0
@@ -188,10 +195,10 @@ score:
     access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 73.2
     operational_transparency: 23.8
-  previous_composite: 24.7
+  previous_composite: 24.5
   provenance:
     conformance: first-party
   regulatory:
@@ -199,9 +206,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -216,7 +223,7 @@ security:
 - kind: domain-security
   name: Markerly Domain Security
   slug: markerly-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: markerly
 tags:
 - Company

@@ -26,22 +26,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
@@ -95,7 +99,7 @@ overview: 'Phathom Pharmaceuticals is profiled on the [APIs.io](https://apis.io/
 
 
   Phathom Pharmaceuticals'' developer surface includes documentation, support, and 5 more developer resources.'
-random_paper: 8
+random_paper: 28
 score:
   band: minimal
   composite: 10.5
@@ -140,8 +144,8 @@ score:
     regime: Health
     regime_id: health
     score: 10.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

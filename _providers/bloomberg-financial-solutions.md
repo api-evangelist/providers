@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Core Bloomberg API providing real-time and reference data access for financial applications across trading, risk, analytics, and compliance workflows.
@@ -111,7 +115,7 @@ common:
   type: Website
   url: https://bloomberg.com
 - group: other
-  title: ''
+  title: Bloomberg
   type: ParentCompany
   url: https://apis.io/providers/bloomberg/
 - group: auth
@@ -171,6 +175,16 @@ coverage:
   checked: '2026-11-25'
   detail: BLPAPI is a terminal/B-PIPE session protocol documented publicly only at bloomberg.github.io/blpapi-docs, while developer.bloomberg.com shows only a Log In link and the www.bloomberg.com/professional product pages refuse anonymous fetches; no HTTP contract is published.
   evidence:
+  - status: 401
+    url: https://api.bloomberg.com/mcp
+  - status: 403
+    url: https://www.bloomberg.com/mcp
+  - status: 403
+    url: https://developer.bloomberg.com/api/mcp
+  - status: 403
+    url: https://bloomberg.com/mcp
+  - status: 403
+    url: https://bloomberg.com
   - status: 200
     url: https://developer.bloomberg.com/
   - status: 403
@@ -212,33 +226,33 @@ plans:
 - name: Bloomberg Financial Solutions Plans Pricing
   plan_count: 0
   slug: bloomberg-financial-solutions-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Bloomberg Financial Solutions Rate Limits
   slug: bloomberg-financial-solutions-rate-limits
 score:
   band: emerging
-  composite: 22.1
+  composite: 22.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.35
+      contribution: 1.59
       facet: regulatory
       mean: 20.6
-      score: 29.6
+      score: 31.2
       weight: 0.15
     base: 20.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.11
+    uncapped: 22.35
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 27.7
     contract_governance: 0.0
@@ -246,16 +260,16 @@ score:
     developer_ergonomics: 30.2
     discoverability: 73.2
     operational_transparency: 14.3
-  previous_composite: 22.3
+  previous_composite: 22.1
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 29.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

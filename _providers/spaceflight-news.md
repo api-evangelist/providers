@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -50,7 +54,7 @@ agentic_access:
   operation_count: 7
   slug: spaceflight-news-agentic-access
   summary_line: 7 operations
-api_count: 5
+api_count: 1
 apis:
 - description: Sister API by The Space Devs, used by SNAPI to relate news articles to specific launches and events. Provides upcoming/previous launch data, events, agencies, astronauts, expeditions, spacecraft, laun
   name: Launch Library 2 API
@@ -170,6 +174,10 @@ common:
   title: ''
   type: Documentation
   url: https://api.spaceflightnewsapi.net/v4/docs/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://spaceflightnewsapi.net/users/
 - group: other
   title: ''
   type: Repository
@@ -364,14 +372,14 @@ modified: '2026-10-06'
 name: Spaceflight News
 nav: Providers
 network: true
-overview: 'Spaceflight News is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Articles API, Blogs API, Info API, and 2 more. Tagged areas include News, Space, Spaceflight, Aerospace, and Open Source.
+overview: 'Spaceflight News publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Articles API, Blogs API, Info API, and 2 more. Tagged areas include News, Space, Spaceflight, Aerospace, and Open Source.
 
 
   The Spaceflight News catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Spaceflight News'' developer surface includes engineering blog, API reference, documentation, changelog, FAQ, tooling, and 26 more developer resources.'
-random_paper: 0
+  Spaceflight News'' developer surface includes engineering blog, API reference, documentation, changelog, FAQ, tooling, and 27 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -398,52 +406,52 @@ rules:
   slug: spaceflight-news-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 33.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
-    base: 27.31
+    base: 34.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.66
+    uncapped: 33.64
   coverage:
     artifact_dirs: 25
-    catalog_earned: 69.0
+    catalog_earned: 66.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 31.0
+    catalog_gap: 34.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 6.9
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 31.9
-    developer_ergonomics: 23.3
-    discoverability: 71.4
+    contract_quality: 54.2
+    developer_ergonomics: 32.6
+    discoverability: 66.1
     operational_transparency: 28.6
-  previous_composite: 22.7
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 5
-      marker_coverage: 100.0
+      derived: 1
+      marker_coverage: 20.0
       total: 5
-    mcp: derived
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

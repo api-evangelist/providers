@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.angle.money
@@ -235,7 +239,7 @@ common:
   type: ContributionGuide
   url: https://github.com/AngleProtocol/angle-core/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: GPL-3.0
   type: License
   url: https://github.com/AngleProtocol/angle-core/blob/main/LICENSE
 - group: auth
@@ -362,7 +366,7 @@ overview: 'Angle publishes 2 API contracts, indexed on the [APIs.io](https://api
 
 
   Angle''s developer surface includes engineering blog, authentication, documentation, and 26 more developer resources.'
-random_paper: 15
+random_paper: 39
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -378,14 +382,14 @@ rules:
   slug: angle-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: base
       contribution: 0.73
@@ -394,7 +398,7 @@ score:
       weight: 0.1
     base: 32.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.77
+    uncapped: 33.17
   coverage:
     artifact_dirs: 26
     catalog_earned: 41.5
@@ -402,7 +406,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 6.4
     contract_governance: 18.2
@@ -413,7 +417,7 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 32.9
+  previous_composite: 32.8
   provenance:
     conformance: derived
     contracts:
@@ -428,9 +432,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -445,7 +449,7 @@ security:
 - kind: domain-security
   name: Angle Domain Security
   slug: angle-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: angle-build-borrow-transaction

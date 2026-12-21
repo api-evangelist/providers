@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 18
 apis:
 - description: 'Connect IQ is Garmin''s open platform for building wearable apps that run on Garmin watches and cycling computers. Developers write apps in Monkey C — Garmin''s purpose-built object-oriented language — '
@@ -168,11 +172,11 @@ common:
   type: Portal
   url: https://www.garmin.com
 - group: start
-  title: ''
+  title: Garmin Developer Portal
   type: Portal
   url: https://developer.garmin.com/
 - group: docs
-  title: ''
+  title: Connect IQ Documentation
   type: Documentation
   url: https://developer.garmin.com/connect-iq/overview/
 - group: build
@@ -180,83 +184,83 @@ common:
   type: GitHubOrganization
   url: https://github.com/garmin
 - group: operate
-  title: ''
+  title: Garmin Developer Forums
   type: Forums
   url: https://forums.garmin.com/developer/
 - group: start
-  title: ''
+  title: Garmin Connect Developer Program Application
   type: Signup
   url: https://developer.garmin.com/gc-developer-program/overview/
 - group: other
-  title: ''
+  title: Connect IQ Store
   type: AppMarketplace
   url: https://apps.garmin.com/
 - group: operate
-  title: ''
+  title: Garmin Connect Status
   type: StatusPage
   url: https://connect.garmin.com/status/
 - group: build
-  title: ''
+  title: Connect IQ Apps (Monkey C samples)
   type: SDKs
   url: https://github.com/garmin/connectiq-apps
 - group: build
-  title: ''
+  title: Connect IQ Android SDK
   type: SDKs
   url: https://github.com/garmin/connectiq-android-sdk
 - group: build
-  title: ''
+  title: Connect IQ iOS Companion SDK
   type: SDKs
   url: https://github.com/garmin/connectiq-companion-app-sdk-ios
 - group: build
-  title: ''
+  title: FIT Python SDK
   type: SDKs
   url: https://github.com/garmin/fit-python-sdk
 - group: build
-  title: ''
+  title: FIT JavaScript SDK
   type: SDKs
   url: https://github.com/garmin/fit-javascript-sdk
 - group: build
-  title: ''
+  title: FIT Java SDK
   type: SDKs
   url: https://github.com/garmin/fit-java-sdk
 - group: build
-  title: ''
+  title: FIT C SDK
   type: SDKs
   url: https://github.com/garmin/fit-c-sdk
 - group: build
-  title: ''
+  title: FIT C++ SDK
   type: SDKs
   url: https://github.com/garmin/fit-cpp-sdk
 - group: build
-  title: ''
+  title: FIT C# SDK
   type: SDKs
   url: https://github.com/garmin/fit-csharp-sdk
 - group: build
-  title: ''
+  title: FIT Swift SDK
   type: SDKs
   url: https://github.com/garmin/fit-swift-sdk
 - group: build
-  title: ''
+  title: FIT Objective-C SDK
   type: SDKs
   url: https://github.com/garmin/fit-objective-c-sdk
 - group: build
-  title: ''
+  title: FIT SDK Tools
   type: Tools
   url: https://github.com/garmin/fit-sdk-tools
 - group: build
-  title: ''
+  title: LIDAR-Lite Arduino Library
   type: Tools
   url: https://github.com/garmin/LIDARLite_Arduino_Library
 - group: commercial
-  title: ''
+  title: Garmin Connect Privacy Policy
   type: PrivacyPolicy
   url: https://www.garmin.com/en-US/privacy/connect/
 - group: company
-  title: ''
+  title: Garmin Blog
   type: Blog
   url: https://www.garmin.com/en-US/blog/
 - group: company
-  title: ''
+  title: Garmin Newsroom
   type: Press
   url: https://www.garmin.com/en-US/newsroom/
 - group: company
@@ -313,7 +317,7 @@ overview: 'Garmin is listed with 18 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Garmin''s developer surface includes support, developer portal, documentation, signup flow, tooling, engineering blog, and 33 more developer resources.'
-random_paper: 22
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -329,18 +333,18 @@ rules:
   slug: garmin-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 28.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.14
       facet: regulatory
       mean: 12.1
-      score: 11.7
+      score: 13.0
       weight: 0.15
     base: 28.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.3
+    uncapped: 28.5
   coverage:
     artifact_dirs: 17
     catalog_earned: 40.8
@@ -348,7 +352,7 @@ score:
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.3
+  delta: 0.2
   facets:
     access_clarity: 19.1
     contract_governance: 22.0
@@ -356,7 +360,7 @@ score:
     developer_ergonomics: 41.9
     discoverability: 64.3
     operational_transparency: 28.6
-  previous_composite: 20.0
+  previous_composite: 28.3
   provenance:
     conformance: derived
     contracts:
@@ -370,10 +374,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 13.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

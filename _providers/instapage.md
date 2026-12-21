@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -57,56 +61,189 @@ apis:
   baseurl_source: declared
   description: Create, read, rename and delete Instapage workspaces — the top-level tenant container that holds a customer's landing pages, integrations, domains and assets.
   name: Instapage Workspaces API
+  phrasing_intents:
+  - id: listWorkspaces
+    intent: List workspaces
+    question: Which workspaces does my API token have access to?
+  - id: createWorkspace
+    intent: Create a workspace
+    question: How do I create a new workspace for my account?
+  - id: getWorkspace
+    intent: Get a workspace
+    question: What are the details of a specific workspace?
+  - id: renameWorkspace
+    intent: Rename a workspace
+    question: How do I rename an existing workspace?
+  - id: deleteWorkspace
+    intent: Delete a workspace
+    question: How do I delete a workspace?
+  phrasing_ops: 5
   slug: instapage-workspaces-api
 - baseURL: https://api.instapage.com/v1
   baseurl_source: declared
   description: Bulk visit, conversion and lead statistics for pages and experiences.
   name: Instapage Analytics API
+  phrasing_intents:
+  - id: getAnalytics
+    intent: Get page analytics for a workspace
+    question: How do I pull page views and conversions for a workspace over a date range?
+  phrasing_ops: 1
   slug: instapage-analytics-api
 - baseURL: https://api.instapage.com/v1
   baseurl_source: declared
   description: Image asset folders and images inside a workspace.
   name: Instapage Assets API
+  phrasing_intents:
+  - id: listImageFolders
+    intent: List image folders in a workspace
+    question: Which image folders exist in my workspace?
+  - id: listImagesInFolder
+    intent: List images in an image folder
+    question: What images are in a particular image folder?
+  - id: uploadImage
+    intent: Upload an image to an image folder
+    question: How do I upload a new image to an image folder?
+  phrasing_ops: 3
   slug: instapage-assets-api
 - baseURL: https://api.instapage.com/v1
   baseurl_source: declared
   description: Collections are groups of pages sharing one template with placeholder-driven content, plus the individual collection pages inside them.
   name: Instapage Collections API
+  phrasing_intents:
+  - id: listCollections
+    intent: List a workspace's collections
+    question: Which landing page collections exist in my workspace?
+  - id: getCollection
+    intent: Get one collection
+    question: How do I look up a single collection by its ID?
+  - id: listCollectionPages
+    intent: List pages in a collection
+    question: Which pages are in a particular collection?
+  - id: createCollectionPage
+    intent: Add a page to a collection
+    question: How do I add a new page to an existing collection?
+  - id: publishCollectionPage
+    intent: Publish a collection page
+    question: How do I make a collection page live for visitors?
+  - id: unpublishCollectionPage
+    intent: Take a collection page offline
+    question: How do I take a collection page offline without deleting it?
+  - id: deleteCollectionPage
+    intent: Delete a collection page
+    question: How do I permanently remove a page from a collection?
+  phrasing_ops: 7
   slug: instapage-collections-api
 - baseURL: https://api.instapage.com/v1
   baseurl_source: declared
   description: Custom domains connected to a workspace.
   name: Instapage Domains API
+  phrasing_intents:
+  - id: listDomains
+    intent: List custom domains for a workspace
+    question: Which custom domains are connected to my workspace?
+  phrasing_ops: 1
   slug: instapage-domains-api
 - baseURL: https://api.instapage.com/v1
   baseurl_source: declared
   description: A/B and AI experiments running against landing pages.
   name: Instapage Experiments API
+  phrasing_intents:
+  - id: listExperiments
+    intent: List experiments in a workspace
+    question: Which A/B experiments are running in my workspace?
+  phrasing_ops: 1
   slug: instapage-experiments-api
 - baseURL: https://api.instapage.com/v1
   baseurl_source: declared
   description: Retrieve and delete the lead data captured by landing page forms.
   name: Instapage Form Submissions API
+  phrasing_intents:
+  - id: retrieveFormSubmissions
+    intent: Get form submissions from pages
+    question: How do I pull form submissions from specific landing pages?
+  - id: deleteFormSubmissions
+    intent: Delete form submissions
+    question: How do I permanently delete form submissions?
+  phrasing_ops: 2
   slug: instapage-form-submissions-api
 - baseURL: https://api.instapage.com/v1
   baseurl_source: declared
   description: Groups (folders) organise landing pages inside a workspace.
   name: Instapage Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List folders in a workspace
+    question: What folders exist in my workspace?
+  - id: createGroup
+    intent: Create a folder in a workspace
+    question: How do I create a new folder to organize pages?
+  - id: updateGroup
+    intent: Rename a folder
+    question: Can I rename an existing folder?
+  - id: deleteGroup
+    intent: Delete an empty folder
+    question: How do I delete a folder I no longer need?
+  phrasing_ops: 4
   slug: instapage-groups-api
 - baseURL: https://api.instapage.com/v1
   baseurl_source: declared
   description: Create, retrieve, update, publish, export and delete Instapage landing pages.
   name: Instapage Pages API
+  phrasing_intents:
+  - id: listPages
+    intent: List pages in a workspace
+    question: Which landing pages exist in my workspace?
+  - id: getPage
+    intent: Get a page's details
+    question: What are the details of one page in my workspace?
+  - id: updatePage
+    intent: Move a page between groups
+    question: Can I move a page into a different group?
+  - id: deletePage
+    intent: Delete a page
+    question: How do I delete a page from my workspace?
+  - id: publishPage
+    intent: Publish a page
+    question: How do I publish a landing page so it goes live?
+  - id: updatePublishedPageUrl
+    intent: Change a published page's URL
+    question: Can I change the URL of a page that is already published?
+  - id: unpublishPage
+    intent: Unpublish a page
+    question: Can I take a published page offline again?
+  - id: searchPages
+    intent: Search pages across workspaces
+    question: Can I find a page by its title across all my workspaces?
+  phrasing_ops: 10
   slug: instapage-pages-api
 - baseURL: https://api.instapage.com/v1
   baseurl_source: declared
   description: Personalized experiences attached to a landing page.
   name: Instapage Personalizations API
+  phrasing_intents:
+  - id: listPersonalizations
+    intent: List a page's personalized experiences
+    question: What personalized experiences are set up on a landing page?
+  phrasing_ops: 1
   slug: instapage-personalizations-api
 - baseURL: https://api.instapage.com/v1
   baseurl_source: declared
   description: Manage the people who have access to a workspace and their access levels.
   name: Instapage Team Members API
+  phrasing_intents:
+  - id: listTeamMembers
+    intent: List team members in a workspace
+    question: Who are the team members of a workspace?
+  - id: inviteTeamMembers
+    intent: Invite new team members to a workspace
+    question: How do I invite new people to a workspace?
+  - id: updateTeamMembers
+    intent: Change roles of existing team members
+    question: How do I change the roles of team members already in a workspace?
+  - id: removeTeamMembers
+    intent: Remove team members from a workspace
+    question: How do I remove people from a workspace?
+  phrasing_ops: 4
   slug: instapage-team-members-api
 artifact_total: 37
 collections:
@@ -305,7 +442,7 @@ common:
   url: rate-limits/instapage-rate-limits.yml
 - group: agent
   href: https://artifacts.apis.io/instapage/skills/_index.yml
-  title: ''
+  title: Instapage Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: auth
@@ -414,7 +551,7 @@ plans:
 - name: Instapage Plans Pricing
   plan_count: 3
   slug: instapage-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 2
   name: Instapage Rate Limits
@@ -434,14 +571,14 @@ rules:
   slug: instapage-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.43
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 24.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -451,7 +588,7 @@ score:
       weight: 0.1
     base: 43.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.05
+    uncapped: 44.36
   coverage:
     artifact_dirs: 38
     catalog_earned: 64.5
@@ -459,7 +596,7 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.4
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
@@ -467,7 +604,7 @@ score:
     developer_ergonomics: 49.4
     discoverability: 71.4
     operational_transparency: 54.8
-  previous_composite: 46.6
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -483,9 +620,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

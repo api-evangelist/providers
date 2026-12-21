@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-12-12'
+  score: 53.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -278,7 +282,7 @@ plans:
 - name: Corpus Iuris Plans Pricing
   plan_count: 4
   slug: corpusiuris-mx-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Corpus Iuris Rate Limits
@@ -303,18 +307,18 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 53.4
+  composite: 53.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.64
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 26.0
       weight: 0.15
     base: 51.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.36
+    uncapped: 53.3
   coverage:
     artifact_dirs: 33
     catalog_earned: 86.8
@@ -343,7 +347,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.5
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -359,9 +363,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

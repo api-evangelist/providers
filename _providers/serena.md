@@ -21,7 +21,7 @@ modified: '2026-08-17'
 name: Serena
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 38
 slug: serena
 tags:
 - Venture Capital

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -120,7 +124,7 @@ common:
   type: ContributionGuide
   url: https://github.com/bennettoxford/openprescribing/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/bennettoxford/openprescribing/blob/main/LICENSE
 - group: agent
@@ -243,7 +247,7 @@ overview: 'OpenPrescribing publishes 1 API contract, indexed on the [APIs.io](ht
 
 
   OpenPrescribing''s developer surface includes documentation, API reference, support, engineering blog, getting-started guide, and 26 more developer resources.'
-random_paper: 14
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -259,14 +263,14 @@ rules:
   slug: openprescribing-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 33.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.23
+      contribution: -1.13
       facet: regulatory
       mean: 12.1
-      score: 3.9
+      score: 4.6
       weight: 0.15
     - against: base
       contribution: -1.01
@@ -275,7 +279,7 @@ score:
       weight: 0.1
     base: 35.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.85
+    uncapped: 32.95
   coverage:
     artifact_dirs: 28
     catalog_earned: 50.8
@@ -283,7 +287,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -302,7 +306,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 33.3
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,9 +322,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 3.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -6,7 +6,7 @@
   {
    "band": "exemplar",
    "label": "Exemplar",
-   "range": "66.5+",
+   "range": "66.6+",
    "blurb": "Reference-quality API operations across every facet.",
    "count": 14,
    "shown": 14,
@@ -16,7 +16,7 @@
      "slug": "snowflake",
      "description": "Snowflake is a cloud-based data platform delivering data warehousing, data lakes, data engineering, data science and data application development as a single managed service across AWS, Azure and Google Cloud. Its developer surface is a 47-document OpenAPI corpus over /api/v2 covering databases, schemas, tables, Iceberg and dynamic tables, warehouses, tasks, pipes, streams, roles and grants, plus a SQL API for arbitrary statements and a Cortex family for AI inference, semantic analytics and retrieval. Snowflake also serves a SCIM 2.0 identity endpoint, an Apache Iceberg REST Catalog, and an account-hosted Model Context Protocol server that exposes Cortex tools to agents under Snowflake RBAC.",
      "screenshot": "https://artifacts.apis.io/snowflake/screenshots/snowflake-2026-06-20T194110.png",
-     "score": 81.7,
+     "score": 81.9,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -27,16 +27,16 @@
       "developer_ergonomics": 80.8,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 41.8,
+      "score": 42.8,
       "matched_via": "fallback"
      },
-     "agent_score": 48.3,
+     "agent_score": 49.0,
      "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
@@ -66,7 +66,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": true,
-      "cli": "full"
+      "cli": "full",
+      "oss_license_coverage": "full",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 1
     },
@@ -75,7 +79,7 @@
      "slug": "amazon-redshift",
      "description": "Amazon Redshift is a fast, fully managed cloud data warehouse from AWS that makes it simple and cost-effective to analyze all your data using standard SQL and existing BI tools. It exposes three APIs - the provisioned Redshift cluster API, the Redshift Data API for running SQL over HTTPS, and Redshift Serverless for workgroups and namespaces.",
      "screenshot": "https://artifacts.apis.io/amazon-redshift/screenshots/amazon-redshift-2026-06-20T171811.png",
-     "score": 77.9,
+     "score": 78.1,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -86,16 +90,16 @@
       "developer_ergonomics": 89.5,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 32.7,
+      "score": 34.1,
       "matched_via": "fallback"
      },
-     "agent_score": 36.0,
+     "agent_score": 36.2,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -125,7 +129,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na"
      },
      "rank": 2
     },
@@ -145,16 +153,16 @@
       "developer_ergonomics": 79.1,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 31.4,
+      "score": 31.9,
       "matched_via": "fallback"
      },
-     "agent_score": 59.5,
+     "agent_score": 60.0,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -184,7 +192,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "served",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 3
     },
@@ -193,7 +205,7 @@
      "slug": "sigma-computing",
      "description": "Sigma Computing is a warehouse-first analytics and business-application platform. Instead of extracting data into its own store, Sigma queries the customer's cloud data warehouse live — Snowflake, Databricks, BigQuery, Redshift, Amazon Athena, PostgreSQL and ClickHouse — and puts a spreadsheet-style interface, governed data models, input tables with write-back, pixel-perfect paginated reports, embedded white-label analytics and AI agents on top of it. The developer surface is a 274-operation REST API (OpenAPI 3.1) covering workbooks, data models, reports, connections, members, teams, workspaces, permissions, user attributes, tenants, templates and API connectors; a first-party Rust CLI generated from that same OpenAPI; a remote OAuth-protected MCP server that lets AI assistants search, describe and query governed data in natural language; JavaScript embed and plugin SDKs; and three Apache-2.0 agent skills Sigma publishes for Claude Code, Cursor, Codex and Snowflake Cortex Code.",
      "screenshot": "https://artifacts.apis.io/sigma-computing/screenshots/sigma-computing-2026-09-02T155428.png",
-     "score": 74.8,
+     "score": 75.1,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -204,13 +216,13 @@
       "developer_ergonomics": 86.0,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 45.1,
+      "score": 47.0,
       "matched_via": "fallback"
      },
      "agent_score": 62.7,
@@ -243,92 +255,37 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "full"
+      "cli": "full",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 4
-    },
-    {
-     "name": "Clarivate",
-     "slug": "clarivate",
-     "description": "Clarivate is a global information services company providing data, insights and analytics across academia and government, life sciences and healthcare, and intellectual property. It publishes 26 machine-readable API contracts through one developer portal at developer.clarivate.com, each fetchable at developer.clarivate.com/apis/<api>/swagger, and serves them through a single gateway at api.clarivate.com. The estate spans Web of Science publication and citation data, Journal Citation Reports metrics, InCites benchmarking, Derwent patent and trademark intelligence, Converis research information management, Cortellis life sciences intelligence, and COUNTER R5 usage reporting over NISO SUSHI. Access is by API key or OAuth 2.0 client credentials, issued per registered application; every plan but the Web of Science Starter Free Trial is entitled from an institutional subscription and approved by Clarivate.",
-     "screenshot": "https://artifacts.apis.io/clarivate/screenshots/clarivate-2026-06-20T174437.png",
-     "score": 72.7,
-     "band": "exemplar",
-     "band_label": "Exemplar",
-     "facets": {
-      "discoverability": 83.9,
-      "contract_quality": 74.4,
-      "contract_governance": 33.3,
-      "operational_transparency": 78.6,
-      "developer_ergonomics": 64.5,
-      "access_clarity": 74.5
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 41.4,
-      "matched_via": "tags"
-     },
-     "agent_score": 31.7,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": "documented",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "documented",
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "mostly",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 5
     },
     {
      "name": "Treasure Data",
      "slug": "treasure-data",
      "description": "Treasure Data — rebranded Treasure AI in April 2026 — is an enterprise customer data platform that unifies first-party customer data and activates it across marketing, service and AI agent workloads. It publishes eight OpenAPI descriptions covering 405 operations: the Treasure Data API v3 for databases, tables, query jobs, schedules and access control; the CDP (Audience) API for parent segments, segments, journeys, funnels, predictive segments and activations; the LLM API for AI agents, chats and knowledge bases; Treasure Workflow for Digdag orchestration; a Data Warehouse Integration API for Snowflake and Databricks; the Personalization Service for real-time offers; and Postback v1 and v2 for event ingestion. Queries run on Trino/Presto and Hive. An official MCP server exposes 23 tools over stdio and the documentation site serves a live remote MCP endpoint.",
      "screenshot": "https://artifacts.apis.io/treasure-data/screenshots/treasure-data-2026-06-20T195643.png",
-     "score": 72.6,
+     "score": 72.9,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 80.0,
-      "contract_quality": 63.2,
+      "contract_quality": 63.6,
       "contract_governance": 41.7,
       "operational_transparency": 69.0,
       "developer_ergonomics": 81.4,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 30.9,
+      "score": 32.4,
       "matched_via": "fallback"
      },
      "agent_score": 53.4,
@@ -361,92 +318,100 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "three_quarters"
+      "cli": "three_quarters",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 6
+     "rank": 5
     },
     {
-     "name": "TextQL",
-     "slug": "textql",
-     "description": "TextQL is an enterprise AI data platform built around Ana, an AI data scientist that connects to a company's warehouses, databases, BI tools and SaaS APIs and answers questions in plain language. Ana writes SQL, runs Python in a managed gVisor sandbox, searches the web, and produces charts, dashboards, scheduled reports (Playbooks) and long-running monitors (Agents) on top of a governed Ontology semantic layer. TextQL ships a public REST platform API in two generations — a v1 Connect-RPC surface and a REST-native v2 — plus an OAuth-authorized remote MCP server that exposes Ana to Claude, Cursor, ChatGPT, Copilot and any MCP-compatible client. First-party TypeScript and Python SDKs, embeddable iframe surfaces for Ana, dashboards and data apps, SAML/OIDC single sign-on with SCIM 2.0 provisioning, and self-hosted Helm deployment into a customer VPC round out the developer surface.",
-     "screenshot": "https://artifacts.apis.io/textql/screenshots/textql-2026-09-02T163306.png",
-     "score": 71.8,
+     "name": "Clarivate",
+     "slug": "clarivate",
+     "description": "Clarivate is a global information services company providing data, insights and analytics across academia and government, life sciences and healthcare, and intellectual property. It publishes 26 machine-readable API contracts through one developer portal at developer.clarivate.com, each fetchable at developer.clarivate.com/apis/<api>/swagger, and serves them through a single gateway at api.clarivate.com. The estate spans Web of Science publication and citation data, Journal Citation Reports metrics, InCites benchmarking, Derwent patent and trademark intelligence, Converis research information management, Cortellis life sciences intelligence, and COUNTER R5 usage reporting over NISO SUSHI. Access is by API key or OAuth 2.0 client credentials, issued per registered application; every plan but the Web of Science Starter Free Trial is entitled from an institutional subscription and approved by Clarivate.",
+     "screenshot": "https://artifacts.apis.io/clarivate/screenshots/clarivate-2026-06-20T174437.png",
+     "score": 71.9,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
-      "discoverability": 80.0,
-      "contract_quality": 56.5,
-      "contract_governance": 31.8,
-      "operational_transparency": 45.2,
-      "developer_ergonomics": 79.1,
-      "access_clarity": 68.1
+      "discoverability": 83.9,
+      "contract_quality": 74.4,
+      "contract_governance": 33.3,
+      "operational_transparency": 78.6,
+      "developer_ergonomics": 64.5,
+      "access_clarity": 74.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 23.6,
-      "matched_via": "fallback"
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 36.1,
+      "matched_via": "tags"
      },
-     "agent_score": 64.1,
+     "agent_score": 31.7,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": "documented",
-      "mcp_server": "verified",
-      "auth_clarity": "served",
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
       "idempotency": false,
       "error_semantics": "verified",
       "openapi_examples": "verified",
       "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": "verified",
+      "event_surface_described": false,
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
-      "dry_run_mode": true,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
+      "dry_run_mode": false,
+      "delegated_identity": "documented",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
       "agentic_commerce": false,
       "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
+      "operation_distinctiveness": "mostly",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
-      "markdown_negotiation": true,
+      "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "three_quarters"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 7
+     "rank": 6
     },
     {
      "name": "Yunqi (ClickZetta / Singdata Lakehouse)",
      "slug": "yunqi",
      "description": "Yunqi (云器科技, English brands ClickZetta and Singdata) is a cloud-native AI Lakehouse company that unifies structured, semi-structured, and unstructured data on Apache Iceberg behind a single vectorized SQL engine. Its proprietary Generic Incremental Computation (GIC) model powers Dynamic Table pipelines, compute-storage separation, and native AI capabilities such as vector search, LLM functions, and Semantic Views. The platform is consumed programmatically through JDBC, an official Python connector (PEP 249), a Java SDK, the ZettaPark DataFrame API, a dbt adapter, a SQLAlchemy dialect, a Go client, and an AI-agent-friendly CLI, delivered as a fully managed SaaS on Alibaba Cloud, Tencent Cloud, and AWS. Backed by Qiming Venture Partners.",
      "screenshot": "https://artifacts.apis.io/yunqi/screenshots/yunqi-2026-09-02T171409.png",
-     "score": 71.6,
+     "score": 71.4,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
       "discoverability": 86.7,
-      "contract_quality": 69.3,
+      "contract_quality": 69.4,
       "contract_governance": 87.9,
       "operational_transparency": 35.7,
       "developer_ergonomics": 74.4,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 40.9,
+      "score": 39.8,
       "matched_via": "fallback"
      },
      "agent_score": 35.9,
@@ -479,16 +444,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 8
+     "rank": 7
     },
     {
      "name": "Cogny",
      "slug": "cogny",
      "description": "Cogny is a Stockholm-based AI marketing platform (Cogny AB) that runs marketing analytics and automation on autopilot for marketers and data teams. It connects ad accounts and data warehouses (Google BigQuery, Google Ads, Meta Ads, LinkedIn, GA4, Search Console, TikTok, X, Mailchimp and more) to any MCP-capable coding agent, exposing ~50 Model Context Protocol tools plus a REST API for AI-generated growth reports (with SSE streaming) and growth tickets. Cogny is deeply agent-native: a one-command install manifest (SKILL.md), an auth.md registration handshake that issues anonymous cogny_lite_* API keys with no browser bounce, an @cogny/cli, a public library of 53 first-party Agent Skills, and machine-readable llms.txt and .well-known discovery surfaces.",
      "screenshot": "https://artifacts.apis.io/cogny/screenshots/cogny-2026-07-25T210014.png",
-     "score": 71.1,
+     "score": 70.9,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -499,16 +468,16 @@
       "developer_ergonomics": 86.0,
       "access_clarity": 93.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 45.1,
+      "score": 43.7,
       "matched_via": "fallback"
      },
-     "agent_score": 60.1,
+     "agent_score": 60.6,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -538,9 +507,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "full"
+      "cli": "full",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
-     "rank": 9
+     "rank": 8
     },
     {
      "name": "Dremio | Intelligent Lakehouse Platform",
@@ -558,13 +531,13 @@
       "developer_ergonomics": 80.8,
       "access_clarity": 91.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 41.8,
+      "score": 41.7,
       "matched_via": "fallback"
      },
      "agent_score": 52.0,
@@ -597,9 +570,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "full"
+      "cli": "full",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 10
+     "rank": 9
     },
     {
      "name": "Monte Carlo",
@@ -617,13 +594,13 @@
       "developer_ergonomics": 74.4,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 39.2,
+      "score": 39.3,
       "matched_via": "fallback"
      },
      "agent_score": 58.8,
@@ -656,75 +633,83 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "served",
       "oss_agent_tooling": "na",
-      "cli": "three_quarters"
+      "cli": "three_quarters",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 11
+     "rank": 10
     },
     {
-     "name": "Cloudera",
-     "slug": "cloudera",
-     "description": "Cloudera is a hybrid data platform company offering the Cloudera Data Platform (CDP) for data engineering, data warehousing, machine learning, streaming, and operational data. The platform exposes multiple REST APIs including the CDP Public Cloud Control Plane API for managing environments, datalakes, data hubs and workloads, the Cloudera Manager API for cluster lifecycle and configuration management, and per-service REST APIs across the runtime (Cruise Control, Streams Replication Manager, HBase REST, YARN Queue Manager, etc.). APIs are JSON, support standard CRUD, and are typically authenticated via API access keys, basic auth, or session cookies.",
-     "screenshot": "https://artifacts.apis.io/cloudera/screenshots/cloudera-2026-06-20T174548.png",
-     "score": 69.1,
+     "name": "TextQL",
+     "slug": "textql",
+     "description": "TextQL is an enterprise AI data platform built around Ana, an AI data scientist that connects to a company's warehouses, databases, BI tools and SaaS APIs and answers questions in plain language. Ana writes SQL, runs Python in a managed gVisor sandbox, searches the web, and produces charts, dashboards, scheduled reports (Playbooks) and long-running monitors (Agents) on top of a governed Ontology semantic layer. TextQL ships a public REST platform API in two generations — a v1 Connect-RPC surface and a REST-native v2 — plus an OAuth-authorized remote MCP server that exposes Ana to Claude, Cursor, ChatGPT, Copilot and any MCP-compatible client. First-party TypeScript and Python SDKs, embeddable iframe surfaces for Ana, dashboards and data apps, SAML/OIDC single sign-on with SCIM 2.0 provisioning, and self-hosted Helm deployment into a customer VPC round out the developer surface.",
+     "screenshot": "https://artifacts.apis.io/textql/screenshots/textql-2026-09-02T163306.png",
+     "score": 69.5,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
-      "discoverability": 70.0,
-      "contract_quality": 49.6,
-      "contract_governance": 19.7,
+      "discoverability": 80.0,
+      "contract_quality": 56.5,
+      "contract_governance": 31.8,
       "operational_transparency": 45.2,
-      "developer_ergonomics": 80.8,
-      "access_clarity": 100.0
+      "developer_ergonomics": 79.1,
+      "access_clarity": 68.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 21.8,
+      "score": 26.6,
       "matched_via": "fallback"
      },
-     "agent_score": 31.6,
+     "agent_score": 64.1,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
-      "agentic_access": "derived",
+      "agentic_access": false,
       "reversibility_documented": "documented",
-      "mcp_server": "documented",
-      "auth_clarity": "bearer",
-      "idempotency": "derived",
-      "error_semantics": "derived",
-      "openapi_examples": false,
+      "mcp_server": "verified",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
       "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "verified",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
       "dry_run_mode": true,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
       "agentic_commerce": false,
-      "pagination_ratio": "na",
+      "pagination_ratio": false,
       "operation_distinctiveness": "distinct",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
-      "markdown_negotiation": "na",
+      "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "three_quarters",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 12
+     "rank": 11
     },
     {
      "name": "Hightouch",
      "slug": "hightouch",
      "description": "Hightouch is a composable Customer Data Platform (CDP) and agentic marketing platform that activates data directly from cloud warehouses and lakehouses such as Snowflake, BigQuery, Databricks and Redshift to more than 290 SaaS destinations, without copying or storing customer data. The platform covers Reverse ETL, Customer Studio audience building and journey orchestration, identity resolution, first-party event collection with SDKs for web and mobile, real-time personalization, AI Decisioning, Match Booster and an Ad Studio for advertising creative. Developers get a bearer-authenticated REST API at https://api.hightouch.com/api/v1 covering sources, models, destinations, syncs and runs, campaigns, decision-engine flows, event contracts and identity graphs, plus an `ht` CLI, Git Sync for version-controlled resource YAML, workspace environments with approval flows, a public documentation MCP server, and an A2A agent card for the Hightouch Marketing Agent.",
      "screenshot": "https://artifacts.apis.io/hightouch/screenshots/hightouch-2026-06-20T182738.png",
-     "score": 69.0,
+     "score": 69.3,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -735,13 +720,13 @@
       "developer_ergonomics": 76.2,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 33.3,
+      "score": 34.8,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 2,
       "jurisdictions": [
@@ -789,16 +774,20 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "served",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 13
+     "rank": 12
     },
     {
      "name": "Azure Synapse Analytics",
      "slug": "microsoft-azure-synapse-analytics",
      "description": "Azure Synapse Analytics is an enterprise analytics service that accelerates time to insight across data warehouses and big data systems. It brings together the best of SQL technologies used in enterprise data warehousing, Spark technologies for big data, and Pipelines for data integration and ETL/ELT.",
      "screenshot": "https://artifacts.apis.io/microsoft-azure-synapse-analytics/screenshots/microsoft-azure-synapse-analytics-2026-06-20T185441.png",
-     "score": 68.5,
+     "score": 68.7,
      "band": "exemplar",
      "band_label": "Exemplar",
      "facets": {
@@ -809,13 +798,13 @@
       "developer_ergonomics": 66.3,
       "access_clarity": 68.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 34.3,
+      "score": 35.7,
       "matched_via": "fallback"
      },
      "agent_score": 24.8,
@@ -848,7 +837,74 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 13
+    },
+    {
+     "name": "Cloudera",
+     "slug": "cloudera",
+     "description": "Cloudera is a hybrid data platform company offering the Cloudera Data Platform (CDP) for data engineering, data warehousing, machine learning, streaming, and operational data. The platform exposes multiple REST APIs including the CDP Public Cloud Control Plane API for managing environments, datalakes, data hubs and workloads, the Cloudera Manager API for cluster lifecycle and configuration management, and per-service REST APIs across the runtime (Cruise Control, Streams Replication Manager, HBase REST, YARN Queue Manager, etc.). APIs are JSON, support standard CRUD, and are typically authenticated via API access keys, basic auth, or session cookies.",
+     "screenshot": "https://artifacts.apis.io/cloudera/screenshots/cloudera-2026-06-20T174548.png",
+     "score": 66.6,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 70.0,
+      "contract_quality": 49.6,
+      "contract_governance": 19.7,
+      "operational_transparency": 45.2,
+      "developer_ergonomics": 80.8,
+      "access_clarity": 100.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 23.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 31.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": "documented",
+      "auth_clarity": "bearer",
+      "idempotency": "derived",
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": true,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 14
     }
@@ -858,17 +914,87 @@
   {
    "band": "strong",
    "label": "Strong",
-   "range": "54.3 – 66.4",
+   "range": "54.4 – 66.5",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 17,
-   "shown": 17,
+   "count": 16,
+   "shown": 16,
    "providers": [
+    {
+     "name": "Wherobots",
+     "slug": "wherobots",
+     "description": "Wherobots is a managed cloud platform for geospatial analytics and spatial AI at planetary scale, built by the creators of Apache Sedona. WherobotsDB is a distributed Spatial SQL engine with 300+ spatial functions, raster and vector processing (RasterFlow), Havasu (Apache Iceberg-compatible) tables, and data federation across AWS Glue, Databricks Unity Catalog and S3. Developers reach it through the Wherobots Cloud API and a Spatial SQL API, with Python (DB-API), JDBC and TypeScript SDKs, a CLI, an Apache Airflow provider, a hosted MCP server, and agent skills for AI-assisted geospatial development.",
+     "screenshot": "https://artifacts.apis.io/wherobots/screenshots/wherobots-2026-08-17T082916.png",
+     "score": 65.5,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 71.7,
+      "contract_quality": 54.4,
+      "contract_governance": 31.8,
+      "operational_transparency": 40.5,
+      "developer_ergonomics": 73.8,
+      "access_clarity": 84.0
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 32.4,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 32.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": "documented",
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "half",
+      "oss_license_coverage": "most",
+      "usage_api": true,
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na"
+     },
+     "rank": 15
+    },
     {
      "name": "Tower",
      "slug": "tower",
      "description": "Tower is a Python-native data flow orchestrator and fully-managed data backend for pipelines, agents, and data applications, pairing serverless (or self-hosted) Python compute with an open Apache Iceberg-based lakehouse that is compatible with Snowflake, Spark, and DuckDB. Teams deploy versioned apps with a Towerfile, run dbt Core and dlt ingestion pipelines, schedule and observe runs, and power data agents grounded in fresh company data. Founded by engineers from Snowflake, Databricks, Google Cloud Dataflow, and Puppet, and backed by Speedinvest, Tower ships a REST API, a CLI, a Python SDK, an official MCP server, and provider-published agent skills.",
      "screenshot": "https://artifacts.apis.io/tower/screenshots/tower-2026-08-17T082413.png",
-     "score": 65.4,
+     "score": 65.3,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -879,16 +1005,16 @@
       "developer_ergonomics": 81.4,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 28.4,
+      "score": 28.0,
       "matched_via": "fallback"
      },
-     "agent_score": 47.3,
+     "agent_score": 47.9,
      "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
@@ -918,161 +1044,40 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
-     },
-     "rank": 15
-    },
-    {
-     "name": "Wherobots",
-     "slug": "wherobots",
-     "description": "Wherobots is a managed cloud platform for geospatial analytics and spatial AI at planetary scale, built by the creators of Apache Sedona. WherobotsDB is a distributed Spatial SQL engine with 300+ spatial functions, raster and vector processing (RasterFlow), Havasu (Apache Iceberg-compatible) tables, and data federation across AWS Glue, Databricks Unity Catalog and S3. Developers reach it through the Wherobots Cloud API and a Spatial SQL API, with Python (DB-API), JDBC and TypeScript SDKs, a CLI, an Apache Airflow provider, a hosted MCP server, and agent skills for AI-assisted geospatial development.",
-     "screenshot": "https://artifacts.apis.io/wherobots/screenshots/wherobots-2026-08-17T082916.png",
-     "score": 65.3,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 71.7,
-      "contract_quality": 54.4,
-      "contract_governance": 31.8,
-      "operational_transparency": 40.5,
-      "developer_ergonomics": 73.8,
-      "access_clarity": 84.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 30.9,
-      "matched_via": "fallback",
-      "jurisdictions_satisfied": 1,
-      "jurisdictions": [
-       {
-        "standard": "gdpr",
-        "jurisdiction": "EU"
-       }
-      ]
-     },
-     "agent_score": 32.3,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": "documented",
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": "verified",
-      "well_known_catalog": false,
-      "consent_identity": "signal",
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": true,
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": true,
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 16
-    },
-    {
-     "name": "Microsoft Fabric",
-     "slug": "microsoft-fabric",
-     "description": "Microsoft Fabric is a unified analytics platform that brings together data engineering, data science, real-time analytics, and business intelligence. It provides REST APIs for managing workspaces, lakehouses, warehouses, data pipelines, notebooks, and other Fabric items.",
-     "screenshot": "https://artifacts.apis.io/microsoft-fabric/screenshots/microsoft-fabric-2026-06-20T185503.png",
-     "score": 65.0,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 81.7,
-      "contract_quality": 59.5,
-      "contract_governance": 22.0,
-      "operational_transparency": 64.3,
-      "developer_ergonomics": 73.8,
-      "access_clarity": 48.9
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 40.2,
-      "matched_via": "fallback"
-     },
-     "agent_score": 31.5,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": "documented",
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "derived",
-      "openapi_examples": false,
-      "rate_limit_signal": "verified",
-      "event_surface_described": false,
-      "agent_skills": "verified",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "half"
-     },
-     "rank": 17
     },
     {
      "name": "Dow Jones",
      "slug": "dow-jones",
      "description": "Dow Jones is a financial news and information company, publisher of The Wall Street Journal, Barron's, MarketWatch, and Dow Jones Newswires, and operator of the Factiva news archive and the Risk & Compliance data business. Its Developer Platform (developer.dowjones.com) publishes REST APIs for entity screening and monitoring, third-party risk, due-diligence reports, risk profile search, and news content (Newswires real-time search, top stories, calendars, newsletters), secured by the Dow Jones Identity Service (OAuth 2.0 / OIDC) or Factiva user keys.",
      "screenshot": "https://artifacts.apis.io/dow-jones/screenshots/dow-jones-2026-06-20T180210.png",
-     "score": 64.0,
+     "score": 64.1,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
       "discoverability": 78.6,
-      "contract_quality": 58.3,
+      "contract_quality": 58.9,
       "contract_governance": 31.8,
       "operational_transparency": 71.4,
       "developer_ergonomics": 73.8,
       "access_clarity": 40.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
       "regime_id": "securities_market_data",
-      "score": 44.4,
+      "score": 44.2,
       "matched_via": "tags"
      },
-     "agent_score": 46.0,
+     "agent_score": 48.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1082,7 +1087,7 @@
       "auth_clarity": "served",
       "idempotency": false,
       "error_semantics": "verified",
-      "openapi_examples": "partial",
+      "openapi_examples": "verified",
       "rate_limit_signal": "verified",
       "event_surface_described": "verified",
       "agent_skills": "documented",
@@ -1102,36 +1107,40 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 18
+     "rank": 17
     },
     {
      "name": "Thomson Reuters",
      "slug": "thomson-reuters",
      "description": "Thomson Reuters provides over 137 APIs across legal, tax and accounting, risk and fraud, and trade and supply industries through their global developer portal. APIs cover Westlaw legal research, Checkpoint tax content, ONESOURCE tax software, HighQ document management, Legal Tracker matter management, and risk and fraud solutions including identity verification and adverse media screening.",
      "screenshot": "https://artifacts.apis.io/thomson-reuters/screenshots/thomson-reuters-2026-06-20T195310.png",
-     "score": 63.6,
+     "score": 63.9,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
       "discoverability": 69.6,
-      "contract_quality": 74.5,
+      "contract_quality": 74.7,
       "contract_governance": 35.6,
       "operational_transparency": 40.5,
       "developer_ergonomics": 22.7,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 33.3,
+      "score": 34.8,
       "matched_via": "fallback"
      },
-     "agent_score": 40.1,
+     "agent_score": 40.2,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1161,75 +1170,83 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "most",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 19
+     "rank": 18
     },
     {
-     "name": "Google BigQuery",
-     "slug": "google-bigquery",
-     "description": "Google BigQuery is a fully managed, serverless data warehouse that enables scalable analysis over petabytes of data using SQL.",
-     "screenshot": "https://artifacts.apis.io/google-bigquery/screenshots/google-bigquery-2026-06-20T182029.png",
-     "score": 60.7,
+     "name": "Microsoft Fabric",
+     "slug": "microsoft-fabric",
+     "description": "Microsoft Fabric is a unified analytics platform that brings together data engineering, data science, real-time analytics, and business intelligence. It provides REST APIs for managing workspaces, lakehouses, warehouses, data pipelines, notebooks, and other Fabric items.",
+     "screenshot": "https://artifacts.apis.io/microsoft-fabric/screenshots/microsoft-fabric-2026-06-20T185503.png",
+     "score": 62.7,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
-      "discoverability": 81.7,
-      "contract_quality": 68.0,
+      "discoverability": 76.7,
+      "contract_quality": 56.0,
       "contract_governance": 22.0,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 57.7,
-      "access_clarity": 68.1
+      "operational_transparency": 64.3,
+      "developer_ergonomics": 73.8,
+      "access_clarity": 48.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 40.2,
+      "score": 41.3,
       "matched_via": "fallback"
      },
-     "agent_score": 40.7,
+     "agent_score": 30.2,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
-      "reversibility_documented": "documented",
+      "reversibility_documented": false,
       "mcp_server": "documented",
-      "auth_clarity": "served",
+      "auth_clarity": "bearer",
       "idempotency": false,
-      "error_semantics": "verified",
+      "error_semantics": "derived",
       "openapi_examples": false,
-      "rate_limit_signal": "derived",
+      "rate_limit_signal": "verified",
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "verified",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
-      "dry_run_mode": true,
-      "delegated_identity": "served",
+      "dry_run_mode": false,
+      "delegated_identity": false,
       "protected_resource_metadata": false,
       "dynamic_client_registration": false,
       "agentic_commerce": false,
-      "pagination_ratio": "paginated",
-      "operation_distinctiveness": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "served",
+      "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na"
      },
-     "rank": 20
+     "rank": 19
     },
     {
      "name": "Census",
      "slug": "getcensus",
      "description": "Census (now Fivetran Activations) is a reverse ETL platform that syncs data from data warehouses to CRM, marketing, advertising, and other business destinations. It enables data teams to define SQL-based models and segments, then automatically activate that data to over 200 destinations including Salesforce, HubSpot, Facebook Ads, and Google Ads without writing custom integrations.",
      "screenshot": "https://artifacts.apis.io/getcensus/screenshots/getcensus-2026-06-20T181807.png",
-     "score": 60.6,
+     "score": 61.0,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1240,13 +1257,13 @@
       "developer_ergonomics": 65.1,
       "access_clarity": 70.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 23.5,
+      "score": 25.6,
       "matched_via": "fallback"
      },
      "agent_score": 26.0,
@@ -1279,75 +1296,83 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 21
+     "rank": 20
     },
     {
-     "name": "Artie",
-     "slug": "artie",
-     "description": "Artie is a real-time data replication platform that streams database changes to cloud data warehouses and lakehouses with sub-minute latency and exactly-once delivery. It captures change data (CDC) from sources such as PostgreSQL, MySQL, MongoDB, Oracle, and DynamoDB and continuously merges them into destinations including Snowflake, BigQuery, Databricks, Redshift, and Apache Iceberg, eliminating the need to build and operate Kafka or Debezium infrastructure. Artie handles advanced backfills, schema evolution, column-level encryption and hashing, data catalog search, PrivateLink/SSH connectivity, and observability, and exposes a REST API plus a webhook event stream so teams can programmatically manage pipelines, connectors, and source readers. Artie is venture-backed by Canaan Partners and General Catalyst.",
-     "screenshot": "https://artifacts.apis.io/artie/screenshots/artie-2026-07-25T201330.png",
-     "score": 60.2,
+     "name": "Google BigQuery",
+     "slug": "google-bigquery",
+     "description": "Google BigQuery is a fully managed, serverless data warehouse that enables scalable analysis over petabytes of data using SQL.",
+     "screenshot": "https://artifacts.apis.io/google-bigquery/screenshots/google-bigquery-2026-06-20T182029.png",
+     "score": 60.8,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 67.7,
-      "contract_governance": 18.2,
-      "operational_transparency": 26.2,
-      "developer_ergonomics": 57.6,
-      "access_clarity": 91.5
+      "discoverability": 81.7,
+      "contract_quality": 68.0,
+      "contract_governance": 22.0,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 57.7,
+      "access_clarity": 68.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 23.5,
+      "score": 41.3,
       "matched_via": "fallback"
      },
-     "agent_score": 43.0,
+     "agent_score": 40.8,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
       "reversibility_documented": "documented",
-      "mcp_server": false,
+      "mcp_server": "documented",
       "auth_clarity": "served",
       "idempotency": false,
-      "error_semantics": "derived",
+      "error_semantics": "verified",
       "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": "verified",
-      "agent_skills": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
       "well_known_catalog": false,
-      "consent_identity": "signal",
+      "consent_identity": false,
       "agent_card": false,
-      "dry_run_mode": false,
+      "dry_run_mode": true,
       "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
       "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
+      "pagination_ratio": "paginated",
+      "operation_distinctiveness": false,
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
-      "dns_aid_index": true,
-      "markdown_negotiation": "na",
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
       "unattended_agent_grants": "served",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na"
      },
-     "rank": 22
+     "rank": 21
     },
     {
      "name": "Databricks",
      "slug": "databricks",
      "description": "Collection of Databricks REST APIs for managing workspaces, clusters, jobs, and data operations.",
      "screenshot": "https://artifacts.apis.io/databricks/screenshots/databricks-2026-06-20T175634.png",
-     "score": 60.0,
+     "score": 60.6,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1358,13 +1383,13 @@
       "developer_ergonomics": 75.0,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 28.2,
+      "score": 31.9,
       "matched_via": "fallback"
      },
      "agent_score": 61.1,
@@ -1397,7 +1422,74 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 22
+    },
+    {
+     "name": "Artie",
+     "slug": "artie",
+     "description": "Artie is a real-time data replication platform that streams database changes to cloud data warehouses and lakehouses with sub-minute latency and exactly-once delivery. It captures change data (CDC) from sources such as PostgreSQL, MySQL, MongoDB, Oracle, and DynamoDB and continuously merges them into destinations including Snowflake, BigQuery, Databricks, Redshift, and Apache Iceberg, eliminating the need to build and operate Kafka or Debezium infrastructure. Artie handles advanced backfills, schema evolution, column-level encryption and hashing, data catalog search, PrivateLink/SSH connectivity, and observability, and exposes a REST API plus a webhook event stream so teams can programmatically manage pipelines, connectors, and source readers. Artie is venture-backed by Canaan Partners and General Catalyst.",
+     "screenshot": "https://artifacts.apis.io/artie/screenshots/artie-2026-07-25T201330.png",
+     "score": 60.5,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 67.7,
+      "contract_governance": 18.2,
+      "operational_transparency": 26.2,
+      "developer_ergonomics": 57.6,
+      "access_clarity": 91.5
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 25.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 43.0,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": true,
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 23
     },
@@ -1406,7 +1498,7 @@
      "slug": "definite",
      "description": "Definite is an all-in-one, AI-native data platform that consolidates data integration, warehouse storage, a semantic layer, BI dashboards, and AI agents into a single product. It ships 500+ managed data connectors, a DuckDB / DuckLake lakehouse, a Cube-based semantic layer, and Fi, a natural-language AI data analyst that builds complete data apps rather than just dashboards. Definite speaks the Model Context Protocol natively, exposing 40+ tools across six categories so Claude, Cursor, or any agent can query data, manage syncs, update semantic models, and build dashboards directly. The whole stack is self-hostable into a customer's own cloud account (BYOC) or on-prem, including the AI analyst, so data never leaves the environment. Its REST API supports stream ingestion into DuckLake, signed-URL file uploads, webhook-triggered Python pipelines, and embedding of Docs and data apps in external web apps.",
      "screenshot": "https://artifacts.apis.io/definite/screenshots/definite-2026-07-25T211622.png",
-     "score": 59.9,
+     "score": 60.1,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1417,13 +1509,13 @@
       "developer_ergonomics": 79.1,
       "access_clarity": 95.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 30.9,
+      "score": 32.4,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 2,
       "jurisdictions": [
@@ -1441,7 +1533,7 @@
        }
       ]
      },
-     "agent_score": 39.5,
+     "agent_score": 39.6,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1471,75 +1563,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": true,
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "most",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 24
-    },
-    {
-     "name": "Supermetrics",
-     "slug": "supermetrics",
-     "description": "Supermetrics is a marketing intelligence platform that automates the pipeline of marketing and advertising data from 100+ sources (Google Ads, Facebook/Meta Ads, TikTok, Google Analytics, LinkedIn Ads, and more) into spreadsheets, BI tools, and data warehouses. Its public Product API (v2) lets developers query that data programmatically over REST, run long-running extracts asynchronously, and manage teams, saved queries, data-source logins, and Data Warehouse backfills via a Management API. Authentication is by API key (Bearer) or a full OAuth2/OIDC flow, and Supermetrics also ships an official Python SDK, a Go CLI, an n8n node, and a hosted MCP server for connecting AI assistants to live marketing data.",
-     "screenshot": "https://artifacts.apis.io/supermetrics/screenshots/supermetrics-2026-08-17T082204.png",
-     "score": 58.3,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 75.0,
-      "contract_quality": 0.0,
-      "contract_governance": 18.2,
-      "operational_transparency": 78.6,
-      "developer_ergonomics": 73.8,
-      "access_clarity": 95.7
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 45.1,
-      "matched_via": "fallback"
-     },
-     "agent_score": 36.4,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": "verified",
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "documented",
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": "verified",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": true,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": true,
-      "cli": "three_quarters"
-     },
-     "rank": 25
     },
     {
      "name": "Ocient",
      "slug": "ocient",
      "description": "Ocient is a Chicago-based data platform company founded in 2016 that builds OcientAIQ, a unified data platform for petabyte-scale analytics and production AI. Its Compute-Adjacent Storage Architecture (CASA) colocates NVMe storage with compute so that ingest, query optimization, machine learning, geospatial analysis, security and governance run against very large datasets without moving the data. The platform is reached with standard SQL over a JDBC driver, the pyocient Python DB-API 2.0 driver, a SQLAlchemy dialect, an Apache Spark connector, and an HTTP Query API that executes SQL statements over REST and returns JSON. Ocient serves communications service providers, national security and intelligence, adtech, and financial services customers, and offers OcientCloud, customer-deployed, and hybrid deployment models.",
      "screenshot": "https://artifacts.apis.io/ocient/screenshots/ocient-2026-08-07T185927.png",
-     "score": 58.0,
+     "score": 58.3,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1550,13 +1587,13 @@
       "developer_ergonomics": 79.1,
       "access_clarity": 74.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 21.8,
+      "score": 23.8,
       "matched_via": "fallback"
      },
      "agent_score": 30.5,
@@ -1589,7 +1626,81 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 25
+    },
+    {
+     "name": "Supermetrics",
+     "slug": "supermetrics",
+     "description": "Supermetrics is a marketing intelligence platform that automates the pipeline of marketing and advertising data from 100+ sources (Google Ads, Facebook/Meta Ads, TikTok, Google Analytics, LinkedIn Ads, and more) into spreadsheets, BI tools, and data warehouses. Its public Product API (v2) lets developers query that data programmatically over REST, run long-running extracts asynchronously, and manage teams, saved queries, data-source logins, and Data Warehouse backfills via a Management API. Authentication is by API key (Bearer) or a full OAuth2/OIDC flow, and Supermetrics also ships an official Python SDK, a Go CLI, an n8n node, and a hosted MCP server for connecting AI assistants to live marketing data.",
+     "screenshot": "https://artifacts.apis.io/supermetrics/screenshots/supermetrics-2026-08-17T082204.png",
+     "score": 58.3,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 78.6,
+      "developer_ergonomics": 73.8,
+      "access_clarity": 95.7
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 44.8,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 37.4,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "verified",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": true,
+      "cli": "three_quarters",
+      "oss_license_coverage": "full",
+      "usage_api": "na",
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na"
      },
      "rank": 26
     },
@@ -1598,7 +1709,7 @@
      "slug": "funnel",
      "description": "Funnel (funnel.io) is a marketing intelligence and marketing data hub that helps agencies and brands become more data-driven. It connects to hundreds of advertising, analytics, CRM, and social data platforms, then automatically collects, normalizes, and transforms that marketing data into a single, business-ready model. Funnel exports the harmonized data to cloud data warehouses (BigQuery, Snowflake), Google Cloud Storage, BI and visualization tools, and back to ad platforms, and layers on advanced marketing measurement (Marketing Mix Modeling and Multi-Touch Attribution) plus dashboards and reporting. Programmatic configuration is exposed through the Funnel Control Plane API, consumed via an official Terraform provider and an OAuth 2.0 client-credentials (Auth0) system-user flow, with regional US and EU data residency. Funnel also ships a first-party hosted MCP server (Funnel MCP) that exposes six read-only tools over OAuth to Claude, ChatGPT, Cursor and other MCP clients, plus a documented inbound file-import webhook API. Funnel publishes no OpenAPI or AsyncAPI for any of the three surfaces.",
      "screenshot": "https://artifacts.apis.io/funnel/screenshots/funnel-2026-07-25T215322.png",
-     "score": 57.4,
+     "score": 57.5,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1609,13 +1720,13 @@
       "developer_ergonomics": 48.3,
       "access_clarity": 92.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 33.3,
+      "score": 33.7,
       "matched_via": "fallback"
      },
      "agent_score": 47.9,
@@ -1648,7 +1759,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "served",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 27
     },
@@ -1657,7 +1772,7 @@
      "slug": "daloopa",
      "description": "Daloopa is an AI-powered fundamental financial data platform for institutional investors, providing analyst-verified, source-linked financial data extracted from SEC filings, earnings transcripts, investor presentations and press releases. Coverage spans 6,000+ global public companies with roughly 14 years of history, and every datapoint is hyperlinked back to the exact location in the original source document for auditability. The company sells to hedge funds, mutual funds, investment banks, equity research and private equity teams, and delivers the same dataset across a REST API, a hosted remote MCP server, an Excel add-in, prebuilt Data Sheets, the Scout AI modeling agent, and native cloud-warehouse shares via Snowflake, Databricks and AWS S3.",
      "screenshot": "https://artifacts.apis.io/daloopa/screenshots/daloopa-2026-08-17T080848.png",
-     "score": 56.9,
+     "score": 57.0,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1668,16 +1783,16 @@
       "developer_ergonomics": 55.8,
       "access_clarity": 53.2
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
       "regime_id": "securities_market_data",
-      "score": 27.8,
+      "score": 28.4,
       "matched_via": "tags"
      },
-     "agent_score": 62.0,
+     "agent_score": 62.5,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -1707,7 +1822,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": true,
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 28
     },
@@ -1716,7 +1835,7 @@
      "slug": "moodys",
      "description": "Moody's provides a comprehensive suite of APIs spanning KYC compliance, economic data and forecasting, credit risk analytics, insurance and catastrophe modeling, climate risk, commercial real estate, and news aggregation. With evolving regulatory pressures and increasingly complex risk landscapes, Moody's technology, data, and analytical capabilities power industry-leading solutions across financial services, insurance, and risk management.",
      "screenshot": "https://artifacts.apis.io/moodys/screenshots/moodys-2026-06-20T185751.png",
-     "score": 56.3,
+     "score": 55.0,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1727,13 +1846,13 @@
       "developer_ergonomics": 77.3,
       "access_clarity": 63.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Insurance",
       "regime_id": "insurance",
-      "score": 36.0,
+      "score": 27.2,
       "matched_via": "tags"
      },
      "agent_score": 34.3,
@@ -1766,75 +1885,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 29
-    },
-    {
-     "name": "Bloomberg",
-     "slug": "bloomberg",
-     "description": "Bloomberg delivers business and markets news, data, analysis, and video to the world, featuring stories from Businessweek and Bloomberg News. Bloomberg provides a suite of developer APIs including BLPAPI, Server API, and the Hypermedia API for programmatic access to market data, analytics, and enterprise services.",
-     "screenshot": "https://artifacts.apis.io/bloomberg/screenshots/bloomberg-2026-06-20T173403.png",
-     "score": 54.6,
-     "band": "strong",
-     "band_label": "Strong",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 60.8,
-      "contract_governance": 45.5,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 64.0,
-      "access_clarity": 40.4
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Securities & Market Data",
-      "regime_id": "securities_market_data",
-      "score": 43.5,
-      "matched_via": "tags"
-     },
-     "agent_score": 29.2,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "served",
-      "idempotency": false,
-      "error_semantics": "derived",
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": "verified",
-      "agent_skills": "documented",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": "served",
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 30
     },
     {
      "name": "LanceDB",
      "slug": "lancedb",
      "description": "LanceDB is the AI-Native multimodal lakehouse built on the open-source Lance columnar storage format. It pairs an Apache 2.0 licensed embedded retrieval library (Python, TypeScript, Rust, Go, C, Java SDKs) with a managed cloud service (LanceDB Cloud) and an enterprise lakehouse (LanceDB Enterprise) that unify vector, full-text, hybrid, and SQL search across billions of multimodal records. The REST surface is governed by the open Lance Namespace specification (OpenAPI 3.1) covering namespace, table, index, tag, and transaction operations with first-class support for materialized views, schema evolution, and time-travel versioning. LanceDB is used in production by Midjourney, Runway, World Labs, Netflix, Character.AI, Uber, NVIDIA, ByteDance, Databricks, and others for RAG, agent memory, training data curation, feature engineering, and large-scale retrieval.",
      "screenshot": "https://artifacts.apis.io/lancedb/screenshots/lancedb-2026-06-20T184404.png",
-     "score": 54.4,
+     "score": 54.6,
      "band": "strong",
      "band_label": "Strong",
      "facets": {
@@ -1845,13 +1909,13 @@
       "developer_ergonomics": 64.5,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
       "regime_id": "ai_biometrics",
-      "score": 34.5,
+      "score": 35.9,
       "matched_via": "residual_tags"
      },
      "agent_score": 36.3,
@@ -1884,9 +1948,13 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 31
+     "rank": 30
     }
    ],
    "open": true
@@ -1894,17 +1962,17 @@
   {
    "band": "developing",
    "label": "Developing",
-   "range": "39.3 – 54.2",
+   "range": "39.4 – 54.3",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 11,
-   "shown": 11,
+   "count": 12,
+   "shown": 12,
    "providers": [
     {
      "name": "DinMo",
      "slug": "dinmo",
      "description": "DinMo is a composable Customer Data Platform (CDP) that turns a cloud data warehouse into a marketing activation engine. It connects directly to Snowflake, Google BigQuery, Databricks, Amazon Redshift, PostgreSQL, Microsoft Fabric, and ClickHouse, lets non-technical teams model customer data and build no-code segments, and activates those audiences to more than a hundred destination platforms (ad networks, CRMs, marketing and messaging tools) via Reverse ETL with a zero-data-copy architecture built for GDPR and FADP compliance. DinMo also exposes a Personalization API for retrieving activated model records in real time, plus AI predictions (LTV, churn), identity resolution, a Customer Hub, and event tracking. The company is Paris-based and backed by Seedcamp.",
      "screenshot": "https://artifacts.apis.io/dinmo/screenshots/dinmo-2026-07-25T212055.png",
-     "score": 54.0,
+     "score": 54.1,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -1915,13 +1983,13 @@
       "developer_ergonomics": 55.8,
       "access_clarity": 85.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 23.5,
+      "score": 24.4,
       "matched_via": "fallback"
      },
      "agent_score": 24.6,
@@ -1954,9 +2022,13 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 32
+     "rank": 31
     },
     {
      "name": "Lakekeeper",
@@ -1968,19 +2040,19 @@
      "band_label": "Developing",
      "facets": {
       "discoverability": 78.6,
-      "contract_quality": 57.0,
+      "contract_quality": 57.2,
       "contract_governance": 31.8,
       "operational_transparency": 19.0,
       "developer_ergonomics": 80.8,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 24.3,
       "matched_via": "fallback"
      },
      "agent_score": 43.1,
@@ -2013,16 +2085,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 33
+     "rank": 32
     },
     {
      "name": "Dremiocorporation",
      "slug": "dremiocorporation",
      "description": "Dremio Corporation provides a modern data lakehouse platform that enables organizations to query, curate, and analyze data across clouds, on-premises, and SaaS sources. The platform combines self-service data catalog, accelerated query engine, and AI-driven analytics, supporting both cloud-native and enterprise deployments. Dremio is now part of SAP, extending its data fabric capabilities for AI and analytics use cases.",
      "screenshot": "https://artifacts.apis.io/dremiocorporation/screenshots/dremiocorporation-2026-11-03T131038.png",
-     "score": 51.2,
+     "score": 51.3,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -2033,13 +2109,13 @@
       "developer_ergonomics": 55.8,
       "access_clarity": 66.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 29.1,
+      "score": 29.7,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 2,
       "jurisdictions": [
@@ -2087,16 +2163,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 34
+     "rank": 33
     },
     {
      "name": "Apache Iceberg",
      "slug": "apache-iceberg",
      "description": "Apache Iceberg is an open table format for large analytic datasets that provides ACID transactions, schema evolution, hidden partitioning, and time travel. It works with Spark, Flink, Hive, Presto, Trino, DuckDB, ClickHouse, and many more compute engines. Governed by the Apache Software Foundation under the Apache 2.0 license.",
      "screenshot": "https://artifacts.apis.io/apache-iceberg/screenshots/apache-iceberg-2026-06-20T172110.png",
-     "score": 48.8,
+     "score": 48.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -2107,13 +2187,13 @@
       "developer_ergonomics": 40.7,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 36.3,
+      "score": 37.6,
       "matched_via": "fallback"
      },
      "agent_score": 40.2,
@@ -2146,16 +2226,20 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
-     "rank": 35
+     "rank": 34
     },
     {
      "name": "LakehouseBox",
      "slug": "lakehousebox-com",
      "description": "LakehouseBox provides data infrastructure tailored for AI agents, offering managed Apache Iceberg tables, hosted agents, and compute resources to query them. Operated in Europe with a free‑to‑start tier, it enables seamless data ingestion, transformation, and querying via familiar tools like DuckDB, Spark, and Trino. The platform emphasizes secure, scalable storage and easy integration for AI‑driven applications, backed by robust APIs and comprehensive documentation.",
      "screenshot": "https://artifacts.apis.io/lakehousebox-com/screenshots/lakehousebox-com-2026-12-08T223847.png",
-     "score": 48.7,
+     "score": 48.6,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -2166,13 +2250,13 @@
       "developer_ergonomics": 62.1,
       "access_clarity": 48.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 35.3,
+      "score": 34.4,
       "matched_via": "tags"
      },
      "agent_score": 35.5,
@@ -2205,7 +2289,74 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 35
+    },
+    {
+     "name": "Bloomberg",
+     "slug": "bloomberg",
+     "description": "Bloomberg delivers business and markets news, data, analysis, and video to the world, featuring stories from Businessweek and Bloomberg News. Bloomberg provides a suite of developer APIs including BLPAPI, Server API, and the Hypermedia API for programmatic access to market data, analytics, and enterprise services.",
+     "screenshot": "https://artifacts.apis.io/bloomberg/screenshots/bloomberg-2026-06-20T173403.png",
+     "score": 48.2,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 62.5,
+      "contract_quality": 27.0,
+      "contract_governance": 45.5,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 67.0,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Securities & Market Data",
+      "regime_id": "securities_market_data",
+      "score": 44.4,
+      "matched_via": "tags"
+     },
+     "agent_score": 13.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 36
     },
@@ -2225,13 +2376,13 @@
       "developer_ergonomics": 62.2,
       "access_clarity": 23.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 19.0,
       "matched_via": "fallback"
      },
      "agent_score": 37.0,
@@ -2264,7 +2415,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 37
     },
@@ -2273,7 +2428,7 @@
      "slug": "ryft",
      "description": "Ryft is the intelligent Apache Iceberg management platform - a data lakehouse optimization layer that continuously monitors, manages, and optimizes Iceberg tables across query engines and clouds. It provides automated table compaction, snapshot and data lifecycle management, orphan-file and compliance cleanup (GDPR/CCPA), an Asset and Query Explorer, and usage-based self-tuning that reduces lakehouse TCO and speeds up queries. Ryft integrates with AWS (Athena, Glue, Redshift, S3 Tables), Google Cloud/BigLake, Azure, Microsoft OneLake, Databricks, Snowflake, Starburst, Trino, StarRocks, and any Iceberg REST Catalog. For engines it does not natively support, the Ryft Ingest API accepts query telemetry directly, and the Ryft MCP server enriches AI agents with live lakehouse context. Backed by Bessemer Venture Partners and Index Ventures; acquired by Cyera in 2026.",
      "screenshot": "https://artifacts.apis.io/ryft/screenshots/ryft-2026-08-17T081702.png",
-     "score": 47.2,
+     "score": 47.4,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -2284,13 +2439,13 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 47.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 21.8,
+      "score": 23.3,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 2,
       "jurisdictions": [
@@ -2334,7 +2489,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 38
     },
@@ -2343,7 +2502,7 @@
      "slug": "carto",
      "description": "CARTO is a cloud-native location intelligence platform that lets developers and analysts build spatial applications directly on top of modern data warehouses (BigQuery, Snowflake, Redshift, Databricks). It exposes a Maps API for vector and tileset map data, an SQL API for spatial analytics, a Workflows API for executing no-code spatial pipelines, an Import API for data ingestion, and the Data Observatory for curated third-party spatial datasets — all backed by OAuth access tokens and API access tokens.",
      "screenshot": "https://artifacts.apis.io/carto/screenshots/carto-2026-06-20T174026.png",
-     "score": 45.5,
+     "score": 46.0,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -2354,16 +2513,16 @@
       "developer_ergonomics": 43.5,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 22.0,
       "matched_via": "fallback"
      },
-     "agent_score": 33.3,
+     "agent_score": 34.5,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -2392,8 +2551,12 @@
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "oss_agent_tooling": true,
+      "cli": "na",
+      "oss_license_coverage": "most",
+      "usage_api": "na",
+      "mcp_registry_listing": "listed",
+      "model_metadata": "na"
      },
      "rank": 39
     },
@@ -2401,7 +2564,7 @@
      "name": "Databend",
      "slug": "databend",
      "description": "Databend provides a cloud‑native, open‑source data warehouse platform optimized for high‑throughput data ingestion, AI‑driven analytics, and SQL compatibility. The Databend Cloud offers built‑in ETL, incremental computation, and agent‑ready interfaces, enabling developers to query massive datasets with low latency while supporting modern data‑science workloads. Founded in 2021 and based in Las Vegas, Databend aims to democratize data analytics with an open ecosystem and extensive integrations across cloud marketplaces and developer tools.",
-     "score": 41.6,
+     "score": 41.7,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -2412,13 +2575,13 @@
       "developer_ergonomics": 41.9,
       "access_clarity": 63.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 23.5,
+      "score": 24.4,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -2458,7 +2621,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 40
     },
@@ -2467,7 +2634,7 @@
      "slug": "kubit-ai-inc",
      "description": "Kubit is a warehouse-native digital analytics platform that runs product analytics directly against a customer's cloud data warehouse with no ETL, and bridges that behavioral data with LLM observability. Kubit maps clickstream behavior, intent, and sentiment onto LLM traces so teams building AI agents can debug and optimize them where they already work. Its semantic layer applies business definitions, data models, and governance policies before any query reaches the warehouse. Kubit's programmatic surface is a hosted Model Context Protocol server at mcp.kubit.ai, protected by OAuth 2.1 with PKCE, plus first-party OpenTelemetry exporters and a set of published agent skills for Claude Code and Cursor. Kubit is backed by Insight Partners.",
      "screenshot": "https://artifacts.apis.io/kubit-ai-inc/screenshots/kubit-ai-inc-2026-07-25T224318.png",
-     "score": 40.8,
+     "score": 41.2,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -2478,13 +2645,13 @@
       "developer_ergonomics": 72.1,
       "access_clarity": 57.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 33.3,
+      "score": 35.9,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -2494,7 +2661,7 @@
        }
       ]
      },
-     "agent_score": 29.3,
+     "agent_score": 30.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": false,
@@ -2524,7 +2691,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "hosted",
+      "model_metadata": "na"
      },
      "rank": 41
     },
@@ -2533,7 +2704,7 @@
      "slug": "apache-doris",
      "description": "Apache Doris is a high-performance, real-time analytical database based on MPP (Massively Parallel Processing) architecture, governed by the Apache Software Foundation. It provides MySQL-protocol-compatible SQL queries, sub-second query latency on large-scale data, columnar storage with vectorized execution, real-time upsert via Stream Load and Routine Load APIs, and federated querying over data lakes (Hive, Iceberg, Hudi). It supports both shared-nothing and storage/compute-separated deployment modes.",
      "screenshot": "https://artifacts.apis.io/apache-doris/screenshots/apache-doris-2026-06-20T172056.png",
-     "score": 40.2,
+     "score": 40.7,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -2544,13 +2715,13 @@
       "developer_ergonomics": 55.1,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 3.8,
@@ -2583,7 +2754,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 42
     }
@@ -2592,7 +2767,7 @@
   {
    "band": "thin",
    "label": "Thin",
-   "range": "26.2 – 39.2",
+   "range": "26.4 – 39.3",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
    "count": 19,
    "shown": 19,
@@ -2602,7 +2777,7 @@
      "slug": "orion-by-gravity",
      "description": "Orion by Gravity is a collaborative, AI-native analytics platform built by Gravity (bygravity.com) that connects directly to your data warehouse — Snowflake, BigQuery, Databricks, Redshift, Athena, Fabric, PostgreSQL, and MySQL — and lets teams ask questions in natural language to get shared analyses, dashboards, reports, scheduled workflows, and slide decks. Orion functions as an autonomous AI analyst that learns business context from a wiki-style Knowledge Base, integrates with Slack, Notion, Confluence, Looker, and Google Slides, and can be embedded as a white-label surface. Its primary programmatic surface is a remote Model Context Protocol (MCP) server at https://g.runorion.com/mcp that exposes twenty tools for AI assistants like Claude and Gemini Enterprise to run analyses, monitor KPIs, trigger workflows, and search the knowledge base. The platform is SOC 2 Type 2 audited.",
      "screenshot": "https://artifacts.apis.io/orion-by-gravity/screenshots/orion-by-gravity-2026-08-07T190940.png",
-     "score": 37.6,
+     "score": 37.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2613,13 +2788,13 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 59.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 32.7,
+      "score": 32.1,
       "matched_via": "fallback"
      },
      "agent_score": 28.3,
@@ -2652,16 +2827,83 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 43
+    },
+    {
+     "name": "Materialize",
+     "slug": "materialize",
+     "description": "Materialize is an operational data warehouse that uses streaming SQL views maintained with sub-second latency. It exposes a PostgreSQL wire-compatible interface and a session-less HTTP API for SQL execution.",
+     "screenshot": "https://artifacts.apis.io/materialize/screenshots/materialize-2026-06-20T185034.png",
+     "score": 37.0,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 59.5,
+      "contract_governance": 11.4,
+      "operational_transparency": 11.9,
+      "developer_ergonomics": 38.8,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 13.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 21.7,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": "verified",
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
+     },
+     "rank": 44
     },
     {
      "name": "Stitch Data",
      "slug": "stitch-data",
      "description": "Stitch Data provides a cloud-first, fully managed data integration platform that enables businesses to quickly replicate data from a wide variety of sources into data warehouses and lakes. As a Talend product, Stitch offers simple, scalable ELT pipelines, automated schema handling, and robust security, helping organizations accelerate analytics and data-driven decision making.",
      "screenshot": "https://artifacts.apis.io/stitch-data/screenshots/stitch-data-2026-11-03T143819.png",
-     "score": 36.7,
+     "score": 37.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2672,13 +2914,13 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 80.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 23.5,
+      "score": 25.6,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 1,
       "jurisdictions": [
@@ -2718,66 +2960,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 44
-    },
-    {
-     "name": "Materialize",
-     "slug": "materialize",
-     "description": "Materialize is an operational data warehouse that uses streaming SQL views maintained with sub-second latency. It exposes a PostgreSQL wire-compatible interface and a session-less HTTP API for SQL execution.",
-     "screenshot": "https://artifacts.apis.io/materialize/screenshots/materialize-2026-06-20T185034.png",
-     "score": 36.6,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 59.5,
-      "contract_governance": 11.4,
-      "operational_transparency": 11.9,
-      "developer_ergonomics": 38.8,
-      "access_clarity": 25.5
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 10.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 21.7,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "derived",
-      "event_surface_described": "verified",
-      "agent_skills": "verified",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 45
     },
@@ -2786,7 +2973,7 @@
      "slug": "rasgo",
      "description": "Rasgo is an AI-powered Copilot for your data warehouse, letting teams query and analyze their data through natural-language interfaces while the data stays inside their existing warehouse. The Rasgo AI agent translates data-warehouse metadata into an LLM-friendly form and can be trained on a specific business domain through natural-language notes. It supports Snowflake and BigQuery (with Redshift and Delta Lake via Databricks on the roadmap) and integrates with OpenAI, Anthropic, Gemini, and dbt Cloud. Rasgo also offers a beta HTTP API (Enterprise plans and above) and an official Python SDK, pyrasgo, that grew out of its earlier data feature-engineering product line. Rasgo is backed by Insight Partners.",
      "screenshot": "https://artifacts.apis.io/rasgo/screenshots/rasgo-2026-09-02T152909.png",
-     "score": 36.1,
+     "score": 36.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2797,13 +2984,13 @@
       "developer_ergonomics": 57.6,
       "access_clarity": 5.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.0,
+      "score": 12.6,
       "matched_via": "fallback"
      },
      "agent_score": 20.4,
@@ -2836,7 +3023,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 46
     },
@@ -2845,24 +3036,24 @@
      "slug": "apache-hudi",
      "description": "Apache Hudi is a data lake platform that provides incremental data processing primitives including upserts and incremental queries. It manages storage of large analytical datasets on distributed file systems with ACID transactions, timeline-based versioning, and integrations for Spark, Flink, and Hive.",
      "screenshot": "https://artifacts.apis.io/apache-hudi/screenshots/apache-hudi-2026-06-20T172109.png",
-     "score": 35.4,
+     "score": 36.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 57.1,
-      "contract_quality": 52.6,
+      "contract_quality": 53.3,
       "contract_governance": 27.3,
       "operational_transparency": 35.7,
       "developer_ergonomics": 30.2,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 21.6,
@@ -2895,7 +3086,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 47
     },
@@ -2904,7 +3099,7 @@
      "slug": "firebolt",
      "description": "Firebolt is a cloud data warehouse with elastic engines and consumption-based pricing. It exposes a REST API for issuing SQL queries and managing engines/databases, plus language SDKs (Python, Node.js, Java, .NET) and an OAuth service-account flow.",
      "screenshot": "https://artifacts.apis.io/firebolt/screenshots/firebolt-2026-06-20T181231.png",
-     "score": 34.8,
+     "score": 35.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -2915,13 +3110,13 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 22.5,
+      "score": 24.6,
       "matched_via": "fallback"
      },
      "agent_score": 29.4,
@@ -2954,7 +3149,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 48
     },
@@ -2963,24 +3162,24 @@
      "slug": "apache-hive",
      "description": "Apache Hive is a data warehouse software that facilitates reading, writing, and managing large datasets residing in distributed storage using SQL. It provides a SQL-like interface called HiveQL for querying data stored in Hadoop, along with a WebHCat REST API for job submission and metastore access.",
      "screenshot": "https://artifacts.apis.io/apache-hive/screenshots/apache-hive-2026-06-20T172106.png",
-     "score": 34.1,
+     "score": 34.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 57.1,
-      "contract_quality": 55.3,
+      "contract_quality": 55.6,
       "contract_governance": 27.3,
       "operational_transparency": 21.4,
       "developer_ergonomics": 27.9,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 20.2,
       "matched_via": "fallback"
      },
      "agent_score": 21.6,
@@ -3013,7 +3212,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 49
     },
@@ -3021,7 +3224,7 @@
      "name": "Oleander",
      "slug": "oleander-dev",
      "description": "Oleander provides a multi‑engine data warehouse platform enabling AI agents and developers to query, transform, and manage data across multiple compute engines such as DuckDB, Polars, Spark, and Bloom. It offers server‑less compute, intelligent routing, and secure MCP access, supporting Iceberg tables, external catalogs, and built‑in governance for agents. The platform includes a rich set of tools, plugins for Claude and Codex, and observability features, targeting agents, builders, and data teams.",
-     "score": 32.4,
+     "score": 32.6,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3032,13 +3235,13 @@
       "developer_ergonomics": 72.1,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 13.7,
+      "score": 15.2,
       "matched_via": "fallback"
      },
      "agent_score": 22.7,
@@ -3071,7 +3274,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "half"
+      "cli": "half",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 50
     },
@@ -3080,7 +3287,7 @@
      "slug": "estuary-flow",
      "description": "Estuary Flow is a real-time data movement and transformation platform combining streaming infrastructure, a runtime, and an open-source ecosystem of connectors. It supports change data capture (CDC), SaaS integration, database replication, streaming lakehouse, and real-time analytics pipelines. Users build pipelines as captures, collections, derivations, and materializations - manageable from the web dashboard, the flowctl CLI, and a REST/agent API.",
      "screenshot": "https://artifacts.apis.io/estuary-flow/screenshots/estuary-flow-2026-06-20T180830.png",
-     "score": 31.1,
+     "score": 31.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3091,13 +3298,13 @@
       "developer_ergonomics": 46.5,
       "access_clarity": 55.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 13.7,
+      "score": 16.3,
       "matched_via": "fallback"
      },
      "agent_score": 4.9,
@@ -3130,7 +3337,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "quarter"
+      "cli": "quarter",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 51
     },
@@ -3139,7 +3350,7 @@
      "slug": "soundcommerce",
      "description": "SoundCommerce is the retail-data company whose platform is now Reactor (reactordata.com), an intelligent data platform for modern commerce brands. Reactor connects 100+ commerce, marketing, ads, support, and fulfillment systems to cloud warehouses (Snowflake, BigQuery, Databricks, AWS, Apache Iceberg) and AI vector stores, preserving every raw record immutably for replay, resolving shared entity identity at ingest, and shipping versioned, governed data products directly into the customer's own warehouse. It exposes those governed data products to Claude and other MCP-compatible AI agents through the Reactor MCP connector, and includes Electron AI, an agentic teammate that writes mappings and suggests joins. Founded 2023 out of SoundCommerce; acquired by Stelao in 2026.",
      "screenshot": "https://artifacts.apis.io/soundcommerce/screenshots/soundcommerce-2026-09-02T160242.png",
-     "score": 31.0,
+     "score": 31.3,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3150,13 +3361,13 @@
       "developer_ergonomics": 25.6,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 29.4,
+      "score": 31.1,
       "matched_via": "fallback"
      },
      "agent_score": 3.4,
@@ -3189,7 +3400,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 52
     },
@@ -3198,7 +3413,7 @@
      "slug": "starrocks",
      "description": "StarRocks is a high-performance, open-source (Apache 2.0) OLAP / lakehouse engine. Clients run SQL via the MySQL protocol, while the FE HTTP server exposes REST endpoints for management and Stream Load is an HTTP-based ingestion API. CelerData provides the managed cloud offering.",
      "screenshot": "https://artifacts.apis.io/starrocks/screenshots/starrocks-2026-06-20T194511.png",
-     "score": 30.0,
+     "score": 30.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3209,13 +3424,13 @@
       "developer_ergonomics": 38.8,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 12.2,
       "matched_via": "fallback"
      },
      "agent_score": 6.3,
@@ -3248,7 +3463,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 53
     },
@@ -3257,7 +3476,7 @@
      "slug": "etleap",
      "description": "Etleap is a managed ETL and data-integration platform that streamlines data ingestion, transformation, and observability so data teams can build cloud data warehouses and lakes with minimal engineering effort. Originally built as an \"autopilot\" for Amazon Redshift, S3, and AWS Glue, Etleap now centers on Apache Iceberg as a data foundation: it continuously ingests operational data from 50+ databases, SaaS applications, event streams, and files; shapes it with visual data wrangling and dbt Core in a single pipeline; and keeps destination tables healthy with automated maintenance. Destinations include Amazon Redshift, Snowflake, Databricks, Amazon S3, and Iceberg. Etleap exposes a REST API v2 for creating and managing connections, pipelines, models, teams, and users, and ships an official Terraform provider generated from that API.",
      "screenshot": "https://artifacts.apis.io/etleap/screenshots/etleap-2026-07-25T213654.png",
-     "score": 29.4,
+     "score": 29.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3268,13 +3487,13 @@
       "developer_ergonomics": 39.5,
       "access_clarity": 41.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 23.5,
+      "score": 25.6,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 2,
       "jurisdictions": [
@@ -3322,7 +3541,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 54
     },
@@ -3331,7 +3554,7 @@
      "slug": "kumoai",
      "description": "Kumo.AI builds predictive AI for relational data. Its flagship model, KumoRFM, is a pre-trained Relational Foundation Model that generates training-free predictions over multi-table data by interpreting a data warehouse as a temporal heterogeneous graph, queried through a SQL-like Predictive Query Language (PQL). Kumo exposes this through a Python SDK (kumoai), a REST API for automating retraining and batch predictions, an open-source Model Context Protocol server (kumo-rfm-mcp) for agentic workflows, and a published Agent Skills catalog. It ships as SaaS, VPC/BYOC, a Snowflake Native Application, and a Databricks Native Application. Kumo product documentation is now hosted by NVIDIA under Structured Data and Graph Models.",
      "screenshot": "https://artifacts.apis.io/kumoai/screenshots/kumoai-2026-07-25T224329.png",
-     "score": 29.1,
+     "score": 29.4,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3342,13 +3565,13 @@
       "developer_ergonomics": 60.5,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "AI & Biometrics",
       "regime_id": "ai_biometrics",
-      "score": 20.9,
+      "score": 22.9,
       "matched_via": "residual_tags"
      },
      "agent_score": 10.5,
@@ -3381,7 +3604,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 55
     },
@@ -3390,7 +3617,7 @@
      "slug": "sqream-technologies",
      "description": "SQream Technologies is an Israeli data and analytics company, founded in 2010 in Tel Aviv, that builds SQreamDB — a GPU-accelerated, SQL-compliant analytics database for petabyte-scale workloads on NVIDIA hardware — alongside AISQream for AI/ML pipelines and Panoply, the no-code cloud data warehouse it acquired in 2021. SQream's programmatic surface is a database surface rather than an HTTP one: it is reached through first-party client drivers (Python DB-API `pysqream`, JDBC, ODBC, Node.js, .NET, SQLAlchemy dialects, Spark and Trino connectors, and an Apache Airflow provider) speaking SQream's own wire protocol, plus a set of command-line programs. SQream publishes no public REST/HTTP API, OpenAPI, AsyncAPI or GraphQL contract; its customers are enterprises in financial services, telecommunications, retail, manufacturing, healthcare and ad-tech running self-managed or cloud-deployed clusters.",
      "screenshot": "https://artifacts.apis.io/sqream-technologies/screenshots/sqream-technologies-2026-09-02T160648.png",
-     "score": 29.0,
+     "score": 29.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3401,13 +3628,13 @@
       "developer_ergonomics": 62.8,
       "access_clarity": 21.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 26.4,
       "matched_via": "fallback"
      },
      "agent_score": 9.3,
@@ -3440,7 +3667,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "three_quarters"
+      "cli": "three_quarters",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 56
     },
@@ -3449,7 +3680,7 @@
      "slug": "panoply",
      "description": "Panoply is a managed cloud data warehouse and ELT (Extract, Load, Transform) platform that centralizes data from 100+ sources into a BigQuery- or Redshift-backed warehouse. It pairs pre-built SaaS connectors and a customizable Flex Connector with a SQL workbench, a code-free Query Builder, and in-platform dashboards, so startups and data teams get analytics-ready data without managing infrastructure. Panoply is a SQream company, backed by 500 Global, offering SOC 2 Type 2, HIPAA, GDPR, and FINRA compliance postures. Its programmable surface is the Flex Connector for ingesting external REST APIs; Panoply does not publish a first-party public REST management API or OpenAPI specification.",
      "screenshot": "https://artifacts.apis.io/panoply/screenshots/panoply-2026-08-07T191340.png",
-     "score": 28.3,
+     "score": 28.5,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3460,13 +3691,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 54.3
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 17.6,
+      "score": 18.9,
       "matched_via": "fallback",
       "jurisdictions_satisfied": 2,
       "jurisdictions": [
@@ -3510,7 +3741,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 57
     },
@@ -3519,7 +3754,7 @@
      "slug": "palantir",
      "description": "Palantir is a data analytics company providing software platforms for organizations to integrate, analyze, and visualize data. Palantir Foundry and AIP provide REST APIs for data workflows, AI operations, ontology management, orchestration, and decision-making across enterprise and government use cases.",
      "screenshot": "https://artifacts.apis.io/palantir/screenshots/palantir-2026-06-20T191326.png",
-     "score": 27.3,
+     "score": 27.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3530,13 +3765,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
       "regime_id": "government",
-      "score": 17.6,
+      "score": 21.1,
       "matched_via": "tags"
      },
      "agent_score": 17.5,
@@ -3569,7 +3804,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 58
     },
@@ -3578,7 +3817,7 @@
      "slug": "propel-data",
      "description": "Propel is a customer-facing analytics platform that puts a fast GraphQL analytics API in front of a data warehouse. Teams connect a Data Source (Snowflake, BigQuery, S3, Redshift, ClickHouse, Postgres, Kafka, webhooks), sync it into high-speed Data Pools, define Metrics, and serve sub-second Counter, Time Series, and Leaderboard queries to in-product dashboards, with multi-tenant Policies and OAuth2 Applications for access control.",
      "screenshot": "https://artifacts.apis.io/propel-data/screenshots/propel-data-2026-06-20T192200.png",
-     "score": 27.0,
+     "score": 27.1,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3589,13 +3828,13 @@
       "developer_ergonomics": 12.8,
       "access_clarity": 6.4
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 6.7,
       "matched_via": "fallback"
      },
      "agent_score": 22.4,
@@ -3628,7 +3867,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 59
     },
@@ -3637,7 +3880,7 @@
      "slug": "netezza",
      "description": "IBM Netezza Performance Server is a cloud-native data warehouse and analytics appliance for running large-scale SQL analytics and in-database machine learning on structured data. Originally a standalone data-warehouse appliance vendor acquired by IBM, Netezza is now delivered as Netezza Performance Server on IBM Cloud, AWS, and Microsoft Azure and as part of IBM Cloud Pak for Data. It is consumed primarily through SQL over standard database connectivity — the pure-Python nzpy DB-API 2.0 driver, JDBC (nzjdbc) and ODBC drivers, and the nzpyida in-database analytics library — rather than as a public REST API, with a REST interface for backup/restore administration and a web console for monitoring and administration.",
      "screenshot": "https://artifacts.apis.io/netezza/screenshots/netezza-2026-08-07T184931.png",
-     "score": 26.7,
+     "score": 27.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3648,13 +3891,13 @@
       "developer_ergonomics": 32.6,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.2,
+      "score": 20.3,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -3687,7 +3930,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 60
     },
@@ -3696,7 +3943,7 @@
      "slug": "rakam",
      "description": "Rakam is a warehouse-native product analytics platform that lets business and data teams build analytics interfaces without coding, operating directly on the data warehouse (Snowflake, BigQuery, Redshift, Postgres, ClickHouse) without moving or duplicating data. It models data as code via dbt-style recipes and a semantic layer, and offers segmentation, funnel, retention, flow, and SQL reporting plus embeddable dashboards. Rakam originated as an open-source event-collection API (the AGPL rakam-api Java server with Android, iOS, and JavaScript tracker SDKs) and now ships the no-code Rakam Data Platform; the company is joining LiveRamp. Surfaced as a portfolio company of 500 Global and enriched into the API Evangelist network.",
      "screenshot": "https://artifacts.apis.io/rakam/screenshots/rakam-2026-09-02T152829.png",
-     "score": 26.4,
+     "score": 26.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -3707,13 +3954,13 @@
       "developer_ergonomics": 51.2,
       "access_clarity": 51.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 13.7,
+      "score": 16.3,
       "matched_via": "fallback"
      },
      "agent_score": 2.5,
@@ -3746,7 +3993,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 61
     }
@@ -3755,7 +4006,7 @@
   {
    "band": "emerging",
    "label": "Emerging",
-   "range": "11 – 26.1",
+   "range": "11.2 – 26.3",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
    "count": 9,
    "shown": 9,
@@ -3765,7 +4016,7 @@
      "slug": "glew",
      "description": "Glew is a commerce data platform for ecommerce and multichannel retail brands, merchants and agencies. Its Commerce Data Cloud combines an automated data pipeline (ELT with data validation), a managed commerce data warehouse and Commerce Intelligence reporting (custom reports powered by Looker, daily snapshot emails) across 170+ integrations including Shopify, BigCommerce, Magento, WooCommerce, Salesforce, Klaviyo and TikTok Shop. No public developer API documentation is linked from its site; integrations are configured inside the app at app.glew.io.",
      "screenshot": "https://artifacts.apis.io/glew/screenshots/glew-2026-11-03T132840.png",
-     "score": 25.4,
+     "score": 25.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3776,13 +4027,13 @@
       "developer_ergonomics": 27.9,
       "access_clarity": 66.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.8,
+      "score": 10.7,
       "matched_via": "fallback"
      },
      "agent_score": 2.3,
@@ -3815,7 +4066,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": false
+      "cli": false,
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 62
     },
@@ -3823,7 +4078,7 @@
      "name": "Exasol",
      "slug": "exasol",
      "description": "Exasol provides a high-performance, in‑memory analytics database designed for fast, scalable data warehousing, AI/ML workloads, and real‑time analytics. The platform accelerates queries, supports a lakehouse architecture, and offers enterprise‑grade security and deployment options for cloud and on‑premises environments.",
-     "score": 24.9,
+     "score": 25.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3834,13 +4089,13 @@
       "developer_ergonomics": 31.9,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 13.6,
+      "score": 16.0,
       "matched_via": "fallback"
      },
      "agent_score": 17.4,
@@ -3873,7 +4128,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 63
     },
@@ -3882,7 +4141,7 @@
      "slug": "vertica",
      "description": "Vertica (now branded OpenText Analytics Database) is a high-performance, columnar, MPP analytics database designed for petabyte-scale data warehousing, data lakehouse, and advanced analytics workloads across on-premises, cloud, and Kubernetes deployments. The platform delivers in-database machine learning, geospatial and time-series analytics, separation of storage and compute, and broad SQL compatibility. Vertica exposes a REST API via the Node Management Agent (NMA) for programmatic cluster and database operations authenticated with mutual TLS.",
      "screenshot": "https://artifacts.apis.io/vertica/screenshots/vertica-2026-06-20T200949.png",
-     "score": 23.3,
+     "score": 23.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3893,13 +4152,13 @@
       "developer_ergonomics": 20.9,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 7.8,
       "matched_via": "fallback"
      },
      "agent_score": 26.4,
@@ -3932,7 +4191,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 64
     },
@@ -3941,7 +4204,7 @@
      "slug": "cube",
      "description": "Semantic layer and headless BI platform with a GraphQL API for querying measures, dimensions, and segments across any SQL database or data warehouse.",
      "screenshot": "https://artifacts.apis.io/cube/screenshots/cube-2026-06-20T175326.png",
-     "score": 22.7,
+     "score": 23.2,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -3952,13 +4215,13 @@
       "developer_ergonomics": 17.9,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 4.9,
+      "score": 8.4,
       "matched_via": "fallback"
      },
      "agent_score": 18.9,
@@ -3991,7 +4254,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 65
     },
@@ -4000,7 +4267,7 @@
      "slug": "datamind",
      "description": "DataMind is the company behind Unistream, an enterprise-grade data platform that simplifies complex data processing while adding agentic AI capabilities. Unistream unifies fragmented data across systems with 600+ pre-built connectors, automated data-lake and data-warehouse creation with schema detection, AI-powered ETL and transformation, and an integrated BI system with interactive dashboards, a browser-based SQL editor, and AI-driven query generation. Its agentic \"AI Data Minds\" run complex analysis and assisted data cleansing, and a built-in MCP server exposes read-only querying, schema exploration, and Mind interactions to agents such as Claude Desktop. Built on ClickHouse with high compression, it offers RBAC, multi-level encryption, a Zero Data Retention policy, GDPR compliance, a 99.9% SLA, and on-premise deployment. DataMind is backed by 500 Global and based in Georgia.",
      "screenshot": "https://artifacts.apis.io/datamind/screenshots/datamind-2026-07-25T211344.png",
-     "score": 22.4,
+     "score": 22.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -4011,13 +4278,13 @@
       "developer_ergonomics": 4.7,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 7.3,
+      "score": 10.0,
       "matched_via": "fallback"
      },
      "agent_score": 3.4,
@@ -4050,7 +4317,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 66
     },
@@ -4059,7 +4330,7 @@
      "slug": "e6data",
      "description": "e6data is a lakehouse compute engine built to run high-concurrency, complex SQL analytics and AI workloads directly on open table formats (Apache Iceberg, Delta Lake, Apache Hudi, Hive) with zero data movement, claiming 10x faster queries at 60% lower cost through a decentralized, Kubernetes-native \"atomic\" architecture that scales compute incrementally. It deploys serverless or in a customer VPC across AWS, GCP and Azure, and interoperates with Databricks, Snowflake, Redshift and Microsoft Fabric. Developers connect over SQL via a JDBC type-4 driver, an official Python connector, and common BI/SQL tools (DBeaver, Superset, Tableau, Power BI, Metabase, Zeppelin, Jupyter), plus a narrow REST surface for query-history reporting. Access is authenticated with Personal Access Tokens and Service Accounts and governed by RBAC with row/column-level controls and SSO. Backed by Accel.",
      "screenshot": "https://artifacts.apis.io/e6data/screenshots/e6data-2026-07-25T212626.png",
-     "score": 19.2,
+     "score": 19.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -4070,13 +4341,13 @@
       "developer_ergonomics": 25.6,
       "access_clarity": 19.1
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 15.7,
+      "score": 19.3,
       "matched_via": "fallback"
      },
      "agent_score": 5.3,
@@ -4109,7 +4380,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 67
     },
@@ -4118,7 +4393,7 @@
      "slug": "motherduck",
      "description": "MotherDuck is a serverless cloud data warehouse built on DuckDB. Connectivity is via DuckDB clients (Python, Node.js, Wasm, Go, JDBC) using access tokens or SSO; the service does not publicly document a separate REST management API.",
      "screenshot": "https://artifacts.apis.io/motherduck/screenshots/motherduck-2026-06-20T185824.png",
-     "score": 18.4,
+     "score": 18.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -4129,13 +4404,13 @@
       "developer_ergonomics": 38.8,
       "access_clarity": 14.9
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 8.9,
       "matched_via": "fallback"
      },
      "agent_score": 30.8,
@@ -4168,7 +4443,11 @@
       "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 68
     },
@@ -4177,7 +4456,7 @@
      "slug": "yellowbrick-com",
      "description": "Yellowbrick Data is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by ivp, menlo-ventures, threshold-ventures) and added to the network as a stub for full-pipeline profiling.",
      "screenshot": "https://artifacts.apis.io/yellowbrick-com/screenshots/yellowbrick-com-2026-11-03T150332.png",
-     "score": 16.5,
+     "score": 16.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -4188,13 +4467,13 @@
       "developer_ergonomics": 11.6,
       "access_clarity": 44.7
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 7.8,
       "matched_via": "fallback"
      },
      "agent_score": 18.3,
@@ -4227,7 +4506,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 69
     },
@@ -4236,7 +4519,7 @@
      "slug": "civitas-learning",
      "description": "Civitas Learning is a higher education technology company whose Student Impact Platform unifies student data, predictive analytics, and coordinated workflows to help colleges and universities improve enrollment, persistence, and completion outcomes. The platform consolidates data from SIS, LMS, CRM, and event systems into a data lakehouse, layers institution-specific predictive models (CivIQ) on top, and surfaces real-time, actionable insights to advisors, faculty, and administrators through products such as Explore, Inspire, Impact, Illume, College Scheduler, Degree Map, and Academic Planning. Civitas Learning serves institutions of all sizes and pairs its software with strategic advisory services. It does not publish a public developer API; this profile captures its public operational, security, and compliance surface.",
      "screenshot": "https://artifacts.apis.io/civitas-learning/screenshots/civitas-learning-2026-07-25T205444.png",
-     "score": 14.2,
+     "score": 14.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -4247,13 +4530,13 @@
       "developer_ergonomics": 16.3,
       "access_clarity": 25.5
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Education & Research",
       "regime_id": "education",
-      "score": 8.8,
+      "score": 10.6,
       "matched_via": "tags"
      },
      "agent_score": 0.0,
@@ -4286,7 +4569,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 70
     }
@@ -4295,7 +4582,7 @@
   {
    "band": "minimal",
    "label": "Minimal",
-   "range": "0 – 10.9",
+   "range": "0 – 11.1",
    "blurb": "Index entry only; little beyond a description and a link.",
    "count": 8,
    "shown": 8,
@@ -4305,7 +4592,7 @@
      "slug": "klarivis",
      "description": "KlariVis is an enterprise data analytics platform built for community banks and credit unions by former community bankers. It ingests data nightly from a financial institution's core and ancillary systems into a secure Microsoft Azure data warehouse, then aggregates and visualizes it through role-based interactive dashboards covering deposits, loans, transactional intelligence, profitability and funds transfer pricing, plus a Report Builder for bespoke charts and reports. The company was founded in 2019 in Roanoke, Virginia by Kim Snyder, raised an $11M Series B led by Blueprint Equity in January 2024, and serves 100+ financial institutions. KlariVis is a consumer of core banking APIs rather than a publisher of one: it operates no public developer program, publishes no API documentation or machine-readable contract, and integration work is handled through its implementation team.",
      "screenshot": "https://artifacts.apis.io/klarivis/screenshots/klarivis-2026-09-02T150107.png",
-     "score": 10.4,
+     "score": 10.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4316,13 +4603,13 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Banking & Open Finance",
       "regime_id": "banking_open_finance",
-      "score": 7.1,
+      "score": 8.6,
       "matched_via": "tags"
      },
      "agent_score": 2.5,
@@ -4355,7 +4642,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 71
     },
@@ -4406,7 +4697,7 @@
      "slug": "arcion-labs",
      "description": "Arcion Labs, Inc. built a distributed, in-memory change data capture (CDC) platform for real-time enterprise database replication. Its agentless, zero-code pipelines replicated data with low latency and high availability across 20+ enterprise databases and data warehouses (Oracle, PostgreSQL, MySQL, MongoDB, Snowflake, BigQuery, Databricks Delta Lake and more), driven by a YAML CLI, a workflow UI, and an API, with built-in schema conversion and evolution. Founded by CTO Rajkumar Sen and later led by CEO Gary Hagmueller, and backed by Bessemer Venture Partners and Databricks Ventures, Arcion was acquired by Databricks in November 2023 (deal valued at over $100M) and its technology now underpins Databricks Lakeflow Connect. This profile is retained for network history; the standalone product is no longer independently marketed.",
      "screenshot": "https://artifacts.apis.io/arcion-labs/screenshots/arcion-labs-2026-07-25T201045.png",
-     "score": 5.0,
+     "score": 5.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4417,13 +4708,13 @@
       "developer_ergonomics": 9.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 2.8,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -4456,7 +4747,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 73
     },
@@ -4465,7 +4760,7 @@
      "slug": "bicycle",
      "description": "Bicycle provides AI‑driven analytics agents that enable revenue‑critical teams to query, detect, explain, and act on data directly within their data warehouses such as Snowflake and BigQuery. The platform offers a natural‑language interface, ontology‑based signal patterns, and actionable insights across retail, travel, and Shopify use‑cases, helping businesses replace static dashboards with interactive AI assistants.",
      "screenshot": "https://artifacts.apis.io/bicycle/screenshots/bicycle-2026-11-03T121712.png",
-     "score": 4.3,
+     "score": 4.5,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -4476,13 +4771,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 0.0,
+      "score": 1.0,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -4515,7 +4810,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 74
     },
@@ -4535,8 +4834,8 @@
       "developer_ergonomics": 7.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4574,7 +4873,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 75
     },
@@ -4594,8 +4897,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4633,7 +4936,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 76
     },
@@ -4652,8 +4959,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4691,7 +4998,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 77
     },
@@ -4710,8 +5021,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
+     "scored_at": "2026-12-20",
+     "schema_version": "0.42.1",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -4749,7 +5060,11 @@
       "markdown_negotiation": "na",
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
-      "cli": "na"
+      "cli": "na",
+      "oss_license_coverage": "na",
+      "usage_api": "na",
+      "mcp_registry_listing": "na",
+      "model_metadata": "na"
      },
      "rank": 78
     }

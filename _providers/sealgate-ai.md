@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 169
   human_in_the_loop: 19
@@ -1255,7 +1259,7 @@ artifact_total: 146
 common:
 - group: other
   href: https://artifacts.apis.io/sealgate-ai/capabilities/sealgate-ai-capability-edges.yml
-  title: ''
+  title: sealgate-ai Business Capability Map
   type: CapabilityMap
   url: capabilities/sealgate-ai-capability-edges.yml
 - group: auth
@@ -1464,11 +1468,11 @@ common:
   type: DataLicense
   url: data-license/sealgate-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://sealgate.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.sealgate.ai/.well-known/agent-skills/index.json
 coverage:
@@ -1735,7 +1739,7 @@ plans:
 - name: sealgate-ai Plans Pricing
   plan_count: 4
   slug: sealgate-ai-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: sealgate-ai Rate Limits
@@ -1755,14 +1759,14 @@ rules:
   slug: sealgate-ai-rules
 score:
   band: strong
-  composite: 64.6
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.55
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 32.1
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -1772,15 +1776,15 @@ score:
       weight: 0.1
     base: 59.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.63
+    uncapped: 64.54
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: -0.1
   facets:
     access_clarity: 80.9
     contract_governance: 35.6
@@ -1794,7 +1798,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.3
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1810,9 +1814,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

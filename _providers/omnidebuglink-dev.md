@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Provides remote debugging capabilities across multiple platforms via MCP calls. Documentation is at the capabilities page.
@@ -155,7 +159,7 @@ overview: 'OmniDebugLink is listed with 2 APIs on the [APIs.io](https://apis.io/
 
 
   OmniDebugLink''s developer surface includes getting-started guide, changelog, and 15 more developer resources.'
-random_paper: 12
+random_paper: 28
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -175,16 +179,16 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     base: 22.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.87
+    uncapped: 22.89
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
@@ -218,9 +222,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

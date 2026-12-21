@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Public REST API for managing sorting strategies, collections and on‑demand sorts for Shopify stores.
@@ -163,7 +167,7 @@ plans:
 - name: Jedi Apps Plans Pricing
   plan_count: 8
   slug: jediapps-com-plans-pricing
-random_paper: 8
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -183,22 +187,22 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.04
+      contribution: -1.1
       facet: regulatory
       mean: 15.1
-      score: 8.2
+      score: 7.8
       weight: 0.15
     base: 24.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.74
+    uncapped: 23.68
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 58.2
     catalog_earned_first_party: 12.0
     catalog_gap: 56.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -212,7 +216,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.8
+  previous_composite: 23.7
   provenance:
     conformance: derived
     contracts:
@@ -226,9 +230,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 7.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

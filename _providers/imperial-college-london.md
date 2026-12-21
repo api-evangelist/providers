@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: partial
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-12-12'
+  score: 33.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -85,7 +89,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/imperial-college-london/capabilities/imperial-college-london-capability-edges.yml
-  title: ''
+  title: Imperial College London Business Capability Map
   type: CapabilityMap
   url: capabilities/imperial-college-london-capability-edges.yml
 - group: company
@@ -185,7 +189,7 @@ common:
   type: DataProcessing
   url: privacy/imperial-college-london-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/imperialcollegelondon/ese-borg-skills
 coverage:
@@ -294,7 +298,7 @@ plans:
 - name: Imperial College London Plans Pricing
   plan_count: 2
   slug: imperial-college-london-plans-pricing
-random_paper: 26
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Imperial College London Rate Limits
@@ -324,18 +328,18 @@ rules:
   slug: imperial-college-london-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 31.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.44
+      contribution: -1.17
       facet: regulatory
       mean: 18.4
-      score: 8.8
+      score: 10.6
       weight: 0.15
-    base: 31.69
+    base: 32.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.25
+    uncapped: 31.05
   coverage:
     artifact_dirs: 22
     catalog_earned: 47.3
@@ -343,11 +347,11 @@ score:
     catalog_gap: 67.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.7
   facets:
     access_clarity: 17.0
     contract_governance: 9.8
-    contract_quality: 54.2
+    contract_quality: 56.3
     developer_ergonomics: 29.5
     discoverability: 64.3
     operational_transparency: 9.5
@@ -359,7 +363,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 29.1
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -373,9 +377,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 8.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

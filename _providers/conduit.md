@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -56,16 +60,6 @@ agentic_access:
   summary_line: 50 operations · 50 acting
 api_count: 3
 apis:
-- baseURL: https://mpp.conduit.xyz
-  baseurl_source: declared
-  description: The Aevo Mainnet Prod 0 API from Conduit — 1 operation(s) for aevo mainnet prod 0.
-  name: Conduit Aevo Mainnet Prod 0 API
-  phrasing_intents:
-  - id: postAevoMainnetProd0
-    intent: Create an Aevo mainnet prod 0 node
-    question: How do I create a node on Aevo mainnet prod 0?
-  phrasing_ops: 1
-  slug: conduit-aevo-mainnet-prod-0-api
 - baseURL: https://mpp.conduit.xyz
   baseurl_source: declared
   description: The Aevo Testnet K1zx5a2ajj API from Conduit — 1 operation(s) for aevo testnet k1zx5a2ajj.
@@ -616,7 +610,7 @@ apis:
     question: How do I create a node on Aevo mainnet prod 0?
   phrasing_ops: 1
   slug: conduit-aevo-mainnet-prod-0-api
-artifact_total: 128
+artifact_total: 127
 collections:
 - collection_type: open
   name: Conduit Nodes Aevo Mainnet Prod 0 API
@@ -832,7 +826,7 @@ common:
   url: plans/conduit-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/conduit/capabilities/conduit-capability-edges.yml
-  title: ''
+  title: Conduit Business Capability Map
   type: CapabilityMap
   url: capabilities/conduit-capability-edges.yml
 - group: company
@@ -1023,7 +1017,7 @@ common:
   type: DataLicense
   url: data-license/conduit-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/conduitxyz/skills
 created: '2026-07-17'
@@ -1058,7 +1052,7 @@ modified: '2026-10-06'
 name: Conduit
 nav: Providers
 network: true
-overview: 'Conduit publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Aevo Mainnet Prod 0 API, Aevo Testnet K1zx5a2ajj API, Bob Mainnet 0 API, and 58 more. Tagged areas include Company, Crypto Infrastructure, Blockchain, Rollup, and RPC Nodes.
+overview: 'Conduit publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 60 APIs, including Aevo Testnet K1zx5a2ajj API, Bob Mainnet 0 API, Bob Sepolia Dm6uw0yhh3 API, and 57 more. Tagged areas include Company, Crypto Infrastructure, Blockchain, Rollup, and RPC Nodes.
 
 
   The Conduit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -1072,7 +1066,7 @@ plans:
 - name: Conduit Price Estimates
   plan_count: 0
   slug: conduit-price-estimates
-random_paper: 2
+random_paper: 38
 rate_limits:
 - limit_count: 3
   name: Conduit Rate Limits
@@ -1092,14 +1086,14 @@ rules:
   slug: conduit-rules
 score:
   band: exemplar
-  composite: 69.7
+  composite: 69.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1109,7 +1103,7 @@ score:
       weight: 0.1
     base: 67.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.69
+    uncapped: 69.9
   coverage:
     artifact_dirs: 46
     catalog_earned: 92.8
@@ -1117,7 +1111,7 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 0.2
   facets:
     access_clarity: 87.2
     contract_governance: 35.6
@@ -1125,7 +1119,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 80.0
     operational_transparency: 83.3
-  previous_composite: 64.7
+  previous_composite: 69.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1141,10 +1135,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

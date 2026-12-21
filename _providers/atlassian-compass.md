@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-12-12'
+  score: 54.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -158,11 +162,6 @@ common:
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/atlassian-compass/overview
-- group: docs
-  href: https://artifacts.apis.io/atlassian-compass/openapi/atlassian-compass-compass-rest-api-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/atlassian-compass-compass-rest-api-openapi.json
 - group: other
   href: https://artifacts.apis.io/atlassian-compass/overlays/atlassian-compass-compass-rest-api-overlay.yaml
   title: ''
@@ -406,27 +405,27 @@ common:
   type: DataLicense
   url: data-license/atlassian-compass-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlassian-labs/data-visualization-skill
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlassian-labs/dc-app-upgrade-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlassian-labs/chippy
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlassian-labs/twg-plugins
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlassian-labs/agentic-development-starter-kit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/atlassian-labs/atlassian-agent-plugins-beta
 created: '2026-03-16'
@@ -485,7 +484,7 @@ overview: 'Atlassian Compass publishes 2 API contracts, indexed on the [APIs.io]
   The Atlassian Compass catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Atlassian Compass'' developer surface includes CLI, changelog, API reference, authentication, developer portal, documentation, getting-started guide, and 53 more developer resources.'
+  Atlassian Compass'' developer surface includes CLI, changelog, API reference, authentication, developer portal, documentation, getting-started guide, and 52 more developer resources.'
 plans:
 - name: Atlassian Compass Plans Pricing
   plan_count: 3
@@ -493,7 +492,7 @@ plans:
 - name: Atlassian Compass Price Estimates
   plan_count: 0
   slug: atlassian-compass-price-estimates
-random_paper: 27
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Atlassian Compass Rate Limits
@@ -518,14 +517,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 77.2
+  composite: 77.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -535,7 +534,7 @@ score:
       weight: 0.1
     base: 73.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.16
+    uncapped: 77.28
   coverage:
     artifact_dirs: 41
     catalog_earned: 68.5
@@ -543,7 +542,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
@@ -556,7 +555,7 @@ score:
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.9
+  previous_composite: 77.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -572,9 +571,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

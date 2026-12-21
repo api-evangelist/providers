@@ -13,7 +13,7 @@ api_count: 0
 artifact_total: 1
 common:
 - group: other
-  title: ''
+  title: Amazon
   type: ParentCompany
   url: https://apis.io/providers/amazon/
 - group: auth
@@ -30,7 +30,7 @@ name: E8 Storage Systems
 nav: Providers
 network: true
 overview: E8 Storage Systems is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Big Data, Storage, NVMe, and Flash Storage.
-random_paper: 4
+random_paper: 36
 security:
 - kind: domain-security
   name: E8 Storage Systems Domain Security

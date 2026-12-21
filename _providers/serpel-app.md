@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'Serpel API as documented publicly: 40 operations. Contract generated from the documentation by API Evangelist (2026-11-24); not the provider''s own document.'
@@ -54,7 +58,7 @@ artifact_total: 12
 common:
 - group: other
   href: https://artifacts.apis.io/serpel-app/capabilities/serpel-app-capability-edges.yml
-  title: ''
+  title: Serpel Business Capability Map
   type: CapabilityMap
   url: capabilities/serpel-app-capability-edges.yml
 - group: operate
@@ -218,7 +222,7 @@ plans:
 - name: Serpel Plans Pricing
   plan_count: 3
   slug: serpel-app-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Serpel Rate Limits
@@ -238,20 +242,20 @@ rules:
   slug: serpel-app-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.66
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 19.5
       weight: 0.15
     base: 40.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.3
+    uncapped: 41.63
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
@@ -271,7 +275,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.0
+  previous_composite: 41.3
   provenance:
     conformance: derived
     contracts:
@@ -285,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

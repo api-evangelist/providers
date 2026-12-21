@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-12-12'
+  score: 36.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -354,7 +358,7 @@ common:
   url: plans/sentio-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/sentio/capabilities/sentio-capability-edges.yml
-  title: ''
+  title: Sentio Business Capability Map
   type: CapabilityMap
   url: capabilities/sentio-capability-edges.yml
 - group: company
@@ -517,11 +521,11 @@ common:
   type: DataProcessing
   url: privacy/sentio-privacy-policy.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sentioxyz/sentio-connect
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sentioxyz/sentio-ai-kit
 created: '2026-07-17'
@@ -555,7 +559,7 @@ plans:
 - name: Sentio Plans Pricing
   plan_count: 3
   slug: sentio-plans-pricing
-random_paper: 14
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -571,14 +575,14 @@ rules:
   slug: sentio-rules
 score:
   band: strong
-  composite: 56.2
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -586,9 +590,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.34
+    base: 56.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.16
+    uncapped: 56.44
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -600,11 +604,11 @@ score:
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 50.0
+    contract_quality: 50.4
     developer_ergonomics: 73.8
     discoverability: 71.7
     operational_transparency: 40.5
-  previous_composite: 56.0
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -620,9 +624,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

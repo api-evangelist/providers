@@ -26,22 +26,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 0
 common:
@@ -50,12 +54,12 @@ common:
   type: Website
   url: https://www.finiata.com
 - group: build
-  title: ''
+  title: Finiata on GitHub
   type: GitHubOrganization
   url: https://github.com/debitech
 - group: build
   href: https://artifacts.apis.io/finiata/packages/finiata-packages.yml
-  title: ''
+  title: Finiata packages
   type: Packages
   url: packages/finiata-packages.yml
 created: '2026-07-17'
@@ -67,7 +71,7 @@ name: Finiata
 nav: Providers
 network: true
 overview: Finiata is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Lending, and Invoice Financing.
-random_paper: 4
+random_paper: 12
 score:
   band: minimal
   composite: 3.2
@@ -119,8 +123,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

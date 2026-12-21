@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - baseURL: https://api.godiligent.ai
@@ -104,7 +108,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/diligent/capabilities/diligent-capability-edges.yml
-  title: ''
+  title: Diligent Business Capability Map
   type: CapabilityMap
   url: capabilities/diligent-capability-edges.yml
 - group: other
@@ -194,7 +198,7 @@ common:
   url: llms/diligent-llms.txt
 - group: agent
   href: https://artifacts.apis.io/diligent/mcp/diligent-mcp.yml
-  title: ''
+  title: Diligent MCP (candidate)
   type: X-MCPServerCandidate
   url: mcp/diligent-mcp.yml
 - group: design
@@ -303,24 +307,24 @@ rules:
   slug: diligent-rules
 score:
   band: developing
-  composite: 53.3
+  composite: 50.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 0.99
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 21.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 50.23
+    base: 50.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.31
+    uncapped: 50.62
   coverage:
     artifact_dirs: 32
     catalog_earned: 41.5
@@ -328,15 +332,15 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.7
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 56.2
+    contract_quality: 56.6
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 14.3
-  previous_composite: 53.6
+  previous_composite: 53.3
   provenance:
     conformance: derived
     contracts:
@@ -355,13 +359,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 21.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/diligent/diligent-2026-07-25T212039.png
 security:
 - kind: authentication

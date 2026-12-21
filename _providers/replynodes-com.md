@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.5
-  scored_at: '2026-12-12'
+  score: 62.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -410,7 +414,7 @@ artifact_total: 48
 common:
 - group: other
   href: https://artifacts.apis.io/replynodes-com/capabilities/replynodes-com-capability-edges.yml
-  title: ''
+  title: replynodes-com Business Capability Map
   type: CapabilityMap
   url: capabilities/replynodes-com-capability-edges.yml
 - group: agent
@@ -590,59 +594,59 @@ common:
   type: DataLicense
   url: data-license/replynodes-com-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-agent-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/brand-kit
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-youtube-research
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-google-play-research
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-brand-intelligence
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-brand-search
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-app-store-research
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-brand-profile
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-brand-styleguide
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-brand-fonts
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-competitor-research
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-web-search
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-web-scraping
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/replynodes/replynodes-reddit-research
 created: '2026-10-30'
@@ -742,7 +746,7 @@ plans:
 - name: replynodes-com Plans Pricing
   plan_count: 3
   slug: replynodes-com-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: replynodes-com Rate Limits
@@ -766,10 +770,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 1.77
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 26.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -777,9 +781,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.89
+    base: 61.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.02
+    uncapped: 63.01
   coverage:
     artifact_dirs: 44
     catalog_earned: 74.8
@@ -787,15 +791,15 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 67.1
+    contract_quality: 67.3
     developer_ergonomics: 78.4
     discoverability: 75.0
     operational_transparency: 14.3
-  previous_composite: 64.3
+  previous_composite: 63.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -811,9 +815,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

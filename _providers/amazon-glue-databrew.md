@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
@@ -262,7 +266,7 @@ apis:
     question: How do I change the role a recipe job runs under?
   phrasing_ops: 2
   slug: amazon-glue-databrew-recipe-jobs-api
-artifact_total: 783
+artifact_total: 788
 collections:
 - collection_type: postman
   name: AWS Glue DataBrew Datasets API
@@ -441,7 +445,7 @@ common:
   url: plans/amazon-glue-databrew-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-glue-databrew/capabilities/amazon-glue-databrew-capability-edges.yml
-  title: ''
+  title: Amazon Glue DataBrew Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-glue-databrew-capability-edges.yml
 - group: company
@@ -527,6 +531,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-glue-databrew-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-glue-databrew/terms/amazon-glue-databrew-terms-of-service.yml
   title: ''
@@ -981,6 +989,17 @@ finops:
   slug: amazon-glue-databrew-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-glue-databrew.png
+integrations:
+- description: Read input datasets from and write transformed output to S3 buckets.
+  name: Amazon S3
+- description: Connect to Glue Data Catalog tables as data sources.
+  name: AWS Glue Data Catalog
+- description: Connect to Redshift databases as data sources for preparation.
+  name: Amazon Redshift
+- description: Use RDS databases as input sources for DataBrew transformation.
+  name: Amazon RDS
+- description: Integrate with Lake Formation for secure data lake access.
+  name: AWS Lake Formation
 json_schemas:
 - name: BatchDeleteRecipeVersionResponse
   property_count: 2
@@ -2778,12 +2797,12 @@ overview: 'Amazon Glue DataBrew is listed with 10 APIs on the [APIs.io](https://
   The Amazon Glue DataBrew catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Glue DataBrew''s developer surface includes CLI, signup flow, getting-started guide, pricing, authentication, developer portal, documentation, and 40 more developer resources.'
+  Amazon Glue DataBrew''s developer surface includes CLI, signup flow, getting-started guide, pricing, authentication, developer portal, documentation, and 41 more developer resources.'
 plans:
 - name: Amazon Glue DataBrew Plans Pricing
   plan_count: 10
   slug: amazon-glue-databrew-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Amazon Glue DataBrew Rate Limits
@@ -2826,14 +2845,14 @@ rules:
   slug: amazon-glue-databrew-spectral-rules
 score:
   band: exemplar
-  composite: 75.8
+  composite: 76.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -2843,7 +2862,7 @@ score:
       weight: 0.1
     base: 72.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.79
+    uncapped: 76.0
   coverage:
     artifact_dirs: 42
     catalog_earned: 87.0
@@ -2851,7 +2870,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.2
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -2864,7 +2883,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.5
+  previous_composite: 75.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2879,9 +2898,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -22,33 +22,37 @@ agent_readiness:
     agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: quarter
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-12-12'
+  score: 55.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 3
@@ -698,7 +702,7 @@ common:
   url: finops/composio-finops.yml
 - group: other
   href: https://artifacts.apis.io/composio/capabilities/composio-capability-edges.yml
-  title: ''
+  title: Composio Business Capability Map
   type: CapabilityMap
   url: capabilities/composio-capability-edges.yml
 - group: other
@@ -731,7 +735,7 @@ common:
   type: ContributionGuide
   url: https://github.com/ComposioHQ/composio/blob/next/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/ComposioHQ/composio/blob/next/LICENSE
 - group: build
@@ -825,57 +829,57 @@ common:
   url: https://www.postman.com/kinlaneapi/composio/overview
 - group: design
   href: https://artifacts.apis.io/composio/arazzo/composio-connect-account-via-auth-config-workflow.yml
-  title: ''
+  title: Composio Connect an Account via a New Auth Config
   type: Arazzo
   url: arazzo/composio-connect-account-via-auth-config-workflow.yml
 - group: design
   href: https://artifacts.apis.io/composio/arazzo/composio-disable-active-trigger-workflow.yml
-  title: ''
+  title: Composio Disable an Active Trigger
   type: Arazzo
   url: arazzo/composio-disable-active-trigger-workflow.yml
 - group: design
   href: https://artifacts.apis.io/composio/arazzo/composio-discover-and-execute-tool-workflow.yml
-  title: ''
+  title: Composio Discover and Execute a Tool
   type: Arazzo
   url: arazzo/composio-discover-and-execute-tool-workflow.yml
 - group: design
   href: https://artifacts.apis.io/composio/arazzo/composio-execute-tool-on-connected-account-workflow.yml
-  title: ''
+  title: Composio Execute a Tool on a User's Connected Account
   type: Arazzo
   url: arazzo/composio-execute-tool-on-connected-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/composio/arazzo/composio-hosted-auth-link-workflow.yml
-  title: ''
+  title: Composio Generate a Hosted Auth Link
   type: Arazzo
   url: arazzo/composio-hosted-auth-link-workflow.yml
 - group: design
   href: https://artifacts.apis.io/composio/arazzo/composio-natural-language-tool-execution-workflow.yml
-  title: ''
+  title: Composio Natural Language Tool Execution
   type: Arazzo
   url: arazzo/composio-natural-language-tool-execution-workflow.yml
 - group: design
   href: https://artifacts.apis.io/composio/arazzo/composio-provision-mcp-server-workflow.yml
-  title: ''
+  title: Composio Provision an MCP Server
   type: Arazzo
   url: arazzo/composio-provision-mcp-server-workflow.yml
 - group: design
   href: https://artifacts.apis.io/composio/arazzo/composio-refresh-connected-account-workflow.yml
-  title: ''
+  title: Composio Refresh a Connected Account
   type: Arazzo
   url: arazzo/composio-refresh-connected-account-workflow.yml
 - group: design
   href: https://artifacts.apis.io/composio/arazzo/composio-setup-trigger-workflow.yml
-  title: ''
+  title: Composio Set Up a Trigger
   type: Arazzo
   url: arazzo/composio-setup-trigger-workflow.yml
 - group: design
   href: https://artifacts.apis.io/composio/arazzo/composio-tool-router-connect-toolkit-workflow.yml
-  title: ''
+  title: Composio Tool Router Connect a Toolkit
   type: Arazzo
   url: arazzo/composio-tool-router-connect-toolkit-workflow.yml
 - group: design
   href: https://artifacts.apis.io/composio/arazzo/composio-tool-router-session-workflow.yml
-  title: ''
+  title: Composio Tool Router Session
   type: Arazzo
   url: arazzo/composio-tool-router-session-workflow.yml
 - group: company
@@ -1004,23 +1008,23 @@ common:
   type: DataLicense
   url: data-license/composio-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/composiohq/awesome-claude-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/composiohq/composio
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/composiohq/composio-mcp-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/composiohq/composio-plugin-openai
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/composiohq/plugins
 created: '2026-03-03'
@@ -1236,7 +1240,7 @@ plans:
 - name: Composio Price Estimates
   plan_count: 0
   slug: composio-price-estimates
-random_paper: 5
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Composio Rate Limits
@@ -1267,19 +1271,19 @@ rules:
   slug: composio-rules
 score:
   band: exemplar
-  composite: 75.1
+  composite: 75.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.4
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 37.8
       weight: 0.15
     - against: base
-      contribution: 0.55
+      contribution: 0.21
       facet: open_source
-      score: 75.5
+      score: 72.2
       weight: 0.1
     - against: peer mean
       contribution: 1.51
@@ -1287,9 +1291,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 70.03
+    base: 70.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.12
+    uncapped: 75.19
   coverage:
     artifact_dirs: 53
     catalog_earned: 81.0
@@ -1297,18 +1301,18 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.4
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 71.0
+    contract_quality: 71.1
     developer_ergonomics: 72.7
     discoverability: 80.0
     operational_transparency: 61.9
   open_source:
     applies: true
-    score: 75.5
-  previous_composite: 63.7
+    score: 72.2
+  previous_composite: 75.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1324,10 +1328,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 37.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

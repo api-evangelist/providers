@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: API for Xitoring monitoring platform, providing endpoints for server monitoring, alerts, and status pages.
@@ -69,7 +73,7 @@ artifact_total: 26
 common:
 - group: other
   href: https://artifacts.apis.io/xitoring-com/capabilities/xitoring-com-capability-edges.yml
-  title: ''
+  title: Xitoring Business Capability Map
   type: CapabilityMap
   url: capabilities/xitoring-com-capability-edges.yml
 - group: commercial
@@ -295,7 +299,7 @@ plans:
 - name: Xitoring Plans Pricing
   plan_count: 5
   slug: xitoring-com-plans-pricing
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -311,20 +315,20 @@ rules:
   slug: xitoring-com-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     base: 47.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.78
+    uncapped: 50.02
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
@@ -344,7 +348,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.6
+  previous_composite: 49.8
   provenance:
     conformance: first-party
     contracts:
@@ -364,9 +368,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

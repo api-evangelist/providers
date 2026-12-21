@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -551,7 +555,7 @@ common:
   url: https://oracle.com
 - group: other
   href: https://artifacts.apis.io/oracle-e-business-suite/capabilities/oracle-e-business-suite-capability-edges.yml
-  title: ''
+  title: Oracle E-Business Suite Business Capability Map
   type: CapabilityMap
   url: capabilities/oracle-e-business-suite-capability-edges.yml
 - group: agent
@@ -575,87 +579,87 @@ common:
   url: https://www.postman.com/kinlaneapi/oracle-e-business-suite/overview
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-ap-invoice-payment-reconciliation-workflow.yml
-  title: ''
+  title: Oracle EBS AP Invoice Payment Reconciliation
   type: Arazzo
   url: arazzo/oracle-e-business-suite-ap-invoice-payment-reconciliation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-bom-to-job-planning-workflow.yml
-  title: ''
+  title: Oracle EBS BOM-to-Job Planning
   type: Arazzo
   url: arazzo/oracle-e-business-suite-bom-to-job-planning-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-customer-receipt-application-workflow.yml
-  title: ''
+  title: Oracle EBS Customer Receipt Application
   type: Arazzo
   url: arazzo/oracle-e-business-suite-customer-receipt-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-discrete-job-execution-workflow.yml
-  title: ''
+  title: Oracle EBS Discrete Job Execution
   type: Arazzo
   url: arazzo/oracle-e-business-suite-discrete-job-execution-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-edi-inbound-invoice-processing-workflow.yml
-  title: ''
+  title: Oracle EBS EDI Inbound Invoice Processing
   type: Arazzo
   url: arazzo/oracle-e-business-suite-edi-inbound-invoice-processing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-edi-outbound-purchase-order-workflow.yml
-  title: ''
+  title: Oracle EBS EDI Outbound Purchase Order
   type: Arazzo
   url: arazzo/oracle-e-business-suite-edi-outbound-purchase-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-employee-onboarding-workflow.yml
-  title: ''
+  title: Oracle EBS Employee Onboarding
   type: Arazzo
   url: arazzo/oracle-e-business-suite-employee-onboarding-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-employee-profile-update-workflow.yml
-  title: ''
+  title: Oracle EBS Employee Profile Update
   type: Arazzo
   url: arazzo/oracle-e-business-suite-employee-profile-update-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-gl-journal-entry-and-review-workflow.yml
-  title: ''
+  title: Oracle EBS GL Journal Entry and Review
   type: Arazzo
   url: arazzo/oracle-e-business-suite-gl-journal-entry-and-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-isg-service-invocation-workflow.yml
-  title: ''
+  title: Oracle EBS ISG Service Invocation
   type: Arazzo
   url: arazzo/oracle-e-business-suite-isg-service-invocation-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-item-availability-check-workflow.yml
-  title: ''
+  title: Oracle EBS Item Availability Check
   type: Arazzo
   url: arazzo/oracle-e-business-suite-item-availability-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-order-to-cash-workflow.yml
-  title: ''
+  title: Oracle EBS Order-to-Cash
   type: Arazzo
   url: arazzo/oracle-e-business-suite-order-to-cash-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-payroll-run-review-workflow.yml
-  title: ''
+  title: Oracle EBS Payroll Run Review
   type: Arazzo
   url: arazzo/oracle-e-business-suite-payroll-run-review-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-procure-to-pay-workflow.yml
-  title: ''
+  title: Oracle EBS Procure-to-Pay
   type: Arazzo
   url: arazzo/oracle-e-business-suite-procure-to-pay-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-purchase-order-amendment-workflow.yml
-  title: ''
+  title: Oracle EBS Purchase Order Amendment
   type: Arazzo
   url: arazzo/oracle-e-business-suite-purchase-order-amendment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-requisition-to-purchase-order-workflow.yml
-  title: ''
+  title: Oracle EBS Requisition-to-Purchase-Order
   type: Arazzo
   url: arazzo/oracle-e-business-suite-requisition-to-purchase-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle-e-business-suite/arazzo/oracle-e-business-suite-shipment-tracking-workflow.yml
-  title: ''
+  title: Oracle EBS Shipment Tracking
   type: Arazzo
   url: arazzo/oracle-e-business-suite-shipment-tracking-workflow.yml
 - group: auth
@@ -719,23 +723,23 @@ common:
   type: GitHubOrganization
   url: https://github.com/oracle
 - group: build
-  title: ''
+  title: Oracle OCI Java SDK
   type: SDKs
   url: https://github.com/oracle/oci-java-sdk
 - group: build
-  title: ''
+  title: Oracle OCI Python SDK
   type: SDKs
   url: https://github.com/oracle/oci-python-sdk
 - group: build
-  title: ''
+  title: Oracle OCI Go SDK
   type: SDKs
   url: https://github.com/oracle/oci-go-sdk
 - group: build
-  title: ''
+  title: Oracle OCI .NET SDK
   type: SDKs
   url: https://github.com/oracle/oci-dotnet-sdk
 - group: build
-  title: ''
+  title: Oracle OCI CLI
   type: CLI
   url: https://github.com/oracle/oci-cli
 - group: commercial
@@ -1816,7 +1820,7 @@ plans:
 - name: Oracle E-Business Suite Plans Pricing
   plan_count: 4
   slug: oracle-e-business-suite-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Oracle E-Business Suite Rate Limits
@@ -1847,14 +1851,14 @@ rules:
   slug: oracle-e-business-suite-spectral-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1864,7 +1868,7 @@ score:
       weight: 0.1
     base: 60.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.31
+    uncapped: 60.65
   coverage:
     artifact_dirs: 31
     catalog_earned: 67.5
@@ -1872,7 +1876,7 @@ score:
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.4
   facets:
     access_clarity: 57.4
     contract_governance: 13.6
@@ -1880,7 +1884,7 @@ score:
     developer_ergonomics: 82.6
     discoverability: 71.4
     operational_transparency: 40.5
-  previous_composite: 60.2
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     contracts:
@@ -1893,9 +1897,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

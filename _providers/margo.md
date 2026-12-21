@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -27,20 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.7
-  scored_at: '2026-11-21'
+  score: 3.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Margo defines an open standard specification for interoperability of edge applications, devices, and orchestration software in industrial automation. The specification is in pre-draft stage and includ
@@ -89,17 +96,25 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/margoproject
 - group: docs
-  title: ''
+  title: Margo Documentation
   type: Documentation
   url: https://margo.org/specifications/
 - group: build
-  title: ''
+  title: Margo GitHub
   type: GitHubOrg
   url: https://github.com/margo
 - group: company
   title: ''
   type: Blog
   url: https://margo.org/feed/
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://www.margo.org/.well-known/agent-skills/index.json
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://margo.org/.well-known/agent-skills/index.json
 created: '2026-03-16'
 description: Margo is a Linux Foundation open standard initiative for interoperability at the edge of industrial automation ecosystems. Founded by ABB, Capgemini, Microsoft, Rockwell Automation, Schneider Electric, and Siemens, it defines mechanisms for interoperability between edge applications, devices, and orchestration software.
 finops:
@@ -119,30 +134,30 @@ network: true
 overview: 'Margo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Edge, Industrial, Interoperability, and Linux Foundation.
 
 
-  Margo''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
+  Margo''s developer surface includes documentation, engineering blog, and 12 more developer resources.'
 plans:
 - name: Margo Plans Pricing
   plan_count: 3
   slug: margo-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Margo Rate Limits
   slug: margo-rate-limits
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -2.1
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 1.1
       weight: 0.15
-    base: 12.61
+    base: 13.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.34
+    uncapped: 11.71
   coverage:
     artifact_dirs: 8
     catalog_earned: 33.0
@@ -150,23 +165,24 @@ score:
     catalog_gap: 82.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.2
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 55.4
     operational_transparency: 26.2
-  previous_composite: 9.6
+  previous_composite: 11.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-12-12'
+  score: 41.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -60,22 +64,55 @@ apis:
   baseurl_source: declared
   description: The Claims API from unulu-ai — 1 operation(s) for claims.
   name: unulu-ai Claims API
+  phrasing_intents:
+  - id: checkHandle
+    intent: Check whether a handle is available
+    question: Is the handle joe.unu.lu still available to claim?
+  phrasing_ops: 1
   slug: unulu-ai-claims-api
 - baseURL: https://api.unulu.ai
   baseurl_source: declared
   description: The Feature Votes API from unulu-ai — 1 operation(s) for feature votes.
   name: unulu-ai Feature Votes API
+  phrasing_intents:
+  - id: submitFeatureVote
+    intent: Vote for a feature request
+    question: How do I vote for a feature on the pricing page?
+  phrasing_ops: 1
   slug: unulu-ai-feature-votes-api
 - baseURL: https://api.unulu.ai
   baseurl_source: declared
   description: The Sites API from unulu-ai — 5 operation(s) for sites.
   name: unulu-ai Sites API
+  phrasing_intents:
+  - id: createSite
+    intent: Create a link-in-bio site
+    question: How do I build a one-page bio site with links that people can share?
+  - id: getSiteState
+    intent: Get a link-in-bio site's state
+    question: What name, bio and links are on a link-in-bio site?
+  - id: updateSite
+    intent: Update a link-in-bio site
+    question: How do I change the bio or links on a link-in-bio site?
+  - id: deleteSite
+    intent: Delete a link-in-bio site
+    question: How do I permanently delete a link-in-bio site?
+  - id: reportAbuse
+    intent: Report a link-in-bio site for abuse
+    question: How do I report a fake or harmful link-in-bio site?
+  - id: requestEditAccess
+    intent: Request edit access to a site
+    question: How do I ask the owner of a link-in-bio site to let me edit it?
+  - id: verifyEditAccess
+    intent: Verify an edit access code
+    question: How do I get an edit token after verifying the code from the magic-link email?
+  phrasing_ops: 7
   slug: unulu-ai-sites-api
 artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/unulu-ai/capabilities/unulu-ai-capability-edges.yml
-  title: ''
+  title: unulu-ai Business Capability Map
   type: CapabilityMap
   url: capabilities/unulu-ai-capability-edges.yml
 - group: agent
@@ -218,7 +255,7 @@ common:
   type: DataLicense
   url: data-license/unulu-ai-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/unulu-ai/unulu
 created: '2026-10-31'
@@ -253,7 +290,7 @@ plans:
 - name: unulu-ai Plans Pricing
   plan_count: 1
   slug: unulu-ai-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: unulu-ai Rate Limits
@@ -277,10 +314,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.19
+      contribution: 0.23
       facet: regulatory
       mean: 15.1
-      score: 16.4
+      score: 16.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -290,15 +327,15 @@ score:
       weight: 0.1
     base: 46.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.99
+    uncapped: 46.02
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 56.2
     catalog_earned_first_party: 8.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -312,7 +349,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.4
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -328,9 +365,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

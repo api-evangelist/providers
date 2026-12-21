@@ -149,7 +149,7 @@ plans:
 - name: Dispatchzo Plans Pricing
   plan_count: 1
   slug: dispatchzo-com-plans-pricing
-random_paper: 17
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 90

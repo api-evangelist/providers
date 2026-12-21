@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: mostly
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-12-12'
+  score: 29.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 5
@@ -536,11 +540,11 @@ common:
   url: plans/datastax-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/datastax/capabilities/datastax-capability-edges.yml
-  title: ''
+  title: DataStax Business Capability Map
   type: CapabilityMap
   url: capabilities/datastax-capability-edges.yml
 - group: other
-  title: ''
+  title: IBM
   type: ParentCompany
   url: https://apis.io/providers/ibm/
 - group: company
@@ -686,7 +690,7 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/datastax/arazzo/datastax-provision-database.yml
-  title: ''
+  title: Provision an Astra database and issue a scoped token
   type: Arazzo
   url: arazzo/datastax-provision-database.yml
 created: '2026-07-17'
@@ -743,41 +747,41 @@ scopes:
   slug: datastax-scopes
   summary_line: 15 scopes
 score:
-  band: strong
-  composite: 54.8
+  band: developing
+  composite: 52.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: 0.76
       facet: regulatory
       mean: 15.1
-      score: 19.1
+      score: 20.2
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
-    base: 49.87
+    base: 50.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.76
+    uncapped: 52.65
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -2.2
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 60.3
+    contract_quality: 62.3
     developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 54.6
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -793,13 +797,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/datastax/datastax-2026-07-25T211402.png
 security:
 - kind: authentication

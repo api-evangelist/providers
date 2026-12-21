@@ -24,33 +24,37 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: full
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.4
-  scored_at: '2026-12-12'
+  score: 75.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
@@ -440,7 +444,7 @@ apis:
     question: How do I restore a sub account that I suspended earlier?
   phrasing_ops: 13
   slug: ahasend-subaccounts-api
-artifact_total: 264
+artifact_total: 271
 asyncapis:
 - description: 'AhaSend webhook events documentation. This specification describes all webhook events that AhaSend sends to your configured webhook URLs. ## Overview Webhooks are HTTP callbacks that AhaSend sends to '
   name: AhaSend Webhooks
@@ -535,7 +539,7 @@ common:
   url: finops/ahasend-finops.yml
 - group: other
   href: https://artifacts.apis.io/ahasend/capabilities/ahasend-capability-edges.yml
-  title: ''
+  title: AhaSend Business Capability Map
   type: CapabilityMap
   url: capabilities/ahasend-capability-edges.yml
 - group: other
@@ -581,35 +585,35 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/ahasend
 - group: commercial
-  title: ''
+  title: AhaSend Pricing
   type: Pricing
   url: https://ahasend.com/pricing
 - group: company
-  title: ''
+  title: AhaSend Blog
   type: Blog
   url: https://ahasend.com/blog
 - group: operate
-  title: ''
+  title: AhaSend Help Center
   type: Support
   url: https://ahasend.com/help
 - group: commercial
-  title: ''
+  title: AhaSend Privacy Policy
   type: PrivacyPolicy
   url: https://ahasend.com/privacy
 - group: commercial
-  title: ''
+  title: AhaSend Terms of Service
   type: TermsOfService
   url: https://ahasend.com/terms
 - group: start
-  title: ''
+  title: AhaSend Sign Up
   type: Signup
   url: https://dash.ahasend.com/user/register
 - group: start
-  title: ''
+  title: AhaSend Login
   type: Login
   url: https://dash.ahasend.com/user/login
 - group: build
-  title: ''
+  title: AhaSend GitHub Organization
   type: GitHubOrganization
   url: https://github.com/AhaSend
 - group: build
@@ -617,144 +621,152 @@ common:
   type: SDKs
   url: https://github.com/AhaSend/ahasend-go
 - group: build
-  title: ''
+  title: AhaSend CLI
   type: CLI
   url: https://github.com/AhaSend/ahasend-cli
+- group: build
+  title: AhaSend WordPress Plugin
+  type: Integrations
+  url: https://github.com/AhaSend/wordpress-plugin
 - group: build
   title: Java SDK
   type: SDKs
   url: https://github.com/AhaSend/ahasend-java-client
 - group: other
-  title: ''
+  title: AhaSend Affiliate Program
   type: Affiliate
   url: https://ahasend.com/affiliates
 - group: design
   href: https://artifacts.apis.io/ahasend/rules/ahasend-spectral-rules.yml
-  title: ''
+  title: AhaSend Spectral Rules
   type: SpectralRules
   url: rules/ahasend-spectral-rules.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/vocabulary/ahasend-vocabulary.yaml
-  title: ''
+  title: AhaSend Vocabulary
   type: Vocabulary
   url: vocabulary/ahasend-vocabulary.yaml
 - group: agent
   href: https://artifacts.apis.io/ahasend/llms/ahasend-llms.txt
-  title: ''
+  title: AhaSend llms.txt
   type: LLMsTxt
   url: llms/ahasend-llms.txt
 - group: build
   href: https://artifacts.apis.io/ahasend/packages/ahasend-packages.yml
-  title: ''
+  title: AhaSend Client Libraries
   type: Packages
   url: packages/ahasend-packages.yml
 - group: build
   href: https://artifacts.apis.io/ahasend/packages/ahasend-packages.yml
-  title: ''
+  title: AhaSend SDK Inventory
   type: SDKs
   url: packages/ahasend-packages.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/conventions/ahasend-conventions.yml
-  title: ''
+  title: AhaSend API Conventions
   type: Conventions
   url: conventions/ahasend-conventions.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/conventions/ahasend-conventions.yml
-  title: ''
+  title: AhaSend Request Idempotency
   type: Idempotency
   url: conventions/ahasend-conventions.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/errors/ahasend-problem-types.yml
-  title: ''
+  title: AhaSend Error Catalog
   type: ErrorCatalog
   url: errors/ahasend-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/lifecycle/ahasend-lifecycle.yml
-  title: ''
+  title: AhaSend API Lifecycle
   type: Lifecycle
   url: lifecycle/ahasend-lifecycle.yml
 - group: operate
-  title: ''
+  title: AhaSend Status
   type: StatusPage
   url: https://status.ahasend.com
 - group: operate
-  title: ''
+  title: AhaSend Changelog
   type: ChangeLog
   url: https://ahasend.com/docs/changelog
 - group: operate
   href: https://artifacts.apis.io/ahasend/changelog/ahasend-changelog.yml
-  title: ''
+  title: AhaSend Changelog Digest
   type: ChangeLog
   url: changelog/ahasend-changelog.yml
 - group: operate
-  title: ''
+  title: AhaSend Roadmap
   type: Roadmap
   url: https://ahasend.com/docs/roadmap
 - group: auth
   href: https://artifacts.apis.io/ahasend/scopes/ahasend-scopes.yml
-  title: ''
+  title: AhaSend API Key Scopes
   type: OAuthScopes
   url: scopes/ahasend-scopes.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/conformance/ahasend-conformance.yml
-  title: ''
+  title: AhaSend Standards Conformance
   type: Conformance
   url: conformance/ahasend-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/ahasend/conformance/ahasend-conformance.yml
-  title: ''
+  title: AhaSend Compliance Posture
   type: Compliance
   url: conformance/ahasend-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/ahasend/security/ahasend-vulnerability-disclosure.yml
-  title: ''
+  title: AhaSend Responsible Disclosure
   type: Security
   url: security/ahasend-vulnerability-disclosure.yml
 - group: start
   href: https://artifacts.apis.io/ahasend/sandbox/ahasend-sandbox.yml
-  title: ''
+  title: AhaSend Sandbox Mode
   type: Sandbox
   url: sandbox/ahasend-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/asyncapi/ahasend-webhooks.yml
-  title: ''
+  title: AhaSend Webhook Events
   type: Webhooks
   url: asyncapi/ahasend-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/ahasend/data-model/ahasend-data-model.yml
-  title: ''
+  title: AhaSend Data Model
   type: DataModel
   url: data-model/ahasend-data-model.yml
 - group: operate
   href: https://artifacts.apis.io/ahasend/rate-limits/ahasend-rate-limits.yml
-  title: ''
+  title: AhaSend Rate Limits
   type: RateLimits
   url: rate-limits/ahasend-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/ahasend/plans/ahasend-plans-pricing.yml
-  title: ''
+  title: AhaSend Plans and Pricing
   type: Plans
   url: plans/ahasend-plans-pricing.yml
 - group: agent
   href: https://artifacts.apis.io/ahasend/skills/_index.yml
-  title: ''
+  title: AhaSend Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: build
   href: https://artifacts.apis.io/ahasend/cli/ahasend-cli.yml
-  title: ''
+  title: AhaSend CLI Reference
   type: CLI
   url: cli/ahasend-cli.yml
 - group: start
-  title: ''
+  title: AhaSend Developer Documentation
   type: DeveloperPortal
   url: https://ahasend.com/docs
+- group: build
+  title: AhaSend Integrations
+  type: Integrations
+  url: https://ahasend.com/integration
 - group: operate
-  title: ''
+  title: AhaSend Discord
   type: Community
   url: https://discord.com/invite/WN4puKFqAA
 - group: commercial
-  title: ''
+  title: AhaSend Data Processing Agreement
   type: DataProcessingAgreement
   url: https://ahasend.com/dpa
 - group: commercial
@@ -1001,6 +1013,21 @@ finops:
   slug: ahasend-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ahasend.png
+integrations:
+- description: Native Node.js integration with code examples and SDK support.
+  name: Node.js
+- description: Python integration examples for sending emails via API or SMTP.
+  name: Python
+- description: PHP integration including Symfony Mailer transport support.
+  name: PHP / Symfony
+- description: Ruby integration with Rails ActionMailer transport.
+  name: Ruby on Rails
+- description: Official Go SDK for the AhaSend API.
+  name: Go
+- description: WordPress plugin for routing site emails through AhaSend.
+  name: WordPress
+- description: Java client generated from OpenAPI spec.
+  name: Java
 json_schemas:
 - name: AccessDeniedResponse
   property_count: 1
@@ -1401,7 +1428,7 @@ overview: 'AhaSend publishes 2 API contracts, indexed on the [APIs.io](https://a
   The AhaSend catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  AhaSend''s developer surface includes pricing, authentication, engineering blog, support, signup flow, CLI, changelog, and 50 more developer resources.'
+  AhaSend''s developer surface includes pricing, authentication, engineering blog, support, signup flow, CLI, changelog, and 52 more developer resources.'
 plans:
 - name: AhaSend Plans Pricing
   plan_count: 3
@@ -1409,7 +1436,7 @@ plans:
 - name: AhaSend Price Estimates
   plan_count: 0
   slug: ahasend-price-estimates
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 8
   name: AhaSend Rate Limits
@@ -1445,14 +1472,14 @@ scopes:
   summary_line: 51 scopes
 score:
   band: exemplar
-  composite: 91.7
+  composite: 91.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1462,7 +1489,7 @@ score:
       weight: 0.1
     base: 81.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 91.66
+    uncapped: 91.61
   coverage:
     artifact_dirs: 48
     catalog_earned: 84.0
@@ -1470,7 +1497,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: -0.1
   facets:
     access_clarity: 97.9
     contract_governance: 45.5
@@ -1484,7 +1511,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 91.0
+  previous_composite: 91.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1497,12 +1524,16 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

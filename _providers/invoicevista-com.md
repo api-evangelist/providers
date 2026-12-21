@@ -21,33 +21,37 @@ agent_readiness:
     agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: three_quarters
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 16.3
-  scored_at: '2026-12-12'
+  score: 28.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public REST API for InvoiceVista
@@ -147,19 +151,19 @@ common:
   type: Website
   url: https://invoicevista.com/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://invoicevista.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://invoicevista.com/.well-known/skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.invoicevista.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.invoicevista.com/.well-known/skills/index.json
 created: '2026-11-12'
@@ -178,29 +182,29 @@ plans:
 - name: InvoiceVista Plans Pricing
   plan_count: 1
   slug: invoicevista-com-plans-pricing
-random_paper: 12
+random_paper: 24
 score:
   band: thin
-  composite: 30.4
+  composite: 30.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: -0.05
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 19.2
       weight: 0.15
     base: 30.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.41
+    uncapped: 30.74
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.3
   facets:
     access_clarity: 42.6
     contract_governance: 4.5
@@ -208,7 +212,7 @@ score:
     developer_ergonomics: 57.4
     discoverability: 83.9
     operational_transparency: 14.3
-  previous_composite: 29.9
+  previous_composite: 30.4
   provenance:
     conformance: derived
     mcp: unknown
@@ -217,9 +221,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -234,7 +238,7 @@ security:
 - kind: domain-security
   name: InvoiceVista Domain Security
   slug: invoicevista-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: invoicevista-com
 tags:
 - Invoicing

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -72,7 +76,7 @@ artifact_total: 8
 common:
 - group: other
   href: https://artifacts.apis.io/userainbow-com/capabilities/userainbow-com-capability-edges.yml
-  title: ''
+  title: Rainbow Business Capability Map
   type: CapabilityMap
   url: capabilities/userainbow-com-capability-edges.yml
 - group: agent
@@ -187,7 +191,7 @@ overview: 'Rainbow publishes 1 API contract, indexed on the [APIs.io](https://ap
 
 
   Rainbow''s developer surface includes authentication, engineering blog, getting-started guide, documentation, and 15 more developer resources.'
-random_paper: 23
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -203,14 +207,14 @@ rules:
   slug: userainbow-com-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 31.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.05
+      contribution: -0.96
       facet: regulatory
       mean: 16.6
-      score: 9.6
+      score: 10.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -220,7 +224,7 @@ score:
       weight: 0.1
     base: 32.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.19
+    uncapped: 31.28
   coverage:
     artifact_dirs: 21
     catalog_earned: 43.8
@@ -228,7 +232,7 @@ score:
     catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.1
   facets:
     access_clarity: 10.6
     contract_governance: 22.0
@@ -242,7 +246,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.5
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -257,9 +261,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 9.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

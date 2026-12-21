@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
-    mcp_server: documented
+    mcp_registry_listing: na
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.8
-  scored_at: '2026-12-12'
+  score: 56.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -469,7 +473,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/seismic/capabilities/seismic-capability-edges.yml
-  title: ''
+  title: Seismic Business Capability Map
   type: CapabilityMap
   url: capabilities/seismic-capability-edges.yml
 - group: commercial
@@ -508,67 +512,67 @@ common:
   url: https://www.postman.com/kinlaneapi/seismic/overview
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-add-user-to-group-workflow.yml
-  title: ''
+  title: Seismic Add a User to a Group
   type: Arazzo
   url: arazzo/seismic-add-user-to-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-audit-team-roster-workflow.yml
-  title: ''
+  title: Seismic Audit a Team Roster
   type: Arazzo
   url: arazzo/seismic-audit-team-roster-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-download-content-version-workflow.yml
-  title: ''
+  title: Seismic Download a Content Version
   type: Arazzo
   url: arazzo/seismic-download-content-version-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-export-analytics-report-workflow.yml
-  title: ''
+  title: Seismic Export an Analytics Report
   type: Arazzo
   url: arazzo/seismic-export-analytics-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-generate-livedoc-async-workflow.yml
-  title: ''
+  title: Seismic Generate a Livedoc Asynchronously
   type: Arazzo
   url: arazzo/seismic-generate-livedoc-async-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-livedoc-from-crm-datasource-workflow.yml
-  title: ''
+  title: Seismic Generate a Livedoc from a CRM Data Source
   type: Arazzo
   url: arazzo/seismic-livedoc-from-crm-datasource-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-onboard-user-workflow.yml
-  title: ''
+  title: Seismic Onboard a User
   type: Arazzo
   url: arazzo/seismic-onboard-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-organize-content-into-folder-workflow.yml
-  title: ''
+  title: Seismic Organize Content into a Folder
   type: Arazzo
   url: arazzo/seismic-organize-content-into-folder-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-preview-and-generate-livedoc-workflow.yml
-  title: ''
+  title: Seismic Preview and Generate a Livedoc
   type: Arazzo
   url: arazzo/seismic-preview-and-generate-livedoc-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-search-and-inspect-content-workflow.yml
-  title: ''
+  title: Seismic Search and Inspect Content
   type: Arazzo
   url: arazzo/seismic-search-and-inspect-content-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-share-content-workflow.yml
-  title: ''
+  title: Seismic Share a Content Item
   type: Arazzo
   url: arazzo/seismic-share-content-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-top-content-performance-workflow.yml
-  title: ''
+  title: Seismic Top Content Performance Review
   type: Arazzo
   url: arazzo/seismic-top-content-performance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/seismic/arazzo/seismic-user-adoption-review-workflow.yml
-  title: ''
+  title: Seismic User Adoption Review
   type: Arazzo
   url: arazzo/seismic-user-adoption-review-workflow.yml
 - group: company
@@ -626,6 +630,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/seismic-vocabulary.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.seismic.com/platform/integrations/
 - group: operate
   title: ''
   type: Support
@@ -644,7 +652,7 @@ common:
   type: RateLimits
   url: rate-limits/seismic-rate-limits.yml
 - group: operate
-  title: ''
+  title: Rate limiting (provider docs)
   type: RateLimits
   url: https://developer.seismic.com/seismicsoftware/reference/rate-limiting
 - group: design
@@ -653,7 +661,7 @@ common:
   type: Webhooks
   url: asyncapi/seismic-webhooks.yml
 - group: design
-  title: ''
+  title: Webhooks overview (provider docs)
   type: Webhooks
   url: https://developer.seismic.com/seismicsoftware/docs/webhooksoverview
 - group: agent
@@ -768,7 +776,7 @@ common:
   type: DeveloperPortal
   url: https://developer.seismic.com/
 - group: build
-  title: ''
+  title: Postman workspace (API Evangelist)
   type: Postman
   url: https://www.postman.com/kinlaneapi/seismic/overview
 - group: commercial
@@ -854,12 +862,12 @@ overview: 'Seismic publishes 4 API contracts, indexed on the [APIs.io](https://a
   The Seismic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Seismic''s developer surface includes authentication, developer portal, getting-started guide, documentation, changelog, support, engineering blog, and 63 more developer resources.'
+  Seismic''s developer surface includes authentication, developer portal, getting-started guide, documentation, changelog, support, engineering blog, and 64 more developer resources.'
 plans:
 - name: Seismic Plans Pricing
   plan_count: 1
   slug: seismic-plans-pricing
-random_paper: 21
+random_paper: 29
 rate_limits:
 - limit_count: 4
   name: Seismic Rate Limits
@@ -895,14 +903,14 @@ scopes:
   summary_line: 50 scopes
 score:
   band: exemplar
-  composite: 76.4
+  composite: 76.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -912,7 +920,7 @@ score:
       weight: 0.1
     base: 72.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.43
+    uncapped: 76.71
   coverage:
     artifact_dirs: 48
     catalog_earned: 89.0
@@ -920,7 +928,7 @@ score:
     catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.3
   facets:
     access_clarity: 70.2
     contract_governance: 45.5
@@ -928,7 +936,7 @@ score:
     developer_ergonomics: 65.1
     discoverability: 90.0
     operational_transparency: 90.5
-  previous_composite: 76.0
+  previous_composite: 76.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -944,9 +952,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

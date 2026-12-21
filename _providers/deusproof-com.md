@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-12-12'
+  score: 17.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -102,7 +106,7 @@ common:
   type: Support
   url: mailto:deusproof@gmail.com
 - group: build
-  title: ''
+  title: Abracadabrastartup (GitHub user account hosting the provider's repositories)
   type: GitHubOrganization
   url: https://github.com/Abracadabrastartup
 - group: other
@@ -115,7 +119,7 @@ common:
   type: LLMsTxt
   url: llms/deusproof-com-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://deusproof.com/llms.txt
 - group: other
@@ -154,15 +158,15 @@ common:
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
-  title: ''
+  title: skill.md (provider-hosted)
   type: AgentSkill
   url: https://deusproof.com/skill.md
 - group: build
-  title: ''
+  title: Claude Code plugin
   type: Plugin
   url: https://github.com/Abracadabrastartup/deusproof-plugin
 - group: build
-  title: ''
+  title: DEUSPROOF Notarize action
   type: GitHubActions
   url: https://github.com/Abracadabrastartup/deusproof-notarize
 - group: build
@@ -176,7 +180,7 @@ common:
   type: SDKs
   url: packages/deusproof-com-packages.yml
 - group: build
-  title: ''
+  title: deusproof (PyPI)
   type: PythonSDK
   url: https://pypi.org/project/deusproof/
 - group: auth
@@ -283,25 +287,25 @@ plans:
 - name: DEUSPROOF Plans Pricing
   plan_count: 2
   slug: deusproof-com-plans-pricing
-random_paper: 3
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: DEUSPROOF Rate Limits
   slug: deusproof-com-rate-limits
 score:
   band: thin
-  composite: 35.9
+  composite: 36.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.82
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 27.2
       weight: 0.15
     base: 34.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.87
+    uncapped: 35.97
   coverage:
     artifact_dirs: 25
     catalog_earned: 56.0
@@ -309,7 +313,7 @@ score:
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
@@ -324,7 +328,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.1
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -335,9 +339,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Swish API provides payment request, refunds, payouts, QR codes, merchant simulator, and recurring payments.
@@ -57,7 +61,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/swish-payments/capabilities/swish-payments-capability-edges.yml
-  title: ''
+  title: Swish Business Capability Map
   type: CapabilityMap
   url: capabilities/swish-payments-capability-edges.yml
 - group: design
@@ -188,7 +192,7 @@ overview: 'Swish is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
 
 
   Swish''s developer surface includes changelog, documentation, API reference, getting-started guide, support, and 14 more developer resources.'
-random_paper: 0
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -204,18 +208,18 @@ rules:
   slug: swish-payments-rules
 score:
   band: emerging
-  composite: 17.3
+  composite: 17.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.25
+      contribution: -1.68
       facet: regulatory
       mean: 19.5
-      score: 4.5
+      score: 8.3
       weight: 0.15
     base: 19.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.34
+    uncapped: 17.91
   coverage:
     artifact_dirs: 17
     catalog_earned: 57.8
@@ -223,7 +227,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.1
+  delta: 0.6
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
@@ -245,7 +249,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.4
+  previous_composite: 17.3
   provenance:
     conformance: derived
     contracts:
@@ -259,10 +263,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 4.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 8.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

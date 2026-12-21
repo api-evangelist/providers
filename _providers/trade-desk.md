@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -158,7 +162,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/trade-desk/capabilities/trade-desk-capability-edges.yml
-  title: ''
+  title: The Trade Desk Business Capability Map
   type: CapabilityMap
   url: capabilities/trade-desk-capability-edges.yml
 - group: other
@@ -167,29 +171,29 @@ common:
   type: Overlay
   url: overlays/trade-desk-ipaddress-api-overlay.yaml
 - group: auth
-  title: ''
+  title: The Trade Desk Trust Center
   type: TrustCenter
   url: https://www.thetradedesk.com/trust
 - group: start
-  title: ''
+  title: OpenTTD developer portal
   type: DeveloperPortal
   url: https://open.thetradedesk.com
 - group: docs
-  title: ''
+  title: Platform API reference (Partner Portal, authenticated)
   type: APIReference
   url: https://partner.thetradedesk.com/v3/portal/api/doc/ApiReferencePlatform
 - group: operate
-  title: ''
+  title: Platform API upcoming changes and schedules
   type: Roadmap
   url: https://open.thetradedesk.com/advertiser/docsApp/AdvertiserNews/news/doc/UpgradeSupport
 - group: build
   href: https://artifacts.apis.io/trade-desk/packages/trade-desk-packages.yml
-  title: ''
+  title: First-party client library inventory
   type: SDKs
   url: packages/trade-desk-packages.yml
 - group: docs
   href: https://artifacts.apis.io/trade-desk/openapi/_original/trade-desk-data-api-swagger.json
-  title: ''
+  title: TTD Data API — verbatim provider Swagger (8 operations)
   type: OpenAPI
   url: openapi/_original/trade-desk-data-api-swagger.json
 - group: docs
@@ -339,7 +343,7 @@ common:
   type: Documentation
   url: https://open.thetradedesk.com
 - group: docs
-  title: ''
+  title: TTD Partner Portal (auth)
   type: Documentation
   url: https://partner.thetradedesk.com
 - group: start
@@ -347,31 +351,31 @@ common:
   type: GettingStarted
   url: https://partner.thetradedesk.com/v3/portal/api/doc/ApiPlatformGetStarted
 - group: other
-  title: ''
+  title: Our Platform (Kokai)
   type: Product
   url: https://www.thetradedesk.com/us/our-platform
 - group: other
-  title: ''
+  title: DSP
   type: Product
   url: https://www.thetradedesk.com/us/our-platform/dsp-demand-side-platform
 - group: other
-  title: ''
+  title: OpenPath
   type: Product
   url: https://www.thetradedesk.com/us/openpath
 - group: other
-  title: ''
+  title: Koa AI
   type: Product
   url: https://www.thetradedesk.com/us/our-platform/koa-ai-artificial-intelligence
 - group: other
-  title: ''
+  title: Galileo
   type: Product
   url: https://www.thetradedesk.com/us/news/introducing-galileo
 - group: other
-  title: ''
+  title: Unified ID 2.0
   type: Identity
   url: https://unifiedid.com
 - group: other
-  title: ''
+  title: EUID
   type: Identity
   url: https://euid.eu
 - group: build
@@ -379,31 +383,31 @@ common:
   type: GitHubOrganization
   url: https://github.com/TheTradeDesk
 - group: build
-  title: ''
+  title: IAB Tech Lab (UID2 governance)
   type: GitHubOrganization
   url: https://github.com/IABTechLab
 - group: build
-  title: ''
+  title: Workflows Python SDK
   type: SDKs
   url: https://github.com/TheTradeDesk/ttd-workflows-python
 - group: build
-  title: ''
+  title: Workflows Go SDK
   type: SDKs
   url: https://github.com/TheTradeDesk/ttd-workflows-go
 - group: build
-  title: ''
+  title: Workflows Java SDK
   type: SDKs
   url: https://github.com/TheTradeDesk/ttd-workflows-java
 - group: build
-  title: ''
+  title: Data API Python SDK
   type: SDKs
   url: https://github.com/TheTradeDesk/ttd-data-python
 - group: build
-  title: ''
+  title: TTD Databricks Python
   type: SDKs
   url: https://github.com/TheTradeDesk/ttd-databricks-python
 - group: build
-  title: ''
+  title: Platform helper scripts
   type: CodeExamples
   url: https://github.com/TheTradeDesk/Platform
 - group: company
@@ -431,7 +435,7 @@ common:
   type: InvestorRelations
   url: https://investors.thetradedesk.com
 - group: commercial
-  title: ''
+  title: The Trade Desk Advertising Terms (April 7, 2026)
   type: TermsOfService
   url: https://www.thetradedesk.com/legal/trade-desk-advertising-terms-4-7-26
 - group: commercial
@@ -500,7 +504,7 @@ plans:
 - name: The Trade Desk Plans Pricing
   plan_count: 0
   slug: trade-desk-plans-pricing
-random_paper: 16
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: The Trade Desk Rate Limits
@@ -525,14 +529,14 @@ scopes:
   summary_line: 91 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: strong
-  composite: 58.1
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -542,7 +546,7 @@ score:
       weight: 0.1
     base: 54.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.05
+    uncapped: 58.01
   coverage:
     artifact_dirs: 39
     catalog_earned: 41.5
@@ -550,7 +554,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -0.1
   facets:
     access_clarity: 48.9
     contract_governance: 31.8
@@ -563,7 +567,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.4
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -583,9 +587,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-12-12'
+  score: 54.6
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.cloud.deepset.ai
@@ -210,7 +214,7 @@ artifact_total: 35
 common:
 - group: other
   href: https://artifacts.apis.io/deepset/capabilities/deepset-capability-edges.yml
-  title: ''
+  title: Deepset Business Capability Map
   type: CapabilityMap
   url: capabilities/deepset-capability-edges.yml
 - group: auth
@@ -371,17 +375,17 @@ plans:
 - name: Deepset Plans Pricing
   plan_count: 2
   slug: deepset-plans-pricing
-random_paper: 18
+random_paper: 26
 score:
   band: developing
-  composite: 49.7
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.28
+      contribution: 1.56
       facet: regulatory
       mean: 15.1
-      score: 23.6
+      score: 25.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -391,9 +395,9 @@ score:
       weight: 0.1
     base: 49.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.72
+    uncapped: 50.01
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -412,7 +416,7 @@ score:
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 49.4
+  previous_composite: 49.7
   provenance:
     contracts:
       callable: 100.0
@@ -425,9 +429,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

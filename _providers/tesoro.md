@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 2
 common:
@@ -56,11 +60,11 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/tesoro
 - group: company
-  title: ''
+  title: Tesoro Website (Archive)
   type: Website
   url: https://www.tesoro.com
 - group: docs
-  title: ''
+  title: Tesoro Corporation Wikipedia
   type: Documentation
   url: https://en.wikipedia.org/wiki/Tesoro_Corporation
 created: '2026-03-16'
@@ -99,21 +103,21 @@ press:
 - date: ''
   title: The Tesoro AI Podcast
   url: https://podcasts.apple.com/ae/podcast/the-tesoro-ai-podcast/id1527996104
-random_paper: 24
+random_paper: 28
 score:
   band: minimal
   composite: 8.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.37
+      contribution: -1.39
       facet: regulatory
       mean: 13.2
-      score: 4.1
+      score: 3.9
       weight: 0.15
     base: 9.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.49
+    uncapped: 8.46
   coverage:
     artifact_dirs: 8
     catalog_earned: 35.0
@@ -143,9 +147,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 3.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

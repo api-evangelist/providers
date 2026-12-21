@@ -1,0 +1,177 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: Neophore does not publish a public API; no machine‑readable contract was found despite probing common endpoints and documentation.
+  name: Neophore API
+  slug: neophore-api
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/neophore/hosts/neophore-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/neophore-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/neophore/vendors/neophore-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/neophore-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.neophore.com/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.neophore.com/team
+- group: auth
+  href: https://artifacts.apis.io/neophore/security/neophore-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/neophore-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.neophore.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.neophore.com/science
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.neophore.com/legal/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.neophore.com/legal/privacy
+coverage:
+  checked: '2026-12-16'
+  detail: Documentation pages are rendered via JavaScript, preventing machine‑readable contract discovery.
+  evidence:
+  - status: 200
+    url: https://www.neophore.com/science
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-12-16'
+description: NeoPhore is a biotechnology company focused on developing innovative immunotherapy treatments targeting DNA mismatch repair deficiencies in cancer. Their platform aims to broaden patient access to powerful disease‑transforming therapies by transiently inhibiting MMR pathways. The company engages in scientific research, clinical development, and collaborations with academic and industry partners to bring first‑in‑class treatments to market. NeoPhore’s mission is to improve outcomes for patients with unmet medical needs through cutting‑edge science and compassionate care.
+image: https://www.neophore.com/media/pages/home/126d8107ec-1781016059/neophore-logo-strap-meta-1200x675-crop-q60.png
+layout: provider
+modified: '2026-12-16'
+name: Neophore
+nav: Providers
+network: true
+overview: 'Neophore is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Biotechnology, Immunotherapy, Cancer, DNA Repair, and Healthcare.
+
+
+  Neophore''s developer surface includes documentation and 8 more developer resources.'
+random_paper: 24
+score:
+  band: minimal
+  composite: 10.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.75
+      facet: regulatory
+      mean: 12.1
+      score: 7.1
+      weight: 0.15
+    base: 11.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.58
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.3
+    discoverability: 60.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 7.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Neophore Domain Security
+  slug: neophore-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: neophore
+tags:
+- Biotechnology
+- Immunotherapy
+- Cancer
+- DNA Repair
+- Healthcare
+website: https://www.neophore.com
+---

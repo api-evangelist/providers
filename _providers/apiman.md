@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 2
@@ -194,7 +198,7 @@ common:
   url: finops/apiman-finops.yml
 - group: other
   href: https://artifacts.apis.io/apiman/capabilities/apiman-capability-edges.yml
-  title: ''
+  title: Apiman Business Capability Map
   type: CapabilityMap
   url: capabilities/apiman-capability-edges.yml
 - group: operate
@@ -214,7 +218,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/apiman/apiman/blob/master/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/apiman/apiman/blob/master/LICENSE
 - group: operate
@@ -265,7 +269,7 @@ common:
   url: https://www.apiman.io/changelog.html
 - group: operate
   href: https://artifacts.apis.io/apiman/changelog/apiman-changelog.yml
-  title: ''
+  title: Apiman changelog (structured)
   type: ChangeLog
   url: changelog/apiman-changelog.yml
 - group: operate
@@ -436,7 +440,7 @@ plans:
 - name: Apiman Plans Pricing
   plan_count: 0
   slug: apiman-plans-pricing
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: Apiman Rate Limits
@@ -455,14 +459,14 @@ rules:
   slug: apiman-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 47.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 23.5
       weight: 0.15
     - against: base
       contribution: 3.07
@@ -477,7 +481,7 @@ score:
       weight: 0.1
     base: 44.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.8
+    uncapped: 47.95
   coverage:
     artifact_dirs: 42
     catalog_earned: 57.3
@@ -496,7 +500,7 @@ score:
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 47.7
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -512,9 +516,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

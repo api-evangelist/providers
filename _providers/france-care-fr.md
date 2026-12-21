@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 9.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API documentation is provided at the Guides page, but no machine‑readable contract (OpenAPI, AsyncAPI, GraphQL, etc.) was found.
@@ -104,7 +108,7 @@ common:
   type: Website
   url: https://france-care.fr/
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://france-care.fr/.well-known/agent-skills/index.json
 coverage:
@@ -131,21 +135,21 @@ overview: 'france-care-fr is listed with 1 API on the [APIs.io](https://apis.io/
 
 
   france-care-fr''s developer surface includes documentation and 11 more developer resources.'
-random_paper: 24
+random_paper: 20
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 11.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.4
+      contribution: 0.06
       facet: regulatory
       mean: 12.1
-      score: 9.4
+      score: 12.5
       weight: 0.15
     base: 11.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.78
+    uncapped: 11.25
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -153,7 +157,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.4
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -169,7 +173,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 9.6
+  previous_composite: 10.8
   provenance:
     mcp: first-party
   regulatory:
@@ -177,9 +181,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

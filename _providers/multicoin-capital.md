@@ -21,7 +21,7 @@ modified: '2026-10-06'
 name: Multicoin Capital
 nav: Providers
 network: true
-random_paper: 23
+random_paper: 39
 slug: multicoin-capital
 tags:
 - Venture Capital

@@ -29,26 +29,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: verified
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-12-12'
+  score: 48.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -141,28 +145,6 @@ apis:
     question: How do I replace a store's menu with a new one?
   phrasing_ops: 2
   slug: uber-menus-api
-- baseURL: https://api.uber.com/v1.2
-  baseurl_source: declared
-  description: Eats order receipts
-  name: Uber Orders API
-  phrasing_intents:
-  - id: getOrderReceipt
-    intent: Get an Eats order receipt
-    question: Can I get the receipt for an Uber Eats order?
-  - id: getOrder
-    intent: Get an Eats order
-    question: What are the details of an Uber Eats order?
-  - id: acceptOrder
-    intent: Accept a pending Eats order
-    question: How do I accept a pending Uber Eats order?
-  - id: denyOrder
-    intent: Deny a pending Eats order
-    question: How do I deny a pending Uber Eats order?
-  - id: cancelOrder
-    intent: Cancel an accepted Eats order
-    question: Can I cancel an Uber Eats order I already accepted?
-  phrasing_ops: 5
-  slug: uber-orders-api
 - baseURL: https://api.uber.com/v1
   baseurl_source: contract
   description: Organization and account management
@@ -365,6 +347,28 @@ apis:
     question: How do I download a business trip receipt as a PDF?
   phrasing_ops: 3
   slug: uber-trips-api
+- baseURL: https://api.uber.com/v1
+  baseurl_source: declared
+  description: Eats order receipts
+  name: Uber Orders API
+  phrasing_intents:
+  - id: getOrder
+    intent: Get an Eats order
+    question: What are the details of an Uber Eats order?
+  - id: acceptOrder
+    intent: Accept a pending Eats order
+    question: How do I accept a pending Uber Eats order?
+  - id: denyOrder
+    intent: Deny a pending Eats order
+    question: How do I deny a pending Uber Eats order?
+  - id: cancelOrder
+    intent: Cancel an accepted Eats order
+    question: Can I cancel an Uber Eats order I already accepted?
+  - id: getOrderReceipt
+    intent: Get an Eats order receipt
+    question: Can I get the receipt for an Uber Eats order?
+  phrasing_ops: 5
+  slug: uber-orders-api
 artifact_total: 141
 asyncapis:
 - description: ''
@@ -504,13 +508,157 @@ collections:
   name: Uber Vouchers API
   slug: open-uber-vouchers
 common:
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.uber.com/us/en/marketplace/pricing/
+- group: operate
+  href: https://artifacts.apis.io/uber/rate-limits/uber-oauth-token-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/uber-oauth-token-rate-limits.yml
+- group: operate
+  href: https://artifacts.apis.io/uber/rate-limits/uber-drivers-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/uber-drivers-rate-limits.yml
+- group: operate
+  href: https://artifacts.apis.io/uber/rate-limits/uber-ads-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/uber-ads-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/uber/rules/uber-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/uber-rules.yml
+- group: design
+  href: https://artifacts.apis.io/uber/rules/uber-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/uber-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/uber/json-ld/uber-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/uber-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/uber/vocabulary/uber-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/uber-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/uber/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/uber/asyncapi/uber-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/uber-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/uber/data-model/uber-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/uber-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/uber/changelog/uber-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/uber-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/uber/conventions/uber-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/uber-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/uber/conventions/uber-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/uber-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.uber.com/us/en/security/
+- group: auth
+  href: https://artifacts.apis.io/uber/security/uber-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/uber-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/uber/scopes/uber-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/uber-scopes.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.uber.com/docs/eats/versioning
+- group: design
+  href: https://artifacts.apis.io/uber/lifecycle/uber-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/uber-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/uber/errors/uber-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/uber-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/uber/conformance/uber-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/uber-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/uber/overlays/uber-codes-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/uber-codes-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/uber/well-known/uber-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/uber-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/uber/hosts/uber-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/uber-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/uber/integrations/uber-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/uber-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/uber/vendors/uber-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/uber-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/uber/packages/uber-packages.yml
+  title: ''
+  type: Packages
+  url: packages/uber-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.uber.com/newsroom/
+- group: start
+  title: ''
+  type: Login
+  url: https://auth.uber.com/login/logout
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.uber.com/us/en/about/leadership/
 - group: company
   title: ''
   type: Website
   url: https://uber.com
 - group: other
   href: https://artifacts.apis.io/uber/capabilities/uber-capability-edges.yml
-  title: ''
+  title: Uber Business Capability Map
   type: CapabilityMap
   url: capabilities/uber-capability-edges.yml
 - group: operate
@@ -522,7 +670,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/uber/.github/blob/master/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/uber/uber-direct-sdk/blob/main/LICENSE
 - group: build
@@ -578,10 +726,6 @@ common:
   url: https://developer.uber.com/docs/riders/guides/authentication/introduction
 - group: commercial
   title: ''
-  type: Pricing
-  url: https://www.uber.com/us/en/business/api/
-- group: commercial
-  title: ''
   type: TermsOfService
   url: https://developer.uber.com/docs/riders/policies/license-and-terms-of-use
 - group: commercial
@@ -634,9 +778,19 @@ common:
   type: DeveloperPortal
   url: https://developers.uber.com
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/uber/ADR
+coverage:
+  checked: '2026-12-11'
+  detail: Uber's developer documentation pages return 404 or require JavaScript rendering which could not be performed, yielding no accessible spec.
+  evidence:
+  - status: 404
+    url: https://api.uber.com/openapi.json
+  - status: 404
+    url: https://developer.uber.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-02-06'
 description: Uber is a global technology platform offering transportation, food delivery, and logistics services. Its developer platform provides APIs for integrating ride requests, food ordering, on-demand delivery, voucher programs, and business travel management into third-party applications. APIs use OAuth 2.0 authentication with scope-based access controls and support both production and sandbox environments.
 examples:
@@ -826,12 +980,12 @@ overview: 'Uber publishes 6 API contracts, indexed on the [APIs.io](https://apis
   The Uber catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Uber''s developer surface includes authentication, developer portal, documentation, developer console, signup flow, getting-started guide, pricing, and 24 more developer resources.'
+  Uber''s developer surface includes pricing, changelog, authentication, developer portal, documentation, developer console, signup flow, and 53 more developer resources.'
 plans:
 - name: Uber Plans Pricing
   plan_count: 1
   slug: uber-plans-pricing
-random_paper: 10
+random_paper: 30
 rate_limits:
 - limit_count: 11
   name: Uber Ads Rate Limits
@@ -875,18 +1029,18 @@ scopes:
   slug: uber-scopes
   summary_line: 14 scopes · clientCredentials
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 61.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 40.2
       weight: 0.15
     - against: base
-      contribution: -4.2
+      contribution: -4.8
       facet: open_source
       score: 15.0
       weight: 0.1
@@ -896,24 +1050,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.97
+    base: 62.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.06
+    uncapped: 61.25
   coverage:
     artifact_dirs: 44
-    catalog_earned: 78.5
+    catalog_earned: 83.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 36.5
+    catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 7.1
   facets:
     access_clarity: 36.2
-    contract_governance: 31.8
+    contract_governance: 45.5
     contract_quality: 74.1
-    developer_ergonomics: 70.3
-    discoverability: 71.4
-    operational_transparency: 47.6
+    developer_ergonomics: 74.9
+    discoverability: 75.0
+    operational_transparency: 71.4
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - chile
+    - mexico
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - latin-america
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -923,7 +1085,7 @@ score:
   open_source:
     applies: true
     score: 15.0
-  previous_composite: 54.0
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -933,16 +1095,16 @@ score:
       marker_coverage: 0.0
       total: 19
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 40.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

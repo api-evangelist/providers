@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.6
-  scored_at: '2026-12-12'
+  score: 62.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 143
   human_in_the_loop: 0
@@ -1667,7 +1671,7 @@ common:
   url: plans/apideck-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/apideck/capabilities/apideck-capability-edges.yml
-  title: ''
+  title: Apideck Business Capability Map
   type: CapabilityMap
   url: capabilities/apideck-capability-edges.yml
 - group: build
@@ -1676,7 +1680,7 @@ common:
   url: https://www.postman.com/kinlaneapi/apideck/overview
 - group: other
   href: https://artifacts.apis.io/apideck/a2a/apideck-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/apideck-a2a.yml
 - group: agent
@@ -1699,127 +1703,139 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/apideck
 - group: company
-  title: ''
+  title: The Realtime Unified API
   type: Website
   url: https://www.apideck.com/
 - group: docs
-  title: ''
+  title: Developer Docs - Apideck
   type: Documentation
   url: https://developers.apideck.com/
 - group: start
-  title: ''
+  title: Get Started - Apideck
   type: GettingStarted
   url: https://developers.apideck.com/get-started
 - group: build
-  title: ''
+  title: Typescript SDK - Apideck
   type: SDKs
   url: https://developers.apideck.com/sdks/node
 - group: build
-  title: ''
+  title: Python SDK - Apideck
   type: SDKs
   url: https://developers.apideck.com/sdks/python
 - group: build
-  title: ''
+  title: Go SDK - Apideck
   type: SDKs
   url: https://developers.apideck.com/sdks/go
 - group: build
-  title: ''
+  title: Java SDK - Apideck
   type: SDKs
   url: https://developers.apideck.com/sdks/java
 - group: build
-  title: ''
+  title: PHP SDK - Apideck
   type: SDKs
   url: https://developers.apideck.com/sdks/php
 - group: build
-  title: ''
+  title: .NET SDK - Apideck
   type: SDKs
   url: https://developers.apideck.com/sdks/dot-net
 - group: docs
-  title: ''
+  title: Guides & tutorials - Apideck
   type: Guide
   url: https://developers.apideck.com/guides
+- group: build
+  title: Connectors - Apideck
+  type: Integrations
+  url: https://developers.apideck.com/connectors
+- group: build
+  title: Connectors - Apideck
+  type: Integrations
+  url: https://developers.apideck.com/connectors
 - group: other
-  title: ''
+  title: API Explorer - Apideck
   type: Explorer
   url: https://developers.apideck.com/api-explorer
 - group: start
-  title: ''
+  title: none
   type: Login
   url: https://platform.apideck.com/login
 - group: start
-  title: ''
+  title: none
   type: Signup
   url: https://platform.apideck.com/login
 - group: operate
-  title: ''
+  title: Apideck Help Center
   type: Support
   url: https://help.apideck.com/
 - group: operate
-  title: ''
+  title: API Changelog - Apideck
   type: ChangeLog
   url: https://developers.apideck.com/changelog
 - group: design
-  title: ''
+  title: Errors - Apideck
   type: ErrorCodes
   url: https://developers.apideck.com/errors
 - group: build
-  title: ''
+  title: Samples & integration examples - Apideck
   type: Examples
   url: https://developers.apideck.com/samples
+- group: other
+  title: Use cases & examples - Apideck
+  type: UseCases
+  url: https://developers.apideck.com/use-cases
 - group: auth
-  title: ''
+  title: Welcome to our Compliance Center | Apideck Compliance Center
   type: Security
   url: https://compliance.apideck.com/
 - group: auth
-  title: ''
+  title: Welcome to our Compliance Center | Apideck Compliance Center
   type: Compliance
   url: https://compliance.apideck.com/
 - group: commercial
-  title: ''
+  title: Privacy Policy | Apideck Compliance Center
   type: PrivacyPolicy
   url: https://compliance.apideck.com/privacy-policy
 - group: commercial
-  title: ''
+  title: Terms | Apideck Compliance Center
   type: TermsOfService
   url: https://compliance.apideck.com/terms
 - group: commercial
-  title: ''
+  title: SLA | Apideck Compliance Center
   type: ServiceLevelAgreement
   url: https://compliance.apideck.com/sla
 - group: auth
-  title: ''
+  title: GDPR (EU) | Apideck Compliance Center
   type: GDPR
   url: https://compliance.apideck.com/gdpr
 - group: commercial
-  title: ''
+  title: Apideck Unify - Pricing
   type: Pricing
   url: https://www.apideck.com/pricing
 - group: operate
-  title: ''
+  title: Apideck Status
   type: StatusPage
   url: https://status.apideck.com/
 - group: company
-  title: ''
+  title: Apideck Blog
   type: Blog
   url: https://www.apideck.com/blog
 - group: docs
-  title: ''
+  title: Apideck OpenAPI Specifications
   type: OpenAPI
   url: https://github.com/apideck-libraries/openapi-specs
 - group: build
-  title: ''
+  title: Apideck Libraries - GitHub
   type: GitHubOrganization
   url: https://github.com/apideck-libraries
 - group: build
-  title: ''
+  title: Apideck - GitHub
   type: GitHubOrganization
   url: https://github.com/apideck-io
 - group: auth
-  title: ''
+  title: Apideck Vault
   type: Authentication
   url: https://www.apideck.com/products/vault
 - group: other
-  title: ''
+  title: Apideck Unified APIs
   type: Products
   url: https://www.apideck.com/unified-apis
 - group: agent
@@ -1842,19 +1858,19 @@ common:
   type: Eligibility
   url: eligibility/apideck-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apideck-libraries/api-skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://apideck.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.apideck.com/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.apideck.com/.well-known/agent-skills/index.json
 coverage:
@@ -3963,7 +3979,7 @@ overview: 'Apideck publishes 5 API contracts, indexed on the [APIs.io](https://a
   The Apideck catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Apideck''s developer surface includes CLI, pricing, authentication, documentation, getting-started guide, signup flow, support, and 65 more developer resources.'
+  Apideck''s developer surface includes CLI, pricing, authentication, documentation, getting-started guide, signup flow, support, and 68 more developer resources.'
 plans:
 - name: Apideck Plans Pricing
   plan_count: 3
@@ -3971,7 +3987,7 @@ plans:
 - name: Apideck Price Estimates
   plan_count: 0
   slug: apideck-price-estimates
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Apideck Rate Limits
@@ -4002,14 +4018,14 @@ rules:
   slug: apideck-rules
 score:
   band: exemplar
-  composite: 77.6
+  composite: 77.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 2.89
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 34.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -4019,7 +4035,7 @@ score:
       weight: 0.1
     base: 75.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.56
+    uncapped: 77.42
   coverage:
     artifact_dirs: 47
     catalog_earned: 82.4
@@ -4027,7 +4043,7 @@ score:
     catalog_gap: 32.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.8
+  delta: -0.2
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -4040,7 +4056,7 @@ score:
     countries:
     - belgium
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.8
+  previous_composite: 77.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4056,10 +4072,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 34.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

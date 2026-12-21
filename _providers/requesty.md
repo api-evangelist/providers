@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: full
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-12-12'
+  score: 36.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -115,12 +119,12 @@ common:
   url: https://www.requesty.ai/pricing
 - group: other
   href: https://artifacts.apis.io/requesty/capabilities/requesty-capability-edges.yml
-  title: ''
+  title: Requesty Business Capability Map
   type: CapabilityMap
   url: capabilities/requesty-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/requesty/a2a/requesty-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/requesty-a2a.yml
 - group: agent
@@ -189,15 +193,15 @@ common:
   type: Attestations
   url: compliance/requesty-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/requestyai/skills
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://www.requesty.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://requesty.ai/.well-known/agent-skills/index.json
 created: '2026-06-20'
@@ -227,7 +231,7 @@ plans:
 - name: Requesty Plans Pricing
   plan_count: 3
   slug: requesty-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Requesty Rate Limits
@@ -272,7 +276,7 @@ score:
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 11.4
@@ -280,7 +284,7 @@ score:
     developer_ergonomics: 37.7
     discoverability: 73.2
     operational_transparency: 14.3
-  previous_composite: 40.2
+  previous_composite: 41.3
   provenance:
     agentic_access: derived
     contracts:
@@ -294,8 +298,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

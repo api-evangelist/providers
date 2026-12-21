@@ -28,25 +28,102 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
-api_count: 0
-artifact_total: 4
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: Udio does not currently offer a public API. The documentation states the API is not available.
+  name: Udio Public API
+  slug: udio-public-api
+artifact_total: 6
 common:
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.udio.com/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://www.udio.com/login
+- group: operate
+  href: https://artifacts.apis.io/udio/changelog/udio-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/udio-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/udio/security/udio-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/udio-vulnerability-disclosure.yml
+- group: agent
+  href: https://artifacts.apis.io/udio/llms/udio-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/udio-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/udio/well-known/udio-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/udio-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/udio/well-known/udio-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/udio-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/udio/hosts/udio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/udio-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/udio/integrations/udio-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/udio-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/udio/vendors/udio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/udio-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.udio.com/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.udio.com/en/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.udio.com/privacy-policy
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.udio.com/
+- group: auth
+  href: https://artifacts.apis.io/udio/security/udio-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/udio-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/udio/security/udio-domain-security.yml
   title: ''
@@ -79,8 +156,15 @@ common:
   title: ''
   type: FinOps
   url: finops/udio-finops.yml
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 200
+    url: https://www.udio.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-08'
-description: Udio is an AI music generation platform creating songs with vocals, instrumentation, and remixing capabilities. As of May 2026 Udio does NOT publish a public developer API. Production integrations are limited to consumer web/app surfaces; programmatic access is not supported.
+description: Udio is an AI‑driven music generation platform that lets creators produce, remix, and share original songs with vocal and instrumental tracks in seconds. The web‑based service and mobile apps allow users to customize genre, mood, tempo, and instrumentation using proprietary deep‑learning models. While offering a rich consumer experience, Udio does not provide a public developer API for programmatic access as of December 2026; integrations remain limited to the official web and app front‑ends. The platform emphasizes ease of use, rapid content creation, and high‑quality AI‑generated music for creators, marketers, and developers seeking royalty‑free audio content.
 finops:
 - has_sources: true
   method: generated
@@ -95,59 +179,60 @@ modified: '2026-05-08'
 name: Udio
 nav: Providers
 network: true
-overview: 'Udio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Music Generation, Audio, Generative, and Songs.
+overview: 'Udio is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Music Generation, Audio, Generative, and Songs.
 
 
-  Udio''s developer surface includes engineering blog and 6 more developer resources.'
+  Udio''s developer surface includes pricing, changelog, support, documentation, engineering blog, and 17 more developer resources.'
 plans:
 - name: Udio Plans Pricing
   plan_count: 1
   slug: udio-plans-pricing
-random_paper: 13
+random_paper: 33
 rate_limits:
 - limit_count: 1
   name: Udio Rate Limits
   slug: udio-rate-limits
 score:
-  band: minimal
-  composite: 4.1
+  band: emerging
+  composite: 23.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.68
+      contribution: 0.53
       facet: regulatory
       mean: 17.9
-      score: 0.0
+      score: 21.4
       weight: 0.15
-    base: 6.76
+    base: 22.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.08
+    uncapped: 23.08
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 31.0
+    artifact_dirs: 16
+    catalog_earned: 36.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 84.0
+    catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.0
   facets:
-    access_clarity: 4.3
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.3
-    discoverability: 48.2
-    operational_transparency: 4.8
+    developer_ergonomics: 16.3
+    discoverability: 75.0
+    operational_transparency: 28.6
   previous_composite: 4.1
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 21.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -158,6 +243,10 @@ security:
   name: Udio Domain Security
   slug: udio-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Udio Vulnerability Disclosure
+  slug: udio-vulnerability-disclosure
+  summary_line: no policy recorded
 slug: udio
 tags:
 - Artificial Intelligence

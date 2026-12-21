@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: documented
@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-12-12'
+  score: 38.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -130,7 +134,7 @@ artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/agentic-hive-us/capabilities/agentic-hive-us-capability-edges.yml
-  title: ''
+  title: The Hive Business Capability Map
   type: CapabilityMap
   url: capabilities/agentic-hive-us-capability-edges.yml
 - group: agent
@@ -297,7 +301,7 @@ overview: 'The Hive publishes 1 API contract, indexed on the [APIs.io](https://a
 
 
   The Hive''s developer surface includes CLI, support, authentication, documentation, API reference, getting-started guide, and 23 more developer resources.'
-random_paper: 25
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -313,14 +317,14 @@ rules:
   slug: agentic-hive-us-rules
 score:
   band: thin
-  composite: 36.2
+  composite: 36.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: -0.69
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 10.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -330,7 +334,7 @@ score:
       weight: 0.1
     base: 37.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.21
+    uncapped: 36.28
   coverage:
     artifact_dirs: 27
     catalog_earned: 40.8
@@ -352,7 +356,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.1
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -368,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 10.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

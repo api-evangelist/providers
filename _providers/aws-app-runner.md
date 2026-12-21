@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -335,7 +339,7 @@ apis:
     question: Which auto scaling configurations exist in my account?
   phrasing_ops: 2
   slug: aws-app-runner-autoscaling-api
-artifact_total: 170
+artifact_total: 177
 collections:
 - collection_type: postman
   name: AWS App Runner Auto Scaling API
@@ -549,7 +553,7 @@ common:
   url: finops/aws-app-runner-finops.yml
 - group: other
   href: https://artifacts.apis.io/aws-app-runner/capabilities/aws-app-runner-capability-edges.yml
-  title: ''
+  title: AWS App Runner Business Capability Map
   type: CapabilityMap
   url: capabilities/aws-app-runner-capability-edges.yml
 - group: build
@@ -589,6 +593,10 @@ common:
   title: ''
   type: Documentation
   url: https://docs.aws.amazon.com/apprunner/latest/dg/what-is-apprunner.html
+- group: other
+  title: ''
+  type: Features
+  url: https://aws.amazon.com/apprunner/features/
 - group: commercial
   title: ''
   type: Pricing
@@ -635,6 +643,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/aws-app-runner-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/aws-app-runner/terms/aws-app-runner-terms-of-service.yml
   title: ''
@@ -735,6 +747,21 @@ finops:
   slug: aws-app-runner-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aws-app-runner.png
+integrations:
+- description: Pull container images from Amazon Elastic Container Registry for deployment.
+  name: Amazon ECR
+- description: Connect GitHub repositories for automatic builds and continuous deployment.
+  name: GitHub
+- description: Control access to App Runner APIs and service resources using IAM policies.
+  name: AWS IAM
+- description: Monitor service metrics, CPU usage, request counts, and response latency.
+  name: Amazon CloudWatch
+- description: Enable distributed tracing for request flows through App Runner services.
+  name: AWS X-Ray
+- description: Access private VPC resources from App Runner services via VPC connectors.
+  name: Amazon VPC
+- description: Automatic SSL/TLS certificate provisioning for custom domain names.
+  name: AWS Certificate Manager
 json_schemas:
 - name: AppRunnerResourceArn
   property_count: 0
@@ -991,7 +1018,7 @@ overview: 'AWS App Runner is listed with 23 APIs on the [APIs.io](https://apis.i
   The AWS App Runner catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  AWS App Runner''s developer surface includes CLI, signup flow, getting-started guide, authentication, documentation, pricing, FAQ, and 44 more developer resources.'
+  AWS App Runner''s developer surface includes CLI, signup flow, getting-started guide, authentication, documentation, pricing, FAQ, and 46 more developer resources.'
 plans:
 - name: AWS App Runner Plans Pricing
   plan_count: 4
@@ -1039,14 +1066,14 @@ rules:
   slug: aws-app-runner-spectral-rules
 score:
   band: exemplar
-  composite: 75.5
+  composite: 75.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1056,7 +1083,7 @@ score:
       weight: 0.1
     base: 73.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.48
+    uncapped: 75.69
   coverage:
     artifact_dirs: 44
     catalog_earned: 87.0
@@ -1064,7 +1091,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -1077,7 +1104,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.7
+  previous_composite: 75.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1092,9 +1119,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

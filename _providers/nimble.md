@@ -18,33 +18,37 @@ agent_readiness:
     agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-12-12'
+  score: 57.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 0
@@ -148,7 +152,7 @@ common:
   url: mcp/nimble-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/nimble/capabilities/nimble-capability-edges.yml
-  title: ''
+  title: Nimble Business Capability Map
   type: CapabilityMap
   url: capabilities/nimble-capability-edges.yml
 - group: company
@@ -207,6 +211,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.nimble.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.nimble.com/marketplace/
 - group: company
   title: ''
   type: LinkedIn
@@ -333,7 +341,7 @@ overview: 'Nimble publishes 1 API contract, indexed on the [APIs.io](https://api
   The Nimble catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nimble''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Nimble''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Nimble Plans Pricing
   plan_count: 1
@@ -341,7 +349,7 @@ plans:
 - name: Nimble Price Estimates
   plan_count: 0
   slug: nimble-price-estimates
-random_paper: 15
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Nimble Rate Limits
@@ -366,14 +374,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.5
+  composite: 53.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.43
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 31.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -381,9 +389,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.21
+    base: 51.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.5
+    uncapped: 52.96
   coverage:
     artifact_dirs: 38
     catalog_earned: 49.5
@@ -391,11 +399,11 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.5
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 58.1
+    contract_quality: 58.2
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 14.3
@@ -406,7 +414,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.8
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -422,9 +430,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -438,7 +446,7 @@ security:
 - kind: domain-security
   name: Nimble Domain Security
   slug: nimble-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 6
 skills:
 - name: Authenticate against the Nimble CRM API and verify access

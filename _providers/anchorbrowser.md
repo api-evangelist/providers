@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.7
-  scored_at: '2026-12-12'
+  score: 59.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 13
@@ -231,7 +235,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/anchorbrowser/capabilities/anchorbrowser-capability-edges.yml
-  title: ''
+  title: Anchor Browser Business Capability Map
   type: CapabilityMap
   url: capabilities/anchorbrowser-capability-edges.yml
 - group: commercial
@@ -258,7 +262,7 @@ common:
   type: IssueTracker
   url: https://github.com/anchorbrowser/langchain-anchorbrowser/issues
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/anchorbrowser/langchain-anchorbrowser/blob/main/LICENSE
 - group: agent
@@ -318,15 +322,15 @@ common:
   type: TrustCenter
   url: https://trust.anchorbrowser.io
 - group: build
-  title: ''
+  title: Anchor Browser SDKs (Stainless-generated)
   type: SDKs
   url: https://docs.anchorbrowser.io/quickstart/use-via-sdk
 - group: build
-  title: ''
+  title: LangChain Anchor Browser Tools
   type: GitHubRepository
   url: https://github.com/anchorbrowser/langchain-anchorbrowser
 - group: agent
-  title: ''
+  title: BrowserMCP
   type: MCPServer
   url: https://browsermcp.com
 - group: agent
@@ -344,11 +348,11 @@ common:
   type: DataLicense
   url: data-license/anchorbrowser-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/anchorbrowser/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/anchorbrowser/anchorbrowser-plugin
 created: '2026-05-23'
@@ -437,14 +441,14 @@ rules:
   slug: anchorbrowser-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 44.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 13.5
       weight: 0.15
     - against: base
       contribution: -4.67
@@ -457,9 +461,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 46.69
+    base: 46.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.0
+    uncapped: 44.45
   coverage:
     artifact_dirs: 26
     catalog_earned: 40.5
@@ -467,11 +471,11 @@ score:
     catalog_gap: 74.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.5
   facets:
     access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 65.0
+    contract_quality: 65.2
     developer_ergonomics: 64.4
     discoverability: 66.7
     operational_transparency: 28.6
@@ -484,7 +488,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 47.1
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     contracts:
@@ -498,9 +502,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

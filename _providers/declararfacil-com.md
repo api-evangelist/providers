@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -118,7 +122,7 @@ artifact_total: 25
 common:
 - group: other
   href: https://artifacts.apis.io/declararfacil-com/capabilities/declararfacil-com-capability-edges.yml
-  title: ''
+  title: Declarar Fácil Business Capability Map
   type: CapabilityMap
   url: capabilities/declararfacil-com-capability-edges.yml
 - group: agent
@@ -274,10 +278,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -287,7 +291,7 @@ score:
       weight: 0.1
     base: 33.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.17
+    uncapped: 33.19
   coverage:
     artifact_dirs: 20
     catalog_earned: 62.8
@@ -318,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

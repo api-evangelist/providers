@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'The Porsche ID API Portal is where Porsche AG publishes and manages the APIs that integrate Porsche ID, its customer identity platform. It is not a public API programme: the portal''s own FAQ states "W'
@@ -79,103 +83,103 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/porsche-ag
 - group: start
-  title: ''
+  title: Porsche Developer Portal
   type: Portal
   url: https://developer.porsche.com/
 - group: commercial
-  title: ''
+  title: Terms of Use | Porsche Developer Portal
   type: TermsOfService
   url: https://developer.porsche.com/terms
 - group: agent
   href: https://artifacts.apis.io/porsche/well-known/porsche-well-known.yml
-  title: ''
+  title: Well-Known Document Probe
   type: WellKnown
   url: well-known/porsche-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/porsche/well-known/porsche-security.txt
-  title: ''
+  title: security.txt (www.porsche.com)
   type: SecurityTxt
   url: well-known/porsche-security.txt
 - group: auth
   href: https://artifacts.apis.io/porsche/security/porsche-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability Disclosure
   type: Security
   url: security/porsche-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/porsche/authentication/porsche-authentication.yml
-  title: ''
+  title: Authentication Profile
   type: Authentication
   url: authentication/porsche-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/porsche/scopes/porsche-scopes.yml
-  title: ''
+  title: OpenID Connect Scopes
   type: OAuthScopes
   url: scopes/porsche-scopes.yml
 - group: design
   href: https://artifacts.apis.io/porsche/conformance/porsche-conformance.yml
-  title: ''
+  title: Standards Conformance
   type: Conformance
   url: conformance/porsche-conformance.yml
 - group: build
   href: https://artifacts.apis.io/porsche/packages/porsche-packages.yml
-  title: ''
+  title: First-Party Packages
   type: Packages
   url: packages/porsche-packages.yml
 - group: design
   href: https://artifacts.apis.io/porsche/components/porsche-components.yml
-  title: ''
+  title: Porsche Design System Components
   type: Components
   url: components/porsche-components.yml
 - group: operate
   href: https://artifacts.apis.io/porsche/changelog/porsche-changelog.yml
-  title: ''
+  title: Porsche Design System Changelog
   type: ChangeLog
   url: changelog/porsche-changelog.yml
 - group: design
   href: https://artifacts.apis.io/porsche/lifecycle/porsche-lifecycle.yml
-  title: ''
+  title: Lifecycle and Version Support
   type: Lifecycle
   url: lifecycle/porsche-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/porsche/lifecycle/porsche-lifecycle.yml
-  title: ''
+  title: Version Support and End-of-Life Policy
   type: Deprecation
   url: lifecycle/porsche-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/porsche/conventions/porsche-conventions.yml
-  title: ''
+  title: API Conventions
   type: Conventions
   url: conventions/porsche-conventions.yml
 - group: agent
   href: https://artifacts.apis.io/porsche/skills/_index.yml
-  title: ''
+  title: Provider-Published Agent Context
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/porsche/llms/porsche-llms.txt
-  title: ''
+  title: llms.txt
   type: LLMsTxt
   url: llms/porsche-llms.txt
 - group: commercial
   href: https://artifacts.apis.io/porsche/plans/porsche-plans-pricing.yml
-  title: ''
+  title: Plans and Pricing
   type: Plans
   url: plans/porsche-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/porsche/rate-limits/porsche-rate-limits.yml
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: rate-limits/porsche-rate-limits.yml
 - group: docs
-  title: ''
+  title: Porsche Design System Documentation
   type: Documentation
   url: https://designsystem.porsche.com/v4/
 - group: operate
-  title: ''
+  title: Porsche Developer Portal FAQ
   type: Support
   url: https://developer.porsche.com/faq
 - group: commercial
-  title: ''
+  title: Data Privacy Policy | Porsche Developer Portal
   type: PrivacyPolicy
   url: https://developer.porsche.com/privacy-policy
 - group: commercial
@@ -231,7 +235,7 @@ plans:
 - name: Porsche Plans Pricing
   plan_count: 0
   slug: porsche-plans-pricing
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Porsche Rate Limits
@@ -243,18 +247,18 @@ scopes:
   summary_line: 14 scopes
 score:
   band: thin
-  composite: 32.8
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 4.1
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 42.4
       weight: 0.15
     base: 29.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.85
+    uncapped: 33.18
   coverage:
     artifact_dirs: 25
     catalog_earned: 32.0
@@ -262,7 +266,7 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.4
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
@@ -278,7 +282,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 33.1
+  previous_composite: 32.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -288,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

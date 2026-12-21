@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.3
-  scored_at: '2026-12-12'
+  score: 54.3
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - baseURL: https://api.introvoke.com/api/v1
@@ -531,7 +535,7 @@ plans:
 - name: Sequel Price Estimates
   plan_count: 0
   slug: sequel-price-estimates
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Sequel Rate Limits
@@ -560,10 +564,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 2.79
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 33.7
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -573,7 +577,7 @@ score:
       weight: 0.1
     base: 60.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.57
+    uncapped: 63.63
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -581,7 +585,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
@@ -589,7 +593,7 @@ score:
     developer_ergonomics: 61.0
     discoverability: 75.0
     operational_transparency: 40.5
-  previous_composite: 63.1
+  previous_composite: 63.6
   provenance:
     conformance: derived
     contracts:
@@ -604,9 +608,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -620,7 +624,7 @@ security:
 - kind: domain-security
   name: Sequel Domain Security
   slug: sequel-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: Sequel Trust Center
   slug: sequel-trust-center

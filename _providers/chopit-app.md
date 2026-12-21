@@ -21,7 +21,7 @@ agent_readiness:
   dimensions:
     agent_card: conformant
     agent_skills: documented
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
@@ -34,22 +34,33 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-12-12'
+  score: 43.8
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Chop it AI Ltd Agentic Access
+  operation_count: 4
+  slug: chopit-app-agentic-access
+  summary_line: 4 operations
 api_count: 1
 apis:
 - baseURL: https://chopit.app
@@ -60,7 +71,7 @@ apis:
 - description: 'Remote Streamable HTTP MCP server used by the ChatGPT integration and custom connectors: anonymous recipe search plus OAuth-gated account tools for This Week planning, saved weeks, pantry, recipes, fo'
   name: Chop it MCP Server
   slug: chopit-app-mcp-server
-artifact_total: 11
+artifact_total: 12
 common:
 - group: commercial
   href: https://artifacts.apis.io/chopit-app/plans/chopit-app-plans-pricing.yml
@@ -138,9 +149,10 @@ common:
   type: Vendors
   url: vendors/chopit-app-vendors.yml
 - group: company
+  href: https://chopit.app/
   title: ''
   type: Website
-  url: https://chopit.app
+  url: https://chopit.app/?utm_source=apis_io&utm_medium=referral&utm_campaign=directory
 - group: docs
   title: ''
   type: Documentation
@@ -182,85 +194,76 @@ mcp_servers:
 - description: Remote MCP server at chopit.app requiring OAuth; 33 tools listed.
   name: Chop it MCP Server
   slug: chopit
-modified: '2026-12-11'
-name: Chop it
+modified: '2026-12-19'
+name: Chop it AI Ltd
 nav: Providers
 network: true
-overview: 'Chop it publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Public REST API, and 1 more. Tagged areas include Recipes, Meal Planning, Food, Search, and MCP.
+overview: 'Chop it AI Ltd publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Chop it Public REST API, and 1 more. Tagged areas include Recipes, Meal Planning, Food, Search, and MCP.
 
 
-  The Chop it catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Chop it AI Ltd catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Chop it''s developer surface includes changelog, authentication, documentation, engineering blog, support, getting-started guide, and 18 more developer resources.'
+  Chop it AI Ltd''s developer surface includes changelog, authentication, documentation, engineering blog, support, getting-started guide, and 18 more developer resources.'
 plans:
-- name: Chop it Plans Pricing
+- name: Chop it AI Ltd Plans Pricing
   plan_count: 2
   slug: chopit-app-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Chop it Rate Limits
+  name: Chop it AI Ltd Rate Limits
   slug: chopit-app-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 72
+  effective_rule_count: 67
   extends:
   - spectral:oas
-  name: Chop it API Rules
-  rule_count: 31
+  name: Chop it AI Ltd API Rules
+  rule_count: 26
   severity_counts:
-    error: 29
+    error: 24
     hint: 0
     info: 1
     warn: 1
   slug: chopit-app-rules
 scopes:
-- name: Chop it Scopes
+- name: Chop it AI Ltd Scopes
   scope_count: 5
   slug: chopit-app-scopes
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 40.9
+  composite: 41.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 2.18
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 29.6
       weight: 0.15
-    - against: peer mean
-      contribution: -0.71
-      facet: upsert
-      mean: 7.06
-      score: 0.0
-      weight: 0.1
-    base: 39.64
+    base: 39.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.93
+    uncapped: 41.21
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 41.3
+    contract_quality: 38.9
     developer_ergonomics: 46.5
     discoverability: 91.7
     operational_transparency: 14.3
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
+  previous_composite: 40.9
   provenance:
+    agentic_access: derived
     conformance: derived
     mcp: first-party
     skills: first-party
@@ -269,19 +272,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Chop it Authentication
+  name: Chop it AI Ltd Authentication
   slug: chopit-app-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Chop it Domain Security
+  name: Chop it AI Ltd Domain Security
   slug: chopit-app-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
@@ -299,5 +304,5 @@ tags:
 - MCP
 - Shopping Lists
 - Consumer
-website: https://chopit.app
+website: https://chopit.app/
 ---

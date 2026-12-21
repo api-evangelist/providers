@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 71.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 103
   human_in_the_loop: 0
@@ -1047,7 +1051,7 @@ common:
   url: vendors/customer-io-vendors.yml
 - group: other
   href: https://artifacts.apis.io/customer-io/capabilities/customer-io-capability-edges.yml
-  title: ''
+  title: Customer.io Business Capability Map
   type: CapabilityMap
   url: capabilities/customer-io-capability-edges.yml
 - group: other
@@ -1151,6 +1155,10 @@ common:
   title: ''
   type: Rules
   url: rules/customer-io-rules.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://customer.io/integrations
 - group: agent
   title: ''
   type: LlmsText
@@ -1342,23 +1350,23 @@ common:
   type: DataLicense
   url: data-license/customer-io-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/customerio/ai-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/customerio/claude-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/customerio/cursor-plugin
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/customerio/openai-plugin
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://customer.io/.well-known/agent-skills/index.json
 created: '2024-01-01'
@@ -1660,7 +1668,7 @@ overview: 'Customer.io publishes 5 API contracts, indexed on the [APIs.io](https
   The Customer.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Customer.io''s developer surface includes authentication, documentation, CLI, changelog, sandbox, API reference, getting-started guide, and 69 more developer resources.'
+  Customer.io''s developer surface includes authentication, documentation, CLI, changelog, sandbox, API reference, getting-started guide, and 70 more developer resources.'
 plans:
 - name: Customer.io Plans Pricing
   plan_count: 3
@@ -1716,14 +1724,14 @@ scopes:
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 86.7
+  composite: 85.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.57
+      contribution: 2.7
       facet: regulatory
       mean: 20.4
-      score: 44.2
+      score: 38.4
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1731,9 +1739,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 77.76
+    base: 77.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 86.74
+    uncapped: 85.92
   coverage:
     artifact_dirs: 48
     catalog_earned: 89.8
@@ -1741,11 +1749,11 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -0.8
   facets:
     access_clarity: 87.2
     contract_governance: 35.6
-    contract_quality: 79.0
+    contract_quality: 79.2
     developer_ergonomics: 80.8
     discoverability: 90.0
     operational_transparency: 85.7
@@ -1755,7 +1763,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 86.6
+  previous_composite: 86.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1771,9 +1779,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 44.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: most
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-12-12'
+  score: 28.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 1
@@ -318,7 +322,7 @@ common:
   url: finops/elastic-io-finops.yml
 - group: other
   href: https://artifacts.apis.io/elastic-io/capabilities/elastic-io-capability-edges.yml
-  title: ''
+  title: Elastic.io Business Capability Map
   type: CapabilityMap
   url: capabilities/elastic-io-capability-edges.yml
 - group: build
@@ -349,67 +353,67 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/elastic-io-gmbh
 - group: company
-  title: ''
+  title: iPaaS Platform by elastic.io | The only low-code iPaaS youll need
   type: Website
   url: https://www.elastic.io/
 - group: commercial
-  title: ''
+  title: elastic.io | Pricing
   type: Pricing
   url: https://www.elastic.io/plans/
 - group: start
-  title: ''
+  title: elastic.io Documentation | Getting Started
   type: GettingStarted
   url: https://docs.elastic.io/getting-started/
 - group: operate
-  title: ''
+  title: elastic.io Documentation | Quota
   type: RateLimits
   url: https://docs.elastic.io/getting-started/quota-overview.html
 - group: other
-  title: ''
+  title: elastic.io Documentation | OpenID
   type: OpenIDConnect
   url: https://docs.elastic.io/getting-started/openid.html
 - group: docs
-  title: ''
+  title: elastic.io Documentation | Welcome, choose your path!
   type: Documentation
   url: https://docs.elastic.io/
 - group: operate
-  title: ''
+  title: elastic.io Documentation | Support and Administration
   type: Support
   url: https://docs.elastic.io/admin/
 - group: other
-  title: ''
+  title: elastic.io Integration Platform as a Service | Resources Page
   type: CaseStudies
   url: https://www.elastic.io/resources/#casestudies
 - group: company
-  title: ''
+  title: Join the elastic.io integration partner program to grow your business
   type: Partners
   url: https://www.elastic.io/integration-partner-program/
 - group: other
-  title: ''
+  title: Looking for a good integration software? Heres what our customers say.
   type: Customers
   url: https://www.elastic.io/customers/
 - group: company
-  title: ''
+  title: elastic.io Integration Blog | Trends, new findings, use cases
   type: Blog
   url: https://www.elastic.io/blog/
 - group: company
-  title: ''
+  title: About us | Short history of elastic.io and its integration platform
   type: About
   url: https://www.elastic.io/team/
 - group: start
-  title: ''
+  title: Login
   type: Login
   url: https://app.elastic.io/login
 - group: start
-  title: ''
+  title: Registration
   type: Signup
   url: https://app.elastic.io/register
 - group: start
-  title: ''
+  title: Book a 30-min live product tour of the elastic.io iPaaS
   type: RequestDemo
   url: https://www.elastic.io/book-demo-elasticio-ipaas/
 - group: build
-  title: ''
+  title: elastic.io Documentation | Software Development Kit - SDK
   type: SDKs
   url: https://docs.elastic.io/developers/sdk.html
 created: '2025-06-06'
@@ -798,7 +802,7 @@ plans:
 - name: Elastic.io Plans Pricing
   plan_count: 5
   slug: elastic-io-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Elastic.io Rate Limits
@@ -829,14 +833,14 @@ rules:
   slug: elastic-io-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 43.8
+  composite: 44.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -846,15 +850,15 @@ score:
       weight: 0.1
     base: 45.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.78
+    uncapped: 44.02
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 60.5
     catalog_earned_first_party: 12.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.2
   facets:
     access_clarity: 44.7
     contract_governance: 13.6
@@ -862,7 +866,7 @@ score:
     developer_ergonomics: 47.7
     discoverability: 48.2
     operational_transparency: 11.9
-  previous_composite: 43.2
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     contracts:
@@ -875,9 +879,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

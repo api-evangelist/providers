@@ -20,7 +20,7 @@ modified: '2026-12-06'
 name: HSG
 nav: Providers
 network: true
-random_paper: 14
+random_paper: 2
 slug: hsg
 tags:
 - Venture Capital

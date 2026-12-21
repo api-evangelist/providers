@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -55,14 +59,6 @@ common:
   title: ''
   type: Website
   url: https://opendata-ajuntament.barcelona.cat/
-coverage:
-  checked: 2026-09-21
-  detail: OpenAPI endpoint returns a bot detection HTML page, preventing machine-readable spec.
-  evidence:
-  - status: 200
-    url: https://opendata-ajuntament.barcelona.cat/openapi.json
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-09-21'
 description: Barcelona Open Data is the official open data portal of the Barcelona City Council, providing free access to a wide range of datasets covering transportation, environment, demographics, public services, and more. The platform enables developers, researchers, and citizens to discover, explore, and reuse municipal data through APIs and downloadable resources, fostering transparency, innovation, and data‑driven decision making across the city.
 layout: provider
@@ -71,21 +67,21 @@ name: Barcelona Open Data
 nav: Providers
 network: true
 overview: Barcelona Open Data is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Open Data, Barcelona, Government, and Data Portal.
-random_paper: 4
+random_paper: 24
 score:
   band: minimal
-  composite: 2.5
+  composite: 2.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.0
+      contribution: -1.83
       facet: regulatory
       mean: 13.3
-      score: 0.0
+      score: 1.1
       weight: 0.15
     base: 4.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 2.47
+    uncapped: 2.63
   coverage:
     artifact_dirs: 6
     catalog_earned: 25.0
@@ -93,7 +89,7 @@ score:
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
@@ -109,9 +105,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 1.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

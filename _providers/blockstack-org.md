@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 17.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - baseURL: https://api.hiro.so
@@ -67,7 +71,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/blockstack-org/capabilities/blockstack-org-capability-edges.yml
-  title: ''
+  title: Stacks Business Capability Map
   type: CapabilityMap
   url: capabilities/blockstack-org-capability-edges.yml
 - group: design
@@ -219,7 +223,7 @@ overview: 'Stacks is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Stacks'' developer surface includes changelog, sandbox, authentication, engineering blog, getting-started guide, documentation, API reference, and 16 more developer resources.'
-random_paper: 2
+random_paper: 30
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -235,18 +239,18 @@ rules:
   slug: blockstack-org-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 30.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 0.44
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 18.0
       weight: 0.15
     base: 30.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.63
+    uncapped: 30.82
   coverage:
     artifact_dirs: 24
     catalog_earned: 60.0
@@ -254,7 +258,7 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.2
   facets:
     access_clarity: 0.0
     contract_governance: 19.7
@@ -268,7 +272,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.9
+  previous_composite: 30.6
   provenance:
     conformance: derived
     contracts:
@@ -282,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -299,7 +303,7 @@ security:
 - kind: domain-security
   name: Stacks Domain Security
   slug: blockstack-org-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: blockstack-org
 tags:
 - Bitcoin Staking

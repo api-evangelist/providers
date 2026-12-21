@@ -12,6 +12,6 @@ layout: provider
 name: surface-oncology
 nav: Providers
 network: true
-random_paper: 12
+random_paper: 24
 slug: surface-oncology
 ---

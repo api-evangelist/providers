@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -67,12 +71,64 @@ apis:
   conformant_ops: 0
   description: Public Da Vinci USDF FHIR R4 drug formulary resources.
   name: Independence Blue Cross Formulary API
+  phrasing_intents:
+  - id: getFormularyV1FhirMetadata
+    intent: Get the formulary FHIR Capability Statement
+    question: Where can I read the FHIR Capability Statement for the formulary?
+  - id: getFormularyV1FhirList
+    intent: List formulary FHIR resources
+    question: How do I list the formulary FHIR resources?
+  - id: getFormularyV1FhirListByRid
+    intent: Get a formulary FHIR resource by ID
+    question: How do I read one formulary FHIR resource by its ID?
+  - id: getFormularyV1FhirMedicationKnowledge
+    intent: Search formulary medications
+    question: Which drugs are on a particular formulary tier?
+  - id: getFormularyV1FhirMedicationKnowledgeByRid
+    intent: Get a formulary medication by ID
+    question: How do I read one formulary medication by its ID?
+  - id: get_metadata
+    intent: Get the formulary Capability Statement
+    question: What does the formulary Capability Statement say?
+  - id: get_List
+    intent: Search the formulary list
+    question: Where do I find the formulary list?
+  - id: get_List_rid
+    intent: Read a formulary List by ID
+    question: How do I read a formulary List by its ID?
+  phrasing_ops: 10
   slug: independence-blue-cross-formulary-api
 - baseURL: https://eapics.ibx.com/patient/v1/fhir
   baseurl_source: declared
   conformant_ops: 0
   description: FHIR R4 Patient Access resources for member-authorized access.
   name: Independence Blue Cross Patient Access API
+  phrasing_intents:
+  - id: getPatientV1FhirMetadata
+    intent: Get the FHIR server metadata
+    question: What FHIR capabilities does the patient access API advertise?
+  - id: getPatientV1FhirWellKnownSmartConfiguration
+    intent: Get the SMART on FHIR configuration
+    question: What SMART on FHIR configuration does the patient API publish?
+  - id: getPatientV1FhirPatient
+    intent: Find a patient by name or birthdate
+    question: How do I find a patient's record by name or birthdate?
+  - id: getPatientV1FhirPatientByRid
+    intent: Get a patient by FHIR resource id
+    question: How do I fetch a patient record when I already have its FHIR resource id?
+  - id: getPatientV1FhirCoverage
+    intent: Look up a patient's insurance coverage (FHIR)
+    question: Can I find a patient's insurance coverage with a FHIR resource id?
+  - id: getPatientV1FhirOrganization
+    intent: Search patient-facing organizations
+    question: How do I find hospitals or clinics a patient has been treated at?
+  - id: getPatientV1FhirOrganizationByRid
+    intent: Get an organization by FHIR resource id
+    question: How do I fetch an organization record when I already have its FHIR resource id?
+  - id: getPatientV1FhirPractitioner
+    intent: Find a healthcare provider
+    question: How do I find a doctor by name?
+  phrasing_ops: 76
   slug: independence-blue-cross-patient-access-api
 - baseURL: https://eapics.ibx.com/provider/v1/fhir
   baseurl_source: declared
@@ -141,7 +197,7 @@ common:
   url: vendors/independence-blue-cross-vendors.yml
 - group: other
   href: https://artifacts.apis.io/independence-blue-cross/capabilities/independence-blue-cross-capability-edges.yml
-  title: ''
+  title: Independence Blue Cross Business Capability Map
   type: CapabilityMap
   url: capabilities/independence-blue-cross-capability-edges.yml
 - group: docs
@@ -550,7 +606,7 @@ plans:
 - name: Independence Blue Cross Plans Pricing
   plan_count: 5
   slug: independence-blue-cross-plans-pricing
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 5
   name: Independence Blue Cross Rate Limits
@@ -585,18 +641,18 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.4
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.64
+      contribution: 4.73
       facet: regulatory
       mean: 12.1
-      score: 43.0
+      score: 43.6
       weight: 0.15
     base: 52.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.37
+    uncapped: 57.46
   coverage:
     artifact_dirs: 45
     catalog_earned: 70.5
@@ -604,7 +660,7 @@ score:
     catalog_gap: 44.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
@@ -612,7 +668,7 @@ score:
     developer_ergonomics: 56.4
     discoverability: 78.6
     operational_transparency: 14.3
-  previous_composite: 57.6
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -625,12 +681,20 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: carin-blue-button
+    - jurisdiction: US
+      standard: hipaa
+    - jurisdiction: US
+      standard: us-core
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 43.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 43.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

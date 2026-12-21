@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -60,16 +64,43 @@ apis:
   baseurl_source: declared
   description: Events, Event Sessions (Dates) and registration.
   name: Demio Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List upcoming, past or automated events
+    question: Which events are scheduled on my calendar right now?
+  - id: getEvent
+    intent: Get an event and its sessions
+    question: What dates are scheduled for a particular event?
+  - id: getEventSession
+    intent: Get one event session
+    question: What are the details of a specific event date?
+  - id: registerForEvent
+    intent: Register a person for an event
+    question: How do I register a new attendee for a webinar?
+  phrasing_ops: 4
   slug: demio-events-api
 - baseURL: https://my.demio.com/api/v1
   baseurl_source: declared
   description: Authorization checks.
   name: Demio Intro API
+  phrasing_intents:
+  - id: pingViaHeaders
+    intent: Check API credentials with headers
+    question: Are my API key and secret valid when sent in the headers?
+  - id: pingViaQuery
+    intent: Check API credentials with a query ping
+    question: How do I test my Demio API key and secret with a simple query string ping?
+  phrasing_ops: 2
   slug: demio-intro-api
 - baseURL: https://my.demio.com/api/v1
   baseurl_source: declared
   description: Participation and attendance reporting.
   name: Demio Reports API
+  phrasing_intents:
+  - id: listSessionParticipants
+    intent: List participants of an event session
+    question: Who attended a specific webinar session?
+  phrasing_ops: 1
   slug: demio-reports-api
 artifact_total: 15
 asyncapis:
@@ -151,6 +182,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.demio.com
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.demio.com/integrations
 - group: docs
   href: https://artifacts.apis.io/demio/openapi/_original/demio-openapi.yml
   title: ''
@@ -238,7 +273,7 @@ common:
   url: llms/demio-llms.txt
 - group: agent
   href: https://artifacts.apis.io/demio/llms/demio-help-center-llms.txt
-  title: ''
+  title: Demio Help Center llms.txt (provider-served, verbatim)
   type: LLMsTxt
   url: llms/demio-help-center-llms.txt
 - group: other
@@ -294,7 +329,7 @@ overview: 'Demio publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Demio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Demio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  Demio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Demio Plans Pricing
   plan_count: 6
@@ -302,7 +337,7 @@ plans:
 - name: Demio Price Estimates
   plan_count: 0
   slug: demio-price-estimates
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Demio Rate Limits
@@ -322,14 +357,14 @@ rules:
   slug: demio-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.04
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 22.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -339,7 +374,7 @@ score:
       weight: 0.1
     base: 51.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.82
+    uncapped: 51.33
   coverage:
     artifact_dirs: 40
     catalog_earned: 68.5
@@ -347,7 +382,7 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.5
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
@@ -355,7 +390,7 @@ score:
     developer_ergonomics: 58.7
     discoverability: 73.2
     operational_transparency: 57.1
-  previous_composite: 51.1
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -375,9 +410,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 22.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

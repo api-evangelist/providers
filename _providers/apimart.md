@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 14.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: OpenAI-compatible unified API for chat completions, image generation, video generation, text-to-speech and asynchronous task retrieval across 190+ AI models.
@@ -55,7 +59,7 @@ artifact_total: 7
 common:
 - group: other
   href: https://artifacts.apis.io/apimart/capabilities/apimart-capability-edges.yml
-  title: ''
+  title: APIMart Business Capability Map
   type: CapabilityMap
   url: capabilities/apimart-capability-edges.yml
 - group: operate
@@ -252,15 +256,15 @@ common:
   type: DataLicense
   url: data-license/apimart-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/apimartai/apimart-mcp
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.apimart.ai/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.apimart.ai/.well-known/skills/index.json
 created: '2026-11-04'
@@ -287,7 +291,7 @@ plans:
 - name: APIMart Plans Pricing
   plan_count: 1
   slug: apimart-plans-pricing
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 1
   name: APIMart Rate Limits
@@ -307,18 +311,18 @@ rules:
   slug: apimart-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 45.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.08
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 18.4
       weight: 0.15
     base: 45.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.48
+    uncapped: 45.65
   coverage:
     artifact_dirs: 33
     catalog_earned: 69.8
@@ -340,7 +344,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.4
+  previous_composite: 45.5
   provenance:
     conformance: first-party
     contracts:
@@ -354,9 +358,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

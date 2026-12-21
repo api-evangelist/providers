@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 8
 apis:
 - description: Modern API for building Windows applications with support for multiple programming languages.
@@ -156,7 +160,7 @@ common:
   type: ContributionGuide
   url: https://github.com/PowerShell/PowerShell/blob/master/.github/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: MIT
   type: License
   url: https://github.com/PowerShell/PowerShell/blob/master/LICENSE
 - group: auth
@@ -271,21 +275,21 @@ plans:
 - name: Microsoft Windows Plans Pricing
   plan_count: 0
   slug: microsoft-windows-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Microsoft Windows Rate Limits
   slug: microsoft-windows-rate-limits
 score:
   band: developing
-  composite: 39.5
+  composite: 39.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 26.5
       weight: 0.15
     - against: base
       contribution: 2.99
@@ -294,7 +298,7 @@ score:
       weight: 0.1
     base: 35.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.5
+    uncapped: 39.8
   coverage:
     artifact_dirs: 21
     catalog_earned: 38.0
@@ -302,7 +306,7 @@ score:
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.3
   facets:
     access_clarity: 44.7
     contract_governance: 0.0
@@ -313,7 +317,7 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 39.3
+  previous_composite: 39.5
   provenance:
     mcp: unknown
   regulatory:
@@ -321,9 +325,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

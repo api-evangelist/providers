@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.9
-  scored_at: '2026-12-12'
+  score: 52.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -63,21 +67,80 @@ apis:
   baseurl_source: declared
   description: The API keys API from Superlog — 1 operation(s) for api keys.
   name: Superlog API keys API
+  phrasing_intents:
+  - id: postApiV1ProjectsByProjectIdApiKeys
+    intent: Mint a new ingest API key
+    question: How do I generate a fresh ingest key for a project?
+  - id: getApiV1ProjectsByProjectIdApiKeys
+    intent: List a project's ingest API keys
+    question: Which ingest keys exist for my Superlog project?
+  phrasing_ops: 2
   slug: superlog-api-keys-api
 - baseURL: https://api.superlog.sh
   baseurl_source: declared
   description: The GitHub integration API from Superlog — 6 operation(s) for github integration.
   name: Superlog GitHub integration API
+  phrasing_intents:
+  - id: postApiV1IntegrationsGithubInstallUrl
+    intent: Get an org-wide GitHub App install URL
+    question: How do I install the Superlog GitHub App across my whole organization?
+  - id: postApiV1ProjectsByProjectIdIntegrationsGithubInstallUrl
+    intent: Get a project-scoped GitHub App install URL
+    question: Can I install the GitHub App on just one project?
+  - id: getApiV1IntegrationsGithubInstallations
+    intent: List org-scoped GitHub App installs
+    question: Which org-wide GitHub App installations exist?
+  - id: getApiV1IntegrationsGithubInstallationsByInstallationRowIdRepos
+    intent: List repos covered by a GitHub App install
+    question: Which repos does a given GitHub App installation cover?
+  - id: postApiV1ProjectsByProjectIdGithubRepos
+    intent: Grant a project access to a repo
+    question: How do I give a project access to a specific GitHub repo?
+  - id: getApiV1ProjectsByProjectIdGithubRepos
+    intent: List repo grants on a project
+    question: Which repos has a project been granted access to?
+  - id: deleteApiV1ProjectsByProjectIdGithubReposByRepoId
+    intent: Revoke a project's grant on a repo
+    question: Can I take a project's access away from a repo?
+  phrasing_ops: 7
   slug: superlog-github-integration-api
 - baseURL: https://api.superlog.sh
   baseurl_source: declared
   description: The Projects API from Superlog — 3 operation(s) for projects.
   name: Superlog Projects API
+  phrasing_intents:
+  - id: postApiV1Projects
+    intent: Create a project and ingest key
+    question: How do I create a new project and get an ingest key in one call?
+  - id: getApiV1Projects
+    intent: List projects in the org
+    question: Which Superlog projects exist in my organization?
+  - id: getApiV1ProjectsByProjectId
+    intent: Get a project
+    question: What are the settings of one project?
+  - id: patchApiV1ProjectsByProjectId
+    intent: Update a project
+    question: How do I rename a project?
+  - id: postApiV1ProjectsByProjectIdSourcemaps
+    intent: Upload a source map for symbolication
+    question: How do I upload a source map so errors can be symbolicated?
+  phrasing_ops: 5
   slug: superlog-projects-api
 - baseURL: https://api.superlog.sh
   baseurl_source: declared
   description: The Telemetry read API from Superlog — 3 operation(s) for telemetry read.
   name: Superlog Telemetry read API
+  phrasing_intents:
+  - id: getApiV1ProjectsByProjectIdTracesByTraceId
+    intent: Get a trace and its spans
+    question: How do I see all spans and logs for one trace?
+  - id: getApiV1ProjectsByProjectIdLogs
+    intent: Query a project's logs
+    question: Can I search a project's logs for a trace or service?
+  - id: getApiV1ProjectsByProjectIdMetrics
+    intent: Query metric data points
+    question: How do I get metric data points for a service over time?
+  phrasing_ops: 3
   slug: superlog-telemetry-read-api
 arazzos:
 - description: Create a new Superlog project, then mint a project-scoped OTLP ingest key so a service can start sending OpenTelemetry telemetry.
@@ -113,7 +176,7 @@ common:
   url: https://superlog.sh/blog
 - group: other
   href: https://artifacts.apis.io/superlog/capabilities/superlog-capability-edges.yml
-  title: ''
+  title: Superlog Business Capability Map
   type: CapabilityMap
   url: capabilities/superlog-capability-edges.yml
 - group: company
@@ -136,7 +199,7 @@ common:
   url: https://trust.superlog.sh/
 - group: design
   href: https://artifacts.apis.io/superlog/arazzo/superlog-provision-project.yml
-  title: ''
+  title: Provision a Superlog project and mint an ingest key
   type: Arazzo
   url: arazzo/superlog-provision-project.yml
 - group: start
@@ -234,7 +297,7 @@ common:
   type: LLMsTxt
   url: llms/superlog-llms.txt
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/superloglabs/skills
 created: '2026-07-17'
@@ -271,7 +334,7 @@ plans:
 - name: Superlog Price Estimates
   plan_count: 0
   slug: superlog-price-estimates
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -292,14 +355,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.5
+  composite: 52.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.19
+      contribution: 1.34
       facet: regulatory
       mean: 15.1
-      score: 23.0
+      score: 24.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -309,7 +372,7 @@ score:
       weight: 0.1
     base: 52.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.51
+    uncapped: 52.66
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -317,7 +380,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
@@ -325,7 +388,7 @@ score:
     developer_ergonomics: 74.4
     discoverability: 75.0
     operational_transparency: 11.9
-  previous_composite: 52.4
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -341,9 +404,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

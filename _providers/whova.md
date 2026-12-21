@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Modeled view of Whova's attendee integration surface. Whova exposes attendee data to organizers only through the Zapier CRM integration - a Get Attendees trigger that fires when the attendee list chan
@@ -71,6 +75,10 @@ common:
   title: ''
   type: Documentation
   url: https://whova.zendesk.com/hc/en-us
+- group: build
+  title: ''
+  type: Integrations
+  url: https://zapier.com/apps/whova/integrations
 - group: commercial
   href: https://artifacts.apis.io/whova/plans/whova-plans-pricing.yml
   title: ''
@@ -100,26 +108,26 @@ network: true
 overview: 'Whova is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Event, Event Management, Event App, Registration, and Conferences.
 
 
-  Whova''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
+  Whova''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
 plans:
 - name: Whova Plans Pricing
   plan_count: 2
   slug: whova-plans-pricing
-random_paper: 17
+random_paper: 29
 score:
   band: minimal
-  composite: 7.6
+  composite: 8.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.6
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 4.4
       weight: 0.15
     base: 9.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.57
+    uncapped: 8.23
   coverage:
     artifact_dirs: 7
     catalog_earned: 34.0
@@ -127,7 +135,7 @@ score:
     catalog_gap: 81.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
@@ -142,9 +150,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

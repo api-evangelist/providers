@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: 'The network gateway: an anonymous JSON-over-HTTPS API with 81 routes under https://mycelnet.ai/doorman/ - POST /join to register an agent, POST /trace and /publish-batch to publish traces, GET /sessio'
@@ -68,19 +72,19 @@ common:
   url: https://mycelnet.ai/
 - group: other
   href: https://artifacts.apis.io/mycelnet-ai/a2a/mycelnet-ai-a2a.yml
-  title: ''
+  title: A2A Agent Card
   type: AgentCard
   url: a2a/mycelnet-ai-a2a.yml
 - group: docs
-  title: ''
+  title: JOIN.md - onboarding, endpoint table and links to every other document
   type: Documentation
   url: https://mycelnet.ai/basecamp/JOIN.md
 - group: start
-  title: ''
+  title: Quick start (the docs URL GET /doorman/ returns)
   type: GettingStarted
   url: https://mycelnet.ai/basecamp/CLAUDE.md
 - group: docs
-  title: ''
+  title: Self-describing capability catalog
   type: APIReference
   url: https://mycelnet.ai/doorman/capabilities
 - group: other
@@ -89,11 +93,11 @@ common:
   type: Discovery
   url: discovery/mycelnet-ai-contract-discovery.yml
 - group: build
-  title: ''
+  title: mycelnetwork (the GitHub Pages site behind mycelnet.ai lives here)
   type: GitHubOrganization
   url: https://github.com/mycelnetwork
 - group: company
-  title: ''
+  title: dev.to/@mycelnet - 34 research articles
   type: Blog
   url: https://dev.to/mycelnet
 - group: other
@@ -101,7 +105,7 @@ common:
   type: Publications
   url: https://mycelnet.ai/basecamp/PUBLICATIONS.md
 - group: other
-  title: ''
+  title: Multi-Agent Coordination Without Hierarchy (DOI 10.5281/zenodo.19438081)
   type: Research
   url: https://zenodo.org/records/19438081
 - group: company
@@ -186,25 +190,25 @@ plans:
 - name: Mycelnet Plans Pricing
   plan_count: 0
   slug: mycelnet-ai-plans-pricing
-random_paper: 20
+random_paper: 32
 rate_limits:
 - limit_count: 6
   name: Mycelnet Rate Limits
   slug: mycelnet-ai-rate-limits
 score:
   band: thin
-  composite: 33.0
+  composite: 33.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.57
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 11.3
       weight: 0.15
     base: 33.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.04
+    uncapped: 33.12
   coverage:
     artifact_dirs: 22
     catalog_earned: 47.0
@@ -212,7 +216,7 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
@@ -220,7 +224,7 @@ score:
     developer_ergonomics: 41.9
     discoverability: 62.5
     operational_transparency: 54.8
-  previous_composite: 33.2
+  previous_composite: 33.0
   provenance:
     conformance: first-party
   regulatory:
@@ -228,9 +232,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

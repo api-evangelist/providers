@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -108,7 +112,7 @@ common:
   url: https://www.crea.ca/media-hub/news/
 - group: other
   href: https://artifacts.apis.io/crea/capabilities/crea-capability-edges.yml
-  title: ''
+  title: CREA (REALTOR.ca) Business Capability Map
   type: CapabilityMap
   url: capabilities/crea-capability-edges.yml
 - group: other
@@ -137,7 +141,7 @@ common:
   type: VulnerabilityDisclosure
   url: security/crea-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: CREA security contact, RFC 9116 security.txt (the estate's only disclosure channel; the Policy page it advertises returns 404)
   type: Security
   url: https://www.crea.ca/.well-known/security.txt
 - group: auth
@@ -147,115 +151,115 @@ common:
   url: security/crea-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/crea/well-known/crea-well-known.yml
-  title: ''
+  title: Indexed /.well-known/ probe results across every CREA and REALTOR.ca host
   type: WellKnown
   url: well-known/crea-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/crea/well-known/crea-security.txt
-  title: ''
+  title: Harvested copy of https://www.crea.ca/.well-known/security.txt (2026-07-26)
   type: SecurityTxt
   url: well-known/crea-security.txt
 - group: auth
   href: https://artifacts.apis.io/crea/authentication/crea-authentication.yml
-  title: ''
+  title: OAuth 2.0 client-credentials profile for every REALTOR.ca API
   type: Authentication
   url: authentication/crea-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/crea/scopes/crea-scopes.yml
-  title: ''
+  title: Five scopes advertised by identity.crea.ca, two of them documented
   type: OAuthScopes
   url: scopes/crea-scopes.yml
 - group: design
   href: https://artifacts.apis.io/crea/conventions/crea-conventions.yml
-  title: ''
+  title: OData query surface, two pagination models, UTC timestamps, replication pattern, no idempotency, no published rate limits
   type: Conventions
   url: conventions/crea-conventions.yml
 - group: design
   href: https://artifacts.apis.io/crea/errors/crea-problem-types.yml
-  title: ''
+  title: Both published error tables plus both response envelopes
   type: ErrorCatalog
   url: errors/crea-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/crea/lifecycle/crea-lifecycle.yml
-  title: ''
+  title: Versioning, deprecation practice, support and the absence of a status page or SLA
   type: Lifecycle
   url: lifecycle/crea-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/crea/changelog/crea-changelog.yml
-  title: ''
+  title: 24 dated DDF Web API releases, 2022-06-08 to 2026-05-07
   type: ChangeLog
   url: changelog/crea-changelog.yml
 - group: design
   href: https://artifacts.apis.io/crea/conformance/crea-conformance.yml
-  title: ''
+  title: OData v4, OAuth/OIDC and RESO alignment - RESO-aligned but not RESO-certified
   type: Conformance
   url: conformance/crea-conformance.yml
 - group: design
   href: https://artifacts.apis.io/crea/data-model/crea-data-model.yml
-  title: ''
+  title: Entity graph derived from the OpenAPI schemas and key-reference fields
   type: DataModel
   url: data-model/crea-data-model.yml
 - group: build
   href: https://artifacts.apis.io/crea/packages/crea-packages.yml
-  title: ''
+  title: No first-party SDKs; two community npm packages and a dlt source
   type: Packages
   url: packages/crea-packages.yml
 - group: agent
   href: https://artifacts.apis.io/crea/mcp/crea-mcp.yml
-  title: ''
+  title: Candidate MCP tool surface derived from the OpenAPI, plus the third-party crea-ddf-mcp server
   type: X-MCPServerCandidate
   url: mcp/crea-mcp.yml
 - group: build
   href: https://artifacts.apis.io/crea/mcp/crea-tool-crosswalk.yml
-  title: ''
+  title: Every agent tool bound to its backing REST operation
   type: ToolCrosswalk
   url: mcp/crea-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/crea/llms/crea-llms.txt
-  title: ''
+  title: Generated llms.txt (CREA publishes none)
   type: LLMsTxt
   url: llms/crea-llms.txt
 - group: design
   href: https://artifacts.apis.io/crea/components/crea-components.yml
-  title: ''
+  title: Mandatory Powered by REALTOR.ca badge embeds
   type: Components
   url: components/crea-components.yml
 - group: agent
   href: https://artifacts.apis.io/crea/skills/_index.yml
-  title: ''
+  title: Five packaged agent skills for the REALTOR.ca APIs
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/crea/skills/crea-authenticate-and-query-listings.md
-  title: ''
+  title: Authenticate and query REALTOR.ca DDF listings
   type: AgentSkill
   url: skills/crea-authenticate-and-query-listings.md
 - group: agent
   href: https://artifacts.apis.io/crea/skills/crea-replicate-ddf-feed.md
-  title: ''
+  title: Replicate a DDF feed into your own database
   type: AgentSkill
   url: skills/crea-replicate-ddf-feed.md
 - group: agent
   href: https://artifacts.apis.io/crea/skills/crea-send-lead-to-realtor.md
-  title: ''
+  title: Send a consumer lead to a REALTOR
   type: AgentSkill
   url: skills/crea-send-lead-to-realtor.md
 - group: agent
   href: https://artifacts.apis.io/crea/skills/crea-pull-board-roster.md
-  title: ''
+  title: Pull a member board roster from the REALTOR.ca Board API
   type: AgentSkill
   url: skills/crea-pull-board-roster.md
 - group: agent
   href: https://artifacts.apis.io/crea/skills/crea-comply-with-ddf-display-rules.md
-  title: ''
+  title: Comply with DDF display and analytics rules
   type: AgentSkill
   url: skills/crea-comply-with-ddf-display-rules.md
 - group: start
-  title: ''
+  title: The DDF Web API Redoc site is the entire developer surface; there is no separate portal
   type: DeveloperPortal
   url: https://ddfapi-docs.realtor.ca/
 - group: start
-  title: ''
+  title: DDF Web API Quickstart Overview - prerequisites, get a token, first call, first OData query
   type: GettingStarted
   url: https://ddfapi-docs.realtor.ca/#section/Quickstart-Overview
 - group: company
@@ -263,7 +267,7 @@ common:
   type: Website
   url: https://www.crea.ca/
 - group: company
-  title: ''
+  title: REALTOR.ca national consumer listing portal
   type: Website
   url: https://www.realtor.ca/
 - group: company
@@ -271,23 +275,23 @@ common:
   type: About
   url: https://www.crea.ca/who-we-are/
 - group: docs
-  title: ''
+  title: REALTOR.ca DDF Web API documentation
   type: Documentation
   url: https://ddfapi-docs.realtor.ca/
 - group: docs
-  title: ''
+  title: REALTOR.ca Board API documentation
   type: Documentation
   url: https://boardapi-docs.realtor.ca/
 - group: auth
-  title: ''
+  title: CREA OpenID Connect discovery document, served anonymously
   type: Authentication
   url: https://identity.crea.ca/.well-known/openid-configuration
 - group: start
-  title: ''
+  title: REALTOR.ca DDF Dashboard, member login via sso.realtor.ca
   type: Login
   url: https://ddf.realtor.ca/
 - group: commercial
-  title: ''
+  title: REALTOR.ca DDF Policy and Rules, January 2024
   type: TermsOfService
   url: https://www.crea.ca/files/technology/english/DDFR-Policy-and-Rules-February-2024-ENG.pdf
 - group: operate
@@ -295,7 +299,7 @@ common:
   type: SupportForum
   url: https://support.crea.ca/DDF
 - group: operate
-  title: ''
+  title: REALTOR Support contact listed in the DDF Web API OpenAPI document
   type: Support
   url: mailto:support@realtor.ca
 - group: auth
@@ -307,15 +311,15 @@ common:
   type: PrivacyPolicy
   url: https://www.crea.ca/privacy/
 - group: other
-  title: ''
+  title: Canadian housing market statistics, published as web reports rather than as an API
   type: Statistics
   url: https://www.crea.ca/housing-market-stats/
 - group: other
-  title: ''
+  title: CREA Stats
   type: Statistics
   url: https://stats.crea.ca/
 - group: company
-  title: ''
+  title: CREA Cafe
   type: Blog
   url: https://www.creacafe.ca/
 - group: company
@@ -359,7 +363,7 @@ overview: 'CREA (REALTOR.ca) publishes 3 API contracts, indexed on the [APIs.io]
 
 
   CREA (REALTOR.ca)''s developer surface includes engineering blog, authentication, changelog, getting-started guide, documentation, support, and 46 more developer resources.'
-random_paper: 19
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -405,7 +409,7 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
@@ -420,7 +424,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.4
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -437,8 +441,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'eOne Solutions API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-20); not the provider''s own document.'
@@ -191,7 +195,7 @@ plans:
 - name: eOne Solutions Plans Pricing
   plan_count: 3
   slug: eonesolutions-plans-pricing
-random_paper: 3
+random_paper: 31
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -207,18 +211,18 @@ rules:
   slug: eonesolutions-rules
 score:
   band: thin
-  composite: 35.3
+  composite: 35.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: 0.74
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 20.0
       weight: 0.15
     base: 34.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.35
+    uncapped: 35.71
   coverage:
     artifact_dirs: 24
     catalog_earned: 60.2
@@ -226,7 +230,7 @@ score:
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.4
   facets:
     access_clarity: 80.9
     contract_governance: 35.6
@@ -234,7 +238,7 @@ score:
     developer_ergonomics: 16.3
     discoverability: 57.1
     operational_transparency: 4.8
-  previous_composite: 35.4
+  previous_composite: 35.3
   provenance:
     conformance: first-party
     contracts:
@@ -248,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -261,7 +265,7 @@ security:
 - kind: domain-security
   name: eOne Solutions Domain Security
   slug: eonesolutions-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: eonesolutions
 tags:
 - Company

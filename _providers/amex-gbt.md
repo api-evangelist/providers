@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -55,6 +59,9 @@ agentic_access:
   summary_line: 84 operations · 37 acting
 api_count: 18
 apis:
+- description: SCIM user provisioning API for Egencia.
+  name: American Express Global Business Travel User Sync API
+  slug: user-sync-api
 - baseURL: https://apis.egencia.com/openconnect/api
   baseurl_source: declared
   description: The Agent Assist Notes API from American Express Global Business Travel — 1 operation(s) for agent assist notes.
@@ -185,7 +192,7 @@ apis:
   description: The version-controller API from American Express Global Business Travel — 1 operation(s) for version-controller.
   name: American Express Global Business Travel Version Controller API
   slug: amex-gbt-version-controller-api
-artifact_total: 102
+artifact_total: 103
 asyncapis:
 - description: ''
   name: Amex Gbt Webhooks
@@ -283,7 +290,7 @@ common:
   url: https://www.amexglobalbusinesstravel.com/about/leadership/
 - group: other
   href: https://artifacts.apis.io/amex-gbt/capabilities/amex-gbt-capability-edges.yml
-  title: ''
+  title: American Express Global Business Travel Business Capability Map
   type: CapabilityMap
   url: capabilities/amex-gbt-capability-edges.yml
 - group: other
@@ -363,17 +370,17 @@ common:
   url: authentication/amex-gbt-authentication.yml
 - group: design
   href: https://artifacts.apis.io/amex-gbt/conventions/amex-gbt-conventions.yml
-  title: ''
+  title: Cross-cutting request/response semantics - auth style, pagination (three distinct styles), error envelopes (four), media types, tracing, rate-limit signalling
   type: Conventions
   url: conventions/amex-gbt-conventions.yml
 - group: design
   href: https://artifacts.apis.io/amex-gbt/errors/amex-gbt-error-codes.yml
-  title: ''
+  title: The EGE-ER-* error code registry across the openconnect and dutyofcare services
   type: ErrorCatalog
   url: errors/amex-gbt-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/amex-gbt/errors/amex-gbt-problem-types.yml
-  title: ''
+  title: HTTP status catalog derived from every 4xx/5xx response in the estate
   type: ErrorCatalog
   url: errors/amex-gbt-problem-types.yml
 - group: design
@@ -383,16 +390,16 @@ common:
   url: lifecycle/amex-gbt-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/amex-gbt/changelog/amex-gbt-changelog.yml
-  title: ''
+  title: Deprecation is announced in the dated per-API change feeds with named attributes and stated removal windows; no standalone policy page and no Sunset header
   type: Deprecation
   url: changelog/amex-gbt-changelog.yml
 - group: operate
   href: https://artifacts.apis.io/amex-gbt/changelog/amex-gbt-changelog.yml
-  title: ''
+  title: Dated change feed harvested from the api_updates[] arrays of the Egencia api-info documents (42 entries on the Reporting API alone, back to 2023-12-21)
   type: ChangeLog
   url: changelog/amex-gbt-changelog.yml
 - group: operate
-  title: ''
+  title: Live Reporting API change feed (api_updates)
   type: ChangeLog
   url: https://apis.egencia.com/bi/v1/api-info
 - group: design
@@ -407,12 +414,12 @@ common:
   url: data-model/amex-gbt-data-model.yml
 - group: design
   href: https://artifacts.apis.io/amex-gbt/asyncapi/amex-gbt-webhooks.yml
-  title: ''
+  title: The five Egencia SPI/webhook surfaces - Expense push, Get Booking push, Receipt push, and the two blocking checkout callbacks (Validation, Approval Customisation)
   type: Webhooks
   url: asyncapi/amex-gbt-webhooks.yml
 - group: start
   href: https://artifacts.apis.io/amex-gbt/sandbox/amex-gbt-sandbox.yml
-  title: ''
+  title: No first-party client library exists in any public package registry
   type: Sandbox
   url: sandbox/amex-gbt-sandbox.yml
 - group: agent
@@ -422,7 +429,7 @@ common:
   url: well-known/amex-gbt-well-known.yml
 - group: agent
   href: https://artifacts.apis.io/amex-gbt/skills/_index.yml
-  title: ''
+  title: Six packaged agent skills grounded in real operationIds - authenticate, export transactions, provision travellers over SCIM, approve/service bookings, duty-of-care tracking, receive the Expense SPI push
   type: AgentSkill
   url: skills/_index.yml
 - group: auth
@@ -431,22 +438,22 @@ common:
   type: VulnerabilityDisclosure
   url: security/amex-gbt-vulnerability-disclosure.yml
 - group: auth
-  title: ''
+  title: Amex GBT Responsible Disclosure programme (Synack-operated); 48-business-hour acknowledgement and researcher safe harbour
   type: Security
   url: https://amexgbt.responsibledisclosure.com/hc/en-us
 - group: other
   href: https://artifacts.apis.io/amex-gbt/overlays/amex-gbt-reporting-api-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for the BI Transactions (Reporting) API
   type: Overlay
   url: overlays/amex-gbt-reporting-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/amex-gbt/overlays/amex-gbt-user-sync-api-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for the User Sync API
   type: Overlay
   url: overlays/amex-gbt-user-sync-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/amex-gbt/overlays/amex-gbt-service-openconnect-overlay.yaml
-  title: ''
+  title: API Evangelist enhancements for the OpenConnect service definition
   type: Overlay
   url: overlays/amex-gbt-service-openconnect-overlay.yaml
 - group: company
@@ -462,15 +469,15 @@ common:
   type: Documentation
   url: https://www.amexglobalbusinesstravel.com/egencia-developer-center/api-overview
 - group: docs
-  title: ''
+  title: OpenConnect service API reference (Swagger UI over the published OpenAPI)
   type: APIReference
   url: https://apis.egencia.com/openconnect/docs/api-docs
 - group: start
-  title: ''
+  title: Reporting API developer guidelines - the estate's onboarding, token-lifetime, incremental pull, optional-attribute and support-routing instructions, published verbatim
   type: GettingStarted
   url: https://apis.egencia.com/bi/v1/api-info
 - group: operate
-  title: ''
+  title: Egencia contact and help centre; technical API support is raised as a community case
   type: Support
   url: https://www.egencia.com/en/contact-questions
 - group: company
@@ -482,7 +489,7 @@ common:
   type: TermsOfService
   url: https://www.amexglobalbusinesstravel.com/terms-of-service/
 - group: commercial
-  title: ''
+  title: Egencia US Terms of Use
   type: TermsOfUse
   url: https://www.amexglobalbusinesstravel.com/egencia/terms-of-use/
 - group: commercial
@@ -491,26 +498,26 @@ common:
   url: https://www.amexglobalbusinesstravel.com/egencia/privacy/
 - group: docs
   href: https://artifacts.apis.io/amex-gbt/openapi/_original/amex-gbt-service-openconnect-openapi.json
-  title: ''
+  title: Egencia OpenConnect service definition (all user, booking, approval, CDF and receipt operations plus /gdpr erasure and health probes)
   type: OpenAPI
   url: openapi/_original/amex-gbt-service-openconnect-openapi.json
 - group: docs
   href: https://artifacts.apis.io/amex-gbt/openapi/_original/amex-gbt-service-bi-openapi.json
-  title: ''
+  title: Egencia BI service definition (all transaction and IATA operations plus /gdpr erasure and health probes)
   type: OpenAPI
   url: openapi/_original/amex-gbt-service-bi-openapi.json
 - group: docs
   href: https://artifacts.apis.io/amex-gbt/openapi/_original/amex-gbt-service-dutyofcare-openapi.json
-  title: ''
+  title: Egencia Duty of Care service definition
   type: OpenAPI
   url: openapi/_original/amex-gbt-service-dutyofcare-openapi.json
 - group: docs
   href: https://artifacts.apis.io/amex-gbt/openapi/_original/amex-gbt-service-company-openapi.json
-  title: ''
+  title: Egencia Company service definition
   type: OpenAPI
   url: openapi/_original/amex-gbt-service-company-openapi.json
 - group: build
-  title: ''
+  title: Egencia API public Postman workspace (168 requests, publisher handle egenciaapi, not Postman-verified)
   type: PostmanCollection
   url: https://www.postman.com/egenciaapi/egencia-api/collection/n9n3gk7/egencia-api
 - group: other
@@ -705,14 +712,14 @@ modified: '2026-09-16'
 name: American Express Global Business Travel
 nav: Providers
 network: true
-overview: 'American Express Global Business Travel publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Agent Assist Notes API, Approval API, bookings v1 API, and 23 more. Tagged areas include Travel, United States, Corporate Travel, Travel Management, and Business Travel.
+overview: 'American Express Global Business Travel publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Agent Assist Notes API, Approval API, bookings v1 API, and 24 more. Tagged areas include Travel, United States, Corporate Travel, Travel Management, and Business Travel.
 
 
   The American Express Global Business Travel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   American Express Global Business Travel''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 59 more developer resources.'
-random_paper: 5
+random_paper: 29
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -758,7 +765,7 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.8
+  delta: 0.0
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
@@ -779,7 +786,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.6
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -796,9 +803,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

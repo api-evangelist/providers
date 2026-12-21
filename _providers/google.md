@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.1
-  scored_at: '2026-12-12'
+  score: 54.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 139
   human_in_the_loop: 10
@@ -1680,7 +1684,7 @@ common:
   url: https://www.google.com/
 - group: other
   href: https://artifacts.apis.io/google/capabilities/google-capability-edges.yml
-  title: ''
+  title: Google Business Capability Map
   type: CapabilityMap
   url: capabilities/google-capability-edges.yml
 - group: agent
@@ -1709,7 +1713,7 @@ common:
   type: OAuthScopes
   url: scopes/google-scopes.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://developers.googleblog.com/closing-the-knowledge-gap-with-agent-skills/
 - group: other
@@ -1741,43 +1745,43 @@ common:
   type: Community
   url: https://developers.google.com/community
 - group: commercial
-  title: ''
+  title: Privacy Policy  Privacy & Terms  Google
   type: PrivacyPolicy
   url: https://policies.google.com/privacy
 - group: start
-  title: ''
+  title: Google for Developers - from AI and Cloud to Mobile and Web
   type: Portal
   url: https://developers.google.com/
 - group: operate
-  title: ''
+  title: Discord
   type: Discord
   url: https://discord.com/invite/google-dev-community
 - group: learn
-  title: ''
+  title: Videos
   type: Videos
   url: https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw
 - group: other
-  title: ''
+  title: APIs & Services  APIs & Services  API Evangelist  Google Cloud console
   type: Explorer
   url: https://console.cloud.google.com/apis/dashboard?pli=1&inv=1&invt=Ab3RcQ&project=api-project-111046942866
 - group: commercial
-  title: ''
+  title: Google Developers Site Terms of Service \_|\_ Google for Developers
   type: TermsOfService
   url: https://developers.google.com/terms/site-terms
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.anthropic.com/pricing#api
 - group: commercial
-  title: ''
+  title: Plans
   type: Plans
   url: https://gemini.google/subscriptions/
 - group: other
-  title: ''
+  title: Tiers
   type: Tiers
   url: https://docs.anthropic.com/en/api/service-tiers
 - group: operate
-  title: ''
+  title: Rate Limits
   type: RateLimits
   url: https://ai.google.dev/gemini-api/docs/rate-limits#current-rate-limits
 - group: operate
@@ -1805,11 +1809,11 @@ common:
   type: Signup
   url: https://console.cloud.google.com/
 - group: docs
-  title: ''
+  title: Google Cloud MCP servers
   type: Documentation
   url: https://docs.cloud.google.com/mcp/overview
 - group: docs
-  title: ''
+  title: gcloud CLI
   type: Documentation
   url: https://cloud.google.com/sdk/gcloud
 - group: other
@@ -1824,6 +1828,10 @@ common:
   title: ''
   type: DataPolicy
   url: https://developers.google.com/terms/api-services-user-data-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://cloud.google.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/google/terms/google-terms-of-service.yml
   title: ''
@@ -1840,63 +1848,63 @@ common:
   type: DataLicense
   url: data-license/google-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/elephant-goldfish-model
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/rust-skills
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/lightflow
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/skills_lint.dart
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/agents-cli
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/mantis
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/agentmesh
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/esmeralda
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/agents-cli-extensions
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/aetherux
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/langextract
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/ax
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/three-live
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/google/xrblocks
 created: '2023-11-08'
@@ -2514,12 +2522,12 @@ overview: 'Google publishes 9 API contracts, indexed on the [APIs.io](https://ap
   The Google catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Google''s developer surface includes CLI, changelog, documentation, pricing, authentication, engineering blog, developer console, and 78 more developer resources.'
+  Google''s developer surface includes CLI, changelog, documentation, pricing, authentication, engineering blog, developer console, and 79 more developer resources.'
 plans:
 - name: Google Plans Pricing
   plan_count: 10
   slug: google-plans-pricing
-random_paper: 21
+random_paper: 37
 rate_limits:
 - limit_count: 2
   name: Google Rate Limits
@@ -2544,14 +2552,14 @@ scopes:
   summary_line: 18 scopes · implicit/authorizationCode
 score:
   band: exemplar
-  composite: 70.4
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 3.93
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 41.3
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -2561,7 +2569,7 @@ score:
       weight: 0.1
     base: 66.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.41
+    uncapped: 70.58
   coverage:
     artifact_dirs: 46
     catalog_earned: 63.8
@@ -2569,7 +2577,7 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
@@ -2582,7 +2590,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.3
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2598,9 +2606,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

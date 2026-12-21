@@ -15,7 +15,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-12-12'
+  score: 28.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,11 +58,6 @@ agentic_access:
   summary_line: 11 operations
 api_count: 2
 apis:
-- baseURL: https://api.sportsgameodds.com/v1
-  baseurl_source: declared
-  description: The Events API from SportsGameOdds — 2 operation(s) for events.
-  name: SportsGameOdds Events API
-  slug: sportsgameodds-events-api
 - baseURL: https://api.sportsgameodds.com/v1
   baseurl_source: declared
   description: The Leagues API from SportsGameOdds — 1 operation(s) for leagues.
@@ -94,6 +93,11 @@ apis:
   description: The Account API from SportsGameOdds, for account.
   name: SportsGameOdds Account API
   slug: sportsgameodds-account-api
+- baseURL: https://api.sportsgameodds.com/v1
+  baseurl_source: declared
+  description: Get info about Events (includes odds, results, teams, and other metadata)
+  name: SportsGameOdds Events API
+  slug: sportsgameodds-events-api
 artifact_total: 38
 collections:
 - collection_type: open
@@ -124,6 +128,11 @@ collections:
   name: SportsGameOdds API
   slug: open-sportsgameodds
 common:
+- group: agent
+  href: https://artifacts.apis.io/sportsgameodds/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/sportsgameodds/rules/sportsgameodds-rules.yml
   title: ''
@@ -202,7 +211,7 @@ common:
   url: https://sportsgameodds.com/docs/basics/setup.mdx
 - group: other
   href: https://artifacts.apis.io/sportsgameodds/capabilities/sportsgameodds-capability-edges.yml
-  title: ''
+  title: SportsGameOdds Business Capability Map
   type: CapabilityMap
   url: capabilities/sportsgameodds-capability-edges.yml
 - group: build
@@ -344,13 +353,13 @@ modified: '2026-05-19'
 name: SportsGameOdds
 nav: Providers
 network: true
-overview: 'SportsGameOdds publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Events API, Leagues API, Markets API, and 5 more. Tagged areas include Sports Betting, Odds, Sports Data, Fantasy Sports, and Gambling.
+overview: 'SportsGameOdds publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Leagues API, Markets API, Players API, and 5 more. Tagged areas include Sports Betting, Odds, Sports Data, Fantasy Sports, and Gambling.
 
 
   The SportsGameOdds catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SportsGameOdds'' developer surface includes getting-started guide, authentication, developer portal, documentation, pricing, GitHub presence, engineering blog, and 29 more developer resources.'
+  SportsGameOdds'' developer surface includes getting-started guide, authentication, developer portal, documentation, pricing, GitHub presence, engineering blog, and 30 more developer resources.'
 plans:
 - name: SportsGameOdds Plans Pricing
   plan_count: 4
@@ -358,7 +367,7 @@ plans:
 - name: SportsGameOdds Price Estimates
   plan_count: 0
   slug: sportsgameodds-price-estimates
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 5
   name: SportsGameOdds Rate Limits
@@ -389,52 +398,53 @@ rules:
   slug: sportsgameodds-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
-    base: 54.21
+    base: 56.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.73
+    uncapped: 57.43
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 39
     catalog_earned: 77.4
     catalog_earned_first_party: 12.0
     catalog_gap: 37.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.1
+  delta: 2.7
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 62.5
-    developer_ergonomics: 72.1
+    contract_quality: 68.2
+    developer_ergonomics: 78.4
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 47.6
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 50.0
       total: 8
     mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

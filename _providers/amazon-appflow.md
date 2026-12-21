@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 2
@@ -59,16 +63,79 @@ apis:
   baseurl_source: declared
   description: Operations for managing connector profiles and connector registrations
   name: Amazon AppFlow Connectors API
+  phrasing_intents:
+  - id: CreateConnectorProfile
+    intent: Create a connector profile
+    question: How do I store credentials for a Salesforce or ServiceNow connector?
+  - id: DeleteConnectorProfile
+    intent: Delete a connector profile
+    question: How do I delete a connector profile I no longer use?
+  - id: DescribeConnector
+    intent: Describe a connector
+    question: What does a custom connector registered in my account look like?
+  - id: DescribeConnectorEntity
+    intent: Describe a connector entity
+    question: What fields does a Salesforce Account entity have?
+  - id: DescribeConnectorProfiles
+    intent: Describe connector profiles
+    question: Which connector profiles exist in my account?
+  - id: DescribeConnectors
+    intent: Describe connectors vended by AppFlow
+    question: What connectors does Amazon AppFlow vended for my account?
+  - id: ListConnectorEntities
+    intent: List entities a connector supports
+    question: Which entities does a Salesforce connector support?
+  - id: ListConnectors
+    intent: List custom connectors registered in my account
+    question: Which custom connectors have I registered in my account?
+  phrasing_ops: 13
   slug: amazon-appflow-connectors-api
 - baseURL: https://appflow.amazonaws.com
   baseurl_source: declared
   description: Operations for creating and managing data flows
   name: Amazon AppFlow Flows API
+  phrasing_intents:
+  - id: CancelFlowExecutions
+    intent: Cancel active runs of a flow
+    question: How do I stop the currently running executions of a flow?
+  - id: CreateFlow
+    intent: Create a data flow
+    question: How do I set up a new data flow between a source and destination?
+  - id: DeleteFlow
+    intent: Delete a flow
+    question: How do I delete a flow I no longer need?
+  - id: DescribeFlow
+    intent: Describe a flow
+    question: What are the source, destination and trigger settings of a flow?
+  - id: DescribeFlowExecutionRecords
+    intent: List a flow's execution history
+    question: What runs has a flow completed, and did they succeed?
+  - id: ListFlows
+    intent: List my flows
+    question: Which flows are set up in my account?
+  - id: StartFlow
+    intent: Run an on-demand flow now
+    question: How do I run an on-demand flow immediately?
+  - id: StopFlow
+    intent: Deactivate a schedule or event-triggered flow
+    question: How do I deactivate a scheduled flow so it stops running?
+  phrasing_ops: 9
   slug: amazon-appflow-flows-api
 - baseURL: https://appflow.amazonaws.com
   baseurl_source: declared
   description: Operations for managing resource tags
   name: Amazon AppFlow Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an AppFlow flow
+    question: Which tags are attached to a particular AppFlow flow?
+  - id: TagResource
+    intent: Tag an AppFlow flow
+    question: How do I add a tag to an AppFlow flow?
+  - id: UntagResource
+    intent: Remove tags from an AppFlow flow
+    question: How do I remove a tag from an AppFlow flow?
+  phrasing_ops: 3
   slug: amazon-appflow-tags-api
 artifact_total: 220
 collections:
@@ -942,7 +1009,7 @@ plans:
 - name: Amazon AppFlow Plans Pricing
   plan_count: 2
   slug: amazon-appflow-plans-pricing
-random_paper: 24
+random_paper: 12
 rate_limits:
 - limit_count: 6
   name: Amazon AppFlow Rate Limits
@@ -989,10 +1056,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.08
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 35.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1002,7 +1069,7 @@ score:
       weight: 0.1
     base: 76.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.18
+    uncapped: 79.22
   coverage:
     artifact_dirs: 44
     catalog_earned: 92.0
@@ -1010,7 +1077,7 @@ score:
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 0.0
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
@@ -1018,7 +1085,7 @@ score:
     developer_ergonomics: 80.2
     discoverability: 80.4
     operational_transparency: 78.6
-  previous_composite: 75.9
+  previous_composite: 79.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1033,9 +1100,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

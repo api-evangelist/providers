@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: half
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-12-12'
+  score: 41.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 14
@@ -97,11 +101,11 @@ common:
   type: About
   url: https://www.poolparty.io/behind
 - group: other
-  title: ''
+  title: Behind PoolParty — founder and operator
   type: Leadership
   url: https://www.poolparty.io/behind
 - group: build
-  title: ''
+  title: poolparty-agent-starter (public docs mirror)
   type: GitHubRepository
   url: https://github.com/atomburn/poolparty-agent-starter
 - group: company
@@ -114,7 +118,7 @@ common:
   type: LLMsTxt
   url: llms/poolparty-io-llms.txt
 - group: agent
-  title: ''
+  title: llms.txt (provider-hosted)
   type: LLMsTxt
   url: https://www.poolparty.io/llms.txt
 - group: other
@@ -123,7 +127,7 @@ common:
   type: AgentsMd
   url: skills/poolparty-io-agents.md
 - group: other
-  title: ''
+  title: AGENTS.md (provider-hosted)
   type: AgentsMd
   url: https://www.poolparty.io/AGENTS.md
 - group: agent
@@ -243,25 +247,25 @@ plans:
 - name: PoolParty Plans Pricing
   plan_count: 4
   slug: poolparty-io-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: PoolParty Rate Limits
   slug: poolparty-io-rate-limits
 score:
   band: developing
-  composite: 40.4
+  composite: 40.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 41.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.39
+    uncapped: 40.63
   coverage:
     artifact_dirs: 27
     catalog_earned: 63.0
@@ -269,7 +273,7 @@ score:
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.2
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
@@ -277,7 +281,7 @@ score:
     developer_ergonomics: 48.8
     discoverability: 81.7
     operational_transparency: 23.8
-  previous_composite: 40.6
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -288,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

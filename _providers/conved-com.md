@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-12-12'
+  score: 29.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'REST API for converting files between 530+ formats as asynchronous jobs: POST /convert submits a multipart file or a public URL with a target format (optional wait up to 40 s), GET /jobs/{id} returns '
@@ -222,25 +226,25 @@ plans:
 - name: conved.com Plans Pricing
   plan_count: 2
   slug: conved-com-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: conved.com Rate Limits
   slug: conved-com-rate-limits
 score:
   band: thin
-  composite: 37.3
+  composite: 37.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.71
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 19.8
       weight: 0.15
     base: 36.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.31
+    uncapped: 37.49
   coverage:
     artifact_dirs: 23
     catalog_earned: 57.0
@@ -262,7 +266,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.1
+  previous_composite: 37.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -271,9 +275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 19.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

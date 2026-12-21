@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-12-12'
+  score: 41.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 2
@@ -423,7 +427,7 @@ arazzos:
 - description: Start an asynchronous video label detection job, poll until it succeeds, then read the results.
   name: Amazon Rekognition Video Label Detection Job
   slug: amazon-rekognition-video-label-detection-job-workflow
-artifact_total: 256
+artifact_total: 264
 collections:
 - collection_type: postman
   name: Amazon Rekognition
@@ -643,57 +647,57 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-rekognition/overview
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-celebrity-scene-context-workflow.yml
-  title: ''
+  title: Amazon Rekognition Celebrity Scene Context
   type: Arazzo
   url: arazzo/amazon-rekognition-celebrity-scene-context-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-custom-labels-and-moderate-workflow.yml
-  title: ''
+  title: Amazon Rekognition Custom Labels and Moderate
   type: Arazzo
   url: arazzo/amazon-rekognition-custom-labels-and-moderate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-detect-then-compare-faces-workflow.yml
-  title: ''
+  title: Amazon Rekognition Detect then Compare Faces
   type: Arazzo
   url: arazzo/amazon-rekognition-detect-then-compare-faces-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-enroll-and-search-face-workflow.yml
-  title: ''
+  title: Amazon Rekognition Enroll and Search a Face
   type: Arazzo
   url: arazzo/amazon-rekognition-enroll-and-search-face-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-face-liveness-session-workflow.yml
-  title: ''
+  title: Amazon Rekognition Face Liveness Session
   type: Arazzo
   url: arazzo/amazon-rekognition-face-liveness-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-label-and-moderate-image-workflow.yml
-  title: ''
+  title: Amazon Rekognition Label and Moderate an Image
   type: Arazzo
   url: arazzo/amazon-rekognition-label-and-moderate-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-quality-gated-enrollment-workflow.yml
-  title: ''
+  title: Amazon Rekognition Quality Gated Enrollment
   type: Arazzo
   url: arazzo/amazon-rekognition-quality-gated-enrollment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-reuse-or-create-collection-enroll-workflow.yml
-  title: ''
+  title: Amazon Rekognition Reuse or Create Collection then Enroll
   type: Arazzo
   url: arazzo/amazon-rekognition-reuse-or-create-collection-enroll-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-text-and-moderation-screen-workflow.yml
-  title: ''
+  title: Amazon Rekognition Text and Moderation Screen
   type: Arazzo
   url: arazzo/amazon-rekognition-text-and-moderation-screen-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-verify-face-against-collection-workflow.yml
-  title: ''
+  title: Amazon Rekognition Verify a Face Against a Collection
   type: Arazzo
   url: arazzo/amazon-rekognition-verify-face-against-collection-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-rekognition/arazzo/amazon-rekognition-video-label-detection-job-workflow.yml
-  title: ''
+  title: Amazon Rekognition Video Label Detection Job
   type: Arazzo
   url: arazzo/amazon-rekognition-video-label-detection-job-workflow.yml
 - group: start
@@ -1327,6 +1331,10 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-rekognition-video-example.json
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/partners/
 - group: commercial
   href: https://artifacts.apis.io/amazon-rekognition/terms/amazon-rekognition-terms-of-service.yml
   title: ''
@@ -1496,6 +1504,23 @@ finops:
   slug: amazon-rekognition-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Process images and videos stored in Amazon S3 buckets directly without downloading content.
+  name: Amazon S3
+- description: Analyze live video streams in real-time by integrating with Kinesis Video Streams for streaming analysis.
+  name: Amazon Kinesis Video Streams
+- description: Trigger serverless analysis pipelines by invoking Rekognition from Lambda functions in event-driven architectures.
+  name: AWS Lambda
+- description: Receive asynchronous notifications when stored video analysis jobs complete via Amazon SNS.
+  name: Amazon SNS
+- description: Control access to Rekognition APIs using AWS Identity and Access Management policies and roles.
+  name: AWS IAM
+- description: Monitor Rekognition API usage, latency, and error metrics through CloudWatch dashboards and alarms.
+  name: Amazon CloudWatch
+- description: Orchestrate multi-step computer vision workflows using Step Functions to chain Rekognition operations.
+  name: AWS Step Functions
+- description: Route low-confidence Rekognition predictions to human reviewers using Amazon Augmented AI for quality control.
+  name: Amazon Augmented AI (A2I)
 json_schemas:
 - name: AssociateFacesRequest
   property_count: 5
@@ -1926,7 +1951,7 @@ overview: 'Amazon Rekognition is listed with 19 APIs on the [APIs.io](https://ap
   The Amazon Rekognition catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Rekognition''s developer surface includes getting-started guide, signup flow, authentication, changelog, CLI, developer portal, documentation, and 175 more developer resources.'
+  Amazon Rekognition''s developer surface includes getting-started guide, signup flow, authentication, changelog, CLI, developer portal, documentation, and 176 more developer resources.'
 plans:
 - name: Amazon Rekognition Plans Pricing
   plan_count: 13
@@ -1934,7 +1959,7 @@ plans:
 - name: Amazon Rekognition Price Estimates
   plan_count: 0
   slug: amazon-rekognition-price-estimates
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 11
   name: Amazon Rekognition Rate Limits
@@ -1977,14 +2002,14 @@ rules:
   slug: amazon-rekognition-spectral-rules
 score:
   band: exemplar
-  composite: 80.9
+  composite: 81.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.06
+      contribution: 2.27
       facet: regulatory
       mean: 17.9
-      score: 31.6
+      score: 33.0
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1994,7 +2019,7 @@ score:
       weight: 0.1
     base: 78.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 80.86
+    uncapped: 81.07
   coverage:
     artifact_dirs: 49
     catalog_earned: 93.0
@@ -2002,7 +2027,7 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
@@ -2015,7 +2040,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 80.1
+  previous_composite: 80.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2037,9 +2062,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

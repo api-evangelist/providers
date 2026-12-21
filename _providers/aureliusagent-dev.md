@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.1
-  scored_at: '2026-12-12'
+  score: 43.9
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: Agent-to-Agent (A2A 0.3.0) JSON-RPC surface for Aurelius Agent, WunderCorp's strategic planning and orchestration agent for BuilderStudio. Three published skills (strategic-planning, implementation-co
@@ -100,7 +104,7 @@ artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/aureliusagent-dev/capabilities/aureliusagent-dev-capability-edges.yml
-  title: ''
+  title: WunderCorp Business Capability Map
   type: CapabilityMap
   url: capabilities/aureliusagent-dev-capability-edges.yml
 - group: auth
@@ -272,7 +276,7 @@ plans:
 - name: WunderCorp Plans Pricing
   plan_count: 5
   slug: aureliusagent-dev-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: WunderCorp Rate Limits
@@ -296,10 +300,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.55
+      contribution: -0.53
       facet: regulatory
       mean: 19.5
-      score: 15.8
+      score: 16.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -309,15 +313,15 @@ score:
       weight: 0.1
     base: 45.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.18
+    uncapped: 44.21
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
@@ -325,7 +329,7 @@ score:
     developer_ergonomics: 32.0
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 44.8
+  previous_composite: 44.2
   provenance:
     conformance: first-party
     contracts:
@@ -340,9 +344,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 16.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -356,7 +360,7 @@ security:
 - kind: domain-security
   name: WunderCorp Domain Security
   slug: aureliusagent-dev-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS
 skill_count: 3
 skills:
 - name: Buy a Wundership app plan through an MPP 402 challenge

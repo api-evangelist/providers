@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -234,7 +238,7 @@ overview: 'Puma publishes 1 API contract, indexed on the [APIs.io](https://apis.
 
 
   Puma''s developer surface includes authentication, documentation, and 16 more developer resources.'
-random_paper: 15
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -254,10 +258,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: -0.44
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 12.2
       weight: 0.15
     - against: base
       contribution: 6.85
@@ -266,7 +270,7 @@ score:
       weight: 0.1
     base: 31.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.89
+    uncapped: 37.95
   coverage:
     artifact_dirs: 13
     catalog_earned: 41.5
@@ -274,7 +278,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
@@ -285,7 +289,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 38.0
+  previous_composite: 37.9
   provenance:
     agentic_access: derived
     contracts:
@@ -298,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

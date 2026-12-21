@@ -17,7 +17,7 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -30,23 +30,27 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-12-12'
+  score: 36.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 258
   human_in_the_loop: 1
@@ -299,48 +303,6 @@ apis:
   slug: zendesk-activity-stream-api
 - baseURL: https://{subdomain}.zendesk.com
   baseurl_source: declared
-  description: The Approval Requests API from Zendesk — 3 operation(s) for approval requests.
-  name: Zendesk Approval Requests API
-  phrasing_intents:
-  - id: ShowApprovalRequest
-    intent: Get an approval request
-    question: How do I view the details of an approval request assigned to me?
-  - id: UpdateDecisionApprovalRequest
-    intent: Approve or reject an approval request
-    question: How do I approve or reject an approval request as the approver?
-  - id: SearchApprovals
-    intent: Search approvals in a workflow instance
-    question: Which approval requests belong to one workflow instance?
-  phrasing_ops: 3
-  slug: zendesk-approval-requests-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
-  description: The AssigneeFieldAssignableAgents API from Zendesk — 3 operation(s) for assigneefieldassignableagents.
-  name: Zendesk AssigneeFieldAssignableAgents API
-  phrasing_intents:
-  - id: ListAssigneeFieldAssignableGroupsAndAgentsSearch
-    intent: Search assignable groups and agents
-    question: Can I search assignable agents and groups by name?
-  - id: ListAssigneeFieldAssignableGroups
-    intent: List assignable groups
-    question: Which groups can tickets be assigned to?
-  - id: ListAssigneeFieldAssignableGroupAgents
-    intent: List assignable agents in a group
-    question: Which agents in a group can be assigned tickets?
-  phrasing_ops: 3
-  slug: zendesk-assigneefieldassignableagents-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
-  description: The AssigneeFieldAssignableGroups API from Zendesk — 1 operation(s) for assigneefieldassignablegroups.
-  name: Zendesk AssigneeFieldAssignableGroups API
-  phrasing_intents:
-  - id: ListAssigneeFieldAssignableGroupsAndAgentsSearch
-    intent: Search assignable groups and agents by name
-    question: Which groups and agents can I assign a ticket to whose name matches what I typed?
-  phrasing_ops: 1
-  slug: zendesk-assigneefieldassignablegroups-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
   description: The Attachments API from Zendesk — 4 operation(s) for attachments.
   name: Zendesk Attachments API
   phrasing_intents:
@@ -418,22 +380,6 @@ apis:
     question: Can I search automations by title?
   phrasing_ops: 9
   slug: zendesk-automations-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
-  description: The Basics API from Zendesk — 3 operation(s) for basics.
-  name: Zendesk Basics API
-  phrasing_intents:
-  - id: OpenTicketInAgentBrowser
-    intent: Open a ticket in an agent's browser
-    question: Can a phone system pop a ticket open on an agent's screen?
-  - id: OpenUsersProfileInAgentBrowser
-    intent: Open a user profile in an agent's browser
-    question: Can I show a caller's profile to the agent answering the phone?
-  - id: CreateTicketOrVoicemailTicket
-    intent: Create a call or voicemail ticket
-    question: Can a telephony partner create a ticket from a call or voicemail?
-  phrasing_ops: 3
-  slug: zendesk-basics-api
 - baseURL: https://{subdomain}.zendesk.com
   baseurl_source: declared
   description: The Bookmarks API from Zendesk — 2 operation(s) for bookmarks.
@@ -547,37 +493,6 @@ apis:
   slug: zendesk-custom-object-fields-api
 - baseURL: https://{subdomain}.zendesk.com
   baseurl_source: declared
-  description: The Custom Object Records API from Zendesk — 7 operation(s) for custom object records.
-  name: Zendesk Custom Object Records API
-  phrasing_intents:
-  - id: AutocompleteCustomObjectRecordSearch
-    intent: Autocomplete custom object records by name
-    question: Can I get record suggestions for a lookup field as an agent types a name?
-  - id: CustomObjectRecordBulkJobs
-    intent: Run a bulk job on custom object records
-    question: Can I create, update or delete up to 100 custom object records in one background job?
-  - id: ListCustomObjectRecords
-    intent: List a custom object's records
-    question: Where can I see all the undeleted records stored for one of my custom objects?
-  - id: CreateCustomObjectRecord
-    intent: Create a custom object record
-    question: How do I add one new record to a custom object I defined?
-  - id: UpsertCustomObjectRecordByExternalIdOrName
-    intent: Upsert a custom object record by external ID or name
-    question: Can I update a custom object record if it exists for an external ID and create it otherwise?
-  - id: DeleteCustomObjectRecordByExternalIdOrName
-    intent: Delete a custom object record by external ID or name
-    question: Can I delete a custom object record using its external ID instead of the Zendesk ID?
-  - id: ShowCustomObjectRecord
-    intent: Show a custom object record
-    question: Can I fetch a single custom object record by its record ID?
-  - id: UpdateCustomObjectRecord
-    intent: Update a custom object record
-    question: Can I change the field values of an existing custom object record by its ID?
-  phrasing_ops: 13
-  slug: zendesk-custom-object-records-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
   description: The Custom Objects API from Zendesk — 3 operation(s) for custom objects.
   name: Zendesk Custom Objects API
   phrasing_intents:
@@ -623,31 +538,6 @@ apis:
     question: Can I remove a custom role we no longer use?
   phrasing_ops: 5
   slug: zendesk-custom-roles-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
-  description: The Custom Ticket Statuses API from Zendesk — 4 operation(s) for custom ticket statuses.
-  name: Zendesk Custom Ticket Statuses API
-  phrasing_intents:
-  - id: BulkUpdateDefaultCustomStatus
-    intent: Set default custom statuses in bulk
-    question: Can I change which custom status is the default for several categories at once?
-  - id: ListCustomStatuses
-    intent: List custom ticket statuses
-    question: What custom ticket statuses does my account have?
-  - id: CreateCustomStatus
-    intent: Create a custom ticket status
-    question: Can I add a status like Waiting on Vendor to tickets?
-  - id: ShowCustomStatus
-    intent: Get a custom ticket status
-    question: Where can I see the details of one custom status?
-  - id: UpdateCustomStatus
-    intent: Update a custom ticket status
-    question: Can I rename a custom ticket status?
-  - id: CreateTicketFormStatusesForCustomStatus
-    intent: Link a custom status to ticket forms
-    question: Can I make a custom status available on specific ticket forms?
-  phrasing_ops: 6
-  slug: zendesk-custom-ticket-statuses-api
 - baseURL: https://{subdomain}.zendesk.com
   baseurl_source: declared
   description: The Deletion Schedules API from Zendesk — 2 operation(s) for deletion schedules.
@@ -873,50 +763,6 @@ apis:
   slug: zendesk-groups-api
 - baseURL: https://{subdomain}.zendesk.com
   baseurl_source: declared
-  description: The Incremental Export API from Zendesk — 7 operation(s) for incremental export.
-  name: Zendesk Incremental Export API
-  phrasing_intents:
-  - id: IncrementalSampleExport
-    intent: Sample an incremental export
-    question: Can I test the incremental export format before running a full export?
-  - id: IncrementalOrganizationExport
-    intent: Export organizations changed since a time
-    question: Can I pull every organization that changed since my last sync?
-  - id: IncrementalTicketEvents
-    intent: Export a stream of ticket events
-    question: Can I get a stream of field changes made to tickets?
-  - id: IncrementalTicketExportTime
-    intent: Export changed tickets by start time
-    question: Can I export tickets changed since a timestamp using time-based paging?
-  - id: IncrementalTicketExportCursor
-    intent: Export changed tickets with a cursor
-    question: Is there a cursor-based way to export tickets changed since a time?
-  - id: IncrementalUserExportTime
-    intent: Export changed users by start time
-    question: Can I export users updated since a timestamp with time-based paging?
-  - id: IncrementalUserExportCursor
-    intent: Export changed users with a cursor
-    question: Is there a cursor-based export for users that changed?
-  phrasing_ops: 7
-  slug: zendesk-incremental-export-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
-  description: The Incremental Skill Based Routing API from Zendesk — 3 operation(s) for incremental skill based routing.
-  name: Zendesk Incremental Skill Based Routing API
-  phrasing_intents:
-  - id: IncrementalSkilBasedRoutingAttributeValuesExport
-    intent: Export changes to routing skill values
-    question: How do I sync every change made to routing skills into our data warehouse?
-  - id: IncrementalSkilBasedRoutingAttributesExport
-    intent: Export changes to routing attributes
-    question: Is there an incremental feed of changes to routing attribute categories?
-  - id: IncrementalSkilBasedRoutingInstanceValuesExport
-    intent: Export skill assignment changes on agents and tickets
-    question: How do I get a history of skills being added to or removed from agents and tickets?
-  phrasing_ops: 3
-  slug: zendesk-incremental-skill-based-routing-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
   description: The Job Statuses API from Zendesk — 4 operation(s) for job statuses.
   name: Zendesk Job Statuses API
   phrasing_intents:
@@ -1047,37 +893,6 @@ apis:
     question: Can I revoke an access token that may be compromised?
   phrasing_ops: 4
   slug: zendesk-oauth-tokens-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
-  description: The Object Triggers API from Zendesk — 7 operation(s) for object triggers.
-  name: Zendesk Object Triggers API
-  phrasing_intents:
-  - id: ListObjectTriggers
-    intent: List a custom object's triggers
-    question: Which triggers are set up on one of my custom objects?
-  - id: CreateObjectTrigger
-    intent: Create an object trigger
-    question: How do I add a trigger that fires on changes to custom object records?
-  - id: GetObjectTrigger
-    intent: Show an object trigger
-    question: Can I view the conditions and actions of one specific object trigger?
-  - id: UpdateObjectTrigger
-    intent: Update an object trigger
-    question: Why did updating one condition clear the rest of my object trigger's actions?
-  - id: DeleteObjectTrigger
-    intent: Delete an object trigger
-    question: Can I remove a single trigger from a custom object?
-  - id: ListActiveObjectTriggers
-    intent: List active object triggers
-    question: Which triggers on my custom object are currently active?
-  - id: ListObjectTriggersDefinitions
-    intent: List object trigger condition and action definitions
-    question: What conditions and actions are available when building a trigger for a custom object?
-  - id: DeleteManyObjectTriggers
-    intent: Bulk delete object triggers
-    question: Can I delete several custom object triggers in one request?
-  phrasing_ops: 10
-  slug: zendesk-object-triggers-api
 - baseURL: https://{subdomain}.zendesk.com
   baseurl_source: declared
   description: The Omnichannel Routing Queues API from Zendesk — 4 operation(s) for omnichannel routing queues.
@@ -1385,37 +1200,6 @@ apis:
   slug: zendesk-sharing-agreements-api
 - baseURL: https://{subdomain}.zendesk.com
   baseurl_source: declared
-  description: The Skill Based Routing API from Zendesk — 10 operation(s) for skill based routing.
-  name: Zendesk Skill Based Routing API
-  phrasing_intents:
-  - id: ListAGentAttributeValues
-    intent: List an agent's routing skills
-    question: Which skills are assigned to a particular agent for routing?
-  - id: SetAgentAttributeValues
-    intent: Set or replace an agent's routing skills
-    question: Does setting skills on an agent replace the ones they already have?
-  - id: ListManyAgentsAttributeValues
-    intent: Get skills for up to 100 agents
-    question: Can I pull the routing skills for a whole team of agents in one call?
-  - id: BulkSetAgentAttributeValuesJob
-    intent: Bulk add, replace or remove agent skills
-    question: How do I add a skill to 100 agents at once?
-  - id: ListAccountAttributes
-    intent: List routing attributes on the account
-    question: What routing attributes, like Language or Product, are defined on our account?
-  - id: CreateAttribute
-    intent: Create a routing attribute
-    question: How do I add a new skill category such as Language for routing?
-  - id: ShowAttribute
-    intent: Get a routing attribute
-    question: How do I see the details of one routing attribute?
-  - id: UpdateAttribute
-    intent: Rename a routing attribute
-    question: Can I rename an existing routing attribute?
-  phrasing_ops: 18
-  slug: zendesk-skill-based-routing-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
   description: The SLA Policies API from Zendesk — 4 operation(s) for sla policies.
   name: Zendesk SLA Policies API
   phrasing_intents:
@@ -1570,34 +1354,6 @@ apis:
   slug: zendesk-ticket-audits-api
 - baseURL: https://{subdomain}.zendesk.com
   baseurl_source: declared
-  description: The Ticket Comments API from Zendesk — 7 operation(s) for ticket comments.
-  name: Zendesk Ticket Comments API
-  phrasing_intents:
-  - id: RedactChatCommentAttachment
-    intent: Redact attachments from a chat ticket
-    question: Can I permanently remove a file shared in a chat ticket?
-  - id: RedactChatComment
-    intent: Redact text from a chat ticket comment
-    question: Can I scrub a credit card number someone typed into a chat?
-  - id: RedactTicketCommentInAgentWorkspace
-    intent: Redact content from a ticket comment
-    question: Can I remove sensitive text or attachments from a comment in the Agent Workspace?
-  - id: ListTicketComments
-    intent: List a ticket's comments
-    question: How do I read all the comments on a ticket?
-  - id: MakeTicketCommentPrivate
-    intent: Make a ticket comment private
-    question: Can I hide a public reply so the requester can't see it?
-  - id: RedactStringInComment
-    intent: Redact a string from a ticket comment
-    question: Can I remove a specific string like a social security number from a comment?
-  - id: CountTicketComments
-    intent: Count a ticket's comments
-    question: How many comments does a ticket have?
-  phrasing_ops: 7
-  slug: zendesk-ticket-comments-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
   description: The Ticket Content Pins API from Zendesk — 2 operation(s) for ticket content pins.
   name: Zendesk Ticket Content Pins API
   phrasing_intents:
@@ -1743,19 +1499,6 @@ apis:
   slug: zendesk-ticket-metrics-api
 - baseURL: https://{subdomain}.zendesk.com
   baseurl_source: declared
-  description: The Ticket Skips API from Zendesk — 2 operation(s) for ticket skips.
-  name: Zendesk Ticket Skips API
-  phrasing_intents:
-  - id: RecordNewSkip
-    intent: Record a ticket skip
-    question: Can I record that I skipped a ticket?
-  - id: ListTicketSkips
-    intent: List a user's ticket skips
-    question: Which tickets has an agent skipped?
-  phrasing_ops: 2
-  slug: zendesk-ticket-skips-api
-- baseURL: https://{subdomain}.zendesk.com
-  baseurl_source: declared
   description: The Tickets API from Zendesk — 26 operation(s) for tickets.
   name: Zendesk Tickets API
   phrasing_intents:
@@ -1780,9 +1523,9 @@ apis:
   - id: ListTicketProblems
     intent: List problem tickets
     question: Which tickets are marked as problems in my help desk?
-  - id: ListResourceTags
-    intent: List a ticket's tags
-    question: What tags are currently on a particular ticket?
+  - id: listTickets
+    intent: List tickets with sorting and page size
+    question: Can I sort the ticket list and choose how many come back per page?
   phrasing_ops: 35
   slug: zendesk-tickets-api
 - baseURL: https://{subdomain}.zendesk.com
@@ -1942,12 +1685,12 @@ apis:
   - id: SearchUsers
     intent: Search users by query or external ID
     question: Can I search the agents and end users in my help desk with a search query?
-  - id: ListUsers
-    intent: List all users in the account
-    question: What is the recommended way to page through every user in my account?
-  - id: CreateUser
-    intent: Create a user
-    question: How do I add a new single user through the api/v2 users endpoint?
+  - id: listUsers
+    intent: List users filtered by role or permission set
+    question: Can I list only the admins, agents or end users in the account?
+  - id: createUser
+    intent: Create a user with name and email or phone
+    question: What is the minimum I must provide to create a user, a name plus email or phone?
   phrasing_ops: 30
   slug: zendesk-users-api
 - baseURL: https://{subdomain}.zendesk.com
@@ -2011,7 +1754,268 @@ apis:
   slug: zendesk-workspaces-api
 - baseURL: https://{subdomain}.zendesk.com
   baseurl_source: declared
-  description: The X Channel API from Zendesk — 4 operation(s) for x channel.
+  description: The Approval Requests API from Zendesk, for approval requests.
+  name: Zendesk Approval Requests API
+  phrasing_intents:
+  - id: ShowApprovalRequest
+    intent: Get an approval request
+    question: How do I view the details of an approval request assigned to me?
+  - id: UpdateDecisionApprovalRequest
+    intent: Approve or reject an approval request
+    question: How do I approve or reject an approval request as the approver?
+  - id: SearchApprovals
+    intent: Search approvals in a workflow instance
+    question: Which approval requests belong to one workflow instance?
+  phrasing_ops: 3
+  slug: zendesk-approval-requests-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The AssigneeFieldAssignableAgents API from Zendesk, for assigneefieldassignableagents.
+  name: Zendesk Assignee Field Assignable Agents API
+  phrasing_intents:
+  - id: ListAssigneeFieldAssignableGroupsAndAgentsSearch
+    intent: Search assignable groups and agents
+    question: Can I search assignable agents and groups by name?
+  - id: ListAssigneeFieldAssignableGroups
+    intent: List assignable groups
+    question: Which groups can tickets be assigned to?
+  - id: ListAssigneeFieldAssignableGroupAgents
+    intent: List assignable agents in a group
+    question: Which agents in a group can be assigned tickets?
+  phrasing_ops: 3
+  slug: zendesk-assigneefieldassignableagents-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The AssigneeFieldAssignableGroups API from Zendesk, for assigneefieldassignablegroups.
+  name: Zendesk Assignee Field Assignable Groups API
+  phrasing_intents:
+  - id: ListAssigneeFieldAssignableGroupsAndAgentsSearch
+    intent: Search assignable groups and agents by name
+    question: Which groups and agents can I assign a ticket to whose name matches what I typed?
+  phrasing_ops: 1
+  slug: zendesk-assigneefieldassignablegroups-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The Basics API from Zendesk, for basics.
+  name: Zendesk Basics API
+  phrasing_intents:
+  - id: OpenTicketInAgentBrowser
+    intent: Open a ticket in an agent's browser
+    question: Can a phone system pop a ticket open on an agent's screen?
+  - id: OpenUsersProfileInAgentBrowser
+    intent: Open a user profile in an agent's browser
+    question: Can I show a caller's profile to the agent answering the phone?
+  - id: CreateTicketOrVoicemailTicket
+    intent: Create a call or voicemail ticket
+    question: Can a telephony partner create a ticket from a call or voicemail?
+  phrasing_ops: 3
+  slug: zendesk-basics-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The Custom Object Records API from Zendesk, for custom object records.
+  name: Zendesk Custom Object Records API
+  phrasing_intents:
+  - id: AutocompleteCustomObjectRecordSearch
+    intent: Autocomplete custom object records by name
+    question: Can I get record suggestions for a lookup field as an agent types a name?
+  - id: CustomObjectRecordBulkJobs
+    intent: Run a bulk job on custom object records
+    question: Can I create, update or delete up to 100 custom object records in one background job?
+  - id: ListCustomObjectRecords
+    intent: List a custom object's records
+    question: Where can I see all the undeleted records stored for one of my custom objects?
+  - id: CreateCustomObjectRecord
+    intent: Create a custom object record
+    question: How do I add one new record to a custom object I defined?
+  - id: UpsertCustomObjectRecordByExternalIdOrName
+    intent: Upsert a custom object record by external ID or name
+    question: Can I update a custom object record if it exists for an external ID and create it otherwise?
+  - id: DeleteCustomObjectRecordByExternalIdOrName
+    intent: Delete a custom object record by external ID or name
+    question: Can I delete a custom object record using its external ID instead of the Zendesk ID?
+  - id: ShowCustomObjectRecord
+    intent: Show a custom object record
+    question: Can I fetch a single custom object record by its record ID?
+  - id: UpdateCustomObjectRecord
+    intent: Update a custom object record
+    question: Can I change the field values of an existing custom object record by its ID?
+  phrasing_ops: 13
+  slug: zendesk-custom-object-records-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The Custom Ticket Statuses API from Zendesk, for custom ticket statuses.
+  name: Zendesk Custom Ticket Statuses API
+  phrasing_intents:
+  - id: BulkUpdateDefaultCustomStatus
+    intent: Set default custom statuses in bulk
+    question: Can I change which custom status is the default for several categories at once?
+  - id: ListCustomStatuses
+    intent: List custom ticket statuses
+    question: What custom ticket statuses does my account have?
+  - id: CreateCustomStatus
+    intent: Create a custom ticket status
+    question: Can I add a status like Waiting on Vendor to tickets?
+  - id: ShowCustomStatus
+    intent: Get a custom ticket status
+    question: Where can I see the details of one custom status?
+  - id: UpdateCustomStatus
+    intent: Update a custom ticket status
+    question: Can I rename a custom ticket status?
+  - id: CreateTicketFormStatusesForCustomStatus
+    intent: Link a custom status to ticket forms
+    question: Can I make a custom status available on specific ticket forms?
+  phrasing_ops: 6
+  slug: zendesk-custom-ticket-statuses-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The Incremental Export API from Zendesk, for incremental export.
+  name: Zendesk Incremental Export API
+  phrasing_intents:
+  - id: IncrementalSampleExport
+    intent: Sample an incremental export
+    question: Can I test the incremental export format before running a full export?
+  - id: IncrementalOrganizationExport
+    intent: Export organizations changed since a time
+    question: Can I pull every organization that changed since my last sync?
+  - id: IncrementalTicketEvents
+    intent: Export a stream of ticket events
+    question: Can I get a stream of field changes made to tickets?
+  - id: IncrementalTicketExportTime
+    intent: Export changed tickets by start time
+    question: Can I export tickets changed since a timestamp using time-based paging?
+  - id: IncrementalTicketExportCursor
+    intent: Export changed tickets with a cursor
+    question: Is there a cursor-based way to export tickets changed since a time?
+  - id: IncrementalUserExportTime
+    intent: Export changed users by start time
+    question: Can I export users updated since a timestamp with time-based paging?
+  - id: IncrementalUserExportCursor
+    intent: Export changed users with a cursor
+    question: Is there a cursor-based export for users that changed?
+  phrasing_ops: 7
+  slug: zendesk-incremental-export-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The Incremental Skill Based Routing API from Zendesk, for incremental skill based routing.
+  name: Zendesk Incremental Skill Based Routing API
+  phrasing_intents:
+  - id: IncrementalSkilBasedRoutingAttributeValuesExport
+    intent: Export changes to routing skill values
+    question: How do I sync every change made to routing skills into our data warehouse?
+  - id: IncrementalSkilBasedRoutingAttributesExport
+    intent: Export changes to routing attributes
+    question: Is there an incremental feed of changes to routing attribute categories?
+  - id: IncrementalSkilBasedRoutingInstanceValuesExport
+    intent: Export skill assignment changes on agents and tickets
+    question: How do I get a history of skills being added to or removed from agents and tickets?
+  phrasing_ops: 3
+  slug: zendesk-incremental-skill-based-routing-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The Object Triggers API from Zendesk, for object triggers.
+  name: Zendesk Object Triggers API
+  phrasing_intents:
+  - id: ListObjectTriggers
+    intent: List a custom object's triggers
+    question: Which triggers are set up on one of my custom objects?
+  - id: CreateObjectTrigger
+    intent: Create an object trigger
+    question: How do I add a trigger that fires on changes to custom object records?
+  - id: GetObjectTrigger
+    intent: Show an object trigger
+    question: Can I view the conditions and actions of one specific object trigger?
+  - id: UpdateObjectTrigger
+    intent: Update an object trigger
+    question: Why did updating one condition clear the rest of my object trigger's actions?
+  - id: DeleteObjectTrigger
+    intent: Delete an object trigger
+    question: Can I remove a single trigger from a custom object?
+  - id: ListActiveObjectTriggers
+    intent: List active object triggers
+    question: Which triggers on my custom object are currently active?
+  - id: ListObjectTriggersDefinitions
+    intent: List object trigger condition and action definitions
+    question: What conditions and actions are available when building a trigger for a custom object?
+  - id: DeleteManyObjectTriggers
+    intent: Bulk delete object triggers
+    question: Can I delete several custom object triggers in one request?
+  phrasing_ops: 10
+  slug: zendesk-object-triggers-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The Skill Based Routing API from Zendesk, for skill based routing.
+  name: Zendesk Skill Based Routing API
+  phrasing_intents:
+  - id: ListAGentAttributeValues
+    intent: List an agent's routing skills
+    question: Which skills are assigned to a particular agent for routing?
+  - id: SetAgentAttributeValues
+    intent: Set or replace an agent's routing skills
+    question: Does setting skills on an agent replace the ones they already have?
+  - id: ListManyAgentsAttributeValues
+    intent: Get skills for up to 100 agents
+    question: Can I pull the routing skills for a whole team of agents in one call?
+  - id: BulkSetAgentAttributeValuesJob
+    intent: Bulk add, replace or remove agent skills
+    question: How do I add a skill to 100 agents at once?
+  - id: ListAccountAttributes
+    intent: List routing attributes on the account
+    question: What routing attributes, like Language or Product, are defined on our account?
+  - id: CreateAttribute
+    intent: Create a routing attribute
+    question: How do I add a new skill category such as Language for routing?
+  - id: ShowAttribute
+    intent: Get a routing attribute
+    question: How do I see the details of one routing attribute?
+  - id: UpdateAttribute
+    intent: Rename a routing attribute
+    question: Can I rename an existing routing attribute?
+  phrasing_ops: 18
+  slug: zendesk-skill-based-routing-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The Ticket Comments API from Zendesk, for ticket comments.
+  name: Zendesk Ticket Comments API
+  phrasing_intents:
+  - id: RedactChatCommentAttachment
+    intent: Redact attachments from a chat ticket
+    question: Can I permanently remove a file shared in a chat ticket?
+  - id: RedactChatComment
+    intent: Redact text from a chat ticket comment
+    question: Can I scrub a credit card number someone typed into a chat?
+  - id: RedactTicketCommentInAgentWorkspace
+    intent: Redact content from a ticket comment
+    question: Can I remove sensitive text or attachments from a comment in the Agent Workspace?
+  - id: ListTicketComments
+    intent: List a ticket's comments
+    question: How do I read all the comments on a ticket?
+  - id: MakeTicketCommentPrivate
+    intent: Make a ticket comment private
+    question: Can I hide a public reply so the requester can't see it?
+  - id: RedactStringInComment
+    intent: Redact a string from a ticket comment
+    question: Can I remove a specific string like a social security number from a comment?
+  - id: CountTicketComments
+    intent: Count a ticket's comments
+    question: How many comments does a ticket have?
+  phrasing_ops: 7
+  slug: zendesk-ticket-comments-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The Ticket Skips API from Zendesk, for ticket skips.
+  name: Zendesk Ticket Skips API
+  phrasing_intents:
+  - id: RecordNewSkip
+    intent: Record a ticket skip
+    question: Can I record that I skipped a ticket?
+  - id: ListTicketSkips
+    intent: List a user's ticket skips
+    question: Which tickets has an agent skipped?
+  phrasing_ops: 2
+  slug: zendesk-ticket-skips-api
+- baseURL: https://{subdomain}.zendesk.com
+  baseurl_source: declared
+  description: The X Channel API from Zendesk, for x channel.
   name: Zendesk X Channel API
   phrasing_intents:
   - id: ListMonitoredTwitterHandles
@@ -2086,7 +2090,7 @@ arazzos:
 - description: Find a user by email and update them if found, otherwise create a new user.
   name: Zendesk Upsert User by Email
   slug: zendesk-upsert-user-by-email-workflow
-artifact_total: 404
+artifact_total: 447
 asyncapis:
 - description: Zendesk Webhooks allow you to receive real-time HTTP notifications when events occur in your Zendesk account. Webhooks are the modern replacement for legacy targets and support event types for tickets
   name: Zendesk Webhooks
@@ -2561,6 +2565,90 @@ collections:
   name: Zendesk Account Account Settings X Channel API
   slug: open-zendesk-x-channel-api
 common:
+- group: design
+  href: https://artifacts.apis.io/zendesk/rules/zendesk-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zendesk-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zendesk/rules/zendesk-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zendesk-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zendesk/rules/zendesk-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zendesk-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zendesk/rules/zendesk-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zendesk-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zendesk/json-ld/zendesk-support-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/zendesk-support-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/zendesk/vocabulary/zendesk-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zendesk-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/zendesk/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/zendesk/asyncapi/zendesk-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/zendesk-webhooks-asyncapi.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.zendesk.com/trust-center/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.zendesk.com/api-reference/introduction/api_changes/
+- group: design
+  href: https://artifacts.apis.io/zendesk/errors/zendesk-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zendesk-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/zendesk/hosts/zendesk-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zendesk-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/zendesk/integrations/zendesk-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/zendesk-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/zendesk/vendors/zendesk-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zendesk-vendors.yml
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.zendesk.com/marketplace/themes/471/console/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.zendesk.com/newsroom/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.zendesk.com/api-reference/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.zendesk.com/
 - group: commercial
   href: https://artifacts.apis.io/zendesk/finops/zendesk-finops.yml
   title: ''
@@ -2591,7 +2679,7 @@ common:
   url: https://www.zendesk.com/
 - group: other
   href: https://artifacts.apis.io/zendesk/capabilities/zendesk-capability-edges.yml
-  title: ''
+  title: Zendesk Business Capability Map
   type: CapabilityMap
   url: capabilities/zendesk-capability-edges.yml
 - group: agent
@@ -2624,11 +2712,6 @@ common:
   title: ''
   type: TrustCenter
   url: security/zendesk-trust-center.yml
-- group: build
-  href: https://artifacts.apis.io/zendesk/packages/zendesk-packages.yml
-  title: ''
-  type: Packages
-  url: packages/zendesk-packages.yml
 - group: agent
   href: https://artifacts.apis.io/zendesk/well-known/zendesk-well-known.yml
   title: ''
@@ -2646,7 +2729,7 @@ common:
   url: llms/zendesk-llms.txt
 - group: other
   href: https://artifacts.apis.io/zendesk/overlays/zendesk-support-overlay.yaml
-  title: ''
+  title: Zendesk Support API enhancements
   type: Overlay
   url: overlays/zendesk-support-overlay.yaml
 - group: design
@@ -2695,97 +2778,97 @@ common:
   url: https://www.postman.com/kinlaneapi/zendesk/overview
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-add-comment-to-ticket-workflow.yml
-  title: ''
+  title: Zendesk Add Comment to Ticket
   type: Arazzo
   url: arazzo/zendesk-add-comment-to-ticket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-apply-macro-to-ticket-workflow.yml
-  title: ''
+  title: Zendesk Apply Macro to Ticket
   type: Arazzo
   url: arazzo/zendesk-apply-macro-to-ticket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-assign-organization-ticket-workflow.yml
-  title: ''
+  title: Zendesk Assign Organization to Ticket
   type: Arazzo
   url: arazzo/zendesk-assign-organization-ticket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-create-custom-ticket-field-workflow.yml
-  title: ''
+  title: Zendesk Create and Verify Custom Ticket Field
   type: Arazzo
   url: arazzo/zendesk-create-custom-ticket-field-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-create-macro-and-preview-workflow.yml
-  title: ''
+  title: Zendesk Create Macro and Preview on Ticket
   type: Arazzo
   url: arazzo/zendesk-create-macro-and-preview-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-create-organization-and-user-workflow.yml
-  title: ''
+  title: Zendesk Create Organization and User
   type: Arazzo
   url: arazzo/zendesk-create-organization-and-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-create-ticket-assign-group-workflow.yml
-  title: ''
+  title: Zendesk Create Ticket and Assign Group
   type: Arazzo
   url: arazzo/zendesk-create-ticket-assign-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-create-user-and-ticket-workflow.yml
-  title: ''
+  title: Zendesk Create User and Open Ticket
   type: Arazzo
   url: arazzo/zendesk-create-user-and-ticket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-escalate-ticket-workflow.yml
-  title: ''
+  title: Zendesk Escalate Ticket
   type: Arazzo
   url: arazzo/zendesk-escalate-ticket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-find-macro-and-apply-workflow.yml
-  title: ''
+  title: Zendesk Find Macro and Apply to Ticket
   type: Arazzo
   url: arazzo/zendesk-find-macro-and-apply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-find-user-and-open-ticket-workflow.yml
-  title: ''
+  title: Zendesk Find User and Open Ticket
   type: Arazzo
   url: arazzo/zendesk-find-user-and-open-ticket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-merge-duplicate-organizations-workflow.yml
-  title: ''
+  title: Zendesk Merge Duplicate Organizations
   type: Arazzo
   url: arazzo/zendesk-merge-duplicate-organizations-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-onboard-customer-workflow.yml
-  title: ''
+  title: Zendesk Onboard New Customer
   type: Arazzo
   url: arazzo/zendesk-onboard-customer-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-reassign-ticket-to-agent-workflow.yml
-  title: ''
+  title: Zendesk Reassign Ticket to Agent
   type: Arazzo
   url: arazzo/zendesk-reassign-ticket-to-agent-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-solve-ticket-from-search-workflow.yml
-  title: ''
+  title: Zendesk Solve Ticket from Search
   type: Arazzo
   url: arazzo/zendesk-solve-ticket-from-search-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-tag-and-prioritize-ticket-workflow.yml
-  title: ''
+  title: Zendesk Tag and Prioritize New Ticket
   type: Arazzo
   url: arazzo/zendesk-tag-and-prioritize-ticket-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-triage-tickets-from-view-workflow.yml
-  title: ''
+  title: Zendesk Triage Tickets from a View
   type: Arazzo
   url: arazzo/zendesk-triage-tickets-from-view-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-upsert-organization-by-name-workflow.yml
-  title: ''
+  title: Zendesk Upsert Organization by Name
   type: Arazzo
   url: arazzo/zendesk-upsert-organization-by-name-workflow.yml
 - group: design
   href: https://artifacts.apis.io/zendesk/arazzo/zendesk-upsert-user-by-email-workflow.yml
-  title: ''
+  title: Zendesk Upsert User by Email
   type: Arazzo
   url: arazzo/zendesk-upsert-user-by-email-workflow.yml
 - group: company
@@ -2793,95 +2876,95 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/zendesk
 - group: commercial
-  title: ''
+  title: Privacy Notice
   type: PrivacyPolicy
   url: https://www.zendesk.com/company/agreements-and-terms/privacy-notice/
 - group: operate
-  title: ''
+  title: Zendesk Status
   type: StatusPage
   url: https://status.zendesk.com/
 - group: commercial
-  title: ''
+  title: Zendesk Customer Agreement
   type: TermsOfService
   url: https://www.zendesk.com/company/agreements-and-terms/zendesk-customer-agreement/
 - group: company
-  title: ''
+  title: Help Center Closed
   type: Blog
   url: https://www.zendesk.com/help-center-closed/
 - group: other
-  title: ''
+  title: Zendesk Marketplace - Find Apps, Integrations & Partners
   type: Marketplace
   url: https://www.zendesk.com/marketplace/
 - group: commercial
-  title: ''
+  title: Zendesk Pricing | Plans starting from just $55/month
   type: Pricing
   url: https://www.zendesk.com/pricing/featured/?variant=518&targetRedirect=true
 - group: start
-  title: ''
+  title: Register
   type: Signup
   url: https://www.zendesk.com/register/
 - group: auth
-  title: ''
+  title: Security, Privacy and Legal | Zendesk Trust Center
   type: Security
   url: https://www.zendesk.com/trust-center/
 - group: company
-  title: ''
+  title: Customer experience, support and sales blog | Zendesk
   type: Blog
   url: https://www.zendesk.com/blog/
 - group: learn
-  title: ''
+  title: Zendesk Training
   type: Training
   url: https://training.zendesk.com/
 - group: company
-  title: ''
+  title: Partner with Zendesk | Sell, deploy, and build custom solutions
   type: Partners
   url: https://www.zendesk.com/partner/
 - group: docs
-  title: ''
+  title: 'Zendesk: The Complete Customer Service Solution'
   type: Documentation
   url: https://www.zendesk.com/
 - group: operate
-  title: ''
+  title: Topics  Zendesk help
   type: Support
   url: https://support.zendesk.com/hc/en-us/community/topics
 - group: docs
-  title: ''
+  title: Webhooks | Zendesk Developer Docs
   type: Documentation
   url: https://developer.zendesk.com/documentation/webhooks/
 - group: start
-  title: ''
+  title: Documentation Home | Zendesk Developer Docs
   type: Portal
   url: https://developer.zendesk.com/documentation
 - group: docs
-  title: ''
+  title: API Reference Home | Zendesk Developer Docs
   type: Documentation
   url: https://developer.zendesk.com/api-reference/
 - group: start
-  title: ''
+  title: Login | Zendesk
   type: Login
   url: https://www.zendesk.com/login/
 - group: operate
-  title: ''
+  title: Changelog | Zendesk Developer Docs
   type: ChangeLog
   url: https://developer.zendesk.com/api-reference/changelog/changelog/
 - group: operate
-  title: ''
+  title: Rate Limits | Zendesk Developer Docs
   type: RateLimits
   url: https://developer.zendesk.com/api-reference/introduction/rate-limits/
 - group: auth
-  title: ''
+  title: Security and Authentication | Zendesk Developer Docs
   type: Authentication
   url: https://developer.zendesk.com/api-reference/introduction/security-and-auth/
 - group: operate
-  title: ''
+  title: Zendesk Support | Help Center
   type: Support
   url: https://support.zendesk.com/hc/en-us
 - group: start
-  title: ''
+  title: Zendesk API Resources | Getting Started
   type: GettingStarted
   url: https://developer.zendesk.com/documentation/api-basics/getting-started/zendesk-api-resources/
 - group: docs
-  title: ''
+  title: Zendesk Public API Workspace | Postman
   type: Documentation
   url: https://www.postman.com/zendesk-redback/zendesk-public-api/overview
 - group: build
@@ -2889,11 +2972,11 @@ common:
   type: GitHubOrganization
   url: https://github.com/zendesk
 - group: build
-  title: ''
+  title: Zendesk CLI
   type: CLI
   url: https://github.com/zendesk/zcli
 - group: build
-  title: ''
+  title: Sunshine Conversations OpenAPI Spec
   type: GitHubRepository
   url: https://github.com/zendesk/sunshine-conversations-api-spec
 - group: commercial
@@ -2921,6 +3004,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zendesk-data-license.yml
+coverage:
+  checked: '2026-12-12'
+  detail: Developer documentation site returns JavaScript-rendered HTML with no machine-readable spec.
+  evidence:
+  - status: 200
+    url: https://developer.zendesk.com/api-reference/
+  reason: js-rendered-docs
+  state: unreadable
 created: 2025-01-08 00:00:00+00:00
 description: Zendesk provides customer service and engagement software that helps businesses manage support tickets, automate workflows, and offer multi-channel supportincluding email, chat, social media, and phonethrough a unified platform.
 examples:
@@ -3008,6 +3099,81 @@ integrations:
 - description: Ecosystem of over 1,000 pre-built apps and integrations available through the Zendesk Marketplace.
   name: Zendesk Marketplace
 json_schemas:
+- name: ApprovalRequestObject
+  property_count: 1
+  slug: zendesk-approval-request-response
+- name: ApprovalRequestsSearchResponse
+  property_count: 5
+  slug: zendesk-approval-requests-search-response
+- name: AssigneeFieldAssignableGroupAgentsResponse
+  property_count: 4
+  slug: zendesk-assignee-field-assignable-group-agents-response
+- name: AssigneeFieldAssignableGroupsAndAgentsSearchResponse
+  property_count: 3
+  slug: zendesk-assignee-field-assignable-groups-and-agents-search-response
+- name: AssigneeFieldAssignableGroupsResponse
+  property_count: 4
+  slug: zendesk-assignee-field-assignable-groups-response
+- name: BulkUpdateDefaultCustomStatusResponse
+  property_count: 0
+  slug: zendesk-bulk-update-default-custom-status-response
+- name: CursorBasedExportIncrementalTicketsResponse
+  property_count: 6
+  slug: zendesk-cursor-based-export-incremental-tickets-response
+- name: CursorBasedExportIncrementalUsersResponse
+  property_count: 6
+  slug: zendesk-cursor-based-export-incremental-users-response
+- name: CustomObjectLimitsResponse
+  property_count: 2
+  slug: zendesk-custom-object-limits-response
+- name: CustomObjectRecordResponse
+  property_count: 1
+  slug: zendesk-custom-object-record-response
+- name: CustomObjectRecordsResponse
+  property_count: 4
+  slug: zendesk-custom-object-records-response
+- name: CustomStatusResponse
+  property_count: 1
+  slug: zendesk-custom-status-response
+- name: CustomStatusesResponse
+  property_count: 1
+  slug: zendesk-custom-statuses-response
+- name: ExportIncrementalOrganizationsResponse
+  property_count: 5
+  slug: zendesk-export-incremental-organizations-response
+- name: ExportIncrementalTicketEventsResponse
+  property_count: 5
+  slug: zendesk-export-incremental-ticket-events-response
+- name: Incremental Skill-based Routing
+  property_count: 6
+  slug: zendesk-incremental-skill-based-routing
+- name: ManySkillBasedRoutingAttributeValuesResponse
+  property_count: 4
+  slug: zendesk-many-skill-based-routing-attribute-values-response
+- name: ObjectTriggerDefinitionResponse
+  property_count: 1
+  slug: zendesk-object-trigger-definition-response
+- name: ObjectTriggerResponse
+  property_count: 1
+  slug: zendesk-object-trigger-response
+- name: ObjectTriggersResponse
+  property_count: 4
+  slug: zendesk-object-triggers-response
+- name: SkillBasedRoutingAttributeDefinitions
+  property_count: 1
+  slug: zendesk-skill-based-routing-attribute-definitions
+- name: SkillBasedRoutingAttributeResponse
+  property_count: 1
+  slug: zendesk-skill-based-routing-attribute-response
+- name: SkillBasedRoutingAttributeValueResponse
+  property_count: 1
+  slug: zendesk-skill-based-routing-attribute-value-response
+- name: SkillBasedRoutingAttributeValuesResponse
+  property_count: 1
+  slug: zendesk-skill-based-routing-attribute-values-response
+- name: SkillBasedRoutingAttributesResponse
+  property_count: 4
+  slug: zendesk-skill-based-routing-attributes-response
 - name: Attachment
   property_count: 6
   slug: zendesk-support-attachment
@@ -3050,9 +3216,45 @@ json_schemas:
 - name: Via
   property_count: 2
   slug: zendesk-support-via
+- name: TicketChatCommentRedactionResponse
+  property_count: 1
+  slug: zendesk-ticket-chat-comment-redaction-response
+- name: TicketCommentResponse
+  property_count: 1
+  slug: zendesk-ticket-comment-response
+- name: TicketCommentsCountResponse
+  property_count: 1
+  slug: zendesk-ticket-comments-count-response
+- name: TicketCommentsResponse
+  property_count: 1
+  slug: zendesk-ticket-comments-response
+- name: TicketFormStatusesResponse
+  property_count: 1
+  slug: zendesk-ticket-form-statuses-response
+- name: TicketResponse
+  property_count: 1
+  slug: zendesk-ticket-response
 - name: Zendesk Ticket
   property_count: 37
   slug: zendesk-ticket
+- name: TicketSkipsResponse
+  property_count: 1
+  slug: zendesk-ticket-skips-response
+- name: TimeBasedExportIncrementalTicketsResponse
+  property_count: 5
+  slug: zendesk-time-based-export-incremental-tickets-response
+- name: TimeBasedExportIncrementalUsersResponse
+  property_count: 5
+  slug: zendesk-time-based-export-incremental-users-response
+- name: TwitterChannelResponse
+  property_count: 1
+  slug: zendesk-twitter-channel-response
+- name: TwitterChannelTwicketStatusResponse
+  property_count: 1
+  slug: zendesk-twitter-channel-twicket-status-response
+- name: TwitterChannelsResponse
+  property_count: 1
+  slug: zendesk-twitter-channels-response
 - name: Zendesk User
   property_count: 36
   slug: zendesk-user
@@ -3116,10 +3318,10 @@ network: true
 overview: 'Zendesk publishes 76 API contracts, indexed on the [APIs.io](https://apis.io/) network as 150 APIs, including Webhooks API, Account Settings API, Activity Stream API, and 147 more. Tagged areas include Chat, CRM, Help Center, Sell, and Support.
 
 
-  The Zendesk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Zendesk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Zendesk''s developer surface includes pricing, authentication, changelog, CLI, engineering blog, signup flow, training material, and 71 more developer resources.'
+  Zendesk''s developer surface includes sandbox, API reference, documentation, pricing, authentication, changelog, CLI, and 88 more developer resources.'
 plans:
 - name: Zendesk Plans Pricing
   plan_count: 7
@@ -3127,7 +3329,7 @@ plans:
 - name: Zendesk Price Estimates
   plan_count: 0
   slug: zendesk-price-estimates
-random_paper: 0
+random_paper: 36
 rate_limits:
 - limit_count: 22
   name: Zendesk Rate Limits
@@ -3157,6 +3359,18 @@ rules:
     warn: 4
   slug: zendesk-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: Zendesk API Rules
+  rule_count: 50
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 1
+    warn: 13
+  slug: zendesk-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -3170,71 +3384,72 @@ rules:
   slug: zendesk-spectral-rules
 scopes:
 - name: Zendesk Scopes
-  scope_count: 0
+  scope_count: 3
   slug: zendesk-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 3 scopes
 score:
   band: exemplar
-  composite: 73.8
+  composite: 77.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.45
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 44.8
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
-    base: 63.89
+    base: 70.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.79
+    uncapped: 77.22
   coverage:
-    artifact_dirs: 49
-    catalog_earned: 76.5
+    artifact_dirs: 56
+    catalog_earned: 71.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 38.5
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 3.4
   facets:
-    access_clarity: 91.5
-    contract_governance: 18.2
-    contract_quality: 57.6
-    developer_ergonomics: 59.3
-    discoverability: 78.6
-    operational_transparency: 71.4
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 57.4
+    developer_ergonomics: 75.0
+    discoverability: 62.5
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.6
+  previous_composite: 73.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 3.8
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 80
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 44.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/zendesk/zendesk-2026-06-20T165936.png
 security:
 - kind: authentication
@@ -3253,6 +3468,18 @@ security:
   name: Zendesk Trust Center
   slug: zendesk-trust-center
   summary_line: SOC 2 Type II, ISO 27001, ISO 27018, ISO 27701, ISO 42001, Cyber Essentials Plus, FedRAMP (LI-SaaS), HIPAA (via BAA, add-on), PCI DSS, GDPR, CCPA/CPRA
+skill_count: 5
+skills:
+- name: zendesk-create-and-retrieve-organization
+  slug: zendesk-create-and-retrieve-organization
+- name: zendesk-create-and-show-user
+  slug: zendesk-create-and-show-user
+- name: zendesk-create-custom-object
+  slug: zendesk-create-custom-object
+- name: zendesk-create-ticket-with-tags
+  slug: zendesk-create-ticket-with-tags
+- name: zendesk-manage-requests
+  slug: zendesk-manage-requests
 slug: zendesk
 tags:
 - Chat

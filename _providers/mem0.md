@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -206,7 +210,7 @@ common:
   url: finops/mem0-finops.yml
 - group: other
   href: https://artifacts.apis.io/mem0/capabilities/mem0-capability-edges.yml
-  title: ''
+  title: Mem0 Business Capability Map
   type: CapabilityMap
   url: capabilities/mem0-capability-edges.yml
 - group: operate
@@ -226,7 +230,7 @@ common:
   type: ContributionGuide
   url: https://github.com/mem0ai/mem0/blob/main/CONTRIBUTING.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/mem0ai/mem0/blob/main/LICENSE
 - group: agent
@@ -314,7 +318,7 @@ common:
   type: DataLicense
   url: data-license/mem0-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/mem0ai/openmemory
 created: '2026-05-23'
@@ -348,7 +352,7 @@ plans:
 - name: Mem0 Plans Pricing
   plan_count: 2
   slug: mem0-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Mem0 Rate Limits
@@ -372,10 +376,10 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.46
+      contribution: 0.48
       facet: regulatory
       mean: 15.1
-      score: 18.2
+      score: 18.3
       weight: 0.15
     - against: base
       contribution: 4.68
@@ -390,7 +394,7 @@ score:
       weight: 0.1
     base: 53.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.63
+    uncapped: 57.65
   coverage:
     artifact_dirs: 28
     catalog_earned: 51.5
@@ -398,7 +402,7 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
     access_clarity: 68.1
     contract_governance: 13.6
@@ -415,7 +419,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 56.2
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     contracts:
@@ -429,9 +433,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

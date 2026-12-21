@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.2
-  scored_at: '2026-12-12'
+  score: 61.2
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 8
@@ -251,6 +255,17 @@ apis:
   baseurl_source: declared
   description: Manage email suppression lists
   name: honkio-ca Email Suppressions API
+  phrasing_intents:
+  - id: postV1EmailSuppressions
+    intent: Suppress an email address
+    question: How do I stop sending emails to a customer who unsubscribed?
+  - id: getV1EmailSuppressions
+    intent: List email addresses on suppression list
+    question: Which email addresses are on the suppression list?
+  - id: deleteV1EmailSuppressionsByAddress
+    intent: Remove an email address from the suppression list
+    question: How do I allow sending emails to an address again?
+  phrasing_ops: 3
   slug: honkio-ca-email-suppressions-api
 - baseURL: https://api.honkio.ca
   baseurl_source: declared
@@ -473,7 +488,7 @@ artifact_total: 46
 common:
 - group: other
   href: https://artifacts.apis.io/honkio-ca/capabilities/honkio-ca-capability-edges.yml
-  title: ''
+  title: honkio-ca Business Capability Map
   type: CapabilityMap
   url: capabilities/honkio-ca-capability-edges.yml
 - group: agent
@@ -724,7 +739,7 @@ plans:
 - name: honkio-ca Plans Pricing
   plan_count: 1
   slug: honkio-ca-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: honkio-ca Rate Limits
@@ -744,14 +759,14 @@ rules:
   slug: honkio-ca-rules
 score:
   band: strong
-  composite: 56.0
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.69
+      contribution: -0.38
       facet: regulatory
       mean: 20.4
-      score: 15.8
+      score: 17.9
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -761,7 +776,7 @@ score:
       weight: 0.1
     base: 56.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.0
+    uncapped: 56.32
   coverage:
     artifact_dirs: 39
     catalog_earned: 78.8
@@ -769,7 +784,7 @@ score:
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.3
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
@@ -790,7 +805,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.2
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -805,9 +820,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 15.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

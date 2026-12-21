@@ -20,7 +20,7 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     cli: quarter
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-12-12'
+  score: 21.9
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 4
 common:
@@ -196,27 +200,27 @@ plans:
 - name: Sharetribe Plans Pricing
   plan_count: 2
   slug: sharetribe-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Sharetribe Rate Limits
   slug: sharetribe-rate-limits
 score:
   band: thin
-  composite: 36.0
+  composite: 36.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.21
+      contribution: 0.01
       facet: regulatory
       mean: 15.1
-      score: 13.7
+      score: 15.2
       weight: 0.15
     base: 36.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.95
+    uncapped: 36.18
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 43.0
     catalog_earned_first_party: 16.0
     catalog_gap: 72.0
@@ -236,7 +240,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.8
+  previous_composite: 36.0
   provenance:
     mcp: first-party
   regulatory:
@@ -244,9 +248,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -12,6 +12,6 @@ layout: provider
 name: doctors
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 6
 slug: doctors
 ---

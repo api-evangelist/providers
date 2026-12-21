@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 47.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -118,7 +122,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/suncorp-bank/capabilities/suncorp-bank-capability-edges.yml
-  title: ''
+  title: Suncorp Bank Business Capability Map
   type: CapabilityMap
   url: capabilities/suncorp-bank-capability-edges.yml
 - group: agent
@@ -250,7 +254,7 @@ overview: 'Suncorp Bank publishes 1 API contract, indexed on the [APIs.io](https
 
 
   Suncorp Bank''s developer surface includes authentication, documentation, support, and 23 more developer resources.'
-random_paper: 3
+random_paper: 35
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -271,18 +275,18 @@ scopes:
   summary_line: 10 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 46.5
+  composite: 45.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.14
+      contribution: 2.34
       facet: regulatory
       mean: 20.4
-      score: 41.3
+      score: 36.0
       weight: 0.15
     base: 43.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.55
+    uncapped: 45.75
   coverage:
     artifact_dirs: 26
     catalog_earned: 41.5
@@ -290,7 +294,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.7
   facets:
     access_clarity: 41.3
     contract_governance: 31.8
@@ -305,7 +309,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 46.7
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -320,14 +324,14 @@ score:
     applies: true
     jurisdictions:
     - jurisdiction: AU
-      standard: cdr-consumer-data-standards
+      standard: consumer-data-standards
     jurisdictions_satisfied: 1
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 41.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

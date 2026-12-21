@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -246,12 +250,12 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/capabilities/dun-and-bradstreet-capability-edges.yml
-  title: ''
+  title: Dun & Bradstreet Business Capability Map
   type: CapabilityMap
   url: capabilities/dun-and-bradstreet-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/mcp/dun-and-bradstreet-mcp.yml
-  title: ''
+  title: D&B Risk Analytics + Commercial Graph MCP servers
   type: MCPServer
   url: mcp/dun-and-bradstreet-mcp.yml
 - group: build
@@ -305,7 +309,7 @@ common:
   url: changelog/dun-and-bradstreet-changelog.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/asyncapi/dun-and-bradstreet-status-webhooks.yml
-  title: ''
+  title: D&B Operational Status webhooks
   type: Webhooks
   url: asyncapi/dun-and-bradstreet-status-webhooks.yml
 - group: design
@@ -333,67 +337,67 @@ common:
   url: packages/dun-and-bradstreet-packages.yml
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/skills/_index.yml
-  title: ''
+  title: D&B Direct+ Agent Skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-resolve-and-enrich-company.md
-  title: ''
+  title: Resolve a company to a D-U-N-S Number and enrich it
   type: AgentSkill
   url: skills/dun-and-bradstreet-resolve-and-enrich-company.md
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-monitor-a-portfolio.md
-  title: ''
+  title: Monitor a portfolio of companies for change
   type: AgentSkill
   url: skills/dun-and-bradstreet-monitor-a-portfolio.md
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-batch-match-and-enrich.md
-  title: ''
+  title: Batch match and enrich a file of companies
   type: AgentSkill
   url: skills/dun-and-bradstreet-batch-match-and-enrich.md
 - group: agent
   href: https://artifacts.apis.io/dun-and-bradstreet/skills/dun-and-bradstreet-search-and-audit.md
-  title: ''
+  title: Search for companies and contacts, and replay a past response
   type: AgentSkill
   url: skills/dun-and-bradstreet-search-and-audit.md
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-authentication-api-overlay.yaml
-  title: ''
+  title: D&B Authentication Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-authentication-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-data-file-api-overlay.yaml
-  title: ''
+  title: D&B Data File Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-data-file-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-enrich-api-overlay.yaml
-  title: ''
+  title: D&B Enrich Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-enrich-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-identity-resolution-api-overlay.yaml
-  title: ''
+  title: D&B Identity Resolution Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-identity-resolution-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-monitoring-api-overlay.yaml
-  title: ''
+  title: D&B Monitoring Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-monitoring-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-multi-process-api-overlay.yaml
-  title: ''
+  title: D&B Multi Process Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-multi-process-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-research-api-overlay.yaml
-  title: ''
+  title: D&B Research Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-research-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/dun-and-bradstreet/overlays/dun-and-bradstreet-search-api-overlay.yaml
-  title: ''
+  title: D&B Search Api Overlay
   type: Overlay
   url: overlays/dun-and-bradstreet-search-api-overlay.yaml
 - group: auth
@@ -422,52 +426,52 @@ common:
   url: https://www.postman.com/kinlaneapi/dun-bradstreet/overview
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-authenticate-and-match-company-workflow.yml
-  title: ''
+  title: D&B Authenticate And Match Company
   type: Arazzo
   url: arazzo/dun-and-bradstreet-authenticate-and-match-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-batch-match-enrich-file-workflow.yml
-  title: ''
+  title: D&B Batch Match And Enrich File
   type: Arazzo
   url: arazzo/dun-and-bradstreet-batch-match-enrich-file-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-cleanse-match-and-enrich-workflow.yml
-  title: ''
+  title: D&B Cleanse Match And Enrich
   type: Arazzo
   url: arazzo/dun-and-bradstreet-cleanse-match-and-enrich-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-contact-search-and-enrich-workflow.yml
-  title: ''
+  title: D&B Contact Search And Enrich
   type: Arazzo
   url: arazzo/dun-and-bradstreet-contact-search-and-enrich-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-criteria-search-and-get-company-workflow.yml
-  title: ''
+  title: D&B Criteria Search And Get Company
   type: Arazzo
   url: arazzo/dun-and-bradstreet-criteria-search-and-get-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-manage-portfolio-membership-workflow.yml
-  title: ''
+  title: D&B Manage Portfolio Membership
   type: Arazzo
   url: arazzo/dun-and-bradstreet-manage-portfolio-membership-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-match-and-audit-history-workflow.yml
-  title: ''
+  title: D&B Match And Audit History
   type: Arazzo
   url: arazzo/dun-and-bradstreet-match-and-audit-history-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-match-and-monitor-company-workflow.yml
-  title: ''
+  title: D&B Match And Monitor Company
   type: Arazzo
   url: arazzo/dun-and-bradstreet-match-and-monitor-company-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-match-plus-enrich-workflow.yml
-  title: ''
+  title: D&B Match Plus Enrich
   type: Arazzo
   url: arazzo/dun-and-bradstreet-match-plus-enrich-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dun-and-bradstreet/arazzo/dun-and-bradstreet-register-and-pull-notifications-workflow.yml
-  title: ''
+  title: D&B Register And Pull Notifications
   type: Arazzo
   url: arazzo/dun-and-bradstreet-register-and-pull-notifications-workflow.yml
 - group: company
@@ -723,7 +727,7 @@ plans:
 - name: Dun & Bradstreet Plans Pricing
   plan_count: 2
   slug: dun-and-bradstreet-plans-pricing
-random_paper: 4
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Dun & Bradstreet Rate Limits
@@ -759,14 +763,14 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 60.4
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -776,7 +780,7 @@ score:
       weight: 0.1
     base: 56.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.42
+    uncapped: 60.7
   coverage:
     artifact_dirs: 44
     catalog_earned: 71.0
@@ -784,7 +788,7 @@ score:
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.3
   facets:
     access_clarity: 83.0
     contract_governance: 45.5
@@ -799,7 +803,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 60.5
+  previous_composite: 60.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -815,9 +819,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

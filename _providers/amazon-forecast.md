@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 1
@@ -399,7 +403,7 @@ arazzos:
 - description: Create a predictor, poll the listing until it is ACTIVE, and tag it.
   name: Amazon Forecast Train Predictor
   slug: amazon-forecast-train-predictor-workflow
-artifact_total: 134
+artifact_total: 141
 collections:
 - collection_type: postman
   name: Amazon Forecast API
@@ -566,7 +570,7 @@ common:
   url: finops/amazon-forecast-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-forecast/capabilities/amazon-forecast-capability-edges.yml
-  title: ''
+  title: Amazon Forecast Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-forecast-capability-edges.yml
 - group: agent
@@ -600,47 +604,47 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-forecast/overview
 - group: design
   href: https://artifacts.apis.io/amazon-forecast/arazzo/amazon-forecast-end-to-end-pipeline-workflow.yml
-  title: ''
+  title: Amazon Forecast End to End Pipeline
   type: Arazzo
   url: arazzo/amazon-forecast-end-to-end-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-forecast/arazzo/amazon-forecast-export-forecast-workflow.yml
-  title: ''
+  title: Amazon Forecast Export Forecast
   type: Arazzo
   url: arazzo/amazon-forecast-export-forecast-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-forecast/arazzo/amazon-forecast-generate-forecast-workflow.yml
-  title: ''
+  title: Amazon Forecast Generate Forecast
   type: Arazzo
   url: arazzo/amazon-forecast-generate-forecast-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-forecast/arazzo/amazon-forecast-group-then-train-workflow.yml
-  title: ''
+  title: Amazon Forecast Group Then Train
   type: Arazzo
   url: arazzo/amazon-forecast-group-then-train-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-forecast/arazzo/amazon-forecast-predict-and-forecast-workflow.yml
-  title: ''
+  title: Amazon Forecast Predict and Forecast
   type: Arazzo
   url: arazzo/amazon-forecast-predict-and-forecast-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-forecast/arazzo/amazon-forecast-provision-dataset-group-workflow.yml
-  title: ''
+  title: Amazon Forecast Provision Dataset Group
   type: Arazzo
   url: arazzo/amazon-forecast-provision-dataset-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-forecast/arazzo/amazon-forecast-provision-dataset-workflow.yml
-  title: ''
+  title: Amazon Forecast Provision Dataset
   type: Arazzo
   url: arazzo/amazon-forecast-provision-dataset-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-forecast/arazzo/amazon-forecast-register-dataset-to-group-workflow.yml
-  title: ''
+  title: Amazon Forecast Register Dataset to Group
   type: Arazzo
   url: arazzo/amazon-forecast-register-dataset-to-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-forecast/arazzo/amazon-forecast-train-predictor-workflow.yml
-  title: ''
+  title: Amazon Forecast Train Predictor
   type: Arazzo
   url: arazzo/amazon-forecast-train-predictor-workflow.yml
 - group: start
@@ -710,6 +714,10 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-forecast-context.jsonld
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-forecast/terms/amazon-forecast-terms-of-service.yml
   title: ''
@@ -767,6 +775,21 @@ finops:
   slug: amazon-forecast-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-forecast.png
+integrations:
+- description: Import training datasets and export forecast results to S3.
+  name: Amazon S3
+- description: Transform and prepare time-series data for Forecast using AWS Glue ETL jobs.
+  name: AWS Glue
+- description: Combine Amazon Forecast with SageMaker for custom ML pipelines.
+  name: Amazon SageMaker
+- description: Control access to Forecast datasets, predictors, and forecasts with IAM policies.
+  name: AWS IAM
+- description: Monitor Forecast job status, errors, and API usage metrics.
+  name: Amazon CloudWatch
+- description: Encrypt Forecast datasets and training data with customer-managed KMS keys.
+  name: AWS KMS
+- description: Visualize exported forecast data in QuickSight dashboards.
+  name: Amazon QuickSight
 json_schemas:
 - name: CreateAutoPredictorRequest
   property_count: 13
@@ -995,12 +1018,12 @@ overview: 'Amazon Forecast is listed with 17 APIs on the [APIs.io](https://apis.
   The Amazon Forecast catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Forecast''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 57 more developer resources.'
+  Amazon Forecast''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 58 more developer resources.'
 plans:
 - name: Amazon Forecast Plans Pricing
   plan_count: 12
   slug: amazon-forecast-plans-pricing
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Amazon Forecast Rate Limits
@@ -1043,14 +1066,14 @@ rules:
   slug: amazon-forecast-spectral-rules
 score:
   band: exemplar
-  composite: 78.3
+  composite: 78.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1060,7 +1083,7 @@ score:
       weight: 0.1
     base: 76.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.34
+    uncapped: 78.55
   coverage:
     artifact_dirs: 46
     catalog_earned: 87.0
@@ -1068,7 +1091,7 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.3
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
@@ -1081,7 +1104,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.8
+  previous_composite: 78.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1096,9 +1119,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

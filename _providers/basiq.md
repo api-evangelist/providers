@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -595,7 +599,7 @@ common:
   url: finops/basiq-finops.yml
 - group: other
   href: https://artifacts.apis.io/basiq/capabilities/basiq-capability-edges.yml
-  title: ''
+  title: Basiq Business Capability Map
   type: CapabilityMap
   url: capabilities/basiq-capability-edges.yml
 - group: agent
@@ -614,79 +618,79 @@ common:
   type: Authentication
   url: authentication/basiq-authentication.yml
 - group: company
-  title: ''
+  title: Basiq
   type: Website
   url: https://www.basiq.io/
 - group: start
-  title: ''
+  title: Basiq Developer Docs
   type: DeveloperPortal
   url: https://api.basiq.io/docs
 - group: docs
-  title: ''
+  title: Guides
   type: Documentation
   url: https://api.basiq.io/docs
 - group: docs
-  title: ''
+  title: API Reference
   type: APIReference
   url: https://api.basiq.io/reference
 - group: start
-  title: ''
+  title: Quickstart
   type: GettingStarted
   url: https://api.basiq.io/docs/getting-started
 - group: operate
-  title: ''
+  title: Changelog
   type: ChangeLog
   url: https://api.basiq.io/changelog
 - group: operate
-  title: ''
+  title: Basiq Status
   type: StatusPage
   url: https://status.basiq.io/
 - group: operate
-  title: ''
+  title: Basiq Help Center
   type: HelpCenter
   url: https://docs.basiq.io/en/
 - group: commercial
-  title: ''
+  title: Pricing
   type: Pricing
   url: https://www.basiq.io/pricing.html
 - group: start
-  title: ''
+  title: Sign Up
   type: SignUp
   url: https://dashboard.basiq.io/register
 - group: start
-  title: ''
+  title: Developer Dashboard Login
   type: Login
   url: https://dashboard.basiq.io/login
 - group: other
-  title: ''
+  title: Developer Dashboard
   type: Dashboard
   url: https://dashboard.basiq.io/
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/basiqio
 - group: auth
-  title: ''
+  title: Data Security
   type: Security
   url: https://www.basiq.io/data-security.html
 - group: auth
-  title: ''
+  title: Consumer Data Right (CDR) Policy
   type: Compliance
   url: https://docs.basiq.io/en/articles/5088017-consumer-data-right-cdr-policy
 - group: company
-  title: ''
+  title: About Basiq
   type: About
   url: https://www.basiq.io/company/about.html
 - group: operate
-  title: ''
+  title: Contact Us
   type: Contact
   url: https://www.basiq.io/contact.html
 - group: commercial
-  title: ''
+  title: Basiq Terms of Service
   type: TermsOfService
   url: https://docs.basiq.io/en/articles/415750-basiq-terms-of-service
 - group: commercial
-  title: ''
+  title: Basiq Privacy Policy
   type: PrivacyPolicy
   url: https://docs.basiq.io/en/articles/382581-basiq-privacy-policy
 - group: design
@@ -952,7 +956,7 @@ plans:
 - name: Basiq Plans Pricing
   plan_count: 2
   slug: basiq-plans-pricing
-random_paper: 24
+random_paper: 8
 rate_limits:
 - limit_count: 6
   name: Basiq Rate Limits
@@ -995,14 +999,14 @@ rules:
   slug: basiq-spectral-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.25
+      contribution: 0.6
       facet: regulatory
       mean: 20.4
-      score: 35.4
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1012,7 +1016,7 @@ score:
       weight: 0.1
     base: 67.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.27
+    uncapped: 67.62
   coverage:
     artifact_dirs: 46
     catalog_earned: 89.0
@@ -1020,7 +1024,7 @@ score:
     catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: -1.7
   facets:
     access_clarity: 66.0
     contract_governance: 45.5
@@ -1035,7 +1039,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 75.1
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1051,10 +1055,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 35.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

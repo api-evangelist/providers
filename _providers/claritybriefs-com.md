@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: partial
@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: documented
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.7
-  scored_at: '2026-12-12'
+  score: 5.0
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for Clarity Briefs platform (no public machine-readable spec discovered)
@@ -113,7 +117,7 @@ common:
   type: Eligibility
   url: eligibility/claritybriefs-com-eligibility.yml
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://claritybriefs.com/.well-known/agent-skills/index.json
 created: '2026-11-03'
@@ -128,21 +132,21 @@ overview: 'claritybriefs-com is listed with 1 API on the [APIs.io](https://apis.
 
 
   claritybriefs-com''s developer surface includes pricing, engineering blog, and 13 more developer resources.'
-random_paper: 23
+random_paper: 39
 score:
   band: emerging
-  composite: 14.8
+  composite: 15.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.1
+      contribution: -0.48
       facet: regulatory
       mean: 15.1
-      score: 7.8
+      score: 11.9
       weight: 0.15
     base: 15.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.8
+    uncapped: 15.42
   coverage:
     artifact_dirs: 11
     catalog_earned: 22.0
@@ -150,7 +154,7 @@ score:
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.6
   facets:
     access_clarity: 46.8
     contract_governance: 0.0
@@ -158,7 +162,7 @@ score:
     developer_ergonomics: 8.6
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 13.6
+  previous_composite: 14.8
   provenance:
     mcp: derived
   regulatory:
@@ -166,9 +170,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -178,7 +182,7 @@ security:
 - kind: domain-security
   name: claritybriefs-com Domain Security
   slug: claritybriefs-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: claritybriefs-com
 tags:
 - Company

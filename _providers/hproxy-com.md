@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-12-12'
+  score: 33.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -243,7 +247,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/hproxy-com/capabilities/hproxy-com-capability-edges.yml
-  title: ''
+  title: HProxy Business Capability Map
   type: CapabilityMap
   url: capabilities/hproxy-com-capability-edges.yml
 - group: commercial
@@ -414,7 +418,7 @@ plans:
 - name: HProxy Plans Pricing
   plan_count: 8
   slug: hproxy-com-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: HProxy Rate Limits
@@ -434,14 +438,14 @@ rules:
   slug: hproxy-com-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -451,9 +455,9 @@ score:
       weight: 0.1
     base: 54.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.58
+    uncapped: 56.82
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 57.8
     catalog_earned_first_party: 20.0
     catalog_gap: 57.3
@@ -473,7 +477,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.4
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -493,9 +497,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

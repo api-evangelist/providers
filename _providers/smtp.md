@@ -72,6 +72,14 @@ common:
   title: ''
   type: IETF Working Group
   url: https://datatracker.ietf.org/wg/emailcore/
+coverage:
+  checked: '2026-12-20'
+  detail: Provider documentation pages exist but no machine‑readable API contract was found.
+  evidence:
+  - status: 200
+    url: https://www.ietf.org/participate/guides/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-01-01'
 description: Simple Mail Transfer Protocol (SMTP) is the foundational internet standard for transmitting electronic mail across networks. Defined in RFC 5321 (October 2008), SMTP uses a command-response model over TCP port 25 (or 587 for submission, 465 for SMTPS). It defines commands including EHLO, MAIL FROM, RCPT TO, and DATA, along with a comprehensive set of response codes. SMTP works in conjunction with RFC 5322 (Internet Message Format) which defines the structure of email messages.
 examples:
@@ -119,7 +127,7 @@ plans:
 - name: SMTP Plans Pricing
   plan_count: 3
   slug: smtp-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: SMTP Rate Limits

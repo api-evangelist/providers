@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -91,136 +95,307 @@ apis:
   baseurl_source: contract
   description: Auto-tag PDFs for accessibility compliance
   name: Adobe Creative Suite Accessibility API
+  phrasing_intents:
+  - id: autoTagPDF
+    intent: Auto-tag a PDF for accessibility
+    question: How do I make an existing PDF accessible to screen readers?
+  phrasing_ops: 1
   slug: adobe-creative-suite-accessibility-api
 - baseURL: https://image.adobe.io
   baseurl_source: declared
   description: Artboard creation and management
   name: Adobe Creative Suite Artboard API
+  phrasing_intents:
+  - id: createArtboard
+    intent: Create artboards in a PSD file
+    question: How do I add several artboards of different sizes to a PSD file?
+  phrasing_ops: 1
   slug: adobe-creative-suite-artboard-api
 - baseURL: https://pdf-services.adobe.io
   baseurl_source: contract
   description: Upload and manage input/output assets for PDF operations
   name: Adobe Creative Suite Assets API
+  phrasing_intents:
+  - id: uploadAsset
+    intent: Upload a file for PDF processing
+    question: How do I upload a file so I can convert it to PDF?
+  - id: getAsset
+    intent: Download an uploaded asset
+    question: Where do I get the file content of an asset I uploaded?
+  - id: deleteAsset
+    intent: Delete an uploaded asset
+    question: How do I delete an asset I uploaded before the 24-hour auto-delete?
+  phrasing_ops: 3
   slug: adobe-creative-suite-assets-api
 - baseURL: https://pdf-services.adobe.io
   baseurl_source: contract
   description: Combine multiple PDFs into one
   name: Adobe Creative Suite Combine PDF API
+  phrasing_intents:
+  - id: combinePDFs
+    intent: Combine several PDFs into one
+    question: How do I merge several PDFs into a single document?
+  phrasing_ops: 1
   slug: adobe-creative-suite-combine-pdf-api
 - baseURL: https://pdf-services.adobe.io
   baseurl_source: contract
   description: Reduce PDF file size
   name: Adobe Creative Suite Compress PDF API
+  phrasing_intents:
+  - id: compressPDF
+    intent: Compress a PDF to reduce its file size
+    question: How do I shrink a large PDF without losing too much quality?
+  phrasing_ops: 1
   slug: adobe-creative-suite-compress-pdf-api
 - baseURL: https://pdf-services.adobe.io
   baseurl_source: contract
   description: Create PDF documents from other formats
   name: Adobe Creative Suite Create PDF API
+  phrasing_intents:
+  - id: createPDF
+    intent: Convert a Word, Excel, PowerPoint or HTML file to PDF
+    question: How do I turn a Word document into a PDF with Adobe PDF Services?
+  phrasing_ops: 1
   slug: adobe-creative-suite-create-pdf-api
 - baseURL: https://image.adobe.io
   baseurl_source: declared
   description: Background removal and masking operations
   name: Adobe Creative Suite Cutout API
+  phrasing_intents:
+  - id: removeBackground
+    intent: Remove the background from an image
+    question: How do I cut out the background from a photo using Sensei AI?
+  - id: productCrop
+    intent: Crop an image to focus on the product
+    question: How do I automatically crop a product photo so the item is centered?
+  - id: straightenImage
+    intent: Straighten a tilted image
+    question: How do I fix a photo that's tilted on its side?
+  phrasing_ops: 3
   slug: adobe-creative-suite-cutout-api
 - baseURL: https://image.adobe.io
   baseurl_source: declared
   description: Document-level operations
   name: Adobe Creative Suite Document API
+  phrasing_intents:
+  - id: applyDocumentOperations
+    intent: Resize, flatten or convert a PSD document
+    question: How do I resize a PSD document without a desktop install?
+  phrasing_ops: 1
   slug: adobe-creative-suite-document-api
 - baseURL: https://pdf-services.adobe.io
   baseurl_source: contract
   description: Generate documents from templates and data
   name: Adobe Creative Suite Document Generation API
+  phrasing_intents:
+  - id: generateDocument
+    intent: Generate a PDF or Word document from a template
+    question: How do I merge customer data into a Word template and get a PDF back?
+  phrasing_ops: 1
   slug: adobe-creative-suite-document-generation-api
 - baseURL: https://pdf-services.adobe.io
   baseurl_source: contract
   description: Export PDF documents to other formats
   name: Adobe Creative Suite Export PDF API
+  phrasing_intents:
+  - id: exportPDF
+    intent: Export a PDF to Word, Excel or PowerPoint
+    question: How do I convert a scanned PDF into an editable Word document?
+  phrasing_ops: 1
   slug: adobe-creative-suite-export-pdf-api
 - baseURL: https://firefly-api.adobe.io/v3
   baseurl_source: contract
   description: Expand images beyond their original boundaries
   name: Adobe Creative Suite Generative Expand API
+  phrasing_intents:
+  - id: expandImageAsync
+    intent: Expand an image beyond its boundaries
+    question: How do I extend a photo beyond its original edges with AI?
+  phrasing_ops: 1
   slug: adobe-creative-suite-generative-expand-api
 - baseURL: https://firefly-api.adobe.io/v3
   baseurl_source: contract
   description: Fill selected regions of images with AI-generated content
   name: Adobe Creative Suite Generative Fill API
+  phrasing_intents:
+  - id: fillImageAsync
+    intent: Fill a masked region of an image with AI
+    question: How do I fill a masked area of an existing image with AI-generated content?
+  phrasing_ops: 1
   slug: adobe-creative-suite-generative-fill-api
 - baseURL: https://firefly-api.adobe.io/v3
   baseurl_source: contract
   description: Text-to-image and image variation generation operations
   name: Adobe Creative Suite Image Generation API
+  phrasing_intents:
+  - id: generateImagesAsync
+    intent: Generate images from a text prompt
+    question: How do I generate an image from a text prompt with Firefly?
+  - id: generateSimilarImagesAsync
+    intent: Generate images similar to a reference image
+    question: How do I create variations of an existing image?
+  phrasing_ops: 2
   slug: adobe-creative-suite-image-generation-api
 - baseURL: https://image.adobe.io
   baseurl_source: declared
   description: PSD layer management operations
   name: Adobe Creative Suite Layers API
+  phrasing_intents:
+  - id: manageLayers
+    intent: Read, add, modify or delete layers in a PSD
+    question: How do I change the opacity of a layer in a PSD document?
+  phrasing_ops: 1
   slug: adobe-creative-suite-layers-api
 - baseURL: https://stock.adobe.io/Rest
   baseurl_source: contract
   description: License stock assets for use in projects
   name: Adobe Creative Suite License API
+  phrasing_intents:
+  - id: getLicenseHistory
+    intent: List my stock asset license history
+    question: Which stock assets have I licensed recently?
+  - id: licenseImage
+    intent: License a stock photo
+    question: How do I license a stock photo for a commercial project?
+  - id: licenseVector
+    intent: License a stock vector or illustration
+    question: Can I license a vector file in its original AI or EPS format?
+  - id: licenseVideo
+    intent: License a stock video clip
+    question: How do I license a stock video for a commercial video?
+  - id: getLicenseStats
+    intent: Get my stock licensing stats
+    question: How many stock assets have I licensed this month?
+  phrasing_ops: 5
   slug: adobe-creative-suite-license-api
 - baseURL: https://pdf-services.adobe.io
   baseurl_source: contract
   description: Optimize PDFs for fast web viewing
   name: Adobe Creative Suite Linearize PDF API
+  phrasing_intents:
+  - id: linearizePDF
+    intent: Linearize a PDF for fast web view
+    question: How do I make a PDF display its first page while the rest downloads?
+  phrasing_ops: 1
   slug: adobe-creative-suite-linearize-pdf-api
 - baseURL: https://image.adobe.io
   baseurl_source: declared
   description: Alpha mask creation operations
   name: Adobe Creative Suite Mask API
+  phrasing_intents:
+  - id: createMask
+    intent: Create an alpha mask for an image
+    question: How do I isolate the subject of an image from its background with AI?
+  phrasing_ops: 1
   slug: adobe-creative-suite-mask-api
 - baseURL: https://stock.adobe.io/Rest
   baseurl_source: contract
   description: Member profile and licensing operations
   name: Adobe Creative Suite Member API
+  phrasing_intents:
+  - id: getMemberProfile
+    intent: Get my Adobe Stock member profile
+    question: How many license credits do I have left on my Adobe Stock account?
+  phrasing_ops: 1
   slug: adobe-creative-suite-member-api
 - baseURL: https://firefly-api.adobe.io/v3
   baseurl_source: contract
   description: Composite AI-generated objects into existing images
   name: Adobe Creative Suite Object Composite API
+  phrasing_intents:
+  - id: generateObjectCompositeAsync
+    intent: Generate and composite an object into a scene
+    question: How do I add a generated object to an existing scene image?
+  phrasing_ops: 1
   slug: adobe-creative-suite-object-composite-api
 - baseURL: https://pdf-services.adobe.io
   baseurl_source: contract
   description: Apply optical character recognition to scanned PDFs
   name: Adobe Creative Suite OCR API
+  phrasing_intents:
+  - id: ocrPDF
+    intent: Make scanned PDF text searchable with OCR
+    question: How do I make text in a scanned PDF searchable?
+  phrasing_ops: 1
   slug: adobe-creative-suite-ocr-api
 - baseURL: https://pdf-services.adobe.io
   baseurl_source: contract
   description: Check operation job status
   name: Adobe Creative Suite Operations API
+  phrasing_intents:
+  - id: getOperationStatus
+    intent: Check a PDF Services job
+    question: Has my PDF conversion job finished?
+  phrasing_ops: 1
   slug: adobe-creative-suite-operations-api
 - baseURL: https://image.adobe.io
   baseurl_source: declared
   description: Rendition and export operations
   name: Adobe Creative Suite Rendition API
+  phrasing_intents:
+  - id: createRendition
+    intent: Generate image renditions from a PSD
+    question: How do I export a PSD as JPEG, PNG and TIFF at different sizes?
+  phrasing_ops: 1
   slug: adobe-creative-suite-rendition-api
 - baseURL: https://stock.adobe.io/Rest
   baseurl_source: contract
   description: Search and discover stock content
   name: Adobe Creative Suite Search API
+  phrasing_intents:
+  - id: searchStockFiles
+    intent: Search Adobe Stock for images and videos
+    question: How do I find photos of a city skyline in Adobe Stock?
+  - id: getStockFileMetadata
+    intent: Get metadata for one stock file
+    question: Who created a particular stock image and what are its keywords?
+  - id: getCategoryTree
+    intent: Get the Adobe Stock category hierarchy
+    question: What categories organize Adobe Stock content?
+  phrasing_ops: 3
   slug: adobe-creative-suite-search-api
 - baseURL: https://image.adobe.io
   baseurl_source: declared
   description: Smart object editing operations
   name: Adobe Creative Suite Smart Object API
+  phrasing_intents:
+  - id: editSmartObject
+    intent: Replace a smart object's image
+    question: How do I swap the image inside a smart object layer?
+  phrasing_ops: 1
   slug: adobe-creative-suite-smart-object-api
 - baseURL: https://firefly-api.adobe.io/v3
   baseurl_source: contract
   description: Asynchronous job status polling
   name: Adobe Creative Suite Status API
+  phrasing_intents:
+  - id: getGenerationStatus
+    intent: Check a Firefly generation job
+    question: Has my Firefly image generation finished?
+  - id: getJobStatus
+    intent: Check a Photoshop API job
+    question: Is my Photoshop operation still running?
+  phrasing_ops: 2
   slug: adobe-creative-suite-status-api
 - baseURL: https://image.adobe.io
   baseurl_source: declared
   description: Text layer editing operations
   name: Adobe Creative Suite Text API
+  phrasing_intents:
+  - id: editTextLayers
+    intent: Edit text layer content and styling
+    question: How do I change the text on a named text layer in a PSD?
+  phrasing_ops: 1
   slug: adobe-creative-suite-text-api
 - baseURL: https://firefly-api.adobe.io/v3
   baseurl_source: contract
   description: Generate video from text prompts
   name: Adobe Creative Suite Video Generation API
+  phrasing_intents:
+  - id: generateVideoAsync
+    intent: Generate a video from a text prompt
+    question: Can I generate a short video clip from a text prompt?
+  phrasing_ops: 1
   slug: adobe-creative-suite-video-generation-api
 arazzos:
 - description: Expand an image beyond its original boundaries with AI and poll the job to completion.
@@ -418,7 +593,7 @@ common:
   url: https://www.adobe.com/
 - group: other
   href: https://artifacts.apis.io/adobe-creative-suite/capabilities/adobe-creative-suite-capability-edges.yml
-  title: ''
+  title: Adobe Creative Suite Business Capability Map
   type: CapabilityMap
   url: capabilities/adobe-creative-suite-capability-edges.yml
 - group: agent
@@ -447,112 +622,112 @@ common:
   url: https://www.postman.com/kinlaneapi/adobe-creative-suite/overview
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-firefly-expand-image-workflow.yml
-  title: ''
+  title: Adobe Firefly Generative Expand Image
   type: Arazzo
   url: arazzo/adobe-creative-suite-firefly-expand-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-firefly-generate-similar-workflow.yml
-  title: ''
+  title: Adobe Firefly Generate Similar Images
   type: Arazzo
   url: arazzo/adobe-creative-suite-firefly-generate-similar-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-firefly-generative-fill-workflow.yml
-  title: ''
+  title: Adobe Firefly Generative Fill
   type: Arazzo
   url: arazzo/adobe-creative-suite-firefly-generative-fill-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-firefly-object-composite-workflow.yml
-  title: ''
+  title: Adobe Firefly Object Composite
   type: Arazzo
   url: arazzo/adobe-creative-suite-firefly-object-composite-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-firefly-text-to-image-workflow.yml
-  title: ''
+  title: Adobe Firefly Text-to-Image Generation
   type: Arazzo
   url: arazzo/adobe-creative-suite-firefly-text-to-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-firefly-text-to-video-workflow.yml
-  title: ''
+  title: Adobe Firefly Text-to-Video Generation
   type: Arazzo
   url: arazzo/adobe-creative-suite-firefly-text-to-video-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-pdf-autotag-accessibility-workflow.yml
-  title: ''
+  title: Adobe PDF Services Auto-tag PDF for Accessibility
   type: Arazzo
   url: arazzo/adobe-creative-suite-pdf-autotag-accessibility-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-pdf-combine-workflow.yml
-  title: ''
+  title: Adobe PDF Services Combine PDFs
   type: Arazzo
   url: arazzo/adobe-creative-suite-pdf-combine-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-pdf-compress-workflow.yml
-  title: ''
+  title: Adobe PDF Services Compress PDF
   type: Arazzo
   url: arazzo/adobe-creative-suite-pdf-compress-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-pdf-create-from-office-workflow.yml
-  title: ''
+  title: Adobe PDF Services Create PDF from Office
   type: Arazzo
   url: arazzo/adobe-creative-suite-pdf-create-from-office-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-pdf-export-to-word-workflow.yml
-  title: ''
+  title: Adobe PDF Services Export PDF to Word
   type: Arazzo
   url: arazzo/adobe-creative-suite-pdf-export-to-word-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-pdf-generate-document-workflow.yml
-  title: ''
+  title: Adobe PDF Services Generate Document from Template
   type: Arazzo
   url: arazzo/adobe-creative-suite-pdf-generate-document-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-pdf-linearize-workflow.yml
-  title: ''
+  title: Adobe PDF Services Linearize PDF
   type: Arazzo
   url: arazzo/adobe-creative-suite-pdf-linearize-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-pdf-ocr-workflow.yml
-  title: ''
+  title: Adobe PDF Services OCR PDF
   type: Arazzo
   url: arazzo/adobe-creative-suite-pdf-ocr-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-photoshop-create-mask-workflow.yml
-  title: ''
+  title: Adobe Photoshop Create Alpha Mask
   type: Arazzo
   url: arazzo/adobe-creative-suite-photoshop-create-mask-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-photoshop-create-rendition-workflow.yml
-  title: ''
+  title: Adobe Photoshop Create Rendition
   type: Arazzo
   url: arazzo/adobe-creative-suite-photoshop-create-rendition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-photoshop-edit-text-layers-workflow.yml
-  title: ''
+  title: Adobe Photoshop Edit Text Layers
   type: Arazzo
   url: arazzo/adobe-creative-suite-photoshop-edit-text-layers-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-photoshop-product-crop-workflow.yml
-  title: ''
+  title: Adobe Photoshop Product Crop
   type: Arazzo
   url: arazzo/adobe-creative-suite-photoshop-product-crop-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-photoshop-remove-background-workflow.yml
-  title: ''
+  title: Adobe Photoshop Remove Background
   type: Arazzo
   url: arazzo/adobe-creative-suite-photoshop-remove-background-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-stock-license-with-quota-check-workflow.yml
-  title: ''
+  title: Adobe Stock License Image with Quota Check
   type: Arazzo
   url: arazzo/adobe-creative-suite-stock-license-with-quota-check-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-stock-search-and-license-image-workflow.yml
-  title: ''
+  title: Adobe Stock Search and License Image
   type: Arazzo
   url: arazzo/adobe-creative-suite-stock-search-and-license-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/adobe-creative-suite/arazzo/adobe-creative-suite-stock-search-and-license-video-workflow.yml
-  title: ''
+  title: Adobe Stock Search and License Video
   type: Arazzo
   url: arazzo/adobe-creative-suite-stock-search-and-license-video-workflow.yml
 - group: design
@@ -1382,7 +1557,7 @@ plans:
 - name: Adobe Creative Suite Plans Pricing
   plan_count: 1
   slug: adobe-creative-suite-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Adobe Creative Suite Rate Limits
@@ -1413,14 +1588,14 @@ rules:
   slug: adobe-creative-suite-spectral-rules
 score:
   band: developing
-  composite: 53.0
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.37
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 30.9
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1430,15 +1605,15 @@ score:
       weight: 0.1
     base: 50.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.98
+    uncapped: 53.05
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 63.5
     catalog_earned_first_party: 0.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.1
   facets:
     access_clarity: 31.9
     contract_governance: 13.6
@@ -1452,7 +1627,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.3
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1465,9 +1640,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1481,7 +1656,7 @@ security:
 - kind: domain-security
   name: Adobe Creative Suite Domain Security
   slug: adobe-creative-suite-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Adobe Creative Suite Vulnerability Disclosure
   slug: adobe-creative-suite-vulnerability-disclosure

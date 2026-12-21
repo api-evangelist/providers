@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 138
   human_in_the_loop: 1
@@ -157,6 +161,32 @@ apis:
   baseurl_source: declared
   description: Create and manage assemblies.
   name: Onshape Assembly API
+  phrasing_intents:
+  - id: getNamedViews
+    intent: Get the view data for named views
+    question: What named views are defined on an assembly element?
+  - id: createAssembly
+    intent: Create a new assembly tab
+    question: How do I add a new assembly tab to a document?
+  - id: getOrCreateBillOfMaterialsElement
+    intent: Get or create a Bill of Materials
+    question: How do I get the Bill of Materials for an assembly?
+  - id: updateFeature
+    intent: Update an assembly feature
+    question: How do I change the parameters of an existing assembly feature?
+  - id: deleteFeature
+    intent: Delete an assembly feature
+    question: How do I remove a feature from an assembly?
+  - id: deleteInstance
+    intent: Delete an assembly instance
+    question: How do I remove an instance from an assembly?
+  - id: createInstance
+    intent: Insert a part, sketch or assembly into an assembly
+    question: How do I insert a part studio into an assembly?
+  - id: updateMateValues
+    intent: Set mate values in an assembly
+    question: How do I move mates to new positions in an assembly?
+  phrasing_ops: 27
   slug: onshape-assembly-api
 - baseURL: https://cad.onshape.com/api/v16
   baseurl_source: declared
@@ -1079,7 +1109,7 @@ common:
   url: https://www.onshape.com/
 - group: other
   href: https://artifacts.apis.io/onshape/capabilities/onshape-capability-edges.yml
-  title: ''
+  title: Onshape Business Capability Map
   type: CapabilityMap
   url: capabilities/onshape-capability-edges.yml
 - group: auth
@@ -1293,7 +1323,7 @@ plans:
 - name: Onshape Price Estimates
   plan_count: 0
   slug: onshape-price-estimates
-random_paper: 22
+random_paper: 30
 rate_limits:
 - limit_count: 0
   name: Onshape Rate Limits
@@ -1318,14 +1348,14 @@ scopes:
   summary_line: 24 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.4
+  composite: 62.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.92
+      contribution: 4.07
       facet: regulatory
       mean: 15.1
-      score: 41.2
+      score: 42.2
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1335,7 +1365,7 @@ score:
       weight: 0.1
     base: 58.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.44
+    uncapped: 62.59
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -1343,7 +1373,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
@@ -1351,7 +1381,7 @@ score:
     developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 50.0
-  previous_composite: 62.8
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1367,9 +1397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 42.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -1383,7 +1413,7 @@ security:
 - kind: domain-security
   name: Onshape Domain Security
   slug: onshape-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Onshape Vulnerability Disclosure
   slug: onshape-vulnerability-disclosure

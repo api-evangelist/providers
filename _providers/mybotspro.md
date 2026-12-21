@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'The myBots identity provider, running OpenIddict. This is the only surface in the estate that publishes a complete, anonymous, machine-readable contract: RFC 8414 authorization-server metadata and an '
@@ -210,7 +214,7 @@ plans:
 - name: Mybots.pro Plans Pricing
   plan_count: 5
   slug: mybotspro-plans-pricing
-random_paper: 27
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Mybots.pro Rate Limits
@@ -222,18 +226,18 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials/password
 score:
   band: thin
-  composite: 28.0
+  composite: 27.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.58
+      contribution: 1.52
       facet: regulatory
       mean: 17.9
-      score: 28.4
+      score: 28.0
       weight: 0.15
     base: 26.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.01
+    uncapped: 27.95
   coverage:
     artifact_dirs: 22
     catalog_earned: 52.0
@@ -249,7 +253,7 @@ score:
     developer_ergonomics: 18.6
     discoverability: 73.3
     operational_transparency: 0.0
-  previous_composite: 28.1
+  previous_composite: 28.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -258,9 +262,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -275,7 +279,7 @@ security:
 - kind: domain-security
   name: Mybots.pro Domain Security
   slug: mybotspro-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · DMARC
 slug: mybotspro
 tags:
 - Company

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 4
 apis:
 - description: Retrofit is a type-safe HTTP client for the JVM that turns annotated Java/Kotlin interfaces into HTTP API calls. Supports all HTTP methods via annotations. Built on OkHttp with support for synchronous
@@ -157,7 +161,7 @@ coverage:
   reason: not-a-software-company
   state: none
 created: '2026-03-27'
-description: Retrofit is a type-safe HTTP client for Android and the JVM (Java and Kotlin) built by Square, turning HTTP API interfaces into callable Java objects with annotation-based configuration and pluggable serialization. Retrofit is built on top of OkHttp and supports synchronous/asynchronous execution, JSON/XML/Protobuf converters, RxJava adapters, and Kotlin coroutines. Current stable version is 3.0.0.
+description: Retrofit is a type-safe HTTP client library for Android, Java, and Kotlin, developed by Square. It simplifies network communication by allowing developers to define REST API interfaces with annotations, which Retrofit then turns into concrete HTTP calls. Built on top of OkHttp, it supports synchronous and asynchronous execution, multiple converters (JSON, XML, Protobuf, Moshi, Gson, etc.), and call adapters for RxJava, Kotlin coroutines, and Java 8 CompletableFuture. The library includes features such as request/response logging, customizable converters, and easy integration with popular serialization frameworks. Retrofit is widely used in mobile and server‑side applications to reduce boilerplate code and improve maintainability of network layers.
 finops:
 - has_sources: false
   method: generated
@@ -196,7 +200,7 @@ plans:
 - name: Retrofit Plans Pricing
   plan_count: 3
   slug: retrofit-plans-pricing
-random_paper: 11
+random_paper: 39
 rate_limits:
 - limit_count: 5
   name: Retrofit Rate Limits
@@ -215,18 +219,18 @@ rules:
   slug: retrofit-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 16.7
+  composite: 16.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.02
+      contribution: -2.07
       facet: regulatory
       mean: 18.4
-      score: 4.9
+      score: 4.6
       weight: 0.15
     base: 18.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.69
+    uncapped: 16.65
   coverage:
     artifact_dirs: 20
     catalog_earned: 57.7
@@ -234,7 +238,7 @@ score:
     catalog_gap: 57.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: -0.1
   facets:
     access_clarity: 12.8
     contract_governance: 9.8
@@ -242,17 +246,17 @@ score:
     developer_ergonomics: 0.0
     discoverability: 62.5
     operational_transparency: 26.2
-  previous_composite: 18.3
+  previous_composite: 16.7
   provenance:
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 4.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

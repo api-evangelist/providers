@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 8.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'REST API for managing Ivanti Connect Secure (formerly Pulse Connect Secure) VPN appliances. Provides endpoints for system configuration, user and role management, authentication server configuration, '
@@ -57,7 +61,7 @@ apis:
 - description: REST API for managing Ivanti Neurons for Zero Trust Access (nZTA), providing endpoints for managing zero trust access policies, gateways, and user access.
   name: Ivanti Neurons for Zero Trust Access REST API
   slug: ivanti-neurons-zero-trust-rest-api
-artifact_total: 20
+artifact_total: 25
 common:
 - group: commercial
   href: https://artifacts.apis.io/pulse/finops/pulse-finops.yml
@@ -65,7 +69,7 @@ common:
   type: FinOps
   url: finops/pulse-finops.yml
 - group: other
-  title: ''
+  title: Ivanti
   type: ParentCompany
   url: https://apis.io/providers/ivanti/
 - group: agent
@@ -205,6 +209,10 @@ common:
   title: ''
   type: Community
   url: https://forums.ivanti.com/s/welcome-pulse-secure?language=en_US
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.ivanti.com/partners
 created: '2024-01-15'
 description: 'Ivanti''s secure-access product family, formerly Pulse Secure, acquired by Ivanti in 2020. Three administrator-facing REST APIs configure and observe it: Ivanti Connect Secure for SSL VPN remote access, Ivanti Policy Secure for 802.1X and RADIUS/TACACS+ network access control, and Ivanti Neurons for Zero Trust Access for per-application ZTNA. Connect Secure and Policy Secure are customer-run appliances whose management API is reached at the customer''s own host; nZTA is a hosted tenant. All three are configuration and management interfaces rather than data-plane APIs — they change who can reach what on a corporate network. Ivanti publishes no OpenAPI and no SDK for any of them; the published contract is prose documentation with worked curl examples plus a customer-portal Postman collection.'
 features:
@@ -229,6 +237,17 @@ finops:
   slug: pulse-finops
   template: true
 image: /assets/icons/pulse.png
+integrations:
+- description: Authenticate users against Active Directory for single sign-on and role mapping.
+  name: Microsoft Active Directory
+- description: Integrate with RADIUS for centralized authentication and accounting.
+  name: RADIUS Servers
+- description: Forward access logs and security events to SIEM platforms for monitoring and analysis.
+  name: SIEM Platforms
+- description: Integrate with mobile device management solutions for endpoint compliance verification.
+  name: MDM Solutions
+- description: Connect with SAML and OIDC identity providers for federated authentication.
+  name: Identity Providers
 layout: provider
 modified: '2026-08-29'
 name: Pulse
@@ -237,30 +256,30 @@ network: true
 overview: 'Pulse is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Ivanti Connect Secure REST API, and 2 more. Tagged areas include Ivanti, Network Security, Secure Access, SSL VPN, and VPN.
 
 
-  Pulse''s developer surface includes authentication, changelog, API reference, getting-started guide, support, documentation, engineering blog, and 25 more developer resources.'
+  Pulse''s developer surface includes authentication, changelog, API reference, getting-started guide, support, documentation, engineering blog, and 26 more developer resources.'
 plans:
 - name: Pulse Plans Pricing
   plan_count: 0
   slug: pulse-plans-pricing
-random_paper: 21
+random_paper: 33
 rate_limits:
 - limit_count: 0
   name: Pulse Rate Limits
   slug: pulse-rate-limits
 score:
   band: thin
-  composite: 36.9
+  composite: 37.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.57
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 38.9
       weight: 0.15
     base: 33.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.95
+    uncapped: 37.49
   coverage:
     artifact_dirs: 17
     catalog_earned: 40.0
@@ -268,7 +287,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.6
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
@@ -276,7 +295,7 @@ score:
     developer_ergonomics: 60.5
     discoverability: 78.6
     operational_transparency: 45.2
-  previous_composite: 37.2
+  previous_composite: 36.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -285,9 +304,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 38.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 61.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 96
   human_in_the_loop: 3
@@ -370,7 +374,7 @@ plans:
 - name: Synci Plans Pricing
   plan_count: 2
   slug: synci-io-plans-pricing
-random_paper: 27
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Synci Rate Limits
@@ -395,40 +399,40 @@ scopes:
   summary_line: 16 scopes · authorizationCode
 score:
   band: strong
-  composite: 64.2
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 0.81
       facet: regulatory
       mean: 20.4
-      score: 30.4
+      score: 25.8
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
-    base: 60.61
+    base: 60.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.18
+    uncapped: 60.86
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -3.3
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 73.6
+    contract_quality: 74.2
     developer_ergonomics: 57.6
     discoverability: 83.9
     operational_transparency: 59.5
-  previous_composite: 64.4
+  previous_composite: 64.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,13 +448,13 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 security:
 - kind: authentication
   name: Synci Authentication

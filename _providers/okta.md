@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 228
   human_in_the_loop: 15
@@ -1179,107 +1183,107 @@ common:
   url: https://www.postman.com/kinlaneapi/okta/overview
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-assign-admin-role-to-group-workflow.yml
-  title: ''
+  title: Okta Assign Admin Role to Group
   type: Arazzo
   url: arazzo/okta-assign-admin-role-to-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-assign-admin-role-to-user-workflow.yml
-  title: ''
+  title: Okta Assign Admin Role to User
   type: Arazzo
   url: arazzo/okta-assign-admin-role-to-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-assign-group-to-application-workflow.yml
-  title: ''
+  title: Okta Assign Group to Application
   type: Arazzo
   url: arazzo/okta-assign-group-to-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-create-and-activate-application-workflow.yml
-  title: ''
+  title: Okta Create and Activate Application
   type: Arazzo
   url: arazzo/okta-create-and-activate-application-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-create-and-activate-authenticator-workflow.yml
-  title: ''
+  title: Okta Create and Activate Authenticator
   type: Arazzo
   url: arazzo/okta-create-and-activate-authenticator-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-create-and-activate-group-rule-workflow.yml
-  title: ''
+  title: Okta Create and Activate Group Rule
   type: Arazzo
   url: arazzo/okta-create-and-activate-group-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-create-and-refresh-session-workflow.yml
-  title: ''
+  title: Okta Create and Refresh Session
   type: Arazzo
   url: arazzo/okta-create-and-refresh-session-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-create-app-assign-user-and-activate-workflow.yml
-  title: ''
+  title: Okta Create Application, Assign User, and Activate
   type: Arazzo
   url: arazzo/okta-create-app-assign-user-and-activate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-create-group-and-add-members-workflow.yml
-  title: ''
+  title: Okta Create Group and Add Members
   type: Arazzo
   url: arazzo/okta-create-group-and-add-members-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-create-policy-with-rule-workflow.yml
-  title: ''
+  title: Okta Create Policy with Rule and Activate
   type: Arazzo
   url: arazzo/okta-create-policy-with-rule-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-create-user-with-group-membership-workflow.yml
-  title: ''
+  title: Okta Create User with Group Membership
   type: Arazzo
   url: arazzo/okta-create-user-with-group-membership-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-deactivate-and-delete-user-workflow.yml
-  title: ''
+  title: Okta Deactivate and Delete User
   type: Arazzo
   url: arazzo/okta-deactivate-and-delete-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-enroll-and-activate-factor-workflow.yml
-  title: ''
+  title: Okta Enroll and Activate User Factor
   type: Arazzo
   url: arazzo/okta-enroll-and-activate-factor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-find-user-and-assign-app-workflow.yml
-  title: ''
+  title: Okta Find User and Assign Application
   type: Arazzo
   url: arazzo/okta-find-user-and-assign-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-find-user-and-suspend-workflow.yml
-  title: ''
+  title: Okta Find User and Suspend
   type: Arazzo
   url: arazzo/okta-find-user-and-suspend-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-offboard-user-clear-sessions-workflow.yml
-  title: ''
+  title: Okta Offboard User and Clear Sessions
   type: Arazzo
   url: arazzo/okta-offboard-user-clear-sessions-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-onboard-user-to-group-and-app-workflow.yml
-  title: ''
+  title: Okta Onboard User to Group and Application
   type: Arazzo
   url: arazzo/okta-onboard-user-to-group-and-app-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-provision-admin-user-workflow.yml
-  title: ''
+  title: Okta Provision Admin User
   type: Arazzo
   url: arazzo/okta-provision-admin-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-reactivate-suspended-user-workflow.yml
-  title: ''
+  title: Okta Restore Suspended User
   type: Arazzo
   url: arazzo/okta-reactivate-suspended-user-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-reset-and-reenroll-factor-workflow.yml
-  title: ''
+  title: Okta Reset and Re-enroll User Factor
   type: Arazzo
   url: arazzo/okta-reset-and-reenroll-factor-workflow.yml
 - group: design
   href: https://artifacts.apis.io/okta/arazzo/okta-update-group-rule-expression-workflow.yml
-  title: ''
+  title: Okta Update Group Rule Expression
   type: Arazzo
   url: arazzo/okta-update-group-rule-expression-workflow.yml
 - group: company
@@ -1360,119 +1364,123 @@ common:
   url: https://www.okta.com/privacy-policy/
 - group: build
   title: ''
+  type: Integrations
+  url: https://www.okta.com/integrations/
+- group: build
+  title: ''
   type: OpenIntegrationNetwork
   url: https://www.okta.com/integrations/
 - group: agent
-  title: ''
+  title: Okta MCP Server
   type: MCPServer
   url: https://github.com/okta/okta-mcp-server
 - group: build
-  title: ''
+  title: Okta CLI
   type: CLI
   url: https://github.com/okta/okta-cli
 - group: build
-  title: ''
+  title: Okta CLI Client (Go)
   type: CLI
   url: https://github.com/okta/okta-cli-client
 - group: other
-  title: ''
+  title: Terraform Provider for Okta
   type: Terraform
   url: https://github.com/okta/terraform-provider-okta
 - group: other
-  title: ''
+  title: Terraform Provider for Okta PAM
   type: Terraform
   url: https://github.com/okta/terraform-provider-oktapam
 - group: docs
-  title: ''
+  title: Okta Management OpenAPI Spec
   type: OpenAPISource
   url: https://github.com/okta/okta-management-openapi-spec
 - group: build
-  title: ''
+  title: Java SDK
   type: SDKs
   url: https://github.com/okta/okta-sdk-java
 - group: build
-  title: ''
+  title: .NET SDK
   type: SDKs
   url: https://github.com/okta/okta-sdk-dotnet
 - group: build
-  title: ''
+  title: Go SDK
   type: SDKs
   url: https://github.com/okta/okta-sdk-golang
 - group: build
-  title: ''
+  title: Python SDK
   type: SDKs
   url: https://github.com/okta/okta-sdk-python
 - group: build
-  title: ''
+  title: Node.js SDK
   type: SDKs
   url: https://github.com/okta/okta-sdk-nodejs
 - group: build
-  title: ''
+  title: JavaScript Auth SDK
   type: SDKs
   url: https://github.com/okta/okta-auth-js
 - group: build
-  title: ''
+  title: React SDK
   type: SDKs
   url: https://github.com/okta/okta-react
 - group: build
-  title: ''
+  title: Angular SDK
   type: SDKs
   url: https://github.com/okta/okta-angular
 - group: build
-  title: ''
+  title: Vue SDK
   type: SDKs
   url: https://github.com/okta/okta-vue
 - group: build
-  title: ''
+  title: React Native SDK
   type: SDKs
   url: https://github.com/okta/okta-react-native
 - group: build
-  title: ''
+  title: Swift Mobile SDK
   type: SDKs
   url: https://github.com/okta/okta-mobile-swift
 - group: build
-  title: ''
+  title: Kotlin Mobile SDK
   type: SDKs
   url: https://github.com/okta/okta-mobile-kotlin
 - group: build
-  title: ''
+  title: Spring Boot Starter
   type: SDKs
   url: https://github.com/okta/okta-spring-boot
 - group: build
-  title: ''
+  title: Okta Sign-In Widget
   type: SDKs
   url: https://github.com/okta/okta-signin-widget
 - group: build
-  title: ''
+  title: OIDC Middleware (Node)
   type: SDKs
   url: https://github.com/okta/okta-oidc-middleware
 - group: build
-  title: ''
+  title: JWT Verifier (Java)
   type: SDKs
   url: https://github.com/okta/okta-jwt-verifier-java
 - group: build
-  title: ''
+  title: JWT Verifier (Python)
   type: SDKs
   url: https://github.com/okta/okta-jwt-verifier-python
 - group: other
-  title: ''
+  title: Odyssey Design System
   type: DesignSystem
   url: https://github.com/okta/odyssey
 - group: build
-  title: ''
+  title: Workflows Templates
   type: Examples
   url: https://github.com/okta/workflows-templates
 - group: build
-  title: ''
+  title: Customer Detections
   type: Examples
   url: https://github.com/okta/customer-detections
 - group: start
-  title: ''
+  title: Cross-App Access Sandbox
   type: Sandbox
   url: https://xaa.dev/
 - group: other
   href: https://artifacts.apis.io/okta/capabilities/okta-capability-edges.yml
-  title: ''
+  title: Okta Business Capability Map
   type: CapabilityMap
   url: capabilities/okta-capability-edges.yml
 - group: commercial
@@ -2956,7 +2964,7 @@ overview: 'Okta publishes 2 API contracts, indexed on the [APIs.io](https://apis
   The Okta catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Okta''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, signup flow, and 97 more developer resources.'
+  Okta''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, signup flow, and 98 more developer resources.'
 plans:
 - name: Okta Plans Pricing
   plan_count: 8
@@ -2964,7 +2972,7 @@ plans:
 - name: Okta Price Estimates
   plan_count: 0
   slug: okta-price-estimates
-random_paper: 11
+random_paper: 31
 rate_limits:
 - limit_count: 5
   name: Okta Rate Limits
@@ -3012,24 +3020,24 @@ scopes:
   summary_line: 17 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 81.9
+  composite: 79.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.62
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 45.9
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 75.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 81.91
+    uncapped: 79.25
   coverage:
     artifact_dirs: 49
     catalog_earned: 79.0
@@ -3037,7 +3045,7 @@ score:
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -2.6
   facets:
     access_clarity: 93.6
     contract_governance: 45.5
@@ -3050,7 +3058,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 81.8
+  previous_composite: 81.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3070,13 +3078,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 45.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/okta/okta-2026-08-07T190056.png
 security:
 - kind: authentication

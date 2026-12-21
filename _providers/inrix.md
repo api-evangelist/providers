@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: Real-time, historical and predicted speed, travel time and reference speed for INRIX XD and TMC road segments, queried by bounding box, radius, point, segment set or corridor.
@@ -180,7 +184,7 @@ common:
   url: https://inrix.com/feed/
 - group: other
   href: https://artifacts.apis.io/inrix/capabilities/inrix-capability-edges.yml
-  title: ''
+  title: INRIX Business Capability Map
   type: CapabilityMap
   url: capabilities/inrix-capability-edges.yml
 - group: other
@@ -310,67 +314,67 @@ common:
   url: https://inrix.com/contact/
 - group: design
   href: https://artifacts.apis.io/inrix/errors/inrix-error-codes.yml
-  title: ''
+  title: INRIX statusId registry (360 codes)
   type: ErrorCatalog
   url: errors/inrix-error-codes.yml
 - group: design
   href: https://artifacts.apis.io/inrix/errors/inrix-problem-types.yml
-  title: ''
+  title: Error responses derived from the INRIX contracts
   type: ErrorCatalog
   url: errors/inrix-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/inrix/conventions/inrix-conventions.yml
-  title: ''
+  title: INRIX API conventions
   type: Conventions
   url: conventions/inrix-conventions.yml
 - group: design
   href: https://artifacts.apis.io/inrix/lifecycle/inrix-lifecycle.yml
-  title: ''
+  title: INRIX versioning, environments and status
   type: Lifecycle
   url: lifecycle/inrix-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/inrix/changelog/inrix-changelog.yml
-  title: ''
+  title: INRIX parking and SDK release notes
   type: ChangeLog
   url: changelog/inrix-changelog.yml
 - group: start
   href: https://artifacts.apis.io/inrix/sandbox/inrix-sandbox.yml
-  title: ''
+  title: INRIX beta, sandbox and qa environments
   type: Sandbox
   url: sandbox/inrix-sandbox.yml
 - group: build
   href: https://artifacts.apis.io/inrix/packages/inrix-packages.yml
-  title: ''
+  title: INRIX client libraries
   type: Packages
   url: packages/inrix-packages.yml
 - group: build
   href: https://artifacts.apis.io/inrix/packages/inrix-packages.yml
-  title: ''
+  title: INRIX mobile client SDKs
   type: SDKs
   url: packages/inrix-packages.yml
 - group: design
   href: https://artifacts.apis.io/inrix/conformance/inrix-conformance.yml
-  title: ''
+  title: Standards conformance
   type: Conformance
   url: conformance/inrix-conformance.yml
 - group: auth
   href: https://artifacts.apis.io/inrix/conformance/inrix-conformance.yml
-  title: ''
+  title: EU-U.S. Data Privacy Framework certification
   type: Compliance
   url: conformance/inrix-conformance.yml
 - group: design
   href: https://artifacts.apis.io/inrix/data-model/inrix-data-model.yml
-  title: ''
+  title: INRIX entity graph
   type: DataModel
   url: data-model/inrix-data-model.yml
 - group: agent
   href: https://artifacts.apis.io/inrix/skills/_index.yml
-  title: ''
+  title: INRIX agent skills
   type: AgentSkill
   url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/inrix/llms/inrix-llms.txt
-  title: ''
+  title: llms.txt for INRIX
   type: LLMsTxt
   url: llms/inrix-llms.txt
 - group: commercial
@@ -414,7 +418,7 @@ overview: 'INRIX publishes 3 API contracts, indexed on the [APIs.io](https://api
 
 
   INRIX''s developer surface includes authentication, documentation, API reference, getting-started guide, developer console, signup flow, support, and 42 more developer resources.'
-random_paper: 22
+random_paper: 34
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -430,14 +434,14 @@ rules:
   slug: inrix-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 1.39
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 24.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -445,9 +449,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.39
+    base: 49.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.95
+    uncapped: 50.11
   coverage:
     artifact_dirs: 33
     catalog_earned: 44.5
@@ -455,11 +459,11 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.2
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 49.4
+    contract_quality: 49.5
     developer_ergonomics: 71.5
     discoverability: 78.6
     operational_transparency: 26.2
@@ -470,7 +474,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.2
+  previous_composite: 49.9
   provenance:
     conformance: first-party
     contracts:
@@ -485,9 +489,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 24.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

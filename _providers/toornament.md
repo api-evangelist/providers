@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -174,52 +178,52 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/toornament
 - group: company
-  title: ''
+  title: Toornament Website
   type: Website
   url: https://www.toornament.com/
 - group: docs
-  title: ''
+  title: Toornament Developer Documentation
   type: Documentation
   url: https://developer.toornament.com/
 - group: start
-  title: ''
+  title: Getting Started Guide
   type: GettingStarted
   url: https://developer.toornament.com/v2/overview/get-started
 - group: start
-  title: ''
+  title: Toornament Sign Up
   type: Signup
   url: https://www.toornament.com/signup/
 - group: start
-  title: ''
+  title: Toornament Login
   type: Login
   url: https://app.toornament.com/
 - group: commercial
-  title: ''
+  title: API Pricing
   type: Pricing
   url: https://www.toornament.com/en_US/p/tournament-api
 - group: design
   href: https://artifacts.apis.io/toornament/json-ld/toornament-context.jsonld
-  title: ''
+  title: Toornament JSON-LD Context
   type: JSONLD
   url: json-ld/toornament-context.jsonld
 - group: docs
   href: https://artifacts.apis.io/toornament/json-schema/toornament-tournament-schema.json
-  title: ''
+  title: Toornament Tournament Schema
   type: JSONSchema
   url: json-schema/toornament-tournament-schema.json
 - group: design
   href: https://artifacts.apis.io/toornament/json-structure/toornament-tournament-structure.json
-  title: ''
+  title: Toornament Tournament Structure
   type: JSONStructure
   url: json-structure/toornament-tournament-structure.json
 - group: design
   href: https://artifacts.apis.io/toornament/rules/toornament-rules.yml
-  title: ''
+  title: Toornament Spectral Rules
   type: SpectralRules
   url: rules/toornament-rules.yml
 - group: design
   href: https://artifacts.apis.io/toornament/vocabulary/toornament-vocabulary.yml
-  title: ''
+  title: Toornament Vocabulary
   type: Vocabulary
   url: vocabulary/toornament-vocabulary.yml
 - group: company
@@ -293,7 +297,7 @@ plans:
 - name: Toornament Plans Pricing
   plan_count: 3
   slug: toornament-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Toornament Rate Limits
@@ -354,7 +358,7 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 27.3
@@ -362,7 +366,7 @@ score:
     developer_ergonomics: 36.0
     discoverability: 66.1
     operational_transparency: 7.1
-  previous_composite: 39.8
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     contracts:
@@ -376,8 +380,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

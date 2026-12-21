@@ -4,6 +4,6 @@ layout: provider
 name: dishangtie
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 16
 slug: dishangtie
 ---

@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -70,43 +74,101 @@ apis:
   baseurl_source: declared
   description: 4. Advanced methods.
   name: Authologic Advanced API
+  phrasing_intents:
+  - id: deleteConversation
+    intent: Block or delete a verification conversation
+    question: How do I expire a verification process so the user is redirected?
+  phrasing_ops: 1
   slug: authologic-advanced-api
 - baseURL: https://api.authologic.com
   baseurl_source: declared
   description: '7. Product: Affordability assessment'
   name: Authologic Affordability assessment API
+  phrasing_intents:
+  - id: getAffordability
+    intent: Get affordability assessment info for a conversation
+    question: How do I see the affordability assessment settings for a conversation?
+  phrasing_ops: 1
   slug: authologic-affordability-assessment-api
 - baseURL: https://api.authologic.com
   baseurl_source: declared
   description: The Authologic AML API enables Anti-Money Laundering screening combined with identity verification in a single integrated flow for KYC/AML compliance.
   name: Authologic AML API
+  phrasing_intents:
+  - id: getAMLList
+    intent: Get AML list results for a conversation
+    question: What did the AML lists find about the user in a conversation?
+  - id: cancelAMLSubscription
+    intent: Stop AML monitoring for a conversation
+    question: How do I stop AML monitoring for a conversation?
+  phrasing_ops: 2
   slug: authologic-aml-api
 - baseURL: https://api.authologic.com
   baseurl_source: declared
   description: '2. Product: Bank Transactions'
   name: Authologic Bank API
+  phrasing_intents:
+  - id: getBankTransactions
+    intent: List a user's bank transactions
+    question: How do I see the transactions a user shared in a conversation?
+  - id: getBankTransactionsStats
+    intent: Get statistics on shared bank transactions
+    question: What statistics are available for the bank transactions a user shared?
+  - id: getBankTransactionsAccounts
+    intent: List accounts whose transactions were shared
+    question: Which bank accounts did the user share transactions from?
+  phrasing_ops: 3
   slug: authologic-bank-api
 - baseURL: https://api.authologic.com
   baseurl_source: declared
   description: 1. Base Methods needed for the verification process.
   name: Authologic Conversation API
+  phrasing_intents:
+  - id: createConversation
+    intent: Start a user identity verification
+    question: How do I start a user identity verification process?
+  - id: getConversation
+    intent: Get a verification process's status
+    question: Has the user finished their identity verification?
+  phrasing_ops: 2
   slug: authologic-conversation-api
 - baseURL: https://api.authologic.com
   baseurl_source: declared
   description: '8. Product: Database Verification'
   name: Authologic Database Verification API
+  phrasing_intents:
+  - id: getDbV
+    intent: Get database verification results for a conversation
+    question: What did the database verification find for a conversation?
+  phrasing_ops: 1
   slug: authologic-database-verification-api
 - baseURL: https://api.authologic.com
   baseurl_source: declared
   description: 6. Enterprise Integration
   name: Authologic Enterprise Integration API
+  phrasing_intents:
+  - id: nextStep
+    intent: Submit user input to the next verification step
+    question: How do I send the user's input to the next page of an identity verification flow?
+  - id: currentStep
+    intent: Get the current verification step
+    question: What page is the user on in an identity verification flow?
+  phrasing_ops: 2
   slug: authologic-enterprise-integration-api
 - baseURL: https://api.authologic.com
   baseurl_source: declared
   description: '5. Advanced: Metadata'
   name: Authologic Metadata API
+  phrasing_intents:
+  - id: getMetadata
+    intent: Get identity metadata from a verification conversation
+    question: What information was collected during a user's identity verification?
+  - id: getMedia
+    intent: Download a media file from a verification conversation
+    question: How do I download the photo or video a user uploaded during identity verification?
+  phrasing_ops: 2
   slug: authologic-metadata-api
-artifact_total: 37
+artifact_total: 40
 asyncapis:
 - description: ''
   name: Authologic Callbacks Webhooks
@@ -114,7 +176,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/authologic/capabilities/authologic-capability-edges.yml
-  title: ''
+  title: Authologic Business Capability Map
   type: CapabilityMap
   url: capabilities/authologic-capability-edges.yml
 - group: other
@@ -164,6 +226,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://authologic.com/privacy-policy/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://authologic.com/integrations
 - group: auth
   href: https://artifacts.apis.io/authologic/authentication/authologic-authentication.yml
   title: ''
@@ -323,6 +389,13 @@ finops:
   slug: authologic-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/authologic.png
+integrations:
+- description: Integration with national eID infrastructures across multiple European countries for government-backed identity verification.
+  name: European eID Networks
+- description: Connection to Bank ID systems in Poland, Sweden, Norway, and other markets for bank-verified identity assurance.
+  name: Bank ID Systems
+- description: Designed to integrate alongside existing KYC/AML infrastructure as modular workflow components.
+  name: Existing KYC Workflows
 layout: provider
 mcp_servers:
 - description: Authologic publishes no MCP server. This is a DERIVED candidate tool list computed from the 14 operations of the published Authologic Customer API (OpenAPI 3.1.0, API version 1.1) — what an MCP server
@@ -338,12 +411,12 @@ overview: 'Authologic publishes 1 API contract, indexed on the [APIs.io](https:/
   The Authologic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Authologic''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, signup flow, authentication, sandbox, and 33 more developer resources.'
+  Authologic''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, signup flow, authentication, sandbox, and 34 more developer resources.'
 plans:
 - name: Authologic Plans Pricing
   plan_count: 0
   slug: authologic-plans-pricing
-random_paper: 7
+random_paper: 31
 rate_limits:
 - limit_count: 0
   name: Authologic Rate Limits
@@ -368,14 +441,14 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.0
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.13
+      contribution: 2.36
       facet: regulatory
       mean: 17.9
-      score: 32.1
+      score: 33.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -385,7 +458,7 @@ score:
       weight: 0.1
     base: 51.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.02
+    uncapped: 53.24
   coverage:
     artifact_dirs: 38
     catalog_earned: 41.5
@@ -393,7 +466,7 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.2
   facets:
     access_clarity: 29.8
     contract_governance: 31.8
@@ -401,7 +474,7 @@ score:
     developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 53.4
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -414,12 +487,18 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: eidas
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 33.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

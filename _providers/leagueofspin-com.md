@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -91,7 +95,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/leagueofspin-com/capabilities/leagueofspin-com-capability-edges.yml
-  title: ''
+  title: League of Spin Business Capability Map
   type: CapabilityMap
   url: capabilities/leagueofspin-com-capability-edges.yml
 - group: agent
@@ -165,7 +169,7 @@ overview: 'League of Spin publishes 1 API contract, indexed on the [APIs.io](htt
 
 
   League of Spin''s developer surface includes documentation and 12 more developer resources.'
-random_paper: 22
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -181,18 +185,18 @@ rules:
   slug: leagueofspin-com-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 32.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: -0.2
       facet: regulatory
       mean: 13.3
-      score: 12.7
+      score: 12.0
       weight: 0.15
     base: 32.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.39
+    uncapped: 32.29
   coverage:
     artifact_dirs: 16
     catalog_earned: 41.5
@@ -208,7 +212,7 @@ score:
     developer_ergonomics: 15.6
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 32.5
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -224,9 +228,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 12.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

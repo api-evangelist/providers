@@ -18,7 +18,7 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-12-12'
+  score: 24.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -229,7 +233,7 @@ apis:
 - description: Aloha Cloud-specific endpoints including the In-Store API server (gRPC, default port 50051, 127.0.0.1) for local POS connectivity and the Business Services Layer (BSL) Order Service for routing online
   name: Aloha Cloud APIs
   slug: aloha-cloud-api
-artifact_total: 116
+artifact_total: 145
 collections:
 - collection_type: postman
   name: BSP HMAC Examples
@@ -259,10 +263,100 @@ collections:
   name: NCR Voyix Commerce Platform APIs
   slug: open-ncr-voyix-commerce-platform
 common:
+- group: design
+  href: https://artifacts.apis.io/ncr/rules/ncr-voyix-commerce-platform-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ncr-voyix-commerce-platform-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ncr/rules/ncr-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ncr-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ncr/rules/ncr-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ncr-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ncr/rules/ncr-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ncr-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ncr/json-ld/ncr-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ncr-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/ncr/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ncr/data-model/ncr-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ncr-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ncr/errors/ncr-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ncr-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ncr/conformance/ncr-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ncr-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ncr/overlays/ncr-catalog-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ncr-catalog-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/ncr/llms/ncr-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ncr-llms.txt
+- group: other
+  href: https://artifacts.apis.io/ncr/hosts/ncr-hosts.yml
+  title: ''
+  type: X-Hosts
+  url: hosts/ncr-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ncr/integrations/ncr-integration-edges.yml
+  title: ''
+  type: X-IntegrationEdges
+  url: integrations/ncr-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ncr/vendors/ncr-vendors.yml
+  title: ''
+  type: X-Vendors
+  url: vendors/ncr-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.ncrvoyix.com/legal/legal-notice
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.ncrvoyix.com/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.ncrvoyix.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ncrvoyix.com/legal/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.ncrvoyix.com/newsroom
 - group: other
   href: https://artifacts.apis.io/ncr/capabilities/ncr-capability-edges.yml
-  title: ''
-  type: CapabilityMap
+  title: NCR Voyix Business Capability Map
+  type: X-CapabilityMap
   url: capabilities/ncr-capability-edges.yml
 - group: company
   title: ''
@@ -455,6 +549,72 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ncr.png
 json_schemas:
+- name: CartLineInput
+  property_count: 3
+  slug: ncr-cart-line-input
+- name: CartLine
+  property_count: 5
+  slug: ncr-cart-line
+- name: Cart
+  property_count: 4
+  slug: ncr-cart
+- name: CategoryNode
+  property_count: 6
+  slug: ncr-category-node
+- name: Group
+  property_count: 5
+  slug: ncr-group
+- name: ItemCodeList
+  property_count: 1
+  slug: ncr-item-code-list
+- name: ItemInput
+  property_count: 7
+  slug: ncr-item-input
+- name: ItemPage
+  property_count: 1
+  slug: ncr-item-page
+- name: ItemPriceInput
+  property_count: 5
+  slug: ncr-item-price-input
+- name: ItemPrice
+  property_count: 6
+  slug: ncr-item-price
+- name: Item
+  property_count: 7
+  slug: ncr-item
+- name: LoginRequest
+  property_count: 2
+  slug: ncr-login-request
+- name: OrderInput
+  property_count: 4
+  slug: ncr-order-input
+- name: Order
+  property_count: 6
+  slug: ncr-order
+- name: OrderSearch
+  property_count: 2
+  slug: ncr-order-search
+- name: SiteInput
+  property_count: 8
+  slug: ncr-site-input
+- name: Site
+  property_count: 9
+  slug: ncr-site
+- name: SiteSearch
+  property_count: 2
+  slug: ncr-site-search
+- name: TokenResponse
+  property_count: 2
+  slug: ncr-token-response
+- name: UserInput
+  property_count: 4
+  slug: ncr-user-input
+- name: UserProfile
+  property_count: 5
+  slug: ncr-user-profile
+- name: User
+  property_count: 5
+  slug: ncr-user
 - name: Address
   property_count: 5
   slug: ncr-voyix-commerce-platform-address
@@ -637,6 +797,10 @@ json_structures:
   property_count: 5
   slug: ncr-voyix-commerce-platform-user-structure
 jsonld:
+- class_count: 25
+  name: Ncr Context
+  property_count: 61
+  slug: ncr-context
 - class_count: 29
   name: Ncr Voyix Commerce Platform Context
   property_count: 65
@@ -649,10 +813,10 @@ network: true
 overview: 'NCR Voyix is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including NCR Catalog API, NCR Category API, NCR Order API, and 5 more. Tagged areas include Restaurant, Retail, Banking, Point-of-Sale, and Commerce.
 
 
-  The NCR Voyix catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The NCR Voyix catalog on APIs.io includes 2 JSON-LD contexts and 4 Spectral governance rulesets.
 
 
-  NCR Voyix''s developer surface includes engineering blog, authentication, documentation, and 18 more developer resources.'
+  NCR Voyix''s developer surface includes support, engineering blog, authentication, documentation, and 36 more developer resources.'
 plans:
 - name: NCR Voyix Plans Pricing
   plan_count: 2
@@ -682,7 +846,7 @@ press:
 - date: ''
   title: NCR Voyix Unveils AI-Accelerated Suite of Applications on ...
   url: https://investor.ncrvoyix.com/news-releases/news-release-details/ncr-voyix-unveils-ai-accelerated-suite-applications-voyix/
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: NCR Voyix Rate Limits
@@ -699,6 +863,18 @@ rules:
     info: 2
     warn: 3
   slug: ncr-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: NCR Voyix API Rules
+  rule_count: 69
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 6
+  slug: ncr-rules
 - authorship: generated
   effective_rule_count: 50
   extends:
@@ -723,15 +899,15 @@ rules:
     warn: 18
   slug: ncr-voyix-commerce-platform-spectral-rules
 score:
-  band: emerging
-  composite: 24.9
+  band: thin
+  composite: 30.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.76
+      contribution: -0.64
       facet: regulatory
       mean: 20.4
-      score: 8.7
+      score: 16.1
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -739,41 +915,44 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 25.1
+    base: 29.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.86
+    uncapped: 30.52
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 59.0
+    artifact_dirs: 35
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.0
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 5.6
   facets:
-    access_clarity: 4.3
-    contract_governance: 27.3
-    contract_quality: 29.7
-    developer_ergonomics: 26.7
-    discoverability: 69.6
-    operational_transparency: 9.5
-  previous_composite: 27.8
+    access_clarity: 21.3
+    contract_governance: 31.8
+    contract_quality: 18.9
+    developer_ergonomics: 33.1
+    discoverability: 71.4
+    operational_transparency: 23.8
+  previous_composite: 24.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
-      derived: 7
-      marker_coverage: 87.5
+      derived: 0
+      marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 8.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 16.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -787,6 +966,18 @@ security:
   name: NCR Voyix Domain Security
   slug: ncr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: ncr-create-and-retrieve-site
+  slug: ncr-create-and-retrieve-site
+- name: ncr-create-full-catalog-item
+  slug: ncr-create-full-catalog-item
+- name: ncr-order-create-and-retrieve
+  slug: ncr-order-create-and-retrieve
+- name: ncr-provisioning-create-update-user
+  slug: ncr-provisioning-create-update-user
+- name: ncr-selling-create-cart-and-add-items
+  slug: ncr-selling-create-cart-and-add-items
 slug: ncr
 tags:
 - Restaurant

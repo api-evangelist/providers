@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: API for integrating apps with Big Cartel e‑commerce platform
@@ -138,14 +142,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.bigcartel.com/resources/policies/privacy-policy
-coverage:
-  checked: '2026-11-29'
-  detail: Developers site returns a JavaScript challenge and renders content only in a browser, preventing machine‑readable spec discovery.
-  evidence:
-  - status: 200
-    url: https://developers.bigcartel.com
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-11-29'
 description: Big Cartel provides an e‑commerce platform that enables independent creators, artists, and small businesses to set up online stores quickly and affordably. The service offers customizable templates, product management, payment processing, and marketing tools, allowing sellers to focus on their craft while the platform handles the technical and transactional aspects. With a free tier and paid plans, Big Cartel supports a range of needs from hobbyists to growing brands, emphasizing simplicity, low cost, and community support.
 image: https://images.prismic.io/bigcartel-staging/aC5zuCdWJ-7kSawy_opengraph.png?auto=format,compress&rect=0,0,1200,630&w=2400&h=1260
@@ -162,29 +158,29 @@ plans:
 - name: Big Cartel Plans Pricing
   plan_count: 2
   slug: big-cartel-plans-pricing
-random_paper: 6
+random_paper: 26
 score:
   band: thin
-  composite: 27.5
+  composite: 27.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.54
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 11.5
       weight: 0.15
     base: 28.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.49
+    uncapped: 27.75
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.2
   facets:
     access_clarity: 44.7
     contract_governance: 0.0
@@ -198,7 +194,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.0
+  previous_composite: 27.5
   provenance:
     mcp: unknown
   regulatory:
@@ -206,9 +202,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 11.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -218,7 +214,7 @@ security:
 - kind: domain-security
   name: Big Cartel Domain Security
   slug: big-cartel-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: big-cartel
 tags:
 - E-Commerce

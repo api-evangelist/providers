@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -325,7 +329,7 @@ plans:
 - name: Limitless Plans Pricing
   plan_count: 1
   slug: limitless-ai-plans-pricing
-random_paper: 25
+random_paper: 29
 rate_limits:
 - limit_count: 2
   name: Limitless Rate Limits
@@ -354,14 +358,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 1.68
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 26.3
       weight: 0.15
     base: 40.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.92
+    uncapped: 41.91
   coverage:
     artifact_dirs: 32
     catalog_earned: 40.5
@@ -369,7 +373,7 @@ score:
     catalog_gap: 74.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
@@ -377,7 +381,7 @@ score:
     developer_ergonomics: 55.2
     discoverability: 66.7
     operational_transparency: 21.4
-  previous_composite: 43.1
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -393,9 +397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -410,7 +414,7 @@ security:
 - kind: domain-security
   name: Limitless Domain Security
   slug: limitless-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: DNSSEC · DMARC
 skill_count: 3
 skills:
 - name: Export and erase Limitless data

@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.4
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -60,16 +64,82 @@ apis:
   baseurl_source: spec
   description: Manage connections
   name: Deck Connection API
+  phrasing_intents:
+  - id: postConnectionPublicTokenExchange
+    intent: Exchange a public token for an access token
+    question: How do I turn a Link public token into an access token?
+  - id: postConnectionContext
+    intent: Get connection status details
+    question: What is the current status of a connection?
+  - id: postConnectionAccounts
+    intent: List account numbers on a connection
+    question: Which account numbers are linked to a connection?
+  - id: postConnectionAccountsSelect
+    intent: Select which accounts to include
+    question: How do I choose which accounts a connection pulls?
+  - id: postConnectionAccessTokenInvalidate
+    intent: Rotate a connection's access token
+    question: How do I rotate a connection's access token?
+  - id: postConnectionAutoRefreshUpdate
+    intent: Turn auto-refresh on or off
+    question: Can I stop auto-refreshing a connection's data?
+  - id: postConnectionRefresh
+    intent: Refresh a connection's data
+    question: How do I force a connection to pull fresh data?
+  - id: postConnectionWebhookUpdate
+    intent: Set a webhook URL for a connection
+    question: Where does a connection's webhook events get sent?
+  phrasing_ops: 9
   slug: deck-connection-api
 - baseURL: https://sandbox.deck.co/api/v1
   baseurl_source: spec
   description: Endpoints related to jobs.
   name: Deck Jobs API
+  phrasing_intents:
+  - id: postJobsSubmit
+    intent: Submit a job to run
+    question: How do I send a job request with its input parameters?
+  - id: postJobsMfaAnswer
+    intent: Answer an MFA challenge
+    question: How do I send the MFA code back after a challenge?
+  - id: postJobsDocumentsList
+    intent: List documents for a connection
+    question: Which documents are available for my connection?
+  - id: postJobsDocumentsFile
+    intent: Download a document file
+    question: How do I get the raw file for a document?
+  phrasing_ops: 4
   slug: deck-jobs-api
 - baseURL: https://sandbox.deck.co/api/v1
   baseurl_source: spec
   description: These endpoints are used by the Link widget. They can also be used for creating your own UX experience and connecting data from utility data sources.
   name: Deck Link API
+  phrasing_intents:
+  - id: postLinkTokenCreate
+    intent: Create a Link session token
+    question: How do I give a customer a way to securely connect their bank accounts through Link?
+  - id: postLinkInfo
+    intent: Get the client name and logo for Link
+    question: What client name and logo appear on the Link widget?
+  - id: postLinkSources
+    intent: Search data sources available in Link
+    question: Which data sources can a user connect to in Link?
+  - id: postLinkConnect
+    intent: Connect to a utility data source with credentials
+    question: How do I send login credentials to a utility data source through Link?
+  - id: postLinkConnectionStatus
+    intent: Check the status of a connection attempt
+    question: Has the connection to the utility data source been established?
+  - id: postLinkAuthenticationMfaGet
+    intent: Get the MFA security question
+    question: What security question does the utility data source ask for multi-factor authentication?
+  - id: postLinkAuthenticationMfaAnswer
+    intent: Answer the MFA security question
+    question: How do I submit the multi-factor authentication code in Link?
+  - id: postLinkAccountSelect
+    intent: Select accounts to connect
+    question: How do I choose which accounts a user connects to?
+  phrasing_ops: 10
   slug: deck-link-api
 artifact_total: 14
 asyncapis:
@@ -228,19 +298,19 @@ common:
   type: Attestations
   url: compliance/deck-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/buildwithdeck/deck-plugins
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://deck.co/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.deck.co/.well-known/agent-skills/index.json
 - group: agent
-  title: ''
+  title: Agent Skills Index
   type: AgentSkills
   url: https://docs.deck.co/.well-known/skills/index.json
 created: '2026-10-20'
@@ -275,7 +345,7 @@ plans:
 - name: Deck Plans Pricing
   plan_count: 4
   slug: deck-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Deck Rate Limits
@@ -295,14 +365,14 @@ rules:
   slug: deck-rules
 score:
   band: strong
-  composite: 55.7
+  composite: 56.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.13
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 29.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -312,15 +382,15 @@ score:
       weight: 0.1
     base: 54.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.74
+    uncapped: 56.01
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 66.0
     catalog_earned_first_party: 20.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.3
   facets:
     access_clarity: 57.4
     contract_governance: 19.7
@@ -334,7 +404,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.7
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

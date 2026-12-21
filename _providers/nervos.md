@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Public JSON-RPC 2.0 interface to Nervos CKB nodes for querying chain state (blocks, transactions, cells), submitting signed transactions, and subscribing to new-tip events over WebSocket. Unauthentica
@@ -162,11 +166,11 @@ common:
   url: asyncapi/nervos-ckb-subscriptions.yml
 - group: operate
   href: https://artifacts.apis.io/nervos/changelog/nervos-changelog.yml
-  title: ''
+  title: CKB node releases (structured)
   type: ChangeLog
   url: changelog/nervos-changelog.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/nervosnetwork/ai-test-agent
 created: '2026-07-17'
@@ -188,21 +192,21 @@ overview: 'Nervos is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Nervos'' developer surface includes documentation, getting-started guide, API reference, changelog, CLI, authentication, sandbox, and 17 more developer resources.'
-random_paper: 25
+random_paper: 29
 score:
   band: thin
-  composite: 37.1
+  composite: 37.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: -0.4
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 12.4
       weight: 0.15
     base: 37.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.08
+    uncapped: 37.32
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -218,7 +222,7 @@ score:
     developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 33.3
-  previous_composite: 36.9
+  previous_composite: 37.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -228,9 +232,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 12.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -245,7 +249,7 @@ security:
 - kind: domain-security
   name: Nervos Domain Security
   slug: nervos-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: nervos
 tags:
 - Company

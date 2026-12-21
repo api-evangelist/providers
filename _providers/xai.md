@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -16,9 +17,9 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: bearer
     cli: na
     consent_identity: signal
@@ -26,26 +27,30 @@ agent_readiness:
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    model_metadata: full
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-12-12'
+  score: 48.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -53,7 +58,7 @@ agentic_access:
   operation_count: 33
   slug: xai-agentic-access
   summary_line: 33 operations · 15 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.x.ai/v1
   baseurl_source: declared
@@ -273,11 +278,24 @@ apis:
     question: Did my video generation job finish successfully?
   phrasing_ops: 4
   slug: xai-videos-api
-artifact_total: 30
+- baseURL: https://api.x.ai/v1
+  baseurl_source: declared
+  description: The Me API from xAI, for me.
+  name: xAI Me API
+  slug: xai-me-api
+- baseURL: https://api.x.ai/v1
+  baseurl_source: declared
+  description: The Skills API from xAI, for skills.
+  name: xAI Skills API
+  slug: xai-skills-api
+artifact_total: 85
 asyncapis:
 - description: 'AsyncAPI 2.6 description of xAI''s documented WebSocket APIs: - Real-time Speech-to-Text (STT) streaming at wss://api.x.ai/v1/stt - Voice Agent (bidirectional speech-to-speech) at wss://api.x.ai/v1/rea'
   name: xAI Realtime WebSocket APIs
   slug: xai-asyncapi
+- description: ''
+  name: Xai Webhooks
+  slug: xai-webhooks
 collections:
 - collection_type: open
   name: xAI's REST v1 API
@@ -287,8 +305,272 @@ collections:
   slug: open-xai
 common:
 - group: other
-  href: https://artifacts.apis.io/xai/capabilities/xai-capability-edges.yml
   title: ''
+  type: DataSubjectRequest
+  url: https://spacexsi.com/privacy-portal
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://spacexsi.com/legal/privacy-policy
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://spacexsi.com/legal/subprocessor-list
+- group: learn
+  title: ''
+  type: TrainingDataSummary
+  url: https://media.x.ai/v1/website/public-summary-of-training-content-for-grok-4.7-ccaa1b02.pdf
+- group: start
+  title: ''
+  type: Login
+  url: https://console.x.ai/login
+- group: operate
+  href: https://artifacts.apis.io/xai/changelog/xai-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/xai-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-video.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-video.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-usage.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-usage.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-tokenize.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-tokenize.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-sample.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-sample.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-models.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-models.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-management-billing.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-management-billing.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-image.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-image.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-files.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-files.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-embed.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-embed.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-documents.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-documents.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-deferred.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-deferred.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-chat.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-chat.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-batch.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-batch.proto
+- group: other
+  href: https://artifacts.apis.io/xai/grpc/xai-auth.proto
+  title: ''
+  type: Protobuf
+  url: grpc/xai-auth.proto
+- group: auth
+  href: https://artifacts.apis.io/xai/well-known/xai-x-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/xai-x-security.txt
+- group: design
+  href: https://artifacts.apis.io/xai/rules/xai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/xai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/xai/rules/xai-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/xai-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/xai/json-ld/xai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/xai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/xai/vocabulary/xai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/xai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/xai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/xai/asyncapi/xai-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/xai-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/xai/data-model/xai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/xai-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://spacexsi.com/security
+- group: operate
+  href: https://artifacts.apis.io/xai/lifecycle/xai-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/xai-lifecycle.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.x.ai/
+- group: design
+  href: https://artifacts.apis.io/xai/lifecycle/xai-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/xai-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/xai/errors/xai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/xai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/xai/conformance/xai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/xai-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/xai/overlays/xai-api-key-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/xai-api-key-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/xai/llms/xai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/xai-llms.txt
+- group: build
+  href: https://artifacts.apis.io/xai/mcp/xai-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/xai-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/xai/mcp/xai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/xai-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/xai/well-known/xai-spacexsi-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/xai-spacexsi-security.txt
+- group: auth
+  href: https://artifacts.apis.io/xai/well-known/xai-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/xai-security.txt
+- group: auth
+  href: https://artifacts.apis.io/xai/well-known/xai-grok-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/xai-grok-security.txt
+- group: agent
+  href: https://artifacts.apis.io/xai/well-known/xai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/xai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/xai/hosts/xai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/xai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/xai/integrations/xai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/xai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/xai/vendors/xai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/xai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/xai/packages/xai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/xai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/xai/packages/xai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/xai-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://x.ai/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://spacexsi.com/legal/help-center/non-consensual-intimate-content
+- group: auth
+  title: ''
+  type: Security
+  url: https://spacexsi.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://spacexsi.com/legal/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://x.ai/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://spacexsi.com/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://spacexsi.com/memphis/leadership
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.grok.com/developers/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.grok.com/overview
+- group: other
+  href: https://artifacts.apis.io/xai/capabilities/xai-capability-edges.yml
+  title: xAI Business Capability Map
   type: CapabilityMap
   url: capabilities/xai-capability-edges.yml
 - group: company
@@ -362,6 +644,147 @@ finops:
   slug: xai-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/xai.png
+json_schemas:
+- name: ApiKey
+  property_count: 12
+  slug: xai-api-key
+- name: ChatRequest
+  property_count: 25
+  slug: xai-chat-request
+- name: ChatResponse
+  property_count: 9
+  slug: xai-chat-response
+- name: CompleteRequest
+  property_count: 9
+  slug: xai-complete-request
+- name: CompleteResponse
+  property_count: 5
+  slug: xai-complete-response
+- name: DeleteFileResponse
+  property_count: 3
+  slug: xai-delete-file-response
+- name: DeleteStoredCompletionResponse
+  property_count: 3
+  slug: xai-delete-stored-completion-response
+- name: DeletedSkill
+  property_count: 3
+  slug: xai-deleted-skill
+- name: EditImageRequest
+  property_count: 9
+  slug: xai-edit-image-request
+- name: EditVideoRequest
+  property_count: 5
+  slug: xai-edit-video-request
+- name: EmbeddingModel
+  property_count: 11
+  slug: xai-embedding-model
+- name: EmbeddingRequest
+  property_count: 6
+  slug: xai-embedding-request
+- name: EmbeddingResponse
+  property_count: 4
+  slug: xai-embedding-response
+- name: ExtendVideoRequest
+  property_count: 5
+  slug: xai-extend-video-request
+- name: File
+  property_count: 7
+  slug: xai-file
+- name: GenerateImageRequest
+  property_count: 7
+  slug: xai-generate-image-request
+- name: GenerateVideoRequest
+  property_count: 9
+  slug: xai-generate-video-request
+- name: GeneratedImageResponse
+  property_count: 2
+  slug: xai-generated-image-response
+- name: GetMeResponse
+  property_count: 6
+  slug: xai-get-me-response
+- name: ImageGenerationModel
+  property_count: 11
+  slug: xai-image-generation-model
+- name: LanguageModel
+  property_count: 14
+  slug: xai-language-model
+- name: ListEmbeddingModelsResponse
+  property_count: 1
+  slug: xai-list-embedding-models-response
+- name: ListFilesResponse
+  property_count: 2
+  slug: xai-list-files-response
+- name: ListImageGenerationModelsResponse
+  property_count: 1
+  slug: xai-list-image-generation-models-response
+- name: ListLanguageModelsResponse
+  property_count: 1
+  slug: xai-list-language-models-response
+- name: ListModelsResponse
+  property_count: 2
+  slug: xai-list-models-response
+- name: ListVideoGenerationModelsResponse
+  property_count: 1
+  slug: xai-list-video-generation-models-response
+- name: MessageRequest
+  property_count: 12
+  slug: xai-message-request
+- name: MessageResponse
+  property_count: 8
+  slug: xai-message-response
+- name: ModelRequest
+  property_count: 26
+  slug: xai-model-request
+- name: ModelResponse
+  property_count: 32
+  slug: xai-model-response
+- name: Model
+  property_count: 4
+  slug: xai-model
+- name: SampleRequest
+  property_count: 18
+  slug: xai-sample-request
+- name: SampleResponse
+  property_count: 7
+  slug: xai-sample-response
+- name: SearchRequest
+  property_count: 8
+  slug: xai-search-request
+- name: SearchResponse
+  property_count: 1
+  slug: xai-search-response
+- name: SkillList
+  property_count: 5
+  slug: xai-skill-list
+- name: Skill
+  property_count: 7
+  slug: xai-skill
+- name: StartDeferredResponse
+  property_count: 1
+  slug: xai-start-deferred-response
+- name: TokenizeRequest
+  property_count: 3
+  slug: xai-tokenize-request
+- name: TokenizeResponse
+  property_count: 1
+  slug: xai-tokenize-response
+- name: UploadFileMultipartRequest
+  property_count: 3
+  slug: xai-upload-file-multipart-request
+- name: UploadSkillMultipartRequest
+  property_count: 1
+  slug: xai-upload-skill-multipart-request
+- name: VideoGenerationModel
+  property_count: 9
+  slug: xai-video-generation-model
+- name: VideoResponse
+  property_count: 6
+  slug: xai-video-response
+jsonld:
+- class_count: 120
+  name: Xai Context
+  property_count: 217
+  slug: xai-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at docs.x.ai over HTTP; 4 tools listed.
@@ -371,20 +794,20 @@ modified: '2026-10-06'
 name: xAI
 nav: Providers
 network: true
-overview: 'xAI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Api Key API, Chat API, Complete API, and 14 more. Tagged areas include Artificial Intelligence, LLM, Foundation Models, Grok, and Generative AI.
+overview: 'xAI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Api Key API, Chat API, Complete API, and 16 more. Tagged areas include Artificial Intelligence, LLM, Foundation Models, Grok, and Generative AI.
 
 
-  The xAI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The xAI catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  xAI''s developer surface includes engineering blog, authentication, documentation, and 11 more developer resources.'
+  xAI''s developer surface includes changelog, support, pricing, getting-started guide, API reference, engineering blog, authentication, and 63 more developer resources.'
 plans:
 - name: xAI Plans Pricing
   plan_count: 3
   slug: xai-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
-- limit_count: 3
+- limit_count: 4
   name: xAI Rate Limits
   slug: xai-rate-limits
 rules:
@@ -400,16 +823,28 @@ rules:
     info: 0
     warn: 7
   slug: xai-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 89
+  extends:
+  - spectral:oas
+  name: xAI API Rules
+  rule_count: 48
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 1
+    warn: 6
+  slug: xai-rules
 score:
-  band: thin
-  composite: 32.6
+  band: exemplar
+  composite: 67.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.45
+      contribution: 4.5
       facet: regulatory
       mean: 17.9
-      score: 20.9
+      score: 47.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -417,42 +852,48 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.86
+    base: 64.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.6
+    uncapped: 67.94
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 46.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 68.3
+    artifact_dirs: 38
+    catalog_earned: 77.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 35.3
   facets:
-    access_clarity: 12.8
-    contract_governance: 11.4
-    contract_quality: 53.1
-    developer_ergonomics: 30.2
-    discoverability: 68.3
-    operational_transparency: 21.4
-  previous_composite: 32.8
+    access_clarity: 55.3
+    contract_governance: 35.6
+    contract_quality: 71.2
+    developer_ergonomics: 55.2
+    discoverability: 88.3
+    operational_transparency: 85.7
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
-      total: 17
+      marker_coverage: 100.0
+      total: 19
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 47.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -473,7 +914,19 @@ security:
 - kind: trust-center
   name: xAI Trust Center
   slug: xai-trust-center
-  summary_line: HIPAA, GDPR
+  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 5
+skills:
+- name: xai-chat-completion-flow
+  slug: xai-chat-completion-flow
+- name: xai-files-workflow
+  slug: xai-files-workflow
+- name: xai-images-create-and-edit
+  slug: xai-images-create-and-edit
+- name: xai-manage-files
+  slug: xai-manage-files
+- name: xai-manage-response
+  slug: xai-manage-response
 slug: xai
 tags:
 - Artificial Intelligence

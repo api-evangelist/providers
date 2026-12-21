@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: derived
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-12-12'
+  score: 33.1
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
@@ -52,7 +56,7 @@ agentic_access:
   operation_count: 100
   slug: microsoft-azure-event-hubs-agentic-access
   summary_line: 100 operations · 55 acting
-api_count: 3
+api_count: 1
 apis:
 - baseURL: https://{namespace}.servicebus.windows.net
   baseurl_source: declared
@@ -352,36 +356,6 @@ apis:
     question: How do I revoke a private endpoint connection to my namespace?
   phrasing_ops: 4
   slug: microsoft-azure-event-hubs-private-endpoint-connections-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Operations for managing authorization rules and access keys.
-  name: Azure Event Hubs Authorization Rules API
-  slug: microsoft-azure-event-hubs-authorization-rules-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Operations for managing disaster recovery (Geo-DR) configurations.
-  name: Azure Event Hubs Disaster Recovery Configs API
-  slug: microsoft-azure-event-hubs-disaster-recovery-configs-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Operations for managing event hubs within a namespace.
-  name: Azure Event Hubs Event Hubs API
-  slug: microsoft-azure-event-hubs-event-hubs-api
-- baseURL: https://{namespace}.servicebus.windows.net
-  baseurl_source: declared
-  description: Operations for sending events to Azure Event Hubs, including single events, batch events, partition-specific events, and events with publisher identity.
-  name: Azure Event Hubs Events API
-  slug: microsoft-azure-event-hubs-events-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Operations for managing Event Hubs namespaces.
-  name: Azure Event Hubs Namespaces API
-  slug: microsoft-azure-event-hubs-namespaces-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Operations for managing schema groups in the Schema Registry.
-  name: Azure Event Hubs Schema Registry API
-  slug: microsoft-azure-event-hubs-schema-registry-api
 arazzos:
 - description: Create a Geo-DR alias pairing a primary namespace to a secondary, then poll the configuration until replication provisioning succeeds.
   name: Microsoft Azure Event Hubs Configure Geo-Disaster Recovery Pairing
@@ -407,7 +381,7 @@ arazzos:
 - description: Capture the current connection strings for an authorization rule, regenerate one of the keys, and read back the new credentials.
   name: Microsoft Azure Event Hubs Rotate Namespace Keys
   slug: microsoft-azure-event-hubs-rotate-namespace-keys-workflow
-artifact_total: 100
+artifact_total: 94
 asyncapis:
 - description: Azure Event Hubs is a big data streaming platform and event ingestion service that can receive and process millions of events per second. This AsyncAPI specification describes the event-driven messagi
   name: Azure Event Hubs Messaging API
@@ -585,7 +559,7 @@ common:
   url: finops/microsoft-azure-event-hubs-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-event-hubs/capabilities/microsoft-azure-event-hubs-capability-edges.yml
-  title: ''
+  title: Azure Event Hubs Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-event-hubs-capability-edges.yml
 - group: agent
@@ -614,42 +588,42 @@ common:
   url: https://www.postman.com/kinlaneapi/azure-event-hubs/overview
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-event-hubs/arazzo/microsoft-azure-event-hubs-configure-disaster-recovery-pairing-workflow.yml
-  title: ''
+  title: Microsoft Azure Event Hubs Configure Geo-Disaster Recovery Pairing
   type: Arazzo
   url: arazzo/microsoft-azure-event-hubs-configure-disaster-recovery-pairing-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-event-hubs/arazzo/microsoft-azure-event-hubs-configure-event-hub-capture-workflow.yml
-  title: ''
+  title: Microsoft Azure Event Hubs Configure Event Hub Capture to Blob Storage
   type: Arazzo
   url: arazzo/microsoft-azure-event-hubs-configure-event-hub-capture-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-event-hubs/arazzo/microsoft-azure-event-hubs-create-event-hub-with-consumer-group-workflow.yml
-  title: ''
+  title: Microsoft Azure Event Hubs Create an Event Hub with a Consumer Group
   type: Arazzo
   url: arazzo/microsoft-azure-event-hubs-create-event-hub-with-consumer-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-event-hubs/arazzo/microsoft-azure-event-hubs-lock-down-namespace-network-workflow.yml
-  title: ''
+  title: Microsoft Azure Event Hubs Lock Down a Namespace Network
   type: Arazzo
   url: arazzo/microsoft-azure-event-hubs-lock-down-namespace-network-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-event-hubs/arazzo/microsoft-azure-event-hubs-provision-authorization-rule-and-keys-workflow.yml
-  title: ''
+  title: Microsoft Azure Event Hubs Provision an Authorization Rule and Retrieve Keys
   type: Arazzo
   url: arazzo/microsoft-azure-event-hubs-provision-authorization-rule-and-keys-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-event-hubs/arazzo/microsoft-azure-event-hubs-provision-namespace-with-event-hub-workflow.yml
-  title: ''
+  title: Microsoft Azure Event Hubs Provision a Namespace with an Event Hub
   type: Arazzo
   url: arazzo/microsoft-azure-event-hubs-provision-namespace-with-event-hub-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-event-hubs/arazzo/microsoft-azure-event-hubs-register-schema-group-workflow.yml
-  title: ''
+  title: Microsoft Azure Event Hubs Register a Schema Registry Group
   type: Arazzo
   url: arazzo/microsoft-azure-event-hubs-register-schema-group-workflow.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-event-hubs/arazzo/microsoft-azure-event-hubs-rotate-namespace-keys-workflow.yml
-  title: ''
+  title: Microsoft Azure Event Hubs Rotate Namespace Keys
   type: Arazzo
   url: arazzo/microsoft-azure-event-hubs-rotate-namespace-keys-workflow.yml
 - group: start
@@ -900,7 +874,7 @@ modified: '2026-05-19'
 name: Azure Event Hubs
 nav: Providers
 network: true
-overview: 'Azure Event Hubs publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Messaging API, Operations API, Arm Disaster Recoveries API, and 19 more. Tagged areas include Big Data, Event Streaming, IoT, Message Ingestion, and Real-Time Processing.
+overview: 'Azure Event Hubs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Messaging API, Operations API, Arm Disaster Recoveries API, and 13 more. Tagged areas include Big Data, Event Streaming, IoT, Message Ingestion, and Real-Time Processing.
 
 
   The Azure Event Hubs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
@@ -911,7 +885,7 @@ plans:
 - name: Azure Event Hubs Plans Pricing
   plan_count: 7
   slug: microsoft-azure-event-hubs-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 7
   name: Azure Event Hubs Rate Limits
@@ -959,14 +933,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 68.9
+  composite: 67.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -974,25 +948,25 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 64.54
+    base: 62.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.93
+    uncapped: 67.57
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 83.8
+    artifact_dirs: 44
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 31.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: -1.3
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 70.9
+    contract_quality: 66.6
     developer_ergonomics: 77.3
-    discoverability: 76.7
+    discoverability: 71.7
     operational_transparency: 57.1
-  previous_composite: 68.8
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1000,7 +974,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 20
+      total: 14
     mcp: first-party
     skills: derived
   regulatory:
@@ -1008,9 +982,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

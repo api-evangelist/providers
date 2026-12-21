@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Low-latency online feature serving for model inference — read single or batched feature vectors, wildcard queries, and feature-service metadata. Authenticated with an Authorization Tecton-key header b
@@ -166,21 +170,21 @@ overview: 'Tecton is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Tecton''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, and 17 more developer resources.'
-random_paper: 9
+random_paper: 13
 score:
   band: thin
-  composite: 26.2
+  composite: 26.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 0.12
       facet: regulatory
       mean: 15.1
-      score: 14.5
+      score: 15.9
       weight: 0.15
     base: 26.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.2
+    uncapped: 26.41
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -196,7 +200,7 @@ score:
     developer_ergonomics: 58.1
     discoverability: 73.2
     operational_transparency: 26.2
-  previous_composite: 26.0
+  previous_composite: 26.2
   provenance:
     conformance: derived
     mcp: derived
@@ -209,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

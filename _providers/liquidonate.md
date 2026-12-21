@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -147,6 +151,11 @@ collections:
   name: MagicMatch by LiquiDonate Donate Ship API
   slug: open-liquidonate-ship-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/liquidonate/security/liquidonate-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/liquidonate-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/liquidonate/plans/liquidonate-plans-pricing.yml
   title: ''
@@ -154,7 +163,7 @@ common:
   url: plans/liquidonate-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/liquidonate/capabilities/liquidonate-capability-edges.yml
-  title: ''
+  title: LiquiDonate Business Capability Map
   type: CapabilityMap
   url: capabilities/liquidonate-capability-edges.yml
 - group: agent
@@ -236,6 +245,10 @@ common:
   title: ''
   type: CaseStudies
   url: https://www.liquidonate.com/case-studies
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.liquidonate.com/integrations
 - group: other
   title: ''
   type: Marketplace
@@ -265,7 +278,7 @@ common:
   type: Facebook
   url: https://www.facebook.com/liquidonate
 - group: build
-  title: ''
+  title: MagicMatch published Postman collection
   type: Postman
   url: https://documenter.getpostman.com/view/21205794/2sA3QteBZu
 - group: design
@@ -390,12 +403,12 @@ overview: 'LiquiDonate publishes 2 API contracts, indexed on the [APIs.io](https
   The LiquiDonate catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LiquiDonate''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
+  LiquiDonate''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
 plans:
 - name: LiquiDonate Plans Pricing
   plan_count: 4
   slug: liquidonate-plans-pricing
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -411,24 +424,24 @@ rules:
   slug: liquidonate-rules
 score:
   band: strong
-  composite: 63.9
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.54
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 18.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 61.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.87
+    uncapped: 61.1
   coverage:
     artifact_dirs: 40
     catalog_earned: 61.5
@@ -436,7 +449,7 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: -2.8
   facets:
     access_clarity: 83.0
     contract_governance: 33.3
@@ -450,7 +463,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.2
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -466,13 +479,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/liquidonate/liquidonate-2026-07-25T225320.png
 security:
 - kind: authentication
@@ -482,7 +495,7 @@ security:
 - kind: domain-security
   name: LiquiDonate Domain Security
   slug: liquidonate-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
 skills:
 - name: Donate a bulky, multi-package or pickup-scheduled item

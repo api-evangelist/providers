@@ -20,33 +20,40 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-21'
+  score: 45.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server at https://makeup.land/api/mcp — Streamable HTTP, stateless, protocol revision 2025-06-18. initialize and tools/list answer anonymously; 8 read-only tools (list_pr
@@ -108,7 +115,7 @@ asyncapis:
 common:
 - group: other
   href: https://artifacts.apis.io/makeup-land/capabilities/makeup-land-capability-edges.yml
-  title: ''
+  title: makeup.land Business Capability Map
   type: CapabilityMap
   url: capabilities/makeup-land-capability-edges.yml
 - group: company
@@ -133,7 +140,7 @@ common:
   type: Authentication
   url: authentication/makeup-land-authentication.yml
 - group: auth
-  title: ''
+  title: auth.md (provider agent-auth manifest)
   type: Authentication
   url: https://makeup.land/auth.md
 - group: commercial
@@ -162,7 +169,7 @@ common:
   type: LLMsTxt
   url: llms/makeup-land-llms.txt
 - group: agent
-  title: ''
+  title: Provider-hosted llms.txt
   type: LLMsTxt
   url: https://makeup.land/llms.txt
 - group: agent
@@ -190,11 +197,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: docs
-  href: https://artifacts.apis.io/makeup-land/openapi/makeup-land-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/makeup-land-openapi.yml
 - group: other
   href: https://artifacts.apis.io/makeup-land/overlays/makeup-land-openapi-overlay.yaml
   title: ''
@@ -305,18 +307,18 @@ modified: '2026-09-19'
 name: makeup.land
 nav: Providers
 network: true
-overview: 'makeup.land publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brands API, Cart API, Customers API, and 8 more. Tagged areas include Cosmetics, Beauty, Retail, E-Commerce, and Shopping.
+overview: 'makeup.land publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Brands API, Cart API, Customers API, and 8 more. Tagged areas include Cosmetics, Beauty, Retail, E-Commerce, and Shopping.
 
 
   The makeup.land catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  makeup.land''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, FAQ, and 32 more developer resources.'
+  makeup.land''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, FAQ, and 31 more developer resources.'
 plans:
 - name: makeup.land Plans Pricing
   plan_count: 1
   slug: makeup-land-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: makeup.land Rate Limits
@@ -341,14 +343,14 @@ scopes:
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 58.9
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.5
+      contribution: 1.73
       facet: regulatory
       mean: 19.5
-      score: 29.5
+      score: 31.0
       weight: 0.15
     - against: peer mean
       contribution: 6.51
@@ -356,22 +358,22 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 50.93
+    base: 51.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.95
+    uncapped: 59.47
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 37
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 59.3
-    developer_ergonomics: 42.3
+    contract_quality: 61.3
+    developer_ergonomics: 41.3
     discoverability: 85.0
     operational_transparency: 52.4
   jurisdiction:
@@ -382,7 +384,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 58.9
+  previous_composite: 59.2
   provenance:
     conformance: first-party
     contracts:
@@ -397,9 +399,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.5
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 31.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

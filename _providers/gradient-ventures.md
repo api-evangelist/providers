@@ -20,7 +20,7 @@ modified: '2026-12-06'
 name: Gradient Ventures
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 23
 slug: gradient-ventures
 tags:
 - Venture Capital

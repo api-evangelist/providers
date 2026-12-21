@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -172,7 +176,7 @@ common:
   type: PrivacyPolicy
   url: https://www.qbe.com/au/about/governance/privacy-policy
 - group: commercial
-  title: ''
+  title: QBE API Terms of Use (North America)
   type: TermsOfService
   url: https://www.qbe.com/us/legal/api-terms-of-use
 - group: build
@@ -180,7 +184,7 @@ common:
   type: GitHubOrganization
   url: https://github.com/qbegroup
 - group: auth
-  title: ''
+  title: QBE Responsible Disclosure Program
   type: Security
   url: https://www.qbe.com/responsible-disclosure-program
 - group: auth
@@ -220,12 +224,12 @@ common:
   url: data-model/qbe-data-model.yml
 - group: start
   href: https://artifacts.apis.io/qbe/sandbox/qbe-sandbox.yml
-  title: ''
+  title: Mocking and non-production access
   type: Sandbox
   url: sandbox/qbe-sandbox.yml
 - group: agent
   href: https://artifacts.apis.io/qbe/mcp/qbe-mcp.yml
-  title: ''
+  title: Candidate MCP manifest (no hosted server published)
   type: X-MCPServerCandidate
   url: mcp/qbe-mcp.yml
 - group: agent
@@ -240,17 +244,17 @@ common:
   url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/qbe/arazzo/qbe-quote-to-bind.yml
-  title: ''
+  title: QBE quote to bound policy
   type: Arazzo
   url: arazzo/qbe-quote-to-bind.yml
 - group: design
   href: https://artifacts.apis.io/qbe/arazzo/qbe-endorse-and-bind.yml
-  title: ''
+  title: QBE mid-term endorsement, confirmed
   type: Arazzo
   url: arazzo/qbe-endorse-and-bind.yml
 - group: design
   href: https://artifacts.apis.io/qbe/arazzo/qbe-cancel-policy.yml
-  title: ''
+  title: QBE policy cancellation
   type: Arazzo
   url: arazzo/qbe-cancel-policy.yml
 - group: commercial
@@ -317,7 +321,7 @@ plans:
 - name: QBE Insurance Plans Pricing
   plan_count: 0
   slug: qbe-plans-pricing
-random_paper: 4
+random_paper: 32
 rate_limits:
 - limit_count: 0
   name: QBE Insurance Rate Limits
@@ -337,14 +341,14 @@ rules:
   slug: qbe-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 40.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.59
+      contribution: 1.68
       facet: regulatory
       mean: 16.6
-      score: 27.2
+      score: 27.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -354,7 +358,7 @@ score:
       weight: 0.1
     base: 39.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.64
+    uncapped: 40.73
   coverage:
     artifact_dirs: 38
     catalog_earned: 57.8
@@ -362,7 +366,7 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.1
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
@@ -377,7 +381,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 41.0
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -393,9 +397,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 27.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 27.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

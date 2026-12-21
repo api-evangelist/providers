@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-12-12'
+  score: 36.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 354
   human_in_the_loop: 3
@@ -3623,7 +3627,7 @@ common:
   url: https://commercelayer.io
 - group: other
   href: https://artifacts.apis.io/commerce-layer/capabilities/commerce-layer-capability-edges.yml
-  title: ''
+  title: Commerce Layer Business Capability Map
   type: CapabilityMap
   url: capabilities/commerce-layer-capability-edges.yml
 - group: agent
@@ -3652,87 +3656,87 @@ common:
   url: https://www.postman.com/kinlaneapi/commerce-layer/overview
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-add-line-item-get-line-item-workflow.yml
-  title: ''
+  title: Commerce Layer Add Line Item and Read It Back
   type: Arazzo
   url: arazzo/commerce-layer-add-line-item-get-line-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-build-cart-branch-on-status-workflow.yml
-  title: ''
+  title: Commerce Layer Build Cart and Branch on Order Status
   type: Arazzo
   url: arazzo/commerce-layer-build-cart-branch-on-status-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-create-and-ship-shipment-workflow.yml
-  title: ''
+  title: Commerce Layer Create and Ship a Shipment
   type: Arazzo
   url: arazzo/commerce-layer-create-and-ship-shipment-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-create-customer-address-order-workflow.yml
-  title: ''
+  title: Commerce Layer Create Customer, Address, and Order
   type: Arazzo
   url: arazzo/commerce-layer-create-customer-address-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-create-customer-with-address-book-workflow.yml
-  title: ''
+  title: Commerce Layer Create Customer with Address Book Entry
   type: Arazzo
   url: arazzo/commerce-layer-create-customer-with-address-book-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-create-market-with-payment-method-workflow.yml
-  title: ''
+  title: Commerce Layer Create Market with Payment Method
   type: Arazzo
   url: arazzo/commerce-layer-create-market-with-payment-method-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-create-order-add-line-item-workflow.yml
-  title: ''
+  title: Commerce Layer Create Order and Add Line Item
   type: Arazzo
   url: arazzo/commerce-layer-create-order-add-line-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-create-return-with-line-item-workflow.yml
-  title: ''
+  title: Commerce Layer Create Return with Line Item
   type: Arazzo
   url: arazzo/commerce-layer-create-return-with-line-item-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-create-shipment-for-order-workflow.yml
-  title: ''
+  title: Commerce Layer Create Shipment for Order
   type: Arazzo
   url: arazzo/commerce-layer-create-shipment-for-order-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-create-sku-and-price-workflow.yml
-  title: ''
+  title: Commerce Layer Create SKU and Price
   type: Arazzo
   url: arazzo/commerce-layer-create-sku-and-price-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-create-sku-price-and-get-workflow.yml
-  title: ''
+  title: Commerce Layer Create SKU, Price It, and Read SKU Back
   type: Arazzo
   url: arazzo/commerce-layer-create-sku-price-and-get-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-guest-order-add-line-item-place-workflow.yml
-  title: ''
+  title: Commerce Layer Guest Order Add Line Item and Place
   type: Arazzo
   url: arazzo/commerce-layer-guest-order-add-line-item-place-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-order-add-payment-method-place-workflow.yml
-  title: ''
+  title: Commerce Layer Add Payment Method and Place Order
   type: Arazzo
   url: arazzo/commerce-layer-order-add-payment-method-place-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-order-add-two-line-items-workflow.yml
-  title: ''
+  title: Commerce Layer Add Two Line Items to an Order
   type: Arazzo
   url: arazzo/commerce-layer-order-add-two-line-items-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-order-refresh-and-place-workflow.yml
-  title: ''
+  title: Commerce Layer Refresh and Place an Order
   type: Arazzo
   url: arazzo/commerce-layer-order-refresh-and-place-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-order-set-addresses-workflow.yml
-  title: ''
+  title: Commerce Layer Set Order Shipping and Billing Addresses
   type: Arazzo
   url: arazzo/commerce-layer-order-set-addresses-workflow.yml
 - group: design
   href: https://artifacts.apis.io/commerce-layer/arazzo/commerce-layer-place-and-capture-order-workflow.yml
-  title: ''
+  title: Commerce Layer Place and Capture an Order
   type: Arazzo
   url: arazzo/commerce-layer-place-and-capture-order-workflow.yml
 - group: start
@@ -3740,27 +3744,27 @@ common:
   type: Portal
   url: https://commercelayer.io
 - group: start
-  title: ''
+  title: Product Overview
   type: Portal
   url: https://commercelayer.io/product
 - group: docs
-  title: ''
+  title: Documentation Hub
   type: Documentation
   url: https://docs.commercelayer.io
 - group: docs
-  title: ''
+  title: Core API Reference
   type: Documentation
   url: https://docs.commercelayer.io/core-api-reference/
 - group: docs
-  title: ''
+  title: Provisioning API Reference
   type: Documentation
   url: https://docs.commercelayer.io/provisioning-api-reference/
 - group: docs
-  title: ''
+  title: Metrics API
   type: Documentation
   url: https://docs.commercelayer.io/metrics/welcome
 - group: docs
-  title: ''
+  title: Data Model
   type: Documentation
   url: https://docs.commercelayer.io/data-model/readme
 - group: start
@@ -3772,11 +3776,11 @@ common:
   type: Authentication
   url: https://docs.commercelayer.io/core/authentication
 - group: docs
-  title: ''
+  title: API Credentials
   type: Documentation
   url: https://docs.commercelayer.io/core/api-credentials
 - group: docs
-  title: ''
+  title: Roles and Permissions
   type: Documentation
   url: https://docs.commercelayer.io/core/roles-and-permissions
 - group: operate
@@ -3792,7 +3796,7 @@ common:
   type: Webhooks
   url: https://docs.commercelayer.io/core/real-time-webhooks
 - group: docs
-  title: ''
+  title: Event Stream Hub (SSE)
   type: Documentation
   url: https://docs.commercelayer.io/core/event-stream-hub
 - group: auth
@@ -3800,7 +3804,7 @@ common:
   type: Security
   url: https://docs.commercelayer.io/core/callbacks-security
 - group: docs
-  title: ''
+  title: Public Endpoints
   type: Documentation
   url: https://docs.commercelayer.io/public-endpoints
 - group: operate
@@ -3840,7 +3844,7 @@ common:
   type: Login
   url: https://dashboard.commercelayer.io/sign_in
 - group: operate
-  title: ''
+  title: Discord Community
   type: Forums
   url: https://discord.com/commercelayer
 - group: build
@@ -3848,167 +3852,167 @@ common:
   type: GitHubOrganization
   url: https://github.com/commercelayer
 - group: build
-  title: ''
+  title: JavaScript / TypeScript SDK
   type: SDKs
   url: https://github.com/commercelayer/commercelayer-sdk
 - group: build
-  title: ''
+  title: JavaScript Auth Library
   type: SDKs
   url: https://github.com/commercelayer/commercelayer-js-auth
 - group: build
-  title: ''
+  title: Ruby SDK
   type: SDKs
   url: https://github.com/commercelayer/commercelayer_ruby
 - group: build
-  title: ''
+  title: SDK Utilities
   type: SDKs
   url: https://github.com/commercelayer/commercelayer-sdk-utils
 - group: build
-  title: ''
+  title: Provisioning SDK
   type: SDKs
   url: https://github.com/commercelayer/provisioning-sdk
 - group: build
-  title: ''
+  title: Commerce Layer CLI
   type: CLI
   url: https://github.com/commercelayer/commercelayer-cli
 - group: build
-  title: ''
+  title: React Components
   type: SDKs
   url: https://github.com/commercelayer/commercelayer-react-components
 - group: build
-  title: ''
+  title: drop-in.js
   type: Tools
   url: https://github.com/commercelayer/drop-in.js
 - group: build
-  title: ''
+  title: Hosted Checkout (mfe-checkout)
   type: Tools
   url: https://github.com/commercelayer/mfe-checkout
 - group: build
-  title: ''
+  title: Hosted Cart (mfe-cart)
   type: Tools
   url: https://github.com/commercelayer/mfe-cart
 - group: build
-  title: ''
+  title: Hosted My Account (mfe-my-account)
   type: Tools
   url: https://github.com/commercelayer/mfe-my-account
 - group: build
-  title: ''
+  title: Hosted Identity (mfe-identity)
   type: Tools
   url: https://github.com/commercelayer/mfe-identity
 - group: build
-  title: ''
+  title: Hosted Microstore (mfe-microstore)
   type: Tools
   url: https://github.com/commercelayer/mfe-microstore
 - group: build
-  title: ''
+  title: Dashboard Apps
   type: Tools
   url: https://github.com/commercelayer/dashboard-apps
 - group: agent
-  title: ''
+  title: MCP Server for Metrics API
   type: MCPServer
   url: https://github.com/commercelayer/mcp-server-metrics
 - group: build
-  title: ''
+  title: Demo Store
   type: CodeExamples
   url: https://github.com/commercelayer/demo-store
 - group: build
-  title: ''
+  title: Demo Store Core
   type: CodeExamples
   url: https://github.com/commercelayer/demo-store-core
 - group: build
-  title: ''
+  title: Minimal Next.js Storefront Demo
   type: CodeExamples
   url: https://github.com/commercelayer/demo-store-minimal
 - group: build
-  title: ''
+  title: Examples Collection
   type: CodeExamples
   url: https://github.com/commercelayer/examples
 - group: build
-  title: ''
+  title: Sanity Commerce Template
   type: CodeExamples
   url: https://github.com/commercelayer/commercelayer-sanity-template
 - group: build
-  title: ''
+  title: Sanity Commerce Plugin
   type: Plugins
   url: https://github.com/commercelayer/sanity-commerce
 - group: build
-  title: ''
+  title: Contentful Commerce Plugin
   type: Plugins
   url: https://github.com/commercelayer/contentful-commerce
 - group: build
-  title: ''
+  title: Contentstack Commerce Plugin
   type: Plugins
   url: https://github.com/commercelayer/contentstack-commerce
 - group: build
-  title: ''
+  title: DatoCMS Plugin
   type: Plugins
   url: https://github.com/commercelayer/dato-plugin
 - group: build
-  title: ''
+  title: Gatsby Plugin
   type: Plugins
   url: https://github.com/commercelayer/gatsby-plugin-commercelayer
 - group: build
-  title: ''
+  title: CLI Resources Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-resources
 - group: build
-  title: ''
+  title: CLI Webhooks Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-webhooks
 - group: build
-  title: ''
+  title: CLI Imports Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-imports
 - group: build
-  title: ''
+  title: CLI Exports Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-exports
 - group: build
-  title: ''
+  title: CLI Metrics Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-metrics
 - group: build
-  title: ''
+  title: CLI Checkout Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-checkout
 - group: build
-  title: ''
+  title: CLI Orders Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-orders
 - group: build
-  title: ''
+  title: CLI Provisioning Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-provisioning
 - group: build
-  title: ''
+  title: CLI Microstore Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-microstore
 - group: build
-  title: ''
+  title: CLI Seeder Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-seeder
 - group: build
-  title: ''
+  title: CLI Cleanups Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-cleanups
 - group: build
-  title: ''
+  title: CLI Triggers Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-triggers
 - group: build
-  title: ''
+  title: CLI Tags Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-tags
 - group: build
-  title: ''
+  title: CLI Links Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-links
 - group: build
-  title: ''
+  title: CLI Token Plugin
   type: Plugins
   url: https://github.com/commercelayer/commercelayer-cli-plugin-token
 - group: docs
-  title: ''
+  title: JSON:API Specification
   type: Documentation
   url: https://jsonapi.org/format/
 - group: commercial
@@ -4037,7 +4041,7 @@ common:
   type: Attestations
   url: compliance/commerce-layer-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/commercelayer/rail0-skill
 created: '2026-05-25'
@@ -4109,7 +4113,7 @@ plans:
 - name: Commerce Layer Plans Pricing
   plan_count: 2
   slug: commerce-layer-plans-pricing
-random_paper: 1
+random_paper: 29
 rate_limits:
 - limit_count: 13
   name: Commerce Layer Rate Limits
@@ -4128,14 +4132,14 @@ rules:
   slug: commerce-layer-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.1
+      contribution: 1.35
       facet: regulatory
       mean: 19.5
-      score: 26.8
+      score: 28.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -4143,9 +4147,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.87
+    base: 60.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.26
+    uncapped: 60.87
   coverage:
     artifact_dirs: 28
     catalog_earned: 68.3
@@ -4153,15 +4157,15 @@ score:
     catalog_gap: 46.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.6
   facets:
     access_clarity: 68.1
     contract_governance: 9.8
-    contract_quality: 61.8
+    contract_quality: 63.2
     developer_ergonomics: 81.9
     discoverability: 76.7
     operational_transparency: 42.9
-  previous_composite: 58.9
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     contracts:
@@ -4174,9 +4178,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

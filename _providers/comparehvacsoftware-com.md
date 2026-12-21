@@ -39,7 +39,7 @@ artifact_total: 13
 common:
 - group: other
   href: https://artifacts.apis.io/comparehvacsoftware-com/capabilities/comparehvacsoftware-com-capability-edges.yml
-  title: ''
+  title: Compare HVAC Software Business Capability Map
   type: CapabilityMap
   url: capabilities/comparehvacsoftware-com-capability-edges.yml
 - group: agent
@@ -214,7 +214,7 @@ plans:
 - name: Compare HVAC Software Plans Pricing
   plan_count: 0
   slug: comparehvacsoftware-com-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Compare HVAC Software Rate Limits

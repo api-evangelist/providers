@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-12-12'
+  score: 51.9
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -51,34 +55,14 @@ agentic_access:
   operation_count: 15
   slug: tourscanner-ai-agentic-access
   summary_line: 15 operations · 6 acting
-api_count: 2
+api_count: 1
 apis:
 - baseURL: https://tourscanner.ai
   baseurl_source: declared
   description: Unified Tours & Activities API providing search, live availability, and full booking lifecycle.
   name: TourScanner API
   slug: tourscanner-api
-- baseURL: https://tourscanner.ai
-  baseurl_source: declared
-  description: Hosted agent and MCP server
-  name: TourScanner AI Agent API
-  slug: tourscanner-ai-agent-api
-- baseURL: https://tourscanner.ai
-  baseurl_source: declared
-  description: Live slots and prices from suppliers
-  name: TourScanner AI Availability API
-  slug: tourscanner-ai-availability-api
-- baseURL: https://tourscanner.ai
-  baseurl_source: declared
-  description: Hold, confirm, status, cancel, amend
-  name: TourScanner AI Booking API
-  slug: tourscanner-ai-booking-api
-- baseURL: https://tourscanner.ai
-  baseurl_source: declared
-  description: Destinations and activity catalog
-  name: TourScanner AI Search API
-  slug: tourscanner-ai-search-api
-artifact_total: 22
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/tourscanner-ai/mcp/tourscanner-ai-hosted-mcp.yml
@@ -280,7 +264,7 @@ modified: '2026-10-29'
 name: TourScanner AI
 nav: Providers
 network: true
-overview: 'TourScanner AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including TourScanner API, Agent API, Availability API, and 2 more. Tagged areas include Company, Tours, Activities, and Booking.
+overview: 'TourScanner AI publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: TourScanner API. Tagged areas include Company, Tours, Activities, and Booking.
 
 
   The TourScanner AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -291,7 +275,7 @@ plans:
 - name: TourScanner AI Plans Pricing
   plan_count: 0
   slug: tourscanner-ai-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: TourScanner AI Rate Limits
@@ -311,14 +295,14 @@ rules:
   slug: tourscanner-ai-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 48.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 1.38
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 24.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -326,33 +310,33 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.42
+    base: 47.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.12
+    uncapped: 48.37
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 3.3
   facets:
     access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 53.3
+    contract_quality: 66.4
     developer_ergonomics: 27.3
     discoverability: 83.3
     operational_transparency: 38.1
-  previous_composite: 51.3
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 83.3
-      derived: 1
-      marker_coverage: 16.7
-      total: 6
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
     mcp: first-party
     skills: derived
   regulatory:
@@ -364,10 +348,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: falling
+    score: 24.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

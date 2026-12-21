@@ -15,25 +15,25 @@ api_count: 0
 artifact_total: 0
 common:
 - group: other
-  title: ''
+  title: Kraken Technologies
   type: ParentCompany
   url: https://apis.io/providers/kraken-technologies/
 - group: design
   href: https://artifacts.apis.io/kwest/lifecycle/kwest-lifecycle.yml
-  title: ''
+  title: Kwest company lifecycle
   type: Lifecycle
   url: lifecycle/kwest-lifecycle.yml
 - group: agent
   href: https://artifacts.apis.io/kwest/llms/kwest-llms.txt
-  title: ''
+  title: Kwest llms.txt
   type: LLMsTxt
   url: llms/kwest-llms.txt
 - group: company
-  title: ''
+  title: Kwest has been acquired by Kraken Technologies (archived press release)
   type: Press
   url: https://web.archive.org/web/2024/https://getkwest.com/blog/kraken-technologies-acquires-berlin-tech-disruptor-kwest/
 - group: company
-  title: ''
+  title: Speedinvest portfolio profile
   type: InvestorProfile
   url: https://www.speedinvest.com/portfolio/kwest
 created: '2026-07-17'
@@ -46,7 +46,7 @@ name: Kwest
 nav: Providers
 network: true
 overview: Kwest is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Acquired, Climate Tech, Renewable Energy, and Solar.
-random_paper: 26
+random_paper: 38
 screenshot: https://apis.io/screenshots/kwest/kwest-2026-07-25T224344.png
 slug: kwest
 tags:

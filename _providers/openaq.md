@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -349,7 +353,7 @@ common:
   url: https://explore.openaq.org/login
 - group: other
   href: https://artifacts.apis.io/openaq/capabilities/openaq-capability-edges.yml
-  title: ''
+  title: OpenAQ Business Capability Map
   type: CapabilityMap
   url: capabilities/openaq-capability-edges.yml
 - group: commercial
@@ -404,9 +408,13 @@ common:
   type: Portal
   url: https://openaq.org/developers/platform-overview/
 - group: build
-  title: ''
+  title: GitHub Organization
   type: GitHubOrganization
   url: https://github.com/openaq
+- group: build
+  title: ''
+  type: Integrations
+  url: https://openaq.org/partners/
 coverage:
   checked: '2026-12-10'
   detail: OpenAQ documentation at https://docs.openaq.org is a JavaScript-rendered site with no discoverable OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL specifications.
@@ -542,12 +550,12 @@ overview: 'OpenAQ publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The OpenAQ catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenAQ''s developer surface includes authentication, developer portal, and 29 more developer resources.'
+  OpenAQ''s developer surface includes authentication, developer portal, and 30 more developer resources.'
 plans:
 - name: OpenAQ Plans Pricing
   plan_count: 3
   slug: openaq-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: OpenAQ Rate Limits
@@ -567,18 +575,18 @@ rules:
   slug: openaq-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.48
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 29.8
       weight: 0.15
     base: 45.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.16
+    uncapped: 48.07
   coverage:
     artifact_dirs: 29
     catalog_earned: 68.8
@@ -586,7 +594,7 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 17.0
+  delta: -0.1
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
@@ -594,7 +602,7 @@ score:
     developer_ergonomics: 37.2
     discoverability: 76.8
     operational_transparency: 26.2
-  previous_composite: 31.2
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -609,10 +617,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 29.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

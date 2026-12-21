@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -297,7 +301,7 @@ common:
   url: https://www.attomdata.com
 - group: other
   href: https://artifacts.apis.io/attomdata/capabilities/attomdata-capability-edges.yml
-  title: ''
+  title: ATTOM Business Capability Map
   type: CapabilityMap
   url: capabilities/attomdata-capability-edges.yml
 - group: agent
@@ -316,99 +320,99 @@ common:
   type: Authentication
   url: authentication/attomdata-authentication.yml
 - group: start
-  title: ''
+  title: ATTOM Home
   type: Portal
   url: https://www.attomdata.com/
 - group: start
-  title: ''
+  title: ATTOM Developer Platform
   type: DeveloperPortal
   url: https://api.developer.attomdata.com/
 - group: docs
-  title: ''
+  title: ATTOM API Documentation
   type: Documentation
   url: https://api.developer.attomdata.com/docs
 - group: docs
-  title: ''
+  title: ATTOM Developer Guides
   type: Documentation
   url: https://api.developer.attomdata.com/docs/guides
 - group: start
-  title: ''
+  title: Sign Up — Free 30-Day Trial
   type: Signup
   url: https://api.developer.attomdata.com/signup
 - group: start
-  title: ''
+  title: Developer Login
   type: Login
   url: https://api.developer.attomdata.com/login
 - group: docs
-  title: ''
+  title: Property Data API
   type: Documentation
   url: https://www.attomdata.com/solutions/property-data-api/
 - group: docs
-  title: ''
+  title: Bulk Data Licensing
   type: Documentation
   url: https://www.attomdata.com/solutions/bulk-data-licensing/
 - group: docs
-  title: ''
+  title: Cloud Data Delivery (Snowflake, Databricks, MCP)
   type: Documentation
   url: https://www.attomdata.com/solutions/cloud-delivery/
 - group: docs
-  title: ''
+  title: All Data Categories
   type: Documentation
   url: https://www.attomdata.com/data/
 - group: company
-  title: ''
+  title: ATTOM Insights (Blog)
   type: Blog
   url: https://www.attomdata.com/news/most-recent/
 - group: docs
-  title: ''
+  title: White Papers
   type: Documentation
   url: https://www.attomdata.com/insights/white-papers/
 - group: docs
-  title: ''
+  title: Webinars
   type: Documentation
   url: https://www.attomdata.com/webinars/
 - group: docs
-  title: ''
+  title: Glossary
   type: Documentation
   url: https://www.attomdata.com/glossary/
 - group: operate
-  title: ''
+  title: Contact ATTOM
   type: Support
   url: https://www.attomdata.com/contact-us/
 - group: company
-  title: ''
+  title: LinkedIn
   type: LinkedIn
   url: https://www.linkedin.com/company/attomdata
 - group: company
-  title: ''
+  title: X / Twitter
   type: Twitter
   url: https://twitter.com/attomdata
 - group: company
-  title: ''
+  title: Facebook
   type: Facebook
   url: https://www.facebook.com/attomdata
 - group: build
-  title: ''
+  title: ATTOM GitHub Org
   type: GitHub
   url: https://github.com/AttomDataSolutions
 - group: build
-  title: ''
+  title: Postman Collections — Property and Area APIs
   type: Postman
   url: https://github.com/AttomDataSolutions/postman-collections
 - group: build
-  title: ''
+  title: Sample Code Repository (PHP)
   type: SDKs
   url: https://github.com/AttomDataSolutions/Sample_Code
 - group: build
-  title: ''
+  title: School Sample Code (PHP)
   type: SDKs
   url: https://github.com/AttomDataSolutions/School_Sample_Code
 - group: build
-  title: ''
+  title: POI Sample Code (PHP)
   type: SDKs
   url: https://github.com/AttomDataSolutions/POI_Sample_Code
 - group: build
-  title: ''
+  title: Community Sample Code (PHP)
   type: SDKs
   url: https://github.com/AttomDataSolutions/Community_Sample_Code
 - group: operate
@@ -441,7 +445,7 @@ common:
   type: SpectralRules
   url: rules/attomdata-rules.yml
 - group: docs
-  title: ''
+  title: MCP Documentation
   type: MCPDocumentation
   url: https://www.attomdata.com/news/company-news/delivery-solutions/connecting-ai-agents-to-property-data-with-mcp/
 coverage:
@@ -516,7 +520,7 @@ plans:
 - name: ATTOM Plans Pricing
   plan_count: 4
   slug: attomdata-plans-pricing
-random_paper: 7
+random_paper: 39
 rate_limits:
 - limit_count: 0
   name: ATTOM Rate Limits
@@ -547,18 +551,18 @@ rules:
   slug: attomdata-rules
 score:
   band: developing
-  composite: 52.3
+  composite: 52.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.01
+      contribution: 0.33
       facet: regulatory
       mean: 16.6
-      score: 16.7
+      score: 18.8
       weight: 0.15
     base: 52.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.32
+    uncapped: 52.63
   coverage:
     artifact_dirs: 35
     catalog_earned: 69.0
@@ -566,7 +570,7 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.8
+  delta: 0.3
   facets:
     access_clarity: 34.0
     contract_governance: 45.5
@@ -580,7 +584,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.5
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -600,10 +604,10 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 18.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

@@ -34,22 +34,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.2
-  scored_at: '2026-12-12'
+  score: 68.0
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 415
   human_in_the_loop: 3
@@ -2968,7 +2972,7 @@ common:
   url: https://events.atlassian.com/team/home
 - group: other
   href: https://artifacts.apis.io/jira/capabilities/jira-capability-edges.yml
-  title: ''
+  title: Jira Business Capability Map
   type: CapabilityMap
   url: capabilities/jira-capability-edges.yml
 - group: other
@@ -3107,7 +3111,7 @@ common:
   url: well-known/jira-security.txt
 - group: agent
   href: https://artifacts.apis.io/jira/mcp/jira-mcp.yml
-  title: ''
+  title: Atlassian Rovo MCP Server
   type: MCPServer
   url: mcp/jira-mcp.yml
 - group: agent
@@ -3142,7 +3146,7 @@ common:
   url: conventions/jira-conventions.yml
 - group: operate
   href: https://artifacts.apis.io/jira/changelog/jira-changelog.yml
-  title: ''
+  title: Jira Cloud Platform Changelog (structured)
   type: ChangeLog
   url: changelog/jira-changelog.yml
 - group: build
@@ -3192,52 +3196,52 @@ common:
   url: scopes/jira-scopes.yml
 - group: design
   href: https://artifacts.apis.io/jira/arazzo/jira-comment-thread-reply-workflow.yml
-  title: ''
+  title: Jira Read an Issue Comment Thread and Reply
   type: Arazzo
   url: arazzo/jira-comment-thread-reply-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jira/arazzo/jira-create-issue-read-back-workflow.yml
-  title: ''
+  title: Jira Create an Issue and Read It Back
   type: Arazzo
   url: arazzo/jira-create-issue-read-back-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jira/arazzo/jira-deduplicate-issue-intake-workflow.yml
-  title: ''
+  title: Jira Deduplicate Issue Intake
   type: Arazzo
   url: arazzo/jira-deduplicate-issue-intake-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jira/arazzo/jira-edit-issue-verify-workflow.yml
-  title: ''
+  title: Jira Edit an Issue and Verify the Change
   type: Arazzo
   url: arazzo/jira-edit-issue-verify-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jira/arazzo/jira-issue-metadata-bootstrap-workflow.yml
-  title: ''
+  title: Jira Bootstrap Issue Creation Metadata
   type: Arazzo
   url: arazzo/jira-issue-metadata-bootstrap-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jira/arazzo/jira-jql-issue-report-workflow.yml
-  title: ''
+  title: Jira Run a JQL Report and Drill Into a Result
   type: Arazzo
   url: arazzo/jira-jql-issue-report-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jira/arazzo/jira-project-discovery-workflow.yml
-  title: ''
+  title: Jira Discover a Project and Its Workflow Statuses
   type: Arazzo
   url: arazzo/jira-project-discovery-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jira/arazzo/jira-safe-issue-delete-workflow.yml
-  title: ''
+  title: Jira Safely Delete an Issue
   type: Arazzo
   url: arazzo/jira-safe-issue-delete-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jira/arazzo/jira-stale-issue-sweep-workflow.yml
-  title: ''
+  title: Jira Sweep a Stale Issue Through a Transition
   type: Arazzo
   url: arazzo/jira-stale-issue-sweep-workflow.yml
 - group: design
   href: https://artifacts.apis.io/jira/arazzo/jira-transition-issue-workflow.yml
-  title: ''
+  title: Jira Transition an Issue to a New Status
   type: Arazzo
   url: arazzo/jira-transition-issue-workflow.yml
 - group: start
@@ -3290,17 +3294,17 @@ common:
   url: https://developer.atlassian.com/cloud/jira/platform/security-overview/
 - group: docs
   href: https://artifacts.apis.io/jira/json-schema/jira-issue-schema.json
-  title: ''
+  title: Jira Issue Schema
   type: JSONSchema
   url: json-schema/jira-issue-schema.json
 - group: docs
   href: https://artifacts.apis.io/jira/json-schema/jira-project-schema.json
-  title: ''
+  title: Jira Project Schema
   type: JSONSchema
   url: json-schema/jira-project-schema.json
 - group: design
   href: https://artifacts.apis.io/jira/json-ld/jira-context.jsonld
-  title: ''
+  title: Jira JSON-LD Context
   type: JSONLD
   url: json-ld/jira-context.jsonld
 - group: commercial
@@ -4856,7 +4860,7 @@ plans:
 - name: Jira Price Estimates
   plan_count: 0
   slug: jira-price-estimates
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Jira Rate Limits
@@ -4916,14 +4920,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 90.7
+  composite: 91.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -4933,7 +4937,7 @@ score:
       weight: 0.1
     base: 80.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 90.72
+    uncapped: 91.0
   coverage:
     artifact_dirs: 52
     catalog_earned: 84.0
@@ -4941,7 +4945,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.5
+  delta: 0.3
   facets:
     access_clarity: 97.9
     contract_governance: 45.5
@@ -4954,7 +4958,7 @@ score:
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 82.2
+  previous_composite: 90.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4970,10 +4974,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

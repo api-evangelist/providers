@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 145
   human_in_the_loop: 1
@@ -1311,6 +1315,32 @@ apis:
   baseurl_source: declared
   description: The SitesController API from Azure Migrate — 10 operation(s) for sitescontroller.
   name: Azure Migrate Sites Controller API
+  phrasing_intents:
+  - id: SitesController_ListBySubscription
+    intent: List VMware sites in a subscription
+    question: Which VMware sites are registered in my subscription?
+  - id: SitesController_ListByResourceGroup
+    intent: List VMware sites in a resource group
+    question: What VMware sites live in one resource group?
+  - id: SitesController_Get
+    intent: Get a VMware site
+    question: How do I look up a single VMware site by name?
+  - id: SitesController_Create
+    intent: Create a VMware site
+    question: How do I register a new VMware site for discovery?
+  - id: SitesController_Update
+    intent: Update a VMware site
+    question: Can I change the tags on an existing VMware site?
+  - id: SitesController_Delete
+    intent: Delete a VMware site
+    question: How do I remove a VMware site I no longer discover?
+  - id: SitesController_ComputeErrorSummary
+    intent: Compute a VMware site's error summary
+    question: What errors are recorded for a VMware site?
+  - id: SitesController_Computeusage
+    intent: Compute a VMware site's compute usage
+    question: How much compute is a VMware site using?
+  phrasing_ops: 13
   slug: microsoft-azure-migrate-sitescontroller-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -1743,12 +1773,7 @@ apis:
     question: What details are stored for one web server in my Azure Migrate project?
   phrasing_ops: 3
   slug: microsoft-azure-migrate-webserverscontroller-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Projects operations
-  name: Azure Migrate Projects API
-  slug: microsoft-azure-migrate-projects-api
-artifact_total: 240
+artifact_total: 239
 collections:
 - collection_type: open
   name: Azure Migrate REST Operations API
@@ -1762,7 +1787,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-migrate/capabilities/microsoft-azure-migrate-capability-edges.yml
-  title: ''
+  title: Azure Migrate Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-migrate-capability-edges.yml
 - group: agent
@@ -2337,7 +2362,7 @@ modified: '2026-11-04'
 name: Azure Migrate
 nav: Providers
 network: true
-overview: 'Azure Migrate publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 107 APIs, including AKS Assessment Operations API, AKS Cluster Operations API, AKS Cost Detail Operations API, and 104 more. Tagged areas include Cloud Migration, Database Migration, Discovery, Migration, and Replication.
+overview: 'Azure Migrate publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 106 APIs, including AKS Assessment Operations API, AKS Cluster Operations API, AKS Cost Detail Operations API, and 103 more. Tagged areas include Cloud Migration, Database Migration, Discovery, Migration, and Replication.
 
 
   The Azure Migrate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -2348,7 +2373,7 @@ plans:
 - name: Azure Migrate Plans Pricing
   plan_count: 4
   slug: microsoft-azure-migrate-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Azure Migrate Rate Limits
@@ -2373,14 +2398,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 67.1
+  composite: 67.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -2390,9 +2415,9 @@ score:
       weight: 0.1
     base: 61.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.06
+    uncapped: 67.27
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
@@ -2406,7 +2431,7 @@ score:
     developer_ergonomics: 65.7
     discoverability: 89.3
     operational_transparency: 71.4
-  previous_composite: 66.9
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2414,7 +2439,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 102
+      total: 100
     mcp: derived
     skills: derived
   regulatory:
@@ -2422,9 +2447,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

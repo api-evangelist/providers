@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
-    onboarding_descriptor: true
+    model_metadata: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-12-12'
+  score: 42.4
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4261
   human_in_the_loop: 161
@@ -8836,11 +8840,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/oracle-access-request-api-phrasing-overlay.yaml
-- group: auth
-  href: https://artifacts.apis.io/oracle/well-known/oracle-apis-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/oracle-apis-security.txt
 - group: build
   href: https://artifacts.apis.io/oracle/integrations/oracle-integration-edges.yml
   title: ''
@@ -8932,7 +8931,7 @@ common:
   url: https://oracle.com
 - group: other
   href: https://artifacts.apis.io/oracle/capabilities/oracle-capability-edges.yml
-  title: ''
+  title: Oracle Business Capability Map
   type: CapabilityMap
   url: capabilities/oracle-capability-edges.yml
 - group: agent
@@ -8956,72 +8955,72 @@ common:
   url: https://www.postman.com/kinlaneapi/oracle/overview
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-create-custom-image-from-instance-workflow.yml
-  title: ''
+  title: Oracle OCI Create Custom Image from Instance
   type: Arazzo
   url: arazzo/oracle-create-custom-image-from-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-deprecate-and-delete-image-workflow.yml
-  title: ''
+  title: Oracle OCI Deprecate and Delete Custom Image
   type: Arazzo
   url: arazzo/oracle-deprecate-and-delete-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-find-instance-by-name-workflow.yml
-  title: ''
+  title: Oracle OCI Find Compute Instance by Display Name
   type: Arazzo
   url: arazzo/oracle-find-instance-by-name-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-launch-and-verify-instance-workflow.yml
-  title: ''
+  title: Oracle OCI Launch and Verify Compute Instance
   type: Arazzo
   url: arazzo/oracle-launch-and-verify-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-provision-image-compatible-instance-workflow.yml
-  title: ''
+  title: Oracle OCI Provision Image-Compatible Instance
   type: Arazzo
   url: arazzo/oracle-provision-image-compatible-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-reboot-instance-workflow.yml
-  title: ''
+  title: Oracle OCI Soft-Reboot Compute Instance
   type: Arazzo
   url: arazzo/oracle-reboot-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-rename-instance-workflow.yml
-  title: ''
+  title: Oracle OCI Rename Compute Instance
   type: Arazzo
   url: arazzo/oracle-rename-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-resize-flex-instance-workflow.yml
-  title: ''
+  title: Oracle OCI Resize Flexible Compute Instance
   type: Arazzo
   url: arazzo/oracle-resize-flex-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-select-shape-and-launch-workflow.yml
-  title: ''
+  title: Oracle OCI Select Shape and Image then Launch
   type: Arazzo
   url: arazzo/oracle-select-shape-and-launch-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-start-instance-workflow.yml
-  title: ''
+  title: Oracle OCI Start Compute Instance
   type: Arazzo
   url: arazzo/oracle-start-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-stop-instance-workflow.yml
-  title: ''
+  title: Oracle OCI Stop Compute Instance
   type: Arazzo
   url: arazzo/oracle-stop-instance-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-tag-and-verify-image-workflow.yml
-  title: ''
+  title: Oracle OCI Tag and Verify Custom Image
   type: Arazzo
   url: arazzo/oracle-tag-and-verify-image-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-terminate-instance-safely-workflow.yml
-  title: ''
+  title: Oracle OCI Terminate Compute Instance Safely
   type: Arazzo
   url: arazzo/oracle-terminate-instance-safely-workflow.yml
 - group: design
   href: https://artifacts.apis.io/oracle/arazzo/oracle-troubleshoot-instance-console-workflow.yml
-  title: ''
+  title: Oracle OCI Troubleshoot Instance via Console Connection
   type: Arazzo
   url: arazzo/oracle-troubleshoot-instance-console-workflow.yml
 - group: company
@@ -9138,111 +9137,111 @@ common:
   type: Vocabulary
   url: vocabulary/oracle-vocabulary.yaml
 - group: agent
-  title: ''
+  title: MCP Server
   type: MCPServer
   url: https://github.com/oracle/mcp
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/oracle/skills
 - group: other
-  title: ''
+  title: Agile Software
   type: Subsidiary
   url: https://apis.io/providers/agile-software/
 - group: other
-  title: ''
+  title: Amberpoint
   type: Subsidiary
   url: https://apis.io/providers/amberpoint/
 - group: other
-  title: ''
+  title: Oracle Health (Cerner)
   type: Subsidiary
   url: https://apis.io/providers/cerner/
 - group: other
-  title: ''
+  title: Conjectag
   type: Subsidiary
   url: https://apis.io/providers/conjectag/
 - group: other
-  title: ''
+  title: DataFox
   type: Subsidiary
   url: https://apis.io/providers/datafox/
 - group: other
-  title: ''
+  title: Datalogix
   type: Subsidiary
   url: https://apis.io/providers/datalogix/
 - group: other
-  title: ''
+  title: Oracle Eloqua
   type: Subsidiary
   url: https://apis.io/providers/eloqua/
 - group: other
-  title: ''
+  title: GreenBytes
   type: Subsidiary
   url: https://apis.io/providers/greenbytes/
 - group: other
-  title: ''
+  title: Oracle Container Engine for Kubernetes
   type: Subsidiary
   url: https://apis.io/providers/oracle-container-engine/
 - group: other
-  title: ''
+  title: Oracle Database
   type: Subsidiary
   url: https://apis.io/providers/oracle-database/
 - group: other
-  title: ''
+  title: Oracle Essbase
   type: Subsidiary
   url: https://apis.io/providers/oracle-essbase/
 - group: other
-  title: ''
+  title: Oracle Fusion Cloud Applications
   type: Subsidiary
   url: https://apis.io/providers/oracle-fusion/
 - group: other
-  title: ''
+  title: Oracle General Ledger
   type: Subsidiary
   url: https://apis.io/providers/oracle-general-ledger/
 - group: other
-  title: ''
+  title: Oracle Hospitality
   type: Subsidiary
   url: https://apis.io/providers/oracle-hospitality/
 - group: other
-  title: ''
+  title: Oracle Planning
   type: Subsidiary
   url: https://apis.io/providers/oracle-planning/
 - group: other
-  title: ''
+  title: Oracle Primavera
   type: Subsidiary
   url: https://apis.io/providers/oracle-primavera/
 - group: other
-  title: ''
+  title: Oracle Retail
   type: Subsidiary
   url: https://apis.io/providers/oracle-retail/
 - group: other
-  title: ''
+  title: Oracle Siebel
   type: Subsidiary
   url: https://apis.io/providers/oracle-siebel/
 - group: other
-  title: ''
+  title: Oracle Transportation Management
   type: Subsidiary
   url: https://apis.io/providers/oracle-transportation-management/
 - group: other
-  title: ''
+  title: Oracle WebLogic Server
   type: Subsidiary
   url: https://apis.io/providers/oracle-weblogic/
 - group: other
-  title: ''
+  title: Palerra
   type: Subsidiary
   url: https://apis.io/providers/palerra/
 - group: other
-  title: ''
+  title: PeopleSoft
   type: Subsidiary
   url: https://apis.io/providers/peoplesoft/
 - group: other
-  title: ''
+  title: Responsys
   type: Subsidiary
   url: https://apis.io/providers/responsys/
 - group: other
-  title: ''
+  title: TimesTen
   type: Subsidiary
   url: https://apis.io/providers/timesten/
 - group: other
-  title: ''
+  title: Oracle WebLogic Server APIs
   type: Subsidiary
   url: https://apis.io/providers/weblogic/
 - group: commercial
@@ -9271,11 +9270,11 @@ common:
   type: DataLicense
   url: data-license/oracle-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/oracle/agent-spec
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/oracle/locus
 created: '2024-01-01'
@@ -10502,7 +10501,7 @@ overview: 'Oracle publishes 161 API contracts, indexed on the [APIs.io](https://
   The Oracle catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Oracle''s developer surface includes CLI, authentication, developer portal, documentation, engineering blog, support, getting-started guide, and 94 more developer resources.'
+  Oracle''s developer surface includes CLI, authentication, developer portal, documentation, engineering blog, support, getting-started guide, and 93 more developer resources.'
 plans:
 - name: Oracle Plans Pricing
   plan_count: 8
@@ -10523,7 +10522,7 @@ press:
 - date: ''
   title: Oracle News and Press Releases
   url: https://www.oracle.com/news/
-random_paper: 14
+random_paper: 30
 rate_limits:
 - limit_count: 2
   name: Oracle Rate Limits
@@ -10565,41 +10564,41 @@ rules:
     warn: 11
   slug: oracle-spectral-rules
 score:
-  band: exemplar
-  composite: 68.9
+  band: strong
+  composite: 64.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 20.9
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
-    base: 62.05
+    base: 60.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.86
+    uncapped: 64.36
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 50
     catalog_earned: 66.0
     catalog_earned_first_party: 12.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: -4.5
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 57.1
+    contract_quality: 57.3
     developer_ergonomics: 75.0
     discoverability: 61.7
-    operational_transparency: 47.6
-  previous_composite: 68.7
+    operational_transparency: 38.1
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -10615,13 +10614,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/oracle/oracle-2026-06-20T191118.png
 security:
 - kind: authentication

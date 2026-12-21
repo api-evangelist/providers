@@ -34,7 +34,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/eventhirecosts-co-uk/capabilities/eventhirecosts-co-uk-capability-edges.yml
-  title: ''
+  title: Event Hire Costs Business Capability Map
   type: CapabilityMap
   url: capabilities/eventhirecosts-co-uk-capability-edges.yml
 - group: agent
@@ -148,7 +148,7 @@ plans:
 - name: Event Hire Costs Plans Pricing
   plan_count: 0
   slug: eventhirecosts-co-uk-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Event Hire Costs Rate Limits

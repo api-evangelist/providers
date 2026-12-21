@@ -34,7 +34,7 @@ artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/commercialdrainagequotes-co-uk/capabilities/commercialdrainagequotes-co-uk-capability-edges.yml
-  title: ''
+  title: Commercial Drainage Quotes Business Capability Map
   type: CapabilityMap
   url: capabilities/commercialdrainagequotes-co-uk-capability-edges.yml
 - group: agent
@@ -194,7 +194,7 @@ plans:
 - name: Commercial Drainage Quotes Plans Pricing
   plan_count: 0
   slug: commercialdrainagequotes-co-uk-plans-pricing
-random_paper: 24
+random_paper: 36
 rate_limits:
 - limit_count: 0
   name: Commercial Drainage Quotes Rate Limits

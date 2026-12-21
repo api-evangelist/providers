@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: LeanLaw operates a remote Model Context Protocol server at https://api.leanlaw.io/mcp that lets an AI assistant work with a firm's clients, matters, time entries, expenses, fixed fees and invoices. It
@@ -57,57 +61,182 @@ apis:
   baseurl_source: declared
   description: The Client API from LeanLaw — 3 operation(s) for client.
   name: LeanLaw Client API
+  phrasing_intents:
+  - id: ListClients
+    intent: List clients
+    question: Which clients are in my firm's client list?
+  - id: CreateClient
+    intent: Create a client
+    question: How do I add a new client to my firm?
+  - id: GetClient
+    intent: Get a client
+    question: What are the details of one client?
+  - id: UpdateClient
+    intent: Update a client
+    question: How do I change a client's name or reference?
+  - id: DeleteClient
+    intent: Delete a client
+    question: How do I permanently remove a client?
+  - id: GetClientBalances
+    intent: Get a client's invoice balances
+    question: What are a client's outstanding invoice balances?
+  phrasing_ops: 6
   slug: leanlaw-client-api
 - baseURL: https://api.leanlaw.io
   baseurl_source: declared
   description: The Codes API from LeanLaw — 1 operation(s) for codes.
   name: LeanLaw Codes API
+  phrasing_intents:
+  - id: GetCodes
+    intent: List LEDES codesets and codes
+    question: What LEDES codesets and codes are available for billing?
+  phrasing_ops: 1
   slug: leanlaw-codes-api
 - baseURL: https://api.leanlaw.io
   baseurl_source: declared
   description: The Expense API from LeanLaw — 2 operation(s) for expense.
   name: LeanLaw Expense API
+  phrasing_intents:
+  - id: ListExpenses
+    intent: List expenses
+    question: Which expenses have been entered for a client?
+  - id: CreateExpense
+    intent: Record a new expense
+    question: How do I record a timekeeper's billable expense?
+  - id: GetExpense
+    intent: Get an expense
+    question: What amount and date are on a specific expense?
+  - id: UpdateExpense
+    intent: Update an unbilled expense
+    question: Can I change the amount on an expense that has already been billed?
+  - id: DeleteExpense
+    intent: Delete an unbilled expense
+    question: Can I delete an expense that has already been billed?
+  phrasing_ops: 5
   slug: leanlaw-expense-api
 - baseURL: https://api.leanlaw.io
   baseurl_source: declared
   description: The FixedFee API from LeanLaw — 2 operation(s) for fixedfee.
   name: LeanLaw Fixed Fee API
+  phrasing_intents:
+  - id: ListFixedFees
+    intent: List fixed fees
+    question: Which fixed fees have been entered on my matter?
+  - id: CreateFixedFee
+    intent: Add a fixed fee
+    question: How do I add a one-time fixed fee for a matter?
+  - id: GetFixedFee
+    intent: Get a fixed fee
+    question: What amount and date are on a specific fixed fee?
+  - id: UpdateFixedFee
+    intent: Update a fixed fee
+    question: Can I change the amount of a fixed fee that hasn't been billed yet?
+  - id: DeleteFixedFee
+    intent: Delete a fixed fee
+    question: Can I delete a fixed fee that was already billed?
+  phrasing_ops: 5
   slug: leanlaw-fixedfee-api
 - baseURL: https://api.leanlaw.io
   baseurl_source: declared
   description: The Invoice API from LeanLaw — 1 operation(s) for invoice.
   name: LeanLaw Invoice API
+  phrasing_intents:
+  - id: ListInvoices
+    intent: List invoices
+    question: Which invoices are still unpaid?
+  phrasing_ops: 1
   slug: leanlaw-invoice-api
 - baseURL: https://api.leanlaw.io
   baseurl_source: declared
   description: The Matter API from LeanLaw — 2 operation(s) for matter.
   name: LeanLaw Matter API
+  phrasing_intents:
+  - id: ListMatters
+    intent: List matters
+    question: Which matters do I have open?
+  - id: CreateMatter
+    intent: Create a matter
+    question: How do I open a new matter for a client?
+  - id: GetMatter
+    intent: Get a matter
+    question: What are the details of a specific matter?
+  - id: UpdateMatter
+    intent: Update a matter
+    question: Can I change the responsible attorney on a matter?
+  - id: DeleteMatter
+    intent: Delete a matter
+    question: Can I permanently delete a matter?
+  phrasing_ops: 5
   slug: leanlaw-matter-api
 - baseURL: https://api.leanlaw.io
   baseurl_source: declared
   description: The PracticeArea API from LeanLaw — 2 operation(s) for practicearea.
   name: LeanLaw Practice Area API
+  phrasing_intents:
+  - id: ListPracticeAreas
+    intent: List practice areas
+    question: What practice areas are set up in my firm?
+  - id: CreatePracticeArea
+    intent: Create a practice area
+    question: How do I add a new practice area like Family Law?
+  - id: UpdatePracticeArea
+    intent: Update a practice area
+    question: Can I rename an existing practice area?
+  - id: DeletePracticeArea
+    intent: Delete a practice area
+    question: Can I delete a practice area that is still assigned to matters?
+  phrasing_ops: 4
   slug: leanlaw-practicearea-api
 - baseURL: https://api.leanlaw.io
   baseurl_source: declared
   description: The User API from LeanLaw — 2 operation(s) for user.
   name: LeanLaw User API
+  phrasing_intents:
+  - id: ListUsers
+    intent: List users in the account
+    question: Who are the users in my account?
+  - id: UpdateUser
+    intent: Update a user's custom fields
+    question: Can I change a user's custom fields through the API?
+  phrasing_ops: 2
   slug: leanlaw-user-api
 - baseURL: https://api.leanlaw.io/mcp
   baseurl_source: declared
   description: The Custom Field API from LeanLaw — 1 operation(s) for custom field.
   name: LeanLaw Custom Field API
+  phrasing_intents:
+  - id: ListCustomFields
+    intent: List custom field definitions
+    question: What custom fields have I defined across all entity types?
+  phrasing_ops: 1
   slug: leanlaw-custom-field-api
 - baseURL: https://api.leanlaw.io/mcp
   baseurl_source: declared
   description: The Time entry API from LeanLaw — 2 operation(s) for time entry.
   name: LeanLaw Time entry API
+  phrasing_intents:
+  - id: ListTimeEntries
+    intent: List time entries
+    question: How do I pull time entries for a client?
+  - id: CreateTimeEntry
+    intent: Record a time entry
+    question: How do I log hours worked on a matter?
+  - id: GetTimeEntry
+    intent: Get a time entry
+    question: How do I look up one time entry?
+  - id: UpdateTimeEntry
+    intent: Edit a time entry
+    question: Can I change the hours on a time entry?
+  - id: DeleteTimeEntry
+    intent: Delete a time entry
+    question: Can I delete a time entry?
+  phrasing_ops: 5
   slug: leanlaw-time-entry-api
 artifact_total: 21
 common:
 - group: other
   href: https://artifacts.apis.io/leanlaw/capabilities/leanlaw-capability-edges.yml
-  title: ''
+  title: LeanLaw Business Capability Map
   type: CapabilityMap
   url: capabilities/leanlaw-capability-edges.yml
 - group: other
@@ -256,7 +385,7 @@ common:
   type: DataLicense
   url: data-license/leanlaw-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/leanlaw/agent-skills
 created: '2026-08-25'
@@ -289,7 +418,7 @@ plans:
 - name: LeanLaw Price Estimates
   plan_count: 0
   slug: leanlaw-price-estimates
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: LeanLaw Rate Limits
@@ -314,14 +443,14 @@ scopes:
   summary_line: 17 scopes · authorization_code/refresh_token
 score:
   band: strong
-  composite: 58.3
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.96
+      contribution: 0.92
       facet: regulatory
       mean: 19.5
-      score: 25.9
+      score: 25.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -331,7 +460,7 @@ score:
       weight: 0.1
     base: 58.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.27
+    uncapped: 58.22
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -339,7 +468,7 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.1
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
@@ -347,7 +476,7 @@ score:
     developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 33.3
-  previous_composite: 58.5
+  previous_composite: 58.3
   provenance:
     conformance: first-party
     contracts:
@@ -362,9 +491,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

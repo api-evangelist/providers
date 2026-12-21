@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -320,7 +324,7 @@ common:
   url: https://factorial.com/press
 - group: other
   href: https://artifacts.apis.io/factorial-hr/capabilities/factorial-hr-capability-edges.yml
-  title: ''
+  title: Factorial Business Capability Map
   type: CapabilityMap
   url: capabilities/factorial-hr-capability-edges.yml
 - group: company
@@ -366,7 +370,7 @@ common:
   type: Documentation
   url: https://apidoc.factorialhr.com/
 - group: docs
-  title: ''
+  title: API Reference
   type: Documentation
   url: https://apidoc.factorialhr.com/reference
 - group: start
@@ -374,39 +378,39 @@ common:
   type: GettingStarted
   url: https://apidoc.factorialhr.com/docs/getting-started
 - group: docs
-  title: ''
+  title: First Steps
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/first-steps
 - group: docs
-  title: ''
+  title: Authentication
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/authentication
 - group: docs
-  title: ''
+  title: OAuth 2
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/oauth-2
 - group: docs
-  title: ''
+  title: OAuth Scopes
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/oauth-scopes
 - group: docs
-  title: ''
+  title: API Keys
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/api-keys
 - group: docs
-  title: ''
+  title: API Versioning
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/api-versioning
 - group: docs
-  title: ''
+  title: Production and Demo Environments
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/production-and-demo
 - group: docs
-  title: ''
+  title: Pagination
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/pagination
 - group: docs
-  title: ''
+  title: FAQs
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/faqs
 - group: operate
@@ -418,19 +422,19 @@ common:
   type: Webhooks
   url: https://apidoc.factorialhr.com/docs/manage-webhooks
 - group: docs
-  title: ''
+  title: Webhooks Policies
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/webhooks-policies
 - group: docs
-  title: ''
+  title: Integrations Framework
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/integrations-framework
 - group: docs
-  title: ''
+  title: Payroll Integrations
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/payroll-integrations
 - group: docs
-  title: ''
+  title: Finance Integrations
   type: Documentation
   url: https://apidoc.factorialhr.com/docs/finance-integrations
 - group: commercial
@@ -466,35 +470,35 @@ common:
   type: GitHubOrganization
   url: https://github.com/factorialco
 - group: build
-  title: ''
+  title: OpenAPI Schema Repository
   type: SDKs
   url: https://github.com/factorialco/oas
 - group: build
-  title: ''
+  title: Ruby SDK (generated)
   type: SDKs
   url: https://github.com/factorialco/oas/tree/main/sdk-ruby
 - group: build
-  title: ''
+  title: Python SDK (generated)
   type: SDKs
   url: https://github.com/factorialco/oas/tree/main/sdk-python
 - group: build
-  title: ''
+  title: Java SDK (generated)
   type: SDKs
   url: https://github.com/factorialco/oas/tree/main/sdk-java
 - group: build
-  title: ''
+  title: PHP SDK (generated)
   type: SDKs
   url: https://github.com/factorialco/oas/tree/main/sdk-php
 - group: build
-  title: ''
+  title: TypeScript Axios SDK (generated)
   type: SDKs
   url: https://github.com/factorialco/oas/tree/main/sdk-typescript-axios
 - group: build
-  title: ''
+  title: Node.js Server SDK (generated)
   type: SDKs
   url: https://github.com/factorialco/oas/tree/main/sdk-nodejs-server
 - group: build
-  title: ''
+  title: f0 Design System
   type: Tools
   url: https://github.com/factorialco/f0
 - group: commercial
@@ -616,7 +620,7 @@ plans:
 - name: Factorial Plans Pricing
   plan_count: 2
   slug: factorial-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Factorial Rate Limits
@@ -664,14 +668,14 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.7
+  composite: 63.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.77
+      contribution: 2.95
       facet: regulatory
       mean: 18.8
-      score: 37.3
+      score: 38.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -681,7 +685,7 @@ score:
       weight: 0.1
     base: 61.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.65
+    uncapped: 63.83
   coverage:
     artifact_dirs: 42
     catalog_earned: 69.0
@@ -689,7 +693,7 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.0
+  delta: 0.1
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
@@ -705,7 +709,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 54.7
+  previous_composite: 63.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -721,10 +725,10 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 37.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 38.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

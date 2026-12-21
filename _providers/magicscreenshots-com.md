@@ -13,35 +13,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: self
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    cli: na
+    consent_identity: deployed
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-21'
+  score: 48.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -63,6 +71,11 @@ apis:
   slug: magicscreenshots-com-mcp-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/magicscreenshots-com/capabilities/magicscreenshots-com-capability-edges.yml
+  title: MagicScreenshots Business Capability Map
+  type: CapabilityMap
+  url: capabilities/magicscreenshots-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/magicscreenshots-com/agentic-access/magicscreenshots-com-agentic-access.yml
   title: ''
@@ -173,6 +186,10 @@ common:
   title: ''
   type: Pricing
   url: https://www.magicscreenshots.com/
+- group: agent
+  title: Agent Skills Index
+  type: AgentSkills
+  url: https://magicscreenshots.com/.well-known/agent-skills/index.json
 created: '2026-11-17'
 description: MagicScreenshots provides a platform for App Store screenshot management, offering tools to restyle, localize, and generate screenshots for iOS app listings. Users can browse real app screenshots, customize them with AI-driven design options, and translate text into 40+ languages. The service targets developers, marketers, and agencies seeking to improve app store presence across multiple categories and markets.
 image: https://www.magicscreenshots.com/og-image.png
@@ -185,18 +202,18 @@ modified: '2026-11-17'
 name: MagicScreenshots
 nav: Providers
 network: true
-overview: 'MagicScreenshots publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Functions API and MCP API. Tagged areas include Company, App Store, Screenshots, Localization, and Artificial Intelligence.
+overview: 'MagicScreenshots publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Functions API and MCP API. Tagged areas include Company, App Store, Screenshots, Localization, and Artificial Intelligence.
 
 
   The MagicScreenshots catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MagicScreenshots'' developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 18 more developer resources.'
+  MagicScreenshots'' developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 20 more developer resources.'
 plans:
 - name: MagicScreenshots Plans Pricing
   plan_count: 6
   slug: magicscreenshots-com-plans-pricing
-random_paper: 6
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -212,32 +229,46 @@ rules:
   slug: magicscreenshots-com-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 46.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
-    base: 44.86
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.19
+    uncapped: 46.85
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 50.2
-    developer_ergonomics: 61.2
-    discoverability: 76.7
+    contract_quality: 56.7
+    developer_ergonomics: 59.8
+    discoverability: 86.7
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -253,13 +284,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/magicscreenshots-com/magicscreenshots-com-2026-12-08T225736.png
 security:
 - kind: authentication
   name: MagicScreenshots Authentication
@@ -268,7 +300,7 @@ security:
 - kind: domain-security
   name: MagicScreenshots Domain Security
   slug: magicscreenshots-com-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: magicscreenshots-com
 tags:
 - Company

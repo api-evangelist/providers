@@ -31,22 +31,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-12-12'
+  score: 39.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 838
   human_in_the_loop: 2
@@ -254,6 +258,32 @@ apis:
   baseurl_source: declared
   description: The analytics API from Red Hat Ansible Automation Platform — 19 operation(s) for analytics.
   name: Red Hat Ansible Automation Platform Analytics API
+  phrasing_intents:
+  - id: analytics_retrieve
+    intent: Get analytics overview
+    question: What does the analytics overview page show about my automation usage?
+  - id: analytics_adoption_rate_retrieve
+    intent: Get the adoption rate report
+    question: What is the adoption rate of my automation platform?
+  - id: analytics_adoption_rate_create
+    intent: Create an adoption rate report
+    question: How do I generate a new adoption rate report?
+  - id: analytics_adoption_rate_options_retrieve
+    intent: Get options for the adoption rate report
+    question: What options can I choose when creating an adoption rate report?
+  - id: analytics_adoption_rate_options_create
+    intent: Create adoption rate report options
+    question: How do I add a new option to the adoption rate report?
+  - id: analytics_authorized_retrieve
+    intent: Get the authorized users report
+    question: Who is authorized to use my automation platform?
+  - id: analytics_authorized_create
+    intent: Create an authorized users report
+    question: How do I generate a new authorized users report?
+  - id: analytics_event_explorer_retrieve
+    intent: Get the event explorer report
+    question: What events are recorded in the event explorer?
+  phrasing_ops: 37
   slug: red-hat-ansible-automation-platform-analytics-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
@@ -3722,6 +3752,32 @@ apis:
   baseurl_source: declared
   description: 'The Pulp_Ansible: Artifacts Collections V3 API from Red Hat Ansible Automation Platform — 8 operation(s) for pulp_ansible: artifacts collections v3.'
   name: 'Red Hat Ansible Automation Platform Pulp_Ansible: Artifacts Collections V3 API'
+  phrasing_intents:
+  - id: api_automation_hub_content_v3_artifacts_collections_create
+    intent: Upload a collection under a content path
+    question: How do I upload a collection archive to Automation Hub under a content path?
+  - id: api_automation_hub_content_v3_plugin_ansible_content_collections_artifacts_create
+    intent: Upload a collection to a distribution via plugin path
+    question: Can I upload a collection to a specific distribution base path under a content path?
+  - id: api_automation_hub_v3_artifacts_collections_create
+    intent: Upload a collection to Automation Hub
+    question: Where do I upload a collection archive to the main Automation Hub endpoint?
+  - id: api_automation_hub_v3_plugin_ansible_content_collections_artifacts_create
+    intent: Upload a collection to a distribution base path
+    question: How do I upload a collection to a distribution base path without a content path prefix?
+  - id: pulp_ansible_galaxy_api_v3_artifacts_collections_create
+    intent: Upload a collection to pulp-ansible-galaxy
+    question: How do I upload a collection to pulp-ansible-galaxy?
+  - id: pulp_ansible_galaxy_api_v3_plugin_ansible_content_collections_artifacts_create
+    intent: Upload a collection to a Galaxy API path
+    question: Can I upload a collection to the Galaxy API path with a namespace check?
+  - id: pulp_ansible_galaxy_default_api_v3_artifacts_collections_create
+    intent: Upload a collection to pulp-ansible-galaxy default path
+    question: How do I upload a collection to pulp-ansible-galaxy default path?
+  - id: pulp_ansible_galaxy_default_api_v3_plugin_ansible_content_collections_artifacts_create
+    intent: Upload a collection to the default Galaxy path
+    question: How do I upload a collection to the default Galaxy path?
+  phrasing_ops: 8
   slug: red-hat-ansible-automation-platform-pulp-ansible-artifacts-collections-v3-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
@@ -5783,6 +5839,32 @@ apis:
   baseurl_source: declared
   description: The Service Index API from Red Hat Ansible Automation Platform — 49 operation(s) for service index.
   name: Red Hat Ansible Automation Platform Service Index API
+  phrasing_intents:
+  - id: service_index_retrieve
+    intent: Open the gateway service index root
+    question: Which linked registry endpoints does the gateway service index landing page point to?
+  - id: service_index_metadata_retrieve
+    intent: Get gateway service index metadata
+    question: What descriptive details does the gateway service-index metadata endpoint return?
+  - id: service_index_object_delete_create
+    intent: Clear all role assignments for a resource
+    question: How can I remove every user and team role assignment for a resource that is being deleted?
+  - id: service_index_resource_types_list
+    intent: List configured resource types
+    question: Which resource types are managed outside the gateway?
+  - id: service_index_resource_types_retrieve
+    intent: Get one resource type by name
+    question: What are the details of a single resource type in the gateway index?
+  - id: service_index_resource_types_manifest_retrieve
+    intent: Download a resource type manifest CSV
+    question: Can I get a CSV of resource_id and hash pairs for one resource type?
+  - id: service_index_resources_list
+    intent: List indexed resources with filters
+    question: Which indexed resources belong to a particular service?
+  - id: service_index_resources_create
+    intent: Create a service index resource
+    question: What do I have to send to create a new entry in the resource index?
+  phrasing_ops: 61
   slug: red-hat-ansible-automation-platform-service-index-api
 - baseURL: https://catalog-host/api/v1/
   baseurl_source: declared
@@ -5866,6 +5948,32 @@ apis:
   baseurl_source: declared
   description: The Users API from Red Hat Ansible Automation Platform — 25 operation(s) for users.
   name: Red Hat Ansible Automation Platform Users API
+  phrasing_intents:
+  - id: users_list
+    intent: List users in the AAP gateway API
+    question: Who are the users in the AAP gateway API?
+  - id: users_create
+    intent: Create a user in the AAP gateway API
+    question: How do I add a user to the AAP gateway API?
+  - id: users_retrieve
+    intent: Get a user in the AAP gateway API
+    question: What are the details of one gateway user?
+  - id: users_update
+    intent: Replace a user in the AAP gateway API
+    question: How do I fully replace a gateway user's details?
+  - id: users_partial_update
+    intent: Partially update an AAP user
+    question: Can I rename or change a user's email in the AAP gateway?
+  - id: users_destroy
+    intent: Delete a user in the AAP gateway API
+    question: How do I remove a user from the AAP gateway API?
+  - id: users_authenticators_retrieve
+    intent: List a user's authenticators in AAP
+    question: Which multi-factor authenticators are set up for a user?
+  - id: users_authorized_tokens_retrieve
+    intent: List a user's authorized tokens in AAP
+    question: What tokens has a user authorized in AAP?
+  phrasing_ops: 42
   slug: red-hat-ansible-automation-platform-users-api
 artifact_total: 520
 asyncapis:
@@ -5928,7 +6036,7 @@ common:
   url: finops/red-hat-ansible-automation-platform-finops.yml
 - group: other
   href: https://artifacts.apis.io/red-hat-ansible-automation-platform/capabilities/red-hat-ansible-automation-platform-capability-edges.yml
-  title: ''
+  title: Red Hat Ansible Automation Platform Business Capability Map
   type: CapabilityMap
   url: capabilities/red-hat-ansible-automation-platform-capability-edges.yml
 - group: other
@@ -6670,7 +6778,7 @@ plans:
 - name: Red Hat Ansible Automation Platform Plans Pricing
   plan_count: 2
   slug: red-hat-ansible-automation-platform-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Red Hat Ansible Automation Platform Rate Limits
@@ -6695,14 +6803,14 @@ scopes:
   summary_line: 3 scopes · authorizationCode/password
 score:
   band: exemplar
-  composite: 68.8
+  composite: 69.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.5
+      contribution: 4.78
       facet: regulatory
       mean: 15.1
-      score: 45.1
+      score: 47.0
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -6710,9 +6818,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 63.89
+    base: 63.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.79
+    uncapped: 69.1
   coverage:
     artifact_dirs: 43
     catalog_earned: 73.8
@@ -6720,15 +6828,15 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.3
   facets:
     access_clarity: 55.3
     contract_governance: 35.6
-    contract_quality: 63.9
+    contract_quality: 64.0
     developer_ergonomics: 80.8
     discoverability: 90.0
     operational_transparency: 57.1
-  previous_composite: 68.7
+  previous_composite: 68.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -6744,9 +6852,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 45.1
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 47.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

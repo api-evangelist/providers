@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -142,7 +146,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/forum/capabilities/forum-capability-edges.yml
-  title: ''
+  title: Forum Business Capability Map
   type: CapabilityMap
   url: capabilities/forum-capability-edges.yml
 - group: company
@@ -282,7 +286,7 @@ common:
   url: overlays/forum-openapi-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/forum/arazzo/forum-place-order.yml
-  title: ''
+  title: Discover a market and place an order
   type: Arazzo
   url: arazzo/forum-place-order.yml
 - group: commercial
@@ -314,7 +318,7 @@ overview: 'Forum publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Forum''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, signup flow, support, and 26 more developer resources.'
-random_paper: 21
+random_paper: 33
 rate_limits:
 - limit_count: 5
   name: Forum Rate Limits
@@ -334,14 +338,14 @@ rules:
   slug: forum-rules
 score:
   band: developing
-  composite: 43.4
+  composite: 43.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.01
+      contribution: -0.8
       facet: regulatory
       mean: 20.6
-      score: 13.9
+      score: 15.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -351,7 +355,7 @@ score:
       weight: 0.1
     base: 45.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.37
+    uncapped: 43.58
   coverage:
     artifact_dirs: 32
     catalog_earned: 53.5
@@ -359,7 +363,7 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: 0.2
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
@@ -374,7 +378,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 39.8
+  previous_composite: 43.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,9 +394,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 13.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -406,7 +410,7 @@ security:
 - kind: domain-security
   name: Forum Domain Security
   slug: forum-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: Forum

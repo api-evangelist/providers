@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Freemium
   onboarding: unknown
   pricing: freemium
   public: false
   source:
   - plans
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -28,25 +29,38 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-12-12'
-api_count: 0
-artifact_total: 2
+  score: 2.5
+  scored_at: '2026-12-20'
+api_count: 1
+apis:
+- description: A free public JSON file (prices.json) holding every AI tool the site tracks with its plans and monthly USD prices, API token prices per model, and a dated change history with sources. No key is requir
+  name: AI Plan Prices Data
+  slug: ai-plan-prices-data
+artifact_total: 4
 common:
+- group: operate
+  href: https://artifacts.apis.io/aiplanprices/rate-limits/aiplanprices-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/aiplanprices-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/aiplanprices/plans/aiplanprices-plans-pricing.yml
   title: ''
@@ -83,65 +97,71 @@ common:
   title: ''
   type: Documentation
   url: https://aiplanprices.com/data
-coverage:
-  checked: '2026-12-05'
-  detail: Documentation page provides pricing data in HTML but no machine‑readable API spec.
-  evidence:
-  - status: 200
-    url: https://aiplanprices.com/data
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: operate
+  title: ''
+  type: Support
+  url: https://aiplanprices.com/contact
+- group: company
+  title: ''
+  type: About
+  url: https://aiplanprices.com/about
 created: '2026-12-05'
-description: AI Plan Prices aggregates and publishes up‑to‑date pricing information for a wide range of AI tools and services, including large language models, image generators, and AI‑powered development platforms. The site tracks daily price changes, usage limits, and plan details for over twenty vendors, providing a historical record of how costs evolve over time. This data helps developers, businesses, and researchers compare options and budget AI workloads effectively.
+description: AI Plan Prices tracks the subscription plans and API token prices of AI tools such as Claude, ChatGPT, Cursor, Gemini and other chat assistants, coding agents, app builders and image, video and voice generators. Prices are read daily from each tool's own pricing page, every plan or price change is dated with a link to its source, and the whole dataset is published as a free, keyless JSON file under CC BY 4.0.
 image: https://aiplanprices.com/og.png
 layout: provider
-modified: '2026-12-05'
+modified: '2026-12-16'
 name: AI Plan Prices
 nav: Providers
 network: true
-overview: 'AI Plan Prices is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Pricing, Tools, and Data.
+overview: 'AI Plan Prices is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Pricing, Tools, and Data.
 
 
-  AI Plan Prices'' developer surface includes documentation and 7 more developer resources.'
+  AI Plan Prices'' developer surface includes documentation, support, and 9 more developer resources.'
 plans:
 - name: AI Plan Prices Plans Pricing
   plan_count: 13
   slug: aiplanprices-plans-pricing
-random_paper: 15
+random_paper: 35
+rate_limits:
+- limit_count: 1
+  name: AI Plan Prices Rate Limits
+  slug: aiplanprices-rate-limits
 score:
   band: emerging
-  composite: 14.0
+  composite: 19.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -0.91
       facet: regulatory
       mean: 15.1
-      score: 7.3
+      score: 9.0
       weight: 0.15
-    base: 15.2
+    base: 20.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.03
+    uncapped: 19.91
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 39.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 76.0
+    artifact_dirs: 10
+    catalog_earned: 57.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 5.9
   facets:
-    access_clarity: 42.6
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.3
-    discoverability: 48.2
-    operational_transparency: 0.0
+    developer_ergonomics: 14.0
+    discoverability: 66.1
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 14.0
   provenance:
     mcp: unknown
   regulatory:
@@ -149,9 +169,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 9.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -4,6 +4,6 @@ layout: provider
 name: data-privacy-standards
 nav: Providers
 network: true
-random_paper: 18
+random_paper: 30
 slug: data-privacy-standards
 ---

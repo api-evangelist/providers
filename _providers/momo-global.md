@@ -1,0 +1,140 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_registry_listing: na
+    mcp_server: false
+    mcp_tool_quality: na
+    model_metadata: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    usage_api: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-20'
+api_count: 0
+artifact_total: 1
+common:
+- group: company
+  title: ''
+  type: Website
+  url: https://momo.global
+- group: other
+  href: https://artifacts.apis.io/momo-global/hosts/momo-global-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/momo-global-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/momo-global/security/momo-global-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/momo-global-domain-security.yml
+coverage:
+  checked: '2026-12-15'
+  detail: All standard OpenAPI URLs on api.momo.global returned 404 or no content, and no documentation host was identified.
+  evidence:
+  - status: '404'
+    url: https://api.momo.global/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-14'
+description: Momo Global is a mobile‑money platform focused on accelerating faster payments and financial inclusion across emerging markets. The company promotes a governance framework for rapid, secure, and interoperable transactions, collaborating with task forces and central banks. Its public site highlights initiatives such as the Faster Payments Task Force white paper and offers services for mobile finance, contact, and partnership opportunities.
+image: https://momo.global/img/momo%20logo.png
+layout: provider
+modified: '2026-12-14'
+name: Momo Global
+nav: Providers
+network: true
+overview: Momo Global is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Mobile Money, Payments, Financial Inclusion, Emerging Markets, and Fintech.
+random_paper: 30
+score:
+  band: minimal
+  composite: 2.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.73
+      facet: regulatory
+      mean: 19.5
+      score: 1.3
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.09
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 48.2
+    operational_transparency: 0.0
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Payments
+    regime_id: payments
+    score: 1.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Momo Global Domain Security
+  slug: momo-global-domain-security
+  summary_line: no transport/DNS hardening detected
+slug: momo-global
+tags:
+- Mobile Money
+- Payments
+- Financial Inclusion
+- Emerging Markets
+- Fintech
+website: https://momo.global
+---

@@ -13,37 +13,48 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-12-12'
-api_count: 1
+  score: 26.9
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 379
+  human_in_the_loop: 9
+  name: UCLouvain Agentic Access
+  operation_count: 840
+  slug: uclouvain-agentic-access
+  summary_line: 840 operations · 379 acting · 9 human-in-the-loop
+api_count: 3
 apis:
 - description: 'Open Data @ UCLouvain is the institution''s research-data repository, running Dataverse 6.8 on UCLouvain infrastructure at dataverse.uclouvain.be and minting DOIs under UCLouvain''s own Crossref prefix '
   name: Open Data @ UCLouvain -- Dataverse deployment (Native + Search API)
@@ -128,8 +139,261 @@ apis:
   description: The Tracking changes API from UCLouvain — 2 operation(s) for tracking changes.
   name: UCLouvain Tracking changes API
   slug: uclouvain-tracking-changes-api
-artifact_total: 25
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Access API from UCLouvain, for access.
+  name: UCLouvain Access API
+  slug: uclouvain-access-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: Uploads a set of files to a dataset
+  name: UCLouvain Add Files To Dataset API
+  slug: uclouvain-addfilestodataset-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: Uploads a file for a dataset
+  name: UCLouvain Add File To Dataset API
+  slug: uclouvain-addfiletodataset-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: Uploads a Globus file for a dataset
+  name: UCLouvain Add Globus Files To Dataset API
+  slug: uclouvain-addglobusfilestodataset-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Admin API from UCLouvain, for admin.
+  name: UCLouvain Admin API
+  slug: uclouvain-admin-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Batch API from UCLouvain, for batch.
+  name: UCLouvain Batch API
+  slug: uclouvain-batch-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Builtin Users API from UCLouvain, for builtin users.
+  name: UCLouvain Builtin Users API
+  slug: uclouvain-builtin-users-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Datasetfields API from UCLouvain, for datasetfields.
+  name: UCLouvain Datasetfields API
+  slug: uclouvain-datasetfields-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Datasets API from UCLouvain, for datasets.
+  name: UCLouvain Datasets API
+  slug: uclouvain-datasets-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Datatags API from UCLouvain, for datatags.
+  name: UCLouvain Datatags API
+  slug: uclouvain-datatags-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The DataverseFeaturedItems API from UCLouvain, for dataversefeatureditems.
+  name: UCLouvain Dataverse Featured Items API
+  slug: uclouvain-dataversefeatureditems-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Dataverses API from UCLouvain, for dataverses.
+  name: UCLouvain Dataverses API
+  slug: uclouvain-dataverses-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Edit API from UCLouvain, for edit.
+  name: UCLouvain Edit API
+  slug: uclouvain-edit-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Files API from UCLouvain, for files.
+  name: UCLouvain Files API
+  slug: uclouvain-files-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Harvest API from UCLouvain, for harvest.
+  name: UCLouvain Harvest API
+  slug: uclouvain-harvest-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Inbox API from UCLouvain, for inbox.
+  name: UCLouvain Inbox API
+  slug: uclouvain-inbox-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Info API from UCLouvain, for info.
+  name: UCLouvain Info API
+  slug: uclouvain-info-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Ingest API from UCLouvain, for ingest.
+  name: UCLouvain Ingest API
+  slug: uclouvain-ingest-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Licenses API from UCLouvain, for licenses.
+  name: UCLouvain Licenses API
+  slug: uclouvain-licenses-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Localcontexts API from UCLouvain, for localcontexts.
+  name: UCLouvain Localcontexts API
+  slug: uclouvain-localcontexts-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Logout API from UCLouvain, for logout.
+  name: UCLouvain Logout API
+  slug: uclouvain-logout-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Mail API from UCLouvain, for mail.
+  name: UCLouvain Mail API
+  slug: uclouvain-mail-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Meta API from UCLouvain, for meta.
+  name: UCLouvain Meta API
+  slug: uclouvain-meta-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Metadatablocks API from UCLouvain, for metadatablocks.
+  name: UCLouvain Metadatablocks API
+  slug: uclouvain-metadatablocks-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Mydata API from UCLouvain, for mydata.
+  name: UCLouvain Mydata API
+  slug: uclouvain-mydata-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Notifications API from UCLouvain, for notifications.
+  name: UCLouvain Notifications API
+  slug: uclouvain-notifications-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Pids API from UCLouvain, for pids.
+  name: UCLouvain Pids API
+  slug: uclouvain-pids-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: Replace a file to a dataset
+  name: UCLouvain Replace Files In Dataset API
+  slug: uclouvain-replacefilesindataset-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Roles API from UCLouvain, for roles.
+  name: UCLouvain Roles API
+  slug: uclouvain-roles-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: Save Auxiliary File With Version
+  name: UCLouvain Save Auxiliary File With Version API
+  slug: uclouvain-saveauxiliaryfilewithversion-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Search API from UCLouvain, for search.
+  name: UCLouvain Search API
+  slug: uclouvain-search-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: Uploads a logo for a dataset
+  name: UCLouvain Upload Dataset Logo API
+  slug: uclouvain-uploaddatasetlogo-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Users API from UCLouvain, for users.
+  name: UCLouvain Users API
+  slug: uclouvain-users-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Workflows API from UCLouvain, for workflows.
+  name: UCLouvain Workflows API
+  slug: uclouvain-workflows-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The External Tools API from UCLouvain, for external tools.
+  name: UCLouvain External Tools API
+  slug: uclouvain-external-tools-api
+- baseURL: https://dataverse.uclouvain.be/api
+  baseurl_source: declared
+  description: The Send Feedback API from UCLouvain, for send feedback.
+  name: UCLouvain Send Feedback API
+  slug: uclouvain-send-feedback-api
+artifact_total: 69
 common:
+- group: design
+  href: https://artifacts.apis.io/uclouvain/json-ld/uclouvain-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/uclouvain-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/uclouvain/data-model/uclouvain-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/uclouvain-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/uclouvain/errors/uclouvain-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/uclouvain-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/uclouvain/agentic-access/uclouvain-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/uclouvain-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/uclouvain/rules/uclouvain-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/uclouvain-rules.yml
+- group: design
+  href: https://artifacts.apis.io/uclouvain/vocabulary/uclouvain-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/uclouvain-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/uclouvain/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/uclouvain/security/uclouvain-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/uclouvain-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/uclouvain/conformance/uclouvain-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/uclouvain-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/uclouvain/well-known/uclouvain-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/uclouvain-security.txt
+- group: agent
+  href: https://artifacts.apis.io/uclouvain/well-known/uclouvain-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/uclouvain-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/uclouvain/hosts/uclouvain-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/uclouvain-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/uclouvain/integrations/uclouvain-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/uclouvain-integration-edges.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://uclouvain.be/en/support
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://uclouvain.be/en/press
 - group: company
   title: ''
   type: BlogRSS
@@ -247,50 +511,62 @@ finops:
   slug: uclouvain-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/uclouvain.png
+json_schemas:
+- name: BundleDownloadInstance
+  property_count: 5
+  slug: uclouvain-bundle-download-instance
+- name: DownloadInstance
+  property_count: 10
+  slug: uclouvain-download-instance
+jsonld:
+- class_count: 120
+  name: Uclouvain Context
+  property_count: 815
+  slug: uclouvain-context
 layout: provider
 modified: '2026-10-06'
 name: UCLouvain
 nav: Providers
 network: true
-overview: 'UCLouvain publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Instances API, Jobs API, Logs API, and 15 more. Tagged areas include University, Higher Education, Education, Belgium, and Private Research University.
+overview: 'UCLouvain publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Instances API, Jobs API, Logs API, and 51 more. Tagged areas include University, Higher Education, Education, Belgium, and Private Research University.
 
 
-  The UCLouvain catalog on APIs.io includes 1 Spectral governance ruleset.
+  The UCLouvain catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  UCLouvain''s developer surface includes documentation, API reference, authentication, and 20 more developer resources.'
+  UCLouvain''s developer surface includes support, documentation, API reference, authentication, and 34 more developer resources.'
 plans:
 - name: UCLouvain Plans Pricing
   plan_count: 2
   slug: uclouvain-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: UCLouvain Rate Limits
   slug: uclouvain-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 84
+  effective_rule_count: 80
   extends:
   - spectral:oas
   name: UCLouvain API Rules
-  rule_count: 43
+  rule_count: 39
   severity_counts:
-    error: 34
+    error: 28
     hint: 0
-    info: 1
+    info: 3
     warn: 8
   slug: uclouvain-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 39.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.22
+      contribution: 1.65
       facet: regulatory
       mean: 18.4
-      score: 26.5
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -298,23 +574,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.42
+    base: 38.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.93
+    uncapped: 39.28
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 45.5
+    artifact_dirs: 31
+    catalog_earned: 69.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 6.4
   facets:
     access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 50.9
-    developer_ergonomics: 27.9
-    discoverability: 66.1
+    contract_governance: 22.0
+    contract_quality: 54.7
+    developer_ergonomics: 38.8
+    discoverability: 83.9
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -324,23 +600,26 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 33.1
+  previous_composite: 32.9
   provenance:
-    conformance: first-party
+    agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 100.0
+      callable: 21.7
       derived: 0
-      marker_coverage: 100.0
-      total: 10
+      marker_coverage: 21.7
+      total: 46
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 29.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -354,6 +633,16 @@ security:
   name: UCLouvain Vulnerability Disclosure
   slug: uclouvain-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: uclouvain-list-and-view-series
+  slug: uclouvain-list-and-view-series
+- name: uclouvain-patient-list-and-view
+  slug: uclouvain-patient-list-and-view
+- name: uclouvain-studies-list-and-view
+  slug: uclouvain-studies-list-and-view
+- name: uclouvain-upload-and-list-instances
+  slug: uclouvain-upload-and-list-instances
 slug: uclouvain
 tags:
 - University

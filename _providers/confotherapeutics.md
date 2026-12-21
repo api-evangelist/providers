@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 0
 artifact_total: 1
 common:
@@ -108,14 +112,6 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/confotherapeutics-privacy-policy.yml
-coverage:
-  checked: '2026-10-10'
-  detail: Main website pages return JavaScript challenges preventing access to documentation.
-  evidence:
-  - status: 429
-    url: https://www.confotherapeutics.com/about/
-  reason: js-rendered-docs
-  state: unreadable
 created: '2026-10-10'
 description: Confotherapeutics (also styled as Confo Therapeutics) is a clinical‑stage biotechnology company focused on developing novel GPCR‑directed therapeutics for metabolic and endocrine diseases. The company leverages a unique platform to create medicines targeting G‑protein‑coupled receptors, aiming to address unmet medical needs in areas such as obesity, diabetes, and related disorders. It operates from its headquarters in the Netherlands and collaborates with academic and industry partners to advance its pipeline through pre‑clinical and clinical development.
 image: https://www.confotherapeutics.com/wp-content/uploads/2025/02/social-share-image-2000x1600-1.jpg
@@ -128,21 +124,21 @@ overview: 'Confotherapeutics is profiled on the [APIs.io](https://apis.io/) netw
 
 
   Confotherapeutics'' developer surface includes documentation, support, and 12 more developer resources.'
-random_paper: 10
+random_paper: 30
 score:
   band: minimal
-  composite: 10.3
+  composite: 10.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: -0.21
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 13.7
       weight: 0.15
     base: 11.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.28
+    uncapped: 10.86
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -150,7 +146,7 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
@@ -174,9 +170,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 13.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -187,7 +183,7 @@ security:
 - kind: domain-security
   name: Confotherapeutics Domain Security
   slug: confotherapeutics-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: confotherapeutics
 tags:
 - Biotechnology

@@ -11,8 +11,8 @@
 # All weights and point values are tunable. Keep this file the single source
 # of truth for the rubric — code that scores providers should read from here.
 
-schema_version: 0.35.0
-last_updated: '2026-12-08'
+schema_version: 0.42.1
+last_updated: '2026-12-18'
 maintainer: kin@apievangelist.com
 
 # The public "what changed" note. The apis.io /rating/ page renders this rather than
@@ -22,19 +22,16 @@ maintainer: kin@apievangelist.com
 # checked against schema_version by test_rubric_record.py: a rubric cannot reach a
 # rebuild carrying the previous release's story.
 release_note:
-  version: 0.35.0
+  version: 0.42.1
   body: |
-    Agent skills are graded by shape, the way MCP servers are. Until now the Agent Skills dimension paid its five
-    points for any skills artifact, whoever wrote it and however it was written. On 2026-12-10 we read every
-    SKILL.md the providers publish: in the catalog, at /.well-known/agent-skills/index.json on 61,028 of their own
-    hosts, and in their own GitHub organizations. 4,385 providers now carry a grade from that sweep. A repository
-    under a family organization (apache, microsoft, azure) counts only for the listing it belongs to, not every product.
-
-    Full credit goes to a provider's own skills when at least nine in ten pass every required check in the Agent
-    Skills specification and at least half say when an agent should use them. Own skills that miss either bar earn
-    0.6. A provider whose only skills come from its docs platform or a shared template (ReadMe generates one
-    identical skill for 131 providers' docs sites) earns 0.25, as a platform-built MCP server
-    does. A catalog skills artifact the sweep did not read earns 0.4. Skills API Evangelist wrote still earn nothing.
+    Band cuts re-cut, nothing else. 0.41.0 added a graded domain-security check that almost every provider
+    partly passes, so composites drifted up and the cuts stopped sitting where they did in the distribution:
+    against 0.40.0, 832 providers changed band at the old cuts, 820 of them up. Each cut now rises to keep
+    the population at or above it where it was under 0.40.0 (exemplar 66.6, strong 54.4, developing 39.4,
+    thin 26.4, emerging 11.2). Against 0.40.0, 470 providers now change band, 360 up and 110 down -- the
+    providers whose measured posture actually differs, not the catalog-wide drift. Calibrated on full-catalog
+    snapshots of 0.40.0 and 0.42.0 (54,499 providers each). No checks, points, weights or regime means change.
+    roadmap#1300.
 
 aliases:
   # 0.13 (roadmap#71) — the Examples family. A provider publishing a separate example
@@ -168,6 +165,33 @@ aliases:
 # the pitch. A checklist that promises points a provider cannot earn by doing
 # what it says is worse than one that under-promises. roadmap#30.
 # ---------------------------------------------------------------------------
+conformance_id_aliases:
+  # 0.37.0 (roadmap#1257) -- the spellings providers actually write in conformance/*.yml, mapped to the
+  # id a regime's `standards:` list names. Matching is exact after lower-casing and `_`/space -> `-`,
+  # so every accepted alternative is listed here and nowhere else. Measured 2026-12-15 on `conforms:
+  # true` entries: fapi-1.0-advanced 16, openid-ciba 14, obie-read-write 10, tmforum-open-api 6 and
+  # cdr-consumer-data-standards 26 all earned nothing before this block.
+  ciba: [openid-ciba, oidc-ciba, openid-connect-ciba, ciba-client-initiated-backchannel-authentication,
+         ciba-backchannel-authentication]
+  tm-forum-open-api: [tmforum-open-api, tm-forum, tmforum, tmf-open-api, tm-forum-open-apis]
+  gsma-open-gateway: [open-gateway, gsma-opengateway]
+  fapi-1-advanced: [fapi-1.0-advanced, fapi-1-0-advanced, fapi-1.0, fapi-1, fapi1-advanced, fapi-1.0-advanced-final]
+  fapi-2: [fapi-2.0, fapi2, fapi-2-0, fapi-2.0-security-profile, fapi-2-security-profile]
+  uk-open-banking: [open-banking-uk, uk-open-banking-read-write]
+  cdr-banking: [cdr-open-banking]
+  consumer-data-standards: [cdr-consumer-data-standards, consumer-data-standards-au, au-cdr-consumer-data-standards,
+                            cdr-consumer-data-standards-au, cds-au-consumer-data-standards, cds-consumer-data-standards,
+                            consumer-data-right, cdr-consumer-data-right, cdr]
+  berlin-group-nextgenpsd2: [berlin-group, nextgenpsd2, berlin-group-psd2]
+  smart-on-fhir: [smart-app-launch, smart-app-launch-v2, smart-app-launch-2.0.0, smart-backend-services]
+  green-button: [green-button-download-my-data, green-button-connect-my-data, green-button-espi]
+  espi: [naesb-req21-espi]
+conformance_id_prefixes:
+  # Version- or API-qualified ids that name one family: `camara-sim-swap` is CAMARA, `us-core-6.1.0` is
+  # US Core, `obie-read-write-3.1` is OBIE. Checked after the alias table.
+  - {prefix: camara-, id: camara}
+  - {prefix: us-core-, id: us-core}
+  - {prefix: obie-, id: obie}
 thresholds:
   multiple_apis: 3
   tags_present: 5
@@ -311,6 +335,8 @@ attribution:
   os_releases: harvest
   os_code_of_conduct: harvest
   os_install_verified_share: harvest
+  usage_api: harvest
+  model_metadata: harvest
   os_current_share: harvest
   os_license_machine_readable: harvest
   os_standalone_present: harvest
@@ -365,6 +391,9 @@ attribution:
   consent_identity: frontier
   unattended_agent_grants: frontier
   oss_agent_tooling: frontier
+  oss_license_coverage: frontier
+  mcp_registry_listing: frontier
+  reg_domain_security_posture: frontier
   dry_run_mode: frontier
   llms_txt_published: frontier
   mcp_server: frontier
@@ -1299,6 +1328,17 @@ industry_regulatory:
     tags: [telecom, telecommunications, telco, carrier, mobile network operator,
            mno, mvno, cpaas, sms, network api, camara,
            open gateway, sim, roaming, number verification, subscriber]
+    # 0.37.0 (roadmap#1259) -- `carrier`, `sim` and `subscriber` are bare nouns in the strong tier,
+    # which splits tags into words. Measured over the built provider pages: freight (`multi-carrier`,
+    # `motor carrier`, `carrier vetting`), airlines (`low cost carrier`), insurance (`carrier
+    # integration`), games (`sim racing`, `life sim`) and email (`subscriber management`) were all
+    # reaching the FCC/Ofcom/ACMA regime on the fragment. Telephony compounds (`sim swap`, `carrier
+    # billing`, `sim management`, `carrier lookup`, `iot sim`) are deliberately NOT listed.
+    not_within: [multi-carrier, multi carrier, low cost carrier, motor carrier, motor carriers, ocean carrier,
+                 carrier network, carrier rates, carrier sourcing, carrier platform, carrier search,
+                 carrier selection, carrier tools, carrier vetting, carrier solutions, carrier integration,
+                 carrier access, carrier intelligence, carrier data, carrier api, carrier downloads,
+                 sim racing, sim ops, life sim, subscriber management]
     standards: [camara, tm-forum-open-api, gsma-open-gateway, ciba, 3gpp, mef, etsi]
   energy_utilities:
     label: Energy & Utilities
@@ -1467,6 +1507,9 @@ industry_regulatory:
     label: AI & Biometrics
     specificity: 1
     yields_to_sectoral: true
+    # 0.39.0 -- its `standards` are ADDED to the matched regime's list for reg_named_standard_conformance
+    # when a provider's tags hit this regime's tags, so a sector regime never blinds a provider's AI standards.
+    standards_follow_tags: true
     regimes: ["EU AI Act Art. 5 + Annex III (biometrics)", "EU AI Act Art. 50 (transparency)",
               "EU AI Act Art. 53-55 (GPAI models)", "GDPR Art. 9 (biometric data)",
               "BIPA (Illinois)", "CUBI (Texas)", "TRAIGA (Texas)",
@@ -2168,7 +2211,7 @@ artifacts:
         label: Publishes a FHIR CapabilityStatement
         facet: contract_quality
         points: 12
-        rule: 'a CapabilityStatement / Conformance resource is published'
+        rule: a document whose resourceType is CapabilityStatement is saved under fhir/, conformance/ or well-known/ (the file name alone does not count)
         description: >
           The server publishes its conformance statement. This is the FHIR equivalent of
           shipping an OpenAPI, and it is served at a well-known path by every conformant
@@ -2177,7 +2220,7 @@ artifacts:
         label: Broad resource coverage
         facet: contract_quality
         points: 6
-        rule: 'CapabilityStatement declares >= 20 resources'
+        rule: the CapabilityStatement declares >= 20 distinct rest[].resource[].type
         description: >
           Twenty or more resources declared — the difference between a server that
           supports Patient and Observation and one that supports a working clinical
@@ -2823,10 +2866,22 @@ artifacts:
         label: Security posture published
         facet: regulatory
         points: 6
-        rule: 'common[].type includes "Security" or "DomainSecurity"'
+        rule: 'common[].type includes "Security", "VulnerabilityDisclosure" or "SecurityTxt" (0.28: DomainSecurity, our own probe, no longer counts; its values are graded by reg_domain_security_posture from 0.41.0)'
         description: >
           A published security policy or domain-security posture. Regulated
           data demands a stated, verifiable security stance, not an assumed one.
+      - id: reg_domain_security_posture
+        label: Domain security posture
+        facet: regulatory
+        points: 6
+        rule: 'share of MEASURED domain-security signals that pass on the provider''s first registrable domain, from security/<slug>-domain-security.yml (method: probed, generated within 180 days): SPF; DMARC at p=quarantine or p=reject; a CAA record; HSTS on every reachable HTTPS host; DNSSEC validated (AD flag; DNSKEY presence alone is not read). A signal the record does not carry is left out of the share; N/A without a current probed record'
+        description: >
+          roadmap#1300. The pipeline probes every provider's domains, and until 0.41.0 nothing read the
+          answers. Regulators ask for the controls behind them -- anti-spoofing mail policy, certificate
+          issuance control, transport security, a signed zone -- so a regulated provider is graded on them.
+          Measured 2026-12-17 over 52,663 records: SPF 90%, DMARC enforced 54%, HSTS on every reachable host
+          51%, CAA 15%; DNSSEC counts only once a record carries the validated field (roadmap#1301), and TLS
+          version and certificate expiry are not graded (no spread; a moment in time).
       - id: reg_vulnerability_disclosure
         label: Vulnerability disclosure program
         facet: regulatory
@@ -2909,8 +2964,7 @@ artifacts:
         facet: regulatory
         points: 6
         regime: banking_open_finance
-        rule: 'conformance declares FAPI or FAPI 2.0, or auth artifacts document PAR,
-               private_key_jwt or mTLS-bound tokens'
+        rule: 'conformance declares FAPI or FAPI 2.0 (conforms: true), a served discovery document advertises PAR with sender-constrained tokens, or authentication/ affirms PAR, private_key_jwt, mTLS- or DPoP-bound tokens; mentions and bare pointer types do not count'
         description: >
           The security profile CDR, UK Open Banking and PSD2 actually mandate, beyond
           generic OAuth: the FAPI profile, pushed authorization requests, private_key_jwt
@@ -2921,8 +2975,7 @@ artifacts:
         facet: regulatory
         points: 7
         regime: [banking_open_finance, health, insurance, telecommunications, energy_utilities]
-        rule: 'a machine-readable consent surface — consent scopes, a FHIR Consent
-               resource, a CDR consent artifact, or a documented consent/authorization model'
+        rule: 'a machine-readable consent surface — a Consent/ConsentModel pointer, a conforms: true consent standard, consent or purpose scopes (plain OAuth scopes do not count), or a FHIR Consent resource in a contract'
         description: >
           A consent surface a machine can read. This is the structural gap the whole
           series found and the reason it is weighted where it is: in market after market
@@ -2951,7 +3004,7 @@ artifacts:
         facet: regulatory
         points: 6
         regime: health
-        rule: 'a .well-known/smart-configuration is served, or SMART scopes are published'
+        rule: a smart-configuration document is served (well-known/ or fhir/), or SMART scope strings (patient/, user/, system/) are published in scopes/; a mention in prose does not count
         description: >
           A served `.well-known/smart-configuration` with published SMART-on-FHIR
           scopes. The structural finding across all four healthcare markets: the
@@ -2985,7 +3038,7 @@ artifacts:
         facet: regulatory
         points: 5
         regime: [insurance, health, energy_utilities, telecommunications]
-        rule: 'a public, independently-issued certification is held and discoverable'
+        rule: 'a public, independently-issued certification is held and discoverable — an issuer distinct from the provider: a certification pointer on another host, an Attestations row naming an issuer for a recognised framework, or a conforms: true certification entry citing a URL off the provider''s domain'
         description: >
           A certification issued and published by somebody other than the provider.
           Canada runs the only public, tiered insurance API certification programme in
@@ -3004,8 +3057,7 @@ artifacts:
         facet: regulatory
         points: 6
         regime: telecommunications
-        rule: 'an x-camara-commonalities version, /camara/ paths, CIBA support, or
-               TM Forum Open API conformance'
+        rule: 'a conforms: true CAMARA, TM Forum Open API, GSMA Open Gateway or CIBA entry, or an OpenAPI that declares x-camara-commonalities'
         description: >
           Conformance to the network-API standards the sector actually built: CAMARA
           commonalities, the canonical API definitions, CIBA (the backchannel
@@ -3149,8 +3201,7 @@ artifacts:
         facet: regulatory
         points: 8
         regime: [banking_open_finance, energy_utilities, health]
-        rule: 'the mandated surface is evidenced by a resolvable endpoint, register entry
-               or conformant discovery document — not by a compliance page'
+        rule: 'a conforms: true entry for one of the matched regime''s standards, plus a contract whose servers resolve — not a compliance page'
         description: >
           THE LARGEST UNMEASURED EFFECT IN THE CATALOG, and the reason it lands in 0.6
           rather than waiting. Across 95 energy organizations scored on a deliberately
@@ -3246,14 +3297,16 @@ artifacts:
         label: Install strings resolve
         facet: open_source
         points: 8
-        rule: 'share of checkable install strings on consumer repos that the registry they name confirms (verified / verified + NOT-FOUND), from the open-source portfolio artifact; N/A without a current assessment'
+        rule: 'share of checkable install strings on consumer repos that the registry they name confirms (verified / verified + NOT-FOUND), from the open-source portfolio artifact; source-git, source-only, github and n/a labels are not registry confirmations; N/A without a current assessment that states its NOT-FOUND count'
         description: >
           roadmap#1225. Agents take install strings literally. A README that names a package nobody
           published, a module path that moved, or a name now held by another owner sends an agent
           somewhere the provider never meant. README-labelled, source-only, api and agent-skill refs
           cannot be checked and stay out of the denominator. Explain output gives counts only: an
           unregistered name the provider tells people to install is a supply-chain finding and goes
-          to the provider privately.
+          to the provider privately. 0.40.0 (roadmap#1228): the names are withheld, so the artifact must
+          publish its per-repo NOT-FOUND count or the share has no denominator and cannot fail; without
+          that count the check is N/A, not 1.00.
       - id: os_current_share
         label: Consumer repos current
         facet: open_source
@@ -3330,7 +3383,7 @@ artifacts:
         label: The caller declares the key to match on
         facet: upsert
         points: 10
-        rule: 'a write operation accepts a caller-named natural key (idProperty, external_id, match_on, on_conflict, id_type) or an alternate-key path shape whose operation names the key; an idempotency key is not a match key (0.29.0, roadmap#1170)'
+        rule: 'a write operation accepts a caller-named key selector (idProperty, match_on, on_conflict, id_type) anywhere, an external id (external_id, externalId, external_key) as a path/query/header parameter, or an external id in the request body only when the operation is otherwise a create-or-update or says it matches, upserts, syncs, replaces or is keyed on it; or an alternate-key path shape whose operation names the key. An idempotency key is not a match key (0.29.0, roadmap#1170); a stored external id is not one either (0.38.0, roadmap#1276)'
         description: >
           9.8%. This is where identity resolution actually changes hands: the
           provider agrees to match on an identifier the caller already owns rather
@@ -3420,45 +3473,45 @@ artifacts:
 bands:
   - id: exemplar
     label: Exemplar
-    min: 66.5
-    range: 66.5+
-    share: 1.5%
+    min: 66.6
+    range: 66.6+
+    share: 2.5%
     description: >
       Reference-quality API operations across every facet — a rich contract, published
       governance, transparent operations, and machine-readable commercial terms. The
       top ~1% of the catalog, and the band no provider reaches by accident.
   - id: strong
     label: Strong
-    min: 54.3
-    range: 54.3 – 66.4
-    share: 4.3%
+    min: 54.4
+    range: 54.4 – 66.5
+    share: 5.8%
     description: >
       Solid contracts, transparent operations, and an easy start. Typically complete on
       four or five facets with one clear soft spot — most often governance or a missing
       commercial artifact.
   - id: developing
     label: Developing
-    min: 39.3
-    range: 39.3 – 54.2
-    share: 12.9%
+    min: 39.4
+    range: 39.4 – 54.3
+    share: 12.4%
     description: >
       Real signal across most facets with visible, nameable gaps. The contract exists
       but is thin on descriptions or examples, or the portal is good while governance
       and commercial terms are absent.
   - id: thin
     label: Thin
-    min: 26.2
-    range: 26.2 – 39.2
-    share: 16.3%
+    min: 26.4
+    range: 26.4 – 39.3
+    share: 13.6%
     description: >
       Limited machine-readable signal and partial portal coverage. Usually a provider
       with documentation a human can read but little a machine or agent can consume
       without scraping.
   - id: emerging
     label: Emerging
-    min: 11.0
-    range: 11 – 26.1
-    share: 23.2%
+    min: 11.2
+    range: 11.2 – 26.3
+    share: 25.5%
     description: >
       More than an index entry, but the surface is still mostly links rather than
       artifacts. These providers have started publishing — a portal, a few common
@@ -3467,8 +3520,8 @@ bands:
   - id: minimal
     label: Minimal
     min: 0
-    range: 0 – 10.9
-    share: 41.9%
+    range: 0 – 11.1
+    share: 40.1%
     description: >
       Index entry only; little beyond a description and a link. Nothing here is
       machine-readable enough for an agent to act on without a human first reading
@@ -3709,6 +3762,13 @@ write_classification:
                   enable, disable, archive, restore, reset, invite, approve, reject, close, lock, unlock]
     summary_lead_writes: [create, add, update, upsert, insert, delete, remove, submit, send, import, save,
                           set, register, cancel, execute, run, start, trigger, upload, generate]
+    # 0.36.0 (roadmap#1288) -- a POST the CONTRACT declares a read is a read, ahead of every guess
+    # above (a summary leading with "create" included). Read from the operation object only, never a
+    # schema property. A string "true" does not count. engine/write_vocab.py declares_read().
+    declared_read_markers:
+      read_only_flags: [x-read-only, x-readonly, x-readOnly]
+      side_effect_none: [x-side-effect]
+      read_only_hint_in: [x-mcp, x-annotations]
 
 agent_readiness:
   schema_version: '0.2'
@@ -4346,6 +4406,55 @@ agent_readiness:
         cli/ capture records the provider's own tool. Absent a capture the dimension is n/a -- cli/ exists
         for ~3,500 of ~27,900 repos and an unprobed zero is not a finding. APPENDED at slot 28, after
         oss_agent_tooling; not drawn in the glyph.
+    - id: oss_license_coverage
+      label: Agent-Facing Licence Coverage
+      points: 2
+      graded: true
+      credit:
+        full: 1.00
+        most: 0.50
+      signal: '(0.41.0) share of the consumer repos an agent installs (sdk-client, cli-tool, agent-skill, ai-agent-tooling, github-action, terraform-provider) whose licence is SPDX-identifiable, from the current open-source portfolio artifact: every one -> full; three quarters or more -> most. ADDITIVE ONLY: below three quarters, no agent-facing repo, or no current assessment is na'
+      description: >
+        roadmap#1280. An agent cannot tell whether it may use an SDK, a CLI or a skill whose repository
+        carries no licence it can read. os_license_machine_readable already asks this inside the open-source
+        facet, which applies only to providers whose product is open source; 311 of the 347 assessed providers
+        with agent-facing repos are not. Measured 2026-12-17: median share 0.82, 238 below 1.0. Additive so
+        that being assessed never costs a provider points. APPENDED at slot 29; not drawn in the glyph.
+    - id: usage_api
+      label: Usage API
+      points: 2
+      signal: '(0.41.0) an OpenAPI the provider published (not one API Evangelist authored) has a GET on a top-level or account-scoped usage, credits, quota or consumption path (/usage, /v1/credits, /account/usage, /organizations/{id}/usage ...); /balance is excluded (a bank''s or a payment platform''s product). ADDITIVE ONLY: absence is na'
+      description: >
+        roadmap#1240. An agent spending on a provider's API, and the gateway metering it, need to read what
+        has been consumed from the provider itself rather than estimate it. Measured 2026-12-17: 658 providers'
+        specs carry such a path. Additive. APPENDED at slot 30; not drawn in the glyph.
+    - id: mcp_registry_listing
+      label: MCP Registry Listing
+      points: 2
+      graded: true
+      credit:
+        hosted: 1.00
+        listed: 0.50
+      signal: '(0.42.0) the official MCP Registry holds an active entry under the provider''s OWN namespace -- reverse-DNS on its website domain, or io.github.<owner> on one of its GitHubOrganization pointers; the registry verifies both at publish. hosted: that entry''s remotes include the provider''s own MCP endpoint; listed: first-party entry only. Read from engine/mcp-registry/mcp-registry-<date>.jsonl (weekly), 21-day max age. ADDITIVE ONLY: not listed, or listed only under another namespace, is na'
+      description: >
+        roadmap#1279. An agent host that installs servers from the registry finds a provider there or not at
+        all, and a namespace the registry verified is the only listing an agent can trust is the provider's.
+        Measured 2026-12-17 over 7,892 providers with an MCP server: 4,331 first-party (3,375 pointing at their
+        own endpoint), 841 only under another namespace, 2,720 not listed. Additive. APPENDED at slot 31; not
+        drawn in the glyph.
+    - id: model_metadata
+      label: Model Metadata
+      points: 2
+      graded: true
+      credit:
+        full: 1.00
+        partial: 0.50
+      signal: '(0.42.0) an AI provider''s own OpenAPI (not one API Evangelist authored) has GET /models or /v{n}/models whose 2xx response schema names a context window AND a price (full) or one of them (partial), property names followed through local $refs and composition. AI provider = ai_surface? tags, or the same contract serves an inference path (/chat/completions, /completions, /embeddings, /messages, /responses, :generateContent). ADDITIVE ONLY: a bare model list, or none, is na'
+      description: >
+        roadmap#1241. AI gateways route by model and meter tokens and dollars, and can do that only from
+        metadata the provider publishes. Measured 2026-12-17: 335 providers' own specs list models; 47 name
+        context window and price, 53 one of them. Conditional on an AI surface because /models elsewhere means
+        3D or data models. Additive. APPENDED at slot 32; not drawn in the glyph.
   # Cut points calibrated against the real distribution (re-cut 2026-07-28,
   # 25,573 providers) — re-derive with band_distribution.rb after any change to
   # dimensions or points. The spread is deliberately bimodal: a large floor at

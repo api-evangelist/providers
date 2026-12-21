@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -255,7 +259,7 @@ plans:
 - name: VoiceLabs Plans Pricing
   plan_count: 3
   slug: voicelabs-now-plans-pricing
-random_paper: 21
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -276,14 +280,14 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.7
+  composite: 58.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.12
+      contribution: 3.28
       facet: regulatory
       mean: 17.9
-      score: 38.7
+      score: 39.8
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -293,7 +297,7 @@ score:
       weight: 0.1
     base: 52.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.72
+    uncapped: 58.88
   coverage:
     artifact_dirs: 23
     catalog_earned: 74.8
@@ -301,7 +305,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
@@ -315,7 +319,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.6
+  previous_composite: 58.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -330,9 +334,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 38.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 39.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

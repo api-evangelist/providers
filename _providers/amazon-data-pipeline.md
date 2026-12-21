@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.9
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -181,7 +185,7 @@ arazzos:
 - description: Validate a candidate pipeline definition and only commit it when it is error free.
   name: Amazon Data Pipeline Validate Then Put Definition
   slug: amazon-data-pipeline-validate-then-put-definition-workflow
-artifact_total: 98
+artifact_total: 105
 collections:
 - collection_type: postman
   name: AWS Data Pipeline API
@@ -361,47 +365,47 @@ common:
   url: https://www.postman.com/kinlaneapi/amazon-data-pipeline/overview
 - group: design
   href: https://artifacts.apis.io/amazon-data-pipeline/arazzo/amazon-data-pipeline-clone-pipeline-workflow.yml
-  title: ''
+  title: Amazon Data Pipeline Clone Pipeline
   type: Arazzo
   url: arazzo/amazon-data-pipeline-clone-pipeline-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-pipeline/arazzo/amazon-data-pipeline-deactivate-and-delete-workflow.yml
-  title: ''
+  title: Amazon Data Pipeline Deactivate and Delete
   type: Arazzo
   url: arazzo/amazon-data-pipeline-deactivate-and-delete-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-pipeline/arazzo/amazon-data-pipeline-export-definition-workflow.yml
-  title: ''
+  title: Amazon Data Pipeline Export Definition
   type: Arazzo
   url: arazzo/amazon-data-pipeline-export-definition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-pipeline/arazzo/amazon-data-pipeline-inspect-running-tasks-workflow.yml
-  title: ''
+  title: Amazon Data Pipeline Inspect Running Tasks
   type: Arazzo
   url: arazzo/amazon-data-pipeline-inspect-running-tasks-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-pipeline/arazzo/amazon-data-pipeline-list-and-describe-workflow.yml
-  title: ''
+  title: Amazon Data Pipeline List and Describe
   type: Arazzo
   url: arazzo/amazon-data-pipeline-list-and-describe-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-pipeline/arazzo/amazon-data-pipeline-provision-and-activate-workflow.yml
-  title: ''
+  title: Amazon Data Pipeline Provision and Activate
   type: Arazzo
   url: arazzo/amazon-data-pipeline-provision-and-activate-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-pipeline/arazzo/amazon-data-pipeline-redeploy-definition-workflow.yml
-  title: ''
+  title: Amazon Data Pipeline Redeploy Definition
   type: Arazzo
   url: arazzo/amazon-data-pipeline-redeploy-definition-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-pipeline/arazzo/amazon-data-pipeline-tag-and-confirm-workflow.yml
-  title: ''
+  title: Amazon Data Pipeline Tag and Confirm
   type: Arazzo
   url: arazzo/amazon-data-pipeline-tag-and-confirm-workflow.yml
 - group: design
   href: https://artifacts.apis.io/amazon-data-pipeline/arazzo/amazon-data-pipeline-validate-then-put-definition-workflow.yml
-  title: ''
+  title: Amazon Data Pipeline Validate Then Put Definition
   type: Arazzo
   url: arazzo/amazon-data-pipeline-validate-then-put-definition-workflow.yml
 - group: start
@@ -458,6 +462,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-data-pipeline-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-data-pipeline/terms/amazon-data-pipeline-terms-of-service.yml
   title: ''
@@ -558,6 +566,21 @@ finops:
   slug: amazon-data-pipeline-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-data-pipeline.png
+integrations:
+- description: Primary data node type for reading input data and writing output data in pipeline ETL activities using S3DataNode.
+  name: Amazon S3
+- description: Managed Hadoop/Spark cluster resource for running large-scale data processing activities including Hive, Pig, and MapReduce jobs.
+  name: Amazon EMR
+- description: Relational database data node for SQL-based data extraction and loading between RDS instances and S3 or Redshift.
+  name: Amazon RDS
+- description: NoSQL data node for importing and exporting DynamoDB table data in pipeline activities for batch processing workflows.
+  name: Amazon DynamoDB
+- description: Data warehouse target for loading processed pipeline output data for business intelligence and analytics queries.
+  name: Amazon Redshift
+- description: Modern alternative managed ETL service that can complement or replace Data Pipeline for serverless data transformation workflows.
+  name: AWS Glue
+- description: Monitor pipeline execution status, set up alarms for pipeline failures, and track activity completion metrics.
+  name: Amazon CloudWatch
 json_schemas:
 - name: Activate Pipeline Request
   property_count: 2
@@ -690,12 +713,12 @@ overview: 'Amazon Data Pipeline is listed with 5 APIs on the [APIs.io](https://a
   The Amazon Data Pipeline catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Data Pipeline''s developer surface includes CLI, pricing, API reference, getting-started guide, authentication, developer portal, documentation, and 53 more developer resources.'
+  Amazon Data Pipeline''s developer surface includes CLI, pricing, API reference, getting-started guide, authentication, developer portal, documentation, and 54 more developer resources.'
 plans:
 - name: Amazon Data Pipeline Plans Pricing
   plan_count: 0
   slug: amazon-data-pipeline-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 34
   name: Amazon Data Pipeline Rate Limits
@@ -738,14 +761,14 @@ rules:
   slug: amazon-data-pipeline-spectral-rules
 score:
   band: exemplar
-  composite: 70.6
+  composite: 70.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -755,7 +778,7 @@ score:
       weight: 0.1
     base: 68.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.63
+    uncapped: 70.84
   coverage:
     artifact_dirs: 46
     catalog_earned: 78.0
@@ -763,7 +786,7 @@ score:
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.2
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
@@ -771,7 +794,7 @@ score:
     developer_ergonomics: 70.9
     discoverability: 89.3
     operational_transparency: 64.3
-  previous_composite: 67.8
+  previous_composite: 70.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -786,9 +809,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.3
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -113,7 +117,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/pelias/capabilities/pelias-capability-edges.yml
-  title: ''
+  title: Pelias Business Capability Map
   type: CapabilityMap
   url: capabilities/pelias-capability-edges.yml
 - group: commercial
@@ -221,7 +225,7 @@ plans:
 - name: Plans
   plan_count: 5
   slug: plans
-random_paper: 22
+random_paper: 38
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -289,8 +293,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

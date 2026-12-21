@@ -16,38 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: documented
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: verified
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    usage_api: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-12-12'
+  score: 53.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 3
@@ -55,7 +60,7 @@ agentic_access:
   operation_count: 42
   slug: unkey-agentic-access
   summary_line: 42 operations · 28 acting · 3 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.unkey.com
   baseurl_source: declared
@@ -196,6 +201,81 @@ apis:
   slug: unkey-apis-api
 - baseURL: https://api.unkey.com
   baseurl_source: declared
+  description: App management operations
+  name: Unkey Apps API
+  slug: unkey-apps-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: CLI device login
+  name: Unkey Cli API
+  slug: unkey-cli-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: Operations on the connections of an environment to a resource
+  name: Unkey Connections API
+  slug: unkey-connections-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: Database operations
+  name: Unkey Databases API
+  slug: unkey-databases-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: Deployment operations
+  name: Unkey Deployments API
+  slug: unkey-deployments-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: Custom domain operations
+  name: Unkey Domains API
+  slug: unkey-domains-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: Environment management operations
+  name: Unkey Environments API
+  slug: unkey-environments-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: Gateway policy operations
+  name: Unkey Gateway API
+  slug: unkey-gateway-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: GitHub App installation operations
+  name: Unkey GitHub API
+  slug: unkey-github-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: Operations on the third-party accounts connected to a workspace, such as PlanetScale
+  name: Unkey Integrations API
+  slug: unkey-integrations-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: Log listing operations
+  name: Unkey Logs API
+  slug: unkey-logs-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: Customer Portal session management
+  name: Unkey Portal API
+  slug: unkey-portal-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: The projects API from Unkey, for projects.
+  name: Unkey Projects API
+  slug: unkey-projects-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: The rootKeys API from Unkey, for rootkeys.
+  name: Unkey Root Keys API
+  slug: unkey-rootkeys-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
+  description: Workspace limits and usage operations
+  name: Unkey Workspace API
+  slug: unkey-workspace-api
+- baseURL: https://api.unkey.com
+  baseurl_source: declared
   description: Rate limiting operations
   name: Unkey Rate Limit API
   phrasing_intents:
@@ -219,7 +299,7 @@ apis:
     question: How do I give a premium user a higher rate limit?
   phrasing_ops: 6
   slug: unkey-rate-limit-api
-artifact_total: 223
+artifact_total: 244
 collections:
 - collection_type: postman
   name: Unkey analytics API
@@ -276,9 +356,152 @@ collections:
   name: Unkey API
   slug: open-unkey
 common:
+- group: design
+  href: https://artifacts.apis.io/unkey/rules/unkey-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unkey-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unkey/rules/unkey-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/unkey-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/unkey/json-ld/unkey-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/unkey-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/unkey/vocabulary/unkey-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/unkey-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/unkey/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/unkey/data-model/unkey-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/unkey-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.unkey.com/security
+- group: design
+  href: https://artifacts.apis.io/unkey/errors/unkey-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/unkey-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/unkey/conformance/unkey-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/unkey-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/unkey/overlays/unkey-analytics-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/unkey-analytics-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/unkey/llms/unkey-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/unkey-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/unkey/well-known/unkey-unkey-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/unkey-unkey-security.txt
+- group: auth
+  href: https://artifacts.apis.io/unkey/well-known/unkey-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/unkey-security.txt
+- group: agent
+  href: https://artifacts.apis.io/unkey/well-known/unkey-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/unkey-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/unkey/hosts/unkey-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/unkey-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/unkey/integrations/unkey-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/unkey-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/unkey/vendors/unkey-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/unkey-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/unkey/packages/unkey-packages.yml
+  title: ''
+  type: Packages
+  url: packages/unkey-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.unkey.com/glossary/webhook
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.unkey.com/policies/terms
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.unkey.com
+- group: start
+  title: ''
+  type: SignUp
+  url: https://login.unkey.com/sign-up?state=Fe26.2%2A1%2A8cc3fe3e499bda2979166833623de74eb9a0d7aa0f03efbef47e3711b6683461%2AHSTfQlqQv-pyc5rXZTT4xw%2Ayu7YsG6zaGv8kLvPWWD-ZCM8GcdK1IULrrb1S3T0VwDTaaneu-4pof2IKgGiz0jrfevohSbP4nsw4wPa_6GaixVAXtAvMNSug-yV0SzLl_r9wbgiqaCMsqMV4c4r7K2bp5zW-KoGwGPNsSkgCLV5KSkrv6JovMqc8pt8caWKiNsMveDdYLIEs2fZoREu0Z6t%2A1797029006208%2A47ee6bc5edb0c06c4fa7e25a47126703a2fd64f0d766ebcb42a9a7b0a87c815d%2A2eiXyTLfKBQL6I_fbnW_qzpFUJcHrDlV_-Khmi2gUnY~2&redirect_uri=https%3A%2F%2Fapp.unkey.com%2Fauth%2Fsso-callback&authorization_session_id=01M9KKTS1VQJK0X04P52BV0EF8
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.unkey.com/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.unkey.com/blog/playground
+- group: build
+  title: ''
+  type: SDKs
+  url: https://www.unkey.com/glossary/sdk
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://feedback.unkey.com/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.unkey.com/policies/privacy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.unkey.com/docs/compute/get-started/deploy-an-image
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.unkey.com\u0026quot;,\n
+- group: auth
+  href: https://artifacts.apis.io/unkey/security/unkey-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/unkey-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/unkey/security/unkey-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/unkey-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/unkey/capabilities/unkey-capability-edges.yml
-  title: ''
+  title: Unkey Business Capability Map
   type: CapabilityMap
   url: capabilities/unkey-capability-edges.yml
 - group: build
@@ -312,10 +535,6 @@ common:
   title: ''
   type: Documentation
   url: https://www.unkey.com/docs
-- group: build
-  title: ''
-  type: GitHub
-  url: https://github.com/unkeyed/unkey
 - group: commercial
   title: ''
   type: Pricing
@@ -328,14 +547,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://www.unkey.com/changelog
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/unkey/refs/heads/main/vocabulary/unkey-vocabulary.yml
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/unkey/refs/heads/main/json-ld/unkey-context.jsonld
 - group: build
   title: ''
   type: GitHubOrganization
@@ -355,6 +566,14 @@ common:
   title: ''
   type: FinOps
   url: finops/unkey-finops.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Documentation is a Mintlify JS‑rendered site lacking a machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://www.unkey.com/docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-16'
 description: Unkey is the developer platform for modern APIs, providing globally distributed API key management, rate limiting, identity management, analytics, and deployment capabilities. The platform enables API providers to issue, verify, and revoke keys with metadata, expiration, usage credits, permissions, and roles — without managing any infrastructure.
 examples:
@@ -909,13 +1128,13 @@ modified: '2026-08-08'
 name: Unkey
 nav: Providers
 network: true
-overview: 'Unkey publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Analytics API, Deploy API, Identities API, and 5 more. Tagged areas include APIKeys, Rate Limiting, Authentication, Developer Platform, and Access Control.
+overview: 'Unkey publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Analytics API, Deploy API, Identities API, and 20 more. Tagged areas include APIKeys, Rate Limiting, Authentication, Developer Platform, and Access Control.
 
 
   The Unkey catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Unkey''s developer surface includes authentication, documentation, GitHub presence, pricing, engineering blog, changelog, and 12 more developer resources.'
+  Unkey''s developer surface includes signup flow, sandbox, getting-started guide, authentication, documentation, pricing, engineering blog, and 39 more developer resources.'
 plans:
 - name: Unkey Plans Pricing
   plan_count: 12
@@ -923,7 +1142,7 @@ plans:
 - name: Unkey Price Estimates
   plan_count: 0
   slug: unkey-price-estimates
-random_paper: 24
+random_paper: 36
 rate_limits:
 - limit_count: 3
   name: Unkey Rate Limits
@@ -953,60 +1172,63 @@ rules:
     warn: 7
   slug: unkey-rules
 score:
-  band: developing
-  composite: 45.4
+  band: exemplar
+  composite: 69.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 36.7
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 11.1
       weight: 0.1
-    base: 44.02
+    base: 65.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.45
+    uncapped: 69.2
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 39
     catalog_earned: 79.5
     catalog_earned_first_party: 12.0
     catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 23.8
   facets:
-    access_clarity: 40.4
-    contract_governance: 13.6
-    contract_quality: 74.8
-    developer_ergonomics: 24.4
-    discoverability: 73.2
-    operational_transparency: 26.2
-  previous_composite: 47.2
+    access_clarity: 80.9
+    contract_governance: 31.8
+    contract_quality: 67.7
+    developer_ergonomics: 61.0
+    discoverability: 83.9
+    operational_transparency: 61.9
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 8
+      total: 23
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
-    score: 27.8
+    score: 11.1
 screenshot: https://apis.io/screenshots/unkey/unkey-2026-06-20T200401.png
 security:
 - kind: authentication
@@ -1017,6 +1239,24 @@ security:
   name: Unkey Domain Security
   slug: unkey-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Unkey Vulnerability Disclosure
+  slug: unkey-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Unkey Trust Center
+  slug: unkey-trust-center
+  summary_line: SOC 2
+skill_count: 4
+skills:
+- name: unkey-create-key-with-permissions
+  slug: unkey-create-key-with-permissions
+- name: unkey-deploy
+  slug: unkey-deploy
+- name: unkey-permissions-create-and-view
+  slug: unkey-permissions-create-and-view
+- name: unkey-setup-api-namespace
+  slug: unkey-setup-api-namespace
 slug: unkey
 tags:
 - APIKeys

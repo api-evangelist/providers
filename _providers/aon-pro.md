@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-12-12'
+  score: 24.4
+  scored_at: '2026-12-20'
 api_count: 2
 apis:
 - description: HTTP API Query offers from user intent with Offer Query, read known Offer details with OfferInfo, or look up Offer cards you were served with the Offer Instance API; both use a Live API Key. Use Locat
@@ -60,7 +64,7 @@ artifact_total: 15
 common:
 - group: other
   href: https://artifacts.apis.io/aon-pro/capabilities/aon-pro-capability-edges.yml
-  title: ''
+  title: AON Business Capability Map
   type: CapabilityMap
   url: capabilities/aon-pro-capability-edges.yml
 - group: operate
@@ -272,7 +276,7 @@ plans:
 - name: AON Plans Pricing
   plan_count: 0
   slug: aon-pro-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: AON Rate Limits
@@ -296,14 +300,14 @@ score:
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: 0.34
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 17.4
       weight: 0.15
     base: 43.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.72
+    uncapped: 43.74
   coverage:
     artifact_dirs: 35
     catalog_earned: 70.8
@@ -311,7 +315,7 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.0
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
@@ -325,7 +329,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.1
+  previous_composite: 43.7
   provenance:
     conformance: derived
     contracts:
@@ -339,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 17.4
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -356,7 +360,7 @@ security:
 - kind: domain-security
   name: AON Domain Security
   slug: aon-pro-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: aon-pro
 tags:
 - Artificial Intelligence

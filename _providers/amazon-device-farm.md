@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 3
@@ -85,7 +89,7 @@ apis:
     question: What cleanup and reboot settings does an instance profile have?
   phrasing_ops: 77
   slug: amazon-device-farm-aws-device-farm-api
-artifact_total: 259
+artifact_total: 265
 collections:
 - collection_type: postman
   name: 'AWS Device Farm #X Amz Target=DeviceFarm 20150623.CreateDevicePool #X Amz Target=DeviceFarm 20150623.CreateDevicePool #X Amz Target=DeviceFarm 20150623.CreateDevicePool API'
@@ -653,7 +657,7 @@ common:
   url: finops/amazon-device-farm-finops.yml
 - group: other
   href: https://artifacts.apis.io/amazon-device-farm/capabilities/amazon-device-farm-capability-edges.yml
-  title: ''
+  title: Amazon Device Farm Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-device-farm-capability-edges.yml
 - group: build
@@ -747,6 +751,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-device-farm-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-device-farm/terms/amazon-device-farm-terms-of-service.yml
   title: ''
@@ -869,6 +877,19 @@ finops:
   slug: amazon-device-farm-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+integrations:
+- description: Integrate Device Farm tests as a stage in your CodePipeline CI/CD pipelines for automated testing.
+  name: AWS CodePipeline
+- description: Trigger Device Farm test runs from CodeBuild projects as part of build and deploy workflows.
+  name: AWS CodeBuild
+- description: Run Device Farm tests from Jenkins CI using the AWS Device Farm plugin for Jenkins.
+  name: Jenkins
+- description: Supports Appium test scripts for both Android and iOS cross-platform mobile testing.
+  name: Appium
+- description: Integrates with Selenium RemoteWebDriver for automated desktop browser testing.
+  name: Selenium
+- description: Trigger Device Farm test runs using the AWS Device Farm GitHub Action in your workflows.
+  name: GitHub Actions
 json_schemas:
 - name: AccountSettings
   property_count: 8
@@ -1043,7 +1064,7 @@ overview: 'Amazon Device Farm is listed with 1 API on the [APIs.io](https://apis
   The Amazon Device Farm catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Device Farm''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 39 more developer resources.'
+  Amazon Device Farm''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 40 more developer resources.'
 plans:
 - name: Amazon Device Farm Plans Pricing
   plan_count: 4
@@ -1051,7 +1072,7 @@ plans:
 - name: Amazon Device Farm Price Estimates
   plan_count: 0
   slug: amazon-device-farm-price-estimates
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Amazon Device Farm Rate Limits
@@ -1094,14 +1115,14 @@ rules:
   slug: amazon-device-farm-spectral-rules
 score:
   band: exemplar
-  composite: 72.5
+  composite: 72.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.03
+      contribution: 3.24
       facet: regulatory
       mean: 15.1
-      score: 35.3
+      score: 36.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1111,7 +1132,7 @@ score:
       weight: 0.1
     base: 70.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.45
+    uncapped: 72.66
   coverage:
     artifact_dirs: 41
     catalog_earned: 84.0
@@ -1119,7 +1140,7 @@ score:
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 0.2
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
@@ -1127,7 +1148,7 @@ score:
     developer_ergonomics: 67.0
     discoverability: 85.7
     operational_transparency: 35.7
-  previous_composite: 69.5
+  previous_composite: 72.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1142,9 +1163,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 36.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

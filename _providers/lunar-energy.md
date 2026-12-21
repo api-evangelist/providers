@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.6
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -172,7 +176,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/lunar-energy/capabilities/lunar-energy-capability-edges.yml
-  title: ''
+  title: Lunar Energy Business Capability Map
   type: CapabilityMap
   url: capabilities/lunar-energy-capability-edges.yml
 - group: agent
@@ -209,7 +213,7 @@ common:
   type: Portal
   url: https://www.gridshare.com
 - group: start
-  title: ''
+  title: Gridshare Developer Portal
   type: Portal
   url: https://developers.gridshare.com
 - group: docs
@@ -221,51 +225,51 @@ common:
   type: GettingStarted
   url: https://developers.gridshare.com/reference/authentication
 - group: other
-  title: ''
+  title: Lunar System (Home Battery)
   type: Product
   url: https://www.lunarenergy.com/lunar-system
 - group: other
-  title: ''
+  title: Gridshare DERMS / VPP
   type: Product
   url: https://www.gridshare.com
 - group: docs
-  title: ''
+  title: Installer Hub
   type: Documentation
   url: https://installerhub.lunarenergy.com
 - group: docs
-  title: ''
+  title: Telemetry Key Concepts
   type: Documentation
   url: https://developers.gridshare.com/reference/telemetry-key-concepts
 - group: docs
-  title: ''
+  title: Topology Key Concepts
   type: Documentation
   url: https://developers.gridshare.com/reference/topology-key-concepts
 - group: docs
-  title: ''
+  title: Fleet Management
   type: Documentation
   url: https://developers.gridshare.com/reference/fleet-management
 - group: docs
-  title: ''
+  title: Home Energy Management
   type: Documentation
   url: https://developers.gridshare.com/reference/energy-management
 - group: docs
-  title: ''
+  title: Virtual Power Plants
   type: Documentation
   url: https://developers.gridshare.com/reference/vpp
 - group: docs
-  title: ''
+  title: WebSocket Connections
   type: Documentation
   url: https://developers.gridshare.com/reference/websocket-connection
 - group: docs
-  title: ''
+  title: Remote MCP
   type: Documentation
   url: https://developers.gridshare.com/reference/customer-remote-mcp
 - group: operate
-  title: ''
+  title: developers@gridshare.com
   type: Support
   url: mailto:developers@gridshare.com
 - group: operate
-  title: ''
+  title: business@lunarenergy.com
   type: Support
   url: mailto:business@lunarenergy.com
 - group: operate
@@ -384,7 +388,7 @@ plans:
 - name: Lunar Energy Plans Pricing
   plan_count: 4
   slug: lunar-energy-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 3
   name: Lunar Energy Rate Limits
@@ -419,15 +423,15 @@ scopes:
   slug: lunar-energy-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: developing
-  composite: 39.3
+  band: thin
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.07
+      contribution: 1.49
       facet: regulatory
       mean: 13.2
-      score: 27.0
+      score: 23.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -437,7 +441,7 @@ score:
       weight: 0.1
     base: 37.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.29
+    uncapped: 38.71
   coverage:
     artifact_dirs: 20
     catalog_earned: 50.5
@@ -445,7 +449,7 @@ score:
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -0.6
   facets:
     access_clarity: 23.4
     contract_governance: 13.6
@@ -460,7 +464,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 39.5
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
@@ -473,9 +477,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 27.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 23.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

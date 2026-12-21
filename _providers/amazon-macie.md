@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-12-12'
+  score: 35.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 2
@@ -452,7 +456,7 @@ apis:
     question: Can I search all resources Macie monitors, not just S3 buckets?
   phrasing_ops: 3
   slug: amazon-macie-data-sources-api
-artifact_total: 1366
+artifact_total: 1371
 collections:
 - collection_type: postman
   name: Amazon Macie 2 Admin#adminAccountId API
@@ -729,7 +733,7 @@ common:
   url: plans/amazon-macie-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/amazon-macie/capabilities/amazon-macie-capability-edges.yml
-  title: ''
+  title: Amazon Macie Business Capability Map
   type: CapabilityMap
   url: capabilities/amazon-macie-capability-edges.yml
 - group: company
@@ -823,6 +827,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-macie-vocabulary.yaml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://aws.amazon.com/marketplace
 - group: commercial
   href: https://artifacts.apis.io/amazon-macie/terms/amazon-macie-terms-of-service.yml
   title: ''
@@ -2136,6 +2144,17 @@ finops:
   slug: amazon-macie-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-macie.png
+integrations:
+- description: Scans S3 buckets to discover and classify sensitive data objects.
+  name: Amazon S3
+- description: Sends findings to Security Hub for centralized security posture management.
+  name: AWS Security Hub
+- description: Publishes findings events to EventBridge for automated remediation workflows.
+  name: Amazon EventBridge
+- description: Integrates with Organizations for multi-account sensitive data discovery.
+  name: AWS Organizations
+- description: Publishes metrics and logs to CloudWatch for monitoring and alerting.
+  name: Amazon CloudWatch
 json_schemas:
 - name: __boolean
   property_count: 0
@@ -4698,7 +4717,7 @@ overview: 'Amazon Macie is listed with 22 APIs on the [APIs.io](https://apis.io/
   The Amazon Macie catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Macie''s developer surface includes CLI, changelog, getting-started guide, pricing, authentication, developer portal, documentation, and 45 more developer resources.'
+  Amazon Macie''s developer surface includes CLI, changelog, getting-started guide, pricing, authentication, developer portal, documentation, and 46 more developer resources.'
 plans:
 - name: Amazon Macie Plans Pricing
   plan_count: 4
@@ -4706,7 +4725,7 @@ plans:
 - name: Amazon Macie Price Estimates
   plan_count: 0
   slug: amazon-macie-price-estimates
-random_paper: 26
+random_paper: 2
 rate_limits:
 - limit_count: 6
   name: Amazon Macie Rate Limits
@@ -4749,14 +4768,14 @@ rules:
   slug: amazon-macie-spectral-rules
 score:
   band: exemplar
-  composite: 78.5
+  composite: 78.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 2.85
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 34.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -4766,7 +4785,7 @@ score:
       weight: 0.1
     base: 76.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.52
+    uncapped: 78.73
   coverage:
     artifact_dirs: 45
     catalog_earned: 96.0
@@ -4787,7 +4806,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.3
+  previous_composite: 78.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4802,9 +4821,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 34.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

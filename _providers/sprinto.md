@@ -28,22 +28,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: full
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.8
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: REST API for building custom compliance, evidence, and risk workflows on Sprinto. Detailed reference is gated; access is provisioned through Sprinto support.
@@ -96,6 +100,10 @@ common:
   title: ''
   type: FinOps
   url: finops/sprinto-finops.yml
+- group: build
+  title: ''
+  type: Integrations
+  url: https://sprinto.com/integrations/
 - group: agent
   title: ''
   type: LlmsText
@@ -106,7 +114,7 @@ common:
   type: Attestations
   url: compliance/sprinto-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/gosprinto/compliance-skills
 created: '2026-05-08'
@@ -135,30 +143,30 @@ network: true
 overview: 'Sprinto is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include GRC, Compliance, SOC 2, ISO 27001, and Security.
 
 
-  Sprinto''s developer surface includes engineering blog and 12 more developer resources.'
+  Sprinto''s developer surface includes engineering blog and 13 more developer resources.'
 plans:
 - name: Sprinto Plans Pricing
   plan_count: 1
   slug: sprinto-plans-pricing
-random_paper: 27
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Sprinto Rate Limits
   slug: sprinto-rate-limits
 score:
   band: emerging
-  composite: 12.9
+  composite: 13.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: -1.07
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 8.0
       weight: 0.15
     base: 14.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.94
+    uncapped: 13.4
   coverage:
     artifact_dirs: 13
     catalog_earned: 36.0
@@ -166,7 +174,7 @@ score:
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.5
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
@@ -174,7 +182,7 @@ score:
     developer_ergonomics: 17.9
     discoverability: 66.7
     operational_transparency: 9.5
-  previous_composite: 11.7
+  previous_composite: 12.9
   provenance:
     mcp: first-party
   regulatory:
@@ -182,9 +190,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -195,7 +203,7 @@ security:
 - kind: domain-security
   name: Sprinto Domain Security
   slug: sprinto-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: trust-center
   name: Sprinto Trust Center
   slug: sprinto-trust-center

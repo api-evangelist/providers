@@ -28,27 +28,31 @@ agent_readiness:
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: full
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.8
-  scored_at: '2026-12-12'
+  score: 61.7
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -278,9 +282,13 @@ collections:
   name: SumUp REST Checkouts Transactions API
   slug: open-sumup-transactions-api
 common:
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/fivestars
 - group: other
   href: https://artifacts.apis.io/sumup/capabilities/sumup-capability-edges.yml
-  title: ''
+  title: SumUp Business Capability Map
   type: CapabilityMap
   url: capabilities/sumup-capability-edges.yml
 - group: operate
@@ -296,7 +304,7 @@ common:
   type: CodeOfConduct
   url: https://github.com/sumup/sumup-openapi/blob/main/CODE_OF_CONDUCT.md
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/sumup/sumup-openapi/blob/main/LICENSE
 - group: agent
@@ -380,7 +388,7 @@ common:
   type: GitHubRepository
   url: https://github.com/sumup/sumup-openapi
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/sumup/sumup-ai
 created: '2026-06-13'
@@ -747,7 +755,7 @@ overview: 'SumUp publishes 1 API contract, indexed on the [APIs.io](https://apis
   The SumUp catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SumUp''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 19 more developer resources.'
+  SumUp''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 20 more developer resources.'
 plans:
 - name: SumUp Plans Pricing
   plan_count: 7
@@ -779,19 +787,19 @@ scopes:
   summary_line: 10 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 46.3
+  composite: 47.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: 0.95
       facet: regulatory
       mean: 19.5
-      score: 25.0
+      score: 25.8
       weight: 0.15
     - against: base
-      contribution: 0.42
+      contribution: 1.92
       facet: open_source
-      score: 50.0
+      score: 65.0
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -801,15 +809,15 @@ score:
       weight: 0.1
     base: 45.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.31
+    uncapped: 47.93
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 57.3
     catalog_earned_first_party: 12.0
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 1.6
   facets:
     access_clarity: 40.4
     contract_governance: 9.8
@@ -819,8 +827,8 @@ score:
     operational_transparency: 47.6
   open_source:
     applies: true
-    score: 50.0
-  previous_composite: 45.3
+    score: 65.0
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     contracts:
@@ -834,9 +842,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.0
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 25.8
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
@@ -850,7 +858,7 @@ security:
 - kind: domain-security
   name: SumUp Domain Security
   slug: sumup-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: SumUp Vulnerability Disclosure
   slug: sumup-vulnerability-disclosure
@@ -864,5 +872,11 @@ tags:
 - Fintech
 - Mobile Payments
 - Online Payments
+- Loyalty
+- Rewards
+- Customer Engagement
+- Marketing
+- Small Business
+- Loyalty & Incentives
 website: https://sumup.com
 ---

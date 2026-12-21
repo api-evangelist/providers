@@ -21,36 +21,36 @@ common:
   url: https://github.com/neuralmagic/deepsparse/releases
 - group: build
   href: https://artifacts.apis.io/neuralmagic/packages/neuralmagic-packages.yml
-  title: ''
+  title: Neural Magic Python packages (deprecated)
   type: Packages
   url: packages/neuralmagic-packages.yml
 - group: build
   href: https://artifacts.apis.io/neuralmagic/packages/neuralmagic-packages.yml
-  title: ''
+  title: Neural Magic first-party Python libraries
   type: SDKs
   url: packages/neuralmagic-packages.yml
 - group: build
-  title: ''
+  title: Neural Magic on GitHub
   type: GitHubOrganization
   url: https://github.com/neuralmagic
 - group: docs
-  title: ''
+  title: Neural Magic documentation (archived)
   type: Documentation
   url: https://github.com/neuralmagic/docs
 - group: build
-  title: ''
+  title: DeepSparse source code
   type: SourceCode
   url: https://github.com/neuralmagic/deepsparse
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/neuralmagic/crucible
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/neuralmagic/vllm-vcr
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/neuralmagic/llm-manifesto
 created: '2026-07-17'
@@ -65,7 +65,7 @@ overview: 'NeuralMagic is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   NeuralMagic''s developer surface includes documentation and 9 more developer resources.'
-random_paper: 12
+random_paper: 0
 screenshot: https://apis.io/screenshots/neuralmagic/neuralmagic-2026-08-07T185032.png
 slug: neuralmagic
 tags:

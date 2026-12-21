@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.0
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 778
   human_in_the_loop: 39
@@ -58,7 +62,7 @@ agentic_access:
   operation_count: 1592
   slug: github-enterprise-agentic-access
   summary_line: 1592 operations · 778 acting · 39 human-in-the-loop
-api_count: 3
+api_count: 1
 apis:
 - description: The GitHub Enterprise Cloud GraphQL API at https://api.github.com/graphql (GitHub Enterprise Server serves it at https://{hostname}/api/graphql). The public schema SDL is published by GitHub at docs.g
   name: GitHub Enterprise Cloud GraphQL API
@@ -343,22 +347,7 @@ apis:
   description: Interact with GitHub Teams.
   name: GitHub Enterprise Teams API
   slug: github-enterprise-teams-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: The Organizations API from GitHub Enterprise, for organizations.
-  name: GitHub Enterprise Organizations API
-  slug: github-enterprise-organizations-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: The Pull Requests API from GitHub Enterprise, for pull requests.
-  name: GitHub Enterprise Pull Requests API
-  slug: github-enterprise-pull-requests-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: The Repositories API from GitHub Enterprise, for repositories.
-  name: GitHub Enterprise Repositories API
-  slug: github-enterprise-repositories-api
-artifact_total: 102
+artifact_total: 99
 asyncapis:
 - description: ''
   name: Github Enterprise Webhooks
@@ -507,7 +496,7 @@ common:
   url: security/github-enterprise-domain-security.yml
 - group: other
   href: https://artifacts.apis.io/github-enterprise/capabilities/github-enterprise-capability-edges.yml
-  title: ''
+  title: GitHub Enterprise Business Capability Map
   type: CapabilityMap
   url: capabilities/github-enterprise-capability-edges.yml
 - group: agent
@@ -652,7 +641,7 @@ modified: '2026-11-05'
 name: GitHub Enterprise
 nav: Providers
 network: true
-overview: 'GitHub Enterprise publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including Actions API, Code Scanning API, Admin API, and 55 more. Tagged areas include Version Control, DevOps, CI/CD, Code Hosting, and Enterprise.
+overview: 'GitHub Enterprise publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 55 APIs, including Actions API, Code Scanning API, Admin API, and 52 more. Tagged areas include Version Control, DevOps, CI/CD, Code Hosting, and Enterprise.
 
 
   The GitHub Enterprise catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -663,7 +652,7 @@ plans:
 - name: GitHub Enterprise Plans Pricing
   plan_count: 3
   slug: github-enterprise-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 10
   name: GitHub Enterprise Rate Limits
@@ -688,40 +677,40 @@ scopes:
   summary_line: 20 scopes
 score:
   band: strong
-  composite: 64.5
+  composite: 60.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 1.98
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 28.3
       weight: 0.15
     - against: peer mean
-      contribution: 5.4
+      contribution: 2.62
       facet: upsert
       mean: 7.06
-      score: 61.1
+      score: 33.3
       weight: 0.1
-    base: 57.35
+    base: 56.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.47
+    uncapped: 60.78
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 92.8
+    artifact_dirs: 42
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 22.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: -3.7
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 76.0
+    contract_quality: 73.3
     developer_ergonomics: 39.5
-    discoverability: 80.0
+    discoverability: 75.0
     operational_transparency: 73.8
-  previous_composite: 64.2
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -729,20 +718,20 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 56
+      total: 53
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 28.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/github-enterprise/github-enterprise-2026-06-20T181846.png
 security:
 - kind: authentication

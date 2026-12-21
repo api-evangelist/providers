@@ -27,22 +27,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-12-12'
+  score: 17.2
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: 'OnPage.dev API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-19); not the provider''s own document.'
@@ -165,7 +169,7 @@ overview: 'OnPage.dev is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   OnPage.dev''s developer surface includes changelog, documentation, getting-started guide, and 16 more developer resources.'
-random_paper: 18
+random_paper: 38
 rules:
 - authorship: generated
   effective_rule_count: 67
@@ -181,18 +185,18 @@ rules:
   slug: onpage-dev-rules
 score:
   band: emerging
-  composite: 25.4
+  composite: 25.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.9
+      contribution: 1.04
       facet: regulatory
       mean: 13.2
-      score: 19.2
+      score: 20.1
       weight: 0.15
     base: 24.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.35
+    uncapped: 25.49
   coverage:
     artifact_dirs: 13
     catalog_earned: 32.8
@@ -200,7 +204,7 @@ score:
     catalog_gap: 82.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 17.0
     contract_governance: 35.6
@@ -214,7 +218,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.5
+  previous_composite: 25.4
   provenance:
     conformance: first-party
     contracts:
@@ -232,9 +236,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 19.2
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 20.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

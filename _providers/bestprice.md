@@ -30,22 +30,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-12-12'
+  score: 19.1
+  scored_at: '2026-12-20'
 api_count: 1
 apis:
 - description: Read-only shopping tools for product recommendations and shopping decisions, grouped-product search, current Greek merchant offers and delivered totals, and price history.
@@ -87,7 +91,7 @@ common:
   type: Website
   url: https://bestprice.gr
 - group: commercial
-  title: ''
+  title: Apache-2.0
   type: License
   url: https://github.com/TheBestCo/bestprice-mcp/blob/main/LICENSE
 - group: auth
@@ -97,134 +101,134 @@ common:
   url: security/bestprice-domain-security.yml
 - group: agent
   href: https://artifacts.apis.io/bestprice/mcp/bestprice-mcp.yml
-  title: ''
+  title: BestPrice Shopping MCP (probed profile)
   type: MCPServer
   url: mcp/bestprice-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/bestprice/mcp/bestprice-webmcp.yml
-  title: ''
+  title: BestPrice WebMCP browser-tab tool surface
   type: WebMCP
   url: mcp/bestprice-webmcp.yml
 - group: agent
   href: https://artifacts.apis.io/bestprice/well-known/bestprice-well-known.yml
-  title: ''
+  title: Probed /.well-known/ index (6 served documents across 2 hosts)
   type: WellKnown
   url: well-known/bestprice-well-known.yml
 - group: auth
   href: https://artifacts.apis.io/bestprice/well-known/bestprice-security.txt
-  title: ''
+  title: security.txt (verbatim, RFC 9116)
   type: SecurityTxt
   url: well-known/bestprice-security.txt
 - group: other
   href: https://artifacts.apis.io/bestprice/well-known/bestprice-ard.json
-  title: ''
+  title: Agentic Resource Discovery manifest (verbatim)
   type: APICatalog
   url: well-known/bestprice-ard.json
 - group: agent
   href: https://artifacts.apis.io/bestprice/llms/bestprice-llms.txt
-  title: ''
+  title: llms.txt (verbatim)
   type: LLMsTxt
   url: llms/bestprice-llms.txt
 - group: auth
   href: https://artifacts.apis.io/bestprice/authentication/bestprice-authentication.yml
-  title: ''
+  title: Authentication profile
   type: Authentication
   url: authentication/bestprice-authentication.yml
 - group: design
   href: https://artifacts.apis.io/bestprice/conformance/bestprice-conformance.yml
-  title: ''
+  title: Standards conformance assertions with evidence
   type: Conformance
   url: conformance/bestprice-conformance.yml
 - group: design
   href: https://artifacts.apis.io/bestprice/conventions/bestprice-conventions.yml
-  title: ''
+  title: Cross-cutting runtime semantics and reversibility
   type: Conventions
   url: conventions/bestprice-conventions.yml
 - group: design
   href: https://artifacts.apis.io/bestprice/errors/bestprice-problem-types.yml
-  title: ''
+  title: Error catalog
   type: ErrorCatalog
   url: errors/bestprice-problem-types.yml
 - group: design
   href: https://artifacts.apis.io/bestprice/lifecycle/bestprice-lifecycle.yml
-  title: ''
+  title: Versioning and support lifecycle
   type: Lifecycle
   url: lifecycle/bestprice-lifecycle.yml
 - group: operate
   href: https://artifacts.apis.io/bestprice/changelog/bestprice-changelog.yml
-  title: ''
+  title: Version history (MCP Registry + extension releases)
   type: ChangeLog
   url: changelog/bestprice-changelog.yml
 - group: commercial
   href: https://artifacts.apis.io/bestprice/plans/bestprice-plans-pricing.yml
-  title: ''
+  title: Plans and pricing (free public, no plans published)
   type: Plans
   url: plans/bestprice-plans-pricing.yml
 - group: operate
   href: https://artifacts.apis.io/bestprice/rate-limits/bestprice-rate-limits.yml
-  title: ''
+  title: Rate limits and result caps
   type: RateLimits
   url: rate-limits/bestprice-rate-limits.yml
 - group: build
   href: https://artifacts.apis.io/bestprice/packages/bestprice-packages.yml
-  title: ''
+  title: Distribution and client extension manifests
   type: Packages
   url: packages/bestprice-packages.yml
 - group: design
   href: https://artifacts.apis.io/bestprice/components/bestprice-components.yml
-  title: ''
+  title: MCP Apps UI card
   type: Components
   url: components/bestprice-components.yml
 - group: design
   href: https://artifacts.apis.io/bestprice/data-model/bestprice-data-model.yml
-  title: ''
+  title: Entity graph
   type: DataModel
   url: data-model/bestprice-data-model.yml
 - group: auth
   href: https://artifacts.apis.io/bestprice/security/bestprice-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability disclosure program
   type: Security
   url: security/bestprice-vulnerability-disclosure.yml
 - group: auth
   href: https://artifacts.apis.io/bestprice/security/bestprice-vulnerability-disclosure.yml
-  title: ''
+  title: Vulnerability disclosure detail
   type: VulnerabilityDisclosure
   url: security/bestprice-vulnerability-disclosure.yml
 - group: agent
   href: https://artifacts.apis.io/bestprice/skills/_index.yml
-  title: ''
+  title: Packaged agent skills for the BestPrice MCP tools
   type: AgentSkill
   url: skills/_index.yml
 - group: build
-  title: ''
+  title: TheBestCo on GitHub
   type: GitHubOrganization
   url: https://github.com/TheBestCo
 - group: build
-  title: ''
+  title: BestPrice MCP integration repository
   type: GitHubRepository
   url: https://github.com/TheBestCo/bestprice-mcp
 - group: start
-  title: ''
+  title: BestPrice for AI
   type: DeveloperPortal
   url: https://www.bestprice.gr/mcp
 - group: docs
-  title: ''
+  title: BestPrice MCP documentation
   type: Documentation
   url: https://www.bestprice.gr/mcp
 - group: company
-  title: ''
+  title: BestPrice Stories
   type: Blog
   url: https://www.bestprice.gr/stories
 - group: operate
-  title: ''
+  title: BestPrice contact
   type: Support
   url: https://www.bestprice.gr/contact
 - group: commercial
-  title: ''
+  title: Terms of service
   type: TermsOfService
   url: https://www.bestprice.gr/policies/terms
 - group: commercial
-  title: ''
+  title: Privacy policy
   type: PrivacyPolicy
   url: https://www.bestprice.gr/policies/privacy
 - group: commercial
@@ -300,25 +304,25 @@ plans:
 - name: BestPrice Agent Commerce Plans Pricing
   plan_count: 1
   slug: bestprice-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: BestPrice Agent Commerce Rate Limits
   slug: bestprice-rate-limits
 score:
   band: developing
-  composite: 46.5
+  composite: 46.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.46
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 31.5
       weight: 0.15
     base: 44.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.53
+    uncapped: 46.7
   coverage:
     artifact_dirs: 33
     catalog_earned: 62.0
@@ -326,7 +330,7 @@ score:
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
@@ -342,7 +346,7 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 47.7
+  previous_composite: 46.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -352,9 +356,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 31.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -369,7 +373,7 @@ security:
 - kind: domain-security
   name: BestPrice Agent Commerce Domain Security
   slug: bestprice-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: DMARC
 - kind: vulnerability-disclosure
   name: BestPrice Agent Commerce Vulnerability Disclosure
   slug: bestprice-vulnerability-disclosure

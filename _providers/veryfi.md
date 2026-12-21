@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    oss_agent_tooling: na
+    oss_agent_tooling: true
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-12-12'
+  score: 31.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -163,7 +167,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/veryfi/capabilities/veryfi-capability-edges.yml
-  title: ''
+  title: Veryfi Business Capability Map
   type: CapabilityMap
   url: capabilities/veryfi-capability-edges.yml
 - group: commercial
@@ -219,51 +223,55 @@ common:
   type: LinkedIn
   url: https://www.linkedin.com/company/veryfi-inc
 - group: company
-  title: ''
+  title: Veryfi - OCR APIs for Invoices, Receipts, Checks
   type: Website
   url: https://www.veryfi.com/
 - group: docs
-  title: ''
+  title: Veryfi API Documentation
   type: Documentation
   url: https://docs.veryfi.com/
 - group: start
-  title: ''
+  title: Veryfi Interactive API Docs
   type: Console
   url: https://hub.veryfi.com/
 - group: start
-  title: ''
+  title: Veryfi API Sign Up
   type: Signup
   url: https://app.veryfi.com/signup/api/
 - group: operate
-  title: ''
+  title: Veryfi Help Center
   type: Support
   url: https://faq.veryfi.com/
 - group: build
-  title: ''
+  title: Veryfi GitHub Organization
   type: GitHubOrganization
   url: https://github.com/veryfi
 - group: commercial
-  title: ''
+  title: Veryfi Privacy Policy
   type: PrivacyPolicy
   url: https://www.veryfi.com/privacy-policy/
 - group: commercial
-  title: ''
+  title: Veryfi Terms of Service
   type: TermsOfService
   url: https://www.veryfi.com/terms-of-service/
 - group: build
-  title: ''
+  title: Veryfi Python SDK (PyPI)
   type: SDKs
   url: https://pypi.org/project/veryfi/
 - group: build
-  title: ''
+  title: Veryfi Node.js SDK (npm)
   type: SDKs
   url: https://www.npmjs.com/package/veryfi
-- group: agent
+- group: build
   title: ''
+  type: Integrations
+  url: https://www.veryfi.com/integrations/
+- group: agent
+  title: MCP Server
   type: MCPServer
   url: https://github.com/veryfi/mcp-server
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/veryfi-openclaw-skill
 - group: agent
@@ -276,47 +284,47 @@ common:
   type: Attestations
   url: compliance/veryfi-compliance.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/document-to-markdown-claude
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/veryfi-lens-headless-credit-cards-android-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/veryfi-lens-receipts-android-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/veryfi-lens-credit-cards-android-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/veryfi-lens-long-receipts-android-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/veryfi-lens-checks-android-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/veryfi-lens-business-cards-android-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/veryfi-lens-w9-android-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/veryfi-lens-w2-android-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/veryfi-lens-ocr-android-demo
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/veryfi/veryfi-lens-headless-receipts-android-demo
 created: '2026-05-03'
@@ -392,12 +400,12 @@ overview: 'Veryfi publishes 1 API contract, indexed on the [APIs.io](https://api
   The Veryfi catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Veryfi''s developer surface includes engineering blog, authentication, documentation, developer console, signup flow, support, and 31 more developer resources.'
+  Veryfi''s developer surface includes engineering blog, authentication, documentation, developer console, signup flow, support, and 32 more developer resources.'
 plans:
 - name: Veryfi Plans Pricing
   plan_count: 3
   slug: veryfi-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Veryfi Rate Limits
@@ -428,32 +436,32 @@ rules:
   slug: veryfi-ocr-rules
 score:
   band: developing
-  composite: 51.0
+  composite: 48.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 3.02
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 35.2
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 46.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.97
+    uncapped: 48.57
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.4
   facets:
     access_clarity: 44.7
     contract_governance: 13.6
@@ -461,7 +469,7 @@ score:
     developer_ergonomics: 49.3
     discoverability: 63.3
     operational_transparency: 19.0
-  previous_composite: 51.2
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     contracts:
@@ -474,13 +482,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/veryfi/veryfi-2026-06-20T201000.png
 security:
 - kind: authentication

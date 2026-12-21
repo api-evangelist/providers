@@ -16,38 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    cli: na
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: documented
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    openapi_examples: verified
+    operation_distinctiveness: false
     oss_agent_tooling: na
-    pagination_ratio: false
-    protected_resource_metadata: false
+    oss_license_coverage: na
+    pagination_ratio: partial
+    protected_resource_metadata: verified
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-12-12'
+  score: 44.8
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -55,7 +60,7 @@ agentic_access:
   operation_count: 41
   slug: todoist-agentic-access
   summary_line: 41 operations · 23 acting
-api_count: 1
+api_count: 3
 apis:
 - description: The Todoist REST API v2 is the legacy recommended API for external integrations, providing access to tasks, projects, sections, labels, comments, and filters. Uses Bearer token authentication with OAu
   name: Todoist REST API v2
@@ -247,7 +252,71 @@ apis:
     question: Who are the members of a workspace?
   phrasing_ops: 3
   slug: todoist-workspaces-api
-artifact_total: 49
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: '_Availability of the activity log and the duration of event storage are dependent on the current user plan. These values are indicated by the `activity_log` and `activity_log_limit` properties of the '
+  name: Todoist Activity API
+  slug: todoist-activity-api
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: '<blockquote class="lang-specific shell"> <p>An authenticated request with authorization header:</p> </blockquote> ```shell $ curl https://api.todoist.com/api/v1/sync \ -H "Authorization: Bearer 012345'
+  name: Todoist Authorization API
+  slug: todoist-authorization-api
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: _Availability of backups functionality is dependent on the current user plan. This value is indicated by the automatic_backups property of the user plan limits object._
+  name: Todoist Backups API
+  slug: todoist-backups-api
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: The Billing API from Todoist, for billing.
+  name: Todoist Billing API
+  slug: todoist-billing-api
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: The Emails API from Todoist, for emails.
+  name: Todoist Emails API
+  slug: todoist-emails-api
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: Filters are created and updated via the `/sync` endpoint. They can also be deleted with the endpoint below.
+  name: Todoist Filters API
+  slug: todoist-filters-api
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: The Folders API from Todoist, for folders.
+  name: Todoist Folders API
+  slug: todoist-folders-api
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: Endpoints related to ID mappings between v1 and v2
+  name: Todoist IDs API
+  slug: todoist-ids-api
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: _Availability of location reminders is dependent on the current user plan._
+  name: Todoist Location reminders API
+  slug: todoist-location-reminders-api
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: Templates allow exporting of a project's tasks to a file or URL, and then importing of the task list to a new or existing project. Availability of project templates functionality is dependent on the c
+  name: Todoist Templates API
+  slug: todoist-templates-api
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: Availability of uploads functionality and the maximum size for a file attachment are dependent on the current user plan. These values are indicated by the `uploads` and `upload_limit_mb` properties of
+  name: Todoist Uploads API
+  slug: todoist-uploads-api
+- baseURL: https://api.todoist.com/
+  baseurl_source: declared
+  description: The Workspace API from Todoist, for workspace.
+  name: Todoist Workspace API
+  slug: todoist-workspace-api
+artifact_total: 105
+asyncapis:
+- description: ''
+  name: Todoist Webhooks
+  slug: todoist-webhooks
 collections:
 - collection_type: postman
   name: Todoist Comments API
@@ -310,6 +379,131 @@ collections:
   name: Todoist API
   slug: open-todoist
 common:
+- group: auth
+  href: https://artifacts.apis.io/todoist/well-known/todoist-todoist-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/todoist-todoist-security.txt
+- group: design
+  href: https://artifacts.apis.io/todoist/rules/todoist-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/todoist-rules.yml
+- group: design
+  href: https://artifacts.apis.io/todoist/rules/todoist-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/todoist-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/todoist/json-ld/todoist-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/todoist-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/todoist/vocabulary/todoist-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/todoist-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/todoist/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/todoist/asyncapi/todoist-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/todoist-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/todoist/data-model/todoist-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/todoist-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/todoist/cli/todoist-cli.yml
+  title: ''
+  type: CLI
+  url: cli/todoist-cli.yml
+- group: design
+  href: https://artifacts.apis.io/todoist/conventions/todoist-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/todoist-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.todoist.com/security
+- group: design
+  href: https://artifacts.apis.io/todoist/errors/todoist-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/todoist-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/todoist/conformance/todoist-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/todoist-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/todoist/overlays/todoist-comments-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/todoist-comments-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/todoist/llms/todoist-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/todoist-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/todoist/well-known/todoist-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/todoist-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/todoist/well-known/todoist-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/todoist-security.txt
+- group: agent
+  href: https://artifacts.apis.io/todoist/well-known/todoist-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/todoist-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/todoist/hosts/todoist-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/todoist-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/todoist/integrations/todoist-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/todoist-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/todoist/vendors/todoist-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/todoist-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/todoist/packages/todoist-packages.yml
+  title: ''
+  type: Packages
+  url: packages/todoist-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.todoist.com/help
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.todoist.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.todoist.com/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.todoist.com/help/automations/get-started
 - group: commercial
   href: https://artifacts.apis.io/todoist/plans/todoist-plans-pricing.yml
   title: ''
@@ -372,10 +566,6 @@ common:
   url: https://developer.todoist.com/api/v1/
 - group: start
   title: ''
-  type: Signup
-  url: https://todoist.com/users/showregister
-- group: start
-  title: ''
   type: Login
   url: https://todoist.com/auth/login
 - group: auth
@@ -422,8 +612,12 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://doist.com/privacy-policy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.todoist.com/integrations
 created: '2025-01-08'
-description: Todoist is a productivity platform providing task management APIs for developers. The Todoist API v1 unifies the Sync and REST APIs into a single interface, offering programmatic access to tasks, projects, sections, labels, reminders, comments, workspaces, and webhooks. SDKs are available in Python and TypeScript.
+description: Todoist is a productivity platform that offers a suite of task management APIs enabling developers to integrate robust to‑do list functionality into their applications. The service provides REST and Sync APIs for creating, updating, and retrieving tasks, projects, sections, labels, reminders, comments, and workspaces, along with webhook support for real‑time event handling. SDKs are available for Python and TypeScript, and the platform emphasizes simplicity, cross‑platform availability, and AI‑enhanced automation features. The company’s mission is to empower individuals and teams worldwide to organize work and life efficiently, as described on its About Us page.
 examples:
 - key_count: 2
   name: Todoist Create Project Example
@@ -444,12 +638,123 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/todoist.png
 json_schemas:
+- name: _BackupResponse
+  property_count: 2
+  slug: todoist-backup-response
+- name: Body
+  property_count: 2
+  slug: todoist-body-0dc72dfd
+- name: Body
+  property_count: 3
+  slug: todoist-body-2013c505
+- name: Body
+  property_count: 7
+  slug: todoist-body-4c96330f
+- name: Body
+  property_count: 2
+  slug: todoist-body-7afc8315
+- name: Body
+  property_count: 2
+  slug: todoist-body-8e7e8a3c
+- name: Body
+  property_count: 4
+  slug: todoist-body-999fd79a
+- name: Body
+  property_count: 6
+  slug: todoist-body-9c2f879b
+- name: Body
+  property_count: 4
+  slug: todoist-body-b48755ce
+- name: Body
+  property_count: 11
+  slug: todoist-body-b628cfc1
+- name: Body
+  property_count: 9
+  slug: todoist-body-e1a528d7
+- name: Body
+  property_count: 4
+  slug: todoist-body-e4b32da9
+- name: Body_upload_file_api_v1_uploads_post
+  property_count: 3
+  slug: todoist-body-upload-file-api-v1-uploads-post
+- name: CreateFromTemplateIdResponse
+  property_count: 14
+  slug: todoist-create-from-template-id-response
+- name: CreateUserTemplateResponse
+  property_count: 31
+  slug: todoist-create-user-template-response
+- name: _CreditStateResponse
+  property_count: 12
+  slug: todoist-credit-state-response
+- name: _EmailResponse
+  property_count: 1
+  slug: todoist-email-response
+- name: FolderOrderKeyRestView
+  property_count: 5
+  slug: todoist-folder-order-key-rest-view
+- name: _HistoryResponse
+  property_count: 4
+  slug: todoist-history-response
+- name: IDMappingsMultipleResponse
+  property_count: 0
+  slug: todoist-idmappings-multiple-response
+- name: _MigratePersonalTokenResponse
+  property_count: 3
+  slug: todoist-migrate-personal-token-response
+- name: NotificationLocationSyncView
+  property_count: 11
+  slug: todoist-notification-location-sync-view
+- name: PaginatedList
+  property_count: 2
+  slug: todoist-paginated-list-activity-events
+- name: PaginatedList
+  property_count: 2
+  slug: todoist-paginated-list-folder-order-key-rest-view
+- name: PaginatedList
+  property_count: 2
+  slug: todoist-paginated-list-notification-location-sync-view
+- name: _PlanDetailsResponse
+  property_count: 16
+  slug: todoist-plan-details-response
+- name: ProjectImportCreateResponseWithObjects
+  property_count: 11
+  slug: todoist-project-import-create-response-with-objects
+- name: ProjectImportResponse
+  property_count: 10
+  slug: todoist-project-import-response
 - name: Todoist Project
   property_count: 12
   slug: todoist-project
+- name: _ProjectsResponse
+  property_count: 3
+  slug: todoist-projects-response
+- name: PublicTemplate
+  property_count: 31
+  slug: todoist-public-template
+- name: _StatusOkResponse
+  property_count: 1
+  slug: todoist-status-ok-response
+- name: SubscriptionInfo
+  property_count: 11
+  slug: todoist-subscription-info
 - name: Todoist Task
   property_count: 18
   slug: todoist-task
+- name: UpdateUserTemplateResponse
+  property_count: 32
+  slug: todoist-update-user-template-response
+- name: UploadResult
+  property_count: 9
+  slug: todoist-upload-result
+- name: _UsageSummaryResponse
+  property_count: 5
+  slug: todoist-usage-summary-response
+- name: WorkspaceInvitationView
+  property_count: 6
+  slug: todoist-workspace-invitation-view
+- name: WorkspaceSyncView
+  property_count: 32
+  slug: todoist-workspace-sync-view
 json_structures:
 - name: Todoist Task Structure
   property_count: 0
@@ -464,21 +769,21 @@ modified: '2026-05-30'
 name: Todoist
 nav: Providers
 network: true
-overview: 'Todoist publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Comments API, Labels API, Projects API, and 8 more. Tagged areas include Productivity, Task, To-Do, Task Management, and Collaboration.
+overview: 'Todoist publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Comments API, Labels API, Projects API, and 20 more. Tagged areas include Productivity, Task, To-Do, Task Management, and Collaboration.
 
 
-  The Todoist catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Todoist catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Todoist''s developer surface includes authentication, documentation, signup flow, engineering blog, pricing, and 21 more developer resources.'
+  Todoist''s developer surface includes CLI, support, getting-started guide, authentication, documentation, engineering blog, pricing, and 45 more developer resources.'
 plans:
 - name: Todoist Plans Pricing
-  plan_count: 5
+  plan_count: 3
   slug: todoist-plans-pricing
 - name: Todoist Price Estimates
   plan_count: 0
   slug: todoist-price-estimates
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Todoist Rate Limits
@@ -508,15 +813,15 @@ rules:
     warn: 6
   slug: todoist-rules
 score:
-  band: developing
-  composite: 51.3
+  band: strong
+  composite: 63.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.13
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 29.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -524,41 +829,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.12
+    base: 61.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.27
+    uncapped: 63.24
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 77.4
+    artifact_dirs: 41
+    catalog_earned: 80.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.6
+    catalog_gap: 34.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 11.9
   facets:
-    access_clarity: 57.4
-    contract_governance: 27.3
-    contract_quality: 63.9
-    developer_ergonomics: 45.3
-    discoverability: 66.1
+    access_clarity: 63.8
+    contract_governance: 31.8
+    contract_quality: 71.5
+    developer_ergonomics: 72.7
+    discoverability: 91.1
     operational_transparency: 28.6
-  previous_composite: 54.3
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 10
+      total: 22
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: flat
+    score: 29.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -580,6 +888,20 @@ security:
   name: Todoist Trust Center
   slug: todoist-trust-center
   summary_line: GDPR
+skill_count: 6
+skills:
+- name: todoist-comments-create-and-retrieve
+  slug: todoist-comments-create-and-retrieve
+- name: todoist-create-and-close-task
+  slug: todoist-create-and-close-task
+- name: todoist-create-and-list-labels
+  slug: todoist-create-and-list-labels
+- name: todoist-create-project
+  slug: todoist-create-project
+- name: todoist-sections-create-and-list
+  slug: todoist-sections-create-and-list
+- name: task-management
+  slug: todoist-task-management
 slug: todoist
 tags:
 - Productivity

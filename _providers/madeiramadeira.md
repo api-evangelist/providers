@@ -17,33 +17,40 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-21'
+  score: 33.1
+  scored_at: '2026-12-20'
 api_count: 7
 apis:
 - baseURL: https://marketplace.madeiramadeira.com.br
@@ -94,7 +101,7 @@ common:
   url: rate-limits/madeiramadeira-rate-limits.yml
 - group: other
   href: https://artifacts.apis.io/madeiramadeira/capabilities/madeiramadeira-capability-edges.yml
-  title: ''
+  title: Madeiramadeira Business Capability Map
   type: CapabilityMap
   url: capabilities/madeiramadeira-capability-edges.yml
 - group: other
@@ -220,7 +227,7 @@ plans:
 - name: Madeiramadeira Plans Pricing
   plan_count: 0
   slug: madeiramadeira-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Madeiramadeira Rate Limits
@@ -239,15 +246,15 @@ rules:
     warn: 3
   slug: madeiramadeira-rules
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 39.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 20.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -255,9 +262,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.27
+    base: 39.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.09
+    uncapped: 39.57
   coverage:
     artifact_dirs: 31
     catalog_earned: 44.5
@@ -265,12 +272,12 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.4
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 23.5
-    developer_ergonomics: 55.4
+    contract_quality: 25.0
+    developer_ergonomics: 69.2
     discoverability: 78.6
     operational_transparency: 19.0
   jurisdiction:
@@ -280,7 +287,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 35.4
+  previous_composite: 39.2
   provenance:
     conformance: derived
     contracts:
@@ -295,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 20.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

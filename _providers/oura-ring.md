@@ -33,22 +33,26 @@ agent_readiness:
     event_surface_described: documented
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.2
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -601,7 +605,7 @@ common:
   url: https://www.ouraring.com/
 - group: other
   href: https://artifacts.apis.io/oura-ring/capabilities/oura-ring-capability-edges.yml
-  title: ''
+  title: Oura Business Capability Map
   type: CapabilityMap
   url: capabilities/oura-ring-capability-edges.yml
 - group: build
@@ -637,31 +641,31 @@ common:
   type: Documentation
   url: https://cloud.ouraring.com/v2/docs
 - group: start
-  title: ''
+  title: Oura Developer Cloud
   type: Portal
   url: https://cloud.ouraring.com
 - group: start
-  title: ''
+  title: Oura API Getting Started
   type: GettingStarted
   url: https://cloud.ouraring.com/docs
 - group: start
-  title: ''
+  title: My Applications
   type: Signup
   url: https://cloud.ouraring.com/oauth/applications
 - group: auth
-  title: ''
+  title: Personal Access Tokens
   type: Authentication
   url: https://cloud.ouraring.com/personal-access-tokens
 - group: auth
-  title: ''
+  title: OAuth 2.0 - Oura Developer Cloud
   type: Authentication
   url: https://cloud.ouraring.com/v2/docs#tag/oauth2
 - group: design
-  title: ''
+  title: Webhook Subscriptions - Oura Developer Cloud
   type: Webhooks
   url: https://cloud.ouraring.com/v2/docs#operation/Webhook_Subscription_Route
 - group: company
-  title: ''
+  title: The Pulse - Oura Blog
   type: Blog
   url: https://ouraring.com/blog
 - group: commercial
@@ -681,27 +685,27 @@ common:
   type: StatusPage
   url: https://status.ouraring.com
 - group: other
-  title: ''
+  title: Oura Research
   type: Research
   url: https://ouraring.com/research
 - group: other
-  title: ''
+  title: Oura for Teams
   type: Enterprise
   url: https://ouraring.com/teams
 - group: other
-  title: ''
+  title: Oura Health
   type: Enterprise
   url: https://ouraring.com/lp/oura-health
 - group: other
-  title: ''
+  title: Oura Ring 4
   type: Product
   url: https://ouraring.com/product/rings/oura-ring-4
 - group: other
-  title: ''
+  title: Oura Ring 4 Ceramic
   type: Product
   url: https://ouraring.com/product/rings/oura-ring-4-ceramic
 - group: other
-  title: ''
+  title: Oura App
   type: Product
   url: https://ouraring.com/oura-experience/app
 - group: company
@@ -972,7 +976,7 @@ plans:
 - name: Oura Plans Pricing
   plan_count: 6
   slug: oura-ring-plans-pricing
-random_paper: 20
+random_paper: 36
 rate_limits:
 - limit_count: 1
   name: Oura Rate Limits
@@ -1003,14 +1007,14 @@ rules:
   slug: oura-ring-rules
 score:
   band: strong
-  composite: 57.5
+  composite: 57.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.28
+      contribution: 2.49
       facet: regulatory
       mean: 12.1
-      score: 27.3
+      score: 28.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1020,7 +1024,7 @@ score:
       weight: 0.1
     base: 55.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.45
+    uncapped: 57.66
   coverage:
     artifact_dirs: 41
     catalog_earned: 71.0
@@ -1028,7 +1032,7 @@ score:
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.6
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -1036,7 +1040,7 @@ score:
     developer_ergonomics: 58.7
     discoverability: 69.6
     operational_transparency: 35.7
-  previous_composite: 50.9
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1052,10 +1056,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 28.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

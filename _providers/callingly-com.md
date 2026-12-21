@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: hosted
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-12-12'
+  score: 37.7
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'REST API (v1) to call and text leads from your own software: create and manage leads, trigger calls to your sales team, list calls, send and schedule SMS, read SMS conversations, and manage client (su'
@@ -206,6 +210,10 @@ common:
   title: ''
   type: StatusPage
   url: https://status.callingly.com/
+- group: build
+  title: ''
+  type: Integrations
+  url: https://callingly.com/integrations
 - group: operate
   title: ''
   type: Contact
@@ -289,12 +297,12 @@ overview: 'Callingly is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The Callingly catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Callingly''s developer surface includes authentication, support, getting-started guide, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  Callingly''s developer surface includes authentication, support, getting-started guide, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Callingly Plans Pricing
   plan_count: 5
   slug: callingly-com-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Callingly Rate Limits
@@ -314,18 +322,18 @@ rules:
   slug: callingly-com-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.81
+      contribution: 0.92
       facet: regulatory
       mean: 20.4
-      score: 25.8
+      score: 26.5
       weight: 0.15
     base: 48.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.05
+    uncapped: 49.16
   coverage:
     artifact_dirs: 36
     catalog_earned: 80.8
@@ -333,7 +341,7 @@ score:
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
@@ -347,7 +355,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.3
+  previous_composite: 49.1
   provenance:
     conformance: derived
     contracts:
@@ -361,9 +369,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.8
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 26.5
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

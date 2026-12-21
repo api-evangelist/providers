@@ -35,22 +35,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     oss_agent_tooling: true
+    oss_license_coverage: most
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: true
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-12-12'
+  score: 46.5
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 98
   human_in_the_loop: 1
@@ -956,7 +960,7 @@ common:
   url: overlays/koyeb-paymentmethods-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/koyeb/capabilities/koyeb-capability-edges.yml
-  title: ''
+  title: Koyeb Business Capability Map
   type: CapabilityMap
   url: capabilities/koyeb-capability-edges.yml
 - group: agent
@@ -994,6 +998,10 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.koyeb.com/docs/deploy
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.koyeb.com/partners
 - group: company
   title: ''
   type: Blog
@@ -1186,7 +1194,7 @@ common:
   type: AIPreferences
   url: ai-preferences/koyeb-ai-preferences.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/koyeb/koyeb-skills
 created: '2025-01-08'
@@ -1215,7 +1223,7 @@ overview: 'Koyeb publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Koyeb catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Koyeb''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, CLI, sandbox, and 49 more developer resources.'
+  Koyeb''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, CLI, sandbox, and 50 more developer resources.'
 plans:
 - name: Koyeb Plans Pricing
   plan_count: 19
@@ -1223,7 +1231,7 @@ plans:
 - name: Koyeb Price Estimates
   plan_count: 0
   slug: koyeb-price-estimates
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Koyeb Rate Limits
@@ -1243,32 +1251,32 @@ rules:
   slug: koyeb-rules
 score:
   band: strong
-  composite: 62.8
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.45
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 18.1
       weight: 0.15
     - against: peer mean
-      contribution: 4.29
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 50.0
+      score: 22.2
       weight: 0.1
     base: 58.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.84
+    uncapped: 60.57
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: -2.2
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
@@ -1276,7 +1284,7 @@ score:
     developer_ergonomics: 76.7
     discoverability: 65.0
     operational_transparency: 50.0
-  previous_composite: 64.3
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1292,13 +1300,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 18.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/koyeb/koyeb-2026-06-20T184145.png
 security:
 - kind: authentication

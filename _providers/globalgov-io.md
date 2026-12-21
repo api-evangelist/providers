@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.1
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -83,7 +87,7 @@ artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/globalgov-io/capabilities/globalgov-io-capability-edges.yml
-  title: ''
+  title: GlobalGov Business Capability Map
   type: CapabilityMap
   url: capabilities/globalgov-io-capability-edges.yml
 - group: agent
@@ -257,7 +261,7 @@ plans:
 - name: GlobalGov Plans Pricing
   plan_count: 4
   slug: globalgov-io-plans-pricing
-random_paper: 14
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -273,18 +277,18 @@ rules:
   slug: globalgov-io-rules
 score:
   band: developing
-  composite: 52.2
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.56
+      contribution: 2.64
       facet: regulatory
       mean: 13.3
-      score: 30.4
+      score: 30.9
       weight: 0.15
     base: 49.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.19
+    uncapped: 52.26
   coverage:
     artifact_dirs: 24
     catalog_earned: 74.8
@@ -292,7 +296,7 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.1
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
@@ -306,7 +310,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.3
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -326,9 +330,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 30.9
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false

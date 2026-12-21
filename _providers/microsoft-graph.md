@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: verified
@@ -28,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_registry_listing: listed
+    mcp_server: verified
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-12-12'
+  score: 42.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 7536
   human_in_the_loop: 41
@@ -57,46 +62,274 @@ apis:
   baseurl_source: declared
   description: The admin.configurationManagement API from Microsoft Graph — 14 operation(s) for admin.configurationmanagement.
   name: Microsoft Graph Admin.configuration Management API
+  phrasing_intents:
+  - id: admin.configurationManagement.ListConfigurationDrifts
+    intent: List configuration drifts
+    question: Which configuration items have drifted from their baseline?
+  - id: admin.configurationManagement.GetConfigurationDrifts
+    intent: Get a configuration drift
+    question: What baseline and current values does a specific drift show?
+  - id: admin.configurationManagement.configurationDrifts.GetCount-b132
+    intent: Count configuration drifts
+    question: How many configuration drifts exist?
+  - id: admin.configurationManagement.ListConfigurationMonitoringResults
+    intent: List configuration monitoring results
+    question: What configuration monitoring results have been recorded?
+  - id: admin.configurationManagement.GetConfigurationMonitoringResults
+    intent: Get a configuration monitoring result
+    question: What state did a specific configuration resource report in a monitoring run?
+  - id: admin.configurationManagement.configurationMonitoringResults.GetCount-0ec6
+    intent: Count configuration monitoring results
+    question: How many configuration monitoring results have been recorded?
+  - id: admin.configurationManagement.ListConfigurationMonitors
+    intent: List configuration monitors
+    question: Which configuration monitors are running and how often?
+  - id: admin.configurationManagement.CreateConfigurationMonitors
+    intent: Create a configuration monitor
+    question: How do I set up a monitor that checks configuration resources at a fixed frequency?
+  phrasing_ops: 18
   slug: microsoft-graph-admin-configurationmanagement-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The admin.exchangeAdmin API from Microsoft Graph — 27 operation(s) for admin.exchangeadmin.
   name: Microsoft Graph Admin.exchange Admin API
+  phrasing_intents:
+  - id: admin.GetExchange
+    intent: Get the Exchange admin container
+    question: Is there an Exchange admin container I can read?
+  - id: admin.UpdateExchange
+    intent: Update the Exchange admin container
+    question: Can I update the Exchange admin container?
+  - id: admin.DeleteExchange
+    intent: Delete the Exchange admin container
+    question: Can I delete the Exchange admin container?
+  - id: admin.exchange.ListMailboxes
+    intent: List mailboxes in the Exchange admin container
+    question: Which mailboxes exist in the Exchange admin container?
+  - id: admin.exchange.CreateMailboxes
+    intent: Create a mailbox in the Exchange admin container
+    question: Can I create a mailbox through the Exchange admin container?
+  - id: admin.exchange.GetMailboxes
+    intent: Get a mailbox in the Exchange admin container
+    question: What are the details of one mailbox in the Exchange admin container?
+  - id: admin.exchange.UpdateMailboxes
+    intent: Update a mailbox in the Exchange admin container
+    question: Can I update a mailbox through the Exchange admin container?
+  - id: admin.exchange.DeleteMailboxes
+    intent: Delete a mailbox in the Exchange admin container
+    question: Can I delete a mailbox through the Exchange admin container?
+  phrasing_ops: 45
   slug: microsoft-graph-admin-exchangeadmin-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The admin.teamsAdminRoot API from Microsoft Graph — 25 operation(s) for admin.teamsadminroot.
   name: Microsoft Graph Admin.teams Admin Root API
+  phrasing_intents:
+  - id: admin.GetTeams
+    intent: List Teams administration settings
+    question: What Teams administration settings are configured for my tenant?
+  - id: admin.UpdateTeams
+    intent: Update Teams administration settings
+    question: Can I change the Teams policy or telephone number management settings?
+  - id: admin.DeleteTeams
+    intent: Delete Teams administration settings
+    question: How do I remove the Teams administration settings from my tenant?
+  - id: admin.teams.GetPolicy
+    intent: Get the Teams policy assignment
+    question: Which Teams policy is assigned to which users?
+  - id: admin.teams.UpdatePolicy
+    intent: Update the Teams policy assignment
+    question: Can I change the user assignments in the Teams policy?
+  - id: admin.teams.DeletePolicy
+    intent: Delete the Teams policy assignment
+    question: How do I remove the Teams policy assignment?
+  - id: admin.teams.policy.getPolicyId
+    intent: Get a Teams policy ID by name and type
+    question: What is the policy ID for a given Teams policy name and type?
+  - id: admin.teams.policy.ListUserAssignments
+    intent: List Teams user policy assignments
+    question: Which users have Teams policies assigned to them?
+  phrasing_ops: 44
   slug: microsoft-graph-admin-teamsadminroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The chats.targetedChatMessage API from Microsoft Graph — 20 operation(s) for chats.targetedchatmessage.
   name: Microsoft Graph Chats.targeted Chat Message API
+  phrasing_intents:
+  - id: chats.ListTargetedMessages
+    intent: List targeted messages in a chat
+    question: Who are the targeted messages in a chat meant for?
+  - id: chats.CreateTargetedMessages
+    intent: Send a targeted message to a recipient
+    question: How do I send a message to one person in a chat?
+  - id: chats.GetTargetedMessages
+    intent: Get a targeted message in a chat
+    question: What does a targeted message in a chat say?
+  - id: chats.UpdateTargetedMessages
+    intent: Update a targeted message's recipient
+    question: Can I change who a targeted message is sent to?
+  - id: chats.DeleteTargetedMessages
+    intent: Delete a targeted message from a chat
+    question: How do I remove a targeted message from a chat?
+  - id: chats.targetedMessages.ListHostedContents
+    intent: List hosted content in a targeted message
+    question: What images or files are hosted in a targeted message?
+  - id: chats.targetedMessages.CreateHostedContents
+    intent: Host content in a targeted message
+    question: How do I upload an image into a targeted message?
+  - id: chats.targetedMessages.GetHostedContents
+    intent: Get hosted content in a targeted message
+    question: What is in a hosted file inside a targeted message?
+  phrasing_ops: 36
   slug: microsoft-graph-chats-targetedchatmessage-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The communications.adhocCall API from Microsoft Graph — 16 operation(s) for communications.adhoccall.
   name: Microsoft Graph Communications.adhoc Call API
+  phrasing_intents:
+  - id: communications.ListAdhocCalls
+    intent: List ad hoc calls
+    question: Which ad hoc calls have been recorded?
+  - id: communications.CreateAdhocCalls
+    intent: Create an ad hoc call
+    question: How do I start an ad hoc call?
+  - id: communications.GetAdhocCalls
+    intent: Get an ad hoc call
+    question: What recordings and transcripts belong to one ad hoc call?
+  - id: communications.UpdateAdhocCalls
+    intent: Update an ad hoc call
+    question: Can I change the recordings or transcripts on an ad hoc call?
+  - id: communications.DeleteAdhocCalls
+    intent: Delete an ad hoc call
+    question: How do I delete an ad hoc call?
+  - id: communications.adhocCalls.ListRecordings
+    intent: List recordings of an ad hoc call
+    question: Which recordings exist for an ad hoc call?
+  - id: communications.adhocCalls.CreateRecordings
+    intent: Record an ad hoc call
+    question: How do I record an ad hoc call?
+  - id: communications.adhocCalls.GetRecordings
+    intent: Get one recording of an ad hoc call
+    question: What content and end time does one ad hoc call recording have?
+  phrasing_ops: 31
   slug: microsoft-graph-communications-adhoccall-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.recovery API from Microsoft Graph — 14 operation(s) for directory.recovery.
   name: Microsoft Graph Directory.recovery API
+  phrasing_intents:
+  - id: directory.GetRecovery
+    intent: Get the directory recovery settings
+    question: What recovery settings are configured for my Entra tenant?
+  - id: directory.UpdateRecovery
+    intent: Update the directory recovery settings
+    question: Can I change the directory recovery settings?
+  - id: directory.DeleteRecovery
+    intent: Delete the directory recovery settings
+    question: How do I remove the directory recovery navigation property?
+  - id: directory.recovery.ListJobs
+    intent: List all directory recovery jobs
+    question: Which preview and recovery jobs exist for my tenant?
+  - id: directory.recovery.CreateJobs
+    intent: Start a directory recovery job
+    question: How do I restore the directory to a snapshot?
+  - id: directory.recovery.GetJobs
+    intent: Get a directory recovery job
+    question: What status is a specific directory recovery job in?
+  - id: directory.recovery.UpdateJobs
+    intent: Update a directory recovery job
+    question: Can I change the filtering criteria on a directory recovery job?
+  - id: directory.recovery.DeleteJobs
+    intent: Delete a directory recovery job
+    question: How do I cancel a directory recovery job?
+  phrasing_ops: 22
   slug: microsoft-graph-directory-recovery-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.remoteTenantGroup API from Microsoft Graph — 3 operation(s) for directory.remotetenantgroup.
   name: Microsoft Graph Directory.remote Tenant Group API
+  phrasing_intents:
+  - id: directory.ListRemoteTenantGroups
+    intent: List remote tenant groups
+    question: Which groups from the remote tenant are registered in my tenant?
+  - id: directory.CreateRemoteTenantGroups
+    intent: Register a remote tenant group
+    question: How do I register a group from a remote tenant so I can reference it?
+  - id: directory.GetRemoteTenantGroups
+    intent: Get a remote tenant group
+    question: What are the details of one remote tenant group?
+  - id: directory.UpdateRemoteTenantGroups
+    intent: Update a remote tenant group
+    question: Can I rename a remote tenant group I already registered?
+  - id: directory.DeleteRemoteTenantGroups
+    intent: Delete a remote tenant group
+    question: How do I remove a remote tenant group I no longer reference?
+  - id: directory.remoteTenantGroups.GetCount-3a55
+    intent: Count remote tenant groups
+    question: How many remote tenant groups are registered in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-directory-remotetenantgroup-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.tenantGovernance API from Microsoft Graph — 26 operation(s) for directory.tenantgovernance.
   name: Microsoft Graph Directory.tenant Governance API
+  phrasing_intents:
+  - id: directory.GetTenantGovernance
+    intent: Get the tenant governance container
+    question: Where are the governance settings for my tenant?
+  - id: directory.UpdateTenantGovernance
+    intent: Update the tenant governance container
+    question: Can I change the governance settings in the container?
+  - id: directory.DeleteTenantGovernance
+    intent: Delete the tenant governance container
+    question: Can I delete the tenant governance container?
+  - id: directory.tenantGovernance.ListGovernanceInvitations
+    intent: List governance invitations
+    question: Which governance invitations have been sent or received?
+  - id: directory.tenantGovernance.CreateGovernanceInvitations
+    intent: Invite a tenant to a governance relationship
+    question: How do I invite a governed tenant to a governance relationship?
+  - id: directory.tenantGovernance.GetGovernanceInvitations
+    intent: Get a governance invitation
+    question: What are the details of one governance invitation?
+  - id: directory.tenantGovernance.UpdateGovernanceInvitations
+    intent: Update a governance invitation
+    question: Can I extend the expiry of a governance invitation?
+  - id: directory.tenantGovernance.DeleteGovernanceInvitations
+    intent: Delete a governance invitation
+    question: Can I withdraw a governance invitation?
+  phrasing_ops: 45
   slug: microsoft-graph-directory-tenantgovernance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.identityVerifiedIdRoot API from Microsoft Graph — 4 operation(s) for identity.identityverifiedidroot.
   name: Microsoft Graph Identity.identity Verified ID Root API
+  phrasing_intents:
+  - id: identity.GetVerifiedId
+    intent: Get the verified ID entry point
+    question: Where do I start to read the verified ID settings?
+  - id: identity.UpdateVerifiedId
+    intent: Update the verified ID entry point
+    question: Can I change the verified ID navigation property?
+  - id: identity.DeleteVerifiedId
+    intent: Delete the verified ID entry point
+    question: How do I remove the verified ID navigation property?
+  - id: identity.verifiedId.ListProfiles
+    intent: List verified ID profiles
+    question: Which verified ID profiles are configured?
+  - id: identity.verifiedId.CreateProfiles
+    intent: Create a verified ID profile
+    question: How do I add a verified ID profile for a verifier?
+  - id: identity.verifiedId.GetProfiles
+    intent: Get a verified ID profile
+    question: What are the settings of one verified ID profile?
+  - id: identity.verifiedId.UpdateProfiles
+    intent: Update a verified ID profile
+    question: Can I change the verifier DID on a verified ID profile?
+  - id: identity.verifiedId.DeleteProfiles
+    intent: Delete a verified ID profile
+    question: How do I remove a verified ID profile?
+  phrasing_ops: 9
   slug: microsoft-graph-identity-identityverifiedidroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -107,542 +340,2562 @@ apis:
   baseurl_source: declared
   description: The me.adhocCall API from Microsoft Graph — 16 operation(s) for me.adhoccall.
   name: Microsoft Graph Me.adhoc Call API
+  phrasing_intents:
+  - id: me.ListAdhocCalls
+    intent: List my ad hoc calls
+    question: Which ad hoc calls have I had?
+  - id: me.CreateAdhocCalls
+    intent: Start an ad hoc call
+    question: How do I start an ad hoc call from the user endpoint?
+  - id: me.GetAdhocCalls
+    intent: Get an ad hoc call
+    question: What details are stored for one ad hoc call?
+  - id: me.UpdateAdhocCalls
+    intent: Update an ad hoc call
+    question: Can I update the details of an ad hoc call I joined?
+  - id: me.DeleteAdhocCalls
+    intent: Delete an ad hoc call
+    question: How do I delete an ad hoc call I no longer need?
+  - id: me.adhocCalls.ListRecordings
+    intent: List recordings of an ad hoc call
+    question: Which recordings exist for an ad hoc call?
+  - id: me.adhocCalls.CreateRecordings
+    intent: Record an ad hoc call
+    question: How do I record an ad hoc call?
+  - id: me.adhocCalls.GetRecordings
+    intent: Get one recording of an ad hoc call
+    question: What are the details of a specific recording on an ad hoc call?
+  phrasing_ops: 31
   slug: microsoft-graph-me-adhoccall-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.note API from Microsoft Graph — 11 operation(s) for me.note.
   name: Microsoft Graph Me.note API
+  phrasing_intents:
+  - id: me.ListNotes
+    intent: List notes in the Notes folder
+    question: What notes have I saved in the Notes folder?
+  - id: me.CreateNotes
+    intent: Create a note in the Notes folder
+    question: How do I save a new note in the Notes folder?
+  - id: me.GetNotes
+    intent: Get a note from the Notes folder
+    question: How do I read one note from the Notes folder?
+  - id: me.UpdateNotes
+    intent: Update a note in the Notes folder
+    question: How do I edit the text of an existing note?
+  - id: me.DeleteNotes
+    intent: Delete a note from the Notes folder
+    question: How do I delete a note from the Notes folder?
+  - id: me.notes.ListAttachments
+    intent: List attachments on a note
+    question: Which images are attached to a note?
+  - id: me.notes.CreateAttachments
+    intent: Attach an image to a note
+    question: How do I add an image to a note?
+  - id: me.notes.GetAttachments
+    intent: Get an attachment on a note
+    question: How do I fetch one attachment from a note?
+  phrasing_ops: 19
   slug: microsoft-graph-me-note-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.onPremisesSyncBehavior API from Microsoft Graph — 1 operation(s) for me.onpremisessyncbehavior.
   name: Microsoft Graph Me.on Premises Sync Behavior API
+  phrasing_intents:
+  - id: me.GetOnPremisesSyncBehavior
+    intent: Get my on-premises sync behavior
+    question: How do I check whether my on-premises synced objects are cloud-managed?
+  - id: me.UpdateOnPremisesSyncBehavior
+    intent: Set my on-premises sync behavior
+    question: How do I make my on-premises synced objects cloud-managed?
+  - id: me.DeleteOnPremisesSyncBehavior
+    intent: Reset my on-premises sync behavior
+    question: Can I clear my on-premises sync behavior settings?
+  phrasing_ops: 3
   slug: microsoft-graph-me-onpremisessyncbehavior-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.federatedTokenValidationPolicy API from Microsoft Graph — 1 operation(s) for policies.federatedtokenvalidationpolicy.
   name: Microsoft Graph Policies.federated Token Validation Policy API
+  phrasing_intents:
+  - id: policies.GetFederatedTokenValidationPolicy
+    intent: Get the federated token validation policy
+    question: Which domains does federated token validation check?
+  - id: policies.UpdateFederatedTokenValidationPolicy
+    intent: Update the federated token validation policy
+    question: How do I change which domains federated token validation checks?
+  - id: policies.DeleteFederatedTokenValidationPolicy
+    intent: Delete the federated token validation policy
+    question: How do I remove federated token validation?
+  phrasing_ops: 3
   slug: microsoft-graph-policies-federatedtokenvalidationpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.ownerlessGroupPolicy API from Microsoft Graph — 1 operation(s) for policies.ownerlessgrouppolicy.
   name: Microsoft Graph Policies.ownerless Group Policy API
+  phrasing_intents:
+  - id: policies.GetOwnerlessGroupPolicy
+    intent: Get the ownerless group policy
+    question: Is the ownerless group policy enabled in my tenant?
+  - id: policies.UpdateOwnerlessGroupPolicy
+    intent: Enable or update the ownerless group policy
+    question: How do I stop ownerless groups from being created in my tenant?
+  phrasing_ops: 2
   slug: microsoft-graph-policies-ownerlessgrouppolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.auditCoreRoot API from Microsoft Graph — 7 operation(s) for security.auditcoreroot.
   name: Microsoft Graph Security.audit Core Root API
+  phrasing_intents:
+  - id: security.GetAuditLog
+    intent: Get the audit log entry point
+    question: Where do I start to read the Microsoft 365 audit log?
+  - id: security.UpdateAuditLog
+    intent: Update the audit log entry point
+    question: How do I change the audit log entry point?
+  - id: security.DeleteAuditLog
+    intent: Delete the audit log entry point
+    question: Can I delete the audit log navigation property itself?
+  - id: security.auditLog.ListQueries
+    intent: List audit log queries
+    question: Which audit log queries have I saved?
+  - id: security.auditLog.CreateQueries
+    intent: Create an audit log query
+    question: How do I save a search to find audit log records later?
+  - id: security.auditLog.GetQueries
+    intent: Get an audit log query
+    question: What status is a saved audit log query in?
+  - id: security.auditLog.DeleteQueries
+    intent: Delete an audit log query
+    question: Can I delete a saved audit log query?
+  - id: security.auditLog.queries.ListRecords
+    intent: List records from an audit log query
+    question: What records did a saved audit log query return?
+  phrasing_ops: 11
   slug: microsoft-graph-security-auditcoreroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.collaborationRoot API from Microsoft Graph — 5 operation(s) for security.collaborationroot.
   name: Microsoft Graph Security.collaboration Root API
+  phrasing_intents:
+  - id: security.GetCollaboration
+    intent: Get the security collaboration settings
+    question: What collaboration settings does the security collaboration object expose?
+  - id: security.UpdateCollaboration
+    intent: Update the security collaboration settings
+    question: Can I change the security collaboration settings?
+  - id: security.DeleteCollaboration
+    intent: Delete the security collaboration settings
+    question: How do I remove the security collaboration settings?
+  - id: security.collaboration.ListAnalyzedEmails
+    intent: List analyzed emails from security collaboration
+    question: Which emails have been analyzed by security collaboration?
+  - id: security.collaboration.CreateAnalyzedEmails
+    intent: Add an analyzed email to security collaboration
+    question: How do I add a new analyzed email to security collaboration?
+  - id: security.collaboration.GetAnalyzedEmails
+    intent: Get an analyzed email from security collaboration
+    question: What details are recorded for one analyzed email?
+  - id: security.collaboration.UpdateAnalyzedEmails
+    intent: Update an analyzed email in security collaboration
+    question: Can I change the threat verdict on an analyzed email?
+  - id: security.collaboration.DeleteAnalyzedEmails
+    intent: Delete an analyzed email from security collaboration
+    question: How do I remove an analyzed email from security collaboration?
+  phrasing_ops: 10
   slug: microsoft-graph-security-collaborationroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.rulesRoot API from Microsoft Graph — 4 operation(s) for security.rulesroot.
   name: Microsoft Graph Security.rules Root API
+  phrasing_intents:
+  - id: security.GetRules
+    intent: List all security rules
+    question: What custom detection rules are configured in my tenant?
+  - id: security.UpdateRules
+    intent: Update the security rules container
+    question: Can I change the detection rules in the security rules container?
+  - id: security.DeleteRules
+    intent: Delete the security rules container
+    question: How do I remove the security rules container entirely?
+  - id: security.rules.ListDetectionRules
+    intent: List custom detection rules
+    question: Which custom detection rules are configured for my tenant?
+  - id: security.rules.CreateDetectionRules
+    intent: Create a custom detection rule
+    question: How do I add a new custom detection rule to Defender XDR?
+  - id: security.rules.GetDetectionRules
+    intent: Get a custom detection rule
+    question: What query condition and status does a specific detection rule have?
+  - id: security.rules.UpdateDetectionRules
+    intent: Update a custom detection rule
+    question: Can I change the query condition of an existing detection rule?
+  - id: security.rules.DeleteDetectionRules
+    intent: Delete a custom detection rule
+    question: How do I remove a single custom detection rule?
+  phrasing_ops: 9
   slug: microsoft-graph-security-rulesroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The solutions.migrationsRoot API from Microsoft Graph — 15 operation(s) for solutions.migrationsroot.
   name: Microsoft Graph Solutions.migrations Root API
+  phrasing_intents:
+  - id: solutions.GetMigrations
+    intent: List cross-tenant migration jobs
+    question: Which cross-tenant migration jobs exist in my tenant?
+  - id: solutions.UpdateMigrations
+    intent: Update the migration jobs container
+    question: Can I change the settings on the container that holds migration jobs?
+  - id: solutions.DeleteMigrations
+    intent: Delete the migration jobs container
+    question: Can I delete the container for all cross-tenant migration jobs?
+  - id: solutions.migrations.ListCrossTenantMigrationJobs
+    intent: List cross-tenant migration jobs
+    question: What cross-tenant migration jobs are in progress?
+  - id: solutions.migrations.CreateCrossTenantMigrationJobs
+    intent: Create a cross-tenant migration job
+    question: How do I start a cross-tenant migration job for users?
+  - id: solutions.migrations.GetCrossTenantMigrationJobs
+    intent: Get a cross-tenant migration job
+    question: What status is a specific cross-tenant migration job in?
+  - id: solutions.migrations.UpdateCrossTenantMigrationJobs
+    intent: Set when a cross-tenant migration job completes
+    question: Can I change the date a cross-tenant migration job is allowed to complete?
+  - id: solutions.migrations.DeleteCrossTenantMigrationJobs
+    intent: Delete a cross-tenant migration job
+    question: Can I delete a cross-tenant migration job that is still in progress?
+  phrasing_ops: 25
   slug: microsoft-graph-solutions-migrationsroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The subscriptions.subscription.Functions API from Microsoft Graph — 1 operation(s) for subscriptions.subscription.functions.
   name: Microsoft Graph Subscriptions.subscription.Functions API
+  phrasing_intents:
+  - id: subscriptions.getVapidPublicKey
+    intent: Get the VAPID public key for push notifications
+    question: Where do I get the VAPID public key for validating push notifications?
+  phrasing_ops: 1
   slug: microsoft-graph-subscriptions-subscription-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.adhocCall API from Microsoft Graph — 16 operation(s) for users.adhoccall.
   name: Microsoft Graph Users.adhoc Call API
+  phrasing_intents:
+  - id: users.ListAdhocCalls
+    intent: List ad hoc calls for a user
+    question: Which ad hoc calls has a user had?
+  - id: users.CreateAdhocCalls
+    intent: Start an ad hoc call
+    question: How do I start an ad hoc call for a user?
+  - id: users.GetAdhocCalls
+    intent: Get an ad hoc call
+    question: What are the details of one ad hoc call?
+  - id: users.UpdateAdhocCalls
+    intent: Update an ad hoc call
+    question: Can I edit the settings of an ad hoc call I already started?
+  - id: users.DeleteAdhocCalls
+    intent: Delete an ad hoc call
+    question: How do I delete an ad hoc call?
+  - id: users.adhocCalls.ListRecordings
+    intent: List recordings of an ad hoc call
+    question: What recordings exist for an ad hoc call?
+  - id: users.adhocCalls.CreateRecordings
+    intent: Record an ad hoc call
+    question: How do I record an ad hoc call?
+  - id: users.adhocCalls.GetRecordings
+    intent: Get a recording of an ad hoc call
+    question: What are the details of one recording of an ad hoc call?
+  phrasing_ops: 31
   slug: microsoft-graph-users-adhoccall-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.note API from Microsoft Graph — 11 operation(s) for users.note.
   name: Microsoft Graph Users.note API
+  phrasing_intents:
+  - id: users.ListNotes
+    intent: List a user's notes
+    question: What notes are in a user's Notes folder?
+  - id: users.CreateNotes
+    intent: Create a note in a user's Notes folder
+    question: How do I add a new note to a user's Notes folder?
+  - id: users.GetNotes
+    intent: Get a note from a user's Notes folder
+    question: How do I read one note from a user's Notes folder?
+  - id: users.UpdateNotes
+    intent: Update a note in a user's Notes folder
+    question: How do I change the subject of a note in a user's Notes folder?
+  - id: users.DeleteNotes
+    intent: Delete a note from a user's Notes folder
+    question: How do I delete a note from a user's Notes folder?
+  - id: users.notes.ListAttachments
+    intent: List attachments on a note
+    question: Which attachments are on a note in a user's Notes folder?
+  - id: users.notes.CreateAttachments
+    intent: Attach a file to a note
+    question: How do I attach a file to a note in a user's Notes folder?
+  - id: users.notes.GetAttachments
+    intent: Get an attachment on a note
+    question: How do I download one attachment from a note?
+  phrasing_ops: 19
   slug: microsoft-graph-users-note-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.onPremisesSyncBehavior API from Microsoft Graph — 1 operation(s) for users.onpremisessyncbehavior.
   name: Microsoft Graph Users.on Premises Sync Behavior API
+  phrasing_intents:
+  - id: users.GetOnPremisesSyncBehavior
+    intent: Get a user's on-premises sync behavior
+    question: How do I see the on-premises sync behavior of a hybrid user?
+  - id: users.UpdateOnPremisesSyncBehavior
+    intent: Set a user's on-premises sync behavior
+    question: How do I mark a hybrid user as cloud-managed?
+  - id: users.DeleteOnPremisesSyncBehavior
+    intent: Clear a user's on-premises sync behavior
+    question: How do I remove the on-premises sync behavior from a user?
+  phrasing_ops: 3
   slug: microsoft-graph-users-onpremisessyncbehavior-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing the collection of agreement acceptance entities
   name: Microsoft Graph Agreement Acceptances API
+  phrasing_intents:
+  - id: listAgreementAcceptances
+    intent: List all terms-of-use acceptances
+    question: Which users accepted our organization's terms of use?
+  - id: createAgreementAcceptance
+    intent: Record a user's acceptance of a terms-of-use agreement
+    question: How do I record that a user accepted our terms of use?
+  - id: getAgreementAcceptance
+    intent: Get one agreement acceptance
+    question: What state is a specific agreement acceptance in?
+  - id: updateAgreementAcceptance
+    intent: Update an agreement acceptance
+    question: Can I change the state of an existing agreement acceptance?
+  - id: deleteAgreementAcceptance
+    intent: Delete an agreement acceptance
+    question: Can I remove a user's terms-of-use acceptance record?
+  - id: countAgreementAcceptances
+    intent: Count all agreement acceptances
+    question: How many users have accepted our terms of use?
+  - id: listAgreementAcceptances
+    intent: List acceptances for one agreement
+    question: Which users accepted a particular agreement?
+  - id: createAgreementAcceptance
+    intent: Record a user's acceptance of an agreement
+    question: How do I record that a user accepted a specific agreement?
+  phrasing_ops: 12
   slug: microsoft-graph-agreement-acceptances-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing localized versions of agreement files
   name: Microsoft Graph Agreement File Localizations API
+  phrasing_intents:
+  - id: listAgreementFileLocalizations
+    intent: List localized versions of an agreement file
+    question: What localized versions exist for a terms of use agreement?
+  - id: createAgreementFileLocalization
+    intent: Add a localized version of an agreement file
+    question: How do I add a translated version of a terms of use agreement?
+  - id: getAgreementFileLocalization
+    intent: Get one localized agreement file version
+    question: What does a specific language version of an agreement file contain?
+  - id: updateAgreementFileLocalization
+    intent: Update a localized agreement file version
+    question: Can I change the text of an existing language version of an agreement?
+  - id: deleteAgreementFileLocalization
+    intent: Delete a localized agreement file version
+    question: How do I remove a language version from an agreement?
+  - id: listAgreementFiles
+    intent: List the PDFs linked to an agreement
+    question: Which PDFs are attached to a terms of use agreement?
+  - id: createAgreementFileItem
+    intent: Add a PDF to an agreement
+    question: How do I attach a new PDF to an agreement?
+  phrasing_ops: 7
   slug: microsoft-graph-agreement-file-localizations-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing versions of agreement file localizations
   name: Microsoft Graph Agreement File Versions API
+  phrasing_intents:
+  - id: listAgreementFileLocalizationVersions
+    intent: List versions of a localized agreement file
+    question: What versions exist for a localized terms-of-use file?
+  - id: createAgreementFileLocalizationVersion
+    intent: Add a version to a localized agreement file
+    question: How do I upload a new version of a localized terms-of-use file?
+  - id: getAgreementFileLocalizationVersion
+    intent: Get a version of a localized agreement file
+    question: What does one version of a localized agreement file contain?
+  - id: updateAgreementFileLocalizationVersion
+    intent: Update a version of a localized agreement file
+    question: Can I change the properties of an existing localized agreement file version?
+  - id: deleteAgreementFileLocalizationVersion
+    intent: Delete a version of a localized agreement file
+    question: How do I remove an old version of a localized agreement file?
+  phrasing_ops: 5
   slug: microsoft-graph-agreement-file-versions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing agreement file content and properties
   name: Microsoft Graph Agreement Files API
+  phrasing_intents:
+  - id: getAgreementFile
+    intent: Get an agreement's default file
+    question: How do I download the default PDF of an agreement?
+  - id: updateAgreementFile
+    intent: Update an agreement's default file
+    question: How do I replace the default file on an agreement?
+  - id: deleteAgreementFile
+    intent: Remove an agreement's default file
+    question: How do I remove the default file from an agreement?
+  phrasing_ops: 3
   slug: microsoft-graph-agreement-files-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing agreement entities including creating, reading, updating, and deleting agreements
   name: Microsoft Graph Agreements API
+  phrasing_intents:
+  - id: listAgreements
+    intent: List terms of use agreements
+    question: Which terms of use agreements exist in our Entra tenant?
+  - id: createAgreement
+    intent: Create a terms of use agreement
+    question: How do I add a new terms of use agreement with a PDF?
+  - id: getAgreement
+    intent: Get a terms of use agreement
+    question: What are the terms of a specific agreement?
+  - id: updateAgreement
+    intent: Update a terms of use agreement
+    question: Can I change the display name of an existing agreement?
+  - id: deleteAgreement
+    intent: Delete a terms of use agreement
+    question: How do I remove a terms of use agreement?
+  - id: countAgreements
+    intent: Count terms of use agreements
+    question: How many agreements are in our tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-agreements-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing the current user's agreement acceptances
   name: Microsoft Graph Current User Acceptances API
+  phrasing_intents:
+  - id: listCurrentUserAgreementAcceptances
+    intent: List the signed-in user's agreement acceptances
+    question: Which terms of use has the signed-in user already accepted?
+  - id: getCurrentUserAgreementAcceptance
+    intent: Get one agreement acceptance
+    question: What does a specific agreement acceptance record show?
+  - id: countCurrentUserAgreementAcceptances
+    intent: Count the signed-in user's agreement acceptances
+    question: How many agreements has the signed-in user accepted?
+  phrasing_ops: 3
   slug: microsoft-graph-current-user-acceptances-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing agreement acceptances through identity governance
   name: Microsoft Graph Identity Governance Acceptances API
+  phrasing_intents:
+  - id: listIdentityGovernanceAgreementAcceptances
+    intent: List terms of use acceptances
+    question: Which users have accepted our terms of use?
+  - id: createIdentityGovernanceAgreementAcceptance
+    intent: Record a user's terms of use acceptance
+    question: How do I record that a user accepted our terms of use?
+  - id: getIdentityGovernanceAgreementAcceptance
+    intent: Get a terms of use acceptance
+    question: What state is one user's terms of use acceptance in?
+  - id: updateIdentityGovernanceAgreementAcceptance
+    intent: Update a terms of use acceptance
+    question: Can I change the state of an existing terms of use acceptance?
+  - id: deleteIdentityGovernanceAgreementAcceptance
+    intent: Delete a terms of use acceptance
+    question: How do I remove a user's terms of use acceptance?
+  - id: countIdentityGovernanceAgreementAcceptances
+    intent: Count terms of use acceptances
+    question: How many users have accepted our terms of use?
+  phrasing_ops: 6
   slug: microsoft-graph-identity-governance-acceptances-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for managing agreement acceptances for specific users
   name: Microsoft Graph User Acceptances API
+  phrasing_intents:
+  - id: listUserAgreementAcceptances
+    intent: List a user's agreement acceptances
+    question: Which terms of use has a user accepted?
+  - id: getUserAgreementAcceptance
+    intent: Get one agreement acceptance
+    question: Did a user accept a specific agreement?
+  - id: countUserAgreementAcceptances
+    intent: Count a user's agreement acceptances
+    question: How many agreements has a user accepted?
+  phrasing_ops: 3
   slug: microsoft-graph-user-acceptances-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   conformant_ops: 0
   description: The Admin.admin API from Microsoft Graph, for admin.admin.
   name: Microsoft Graph Admin.admin API
+  phrasing_intents:
+  - id: admin.admin.GetAdmin
+    intent: Get the tenant admin configuration
+    question: What configuration management settings does my tenant admin have?
+  - id: admin.admin.UpdateAdmin
+    intent: Update the tenant admin configuration
+    question: How do I change the admin settings for Microsoft 365 apps or Teams?
+  phrasing_ops: 2
   slug: microsoft-graph-admin-admin-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The admin.adminMicrosoft365Apps API from Microsoft Graph, for admin.adminmicrosoft365apps.
   name: Microsoft Graph Admin.admin Microsoft365 Apps API
+  phrasing_intents:
+  - id: admin.GetMicrosoft365Apps
+    intent: Get the Microsoft 365 apps admin container
+    question: What Microsoft 365 apps admin settings container exists for my tenant?
+  - id: admin.UpdateMicrosoft365Apps
+    intent: Update the Microsoft 365 apps admin container
+    question: Can I change the tenant-level settings for Microsoft 365 apps?
+  - id: admin.DeleteMicrosoft365Apps
+    intent: Delete the Microsoft 365 apps admin container
+    question: How do I remove the Microsoft 365 apps admin container from my tenant?
+  - id: admin.microsoft365Apps.GetInstallationOptions
+    intent: Get Microsoft 365 app installation options
+    question: Which Microsoft 365 apps are installed on Macs and Windows in my tenant?
+  - id: admin.microsoft365Apps.UpdateInstallationOptions
+    intent: Update Microsoft 365 app installation options
+    question: Can I change the update channel for Microsoft 365 apps?
+  - id: admin.microsoft365Apps.DeleteInstallationOptions
+    intent: Delete Microsoft 365 app installation options
+    question: How do I reset the Microsoft 365 app installation options to defaults?
+  phrasing_ops: 6
   slug: microsoft-graph-admin-adminmicrosoft365apps-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The admin.adminReportSettings API from Microsoft Graph, for admin.adminreportsettings.
   name: Microsoft Graph Admin.admin Report Settings API
+  phrasing_intents:
+  - id: admin.GetReportSettings
+    intent: Get tenant report settings
+    question: What tenant-level settings control Microsoft 365 reports?
+  - id: admin.UpdateReportSettings
+    intent: Update tenant report settings
+    question: How do I turn off concealing user names in Microsoft 365 reports?
+  - id: admin.DeleteReportSettings
+    intent: Reset tenant report settings
+    question: How do I reset the tenant report settings for Microsoft 365 reports?
+  phrasing_ops: 3
   slug: microsoft-graph-admin-adminreportsettings-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Admin.edge API from Microsoft Graph, for admin.edge.
   name: Microsoft Graph Admin.edge API
+  phrasing_intents:
+  - id: admin.GetEdge
+    intent: Get the Edge admin container
+    question: What Edge admin settings are configured for the tenant?
+  - id: admin.UpdateEdge
+    intent: Update the Edge admin container
+    question: Can I change the Internet Explorer mode settings in the Edge admin container?
+  - id: admin.DeleteEdge
+    intent: Delete the Edge admin container
+    question: How do I remove the Edge navigation property from the admin namespace?
+  - id: admin.edge.GetInternetExplorerMode
+    intent: Get the Internet Explorer mode container
+    question: What IE mode settings are configured for Edge?
+  - id: admin.edge.UpdateInternetExplorerMode
+    intent: Update the Internet Explorer mode container
+    question: Can I change the site lists in the IE mode container?
+  - id: admin.edge.DeleteInternetExplorerMode
+    intent: Delete the Internet Explorer mode container
+    question: How do I remove the Internet Explorer mode navigation property from admin?
+  - id: admin.edge.internetExplorerMode.ListSiteLists
+    intent: List IE mode site lists
+    question: Which site lists are configured for Internet Explorer mode?
+  - id: admin.edge.internetExplorerMode.CreateSiteLists
+    intent: Create an IE mode site list
+    question: How do I create a site list to support Internet Explorer mode?
+  phrasing_ops: 25
   slug: microsoft-graph-admin-edge-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The admin.peopleAdminSettings API from Microsoft Graph, for admin.peopleadminsettings.
   name: Microsoft Graph Admin.people Admin Settings API
+  phrasing_intents:
+  - id: admin.GetPeople
+    intent: Get people admin settings
+    question: What privacy settings are configured for people insights in my organization?
+  - id: admin.people.GetItemInsights
+    intent: Get item insights settings
+    question: Which item insights are disabled for my organization?
+  - id: admin.people.UpdateItemInsights
+    intent: Set item insights privacy
+    question: How do I disable item insights for a group?
+  - id: admin.people.DeleteItemInsights
+    intent: Reset item insights settings
+    question: Can I clear the item insights settings back to defaults?
+  - id: admin.people.ListProfileCardProperties
+    intent: List profile card properties
+    question: Which directory properties appear on user profile cards?
+  - id: admin.people.CreateProfileCardProperties
+    intent: Add a property to the profile card
+    question: How do I add a custom directory property to the profile card?
+  - id: admin.people.GetProfileCardProperties
+    intent: Get a profile card property
+    question: Is a particular directory property visible on the profile card?
+  - id: admin.people.UpdateProfileCardProperties
+    intent: Hide or rename a profile card property
+    question: Can I hide a directory property from the profile card?
+  phrasing_ops: 27
   slug: microsoft-graph-admin-peopleadminsettings-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The admin.serviceAnnouncement API from Microsoft Graph, for admin.serviceannouncement.
   name: Microsoft Graph Admin.service Announcement API
+  phrasing_intents:
+  - id: admin.GetServiceAnnouncement
+    intent: Get the service announcement container
+    question: What service health and issue information does the service announcement container hold?
+  - id: admin.UpdateServiceAnnouncement
+    intent: Update service announcements
+    question: How do I edit the service health and issues overview in a tenant?
+  - id: admin.DeleteServiceAnnouncement
+    intent: Delete the service announcement container
+    question: Can I delete the service announcement container?
+  - id: admin.serviceAnnouncement.ListHealthOverviews
+    intent: List service health overviews
+    question: What is the health status of each service I subscribe to?
+  - id: admin.serviceAnnouncement.CreateHealthOverviews
+    intent: Add a service health overview
+    question: How do I record the health status of a new service?
+  - id: admin.serviceAnnouncement.GetHealthOverviews
+    intent: Get a service health overview
+    question: What is the health status of one specific service?
+  - id: admin.serviceAnnouncement.UpdateHealthOverviews
+    intent: Update a service health overview
+    question: Can I change the status of an existing service health overview?
+  - id: admin.serviceAnnouncement.DeleteHealthOverviews
+    intent: Delete a service health overview
+    question: Can I remove a service health overview?
+  phrasing_ops: 47
   slug: microsoft-graph-admin-serviceannouncement-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Admin.sharepoint API from Microsoft Graph, for admin.sharepoint.
   name: Microsoft Graph Admin.sharepoint API
+  phrasing_intents:
+  - id: admin.GetSharepoint
+    intent: Get the SharePoint admin settings
+    question: What SharePoint and OneDrive settings are configured at the tenant level?
+  - id: admin.UpdateSharepoint
+    intent: Update the SharePoint admin navigation property
+    question: How do I change the SharePoint navigation property on the admin?
+  - id: admin.DeleteSharepoint
+    intent: Delete the SharePoint admin navigation property
+    question: How do I remove the SharePoint navigation property from the admin?
+  - id: admin.sharepoint.GetSettings
+    intent: Get SharePoint and OneDrive tenant settings
+    question: What tenant-level SharePoint and OneDrive settings are in place?
+  - id: admin.sharepoint.UpdateSettings
+    intent: Update SharePoint and OneDrive tenant settings
+    question: How do I change which domains can sync files on SharePoint?
+  - id: admin.sharepoint.DeleteSettings
+    intent: Reset SharePoint admin settings
+    question: Can I restore SharePoint admin settings after resetting them?
+  phrasing_ops: 6
   slug: microsoft-graph-admin-sharepoint-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The agreementAcceptances.agreementAcceptance API from Microsoft Graph, for agreementacceptances.agreementacceptance.
   name: Microsoft Graph Agreement Acceptances.agreement Acceptance API
+  phrasing_intents:
+  - id: agreementAcceptances.agreementAcceptance.ListAgreementAcceptance
+    intent: List agreement acceptances
+    question: Which users have accepted a given Terms of Use agreement?
+  - id: agreementAcceptances.agreementAcceptance.CreateAgreementAcceptance
+    intent: Record a user's agreement acceptance
+    question: How do I record that a user accepted a Terms of Use document?
+  - id: agreementAcceptances.agreementAcceptance.GetAgreementAcceptance
+    intent: Get one agreement acceptance
+    question: What state is a specific agreement acceptance in?
+  - id: agreementAcceptances.agreementAcceptance.UpdateAgreementAcceptance
+    intent: Update an agreement acceptance
+    question: Can I change the state of an agreement acceptance from accepted to declined?
+  - id: agreementAcceptances.agreementAcceptance.DeleteAgreementAcceptance
+    intent: Delete an agreement acceptance
+    question: Can I remove a user's agreement acceptance record?
+  phrasing_ops: 5
   slug: microsoft-graph-agreementacceptances-agreementacceptance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Agreements agreement API from Microsoft Graph, for agreements agreement.
   name: Microsoft Graph Agreements agreement API
+  phrasing_intents:
+  - id: agreements.agreement.ListAgreement
+    intent: List terms of use agreements
+    question: Which terms of use agreements are configured in Intune?
+  - id: agreements.agreement.CreateAgreement
+    intent: Create a terms of use agreement
+    question: How do I add a new terms of use agreement for my users?
+  - id: agreements.agreement.GetAgreement
+    intent: Get a terms of use agreement
+    question: What are the terms of a specific agreement?
+  - id: agreements.agreement.UpdateAgreement
+    intent: Update a terms of use agreement
+    question: Can I change the display name of an existing agreement?
+  - id: agreements.agreement.DeleteAgreement
+    intent: Delete a terms of use agreement
+    question: How do I remove a terms of use agreement?
+  phrasing_ops: 5
   slug: microsoft-graph-agreements-agreement-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The agreements.agreementAcceptance API from Microsoft Graph, for agreements.agreementacceptance.
   name: Microsoft Graph Agreements.agreement Acceptance API
+  phrasing_intents:
+  - id: agreements.ListAcceptances
+    intent: List acceptances of an agreement
+    question: Which users have accepted a given Terms of Use agreement?
+  - id: agreements.CreateAcceptances
+    intent: Record a user's acceptance of an agreement
+    question: How do I record that a user accepted a Terms of Use agreement?
+  - id: agreements.GetAcceptances
+    intent: Get one acceptance of an agreement
+    question: What state is a specific user's agreement acceptance in?
+  - id: agreements.UpdateAcceptances
+    intent: Update an agreement acceptance
+    question: Can I change the state of an agreement acceptance from accepted to declined?
+  - id: agreements.DeleteAcceptances
+    intent: Delete an agreement acceptance
+    question: How do I remove a user's acceptance of an agreement?
+  - id: agreements.acceptances.GetCount-9ff2
+    intent: Count acceptances of an agreement
+    question: How many users have accepted an agreement?
+  phrasing_ops: 6
   slug: microsoft-graph-agreements-agreementacceptance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The agreements.agreementFile API from Microsoft Graph, for agreements.agreementfile.
   name: Microsoft Graph Agreements.agreement File API
+  phrasing_intents:
+  - id: agreements.GetFile
+    intent: Get an agreement's file
+    question: How do I download the terms of use file for an agreement?
+  - id: agreements.UpdateFile
+    intent: Update an agreement's file
+    question: How do I change the default terms of use file on an agreement?
+  - id: agreements.DeleteFile
+    intent: Delete an agreement's file
+    question: How do I remove the terms of use file from an agreement?
+  - id: agreements.file.ListLocalizations
+    intent: List an agreement's localizations
+    question: What localized versions of the terms of use exist for an agreement?
+  - id: agreements.file.CreateLocalizations
+    intent: Add a localization to an agreement
+    question: How do I add a new language version of the terms of use to an agreement?
+  - id: agreements.file.GetLocalizations
+    intent: Get an agreement localization
+    question: How do I read one language version of an agreement's terms of use?
+  - id: agreements.file.UpdateLocalizations
+    intent: Update an agreement localization
+    question: How do I edit an existing language version of an agreement's terms of use?
+  - id: agreements.file.DeleteLocalizations
+    intent: Delete an agreement localization
+    question: How do I remove a language version of the terms of use from an agreement?
+  phrasing_ops: 15
   slug: microsoft-graph-agreements-agreementfile-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The agreements.agreementFileLocalization API from Microsoft Graph, for agreements.agreementfilelocalization.
   name: Microsoft Graph Agreements.agreement File Localization API
+  phrasing_intents:
+  - id: agreements.ListFiles
+    intent: List the PDF files attached to an agreement
+    question: Which PDFs are attached to a given agreement?
+  - id: agreements.CreateFiles
+    intent: Attach a new PDF file to an agreement
+    question: How do I add a new localized PDF to an agreement?
+  - id: agreements.GetFiles
+    intent: Get one file attached to an agreement
+    question: What does a specific file on an agreement contain?
+  - id: agreements.UpdateFiles
+    intent: Update a file on an agreement
+    question: Can I change the localized text of a file on an agreement?
+  - id: agreements.DeleteFiles
+    intent: Remove a file from an agreement
+    question: How do I detach a PDF file from an agreement?
+  - id: agreements.files.ListVersions
+    intent: List the versions of an agreement file
+    question: What versions exist for a file on an agreement?
+  - id: agreements.files.CreateVersions
+    intent: Add a version to an agreement file
+    question: How do I add a new version of a file on an agreement?
+  - id: agreements.files.GetVersions
+    intent: Get one version of an agreement file
+    question: What does a specific version of an agreement file contain?
+  phrasing_ops: 12
   slug: microsoft-graph-agreements-agreementfilelocalization-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The appCatalogs.appCatalogs API from Microsoft Graph, for appcatalogs.appcatalogs.
   name: Microsoft Graph App Catalogs.app Catalogs API
+  phrasing_intents:
+  - id: appCatalogs.appCatalogs.GetAppCatalogs
+    intent: Get the app catalog
+    question: What apps are available in the tenant app catalog?
+  - id: appCatalogs.appCatalogs.UpdateAppCatalogs
+    intent: Update the app catalog
+    question: How do I change the tenant app catalog?
+  phrasing_ops: 2
   slug: microsoft-graph-appcatalogs-appcatalogs-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The appCatalogs.teamsApp API from Microsoft Graph, for appcatalogs.teamsapp.
   name: Microsoft Graph App Catalogs.teams App API
+  phrasing_intents:
+  - id: appCatalogs.ListTeamsApps
+    intent: List apps in the Teams app catalog
+    question: Which apps are available in our organization's Teams app catalog?
+  - id: appCatalogs.CreateTeamsApps
+    intent: Publish an app to our Teams app catalog
+    question: How do I publish our own Teams app to our organization's app catalog?
+  - id: appCatalogs.GetTeamsApps
+    intent: Get an app in the Teams app catalog
+    question: What are the details of one app in our Teams app catalog?
+  - id: appCatalogs.UpdateTeamsApps
+    intent: Rename an app in our Teams app catalog
+    question: Can I rename an app already in our Teams app catalog?
+  - id: appCatalogs.DeleteTeamsApps
+    intent: Remove an app from our Teams app catalog
+    question: How do I remove an app we published from our app catalog?
+  - id: appCatalogs.teamsApps.ListAppDefinitions
+    intent: List versions of an app in the catalog
+    question: What versions of an app are in our Teams app catalog?
+  - id: appCatalogs.teamsApps.CreateAppDefinitions
+    intent: Add a version to an app in the catalog
+    question: How do I add a new version to an app already in our Teams app catalog?
+  - id: appCatalogs.teamsApps.GetAppDefinitions
+    intent: Get one version of an app in the catalog
+    question: What does a specific version of an app in our catalog look like?
+  phrasing_ops: 15
   slug: microsoft-graph-appcatalogs-teamsapp-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The applications.application.Actions API from Microsoft Graph, for applications.application.actions.
   name: Microsoft Graph Applications.application.Actions API
+  phrasing_intents:
+  - id: applications.application.addKey
+    intent: Add a key credential to an app
+    question: How do I add a new certificate key to an application?
+  - id: applications.application.addPassword
+    intent: Add a password to an app
+    question: How do I add a strong password to an application?
+  - id: applications.application.checkMemberGroups
+    intent: Check which groups an app is a member of
+    question: Is an application a member of any of these groups?
+  - id: applications.application.checkMemberObjects
+    intent: Check which directory objects an app is a member of
+    question: How can I tell which groups and directory objects an app owns?
+  - id: applications.application.getMemberGroups
+    intent: List groups an app is a member of
+    question: Which groups is an application a member of?
+  - id: applications.application.getMemberObjects
+    intent: List groups, units and roles an app is a member of
+    question: Which administrative units and directory roles is an application a member of?
+  - id: applications.application.removeKey
+    intent: Remove a key credential from an app
+    question: How do I remove an expired key from an application?
+  - id: applications.application.removePassword
+    intent: Remove a password from an app
+    question: How do I remove a secret from an application?
+  phrasing_ops: 14
   slug: microsoft-graph-applications-application-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   conformant_ops: 0
   description: The Applications application API from Microsoft Graph, for applications application.
   name: Microsoft Graph Applications application API
+  phrasing_intents:
+  - id: applications.application.ListApplication
+    intent: List applications in the organization
+    question: Which applications are registered in my Entra tenant?
+  - id: applications.application.CreateApplication
+    intent: Register a new application
+    question: How do I register a new application in Entra ID?
+  - id: applications.application.GetApplication
+    intent: Get an application by ID
+    question: What are the settings of a specific application?
+  - id: applications.application.UpdateApplication
+    intent: Update an application's settings
+    question: How do I change the redirect URIs of an existing application?
+  - id: applications.application.DeleteApplication
+    intent: Delete an application
+    question: How do I delete an application I no longer use?
+  - id: applications.application.GetLogo
+    intent: Get an application's logo
+    question: What logo is set on my application?
+  - id: applications.application.UpdateLogo
+    intent: Upload a logo for an application
+    question: How do I upload a new logo for my application?
+  - id: applications.application.DeleteLogo
+    intent: Remove an application's logo
+    question: How do I clear the logo from an application?
+  phrasing_ops: 15
   slug: microsoft-graph-applications-application-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The applications.application.Functions API from Microsoft Graph, for applications.application.functions.
   name: Microsoft Graph Applications.application.Functions API
+  phrasing_intents:
+  - id: applications.delta
+    intent: Track changes to applications
+    question: How do I get only the applications that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-applications-application-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The applications.appManagementPolicy API from Microsoft Graph, for applications.appmanagementpolicy.
   name: Microsoft Graph Applications.app Management Policy API
+  phrasing_intents:
+  - id: applications.ListAppManagementPolicies
+    intent: List the app management policies assigned to an app
+    question: Which app management policies are assigned to a given application?
+  - id: applications.appManagementPolicies.DeleteRefAppManagementPolicy
+    intent: Unassign an app management policy from an app
+    question: How do I remove a custom app management policy from an application?
+  - id: applications.appManagementPolicies.GetCount-3aad
+    intent: Count app management policies on an app
+    question: How many app management policies are assigned to an application?
+  - id: applications.ListRefAppManagementPolicies
+    intent: List the policy references on an app
+    question: Which policy references does an application have?
+  - id: applications.CreateRefAppManagementPolicies
+    intent: Assign an app management policy to an app
+    question: How do I apply a custom app management policy to an application?
+  - id: applications.DeleteRefAppManagementPolicies
+    intent: Remove an application policy from an app
+    question: How do I reset an application so it inherits the tenant app management policy?
+  phrasing_ops: 6
   slug: microsoft-graph-applications-appmanagementpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The applications.directoryObject API from Microsoft Graph, for applications.directoryobject.
   name: Microsoft Graph Applications.directory Object API
+  phrasing_intents:
+  - id: applications.GetCreatedOnBehalfOf
+    intent: Get who created an app on behalf of
+    question: Who was the admin that created an application on behalf of someone else?
+  - id: applications.ListOwners
+    intent: List owners of an application
+    question: Who owns an application in my tenant?
+  - id: applications.owners.DeleteRefDirectoryObject
+    intent: Remove an owner from an application
+    question: How do I remove a user from being an owner of an application?
+  - id: applications.GetOwners.AsAppRoleAssignment
+    intent: Get an owner as an app role assignment
+    question: Can I see an owner of an app as an app role assignment?
+  - id: applications.GetOwners.AsEndpoint
+    intent: Get an owner as an endpoint
+    question: Can I see an owner of an app as an endpoint?
+  - id: applications.GetOwners.AsServicePrincipal
+    intent: Get an owner as a service principal
+    question: Can I see an owner of an app as a service principal?
+  - id: applications.GetOwners.AsUser
+    intent: Get an owner as a user
+    question: Can I see an owner of an app as a user?
+  - id: applications.owners.GetCount-2b88
+    intent: Count owners of an application
+    question: How many owners does an application have?
+  phrasing_ops: 19
   slug: microsoft-graph-applications-directoryobject-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The applications.extensionProperty API from Microsoft Graph, for applications.extensionproperty.
   name: Microsoft Graph Applications.extension Property API
+  phrasing_intents:
+  - id: applications.ListExtensionProperties
+    intent: List an app's directory extension properties
+    question: Which directory extension properties are defined on my app?
+  - id: applications.CreateExtensionProperties
+    intent: Create a directory extension property on an app
+    question: How do I add a custom directory extension property to an application?
+  - id: applications.GetExtensionProperties
+    intent: Get one directory extension property
+    question: What data type and target objects does a specific extension property have?
+  - id: applications.UpdateExtensionProperties
+    intent: Update a directory extension property
+    question: How do I change the data type of an existing extension property?
+  - id: applications.DeleteExtensionProperties
+    intent: Delete a directory extension property
+    question: Can I delete a directory extension property that was synced from on-premises AD?
+  - id: applications.extensionProperties.GetCount-3535
+    intent: Count an app's directory extension properties
+    question: How many directory extension properties does my application have?
+  phrasing_ops: 6
   slug: microsoft-graph-applications-extensionproperty-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The applications.federatedIdentityCredential API from Microsoft Graph, for applications.federatedidentitycredential.
   name: Microsoft Graph Applications.federated Identity Credential API
+  phrasing_intents:
+  - id: applications.ListFederatedIdentityCredentials
+    intent: List an app's federated identity credentials
+    question: Which external identity credentials are configured on my Entra app registration?
+  - id: applications.CreateFederatedIdentityCredentials
+    intent: Add a federated identity credential to an app
+    question: How do I let my cloud workload's tokens authenticate with Microsoft identity platform?
+  - id: applications.GetFederatedIdentityCredentials
+    intent: Get one federated identity credential
+    question: What issuer and audience does a specific federated identity credential use?
+  - id: applications.UpdateFederatedIdentityCredentials
+    intent: Update a federated identity credential
+    question: Can I change the issuer on an existing federated identity credential?
+  - id: applications.DeleteFederatedIdentityCredentials
+    intent: Remove a federated identity credential
+    question: How do I remove an external identity credential from my app registration?
+  - id: applications.federatedIdentityCredentials.GetByName
+    intent: Look up an app's federated credential by name
+    question: How do I read a single federated identity credential from my app registration using its name?
+  - id: applications.federatedIdentityCredentials.UpdateByName
+    intent: Update a federated identity credential by name
+    question: Can I change the description on a federated identity credential using its name?
+  - id: applications.federatedIdentityCredentials.DeleteByName
+    intent: Delete an app's federated credential by name
+    question: How do I remove a federated identity credential from my app when I only know its name?
+  phrasing_ops: 9
   slug: microsoft-graph-applications-federatedidentitycredential-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The applications.homeRealmDiscoveryPolicy API from Microsoft Graph, for applications.homerealmdiscoverypolicy.
   name: Microsoft Graph Applications.home Realm Discovery Policy API
+  phrasing_intents:
+  - id: applications.ListHomeRealmDiscoveryPolicies
+    intent: List an app's home realm discovery policies
+    question: Which home realm discovery policies are attached to an application?
+  - id: applications.GetHomeRealmDiscoveryPolicies
+    intent: Get one home realm discovery policy
+    question: How do I read a single home realm discovery policy on an app?
+  - id: applications.homeRealmDiscoveryPolicies.GetCount-1662
+    intent: Count an app's home realm discovery policies
+    question: How many home realm discovery policies does an application have?
+  phrasing_ops: 3
   slug: microsoft-graph-applications-homerealmdiscoverypolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Applications synchronization API from Microsoft Graph, for applications synchronization.
   name: Microsoft Graph Applications synchronization API
+  phrasing_intents:
+  - id: applications.GetSynchronization
+    intent: Get an application's synchronization settings
+    question: What synchronization settings are configured for an application?
+  - id: applications.SetSynchronization
+    intent: Update an application's synchronization settings
+    question: How do I change the provisioning settings of an application?
+  - id: applications.DeleteSynchronization
+    intent: Remove an application's synchronization settings
+    question: How do I remove provisioning from an application?
+  - id: applications.synchronization.ListJobs
+    intent: List an application's sync jobs
+    question: Which provisioning jobs exist for an application?
+  - id: applications.synchronization.CreateJobs
+    intent: Create a sync job on an application
+    question: How do I create a new provisioning job for an application?
+  - id: applications.synchronization.GetJobs
+    intent: Get an application sync job
+    question: What is the status of one provisioning job?
+  - id: applications.synchronization.UpdateJobs
+    intent: Update an application sync job
+    question: How do I change the schedule of a provisioning job?
+  - id: applications.synchronization.DeleteJobs
+    intent: Delete an application sync job
+    question: How do I delete a provisioning job?
+  phrasing_ops: 56
   slug: microsoft-graph-applications-synchronization-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The applications.tokenIssuancePolicy API from Microsoft Graph, for applications.tokenissuancepolicy.
   name: Microsoft Graph Applications.token Issuance Policy API
+  phrasing_intents:
+  - id: applications.ListTokenIssuancePolicies
+    intent: List token issuance policies assigned to an app
+    question: Which token issuance policies are assigned to my application?
+  - id: applications.tokenIssuancePolicies.DeleteRefTokenIssuancePolicy
+    intent: Unassign a token issuance policy from an app
+    question: How do I remove a token issuance policy from an application?
+  - id: applications.tokenIssuancePolicies.GetCount-4be5
+    intent: Count token issuance policies on an app
+    question: How many token issuance policies are assigned to my application?
+  - id: applications.ListRefTokenIssuancePolicies
+    intent: List token issuance policy references on an app
+    question: What token issuance policy references does my application have?
+  - id: applications.CreateRefTokenIssuancePolicies
+    intent: Assign a token issuance policy to an app
+    question: How do I assign a token issuance policy to an application?
+  - id: applications.DeleteRefTokenIssuancePolicies
+    intent: Unassign a token issuance policy from an app
+    question: How do I stop a custom token issuance policy from applying to an application?
+  phrasing_ops: 6
   slug: microsoft-graph-applications-tokenissuancepolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The applications.tokenLifetimePolicy API from Microsoft Graph, for applications.tokenlifetimepolicy.
   name: Microsoft Graph Applications.token Lifetime Policy API
+  phrasing_intents:
+  - id: applications.ListTokenLifetimePolicies
+    intent: List an app's token lifetime policy
+    question: Which token lifetime policy is assigned to an application?
+  - id: applications.tokenLifetimePolicies.DeleteRefTokenLifetimePolicy
+    intent: Unassign a token lifetime policy from an app
+    question: How do I remove a token lifetime policy from an application?
+  - id: applications.tokenLifetimePolicies.GetCount-5de4
+    intent: Count an app's token lifetime policies
+    question: How many token lifetime policies are assigned to an application?
+  - id: applications.ListRefTokenLifetimePolicies
+    intent: List policy references assigned to an app
+    question: What is the $ref link for the token lifetime policy on an app?
+  - id: applications.CreateRefTokenLifetimePolicies
+    intent: Assign a token lifetime policy to an app
+    question: How do I assign a token lifetime policy to an application?
+  - id: applications.DeleteRefTokenLifetimePolicies
+    intent: Remove an app's lifetime policy reference
+    question: How do I detach a lifetime policy reference from an application?
+  phrasing_ops: 6
   slug: microsoft-graph-applications-tokenlifetimepolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The applicationTemplates.applicationTemplate.Actions API from Microsoft Graph, for applicationtemplates.applicationtemplate.actions.
   name: Microsoft Graph Application Templates.application Template.Actions API
+  phrasing_intents:
+  - id: applicationTemplates.applicationTemplate.instantiate
+    intent: Add an app from the Entra application gallery
+    question: How do I add a SaaS app from the Entra application gallery into my directory?
+  phrasing_ops: 1
   slug: microsoft-graph-applicationtemplates-applicationtemplate-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The applicationTemplates.applicationTemplate API from Microsoft Graph, for applicationtemplates.applicationtemplate.
   name: Microsoft Graph Application Templates.application Template API
+  phrasing_intents:
+  - id: applicationTemplates.applicationTemplate.ListApplicationTemplate
+    intent: List application templates from the Entra app gallery
+    question: Which application templates are available in the Microsoft Entra application gallery?
+  - id: applicationTemplates.applicationTemplate.GetApplicationTemplate
+    intent: Get an application template
+    question: What are the details of a specific application template?
+  - id: applicationTemplates.GetCount-d1a3
+    intent: Count application templates
+    question: How many application templates are in the gallery?
+  phrasing_ops: 3
   slug: microsoft-graph-applicationtemplates-applicationtemplate-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   conformant_ops: 0
   description: The auditLogs.auditLogRoot API from Microsoft Graph, for auditlogs.auditlogroot.
   name: Microsoft Graph Audit Logs.audit Log Root API
+  phrasing_intents:
+  - id: auditLogs.auditLogRoot.GetAuditLogRoot
+    intent: Get the audit log root
+    question: What audit log entries are available in Microsoft Entra ID?
+  - id: auditLogs.auditLogRoot.UpdateAuditLogRoot
+    intent: Update the audit log root
+    question: Can I change the audit log root object itself?
+  phrasing_ops: 2
   slug: microsoft-graph-auditlogs-auditlogroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The auditLogs.directoryAudit API from Microsoft Graph, for auditlogs.directoryaudit.
   name: Microsoft Graph Audit Logs.directory Audit API
+  phrasing_intents:
+  - id: auditLogs.ListDirectoryAudits
+    intent: List directory audit logs
+    question: Who changed a user or group in our Entra tenant recently?
+  - id: auditLogs.CreateDirectoryAudits
+    intent: Create a directory audit log entry
+    question: Can I log a custom audit event for a directory operation?
+  - id: auditLogs.GetDirectoryAudits
+    intent: Get a directory audit log entry
+    question: What exactly happened in a specific directory audit log entry?
+  - id: auditLogs.UpdateDirectoryAudits
+    intent: Update a directory audit log entry
+    question: Can I correct a field on an existing directory audit log entry?
+  - id: auditLogs.DeleteDirectoryAudits
+    intent: Delete a directory audit log entry
+    question: Can I remove an old directory audit log entry?
+  - id: auditLogs.directoryAudits.GetCount-fedb
+    intent: Count directory audit logs
+    question: How many directory audit logs exist?
+  phrasing_ops: 6
   slug: microsoft-graph-auditlogs-directoryaudit-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The auditLogs.provisioningObjectSummary API from Microsoft Graph, for auditlogs.provisioningobjectsummary.
   name: Microsoft Graph Audit Logs.provisioning Object Summary API
+  phrasing_intents:
+  - id: auditLogs.ListProvisioning
+    intent: List provisioning activity summary events
+    question: What provisioning actions has my tenant recorded, like user creation or group deletion?
+  - id: auditLogs.CreateProvisioning
+    intent: Record a provisioning activity summary event
+    question: How do I log a provisioning event for an audit trail?
+  - id: auditLogs.GetProvisioning
+    intent: Get a provisioning activity summary event
+    question: What happened in one provisioning summary event?
+  - id: auditLogs.UpdateProvisioning
+    intent: Update a provisioning activity summary event
+    question: Can I correct a provisioning event after logging it?
+  - id: auditLogs.DeleteProvisioning
+    intent: Delete a provisioning activity summary event
+    question: Can I remove a provisioning summary event from the audit log?
+  - id: auditLogs.provisioning.GetCount-2f99
+    intent: Count provisioning activity summary events
+    question: How many provisioning summary events are in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-auditlogs-provisioningobjectsummary-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The auditLogs.signIn API from Microsoft Graph, for auditlogs.signin.
   name: Microsoft Graph Audit Logs.sign In API
+  phrasing_intents:
+  - id: auditLogs.ListSignIns
+    intent: List sign-in events
+    question: Who signed in to my tenant and from where?
+  - id: auditLogs.CreateSignIns
+    intent: Record a sign-in event
+    question: Can I push a fake sign-in event into the audit log?
+  - id: auditLogs.GetSignIns
+    intent: Get a sign-in event
+    question: What happened in a specific sign-in event?
+  - id: auditLogs.UpdateSignIns
+    intent: Update a sign-in event
+    question: Can I change the status of a sign-in event?
+  - id: auditLogs.DeleteSignIns
+    intent: Delete a sign-in event
+    question: Can I remove a sign-in event from the audit log?
+  - id: auditLogs.signIns.GetCount-9ee4
+    intent: Count sign-in events
+    question: How many sign-in events are in my tenant?
+  - id: auditLogs.signIns.confirmCompromised
+    intent: Mark sign-ins as risky
+    question: How do I flag a sign-in as risky?
+  - id: auditLogs.signIns.confirmSafe
+    intent: Mark sign-ins as safe
+    question: Can I clear the risk flag on a sign-in?
+  phrasing_ops: 9
   slug: microsoft-graph-auditlogs-signin-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The authenticationMethodConfigurations.authenticationMethodConfiguration API from Microsoft Graph, for authenticationmethodconfigurations.authenticationmethodconfiguration.
   name: Microsoft Graph Authentication Method Configurations.authentication Method Configuration API
+  phrasing_intents:
+  - id: authenticationMethodConfigurations.authenticationMethodConfiguration.ListAuthenticationMethodConfiguration
+    intent: List authentication method configurations
+    question: What authentication method configurations are defined in my tenant?
+  - id: authenticationMethodConfigurations.authenticationMethodConfiguration.CreateAuthenticationMethodConfiguration
+    intent: Create an authentication method configuration
+    question: How do I create a new authentication method configuration?
+  - id: authenticationMethodConfigurations.authenticationMethodConfiguration.GetAuthenticationMethodConfiguration
+    intent: Get an authentication method configuration
+    question: What state is a particular authentication method configuration in?
+  - id: authenticationMethodConfigurations.authenticationMethodConfiguration.UpdateAuthenticationMethodConfiguration
+    intent: Update an authentication method configuration
+    question: Can I change the state of an existing authentication method configuration?
+  - id: authenticationMethodConfigurations.authenticationMethodConfiguration.DeleteAuthenticationMethodConfiguration
+    intent: Delete an authentication method configuration
+    question: How do I delete an authentication method configuration?
+  - id: authenticationMethodConfigurations.GetCount-6d53
+    intent: Count authentication method configurations
+    question: How many authentication method configurations exist?
+  phrasing_ops: 6
   slug: microsoft-graph-authenticationmethodconfigurations-authenticationmethodconfiguration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The authenticationMethodsPolicy.authenticationMethodConfiguration API from Microsoft Graph, for authenticationmethodspolicy.authenticationmethodconfiguration.
   name: Microsoft Graph Authentication Methods Policy.authentication Method Configuration API
+  phrasing_intents:
+  - id: authenticationMethodsPolicy.ListAuthenticationMethodConfigurations
+    intent: List authentication method configurations
+    question: Which authentication methods are configured in my tenant's authentication methods policy?
+  - id: authenticationMethodsPolicy.CreateAuthenticationMethodConfigurations
+    intent: Create an authentication method configuration
+    question: How do I add a new authentication method configuration to the policy?
+  - id: authenticationMethodsPolicy.GetAuthenticationMethodConfigurations
+    intent: Get an authentication method configuration
+    question: What settings does a specific authentication method configuration have?
+  - id: authenticationMethodsPolicy.UpdateAuthenticationMethodConfigurations
+    intent: Update an authentication method configuration
+    question: How do I change the state of an existing authentication method configuration?
+  - id: authenticationMethodsPolicy.DeleteAuthenticationMethodConfigurations
+    intent: Delete an authentication method configuration
+    question: How do I remove an authentication method configuration from the policy?
+  - id: authenticationMethodsPolicy.authenticationMethodConfigurations.GetCount-e7d5
+    intent: Count authentication method configurations
+    question: How many authentication method configurations are in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-authenticationmethodspolicy-authenticationmethodconfiguration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The authenticationMethodsPolicy.authenticationMethodsPolicy API from Microsoft Graph, for authenticationmethodspolicy.authenticationmethodspolicy.
   name: Microsoft Graph Authentication Methods Policy.authentication Methods Policy API
+  phrasing_intents:
+  - id: authenticationMethodsPolicy.authenticationMethodsPolicy.GetAuthenticationMethodsPolicy
+    intent: Get the authentication methods policy
+    question: What registration enforcement does the tenant's authentication methods policy apply?
+  - id: authenticationMethodsPolicy.authenticationMethodsPolicy.UpdateAuthenticationMethodsPolicy
+    intent: Update the authentication methods policy
+    question: How do I change the registration enforcement on the authentication methods policy?
+  phrasing_ops: 2
   slug: microsoft-graph-authenticationmethodspolicy-authenticationmethodspolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The certificateBasedAuthConfiguration.certificateBasedAuthConfiguration API from Microsoft Graph, for certificatebasedauthconfiguration.certificatebasedauthconfiguration.
   name: Microsoft Graph Certificate Based Auth Configuration.certificate Based Auth Configuration API
+  phrasing_intents:
+  - id: certificateBasedAuthConfiguration.certificateBasedAuthConfiguration.ListCertificateBasedAuthConfiguration
+    intent: List certificate-based auth configurations
+    question: Which certificate authorities are configured for certificate-based authentication?
+  - id: certificateBasedAuthConfiguration.certificateBasedAuthConfiguration.CreateCertificateBasedAuthConfiguration
+    intent: Create a certificate-based auth configuration
+    question: How do I set up certificate-based authentication for my tenant?
+  - id: certificateBasedAuthConfiguration.certificateBasedAuthConfiguration.GetCertificateBasedAuthConfiguration
+    intent: Get a certificate-based auth configuration
+    question: What certificate authorities are in a specific certificate-based auth configuration?
+  - id: certificateBasedAuthConfiguration.certificateBasedAuthConfiguration.UpdateCertificateBasedAuthConfiguration
+    intent: Update a certificate-based auth configuration
+    question: Can I change the certificate authorities on an existing certificate-based auth configuration?
+  - id: certificateBasedAuthConfiguration.certificateBasedAuthConfiguration.DeleteCertificateBasedAuthConfiguration
+    intent: Delete a certificate-based auth configuration
+    question: How do I remove a certificate-based auth configuration?
+  - id: certificateBasedAuthConfiguration.GetCount-e291
+    intent: Count certificate-based auth configurations
+    question: How many certificate-based auth configurations exist?
+  phrasing_ops: 6
   slug: microsoft-graph-certificatebasedauthconfiguration-certificatebasedauthconfiguration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The chats.chat.Actions API from Microsoft Graph, for chats.chat.actions.
   name: Microsoft Graph Chats.chat.Actions API
+  phrasing_intents:
+  - id: chats.chat.completeMigration
+    intent: Complete a chat migration
+    question: How do I finish migrating external messages into a chat?
+  - id: chats.chat.hideForUser
+    intent: Hide a chat for a user
+    question: How do I hide a chat from a specific user?
+  - id: chats.chat.markChatReadForUser
+    intent: Mark a chat as read for a user
+    question: How do I mark a chat as read for a single user?
+  - id: chats.chat.markChatUnreadForUser
+    intent: Mark a chat as unread for a user
+    question: How do I mark a chat as unread for a user?
+  - id: chats.chat.removeAllAccessForUser
+    intent: Remove a user's access to a chat
+    question: How do I revoke a user's access to a chat?
+  - id: chats.chat.sendActivityNotification
+    intent: Send an activity feed notification in a chat
+    question: How do I send a notification to the activity feed of a chat?
+  - id: chats.chat.startMigration
+    intent: Start a chat migration
+    question: How do I begin importing external messages into a chat?
+  - id: chats.chat.unhideForUser
+    intent: Unhide a chat for a user
+    question: How do I unhide a chat for a user?
+  phrasing_ops: 8
   slug: microsoft-graph-chats-chat-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Chats.chat API from Microsoft Graph, for chats.chat.
   name: Microsoft Graph Chats.chat API
+  phrasing_intents:
+  - id: chats.chat.ListChat
+    intent: List chats
+    question: Which chats am I a member of?
+  - id: chats.chat.CreateChat
+    intent: Create a chat
+    question: How do I start a new chat with a group of people?
+  - id: chats.chat.GetChat
+    intent: Get a chat
+    question: What are the details of one chat?
+  - id: chats.chat.UpdateChat
+    intent: Update a chat
+    question: How do I rename an existing chat?
+  - id: chats.chat.DeleteChat
+    intent: Delete a chat
+    question: How do I delete a chat?
+  - id: chats.GetCount-61c7
+    intent: Count chats
+    question: How many chats do I have?
+  phrasing_ops: 6
   slug: microsoft-graph-chats-chat-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The chats.chat.Functions API from Microsoft Graph, for chats.chat.functions.
   name: Microsoft Graph Chats.chat.Functions API
+  phrasing_intents:
+  - id: chats.getAllMessages
+    intent: Get all messages across all chats
+    question: How do I pull every message I've had in Teams chats?
+  - id: chats.getAllRetainedMessages
+    intent: Get all retained messages across chats
+    question: How do I export messages that are still retained in my chats?
+  phrasing_ops: 2
   slug: microsoft-graph-chats-chat-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The chats.chatMessage API from Microsoft Graph, for chats.chatmessage.
   name: Microsoft Graph Chats.chat Message API
+  phrasing_intents:
+  - id: chats.ListMessages
+    intent: List messages in a chat
+    question: What messages have been sent in a Teams chat?
+  - id: chats.CreateMessages
+    intent: Send a message in a chat
+    question: How do I post a message in a Teams chat?
+  - id: chats.GetMessages
+    intent: Get a chat message
+    question: Can I read a single message from a chat?
+  - id: chats.UpdateMessages
+    intent: Edit a chat message
+    question: Can I edit a message I already sent in a chat?
+  - id: chats.DeleteMessages
+    intent: Delete a chat message
+    question: How do I delete a message from a Teams chat?
+  - id: chats.messages.ListHostedContents
+    intent: List hosted content in a chat message
+    question: What files or images are hosted inside a chat message?
+  - id: chats.messages.CreateHostedContents
+    intent: Host content in a chat message
+    question: How do I attach a file to a chat message?
+  - id: chats.messages.GetHostedContents
+    intent: Get hosted content in a chat message
+    question: Can I fetch one hosted content item from a chat message?
+  phrasing_ops: 42
   slug: microsoft-graph-chats-chatmessage-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The chats.chatMessageInfo API from Microsoft Graph, for chats.chatmessageinfo.
   name: Microsoft Graph Chats.chat Message Info API
+  phrasing_intents:
+  - id: chats.GetLastMessagePreview
+    intent: Get the last message preview of a chat
+    question: What was the last message sent in a chat?
+  - id: chats.UpdateLastMessagePreview
+    intent: Set the last message preview of a chat
+    question: How do I set what the last message preview shows for a chat?
+  - id: chats.DeleteLastMessagePreview
+    intent: Clear the last message preview of a chat
+    question: Can I clear the last message preview on a chat?
+  phrasing_ops: 3
   slug: microsoft-graph-chats-chatmessageinfo-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The chats.conversationMember API from Microsoft Graph, for chats.conversationmember.
   name: Microsoft Graph Chats.conversation Member API
+  phrasing_intents:
+  - id: chats.ListMembers
+    intent: List members of a chat
+    question: Who are the members of a Teams chat?
+  - id: chats.CreateMembers
+    intent: Add a member to a chat
+    question: How do I add a person to a Teams chat?
+  - id: chats.GetMembers
+    intent: Get a chat member
+    question: What roles does a specific member have in a chat?
+  - id: chats.UpdateMembers
+    intent: Update a chat member's roles or name
+    question: Can I change a member's display name in a chat?
+  - id: chats.DeleteMembers
+    intent: Remove a member from a chat
+    question: How do I remove someone from a Teams chat?
+  - id: chats.members.GetCount-9627
+    intent: Count members of a chat
+    question: How many members does a chat have?
+  - id: chats.chat.members.add
+    intent: Add several members to a chat at once
+    question: Can I add multiple people to a chat in one request?
+  - id: chats.chat.members.remove
+    intent: Remove several members from a chat at once
+    question: Can I remove several people from a chat in a single request?
+  phrasing_ops: 8
   slug: microsoft-graph-chats-conversationmember-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The chats.pinnedChatMessageInfo API from Microsoft Graph, for chats.pinnedchatmessageinfo.
   name: Microsoft Graph Chats.pinned Chat Message Info API
+  phrasing_intents:
+  - id: chats.ListPinnedMessages
+    intent: List pinned messages in a chat
+    question: Which messages are pinned in a Teams chat?
+  - id: chats.CreatePinnedMessages
+    intent: Pin a message in a chat
+    question: How do I pin a message to a Teams chat?
+  - id: chats.GetPinnedMessages
+    intent: Get a pinned message in a chat
+    question: What are the details of one pinned message in a chat?
+  - id: chats.UpdatePinnedMessages
+    intent: Update a pinned message in a chat
+    question: Can I change the message details of a pinned message?
+  - id: chats.DeletePinnedMessages
+    intent: Unpin a message from a chat
+    question: How do I unpin a message from a Teams chat?
+  - id: chats.pinnedMessages.GetMessage
+    intent: Get the pinned message content
+    question: What is the actual message text of a pinned message?
+  - id: chats.pinnedMessages.GetCount-ad15
+    intent: Count pinned messages in a chat
+    question: How many messages are pinned in a chat?
+  phrasing_ops: 7
   slug: microsoft-graph-chats-pinnedchatmessageinfo-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The chats.resourceSpecificPermissionGrant API from Microsoft Graph, for chats.resourcespecificpermissiongrant.
   name: Microsoft Graph Chats.resource Specific Permission Grant API
+  phrasing_intents:
+  - id: chats.ListPermissionGrants
+    intent: List apps with access to a chat
+    question: Which Microsoft Entra apps have been granted access to a Teams chat?
+  - id: chats.CreatePermissionGrants
+    intent: Grant an app access to a chat
+    question: How do I let a Microsoft Entra app read a Teams chat?
+  - id: chats.GetPermissionGrants
+    intent: Get one chat permission grant
+    question: What permission does a specific app have on a chat?
+  - id: chats.UpdatePermissionGrants
+    intent: Change an app's chat permission
+    question: Can I change the permission type an app has on a chat?
+  - id: chats.DeletePermissionGrants
+    intent: Revoke an app's access to a chat
+    question: How do I stop an app from accessing a Teams chat?
+  - id: chats.permissionGrants.GetCount-7597
+    intent: Count permission grants on a chat
+    question: How many apps have been granted access to a chat?
+  phrasing_ops: 6
   slug: microsoft-graph-chats-resourcespecificpermissiongrant-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The chats.teamsAppInstallation API from Microsoft Graph, for chats.teamsappinstallation.
   name: Microsoft Graph Chats.teams App Installation API
+  phrasing_intents:
+  - id: chats.ListInstalledApps
+    intent: List apps installed in a chat
+    question: Which apps are installed in a Teams chat?
+  - id: chats.CreateInstalledApps
+    intent: Install a Teams app in a chat
+    question: How do I add a Teams app to a chat?
+  - id: chats.GetInstalledApps
+    intent: Get an app installed in a chat
+    question: What app is installed in a chat at a given installation ID?
+  - id: chats.UpdateInstalledApps
+    intent: Update a Teams app installation in a chat
+    question: Can I change the consented permissions of an app already installed in a chat?
+  - id: chats.DeleteInstalledApps
+    intent: Uninstall an app from a chat
+    question: How do I remove an app from a chat?
+  - id: chats.chat.installedApps.teamsAppInstallation.upgrade
+    intent: Upgrade a chat app's installation
+    question: How do I roll a Teams app installation in a chat to a newer version?
+  - id: chats.installedApps.GetTeamsApp
+    intent: Get the app behind an installation
+    question: Which Teams app is installed in a chat?
+  - id: chats.installedApps.GetTeamsAppDefinition
+    intent: Get an app's version definition
+    question: What version of an app is installed in a chat?
+  phrasing_ops: 9
   slug: microsoft-graph-chats-teamsappinstallation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The chats.teamsTab API from Microsoft Graph, for chats.teamstab.
   name: Microsoft Graph Chats.teams Tab API
+  phrasing_intents:
+  - id: chats.ListTabs
+    intent: List tabs pinned in a chat
+    question: Which tabs are pinned into a Teams chat?
+  - id: chats.CreateTabs
+    intent: Pin a tab to a chat
+    question: How do I pin an app tab into a chat?
+  - id: chats.GetTabs
+    intent: Get a tab in a chat
+    question: What are the settings of one tab in a chat?
+  - id: chats.UpdateTabs
+    intent: Update a tab in a chat
+    question: Can I rename a tab already pinned in a chat?
+  - id: chats.DeleteTabs
+    intent: Unpin a tab from a chat
+    question: How do I unpin a tab from a chat?
+  - id: chats.tabs.GetTeamsApp
+    intent: Get the app behind a chat tab
+    question: Which app powers a tab in a chat?
+  - id: chats.tabs.GetCount-b645
+    intent: Count tabs in a chat
+    question: How many tabs are pinned in a chat?
+  phrasing_ops: 7
   slug: microsoft-graph-chats-teamstab-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Communications.call API from Microsoft Graph, for communications.call.
   name: Microsoft Graph Communications.call API
+  phrasing_intents:
+  - id: communications.ListCalls
+    intent: List active calls
+    question: Which calls are currently active in my tenant?
+  - id: communications.CreateCalls
+    intent: Start a peer-to-peer or group call
+    question: How do I start a peer-to-peer call from my bot?
+  - id: communications.GetCalls
+    intent: Get a call
+    question: What is the current state of a specific call?
+  - id: communications.UpdateCalls
+    intent: Update a call's properties
+    question: Can I change the subject of an existing call?
+  - id: communications.DeleteCalls
+    intent: Hang up a call
+    question: How do I hang up a call from my bot?
+  - id: communications.calls.ListAudioRoutingGroups
+    intent: List audio routing groups in a call
+    question: Which audio routing groups exist in a call?
+  - id: communications.calls.CreateAudioRoutingGroups
+    intent: Create an audio routing group
+    question: How do I route audio from some participants to others in a call?
+  - id: communications.calls.GetAudioRoutingGroups
+    intent: Get an audio routing group
+    question: What sources and receivers does a specific audio routing group have?
+  phrasing_ops: 50
   slug: microsoft-graph-communications-call-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The communications.callRecord API from Microsoft Graph, for communications.callrecord.
   name: Microsoft Graph Communications.call Record API
+  phrasing_intents:
+  - id: communications.ListCallRecords
+    intent: List Teams call records
+    question: Which Teams calls have been recorded?
+  - id: communications.CreateCallRecords
+    intent: Create a call record
+    question: How do I add a new call record for a Teams call?
+  - id: communications.GetCallRecords
+    intent: Get a call record
+    question: What were the details of a specific Teams call record?
+  - id: communications.UpdateCallRecords
+    intent: Update a call record
+    question: Can I change the organizer of an existing call record?
+  - id: communications.DeleteCallRecords
+    intent: Delete a call record
+    question: How do I delete a Teams call record?
+  - id: communications.callRecords.GetOrganizer_v2
+    intent: Get a call record's organizer
+    question: Who organized a Teams call record?
+  - id: communications.callRecords.UpdateOrganizer_v2
+    intent: Update a call organizer using the v2 field
+    question: Can I patch the v2 organizer field of a call record?
+  - id: communications.callRecords.DeleteOrganizer_v2
+    intent: Remove a call record's organizer
+    question: How do I clear the organizer from a call record?
+  phrasing_ops: 29
   slug: microsoft-graph-communications-callrecord-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The communications.cloudCommunications.Actions API from Microsoft Graph, for communications.cloudcommunications.actions.
   name: Microsoft Graph Communications.cloud Communications.Actions API
+  phrasing_intents:
+  - id: communications.getPresencesByUserId
+    intent: Get the presence status of several users
+    question: How do I check whether several team members are available or busy?
+  phrasing_ops: 1
   slug: microsoft-graph-communications-cloudcommunications-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   conformant_ops: 0
   description: The communications.cloudCommunications API from Microsoft Graph, for communications.cloudcommunications.
   name: Microsoft Graph Communications.cloud Communications API
+  phrasing_intents:
+  - id: communications.cloudCommunications.GetCloudCommunications
+    intent: Get the communications service
+    question: What call and meeting data does the communications service expose?
+  - id: communications.cloudCommunications.UpdateCloudCommunications
+    intent: Update the communications service
+    question: How do I update the call records or online meetings in communications?
+  phrasing_ops: 2
   slug: microsoft-graph-communications-cloudcommunications-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The communications.cloudCommunications.Functions API from Microsoft Graph, for communications.cloudcommunications.functions.
   name: Microsoft Graph Communications.cloud Communications.Functions API
+  phrasing_intents:
+  - id: communications.getAllOnlineMeetingMessages
+    intent: Export all Teams Q&A messages
+    question: Can I export every Teams meeting Q&A conversation in my tenant?
+  phrasing_ops: 1
   slug: microsoft-graph-communications-cloudcommunications-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The communications.onlineMeeting API from Microsoft Graph, for communications.onlinemeeting.
   name: Microsoft Graph Communications.online Meeting API
+  phrasing_intents:
+  - id: communications.ListOnlineMeetings
+    intent: List online meetings
+    question: Which Teams meetings have been scheduled in my tenant?
+  - id: communications.CreateOnlineMeetings
+    intent: Schedule an online meeting
+    question: How do I schedule a Teams meeting with a start and end time?
+  - id: communications.GetOnlineMeetings
+    intent: Get an online meeting
+    question: What are the details of one scheduled online meeting?
+  - id: communications.UpdateOnlineMeetings
+    intent: Update an online meeting
+    question: Can I change the start time of an existing online meeting?
+  - id: communications.DeleteOnlineMeetings
+    intent: Delete an online meeting
+    question: How do I cancel a scheduled Teams meeting?
+  - id: communications.onlineMeetings.ListAttendanceReports
+    intent: List attendance reports for a meeting
+    question: What attendance reports exist for a Teams meeting?
+  - id: communications.onlineMeetings.CreateAttendanceReports
+    intent: Generate an attendance report for a meeting
+    question: How do I generate an attendance report for a Teams meeting?
+  - id: communications.onlineMeetings.GetAttendanceReports
+    intent: Get an attendance report for a meeting
+    question: What does one attendance report for a Teams meeting contain?
+  phrasing_ops: 50
   slug: microsoft-graph-communications-onlinemeeting-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The communications.onlineMeetingEngagementConversation API from Microsoft Graph, for communications.onlinemeetingengagementconversation.
   name: Microsoft Graph Communications.online Meeting Engagement Conversation API
+  phrasing_intents:
+  - id: communications.ListOnlineMeetingConversations
+    intent: List Q&A threads from Teams meetings
+    question: What Q&A threads have been posted in Teams meetings?
+  - id: communications.CreateOnlineMeetingConversations
+    intent: Create a Q&A thread for a Teams meeting
+    question: How do I start a Q&A thread for a Teams meeting?
+  - id: communications.GetOnlineMeetingConversations
+    intent: Get Q&A threads of a Teams meeting
+    question: How do I read the Q&A discussion threads from a Teams meeting?
+  - id: communications.UpdateOnlineMeetingConversations
+    intent: Update a Q&A thread from a meeting
+    question: Can I change the moderator state of a meeting conversation?
+  - id: communications.DeleteOnlineMeetingConversations
+    intent: Delete a Teams meeting Q&A thread
+    question: How do I remove a Q&A discussion thread from a Teams meeting?
+  - id: communications.onlineMeetingConversations.ListMessages
+    intent: List messages in a meeting Q&A thread
+    question: What messages are in a Q&A thread from a Teams meeting?
+  - id: communications.onlineMeetingConversations.CreateMessages
+    intent: Post a message to a meeting Q&A thread
+    question: How do I post a question to a Teams meeting's Q&A?
+  - id: communications.onlineMeetingConversations.GetMessages
+    intent: Get a message in a meeting Q&A thread
+    question: Can I read one message from a Teams meeting's Q&A?
+  phrasing_ops: 63
   slug: microsoft-graph-communications-onlinemeetingengagementconversation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Communications.presence API from Microsoft Graph, for communications.presence.
   name: Microsoft Graph Communications.presence API
+  phrasing_intents:
+  - id: communications.ListPresences
+    intent: List user presence records
+    question: Which users have presence information recorded in Teams?
+  - id: communications.CreatePresences
+    intent: Create a presence record for a user
+    question: How do I create a presence record for a user in the communications namespace?
+  - id: communications.GetPresences
+    intent: Get a user's presence record
+    question: What is a user's current presence status?
+  - id: communications.UpdatePresences
+    intent: Update a user's presence record
+    question: Can I change a user's presence activity without touching their availability?
+  - id: communications.DeletePresences
+    intent: Delete a user's presence record
+    question: How do I remove a presence record for a user?
+  - id: communications.presences.presence.clearAutomaticLocation
+    intent: Clear a user's automatic work location
+    question: How do I remove the automatic work location signal for a user?
+  - id: communications.presences.presence.clearLocation
+    intent: Clear a user's work location signals
+    question: Can I clear both a user's manual and automatic work location at once?
+  - id: communications.presences.presence.clearPresence
+    intent: Clear a user's presence session
+    question: How do I end an application's presence session for a user?
+  phrasing_ops: 15
   slug: microsoft-graph-communications-presence-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   conformant_ops: 0
   description: The Compliance.compliance API from Microsoft Graph, for compliance.compliance.
   name: Microsoft Graph Compliance.compliance API
+  phrasing_intents:
+  - id: compliance.compliance.GetCompliance
+    intent: Get compliance settings
+    question: What compliance settings are configured for my tenant?
+  - id: compliance.compliance.UpdateCompliance
+    intent: Update compliance settings
+    question: How do I change the compliance configuration?
+  phrasing_ops: 2
   slug: microsoft-graph-compliance-compliance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The connections.connectionOperation API from Microsoft Graph, for connections.connectionoperation.
   name: Microsoft Graph Connections.connection Operation API
+  phrasing_intents:
+  - id: connections.ListOperations
+    intent: List operations on an external connection
+    question: What operations have run on my external connection?
+  - id: connections.CreateOperations
+    intent: Start an operation on an external connection
+    question: How do I start an asynchronous operation on an external connection?
+  - id: connections.GetOperations
+    intent: Get an operation on an external connection
+    question: What is the status of one operation on my external connection?
+  - id: connections.UpdateOperations
+    intent: Update an operation on an external connection
+    question: Can I change the status of an operation on an external connection?
+  - id: connections.DeleteOperations
+    intent: Delete an operation on an external connection
+    question: How do I remove an operation from an external connection?
+  - id: connections.operations.GetCount-57e0
+    intent: Count operations on an external connection
+    question: How many operations have run on my external connection?
+  phrasing_ops: 6
   slug: microsoft-graph-connections-connectionoperation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The connections.externalConnection API from Microsoft Graph, for connections.externalconnection.
   name: Microsoft Graph Connections.external Connection API
+  phrasing_intents:
+  - id: connections.externalConnection.ListExternalConnection
+    intent: List external connections
+    question: Which external connections are configured in my Microsoft 365 tenant?
+  - id: connections.externalConnection.CreateExternalConnection
+    intent: Create an external connection
+    question: How do I add a new external connection for a data source?
+  - id: connections.externalConnection.GetExternalConnection
+    intent: Get an external connection
+    question: What state and settings does a specific external connection have?
+  - id: connections.externalConnection.UpdateExternalConnection
+    intent: Update an external connection
+    question: How do I rename an existing external connection?
+  - id: connections.externalConnection.DeleteExternalConnection
+    intent: Delete an external connection
+    question: How do I remove an external connection I no longer use?
+  - id: connections.GetCount-7f4b
+    intent: Count external connections
+    question: How many external connections exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-connections-externalconnection-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The connections.externalGroup API from Microsoft Graph, for connections.externalgroup.
   name: Microsoft Graph Connections.external Group API
+  phrasing_intents:
+  - id: connections.ListGroups
+    intent: List groups in an external connection
+    question: Which groups exist in my external connection?
+  - id: connections.CreateGroups
+    intent: Create a group in an external connection
+    question: How do I add a new group to an external connection?
+  - id: connections.GetGroups
+    intent: Get a group in an external connection
+    question: What are the details of one group in an external connection?
+  - id: connections.UpdateGroups
+    intent: Update a group in an external connection
+    question: How do I rename or redescribe an existing group in an external connection?
+  - id: connections.DeleteGroups
+    intent: Delete a group from an external connection
+    question: How do I remove a group from an external connection?
+  - id: connections.groups.ListMembers
+    intent: List members of an external group
+    question: Who are the members of a group in an external connection?
+  - id: connections.groups.CreateMembers
+    intent: Add a member to an external group
+    question: How do I add a user or group to an external group?
+  - id: connections.groups.GetMembers
+    intent: Get a member of an external group
+    question: What are the details of one member in an external group?
+  phrasing_ops: 12
   slug: microsoft-graph-connections-externalgroup-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The connections.externalItem API from Microsoft Graph, for connections.externalitem.
   name: Microsoft Graph Connections.external Item API
+  phrasing_intents:
+  - id: connections.ListItems
+    intent: List items in an external connection
+    question: What records are in my external connection?
+  - id: connections.CreateItems
+    intent: Add an item to an external connection
+    question: How do I add a new record to an external connection?
+  - id: connections.GetItems
+    intent: Get an item in an external connection
+    question: How do I read one item from an external connection?
+  - id: connections.SetItems
+    intent: Replace an item in an external connection
+    question: How do I overwrite an existing item in an external connection?
+  - id: connections.DeleteItems
+    intent: Delete an item from an external connection
+    question: How do I remove an item from an external connection?
+  - id: connections.items.ListActivities
+    intent: List activities on an external item
+    question: What actions have been recorded on an external item?
+  - id: connections.items.CreateActivities
+    intent: Add an activity to an external item
+    question: How do I log an action on an external item?
+  - id: connections.items.GetActivities
+    intent: Get an activity on an external item
+    question: How do I read one activity on an external item?
+  phrasing_ops: 14
   slug: microsoft-graph-connections-externalitem-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Connections.schema API from Microsoft Graph, for connections.schema.
   name: Microsoft Graph Connections.schema API
+  phrasing_intents:
+  - id: connections.GetSchema
+    intent: Get the schema of an external connection
+    question: What fields does the external connection expose?
+  - id: connections.UpdateSchema
+    intent: Update an external connection's schema
+    question: How do I add a new field to an external connection?
+  phrasing_ops: 2
   slug: microsoft-graph-connections-schema-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The contacts.directoryObject API from Microsoft Graph, for contacts.directoryobject.
   name: Microsoft Graph Contacts.directory Object API
+  phrasing_intents:
+  - id: contacts.ListDirectReports
+    intent: List direct reports of an organizational contact
+    question: Who reports directly to a given organizational contact?
+  - id: contacts.GetDirectReports
+    intent: Get one direct report of an org contact
+    question: Can I fetch a single specific person who reports to an org contact by their directory object ID?
+  - id: contacts.GetDirectReports.AsOrgContact
+    intent: Get a direct report as an organizational contact
+    question: Can I read a direct report of an org contact as an org contact?
+  - id: contacts.GetDirectReports.AsUser
+    intent: Get a direct report as a user
+    question: Can I read a direct report of an org contact as a user?
+  - id: contacts.directReports.GetCount-94c4
+    intent: Count direct reports of an organizational contact
+    question: How many people report directly to an org contact?
+  - id: contacts.ListDirectReports.AsOrgContact
+    intent: List direct reports of an org contact as org contacts
+    question: Can I list only the direct reports of an org contact that are org contacts?
+  - id: contacts.DirectReports.GetCount.AsOrgContact-315a
+    intent: Count direct reports of an org contact as org contacts
+    question: How many of an org contact's direct reports are org contacts?
+  - id: contacts.ListDirectReports.AsUser
+    intent: List direct reports of an org contact as users
+    question: Can I list only the direct reports of an org contact that are users?
+  phrasing_ops: 28
   slug: microsoft-graph-contacts-directoryobject-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The contacts.onPremisesSyncBehavior API from Microsoft Graph, for contacts.onpremisessyncbehavior.
   name: Microsoft Graph Contacts.on Premises Sync Behavior API
+  phrasing_intents:
+  - id: contacts.GetOnPremisesSyncBehavior
+    intent: Get an on-premises sync behavior
+    question: Is a given on-premises contact synced to the cloud?
+  - id: contacts.UpdateOnPremisesSyncBehavior
+    intent: Set whether an on-premises contact is cloud managed
+    question: How do I mark an on-premises contact as cloud managed?
+  - id: contacts.DeleteOnPremisesSyncBehavior
+    intent: Remove an on-premises sync behavior
+    question: How do I clear the on-premises sync behavior on a contact?
+  phrasing_ops: 3
   slug: microsoft-graph-contacts-onpremisessyncbehavior-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The contacts.orgContact.Actions API from Microsoft Graph, for contacts.orgcontact.actions.
   name: Microsoft Graph Contacts.org Contact.Actions API
+  phrasing_intents:
+  - id: contacts.orgContact.checkMemberGroups
+    intent: Check which groups an organizational contact belongs to
+    question: How do I find out which security groups an external contact is a member of?
+  - id: contacts.orgContact.checkMemberObjects
+    intent: Check if an organizational contact is a member of objects
+    question: Is a particular organizational contact a member of a group or role?
+  - id: contacts.orgContact.getMemberGroups
+    intent: List all groups an organizational contact is in
+    question: What security groups is an external contact a member of?
+  - id: contacts.orgContact.getMemberObjects
+    intent: Get member objects for an organizational contact
+    question: Which administrative units and directory roles is an organizational contact a member of?
+  - id: contacts.orgContact.restore
+    intent: Restore a deleted organizational contact
+    question: How do I bring back an organizational contact I deleted by mistake?
+  - id: contacts.orgContact.retryServiceProvisioning
+    intent: Retry provisioning for an organizational contact
+    question: How do I re-run provisioning for an external contact?
+  - id: contacts.getAvailableExtensionProperties
+    intent: List directory extension properties
+    question: Which directory extension properties are available in my tenant?
+  - id: contacts.getByIds
+    intent: Get directory objects by ID
+    question: How do I fetch several directory objects at once by their IDs?
+  phrasing_ops: 9
   slug: microsoft-graph-contacts-orgcontact-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The contacts.orgContact API from Microsoft Graph, for contacts.orgcontact.
   name: Microsoft Graph Contacts.org Contact API
+  phrasing_intents:
+  - id: contacts.orgContact.ListOrgContact
+    intent: List organizational contacts
+    question: Who are the external contacts in our directory?
+  - id: contacts.orgContact.GetOrgContact
+    intent: Get an organizational contact
+    question: What are the details of one external contact?
+  - id: contacts.orgContact.UpdateOrgContact
+    intent: Update an organizational contact
+    question: How do I change the job title of an external contact?
+  - id: contacts.orgContact.DeleteOrgContact
+    intent: Delete an organizational contact
+    question: How do I remove an external contact from the directory?
+  - id: contacts.GetCount-60f9
+    intent: Count organizational contacts
+    question: How many organizational contacts are in the directory?
+  phrasing_ops: 5
   slug: microsoft-graph-contacts-orgcontact-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The contacts.orgContact.Functions API from Microsoft Graph, for contacts.orgcontact.functions.
   name: Microsoft Graph Contacts.org Contact.Functions API
+  phrasing_intents:
+  - id: contacts.delta
+    intent: Track changes to organizational contacts
+    question: How do I get only the organizational contacts that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-contacts-orgcontact-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The contacts.serviceProvisioningError API from Microsoft Graph, for contacts.serviceprovisioningerror.
   name: Microsoft Graph Contacts.service Provisioning Error API
+  phrasing_intents:
+  - id: contacts.ListServiceProvisioningErrors
+    intent: List provisioning errors on an org contact
+    question: Why did a provisioning job fail for an organizational contact?
+  - id: contacts.ServiceProvisioningErrors.GetCount-33c2
+    intent: Count provisioning errors on an org contact
+    question: How many provisioning errors does an organizational contact have?
+  phrasing_ops: 2
   slug: microsoft-graph-contacts-serviceprovisioningerror-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The contracts.contract.Actions API from Microsoft Graph, for contracts.contract.actions.
   name: Microsoft Graph Contracts.contract.Actions API
+  phrasing_intents:
+  - id: contracts.contract.checkMemberGroups
+    intent: Check which groups a contract object belongs to
+    question: How do I check whether a user or group is a member of a list of groups?
+  - id: contracts.contract.checkMemberObjects
+    intent: Check which groups a contract object is in
+    question: Is a given contract object a member of any groups?
+  - id: contracts.contract.getMemberGroups
+    intent: List all groups a contract object belongs to
+    question: How do I get every group a user or group is a member of?
+  - id: contracts.contract.getMemberObjects
+    intent: List the groups and roles an object belongs to
+    question: Which groups and directory roles is a contract object a member of?
+  - id: contracts.contract.restore
+    intent: Restore a deleted contract object
+    question: How do I restore a directory object I deleted from a contract?
+  - id: contracts.getAvailableExtensionProperties
+    intent: List directory extension properties
+    question: What extension properties are available?
+  - id: contracts.getByIds
+    intent: Get directory objects by ID
+    question: How do I fetch several directory objects by their IDs?
+  - id: contracts.validateProperties
+    intent: Validate a group's display name and mail nickname
+    question: How do I check whether a group's display name or mail nickname complies with naming policies?
+  phrasing_ops: 8
   slug: microsoft-graph-contracts-contract-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Contracts contract API from Microsoft Graph, for contracts contract.
   name: Microsoft Graph Contracts contract API
+  phrasing_intents:
+  - id: contracts.contract.ListContract
+    intent: List partner contracts
+    question: Which partner contracts are set up in my tenant?
+  - id: contracts.contract.CreateContract
+    intent: Add a partner contract
+    question: How do I add a new partner contract for a customer?
+  - id: contracts.contract.GetContract
+    intent: Get a partner contract
+    question: What type and customer does a specific partner contract have?
+  - id: contracts.contract.UpdateContract
+    intent: Update a partner contract
+    question: Can I change the type of an existing partner contract?
+  - id: contracts.contract.DeleteContract
+    intent: Delete a partner contract
+    question: How do I remove a partner contract?
+  - id: contracts.GetCount-8092
+    intent: Count partner contracts
+    question: How many partner contracts exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-contracts-contract-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The contracts.contract.Functions API from Microsoft Graph, for contracts.contract.functions.
   name: Microsoft Graph Contracts.contract.Functions API
+  phrasing_intents:
+  - id: contracts.delta
+    intent: Track changes to contracts
+    question: How do I get only the contracts that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-contracts-contract-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The copilot.aiInteractionHistory API from Microsoft Graph, for copilot.aiinteractionhistory.
   name: Microsoft Graph Copilot.ai Interaction History API
+  phrasing_intents:
+  - id: copilot.GetInteractionHistory
+    intent: Get Copilot interaction history
+    question: How do I fetch the Copilot AI interaction history?
+  - id: copilot.UpdateInteractionHistory
+    intent: Update Copilot interaction history
+    question: How do I update the Copilot interaction history navigation property?
+  - id: copilot.DeleteInteractionHistory
+    intent: Clear Copilot interaction history
+    question: How do I clear my Copilot interaction history?
+  - id: copilot.interactionHistory.getAllEnterpriseInteractions
+    intent: Search enterprise Copilot interactions
+    question: How do I search all enterprise Copilot interactions?
+  phrasing_ops: 4
   slug: microsoft-graph-copilot-aiinteractionhistory-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The copilot.aiUser API from Microsoft Graph, for copilot.aiuser.
   name: Microsoft Graph Copilot.ai User API
+  phrasing_intents:
+  - id: copilot.ListUsers
+    intent: List Copilot AI users
+    question: Which Copilot AI users have been created?
+  - id: copilot.CreateUsers
+    intent: Create a Copilot AI user
+    question: How do I create a new Copilot AI user?
+  - id: copilot.GetUsers
+    intent: Get a Copilot AI user
+    question: What is stored for one Copilot AI user?
+  - id: copilot.UpdateUsers
+    intent: Update a Copilot AI user
+    question: Can I change the interaction history of a Copilot AI user?
+  - id: copilot.DeleteUsers
+    intent: Delete a Copilot AI user
+    question: How do I delete a Copilot AI user?
+  - id: copilot.users.GetInteractionHistory
+    intent: Get a Copilot AI user's interaction history
+    question: What has a Copilot AI user said in their interaction history?
+  - id: copilot.users.UpdateInteractionHistory
+    intent: Update a user's Copilot interaction history
+    question: How do I update the Copilot interaction history for a user?
+  - id: copilot.users.DeleteInteractionHistory
+    intent: Clear a Copilot AI user's interaction history
+    question: How do I clear a Copilot AI user's interaction history?
+  phrasing_ops: 22
   slug: microsoft-graph-copilot-aiuser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The copilot.copilotAdmin API from Microsoft Graph, for copilot.copilotadmin.
   name: Microsoft Graph Copilot.copilot Admin API
+  phrasing_intents:
+  - id: copilot.GetAdmin
+    intent: Get the Copilot admin settings
+    question: What Copilot admin settings are configured for my tenant?
+  - id: copilot.UpdateAdmin
+    intent: Update the Copilot admin settings
+    question: Can I change the Copilot admin catalog or settings?
+  - id: copilot.DeleteAdmin
+    intent: Delete the Copilot admin settings
+    question: How do I remove the Copilot admin settings?
+  - id: copilot.admin.GetCatalog
+    intent: Get the Copilot catalog
+    question: What Copilot packages are in the catalog?
+  - id: copilot.admin.UpdateCatalog
+    intent: Update the Copilot admin catalog
+    question: How do I update the catalog Copilot admins use to manage Copilot packages?
+  - id: copilot.admin.DeleteCatalog
+    intent: Delete the Copilot catalog
+    question: How do I remove the Copilot catalog?
+  - id: copilot.admin.catalog.ListPackages
+    intent: List Copilot packages in the catalog
+    question: Which Copilot packages are in the catalog?
+  - id: copilot.admin.catalog.GetPackages
+    intent: Get one Copilot package
+    question: What are the details of a specific Copilot package?
+  phrasing_ops: 18
   slug: microsoft-graph-copilot-copilotadmin-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The copilot.copilotReportRoot API from Microsoft Graph, for copilot.copilotreportroot.
   name: Microsoft Graph Copilot.copilot Report Root API
+  phrasing_intents:
+  - id: copilot.GetReports
+    intent: List Copilot usage reports
+    question: What Copilot usage reports are available?
+  - id: copilot.UpdateReports
+    intent: Update Copilot reports
+    question: How do I update the Copilot reports navigation property?
+  - id: copilot.DeleteReports
+    intent: Delete Copilot reports
+    question: How do I delete Copilot usage reports?
+  - id: copilot.reports.getMicrosoft365CopilotUsageUserDetail
+    intent: Get Copilot user usage detail
+    question: How many Copilot queries did each user run this period?
+  - id: copilot.reports.getMicrosoft365CopilotUserCountSummary
+    intent: Summarize Copilot users
+    question: How many users are using Copilot in this period?
+  - id: copilot.reports.getMicrosoft365CopilotUserCountTrend
+    intent: Show Copilot user count over time
+    question: How has the Copilot user count trended over time?
+  phrasing_ops: 6
   slug: microsoft-graph-copilot-copilotreportroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The copilot.copilotRoot.Actions API from Microsoft Graph, for copilot.copilotroot.actions.
   name: Microsoft Graph Copilot.copilot Root.Actions API
+  phrasing_intents:
+  - id: copilot.retrieval
+    intent: Retrieve Copilot search results
+    question: How do I search Copilot's knowledge sources for a query?
+  phrasing_ops: 1
   slug: microsoft-graph-copilot-copilotroot-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   conformant_ops: 0
   description: The copilot.copilotRoot API from Microsoft Graph, for copilot.copilotroot.
   name: Microsoft Graph Copilot.copilot Root API
+  phrasing_intents:
+  - id: copilot.copilotRoot.GetCopilotRoot
+    intent: Get Copilot settings
+    question: What Copilot settings are configured for my tenant?
+  - id: copilot.copilotRoot.UpdateCopilotRoot
+    intent: Update Copilot settings
+    question: How do I change the Copilot admin settings?
+  phrasing_ops: 2
   slug: microsoft-graph-copilot-copilotroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The dataPolicyOperations.dataPolicyOperation API from Microsoft Graph, for datapolicyoperations.datapolicyoperation.
   name: Microsoft Graph Data Policy Operations.data Policy Operation API
+  phrasing_intents:
+  - id: dataPolicyOperations.dataPolicyOperation.ListDataPolicyOperation
+    intent: List data policy operations
+    question: Which data policy operations have been run for users?
+  - id: dataPolicyOperations.dataPolicyOperation.CreateDataPolicyOperation
+    intent: Start a data policy operation
+    question: How do I start a data export or retention policy operation for a user?
+  - id: dataPolicyOperations.dataPolicyOperation.GetDataPolicyOperation
+    intent: Get a data policy operation
+    question: What progress has a specific data policy operation made?
+  - id: dataPolicyOperations.dataPolicyOperation.UpdateDataPolicyOperation
+    intent: Update a data policy operation
+    question: Can I change the status of an existing data policy operation?
+  - id: dataPolicyOperations.dataPolicyOperation.DeleteDataPolicyOperation
+    intent: Delete a data policy operation
+    question: Can I remove a data policy operation record?
+  - id: dataPolicyOperations.GetCount-b129
+    intent: Count data policy operations
+    question: How many data policy operations have been run?
+  phrasing_ops: 6
   slug: microsoft-graph-datapolicyoperations-datapolicyoperation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.androidManagedAppProtection API from Microsoft Graph, for deviceappmanagement.androidmanagedappprotection.
   name: Microsoft Graph Device App Management.android Managed App Protection API
+  phrasing_intents:
+  - id: deviceAppManagement.ListAndroidManagedAppProtections
+    intent: List Android app protection policies
+    question: What Android app protection policies are configured for my apps?
+  - id: deviceAppManagement.CreateAndroidManagedAppProtections
+    intent: Create an Android app protection policy
+    question: How do I require Android apps to be patched to a minimum version?
+  - id: deviceAppManagement.GetAndroidManagedAppProtections
+    intent: Get an Android app protection policy
+    question: What settings does one Android app protection policy have?
+  - id: deviceAppManagement.UpdateAndroidManagedAppProtections
+    intent: Update an Android app protection policy
+    question: Can I change the custom browser an Android app protection policy opens links in?
+  - id: deviceAppManagement.DeleteAndroidManagedAppProtections
+    intent: Delete an Android app protection policy
+    question: How do I remove an Android app protection policy?
+  - id: deviceAppManagement.androidManagedAppProtections.ListApps
+    intent: List apps deployed to an Android app protection policy
+    question: Which apps are deployed to an Android app protection policy?
+  - id: deviceAppManagement.androidManagedAppProtections.CreateApps
+    intent: Deploy an app to an Android app protection policy
+    question: How do I deploy a new Android app to an Android app protection policy?
+  - id: deviceAppManagement.androidManagedAppProtections.GetApps
+    intent: Get an app deployed to an Android app protection policy
+    question: What app is deployed to an Android app protection policy?
+  phrasing_ops: 21
   slug: microsoft-graph-deviceappmanagement-androidmanagedappprotection-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.defaultManagedAppProtection API from Microsoft Graph, for deviceappmanagement.defaultmanagedappprotection.
   name: Microsoft Graph Device App Management.default Managed App Protection API
+  phrasing_intents:
+  - id: deviceAppManagement.ListDefaultManagedAppProtections
+    intent: List default managed app protection policies
+    question: What default app protection policies are configured for my apps?
+  - id: deviceAppManagement.CreateDefaultManagedAppProtections
+    intent: Create a default managed app protection policy
+    question: How do I create a default policy that protects all managed apps?
+  - id: deviceAppManagement.GetDefaultManagedAppProtections
+    intent: Get a default managed app protection policy
+    question: What settings does one default app protection policy have?
+  - id: deviceAppManagement.UpdateDefaultManagedAppProtections
+    intent: Update a default managed app protection policy
+    question: How do I change the screen capture block setting on a default policy?
+  - id: deviceAppManagement.DeleteDefaultManagedAppProtections
+    intent: Delete a default managed app protection policy
+    question: How do I remove a default app protection policy?
+  - id: deviceAppManagement.defaultManagedAppProtections.ListApps
+    intent: List apps deployed to a default policy
+    question: Which apps are deployed to a given default managed app protection policy?
+  - id: deviceAppManagement.defaultManagedAppProtections.CreateApps
+    intent: Deploy an app to a default policy
+    question: How do I deploy a new mobile app to a default managed app protection policy?
+  - id: deviceAppManagement.defaultManagedAppProtections.GetApps
+    intent: Get an app deployed to a default policy
+    question: What are the settings of one app deployed to a default policy?
+  phrasing_ops: 15
   slug: microsoft-graph-deviceappmanagement-defaultmanagedappprotection-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.deviceAppManagement.Actions API from Microsoft Graph, for deviceappmanagement.deviceappmanagement.actions.
   name: Microsoft Graph Device App Management.device App Management.Actions API
+  phrasing_intents:
+  - id: deviceAppManagement.syncMicrosoftStoreForBusinessApps
+    intent: Sync the Intune account with Microsoft Store For Business
+    question: How do I sync my Intune account with Microsoft Store For Business?
+  phrasing_ops: 1
   slug: microsoft-graph-deviceappmanagement-deviceappmanagement-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.deviceAppManagement API from Microsoft Graph, for deviceappmanagement.deviceappmanagement.
   name: Microsoft Graph Device App Management.device App Management API
+  phrasing_intents:
+  - id: deviceAppManagement.deviceAppManagement.GetDeviceAppManagement
+    intent: Get the app management settings
+    question: What app management settings are configured for our account?
+  - id: deviceAppManagement.deviceAppManagement.UpdateDeviceAppManagement
+    intent: Update app management settings
+    question: How do I turn on Microsoft Store for Business app sync for our account?
+  phrasing_ops: 2
   slug: microsoft-graph-deviceappmanagement-deviceappmanagement-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.iosManagedAppProtection API from Microsoft Graph, for deviceappmanagement.iosmanagedappprotection.
   name: Microsoft Graph Device App Management.ios Managed App Protection API
+  phrasing_intents:
+  - id: deviceAppManagement.ListIosManagedAppProtections
+    intent: List iOS managed app protection policies
+    question: What iOS managed app protection policies are configured in Intune?
+  - id: deviceAppManagement.CreateIosManagedAppProtections
+    intent: Create an iOS managed app protection policy
+    question: How do I protect iOS apps with a managed app protection policy?
+  - id: deviceAppManagement.GetIosManagedAppProtections
+    intent: Get an iOS managed app protection policy
+    question: What settings does one iOS app protection policy have?
+  - id: deviceAppManagement.UpdateIosManagedAppProtections
+    intent: Update an iOS managed app protection policy
+    question: How do I change the settings of an existing iOS app protection policy?
+  - id: deviceAppManagement.DeleteIosManagedAppProtections
+    intent: Delete an iOS managed app protection policy
+    question: How do I remove an iOS managed app protection policy?
+  - id: deviceAppManagement.iosManagedAppProtections.ListApps
+    intent: List apps deployed to an iOS policy
+    question: Which apps are deployed to a given iOS managed app protection policy?
+  - id: deviceAppManagement.iosManagedAppProtections.CreateApps
+    intent: Deploy an app to an iOS policy
+    question: How do I deploy a new app to an iOS managed app protection policy?
+  - id: deviceAppManagement.iosManagedAppProtections.GetApps
+    intent: Get an iOS app protection policy's deployed apps
+    question: Which apps is an iOS app protection policy deployed to?
+  phrasing_ops: 21
   slug: microsoft-graph-deviceappmanagement-iosmanagedappprotection-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.managedAppPolicy API from Microsoft Graph, for deviceappmanagement.managedapppolicy.
   name: Microsoft Graph Device App Management.managed App Policy API
+  phrasing_intents:
+  - id: deviceAppManagement.ListManagedAppPolicies
+    intent: List managed app protection policies
+    question: What app protection policies are configured for our apps?
+  - id: deviceAppManagement.CreateManagedAppPolicies
+    intent: Create a managed app protection policy
+    question: How do I create a policy that protects our company's apps?
+  - id: deviceAppManagement.GetManagedAppPolicies
+    intent: Get a managed app protection policy
+    question: What apps and settings does a particular managed app policy cover?
+  - id: deviceAppManagement.UpdateManagedAppPolicies
+    intent: Update a managed app protection policy
+    question: Can I rename or re-describe an existing managed app policy?
+  - id: deviceAppManagement.DeleteManagedAppPolicies
+    intent: Delete a managed app protection policy
+    question: Can I delete a managed app policy we no longer use?
+  - id: deviceAppManagement.managedAppPolicies.managedAppPolicy.targetApps
+    intent: Assign apps to a managed app policy
+    question: How do I attach specific apps to a managed app protection policy?
+  - id: deviceAppManagement.managedAppPolicies.GetCount-b24d
+    intent: Count managed app protection policies
+    question: How many managed app protection policies exist?
+  phrasing_ops: 7
   slug: microsoft-graph-deviceappmanagement-managedapppolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.managedAppRegistration API from Microsoft Graph, for deviceappmanagement.managedappregistration.
   name: Microsoft Graph Device App Management.managed App Registration API
+  phrasing_intents:
+  - id: deviceAppManagement.ListManagedAppRegistrations
+    intent: List managed app registrations
+    question: Which apps are registered with app management on my devices?
+  - id: deviceAppManagement.CreateManagedAppRegistrations
+    intent: Register an app with app management
+    question: How do I register a new app so it can be managed by app protection policies?
+  - id: deviceAppManagement.GetManagedAppRegistrations
+    intent: Get a managed app registration
+    question: What app version and platform version is a given managed app registration on?
+  - id: deviceAppManagement.UpdateManagedAppRegistrations
+    intent: Update a managed app registration
+    question: Can I change the app version or platform version on an existing registration?
+  - id: deviceAppManagement.DeleteManagedAppRegistrations
+    intent: Unregister an app from app management
+    question: How do I unregister an app so it stops being managed?
+  - id: deviceAppManagement.managedAppRegistrations.ListAppliedPolicies
+    intent: List policies applied to an app registration
+    question: Which policies are already applied to a managed app registration?
+  - id: deviceAppManagement.managedAppRegistrations.CreateAppliedPolicies
+    intent: Apply a policy to an app registration
+    question: How do I apply a new policy to an app that is already registered?
+  - id: deviceAppManagement.managedAppRegistrations.GetAppliedPolicies
+    intent: Get an applied policy on an app registration
+    question: What does one policy applied to an app registration say?
+  phrasing_ops: 27
   slug: microsoft-graph-deviceappmanagement-managedappregistration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.managedAppStatus API from Microsoft Graph, for deviceappmanagement.managedappstatus.
   name: Microsoft Graph Device App Management.managed App Status API
+  phrasing_intents:
+  - id: deviceAppManagement.ListManagedAppStatuses
+    intent: List managed app status reports
+    question: Which managed app status reports exist for my apps?
+  - id: deviceAppManagement.CreateManagedAppStatuses
+    intent: Create a managed app status report
+    question: How do I add a new status report for a managed app?
+  - id: deviceAppManagement.GetManagedAppStatuses
+    intent: Get a managed app status report
+    question: What does one managed app status report contain?
+  - id: deviceAppManagement.UpdateManagedAppStatuses
+    intent: Update a managed app status report
+    question: Can I rename an existing managed app status report?
+  - id: deviceAppManagement.DeleteManagedAppStatuses
+    intent: Delete a managed app status report
+    question: How do I remove a managed app status report?
+  - id: deviceAppManagement.managedAppStatuses.GetCount-1655
+    intent: Count managed app status reports
+    question: How many managed app status reports are there?
+  phrasing_ops: 6
   slug: microsoft-graph-deviceappmanagement-managedappstatus-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.managedDeviceMobileAppConfiguration API from Microsoft Graph, for deviceappmanagement.manageddevicemobileappconfiguration.
   name: Microsoft Graph Device App Management.managed Device Mobile App Configuration API
+  phrasing_intents:
+  - id: deviceAppManagement.ListMobileAppConfigurations
+    intent: List mobile app configurations
+    question: Which mobile app configurations are deployed to devices?
+  - id: deviceAppManagement.CreateMobileAppConfigurations
+    intent: Create a mobile app configuration
+    question: How do I deploy a mobile app configuration to devices?
+  - id: deviceAppManagement.GetMobileAppConfigurations
+    intent: Get a mobile app configuration
+    question: What apps are targeted by a specific mobile app configuration?
+  - id: deviceAppManagement.UpdateMobileAppConfigurations
+    intent: Update a mobile app configuration
+    question: Can I rename an existing mobile app configuration?
+  - id: deviceAppManagement.DeleteMobileAppConfigurations
+    intent: Delete a mobile app configuration
+    question: How do I remove a mobile app configuration from devices?
+  - id: deviceAppManagement.mobileAppConfigurations.ListAssignments
+    intent: List assignments of a mobile app configuration
+    question: Which groups is a mobile app configuration assigned to?
+  - id: deviceAppManagement.mobileAppConfigurations.CreateAssignments
+    intent: Assign a mobile app configuration to a group
+    question: How do I deploy a mobile app configuration to a group of devices?
+  - id: deviceAppManagement.mobileAppConfigurations.GetAssignments
+    intent: Get one assignment of a mobile app configuration
+    question: What target does a specific mobile app configuration assignment have?
+  phrasing_ops: 31
   slug: microsoft-graph-deviceappmanagement-manageddevicemobileappconfiguration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.managedEBook API from Microsoft Graph, for deviceappmanagement.managedebook.
   name: Microsoft Graph Device App Management.managed E Book API
+  phrasing_intents:
+  - id: deviceAppManagement.ListManagedEBooks
+    intent: List managed eBooks
+    question: Which e-books are managed in my Intune tenant?
+  - id: deviceAppManagement.CreateManagedEBooks
+    intent: Create a managed eBook
+    question: How do I add an e-book to my managed eBook library?
+  - id: deviceAppManagement.GetManagedEBooks
+    intent: Get a managed eBook
+    question: What publisher and information URL are set on a managed eBook?
+  - id: deviceAppManagement.UpdateManagedEBooks
+    intent: Update a managed eBook
+    question: Can I change the publisher or description of a managed eBook?
+  - id: deviceAppManagement.DeleteManagedEBooks
+    intent: Delete a managed eBook
+    question: How do I remove an e-book from my managed eBook library?
+  - id: deviceAppManagement.managedEBooks.ListAssignments
+    intent: List assignments of a managed eBook
+    question: Which groups or users is a managed eBook assigned to?
+  - id: deviceAppManagement.managedEBooks.CreateAssignments
+    intent: Assign a managed eBook to a group
+    question: How do I push an e-book out to a group of users?
+  - id: deviceAppManagement.managedEBooks.GetAssignments
+    intent: Get one assignment of a managed eBook
+    question: What install intent is set on a single eBook assignment?
+  phrasing_ops: 34
   slug: microsoft-graph-deviceappmanagement-managedebook-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.mdmWindowsInformationProtectionPolicy API from Microsoft Graph, for deviceappmanagement.mdmwindowsinformationprotectionpolicy.
   name: Microsoft Graph Device App Management.mdm Windows Information Protection Policy API
+  phrasing_intents:
+  - id: deviceAppManagement.ListMdmWindowsInformationProtectionPolicies
+    intent: List Windows information protection policies
+    question: Which Windows information protection policies are configured for MDM-enrolled devices?
+  - id: deviceAppManagement.CreateMdmWindowsInformationProtectionPolicies
+    intent: Create a Windows information protection policy
+    question: How do I create a Windows information protection policy for MDM-managed devices?
+  - id: deviceAppManagement.GetMdmWindowsInformationProtectionPolicies
+    intent: Get a Windows information protection policy
+    question: What are the settings of one Windows information protection policy?
+  - id: deviceAppManagement.UpdateMdmWindowsInformationProtectionPolicies
+    intent: Update a Windows information protection policy
+    question: How do I change the settings of an existing Windows information protection policy?
+  - id: deviceAppManagement.DeleteMdmWindowsInformationProtectionPolicies
+    intent: Delete a Windows information protection policy
+    question: How do I remove a Windows information protection policy?
+  - id: deviceAppManagement.mdmWindowsInformationProtectionPolicies.ListAssignments
+    intent: List assignments of a Windows information protection policy
+    question: Which security groups is a Windows information protection policy assigned to?
+  - id: deviceAppManagement.mdmWindowsInformationProtectionPolicies.CreateAssignments
+    intent: Assign a Windows information protection policy to a group
+    question: How do I assign a Windows information protection policy to a security group?
+  - id: deviceAppManagement.mdmWindowsInformationProtectionPolicies.GetAssignments
+    intent: Get a WIP policy assignment
+    question: Which security group is a given Windows Information Protection policy assigned to?
+  phrasing_ops: 24
   slug: microsoft-graph-deviceappmanagement-mdmwindowsinformationprotectionpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -653,486 +2906,2471 @@ apis:
   baseurl_source: declared
   description: The deviceAppManagement.mobileAppCategory API from Microsoft Graph, for deviceappmanagement.mobileappcategory.
   name: Microsoft Graph Device App Management.mobile App Category API
+  phrasing_intents:
+  - id: deviceAppManagement.ListMobileAppCategories
+    intent: List mobile app categories
+    question: What mobile app categories are set up in Intune for app deployment?
+  - id: deviceAppManagement.CreateMobileAppCategories
+    intent: Create a mobile app category
+    question: How do I create a new category for mobile apps in Intune?
+  - id: deviceAppManagement.GetMobileAppCategories
+    intent: Get a mobile app category
+    question: What is the name of one mobile app category?
+  - id: deviceAppManagement.UpdateMobileAppCategories
+    intent: Rename a mobile app category
+    question: How do I rename an existing mobile app category?
+  - id: deviceAppManagement.DeleteMobileAppCategories
+    intent: Delete a mobile app category
+    question: How do I remove a mobile app category from Intune?
+  - id: deviceAppManagement.mobileAppCategories.GetCount-03a0
+    intent: Count mobile app categories
+    question: How many mobile app categories exist?
+  phrasing_ops: 6
   slug: microsoft-graph-deviceappmanagement-mobileappcategory-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.mobileAppRelationship API from Microsoft Graph, for deviceappmanagement.mobileapprelationship.
   name: Microsoft Graph Device App Management.mobile App Relationship API
+  phrasing_intents:
+  - id: deviceAppManagement.ListMobileAppRelationships
+    intent: List mobile app relationships
+    question: Which mobile apps depend on each other in Intune?
+  - id: deviceAppManagement.CreateMobileAppRelationships
+    intent: Create a mobile app relationship
+    question: How do I record that one mobile app supersedes another?
+  - id: deviceAppManagement.GetMobileAppRelationships
+    intent: Get a mobile app relationship
+    question: What source and target apps does a given relationship connect?
+  - id: deviceAppManagement.UpdateMobileAppRelationships
+    intent: Update a mobile app relationship
+    question: Can I change the target app of an existing mobile app relationship?
+  - id: deviceAppManagement.DeleteMobileAppRelationships
+    intent: Delete a mobile app relationship
+    question: Can I remove an app relationship between a mobile app and a group?
+  - id: deviceAppManagement.mobileAppRelationships.GetCount-a82f
+    intent: Count mobile app relationships
+    question: How many mobile app relationships are there?
+  phrasing_ops: 6
   slug: microsoft-graph-deviceappmanagement-mobileapprelationship-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.targetedManagedAppConfiguration API from Microsoft Graph, for deviceappmanagement.targetedmanagedappconfiguration.
   name: Microsoft Graph Device App Management.targeted Managed App Configuration API
+  phrasing_intents:
+  - id: deviceAppManagement.ListTargetedManagedAppConfigurations
+    intent: List targeted managed app configurations
+    question: Which targeted managed app configurations are deployed in my tenant?
+  - id: deviceAppManagement.CreateTargetedManagedAppConfigurations
+    intent: Create a targeted managed app configuration
+    question: How do I create a targeted configuration for managed apps?
+  - id: deviceAppManagement.GetTargetedManagedAppConfigurations
+    intent: Get a targeted managed app configuration
+    question: What apps and assignments are in a targeted managed app configuration?
+  - id: deviceAppManagement.UpdateTargetedManagedAppConfigurations
+    intent: Update a targeted managed app configuration
+    question: Can I change the apps or assignments on an existing targeted configuration?
+  - id: deviceAppManagement.DeleteTargetedManagedAppConfigurations
+    intent: Delete a targeted managed app configuration
+    question: How do I remove a targeted managed app configuration?
+  - id: deviceAppManagement.targetedManagedAppConfigurations.ListApps
+    intent: List apps deployed by a targeted configuration
+    question: Which apps are deployed by a targeted managed app configuration?
+  - id: deviceAppManagement.targetedManagedAppConfigurations.CreateApps
+    intent: Add an app to a targeted configuration
+    question: How do I add an app to a targeted managed app configuration?
+  - id: deviceAppManagement.targetedManagedAppConfigurations.GetApps
+    intent: Get an app deployed by a targeted configuration
+    question: What app identifier is stored for one app in a targeted configuration?
+  phrasing_ops: 23
   slug: microsoft-graph-deviceappmanagement-targetedmanagedappconfiguration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.vppToken API from Microsoft Graph, for deviceappmanagement.vpptoken.
   name: Microsoft Graph Device App Management.vpp Token API
+  phrasing_intents:
+  - id: deviceAppManagement.ListVppTokens
+    intent: List Apple Volume Purchase Program tokens
+    question: Which Apple Volume Purchase Program tokens are registered in my organization?
+  - id: deviceAppManagement.CreateVppTokens
+    intent: Register an Apple Volume Purchase Program token
+    question: How do I register a VPP token so devices can download apps?
+  - id: deviceAppManagement.GetVppTokens
+    intent: Get one Apple Volume Purchase Program token
+    question: What state is a particular VPP token in?
+  - id: deviceAppManagement.UpdateVppTokens
+    intent: Update an Apple Volume Purchase Program token
+    question: Can I change the expiration date of a VPP token?
+  - id: deviceAppManagement.DeleteVppTokens
+    intent: Remove an Apple Volume Purchase Program token
+    question: How do I remove a VPP token I no longer use?
+  - id: deviceAppManagement.vppTokens.vppToken.syncLicenses
+    intent: Sync licenses for a VPP token
+    question: How do I refresh the app licenses a VPP token has access to?
+  - id: deviceAppManagement.vppTokens.GetCount-d643
+    intent: Count Apple Volume Purchase Program tokens
+    question: How many VPP tokens does my organization have?
+  phrasing_ops: 7
   slug: microsoft-graph-deviceappmanagement-vpptoken-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.windowsInformationProtectionPolicy API from Microsoft Graph, for deviceappmanagement.windowsinformationprotectionpolicy.
   name: Microsoft Graph Device App Management.windows Information Protection Policy API
+  phrasing_intents:
+  - id: deviceAppManagement.ListWindowsInformationProtectionPolicies
+    intent: List Windows information protection policies
+    question: What Windows information protection policies are configured for apps on non-MDM-enrolled devices?
+  - id: deviceAppManagement.CreateWindowsInformationProtectionPolicies
+    intent: Create a Windows information protection policy
+    question: How do I create a Windows information protection policy for apps on non-MDM-enrolled devices?
+  - id: deviceAppManagement.GetWindowsInformationProtectionPolicies
+    intent: Get a Windows information protection policy
+    question: What settings does a specific Windows information protection policy have?
+  - id: deviceAppManagement.UpdateWindowsInformationProtectionPolicies
+    intent: Update a Windows information protection policy
+    question: How do I change the PIN expiration days on an existing Windows information protection policy?
+  - id: deviceAppManagement.DeleteWindowsInformationProtectionPolicies
+    intent: Delete a Windows information protection policy
+    question: How do I delete a Windows information protection policy?
+  - id: deviceAppManagement.windowsInformationProtectionPolicies.ListAssignments
+    intent: List assignments of a Windows information protection policy
+    question: Which security groups is a Windows information protection policy assigned to?
+  - id: deviceAppManagement.windowsInformationProtectionPolicies.CreateAssignments
+    intent: Assign a Windows information protection policy to a group
+    question: How do I assign a Windows information protection policy to a security group?
+  - id: deviceAppManagement.windowsInformationProtectionPolicies.GetAssignments
+    intent: Get one group assignment of a WIP policy
+    question: Which security group is a particular Windows information protection policy assigned to?
+  phrasing_ops: 24
   slug: microsoft-graph-deviceappmanagement-windowsinformationprotectionpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.applePushNotificationCertificate API from Microsoft Graph, for devicemanagement.applepushnotificationcertificate.
   name: Microsoft Graph Device Management.apple Push Notification Certificate API
+  phrasing_intents:
+  - id: deviceManagement.GetApplePushNotificationCertificate
+    intent: Get the Apple push notification certificate
+    question: What push certificate is currently configured for Apple push notifications?
+  - id: deviceManagement.UpdateApplePushNotificationCertificate
+    intent: Update the Apple push notification certificate
+    question: How do I upload a new Apple push notification certificate?
+  - id: deviceManagement.DeleteApplePushNotificationCertificate
+    intent: Delete the Apple push notification certificate
+    question: How do I remove the Apple push notification certificate?
+  - id: deviceManagement.applePushNotificationCertificate.downloadApplePushNotificationCertificateSigningRequest
+    intent: Download the push certificate signing request
+    question: How do I download the Apple push notification certificate signing request?
+  phrasing_ops: 4
   slug: microsoft-graph-devicemanagement-applepushnotificationcertificate-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.auditEvent API from Microsoft Graph, for devicemanagement.auditevent.
   name: Microsoft Graph Device Management.audit Event API
+  phrasing_intents:
+  - id: deviceManagement.ListAuditEvents
+    intent: List device management audit events
+    question: Which device management audit events have been recorded?
+  - id: deviceManagement.CreateAuditEvents
+    intent: Record a custom audit event
+    question: How do I log a custom audit event for device management?
+  - id: deviceManagement.GetAuditEvents
+    intent: Get a device management audit event
+    question: What happened in a specific device management audit event?
+  - id: deviceManagement.UpdateAuditEvents
+    intent: Update a device management audit event
+    question: Can I change the activity type on an existing audit event?
+  - id: deviceManagement.DeleteAuditEvents
+    intent: Delete a device management audit event
+    question: Can I remove an old audit event from device management?
+  - id: deviceManagement.auditEvents.GetCount-7cd0
+    intent: Count device management audit events
+    question: How many device management audit events exist?
+  - id: deviceManagement.auditEvents.getAuditActivityTypes
+    intent: List activity types for an audit category
+    question: What activity types are recorded in a given audit category?
+  - id: deviceManagement.auditEvents.getAuditCategories
+    intent: List device management audit categories
+    question: Which audit categories are available for device management?
+  phrasing_ops: 8
   slug: microsoft-graph-devicemanagement-auditevent-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.complianceManagementPartner API from Microsoft Graph, for devicemanagement.compliancemanagementpartner.
   name: Microsoft Graph Device Management.compliance Management Partner API
+  phrasing_intents:
+  - id: deviceManagement.ListComplianceManagementPartners
+    intent: List compliance management partners
+    question: Which compliance management partners are configured for my tenant?
+  - id: deviceManagement.CreateComplianceManagementPartners
+    intent: Add a compliance management partner
+    question: How do I onboard a compliance management partner for Android devices?
+  - id: deviceManagement.GetComplianceManagementPartners
+    intent: Get a compliance management partner
+    question: How do I check the partner state of one compliance management partner?
+  - id: deviceManagement.UpdateComplianceManagementPartners
+    intent: Update a compliance management partner
+    question: How do I change the partner state of an existing compliance management partner?
+  - id: deviceManagement.DeleteComplianceManagementPartners
+    intent: Remove a compliance management partner
+    question: How do I remove a compliance management partner from my tenant?
+  - id: deviceManagement.complianceManagementPartners.GetCount-eeb1
+    intent: Count compliance management partners
+    question: How many compliance management partners are configured in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-compliancemanagementpartner-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.detectedApp API from Microsoft Graph, for devicemanagement.detectedapp.
   name: Microsoft Graph Device Management.detected App API
+  phrasing_intents:
+  - id: deviceManagement.ListDetectedApps
+    intent: List discovered apps on devices
+    question: Which apps have been discovered on our managed devices?
+  - id: deviceManagement.CreateDetectedApps
+    intent: Record a discovered app
+    question: How do I record an app my devices discovered?
+  - id: deviceManagement.GetDetectedApps
+    intent: Get a discovered app
+    question: What publisher and version does a particular discovered app have?
+  - id: deviceManagement.UpdateDetectedApps
+    intent: Update a discovered app
+    question: Can I change the publisher of a discovered app?
+  - id: deviceManagement.DeleteDetectedApps
+    intent: Remove a discovered app
+    question: How do I remove a discovered app from the inventory?
+  - id: deviceManagement.detectedApps.ListManagedDevices
+    intent: List devices with a discovered app
+    question: Which devices have a particular discovered app installed?
+  - id: deviceManagement.detectedApps.GetManagedDevices
+    intent: Get one device with a discovered app
+    question: What platform and version does a specific device with a discovered app report?
+  - id: deviceManagement.detectedApps.managedDevices.GetCount-d78c
+    intent: Count devices with a discovered app
+    question: How many devices have a particular discovered app installed?
+  phrasing_ops: 9
   slug: microsoft-graph-devicemanagement-detectedapp-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceAndAppManagementRoleAssignment API from Microsoft Graph, for devicemanagement.deviceandappmanagementroleassignment.
   name: Microsoft Graph Device Management.device And App Management Role Assignment API
+  phrasing_intents:
+  - id: deviceManagement.ListRoleAssignments
+    intent: List device and app management role assignments
+    question: Which security groups hold device and app management roles?
+  - id: deviceManagement.CreateRoleAssignments
+    intent: Assign a security group to a role
+    question: How do I give a security group a device and app management role?
+  - id: deviceManagement.GetRoleAssignments
+    intent: Get a role assignment
+    question: Who is assigned to a particular role?
+  - id: deviceManagement.UpdateRoleAssignments
+    intent: Change the members of a role assignment
+    question: Can I replace the groups in an existing role assignment?
+  - id: deviceManagement.DeleteRoleAssignments
+    intent: Remove a role assignment
+    question: How do I revoke a security group's device and app management role?
+  - id: deviceManagement.roleAssignments.GetRoleDefinition
+    intent: Get the role definition of an assignment
+    question: What role definition does a given assignment use?
+  - id: deviceManagement.roleAssignments.GetCount-13e6
+    intent: Count role assignments
+    question: How many device and app management role assignments exist?
+  phrasing_ops: 7
   slug: microsoft-graph-devicemanagement-deviceandappmanagementroleassignment-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceCategory API from Microsoft Graph, for devicemanagement.devicecategory.
   name: Microsoft Graph Device Management.device Category API
+  phrasing_intents:
+  - id: deviceManagement.ListDeviceCategories
+    intent: List device categories
+    question: What device categories are defined in my Intune tenant?
+  - id: deviceManagement.CreateDeviceCategories
+    intent: Create a device category
+    question: How do I group devices into categories like laptops or phones?
+  - id: deviceManagement.GetDeviceCategories
+    intent: Get a device category
+    question: What are the details of one device category?
+  - id: deviceManagement.UpdateDeviceCategories
+    intent: Update a device category
+    question: Can I rename an existing device category?
+  - id: deviceManagement.DeleteDeviceCategories
+    intent: Delete a device category
+    question: How do I remove a device category I no longer use?
+  - id: deviceManagement.deviceCategories.GetCount-ed54
+    intent: Count device categories
+    question: How many device categories exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-devicecategory-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceCompliancePolicy API from Microsoft Graph, for devicemanagement.devicecompliancepolicy.
   name: Microsoft Graph Device Management.device Compliance Policy API
+  phrasing_intents:
+  - id: deviceManagement.ListDeviceCompliancePolicies
+    intent: List device compliance policies
+    question: What compliance policies are configured for my devices?
+  - id: deviceManagement.CreateDeviceCompliancePolicies
+    intent: Create a device compliance policy
+    question: How do I create a new compliance policy for iOS devices?
+  - id: deviceManagement.GetDeviceCompliancePolicies
+    intent: Get a device compliance policy
+    question: What settings does one device compliance policy contain?
+  - id: deviceManagement.UpdateDeviceCompliancePolicies
+    intent: Update a device compliance policy
+    question: How do I rename an existing device compliance policy?
+  - id: deviceManagement.DeleteDeviceCompliancePolicies
+    intent: Delete a device compliance policy
+    question: How do I delete a compliance policy I no longer use?
+  - id: deviceManagement.deviceCompliancePolicies.ListAssignments
+    intent: List assignments of a compliance policy
+    question: Which groups is a device compliance policy assigned to?
+  - id: deviceManagement.deviceCompliancePolicies.CreateAssignments
+    intent: Assign a compliance policy to a group
+    question: How do I assign a device compliance policy to a group of devices?
+  - id: deviceManagement.deviceCompliancePolicies.GetAssignments
+    intent: Get one assignment of a compliance policy
+    question: What target does a specific compliance policy assignment have?
+  phrasing_ops: 50
   slug: microsoft-graph-devicemanagement-devicecompliancepolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceCompliancePolicyDeviceStateSummary API from Microsoft Graph, for devicemanagement.devicecompliancepolicydevicestatesummary.
   name: Microsoft Graph Device Management.device Compliance Policy Device State Summary API
+  phrasing_intents:
+  - id: deviceManagement.GetDeviceCompliancePolicyDeviceStateSummary
+    intent: Get the compliance state summary for policies
+    question: How many devices are compliant versus non-compliant across my compliance policies?
+  - id: deviceManagement.UpdateDeviceCompliancePolicyDeviceStateSummary
+    intent: Update the device compliance state summary
+    question: Can I update the device compliance state summary?
+  - id: deviceManagement.DeleteDeviceCompliancePolicyDeviceStateSummary
+    intent: Delete the device compliance state summary
+    question: Can I delete the device compliance state summary?
+  phrasing_ops: 3
   slug: microsoft-graph-devicemanagement-devicecompliancepolicydevicestatesummary-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceCompliancePolicySettingStateSummary API from Microsoft Graph, for devicemanagement.devicecompliancepolicysettingstatesummary.
   name: Microsoft Graph Device Management.device Compliance Policy Setting State Summary API
+  phrasing_intents:
+  - id: deviceManagement.ListDeviceCompliancePolicySettingStateSummaries
+    intent: List compliance setting state summaries
+    question: How many compliance setting state summaries exist for my account?
+  - id: deviceManagement.CreateDeviceCompliancePolicySettingStateSummaries
+    intent: Create a compliance setting state summary
+    question: How do I add a new compliance setting state summary?
+  - id: deviceManagement.GetDeviceCompliancePolicySettingStateSummaries
+    intent: Get a compliance setting state summary
+    question: What counts does a particular compliance setting state summary show?
+  - id: deviceManagement.UpdateDeviceCompliancePolicySettingStateSummaries
+    intent: Update a compliance setting state summary
+    question: How do I change the counts on an existing compliance summary?
+  - id: deviceManagement.DeleteDeviceCompliancePolicySettingStateSummaries
+    intent: Delete a compliance setting state summary
+    question: How do I remove a compliance setting state summary?
+  - id: deviceManagement.deviceCompliancePolicySettingStateSummaries.ListDeviceComplianceSettingStates
+    intent: List device compliance setting states
+    question: Which devices are non-compliant for a given compliance setting?
+  - id: deviceManagement.deviceCompliancePolicySettingStateSummaries.CreateDeviceComplianceSettingStates
+    intent: Record a device's compliance state
+    question: How do I report that a specific device is non-compliant for a policy setting?
+  - id: deviceManagement.deviceCompliancePolicySettingStateSummaries.GetDeviceComplianceSettingStates
+    intent: Get one compliance policy setting state
+    question: How do I see the compliance state of a single setting on a device?
+  phrasing_ops: 12
   slug: microsoft-graph-devicemanagement-devicecompliancepolicysettingstatesummary-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceConfiguration API from Microsoft Graph, for devicemanagement.deviceconfiguration.
   name: Microsoft Graph Device Management.device Configuration API
+  phrasing_intents:
+  - id: deviceManagement.ListDeviceConfigurations
+    intent: List device compliance configurations
+    question: Which device compliance configurations are set up in Intune?
+  - id: deviceManagement.CreateDeviceConfigurations
+    intent: Create a device compliance configuration
+    question: How do I create a new device compliance configuration?
+  - id: deviceManagement.GetDeviceConfigurations
+    intent: Get a device compliance configuration
+    question: What settings does a specific device configuration contain?
+  - id: deviceManagement.UpdateDeviceConfigurations
+    intent: Update a device compliance configuration
+    question: Can I rename an existing device configuration?
+  - id: deviceManagement.DeleteDeviceConfigurations
+    intent: Delete a device compliance configuration
+    question: How do I remove a device configuration I no longer use?
+  - id: deviceManagement.deviceConfigurations.ListAssignments
+    intent: List assignments of a device configuration
+    question: Which devices or users is a device configuration assigned to?
+  - id: deviceManagement.deviceConfigurations.CreateAssignments
+    intent: Assign a device configuration to a group
+    question: How do I assign a device configuration to a group of devices?
+  - id: deviceManagement.deviceConfigurations.GetAssignments
+    intent: Get one assignment of a device configuration
+    question: What does a single assignment of a device configuration look like?
+  phrasing_ops: 38
   slug: microsoft-graph-devicemanagement-deviceconfiguration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceConfigurationDeviceStateSummary API from Microsoft Graph, for devicemanagement.deviceconfigurationdevicestatesummary.
   name: Microsoft Graph Device Management.device Configuration Device State Summary API
+  phrasing_intents:
+  - id: deviceManagement.GetDeviceConfigurationDeviceStateSummaries
+    intent: Get compliance summary for device configurations
+    question: How many devices are compliant with each device configuration?
+  - id: deviceManagement.UpdateDeviceConfigurationDeviceStateSummaries
+    intent: Update the device configuration state summary
+    question: Can I update the device state summary counts for configurations?
+  - id: deviceManagement.DeleteDeviceConfigurationDeviceStateSummaries
+    intent: Delete the device configuration state summary
+    question: Can I clear the device configuration state summary?
+  phrasing_ops: 3
   slug: microsoft-graph-devicemanagement-deviceconfigurationdevicestatesummary-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceEnrollmentConfiguration API from Microsoft Graph, for devicemanagement.deviceenrollmentconfiguration.
   name: Microsoft Graph Device Management.device Enrollment Configuration API
+  phrasing_intents:
+  - id: deviceManagement.ListDeviceEnrollmentConfigurations
+    intent: List device enrollment configurations
+    question: Which enrollment configurations are set up for device enrollment?
+  - id: deviceManagement.CreateDeviceEnrollmentConfigurations
+    intent: Create a device enrollment configuration
+    question: How do I create a new enrollment configuration for devices?
+  - id: deviceManagement.GetDeviceEnrollmentConfigurations
+    intent: Get a device enrollment configuration
+    question: What priority and assignments does a particular enrollment configuration have?
+  - id: deviceManagement.UpdateDeviceEnrollmentConfigurations
+    intent: Update a device enrollment configuration
+    question: Can I change the priority of an existing enrollment configuration?
+  - id: deviceManagement.DeleteDeviceEnrollmentConfigurations
+    intent: Delete a device enrollment configuration
+    question: How do I remove an enrollment configuration?
+  - id: deviceManagement.deviceEnrollmentConfigurations.ListAssignments
+    intent: List assignments of an enrollment configuration
+    question: Which groups is a given enrollment configuration assigned to?
+  - id: deviceManagement.deviceEnrollmentConfigurations.CreateAssignments
+    intent: Assign an enrollment configuration to a group
+    question: How do I assign an enrollment configuration to a group of devices?
+  - id: deviceManagement.deviceEnrollmentConfigurations.GetAssignments
+    intent: Get one assignment of an enrollment configuration
+    question: What target does a specific enrollment configuration assignment have?
+  phrasing_ops: 14
   slug: microsoft-graph-devicemanagement-deviceenrollmentconfiguration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceManagement API from Microsoft Graph, for devicemanagement.devicemanagement.
   name: Microsoft Graph Device Management.device Management API
+  phrasing_intents:
+  - id: deviceManagement.deviceManagement.GetDeviceManagement
+    intent: Get the Intune device management service
+    question: What does the Intune device management service cover for my tenant?
+  - id: deviceManagement.deviceManagement.UpdateDeviceManagement
+    intent: Update the Intune device management service
+    question: How do I change the Intune device management service settings?
+  phrasing_ops: 2
   slug: microsoft-graph-devicemanagement-devicemanagement-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceManagement.Functions API from Microsoft Graph, for devicemanagement.devicemanagement.functions.
   name: Microsoft Graph Device Management.device Management.Functions API
+  phrasing_intents:
+  - id: deviceManagement.getEffectivePermissions
+    intent: Get my effective device management permissions
+    question: Which device management permissions does my signed-in user have?
+  - id: deviceManagement.userExperienceAnalyticsSummarizeWorkFromAnywhereDevices
+    intent: Summarize work-from-anywhere devices
+    question: How many of my devices are used for work from anywhere?
+  - id: deviceManagement.verifyWindowsEnrollmentAutoDiscovery
+    intent: Check Windows enrollment auto-discovery
+    question: Is Windows enrollment auto-discovery working for my domain?
+  phrasing_ops: 3
   slug: microsoft-graph-devicemanagement-devicemanagement-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceManagementExchangeConnector API from Microsoft Graph, for devicemanagement.devicemanagementexchangeconnector.
   name: Microsoft Graph Device Management.device Management Exchange Connector API
+  phrasing_intents:
+  - id: deviceManagement.ListExchangeConnectors
+    intent: List Exchange connectors
+    question: Which Exchange connectors are configured in my tenant?
+  - id: deviceManagement.CreateExchangeConnectors
+    intent: Create an Exchange connector
+    question: How do I add an Exchange connector for email sync?
+  - id: deviceManagement.GetExchangeConnectors
+    intent: Get an Exchange connector
+    question: What server and status does a particular Exchange connector have?
+  - id: deviceManagement.UpdateExchangeConnectors
+    intent: Update an Exchange connector
+    question: Can I change the status of an existing Exchange connector?
+  - id: deviceManagement.DeleteExchangeConnectors
+    intent: Delete an Exchange connector
+    question: How do I remove an Exchange connector from the tenant?
+  - id: deviceManagement.exchangeConnectors.deviceManagementExchangeConnector.sync
+    intent: Sync an Exchange connector
+    question: How do I force an Exchange connector to sync now?
+  - id: deviceManagement.exchangeConnectors.GetCount-7e43
+    intent: Count Exchange connectors
+    question: How many Exchange connectors are configured in my tenant?
+  phrasing_ops: 7
   slug: microsoft-graph-devicemanagement-devicemanagementexchangeconnector-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceManagementPartner API from Microsoft Graph, for devicemanagement.devicemanagementpartner.
   name: Microsoft Graph Device Management.device Management Partner API
+  phrasing_intents:
+  - id: deviceManagement.ListDeviceManagementPartners
+    intent: List device management partners
+    question: Which device management partners are configured in my tenant?
+  - id: deviceManagement.CreateDeviceManagementPartners
+    intent: Add a device management partner
+    question: How do I connect a third-party partner to manage my devices?
+  - id: deviceManagement.GetDeviceManagementPartners
+    intent: Get a device management partner
+    question: What state is a specific device management partner in?
+  - id: deviceManagement.UpdateDeviceManagementPartners
+    intent: Update a device management partner
+    question: Can I change the display name of an existing partner?
+  - id: deviceManagement.DeleteDeviceManagementPartners
+    intent: Remove a device management partner
+    question: How do I disconnect a device management partner?
+  - id: deviceManagement.deviceManagementPartners.deviceManagementPartner.terminate
+    intent: Terminate a device management partner
+    question: How do I end a partner's management of my devices?
+  - id: deviceManagement.deviceManagementPartners.GetCount-6f25
+    intent: Count device management partners
+    question: How many device management partners are configured?
+  phrasing_ops: 7
   slug: microsoft-graph-devicemanagement-devicemanagementpartner-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceManagementReports API from Microsoft Graph, for devicemanagement.devicemanagementreports.
   name: Microsoft Graph Device Management.device Management Reports API
+  phrasing_intents:
+  - id: deviceManagement.GetReports
+    intent: List device management reports
+    question: Which reports are available on the device management service?
+  - id: deviceManagement.UpdateReports
+    intent: Update the device management reports collection
+    question: Can I update the device management reports collection?
+  - id: deviceManagement.DeleteReports
+    intent: Delete the device management reports collection
+    question: Can I delete the device management reports collection?
+  - id: deviceManagement.reports.ListExportJobs
+    intent: List device report export jobs
+    question: Which report export jobs have been run on my devices?
+  - id: deviceManagement.reports.CreateExportJobs
+    intent: Export a device compliance report
+    question: How do I export a compliance report for my devices?
+  - id: deviceManagement.reports.GetExportJobs
+    intent: Get a device report export job
+    question: Has my device report export finished?
+  - id: deviceManagement.reports.UpdateExportJobs
+    intent: Update a device management report export job
+    question: How do I change the format or expiration of a device management report export?
+  - id: deviceManagement.reports.DeleteExportJobs
+    intent: Delete a device report export job
+    question: Can I delete a device report export job?
+  phrasing_ops: 28
   slug: microsoft-graph-devicemanagement-devicemanagementreports-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.deviceManagementTroubleshootingEvent API from Microsoft Graph, for devicemanagement.devicemanagementtroubleshootingevent.
   name: Microsoft Graph Device Management.device Management Troubleshooting Event API
+  phrasing_intents:
+  - id: deviceManagement.ListTroubleshootingEvents
+    intent: List device troubleshooting events
+    question: What troubleshooting events have happened across my tenant?
+  - id: deviceManagement.CreateTroubleshootingEvents
+    intent: Record a device troubleshooting event
+    question: How do I log a troubleshooting event for a device?
+  - id: deviceManagement.GetTroubleshootingEvents
+    intent: Get a device troubleshooting event
+    question: What happened in a specific troubleshooting event?
+  - id: deviceManagement.UpdateTroubleshootingEvents
+    intent: Update a device troubleshooting event
+    question: Can I change the correlation ID on a troubleshooting event?
+  - id: deviceManagement.DeleteTroubleshootingEvents
+    intent: Delete a device troubleshooting event
+    question: Can I delete a troubleshooting event I recorded by mistake?
+  - id: deviceManagement.troubleshootingEvents.GetCount-0f54
+    intent: Count device troubleshooting events
+    question: How many troubleshooting events exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-devicemanagementtroubleshootingevent-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.importedWindowsAutopilotDeviceIdentity API from Microsoft Graph, for devicemanagement.importedwindowsautopilotdeviceidentity.
   name: Microsoft Graph Device Management.imported Windows Autopilot Device Identity API
+  phrasing_intents:
+  - id: deviceManagement.ListImportedWindowsAutopilotDeviceIdentities
+    intent: List imported Windows Autopilot devices
+    question: Which Windows Autopilot devices have been imported into Intune?
+  - id: deviceManagement.CreateImportedWindowsAutopilotDeviceIdentities
+    intent: Import a Windows Autopilot device
+    question: How do I import a Windows 10 device into Autopilot before it ships?
+  - id: deviceManagement.GetImportedWindowsAutopilotDeviceIdentities
+    intent: Get an imported Windows Autopilot device
+    question: What state is a particular imported Autopilot device in?
+  - id: deviceManagement.UpdateImportedWindowsAutopilotDeviceIdentities
+    intent: Update an imported Windows Autopilot device
+    question: Can I change the user a Windows Autopilot device is assigned to after import?
+  - id: deviceManagement.DeleteImportedWindowsAutopilotDeviceIdentities
+    intent: Delete an imported Windows Autopilot device
+    question: How do I remove an imported Windows Autopilot device from Intune?
+  - id: deviceManagement.importedWindowsAutopilotDeviceIdentities.GetCount-36aa
+    intent: Count imported Windows Autopilot devices
+    question: How many Windows Autopilot devices have been imported?
+  - id: deviceManagement.importedWindowsAutopilotDeviceIdentities.import
+    intent: Import Windows Autopilot devices in bulk
+    question: How do I bulk import several Windows Autopilot devices at once?
+  phrasing_ops: 7
   slug: microsoft-graph-devicemanagement-importedwindowsautopilotdeviceidentity-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.iosUpdateDeviceStatus API from Microsoft Graph, for devicemanagement.iosupdatedevicestatus.
   name: Microsoft Graph Device Management.ios Update Device Status API
+  phrasing_intents:
+  - id: deviceManagement.ListIosUpdateStatuses
+    intent: List iOS update installation statuses
+    question: Which iOS devices are still waiting for an update?
+  - id: deviceManagement.CreateIosUpdateStatuses
+    intent: Report an iOS update status
+    question: How do I report that an iOS device has installed an update?
+  - id: deviceManagement.GetIosUpdateStatuses
+    intent: Get an iOS update status
+    question: Did a specific iOS device report its update status?
+  - id: deviceManagement.UpdateIosUpdateStatuses
+    intent: Update an iOS update status
+    question: How do I correct the install status of an iOS device?
+  - id: deviceManagement.DeleteIosUpdateStatuses
+    intent: Delete an iOS update status
+    question: Can I remove a stale iOS update status report?
+  - id: deviceManagement.iosUpdateStatuses.GetCount-c734
+    intent: Count iOS update statuses
+    question: How many devices have iOS update statuses?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-iosupdatedevicestatus-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.managedDevice API from Microsoft Graph, for devicemanagement.manageddevice.
   name: Microsoft Graph Device Management.managed Device API
+  phrasing_intents:
+  - id: deviceManagement.ListManagedDevices
+    intent: List managed devices
+    question: Which devices are managed by Intune?
+  - id: deviceManagement.CreateManagedDevices
+    intent: Enroll a new managed device
+    question: How do I enroll a new iPhone into Intune management?
+  - id: deviceManagement.GetManagedDevices
+    intent: Get a managed device
+    question: What is the compliance state of a specific managed device?
+  - id: deviceManagement.UpdateManagedDevices
+    intent: Update a managed device
+    question: Can I change the notes on a managed device?
+  - id: deviceManagement.DeleteManagedDevices
+    intent: Unenroll a managed device
+    question: How do I remove a device from Intune management?
+  - id: deviceManagement.managedDevices.GetDeviceCategory
+    intent: Get a managed device's category
+    question: Which device category is a managed device assigned to?
+  - id: deviceManagement.managedDevices.UpdateDeviceCategory
+    intent: Set an MDM-managed device's device category
+    question: How do I move a managed device into a different device category?
+  - id: deviceManagement.managedDevices.DeleteDeviceCategory
+    intent: Remove a managed device's category
+    question: How do I clear the category on a managed device?
+  phrasing_ops: 59
   slug: microsoft-graph-devicemanagement-manageddevice-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.managedDeviceOverview API from Microsoft Graph, for devicemanagement.manageddeviceoverview.
   name: Microsoft Graph Device Management.managed Device Overview API
+  phrasing_intents:
+  - id: deviceManagement.GetManagedDeviceOverview
+    intent: Get the device management overview
+    question: How many devices are managed in Intune, and what is their compliance status?
+  phrasing_ops: 1
   slug: microsoft-graph-devicemanagement-manageddeviceoverview-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.mobileAppTroubleshootingEvent API from Microsoft Graph, for devicemanagement.mobileapptroubleshootingevent.
   name: Microsoft Graph Device Management.mobile App Troubleshooting Event API
+  phrasing_intents:
+  - id: deviceManagement.ListMobileAppTroubleshootingEvents
+    intent: List mobile app troubleshooting events
+    question: Which mobile app troubleshooting events have been recorded for my apps?
+  - id: deviceManagement.CreateMobileAppTroubleshootingEvents
+    intent: Start a mobile app troubleshooting event
+    question: How do I begin tracking troubleshooting for a mobile app?
+  - id: deviceManagement.GetMobileAppTroubleshootingEvents
+    intent: Get a mobile app troubleshooting event
+    question: What details are stored in one mobile app troubleshooting event?
+  - id: deviceManagement.UpdateMobileAppTroubleshootingEvents
+    intent: Update a mobile app troubleshooting event
+    question: Can I change the type of an existing mobile app troubleshooting event?
+  - id: deviceManagement.DeleteMobileAppTroubleshootingEvents
+    intent: Delete a mobile app troubleshooting event
+    question: How do I remove a mobile app troubleshooting event?
+  - id: deviceManagement.mobileAppTroubleshootingEvents.ListAppLogCollectionRequests
+    intent: List app log upload requests for a troubleshooting event
+    question: What log upload requests have been issued for a mobile app troubleshooting event?
+  - id: deviceManagement.mobileAppTroubleshootingEvents.CreateAppLogCollectionRequests
+    intent: Request logs for an app troubleshooting event
+    question: How do I ask for app logs to be collected during troubleshooting?
+  - id: deviceManagement.mobileAppTroubleshootingEvents.GetAppLogCollectionRequests
+    intent: Get an app log upload request for a troubleshooting event
+    question: Did the app upload contain the logs for a particular troubleshooting event?
+  phrasing_ops: 13
   slug: microsoft-graph-devicemanagement-mobileapptroubleshootingevent-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.mobileThreatDefenseConnector API from Microsoft Graph, for devicemanagement.mobilethreatdefenseconnector.
   name: Microsoft Graph Device Management.mobile Threat Defense Connector API
+  phrasing_intents:
+  - id: deviceManagement.ListMobileThreatDefenseConnectors
+    intent: List Mobile Threat Defense connectors
+    question: Which Mobile Threat Defense connectors are configured in my tenant?
+  - id: deviceManagement.CreateMobileThreatDefenseConnectors
+    intent: Connect a Mobile Threat Defense partner
+    question: How do I connect a partner for mobile threat defense?
+  - id: deviceManagement.GetMobileThreatDefenseConnectors
+    intent: Get a Mobile Threat Defense connector
+    question: What state is one Mobile Threat Defense connector in?
+  - id: deviceManagement.UpdateMobileThreatDefenseConnectors
+    intent: Update a Mobile Threat Defense connector
+    question: Can I change the heartbeat threshold of a Mobile Threat Defense connector?
+  - id: deviceManagement.DeleteMobileThreatDefenseConnectors
+    intent: Remove a Mobile Threat Defense connector
+    question: How do I disconnect a Mobile Threat Defense partner?
+  - id: deviceManagement.mobileThreatDefenseConnectors.GetCount-7a2a
+    intent: Count Mobile Threat Defense connectors
+    question: How many Mobile Threat Defense connectors are configured?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-mobilethreatdefenseconnector-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.notificationMessageTemplate API from Microsoft Graph, for devicemanagement.notificationmessagetemplate.
   name: Microsoft Graph Device Management.notification Message Template API
+  phrasing_intents:
+  - id: deviceManagement.ListNotificationMessageTemplates
+    intent: List notification message templates
+    question: What notification message templates are available for sending to devices?
+  - id: deviceManagement.CreateNotificationMessageTemplates
+    intent: Create a notification message template
+    question: How do I create a new template for device notification messages?
+  - id: deviceManagement.GetNotificationMessageTemplates
+    intent: Get a notification message template
+    question: How do I view one notification message template?
+  - id: deviceManagement.UpdateNotificationMessageTemplates
+    intent: Update a notification message template
+    question: How do I change the display name of a notification message template?
+  - id: deviceManagement.DeleteNotificationMessageTemplates
+    intent: Delete a notification message template
+    question: How do I delete a notification message template?
+  - id: deviceManagement.notificationMessageTemplates.ListLocalizedNotificationMessages
+    intent: List localized messages on a template
+    question: What localized messages are defined on a notification message template?
+  - id: deviceManagement.notificationMessageTemplates.CreateLocalizedNotificationMessages
+    intent: Add a localized message to a template
+    question: How do I add a message in a specific language to a notification message template?
+  - id: deviceManagement.notificationMessageTemplates.GetLocalizedNotificationMessages
+    intent: Get one localized message on a template
+    question: How do I read a single localized message on a notification message template?
+  phrasing_ops: 13
   slug: microsoft-graph-devicemanagement-notificationmessagetemplate-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.onPremisesConditionalAccessSettings API from Microsoft Graph, for devicemanagement.onpremisesconditionalaccesssettings.
   name: Microsoft Graph Device Management.on Premises Conditional Access Settings API
+  phrasing_intents:
+  - id: deviceManagement.GetConditionalAccessSettings
+    intent: Get on-premises conditional access settings
+    question: Is on-premises conditional access enabled for my organization?
+  - id: deviceManagement.UpdateConditionalAccessSettings
+    intent: Update on-premises conditional access settings
+    question: How do I turn on on-premises conditional access for my organization?
+  - id: deviceManagement.DeleteConditionalAccessSettings
+    intent: Delete on-premises conditional access settings
+    question: Can I remove the on-premises conditional access settings?
+  phrasing_ops: 3
   slug: microsoft-graph-devicemanagement-onpremisesconditionalaccesssettings-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.remoteAssistancePartner API from Microsoft Graph, for devicemanagement.remoteassistancepartner.
   name: Microsoft Graph Device Management.remote Assistance Partner API
+  phrasing_intents:
+  - id: deviceManagement.ListRemoteAssistancePartners
+    intent: List remote assistance partners
+    question: Which remote assistance partners are connected to my Intune tenant?
+  - id: deviceManagement.CreateRemoteAssistancePartners
+    intent: Add a remote assistance partner
+    question: How do I add a remote assistance partner to Intune?
+  - id: deviceManagement.GetRemoteAssistancePartners
+    intent: Get a remote assistance partner
+    question: When did a particular remote assistance partner last connect?
+  - id: deviceManagement.UpdateRemoteAssistancePartners
+    intent: Update a remote assistance partner
+    question: Can I change the onboarding URL of an existing remote assistance partner?
+  - id: deviceManagement.DeleteRemoteAssistancePartners
+    intent: Remove a remote assistance partner
+    question: How do I disconnect a remote assistance partner from Intune?
+  - id: deviceManagement.remoteAssistancePartners.remoteAssistancePartner.beginOnboarding
+    intent: Start onboarding a remote assistance partner
+    question: How do I start onboarding a remote assistance partner?
+  - id: deviceManagement.remoteAssistancePartners.remoteAssistancePartner.disconnect
+    intent: Disconnect a remote assistance partner
+    question: How do I remove the active TeamViewer connector from a remote assistance partner?
+  - id: deviceManagement.remoteAssistancePartners.GetCount-427d
+    intent: Count remote assistance partners
+    question: How many remote assistance partners are connected to Intune?
+  phrasing_ops: 8
   slug: microsoft-graph-devicemanagement-remoteassistancepartner-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.resourceOperation API from Microsoft Graph, for devicemanagement.resourceoperation.
   name: Microsoft Graph Device Management.resource Operation API
+  phrasing_intents:
+  - id: deviceManagement.ListResourceOperations
+    intent: List resource operations
+    question: What resource operations are defined for device management?
+  - id: deviceManagement.CreateResourceOperations
+    intent: Create a resource operation
+    question: How do I add a new action to the device management resource operations?
+  - id: deviceManagement.GetResourceOperations
+    intent: Get a resource operation
+    question: What action and resource does a given resource operation perform?
+  - id: deviceManagement.UpdateResourceOperations
+    intent: Update a resource operation
+    question: Can I rename an existing resource operation?
+  - id: deviceManagement.DeleteResourceOperations
+    intent: Delete a resource operation
+    question: How do I remove a resource operation?
+  - id: deviceManagement.resourceOperations.GetCount-db11
+    intent: Count resource operations
+    question: How many resource operations exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-resourceoperation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.roleDefinition API from Microsoft Graph, for devicemanagement.roledefinition.
   name: Microsoft Graph Device Management.role Definition API
+  phrasing_intents:
+  - id: deviceManagement.ListRoleDefinitions
+    intent: List custom role definitions
+    question: Which custom role definitions are defined in Intune for device management?
+  - id: deviceManagement.CreateRoleDefinitions
+    intent: Create a custom role definition
+    question: How do I define a custom role with its own set of permissions?
+  - id: deviceManagement.GetRoleDefinitions
+    intent: Get a role definition
+    question: What permissions does a particular role definition grant?
+  - id: deviceManagement.UpdateRoleDefinitions
+    intent: Update a role definition
+    question: Can I rename an existing role definition?
+  - id: deviceManagement.DeleteRoleDefinitions
+    intent: Delete a role definition
+    question: How do I remove a custom role definition?
+  - id: deviceManagement.roleDefinitions.ListRoleAssignments
+    intent: List role assignments for a role
+    question: Who holds a given role across the tenant?
+  - id: deviceManagement.roleDefinitions.CreateRoleAssignments
+    intent: Assign a role to a scope
+    question: How do I assign a role to a group of users in a scope?
+  - id: deviceManagement.roleDefinitions.GetRoleAssignments
+    intent: Get a role assignment
+    question: What scope and description does one role assignment have?
+  phrasing_ops: 13
   slug: microsoft-graph-devicemanagement-roledefinition-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.softwareUpdateStatusSummary API from Microsoft Graph, for devicemanagement.softwareupdatestatussummary.
   name: Microsoft Graph Device Management.software Update Status Summary API
+  phrasing_intents:
+  - id: deviceManagement.GetSoftwareUpdateStatusSummary
+    intent: Get the software update status summary
+    question: How many devices are pending, compliant or failed software updates?
+  phrasing_ops: 1
   slug: microsoft-graph-devicemanagement-softwareupdatestatussummary-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.termsAndConditions API from Microsoft Graph, for devicemanagement.termsandconditions.
   name: Microsoft Graph Device Management.terms And Conditions API
+  phrasing_intents:
+  - id: deviceManagement.ListTermsAndConditions
+    intent: List terms and conditions
+    question: What terms and conditions are configured for device management?
+  - id: deviceManagement.CreateTermsAndConditions
+    intent: Create terms and conditions
+    question: How do I create a new terms and conditions policy?
+  - id: deviceManagement.GetTermsAndConditions
+    intent: Get terms and conditions
+    question: What title and body text does a specific T&C policy have?
+  - id: deviceManagement.UpdateTermsAndConditions
+    intent: Update terms and conditions
+    question: Can I change the body text of an existing T&C policy?
+  - id: deviceManagement.DeleteTermsAndConditions
+    intent: Delete terms and conditions
+    question: How do I delete a terms and conditions policy?
+  - id: deviceManagement.termsAndConditions.ListAcceptanceStatuses
+    intent: List acceptance statuses for T&C
+    question: Which users have accepted a given terms and conditions policy?
+  - id: deviceManagement.termsAndConditions.CreateAcceptanceStatuses
+    intent: Record a user's T&C acceptance
+    question: How do I record that a user accepted the terms and conditions?
+  - id: deviceManagement.termsAndConditions.GetAcceptanceStatuses
+    intent: Get one T&C acceptance status
+    question: What version did a specific user accept on a T&C policy?
+  phrasing_ops: 19
   slug: microsoft-graph-devicemanagement-termsandconditions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsAppHealthApplicationPerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthapplicationperformance.
   name: Microsoft Graph Device Management.user Experience Analytics App Health Application Performance API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsAppHealthApplicationPerformance
+    intent: List app health performance for user experience analytics
+    question: Which Windows apps have the worst crash and hang counts for my users?
+  - id: deviceManagement.CreateUserExperienceAnalyticsAppHealthApplicationPerformance
+    intent: Report an app health performance record
+    question: How do I send crash and hang counts for an app to user experience analytics?
+  - id: deviceManagement.GetUserExperienceAnalyticsAppHealthApplicationPerformance
+    intent: Get an app health performance record
+    question: What is the health score and crash count for one app?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsAppHealthApplicationPerformance
+    intent: Update an app health performance record
+    question: Can I change the crash or hang count on an existing app health record?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsAppHealthApplicationPerformance
+    intent: Delete an app health performance record
+    question: Can I remove an app health performance record?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthApplicationPerformance.GetCount-6ac7
+    intent: Count app health performance records
+    question: How many app health performance records exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthapplicationperformance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByAppVersionDetails API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthappperformancebyappversiondetails.
   name: Microsoft Graph Device Management.user Experience Analytics App Health App Performance By App Version Details API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDetails
+    intent: List app crash performance by version
+    question: Which app versions crash most on my devices?
+  - id: deviceManagement.CreateUserExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDetails
+    intent: Report app crash performance by version
+    question: How do I send crash data for an app version?
+  - id: deviceManagement.GetUserExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDetails
+    intent: Get app crash performance by version
+    question: How many crashes did a specific app version have?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDetails
+    intent: Update app crash performance by version
+    question: Can I change the crash count for an app version?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDetails
+    intent: Delete app crash performance by version
+    question: Can I remove crash performance data for an app version?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDetails.GetCount-2b1f
+    intent: Count app crash performance by version
+    question: How many app version crash records exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthappperformancebyappversiondetails-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByAppVersionDeviceId API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthappperformancebyappversiondevicei
   name: Microsoft Graph Device Management.user Experience Analytics App Health App Performance By App Version Device ID API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDeviceId
+    intent: List app crash performance by app version
+    question: Which app versions crash most on devices in my tenant?
+  - id: deviceManagement.CreateUserExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDeviceId
+    intent: Report app crash performance by app version
+    question: How do I report how many times an app version crashed on a device?
+  - id: deviceManagement.GetUserExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDeviceId
+    intent: Get app crash performance by app version
+    question: How many crashes did a specific app version have on a device?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDeviceId
+    intent: Update an app version's device performance record
+    question: How do I correct the crash count on an existing app health performance record for a device?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDeviceId
+    intent: Delete an app crash performance record
+    question: Can I remove a single app health performance record by app version?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthApplicationPerformanceByAppVersionDeviceId.GetCount-d4df
+    intent: Count app crash performance by app version
+    question: How many app health performance records by app version exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthappperformancebyappversiondeviceid-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByOSVersion API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthappperformancebyosversion.
   name: Microsoft Graph Device Management.user Experience Analytics App Health App Performance By OS Version API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsAppHealthApplicationPerformanceByOSVersion
+    intent: List app health performance by OS version
+    question: Which apps crash most on each Windows version?
+  - id: deviceManagement.CreateUserExperienceAnalyticsAppHealthApplicationPerformanceByOSVersion
+    intent: Create an app health performance record
+    question: How do I add a new app health performance record for a Windows version?
+  - id: deviceManagement.GetUserExperienceAnalyticsAppHealthApplicationPerformanceByOSVersion
+    intent: Get an app health performance record
+    question: What is the mean time to failure for an app on a given OS version?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsAppHealthApplicationPerformanceByOSVersion
+    intent: Update an app health performance record
+    question: Can I correct the crash count on an existing app health record?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsAppHealthApplicationPerformanceByOSVersion
+    intent: Delete an app health performance record
+    question: How do I remove an outdated app health performance record?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthApplicationPerformanceByOSVersion.GetCount-e423
+    intent: Count app health performance records
+    question: How many app health performance records exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthappperformancebyosversion-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsAppHealthDeviceModelPerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthdevicemodelperformance.
   name: Microsoft Graph Device Management.user Experience Analytics App Health Device Model Performance API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsAppHealthDeviceModelPerformance
+    intent: List app health performance by device model
+    question: Which device models have the worst app health scores?
+  - id: deviceManagement.CreateUserExperienceAnalyticsAppHealthDeviceModelPerformance
+    intent: Create a device model app health performance record
+    question: How do I add a new device model's app health performance?
+  - id: deviceManagement.GetUserExperienceAnalyticsAppHealthDeviceModelPerformance
+    intent: Get a device model app health performance record
+    question: What is the app health score for a specific device model?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsAppHealthDeviceModelPerformance
+    intent: Update a device model app health performance record
+    question: Can I change the app health score of a device model?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsAppHealthDeviceModelPerformance
+    intent: Delete a device model app health performance record
+    question: How do I remove a device model's app health record?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthDeviceModelPerformance.GetCount-d8bb
+    intent: Count device model app health performance records
+    question: How many device models have app health performance records?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthdevicemodelperformance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsAppHealthDevicePerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthdeviceperformance.
   name: Microsoft Graph Device Management.user Experience Analytics App Health Device Performance API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsAppHealthDevicePerformance
+    intent: List app health performance per device
+    question: Which devices have the worst app crash and hang counts?
+  - id: deviceManagement.CreateUserExperienceAnalyticsAppHealthDevicePerformance
+    intent: Report app health performance for a device
+    question: How do I send app crash and hang counts for a device into user experience analytics?
+  - id: deviceManagement.GetUserExperienceAnalyticsAppHealthDevicePerformance
+    intent: Get app health performance for one device
+    question: What are the app crash and hang counts for a specific device?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsAppHealthDevicePerformance
+    intent: Update app health performance for a device
+    question: How do I correct the app crash count for a device?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsAppHealthDevicePerformance
+    intent: Delete app health performance for a device
+    question: Can I remove app health performance data for a device?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthDevicePerformance.GetCount-3c87
+    intent: Count app health performance records
+    question: How many app health performance records exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthdeviceperformance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsAppHealthDevicePerformanceDetails API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthdeviceperformancedetails.
   name: Microsoft Graph Device Management.user Experience Analytics App Health Device Performance Details API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsAppHealthDevicePerformanceDetails
+    intent: List app health performance events
+    question: Which apps are performing poorly on devices in my tenant?
+  - id: deviceManagement.CreateUserExperienceAnalyticsAppHealthDevicePerformanceDetails
+    intent: Send an app health performance event
+    question: How do I report an app crash or hang for user experience analytics?
+  - id: deviceManagement.GetUserExperienceAnalyticsAppHealthDevicePerformanceDetails
+    intent: Get an app health performance event
+    question: What app and device does a specific app health event record?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsAppHealthDevicePerformanceDetails
+    intent: Update an app health performance event
+    question: Can I correct the app or device name on an existing app health event?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsAppHealthDevicePerformanceDetails
+    intent: Delete an app health performance event
+    question: Can I remove an app health performance event from analytics?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthDevicePerformanceDetails.GetCount-4666
+    intent: Count app health performance events
+    question: How many app health performance events are in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthdeviceperformancedetails-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsAppHealthOSVersionPerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthosversionperformance.
   name: Microsoft Graph Device Management.user Experience Analytics App Health OS Version Performance API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsAppHealthOSVersionPerformance
+    intent: List OS version app health performance
+    question: Which OS versions have the worst app health scores?
+  - id: deviceManagement.CreateUserExperienceAnalyticsAppHealthOSVersionPerformance
+    intent: Record OS version app health performance
+    question: How do I report the app health score for a specific OS version?
+  - id: deviceManagement.GetUserExperienceAnalyticsAppHealthOSVersionPerformance
+    intent: Get OS version app health performance
+    question: What is the app health score for one OS version?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsAppHealthOSVersionPerformance
+    intent: Update OS version app health performance
+    question: Can I change the app health score for an OS version?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsAppHealthOSVersionPerformance
+    intent: Delete OS version app health performance
+    question: Can I remove an OS version's app health record?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthOSVersionPerformance.GetCount-d1f0
+    intent: Count OS version app health records
+    question: How many OS versions have app health performance data?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthosversionperformance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsBaseline API from Microsoft Graph, for devicemanagement.userexperienceanalyticsbaseline.
   name: Microsoft Graph Device Management.user Experience Analytics Baseline API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsBaselines
+    intent: List user experience analytics baselines
+    question: What user experience analytics baselines are available for my devices?
+  - id: deviceManagement.CreateUserExperienceAnalyticsBaselines
+    intent: Create a user experience analytics baseline
+    question: How do I create a custom user experience analytics baseline?
+  - id: deviceManagement.GetUserExperienceAnalyticsBaselines
+    intent: Get a user experience analytics baseline
+    question: What metrics does a particular user experience analytics baseline contain?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsBaselines
+    intent: Update a user experience analytics baseline
+    question: Can I rename an existing user experience analytics baseline?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsBaselines
+    intent: Delete a user experience analytics baseline
+    question: How do I delete a custom user experience analytics baseline?
+  - id: deviceManagement.userExperienceAnalyticsBaselines.GetAppHealthMetrics
+    intent: Get app health metrics for a baseline
+    question: What application health scores does a baseline report?
+  - id: deviceManagement.userExperienceAnalyticsBaselines.GetBatteryHealthMetrics
+    intent: Get battery health metrics for a baseline
+    question: How long do devices in a baseline typically last on a charge?
+  - id: deviceManagement.userExperienceAnalyticsBaselines.GetBestPracticesMetrics
+    intent: Get best practices metrics for a baseline
+    question: What best practices scores does a baseline report?
+  phrasing_ops: 13
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsbaseline-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsCategory API from Microsoft Graph, for devicemanagement.userexperienceanalyticscategory.
   name: Microsoft Graph Device Management.user Experience Analytics Category API
+  phrasing_intents:
+  - id: deviceManagement.GetUserExperienceAnalyticsAppHealthOverview
+    intent: Get the app health overview
+    question: What is the overall app health overview for user experience analytics?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsAppHealthOverview
+    intent: Update app health insights
+    question: How do I update the app health overview insights?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsAppHealthOverview
+    intent: Delete the app health overview
+    question: How do I delete the app health overview?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthOverview.ListMetricValues
+    intent: List app health metric values
+    question: What metric values are in the app health overview?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthOverview.CreateMetricValues
+    intent: Add a metric value to the app health overview
+    question: How do I add a new metric value to the app health overview?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthOverview.GetMetricValues
+    intent: Get an app health metric value
+    question: What is a specific metric value in the app health overview?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthOverview.UpdateMetricValues
+    intent: Update an app health metric value
+    question: Can I change an existing metric value in the app health overview?
+  - id: deviceManagement.userExperienceAnalyticsAppHealthOverview.DeleteMetricValues
+    intent: Delete an app health metric value
+    question: How do I remove a metric value from the app health overview?
+  phrasing_ops: 21
   slug: microsoft-graph-devicemanagement-userexperienceanalyticscategory-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsDevicePerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsdeviceperformance.
   name: Microsoft Graph Device Management.user Experience Analytics Device Performance API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsDevicePerformance
+    intent: List device performance analytics
+    question: Which devices have the worst boot and login performance?
+  - id: deviceManagement.CreateUserExperienceAnalyticsDevicePerformance
+    intent: Report device performance analytics
+    question: How do I send a device's boot and login scores into user experience analytics?
+  - id: deviceManagement.GetUserExperienceAnalyticsDevicePerformance
+    intent: Get one device's performance analytics
+    question: What are the boot and login scores for a specific device?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsDevicePerformance
+    intent: Update device performance analytics
+    question: Can I correct the boot score on a device's analytics record?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsDevicePerformance
+    intent: Delete device performance analytics
+    question: Can I remove a device's performance analytics record?
+  - id: deviceManagement.userExperienceAnalyticsDevicePerformance.GetCount-7e9c
+    intent: Count device performance analytics
+    question: How many devices have performance analytics records?
+  - id: deviceManagement.userExperienceAnalyticsDevicePerformance.summarizeDevicePerformanceDevices
+    intent: Summarize device performance by a category
+    question: How do I group device performance analytics by manufacturer or model?
+  phrasing_ops: 7
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsdeviceperformance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsDeviceScores API from Microsoft Graph, for devicemanagement.userexperienceanalyticsdevicescores.
   name: Microsoft Graph Device Management.user Experience Analytics Device Scores API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsDeviceScores
+    intent: List device experience scores
+    question: Which devices have the lowest startup performance scores?
+  - id: deviceManagement.CreateUserExperienceAnalyticsDeviceScores
+    intent: Record a device experience score
+    question: How do I record a device's app reliability score?
+  - id: deviceManagement.GetUserExperienceAnalyticsDeviceScores
+    intent: Get a device experience score
+    question: What is the work-from-anywhere score of a specific device?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsDeviceScores
+    intent: Update a device experience score
+    question: Can I change a device's startup performance score?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsDeviceScores
+    intent: Delete a device experience score
+    question: How do I delete a device experience score record?
+  - id: deviceManagement.userExperienceAnalyticsDeviceScores.GetCount-396a
+    intent: Count device experience scores
+    question: How many devices have experience scores?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicescores-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsDeviceStartupHistory API from Microsoft Graph, for devicemanagement.userexperienceanalyticsdevicestartuphistory.
   name: Microsoft Graph Device Management.user Experience Analytics Device Startup History API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsDeviceStartupHistory
+    intent: List device startup history records
+    question: How long does it take devices to boot and log in, according to user experience analytics?
+  - id: deviceManagement.CreateUserExperienceAnalyticsDeviceStartupHistory
+    intent: Record a device startup history entry
+    question: How do I submit a device's boot and login times for user experience analytics?
+  - id: deviceManagement.GetUserExperienceAnalyticsDeviceStartupHistory
+    intent: Get a device startup history record
+    question: What were the core boot and login times for one device startup?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsDeviceStartupHistory
+    intent: Update a device's startup history
+    question: Can I edit a device's startup history record?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsDeviceStartupHistory
+    intent: Delete a device startup history record
+    question: How do I remove a device startup history entry?
+  - id: deviceManagement.userExperienceAnalyticsDeviceStartupHistory.GetCount-a819
+    intent: Count device startup history records
+    question: How many device startup history records exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicestartuphistory-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsDeviceStartupProcess API from Microsoft Graph, for devicemanagement.userexperienceanalyticsdevicestartupprocess.
   name: Microsoft Graph Device Management.user Experience Analytics Device Startup Process API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsDeviceStartupProcesses
+    intent: List devices' startup processes
+    question: Which apps on my devices take the longest to start up?
+  - id: deviceManagement.CreateUserExperienceAnalyticsDeviceStartupProcesses
+    intent: Record a startup process
+    question: How do I report a process that starts up on a device?
+  - id: deviceManagement.GetUserExperienceAnalyticsDeviceStartupProcesses
+    intent: Get a startup process
+    question: What startup impact does a specific process have?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsDeviceStartupProcesses
+    intent: Update a startup process
+    question: Can I change the startup impact of a process?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsDeviceStartupProcesses
+    intent: Delete a startup process
+    question: Can I remove a recorded startup process?
+  - id: deviceManagement.userExperienceAnalyticsDeviceStartupProcesses.GetCount-f629
+    intent: Count startup processes
+    question: How many startup processes have been recorded?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicestartupprocess-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsDeviceStartupProcessPerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsdevicestartupprocessperformance.
   name: Microsoft Graph Device Management.user Experience Analytics Device Startup Process Performance API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsDeviceStartupProcessPerformance
+    intent: List startup process performance
+    question: Which startup processes slow down my devices most?
+  - id: deviceManagement.CreateUserExperienceAnalyticsDeviceStartupProcessPerformance
+    intent: Report a startup process performance
+    question: How do I report how long a startup process takes?
+  - id: deviceManagement.GetUserExperienceAnalyticsDeviceStartupProcessPerformance
+    intent: Get one startup process performance
+    question: What is the median startup impact of a specific process?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsDeviceStartupProcessPerformance
+    intent: Update a startup process performance record
+    question: Can I correct the median startup impact for a process?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsDeviceStartupProcessPerformance
+    intent: Delete a startup process performance record
+    question: Can I remove a startup process performance record?
+  - id: deviceManagement.userExperienceAnalyticsDeviceStartupProcessPerformance.GetCount-2dec
+    intent: Count startup process performance records
+    question: How many startup process performance records exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicestartupprocessperformance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsMetricHistory API from Microsoft Graph, for devicemanagement.userexperienceanalyticsmetrichistory.
   name: Microsoft Graph Device Management.user Experience Analytics Metric History API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsMetricHistory
+    intent: List user experience analytics metric history
+    question: What user experience analytics metrics have been recorded for my devices?
+  - id: deviceManagement.CreateUserExperienceAnalyticsMetricHistory
+    intent: Record a user experience analytics metric
+    question: How do I record a custom user experience analytics metric for a device?
+  - id: deviceManagement.GetUserExperienceAnalyticsMetricHistory
+    intent: Get a user experience analytics metric history entry
+    question: What metric values are stored in a user experience analytics metric history entry?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsMetricHistory
+    intent: Update a user experience analytics metric history entry
+    question: Can I change the metric type on an existing user experience analytics metric history entry?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsMetricHistory
+    intent: Delete a user experience analytics metric history entry
+    question: How do I remove a user experience analytics metric history entry?
+  - id: deviceManagement.userExperienceAnalyticsMetricHistory.GetCount-6671
+    intent: Count UEA metric history records
+    question: How many user experience analytics metric history records exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsmetrichistory-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsModelScores API from Microsoft Graph, for devicemanagement.userexperienceanalyticsmodelscores.
   name: Microsoft Graph Device Management.user Experience Analytics Model Scores API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsModelScores
+    intent: List device model experience scores
+    question: Which device models have the lowest startup performance scores?
+  - id: deviceManagement.CreateUserExperienceAnalyticsModelScores
+    intent: Create a device model experience score record
+    question: How do I record a startup performance score for a device model?
+  - id: deviceManagement.GetUserExperienceAnalyticsModelScores
+    intent: Get a model score for a device model
+    question: What is the AI model health score for a particular laptop model?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsModelScores
+    intent: Update a device model experience score
+    question: Can I raise the battery health score for a device model?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsModelScores
+    intent: Delete a device model experience score
+    question: How do I remove a model's experience analytics score?
+  - id: deviceManagement.userExperienceAnalyticsModelScores.GetCount-aff3
+    intent: Count device model experience scores
+    question: How many device model experience scores exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsmodelscores-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsOverview API from Microsoft Graph, for devicemanagement.userexperienceanalyticsoverview.
   name: Microsoft Graph Device Management.user Experience Analytics Overview API
+  phrasing_intents:
+  - id: deviceManagement.GetUserExperienceAnalyticsOverview
+    intent: Get the user experience analytics overview
+    question: What does the user experience analytics overview report?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsOverview
+    intent: Update the user experience analytics overview
+    question: How do I update the user experience analytics overview?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsOverview
+    intent: Delete the user experience analytics overview
+    question: Can I delete the user experience analytics overview?
+  phrasing_ops: 3
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsoverview-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsScoreHistory API from Microsoft Graph, for devicemanagement.userexperienceanalyticsscorehistory.
   name: Microsoft Graph Device Management.user Experience Analytics Score History API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsScoreHistory
+    intent: List device startup score history
+    question: What has been the startup score history of my devices?
+  - id: deviceManagement.CreateUserExperienceAnalyticsScoreHistory
+    intent: Record a device startup score history entry
+    question: How do I record a device's startup score history?
+  - id: deviceManagement.GetUserExperienceAnalyticsScoreHistory
+    intent: Get a device startup score history entry
+    question: What startup score history is recorded for a specific device?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsScoreHistory
+    intent: Update a device startup score history entry
+    question: Can I update an existing device startup score history entry?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsScoreHistory
+    intent: Delete a device startup score history entry
+    question: How do I delete a device startup score history entry?
+  - id: deviceManagement.userExperienceAnalyticsScoreHistory.GetCount-e5ba
+    intent: Count device startup score history entries
+    question: How many device startup score history entries exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsscorehistory-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsWorkFromAnywhereHardwareReadinessMetric API from Microsoft Graph, for devicemanagement.userexperienceanalyticsworkfromanywherehardwarereadinessmetric.
   name: Microsoft Graph Device Management.user Experience Analytics Work From Anywhere Hardware Readiness Metric API
+  phrasing_intents:
+  - id: deviceManagement.GetUserExperienceAnalyticsWorkFromAnywhereHardwareReadinessMetric
+    intent: Get work-from-anywhere hardware readiness metrics
+    question: What percentage of my devices fail the OS check for work-from-anywhere readiness?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsWorkFromAnywhereHardwareReadinessMetric
+    intent: Update work-from-anywhere hardware readiness metric
+    question: Can I update the work-from-anywhere hardware readiness metric through the Graph API?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsWorkFromAnywhereHardwareReadinessMetric
+    intent: Delete the work-from-anywhere hardware readiness metric
+    question: Can I delete the work-from-anywhere hardware readiness metric?
+  phrasing_ops: 3
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsworkfromanywherehardwarereadinessmetric-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsWorkFromAnywhereMetric API from Microsoft Graph, for devicemanagement.userexperienceanalyticsworkfromanywheremetric.
   name: Microsoft Graph Device Management.user Experience Analytics Work From Anywhere Metric API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsWorkFromAnywhereMetrics
+    intent: List Work From Anywhere metrics
+    question: Which devices in our tenant are eligible for Windows 11 upgrade under Work From Anywhere?
+  - id: deviceManagement.CreateUserExperienceAnalyticsWorkFromAnywhereMetrics
+    intent: Create a work-from-anywhere metric
+    question: How do I add a new work-from-anywhere metric?
+  - id: deviceManagement.GetUserExperienceAnalyticsWorkFromAnywhereMetrics
+    intent: Get a work-from-anywhere metric
+    question: What are the details of one work-from-anywhere metric?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsWorkFromAnywhereMetrics
+    intent: Update a work-from-anywhere metric
+    question: Can I change the type of an existing work-from-anywhere metric?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsWorkFromAnywhereMetrics
+    intent: Delete a work-from-anywhere metric
+    question: Can I remove a work-from-anywhere metric?
+  - id: deviceManagement.userExperienceAnalyticsWorkFromAnywhereMetrics.ListMetricDevices
+    intent: List devices in a work-from-anywhere metric
+    question: Which devices are included in a work-from-anywhere metric?
+  - id: deviceManagement.userExperienceAnalyticsWorkFromAnywhereMetrics.CreateMetricDevices
+    intent: Add a device record to a Work From Anywhere metric
+    question: How do I add a new device entry under a Work From Anywhere metric?
+  - id: deviceManagement.userExperienceAnalyticsWorkFromAnywhereMetrics.GetMetricDevices
+    intent: Get a device in a work-from-anywhere metric
+    question: What are the details of one device in a work-from-anywhere metric?
+  phrasing_ops: 12
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsworkfromanywheremetric-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.userExperienceAnalyticsWorkFromAnywhereModelPerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsworkfromanywheremodelperformance.
   name: Microsoft Graph Device Management.user Experience Analytics Work From Anywhere Model Performance API
+  phrasing_intents:
+  - id: deviceManagement.ListUserExperienceAnalyticsWorkFromAnywhereModelPerformance
+    intent: List device model work-from-anywhere scores
+    question: Which device models score best for work from anywhere?
+  - id: deviceManagement.CreateUserExperienceAnalyticsWorkFromAnywhereModelPerformance
+    intent: Create a device model performance record
+    question: How do I add a new device model's work-from-anywhere performance score?
+  - id: deviceManagement.GetUserExperienceAnalyticsWorkFromAnywhereModelPerformance
+    intent: Get a device model performance record
+    question: What are the work-from-anywhere scores for a specific device model?
+  - id: deviceManagement.UpdateUserExperienceAnalyticsWorkFromAnywhereModelPerformance
+    intent: Update a device model performance record
+    question: Can I change the work-from-anywhere score on an existing model record?
+  - id: deviceManagement.DeleteUserExperienceAnalyticsWorkFromAnywhereModelPerformance
+    intent: Delete a device model performance record
+    question: How do I remove a device model's performance record?
+  - id: deviceManagement.userExperienceAnalyticsWorkFromAnywhereModelPerformance.GetCount-4b25
+    intent: Count device model performance records
+    question: How many device models have work-from-anywhere performance records?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-userexperienceanalyticsworkfromanywheremodelperformance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.virtualEndpoint API from Microsoft Graph, for devicemanagement.virtualendpoint.
   name: Microsoft Graph Device Management.virtual Endpoint API
+  phrasing_intents:
+  - id: deviceManagement.GetVirtualEndpoint
+    intent: Get the Cloud PC virtual endpoint
+    question: What Cloud PC service plans and user settings does my tenant have?
+  - id: deviceManagement.UpdateVirtualEndpoint
+    intent: Update the Cloud PC virtual endpoint settings
+    question: Can I patch the Cloud PC virtual endpoint with a new set of provisioning policies?
+  - id: deviceManagement.DeleteVirtualEndpoint
+    intent: Delete the Cloud PC virtual endpoint
+    question: How do I remove the Cloud PC virtual endpoint from my tenant?
+  - id: deviceManagement.virtualEndpoint.ListAuditEvents
+    intent: List Cloud PC audit events
+    question: Who made changes to Cloud PCs in my tenant?
+  - id: deviceManagement.virtualEndpoint.CreateAuditEvents
+    intent: Create a Cloud PC audit event
+    question: Can I add a custom audit event for Cloud PCs?
+  - id: deviceManagement.virtualEndpoint.GetAuditEvents
+    intent: Get one Cloud PC audit event
+    question: What actor and activity type did a specific Cloud PC audit event record?
+  - id: deviceManagement.virtualEndpoint.UpdateAuditEvents
+    intent: Update a Cloud PC audit event
+    question: Can I edit an existing Cloud PC audit event?
+  - id: deviceManagement.virtualEndpoint.DeleteAuditEvents
+    intent: Delete a Cloud PC audit event
+    question: Can I remove a single Cloud PC audit event?
+  phrasing_ops: 86
   slug: microsoft-graph-devicemanagement-virtualendpoint-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.windowsAutopilotDeviceIdentity API from Microsoft Graph, for devicemanagement.windowsautopilotdeviceidentity.
   name: Microsoft Graph Device Management.windows Autopilot Device Identity API
+  phrasing_intents:
+  - id: deviceManagement.ListWindowsAutopilotDeviceIdentities
+    intent: List Windows Autopilot device identities
+    question: Which Windows Autopilot devices have been enrolled in Intune?
+  - id: deviceManagement.CreateWindowsAutopilotDeviceIdentities
+    intent: Register a Windows Autopilot device identity
+    question: How do I register a new Windows Autopilot device identity?
+  - id: deviceManagement.GetWindowsAutopilotDeviceIdentities
+    intent: Get a Windows Autopilot device identity
+    question: What are the details of one Windows Autopilot device identity?
+  - id: deviceManagement.UpdateWindowsAutopilotDeviceIdentities
+    intent: Update a Windows Autopilot device identity
+    question: Can I change the group tag on an existing Windows Autopilot device identity?
+  - id: deviceManagement.DeleteWindowsAutopilotDeviceIdentities
+    intent: Delete a Windows Autopilot device identity
+    question: How do I remove a Windows Autopilot device identity?
+  - id: deviceManagement.windowsAutopilotDeviceIdentities.windowsAutopilotDeviceIdentity.assignUserToDevice
+    intent: Assign a user to an Autopilot device
+    question: How do I assign a user to a Windows Autopilot device?
+  - id: deviceManagement.windowsAutopilotDeviceIdentities.windowsAutopilotDeviceIdentity.unassignUserFromDevice
+    intent: Unassign a user from an Autopilot device
+    question: How do I unassign a user from a Windows Autopilot device?
+  - id: deviceManagement.windowsAutopilotDeviceIdentities.windowsAutopilotDeviceIdentity.updateDeviceProperties
+    intent: Update properties on an Autopilot device
+    question: Can I change the group tag or display name on an Autopilot device?
+  phrasing_ops: 9
   slug: microsoft-graph-devicemanagement-windowsautopilotdeviceidentity-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.windowsInformationProtectionAppLearningSummary API from Microsoft Graph, for devicemanagement.windowsinformationprotectionapplearningsummary.
   name: Microsoft Graph Device Management.windows Information Protection App Learning Summary API
+  phrasing_intents:
+  - id: deviceManagement.ListWindowsInformationProtectionAppLearningSummaries
+    intent: List app learning summaries for WIP
+    question: Which apps are learning WIP policies on my devices?
+  - id: deviceManagement.CreateWindowsInformationProtectionAppLearningSummaries
+    intent: Create an app learning summary
+    question: How do I add a new app learning summary for WIP?
+  - id: deviceManagement.GetWindowsInformationProtectionAppLearningSummaries
+    intent: Get an app learning summary
+    question: What does one app learning summary show?
+  - id: deviceManagement.UpdateWindowsInformationProtectionAppLearningSummaries
+    intent: Update an app learning summary
+    question: Can I change the device count on an app learning summary?
+  - id: deviceManagement.DeleteWindowsInformationProtectionAppLearningSummaries
+    intent: Delete an app learning summary
+    question: Can I remove an app learning summary?
+  - id: deviceManagement.windowsInformationProtectionAppLearningSummaries.GetCount-07af
+    intent: Count app learning summaries
+    question: How many WIP app learning summaries exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-windowsinformationprotectionapplearningsummary-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.windowsInformationProtectionNetworkLearningSummary API from Microsoft Graph, for devicemanagement.windowsinformationprotectionnetworklearningsummary.
   name: Microsoft Graph Device Management.windows Information Protection Network Learning Summary API
+  phrasing_intents:
+  - id: deviceManagement.ListWindowsInformationProtectionNetworkLearningSummaries
+    intent: List network learning summaries
+    question: Which websites are showing up in Windows information protection network learning?
+  - id: deviceManagement.CreateWindowsInformationProtectionNetworkLearningSummaries
+    intent: Add a network learning summary
+    question: How do I add a new network learning summary for a website?
+  - id: deviceManagement.GetWindowsInformationProtectionNetworkLearningSummaries
+    intent: Get a network learning summary
+    question: How many devices learned about a particular URL?
+  - id: deviceManagement.UpdateWindowsInformationProtectionNetworkLearningSummaries
+    intent: Update a network learning summary
+    question: Can I change the device count on an existing learning summary?
+  - id: deviceManagement.DeleteWindowsInformationProtectionNetworkLearningSummaries
+    intent: Delete a network learning summary
+    question: Can I remove a network learning summary?
+  - id: deviceManagement.windowsInformationProtectionNetworkLearningSummaries.GetCount-c2c3
+    intent: Count network learning summaries
+    question: How many network learning summaries exist?
+  phrasing_ops: 6
   slug: microsoft-graph-devicemanagement-windowsinformationprotectionnetworklearningsummary-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceManagement.windowsMalwareInformation API from Microsoft Graph, for devicemanagement.windowsmalwareinformation.
   name: Microsoft Graph Device Management.windows Malware Information API
+  phrasing_intents:
+  - id: deviceManagement.ListWindowsMalwareInformation
+    intent: List malware detected in the tenant
+    question: Which malware has been detected across my tenant?
+  - id: deviceManagement.CreateWindowsMalwareInformation
+    intent: Record a new malware detection
+    question: How do I report a new malware threat detected in my environment?
+  - id: deviceManagement.GetWindowsMalwareInformation
+    intent: Get a malware detection
+    question: What category and severity does one malware detection have?
+  - id: deviceManagement.UpdateWindowsMalwareInformation
+    intent: Update a malware detection
+    question: Can I change the severity of a malware detection I already recorded?
+  - id: deviceManagement.DeleteWindowsMalwareInformation
+    intent: Delete a malware detection
+    question: How do I remove a malware detection I recorded by mistake?
+  - id: deviceManagement.windowsMalwareInformation.ListDeviceMalwareStates
+    intent: List devices infected by a malware
+    question: Which devices are infected by a given malware?
+  - id: deviceManagement.windowsMalwareInformation.CreateDeviceMalwareStates
+    intent: Record a device's malware state
+    question: How do I record that a specific device is infected with malware?
+  - id: deviceManagement.windowsMalwareInformation.GetDeviceMalwareStates
+    intent: Get one device's malware state
+    question: What threat state is a particular device in for a malware?
+  phrasing_ops: 12
   slug: microsoft-graph-devicemanagement-windowsmalwareinformation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The devices.device.Actions API from Microsoft Graph, for devices.device.actions.
   name: Microsoft Graph Devices.device.Actions API
+  phrasing_intents:
+  - id: devices.device.checkMemberGroups
+    intent: Check which groups a device belongs to
+    question: How do I find out which security groups a device is a member of?
+  - id: devices.device.checkMemberObjects
+    intent: Check which directory objects a device is a member of
+    question: How do I tell which security groups a device is a member of?
+  - id: devices.device.getMemberGroups
+    intent: List all groups a device belongs to
+    question: Which groups is a device a member of, including nested ones?
+  - id: devices.device.getMemberObjects
+    intent: List groups, units and roles a device is in
+    question: What groups, administrative units and directory roles is a device a member of?
+  - id: devices.device.restore
+    intent: Restore a deleted device
+    question: How do I bring back a device I deleted by mistake?
+  - id: devices.getAvailableExtensionProperties
+    intent: List directory extension properties
+    question: Which directory extension properties are available in my tenant?
+  - id: devices.getByIds
+    intent: Get directory objects by ID
+    question: Can I fetch several directory objects at once by their IDs?
+  - id: devices.provision
+    intent: Provision a VDI device
+    question: How do I provision a device for a Virtual Desktop Infrastructure provider?
+  phrasing_ops: 9
   slug: microsoft-graph-devices-device-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Devices device API from Microsoft Graph, for devices device.
   name: Microsoft Graph Devices device API
+  phrasing_intents:
+  - id: devices.device.ListDevice
+    intent: List devices registered in the organization
+    question: Which devices are registered in my Azure AD tenant?
+  - id: devices.device.CreateDevice
+    intent: Register a new device
+    question: How do I register a new device in my tenant?
+  - id: devices.device.GetDevice
+    intent: Get a device by object ID
+    question: How do I look up a device's details using its object ID?
+  - id: devices.device.UpdateDevice
+    intent: Update a device by object ID
+    question: How do I change the display name of a device using its object ID?
+  - id: devices.device.DeleteDevice
+    intent: Delete a device by object ID
+    question: How do I remove a device from my tenant using its object ID?
+  - id: devices.device.GetDeviceByDeviceId
+    intent: Get a device by device ID
+    question: How do I find a device using its device ID?
+  - id: devices.device.UpdateDeviceByDeviceId
+    intent: Update a device's properties
+    question: Can I change a device's display name or model through the device endpoint?
+  - id: devices.device.DeleteDeviceByDeviceId
+    intent: Delete a device by device ID
+    question: How do I delete a device using its device ID?
+  phrasing_ops: 9
   slug: microsoft-graph-devices-device-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The devices.device.Functions API from Microsoft Graph, for devices.device.functions.
   name: Microsoft Graph Devices.device.Functions API
+  phrasing_intents:
+  - id: devices.delta
+    intent: Track changes to devices
+    question: How do I get only the devices that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-devices-device-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The devices.directoryObject API from Microsoft Graph, for devices.directoryobject.
   name: Microsoft Graph Devices.directory Object API
+  phrasing_intents:
+  - id: devices.ListMemberOf
+    intent: List groups and admin units a device belongs to
+    question: Which groups and administrative units is a given device a direct member of?
+  - id: devices.GetMemberOf
+    intent: Get one membership of a device
+    question: Can I read a single group or admin unit membership of a device?
+  - id: devices.GetMemberOf.AsAdministrativeUnit
+    intent: Cast a device membership to an admin unit
+    question: Can I read a device membership as an administrative unit?
+  - id: devices.GetMemberOf.AsGroup
+    intent: Cast a device membership to a group
+    question: Can I read a device membership as a group?
+  - id: devices.memberOf.GetCount-bd14
+    intent: Count a device's memberships
+    question: How many groups and admin units is a device a member of?
+  - id: devices.ListMemberOf.AsAdministrativeUnit
+    intent: List a device's admin units
+    question: Which administrative units is a device a member of?
+  - id: devices.MemberOf.GetCount.AsAdministrativeUnit-dd3f
+    intent: Count a device's admin units
+    question: How many administrative units is a device a member of?
+  - id: devices.ListMemberOf.AsGroup
+    intent: List a device's groups
+    question: Which security groups is a device a member of?
+  phrasing_ops: 54
   slug: microsoft-graph-devices-directoryobject-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Devices extension API from Microsoft Graph, for devices extension.
   name: Microsoft Graph Devices extension API
+  phrasing_intents:
+  - id: devices.ListExtensions
+    intent: List a device's open extensions
+    question: What custom data is stored on a device as open extensions?
+  - id: devices.CreateExtensions
+    intent: Add an open extension to a device
+    question: How do I store custom data on a device with an open extension?
+  - id: devices.GetExtensions
+    intent: Get one extension on a device
+    question: How do I read a single custom extension on a device?
+  - id: devices.UpdateExtensions
+    intent: Update an extension on a device
+    question: How do I change the custom data on a device extension?
+  - id: devices.DeleteExtensions
+    intent: Delete an extension from a device
+    question: How do I remove custom data from a device?
+  - id: devices.extensions.GetCount-40b0
+    intent: Count a device's extensions
+    question: How many open extensions does a device have?
+  phrasing_ops: 6
   slug: microsoft-graph-devices-extension-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.administrativeUnit API from Microsoft Graph, for directory.administrativeunit.
   name: Microsoft Graph Directory.administrative Unit API
+  phrasing_intents:
+  - id: directory.ListAdministrativeUnits
+    intent: List administrative units
+    question: Which administrative units exist in my directory?
+  - id: directory.CreateAdministrativeUnits
+    intent: Create an administrative unit
+    question: How do I create a new administrative unit?
+  - id: directory.GetAdministrativeUnits
+    intent: Get an administrative unit
+    question: What are the properties of one administrative unit?
+  - id: directory.UpdateAdministrativeUnits
+    intent: Update an administrative unit
+    question: How do I rename an existing administrative unit?
+  - id: directory.DeleteAdministrativeUnits
+    intent: Delete an administrative unit
+    question: How do I delete an administrative unit?
+  - id: directory.administrativeUnits.ListExtensions
+    intent: List an administrative unit's extensions
+    question: What open extensions are defined on an administrative unit?
+  - id: directory.administrativeUnits.CreateExtensions
+    intent: Create an extension on an administrative unit
+    question: How do I add a custom extension to an administrative unit?
+  - id: directory.administrativeUnits.GetExtensions
+    intent: Get an administrative unit extension
+    question: What does one extension on an administrative unit contain?
+  phrasing_ops: 44
   slug: microsoft-graph-directory-administrativeunit-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.attributeSet API from Microsoft Graph, for directory.attributeset.
   name: Microsoft Graph Directory.attribute Set API
+  phrasing_intents:
+  - id: directory.ListAttributeSets
+    intent: List custom attribute sets
+    question: Which custom attribute sets have been defined in my tenant?
+  - id: directory.CreateAttributeSets
+    intent: Create a custom attribute set
+    question: How do I create a new attribute set for custom security attributes?
+  - id: directory.GetAttributeSets
+    intent: Get a custom attribute set
+    question: What is the description and max attribute count of one attribute set?
+  - id: directory.UpdateAttributeSets
+    intent: Update a custom attribute set
+    question: Can I change the description of an existing attribute set?
+  - id: directory.DeleteAttributeSets
+    intent: Delete a custom attribute set
+    question: How do I remove an attribute set I no longer use?
+  - id: directory.attributeSets.GetCount-147b
+    intent: Count custom attribute sets
+    question: How many attribute sets exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-directory-attributeset-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.companySubscription API from Microsoft Graph, for directory.companysubscription.
   name: Microsoft Graph Directory.company Subscription API
+  phrasing_intents:
+  - id: directory.ListSubscriptions
+    intent: List commercial subscriptions
+    question: Which commercial subscriptions has our organization acquired?
+  - id: directory.CreateSubscriptions
+    intent: Create a commercial subscription
+    question: How do I add a new commercial subscription to our organization?
+  - id: directory.GetSubscriptions
+    intent: Get a commercial subscription
+    question: What status and license count does one commercial subscription have?
+  - id: directory.UpdateSubscriptions
+    intent: Update a commercial subscription
+    question: Can I change the status of an existing commercial subscription?
+  - id: directory.DeleteSubscriptions
+    intent: Delete a commercial subscription
+    question: How do I remove a commercial subscription we no longer use?
+  - id: directory.subscriptions.GetByCommerceSubscriptionId
+    intent: Get a commercial subscription by commerce ID
+    question: Can I find a company subscription using its commerce subscription ID?
+  - id: directory.subscriptions.UpdateByCommerceSubscriptionId
+    intent: Update a partner commerce subscription
+    question: How do I extend the trial period of a partner subscription?
+  - id: directory.subscriptions.DeleteByCommerceSubscriptionId
+    intent: Delete a partner commerce subscription
+    question: How do I end a partner-created subscription by its commerce subscription ID?
+  phrasing_ops: 9
   slug: microsoft-graph-directory-companysubscription-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.customSecurityAttributeDefinition API from Microsoft Graph, for directory.customsecurityattributedefinition.
   name: Microsoft Graph Directory.custom Security Attribute Definition API
+  phrasing_intents:
+  - id: directory.ListCustomSecurityAttributeDefinitions
+    intent: List custom security attribute definitions
+    question: What custom security attributes are defined in my tenant?
+  - id: directory.CreateCustomSecurityAttributeDefinitions
+    intent: Create a custom security attribute definition
+    question: How do I define a new custom security attribute for labeling directory objects?
+  - id: directory.GetCustomSecurityAttributeDefinitions
+    intent: Get a custom security attribute definition
+    question: What type and status does a particular custom security attribute have?
+  - id: directory.UpdateCustomSecurityAttributeDefinitions
+    intent: Update a custom security attribute definition
+    question: Can I change the status of a custom security attribute definition?
+  - id: directory.DeleteCustomSecurityAttributeDefinitions
+    intent: Delete a custom security attribute definition
+    question: How do I remove a custom security attribute definition I no longer use?
+  - id: directory.customSecurityAttributeDefinitions.ListAllowedValues
+    intent: List allowed values for a custom security attribute
+    question: Which predefined values are allowed for a custom security attribute?
+  - id: directory.customSecurityAttributeDefinitions.CreateAllowedValues
+    intent: Add an allowed value to a custom security attribute
+    question: How do I add a new predefined value to a custom security attribute definition?
+  - id: directory.customSecurityAttributeDefinitions.GetAllowedValues
+    intent: Get an allowed value of a custom security attribute
+    question: What is the status of one predefined value on a custom security attribute?
+  phrasing_ops: 12
   slug: microsoft-graph-directory-customsecurityattributedefinition-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.deviceLocalCredentialInfo API from Microsoft Graph, for directory.devicelocalcredentialinfo.
   name: Microsoft Graph Directory.device Local Credential Info API
+  phrasing_intents:
+  - id: directory.ListDeviceLocalCredentials
+    intent: List devices with backed-up local admin credentials
+    question: Which on-premises devices have their local administrator credentials backed up to Azure AD?
+  - id: directory.CreateDeviceLocalCredentials
+    intent: Back up a device's local admin credentials
+    question: How do I back up the local administrator password of a Windows device to Azure AD?
+  - id: directory.GetDeviceLocalCredentials
+    intent: Get a device's backed-up local credentials
+    question: What are the backed-up local admin credentials for a specific device?
+  - id: directory.UpdateDeviceLocalCredentials
+    intent: Update a device's local credential record
+    question: Can I change the refresh date on an existing device local credential record?
+  - id: directory.DeleteDeviceLocalCredentials
+    intent: Remove a device's local credential record
+    question: Can I delete a device's local credential record from Azure AD?
+  - id: directory.deviceLocalCredentials.GetCount-43fe
+    intent: Count devices with local credentials backed up
+    question: How many devices have local administrator credentials backed up to Azure AD?
+  phrasing_ops: 6
   slug: microsoft-graph-directory-devicelocalcredentialinfo-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Directory directory API from Microsoft Graph, for directory directory.
   name: Microsoft Graph Directory directory API
+  phrasing_intents:
+  - id: directory.directory.GetDirectory
+    intent: Get the directory
+    question: What is the directory object in Microsoft Entra ID?
+  - id: directory.directory.UpdateDirectory
+    intent: Update directory tenant settings
+    question: How do I change the administrative units or Federation settings of my Entra tenant?
+  phrasing_ops: 2
   slug: microsoft-graph-directory-directory-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.directoryObject API from Microsoft Graph, for directory.directoryobject.
   name: Microsoft Graph Directory.directory Object API
+  phrasing_intents:
+  - id: directory.ListDeletedItems
+    intent: List recently deleted directory objects
+    question: Which directory objects were deleted recently?
+  - id: directory.GetDeletedItems
+    intent: Get a recently deleted directory object
+    question: Can I read the properties of one deleted directory object?
+  - id: directory.DeleteDeletedItems
+    intent: Permanently delete a deleted directory object
+    question: Can I permanently delete a directory object from the recycle bin?
+  - id: directory.GetDeletedItems.AsAdministrativeUnit
+    intent: Get a deleted administrative unit
+    question: Can I read a deleted administrative unit from the recycle bin?
+  - id: directory.GetDeletedItems.AsApplication
+    intent: Get a deleted application
+    question: Can I read a deleted application from the recycle bin?
+  - id: directory.deletedItems.directoryObject.checkMemberGroups
+    intent: Check which groups a deleted item belongs to
+    question: Can I check whether a deleted user or group is a member of certain groups?
+  - id: directory.deletedItems.directoryObject.checkMemberObjects
+    intent: Check which objects a deleted item is a member of
+    question: Can I check which objects a deleted user or group is a member of?
+  - id: directory.GetDeletedItems.AsDevice
+    intent: Get a deleted device
+    question: Can I read a deleted device from the recycle bin?
+  phrasing_ops: 30
   slug: microsoft-graph-directory-directoryobject-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.identityProviderBase API from Microsoft Graph, for directory.identityproviderbase.
   name: Microsoft Graph Directory.identity Provider Base API
+  phrasing_intents:
+  - id: directory.ListFederationConfigurations
+    intent: List external identity federation configurations
+    question: Which organizations have external identity federation configured in my tenant?
+  - id: directory.CreateFederationConfigurations
+    intent: Create an external identity federation configuration
+    question: How do I federate my tenant with an organization that uses SAML or WS-Fed?
+  - id: directory.GetFederationConfigurations
+    intent: Get an external identity federation configuration
+    question: What type and display name does a specific federation configuration have?
+  - id: directory.UpdateFederationConfigurations
+    intent: Update an external identity federation configuration
+    question: Can I rename an existing federation configuration?
+  - id: directory.DeleteFederationConfigurations
+    intent: Delete an external identity federation configuration
+    question: How do I remove an organization's federation configuration?
+  - id: directory.federationConfigurations.GetCount-1592
+    intent: Count external identity federation configurations
+    question: How many federation configurations are in my directory?
+  - id: directory.federationConfigurations.availableProviderTypes
+    intent: List supported federation identity provider types
+    question: Which identity provider types can I federate with?
+  phrasing_ops: 7
   slug: microsoft-graph-directory-identityproviderbase-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.onPremisesDirectorySynchronization API from Microsoft Graph, for directory.onpremisesdirectorysynchronization.
   name: Microsoft Graph Directory.on Premises Directory Synchronization API
+  phrasing_intents:
+  - id: directory.ListOnPremisesSynchronization
+    intent: List on-premises directory synchronization settings
+    question: What on-premises directory synchronization settings exist in my tenant?
+  - id: directory.CreateOnPremisesSynchronization
+    intent: Create on-premises directory synchronization settings
+    question: How do I set up on-premises directory synchronization for my tenant?
+  - id: directory.GetOnPremisesSynchronization
+    intent: Get on-premises directory synchronization settings
+    question: What configuration do my on-premises directory synchronization settings have?
+  - id: directory.UpdateOnPremisesSynchronization
+    intent: Update on-premises directory synchronization settings
+    question: Can I change the configuration of existing on-premises directory synchronization settings?
+  - id: directory.DeleteOnPremisesSynchronization
+    intent: Delete on-premises directory synchronization settings
+    question: How do I remove on-premises directory synchronization settings?
+  - id: directory.onPremisesSynchronization.GetCount-df9d
+    intent: Count on-premises directory synchronization settings
+    question: How many on-premises directory synchronization settings does my tenant have?
+  phrasing_ops: 6
   slug: microsoft-graph-directory-onpremisesdirectorysynchronization-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directory.publicKeyInfrastructureRoot API from Microsoft Graph, for directory.publickeyinfrastructureroot.
   name: Microsoft Graph Directory.public Key Infrastructure Root API
+  phrasing_intents:
+  - id: directory.GetPublicKeyInfrastructure
+    intent: Get the public key infrastructure settings
+    question: What public key infrastructure settings are configured for certificate-based auth?
+  - id: directory.UpdatePublicKeyInfrastructure
+    intent: Update the public key infrastructure settings
+    question: Can I change the certificate-based auth configurations in the PKI settings?
+  - id: directory.DeletePublicKeyInfrastructure
+    intent: Delete the public key infrastructure settings
+    question: How do I remove the public key infrastructure settings?
+  - id: directory.publicKeyInfrastructure.ListCertificateBasedAuthConfigurations
+    intent: List certificate-based auth configurations
+    question: Which certificate-based auth configurations exist in my tenant?
+  - id: directory.publicKeyInfrastructure.CreateCertificateBasedAuthConfigurations
+    intent: Create a certificate-based auth configuration
+    question: How do I add a new certificate-based auth configuration?
+  - id: directory.publicKeyInfrastructure.GetCertificateBasedAuthConfigurations
+    intent: Get a certificate-based auth configuration
+    question: What are the properties of one certificate-based auth configuration?
+  - id: directory.publicKeyInfrastructure.UpdateCertificateBasedAuthConfigurations
+    intent: Update a certificate-based auth configuration
+    question: Can I rename a certificate-based auth configuration?
+  - id: directory.publicKeyInfrastructure.DeleteCertificateBasedAuthConfigurations
+    intent: Delete a certificate-based auth configuration
+    question: How do I remove a certificate-based auth configuration?
+  phrasing_ops: 16
   slug: microsoft-graph-directory-publickeyinfrastructureroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directoryObjects.directoryObject.Actions API from Microsoft Graph, for directoryobjects.directoryobject.actions.
   name: Microsoft Graph Directory Objects.directory Object.Actions API
+  phrasing_intents:
+  - id: directoryObjects.directoryObject.checkMemberGroups
+    intent: Check which groups an object belongs to
+    question: How do I find out which groups a user or group is a member of?
+  - id: directoryObjects.directoryObject.checkMemberObjects
+    intent: Check which groups an object is a member of
+    question: Can I check whether an object is a member of a list of groups or administrative units?
+  - id: directoryObjects.directoryObject.getMemberGroups
+    intent: List all groups an object belongs to
+    question: How do I get every group ID that a user is a member of?
+  - id: directoryObjects.directoryObject.getMemberObjects
+    intent: List groups, units and roles an object belongs to
+    question: Which administrative units and directory roles is a user a member of?
+  - id: directoryObjects.directoryObject.restore
+    intent: Restore a recently deleted directory object
+    question: How do I bring back a user or group I deleted from the recycle bin?
+  - id: directoryObjects.getAvailableExtensionProperties
+    intent: List directory extension properties
+    question: What directory extension properties are available in my tenant?
+  - id: directoryObjects.getByIds
+    intent: Get directory objects by ID
+    question: How do I fetch several directory objects by their IDs at once?
+  - id: directoryObjects.validateProperties
+    intent: Validate a group's display name and mail nickname
+    question: Will a proposed group display name pass the naming policy?
+  phrasing_ops: 8
   slug: microsoft-graph-directoryobjects-directoryobject-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directoryObjects.directoryObject API from Microsoft Graph, for directoryobjects.directoryobject.
   name: Microsoft Graph Directory Objects.directory Object API
+  phrasing_intents:
+  - id: directoryObjects.directoryObject.ListDirectoryObject
+    intent: List directory objects
+    question: Which directory objects exist in my tenant?
+  - id: directoryObjects.directoryObject.CreateDirectoryObject
+    intent: Create a directory object
+    question: How do I create a new directory object like a group or user?
+  - id: directoryObjects.directoryObject.GetDirectoryObject
+    intent: Get a directory object
+    question: What properties does a directory object have?
+  - id: directoryObjects.directoryObject.UpdateDirectoryObject
+    intent: Update a directory object
+    question: Can I change the type of an existing directory object?
+  - id: directoryObjects.directoryObject.DeleteDirectoryObject
+    intent: Delete a directory object
+    question: How do I delete a group, user or service principal?
+  - id: directoryObjects.GetCount-3210
+    intent: Count directory objects
+    question: How many directory objects are in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-directoryobjects-directoryobject-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directoryObjects.directoryObject.Functions API from Microsoft Graph, for directoryobjects.directoryobject.functions.
   name: Microsoft Graph Directory Objects.directory Object.Functions API
+  phrasing_intents:
+  - id: directoryObjects.delta
+    intent: Track changes to directory objects
+    question: How do I get only the directory objects that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-directoryobjects-directoryobject-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directoryRoles.directoryObject API from Microsoft Graph, for directoryroles.directoryobject.
   name: Microsoft Graph Directory Roles.directory Object API
+  phrasing_intents:
+  - id: directoryRoles.ListMembers
+    intent: List members of a directory role
+    question: Who holds a given directory role in my Entra tenant?
+  - id: directoryRoles.members.DeleteRefDirectoryObject
+    intent: Remove a member from a directory role
+    question: How do I take a user out of a directory role?
+  - id: directoryRoles.GetMembers.AsApplication
+    intent: Get a directory role member as an application
+    question: What application is a member of a directory role?
+  - id: directoryRoles.GetMembers.AsDevice
+    intent: Get a directory role member as a device
+    question: Which device is a member of a directory role?
+  - id: directoryRoles.GetMembers.AsGroup
+    intent: Get a directory role member as a group
+    question: Which group is a member of a directory role?
+  - id: directoryRoles.GetMembers.AsOrgContact
+    intent: Get a directory role member as an org contact
+    question: Which organizational contact is a member of a directory role?
+  - id: directoryRoles.GetMembers.AsServicePrincipal
+    intent: Get a directory role member as a service principal
+    question: Which service principal is a member of a directory role?
+  - id: directoryRoles.GetMembers.AsUser
+    intent: Get a directory role member as a user
+    question: Which user is a member of a directory role?
+  phrasing_ops: 24
   slug: microsoft-graph-directoryroles-directoryobject-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directoryRoles.directoryRole.Actions API from Microsoft Graph, for directoryroles.directoryrole.actions.
   name: Microsoft Graph Directory Roles.directory Role.Actions API
+  phrasing_intents:
+  - id: directoryRoles.directoryRole.checkMemberGroups
+    intent: Check which groups a directory role member belongs to
+    question: How do I find out which groups a user or group is a member of through a directory role?
+  - id: directoryRoles.directoryRole.checkMemberObjects
+    intent: Check which object IDs belong to a role
+    question: How do I check which directory objects are members of a directory role?
+  - id: directoryRoles.directoryRole.getMemberGroups
+    intent: List groups a directory role member belongs to
+    question: How do I get every group a user or group is a member of through a directory role?
+  - id: directoryRoles.directoryRole.getMemberObjects
+    intent: List objects a directory role member belongs to
+    question: How do I list the administrative units and directory roles a user is a member of through a directory role?
+  - id: directoryRoles.directoryRole.restore
+    intent: Restore a deleted directory object
+    question: How do I restore a user or group I deleted from the directory?
+  - id: directoryRoles.getAvailableExtensionProperties
+    intent: List directory extension properties
+    question: Which directory extension properties are available in my tenant?
+  - id: directoryRoles.getByIds
+    intent: Get directory objects by ID
+    question: How do I fetch several directory objects at once by their IDs?
+  - id: directoryRoles.validateProperties
+    intent: Validate a group's display name and mail nickname
+    question: Is a display name or mail nickname valid for a Microsoft 365 group?
+  phrasing_ops: 8
   slug: microsoft-graph-directoryroles-directoryrole-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directoryRoles.directoryRole API from Microsoft Graph, for directoryroles.directoryrole.
   name: Microsoft Graph Directory Roles.directory Role API
+  phrasing_intents:
+  - id: directoryRoles.directoryRole.ListDirectoryRole
+    intent: List activated directory roles
+    question: Which directory roles are activated in my tenant?
+  - id: directoryRoles.directoryRole.CreateDirectoryRole
+    intent: Activate a directory role
+    question: How do I activate a directory role so I can assign members to it?
+  - id: directoryRoles.directoryRole.GetDirectoryRole
+    intent: Get an activated directory role
+    question: How do I look up an activated directory role by its object ID?
+  - id: directoryRoles.directoryRole.UpdateDirectoryRole
+    intent: Update an activated directory role
+    question: Can I rename an activated directory role?
+  - id: directoryRoles.directoryRole.DeleteDirectoryRole
+    intent: Deactivate a directory role
+    question: How do I deactivate a directory role I no longer need?
+  - id: directoryRoles.directoryRole.GetDirectoryRoleByRoleTemplateId
+    intent: Get a directory role by template ID
+    question: Can I look up a directory role's properties using its template ID?
+  - id: directoryRoles.directoryRole.UpdateDirectoryRoleByRoleTemplateId
+    intent: Update a role by template ID
+    question: Can I rename a directory role using its template ID?
+  - id: directoryRoles.directoryRole.DeleteDirectoryRoleByRoleTemplateId
+    intent: Delete a directory role by template ID
+    question: How do I delete a directory role template?
+  phrasing_ops: 9
   slug: microsoft-graph-directoryroles-directoryrole-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directoryRoles.directoryRole.Functions API from Microsoft Graph, for directoryroles.directoryrole.functions.
   name: Microsoft Graph Directory Roles.directory Role.Functions API
+  phrasing_intents:
+  - id: directoryRoles.delta
+    intent: Track changes to directory roles
+    question: How do I get only the directory roles that were added, changed or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-directoryroles-directoryrole-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directoryRoles.scopedRoleMembership API from Microsoft Graph, for directoryroles.scopedrolemembership.
   name: Microsoft Graph Directory Roles.scoped Role Membership API
+  phrasing_intents:
+  - id: directoryRoles.ListScopedMembers
+    intent: List scoped members of a directory role
+    question: Who holds a scoped role membership in a given directory role?
+  - id: directoryRoles.CreateScopedMembers
+    intent: Add a scoped role membership
+    question: How do I grant a user a role scoped to one administrative unit?
+  - id: directoryRoles.GetScopedMembers
+    intent: Get a scoped role membership
+    question: What administrative unit is a scoped role membership scoped to?
+  - id: directoryRoles.UpdateScopedMembers
+    intent: Update a scoped role membership
+    question: Can I change the administrative unit a scoped role membership is scoped to?
+  - id: directoryRoles.DeleteScopedMembers
+    intent: Remove a scoped role membership
+    question: How do I revoke a user's role scoped to an administrative unit?
+  - id: directoryRoles.scopedMembers.GetCount-b2b2
+    intent: Count scoped members of a directory role
+    question: How many scoped members does a directory role have?
+  phrasing_ops: 6
   slug: microsoft-graph-directoryroles-scopedrolemembership-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directoryRoleTemplates.directoryRoleTemplate.Actions API from Microsoft Graph, for directoryroletemplates.directoryroletemplate.actions.
   name: Microsoft Graph Directory Role Templates.directory Role Template.Actions API
+  phrasing_intents:
+  - id: directoryRoleTemplates.directoryRoleTemplate.checkMemberGroups
+    intent: Check which groups a role template object belongs to
+    question: How do I find out which groups a user or service principal is a member of, using a directory role template?
+  - id: directoryRoleTemplates.directoryRoleTemplate.checkMemberObjects
+    intent: Check which groups a role template object belongs to
+    question: How do I find out which groups a role template object is a member of?
+  - id: directoryRoleTemplates.directoryRoleTemplate.getMemberGroups
+    intent: List groups a role template object belongs to
+    question: How do I get all the group IDs a role template object is a member of?
+  - id: directoryRoleTemplates.directoryRoleTemplate.getMemberObjects
+    intent: Get objects a directory role template is a member of
+    question: Which groups, administrative units and directory roles is a given directory role template a member of?
+  - id: directoryRoleTemplates.directoryRoleTemplate.restore
+    intent: Restore a deleted role template object
+    question: How do I restore a directory role template object I deleted by mistake?
+  - id: directoryRoleTemplates.getAvailableExtensionProperties
+    intent: List extension properties in the directory
+    question: Which directory extension properties are available in my tenant?
+  - id: directoryRoleTemplates.getByIds
+    intent: Get directory objects by ID
+    question: How do I fetch several directory objects at once by their IDs?
+  - id: directoryRoleTemplates.validateProperties
+    intent: Validate a group's display name and mail nickname
+    question: Is a display name and mail nickname valid for a new Microsoft 365 group?
+  phrasing_ops: 8
   slug: microsoft-graph-directoryroletemplates-directoryroletemplate-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directoryRoleTemplates.directoryRoleTemplate API from Microsoft Graph, for directoryroletemplates.directoryroletemplate.
   name: Microsoft Graph Directory Role Templates.directory Role Template API
+  phrasing_intents:
+  - id: directoryRoleTemplates.directoryRoleTemplate.ListDirectoryRoleTemplate
+    intent: List directory role templates
+    question: What directory role templates are available for creating custom roles?
+  - id: directoryRoleTemplates.directoryRoleTemplate.CreateDirectoryRoleTemplate
+    intent: Create a directory role template
+    question: How do I define a new custom role template for directory roles?
+  - id: directoryRoleTemplates.directoryRoleTemplate.GetDirectoryRoleTemplate
+    intent: Get a directory role template
+    question: What display name and description does a directory role template have?
+  - id: directoryRoleTemplates.directoryRoleTemplate.UpdateDirectoryRoleTemplate
+    intent: Update a directory role template
+    question: Can I rename an existing directory role template?
+  - id: directoryRoleTemplates.directoryRoleTemplate.DeleteDirectoryRoleTemplate
+    intent: Delete a directory role template
+    question: How do I remove a custom directory role template?
+  - id: directoryRoleTemplates.GetCount-ed85
+    intent: Count directory role templates
+    question: How many directory role templates exist?
+  phrasing_ops: 6
   slug: microsoft-graph-directoryroletemplates-directoryroletemplate-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The directoryRoleTemplates.directoryRoleTemplate.Functions API from Microsoft Graph, for directoryroletemplates.directoryroletemplate.functions.
   name: Microsoft Graph Directory Role Templates.directory Role Template.Functions API
+  phrasing_intents:
+  - id: directoryRoleTemplates.delta
+    intent: Track changes to directory role templates
+    question: How do I get only the directory role templates that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-directoryroletemplates-directoryroletemplate-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The domainDnsRecords.domainDnsRecord API from Microsoft Graph, for domaindnsrecords.domaindnsrecord.
   name: Microsoft Graph Domain Dns Records.domain Dns Record API
+  phrasing_intents:
+  - id: domainDnsRecords.domainDnsRecord.ListDomainDnsRecord
+    intent: List DNS records for a domain
+    question: What TXT, MX or CNAME records does my custom domain need?
+  - id: domainDnsRecords.domainDnsRecord.CreateDomainDnsRecord
+    intent: Add a DNS record for a domain
+    question: How do I add a TXT record so my custom domain can send email?
+  - id: domainDnsRecords.domainDnsRecord.GetDomainDnsRecord
+    intent: Get one DNS record for a domain
+    question: What type and TTL does a specific DNS record have?
+  - id: domainDnsRecords.domainDnsRecord.UpdateDomainDnsRecord
+    intent: Update a DNS record for a domain
+    question: Can I change the TTL of an existing DNS record?
+  - id: domainDnsRecords.domainDnsRecord.DeleteDomainDnsRecord
+    intent: Delete a DNS record for a domain
+    question: How do I remove a DNS record from my domain?
+  - id: domainDnsRecords.GetCount-96e3
+    intent: Count DNS records for a domain
+    question: How many DNS records does my domain have?
+  phrasing_ops: 6
   slug: microsoft-graph-domaindnsrecords-domaindnsrecord-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The domains.directoryObject API from Microsoft Graph, for domains.directoryobject.
   name: Microsoft Graph Domains.directory Object API
+  phrasing_intents:
+  - id: domains.ListDomainNameReferences
+    intent: List objects that reference a domain
+    question: Which users and groups reference a given domain name?
+  - id: domains.GetDomainNameReferences
+    intent: Get one object that references a domain
+    question: How do I look up a single user or group that references a domain?
+  - id: domains.domainNameReferences.GetCount-a205
+    intent: Count objects referencing a domain
+    question: How many objects reference a particular domain?
+  phrasing_ops: 3
   slug: microsoft-graph-domains-directoryobject-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The domains.domain.Actions API from Microsoft Graph, for domains.domain.actions.
   name: Microsoft Graph Domains.domain.Actions API
+  phrasing_intents:
+  - id: domains.domain.forceDelete
+    intent: Delete a domain by force
+    question: How do I permanently remove a domain from my tenant?
+  - id: domains.domain.promote
+    intent: Promote a subdomain to root
+    question: How do I make a verified subdomain the main domain?
+  - id: domains.domain.verify
+    intent: Verify a domain's ownership
+    question: How do I prove I own a domain before using it?
+  phrasing_ops: 3
   slug: microsoft-graph-domains-domain-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Domains domain API from Microsoft Graph, for domains domain.
   name: Microsoft Graph Domains domain API
+  phrasing_intents:
+  - id: domains.domain.ListDomain
+    intent: List custom domains in the tenant
+    question: Which custom domains have we added to our tenant?
+  - id: domains.domain.CreateDomain
+    intent: Add a custom domain to the tenant
+    question: How do I add a custom domain name to my Microsoft Entra tenant?
+  - id: domains.domain.GetDomain
+    intent: Get a custom domain
+    question: What authentication type and verification status does a custom domain have?
+  - id: domains.domain.UpdateDomain
+    intent: Update a verified custom domain
+    question: Can I change the supported services on a verified domain?
+  - id: domains.domain.DeleteDomain
+    intent: Remove a custom domain from the tenant
+    question: How do I remove a custom domain we no longer use?
+  - id: domains.GetRootDomain
+    intent: Find the root domain of a subdomain
+    question: Which root domain does a subdomain belong to?
+  - id: domains.GetCount-3c31
+    intent: Count custom domains in the tenant
+    question: How many custom domains are in our tenant?
+  phrasing_ops: 7
   slug: microsoft-graph-domains-domain-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The domains.domainDnsRecord API from Microsoft Graph, for domains.domaindnsrecord.
   name: Microsoft Graph Domains.domain Dns Record API
+  phrasing_intents:
+  - id: domains.ListServiceConfigurationRecords
+    intent: List DNS records needed to enable services
+    question: What DNS records do I need to add to my domain's zone file before using Microsoft Online Services?
+  - id: domains.CreateServiceConfigurationRecords
+    intent: Add a DNS record to enable a service
+    question: How do I add a TXT or MX record to my domain so Microsoft Online Services can work?
+  - id: domains.GetServiceConfigurationRecords
+    intent: Get one service configuration DNS record
+    question: What type and label does a specific service configuration DNS record have?
+  - id: domains.UpdateServiceConfigurationRecords
+    intent: Update a service configuration DNS record
+    question: Can I change the TTL of a service configuration DNS record?
+  - id: domains.DeleteServiceConfigurationRecords
+    intent: Remove a service configuration DNS record
+    question: How do I remove a DNS record I added to enable a service?
+  - id: domains.serviceConfigurationRecords.GetCount-999b
+    intent: Count service configuration DNS records
+    question: How many service configuration DNS records does a domain have?
+  - id: domains.ListVerificationDnsRecords
+    intent: List DNS records for domain ownership verification
+    question: What DNS records do I need to add to verify my domain's ownership?
+  - id: domains.CreateVerificationDnsRecords
+    intent: Add a DNS record for domain verification
+    question: How do I add a TXT record to verify my domain with Microsoft Entra ID?
+  phrasing_ops: 12
   slug: microsoft-graph-domains-domaindnsrecord-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The domains.internalDomainFederation API from Microsoft Graph, for domains.internaldomainfederation.
   name: Microsoft Graph Domains.internal Domain Federation API
+  phrasing_intents:
+  - id: domains.ListFederationConfiguration
+    intent: List federation settings for a domain
+    question: What federation configuration is set up for my domain?
+  - id: domains.CreateFederationConfiguration
+    intent: Create a domain federation configuration
+    question: How do I set up federation for a domain?
+  - id: domains.GetFederationConfiguration
+    intent: Get a domain federation configuration
+    question: What are the federation settings of a specific configuration?
+  - id: domains.UpdateFederationConfiguration
+    intent: Update a domain federation configuration
+    question: Can I change the federation settings of a domain?
+  - id: domains.DeleteFederationConfiguration
+    intent: Delete a domain federation configuration
+    question: How do I remove a federation configuration from a domain?
+  - id: domains.federationConfiguration.GetCount-9087
+    intent: Count federation configurations for a domain
+    question: How many federation configurations does a domain have?
+  phrasing_ops: 6
   slug: microsoft-graph-domains-internaldomainfederation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The drives.drive.Actions API from Microsoft Graph, for drives.drive.actions.
   name: Microsoft Graph Drives.drive.Actions API
+  phrasing_intents:
+  - id: drives.drive.items.driveItem.workbook.names.workbookNamedItem.range.clear
+    intent: Clear the cells of a named range
+    question: How do I clear the values in a named range in an Excel workbook on OneDrive?
+  - id: drives.drive.items.driveItem.workbook.names.workbookNamedItem.range.delete
+    intent: Delete cells of a named range
+    question: How do I delete cells that a named range covers?
+  - id: drives.drive.items.driveItem.workbook.names.workbookNamedItem.range.insert
+    intent: Insert cells into a named range
+    question: How do I insert new cells into a named range?
+  - id: drives.drive.items.driveItem.workbook.names.workbookNamedItem.range.merge
+    intent: Merge cells of a named range
+    question: How do I merge the cells in a named range?
+  - id: drives.drive.items.driveItem.workbook.names.workbookNamedItem.range.unmerge
+    intent: Unmerge cells of a named range
+    question: How do I unmerge cells that were merged in a named range?
+  - id: drives.drive.items.driveItem.workbook.tables.workbookTable.columns.workbookTableColumn.dataBodyRange.clear
+    intent: Clear the data body of a table column
+    question: How do I clear all the data in one column of a table?
+  - id: drives.drive.items.driveItem.workbook.tables.workbookTable.columns.workbookTableColumn.dataBodyRange.delete
+    intent: Delete the data body of a table column
+    question: How do I delete the data in one column of a table?
+  - id: drives.drive.items.driveItem.workbook.tables.workbookTable.columns.workbookTableColumn.dataBodyRange.insert
+    intent: Insert into the data body of a table column
+    question: How do I insert new rows into the data body of a table column?
+  phrasing_ops: 135
   slug: microsoft-graph-drives-drive-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Drives.drive API from Microsoft Graph, for drives.drive.
   name: Microsoft Graph Drives.drive API
+  phrasing_intents:
+  - id: drives.drive.ListDrive
+    intent: List drives
+    question: Which OneDrive and SharePoint drives exist in my tenant?
+  - id: drives.drive.CreateDrive
+    intent: Create a new drive
+    question: How do I create a new SharePoint document library drive?
+  - id: drives.drive.GetDrive
+    intent: Get a drive
+    question: What type and owner does a particular drive have?
+  - id: drives.drive.UpdateDrive
+    intent: Update a drive
+    question: How do I rename an existing SharePoint document library drive?
+  - id: drives.drive.DeleteDrive
+    intent: Delete a drive
+    question: How do I delete a SharePoint document library drive?
+  phrasing_ops: 5
   slug: microsoft-graph-drives-drive-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -1148,161 +5386,855 @@ apis:
   baseurl_source: declared
   description: The Drives.list API from Microsoft Graph, for drives.list.
   name: Microsoft Graph Drives.list API
+  phrasing_intents:
+  - id: drives.GetList
+    intent: Get the SharePoint list behind a drive
+    question: What SharePoint list sits behind a OneDrive for Business or SharePoint drive?
+  - id: drives.UpdateList
+    intent: Rename or update a drive's SharePoint list
+    question: How do I rename the SharePoint list behind a drive?
+  - id: drives.DeleteList
+    intent: Delete the SharePoint list behind a drive
+    question: How do I delete the SharePoint list behind a OneDrive for Business drive?
+  - id: drives.list.ListColumns
+    intent: List the columns of a drive's SharePoint list
+    question: Which columns are in the SharePoint list behind a drive?
+  - id: drives.list.CreateColumns
+    intent: Add a column to a drive's SharePoint list
+    question: How do I add a new column to the SharePoint list behind a drive?
+  - id: drives.list.GetColumns
+    intent: Get one column of a drive's SharePoint list
+    question: What are the settings of a specific column in a drive's SharePoint list?
+  - id: drives.list.UpdateColumns
+    intent: Rename or update a column in a drive's list
+    question: How do I rename a column in the SharePoint list behind a drive?
+  - id: drives.list.DeleteColumns
+    intent: Delete a column from a drive's SharePoint list
+    question: How do I delete a column from the SharePoint list behind a drive?
+  phrasing_ops: 134
   slug: microsoft-graph-drives-list-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Drives.user API from Microsoft Graph, for drives.user.
   name: Microsoft Graph Drives.user API
+  phrasing_intents:
+  - id: drives.GetCreatedByUser
+    intent: Get the user who created a drive
+    question: Who created a particular SharePoint drive?
+  - id: drives.createdByUser.GetMailboxSettings
+    intent: Get mailbox settings of a drive's creator
+    question: What locale and time zone settings does the user who created a drive have?
+  - id: drives.createdByUser.UpdateMailboxSettings
+    intent: Update mailbox settings of a drive's creator
+    question: How do I change the time zone of the user who created a drive?
+  - id: drives.createdByUser.ListServiceProvisioningErrors
+    intent: List provisioning errors for a drive's creator
+    question: Did the user who created a drive have provisioning errors?
+  - id: drives.createdByUser.ServiceProvisioningErrors.GetCount-37a0
+    intent: Count provisioning errors for a drive's creator
+    question: How many provisioning errors exist for the user who created a drive?
+  - id: drives.GetLastModifiedByUser
+    intent: Get the user who last modified a drive
+    question: Who made the most recent change to a SharePoint drive?
+  - id: drives.lastModifiedByUser.GetMailboxSettings
+    intent: Get mailbox settings of a drive's last modifier
+    question: What locale and time zone settings does the user who last modified a drive have?
+  - id: drives.lastModifiedByUser.UpdateMailboxSettings
+    intent: Update mailbox settings of a drive's last modifier
+    question: How do I change the time zone of the user who last modified a drive?
+  phrasing_ops: 10
   slug: microsoft-graph-drives-user-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The education.educationClass API from Microsoft Graph, for education.educationclass.
   name: Microsoft Graph Education.education Class API
+  phrasing_intents:
+  - id: education.ListClasses
+    intent: List education classes
+    question: Which classes exist in my school's education tenant?
+  - id: education.CreateClasses
+    intent: Create an education class
+    question: How do I create a new class for my students?
+  - id: education.GetClasses
+    intent: Get an education class
+    question: What are the details of one education class?
+  - id: education.UpdateClasses
+    intent: Update an education class
+    question: Can I rename an existing class or change its description?
+  - id: education.DeleteClasses
+    intent: Delete an education class
+    question: How do I delete a class that is no longer taught?
+  - id: education.classes.ListAssignmentCategories
+    intent: List assignment categories in a class
+    question: What assignment categories exist in a class?
+  - id: education.classes.CreateAssignmentCategories
+    intent: Create an assignment category
+    question: How do I add a new category to group assignments in a class?
+  - id: education.classes.GetAssignmentCategories
+    intent: Get an assignment category
+    question: What is the name of one assignment category in a class?
+  phrasing_ops: 150
   slug: microsoft-graph-education-educationclass-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The education.educationRoot API from Microsoft Graph, for education.educationroot.
   name: Microsoft Graph Education.education Root API
+  phrasing_intents:
+  - id: education.educationRoot.GetEducationRoot
+    intent: Get the education root
+    question: What does the education root object contain for my tenant?
+  - id: education.educationRoot.UpdateEducationRoot
+    intent: Update the education root
+    question: How do I update the education root object?
+  phrasing_ops: 2
   slug: microsoft-graph-education-educationroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The education.educationSchool API from Microsoft Graph, for education.educationschool.
   name: Microsoft Graph Education.education School API
+  phrasing_intents:
+  - id: education.ListSchools
+    intent: List schools in the education namespace
+    question: Which schools exist in my education tenant?
+  - id: education.CreateSchools
+    intent: Create a new education school
+    question: How do I add a brand new school with a principal and address?
+  - id: education.GetSchools
+    intent: Get an education school
+    question: What are the details of one education school?
+  - id: education.UpdateSchools
+    intent: Update an education school
+    question: How do I change a school's phone number or address?
+  - id: education.DeleteSchools
+    intent: Delete an education school
+    question: How do I remove a school from the education namespace?
+  - id: education.schools.GetAdministrativeUnit
+    intent: Get a school's administrative unit
+    question: Which administrative unit is a school assigned to?
+  - id: education.schools.UpdateAdministrativeUnit
+    intent: Update a school's administrative unit
+    question: How do I change the membership rule of a school's administrative unit?
+  - id: education.schools.ListClasses
+    intent: List classes taught at a school
+    question: What classes does a particular school offer?
+  phrasing_ops: 21
   slug: microsoft-graph-education-educationschool-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The education.educationUser API from Microsoft Graph, for education.educationuser.
   name: Microsoft Graph Education.education User API
+  phrasing_intents:
+  - id: education.GetMe
+    intent: Get my education user profile
+    question: What classes and schools is my education account assigned to?
+  - id: education.UpdateMe
+    intent: Update my education user profile
+    question: How do I change my preferred language or display name in education?
+  - id: education.DeleteMe
+    intent: Delete my education account
+    question: How do I delete my education account?
+  - id: education.me.ListAssignments
+    intent: List all assignments for me
+    question: Which assignments have been given to me across all my classes?
+  - id: education.me.CreateAssignments
+    intent: Create an assignment for me
+    question: How do I create a new assignment for my students?
+  - id: education.me.GetAssignments
+    intent: Get one of my assignments
+    question: What are the details of a specific assignment I've been given?
+  - id: education.me.UpdateAssignments
+    intent: Update one of my assignments
+    question: How do I change the due date of an assignment I created?
+  - id: education.me.DeleteAssignments
+    intent: Delete one of my assignments
+    question: How do I delete an assignment I no longer need?
+  phrasing_ops: 214
   slug: microsoft-graph-education-educationuser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The education.reportsRoot API from Microsoft Graph, for education.reportsroot.
   name: Microsoft Graph Education.reports Root API
+  phrasing_intents:
+  - id: education.GetReports
+    intent: Get the education reports root
+    question: What does the education reports root contain?
+  - id: education.UpdateReports
+    intent: Update the education reports root
+    question: Can I update the education reports root?
+  - id: education.DeleteReports
+    intent: Delete the education reports root
+    question: Can I delete the education reports root?
+  - id: education.reports.ListReadingAssignmentSubmissions
+    intent: List reading assignment submissions
+    question: Which students submitted reading assignments?
+  - id: education.reports.CreateReadingAssignmentSubmissions
+    intent: Record a student's reading assignment submission
+    question: How do I record a student's reading assignment submission?
+  - id: education.reports.GetReadingAssignmentSubmissions
+    intent: Get a reading assignment submission
+    question: What did a student score on a reading assignment submission?
+  - id: education.reports.UpdateReadingAssignmentSubmissions
+    intent: Update a reading assignment submission
+    question: Can I edit a student's reading assignment submission?
+  - id: education.reports.DeleteReadingAssignmentSubmissions
+    intent: Delete a reading assignment submission
+    question: Can I delete a student's reading assignment submission?
+  phrasing_ops: 27
   slug: microsoft-graph-education-reportsroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The employeeExperience.community API from Microsoft Graph, for employeeexperience.community.
   name: Microsoft Graph Employee Experience.community API
+  phrasing_intents:
+  - id: employeeExperience.ListCommunities
+    intent: List Viva Engage communities
+    question: What Viva Engage communities exist in our tenant?
+  - id: employeeExperience.CreateCommunities
+    intent: Create a Viva Engage community
+    question: How do I create a new community in Viva Engage?
+  - id: employeeExperience.GetCommunities
+    intent: Get a Viva Engage community
+    question: What are the details of one Viva Engage community?
+  - id: employeeExperience.UpdateCommunities
+    intent: Update a Viva Engage community
+    question: How do I rename an existing Viva Engage community?
+  - id: employeeExperience.DeleteCommunities
+    intent: Delete a Viva Engage community
+    question: What happens to the Microsoft 365 group and Planner plans when I delete a community?
+  - id: employeeExperience.communities.GetGroup
+    intent: Get a community's Microsoft 365 group
+    question: Which Microsoft 365 group manages membership of a community?
+  - id: employeeExperience.communities.group.ListServiceProvisioningErrors
+    intent: List provisioning errors on a community's group
+    question: Why can't a community's Microsoft 365 group be provisioned?
+  - id: employeeExperience.communities.group.ServiceProvisioningErrors.GetCount-d8ef
+    intent: Count provisioning errors on a community's group
+    question: How many provisioning errors does a community's group have?
+  phrasing_ops: 17
   slug: microsoft-graph-employeeexperience-community-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The employeeExperience.employeeExperience API from Microsoft Graph, for employeeexperience.employeeexperience.
   name: Microsoft Graph Employee Experience.employee Experience API
+  phrasing_intents:
+  - id: employeeExperience.employeeExperience.GetEmployeeExperience
+    intent: Get the employee experience settings
+    question: What communities and learning providers are configured for Viva Engage?
+  - id: employeeExperience.employeeExperience.UpdateEmployeeExperience
+    intent: Update the employee experience settings
+    question: How do I add a learning provider to Viva Engage?
+  phrasing_ops: 2
   slug: microsoft-graph-employeeexperience-employeeexperience-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The employeeExperience.engagementAsyncOperation API from Microsoft Graph, for employeeexperience.engagementasyncoperation.
   name: Microsoft Graph Employee Experience.engagement Async Operation API
+  phrasing_intents:
+  - id: employeeExperience.ListEngagementAsyncOperations
+    intent: List long-running engagement operations
+    question: Which long-running operations are running in the employee experience service?
+  - id: employeeExperience.CreateEngagementAsyncOperations
+    intent: Start a long-running engagement operation
+    question: How do I start a long-running operation to create a community?
+  - id: employeeExperience.GetEngagementAsyncOperations
+    intent: Get a long-running engagement operation
+    question: Has my long-running engagement operation finished?
+  - id: employeeExperience.UpdateEngagementAsyncOperations
+    intent: Update a long-running engagement operation
+    question: Can I change the type of an existing engagement async operation?
+  - id: employeeExperience.DeleteEngagementAsyncOperations
+    intent: Cancel a long-running engagement operation
+    question: How do I cancel a long-running engagement operation?
+  - id: employeeExperience.engagementAsyncOperations.GetCount-6cef
+    intent: Count engagement async operations
+    question: How many engagement async operations are in progress?
+  phrasing_ops: 6
   slug: microsoft-graph-employeeexperience-engagementasyncoperation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The employeeExperience.engagementRole API from Microsoft Graph, for employeeexperience.engagementrole.
   name: Microsoft Graph Employee Experience.engagement Role API
+  phrasing_intents:
+  - id: employeeExperience.ListRoles
+    intent: List Viva Engage roles
+    question: What roles can be assigned in Viva Engage?
+  - id: employeeExperience.CreateRoles
+    intent: Create a Viva Engage role
+    question: How do I create a new role for Viva Engage?
+  - id: employeeExperience.GetRoles
+    intent: Get a Viva Engage role
+    question: Who holds a particular Viva Engage role?
+  - id: employeeExperience.UpdateRoles
+    intent: Update a Viva Engage role
+    question: Can I rename a Viva Engage role?
+  - id: employeeExperience.DeleteRoles
+    intent: Delete a Viva Engage role
+    question: How do I remove a Viva Engage role?
+  - id: employeeExperience.roles.ListMembers
+    intent: List users with a Viva Engage role
+    question: Which users have a given Viva Engage role?
+  - id: employeeExperience.roles.CreateMembers
+    intent: Assign a Viva Engage role to a user
+    question: How do I give a user a Viva Engage role?
+  - id: employeeExperience.roles.GetMembers
+    intent: Get a member of a Viva Engage role
+    question: Can I read the details of someone who holds a particular Viva Engage role?
+  phrasing_ops: 17
   slug: microsoft-graph-employeeexperience-engagementrole-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The employeeExperience.learningCourseActivity API from Microsoft Graph, for employeeexperience.learningcourseactivity.
   name: Microsoft Graph Employee Experience.learning Course Activity API
+  phrasing_intents:
+  - id: employeeExperience.ListLearningCourseActivities
+    intent: List learning course activities
+    question: Which employees have completed Viva Learning courses?
+  - id: employeeExperience.CreateLearningCourseActivities
+    intent: Record a learner's course progress
+    question: How do I record that a learner finished a course?
+  - id: employeeExperience.GetLearningCourseActivities
+    intent: Get a learning course activity
+    question: What is the completion status of a specific course activity?
+  - id: employeeExperience.UpdateLearningCourseActivities
+    intent: Update a learning course activity
+    question: How do I mark a course activity as completed?
+  - id: employeeExperience.DeleteLearningCourseActivities
+    intent: Delete a learning course activity
+    question: Can I remove a learner's course activity record?
+  - id: employeeExperience.learningCourseActivities.GetByExternalcourseActivityId
+    intent: Get a course activity by external ID
+    question: Can I find a learning course activity using the provider's course activity ID?
+  - id: employeeExperience.learningCourseActivities.UpdateByExternalcourseActivityId
+    intent: Update a course activity by external ID
+    question: Can I update a course activity using the provider's course activity ID?
+  - id: employeeExperience.learningCourseActivities.DeleteByExternalcourseActivityId
+    intent: Delete a course activity by external ID
+    question: How do I delete a learning course activity using the provider's external course activity ID?
+  phrasing_ops: 9
   slug: microsoft-graph-employeeexperience-learningcourseactivity-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The employeeExperience.learningProvider API from Microsoft Graph, for employeeexperience.learningprovider.
   name: Microsoft Graph Employee Experience.learning Provider API
+  phrasing_intents:
+  - id: employeeExperience.ListLearningProviders
+    intent: List learning providers registered in Viva Learning
+    question: Which learning providers are registered in my tenant's Viva Learning?
+  - id: employeeExperience.CreateLearningProviders
+    intent: Register a learning provider with Viva Learning
+    question: How do I register my own learning provider with Viva Learning?
+  - id: employeeExperience.GetLearningProviders
+    intent: Get a learning provider
+    question: What are the details of one learning provider?
+  - id: employeeExperience.UpdateLearningProviders
+    intent: Update a learning provider
+    question: Can I change the display name or logo of an existing learning provider?
+  - id: employeeExperience.DeleteLearningProviders
+    intent: Unregister a learning provider
+    question: How do I remove a learning provider from Viva Learning?
+  - id: employeeExperience.learningProviders.ListLearningContents
+    intent: List content for a learning provider
+    question: What courses and content does a learning provider have in Viva Learning?
+  - id: employeeExperience.learningProviders.CreateLearningContents
+    intent: Add content to a learning provider
+    question: How do I add a course or video to a learning provider?
+  - id: employeeExperience.learningProviders.GetLearningContents
+    intent: Get content from a learning provider
+    question: What are the details of one piece of content from a learning provider?
+  phrasing_ops: 24
   slug: microsoft-graph-employeeexperience-learningprovider-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The External.external API from Microsoft Graph, for external.external.
   name: Microsoft Graph External.external API
+  phrasing_intents:
+  - id: external.external.GetExternal
+    intent: Get the external connection
+    question: What external connection is configured for my app?
+  - id: external.external.UpdateExternal
+    intent: Update the external connection
+    question: How do I change the external connection settings?
+  phrasing_ops: 2
   slug: microsoft-graph-external-external-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The external.externalConnection API from Microsoft Graph, for external.externalconnection.
   name: Microsoft Graph External.external Connection API
+  phrasing_intents:
+  - id: external.ListConnections
+    intent: List external data connections
+    question: Which external connections exist for my external data sources?
+  - id: external.CreateConnections
+    intent: Create an external data connection
+    question: How do I add a new external connection for my data source?
+  - id: external.GetConnections
+    intent: Get an external connection
+    question: What state and settings does one external connection have?
+  - id: external.UpdateConnections
+    intent: Update an external connection
+    question: Can I rename an external connection or change its state?
+  - id: external.DeleteConnections
+    intent: Delete an external connection
+    question: How do I remove an external connection I no longer use?
+  - id: external.connections.ListGroups
+    intent: List groups in an external connection
+    question: Which groups exist inside an external connection?
+  - id: external.connections.CreateGroups
+    intent: Create a group in an external connection
+    question: How do I create a new group inside an external connection?
+  - id: external.connections.GetGroups
+    intent: Get a group in an external connection
+    question: What members belong to a specific group in an external connection?
+  phrasing_ops: 40
   slug: microsoft-graph-external-externalconnection-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The filterOperators.filterOperatorSchema API from Microsoft Graph, for filteroperators.filteroperatorschema.
   name: Microsoft Graph Filter Operators.filter Operator Schema API
+  phrasing_intents:
+  - id: filterOperators.filterOperatorSchema.ListFilterOperatorSchema
+    intent: List custom filter operator schemas
+    question: Which custom filter operators are defined for my tenant?
+  - id: filterOperators.filterOperatorSchema.CreateFilterOperatorSchema
+    intent: Create a custom filter operator schema
+    question: How do I define a new filter operator for my tenant?
+  - id: filterOperators.filterOperatorSchema.GetFilterOperatorSchema
+    intent: Get a custom filter operator schema
+    question: What are the settings of one filter operator schema?
+  - id: filterOperators.filterOperatorSchema.UpdateFilterOperatorSchema
+    intent: Update a custom filter operator schema
+    question: Can I change the supported attribute types of an existing filter operator?
+  - id: filterOperators.filterOperatorSchema.DeleteFilterOperatorSchema
+    intent: Delete a custom filter operator schema
+    question: How do I remove a custom filter operator from my tenant?
+  - id: filterOperators.GetCount-b21d
+    intent: Count custom filter operator schemas
+    question: How many custom filter operator schemas exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-filteroperators-filteroperatorschema-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The functions.attributeMappingFunctionSchema API from Microsoft Graph, for functions.attributemappingfunctionschema.
   name: Microsoft Graph Functions.attribute Mapping Function Schema API
+  phrasing_intents:
+  - id: functions.attributeMappingFunctionSchema.ListAttributeMappingFunctionSchema
+    intent: List attribute mapping functions
+    question: What custom attribute mapping functions exist in my directory?
+  - id: functions.attributeMappingFunctionSchema.CreateAttributeMappingFunctionSchema
+    intent: Create an attribute mapping function schema
+    question: How do I add a new function to the attribute mapping functions collection?
+  - id: functions.attributeMappingFunctionSchema.GetAttributeMappingFunctionSchema
+    intent: Get an attribute mapping function
+    question: How do I read one custom attribute mapping function?
+  - id: functions.attributeMappingFunctionSchema.UpdateAttributeMappingFunctionSchema
+    intent: Update an attribute mapping function schema
+    question: How do I change the parameters of an existing attribute mapping function?
+  - id: functions.attributeMappingFunctionSchema.DeleteAttributeMappingFunctionSchema
+    intent: Delete an attribute mapping function
+    question: How do I remove a custom attribute mapping function?
+  - id: functions.GetCount-0c74
+    intent: Count attribute mapping functions
+    question: How many custom attribute mapping functions do I have?
+  phrasing_ops: 6
   slug: microsoft-graph-functions-attributemappingfunctionschema-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groupLifecyclePolicies.groupLifecyclePolicy.Actions API from Microsoft Graph, for grouplifecyclepolicies.grouplifecyclepolicy.actions.
   name: Microsoft Graph Group Lifecycle Policies.group Lifecycle Policy.Actions API
+  phrasing_intents:
+  - id: groupLifecyclePolicies.groupLifecyclePolicy.addGroup
+    intent: Add a group to a lifecycle policy
+    question: How do I add a group to a group lifecycle policy?
+  - id: groupLifecyclePolicies.groupLifecyclePolicy.removeGroup
+    intent: Remove a group from a lifecycle policy
+    question: How do I take a group out of a lifecycle policy?
+  phrasing_ops: 2
   slug: microsoft-graph-grouplifecyclepolicies-grouplifecyclepolicy-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groupLifecyclePolicies.groupLifecyclePolicy API from Microsoft Graph, for grouplifecyclepolicies.grouplifecyclepolicy.
   name: Microsoft Graph Group Lifecycle Policies.group Lifecycle Policy API
+  phrasing_intents:
+  - id: groupLifecyclePolicies.groupLifecyclePolicy.ListGroupLifecyclePolicy
+    intent: List group lifecycle policies
+    question: What group lifecycle policies are configured in my tenant?
+  - id: groupLifecyclePolicies.groupLifecyclePolicy.CreateGroupLifecyclePolicy
+    intent: Set the group lifecycle policy
+    question: How do I set how long groups stay in my tenant before they expire?
+  - id: groupLifecyclePolicies.groupLifecyclePolicy.GetGroupLifecyclePolicy
+    intent: Get the group lifecycle policy
+    question: What lifetime and notification settings does the group lifecycle policy use?
+  - id: groupLifecyclePolicies.groupLifecyclePolicy.UpdateGroupLifecyclePolicy
+    intent: Update the group lifecycle policy
+    question: Can I change the number of days groups stay before expiring?
+  - id: groupLifecyclePolicies.groupLifecyclePolicy.DeleteGroupLifecyclePolicy
+    intent: Delete the group lifecycle policy
+    question: Can I remove the group lifecycle policy from my tenant?
+  - id: groupLifecyclePolicies.GetCount-ca62
+    intent: Count group lifecycle policies
+    question: How many group lifecycle policies exist in the tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-grouplifecyclepolicies-grouplifecyclepolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.appRoleAssignment API from Microsoft Graph, for groups.approleassignment.
   name: Microsoft Graph Groups.app Role Assignment API
+  phrasing_intents:
+  - id: groups.ListAppRoleAssignments
+    intent: List app role assignments on a group
+    question: Which app roles have been assigned to a security group?
+  - id: groups.CreateAppRoleAssignments
+    intent: Assign an app role to a group
+    question: How do I give a security group access to an application by assigning an app role?
+  - id: groups.GetAppRoleAssignments
+    intent: Get an app role assignment on a group
+    question: What principal and app role does a specific group assignment link?
+  - id: groups.UpdateAppRoleAssignments
+    intent: Change an app role assignment on a group
+    question: Can I change the principal or app role on an existing group assignment?
+  - id: groups.DeleteAppRoleAssignments
+    intent: Revoke an app role assignment from a group
+    question: How do I take an app role away from a security group?
+  - id: groups.appRoleAssignments.GetCount-ce16
+    intent: Count app role assignments on a group
+    question: How many app roles are assigned to a particular group?
+  phrasing_ops: 6
   slug: microsoft-graph-groups-approleassignment-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Groups.calendar API from Microsoft Graph, for groups.calendar.
   name: Microsoft Graph Groups.calendar API
+  phrasing_intents:
+  - id: groups.GetCalendar
+    intent: Get a group's shared calendar
+    question: What calendar does a Microsoft 365 group have?
+  - id: groups.calendar.ListCalendarPermissions
+    intent: List who has permission on a group calendar
+    question: Who has been given access to a group's shared calendar?
+  - id: groups.calendar.CreateCalendarPermissions
+    intent: Share a group calendar with someone
+    question: How do I share a group calendar with a person outside the organization?
+  - id: groups.calendar.GetCalendarPermissions
+    intent: Get one calendar permission
+    question: What role does a specific person have on a group calendar?
+  - id: groups.calendar.UpdateCalendarPermissions
+    intent: Change a calendar permission
+    question: How do I change someone's role on a group calendar?
+  - id: groups.calendar.DeleteCalendarPermissions
+    intent: Revoke a calendar permission
+    question: How do I stop someone from viewing a group's shared calendar?
+  - id: groups.calendar.calendarPermissions.GetCount-b54a
+    intent: Count calendar permissions on a group
+    question: How many people have access to a group's shared calendar?
+  - id: groups.calendar.ListCalendarView
+    intent: List events in a group calendar view
+    question: What events are on a group's shared calendar between two dates?
+  phrasing_ops: 42
   slug: microsoft-graph-groups-calendar-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Groups conversation API from Microsoft Graph, for groups conversation.
   name: Microsoft Graph Groups conversation API
+  phrasing_intents:
+  - id: groups.ListConversations
+    intent: List a group's conversations
+    question: What conversations exist in a Microsoft 365 group?
+  - id: groups.CreateConversations
+    intent: Start a new conversation in a group
+    question: How do I start a new conversation in a group?
+  - id: groups.GetConversations
+    intent: Get a group conversation
+    question: How do I read the details of one conversation in a group?
+  - id: groups.DeleteConversations
+    intent: Delete a group conversation
+    question: How do I delete a conversation from a group?
+  - id: groups.conversations.ListThreads
+    intent: List threads in a conversation
+    question: What reply threads are in a group conversation?
+  - id: groups.conversations.CreateThreads
+    intent: Start a reply thread in a conversation
+    question: How do I start a new reply thread in a group conversation?
+  - id: groups.conversations.GetThreads
+    intent: Get a thread in a conversation
+    question: How do I read one reply thread in a group conversation?
+  - id: groups.conversations.UpdateThreads
+    intent: Lock or unlock a thread in a conversation
+    question: How do I lock a reply thread so no one else replies?
+  phrasing_ops: 44
   slug: microsoft-graph-groups-conversation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.conversationThread API from Microsoft Graph, for groups.conversationthread.
   name: Microsoft Graph Groups.conversation Thread API
+  phrasing_intents:
+  - id: groups.ListThreads
+    intent: List a group's conversation threads
+    question: What conversations are happening in a Microsoft 365 group?
+  - id: groups.CreateThreads
+    intent: Start a new group conversation thread
+    question: How do I start a conversation thread in a group?
+  - id: groups.GetThreads
+    intent: Get a group conversation thread
+    question: How do I read one conversation thread in a group?
+  - id: groups.UpdateThreads
+    intent: Update a group conversation thread
+    question: Can I change the topic of a group conversation thread?
+  - id: groups.DeleteThreads
+    intent: Delete a group conversation thread
+    question: How do I delete an entire conversation thread from a group?
+  - id: groups.group.threads.conversationThread.reply
+    intent: Reply to a group conversation thread
+    question: How do I reply to a conversation thread in a group?
+  - id: groups.threads.ListPosts
+    intent: List posts in a group conversation thread
+    question: What messages are in a group conversation thread?
+  - id: groups.threads.GetPosts
+    intent: Get a conversation thread post
+    question: What content was posted in a group conversation thread thread?
+  phrasing_ops: 39
   slug: microsoft-graph-groups-conversationthread-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.directoryObject API from Microsoft Graph, for groups.directoryobject.
   name: Microsoft Graph Groups.directory Object API
+  phrasing_intents:
+  - id: groups.ListAcceptedSenders
+    intent: List users allowed to post to a group
+    question: Who is on the accepted senders list for a Microsoft 365 group?
+  - id: groups.acceptedSenders.DeleteRefDirectoryObject
+    intent: Remove an accepted sender by reference
+    question: How do I remove a user from a group's accepted senders list using their reference?
+  - id: groups.acceptedSenders.GetCount-576b
+    intent: Count a group's accepted senders
+    question: How many users are on a group's accepted senders list?
+  - id: groups.ListRefAcceptedSenders
+    intent: List accepted sender references for a group
+    question: Which accepted sender references does a group have?
+  - id: groups.CreateRefAcceptedSenders
+    intent: Add an accepted sender to a group
+    question: How do I let a user post to a group's conversations?
+  - id: groups.DeleteRefAcceptedSenders
+    intent: Remove an accepted sender from a group
+    question: How do I stop a service principal from sending email to my group?
+  - id: groups.GetCreatedOnBehalfOf
+    intent: Get who created a group
+    question: Who created a given group?
+  - id: groups.ListMemberOf
+    intent: List groups a group belongs to
+    question: Which security groups, admin units and roles is a group a direct member of?
+  phrasing_ops: 121
   slug: microsoft-graph-groups-directoryobject-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Groups.drive API from Microsoft Graph, for groups.drive.
   name: Microsoft Graph Groups.drive API
+  phrasing_intents:
+  - id: groups.GetDrive
+    intent: Get a group's default drive
+    question: How do I get the default OneDrive for a group?
+  - id: groups.ListDrives
+    intent: List a group's drives
+    question: Which drives belong to a group?
+  - id: groups.GetDrives
+    intent: Get a group drive
+    question: How do I look up one drive inside a group?
+  - id: groups.drives.GetCount-9ca4
+    intent: Count a group's drives
+    question: How many drives does a group have?
+  phrasing_ops: 4
   slug: microsoft-graph-groups-drive-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Groups.event API from Microsoft Graph, for groups.event.
   name: Microsoft Graph Groups.event API
+  phrasing_intents:
+  - id: groups.ListCalendarView
+    intent: List events in a group calendar view
+    question: What events fall within a given date range in a group calendar?
+  - id: groups.group.calendarView.delta
+    intent: Sync a group calendar view incrementally
+    question: How do I sync a group calendar view with incremental changes?
+  - id: groups.ListEvents
+    intent: List events in a group calendar
+    question: Which events are scheduled in a group calendar?
+  - id: groups.CreateEvents
+    intent: Create an event in a group calendar
+    question: How do I schedule a meeting in a group calendar?
+  - id: groups.GetEvents
+    intent: Get an event in a group calendar
+    question: What are the details of one event in a group calendar?
+  - id: groups.UpdateEvents
+    intent: Update an event in a group calendar
+    question: How do I change the time or location of an event in a group calendar?
+  - id: groups.DeleteEvents
+    intent: Delete an event from a group calendar
+    question: How do I remove a meeting from a group calendar?
+  - id: groups.events.ListAttachments
+    intent: List attachments on a group event
+    question: Which files are attached to an event in a group calendar?
+  phrasing_ops: 32
   slug: microsoft-graph-groups-event-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Groups extension API from Microsoft Graph, for groups extension.
   name: Microsoft Graph Groups extension API
+  phrasing_intents:
+  - id: groups.ListExtensions
+    intent: List a group's open extensions
+    question: Which custom open extensions are defined on a group?
+  - id: groups.CreateExtensions
+    intent: Add an open extension to a group
+    question: How do I attach custom data to a group with an open extension?
+  - id: groups.GetExtensions
+    intent: Get a group's open extension
+    question: Can I read one custom extension on a group?
+  - id: groups.UpdateExtensions
+    intent: Update an open extension on a group
+    question: Can I change the type of an existing extension on a group?
+  - id: groups.DeleteExtensions
+    intent: Delete an open extension from a group
+    question: How do I remove a custom extension from a group?
+  - id: groups.extensions.GetCount-e2e0
+    intent: Count a group's open extensions
+    question: How many open extensions does a group have?
+  phrasing_ops: 6
   slug: microsoft-graph-groups-extension-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.group.Actions API from Microsoft Graph, for groups.group.actions.
   name: Microsoft Graph Groups.group.Actions API
+  phrasing_intents:
+  - id: groups.group.addFavorite
+    intent: Add a group to my favorites
+    question: How do I pin a Microsoft 365 group to my favorites so it shows up in Outlook and Teams?
+  - id: groups.group.assignLicense
+    intent: Assign or remove licenses on a group
+    question: How do I give every user in a group a license by assigning it to the group?
+  - id: groups.group.checkGrantedPermissionsForApp
+    intent: Check app permissions granted on a group
+    question: How do I see which permissions an app has been granted on a group?
+  - id: groups.group.checkMemberGroups
+    intent: Check group membership for a user or object
+    question: How do I check whether a user belongs to any of a list of groups?
+  - id: groups.group.checkMemberObjects
+    intent: Check if an object is a member of a group
+    question: Is a specific user or device a member of a given group?
+  - id: groups.group.getMemberGroups
+    intent: List the groups a user belongs to
+    question: Which groups is a particular user a member of, including nested groups?
+  - id: groups.group.getMemberObjects
+    intent: List groups, units and roles an object belongs to
+    question: Which administrative units and directory roles does a user belong to?
+  - id: groups.group.removeFavorite
+    intent: Remove a group from my favorites
+    question: How do I unpin a group from my favorites?
+  phrasing_ops: 18
   slug: microsoft-graph-groups-group-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Groups group API from Microsoft Graph, for groups group.
   name: Microsoft Graph Groups group API
+  phrasing_intents:
+  - id: groups.group.ListGroup
+    intent: List groups in the organization
+    question: Which groups exist in our organization?
+  - id: groups.group.CreateGroup
+    intent: Create a Microsoft 365 group
+    question: How do I create a new Microsoft 365 group with a mail nickname?
+  - id: groups.group.GetGroup
+    intent: Get a group's properties
+    question: What are the properties of a specific group?
+  - id: groups.group.UpdateGroup
+    intent: Create or update a group by ID
+    question: How do I change a group's description or visibility by its ID?
+  - id: groups.group.DeleteGroup
+    intent: Delete a group
+    question: How do I delete a group?
+  - id: groups.group.GetGroupByUniqueName
+    intent: Look up a group by its unique name
+    question: How do I find a group using its alternate unique name?
+  - id: groups.group.UpdateGroupByUniqueName
+    intent: Create or update a group by its unique name
+    question: How do I create a group using its unique name if it doesn't exist?
+  - id: groups.group.DeleteGroupByUniqueName
+    intent: Delete a group by its unique name
+    question: How do I delete a group using its alternate unique name?
+  phrasing_ops: 9
   slug: microsoft-graph-groups-group-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.group.Functions API from Microsoft Graph, for groups.group.functions.
   name: Microsoft Graph Groups.group.Functions API
+  phrasing_intents:
+  - id: groups.group.sites.site.getByPath.getActivitiesByInterval-4c35
+    intent: Get file activity for a path on a site
+    question: How do I see the activity history of a file path on a group site?
+  - id: groups.group.sites.site.getByPath.getActivitiesByInterval-ad27
+    intent: Get site activity for a path over a date range
+    question: How do I get the activity on a folder path between two dates?
+  - id: groups.group.sites.site.getByPath.getApplicableContentTypesForList
+    intent: List content types a list can accept
+    question: Which content types can I add to a list on a group site?
+  - id: groups.delta
+    intent: Track changes to groups
+    question: How do I get only the groups that were created, updated or deleted since my last sync?
+  phrasing_ops: 4
   slug: microsoft-graph-groups-group-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.groupLifecyclePolicy API from Microsoft Graph, for groups.grouplifecyclepolicy.
   name: Microsoft Graph Groups.group Lifecycle Policy API
+  phrasing_intents:
+  - id: groups.ListGroupLifecyclePolicies
+    intent: List a group's lifecycle policies
+    question: Which lifecycle policies apply to a given group?
+  - id: groups.CreateGroupLifecyclePolicies
+    intent: Set an expiration for a group
+    question: How long do I keep a group before it's deleted?
+  - id: groups.GetGroupLifecyclePolicies
+    intent: Get a group's lifecycle policy
+    question: What does a specific lifecycle policy on a group contain?
+  - id: groups.UpdateGroupLifecyclePolicies
+    intent: Update a group's lifecycle policy
+    question: Can I change the number of days a group stays before expiring?
+  - id: groups.DeleteGroupLifecyclePolicies
+    intent: Remove a lifecycle policy from a group
+    question: How do I stop a lifecycle policy from applying to a group?
+  - id: groups.group.groupLifecyclePolicies.groupLifecyclePolicy.addGroup
+    intent: Add a group to a lifecycle policy
+    question: How do I apply a lifecycle policy to a specific group?
+  - id: groups.group.groupLifecyclePolicies.groupLifecyclePolicy.removeGroup
+    intent: Remove a group from a lifecycle policy
+    question: How do I take a group out of a lifecycle policy?
+  - id: groups.groupLifecyclePolicies.GetCount-ba70
+    intent: Count a group's lifecycle policies
+    question: How many lifecycle policies apply to a group?
+  phrasing_ops: 8
   slug: microsoft-graph-groups-grouplifecyclepolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.groupSetting API from Microsoft Graph, for groups.groupsetting.
   name: Microsoft Graph Groups.group Setting API
+  phrasing_intents:
+  - id: groups.ListSettings
+    intent: List a group's settings
+    question: What tenant and group settings are configured for a group?
+  - id: groups.CreateSettings
+    intent: Create a group setting from a template
+    question: How do I apply a group setting template to a group?
+  - id: groups.GetSettings
+    intent: Get a group setting
+    question: What values does a specific group setting object hold?
+  - id: groups.UpdateSettings
+    intent: Update a group setting
+    question: Can I change the values of an existing group setting?
+  - id: groups.DeleteSettings
+    intent: Delete a group setting
+    question: How do I remove a group setting I no longer need?
+  - id: groups.settings.GetCount-7641
+    intent: Count a group's settings
+    question: How many settings does a group have?
+  phrasing_ops: 6
   slug: microsoft-graph-groups-groupsetting-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -1313,26 +6245,117 @@ apis:
   baseurl_source: declared
   description: The groups.onPremisesSyncBehavior API from Microsoft Graph, for groups.onpremisessyncbehavior.
   name: Microsoft Graph Groups.on Premises Sync Behavior API
+  phrasing_intents:
+  - id: groups.GetOnPremisesSyncBehavior
+    intent: Get a group's on-premises sync behavior
+    question: How do I see whether a synced group is cloud-managed?
+  - id: groups.UpdateOnPremisesSyncBehavior
+    intent: Set a group's on-premises sync behavior
+    question: How do I make a synced group cloud-managed?
+  - id: groups.DeleteOnPremisesSyncBehavior
+    intent: Reset a group's on-premises sync behavior
+    question: Can I clear the onPremisesSyncBehavior on a group?
+  phrasing_ops: 3
   slug: microsoft-graph-groups-onpremisessyncbehavior-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.plannerGroup API from Microsoft Graph, for groups.plannergroup.
   name: Microsoft Graph Groups.planner Group API
+  phrasing_intents:
+  - id: groups.GetPlanner
+    intent: Get a group's Planner plan
+    question: Is Planner enabled for my Microsoft 365 group?
+  - id: groups.UpdatePlanner
+    intent: Update a group's Planner plan
+    question: How do I attach Planner to a group?
+  - id: groups.DeletePlanner
+    intent: Remove Planner from a group
+    question: How do I turn off Planner for a group?
+  - id: groups.planner.ListPlans
+    intent: List a group's Planner plans
+    question: Which Planner plans exist in my group?
+  - id: groups.planner.CreatePlans
+    intent: Create a Planner plan in a group
+    question: How do I create a new Planner plan for a group?
+  - id: groups.planner.GetPlans
+    intent: Get a group's Planner plan
+    question: What are the details of one Planner plan in a group?
+  - id: groups.planner.UpdatePlans
+    intent: Update a group's Planner plan
+    question: Can I rename a Planner plan in a group?
+  - id: groups.planner.DeletePlans
+    intent: Delete a Planner plan from a group
+    question: How do I delete a Planner plan from a group?
+  phrasing_ops: 54
   slug: microsoft-graph-groups-plannergroup-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.profilePhoto API from Microsoft Graph, for groups.profilephoto.
   name: Microsoft Graph Groups.profile Photo API
+  phrasing_intents:
+  - id: groups.GetPhoto
+    intent: Get a group's profile photo
+    question: How do I fetch the profile photo of a Microsoft 365 group?
+  - id: groups.UpdatePhoto
+    intent: Replace a group's profile photo
+    question: How do I upload a new profile photo for a group?
+  - id: groups.DeletePhoto
+    intent: Remove a group's profile photo
+    question: How do I remove the profile photo from a group?
+  - id: groups.GetPhotoContent
+    intent: Download a group's profile photo
+    question: How do I download the image file of a group's profile photo?
+  - id: groups.UpdatePhotoContent
+    intent: Upload a group's profile photo image
+    question: How do I upload an image file as a group's profile photo?
+  - id: groups.DeletePhotoContent
+    intent: Delete a group's profile photo media
+    question: How do I clear the media content of a group's profile photo?
+  - id: groups.ListPhotos
+    intent: List a group's profile photos
+    question: What profile photos exist for a group?
+  - id: groups.GetPhotos
+    intent: Get one profile photo of a group
+    question: How do I fetch a single profile photo from a group?
+  phrasing_ops: 11
   slug: microsoft-graph-groups-profilephoto-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.resourceSpecificPermissionGrant API from Microsoft Graph, for groups.resourcespecificpermissiongrant.
   name: Microsoft Graph Groups.resource Specific Permission Grant API
+  phrasing_intents:
+  - id: groups.ListPermissionGrants
+    intent: List apps with access to a group
+    question: Which Microsoft Entra apps have been granted access to a group?
+  - id: groups.CreatePermissionGrants
+    intent: Grant an app access to a group
+    question: How do I give an app access to a group?
+  - id: groups.GetPermissionGrants
+    intent: Get one group access grant
+    question: What permission does a specific grant give an app on a group?
+  - id: groups.UpdatePermissionGrants
+    intent: Update a group access grant
+    question: Can I change the permission type on an existing grant?
+  - id: groups.DeletePermissionGrants
+    intent: Revoke an app's access to a group
+    question: How do I revoke an app's access to a group?
+  - id: groups.permissionGrants.GetCount-76af
+    intent: Count apps with access to a group
+    question: How many apps have access to a group?
+  phrasing_ops: 6
   slug: microsoft-graph-groups-resourcespecificpermissiongrant-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groups.serviceProvisioningError API from Microsoft Graph, for groups.serviceprovisioningerror.
   name: Microsoft Graph Groups.service Provisioning Error API
+  phrasing_intents:
+  - id: groups.ListServiceProvisioningErrors
+    intent: List provisioning errors on a group
+    question: Why was a group provisioned incorrectly by a federated service?
+  - id: groups.ServiceProvisioningErrors.GetCount-e58f
+    intent: Count provisioning errors on a group
+    question: How many provisioning errors does a group have?
+  phrasing_ops: 2
   slug: microsoft-graph-groups-serviceprovisioningerror-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -1343,76 +6366,397 @@ apis:
   baseurl_source: declared
   description: The Groups.team API from Microsoft Graph, for groups.team.
   name: Microsoft Graph Groups.team API
+  phrasing_intents:
+  - id: groups.GetTeam
+    intent: Get the team associated with a group
+    question: How do I see the team that sits under a Microsoft 365 group?
+  - id: groups.SetTeam
+    intent: Create a team from a group
+    question: How do I turn a Microsoft 365 group into a team?
+  - id: groups.DeleteTeam
+    intent: Delete the team from a group
+    question: How do I remove the team from a group?
+  - id: groups.team.ListAllChannels
+    intent: List incoming channels shared with a team
+    question: Which channels are shared with a team?
+  - id: groups.team.GetAllChannels
+    intent: Get one incoming channel of a team
+    question: How do I look up a single incoming channel of a team?
+  - id: groups.team.allChannels.GetCount-4fa6
+    intent: Count incoming channels of a team
+    question: How many incoming channels does a team have?
+  - id: groups.team.ListChannels
+    intent: List a team's channels
+    question: What channels exist in a team?
+  - id: groups.team.CreateChannels
+    intent: Create a channel in a team
+    question: How do I create a new channel in a team?
+  phrasing_ops: 328
   slug: microsoft-graph-groups-team-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groupSettings.groupSetting API from Microsoft Graph, for groupsettings.groupsetting.
   name: Microsoft Graph Group Settings.group Setting API
+  phrasing_intents:
+  - id: groupSettings.groupSetting.ListGroupSetting
+    intent: List group settings
+    question: What tenant-level and group-specific group settings exist?
+  - id: groupSettings.groupSetting.CreateGroupSetting
+    intent: Create a group setting
+    question: How do I create a tenant-level group setting from a template?
+  - id: groupSettings.groupSetting.GetGroupSetting
+    intent: Get a group setting
+    question: What values does a specific group setting have?
+  - id: groupSettings.groupSetting.UpdateGroupSetting
+    intent: Update a group setting
+    question: How do I change the values of an existing group setting?
+  - id: groupSettings.groupSetting.DeleteGroupSetting
+    intent: Delete a group setting
+    question: How do I delete a tenant-level group setting?
+  - id: groupSettings.GetCount-d8de
+    intent: Count group settings
+    question: How many group settings are there?
+  phrasing_ops: 6
   slug: microsoft-graph-groupsettings-groupsetting-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groupSettingTemplates.groupSettingTemplate.Actions API from Microsoft Graph, for groupsettingtemplates.groupsettingtemplate.actions.
   name: Microsoft Graph Group Setting Templates.group Setting Template.Actions API
+  phrasing_intents:
+  - id: groupSettingTemplates.groupSettingTemplate.checkMemberGroups
+    intent: Check group membership for a setting template
+    question: Which groups is a user a member of, according to a group setting template?
+  - id: groupSettingTemplates.groupSettingTemplate.checkMemberObjects
+    intent: Check membership of objects for a setting template
+    question: Is a given object a member of any group, administrative unit or role?
+  - id: groupSettingTemplates.groupSettingTemplate.getMemberGroups
+    intent: List groups a setting template is a member of
+    question: Which groups is a setting template a member of?
+  - id: groupSettingTemplates.groupSettingTemplate.getMemberObjects
+    intent: List groups, units and roles a setting template is in
+    question: What groups, administrative units and roles is a setting template a member of?
+  - id: groupSettingTemplates.groupSettingTemplate.restore
+    intent: Restore a deleted setting template
+    question: Can I restore a recently deleted group setting template?
+  - id: groupSettingTemplates.getAvailableExtensionProperties
+    intent: List extension properties for setting templates
+    question: Which directory extension properties are available for group setting templates?
+  - id: groupSettingTemplates.getByIds
+    intent: Get setting templates by ID
+    question: Can I fetch several group setting templates at once by their IDs?
+  - id: groupSettingTemplates.validateProperties
+    intent: Validate a group's display name and mail nickname
+    question: Is a display name or mail nickname valid for a new Microsoft 365 group?
+  phrasing_ops: 8
   slug: microsoft-graph-groupsettingtemplates-groupsettingtemplate-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groupSettingTemplates.groupSettingTemplate API from Microsoft Graph, for groupsettingtemplates.groupsettingtemplate.
   name: Microsoft Graph Group Setting Templates.group Setting Template API
+  phrasing_intents:
+  - id: groupSettingTemplates.groupSettingTemplate.ListGroupSettingTemplate
+    intent: List group setting templates
+    question: Which templates can I use to create group settings in my tenant?
+  - id: groupSettingTemplates.groupSettingTemplate.CreateGroupSettingTemplate
+    intent: Create a group setting template
+    question: How do I define a new template for group settings?
+  - id: groupSettingTemplates.groupSettingTemplate.GetGroupSettingTemplate
+    intent: Get a group setting template
+    question: What settings does a particular group template define?
+  - id: groupSettingTemplates.groupSettingTemplate.UpdateGroupSettingTemplate
+    intent: Update a group setting template
+    question: How do I change the settings in an existing group template?
+  - id: groupSettingTemplates.groupSettingTemplate.DeleteGroupSettingTemplate
+    intent: Delete a group setting template
+    question: Can I delete a group setting template I no longer use?
+  - id: groupSettingTemplates.GetCount-f6d8
+    intent: Count group setting templates
+    question: How many group setting templates exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-groupsettingtemplates-groupsettingtemplate-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The groupSettingTemplates.groupSettingTemplate.Functions API from Microsoft Graph, for groupsettingtemplates.groupsettingtemplate.functions.
   name: Microsoft Graph Group Setting Templates.group Setting Template.Functions API
+  phrasing_intents:
+  - id: groupSettingTemplates.delta
+    intent: Track changes to group setting templates
+    question: How do I get only the group setting templates that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-groupsettingtemplates-groupsettingtemplate-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.authenticationEventListener API from Microsoft Graph, for identity.authenticationeventlistener.
   name: Microsoft Graph Identity.authentication Event Listener API
+  phrasing_intents:
+  - id: identity.ListAuthenticationEventListeners
+    intent: List authentication event listeners
+    question: Which authentication event listeners are configured in my tenant?
+  - id: identity.CreateAuthenticationEventListeners
+    intent: Create an authentication event listener
+    question: How do I create a listener that runs when a user signs in?
+  - id: identity.GetAuthenticationEventListeners
+    intent: Get an authentication event listener
+    question: What conditions does a particular authentication event listener use?
+  - id: identity.UpdateAuthenticationEventListeners
+    intent: Update an authentication event listener
+    question: How do I change the conditions on an existing authentication event listener?
+  - id: identity.DeleteAuthenticationEventListeners
+    intent: Delete an authentication event listener
+    question: Can I remove an authentication event listener I no longer need?
+  - id: identity.authenticationEventListeners.GetCount-3038
+    intent: Count authentication event listeners
+    question: How many authentication event listeners exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-identity-authenticationeventlistener-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.authenticationEventsFlow API from Microsoft Graph, for identity.authenticationeventsflow.
   name: Microsoft Graph Identity.authentication Events Flow API
+  phrasing_intents:
+  - id: identity.ListAuthenticationEventsFlows
+    intent: List authentication events flows
+    question: What authentication events flows are configured in my tenant?
+  - id: identity.CreateAuthenticationEventsFlows
+    intent: Create an authentication events flow
+    question: How do I create a new authentication events flow for my tenant?
+  - id: identity.GetAuthenticationEventsFlows
+    intent: Get an authentication events flow
+    question: What conditions and description does a given authentication events flow have?
+  - id: identity.UpdateAuthenticationEventsFlows
+    intent: Update an authentication events flow
+    question: Can I rename an existing authentication events flow?
+  - id: identity.DeleteAuthenticationEventsFlows
+    intent: Delete an authentication events flow
+    question: How do I delete an authentication events flow?
+  - id: identity.authenticationEventsFlows.GetConditions
+    intent: Get conditions of an authentication events flow
+    question: What conditions trigger an authentication events flow?
+  - id: identity.authenticationEventsFlows.ListIncludeApplications
+    intent: List applications linked to an events flow
+    question: Which applications are linked to an authentication events flow?
+  - id: identity.authenticationEventsFlows.CreateIncludeApplications
+    intent: Link an application to an events flow
+    question: How do I enable an authentication events flow for a specific application?
+  phrasing_ops: 39
   slug: microsoft-graph-identity-authenticationeventsflow-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.b2xIdentityUserFlow API from Microsoft Graph, for identity.b2xidentityuserflow.
   name: Microsoft Graph Identity.b2x Identity User Flow API
+  phrasing_intents:
+  - id: identity.ListB2xUserFlows
+    intent: List user flows
+    question: Which user flows exist in my identity user flow collection?
+  - id: identity.CreateB2xUserFlows
+    intent: Create a user flow
+    question: How do I create a new user flow for sign-up?
+  - id: identity.GetB2xUserFlows
+    intent: Get a user flow
+    question: What identity providers and languages does a user flow include?
+  - id: identity.UpdateB2xUserFlows
+    intent: Update a user flow's configuration
+    question: How do I change the identity providers in a user flow?
+  - id: identity.DeleteB2xUserFlows
+    intent: Delete a user flow
+    question: How do I delete a user flow?
+  - id: identity.b2xUserFlows.GetApiConnectorConfiguration
+    intent: Get a user flow's API connector config
+    question: Which API connector is enabled on a user flow?
+  - id: identity.b2xUserFlows.GetPostAttributeCollection
+    intent: Get a user flow's post attribute collection
+    question: What attributes does a user flow pass to an API connector after sign-up?
+  - id: identity.b2xUserFlows.UpdatePostAttributeCollection
+    intent: Update a user flow's post attribute collection
+    question: How do I change which attributes a user flow passes to an API connector?
+  phrasing_ops: 63
   slug: microsoft-graph-identity-b2xidentityuserflow-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.conditionalAccessRoot API from Microsoft Graph, for identity.conditionalaccessroot.
   name: Microsoft Graph Identity.conditional Access Root API
+  phrasing_intents:
+  - id: identity.conditionalAccess.ListAuthenticationContextClassReferences
+    intent: List authentication context class references
+    question: What authentication context class references are defined for conditional access?
+  - id: identity.conditionalAccess.CreateAuthenticationContextClassReferences
+    intent: Create an authentication context class reference
+    question: How do I define a new authentication context class reference for conditional access?
+  - id: identity.conditionalAccess.GetAuthenticationContextClassReferences
+    intent: Get an authentication context class reference
+    question: What is the description of one authentication context class reference?
+  - id: identity.conditionalAccess.UpdateAuthenticationContextClassReferences
+    intent: Update an authentication context class reference
+    question: Can I rename an existing authentication context class reference?
+  - id: identity.conditionalAccess.DeleteAuthenticationContextClassReferences
+    intent: Delete an unused authentication context class reference
+    question: How do I remove an authentication context class reference that a policy no longer uses?
+  - id: identity.conditionalAccess.authenticationContextClassReferences.GetCount-1d40
+    intent: Count authentication context class references
+    question: How many authentication context class references exist?
+  - id: identity.conditionalAccess.GetAuthenticationStrength
+    intent: Get the tenant's authentication strength settings
+    question: What authentication method combinations and policies does the tenant use for authentication strength?
+  - id: identity.conditionalAccess.UpdateAuthenticationStrength
+    intent: Update the tenant's authentication strength settings
+    question: Can I change the authentication method combinations the tenant allows?
+  phrasing_ops: 64
   slug: microsoft-graph-identity-conditionalaccessroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.customAuthenticationExtension API from Microsoft Graph, for identity.customauthenticationextension.
   name: Microsoft Graph Identity.custom Authentication Extension API
+  phrasing_intents:
+  - id: identity.ListCustomAuthenticationExtensions
+    intent: List custom authentication extensions
+    question: Which custom authentication extensions are registered in my tenant?
+  - id: identity.CreateCustomAuthenticationExtensions
+    intent: Create a custom authentication extension
+    question: How do I register a custom authentication extension for sign-in?
+  - id: identity.GetCustomAuthenticationExtensions
+    intent: Get a custom authentication extension
+    question: What endpoint and error behavior does a custom authentication extension have?
+  - id: identity.UpdateCustomAuthenticationExtensions
+    intent: Update a custom authentication extension
+    question: Can I change the error behavior of an existing custom authentication extension?
+  - id: identity.DeleteCustomAuthenticationExtensions
+    intent: Delete a custom authentication extension
+    question: How do I remove a custom authentication extension?
+  - id: identity.customAuthenticationExtensions.customAuthenticationExtension.validateAuthenticationConfiguration
+    intent: Check a custom authentication extension's configuration
+    question: Is the endpoint and auth configuration of my custom authentication extension valid?
+  - id: identity.customAuthenticationExtensions.GetCount-bad5
+    intent: Count custom authentication extensions
+    question: How many custom authentication extensions exist in my tenant?
+  - id: identity.customAuthenticationExtensions.validateAuthenticationConfiguration
+    intent: Validate endpoint and auth config for a custom extension
+    question: Can I validate an endpoint and authentication configuration for a custom authentication extension?
+  phrasing_ops: 8
   slug: microsoft-graph-identity-customauthenticationextension-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.identityApiConnector API from Microsoft Graph, for identity.identityapiconnector.
   name: Microsoft Graph Identity.identity API Connector API
+  phrasing_intents:
+  - id: identity.ListApiConnectors
+    intent: List API connectors
+    question: Which API connectors are configured in my identity service?
+  - id: identity.CreateApiConnectors
+    intent: Create an API connector
+    question: How do I connect a custom identity API to my tenant?
+  - id: identity.GetApiConnectors
+    intent: Get an API connector
+    question: What target URL and authentication does a specific API connector use?
+  - id: identity.UpdateApiConnectors
+    intent: Update an API connector
+    question: Can I change the target URL of an existing API connector?
+  - id: identity.DeleteApiConnectors
+    intent: Delete an API connector
+    question: How do I remove an API connector I no longer use?
+  - id: identity.apiConnectors.identityApiConnector.uploadClientCertificate
+    intent: Upload a client certificate to an API connector
+    question: How do I upload a PKCS#12 client certificate to an API connector?
+  - id: identity.apiConnectors.GetCount-7133
+    intent: Count API connectors
+    question: How many API connectors are configured in my tenant?
+  phrasing_ops: 7
   slug: microsoft-graph-identity-identityapiconnector-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.identityContainer API from Microsoft Graph, for identity.identitycontainer.
   name: Microsoft Graph Identity.identity Container API
+  phrasing_intents:
+  - id: identity.identityContainer.GetIdentityContainer
+    intent: Get the identity container
+    question: What does the identity container expose for authentication and identity management?
+  - id: identity.identityContainer.UpdateIdentityContainer
+    intent: Update the tenant identity container settings
+    question: How do I change the identity container's settings in Microsoft Graph?
+  phrasing_ops: 2
   slug: microsoft-graph-identity-identitycontainer-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.identityProviderBase API from Microsoft Graph, for identity.identityproviderbase.
   name: Microsoft Graph Identity.identity Provider Base API
+  phrasing_intents:
+  - id: identity.ListIdentityProviders
+    intent: List identity providers in the tenant
+    question: Which social and built-in identity providers are configured for my Entra tenant?
+  - id: identity.CreateIdentityProviders
+    intent: Create an identity provider
+    question: How do I add a social identity provider so users can sign in with a social account?
+  - id: identity.GetIdentityProviders
+    intent: Get an identity provider
+    question: What type and settings does one specific identity provider have?
+  - id: identity.UpdateIdentityProviders
+    intent: Update an identity provider
+    question: How do I rename an existing identity provider?
+  - id: identity.DeleteIdentityProviders
+    intent: Delete an identity provider
+    question: How do I remove a social identity provider from my Entra tenant?
+  - id: identity.identityProviders.GetCount-7742
+    intent: Count identity providers
+    question: How many identity providers are configured in my tenant?
+  - id: identity.identityProviders.availableProviderTypes
+    intent: List supported identity provider types
+    question: Which identity provider types can I configure in my directory?
+  phrasing_ops: 7
   slug: microsoft-graph-identity-identityproviderbase-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.identityUserFlowAttribute API from Microsoft Graph, for identity.identityuserflowattribute.
   name: Microsoft Graph Identity.identity User Flow Attribute API
+  phrasing_intents:
+  - id: identity.ListUserFlowAttributes
+    intent: List custom user flow attributes
+    question: Which custom attributes can I collect during sign-up?
+  - id: identity.CreateUserFlowAttributes
+    intent: Create a custom user flow attribute
+    question: How do I add a custom attribute to a sign-up user flow?
+  - id: identity.GetUserFlowAttributes
+    intent: Get a user flow attribute
+    question: What data type and description does a given user flow attribute have?
+  - id: identity.UpdateUserFlowAttributes
+    intent: Update a custom user flow attribute
+    question: How do I rename a custom user flow attribute?
+  - id: identity.DeleteUserFlowAttributes
+    intent: Delete a custom user flow attribute
+    question: Can I remove a custom attribute from a user flow?
+  - id: identity.userFlowAttributes.GetCount-9651
+    intent: Count user flow attributes
+    question: How many custom user flow attributes do I have?
+  phrasing_ops: 6
   slug: microsoft-graph-identity-identityuserflowattribute-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.riskPreventionContainer API from Microsoft Graph, for identity.riskpreventioncontainer.
   name: Microsoft Graph Identity.risk Prevention Container API
+  phrasing_intents:
+  - id: identity.GetRiskPrevention
+    intent: Get the fraud and risk prevention settings
+    question: What fraud and risk prevention settings are configured for my tenant?
+  - id: identity.UpdateRiskPrevention
+    intent: Update the fraud and risk prevention settings
+    question: How do I change the fraud protection providers in risk prevention?
+  - id: identity.DeleteRiskPrevention
+    intent: Delete the fraud and risk prevention settings
+    question: How do I remove the fraud and risk prevention configuration?
+  - id: identity.riskPrevention.ListFraudProtectionProviders
+    intent: List fraud protection providers
+    question: Which fraud protection providers are configured for risk prevention?
+  - id: identity.riskPrevention.CreateFraudProtectionProviders
+    intent: Create a fraud protection provider
+    question: How do I add a new fraud protection provider?
+  - id: identity.riskPrevention.GetFraudProtectionProviders
+    intent: Get a fraud protection provider
+    question: What are the details of one fraud protection provider?
+  - id: identity.riskPrevention.UpdateFraudProtectionProviders
+    intent: Update a fraud protection provider
+    question: How do I rename a fraud protection provider?
+  - id: identity.riskPrevention.DeleteFraudProtectionProviders
+    intent: Delete a fraud protection provider
+    question: How do I remove a fraud protection provider?
+  phrasing_ops: 23
   slug: microsoft-graph-identity-riskpreventioncontainer-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -1423,6 +6767,32 @@ apis:
   baseurl_source: declared
   description: The identityGovernance.appConsentApprovalRoute API from Microsoft Graph, for identitygovernance.appconsentapprovalroute.
   name: Microsoft Graph Identity Governance.app Consent Approval Route API
+  phrasing_intents:
+  - id: identityGovernance.GetAppConsent
+    intent: Get the app consent settings
+    question: What app consent settings are configured for my tenant?
+  - id: identityGovernance.UpdateAppConsent
+    intent: Update the app consent settings
+    question: How do I change the app consent settings?
+  - id: identityGovernance.DeleteAppConsent
+    intent: Reset the app consent settings
+    question: Can I clear the app consent settings back to defaults?
+  - id: identityGovernance.appConsent.ListAppConsentRequests
+    intent: List app consent requests
+    question: Which apps have users requesting admin consent?
+  - id: identityGovernance.appConsent.CreateAppConsentRequests
+    intent: Request admin consent for an app
+    question: How do I ask admins to approve consent for a new app?
+  - id: identityGovernance.appConsent.GetAppConsentRequests
+    intent: Get an app consent request
+    question: What scopes are waiting on an app consent request?
+  - id: identityGovernance.appConsent.UpdateAppConsentRequests
+    intent: Update an app consent request
+    question: Can I change the scopes on an existing admin consent request?
+  - id: identityGovernance.appConsent.DeleteAppConsentRequests
+    intent: Delete an app consent request
+    question: Can I withdraw an admin consent request?
+  phrasing_ops: 26
   slug: microsoft-graph-identitygovernance-appconsentapprovalroute-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -1433,6 +6803,14 @@ apis:
   baseurl_source: declared
   description: The identityGovernance.identityGovernance API from Microsoft Graph, for identitygovernance.identitygovernance.
   name: Microsoft Graph Identity Governance.identity Governance API
+  phrasing_intents:
+  - id: identityGovernance.identityGovernance.GetIdentityGovernance
+    intent: Get the identity governance container
+    question: What does the identity governance container expose?
+  - id: identityGovernance.identityGovernance.UpdateIdentityGovernance
+    intent: Update the identity governance container
+    question: How do I update the identity governance container?
+  phrasing_ops: 2
   slug: microsoft-graph-identitygovernance-identitygovernance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -1443,201 +6821,1019 @@ apis:
   baseurl_source: declared
   description: The identityGovernance.privilegedAccessRoot API from Microsoft Graph, for identitygovernance.privilegedaccessroot.
   name: Microsoft Graph Identity Governance.privileged Access Root API
+  phrasing_intents:
+  - id: identityGovernance.GetPrivilegedAccess
+    intent: Get the privileged access root
+    question: What is configured for privileged access governance in my tenant?
+  - id: identityGovernance.UpdatePrivilegedAccess
+    intent: Update the privileged access root
+    question: Can I change the privileged access root object?
+  - id: identityGovernance.DeletePrivilegedAccess
+    intent: Delete the privileged access root
+    question: Can I remove the privileged access root object?
+  - id: identityGovernance.privilegedAccess.ListCustomExtensions
+    intent: List PIM custom callout extensions
+    question: Which custom callout extensions are configured for PIM?
+  - id: identityGovernance.privilegedAccess.CreateCustomExtensions
+    intent: Create a PIM custom callout extension
+    question: How do I add a custom callout extension for PIM?
+  - id: identityGovernance.privilegedAccess.GetCustomExtensions
+    intent: Get a PIM custom callout extension
+    question: What attributes does one PIM custom callout extension have?
+  - id: identityGovernance.privilegedAccess.UpdateCustomExtensions
+    intent: Update a PIM custom callout extension
+    question: Can I change the attributes of an existing PIM custom callout extension?
+  - id: identityGovernance.privilegedAccess.DeleteCustomExtensions
+    intent: Delete a PIM custom callout extension
+    question: Can I remove a custom callout extension from PIM?
+  phrasing_ops: 105
   slug: microsoft-graph-identitygovernance-privilegedaccessroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identityGovernance.termsOfUseContainer API from Microsoft Graph, for identitygovernance.termsofusecontainer.
   name: Microsoft Graph Identity Governance.terms Of Use Container API
+  phrasing_intents:
+  - id: identityGovernance.GetTermsOfUse
+    intent: Get the terms of use container
+    question: What does the terms of use container hold for identity governance?
+  - id: identityGovernance.UpdateTermsOfUse
+    intent: Update the tenant's terms of use container
+    question: How do I update the top-level terms of use container in identity governance?
+  - id: identityGovernance.DeleteTermsOfUse
+    intent: Delete the terms of use container
+    question: Can I delete the terms of use container?
+  - id: identityGovernance.termsOfUse.ListAgreementAcceptances
+    intent: List terms of use acceptance records
+    question: Which users have accepted our terms of use?
+  - id: identityGovernance.termsOfUse.CreateAgreementAcceptances
+    intent: Record a user's acceptance of terms of use
+    question: How do I record that a user accepted our terms of use?
+  - id: identityGovernance.termsOfUse.GetAgreementAcceptances
+    intent: Get one terms of use acceptance record
+    question: What state is a specific user's terms of use acceptance in?
+  - id: identityGovernance.termsOfUse.UpdateAgreementAcceptances
+    intent: Update a terms of use acceptance record
+    question: How do I change the state of a terms of use acceptance?
+  - id: identityGovernance.termsOfUse.DeleteAgreementAcceptances
+    intent: Delete a terms of use acceptance record
+    question: Can I remove a user's terms of use acceptance?
+  phrasing_ops: 48
   slug: microsoft-graph-identitygovernance-termsofusecontainer-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identityProtection.identityProtectionRoot API from Microsoft Graph, for identityprotection.identityprotectionroot.
   name: Microsoft Graph Identity Protection.identity Protection Root API
+  phrasing_intents:
+  - id: identityProtection.identityProtectionRoot.GetIdentityProtectionRoot
+    intent: Get the identity protection root
+    question: What risk detections and risky users are configured in Entra ID Protection?
+  - id: identityProtection.identityProtectionRoot.UpdateIdentityProtectionRoot
+    intent: Update the identity protection root
+    question: How do I update the risk detections in the identity protection root?
+  phrasing_ops: 2
   slug: microsoft-graph-identityprotection-identityprotectionroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identityProtection.riskDetection API from Microsoft Graph, for identityprotection.riskdetection.
   name: Microsoft Graph Identity Protection.risk Detection API
+  phrasing_intents:
+  - id: identityProtection.ListRiskDetections
+    intent: List sign-in risk detections
+    question: Which risky sign-ins has Microsoft Entra ID Identity Protection detected?
+  - id: identityProtection.CreateRiskDetections
+    intent: Report a custom risk detection
+    question: Can I create a fake risk detection for testing?
+  - id: identityProtection.GetRiskDetections
+    intent: Get a risk detection
+    question: What details are stored for one risk detection?
+  - id: identityProtection.UpdateRiskDetections
+    intent: Update a risk detection
+    question: Can I change the risk state of a detection?
+  - id: identityProtection.DeleteRiskDetections
+    intent: Delete a risk detection
+    question: Can I remove a risk detection I added by mistake?
+  - id: identityProtection.riskDetections.GetCount-ee19
+    intent: Count risk detections
+    question: How many risk detections exist?
+  phrasing_ops: 6
   slug: microsoft-graph-identityprotection-riskdetection-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identityProtection.riskyServicePrincipal API from Microsoft Graph, for identityprotection.riskyserviceprincipal.
   name: Microsoft Graph Identity Protection.risky Service Principal API
+  phrasing_intents:
+  - id: identityProtection.ListRiskyServicePrincipals
+    intent: List risky service principals
+    question: Which service principals are flagged as risky?
+  - id: identityProtection.CreateRiskyServicePrincipals
+    intent: Flag a service principal as risky
+    question: How do I mark a service principal as risky?
+  - id: identityProtection.GetRiskyServicePrincipals
+    intent: Get a risky service principal
+    question: What risk level and state is a specific service principal in?
+  - id: identityProtection.UpdateRiskyServicePrincipals
+    intent: Update a risky service principal
+    question: Can I change the risk level of a flagged service principal?
+  - id: identityProtection.DeleteRiskyServicePrincipals
+    intent: Dismiss a risky service principal
+    question: How do I dismiss a risky service principal?
+  - id: identityProtection.riskyServicePrincipals.ListHistory
+    intent: List a risky service principal's risk history
+    question: What risk events have happened to a flagged service principal?
+  - id: identityProtection.riskyServicePrincipals.CreateHistory
+    intent: Record a risk event for a service principal
+    question: How do I log a risk event on a service principal?
+  - id: identityProtection.riskyServicePrincipals.GetHistory
+    intent: Get one risk history event
+    question: What did a single risk history event record?
+  phrasing_ops: 14
   slug: microsoft-graph-identityprotection-riskyserviceprincipal-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identityProtection.riskyUser API from Microsoft Graph, for identityprotection.riskyuser.
   name: Microsoft Graph Identity Protection.risky User API
+  phrasing_intents:
+  - id: identityProtection.ListRiskyUsers
+    intent: List users flagged as risky
+    question: Which users are flagged as risky by Microsoft Entra ID Identity Protection?
+  - id: identityProtection.CreateRiskyUsers
+    intent: Add a risky user record
+    question: How do I add a user to the risky users list for Identity Protection?
+  - id: identityProtection.GetRiskyUsers
+    intent: Get a risky user
+    question: What risk level and state does a specific risky user have?
+  - id: identityProtection.UpdateRiskyUsers
+    intent: Update a risky user
+    question: Can I change the risk level of a flagged user?
+  - id: identityProtection.DeleteRiskyUsers
+    intent: Delete a risky user record
+    question: How do I remove a risky user record from Identity Protection?
+  - id: identityProtection.riskyUsers.ListHistory
+    intent: List a risky user's risk history
+    question: What risk events have been recorded for a flagged user?
+  - id: identityProtection.riskyUsers.CreateHistory
+    intent: Add a risk history entry
+    question: How do I log a manual risk event for a flagged user?
+  - id: identityProtection.riskyUsers.GetHistory
+    intent: Get one risk history entry
+    question: What did a specific risk history entry say?
+  phrasing_ops: 15
   slug: microsoft-graph-identityprotection-riskyuser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identityProtection.servicePrincipalRiskDetection API from Microsoft Graph, for identityprotection.serviceprincipalriskdetection.
   name: Microsoft Graph Identity Protection.service Principal Risk Detection API
+  phrasing_intents:
+  - id: identityProtection.ListServicePrincipalRiskDetections
+    intent: List service principal risk detections
+    question: Which service principal risk detections have been recorded in my tenant?
+  - id: identityProtection.CreateServicePrincipalRiskDetections
+    intent: Record a service principal risk detection
+    question: How do I log a detected risk on a service principal?
+  - id: identityProtection.GetServicePrincipalRiskDetections
+    intent: Get a service principal risk detection
+    question: What risk level and state is a specific service principal risk detection in?
+  - id: identityProtection.UpdateServicePrincipalRiskDetections
+    intent: Update a service principal risk detection
+    question: How do I change the risk state of a service principal risk detection?
+  - id: identityProtection.DeleteServicePrincipalRiskDetections
+    intent: Delete a service principal risk detection
+    question: How do I remove a service principal risk detection I already recorded?
+  - id: identityProtection.servicePrincipalRiskDetections.GetCount-1bc5
+    intent: Count service principal risk detections
+    question: How many service principal risk detections exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-identityprotection-serviceprincipalriskdetection-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identityProviders.identityProvider API from Microsoft Graph, for identityproviders.identityprovider.
   name: Microsoft Graph Identity Providers.identity Provider API
+  phrasing_intents:
+  - id: identityProviders.identityProvider.ListIdentityProvider
+    intent: List identity providers (deprecated)
+    question: Which identity providers are configured in my Entra tenant?
+  - id: identityProviders.identityProvider.CreateIdentityProvider
+    intent: Create an identity provider (deprecated)
+    question: How do I add a Google or Facebook login to my tenant using the deprecated endpoint?
+  - id: identityProviders.identityProvider.GetIdentityProvider
+    intent: Get an identity provider (deprecated)
+    question: What type and client ID does a given deprecated identity provider have?
+  - id: identityProviders.identityProvider.UpdateIdentityProvider
+    intent: Update an identity provider (deprecated)
+    question: Can I rotate the client secret on a deprecated identity provider?
+  - id: identityProviders.identityProvider.DeleteIdentityProvider
+    intent: Delete an identity provider (deprecated)
+    question: How do I remove a deprecated identity provider from my tenant?
+  - id: identityProviders.GetCount-a7d6
+    intent: Count identity providers (deprecated)
+    question: How many deprecated identity providers are configured in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-identityproviders-identityprovider-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identityProviders.identityProvider.Functions API from Microsoft Graph, for identityproviders.identityprovider.functions.
   name: Microsoft Graph Identity Providers.identity Provider.Functions API
+  phrasing_intents:
+  - id: identityProviders.availableProviderTypes
+    intent: List identity provider types available in a directory
+    question: Which identity provider types can I configure in my Azure AD tenant?
+  phrasing_ops: 1
   slug: microsoft-graph-identityproviders-identityprovider-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The informationProtection.bitlocker API from Microsoft Graph, for informationprotection.bitlocker.
   name: Microsoft Graph Information Protection.bitlocker API
+  phrasing_intents:
+  - id: informationProtection.GetBitlocker
+    intent: Get the tenant's BitLocker recovery key settings
+    question: What BitLocker recovery key settings does my tenant have?
+  - id: informationProtection.bitlocker.ListRecoveryKeys
+    intent: List BitLocker recovery keys
+    question: Which devices in my tenant have BitLocker enabled?
+  - id: informationProtection.bitlocker.GetRecoveryKeys
+    intent: Get a BitLocker recovery key
+    question: How do I read the actual recovery key value for a BitLocker key?
+  - id: informationProtection.bitlocker.recoveryKeys.GetCount-3584
+    intent: Count BitLocker recovery keys
+    question: How many BitLocker recovery keys exist in my tenant?
+  phrasing_ops: 4
   slug: microsoft-graph-informationprotection-bitlocker-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The informationProtection.informationProtection API from Microsoft Graph, for informationprotection.informationprotection.
   name: Microsoft Graph Information Protection.information Protection API
+  phrasing_intents:
+  - id: informationProtection.informationProtection.GetInformationProtection
+    intent: Get the information protection settings
+    question: What BitLocker and threat assessment settings are configured for information protection?
+  - id: informationProtection.informationProtection.UpdateInformationProtection
+    intent: Update the information protection settings
+    question: How do I change the BitLocker or threat assessment settings?
+  phrasing_ops: 2
   slug: microsoft-graph-informationprotection-informationprotection-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The informationProtection.threatAssessmentRequest API from Microsoft Graph, for informationprotection.threatassessmentrequest.
   name: Microsoft Graph Information Protection.threat Assessment Request API
+  phrasing_intents:
+  - id: informationProtection.ListThreatAssessmentRequests
+    intent: List threat assessment requests
+    question: Which threat assessment requests have been filed in our tenant?
+  - id: informationProtection.CreateThreatAssessmentRequests
+    intent: Start a threat assessment request
+    question: How do I ask Microsoft Defender for Office 365 to assess a suspicious email?
+  - id: informationProtection.GetThreatAssessmentRequests
+    intent: Get a threat assessment request
+    question: What is the status of a particular threat assessment request?
+  - id: informationProtection.UpdateThreatAssessmentRequests
+    intent: Update a threat assessment request
+    question: Can I change the expected assessment on a threat assessment request?
+  - id: informationProtection.DeleteThreatAssessmentRequests
+    intent: Delete a threat assessment request
+    question: Can I cancel a threat assessment request I started by mistake?
+  - id: informationProtection.threatAssessmentRequests.ListResults
+    intent: List results of a threat assessment
+    question: What did the threat assessment conclude?
+  - id: informationProtection.threatAssessmentRequests.CreateResults
+    intent: Add a result to a threat assessment
+    question: How do I record the outcome of a threat assessment?
+  - id: informationProtection.threatAssessmentRequests.GetResults
+    intent: Get one threat assessment result
+    question: What does a specific threat assessment result say?
+  phrasing_ops: 12
   slug: microsoft-graph-informationprotection-threatassessmentrequest-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The invitations.directoryObject API from Microsoft Graph, for invitations.directoryobject.
   name: Microsoft Graph Invitations.directory Object API
+  phrasing_intents:
+  - id: invitations.ListInvitedUserSponsors
+    intent: List invited user sponsors
+    question: Who are the sponsors of invited guest users?
+  - id: invitations.GetInvitedUserSponsors
+    intent: Get an invited user sponsor
+    question: What are the details of one invited user sponsor?
+  - id: invitations.invitedUserSponsors.GetCount-648d
+    intent: Count invited user sponsors
+    question: How many invited user sponsors are there?
+  phrasing_ops: 3
   slug: microsoft-graph-invitations-directoryobject-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Invitations invitation API from Microsoft Graph, for invitations invitation.
   name: Microsoft Graph Invitations invitation API
+  phrasing_intents:
+  - id: invitations.invitation.ListInvitation
+    intent: List B2B collaboration invitations
+    question: Which guest user invitations are pending in my tenant?
+  - id: invitations.invitation.CreateInvitation
+    intent: Invite a guest user to the tenant
+    question: How do I invite an external user to collaborate with my organization?
+  - id: invitations.GetCount-8ff1
+    intent: Count B2B invitations
+    question: How many guest invitations have been sent?
+  phrasing_ops: 3
   slug: microsoft-graph-invitations-invitation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Invitations user API from Microsoft Graph, for invitations user.
   name: Microsoft Graph Invitations user API
+  phrasing_intents:
+  - id: invitations.GetInvitedUser
+    intent: Get the invited user of an invitation
+    question: Who was invited in a guest invitation?
+  - id: invitations.invitedUser.GetMailboxSettings
+    intent: Get the invited user's mailbox settings
+    question: What time zone and language are set on the invited user's mailbox?
+  - id: invitations.invitedUser.UpdateMailboxSettings
+    intent: Update the invited user's mailbox settings
+    question: How do I set the time zone on a guest user's mailbox?
+  - id: invitations.invitedUser.ListServiceProvisioningErrors
+    intent: List service provisioning errors for the invited user
+    question: Why did the guest user's account fail to provision?
+  - id: invitations.invitedUser.ServiceProvisioningErrors.GetCount-df29
+    intent: Count provisioning errors for the invited user
+    question: How many provisioning errors exist for the invited user?
+  phrasing_ops: 5
   slug: microsoft-graph-invitations-user-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.agreementAcceptance API from Microsoft Graph, for me.agreementacceptance.
   name: Microsoft Graph Me.agreement Acceptance API
+  phrasing_intents:
+  - id: me.ListAgreementAcceptances
+    intent: List agreements I've accepted
+    question: Which terms of use have I accepted?
+  - id: me.GetAgreementAcceptances
+    intent: Get one agreement acceptance
+    question: Did I accept a specific agreement?
+  - id: me.agreementAcceptances.GetCount-dea5
+    intent: Count my agreement acceptances
+    question: How many agreements have I accepted?
+  phrasing_ops: 3
   slug: microsoft-graph-me-agreementacceptance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.appRoleAssignment API from Microsoft Graph, for me.approleassignment.
   name: Microsoft Graph Me.app Role Assignment API
+  phrasing_intents:
+  - id: me.ListAppRoleAssignments
+    intent: List my app role assignments
+    question: Which app roles has my user account been granted?
+  - id: me.CreateAppRoleAssignments
+    intent: Grant an app role to a principal
+    question: How do I give a user or group an app role on an application?
+  - id: me.GetAppRoleAssignments
+    intent: Get one of my app role assignments
+    question: What role and resource does a specific app role assignment cover?
+  - id: me.UpdateAppRoleAssignments
+    intent: Reassign an app role assignment
+    question: Can I change the principal a delegated app role was assigned to?
+  - id: me.DeleteAppRoleAssignments
+    intent: Revoke an app role assignment
+    question: How do I take away an app role from a user or group?
+  - id: me.appRoleAssignments.GetCount-f8bb
+    intent: Count my app role assignments
+    question: How many app role assignments does my user have?
+  phrasing_ops: 6
   slug: microsoft-graph-me-approleassignment-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.authentication API from Microsoft Graph, for me.authentication.
   name: Microsoft Graph Me.authentication API
+  phrasing_intents:
+  - id: me.GetAuthentication
+    intent: Get my authentication methods
+    question: Which sign-in methods are registered on my account?
+  - id: me.UpdateAuthentication
+    intent: Update my authentication methods
+    question: How do I change my registered email for sign-in?
+  - id: me.DeleteAuthentication
+    intent: Remove all my authentication methods
+    question: How do I clear every sign-in method from my account?
+  - id: me.authentication.ListEmailMethods
+    intent: List my email sign-in methods
+    question: What email address is registered for my sign-in?
+  - id: me.authentication.CreateEmailMethods
+    intent: Add an email sign-in method
+    question: How do I add a new email address for sign-in?
+  - id: me.authentication.GetEmailMethods
+    intent: Get one email sign-in method
+    question: Which email address is my current sign-in method?
+  - id: me.authentication.UpdateEmailMethods
+    intent: Update an email sign-in method
+    question: How do I change the email address on an existing sign-in method?
+  - id: me.authentication.DeleteEmailMethods
+    intent: Remove an email sign-in method
+    question: How do I remove an email address from my sign-in methods?
+  phrasing_ops: 73
   slug: microsoft-graph-me-authentication-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.calendar API from Microsoft Graph, for me.calendar.
   name: Microsoft Graph Me.calendar API
+  phrasing_intents:
+  - id: me.GetCalendar
+    intent: Get my default calendar
+    question: What color and default meeting provider does my default calendar use?
+  - id: me.UpdateCalendar
+    intent: Update my default calendar
+    question: How do I change the default online meeting provider on my calendar?
+  - id: me.calendar.ListCalendarPermissions
+    intent: List who my calendar is shared with
+    question: Which users have been given access to my calendar?
+  - id: me.calendar.CreateCalendarPermissions
+    intent: Share or delegate calendar access
+    question: How do I share my calendar with a colleague?
+  - id: me.calendar.GetCalendarPermissions
+    intent: Get a calendar sharing entry
+    question: What role does a specific calendar sharing entry give?
+  - id: me.calendar.UpdateCalendarPermissions
+    intent: Change a calendar sharing entry
+    question: Can I change the role of an existing calendar sharing entry?
+  - id: me.calendar.DeleteCalendarPermissions
+    intent: Revoke calendar sharing
+    question: How do I stop sharing my calendar with someone?
+  - id: me.calendar.calendarPermissions.GetCount-7010
+    intent: Count calendar sharing entries
+    question: How many people have been given access to my calendar?
+  phrasing_ops: 91
   slug: microsoft-graph-me-calendar-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.calendarGroup API from Microsoft Graph, for me.calendargroup.
   name: Microsoft Graph Me.calendar Group API
+  phrasing_intents:
+  - id: me.ListCalendarGroups
+    intent: List my calendar groups
+    question: What calendar groups do I have in Outlook?
+  - id: me.CreateCalendarGroups
+    intent: Create a calendar group
+    question: How do I group my calendars into a folder?
+  - id: me.GetCalendarGroups
+    intent: Get a calendar group
+    question: What calendars are in a particular calendar group?
+  - id: me.UpdateCalendarGroups
+    intent: Rename a calendar group
+    question: How do I rename an existing calendar group?
+  - id: me.DeleteCalendarGroups
+    intent: Delete a calendar group
+    question: Can I delete a calendar group I no longer use?
+  - id: me.calendarGroups.ListCalendars
+    intent: List calendars in a calendar group
+    question: Which calendars belong to a given calendar group?
+  - id: me.calendarGroups.CreateCalendars
+    intent: Create a calendar in a calendar group
+    question: How do I create a new calendar inside a calendar folder?
+  - id: me.calendarGroups.GetCalendars
+    intent: Get a calendar in a calendar group
+    question: What are the properties of one calendar inside a folder?
+  phrasing_ops: 54
   slug: microsoft-graph-me-calendargroup-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.chat API from Microsoft Graph, for me.chat.
   name: Microsoft Graph Me.chat API
+  phrasing_intents:
+  - id: me.ListChats
+    intent: List my chats
+    question: Which chats do I have in Teams?
+  - id: me.CreateChats
+    intent: Start a new chat
+    question: How do I start a new chat with a colleague?
+  - id: me.GetChats
+    intent: Get a chat
+    question: What are the details of one of my chats?
+  - id: me.UpdateChats
+    intent: Rename or hide a chat
+    question: How do I rename a Teams chat or set a topic on it?
+  - id: me.DeleteChats
+    intent: Delete a chat
+    question: How do I delete a chat I no longer need?
+  - id: me.chats.ListInstalledApps
+    intent: List apps installed in a chat
+    question: Which apps are installed in a chat?
+  - id: me.chats.CreateInstalledApps
+    intent: Install an app in a chat
+    question: How do I install a Teams app in a chat?
+  - id: me.chats.GetInstalledApps
+    intent: Get an installed app in a chat
+    question: What version of an app is installed in a chat?
+  phrasing_ops: 134
   slug: microsoft-graph-me-chat-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.cloudClipboardRoot API from Microsoft Graph, for me.cloudclipboardroot.
   name: Microsoft Graph Me.cloud Clipboard Root API
+  phrasing_intents:
+  - id: me.GetCloudClipboard
+    intent: Get my cloud clipboard
+    question: What is in my cloud clipboard?
+  - id: me.UpdateCloudClipboard
+    intent: Update my cloud clipboard
+    question: Can I update the cloud clipboard navigation property for me?
+  - id: me.DeleteCloudClipboard
+    intent: Clear my cloud clipboard
+    question: How do I clear all items from my cloud clipboard?
+  - id: me.cloudClipboard.ListItems
+    intent: List my cloud clipboard items
+    question: Which items are on my cloud clipboard?
+  - id: me.cloudClipboard.CreateItems
+    intent: Add items to my cloud clipboard
+    question: How do I paste a copied item onto my cloud clipboard?
+  - id: me.cloudClipboard.GetItems
+    intent: Get one cloud clipboard item
+    question: What is stored in a specific cloud clipboard item?
+  - id: me.cloudClipboard.UpdateItems
+    intent: Update one cloud clipboard item
+    question: Can I change the payloads of an existing clipboard item?
+  - id: me.cloudClipboard.DeleteItems
+    intent: Remove one cloud clipboard item
+    question: How do I remove a single item from my cloud clipboard?
+  phrasing_ops: 9
   slug: microsoft-graph-me-cloudclipboardroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.cloudPC API from Microsoft Graph, for me.cloudpc.
   name: Microsoft Graph Me.cloud PC API
+  phrasing_intents:
+  - id: me.ListCloudPCs
+    intent: List my Cloud PCs
+    question: Which Cloud PCs are assigned to my user account?
+  - id: me.CreateCloudPCs
+    intent: Create a Cloud PC
+    question: How do I create a Cloud PC for myself?
+  - id: me.GetCloudPCs
+    intent: Get one of my Cloud PCs
+    question: What are the details of one of my Cloud PCs?
+  - id: me.UpdateCloudPCs
+    intent: Update a Cloud PC
+    question: Can I change the display name of a Cloud PC?
+  - id: me.DeleteCloudPCs
+    intent: Delete a Cloud PC
+    question: How do I delete a Cloud PC I no longer need?
+  - id: me.cloudPCs.cloudPC.endGracePeriod
+    intent: End a Cloud PC's grace period
+    question: How do I end the grace period on a Cloud PC so it deprovisions immediately?
+  - id: me.cloudPCs.cloudPC.reboot
+    intent: Reboot a Cloud PC
+    question: How do I reboot my Cloud PC remotely?
+  - id: me.cloudPCs.cloudPC.rename
+    intent: Rename a Cloud PC using the rename action
+    question: How do I use the rename action to change a Cloud PC's display name?
+  phrasing_ops: 14
   slug: microsoft-graph-me-cloudpc-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.contact API from Microsoft Graph, for me.contact.
   name: Microsoft Graph Me.contact API
+  phrasing_intents:
+  - id: me.ListContacts
+    intent: List my contacts
+    question: How do I list all the contacts in my Outlook address book?
+  - id: me.CreateContacts
+    intent: Add a contact
+    question: How do I add a new person to my contacts?
+  - id: me.GetContacts
+    intent: Get a contact
+    question: How do I look up one contact by ID?
+  - id: me.UpdateContacts
+    intent: Update a contact
+    question: How do I change a contact's phone number?
+  - id: me.DeleteContacts
+    intent: Delete a contact
+    question: How do I remove a contact from my contacts?
+  - id: me.contacts.ListExtensions
+    intent: List a contact's extensions
+    question: How do I see the custom open extensions on a contact?
+  - id: me.contacts.CreateExtensions
+    intent: Add an extension to a contact
+    question: How do I attach a custom extension to a contact?
+  - id: me.contacts.GetExtensions
+    intent: Get a contact extension
+    question: How do I read one extension on a contact?
+  phrasing_ops: 19
   slug: microsoft-graph-me-contact-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.contactFolder API from Microsoft Graph, for me.contactfolder.
   name: Microsoft Graph Me.contact Folder API
+  phrasing_intents:
+  - id: me.ListContactFolders
+    intent: List contact folders in the signed-in user's contacts
+    question: What contact folders exist in my default contacts folder?
+  - id: me.CreateContactFolders
+    intent: Create a contact folder in the signed-in user's contacts
+    question: How do I create a new folder to organize contacts?
+  - id: me.GetContactFolders
+    intent: Get a contact folder by ID
+    question: How do I look up one contact folder by its ID?
+  - id: me.UpdateContactFolders
+    intent: Rename or move a contact folder
+    question: How do I rename a contact folder?
+  - id: me.DeleteContactFolders
+    intent: Delete a contact folder
+    question: Can I delete a contact folder that isn't the default one?
+  - id: me.contactFolders.ListChildFolders
+    intent: List child folders of a contact folder
+    question: What folders sit inside a given contact folder?
+  - id: me.contactFolders.CreateChildFolders
+    intent: Create a child folder inside a contact folder
+    question: How do I create a subfolder inside an existing contact folder?
+  - id: me.contactFolders.GetChildFolders
+    intent: Get a child folder of a contact folder
+    question: How do I read one subfolder inside a contact folder?
+  phrasing_ops: 54
   slug: microsoft-graph-me-contactfolder-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.deviceManagementTroubleshootingEvent API from Microsoft Graph, for me.devicemanagementtroubleshootingevent.
   name: Microsoft Graph Me.device Management Troubleshooting Event API
+  phrasing_intents:
+  - id: me.ListDeviceManagementTroubleshootingEvents
+    intent: List my device troubleshooting events
+    question: What troubleshooting events have been recorded for my devices?
+  - id: me.CreateDeviceManagementTroubleshootingEvents
+    intent: Record a device troubleshooting event
+    question: How do I log a troubleshooting event for a device?
+  - id: me.GetDeviceManagementTroubleshootingEvents
+    intent: Get one of my device troubleshooting events
+    question: What happened in a specific device troubleshooting event?
+  - id: me.UpdateDeviceManagementTroubleshootingEvents
+    intent: Update a device troubleshooting event
+    question: Can I change the correlation ID on a device troubleshooting event?
+  - id: me.DeleteDeviceManagementTroubleshootingEvents
+    intent: Delete a device troubleshooting event
+    question: Can I delete a troubleshooting event from my device?
+  - id: me.deviceManagementTroubleshootingEvents.GetCount-0d38
+    intent: Count my device troubleshooting events
+    question: How many troubleshooting events do I have for my devices?
+  phrasing_ops: 6
   slug: microsoft-graph-me-devicemanagementtroubleshootingevent-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.directoryObject API from Microsoft Graph, for me.directoryobject.
   name: Microsoft Graph Me.directory Object API
+  phrasing_intents:
+  - id: me.ListCreatedObjects
+    intent: List directory objects I created
+    question: Which directory objects have I created myself?
+  - id: me.GetCreatedObjects
+    intent: Get one directory object I created
+    question: How do I look up a directory object I created?
+  - id: me.GetCreatedObjects.AsServicePrincipal
+    intent: Get a created object as a service principal
+    question: How do I read a directory object I created as a service principal?
+  - id: me.createdObjects.GetCount-7c38
+    intent: Count directory objects I created
+    question: How many directory objects have I created?
+  - id: me.ListCreatedObjects.AsServicePrincipal
+    intent: List my created service principals
+    question: Which of the directory objects I created are service principals?
+  - id: me.CreatedObjects.GetCount.AsServicePrincipal-e8b0
+    intent: Count my created service principals
+    question: How many service principals have I created?
+  - id: me.ListDirectReports
+    intent: List my direct reports
+    question: Who reports directly to me?
+  - id: me.GetDirectReports
+    intent: Get one direct report
+    question: How do I look up a direct report by ID?
+  phrasing_ops: 89
   slug: microsoft-graph-me-directoryobject-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.drive API from Microsoft Graph, for me.drive.
   name: Microsoft Graph Me.drive API
+  phrasing_intents:
+  - id: me.GetDrive
+    intent: Get my default drive
+    question: What is the default drive for the signed-in user?
+  - id: me.ListDrives
+    intent: List drives available to me
+    question: Which drives can I access, like OneDrive and SharePoint?
+  - id: me.GetDrives
+    intent: Get a drive by id
+    question: Can I look up one specific drive by its id?
+  - id: me.drives.GetCount-2023
+    intent: Count my drives
+    question: How many drives do I have?
+  phrasing_ops: 4
   slug: microsoft-graph-me-drive-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.employeeExperienceUser API from Microsoft Graph, for me.employeeexperienceuser.
   name: Microsoft Graph Me.employee Experience User API
+  phrasing_intents:
+  - id: me.GetEmployeeExperience
+    intent: Get my Viva Engage employee experience
+    question: What roles and learning activities are assigned to me in Viva Engage?
+  - id: me.UpdateEmployeeExperience
+    intent: Update my employee experience profile
+    question: Can I change the roles or learning activities on my employee experience profile?
+  - id: me.DeleteEmployeeExperience
+    intent: Delete my employee experience profile
+    question: Can I remove my Viva Engage employee experience profile?
+  - id: me.employeeExperience.ListAssignedRoles
+    intent: List my Viva Engage roles
+    question: Which roles have been assigned to me in Viva Engage?
+  - id: me.employeeExperience.CreateAssignedRoles
+    intent: Assign a new role to me
+    question: How do I assign a new role to myself in Viva Engage?
+  - id: me.employeeExperience.GetAssignedRoles
+    intent: Get one of my Viva Engage roles
+    question: What are the details of a specific role assigned to me?
+  - id: me.employeeExperience.UpdateAssignedRoles
+    intent: Rename or change members of an assigned role
+    question: Can I rename a role assigned to me?
+  - id: me.employeeExperience.DeleteAssignedRoles
+    intent: Remove a role from my employee experience
+    question: Can I remove a role I was assigned in Viva Engage?
+  phrasing_ops: 24
   slug: microsoft-graph-me-employeeexperienceuser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.event API from Microsoft Graph, for me.event.
   name: Microsoft Graph Me.event API
+  phrasing_intents:
+  - id: me.ListCalendarView
+    intent: List calendar events in a time range
+    question: How do I list all my calendar events between two dates?
+  - id: me.calendarView.delta
+    intent: Sync calendar events incrementally
+    question: How do I sync my calendar events incrementally instead of downloading them all again?
+  - id: me.ListEvents
+    intent: List my events
+    question: What meetings do I have scheduled in my mailbox?
+  - id: me.CreateEvents
+    intent: Create an event
+    question: How do I schedule a meeting in my calendar?
+  - id: me.GetEvents
+    intent: Get an event
+    question: How do I look up one event by its ID?
+  - id: me.UpdateEvents
+    intent: Update an event
+    question: How do I change the time of an existing meeting?
+  - id: me.DeleteEvents
+    intent: Delete an event
+    question: How do I delete a meeting from my calendar?
+  - id: me.events.ListAttachments
+    intent: List attachments on an event
+    question: What files are attached to a particular meeting?
+  phrasing_ops: 32
   slug: microsoft-graph-me-event-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.extension API from Microsoft Graph, for me.extension.
   name: Microsoft Graph Me.extension API
+  phrasing_intents:
+  - id: me.ListExtensions
+    intent: List a user's open extensions
+    question: What open extensions are defined on my user account?
+  - id: me.CreateExtensions
+    intent: Create an open extension on my user
+    question: How do I attach custom data to my user profile?
+  - id: me.GetExtensions
+    intent: Get an open extension on my user
+    question: How do I read one extension on my user profile?
+  - id: me.UpdateExtensions
+    intent: Update an open extension on my user
+    question: How do I change the data on an extension on my user?
+  - id: me.DeleteExtensions
+    intent: Delete an open extension on my user
+    question: How do I remove an extension from my user profile?
+  - id: me.extensions.GetCount-d9c8
+    intent: Count a user's open extensions
+    question: How many open extensions does my user have?
+  phrasing_ops: 6
   slug: microsoft-graph-me-extension-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.inferenceClassification API from Microsoft Graph, for me.inferenceclassification.
   name: Microsoft Graph Me.inference Classification API
+  phrasing_intents:
+  - id: me.GetInferenceClassification
+    intent: Get my inbox relevance classification
+    question: How is my inbox relevance classification set up?
+  - id: me.UpdateInferenceClassification
+    intent: Set inbox relevance classification defaults
+    question: How do I change the default inbox classification for my messages?
+  - id: me.inferenceClassification.ListOverrides
+    intent: List sender inbox classification overrides
+    question: Which senders do I always want in the focused inbox?
+  - id: me.inferenceClassification.CreateOverrides
+    intent: Add a sender to the focused inbox
+    question: How do I make all messages from a particular sender go straight to the focused inbox?
+  - id: me.inferenceClassification.GetOverrides
+    intent: Get one inbox classification override
+    question: What classification is set for a specific sender override?
+  - id: me.inferenceClassification.UpdateOverrides
+    intent: Change a sender's inbox classification
+    question: How do I change an existing sender override to classify as other instead of focused?
+  - id: me.inferenceClassification.DeleteOverrides
+    intent: Remove an inbox classification override
+    question: How do I stop always classifying messages from a sender as focused?
+  - id: me.inferenceClassification.overrides.GetCount-63a1
+    intent: Count inbox classification overrides
+    question: How many sender overrides do I have in my inbox classification?
+  phrasing_ops: 8
   slug: microsoft-graph-me-inferenceclassification-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.itemInsights API from Microsoft Graph, for me.iteminsights.
   name: Microsoft Graph Me.item Insights API
+  phrasing_intents:
+  - id: me.GetInsights
+    intent: Get my item insights
+    question: What documents has the machine learning insight calculated for me?
+  - id: me.UpdateInsights
+    intent: Update my item insights
+    question: Can I change the type of my item insights?
+  - id: me.DeleteInsights
+    intent: Delete my item insights
+    question: Can I clear all the item insights the machine learning insight calculated for me?
+  - id: me.insights.ListShared
+    intent: List documents shared with me
+    question: Which documents have been shared with me?
+  - id: me.insights.CreateShared
+    intent: Add a document to my shared-with-me list
+    question: Can I add a document to the list of items shared with me?
+  - id: me.insights.GetShared
+    intent: Get one document shared with me
+    question: How do I look up a single document shared with me?
+  - id: me.insights.UpdateShared
+    intent: Update a document in my shared-with-me list
+    question: Can I edit an item already in my shared-with-me list?
+  - id: me.insights.DeleteShared
+    intent: Remove a document from my shared-with-me list
+    question: Can I take a document off my shared-with-me list?
+  phrasing_ops: 25
   slug: microsoft-graph-me-iteminsights-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.licenseDetails API from Microsoft Graph, for me.licensedetails.
   name: Microsoft Graph Me.license Details API
+  phrasing_intents:
+  - id: me.ListLicenseDetails
+    intent: List my license details
+    question: Which Microsoft 365 licenses are assigned to me?
+  - id: me.CreateLicenseDetails
+    intent: Assign a license to a user
+    question: How do I assign a new license to a user?
+  - id: me.GetLicenseDetails
+    intent: Get one license detail
+    question: What service plans come with a specific license I hold?
+  - id: me.UpdateLicenseDetails
+    intent: Update a license assignment
+    question: Can I change the service plans on a license I already have?
+  - id: me.DeleteLicenseDetails
+    intent: Remove a license assignment
+    question: How do I remove a license assignment from a user?
+  - id: me.licenseDetails.GetCount-481c
+    intent: Count my license details
+    question: How many licenses do I hold?
+  - id: me.licenseDetails.getTeamsLicensingDetails
+    intent: Check Teams license status
+    question: Is my Teams license active?
+  phrasing_ops: 7
   slug: microsoft-graph-me-licensedetails-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.mailboxSettings API from Microsoft Graph, for me.mailboxsettings.
   name: Microsoft Graph Me.mailbox Settings API
+  phrasing_intents:
+  - id: me.GetMailboxSettings
+    intent: Get my mailbox settings
+    question: What date and time formats have I chosen for my mailbox?
+  - id: me.UpdateMailboxSettings
+    intent: Update my mailbox settings
+    question: How do I change the time zone my mailbox uses?
+  phrasing_ops: 2
   slug: microsoft-graph-me-mailboxsettings-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.mailFolder API from Microsoft Graph, for me.mailfolder.
   name: Microsoft Graph Me.mail Folder API
+  phrasing_intents:
+  - id: me.ListMailFolders
+    intent: List the top-level mail folders
+    question: What folders sit under my mailbox root?
+  - id: me.CreateMailFolders
+    intent: Create a top-level mail folder
+    question: How do I create a new folder under my mailbox root?
+  - id: me.GetMailFolders
+    intent: Get a top-level mail folder
+    question: What are the properties of one of my top-level mail folders?
+  - id: me.UpdateMailFolders
+    intent: Update a top-level mail folder
+    question: How do I rename a folder in my mailbox root?
+  - id: me.DeleteMailFolders
+    intent: Delete a top-level mail folder
+    question: How do I delete a folder from my mailbox root?
+  - id: me.mailFolders.ListChildFolders
+    intent: List the child folders of a mail folder
+    question: What folders are inside a particular mail folder?
+  - id: me.mailFolders.CreateChildFolders
+    intent: Create a child folder inside a mail folder
+    question: How do I create a subfolder inside an existing mail folder?
+  - id: me.mailFolders.GetChildFolders
+    intent: Get a child folder of a mail folder
+    question: What are the properties of one child folder inside a mail folder?
+  phrasing_ops: 96
   slug: microsoft-graph-me-mailfolder-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.managedAppRegistration API from Microsoft Graph, for me.managedappregistration.
   name: Microsoft Graph Me.managed App Registration API
+  phrasing_intents:
+  - id: me.ListManagedAppRegistrations
+    intent: List the user's managed app registrations
+    question: Which managed app registrations does the signed-in user have?
+  - id: me.GetManagedAppRegistrations
+    intent: Get one managed app registration
+    question: What are the details of a specific managed app registration?
+  - id: me.managedAppRegistrations.GetCount-3124
+    intent: Count the user's managed app registrations
+    question: How many managed app registrations does the signed-in user have?
+  phrasing_ops: 3
   slug: microsoft-graph-me-managedappregistration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.managedDevice API from Microsoft Graph, for me.manageddevice.
   name: Microsoft Graph Me.managed Device API
+  phrasing_intents:
+  - id: me.ListManagedDevices
+    intent: List my managed devices
+    question: Which devices have I enrolled in Intune?
+  - id: me.CreateManagedDevices
+    intent: Enroll a device into Intune
+    question: How do I enroll a new iPhone into Intune?
+  - id: me.GetManagedDevices
+    intent: Get one of my managed devices
+    question: What is the compliance state of a specific device?
+  - id: me.UpdateManagedDevices
+    intent: Update a managed device
+    question: Can I change the notes on a managed device?
+  - id: me.DeleteManagedDevices
+    intent: Unenroll a managed device
+    question: How do I remove a device from Intune?
+  - id: me.managedDevices.GetDeviceCategory
+    intent: Get the device category of a device
+    question: Which device category is a managed device assigned to?
+  - id: me.managedDevices.UpdateDeviceCategory
+    intent: Update a device's category
+    question: Can I change which category a managed device belongs to?
+  - id: me.managedDevices.DeleteDeviceCategory
+    intent: Remove a device's category assignment
+    question: How do I take a device out of its category?
+  phrasing_ops: 59
   slug: microsoft-graph-me-manageddevice-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.message API from Microsoft Graph, for me.message.
   name: Microsoft Graph Me.message API
+  phrasing_intents:
+  - id: me.ListMessages
+    intent: List my messages
+    question: How do I see all the messages in my mailbox?
+  - id: me.CreateMessages
+    intent: Send a new message
+    question: How do I send an email from my mailbox through the API?
+  - id: me.GetMessages
+    intent: Get one message
+    question: How do I read the full details of a single message?
+  - id: me.UpdateMessages
+    intent: Update a message
+    question: How do I mark an existing message as read?
+  - id: me.DeleteMessages
+    intent: Delete a message
+    question: How do I delete a message from my mailbox?
+  - id: me.GetMessagesContent
+    intent: Download a message's raw content
+    question: How do I download the raw content of a message as an attachment?
+  - id: me.UpdateMessagesContent
+    intent: Replace a message's raw content
+    question: How do I replace the raw content of a message?
+  - id: me.DeleteMessagesContent
+    intent: Delete a message's raw content
+    question: How do I delete the raw content of a message?
+  phrasing_ops: 32
   slug: microsoft-graph-me-message-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.oAuth2PermissionGrant API from Microsoft Graph, for me.oauth2permissiongrant.
   name: Microsoft Graph Me.o Auth2 Permission Grant API
+  phrasing_intents:
+  - id: me.ListOauth2PermissionGrants
+    intent: List my delegated permission grants
+    question: Which apps have been granted delegated permissions on my behalf?
+  - id: me.GetOauth2PermissionGrants
+    intent: Get one of my delegated permission grants
+    question: What scopes and app are in a specific delegated permission grant?
+  - id: me.oauth2PermissionGrants.GetCount-2e61
+    intent: Count my delegated permission grants
+    question: How many delegated permission grants do I have?
+  phrasing_ops: 3
   slug: microsoft-graph-me-oauth2permissiongrant-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -1648,51 +7844,257 @@ apis:
   baseurl_source: declared
   description: The me.onlineMeeting API from Microsoft Graph, for me.onlinemeeting.
   name: Microsoft Graph Me.online Meeting API
+  phrasing_intents:
+  - id: me.ListOnlineMeetings
+    intent: List my online meetings
+    question: Which Teams meetings have I scheduled?
+  - id: me.CreateOnlineMeetings
+    intent: Schedule an online meeting
+    question: How do I schedule a Teams meeting for a customer?
+  - id: me.GetOnlineMeetings
+    intent: Get an online meeting
+    question: What are the details of one of my online meetings?
+  - id: me.UpdateOnlineMeetings
+    intent: Update an online meeting
+    question: Can I change the start time of an online meeting I already scheduled?
+  - id: me.DeleteOnlineMeetings
+    intent: Delete an online meeting
+    question: How do I cancel a Teams meeting I scheduled?
+  - id: me.onlineMeetings.ListAttendanceReports
+    intent: List attendance reports for a meeting
+    question: What attendance reports exist for a Teams meeting?
+  - id: me.onlineMeetings.CreateAttendanceReports
+    intent: Create an attendance report for a meeting
+    question: How do I generate an attendance report for a Teams meeting?
+  - id: me.onlineMeetings.GetAttendanceReports
+    intent: Get an attendance report for a meeting
+    question: What does one attendance report for a meeting contain?
+  phrasing_ops: 50
   slug: microsoft-graph-me-onlinemeeting-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.outlookUser API from Microsoft Graph, for me.outlookuser.
   name: Microsoft Graph Me.outlook User API
+  phrasing_intents:
+  - id: me.GetOutlook
+    intent: Get the Outlook service root for me
+    question: Where is the root of my Outlook service?
+  - id: me.outlook.ListMasterCategories
+    intent: List my Outlook categories
+    question: What categories are defined in my mailbox?
+  - id: me.outlook.CreateMasterCategories
+    intent: Create an Outlook category
+    question: How do I add a new category to my mailbox?
+  - id: me.outlook.GetMasterCategories
+    intent: Get an Outlook category
+    question: What color is a particular Outlook category?
+  - id: me.outlook.UpdateMasterCategories
+    intent: Change an Outlook category's color
+    question: Can I change the color of an existing Outlook category?
+  - id: me.outlook.DeleteMasterCategories
+    intent: Delete an Outlook category
+    question: How do I remove a category from my mailbox?
+  - id: me.outlook.masterCategories.GetCount-7754
+    intent: Count my Outlook categories
+    question: How many categories are in my mailbox?
+  - id: me.outlook.supportedLanguages
+    intent: List languages supported for my mailbox
+    question: Which languages can I set for my mailbox?
+  phrasing_ops: 10
   slug: microsoft-graph-me-outlookuser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.person API from Microsoft Graph, for me.person.
   name: Microsoft Graph Me.person API
+  phrasing_intents:
+  - id: me.ListPeople
+    intent: List people relevant to me
+    question: Who are the people most relevant to me right now?
+  - id: me.GetPeople
+    intent: Get one person relevant to me
+    question: How do I look up a single person from the people list?
+  - id: me.people.GetCount-eaef
+    intent: Count people relevant to me
+    question: How many people are relevant to me?
+  phrasing_ops: 3
   slug: microsoft-graph-me-person-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.plannerUser API from Microsoft Graph, for me.planneruser.
   name: Microsoft Graph Me.planner User API
+  phrasing_intents:
+  - id: me.GetPlanner
+    intent: Get my Planner profile
+    question: Is Planner set up for my user profile?
+  - id: me.UpdatePlanner
+    intent: Update my Planner user entity
+    question: How do I update the Planner entry on my user profile with an ETag?
+  - id: me.DeletePlanner
+    intent: Delete my Planner profile
+    question: How do I remove Planner from my profile?
+  - id: me.planner.ListPlans
+    intent: List Planner plans shared with me
+    question: Which Planner plans are shared with my user?
+  - id: me.planner.CreatePlans
+    intent: Create a Planner plan
+    question: How do I create a Planner plan for my user?
+  - id: me.planner.GetPlans
+    intent: Get a Planner plan
+    question: What are the details of one Planner plan?
+  - id: me.planner.UpdatePlans
+    intent: Update a Planner plan
+    question: Can I rename a Planner plan?
+  - id: me.planner.DeletePlans
+    intent: Delete a Planner plan
+    question: How do I delete a Planner plan from my user?
+  phrasing_ops: 72
   slug: microsoft-graph-me-planneruser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.presence API from Microsoft Graph, for me.presence.
   name: Microsoft Graph Me.presence API
+  phrasing_intents:
+  - id: me.GetPresence
+    intent: Get my presence status
+    question: Is my presence status available right now?
+  - id: me.UpdatePresence
+    intent: Update my presence status
+    question: How do I set my presence to busy or away?
+  - id: me.DeletePresence
+    intent: Clear my presence status
+    question: How do I clear my presence status so I show as offline?
+  - id: me.presence.clearAutomaticLocation
+    intent: Clear my automatic work location
+    question: How do I remove the automatic work location signal I was detected at?
+  - id: me.presence.clearLocation
+    intent: Clear my work location signals
+    question: How do I clear both my manual and automatic work location signals for today?
+  - id: me.presence.clearPresence
+    intent: End my presence session
+    question: How do I end my presence session so I show as offline?
+  - id: me.presence.clearUserPreferredPresence
+    intent: Clear my preferred presence status
+    question: How do I stop my preferred presence status from showing?
+  - id: me.presence.setAutomaticLocation
+    intent: Set my automatic work location
+    question: How do I set my automatic work location to a place?
+  phrasing_ops: 12
   slug: microsoft-graph-me-presence-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.profilePhoto API from Microsoft Graph, for me.profilephoto.
   name: Microsoft Graph Me.profile Photo API
+  phrasing_intents:
+  - id: me.GetPhoto
+    intent: Get my profile photo metadata
+    question: What sizes are available for my profile photo?
+  - id: me.UpdatePhoto
+    intent: Update my profile photo metadata
+    question: Can I change the metadata of my profile photo?
+  - id: me.DeletePhoto
+    intent: Remove my profile photo
+    question: How do I remove my profile photo?
+  - id: me.GetPhotoContent
+    intent: Download my profile photo image
+    question: How do I download the image of my profile photo?
+  - id: me.UpdatePhotoContent
+    intent: Upload a new profile photo
+    question: How do I upload a new profile photo?
+  - id: me.DeletePhotoContent
+    intent: Delete my profile photo image
+    question: Can I delete the actual photo file from my profile?
+  - id: me.ListPhotos
+    intent: List all my profile photo sizes
+    question: Which profile photo sizes do I have?
+  - id: me.GetPhotos
+    intent: Get one profile photo size
+    question: Can I fetch a specific profile photo size?
+  phrasing_ops: 11
   slug: microsoft-graph-me-profilephoto-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.resourceSpecificPermissionGrant API from Microsoft Graph, for me.resourcespecificpermissiongrant.
   name: Microsoft Graph Me.resource Specific Permission Grant API
+  phrasing_intents:
+  - id: me.ListPermissionGrants
+    intent: List my resource-specific permission grants
+    question: Which apps have been granted resource-specific permissions on my behalf?
+  - id: me.CreatePermissionGrants
+    intent: Grant an app resource-specific access
+    question: How do I grant an app permission to a specific resource?
+  - id: me.GetPermissionGrants
+    intent: Get one of my resource-specific permission grants
+    question: What permission type and resource does a specific grant apply to?
+  - id: me.UpdatePermissionGrants
+    intent: Update a resource-specific permission grant
+    question: Can I change the permission type on an existing grant?
+  - id: me.DeletePermissionGrants
+    intent: Revoke a resource-specific permission grant
+    question: How do I revoke an app's resource-specific access?
+  - id: me.permissionGrants.GetCount-068b
+    intent: Count my resource-specific permission grants
+    question: How many resource-specific permission grants do I have?
+  phrasing_ops: 6
   slug: microsoft-graph-me-resourcespecificpermissiongrant-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.scopedRoleMembership API from Microsoft Graph, for me.scopedrolemembership.
   name: Microsoft Graph Me.scoped Role Membership API
+  phrasing_intents:
+  - id: me.ListScopedRoleMemberOf
+    intent: List my scoped role memberships
+    question: Which directory roles am I a member of, scoped to administrative units?
+  - id: me.CreateScopedRoleMemberOf
+    intent: Add a scoped role membership
+    question: How do I add a role to an administrative unit scoped to my account?
+  - id: me.GetScopedRoleMemberOf
+    intent: Get a scoped role membership
+    question: What role and administrative unit does one of my scoped memberships cover?
+  - id: me.UpdateScopedRoleMemberOf
+    intent: Update a scoped role membership
+    question: Can I change the administrative unit of a scoped role membership?
+  - id: me.DeleteScopedRoleMemberOf
+    intent: Remove a scoped role membership
+    question: How do I remove a scoped role membership from my account?
+  - id: me.scopedRoleMemberOf.GetCount-aa47
+    intent: Count my scoped role memberships
+    question: How many scoped role memberships do I hold?
+  phrasing_ops: 6
   slug: microsoft-graph-me-scopedrolemembership-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.serviceProvisioningError API from Microsoft Graph, for me.serviceprovisioningerror.
   name: Microsoft Graph Me.service Provisioning Error API
+  phrasing_intents:
+  - id: me.ListServiceProvisioningErrors
+    intent: List provisioning errors for my account
+    question: What provisioning errors has my account hit?
+  - id: me.ServiceProvisioningErrors.GetCount-81cf
+    intent: Count provisioning errors for my account
+    question: How many provisioning errors does my account have?
+  phrasing_ops: 2
   slug: microsoft-graph-me-serviceprovisioningerror-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.site API from Microsoft Graph, for me.site.
   name: Microsoft Graph Me.site API
+  phrasing_intents:
+  - id: me.ListFollowedSites
+    intent: List sites a user follows
+    question: Which SharePoint sites has the signed-in user followed?
+  - id: me.GetFollowedSites
+    intent: Get a followed site
+    question: What are the details of one site I follow?
+  - id: me.followedSites.GetCount-389a
+    intent: Count followed sites
+    question: How many sites does the signed-in user follow?
+  - id: me.followedSites.add
+    intent: Follow one or more sites
+    question: How do I follow a SharePoint site?
+  - id: me.followedSites.remove
+    intent: Unfollow one or more sites
+    question: How do I unfollow a site I no longer need?
+  phrasing_ops: 5
   slug: microsoft-graph-me-site-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -1703,336 +8105,1724 @@ apis:
   baseurl_source: declared
   description: The Me.todo API from Microsoft Graph, for me.todo.
   name: Microsoft Graph Me.todo API
+  phrasing_intents:
+  - id: me.GetTodo
+    intent: Get my To-Do services
+    question: What To-Do services does the me.todo endpoint expose?
+  - id: me.UpdateTodo
+    intent: Update my To-Do services
+    question: Can I change the To-Do services object for my user?
+  - id: me.DeleteTodo
+    intent: Clear my To-Do services
+    question: How do I clear all my To-Do lists and tasks at once?
+  - id: me.todo.ListLists
+    intent: List my To-Do task lists
+    question: Which To-Do task lists do I have?
+  - id: me.todo.CreateLists
+    intent: Create a To-Do task list
+    question: How do I create a new To-Do list for my tasks?
+  - id: me.todo.GetLists
+    intent: Get a To-Do task list
+    question: What are the details of one To-Do list?
+  - id: me.todo.UpdateLists
+    intent: Rename or share a To-Do list
+    question: Can I rename a To-Do list?
+  - id: me.todo.DeleteLists
+    intent: Delete a To-Do task list
+    question: How do I delete a To-Do list?
+  phrasing_ops: 58
   slug: microsoft-graph-me-todo-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.user.Actions API from Microsoft Graph, for me.user.actions.
   name: Microsoft Graph Me.user.Actions API
+  phrasing_intents:
+  - id: me.assignLicense
+    intent: Assign or remove licenses for the signed-in user
+    question: How do I give a user a Microsoft 365 license?
+  - id: me.changePassword
+    intent: Change the signed-in user's password
+    question: How do I change my own password?
+  - id: me.checkMemberGroups
+    intent: Check which groups I belong to
+    question: Is the signed-in user a member of any of these groups?
+  - id: me.checkMemberObjects
+    intent: Check membership in groups, units or roles
+    question: Am I a member of any of these administrative units or directory roles?
+  - id: me.exportPersonalData
+    intent: Export my personal data for a data request
+    question: How do I export my own data for a data subject request?
+  - id: me.findMeetingTimes
+    intent: Suggest meeting times and locations
+    question: What times work for a meeting with these attendees?
+  - id: me.getMailTips
+    intent: Get mail tips for recipients
+    question: What do my recipients' mail tips say about their mailbox?
+  - id: me.getMemberGroups
+    intent: List groups I belong to
+    question: Which groups is the signed-in user a member of?
+  phrasing_ops: 17
   slug: microsoft-graph-me-user-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Me.user API from Microsoft Graph, for me.user.
   name: Microsoft Graph Me.user API
+  phrasing_intents:
+  - id: me.user.GetUser
+    intent: Get my own user profile
+    question: How do I see the profile details of the signed-in user?
+  - id: me.user.UpdateUser
+    intent: Update my own user profile
+    question: How do I change my own display name or job title?
+  phrasing_ops: 2
   slug: microsoft-graph-me-user-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.user.Functions API from Microsoft Graph, for me.user.functions.
   name: Microsoft Graph Me.user.Functions API
+  phrasing_intents:
+  - id: me.exportDeviceAndAppManagementData-1a02
+    intent: Export device and app management data
+    question: Can I export all the device and app management data for my account?
+  - id: me.exportDeviceAndAppManagementData-fd7c
+    intent: Export device and app management data in pages
+    question: Can I page through device and app management data exports?
+  - id: me.getManagedAppDiagnosticStatuses
+    intent: Get managed app diagnostic statuses
+    question: Are my managed apps passing diagnostics validation?
+  - id: me.getManagedAppPolicies
+    intent: Get managed app policies
+    question: What app restrictions apply to me?
+  - id: me.getManagedDevicesWithAppFailures
+    intent: List devices with app failures
+    question: Which of my managed devices have apps that failed to install?
+  - id: me.reminderView
+    intent: Get reminders for a date range
+    question: What reminders do I have between two dates?
+  phrasing_ops: 6
   slug: microsoft-graph-me-user-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.userActivity API from Microsoft Graph, for me.useractivity.
   name: Microsoft Graph Me.user Activity API
+  phrasing_intents:
+  - id: me.ListActivities
+    intent: List the user's activities
+    question: What activities has the user done across their devices?
+  - id: me.CreateActivities
+    intent: Create a user activity
+    question: How do I add a new activity to the user's activity history?
+  - id: me.GetActivities
+    intent: Get a user activity
+    question: How do I read one activity from the user's history?
+  - id: me.UpdateActivities
+    intent: Update a user activity
+    question: How do I change the details of an existing activity?
+  - id: me.DeleteActivities
+    intent: Delete a user activity
+    question: How do I remove an activity from the user's history?
+  - id: me.activities.ListHistoryItems
+    intent: List an activity's history items
+    question: What session history does one activity have?
+  - id: me.activities.CreateHistoryItems
+    intent: Add a session to an activity
+    question: How do I record a new session for an existing activity?
+  - id: me.activities.GetHistoryItems
+    intent: Get a history item of an activity
+    question: How do I read one session of an activity's history?
+  phrasing_ops: 14
   slug: microsoft-graph-me-useractivity-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.userDataSecurityAndGovernance API from Microsoft Graph, for me.userdatasecurityandgovernance.
   name: Microsoft Graph Me.user Data Security And Governance API
+  phrasing_intents:
+  - id: me.GetDataSecurityAndGovernance
+    intent: Get my data security and governance settings
+    question: What data security and governance settings are configured for my user?
+  - id: me.UpdateDataSecurityAndGovernance
+    intent: Update my data security and governance settings
+    question: Can I change the protection scopes in my data security settings?
+  - id: me.DeleteDataSecurityAndGovernance
+    intent: Delete my data security and governance settings
+    question: How do I clear my own data security and governance settings?
+  - id: me.dataSecurityAndGovernance.GetActivities
+    intent: List my data security activity logs
+    question: What content processing and audit activities have been logged for my user?
+  - id: me.dataSecurityAndGovernance.UpdateActivities
+    intent: Update my data security activities
+    question: How do I update the activity logs for data processing on my own content?
+  - id: me.dataSecurityAndGovernance.DeleteActivities
+    intent: Clear my data security activity logs
+    question: How do I clear all activity logs from my data security settings?
+  - id: me.dataSecurityAndGovernance.activities.ListContentActivities
+    intent: List my content processing activity logs
+    question: Which content processing activities has my user generated?
+  - id: me.dataSecurityAndGovernance.activities.CreateContentActivities
+    intent: Log a content processing activity
+    question: How do I record a content processing activity for my user?
+  phrasing_ops: 35
   slug: microsoft-graph-me-userdatasecurityandgovernance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.userSettings API from Microsoft Graph, for me.usersettings.
   name: Microsoft Graph Me.user Settings API
+  phrasing_intents:
+  - id: me.GetSettings
+    intent: Get my user settings
+    question: What settings does the current user have stored in their userSettings object?
+  - id: me.UpdateSettings
+    intent: Update my user settings
+    question: How do I turn off delegate access to the trending API for my organization?
+  - id: me.DeleteSettings
+    intent: Delete my user settings
+    question: Can I clear the userSettings object for the current user?
+  - id: me.settings.GetExchange
+    intent: Get my mailbox discovery settings
+    question: What mailbox discovery settings are configured for my user?
+  - id: me.settings.GetItemInsights
+    intent: Get my item insights settings
+    question: Are item insights and meeting hours insights turned on for me?
+  - id: me.settings.UpdateItemInsights
+    intent: Turn item insights on or off
+    question: How do I disable item insights for myself?
+  - id: me.settings.DeleteItemInsights
+    intent: Reset item insights settings
+    question: Can I reset the item insights settings to their defaults?
+  - id: me.settings.GetShiftPreferences
+    intent: Get my shift preferences
+    question: What shift preferences has the current user set?
+  phrasing_ops: 50
   slug: microsoft-graph-me-usersettings-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.userSolutionRoot API from Microsoft Graph, for me.usersolutionroot.
   name: Microsoft Graph Me.user Solution Root API
+  phrasing_intents:
+  - id: me.GetSolutions
+    intent: Get the user's working time schedule solution
+    question: What working time schedule solution is set up for me?
+  - id: me.UpdateSolutions
+    intent: Update the user's working time schedule solution
+    question: Can I change the working time schedule solution on my account?
+  - id: me.DeleteSolutions
+    intent: Delete the user's working time schedule solution
+    question: How do I remove the working time schedule solution from my account?
+  - id: me.solutions.GetWorkingTimeSchedule
+    intent: Get the user's working time schedule
+    question: What working hours are set on my schedule?
+  - id: me.solutions.UpdateWorkingTimeSchedule
+    intent: Update my working time schedule settings
+    question: Can I modify the working time schedule that's already configured on my account?
+  - id: me.solutions.DeleteWorkingTimeSchedule
+    intent: Delete my working time schedule
+    question: How do I remove the working time schedule from my Teams account?
+  - id: me.solutions.workingTimeSchedule.endWorkingTime
+    intent: End working time for the user
+    question: How do I trigger the end-of-day policies for my schedule?
+  - id: me.solutions.workingTimeSchedule.startWorkingTime
+    intent: Start working time for the user
+    question: How do I trigger the start-of-day policies for my schedule?
+  phrasing_ops: 8
   slug: microsoft-graph-me-usersolutionroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.userTeamwork API from Microsoft Graph, for me.userteamwork.
   name: Microsoft Graph Me.user Teamwork API
+  phrasing_intents:
+  - id: me.GetTeamwork
+    intent: Get my Teams user settings
+    question: What Teams settings does the current user have configured?
+  - id: me.UpdateTeamwork
+    intent: Set my Teams user experience settings
+    question: How do I set my locale and region for Teams?
+  - id: me.DeleteTeamwork
+    intent: Reset my Teams user settings
+    question: Can I clear all Teams user settings from my account?
+  - id: me.teamwork.ListAssociatedTeams
+    intent: List teams I'm associated with
+    question: Which Teams teams am I associated with?
+  - id: me.teamwork.CreateAssociatedTeams
+    intent: Associate a team with my account
+    question: How do I associate a team with my user account?
+  - id: me.teamwork.GetAssociatedTeams
+    intent: Get one associated team
+    question: What are the details of a specific team I'm associated with?
+  - id: me.teamwork.UpdateAssociatedTeams
+    intent: Update an associated team
+    question: Can I change the settings of a team I'm associated with?
+  - id: me.teamwork.DeleteAssociatedTeams
+    intent: Remove an associated team
+    question: How do I remove a team from my associated teams?
+  phrasing_ops: 23
   slug: microsoft-graph-me-userteamwork-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The oauth2PermissionGrants.oAuth2PermissionGrant API from Microsoft Graph, for oauth2permissiongrants.oauth2permissiongrant.
   name: Microsoft Graph Oauth2 Permission Grants.o Auth2 Permission Grant API
+  phrasing_intents:
+  - id: oauth2PermissionGrants.oAuth2PermissionGrant.ListOAuth2PermissionGrant
+    intent: List delegated permission grants
+    question: Which client apps have been granted delegated permissions to call an API on behalf of users?
+  - id: oauth2PermissionGrants.oAuth2PermissionGrant.CreateOAuth2PermissionGrant
+    intent: Grant a client app delegated access to an API
+    question: How do I let a client application call an API on behalf of a signed-in user?
+  - id: oauth2PermissionGrants.oAuth2PermissionGrant.GetOAuth2PermissionGrant
+    intent: Get a delegated permission grant
+    question: What scope and resource does a specific delegated permission grant cover?
+  - id: oauth2PermissionGrants.oAuth2PermissionGrant.UpdateOAuth2PermissionGrant
+    intent: Change the scope of a delegated permission grant
+    question: Can I add or remove delegated permissions from an existing grant?
+  - id: oauth2PermissionGrants.oAuth2PermissionGrant.DeleteOAuth2PermissionGrant
+    intent: Revoke a delegated permission grant
+    question: How do I revoke a client app's delegated access to an API?
+  - id: oauth2PermissionGrants.GetCount-8287
+    intent: Count delegated permission grants
+    question: How many delegated permission grants exist?
+  phrasing_ops: 6
   slug: microsoft-graph-oauth2permissiongrants-oauth2permissiongrant-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The oauth2PermissionGrants.oAuth2PermissionGrant.Functions API from Microsoft Graph, for oauth2permissiongrants.oauth2permissiongrant.functions.
   name: Microsoft Graph Oauth2 Permission Grants.o Auth2 Permission Grant.Functions API
+  phrasing_intents:
+  - id: oauth2PermissionGrants.delta
+    intent: Track changes to OAuth2 permission grants
+    question: How do I get only the OAuth2 permission grants that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-oauth2permissiongrants-oauth2permissiongrant-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The organization.certificateBasedAuthConfiguration API from Microsoft Graph, for organization.certificatebasedauthconfiguration.
   name: Microsoft Graph Organization.certificate Based Auth Configuration API
+  phrasing_intents:
+  - id: organization.ListCertificateBasedAuthConfiguration
+    intent: List certificate-based auth configurations
+    question: Which certificate authorities are configured for certificate-based auth in my tenant?
+  - id: organization.CreateCertificateBasedAuthConfiguration
+    intent: Configure certificate-based auth
+    question: How do I set up certificate-based authentication for my organization?
+  - id: organization.GetCertificateBasedAuthConfiguration
+    intent: Get a certificate-based auth configuration
+    question: What certificate authorities are trusted in a specific certificate-based auth configuration?
+  - id: organization.DeleteCertificateBasedAuthConfiguration
+    intent: Delete a certificate-based auth configuration
+    question: How do I remove a certificate-based auth configuration?
+  - id: organization.certificateBasedAuthConfiguration.GetCount-8262
+    intent: Count certificate-based auth configurations
+    question: How many certificate-based auth configurations exist in my tenant?
+  phrasing_ops: 5
   slug: microsoft-graph-organization-certificatebasedauthconfiguration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Organization extension API from Microsoft Graph, for organization extension.
   name: Microsoft Graph Organization extension API
+  phrasing_intents:
+  - id: organization.ListExtensions
+    intent: List open extensions on an organization
+    question: Which custom extensions are defined on my organization?
+  - id: organization.CreateExtensions
+    intent: Create an open extension on an organization
+    question: How do I add a custom extension to my organization?
+  - id: organization.GetExtensions
+    intent: Get an organization extension
+    question: How do I read one extension on my organization?
+  - id: organization.UpdateExtensions
+    intent: Update an organization extension
+    question: How do I change the value of an existing organization extension?
+  - id: organization.DeleteExtensions
+    intent: Delete an organization extension
+    question: Can I remove a custom extension from my organization?
+  - id: organization.extensions.GetCount-bee2
+    intent: Count organization extensions
+    question: How many extensions does my organization have?
+  phrasing_ops: 6
   slug: microsoft-graph-organization-extension-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The organization.organization.Actions API from Microsoft Graph, for organization.organization.actions.
   name: Microsoft Graph Organization.organization.Actions API
+  phrasing_intents:
+  - id: organization.organization.checkMemberGroups
+    intent: Check which groups an object belongs to
+    question: How do I check whether a user is a member of certain groups?
+  - id: organization.organization.checkMemberObjects
+    intent: Check membership in groups, units and roles
+    question: Can I check whether an object is a member of a directory role?
+  - id: organization.organization.getMemberGroups
+    intent: List all groups an object belongs to
+    question: How do I get every group a user is in, including nested ones?
+  - id: organization.organization.getMemberObjects
+    intent: List groups, units and roles an object belongs to
+    question: Which administrative units and directory roles is a user a member of?
+  - id: organization.organization.restore
+    intent: Restore a recently deleted directory object
+    question: How do I restore a deleted user or group from the recycle bin?
+  - id: organization.organization.setMobileDeviceManagementAuthority
+    intent: Set mobile device management authority
+    question: How do I change which MDM provider manages my devices?
+  - id: organization.getAvailableExtensionProperties
+    intent: List registered directory extension properties
+    question: What directory extension properties are registered in my tenant?
+  - id: organization.getByIds
+    intent: Fetch directory objects by ID
+    question: How do I fetch several directory objects by their IDs at once?
+  phrasing_ops: 9
   slug: microsoft-graph-organization-organization-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Organization organization API from Microsoft Graph, for organization organization.
   name: Microsoft Graph Organization organization API
+  phrasing_intents:
+  - id: organization.organization.ListOrganization
+    intent: List the organization object
+    question: Which organization object does the tenant have?
+  - id: organization.organization.CreateOrganization
+    intent: Create the organization object
+    question: How do I create the organization object?
+  - id: organization.organization.GetOrganization
+    intent: Get the organization object
+    question: What are the properties of the organization object?
+  - id: organization.organization.UpdateOrganization
+    intent: Update the organization object
+    question: How do I change the organization object's display name?
+  - id: organization.organization.DeleteOrganization
+    intent: Delete the organization object
+    question: How do I delete the organization object?
+  - id: organization.GetCount-9453
+    intent: Count organization objects
+    question: How many organization objects are there?
+  phrasing_ops: 6
   slug: microsoft-graph-organization-organization-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The organization.organization.Functions API from Microsoft Graph, for organization.organization.functions.
   name: Microsoft Graph Organization.organization.Functions API
+  phrasing_intents:
+  - id: organization.delta
+    intent: Track changes to the directory
+    question: How do I get only the directory objects that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-organization-organization-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The organization.organizationalBranding API from Microsoft Graph, for organization.organizationalbranding.
   name: Microsoft Graph Organization.organizational Branding API
+  phrasing_intents:
+  - id: organization.GetBranding
+    intent: Get the default branding of an organization
+    question: How do I get the default branding object for my organization?
+  - id: organization.UpdateBranding
+    intent: Update the default branding object
+    question: How do I change the default branding properties for my organization?
+  - id: organization.DeleteBranding
+    intent: Delete the default branding object
+    question: How do I remove the default branding object from my organization?
+  - id: organization.GetBrandingBackgroundImage
+    intent: Get the sign-in background image
+    question: What background image is shown on my organization's sign-in page?
+  - id: organization.UpdateBrandingBackgroundImage
+    intent: Set the sign-in background image
+    question: How do I upload a background image for the sign-in page?
+  - id: organization.DeleteBrandingBackgroundImage
+    intent: Remove the sign-in background image
+    question: How do I clear the background image from the sign-in page?
+  - id: organization.GetBrandingBannerLogo
+    intent: Get the banner logo
+    question: What banner logo appears on my organization's sign-in page?
+  - id: organization.UpdateBrandingBannerLogo
+    intent: Set the banner logo
+    question: How do I upload a banner logo for the sign-in page?
+  phrasing_ops: 51
   slug: microsoft-graph-organization-organizationalbranding-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The permissionGrants.resourceSpecificPermissionGrant.Actions API from Microsoft Graph, for permissiongrants.resourcespecificpermissiongrant.actions.
   name: Microsoft Graph Permission Grants.resource Specific Permission Grant.Actions API
+  phrasing_intents:
+  - id: permissionGrants.resourceSpecificPermissionGrant.checkMemberGroups
+    intent: Check which groups a permission grant is in
+    question: How do I check whether a resource-specific permission grant is a member of certain groups?
+  - id: permissionGrants.resourceSpecificPermissionGrant.checkMemberObjects
+    intent: Check whether a resource-specific grantee is in a group
+    question: How do I check whether a user has a resource-specific permission grant?
+  - id: permissionGrants.resourceSpecificPermissionGrant.getMemberGroups
+    intent: List groups a permission grant is in
+    question: What groups is a permission grant a member of?
+  - id: permissionGrants.resourceSpecificPermissionGrant.getMemberObjects
+    intent: List groups, units and roles a permission grant is in
+    question: Which administrative units and directory roles is a permission grant a member of?
+  - id: permissionGrants.resourceSpecificPermissionGrant.restore
+    intent: Restore a deleted permission grant
+    question: How do I restore a permission grant I deleted by mistake?
+  - id: permissionGrants.getAvailableExtensionProperties
+    intent: List directory extension properties
+    question: Which directory extension properties are available in my tenant?
+  - id: permissionGrants.getByIds
+    intent: Get directory objects by ID
+    question: How do I fetch several directory objects by their IDs at once?
+  - id: permissionGrants.validateProperties
+    intent: Validate a group's display name and mail nickname
+    question: Can I check whether a mail nickname is already taken before creating a group?
+  phrasing_ops: 8
   slug: microsoft-graph-permissiongrants-resourcespecificpermissiongrant-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The permissionGrants.resourceSpecificPermissionGrant API from Microsoft Graph, for permissiongrants.resourcespecificpermissiongrant.
   name: Microsoft Graph Permission Grants.resource Specific Permission Grant API
+  phrasing_intents:
+  - id: permissionGrants.resourceSpecificPermissionGrant.ListResourceSpecificPermissionGrant
+    intent: List resource-specific permission grants
+    question: Which apps have been granted resource-specific permissions on my SharePoint site?
+  - id: permissionGrants.resourceSpecificPermissionGrant.CreateResourceSpecificPermissionGrant
+    intent: Grant an app resource-specific permissions
+    question: How do I grant an app permission to read a specific SharePoint list?
+  - id: permissionGrants.resourceSpecificPermissionGrant.GetResourceSpecificPermissionGrant
+    intent: Get a resource-specific permission grant
+    question: What permission type and app does a specific resource-specific grant give?
+  - id: permissionGrants.resourceSpecificPermissionGrant.UpdateResourceSpecificPermissionGrant
+    intent: Update a resource-specific permission grant
+    question: Can I change the permission type on an existing resource-specific grant?
+  - id: permissionGrants.resourceSpecificPermissionGrant.DeleteResourceSpecificPermissionGrant
+    intent: Revoke a resource-specific permission grant
+    question: How do I revoke an app's resource-specific permission?
+  phrasing_ops: 5
   slug: microsoft-graph-permissiongrants-resourcespecificpermissiongrant-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The permissionGrants.resourceSpecificPermissionGrant.Functions API from Microsoft Graph, for permissiongrants.resourcespecificpermissiongrant.functions.
   name: Microsoft Graph Permission Grants.resource Specific Permission Grant.Functions API
+  phrasing_intents:
+  - id: permissionGrants.delta
+    intent: Track changes to permission grants
+    question: How do I get only the permission grants that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-permissiongrants-resourcespecificpermissiongrant-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The places.buildingMap API from Microsoft Graph, for places.buildingmap.
   name: Microsoft Graph Places.building Map API
+  phrasing_intents:
+  - id: places.AsBuilding.GetMap
+    intent: Get a building's map
+    question: How do I download the IMDF map of a building?
+  - id: places.AsBuilding.UpdateMap
+    intent: Update a building's map
+    question: How do I change the footprint or levels on a building's map?
+  - id: places.AsBuilding.DeleteMap
+    intent: Delete a building's map
+    question: How do I remove the map from a building?
+  - id: places.AsBuilding.map.ListFootprints
+    intent: List a building's footprints
+    question: What footprints are defined for a building?
+  - id: places.AsBuilding.map.CreateFootprints
+    intent: Create a footprint for a building
+    question: How do I add a footprint to a building?
+  - id: places.AsBuilding.map.GetFootprints
+    intent: Get a building footprint
+    question: How do I read one footprint of a building?
+  - id: places.AsBuilding.map.UpdateFootprints
+    intent: Update a building footprint
+    question: How do I change an existing footprint of a building?
+  - id: places.AsBuilding.map.DeleteFootprints
+    intent: Delete a building footprint
+    question: How do I remove a footprint from a building?
+  phrasing_ops: 33
   slug: microsoft-graph-places-buildingmap-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The places.checkInClaim API from Microsoft Graph, for places.checkinclaim.
   name: Microsoft Graph Places.check In Claim API
+  phrasing_intents:
+  - id: places.ListCheckIns
+    intent: List check-ins for a place
+    question: Which calendar events are checked in to a room or desk?
+  - id: places.CreateCheckIns
+    intent: Check in to a place
+    question: How do I check in to a desk or room from my app?
+  - id: places.GetCheckIns
+    intent: Get a place check-in claim
+    question: What check-in claim exists for a calendar event at a place?
+  - id: places.UpdateCheckIns
+    intent: Update a place check-in claim
+    question: Can I change the check-in method on a place check-in claim?
+  - id: places.DeleteCheckIns
+    intent: Delete a place check-in claim
+    question: How do I remove a check-in claim from a place?
+  - id: places.checkIns.GetCount-2709
+    intent: Count check-ins for a place
+    question: How many check-in claims are on a place?
+  - id: places.AsBuilding.ListCheckIns
+    intent: List check-ins for a building place
+    question: Which check-ins are recorded on a building place?
+  - id: places.AsBuilding.CreateCheckIns
+    intent: Check in to a building place
+    question: How do I check in to a building place from my app?
+  phrasing_ops: 48
   slug: microsoft-graph-places-checkinclaim-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Places.place API from Microsoft Graph, for places.place.
   name: Microsoft Graph Places.place API
+  phrasing_intents:
+  - id: places.place.CreatePlace
+    intent: Create a place
+    question: How do I add a new office building or desk to the Places directory?
+  - id: places.place.UpdatePlace
+    intent: Update a place
+    question: How do I change the phone number or wheelchair accessibility of a workspace?
+  - id: places.place.DeletePlace
+    intent: Delete a place or its location child
+    question: How do I delete a desk or floor in Place Assistant?
+  - id: places.place.GetPlace.AsBuilding
+    intent: Get a building
+    question: What is the address and phone number of a specific building?
+  - id: places.place.GetPlace.AsDesk
+    intent: Get a desk
+    question: What is the location of a particular desk?
+  - id: places.place.GetPlace.AsFloor
+    intent: Get a floor
+    question: Which rooms are on a given floor?
+  - id: places.place.GetPlace.AsRoom
+    intent: Get a room
+    question: What is the phone number of a specific meeting room?
+  - id: places.place.GetPlace.AsRoomList
+    intent: Get a room list
+    question: What rooms are in a particular room list?
+  phrasing_ops: 25
   slug: microsoft-graph-places-place-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The places.place.Functions API from Microsoft Graph, for places.place.functions.
   name: Microsoft Graph Places.place.Functions API
+  phrasing_intents:
+  - id: places.place.descendants
+    intent: List a place's descendant places
+    question: What child places sit under a given place in the hierarchy?
+  phrasing_ops: 1
   slug: microsoft-graph-places-place-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Places.room API from Microsoft Graph, for places.room.
   name: Microsoft Graph Places.room API
+  phrasing_intents:
+  - id: places.AsRoomList.ListRooms
+    intent: List the rooms in a place
+    question: Which meeting rooms are set up in a given place?
+  - id: places.AsRoomList.CreateRooms
+    intent: Add a room to a place
+    question: How do I add a new meeting room to a place?
+  - id: places.AsRoomList.GetRooms
+    intent: Get one room in a place
+    question: What capacity and equipment does a specific room have?
+  - id: places.AsRoomList.UpdateRooms
+    intent: Update a room in a place
+    question: Can I change a room's nickname or Teams setting?
+  - id: places.AsRoomList.DeleteRooms
+    intent: Delete a room from a place
+    question: How do I remove a meeting room from a place?
+  - id: places.AsRoomList.rooms.ListCheckIns
+    intent: List check-ins for a room
+    question: Which calendar events has a room been checked into?
+  - id: places.AsRoomList.rooms.CreateCheckIns
+    intent: Check a room into a calendar event
+    question: How do I record that a room was checked into a meeting?
+  - id: places.AsRoomList.rooms.GetCheckIns
+    intent: Get one check-in for a room
+    question: Did a particular event get checked into a room?
+  phrasing_ops: 12
   slug: microsoft-graph-places-room-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Places.workspace API from Microsoft Graph, for places.workspace.
   name: Microsoft Graph Places.workspace API
+  phrasing_intents:
+  - id: places.AsRoomList.ListWorkspaces
+    intent: List workspaces in a room list
+    question: What workspaces are defined in a room list?
+  - id: places.AsRoomList.CreateWorkspaces
+    intent: Create a workspace in a room list
+    question: How do I add a workspace to a room list?
+  - id: places.AsRoomList.GetWorkspaces
+    intent: Get a workspace in a room list
+    question: What capacity and email does a specific workspace have?
+  - id: places.AsRoomList.UpdateWorkspaces
+    intent: Update a workspace in a room list
+    question: How do I change the capacity of a workspace in a room list?
+  - id: places.AsRoomList.DeleteWorkspaces
+    intent: Delete a workspace from a room list
+    question: How do I remove a workspace from a room list?
+  - id: places.AsRoomList.workspaces.ListCheckIns
+    intent: List check-ins for a workspace
+    question: Which calendar events have been checked in to a workspace?
+  - id: places.AsRoomList.workspaces.CreateCheckIns
+    intent: Check in a calendar event to a workspace
+    question: How do I record that a calendar event is checked into a workspace?
+  - id: places.AsRoomList.workspaces.GetCheckIns
+    intent: Get a check-in on a workspace
+    question: What check-in method was used for one calendar event on a workspace?
+  phrasing_ops: 12
   slug: microsoft-graph-places-workspace-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Planner.planner API from Microsoft Graph, for planner.planner.
   name: Microsoft Graph Planner.planner API
+  phrasing_intents:
+  - id: planner.planner.GetPlanner
+    intent: Get the Planner service
+    question: What does Planner expose about buckets, plans and tasks?
+  - id: planner.planner.UpdatePlanner
+    intent: Update the Planner service configuration
+    question: What can I change on the Planner site-wide configuration?
+  phrasing_ops: 2
   slug: microsoft-graph-planner-planner-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The planner.plannerBucket API from Microsoft Graph, for planner.plannerbucket.
   name: Microsoft Graph Planner.planner Bucket API
+  phrasing_intents:
+  - id: planner.ListBuckets
+    intent: List buckets in a plan
+    question: What buckets exist in my Planner plan?
+  - id: planner.CreateBuckets
+    intent: Create a bucket in a plan
+    question: How do I add a new bucket to a Planner plan?
+  - id: planner.GetBuckets
+    intent: Get a bucket
+    question: What plan does a specific bucket belong to?
+  - id: planner.UpdateBuckets
+    intent: Update a bucket
+    question: Can I rename a Planner bucket or change its order hint?
+  - id: planner.DeleteBuckets
+    intent: Delete a bucket
+    question: How do I remove a bucket from a plan?
+  - id: planner.buckets.ListTasks
+    intent: List tasks in a bucket
+    question: What tasks are in a particular Planner bucket?
+  - id: planner.buckets.CreateTasks
+    intent: Add a task to a bucket
+    question: How do I add a new task to a Planner bucket?
+  - id: planner.buckets.GetTasks
+    intent: Get a task in a bucket
+    question: What are the details of one task in a bucket?
+  phrasing_ops: 24
   slug: microsoft-graph-planner-plannerbucket-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The planner.plannerPlan API from Microsoft Graph, for planner.plannerplan.
   name: Microsoft Graph Planner.planner Plan API
+  phrasing_intents:
+  - id: planner.ListPlans
+    intent: List Planner plans
+    question: What Planner plans exist in my tenant?
+  - id: planner.CreatePlans
+    intent: Create a Planner plan
+    question: How do I create a new Planner plan for a group?
+  - id: planner.GetPlans
+    intent: Get a Planner plan
+    question: How do I read the details of one Planner plan?
+  - id: planner.UpdatePlans
+    intent: Update a Planner plan
+    question: How do I rename an existing Planner plan?
+  - id: planner.DeletePlans
+    intent: Delete a Planner plan
+    question: How do I delete a Planner plan?
+  - id: planner.plans.ListBuckets
+    intent: List buckets in a Planner plan
+    question: What buckets are in a particular Planner plan?
+  - id: planner.plans.CreateBuckets
+    intent: Create a bucket in a Planner plan
+    question: How do I add a new bucket to a Planner plan?
+  - id: planner.plans.GetBuckets
+    intent: Get a bucket in a Planner plan
+    question: How do I read one bucket inside a Planner plan?
+  phrasing_ops: 51
   slug: microsoft-graph-planner-plannerplan-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The planner.plannerTask API from Microsoft Graph, for planner.plannertask.
   name: Microsoft Graph Planner.planner Task API
+  phrasing_intents:
+  - id: planner.ListTasks
+    intent: List Planner tasks
+    question: What tasks are in my Planner plan?
+  - id: planner.CreateTasks
+    intent: Create a Planner task
+    question: How do I add a new task to a Planner plan?
+  - id: planner.GetTasks
+    intent: Get a Planner task
+    question: What are the details of one Planner task?
+  - id: planner.UpdateTasks
+    intent: Update a Planner task
+    question: How do I change a Planner task's due date?
+  - id: planner.DeleteTasks
+    intent: Delete a Planner task
+    question: How do I remove a task from a Planner plan?
+  - id: planner.tasks.GetAssignedToTaskBoardFormat
+    intent: Get a task's AssignedTo board format
+    question: How is a Planner task ordered on the AssignedTo view of the task board?
+  - id: planner.tasks.UpdateAssignedToTaskBoardFormat
+    intent: Set a task's AssignedTo board order hints
+    question: How do I put a Planner task at the top of each assignee's task board?
+  - id: planner.tasks.DeleteAssignedToTaskBoardFormat
+    intent: Clear a task's AssignedTo board format
+    question: How do I reset the AssignedTo task board order hints on a task?
+  phrasing_ops: 18
   slug: microsoft-graph-planner-plannertask-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.activityBasedTimeoutPolicy API from Microsoft Graph, for policies.activitybasedtimeoutpolicy.
   name: Microsoft Graph Policies.activity Based Timeout Policy API
+  phrasing_intents:
+  - id: policies.ListActivityBasedTimeoutPolicies
+    intent: List activity-based timeout policies
+    question: Which activity-based timeout policies are configured in my tenant?
+  - id: policies.CreateActivityBasedTimeoutPolicies
+    intent: Create an activity-based timeout policy
+    question: How do I set a timeout for idle sessions in my tenant?
+  - id: policies.GetActivityBasedTimeoutPolicies
+    intent: Get an activity-based timeout policy
+    question: What settings does a specific timeout policy have?
+  - id: policies.UpdateActivityBasedTimeoutPolicies
+    intent: Update an activity-based timeout policy
+    question: How do I change the settings of an existing timeout policy?
+  - id: policies.DeleteActivityBasedTimeoutPolicies
+    intent: Delete an activity-based timeout policy
+    question: Can I remove a timeout policy I no longer use?
+  - id: policies.activityBasedTimeoutPolicies.ListAppliesTo
+    intent: List objects a timeout policy applies to
+    question: Which users or groups does a timeout policy apply to?
+  - id: policies.activityBasedTimeoutPolicies.GetAppliesTo
+    intent: Get one object a timeout policy applies to
+    question: Is a specific user or group included in a timeout policy's scope?
+  - id: policies.activityBasedTimeoutPolicies.appliesTo.GetCount-f5ce
+    intent: Count objects a timeout policy applies to
+    question: How many users and groups does a timeout policy apply to?
+  phrasing_ops: 9
   slug: microsoft-graph-policies-activitybasedtimeoutpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.adminConsentRequestPolicy API from Microsoft Graph, for policies.adminconsentrequestpolicy.
   name: Microsoft Graph Policies.admin Consent Request Policy API
+  phrasing_intents:
+  - id: policies.GetAdminConsentRequestPolicy
+    intent: Get the admin consent request policy
+    question: Is the admin consent request feature enabled in our tenant?
+  - id: policies.UpdateAdminConsentRequestPolicy
+    intent: Update the admin consent request policy
+    question: How do I turn on admin consent requests for my tenant?
+  - id: policies.DeleteAdminConsentRequestPolicy
+    intent: Delete the admin consent request policy
+    question: Can I remove the admin consent request policy entirely?
+  phrasing_ops: 3
   slug: microsoft-graph-policies-adminconsentrequestpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.appManagementPolicy API from Microsoft Graph, for policies.appmanagementpolicy.
   name: Microsoft Graph Policies.app Management Policy API
+  phrasing_intents:
+  - id: policies.ListAppManagementPolicies
+    intent: List app management policies
+    question: Which app management policies are configured in my tenant?
+  - id: policies.CreateAppManagementPolicies
+    intent: Create an app management policy
+    question: How do I block certain app permissions for all apps in my tenant?
+  - id: policies.GetAppManagementPolicies
+    intent: Get an app management policy
+    question: What restrictions does a particular app management policy enforce?
+  - id: policies.UpdateAppManagementPolicies
+    intent: Update an app management policy
+    question: Can I turn off an existing app management policy?
+  - id: policies.DeleteAppManagementPolicies
+    intent: Delete an app management policy
+    question: How do I remove an app management policy from my tenant?
+  - id: policies.appManagementPolicies.ListAppliesTo
+    intent: List apps and service principals assigned a policy
+    question: Which applications and service principals are covered by an app management policy?
+  - id: policies.appManagementPolicies.GetAppliesTo
+    intent: Get one object assigned to a policy
+    question: What type is a specific object assigned to an app management policy?
+  - id: policies.appManagementPolicies.appliesTo.GetCount-b064
+    intent: Count objects assigned to a policy
+    question: How many applications and service principals are assigned to a policy?
+  phrasing_ops: 9
   slug: microsoft-graph-policies-appmanagementpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.authenticationFlowsPolicy API from Microsoft Graph, for policies.authenticationflowspolicy.
   name: Microsoft Graph Policies.authentication Flows Policy API
+  phrasing_intents:
+  - id: policies.GetAuthenticationFlowsPolicy
+    intent: Get the self-service sign-up policy
+    question: Is self-service sign-up enabled for my tenant?
+  - id: policies.UpdateAuthenticationFlowsPolicy
+    intent: Update the self-service sign-up policy
+    question: How do I turn self-service sign-up on or off?
+  - id: policies.DeleteAuthenticationFlowsPolicy
+    intent: Delete the authentication flows policy
+    question: How do I remove the tenant-wide authentication flows policy?
+  phrasing_ops: 3
   slug: microsoft-graph-policies-authenticationflowspolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.authenticationMethodsPolicy API from Microsoft Graph, for policies.authenticationmethodspolicy.
   name: Microsoft Graph Policies.authentication Methods Policy API
+  phrasing_intents:
+  - id: policies.GetAuthenticationMethodsPolicy
+    intent: Get the authentication methods policy
+    question: What registration and reconfirmation settings does the authentication methods policy have?
+  - id: policies.UpdateAuthenticationMethodsPolicy
+    intent: Update the authentication methods policy
+    question: How do I change the reconfirmation period in the authentication methods policy?
+  - id: policies.DeleteAuthenticationMethodsPolicy
+    intent: Delete the authentication methods policy
+    question: How do I remove the authentication methods policy?
+  - id: policies.authenticationMethodsPolicy.ListAuthenticationMethodConfigurations
+    intent: List authentication method configurations
+    question: What registration and authentication methods are configured for my tenant?
+  - id: policies.authenticationMethodsPolicy.CreateAuthenticationMethodConfigurations
+    intent: Add an authentication method configuration
+    question: How do I add a new authentication method configuration to the policy?
+  - id: policies.authenticationMethodsPolicy.GetAuthenticationMethodConfigurations
+    intent: Get an authentication method configuration
+    question: What state is a particular authentication method configuration in?
+  - id: policies.authenticationMethodsPolicy.UpdateAuthenticationMethodConfigurations
+    intent: Update an authentication method configuration
+    question: How do I change the state of an existing authentication method configuration?
+  - id: policies.authenticationMethodsPolicy.DeleteAuthenticationMethodConfigurations
+    intent: Delete an authentication method configuration
+    question: How do I remove one authentication method configuration from the policy?
+  phrasing_ops: 9
   slug: microsoft-graph-policies-authenticationmethodspolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.authenticationStrengthPolicy API from Microsoft Graph, for policies.authenticationstrengthpolicy.
   name: Microsoft Graph Policies.authentication Strength Policy API
+  phrasing_intents:
+  - id: policies.ListAuthenticationStrengthPolicies
+    intent: List authentication strength policies
+    question: Which authentication strength policies are defined in my tenant?
+  - id: policies.CreateAuthenticationStrengthPolicies
+    intent: Create an authentication strength policy
+    question: How do I create a custom authentication strength policy for my tenant?
+  - id: policies.GetAuthenticationStrengthPolicies
+    intent: Get an authentication strength policy
+    question: What are the allowed combinations of an authentication strength policy?
+  - id: policies.UpdateAuthenticationStrengthPolicies
+    intent: Update an authentication strength policy
+    question: Can I rename an existing authentication strength policy?
+  - id: policies.DeleteAuthenticationStrengthPolicies
+    intent: Delete an authentication strength policy
+    question: How do I delete a custom authentication strength policy?
+  - id: policies.authenticationStrengthPolicies.ListCombinationConfigurations
+    intent: List a policy's combination configurations
+    question: Which per-combination settings are configured on an authentication strength policy?
+  - id: policies.authenticationStrengthPolicies.CreateCombinationConfigurations
+    intent: Add a combination configuration to a policy
+    question: How do I require specific authentication methods for one combination in a policy?
+  - id: policies.authenticationStrengthPolicies.GetCombinationConfigurations
+    intent: Get a combination configuration of a policy
+    question: What does one combination configuration of an authentication strength policy require?
+  phrasing_ops: 14
   slug: microsoft-graph-policies-authenticationstrengthpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.authorizationPolicy API from Microsoft Graph, for policies.authorizationpolicy.
   name: Microsoft Graph Policies.authorization Policy API
+  phrasing_intents:
+  - id: policies.GetAuthorizationPolicy
+    intent: Get the tenant's authorization policy
+    question: What guest invite and SSPR settings does our tenant authorization policy have?
+  - id: policies.UpdateAuthorizationPolicy
+    intent: Update the tenant authorization policy
+    question: How do I stop users from signing up for email-based subscriptions?
+  - id: policies.DeleteAuthorizationPolicy
+    intent: Delete the tenant authorization policy
+    question: How do I remove the tenant authorization policy?
+  phrasing_ops: 3
   slug: microsoft-graph-policies-authorizationpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.claimsMappingPolicy API from Microsoft Graph, for policies.claimsmappingpolicy.
   name: Microsoft Graph Policies.claims Mapping Policy API
+  phrasing_intents:
+  - id: policies.ListClaimsMappingPolicies
+    intent: List claims mapping policies
+    question: Which claims mapping policies exist in my tenant?
+  - id: policies.CreateClaimsMappingPolicies
+    intent: Create a claims mapping policy
+    question: How do I map custom claims to a token with a claims mapping policy?
+  - id: policies.GetClaimsMappingPolicies
+    intent: Get a claims mapping policy
+    question: What claims does a particular claims mapping policy map?
+  - id: policies.UpdateClaimsMappingPolicies
+    intent: Update a claims mapping policy
+    question: Can I change the claims a mapping policy outputs?
+  - id: policies.DeleteClaimsMappingPolicies
+    intent: Delete a claims mapping policy
+    question: How do I remove a claims mapping policy I no longer use?
+  - id: policies.claimsMappingPolicies.ListAppliesTo
+    intent: List where a claims mapping policy is applied
+    question: Which applications and service principals use a given claims mapping policy?
+  - id: policies.claimsMappingPolicies.GetAppliesTo
+    intent: Get one resource a claims mapping policy is applied to
+    question: What type of resource is a specific claims mapping policy applied to?
+  - id: policies.claimsMappingPolicies.appliesTo.GetCount-46aa
+    intent: Count resources a claims mapping policy is applied to
+    question: How many resources is a claims mapping policy applied to?
+  phrasing_ops: 9
   slug: microsoft-graph-policies-claimsmappingpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.conditionalAccessPolicy API from Microsoft Graph, for policies.conditionalaccesspolicy.
   name: Microsoft Graph Policies.conditional Access Policy API
+  phrasing_intents:
+  - id: policies.ListConditionalAccessPolicies
+    intent: List conditional access policies
+    question: What conditional access policies are configured in my tenant?
+  - id: policies.CreateConditionalAccessPolicies
+    intent: Create a conditional access policy
+    question: How do I require MFA for all users in my tenant?
+  - id: policies.GetConditionalAccessPolicies
+    intent: Get a conditional access policy
+    question: What conditions and grant controls does one conditional access policy have?
+  - id: policies.UpdateConditionalAccessPolicies
+    intent: Update a conditional access policy
+    question: Can I change the grant controls on an existing conditional access policy?
+  - id: policies.DeleteConditionalAccessPolicies
+    intent: Delete a conditional access policy
+    question: How do I remove a conditional access policy?
+  - id: policies.conditionalAccessPolicies.conditionalAccessPolicy.restore
+    intent: Restore a deleted conditional access policy
+    question: How do I restore a conditional access policy I deleted?
+  - id: policies.conditionalAccessPolicies.GetCount-2c66
+    intent: Count conditional access policies
+    question: How many conditional access policies exist in my tenant?
+  phrasing_ops: 7
   slug: microsoft-graph-policies-conditionalaccesspolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.crossTenantAccessPolicy API from Microsoft Graph, for policies.crosstenantaccesspolicy.
   name: Microsoft Graph Policies.cross Tenant Access Policy API
+  phrasing_intents:
+  - id: policies.GetCrossTenantAccessPolicy
+    intent: Get the tenant-wide cross-tenant access policy
+    question: What does my organization's default cross-tenant access policy allow?
+  - id: policies.UpdateCrossTenantAccessPolicy
+    intent: Update the tenant-wide cross-tenant access policy
+    question: How do I change the default cross-tenant access policy for my organization?
+  - id: policies.DeleteCrossTenantAccessPolicy
+    intent: Delete the tenant-wide cross-tenant access policy
+    question: How do I remove the organization's default cross-tenant access policy?
+  - id: policies.crossTenantAccessPolicy.GetDefault
+    intent: Get the default cross-tenant access policy
+    question: What are the default cross-tenant access settings for my organization?
+  - id: policies.crossTenantAccessPolicy.UpdateDefault
+    intent: Update the default cross-tenant access policy
+    question: How do I change the default rules for guest users from other tenants?
+  - id: policies.crossTenantAccessPolicy.DeleteDefault
+    intent: Delete the default cross-tenant access policy
+    question: How do I remove the default cross-tenant access policy?
+  - id: policies.crossTenantAccessPolicy.default.ListM365Capabilities
+    intent: List Microsoft 365 capabilities on the default policy
+    question: Which Microsoft 365 cross-tenant capabilities are configured on the default policy?
+  - id: policies.crossTenantAccessPolicy.default.CreateM365Capabilities
+    intent: Add a Microsoft 365 capability to the default policy
+    question: How do I allow a new Microsoft 365 capability on the default cross-tenant policy?
+  phrasing_ops: 42
   slug: microsoft-graph-policies-crosstenantaccesspolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.deviceRegistrationPolicy API from Microsoft Graph, for policies.deviceregistrationpolicy.
   name: Microsoft Graph Policies.device Registration Policy API
+  phrasing_intents:
+  - id: policies.GetDeviceRegistrationPolicy
+    intent: Get the device registration policy
+    question: What device registration policy is applied to my tenant?
+  phrasing_ops: 1
   slug: microsoft-graph-policies-deviceregistrationpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.featureRolloutPolicy API from Microsoft Graph, for policies.featurerolloutpolicy.
   name: Microsoft Graph Policies.feature Rollout Policy API
+  phrasing_intents:
+  - id: policies.ListFeatureRolloutPolicies
+    intent: List feature rollout policies
+    question: Which feature rollout policies are configured in my tenant?
+  - id: policies.CreateFeatureRolloutPolicies
+    intent: Create a feature rollout policy
+    question: How do I roll out a new feature to a group of users?
+  - id: policies.GetFeatureRolloutPolicies
+    intent: Get a feature rollout policy
+    question: What feature and scope does a rollout policy cover?
+  - id: policies.UpdateFeatureRolloutPolicies
+    intent: Update a feature rollout policy
+    question: Can I turn a rollout policy on or off?
+  - id: policies.DeleteFeatureRolloutPolicies
+    intent: Delete a feature rollout policy
+    question: How do I remove a rollout policy I no longer use?
+  - id: policies.featureRolloutPolicies.ListAppliesTo
+    intent: List objects a rollout policy applies to
+    question: Which users or groups does a rollout policy apply to?
+  - id: policies.featureRolloutPolicies.CreateAppliesTo
+    intent: Add an object to a rollout policy's scope
+    question: How do I add a user to a rollout policy?
+  - id: policies.featureRolloutPolicies.appliesTo.DeleteRefDirectoryObject
+    intent: Remove one object from a feature rollout policy
+    question: How do I stop rolling out a feature to just one group?
+  phrasing_ops: 13
   slug: microsoft-graph-policies-featurerolloutpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.homeRealmDiscoveryPolicy API from Microsoft Graph, for policies.homerealmdiscoverypolicy.
   name: Microsoft Graph Policies.home Realm Discovery Policy API
+  phrasing_intents:
+  - id: policies.ListHomeRealmDiscoveryPolicies
+    intent: List home realm discovery policies
+    question: Which home realm discovery policies exist in my tenant?
+  - id: policies.CreateHomeRealmDiscoveryPolicies
+    intent: Create a home realm discovery policy
+    question: How do I create a home realm discovery policy for federated users?
+  - id: policies.GetHomeRealmDiscoveryPolicies
+    intent: Get a home realm discovery policy
+    question: What settings does a specific home realm discovery policy have?
+  - id: policies.UpdateHomeRealmDiscoveryPolicies
+    intent: Update a home realm discovery policy
+    question: How do I change the settings of an existing home realm discovery policy?
+  - id: policies.DeleteHomeRealmDiscoveryPolicies
+    intent: Delete a home realm discovery policy
+    question: How do I remove a home realm discovery policy?
+  - id: policies.homeRealmDiscoveryPolicies.ListAppliesTo
+    intent: List objects a home realm discovery policy applies to
+    question: Which users or groups does a home realm discovery policy apply to?
+  - id: policies.homeRealmDiscoveryPolicies.GetAppliesTo
+    intent: Get one object a home realm discovery policy applies to
+    question: Can I read a single object that a home realm discovery policy applies to?
+  - id: policies.homeRealmDiscoveryPolicies.appliesTo.GetCount-6090
+    intent: Count objects a home realm discovery policy applies to
+    question: How many objects is a home realm discovery policy applied to?
+  phrasing_ops: 9
   slug: microsoft-graph-policies-homerealmdiscoverypolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.identitySecurityDefaultsEnforcementPolicy API from Microsoft Graph, for policies.identitysecuritydefaultsenforcementpolicy.
   name: Microsoft Graph Policies.identity Security Defaults Enforcement Policy API
+  phrasing_intents:
+  - id: policies.GetIdentitySecurityDefaultsEnforcementPolicy
+    intent: Get the identity security defaults policy
+    question: Are security defaults currently enabled for my tenant?
+  - id: policies.UpdateIdentitySecurityDefaultsEnforcementPolicy
+    intent: Enable or disable identity security defaults
+    question: How do I turn security defaults on or off for my tenant?
+  - id: policies.DeleteIdentitySecurityDefaultsEnforcementPolicy
+    intent: Delete the identity security defaults policy
+    question: How do I remove the identity security defaults policy?
+  phrasing_ops: 3
   slug: microsoft-graph-policies-identitysecuritydefaultsenforcementpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.permissionGrantPolicy API from Microsoft Graph, for policies.permissiongrantpolicy.
   name: Microsoft Graph Policies.permission Grant Policy API
+  phrasing_intents:
+  - id: policies.ListPermissionGrantPolicies
+    intent: List permission grant policies
+    question: Which permission grant policies exist in my tenant?
+  - id: policies.CreatePermissionGrantPolicies
+    intent: Create a permission grant policy
+    question: How do I create a policy that limits who can consent to permissions?
+  - id: policies.GetPermissionGrantPolicies
+    intent: Get a permission grant policy
+    question: What does one permission grant policy contain?
+  - id: policies.UpdatePermissionGrantPolicies
+    intent: Update a permission grant policy
+    question: Can I change the includes and excludes on an existing permission grant policy?
+  - id: policies.DeletePermissionGrantPolicies
+    intent: Delete a permission grant policy
+    question: How do I remove a permission grant policy?
+  - id: policies.permissionGrantPolicies.ListExcludes
+    intent: List excluded condition sets of a policy
+    question: Which condition sets are excluded from a permission grant policy?
+  - id: policies.permissionGrantPolicies.CreateExcludes
+    intent: Add an excluded condition set to a policy
+    question: How do I block consent for apps from a publisher?
+  - id: policies.permissionGrantPolicies.GetExcludes
+    intent: Get an excluded condition set of a policy
+    question: What does one excluded condition set on a policy look like?
+  phrasing_ops: 18
   slug: microsoft-graph-policies-permissiongrantpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.policyRoot API from Microsoft Graph, for policies.policyroot.
   name: Microsoft Graph Policies.policy Root API
+  phrasing_intents:
+  - id: policies.policyRoot.GetPolicyRoot
+    intent: Get the tenant's policy root
+    question: What policies are configured in my Microsoft Entra tenant?
+  - id: policies.policyRoot.UpdatePolicyRoot
+    intent: Update the tenant's policy root
+    question: How do I change the tenant-wide app management policy?
+  phrasing_ops: 2
   slug: microsoft-graph-policies-policyroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.tenantAppManagementPolicy API from Microsoft Graph, for policies.tenantappmanagementpolicy.
   name: Microsoft Graph Policies.tenant App Management Policy API
+  phrasing_intents:
+  - id: policies.GetDefaultAppManagementPolicy
+    intent: Get the default app management policy
+    question: What application and service principal restrictions apply by default to my tenant?
+  - id: policies.UpdateDefaultAppManagementPolicy
+    intent: Update the default app management policy
+    question: How do I change the default application restrictions for the whole tenant?
+  - id: policies.DeleteDefaultAppManagementPolicy
+    intent: Delete the default app management policy
+    question: How do I remove the default app management policy?
+  phrasing_ops: 3
   slug: microsoft-graph-policies-tenantappmanagementpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.tokenIssuancePolicy API from Microsoft Graph, for policies.tokenissuancepolicy.
   name: Microsoft Graph Policies.token Issuance Policy API
+  phrasing_intents:
+  - id: policies.ListTokenIssuancePolicies
+    intent: List token issuance policies
+    question: Which token issuance policies exist in my tenant?
+  - id: policies.CreateTokenIssuancePolicies
+    intent: Create a token issuance policy
+    question: How do I create a custom policy that controls how SAML tokens are issued?
+  - id: policies.GetTokenIssuancePolicies
+    intent: Get a token issuance policy
+    question: How do I view the conditions of one token issuance policy?
+  - id: policies.UpdateTokenIssuancePolicies
+    intent: Update a token issuance policy
+    question: How do I change the conditions of an existing token issuance policy?
+  - id: policies.DeleteTokenIssuancePolicies
+    intent: Delete a token issuance policy
+    question: How do I remove a token issuance policy I no longer use?
+  - id: policies.tokenIssuancePolicies.ListAppliesTo
+    intent: List where a token issuance policy applies
+    question: Which applications have a given token issuance policy applied?
+  - id: policies.tokenIssuancePolicies.GetAppliesTo
+    intent: Get one object a token issuance policy applies to
+    question: How do I check whether a particular application has a token issuance policy applied?
+  - id: policies.tokenIssuancePolicies.appliesTo.GetCount-e7f9
+    intent: Count objects a token issuance policy applies to
+    question: How many objects does a token issuance policy apply to?
+  phrasing_ops: 9
   slug: microsoft-graph-policies-tokenissuancepolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.tokenLifetimePolicy API from Microsoft Graph, for policies.tokenlifetimepolicy.
   name: Microsoft Graph Policies.token Lifetime Policy API
+  phrasing_intents:
+  - id: policies.ListTokenLifetimePolicies
+    intent: List token lifetime policies
+    question: Which token lifetime policies are configured in my tenant?
+  - id: policies.CreateTokenLifetimePolicies
+    intent: Create a token lifetime policy
+    question: How do I set a custom token lifetime for my apps?
+  - id: policies.GetTokenLifetimePolicies
+    intent: Get a token lifetime policy
+    question: What settings does a particular token lifetime policy have?
+  - id: policies.UpdateTokenLifetimePolicies
+    intent: Update a token lifetime policy
+    question: How do I change the settings of an existing token lifetime policy?
+  - id: policies.DeleteTokenLifetimePolicies
+    intent: Delete a token lifetime policy
+    question: How do I remove a token lifetime policy I no longer use?
+  - id: policies.tokenLifetimePolicies.ListAppliesTo
+    intent: List apps a token lifetime policy applies to
+    question: Which applications are using a given token lifetime policy?
+  - id: policies.tokenLifetimePolicies.GetAppliesTo
+    intent: Get one app a token lifetime policy applies to
+    question: Can I check whether a specific app has a token lifetime policy applied?
+  - id: policies.tokenLifetimePolicies.appliesTo.GetCount-3209
+    intent: Count apps a token lifetime policy applies to
+    question: How many applications use a given token lifetime policy?
+  phrasing_ops: 9
   slug: microsoft-graph-policies-tokenlifetimepolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.unifiedRoleManagementPolicy API from Microsoft Graph, for policies.unifiedrolemanagementpolicy.
   name: Microsoft Graph Policies.unified Role Management Policy API
+  phrasing_intents:
+  - id: policies.ListRoleManagementPolicies
+    intent: List role management policies
+    question: Which role management policies are configured for PIM on my Entra tenant?
+  - id: policies.CreateRoleManagementPolicies
+    intent: Create a role management policy
+    question: How do I create a policy that applies to all Entra roles in the tenant?
+  - id: policies.GetRoleManagementPolicies
+    intent: Get a role management policy
+    question: What rules does a particular role management policy contain?
+  - id: policies.UpdateRoleManagementPolicies
+    intent: Update a role management policy
+    question: Can I rename an existing role management policy?
+  - id: policies.DeleteRoleManagementPolicies
+    intent: Delete a role management policy
+    question: How do I remove a role management policy I no longer use?
+  - id: policies.roleManagementPolicies.ListEffectiveRules
+    intent: List effective rules of a role policy
+    question: Which approval and expiration rules actually apply to a role assignment after inheritance?
+  - id: policies.roleManagementPolicies.CreateEffectiveRules
+    intent: Add an effective rule to a role policy
+    question: Can I add a rule to a role management policy that overrides inherited rules?
+  - id: policies.roleManagementPolicies.GetEffectiveRules
+    intent: Get an effective rule of a role policy
+    question: What does a specific effective rule on a role management policy say?
+  phrasing_ops: 18
   slug: microsoft-graph-policies-unifiedrolemanagementpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The policies.unifiedRoleManagementPolicyAssignment API from Microsoft Graph, for policies.unifiedrolemanagementpolicyassignment.
   name: Microsoft Graph Policies.unified Role Management Policy Assignment API
+  phrasing_intents:
+  - id: policies.ListRoleManagementPolicyAssignments
+    intent: List role management policy assignments
+    question: Which policies are assigned to roles in PIM for Microsoft Entra roles?
+  - id: policies.CreateRoleManagementPolicyAssignments
+    intent: Assign a role management policy
+    question: How do I assign a policy to a role definition in a scope?
+  - id: policies.GetRoleManagementPolicyAssignments
+    intent: Get a role management policy assignment
+    question: What role and scope does a given policy assignment cover?
+  - id: policies.UpdateRoleManagementPolicyAssignments
+    intent: Update a role management policy assignment
+    question: Can I change the scope of an existing role management policy assignment?
+  - id: policies.DeleteRoleManagementPolicyAssignments
+    intent: Remove a role management policy assignment
+    question: Can I remove a role management policy assignment?
+  - id: policies.roleManagementPolicyAssignments.GetPolicy
+    intent: Get the policy behind an assignment
+    question: Which policy rules apply to a given role management policy assignment?
+  - id: policies.roleManagementPolicyAssignments.GetCount-8d94
+    intent: Count role management policy assignments
+    question: How many role management policy assignments exist?
+  phrasing_ops: 7
   slug: microsoft-graph-policies-unifiedrolemanagementpolicyassignment-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Print.print API from Microsoft Graph, for print.print.
   name: Microsoft Graph Print.print API
+  phrasing_intents:
+  - id: print.print.GetPrint
+    intent: Get Universal Print settings
+    question: What Universal Print settings are configured for my tenant?
+  - id: print.print.UpdatePrint
+    intent: Update Universal Print settings
+    question: How do I change the Universal Print settings for my tenant?
+  phrasing_ops: 2
   slug: microsoft-graph-print-print-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The print.printConnector API from Microsoft Graph, for print.printconnector.
   name: Microsoft Graph Print.print Connector API
+  phrasing_intents:
+  - id: print.ListConnectors
+    intent: List print connectors
+    question: Which print connectors are registered in my tenant?
+  - id: print.CreateConnectors
+    intent: Register a print connector
+    question: How do I register a printer connector with the tenant?
+  - id: print.GetConnectors
+    intent: Get a print connector
+    question: What version and location does a registered print connector report?
+  - id: print.UpdateConnectors
+    intent: Update a print connector
+    question: Can I rename an existing print connector?
+  - id: print.DeleteConnectors
+    intent: Unregister a print connector
+    question: How do I unregister a print connector I no longer use?
+  - id: print.connectors.GetCount-1d73
+    intent: Count print connectors
+    question: How many print connectors are registered in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-print-printconnector-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Print.printer API from Microsoft Graph, for print.printer.
   name: Microsoft Graph Print.printer API
+  phrasing_intents:
+  - id: print.ListPrinters
+    intent: List printers registered in the tenant
+    question: Which printers are registered in my tenant for Universal Print?
+  - id: print.CreatePrinters
+    intent: Register a new printer
+    question: How do I register a new printer with Universal Print?
+  - id: print.GetPrinters
+    intent: Get a printer's details
+    question: What are the details of a specific printer?
+  - id: print.UpdatePrinters
+    intent: Update a printer's properties
+    question: How do I change the properties of a printer in Universal Print?
+  - id: print.DeletePrinters
+    intent: Unregister a printer
+    question: How do I unregister a printer from Universal Print?
+  - id: print.printers.ListConnectors
+    intent: List connectors attached to a printer
+    question: Which connectors are attached to a printer?
+  - id: print.printers.GetConnectors
+    intent: Get a connector on a printer
+    question: What are the details of one connector on a printer?
+  - id: print.printers.connectors.GetCount-68ae
+    intent: Count connectors on a printer
+    question: How many connectors are attached to a printer?
+  phrasing_ops: 49
   slug: microsoft-graph-print-printer-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The print.printerShare API from Microsoft Graph, for print.printershare.
   name: Microsoft Graph Print.printer Share API
+  phrasing_intents:
+  - id: print.ListShares
+    intent: List printer shares
+    question: Which printer shares are set up in our print system?
+  - id: print.CreateShares
+    intent: Share a printer with users or groups
+    question: How do I let a group of users print to a printer?
+  - id: print.GetShares
+    intent: Get a printer share
+    question: Who has access to a particular printer share?
+  - id: print.UpdateShares
+    intent: Change a printer share's printer
+    question: Can I move a printer share to a different physical printer?
+  - id: print.DeleteShares
+    intent: Unshare a printer
+    question: How do I stop sharing a printer so users can't print to it?
+  - id: print.shares.ListAllowedGroups
+    intent: List groups allowed on a printer share
+    question: Which groups are allowed to print to a printer share?
+  - id: print.shares.allowedGroups.DeleteRefGroup
+    intent: Revoke a group's access to a printer share
+    question: How do I stop a group from printing to a printer share?
+  - id: print.shares.allowedGroups.ListServiceProvisioningErrors
+    intent: List provisioning errors for a group on a printer share
+    question: Why isn't a group showing up on a printer share?
+  phrasing_ops: 53
   slug: microsoft-graph-print-printershare-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The print.printOperation API from Microsoft Graph, for print.printoperation.
   name: Microsoft Graph Print.print Operation API
+  phrasing_intents:
+  - id: print.ListOperations
+    intent: List print operations
+    question: Which print jobs are in progress on our printers?
+  - id: print.CreateOperations
+    intent: Start a print operation
+    question: How do I start a new print job through the printer API?
+  - id: print.GetOperations
+    intent: Get a print operation
+    question: What status is a specific print operation in?
+  - id: print.UpdateOperations
+    intent: Update a print operation
+    question: Can I change the status of an existing print operation?
+  - id: print.DeleteOperations
+    intent: Cancel a print operation
+    question: Can I cancel a print job that's still running?
+  - id: print.operations.GetCount-8242
+    intent: Count print operations
+    question: How many print operations have been run?
+  phrasing_ops: 6
   slug: microsoft-graph-print-printoperation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The print.printService API from Microsoft Graph, for print.printservice.
   name: Microsoft Graph Print.print Service API
+  phrasing_intents:
+  - id: print.ListServices
+    intent: List print services in the tenant
+    question: Which print services are available to my tenant?
+  - id: print.CreateServices
+    intent: Register a new print service
+    question: How do I add a new print service to my tenant?
+  - id: print.GetServices
+    intent: Get a print service
+    question: What endpoints does a particular print service expose?
+  - id: print.UpdateServices
+    intent: Update a print service
+    question: Can I change the endpoints of an existing print service?
+  - id: print.DeleteServices
+    intent: Delete a print service
+    question: How do I remove a print service from my tenant?
+  - id: print.services.ListEndpoints
+    intent: List endpoints of a print service
+    question: Which endpoints does a given print service expose?
+  - id: print.services.CreateEndpoints
+    intent: Add an endpoint to a print service
+    question: How do I add a new endpoint to an existing print service?
+  - id: print.services.GetEndpoints
+    intent: Get one endpoint of a print service
+    question: What URI does a specific endpoint of a print service use?
+  phrasing_ops: 12
   slug: microsoft-graph-print-printservice-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The print.printTaskDefinition API from Microsoft Graph, for print.printtaskdefinition.
   name: Microsoft Graph Print.print Task Definition API
+  phrasing_intents:
+  - id: print.ListTaskDefinitions
+    intent: List print task definitions
+    question: Which print task definitions have I created in my tenant?
+  - id: print.CreateTaskDefinitions
+    intent: Create a print task definition
+    question: How do I define a new task that can be triggered on a print job?
+  - id: print.GetTaskDefinitions
+    intent: Get a print task definition
+    question: What tasks are defined in a particular print task definition?
+  - id: print.UpdateTaskDefinitions
+    intent: Update a print task definition
+    question: Can I rename an existing print task definition?
+  - id: print.DeleteTaskDefinitions
+    intent: Delete a print task definition
+    question: How do I remove a task definition I no longer need?
+  - id: print.taskDefinitions.ListTasks
+    intent: List tasks for a task definition
+    question: Which tasks have been created from a given task definition?
+  - id: print.taskDefinitions.CreateTasks
+    intent: Create a task from a task definition
+    question: How do I trigger a new task using an existing task definition?
+  - id: print.taskDefinitions.GetTasks
+    intent: Get a print task
+    question: What's the status of a particular print task?
+  phrasing_ops: 14
   slug: microsoft-graph-print-printtaskdefinition-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Privacy.privacy API from Microsoft Graph, for privacy.privacy.
   name: Microsoft Graph Privacy.privacy API
+  phrasing_intents:
+  - id: privacy.privacy.GetPrivacy
+    intent: Get the privacy settings
+    question: What privacy settings are configured for my tenant?
+  - id: privacy.privacy.UpdatePrivacy
+    intent: Update privacy settings
+    question: How do I change the privacy settings?
+  phrasing_ops: 2
   slug: microsoft-graph-privacy-privacy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The privacy.subjectRightsRequest API from Microsoft Graph, for privacy.subjectrightsrequest.
   name: Microsoft Graph Privacy.subject Rights Request API
+  phrasing_intents:
+  - id: privacy.ListSubjectRightsRequests
+    intent: List subject rights requests
+    question: Which data subject rights requests are open?
+  - id: privacy.CreateSubjectRightsRequests
+    intent: Create a subject rights request
+    question: How do I file a right-to-erasure request for a customer?
+  - id: privacy.GetSubjectRightsRequests
+    intent: Get a subject rights request
+    question: What is the status of a subject rights request?
+  - id: privacy.UpdateSubjectRightsRequests
+    intent: Update a subject rights request
+    question: How do I change the status of a subject rights request?
+  - id: privacy.DeleteSubjectRightsRequests
+    intent: Delete a subject rights request
+    question: How do I delete a subject rights request?
+  - id: privacy.subjectRightsRequests.ListApprovers
+    intent: List approvers on a subject rights request
+    question: Who are the approvers on a delete request?
+  - id: privacy.subjectRightsRequests.GetApprovers
+    intent: Get one approver on a subject rights request
+    question: How do I look up a single approver on a privacy request?
+  - id: privacy.subjectRightsRequests.approvers.GetMailboxSettings
+    intent: Get an approver's mailbox settings
+    question: What time zone and language are set on an approver's mailbox?
+  phrasing_ops: 31
   slug: microsoft-graph-privacy-subjectrightsrequest-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The reports.authenticationMethodsRoot API from Microsoft Graph, for reports.authenticationmethodsroot.
   name: Microsoft Graph Reports.authentication Methods Root API
+  phrasing_intents:
+  - id: reports.GetAuthenticationMethods
+    intent: Get the authentication methods report container
+    question: Where is the navigation property for the authentication methods report?
+  - id: reports.UpdateAuthenticationMethods
+    intent: Update the authentication methods report container
+    question: How do I update the authentication methods report container?
+  - id: reports.DeleteAuthenticationMethods
+    intent: Delete the authentication methods report container
+    question: Can I delete the authentication methods report container?
+  - id: reports.authenticationMethods.usersRegisteredByFeature-07f2
+    intent: Count users by MFA, SSPR and passwordless capability
+    question: How many users are capable of multi-factor authentication?
+  - id: reports.authenticationMethods.usersRegisteredByFeature-b345
+    intent: Count users by feature, filtered by user type and role
+    question: How many users of a given type and role are registered for each feature?
+  - id: reports.authenticationMethods.usersRegisteredByMethod-d25d
+    intent: Count users registered for each authentication method
+    question: How many users are registered for each authentication method?
+  - id: reports.authenticationMethods.usersRegisteredByMethod-fb94
+    intent: Get users registered by two-factor method
+    question: How many users registered for each two-factor method in my tenant?
+  - id: reports.authenticationMethods.ListUserRegistrationDetails
+    intent: List user authentication registration details
+    question: Which users have registered authentication methods, and which features are they capable of?
+  phrasing_ops: 13
   slug: microsoft-graph-reports-authenticationmethodsroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Reports.partners API from Microsoft Graph, for reports.partners.
   name: Microsoft Graph Reports.partners API
+  phrasing_intents:
+  - id: reports.GetPartners
+    intent: Get partner billing details
+    question: What billing details are available for my partner?
+  - id: reports.UpdatePartners
+    intent: Update partner billing details
+    question: How do I update the partner billing details?
+  - id: reports.DeletePartners
+    intent: Delete the partners report
+    question: How do I delete the partners report?
+  - id: reports.partners.GetBilling
+    intent: Get the partner billing report
+    question: Where do I find the billed and unbilled data for my partner billing report?
+  - id: reports.partners.UpdateBilling
+    intent: Adjust partner billing data
+    question: How do I send partner billing data?
+  - id: reports.partners.DeleteBilling
+    intent: Remove partner billing details
+    question: Can I delete partner billing data?
+  - id: reports.partners.billing.GetAggregatedUsage
+    intent: Get aggregated Azure usage for partner billing
+    question: How much Azure usage has been aggregated for partner billing?
+  - id: reports.partners.billing.UpdateAggregatedUsage
+    intent: Update aggregated Azure usage
+    question: How do I update the aggregated Azure usage data?
+  phrasing_ops: 47
   slug: microsoft-graph-reports-partners-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The reports.printUsageByPrinter API from Microsoft Graph, for reports.printusagebyprinter.
   name: Microsoft Graph Reports.print Usage By Printer API
+  phrasing_intents:
+  - id: reports.ListDailyPrintUsageByPrinter
+    intent: List daily print usage by printer
+    question: How many pages did each printer print each day?
+  - id: reports.CreateDailyPrintUsageByPrinter
+    intent: Create a daily print usage record
+    question: How do I add a new daily print usage summary for a printer?
+  - id: reports.GetDailyPrintUsageByPrinter
+    intent: Get a daily print usage record
+    question: What were the daily print totals for one printer?
+  - id: reports.UpdateDailyPrintUsageByPrinter
+    intent: Update a daily print usage record
+    question: Can I change the printer name on an existing daily print usage record?
+  - id: reports.DeleteDailyPrintUsageByPrinter
+    intent: Delete a daily print usage record
+    question: How do I remove a daily print usage summary?
+  - id: reports.dailyPrintUsageByPrinter.GetCount-73e4
+    intent: Count daily print usage by printer
+    question: How many daily print usage reports are there?
+  - id: reports.ListMonthlyPrintUsageByPrinter
+    intent: List monthly print usage by printer
+    question: How many pages did each printer print each month?
+  - id: reports.CreateMonthlyPrintUsageByPrinter
+    intent: Create a monthly print usage record
+    question: How do I add a new monthly print usage summary for a printer?
+  phrasing_ops: 12
   slug: microsoft-graph-reports-printusagebyprinter-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The reports.printUsageByUser API from Microsoft Graph, for reports.printusagebyuser.
   name: Microsoft Graph Reports.print Usage By User API
+  phrasing_intents:
+  - id: reports.ListDailyPrintUsageByUser
+    intent: List daily print usage summaries by user
+    question: How many pages has each user printed each day?
+  - id: reports.CreateDailyPrintUsageByUser
+    intent: Create a daily print usage summary
+    question: Can I add a daily print usage summary for a user?
+  - id: reports.GetDailyPrintUsageByUser
+    intent: Get a daily print usage summary
+    question: How many pages did a specific user print each day?
+  - id: reports.UpdateDailyPrintUsageByUser
+    intent: Update a daily print usage summary
+    question: Can I edit a daily print usage record?
+  - id: reports.DeleteDailyPrintUsageByUser
+    intent: Delete a daily print usage summary
+    question: Can I delete a daily print usage record?
+  - id: reports.dailyPrintUsageByUser.GetCount-e839
+    intent: Count daily print usage summaries
+    question: How many daily print usage summaries exist?
+  - id: reports.ListMonthlyPrintUsageByUser
+    intent: List monthly print usage summaries by user
+    question: How many pages has each user printed per month?
+  - id: reports.CreateMonthlyPrintUsageByUser
+    intent: Create a monthly print usage summary
+    question: Can I add a monthly print usage summary for a user?
+  phrasing_ops: 12
   slug: microsoft-graph-reports-printusagebyuser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The reports.reportRoot API from Microsoft Graph, for reports.reportroot.
   name: Microsoft Graph Reports.report Root API
+  phrasing_intents:
+  - id: reports.reportRoot.GetReportRoot
+    intent: Get the reports container
+    question: What does the Reports root object expose?
+  - id: reports.reportRoot.UpdateReportRoot
+    intent: Update the reports container
+    question: Can I update the reports container itself?
+  phrasing_ops: 2
   slug: microsoft-graph-reports-reportroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The reports.reportRoot.Functions API from Microsoft Graph, for reports.reportroot.functions.
   name: Microsoft Graph Reports.report Root.Functions API
+  phrasing_intents:
+  - id: reports.deviceConfigurationDeviceActivity
+    intent: Get device configuration device activity
+    question: Which devices in my organization are running the most device configurations?
+  - id: reports.deviceConfigurationUserActivity
+    intent: Get device configuration user activity
+    question: Which users are most active on devices with device configurations?
+  - id: reports.getEmailActivityCounts
+    intent: Get email activity counts for a period
+    question: How many emails were sent, read and received in my organization this month?
+  - id: reports.getEmailActivityUserCounts
+    intent: Get unique email users per period
+    question: How many unique users sent, read or received emails in a period?
+  - id: reports.getEmailActivityUserDetail-4d91
+    intent: Get email activity user details for a date
+    question: Which users performed email activities on a specific day?
+  - id: reports.getEmailActivityUserDetail-6549
+    intent: Get email activity per user
+    question: How much email activity have users had this month?
+  - id: reports.getEmailAppUsageAppsUserCounts
+    intent: Get unique users per email app
+    question: How many unique users use each email app?
+  - id: reports.getEmailAppUsageUserCounts
+    intent: Get unique users of email apps
+    question: How many unique users connected to Exchange Online using email apps?
+  phrasing_ops: 102
   slug: microsoft-graph-reports-reportroot-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The reports.securityReportsRoot API from Microsoft Graph, for reports.securityreportsroot.
   name: Microsoft Graph Reports.security Reports Root API
+  phrasing_intents:
+  - id: reports.GetSecurity
+    intent: Get the security reports container
+    question: What does the security reports container hold for attack simulation and training?
+  - id: reports.UpdateSecurity
+    intent: Update the security reports container
+    question: How do I update the security reports container?
+  - id: reports.DeleteSecurity
+    intent: Delete the security reports container
+    question: Can I remove the security reports container?
+  - id: reports.security.getAttackSimulationRepeatOffenders
+    intent: List users who keep falling for phishing
+    question: Which users keep yielding to attack simulations over and over?
+  - id: reports.security.getAttackSimulationSimulationUserCoverage
+    intent: Report phishing simulation coverage per user
+    question: What percentage of my users have taken phishing simulations?
+  - id: reports.security.getAttackSimulationTrainingUserCoverage
+    intent: Report phishing training coverage per user
+    question: What percentage of my users have taken phishing training?
+  phrasing_ops: 6
   slug: microsoft-graph-reports-securityreportsroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -2043,136 +9833,673 @@ apis:
   baseurl_source: declared
   description: The roleManagement.roleManagement API from Microsoft Graph, for rolemanagement.rolemanagement.
   name: Microsoft Graph Role Management.role Management API
+  phrasing_intents:
+  - id: roleManagement.roleManagement.GetRoleManagement
+    intent: Get the role management container
+    question: What role management container does my tenant have?
+  - id: roleManagement.roleManagement.UpdateRoleManagement
+    intent: Update the role management container
+    question: How do I change the role management container?
+  phrasing_ops: 2
   slug: microsoft-graph-rolemanagement-rolemanagement-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The schemaExtensions.schemaExtension API from Microsoft Graph, for schemaextensions.schemaextension.
   name: Microsoft Graph Schema Extensions.schema Extension API
+  phrasing_intents:
+  - id: schemaExtensions.schemaExtension.ListSchemaExtension
+    intent: List schema extensions in my tenant
+    question: Which custom schema extensions have I defined in my tenant?
+  - id: schemaExtensions.schemaExtension.CreateSchemaExtension
+    intent: Create a custom schema extension
+    question: How do I add custom fields to a group or user by defining a schema extension?
+  - id: schemaExtensions.schemaExtension.GetSchemaExtension
+    intent: Get a schema extension definition
+    question: What properties and status does a particular schema extension have?
+  - id: schemaExtensions.schemaExtension.UpdateSchemaExtension
+    intent: Update a schema extension definition
+    question: Can I add a new property to an existing schema extension?
+  - id: schemaExtensions.schemaExtension.DeleteSchemaExtension
+    intent: Delete a schema extension definition
+    question: Can I delete a schema extension I no longer use?
+  - id: schemaExtensions.GetCount-e324
+    intent: Count schema extensions
+    question: How many schema extensions exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-schemaextensions-schemaextension-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The scopedRoleMemberships.scopedRoleMembership API from Microsoft Graph, for scopedrolememberships.scopedrolemembership.
   name: Microsoft Graph Scoped Role Memberships.scoped Role Membership API
+  phrasing_intents:
+  - id: scopedRoleMemberships.scopedRoleMembership.ListScopedRoleMembership
+    intent: List scoped role memberships
+    question: Which users hold scoped directory roles in my tenant?
+  - id: scopedRoleMemberships.scopedRoleMembership.CreateScopedRoleMembership
+    intent: Assign a scoped role to a user
+    question: How do I give a user a role scoped to an administrative unit?
+  - id: scopedRoleMemberships.scopedRoleMembership.GetScopedRoleMembership
+    intent: Get a scoped role membership
+    question: Who holds a particular scoped role membership?
+  - id: scopedRoleMemberships.scopedRoleMembership.UpdateScopedRoleMembership
+    intent: Change a scoped role membership
+    question: Can I change the administrative unit a scoped role is scoped to?
+  - id: scopedRoleMemberships.scopedRoleMembership.DeleteScopedRoleMembership
+    intent: Remove a scoped role membership
+    question: How do I revoke a user's scoped role assignment?
+  - id: scopedRoleMemberships.GetCount-dcc4
+    intent: Count scoped role memberships
+    question: How many scoped role memberships exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-scopedrolememberships-scopedrolemembership-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Search.acronym API from Microsoft Graph, for search.acronym.
   name: Microsoft Graph Search.acronym API
+  phrasing_intents:
+  - id: search.ListAcronyms
+    intent: List acronyms
+    question: What acronyms are in the search index?
+  - id: search.CreateAcronyms
+    intent: Record a new acronym
+    question: How do I add a new acronym to the search acronyms index?
+  - id: search.GetAcronyms
+    intent: Get an acronym
+    question: What does a particular acronym stand for?
+  - id: search.UpdateAcronyms
+    intent: Update an acronym
+    question: Can I change what an acronym stands for?
+  - id: search.DeleteAcronyms
+    intent: Delete an acronym
+    question: How do I remove an acronym from the search index?
+  - id: search.acronyms.GetCount-b41d
+    intent: Count acronyms
+    question: How many acronyms are in the search index?
+  phrasing_ops: 6
   slug: microsoft-graph-search-acronym-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Search.bookmark API from Microsoft Graph, for search.bookmark.
   name: Microsoft Graph Search.bookmark API
+  phrasing_intents:
+  - id: search.ListBookmarks
+    intent: List search bookmarks
+    question: Which search bookmarks have been added to the tenant?
+  - id: search.CreateBookmarks
+    intent: Add a search bookmark
+    question: How do I pin a SharePoint site or Power App so it shows up in search?
+  - id: search.GetBookmarks
+    intent: Get a search bookmark
+    question: What keywords and categories does a specific search bookmark have?
+  - id: search.UpdateBookmarks
+    intent: Update a search bookmark
+    question: How do I change the keywords on an existing search bookmark?
+  - id: search.DeleteBookmarks
+    intent: Delete a search bookmark
+    question: How do I remove a search bookmark from tenant search?
+  - id: search.bookmarks.GetCount-b2b7
+    intent: Count search bookmarks
+    question: How many search bookmarks exist in the tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-search-bookmark-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Search.qna API from Microsoft Graph, for search.qna.
   name: Microsoft Graph Search.qna API
+  phrasing_intents:
+  - id: search.ListQnas
+    intent: List knowledge base questions
+    question: Which knowledge base questions are available in the search index?
+  - id: search.CreateQnas
+    intent: Add a knowledge base question
+    question: How do I add a new FAQ to the search index?
+  - id: search.GetQnas
+    intent: Get a knowledge base question
+    question: What keywords and answer does a specific QnA contain?
+  - id: search.UpdateQnas
+    intent: Update a knowledge base question
+    question: How do I change the keywords on an existing FAQ?
+  - id: search.DeleteQnas
+    intent: Delete a knowledge base question
+    question: How do I remove a FAQ from the search index?
+  - id: search.qnas.GetCount-ef94
+    intent: Count knowledge base questions
+    question: How many knowledge base questions are in the search index?
+  phrasing_ops: 6
   slug: microsoft-graph-search-qna-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The search.searchEntity.Actions API from Microsoft Graph, for search.searchentity.actions.
   name: Microsoft Graph Search.search Entity.Actions API
+  phrasing_intents:
+  - id: search.query
+    intent: Run a search across Microsoft Graph
+    question: How do I search emails, files and people in one query?
+  phrasing_ops: 1
   slug: microsoft-graph-search-searchentity-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The search.searchEntity API from Microsoft Graph, for search.searchentity.
   name: Microsoft Graph Search.search Entity API
+  phrasing_intents:
+  - id: search.searchEntity.GetSearchEntity
+    intent: Get the Microsoft Search configuration
+    question: What acronyms, bookmarks and Q&As are configured in my Microsoft Search admin answers?
+  - id: search.searchEntity.UpdateSearchEntity
+    intent: Update Microsoft Search admin answers
+    question: How do I add a new acronym to Microsoft Search results?
+  phrasing_ops: 2
   slug: microsoft-graph-search-searchentity-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Security alert API from Microsoft Graph, for security alert.
   name: Microsoft Graph Security alert API
+  phrasing_intents:
+  - id: security.ListAlerts
+    intent: List security alerts (deprecated)
+    question: How do I list security alerts with the older deprecated endpoint?
+  - id: security.CreateAlerts
+    intent: Create a security alert (deprecated)
+    question: How do I create a security alert with the deprecated endpoint?
+  - id: security.ListAlerts_v2
+    intent: List security alerts (v2)
+    question: How do I list security alerts with the v2 endpoint?
+  - id: security.CreateAlerts_v2
+    intent: Create a security alert (v2)
+    question: How do I create a security alert with the v2 endpoint?
+  - id: security.GetAlerts_v2
+    intent: Get a security alert (v2)
+    question: How do I get a security alert with the v2 endpoint?
+  - id: security.UpdateAlerts_v2
+    intent: Update a security alert (v2)
+    question: How do I update a security alert with the v2 endpoint?
+  - id: security.DeleteAlerts_v2
+    intent: Delete a security alert (v2)
+    question: How do I delete a security alert with the v2 endpoint?
+  - id: security.alerts_v2.SetComments
+    intent: Comment on a security alert (v2)
+    question: How do I add a comment to a security alert with the v2 endpoint?
+  phrasing_ops: 14
   slug: microsoft-graph-security-alert-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.attackSimulationRoot API from Microsoft Graph, for security.attacksimulationroot.
   name: Microsoft Graph Security.attack Simulation Root API
+  phrasing_intents:
+  - id: security.GetAttackSimulation
+    intent: Get the attack simulation settings
+    question: What attack simulation settings are configured for my tenant?
+  - id: security.UpdateAttackSimulation
+    intent: Update the attack simulation settings
+    question: Can I change the attack simulation root settings for my tenant in one update?
+  - id: security.DeleteAttackSimulation
+    intent: Delete the attack simulation settings
+    question: How do I remove the attack simulation settings from my tenant?
+  - id: security.attackSimulation.ListEndUserNotifications
+    intent: List end-user notifications
+    question: Which end-user notifications have been sent out?
+  - id: security.attackSimulation.CreateEndUserNotifications
+    intent: Create an end-user notification
+    question: How do I send a custom end-user notification to staff?
+  - id: security.attackSimulation.GetEndUserNotifications
+    intent: Get an end-user notification
+    question: What are the details of one end-user notification?
+  - id: security.attackSimulation.UpdateEndUserNotifications
+    intent: Update an end-user notification
+    question: Can I change the status of an end-user notification?
+  - id: security.attackSimulation.DeleteEndUserNotifications
+    intent: Delete an end-user notification
+    question: How do I remove an end-user notification?
+  phrasing_ops: 78
   slug: microsoft-graph-security-attacksimulationroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.casesRoot API from Microsoft Graph, for security.casesroot.
   name: Microsoft Graph Security.cases Root API
+  phrasing_intents:
+  - id: security.GetCases
+    intent: Get the security cases root resource
+    question: What does the top-level security cases resource return in Microsoft Graph?
+  - id: security.UpdateCases
+    intent: Update the eDiscovery cases collection
+    question: Can I update the eDiscovery cases collection itself?
+  - id: security.DeleteCases
+    intent: Delete the eDiscovery cases collection
+    question: How do I delete the whole eDiscovery cases collection?
+  - id: security.cases.ListEdiscoveryCases
+    intent: List eDiscovery cases
+    question: Which eDiscovery cases exist in my tenant?
+  - id: security.cases.CreateEdiscoveryCases
+    intent: Create an eDiscovery case
+    question: How do I create a new eDiscovery case?
+  - id: security.cases.GetEdiscoveryCases
+    intent: Get an eDiscovery case
+    question: What are the properties of one eDiscovery case?
+  - id: security.cases.UpdateEdiscoveryCases
+    intent: Update an eDiscovery case
+    question: Can I change the external ID of an eDiscovery case?
+  - id: security.cases.DeleteEdiscoveryCases
+    intent: Delete an eDiscovery case
+    question: How do I delete an eDiscovery case?
+  phrasing_ops: 130
   slug: microsoft-graph-security-casesroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.identityContainer API from Microsoft Graph, for security.identitycontainer.
   name: Microsoft Graph Security.identity Container API
+  phrasing_intents:
+  - id: security.GetIdentities
+    intent: Get the security identities container
+    question: What does the security identities container hold for Defender for Identity?
+  - id: security.UpdateIdentities
+    intent: Update Defender for Identity identities
+    question: Can I change the sensor activation settings for Defender for Identity identities?
+  - id: security.DeleteIdentities
+    intent: Delete the security identities container
+    question: How do I remove the security identities container?
+  - id: security.identities.ListHealthIssues
+    intent: List Defender for Identity health issues
+    question: Which Defender for Identity sensors are in poor health?
+  - id: security.identities.CreateHealthIssues
+    intent: Create a Defender for Identity health issue
+    question: How do I report a new health issue for Defender for Identity?
+  - id: security.identities.GetHealthIssues
+    intent: Get a Defender for Identity health issue
+    question: What are the details of one Defender for Identity health issue?
+  - id: security.identities.UpdateHealthIssues
+    intent: Update a Defender for Identity health issue
+    question: Can I change the status of a Defender for Identity health issue?
+  - id: security.identities.DeleteHealthIssues
+    intent: Delete a Defender for Identity health issue
+    question: How do I close a Defender for Identity health issue?
+  phrasing_ops: 44
   slug: microsoft-graph-security-identitycontainer-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Security.incident API from Microsoft Graph, for security.incident.
   name: Microsoft Graph Security.incident API
+  phrasing_intents:
+  - id: security.ListIncidents
+    intent: List security incidents
+    question: What security incidents has Microsoft 365 Defender flagged in my tenant?
+  - id: security.CreateIncidents
+    intent: Create a security incident
+    question: How do I create a new security incident to track an attack?
+  - id: security.GetIncidents
+    intent: Get a security incident
+    question: What is the status and summary of a specific security incident?
+  - id: security.UpdateIncidents
+    intent: Update a security incident
+    question: How do I change the status or severity of an existing security incident?
+  - id: security.DeleteIncidents
+    intent: Delete a security incident
+    question: How do I delete a security incident I no longer need?
+  - id: security.incidents.ListAlerts
+    intent: List alerts in a security incident
+    question: Which alerts are grouped under a particular security incident?
+  - id: security.incidents.GetAlerts
+    intent: Get one alert in a security incident
+    question: What details are in a single alert that belongs to an incident?
+  - id: security.incidents.alerts.SetComments
+    intent: Comment on an alert in a security incident
+    question: How do I add a comment to an alert inside a security incident?
+  phrasing_ops: 12
   slug: microsoft-graph-security-incident-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.labelsRoot API from Microsoft Graph, for security.labelsroot.
   name: Microsoft Graph Security.labels Root API
+  phrasing_intents:
+  - id: security.GetLabels
+    intent: List the security labels
+    question: What security labels are configured in my tenant?
+  - id: security.UpdateLabels
+    intent: Update the security labels collection
+    question: Can I change the authorities or categories on the security labels collection?
+  - id: security.DeleteLabels
+    intent: Delete the security labels collection
+    question: Can I delete the whole security labels collection at once?
+  - id: security.labels.ListAuthorities
+    intent: List label authority templates
+    question: Which authority templates exist for retention labels?
+  - id: security.labels.CreateAuthorities
+    intent: Create a label authority template
+    question: How do I define a new authority template for a jurisdiction?
+  - id: security.labels.GetAuthorities
+    intent: Get a label authority template
+    question: What properties does one label authority template have?
+  - id: security.labels.UpdateAuthorities
+    intent: Update a label authority template
+    question: Can I change the properties of an existing authority template?
+  - id: security.labels.DeleteAuthorities
+    intent: Delete a label authority template
+    question: Can I remove a single authority template?
+  phrasing_ops: 60
   slug: microsoft-graph-security-labelsroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.secureScore API from Microsoft Graph, for security.securescore.
   name: Microsoft Graph Security.secure Score API
+  phrasing_intents:
+  - id: security.ListSecureScores
+    intent: List secure scores
+    question: What is my tenant's current and historical secure score?
+  - id: security.CreateSecureScores
+    intent: Create a secure score
+    question: How do I submit a new secure score for my tenant?
+  - id: security.GetSecureScores
+    intent: Get a secure score
+    question: What are the control scores in a particular secure score?
+  - id: security.UpdateSecureScores
+    intent: Update a secure score
+    question: Can I change the current score on an existing secure score?
+  - id: security.DeleteSecureScores
+    intent: Delete a secure score
+    question: How do I remove a secure score?
+  - id: security.secureScores.GetCount-cb39
+    intent: Count secure scores
+    question: How many secure scores exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-security-securescore-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.secureScoreControlProfile API from Microsoft Graph, for security.securescorecontrolprofile.
   name: Microsoft Graph Security.secure Score Control Profile API
+  phrasing_intents:
+  - id: security.ListSecureScoreControlProfiles
+    intent: List secure score controls
+    question: Which security controls are in my Microsoft 365 tenant?
+  - id: security.CreateSecureScoreControlProfiles
+    intent: Create a secure score control
+    question: How do I add a new security control to my secure score?
+  - id: security.GetSecureScoreControlProfiles
+    intent: Get a secure score control
+    question: What is the remediation and user impact of a specific secure score control?
+  - id: security.UpdateSecureScoreControlProfiles
+    intent: Update a secure score control
+    question: Can I mark a secure score control as ignored or reviewed?
+  - id: security.DeleteSecureScoreControlProfiles
+    intent: Delete a secure score control
+    question: How do I remove a secure score control from my tenant?
+  - id: security.secureScoreControlProfiles.GetCount-05f1
+    intent: Count secure score controls
+    question: How many secure score controls exist in my tenant?
+  phrasing_ops: 6
   slug: microsoft-graph-security-securescorecontrolprofile-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.security.Actions API from Microsoft Graph, for security.security.actions.
   name: Microsoft Graph Security.security.Actions API
+  phrasing_intents:
+  - id: security.runHuntingQuery
+    intent: Run an advanced hunting query
+    question: How do I hunt for threats across my environment with a Kusto query?
+  phrasing_ops: 1
   slug: microsoft-graph-security-security-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Security.security API from Microsoft Graph, for security.security.
   name: Microsoft Graph Security.security API
+  phrasing_intents:
+  - id: security.security.GetSecurity
+    intent: Get the security root object
+    question: What security features does the Microsoft Graph security endpoint expose?
+  - id: security.security.UpdateSecurity
+    intent: Update the Microsoft Graph security root
+    question: Can I change properties on the Microsoft Graph security root object itself?
+  phrasing_ops: 2
   slug: microsoft-graph-security-security-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.subjectRightsRequest API from Microsoft Graph, for security.subjectrightsrequest.
   name: Microsoft Graph Security.subject Rights Request API
+  phrasing_intents:
+  - id: security.ListSubjectRightsRequests
+    intent: List subject rights requests
+    question: Which subject rights requests have been filed for data subject access?
+  - id: security.CreateSubjectRightsRequests
+    intent: File a subject rights request
+    question: How do I file a subject rights request for a customer's data?
+  - id: security.GetSubjectRightsRequests
+    intent: Get a subject rights request
+    question: What is the status and type of a specific subject rights request?
+  - id: security.UpdateSubjectRightsRequests
+    intent: Update a subject rights request
+    question: Can I change the status of an existing subject rights request?
+  - id: security.DeleteSubjectRightsRequests
+    intent: Delete a subject rights request
+    question: How do I delete a subject rights request I filed by mistake?
+  - id: security.subjectRightsRequests.ListApprovers
+    intent: List approvers on a subject rights request
+    question: Who are the approvers set on a subject rights request?
+  - id: security.subjectRightsRequests.GetApprovers
+    intent: Get one approver on a subject rights request
+    question: What are the mailbox settings of a specific approver on a request?
+  - id: security.subjectRightsRequests.approvers.GetMailboxSettings
+    intent: Get an approver's mailbox settings
+    question: Can I read the automatic replies and time zone settings of an approver on a request?
+  phrasing_ops: 31
   slug: microsoft-graph-security-subjectrightsrequest-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.tenantDataSecurityAndGovernance API from Microsoft Graph, for security.tenantdatasecurityandgovernance.
   name: Microsoft Graph Security.tenant Data Security And Governance API
+  phrasing_intents:
+  - id: security.GetDataSecurityAndGovernance
+    intent: Get the tenant data security and governance container
+    question: What data security and governance settings does my tenant have?
+  - id: security.UpdateDataSecurityAndGovernance
+    intent: Update the tenant data security and governance container
+    question: How do I change the tenant data security and governance container?
+  - id: security.DeleteDataSecurityAndGovernance
+    intent: Delete the tenant data security and governance container
+    question: Can I delete the tenant data security and governance container?
+  - id: security.dataSecurityAndGovernance.processContentAsync
+    intent: Process content for data security and governance
+    question: Can I process content through the data security and governance container?
+  - id: security.dataSecurityAndGovernance.GetProtectionScopes
+    intent: List data protection scopes
+    question: What protection scopes exist across the tenant?
+  - id: security.dataSecurityAndGovernance.UpdateProtectionScopes
+    intent: Update the tenant data protection scopes
+    question: How do I change the tenant data protection scopes?
+  - id: security.dataSecurityAndGovernance.DeleteProtectionScopes
+    intent: Delete the tenant data protection scopes
+    question: Can I delete the tenant data protection scopes?
+  - id: security.dataSecurityAndGovernance.protectionScopes.compute
+    intent: Compute tenant-wide data protection scopes
+    question: Can I compute the tenant-wide data protection scopes?
+  phrasing_ops: 26
   slug: microsoft-graph-security-tenantdatasecurityandgovernance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.threatIntelligence API from Microsoft Graph, for security.threatintelligence.
   name: Microsoft Graph Security.threat Intelligence API
+  phrasing_intents:
+  - id: security.GetThreatIntelligence
+    intent: Get the threat intelligence profile
+    question: What threat intelligence profile does Microsoft Threat Intelligence hold for my tenant?
+  - id: security.UpdateThreatIntelligence
+    intent: Update the threat intelligence profile
+    question: Can I change the threat intelligence object's article indicators or hosts?
+  - id: security.DeleteThreatIntelligence
+    intent: Delete the threat intelligence profile
+    question: How do I remove the threat intelligence object from my tenant?
+  - id: security.threatIntelligence.ListArticleIndicators
+    intent: List threat intelligence article indicators
+    question: Which indicators of threat or compromise are in the threat intelligence articles?
+  - id: security.threatIntelligence.CreateArticleIndicators
+    intent: Create a threat intelligence article indicator
+    question: How do I add a new indicator of compromise to threat intelligence?
+  - id: security.threatIntelligence.GetArticleIndicators
+    intent: Get a threat intelligence article indicator
+    question: What details are stored for one threat intelligence article indicator?
+  - id: security.threatIntelligence.UpdateArticleIndicators
+    intent: Update a threat intelligence article indicator
+    question: Can I change the details of an existing article indicator?
+  - id: security.threatIntelligence.DeleteArticleIndicators
+    intent: Delete a threat intelligence article indicator
+    question: How do I remove an indicator from threat intelligence?
+  phrasing_ops: 179
   slug: microsoft-graph-security-threatintelligence-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.triggersRoot API from Microsoft Graph, for security.triggersroot.
   name: Microsoft Graph Security.triggers Root API
+  phrasing_intents:
+  - id: security.GetTriggers
+    intent: List retention triggers
+    question: What retention triggers are defined for my security labels?
+  - id: security.UpdateTriggers
+    intent: Update the security triggers collection
+    question: Can I change the retention events on the security triggers collection?
+  - id: security.DeleteTriggers
+    intent: Delete the security triggers collection
+    question: How do I remove all retention triggers at once?
+  - id: security.triggers.ListRetentionEvents
+    intent: List retention events
+    question: Which retention events have been created for my labels?
+  - id: security.triggers.CreateRetentionEvents
+    intent: Create a retention event
+    question: How do I create a retention event for a label?
+  - id: security.triggers.GetRetentionEvents
+    intent: Get a retention event
+    question: What queries and status does a specific retention event have?
+  - id: security.triggers.UpdateRetentionEvents
+    intent: Update a retention event
+    question: Can I change the trigger time of an existing retention event?
+  - id: security.triggers.DeleteRetentionEvents
+    intent: Delete a retention event
+    question: How do I delete a single retention event?
+  phrasing_ops: 10
   slug: microsoft-graph-security-triggersroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The security.triggerTypesRoot API from Microsoft Graph, for security.triggertypesroot.
   name: Microsoft Graph Security.trigger Types Root API
+  phrasing_intents:
+  - id: security.GetTriggerTypes
+    intent: List alert trigger types
+    question: What kinds of retention triggers exist for alerts?
+  - id: security.UpdateTriggerTypes
+    intent: Update retention event types on a trigger type
+    question: How do I change the retention event types on a trigger type?
+  - id: security.DeleteTriggerTypes
+    intent: Delete the retention event type collection
+    question: How do I clear all retention event types from a trigger type?
+  - id: security.triggerTypes.ListRetentionEventTypes
+    intent: List retention event types
+    question: Which retention event types are available for retention triggers?
+  - id: security.triggerTypes.CreateRetentionEventTypes
+    intent: Create a retention event type
+    question: How do I add a new retention event type to a trigger type?
+  - id: security.triggerTypes.GetRetentionEventTypes
+    intent: Get a retention event type
+    question: What are the properties of one retention event type?
+  - id: security.triggerTypes.UpdateRetentionEventTypes
+    intent: Update a retention event type
+    question: How do I rename an existing retention event type?
+  - id: security.triggerTypes.DeleteRetentionEventTypes
+    intent: Delete a retention event type
+    question: Can I remove a retention event type I already created?
+  phrasing_ops: 9
   slug: microsoft-graph-security-triggertypesroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.appManagementPolicy API from Microsoft Graph, for serviceprincipals.appmanagementpolicy.
   name: Microsoft Graph Service Principals.app Management Policy API
+  phrasing_intents:
+  - id: servicePrincipals.ListAppManagementPolicies
+    intent: List app management policies on a service principal
+    question: Which app management policies are applied to a service principal?
+  - id: servicePrincipals.GetAppManagementPolicies
+    intent: Get an app management policy on a service principal
+    question: How do I read one app management policy applied to a service principal?
+  - id: servicePrincipals.appManagementPolicies.GetCount-5cee
+    intent: Count app management policies on a service principal
+    question: How many app management policies apply to a service principal?
+  phrasing_ops: 3
   slug: microsoft-graph-serviceprincipals-appmanagementpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.appRoleAssignment API from Microsoft Graph, for serviceprincipals.approleassignment.
   name: Microsoft Graph Service Principals.app Role Assignment API
+  phrasing_intents:
+  - id: servicePrincipals.ListAppRoleAssignedTo
+    intent: List app role assignments to a service principal
+    question: Which users and groups have been granted app roles on a service principal?
+  - id: servicePrincipals.CreateAppRoleAssignedTo
+    intent: Grant an app role to a user or group on a service principal
+    question: How do I give a user or group an app role on a service principal?
+  - id: servicePrincipals.GetAppRoleAssignedTo
+    intent: Get an app role assignment to a service principal
+    question: What app role was granted to a user on a service principal?
+  - id: servicePrincipals.UpdateAppRoleAssignedTo
+    intent: Update an app role assignment to a service principal
+    question: Can I change the app role on an existing grant to a service principal?
+  - id: servicePrincipals.DeleteAppRoleAssignedTo
+    intent: Revoke an app role granted on a resource service principal
+    question: Can I revoke an app role that a user, group or client service principal was granted on a resource?
+  - id: servicePrincipals.appRoleAssignedTo.GetCount-705c
+    intent: Count app role assignments to a service principal
+    question: How many app role assignments exist on a service principal?
+  - id: servicePrincipals.ListAppRoleAssignments
+    intent: List app roles assigned to a service principal itself
+    question: Which app roles has a service principal itself been granted on other resources?
+  - id: servicePrincipals.CreateAppRoleAssignments
+    intent: Grant an app role to a service principal as a client
+    question: How do I give an application permission to a client service principal through an app role assignment?
+  phrasing_ops: 12
   slug: microsoft-graph-serviceprincipals-approleassignment-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.claimsMappingPolicy API from Microsoft Graph, for serviceprincipals.claimsmappingpolicy.
   name: Microsoft Graph Service Principals.claims Mapping Policy API
+  phrasing_intents:
+  - id: servicePrincipals.ListClaimsMappingPolicies
+    intent: List claims mapping policies assigned to a service principal
+    question: Which claims mapping policies are assigned to a service principal?
+  - id: servicePrincipals.claimsMappingPolicies.DeleteRefClaimsMappingPolicy
+    intent: Remove a claims mapping policy from a service principal
+    question: How do I detach a claims mapping policy from a service principal?
+  - id: servicePrincipals.claimsMappingPolicies.GetCount-832a
+    intent: Count a service principal's claims mapping policies
+    question: How many claims mapping policies are assigned to a service principal?
+  - id: servicePrincipals.ListRefClaimsMappingPolicies
+    intent: List policy references on a service principal
+    question: What policy references does a service principal have?
+  - id: servicePrincipals.CreateRefClaimsMappingPolicies
+    intent: Assign a claims mapping policy to a service principal
+    question: How do I assign a claims mapping policy to a service principal?
+  - id: servicePrincipals.DeleteRefClaimsMappingPolicies
+    intent: Remove a claims mapping policy via reference URI
+    question: How do I unlink a claims mapping policy from a service principal by passing its reference URI?
+  phrasing_ops: 6
   slug: microsoft-graph-serviceprincipals-claimsmappingpolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.delegatedPermissionClassification API from Microsoft Graph, for serviceprincipals.delegatedpermissionclassification.
   name: Microsoft Graph Service Principals.delegated Permission Classification API
+  phrasing_intents:
+  - id: servicePrincipals.ListDelegatedPermissionClassifications
+    intent: List delegated permission classifications for an app
+    question: Which delegated permissions on an app are classified as high risk?
+  - id: servicePrincipals.CreateDelegatedPermissionClassifications
+    intent: Classify a delegated permission on an app
+    question: How do I mark a delegated permission on an app as high risk?
+  - id: servicePrincipals.GetDelegatedPermissionClassifications
+    intent: Get a delegated permission classification
+    question: Which classification was set on a delegated permission of an app?
+  - id: servicePrincipals.UpdateDelegatedPermissionClassifications
+    intent: Change a delegated permission classification
+    question: Can I change an existing permission classification to a different level?
+  - id: servicePrincipals.DeleteDelegatedPermissionClassifications
+    intent: Remove a delegated permission classification
+    question: Can I undo the classification I set on a delegated permission?
+  - id: servicePrincipals.delegatedPermissionClassifications.GetCount-31f9
+    intent: Count delegated permission classifications for an app
+    question: How many delegated permission classifications does an app have?
+  phrasing_ops: 6
   slug: microsoft-graph-serviceprincipals-delegatedpermissionclassification-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -2183,156 +10510,809 @@ apis:
   baseurl_source: declared
   description: The servicePrincipals.endpoint API from Microsoft Graph, for serviceprincipals.endpoint.
   name: Microsoft Graph Service Principals.endpoint API
+  phrasing_intents:
+  - id: servicePrincipals.ListEndpoints
+    intent: List endpoints of a service principal
+    question: Which endpoints are registered on a service principal?
+  - id: servicePrincipals.CreateEndpoints
+    intent: Register an endpoint on a service principal
+    question: How do I register a new endpoint on a service principal?
+  - id: servicePrincipals.GetEndpoints
+    intent: Get one endpoint of a service principal
+    question: What URI and type does a specific endpoint on a service principal have?
+  - id: servicePrincipals.UpdateEndpoints
+    intent: Update an endpoint of a service principal
+    question: How do I change the URI of an endpoint on a service principal?
+  - id: servicePrincipals.DeleteEndpoints
+    intent: Remove an endpoint from a service principal
+    question: How do I remove an endpoint from a service principal?
+  - id: servicePrincipals.endpoints.GetCount-c0e0
+    intent: Count endpoints of a service principal
+    question: How many endpoints does a service principal have?
+  phrasing_ops: 6
   slug: microsoft-graph-serviceprincipals-endpoint-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.federatedIdentityCredential API from Microsoft Graph, for serviceprincipals.federatedidentitycredential.
   name: Microsoft Graph Service Principals.federated Identity Credential API
+  phrasing_intents:
+  - id: servicePrincipals.ListFederatedIdentityCredentials
+    intent: List a service principal's federated identity credentials
+    question: Which external identity providers are federated to a managed identity service principal?
+  - id: servicePrincipals.CreateFederatedIdentityCredentials
+    intent: Add a federated identity credential to a service principal
+    question: How do I let an external identity provider exchange tokens for a managed identity?
+  - id: servicePrincipals.GetFederatedIdentityCredentials
+    intent: Get a federated identity credential
+    question: What issuer and subject does one federated identity credential have?
+  - id: servicePrincipals.UpdateFederatedIdentityCredentials
+    intent: Update a federated identity credential
+    question: Can I change the issuer on an existing federated identity credential?
+  - id: servicePrincipals.DeleteFederatedIdentityCredentials
+    intent: Remove a federated identity credential
+    question: How do I stop an external identity provider from federating to a managed identity?
+  - id: servicePrincipals.federatedIdentityCredentials.GetByName
+    intent: Get a federated credential by name
+    question: How do I look up a service principal's federated identity credential by its name?
+  - id: servicePrincipals.federatedIdentityCredentials.UpdateByName
+    intent: Update a federated identity credential
+    question: How do I change the subject or audiences of a federated identity credential?
+  - id: servicePrincipals.federatedIdentityCredentials.DeleteByName
+    intent: Delete a federated credential by name
+    question: How do I delete a federated identity credential from a service principal using its name?
+  phrasing_ops: 9
   slug: microsoft-graph-serviceprincipals-federatedidentitycredential-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.homeRealmDiscoveryPolicy API from Microsoft Graph, for serviceprincipals.homerealmdiscoverypolicy.
   name: Microsoft Graph Service Principals.home Realm Discovery Policy API
+  phrasing_intents:
+  - id: servicePrincipals.ListHomeRealmDiscoveryPolicies
+    intent: List a service principal's home realm discovery policies
+    question: Which home realm discovery policies are assigned to a service principal?
+  - id: servicePrincipals.homeRealmDiscoveryPolicies.DeleteRefHomeRealmDiscoveryPolicy
+    intent: Unassign a policy from a service principal by ID
+    question: How do I remove a home realm discovery policy from a service principal using its policy ID?
+  - id: servicePrincipals.homeRealmDiscoveryPolicies.GetCount-d161
+    intent: Count a service principal's home realm discovery policies
+    question: How many home realm discovery policies are assigned to a service principal?
+  - id: servicePrincipals.ListRefHomeRealmDiscoveryPolicies
+    intent: List policy references on a service principal
+    question: What policy references does a service principal have for home realm discovery?
+  - id: servicePrincipals.CreateRefHomeRealmDiscoveryPolicies
+    intent: Assign a home realm discovery policy to a service principal
+    question: How do I assign a home realm discovery policy to a service principal?
+  - id: servicePrincipals.DeleteRefHomeRealmDiscoveryPolicies
+    intent: Unassign a policy from a service principal by URI
+    question: How do I remove a home realm discovery policy through its @id reference URI?
+  phrasing_ops: 6
   slug: microsoft-graph-serviceprincipals-homerealmdiscoverypolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.oAuth2PermissionGrant API from Microsoft Graph, for serviceprincipals.oauth2permissiongrant.
   name: Microsoft Graph Service Principals.o Auth2 Permission Grant API
+  phrasing_intents:
+  - id: servicePrincipals.ListOauth2PermissionGrants
+    intent: List OAuth2 permission grants on a service principal
+    question: Which apps has a service principal been granted delegated permissions to?
+  - id: servicePrincipals.GetOauth2PermissionGrants
+    intent: Get one OAuth2 permission grant
+    question: What does a single OAuth2 permission grant on a service principal contain?
+  - id: servicePrincipals.oauth2PermissionGrants.GetCount-f9dc
+    intent: Count OAuth2 permission grants on a service principal
+    question: How many OAuth2 permission grants does a service principal have?
+  phrasing_ops: 3
   slug: microsoft-graph-serviceprincipals-oauth2permissiongrant-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.remoteDesktopSecurityConfiguration API from Microsoft Graph, for serviceprincipals.remotedesktopsecurityconfiguration.
   name: Microsoft Graph Service Principals.remote Desktop Security Configuration API
+  phrasing_intents:
+  - id: servicePrincipals.GetRemoteDesktopSecurityConfiguration
+    intent: Get a service principal's RDS security configuration
+    question: Is the Microsoft Entra ID Remote Desktop Services protocol enabled for a service principal?
+  - id: servicePrincipals.UpdateRemoteDesktopSecurityConfiguration
+    intent: Enable or disable RDS authentication for a service principal
+    question: Can I enable Microsoft Entra ID Remote Desktop Services authentication for a service principal?
+  - id: servicePrincipals.DeleteRemoteDesktopSecurityConfiguration
+    intent: Disable RDS authentication for a service principal
+    question: How do I turn off Microsoft Entra ID Remote Desktop Services authentication for a service principal?
+  - id: servicePrincipals.remoteDesktopSecurityConfiguration.ListApprovedClientApps
+    intent: List approved client apps for RDS
+    question: Which client apps are approved for Microsoft Entra ID Remote Desktop Services?
+  - id: servicePrincipals.remoteDesktopSecurityConfiguration.CreateApprovedClientApps
+    intent: Add an approved client app for RDS
+    question: How do I allow a new client app to authenticate using RDS?
+  - id: servicePrincipals.remoteDesktopSecurityConfiguration.GetApprovedClientApps
+    intent: Get an approved client app for RDS
+    question: What are the settings of one approved client app for RDS?
+  - id: servicePrincipals.remoteDesktopSecurityConfiguration.UpdateApprovedClientApps
+    intent: Rename an approved client app for RDS
+    question: Can I rename an approved client app for Microsoft Entra ID Remote Desktop Services?
+  - id: servicePrincipals.remoteDesktopSecurityConfiguration.DeleteApprovedClientApps
+    intent: Remove an approved client app for RDS
+    question: How do I stop a client app from authenticating using RDS?
+  phrasing_ops: 15
   slug: microsoft-graph-serviceprincipals-remotedesktopsecurityconfiguration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.servicePrincipal.Actions API from Microsoft Graph, for serviceprincipals.serviceprincipal.actions.
   name: Microsoft Graph Service Principals.service Principal.Actions API
+  phrasing_intents:
+  - id: servicePrincipals.servicePrincipal.addKey
+    intent: Add a key credential to a service principal
+    question: How do I rotate a service principal's expiring key?
+  - id: servicePrincipals.servicePrincipal.addPassword
+    intent: Add a password to a service principal
+    question: How do I add a strong password to a service principal?
+  - id: servicePrincipals.servicePrincipal.addTokenSigningCertificate
+    intent: Add a token signing certificate to a service principal
+    question: How do I add a self-signed certificate for token signing to a service principal?
+  - id: servicePrincipals.servicePrincipal.checkMemberGroups
+    intent: Check group membership for a service principal
+    question: Is a service principal a member of certain groups?
+  - id: servicePrincipals.servicePrincipal.checkMemberObjects
+    intent: Check membership in objects for a service principal
+    question: Is a service principal a member of specific objects?
+  - id: servicePrincipals.servicePrincipal.getMemberGroups
+    intent: List groups a service principal belongs to
+    question: Which groups is a service principal a member of?
+  - id: servicePrincipals.servicePrincipal.getMemberObjects
+    intent: List groups, units and roles a service principal belongs to
+    question: Which administrative units and directory roles is a service principal a member of?
+  - id: servicePrincipals.servicePrincipal.removeKey
+    intent: Remove a key credential from a service principal
+    question: How do I remove an expired key from a service principal?
+  phrasing_ops: 13
   slug: microsoft-graph-serviceprincipals-serviceprincipal-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.servicePrincipal API from Microsoft Graph, for serviceprincipals.serviceprincipal.
   name: Microsoft Graph Service Principals.service Principal API
+  phrasing_intents:
+  - id: servicePrincipals.servicePrincipal.ListServicePrincipal
+    intent: List service principals
+    question: Which app registrations and service principals exist in my tenant?
+  - id: servicePrincipals.servicePrincipal.CreateServicePrincipal
+    intent: Create a service principal
+    question: How do I register an application as a service principal?
+  - id: servicePrincipals.servicePrincipal.GetServicePrincipal
+    intent: Get a service principal
+    question: What are the properties of a service principal?
+  - id: servicePrincipals.servicePrincipal.UpdateServicePrincipal
+    intent: Update a service principal
+    question: How do I rename a service principal?
+  - id: servicePrincipals.servicePrincipal.DeleteServicePrincipal
+    intent: Delete a service principal
+    question: How do I remove a service principal?
+  - id: servicePrincipals.servicePrincipal.GetServicePrincipalByAppId
+    intent: Get a service principal by app ID
+    question: Can I find a service principal using its app ID?
+  - id: servicePrincipals.servicePrincipal.UpdateServicePrincipalByAppId
+    intent: Create or update a service principal by app ID
+    question: How do I create a service principal for an app I registered?
+  - id: servicePrincipals.servicePrincipal.DeleteServicePrincipalByAppId
+    intent: Delete a service principal by app ID
+    question: How do I delete a service principal using its app ID?
+  phrasing_ops: 9
   slug: microsoft-graph-serviceprincipals-serviceprincipal-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.servicePrincipal.Functions API from Microsoft Graph, for serviceprincipals.serviceprincipal.functions.
   name: Microsoft Graph Service Principals.service Principal.Functions API
+  phrasing_intents:
+  - id: servicePrincipals.delta
+    intent: Track changes to service principals
+    question: How do I get only the service principals that were created, updated or deleted since my last sync?
+  phrasing_ops: 1
   slug: microsoft-graph-serviceprincipals-serviceprincipal-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.synchronization API from Microsoft Graph, for serviceprincipals.synchronization.
   name: Microsoft Graph Service Principals.synchronization API
+  phrasing_intents:
+  - id: servicePrincipals.GetSynchronization
+    intent: Get a service principal's synchronization settings
+    question: How do I see the synchronization configuration for an application's service principal?
+  - id: servicePrincipals.SetSynchronization
+    intent: Configure synchronization for a service principal
+    question: How do I set up provisioning for an app service principal?
+  - id: servicePrincipals.DeleteSynchronization
+    intent: Remove a service principal's synchronization settings
+    question: How do I remove the synchronization configuration from an application's service principal?
+  - id: servicePrincipals.synchronization.ListJobs
+    intent: List synchronization jobs for a service principal
+    question: Which synchronization jobs exist for an application's service principal?
+  - id: servicePrincipals.synchronization.CreateJobs
+    intent: Create a synchronization job for a service principal
+    question: How do I create a new synchronization job for an application?
+  - id: servicePrincipals.synchronization.GetJobs
+    intent: Get a synchronization job for a service principal
+    question: How do I view one synchronization job of an application?
+  - id: servicePrincipals.synchronization.UpdateJobs
+    intent: Update a synchronization job for a service principal
+    question: How do I change the schedule of an existing synchronization job?
+  - id: servicePrincipals.synchronization.DeleteJobs
+    intent: Stop and delete a synchronization job
+    question: How do I permanently stop a synchronization job and delete its state?
+  phrasing_ops: 56
   slug: microsoft-graph-serviceprincipals-synchronization-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.tokenIssuancePolicy API from Microsoft Graph, for serviceprincipals.tokenissuancepolicy.
   name: Microsoft Graph Service Principals.token Issuance Policy API
+  phrasing_intents:
+  - id: servicePrincipals.ListTokenIssuancePolicies
+    intent: List token issuance policies on a service principal
+    question: Which token issuance policies are assigned to a service principal?
+  - id: servicePrincipals.tokenIssuancePolicies.DeleteRefTokenIssuancePolicy
+    intent: Remove a token issuance policy from a service principal
+    question: How do I detach a token issuance policy from a service principal?
+  - id: servicePrincipals.tokenIssuancePolicies.GetCount-578b
+    intent: Count token issuance policies on a service principal
+    question: How many token issuance policies does a service principal have?
+  - id: servicePrincipals.ListRefTokenIssuancePolicies
+    intent: List token issuance policy references on a service principal
+    question: Which token issuance policy references point to a service principal?
+  - id: servicePrincipals.CreateRefTokenIssuancePolicies
+    intent: Assign a token issuance policy to a service principal
+    question: How do I attach a token issuance policy to a service principal?
+  - id: servicePrincipals.DeleteRefTokenIssuancePolicies
+    intent: Remove a token issuance policy reference by its URI
+    question: How do I unlink a token issuance policy from a service principal using the policy's reference URI?
+  phrasing_ops: 6
   slug: microsoft-graph-serviceprincipals-tokenissuancepolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The servicePrincipals.tokenLifetimePolicy API from Microsoft Graph, for serviceprincipals.tokenlifetimepolicy.
   name: Microsoft Graph Service Principals.token Lifetime Policy API
+  phrasing_intents:
+  - id: servicePrincipals.ListTokenLifetimePolicies
+    intent: List token lifetime policies assigned to a service principal
+    question: Which token lifetime policy is assigned to a service principal?
+  - id: servicePrincipals.tokenLifetimePolicies.DeleteRefTokenLifetimePolicy
+    intent: Unassign a token lifetime policy from a service principal
+    question: How do I stop a service principal from using a token lifetime policy?
+  - id: servicePrincipals.tokenLifetimePolicies.GetCount-4121
+    intent: Count a service principal's token lifetime policies
+    question: How many token lifetime policies are assigned to a service principal?
+  - id: servicePrincipals.ListRefTokenLifetimePolicies
+    intent: List policy references on a service principal
+    question: What are the policy references for token lifetime on a service principal?
+  - id: servicePrincipals.CreateRefTokenLifetimePolicies
+    intent: Assign a token lifetime policy to a service principal
+    question: How do I assign a token lifetime policy to a service principal?
+  - id: servicePrincipals.DeleteRefTokenLifetimePolicies
+    intent: Remove a policy reference from a service principal
+    question: How do I detach a policy reference from a service principal?
+  phrasing_ops: 6
   slug: microsoft-graph-serviceprincipals-tokenlifetimepolicy-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The shares.driveItem API from Microsoft Graph, for shares.driveitem.
   name: Microsoft Graph Shares.drive Item API
+  phrasing_intents:
+  - id: shares.GetDriveItem
+    intent: Get the DriveItem behind a sharing link
+    question: How do I get the file behind a shared OneDrive link?
+  - id: shares.GetDriveItemContent
+    intent: Download the content of a shared DriveItem
+    question: How do I download the file behind a sharing link?
+  - id: shares.UpdateDriveItemContent
+    intent: Replace the content of a shared DriveItem
+    question: How do I overwrite the file behind a sharing link?
+  - id: shares.DeleteDriveItemContent
+    intent: Delete the content of a shared DriveItem
+    question: How do I delete the file behind a sharing link?
+  - id: shares.ListItems
+    intent: List the items in a sharing root
+    question: What files are in the sharing root of a link?
+  - id: shares.GetItems
+    intent: Get one item in a sharing root
+    question: How do I fetch a single file from a sharing root?
+  - id: shares.GetItemsContent
+    intent: Download one item from a sharing root
+    question: How do I download a specific file from a sharing root?
+  - id: shares.UpdateItemsContent
+    intent: Replace one item in a sharing root
+    question: How do I overwrite a file in a sharing root?
+  phrasing_ops: 14
   slug: microsoft-graph-shares-driveitem-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Shares.list API from Microsoft Graph, for shares.list.
   name: Microsoft Graph Shares.list API
+  phrasing_intents:
+  - id: shares.GetList
+    intent: Get the SharePoint list behind a shared link
+    question: How do I read the SharePoint list that a shared link points to?
+  - id: shares.UpdateList
+    intent: Rename or update a shared list
+    question: How do I rename the SharePoint list behind a shared link?
+  - id: shares.DeleteList
+    intent: Delete the list behind a shared link
+    question: How do I delete the SharePoint list that a shared link points to?
+  - id: shares.list.ListColumns
+    intent: List columns of a shared list
+    question: What columns does the SharePoint list behind a shared link have?
+  - id: shares.list.CreateColumns
+    intent: Add a column to a shared list
+    question: How do I add a new column to a SharePoint list shared with me?
+  - id: shares.list.GetColumns
+    intent: Get one column of a shared list
+    question: How do I read a single column definition from a shared list?
+  - id: shares.list.UpdateColumns
+    intent: Update a column on a shared list
+    question: How do I change the default value of a column on a shared list?
+  - id: shares.list.DeleteColumns
+    intent: Delete a column from a shared list
+    question: How do I delete a column from a SharePoint list shared with me?
+  phrasing_ops: 133
   slug: microsoft-graph-shares-list-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The shares.listItem API from Microsoft Graph, for shares.listitem.
   name: Microsoft Graph Shares.list Item API
+  phrasing_intents:
+  - id: shares.GetListItem
+    intent: Get the list item behind a shared link
+    question: How do I get the SharePoint list item that a shared link points to?
+  phrasing_ops: 1
   slug: microsoft-graph-shares-listitem-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Shares.permission API from Microsoft Graph, for shares.permission.
   name: Microsoft Graph Shares.permission API
+  phrasing_intents:
+  - id: shares.GetPermission
+    intent: Get the permission of a sharing link
+    question: How do I see who has access to a sharing link?
+  - id: shares.UpdatePermission
+    intent: Change a sharing link's roles or expiry
+    question: How do I change who can edit a shared link?
+  - id: shares.DeletePermission
+    intent: Revoke a sharing link
+    question: How do I delete a sharing link so people can no longer access the item?
+  - id: shares.sharedDriveItem.permission.grant
+    intent: Grant access to a sharing link
+    question: How do I give someone access to a shared link?
+  - id: shares.sharedDriveItem.permission.revokeGrants
+    intent: Revoke access granted by a sharing link
+    question: How do I stop people who received a sharing link from accessing it?
+  phrasing_ops: 5
   slug: microsoft-graph-shares-permission-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The shares.sharedDriveItem API from Microsoft Graph, for shares.shareddriveitem.
   name: Microsoft Graph Shares.shared Drive Item API
+  phrasing_intents:
+  - id: shares.sharedDriveItem.ListSharedDriveItem
+    intent: List items shared by link
+    question: What files are shared with me through a sharing link?
+  - id: shares.sharedDriveItem.CreateSharedDriveItem
+    intent: Share a file or folder by link
+    question: How do I share a file with someone by a link?
+  - id: shares.sharedDriveItem.GetSharedDriveItem
+    intent: Open a shared item by link
+    question: How do I open a file I was shared by link?
+  - id: shares.sharedDriveItem.UpdateSharedDriveItem
+    intent: Update a shared drive item
+    question: Can I change the owner of a shared folder through its sharing link?
+  - id: shares.sharedDriveItem.DeleteSharedDriveItem
+    intent: Remove a shared item by link
+    question: How do I stop sharing a file by its link?
+  - id: shares.GetCount-778c
+    intent: Count items shared by link
+    question: How many items are shared by link?
+  phrasing_ops: 6
   slug: microsoft-graph-shares-shareddriveitem-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Shares.site API from Microsoft Graph, for shares.site.
   name: Microsoft Graph Shares.site API
+  phrasing_intents:
+  - id: shares.GetSite
+    intent: Get the site behind a shared item
+    question: How do I find the SharePoint site a shared file or folder belongs to?
+  phrasing_ops: 1
   slug: microsoft-graph-shares-site-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Shares.user API from Microsoft Graph, for shares.user.
   name: Microsoft Graph Shares.user API
+  phrasing_intents:
+  - id: shares.GetCreatedByUser
+    intent: Get who created a shared item
+    question: Who created a file or folder that was shared with me?
+  - id: shares.createdByUser.GetMailboxSettings
+    intent: Get the mailbox settings of a shared item's creator
+    question: What mailbox settings does the owner of a shared item have?
+  - id: shares.createdByUser.UpdateMailboxSettings
+    intent: Update the mailbox settings of a shared item's creator
+    question: Can I change the time zone or language of the owner of a shared item?
+  - id: shares.createdByUser.ListServiceProvisioningErrors
+    intent: List provisioning errors for a shared item's creator
+    question: Did provisioning fail for the owner of a shared item?
+  - id: shares.createdByUser.ServiceProvisioningErrors.GetCount-abf4
+    intent: Count provisioning errors for a shared item's creator
+    question: How many provisioning errors exist for the owner of a shared item?
+  - id: shares.GetLastModifiedByUser
+    intent: Get who last modified a shared item
+    question: Who made the most recent change to a shared item?
+  - id: shares.lastModifiedByUser.GetMailboxSettings
+    intent: Get the mailbox settings of a shared item's last modifier
+    question: What mailbox settings does the last editor of a shared item have?
+  - id: shares.lastModifiedByUser.UpdateMailboxSettings
+    intent: Update the mailbox settings of a shared item's last modifier
+    question: Can I change the time zone or language of the last editor of a shared item?
+  phrasing_ops: 10
   slug: microsoft-graph-shares-user-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.baseItem API from Microsoft Graph, for sites.baseitem.
   name: Microsoft Graph Sites.base Item API
+  phrasing_intents:
+  - id: sites.ListItems
+    intent: List items in a SharePoint site
+    question: What files and folders are in a SharePoint site?
+  - id: sites.GetItems
+    intent: Get a file or folder in a site
+    question: How do I read one file or folder from a SharePoint site?
+  - id: sites.items.GetCount-1b67
+    intent: Count items in a SharePoint site
+    question: How many files and folders are in a SharePoint site?
+  - id: sites.getByPath.ListItems
+    intent: List items at a path in a site
+    question: How do I list the items inside a folder by its path?
+  phrasing_ops: 4
   slug: microsoft-graph-sites-baseitem-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.baseSitePage API from Microsoft Graph, for sites.basesitepage.
   name: Microsoft Graph Sites.base Site Page API
+  phrasing_intents:
+  - id: sites.getByPath.ListPages
+    intent: List pages in a site by path
+    question: How do I list the pages in a sub-site when I know its path?
+  - id: sites.getByPath.CreatePages
+    intent: Create a page in a site by path
+    question: How do I create a new page in a sub-site when I know its path?
+  - id: sites.ListPages
+    intent: List all pages in a site
+    question: What pages exist in a SharePoint site?
+  - id: sites.CreatePages
+    intent: Create a page in a site's pages list
+    question: How do I create a new page in the main pages list of a site?
+  - id: sites.GetPages
+    intent: Get a page in a site
+    question: How do I read the metadata of one page in a site?
+  - id: sites.UpdatePages
+    intent: Update a page in a site
+    question: How do I rename or change the layout of an existing page in a site?
+  - id: sites.DeletePages
+    intent: Delete a page from a site
+    question: How do I delete a page from a SharePoint site?
+  - id: sites.pages.GetCreatedByUser
+    intent: Get who created a page
+    question: Who created a particular page in a site?
+  phrasing_ops: 70
   slug: microsoft-graph-sites-basesitepage-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.columnDefinition API from Microsoft Graph, for sites.columndefinition.
   name: Microsoft Graph Sites.column Definition API
+  phrasing_intents:
+  - id: sites.ListColumns
+    intent: List the columns of a SharePoint site
+    question: What columns are defined on my SharePoint site?
+  - id: sites.CreateColumns
+    intent: Create a column on a SharePoint site
+    question: How do I add a new column to a SharePoint site?
+  - id: sites.GetColumns
+    intent: Get a column definition on a site
+    question: What type and settings does one column on my site have?
+  - id: sites.UpdateColumns
+    intent: Update a column definition on a site
+    question: How do I change the display name of a column on my site?
+  - id: sites.DeleteColumns
+    intent: Delete a column from a SharePoint site
+    question: How do I remove a column from a SharePoint site?
+  - id: sites.columns.GetSourceColumn
+    intent: Get the source column of a site column
+    question: Which column does a site column inherit its type from?
+  - id: sites.columns.GetCount-a8bb
+    intent: Count the columns of a SharePoint site
+    question: How many columns does my SharePoint site have?
+  - id: sites.ListExternalColumns
+    intent: List external columns on a SharePoint site
+    question: What external columns are defined on my site?
+  phrasing_ops: 13
   slug: microsoft-graph-sites-columndefinition-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.contentType API from Microsoft Graph, for sites.contenttype.
   name: Microsoft Graph Sites.content Type API
+  phrasing_intents:
+  - id: sites.ListContentTypes
+    intent: List content types in a site
+    question: What content types exist in my SharePoint site?
+  - id: sites.CreateContentTypes
+    intent: Create a content type in a site
+    question: How do I define a new content type for documents in a site?
+  - id: sites.GetContentTypes
+    intent: Get a content type in a site
+    question: What columns and settings does a specific content type have?
+  - id: sites.UpdateContentTypes
+    intent: Update a content type in a site
+    question: How do I rename an existing content type in a site?
+  - id: sites.DeleteContentTypes
+    intent: Delete a content type from a site
+    question: How do I remove a content type from a site?
+  - id: sites.contentTypes.GetBase
+    intent: Get the parent of a content type
+    question: Which content type does this one inherit from?
+  - id: sites.contentTypes.ListBaseTypes
+    intent: List the ancestor content types of a content type
+    question: What base types make up a content type's inheritance chain?
+  - id: sites.contentTypes.GetBaseTypes
+    intent: Get one ancestor content type of a content type
+    question: Can I fetch a single ancestor content type by id?
+  phrasing_ops: 36
   slug: microsoft-graph-sites-contenttype-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Sites.drive API from Microsoft Graph, for sites.drive.
   name: Microsoft Graph Sites.drive API
+  phrasing_intents:
+  - id: sites.GetDrive
+    intent: Get the default drive of a site
+    question: What is the default document library drive of a SharePoint site?
+  - id: sites.ListDrives
+    intent: List the drives of a site
+    question: Which document libraries exist under a SharePoint site?
+  - id: sites.GetDrives
+    intent: Get one drive of a site
+    question: Can I fetch a specific document library by its ID under a site?
+  - id: sites.drives.GetCount-5071
+    intent: Count the drives of a site
+    question: How many document libraries does a site have?
+  - id: sites.getByPath.GetDrive
+    intent: Get the default drive of a site by path
+    question: Can I get a site's default drive using a path like /Shared Documents?
+  - id: sites.getByPath.ListDrives
+    intent: List drives of a site by path
+    question: Which document libraries are under a folder path on a site?
+  phrasing_ops: 6
   slug: microsoft-graph-sites-drive-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.itemAnalytics API from Microsoft Graph, for sites.itemanalytics.
   name: Microsoft Graph Sites.item Analytics API
+  phrasing_intents:
+  - id: sites.GetAnalytics
+    intent: Get site activity analytics
+    question: What has been viewed on my SharePoint site recently?
+  - id: sites.UpdateAnalytics
+    intent: Update a site's analytics
+    question: Can I update the analytics settings of a site?
+  - id: sites.DeleteAnalytics
+    intent: Delete a site's analytics
+    question: Can I clear the analytics data stored for a site?
+  - id: sites.analytics.GetAllTime
+    intent: Get a site's all-time analytics
+    question: What are the all-time view statistics for a site?
+  - id: sites.analytics.ListItemActivityStats
+    intent: List item activity stats for a site
+    question: Which files on a site were most accessed last week?
+  - id: sites.analytics.CreateItemActivityStats
+    intent: Add item activity stats to a site
+    question: Can I create a new item activity stats record for a site?
+  - id: sites.analytics.GetItemActivityStats
+    intent: Get one item activity stats record
+    question: What activity stats were recorded for a specific item on a site?
+  - id: sites.analytics.UpdateItemActivityStats
+    intent: Update an item activity stats record
+    question: Can I edit an existing item activity stats record on a site?
+  phrasing_ops: 23
   slug: microsoft-graph-sites-itemanalytics-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Sites.list API from Microsoft Graph, for sites.list.
   name: Microsoft Graph Sites.list API
+  phrasing_intents:
+  - id: sites.ListLists
+    intent: List the lists in a site
+    question: What lists exist in a SharePoint site?
+  - id: sites.CreateLists
+    intent: Create a list in a site
+    question: How do I create a new list in a SharePoint site?
+  - id: sites.GetLists
+    intent: Get a list's metadata
+    question: How do I see the metadata of one list in a site?
+  - id: sites.UpdateLists
+    intent: Rename or update a list
+    question: How do I rename a list in a SharePoint site?
+  - id: sites.DeleteLists
+    intent: Delete a list from a site
+    question: How do I delete a list from a SharePoint site?
+  - id: sites.lists.ListColumns
+    intent: List a list's columns
+    question: What columns are defined in a SharePoint list?
+  - id: sites.lists.CreateColumns
+    intent: Add a column to a list
+    question: How do I add a new column to a SharePoint list?
+  - id: sites.lists.GetColumns
+    intent: Get a column definition
+    question: How do I see the definition of one column in a list?
+  phrasing_ops: 137
   slug: microsoft-graph-sites-list-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Sites.onenote API from Microsoft Graph, for sites.onenote.
   name: Microsoft Graph Sites.onenote API
+  phrasing_intents:
+  - id: sites.getByPath.GetOnenote
+    intent: Open a OneNote notebook from a SharePoint site
+    question: How do I open the OneNote notebook attached to a SharePoint site?
+  - id: sites.getByPath.UpdateOnenote
+    intent: Update the OneNote service for a site path
+    question: How do I update the OneNote navigation property for a site path?
+  - id: sites.getByPath.DeleteOnenote
+    intent: Delete the OneNote service for a site path
+    question: How do I remove the OneNote service from a site path?
+  - id: sites.GetOnenote
+    intent: Read the OneNote root of a site
+    question: How can I reach the OneNote entry point that belongs to a SharePoint site?
+  - id: sites.UpdateOnenote
+    intent: Update the OneNote service for a site
+    question: How do I update the OneNote navigation property for a site?
+  - id: sites.DeleteOnenote
+    intent: Delete the OneNote service for a site
+    question: How do I remove the OneNote service from a SharePoint site?
+  - id: sites.onenote.ListNotebooks
+    intent: List notebooks in a site's OneNote service
+    question: Which OneNote notebooks are available in a SharePoint site?
+  - id: sites.onenote.CreateNotebooks
+    intent: Create a notebook on a SharePoint site
+    question: How do I start a brand new notebook for a SharePoint site?
+  phrasing_ops: 156
   slug: microsoft-graph-sites-onenote-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Sites.permission API from Microsoft Graph, for sites.permission.
   name: Microsoft Graph Sites.permission API
+  phrasing_intents:
+  - id: sites.getByPath.ListPermissions
+    intent: List permissions on a site path
+    question: What permissions are granted on a sub-site path?
+  - id: sites.getByPath.CreatePermissions
+    intent: Grant a permission on a site path
+    question: How do I share a sub-site path with someone?
+  - id: sites.ListPermissions
+    intent: List a site's permissions
+    question: Who has access to a SharePoint site?
+  - id: sites.CreatePermissions
+    intent: Grant a permission on a site
+    question: How do I share a file or folder on a site?
+  - id: sites.GetPermissions
+    intent: Get a site permission
+    question: What roles does a specific site permission grant?
+  - id: sites.UpdatePermissions
+    intent: Update a site permission
+    question: Can I change the roles of an existing site permission?
+  - id: sites.DeletePermissions
+    intent: Revoke a site permission
+    question: How do I revoke someone's access to a site?
+  - id: sites.site.permissions.permission.grant
+    intent: Grant access to a site sharing link
+    question: How do I grant access to a SharePoint sharing link?
+  phrasing_ops: 10
   slug: microsoft-graph-sites-permission-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.richLongRunningOperation API from Microsoft Graph, for sites.richlongrunningoperation.
   name: Microsoft Graph Sites.rich Long Running Operation API
+  phrasing_intents:
+  - id: sites.getByPath.ListOperations
+    intent: List long-running operations on a path
+    question: How do I see the long-running operations on a folder path within a site?
+  - id: sites.getByPath.CreateOperations
+    intent: Report progress on a path operation
+    question: How do I report progress on a long-running operation on a folder path?
+  - id: sites.ListOperations
+    intent: List long-running operations on a site
+    question: Which long-running operations have been run on a SharePoint site?
+  - id: sites.CreateOperations
+    intent: Report progress on a site operation
+    question: How do I report progress on a long-running operation on a site?
+  - id: sites.GetOperations
+    intent: Get a long-running operation
+    question: How do I check the status of a long-running operation on a site?
+  - id: sites.UpdateOperations
+    intent: Update a long-running operation
+    question: How do I update an operation record on a site?
+  - id: sites.DeleteOperations
+    intent: Delete a long-running operation
+    question: How do I clear a long-running operation from a site?
+  - id: sites.operations.GetCount-71b0
+    intent: Count long-running operations on a site
+    question: How many long-running operations does a site have?
+  phrasing_ops: 8
   slug: microsoft-graph-sites-richlongrunningoperation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.site.Actions API from Microsoft Graph, for sites.site.actions.
   name: Microsoft Graph Sites.site.Actions API
+  phrasing_intents:
+  - id: sites.add
+    intent: Follow a site
+    question: How do I follow a site so it shows up in my site feed?
+  - id: sites.remove
+    intent: Unfollow a site
+    question: How do I unfollow a site I no longer need?
+  phrasing_ops: 2
   slug: microsoft-graph-sites-site-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Sites.site API from Microsoft Graph, for sites.site.
   name: Microsoft Graph Sites.site API
+  phrasing_intents:
+  - id: sites.site.ListSite
+    intent: List all sites in the organization
+    question: Which SharePoint sites exist across my whole organization?
+  - id: sites.site.GetSite
+    intent: Get a SharePoint site
+    question: What are the properties of a particular SharePoint site?
+  - id: sites.site.UpdateSite
+    intent: Rename a SharePoint site
+    question: How do I rename a SharePoint site?
+  - id: sites.getByPath.ListSites
+    intent: List sub-sites under a site at a path
+    question: What sub-sites sit under a site at a given relative path?
+  - id: sites.ListSites
+    intent: List a site's sub-sites
+    question: Which sub-sites belong to a given site?
+  - id: sites.GetSites
+    intent: Get a sub-site of a site
+    question: What are the properties of one sub-site under a site?
+  - id: sites.sites.GetCount-f499
+    intent: Count sub-sites under a site
+    question: How many sub-sites does a site have?
+  - id: sites.GetCount-6254
+    intent: Count all sites in the organization
+    question: How many sites exist across the whole organization?
+  phrasing_ops: 8
   slug: microsoft-graph-sites-site-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The sites.site.Functions API from Microsoft Graph, for sites.site.functions.
   name: Microsoft Graph Sites.site.Functions API
+  phrasing_intents:
+  - id: sites.site.getActivitiesByInterval-4c35
+    intent: Get site activity for a site
+    question: How do I see the activity history of a SharePoint site?
+  - id: sites.site.getActivitiesByInterval-ad27
+    intent: Get site activity for a date range
+    question: How do I get activity events for a SharePoint site within a specific date range?
+  - id: sites.site.getApplicableContentTypesForList
+    intent: List content types a list can use
+    question: Which content types can I add to a specific SharePoint list?
+  - id: sites.site.getByPath
+    intent: Look up a site by path
+    question: How do I find a SharePoint site through its URL path?
+  - id: sites.site.getByPath.getActivitiesByInterval-4c35
+    intent: Get a site's activity log
+    question: How do I pull the recent activity log for a site path?
+  - id: sites.site.getByPath.getActivitiesByInterval-ad27
+    intent: Get activity by interval for a site at a path
+    question: How do I get activity for a subsite, identified by its path, over a date range split into intervals?
+  - id: sites.site.getByPath.getApplicableContentTypesForList
+    intent: List content types a list can use, by site path
+    question: Which content types can I add to a list in a subsite I know by its path?
+  - id: sites.delta
+    intent: Get incremental changes to sites
+    question: How do I sync my local copy of a user's SharePoint sites without a full read?
+  phrasing_ops: 9
   slug: microsoft-graph-sites-site-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -2343,61 +11323,292 @@ apis:
   baseurl_source: declared
   description: The Sites.user API from Microsoft Graph, for sites.user.
   name: Microsoft Graph Sites.user API
+  phrasing_intents:
+  - id: sites.GetCreatedByUser
+    intent: Get who created a site
+    question: Who created a SharePoint site?
+  - id: sites.createdByUser.GetMailboxSettings
+    intent: Get the mailbox settings of a site's creator
+    question: What locale and time zone does the user who created a site use?
+  - id: sites.createdByUser.UpdateMailboxSettings
+    intent: Update the creator's mailbox settings
+    question: Can I change the time zone of the site creator's mailbox?
+  - id: sites.createdByUser.ListServiceProvisioningErrors
+    intent: List provisioning errors for a site's creator
+    question: Did the user who created a site have provisioning errors?
+  - id: sites.createdByUser.ServiceProvisioningErrors.GetCount-c398
+    intent: Count provisioning errors for a site's creator
+    question: How many provisioning errors does the user who created a site have?
+  - id: sites.GetLastModifiedByUser
+    intent: Get who last modified a site
+    question: Who last edited a SharePoint site?
+  - id: sites.lastModifiedByUser.GetMailboxSettings
+    intent: Get the mailbox settings of a site's last editor
+    question: What locale and time zone does the user who last edited a site use?
+  - id: sites.lastModifiedByUser.UpdateMailboxSettings
+    intent: Update the last-modifier's mailbox settings
+    question: Can I change the last user to modify a site's mailbox timezone?
+  phrasing_ops: 12
   slug: microsoft-graph-sites-user-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The solutions.backupRestoreRoot API from Microsoft Graph, for solutions.backuprestoreroot.
   name: Microsoft Graph Solutions.backup Restore Root API
+  phrasing_intents:
+  - id: solutions.GetBackupRestore
+    intent: Check the Backup Storage service status
+    question: Is the Microsoft 365 Backup Storage service up and running in my tenant?
+  - id: solutions.UpdateBackupRestore
+    intent: Update the Backup Storage service root
+    question: How do I change the Backup Storage service status or settings?
+  - id: solutions.DeleteBackupRestore
+    intent: Delete the Backup Storage service root
+    question: Can I remove the Backup Storage service root from my tenant?
+  - id: solutions.backupRestore.ListBrowseSessions
+    intent: List browse sessions for Backup Storage
+    question: What browse sessions exist for restoring backed-up data?
+  - id: solutions.backupRestore.CreateBrowseSessions
+    intent: Start a browse session for Backup Storage
+    question: How do I open a browse session to explore backed-up data?
+  - id: solutions.backupRestore.GetBrowseSessions
+    intent: Get a Backup Storage browse session
+    question: What are the details of one Backup Storage browse session?
+  - id: solutions.backupRestore.UpdateBrowseSessions
+    intent: Update a Backup Storage browse session
+    question: How do I change the status of a Backup Storage browse session?
+  - id: solutions.backupRestore.DeleteBrowseSessions
+    intent: Delete a Backup Storage browse session
+    question: Can I close and delete a Backup Storage browse session?
+  phrasing_ops: 251
   slug: microsoft-graph-solutions-backuprestoreroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The solutions.bookingBusiness API from Microsoft Graph, for solutions.bookingbusiness.
   name: Microsoft Graph Solutions.booking Business API
+  phrasing_intents:
+  - id: solutions.ListBookingBusinesses
+    intent: List booking businesses in the tenant
+    question: Which Microsoft Bookings businesses exist in my tenant?
+  - id: solutions.CreateBookingBusinesses
+    intent: Create a booking business
+    question: How do I set up a new Microsoft Bookings business for my team?
+  - id: solutions.GetBookingBusinesses
+    intent: Get a booking business
+    question: What are the hours of operation and currency of a booking business?
+  - id: solutions.UpdateBookingBusinesses
+    intent: Update a booking business
+    question: How do I change the hours of operation for a booking business?
+  - id: solutions.DeleteBookingBusinesses
+    intent: Delete a booking business
+    question: How do I delete a booking business I no longer use?
+  - id: solutions.bookingBusinesses.ListAppointments
+    intent: List appointments for a booking business
+    question: What appointments are scheduled for a booking business?
+  - id: solutions.bookingBusinesses.CreateAppointments
+    intent: Create an appointment in a booking business
+    question: How do I schedule a new appointment for a customer in a booking business?
+  - id: solutions.bookingBusinesses.GetAppointments
+    intent: Get an appointment in a booking business
+    question: What are the start and end times of a specific appointment?
+  phrasing_ops: 47
   slug: microsoft-graph-solutions-bookingbusiness-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The solutions.bookingCurrency API from Microsoft Graph, for solutions.bookingcurrency.
   name: Microsoft Graph Solutions.booking Currency API
+  phrasing_intents:
+  - id: solutions.ListBookingCurrencies
+    intent: List currencies available for Bookings
+    question: Which currencies can I offer customers in Microsoft Bookings?
+  - id: solutions.CreateBookingCurrencies
+    intent: Add a currency to Bookings
+    question: How do I add a new currency to my Bookings business?
+  - id: solutions.GetBookingCurrencies
+    intent: Get a booking currency
+    question: What symbol does a particular booking currency use?
+  - id: solutions.UpdateBookingCurrencies
+    intent: Update a booking currency
+    question: Can I change the symbol of an existing booking currency?
+  - id: solutions.DeleteBookingCurrencies
+    intent: Remove a booking currency
+    question: How do I stop offering a currency in Bookings?
+  - id: solutions.bookingCurrencies.GetCount-f6c6
+    intent: Count booking currencies
+    question: How many currencies are available for Bookings?
+  phrasing_ops: 6
   slug: microsoft-graph-solutions-bookingcurrency-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The solutions.solutionsRoot API from Microsoft Graph, for solutions.solutionsroot.
   name: Microsoft Graph Solutions.solutions Root API
+  phrasing_intents:
+  - id: solutions.solutionsRoot.GetSolutionsRoot
+    intent: Get the solutions root
+    question: What solutions are available in the solutions root?
+  - id: solutions.solutionsRoot.UpdateSolutionsRoot
+    intent: Update the solutions root
+    question: How do I update the solutions root with a backup restore setting?
+  phrasing_ops: 2
   slug: microsoft-graph-solutions-solutionsroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The solutions.virtualEventsRoot API from Microsoft Graph, for solutions.virtualeventsroot.
   name: Microsoft Graph Solutions.virtual Events Root API
+  phrasing_intents:
+  - id: solutions.GetVirtualEvents
+    intent: Get the virtual events container
+    question: What does the virtual events container hold for my organization?
+  - id: solutions.UpdateVirtualEvents
+    intent: Update the virtual events container
+    question: How do I change the events and town halls in the virtual events container?
+  - id: solutions.DeleteVirtualEvents
+    intent: Delete the virtual events container
+    question: Can I delete the virtual events container?
+  - id: solutions.virtualEvents.ListEvents
+    intent: List virtual events
+    question: Which virtual events have I created?
+  - id: solutions.virtualEvents.CreateEvents
+    intent: Create a virtual event
+    question: How do I create a new virtual event?
+  - id: solutions.virtualEvents.GetEvents
+    intent: Get a virtual event
+    question: What are the details of one virtual event?
+  - id: solutions.virtualEvents.UpdateEvents
+    intent: Update a virtual event
+    question: How do I change the start and end time of an event?
+  - id: solutions.virtualEvents.DeleteEvents
+    intent: Delete a virtual event
+    question: Can I delete a virtual event?
+  phrasing_ops: 154
   slug: microsoft-graph-solutions-virtualeventsroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The storage.fileStorage API from Microsoft Graph, for storage.filestorage.
   name: Microsoft Graph Storage.file Storage API
+  phrasing_intents:
+  - id: storage.GetFileStorage
+    intent: Get the file storage configuration
+    question: What file storage configuration does my tenant use?
+  - id: storage.UpdateFileStorage
+    intent: Update the file storage configuration
+    question: Can I change the containers or container types in file storage?
+  - id: storage.DeleteFileStorage
+    intent: Delete the file storage configuration
+    question: How do I remove the file storage navigation property?
+  - id: storage.fileStorage.ListContainers
+    intent: List file storage containers
+    question: Which file storage containers can I access?
+  - id: storage.fileStorage.CreateContainers
+    intent: Create a file storage container
+    question: How do I create a new file storage container?
+  - id: storage.fileStorage.GetContainers
+    intent: Get a file storage container
+    question: What are the details of one file storage container?
+  - id: storage.fileStorage.UpdateContainers
+    intent: Update a file storage container
+    question: Can I rename or deactivate a file storage container?
+  - id: storage.fileStorage.DeleteContainers
+    intent: Delete a file storage container
+    question: How do I delete a file storage container?
+  phrasing_ops: 183
   slug: microsoft-graph-storage-filestorage-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Storage.storage API from Microsoft Graph, for storage.storage.
   name: Microsoft Graph Storage.storage API
+  phrasing_intents:
+  - id: storage.storage.GetStorage
+    intent: Get storage settings
+    question: What storage settings are configured for my account?
+  - id: storage.storage.UpdateStorage
+    intent: Update storage settings
+    question: Can I change the storage settings for my account?
+  phrasing_ops: 2
   slug: microsoft-graph-storage-storage-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The storage.storageSettings API from Microsoft Graph, for storage.storagesettings.
   name: Microsoft Graph Storage.storage Settings API
+  phrasing_intents:
+  - id: storage.GetSettings
+    intent: Get storage settings
+    question: What storage settings are configured for my account?
+  - id: storage.UpdateSettings
+    intent: Update storage settings
+    question: Can I change the storage quota settings?
+  - id: storage.DeleteSettings
+    intent: Delete storage settings
+    question: How do I reset the storage settings to defaults?
+  - id: storage.settings.GetQuota
+    intent: Get the storage quota
+    question: How much storage quota is left?
+  - id: storage.settings.UpdateQuota
+    intent: Update the storage quota
+    question: Can I change the total storage quota?
+  - id: storage.settings.DeleteQuota
+    intent: Delete the storage quota
+    question: Can I remove the storage quota navigation property?
+  - id: storage.settings.quota.ListServices
+    intent: List storage services
+    question: Which services consume storage quota?
+  - id: storage.settings.quota.CreateServices
+    intent: Create a storage service
+    question: How do I add a new service to the storage quota?
+  phrasing_ops: 12
   slug: microsoft-graph-storage-storagesettings-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The subscribedSkus.subscribedSku API from Microsoft Graph, for subscribedskus.subscribedsku.
   name: Microsoft Graph Subscribed Skus.subscribed Sku API
+  phrasing_intents:
+  - id: subscribedSkus.subscribedSku.ListSubscribedSku
+    intent: List commercial subscriptions
+    question: Which commercial subscriptions has our organization acquired?
+  - id: subscribedSkus.subscribedSku.CreateSubscribedSku
+    intent: Add a commercial subscription
+    question: How do I add a new commercial subscription to an account?
+  - id: subscribedSkus.subscribedSku.GetSubscribedSku
+    intent: Get a commercial subscription
+    question: What are the details of one commercial subscription?
+  - id: subscribedSkus.subscribedSku.UpdateSubscribedSku
+    intent: Update a commercial subscription
+    question: Can I change the service plans on an existing commercial subscription?
+  - id: subscribedSkus.subscribedSku.DeleteSubscribedSku
+    intent: Delete a commercial subscription
+    question: How do I remove a commercial subscription?
+  phrasing_ops: 5
   slug: microsoft-graph-subscribedskus-subscribedsku-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The subscriptions.subscription.Actions API from Microsoft Graph, for subscriptions.subscription.actions.
   name: Microsoft Graph Subscriptions.subscription.Actions API
+  phrasing_intents:
+  - id: subscriptions.subscription.reauthorize
+    intent: Reauthorize a subscription
+    question: What do I do when Microsoft Graph tells me a subscription needs reauthorization?
+  phrasing_ops: 1
   slug: microsoft-graph-subscriptions-subscription-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Subscriptions subscription API from Microsoft Graph, for subscriptions subscription.
   name: Microsoft Graph Subscriptions subscription API
+  phrasing_intents:
+  - id: subscriptions.subscription.ListSubscription
+    intent: List change notification subscriptions
+    question: Which webhook subscriptions does my app have in Microsoft Graph?
+  - id: subscriptions.subscription.CreateSubscription
+    intent: Subscribe to change notifications
+    question: How do I get notified when a user's mailbox changes?
+  - id: subscriptions.subscription.GetSubscription
+    intent: Get a change notification subscription
+    question: What resources and URL does a given subscription monitor?
+  - id: subscriptions.subscription.UpdateSubscription
+    intent: Renew a change notification subscription
+    question: How do I extend the expiry of a subscription that's about to expire?
+  - id: subscriptions.subscription.DeleteSubscription
+    intent: Delete a change notification subscription
+    question: How do I stop receiving change notifications for a resource?
+  phrasing_ops: 5
   slug: microsoft-graph-subscriptions-subscription-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -2408,246 +11619,1226 @@ apis:
   baseurl_source: declared
   description: The teams.conversationMember API from Microsoft Graph, for teams.conversationmember.
   name: Microsoft Graph Teams.conversation Member API
+  phrasing_intents:
+  - id: teams.ListMembers
+    intent: List members of a team
+    question: Who are the members of a given team?
+  - id: teams.CreateMembers
+    intent: Add a member to a team
+    question: How do I add a new person to a team?
+  - id: teams.GetMembers
+    intent: Get a team member
+    question: How do I look up one member of a team?
+  - id: teams.UpdateMembers
+    intent: Change a team member's role
+    question: How do I promote a member to owner in a team?
+  - id: teams.DeleteMembers
+    intent: Remove a member from a team
+    question: How do I remove someone from a team?
+  - id: teams.members.GetCount-717b
+    intent: Count members of a team
+    question: How many members does a team have?
+  - id: teams.team.members.add
+    intent: Add several members to a team at once
+    question: How do I add multiple people to a team in one request?
+  - id: teams.team.members.remove
+    intent: Remove several members from a team at once
+    question: How do I remove multiple people from a team in one request?
+  phrasing_ops: 8
   slug: microsoft-graph-teams-conversationmember-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Teams.group API from Microsoft Graph, for teams.group.
   name: Microsoft Graph Teams.group API
+  phrasing_intents:
+  - id: teams.GetGroup
+    intent: Get a team's group object
+    question: How do I get the group object behind a team?
+  - id: teams.group.ListServiceProvisioningErrors
+    intent: List provisioning errors on a team's group
+    question: Which provisioning errors exist on a team's group?
+  - id: teams.group.ServiceProvisioningErrors.GetCount-f5fe
+    intent: Count provisioning errors on a team's group
+    question: How many provisioning errors does a team's group have?
+  phrasing_ops: 3
   slug: microsoft-graph-teams-group-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teams.profilePhoto API from Microsoft Graph, for teams.profilephoto.
   name: Microsoft Graph Teams.profile Photo API
+  phrasing_intents:
+  - id: teams.GetPhoto
+    intent: Get a team's profile photo metadata
+    question: What sizes are available for a team's profile photo?
+  - id: teams.UpdatePhoto
+    intent: Update a team's profile photo
+    question: How do I upload a new photo for a team?
+  - id: teams.GetPhotoContent
+    intent: Download a team's profile photo
+    question: Can I download the actual image of a team's profile photo?
+  - id: teams.UpdatePhotoContent
+    intent: Replace a team's profile photo image
+    question: How do I replace a team's profile photo with a new image file?
+  - id: teams.DeletePhotoContent
+    intent: Remove a team's profile photo
+    question: How do I remove a team's profile photo?
+  phrasing_ops: 5
   slug: microsoft-graph-teams-profilephoto-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teams.resourceSpecificPermissionGrant API from Microsoft Graph, for teams.resourcespecificpermissiongrant.
   name: Microsoft Graph Teams.resource Specific Permission Grant API
+  phrasing_intents:
+  - id: teams.ListPermissionGrants
+    intent: List apps with access to a team
+    question: Which Microsoft Entra apps have been granted access to my team?
+  - id: teams.CreatePermissionGrants
+    intent: Grant an app access to a team
+    question: How do I give an app permission to access a team?
+  - id: teams.GetPermissionGrants
+    intent: Get a team permission grant
+    question: What permission type does a specific app have on my team?
+  - id: teams.UpdatePermissionGrants
+    intent: Update a team permission grant
+    question: Can I change the permission type of an existing app grant on a team?
+  - id: teams.DeletePermissionGrants
+    intent: Revoke an app's access to a team
+    question: How do I revoke an app's access to a team?
+  - id: teams.permissionGrants.GetCount-34e2
+    intent: Count a team's permission grants
+    question: How many apps have been granted access to a team?
+  phrasing_ops: 6
   slug: microsoft-graph-teams-resourcespecificpermissiongrant-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Teams.schedule API from Microsoft Graph, for teams.schedule.
   name: Microsoft Graph Teams.schedule API
+  phrasing_intents:
+  - id: teams.GetSchedule
+    intent: Get a team's schedule
+    question: How do I see the schedule for a Teams team?
+  - id: teams.SetSchedule
+    intent: Create or replace a team schedule
+    question: How do I create a new schedule for a Teams team?
+  - id: teams.DeleteSchedule
+    intent: Delete a team schedule
+    question: How do I delete a team's schedule?
+  - id: teams.schedule.ListDayNotes
+    intent: List a team's schedule day notes
+    question: What notes have been posted on a team's schedule?
+  - id: teams.schedule.CreateDayNotes
+    intent: Post a note on a team's schedule
+    question: How do I post a note on a team's schedule?
+  - id: teams.schedule.GetDayNotes
+    intent: Get a team's schedule day note
+    question: What does a particular schedule day note say?
+  - id: teams.schedule.UpdateDayNotes
+    intent: Edit a team's schedule day note
+    question: How do I edit a note on a team's schedule?
+  - id: teams.schedule.DeleteDayNotes
+    intent: Delete a team's schedule day note
+    question: How do I delete a note from a team's schedule?
+  phrasing_ops: 75
   slug: microsoft-graph-teams-schedule-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teams.team.Actions API from Microsoft Graph, for teams.team.actions.
   name: Microsoft Graph Teams.team.Actions API
+  phrasing_intents:
+  - id: teams.team.archive
+    intent: Archive a team
+    question: How do I archive a team so members can no longer edit it?
+  - id: teams.team.clone
+    intent: Clone a team
+    question: How do I make a copy of a team with its channels and tabs?
+  - id: teams.team.completeMigration
+    intent: Complete a team message migration
+    question: How do I finish a team message migration and stop importing messages?
+  - id: teams.team.sendActivityNotification
+    intent: Send a team activity feed notification
+    question: How do I post a notification to a team's activity feed?
+  - id: teams.team.unarchive
+    intent: Restore an archived team
+    question: How do I restore a team that was archived?
+  phrasing_ops: 5
   slug: microsoft-graph-teams-team-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Teams.team API from Microsoft Graph, for teams.team.
   name: Microsoft Graph Teams.team API
+  phrasing_intents:
+  - id: teams.team.ListTeam
+    intent: List Teams in the organization
+    question: Which Teams exist in my organization?
+  - id: teams.team.CreateTeam
+    intent: Create a new Team
+    question: How do I create a new Team with a classification?
+  - id: teams.team.GetTeam
+    intent: Get a Team's details
+    question: What are the details of a specific Team?
+  - id: teams.team.UpdateTeam
+    intent: Update a Team's properties
+    question: How do I rename an existing Team?
+  - id: teams.team.DeleteTeam
+    intent: Delete a Team
+    question: How do I delete a Team?
+  - id: teams.GetCount-ff25
+    intent: Count Teams in the organization
+    question: How many Teams exist in my organization?
+  phrasing_ops: 6
   slug: microsoft-graph-teams-team-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teams.team.Functions API from Microsoft Graph, for teams.team.functions.
   name: Microsoft Graph Teams.team.Functions API
+  phrasing_intents:
+  - id: teams.getAllMessages
+    intent: List all messages in a team
+    question: How do I get every message from a team's chat?
+  phrasing_ops: 1
   slug: microsoft-graph-teams-team-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teams.teamsAppInstallation API from Microsoft Graph, for teams.teamsappinstallation.
   name: Microsoft Graph Teams.teams App Installation API
+  phrasing_intents:
+  - id: teams.ListInstalledApps
+    intent: List apps installed in a team
+    question: Which apps are installed in a given team?
+  - id: teams.CreateInstalledApps
+    intent: Install an app in a team
+    question: How do I install an app in a team?
+  - id: teams.GetInstalledApps
+    intent: Get an installed app in a team
+    question: What are the details of one app installed in a team?
+  - id: teams.UpdateInstalledApps
+    intent: Update an installed app in a team
+    question: Can I change the consented permissions of an app already installed in a team?
+  - id: teams.DeleteInstalledApps
+    intent: Uninstall an app from a team
+    question: How do I remove an app from a team?
+  - id: teams.team.installedApps.teamsAppInstallation.upgrade
+    intent: Upgrade an app in a team
+    question: How do I upgrade an app that is already installed in a team?
+  - id: teams.installedApps.GetTeamsApp
+    intent: Get the app installed in a team
+    question: Which Teams app is installed in a team?
+  - id: teams.installedApps.GetTeamsAppDefinition
+    intent: Get the app version details in a team
+    question: What version of the app is installed in a team?
+  phrasing_ops: 9
   slug: microsoft-graph-teams-teamsappinstallation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teams.teamsAsyncOperation API from Microsoft Graph, for teams.teamsasyncoperation.
   name: Microsoft Graph Teams.teams Async Operation API
+  phrasing_intents:
+  - id: teams.ListOperations
+    intent: List async operations on a team
+    question: Which long-running async operations are still in progress on my team?
+  - id: teams.CreateOperations
+    intent: Record a new async operation on a team
+    question: How do I log a new async operation on a team?
+  - id: teams.GetOperations
+    intent: Get an async operation on a team
+    question: What is the status of a specific async operation on my team?
+  - id: teams.UpdateOperations
+    intent: Update an async operation on a team
+    question: Can I update the status of an async operation on a team?
+  - id: teams.DeleteOperations
+    intent: Delete an async operation on a team
+    question: Can I remove an old async operation from a team?
+  - id: teams.operations.GetCount-66af
+    intent: Count async operations on a team
+    question: How many async operations have run on a team?
+  phrasing_ops: 6
   slug: microsoft-graph-teams-teamsasyncoperation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teams.teamsTemplate API from Microsoft Graph, for teams.teamstemplate.
   name: Microsoft Graph Teams.teams Template API
+  phrasing_intents:
+  - id: teams.GetTemplate
+    intent: Get the template a team was created from
+    question: Which template was a team created from?
+  phrasing_ops: 1
   slug: microsoft-graph-teams-teamstemplate-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teams.teamworkTag API from Microsoft Graph, for teams.teamworktag.
   name: Microsoft Graph Teams.teamwork Tag API
+  phrasing_intents:
+  - id: teams.ListTags
+    intent: List tags on a team
+    question: What tags have been created on a team?
+  - id: teams.CreateTags
+    intent: Create a tag on a team
+    question: How do I create a standard tag for team members?
+  - id: teams.GetTags
+    intent: Get a team tag
+    question: What are the properties of a team tag?
+  - id: teams.UpdateTags
+    intent: Update a team tag
+    question: How do I rename a tag on a team?
+  - id: teams.DeleteTags
+    intent: Delete a team tag
+    question: How do I permanently delete a tag from a team?
+  - id: teams.tags.ListMembers
+    intent: List members of a team tag
+    question: Who are the members of a team tag?
+  - id: teams.tags.CreateMembers
+    intent: Add a member to a team tag
+    question: How do I add a user to a team tag?
+  - id: teams.tags.GetMembers
+    intent: Get a member of a team tag
+    question: What are the properties of one member of a team tag?
+  phrasing_ops: 12
   slug: microsoft-graph-teams-teamworktag-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teamsTemplates.teamsTemplate API from Microsoft Graph, for teamstemplates.teamstemplate.
   name: Microsoft Graph Teams Templates.teams Template API
+  phrasing_intents:
+  - id: teamsTemplates.teamsTemplate.ListTeamsTemplate
+    intent: List team templates
+    question: What team templates are available for creating teams?
+  - id: teamsTemplates.teamsTemplate.CreateTeamsTemplate
+    intent: Create a team template
+    question: How do I create a reusable team template?
+  - id: teamsTemplates.teamsTemplate.GetTeamsTemplate
+    intent: Get a team template
+    question: How do I view one team template's details?
+  - id: teamsTemplates.teamsTemplate.UpdateTeamsTemplate
+    intent: Update a team template
+    question: How do I change an existing team template?
+  - id: teamsTemplates.teamsTemplate.DeleteTeamsTemplate
+    intent: Delete a team template
+    question: How do I delete a team template?
+  - id: teamsTemplates.GetCount-3b4a
+    intent: Count team templates
+    question: How many team templates exist?
+  phrasing_ops: 6
   slug: microsoft-graph-teamstemplates-teamstemplate-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teamwork.deletedChat API from Microsoft Graph, for teamwork.deletedchat.
   name: Microsoft Graph Teamwork.deleted Chat API
+  phrasing_intents:
+  - id: teamwork.ListDeletedChats
+    intent: List deleted chats
+    question: Which Teams chats have been deleted and are still in the recycle bin?
+  - id: teamwork.CreateDeletedChats
+    intent: Create a deleted chat object
+    question: How do I create a deleted chat object for the teamwork namespace?
+  - id: teamwork.GetDeletedChats
+    intent: Get a deleted chat
+    question: Can I read the properties of one deleted chat?
+  - id: teamwork.UpdateDeletedChats
+    intent: Update a deleted chat
+    question: Can I update the properties of a deleted chat object?
+  - id: teamwork.DeleteDeletedChats
+    intent: Delete a deleted chat
+    question: How do I permanently remove a deleted chat?
+  - id: teamwork.deletedChats.deletedChat.undoDelete
+    intent: Restore a deleted chat
+    question: How do I bring back a deleted Teams chat?
+  - id: teamwork.deletedChats.GetCount-fc09
+    intent: Count deleted chats
+    question: How many Teams chats have been deleted?
+  phrasing_ops: 7
   slug: microsoft-graph-teamwork-deletedchat-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teamwork.deletedTeam API from Microsoft Graph, for teamwork.deletedteam.
   name: Microsoft Graph Teamwork.deleted Team API
+  phrasing_intents:
+  - id: teamwork.ListDeletedTeams
+    intent: List deleted Teams
+    question: Which Teams were deleted from our tenant?
+  - id: teamwork.CreateDeletedTeams
+    intent: Create a deleted Team object
+    question: How do I create a deleted Team object for a Team I deleted?
+  - id: teamwork.GetDeletedTeams
+    intent: Get a deleted Team object
+    question: What channels belong to a deleted Team object?
+  - id: teamwork.UpdateDeletedTeams
+    intent: Update a deleted Team object
+    question: Can I change the channels on a deleted Team object?
+  - id: teamwork.DeleteDeletedTeams
+    intent: Delete a deleted Team object
+    question: How do I remove a deleted Team object?
+  - id: teamwork.deletedTeams.ListChannels
+    intent: List channels of a deleted Team object
+    question: Which channels were created in a deleted Team object?
+  - id: teamwork.deletedTeams.CreateChannels
+    intent: Create a channel in a deleted Team object
+    question: How do I create a channel inside a deleted Team object?
+  - id: teamwork.deletedTeams.GetChannels
+    intent: Get a channel of a deleted Team object
+    question: What are the details of one channel in a deleted Team object?
+  phrasing_ops: 104
   slug: microsoft-graph-teamwork-deletedteam-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teamwork.teamsAppSettings API from Microsoft Graph, for teamwork.teamsappsettings.
   name: Microsoft Graph Teamwork.teams App Settings API
+  phrasing_intents:
+  - id: teamwork.GetTeamsAppSettings
+    intent: Get tenant-wide Teams app settings
+    question: What Teams app settings apply tenant-wide?
+  - id: teamwork.UpdateTeamsAppSettings
+    intent: Update tenant-wide Teams app settings
+    question: How do I allow users to request access to unavailable Teams apps?
+  - id: teamwork.DeleteTeamsAppSettings
+    intent: Delete tenant-wide Teams app settings
+    question: How do I clear the tenant-wide Teams app settings?
+  phrasing_ops: 3
   slug: microsoft-graph-teamwork-teamsappsettings-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teamwork.teamwork.Actions API from Microsoft Graph, for teamwork.teamwork.actions.
   name: Microsoft Graph Teamwork.teamwork.Actions API
+  phrasing_intents:
+  - id: teamwork.sendActivityNotificationToRecipients
+    intent: Send a Teams activity feed notification to many users
+    question: Can I push a Teams activity feed notification to several users at once?
+  phrasing_ops: 1
   slug: microsoft-graph-teamwork-teamwork-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Teamwork.teamwork API from Microsoft Graph, for teamwork.teamwork.
   name: Microsoft Graph Teamwork.teamwork API
+  phrasing_intents:
+  - id: teamwork.teamwork.GetTeamwork
+    intent: Get Teams and workload settings
+    question: Is Microsoft Teams enabled for my tenant?
+  - id: teamwork.teamwork.UpdateTeamwork
+    intent: Update Teams and workload settings
+    question: How do I turn Teams on or off for my tenant?
+  phrasing_ops: 2
   slug: microsoft-graph-teamwork-teamwork-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The teamwork.workforceIntegration API from Microsoft Graph, for teamwork.workforceintegration.
   name: Microsoft Graph Teamwork.workforce Integration API
+  phrasing_intents:
+  - id: teamwork.ListWorkforceIntegrations
+    intent: List workforce integrations
+    question: Which workforce integrations are registered with Shifts?
+  - id: teamwork.CreateWorkforceIntegrations
+    intent: Register a workforce integration
+    question: How do I register a Shifts workforce integration?
+  - id: teamwork.GetWorkforceIntegrations
+    intent: Get a workforce integration
+    question: What URL and entities does a specific workforce integration use?
+  - id: teamwork.UpdateWorkforceIntegrations
+    intent: Update a workforce integration
+    question: Can I change the callback URL of an existing workforce integration?
+  - id: teamwork.DeleteWorkforceIntegrations
+    intent: Delete a workforce integration
+    question: How do I unregister a workforce integration?
+  - id: teamwork.workforceIntegrations.GetCount-5b5b
+    intent: Count workforce integrations
+    question: How many workforce integrations are registered?
+  phrasing_ops: 6
   slug: microsoft-graph-teamwork-workforceintegration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The tenantRelationships.delegatedAdminCustomer API from Microsoft Graph, for tenantrelationships.delegatedadmincustomer.
   name: Microsoft Graph Tenant Relationships.delegated Admin Customer API
+  phrasing_intents:
+  - id: tenantRelationships.ListDelegatedAdminCustomers
+    intent: List delegated admin customers
+    question: Which customer tenants have delegated admin set up?
+  - id: tenantRelationships.CreateDelegatedAdminCustomers
+    intent: Add a delegated admin customer
+    question: How do I add a customer tenant to delegated admin?
+  - id: tenantRelationships.GetDelegatedAdminCustomers
+    intent: Get a delegated admin customer
+    question: What details are stored for one delegated admin customer?
+  - id: tenantRelationships.UpdateDelegatedAdminCustomers
+    intent: Update a delegated admin customer
+    question: Can I rename a delegated admin customer?
+  - id: tenantRelationships.DeleteDelegatedAdminCustomers
+    intent: Remove a delegated admin customer
+    question: How do I remove a customer from delegated admin?
+  - id: tenantRelationships.delegatedAdminCustomers.ListServiceManagementDetails
+    intent: List services managed for a customer
+    question: Which services does delegated admin manage for a customer?
+  - id: tenantRelationships.delegatedAdminCustomers.CreateServiceManagementDetails
+    intent: Add a managed service for a customer
+    question: How do I add a new service to a customer's delegated admin setup?
+  - id: tenantRelationships.delegatedAdminCustomers.GetServiceManagementDetails
+    intent: Get a managed service for a customer
+    question: What management URL is set for one service on a customer tenant?
+  phrasing_ops: 12
   slug: microsoft-graph-tenantrelationships-delegatedadmincustomer-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The tenantRelationships.delegatedAdminRelationship API from Microsoft Graph, for tenantrelationships.delegatedadminrelationship.
   name: Microsoft Graph Tenant Relationships.delegated Admin Relationship API
+  phrasing_intents:
+  - id: tenantRelationships.ListDelegatedAdminRelationships
+    intent: List delegated admin relationships
+    question: Which delegated admin relationships exist between my partner and customer tenants?
+  - id: tenantRelationships.CreateDelegatedAdminRelationships
+    intent: Create a delegated admin relationship
+    question: How do I grant a partner delegated admin access to my customer tenant?
+  - id: tenantRelationships.GetDelegatedAdminRelationships
+    intent: Get a delegated admin relationship
+    question: What status and end date does a delegated admin relationship have?
+  - id: tenantRelationships.UpdateDelegatedAdminRelationships
+    intent: Update a delegated admin relationship
+    question: Can I change the duration of an existing delegated admin relationship?
+  - id: tenantRelationships.DeleteDelegatedAdminRelationships
+    intent: Delete a delegated admin relationship
+    question: Can I delete a delegated admin relationship that hasn't been activated yet?
+  - id: tenantRelationships.delegatedAdminRelationships.ListAccessAssignments
+    intent: List access assignments on a relationship
+    question: Which access assignments have been granted under a delegated admin relationship?
+  - id: tenantRelationships.delegatedAdminRelationships.CreateAccessAssignments
+    intent: Assign access under a relationship
+    question: How do I grant a partner access to a specific container under a delegated admin relationship?
+  - id: tenantRelationships.delegatedAdminRelationships.GetAccessAssignments
+    intent: Get an access assignment
+    question: What are the details of one access assignment under a relationship?
+  phrasing_ops: 24
   slug: microsoft-graph-tenantrelationships-delegatedadminrelationship-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The tenantRelationships.multiTenantOrganization API from Microsoft Graph, for tenantrelationships.multitenantorganization.
   name: Microsoft Graph Tenant Relationships.multi Tenant Organization API
+  phrasing_intents:
+  - id: tenantRelationships.GetMultiTenantOrganization
+    intent: Get the multitenant organization
+    question: What is the state of my multitenant organization?
+  - id: tenantRelationships.UpdateMultiTenantOrganization
+    intent: Update the multitenant organization
+    question: How do I rename the multitenant organization?
+  - id: tenantRelationships.multiTenantOrganization.GetJoinRequest
+    intent: Check a tenant's join request
+    question: Has my tenant's join request to the multitenant organization been approved?
+  - id: tenantRelationships.multiTenantOrganization.UpdateJoinRequest
+    intent: Submit or reset a tenant's join request
+    question: How do I accept a pending multitenant organization join request?
+  - id: tenantRelationships.multiTenantOrganization.ListTenants
+    intent: List tenants in a multitenant organization
+    question: Which tenants are part of my multitenant organization?
+  - id: tenantRelationships.multiTenantOrganization.CreateTenants
+    intent: Add a tenant to the multitenant organization
+    question: How do I add a new tenant to the multitenant organization?
+  - id: tenantRelationships.multiTenantOrganization.GetTenants
+    intent: Get a tenant in the multitenant organization
+    question: What is the state and role of a specific tenant in the multitenant organization?
+  - id: tenantRelationships.multiTenantOrganization.UpdateTenants
+    intent: Change a tenant's role or state in the org
+    question: How do I make a tenant an owner of my multitenant organization?
+  phrasing_ops: 10
   slug: microsoft-graph-tenantrelationships-multitenantorganization-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The tenantRelationships.tenantRelationship API from Microsoft Graph, for tenantrelationships.tenantrelationship.
   name: Microsoft Graph Tenant Relationships.tenant Relationship API
+  phrasing_intents:
+  - id: tenantRelationships.tenantRelationship.GetTenantRelationship
+    intent: Get the tenant relationship
+    question: What delegated admin customers and relationships exist in my tenant?
+  - id: tenantRelationships.tenantRelationship.UpdateTenantRelationship
+    intent: Update the tenant relationship
+    question: How do I update the delegated admin customer details?
+  phrasing_ops: 2
   slug: microsoft-graph-tenantrelationships-tenantrelationship-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The tenantRelationships.tenantRelationship.Functions API from Microsoft Graph, for tenantrelationships.tenantrelationship.functions.
   name: Microsoft Graph Tenant Relationships.tenant Relationship.Functions API
+  phrasing_intents:
+  - id: tenantRelationships.findTenantInformationByDomainName
+    intent: Look up a tenant by domain name
+    question: Which tenant owns a given domain name?
+  - id: tenantRelationships.findTenantInformationByTenantId
+    intent: Look up a tenant by tenant ID
+    question: What tenant does a given tenant ID belong to?
+  phrasing_ops: 2
   slug: microsoft-graph-tenantrelationships-tenantrelationship-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.agreementAcceptance API from Microsoft Graph, for users.agreementacceptance.
   name: Microsoft Graph Users.agreement Acceptance API
+  phrasing_intents:
+  - id: users.ListAgreementAcceptances
+    intent: List a user's agreement acceptance records
+    question: Has this user accepted the terms of use?
+  - id: users.GetAgreementAcceptances
+    intent: Get one agreement acceptance record
+    question: Did a specific agreement acceptance record exist?
+  - id: users.agreementAcceptances.GetCount-b659
+    intent: Count a user's agreement acceptance records
+    question: How many agreements has a user accepted?
+  phrasing_ops: 3
   slug: microsoft-graph-users-agreementacceptance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.appRoleAssignment API from Microsoft Graph, for users.approleassignment.
   name: Microsoft Graph Users.app Role Assignment API
+  phrasing_intents:
+  - id: users.ListAppRoleAssignments
+    intent: List app role assignments granted to a user
+    question: Which app roles has a particular user been assigned?
+  - id: users.CreateAppRoleAssignments
+    intent: Grant an app role to a user
+    question: How do I give a user access to an app role?
+  - id: users.GetAppRoleAssignments
+    intent: Get one app role assignment for a user
+    question: What app role does a specific assignment give a user?
+  - id: users.UpdateAppRoleAssignments
+    intent: Change an existing app role assignment
+    question: Can I change the app role a user already has?
+  - id: users.DeleteAppRoleAssignments
+    intent: Revoke an app role assignment from a user
+    question: How do I take away a user's app role access?
+  - id: users.appRoleAssignments.GetCount-d180
+    intent: Count a user's app role assignments
+    question: How many app role assignments does a user have?
+  phrasing_ops: 6
   slug: microsoft-graph-users-approleassignment-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users authentication API from Microsoft Graph, for users authentication.
   name: Microsoft Graph Users authentication API
+  phrasing_intents:
+  - id: users.GetAuthentication
+    intent: List a user's authentication methods
+    question: Which sign-in methods are registered to a user?
+  - id: users.UpdateAuthentication
+    intent: Update a user's authentication methods
+    question: Can I change a user's email authentication method?
+  - id: users.DeleteAuthentication
+    intent: Remove a user's authentication methods
+    question: How do I clear all sign-in methods from a user?
+  - id: users.authentication.ListEmailMethods
+    intent: List a user's email authentication methods
+    question: Which email addresses are set up for a user's sign-in?
+  - id: users.authentication.CreateEmailMethods
+    intent: Set a user's email authentication method
+    question: How do I add an email address for a user to sign in with?
+  - id: users.authentication.GetEmailMethods
+    intent: Get a user's email authentication method
+    question: What email address is a user's email authentication method?
+  - id: users.authentication.UpdateEmailMethods
+    intent: Change a user's email authentication method
+    question: Can I change the email address a user signs in with?
+  - id: users.authentication.DeleteEmailMethods
+    intent: Remove a user's email authentication method
+    question: How do I remove an email method from a user?
+  phrasing_ops: 73
   slug: microsoft-graph-users-authentication-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users.calendar API from Microsoft Graph, for users.calendar.
   name: Microsoft Graph Users.calendar API
+  phrasing_intents:
+  - id: users.GetCalendar
+    intent: Get a user's primary calendar
+    question: What are the settings of a user's primary calendar?
+  - id: users.UpdateCalendar
+    intent: Update a user's primary calendar
+    question: How do I change the default online meeting provider on a calendar?
+  - id: users.calendar.ListCalendarPermissions
+    intent: List who a calendar is shared with
+    question: Who has been given access to a user's calendar?
+  - id: users.calendar.CreateCalendarPermissions
+    intent: Share a calendar with someone
+    question: How do I share a user's calendar with a colleague?
+  - id: users.calendar.GetCalendarPermissions
+    intent: Get one calendar sharing permission
+    question: What role does a specific calendar permission grant?
+  - id: users.calendar.UpdateCalendarPermissions
+    intent: Change a calendar sharing permission
+    question: How do I change the role granted to someone on a shared calendar?
+  - id: users.calendar.DeleteCalendarPermissions
+    intent: Revoke one share recipient's calendar access
+    question: How do I stop one person from seeing a shared calendar in my mailbox?
+  - id: users.calendar.calendarPermissions.GetCount-b877
+    intent: Count calendar sharing permissions
+    question: How many sharing permissions does a calendar have?
+  phrasing_ops: 91
   slug: microsoft-graph-users-calendar-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.calendarGroup API from Microsoft Graph, for users.calendargroup.
   name: Microsoft Graph Users.calendar Group API
+  phrasing_intents:
+  - id: users.ListCalendarGroups
+    intent: List a user's calendar groups
+    question: What calendar groups does a user have?
+  - id: users.CreateCalendarGroups
+    intent: Create a calendar group
+    question: How do I group a user's calendars into a calendar group?
+  - id: users.GetCalendarGroups
+    intent: Get a calendar group
+    question: What calendars are in a particular calendar group?
+  - id: users.UpdateCalendarGroups
+    intent: Rename a calendar group
+    question: Can I rename an existing calendar group?
+  - id: users.DeleteCalendarGroups
+    intent: Delete a calendar group
+    question: How do I remove a calendar group from a user?
+  - id: users.calendarGroups.ListCalendars
+    intent: List calendars in a calendar group
+    question: How do I see all the calendars in one user calendar group?
+  - id: users.calendarGroups.CreateCalendars
+    intent: Create a calendar in a calendar group
+    question: How do I add a new calendar to a user's calendar group?
+  - id: users.calendarGroups.GetCalendars
+    intent: Get a calendar in a calendar group
+    question: What are the details of one calendar in a calendar group?
+  phrasing_ops: 54
   slug: microsoft-graph-users-calendargroup-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users.chat API from Microsoft Graph, for users.chat.
   name: Microsoft Graph Users.chat API
+  phrasing_intents:
+  - id: users.ListChats
+    intent: List a user's chats
+    question: Which chats is a given user a member of?
+  - id: users.CreateChats
+    intent: Create a chat for a user
+    question: How do I start a new chat in Microsoft Teams for a user?
+  - id: users.GetChats
+    intent: Get a chat
+    question: What is the topic and members of one chat?
+  - id: users.UpdateChats
+    intent: Update a chat
+    question: How do I rename a chat or change its topic?
+  - id: users.DeleteChats
+    intent: Delete a chat
+    question: How do I remove a chat from a user's list?
+  - id: users.chats.ListInstalledApps
+    intent: List apps installed in a chat
+    question: Which apps are installed in a chat?
+  - id: users.chats.CreateInstalledApps
+    intent: Install an app in a chat
+    question: How do I add an app to a chat?
+  - id: users.chats.GetInstalledApps
+    intent: Get an app installed in a chat
+    question: What app is installed at a given installation ID in a chat?
+  phrasing_ops: 134
   slug: microsoft-graph-users-chat-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.cloudClipboardRoot API from Microsoft Graph, for users.cloudclipboardroot.
   name: Microsoft Graph Users.cloud Clipboard Root API
+  phrasing_intents:
+  - id: users.GetCloudClipboard
+    intent: Get a user's cloud clipboard
+    question: What is stored on a user's cloud clipboard?
+  - id: users.UpdateCloudClipboard
+    intent: Update a user's cloud clipboard
+    question: Can I change the cloudClipboard object for a user?
+  - id: users.DeleteCloudClipboard
+    intent: Clear a user's cloud clipboard
+    question: How do I clear everything from a user's cloud clipboard?
+  - id: users.cloudClipboard.ListItems
+    intent: List a user's cloud clipboard items
+    question: What items are on a user's cloud clipboard?
+  - id: users.cloudClipboard.CreateItems
+    intent: Add clipboard items to a user's cloud clipboard
+    question: How do I add a copied piece of a document to a user's cloud clipboard?
+  - id: users.cloudClipboard.GetItems
+    intent: Get one item from a user's cloud clipboard
+    question: What payloads are inside a specific clipboard item?
+  - id: users.cloudClipboard.UpdateItems
+    intent: Update one item on a user's cloud clipboard
+    question: Can I change the payloads of an existing clipboard item?
+  - id: users.cloudClipboard.DeleteItems
+    intent: Remove one item from a user's cloud clipboard
+    question: How do I remove a single item from a user's cloud clipboard?
+  phrasing_ops: 9
   slug: microsoft-graph-users-cloudclipboardroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.cloudPC API from Microsoft Graph, for users.cloudpc.
   name: Microsoft Graph Users.cloud PC API
+  phrasing_intents:
+  - id: users.ListCloudPCs
+    intent: List a user's Cloud PCs
+    question: Which Cloud PCs are assigned to a user?
+  - id: users.CreateCloudPCs
+    intent: Provision a Cloud PC for a user
+    question: How do I provision a Cloud PC for a user?
+  - id: users.GetCloudPCs
+    intent: Get a user's Cloud PC
+    question: What image and provisioning policy does a user's Cloud PC use?
+  - id: users.UpdateCloudPCs
+    intent: Update a user's Cloud PC
+    question: Can I change the display name of a Cloud PC a user owns?
+  - id: users.DeleteCloudPCs
+    intent: Delete a user's Cloud PC
+    question: How do I remove a Cloud PC from a user?
+  - id: users.user.cloudPCs.cloudPC.endGracePeriod
+    intent: End a Cloud PC's grace period
+    question: How do I deprovision a Cloud PC immediately instead of waiting out its grace period?
+  - id: users.user.cloudPCs.cloudPC.reboot
+    intent: Reboot a Cloud PC
+    question: How do I restart a user's Cloud PC?
+  - id: users.user.cloudPCs.cloudPC.rename
+    intent: Rename a cloud PC
+    question: How do I rename the display name of a Cloud PC for a user?
+  phrasing_ops: 14
   slug: microsoft-graph-users-cloudpc-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users.contact API from Microsoft Graph, for users.contact.
   name: Microsoft Graph Users.contact API
+  phrasing_intents:
+  - id: users.ListContacts
+    intent: List a user's contacts
+    question: How do I list all the contacts in a user's address book?
+  - id: users.CreateContacts
+    intent: Add a contact to a user's address book
+    question: How do I add a new person to a user's contacts?
+  - id: users.GetContacts
+    intent: Get one contact from a user's address book
+    question: How do I look up a single contact by ID?
+  - id: users.UpdateContacts
+    intent: Update a contact in a user's address book
+    question: How do I change an existing contact's email address?
+  - id: users.DeleteContacts
+    intent: Delete a contact from a user's address book
+    question: How do I remove a contact from a user's address book?
+  - id: users.contacts.ListExtensions
+    intent: List a contact's extensions
+    question: How do I see the open extensions on a contact?
+  - id: users.contacts.CreateExtensions
+    intent: Add an extension to a contact
+    question: How do I attach a custom property to a contact?
+  - id: users.contacts.GetExtensions
+    intent: Get one extension on a contact
+    question: How do I read a single extension on a contact?
+  phrasing_ops: 19
   slug: microsoft-graph-users-contact-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.contactFolder API from Microsoft Graph, for users.contactfolder.
   name: Microsoft Graph Users.contact Folder API
+  phrasing_intents:
+  - id: users.ListContactFolders
+    intent: List a user's contact folders
+    question: What contact folders does a user have?
+  - id: users.CreateContactFolders
+    intent: Create a contact folder
+    question: How do I create a new folder to organize contacts?
+  - id: users.GetContactFolders
+    intent: Get a contact folder
+    question: What is in a particular contact folder?
+  - id: users.UpdateContactFolders
+    intent: Rename a contact folder
+    question: Can I rename a contact folder?
+  - id: users.DeleteContactFolders
+    intent: Delete a contact folder
+    question: How do I delete a contact folder?
+  - id: users.contactFolders.ListChildFolders
+    intent: List the child folders of a folder
+    question: What folders are inside a contact folder?
+  - id: users.contactFolders.CreateChildFolders
+    intent: Create a child folder inside a folder
+    question: How do I create a subfolder inside a contact folder?
+  - id: users.contactFolders.GetChildFolders
+    intent: Get a child folder inside a folder
+    question: What is in one child folder of a folder?
+  phrasing_ops: 54
   slug: microsoft-graph-users-contactfolder-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.deviceManagementTroubleshootingEvent API from Microsoft Graph, for users.devicemanagementtroubleshootingevent.
   name: Microsoft Graph Users.device Management Troubleshooting Event API
+  phrasing_intents:
+  - id: users.ListDeviceManagementTroubleshootingEvents
+    intent: List a user's device troubleshooting events
+    question: What troubleshooting events have been recorded for a user's devices?
+  - id: users.CreateDeviceManagementTroubleshootingEvents
+    intent: Record a device troubleshooting event for a user
+    question: How do I log a troubleshooting event for a user's device?
+  - id: users.GetDeviceManagementTroubleshootingEvents
+    intent: Get a device troubleshooting event
+    question: What happened in a specific device troubleshooting event?
+  - id: users.UpdateDeviceManagementTroubleshootingEvents
+    intent: Update a device troubleshooting event
+    question: Can I change the correlation ID on an existing troubleshooting event?
+  - id: users.DeleteDeviceManagementTroubleshootingEvents
+    intent: Delete a device troubleshooting event
+    question: How do I remove a troubleshooting event from a user's device?
+  - id: users.deviceManagementTroubleshootingEvents.GetCount-3623
+    intent: Count a user's device troubleshooting events
+    question: How many troubleshooting events exist for a user?
+  phrasing_ops: 6
   slug: microsoft-graph-users-devicemanagementtroubleshootingevent-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.directoryObject API from Microsoft Graph, for users.directoryobject.
   name: Microsoft Graph Users.directory Object API
+  phrasing_intents:
+  - id: users.ListCreatedObjects
+    intent: List directory objects a user created
+    question: Which directory objects has a given user created?
+  - id: users.GetCreatedObjects
+    intent: Get one directory object a user created
+    question: Can I fetch a single directory object a user created?
+  - id: users.GetCreatedObjects.AsServicePrincipal
+    intent: Get a created service principal
+    question: Can I read a service principal a user created?
+  - id: users.createdObjects.GetCount-c0ed
+    intent: Count directory objects a user created
+    question: How many directory objects has a user created?
+  - id: users.ListCreatedObjects.AsServicePrincipal
+    intent: List service principals a user created
+    question: Which service principals has a user created?
+  - id: users.CreatedObjects.GetCount.AsServicePrincipal-1751
+    intent: Count service principals a user created
+    question: How many service principals has a user created?
+  - id: users.ListDirectReports
+    intent: List direct reports of a user
+    question: Who reports directly to a given user?
+  - id: users.GetDirectReports
+    intent: Get one direct report of a user
+    question: Can I fetch a single direct report of a user?
+  phrasing_ops: 89
   slug: microsoft-graph-users-directoryobject-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users.drive API from Microsoft Graph, for users.drive.
   name: Microsoft Graph Users.drive API
+  phrasing_intents:
+  - id: users.GetDrive
+    intent: Get a user's OneDrive
+    question: How do I get the OneDrive for a user?
+  - id: users.ListDrives
+    intent: List drives available to a user
+    question: Which drives does a user have access to?
+  - id: users.GetDrives
+    intent: Get a specific drive for a user
+    question: How do I fetch one drive by its ID for a user?
+  - id: users.drives.GetCount-7cd7
+    intent: Count a user's drives
+    question: How many drives does a user have?
+  phrasing_ops: 4
   slug: microsoft-graph-users-drive-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.employeeExperienceUser API from Microsoft Graph, for users.employeeexperienceuser.
   name: Microsoft Graph Users.employee Experience User API
+  phrasing_intents:
+  - id: users.GetEmployeeExperience
+    intent: Get a user's Viva Engage experience
+    question: What roles and learning activities are assigned to a user in Viva Engage?
+  - id: users.UpdateEmployeeExperience
+    intent: Update a user's Viva Engage experience
+    question: How do I change the roles or learning activities in a user's Viva Engage experience?
+  - id: users.DeleteEmployeeExperience
+    intent: Delete a user's Viva Engage experience
+    question: How do I clear a user's Viva Engage experience profile?
+  - id: users.employeeExperience.ListAssignedRoles
+    intent: List a user's Viva Engage roles
+    question: Which Viva Engage roles are assigned to a user?
+  - id: users.employeeExperience.CreateAssignedRoles
+    intent: Assign a new role to a user
+    question: How do I give a user a new Viva Engage role?
+  - id: users.employeeExperience.GetAssignedRoles
+    intent: Get one assigned role
+    question: What are the details of a single assigned role?
+  - id: users.employeeExperience.UpdateAssignedRoles
+    intent: Rename or reassign an assigned role
+    question: How do I rename a role assigned to a user?
+  - id: users.employeeExperience.DeleteAssignedRoles
+    intent: Remove an assigned role
+    question: How do I take a role away from a user?
+  phrasing_ops: 24
   slug: microsoft-graph-users-employeeexperienceuser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users.event API from Microsoft Graph, for users.event.
   name: Microsoft Graph Users.event API
+  phrasing_intents:
+  - id: users.ListCalendarView
+    intent: List calendar events for a date range
+    question: How do I get all the events on a user's calendar for a specific week?
+  - id: users.user.calendarView.delta
+    intent: Sync a user's calendar events incrementally
+    question: How do I sync a user's calendar events incrementally after the initial sync?
+  - id: users.ListEvents
+    intent: List a user's events
+    question: What events are on a user's calendar?
+  - id: users.CreateEvents
+    intent: Create an event on a user's calendar
+    question: How do I add a new meeting to a user's calendar?
+  - id: users.GetEvents
+    intent: Get one event on a user's calendar
+    question: How do I look up a single event on a user's calendar?
+  - id: users.UpdateEvents
+    intent: Update an event on a user's calendar
+    question: How do I change the time of an existing meeting on a user's calendar?
+  - id: users.DeleteEvents
+    intent: Delete an event from a user's calendar
+    question: How do I remove a meeting from a user's calendar?
+  - id: users.events.ListAttachments
+    intent: List attachments on an event
+    question: Which files are attached to a meeting on a user's calendar?
+  phrasing_ops: 32
   slug: microsoft-graph-users-event-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users extension API from Microsoft Graph, for users extension.
   name: Microsoft Graph Users extension API
+  phrasing_intents:
+  - id: users.ListExtensions
+    intent: List a user's open extensions
+    question: What custom extensions are defined on a user's profile?
+  - id: users.CreateExtensions
+    intent: Add an open extension to a user
+    question: How do I attach a custom extension to a user?
+  - id: users.GetExtensions
+    intent: Get one open extension on a user
+    question: Can I read a single custom extension on a user?
+  - id: users.UpdateExtensions
+    intent: Update an open extension on a user
+    question: Can I change the values of a user's custom extension?
+  - id: users.DeleteExtensions
+    intent: Delete an open extension from a user
+    question: How do I remove a custom extension from a user?
+  - id: users.extensions.GetCount-4b1c
+    intent: Count a user's open extensions
+    question: How many custom extensions does a user have?
+  phrasing_ops: 6
   slug: microsoft-graph-users-extension-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.inferenceClassification API from Microsoft Graph, for users.inferenceclassification.
   name: Microsoft Graph Users.inference Classification API
+  phrasing_intents:
+  - id: users.GetInferenceClassification
+    intent: Get a user's inbox relevance classification
+    question: How do I see which emails a user has marked as focused versus other?
+  - id: users.UpdateInferenceClassification
+    intent: Update a user's inbox relevance classification
+    question: Can I change how a user's inbox relevance classification works?
+  - id: users.inferenceClassification.ListOverrides
+    intent: List a user's inbox sender overrides
+    question: Which senders does a user always classify as focused or other?
+  - id: users.inferenceClassification.CreateOverrides
+    intent: Add a sender to a user's inbox classification overrides
+    question: How do I make a user's inbox always put mail from a specific sender in focused?
+  - id: users.inferenceClassification.GetOverrides
+    intent: Get one inbox classification override
+    question: What sender and classification does a specific inbox override use?
+  - id: users.inferenceClassification.UpdateOverrides
+    intent: Change an inbox sender override
+    question: Can I change the sender or classification of an existing inbox override?
+  - id: users.inferenceClassification.DeleteOverrides
+    intent: Remove an inbox sender override
+    question: How do I stop a sender from being classified as focused for a user?
+  - id: users.inferenceClassification.overrides.GetCount-f355
+    intent: Count a user's inbox classification overrides
+    question: How many sender overrides does a user have for inbox classification?
+  phrasing_ops: 8
   slug: microsoft-graph-users-inferenceclassification-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.itemInsights API from Microsoft Graph, for users.iteminsights.
   name: Microsoft Graph Users.item Insights API
+  phrasing_intents:
+  - id: users.GetInsights
+    intent: Get a user's insights
+    question: What does the insights object contain for a user?
+  - id: users.UpdateInsights
+    intent: Update a user's insights
+    question: Can I update a user's insights by user ID?
+  - id: users.DeleteInsights
+    intent: Delete a user's insights
+    question: How do I clear all insights for a user?
+  - id: users.insights.ListShared
+    intent: List documents shared with or by a user
+    question: Which documents has a user shared or been shared with?
+  - id: users.insights.CreateShared
+    intent: Record a shared document insight
+    question: How do I record that a user shared a document?
+  - id: users.insights.GetShared
+    intent: Get one shared document insight
+    question: What details are stored for a single shared document insight?
+  - id: users.insights.UpdateShared
+    intent: Update a shared document insight
+    question: Can I change the sharing method on a shared document insight?
+  - id: users.insights.DeleteShared
+    intent: Delete a shared document insight
+    question: How do I remove a shared document insight?
+  phrasing_ops: 25
   slug: microsoft-graph-users-iteminsights-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.licenseDetails API from Microsoft Graph, for users.licensedetails.
   name: Microsoft Graph Users.license Details API
+  phrasing_intents:
+  - id: users.ListLicenseDetails
+    intent: List a user's license details
+    question: Which Microsoft 365 licenses is a user assigned?
+  - id: users.CreateLicenseDetails
+    intent: Assign a license to a user
+    question: How do I assign a new license to a user?
+  - id: users.GetLicenseDetails
+    intent: Get a user's license detail
+    question: What service plans are included in a specific license detail?
+  - id: users.UpdateLicenseDetails
+    intent: Update a user's license detail
+    question: Can I change the service plans on an existing license detail?
+  - id: users.DeleteLicenseDetails
+    intent: Remove a license detail from a user
+    question: How do I remove a license detail from a user?
+  - id: users.licenseDetails.GetCount-a83d
+    intent: Count a user's license details
+    question: How many license details does a user have?
+  - id: users.user.licenseDetails.getTeamsLicensingDetails
+    intent: Check a user's Teams license status
+    question: Does a user have a Teams license?
+  phrasing_ops: 7
   slug: microsoft-graph-users-licensedetails-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.mailboxSettings API from Microsoft Graph, for users.mailboxsettings.
   name: Microsoft Graph Users.mailbox Settings API
+  phrasing_intents:
+  - id: users.GetMailboxSettings
+    intent: Get a user's mailbox settings
+    question: What time zone and language are set on a user's mailbox?
+  - id: users.UpdateMailboxSettings
+    intent: Update a user's mailbox settings
+    question: How do I set a user's mailbox time zone?
+  phrasing_ops: 2
   slug: microsoft-graph-users-mailboxsettings-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.mailFolder API from Microsoft Graph, for users.mailfolder.
   name: Microsoft Graph Users.mail Folder API
+  phrasing_intents:
+  - id: users.ListMailFolders
+    intent: List a user's mail folders
+    question: What mail folders does a user have in their mailbox?
+  - id: users.CreateMailFolders
+    intent: Create a mail folder
+    question: How do I create a new folder inside a user's mailbox?
+  - id: users.GetMailFolders
+    intent: Get a mail folder
+    question: What are the details of one mail folder in a user's mailbox?
+  - id: users.UpdateMailFolders
+    intent: Rename or update a mail folder
+    question: How do I rename a folder in a user's mailbox?
+  - id: users.DeleteMailFolders
+    intent: Delete a mail folder
+    question: How do I delete a folder from a user's mailbox?
+  - id: users.mailFolders.ListChildFolders
+    intent: List the child folders of a mail folder
+    question: What folders sit inside a given mail folder?
+  - id: users.mailFolders.CreateChildFolders
+    intent: Create a child folder inside a mail folder
+    question: How do I create a subfolder inside an existing mail folder?
+  - id: users.mailFolders.GetChildFolders
+    intent: Get a child folder of a mail folder
+    question: What are the details of one child folder inside a mail folder?
+  phrasing_ops: 96
   slug: microsoft-graph-users-mailfolder-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.managedAppRegistration API from Microsoft Graph, for users.managedappregistration.
   name: Microsoft Graph Users.managed App Registration API
+  phrasing_intents:
+  - id: users.ListManagedAppRegistrations
+    intent: List a user's managed app registrations
+    question: Which managed app registrations belong to a user?
+  - id: users.GetManagedAppRegistrations
+    intent: Get one managed app registration
+    question: What are the details of a single app registration a user owns?
+  - id: users.managedAppRegistrations.GetCount-9add
+    intent: Count a user's managed app registrations
+    question: How many managed app registrations does a user have?
+  phrasing_ops: 3
   slug: microsoft-graph-users-managedappregistration-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.managedDevice API from Microsoft Graph, for users.manageddevice.
   name: Microsoft Graph Users.managed Device API
+  phrasing_intents:
+  - id: users.ListManagedDevices
+    intent: List a user's managed devices
+    question: Which devices are managed by a particular user?
+  - id: users.CreateManagedDevices
+    intent: Enroll a new managed device for a user
+    question: How do I enroll a new iPhone into Intune for a user?
+  - id: users.GetManagedDevices
+    intent: Get one managed device for a user
+    question: What is the compliance state of a specific device enrolled for a user?
+  - id: users.UpdateManagedDevices
+    intent: Update a managed device's notes or category
+    question: Can I change the notes on a managed device?
+  - id: users.DeleteManagedDevices
+    intent: Unenroll a managed device from a user
+    question: How do I remove a device from a user's managed devices?
+  - id: users.managedDevices.GetDeviceCategory
+    intent: Get a managed device's device category
+    question: Which device category is a managed device assigned to?
+  - id: users.managedDevices.UpdateDeviceCategory
+    intent: Change a device's category
+    question: How do I move a user's managed device into a different device category?
+  - id: users.managedDevices.DeleteDeviceCategory
+    intent: Remove a managed device's device category
+    question: How do I clear the device category on a managed device?
+  phrasing_ops: 59
   slug: microsoft-graph-users-manageddevice-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users.message API from Microsoft Graph, for users.message.
   name: Microsoft Graph Users.message API
+  phrasing_intents:
+  - id: users.ListMessages
+    intent: List a user's messages
+    question: How do I see all the messages in a user's mailbox?
+  - id: users.CreateMessages
+    intent: Send a new email
+    question: How do I send an email from a user's mailbox?
+  - id: users.GetMessages
+    intent: Get one message from a user
+    question: How do I read a single email from a user's mailbox?
+  - id: users.UpdateMessages
+    intent: Update a message in a user's mailbox
+    question: How do I change the subject or body of an existing email?
+  - id: users.DeleteMessages
+    intent: Delete a message from a user
+    question: How do I delete an email from a user's mailbox?
+  - id: users.GetMessagesContent
+    intent: Download a message's content
+    question: How do I download the raw content of an email?
+  - id: users.UpdateMessagesContent
+    intent: Replace a message's content
+    question: How do I overwrite the content of an existing email?
+  - id: users.DeleteMessagesContent
+    intent: Remove a message's content
+    question: How do I clear the content of an existing email?
+  phrasing_ops: 32
   slug: microsoft-graph-users-message-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.oAuth2PermissionGrant API from Microsoft Graph, for users.oauth2permissiongrant.
   name: Microsoft Graph Users.o Auth2 Permission Grant API
+  phrasing_intents:
+  - id: users.ListOauth2PermissionGrants
+    intent: List a user's delegated permission grants
+    question: Which client apps have been granted delegated permissions on behalf of a user?
+  - id: users.GetOauth2PermissionGrants
+    intent: Get one user's delegated permission grant
+    question: How do I look up a single OAuth2 permission grant a user has?
+  - id: users.oauth2PermissionGrants.GetCount-fb7b
+    intent: Count a user's delegated permission grants
+    question: How many delegated permission grants does a user have?
+  phrasing_ops: 3
   slug: microsoft-graph-users-oauth2permissiongrant-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
@@ -2658,101 +12849,564 @@ apis:
   baseurl_source: declared
   description: The users.onlineMeeting API from Microsoft Graph, for users.onlinemeeting.
   name: Microsoft Graph Users.online Meeting API
+  phrasing_intents:
+  - id: users.ListOnlineMeetings
+    intent: List a user's online meetings
+    question: What Teams online meetings does a user have scheduled?
+  - id: users.CreateOnlineMeetings
+    intent: Schedule an online meeting
+    question: How do I schedule a Teams meeting for a user?
+  - id: users.GetOnlineMeetings
+    intent: Get an online meeting
+    question: What are the join details and attendees of one meeting?
+  - id: users.UpdateOnlineMeetings
+    intent: Update an online meeting
+    question: Can I reschedule an existing online meeting?
+  - id: users.DeleteOnlineMeetings
+    intent: Delete an online meeting
+    question: How do I cancel a Teams meeting a user scheduled?
+  - id: users.onlineMeetings.ListAttendanceReports
+    intent: List attendance reports for a meeting
+    question: What attendance reports exist for a Teams meeting?
+  - id: users.onlineMeetings.CreateAttendanceReports
+    intent: Create an attendance report for a meeting
+    question: How do I generate an attendance report for a Teams meeting?
+  - id: users.onlineMeetings.GetAttendanceReports
+    intent: Get an attendance report
+    question: What did the attendance report for a meeting say?
+  phrasing_ops: 50
   slug: microsoft-graph-users-onlinemeeting-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.outlookUser API from Microsoft Graph, for users.outlookuser.
   name: Microsoft Graph Users.outlook User API
+  phrasing_intents:
+  - id: users.GetOutlook
+    intent: Get a user's Outlook profile
+    question: How do I see the Outlook settings of a user?
+  - id: users.outlook.ListMasterCategories
+    intent: List a user's Outlook categories
+    question: What categories are defined in a user's mailbox?
+  - id: users.outlook.CreateMasterCategories
+    intent: Create an Outlook category
+    question: How do I add a new category to a user's mailbox?
+  - id: users.outlook.GetMasterCategories
+    intent: Get an Outlook category
+    question: What color is a specific Outlook category?
+  - id: users.outlook.UpdateMasterCategories
+    intent: Update an Outlook category
+    question: How do I rename an existing Outlook category?
+  - id: users.outlook.DeleteMasterCategories
+    intent: Delete an Outlook category
+    question: How do I remove a category from a user's mailbox?
+  - id: users.outlook.masterCategories.GetCount-8560
+    intent: Count a user's Outlook categories
+    question: How many categories does a user have in their mailbox?
+  - id: users.user.outlook.supportedLanguages
+    intent: List languages a user's mailbox supports
+    question: Which languages can a user's mailbox be set to?
+  phrasing_ops: 10
   slug: microsoft-graph-users-outlookuser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users.person API from Microsoft Graph, for users.person.
   name: Microsoft Graph Users.person API
+  phrasing_intents:
+  - id: users.ListPeople
+    intent: List people relevant to a user
+    question: Who are the people my user is connected to?
+  - id: users.GetPeople
+    intent: Get one person relevant to a user
+    question: Can I fetch a single person my user is connected to?
+  - id: users.people.GetCount-d516
+    intent: Count people relevant to a user
+    question: How many people are relevant to a user?
+  phrasing_ops: 3
   slug: microsoft-graph-users-person-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.plannerUser API from Microsoft Graph, for users.planneruser.
   name: Microsoft Graph Users.planner User API
+  phrasing_intents:
+  - id: users.GetPlanner
+    intent: Get a user's Planner plan
+    question: Does a Planner plan exist for a given user?
+  - id: users.UpdatePlanner
+    intent: Update a user's Planner plan
+    question: Can I change the Planner plan on a user?
+  - id: users.DeletePlanner
+    intent: Delete a user's Planner plan
+    question: How do I remove Planner from a user?
+  - id: users.planner.ListPlans
+    intent: List a user's Planner plans
+    question: Which Planner plans exist for a user?
+  - id: users.planner.CreatePlans
+    intent: Create a Planner plan for a user
+    question: How do I create a Planner plan for a user?
+  - id: users.planner.GetPlans
+    intent: Get a Planner plan of a user
+    question: Can I read one Planner plan on a user?
+  - id: users.planner.UpdatePlans
+    intent: Update a Planner plan of a user
+    question: Can I rename a Planner plan on a user?
+  - id: users.planner.DeletePlans
+    intent: Delete a Planner plan of a user
+    question: How do I delete a Planner plan from a user?
+  phrasing_ops: 72
   slug: microsoft-graph-users-planneruser-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users.presence API from Microsoft Graph, for users.presence.
   name: Microsoft Graph Users.presence API
+  phrasing_intents:
+  - id: users.GetPresence
+    intent: Get a user's presence
+    question: Is a given user available or busy right now?
+  - id: users.UpdatePresence
+    intent: Update a user's presence
+    question: How do I change a user's presence status manually?
+  - id: users.DeletePresence
+    intent: Delete a user's presence
+    question: Can I clear a user's presence record entirely?
+  - id: users.user.presence.clearAutomaticLocation
+    intent: Clear a user's automatic work location
+    question: How do I remove the automatically detected work location for a user?
+  - id: users.user.presence.clearLocation
+    intent: Clear a user's work location signals
+    question: Can I clear both manual and automatic work location signals for a user?
+  - id: users.user.presence.clearPresence
+    intent: Clear a user's presence session
+    question: How do I end my own presence session?
+  - id: users.user.presence.clearUserPreferredPresence
+    intent: Clear a user's preferred presence
+    question: How do I stop a user's preferred presence from showing?
+  - id: users.user.presence.setAutomaticLocation
+    intent: Set a user's automatic work location
+    question: How do I set a user's work location automatically from a place ID?
+  phrasing_ops: 12
   slug: microsoft-graph-users-presence-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.profilePhoto API from Microsoft Graph, for users.profilephoto.
   name: Microsoft Graph Users.profile Photo API
+  phrasing_intents:
+  - id: users.GetPhoto
+    intent: Get a user's profile photo
+    question: How do I fetch the profile photo of a user?
+  - id: users.UpdatePhoto
+    intent: Replace a user's profile photo
+    question: How do I upload a new profile photo for a user?
+  - id: users.DeletePhoto
+    intent: Remove a user's profile photo
+    question: How do I remove a user's profile photo?
+  - id: users.GetPhotoContent
+    intent: Download a user's profile photo
+    question: How do I download the raw image of a user's profile photo?
+  - id: users.UpdatePhotoContent
+    intent: Upload a user's profile photo image
+    question: How do I upload a new image as a user's profile photo?
+  - id: users.DeletePhotoContent
+    intent: Delete a user's default profile photo
+    question: What happens if I delete the main profile photo of a user's account?
+  - id: users.ListPhotos
+    intent: List a user's profile photos
+    question: What profile photos does a user have in different sizes?
+  - id: users.GetPhotos
+    intent: Get one profile photo's details for a user
+    question: How can I look up the metadata of one specific profile photo?
+  phrasing_ops: 11
   slug: microsoft-graph-users-profilephoto-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.resourceSpecificPermissionGrant API from Microsoft Graph, for users.resourcespecificpermissiongrant.
   name: Microsoft Graph Users.resource Specific Permission Grant API
+  phrasing_intents:
+  - id: users.ListPermissionGrants
+    intent: List a user's resource-specific permission grants
+    question: Which apps have been granted resource-specific access to a user?
+  - id: users.CreatePermissionGrants
+    intent: Grant a user resource-specific access to an app
+    question: How do I grant an app resource-specific access to a user?
+  - id: users.GetPermissionGrants
+    intent: Get a user's resource-specific permission grant
+    question: What does one resource-specific permission grant on a user look like?
+  - id: users.UpdatePermissionGrants
+    intent: Update a user's resource-specific permission grant
+    question: Can I change the permission type on an existing resource-specific grant?
+  - id: users.DeletePermissionGrants
+    intent: Revoke a user's resource-specific permission grant
+    question: How do I revoke an app's resource-specific access to a user?
+  - id: users.permissionGrants.GetCount-07aa
+    intent: Count a user's resource-specific permission grants
+    question: How many resource-specific permission grants does a user have?
+  phrasing_ops: 6
   slug: microsoft-graph-users-resourcespecificpermissiongrant-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.scopedRoleMembership API from Microsoft Graph, for users.scopedrolemembership.
   name: Microsoft Graph Users.scoped Role Membership API
+  phrasing_intents:
+  - id: users.ListScopedRoleMemberOf
+    intent: List a user's scoped role memberships
+    question: Which directory roles is a user scoped to in an administrative unit?
+  - id: users.CreateScopedRoleMemberOf
+    intent: Add a user to a scoped role
+    question: How do I give a user a role scoped to an administrative unit?
+  - id: users.GetScopedRoleMemberOf
+    intent: Get a scoped role membership
+    question: What role and administrative unit does a scoped membership cover?
+  - id: users.UpdateScopedRoleMemberOf
+    intent: Update a scoped role membership
+    question: Can I change the administrative unit a scoped role membership is scoped to?
+  - id: users.DeleteScopedRoleMemberOf
+    intent: Remove a user from a scoped role
+    question: How do I unscope a user from a directory role?
+  - id: users.scopedRoleMemberOf.GetCount-0e30
+    intent: Count a user's scoped role memberships
+    question: How many scoped role memberships does a user have?
+  phrasing_ops: 6
   slug: microsoft-graph-users-scopedrolemembership-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.serviceProvisioningError API from Microsoft Graph, for users.serviceprovisioningerror.
   name: Microsoft Graph Users.service Provisioning Error API
+  phrasing_intents:
+  - id: users.ListServiceProvisioningErrors
+    intent: List provisioning errors for a user
+    question: Why did provisioning fail for a particular user?
+  - id: users.ServiceProvisioningErrors.GetCount-bccc
+    intent: Count a user's provisioning errors
+    question: How many provisioning errors does a user have?
+  phrasing_ops: 2
   slug: microsoft-graph-users-serviceprovisioningerror-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users.site API from Microsoft Graph, for users.site.
   name: Microsoft Graph Users.site API
+  phrasing_intents:
+  - id: users.ListFollowedSites
+    intent: List sites a user follows
+    question: Which SharePoint sites does a user follow?
+  - id: users.GetFollowedSites
+    intent: Get a followed site
+    question: How do I look up one site a user follows?
+  - id: users.followedSites.GetCount-40c9
+    intent: Count sites a user follows
+    question: How many sites does a user follow?
+  - id: users.user.followedSites.add
+    intent: Follow sites
+    question: How do I follow a SharePoint site for a user?
+  - id: users.user.followedSites.remove
+    intent: Unfollow sites
+    question: How do I unfollow a SharePoint site?
+  phrasing_ops: 5
   slug: microsoft-graph-users-site-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users.team API from Microsoft Graph, for users.team.
   name: Microsoft Graph Users.team API
+  phrasing_intents:
+  - id: users.ListJoinedTeams
+    intent: List teams a user belongs to
+    question: Which Teams is a given user a member of?
+  - id: users.CreateJoinedTeams
+    intent: Join a user to a team
+    question: How do I add a user to a team?
+  - id: users.GetJoinedTeams
+    intent: Get a team a user belongs to
+    question: What are the details of one team a user belongs to?
+  - id: users.UpdateJoinedTeams
+    intent: Update a team a user belongs to
+    question: Can I change the description or visibility of a team a user belongs to?
+  - id: users.DeleteJoinedTeams
+    intent: Leave a team
+    question: How do I remove a user from a team?
+  - id: users.joinedTeams.ListAllChannels
+    intent: List incoming channels of a joined team
+    question: Which incoming channels does a team a user belongs to have?
+  - id: users.joinedTeams.GetAllChannels
+    intent: Get an incoming channel of a joined team
+    question: What are the details of one incoming channel in a team a user belongs to?
+  - id: users.joinedTeams.allChannels.GetCount-33d5
+    intent: Count incoming channels of a joined team
+    question: How many incoming channels does a team a user belongs to have?
+  phrasing_ops: 332
   slug: microsoft-graph-users-team-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users todo API from Microsoft Graph, for users todo.
   name: Microsoft Graph Users todo API
+  phrasing_intents:
+  - id: users.GetTodo
+    intent: Get the To Do service for a user
+    question: What To Do lists and tasks does a user have in Outlook?
+  - id: users.UpdateTodo
+    intent: Replace a user's todo lists
+    question: What's the way to replace the todo lists on a user's account?
+  - id: users.DeleteTodo
+    intent: Delete a user's To Do service
+    question: Can I clear a user's todo service entirely?
+  - id: users.todo.ListLists
+    intent: List a user's To Do task lists
+    question: What task lists exist in a user's To Do service?
+  - id: users.todo.CreateLists
+    intent: Create a task list in a user's To Do service
+    question: How do I create a new task list in a user's todo service?
+  - id: users.todo.GetLists
+    intent: Get one task list in a user's To Do service
+    question: What are the details of one task list in a user's todo service?
+  - id: users.todo.UpdateLists
+    intent: Update a task list in a user's To Do service
+    question: How do I rename a task list in a user's todo service?
+  - id: users.todo.DeleteLists
+    intent: Delete a task list from a user's To Do service
+    question: Can I delete a task list from a user's todo service?
+  phrasing_ops: 58
   slug: microsoft-graph-users-todo-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.user.Actions API from Microsoft Graph, for users.user.actions.
   name: Microsoft Graph Users.user.Actions API
+  phrasing_intents:
+  - id: users.user.assignLicense
+    intent: Assign or remove licenses for a user
+    question: How do I give a user a Microsoft 365 license?
+  - id: users.user.changePassword
+    intent: Change a user's password
+    question: How does a user reset their own password?
+  - id: users.user.checkMemberGroups
+    intent: Check which groups a user belongs to
+    question: Is a given user a member of certain security groups?
+  - id: users.user.checkMemberObjects
+    intent: Check membership in groups, roles or units
+    question: Can I check whether a user is a member of a directory role?
+  - id: users.user.exportPersonalData
+    intent: Export a user's personal data
+    question: How do I export a user's OneDrive data for a data subject request?
+  - id: users.user.findMeetingTimes
+    intent: Find meeting times for a user and attendees
+    question: How do I find the best meeting times and locations for a user and my attendees?
+  - id: users.user.getMailTips
+    intent: Get mail tips for a user
+    question: Can I check whether a user's mailbox is full or rejected outgoing mail?
+  - id: users.user.getMemberGroups
+    intent: List groups a user belongs to
+    question: Which security groups is a user a member of?
+  phrasing_ops: 20
   slug: microsoft-graph-users-user-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users user API from Microsoft Graph, for users user.
   name: Microsoft Graph Users user API
+  phrasing_intents:
+  - id: users.user.ListUser
+    intent: List users in the directory
+    question: Who are the users in my Microsoft Entra tenant?
+  - id: users.user.CreateUser
+    intent: Create a user account
+    question: How do I create a new user account in Microsoft Entra ID?
+  - id: users.user.GetUser
+    intent: Get a user's profile
+    question: What are the properties of a specific user?
+  - id: users.user.UpdateUser
+    intent: Update a user's profile
+    question: How do I change a user's job title or department?
+  - id: users.user.DeleteUser
+    intent: Delete a user account
+    question: How do I delete a user account?
+  - id: users.user.GetUserByUserPrincipalName
+    intent: Get a user by UPN
+    question: How do I look up a user's profile using their user principal name?
+  - id: users.user.UpdateUserByUserPrincipalName
+    intent: Update a user identified by their UPN
+    question: How do I edit a user's profile when all I have is their sign-in name (UPN)?
+  - id: users.user.DeleteUserByUserPrincipalName
+    intent: Delete a user by UPN
+    question: How do I remove a user from the directory using their user principal name?
+  phrasing_ops: 9
   slug: microsoft-graph-users-user-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.user.Functions API from Microsoft Graph, for users.user.functions.
   name: Microsoft Graph Users.user.Functions API
+  phrasing_intents:
+  - id: users.user.exportDeviceAndAppManagementData-1a02
+    intent: Export a user's device and app management data
+    question: How do I export all device and app management data for a user?
+  - id: users.user.exportDeviceAndAppManagementData-fd7c
+    intent: Export a paginated chunk of a user's device and app data
+    question: Can I export only a page of a user's device and app management data?
+  - id: users.user.getManagedAppDiagnosticStatuses
+    intent: Check app diagnostic status for a user
+    question: Are the managed apps on a user's devices validating correctly?
+  - id: users.user.getManagedAppPolicies
+    intent: List app restrictions for a user
+    question: What app restrictions apply to a user?
+  - id: users.user.getManagedDevicesWithAppFailures
+    intent: List devices with app failures for a user
+    question: Which devices of a user have apps failing?
+  - id: users.user.reminderView
+    intent: Get a user's reminders for a date range
+    question: What reminders does a user have between two dates?
+  - id: users.delta
+    intent: Track changes to the user collection
+    question: How do I get only the users created, updated or deleted since my last sync?
+  phrasing_ops: 7
   slug: microsoft-graph-users-user-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.userActivity API from Microsoft Graph, for users.useractivity.
   name: Microsoft Graph Users.user Activity API
+  phrasing_intents:
+  - id: users.ListActivities
+    intent: List a user's activities across devices
+    question: What has a given user been doing across their devices?
+  - id: users.CreateActivities
+    intent: Record a new activity for a user
+    question: How do I log a new activity for a user across devices?
+  - id: users.GetActivities
+    intent: Get one activity for a user
+    question: How do I read a single activity a user recorded?
+  - id: users.UpdateActivities
+    intent: Update a user activity
+    question: How do I change the status of an activity a user recorded?
+  - id: users.DeleteActivities
+    intent: Delete a user activity
+    question: How do I remove an activity a user recorded?
+  - id: users.activities.ListHistoryItems
+    intent: List a user activity's history sessions
+    question: How do I see the session history behind a user activity?
+  - id: users.activities.CreateHistoryItems
+    intent: Record a session in a user activity
+    question: How do I log a session inside an existing user activity?
+  - id: users.activities.GetHistoryItems
+    intent: Get one history session of a user activity
+    question: How do I read a single session inside a user activity?
+  phrasing_ops: 14
   slug: microsoft-graph-users-useractivity-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.userDataSecurityAndGovernance API from Microsoft Graph, for users.userdatasecurityandgovernance.
   name: Microsoft Graph Users.user Data Security And Governance API
+  phrasing_intents:
+  - id: users.GetDataSecurityAndGovernance
+    intent: Get a user's data security and governance settings
+    question: What data security and governance settings are configured for a user?
+  - id: users.UpdateDataSecurityAndGovernance
+    intent: Set a user's data security governance
+    question: How do I set the data security governance for an individual user?
+  - id: users.DeleteDataSecurityAndGovernance
+    intent: Delete a user's data security and governance settings
+    question: How do I clear a user's data security and governance settings?
+  - id: users.dataSecurityAndGovernance.GetActivities
+    intent: List a user's data security activities
+    question: What content processing and audit activities has a user had?
+  - id: users.dataSecurityAndGovernance.UpdateActivities
+    intent: Update a user's data security activities
+    question: How do I record content processing activities for a user?
+  - id: users.dataSecurityAndGovernance.DeleteActivities
+    intent: Delete a user's data security activities
+    question: How do I clear all activity logs for a user?
+  - id: users.dataSecurityAndGovernance.activities.ListContentActivities
+    intent: List a user's content processing activities
+    question: Which files has a user processed under data protection policies?
+  - id: users.dataSecurityAndGovernance.activities.CreateContentActivities
+    intent: Record a user's content processing
+    question: How do I log that a user processed protected content?
+  phrasing_ops: 35
   slug: microsoft-graph-users-userdatasecurityandgovernance-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.userSettings API from Microsoft Graph, for users.usersettings.
   name: Microsoft Graph Users.user Settings API
+  phrasing_intents:
+  - id: users.GetSettings
+    intent: Get a user's settings
+    question: What settings are stored for a user's profile?
+  - id: users.UpdateSettings
+    intent: Update a user's settings such as Delve and Exchange
+    question: How do I stop Delve from collecting my activity?
+  - id: users.DeleteSettings
+    intent: Delete a user's settings
+    question: How do I clear all settings for a user?
+  - id: users.settings.GetExchange
+    intent: List a user's Exchange mailboxes
+    question: Which Exchange mailboxes belong to a user?
+  - id: users.settings.GetItemInsights
+    intent: Get a user's item insights settings
+    question: Are meeting hour insights enabled for a user?
+  - id: users.settings.UpdateItemInsights
+    intent: Enable or disable a user's item insights
+    question: How do I turn on item insights for a user?
+  - id: users.settings.DeleteItemInsights
+    intent: Delete a user's item insights settings
+    question: How do I reset a user's item insights settings?
+  - id: users.settings.GetShiftPreferences
+    intent: Get a user's shift preferences
+    question: What shift preferences does a user have?
+  phrasing_ops: 50
   slug: microsoft-graph-users-usersettings-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.userSolutionRoot API from Microsoft Graph, for users.usersolutionroot.
   name: Microsoft Graph Users.user Solution Root API
+  phrasing_intents:
+  - id: users.GetSolutions
+    intent: Get a user's working time schedule triggers
+    question: Which working time schedule triggers are set on a user?
+  - id: users.UpdateSolutions
+    intent: Set a user's working time schedule
+    question: How do I set a user's working time schedule?
+  - id: users.DeleteSolutions
+    intent: Clear a user's working time schedule triggers
+    question: How do I clear all working time schedule triggers on a user?
+  - id: users.solutions.GetWorkingTimeSchedule
+    intent: Get a user's working time schedule
+    question: What working hours are set on a user?
+  - id: users.solutions.UpdateWorkingTimeSchedule
+    intent: Update a user's working time schedule
+    question: How do I change the working hours a user has set in Teams?
+  - id: users.solutions.DeleteWorkingTimeSchedule
+    intent: Clear a user's working time schedule
+    question: How do I clear a user's working hours?
+  - id: users.user.solutions.workingTimeSchedule.endWorkingTime
+    intent: End a user's working hours
+    question: How do I trigger the end-of-day policies for a user?
+  - id: users.user.solutions.workingTimeSchedule.startWorkingTime
+    intent: Start a user's working hours
+    question: How do I trigger the start-of-day policies for a user?
+  phrasing_ops: 8
   slug: microsoft-graph-users-usersolutionroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The users.userTeamwork API from Microsoft Graph, for users.userteamwork.
   name: Microsoft Graph Users.user Teamwork API
+  phrasing_intents:
+  - id: users.GetTeamwork
+    intent: Get a user's Teams region and locale
+    question: Which Microsoft Teams region and locale is a user set to?
+  - id: users.UpdateTeamwork
+    intent: Set a user's Teams region and locale
+    question: How do I change the region a user sees in Teams?
+  - id: users.DeleteTeamwork
+    intent: Clear a user's Teams region and locale settings
+    question: Can I reset a user's Teams region and locale back to default?
+  - id: users.teamwork.ListAssociatedTeams
+    intent: List teams a user is associated with
+    question: Which Teams is a user associated with?
+  - id: users.teamwork.CreateAssociatedTeams
+    intent: Associate a team with a user
+    question: How do I associate a new team with a user?
+  - id: users.teamwork.GetAssociatedTeams
+    intent: Get one team a user is associated with
+    question: What team info object is a user associated with?
+  - id: users.teamwork.UpdateAssociatedTeams
+    intent: Update a team a user is associated with
+    question: Can I edit a team info object a user is associated with?
+  - id: users.teamwork.DeleteAssociatedTeams
+    intent: Remove a team from a user's associations
+    question: How do I remove a team from a user's associations?
+  phrasing_ops: 23
   slug: microsoft-graph-users-userteamwork-api
 artifact_total: 5919
 asyncapis:
@@ -5417,7 +16071,7 @@ common:
   url: finops/microsoft-graph-finops.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-graph/capabilities/microsoft-graph-capability-edges.yml
-  title: ''
+  title: Microsoft Graph Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-graph-capability-edges.yml
 - group: build
@@ -5440,31 +16094,31 @@ common:
   type: DomainSecurity
   url: security/microsoft-graph-domain-security.yml
 - group: start
-  title: ''
+  title: Portal
   type: Portal
   url: https://learn.microsoft.com/en-us/graph/api/overview?view=graph-rest-1.0
 - group: operate
-  title: ''
+  title: Change Log
   type: ChangeLog
   url: https://developer.microsoft.com/en-us/graph/changelog/?showfilters=false
 - group: build
-  title: ''
+  title: SDKs
   type: SDKs
   url: https://learn.microsoft.com/en-us/graph/sdks/sdks-overview?context=graph%2Fapi%2F1.0&view=graph-rest-1.0
 - group: design
-  title: ''
+  title: Versioning
   type: Versioning
   url: https://learn.microsoft.com/en-us/graph/versioning-and-support?view=graph-rest-1.0
 - group: commercial
-  title: ''
+  title: Terms Of Service
   type: TermsOfService
   url: https://learn.microsoft.com/en-us/legal/microsoft-apis/terms-of-use?context=graph%2Fcontext&view=graph-rest-1.0
 - group: start
-  title: ''
+  title: Getting Started
   type: GettingStarted
   url: https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-overview?view=graph-rest-1.0
 - group: other
-  title: ''
+  title: Explorer
   type: Explorer
   url: https://developer.microsoft.com/en-us/graph/graph-explorer
 - group: company
@@ -5524,11 +16178,11 @@ common:
   type: Support
   url: https://developer.microsoft.com/en-us/graph/support
 - group: operate
-  title: ''
+  title: What Is New
   type: ChangeLog
   url: https://learn.microsoft.com/en-us/graph/whats-new-overview
 - group: start
-  title: ''
+  title: Use The API
   type: GettingStarted
   url: https://learn.microsoft.com/en-us/graph/use-the-api
 - group: learn
@@ -5575,6 +16229,10 @@ common:
   title: ''
   type: Client Libraries
   url: https://learn.microsoft.com/en-us/graph/sdks/sdk-installation
+- group: build
+  title: ''
+  type: Integrations
+  url: https://www.microsoft.com/en-us/marketplace
 - group: commercial
   href: https://artifacts.apis.io/microsoft-graph/terms/microsoft-graph-terms-of-service.yml
   title: ''
@@ -5601,7 +16259,7 @@ common:
   type: DataLicense
   url: data-license/microsoft-graph-data-license.yml
 - group: agent
-  title: ''
+  title: Agent Skills
   type: AgentSkills
   url: https://github.com/microsoftgraph/dev-skills
 created: '2025-08-20'
@@ -19225,12 +29883,12 @@ overview: 'Microsoft Graph publishes 72 API contracts, indexed on the [APIs.io](
   The Microsoft Graph catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Microsoft Graph''s developer surface includes changelog, developer portal, getting-started guide, engineering blog, Stack Overflow tag, code examples, documentation, and 68 more developer resources.'
+  Microsoft Graph''s developer surface includes changelog, developer portal, getting-started guide, engineering blog, Stack Overflow tag, code examples, documentation, and 69 more developer resources.'
 plans:
 - name: Microsoft Graph Plans Pricing
   plan_count: 0
   slug: microsoft-graph-plans-pricing
-random_paper: 17
+random_paper: 37
 rate_limits:
 - limit_count: 18
   name: Microsoft Graph Rate Limits
@@ -19273,14 +29931,14 @@ rules:
   slug: microsoft-graph-rules
 score:
   band: exemplar
-  composite: 69.8
+  composite: 70.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 2.53
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 32.0
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -19290,7 +29948,7 @@ score:
       weight: 0.1
     base: 62.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.81
+    uncapped: 70.05
   coverage:
     artifact_dirs: 46
     catalog_earned: 68.8
@@ -19298,7 +29956,7 @@ score:
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.3
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
@@ -19306,7 +29964,7 @@ score:
     developer_ergonomics: 62.2
     discoverability: 91.7
     operational_transparency: 83.3
-  previous_composite: 70.1
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -19322,9 +29980,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 32.0
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

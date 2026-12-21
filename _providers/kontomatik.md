@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: partial
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-12-12'
+  score: 21.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -199,7 +203,7 @@ collections:
 common:
 - group: other
   href: https://artifacts.apis.io/kontomatik/capabilities/kontomatik-capability-edges.yml
-  title: ''
+  title: Kontomatik Business Capability Map
   type: CapabilityMap
   url: capabilities/kontomatik-capability-edges.yml
 - group: build
@@ -235,47 +239,47 @@ common:
   type: Portal
   url: https://kontomatik.com
 - group: docs
-  title: ''
+  title: Kontomatik Developer Portal
   type: Documentation
   url: https://developer.kontomatik.com/
 - group: docs
-  title: ''
+  title: Unified Documentation
   type: Documentation
   url: https://developer.kontomatik.com/docs/
 - group: start
-  title: ''
+  title: First Steps
   type: GettingStarted
   url: https://developer.kontomatik.com/first-steps/
 - group: docs
-  title: ''
+  title: API Overview
   type: Documentation
   url: https://developer.kontomatik.com/first-steps/api-overview/
 - group: docs
-  title: ''
+  title: Getting API Access
   type: Documentation
   url: https://developer.kontomatik.com/first-steps/getting-api-access/
 - group: docs
-  title: ''
+  title: Insight Client Portal Guide
   type: Documentation
   url: https://developer.kontomatik.com/first-steps/insight/
 - group: docs
-  title: ''
+  title: User Guides
   type: Documentation
   url: https://developer.kontomatik.com/user-guides/
 - group: operate
-  title: ''
+  title: FAQ
   type: Support
   url: https://developer.kontomatik.com/faq/
 - group: start
-  title: ''
+  title: Insight Client Portal
   type: Signup
   url: https://insight.kontomatik.com/
 - group: operate
-  title: ''
+  title: Contact
   type: Support
   url: https://kontomatik.com/contact
 - group: start
-  title: ''
+  title: Book a Demo
   type: Signup
   url: https://calendly.com/dominik-wolski-kontomatik/demo-call
 - group: company
@@ -409,7 +413,7 @@ plans:
 - name: Kontomatik Plans Pricing
   plan_count: 2
   slug: kontomatik-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Kontomatik Rate Limits
@@ -440,24 +444,24 @@ rules:
   slug: kontomatik-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 43.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: -0.72
       facet: regulatory
       mean: 20.4
-      score: 12.6
+      score: 15.6
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: -0.71
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 0.0
       weight: 0.1
     base: 44.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.38
+    uncapped: 43.05
   coverage:
     artifact_dirs: 26
     catalog_earned: 66.0
@@ -465,7 +469,7 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: -2.3
   facets:
     access_clarity: 31.9
     contract_governance: 27.3
@@ -481,7 +485,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 45.6
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     contracts:
@@ -494,13 +498,13 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 12.6
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 15.6
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/kontomatik/kontomatik-2026-06-20T184134.png
 security:
 - kind: authentication

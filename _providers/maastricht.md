@@ -10,36 +10,51 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-21'
+  score: 44.2
+  scored_at: '2026-12-20'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Maastricht University Agentic Access
+  operation_count: 1
+  slug: maastricht-agentic-access
+  summary_line: 1 operation
 api_count: 1
 apis:
 - description: 'Maastricht University runs its own identity provider on login.maastrichtuniversity.nl and publishes two machine-readable discovery documents without authentication: an OpenID Connect configuration (is'
@@ -75,8 +90,67 @@ apis:
   description: OAI-PMH 2.0 verbs. Every response is an application/xml OAI-PMH envelope.
   name: Maastricht University Harvesting API
   slug: maastricht-harvesting-api
-artifact_total: 19
+artifact_total: 22
 common:
+- group: agent
+  href: https://artifacts.apis.io/maastricht/agentic-access/maastricht-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/maastricht-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/maastricht/rules/maastricht-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/maastricht-rules.yml
+- group: design
+  href: https://artifacts.apis.io/maastricht/json-ld/maastricht-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/maastricht-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/maastricht/data-model/maastricht-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/maastricht-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/maastricht/security/maastricht-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/maastricht-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/maastricht/well-known/maastricht-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/maastricht-security.txt
+- group: auth
+  href: https://artifacts.apis.io/maastricht/well-known/maastricht-library-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/maastricht-library-security.txt
+- group: auth
+  href: https://artifacts.apis.io/maastricht/well-known/maastricht-gitlab-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/maastricht-gitlab-security.txt
+- group: agent
+  href: https://artifacts.apis.io/maastricht/well-known/maastricht-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/maastricht-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/maastricht/hosts/maastricht-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/maastricht-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/maastricht/vendors/maastricht-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/maastricht-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.maastrichtuniversity.nl/studeren/studentenleven/coming-netherlands-abroad/registering-your-first-address-netherlands
 - group: company
   title: ''
   type: BlogRSS
@@ -234,6 +308,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/maastricht-data-license.yml
+coverage:
+  checked: '2026-12-12'
+  detail: GitLab API endpoint returns HTML SPA without downloadable spec.
+  evidence:
+  - status: 200
+    url: https://gitlab.maastrichtuniversity.nl/api/v4/projects
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-03'
 description: 'Maastricht University (UM) is a public research university in Maastricht, Netherlands, founded in 1976 and known internationally for its Problem-Based Learning model. Measured honestly, UM operates no API programme: there is no developer portal, no api.maastrichtuniversity.nl, no status page, no published versioning or deprecation policy, and no first-party OpenAPI anywhere on its estate. What it does operate is a small set of standards-based surfaces on its own domain — a live, keyless OAI-PMH 2.0 harvesting endpoint at cris.maastrichtuniversity.nl serving 798,420 records across six metadata profiles including OpenAIRE CERIF 1.2 with resolvable ORCID iDs; a self-hosted GitLab whose REST API answers unauthenticated project queries; and its own ADFS identity provider publishing both OpenID Connect discovery and signed SAML 2.0 federation metadata, with its entity carried in SURFconext and thereby eduGAIN. Everything else that looks like a Maastricht API is a purchase: research
   data lives in a collection inside the shared national DataverseNL installation, the CRIS is Elsevier Pure, the LMS is Instructure Canvas, and library discovery is OCLC WorldCat. Those are recorded here as tenant relationships, not as Maastricht''s engineering.'
@@ -250,6 +332,15 @@ finops:
   slug: maastricht-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/maastricht.png
+json_schemas:
+- name: OAIPMHResponse
+  property_count: 3
+  slug: maastricht-oaipmhresponse
+jsonld:
+- class_count: 2
+  name: Maastricht Context
+  property_count: 5
+  slug: maastricht-context
 layout: provider
 modified: '2026-10-06'
 name: Maastricht University
@@ -258,15 +349,15 @@ network: true
 overview: 'Maastricht University publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Harvesting API. Tagged areas include University, Higher Education, Education, Netherlands, and Europe.
 
 
-  The Maastricht University catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Maastricht University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Maastricht University''s developer surface includes GitHub presence, authentication, support, engineering blog, and 31 more developer resources.'
+  Maastricht University''s developer surface includes signup flow, GitHub presence, authentication, support, engineering blog, and 42 more developer resources.'
 plans:
 - name: Maastricht University Plans Pricing
   plan_count: 2
   slug: maastricht-plans-pricing
-random_paper: 8
+random_paper: 32
 rate_limits:
 - limit_count: 1
   name: Maastricht University Rate Limits
@@ -291,32 +382,32 @@ scopes:
   summary_line: 10 scopes
 score:
   band: thin
-  composite: 30.8
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.27
+      contribution: 3.43
       facet: regulatory
       mean: 18.4
-      score: 40.2
+      score: 41.3
       weight: 0.15
-    base: 27.55
+    base: 35.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.82
+    uncapped: 38.7
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 45.0
+    artifact_dirs: 38
+    catalog_earned: 55.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.0
+    catalog_gap: 59.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
-    access_clarity: 34.0
-    contract_governance: 27.3
-    contract_quality: 14.3
-    developer_ergonomics: 28.6
-    discoverability: 57.1
+    access_clarity: 44.7
+    contract_governance: 45.5
+    contract_quality: 24.1
+    developer_ergonomics: 27.9
+    discoverability: 67.9
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -326,22 +417,24 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 30.8
+  previous_composite: 38.5
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 2
       marker_coverage: 100.0
       total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 40.2
-  schema_version: 0.28.1
-  scored_at: '2026-11-21'
+    score: 41.3
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
@@ -352,7 +445,7 @@ security:
 - kind: authentication
   name: Maastricht University Authentication
   slug: maastricht-authentication
-  summary_line: 0 schemes
+  summary_line: 2 schemes
 - kind: domain-security
   name: Maastricht University Domain Security
   slug: maastricht-domain-security

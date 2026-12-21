@@ -32,22 +32,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: documented
     markdown_negotiation: true
+    mcp_registry_listing: listed
     mcp_server: documented
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-12-12'
+  score: 32.6
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 611
   human_in_the_loop: 2
@@ -55,7 +59,7 @@ agentic_access:
   operation_count: 1271
   slug: microsoft-azure-integration-services-agentic-access
   summary_line: 1271 operations · 611 acting · 2 human-in-the-loop
-api_count: 6
+api_count: 2
 apis:
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -207,12 +211,7 @@ apis:
   description: The Topics API from Microsoft Azure Integration Services — 13 operation(s) for topics.
   name: Microsoft Azure Integration Services Topics API
   slug: microsoft-azure-integration-services-topics-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Services operations
-  name: Microsoft Azure Integration Services Services API
-  slug: microsoft-azure-integration-services-services-api
-artifact_total: 135
+artifact_total: 134
 collections:
 - collection_type: open
   name: Azure API Management REST Operations API
@@ -361,7 +360,7 @@ common:
   url: plans/microsoft-azure-integration-services-plans-pricing.yml
 - group: other
   href: https://artifacts.apis.io/microsoft-azure-integration-services/capabilities/microsoft-azure-integration-services-capability-edges.yml
-  title: ''
+  title: Microsoft Azure Integration Services Business Capability Map
   type: CapabilityMap
   url: capabilities/microsoft-azure-integration-services-capability-edges.yml
 - group: agent
@@ -739,7 +738,7 @@ modified: '2026-09-16'
 name: Microsoft Azure Integration Services
 nav: Providers
 network: true
-overview: 'Microsoft Azure Integration Services publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Arm Disaster Recoveries API, Ca Certificates API, Channels API, and 28 more. Tagged areas include API Management, Enterprise, Event-Driven, Integration, and Messaging.
+overview: 'Microsoft Azure Integration Services publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Arm Disaster Recoveries API, Ca Certificates API, Channels API, and 27 more. Tagged areas include API Management, Enterprise, Event-Driven, Integration, and Messaging.
 
 
   The Microsoft Azure Integration Services catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -750,7 +749,7 @@ plans:
 - name: Microsoft Azure Integration Services Plans Pricing
   plan_count: 0
   slug: microsoft-azure-integration-services-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 7
   name: Microsoft Azure Integration Services Rate Limits
@@ -775,14 +774,14 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 66.0
+  composite: 65.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.09
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 35.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -790,23 +789,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 61.63
+    base: 61.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.02
+    uncapped: 65.73
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 77.8
+    artifact_dirs: 40
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 59.6
     developer_ergonomics: 90.1
-    discoverability: 80.0
+    discoverability: 75.0
     operational_transparency: 83.3
   previous_composite: 66.0
   provenance:
@@ -816,7 +815,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 37
+      total: 30
     mcp: first-party
     skills: derived
   regulatory:
@@ -824,9 +823,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 35.7
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: true

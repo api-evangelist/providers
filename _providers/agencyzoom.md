@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: verified
     operation_distinctiveness: mostly
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-12-12'
+  score: 27.3
+  scored_at: '2026-12-20'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 0
@@ -244,7 +248,7 @@ common:
   url: https://app.agencyzoom.com/login
 - group: other
   href: https://artifacts.apis.io/agencyzoom/capabilities/agencyzoom-capability-edges.yml
-  title: ''
+  title: AgencyZoom Business Capability Map
   type: CapabilityMap
   url: capabilities/agencyzoom-capability-edges.yml
 - group: agent
@@ -472,7 +476,7 @@ plans:
 - name: AgencyZoom Plans Pricing
   plan_count: 5
   slug: agencyzoom-plans-pricing
-random_paper: 20
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -488,14 +492,14 @@ rules:
   slug: agencyzoom-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 44.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.26
+      contribution: -0.06
       facet: regulatory
       mean: 16.6
-      score: 14.9
+      score: 16.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -503,9 +507,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.32
+    base: 45.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.35
+    uncapped: 44.8
   coverage:
     artifact_dirs: 27
     catalog_earned: 74.8
@@ -513,15 +517,15 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.1
+  delta: 0.4
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 74.6
+    contract_quality: 75.6
     developer_ergonomics: 27.3
     discoverability: 83.9
     operational_transparency: 9.5
-  previous_composite: 28.3
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -537,10 +541,10 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.9
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
-  trend: rising
+    score: 16.2
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

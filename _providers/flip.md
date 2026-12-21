@@ -29,22 +29,26 @@ agent_readiness:
     event_surface_described: verified
     idempotency: documented
     markdown_negotiation: na
+    mcp_registry_listing: na
     mcp_server: false
     mcp_tool_quality: na
+    model_metadata: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     oss_agent_tooling: na
+    oss_license_coverage: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
+    usage_api: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.5
-  scored_at: '2026-12-12'
+  scored_at: '2026-12-20'
 api_count: 3
 apis:
 - description: 'Disburse money programmatically to any Indonesian bank account or e-wallet. Create single and bulk disbursements, inquire bank accounts, list bank codes, and receive callbacks on disbursement status. '
@@ -129,47 +133,47 @@ common:
   url: https://docs.flip.id/changelog
 - group: operate
   href: https://artifacts.apis.io/flip/changelog/flip-changelog.yml
-  title: ''
+  title: Flip changelog (captured)
   type: ChangeLog
   url: changelog/flip-changelog.yml
 - group: auth
   href: https://artifacts.apis.io/flip/authentication/flip-authentication.yml
-  title: ''
+  title: Flip authentication profile
   type: Authentication
   url: authentication/flip-authentication.yml
 - group: design
   href: https://artifacts.apis.io/flip/conventions/flip-conventions.yml
-  title: ''
+  title: Flip API conventions
   type: Conventions
   url: conventions/flip-conventions.yml
 - group: design
   href: https://artifacts.apis.io/flip/conventions/flip-conventions.yml
-  title: ''
+  title: Flip idempotency-key support
   type: Idempotency
   url: conventions/flip-conventions.yml
 - group: start
   href: https://artifacts.apis.io/flip/sandbox/flip-sandbox.yml
-  title: ''
+  title: Flip sandbox and MT ID Simulator
   type: Sandbox
   url: sandbox/flip-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/flip/asyncapi/flip-webhooks.yml
-  title: ''
+  title: Flip callback/webhook catalog
   type: Webhooks
   url: asyncapi/flip-webhooks.yml
 - group: design
   href: https://artifacts.apis.io/flip/lifecycle/flip-lifecycle.yml
-  title: ''
+  title: Flip versioning and lifecycle
   type: Lifecycle
   url: lifecycle/flip-lifecycle.yml
 - group: build
   href: https://artifacts.apis.io/flip/packages/flip-packages.yml
-  title: ''
+  title: Flip official plugins
   type: Packages
   url: packages/flip-packages.yml
 - group: build
   href: https://artifacts.apis.io/flip/packages/flip-packages.yml
-  title: ''
+  title: Flip WooCommerce and Magento 2 plugins
   type: SDKs
   url: packages/flip-packages.yml
 - group: other
@@ -192,21 +196,21 @@ overview: 'Flip is listed with 3 APIs on the [APIs.io](https://apis.io/) network
 
 
   Flip''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, changelog, and 19 more developer resources.'
-random_paper: 7
+random_paper: 27
 score:
   band: thin
-  composite: 32.9
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.11
+      contribution: -1.71
       facet: regulatory
       mean: 19.5
-      score: 5.4
+      score: 8.1
       weight: 0.15
     base: 34.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.86
+    uncapped: 33.27
   coverage:
     artifact_dirs: 14
     catalog_earned: 40.0
@@ -214,7 +218,7 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.4
   facets:
     access_clarity: 10.6
     contract_governance: 0.0
@@ -229,16 +233,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 37.6
+  previous_composite: 32.9
   provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.35.0
-  scored_at: '2026-12-12'
+    score: 8.1
+  schema_version: 0.42.1
+  scored_at: '2026-12-20'
   trend: flat
   upsert:
     applies: false
